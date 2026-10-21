@@ -61,12 +61,12 @@ def moves(v0,mv):
     """mv: [(arrive, view, dur)] -> hold keys + eased moves; nothing moves between moves (no drift, no float)"""
     ks=[(0,*v0)]; prev=v0
     for i,(arr,v,d) in enumerate(mv):
-        pv=(prev[0],prev[1],prev[2]*PUSH) if i>0 else prev        # directed slow push-in through each hold (eased, no float/drift)
+        pv=(prev[0],prev[1],prev[2]*PUSH)        # directed slow push-in through each hold (eased, no float/drift)
         ks+=[(arr-d,*pv),(arr,*v)]; prev=v
     ks+=[(tot(-1.15),prev[0],prev[1],prev[2]*PUSH)]
     return ks
-PUSH=1.05
-CAM=Cam(moves(NAT,[(end("L01",0.0),NAT,0.1),(at("L04",0.25),CITY,0.55),(at("L07",0.2),NAT,0.6),(at("L09",0.15),APP,0.5),(at("L10",0.45),STREET,0.75),(at("L12",0.35),NAT,0.65)]),
+PUSH=1.07
+CAM=Cam(moves(NAT,[(at("L04",0.25),CITY,0.55),(at("L07",0.2),NAT,0.6),(at("L09",0.15),APP,0.5),(at("L10",0.45),STREET,0.75),(at("L12",0.35),NAT,0.65)]),
     drift=0.0,float_px=0,hook=dict(ll=(125.5,36.6),s=2000,land=1.15,back=1.15,ease="io"))
 EPI_TL=[None]
 EPI=Episode("korea-shelters",EP,

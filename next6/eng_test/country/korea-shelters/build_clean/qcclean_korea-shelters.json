@@ -1,9 +1,9 @@
 {
  "file": "korea-shelters.mp4",
  "dur": 33.1,
- "held_frac": 0.282,
- "change_events": 16,
- "change_per_s": 0.48,
+ "held_frac": 0.206,
+ "change_events": 15,
+ "change_per_s": 0.45,
  "sea_hue_deg": 200.5,
  "corner_centre_ratio": 0.55,
  "I": -17.2,
