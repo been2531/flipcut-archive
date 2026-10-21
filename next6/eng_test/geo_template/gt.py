@@ -257,7 +257,12 @@ class Cutout(Actor):
                     tr,tg,tb_=s.kw["tex_tint"][:3]; ds=s.kw["tex_tint"][3] if len(s.kw["tex_tint"])>3 else 0.0
                     lr,lg,lb=0.299*ds,0.587*ds,0.114*ds
                     pp.setColorFilter(skia.ColorFilters.Matrix([tr*(1-ds+lr),tr*lg,tr*lb,0,0, tg*lr,tg*(1-ds+lg),tg*lb,0,0, tb_*lr,tb_*lg,tb_*(1-ds+lb),0,0, 0,0,0,1,0]))
-                if s.kw.get("tex_fit")=="stretch":      # opt-in (GGT): flag stretched to the territory bbox -> every band visible
+                if s.kw.get("tex_fit")=="stretch" and s.kw.get("cloth"):   # opt-in waving cloth: texture drawn in vertical strips displaced by a travelling sine (clipped to the exact coastline)
+                    cl=s.kw["cloth"]; ob=tb.makeOutset(2,2); N=int(cl.get("strips",36)); amp=cl.get("amp",0.012)*ob.height(); lam=cl.get("lam",0.5)*ob.height(); om=2*math.pi*cl.get("freq",0.33)
+                    for i in range(N):
+                        x0_=ob.left()+ob.width()*i/N; x1_=ob.left()+ob.width()*(i+1)/N; dy_=amp*math.sin(2*math.pi*(x0_-ob.left())/lam-om*t)
+                        cv.drawImageRect(s.tex,skia.Rect(fw*i/N,0,fw*(i+1)/N,fh),skia.Rect(x0_-0.6,ob.top()+dy_-amp,x1_+0.6,ob.bottom()+dy_+amp),SAMP,pp)
+                elif s.kw.get("tex_fit")=="stretch":      # opt-in (GGT): flag stretched to the territory bbox -> every band visible
                     cv.drawImageRect(s.tex,skia.Rect(0,0,fw,fh),tb.makeOutset(2,2),SAMP,pp)
                 else:
                     cv.save(); cv.translate(tb.centerX(),tb.centerY()); cv.scale(kk,kk); cv.translate(-fw/2,-fh/2); cv.drawImage(s.tex,0,0,SAMP,pp); cv.restore()
@@ -276,7 +281,12 @@ class Cutout(Actor):
             # fabric / light shading
             g=skia.GradientShader.MakeLinear([(tb.left(),tb.top()),(tb.right(),tb.bottom())],[R.C((255,255,255),0.22),R.C((255,255,255),0.0),R.C((0,0,0),0.0),R.C((0,0,0),0.22)],[0,0.4,0.6,1])
             cv.drawRect(tb,R.P(a=al,shader=g))
-            if s.kw.get("wave",True):
+            if s.kw.get("cloth"):     # measured on the original France fill: fold shading std/mean ~0.15, fold wavelength ~0.5 band height, ~0.33 Hz, diagonal folds
+                cl=s.kw["cloth"]; lam=cl.get("lam",0.5)*tb.height(); sh_=cl.get("shade",0.15); ph=(cl.get("freq",0.33)*t)%1.0
+                dx_,dy_=lam*0.8,lam*0.6; ox,oy=tb.left()+ph*dx_,tb.top()+ph*dy_
+                g3=skia.GradientShader.MakeLinear([(ox,oy),(ox+dx_,oy+dy_)],[R.C((0,0,0),1.6*sh_),R.C((0,0,0),0.0),R.C((255,255,255),0.8*sh_),R.C((0,0,0),0.0),R.C((0,0,0),1.6*sh_)],[0,0.25,0.5,0.75,1],skia.TileMode.kRepeat)
+                cv.drawRect(tb.makeOutset(4,4),R.P(a=al,shader=g3))
+            elif s.kw.get("wave",True):
                 ph=t*1.6; g2=skia.GradientShader.MakeLinear([(tb.left(),0),(tb.right(),0)],[R.C((0,0,0),0.0),R.C((0,0,0),0.12),R.C((255,255,255),0.10),R.C((0,0,0),0.0)],[0,0.3+0.08*math.sin(ph),0.62+0.08*math.sin(ph),1],skia.TileMode.kMirror)
                 cv.drawRect(tb,R.P(a=al,shader=g2))
             cv.restore()

@@ -66,3 +66,8 @@ How this applies to Korea:
 - `mapr3.set_preclean(dict(chroma=4.0, sea=0.008, sea_px=40, dither=0.5, land_destripe=0.85))` — opt-in mosaic pre-clean before the LUT grade (chroma deblock, sea smoothing, land swath destripe, dither); cached per `PRECLEAN_VER`.
 - `geo_template/streak_qc.py ours.mp4 ref.mp4|- [fps] [out.json]` — streak/seam QC (sea `v`, land `vl`), flags half-seconds vs the reference.
 - Prewarm the grade cache in one process before a parallel render (8 workers precleaning at once ran out of memory once).
+
+## Seam-free land (pass 10–11)
+- `mapr3.set_preclean(dict(..., land_src="bmng", land_match=1.0, land_layers="sam6+guy8"))` blends NASA Blue Marble NG (public domain; tiles fetched by `maps3/bmng.py` into `maps3/<layer>_bmng.jpg`) over land on z≤9 layers. Leave out `land_layers` to apply it to every layer, as Korea does.
+- Attribution line: "Land colour: Blue Marble Next Generation, NASA Earth Observatory / NASA GIBS (public domain)". EOX s2cloudless 2018+ is CC BY-NC-SA: don't use it.
+- QC: `streak_qc.py ours.mp4 ref.mp4 2 out.json` → `land_flagged` uses `land_steps` v2 (straight, block-consistent land luminance/colour steps).

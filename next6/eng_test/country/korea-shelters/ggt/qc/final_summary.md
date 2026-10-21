@@ -4,5 +4,5 @@
 
 | type | t0–t1 s | element | other | detail |
 |---|---|---|---|---|
-| margin (allowed) | 3.55–3.55 | 1:Label:Japan |  | out l/r/t/b [-950, 54, -683, -684] |
-| margin (allowed) | 3.55–3.55 | 2:Label:China |  | out l/r/t/b [54, -922, -559, -812] |
+| margin (allowed) | 3.35–3.75 | 2:Label:China |  | out l/r/t/b [54, -856, -651, -692] |
+| margin (allowed) | 3.45–3.75 | 1:Label:Japan |  | out l/r/t/b [-868, 54, -811, -552] |

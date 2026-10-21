@@ -15,7 +15,10 @@ if "ggt3" in gt.M.GRADES:   # ggt3b = global ggt2 + only the guy8 LUT (leave-one
     gt.M.GRADES["ggt3b"]=gt.M.GRADES["ggt2"]; gt.M.GRADES["ggt3b:guy8"]=gt.M.GRADES["ggt3:guy8"]
 gt.M.set_grade(os.environ.get("RGRADE","ggt3b" if "ggt3b" in gt.M.GRADES else "ggt2"))
 if os.environ.get("RPRECLEAN","1")!="0" and hasattr(gt.M,"set_preclean"):   # destreak: chroma-deblock + sea-only smoothing before the LUT grade
-    gt.M.set_preclean(dict(chroma=4.0,sea=0.008,sea_px=40,dither=0.5,land_destripe=0.85))
+    _pc=dict(chroma=4.0,sea=0.008,sea_px=40,dither=0.5,land_destripe=0.85)
+    if os.environ.get("RLAND","bmng")=="bmng": _pc.update(land_src="bmng",land_match=float(os.environ.get("RLMATCH","1.0")),land_detail=float(os.environ.get("RLDETAIL","0.0")))   # pass 10: seam-free NASA Blue Marble NG land
+    if os.environ.get("RLLAYERS","sam6+guy8")!="all": _pc.update(land_layers=os.environ.get("RLLAYERS","sam6+guy8"))   # pass 11: BMNG only on the seamed South America layers
+    gt.M.set_preclean(_pc)
 from gt import M,Cutout,Label,Glow,Pulse,Episode,run
 HERE=os.path.dirname(os.path.abspath(__file__)); EP=f"{HERE}/ep"
 from lines_def import L as LDEF, ITALIC

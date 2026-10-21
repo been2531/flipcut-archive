@@ -107,7 +107,7 @@ def destripe_fft(Y,land,ang=18,pmin=12,pmax=150,att=0.85):
     wedge=np.clip((ang+4-an)/4,0,1); bk=np.clip((k-1/pmax)/(0.3/pmax),0,1)*np.clip((1/pmin-k)/(0.3/pmin),0,1)
     out=np.fft.irfft2(F*(1-att*wedge*bk),s=(h,w))+mu
     return np.where(m,out,Y).astype(np.float32)
-PRECLEAN_VER="v4"   # bump when preclean() changes (cache key)
+PRECLEAN_VER="v5"   # bump when preclean() changes (cache key)
 def preclean(name,a,P=None):
     P=P or PRECLEAN; j=json.load(open(f"{M3}/{name}.json")); f=a.astype(np.float32); h,w=f.shape[:2]
     Y=f@np.array([0.299,0.587,0.114],np.float32); Cb=f[...,2]-Y; Cr=f[...,0]-Y
@@ -128,6 +128,19 @@ def preclean(name,a,P=None):
         Y2=Y2+np.clip(Yd-Y2,-P.get("ds_clip",8),P.get("ds_clip",8))*lm*(Y2<235)                  # bounded, land-only correction
     R_=Y2+Cr2; B_=Y2+Cb2; G_=(Y2-0.299*R_-0.114*B_)/0.587
     out=np.dstack([R_,G_,B_])
+    bmf=f"{M3}/{name}_bmng.jpg"
+    if P.get("land_src")=="bmng" and os.path.exists(bmf) and int(j.get("z",0))<=P.get("land_zmax",9) and (not P.get("land_layers") or name in str(P["land_layers"]).split("+")):   # land_layers: optional "a+b" subset   # seam-free land: NASA Blue Marble NG (public domain)
+        bm=np.asarray(Image.open(bmf).convert("RGB")).astype(np.float32)
+        if bm.shape[:2]==out.shape[:2]:
+            land=1.0-_polysea(j,h,w); lw=np.clip(gblur(land,P.get("land_feather",1.2)),0,1)                 # Natural Earth land, ~1 px soft coast
+            lm=land>0.99
+            if lm.sum()>1000:
+                mt=P.get("land_match",0.5)                                                         # shift BMNG land mean toward the S2 land mean (keeps the fitted LUT valid)
+                for c_ in range(3): bm[...,c_]+=mt*(float(out[...,c_][lm].mean())-float(bm[...,c_][lm].mean()))
+            dt=P.get("land_detail",0.0)
+            if dt>0:                                                                               # optional fine S2 texture (sigma 1.5 px high-pass, clipped: no band steps survive)
+                d=out-gblur(out,1.5); bm+=np.clip(d,-10,10)*dt
+            out=out*(1-lw[...,None])+bm*lw[...,None]
     if P.get("dither",0.5): out+=(np.random.default_rng(7).random(out.shape[:2],np.float32)[...,None]-np.random.default_rng(8).random(out.shape[:2],np.float32)[...,None])*P.get("dither",0.5)
     return np.clip(out+0.5,0,255).astype(np.uint8)
 def _graded(name,a):   # opt-in per-mosaic grade: GRADES["<grade>:<layer>"] wins over GRADES["<grade>"]; opt-in PRECLEAN before it
