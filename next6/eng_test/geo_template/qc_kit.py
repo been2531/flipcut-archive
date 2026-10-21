@@ -18,6 +18,8 @@ REGION={"FadeCut","NeonTerr","StreetLines","GlowRoute","SatDim","Cutout","Dots",
 UNKNOWN=set()
 def kind(a):                 # every actor must be classified: unknown classes are boxed as icons (and listed in UNKNOWN) instead of silently skipped
     n=type(a).__name__
+    qk=getattr(a,"qc_kind",None)          # episode-local classes declare their QC kind (text/icon/line/region/skip)
+    if qk: return qk
     if n in TEXT: return "text"
     if n in ICON: return "icon"
     if n in LINE: return "line"

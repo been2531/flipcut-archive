@@ -1,0 +1,200 @@
+{
+ "plan": {
+  "total": 33.351,
+  "first_word": 0.0,
+  "wpm": 180,
+  "tail": 2.3,
+  "lines": 12,
+  "words": 93
+ },
+ "camera": {
+  "longest_still_s": 0.77,
+  "still_end_t": 14.9,
+  "moving_frac": 0.919,
+  "closest_km": 1.35,
+  "widest_km": 1810.5,
+  "max_zoom_v": 7.35,
+  "loop_view_diff": [
+   0.001,
+   0.001,
+   0.0
+  ],
+  "layer_gaps": 0,
+  "gap_t": []
+ },
+ "layout": {
+  "frames": 333,
+  "layout_flags": 0,
+  "icon_share": 0.529,
+  "groups_per_10s": [
+   2,
+   3,
+   4,
+   0
+  ],
+  "max_props": 2,
+  "d_on_median": -0.08,
+  "labels": [
+   [
+    "JAPAN",
+    -1.0,
+    0.8
+   ],
+   [
+    "JAPAN",
+    32.85,
+    34.35
+   ],
+   [
+    "Tokyo",
+    2.83,
+    3.26
+   ],
+   [
+    "Kasukabe",
+    3.55,
+    4.08
+   ]
+  ]
+ },
+ "icon_words": [
+  [
+   "6:Prop:lib:soccer_ball",
+   "L01",
+   "football"
+  ],
+  [
+   "7:Badge:",
+   "L01",
+   "field?"
+  ],
+  [
+   "8:FlagBadge:",
+   "L02",
+   "Just"
+  ],
+  [
+   "9:Prop:lib:tokyo_tower",
+   "L02",
+   "Tokyo,"
+  ],
+  [
+   "20:Prop:lib:up_arrow",
+   "L05",
+   "floating"
+  ],
+  [
+   "21:NoSign:",
+   "L05",
+   "up."
+  ],
+  [
+   "30:Prop:lib:cloud_with_rain",
+   "L08",
+   "overflow,"
+  ],
+  [
+   "31:Badge:",
+   "L08",
+   "drops"
+  ],
+  [
+   "32:Badge:",
+   "L08",
+   "drops"
+  ],
+  [
+   "33:Badge:",
+   "L08",
+   "drops"
+  ],
+  [
+   "34:Badge:",
+   "L08",
+   "drops"
+  ],
+  [
+   "35:Badge:",
+   "L08",
+   "drops"
+  ],
+  [
+   "39:Badge:",
+   "L10",
+   "Four"
+  ],
+  [
+   "40:Badge:",
+   "L10",
+   "Four"
+  ],
+  [
+   "41:Badge:",
+   "L10",
+   "Four"
+  ],
+  [
+   "42:Badge:",
+   "L10",
+   "Four"
+  ],
+  [
+   "47:Prop:lib:water_wave",
+   "L11",
+   "cubic"
+  ],
+  [
+   "48:Prop:lib:person_swimming",
+   "L12",
+   "school"
+  ],
+  [
+   "49:Prop:lib:stopwatch",
+   "L12",
+   "every"
+  ],
+  [
+   "52:Prop:lib:goal_net",
+   "L13",
+   "play"
+  ],
+  [
+   "53:Prop:lib:soccer_ball",
+   "L13",
+   "football."
+  ]
+ ],
+ "stills": {
+  "times": [
+   0.0,
+   0.47,
+   3.1,
+   3.22,
+   3.99,
+   10.45,
+   16.82,
+   26.07,
+   30.12,
+   33.32
+  ],
+  "map_sat": [
+   0.655,
+   0.659,
+   0.314,
+   0.31,
+   0.294,
+   0.216,
+   0.227,
+   0.227,
+   0.216,
+   0.655
+  ],
+  "sat_median": 0.302,
+  "loop_still_mad": 0.0,
+  "sheet": "/workspace/next6/eng_test/country/tokyo-gcans/ggt/qc/preflight_stills.jpg"
+ },
+ "fails": [
+  "[place] icon overlap 20:Prop:lib:up_arrow x 21:NoSign: 12.15-12.85",
+  "[stills] map saturation median 0.302 (GGT 0.34-0.67, ~0.47)"
+ ]
+}

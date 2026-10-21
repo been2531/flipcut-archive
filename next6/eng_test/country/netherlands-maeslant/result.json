@@ -1,7 +1,11 @@
 {
- "file": "/workspace/next6/eng_test/country/netherlands-maeslant/netherlands-maeslant.mp4",
- "dur": 61.233,
- "I": -17.1,
- "TP": -2.8,
- "version": "country-v2-geo_template"
+  "file": "/workspace/next6/eng_test/country/netherlands-maeslant/netherlands-maeslant.mp4",
+  "dur": 61.733,
+  "I": -17.0,
+  "LRA": 1.5,
+  "TP": -2.8,
+  "version": "ggt-nl-t1",
+  "doNotUpload": true,
+  "preview720": "ggt/qc/netherlands-maeslant_preview720.mp4",
+  "full_renders": 1
 }

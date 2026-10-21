@@ -1,0 +1,230 @@
+{
+ "plan": {
+  "total": 61.713,
+  "first_word": 0.0,
+  "wpm": 187,
+  "tail": 2.0,
+  "lines": 22,
+  "words": 186
+ },
+ "camera": {
+  "longest_still_s": 0.73,
+  "still_end_t": 10.37,
+  "moving_frac": 0.884,
+  "closest_km": 1.12,
+  "widest_km": 360.0,
+  "max_zoom_v": 5.64,
+  "loop_view_diff": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "layer_gaps": 0,
+  "gap_t": []
+ },
+ "layout": {
+  "frames": 617,
+  "layout_flags": 0,
+  "icon_share": 0.613,
+  "groups_per_10s": [
+   2,
+   3,
+   2,
+   3,
+   3,
+   3,
+   0
+  ],
+  "max_props": 2,
+  "d_on_median": -0.08,
+  "labels": [
+   [
+    "NETHERLANDS",
+    -1.0,
+    1.55
+   ],
+   [
+    "NETHERLANDS",
+    61.09,
+    62.71
+   ],
+   [
+    "Maeslant Barrier",
+    3.75,
+    5.83
+   ],
+   [
+    "Rotterdam",
+    5.11,
+    5.58
+   ]
+  ]
+ },
+ "icon_words": [
+  [
+   "6:Prop:lib:door",
+   "L01",
+   "two"
+  ],
+  [
+   "7:Prop:lib:door",
+   "L01",
+   "doors"
+  ],
+  [
+   "12:Prop:lib:1st_place_medal",
+   "L04",
+   "bigger"
+  ],
+  [
+   "14:Prop:lib:cloud_with_lightni",
+   "L06",
+   "storm"
+  ],
+  [
+   "15:Prop:lib:full_moon",
+   "L06",
+   "tide"
+  ],
+  [
+   "17:Badge:",
+   "L07",
+   "broke"
+  ],
+  [
+   "18:Badge:",
+   "L07",
+   "broke"
+  ],
+  [
+   "19:Badge:",
+   "L07",
+   "broke"
+  ],
+  [
+   "20:Badge:",
+   "L07",
+   "broke"
+  ],
+  [
+   "21:Badge:",
+   "L07",
+   "broke"
+  ],
+  [
+   "22:Badge:",
+   "L07",
+   "broke"
+  ],
+  [
+   "25:Prop:lib:busts_in_silhouett",
+   "L08",
+   "people"
+  ],
+  [
+   "26:Badge:",
+   "L09",
+   "Works,"
+  ],
+  [
+   "27:Badge:",
+   "L09",
+   "Works,"
+  ],
+  [
+   "28:Badge:",
+   "L09",
+   "Works,"
+  ],
+  [
+   "29:Badge:",
+   "L09",
+   "Works,"
+  ],
+  [
+   "30:Badge:",
+   "L09",
+   "Works,"
+  ],
+  [
+   "36:Prop:lib:water_wave",
+   "L12",
+   "aren't"
+  ],
+  [
+   "37:NoSign:",
+   "L12",
+   "aren't"
+  ],
+  [
+   "39:Prop:lib:ship",
+   "L13",
+   "ships"
+  ],
+  [
+   "40:Prop:lib:water_wave",
+   "L14",
+   "water"
+  ],
+  [
+   "42:Badge:",
+   "L16",
+   "fill"
+  ],
+  [
+   "46:Prop:lib:spiral_calendar",
+   "L19",
+   "September,"
+  ],
+  [
+   "47:Prop:lib:check_mark_button",
+   "L19",
+   "test."
+  ],
+  [
+   "48:Prop:lib:cloud_with_lightni",
+   "L20",
+   "storm"
+  ],
+  [
+   "56:Prop:lib:shield",
+   "L21",
+   "barrier"
+  ],
+  [
+   "59:Prop:lib:busts_in_silhouett",
+   "L22",
+   "people"
+  ]
+ ],
+ "stills": {
+  "times": [
+   0.0,
+   0.85,
+   4.47,
+   5.62,
+   14.37,
+   23.26,
+   32.29,
+   43.39,
+   49.4,
+   61.67
+  ],
+  "map_sat": [
+   0.475,
+   0.478,
+   0.373,
+   0.388,
+   0.471,
+   0.459,
+   0.349,
+   0.365,
+   0.365,
+   0.475
+  ],
+  "sat_median": 0.423,
+  "loop_still_mad": 0.0,
+  "sheet": "/workspace/next6/eng_test/country/netherlands-maeslant/ggt/qc/preflight_stills.jpg"
+ },
+ "fails": []
+}
