@@ -53,17 +53,6 @@ def taegeuk(cv,x,y,r,al=1.0,rot=33.7):
     red=R.P((205,46,58),al); blue=R.P((0,71,160),al)
     cv.drawCircle(0,0,r,blue); cv.save(); cv.clipRect(skia.Rect(-r-1,-r-1,r+1,0)); cv.drawCircle(0,0,r,red); cv.restore()
     cv.drawCircle(-r/2,0,r/2,red); cv.drawCircle(r/2,0,r/2,blue); cv.restore()
-    # four trigrams (geon, gon, gam, ri) on the diagonals
-    pat={45+180:(1,1,1),45:(0,0,0),-45+180:(1,0,1),-45:(0,1,0)}
-    for ang,bars in pat.items():
-        a=math.radians(ang-90+rot-33.7); cx_,cy_=x+math.cos(a)*r*1.75,y+math.sin(a)*r*1.75
-        cv.save(); cv.translate(cx_,cy_); cv.rotate(ang+rot-33.7); bw=r*0.5; bh=r*0.085; gap=r*0.13
-        for i,full in enumerate(bars):
-            yy=(i-1)*gap
-            if full: cv.drawRect(skia.Rect(-bw/2,yy-bh/2,bw/2,yy+bh/2),R.P((20,20,20),al))
-            else:
-                for sg in(-1,1): cv.drawRect(skia.Rect(sg*bw*0.06 if sg>0 else -bw/2,yy-bh/2,bw/2 if sg>0 else -bw*0.06,yy+bh/2),R.P((20,20,20),al))
-        cv.restore()
 class Emblem(Actor):
     """fill: [(t,0..1)] seed-circle radius (fraction of the shape diagonal) from 'seed' (lon,lat); fill_a: [(t,alpha)] fill opacity;
     emblem_t/emblem_out: taegeuk pop in/out; outline: [(t,alpha)] for the 5 px white edge (default 1)"""
