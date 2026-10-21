@@ -1,0 +1,1490 @@
+{
+"flags": [
+{
+"t": 2.25,
+"type": "margin",
+"a": "3:Label:China",
+"bbox": [
+50,
+814,
+170,
+854
+],
+"out": [
+4,
+-856,
+-689,
+-682
+],
+"allowed": false
+},
+{
+"t": 2.35,
+"type": "margin",
+"a": "3:Label:China",
+"bbox": [
+48,
+812,
+166,
+852
+],
+"out": [
+6,
+-860,
+-687,
+-684
+],
+"allowed": false
+},
+{
+"t": 2.45,
+"type": "margin",
+"a": "3:Label:China",
+"bbox": [
+44,
+810,
+162,
+850
+],
+"out": [
+10,
+-864,
+-685,
+-686
+],
+"allowed": false
+},
+{
+"t": 2.55,
+"type": "margin",
+"a": "2:Label:Japan",
+"bbox": [
+910,
+932,
+1030,
+976
+],
+"out": [
+-856,
+4,
+-807,
+-560
+],
+"allowed": false
+},
+{
+"t": 2.55,
+"type": "margin",
+"a": "3:Label:China",
+"bbox": [
+40,
+808,
+158,
+848
+],
+"out": [
+14,
+-868,
+-683,
+-688
+],
+"allowed": false
+},
+{
+"t": 2.65,
+"type": "margin",
+"a": "2:Label:Japan",
+"bbox": [
+914,
+934,
+1036,
+978
+],
+"out": [
+-860,
+10,
+-809,
+-558
+],
+"allowed": true
+},
+{
+"t": 2.65,
+"type": "margin",
+"a": "3:Label:China",
+"bbox": [
+36,
+806,
+154,
+846
+],
+"out": [
+18,
+-872,
+-681,
+-690
+],
+"allowed": false
+},
+{
+"t": 2.75,
+"type": "margin",
+"a": "2:Label:Japan",
+"bbox": [
+920,
+936,
+1040,
+980
+],
+"out": [
+-866,
+14,
+-811,
+-556
+],
+"allowed": true
+},
+{
+"t": 2.75,
+"type": "margin",
+"a": "3:Label:China",
+"bbox": [
+30,
+804,
+148,
+844
+],
+"out": [
+24,
+-878,
+-679,
+-692
+],
+"allowed": true
+},
+{
+"t": 2.85,
+"type": "margin",
+"a": "2:Label:Japan",
+"bbox": [
+926,
+938,
+1046,
+982
+],
+"out": [
+-872,
+20,
+-813,
+-554
+],
+"allowed": true
+},
+{
+"t": 2.85,
+"type": "margin",
+"a": "3:Label:China",
+"bbox": [
+22,
+804,
+142,
+844
+],
+"out": [
+32,
+-884,
+-679,
+-692
+],
+"allowed": true
+},
+{
+"t": 2.95,
+"type": "margin",
+"a": "2:Label:Japan",
+"bbox": [
+934,
+942,
+1054,
+982
+],
+"out": [
+-880,
+28,
+-817,
+-554
+],
+"allowed": true
+},
+{
+"t": 2.95,
+"type": "margin",
+"a": "3:Label:China",
+"bbox": [
+16,
+804,
+132,
+840
+],
+"out": [
+38,
+-894,
+-679,
+-696
+],
+"allowed": true
+},
+{
+"t": 3.25,
+"type": "overlap",
+"a": "0:Cutout:South Korea/label",
+"b": "5:Icon:hf:siren",
+"px": 164,
+"bbox_a": [
+592,
+542,
+836,
+580
+],
+"bbox_b": [
+640,
+228,
+872,
+544
+],
+"allowed": false
+},
+{
+"t": 3.35,
+"type": "overlap",
+"a": "0:Cutout:South Korea/label",
+"b": "5:Icon:hf:siren",
+"px": 1644,
+"bbox_a": [
+590,
+522,
+834,
+560
+],
+"bbox_b": [
+642,
+230,
+870,
+538
+],
+"allowed": false
+},
+{
+"t": 5.75,
+"type": "overlap",
+"a": "0:Cutout:South Korea/label",
+"b": "7:Icon:hf:shelter_sign",
+"px": 3220,
+"bbox_a": [
+578,
+446,
+822,
+484
+],
+"bbox_b": [
+672,
+320,
+840,
+584
+],
+"allowed": false
+},
+{
+"t": 5.85,
+"type": "overlap",
+"a": "0:Cutout:South Korea/label",
+"b": "7:Icon:hf:shelter_sign",
+"px": 3808,
+"bbox_a": [
+578,
+450,
+822,
+488
+],
+"bbox_b": [
+644,
+278,
+868,
+630
+],
+"allowed": false
+},
+{
+"t": 5.95,
+"type": "overlap",
+"a": "0:Cutout:South Korea/label",
+"b": "7:Icon:hf:shelter_sign",
+"px": 3384,
+"bbox_a": [
+578,
+450,
+822,
+488
+],
+"bbox_b": [
+658,
+302,
+854,
+608
+],
+"allowed": false
+},
+{
+"t": 6.05,
+"type": "overlap",
+"a": "0:Cutout:South Korea/label",
+"b": "7:Icon:hf:shelter_sign",
+"px": 3240,
+"bbox_a": [
+578,
+448,
+822,
+486
+],
+"bbox_b": [
+670,
+318,
+844,
+590
+],
+"allowed": false
+},
+{
+"t": 6.15,
+"type": "overlap",
+"a": "0:Cutout:South Korea/label",
+"b": "7:Icon:hf:shelter_sign",
+"px": 3340,
+"bbox_a": [
+578,
+448,
+822,
+486
+],
+"bbox_b": [
+668,
+316,
+844,
+594
+],
+"allowed": false
+},
+{
+"t": 6.25,
+"type": "overlap",
+"a": "0:Cutout:South Korea/label",
+"b": "7:Icon:hf:shelter_sign",
+"px": 3724,
+"bbox_a": [
+578,
+446,
+822,
+484
+],
+"bbox_b": [
+666,
+312,
+848,
+598
+],
+"allowed": false
+},
+{
+"t": 6.35,
+"type": "overlap",
+"a": "0:Cutout:South Korea/label",
+"b": "7:Icon:hf:shelter_sign",
+"px": 3660,
+"bbox_a": [
+578,
+446,
+822,
+484
+],
+"bbox_b": [
+664,
+310,
+848,
+598
+],
+"allowed": false
+},
+{
+"t": 6.45,
+"type": "overlap",
+"a": "0:Cutout:South Korea/label",
+"b": "7:Icon:hf:shelter_sign",
+"px": 3848,
+"bbox_a": [
+576,
+444,
+822,
+482
+],
+"bbox_b": [
+666,
+312,
+848,
+596
+],
+"allowed": false
+},
+{
+"t": 6.55,
+"type": "overlap",
+"a": "0:Cutout:South Korea/label",
+"b": "7:Icon:hf:shelter_sign",
+"px": 3780,
+"bbox_a": [
+576,
+444,
+822,
+482
+],
+"bbox_b": [
+666,
+310,
+848,
+596
+],
+"allowed": false
+},
+{
+"t": 6.65,
+"type": "overlap",
+"a": "0:Cutout:South Korea/label",
+"b": "7:Icon:hf:shelter_sign",
+"px": 3960,
+"bbox_a": [
+576,
+442,
+822,
+480
+],
+"bbox_b": [
+666,
+310,
+848,
+596
+],
+"allowed": false
+},
+{
+"t": 6.75,
+"type": "overlap",
+"a": "0:Cutout:South Korea/label",
+"b": "7:Icon:hf:shelter_sign",
+"px": 3908,
+"bbox_a": [
+576,
+442,
+822,
+480
+],
+"bbox_b": [
+666,
+310,
+848,
+596
+],
+"allowed": false
+},
+{
+"t": 6.75,
+"type": "overlap",
+"a": "0:Cutout:South Korea/label",
+"b": "9:YearText:<function cnt at 0x7f7",
+"px": 7356,
+"bbox_a": [
+576,
+442,
+822,
+480
+],
+"bbox_b": [
+242,
+306,
+836,
+520
+],
+"allowed": false
+},
+{
+"t": 6.75,
+"type": "overlap",
+"a": "7:Icon:hf:shelter_sign",
+"b": "9:YearText:<function cnt at 0x7f7",
+"px": 22128,
+"bbox_a": [
+666,
+310,
+848,
+596
+],
+"bbox_b": [
+242,
+306,
+836,
+520
+],
+"allowed": false
+},
+{
+"t": 6.85,
+"type": "overlap",
+"a": "0:Cutout:South Korea/label",
+"b": "7:Icon:hf:shelter_sign",
+"px": 4072,
+"bbox_a": [
+576,
+440,
+820,
+478
+],
+"bbox_b": [
+666,
+308,
+848,
+594
+],
+"allowed": false
+},
+{
+"t": 6.85,
+"type": "overlap",
+"a": "0:Cutout:South Korea/label",
+"b": "9:YearText:<function cnt at 0x7f7",
+"px": 3924,
+"bbox_a": [
+576,
+440,
+820,
+478
+],
+"bbox_b": [
+278,
+314,
+804,
+506
+],
+"allowed": false
+},
+{
+"t": 6.85,
+"type": "overlap",
+"a": "7:Icon:hf:shelter_sign",
+"b": "9:YearText:<function cnt at 0x7f7",
+"px": 13720,
+"bbox_a": [
+666,
+308,
+848,
+594
+],
+"bbox_b": [
+278,
+314,
+804,
+506
+],
+"allowed": false
+},
+{
+"t": 6.95,
+"type": "overlap",
+"a": "0:Cutout:South Korea/label",
+"b": "7:Icon:hf:shelter_sign",
+"px": 3620,
+"bbox_a": [
+576,
+438,
+820,
+476
+],
+"bbox_b": [
+666,
+308,
+846,
+592
+],
+"allowed": false
+},
+{
+"t": 6.95,
+"type": "overlap",
+"a": "0:Cutout:South Korea/label",
+"b": "9:YearText:<function cnt at 0x7f7",
+"px": 4676,
+"bbox_a": [
+576,
+438,
+820,
+476
+],
+"bbox_b": [
+288,
+320,
+794,
+504
+],
+"allowed": false
+},
+{
+"t": 6.95,
+"type": "overlap",
+"a": "7:Icon:hf:shelter_sign",
+"b": "9:YearText:<function cnt at 0x7f7",
+"px": 16220,
+"bbox_a": [
+666,
+308,
+846,
+592
+],
+"bbox_b": [
+288,
+320,
+794,
+504
+],
+"allowed": false
+},
+{
+"t": 7.05,
+"type": "overlap",
+"a": "0:Cutout:South Korea/label",
+"b": "9:YearText:<function cnt at 0x7f7",
+"px": 4364,
+"bbox_a": [
+576,
+438,
+820,
+476
+],
+"bbox_b": [
+238,
+320,
+852,
+504
+],
+"allowed": false
+},
+{
+"t": 7.15,
+"type": "overlap",
+"a": "0:Cutout:South Korea/label",
+"b": "9:YearText:<function cnt at 0x7f7",
+"px": 3208,
+"bbox_a": [
+582,
+444,
+818,
+472
+],
+"bbox_b": [
+238,
+320,
+854,
+504
+],
+"allowed": false
+},
+{
+"t": 13.75,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "22:Badge:",
+"px": 2428,
+"bbox_a": [
+444,
+696,
+566,
+740
+],
+"bbox_b": [
+368,
+658,
+486,
+796
+],
+"allowed": false
+},
+{
+"t": 13.85,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "22:Badge:",
+"px": 7268,
+"bbox_a": [
+398,
+674,
+614,
+752
+],
+"bbox_b": [
+362,
+650,
+486,
+794
+],
+"allowed": false
+},
+{
+"t": 13.95,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "22:Badge:",
+"px": 5856,
+"bbox_a": [
+406,
+668,
+606,
+740
+],
+"bbox_b": [
+360,
+644,
+482,
+786
+],
+"allowed": false
+},
+{
+"t": 14.05,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "22:Badge:",
+"px": 4036,
+"bbox_a": [
+420,
+664,
+592,
+728
+],
+"bbox_b": [
+356,
+638,
+476,
+778
+],
+"allowed": false
+},
+{
+"t": 14.15,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "22:Badge:",
+"px": 432,
+"bbox_a": [
+418,
+656,
+594,
+720
+],
+"bbox_b": [
+392,
+660,
+434,
+720
+],
+"allowed": false
+},
+{
+"t": 15.95,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "29:Badge:",
+"px": 464,
+"bbox_a": [
+422,
+552,
+602,
+618
+],
+"bbox_b": [
+568,
+520,
+612,
+572
+],
+"allowed": false
+},
+{
+"t": 16.05,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "29:Badge:",
+"px": 4796,
+"bbox_a": [
+424,
+548,
+604,
+614
+],
+"bbox_b": [
+522,
+468,
+664,
+632
+],
+"allowed": false
+},
+{
+"t": 16.15,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "29:Badge:",
+"px": 4780,
+"bbox_a": [
+424,
+544,
+604,
+610
+],
+"bbox_b": [
+522,
+462,
+666,
+630
+],
+"allowed": false
+},
+{
+"t": 16.25,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "29:Badge:",
+"px": 3444,
+"bbox_a": [
+426,
+540,
+606,
+606
+],
+"bbox_b": [
+538,
+472,
+656,
+608
+],
+"allowed": false
+},
+{
+"t": 16.35,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "29:Badge:",
+"px": 3200,
+"bbox_a": [
+426,
+536,
+606,
+602
+],
+"bbox_b": [
+542,
+470,
+656,
+602
+],
+"allowed": false
+},
+{
+"t": 16.45,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "29:Badge:",
+"px": 3344,
+"bbox_a": [
+428,
+534,
+608,
+598
+],
+"bbox_b": [
+540,
+462,
+662,
+604
+],
+"allowed": false
+},
+{
+"t": 16.55,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "29:Badge:",
+"px": 3340,
+"bbox_a": [
+428,
+530,
+610,
+596
+],
+"bbox_b": [
+542,
+458,
+664,
+600
+],
+"allowed": false
+},
+{
+"t": 16.65,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "29:Badge:",
+"px": 3148,
+"bbox_a": [
+430,
+528,
+610,
+592
+],
+"bbox_b": [
+544,
+456,
+666,
+596
+],
+"allowed": false
+},
+{
+"t": 16.75,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "28:Icon:hf:underground_parking",
+"px": 40,
+"bbox_a": [
+432,
+524,
+612,
+590
+],
+"bbox_b": [
+390,
+272,
+692,
+518
+],
+"allowed": false
+},
+{
+"t": 16.75,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "29:Badge:",
+"px": 3064,
+"bbox_a": [
+432,
+524,
+612,
+590
+],
+"bbox_b": [
+548,
+452,
+668,
+594
+],
+"allowed": false
+},
+{
+"t": 16.85,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "28:Icon:hf:underground_parking",
+"px": 88,
+"bbox_a": [
+432,
+522,
+612,
+586
+],
+"bbox_b": [
+390,
+270,
+692,
+518
+],
+"allowed": false
+},
+{
+"t": 16.85,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "29:Badge:",
+"px": 2992,
+"bbox_a": [
+432,
+522,
+612,
+586
+],
+"bbox_b": [
+548,
+450,
+670,
+590
+],
+"allowed": false
+},
+{
+"t": 16.95,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "28:Icon:hf:underground_parking",
+"px": 132,
+"bbox_a": [
+432,
+520,
+612,
+584
+],
+"bbox_b": [
+390,
+270,
+692,
+518
+],
+"allowed": false
+},
+{
+"t": 16.95,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "29:Badge:",
+"px": 2912,
+"bbox_a": [
+432,
+520,
+612,
+584
+],
+"bbox_b": [
+550,
+448,
+672,
+588
+],
+"allowed": false
+},
+{
+"t": 17.05,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "28:Icon:hf:underground_parking",
+"px": 188,
+"bbox_a": [
+434,
+518,
+614,
+582
+],
+"bbox_b": [
+390,
+270,
+692,
+518
+],
+"allowed": false
+},
+{
+"t": 17.05,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "29:Badge:",
+"px": 2880,
+"bbox_a": [
+434,
+518,
+614,
+582
+],
+"bbox_b": [
+552,
+446,
+674,
+586
+],
+"allowed": false
+},
+{
+"t": 17.15,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "28:Icon:hf:underground_parking",
+"px": 272,
+"bbox_a": [
+434,
+516,
+614,
+580
+],
+"bbox_b": [
+390,
+270,
+692,
+516
+],
+"allowed": false
+},
+{
+"t": 17.15,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "29:Badge:",
+"px": 2836,
+"bbox_a": [
+434,
+516,
+614,
+580
+],
+"bbox_b": [
+554,
+444,
+674,
+584
+],
+"allowed": false
+},
+{
+"t": 17.25,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "28:Icon:hf:underground_parking",
+"px": 372,
+"bbox_a": [
+436,
+514,
+616,
+580
+],
+"bbox_b": [
+390,
+270,
+692,
+516
+],
+"allowed": false
+},
+{
+"t": 17.25,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "29:Badge:",
+"px": 2792,
+"bbox_a": [
+436,
+514,
+616,
+580
+],
+"bbox_b": [
+554,
+442,
+676,
+584
+],
+"allowed": false
+},
+{
+"t": 17.35,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "28:Icon:hf:underground_parking",
+"px": 376,
+"bbox_a": [
+436,
+514,
+616,
+578
+],
+"bbox_b": [
+390,
+270,
+692,
+516
+],
+"allowed": false
+},
+{
+"t": 17.35,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "29:Badge:",
+"px": 2748,
+"bbox_a": [
+436,
+514,
+616,
+578
+],
+"bbox_b": [
+556,
+442,
+676,
+582
+],
+"allowed": false
+},
+{
+"t": 17.45,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "28:Icon:hf:underground_parking",
+"px": 500,
+"bbox_a": [
+436,
+512,
+616,
+578
+],
+"bbox_b": [
+390,
+270,
+692,
+518
+],
+"allowed": false
+},
+{
+"t": 17.45,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "29:Badge:",
+"px": 2760,
+"bbox_a": [
+436,
+512,
+616,
+578
+],
+"bbox_b": [
+556,
+440,
+678,
+582
+],
+"allowed": false
+},
+{
+"t": 17.55,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "28:Icon:hf:underground_parking",
+"px": 532,
+"bbox_a": [
+436,
+512,
+616,
+578
+],
+"bbox_b": [
+390,
+270,
+692,
+518
+],
+"allowed": false
+},
+{
+"t": 17.55,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "29:Badge:",
+"px": 2724,
+"bbox_a": [
+436,
+512,
+616,
+578
+],
+"bbox_b": [
+556,
+440,
+678,
+580
+],
+"allowed": false
+},
+{
+"t": 17.65,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "28:Icon:hf:underground_parking",
+"px": 488,
+"bbox_a": [
+436,
+510,
+616,
+576
+],
+"bbox_b": [
+390,
+270,
+690,
+516
+],
+"allowed": false
+},
+{
+"t": 17.65,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "29:Badge:",
+"px": 2692,
+"bbox_a": [
+436,
+510,
+616,
+576
+],
+"bbox_b": [
+556,
+438,
+678,
+580
+],
+"allowed": false
+},
+{
+"t": 36.15,
+"type": "overlap",
+"a": "54:Icon:hf:timer",
+"b": "55:YearText:8 MIN",
+"px": 1588,
+"bbox_a": [
+218,
+246,
+476,
+568
+],
+"bbox_b": [
+460,
+348,
+922,
+478
+],
+"allowed": false
+}
+],
+"summary": [
+{
+"type": "margin",
+"a": "3:Label:China",
+"b": null,
+"t0": 2.25,
+"t1": 2.95,
+"n": 8,
+"allowed": false,
+"max_out": [
+38,
+-856,
+-679,
+-682
+]
+},
+{
+"type": "margin",
+"a": "2:Label:Japan",
+"b": null,
+"t0": 2.55,
+"t1": 2.95,
+"n": 5,
+"allowed": false,
+"max_out": [
+-856,
+28,
+-807,
+-554
+]
+},
+{
+"type": "overlap",
+"a": "0:Cutout:South Korea/label",
+"b": "5:Icon:hf:siren",
+"t0": 3.25,
+"t1": 3.35,
+"n": 2,
+"allowed": false,
+"max_px": 1644
+},
+{
+"type": "overlap",
+"a": "0:Cutout:South Korea/label",
+"b": "7:Icon:hf:shelter_sign",
+"t0": 5.75,
+"t1": 6.95,
+"n": 13,
+"allowed": false,
+"max_px": 4072
+},
+{
+"type": "overlap",
+"a": "0:Cutout:South Korea/label",
+"b": "9:YearText:<function cnt at 0x7f7",
+"t0": 6.75,
+"t1": 7.15,
+"n": 5,
+"allowed": false,
+"max_px": 7356
+},
+{
+"type": "overlap",
+"a": "7:Icon:hf:shelter_sign",
+"b": "9:YearText:<function cnt at 0x7f7",
+"t0": 6.75,
+"t1": 6.95,
+"n": 3,
+"allowed": false,
+"max_px": 22128
+},
+{
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "22:Badge:",
+"t0": 13.75,
+"t1": 14.15,
+"n": 5,
+"allowed": false,
+"max_px": 7268
+},
+{
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "29:Badge:",
+"t0": 15.95,
+"t1": 17.65,
+"n": 18,
+"allowed": false,
+"max_px": 4796
+},
+{
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "28:Icon:hf:underground_parking",
+"t0": 16.75,
+"t1": 17.65,
+"n": 10,
+"allowed": false,
+"max_px": 532
+},
+{
+"type": "overlap",
+"a": "54:Icon:hf:timer",
+"b": "55:YearText:8 MIN",
+"t0": 36.15,
+"t1": 36.15,
+"n": 1,
+"allowed": false,
+"max_px": 1588
+}
+]
+}

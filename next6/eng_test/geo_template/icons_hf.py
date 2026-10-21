@@ -7,6 +7,12 @@ Nothing changes unless you call enable():
     icons_hf.enable(override={"bunker2": "bunker"})   # optional: make an existing vector name draw the PNG instead
 Draw contract (same as vector ICONS): fn(cv, r, t, al, **kw), origin = icon centre, longest side = 2*r px.
 kw: shadow=True (soft contact drop shadow like GGT props), shadow_a=0.45, anchor="center"|"bottom", tilt=deg, glow=None|(r,g,b)
+
+Free 3D icon library (assets/icon_lib, Fluent 3D MIT + 3dicons CC0; search with assets/icon_lib/find.py):
+    icons_hf.enable_lib()                     # registers K.ICONS["lib:police_car_light"], "lib:3dicons/clock", ... (all catalog icons)
+    K.Icon(2.0, 5.0, "lib:money_bag", pos, size=120)
+    icons_hf.enable_lib(override={"siren": "police_car_light"})   # make an existing name draw a library PNG
+    icons_hf.lib_path("water_wave")           # absolute png path (bare names prefer the fluent source)
 """
 import os,json,math,skia
 D=os.path.join(os.path.dirname(os.path.abspath(__file__)),"assets","icons_hf")
@@ -14,9 +20,15 @@ _IMG={}
 def names():
     m=json.load(open(os.path.join(D,"manifest.json")))
     return [k for k,v in m["icons"].items() if v.get("status")=="ok"]
+LIB=os.path.join(os.path.dirname(os.path.abspath(__file__)),"assets","icon_lib")
+def _lib():
+    import importlib.util
+    sp=importlib.util.spec_from_file_location("icon_lib_find",os.path.join(LIB,"find.py")); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+def lib_path(name): return _lib().path(name)
 def img(name):
     if name not in _IMG:
-        _IMG[name]=skia.Image.MakeFromEncoded(skia.Data.MakeFromFileName(os.path.join(D,f"{name}.png")))
+        p=name if os.path.isabs(name) else os.path.join(D,f"{name}.png")
+        _IMG[name]=skia.Image.MakeFromEncoded(skia.Data.MakeFromFileName(p))
     return _IMG[name]
 def draw(cv,r,t,al,name,shadow=True,shadow_a=0.45,anchor="center",tilt=0.0,glow=None,**_):
     im=img(name); w,h=im.width(),im.height(); s=2*r/max(w,h); dw,dh=w*s,h*s
@@ -39,3 +51,13 @@ def enable(override=None,prefix="hf:"):
     for n in names(): K.ICONS[prefix+n]=_mk(n)
     for vec,png in (override or {}).items(): K.ICONS[vec]=_mk(png)
     return sorted(prefix+n for n in names())
+def enable_lib(override=None,prefix="lib:"):
+    """Register every assets/icon_lib icon as K.ICONS[prefix+name] and K.ICONS[prefix+source/name]. Opt-in; nothing changes unless called."""
+    import ggt_kit as K
+    F=_lib(); out=[]
+    for e in sorted(F.icons(),key=lambda e:e["source"]!="fluent"):      # fluent wins the bare name
+        ap=os.path.join(LIB,e["path"]); full=prefix+e["source"]+"/"+e["name"]
+        K.ICONS[full]=_mk(ap); out.append(full)
+        if prefix+e["name"] not in K.ICONS: K.ICONS[prefix+e["name"]]=_mk(ap)
+    for vec,name in (override or {}).items(): K.ICONS[vec]=_mk(F.path(name))
+    return out

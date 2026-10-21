@@ -6,13 +6,13 @@ DashMeasure) are split out as separate text elements. check(...) flags: text ove
 import math, numpy as np, skia
 import gt
 from gt import M, W, H
-TEXT={"Label","SerifText","YearText","BigTag","GStamp","Tag","Counter","BigNum","Stamp"}
-ICON={"Icon","FlagChar","Face","Prop","Swarm"}
+TEXT={"Pill","Label","SerifText","YearText","BigTag","GStamp","Tag","Counter","BigNum","Stamp"}
+ICON={"Badge","NoSign","FlagBadge","Icon","FlagChar","Face","Prop","Swarm"}
 LINE={"OpenRing","Glow","Pulse","Arrow","DashMeasure"}
 SKIP={"Terr","Border","Inset","Custom","Globe"}
 SPLIT={"Cutout","DashMeasure","Route"}          # composite: their M.label calls become separate text elements
 SAFE=dict(l=0.05,r=0.95,t=0.065,b=0.80)  # Shorts UI-safe box (fractions of W/H): top bar, right/bottom UI
-REGION={"Cutout","Dots","Streets","Route","Marker","Ring","Dim","Fill","Highlight","Wipe"}   # map-anchored regions (not margin-checked)
+REGION={"NeonTerr","StreetLines","GlowRoute","SatDim","Cutout","Dots","Streets","Route","Marker","Ring","Dim","Fill","Highlight","Wipe"}   # map-anchored regions (not margin-checked)
 UNKNOWN=set()
 def kind(a):                 # every actor must be classified: unknown classes are boxed as icons (and listed in UNKNOWN) instead of silently skipped
     n=type(a).__name__

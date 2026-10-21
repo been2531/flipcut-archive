@@ -8,6 +8,11 @@ BASE = "/workspace"
 MAX_GIT = 49 * 1024 * 1024      # hard cap for any file in git
 MAX_IMG = 2 * 1024 * 1024       # images/sheets
 MAX_AUDIO = 2 * 1024 * 1024     # only sfx library audio
+# icon libraries: geo_template/assets/icon_lib (free 3D sets, small PNGs) + icons_hf_web (Higgsfield 4K web renders)
+ICON_LIB = "next6/eng_test/geo_template/assets/icon_lib/"
+HF_WEB = "next6/eng_test/geo_template/assets/icons_hf_web/"
+MAX_IMG_HFWEB = 25 * 1024 * 1024       # per 4K render
+HFWEB_BUDGET = 400 * 1024 * 1024       # total in git; beyond this -> skipped["too_big"] (move to a release tarball)
 TEXT_EXT = {"py","sh","js","mjs","mts","cjs","ts","tsx","md","json","txt","yaml","yml","toml",
             "cfg","ini","conf","csv","tsv","geojson","srt","vtt","ass","cuts","loud","html","css",
             "tmpl","jsonl","xml","svg"}
@@ -28,6 +33,7 @@ def ext(n): return n.rsplit(".",1)[-1].lower() if "." in n else ""
 def main(out_dir):
     now = time.time()
     git, vids, refs, skipped = [], [], [], {"secret_name":[], "secret_content":[], "too_big":[], "young":[]}
+    hfweb_bytes = 0
     for r in ROOTS:
         top = os.path.join(BASE, r)
         if not os.path.isdir(top): continue
@@ -64,6 +70,10 @@ def main(out_dir):
                 ok = False
                 if e in TEXT_EXT or f in ("Makefile","Dockerfile") or e in ("bak",) or re.search(r"\.(py|md|json|sh|mts|js)\.bak", f):
                     ok = sz <= MAX_GIT
+                elif e in IMG_EXT and rel.startswith(HF_WEB):
+                    if now - st.st_mtime < MIN_AGE: skipped["young"].append(rel); continue
+                    if sz > MAX_IMG_HFWEB or hfweb_bytes + sz > HFWEB_BUDGET: skipped["too_big"].append(rel); continue
+                    ok = True; hfweb_bytes += sz
                 elif e in IMG_EXT: ok = sz <= MAX_IMG
                 elif e in AUD_EXT: ok = ("/sfxlib/" in rel) and sz <= MAX_AUDIO
                 if not ok:

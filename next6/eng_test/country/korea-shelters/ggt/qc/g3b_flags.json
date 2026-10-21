@@ -1,0 +1,56 @@
+{
+"flags": [
+{
+"t": 13.85,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "21:Badge:",
+"px": 596,
+"bbox_a": [
+402,
+832,
+618,
+910
+],
+"bbox_b": [
+604,
+778,
+724,
+918
+],
+"allowed": false
+},
+{
+"t": 13.95,
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "21:Badge:",
+"px": 8,
+"bbox_a": [
+410,
+834,
+610,
+906
+],
+"bbox_b": [
+612,
+776,
+732,
+918
+],
+"allowed": false
+}
+],
+"summary": [
+{
+"type": "overlap",
+"a": "19:Pill:SEOUL",
+"b": "21:Badge:",
+"t0": 13.85,
+"t1": 13.95,
+"n": 2,
+"allowed": false,
+"max_px": 596
+}
+]
+}

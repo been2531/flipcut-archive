@@ -1,0 +1,292 @@
+[
+ {
+  "label": "siren",
+  "ref": "fluent/police_car_light",
+  "path": "fluent/emergency/police_car_light.png"
+ },
+ {
+  "label": "alarm",
+  "ref": "fluent/alarm_clock",
+  "path": "fluent/emergency/alarm_clock.png"
+ },
+ {
+  "label": "clock",
+  "ref": "3dicons/clock",
+  "path": "3dicons/tech/clock.png"
+ },
+ {
+  "label": "hourglass",
+  "ref": "fluent/hourglass_not_done",
+  "path": "fluent/tech/hourglass_not_done.png"
+ },
+ {
+  "label": "pin",
+  "ref": "fluent/round_pushpin",
+  "path": "fluent/documents/round_pushpin.png"
+ },
+ {
+  "label": "map pin",
+  "ref": "3dicons/map_pin",
+  "path": "3dicons/symbols/map_pin.png"
+ },
+ {
+  "label": "globe",
+  "ref": "fluent/globe_showing_asia_australia",
+  "path": "fluent/nature/globe_showing_asia_australia.png"
+ },
+ {
+  "label": "world map",
+  "ref": "fluent/world_map",
+  "path": "fluent/documents/world_map.png"
+ },
+ {
+  "label": "cruise ship",
+  "ref": "fluent/passenger_ship",
+  "path": "fluent/transport/passenger_ship.png"
+ },
+ {
+  "label": "ship",
+  "ref": "fluent/ship",
+  "path": "fluent/transport/ship.png"
+ },
+ {
+  "label": "anchor",
+  "ref": "fluent/anchor",
+  "path": "fluent/water/anchor.png"
+ },
+ {
+  "label": "plane",
+  "ref": "fluent/airplane",
+  "path": "fluent/transport/airplane.png"
+ },
+ {
+  "label": "train",
+  "ref": "fluent/high_speed_train",
+  "path": "fluent/transport/high_speed_train.png"
+ },
+ {
+  "label": "metro",
+  "ref": "fluent/metro",
+  "path": "fluent/transport/metro.png"
+ },
+ {
+  "label": "bus",
+  "ref": "fluent/bus",
+  "path": "fluent/transport/bus.png"
+ },
+ {
+  "label": "car",
+  "ref": "fluent/automobile",
+  "path": "fluent/transport/automobile.png"
+ },
+ {
+  "label": "coin",
+  "ref": "fluent/coin",
+  "path": "fluent/money/coin.png"
+ },
+ {
+  "label": "money bag",
+  "ref": "fluent/money_bag",
+  "path": "fluent/money/money_bag.png"
+ },
+ {
+  "label": "banknote",
+  "ref": "fluent/dollar_banknote",
+  "path": "fluent/money/dollar_banknote.png"
+ },
+ {
+  "label": "chart up",
+  "ref": "fluent/chart_increasing",
+  "path": "fluent/documents/chart_increasing.png"
+ },
+ {
+  "label": "chart down",
+  "ref": "fluent/chart_decreasing",
+  "path": "fluent/documents/chart_decreasing.png"
+ },
+ {
+  "label": "document",
+  "ref": "fluent/page_facing_up",
+  "path": "fluent/documents/page_facing_up.png"
+ },
+ {
+  "label": "scroll",
+  "ref": "fluent/scroll",
+  "path": "fluent/documents/scroll.png"
+ },
+ {
+  "label": "newspaper",
+  "ref": "fluent/newspaper",
+  "path": "fluent/documents/newspaper.png"
+ },
+ {
+  "label": "office",
+  "ref": "fluent/office_building",
+  "path": "fluent/buildings/office_building.png"
+ },
+ {
+  "label": "house",
+  "ref": "fluent/house",
+  "path": "fluent/buildings/house.png"
+ },
+ {
+  "label": "houses",
+  "ref": "fluent/houses",
+  "path": "fluent/buildings/houses.png"
+ },
+ {
+  "label": "factory",
+  "ref": "fluent/factory",
+  "path": "fluent/buildings/factory.png"
+ },
+ {
+  "label": "hospital",
+  "ref": "fluent/hospital",
+  "path": "fluent/emergency/hospital.png"
+ },
+ {
+  "label": "bank",
+  "ref": "fluent/bank",
+  "path": "fluent/money/bank.png"
+ },
+ {
+  "label": "landmark",
+  "ref": "fluent/classical_building",
+  "path": "fluent/buildings/classical_building.png"
+ },
+ {
+  "label": "bridge",
+  "ref": "fluent/bridge_at_night",
+  "path": "fluent/buildings/bridge_at_night.png"
+ },
+ {
+  "label": "warning",
+  "ref": "fluent/warning",
+  "path": "fluent/emergency/warning.png"
+ },
+ {
+  "label": "no entry",
+  "ref": "fluent/no_entry",
+  "path": "fluent/emergency/no_entry.png"
+ },
+ {
+  "label": "construction",
+  "ref": "fluent/construction",
+  "path": "fluent/emergency/construction.png"
+ },
+ {
+  "label": "water wave",
+  "ref": "fluent/water_wave",
+  "path": "fluent/water/water_wave.png"
+ },
+ {
+  "label": "droplet",
+  "ref": "fluent/droplet",
+  "path": "fluent/water/droplet.png"
+ },
+ {
+  "label": "cloud",
+  "ref": "fluent/cloud",
+  "path": "fluent/weather/cloud.png"
+ },
+ {
+  "label": "rain",
+  "ref": "fluent/cloud_with_rain",
+  "path": "fluent/weather/cloud_with_rain.png"
+ },
+ {
+  "label": "tornado",
+  "ref": "fluent/tornado",
+  "path": "fluent/weather/tornado.png"
+ },
+ {
+  "label": "lightning",
+  "ref": "fluent/high_voltage",
+  "path": "fluent/weather/high_voltage.png"
+ },
+ {
+  "label": "fire",
+  "ref": "fluent/fire",
+  "path": "fluent/emergency/fire.png"
+ },
+ {
+  "label": "tree",
+  "ref": "fluent/deciduous_tree",
+  "path": "fluent/nature/deciduous_tree.png"
+ },
+ {
+  "label": "mountain",
+  "ref": "fluent/snow_capped_mountain",
+  "path": "fluent/nature/snow_capped_mountain.png"
+ },
+ {
+  "label": "volcano",
+  "ref": "fluent/volcano",
+  "path": "fluent/nature/volcano.png"
+ },
+ {
+  "label": "person",
+  "ref": "fluent/person_standing",
+  "path": "fluent/people/person_standing.png"
+ },
+ {
+  "label": "family",
+  "ref": "fluent/people_hugging",
+  "path": "fluent/people/people_hugging.png"
+ },
+ {
+  "label": "crowd",
+  "ref": "fluent/busts_in_silhouette",
+  "path": "fluent/people/busts_in_silhouette.png"
+ },
+ {
+  "label": "phone",
+  "ref": "fluent/mobile_phone",
+  "path": "fluent/tech/mobile_phone.png"
+ },
+ {
+  "label": "magnifier",
+  "ref": "fluent/magnifying_glass_tilted_left",
+  "path": "fluent/tech/magnifying_glass_tilted_left.png"
+ },
+ {
+  "label": "shield",
+  "ref": "3dicons/shield",
+  "path": "3dicons/emergency/shield.png"
+ },
+ {
+  "label": "lock",
+  "ref": "fluent/locked",
+  "path": "fluent/tech/locked.png"
+ },
+ {
+  "label": "check",
+  "ref": "fluent/check_mark_button",
+  "path": "fluent/symbols/check_mark_button.png"
+ },
+ {
+  "label": "cross",
+  "ref": "fluent/cross_mark",
+  "path": "fluent/symbols/cross_mark.png"
+ },
+ {
+  "label": "ambulance",
+  "ref": "fluent/ambulance",
+  "path": "fluent/emergency/ambulance.png"
+ },
+ {
+  "label": "package",
+  "ref": "fluent/package",
+  "path": "fluent/documents/package.png"
+ },
+ {
+  "label": "satellite",
+  "ref": "fluent/satellite",
+  "path": "fluent/tech/satellite.png"
+ },
+ {
+  "label": "idea",
+  "ref": "fluent/light_bulb",
+  "path": "fluent/tech/light_bulb.png"
+ }
+]

@@ -1,143 +1,154 @@
-"""korea-shelters — GGT build (2026-10-21): the GeoGlobeTales look matched in research1021/replica (tilted flat satellite map with roll,
-fitted ggt2 LUT grade + destreak preclean, floating flag cut-out, wipe-reveal flag fill, Playfair Display SC map lettering on the
-parchment beat, illustrated props at replica sizes, big serif numbers, GGT captions) + FlipCut data: every civil-defence shelter in the
-official safekorea 2017 snapshot (17,103), the real OSM walk to the nearest shelter, sharp vector street close-up.
-Voice: Supertonic M1, ONE continuous read at 0.97x (tts_cont/take_0.97_1.wav), split at mid-pauses into tts/<L>_c.wav (gaps 0)."""
+"""korea-shelters — GGT playbook build ggt3 (2026-10-21 KST), research1021/GGT_PLAYBOOK.md + ref_T2muEW1Jn3M/ZOOM.md:
+ONE continuous camera on one bright satellite map (0 cuts: zoom-throughs and pans only), a new element every 2-4 s, neon territory edge with the
+rest dimmed, two icon families only (3D props from geo_template/assets/icons_hf, made with the built-in image generator, + white-disc badges / red
+prohibited slash), round flag badge with pulse rings, thick glowing route with a walking avatar on the close zoom (~2.4-2.8 km frame, darkened
+Sentinel-2 + white OSM road lines, camera always moving), white bold labels / pills, 2-4-word captions at 0.70H, sans count-ups.
+Kept from ggt2: waving coastline-fitted Taegukgi cut-out, BMNG + S2 seam-free land (preclean v5), loop to the opening view.
+Data: safekorea civil-defence shelters 2017 snapshot (17,103); real OSM walk to the nearest shelter (610 m). Voice: Supertonic M1 (L01 lead trimmed 0.30 s)."""
 import sys,os,json,math,numpy as np
 sys.path.insert(0,"/workspace/next6/eng_test/geo_template")
-import gt, ggt_kit as K, props as PR, skia, kflag
+import gt, ggt_kit as K, props as PR, skia, kflag, icons_hf, ggt_kit2 as K2
 HERE=os.path.dirname(os.path.abspath(__file__)); EPD=os.path.dirname(HERE)
 K.make_lut_grade("ggt2","ggt","/workspace/next6/eng_test/research1021/replica/fit/lut_ggt2.json")
 gt.M.set_grade("ggt2")
-if os.environ.get("KPRECLEAN","1")!="0":   # destreak (replica pass 9) + pass 10 seam-free land (NASA Blue Marble NG, public domain) on layers z<=9
+if os.environ.get("KPRECLEAN","1")!="0":
     _pc=dict(chroma=4.0,sea=0.008,sea_px=40,dither=0.5,land_destripe=0.85)
     if os.environ.get("KLAND","bmng")=="bmng": _pc.update(land_src="bmng",land_match=float(os.environ.get("KLMATCH","1.0")),land_detail=float(os.environ.get("KLDETAIL","1.0")))
     if os.environ.get("KLLAYERS","all")!="all": _pc.update(land_layers=os.environ["KLLAYERS"])
     gt.M.set_preclean(_pc)
-from gt import M,Cutout,Label,Pulse,Glow,run,W,H
-from clean import Dots,Ring,Marker,Streets,Route
+from gt import M,Cutout,Label,Pulse,run,W,H
+from clean import Dots,Ring,Streets
 from epkit import Timeline
-K.set_captions("ggt",size=46)
-_GF="/usr/share/fonts/truetype/sand-box/google/Playfair Display SC/"
-K.set_serif(_GF+"PlayfairDisplaySC-Bold.ttf",0.66,_GF+"PlayfairDisplaySC-Regular.ttf",0.74)
-for n in ("Dots","Marker","Ring","Streets","Route"): K.ROLL_SHAPES.add(n)          # geo-projected actors ride the rotated map card
-# ---------------------------------------------------------------- timing (continuous take, no inserted gaps)
-TLK=dict(gaps={},default_gap=0.0,head=0.0,tail=0.45)
+icons_hf.enable()
+K.set_captions("ggt",size=38,yc=0.70)                        # R18: small white sans, 2-4 words, 0.70H
+for n in ("Dots","Ring","NeonTerr","StreetLines","GlowRoute","SatDim"): K.ROLL_SHAPES.add(n)
+class SatDim(gt.Actor):
+    """darkens the satellite only (map layer, under every overlay) for the close zoom (ZOOM.md: 30-45 %)"""
+    z=1
+    def __init__(s,t0,t1,amount,**kw): super().__init__(t0,t1,**kw); s.amount=amount
+    def draw(s,cv,view,t):
+        a=K._keys(s.amount,t,s.tl,0.0)
+        if a>0.003: cv.drawColor(PR.C((8,10,16),a))
+# ---------------------------------------------------------------- timing: continuous take; tail 2.3 s so the VO ends ~2.3 s before the loop point (R5)
+TLK=dict(gaps={},default_gap=0.0,head=0.0,tail=2.3)
 TL=Timeline(HERE,**TLK)
 a=lambda L,d=0.0:TL.a(L)+d; b=lambda L,d=0.0:TL.b(L)+d; w=lambda L,i,d=0.0:TL.w(L,i)+d; TOT=TL.total
-# ---------------------------------------------------------------- data (official): safekorea civil-defence shelters, 2017-10 snapshot
-SH=np.load(f"{EPD}/data/shelters_2017.npy"); SHLL=SH[:,:2]; CAT=SH[:,2].astype(int)   # 0 apartment, 1 building basement, 2 subway, 3 other
-NSH=len(SHLL)
+# ---------------------------------------------------------------- data
+SH=np.load(f"{EPD}/data/shelters_2017.npy"); SHLL=SH[:,:2]; CAT=SH[:,2].astype(int); NSH=len(SHLL)
 USER=(126.983,37.5546); SEOUL=(126.978,37.566)
 _d=np.hypot((SHLL[:,0]-USER[0])*111320*math.cos(math.radians(USER[1])),(SHLL[:,1]-USER[1])*111320); NEAR=tuple(SHLL[_d.argmin()])
 STR=Streets(0,0,f"{EPD}/data/osm_user.osm"); RPTS,RLEN=STR.route(USER,NEAR); WALK=max(1,round(RLEN/80)); RLEN_R=int(round(RLEN/10)*10)
-_rx=[p[0] for p in RPTS]; _ry=[p[1] for p in RPTS]; _cx,_cy=(min(_rx)+max(_rx))/2,(min(_ry)+max(_ry))/2
-_wm=(max(_rx)-min(_rx))*88000; _hm=(max(_ry)-min(_ry))*111000; _s=min(W*0.62/_wm,H*0.30/_hm)*5051000
-STREET=(_cx,_cy-0.0004,_s*0.85)
 KOR=M.BYISO["KOR"]["rings"]
-F=lambda n:K.flag(n)
-# ---------------------------------------------------------------- props as GGT icons (size = on-screen width px; replica props 190-300 px)
-def _prop(fn,yb=0.45,hk=0.5,**pk):
-    def ic(cv,r,t,al,**kw): getattr(PR,fn)(cv,0,r*yb,r*hk,t,al,**{**pk,**kw})
-    return ic
-def ic_bag(cv,r,t,al):
-    s=r*0.5; p=PR.rrect(-s*0.8,-s*0.55,s*0.8,s*0.95,s*0.12); PR.contact(cv,0,s*0.95,s*0.8,al); PR.body(cv,p,(232,70,90),al,r=s)
-    h=skia.Path(); h.moveTo(-s*0.38,-s*0.5); h.cubicTo(-s*0.38,-s*1.15,s*0.38,-s*1.15,s*0.38,-s*0.5); cv.drawPath(h,PR.P(PR.INK,al,stroke=s*0.13))
-def ic_phone(cv,r,t,al,t_tiles=(0.3,0.6,0.9)):
-    def scr(c,sw,sh):
-        c.drawRect(skia.Rect(0,0,sw,sh),PR.P((226,236,224),al))
-        for i in range(6): c.drawLine(0,sh*(0.18+0.15*i),sw,sh*(0.1+0.17*i),PR.P((255,255,255),al,stroke=sw*0.05))
-        for j,(tt,col,fg,L) in enumerate(zip(t_tiles,((3,199,90),(254,229,0),(60,90,250)),((255,255,255),(40,30,20),(255,255,255)),"NKT")):
-            k=gt.clamp(gt.spring(t-tt,k=16,z=0.5),0,1.2) if t>=tt else 0
-            if k<=0: continue
-            x=sw*0.5; y=sh*(0.24+0.27*j); z=sw*0.30*k
-            c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x-z,y-z,x+z,y+z),z*0.28,z*0.28),PR.P(col,al))
-            f=skia.Font(K._tf("Roboto",900),z*1.2); tw=f.measureText(L); c.drawString(L,x-tw/2,y+z*0.43,f,PR.P(fg,al))
-    PR.phone(cv,0,0,r*0.5,t,al,screen=scr)
-K.ICONS.update(siren=_prop("siren",0.42,0.36),shelter=_prop("shelter",0.6,0.42),bunker=_prop("bunker",0.15,0.42),tree=_prop("tree",0.6,0.35),
-               tower=_prop("tower",1.0,0.55),train=_prop("train",0.15,0.30),window=_prop("window",0.0,0.45),calendar=_prop("calendar",0.0,0.45),
-               clock=_prop("clockp",0.0,0.48),magnifier=_prop("magnifier",-0.1,0.40),pin=_prop("mappin",0.62,0.21,icon="shelter"),
-               xmark=_prop("xmark",0.0,0.5),bag=ic_bag,phone=ic_phone)
-# ---------------------------------------------------------------- camera: hard-cut shots (GGT) + roll on the wide satellite shots
-WIDE=(127.9,36.5,1500)          # loop view: East Asia, Korea centred (frame 0 == last frame)
-NAT=(127.75,36.05,6400)
-CITY=(126.985,37.548,42000)
-PARCH=(128.6,36.3,3900)
-SHOTS=[dict(t0=0.0,style="sat",keys=[(0.0,*WIDE),(1.0,127.85,36.3,3500),(b("L01",0.0),127.85,36.3,3900),(a("L02",0.5),*NAT[:2],5600),(b("L02"),*NAT[:2],6000)]),
-       dict(t0=a("L03",-0.03),style="sat",keys=[(a("L03",-0.03),*NAT),(b("L04"),NAT[0],NAT[1],7000)]),
-       dict(t0=a("L05",-0.03),style="sat",keys=[(a("L05",-0.03),126.99,37.548,30000),(w("L05",3),*CITY),(b("L05"),CITY[0],CITY[1],52000)]),
-       dict(t0=a("L07",-0.03),style="ggt",keys=[(a("L07",-0.03),*PARCH),(b("L08"),PARCH[0],PARCH[1],4300)]),
-       dict(t0=a("L09",-0.03),style="sat",keys=[(a("L09",-0.03),STREET[0],STREET[1],STREET[2]*0.8),(a("L10"),*STREET),(b("L10"),STREET[0],STREET[1],STREET[2]*1.04)]),
-       dict(t0=a("L11",-0.03),style="sat",keys=[(a("L11",-0.03),126.985,37.55,60000),(a("L11",1.2),*NAT[:2],7000),(b("L11"),*NAT[:2],6600)]),
-       dict(t0=a("L12",-0.03),style="sat",keys=[(a("L12",-0.03),127.5,36.2,2600),(TOT-0.5,*WIDE),(TOT,*WIDE)])]
-CUTS=[sh["t0"] for sh in SHOTS[1:]]
-cam=K.KeyCam(SHOTS)
-ROLL=[(0.0,-10.0),(a("L02",0.6),-4.0),(CUTS[0]-0.01,-4.0),(CUTS[0],0.0),(CUTS[-1]-0.01,0.0),(CUTS[-1],-4.0),(TOT-0.5,-10.0),(TOT,-10.0)]
+def km(k,lat=37.55): return W*6371.0*math.cos(math.radians(lat))/k      # frame width km -> view scale (px/rad)
+def pick(mask,r0=4.0,r1=11.0,ang0=0.0,n=3):
+    """n real shelters of one category around Seoul, spread by angle (for badge markers)"""
+    P=SHLL[mask]; dx=(P[:,0]-SEOUL[0])*88.2; dy=(P[:,1]-SEOUL[1])*111.0; r=np.hypot(dx,dy); an=np.degrees(np.arctan2(dy,dx))
+    out=[]
+    for k in range(n):
+        tgt=ang0+360*k/n; sc=np.abs(((an-tgt)+180)%360-180)+np.where((r>r0)&(r<r1),0,999)+np.abs(r-(r0+r1)/2)*2
+        out.append(tuple(P[sc.argmin()]))
+    return out
+# ---------------------------------------------------------------- ONE continuous camera (R7): zoom-throughs between beats, never static
+WIDE=(127.9,36.5,1500)                                        # loop view (frame 0 == last frame)
+NAT=(127.75,36.1)
+SEOUL40=(126.985,37.552,km(40)); D10=(126.983,37.556,km(10))
+_rc=[((RPTS[0][0]+RPTS[-1][0])/2,(RPTS[0][1]+RPTS[-1][1])/2)][0]
+CLOSE0=(USER[0]+0.0002,USER[1]+0.0006,km(2.7)); CLOSE1=(_rc[0],_rc[1]+0.0004,km(1.5)); CLOSE2=(_rc[0]-0.0002,_rc[1]+0.0006,km(1.15))   # 610 m route: closest frame ~1.15 km (>1 km, always moving)
+KEYS=[(0.0,*WIDE),(1.0,127.85,36.3,3400),(b("L01"),127.85,36.3,4300),(a("L02",0.6),*NAT,5600),(b("L02"),*NAT,6300),
+      (b("L03"),*NAT,7200),(b("L04",-0.4),127.6,36.5,8600),
+      (a("L05",0.9),127.0,37.56,km(70)),(w("L05",5),126.99,37.555,km(45)),(b("L05"),126.98,37.56,km(34)),
+      (a("L07",1.2),127.7,36.25,7400),(b("L07"),*NAT,6600),(w("L08",5),*NAT,6900),(b("L08"),127.7,36.15,7800),
+      (a("L09",0.35),127.05,37.5,km(120)),(w("L09",3),*SEOUL40),(w("L09",8,-0.1),*D10),(b("L09",0.25),*CLOSE0),
+      (a("L10",2.5),*CLOSE1),(b("L10"),*CLOSE2),
+      (a("L11",0.9),*D10),(w("L11",6),*SEOUL40),(b("L11"),*NAT,7800),
+      (b("L12"),127.85,36.3,4300),(TOT-0.25,*WIDE),(TOT,*WIDE)]
+cam=K.KeyCam([dict(t0=0.0,style="sat",keys=KEYS)])
+CUTS=[]
+ROLL=[(0.0,-10.0),(a("L02",0.6),-4.0),(a("L05",0.5),-1.5),(a("L09",0.6),0.0),(b("L10"),0.0),(b("L11"),-3.0),(b("L12"),-5.0),(TOT-0.25,-10.0),(TOT,-10.0)]
 # ---------------------------------------------------------------- actors
-A=[]
-LBL=dict(tf=K._tf("Roboto",800),track=0.0)
+A=[]; LBL=dict(tf=K._tf("Roboto",800),track=0.0); SANS=K._tf("Roboto",900)
+CYAN=(80,225,255); YEL=(255,214,40); RED=(235,45,50); GRN=(30,170,90); BLUE=(30,110,240)
 def cutkw(**kw):
-    kw.setdefault("thick",4); kw.setdefault("tex_tint",(0.87,0.84,0.72,0.15)); kw.setdefault("edge_w",3.0); kw.setdefault("edge_a",0.8)
+    kw.setdefault("thick",4); kw.setdefault("tex_tint",None); kw.setdefault("edge_w",3.0); kw.setdefault("edge_a",0.95)
     kw.setdefault("tex_fit","stretch"); kw.setdefault("label_tf",K._tf("Roboto",800)); kw.setdefault("label_track",0.0); return kw
-# S1 hook (L01-L02): floating flag of South Korea over the wide map, siren, then the flag drops onto the map: 'under your feet'
-KLIFT=float(os.environ.get("KLIFT","0"))      # 0: the flag's top face sits exactly on the Natural Earth 10m coastline (verified in qc/align_*.json)
-KCUT=Cutout(0.25,CUTS[0],KOR,label=("South Korea",44),label_late=True,label_dxy=(250,-15),label_leader=(0.72,0.18),minarea=0.05,
-            **cutkw(lift=KLIFT,thick=7,tex_tint=None,edge_w=3.0,edge_a=0.95,cloth=dict(amp=0.012,lam=0.5,freq=0.33,shade=0.21),scale=[(0.25,1.0),(w("L02",7,-0.1),1.0),(w("L02",7,0.05),1.06),(w("L02",7,0.3),1.0)]))
-KTEX=skia.Image.fromarray(kflag.for_cutout(KCUT,KOR,M.merc),colorType=skia.kRGBA_8888_ColorType)   # readable Taegukgi laid out on the land mass
-KCUT.tex=KTEX if os.environ.get("KFLAGTEX","1")!="0" else F("Flag_of_South_Korea"); KCUT.side=(110,110,118)
-A.append(KCUT)
-A.append(Label(0.6,b("L01",-0.15),"Japan",(133.9,34.9),size=44,**LBL)); A.append(Label(0.75,b("L01",-0.15),"China",(121.6,37.1),size=46,**LBL))
-A.append(K.Icon(w("L01",6,-0.1),b("L01",0.2),"siren",("scr",0.66,0.20),size=320,sound="popb",bob=0))
-A.append(K.FlagChar(0.9,b("L01",0.2),"Flag_of_South_Korea",("scr",0.27,0.205),size=260,face="eyes",arms=True,sound="boop"))   # GGT flag character reacting to the siren
+def big(t0,t1,txt,pos,sz,col=(255,255,255)):        # R20 heavy white sans number, scale slam
+    return K.YearText(t0,t1,txt,pos,[(t0,sz*1.18),(t0+0.25,sz),(t1,sz*1.03)],col=col,tf=SANS,shadow=0.6,bold=0.0)
+def prop(t0,t1,name,pos,px,**kw): return K.Icon(t0,t1,"hf:"+name,pos,size=px/2,bob=kw.pop("bob",2),**kw)
+# B1 hook L01-L02 (R1 R2): moving wide map -> waving Taegukgi cut-out, flag badge with pulse rings, siren prop, neon edge with the rest dimmed
+KCUT=Cutout(0.25,a("L03",-0.15),KOR,label=("South Korea",44),label_late=True,label_dxy=(250,-15),label_leader=(0.72,0.18),minarea=0.05,
+            **cutkw(lift=float(os.environ.get("KLIFT","0")),thick=7,cloth=dict(amp=0.012,lam=0.5,freq=0.33,shade=0.21),
+                    scale=[(0.25,1.0),(w("L02",7,-0.1),1.0),(w("L02",7,0.05),1.06),(w("L02",7,0.3),1.0)]))
+KTEX=skia.Image.fromarray(kflag.for_cutout(KCUT,KOR,M.merc),colorType=skia.kRGBA_8888_ColorType)
+KCUT.tex=KTEX; KCUT.side=(110,110,118); A.append(KCUT)
+A.append(K2.NeonTerr(0.25,a("L05",0.6),KOR,col=CYAN,dim=0.38,core=5,glow=32))
+A.append(Label(0.6,w("L01",8,0.0),"Japan",(133.9,34.9),size=44,**LBL)); A.append(Label(0.75,w("L01",8,0.0),"China",(121.6,37.1),size=46,**LBL))
+FLAG=K.flag("Flag_of_South_Korea")
+A.append(K2.FlagBadge(0.9,w("L02",7,-0.1),("scr",0.24,0.205),FLAG,size=140,crop=(0.5,0.5,0.95),maxr=1.85))
+A.append(prop(w("L01",6,-0.1),b("L01",-0.25),"siren",("scr",0.70,0.20),330,sound="popb"))
 A.append(Pulse(w("L01",6),a("L02",0.3),SEOUL,col=(255,70,60),maxr=170,speed=1.3))
-A.append(K.Icon(w("L02",7,0.15),CUTS[0],"shelter",("scr",0.25,0.36),size=240,sound="popb",bob=0))
-# S2 data (L03-L04): every real shelter lights up from Seoul + big count-up
+A.append(prop(w("L02",7,0.1),a("L03",-0.1),"shelter_sign",("scr",0.27,0.225),300,sound="popb"))
+# B2 data L03: every real shelter lights up + sans count-up + badge cluster on 4 cities
 def cnt(t,t0=a("L03",0.0),d=1.15): u=gt.eo(gt.clamp((t-t0)/d)); return f"{int(round(NSH*u)):,}"
-A.append(Dots(a("L03",-0.03),CUTS[1],SHLL,col=(255,214,60),r=2.3,reveal=1.0,order="radial",origin=SEOUL,
+A.append(Dots(a("L03",-0.1),a("L05",0.0),SHLL,col=YEL,r=2.3,reveal=1.0,order="radial",origin=SEOUL,
               alpha=[(a("L04",0.0),1.0),(a("L04",0.3),0.45),(b("L04",-0.2),0.45),(b("L04",0.0),1.0)]))
-A.append(K.YearText(a("L03",0.0),b("L03",0.15),cnt,("scr",0.5,0.205),[(a("L03",0.0),250),(b("L03",0.15),268)],col=(255,255,255),shadow=0.6,bold=0.02))
-A.append(K.Dim(a("L04",0.0),b("L04",0.0),0.45))
-A.append(K.Icon(w("L04",4,-0.15),b("L04"),"bunker",("scr",0.36,0.25),size=250,sound="popb",bob=0))
-A.append(K.Icon(w("L04",6,-0.25),b("L04"),"tree",("scr",0.66,0.235),size=300,sound="popb",bob=0))
-A.append(K.Icon(w("L04",1,0.0),b("L04"),"xmark",("scr",0.5,0.235),size=240,sound=None,bob=0))
-A.append(K.GStamp(w("L04",4,0.05),b("L04"),"NOPE",pos=("scr",0.5,0.43),size=150,rot=-9,big0=1.6,dur=0.22))
-# S3 Seoul (L05): category highlight + one prop each
-CATS=[(a("L05",0.0),w("L05",3,-0.1),CAT==0,"tower",(120,220,255)),(w("L05",3,-0.1),w("L05",6,-0.1),CAT==2,"train",(120,220,255)),(w("L05",6,-0.1),b("L05",0.0),CAT==1,"bag",(120,220,255))]
-A.append(Dots(CUTS[1],CUTS[2],SHLL,col=(255,214,60),r=2.0,reveal=0.01,order=None,hl=[(x0,x1,m) for x0,x1,m,_,_ in CATS],hl_col=(255,214,60),base_dim=0.25))
-for x0,x1,m,ic,_ in CATS: A.append(K.Icon(x0+0.02,x1,ic,("scr",0.5,0.215),size=230 if ic!="tower" else 200,sound="popb",bob=0))
-# S4 parchment (L07-L08): grey 'government sites only' -> flag wipe on 30 June 2023, three map apps on a phone
-A.append(K.Terr(CUTS[2],w("L08",5,0.1),KOR,col=(150,146,138),ow=2.4))
-A.append(K.Terr(w("L08",5,0.0),CUTS[3],KOR,tex=KTEX,ow=2.4,appear="wipe",dur=0.45,fill_from=(0.25,0.15),minarea=0.05))
-A.append(K.SerifText(CUTS[2]+0.15,CUTS[3],"SOUTH KOREA",(124.3,36.9),size=58,rot=-4))
-A.append(K.SerifText(CUTS[2]+0.25,CUTS[3],"JAPAN",(133.6,34.9),size=54,rot=8))
-A.append(K.Icon(w("L07",8,-0.25),w("L08",2,-0.2),"window",("scr",0.5,0.235),size=300,sound="popb",bob=0,ikw=dict(grey=0.6)))
-A.append(K.Icon(w("L08",2,-0.1),w("L08",4,-0.3),"calendar",("scr",0.5,0.225),size=220,sound="popb",bob=0,ikw=dict(month="JUN",day="30",year="2023")))
-A.append(K.YearText(w("L08",4,-0.05),w("L08",7,-0.05),"2023",[(w("L08",4,-0.05),"scr",0.5,0.22),(w("L08",7,-0.05),"scr",0.5,0.22)],[(w("L08",4,-0.05),330),(w("L08",7,-0.05),300)],bold=0.022))   # GGT big year reveal (replica '1493')
-_pt0=w("L08",7,0.0); A.append(K.Icon(_pt0,CUTS[3],"phone",("scr",0.5,0.255),size=300,sound="popb",bob=0,ikw=dict(t_tiles=(w("L08",10)-_pt0,w("L08",11)-_pt0,w("L08",14)-_pt0))))
-# S5 street (L09-L10): sharp OSM vector streets, search -> nearest real shelter, the walk
-STR.t0r,STR.t1r=CUTS[3],CUTS[4]; STR.kw["alpha"]=None; STR.alpha=[(CUTS[3],1.0),(CUTS[4],1.0)]
-A+=[STR,Dots(CUTS[3],CUTS[4],SHLL,col=(150,156,166),alpha=0.9,r=7.0,reveal=0.01,order=None),
-    Marker(a("L09",0.15),CUTS[4],USER,col=(30,110,240),r=20),
-    K.Icon(w("L09",3,-0.2),w("L09",8,0.1),"magnifier",("scr",0.5,0.215),size=210,sound="whoosh",bob=0),
-    Ring(w("L09",3,0.0),w("L09",8,0.0),USER,col=(30,110,240),maxr=240,period=0.9,n=2,width=5),
-    K.Icon(w("L09",8,-0.05),CUTS[4],"pin",NEAR,size=110,sound="ding",bob=0),
-    K.OpenRing(w("L09",8,0.1),a("L10",0.6),NEAR,r=95,col=(255,232,40),w=8),
-    Route(a("L10",0.1),CUTS[4],RPTS,dur=0.9,col=(30,110,240),w=14,label=f"{RLEN_R} m",label_t=w("L10",7,0.0)),
-    K.Icon(w("L10",11,-0.2),CUTS[4],"clock",("scr",0.33,0.215),size=200,sound="tick",bob=0,ikw=dict(turns=0.0)),
-    K.YearText(w("L10",11,-0.1),CUTS[4],f"{WALK} MIN",("scr",0.64,0.215),130,col=(24,30,44),bold=0.02)]
-# S6 national pull-back (L11): every shelter glows, pulses
-A+=[Dots(CUTS[4],CUTS[5],SHLL,col=(255,214,60),r=2.6,reveal=0.6,order="radial",origin=USER,alpha=[(CUTS[4],1.0),(b("L11",-0.2),1.0)]),
-    Pulse(a("L11",0.9),CUTS[5],SEOUL,col=(255,214,60),maxr=200,speed=1.0)]
-# S7 loop (L12): back to the opening view; siren flash for 'think fast', everything gone in the last 0.5 s
-A+=[K.Icon(w("L12",1,-0.1),TOT-0.55,"siren",("scr",0.5,0.20),size=320,sound="popb",bob=0),
-    Pulse(w("L12",1,0.0),TOT-0.55,SEOUL,col=(255,70,60),maxr=170,speed=1.3)]
-# ---------------------------------------------------------------- QC size refs (replica-measured: labels 38-46 px tall, props 190-300 px wide, big numbers ~226 px)
-REFS={"siren":("w",190),"shelter":("w",150),"bunker":("w",190),"tree":("w",120),"xmark":("w",150),"tower":("w",120),"train":("w",190),"bag":("w",150),
-      "window":("w",190),"calendar":("w",150),"phone":("w",150),"magnifier":("w",120),"clock":("w",120)}
+A.append(big(a("L03",0.1),b("L03",0.1),cnt,("scr",0.5,0.205),200))
+for i,(ll,nm) in enumerate([((126.98,37.57),"Seoul"),((127.38,36.35),"Daejeon"),((126.85,35.16),"Gwangju"),((129.07,35.18),"Busan")]):
+    A.append(K2.Badge(w("L03",3,-0.1)+0.14*i,b("L03",0.05),ll,glyph="shelter",col=GRN,size=120,sound="popb" if i==0 else None))
+# B3 negation L04 (R11): bunker + tree props, red prohibited slash over the bunker, rest dimmed
+A.append(K.Dim(a("L04",0.0),b("L04",0.0),0.40))
+A.append(prop(w("L04",4,-0.2),b("L04"),"bunker",("scr",0.36,0.27),340,bob=0))
+A.append(prop(w("L04",6,-0.25),b("L04"),"tree",("scr",0.69,0.255),300,bob=0))
+A.append(K2.NoSign(w("L04",4,0.12),b("L04"),("scr",0.36,0.27),size=360))
+# B4 Seoul L05: zoom-through to Seoul; per category a 3D prop + white-disc badges on real shelters of that category
+CATS=[(a("L05",0.0),w("L05",3,-0.1),CAT==0,"apartment",(255,140,40),0),(w("L05",3,-0.1),w("L05",6,-0.1),CAT==2,"subway_entrance",(40,130,240),40),
+      (w("L05",6,-0.1),b("L05",0.0),CAT==1,"underground_parking",(225,60,150),80)]
+A.append(Dots(a("L05",0.0),a("L07",0.3),SHLL,col=YEL,r=2.2,reveal=0.01,order=None,hl=[(x0,x1,m) for x0,x1,m,*_ in CATS],hl_col=YEL,base_dim=0.25))
+A.append(K2.Pill(a("L05",0.8),b("L05"),"SEOUL",SEOUL,bg=YEL,size=42))
+for x0,x1,m,ic,col,ang in CATS:
+    A.append(prop(x0+0.02,x1,ic,("scr",0.5,0.205),320 if ic!="apartment" else 300,sound="popb"))
+    for j,ll in enumerate(pick(m,10.0,18.0,ang)): A.append(K2.Badge(x0+0.25+0.12*j,x1,ll,glyph="down",col=col,size=120,sound=None))
+# B5 'government sites only' L07: pull back, Korea goes grey (neon edge grey), government badge + magnifier prop
+A.append(K2.NeonTerr(a("L07",0.0),w("L08",5,0.05),KOR,col=(200,200,206),dim=0.40,fill_a=0.30,core=4,glow=22,pulse=0.0))
+A.append(Dots(a("L07",0.0),w("L08",5,0.05),SHLL,col=(170,170,176),r=2.2,reveal=0.01,order=None,alpha=0.7))
+A.append(prop(w("L07",3,-0.15),b("L07",0.1),"magnifier",("scr",0.33,0.225),280))
+A.append(K2.Badge(w("L07",7,-0.15),b("L07",0.1),("scr",0.66,0.235),glyph="gov",col=(110,112,124),size=160,tail=False))
+# B6 date + apps L08: 'JUNE 30' pill, '2023' count-up, flag wipe + neon edge, phone hero prop with N / K / T badges
+A.append(K2.Pill(w("L08",2,-0.05),w("L08",6,-0.1),"JUNE 30",("scr",0.5,0.145),bg=(255,255,255),fg=RED,size=54))
+def yr(t,t0=w("L08",4,-0.1),d=0.6): u=gt.eo(gt.clamp((t-t0)/d)); return str(2013+int(round(10*u)))
+A.append(big(w("L08",4,-0.1),w("L08",6,-0.1),yr,("scr",0.5,0.245),210))
+A.append(K.Terr(w("L08",5,0.0),b("L08",0.2),KOR,tex=KTEX,ow=2.4,appear="wipe",dur=0.45,fill_from=(0.25,0.15),minarea=0.05))
+A.append(K2.NeonTerr(w("L08",5,0.0),a("L09",0.6),KOR,col=CYAN,dim=0.38,core=5,glow=32))
+A.append(prop(w("L08",6,0.0),b("L08",0.1),"phone_pin",("scr",0.37,0.27),500,sound="popb"))
+for L,(col,fg,ti) in zip("NKT",(((3,199,90),(255,255,255),10),((254,229,0),(40,30,20),11),((60,90,250),(255,255,255),14))):
+    A.append(K2.Badge(w("L08",ti,-0.08),b("L08",0.1),("scr",0.70,{"N":0.165,"K":0.255,"T":0.345}[L]),glyph=L,col=fg,disc=col,size=130,tail=False,sound="popb"))
+# B7 search L09: zoom-through Seoul 40 km -> 10 km (held S2) -> push to the close zoom; user badge, magnifier, nearest shelter pops
+A.append(Dots(a("L09",0.0),a("L11",1.0),SHLL,col=YEL,r=2.4,reveal=0.01,order=None,alpha=[(a("L09",0.0),0.9),(b("L09",-0.3),0.9),(b("L09",0.4),0.35),(b("L10"),0.35),(a("L11",0.8),0.9)]))
+A.append(K2.Badge(a("L09",0.6),a("L10",0.35),USER,glyph="person",col=BLUE,size=112,sound="popb"))
+A.append(Ring(w("L09",3,0.0),w("L09",8,0.0),USER,col=BLUE,maxr=200,period=0.9,n=2,width=5))
+A.append(prop(w("L09",3,-0.15),w("L09",8,-0.1),"magnifier",("scr",0.5,0.215),280,sound="whoosh"))
+A.append(K2.Badge(w("L09",8,-0.05),a("L11",0.7),NEAR,glyph="shelter",col=GRN,size=116,sound="ding"))
+A.append(K.OpenRing(w("L09",8,0.1),a("L10",0.3),NEAR,r=80,col=YEL,w=7))
+# B8 close zoom L10 (R9 R12, ZOOM.md): satellite darkened 42 %, white OSM roads, thick glowing route with a walking avatar, measures
+A.append(SatDim(b("L09",-0.7),a("L11",1.0),[(b("L09",-0.7),0.0),(b("L09",0.3),0.45),(b("L10"),0.45),(a("L11",0.9),0.0)]))
+A.append(K2.StreetLines(b("L09",-0.6),a("L11",0.9),f"{EPD}/data/osm_wide.osm",alpha=[(b("L09",-0.6),0.0),(b("L09",0.3),0.9),(b("L10"),0.9),(a("L11",0.8),0.0)]))
+A.append(K2.GlowRoute(a("L10",0.3),a("L11",0.7),RPTS,dur=3.8,col=YEL,w=12,glow=36,avatar=icons_hf.img("person_walking"),avatar_size=78))
+def mcount(t,t0=w("L10",5,-0.1),d=0.8): u=gt.eo(gt.clamp((t-t0)/d)); return f"{int(round(RLEN_R*u))} m"
+A.append(big(w("L10",5,-0.1),w("L10",10,0.0),mcount,("scr",0.5,0.205),180))
+A.append(prop(w("L10",11,-0.2),b("L10",0.1),"timer",("scr",0.28,0.21),280,sound="tick"))
+A.append(big(w("L10",11,-0.1),b("L10",0.1),f"{WALK} MIN",("scr",0.67,0.215),150))
+_mid=RPTS[len(RPTS)//2]
+A.append(K2.Pill(w("L10",7,0.0),a("L11",0.6),f"{RLEN_R} m · {WALK} min",("scr",0.5,0.60),bg=YEL,size=40))
+# B9 pull-back L11: every shelter glows again, siren prop; neon Korea edge returns for the payoff
+A.append(prop(w("L11",3,-0.1),b("L11",0.1),"siren",("scr",0.5,0.205),320))
+A.append(Dots(a("L11",1.0),TOT-0.55,SHLL,col=YEL,r=2.6,reveal=0.6,order="radial",origin=USER))
+A.append(Pulse(a("L11",1.0),b("L11"),SEOUL,col=YEL,maxr=200,speed=1.0))
+A.append(K2.NeonTerr(w("L11",5,0.0),TOT-0.55,KOR,col=YEL,dim=0.32,core=5,glow=32))
+# B10 'think fast' L12 + slow drift back to the opening view (loop)
+A+=[K2.FlagBadge(w("L12",1,-0.1),TOT-0.6,("scr",0.5,0.205),FLAG,size=140,crop=(0.5,0.5,0.95),ring_col=(255,90,80),maxr=1.9,period=0.9),
+    Pulse(w("L12",1,0.0),TOT-0.6,SEOUL,col=(255,70,60),maxr=170,speed=1.3)]
+# ---------------------------------------------------------------- QC size refs (R16: props 250-350 px, hero 450-600 px; visible bbox ~0.9x the PNG box)
 for x in A:
-    n=type(x).__name__
-    if n=="Icon" and x.name in REFS: x.ref_min=dict(dim=REFS[x.name][0],px=REFS[x.name][1])
-# ---------------------------------------------------------------- captions (GGT: 2-4 word chunks)
+    if type(x).__name__=="Icon" and x.name.startswith("hf:"): x.ref_min=dict(dim="w",px=int(x.size*2*0.55))
 CAPS={"L01":["Where would you run","if a siren","went off","right now?"],"L02":["In South Korea","the answer is","right under your feet"],
       "L03":["About 17,000","civil-defense","shelters"],"L04":["And no","they're not bunkers","in the woods"],
       "L05":["They're apartment","basements","subway stations","and underground malls"],"L07":["For years","you could only","find them","on government sites"],
@@ -147,9 +158,9 @@ CAPS={"L01":["Where would you run","if a siren","went off","right now?"],"L02":[
 gt.cap_chunks=lambda caps,maxw=5: caps
 ep=K.GlobeEpisode("korea-shelters",HERE,[("world4",0,0,0),("asia6",500,1100,0.04),("kor9",2100,4700,0.05),("seoul_s2_12",17000,38000,0.05),("seoul14",60000,150000,0.04)],cam,A,caps=CAPS,
     music=dict(file="/workspace/next6/lib3/curious-kitten.mp3",start=54.0,tempo=0.9665,db=-15,duck=-4,mixer="v2",seed=11,beat_snap=False),
-    extra_sfx=[(0.05,"whooshL",-2),(w("L01",6,0.0),"siren",-4),(w("L02",7,0.15),"thud",-2)]+[(c,"whoosh",-3) for c in CUTS]
-              +[(a("L03",0.05)+0.12*i,"tick",-6) for i in range(9)]+[(a("L03",1.2),"ding",-3)]+[(w("L08",5,0.0),"sweep",-4)]
-              +[(w("L08",i),"click",-4) for i in (10,11,14)]+[(w("L12",1,0.0),"siren",-5),(TOT-0.6,"whooshL",-4)],
-    flashes=[(c,0.12) for c in CUTS if c!=CUTS[2]],transitions=[(CUTS[2],"flip",0.45)],vign=0.25,auto_flash=False,build_dir="build_ggt",roll=ROLL,**TLK)
-K.clip_to_shots(A,cam)
+    extra_sfx=[(0.05,"whooshL",-2),(w("L01",6,0.0),"siren",-4),(w("L02",7,0.1),"thud",-2)]
+              +[(a("L03",0.05)+0.12*i,"tick",-6) for i in range(9)]+[(a("L03",1.2),"ding",-3),(w("L04",4,0.12),"stamp",-3)]
+              +[(t,"whoosh",-4) for t in (a("L05",0.0),a("L07",0.2),a("L09",0.2),b("L09",-0.5),a("L11",0.2))]
+              +[(w("L08",5,0.0),"sweep",-4)]+[(w("L08",i),"click",-4) for i in (10,11,14)]+[(w("L12",1,0.0),"siren",-5),(TOT-1.2,"whooshL",-4)],
+    flashes=[],transitions=[],vign=0.25,auto_flash=False,build_dir="build_ggt",roll=ROLL,**TLK)
 if __name__=="__main__": run(ep)
