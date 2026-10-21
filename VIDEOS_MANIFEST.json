@@ -207,6 +207,11 @@
    "youtube_url": null
   },
   {
+   "path": "next6/eng_test/research1021/replica/cmp/p6e_sbs.mp4",
+   "size": 34528334,
+   "youtube_url": null
+  },
+  {
    "path": "next6/eng_test/research1021/replica/cmp/replica_pass1_DO_NOT_UPLOAD.mp4",
    "size": 74903738,
    "youtube_url": null
@@ -247,18 +252,28 @@
    "youtube_url": null
   },
   {
+   "path": "next6/eng_test/research1021/replica/cmp/replica_pass6e_DO_NOT_UPLOAD.mp4",
+   "size": 95456103,
+   "youtube_url": null
+  },
+  {
    "path": "next6/eng_test/research1021/replica/ep/build/video.mp4",
-   "size": 95430506,
+   "size": 93021743,
    "youtube_url": null
   },
   {
    "path": "next6/eng_test/research1021/replica/ep/replica_DO_NOT_UPLOAD.mp4",
-   "size": 97864834,
+   "size": 95456103,
+   "youtube_url": null
+  },
+  {
+   "path": "next6/eng_test/research1021/replica/preview_sbs_1080_DO_NOT_UPLOAD.mp4",
+   "size": 11506793,
    "youtube_url": null
   },
   {
    "path": "next6/eng_test/research1021/replica/replica_DO_NOT_UPLOAD.mp4",
-   "size": 77196116,
+   "size": 95456103,
    "youtube_url": null
   },
   {
@@ -268,7 +283,7 @@
   },
   {
    "path": "next6/eng_test/research1021/replica/sidebyside_orig_vs_replica_DO_NOT_UPLOAD.mp4",
-   "size": 31627343,
+   "size": 34528334,
    "youtube_url": null
   },
   {
@@ -382,7 +397,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-21T18:24:33",
+ "updated": "2026-10-21T18:31:59",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",

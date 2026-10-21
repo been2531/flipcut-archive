@@ -158,7 +158,7 @@ for cls,key,t0,dim,px in REF:
 CAPS={k:[("*"+c if k in ITALIC else c) for c in ch] for k,_,_,_,ch in LDEF}
 gt.cap_chunks=lambda caps,maxw=5: caps
 # globe camera mode (opt-in, RGLOBE=0 disables): curvature keys g(t) for the wide satellite shots; g eases to 0 for the flat zooms
-GK=json.loads(os.environ["RGLOBEK"]) if os.environ.get("RGLOBEK") else [(0.0,0.15),(0.6,0.0),(15.4,0.0),(15.6,0.32),(18.25,0.32),(19.0,0.22),(19.75,0.0),(66.99,0.0),(67.0,0.3),(67.6,0.22),(68.4,0.0)]   # fitted by eye vs orig 16.5/18.7/67.4 (globefit.py is noisy)
+GK=json.loads(os.environ["RGLOBEK"]) if os.environ.get("RGLOBEK") else [(0.0,0.15),(0.6,0.0),(15.4,0.0),(15.6,0.15),(18.25,0.15),(19.0,0.1),(19.75,0.0),(66.99,0.0),(67.0,0.15),(67.6,0.1),(68.4,0.0)]   # subtle: landmark fit (6 pts @16.5) gives ~126 px rms for every g, i.e. the original is not a clean globe; keep the frame filled (no disc)
 Ep=K.GlobeEpisode if os.environ.get("RGLOBE","1")!="0" else Episode
 ep=Ep("replica_DO_NOT_UPLOAD",EP,[("world4",0,0,0),("atl5",0,0,0.02),("europe6",1300,2100,0.04),("sam6",1300,2100,0.04),("guy8",3800,6500,0.04)],cam,A,caps=CAPS,
     music=dict(file="/workspace/next6/lib3/curious-kitten.mp3",start=54.0,tempo=0.9665,db=-17,duck=-4,mixer="v2",seed=3,beat_snap=False),

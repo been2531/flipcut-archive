@@ -28,3 +28,22 @@ Existing episodes (Korea clean2, Tokyo, NL) render unchanged: these are new regi
 7. **Our own elements on top:** FlipCut branding, our VO, our music and SFX library, and the shelter-icon design. Don't reuse GGT's script, props or story beats.
 
 Korea `meta.json` keeps `doNotUpload: true`. I haven't changed the Korea episode yet; this is the plan.
+
+## Round 2 (passes 5–6), all opt-in
+| capability | where | what |
+|---|---|---|
+| layout QC | `geo_template/qc_kit.py` (`collect`, `check`, `summarize`, `auto_place`) | per-frame element masks and bboxes. Flags text overlap (IoU>0), elements smaller than a reference size, and anything outside safe margins (motion-aware). Auto-places a label offset |
+| globe camera | `ggt_kit.GlobeEpisode(globe=[(t,g)])`, `globe_compose`, `globe_point` | curved earth with limb and atmosphere; unrolls continuously to the flat map |
+| LUT grade | `ggt_kit.make_lut_grade(name, base, lut.json)` | histogram-matched sea/land LUT on top of any grade |
+| serif font | `ggt_kit.set_serif(font, sx, year_font, sx)`, SerifText `off`/`sx` | Playfair Display SC fit |
+| labels | Cutout `label_dxy`/`label_leader`; Label `off`/`leader`/`tf`/`track` | offset labels with leaders |
+| cuts | `ggt_kit.clip_to_shots(actors, cam)` | nothing survives a hard cut |
+| dim | `ggt_kit.Dim` | screen dim under chosen actors |
+| characters/props | FlagChar `face=angry/talk`, `hat="party"`; Icon `rot`; v2 illustrated icons | |
+| captions | `ggt_kit.set_captions(style, size=)` | |
+| audio | mixkit2 music `tempo`; SFX `"cat#k"` explicit variants | |
+
+How this applies to Korea:
+- Run `qc.py` on the episode and fix any flags.
+- Use `GlobeEpisode` with low g for the intro wide shot.
+- Keep `doNotUpload: true`.
