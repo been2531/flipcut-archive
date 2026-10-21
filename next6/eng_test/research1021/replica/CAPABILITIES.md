@@ -1,0 +1,30 @@
+# New template capabilities (all opt-in, backward compatible)
+Existing episodes (Korea clean2, Tokyo, NL) render unchanged: these are new registries, new kwargs and a new module.
+
+| capability | where | what |
+|---|---|---|
+| `Base.styles` registry | gt.py | named base map styles; checked first, falls back to old behaviour |
+| `M.GRADES` registry | mapr3.py | named colour grades; clean1/clean2 fallback kept |
+| `grade_ggt` | ggt_kit.py | teal seas, land desaturated 28%, contrast |
+| `"ggt"` history base | ggt_kit.py | parchment sea #6D8280, land (173,150,130), grain overlay 0.30, scratch lines |
+| `KeyCam` | ggt_kit.py | per-shot PCHIP camera keys with true hard cuts between shots |
+| `set_captions("ggt")` | ggt_kit.py | Roboto 500, 40 px, y=0.713H, `*word*` = italic |
+| Cutout `tex_fit="stretch"` | gt.py | flag stretched over the country bbox (fixes white-band France) |
+| Cutout `label_tf` / `label_track` | gt.py | label font and tracking per cutout |
+| `Terr` | ggt_kit.py | territory fill with cut, fade or wipe-in, flag texture |
+| `SerifText` | ggt_kit.py | IM Fell map labels that scale with zoom (`scale_ref`/`scale_pow`), optional leader line |
+| `FlagChar` | ggt_kit.py | waving flag character: googly eyes, sad/shout face, arms, pole |
+| `Face`, `YearText`, `GStamp`, `DashMeasure`, `OpenRing`, `BigTag` | ggt_kit.py | face sticker; big keyframed year (bold stroke); grunge stamp slam; dashed distance line; open highlight ring; big tag label |
+| `Icon` + vector ICONS | ggt_kit.py | temple_x, gold_x, columbus, galleon, caravel(flag), jungle, mosquito, hand, passport, euro, baguette, dust, reserved |
+| 14 RGBA flags; mosaics atl5/sam6/guy8 | maps3/ | PD flags (Wikimedia) and s2cloudless EOX mosaics |
+
+# How to apply them to Korea next (our own version, not a copy)
+1. **Hard-cut shot structure.** Use `KeyCam`: 5–7 shots, each with a short push-in, then a hard cut instead of long pans. GGT cuts every 5–15 s, and held frames are only 19%.
+2. **Korean flag territory.** `Terr`/Cutout with `tex_fit="stretch"` for South Korea vs a North Korea fill, wipe-in on the reveal line. Seoul gets a `SerifText` label with `scale_ref` so it grows as we zoom.
+3. **Characters.** A `FlagChar` South Korea flag reacting (shout at the siren beat, sad at the "no shelters" beat), plus a `Face` sticker for the hook.
+4. **Numbers.** Big `YearText` for the hook stat (e.g. shelter count). `GStamp` "SHELTER" or "17,000+" slam on the payoff, `DashMeasure` for the DMZ→Seoul distance, and `OpenRing` on subway stations.
+5. **Captions.** `set_captions("ggt")` (Roboto 500 at 0.713H, italic for asides) as an A/B option against the clean2 captions.
+6. **Look.** Keep the clean2 sat grade for modern shots. Optionally use the `"ggt"` history base for a "1950s/Korean War" flashback shot.
+7. **Our own elements on top:** FlipCut branding, our VO, our music and SFX library, and the shelter-icon design. Don't reuse GGT's script, props or story beats.
+
+Korea `meta.json` keeps `doNotUpload: true`. I haven't changed the Korea episode yet; this is the plan.

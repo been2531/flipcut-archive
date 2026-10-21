@@ -29,6 +29,7 @@ def spring(t,k=16,z=0.42):
     if t<=0: return 0.0
     return 1-math.exp(-z*k*t)*math.cos(k*math.sqrt(1-z*z)*t)
 # ---------------------------------------------------------------- raster layers
+GRADES={}    # opt-in extra grades: name -> fn(uint8 RGB array) -> uint8 RGB (registered by e.g. ggt_kit)
 GRADE=None   # optional colour grade applied to every mosaic at load (None = original look). set_grade("clean1")
 def set_grade(g):
     global GRADE; GRADE=g; LAY.clear()
@@ -62,7 +63,7 @@ def grade_clean2(a):
 def _graded(name,a):
     gd=f"{M3}/_grade"; fn=f"{gd}/{name}_{GRADE}.png"
     if os.path.exists(fn) and os.path.getmtime(fn)>=os.path.getmtime(f"{M3}/{name}.jpg"): return np.asarray(Image.open(fn).convert("RGB"))
-    os.makedirs(gd,exist_ok=True); g={"clean1":grade_clean1,"clean2":grade_clean2}[GRADE](a); tmp=fn+f".{os.getpid()}.tmp.png"; Image.fromarray(g).save(tmp,compress_level=1); os.replace(tmp,fn); return g
+    os.makedirs(gd,exist_ok=True); g=(GRADES.get(GRADE) or {"clean1":grade_clean1,"clean2":grade_clean2}[GRADE])(a); tmp=fn+f".{os.getpid()}.tmp.png"; Image.fromarray(g).save(tmp,compress_level=1); os.replace(tmp,fn); return g
 def _layer(name,feather=0.06):
     j=json.load(open(f"{M3}/{name}.json")); a=np.asarray(Image.open(f"{M3}/{name}.jpg").convert("RGB"))
     if GRADE: a=_graded(name,a)

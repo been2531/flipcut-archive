@@ -66,7 +66,9 @@ class Base:
             v=(0.55*a+0.45*b); img=np.dstack([(v*255).astype(np.uint8)]*3+[np.full(v.shape,255,np.uint8)])
             s._paper=skia.Image.fromarray(img,colorType=skia.kRGBA_8888_ColorType)
         return s._paper
+    styles={}      # opt-in extra base styles: name -> fn(cv,view,t)  (e.g. ggt_kit registers "ggt")
     def draw(s,cv,view,style,t=0.0):
+        if style in s.styles: s.styles[style](cv,view,t); return
         if style=="sat": M.draw_base(cv,view); return
         cx,cy,sc=view[:3]; half_w=W/2/sc; half_h=H/sc
         vr=skia.Rect(cx-half_w,cy-half_h,cx+half_w,cy+half_h)
@@ -250,7 +252,10 @@ class Cutout(Actor):
             if s.tex is not None:
                 fw,fh=s.tex.width(),s.tex.height(); kk=max(tb.width()/fw,tb.height()/fh)*1.06
                 pp=skia.Paint(); pp.setAlphaf(al)
-                cv.save(); cv.translate(tb.centerX(),tb.centerY()); cv.scale(kk,kk); cv.translate(-fw/2,-fh/2); cv.drawImage(s.tex,0,0,SAMP,pp); cv.restore()
+                if s.kw.get("tex_fit")=="stretch":      # opt-in (GGT): flag stretched to the territory bbox -> every band visible
+                    cv.drawImageRect(s.tex,skia.Rect(0,0,fw,fh),tb.makeOutset(2,2),SAMP,pp)
+                else:
+                    cv.save(); cv.translate(tb.centerX(),tb.centerY()); cv.scale(kk,kk); cv.translate(-fw/2,-fh/2); cv.drawImage(s.tex,0,0,SAMP,pp); cv.restore()
             else:
                 cv.drawRect(tb,R.P(a=al,shader=R.vgrad(tb.top(),tb.bottom(),R.shade(s.col,1.12),R.shade(s.col,0.88))))
             if s.kw.get("hatch"):    # GGT slab texture: 45deg fine white hatch
@@ -273,7 +278,8 @@ class Cutout(Actor):
             cv.drawPath(top,R.P(s.edge,0.95*al,stroke=max(2.5,min(5,span*0.012))))
         if s.label:
             txt,size=(s.label if isinstance(s.label,tuple) else (s.label,48))[:2]
-            M.label(cv,txt,cx+dx,sb.top()-lift-18-size*0.2,size,al*clamp((t-s.t0-0.15)/0.2),clamp(spring(t-s.t0-0.1),0,1.2))
+            lkw={k[6:]:v for k,v in s.kw.items() if k in("label_tf","label_track")}      # opt-in label font/tracking (GGT replica)
+            M.label(cv,txt,cx+dx,sb.top()-lift-18-size*0.2,size,al*clamp((t-s.t0-0.15)/0.2),clamp(spring(t-s.t0-0.1),0,1.2),**lkw)
     def sfx(s): return [(s.t0,"popb",-27)] if s.popin and not s.kw.get("quiet") else []
 class Prop(Actor):
     """prop icon from props.PROPS at pos (geo / screen / keyframed path). size px. bounce-in, bob, optional trail."""
