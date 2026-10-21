@@ -542,7 +542,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-22T03:46:41",
+ "updated": "2026-10-22T03:47:29",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -797,10 +797,10 @@
   },
   "next6/eng_test/country/tokyo-gcans/ggt/qc/tokyo-gcans_preview720.mp4": {
    "asset": "next6__eng_test__country__tokyo-gcans__ggt__qc__tokyo-gcans_preview720.mp4",
-   "mtime": "2026-10-22T01:39:08",
+   "mtime": "2026-10-22T03:45:12",
    "path": "next6/eng_test/country/tokyo-gcans/ggt/qc/tokyo-gcans_preview720.mp4",
-   "sha256": "f913bd1652e5310b8ef1260c442ab1cbe3583bda8e5e69f88426915a25f1525c",
-   "size": 12656945,
+   "sha256": "dc8232ec0d3e0c233918ee45a1f4c9790c30f9c8bf5b72d4f85ded11406cb100",
+   "size": 13063992,
    "tag": "videos-20261022",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__qc__tokyo-gcans_preview720.mp4"
   },
