@@ -32,8 +32,8 @@ class TitleSlot(Actor):
     def bind(s,tl):
         super().bind(tl); s.l2t=T(s.l2r,tl) if s.l2r is not None else s.t0; s.st=T(s.strr,tl) if s.strr is not None else None
     def draw(s,cv,view,t):
-        if t<s.t0 or t>s.t1+0.15: return
-        out=clamp(1-(t-s.t1)/0.15) if t>s.t1 else 1.0
+        if t<s.t0 or t>s.t1+0.10: return
+        out=clamp(1-(t-s.t1)/0.10) if t>s.t1 else 1.0
         y1=s.y*H+s.s1*0.36
         if s.l1:
             u=eoc((t-s.t0)/0.25); txt=s.l1(t) if callable(s.l1) else s.l1
