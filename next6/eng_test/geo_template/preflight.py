@@ -87,7 +87,7 @@ tsl=np.round(np.arange(0.05,TOT-0.05,1/FPS),3); frames=Q.collect(ep,tsl); fl=Q.c
 for d in Q.summarize(fl):
     if not d["allowed"]: fail("layout",f"{d['type']} {d['a']} {d.get('b') or ''} {d['t0']}-{d['t1']}")
 if Q.UNKNOWN: fail("layout",f"unclassified actor classes {sorted(Q.UNKNOWN)} (add to qc_kit)")
-ICONC=("Prop","Badge","NoSign","FlagBadge"); SHAREC=ICONC+("StormFX","WaterSurge","FlowArrows"); hold=lambda a,t:a.t0+0.3<=t<=a.t1
+ICONC=("Prop","Badge","NoSign","FlagBadge"); SHAREC=ICONC+("StormFX","WaterSurge","FlowArrows","ShipFX"); hold=lambda a,t:a.t0+0.3<=t<=a.t1
 per=[]; place={}; ov={}
 for fr in frames:
     t=fr["t"]; els=[e for e in fr["els"] if e["idx"]>=0]; ic=[e for e in els if cls(A[e["idx"]]) in ICONC]; sh_=[e for e in els if cls(A[e["idx"]]) in SHAREC]; pr=[e for e in ic if cls(A[e["idx"]])=="Prop"]
@@ -176,6 +176,27 @@ if HERO:
         cov=sum(max(0,min(t1,a.t1)-max(t0,a.t0)) for a in hf)
         if cov<0.5*(t1-t0): fail("hero",f"{k} narrates the hero ('{rx.search(TL.txt(k)).group(0)}') but hero focus covers {cov:.1f}/{t1-t0:.1f} s")
 else: fail("hero","no HERO dict (words regex, actor, exempt)")
+# icon quality gate (premium): source res >= 0.9x display px, shaded (not flat), has soft alpha, one style family; vehicles = graphics on real paths
+from PIL import Image as _Im
+import icons_hf as _IH
+fams=set(); VEH=_re.compile(r"ship|boat|car\b|truck|bus\b|train|plane|airplane|ferry|tanker",_re.I)
+for i,a in enumerate(A):
+    if cls(a)!="Prop": continue
+    nm=Q.name(i,a); base=str(getattr(a,"name","")).split(":")[-1]
+    if VEH.search(base): fail("quality",f"{nm}: vehicle as a sticker prop; use a vehicle graphic (ShipFX/route) moving along real geometry with wake/trail")
+    try: fp=_IH.lib_path(base)
+    except Exception: fp=None
+    if not fp: continue
+    fams.add("hf_web" if "icons_hf_web" in fp else fp.split("icon_lib/")[-1].split("/")[0] if "icon_lib/" in fp else "other")
+    im=np.asarray(_Im.open(fp).convert("RGBA")).astype(float); disp=float(getattr(a,"size",250))
+    if max(im.shape[:2])<0.9*disp: fail("quality",f"{nm}: source {im.shape[1]}x{im.shape[0]} < 0.9x display {disp:.0f}px (upscaled = soft)")
+    m=im[...,3]>200; lum=(im[...,:3].mean(2))[m]
+    if m.sum()<100 or lum.std()<18: fail("quality",f"{nm}: looks flat (luminance std {lum.std() if m.sum() else 0:.1f} < 18) - use a shaded 3D render")
+    if ((im[...,3]>10)&(im[...,3]<200)).mean()<0.002: fail("quality",f"{nm}: hard alpha edge (no soft AA/shadow)")
+if len(fams)>1: fail("quality",f"mixed icon families {sorted(fams)} - keep one lighting/style family per episode")
+for i,a in enumerate(A):
+    if getattr(a,"vehicle",False) and (len(getattr(a,"path",[]))<2 or not getattr(a,"wake",False)): fail("quality",f"{Q.name(i,a)}: vehicle without a real path or wake")
+R["icon_families"]=sorted(fams)
 R["semantics"]=dict(declared=len(sem),kinds={k:sum(1 for _,x in sem if x==k) for k in KINDS})
 # ---------------------------------------------------------------- stills
 if "--no-stills" not in OPT:

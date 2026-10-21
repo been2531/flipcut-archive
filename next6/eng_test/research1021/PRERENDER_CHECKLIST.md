@@ -62,3 +62,10 @@ No GGT comparison sheets / side-by-sides unless the user asks. Re-render only fo
 - [ ] `HERO` regex: every line that narrates the hero has a HeroFocus covering ≥ 50 % from the hero word. It is a thin glow trace of the REAL outline; ring + dim ≤ 0.32 go on the naming and action beats only; one Mixed Case callout.
 - [ ] A moving hero animates itself (trace follows it, ghost trail), and the phenomenon reacts to it (e.g. the surge stops at the closed gates).
 - [ ] Share = icons + phenomenon graphics, 0.42–0.63.
+
+## 11. Icon quality / vehicles (user note 2026-10-22; preflight: quality)
+- [ ] Premium icons only: high-quality 3D with soft shading and shadow and consistent lighting. Prefer Higgsfield 4K renders (assets/icons_hf_web), else the best icon_lib pick. Never flat or cheap.
+- [ ] Source max side ≥ 0.9 × display px (no upscaling). Shaded: luminance std inside alpha ≥ 18. Soft alpha edge.
+- [ ] One icon family per episode (no fluent + 3dicons mix).
+- [ ] Vehicles (ship, boat, car, plane, train) are never sticker props. Use a vehicle graphic (ShipFX) at true scale and top-down to match the satellite view, with a contact shadow, moving with ease along REAL geometry (channel, route) and leaving a wake or trail.
+- [ ] Every beat is checked on a still (preflight stills + one still per changed beat) before the single render.

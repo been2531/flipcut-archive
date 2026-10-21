@@ -10,3 +10,6 @@ Rules: preflight (geo_template/preflight.py) must PASS before ONE full render; f
 - [x] synced 05:19 KST
 - [x] t2 graphics (ggt_fx: WaterSurge/StormFX/HeroFocus); gate segment render 1140-1368 started 07:46 KST (no full render per user)
 - [x] gate segment preview done (07:51 KST): qc/netherlands-maeslant_gates_preview720.mp4; preflight (with L semantics) PASS; playbook L + checklist §10; NO full render until user confirms
+- [x] t3: all-beat upgrade (flood WaterSurge on Zeeland, OSM dam traces, ShipFX, cyclone StormFX, trophy, 2 hours BigNum, doors dropped); beat stills checked
+- [x] full render t3 #1 done (started 08:07 KST (old parts -> build_ggt/parts_t1, t1 video -> netherlands-maeslant_t1.mp4)
+- [x] QC + review done; final installed; t3 docs

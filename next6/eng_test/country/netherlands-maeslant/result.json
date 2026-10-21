@@ -4,8 +4,9 @@
   "I": -17.0,
   "LRA": 1.5,
   "TP": -2.8,
-  "version": "ggt-nl-t1",
+  "version": "ggt-nl-t3",
   "doNotUpload": true,
   "preview720": "ggt/qc/netherlands-maeslant_preview720.mp4",
-  "full_renders": 1
+  "full_renders": 1,
+  "full_renders_t3": 1
 }

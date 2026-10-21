@@ -14,3 +14,14 @@ Backups: netherlands-maeslant_v2_backup.mp4, meta_v2_backup.json, result_v2_back
 Dike-breach X marks, new 80 km coastline line, dock outlines, ship, gate/ball-joint drawings.
 ## Icon choices
 door (L01 doors), 1st_place_medal (bigger), cloud_with_lightning_and_rain + full_moon (storm + spring tide), busts_in_silhouette (people), water_wave + NoSign (not in water), ship (ships pass), water_wave (+3 m), droplet badge (fill), spiral_calendar + check_mark_button (September test), cloud_with_lightning (Dec 2023), shield (barriers), busts (2 million).
+
+## t3 (2026-10-22): graphics upgrade
+- **Phenomena drawn as graphics, not icons:**
+  - L06/L20 storm: cyclone cloud deck + rain + flash (StormFX).
+  - L06–L08 1953 flood: water fill spreading over Zeeland (schematic extent).
+  - L14–L17 surge: up the real channel (water mask from the PDOK aerial), stopping at the closed gates.
+- **Hero focus:** a trace of the gates on every beat that narrates the barrier (ring + darkening on L02/L11/L15), the "Maeslant gates" callout, and the swing ghost trail.
+- **Delta Works:** traces of the real dams from OSM (ODbL) replace the brick badges.
+- **Ship:** a procedural top-down container ship at true scale, with contact shadow and wake, moving along the real channel (ShipFX).
+- **Icons:** door dropped (flat); medal → trophy; people/wave/lightning/droplet/computer/hourglass removed; "2 hours" is a BigNum.
+- Backups: *_t1_backup.*, ggt/netherlands-maeslant_t1.mp4, ggt/build_ggt/parts_t1, ep_ggt.py.bak_t1/.bak_t2.

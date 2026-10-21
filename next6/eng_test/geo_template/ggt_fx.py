@@ -69,13 +69,18 @@ class StormFX(gt.Actor):
     z=40; layer="screen"; qc_kind="region"
     def __init__(s,t0,t1,cover=0.42,rain=0.6,flashes=(),seed=5,fi=0.5,fo=0.6,**kw):
         super().__init__(t0,t1,**kw); s.tag=kw.get("tag",""); s.cover=cover; s.rain=rain; s.flashes=flashes; s.fi=fi; s.fo=fo
-        r=np.random.default_rng(seed); n=512; g=np.zeros((n,n))
-        for k in range(1,6):
-            m=2**k; z=r.random((m+1,m+1)); xs=np.linspace(0,m,n); i=xs.astype(int).clip(0,m-1); f=xs-i
-            a=z[np.ix_(i,i)]*(1-f)[:,None]*(1-f)[None]+z[np.ix_(i+1,i)]*f[:,None]*(1-f)[None]+z[np.ix_(i,i+1)]*(1-f)[:,None]*f[None]+z[np.ix_(i+1,i+1)]*f[:,None]*f[None]
-            g+=a/k
-        g=(g-g.min())/(g.max()-g.min()); al=np.clip((g-0.35)/0.45,0,1)
-        rgba=np.zeros((n,n,4),np.uint8); sh=(70+90*g).astype(np.uint8); rgba[...,0]=sh*0.82; rgba[...,1]=sh*0.86; rgba[...,2]=sh; rgba[...,3]=(al*235).astype(np.uint8)
+        r=np.random.default_rng(seed); n=768; base=np.zeros((257,257))
+        for k in range(1,7):
+            m=2**k; z=r.random((m+1,m+1)); xs=np.linspace(0,m,257); i=xs.astype(int).clip(0,m-1); f=xs-i; f=f*f*(3-2*f)
+            base+=(z[np.ix_(i,i)]*(1-f)[:,None]*(1-f)[None]+z[np.ix_(i+1,i)]*f[:,None]*(1-f)[None]+z[np.ix_(i,i+1)]*(1-f)[:,None]*f[None]+z[np.ix_(i+1,i+1)]*f[:,None]*f[None])/k**0.9
+        base=(base-base.min())/(base.max()-base.min())
+        yy,xx=np.mgrid[-1:1:n*1j,-1:1:n*1j]; rr=np.hypot(xx,yy); th=np.arctan2(yy,xx)+3.2*rr          # spiral (cyclone) warp
+        u=((np.cos(th)*rr*0.5+0.5)*256).clip(0,256).astype(int); v=((np.sin(th)*rr*0.5+0.5)*256).clip(0,256).astype(int)
+        g=base[v,u]; arms=0.5+0.5*np.cos(2*(np.arctan2(yy,xx)+3.2*rr*2.2)); g=0.65*g+0.35*arms*np.exp(-rr*1.2)
+        g=(g-g.min())/(g.max()-g.min()); fall=np.clip((1.0-rr)/0.35,0,1)
+        al=np.clip((g-0.38)/0.22,0,1)**0.8*fall
+        sh=(55+190*np.clip((g-0.3)/0.6,0,1)**1.3)
+        rgba=np.zeros((n,n,4),np.uint8); rgba[...,0]=(sh*0.9).astype(np.uint8); rgba[...,1]=(sh*0.93).astype(np.uint8); rgba[...,2]=sh.clip(0,255).astype(np.uint8); rgba[...,3]=(al*240).astype(np.uint8)
         s.img=skia.Image.fromarray(rgba,colorType=skia.kRGBA_8888_ColorType); s.rx=r.random(160); s.ry=r.random(160); s.rl=0.6+r.random(160)
     def draw(s,cv,view,t):
         al=_env(t,s.t0,s.t1+s.fo,s.fi,s.fo)
@@ -83,10 +88,10 @@ class StormFX(gt.Actor):
         top=-0.15*H+_ee((t-s.t0)/0.9)*0.15*H
         sh=skia.GradientShader.MakeLinear([(0,0),(0,s.cover*H)],[skia.Color4f(0.05,0.07,0.12,0.55*al),skia.Color4f(0.05,0.07,0.12,0)])
         cv.drawRect(skia.Rect.MakeWH(W,s.cover*H),PR.P(shader=sh,a=1.0))
-        cv.save(); cv.clipRect(skia.Rect.MakeWH(W,s.cover*H*1.15))
-        for k,(sc,sp) in enumerate(((2.6,4.0),(1.9,-6.0))):
-            cv.save(); cv.translate(W/2,top+0.05*H); cv.rotate(sp*(t-s.t0)+k*40); sz=sc*W
-            p=skia.Paint(AntiAlias=True); p.setAlphaf(al*(0.85 if k==0 else 0.6))
+        cv.save(); cv.clipRect(skia.Rect.MakeWH(W,s.cover*H*1.35))
+        for k,(sc,sp) in enumerate(((1.55,-7.0),)):
+            cv.save(); cv.translate(W*0.52,top+0.10*H); cv.rotate(sp*(t-s.t0)+k*40); sz=sc*W*(0.92+0.08*_ee((t-s.t0)/1.2))
+            p=skia.Paint(AntiAlias=True); p.setAlphaf(al*0.95)
             cv.drawImageRect(s.img,skia.Rect.MakeXYWH(-sz/2,-sz/2,sz,sz),skia.SamplingOptions(skia.FilterMode.kLinear),p); cv.restore()
         cv.restore()
         msk=skia.GradientShader.MakeLinear([(0,s.cover*H*0.6),(0,s.cover*H*1.25)],[skia.Color4f(0,0,0,0),skia.Color4f(0.05,0.07,0.12,0.0)])
@@ -125,3 +130,52 @@ class HeroFocus(gt.Actor):
             ph=((t-s.t0)%1.1)/1.1; rr=r*(1.05+0.45*ph)
             cv.drawCircle(cx,cy,rr,PR.P((255,255,255),0.8*al*(1-ph),stroke=3.0))
             cv.drawCircle(cx,cy,r*1.05,PR.P((255,255,255),0.5*al,stroke=2.0))
+
+class ShipFX(gt.Actor):
+    """procedural top-down container ship (satellite-view style) moving along a REAL path (lon/lat polyline) at true scale:
+    contact shadow, hull + container bays + white bridge block, white wake trailing along the path. length_m/beam_m in metres.
+    Movement: eased start/stop between t0+fi and t1 (smooth, no sticker)."""
+    z=11; qc_kind="region"; vehicle=True
+    COLS=[(178,64,48),(40,92,158),(214,214,206),(46,128,90),(196,150,52),(120,60,110),(150,70,40),(60,120,170)]
+    def __init__(s,t0,t1,path,length_m=300,beam_m=46,wake=True,seed=2,fi=0.35,fo=0.4,**kw):
+        super().__init__(t0,t1,**kw); s.tag=kw.get("tag",""); s.path=np.array(path,float); s.Lm=length_m; s.Bm=beam_m; s.wake=wake; s.fi=fi; s.fo=fo
+        r=np.random.default_rng(seed); s.bays=r.integers(0,len(s.COLS),(18,6))
+        d=np.diff(s.path,axis=0); lat=math.radians(s.path[:,1].mean()); seg=np.hypot(d[:,0]*111320*math.cos(lat),d[:,1]*110574); s.cum=np.r_[0,np.cumsum(seg)]
+    def _at(s,m):
+        m=float(np.clip(m,0,s.cum[-1])); i=min(len(s.cum)-2,int(np.searchsorted(s.cum,m,side="right")-1)); u=(m-s.cum[i])/max(1e-9,s.cum[i+1]-s.cum[i])
+        return s.path[i]+(s.path[i+1]-s.path[i])*u
+    def draw(s,cv,view,t):
+        al=_env(t,s.t0,s.t1+s.fo,s.fi,s.fo)
+        if al<=0.01: return
+        u=0.5-0.5*math.cos(math.pi*clamp((t-s.t0)/max(1e-6,s.t1-s.t0))); m=u*s.cum[-1]
+        p=gt.scr(view,*s._at(m)); q=gt.scr(view,*s._at(m+30)); hx,hy=q[0]-p[0],q[1]-p[1]; ppm=math.hypot(hx,hy)/30.0
+        if ppm<=0: return
+        ang=math.degrees(math.atan2(hy,hx)); L=s.Lm*ppm; B=s.Bm*ppm
+        if s.wake:   # wake: soft white trail along the real path behind the stern, widening + fading
+            n=26; wl=min(m,5.0*s.Lm)
+            for k in range(n,0,-1):
+                f=k/n; mm=m-s.Lm*0.5-wl*f
+                if mm<0: continue
+                x,y=gt.scr(view,*s._at(mm)); rad=B*(0.45+1.4*f)
+                cv.drawCircle(x,y,rad,PR.P((255,255,255),0.16*al*(1-f)**1.2,blur=max(2,rad*0.5)))
+            sx,sy=gt.scr(view,*s._at(max(0,m-s.Lm*0.5)))
+            for sg in (-1,1):   # kelvin-wake arms
+                pth=skia.Path(); pth.moveTo(*gt.scr(view,*s._at(m+s.Lm*0.45)))
+                bx,by=gt.scr(view,*s._at(max(0,m-1.8*s.Lm))); nx,ny=-hy/ (math.hypot(hx,hy)+1e-6),hx/(math.hypot(hx,hy)+1e-6)
+                pth.lineTo(bx+nx*sg*B*2.2,by+ny*sg*B*2.2); cv.drawPath(pth,PR.P((255,255,255),0.22*al,stroke=max(1.2,B*0.12),blur=2))
+        cv.save(); cv.translate(*p); cv.rotate(ang)
+        hull=skia.Path(); hull.moveTo(L/2,0); hull.cubicTo(L*0.40,-B*0.52,L*0.30,-B/2,L*0.22,-B/2); hull.lineTo(-L/2+B*0.15,-B/2)
+        hull.quadTo(-L/2,-B/2,-L/2,-B*0.3); hull.lineTo(-L/2,B*0.3); hull.quadTo(-L/2,B/2,-L/2+B*0.15,B/2); hull.lineTo(L*0.22,B/2); hull.cubicTo(L*0.30,B/2,L*0.40,B*0.52,L/2,0); hull.close()
+        cv.save(); cv.translate(B*0.18,B*0.28); cv.drawPath(hull,PR.P((0,0,0),0.45*al,blur=max(2,B*0.25))); cv.restore()   # contact shadow (sun from NW)
+        cv.drawPath(hull,PR.P((52,58,66),al)); cv.drawPath(hull,PR.P((20,22,26),0.8*al,stroke=max(1,B*0.05)))
+        bay=(L*0.60)/18; x0=-L*0.30; rw=(B*0.82)/6
+        for i in range(18):
+            for j in range(6):
+                c=s.COLS[s.bays[i,j]]; rx=x0+i*bay-L*0.0; ry=-B*0.41+j*rw
+                cv.drawRect(skia.Rect.MakeXYWH(rx+bay*0.06,ry+rw*0.06,bay*0.88,rw*0.88),PR.P(c,al))
+        g=skia.GradientShader.MakeLinear([(0,-B/2),(0,B/2)],[skia.Color4f(1,1,1,0.22*al),skia.Color4f(0,0,0,0.18*al)])
+        cv.drawRect(skia.Rect.MakeXYWH(x0,-B*0.41,L*0.60,B*0.82),PR.P(shader=g,a=1.0))
+        bw=L*0.06; cv.drawRect(skia.Rect.MakeXYWH(-L*0.43+bw*0.25,-B*0.48+B*0.12,bw,B*0.96),PR.P((0,0,0),0.35*al,blur=max(1,B*0.08)))
+        cv.drawRect(skia.Rect.MakeXYWH(-L*0.43,-B*0.48,bw,B*0.96),PR.P((240,240,236),al))   # bridge
+        cv.drawRect(skia.Rect.MakeXYWH(-L*0.47,-B*0.12,bw*0.5,B*0.24),PR.P((200,70,50),al))  # funnel
+        cv.restore()

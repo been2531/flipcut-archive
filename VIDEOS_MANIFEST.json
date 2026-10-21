@@ -542,7 +542,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-22T07:51:14",
+ "updated": "2026-10-22T08:19:00",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -759,10 +759,74 @@
    "tag": "videos-20261021",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261021/next6__eng_test__country__netherlands-maeslant__build_gt__nl60_r1.mp4"
   },
+  "next6/eng_test/country/netherlands-maeslant/ggt/build_ggt/parts_t1/p00.mp4": {
+   "asset": "next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t1__p00.mp4",
+   "mtime": "2026-10-22T05:07:58",
+   "path": "next6/eng_test/country/netherlands-maeslant/ggt/build_ggt/parts_t1/p00.mp4",
+   "sha256": "f7d645fda1e3fc1d5c5a47a929c1b648f355bf37cdef36ea5a2380e3712522bb",
+   "size": 19631522,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t1__p00.mp4"
+  },
+  "next6/eng_test/country/netherlands-maeslant/ggt/build_ggt/parts_t1/p01.mp4": {
+   "asset": "next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t1__p01.mp4",
+   "mtime": "2026-10-22T05:07:39",
+   "path": "next6/eng_test/country/netherlands-maeslant/ggt/build_ggt/parts_t1/p01.mp4",
+   "sha256": "313596ca2e9067bcf7d8b5e43807cc4c40be716837e035d8b6417c5b0d108a04",
+   "size": 13415981,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t1__p01.mp4"
+  },
+  "next6/eng_test/country/netherlands-maeslant/ggt/build_ggt/parts_t1/p02.mp4": {
+   "asset": "next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t1__p02.mp4",
+   "mtime": "2026-10-22T05:09:18",
+   "path": "next6/eng_test/country/netherlands-maeslant/ggt/build_ggt/parts_t1/p02.mp4",
+   "sha256": "595822a8f0561c89c20ec09ef62534358fe7f52703400484f97aab3e24365685",
+   "size": 13733439,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t1__p02.mp4"
+  },
+  "next6/eng_test/country/netherlands-maeslant/ggt/build_ggt/parts_t1/p03.mp4": {
+   "asset": "next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t1__p03.mp4",
+   "mtime": "2026-10-22T05:09:22",
+   "path": "next6/eng_test/country/netherlands-maeslant/ggt/build_ggt/parts_t1/p03.mp4",
+   "sha256": "3e9856ce48d879c4406fcb411ff1281efcf6ce3e737c8e820cfa14383e139a49",
+   "size": 16713577,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t1__p03.mp4"
+  },
+  "next6/eng_test/country/netherlands-maeslant/ggt/build_ggt/parts_t1/p04.mp4": {
+   "asset": "next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t1__p04.mp4",
+   "mtime": "2026-10-22T05:10:42",
+   "path": "next6/eng_test/country/netherlands-maeslant/ggt/build_ggt/parts_t1/p04.mp4",
+   "sha256": "7c622974079bd1e0c9e60fecf810c5c18b4463c8e0fa67061271e5fe9915f248",
+   "size": 13907358,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t1__p04.mp4"
+  },
+  "next6/eng_test/country/netherlands-maeslant/ggt/build_ggt/parts_t1/p05.mp4": {
+   "asset": "next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t1__p05.mp4",
+   "mtime": "2026-10-22T05:11:33",
+   "path": "next6/eng_test/country/netherlands-maeslant/ggt/build_ggt/parts_t1/p05.mp4",
+   "sha256": "c2456e456bb5f7c04d4c6f08c0a64c35513fed4d6d205dbfcc387fa89ee64ef0",
+   "size": 20595357,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t1__p05.mp4"
+  },
   "next6/eng_test/country/netherlands-maeslant/ggt/netherlands-maeslant.mp4": {
    "asset": "next6__eng_test__country__netherlands-maeslant__ggt__netherlands-maeslant.mp4",
-   "mtime": "2026-10-22T05:11:40",
+   "mtime": "2026-10-22T08:13:16",
    "path": "next6/eng_test/country/netherlands-maeslant/ggt/netherlands-maeslant.mp4",
+   "sha256": "4af10ca4d997b4e34cb38943bfa7e0f444f536df4f7fa0be952d1a2a9435dd09",
+   "size": 103653665,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__netherlands-maeslant.mp4"
+  },
+  "next6/eng_test/country/netherlands-maeslant/ggt/netherlands-maeslant_t1.mp4": {
+   "asset": "next6__eng_test__country__netherlands-maeslant__ggt__netherlands-maeslant.mp4",
+   "dedup_of": "next6/eng_test/country/netherlands-maeslant/netherlands-maeslant.mp4",
+   "mtime": "2026-10-22T05:11:40",
+   "path": "next6/eng_test/country/netherlands-maeslant/ggt/netherlands-maeslant_t1.mp4",
    "sha256": "cb1eeeafe6ad893debc4f8fecb39023451691d4440fb00e09a8e9f77b6696f83",
    "size": 100064230,
    "tag": "videos-20261022",
@@ -800,6 +864,16 @@
    "dedup_of": "next6/eng_test/country/netherlands-maeslant/ggt/netherlands-maeslant.mp4",
    "mtime": "2026-10-22T05:19:09",
    "path": "next6/eng_test/country/netherlands-maeslant/netherlands-maeslant.mp4",
+   "sha256": "cb1eeeafe6ad893debc4f8fecb39023451691d4440fb00e09a8e9f77b6696f83",
+   "size": 100064230,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__netherlands-maeslant.mp4"
+  },
+  "next6/eng_test/country/netherlands-maeslant/netherlands-maeslant_t1_backup.mp4": {
+   "asset": "next6__eng_test__country__netherlands-maeslant__ggt__netherlands-maeslant.mp4",
+   "dedup_of": "next6/eng_test/country/netherlands-maeslant/netherlands-maeslant.mp4",
+   "mtime": "2026-10-22T05:19:09",
+   "path": "next6/eng_test/country/netherlands-maeslant/netherlands-maeslant_t1_backup.mp4",
    "sha256": "cb1eeeafe6ad893debc4f8fecb39023451691d4440fb00e09a8e9f77b6696f83",
    "size": 100064230,
    "tag": "videos-20261022",
