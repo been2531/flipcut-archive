@@ -7,4 +7,4 @@ Rules: preflight (geo_template/preflight.py) must PASS before ONE full render; f
 - [x] preflight PASS (sat median 0.423, still 0.73 s, share 0.61, layout 0); meta updated (ggt-nl-t1); v2 video/meta/result backed up as *_v2_backup
 - [x] full render #1 done 05:11 (started 2026-10-22 05:05 KST EPJ=2 (EPJ=6 would OOM: 4.6 GB/process), log /tmp/render_nl.log
 - [x] QC done (see ../QC_SUMMARY.md); final copied to ../netherlands-maeslant.mp4; REPORT/MISSING_ICONS/result written
-- [ ] sync
+- [x] synced 05:19 KST
