@@ -1,0 +1,33 @@
+# media lives in GitHub Releases (see VIDEOS_MANIFEST.json), not in git
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.npy
+*.pkl
+*.zip
+*.tar.gz
+*.shp
+*.dbf
+*.osm
+# intermediates / caches
+__pycache__/
+node_modules/
+frames/
+frames_*/
+tts/
+parts/
+_scratch/
+tiles/
+venv*/
+.cache/
+# secrets: never commit
+*token*
+*cookie*
+*oauth*
+*credential*
+*secret*
+*.pem
+*.key
+.env*
+id_rsa*
