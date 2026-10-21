@@ -1,0 +1,55 @@
+# PRE-RENDER CHECKLIST (GGT playbook A–K + all user corrections, 2026-10-22)
+Run `python geo_template/preflight.py <ep_dir>/ggt/ep_ggt.py` (venv-map). It must print `PREFLIGHT PASS` before the ONE full render.
+Plan → preflight (plan + camera + layout at 10 fps + ~8 key stills) → fix on stills only → render once (nohup) → automated QC → 0.5 s self-review of the final only.
+No GGT comparison sheets / side-by-sides unless the user asks. Re-render only for a real, serious QC flag.
+
+## 1. Structure / script (A, R1–R5)
+- [ ] 1st word at 0.0–0.2 s; hook question/claim on an already-moving map; the "weird thing" is on screen by ~3 s.
+- [ ] ~60 s (GGT 8/15 exactly 60 s); VO ~175–210 wpm; a 1.5–3 s visual tail after the last word.
+- [ ] One new visual element every 2–4 s; payoff = a single fact, no CTA, no end card.
+- [ ] Facts: official sources only (in meta description); schematic elements are labelled as schematic.
+
+## 2. Camera (B, H, J; preflight: camera)
+- [ ] One continuous EaseCam: **0 hard cuts**; zoom-throughs between beats, drift on holds.
+- [ ] Longest still **≤ 1.6 s** (GGT 0.93–1.63; still = |dln zoom| < 0.03/s and pan < 0.015 W/s); moving share 0.81–0.92.
+- [ ] Closest hold **≥ 1 km** frame width (target 1.3–3 km); every frame covered by a map layer (no layer-extent gaps).
+- [ ] Fast zooms get motion blur (BLURS); max zoom speed ≲ 8 e-folds/s.
+- [ ] **Loop: last frame = first frame** (same view, same overlays incl. flag fill and country label).
+
+## 3. Map look (B, J)
+- [ ] One saturated satellite base; vivid grade (maps3/vivid.py → `*_v` layers); rendered map saturation median **~0.47** (GGT 0.34–0.67).
+- [ ] Seam-free (no tile seams / colour steps; streak_qc 0 real seams; check at layer handovers).
+- [ ] **No surround dimming** (SatDim ≤ 0.12, 0 on the wide country frames); no thick neon.
+
+## 4. Highlights / edges (C, J)
+- [ ] Territory/flag cut-out: `ggt_kit2.GGT_CUTOUT` = flat, thin **~2.3 px white edge + soft drop shadow (0,8) blur 8 α 0.45**, cloth folds on the flag.
+- [ ] Area fills: NeonTerr style "ggt" (fill α ~0.42, thin light outline, soft inner glow). Neon glow only where GGT uses it (routes).
+- [ ] Routes: GlowRoute 10–14 px with glowing head / avatar disc.
+
+## 5. Opening / labels (J, K)
+- [ ] Frame 0 = the **whole country** inside safe margins under the **waving flag fill**, then one continuous zoom in.
+- [ ] Country label: **ALL CAPS** `GM.CountryLabel` (Fredoka Bold, cap 4.0 %H, tilt −3…−16°, soft shadow) **outside** the flag-filled shape over sea/neighbour with a curved 6 px white arrow to the coast; letter-pop entrance (0.05 s/letter), letter-shrink exit.
+- [ ] City / place labels **Mixed Case**, cap 2.8 %H, no arrow, inside/at the place; only on intro beats (word onset +0…0.2 s).
+- [ ] Same JAPAN-style label state at t=0 and TOT (open copy t0 < 0, payoff copy held to TOT+1).
+
+## 6. Icons / props (D, H, I)
+- [ ] **Apt, literal, recognisable** objects in one consistent 3D style (Fluent 3D / 3dicons / icon_lib); no generic stand-ins (gears for pumps, random pins). Missing → MISSING_ICONS.md + best available.
+- [ ] Word-timed: entrance = key word onset −0.08 s (|d_on| ≤ 0.3 s); exit ≤ 0.3 s after the beat ends; ≥ 0.6 s on screen.
+- [ ] Eased GGT envelopes (pop 0→1.12 in 0.13 s, settle 0.28 s; exits shrink/fade/fly 0.3–0.35 s); no linear pops.
+- [ ] **≤ 2 props** on screen (+1 number); icon on-screen share **0.42–0.63**; 0–5 icon groups per 10 s.
+- [ ] Sizes @1080: props 220–360 px, badges 110–160 px, flag badge 110–150 px, big numbers 120–200 px.
+- [ ] Placement: prop centre x 0.2–0.8 W, y 0.15–0.55 H; badge y 0.10–0.65 H; icons/numbers bottom ≤ 0.655 H (caption band).
+
+## 7. Text / layout (E, K)
+- [ ] Captions: `K.set_captions("ggt")` = **Roboto Medium 50 px, centre 0.713 H, off-white (236), faint shadow, no box**, 2–5 words.
+- [ ] Nothing overlaps captions/text; everything inside SAFE (0.05–0.95 W, 0.065–0.80 H) and clear of the **Shorts right column (x > 0.86 W, 0.42–0.80 H)**.
+- [ ] Big numbers: heavy white, shadow, count-ups for quantities.
+
+## 8. Audio
+- [ ] Supertonic narration (AI voice); one music bed; **−17 LUFS integrated, ≤ −1.8 dBTP** (render mixer target).
+- [ ] SFX: whoosh on big zooms, pop on entrances (quiet).
+
+## 9. Release
+- [ ] meta: doNotUpload=true, category 27, not made for kids, "Narration: AI voice" in descriptions; nothing into READY_v2; no GGT footage in release assets.
+- [ ] REPORT.md: exact licences (EOX s2cloudless 2016 CC BY 4.0 credit line; PDOK/GSI/OSM/Natural Earth/NASA; icon packs; Fredoka OFL; music "The Curious Kitten" YouTube Audio Library, re-download from Studio before upload), icon choice table, MISSING_ICONS.md.
+- [ ] Sync once at the end (`bash /workspace/next6/flipcut_sync.sh`); PROGRESS.md checkpoints; renders via nohup.

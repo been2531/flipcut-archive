@@ -87,11 +87,11 @@ tsl=np.round(np.arange(0.05,TOT-0.05,1/FPS),3); frames=Q.collect(ep,tsl); fl=Q.c
 for d in Q.summarize(fl):
     if not d["allowed"]: fail("layout",f"{d['type']} {d['a']} {d.get('b') or ''} {d['t0']}-{d['t1']}")
 if Q.UNKNOWN: fail("layout",f"unclassified actor classes {sorted(Q.UNKNOWN)} (add to qc_kit)")
-ICONC=("Prop","Badge","NoSign","FlagBadge"); hold=lambda a,t:a.t0+0.3<=t<=a.t1
+ICONC=("Prop","Badge","NoSign","FlagBadge"); SHAREC=ICONC+("StormFX","WaterSurge","FlowArrows"); hold=lambda a,t:a.t0+0.3<=t<=a.t1
 per=[]; place={}; ov={}
 for fr in frames:
-    t=fr["t"]; els=[e for e in fr["els"] if e["idx"]>=0]; ic=[e for e in els if cls(A[e["idx"]]) in ICONC]; pr=[e for e in ic if cls(A[e["idx"]])=="Prop"]
-    per.append((t,len(ic),len(pr)))
+    t=fr["t"]; els=[e for e in fr["els"] if e["idx"]>=0]; ic=[e for e in els if cls(A[e["idx"]]) in ICONC]; sh_=[e for e in els if cls(A[e["idx"]]) in SHAREC]; pr=[e for e in ic if cls(A[e["idx"]])=="Prop"]
+    per.append((t,len(sh_),len(pr)))
     if len(pr)>2: place.setdefault(("props>2",""),[]).append(t)
     for e in ic+[e for e in els if cls(A[e["idx"]]) in("BigNum","Pill","CountryLabel")]:
         a=A[e["idx"]]; x0,y0,x1,y1=e["bbox"]; cx,cy=(x0+x1)/2/W,(y0+y1)/2/H; c=cls(a)
@@ -119,16 +119,64 @@ for i,a in enumerate(A):
     if dur<0.6: fail("timing",f"{Q.name(i,a)} on screen {dur:.2f} s (flash)")
 sec=np.zeros(int(math.ceil(TOT)),int)
 for t,n,_ in per: sec[int(t)]=max(sec[int(t)],n)
+for g_ in A:
+    if cls(g_) in SHAREC[len(ICONC):]:
+        for k_ in range(max(0,int(g_.t0)),min(len(sec),int(min(g_.t1,TOT))+1)): sec[k_]=max(sec[k_],1)
 share=float((sec>0).mean()); ents=sorted(a.t0 for a in A if getattr(a,"word",None) is not None and cls(a) in ICONC); g=[]
 for t in ents:
     if not g or t-g[-1]>0.8: g.append(t)
 g10=[sum(1 for x in g if k<=x<k+10) for k in range(0,int(TOT),10)]
 R["layout"]=dict(frames=len(frames),layout_flags=len([d for d in Q.summarize(fl) if not d["allowed"]]),icon_share=round(share,3),groups_per_10s=g10,
                  max_props=max(p[2] for p in per),d_on_median=round(float(np.median(tim)),3) if tim else None,labels=[(a.txt,round(a.t0,2),round(a.t1,2)) for a in labs])
-if not 0.42<=share<=0.63: fail("layout",f"icon share {share:.3f} (0.42-0.63)")
+if not 0.42<=share<=0.63: fail("layout",f"icon+phenomenon-graphic share {share:.3f} (0.42-0.63)")
 if max(g10)>5: fail("layout",f"icon groups per 10 s {g10} (> 5)")
 icons=[(Q.name(i,a),a.word[0] if a.word else "",TL.words[a.word[0]][a.word[1]][2] if a.word else "") for i,a in enumerate(A) if cls(a) in ICONC]
 R["icon_words"]=icons
+# ---------------------------------------------------------------- semantics (playbook L): kind + why, banned icons, phenomena, focus, hero
+import re as _re
+DECL=getattr(E,"DECL",None); FOCUS=getattr(E,"FOCUS",None); HERO=getattr(E,"HERO",None)
+KINDS={"prop","badge","graphic","label","number"}
+BAN=_re.compile(r"person|people|bust|silhouette|man_|woman|lightning|water_wave|wave|gear|pushpin|round_pin|_pin|building|office|house|factory|cityscape")
+PHEN=_re.compile(r"water|flood|surge|storm|wind|tide|flow|rain|current|wave|stream",_re.I)
+GRAPH=("WaterSurge","StormFX","HeroFocus","GlowRoute","NeonTerr","Gates","FlowArrows","OpenRing","Arrow")
+def akey(i,a): w_=getattr(a,"word",None); return f"{Q.name(i,a)}#{getattr(a,'tag','')}@{w_[0] if w_ else ''}"
+def kmatch(pat,key): return all(p_ in key for p_ in pat.split("&"))
+def decl(key):
+    for m in (DECL or []):
+        if kmatch(m[0],key): return m
+    return None
+if DECL is None: fail("semantics","no DECL list in the episode: every word-timed element needs (match, kind, why[, allow])")
+sem=[]
+for i,a in enumerate(A):
+    c=cls(a); nm=Q.name(i,a)
+    if c not in ICONC+("BigNum","CountryLabel") and getattr(a,"word",None) is None: continue
+    d=decl(akey(i,a)); wd=TL.words[a.word[0]][a.word[1]][2] if getattr(a,"word",None) else ""
+    if DECL is not None and (d is None or d[1] not in KINDS or len(d[2])<8): fail("semantics",f"{nm} has no kind/justification in DECL"); continue
+    allow=d[3] if d and len(d)>3 else ""
+    if c in ICONC and BAN.search(nm.lower()) and not allow: fail("semantics",f"banned generic icon {nm} (rule L1); use a graphic or declare allow='rule ...'")
+    if c in ICONC and (PHEN.search(nm) or PHEN.search(wd)) and not allow:
+        live=[b for b in A if cls(b) in GRAPH and b.t0-0.5<=a.t0<=getattr(b,"t1",1e9)]
+        if not live: fail("semantics",f"phenomenon '{wd}' shown by an icon {nm} with no on-map graphic (rule L2)")
+    sem.append((nm,d[1] if d else None))
+ks=TL.order
+if FOCUS is None: fail("focus","no FOCUS dict {line: actor-name substring} — every beat needs exactly one focus target")
+else:
+    for k in ks:
+        tg=FOCUS.get(k)
+        if not tg or isinstance(tg,(list,tuple)): fail("focus",f"{k}: needs exactly one focus target"); continue
+        t0,t1=TL.a(k),TL.b(k); hit=[a for i,a in enumerate(A) if kmatch(tg,akey(i,a)) and a.t0<t1 and getattr(a,"t1",1e9)>t0]
+        if not hit and tg not in ("camera","map"): fail("focus",f"{k}: focus '{tg}' not on screen during the beat")
+if HERO:
+    rx=_re.compile(HERO["words"],_re.I); hf=[a for a in A if cls(a)==HERO.get("actor","HeroFocus")]
+    for k in ks:
+        if k in HERO.get("exempt",()) or not rx.search(TL.txt(k)): continue
+        t0,t1=TL.a(k),TL.b(k)
+        for w_ in TL.words[k]:
+            if rx.search(w_[2]): t0=max(t0,TL.a(k)+w_[0]); break
+        cov=sum(max(0,min(t1,a.t1)-max(t0,a.t0)) for a in hf)
+        if cov<0.5*(t1-t0): fail("hero",f"{k} narrates the hero ('{rx.search(TL.txt(k)).group(0)}') but hero focus covers {cov:.1f}/{t1-t0:.1f} s")
+else: fail("hero","no HERO dict (words regex, actor, exempt)")
+R["semantics"]=dict(declared=len(sem),kinds={k:sum(1 for _,x in sem if x==k) for k in KINDS})
 # ---------------------------------------------------------------- stills
 if "--no-stills" not in OPT:
     from PIL import Image

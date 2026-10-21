@@ -161,3 +161,28 @@ QC: qc_kit treats CountryLabel as text (overlap vs captions / icons / lines, saf
 and flags "ui" when a label enters the Shorts right column; ggtqc adds CountryLabel to the caption-band check and lists labels
 (on / off / hold / cap %H / tilt / arrow). Loop rule: a label visible at t=0 must be in the identical state at TOT (enter it before the
 end, keep it to TOT+1, and start the opening copy at t0 < 0).
+
+## L. Icon vs graphic decision rules + hero focus (2026-10-22, from ggt_top sheets: tnpjwJ3hcfY jet stream, v-LJaB8y438 shelterbelt, yMplWGXdA3Q Gibraltar, ulmKClgP85g Darién; user review of NL t1)
+What GGT does (observed):
+- Flow or movement (the jet stream, a route, a highway, a tunnel) is drawn as a **glowing line or a band of white chevrons along the real path**. The label sits inside the band. Vehicles are tiny silhouettes or dots moving on that path, never a large 3D prop.
+- Water, currents and dust are **area effects**: a tinted region spreading over the real geometry (the dust "black blizzard" mass grows across the map), plus swirling or streaming white streaks for currents. No wave emoji.
+- Weather is shown either as a cloud deck over the region (realistic 3D clouds sitting on the map; dust as a textured mass) or as a full-screen overlay. A lightning icon never appears on its own.
+- People: crowds are dense clusters of small avatars or dots placed on the map, and migrants are moving dots on the route. A lone "busts" icon is never used for a number of deaths; the number is big text.
+- Numbers are big white text: "≈10,000", "-50%", "120 km" written along a measure arrow.
+- 3D props are reserved for concrete, countable objects with no map feature (a skull for danger, a speedometer, a tractor, the ? symbols). Each prop goes centre-screen and sits for 1–3 s.
+- White-disc badges mark many small POIs at once (barrier pins, causes: a chain of badges along a line).
+- Concept stand-ins (an alert "!" ring, a no-sign) are pulsing red rings or discs over the area, not floating emoji.
+
+Decision rules (enforced by preflight `semantics`):
+- L1 **Banned generic icons**, allowed only with `allow='rule …'` in DECL: person/people/busts/silhouette, lightning, water_wave or wave, gear, pin/pushpin, generic building/house/office/factory/cityscape.
+- L2 **Phenomena are graphics**. Water, flood, surge or tide gets a WaterSurge (tinted fill clipped to real water plus a moving front and flow streaks/chevrons). Storm or wind gets StormFX (cloud deck, rain, flash) or wind streaks. Movement or flow gets a GlowRoute or arrows along real geometry. A prop whose name or narrated word is a phenomenon fails unless one of these graphics is on screen within ±0.5 s.
+- L3 Numbers are BigNum text. A place name is a label (K). A countable, literal object with no map feature is a prop (max 2). Many sites at once are badges (93–165 px). A named region is NeonTerr or a tint.
+- L4 Every word-timed element declares `(match, kind ∈ prop|badge|graphic|label|number, why ≥ 8 chars[, allow])` in the episode `DECL` list.
+
+Hero focus rules (observed: Darién region glow + label, spotlight dimming at 0:17–0:18, white ellipse around the Atlantic tracks, red pulsing rings, Gibraltar strait cyan trace):
+- H1 Whenever the hero is narrated (the `HERO['words']` regex, from the hero word to the line end, coverage ≥ 50 %), the hero gets a HeroFocus. That means a thin white trace, about 2.6 px with a soft cyan glow, of the **real outline** (from imagery, OSM or measured geometry), drawn on over 0.6 s.
+- H2 The first or naming beat and the action beat also get a pulsing ring (period 1.1 s, radius 1.05→1.5× the hero extent) and subtle surround darkening: a feathered radial hole, dim ≤ 0.32, **only during that beat**. All other beats keep dim 0.
+- H3 The hero gets a callout label in Mixed Case with an arrow (CountryLabel) on its first close-up beat. That is one label, outside the trace, clear of the caption band and the UI column.
+- H4 A moving hero is animated **itself**: the trace follows the moving geometry, and the swing leaves a faint ghost trail of 3 steps. The phenomenon interacts with it: the surge front stops at the closed walls and forms a foam line.
+- H5 Exactly one focus target per beat (the `FOCUS` dict, one actor per line). A beat never has a hero ring and a prop competing; at most one prop sits beside a graphic.
+- Thresholds: trace 2–3 px core plus 6–9 px glow; dim 0.25–0.32; at most 3 hero-dim beats per minute; ring alpha ≤ 0.8; the hero is at least 80 px across on screen, or the camera zooms until it is.

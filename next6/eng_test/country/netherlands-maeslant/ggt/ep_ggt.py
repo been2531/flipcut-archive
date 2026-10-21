@@ -5,6 +5,7 @@ Facts: Rijkswaterstaat (Maeslantkering, Watersnoodramp 1953, Deltawerken, storm 
 aerial (../build/assets/gates.json); gates drawn on the gate-free (inpainted) aerial. X marks, coastlines = schematic."""
 import sys,os,json,math,numpy as np
 sys.path.insert(0,"/workspace/next6/eng_test/geo_template")
+import ggt_fx as FX
 import gt, ggt_kit as K, props as PR, skia, icons_hf, ggt_kit2 as K2, ggt_motion as GM
 HERE=os.path.dirname(os.path.abspath(__file__)); EPD=os.path.dirname(HERE)
 K.make_lut_grade("ggt2","ggt","/workspace/next6/eng_test/research1021/replica/fit/lut_ggt2.json"); gt.M.set_grade("ggt2")
@@ -61,8 +62,8 @@ SEGS=[(0.0,1.7,V(5.45,52.5,330),"drift"),                              # whole N
       (a("L11",0.0),a("L11",2.0),V(*loc2ll(0,0),2.6),"move"),            # back to the barrier
       (a("L11",2.0),a("L13",0.0),V(*loc2ll(-40,30),1.6),"drift"),
       (a("L13",0.0),a("L14",0.0),V(*loc2ll(150,-60),1.9),"drift"),        # docks + ship
-      (a("L14",0.0),a("L16",0.0),V(*loc2ll(0,0),1.55),"drift"),
-      (a("L16",0.0),a("L17",0.0),V(*loc2ll(-20,10),1.3),"drift"),          # swing / fill / sink
+      (a("L14",0.0),a("L16",0.0),V(*loc2ll(-420,330),1.75),"drift"),       # sea side: the surge comes in
+      (a("L16",0.0),a("L17",0.0),V(*loc2ll(-230,190),1.4),"drift"),          # swing / fill / sink
       (a("L17",0.0),a("L18",0.0),V(*loc2ll(0,0),1.5),"drift"),
       (a("L18",0.0),a("L19",0.0),V(*loc2ll(*(GATES[0]["P"]*0.55)),1.12),"move"),   # ball joints
       (a("L19",0.0),a("L20",0.0),V(*loc2ll(0,0),1.8),"drift"),
@@ -89,6 +90,21 @@ def nl_tex(cut,px=1100):
     img=np.zeros((Ht,Wt,4),np.uint8); img[...,3]=255
     for i,c in enumerate([(174,28,40),(248,248,246),(33,70,139)]): img[i*Ht//3:(i+1)*Ht//3,:,:3]=c
     return img
+def gate_lines(sw):
+    """lon/lat polylines of both gates (wall arc + 3 arms) at swing fraction sw (0 = in dock, 1 = closed)"""
+    out=[]
+    for g in GATES:
+        ph=sw*g["rot"]; c,sn=math.cos(ph),math.sin(ph); Pp=g["P"]
+        def pt(th,r): v=np.array([math.cos(th),math.sin(th)])*r; v=np.array([c*v[0]-sn*v[1],sn*v[0]+c*v[1]]); return Pp+v
+        out.append([loc2ll(*pt(th,g["R"])) for th in np.linspace(g["a0"],g["a1"],28)])
+        out.append([loc2ll(*Pp),loc2ll(*pt(g["a0"],g["R"]))]); out.append([loc2ll(*Pp),loc2ll(*pt(g["a1"],g["R"]))])
+    return out
+def wall_local(sw=1.0):
+    pts=[]
+    for g in GATES:
+        ph=sw*g["rot"]; c,sn=math.cos(ph),math.sin(ph)
+        for th in np.linspace(g["a0"],g["a1"],40): v=np.array([math.cos(th),math.sin(th)])*g["R"]; pts.append(g["P"]+np.array([c*v[0]-sn*v[1],sn*v[0]+c*v[1]]))
+    return np.array(pts)
 class Gates(gt.Actor):
     """the two Maeslant gates (GGT flat style: white wall + truss arms, thin dark edge, soft drop shadow); swing about the ball joint,
     fill (blue), sink (fade into the water); pulse = white glow bumps at given times; fades out on wide views"""
@@ -98,11 +114,16 @@ class Gates(gt.Actor):
         kmw=km(view[2],LAT0); za=gt.clamp((40-kmw)/15)
         if za<=0.01: return
         rs=t>=s.reset; u=lambda ab:0.0 if rs else GM._eios((t-ab[0])/(ab[1]-ab[0]))
-        sw,fl,sk=u(s.sw),u(s.fl),u(s.sk)
+        sw,fl,sk=u(s.sw),u(s.fl),u(s.sk); s._sw=sw
         mpp=1.0/max(1e-9,(gt.scr(view,*loc2ll(100,0))[0]-gt.scr(view,*loc2ll(0,0))[0])/100)     # metres per px
         ww=max(3.0,16/mpp); aw=max(1.6,6/mpp); al=za*(1-0.45*sk)
         pb=max([0.0]+[math.exp(-((t-p)/0.25)**2) for p in s.pulse])
         col=tuple(int(c0+(c1-c0)*fl) for c0,c1 in zip((246,247,244),(110,190,255)))
+        if 0.02<sw<0.98 and not rs:
+            for kk in (1,2,3):
+                for pl in gate_lines(max(0.0,sw-0.07*kk))[0::3]:
+                    gp=skia.Path(); [gp.moveTo(*gt.scr(view,*q)) if j==0 else gp.lineTo(*gt.scr(view,*q)) for j,q in enumerate(pl)]
+                    cv.drawPath(gp,PR.P((200,235,255),0.28*al/kk,stroke=max(3.0,16/max(0.3,1.0/max(1e-9,(gt.scr(view,*loc2ll(100,0))[0]-gt.scr(view,*loc2ll(0,0))[0])/100))),blur=3))
         for g in GATES:
             ph=sw*g["rot"]; c,sn=math.cos(ph),math.sin(ph); Pp=g["P"]
             def pt(th,r): v=np.array([math.cos(th),math.sin(th)])*r; v=np.array([c*v[0]-sn*v[1],sn*v[0]+c*v[1]]); return gt.scr(view,*loc2ll(*(Pp+v)))
@@ -157,7 +178,7 @@ A.append(GM.BigNum(on("L03",3),b("L03",-0.15),cnt("{} m",0,210,on("L03",3),0.8),
 A.append(P(on("L04",4),b("L04",-0.15),"1st_place_medal",("scr",0.5,0.30),260,("L04",4),off=(0,0),beat_end=b("L04"),exit="shrink"))
 # --- L05 1953; L06 storm + spring tide; Zeeland (hit hardest) red area
 A.append(GM.BigNum(on("L05",6),b("L05",-0.1),"1953",NUM,190,word=("L05",6),beat_end=b("L05"),enter="slam"))
-A.append(P(on("L06",4),b("L06",-0.15),"cloud_with_lightning_and_rain",("scr",0.33,0.27),270,("L06",4),off=(0,0),beat_end=b("L06"),exit="shrink"))
+A.append(FX.StormFX(on("L06",4),b("L06",-0.1),cover=0.40,rain=0.7,tag="storm1953",flashes=(w("L06",9,0.05),)))   # graphic: storm deck + rain (was cloud icon)
 A.append(P(on("L06",8),b("L06",-0.15),"full_moon",("scr",0.70,0.22),220,("L06",8),off=(0,0),beat_end=b("L06"),exit="shrink"))
 A.append(K2.NeonTerr(on("L06",9),b("L08",0.0),("NLD","Zeeland"),col=(255,90,60),minarea=0.0005))
 # --- L07 dike breaches (illustrative X marks) + 150+; L08 1,836 people
@@ -165,7 +186,7 @@ XM=[(3.55,51.53),(3.82,51.46),(4.08,51.55),(3.92,51.68),(4.20,51.72),(4.42,51.80
 for i,p in enumerate(XM): A.append(GM.Badge(on("L07",1)+0.05*i,b("L07",-0.3)+0.04*i,p,glyph="X",col=RED,size=104,tail=False,word=("L07",1),beat_end=b("L07",0.2),sound="popb" if i==0 else None))
 A.append(GM.BigNum(on("L07",5),b("L07",-0.4),cnt("{}+",0,150,on("L07",5),0.6),NUM,180,word=("L07",5),beat_end=b("L07")))
 A.append(GM.BigNum(on("L08",0),b("L08",-0.1),cnt("{:,}",0,1836,on("L08",0),0.9),NUM,190,word=("L08",0),beat_end=b("L08")))
-A.append(P(on("L08",2),b("L08",-0.1),"busts_in_silhouette",("scr",0.5,0.40),250,("L08",2),off=(0,0),beat_end=b("L08"),exit="shrink"))
+#A.append(P(on("L08",2),b("L08",-0.1),"busts_in_silhouette",("scr",0.5,0.40),250,("L08",2),off=(0,0),beat_end=b("L08"),exit="shrink"))
 # --- L09 Delta Works pins (brick = built works) on 'Delta Works' / 'dams, locks, storm barriers'
 BRICK=icons_hf.img(icons_hf.lib_path("brick"))
 for i,p in enumerate([OOST,BROUW,HARV,BAR,HIJS]):
@@ -186,8 +207,7 @@ A.append(GM.BigNum(on("L10",1),w("L10",4,-0.15),cnt("{} km",0,700,on("L10",1),0.
 A.append(GM.BigNum(on("L10",5),b("L10",-0.05),cnt("{} km",700,80,on("L10",5),0.5),NUM,170,word=("L10",5),beat_end=b("L10")))
 # --- L11 1997, pulse on 'this barrier'; L12 doors not in the water
 A.append(GM.BigNum(on("L11",4),b("L11",-0.1),"1997",NUM,190,word=("L11",4),beat_end=b("L11"),enter="slam"))
-A.append(P(on("L12",7),b("L12",-0.1),"water_wave",BAR,240,("L12",7),off=(0,-330),beat_end=b("L12"),exit="shrink"))
-A.append(GM.NoSign(on("L12",7,0.12),b("L12",-0.1),BAR,size=300,off=(0,-330),word=("L12",7),beat_end=b("L12")))
+A.append(FX.HeroFocus(on("L12",4),b("L13",-0.1),lambda t: gate_lines(0.0),dim=0.0,ring=False,tag="docks"))   # gates in their docks: thin glow trace
 # --- L13 docks (cyan) + a ship sailing through the open gap
 def dock(g):
     ths=np.linspace(g["a0"],g["a1"],24); o=[g["P"]+np.array([math.cos(t),math.sin(t)])*(g["R"]+35) for t in ths]; i_=[g["P"]+np.array([math.cos(t),math.sin(t)])*(g["R"]-35) for t in ths[::-1]]
@@ -196,12 +216,28 @@ A.append(K2.NeonTerr(on("L13",5),b("L13",0.0),[dock(g) for g in GATES],col=CYAN,
 SHIP=[(on("L13",10),*loc2ll(*(UCH*-520))),(b("L13",0.2),*loc2ll(*(UCH*420)))]
 A.append(P(on("L13",10),b("L13",-0.05),"ship",SHIP,230,("L13",10),off=(0,-60),beat_end=b("L13"),exit="shrink"))
 # --- L14 water over 3 m; L15 automatically (computer-controlled)
-A.append(P(on("L14",2),b("L14",-0.1),"water_wave",("scr",0.5,0.40),250,("L14",2),off=(0,0),beat_end=b("L14"),exit="shrink"))
+# --- L14-L17 storm surge (graphic on the real channel water) pushing up the Nieuwe Waterweg against the closing gates
+WJ=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"data","water.json")))
+AX0=np.array([-109.0,92.0]); UA=np.array(UCH,float); NA=np.array([-UA[1],UA[0]])
+def to_loc(al,cr): return AX0+UA*al+NA*cr
+_wl=wall_local(1.0); _aw=(_wl-AX0)@UA; _cw=(_wl-AX0)@NA; _o=np.argsort(_cw); _aw,_cw=_aw[_o],_cw[_o]
+SW0,SW1=on("L16",2),w("L16",3,0.9)
+FKEYS=[(on("L14",1),-1700.0),(b("L14"),-900.0),(a("L16"),-560.0),(SW1,60.0)]
+def surge_clip(t):
+    f=FX._keys(FKEYS,t); crs=np.linspace(-900,900,61); fr=[min(f,float(np.interp(c,_cw,_aw))-10.0) if t>SW0 else f for c in crs]
+    pts=[to_loc(-5000,crs[0])]+[to_loc(a_,c) for a_,c in zip(fr,crs)]+[to_loc(-5000,crs[-1])]
+    return [loc2ll(*q) for q in pts]
+A.append(FX.WaterSurge(on("L14",1),b("L17",0.0),WJ["polys"],clip=surge_clip,flow=(loc2ll(*to_loc(-1500,0)),loc2ll(*to_loc(0,0))),col=(40,150,255),a=0.40,chevrons=3))
 A.append(GM.BigNum(on("L14",6),b("L14",-0.05),cnt("+{} m",0,3,on("L14",6),0.4),NUM,180,word=("L14",6),beat_end=b("L14")))
 #A.append(P(on("L15",2),b("L15",-0.05),"desktop_computer",("scr",0.5,0.33),240,("L15",2),off=(0,0),beat_end=b("L15"),exit="shrink"))
 # --- L16 swing / fill / sink (Gates) + droplet badge on 'fill'; L17 two hours
+# --- L15 hero focus on the gates: trace that follows the swing, pulsing ring, subtle surround darkening, callout
+def sw_of(t): return GM._eios(gt.clamp((t-SW0)/(SW1-SW0)))
+A.append(FX.HeroFocus(on("L15",0),b("L16",-0.2),lambda t: gate_lines(sw_of(t)),dim=0.32,ring=True,tag="gates"))
+A.append(GM.CountryLabel(on("L15",0,0.04),b("L15",0.3),"Maeslant gates",loc2ll(-40,760),cap=0.026,tilt=-4.0,stagger=0.03,word=("L15",0),beat_end=b("L15"),
+                         arrow=dict(to=loc2ll(-60,260),off=(0,-6),bend=0.2,w=5,head=20)))
 DROP=icons_hf.img(icons_hf.lib_path("droplet"))
-A.append(GM.Badge(on("L16",4),w("L16",8,-0.1),("scr",0.5,0.30),glyph="",img=DROP,col=BLUE,size=130,tail=False,word=("L16",4),beat_end=w("L16",8)))
+#A.append(GM.Badge(on("L16",4),w("L16",8,-0.1),("scr",0.5,0.30),glyph="",img=DROP,col=BLUE,size=130,tail=False,word=("L16",4),beat_end=w("L16",8)))
 #A.append(P(on("L17",1),b("L17",-0.05),"hourglass_not_done",("scr",0.5,0.30),250,("L17",1),off=(0,0),beat_end=b("L17"),exit="shrink"))
 # --- L18 ball joints: rings on both joints + 10 m
 for i,p in enumerate((PN,PS)): A.append(K.OpenRing(on("L18",3)+0.12*i,b("L18",-0.05),p,r=60,col=YEL,w=8))
@@ -210,15 +246,34 @@ A.append(GM.BigNum(on("L18",5),b("L18",-0.1),cnt("{} m",0,10,on("L18",5),0.4),NU
 A.append(P(on("L19",1),b("L19",-0.1),"spiral_calendar",("scr",0.33,0.30),240,("L19",1),off=(0,0),beat_end=b("L19"),exit="shrink"))
 A.append(P(on("L19",6),b("L19",-0.05),"check_mark_button",("scr",0.68,0.30),200,("L19",6),off=(0,0),beat_end=b("L19"),exit="shrink"))
 # --- L20 first real closure: storm + Dec 2023
-A.append(P(on("L20",6),b("L20",-0.1),"cloud_with_lightning",("scr",0.5,0.36),260,("L20",6),off=(0,0),beat_end=b("L20"),exit="shrink"))
+A.append(FX.StormFX(on("L20",6),b("L20",-0.05),cover=0.36,rain=0.6,tag="pia",flashes=(w("L20",6,0.15),)))  # was cloud_with_lightning icon
+#A.append(P(on("L20",6),b("L20",-0.1),"cloud_with_lightning",("scr",0.5,0.36),260,("L20",6),off=(0,0),beat_end=b("L20"),exit="shrink"))
 A.append(GM.BigNum(on("L20",9),b("L20",-0.05),"Dec 2023",NUM,160,word=("L20",9),beat_end=b("L20"),enter="slam"))
 # --- L21 all six storm surge barriers (rings) + shield; L22 South Holland + 2 million
 for i,p in enumerate([RAMS,HIJS,HART,BAR,HARV,OOST]): A.append(K.OpenRing(on("L21",1)+0.13*i,b("L21",-0.1),p,r=44,col=YEL,w=7))
 A.append(P(on("L21",3),b("L21",-0.1),"shield",("scr",0.5,0.24),230,("L21",3),off=(0,0),beat_end=b("L21"),exit="shrink"))
 A.append(K2.NeonTerr(on("L22",5),a("L22",2.0),("NLD","South Holland"),col=GRN,minarea=0.0005))
 A.append(GM.BigNum(on("L22",1),b("L22",-0.3),cnt("{} million",0,2,on("L22",1),0.4),NUM,170,word=("L22",1),beat_end=b("L22")))
-A.append(P(on("L22",3),b("L22",-0.1),"busts_in_silhouette",("scr",0.5,0.36),230,("L22",3),off=(0,0),beat_end=b("L22"),exit="shrink"))
+#A.append(P(on("L22",3),b("L22",-0.1),"busts_in_silhouette",("scr",0.5,0.36),230,("L22",3),off=(0,0),beat_end=b("L22"),exit="shrink"))
 # ---------------------------------------------------------------- captions
+# hero focus whenever the barrier is narrated (L02 name, L03 width, L11 'this barrier')
+A.append(FX.HeroFocus(on("L02",3),b("L02",0.0),lambda t: gate_lines(0.0),dim=0.25,ring=True,tag="name"))
+A.append(FX.HeroFocus(a("L04",0.0),b("L04",0.0),lambda t: gate_lines(0.0),dim=0.0,ring=False,tag="record"))
+A.append(FX.HeroFocus(on("L03",1),b("L03",0.0),lambda t: gate_lines(0.0),dim=0.0,ring=False,tag="width"))
+A.append(FX.HeroFocus(on("L11",6),b("L11",0.1),lambda t: gate_lines(0.0),dim=0.25,ring=True,tag="this"))
+# ---- plan semantics for preflight (playbook L): (match, kind, why[, allow])
+DECL=[("Prop:lib:door","prop","literal hook: 'two giant doors' = the two gates"),("CountryLabel","label","place names on their word (rule K)"),
+      ("BigNum","number","numbers shown as big text (rule L3)"),("1st_place_medal","prop","'bigger moving parts' = a record -> medal (literal ranking)"),
+      ("full_moon","prop","spring tide is caused by the moon: literal cause; the storm itself is StormFX"),
+      ("Badge&@L07","badge","dike-breach sites on the map (schematic X marks)"),("Badge&@L09","badge","Delta Works sites on the map (brick = built works)"),
+      ("Prop:lib:ship","prop","a ship moving through the real open gap (movement on real geometry)"),
+      ("spiral_calendar","prop","'every September': date concept, no map feature"),("check_mark_button","prop","'closed as a test' passed: status concept"),
+      ("shield","prop","protection concept; rings mark the six real barrier sites")]
+FOCUS={"L01":"CountryLabel:NETHERLANDS","L02":"Maeslant Barrier","L03":"BigNum&@L03","L04":"1st_place_medal","L05":"BigNum:1953","L06":"StormFX&#storm1953",
+       "L07":"Badge&@L07","L08":"BigNum&@L08","L09":"Badge&@L09","L10":"GlowRoute","L11":"BigNum:1997","L12":"HeroFocus&#docks","L13":"Prop:lib:ship",
+       "L14":"WaterSurge","L15":"HeroFocus&#gates","L16":"HeroFocus&#gates","L17":"Gates","L18":"OpenRing","L19":"spiral_calendar","L20":"StormFX&#pia",
+       "L21":"OpenRing","L22":"NeonTerr"}
+HERO=dict(words=r"\b(barrier|gates?|doors)\b",actor="HeroFocus",exempt=("L01","L18","L21"))
 CAPS={"L01":["Why does this country","keep two giant doors","next to the sea?"],"L02":["This is the Maeslant Barrier,","near Rotterdam."],"L03":["Each gate is","210 meters wide."],
       "L04":["No flood barrier","has bigger moving parts."],"L05":["To see why,","go back to 1953."],"L06":["One winter night,","a storm and a spring tide","struck together."],
       "L07":["Dikes broke in","over 150 places."],"L08":["1,836 people died."],"L09":["So they built the Delta Works:","dams, locks","and storm barriers."],

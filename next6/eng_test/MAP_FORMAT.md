@@ -54,6 +54,7 @@
   - [ggt_kit.py](geo_template/ggt_kit.py): GlobeEpisode, 자막 프리셋 `set_captions("ggt")`, OpenRing
   - [ggt_kit2.py](geo_template/ggt_kit2.py): NeonTerr, GlowRoute, Badge
   - [ggt_motion.py](geo_template/ggt_motion.py): Prop, BigNum, NoSign, EaseCam, CountryLabel
+  - [ggt_fx.py](geo_template/ggt_fx.py): WaterSurge(실제 수면 위 해일 채움·흐름), StormFX(폭풍 오버레이), HeroFocus(실제 윤곽 트레이스·링·주변 감광) — 플레이북 L
   - [qc_kit.py](geo_template/qc_kit.py): 레이아웃 QC
   - [preflight.py](geo_template/preflight.py)
   - [icons_hf.py](geo_template/icons_hf.py): `enable_lib()`, `lib_path(name)`, `img()`

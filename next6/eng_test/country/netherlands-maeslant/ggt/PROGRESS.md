@@ -8,3 +8,5 @@ Rules: preflight (geo_template/preflight.py) must PASS before ONE full render; f
 - [x] full render #1 done 05:11 (started 2026-10-22 05:05 KST EPJ=2 (EPJ=6 would OOM: 4.6 GB/process), log /tmp/render_nl.log
 - [x] QC done (see ../QC_SUMMARY.md); final copied to ../netherlands-maeslant.mp4; REPORT/MISSING_ICONS/result written
 - [x] synced 05:19 KST
+- [x] t2 graphics (ggt_fx: WaterSurge/StormFX/HeroFocus); gate segment render 1140-1368 started 07:46 KST (no full render per user)
+- [x] gate segment preview done (07:51 KST): qc/netherlands-maeslant_gates_preview720.mp4; preflight (with L semantics) PASS; playbook L + checklist §10; NO full render until user confirms

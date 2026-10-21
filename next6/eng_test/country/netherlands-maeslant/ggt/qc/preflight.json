@@ -10,7 +10,7 @@
  "camera": {
   "longest_still_s": 0.73,
   "still_end_t": 10.37,
-  "moving_frac": 0.884,
+  "moving_frac": 0.894,
   "closest_km": 1.12,
   "widest_km": 360.0,
   "max_zoom_v": 5.64,
@@ -25,14 +25,14 @@
  "layout": {
   "frames": 617,
   "layout_flags": 0,
-  "icon_share": 0.613,
+  "icon_share": 0.581,
   "groups_per_10s": [
    2,
-   3,
    2,
-   3,
-   3,
-   3,
+   1,
+   1,
+   2,
+   1,
    0
   ],
   "max_props": 2,
@@ -57,6 +57,11 @@
     "Rotterdam",
     5.11,
     5.58
+   ],
+   [
+    "Maeslant gates",
+    40.34,
+    41.78
    ]
   ]
  },
@@ -75,11 +80,6 @@
    "12:Prop:lib:1st_place_medal",
    "L04",
    "bigger"
-  ],
-  [
-   "14:Prop:lib:cloud_with_lightni",
-   "L06",
-   "storm"
   ],
   [
    "15:Prop:lib:full_moon",
@@ -117,9 +117,9 @@
    "broke"
   ],
   [
-   "25:Prop:lib:busts_in_silhouett",
-   "L08",
-   "people"
+   "25:Badge:",
+   "L09",
+   "Works,"
   ],
   [
    "26:Badge:",
@@ -142,89 +142,35 @@
    "Works,"
   ],
   [
-   "30:Badge:",
-   "L09",
-   "Works,"
-  ],
-  [
-   "36:Prop:lib:water_wave",
-   "L12",
-   "aren't"
-  ],
-  [
-   "37:NoSign:",
-   "L12",
-   "aren't"
-  ],
-  [
-   "39:Prop:lib:ship",
+   "37:Prop:lib:ship",
    "L13",
    "ships"
   ],
   [
-   "40:Prop:lib:water_wave",
-   "L14",
-   "water"
-  ],
-  [
-   "42:Badge:",
-   "L16",
-   "fill"
-  ],
-  [
-   "46:Prop:lib:spiral_calendar",
+   "45:Prop:lib:spiral_calendar",
    "L19",
    "September,"
   ],
   [
-   "47:Prop:lib:check_mark_button",
+   "46:Prop:lib:check_mark_button",
    "L19",
    "test."
   ],
   [
-   "48:Prop:lib:cloud_with_lightni",
-   "L20",
-   "storm"
-  ],
-  [
-   "56:Prop:lib:shield",
+   "55:Prop:lib:shield",
    "L21",
    "barrier"
-  ],
-  [
-   "59:Prop:lib:busts_in_silhouett",
-   "L22",
-   "people"
   ]
  ],
- "stills": {
-  "times": [
-   0.0,
-   0.85,
-   4.47,
-   5.62,
-   14.37,
-   23.26,
-   32.29,
-   43.39,
-   49.4,
-   61.67
-  ],
-  "map_sat": [
-   0.475,
-   0.478,
-   0.373,
-   0.388,
-   0.471,
-   0.459,
-   0.349,
-   0.365,
-   0.365,
-   0.475
-  ],
-  "sat_median": 0.423,
-  "loop_still_mad": 0.0,
-  "sheet": "/workspace/next6/eng_test/country/netherlands-maeslant/ggt/qc/preflight_stills.jpg"
+ "semantics": {
+  "declared": 35,
+  "kinds": {
+   "number": 11,
+   "graphic": 0,
+   "prop": 8,
+   "badge": 11,
+   "label": 5
+  }
  },
  "fails": []
 }

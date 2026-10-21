@@ -542,7 +542,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-22T07:17:29",
+ "updated": "2026-10-22T07:51:14",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -768,6 +768,15 @@
    "tag": "videos-20261022",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__netherlands-maeslant.mp4"
   },
+  "next6/eng_test/country/netherlands-maeslant/ggt/qc/netherlands-maeslant_gates_preview720.mp4": {
+   "asset": "next6__eng_test__country__netherlands-maeslant__ggt__qc__netherlands-maeslant_gates_preview720.mp4",
+   "mtime": "2026-10-22T07:48:09",
+   "path": "next6/eng_test/country/netherlands-maeslant/ggt/qc/netherlands-maeslant_gates_preview720.mp4",
+   "sha256": "4eceb658bc914f07570431bdacdfc316f61d1f457b4d4746cb2b10790755c654",
+   "size": 2827119,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__qc__netherlands-maeslant_gates_preview720.mp4"
+  },
   "next6/eng_test/country/netherlands-maeslant/ggt/qc/netherlands-maeslant_preview720.mp4": {
    "asset": "next6__eng_test__country__netherlands-maeslant__ggt__qc__netherlands-maeslant_preview720.mp4",
    "mtime": "2026-10-22T05:15:39",
@@ -776,6 +785,15 @@
    "size": 24836904,
    "tag": "videos-20261022",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__qc__netherlands-maeslant_preview720.mp4"
+  },
+  "next6/eng_test/country/netherlands-maeslant/ggt/qc/seg/gates_v.mp4": {
+   "asset": "next6__eng_test__country__netherlands-maeslant__ggt__qc__seg__gates_v.mp4",
+   "mtime": "2026-10-22T07:48:06",
+   "path": "next6/eng_test/country/netherlands-maeslant/ggt/qc/seg/gates_v.mp4",
+   "sha256": "dcb808ede5b60771cfaa1b6a858cc1af8cf8936d7627fb0ca3060e1cebdde1ef",
+   "size": 11876059,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__qc__seg__gates_v.mp4"
   },
   "next6/eng_test/country/netherlands-maeslant/netherlands-maeslant.mp4": {
    "asset": "next6__eng_test__country__netherlands-maeslant__ggt__netherlands-maeslant.mp4",

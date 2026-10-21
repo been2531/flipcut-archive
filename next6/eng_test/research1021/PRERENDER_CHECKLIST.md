@@ -53,3 +53,12 @@ No GGT comparison sheets / side-by-sides unless the user asks. Re-render only fo
 - [ ] meta: doNotUpload=true, category 27, not made for kids, "Narration: AI voice" in descriptions; nothing into READY_v2; no GGT footage in release assets.
 - [ ] REPORT.md: exact licences (EOX s2cloudless 2016 CC BY 4.0 credit line; PDOK/GSI/OSM/Natural Earth/NASA; icon packs; Fredoka OFL; music "The Curious Kitten" YouTube Audio Library, re-download from Studio before upload), icon choice table, MISSING_ICONS.md.
 - [ ] Sync once at the end (`bash /workspace/next6/flipcut_sync.sh`); PROGRESS.md checkpoints; renders via nohup.
+
+## 10. Semantics / focus (playbook L; preflight: semantics, focus, hero)
+- [ ] `DECL` in the episode: every word-timed element is declared as (match, kind, why[, allow]); the kind is one of prop/badge/graphic/label/number.
+- [ ] No banned generic icons (person/busts, lightning, wave, gear, pin, generic building) unless DECL says `allow='rule …'`.
+- [ ] Phenomena are graphics: WaterSurge for water/flood/surge, StormFX for storm/wind, GlowRoute/arrows for movement/flow. They are never a prop.
+- [ ] `FOCUS` = exactly one focus target per line, and it is on screen during that line.
+- [ ] `HERO` regex: every line that narrates the hero has a HeroFocus covering ≥ 50 % from the hero word. It is a thin glow trace of the REAL outline; ring + dim ≤ 0.32 go on the naming and action beats only; one Mixed Case callout.
+- [ ] A moving hero animates itself (trace follows it, ghost trail), and the phenomenon reacts to it (e.g. the surge stops at the closed gates).
+- [ ] Share = icons + phenomenon graphics, 0.42–0.63.
