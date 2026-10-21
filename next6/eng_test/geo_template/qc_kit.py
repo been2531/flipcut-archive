@@ -81,10 +81,10 @@ def check(frames, sc=0.5, pad_px=8, refs=None, size_tol=0.10, allow=()):
     r=max(1,int(round(pad_px*sc))); fl=[]; last={}
     for fr in frames:
         els=fr["els"]; t=fr["t"]
-        moving={}
+        moving={}; dt=max(1e-3,t-last.get("_t",t-0.25)); thr=12*min(1.0,dt/0.25); last["_t"]=t      # motion threshold per 0.25 s, fps independent
         for e in els:
-            b=e["bbox"]; c=((b[0]+b[2])/2,(b[1]+b[3])/2,b[2]-b[0]); p=last.get(e["id"])
-            moving[e["id"]]=p is None or (math.hypot(c[0]-p[0],c[1]-p[1])>12 or abs(c[2]-p[2])>12)   # entering/exiting or zooming: margin is not a layout error
+            b=e["bbox"]; c=((b[0]+b[2])/2,(b[1]+b[3])/2,b[2]-b[0],b[3]-b[1]); p=last.get(e["id"])   # w and h: a screen-clipped bbox can keep its width while scaling
+            moving[e["id"]]=p is None or (math.hypot(c[0]-p[0],c[1]-p[1])>thr or abs(c[2]-p[2])>thr or abs(c[3]-p[3])>thr)   # entering/exiting or zooming: margin is not a layout error
             last[e["id"]]=c
         for i,a in enumerate(els):
             for b in els[i+1:]:

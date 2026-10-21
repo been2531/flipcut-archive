@@ -61,18 +61,18 @@ cut(3.54,11.4,iso("BEL"),"Flag_of_Belgium","Belgium",36,label_dxy=(0,-14),label_
 cut(4.2,11.4,iso("DEU"),"Flag_of_Germany","Germany",42)
 cut(4.86,11.4,iso("CHE"),"Flag_of_Switzerland","Switzerland",48,label_leader=(0.6,0.5))
 cut(5.58,11.4,iso("ITA"),"Flag_of_Italy","Italy",46,label_dxy=(40,60))
-for t0,c,nm,ll,off in [(6.54,"AND","Andorra",(1.55,42.5),(0,62)),(7.32,"LUX","Luxembourg",(6.1,49.75),(0,72)),(7.94,"MCO","Monaco",(7.42,43.75),(0,62))]:
+for t0,c,nm,ll,off in [(6.54,"AND","Andorra",(1.55,42.5),(0,62)),(7.32,"LUX","Luxembourg",(6.1,49.75),(0,72)),(7.94,"MCO","Monaco",(7.42,43.75),(0,74))]:
     A.append(Pulse(t0,11.4,ll,col=(255,200,60),maxr=6,speed=1.4)); A.append(Label(t0,11.4,nm,ll,size=38 if nm=="Luxembourg" else 44,off=off,leader=ll,**LBL))
 A.append(Label(8.86,11.4,"Suriname",("scr",0.22,0.62),size=40,**LBL)); A.append(Label(9.46,11.4,"Brazil",("scr",0.2,0.665),size=40,**LBL))
 cut(11.9,13.3,iso("BRA"),"Flag_of_Brazil","Brazil",50,lift=8)
 cut(12.0,13.3,iso("SUR"),"Flag_of_Suriname","Suriname",44,label_dxy=(-60,-70),label_leader=(0.5,0.5))
 cut(12.25,19.8,fg(),"Flag_of_France")
-A.append(Label(13.9,15.4,"French Guiana",(-53.1,6.6),size=44,**LBL))
-A.append(Label(15.4,19.8,"French Guiana",(-53.1,4.0),size=36,off=(-120,-60),leader=(-53.1,4.4),**LBL))
+A.append(Label(13.9,15.2,"French Guiana",(-53.1,6.6),size=44,**LBL))
+A.append(Label(15.4,18.15,"French Guiana",(-53.1,4.0),size=36,off=(-120,-60),leader=(-53.1,4.4),**LBL))
 A.append(K.OpenRing(14.0,14.85,(-53.2,4.0),r=150))
-A.append(K.DashMeasure(15.9,19.8,(-53,4.5),(2.5,46.8),"4,225 mi","6,800 km",grow=0.6,size=40,lab_u=0.45,col=(255,255,255)))
+A.append(K.DashMeasure(15.9,18.15,(-53,4.5),(2.5,46.8),"4,225 mi","6,800 km",grow=0.6,size=40,lab_u=0.45,col=(255,255,255)))
 A.append(K.Dim(18.35,19.8,0.62))
-A.append(K.GStamp(18.35,19.8,"COLONIALISM",pos=("scr",0.5,0.55),size=112,rot=-11))
+A.append(K.GStamp(18.35,19.8,"COLONIALISM",pos=("scr",0.5,0.45),size=100,rot=-11))
 # SHOT B — history map
 A.append(K.YearText(19.76,22.05,"1493",[(19.76,"scr",0.5,0.50),(21.85,"scr",0.5,0.50),(22.05,"scr",0.47,0.49)],[(19.76,340),(21.85,318),(22.05,420)],alpha=[(21.82,1.0),(22.02,0.0)],bold=0.022))
 A.append(K.Icon(20.8,25.3,"columbus2",[(20.8,"scr",0.45,0.385),(21.9,"scr",0.45,0.385),(22.6,"scr",0.47,0.43),(23.0,"scr",0.42,0.43),(24.25,"scr",0.31,0.44)],size=56,sound="popb"))
@@ -99,7 +99,7 @@ for i,(fl,xy) in enumerate([("Flag_of_England",(0.62,0.40)),("Flag_of_the_Nether
     A.append(K.FlagChar(39.9+0.2*i,41.3,fl,G(40.5,*xy),size=105,face="eyes",hat="party"))
 # SHOT D — northern coast (PORTUGAL / SPAIN printed on the map: geo-anchored, grow with zoom like the original)
 PORT=(-56.9,-6.75); SPN=(-68.0,-12.5); SREF=871
-A.append(K.SerifText(42.42,42.6,"PORTUGAL",(-56.9,-3.8),size=22,rot=0,scale_ref=SREF,scale_pow=0.8)); A.append(K.SerifText(43.9,49.17,"PORTUGAL",(-56.9,-7.2),size=22,scale_ref=SREF,scale_pow=0.8)); A.append(K.SerifText(42.6,49.17,"SPAIN",SPN,size=20,rot=0,scale_ref=SREF,scale_pow=0.8))
+A.append(K.SerifText(42.42,42.6,"PORTUGAL",(-56.9,-3.8),size=22,rot=0,scale_ref=SREF,scale_pow=0.8)); A.append(K.SerifText(43.9,46.2,"PORTUGAL",(-56.9,-7.2),size=22,scale_ref=SREF,scale_pow=0.8)); A.append(K.SerifText(47.6,49.17,"PORTUGAL",(-56.9,-7.2),size=22,scale_ref=SREF,scale_pow=0.8)); A.append(K.SerifText(42.6,49.17,"SPAIN",SPN,size=20,rot=0,scale_ref=SREF,scale_pow=0.8))
 A.append(K.Icon(45.12,47.4,"temple_x",("scr",0.20,0.37),size=150,sound="popb")); A.append(K.Icon(46.16,47.4,"gold_x",("scr",0.385,0.37),size=150,sound="popb"))
 A.append(K.Icon(47.06,49.17,"jungle",("scr",0.48,0.42),size=195,sound="popb",bob=0))
 for i,(x,y) in enumerate([(0.40,0.245),(0.73,0.25),(0.60,0.385)]):
@@ -108,13 +108,13 @@ for i,(x,y) in enumerate([(0.40,0.245),(0.73,0.25),(0.60,0.385)]):
 A.append(K.FlagChar(49.17,51.5,"Flag_of_England",("scr",0.5,0.43),size=330,face="sad",arms=True,sound="boop"))
 # SHOT F — battle, three Guianas, independence
 A.append(K.Terr(51.25,63.3,iso(*SA_SPAIN),col=C["spain"],ow=2.4)); A.append(K.Terr(51.25,59.6,iso(*SA_PORT2),col=C["port"],ow=2.4))
-A.append(K.SerifText(51.25,54.6,"PORTUGAL",[(53.4,-56.9,-2.1),(54.0,-56.9,-3.4)],size=22,pop=False,scale_ref=SREF,scale_pow=0.8)); A.append(K.SerifText(54.75,59.6,"PORTUGAL",(-56.9,-10.2),size=22,scale_ref=SREF,scale_pow=0.8)); A.append(K.SerifText(51.25,53.4,"SPAIN",SPN,size=20,pop=False,scale_ref=SREF,scale_pow=0.8)); A.append(K.SerifText(55.8,59.6,"SPAIN",(-66.0,-10.5),size=20,scale_ref=SREF,scale_pow=0.8))
-BT=[(51.56,"Flag_of_England",(-0.1,0.30),(0.45,0.40),(0.60,0.46),175,"eyes"),(52.02,"Flag_of_the_Netherlands",(1.1,0.30),(0.62,0.38),(0.43,0.36),120,"angry"),(52.7,"Flag_of_France",(1.1,0.50),(0.70,0.48),(0.58,0.55),140,"angry")]
-for i,(t0,fl,a,b,c_,sz,fc) in enumerate(BT):
-    A.append(K.FlagChar(t0,55.3,fl,[(t0,*G(52.9,*a)),(t0+0.5,*G(52.9,*b)),(53.5,*G(52.9,*b)),(53.75,*G(54.2,*c_))],size=sz,face=fc,arms=i==0,rot=[(53.5,0),(53.75,-14+14*i)]))
+A.append(K.SerifText(51.25,53.35,"PORTUGAL",[(53.4,-56.9,-2.1),(54.0,-56.9,-3.4)],size=22,pop=False,scale_ref=SREF,scale_pow=0.8)); A.append(K.SerifText(54.75,57.45,"PORTUGAL",(-56.9,-10.2),size=22,scale_ref=SREF,scale_pow=0.8)); A.append(K.SerifText(58.2,59.6,"PORTUGAL",(-56.9,-10.2),size=22,scale_ref=SREF,scale_pow=0.8)); A.append(K.SerifText(51.25,53.4,"SPAIN",SPN,size=20,pop=False,scale_ref=SREF,scale_pow=0.8)); A.append(K.SerifText(55.8,59.6,"SPAIN",(-66.0,-10.5),size=20,scale_ref=SREF,scale_pow=0.8))
+BT=[(51.56,"Flag_of_England",(-0.1,0.30),(0.45,0.40),(0.60,0.46),175,"eyes"),(52.02,"Flag_of_the_Netherlands",(1.1,0.30),(0.62,0.38),(0.43,0.36),120,"angry"),(52.7,"Flag_of_France",(1.1,0.46),(0.70,0.44),(0.58,0.49),140,"angry")]
+for i,(t0,fl,a,b,c_,sz,fc) in enumerate(BT):   # pass 6: screen-anchored, the 53.2-54.2 zoom no longer flings them
+    A.append(K.FlagChar(t0,55.3,fl,[(t0,"scr",*a),(t0+0.5,"scr",*b),(53.5,"scr",*b),(53.75,"scr",*c_)],size=sz,face=fc,arms=i==0,rot=[(53.5,0),(53.75,-14+14*i)]))
 A.append(K.Icon(53.55,55.3,"dust2",G(54.2,0.47,0.47),size=125,sound="thud"))
 A.append(K.Terr(55.2,59.6,iso("GUY"),col=C["britg"],ow=2)); A.append(K.Terr(55.4,59.6,iso("SUR"),col=C["dutchg"],ow=2)); A.append(K.Terr(55.6,63.3,iso("GUF"),col=C["frg"],ow=2))
-A.append(K.SerifText(55.9,57.9,"BRITISH GUIANA",G(56.8,0.32,0.345),size=46,rot=-3,leader=(-59,6)))
+A.append(K.SerifText(55.9,57.75,"BRITISH GUIANA",G(56.8,0.32,0.345),size=46,rot=-3,leader=(-59,6)))
 A.append(K.SerifText(56.05,57.9,"DUTCH GUIANA",G(56.8,0.475,0.385),size=46,rot=2,leader=(-55.8,4.6)))
 A.append(K.SerifText(56.2,57.9,"FRENCH GUIANA",G(56.8,0.62,0.43),size=46,rot=14,leader=(-53,4.4)))
 IND=[(59.7,["COL","VEN","ECU","PAN"],"gcol","GRAN\nCOLOMBIA",G(60.8,0.25,0.275),56),(59.85,["BRA","URY"],"ebra","EMPIRE\nOF BRAZIL",G(60.8,0.68,0.42),52),(60.0,["PER"],"peru","PERU",G(60.8,0.30,0.445),58),
@@ -153,7 +153,7 @@ REF=[("Cutout","France",None,"h",38),("Cutout","Spain",None,"h",42),("Cutout","B
      ("Icon","passport2",None,"w",190),("Icon","euro2",None,"h",230),("Icon","baguette",None,"w",490),("Face",None,None,"w",250)]
 for cls,key,t0,dim,px in REF:
     a=_find(cls,key,t0)
-    if a is not None: a.ref=dict(px=px*(1.4 if getattr(a,"arms",False) else 1.0),dim=dim,t0=a.t0r+0.6,t1=(a.t1r if a.t1r else a.t0r+2)-0.05)
+    if a is not None: a.ref=dict(px=px*(1.4 if getattr(a,"arms",False) else 1.0),dim=dim,t0=a.t0r+0.6,t1=(a.t1r if a.t1r else a.t0r+2)-0.3)   # hold state only (exit anims shrink)
 # ---------------------------------------------------------------- captions (GGT chunks; '*' = italic speech)
 CAPS={k:[("*"+c if k in ITALIC else c) for c in ch] for k,_,_,_,ch in LDEF}
 gt.cap_chunks=lambda caps,maxw=5: caps
