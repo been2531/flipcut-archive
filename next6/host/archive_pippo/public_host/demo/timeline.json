@@ -1,0 +1,89 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1200,
+ "durationInFrames": 630,
+ "envelope": "host/demo/envelope.json",
+ "label": "host/demo/label.png",
+ "seed": 11,
+ "mouth": false,
+ "cues": [
+  {
+   "full": "host/demo/E0.jpg",
+   "cam": "punch",
+   "start": 0,
+   "end": 66
+  },
+  {
+   "pose": "P02",
+   "bg": "B10",
+   "cam": "in",
+   "start": 66,
+   "end": 126
+  },
+  {
+   "pose": "P11",
+   "bg": "B10",
+   "prop": "host/demo/E1.png",
+   "propSlot": "hand",
+   "cam": "panr",
+   "start": 126,
+   "end": 189
+  },
+  {
+   "pose": "P06",
+   "bg": "B03",
+   "cam": "in",
+   "start": 189,
+   "end": 252
+  },
+  {
+   "pose": "P19",
+   "bg": "B03",
+   "cam": "out",
+   "start": 252,
+   "end": 315
+  },
+  {
+   "pose": "P12",
+   "bg": "B04",
+   "prop": "host/demo/E1.png",
+   "propSlot": "side",
+   "cam": "panl",
+   "flip": true,
+   "start": 315,
+   "end": 378
+  },
+  {
+   "pose": "P21",
+   "bg": "B04",
+   "cam": "in",
+   "start": 378,
+   "end": 441
+  },
+  {
+   "pose": "P10",
+   "bg": "B02",
+   "prop": "host/demo/E1.png",
+   "propSlot": "center",
+   "cam": "in",
+   "start": 441,
+   "end": 504
+  },
+  {
+   "pose": "P08",
+   "bg": "B02",
+   "cam": "panr",
+   "start": 504,
+   "end": 570
+  },
+  {
+   "pose": "P05",
+   "bg": "B10",
+   "cam": "out",
+   "dim": 0.6,
+   "start": 570,
+   "end": 630
+  }
+ ]
+}

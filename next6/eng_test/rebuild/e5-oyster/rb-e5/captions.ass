@@ -1,0 +1,39 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Black Han Sans,64,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,-1,0,1,7,2,2,120,120,550,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.36,Caption,,0,0,0,,These oysters are raw,
+Dialogue: 0,0:00:01.36,0:00:02.32,Caption,,0,0,0,,but you're not supposed
+Dialogue: 0,0:00:02.32,0:00:03.77,Caption,,0,0,0,,to {\c&H3C32E8&}eat them raw{\c&HFFFFFF&}.
+Dialogue: 0,0:00:03.77,0:00:05.39,Caption,,0,0,0,,In Korea, some packs
+Dialogue: 0,0:00:05.39,0:00:06.81,Caption,,0,0,0,,say {\c&H3C32E8&}for cooking{\c&HFFFFFF&}.
+Dialogue: 0,0:00:06.81,0:00:08.11,Caption,,0,0,0,,That means cook it.
+Dialogue: 0,0:00:08.11,0:00:09.29,Caption,,0,0,0,,Korea's food safety
+Dialogue: 0,0:00:09.29,0:00:10.17,Caption,,0,0,0,,ministry says
+Dialogue: 0,0:00:10.17,0:00:11.41,Caption,,0,0,0,,raw shellfish,
+Dialogue: 0,0:00:11.41,0:00:12.61,Caption,,0,0,0,,like oysters,
+Dialogue: 0,0:00:12.61,0:00:13.47,Caption,,0,0,0,,are the main food
+Dialogue: 0,0:00:13.47,0:00:15.29,Caption,,0,0,0,,source of {\c&H3C32E8&}norovirus{\c&HFFFFFF&}.
+Dialogue: 0,0:00:15.29,0:00:17.15,Caption,,0,0,0,,It survives the {\c&H3C32E8&}cold{\c&HFFFFFF&}.
+Dialogue: 0,0:00:17.15,0:00:17.57,Caption,,0,0,0,,About {\c&H3C32E8&}half{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.57,0:00:18.35,Caption,,0,0,0,,of the outbreaks
+Dialogue: 0,0:00:18.35,0:00:19.59,Caption,,0,0,0,,hit from December
+Dialogue: 0,0:00:19.59,0:00:20.87,Caption,,0,0,0,,to February.
+Dialogue: 0,0:00:20.87,0:00:21.75,Caption,,0,0,0,,So heat them
+Dialogue: 0,0:00:21.75,0:00:22.89,Caption,,0,0,0,,to {\c&H3C32E8&}eighty-five degrees{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.89,0:00:23.81,Caption,,0,0,0,,at the center,
+Dialogue: 0,0:00:23.81,0:00:24.73,Caption,,0,0,0,,for at least
+Dialogue: 0,0:00:24.73,0:00:25.75,Caption,,0,0,0,,one minute.
+Dialogue: 0,0:00:25.75,0:00:26.59,Caption,,0,0,0,,Wash your hands
+Dialogue: 0,0:00:26.59,0:00:27.07,Caption,,0,0,0,,with soap
+Dialogue: 0,0:00:27.07,0:00:28.14,Caption,,0,0,0,,for {\c&H3C32E8&}thirty seconds{\c&HFFFFFF&},
+Dialogue: 0,0:00:28.14,0:00:28.80,Caption,,0,0,0,,and check
+Dialogue: 0,0:00:28.80,0:00:30.56,Caption,,0,0,0,,the pack, because

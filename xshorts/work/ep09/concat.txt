@@ -1,0 +1,8 @@
+file '/workspace/xshorts/work/ep09/p/s00.mp4'
+file '/workspace/xshorts/work/ep09/p/s01.mp4'
+file '/workspace/xshorts/work/ep09/p/s02.mp4'
+file '/workspace/xshorts/work/ep09/p/s03.mp4'
+file '/workspace/xshorts/work/ep09/p/s04.mp4'
+file '/workspace/xshorts/work/ep09/p/s05.mp4'
+file '/workspace/xshorts/work/ep09/p/s06.mp4'
+file '/workspace/xshorts/work/ep09/p/s07.mp4'

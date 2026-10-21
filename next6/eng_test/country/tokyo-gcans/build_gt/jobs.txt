@@ -1,0 +1,12 @@
+0 87 /workspace/next6/eng_test/country/tokyo-gcans/build_gt/parts/p00.mp4
+87 174 /workspace/next6/eng_test/country/tokyo-gcans/build_gt/parts/p01.mp4
+174 260 /workspace/next6/eng_test/country/tokyo-gcans/build_gt/parts/p02.mp4
+260 347 /workspace/next6/eng_test/country/tokyo-gcans/build_gt/parts/p03.mp4
+347 434 /workspace/next6/eng_test/country/tokyo-gcans/build_gt/parts/p04.mp4
+434 521 /workspace/next6/eng_test/country/tokyo-gcans/build_gt/parts/p05.mp4
+521 608 /workspace/next6/eng_test/country/tokyo-gcans/build_gt/parts/p06.mp4
+608 695 /workspace/next6/eng_test/country/tokyo-gcans/build_gt/parts/p07.mp4
+695 782 /workspace/next6/eng_test/country/tokyo-gcans/build_gt/parts/p08.mp4
+782 868 /workspace/next6/eng_test/country/tokyo-gcans/build_gt/parts/p09.mp4
+868 955 /workspace/next6/eng_test/country/tokyo-gcans/build_gt/parts/p10.mp4
+955 1042 /workspace/next6/eng_test/country/tokyo-gcans/build_gt/parts/p11.mp4

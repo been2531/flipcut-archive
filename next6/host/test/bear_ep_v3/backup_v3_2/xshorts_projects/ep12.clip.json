@@ -1,0 +1,33 @@
+{
+ "kind": "clip",
+ "slug": "x-ep12",
+ "title": "이 인맥, 수익률일까?",
+ "source": "../../refs/xshorts/ep12-work.mp4",
+ "segment": {
+  "start": 0,
+  "end": 25.65
+ },
+ "layout": "letterbox",
+ "look": "r3c1",
+ "titleBar": {
+  "title": "이 인맥,\n수익률일까?"
+ },
+ "audio": "source",
+ "subtitles": "ep12.subs.json",
+ "subtitleTimebase": "clip",
+ "credit": {
+  "text": "출처 Palantir 10-K FY2021·FY2025 (매출)",
+  "position": "bottom-right"
+ },
+ "style": {
+  "window": "tall",
+  "edge": "straight"
+ },
+ "letterbox": {
+  "grayscale": false
+ },
+ "endCta": false,
+ "hookIntro": false,
+ "loudnorm": false,
+ "hookSfxVolume": 0
+}

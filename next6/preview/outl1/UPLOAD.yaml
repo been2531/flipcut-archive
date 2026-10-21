@@ -1,0 +1,23 @@
+# Shorts upload bundle — app-112
+date: 2026-10-15
+video: app-112.mp4
+durationSec: 24
+
+# npm run upload -- <this folder> [--dry-run]  (or paste into YouTube Studio)
+# publishAt: "YYYY-MM-DD HH:mm" KST, empty = no schedule. A scheduled video stays private until then.
+visibility: private
+category: Education
+madeForKids: false
+tags: shorts, 보이스피싱, 악성앱, 사기예방, 스미싱
+publishAt: 
+
+# title
+이 112 전화, 진짜 경찰인 걸까?
+
+# description
+직접 건 112도 사기범이 받을 수 있어요.
+휴대폰에 악성앱이 깔리면 경찰(112)이나 금감원(1332)에 건 전화도 사기범에게 연결될 수 있어요. 의심되면 휴대폰을 끄거나 비행기모드로 바꾸고 통신사 매장에서 앱을 지우세요.
+
+출처 금융위원회·금융감독원
+
+#shorts #보이스피싱 #악성앱 #사기예방 #스미싱

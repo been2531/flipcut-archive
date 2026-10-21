@@ -1,0 +1,31 @@
+{
+  "slug": "app-112",
+  "kind": "clip",
+  "date": "2026-10-15",
+  "video": "app-112.mp4",
+  "title": "이 112 전화, 진짜 경찰인 걸까?",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationSec": 24,
+  "sizeBytes": 4387409,
+  "hasAudio": true,
+  "renderedAt": "2026-10-15T10:10:10.032Z",
+  "warnings": [],
+  "details": {
+    "source": {
+      "name": "app-112-lib1-work.mp4",
+      "width": 1080,
+      "height": 796
+    },
+    "segment": {
+      "start": 0,
+      "end": 24
+    },
+    "subtitleCues": 12,
+    "font": "Noto Sans CJK KR",
+    "layout": "letterbox",
+    "titleBar": "이 112 전화,\n진짜 경찰인 걸까?",
+    "credit": "금융위원회·금감원 · AI 재현(Grok Imagine·Seedream)"
+  }
+}

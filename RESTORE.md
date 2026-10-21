@@ -7,11 +7,11 @@ the top-level folders here (`next6/`, `xshorts/`, `bgmstudy/`) map 1:1 to `/work
 ```bash
 gh auth status                       # must be logged in (never paste tokens into files)
 gh repo clone been2531/flipcut-archive /workspace/flipcut-archive
-rsync -a --ignore-existing /workspace/flipcut-archive/next6/    /workspace/next6/
-rsync -a --ignore-existing /workspace/flipcut-archive/xshorts/  /workspace/xshorts/
-rsync -a --ignore-existing /workspace/flipcut-archive/bgmstudy/ /workspace/bgmstudy/
+XX   /workspace/next6/
+XX /workspace/xshorts/
+XX/workspace/bgmstudy/
 ```
-(`--ignore-existing` never overwrites newer local files; drop it to force the archived version.)
+(`cp -n` never overwrites existing local files; use `cp -a` to force the archived version.)
 
 ## 2. Deliverable videos (GitHub Release assets)
 `VIDEOS_MANIFEST.json` lists every video: original `path`, `size`, `sha256`, release `tag`, `asset`, `url`.

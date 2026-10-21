@@ -1,0 +1,112 @@
+{
+ "ggt/xAiHu447QUg": {
+  "vis_ev_per_s": 0.42,
+  "hf_onsets_per_s": 3.56,
+  "vis_with_hf_onset": 0.77,
+  "chance_hf": 0.68,
+  "vis_on_beat": 0.26,
+  "chance_beat": 0.26,
+  "tempo": 112,
+  "beat_phase_R": 0.09
+ },
+ "ggt/OOlrZEXV_rk": {
+  "vis_ev_per_s": 0.41,
+  "hf_onsets_per_s": 3.51,
+  "vis_with_hf_onset": 0.62,
+  "chance_hf": 0.68,
+  "vis_on_beat": 0.17,
+  "chance_beat": 0.23,
+  "tempo": 108,
+  "beat_phase_R": 0.05
+ },
+ "ggt/b-2lOYwi9q8": {
+  "vis_ev_per_s": 0.25,
+  "hf_onsets_per_s": 3.94,
+  "vis_with_hf_onset": 0.73,
+  "chance_hf": 0.73,
+  "vis_on_beat": 0.27,
+  "chance_beat": 0.28,
+  "tempo": 123,
+  "beat_phase_R": 0.16
+ },
+ "ggt/f3DnZlduEoE": {
+  "vis_ev_per_s": 0.41,
+  "hf_onsets_per_s": 4.15,
+  "vis_with_hf_onset": 0.7,
+  "chance_hf": 0.77,
+  "vis_on_beat": 0.23,
+  "chance_beat": 0.24,
+  "tempo": 112,
+  "beat_phase_R": 0.24
+ },
+ "ggt/kBR3Wi-fmns": {
+  "vis_ev_per_s": 0.37,
+  "hf_onsets_per_s": 3.78,
+  "vis_with_hf_onset": 0.73,
+  "chance_hf": 0.77,
+  "vis_on_beat": 0.45,
+  "chance_beat": 0.24,
+  "tempo": 112,
+  "beat_phase_R": 0.21
+ },
+ "ggt/p5DfhG_DKSk": {
+  "vis_ev_per_s": 0.2,
+  "hf_onsets_per_s": 3.77,
+  "vis_with_hf_onset": 0.92,
+  "chance_hf": 0.72,
+  "vis_on_beat": 0.25,
+  "chance_beat": 0.25,
+  "tempo": 103,
+  "beat_phase_R": 0.18
+ },
+ "geoevum/aYHVdPwhO8w": {
+  "vis_ev_per_s": 0.55,
+  "hf_onsets_per_s": 2.43,
+  "vis_with_hf_onset": 0.54,
+  "chance_hf": 0.55,
+  "vis_on_beat": 0.0,
+  "chance_beat": 0.3,
+  "tempo": 117,
+  "beat_phase_R": 0.45
+ },
+ "geoevum/7tiHbIVm5l4": {
+  "vis_ev_per_s": 0.5,
+  "hf_onsets_per_s": 2.48,
+  "vis_with_hf_onset": 0.58,
+  "chance_hf": 0.56,
+  "vis_on_beat": 0.08,
+  "chance_beat": 0.3,
+  "tempo": 117,
+  "beat_phase_R": 0.58
+ },
+ "geoevum/jIDE3bW6GWI": {
+  "vis_ev_per_s": 0.41,
+  "hf_onsets_per_s": 4.71,
+  "vis_with_hf_onset": 1.0,
+  "chance_hf": 0.95,
+  "vis_on_beat": 0.12,
+  "chance_beat": 0.23,
+  "tempo": 99,
+  "beat_phase_R": 0.28
+ },
+ "geoevum/qVN5z6BmUtk": {
+  "vis_ev_per_s": 0.63,
+  "hf_onsets_per_s": 4.15,
+  "vis_with_hf_onset": 0.8,
+  "chance_hf": 0.82,
+  "vis_on_beat": 0.07,
+  "chance_beat": 0.24,
+  "tempo": 92,
+  "beat_phase_R": 0.27
+ },
+ "ours": {
+  "vis_ev_per_s": 0.75,
+  "hf_onsets_per_s": 3.61,
+  "vis_with_hf_onset": 0.76,
+  "chance_hf": 0.67,
+  "vis_on_beat": 0.44,
+  "chance_beat": 0.36,
+  "tempo": 144,
+  "beat_phase_R": 0.19
+ }
+}

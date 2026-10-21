@@ -1,0 +1,182 @@
+{
+ "curious-kitten.mp3": {
+  "dur": 99.6,
+  "start": 54.0,
+  "bpm": 92,
+  "cent": 834,
+  "vband": 0.25,
+  "var_db": 12.5,
+  "mode": 0.03,
+  "ons": 1.8
+ },
+ "devious-smile.mp3": {
+  "dur": 123.7,
+  "start": 38.0,
+  "bpm": 129,
+  "cent": 1031,
+  "vband": 0.06,
+  "var_db": 21.8,
+  "mode": 0.05,
+  "ons": 2.2
+ },
+ "dont-think-so.mp3": {
+  "dur": 51.6,
+  "start": 13.0,
+  "bpm": 161,
+  "cent": 2631,
+  "vband": 0.84,
+  "var_db": 11.0,
+  "mode": -0.26,
+  "ons": 4.8
+ },
+ "exhale.mp3": {
+  "dur": 299.6,
+  "start": 43.0,
+  "bpm": 172,
+  "cent": 1882,
+  "vband": 0.29,
+  "var_db": 5.0,
+  "mode": 0.05,
+  "ons": 4.8
+ },
+ "intelligentsia.mp3": {
+  "dur": 151.2,
+  "start": 94.0,
+  "bpm": 123,
+  "cent": 338,
+  "vband": 0.15,
+  "var_db": 3.8,
+  "mode": -0.37,
+  "ons": 3.8
+ },
+ "jb-tiptoe.mp3": {
+  "dur": 237.8,
+  "start": 71.0,
+  "bpm": 152,
+  "cent": 2129,
+  "vband": 0.19,
+  "var_db": 5.5,
+  "mode": -0.05,
+  "ons": 6.2
+ },
+ "jigsaw-puzzle.mp3": {
+  "dur": 138.4,
+  "start": 48.0,
+  "bpm": 92,
+  "cent": 1824,
+  "vband": 0.67,
+  "var_db": 6.2,
+  "mode": -0.12,
+  "ons": 4.2
+ },
+ "lazy-walk.mp3": {
+  "dur": 162.0,
+  "start": 118.0,
+  "bpm": 117,
+  "cent": 339,
+  "vband": 0.03,
+  "var_db": 7.9,
+  "mode": -0.27,
+  "ons": 2.1
+ },
+ "myuu-tiptoes.mp3": {
+  "dur": 149.0,
+  "start": 53.0,
+  "bpm": 136,
+  "cent": 541,
+  "vband": 0.13,
+  "var_db": 12.5,
+  "mode": -0.27,
+  "ons": 2.5
+ },
+ "quiet-thought.mp3": {
+  "dur": 113.9,
+  "start": 43.0,
+  "bpm": 123,
+  "cent": 568,
+  "vband": 0.91,
+  "var_db": 13.6,
+  "mode": 0.29,
+  "ons": 1.7
+ },
+ "science-montage.mp3": {
+  "dur": 195.6,
+  "start": 97.0,
+  "bpm": 117,
+  "cent": 1533,
+  "vband": 0.29,
+  "var_db": 7.4,
+  "mode": 0.11,
+  "ons": 7.8
+ },
+ "seaside-piazza.mp3": {
+  "dur": 127.1,
+  "start": 76.0,
+  "bpm": 70,
+  "cent": 1217,
+  "vband": 0.56,
+  "var_db": 6.8,
+  "mode": 0.18,
+  "ons": 3.2
+ },
+ "sightlines.mp3": {
+  "dur": 232.3,
+  "start": 97.0,
+  "bpm": 103,
+  "cent": 3356,
+  "vband": 0.08,
+  "var_db": 6.8,
+  "mode": 0.03,
+  "ons": 7.0
+ },
+ "sneaky-business.mp3": {
+  "dur": 96.9,
+  "start": 55.0,
+  "bpm": 103,
+  "cent": 1308,
+  "vband": 0.22,
+  "var_db": 9.0,
+  "mode": 0.05,
+  "ons": 5.0
+ },
+ "to-ponder.mp3": {
+  "dur": 163.0,
+  "start": 125.0,
+  "bpm": 60,
+  "cent": 1292,
+  "vband": 0.98,
+  "var_db": 21.7,
+  "mode": -0.14,
+  "ons": 0.9
+ },
+ "veil-mysteries.mp3": {
+  "dur": 158.1,
+  "start": 23.0,
+  "bpm": 123,
+  "cent": 1573,
+  "vband": 0.12,
+  "var_db": 12.4,
+  "mode": -0.18,
+  "ons": 5.0
+ },
+ "vyen-wonder.mp3": {
+  "dur": 156.8,
+  "start": 114.0,
+  "bpm": 65,
+  "cent": 710,
+  "vband": 0.23,
+  "var_db": 6.0,
+  "mode": 0.14,
+  "ons": 3.3
+ },
+ "walk-park.mp3": {
+  "dur": 162.9,
+  "start": 78.0,
+  "bpm": 144,
+  "cent": 1963,
+  "vband": 0.09,
+  "var_db": 9.5,
+  "mode": 0.1,
+  "ons": 4.5
+ }
+}

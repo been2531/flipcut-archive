@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# @SLUG@ — next6 batch, same look as phish-call/cold-combo (color, Ken Burns, AI 재현 label, Supertonic M1,
+# self-made tense bed via make_mood.py, bgm 0.55 + sidechain ducking, voice +6 dB).
+# Plates: Seedream 4.5 (Higgsfield web, unlimited) stills copied to video/refs/@SLUG@/src/ai-0N.png
+# (from $NEXT6_DIR/@L@N.png, default ~/Downloads). app-112 plate 1/6 = Grok Imagine clip (src/clip1.mp4).
+#   SUPERTONIC_PY=/workspace/venv-supertonic/bin/python bash video/projects/@SLUG@/generate-source.sh
+set -euo pipefail
+SLUG=@SLUG@
+DUR=29.0
+VID=@VID@
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+REPO="$(cd "$ROOT/../../.." && pwd)"
+OUT="$REPO/video/refs/$SLUG"; SRC="$OUT/src"; PLATES="$OUT/plates"
+NEXT6_DIR="${NEXT6_DIR:-$HOME/Downloads}"
+mkdir -p "$SRC" "$PLATES"; printf '*\n' > "$OUT/.gitignore"
+FONT="$REPO/video/channel/letterbox-layout/fonts/BlackHanSans-Regular.ttf"
+PY="${SUPERTONIC_PY:-python3}"
+for n in 1 2 3; do
+  f="$NEXT6_DIR/@L@$n.png"
+  if [[ -s "$f" ]]; then cp -f "$f" "$SRC/ai-0$n.png"; fi
+done
+if [[ $VID == 1 ]]; then
+  [[ -s "$SRC/clip1.mp4" ]] || cp -f "$NEXT6_DIR/grok-video-b1d60a8d-4fb7-4463-9cc5-8e09a0705c51.mp4" "$SRC/clip1.mp4"
+  [[ -s "$SRC/ai-01.png" ]] || ffmpeg -v error -y -ss 6 -i "$SRC/clip1.mp4" -frames:v 1 "$SRC/ai-01.png"
+fi
+for n in 1 2 3; do [[ -s "$SRC/ai-0$n.png" ]] || { echo "missing $SRC/ai-0$n.png" >&2; exit 3; }; done
+
+"$PY" - "$SRC" "$PLATES" "$FONT" <<'PY'
+import sys, json
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageEnhance
+src, plates, fp = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
+W, H = 1080, 796
+FG, MUTED, CYAN = (245, 245, 247), (150, 150, 154), (0, 235, 255)
+f = lambda s: ImageFont.truetype(fp, s)
+def center(d, t, y, size, fill=FG):
+    fo = f(size)
+    while d.textlength(t, font=fo) > W - 100 and size > 30: size -= 6; fo = f(size)
+    b = d.textbbox((0, 0), t, font=fo); d.text(((W - (b[2] - b[0])) / 2 - b[0], y), t, font=fo, fill=fill, stroke_width=4, stroke_fill=(0, 0, 0))
+def ai(n):
+    im = Image.open(src / f"ai-0{n}.png").convert("RGB")
+    return ImageOps.fit(ImageEnhance.Contrast(im).enhance(1.1), (W, H), Image.Resampling.LANCZOS, centering=(0.5, 0.5))
+lab = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+ImageDraw.Draw(lab).text((W - 24, H - 20), "AI 재현 이미지", font=f(26), fill=(200, 200, 204, 255), anchor="rs", stroke_width=2, stroke_fill=(0, 0, 0, 255))
+lab.save(plates / "label-ai.png")
+STY = {"label": (40, MUTED), "big": (150, FG), "sub": (64, CYAN), "src": (34, MUTED)}
+GAP = {"label": 70, "big": 190, "sub": 100, "src": 60}
+def card(bg, lines):
+    im = ImageEnhance.Brightness(bg).enhance(0.3); d = ImageDraw.Draw(im)
+    total = sum(GAP[k] for _, k in lines) + 40 * (len(lines) - 1); y = (H - total) / 2
+    for t, k in lines: center(d, t, y, *STY[k]); y += GAP[k] + 40
+    return im
+PL = json.loads('@PL@')
+for p in PL:
+    im = ai(p["n"]) if p["kind"] == "ai" else card(ai(p["bg"]), p["lines"])
+    im.save(plates / f"{p['file']}.png")
+PY
+
+HOLDS=(4.8 4.8 4.8 4.8 4.8 5.0)
+FILES=(01-ai 02-ai 03-card 04-ai 05-card 06-ai)
+MODES=(punch panl card in card out)
+AI=" 0 1 3 5 "
+LIST="$PLATES/concat.txt"; : > "$LIST"
+source "$REPO/video/channel/motion/kenburns.sh"
+for i in "${!FILES[@]}"; do
+  ov=""; [[ "$AI" == *" $i "* ]] && ov="$PLATES/label-ai.png"
+  if [[ $VID == 1 && ( $i == 0 || $i == 5 ) ]]; then
+    ss=0; [[ $i == 5 ]] && ss=5.0
+    ffmpeg -v error -y -ss $ss -t "${HOLDS[$i]}" -i "$SRC/clip1.mp4" -i "$ov" -filter_complex \
+      "[0:v]fps=$KB_FPS,scale=${KB_W}:-2:flags=lanczos,crop=${KB_W}:${KB_H},setsar=1[m];[m][1:v]overlay=0:0,format=yuv420p" \
+      -an -c:v libx264 -crf 16 -pix_fmt yuv420p "$PLATES/frame-$i.mp4"
+  else
+    kb_clip "$PLATES/${FILES[$i]}.png" "$PLATES/frame-$i.mp4" "${HOLDS[$i]}" "${MODES[$i]}" $ov
+  fi
+  printf "file '%s'\n" "$PLATES/frame-$i.mp4" >> "$LIST"
+done
+ffmpeg -v error -y -f concat -safe 0 -i "$LIST" -c:v libx264 -pix_fmt yuv420p -an "$PLATES/video.mp4"
+
+python3 "$REPO/video/channel/music/make_mood.py" "$OUT/tense.wav" --mood tense --dur 30
+ffmpeg -v error -y -i "$OUT/tense.wav" -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k "$OUT/bed.m4a"
+"$PY" "$REPO/video/channel/voice/supertonic_cues.py" "$ROOT/$SLUG.subs.json" "$OUT/bed.m4a" "$OUT/mix.wav" --dur "$DUR" --bed-volume 0.55 --voice-gain 6
+ffmpeg -v error -y -i "$PLATES/video.mp4" -i "$OUT/mix.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -t "$DUR" "$OUT/$SLUG-work.mp4"
+echo "OK → $OUT/$SLUG-work.mp4"

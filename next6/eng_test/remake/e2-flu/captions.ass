@@ -1,0 +1,37 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Black Han Sans,64,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,-1,0,1,7,2,2,120,120,550,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.96,Caption,,0,0,0,,In Korea,
+Dialogue: 0,0:00:00.96,0:00:02.14,Caption,,0,0,0,,flu season was declared
+Dialogue: 0,0:00:02.14,0:00:03.64,Caption,,0,0,0,,on {\c&H3C32E8&}September eleventh{\c&HFFFFFF&}.
+Dialogue: 0,0:00:03.64,0:00:04.32,Caption,,0,0,0,,And that switches
+Dialogue: 0,0:00:04.32,0:00:05.86,Caption,,0,0,0,,on a {\c&H3C32E8&}special rule{\c&HFFFFFF&}.
+Dialogue: 0,0:00:05.86,0:00:07.02,Caption,,0,0,0,,High-risk patients
+Dialogue: 0,0:00:07.02,0:00:09.10,Caption,,0,0,0,,can get flu {\c&H3C32E8&}antivirals{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.10,0:00:10.28,Caption,,0,0,0,,covered by national
+Dialogue: 0,0:00:10.28,0:00:11.68,Caption,,0,0,0,,health insurance,
+Dialogue: 0,0:00:11.68,0:00:11.90,Caption,,0,0,0,,based
+Dialogue: 0,0:00:11.90,0:00:13.08,Caption,,0,0,0,,on {\c&H3C32E8&}suspected symptoms{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.08,0:00:13.97,Caption,,0,0,0,,alone.
+Dialogue: 0,0:00:13.97,0:00:15.97,Caption,,0,0,0,,High-risk means kids,
+Dialogue: 0,0:00:15.97,0:00:17.42,Caption,,0,0,0,,pregnant women, people
+Dialogue: 0,0:00:17.42,0:00:19.31,Caption,,0,0,0,,{\c&H3C32E8&}sixty-five and older{\c&HFFFFFF&},
+Dialogue: 0,0:00:19.31,0:00:19.65,Caption,,0,0,0,,and people
+Dialogue: 0,0:00:19.65,0:00:21.33,Caption,,0,0,0,,with chronic illness.
+Dialogue: 0,0:00:21.33,0:00:22.19,Caption,,0,0,0,,Suspected flu
+Dialogue: 0,0:00:22.19,0:00:23.03,Caption,,0,0,0,,means a fever
+Dialogue: 0,0:00:23.03,0:00:24.45,Caption,,0,0,0,,of {\c&H3C32E8&}thirty-eight degrees{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.45,0:00:26.11,Caption,,0,0,0,,or more, plus a cough
+Dialogue: 0,0:00:26.11,0:00:27.40,Caption,,0,0,0,,or sore throat.
+Dialogue: 0,0:00:27.40,0:00:27.80,Caption,,0,0,0,,The doctor
+Dialogue: 0,0:00:27.80,0:00:28.94,Caption,,0,0,0,,still decides,
+Dialogue: 0,0:00:28.94,0:00:30.42,Caption,,0,0,0,,so see one {\c&H3C32E8&}early{\c&HFFFFFF&}.

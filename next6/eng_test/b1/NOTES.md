@@ -1,0 +1,11 @@
+# B1 build notes (2026-10-20 KST) — NOT uploaded
+- Output: b1_v1.mp4 (1080x1920, 37.0 s = body 35.0 + end-card 2.0), b1_v1_contact.jpg, meta.json
+- Loudness: I -17.1 LUFS, true peak -3.1 dBTP, LRA 2.2
+- Build: ./build_b1.sh (map clips: /workspace/venv-map/bin/python shots.py s1..s10; timeline: plan_b1.py; mix: mix_b1.py)
+- Voice: Supertonic M1, speed 0.90, steps 12 (tts.py); silences squeezed (squeeze.py); ASR check = script.
+- Shared code: kinetic/src/host/Widgets.tsx + types.ts — added opt-in PlateSpec.video (OffthreadVideo plate). Backups: build/Widgets.tsx.bak, build/types.ts.bak
+- Map: Natural Earth 50m/10m admin-0; NASA Blue Marble (world.topo.bathy.200412, 5400 + D1 tile crop)
+- Voltage classes: US DOE "Electricity 101" (US 110-120V); US DOC "Electric Current Abroad" 2002 (orange = all entries >=200V; blue = US, Canada, Mexico, Japan, Taiwan; others grey)
+- IEC World Plugs: retired by IEC ("no longer available") -> not cited.
+- BGM: Sneaky Spelunking (Joel Cummins, YouTube Audio Library) from 78 s, ducked -3 dB under voice.
+- Grok cut-outs: G1_a plug/TV/iron, G1_b step-down box, G2_b worker (pole drawn in code).

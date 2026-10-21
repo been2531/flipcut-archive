@@ -1,0 +1,50 @@
+[
+ {
+  "start": 0.15,
+  "end": 2.401,
+  "text": "How fast does backlog become revenue?",
+  "d": 1.951
+ },
+ {
+  "start": 2.401,
+  "end": 6.477,
+  "text": "Ondas reports about [[$613M]] in backlog.",
+  "d": 3.7755833333333335
+ },
+ {
+  "start": 6.477,
+  "end": 8.973,
+  "text": "That's [[7.3x]] its Q2 revenue.",
+  "d": 2.1964791666666668
+ },
+ {
+  "start": 8.973,
+  "end": 10.979,
+  "text": "Part of it came from [[acquisitions]].",
+  "d": 1.7058333333333333
+ },
+ {
+  "start": 10.979,
+  "end": 17.063,
+  "text": "The 2026 target: [[$525M–$550M]].",
+  "d": 5.783708333333333
+ },
+ {
+  "start": 17.063,
+  "end": 21.216,
+  "text": "First-half revenue: [[$133.9M]].",
+  "d": 3.8531666666666666
+ },
+ {
+  "start": 21.216,
+  "end": 25.005,
+  "text": "The low end needs [[$391.1M]] more.",
+  "d": 3.4889375
+ },
+ {
+  "start": 25.005,
+  "end": 27.59,
+  "text": "Can the second half [[keep up]]?",
+  "d": 1.290125
+ }
+]

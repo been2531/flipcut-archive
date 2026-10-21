@@ -1,0 +1,37 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Black Han Sans,64,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,-1,0,1,7,2,2,120,120,550,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.24,Caption,,0,0,0,,In Korea,
+Dialogue: 0,0:00:01.24,0:00:01.98,Caption,,0,0,0,,some raw oysters say
+Dialogue: 0,0:00:01.98,0:00:03.14,Caption,,0,0,0,,this on the pack:
+Dialogue: 0,0:00:03.14,0:00:04.19,Caption,,0,0,0,,{\c&H3C32E8&}for cooking{\c&HFFFFFF&}.
+Dialogue: 0,0:00:04.19,0:00:04.63,Caption,,0,0,0,,That label
+Dialogue: 0,0:00:04.63,0:00:05.45,Caption,,0,0,0,,means {\c&H3C32E8&}cook it{\c&HFFFFFF&},
+Dialogue: 0,0:00:05.45,0:00:07.15,Caption,,0,0,0,,because of norovirus.
+Dialogue: 0,0:00:07.15,0:00:08.14,Caption,,0,0,0,,Korea says raw
+Dialogue: 0,0:00:08.14,0:00:09.17,Caption,,0,0,0,,shellfish like
+Dialogue: 0,0:00:09.17,0:00:10.43,Caption,,0,0,0,,oysters are the main
+Dialogue: 0,0:00:10.43,0:00:11.80,Caption,,0,0,0,,{\c&H3C32E8&}food source{\c&HFFFFFF&} of it.
+Dialogue: 0,0:00:11.80,0:00:13.44,Caption,,0,0,0,,It survives the {\c&H3C32E8&}cold{\c&HFFFFFF&},
+Dialogue: 0,0:00:13.44,0:00:14.16,Caption,,0,0,0,,and about {\c&H3C32E8&}half{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.16,0:00:15.02,Caption,,0,0,0,,of the outbreaks
+Dialogue: 0,0:00:15.02,0:00:16.34,Caption,,0,0,0,,hit in winter.
+Dialogue: 0,0:00:16.34,0:00:17.18,Caption,,0,0,0,,So heat it to
+Dialogue: 0,0:00:17.18,0:00:18.22,Caption,,0,0,0,,{\c&H3C32E8&}eighty-five degrees{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.22,0:00:18.94,Caption,,0,0,0,,at the center,
+Dialogue: 0,0:00:18.94,0:00:20.04,Caption,,0,0,0,,for at least
+Dialogue: 0,0:00:20.04,0:00:21.09,Caption,,0,0,0,,one minute.
+Dialogue: 0,0:00:21.09,0:00:21.97,Caption,,0,0,0,,And wash your hands
+Dialogue: 0,0:00:21.97,0:00:22.45,Caption,,0,0,0,,with soap
+Dialogue: 0,0:00:22.45,0:00:23.89,Caption,,0,0,0,,for {\c&H3C32E8&}thirty seconds{\c&HFFFFFF&}.
+Dialogue: 0,0:00:23.89,0:00:24.48,Caption,,0,0,0,,Check the {\c&H3C32E8&}label{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.48,0:00:26.14,Caption,,0,0,0,,before you eat it raw.

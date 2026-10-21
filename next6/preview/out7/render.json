@@ -1,0 +1,31 @@
+{
+  "slug": "egg-shell",
+  "kind": "clip",
+  "date": "2026-10-15",
+  "video": "egg-shell.mp4",
+  "title": "이 달걀, 껍데기만 만졌는데 괜찮은 걸까?",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationSec": 27,
+  "sizeBytes": 4906801,
+  "hasAudio": true,
+  "renderedAt": "2026-10-15T07:04:22.092Z",
+  "warnings": [],
+  "details": {
+    "source": {
+      "name": "egg-shell-reversal-work.mp4",
+      "width": 1080,
+      "height": 796
+    },
+    "segment": {
+      "start": 0,
+      "end": 27
+    },
+    "subtitleCues": 11,
+    "font": "Noto Sans CJK KR",
+    "layout": "letterbox",
+    "titleBar": "이 달걀 껍데기,\n만져도 괜찮은 걸까?",
+    "credit": "질병관리청·식약처 · AI 재현(Seedream)"
+  }
+}

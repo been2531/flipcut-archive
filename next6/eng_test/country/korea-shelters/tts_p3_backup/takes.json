@@ -1,0 +1,80 @@
+{
+ "L01": {
+  "hash": "bf7828df92",
+  "wer": 0.0,
+  "heard": "Where would you run if a siren went off right now?",
+  "take": 0
+ },
+ "L02": {
+  "hash": "3573a678da",
+  "wer": 0.0,
+  "heard": "South Korea has an answer under your feet.",
+  "take": 0
+ },
+ "L03": {
+  "hash": "f2f76be0c2",
+  "wer": 0.0,
+  "heard": "about 17,000 civil defense shelters.",
+  "take": 0
+ },
+ "L04": {
+  "hash": "8038fa49c2",
+  "wer": 0.0,
+  "heard": "not bunkers in the woods.",
+  "take": 0
+ },
+ "L05": {
+  "hash": "4293d9d51b",
+  "wer": 0.0,
+  "heard": "Apartment Basements, Subway Stations, Underground Shopping Malls",
+  "take": 0
+ },
+ "L06": {
+  "hash": "b8c76deb34",
+  "wer": 0.0,
+  "heard": "Places people walk through every day.",
+  "take": 0
+ },
+ "L07": {
+  "hash": "0c2e7012a1",
+  "wer": 0.0,
+  "heard": "For years, you could only look them up on government sites and apps.",
+  "take": 0
+ },
+ "L08": {
+  "hash": "4aa42d2e60",
+  "wer": 0.0,
+  "heard": "Then, on June 30, 2023.",
+  "take": 0
+ },
+ "L09": {
+  "hash": "bd189b5c8b",
+  "wer": 0.2,
+  "heard": "They went live on Naver, Kakao Map and TMAP.",
+  "take": 1
+ },
+ "L10": {
+  "hash": "2f3d002623",
+  "wer": 0.0,
+  "heard": "Now you just search for a shelter.",
+  "take": 0
+ },
+ "L11": {
+  "hash": "0eafca6d77",
+  "wer": 0.0,
+  "heard": "and the nearest one pops up.",
+  "take": 1
+ },
+ "L12": {
+  "hash": "5f75173290",
+  "wer": 0.0,
+  "heard": "So if a siren ever sounds, you'll know where to go.",
+  "take": 0
+ },
+ "L13": {
+  "hash": "6d88252a1c",
+  "wer": 0.0,
+  "heard": "Now, think fast.",
+  "take": 0
+ }
+}

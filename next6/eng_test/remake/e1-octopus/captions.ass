@@ -1,0 +1,35 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Black Han Sans,64,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,-1,0,1,7,2,2,120,120,550,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.68,Caption,,0,0,0,,In Korea,
+Dialogue: 0,0:00:00.68,0:00:01.22,Caption,,0,0,0,,this is called
+Dialogue: 0,0:00:01.22,0:00:02.42,Caption,,0,0,0,,an {\c&H3C32E8&}octopus{\c&HFFFFFF&}.
+Dialogue: 0,0:00:02.42,0:00:03.58,Caption,,0,0,0,,One power strip,
+Dialogue: 0,0:00:03.58,0:00:04.78,Caption,,0,0,0,,too many cords,
+Dialogue: 0,0:00:04.78,0:00:06.23,Caption,,0,0,0,,and a {\c&H3C32E8&}heater{\c&HFFFFFF&} on top.
+Dialogue: 0,0:00:06.23,0:00:06.91,Caption,,0,0,0,,Korea counted
+Dialogue: 0,0:00:06.91,0:00:08.05,Caption,,0,0,0,,{\c&H3C32E8&}three hundred eighty-seven{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.05,0:00:09.93,Caption,,0,0,0,,power strip, outlet
+Dialogue: 0,0:00:09.93,0:00:11.15,Caption,,0,0,0,,and plug accidents
+Dialogue: 0,0:00:11.15,0:00:12.58,Caption,,0,0,0,,in five years.
+Dialogue: 0,0:00:12.58,0:00:13.14,Caption,,0,0,0,,Nearly half
+Dialogue: 0,0:00:13.14,0:00:13.84,Caption,,0,0,0,,of the injuries
+Dialogue: 0,0:00:13.84,0:00:14.89,Caption,,0,0,0,,were {\c&H3C32E8&}burns{\c&HFFFFFF&}.
+Dialogue: 0,0:00:14.89,0:00:15.63,Caption,,0,0,0,,So never plug
+Dialogue: 0,0:00:15.63,0:00:16.91,Caption,,0,0,0,,a power strip into
+Dialogue: 0,0:00:16.91,0:00:18.38,Caption,,0,0,0,,{\c&H3C32E8&}another power strip{\c&HFFFFFF&}.
+Dialogue: 0,0:00:18.38,0:00:19.14,Caption,,0,0,0,,Heaters go straight
+Dialogue: 0,0:00:19.14,0:00:20.46,Caption,,0,0,0,,into a {\c&H3C32E8&}wall outlet{\c&HFFFFFF&},
+Dialogue: 0,0:00:20.46,0:00:21.31,Caption,,0,0,0,,alone.
+Dialogue: 0,0:00:21.31,0:00:22.11,Caption,,0,0,0,,Check the {\c&H3C32E8&}wattage{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.11,0:00:23.33,Caption,,0,0,0,,first, and switch
+Dialogue: 0,0:00:23.33,0:00:25.16,Caption,,0,0,0,,it {\c&H3C32E8&}off{\c&HFFFFFF&} when you leave.

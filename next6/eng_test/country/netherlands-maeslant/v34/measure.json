@@ -1,0 +1,66 @@
+{
+ "file": "/workspace/next6/eng_test/country/netherlands-maeslant/netherlands-maeslant.mp4",
+ "dur": 33.133,
+ "motion": {
+  "dur": 33.17,
+  "events_gt10": 16,
+  "mean_motion": 8.69,
+  "still_frac": 0.0,
+  "longest_still_s": 0.0,
+  "motion_first2s": 3.0,
+  "changes_gt4": 27,
+  "sec_per_change": 1.23
+ },
+ "loudness": {
+  "I": -17.0,
+  "TP": -2.9,
+  "LRA": 1.3
+ },
+ "video": {
+  "w": 1080,
+  "h": 1920,
+  "fps": "30/1",
+  "mbps": 17.43
+ },
+ "hangul_ocr": "netherlands-maeslant_gt 2",
+ "loop_seam": {
+  "first_vs_last_mad": 3.49,
+  "first_vs_0p5s_mad": 14.22
+ },
+ "sharpness": {
+  "episode_median": 309.4,
+  "episode_min": 26.2,
+  "b1v3_median": 221.2,
+  "benchmark_median": 5.6,
+  "soft_floor": 110.6,
+  "soft_seconds": [
+   [
+    4.3,
+    30.2
+   ],
+   [
+    15.3,
+    101.3
+   ],
+   [
+    30.3,
+    26.2
+   ],
+   [
+    32.3,
+    35.4
+   ]
+  ],
+  "note": "Laplacian variance of full-res luma (caption band masked). Benchmark is a 360x640 download, upscaled -> its value is a floor, not a target."
+ },
+ "ref_benchmark_motion": {
+  "dur": 73.17,
+  "events_gt10": 38,
+  "mean_motion": 7.41,
+  "still_frac": 0.148,
+  "longest_still_s": 1.67,
+  "motion_first2s": 16.45,
+  "changes_gt4": 69,
+  "sec_per_change": 1.06
+ }
+}

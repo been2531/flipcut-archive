@@ -1,0 +1,36 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Black Han Sans,64,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,-1,0,1,7,2,2,120,120,550,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.08,Caption,,0,0,0,,Some people in Korea
+Dialogue: 0,0:00:01.08,0:00:02.20,Caption,,0,0,0,,get flu medicine
+Dialogue: 0,0:00:02.20,0:00:04.10,Caption,,0,0,0,,covered {\c&H3C32E8&}without a test{\c&HFFFFFF&}.
+Dialogue: 0,0:00:04.10,0:00:04.92,Caption,,0,0,0,,The rule switches
+Dialogue: 0,0:00:04.92,0:00:06.20,Caption,,0,0,0,,on when flu season
+Dialogue: 0,0:00:06.20,0:00:08.60,Caption,,0,0,0,,is declared. This year:
+Dialogue: 0,0:00:08.60,0:00:10.08,Caption,,0,0,0,,{\c&H3C32E8&}September eleventh{\c&HFFFFFF&}.
+Dialogue: 0,0:00:10.08,0:00:11.28,Caption,,0,0,0,,If you're high-risk,
+Dialogue: 0,0:00:11.28,0:00:12.48,Caption,,0,0,0,,health insurance covers
+Dialogue: 0,0:00:12.48,0:00:14.04,Caption,,0,0,0,,flu {\c&H3C32E8&}antivirals{\c&HFFFFFF&} based
+Dialogue: 0,0:00:14.04,0:00:16.10,Caption,,0,0,0,,on suspected symptoms.
+Dialogue: 0,0:00:16.10,0:00:18.18,Caption,,0,0,0,,High-risk means kids,
+Dialogue: 0,0:00:18.18,0:00:19.67,Caption,,0,0,0,,pregnant women, people
+Dialogue: 0,0:00:19.67,0:00:21.40,Caption,,0,0,0,,{\c&H3C32E8&}sixty-five and older{\c&HFFFFFF&},
+Dialogue: 0,0:00:21.40,0:00:21.82,Caption,,0,0,0,,and people
+Dialogue: 0,0:00:21.82,0:00:23.55,Caption,,0,0,0,,with chronic illness.
+Dialogue: 0,0:00:23.55,0:00:24.41,Caption,,0,0,0,,Suspected flu
+Dialogue: 0,0:00:24.41,0:00:25.25,Caption,,0,0,0,,means a fever
+Dialogue: 0,0:00:25.25,0:00:26.47,Caption,,0,0,0,,of {\c&H3C32E8&}thirty-eight degrees{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.47,0:00:28.29,Caption,,0,0,0,,or more, plus a cough
+Dialogue: 0,0:00:28.29,0:00:29.65,Caption,,0,0,0,,or sore throat.
+Dialogue: 0,0:00:29.65,0:00:30.37,Caption,,0,0,0,,The doctor still
+Dialogue: 0,0:00:30.37,0:00:31.57,Caption,,0,0,0,,decides, so see
+Dialogue: 0,0:00:31.57,0:00:33.46,Caption,,0,0,0,,one {\c&H3C32E8&}early{\c&HFFFFFF&}. Because

@@ -1,0 +1,37 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Black Han Sans,64,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,-1,0,1,7,2,2,120,120,550,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.02,Caption,,0,0,0,,Never pour {\c&H3C32E8&}this{\c&HFFFFFF&} into
+Dialogue: 0,0:00:01.02,0:00:02.32,Caption,,0,0,0,,your humidifier.
+Dialogue: 0,0:00:02.32,0:00:03.72,Caption,,0,0,0,,In twenty eleven,
+Dialogue: 0,0:00:03.72,0:00:04.38,Caption,,0,0,0,,Korea's health
+Dialogue: 0,0:00:04.38,0:00:05.24,Caption,,0,0,0,,officials urged
+Dialogue: 0,0:00:05.24,0:00:06.96,Caption,,0,0,0,,everyone to stop using
+Dialogue: 0,0:00:06.96,0:00:08.87,Caption,,0,0,0,,{\c&H3C32E8&}humidifier disinfectant{\c&HFFFFFF&},
+Dialogue: 0,0:00:08.87,0:00:09.19,Caption,,0,0,0,,while they
+Dialogue: 0,0:00:09.19,0:00:10.25,Caption,,0,0,0,,probed mysterious
+Dialogue: 0,0:00:10.25,0:00:11.63,Caption,,0,0,0,,{\c&H3C32E8&}lung injuries{\c&HFFFFFF&}.
+Dialogue: 0,0:00:11.63,0:00:12.53,Caption,,0,0,0,,Their cleaning rule
+Dialogue: 0,0:00:12.53,0:00:14.27,Caption,,0,0,0,,is simple. Every day,
+Dialogue: 0,0:00:14.27,0:00:15.55,Caption,,0,0,0,,{\c&H3C32E8&}fresh water{\c&HFFFFFF&},
+Dialogue: 0,0:00:15.55,0:00:17.18,Caption,,0,0,0,,even if some is left.
+Dialogue: 0,0:00:17.18,0:00:18.16,Caption,,0,0,0,,Every two days,
+Dialogue: 0,0:00:18.16,0:00:18.70,Caption,,0,0,0,,wipe the tank
+Dialogue: 0,0:00:18.70,0:00:20.21,Caption,,0,0,0,,with a {\c&H3C32E8&}soft sponge{\c&HFFFFFF&}.
+Dialogue: 0,0:00:20.21,0:00:20.95,Caption,,0,0,0,,Once a week,
+Dialogue: 0,0:00:20.95,0:00:22.33,Caption,,0,0,0,,neutral detergent,
+Dialogue: 0,0:00:22.33,0:00:23.13,Caption,,0,0,0,,then rinse at least
+Dialogue: 0,0:00:23.13,0:00:24.34,Caption,,0,0,0,,{\c&H3C32E8&}three times{\c&HFFFFFF&}.
+Dialogue: 0,0:00:24.34,0:00:25.72,Caption,,0,0,0,,No {\c&H3C32E8&}bleach{\c&HFFFFFF&}, no {\c&H3C32E8&}soap{\c&HFFFFFF&}.
+Dialogue: 0,0:00:25.72,0:00:26.30,Caption,,0,0,0,,And when it's not
+Dialogue: 0,0:00:26.30,0:00:27.88,Caption,,0,0,0,,in use, keep it {\c&H3C32E8&}dry{\c&HFFFFFF&}.
+Dialogue: 0,0:00:27.88,0:00:29.07,Caption,,0,0,0,,And whatever you do,

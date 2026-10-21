@@ -1,0 +1,30 @@
+{
+ "file": "/workspace/next6/eng_test/country/tokyo-gcans/tokyo-gcans.mp4",
+ "motion": {
+  "dur": 34.83,
+  "events_gt10": 18,
+  "mean_motion": 7.95,
+  "still_frac": 0.01,
+  "longest_still_s": 0.17,
+  "motion_first2s": 4.22,
+  "changes_gt4": 28,
+  "sec_per_change": 1.24
+ },
+ "loudness": {
+  "I": -17.0,
+  "TP": -2.8,
+  "LRA": 1.4
+ },
+ "dur": 34.833,
+ "hangul_ocr": "tokyo-gcans 0",
+ "ref_Tibet": {
+  "dur": 60.0,
+  "events_gt10": 50,
+  "mean_motion": 11.1,
+  "still_frac": 0.019,
+  "longest_still_s": 0.83,
+  "motion_first2s": 10.14,
+  "changes_gt4": 80,
+  "sec_per_change": 0.75
+ }
+}

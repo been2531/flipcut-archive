@@ -1,0 +1,30 @@
+{
+ "file": "/workspace/next6/eng_test/country/korea-shelters/korea-shelters.mp4",
+ "motion": {
+  "dur": 33.67,
+  "events_gt10": 14,
+  "mean_motion": 7.05,
+  "still_frac": 0.0,
+  "longest_still_s": 0.0,
+  "motion_first2s": 4.48,
+  "changes_gt4": 35,
+  "sec_per_change": 0.96
+ },
+ "loudness": {
+  "I": -17.1,
+  "TP": -2.8,
+  "LRA": 1.9
+ },
+ "dur": 33.7,
+ "hangul_ocr": "korea-shelters 0",
+ "ref_Tibet": {
+  "dur": 60.0,
+  "events_gt10": 50,
+  "mean_motion": 11.1,
+  "still_frac": 0.019,
+  "longest_still_s": 0.83,
+  "motion_first2s": 10.14,
+  "changes_gt4": 80,
+  "sec_per_change": 0.75
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "kind": "clip",
+ "slug": "x-ep11",
+ "title": "이 가이던스, 미리 알 수 있었을까?",
+ "source": "../../refs/xshorts/ep11-work.mp4",
+ "segment": {
+  "start": 0,
+  "end": 27.48
+ },
+ "layout": "letterbox",
+ "look": "r3c1",
+ "titleBar": {
+  "title": "이 가이던스,\n미리 알 수 있었을까?"
+ },
+ "audio": "source",
+ "subtitles": "ep11.subs.json",
+ "subtitleTimebase": "clip",
+ "credit": {
+  "text": "출처 NVIDIA 8-K 2023-05-24 · 1Q FY24 10-Q · 성장 루브릭 v7",
+  "position": "bottom-right"
+ },
+ "style": {
+  "window": "tall",
+  "edge": "straight"
+ },
+ "letterbox": {
+  "grayscale": false
+ },
+ "endCta": false,
+ "hookIntro": false,
+ "loudnorm": false,
+ "hookSfxVolume": 0
+}

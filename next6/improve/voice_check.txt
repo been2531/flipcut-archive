@@ -1,0 +1,11 @@
+line start | voice ends | silence before next line | longest pause inside line (10ms blocks <-50dB)
+  0.0s | 1.85s | 0.55s | 70ms
+  2.4s | 3.50s | 0.70s | 40ms
+  4.2s | 5.42s | 0.78s | 40ms
+  6.2s | 7.64s | 0.55s | 30ms
+  8.2s | 9.84s | 0.56s | 40ms
+ 10.4s | 11.36s | 1.04s | 80ms
+ 12.4s | 13.40s | 1.00s | 40ms
+ 14.4s | 15.85s | 0.35s | 90ms
+ 16.2s | 17.33s | 0.67s | 10ms
+ 18.0s | 19.55s | 0.45s | 20ms

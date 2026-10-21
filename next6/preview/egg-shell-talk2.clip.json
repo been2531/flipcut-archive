@@ -1,0 +1,47 @@
+{
+  "kind": "clip",
+  "slug": "egg-shell",
+  "title": "이 달걀, 껍데기만 만졌는데 괜찮은 걸까?",
+  "source": "egg-shell-talk2-work.mp4",
+  "segment": {
+    "start": 0,
+    "end": 24.0
+  },
+  "layout": "letterbox",
+  "look": "r3c1",
+  "titleBar": {
+    "title": "이 달걀 껍데기,\n만져도 괜찮은 걸까?"
+  },
+  "audio": "source",
+  "subtitles": "egg-shell-talk2.subs.json",
+  "subtitleTimebase": "clip",
+  "credit": {
+    "text": "질병관리청·식약처 · AI 재현(Seedream)",
+    "position": "bottom-right"
+  },
+  "style": {
+    "marginBottom": 540
+  },
+  "upload": {
+    "title": "이 달걀, 껍데기만 만졌는데 괜찮은 걸까?",
+    "description": "달걀 만진 손, 그대로 샐러드 만지면 안 돼요.\n추석 이후 살모넬라균 감염증 환자가 한 주 만에 93.7% 늘었어요. 달걀 껍데기를 만진 손이나 씻지 않은 도마로 균이 옮겨갈 수 있어요. 손을 씻고 도마는 따로 쓰세요.\n\n출처 질병관리청·식품의약품안전처\n\n#shorts #살모넬라 #식중독 #달걀 #생활안전",
+    "tags": [
+      "shorts",
+      "살모넬라",
+      "식중독",
+      "달걀",
+      "생활안전"
+    ],
+    "category": "Education",
+    "madeForKids": false,
+    "visibility": "private"
+  },
+  "audioNote": "Supertonic M1 narration over FlipCut self-made tense bed (make_mood.py --mood tense, loudnorm -16, volume 0.55), sidechain-ducked, voice +6 dB. Ken Burns on Seedream 4.5 stills. See generate-source.sh.",
+  "letterbox": {
+    "grayscale": false
+  },
+  "endCta": {
+    "seconds": 2.0
+  },
+  "hookIntro": true
+}

@@ -1,0 +1,33 @@
+{
+ "kind": "clip",
+ "slug": "x-ep01",
+ "title": "이 팔란티어, 이미 다 오른 걸까?",
+ "source": "../../refs/xshorts/ep01-work.mp4",
+ "segment": {
+  "start": 0,
+  "end": 28.7
+ },
+ "layout": "letterbox",
+ "look": "r3c1",
+ "titleBar": {
+  "title": "이 팔란티어,\n이미 다 오른 걸까?"
+ },
+ "audio": "source",
+ "subtitles": "ep01.subs.json",
+ "subtitleTimebase": "clip",
+ "credit": {
+  "text": "출처 Palantir 8-K Q2 2026 · 10-K FY2021–2025",
+  "position": "bottom-right"
+ },
+ "style": {
+  "window": "tall",
+  "edge": "straight"
+ },
+ "letterbox": {
+  "grayscale": false
+ },
+ "endCta": false,
+ "hookIntro": false,
+ "loudnorm": false,
+ "hookSfxVolume": 0
+}

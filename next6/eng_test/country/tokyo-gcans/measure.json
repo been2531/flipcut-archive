@@ -1,0 +1,66 @@
+{
+ "file": "/workspace/next6/eng_test/country/tokyo-gcans/tokyo-gcans.mp4",
+ "dur": 34.733,
+ "motion": {
+  "dur": 34.67,
+  "events_gt10": 19,
+  "mean_motion": 8.14,
+  "still_frac": 0.0,
+  "longest_still_s": 0.0,
+  "motion_first2s": 22.33,
+  "changes_gt4": 38,
+  "sec_per_change": 0.91
+ },
+ "loudness": {
+  "I": -17.1,
+  "TP": -2.7,
+  "LRA": 1.4
+ },
+ "video": {
+  "w": 1080,
+  "h": 1920,
+  "fps": "30/1",
+  "mbps": 23.12
+ },
+ "hangul_ocr": "tokyo-gcans_gt 3",
+ "loop_seam": {
+  "first_vs_last_mad": 2.92,
+  "first_vs_0p5s_mad": 73.29
+ },
+ "sharpness": {
+  "episode_median": 462.8,
+  "episode_min": 33.6,
+  "b1v3_median": 221.2,
+  "benchmark_median": 5.6,
+  "soft_floor": 110.6,
+  "soft_seconds": [
+   [
+    2.3,
+    87.2
+   ],
+   [
+    22.3,
+    139.3
+   ],
+   [
+    31.3,
+    120.2
+   ],
+   [
+    34.3,
+    33.6
+   ]
+  ],
+  "note": "Laplacian variance of full-res luma (caption band masked). Benchmark is a 360x640 download, upscaled -> its value is a floor, not a target."
+ },
+ "ref_benchmark_motion": {
+  "dur": 73.17,
+  "events_gt10": 38,
+  "mean_motion": 7.41,
+  "still_frac": 0.148,
+  "longest_still_s": 1.67,
+  "motion_first2s": 16.45,
+  "changes_gt4": 69,
+  "sec_per_change": 1.06
+ }
+}

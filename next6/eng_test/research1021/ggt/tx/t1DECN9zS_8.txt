@@ -1,0 +1,27 @@
+[00:00] you probably know that the Earth is
+[00:00] divided into 24 time zones but why do
+[00:04] they look so weird you see time starts
+[00:04] at the prime meridian Greenwich or zero
+[00:09] UTC coordinated universal time all zones
+[00:09] east of Greenwich have positive offsets
+[00:15] while those to the West have negative
+[00:15] offsets so when you were in Los Angeles
+[00:20] you were in the UTC minus 8 time zone
+[00:20] but if the time zones remained perfectly
+[00:25] straight there would be a number of
+[00:25] inconveniences for example in Phoenix
+[00:29] one part of the City would be in UTC Min
+[00:29] - 7 and another in - 8 creating a 1-hour
+[00:34] difference and significant confusion for
+[00:34] this reason it was decided to change the
+[00:38] time zone boundaries based on the
+[00:38] borders of countries and regions the
+[00:42] country with the largest number of time
+[00:42] zones is France thanks to its numerous
+[00:46] overseas departments it covers 12 time
+[00:46] zones at the same time a giant like
+[00:51] China technically covers five time zones
+[00:51] but decided to use only one for the
+[00:55] whole country as a result Western cities
+[00:55] like kashgar are still dark at 10:00
+[00:59] a.m.

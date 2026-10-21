@@ -1,0 +1,29 @@
+{
+ "B1v3": {
+  "dur": 34.5,
+  "events": 22,
+  "sec_per_event": 1.6,
+  "mean_motion": 9.57,
+  "still_frac": 0.005,
+  "longest_still_s": 0.17,
+  "motion_first2s": 18.49
+ },
+ "B1_old": {
+  "dur": 34.5,
+  "events": 17,
+  "sec_per_event": 2.0,
+  "mean_motion": 6.97,
+  "still_frac": 0.301,
+  "longest_still_s": 1.67,
+  "motion_first2s": 23.49
+ },
+ "Tibet_ref": {
+  "dur": 60.0,
+  "events": 51,
+  "sec_per_event": 1.2,
+  "mean_motion": 11.21,
+  "still_frac": 0.022,
+  "longest_still_s": 0.83,
+  "motion_first2s": 10.18
+ }
+}

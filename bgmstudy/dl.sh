@@ -1,0 +1,3 @@
+export PATH=$HOME/.deno/bin:$PATH; Y=/workspace/ytenv/bin/yt-dlp
+for i in iuppqUr0TlU zioZJBi6HeA Jizrre7IZts yWACDYjG-xE ysnE6YSH9dU AUhL6uhYi5A 5uo-uuZiyiY YaqysOKYfVk fwzwT_CJN_0 f4et1coFzP0 CIaRo3qCv90 cObhO1Ovyl0 c3mTcX7hcY8 Oz0PCU961gc Nb-ieyz5y5w 7u6qdMQYyKQ RhsOA4RWosQ nBt00V9MJBk q4BBVxjtSkM; do $Y -q --no-warnings --cookies-from-browser "chrome:/home/box/chrome-profile/Fork-9" --extractor-args "youtube:player_client=web" -f "ba/b" -o "a/$i.%(ext)s" "https://youtube.com/shorts/$i"; ffmpeg -loglevel error -y -i a/$i.* -ar 44100 -ac 2 w/$i.wav; done
+/workspace/ytenv/bin/python -m demucs --two-stems=vocals -n htdemucs -j 4 -o sep w/*.wav >/dev/null 2>&1; echo DONE

@@ -1,0 +1,34 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Black Han Sans,64,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,-1,0,1,7,2,2,120,120,550,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.20,Caption,,0,0,0,,In Korea, this wall
+Dialogue: 0,0:00:01.20,0:00:02.65,Caption,,0,0,0,,is made to be {\c&H3C32E8&}kicked{\c&HFFFFFF&}.
+Dialogue: 0,0:00:02.65,0:00:04.00,Caption,,0,0,0,,It's {\c&H3C32E8&}not concrete{\c&HFFFFFF&}.
+Dialogue: 0,0:00:04.00,0:00:05.10,Caption,,0,0,0,,It's thin {\c&H3C32E8&}gypsum board{\c&HFFFFFF&},
+Dialogue: 0,0:00:05.10,0:00:07.05,Caption,,0,0,0,,between two balconies.
+Dialogue: 0,0:00:07.05,0:00:08.85,Caption,,0,0,0,,Korean law {\c&H3C32E8&}requires it{\c&HFFFFFF&},
+Dialogue: 0,0:00:08.85,0:00:09.90,Caption,,0,0,0,,or an {\c&H3C32E8&}escape space{\c&HFFFFFF&},
+Dialogue: 0,0:00:09.90,0:00:10.85,Caption,,0,0,0,,in apartments
+Dialogue: 0,0:00:10.85,0:00:12.75,Caption,,0,0,0,,{\c&H3C32E8&}four floors and up{\c&HFFFFFF&}.
+Dialogue: 0,0:00:12.75,0:00:13.55,Caption,,0,0,0,,If fire blocks
+Dialogue: 0,0:00:13.55,0:00:14.70,Caption,,0,0,0,,your {\c&H3C32E8&}front door{\c&HFFFFFF&},
+Dialogue: 0,0:00:14.70,0:00:15.60,Caption,,0,0,0,,you {\c&H3C32E8&}kick through it{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.60,0:00:17.27,Caption,,0,0,0,,to your neighbor's side.
+Dialogue: 0,0:00:17.27,0:00:18.35,Caption,,0,0,0,,The problem?
+Dialogue: 0,0:00:18.35,0:00:19.25,Caption,,0,0,0,,People {\c&H3C32E8&}block it{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.25,0:00:20.30,Caption,,0,0,0,,with {\c&H3C32E8&}washing machines{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.30,0:00:21.98,Caption,,0,0,0,,and {\c&H3C32E8&}boxes{\c&HFFFFFF&}.
+Dialogue: 0,0:00:21.98,0:00:23.12,Caption,,0,0,0,,So {\c&H3C32E8&}knock{\c&HFFFFFF&} on it.
+Dialogue: 0,0:00:23.12,0:00:24.38,Caption,,0,0,0,,If it sounds {\c&H3C32E8&}hollow{\c&HFFFFFF&},
+Dialogue: 0,0:00:24.38,0:00:25.38,Caption,,0,0,0,,that's the one.
+Dialogue: 0,0:00:25.38,0:00:26.27,Caption,,0,0,0,,Look for the {\c&H3C32E8&}sign{\c&HFFFFFF&},
+Dialogue: 0,0:00:26.27,0:00:27.77,Caption,,0,0,0,,and {\c&H3C32E8&}keep it clear{\c&HFFFFFF&}.

@@ -1,0 +1,16 @@
+episode: demo
+envelope: host/demo/envelope.json
+label: host/demo/label.png
+seed: 11
+mouth: false
+cues:
+  - {full: host/demo/E0.jpg, cam: punch}                       # 0 E0 visual twist (no text)
+  - {pose: P02, bg: B10, cam: in}                              # 1 hook reaction
+  - {pose: P11, bg: B10, prop: host/demo/E1.png, propSlot: hand, cam: panr}
+  - {pose: P06, bg: B03, cam: in}                              # 3 don't
+  - {pose: P19, bg: B03, cam: out}                             # 4 number
+  - {pose: P12, bg: B04, prop: host/demo/E1.png, propSlot: side, cam: panl, flip: true}
+  - {pose: P21, bg: B04, cam: in}
+  - {pose: P10, bg: B02, prop: host/demo/E1.png, propSlot: center, cam: in}
+  - {pose: P08, bg: B02, cam: panr}
+  - {pose: P05, bg: B10, cam: out, dim: 0.6}                   # 9 silent CTA, darkened

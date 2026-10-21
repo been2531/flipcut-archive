@@ -1,0 +1,80 @@
+{
+ "kind": "youtube#video",
+ "etag": "FVZ_D9ELhle7osTQ1zRYDHY3gk0",
+ "id": "H1fNLjBOe1U",
+ "snippet": {
+  "publishedAt": "2026-10-14T14:18:04Z",
+  "channelId": "UCnHLNv3MZ3WuPRThbD5q8gA",
+  "title": "이 택배 스미싱 문자, 진짜 택배사인 걸까?",
+  "description": "주소 고치라는 택배 문자, 누르면 안 돼요.\n'배송 주소 불일치', '배송 불가' 문자 속 링크를 누르면 악성앱이 깔려 개인정보와 금융정보가 털릴 수 있어요. 배송 조회는 운송장 번호로 택배사 공식 앱에서 하세요.\n\n출처 금융위원회·금융감독원\n\n#shorts #택배문자 #스미싱 #사기예방 #악성앱",
+  "thumbnails": {
+   "default": {
+    "url": "https://i9.ytimg.com/vi/H1fNLjBOe1U/default.jpg?sqp=CLi0xtYG&rs=AOn4CLCE6CxwX-84v1_t7UIy9e1pfcY_Rw",
+    "width": 120,
+    "height": 90
+   },
+   "medium": {
+    "url": "https://i9.ytimg.com/vi/H1fNLjBOe1U/mqdefault.jpg?sqp=CLi0xtYG&rs=AOn4CLAS077eQK8UcnPTQKInQ92-U9I-tQ",
+    "width": 320,
+    "height": 180
+   },
+   "high": {
+    "url": "https://i9.ytimg.com/vi/H1fNLjBOe1U/hqdefault.jpg?sqp=CLi0xtYG&rs=AOn4CLClg9z5zi8pM9ofprbCCAjauLNuxA",
+    "width": 480,
+    "height": 360
+   },
+   "standard": {
+    "url": "https://i9.ytimg.com/vi/H1fNLjBOe1U/sddefault.jpg?sqp=CLi0xtYG&rs=AOn4CLD3epYpVOD581BmMdLWn9wMQkLBnQ",
+    "width": 640,
+    "height": 480
+   },
+   "maxres": {
+    "url": "https://i9.ytimg.com/vi/H1fNLjBOe1U/maxresdefault.jpg?sqp=CLi0xtYG&rs=AOn4CLBlXNp9oga6kAinMCp73gzB1p_-Ow",
+    "width": 1280,
+    "height": 720
+   }
+  },
+  "channelTitle": "FlipCut",
+  "tags": [
+   "shorts",
+   "사기예방",
+   "스미싱",
+   "악성앱",
+   "택배문자"
+  ],
+  "categoryId": "27",
+  "liveBroadcastContent": "none",
+  "defaultLanguage": "ko",
+  "localized": {
+   "title": "이 택배 스미싱 문자, 진짜 택배사인 걸까?",
+   "description": "주소 고치라는 택배 문자, 누르면 안 돼요.\n'배송 주소 불일치', '배송 불가' 문자 속 링크를 누르면 악성앱이 깔려 개인정보와 금융정보가 털릴 수 있어요. 배송 조회는 운송장 번호로 택배사 공식 앱에서 하세요.\n\n출처 금융위원회·금융감독원\n\n#shorts #택배문자 #스미싱 #사기예방 #악성앱"
+  },
+  "defaultAudioLanguage": "en-US"
+ },
+ "contentDetails": {
+  "duration": "PT30S",
+  "dimension": "2d",
+  "definition": "hd",
+  "caption": "false",
+  "licensedContent": false,
+  "contentRating": {},
+  "projection": "rectangular",
+  "hasCustomThumbnail": false
+ },
+ "status": {
+  "uploadStatus": "processed",
+  "privacyStatus": "private",
+  "publishAt": "2026-10-18T09:00:00Z",
+  "license": "youtube",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "madeForKids": false,
+  "selfDeclaredMadeForKids": false
+ },
+ "localizations": {
+  "ko": {
+   "title": "이 택배 스미싱 문자, 진짜 택배사인 걸까?",
+   "description": "주소 고치라는 택배 문자, 누르면 안 돼요.\n'배송 주소 불일치', '배송 불가' 문자 속 링크를 누르면 악성앱이 깔려 개인정보와 금융정보가 털릴 수 있어요. 배송 조회는 운송장 번호로 택배사 공식 앱에서 하세요.\n\n출처 금융위원회·금융감독원\n\n#shorts #택배문자 #스미싱 #사기예방 #악성앱"
+  }
+ }
+}

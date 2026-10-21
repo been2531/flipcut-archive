@@ -1,0 +1,33 @@
+{
+ "kind": "clip",
+ "slug": "x-ep08",
+ "title": "이 스페이스X, 왜 만점이 아닐까?",
+ "source": "../../refs/xshorts/ep08-work.mp4",
+ "segment": {
+  "start": 0,
+  "end": 25.65
+ },
+ "layout": "letterbox",
+ "look": "r3c1",
+ "titleBar": {
+  "title": "이 스페이스X,\n왜 만점이 아닐까?"
+ },
+ "audio": "source",
+ "subtitles": "ep08.subs.json",
+ "subtitleTimebase": "clip",
+ "credit": {
+  "text": "출처 thiel-network-dashboard 57299e7 · 『Zero to One』",
+  "position": "bottom-right"
+ },
+ "style": {
+  "window": "tall",
+  "edge": "straight"
+ },
+ "letterbox": {
+  "grayscale": false
+ },
+ "endCta": false,
+ "hookIntro": false,
+ "loudnorm": false,
+ "hookSfxVolume": 0
+}

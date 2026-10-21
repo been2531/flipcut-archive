@@ -1,0 +1,40 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Black Han Sans,64,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,-1,0,1,7,2,2,120,120,550,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.28,0:00:00.98,Caption,,0,0,0,,This country rewired
+Dialogue: 0,0:00:01.00,0:00:02.46,Caption,,0,0,0,,{\c&H3C32E8&}17 million homes{\c&HFFFFFF&}.
+Dialogue: 0,0:00:02.58,0:00:03.81,Caption,,0,0,0,,It took {\c&H3C32E8&}32 years{\c&HFFFFFF&}.
+Dialogue: 0,0:00:03.86,0:00:05.03,Caption,,0,0,0,,Most of the world runs on
+Dialogue: 0,0:00:05.05,0:00:06.57,Caption,,0,0,0,,{\c&H3C32E8&}220 volts{\c&HFFFFFF&} or more.
+Dialogue: 0,0:00:06.62,0:00:07.41,Caption,,0,0,0,,The {\c&H3C32E8&}US and Japan{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.43,0:00:08.28,Caption,,0,0,0,,stayed lower.
+Dialogue: 0,0:00:08.33,0:00:10.07,Caption,,0,0,0,,Korea was a {\c&H3C32E8&}110{\c&HFFFFFF&} country too,
+Dialogue: 0,0:00:10.11,0:00:11.08,Caption,,0,0,0,,with {\c&H3C32E8&}flat plugs{\c&HFFFFFF&}.
+Dialogue: 0,0:00:11.12,0:00:11.91,Caption,,0,0,0,,But new appliances
+Dialogue: 0,0:00:11.94,0:00:13.00,Caption,,0,0,0,,made {\c&H3C32E8&}lights flicker{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.02,0:00:14.20,Caption,,0,0,0,,and {\c&H3C32E8&}fuses blow{\c&HFFFFFF&}.
+Dialogue: 0,0:00:14.24,0:00:15.69,Caption,,0,0,0,,In {\c&H3C32E8&}1973{\c&HFFFFFF&},
+Dialogue: 0,0:00:15.74,0:00:16.65,Caption,,0,0,0,,in {\c&H3C32E8&}Samcheok{\c&HFFFFFF&},
+Dialogue: 0,0:00:16.70,0:00:17.72,Caption,,0,0,0,,workers began switching
+Dialogue: 0,0:00:17.74,0:00:19.16,Caption,,0,0,0,,homes to {\c&H3C32E8&}220{\c&HFFFFFF&}.
+Dialogue: 0,0:00:19.21,0:00:19.81,Caption,,0,0,0,,House by house,
+Dialogue: 0,0:00:19.83,0:00:21.46,Caption,,0,0,0,,until {\c&H3C32E8&}2005{\c&HFFFFFF&}.
+Dialogue: 0,0:00:21.56,0:00:22.35,Caption,,0,0,0,,Flat plugs became
+Dialogue: 0,0:00:22.37,0:00:23.14,Caption,,0,0,0,,{\c&H3C32E8&}round ones{\c&HFFFFFF&}.
+Dialogue: 0,0:00:23.19,0:00:23.91,Caption,,0,0,0,,The payoff?
+Dialogue: 0,0:00:23.94,0:00:24.60,Caption,,0,0,0,,{\c&H3C32E8&}Twice the power{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.62,0:00:25.66,Caption,,0,0,0,,through the same wires,
+Dialogue: 0,0:00:25.68,0:00:28.40,Caption,,0,0,0,,and {\c&H3C32E8&}75% less loss{\c&HFFFFFF&}.
+Dialogue: 0,0:00:28.47,0:00:30.20,Caption,,0,0,0,,Almost every home switched.
+Dialogue: 0,0:00:30.25,0:00:31.57,Caption,,0,0,0,,A few simply {\c&H3C32E8&}refused{\c&HFFFFFF&}.
+Dialogue: 0,0:00:31.62,0:00:33.03,Caption,,0,0,0,,So... what's in {\c&H3C32E8&}your wall{\c&HFFFFFF&}?
+Dialogue: 0,0:00:33.08,0:00:34.57,Caption,,0,0,0,,If it's round, that's {\c&H3C32E8&}because{\c&HFFFFFF&}...
