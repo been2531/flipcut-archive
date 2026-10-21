@@ -1,0 +1,1839 @@
+{
+"flags": [
+{
+"t": 4.05,
+"type": "overlap",
+"a": "0:Cutout:France/label",
+"b": "2:Cutout:Belgium/label",
+"px": 1460,
+"bbox_a": [
+396,
+820,
+554,
+862
+],
+"bbox_b": [
+480,
+814,
+612,
+852
+],
+"allowed": false
+},
+{
+"t": 5.05,
+"type": "overlap",
+"a": "0:Cutout:France/label",
+"b": "2:Cutout:Belgium/label",
+"px": 1700,
+"bbox_a": [
+220,
+742,
+380,
+784
+],
+"bbox_b": [
+296,
+734,
+434,
+774
+],
+"allowed": false
+},
+{
+"t": 5.05,
+"type": "margin",
+"a": "1:Cutout:Spain/label",
+"bbox": [
+24,
+1086,
+154,
+1138
+],
+"out": [
+30,
+-872,
+-961,
+-398
+]
+},
+{
+"t": 6.05,
+"type": "overlap",
+"a": "0:Cutout:France/label",
+"b": "2:Cutout:Belgium/label",
+"px": 2116,
+"bbox_a": [
+222,
+596,
+380,
+638
+],
+"bbox_b": [
+288,
+592,
+428,
+632
+],
+"allowed": false
+},
+{
+"t": 6.05,
+"type": "margin",
+"a": "1:Cutout:Spain/label",
+"bbox": [
+52,
+898,
+184,
+950
+],
+"out": [
+2,
+-842,
+-773,
+-586
+]
+},
+{
+"t": 6.05,
+"type": "overlap",
+"a": "4:Cutout:Switzerland/label",
+"b": "5:Cutout:Italy/label",
+"px": 488,
+"bbox_a": [
+356,
+750,
+558,
+782
+],
+"bbox_b": [
+510,
+770,
+606,
+822
+],
+"allowed": false
+},
+{
+"t": 7.05,
+"type": "overlap",
+"a": "0:Cutout:France/label",
+"b": "2:Cutout:Belgium/label",
+"px": 1544,
+"bbox_a": [
+344,
+522,
+502,
+564
+],
+"bbox_b": [
+426,
+514,
+564,
+554
+],
+"allowed": false
+},
+{
+"t": 7.05,
+"type": "overlap",
+"a": "4:Cutout:Switzerland/label",
+"b": "5:Cutout:Italy/label",
+"px": 312,
+"bbox_a": [
+522,
+716,
+722,
+748
+],
+"bbox_b": [
+700,
+738,
+800,
+792
+],
+"allowed": false
+},
+{
+"t": 7.05,
+"type": "overlap",
+"a": "6:Pulse:",
+"b": "7:Label:Andorra",
+"px": 1376,
+"bbox_a": [
+338,
+1002,
+428,
+1092
+],
+"bbox_b": [
+290,
+1052,
+476,
+1084
+],
+"allowed": false
+},
+{
+"t": 8.05,
+"type": "overlap",
+"a": "0:Cutout:France/label",
+"b": "2:Cutout:Belgium/label",
+"px": 1140,
+"bbox_a": [
+364,
+512,
+524,
+554
+],
+"bbox_b": [
+454,
+500,
+594,
+540
+],
+"allowed": false
+},
+{
+"t": 8.05,
+"type": "overlap",
+"a": "4:Cutout:Switzerland/label",
+"b": "5:Cutout:Italy/label",
+"px": 136,
+"bbox_a": [
+564,
+724,
+764,
+756
+],
+"bbox_b": [
+754,
+750,
+856,
+804
+],
+"allowed": false
+},
+{
+"t": 8.05,
+"type": "overlap",
+"a": "4:Cutout:Switzerland/label",
+"b": "8:Pulse:",
+"px": 84,
+"bbox_a": [
+564,
+724,
+764,
+756
+],
+"bbox_b": [
+524,
+618,
+630,
+724
+],
+"allowed": false
+},
+{
+"t": 8.05,
+"type": "overlap",
+"a": "4:Cutout:Switzerland/label",
+"b": "9:Label:Luxembourg",
+"px": 136,
+"bbox_a": [
+564,
+724,
+764,
+756
+],
+"bbox_b": [
+436,
+682,
+720,
+730
+],
+"allowed": false
+},
+{
+"t": 8.05,
+"type": "overlap",
+"a": "6:Pulse:",
+"b": "7:Label:Andorra",
+"px": 1256,
+"bbox_a": [
+354,
+1036,
+446,
+1128
+],
+"bbox_b": [
+306,
+1092,
+494,
+1124
+],
+"allowed": false
+},
+{
+"t": 8.05,
+"type": "overlap",
+"a": "8:Pulse:",
+"b": "9:Label:Luxembourg",
+"px": 1228,
+"bbox_a": [
+524,
+618,
+630,
+724
+],
+"bbox_b": [
+436,
+682,
+720,
+730
+],
+"allowed": false
+},
+{
+"t": 8.05,
+"type": "overlap",
+"a": "10:Pulse:",
+"b": "11:Label:Monaco",
+"px": 1320,
+"bbox_a": [
+582,
+964,
+676,
+1060
+],
+"bbox_b": [
+540,
+1022,
+720,
+1054
+],
+"allowed": false
+},
+{
+"t": 9.05,
+"type": "overlap",
+"a": "0:Cutout:France/label",
+"b": "2:Cutout:Belgium/label",
+"px": 1100,
+"bbox_a": [
+356,
+508,
+514,
+550
+],
+"bbox_b": [
+446,
+496,
+586,
+536
+],
+"allowed": false
+},
+{
+"t": 9.05,
+"type": "overlap",
+"a": "4:Cutout:Switzerland/label",
+"b": "5:Cutout:Italy/label",
+"px": 156,
+"bbox_a": [
+558,
+724,
+758,
+756
+],
+"bbox_b": [
+750,
+748,
+852,
+802
+],
+"allowed": false
+},
+{
+"t": 9.05,
+"type": "overlap",
+"a": "4:Cutout:Switzerland/label",
+"b": "8:Pulse:",
+"px": 64,
+"bbox_a": [
+558,
+724,
+758,
+756
+],
+"bbox_b": [
+516,
+612,
+624,
+722
+],
+"allowed": false
+},
+{
+"t": 9.05,
+"type": "overlap",
+"a": "4:Cutout:Switzerland/label",
+"b": "9:Label:Luxembourg",
+"px": 56,
+"bbox_a": [
+558,
+724,
+758,
+756
+],
+"bbox_b": [
+428,
+682,
+714,
+724
+],
+"allowed": false
+},
+{
+"t": 9.05,
+"type": "overlap",
+"a": "6:Pulse:",
+"b": "7:Label:Andorra",
+"px": 1292,
+"bbox_a": [
+342,
+1036,
+438,
+1134
+],
+"bbox_b": [
+296,
+1094,
+484,
+1126
+],
+"allowed": false
+},
+{
+"t": 9.05,
+"type": "overlap",
+"a": "8:Pulse:",
+"b": "9:Label:Luxembourg",
+"px": 1184,
+"bbox_a": [
+516,
+612,
+624,
+722
+],
+"bbox_b": [
+428,
+682,
+714,
+724
+],
+"allowed": false
+},
+{
+"t": 9.05,
+"type": "overlap",
+"a": "10:Pulse:",
+"b": "11:Label:Monaco",
+"px": 1216,
+"bbox_a": [
+574,
+964,
+672,
+1064
+],
+"bbox_b": [
+534,
+1026,
+714,
+1058
+],
+"allowed": false
+},
+{
+"t": 10.05,
+"type": "overlap",
+"a": "0:Cutout:France/label",
+"b": "2:Cutout:Belgium/label",
+"px": 1080,
+"bbox_a": [
+352,
+506,
+512,
+548
+],
+"bbox_b": [
+444,
+494,
+584,
+534
+],
+"allowed": false
+},
+{
+"t": 10.05,
+"type": "overlap",
+"a": "4:Cutout:Switzerland/label",
+"b": "5:Cutout:Italy/label",
+"px": 104,
+"bbox_a": [
+556,
+722,
+758,
+754
+],
+"bbox_b": [
+752,
+748,
+852,
+802
+],
+"allowed": false
+},
+{
+"t": 10.05,
+"type": "overlap",
+"a": "4:Cutout:Switzerland/label",
+"b": "8:Pulse:",
+"px": 64,
+"bbox_a": [
+556,
+722,
+758,
+754
+],
+"bbox_b": [
+512,
+608,
+626,
+722
+],
+"allowed": false
+},
+{
+"t": 10.05,
+"type": "overlap",
+"a": "4:Cutout:Switzerland/label",
+"b": "9:Label:Luxembourg",
+"px": 92,
+"bbox_a": [
+556,
+722,
+758,
+754
+],
+"bbox_b": [
+428,
+682,
+712,
+724
+],
+"allowed": false
+},
+{
+"t": 10.05,
+"type": "overlap",
+"a": "6:Pulse:",
+"b": "7:Label:Andorra",
+"px": 1276,
+"bbox_a": [
+338,
+1036,
+438,
+1136
+],
+"bbox_b": [
+292,
+1096,
+482,
+1128
+],
+"allowed": false
+},
+{
+"t": 10.05,
+"type": "overlap",
+"a": "8:Pulse:",
+"b": "9:Label:Luxembourg",
+"px": 1060,
+"bbox_a": [
+512,
+608,
+626,
+722
+],
+"bbox_b": [
+428,
+682,
+712,
+724
+],
+"allowed": false
+},
+{
+"t": 10.05,
+"type": "overlap",
+"a": "10:Pulse:",
+"b": "11:Label:Monaco",
+"px": 1308,
+"bbox_a": [
+570,
+964,
+672,
+1066
+],
+"bbox_b": [
+532,
+1026,
+712,
+1058
+],
+"allowed": false
+},
+{
+"t": 11.05,
+"type": "overlap",
+"a": "0:Cutout:France/label",
+"b": "2:Cutout:Belgium/label",
+"px": 1060,
+"bbox_a": [
+352,
+504,
+510,
+546
+],
+"bbox_b": [
+444,
+492,
+582,
+532
+],
+"allowed": false
+},
+{
+"t": 11.05,
+"type": "overlap",
+"a": "4:Cutout:Switzerland/label",
+"b": "5:Cutout:Italy/label",
+"px": 112,
+"bbox_a": [
+556,
+722,
+758,
+754
+],
+"bbox_b": [
+752,
+748,
+852,
+802
+],
+"allowed": false
+},
+{
+"t": 11.05,
+"type": "overlap",
+"a": "4:Cutout:Switzerland/label",
+"b": "9:Label:Luxembourg",
+"px": 64,
+"bbox_a": [
+556,
+722,
+758,
+754
+],
+"bbox_b": [
+426,
+680,
+712,
+722
+],
+"allowed": false
+},
+{
+"t": 11.05,
+"type": "overlap",
+"a": "6:Pulse:",
+"b": "7:Label:Andorra",
+"px": 1288,
+"bbox_a": [
+334,
+1036,
+438,
+1140
+],
+"bbox_b": [
+292,
+1098,
+480,
+1130
+],
+"allowed": false
+},
+{
+"t": 11.05,
+"type": "overlap",
+"a": "8:Pulse:",
+"b": "9:Label:Luxembourg",
+"px": 636,
+"bbox_a": [
+528,
+624,
+608,
+704
+],
+"bbox_b": [
+426,
+680,
+712,
+722
+],
+"allowed": false
+},
+{
+"t": 11.05,
+"type": "overlap",
+"a": "10:Pulse:",
+"b": "11:Label:Monaco",
+"px": 1220,
+"bbox_a": [
+568,
+964,
+674,
+1070
+],
+"bbox_b": [
+532,
+1028,
+712,
+1060
+],
+"allowed": false
+},
+{
+"t": 13.05,
+"type": "overlap",
+"a": "14:Cutout:Brazil/label",
+"b": "15:Cutout:Suriname/label",
+"px": 1424,
+"bbox_a": [
+394,
+636,
+522,
+678
+],
+"bbox_b": [
+380,
+616,
+556,
+648
+],
+"allowed": false
+},
+{
+"t": 15.05,
+"type": "overlap",
+"a": "17:Label:French Guiana",
+"b": "18:OpenRing:",
+"px": 1184,
+"bbox_a": [
+742,
+1010,
+1042,
+1040
+],
+"bbox_b": [
+710,
+980,
+1060,
+1328
+],
+"allowed": false
+},
+{
+"t": 15.05,
+"type": "margin",
+"a": "17:Label:French Guiana",
+"bbox": [
+742,
+1010,
+1042,
+1040
+],
+"out": [
+-688,
+16,
+-885,
+-496
+]
+},
+{
+"t": 16.05,
+"type": "overlap",
+"a": "17:Label:French Guiana",
+"b": "19:DashMeasure:4,225 mi",
+"px": 144,
+"bbox_a": [
+182,
+848,
+482,
+878
+],
+"bbox_b": [
+330,
+664,
+590,
+892
+],
+"allowed": false
+},
+{
+"t": 17.05,
+"type": "overlap",
+"a": "17:Label:French Guiana",
+"b": "19:DashMeasure:4,225 mi",
+"px": 128,
+"bbox_a": [
+180,
+848,
+480,
+878
+],
+"bbox_b": [
+328,
+502,
+774,
+892
+],
+"allowed": false
+},
+{
+"t": 18.05,
+"type": "overlap",
+"a": "17:Label:French Guiana",
+"b": "19:DashMeasure:4,225 mi",
+"px": 156,
+"bbox_a": [
+176,
+846,
+476,
+876
+],
+"bbox_b": [
+324,
+486,
+784,
+890
+],
+"allowed": false
+},
+{
+"t": 19.05,
+"type": "overlap",
+"a": "17:Label:French Guiana",
+"b": "19:DashMeasure:4,225 mi",
+"px": 152,
+"bbox_a": [
+342,
+678,
+642,
+708
+],
+"bbox_b": [
+492,
+222,
+1080,
+738
+],
+"allowed": false
+},
+{
+"t": 19.05,
+"type": "margin",
+"a": "19:DashMeasure:4,225 mi/label",
+"bbox": [
+994,
+168,
+1080,
+276
+],
+"out": [
+-940,
+54,
+-43,
+-1260
+]
+},
+{
+"t": 22.05,
+"type": "overlap",
+"a": "21:YearText:1493",
+"b": "22:Icon:columbus",
+"px": 6060,
+"bbox_a": [
+0,
+770,
+512,
+1440
+],
+"bbox_b": [
+430,
+726,
+584,
+926
+],
+"allowed": false
+},
+{
+"t": 22.05,
+"type": "overlap",
+"a": "21:YearText:1493",
+"b": "caption:has just returned",
+"px": 1100,
+"bbox_a": [
+0,
+770,
+512,
+1440
+],
+"bbox_b": [
+392,
+1352,
+688,
+1392
+],
+"allowed": false
+},
+{
+"t": 22.05,
+"type": "margin",
+"a": "21:YearText:1493",
+"bbox": [
+0,
+770,
+512,
+1440
+],
+"out": [
+54,
+-514,
+-645,
+-96
+]
+},
+{
+"t": 24.05,
+"type": "margin",
+"a": "23:Icon:galleon",
+"bbox": [
+0,
+722,
+252,
+982
+],
+"out": [
+54,
+-774,
+-597,
+-554
+]
+},
+{
+"t": 25.05,
+"type": "margin",
+"a": "23:Icon:galleon",
+"bbox": [
+0,
+716,
+258,
+978
+],
+"out": [
+54,
+-768,
+-591,
+-558
+]
+},
+{
+"t": 43.05,
+"type": "overlap",
+"a": "56:SerifText:PORTUGAL",
+"b": "57:SerifText:SPAIN",
+"px": 40,
+"bbox_a": [
+502,
+946,
+1030,
+1042
+],
+"bbox_b": [
+298,
+1000,
+512,
+1066
+],
+"allowed": false
+},
+{
+"t": 43.05,
+"type": "margin",
+"a": "56:SerifText:PORTUGAL",
+"bbox": [
+502,
+946,
+1030,
+1042
+],
+"out": [
+-448,
+4,
+-821,
+-494
+]
+},
+{
+"t": 44.05,
+"type": "overlap",
+"a": "56:SerifText:PORTUGAL",
+"b": "57:SerifText:SPAIN",
+"px": 188,
+"bbox_a": [
+536,
+816,
+738,
+854
+],
+"bbox_b": [
+482,
+834,
+568,
+860
+],
+"allowed": false
+},
+{
+"t": 45.05,
+"type": "overlap",
+"a": "56:SerifText:PORTUGAL",
+"b": "57:SerifText:SPAIN",
+"px": 204,
+"bbox_a": [
+518,
+804,
+718,
+840
+],
+"bbox_b": [
+466,
+822,
+550,
+846
+],
+"allowed": false
+},
+{
+"t": 46.05,
+"type": "overlap",
+"a": "56:SerifText:PORTUGAL",
+"b": "57:SerifText:SPAIN",
+"px": 192,
+"bbox_a": [
+528,
+718,
+780,
+764
+],
+"bbox_b": [
+454,
+740,
+560,
+772
+],
+"allowed": false
+},
+{
+"t": 46.05,
+"type": "overlap",
+"a": "56:SerifText:PORTUGAL",
+"b": "59:Icon:temple_x",
+"px": 172,
+"bbox_a": [
+528,
+718,
+780,
+764
+],
+"bbox_b": [
+366,
+560,
+566,
+760
+],
+"allowed": false
+},
+{
+"t": 46.05,
+"type": "overlap",
+"a": "57:SerifText:SPAIN",
+"b": "59:Icon:temple_x",
+"px": 1444,
+"bbox_a": [
+454,
+740,
+560,
+772
+],
+"bbox_b": [
+366,
+560,
+566,
+760
+],
+"allowed": false
+},
+{
+"t": 47.05,
+"type": "overlap",
+"a": "56:SerifText:PORTUGAL",
+"b": "57:SerifText:SPAIN",
+"px": 112,
+"bbox_a": [
+550,
+708,
+852,
+762
+],
+"bbox_b": [
+454,
+736,
+578,
+774
+],
+"allowed": false
+},
+{
+"t": 47.05,
+"type": "overlap",
+"a": "56:SerifText:PORTUGAL",
+"b": "60:Icon:gold_x",
+"px": 3184,
+"bbox_a": [
+550,
+708,
+852,
+762
+],
+"bbox_b": [
+488,
+554,
+688,
+754
+],
+"allowed": false
+},
+{
+"t": 47.05,
+"type": "overlap",
+"a": "57:SerifText:SPAIN",
+"b": "59:Icon:temple_x",
+"px": 28,
+"bbox_a": [
+454,
+736,
+578,
+774
+],
+"bbox_b": [
+366,
+530,
+566,
+732
+],
+"allowed": false
+},
+{
+"t": 47.05,
+"type": "overlap",
+"a": "57:SerifText:SPAIN",
+"b": "60:Icon:gold_x",
+"px": 516,
+"bbox_a": [
+454,
+736,
+578,
+774
+],
+"bbox_b": [
+488,
+554,
+688,
+754
+],
+"allowed": false
+},
+{
+"t": 48.05,
+"type": "overlap",
+"a": "58:SerifText:PORTUGAL",
+"b": "caption:heat",
+"px": 512,
+"bbox_a": [
+30,
+1372,
+620,
+1470
+],
+"bbox_b": [
+502,
+1354,
+580,
+1384
+],
+"allowed": false
+},
+{
+"t": 48.05,
+"type": "margin",
+"a": "58:SerifText:PORTUGAL",
+"bbox": [
+30,
+1372,
+620,
+1470
+],
+"out": [
+24,
+-406,
+-1247,
+-66
+]
+},
+{
+"t": 48.05,
+"type": "margin",
+"a": "61:Icon:jungle",
+"bbox": [
+0,
+436,
+612,
+832
+],
+"out": [
+54,
+-414,
+-311,
+-704
+]
+},
+{
+"t": 49.05,
+"type": "overlap",
+"a": "58:SerifText:PORTUGAL",
+"b": "caption:and malaria",
+"px": 928,
+"bbox_a": [
+30,
+1372,
+620,
+1470
+],
+"bbox_b": [
+434,
+1352,
+644,
+1384
+],
+"allowed": false
+},
+{
+"t": 49.05,
+"type": "margin",
+"a": "58:SerifText:PORTUGAL",
+"bbox": [
+30,
+1372,
+620,
+1470
+],
+"out": [
+24,
+-406,
+-1247,
+-66
+]
+},
+{
+"t": 49.05,
+"type": "margin",
+"a": "61:Icon:jungle",
+"bbox": [
+0,
+436,
+612,
+832
+],
+"out": [
+54,
+-414,
+-311,
+-704
+]
+},
+{
+"t": 52.05,
+"type": "overlap",
+"a": "68:SerifText:PORTUGAL",
+"b": "69:SerifText:SPAIN",
+"px": 148,
+"bbox_a": [
+420,
+900,
+806,
+970
+],
+"bbox_b": [
+274,
+924,
+436,
+972
+],
+"allowed": false
+},
+{
+"t": 53.05,
+"type": "overlap",
+"a": "68:SerifText:PORTUGAL",
+"b": "69:SerifText:SPAIN",
+"px": 148,
+"bbox_a": [
+426,
+912,
+816,
+982
+],
+"bbox_b": [
+276,
+936,
+438,
+984
+],
+"allowed": false
+},
+{
+"t": 54.05,
+"type": "overlap",
+"a": "68:SerifText:PORTUGAL",
+"b": "caption:battled over the regio",
+"px": 12,
+"bbox_a": [
+488,
+1368,
+1080,
+1502
+],
+"bbox_b": [
+342,
+1352,
+740,
+1392
+],
+"allowed": false
+},
+{
+"t": 54.05,
+"type": "margin",
+"a": "68:SerifText:PORTUGAL",
+"bbox": [
+488,
+1368,
+1080,
+1502
+],
+"out": [
+-434,
+54,
+-1243,
+-34
+]
+},
+{
+"t": 55.05,
+"type": "margin",
+"a": "68:SerifText:PORTUGAL",
+"bbox": [
+440,
+1174,
+1080,
+1292
+],
+"out": [
+-386,
+54,
+-1049,
+-244
+]
+},
+{
+"t": 57.05,
+"type": "overlap",
+"a": "78:SerifText:DUTCH GUIANA",
+"b": "79:SerifText:FRENCH GUIANA",
+"px": 500,
+"bbox_a": [
+384,
+784,
+668,
+926
+],
+"bbox_b": [
+514,
+794,
+810,
+932
+],
+"allowed": false
+},
+{
+"t": 58.05,
+"type": "overlap",
+"a": "77:SerifText:BRITISH GUIANA",
+"b": "78:SerifText:DUTCH GUIANA",
+"px": 128,
+"bbox_a": [
+276,
+628,
+570,
+716
+],
+"bbox_b": [
+408,
+652,
+688,
+748
+],
+"allowed": false
+},
+{
+"t": 58.05,
+"type": "overlap",
+"a": "77:SerifText:BRITISH GUIANA",
+"b": "79:SerifText:FRENCH GUIANA",
+"px": 44,
+"bbox_a": [
+276,
+628,
+570,
+716
+],
+"bbox_b": [
+498,
+654,
+790,
+754
+],
+"allowed": false
+},
+{
+"t": 58.05,
+"type": "overlap",
+"a": "78:SerifText:DUTCH GUIANA",
+"b": "79:SerifText:FRENCH GUIANA",
+"px": 336,
+"bbox_a": [
+408,
+652,
+688,
+748
+],
+"bbox_b": [
+498,
+654,
+790,
+754
+],
+"allowed": false
+}
+],
+"summary": [
+{
+"type": "overlap",
+"a": "0:Cutout:France/label",
+"b": "2:Cutout:Belgium/label",
+"t0": 4.05,
+"t1": 11.05,
+"n": 8,
+"allowed": false,
+"max_px": 2116
+},
+{
+"type": "margin",
+"a": "1:Cutout:Spain/label",
+"b": null,
+"t0": 5.05,
+"t1": 6.05,
+"n": 2,
+"allowed": false,
+"max_out": [
+30,
+-842,
+-773,
+-398
+]
+},
+{
+"type": "overlap",
+"a": "4:Cutout:Switzerland/label",
+"b": "5:Cutout:Italy/label",
+"t0": 6.05,
+"t1": 11.05,
+"n": 6,
+"allowed": false,
+"max_px": 488
+},
+{
+"type": "overlap",
+"a": "6:Pulse:",
+"b": "7:Label:Andorra",
+"t0": 7.05,
+"t1": 11.05,
+"n": 5,
+"allowed": false,
+"max_px": 1376
+},
+{
+"type": "overlap",
+"a": "4:Cutout:Switzerland/label",
+"b": "8:Pulse:",
+"t0": 8.05,
+"t1": 10.05,
+"n": 3,
+"allowed": false,
+"max_px": 84
+},
+{
+"type": "overlap",
+"a": "4:Cutout:Switzerland/label",
+"b": "9:Label:Luxembourg",
+"t0": 8.05,
+"t1": 11.05,
+"n": 4,
+"allowed": false,
+"max_px": 136
+},
+{
+"type": "overlap",
+"a": "8:Pulse:",
+"b": "9:Label:Luxembourg",
+"t0": 8.05,
+"t1": 11.05,
+"n": 4,
+"allowed": false,
+"max_px": 1228
+},
+{
+"type": "overlap",
+"a": "10:Pulse:",
+"b": "11:Label:Monaco",
+"t0": 8.05,
+"t1": 11.05,
+"n": 4,
+"allowed": false,
+"max_px": 1320
+},
+{
+"type": "overlap",
+"a": "14:Cutout:Brazil/label",
+"b": "15:Cutout:Suriname/label",
+"t0": 13.05,
+"t1": 13.05,
+"n": 1,
+"allowed": false,
+"max_px": 1424
+},
+{
+"type": "margin",
+"a": "17:Label:French Guiana",
+"b": null,
+"t0": 15.05,
+"t1": 15.05,
+"n": 1,
+"allowed": false,
+"max_out": [
+-688,
+16,
+-885,
+-496
+]
+},
+{
+"type": "overlap",
+"a": "17:Label:French Guiana",
+"b": "18:OpenRing:",
+"t0": 15.05,
+"t1": 15.05,
+"n": 1,
+"allowed": false,
+"max_px": 1184
+},
+{
+"type": "overlap",
+"a": "17:Label:French Guiana",
+"b": "19:DashMeasure:4,225 mi",
+"t0": 16.05,
+"t1": 19.05,
+"n": 4,
+"allowed": false,
+"max_px": 156
+},
+{
+"type": "margin",
+"a": "19:DashMeasure:4,225 mi/label",
+"b": null,
+"t0": 19.05,
+"t1": 19.05,
+"n": 1,
+"allowed": false,
+"max_out": [
+-940,
+54,
+-43,
+-1260
+]
+},
+{
+"type": "margin",
+"a": "21:YearText:1493",
+"b": null,
+"t0": 22.05,
+"t1": 22.05,
+"n": 1,
+"allowed": false,
+"max_out": [
+54,
+-514,
+-645,
+-96
+]
+},
+{
+"type": "overlap",
+"a": "21:YearText:1493",
+"b": "22:Icon:columbus",
+"t0": 22.05,
+"t1": 22.05,
+"n": 1,
+"allowed": false,
+"max_px": 6060
+},
+{
+"type": "overlap",
+"a": "21:YearText:1493",
+"b": "caption:has just returned",
+"t0": 22.05,
+"t1": 22.05,
+"n": 1,
+"allowed": false,
+"max_px": 1100
+},
+{
+"type": "margin",
+"a": "23:Icon:galleon",
+"b": null,
+"t0": 24.05,
+"t1": 25.05,
+"n": 2,
+"allowed": false,
+"max_out": [
+54,
+-768,
+-591,
+-554
+]
+},
+{
+"type": "margin",
+"a": "56:SerifText:PORTUGAL",
+"b": null,
+"t0": 43.05,
+"t1": 43.05,
+"n": 1,
+"allowed": false,
+"max_out": [
+-448,
+4,
+-821,
+-494
+]
+},
+{
+"type": "overlap",
+"a": "56:SerifText:PORTUGAL",
+"b": "57:SerifText:SPAIN",
+"t0": 43.05,
+"t1": 47.05,
+"n": 5,
+"allowed": false,
+"max_px": 204
+},
+{
+"type": "overlap",
+"a": "56:SerifText:PORTUGAL",
+"b": "59:Icon:temple_x",
+"t0": 46.05,
+"t1": 46.05,
+"n": 1,
+"allowed": false,
+"max_px": 172
+},
+{
+"type": "overlap",
+"a": "57:SerifText:SPAIN",
+"b": "59:Icon:temple_x",
+"t0": 46.05,
+"t1": 47.05,
+"n": 2,
+"allowed": false,
+"max_px": 1444
+},
+{
+"type": "overlap",
+"a": "56:SerifText:PORTUGAL",
+"b": "60:Icon:gold_x",
+"t0": 47.05,
+"t1": 47.05,
+"n": 1,
+"allowed": false,
+"max_px": 3184
+},
+{
+"type": "overlap",
+"a": "57:SerifText:SPAIN",
+"b": "60:Icon:gold_x",
+"t0": 47.05,
+"t1": 47.05,
+"n": 1,
+"allowed": false,
+"max_px": 516
+},
+{
+"type": "margin",
+"a": "58:SerifText:PORTUGAL",
+"b": null,
+"t0": 48.05,
+"t1": 49.05,
+"n": 2,
+"allowed": false,
+"max_out": [
+24,
+-406,
+-1247,
+-66
+]
+},
+{
+"type": "margin",
+"a": "61:Icon:jungle",
+"b": null,
+"t0": 48.05,
+"t1": 49.05,
+"n": 2,
+"allowed": false,
+"max_out": [
+54,
+-414,
+-311,
+-704
+]
+},
+{
+"type": "overlap",
+"a": "58:SerifText:PORTUGAL",
+"b": "caption:heat",
+"t0": 48.05,
+"t1": 48.05,
+"n": 1,
+"allowed": false,
+"max_px": 512
+},
+{
+"type": "overlap",
+"a": "58:SerifText:PORTUGAL",
+"b": "caption:and malaria",
+"t0": 49.05,
+"t1": 49.05,
+"n": 1,
+"allowed": false,
+"max_px": 928
+},
+{
+"type": "overlap",
+"a": "68:SerifText:PORTUGAL",
+"b": "69:SerifText:SPAIN",
+"t0": 52.05,
+"t1": 53.05,
+"n": 2,
+"allowed": false,
+"max_px": 148
+},
+{
+"type": "margin",
+"a": "68:SerifText:PORTUGAL",
+"b": null,
+"t0": 54.05,
+"t1": 55.05,
+"n": 2,
+"allowed": false,
+"max_out": [
+-386,
+54,
+-1049,
+-34
+]
+},
+{
+"type": "overlap",
+"a": "68:SerifText:PORTUGAL",
+"b": "caption:battled over the regio",
+"t0": 54.05,
+"t1": 54.05,
+"n": 1,
+"allowed": false,
+"max_px": 12
+},
+{
+"type": "overlap",
+"a": "78:SerifText:DUTCH GUIANA",
+"b": "79:SerifText:FRENCH GUIANA",
+"t0": 57.05,
+"t1": 58.05,
+"n": 2,
+"allowed": false,
+"max_px": 500
+},
+{
+"type": "overlap",
+"a": "77:SerifText:BRITISH GUIANA",
+"b": "78:SerifText:DUTCH GUIANA",
+"t0": 58.05,
+"t1": 58.05,
+"n": 1,
+"allowed": false,
+"max_px": 128
+},
+{
+"type": "overlap",
+"a": "77:SerifText:BRITISH GUIANA",
+"b": "79:SerifText:FRENCH GUIANA",
+"t0": 58.05,
+"t1": 58.05,
+"n": 1,
+"allowed": false,
+"max_px": 44
+}
+]
+}

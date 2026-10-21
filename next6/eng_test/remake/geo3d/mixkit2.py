@@ -17,7 +17,8 @@ for k,(a,b) in TL["lines"].items():
     s=int(round(a*SR)); v[s:s+len(x)]+=x[:max(0,N-s)]
 w=int(.05*SR); e=np.sqrt(box(v**2,w)); act=e>0.01*e.max(); vr=rms(v[act]); vpk=np.percentile(e[act],95)
 # ---- music (stereo)
-tmp=f"{B}/music_src2.wav"; subprocess.run(["ffmpeg","-y","-v","error","-ss",str(MU.get("start",0)),"-t",str(TOT+2),"-i",MU["file"],"-ac","2","-ar",str(SR),tmp],check=True)
+tmp=f"{B}/music_src2.wav"; _tp=float(MU.get("tempo",1.0))      # opt-in: music.json "tempo" (e.g. 0.956 = 92->88 BPM, pitch kept)
+subprocess.run(["ffmpeg","-y","-v","error","-ss",str(MU.get("start",0)),"-t",str((TOT+2)*_tp),"-i",MU["file"]]+(["-af",f"atempo={_tp:.5f}"] if abs(_tp-1)>1e-4 else [])+["-ac","2","-ar",str(SR),tmp],check=True)
 b,_=sf.read(tmp)
 while len(b)<N: b=np.concatenate([b,b])
 b=b[:N]
@@ -44,11 +45,13 @@ BEATS,BPM=beats(b); SNAP={"popb","tick","click","tock","ding","spk","boop","thud
 sfx=np.zeros((N,2)); log=[]
 for ev in EVS:
     at,name,d=ev[:3]; pan=ev[3] if len(ev)>3 else None
-    if MU.get("beat_snap",True) and name in SNAP and len(BEATS):
+    if MU.get("beat_snap",True) and name.split("#")[0] in SNAP and len(BEATS):
         j=np.argmin(np.abs(BEATS-at))
         if abs(BEATS[j]-at)<=0.06: at=float(BEATS[j]); snapped+=1
-    if name not in idx: name={"zap":"whoosh","bell":"ding","gong":"thud","clank":"stamp","rumble":"thud","splash":"whoosh"}.get(name,"popb")
-    x=load(var(name)); st=Rg.uniform(-2,2); r=2**(st/12)
+    pick=None
+    if "#" in name: name,pick=name.split("#",1)                  # opt-in: explicit variant "popb#3" (sfxmatch.py), no pitch jitter
+    if name not in idx: name={"zap":"whoosh","bell":"ding","gong":"thud","clank":"stamp","rumble":"thud","splash":"whoosh"}.get(name,"popb"); pick=None
+    x=load(f"{LIB}/{name}_{pick}.wav" if pick else var(name)); st=Rg.uniform(-2,2) if not pick else 0.0; r=2**(st/12)
     x=np.interp(np.arange(int(len(x)/r))*r,np.arange(len(x)),x)
     off=(d if abs(d)<=8 else 0)+Rg.uniform(-2,2)
     pk=np.sqrt(box(x**2,w)).max()+1e-9; x=x*vpk*10**((LV.get(name,-14)+off)/20)/pk

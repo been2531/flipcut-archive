@@ -279,7 +279,13 @@ class Cutout(Actor):
         if s.label:
             txt,size=(s.label if isinstance(s.label,tuple) else (s.label,48))[:2]
             lkw={k[6:]:v for k,v in s.kw.items() if k in("label_tf","label_track")}      # opt-in label font/tracking (GGT replica)
-            M.label(cv,txt,cx+dx,sb.top()-lift-18-size*0.2,size,al*clamp((t-s.t0-0.15)/0.2),clamp(spring(t-s.t0-0.1),0,1.2),**lkw)
+            ldx,ldy=s.kw.get("label_dxy",(0,0))            # opt-in screen-px label offset (+ thin leader line to the piece)
+            lx,ly=cx+dx+ldx,sb.top()-lift-18-size*0.2+ldy; la=al*clamp((t-s.t0-0.15)/0.2)
+            if s.kw.get("label_leader") and la>0.01:
+                tx,ty=s.kw["label_leader"] if isinstance(s.kw["label_leader"],tuple) else (0.5,0.45)
+                ex,ey=sb.left()+tx*sb.width()+dx,sb.top()+ty*sb.height()-lift+dy
+                cv.drawLine(lx,ly+size*0.12,ex,ey,R.P((255,255,255),0.9*la,stroke=2.2)); cv.drawCircle(ex,ey,3.2,R.P((255,255,255),la))
+            M.label(cv,txt,lx,ly,size,la,clamp(spring(t-s.t0-0.1),0,1.2),**lkw)
     def sfx(s): return [(s.t0,"popb",-27)] if s.popin and not s.kw.get("quiet") else []
 class Prop(Actor):
     """prop icon from props.PROPS at pos (geo / screen / keyframed path). size px. bounce-in, bob, optional trail."""
@@ -304,8 +310,11 @@ class Label(Actor):
     def draw(s,cv,view,t):
         al=s.life(t,0.15)*s.kout(t)
         if al<=0: return
-        x,y=_pos(s.pos,view,t)
-        if s.serif: M.label(cv,s.txt,x,y,s.size,al,clamp(spring(t-s.t0),0,1.2),col=R.C((60,36,16)),tf=TF_SERIF,shadow=False,track=0.08)
+        x,y=_pos(s.pos,view,t); ox,oy=s.kw.get("off",(0,0)); x+=ox; y+=oy      # opt-in screen-px offset
+        if s.kw.get("leader") and al>0.01:
+            lx,ly=_pos(s.kw["leader"],view,t); cv.drawLine(x,y+s.size*0.12,lx,ly,R.P((255,255,255),0.9*al,stroke=2.2))
+        if s.kw.get("tf"): M.label(cv,s.txt,x,y,s.size,al,clamp(spring(t-s.t0),0,1.2),col=s.col,tf=s.kw["tf"],track=s.kw.get("track",0.06))
+        elif s.serif: M.label(cv,s.txt,x,y,s.size,al,clamp(spring(t-s.t0),0,1.2),col=R.C((60,36,16)),tf=TF_SERIF,shadow=False,track=0.08)
         else: M.label(cv,s.txt,x,y,s.size,al,clamp(spring(t-s.t0),0,1.2),col=s.col)
 class Tag(Actor):
     """rounded pill tag with leader line to a point (callout)"""

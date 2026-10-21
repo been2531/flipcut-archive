@@ -1,0 +1,803 @@
+[
+{
+"t": 0.0,
+"text": "This",
+"orig": 0.3,
+"ours": 0.233,
+"d": 0.067,
+"po": 0.061,
+"pu": 0.197
+},
+{
+"t": 0.667,
+"text": "is France",
+"orig": 0.467,
+"ours": 0.367,
+"d": 0.1,
+"po": 0.086,
+"pu": 0.193
+},
+{
+"t": 1.533,
+"text": "It shares land borders",
+"orig": 1.267,
+"ours": 1.3,
+"d": -0.033,
+"po": 0.004,
+"pu": 0.039
+},
+{
+"t": 2.7,
+"text": "with Spain",
+"orig": 2.7,
+"ours": 2.467,
+"d": 0.233,
+"po": 0.005,
+"pu": 0.029
+},
+{
+"t": 3.467,
+"text": "Belgium",
+"orig": 3.667,
+"ours": 3.633,
+"d": 0.033,
+"po": 0.034,
+"pu": 0.067
+},
+{
+"t": 4.0,
+"text": "Germany",
+"orig": 3.7,
+"ours": 3.7,
+"d": 0.0,
+"po": 0.031,
+"pu": 0.062
+},
+{
+"t": 4.667,
+"text": "Switzerland",
+"orig": 4.367,
+"ours": 4.367,
+"d": 0.0,
+"po": 0.014,
+"pu": 0.071
+},
+{
+"t": 5.4,
+"text": "and Italy",
+"orig": 5.533,
+"ours": 5.7,
+"d": -0.167,
+"po": 0.023,
+"pu": 0.069
+},
+{
+"t": 6.0,
+"text": "And don't forget",
+"orig": 5.7,
+"ours": 5.7,
+"d": 0.0,
+"po": 0.005,
+"pu": 0.069
+},
+{
+"t": 6.533,
+"text": "Andorra",
+"orig": 6.567,
+"ours": 6.8,
+"d": -0.233,
+"po": 0.002,
+"pu": 0.07
+},
+{
+"t": 7.167,
+"text": "Luxembourg",
+"orig": 7.433,
+"ours": 7.0,
+"d": 0.433,
+"po": 0.053,
+"pu": 0.068
+},
+{
+"t": 7.7,
+"text": "Monaco",
+"orig": 7.433,
+"ours": 7.867,
+"d": -0.433,
+"po": 0.053,
+"pu": 0.065
+},
+{
+"t": 8.567,
+"text": "Suriname",
+"orig": 8.267,
+"ours": 8.267,
+"d": 0.0,
+"po": 0.011,
+"pu": 0.067
+},
+{
+"t": 9.233,
+"text": "and Brazil",
+"orig": 8.967,
+"ours": 9.133,
+"d": -0.167,
+"po": 0.001,
+"pu": 0.015
+},
+{
+"t": 11.233,
+"text": "Yeah",
+"orig": 11.533,
+"ours": 11.433,
+"d": 0.1,
+"po": 0.307,
+"pu": 0.048
+},
+{
+"t": 11.533,
+"text": "that Brazil",
+"orig": 11.567,
+"ours": 11.7,
+"d": -0.133,
+"po": 0.362,
+"pu": 0.39
+},
+{
+"t": 12.467,
+"text": "So",
+"orig": 12.767,
+"ours": 12.767,
+"d": 0.0,
+"po": 0.006,
+"pu": 0.113
+},
+{
+"t": 12.967,
+"text": "how did part of France",
+"orig": 12.833,
+"ours": 12.833,
+"d": 0.0,
+"po": 0.008,
+"pu": 0.118
+},
+{
+"t": 13.833,
+"text": "known as French Guiana",
+"orig": 13.667,
+"ours": 13.867,
+"d": -0.2,
+"po": 0.047,
+"pu": 0.02
+},
+{
+"t": 15.0,
+"text": "end up",
+"orig": 14.733,
+"ours": 14.7,
+"d": 0.033,
+"po": 0.006,
+"pu": 0.125
+},
+{
+"t": 15.3,
+"text": "on another continent",
+"orig": 15.0,
+"ours": 15.067,
+"d": -0.067,
+"po": 0.002,
+"pu": 0.077
+},
+{
+"t": 16.633,
+"text": "Well",
+"orig": 16.867,
+"ours": 16.5,
+"d": 0.367,
+"po": 0.001,
+"pu": 0.0
+},
+{
+"t": 16.95,
+"text": "the answer",
+"orig": 16.867,
+"ours": 16.7,
+"d": 0.167,
+"po": 0.001,
+"pu": 0.0
+},
+{
+"t": 17.4,
+"text": "as usual",
+"orig": 17.7,
+"ours": 17.567,
+"d": 0.133,
+"po": 0.001,
+"pu": 0.0
+},
+{
+"t": 18.367,
+"text": "colonialism",
+"orig": 18.267,
+"ours": 18.3,
+"d": -0.033,
+"po": 0.001,
+"pu": 0.001
+},
+{
+"t": 19.533,
+"text": "1493",
+"orig": 19.233,
+"ours": 19.767,
+"d": -0.533,
+"po": 0.0,
+"pu": 0.001
+},
+{
+"t": 20.6,
+"text": "Christopher Columbus",
+"orig": 20.3,
+"ours": 20.3,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 21.433,
+"text": "has just returned",
+"orig": 21.133,
+"ours": 21.133,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 22.233,
+"text": "from his voyage",
+"orig": 21.933,
+"ours": 21.933,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 22.967,
+"text": "and tells Europe",
+"orig": 22.667,
+"ours": 22.667,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 23.633,
+"text": "about a route",
+"orig": 23.333,
+"ours": 23.333,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 24.167,
+"text": "to the New World",
+"orig": 24.4,
+"ours": 23.867,
+"d": 0.533,
+"po": 0.008,
+"pu": 0.0
+},
+{
+"t": 25.3,
+"text": "And then it begins",
+"orig": 25.533,
+"ours": 25.0,
+"d": 0.533,
+"po": 0.021,
+"pu": 0.0
+},
+{
+"t": 26.733,
+"text": "Portugal and Spain",
+"orig": 26.433,
+"ours": 26.433,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 27.567,
+"text": "were the first",
+"orig": 27.267,
+"ours": 27.267,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 28.067,
+"text": "to actively colonize",
+"orig": 28.0,
+"ours": 27.967,
+"d": 0.033,
+"po": 0.011,
+"pu": 0.005
+},
+{
+"t": 29.033,
+"text": "South America",
+"orig": 29.133,
+"ours": 29.1,
+"d": 0.033,
+"po": 0.001,
+"pu": 0.017
+},
+{
+"t": 29.8,
+"text": "and under",
+"orig": 29.5,
+"ours": 29.5,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 30.133,
+"text": "the Treaty of Tordesillas",
+"orig": 29.833,
+"ours": 29.833,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 31.5,
+"text": "they basically split",
+"orig": 31.2,
+"ours": 31.2,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 32.367,
+"text": "almost the entire continent",
+"orig": 32.067,
+"ours": 32.067,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 33.733,
+"text": "between themselves",
+"orig": 33.433,
+"ours": 33.433,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 34.7,
+"text": "*Hey",
+"orig": 34.6,
+"ours": 34.4,
+"d": 0.2,
+"po": 0.007,
+"pu": 0.0
+},
+{
+"t": 35.133,
+"text": "*I want in too",
+"orig": 34.833,
+"ours": 35.1,
+"d": -0.267,
+"po": 0.0,
+"pu": 0.014
+},
+{
+"t": 36.267,
+"text": "*What about me",
+"orig": 36.133,
+"ours": 36.3,
+"d": -0.167,
+"po": 0.034,
+"pu": 0.029
+},
+{
+"t": 37.2,
+"text": "*Am I a joke to you",
+"orig": 37.267,
+"ours": 36.9,
+"d": 0.367,
+"po": 0.047,
+"pu": 0.029
+},
+{
+"t": 39.033,
+"text": "But if you show up",
+"orig": 39.267,
+"ours": 38.933,
+"d": 0.333,
+"po": 0.094,
+"pu": 0.011
+},
+{
+"t": 39.633,
+"text": "late to the party",
+"orig": 39.333,
+"ours": 39.467,
+"d": -0.133,
+"po": 0.048,
+"pu": 0.013
+},
+{
+"t": 40.5,
+"text": "you get the leftover",
+"orig": 40.2,
+"ours": 40.467,
+"d": -0.267,
+"po": 0.0,
+"pu": 0.013
+},
+{
+"t": 41.233,
+"text": "pieces of cake",
+"orig": 41.3,
+"ours": 41.3,
+"d": 0.0,
+"po": 0.229,
+"pu": 0.018
+},
+{
+"t": 42.42,
+"text": "The northern coast",
+"orig": 42.133,
+"ours": 42.133,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 43.067,
+"text": "of South America",
+"orig": 42.767,
+"ours": 42.767,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 43.6,
+"text": "didn't look very attractive",
+"orig": 43.3,
+"ours": 43.3,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 44.967,
+"text": "no rich empires",
+"orig": 44.667,
+"ours": 44.667,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 45.9,
+"text": "no gold",
+"orig": 45.6,
+"ours": 45.6,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 46.85,
+"text": "just jungle",
+"orig": 46.567,
+"ours": 46.567,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 47.433,
+"text": "heat",
+"orig": 47.133,
+"ours": 47.133,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 48.2,
+"text": "and malaria",
+"orig": 47.9,
+"ours": 47.9,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 49.45,
+"text": "*Still better",
+"orig": 49.267,
+"ours": 49.167,
+"d": 0.1,
+"po": 0.021,
+"pu": 0.0
+},
+{
+"t": 50.133,
+"text": "*than nothing",
+"orig": 49.833,
+"ours": 49.833,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 51.167,
+"text": "So",
+"orig": 51.133,
+"ours": 50.867,
+"d": 0.267,
+"po": 0.014,
+"pu": 0.0
+},
+{
+"t": 51.467,
+"text": "England",
+"orig": 51.167,
+"ours": 51.167,
+"d": 0.0,
+"po": 0.004,
+"pu": 0.0
+},
+{
+"t": 51.9,
+"text": "the Netherlands",
+"orig": 51.6,
+"ours": 51.6,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 52.45,
+"text": "and France",
+"orig": 52.167,
+"ours": 52.167,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 53.1,
+"text": "battled over the region",
+"orig": 53.367,
+"ours": 53.367,
+"d": 0.0,
+"po": 0.01,
+"pu": 0.04
+},
+{
+"t": 54.433,
+"text": "and it was eventually",
+"orig": 54.367,
+"ours": 54.667,
+"d": -0.3,
+"po": 0.1,
+"pu": 0.036
+},
+{
+"t": 55.15,
+"text": "divided",
+"orig": 54.867,
+"ours": 55.367,
+"d": -0.5,
+"po": 0.102,
+"pu": 0.035
+},
+{
+"t": 55.5,
+"text": "into three territories",
+"orig": 55.367,
+"ours": 55.367,
+"d": 0.0,
+"po": 0.097,
+"pu": 0.035
+},
+{
+"t": 57.567,
+"text": "In the 19th century",
+"orig": 57.267,
+"ours": 57.267,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 58.167,
+"text": "after the wars",
+"orig": 57.867,
+"ours": 57.867,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 58.733,
+"text": "of independence",
+"orig": 58.433,
+"ours": 58.433,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 59.567,
+"text": "new countries",
+"orig": 59.267,
+"ours": 59.267,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 60.167,
+"text": "began to form",
+"orig": 59.867,
+"ours": 59.867,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 60.967,
+"text": "But French Guiana",
+"orig": 60.667,
+"ours": 60.667,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 61.7,
+"text": "took a different path",
+"orig": 61.4,
+"ours": 61.4,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 62.767,
+"text": "instead of becoming",
+"orig": 62.467,
+"ours": 62.467,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 63.467,
+"text": "independent",
+"orig": 63.767,
+"ours": 63.767,
+"d": 0.0,
+"po": 0.015,
+"pu": 0.002
+},
+{
+"t": 64.267,
+"text": "France",
+"orig": 63.967,
+"ours": 64.567,
+"d": -0.6,
+"po": 0.0,
+"pu": 0.005
+},
+{
+"t": 64.667,
+"text": "gradually made it",
+"orig": 64.367,
+"ours": 64.9,
+"d": -0.533,
+"po": 0.0,
+"pu": 0.021
+},
+{
+"t": 65.367,
+"text": "part of the country",
+"orig": 65.067,
+"ours": 65.067,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 66.167,
+"text": "and later",
+"orig": 65.867,
+"ours": 65.867,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 66.667,
+"text": "it became",
+"orig": 66.367,
+"ours": 66.367,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 67.067,
+"text": "an overseas region",
+"orig": 66.767,
+"ours": 66.767,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 68.0,
+"text": "of France",
+"orig": 67.7,
+"ours": 67.7,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 68.4,
+"text": "where residents",
+"orig": 68.1,
+"ours": 68.1,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 69.1,
+"text": "hold French citizenship",
+"orig": 68.8,
+"ours": 68.8,
+"d": 0.0,
+"po": 0.0,
+"pu": 0.0
+},
+{
+"t": 70.333,
+"text": "use the euro",
+"orig": 70.433,
+"ours": 70.1,
+"d": 0.333,
+"po": 0.001,
+"pu": 0.0
+},
+{
+"t": 71.1,
+"text": "and live",
+"orig": 71.4,
+"ours": 71.367,
+"d": 0.033,
+"po": 0.001,
+"pu": 0.004
+},
+{
+"t": 71.733,
+"text": "under French law",
+"orig": 72.033,
+"ours": 72.0,
+"d": 0.033,
+"po": 0.017,
+"pu": 0.009
+}
+]

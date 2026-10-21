@@ -105,7 +105,9 @@ def ggt_caption(cv,txt,alpha=1.0,k=1.0):
     bl=skia.TextBlob.MakeFromString(txt,f)
     cv.drawTextBlob(bl,W/2-w/2+1,y+2,R.P((0,0,0),CAP["shadow"]*a,blur=3))
     cv.drawTextBlob(bl,W/2-w/2,y,R.P((255,255,255),a))
-def set_captions(style="ggt"):
+def set_captions(style="ggt",**kw):
+    """kw override CAP (size, yc, wt, shadow) — e.g. set_captions('ggt', size=46)"""
+    CAP.update(kw)
     if style=="ggt": M.caption=ggt_caption
 # ================================================================ actors
 def _keys(v,t,tl,default):
@@ -143,20 +145,25 @@ class Terr(Actor):
         else: cv.drawPath(p,R.P(col,al))
         if s.ow: cv.drawPath(p,R.P(s.outline,0.9*al,stroke=s.ow))
         cv.restore()
+SERIF=dict(tf=None,sx=1.0,year_tf=None,year_sx=1.0)
+def set_serif(path=None,sx=1.0,year_path=None,year_sx=1.0):
+    """opt-in: map-lettering face + horizontal condense (fontfit.py picks them by ink-IoU vs the reference)"""
+    SERIF.update(tf=skia.Typeface.MakeFromFile(path) if path else None,sx=sx,year_tf=skia.Typeface.MakeFromFile(year_path) if year_path else None,year_sx=year_sx)
 class SerifText(Actor):
     """GGT parchment label: black old-style serif caps; size px, rot deg, lines split by '\\n';
     leader=(lon,lat) draws a thin line from the text to that point. pop: letters scale in."""
     z=14
     def __init__(s,t0,t1,txt,pos,size=60,rot=0,col=(18,16,14),leader=None,tf=None,pop=True,track=0.02,scale_ref=None,scale_pow=0.8,**kw):
-        super().__init__(t0,t1,**kw); s.txt=txt; s.pos=pos; s.size0=size; s.rot=rot; s.col=col; s.leader=leader; s.tf=tf or TF_FELL; s.pop=pop; s.track=track; s.sref=scale_ref; s.spow=scale_pow
+        super().__init__(t0,t1,**kw); s.txt=txt; s.pos=pos; s.size0=size; s.rot=rot; s.col=col; s.leader=leader; s.tf=tf or SERIF["tf"] or TF_FELL; s.sx=kw.get("sx",SERIF["sx"] if not tf else 1.0); s.pop=pop; s.track=track; s.sref=scale_ref; s.spow=scale_pow
     def draw(s,cv,view,t):
         al=s.life(t,0.08)*s.kout(t,0.15)
         if al<=0: return
         x,y=_pos(s.pos,view,t); k=clamp(spring(t-s.t0,k=16,z=0.5),0,1.2) if s.pop else 1.0
+        ox,oy=s.kw.get("off",(0,0)); x+=ox; y+=oy                         # opt-in screen-px offset (auto placement)
         s.size=s.size0*((view[2]/s.sref)**s.spow if s.sref else 1.0)      # scale_ref: label is printed on the map and zooms with it
         if s.leader:
             lx,ly=_pos(s.leader,view,t); cv.drawLine(x,y+s.size*0.25,lx,ly,R.P(s.col,0.85*al,stroke=2))
-        f=skia.Font(s.tf,s.size); f.setSubpixel(True); ls=s.txt.split("\n")
+        f=skia.Font(s.tf,s.size); f.setSubpixel(True); f.setScaleX(s.sx); ls=s.txt.split("\n")
         cv.save(); cv.translate(x,y); cv.rotate(s.rot); cv.scale(k,k)
         for j,l in enumerate(ls):
             w=f.measureText(l); yy=(j-(len(ls)-1)/2)*s.size*0.95+s.size*0.35
@@ -186,7 +193,7 @@ class FlagChar(Actor):
     pole=True small pole (flag pin). pos geo/screen/keys. bob=px vertical bob. size = flag width px."""
     z=16
     def __init__(s,t0,t1,flagname,pos,size=120,face=None,arms=False,pole=False,bob=4,rot=0,sound="popb",**kw):
-        super().__init__(t0,t1,**kw); s.img=flag(flagname); s.pos=pos; s.size=size; s.face=face; s.arms=arms; s.pole=pole; s.bob=bob; s.rot=rot; s.sound=sound
+        super().__init__(t0,t1,**kw); s.img=flag(flagname); s.flagname=flagname.replace('Flag_of_','').replace('the_',''); s.pos=pos; s.size=size; s.face=face; s.arms=arms; s.pole=pole; s.bob=bob; s.rot=rot; s.sound=sound
     def draw(s,cv,view,t):
         al=s.life(t,0.06)*s.kout(t,0.15)
         if al<=0: return
@@ -204,11 +211,24 @@ class FlagChar(Actor):
         _flag_rect(cv,s.img,w,h,tt,al)
         if s.face:
             r=h*0.17; googly(cv,0,-h*0.04,r,al,look=(0.2*math.sin(tt*1.7),0.15))
+            if s.kw.get("brows") or s.face=="angry":             # opt-in: angry brows (GGT 'reserved' / battle flags)
+                for sg in(-1,1):
+                    cx=sg*r*1.05; cv.drawLine(cx-sg*r*0.95,-h*0.04-r*1.55,cx+sg*r*0.75,-h*0.04-r*1.15,R.P((12,12,12),al,stroke=max(2.5,r*0.32)))
             if s.face=="sad":
                 p=skia.Path(); p.moveTo(-r*0.8,h*0.30); p.quadTo(0,h*0.18,r*0.8,h*0.30); cv.drawPath(p,R.P((15,15,15),al,stroke=max(2,r*0.25)))
             elif s.face=="shout": cv.drawOval(skia.Rect(-r*0.5,h*0.17,r*0.5,h*0.38),R.P((20,10,10),al))
+            elif s.face=="talk":
+                m=0.5+0.5*abs(math.sin(tt*9)); cv.drawOval(skia.Rect(-r*0.45,h*0.16,r*0.45,h*(0.18+0.16*m)),R.P((25,12,12),al)); cv.drawOval(skia.Rect(-r*0.45,h*0.16,r*0.45,h*(0.18+0.16*m)),R.P((255,255,255),al,stroke=2))
+        if s.kw.get("hat")=="party": party_hat(cv,w*0.02,-h/2-2,w*0.30,al,tt)
         cv.restore()
     def sfx(s): return [(s.t0,s.sound,-28)] if s.sound else []
+def party_hat(cv,x,y,w,al,t=0):
+    """striped cone party hat sitting at (x,y) (base centre), width w"""
+    h=w*1.35; cv.save(); cv.translate(x,y); cv.rotate(8+3*math.sin(t*3))
+    p=R.poly([(-w/2,0),(w/2,0),(0,-h)]); cv.drawPath(p,R.P((70,140,220),al))
+    cv.save(); cv.clipPath(p,doAntiAlias=True)
+    for i in range(-3,6): cv.drawLine(-w,-i*h*0.22,w,-i*h*0.22-h*0.35,R.P((250,214,60),al,stroke=w*0.13))
+    cv.restore(); cv.drawPath(p,R.P((25,40,80),al,stroke=2)); cv.drawCircle(0,-h,w*0.13,R.P((250,214,60),al)); cv.drawCircle(0,-h,w*0.13,R.P((25,40,80),al,stroke=1.5)); cv.restore()
 class Face(Actor):
     """googly eyes + open pink mouth on the map (e.g. Europe shouting)"""
     z=17
@@ -227,13 +247,13 @@ class YearText(Actor):
     """big dark serif text with keyframed pos [('scr',t,x,y)...] / size [(t,px)] / alpha [(t,a)]"""
     z=40; layer="screen"
     def __init__(s,t0,t1,txt,pos,size,alpha=None,col=(28,26,24),tf=None,**kw):
-        super().__init__(t0,t1,**kw); s.txt=txt; s.pos=pos; s.size=size; s.alpha=alpha; s.col=col; s.tf=tf or TF_FELLC
+        super().__init__(t0,t1,**kw); s.txt=txt; s.pos=pos; s.size=size; s.alpha=alpha; s.col=col; s.tf=tf or SERIF["year_tf"] or TF_FELLC; s.sx=SERIF["year_sx"] if not tf else 1.0
     def draw(s,cv,view,t):
         if t<s.t0 or t>s.t1: return
         pos=s.pos
         if isinstance(pos,list): pos=[(T(a,s.tl),*b) for a,*b in pos]
         x,y=_pos(pos,view,t); sz=_keys(s.size,t,s.tl,120); al=_keys(s.alpha,t,s.tl,1.0) if s.alpha else 1.0
-        f=skia.Font(s.tf,sz); f.setSubpixel(True); w=f.measureText(s.txt)
+        f=skia.Font(s.tf,sz); f.setSubpixel(True); f.setScaleX(s.sx); w=f.measureText(s.txt)
         if s.kw.get("bold",0): cv.drawString(s.txt,x-w/2,y+sz*0.35,f,R.P(s.col,al,stroke=sz*s.kw["bold"]))
         cv.drawString(s.txt,x-w/2,y+sz*0.35,f,R.P(s.col,al))
     def sfx(s): return [(s.t0,"thud",-27)]
@@ -312,7 +332,7 @@ class BigTag(Actor):
     def sfx(s): return [(s.t0,"popb",-26)]
 # ---------------------------------------------------------------- vector icons
 def _crossed(cv,r,al):
-    cv.drawCircle(0,0,r,R.P((255,255,255),al)); cv.drawCircle(0,0,r*0.93,R.P((215,30,50),al,stroke=r*0.14))
+    cv.drawCircle(r*0.05,r*0.09,r*1.02,R.P((0,0,0),0.30*al,blur=r*0.08)); cv.drawCircle(0,0,r,R.P((255,255,255),al)); cv.drawCircle(0,0,r*0.93,R.P((215,30,50),al,stroke=r*0.14))
     a=math.radians(45); cv.drawLine(-math.cos(a)*r*0.85,-math.sin(a)*r*0.85,math.cos(a)*r*0.85,math.sin(a)*r*0.85,R.P((215,30,50),al,stroke=r*0.14))
 def ic_temple_x(cv,r,t,al):
     _crossed(cv,r,al); c=(215,30,50); p=R.P(c,al)
@@ -394,7 +414,7 @@ def ic_reserved(cv,r,t,al):
     cv.save(); cv.rotate(-12); w,h=r*1.6,r*0.62
     cv.drawRect(skia.Rect(-w/2+4,-h/2+6,w/2+4,h/2+6),R.P((0,0,0),0.35*al,blur=5)); cv.drawRect(skia.Rect(-w/2,-h/2,w/2,h/2),R.P((250,248,240),al)); cv.drawRect(skia.Rect(-w/2+5,-h/2+5,w/2-5,h/2-5),R.P((200,30,40),al,stroke=3))
     f=skia.Font(TF_FELL,h*0.55); tw=f.measureText("RESERVED"); cv.drawString("RESERVED",-tw/2,h*0.2,f,R.P((200,30,40),al)); cv.restore()
-ICONS=dict(temple_x=ic_temple_x,gold_x=ic_gold_x,columbus=ic_columbus,galleon=ic_galleon,caravel=ic_caravel,jungle=ic_jungle,mosquito=ic_mosquito,
+ICONS=dict(galleon2=None,fists=None,dust2=None,mosquito2=None,euro2=None,passport2=None,columbus2=None,temple_x=ic_temple_x,gold_x=ic_gold_x,columbus=ic_columbus,galleon=ic_galleon,caravel=ic_caravel,jungle=ic_jungle,mosquito=ic_mosquito,
            hand=ic_hand,passport=ic_passport,euro=ic_euro,baguette=ic_baguette,dust=ic_dust,reserved=ic_reserved)
 class Icon(Actor):
     """vector icon from ICONS at pos (geo/screen/keys); size r px; pop spring; flip; bob px; extra kw to the icon fn"""
@@ -408,7 +428,9 @@ class Icon(Actor):
         if isinstance(pos,list): pos=[(T(a,s.tl),*b) for a,*b in pos]
         x,y=_pos(pos,view,t); k=clamp(spring(t-s.t0,k=15,z=0.45),0,1.25) if s.pop else 1.0; tt=t-s.t0
         sz=_keys(s.size,t,s.tl,60) if isinstance(s.size,list) else s.size
-        cv.save(); cv.translate(x,y+math.sin(tt*3)*s.bob); cv.scale(k*(-1 if s.flip else 1),k); ICONS[s.name](cv,sz,tt,al,**s.ikw); cv.restore()
+        cv.save(); cv.translate(x,y+math.sin(tt*3)*s.bob)
+        if s.kw.get("rot"): cv.rotate(_keys(s.kw["rot"],t,s.tl,0) if isinstance(s.kw["rot"],list) else s.kw["rot"])
+        cv.scale(k*(-1 if s.flip else 1),k); ICONS[s.name](cv,sz,tt,al,**s.ikw); cv.restore()
     def sfx(s): return [(s.t0,s.sound,-28)] if s.sound else []
 # ================================================================ satellite grade fitted to GGT (research1021/replica/fit/grade.json notes)
 def grade_ggt(a):
@@ -421,3 +443,214 @@ def grade_ggt(a):
     out=np.stack([sr*ws+lr*(1-ws),sg*ws+lg*(1-ws),sb*ws+lb*(1-ws)],-1)
     return np.clip(out,0,255).astype(np.uint8)
 M.GRADES["ggt"]=grade_ggt
+
+# ================================================================ illustrated props v2 (opt-in names *2 / fists): gradients, outlines, highlights
+INK2=(38,26,18)
+def _lg(y0,y1,c0,c1): return R.vgrad(y0,y1,c0,c1)
+def _sail(cv,x0,y0,x1,y1,bulge,al):
+    p=skia.Path(); p.moveTo(x0,y0); p.quadTo((x0+x1)/2,y0-abs(y1-y0)*0.10,x1,y0); p.quadTo(x1+bulge,(y0+y1)/2,x1,y1)
+    p.quadTo((x0+x1)/2,y1+abs(y1-y0)*0.14,x0,y1); p.quadTo(x0+bulge,(y0+y1)/2,x0,y0); p.close()
+    cv.drawPath(p,R.P(a=al,shader=R.vgrad(y0,y1,(252,247,232),(214,198,166)))); cv.drawPath(p,R.P((120,98,70),0.9*al,stroke=1.6))
+    cv.drawLine(x0+(x1-x0)*0.25,y0+2,x0+(x1-x0)*0.3,y1-2,R.P((190,172,140),0.6*al,stroke=1.2))
+def ic_galleon2(cv,r,t,al):
+    """illustrated sailing ship (cream billowing sails, wood hull with gradient, trim, gunports, rigging), facing right"""
+    rock=math.sin(t*2.2)*2.0; cv.save(); cv.rotate(rock)
+    cv.drawOval(skia.Rect(-r*1.15,r*0.38,r*1.15,r*0.62),R.P((255,255,255),0.28*al,blur=5))                 # wake
+    hull=skia.Path(); hull.moveTo(-r*1.05,-r*0.02); hull.lineTo(r*1.2,-r*0.10); hull.quadTo(r*1.0,r*0.30,r*0.75,r*0.46); hull.lineTo(-r*0.72,r*0.46); hull.quadTo(-r*1.0,r*0.25,-r*1.05,-r*0.02); hull.close()
+    cv.drawPath(hull,R.P(a=al,shader=_lg(-r*0.1,r*0.46,(150,92,48),(70,40,20)))); cv.drawPath(hull,R.P(INK2,al,stroke=max(1.8,r*0.03)))
+    cv.drawLine(-r*1.0,r*0.06,r*1.12,r*0.0,R.P((222,180,90),al,stroke=max(1.5,r*0.035)))
+    for i in range(6): cv.drawCircle(-r*0.62+i*r*0.28,r*0.2,max(1.2,r*0.035),R.P((30,18,10),al))
+    cv.drawPath(R.poly([(-r*1.05,-r*0.02),(-r*0.85,-r*0.22),(-r*0.55,-r*0.2),(-r*0.6,0)]),R.P(a=al,shader=_lg(-r*0.22,0,(140,86,44),(90,54,26))))
+    for mx,hh,sw in((-0.55,1.25,0.36),(0.05,1.6,0.44),(0.62,1.2,0.34)):
+        x=mx*r; cv.drawLine(x,0,x,-hh*r,R.P((70,44,22),al,stroke=max(2,r*0.045)))
+        _sail(cv,x-sw*r,-hh*r*0.92,x+sw*r,-hh*r*0.56,r*0.10,al); _sail(cv,x-sw*r*0.88,-hh*r*0.50,x+sw*r*0.88,-hh*r*0.10,r*0.12,al)
+        cv.drawLine(x,-hh*r,x+r*0.08,-hh*r*1.08,R.P((200,40,40),al,stroke=max(1.5,r*0.04)))
+    cv.drawLine(r*1.18,-r*0.1,r*1.55,-r*0.55,R.P((70,44,22),al,stroke=max(1.5,r*0.03)))                      # bowsprit
+    for a,b in(((-0.55,-1.25),(-1.0,-0.02)),((0.05,-1.6),(1.5,-0.52)),((0.62,-1.2),(1.2,-0.1))): cv.drawLine(a[0]*r,a[1]*r,b[0]*r,b[1]*r,R.P((60,40,25),0.7*al,stroke=1))
+    cv.restore()
+def ic_fists(cv,r,t,al):
+    """raised fists cluster (independence): 4 forearms + fists, skin gradient, ink outline"""
+    for i,(dx,dy,rot,sc) in enumerate(((-0.42,0.05,-16,0.9),(0.42,0.0,14,0.9),(-0.15,-0.12,-5,1.0),(0.18,-0.18,6,1.05))):
+        cv.save(); cv.translate(dx*r,dy*r+math.sin(t*5+i)*r*0.04); cv.rotate(rot); u=r*0.34*sc
+        arm=skia.RRect.MakeRectXY(skia.Rect(-u*0.55,0,u*0.55,u*2.6),u*0.3,u*0.3); cv.drawRRect(arm,R.P(a=al,shader=_lg(0,u*2.6,(246,206,182),(214,160,136)))); cv.drawRRect(arm,R.P((120,70,56),al,stroke=2))
+        fist=skia.RRect.MakeRectXY(skia.Rect(-u*0.8,-u*1.15,u*0.8,u*0.2),u*0.38,u*0.38); cv.drawRRect(fist,R.P(a=al,shader=_lg(-u*1.15,u*0.2,(252,220,200),(226,172,150)))); cv.drawRRect(fist,R.P((120,70,56),al,stroke=2))
+        for j in range(1,4): x=-u*0.8+j*u*0.4; cv.drawLine(x,-u*1.1,x,-u*0.55,R.P((150,92,72),al,stroke=1.6))
+        cv.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-u*0.75,-u*0.45,u*0.15,u*0.05),u*0.2,u*0.2),R.P((236,186,164),al)); cv.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-u*0.75,-u*0.45,u*0.15,u*0.05),u*0.2,u*0.2),R.P((150,92,72),al,stroke=1.5))
+        cv.restore()
+def ic_dust2(cv,r,t,al):
+    """comic fight cloud: tan/grey puffs with ink rim, speed lines"""
+    rg=np.random.default_rng(5)
+    for i in range(16):
+        a=rg.uniform(0,2*math.pi); d=rg.uniform(0.05,0.75)*r; rr=r*rg.uniform(0.24,0.42)*(1+0.12*math.sin(t*9+i))
+        x,y=math.cos(a)*d,math.sin(a)*d*0.62; cv.drawCircle(x,y,rr+1.5,R.P((112,98,84),0.9*al))
+    rg=np.random.default_rng(5)
+    for i in range(16):
+        a=rg.uniform(0,2*math.pi); d=rg.uniform(0.05,0.75)*r; rr=r*rg.uniform(0.24,0.42)*(1+0.12*math.sin(t*9+i))
+        x,y=math.cos(a)*d,math.sin(a)*d*0.62; cv.drawCircle(x,y,rr-1.5,R.P(a=al,shader=_lg(y-rr,y+rr,(222,212,198),(176,160,142))))
+    for i in range(6):
+        a=t*6+i*1.05; cv.drawLine(math.cos(a)*r*0.95,math.sin(a)*r*0.62,math.cos(a)*r*1.25,math.sin(a)*r*0.82,R.P((255,255,255),al,stroke=3.5))
+def ic_mosquito2(cv,r,t,al):
+    """mosquito: striped abdomen, long legs, translucent veined wings (buzzing)"""
+    fl=math.sin(t*70)*0.5+0.5
+    for sx in(-1,1):
+        w=skia.Rect(-r*0.15+sx*r*0.05-r*0.32,-r*0.75-fl*r*0.12,-r*0.15+sx*r*0.05+r*0.32,-r*0.08); cv.save(); cv.rotate(sx*14)
+        cv.drawOval(w,R.P((200,225,240),0.55*al)); cv.drawOval(w,R.P((70,90,110),0.8*al,stroke=1.4)); cv.restore()
+    for i in range(3):
+        for sg in(-1,1):
+            p=skia.Path(); x0=-r*0.05+i*r*0.12; p.moveTo(x0,r*0.06); p.lineTo(x0+sg*r*0.25-r*0.1,r*0.4); p.lineTo(x0+sg*r*0.38-r*0.15,r*0.95); cv.drawPath(p,R.P((30,26,24),al,stroke=1.6))
+    ab=skia.Rect(-r*0.95,-r*0.10,-r*0.05,r*0.14); cv.save(); cv.rotate(-10); cv.drawOval(ab,R.P((60,48,40),al))
+    cv.save(); cv.clipRRect(skia.RRect.MakeOval(ab),doAntiAlias=True)
+    for i in range(6): cv.drawRect(skia.Rect(-r*0.95+i*r*0.15,-r*0.2,-r*0.95+i*r*0.15+r*0.05,r*0.2),R.P((235,230,220),al))
+    cv.restore(); cv.drawOval(ab,R.P((20,16,14),al,stroke=1.4)); cv.restore()
+    cv.drawOval(skia.Rect(-r*0.08,-r*0.13,r*0.28,r*0.13),R.P((70,56,46),al)); cv.drawCircle(r*0.36,0,r*0.12,R.P((40,32,28),al)); cv.drawCircle(r*0.4,-r*0.03,r*0.05,R.P((200,40,30),al))
+    cv.drawLine(r*0.45,r*0.03,r*0.95,r*0.2,R.P((25,20,18),al,stroke=1.6))
+def ic_euro2(cv,r,t,al):
+    """spinning gold euro coin: radial gradient face, milled rim, embossed sign, highlight"""
+    sx=abs(math.cos(t*2.6))*0.85+0.15
+    cv.save(); cv.scale(sx,1)
+    cv.drawCircle(r*0.08,r*0.1,r,R.P((0,0,0),0.3*al,blur=r*0.08))
+    cv.drawCircle(0,0,r,R.P(a=al,shader=_lg(-r,r,(224,170,40),(150,100,10)))); cv.drawCircle(0,0,r*0.84,R.P(a=al,shader=skia.GradientShader.MakeRadial((-r*0.3,-r*0.35),r*1.3,[R.C((255,236,140)),R.C((236,184,52)),R.C((180,124,18))],[0,0.5,1])))
+    for i in range(36): a=2*math.pi*i/36; cv.drawLine(math.cos(a)*r*0.88,math.sin(a)*r*0.88,math.cos(a)*r*0.98,math.sin(a)*r*0.98,R.P((150,100,12),0.7*al,stroke=1.4))
+    cv.drawCircle(0,0,r*0.84,R.P((140,94,10),al,stroke=2))
+    if sx>0.35:
+        f=skia.Font(_tf("Roboto",900),r*1.05); w=f.measureText("€"); cv.drawString("€",-w/2+2,r*0.38+2,f,R.P((255,240,170),0.7*al)); cv.drawString("€",-w/2,r*0.38,f,R.P((160,108,14),al))
+    cv.drawArc(skia.Rect(-r*0.7,-r*0.7,r*0.7,r*0.7),200,70,False,R.P((255,250,220),0.7*al,stroke=r*0.06))
+    cv.restore()
+def ic_passport2(cv,r,t,al):
+    """EU passport: navy cover with gradient, gold star ring + title + chip, page edge, shadow"""
+    w,h=r*1.3,r*1.8
+    cv.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-w/2+8,-h/2+10,w/2+8,h/2+10),10,10),R.P((0,0,0),0.4*al,blur=8))
+    cv.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-w/2+5,-h/2+4,w/2+5,h/2+4),10,10),R.P((235,230,215),al))
+    cv.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-w/2,-h/2,w/2,h/2),10,10),R.P(a=al,shader=_lg(-h/2,h/2,(44,82,168),(20,46,112))))
+    cv.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-w/2,-h/2,w/2,h/2),10,10),R.P((12,28,70),al,stroke=2))
+    for i in range(12):
+        a=2*math.pi*i/12; x,y=math.cos(a)*r*0.36,-r*0.02+math.sin(a)*r*0.36; R.star(cv,x,y,r*0.075,R.P((255,214,0),al)) if hasattr(R,"star") else cv.drawCircle(x,y,r*0.055,R.P((255,214,0),al))
+    f=skia.Font(_tf("Roboto",800),r*0.17); tw=f.measureText("PASSPORT"); cv.drawString("PASSPORT",-tw/2,-h*0.31,f,R.P((255,214,0),al))
+    cv.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-r*0.16,h*0.27,r*0.16,h*0.38),3,3),R.P((255,214,0),al,stroke=2.2))
+    cv.drawLine(-w/2+w*0.08,-h/2+6,-w/2+w*0.08,h/2-6,R.P((255,255,255),0.10*al,stroke=3))
+def ic_columbus2(cv,r,t,al):
+    ic_columbus(cv,r,t,al)
+    cv.drawOval(skia.Rect(-r*0.9,r*0.1,r*0.9,r*1.2),R.P(INK2,al,stroke=2)); cv.drawOval(skia.Rect(-r*0.45,-r*0.75,r*0.45,r*0.25),R.P(INK2,al,stroke=1.8))
+ICONS.update(galleon2=ic_galleon2,fists=ic_fists,dust2=ic_dust2,mosquito2=ic_mosquito2,euro2=ic_euro2,passport2=ic_passport2,columbus2=ic_columbus2)
+def ic_caravel2(cv,r,t,al,flagname=None):
+    ic_galleon2(cv,r,t,al)
+    if flagname: cv.save(); cv.translate(r*0.12,-r*1.95); _flag_rect(cv,flag(flagname),r*0.8,r*0.53,t,al,rim=True,wave=0.05); cv.restore()
+ICONS["caravel2"]=ic_caravel2
+# ================================================================ shot hygiene + screen dim (opt-in)
+class Dim(Actor):
+    """screen-layer darkening between t0 and t1 (0.2 s ramps) drawn UNDER later screen actors (e.g. a stamp stays bright)"""
+    z=44; layer="screen"
+    def __init__(s,t0,t1,amount=0.6,**kw): super().__init__(t0,t1,**kw); s.amount=amount
+    def draw(s,cv,view,t):
+        a=s.amount*clamp((t-s.t0)/0.2)*clamp((s.t1-t)/0.2)
+        if a>0.003: cv.drawColor(R.C((0,0,0),a))
+def clip_to_shots(actors,cam):
+    """hard cuts: an actor never survives (fade-out tail included) past the first KeyCam cut after its t0"""
+    cuts=cam.cuts()
+    for a in actors:
+        nxt=[c for c in cuts if c>a.t0+1e-3]
+        if not nxt: continue
+        cut=nxt[0]
+        if a.t1<cut+0.5:
+            d0=a.draw
+            def d(cv,view,t,_d=d0,_c=cut):
+                if t>=_c-1e-4: return
+                return _d(cv,view,t)
+            a.draw=d
+    return actors
+# ================================================================ LUT grades fitted to a reference (opt-in): research1021/replica/gradefit2.py
+def make_lut_grade(name,base,lut_path):
+    """register grade `name` = per-class (sea/land) per-channel LUT (from histogram matching) applied after grade `base`"""
+    import json as _j
+    L=_j.load(open(lut_path)); Ls=np.array(L["sea"],np.float32); Ll=np.array(L["land"],np.float32)
+    def g(a):
+        b=M.GRADES[base](a) if base in M.GRADES else a
+        out=np.empty(b.shape,np.uint8)
+        for y0 in range(0,b.shape[0],512):
+            x=b[y0:y0+512]; f=x.astype(np.float32)
+            w=np.clip((f[...,2]-f[...,0]-8)/18,0,1)*np.clip((f[...,2]-f[...,1]+25)/18,0,1)          # soft sea weight
+            sea=np.stack([Ls[c][x[...,c]] for c in range(3)],-1); land=np.stack([Ll[c][x[...,c]] for c in range(3)],-1)
+            out[y0:y0+512]=np.clip(sea*w[...,None]+land*(1-w[...,None])+0.5,0,255).astype(np.uint8)
+        return out
+    M.GRADES[name]=g; return g
+# ================================================================ globe camera mode (opt-in): curved earth with limb + atmosphere glow
+# GlobeEpisode(..., globe=[(t,g),...]) : g = curvature 0..1 (0 = flat mercator map, 1 = orthographic globe whose local scale at the
+# screen centre equals the flat view's).  In between, the sphere radius is R/g at the same local scale, so zooming the curvature out
+# "unrolls" the globe into the flat map continuously (globe -> flat zoom transition).  The flat frame (base + map actors) is re-sampled
+# where it covers the source point; outside it the graded world texture is used (feathered seam).  Screen actors/captions stay flat.
+_GLB={}
+def _globe_tex():
+    if "w" not in _GLB:
+        from PIL import Image
+        w4=np.asarray(Image.open(f"{M.M3}/world4.jpg").convert("RGB"))
+        g=M.GRADES.get(M.GRADE) if getattr(M,"GRADE",None) else None
+        if g is not None: w4=g(w4)
+        _GLB["w"]=w4.astype(np.float32); _GLB["stars"]=np.random.default_rng(3).random((260,3))
+        yy,xx=np.mgrid[0:H,0:W].astype(np.float32); _GLB["xx"]=xx; _GLB["yy"]=yy
+    return _GLB
+def _bil(img,u,v):
+    h,w=img.shape[:2]; u=np.clip(u,0,w-1.001); v=np.clip(v,0,h-1.001); x0=u.astype(np.int32); y0=v.astype(np.int32); fx=(u-x0)[...,None]; fy=(v-y0)[...,None]
+    return img[y0,x0]*(1-fx)*(1-fy)+img[y0,x0+1]*fx*(1-fy)+img[y0+1,x0]*(1-fx)*fy+img[y0+1,x0+1]*fx*fy
+def globe_inverse(view,g,xx,yy,cys=None):
+    """screen px -> (lon rad, merc y, inside-disc mask, Z (limb term), r = dist/Rs) for curvature g"""
+    cx,cy,s=view[:3]; cys=M.CY if cys is None else cys
+    lat0=math.atan(math.sinh(cy)); Rl=s/max(0.2,math.cos(lat0)); Rs=Rl/max(g,1e-3)
+    X=(xx-W/2)/Rs; Y=(cys-yy)/Rs; r=np.sqrt(X*X+Y*Y); ins=r<1
+    th=np.arcsin(np.clip(r,0,1)); d=np.minimum(th/max(g,1e-3),math.pi*0.999); al=np.arctan2(X,Y)
+    sp,cp=math.sin(lat0),math.cos(lat0)
+    lat=np.arcsin(np.clip(sp*np.cos(d)+cp*np.sin(d)*np.cos(al),-1,1))
+    lon=cx+np.arctan2(np.sin(al)*np.sin(d)*cp,np.cos(d)-sp*np.sin(lat)); lon=(lon+np.pi)%(2*np.pi)-np.pi
+    my=np.log(np.tan(np.pi/4+np.clip(lat,-1.45,1.45)/2))
+    return lon,my,ins,np.sqrt(np.maximum(0,1-r*r)),r,Rs
+def globe_point(view,g,lon,lat,cys=None):
+    """geo (deg) -> screen px under the globe mode (for placing screen-space overlays on a curved shot)"""
+    cx,cy,s=view[:3]; cys=M.CY if cys is None else cys; lat0=math.atan(math.sinh(cy)); Rl=s/max(0.2,math.cos(lat0)); Rs=Rl/max(g,1e-3)
+    p,l=math.radians(lat),math.radians(lon)-cx; sp,cp=math.sin(lat0),math.cos(lat0)
+    cosd=sp*math.sin(p)+cp*math.cos(p)*math.cos(l); d=math.acos(max(-1,min(1,cosd))); al=math.atan2(math.sin(l)*math.cos(p),cp*math.sin(p)-sp*math.cos(p)*math.cos(l))
+    rr=math.sin(min(math.pi/2,d*g))*Rs; return W/2+rr*math.sin(al),cys-rr*math.cos(al)
+def globe_compose(flat_rgba,view,g,t=0.0,limb=1.0,atmo=1.0,space=(4,10,28),cys=None):
+    """flat frame (H,W,4 uint8) -> curved frame (H,W,3 uint8)"""
+    G=_globe_tex(); xx,yy=G["xx"],G["yy"]; cx,cy,s=view[:3]
+    lon,my,ins,Z,r,Rs=globe_inverse(view,g,xx,yy,cys)
+    if g<0.25:                                   # blend source coords toward pure mercator so g->0 is exactly the flat frame
+        w=g/0.25; fx=cx+(xx-W/2)/s; fy=cy-(yy-M.CY)/s
+        dl=(lon-fx+np.pi)%(2*np.pi)-np.pi; lon=fx+w*dl; my=fy+w*(my-fy)
+    u=W/2+((lon-cx+np.pi)%(2*np.pi)-np.pi)*s; v=M.CY-(my-cy)*s
+    fl=flat_rgba[...,:3].astype(np.float32); col=_bil(fl,u,v)
+    inside=np.clip(np.minimum.reduce([u,W-1-u,v,H-1-v])/40.0,0,1)[...,None]      # feather the flat-frame seam
+    if inside.min()<1:
+        n=G["w"].shape[0]; wt=_bil(G["w"],(lon+np.pi)/(2*np.pi)*n,(np.pi-my)/(2*np.pi)*n)
+        latd=np.degrees(2*np.arctan(np.exp(my))-np.pi/2); pol=np.clip((np.abs(latd)-78)/5,0,1)[...,None]    # texture ends ~83°: no pole streaks
+        wt=wt*(1-pol)+np.where((latd>0)[...,None],np.array([200,214,226],np.float32),np.array([222,230,238],np.float32))*pol
+        col=col*inside+wt*(1-inside)
+    k=min(1.0,g*1.4)
+    shade=(1-k*limb*0.55*(1-np.clip(Z*1.25,0,1))**1.6)[...,None]                  # limb darkening
+    col=col*shade+k*atmo*np.array([70,140,230],np.float32)*((1-Z)**3*0.55)[...,None] # atmosphere scattering at the edge
+    bg=np.clip(1-np.hypot(xx-W/2,yy-H*0.45)/(H*0.85),0,1)[...,None]
+    out=np.array(space,np.float32)*(0.5+0.9*bg)*np.ones((H,W,1),np.float32)
+    rim=np.clip(1-np.abs(r-1.0)/0.035,0,1)**1.5*(r>0.97); halo=np.clip(1-(r-1)/0.10,0,1)**2*(r>1)
+    out=np.where(ins[...,None],col,out)+atmo*(rim[...,None]*0.8+halo[...,None]*0.45)*np.array([90,170,255],np.float32)
+    img=np.clip(out,0,255).astype(np.uint8)
+    if not ins.all():                                                             # stars outside the disc
+        for sx,sy,sz in G["stars"]:
+            x,y=int(sx*(W-1)),int(sy*(H-1))
+            if not ins[y,x] and r[y,x]>1.08: a=0.35+0.6*abs(math.sin(t*3+sz*9)); img[y,x]=np.maximum(img[y,x],int(200*a))
+    return img
+def _gkeys(keys,t):
+    if not keys: return 0.0
+    if t<=keys[0][0]: return keys[0][1]
+    for a,b in zip(keys,keys[1:]):
+        if t<b[0]: return a[1]+(b[1]-a[1])*eio((t-a[0])/max(1e-6,b[0]-a[0]))
+    return keys[-1][1]
+class GlobeEpisode(gt.Episode):
+    """gt.Episode + globe=[(t,g),...] curvature keys (eased).  Hard cuts: give keys at the cut times.  globe_style kw: limb, atmo."""
+    def __init__(s,*a,globe=(),globe_style=None,**kw):
+        super().__init__(*a,**kw); s.gk=sorted([(T(t,s.tl),g) for t,g in globe]); s.gst=globe_style or {}
+    def globe_at(s,t): return _gkeys(s.gk,t)
+    def _img(s,c,t):
+        surf=super()._img(c,t); g=s.globe_at(t)
+        if g<0.01: return surf
+        a=surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)
+        img=globe_compose(a,c[1],g,t,**s.gst)
+        out=skia.Surface(W,H); out.getCanvas().drawImage(skia.Image.fromarray(np.dstack([img,np.full((H,W),255,np.uint8)]),colorType=skia.kRGBA_8888_ColorType),0,0)
+        return out
