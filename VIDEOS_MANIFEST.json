@@ -242,6 +242,11 @@
    "youtube_url": null
   },
   {
+   "path": "next6/eng_test/research1021/replica/cmp/replica_pass6_final_DO_NOT_UPLOAD.mp4",
+   "size": 95456103,
+   "youtube_url": null
+  },
+  {
    "path": "next6/eng_test/research1021/replica/cmp/replica_pass6b_DO_NOT_UPLOAD.mp4",
    "size": 97997921,
    "youtube_url": null
@@ -257,13 +262,18 @@
    "youtube_url": null
   },
   {
+   "path": "next6/eng_test/research1021/replica/cmp/replica_pass7_DO_NOT_UPLOAD.mp4",
+   "size": 100820359,
+   "youtube_url": null
+  },
+  {
    "path": "next6/eng_test/research1021/replica/ep/build/video.mp4",
-   "size": 93021743,
+   "size": 98386119,
    "youtube_url": null
   },
   {
    "path": "next6/eng_test/research1021/replica/ep/replica_DO_NOT_UPLOAD.mp4",
-   "size": 95456103,
+   "size": 100820359,
    "youtube_url": null
   },
   {
@@ -397,7 +407,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-21T18:31:59",
+ "updated": "2026-10-21T19:43:24",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",

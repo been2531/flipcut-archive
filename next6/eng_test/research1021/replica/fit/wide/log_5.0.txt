@@ -1,0 +1,11 @@
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+{'t': 5.0, 'cur': 0.1719, 'cost': 0.1668, 'lon': 10.23, 'lat': 50.6, 's': 1912.0, 'roll': -0.2, 'cur_lon': 10.15, 'cur_lat': 50.09, 'cur_s': 1834.7}
+{'t': 5.25, 'cur': 0.1601, 'cost': 0.1459, 'lon': 9.98, 'lat': 49.92, 's': 1857.9, 'roll': -2.3, 'cur_lon': 10.63, 'cur_lat': 48.93, 'cur_s': 1751.1}
+{'t': 5.5, 'cur': 0.1632, 'cost': 0.1332, 'lon': 10.04, 'lat': 49.29, 's': 1797.1, 'roll': -3.9, 'cur_lon': 11.0, 'cur_lat': 47.79, 'cur_s': 1676.7}
+{'t': 5.75, 'cur': 0.1264, 'cost': 0.115, 'lon': 11.4, 'lat': 46.28, 's': 1571.1, 'roll': -1.0, 'cur_lon': 11.26, 'cur_lat': 46.95, 'cur_s': 1612.6}
+{'t': 6.0, 'cur': 0.1189, 'cost': 0.1091, 'lon': 11.49, 'lat': 45.97, 's': 1546.1, 'roll': -1.6, 'cur_lon': 11.38, 'cur_lat': 46.31, 'cur_s': 1579.1}
+{'t': 6.25, 'cur': 0.1551, 'cost': 0.1089, 'lon': 11.57, 'lat': 45.91, 's': 1551.8, 'roll': -1.5, 'cur_lon': 9.9, 'cur_lat': 45.81, 'cur_s': 1649.7}
+{'t': 6.5, 'cur': 0.1795, 'cost': 0.1165, 'lon': 9.89, 'lat': 45.5, 's': 1613.6, 'roll': -2.4, 'cur_lon': 8.13, 'cur_lat': 45.56, 'cur_s': 1780.4}
+{'t': 6.75, 'cur': 0.2709, 'cost': 0.1443, 'lon': 3.8, 'lat': 44.37, 's': 1936.2, 'roll': -3.9, 'cur_lon': 7.63, 'cur_lat': 45.91, 'cur_s': 1932.4}
+{'t': 7.0, 'cur': 0.3233, 'cost': 0.1497, 'lon': 2.54, 'lat': 44.09, 's': 1971.1, 'roll': -2.8, 'cur_lon': 7.24, 'cur_lat': 46.69, 'cur_s': 2126.5}
+{'t': 7.25, 'cur': 0.3019, 'cost': 0.1698, 'lon': 3.11, 'lat': 46.71, 's': 2342.6, 'roll': -0.8, 'cur_lon': 6.99, 'cur_lat': 47.46, 'cur_s': 2302.4}

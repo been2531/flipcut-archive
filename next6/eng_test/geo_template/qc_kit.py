@@ -44,7 +44,11 @@ def collect(ep, times, sc=0.5, caption=True, only=None):
                 if only is not None and i not in only: continue
                 n=type(a).__name__; s,c=_surf(sc); ts=tc=None
                 if n in SPLIT: ts,tc=_surf(sc); _Redir.on=True; _Redir.cv=tc
-                try: a.draw(c,view,t)
+                rl=ep.roll_at(t) if hasattr(ep,"roll_at") else 0.0          # camera roll: same per-actor drawing as the renderer
+                try:
+                    if abs(rl)>1e-3:
+                        import ggt_kit as _K; _K.draw_actor(a,c,view,t,rl)
+                    else: a.draw(c,view,t)
                 finally: _Redir.on=False; _Redir.cv=None
                 m=_mask(s)
                 lk="leader" if (n=="Label" and a.kw.get("leader")) else ("leader" if (n=="SerifText" and getattr(a,"leader",None)) else None)

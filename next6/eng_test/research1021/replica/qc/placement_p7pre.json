@@ -1,0 +1,74 @@
+{
+"Cutout:France@1.0": [
+0,
+32
+],
+"Cutout:Spain@2.96": [
+40,
+0
+],
+"Cutout:Belgium@3.54": [
+0,
+-14
+],
+"Cutout:Germany@4.2": [
+0,
+0
+],
+"Cutout:Switzerland@4.86": [
+69,
+68
+],
+"Cutout:Italy@5.58": [
+40,
+92
+],
+"Label:Andorra@6.54": [
+-40,
+94
+],
+"Label:Luxembourg@7.32": [
+28,
+95
+],
+"Label:Monaco@7.94": [
+0,
+106
+],
+"Label:Suriname@8.86": [
+0,
+0
+],
+"Label:Brazil@9.46": [
+0,
+0
+],
+"Cutout:Brazil@11.9": [
+0,
+0
+],
+"Cutout:Suriname@12.0": [
+-60,
+-70
+],
+"Label:French Guiana@13.9": [
+0,
+0
+],
+"Label:French Guiana@15.4": [
+-120,
+-60
+],
+"SerifText:BRITISH GUIANA@55.9": [
+0,
+0
+],
+"SerifText:DUTCH GUIANA@56.05": [
+0,
+0
+],
+"SerifText:FRENCH GUIANA@56.2": [
+28,
+23
+]
+}

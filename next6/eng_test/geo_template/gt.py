@@ -181,6 +181,7 @@ def _pos(p,view,t):
         p=("scr",*q) if sc_ else tuple(q)
     if isinstance(p,tuple) and len(p)==3 and p[0]=="scr": return p[1]*W,p[2]*H
     return scr(view,*p)
+LATE=None   # list while an episode frame collects late labels (Cutout label_late=True)
 class Cutout(Actor):
     """territory cut-out: flag/colour-textured top, extruded side (thickness), drop shadow, white edge.
     anims (all optional, functions of time via keyframe lists [(t,value)] or callables):
@@ -252,6 +253,10 @@ class Cutout(Actor):
             if s.tex is not None:
                 fw,fh=s.tex.width(),s.tex.height(); kk=max(tb.width()/fw,tb.height()/fh)*1.06
                 pp=skia.Paint(); pp.setAlphaf(al)
+                if s.kw.get("tex_tint"):                 # opt-in: per-channel multiply (+ desaturate) of the flag texture, e.g. GGT's warm muted flags
+                    tr,tg,tb_=s.kw["tex_tint"][:3]; ds=s.kw["tex_tint"][3] if len(s.kw["tex_tint"])>3 else 0.0
+                    lr,lg,lb=0.299*ds,0.587*ds,0.114*ds
+                    pp.setColorFilter(skia.ColorFilters.Matrix([tr*(1-ds+lr),tr*lg,tr*lb,0,0, tg*lr,tg*(1-ds+lg),tg*lb,0,0, tb_*lr,tb_*lg,tb_*(1-ds+lb),0,0, 0,0,0,1,0]))
                 if s.kw.get("tex_fit")=="stretch":      # opt-in (GGT): flag stretched to the territory bbox -> every band visible
                     cv.drawImageRect(s.tex,skia.Rect(0,0,fw,fh),tb.makeOutset(2,2),SAMP,pp)
                 else:
@@ -275,7 +280,7 @@ class Cutout(Actor):
                 ph=t*1.6; g2=skia.GradientShader.MakeLinear([(tb.left(),0),(tb.right(),0)],[R.C((0,0,0),0.0),R.C((0,0,0),0.12),R.C((255,255,255),0.10),R.C((0,0,0),0.0)],[0,0.3+0.08*math.sin(ph),0.62+0.08*math.sin(ph),1],skia.TileMode.kMirror)
                 cv.drawRect(tb,R.P(a=al,shader=g2))
             cv.restore()
-            cv.drawPath(top,R.P(s.edge,0.95*al,stroke=max(2.5,min(5,span*0.012))))
+            ew=s.kw.get("edge_w"); cv.drawPath(top,R.P(s.edge,s.kw.get("edge_a",0.95)*al,stroke=ew if ew is not None else max(2.5,min(5,span*0.012))))   # opt-in edge width/alpha
         if s.label:
             txt,size=(s.label if isinstance(s.label,tuple) else (s.label,48))[:2]
             lkw={k[6:]:v for k,v in s.kw.items() if k in("label_tf","label_track")}      # opt-in label font/tracking (GGT replica)
@@ -285,7 +290,12 @@ class Cutout(Actor):
                 tx,ty=s.kw["label_leader"] if isinstance(s.kw["label_leader"],tuple) else (0.5,0.45)
                 ex,ey=sb.left()+tx*sb.width()+dx,sb.top()+ty*sb.height()-lift+dy
                 cv.drawLine(lx,ly+size*0.12,ex,ey,R.P((255,255,255),0.9*la,stroke=2.2)); cv.drawCircle(ex,ey,3.2,R.P((255,255,255),la))
-            M.label(cv,txt,lx,ly,size,la,clamp(spring(t-s.t0-0.1),0,1.2),**lkw)
+            if s.kw.get("label_late") and LATE is not None:      # opt-in: label drawn after all map actors (never covered by a later cut-out)
+                _m=cv.getTotalMatrix(); _lab=M.label
+                def _late(c,_m=_m,_a=(txt,lx,ly,size,la,clamp(spring(t-s.t0-0.1),0,1.2)),_k=lkw,_lab=_lab):
+                    c.save(); c.setMatrix(_m); _lab(c,*_a,**_k); c.restore()
+                LATE.append(_late)
+            else: M.label(cv,txt,lx,ly,size,la,clamp(spring(t-s.t0-0.1),0,1.2),**lkw)
     def sfx(s): return [(s.t0,"popb",-27)] if s.popin and not s.kw.get("quiet") else []
 class Prop(Actor):
     """prop icon from props.PROPS at pos (geo / screen / keyframed path). size px. bounce-in, bob, optional trail."""

@@ -642,13 +642,56 @@ def _gkeys(keys,t):
     for a,b in zip(keys,keys[1:]):
         if t<b[0]: return a[1]+(b[1]-a[1])*eio((t-a[0])/max(1e-6,b[0]-a[0]))
     return keys[-1][1]
+# ---------------------------------------------------------------- camera roll (opt-in): the map card rotates, text/icons stay upright
+ROLL_SHAPES={"Cutout","Terr","Glow","Pulse","OpenRing","DashMeasure","Region","Route","Arrow","Ring","Highlight","Line","Border"}
+def draw_actor(a,cv,view,t,roll=0.0):
+    """draw one map actor under a camera roll (deg, skia sense: + = clockwise).  Geo shapes are drawn on the rotated card;
+    everything else (labels, icons, characters) is drawn upright at its rotated screen position (M.to_screen remapped).
+    Cutout labels are counter-rotated about their anchor so they stay upright too."""
+    if abs(roll)<1e-3: a.draw(cv,view,t); return
+    n=type(a).__name__
+    if n in ROLL_SHAPES:
+        cv.save(); cv.rotate(roll,W/2,M.CY); lab=M.label
+        if n=="Cutout":
+            def up(c,txt,x,y,*aa,**kw):
+                c.save(); c.rotate(-roll,x,y)
+                try: return lab(c,txt,x,y,*aa,**kw)
+                finally: c.restore()
+            M.label=up
+        try: a.draw(cv,view,t)
+        finally: M.label=lab; cv.restore()
+    else:
+        ts=M.to_screen; ca,sa=math.cos(math.radians(roll)),math.sin(math.radians(roll))
+        def rs(v,lon,lat):
+            x,y=ts(v,lon,lat); dx=x-W/2; dy=y-M.CY; return W/2+dx*ca-dy*sa, M.CY+dx*sa+dy*ca
+        M.to_screen=rs
+        try: a.draw(cv,view,t)
+        finally: M.to_screen=ts
 class GlobeEpisode(gt.Episode):
-    """gt.Episode + globe=[(t,g),...] curvature keys (eased).  Hard cuts: give keys at the cut times.  globe_style kw: limb, atmo."""
-    def __init__(s,*a,globe=(),globe_style=None,**kw):
+    """gt.Episode + globe=[(t,g),...] curvature keys (eased) + roll=[(t,deg),...] camera roll keys (eased).
+    Hard cuts: give keys at the cut times.  globe_style kw: limb, atmo."""
+    def __init__(s,*a,globe=(),globe_style=None,roll=(),**kw):
         super().__init__(*a,**kw); s.gk=sorted([(T(t,s.tl),g) for t,g in globe]); s.gst=globe_style or {}
+        s.rk=sorted([(T(t,s.tl),r) for t,r in roll])
     def globe_at(s,t): return _gkeys(s.gk,t)
+    def roll_at(s,t): return _gkeys(s.rk,t)
+    def _flat(s,c,t):
+        rl=s.roll_at(t)
+        surf=skia.Surface(W,H); cv=surf.getCanvas(); cv.clear(skia.Color(12,30,60)); view=c[1]; sty=s.camk.style(t)
+        cv.save(); cv.rotate(rl,W/2,M.CY); sc_=1/max(0.3,math.cos(math.radians(rl))-0.0)   # base drawn rotated (layers cover the world)
+        if len(sty)==1: gt.BASE.draw(cv,view,sty[0][0],t)
+        else:
+            gt.BASE.draw(cv,view,sty[0][0],t); cv.saveLayerAlpha(None,int(255*sty[1][1])); gt.BASE.draw(cv,view,sty[1][0],t); cv.restore()
+        cv.restore()
+        gt.LATE=[]
+        try:
+            for a in sorted([a for a in s.actors if a.layer=="map"],key=lambda a:a.z): draw_actor(a,cv,view,t,rl)
+            for f in gt.LATE: f(cv)
+        finally: gt.LATE=None
+        s._view=view; p,y,z=s.tilt_at(t)
+        return gt.tilt_compose(surf,p,y,z)
     def _img(s,c,t):
-        surf=super()._img(c,t); g=s.globe_at(t)
+        surf=s._flat(c,t); g=s.globe_at(t)
         if g<0.01: return surf
         a=surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)
         img=globe_compose(a,c[1],g,t,**s.gst)

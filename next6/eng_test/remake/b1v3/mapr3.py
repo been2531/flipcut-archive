@@ -60,10 +60,10 @@ def grade_clean2(a):
         s=s*(1-sea)*0.88+s*sea*0.85; v=(v*1.08+0.02)*(1-sea)+(v*1.28+0.05)*sea
         out[y0:y0+256]=np.clip(_hsv2rgb(h,s,np.clip(v,0,1))*255+0.5,0,255).astype(np.uint8)
     return out
-def _graded(name,a):
+def _graded(name,a):   # opt-in per-mosaic grade: GRADES["<grade>:<layer>"] wins over GRADES["<grade>"]
     gd=f"{M3}/_grade"; fn=f"{gd}/{name}_{GRADE}.png"
     if os.path.exists(fn) and os.path.getmtime(fn)>=os.path.getmtime(f"{M3}/{name}.jpg"): return np.asarray(Image.open(fn).convert("RGB"))
-    os.makedirs(gd,exist_ok=True); g=(GRADES.get(GRADE) or {"clean1":grade_clean1,"clean2":grade_clean2}[GRADE])(a); tmp=fn+f".{os.getpid()}.tmp.png"; Image.fromarray(g).save(tmp,compress_level=1); os.replace(tmp,fn); return g
+    os.makedirs(gd,exist_ok=True); g=(GRADES.get(f"{GRADE}:{name}") or GRADES.get(GRADE) or {"clean1":grade_clean1,"clean2":grade_clean2}[GRADE])(a); tmp=fn+f".{os.getpid()}.tmp.png"; Image.fromarray(g).save(tmp,compress_level=1); os.replace(tmp,fn); return g
 def _layer(name,feather=0.06):
     j=json.load(open(f"{M3}/{name}.json")); a=np.asarray(Image.open(f"{M3}/{name}.jpg").convert("RGB"))
     if GRADE: a=_graded(name,a)
