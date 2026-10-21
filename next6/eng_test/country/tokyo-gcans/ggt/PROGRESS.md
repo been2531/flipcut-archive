@@ -40,3 +40,4 @@ Asks: 1) captions = GGT size (measure) 2) thin white edge + soft drop shadow, fl
 - [x] final t5b copied (t4 -> tokyo-gcans_t4_backup.mp4), meta updated (backup meta_t4_backup.json)
 - [x] QC_SUMMARY.md (t5b) written
 - [x] REPORT.md (t5b, icon table, licences) written
+- [x] flipcut_sync 03:46 + rerun done. ALL DONE (t5b) — final report only
