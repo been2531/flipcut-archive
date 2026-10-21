@@ -13,3 +13,4 @@
 - [x] qc/QC_SUMMARY.md written
 - [x] REPORT.md written
 - [x] playbook note appended; next: flipcut_sync.sh
+- [x] flipcut_sync 01:40 pushed (skip_young=2) — rerun
