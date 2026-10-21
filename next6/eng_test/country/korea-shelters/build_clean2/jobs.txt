@@ -1,0 +1,15 @@
+0 63 /workspace/next6/eng_test/country/korea-shelters/build_clean2/parts/p00.mp4
+63 125 /workspace/next6/eng_test/country/korea-shelters/build_clean2/parts/p01.mp4
+125 188 /workspace/next6/eng_test/country/korea-shelters/build_clean2/parts/p02.mp4
+188 250 /workspace/next6/eng_test/country/korea-shelters/build_clean2/parts/p03.mp4
+250 313 /workspace/next6/eng_test/country/korea-shelters/build_clean2/parts/p04.mp4
+313 376 /workspace/next6/eng_test/country/korea-shelters/build_clean2/parts/p05.mp4
+376 438 /workspace/next6/eng_test/country/korea-shelters/build_clean2/parts/p06.mp4
+438 501 /workspace/next6/eng_test/country/korea-shelters/build_clean2/parts/p07.mp4
+501 563 /workspace/next6/eng_test/country/korea-shelters/build_clean2/parts/p08.mp4
+563 626 /workspace/next6/eng_test/country/korea-shelters/build_clean2/parts/p09.mp4
+626 689 /workspace/next6/eng_test/country/korea-shelters/build_clean2/parts/p10.mp4
+689 751 /workspace/next6/eng_test/country/korea-shelters/build_clean2/parts/p11.mp4
+751 814 /workspace/next6/eng_test/country/korea-shelters/build_clean2/parts/p12.mp4
+814 876 /workspace/next6/eng_test/country/korea-shelters/build_clean2/parts/p13.mp4
+876 939 /workspace/next6/eng_test/country/korea-shelters/build_clean2/parts/p14.mp4

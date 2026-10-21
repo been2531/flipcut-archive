@@ -34,9 +34,19 @@ def var(name):
 def load(p):
     if p not in cache: cache[p]=sf.read(p)[0]
     return cache[p]
+# ---- beat grid of the bed (spectral-flux onsets, tempo by autocorrelation 80-160 BPM, best phase); pops within +-60 ms snap to it
+def beats(x):
+    hop=480; n=1024; m=x.mean(1); fr=np.lib.stride_tricks.sliding_window_view(m,n)[::hop]*np.hanning(n)
+    S=np.abs(np.fft.rfft(fr,axis=1)); fl=np.maximum(0,np.diff(np.log1p(S),axis=0)).sum(1); fl=fl-np.convolve(fl,np.ones(21)/21,'same'); fl=np.maximum(fl,0)
+    fps=SR/hop; ac=np.correlate(fl,fl,'full')[len(fl)-1:]; lags=np.arange(int(fps*60/160),int(fps*60/80)); L=lags[np.argmax(ac[lags])]
+    ph=max(range(L),key=lambda p:fl[p::L].sum()); return np.arange(ph,len(fl),L)/fps+n/2/SR, 60*fps/L
+BEATS,BPM=beats(b); SNAP={"popb","tick","click","tock","ding","spk","boop","thud","stamp"}; snapped=0
 sfx=np.zeros((N,2)); log=[]
 for ev in EVS:
     at,name,d=ev[:3]; pan=ev[3] if len(ev)>3 else None
+    if MU.get("beat_snap",True) and name in SNAP and len(BEATS):
+        j=np.argmin(np.abs(BEATS-at))
+        if abs(BEATS[j]-at)<=0.06: at=float(BEATS[j]); snapped+=1
     if name not in idx: name={"zap":"whoosh","bell":"ding","gong":"thud","clank":"stamp","rumble":"thud","splash":"whoosh"}.get(name,"popb")
     x=load(var(name)); st=Rg.uniform(-2,2); r=2**(st/12)
     x=np.interp(np.arange(int(len(x)/r))*r,np.arange(len(x)),x)
@@ -68,5 +78,5 @@ for it in range(8):
     if abs(I+17)<0.15: break
     g+=(-17-I)
 side=(V+bed+sfx); sd=20*np.log10(rms(side[:,0]-side[:,1])/rms(side[:,0]+side[:,1]))
-info=dict(mixer="v2",gain=round(g,2),I=I,TP=TP,limiter_thr=round(thr,2),limiter_maxGR=gr,events=len(EVS),side_mid_db=round(float(sd),1),sfx=log)
+info=dict(mixer="v2",bpm=round(float(BPM),1),snapped=snapped,gain=round(g,2),I=I,TP=TP,limiter_thr=round(thr,2),limiter_maxGR=gr,events=len(EVS),side_mid_db=round(float(sd),1),sfx=log)
 json.dump(info,open(f"{B}/mixinfo.json","w")); print(json.dumps({k:v for k,v in info.items() if k!="sfx"}))
