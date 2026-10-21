@@ -677,6 +677,7 @@ class GlobeEpisode(gt.Episode):
     def roll_at(s,t): return _gkeys(s.rk,t)
     def _flat(s,c,t):
         rl=s.roll_at(t)
+        if abs(rl)<1e-3 and not any(a.kw.get("label_late") for a in s.actors if hasattr(a,"kw")): return gt.Episode._img(s,c,t)   # unchanged path for episodes without roll/late labels
         surf=skia.Surface(W,H); cv=surf.getCanvas(); cv.clear(skia.Color(12,30,60)); view=c[1]; sty=s.camk.style(t)
         cv.save(); cv.rotate(rl,W/2,M.CY); sc_=1/max(0.3,math.cos(math.radians(rl))-0.0)   # base drawn rotated (layers cover the world)
         if len(sty)==1: gt.BASE.draw(cv,view,sty[0][0],t)
