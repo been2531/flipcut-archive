@@ -398,7 +398,7 @@
   },
   {
    "path": "next6/eng_test/research1021/replica/cmp/tokyo_sbs_halfspeed_DO_NOT_UPLOAD.mp4",
-   "size": 13115026,
+   "size": 15413655,
    "youtube_url": null
   },
   {
@@ -542,7 +542,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-22T01:50:47",
+ "updated": "2026-10-22T03:46:41",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -806,10 +806,10 @@
   },
   "next6/eng_test/country/tokyo-gcans/ggt/tokyo-gcans.mp4": {
    "asset": "next6__eng_test__country__tokyo-gcans__ggt__tokyo-gcans.mp4",
-   "mtime": "2026-10-22T01:25:26",
+   "mtime": "2026-10-22T03:27:57",
    "path": "next6/eng_test/country/tokyo-gcans/ggt/tokyo-gcans.mp4",
-   "sha256": "916dd8c02e984a40a0c7535a2256d80f2a43336f49eae208390e242311ec9a74",
-   "size": 96457522,
+   "sha256": "71155cd440155ccd4976b884e3902e0956240d9468b7db886c1354d1a6ad4b7b",
+   "size": 122543306,
    "tag": "videos-20261022",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__tokyo-gcans.mp4"
   },
@@ -818,6 +818,16 @@
    "dedup_of": "next6/eng_test/country/tokyo-gcans/ggt/tokyo-gcans.mp4",
    "mtime": "2026-10-22T01:39:27",
    "path": "next6/eng_test/country/tokyo-gcans/tokyo-gcans.mp4",
+   "sha256": "916dd8c02e984a40a0c7535a2256d80f2a43336f49eae208390e242311ec9a74",
+   "size": 96457522,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__tokyo-gcans.mp4"
+  },
+  "next6/eng_test/country/tokyo-gcans/tokyo-gcans_t4_backup.mp4": {
+   "asset": "next6__eng_test__country__tokyo-gcans__ggt__tokyo-gcans.mp4",
+   "dedup_of": "next6/eng_test/country/tokyo-gcans/tokyo-gcans.mp4",
+   "mtime": "2026-10-22T01:39:27",
+   "path": "next6/eng_test/country/tokyo-gcans/tokyo-gcans_t4_backup.mp4",
    "sha256": "916dd8c02e984a40a0c7535a2256d80f2a43336f49eae208390e242311ec9a74",
    "size": 96457522,
    "tag": "videos-20261022",

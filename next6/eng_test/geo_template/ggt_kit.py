@@ -96,7 +96,7 @@ GGTB=_GGTBase()
 if not hasattr(gt.Base,"styles"): gt.Base.styles={}
 gt.Base.styles["ggt"]=lambda cv,view,t: GGTB.draw(cv,view,t)
 # ================================================================ captions
-CAP=dict(size=40,yc=0.713,wt=500,shadow=0.35)
+CAP=dict(size=50,yc=0.713,wt=500,shadow=0.30,col=(236,236,236))   # 2026-10-22 measured on 5 GGT top Shorts (research1021/captions): Roboto Medium ~50 px @1080 (cap 1.85%H, x-height 1.37%H), centre 0.713H, off-white, no stroke, shadow barely visible
 def ggt_caption(cv,txt,alpha=1.0,k=1.0):
     if not txt or alpha<=0.01: return
     it=txt.startswith("*"); txt=txt.lstrip("*")
@@ -104,7 +104,7 @@ def ggt_caption(cv,txt,alpha=1.0,k=1.0):
     y=H*CAP["yc"]+CAP["size"]*0.36; a=min(1.0,alpha*2)
     bl=skia.TextBlob.MakeFromString(txt,f)
     cv.drawTextBlob(bl,W/2-w/2+1,y+2,R.P((0,0,0),CAP["shadow"]*a,blur=3))
-    cv.drawTextBlob(bl,W/2-w/2,y,R.P((255,255,255),a))
+    cv.drawTextBlob(bl,W/2-w/2,y,R.P(CAP.get("col",(255,255,255)),a))
 def set_captions(style="ggt",**kw):
     """kw override CAP (size, yc, wt, shadow) — e.g. set_captions('ggt', size=46)"""
     CAP.update(kw)

@@ -14,3 +14,29 @@
 - [x] REPORT.md written
 - [x] playbook note appended; next: flipcut_sync.sh
 - [x] flipcut_sync 01:40 pushed (skip_young=2) — rerun
+- [x] flipcut_sync rerun 01:50 OK (skip_young 0). ALL DONE — only final report left.
+
+# t5 (user review of t4, 2026-10-22 02:48 KST)
+Asks: 1) captions = GGT size (measure) 2) thin white edge + soft drop shadow, flag cloth shading, neon only where GGT uses it 3) opening shows all Japan w/ flag then continuous zoom 4) brighter saturated grade, measured still <=1.6 s, icon share 0.42-0.63. Fold into playbook + shared template.
+- [ ] measure captions / edge from user ref + GGT frames
+- [x] MEASURED (research1021/captions/{capmeas,xh}.py, xh.json):
+  captions GGT = Roboto Medium ~50 px @1080 (implied 50.7/52.0/49.7 from 3 known lines; cap-height 35.5 px=1.85%H, x-height 26 px=1.37%H), centre 0.713H, off-white (glyph luma 204-214 @360 vs ours 228), no stroke, shadow invisible (2-4 px ring 1.01-1.11x bg). Ours t4 = 38 px (x-height FWHM 5.8 vs GGT 7.8 @360).
+  edge (user ref, x0.916 to 1080): white line ~2.3 px, peak 1.3x cloth; no glow; drop shadow below edge 0.62-0.75x ambient over ~20 px (offset ~+8 px down, blur ~8), sides ~0.83x over 4-6 px. Cloth shading luma p5/p50/p95 142/180/236 (white field).
+  map grade GGT sat 0.34-0.67 (med ~0.47), V 0.38-0.68; ours close sat 0.19 V 0.42 (brown R>G).
+- [x] t5 measurement done; template backups in research1021/replica/cmp/*_before_t5.py; NEW steering: apt icon choice table + MISSING_ICONS.md
+- [x] template patched: ggt_kit CAP 50px/0.713/off-white; gt.Cutout shadow=(dx,dy,blur,a) + thick=0; ggt_kit2 NeonTerr style='ggt' default (GGT_AREA), GGT_CUTOUT preset, pump glyph
+- [x] ep_ggt.py t5 edits (backup ep_ggt_t4.py): camera Japan-wide open/close, FadeCut GGT flag, Kasukabe fill, tokyo_tower, Dots pillars, droplet shaft badges, pump glyph, goal_net, vivid *_v layers (maps3/vivid.py), BLURS. next: stills
+- [x] stills OK (edge thin+shadow, pillars grid readable, Kanto vivid); cloth white too bright (229 vs GGT 180) -> tex_tint 0.8
+- [x] t5 pre-render QC: cam cover 0, longest still 0.93 analytic, moving 0.906, closest 1.45 km; ggtqc t5 0 flags, icon share 0.529. Layer ramps raised (portrait height coverage). RENDER t5 started 03:02 -> /tmp/render_t5.log (t4 copy /tmp/t4.mp4)
+- [x] MISSING_ICONS.md + playbook section J written
+- [x] sbs_t5.py written (run after render)
+- [x] t5 render wrote ggt/tokyo-gcans.mp4; next QC (nohup /tmp/qc_t5.log)
+- [x] t5 self-review: Hokkaido tip 6.5% from right edge (under Shorts UI) -> J0 (137.75,37.65,1850 km); flag fill lingered to 1.5 s over close map -> t1 1.15. Re-render as t5b after QC t5
+- [x] t5a QC: 1 'cut' at 12.7 (fast accel out of a zoom reversal, not a real cut), measured still 2.23 s @10.4 and 1.87 s @14.0, seam-detector hits = natural edges (forest/levee) + blur frames. Fixes: no reversal before the pull-out (5.3-8.55 in to 1.35 km, 8.55-12.35 out to 1.75 km + pan), pull-out 12.35-14.35 to 10.5 km, tunnel drift 10.5->7.4, Kanto centre 35.915N, tower/pill raised. camqc cover 0, still 0.77; ggtqc t5b 0 flags, share 0.529. RENDER t5b 03:25 (t5a kept /tmp/t5a.mp4)
+- [x] icon choice table drafted (/tmp/icon_table.md)
+- [x] t5b render done; QC running (/tmp/qc_t5b.log)
+- [x] t5b QC: cuts 0, static 0.07, still(GGT tool) 1.5 s, moving 0.86, -17.0 LUFS/-2.8 dBTP, loop seam 1.12, sharp med 19.39; seam hits 2.0-3.0 (Kanto forest edge), 20.0/20.5, 27.5 (levee) -> reviewing 20.5
+- [x] seam hits reviewed: all natural edges (Edogawa levees, Kanto forest/plain) or blur frames; no fix needed. next: sbs_t5, preview, copy, meta, report
+- [x] final t5b copied (t4 -> tokyo-gcans_t4_backup.mp4), meta updated (backup meta_t4_backup.json)
+- [x] QC_SUMMARY.md (t5b) written
+- [x] REPORT.md (t5b, icon table, licences) written

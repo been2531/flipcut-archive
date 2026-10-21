@@ -1,0 +1,130 @@
+{
+ "ulmKClgP85g": {
+  "n": 92,
+  "line_h_pct": [
+   1.41,
+   1.88,
+   2.5
+  ],
+  "centre_y_pct": 71.2,
+  "width_pct_p50": 34.2,
+  "text_rgb": [
+   210,
+   223,
+   205
+  ],
+  "shadow_ratio": 2.33
+ },
+ "yCNSI_EUDow": {
+  "n": 54,
+  "line_h_pct": [
+   1.41,
+   1.8,
+   2.14
+  ],
+  "centre_y_pct": 71.1,
+  "width_pct_p50": 31.2,
+  "text_rgb": [
+   213,
+   225,
+   215
+  ],
+  "shadow_ratio": 1.34
+ },
+ "mtXDt-TJht4": {
+  "n": 148,
+  "line_h_pct": [
+   1.36,
+   1.88,
+   3.33
+  ],
+  "centre_y_pct": 71.2,
+  "width_pct_p50": 34.2,
+  "text_rgb": [
+   213,
+   223,
+   211
+  ],
+  "shadow_ratio": 1.53
+ },
+ "v-LJaB8y438": {
+  "n": 121,
+  "line_h_pct": [
+   1.41,
+   1.88,
+   2.34
+  ],
+  "centre_y_pct": 71.2,
+  "width_pct_p50": 35.8,
+  "text_rgb": [
+   234,
+   225,
+   210
+  ],
+  "shadow_ratio": 1.2
+ },
+ "f3DnZlduEoE": {
+  "n": 137,
+  "line_h_pct": [
+   1.41,
+   1.88,
+   3.19
+  ],
+  "centre_y_pct": 71.2,
+  "width_pct_p50": 35.3,
+  "text_rgb": [
+   245,
+   249,
+   234
+  ],
+  "shadow_ratio": 0.91
+ },
+ "p5DfhG_DKSk": {
+  "n": 59,
+  "line_h_pct": [
+   1.88,
+   3.91,
+   5.81
+  ],
+  "centre_y_pct": 62.4,
+  "width_pct_p50": 53.1,
+  "text_rgb": [
+   233,
+   245,
+   239
+  ],
+  "shadow_ratio": 1.34
+ },
+ "kBR3Wi-fmns": {
+  "n": 69,
+  "line_h_pct": [
+   1.25,
+   1.88,
+   3.28
+  ],
+  "centre_y_pct": 80.5,
+  "width_pct_p50": 53.1,
+  "text_rgb": [
+   205,
+   220,
+   224
+  ],
+  "shadow_ratio": 2.22
+ },
+ "tokyo-gcans.mp4": {
+  "n": 54,
+  "line_h_pct": [
+   1.41,
+   1.56,
+   1.88
+  ],
+  "centre_y_pct": 70.0,
+  "width_pct_p50": 18.5,
+  "text_rgb": [
+   232,
+   231,
+   229
+  ],
+  "shadow_ratio": 1.01
+ }
+}

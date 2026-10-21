@@ -12,10 +12,17 @@ from gt import M,W,H,Actor,_pos,clamp,spring,eo,eio,merc_path,rings_of,view_matr
 from ggt_kit import _tf,_keys
 def _al(s,t,fi=0.12,fo=0.18): return s.life(t,fi)*s.kout(t,fo)
 def _shadow(cv,path,al,dx=4,dy=8,blur=10,a=0.45): cv.save(); cv.translate(dx,dy); cv.drawPath(path,R.P((0,0,0),a*al,blur=blur)); cv.restore()
+# GGT measured 2026-10-22 (ulmK 8.0 s green area, user ref Sweden/Finland): translucent fill ~0.42 of a bright tint, thin light outline
+# (~2.5-3 px @1080), soft INNER glow, almost no outer glow, surroundings NOT dimmed. style="ggt" is the default; style="neon" = old thick neon.
+GGT_AREA=dict(fill_a=0.42,dim=0.0,core=2.6,glow=10.0,inner=34.0,pulse=0.0)
+GGT_CUTOUT=dict(thick=0,lift=0,edge_w=2.3,edge_a=1.0,shadow=(0,8,8,0.45),tex_fit="stretch",cloth=dict(amp=0.010,lam=0.5,freq=0.33,shade=0.28))
 class NeonTerr(Actor):
     z=6
-    def __init__(s,t0,t1,shape,col=(80,255,140),dim=0.35,fill_a=0.0,core=5.0,glow=32.0,pulse=0.15,minarea=0.05,**kw):
-        super().__init__(t0,t1,**kw); s.path=merc_path(rings_of(shape),minarea=minarea); s.col=col; s.dim=dim; s.fill_a=fill_a; s.core=core; s.glow=glow; s.pulse=pulse
+    def __init__(s,t0,t1,shape,col=(80,255,140),dim=None,fill_a=None,core=None,glow=None,pulse=None,minarea=0.05,style="ggt",inner=None,**kw):
+        super().__init__(t0,t1,**kw); s.path=merc_path(rings_of(shape),minarea=minarea); s.col=col; s.style=style
+        d=GGT_AREA if style=="ggt" else dict(fill_a=0.0,dim=0.35,core=5.0,glow=32.0,inner=0.0,pulse=0.15)
+        s.dim=d["dim"] if dim is None else dim; s.fill_a=d["fill_a"] if fill_a is None else fill_a; s.core=d["core"] if core is None else core
+        s.glow=d["glow"] if glow is None else glow; s.pulse=d["pulse"] if pulse is None else pulse; s.inner=d["inner"] if inner is None else inner
     def draw(s,cv,view,t):
         al=_al(s,t,0.3,0.3)
         if al<=0.003: return
@@ -23,6 +30,12 @@ class NeonTerr(Actor):
         dim=_keys(s.dim,t,s.tl,0.35) if isinstance(s.dim,list) else s.dim
         if dim>0:
             q=skia.Path(p); q.setFillType(skia.PathFillType.kInverseWinding); cv.drawPath(q,R.P((0,0,0),dim*al))
+        if s.style=="ggt":
+            if s.fill_a>0: cv.drawPath(p,R.P(s.col,s.fill_a*al))
+            if s.inner>0: cv.save(); cv.clipPath(p,doAntiAlias=True); cv.drawPath(p,R.P(s.col,0.45*al,stroke=s.inner,blur=s.inner*0.4)); cv.restore()
+            cv.drawPath(p,R.P(s.col,0.30*al,stroke=s.glow,blur=s.glow*0.5))
+            lc=tuple(int(255-(255-c)*0.25) for c in s.col)
+            cv.drawPath(p,R.P(lc,0.95*al,stroke=s.core)); return
         if s.fill_a>0: cv.drawPath(p,R.P(s.col,s.fill_a*al))
         pu=1.0+s.pulse*math.sin((t-s.t0)*2*math.pi*0.8)
         cv.drawPath(p,R.P(s.col,0.55*al,stroke=s.glow*0.55*pu,blur=s.glow*0.45))
@@ -45,7 +58,14 @@ def _g_shelter(cv,r,col,al):
     cv.drawPath(R.poly([(-s*0.3,s*0.75),(-s*0.3,s*0.1),(s*0.3,s*0.1),(s*0.3,s*0.75)],True),R.P((255,255,255),al))
 def _g_down(cv,r,col,al):
     s=r*0.6; cv.drawRect(skia.Rect(-s*0.18,-s*0.85,s*0.18,s*0.2),R.P(col,al)); p=R.poly([(-s*0.6,s*0.05),(s*0.6,s*0.05),(0,s*0.85)],True); cv.drawPath(p,R.P(col,al))
-GLYPH=dict(bag=_g_bag,gov=_g_gov,person=_g_person,shelter=_g_shelter,down=_g_down)
+def _g_pump(cv,r,col,al):
+    """centrifugal water pump (volute + outlet + impeller): the literal pump symbol (library has no 3D pump, see MISSING_ICONS)"""
+    s=r*0.62; cv.drawCircle(-s*0.12,s*0.12,s*0.62,R.P(col,al))
+    cv.drawRect(skia.Rect(-s*0.12,-s*0.86,s*0.42,s*0.0),R.P(col,al)); cv.drawRect(skia.Rect(-s*0.26,-s*0.98,s*0.56,-s*0.74),R.P(col,al))
+    cv.drawCircle(-s*0.12,s*0.12,s*0.30,R.P((255,255,255),al))
+    for k_ in range(4):
+        a_=math.radians(45+90*k_); cv.drawLine(-s*0.12,s*0.12,-s*0.12+math.cos(a_)*s*0.28,s*0.12+math.sin(a_)*s*0.28,R.P(col,al,stroke=s*0.09))
+GLYPH=dict(bag=_g_bag,gov=_g_gov,person=_g_person,shelter=_g_shelter,down=_g_down,pump=_g_pump)
 class Badge(Actor):
     z=24
     def __init__(s,t0,t1,pos,glyph="N",col=(30,170,90),size=130,tail=True,disc=(255,255,255),sound="popb",**kw):

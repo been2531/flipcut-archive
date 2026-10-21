@@ -49,7 +49,7 @@ Darkened satellite + crisp vector overlays (white street grid, neon red route wi
 | laser / fire line | some | – | ✔ | – | **missing** |
 
 ## Top 5 techniques to add to the template (in priority order)
-1. **Neon territory highlight**: fill + 2-layer glow edge (core 4 px, blur 25–40 px) + optional slow pulse; dims the rest of the map 30 %. It's in nearly every top video (ulmK 7–12 s, yCNSI 2–5 s, mtXDt 24–37 s).
+1. **Neon territory highlight**: fill + 2-layer glow edge (core 4 px, blur 25–40 px) + optional slow pulse; dims the rest of the map 30 %. **[Corrected 2026-10-22, GGT_PLAYBOOK §J3: measured GGT = translucent fill ≈0.42 + thin light outline ~2.5–3 px + soft inner glow, outer glow faint, surroundings NOT dimmed. Flag cut-outs: 2.3 px white edge + soft drop shadow (0,8,8,0.45), no slab (§J2). Captions: Roboto Medium 50 px @1080 (§J1).]** It's in nearly every top video (ulmK 7–12 s, yCNSI 2–5 s, mtXDt 24–37 s).
 2. **Badge markers**: white-disc pins with a coloured glyph, drop shadow, spring pop and 80–120 ms stagger in groups; plus a red "prohibited" circle-slash (ulmK 50–54 s, mtXDt 32–35 s, yCNSI 54–56 s).
 3. **Round flag badges with pulse rings** for "A vs B" beats (b-2l 43–49 s).
 4. **Animated thick route** (yellow/red, 10–14 px, glowing head, avatar disc riding the head, km label) (mtXDt 13–90 s, tnpj, ulmK 12–16 s).

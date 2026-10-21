@@ -225,7 +225,7 @@ class Cutout(Actor):
         m=skia.Matrix(); m.setTranslate(-cx,-cy); m.postScale(sc,sc); m.postRotate(rot); m.postTranslate(cx+dx,cy+dy); sp.transform(m)
         sb=sp.computeTightBounds()
         if sb.right()<-200 or sb.left()>W+200 or sb.bottom()<-200 or sb.top()>H+200: return
-        span=max(sb.width(),sb.height()); th=min(s.thick,max(4,span*0.05))
+        span=max(sb.width(),sb.height()); th=min(s.thick,max(4,span*0.05)) if s.thick>0 else 0     # thick=0: flat piece (GGT flag fill), no extruded side
         split=s.anim("split",t,None)
         pieces=[(sp,0,0)]
         if split and split.get("gap",0)>0.5:
@@ -240,14 +240,16 @@ class Cutout(Actor):
             if p is None: continue
             p=skia.Path(p); p.offset(ox,oy)
             # shadow
-            sh=skia.Path(p); sh.offset(lift*0.35+5,lift*0.8+8); cv.drawPath(sh,R.P((0,0,0),0.38*al,blur=6+lift*0.35))
+            shd=s.kw.get("shadow")        # opt-in (dx,dy,blur,alpha) screen px; GGT flag cut-out (user ref 2026-10-22): (0,8,8,0.45)
+            if shd: sh=skia.Path(p); sh.offset(shd[0],shd[1]); cv.drawPath(sh,R.P((0,0,0),shd[3]*al,blur=shd[2]))
+            else: sh=skia.Path(p); sh.offset(lift*0.35+5,lift*0.8+8); cv.drawPath(sh,R.P((0,0,0),0.38*al,blur=6+lift*0.35))
             if lid>0.5:     # underground revealed below the lifted lid
                 cv.drawPath(p,R.P((14,18,26),al)); cv.drawPath(p,R.P(s.kw.get("lid_glow",(60,230,140)),0.55*al,stroke=6,blur=6))
                 if s.kw.get("lid_fn"): cv.save(); cv.clipPath(p,doAntiAlias=True); s.kw["lid_fn"](cv,view,t,clamp(lid/max(1,s.kw.get("lid_max",230)))); cv.restore()
             top=skia.Path(p); top.offset(0,-lift-lid)
             for i in range(int(th),0,-2):
                 q=skia.Path(top); q.offset(0,i); cv.drawPath(q,R.P(R.shade(s.side,0.85+0.15*i/th),al))
-            q=skia.Path(top); q.offset(0,th); cv.drawPath(q,R.P(R.INK,0.35*al,stroke=2))
+            if th>0: q=skia.Path(top); q.offset(0,th); cv.drawPath(q,R.P(R.INK,0.35*al,stroke=2))
             cv.save(); cv.clipPath(top,doAntiAlias=True)
             tb=top.computeTightBounds()
             if s.tex is not None:
