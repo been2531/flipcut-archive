@@ -7,6 +7,10 @@ K.make_lut_grade("ggt2","ggt",os.path.join(os.path.dirname(os.path.abspath(__fil
 if os.environ.get("RWIDE","1")!="0" and os.path.exists(f"{os.path.dirname(os.path.abspath(__file__))}/fit/lut_ggt3_world4.json"):    # pass 7: per-mosaic LUTs (gradefit3.py)
     gt.M.GRADES["ggt3"]=gt.M.GRADES["ggt2"]
     for _l in ("world4","atl5","europe6","sam6","guy8"): K.make_lut_grade(f"ggt3:{_l}","ggt",f"{os.path.dirname(os.path.abspath(__file__))}/fit/lut_ggt3_{_l}.json")
+    for _l in ("world4","atl5","europe6","sam6","guy8"):              # leave-one-out variants ggt3-<layer> (that layer keeps the global ggt2 grade)
+        gt.M.GRADES[f"ggt3-{_l}"]=gt.M.GRADES["ggt2"]
+        for _m in ("world4","atl5","europe6","sam6","guy8"):
+            if _m!=_l: gt.M.GRADES[f"ggt3-{_l}:{_m}"]=gt.M.GRADES[f"ggt3:{_m}"]
 gt.M.set_grade(os.environ.get("RGRADE","ggt3" if "ggt3" in gt.M.GRADES else "ggt2"))
 from gt import M,Cutout,Label,Glow,Pulse,Episode,run
 HERE=os.path.dirname(os.path.abspath(__file__)); EP=f"{HERE}/ep"
