@@ -10,11 +10,11 @@ def fr(p,t):
     raw=subprocess.run(['ffmpeg','-v','error','-ss',str(t),'-i',p,'-frames:v','1','-vf','scale=1080:1920','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
     return np.frombuffer(raw,np.uint8).reshape(1920,1080,3)
 # flag crops: centre crop around the country
-T=[1.0,2.6,5.0]; cw=360; ch=520
+T=[1.0,2.6,5.0]; cw=360; ch=640
 F=Image.new("RGB",(len(T)*cw,2*(ch+30)),(12,12,12)); d=ImageDraw.Draw(F)
 for i,t in enumerate(T):
     for j,(n,p) in enumerate((("before v1",OLD),("after",NEW))):
-        a=fr(p,t); c=Image.fromarray(a[380:1420,90:1010]).resize((cw,int(cw*1040/920))).crop((0,0,cw,ch))
+        a=fr(p,t); c=Image.fromarray(a).resize((cw,int(cw*1920/1080))).crop((0,0,cw,ch))   # FULL frame width, top 81% (no crop that could hide clipping)
         F.paste(c,(i*cw,j*(ch+30)+30)); d.text((i*cw+6,j*(ch+30)+5),f"{n}  t={t}s",fill=(255,230,80) if j else (200,200,200),font=f)
 F.save(K+"ggt/qc/flag_before_after.jpg",quality=88)
 # land crops

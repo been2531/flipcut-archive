@@ -10,9 +10,18 @@ TEXT={"Label","SerifText","YearText","BigTag","GStamp","Tag","Counter","BigNum",
 ICON={"Icon","FlagChar","Face","Prop","Swarm"}
 LINE={"OpenRing","Glow","Pulse","Arrow","DashMeasure"}
 SKIP={"Terr","Border","Inset","Custom","Globe"}
-SPLIT={"Cutout","DashMeasure"}          # composite: their M.label calls become separate text elements
+SPLIT={"Cutout","DashMeasure","Route"}          # composite: their M.label calls become separate text elements
 SAFE=dict(l=0.05,r=0.95,t=0.065,b=0.80)  # Shorts UI-safe box (fractions of W/H): top bar, right/bottom UI
-def kind(a): n=type(a).__name__; return "text" if n in TEXT else "icon" if n in ICON else "line" if n in LINE else "skip" if n in SKIP else "region"
+REGION={"Cutout","Dots","Streets","Route","Marker","Ring","Dim","Fill","Highlight","Wipe"}   # map-anchored regions (not margin-checked)
+UNKNOWN=set()
+def kind(a):                 # every actor must be classified: unknown classes are boxed as icons (and listed in UNKNOWN) instead of silently skipped
+    n=type(a).__name__
+    if n in TEXT: return "text"
+    if n in ICON: return "icon"
+    if n in LINE: return "line"
+    if n in SKIP: return "skip"
+    if n in REGION: return "region"
+    UNKNOWN.add(n); return "icon"
 def name(i,a):
     n=type(a).__name__; d=getattr(a,"txt",None) or getattr(a,"name",None)
     if d is None and n=="Cutout" and a.label: d=a.label[0] if isinstance(a.label,tuple) else a.label
@@ -87,6 +96,7 @@ def check(frames, sc=0.5, pad_px=8, refs=None, size_tol=0.10, allow=()):
         els=fr["els"]; t=fr["t"]
         moving={}; dt=max(1e-3,t-last.get("_t",t-0.25)); thr=12*min(1.0,dt/0.25); last["_t"]=t      # motion threshold per 0.25 s, fps independent
         for e in els:
+            last.setdefault("_first",{}).setdefault(e["id"],t)                                         # first time on screen (for the >=0.3 s clip rule)
             b=e["bbox"]; c=((b[0]+b[2])/2,(b[1]+b[3])/2,b[2]-b[0],b[3]-b[1]); p=last.get(e["id"])   # w and h: a screen-clipped bbox can keep its width while scaling
             moving[e["id"]]=p is None or (math.hypot(c[0]-p[0],c[1]-p[1])>thr or abs(c[2]-p[2])>thr or abs(c[3]-p[3])>thr)   # entering/exiting or zooming: margin is not a layout error
             last[e["id"]]=c
@@ -102,7 +112,9 @@ def check(frames, sc=0.5, pad_px=8, refs=None, size_tol=0.10, allow=()):
                     key=tuple(sorted((a["id"].split(":",1)[1],b["id"].split(":",1)[1])))
                     fl.append(dict(t=t,type="overlap",a=a["id"],b=b["id"],px=int(ov/sc/sc),bbox_a=a["bbox"],bbox_b=b["bbox"],allowed=key in allow))
             x0,y0,x1,y1=a["bbox"]; L,R_,T_,B=SAFE["l"]*W,SAFE["r"]*W,SAFE["t"]*H,SAFE["b"]*H
-            if a["kind"] in("text","icon") and (x0<L or x1>R_ or y0<T_ or y1>B):
+            if a["kind"]!="caption" and not a["id"].endswith("/leader") and a["kind"]!="line" and (x0<=1 or y0<=1 or x1>=W-1 or y1>=H-1) and t-last["_first"].get(a["id"],t)>=0.3:
+                fl.append(dict(t=t,type="clip",a=a["id"],bbox=a["bbox"],allowed=False))   # cut by the frame edge after >=0.3 s on screen: always an error, moving or not
+            elif a["kind"]!="caption" and a["kind"]!="line" and (x0<L or x1>R_ or y0<T_ or y1>B):
                 fl.append(dict(t=t,type="margin",a=a["id"],bbox=a["bbox"],out=[round(L-x0),round(x1-R_),round(T_-y0),round(y1-B)],allowed=moving.get(a["id"],False)))
             if refs and a["idx"] in refs and not a["id"].endswith("/leader"):
                 rf=refs[a["idx"]]

@@ -86,9 +86,9 @@ KCUT=Cutout(0.25,CUTS[0],KOR,label=("South Korea",44),label_late=True,label_dxy=
 KTEX=skia.Image.fromarray(kflag.for_cutout(KCUT,KOR,M.merc),colorType=skia.kRGBA_8888_ColorType)   # readable Taegukgi laid out on the land mass
 KCUT.tex=KTEX if os.environ.get("KFLAGTEX","1")!="0" else F("Flag_of_South_Korea"); KCUT.side=(110,110,118)
 A.append(KCUT)
-A.append(Label(0.6,a("L02",0.4),"Japan",(133.9,34.9),size=44,**LBL)); A.append(Label(0.75,a("L02",0.4),"China",(121.6,37.1),size=46,**LBL))
+A.append(Label(0.6,b("L01",-0.15),"Japan",(133.9,34.9),size=44,**LBL)); A.append(Label(0.75,b("L01",-0.15),"China",(121.6,37.1),size=46,**LBL))
 A.append(K.Icon(w("L01",6,-0.1),b("L01",0.2),"siren",("scr",0.66,0.20),size=320,sound="popb",bob=0))
-A.append(K.FlagChar(0.9,b("L01",0.2),"Flag_of_South_Korea",("scr",0.30,0.215),size=210,face="eyes",arms=True,sound="boop"))   # GGT flag character reacting to the siren
+A.append(K.FlagChar(0.9,b("L01",0.2),"Flag_of_South_Korea",("scr",0.27,0.205),size=260,face="eyes",arms=True,sound="boop"))   # GGT flag character reacting to the siren
 A.append(Pulse(w("L01",6),a("L02",0.3),SEOUL,col=(255,70,60),maxr=170,speed=1.3))
 A.append(K.Icon(w("L02",7,0.15),CUTS[0],"shelter",("scr",0.25,0.36),size=240,sound="popb",bob=0))
 # S2 data (L03-L04): every real shelter lights up from Seoul + big count-up

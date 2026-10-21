@@ -1,4 +1,4 @@
-# korea-shelters — GGT rebuild v2 (2026-10-21, 22:29 KST)
+# korea-shelters — GGT rebuild v2 (2026-10-21, 22:40 KST)
 `korea-shelters.mp4` (44.4 s). Earlier builds are kept as `korea-shelters_ggt1.mp4` (v1, 20:47) and `korea-shelters_clean2.mp4`. Preview: `korea-shelters_preview_720.mp4` (6.1 MB). `doNotUpload=true`. No Grok images were used.
 
 ## Fixes this round
@@ -52,7 +52,12 @@ Not used, and why:
 - **DashMeasure:** a straight-line vs route distance comparison would confuse the 610 m walk message.
 
 ## QC (final)
-- **Layout:** 0 flags at 10 fps (`ggt/qc/final_*`; 2 allowed margin spans).
+- **Layout:** 0 flags at 10 fps, with no allowed spans either (`ggt/qc/final_*`).
+  - The QC is stricter as of 22:40. Any element still cut by the frame edge after 0.3 s on screen is now a `clip` error, moving or not.
+  - Unknown actor classes are boxed instead of skipped, and the route label is boxed too.
+  - On the 22:29 build, the new rule caught China/Japan being pushed off-screen at 3.55–3.75 s. Fixed: those labels now end before the push-in.
+- **Flag character:** enlarged 210 → 260 px and placed at (0.27 W, 0.205 H), beside the siren and fully inside the safe margins.
+- **flag_before_after.jpg:** now shows full frames. The old sheet's crop window was hiding the top and left edges.
 - **Loudness:** −17.1 LUFS, −2.9 dBTP.
 - **Sea streak:** 0.212.
 - **Land-seam:**
