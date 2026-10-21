@@ -3,6 +3,8 @@ usage: python3 mixkit.py <build_dir>   (reads timeline.json, sfx.json, music.jso
 import sys,os,json,re,subprocess,numpy as np,soundfile as sf
 SR=48000; B=sys.argv[1]
 TL=json.load(open(f"{B}/timeline.json")); EVS=json.load(open(f"{B}/sfx.json")); MU=json.load(open(f"{B}/music.json"))
+if MU.get("mixer")=="v2":     # stereo sample-library mixer (mixkit2.py); default path below unchanged
+    sys.exit(subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),"mixkit2.py"),B]).returncode)
 TOT=TL["total"]; N=int(round(TOT*SR))
 def box(x,k):
     c=np.cumsum(np.concatenate([[0],x]));h=k//2;i=np.clip(np.arange(len(x))-h,0,len(x));j=np.clip(np.arange(len(x))+k-h,0,len(x));return (c[j]-c[i])/k

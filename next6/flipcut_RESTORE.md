@@ -7,9 +7,9 @@ the top-level folders here (`next6/`, `xshorts/`, `bgmstudy/`) map 1:1 to `/work
 ```bash
 gh auth status                       # must be logged in (never paste tokens into files)
 gh repo clone been2531/flipcut-archive /workspace/flipcut-archive
-XX   /workspace/next6/
-XX /workspace/xshorts/
-XX/workspace/bgmstudy/
+mkdir -p /workspace/next6 && cp -an /workspace/flipcut-archive/next6/. /workspace/next6/
+mkdir -p /workspace/xshorts && cp -an /workspace/flipcut-archive/xshorts/. /workspace/xshorts/
+mkdir -p /workspace/bgmstudy && cp -an /workspace/flipcut-archive/bgmstudy/. /workspace/bgmstudy/
 ```
 (`cp -n` never overwrites existing local files; use `cp -a` to force the archived version.)
 

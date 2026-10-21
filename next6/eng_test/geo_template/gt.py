@@ -836,15 +836,17 @@ class PaperFX(Actor):
         fl=0.04*(0.5+0.5*math.sin(t*37.0)*math.sin(t*13.0)); cv.drawColor(R.C((255,240,200),fl*al))
 class Episode(Scene):
     """slug, ep dir, layers (mapr3 spec), cam (Cam), actors, caps (display chunks), music, badge (time), extra_sfx, flashes [(t,amount)], shakes [(t,amount)]"""
-    def __init__(s,slug,ep,layers,cam,actors,caps=None,music=None,badge=None,extra_sfx=(),gaps=None,default_gap=0.25,head=0.0,tail=0.4,flashes=(),shakes=(),blurs=(),tilt=(),transitions=()):
-        super().__init__(); s.slug=slug; s.ep=ep; s.build_dir="build_gt"; M.set_layers(layers)
+    def __init__(s,slug,ep,layers,cam,actors,caps=None,music=None,badge=None,extra_sfx=(),gaps=None,default_gap=0.25,head=0.0,tail=0.4,flashes=(),shakes=(),blurs=(),tilt=(),transitions=(),vign=0.42,dims=(),auto_flash=True,build_dir="build_gt"):
+        """vign: vignette strength; dims [(t0,t1,amount)] dim-hold (frame brightness 1-amount, 0.2 s ramps); auto_flash: Stamp flash+shake"""
+        super().__init__(); s.slug=slug; s.ep=ep; s.build_dir=build_dir; M.set_layers(layers); s.vign=vign
         s.tl=Timeline(ep,gaps=gaps or {},default_gap=default_gap,head=head,tail=tail); s.TOT=s.tl.total
         s.camk=cam; cam.bind(s.tl); s.actors=actors
         for a in actors: a.bind(s.tl)
         s.caps=s.tl.caps(cap_chunks(caps or {})); s.music=music; s.badge_t=T(badge,s.tl) if badge is not None else None
         s.extra=[(T(a,s.tl),n,d) for a,n,d in extra_sfx]; s.flashes=[(T(a,s.tl),v) for a,v in flashes]; s.shakes=[(T(a,s.tl),v) for a,v in shakes]
         s.blurs=[(T(a,s.tl),T(b,s.tl),n) for a,b,n in blurs]
-        s.auto_flash=[a.t0 for a in actors if isinstance(a,Stamp)]
+        s.auto_flash=[a.t0 for a in actors if isinstance(a,Stamp)] if auto_flash else []
+        s.dims=[(T(a,s.tl),T(b,s.tl),v) for a,b,v in dims]
         s.tiltk=sorted([(T(a,s.tl),p,y,(z[0] if z else 1.0)) for a,p,y,*z in tilt],key=lambda k:k[0]) or [(0,0,0,1.0)]   # stable: equal times keep list order
         s.trans=[(T(a,s.tl),k,d) for a,k,d in transitions]; s._old={}
     def cam(s,t): return ("2d",s.camk.view(t))
@@ -881,7 +883,9 @@ class Episode(Scene):
         fl=0.0
         for t0 in s.auto_flash: fl+=0.28*clamp(1-(t-t0-0.12)/0.15) if t>t0+0.12 else 0
         for t0,v in s.flashes: fl+=v*clamp(1-(t-t0)/0.18) if t>t0 else 0
-        return dict(vign=0.42,flash=min(fl,0.6))
+        dm=0.0
+        for a,b,v in s.dims: dm=max(dm,v*clamp((t-a)/0.2)*clamp((b-t)/0.2))
+        return dict(vign=s.vign,flash=min(fl,0.6),bright=1.0-dm)
     def shake(s,t):
         amp=0
         for t0 in s.auto_flash:

@@ -29,8 +29,33 @@ def spring(t,k=16,z=0.42):
     if t<=0: return 0.0
     return 1-math.exp(-z*k*t)*math.cos(k*math.sqrt(1-z*z)*t)
 # ---------------------------------------------------------------- raster layers
+GRADE=None   # optional colour grade applied to every mosaic at load (None = original look). set_grade("clean1")
+def set_grade(g):
+    global GRADE; GRADE=g; LAY.clear()
+def _rgb2hsv(a):
+    r,g,b=a[...,0],a[...,1],a[...,2]; mx=a.max(-1); mn=a.min(-1); d=mx-mn+1e-6
+    h=np.where(mx==r,((g-b)/d)%6,np.where(mx==g,(b-r)/d+2,(r-g)/d+4))/6; s=np.where(mx>0,(mx-mn)/(mx+1e-6),0); return h,s,mx
+def _hsv2rgb(h,s,v):
+    i=np.floor(h*6)%6; f=h*6-np.floor(h*6); p=v*(1-s); q=v*(1-f*s); t=v*(1-(1-f)*s)
+    r=np.select([i==0,i==1,i==2,i==3,i==4,i==5],[v,q,p,p,t,v]); g=np.select([i==0,i==1,i==2,i==3,i==4,i==5],[t,v,v,q,p,p]); b=np.select([i==0,i==1,i==2,i==3,i==4,i==5],[p,p,t,v,v,q])
+    return np.stack([r,g,b],-1)
+def grade_clean1(a):
+    """FlipCut Clean v1: sea hue -> 193 deg (teal), land sat x0.88, value x1.08+0.02"""
+    out=np.empty_like(a)
+    for y0 in range(0,a.shape[0],256):
+        x=a[y0:y0+256].astype(np.float32)/255; h,s,v=_rgb2hsv(x)
+        sea=np.clip(((x[...,2]-np.maximum(x[...,0],x[...,1]*0.92))*12),0,1)*np.clip((0.62-v)*6,0,1)   # bluish & darkish
+        dh=((193/360-h+0.5)%1)-0.5; h=(h+dh*0.85*sea)%1
+        s=s*(1-sea)*0.88+s*sea*0.95; v=(v*1.08+0.02)*(1-sea)+v*sea
+        out[y0:y0+256]=np.clip(_hsv2rgb(h,s,np.clip(v,0,1))*255+0.5,0,255).astype(np.uint8)
+    return out
+def _graded(name,a):
+    gd=f"{M3}/_grade"; fn=f"{gd}/{name}_{GRADE}.png"
+    if os.path.exists(fn) and os.path.getmtime(fn)>=os.path.getmtime(f"{M3}/{name}.jpg"): return np.asarray(Image.open(fn).convert("RGB"))
+    os.makedirs(gd,exist_ok=True); g={"clean1":grade_clean1}[GRADE](a); tmp=fn+f".{os.getpid()}.tmp.png"; Image.fromarray(g).save(tmp,compress_level=1); os.replace(tmp,fn); return g
 def _layer(name,feather=0.06):
     j=json.load(open(f"{M3}/{name}.json")); a=np.asarray(Image.open(f"{M3}/{name}.jpg").convert("RGB"))
+    if GRADE: a=_graded(name,a)
     h,w=a.shape[:2]; al=np.full((h,w),255,np.float32)
     if feather>0:
         fx=np.clip(np.minimum(np.arange(w),w-1-np.arange(w))/(feather*w),0,1); fy=np.clip(np.minimum(np.arange(h),h-1-np.arange(h))/(feather*h),0,1)
@@ -231,9 +256,20 @@ def label(cv,txt,x,y,size,alpha=1.0,k=1.0,col=0xFFFFFFFF,track=0.06,tf=None,shad
     p=skia.Paint(AntiAlias=True,Color=col); p.setAlphaf(alpha); cv.drawTextBlob(blob,0,0,p)
     cv.restore(); return tw
 CAP_Y=int(H*0.675); CAP_MAXW=int(W*0.78)
+CAP_STYLE=None   # None = original Poppins+stroke; "clean" = Inter 500 52px at 0.70H, soft shadow, no stroke
+_TF_INTER={}
+def inter(wt=500):
+    if wt not in _TF_INTER: _TF_INTER[wt]=skia.FontMgr().matchFamilyStyle("Inter",skia.FontStyle(wt,5,skia.FontStyle.kUpright_Slant)) or TF_CAP
+    return _TF_INTER[wt]
 def caption(cv,txt,alpha=1.0,k=1.0):
     """the only on-screen sentence text: small single white line in the safe area"""
     if not txt or alpha<=0.01: return
+    if CAP_STYLE=="clean":
+        size=52; f=skia.Font(inter(500),size); f.setSubpixel(True); w=f.measureText(txt)
+        while w>CAP_MAXW and size>38: size-=2; f=skia.Font(inter(500),size); f.setSubpixel(True); w=f.measureText(txt)
+        blob=skia.TextBlob.MakeFromString(txt,f); cv.save(); cv.translate(W/2,int(H*0.70))
+        cv.drawTextBlob(blob,-w/2,3,skia.Paint(AntiAlias=True,Color=skia.Color4f(0,0,0,0.55*alpha),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,7)))
+        p=skia.Paint(AntiAlias=True,Color=0xFFFFFFFF); p.setAlphaf(alpha); cv.drawTextBlob(blob,-w/2,0,p); cv.restore(); return
     size=54
     f=skia.Font(TF_CAP,size); w=f.measureText(txt)
     while w>CAP_MAXW and size>36: size-=2; f=skia.Font(TF_CAP,size); w=f.measureText(txt)
