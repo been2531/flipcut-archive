@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+[ -n "${FLIPCUT_GH_TOKEN:-}" ] && export GH_TOKEN="$FLIPCUT_GH_TOKEN"
 # FlipCut -> GitHub backup. Idempotent; safe to run anytime. Never deletes anything.
 #   bash /workspace/next6/flipcut_sync.sh            # sync + commit + push + upload changed videos
 #   FC_NO_VIDEOS=1 bash /workspace/next6/flipcut_sync.sh   # skip release uploads
