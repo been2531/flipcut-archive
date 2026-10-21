@@ -6,12 +6,14 @@ DashMeasure) are split out as separate text elements. check(...) flags: text ove
 import math, numpy as np, skia
 import gt
 from gt import M, W, H
-TEXT={"Pill","Label","SerifText","YearText","BigTag","GStamp","Tag","Counter","BigNum","Stamp"}
+TEXT={"CountryLabel","Pill","Label","SerifText","YearText","BigTag","GStamp","Tag","Counter","BigNum","Stamp"}
 ICON={"Badge","NoSign","FlagBadge","Icon","FlagChar","Face","Prop","Swarm"}
 LINE={"OpenRing","Glow","Pulse","Arrow","DashMeasure"}
 SKIP={"Terr","Border","Inset","Custom","Globe"}
 SPLIT={"Cutout","DashMeasure","Route"}          # composite: their M.label calls become separate text elements
 SAFE=dict(l=0.05,r=0.95,t=0.065,b=0.80)  # Shorts UI-safe box (fractions of W/H): top bar, right/bottom UI
+UI_COL=dict(x=0.86,y0=0.42,y1=0.80)        # Shorts right action column (like/comment/share): big place labels must stay clear (flag "ui")
+UI_CHECK={"CountryLabel"}
 REGION={"FadeCut","NeonTerr","StreetLines","GlowRoute","SatDim","Cutout","Dots","Streets","Route","Marker","Ring","Dim","Fill","Highlight","Wipe"}   # map-anchored regions (not margin-checked)
 UNKNOWN=set()
 def kind(a):                 # every actor must be classified: unknown classes are boxed as icons (and listed in UNKNOWN) instead of silently skipped
@@ -60,7 +62,7 @@ def collect(ep, times, sc=0.5, caption=True, only=None):
                     else: a.draw(c,view,t)
                 finally: _Redir.on=False; _Redir.cv=None
                 m=_mask(s)
-                lk="leader" if (n=="Label" and a.kw.get("leader")) else ("leader" if (n=="SerifText" and getattr(a,"leader",None)) else None)
+                lk="leader" if (n=="Label" and a.kw.get("leader")) else ("leader" if (n in ("SerifText","CountryLabel") and getattr(a,"leader",None)) else None)
                 if lk and m.any():                         # split the leader line out of the text element
                     s2,c2=_surf(sc)
                     if n=="Label": sv=a.kw.pop("leader"); a.draw(c2,view,t); a.kw["leader"]=sv
@@ -116,6 +118,8 @@ def check(frames, sc=0.5, pad_px=8, refs=None, size_tol=0.10, allow=()):
                 fl.append(dict(t=t,type="clip",a=a["id"],bbox=a["bbox"],allowed=False))   # cut by the frame edge after >=0.3 s on screen: always an error, moving or not
             elif a["kind"]!="caption" and a["kind"]!="line" and (x0<L or x1>R_ or y0<T_ or y1>B):
                 fl.append(dict(t=t,type="margin",a=a["id"],bbox=a["bbox"],out=[round(L-x0),round(x1-R_),round(T_-y0),round(y1-B)],allowed=moving.get(a["id"],False)))
+            if a["id"].split(":")[1] in UI_CHECK and not a["id"].endswith("/leader") and x1>UI_COL["x"]*W and y1>UI_COL["y0"]*H and y0<UI_COL["y1"]*H:
+                fl.append(dict(t=t,type="ui",a=a["id"],bbox=a["bbox"],allowed=False))
             if refs and a["idx"] in refs and not a["id"].endswith("/leader"):
                 rf=refs[a["idx"]]
                 if rf.get("t0",-1)<=t<=rf.get("t1",1e9):

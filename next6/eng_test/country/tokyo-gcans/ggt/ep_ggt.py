@@ -34,6 +34,7 @@ def on(L,i,d=LEAD): return w(L,i,d)
 FIELD=(139.811051,35.996293); PUMPB=(139.811695,35.997552)
 S=[(139.81006,35.99544),(139.79711,35.99033),(139.77606,35.99194),(139.76067,35.99347),(139.74717,35.99300)]   # shafts 1..5
 TOKYO=(139.75,35.69)
+JLBL_AT=(133.6,40.2); JLBL_TO=(136.62,37.28)   # t6 JAPAN label anchor (Sea of Japan) / arrow tip (just off the Noto coast, Honshu)
 def ll(c,dx,dy): return (c[0]+dx/(111320*math.cos(math.radians(c[1]))),c[1]+dy/110540)
 BR=math.radians(35); UX,UY=math.sin(BR),math.cos(BR); VX,VY=math.cos(BR),-math.sin(BR)
 def tankpt(u,v,c=FIELD): return ll(c,UX*u+VX*v,UY*u+VY*v)
@@ -130,6 +131,11 @@ JCUT=FadeCut(-1.0,1.15,JPN,minarea=0.05,tex_tint=(0.8,0.8,0.82),fi=0.3,fo=0.45,*
 JTEX=skia.Image.fromarray(jflag.for_cutout(JCUT,JPN,M.merc,dscale=0.36),colorType=skia.kRGBA_8888_ColorType)
 JCUT.tex=JTEX; A.append(JCUT)
 JCUT2=FadeCut(32.35,TOT+1.0,JPN,minarea=0.05,tex_tint=(0.8,0.8,0.82),fi=0.45,fo=0.3,**KCUT); JCUT2.tex=JTEX; A.append(JCUT2)
+# --- t6 GGT big country label (playbook K): JAPAN over the Sea of Japan with a curved hand-drawn arrow onto Honshu, on the
+#     establishing whole-Japan flag shot at the open AND the payoff (identical at t=0 and TOT -> seamless loop); exits before the dive
+JLBL=dict(cap=0.040,tilt=-7.0,arc=0.0,arrow=dict(to=JLBL_TO,off=(-8,-10),bend=0.22,w=6,head=24))
+A.append(GM.CountryLabel(-1.0,0.80,"JAPAN",JLBL_AT,**JLBL))
+A.append(GM.CountryLabel(32.85,TOT+1.0,"JAPAN",JLBL_AT,**JLBL))
 A.append(SatDim(-1.0,TOT+1.0,[(0.0,0.0),(1.6,0.0),(2.2,0.06),(4.4,0.06),(5.0,0.10),(12.6,0.10),(13.6,0.06),(19.6,0.06),(20.6,0.12),(23.6,0.12),(24.6,0.08),(27.4,0.08),(28.4,0.10),(31.3,0.10),(32.0,0.0),(TOT,0.0)]))
 A.append(K2.StreetLines(-1.0,TOT+1.0,f"{HERE}/data/osm_roads.osm",alpha=[(0.0,0.0),(4.6,0.0),(5.15,0.85),(12.55,0.85),(13.3,0.0),(20.3,0.0),(20.9,0.85),(23.6,0.85),(24.3,0.0),(28.2,0.0),(28.9,0.85),(31.2,0.85),(31.6,0.0),(TOT,0.0)]))
 A.append(P(on("L01",4),b("L01",-0.2),"soccer_ball",FIELD,250,("L01",4),beat_end=b("L01"),exit="shrink"))
@@ -138,10 +144,10 @@ A.append(GM.Badge(on("L01",5),b("L01",-0.2),FIELD,glyph="?",col=RED,size=120,off
 FLAG=skia.Image.MakeFromEncoded(skia.Data.MakeFromFileName(f"{HERE}/data/jp_badge.png"))   # Hinomaru disc (3/5 of the height, official proportion) on a round badge
 A.append(GM.FlagBadge(on("L02",0),b("L02",-0.1),("scr",0.24,0.205),FLAG,size=140,crop=(0.5,0.5,1.0),word=("L02",0),beat_end=b("L02"),exit="fly"))
 A.append(P(on("L02",3),w("L02",5,-0.25),"tokyo_tower",TOKYO,260,("L02",3),off=(0,-215),beat_end=w("L02",5),exit="shrink"))
-A.append(GM.Pill(on("L02",3,0.04),w("L02",5,-0.25),"TOKYO",TOKYO,bg=(255,255,255),size=40,off=(0,-25),word=("L02",3),beat_end=w("L02",5),exit="fade"))
+A.append(GM.CountryLabel(on("L02",3,0.04),w("L02",5,-0.25),"Tokyo",TOKYO,cap=0.028,tilt=-4.0,stagger=0.03,off=(0,-385),word=("L02",3),beat_end=w("L02",5)))   # t6: GGT city label (was a pill)
 KASU=json.load(open(f"{HERE}/data/kasukabe_rings.json"))
-A.append(K2.NeonTerr(on("L02",5),on("L03",2,-0.3),[KASU[0]],col=GRN,minarea=0))
-A.append(GM.Pill(on("L02",5,0.04),on("L03",2,-0.4),"KASUKABE",(139.775,36.0),bg=YEL,size=40,off=(0,-120),word=("L02",5),beat_end=b("L02",0.1),exit="fade"))
+A.append(K2.NeonTerr(on("L02",5),on("L03",2,-0.15),[KASU[0]],col=GRN,minarea=0))
+A.append(GM.CountryLabel(on("L02",5,0.04),on("L03",2,-0.25),"Kasukabe",(139.775,36.0),cap=0.028,tilt=-4.0,stagger=0.025,off=(0,-120),word=("L02",5),beat_end=b("L02",0.1)))   # t6: GGT city label (was a pill)
 # --- B3 L03: dive onto the tank; tank area fill on 'tank', -22 m count-up on 'twenty-two' (no generic bunker prop)
 A.append(K2.NeonTerr(on("L03",3),b("L05",0.0),TANK,col=CYAN,minarea=0))
 A.append(GM.BigNum(on("L03",4),b("L03",-0.15),cnt("−{} m",0,22,on("L03",4)),NUM,170,word=("L03",4),beat_end=b("L03")))

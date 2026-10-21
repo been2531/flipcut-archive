@@ -22,7 +22,7 @@ for fr in frames:
     ic=[e for e in els if cls(e["idx"]) in ICONC]; props=[e for e in ic if cls(e["idx"])=="Prop"]
     per_t.append(dict(t=t,icons=len(ic),props=len(props)))
     if len(props)>2: place.append(dict(t=t,type="props>2",a=[e["id"] for e in props]))
-    for e in ic+[e for e in els if cls(e["idx"]) in("BigNum","Pill")]:
+    for e in ic+[e for e in els if cls(e["idx"]) in("BigNum","Pill","CountryLabel")]:
         a=A[e["idx"]]; x0,y0,x1,y1=e["bbox"]; cx,cy=(x0+x1)/2/W,(y0+y1)/2/H; c=cls(e["idx"])
         if not hold(a,t): continue
         if y1>0.655*H: place.append(dict(t=t,type="caption_band",a=e["id"],y1=round(y1/H,3)))
@@ -46,7 +46,7 @@ for fr in frames:
 tim=[]
 for i,a in enumerate(A):
     if getattr(a,"word",None) is None: continue
-    d=a.t0-a.word_t; lin=a.t1-a.beat_end; dur=a.t1+GM.EXIT[a.exit]-a.t0
+    d=a.t0-a.word_t; lin=a.t1-a.beat_end; dur=a.t1+getattr(a,"dur_out",GM.EXIT[a.exit])-a.t0   # CountryLabel: letter-shrink exit
     f=[]
     if abs(d)>0.3: f.append("on>0.3")
     if lin>0.3: f.append("lingers")
@@ -81,6 +81,8 @@ R=dict(tag=tag,frames=len(frames),layout_flags=lay,layout_spans=sm,unknown_class
        timing=tim,timing_flags=sum(1 for x in tim if x["flags"]),d_on_median=round(float(np.median([x["d_on"] for x in tim])),3),
        d_on_range=[min(x["d_on"] for x in tim),max(x["d_on"] for x in tim)],
        max_props=max(p["props"] for p in per_t),max_icons=max(p["icons"] for p in per_t),share_seconds_with_icon=round(float((sec>0).mean()),3),
+       labels=[dict(i=i,id=Q.name(i,a),on=round(a.t0,2),off=round(a.t1,2),hold=round(a.t1-a.t0-a.dur_in,2),cap_pct_h=round(a.cap/H*100,2),tilt=a.tilt,
+                    arrow=bool(a.leader),word_t=(round(a.word_t,2) if a.word_t is not None else None)) for i,a in enumerate(A) if type(a).__name__=="CountryLabel"],
        groups_total=len(groups),groups_per_10s=g10,per_beat=beats,heat=hm.tolist())
 json.dump(R,open(f"{HERE}/qc/{tag}_ggtqc.json","w"),indent=1)
 print(json.dumps({k:v for k,v in R.items() if k not in("timing","layout_spans","heat")},indent=0))

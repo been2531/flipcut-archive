@@ -216,3 +216,89 @@ class EaseCam:
         g,p=s.prog(t); return M.lerpview(g["va"],g["vb"],p)
     def style(s,t): return [("sat",1.0)]
     def cuts(s): return []
+# ================================================================ GGT big place-name label (playbook K, measured 2026-10-22)
+# User ref (Sweden/Finland) + GGT top frames (TIP_4 'Country'/'UAE'/'Abu Dhabi', f3Dn SPAIN/FRANCE, kBR3 'Diomede'):
+#  font   heavy ROUNDED sans, white, slightly hand-lettered (letter widths ~ Fredoka Bold: W 1.31 E 0.79 D 0.88 N 0.88 cap vs ref
+#         1.29/0.73/0.88/0.87); stroke ~0.23 cap; per-letter jitter +-2 deg / +-2.5 % cap gives the hand-drawn feel
+#  size   country cap height 3.4-5.2 %H (ref 3.4-3.7 %H, TIP 'Country' 5.2 %H) -> default 4.0 %H (77 px @1920); city/place 2.8 %H
+#  tilt   -3..-16 deg (rising to the right; FINLAND ~16 deg along the coast, SWEDEN ~3 deg), optional arc
+#  shadow soft dark, offset (0,+6), blur sigma 7, alpha 0.55 (ref: 0.69x background luma at 1-6 px, gone by ~20 px, darker below)
+#  arrow  white 6 px round-capped stroke, gentle curve (bend ~0.25 of length), ~8 %H long, open chevron head ~24 px,
+#         starts ~20 px below the label and stops at the country's edge; same soft shadow
+#  entrance  letters pop left->right: each 0 -> 1.15 -> 1.0 (0.12 s up, settle by 0.22 s), stagger ~0.05 s/letter (TIP 'Country':
+#            7 letters 6.80 -> 7.17 s); the arrow draws on from the label to the tip over 0.35 s, starting with the first letter
+#  exit      letters shrink to points left->right while the tracking opens ~30 % (0.16 s each, stagger 0.035 s; TIP 7.90 -> 8.22 s),
+#            arrow retracts tip->tail 0.25 s
+#  hold      ~1.2-4 s; placed OUTSIDE a flag-filled shape (over sea / neighbour) with an arrow, INSIDE a plain/tinted area without one
+#  when      at country / city intro beats only (first mention or the establishing country shot), never every shot
+class CountryLabel(_Motion):
+    z=34
+    def __init__(s,t0,t1,txt,pos,cap=0.040,tilt=-4.0,arc=0.0,font=("Fredoka",700),col=(255,255,255),arrow=None,
+                 stagger=0.05,xstagger=0.035,jitter=1.0,seed=7,shadow=(0,6,7,0.55),**kw):
+        """pos: anchor ((lon,lat) | ('scr',xf,yf)) + off=(dx,dy) px. cap: cap height as fraction of H (or px if >1).
+        arrow: None | dict(to=(lon,lat)|('scr',xf,yf), off=(dx,dy) px added to the tip, frm=(dx,dy) tail offset from the label
+        centre (default: 20 px below the label), bend=0.25 (+ bends left of travel), w=6, head=24)."""
+        mk={k:kw.pop(k) for k in list(kw) if k in("off","word","beat_end","role")}
+        mk.setdefault("role","label")
+        super().__init__(t0,t1,**kw); s._mset(enter="none",exit="none",bob=0.0,rot=0.0,**mk)
+        s.txt=txt; s.pos=pos; s.cap=cap*H if cap<=1 else cap; s.tilt=tilt; s.arc=arc; s.font=font; s.col=col
+        s.leader=arrow; s.stagger=stagger; s.xstagger=xstagger; s.shadow=shadow
+        tf=K._tf(*font); f1=skia.Font(tf,100); ch=f1.getMetrics().fCapHeight or 70.0
+        s.fs=s.cap*100.0/ch; s.f=skia.Font(tf,s.fs); s.f.setSubpixel(True)
+        rng=np.random.default_rng(seed); n=len(txt)
+        s.jr=rng.uniform(-2.0,2.0,n)*jitter; s.jy=rng.uniform(-0.025,0.025,n)*s.cap*jitter
+        ws=[s.f.measureText(c) for c in txt]; s.ws=ws; s.tw=s.f.measureText(txt)
+        xs=[]; x=-s.tw/2
+        for c,wc in zip(txt,ws): xs.append(x+wc/2); x+=wc
+        s.xc=xs
+        s.dur_in=0.22+stagger*max(0,n-1); s.dur_out=0.16+xstagger*max(0,n-1)
+    def life(s,t,*a,**k): return 1.0 if s.t0<=t<=s.t1+s.dur_out else 0.0
+    def _lk(s,u):            # letter entrance scale (u = s since this letter's start)
+        if u<=0: return 0.0
+        if u<0.12: return 1.15*_eoc(u/0.12)
+        return 1.15-0.15*_eios((u-0.12)/0.10)
+    def _arrow_path(s,x,y,view,t):
+        a=s.leader; tx,ty=_pos(a["to"],view,t); o=a.get("off",(0,0)); tx+=o[0]; ty+=o[1]
+        fr=a.get("frm",(0,s.cap*0.5+20)); sx,sy=x+fr[0],y+fr[1]
+        dx,dy=tx-sx,ty-sy; L=math.hypot(dx,dy) or 1.0; bd=a.get("bend",0.25)
+        cx,cy=(sx+tx)/2-dy/L*bd*L,(sy+ty)/2+dx/L*bd*L
+        return (sx,sy),(cx,cy),(tx,ty)
+    def draw(s,cv,view,t):
+        if t<s.t0 or t>s.t1+s.dur_out: return
+        x,y=_pos(s.pos,view,t); x+=s.off[0]; y+=s.off[1]; n=len(s.txt); sd=s.shadow
+        ks=[]
+        for i in range(n):
+            k=s._lk(t-s.t0-i*s.stagger)
+            if t>s.t1: k*=1-_eic(clamp((t-s.t1-i*s.xstagger)/0.16))
+            ks.append(k)
+        cv.save(); cv.translate(x,y); cv.rotate(s.tilt)
+        for pas in (0,1):
+            for i,c in enumerate(s.txt):
+                k=ks[i]
+                if k<=0.01 or c==" ": continue
+                xc=s.xc[i]*(1+0.3*_eios(clamp((t-s.t1)/s.dur_out))) if t>s.t1 else s.xc[i]; xn=s.xc[i]/(s.tw/2+1e-6); yo=s.arc*xn*xn*s.cap/10.0+s.jy[i]; rr=s.jr[i]+math.degrees(math.atan(2*s.arc*xn*s.cap/10.0/(s.tw/2+1e-6)))
+                cv.save(); cv.translate(xc,yo+s.cap*0.5); cv.rotate(rr); cv.scale(k,k)     # pivot at the letter's baseline centre
+                wc=s.ws[i]
+                if pas==0: cv.drawString(c,-wc/2+sd[0],sd[1],s.f,R.P((0,0,0),sd[3]*min(1,k),blur=sd[2]))
+                else: cv.drawString(c,-wc/2,0,s.f,R.P(s.col,min(1.0,k*1.5)))
+                cv.restore()
+        cv.restore()
+        if s.leader: s._draw_arrow(cv,x,y,view,t)
+    def _draw_arrow(s,cv,x,y,view,t):
+        a=s.leader; d_on=clamp((t-s.t0-a.get("delay",0.05))/0.35); v=_eoc(d_on)
+        if t>s.t1: v*=1-_eios(clamp((t-s.t1)/0.25))
+        if v<=0.01: return
+        (sx,sy),(cx,cy),(tx,ty)=s._arrow_path(x,y,view,t)
+        N=40; pts=[]
+        for j in range(N+1):
+            u=v*j/N; pts.append(((1-u)**2*sx+2*(1-u)*u*cx+u*u*tx,(1-u)**2*sy+2*(1-u)*u*cy+u*u*ty))
+        p=skia.Path(); p.moveTo(*pts[0])
+        for q in pts[1:]: p.lineTo(*q)
+        ex,ey=pts[-1]; px,py=pts[-3]; ang=math.atan2(ey-py,ex-px); hd=a.get("head",24)*min(1,v*2.5)
+        for sg in (-1,1):
+            p.moveTo(ex+hd*math.cos(ang+math.pi+sg*0.6),ey+hd*math.sin(ang+math.pi+sg*0.6)); p.lineTo(ex,ey)
+        wd=a.get("w",6); sd=s.shadow
+        sp=R.P((0,0,0),sd[3],stroke=wd,blur=sd[2]*0.8); sp.setStrokeCap(skia.Paint.kRound_Cap)
+        cv.save(); cv.translate(sd[0],sd[1]*0.8); cv.drawPath(p,sp); cv.restore()
+        pp=R.P(s.col,1.0,stroke=wd); pp.setStrokeCap(skia.Paint.kRound_Cap); pp.setStrokeJoin(skia.Paint.kRound_Join); cv.drawPath(p,pp)
+    def sfx(s): return [(s.t0,"popb",-30)]

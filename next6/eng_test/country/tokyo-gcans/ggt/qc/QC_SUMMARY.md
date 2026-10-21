@@ -1,5 +1,33 @@
-# Tokyo G-Cans t5b (final) — QC summary, 2026-10-22 KST
-Final: country/tokyo-gcans/tokyo-gcans.mp4 (= ggt/tokyo-gcans.mp4). 1080x1920, 30 fps, 33.37 s, H.264 ~29 Mb/s, AAC.
+# Tokyo G-Cans t6b (final) — QC summary, 2026-10-22 KST
+Final: country/tokyo-gcans/tokyo-gcans.mp4 (= ggt/tokyo-gcans.mp4). 1080x1920, 30 fps, 33.37 s, H.264, AAC. t6 adds GGT place-name labels; camera, icons and audio are unchanged from t5b.
+
+| check | t6b | t5b | target / GGT |
+|---|---|---|---|
+| hard cuts (motion_qc) | **0** | 0 | 0 |
+| longest pixel-static span | 0.07 s | 0.07 s | ≤2 s |
+| camera still / moving share (GGT tool) | **1.5 s** / 0.86 | 1.5 / 0.86 | ≤1.6 s; GGT 0.81–0.92 |
+| camera still / moving share (camqc, planned) | 0.77 s / 0.919; layer gaps 0 | same | |
+| layout flags (qc_kit strict, incl. labels + new "ui" column check) | **0** | 0 | 0 |
+| icon overlaps / placement / timing flags | 0 / 0 / 0 | 0/0/0 | 0 |
+| label overlaps with captions / icons / UI column / margins | **0 / 0 / 0 / 0** | n/a | 0 |
+| word→element onset | median −0.08 s, range −0.28…+0.20 (Tokyo +0.04, Kasukabe +0.04) | same | |d_on| ≤0.3 |
+| icon on-screen share | 0.529 | 0.529 | 0.42–0.63 |
+| icon groups per 10 s / max props | 2, 3, 4, 0 / 2 | same | GGT 0–5 / ≤2–3 |
+| loudness | −17.0 LUFS, −2.8 dBTP, LRA 3.3 | same | −17 / ≤−1.8 |
+| sharpness median / min | 19.54 / 4.71 | 19.39 / 4.70 | |
+| loop seam (first vs last MAD) | **1.15** (JAPAN label identical at 0 and TOT) | 1.12 | ≪ frame-to-frame |
+| map seams (streak_qc) | sea 0; land hits 2.0–3.5, 20.0/20.5, 27.5 s = the same natural edges reviewed in t5b | | 0 real seams |
+| closest zoom / widest | 1.35 km / 1850 km | same | ≥1 km |
+
+## Labels (ggtqc t6b)
+| label | on → exit start | on screen | cap | tilt | arrow | word |
+|---|---|---|---|---|---|---|
+| JAPAN (open) | <0 → 0.80 s (gone 1.10) | 0–1.10 s | 4.0 %H (77 px; measured letter boxes 78–82 px incl. tilt, stroke 18.4 px) | −7° | yes, onto the Noto/Honshu coast | establishing shot (unspoken) |
+| JAPAN (payoff) | 32.85 s → TOT (held) | 32.85–33.37 s, matches frame 0 | 4.0 %H | −7° | yes | loop |
+| Tokyo | 2.83 → 3.26 s | 0.73 s | 2.8 %H | −4° | no (above Tokyo Tower) | "Tokyo" 2.79 s |
+| Kasukabe | 3.55 → 4.08 s | 0.94 s | 2.8 %H | −4° | no (over the green area) | "Kasukabe" 3.51 s |
+
+## t5b detail (unchanged parts)
 
 | check | t5b | t4 | target / GGT |
 |---|---|---|---|

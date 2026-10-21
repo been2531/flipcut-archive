@@ -41,3 +41,15 @@ Asks: 1) captions = GGT size (measure) 2) thin white edge + soft drop shadow, fl
 - [x] QC_SUMMARY.md (t5b) written
 - [x] REPORT.md (t5b, icon table, licences) written
 - [x] flipcut_sync 03:46 + rerun done. ALL DONE (t5b) — final report only
+
+# t6 (2026-10-22 03:50): GGT big country-name labels (user-approved exception) + curved hand-drawn arrow; template element + playbook K; JAPAN (+TOKYO if GGT-like) in Tokyo t6
+- [ ] measure labels (user ref + GGT top frames)
+- [x] measured (user ref + TIP_4/f3Dn/kBR3 frames): cap 3.4-5.2 %H, Fredoka Bold best width match, tilt 3-16 deg, shadow (0,6) s7 a0.55, arrow 6 px ~8 %H, letter-pop entrance 0.05 s stagger (0.37 s), letter-shrink exit 0.32 s
+- [x] template: ggt_motion.CountryLabel (backups replica/cmp/*_before_t6.py), qc_kit TEXT + leader split + 'ui' right-column flag, ggtqc labels section
+- [x] ep_ggt.py t6 (backup ep_ggt_t5b.py): JAPAN open+payoff w/ arrow, Tokyo/Kasukabe city labels replace pills. next: stills
+- [x] ggtqc t6: 0 flags (layout/placement/overlap/timing), share 0.529. RENDER t6 04:02 -> /tmp/render_t6.log (t5b copy /tmp/t5b.mp4)
+- [x] t6 render done 04:04; QC running (/tmp/qc_t6.log)
+- [x] t6a self-review: arrow pointed at Sado -> retarget to Noto coast (downward like GGT); exit tracking +30 % (GGT 'C o u n t r y'). ggtqc 0 flags. RENDER t6b 04:09 -> /tmp/render_t6b.log (t6a /tmp/t6a.mp4)
+- [x] t6b render done 04:14; QC running (/tmp/qc_t6.log)
+- [x] final t6b copied (t5b -> tokyo-gcans_t5b_backup.mp4), meta/result t6b (backups *_t5b_backup.json)
+- [x] REPORT/QC_SUMMARY t6b written (backups *_t5b_backup.md); sync 04:19

@@ -137,3 +137,27 @@ Measured with the same camprof/camstats tool: moving 0.796, longest still 1.9 s,
 **J6 Camera still (GGT tool).** Drifts slower than ~0.04 ln-scale/s or 0.015 W/s read as still; keep measured longest still ≤1.6 s.
 **J7 Icon share.** Keep seconds-with-icon in 0.42–0.63: drop props that do not add meaning (generic bunker, pins), end badges on their beat.
 **J8 Icon choice.** Literal, instantly readable objects; one 3D family (Fluent 3D) + white-disc badges; no generic stand-ins (gears for pumps, random pins, temples for pillars). Prefer a GGT effect (area fill, count-up + dot grid, flag badge) over a weak icon; log gaps in the episode's MISSING_ICONS.md.
+
+## K. Big place-name labels (user-approved exception to "captions only", 2026-10-22)
+Measured on research1021/user_refs/ggt_sweden_finland_border.png (SWEDEN / FINLAND) and GGT top Shorts frames
+(TIP_4hrzLTk 6.8-8.3 s "Country" + arrow, 2.5 s "UAE", 44.5 s "Abu Dhabi"; f3DnZlduEoE SPAIN / FRANCE / PORTUGAL; kBR3 "Diomede").
+Template: `ggt_motion.CountryLabel(t0, t1, txt, pos, cap=, tilt=, arc=, arrow=dict(to=, off=, bend=, w=, head=), off=, word=, beat_end=)`.
+
+| property | GGT measured | template default |
+|---|---|---|
+| font | heavy rounded sans, white, slightly hand-lettered; stroke ~0.23 cap; letter widths W 1.29 / E 0.73 / D 0.88 / N 0.87 cap | Fredoka 700 (W 1.31 / E 0.79 / D 0.88 / N 0.88) + per-letter jitter ±2°, ±2.5 % cap |
+| case | countries ALL CAPS (SWEDEN, SPAIN); places / cities Mixed Case (Abu Dhabi, Diomede, Country) | JAPAN; Tokyo, Kasukabe |
+| size | country cap height 3.4–3.7 %H (ref) up to 5.2 %H (TIP "Country"); place labels smaller | country 4.0 %H (77 px @1920); city 2.8 %H (54 px) |
+| tilt / arc | SWEDEN −2.6°, FINLAND −16° following the coast; "Country" ~ −5° | −4…−7°; arc optional |
+| shadow | soft dark, darker below: 0.69× background at 1–6 px, gone by ~20 px | offset (0,+6), blur σ 7, alpha 0.55 |
+| arrow | white ~6 px @1080, round caps, gentle curve, ~8 %H (160 px), open chevron head; tail ~20 px below the label, tip at the country edge | w 6, head 24, bend 0.28, tail 20 px below label |
+| placement | flag-filled country: label OUTSIDE over sea / neighbour + arrow; plain or tinted area: label INSIDE, no arrow | must stay inside SAFE (0.05–0.95 W, 0.065–0.80 H), clear of the Shorts right column (x > 0.86 W, 0.42–0.80 H) and the caption band (bottom ≤ 0.655 H) |
+| entrance | letters pop left→right: 0 → ~1.15 → 1.0, ~0.05 s/letter stagger; 7 letters 6.80 → 7.17 s; arrow draws on with the first letters | letter pop 0.12 s up + 0.10 s settle, stagger 0.05 (country) / 0.025–0.03 (short city beats); arrow draw-on 0.35 s |
+| exit | letters shrink to points left→right while the tracking opens ~30 %, 7.90 → 8.22 s (~0.32 s); arrow retracts | shrink 0.16 s/letter, stagger 0.035, tracking +30 %; arrow retract 0.25 s |
+| hold | 1.2–4 s (labfind runs) | ≥ 0.6 s total on screen (ggtqc "flash") |
+| when | country / place intro beats (first mention or the establishing country shot), not every shot; entrance ≈ word onset (0…+0.2 s) | word=(line, i) for spoken names (timing QC ±0.3 s); unspoken establishing labels carry no word |
+
+QC: qc_kit treats CountryLabel as text (overlap vs captions / icons / lines, safe margins, clip), splits the arrow as a leader line,
+and flags "ui" when a label enters the Shorts right column; ggtqc adds CountryLabel to the caption-band check and lists labels
+(on / off / hold / cap %H / tilt / arrow). Loop rule: a label visible at t=0 must be in the identical state at TOT (enter it before the
+end, keep it to TOT+1, and start the opening copy at t0 < 0).

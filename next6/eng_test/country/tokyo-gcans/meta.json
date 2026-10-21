@@ -104,6 +104,6 @@
  "file": "/workspace/next6/eng_test/country/tokyo-gcans/tokyo-gcans.mp4",
  "firstComment": "Would you play football on top of a flood tank? 👇",
  "doNotUpload": true,
- "doNotUploadReason": "t5b (user review fixes) awaiting user review; music must be re-downloaded from YouTube Studio Audio Library before any upload",
- "version": "ggt-tokyo-t5b"
+ "doNotUploadReason": "t6b (GGT big place-name labels) awaiting user review; music must be re-downloaded from YouTube Studio Audio Library before any upload",
+ "version": "ggt-tokyo-t6b"
 }
