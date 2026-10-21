@@ -1,74 +1,54 @@
-# korea-shelters — GGT rebuild v2 (2026-10-21, 22:40 KST)
-`korea-shelters.mp4` (44.4 s). Earlier builds are kept as `korea-shelters_ggt1.mp4` (v1, 20:47) and `korea-shelters_clean2.mp4`. Preview: `korea-shelters_preview_720.mp4` (6.1 MB). `doNotUpload=true`. No Grok images were used.
+# korea-shelters: ggt3 (GGT playbook rebuild), 2026-10-21 23:29 KST
 
-## Fixes this round
-1. **Land swath seams.** The Sentinel-2 mosaic had straight brightness/colour bands on land. Land is now NASA Blue Marble NG (public domain) for the low-frequency colour. On top of it goes the S2 high-pass detail (σ 1.5 px, clipped ±10), with the mean matched to S2 (`land_match 1.0`, `land_detail 1.0`). The result is seam-free and stays crisp, and the Seoul high-zoom layer box no longer shows.
-   - Seam score (`land_steps` v2) at 1.0 s: v1 14.7 → 1.3.
-   - City frames 13–17 s: v1 up to 15 → ≤5.3.
-   - Evidence: `ggt/qc/land_before_after.jpg`.
-2. **Flag readability.** I built a custom Taegukgi texture (`ggt/kflag.py`) laid out on the land mass:
-   - the taegeuk is 0.46 × the mainland width, centred on its area centroid;
-   - the four trigrams sit on the mainland diagonals, inside the coast;
-   - the field is pure white, with no `tex_tint`.
-   - The cut-out is not dimmed by the grade. Evidence: `ggt/qc/flag_before_after.jpg`.
-3. **Coastline fit.** The top face now sits exactly on the Natural Earth 1:10m coastline: lift 55 → 0, with the extrusion and shadow kept below it. Small islets under 0.05 deg² are dropped; Jeju is kept. It uses the same camera, projection and roll as the satellite.
-   - Mask edge vs satellite coastline, 0.6–6.6 s: median 1–2 px, p90 ≤ 4.2 px.
-   - Before: median 10–18 px, p90 35–46 px.
-   - Evidence: `ggt/qc/align_before_after.jpg` and `align_*.json`.
-4. **Waving cloth, measured from the original France fill (1.4–4.4 s).**
-   - Original: fold shading std/mean 0.153, temporal std 0.091, about 0.33 Hz, fold wavelength about 0.5 of the band height.
-   - New `Cutout(cloth=…)`: the texture is drawn in 36 strips displaced by a travelling sine (still clipped to the coastline), plus diagonal fold shading at 0.33 Hz.
-   - Measured on Korea: 0.133 / 0.086 / 0.36 Hz.
-   - Evidence: `ggt/qc/wave_strip.jpg`, `wave_orig.json`, `wave_korea.json`.
-5. **Replica parity.**
-   - Opening push-in: Korea now fills about 40% of the width by 1 s (it was a dot at s=1900).
-   - Bigger count-up: 200 → 250–268 px.
-   - Big "2023" reveal at 330 px.
-   - GStamp "NOPE".
-   - Flag character with googly eyes and arms next to the siren.
-   - Open ring on the nearest shelter.
-   - Page-flip cut into the parchment beat.
-   - Shorter 1–3-word caption chunks.
-   - The leader line moved off the taegeuk.
-   - Labels were re-placed (China/Japan; South Korea label clears the Seoul pulse).
-   - The calendar → 2023 handover no longer overlaps.
-   - Evidence: `ggt/qc/parity_korea_vs_replica_beats.jpg`.
+- Final: `korea-shelters.mp4` (45.9 s, 1080x1920). Preview: `korea-shelters_preview_720.mp4` (10.5 MB). Previous final kept as `korea-shelters_ggt2.mp4`. Episode backup: `ggt/ep_ggt_ggt2.py`.
+- Length: 44.4 s became 45.9 s. Narration is unchanged; the 0.30 s of silence before L01 was trimmed (VO starts at 0.16 s), and the tail is now 2.3 s so the loop works. Nothing was padded.
+- Icons:
+  - Higgsfield Seedream 4.5 set (`assets/icons_hf_web`, keyed by `tools_icons_web.py`): siren, shelter_sign, subway_entrance, apartment, bunker, timer, person_walking (route avatar).
+  - Built-in image generator set (`assets/icons_hf`): tree, magnifier, phone_pin, underground_parking.
+  - Badges, no-sign, flag badge, route and pills are drawn in code.
 
-## Beat → reference technique
-| Beat (time) | Technique |
-|---|---|
-| L01–L02 hook (0–7 s) | Rolled sat map (−10°→−4°), replica-style push-in, floating flag cut-out (extrusion, edge, shadow, waving cloth), flag character with eyes, siren prop, red pulse, label with leader, timed pop SFX |
-| L03 (7–10 s) | Hard cut. Big count-up 17,103 (250–268 px). 17,103 real shelter dots revealed radially. |
-| L04 (10–13 s) | Dim plus props (bunker, tree, X). GStamp "NOPE" with stamp SFX. |
-| L05–L06 city (13–18 s) | Hard cut, zoom to Seoul. Category props (tower/train/bag) over the dots. |
-| L07–L08 history/app launch (18–28 s) | Page flip → parchment map, serif labels SOUTH KOREA/JAPAN, grey territory → flag wipe on "30 June". Calendar prop → big "2023" reveal. Phone prop with three app tiles. |
-| L09–L10 street (28–38 s) | Hard cut to OSM vector streets. Magnifier prop, rings/pulse on "you", pin plus open ring on the nearest real shelter, animated route with a 610 m label, clock plus "8 MIN". |
-| L11 (38–41.5 s) | National pull-back, every shelter glows, pulse |
-| L12 loop (41.5–44.4 s) | Back to the opening view, siren, seamless loop (first-vs-last diff 1.52) |
+## QC
+| check | ggt3 | ggt2 |
+|---|---|---|
+| layout (strict clip, 10 fps, 459 frames) | **0 flags** (`ggt/qc/g3final_*`) | 0 |
+| hard cuts (`ggt/motion_qc.py`) | **0 real cuts**; 1 detector hit at 17.37 s is the zoom-out through the S2→kor9 layer handover (frames checked, no content change) | 6 |
+| max static span | **0.67 s** (20.8 s) | 1.17 s |
+| median frame motion | 2.80 | 1.16 |
+| loudness | −17.1 LUFS / −2.7 dBTP | −17.1 / −2.9 |
+| sea streak | 0.167, 0 flags | 0.212 |
+| land-seam flags | 13–17.5, 28.5–31.5, 40–40.5 s are Seoul urban, river and forest edges at 28–34 km (frames checked, no layer box). New `ggt/layer_cover.py` confirms each Seoul detail layer covers the rotated frame whenever its ramp is active (4 ramp-start frames at alpha≈0) | 13.5, 17, 18 |
+| sharpness (median / min) | 16.5 / 6.4 | 16.1 / 9.4 |
+| loop seam (first vs last) | 1.52 | 1.52 |
 
-Not used, and why:
-- **Globe:** the replica also drops it for wide shots.
-- **1970s civil-defence parchment beat:** it needs new narration plus source verification (Civil Defence Act 1975), so it was not added without approval.
-- **DashMeasure:** a straight-line vs route distance comparison would confuse the 610 m walk message.
+## Beat → playbook rule
+| t (s) | beat | rules |
+|---|---|---|
+| 0–3.0 | wide map already zooming. Waving coastline-fitted Taegukgi cut-out. Neon cyan Korea edge with the rest dimmed 38 %. Round flag badge with pulse rings. 3D siren and red pulse. Japan/China white labels | R1 R2 R7 R8 R10 R16 R17 R19 |
+| 3.0–6.7 | push to the peninsula. Flag "drops" on "feet". 3D shelter sign | R3 R7 R15a |
+| 6.7–10.0 | 17,103 dots reveal from Seoul. 200 px sans count-up. 4 staggered white-disc shelter badges | R3 R11 R20 |
+| 10.0–12.9 | rest dimmed. 3D bunker + tree. 360 px red prohibited slash over the bunker | R8 R11 R14 R16 |
+| 12.9–17.6 | zoom-through to Seoul (~33→28 km S2). SEOUL pill. Per category: 3D prop (apartment, subway entrance, underground) + 3 badges on real shelters of that category | R4 R7 R11 R15 R19 |
+| 17.6–21.4 | pull back. Korea goes grey (grey neon + fill). Magnifier prop + government badge | R8 R10 R22 |
+| 21.4–28.0 | "JUNE 30" pill, "2023" count-up. Taegukgi wipe + cyan neon edge. Hero phone prop (500 px) with N/K/T badges | R16 R19 R20 R22 |
+| 28.0–31.8 | zoom-through 800 km→30 km→10 km (held on S2). User badge, ring, magnifier. Nearest shelter badge + open ring | R7 R9 R11 |
+| 31.8–37.9 | close zoom ~2.7→1.15 km, always moving. Satellite darkened 45 %, white OSM road lines, 12 px yellow glowing route drawn on with a walking avatar, "610 m · 8 min" pill, 180 px "610 m" count-up, timer prop + "8 MIN" | R9 (ZOOM.md) R12 R13 R20 |
+| 37.9–41.3 | pull back to the peninsula. All shelters glow. Siren prop. Yellow neon Korea | R5 R7 R10 |
+| 41.3–45.9 | "think fast": flag badge with red pulse rings. VO ends at 43.6. Slow drift back to the opening view (loop) | R5 R17 |
+Captions: Roboto 38 px at 0.70H, 2–4 words (R18). Rule 6 is kept: no parchment/flip.
 
-## QC (final)
-- **Layout:** 0 flags at 10 fps, with no allowed spans either (`ggt/qc/final_*`).
-  - The QC is stricter as of 22:40. Any element still cut by the frame edge after 0.3 s on screen is now a `clip` error, moving or not.
-  - Unknown actor classes are boxed instead of skipped, and the route label is boxed too.
-  - On the 22:29 build, the new rule caught China/Japan being pushed off-screen at 3.55–3.75 s. Fixed: those labels now end before the push-in.
-- **Flag character:** enlarged 210 → 260 px and placed at (0.27 W, 0.205 H), beside the siren and fully inside the safe margins.
-- **flag_before_after.jpg:** now shows full frames. The old sheet's crop window was hiding the top and left edges.
-- **Loudness:** −17.1 LUFS, −2.9 dBTP.
-- **Sea streak:** 0.212.
-- **Land-seam:**
-  - Flagged at 13.5 and 17.0 s (scores 5.3 and 4.3). Overlay check: these are the urban dot-cluster edge and mountain ridges, not seams.
-  - Flagged at 18.0 s: this is the page-flip edge, by design.
-- **Sharpness:** median 16.1 (v1 16.7).
+## Deviations / notes
+- Closest frame is ~1.15 km wide, not 2.5–3 km. The 610 m walk only covers 213×274 m: at 2.5 km the route was ~90 px and hidden under the markers. The shot stays >1 km and never holds (ZOOM.md "never hold <1 km"); it is darkened with a vector overlay.
+- OSM: a wider road extract was fetched for the close zoom (`data/osm_wide.osm`, Overpass, ODbL).
+- Satellite layer is the EOX s2cloudless 2016 layer, believed CC BY 4.0. ZOOM.md warns about the CC BY-NC-SA vintage: confirm before any upload.
+- Seoul detail-layer ramps were changed (s2 140k–170k, z14 295k–430k px/rad) so no layer box shows. As a result, the Seoul beat sits at ~28–33 km instead of 40 km.
+- `meta.json`: the Illustrations line now says the prop icons are AI-generated with the built-in image generator, not Higgsfield. Note added. `doNotUpload` stays true. With the Higgsfield web icons now used, the credit line should mention Higgsfield Seedream 4.5 for those 7 icons before any upload.
 
-## Licences
-- Natural Earth (public domain).
-- NASA Blue Marble NG via GIBS (public domain; attribution added to `meta.json`).
-- EOX s2cloudless 2016 layer (CC BY 4.0).
-- OSM (ODbL).
-- Kenney SFX (CC0).
-- Music "Curious Kitten": licence still unverified.
+## Deliverables
+- `ggt/qc/sheet_1s_ggt3_vs_ggt2.jpg`: 1 s sheet.
+- `ggt/qc/sbs_vs_ggt_top_DO_NOT_UPLOAD.jpg` and `research1021/replica/cmp/korea_ggt3_sbs_vs_ggt_top_DO_NOT_UPLOAD.mp4` (kept under research1021 so the sync treats it as a third-party ref and never uploads it): 10 beats vs ulmK / v-LJ / yCNSI / mtXDt / f3Dn. Research only, never upload.
+- New code:
+  - `geo_template/ggt_kit2.py`: NeonTerr, Badge, NoSign, FlagBadge, StreetLines, GlowRoute, Pill.
+  - `geo_template/tools_icons_web.py`.
+  - `icons_hf.enable_web()` / `web_path()`.
+  - `qc_kit` classes.
+  - `ggt/motion_qc.py`, `ggt/layer_cover.py`, `ggt/sbs_ggt.py`, `ggt/sheets_g3.py`.

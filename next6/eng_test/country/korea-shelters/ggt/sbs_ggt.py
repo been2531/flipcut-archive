@@ -21,4 +21,4 @@ for i,(tk,r,tr,lab) in enumerate(P):
         "[0:v]scale=540:960,fps=30,setsar=1[a];[1:v]scale=540:960,fps=30,setsar=1[b];[a][b]hstack,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='"+lab.replace(":","\\:")+"   left Korea ggt3 / right "+r+" (ref, research only)':x=14:y=14:fontsize=22:fontcolor=yellow:box=1:boxcolor=black@0.6[v]",
         "-map","[v]","-an","-c:v","libx264","-crf","24","-pix_fmt","yuv420p",o],check=True)
 open("/tmp/k4/sbs_list.txt","w").write("".join(f"file '{p}'\n" for p in parts))
-subprocess.run(["ffmpeg","-v","error","-y","-f","concat","-safe","0","-i","/tmp/k4/sbs_list.txt","-c","copy",f"{Q}/sbs_vs_ggt_top_DO_NOT_UPLOAD.mp4"],check=True); print("mp4 ok")
+subprocess.run(["ffmpeg","-v","error","-y","-f","concat","-safe","0","-i","/tmp/k4/sbs_list.txt","-c","copy",f"{Q}/../../../../research1021/replica/cmp/korea_ggt3_sbs_vs_ggt_top_DO_NOT_UPLOAD.mp4"],check=True); print("mp4 ok")

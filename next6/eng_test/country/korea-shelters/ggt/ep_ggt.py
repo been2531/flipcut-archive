@@ -19,7 +19,7 @@ if os.environ.get("KPRECLEAN","1")!="0":
 from gt import M,Cutout,Label,Pulse,run,W,H
 from clean import Dots,Ring,Streets
 from epkit import Timeline
-icons_hf.enable()
+icons_hf.enable(); HW=set(icons_hf.enable_web())          # prefer the Higgsfield Seedream 4.5 set where it exists
 K.set_captions("ggt",size=38,yc=0.70)                        # R18: small white sans, 2-4 words, 0.70H
 for n in ("Dots","Ring","NeonTerr","StreetLines","GlowRoute","SatDim"): K.ROLL_SHAPES.add(n)
 class SatDim(gt.Actor):
@@ -40,27 +40,28 @@ _d=np.hypot((SHLL[:,0]-USER[0])*111320*math.cos(math.radians(USER[1])),(SHLL[:,1
 STR=Streets(0,0,f"{EPD}/data/osm_user.osm"); RPTS,RLEN=STR.route(USER,NEAR); WALK=max(1,round(RLEN/80)); RLEN_R=int(round(RLEN/10)*10)
 KOR=M.BYISO["KOR"]["rings"]
 def km(k,lat=37.55): return W*6371.0*math.cos(math.radians(lat))/k      # frame width km -> view scale (px/rad)
-def pick(mask,r0=4.0,r1=11.0,ang0=0.0,n=3):
+def pick(mask,r0=4.0,r1=11.0,angs=(0,120,240)):
     """n real shelters of one category around Seoul, spread by angle (for badge markers)"""
     P=SHLL[mask]; dx=(P[:,0]-SEOUL[0])*88.2; dy=(P[:,1]-SEOUL[1])*111.0; r=np.hypot(dx,dy); an=np.degrees(np.arctan2(dy,dx))
     out=[]
-    for k in range(n):
-        tgt=ang0+360*k/n; sc=np.abs(((an-tgt)+180)%360-180)+np.where((r>r0)&(r<r1),0,999)+np.abs(r-(r0+r1)/2)*2
+    for tgt in angs:
+        sc=np.abs(((an-tgt)+180)%360-180)+np.where((r>r0)&(r<r1),0,999)+np.abs(r-(r0+r1)/2)*2
         out.append(tuple(P[sc.argmin()]))
     return out
+LAYR=dict(s2=(140000,170000),z14=(295000,430000))   # ramps chosen so each detail layer only shows when it covers the whole 9:16 frame (layer_cover.py)
 # ---------------------------------------------------------------- ONE continuous camera (R7): zoom-throughs between beats, never static
 WIDE=(127.9,36.5,1500)                                        # loop view (frame 0 == last frame)
 NAT=(127.75,36.1)
-SEOUL40=(126.985,37.552,km(40)); D10=(126.983,37.556,km(10))
+SEOUL40=(126.99,37.55,km(30)); D10=(126.983,37.556,km(10))
 _rc=[((RPTS[0][0]+RPTS[-1][0])/2,(RPTS[0][1]+RPTS[-1][1])/2)][0]
 CLOSE0=(USER[0]+0.0002,USER[1]+0.0006,km(2.7)); CLOSE1=(_rc[0],_rc[1]+0.0004,km(1.5)); CLOSE2=(_rc[0]-0.0002,_rc[1]+0.0006,km(1.15))   # 610 m route: closest frame ~1.15 km (>1 km, always moving)
 KEYS=[(0.0,*WIDE),(1.0,127.85,36.3,3400),(b("L01"),127.85,36.3,4300),(a("L02",0.6),*NAT,5600),(b("L02"),*NAT,6300),
-      (b("L03"),*NAT,7200),(b("L04",-0.4),127.6,36.5,8600),
-      (a("L05",0.9),127.0,37.56,km(70)),(w("L05",5),126.99,37.555,km(45)),(b("L05"),126.98,37.56,km(34)),
-      (a("L07",1.2),127.7,36.25,7400),(b("L07"),*NAT,6600),(w("L08",5),*NAT,6900),(b("L08"),127.7,36.15,7800),
-      (a("L09",0.35),127.05,37.5,km(120)),(w("L09",3),*SEOUL40),(w("L09",8,-0.1),*D10),(b("L09",0.25),*CLOSE0),
+      (b("L03"),*NAT,7200),(b("L04",-0.6),127.5,36.6,9000),
+      (a("L05",1.0),127.0,37.545,km(33)),(w("L05",5),126.995,37.55,km(30.5)),(b("L05",-0.35),126.99,37.553,km(28)),
+      (a("L07",1.4),127.7,36.25,7400),(b("L07"),*NAT,6600),(w("L08",5),*NAT,6900),(b("L08",-0.5),127.7,36.15,7800),
+      (w("L09",3),*SEOUL40),(w("L09",8,-0.1),*D10),(b("L09",0.25),*CLOSE0),
       (a("L10",2.5),*CLOSE1),(b("L10"),*CLOSE2),
-      (a("L11",0.9),*D10),(w("L11",6),*SEOUL40),(b("L11"),*NAT,7800),
+      (a("L11",1.4),*D10),(w("L11",6,0.2),*SEOUL40),(b("L11"),*NAT,7800),
       (b("L12"),127.85,36.3,4300),(TOT-0.25,*WIDE),(TOT,*WIDE)]
 cam=K.KeyCam([dict(t0=0.0,style="sat",keys=KEYS)])
 CUTS=[]
@@ -73,7 +74,7 @@ def cutkw(**kw):
     kw.setdefault("tex_fit","stretch"); kw.setdefault("label_tf",K._tf("Roboto",800)); kw.setdefault("label_track",0.0); return kw
 def big(t0,t1,txt,pos,sz,col=(255,255,255)):        # R20 heavy white sans number, scale slam
     return K.YearText(t0,t1,txt,pos,[(t0,sz*1.18),(t0+0.25,sz),(t1,sz*1.03)],col=col,tf=SANS,shadow=0.6,bold=0.0)
-def prop(t0,t1,name,pos,px,**kw): return K.Icon(t0,t1,"hf:"+name,pos,size=px/2,bob=kw.pop("bob",2),**kw)
+def prop(t0,t1,name,pos,px,**kw): return K.Icon(t0,t1,("hw:" if name in HW else "hf:")+name,pos,size=px/2,bob=kw.pop("bob",2),**kw)
 # B1 hook L01-L02 (R1 R2): moving wide map -> waving Taegukgi cut-out, flag badge with pulse rings, siren prop, neon edge with the rest dimmed
 KCUT=Cutout(0.25,a("L03",-0.15),KOR,label=("South Korea",44),label_late=True,label_dxy=(250,-15),label_leader=(0.72,0.18),minarea=0.05,
             **cutkw(lift=float(os.environ.get("KLIFT","0")),thick=7,cloth=dict(amp=0.012,lam=0.5,freq=0.33,shade=0.21),
@@ -100,13 +101,13 @@ A.append(prop(w("L04",4,-0.2),b("L04"),"bunker",("scr",0.36,0.27),340,bob=0))
 A.append(prop(w("L04",6,-0.25),b("L04"),"tree",("scr",0.69,0.255),300,bob=0))
 A.append(K2.NoSign(w("L04",4,0.12),b("L04"),("scr",0.36,0.27),size=360))
 # B4 Seoul L05: zoom-through to Seoul; per category a 3D prop + white-disc badges on real shelters of that category
-CATS=[(a("L05",0.0),w("L05",3,-0.1),CAT==0,"apartment",(255,140,40),0),(w("L05",3,-0.1),w("L05",6,-0.1),CAT==2,"subway_entrance",(40,130,240),40),
-      (w("L05",6,-0.1),b("L05",0.0),CAT==1,"underground_parking",(225,60,150),80)]
+CATS=[(a("L05",0.0),w("L05",3,-0.1),CAT==0,"apartment",(255,140,40),(-5,95,185)),(w("L05",3,-0.1),w("L05",6,-0.1),CAT==2,"subway_entrance",(40,130,240),(20,130,175)),
+      (w("L05",6,-0.1),b("L05",0.0),CAT==1,"underground_parking",(225,60,150),(-15,60,160))]
 A.append(Dots(a("L05",0.0),a("L07",0.3),SHLL,col=YEL,r=2.2,reveal=0.01,order=None,hl=[(x0,x1,m) for x0,x1,m,*_ in CATS],hl_col=YEL,base_dim=0.25))
-A.append(K2.Pill(a("L05",0.8),b("L05"),"SEOUL",SEOUL,bg=YEL,size=42))
+A.append(K2.Pill(a("L05",0.8),b("L05",-0.4),"SEOUL",SEOUL,bg=YEL,size=42))
 for x0,x1,m,ic,col,ang in CATS:
     A.append(prop(x0+0.02,x1,ic,("scr",0.5,0.205),320 if ic!="apartment" else 300,sound="popb"))
-    for j,ll in enumerate(pick(m,10.0,18.0,ang)): A.append(K2.Badge(x0+0.25+0.12*j,x1,ll,glyph="down",col=col,size=120,sound=None))
+    for j,ll in enumerate(pick(m,4.5,9.0,ang)): A.append(K2.Badge(x0+0.25+0.12*j,x1,ll,glyph="down",col=col,size=120,sound=None))
 # B5 'government sites only' L07: pull back, Korea goes grey (neon edge grey), government badge + magnifier prop
 A.append(K2.NeonTerr(a("L07",0.0),w("L08",5,0.05),KOR,col=(200,200,206),dim=0.40,fill_a=0.30,core=4,glow=22,pulse=0.0))
 A.append(Dots(a("L07",0.0),w("L08",5,0.05),SHLL,col=(170,170,176),r=2.2,reveal=0.01,order=None,alpha=0.7))
@@ -131,7 +132,7 @@ A.append(K.OpenRing(w("L09",8,0.1),a("L10",0.3),NEAR,r=80,col=YEL,w=7))
 # B8 close zoom L10 (R9 R12, ZOOM.md): satellite darkened 42 %, white OSM roads, thick glowing route with a walking avatar, measures
 A.append(SatDim(b("L09",-0.7),a("L11",1.0),[(b("L09",-0.7),0.0),(b("L09",0.3),0.45),(b("L10"),0.45),(a("L11",0.9),0.0)]))
 A.append(K2.StreetLines(b("L09",-0.6),a("L11",0.9),f"{EPD}/data/osm_wide.osm",alpha=[(b("L09",-0.6),0.0),(b("L09",0.3),0.9),(b("L10"),0.9),(a("L11",0.8),0.0)]))
-A.append(K2.GlowRoute(a("L10",0.3),a("L11",0.7),RPTS,dur=3.8,col=YEL,w=12,glow=36,avatar=icons_hf.img("person_walking"),avatar_size=78))
+A.append(K2.GlowRoute(a("L10",0.3),a("L11",0.7),RPTS,dur=3.8,col=YEL,w=12,glow=36,avatar=icons_hf.img(icons_hf.web_path("person_walking") if "person_walking" in HW else "person_walking"),avatar_size=78))
 def mcount(t,t0=w("L10",5,-0.1),d=0.8): u=gt.eo(gt.clamp((t-t0)/d)); return f"{int(round(RLEN_R*u))} m"
 A.append(big(w("L10",5,-0.1),w("L10",10,0.0),mcount,("scr",0.5,0.205),180))
 A.append(prop(w("L10",11,-0.2),b("L10",0.1),"timer",("scr",0.28,0.21),280,sound="tick"))
@@ -148,7 +149,9 @@ A+=[K2.FlagBadge(w("L12",1,-0.1),TOT-0.6,("scr",0.5,0.205),FLAG,size=140,crop=(0
     Pulse(w("L12",1,0.0),TOT-0.6,SEOUL,col=(255,70,60),maxr=170,speed=1.3)]
 # ---------------------------------------------------------------- QC size refs (R16: props 250-350 px, hero 450-600 px; visible bbox ~0.9x the PNG box)
 for x in A:
-    if type(x).__name__=="Icon" and x.name.startswith("hf:"): x.ref_min=dict(dim="w",px=int(x.size*2*0.55))
+    if type(x).__name__=="Icon" and x.name[:3] in ("hf:","hw:"):
+        im=icons_hf.img(icons_hf.web_path(x.name[3:]) if x.name[:3]=="hw:" else x.name[3:]); tall=im.height()>=im.width()
+        x.ref_min=dict(dim="h" if tall else "w",px=int(x.size*2*0.80))   # longest visible side >= 80 % of the requested prop size
 CAPS={"L01":["Where would you run","if a siren","went off","right now?"],"L02":["In South Korea","the answer is","right under your feet"],
       "L03":["About 17,000","civil-defense","shelters"],"L04":["And no","they're not bunkers","in the woods"],
       "L05":["They're apartment","basements","subway stations","and underground malls"],"L07":["For years","you could only","find them","on government sites"],
@@ -156,7 +159,7 @@ CAPS={"L01":["Where would you run","if a siren","went off","right now?"],"L02":[
       "L10":["From this corner","in Seoul","it's about","600 metres","An 8-minute walk"],"L11":["So","if a siren","ever sounds","you'll know","where to go"],
       "L12":["Now...","think fast"]}
 gt.cap_chunks=lambda caps,maxw=5: caps
-ep=K.GlobeEpisode("korea-shelters",HERE,[("world4",0,0,0),("asia6",500,1100,0.04),("kor9",2100,4700,0.05),("seoul_s2_12",17000,38000,0.05),("seoul14",60000,150000,0.04)],cam,A,caps=CAPS,
+ep=K.GlobeEpisode("korea-shelters",HERE,[("world4",0,0,0),("asia6",500,1100,0.04),("kor9",2100,4700,0.05),("seoul_s2_12",LAYR["s2"][0],LAYR["s2"][1],0.05),("seoul14",LAYR["z14"][0],LAYR["z14"][1],0.04)],cam,A,caps=CAPS,
     music=dict(file="/workspace/next6/lib3/curious-kitten.mp3",start=54.0,tempo=0.9665,db=-15,duck=-4,mixer="v2",seed=11,beat_snap=False),
     extra_sfx=[(0.05,"whooshL",-2),(w("L01",6,0.0),"siren",-4),(w("L02",7,0.1),"thud",-2)]
               +[(a("L03",0.05)+0.12*i,"tick",-6) for i in range(9)]+[(a("L03",1.2),"ding",-3),(w("L04",4,0.12),"stamp",-3)]

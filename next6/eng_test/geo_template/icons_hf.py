@@ -45,7 +45,16 @@ def draw(cv,r,t,al,name,shadow=True,shadow_a=0.45,anchor="center",tilt=0.0,glow=
         cv.save(); cv.translate(r*0.05,r*0.08); cv.drawImageRect(im,rect,samp,p); cv.restore()
     cv.drawImageRect(im,rect,samp,skia.Paint(Alphaf=al,AntiAlias=True))
     cv.restore()
-def _mk(name): return lambda cv,r,t,al,**kw: draw(cv,r,t,al,name,**kw)
+def _mk(name,**dk): return lambda cv,r,t,al,**kw: draw(cv,r,t,al,name,**{**dk,**kw})
+DW=os.path.join(os.path.dirname(os.path.abspath(__file__)),"assets","icons_hf_web")     # Higgsfield Seedream 4.5 set (tools_icons_web.py)
+def web_path(name): return os.path.join(DW,f"{name}.png")
+def enable_web(prefix="hw:",shadow_a=0.25):
+    """registers K.ICONS["hw:<name>"] from assets/icons_hf_web (baked soft contact shadow -> lighter drop shadow by default)"""
+    import ggt_kit as K
+    m=json.load(open(os.path.join(DW,"manifest.json")))
+    for n,v in m["icons"].items():
+        if v.get("status")=="ok": K.ICONS[prefix+n]=_mk(web_path(n),shadow_a=shadow_a)
+    return [n for n,v in m["icons"].items() if v.get("status")=="ok"]
 def enable(override=None,prefix="hf:"):
     import ggt_kit as K
     for n in names(): K.ICONS[prefix+n]=_mk(n)
