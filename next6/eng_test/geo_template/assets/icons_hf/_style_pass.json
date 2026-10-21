@@ -1,0 +1,162 @@
+{
+ "siren": {
+  "gamma": 0.92,
+  "src_median_lum": 0.404,
+  "size": [
+   610,
+   808
+  ]
+ },
+ "shelter_sign": {
+  "gamma": 0.92,
+  "src_median_lum": 0.358,
+  "size": [
+   531,
+   808
+  ]
+ },
+ "shelter_sign_v1": {
+  "gamma": 0.92,
+  "src_median_lum": 0.44,
+  "size": [
+   512,
+   808
+  ]
+ },
+ "subway_entrance": {
+  "gamma": 0.92,
+  "src_median_lum": 0.463,
+  "size": [
+   751,
+   808
+  ]
+ },
+ "apartment": {
+  "gamma": 0.975,
+  "src_median_lum": 0.552,
+  "size": [
+   547,
+   808
+  ]
+ },
+ "underground_parking": {
+  "gamma": 0.92,
+  "src_median_lum": 0.376,
+  "size": [
+   808,
+   663
+  ]
+ },
+ "phone_pin": {
+  "gamma": 1.08,
+  "src_median_lum": 0.667,
+  "size": [
+   718,
+   808
+  ]
+ },
+ "magnifier": {
+  "gamma": 1.08,
+  "src_median_lum": 0.685,
+  "size": [
+   766,
+   808
+  ]
+ },
+ "map_pin": {
+  "gamma": 0.92,
+  "src_median_lum": 0.34,
+  "size": [
+   521,
+   808
+  ]
+ },
+ "person_walking": {
+  "gamma": 0.92,
+  "src_median_lum": 0.419,
+  "size": [
+   448,
+   808
+  ]
+ },
+ "person_walking_v1": {
+  "gamma": 0.92,
+  "src_median_lum": 0.279,
+  "size": [
+   430,
+   808
+  ]
+ },
+ "timer": {
+  "gamma": 1.08,
+  "src_median_lum": 0.713,
+  "size": [
+   659,
+   808
+  ]
+ },
+ "bunker": {
+  "gamma": 0.92,
+  "src_median_lum": 0.352,
+  "size": [
+   808,
+   558
+  ]
+ },
+ "tree": {
+  "gamma": 0.92,
+  "src_median_lum": 0.328,
+  "size": [
+   681,
+   808
+  ]
+ },
+ "warning": {
+  "gamma": 1.08,
+  "src_median_lum": 0.729,
+  "size": [
+   797,
+   808
+  ]
+ },
+ "coin": {
+  "gamma": 1.08,
+  "src_median_lum": 0.725,
+  "size": [
+   778,
+   808
+  ]
+ },
+ "scroll": {
+  "gamma": 1.08,
+  "src_median_lum": 0.692,
+  "size": [
+   808,
+   731
+  ]
+ },
+ "ship": {
+  "gamma": 0.92,
+  "src_median_lum": 0.25,
+  "size": [
+   808,
+   675
+  ]
+ },
+ "plane": {
+  "gamma": 1.08,
+  "src_median_lum": 0.89,
+  "size": [
+   808,
+   482
+  ]
+ },
+ "factory": {
+  "gamma": 0.92,
+  "src_median_lum": 0.332,
+  "size": [
+   720,
+   808
+  ]
+ }
+}

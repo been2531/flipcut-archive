@@ -71,3 +71,8 @@ How this applies to Korea:
 - `mapr3.set_preclean(dict(..., land_src="bmng", land_match=1.0, land_layers="sam6+guy8"))` blends NASA Blue Marble NG (public domain; tiles fetched by `maps3/bmng.py` into `maps3/<layer>_bmng.jpg`) over land on z≤9 layers. Leave out `land_layers` to apply it to every layer, as Korea does.
 - Attribution line: "Land colour: Blue Marble Next Generation, NASA Earth Observatory / NASA GIBS (public domain)". EOX s2cloudless 2018+ is CC BY-NC-SA: don't use it.
 - QC: `streak_qc.py ours.mp4 ref.mp4 2 out.json` → `land_flagged` uses `land_steps` v2 (straight, block-consistent land luminance/colour steps).
+
+## PNG prop icons (2026-10-21, opt-in)
+- `geo_template/icons_hf.py`: `icons_hf.enable()` registers `ggt_kit.ICONS["hf:<name>"]` for the 18 PNGs in `geo_template/assets/icons_hf/` (siren, shelter_sign, subway_entrance, apartment, underground_parking, phone_pin, magnifier, map_pin, person_walking, timer, bunker, tree, warning, coin, scroll, ship, plane, factory). Use them as `K.Icon(t0,t1,"hf:siren",pos,size=r)`; the longest side is 2r. Icon kwargs (ikw): `shadow`, `shadow_a`, `anchor="bottom"`, `tilt`, `glow=(r,g,b)`. `enable(override={"bunker2":"bunker"})` swaps a vector name, opt-in only. Nothing changes without `enable()`.
+- Regenerate keying/sheets: `/workspace/.venv-rembg/bin/python geo_template/tools_icons_hf.py` (rembg isnet + hole fill + style pass). `manifest.json` holds the prompts.
+- GGT size guide at 1080w: markers 110–160 px, props 250–350 px, hero 450–600 px (research1021/GGT_PLAYBOOK.md R16).

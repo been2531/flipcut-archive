@@ -1,0 +1,315 @@
+{
+ "note": "Generated 2026-10-21 (KST). Higgsfield could not be used: balance 0.18 credits on Pro plan, cheapest image = 0.5 credit, 'unlimited' not active for any model (tried nano_banana_pro, nano_banana_2, gpt_image_2, seedream_v5_lite, flux_2: all 'Unlimited generations aren't supported'). Fallback: Grok Bot built-in image generator.",
+ "generator": "grok-bot GenerateImage (built-in image model)",
+ "seed": null,
+ "seed_note": "generator does not expose seeds; raw source kept in raw/<name>.jpg",
+ "aspect": "1:1",
+ "raw_size": [
+  1024,
+  1024
+ ],
+ "style_suffix": "Single isolated object, centred, three-quarter view (from slightly above), soft studio lighting from top-left, gentle ambient occlusion, smooth stylised semi-realistic materials, slightly saturated colours, clean silhouette, mobile strategy game icon quality. Plain solid flat light grey background, no shadow on background, no text, no letters, no logos, no border. Entire object fully visible with margin.",
+ "post": "tools_icons_hf.py: rembg isnet-general-use + edge decontamination vs corner bg + interior hole fill (+ colour-key union for underground_parking,bunker); trim; longest side 760 + 24px pad; style pass gamma to median lum 0.56 (clamp 0.92-1.08), sat x1.08",
+ "default_variant": {
+  "siren": "siren",
+  "shelter_sign": "shelter_sign",
+  "subway_entrance": "subway_entrance",
+  "apartment": "apartment",
+  "underground_parking": "underground_parking",
+  "phone_pin": "phone_pin",
+  "magnifier": "magnifier",
+  "map_pin": "map_pin",
+  "person_walking": "person_walking",
+  "timer": "timer",
+  "bunker": "bunker",
+  "tree": "tree",
+  "warning": "warning",
+  "coin": "coin",
+  "scroll": "scroll",
+  "ship": "ship",
+  "plane": "plane",
+  "factory": "factory"
+ },
+ "icons": {
+  "siren": {
+   "file": "siren.png",
+   "raw": "raw/siren.jpg",
+   "prompt": "Premium 3D game asset render of red rotating emergency siren beacon light on a short grey metal base, glowing red dome. Single isolated object, centred, three-quarter view (from slightly above), soft studio lighting from top-left, gentle ambient occlusion, smooth stylised semi-realistic materials, slightly saturated colours, clean silhouette, mobile strategy game icon quality. Plain solid flat light grey background, no shadow on background, no text, no letters, no logos, no border. Entire object fully visible with margin.",
+   "model": "grok-bot GenerateImage",
+   "seed": null,
+   "status": "ok",
+   "gamma": 0.92,
+   "src_median_lum": 0.404,
+   "size": [
+    610,
+    808
+   ]
+  },
+  "shelter_sign": {
+   "file": "shelter_sign.png",
+   "raw": "raw/shelter_sign.jpg",
+   "prompt": "Premium 3D game asset render of small rectangular green metal emergency shelter signboard on a short grey post with a square concrete base; white pictogram of a person running into a doorway under a triangular roof (generic, not the official KR civil-defence mark). Single isolated object, centred, three-quarter view (from slightly above), soft studio lighting from top-left, gentle ambient occlusion, smooth stylised semi-realistic materials, slightly saturated colours, clean silhouette, mobile strategy game icon quality. Plain solid flat light grey background, no shadow on background, no text, no letters, no logos, no border. Entire object fully visible with margin.",
+   "model": "grok-bot GenerateImage",
+   "seed": null,
+   "status": "ok",
+   "gamma": 0.92,
+   "src_median_lum": 0.358,
+   "size": [
+    531,
+    808
+   ]
+  },
+  "shelter_sign_v1": {
+   "file": "shelter_sign_v1.png",
+   "raw": "raw/shelter_sign_v1.jpg",
+   "prompt": "Premium 3D game asset render of (rejected: pole cut off at bottom) same as shelter_sign without base. Single isolated object, centred, three-quarter view (from slightly above), soft studio lighting from top-left, gentle ambient occlusion, smooth stylised semi-realistic materials, slightly saturated colours, clean silhouette, mobile strategy game icon quality. Plain solid flat light grey background, no shadow on background, no text, no letters, no logos, no border. Entire object fully visible with margin.",
+   "model": "grok-bot GenerateImage",
+   "seed": null,
+   "status": "rejected",
+   "gamma": 0.92,
+   "src_median_lum": 0.44,
+   "size": [
+    512,
+    808
+   ]
+  },
+  "subway_entrance": {
+   "file": "subway_entrance.png",
+   "raw": "raw/subway_entrance.jpg",
+   "prompt": "Premium 3D game asset render of city subway station entrance: stairway down with metal railings and small glass canopy, square of pavement. Single isolated object, centred, three-quarter view (from slightly above), soft studio lighting from top-left, gentle ambient occlusion, smooth stylised semi-realistic materials, slightly saturated colours, clean silhouette, mobile strategy game icon quality. Plain solid flat light grey background, no shadow on background, no text, no letters, no logos, no border. Entire object fully visible with margin.",
+   "model": "grok-bot GenerateImage",
+   "seed": null,
+   "status": "ok",
+   "gamma": 0.92,
+   "src_median_lum": 0.463,
+   "size": [
+    751,
+    808
+   ]
+  },
+  "apartment": {
+   "file": "apartment.png",
+   "raw": "raw/apartment.jpg",
+   "prompt": "Premium 3D game asset render of tall modern white East-Asian residential apartment tower with balconies on a small square of ground. Single isolated object, centred, three-quarter view (from slightly above), soft studio lighting from top-left, gentle ambient occlusion, smooth stylised semi-realistic materials, slightly saturated colours, clean silhouette, mobile strategy game icon quality. Plain solid flat light grey background, no shadow on background, no text, no letters, no logos, no border. Entire object fully visible with margin.",
+   "model": "grok-bot GenerateImage",
+   "seed": null,
+   "status": "ok",
+   "gamma": 0.975,
+   "src_median_lum": 0.552,
+   "size": [
+    547,
+    808
+   ]
+  },
+  "underground_parking": {
+   "file": "underground_parking.png",
+   "raw": "raw/underground_parking.jpg",
+   "prompt": "Premium 3D game asset render of underground parking entrance: concrete ramp down into a dark opening with yellow/black barrier arm. Single isolated object, centred, three-quarter view (from slightly above), soft studio lighting from top-left, gentle ambient occlusion, smooth stylised semi-realistic materials, slightly saturated colours, clean silhouette, mobile strategy game icon quality. Plain solid flat light grey background, no shadow on background, no text, no letters, no logos, no border. Entire object fully visible with margin.",
+   "model": "grok-bot GenerateImage",
+   "seed": null,
+   "status": "ok",
+   "gamma": 0.92,
+   "src_median_lum": 0.376,
+   "size": [
+    808,
+    663
+   ]
+  },
+  "phone_pin": {
+   "file": "phone_pin.png",
+   "raw": "raw/phone_pin.jpg",
+   "prompt": "Premium 3D game asset render of black smartphone tilted, screen shows a simple colourful street map with a big red 3D map pin popping out. Single isolated object, centred, three-quarter view (from slightly above), soft studio lighting from top-left, gentle ambient occlusion, smooth stylised semi-realistic materials, slightly saturated colours, clean silhouette, mobile strategy game icon quality. Plain solid flat light grey background, no shadow on background, no text, no letters, no logos, no border. Entire object fully visible with margin.",
+   "model": "grok-bot GenerateImage",
+   "seed": null,
+   "status": "ok",
+   "gamma": 1.08,
+   "src_median_lum": 0.667,
+   "size": [
+    718,
+    808
+   ]
+  },
+  "magnifier": {
+   "file": "magnifier.png",
+   "raw": "raw/magnifier.jpg",
+   "prompt": "Premium 3D game asset render of classic magnifying glass, brass rim, dark wooden handle, tilted diagonally. Single isolated object, centred, three-quarter view (from slightly above), soft studio lighting from top-left, gentle ambient occlusion, smooth stylised semi-realistic materials, slightly saturated colours, clean silhouette, mobile strategy game icon quality. Plain solid flat light grey background, no shadow on background, no text, no letters, no logos, no border. Entire object fully visible with margin.",
+   "model": "grok-bot GenerateImage",
+   "seed": null,
+   "status": "ok",
+   "gamma": 1.08,
+   "src_median_lum": 0.685,
+   "size": [
+    766,
+    808
+   ]
+  },
+  "map_pin": {
+   "file": "map_pin.png",
+   "raw": "raw/map_pin.jpg",
+   "prompt": "Premium 3D game asset render of glossy red map location pin with a white hole, standing on its point. Single isolated object, centred, three-quarter view (from slightly above), soft studio lighting from top-left, gentle ambient occlusion, smooth stylised semi-realistic materials, slightly saturated colours, clean silhouette, mobile strategy game icon quality. Plain solid flat light grey background, no shadow on background, no text, no letters, no logos, no border. Entire object fully visible with margin.",
+   "model": "grok-bot GenerateImage",
+   "seed": null,
+   "status": "ok",
+   "gamma": 0.92,
+   "src_median_lum": 0.34,
+   "size": [
+    521,
+    808
+   ]
+  },
+  "person_walking": {
+   "file": "person_walking.png",
+   "raw": "raw/person_walking.jpg",
+   "prompt": "Premium 3D game asset render of small stylised pedestrian mid-stride, blue jacket, dark trousers, white sneakers, on a tiny round grey base, like a city-builder game miniature. Single isolated object, centred, three-quarter view (from slightly above), soft studio lighting from top-left, gentle ambient occlusion, smooth stylised semi-realistic materials, slightly saturated colours, clean silhouette, mobile strategy game icon quality. Plain solid flat light grey background, no shadow on background, no text, no letters, no logos, no border. Entire object fully visible with margin.",
+   "model": "grok-bot GenerateImage",
+   "seed": null,
+   "status": "ok",
+   "gamma": 0.92,
+   "src_median_lum": 0.419,
+   "size": [
+    448,
+    808
+   ]
+  },
+  "person_walking_v1": {
+   "file": "person_walking_v1.png",
+   "raw": "raw/person_walking_v1.jpg",
+   "prompt": "Premium 3D game asset render of (rejected: Pixar-cartoon style, off-style) walking boy in blue jacket. Single isolated object, centred, three-quarter view (from slightly above), soft studio lighting from top-left, gentle ambient occlusion, smooth stylised semi-realistic materials, slightly saturated colours, clean silhouette, mobile strategy game icon quality. Plain solid flat light grey background, no shadow on background, no text, no letters, no logos, no border. Entire object fully visible with margin.",
+   "model": "grok-bot GenerateImage",
+   "seed": null,
+   "status": "rejected",
+   "gamma": 0.92,
+   "src_median_lum": 0.279,
+   "size": [
+    430,
+    808
+   ]
+  },
+  "timer": {
+   "file": "timer.png",
+   "raw": "raw/timer.jpg",
+   "prompt": "Premium 3D game asset render of chrome and red stopwatch, white face with tick marks, one hand, push button. Single isolated object, centred, three-quarter view (from slightly above), soft studio lighting from top-left, gentle ambient occlusion, smooth stylised semi-realistic materials, slightly saturated colours, clean silhouette, mobile strategy game icon quality. Plain solid flat light grey background, no shadow on background, no text, no letters, no logos, no border. Entire object fully visible with margin.",
+   "model": "grok-bot GenerateImage",
+   "seed": null,
+   "status": "ok",
+   "gamma": 1.08,
+   "src_median_lum": 0.713,
+   "size": [
+    659,
+    808
+   ]
+  },
+  "bunker": {
+   "file": "bunker.png",
+   "raw": "raw/bunker.jpg",
+   "prompt": "Premium 3D game asset render of military concrete dome bunker half-buried in grass mound, steel blast door, slit window. Single isolated object, centred, three-quarter view (from slightly above), soft studio lighting from top-left, gentle ambient occlusion, smooth stylised semi-realistic materials, slightly saturated colours, clean silhouette, mobile strategy game icon quality. Plain solid flat light grey background, no shadow on background, no text, no letters, no logos, no border. Entire object fully visible with margin.",
+   "model": "grok-bot GenerateImage",
+   "seed": null,
+   "status": "ok",
+   "gamma": 0.92,
+   "src_median_lum": 0.352,
+   "size": [
+    808,
+    558
+   ]
+  },
+  "tree": {
+   "file": "tree.png",
+   "raw": "raw/tree.jpg",
+   "prompt": "Premium 3D game asset render of single lush round deciduous tree on a tiny patch of grass. Single isolated object, centred, three-quarter view (from slightly above), soft studio lighting from top-left, gentle ambient occlusion, smooth stylised semi-realistic materials, slightly saturated colours, clean silhouette, mobile strategy game icon quality. Plain solid flat light grey background, no shadow on background, no text, no letters, no logos, no border. Entire object fully visible with margin.",
+   "model": "grok-bot GenerateImage",
+   "seed": null,
+   "status": "ok",
+   "gamma": 0.92,
+   "src_median_lum": 0.328,
+   "size": [
+    681,
+    808
+   ]
+  },
+  "warning": {
+   "file": "warning.png",
+   "raw": "raw/warning.jpg",
+   "prompt": "Premium 3D game asset render of glossy red and white triangular warning sign with bold white exclamation mark. Single isolated object, centred, three-quarter view (from slightly above), soft studio lighting from top-left, gentle ambient occlusion, smooth stylised semi-realistic materials, slightly saturated colours, clean silhouette, mobile strategy game icon quality. Plain solid flat light grey background, no shadow on background, no text, no letters, no logos, no border. Entire object fully visible with margin.",
+   "model": "grok-bot GenerateImage",
+   "seed": null,
+   "status": "ok",
+   "gamma": 1.08,
+   "src_median_lum": 0.729,
+   "size": [
+    797,
+    808
+   ]
+  },
+  "coin": {
+   "file": "coin.png",
+   "raw": "raw/coin.jpg",
+   "prompt": "Premium 3D game asset render of shiny thick gold coin tilted on edge, embossed star, ridged rim. Single isolated object, centred, three-quarter view (from slightly above), soft studio lighting from top-left, gentle ambient occlusion, smooth stylised semi-realistic materials, slightly saturated colours, clean silhouette, mobile strategy game icon quality. Plain solid flat light grey background, no shadow on background, no text, no letters, no logos, no border. Entire object fully visible with margin.",
+   "model": "grok-bot GenerateImage",
+   "seed": null,
+   "status": "ok",
+   "gamma": 1.08,
+   "src_median_lum": 0.725,
+   "size": [
+    778,
+    808
+   ]
+  },
+  "scroll": {
+   "file": "scroll.png",
+   "raw": "raw/scroll.jpg",
+   "prompt": "Premium 3D game asset render of old parchment scroll, wooden rollers, red wax seal on ribbon, illegible scribble lines. Single isolated object, centred, three-quarter view (from slightly above), soft studio lighting from top-left, gentle ambient occlusion, smooth stylised semi-realistic materials, slightly saturated colours, clean silhouette, mobile strategy game icon quality. Plain solid flat light grey background, no shadow on background, no text, no letters, no logos, no border. Entire object fully visible with margin.",
+   "model": "grok-bot GenerateImage",
+   "seed": null,
+   "status": "ok",
+   "gamma": 1.08,
+   "src_median_lum": 0.692,
+   "size": [
+    808,
+    731
+   ]
+  },
+  "ship": {
+   "file": "ship.png",
+   "raw": "raw/ship.jpg",
+   "prompt": "Premium 3D game asset render of modern cargo container ship with colourful stacked containers, red/black hull, white bridge, facing right. Single isolated object, centred, three-quarter view (from slightly above), soft studio lighting from top-left, gentle ambient occlusion, smooth stylised semi-realistic materials, slightly saturated colours, clean silhouette, mobile strategy game icon quality. Plain solid flat light grey background, no shadow on background, no text, no letters, no logos, no border. Entire object fully visible with margin.",
+   "model": "grok-bot GenerateImage",
+   "seed": null,
+   "status": "ok",
+   "gamma": 0.92,
+   "src_median_lum": 0.25,
+   "size": [
+    808,
+    675
+   ]
+  },
+  "plane": {
+   "file": "plane.png",
+   "raw": "raw/plane.jpg",
+   "prompt": "Premium 3D game asset render of white twin-engine airliner, plain blue tail and belly stripe, flying right, banking slightly (no airline livery). Single isolated object, centred, three-quarter view (from slightly above), soft studio lighting from top-left, gentle ambient occlusion, smooth stylised semi-realistic materials, slightly saturated colours, clean silhouette, mobile strategy game icon quality. Plain solid flat light grey background, no shadow on background, no text, no letters, no logos, no border. Entire object fully visible with margin.",
+   "model": "grok-bot GenerateImage",
+   "seed": null,
+   "status": "ok",
+   "gamma": 1.08,
+   "src_median_lum": 0.89,
+   "size": [
+    808,
+    482
+   ]
+  },
+  "factory": {
+   "file": "factory.png",
+   "raw": "raw/factory.jpg",
+   "prompt": "Premium 3D game asset render of compact red-brick factory, saw-tooth roof, two smokestacks with white smoke. Single isolated object, centred, three-quarter view (from slightly above), soft studio lighting from top-left, gentle ambient occlusion, smooth stylised semi-realistic materials, slightly saturated colours, clean silhouette, mobile strategy game icon quality. Plain solid flat light grey background, no shadow on background, no text, no letters, no logos, no border. Entire object fully visible with margin.",
+   "model": "grok-bot GenerateImage",
+   "seed": null,
+   "status": "ok",
+   "gamma": 0.92,
+   "src_median_lum": 0.332,
+   "size": [
+    720,
+    808
+   ]
+  }
+ }
+}
