@@ -89,3 +89,16 @@ Fixes made at 10 fps:
 - Wide satellite shots: the original's stylised projection (anisotropic) and its mosaic texture.
 - Prop art is still vector, not hand-painted.
 - Voice timbre (Supertonic).
+
+## Pass 7 — wide satellite shots (19:50 KST)
+**Finding:** the original's wide shots are a flat Web-Mercator map with **camera roll** (in-plane rotation, up to ~±15–20°), not a globe and not a different projection (projections.py fits: no roll-free projection explains the landmarks). 8.5–11 s ≈ lon 3.7 / lat 49.0 / s≈1790 / roll +14°; 16 s ≈ lon −38.9 / lat 7.6 / s≈496 / roll −18.6°.
+**Method:** `widefit.py` / `widefit_run.py` register every 0.25 s of the original to the world texture by land/sea mask (polygon-rasterised land mask, coarse-to-fine search over lon, lat, scale, roll); `widekeys.py` accepts a fit only if it clearly beats the current camera (cost < 0.85·cur and < 0.25), median-smooths it and writes `fit/wide_keys.json`. The episode swaps those keys in and uses a roll track (`GlobeEpisode(roll=…)`); globe curvature is off when wide keys exist. Run 69.75–73 is skipped (`WIDE_SKIP`) because it made gap2 worse. `widefit2.py` (flag pixels excluded) confirmed the 10 s fit.
+**Grade:** per-mosaic LUTs were fitted (`gradefit3.py`). A leave-one-out test showed only the guy8 LUT helps, so the default grade is `ggt3b` = ggt2 + guy8 LUT.
+**Flags/labels (shot A):** the original's flags float about 55 px above the map (a sweep of lift and scale picked lift 55, scale 1.0). The flags are muted and warm with a thin edge (`tex_tint`, `edge_w`/`edge_a`). Labels now sit above their dots, as in the original, and are drawn after all cut-outs (`label_late`), so a later flag can no longer hide a label (it used to hide "France" at 7.7 s). Bigger labels (×1.15) were tried and rejected by the size QC.
+**Numbers (gap2, lower is better):** 7–11 s 0.660 → 0.352; 15–17 s 0.641 → 0.182; 0 s 0.493 → 0.220; 67–72 s all better. Whole-video mean 0.354 → 0.296, no second worse by >0.01 (table: `qc/wide_gap_table.md`; sheet: `qc/wide_before_after.jpg`). Layout QC p7final at 10 fps: 0 flags (only the allowed margin spans while elements move).
+**Still differs:**
+- 7–7.7 s: the original's flags look larger than the land under them and the frame sits slightly wider and further left; our camera is a little tighter.
+- 15.5 s: the original already shows the "6,220 mi" measure and a bolder French Guiana label; ours appears later.
+- Shot H (70–72 s, gap2 ≈ 0.40–0.45): the original texture is softer and its sea darker and flatter; our high-res mosaic shows rivers and shelf ridges. Softening the guy8 mosaic did not help: those frames come from other layers.
+- Labels in shot A are the same size as the QC references, but the original's look heavier (bolder weight and shadow).
+- The texture source differs (the original's land is smoother and more uniform green-brown), so struct ≈ 0.3–0.4 remains in the shot-A frames.

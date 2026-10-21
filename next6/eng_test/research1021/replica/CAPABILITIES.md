@@ -47,3 +47,17 @@ How this applies to Korea:
 - Run `qc.py` on the episode and fix any flags.
 - Use `GlobeEpisode` with low g for the intro wide shot.
 - Keep `doNotUpload: true`.
+
+## Pass 7 additions (all opt-in; existing episodes render unchanged)
+- `ggt_kit.GlobeEpisode(..., roll=[(t,deg),…])`: camera roll about (W/2, CY). Shapes are drawn rotated; Cut-out labels and other text stay upright at their rotated positions (`draw_actor`, `ROLL_SHAPES`). QC collection respects roll.
+- `gt.Cutout(label_late=True)`: the label is drawn after all map actors, so later cut-outs never cover it. Also opt-in: `tex_tint=(r,g,b[,desat])`, `edge_w`, `edge_a`.
+- mapr3 per-mosaic grade hook: `GRADES["<grade>:<layer>"]` overrides `GRADES["<grade>"]` for that mosaic (`K.make_lut_grade(name,base,lut.json)`).
+- `geo_template/projections.py`: mercator, equirect, miller, natural_earth, equal_earth, robinson, winkel and ortho, plus rotate, for landmark analysis.
+- Registration tools (research1021/replica):
+  - `widefit.py` / `widefit_run.py t0 t1 step tag` (mercator + roll fit of a reference video by land/sea mask);
+  - `widefit2.py` (excludes cut-out pixels);
+  - `widekeys.py` → `fit/wide_keys.json`;
+  - `gradefit3.py` (per-mosaic LUT);
+  - `widecrops.py` (orig | before | after sheet).
+- `place.py KEEP=1 PFPS=5 ONLY=…`: re-place only some labels while keeping the others' placements.
+- ep_replica env switches: `RWIDE=0` (pass-6 camera/grade/flags), `WIDE_SKIP`, `RGRADE`, `ALIFT`, `ASCALE`, `AFS`, `HLIFT`, `HSCALE`.

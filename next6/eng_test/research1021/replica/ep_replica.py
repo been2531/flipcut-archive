@@ -11,7 +11,9 @@ if os.environ.get("RWIDE","1")!="0" and os.path.exists(f"{os.path.dirname(os.pat
         gt.M.GRADES[f"ggt3-{_l}"]=gt.M.GRADES["ggt2"]
         for _m in ("world4","atl5","europe6","sam6","guy8"):
             if _m!=_l: gt.M.GRADES[f"ggt3-{_l}:{_m}"]=gt.M.GRADES[f"ggt3:{_m}"]
-gt.M.set_grade(os.environ.get("RGRADE","ggt3" if "ggt3" in gt.M.GRADES else "ggt2"))
+if "ggt3" in gt.M.GRADES:   # ggt3b = global ggt2 + only the guy8 LUT (leave-one-out: world4/atl5/europe6/sam6 LUTs raised gap2)
+    gt.M.GRADES["ggt3b"]=gt.M.GRADES["ggt2"]; gt.M.GRADES["ggt3b:guy8"]=gt.M.GRADES["ggt3:guy8"]
+gt.M.set_grade(os.environ.get("RGRADE","ggt3b" if "ggt3b" in gt.M.GRADES else "ggt2"))
 from gt import M,Cutout,Label,Glow,Pulse,Episode,run
 HERE=os.path.dirname(os.path.abspath(__file__)); EP=f"{HERE}/ep"
 from lines_def import L as LDEF, ITALIC
