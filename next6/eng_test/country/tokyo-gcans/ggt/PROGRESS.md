@@ -1,0 +1,15 @@
+# Tokyo G-Cans ggt build — progress (restart pointer)
+- [x] t2 render + QC (0 layout/placement/timing flags); 0.5 s self-review -> gear badges low contrast, loop seam (roads fade at t=0)
+- [x] fixes: SatDim/StreetLines life -1..TOT+1 (loop), gear badges blue disc, drifts sped up (tunnel 9.9->7.4 km, end 1.85->2.35 km) so GGT-tool longest still <=~1 s
+- [x] analytic camqc: longest still 0.93 s, moving 0.897, closest 1.85 km; ggtqc t4: 0 flags
+- [x] t4 render done 01:25 (ggt/tokyo-gcans.mp4); t3 kept at /tmp/t3.mp4
+- [ ] t4 QC: motion_qc, sharp_seam, streak, loudness, camprof+camstats (nohup -> /tmp/qc_t4.log)
+- [ ] sheets (contact_1s, contact_0p5s_*), preview720, sbs_ggt.py (research1021/replica/cmp/tokyo_*)
+- [ ] copy final to country/tokyo-gcans/tokyo-gcans.mp4 (old -> tokyo-gcans_v2_gt_backup.mp4), meta.json, REPORT.md, qc/QC_SUMMARY.md
+- [ ] flipcut_sync.sh, final report
+- [x] t4 QC: cuts 0, static 0.1, -17.1 LUFS/-3.0 dBTP, loop seam 5.29 (<last2 7.89), camstats moving 0.796 still 1.9 s; STREAK land_flagged 13.5,15.5 (step 6.74) -> investigating
+- [x] streak flags reviewed: 13.5 = radial zoom blur frame (BLURS 12.7-14.0); 15.5 = straight Edogawa levee edge at x~1006 (natural feature, visually no seam, crop /tmp/c15x.jpg). Treated as false positives.
+- [x] final copied to country/tokyo-gcans/tokyo-gcans.mp4 (old -> tokyo-gcans_v2_gt_backup.mp4); meta.json updated (backup meta_v2_backup.json), doNotUpload true
+- [x] qc/QC_SUMMARY.md written
+- [x] REPORT.md written
+- [x] playbook note appended; next: flipcut_sync.sh

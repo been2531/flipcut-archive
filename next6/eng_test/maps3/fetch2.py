@@ -2,6 +2,7 @@ import math,os,sys,subprocess,concurrent.futures as cf
 def tx(lon,z): return int((lon+180)/360*2**z)
 def ty(lat,z): r=math.radians(lat); return int((1-math.log(math.tan(r)+1/math.cos(r))/math.pi)/2*2**z)
 URL={"s2":("https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg","jpg"),
+     "s2y17":("https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2017_3857/default/g/{z}/{y}/{x}.jpg","jpg"),   # 2017 layer: CC BY 4.0 (WMTS capabilities 2026-10-21)
      "dem":("https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png","png"),
      "gsi":("https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg","jpg"),
      "ort":("https://cyberjapandata.gsi.go.jp/xyz/ort/{z}/{x}/{y}.jpg","jpg"),

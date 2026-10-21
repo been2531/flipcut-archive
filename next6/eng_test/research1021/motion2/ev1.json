@@ -1,0 +1,137 @@
+[
+{
+"id": "ulmK_X",
+"video": "/workspace/next6/eng_test/research1021/ggt_top/ulmKClgP85g/ref.mp4",
+"t": 2.2,
+"x": 0.55,
+"y": 0.5,
+"r": 0.3,
+"mode": "in"
+},
+{
+"id": "ulmK_skull",
+"video": "/workspace/next6/eng_test/research1021/ggt_top/ulmKClgP85g/ref.mp4",
+"t": 10.3,
+"x": 0.5,
+"y": 0.38,
+"r": 0.4,
+"mode": "in"
+},
+{
+"id": "ulmK_clouds",
+"video": "/workspace/next6/eng_test/research1021/ggt_top/ulmKClgP85g/ref.mp4",
+"t": 29.5,
+"x": 0.55,
+"y": 0.5,
+"r": 0.35,
+"mode": "in"
+},
+{
+"id": "ulmK_badges",
+"video": "/workspace/next6/eng_test/research1021/ggt_top/ulmKClgP85g/ref.mp4",
+"t": 50.3,
+"x": 0.45,
+"y": 0.5,
+"r": 0.3,
+"mode": "in"
+},
+{
+"id": "ulmK_gov",
+"video": "/workspace/next6/eng_test/research1021/ggt_top/ulmKClgP85g/ref.mp4",
+"t": 52.3,
+"x": 0.5,
+"y": 0.38,
+"r": 0.25,
+"mode": "in"
+},
+{
+"id": "ulmK_nosign",
+"video": "/workspace/next6/eng_test/research1021/ggt_top/ulmKClgP85g/ref.mp4",
+"t": 54.3,
+"x": 0.5,
+"y": 0.4,
+"r": 0.3,
+"mode": "in"
+},
+{
+"id": "ulmK_emoji",
+"video": "/workspace/next6/eng_test/research1021/ggt_top/ulmKClgP85g/ref.mp4",
+"t": 58.3,
+"x": 0.45,
+"y": 0.5,
+"r": 0.25,
+"mode": "in"
+},
+{
+"id": "yC_warn1",
+"video": "/workspace/next6/eng_test/research1021/ggt_top/yCNSI_EUDow/ref.mp4",
+"t": 33.3,
+"x": 0.48,
+"y": 0.23,
+"r": 0.2,
+"mode": "in"
+},
+{
+"id": "yC_warn2",
+"video": "/workspace/next6/eng_test/research1021/ggt_top/yCNSI_EUDow/ref.mp4",
+"t": 50.3,
+"x": 0.5,
+"y": 0.48,
+"r": 0.2,
+"mode": "in"
+},
+{
+"id": "yC_nosign",
+"video": "/workspace/next6/eng_test/research1021/ggt_top/yCNSI_EUDow/ref.mp4",
+"t": 54.3,
+"x": 0.5,
+"y": 0.47,
+"r": 0.3,
+"mode": "in"
+},
+{
+"id": "yC_airports",
+"video": "/workspace/next6/eng_test/research1021/ggt_top/yCNSI_EUDow/ref.mp4",
+"t": 57.3,
+"x": 0.42,
+"y": 0.5,
+"r": 0.3,
+"mode": "in"
+},
+{
+"id": "ulmK_X_out",
+"video": "/workspace/next6/eng_test/research1021/ggt_top/ulmKClgP85g/ref.mp4",
+"t": 6.0,
+"x": 0.55,
+"y": 0.5,
+"r": 0.3,
+"mode": "out"
+},
+{
+"id": "ulmK_skull_out",
+"video": "/workspace/next6/eng_test/research1021/ggt_top/ulmKClgP85g/ref.mp4",
+"t": 12.0,
+"x": 0.5,
+"y": 0.38,
+"r": 0.4,
+"mode": "out"
+},
+{
+"id": "ulmK_nosign_out",
+"video": "/workspace/next6/eng_test/research1021/ggt_top/ulmKClgP85g/ref.mp4",
+"t": 55.0,
+"x": 0.5,
+"y": 0.4,
+"r": 0.3,
+"mode": "out"
+},
+{
+"id": "yC_nosign_out",
+"video": "/workspace/next6/eng_test/research1021/ggt_top/yCNSI_EUDow/ref.mp4",
+"t": 57.0,
+"x": 0.5,
+"y": 0.47,
+"r": 0.3,
+"mode": "out"
+}
+]

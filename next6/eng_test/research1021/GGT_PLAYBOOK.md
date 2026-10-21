@@ -68,3 +68,62 @@ Timestamps are `video_id @ seconds`. Sizes are px at 1080w (measured at 360w ×3
 | 10 | R18 captions | ✔ (`set_captions("ggt")`, but at 0.713H: OK) | size 32–38 px check |
 | 11 | R5 no-CTA payoff ending with a 1–5 s visual tail | check our endings | end the VO 2–3 s before the cut |
 | 12 | R23 laser/fire line, colour flood, cross-section | no | later |
+
+## H. Motion (measured 2026-10-22, research1021/motion2)
+Method: 30 fps frame grids (grid_*.jpg, 360 px wide; ±1 frame = ±0.033 s, sizes ±15 %) for icon entrances/exits; faster-whisper word times
+(words_<vid>.json) for lead/lag; ORB similarity tracking at 30 fps (camprof.py → cam_<vid>.json, camstats.py → camstats.json, camplot_<vid>.png)
+for camera speed/acceleration. Videos: ulmKClgP85g, yCNSI_EUDow, mtXDt-TJht4, v-LJaB8y438, p5DfhG_DKSk, b-2lOYwi9q8.
+
+**Icon entrances** (time from first visible frame)
+| kind | example | curve | duration | overshoot |
+|---|---|---|---|---|
+| badge pop | ulmK wildlife badges, gov badge cluster | scale from dot, ease-out | full size in 4–5 frames (0.13–0.17 s), settled ~0.28 s | small, ~1.05–1.12 |
+| warning / prohibition pop | yCNSI warning triangle, NoSign | ease-out | full in ~0.10 s, settled ~0.30 s | 1.15–1.4 |
+| hero slam | ulmK gov badge 51.4 s | enters >1.2 W, shrinks to ~345 px, ease-out | ~0.7 s | none (from big) |
+| flash pop | ulmK skull | 1-frame white flash, appears at full size | 0.03 s | none |
+| grow in place | ulmK 3D clouds 29 s | 0 → 1 scale, ease-out | ~0.5 s | none |
+| slide along path | yCNSI plane | slides in along its route | ~0.5 s | none |
+Staggered clusters: 0.10–0.20 s between badges (5 badges in ~0.65 s).
+
+**Exits**: NoSign shrinks 1 → 0.5 then gone over ~0.4 s (ease-in); fly-to-camera = scale up + out over 0.3–0.5 s; labels shrink + fade ~0.37 s.
+Nothing pops out in one frame except at a scene cut.
+
+**Idle**: near zero. NoSign holds ~1.2 s with no visible bob/rotation; props ride the map (camera drift) instead of bobbing.
+
+**Lead/lag** (pop time − key-word onset): skull +0.70 ("dangerous"), gov badge −1.0 ("government"), warning −0.15 ("dangerous"),
+airports −0.07 ("airports"), clouds +0.25 ("climate"), wildlife badges −1.0 ("wildlife", landing on "terrain"). Median ≈ −0.1 s, range −1.0…+0.7.
+→ our rule: entrance starts −0.35…+0.15 s around the key word (default −0.08 s), QC flags |Δ| > 0.3 s.
+
+**Camera** (ORB, 30 fps)
+| video | moving | longest still s | zoom p50 moving /s | zoom p95 /s | pan p50 W/s | zoom-seg dur med s | rise med | peak med /s | zoom acc p95 |
+|---|---|---|---|---|---|---|---|---|---|
+| ulmK | 0.918 | 0.93 | 0.382 | 2.357 | 0.054 | 2.37 | 0.43 | 1.4 | 6.2 |
+| yCNSI | 0.813 | 1.63 | 0.148 | 1.023 | 0.077 | 1.4 | 0.37 | 0.44 | 3.0 |
+| p5Df | 0.607 | 4.6 | 0.082 | 0.347 | — | 2.13 | — | — | 0.72 |
+| mtXDt | 0.907 | 1.43 | 0.318 | 1.78 | 0.188 | 1.77 | — | — | 5.0 |
+| v-LJ | 0.71 | 6.67 | — | — | — | 1.36 | — | — | 3.27 |
+| b-2l | 0.694 | 2.57 | — | — | — | 1.77 | — | — | 2.13 |
+Big zoom-throughs: 3–5 e-folds over 1.7–3.5 s, peak 3–6.4 /s. Peak velocity slightly before mid-move (rise 0.37–0.44).
+Jerk spikes (>30 /s³) occur inside big moves in GGT too (ulmK 110 spike frames), so jerk is judged by discontinuities at move boundaries.
+→ implemented in geo_template/ggt_motion.py (enter/exit envelopes, EaseCam with a 280·u³(1−u)⁴ velocity bump, peak at 0.43).
+
+## I. Icon placement and count (measured 2026-10-22, motion2/place: 1 fps gridded sheets, ulmK + yCNSI, 60 s each)
+"Icon" = 3D prop, badge, glyph, marker pin, NoSign/warning (not text labels, routes, regions).
+| measure | ulmK | yCNSI | rule for our episodes |
+|---|---|---|---|
+| seconds with ≥ 1 icon | 25/60 = 42 % (52 % incl. people-dot swarm) | 38/60 = 63 % | 40–65 % (QC reports it) |
+| icon events (new icon or staggered cluster) | 14 / 60 s = 2.3 per 10 s; per-10-s windows 1,3,1,1,3,5 | 13 / 60 s = 2.2 per 10 s | 0–5 per 10 s window |
+| 3D props at once | max 1 (+ badges) | max 2 (two planes / plane + warning) | ≤ 2 (QC) |
+| icons at once incl. markers | max 5 (4 badges + hero) | max 3 | ≤ 6 incl. a staggered cluster |
+| per beat | 0–1 hero, or one cluster of 2–5 badges/markers | same | 1 hero, or 1 cluster per beat |
+| hero centre | x 0.44–0.55, y 0.20–0.47 | x 0.45–0.55, y 0.20 (sky planes) / 0.45–0.50 (on territory) | prop centre x 0.2–0.8, y 0.15–0.55 (QC) |
+| caption relation | no icon centre below 0.62 H; nothing in 0.66–0.74 band | same | icon/number bbox bottom ≤ 0.655 H while holding (QC) |
+| hero size | 0.30–0.50 W (skull ~0.35 W, NoSign 354–372 px, gov 342–351 px, cloud ~0.45 W) | NoSign ~290 px (530 with glow) | props 220–360 px longest side, hero ≤ 600 |
+| badge size | ~160 px wide (180 px with pin) | pins 0.03–0.06 W | 110–160 px |
+| spacing | badges 0.1–0.2 W apart, never overlapping | pins 0.05–0.15 W | 0 icon-icon overlap (QC) |
+| relation to map | heroes on the focus territory (0–0.15 H above its centroid); every badge/marker pinned on a real place | planes on their route; warning on territory centroid; pins on airports | heroes map-anchored on the focus with a fixed screen offset; badges pinned on real points; only the flag badge and count-ups screen-locked |
+| safe margins | icons inside x 0.1–0.9 except while slamming in | same | qc_kit SAFE box, clip = error |
+Heat map (centres, 10×10 cells): both videos concentrate in rows 0.2–0.6 H, columns 0.3–0.7 W; nothing in rows ≥ 0.65 H.
+
+### H/I applied — Tokyo G-Cans t4 (2026-10-22)
+Measured with the same camprof/camstats tool: moving 0.796, longest still 1.9 s, zoom p95 1.27/s, acc p95 7.0 (GGT top: 0.81–0.92, 0.93–1.63 s, 1.0–2.4, 3–6.2). Icons: d_on median −0.08 s, 12 groups (5/3/4/0 per 10 s), share 0.68, max 2 props. Enforced by country/tokyo-gcans/ggt/ggtqc.py (0 flags). Lesson: drifts below ~0.04 ln-scale/s or 0.015 W/s read as "still" in the GGT metric — keep end/hold drifts at ≥0.05/s.

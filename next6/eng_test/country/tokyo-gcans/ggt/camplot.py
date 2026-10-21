@@ -1,0 +1,10 @@
+import json,numpy as np,matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+d=np.load("qc/cam_path.npy"); t,zv,pv,za,zj,wk=d.T; r=json.load(open("qc/cam_path.json"))
+fig,ax=plt.subplots(4,1,figsize=(14,9),sharex=True)
+ax[0].plot(t,zv); ax[0].set_ylabel("zoom d ln s/dt (1/s)"); ax[0].axhline(0,c='k',lw=.5)
+ax[1].plot(t,pv,c='g'); ax[1].set_ylabel("pan (W/s)")
+ax[2].plot(t,za,c='r'); ax[2].set_ylabel("zoom acc")
+ax[3].plot(t,zj,c='m'); ax[3].set_ylabel("zoom jerk"); ax[3].axhline(30,c='k',ls=':'); ax[3].axhline(-30,c='k',ls=':')
+for a,b in r["jerk_spikes"]: ax[3].axvspan(a-0.02,b+0.02,color='orange',alpha=.3)
+ax[0].set_title(f"Tokyo EaseCam (analytic): moving {r['moving_frac']:.0%}, longest still {r['longest_still_s']} s, max zoom {r['max_zoom_v']}/s, acc p95 {r['zoom_acc_p95']}, jerk>30 spans {len(r['jerk_spikes'])}")
+fig.tight_layout(); fig.savefig("qc/cam_path.png",dpi=80)

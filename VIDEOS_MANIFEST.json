@@ -397,6 +397,11 @@
    "youtube_url": null
   },
   {
+   "path": "next6/eng_test/research1021/replica/cmp/tokyo_sbs_halfspeed_DO_NOT_UPLOAD.mp4",
+   "size": 13115026,
+   "youtube_url": null
+  },
+  {
    "path": "next6/eng_test/research1021/replica/ep/build/video.mp4",
    "size": 77860043,
    "youtube_url": null
@@ -537,7 +542,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-21T23:39:30",
+ "updated": "2026-10-22T01:40:34",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -790,6 +795,15 @@
    "tag": "videos-20261021",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261021/next6__eng_test__country__tokyo-gcans__build_gt__tokyo-gcans_v2.mp4"
   },
+  "next6/eng_test/country/tokyo-gcans/ggt/tokyo-gcans.mp4": {
+   "asset": "next6__eng_test__country__tokyo-gcans__ggt__tokyo-gcans.mp4",
+   "mtime": "2026-10-22T01:25:26",
+   "path": "next6/eng_test/country/tokyo-gcans/ggt/tokyo-gcans.mp4",
+   "sha256": "916dd8c02e984a40a0c7535a2256d80f2a43336f49eae208390e242311ec9a74",
+   "size": 96457522,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__tokyo-gcans.mp4"
+  },
   "next6/eng_test/country/tokyo-gcans/tokyo-gcans.mp4": {
    "asset": "next6__eng_test__country__tokyo-gcans__tokyo-gcans.mp4",
    "mtime": "2026-10-21T15:04:58",
@@ -807,6 +821,16 @@
    "size": 46447618,
    "tag": "videos-20261021",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261021/next6__eng_test__country__tokyo-gcans__tokyo-gcans_v1_geo3d.mp4"
+  },
+  "next6/eng_test/country/tokyo-gcans/tokyo-gcans_v2_gt_backup.mp4": {
+   "asset": "next6__eng_test__country__tokyo-gcans__tokyo-gcans.mp4",
+   "dedup_of": "next6/eng_test/country/tokyo-gcans/tokyo-gcans.mp4",
+   "mtime": "2026-10-21T15:04:58",
+   "path": "next6/eng_test/country/tokyo-gcans/tokyo-gcans_v2_gt_backup.mp4",
+   "sha256": "a62d00f4df44d7184a3ebd403f2b5d24bb1660aef284485569a097a9c273ea0a",
+   "size": 100394225,
+   "tag": "videos-20261021",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261021/next6__eng_test__country__tokyo-gcans__tokyo-gcans.mp4"
   },
   "next6/eng_test/rebuild/e1-octopus/rb-e1/rb-e1.mp4": {
    "asset": "next6__eng_test__rebuild__e1-octopus__rb-e1__rb-e1.mp4",

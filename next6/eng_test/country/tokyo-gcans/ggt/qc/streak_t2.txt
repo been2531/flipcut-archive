@@ -1,0 +1,1 @@
+{"n": 67, "ours_vl_median": 1.261, "ours_v_median": 0.534, "ref_v_median": 0.86, "flagged": [], "land_step_median": 0.0, "land_step_max": 2.17, "ref_land_step_median": 0.0, "ref_land_step_max": 1.79, "land_flagged": []}

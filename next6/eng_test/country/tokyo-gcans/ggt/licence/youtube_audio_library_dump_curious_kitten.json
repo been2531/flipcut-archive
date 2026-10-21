@@ -1,0 +1,35 @@
+[
+ {
+  "album": "None",
+  "artist": "Aaron Kenny",
+  "artist_channel_url": "/channel/UCVAggfwI4hnkA2WO6-xC06Q",
+  "artist_url": "https://www.youtube.com/channel/UCVAggfwI4hnkA2WO6-xC06Q",
+  "category": "",
+  "display_category": "",
+  "display_genre": "Cinematic",
+  "display_mood": "Bright",
+  "download_url": "https://www.youtube.com/audiolibrary_download?vid=54ce61d2935c1898",
+  "downloadable": true,
+  "favorite": false,
+  "fp_ref_id": "54ce61d2935c1898",
+  "genre": "Cinematic",
+  "instruments": [
+   "strings",
+   "acoustic guitar",
+   "celeste",
+   "electric piano",
+   "keys"
+  ],
+  "is_new_track": false,
+  "len": 100,
+  "license_type": 1,
+  "mood": "Bright",
+  "popularity_percentile": 99,
+  "reference_vid": "54ce61d2935c1898",
+  "streamid": "htDjzQLd9v5r0RmYiba2SKhY96CY9si2J-mSZXNiGSEdngJ4W2HVqBTriEOicl-6",
+  "title": "The Curious Kitten",
+  "track_url": "",
+  "vid": "54ce61d2935c1898",
+  "waveform_url": "https://www.youtube.com/api/editor/waveform?expire=1587186000&if=0&scale=10&editlist=Cgh3YXZlZm9ybRocCKCNBhIWChA1NGNlNjFkMjkzNWMxODk4EAAYAg%3D%3D&sigh=R9Pl4IspTVO2dBEot3uGSA"
+ }
+]

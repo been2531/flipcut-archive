@@ -40,7 +40,7 @@ if z<9 or not INASIA:
     bm=samp(G,np.broadcast_to((px[None,:]+180)*15,(H,Wd)),np.broadcast_to((90-lat[:,None])*15,(H,Wd)))/255
 land=(e>0.5).astype(np.float32)
 s=s2.astype(np.float32)/255; L=s.mean(2); sat=s.max(2)-s.min(2)
-valid=np.ones_like(L) if z<=4 else (((L<0.58)&(sat>0.035)) if z>=9 else ~((L>0.6)&(sat<0.12))).astype(np.float32)*(L>0.03)
+valid=np.ones_like(L) if z<=4 else ((((L<0.80)|(sat>0.06)) if z>=10 else ((L<0.58)&(sat>0.035))) if z>=9 else ~((L>0.6)&(sat<0.12))).astype(np.float32)*(L>0.03)   # z>=10: urban grey is valid land (only bright neutral cloud is filled)
 valid=valid if z<=4 else np.asarray(Image.fromarray((valid*255).astype(np.uint8)).filter(ImageFilter.MinFilter(7))).astype(np.float32)/255
 vl=valid*land
 fill=s.copy()

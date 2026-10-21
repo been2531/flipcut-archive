@@ -1,0 +1,88 @@
+{
+ "fps": 30.0,
+ "max_zoom_v": 5.86,
+ "p95_zoom_v": 3.05,
+ "p50_zoom_v_moving": 0.1,
+ "max_pan_v": 1.594,
+ "p50_pan": 0.014,
+ "zoom_acc_p95": 7.33,
+ "max_zoom_acc": 11.3,
+ "min_speed": 0.0001,
+ "longest_still_s": 0.93,
+ "moving_frac": 0.897,
+ "jerk_median": 0.09,
+ "jerk_spikes": [
+  [
+   1.3,
+   1.47
+  ],
+  [
+   1.87,
+   2.2
+  ],
+  [
+   3.37,
+   3.53
+  ],
+  [
+   3.93,
+   4.27
+  ]
+ ],
+ "closest_km": 1.85,
+ "widest_km": 480.0,
+ "loop": {
+  "view_diff": [
+   0.4837204927656391,
+   0.3600518737750496,
+   0.0009752889458740398
+  ],
+  "v_end": -0.05583934016383907,
+  "v_start": -0.0847831604308169
+ },
+ "layer_cover": [
+  {
+   "layer": "asia6",
+   "uncovered_frames": 0,
+   "times": []
+  },
+  {
+   "layer": "jp9",
+   "uncovered_frames": 0,
+   "times": []
+  },
+  {
+   "layer": "kanto11",
+   "uncovered_frames": 0,
+   "times": []
+  },
+  {
+   "layer": "gsi12k",
+   "uncovered_frames": 0,
+   "times": []
+  },
+  {
+   "layer": "gsi13k",
+   "uncovered_frames": 0,
+   "times": []
+  },
+  {
+   "layer": "gc16_lo",
+   "uncovered_frames": 7,
+   "times": [
+    13.7,
+    15.8,
+    15.83,
+    15.87,
+    15.9,
+    15.93,
+    15.97
+   ]
+  },
+  {
+   "layer": "gc16_c",
+   "uncovered_frames": 0,
+   "times": []
+  }
+ ]
+}
