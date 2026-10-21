@@ -253,9 +253,12 @@ class YearText(Actor):
         pos=s.pos
         if isinstance(pos,list): pos=[(T(a,s.tl),*b) for a,*b in pos]
         x,y=_pos(pos,view,t); sz=_keys(s.size,t,s.tl,120); al=_keys(s.alpha,t,s.tl,1.0) if s.alpha else 1.0
-        f=skia.Font(s.tf,sz); f.setSubpixel(True); f.setScaleX(s.sx); w=f.measureText(s.txt)
-        if s.kw.get("bold",0): cv.drawString(s.txt,x-w/2,y+sz*0.35,f,R.P(s.col,al,stroke=sz*s.kw["bold"]))
-        cv.drawString(s.txt,x-w/2,y+sz*0.35,f,R.P(s.col,al))
+        txt=s.txt(t) if callable(s.txt) else s.txt     # opt-in: callable txt (count-up)
+        f=skia.Font(s.tf,sz); f.setSubpixel(True); f.setScaleX(s.sx); w=f.measureText(txt)
+        if s.kw.get("shadow"):                          # opt-in: soft dark drop shadow (white numbers on the map)
+            sh=s.kw["shadow"]; cv.drawString(txt,x-w/2+sz*0.03,y+sz*0.35+sz*0.04,f,R.P((0,0,0),al*sh,blur=sz*0.05))
+        if s.kw.get("bold",0): cv.drawString(txt,x-w/2,y+sz*0.35,f,R.P(s.col,al,stroke=sz*s.kw["bold"]))
+        cv.drawString(txt,x-w/2,y+sz*0.35,f,R.P(s.col,al))
     def sfx(s): return [(s.t0,"thud",-27)]
 class GStamp(Actor):
     """grunge red rectangle stamp: slams from huge (scale big0) to 1 over dur, rotated, distressed"""

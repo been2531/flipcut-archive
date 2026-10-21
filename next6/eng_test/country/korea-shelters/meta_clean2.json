@@ -1,0 +1,108 @@
+{
+ "title": "Where Would You Run If a Siren Went Off? 🚨 South Korea's 17,000 Shelters 🇰🇷",
+ "description": "South Korea has about 17,000 civil-defense shelters, and most are not bunkers in the woods: they are apartment basements, subway stations and underground shopping malls. For years you could only look them up on government sites and apps. From 30 June 2023 they became searchable in Naver, Kakao Map and T map, showing the nearest shelter's name and address.\n\nSource: Ministry of the Interior and Safety via Korea.kr policy briefing, 29 June 2023 (https://www.korea.kr/news/policyNewsView.do?newsId=148917037). Shelter registry: Ministry of the Interior and Safety, civil-defense shelter dataset on the Public Data Portal (https://www.data.go.kr/data/15044951/fileData.do).\n\nSatellite imagery: Sentinel-2 cloudless (https://s2maps.eu) by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0.\nBorders and territory cut-outs: Natural Earth admin-0 / admin-1 (public domain). Ocean/globe: NASA Blue Marble.\nIllustrations: AI-generated (Grok Imagine), stylized cutaways shown as brief framed insets.\nShelter dots and pins: real positions of all 17,103 civil-defense shelters in the official National Disaster and Safety Portal (safekorea) dataset, October 2017 snapshot, as mirrored at https://github.com/vuski/civilDefenseShelter. The current Ministry dataset on data.go.kr could not be downloaded for this build, so individual sites may have opened or closed since 2017; the 'about 17,000' total follows the Ministry briefing above.\nStreet-level map: map data (c) OpenStreetMap contributors, ODbL (https://www.openstreetmap.org/copyright), restyled without labels; the shelter dots on them come from the same 2017 dataset, and the walking route to the nearest shelter (about 610 m, ~8 min at 80 m/min; 200 m in a straight line) is the shortest path on the OpenStreetMap streets. App tiles and icons are generic letters/illustrations (no app logos).\nMusic: \"Wonder\" by VYEN (YouTube Audio Library).\n\nNarration: AI voice\n\n#Korea #Seoul #Shorts",
+ "tags": [
+  "Korea",
+  "South Korea",
+  "Seoul",
+  "civil defense",
+  "shelter",
+  "emergency",
+  "safety",
+  "did you know",
+  "map",
+  "shorts"
+ ],
+ "categoryId": "27",
+ "defaultLanguage": "en",
+ "defaultAudioLanguage": "en",
+ "privacyStatus": "private",
+ "madeForKids": false,
+ "containsSyntheticMedia": false,
+ "localizations": {
+  "ko": {
+   "title": "지금 당장 사이렌이 울리면 어디로 갈 건가요? 🚨",
+   "description": "전국 약 1만 7천 곳의 민방위 대피소는 숲속 벙커가 아니라 아파트 지하, 지하철역, 지하상가예요. 2023년 6월 30일부터 네이버·카카오맵·티맵에서 검색돼요. 출처: 행정안전부(정책브리핑 2023.6.29)\n\nNarration: AI voice"
+  },
+  "ja": {
+   "title": "今サイレンが鳴ったら、どこへ逃げますか？ 🚨",
+   "description": "韓国には約1万7千か所の民防衛避難所があり、多くはマンション地下・地下鉄駅・地下街。2023年6月30日から地図アプリで検索可能に。出典：韓国行政安全部\n\nNarration: AI voice"
+  },
+  "es": {
+   "title": "¿A dónde correrías si sonara una sirena ahora mismo? 🚨",
+   "description": "Corea del Sur tiene unos 17.000 refugios de defensa civil: sótanos, estaciones de metro y centros comerciales subterráneos. Desde el 30/6/2023 aparecen en apps de mapas. Fuente: Ministerio del Interior y Seguridad\n\nNarration: AI voice"
+  },
+  "pt": {
+   "title": "Para onde você correria se uma sirene tocasse agora? 🚨",
+   "description": "A Coreia do Sul tem cerca de 17.000 abrigos de defesa civil: porões, estações de metrô e shoppings subterrâneos. Desde 30/6/2023 aparecem em apps de mapas. Fonte: Ministério do Interior e Segurança\n\nNarration: AI voice"
+  },
+  "fr": {
+   "title": "Où courriez-vous si une sirène retentissait maintenant ? 🚨",
+   "description": "La Corée du Sud compte environ 17 000 abris de défense civile : sous-sols, stations de métro, galeries souterraines. Depuis le 30/06/2023, ils sont dans les applis de cartes. Source : ministère de l'Intérieur et de la Sécurité\n\nNarration: AI voice"
+  },
+  "de": {
+   "title": "Wohin würdest du laufen, wenn jetzt eine Sirene heult? 🚨",
+   "description": "Südkorea hat rund 17.000 Zivilschutzräume: Kellergeschosse, U-Bahn-Stationen, unterirdische Einkaufspassagen. Seit 30.6.2023 in Karten-Apps suchbar. Quelle: Ministerium für Inneres und Sicherheit\n\nNarration: AI voice"
+  },
+  "it": {
+   "title": "Dove correresti se suonasse una sirena adesso? 🚨",
+   "description": "La Corea del Sud ha circa 17.000 rifugi di protezione civile: seminterrati, stazioni della metro, centri commerciali sotterranei. Dal 30/6/2023 sono nelle app di mappe. Fonte: Ministero dell'Interno e della Sicurezza\n\nNarration: AI voice"
+  },
+  "nl": {
+   "title": "Waar zou je heen rennen als er nu een sirene klonk? 🚨",
+   "description": "Zuid-Korea heeft zo'n 17.000 schuilplaatsen: kelders van flats, metrostations en ondergrondse winkelcentra. Sinds 30-6-2023 vindbaar in kaartapps. Bron: Ministerie van Binnenlandse Zaken en Veiligheid\n\nNarration: AI voice"
+  },
+  "pl": {
+   "title": "Dokąd pobiegłbyś, gdyby teraz zawyła syrena? 🚨",
+   "description": "Korea Płd. ma ok. 17 000 schronów obrony cywilnej: piwnice bloków, stacje metra, podziemne galerie. Od 30.06.2023 są w aplikacjach mapowych. Źródło: Ministerstwo Spraw Wewnętrznych i Bezpieczeństwa\n\nNarration: AI voice"
+  },
+  "ru": {
+   "title": "Куда бы вы побежали, если бы прямо сейчас завыла сирена? 🚨",
+   "description": "В Южной Корее около 17 000 убежищ гражданской обороны: подвалы домов, станции метро, подземные торговые центры. С 30.06.2023 их можно найти в картах. Источник: Министерство внутренних дел и безопасности\n\nNarration: AI voice"
+  },
+  "uk": {
+   "title": "Куди б ви побігли, якби зараз завила сирена? 🚨",
+   "description": "У Південній Кореї близько 17 000 укриттів цивільної оборони: підвали будинків, станції метро, підземні торгові центри. З 30.06.2023 їх видно в картах. Джерело: Міністерство внутрішніх справ і безпеки\n\nNarration: AI voice"
+  },
+  "id": {
+   "title": "Ke mana kamu lari kalau sirene berbunyi sekarang? 🚨",
+   "description": "Korea Selatan punya sekitar 17.000 tempat perlindungan: basement apartemen, stasiun subway, mal bawah tanah. Sejak 30/6/2023 bisa dicari di aplikasi peta. Sumber: Kementerian Dalam Negeri dan Keselamatan\n\nNarration: AI voice"
+  },
+  "hi": {
+   "title": "अगर अभी सायरन बजे तो आप कहाँ भागेंगे? 🚨",
+   "description": "दक्षिण कोरिया में लगभग 17,000 नागरिक-सुरक्षा शेल्टर हैं: अपार्टमेंट बेसमेंट, सबवे स्टेशन, भूमिगत मॉल। 30 जून 2023 से मैप ऐप में खोज सकते हैं। स्रोत: गृह और सुरक्षा मंत्रालय\n\nNarration: AI voice"
+  },
+  "bn": {
+   "title": "এখনই সাইরেন বাজলে আপনি কোথায় দৌড়াবেন? 🚨",
+   "description": "দক্ষিণ কোরিয়ায় প্রায় ১৭,০০০ সিভিল-ডিফেন্স আশ্রয়: অ্যাপার্টমেন্টের বেসমেন্ট, সাবওয়ে স্টেশন, ভূগর্ভস্থ মল। ৩০ জুন ২০২৩ থেকে ম্যাপ অ্যাপে খোঁজা যায়। সূত্র: স্বরাষ্ট্র ও নিরাপত্তা মন্ত্রণালয়\n\nNarration: AI voice"
+  },
+  "pa": {
+   "title": "ਜੇ ਹੁਣੇ ਸਾਇਰਨ ਵੱਜੇ ਤਾਂ ਤੁਸੀਂ ਕਿੱਥੇ ਭੱਜੋਗੇ? 🚨",
+   "description": "ਦੱਖਣੀ ਕੋਰੀਆ ਵਿੱਚ ਲਗਭਗ 17,000 ਸਿਵਲ-ਡਿਫੈਂਸ ਸ਼ੈਲਟਰ ਹਨ: ਅਪਾਰਟਮੈਂਟ ਬੇਸਮੈਂਟ, ਸਬਵੇ ਸਟੇਸ਼ਨ, ਜ਼ਮੀਨਦੋਜ਼ ਮਾਲ। 30 ਜੂਨ 2023 ਤੋਂ ਮੈਪ ਐਪਾਂ ਵਿੱਚ ਲੱਭੇ ਜਾ ਸਕਦੇ ਹਨ। ਸਰੋਤ: ਗ੍ਰਹਿ ਅਤੇ ਸੁਰੱਖਿਆ ਮੰਤਰਾਲਾ\n\nNarration: AI voice"
+  },
+  "ta": {
+   "title": "இப்போதே சைரன் ஒலித்தால் நீங்கள் எங்கே ஓடுவீர்கள்? 🚨",
+   "description": "தென் கொரியாவில் சுமார் 17,000 குடிமைப் பாதுகாப்பு தங்குமிடங்கள்: அடுக்குமாடி அடித்தளங்கள், மெட்ரோ நிலையங்கள், நிலத்தடி வணிக வளாகங்கள். 30 ஜூன் 2023 முதல் மேப் ஆப்களில் தேடலாம். ஆதாரம்: உள்துறை மற்றும் பாதுகாப்பு அமைச்சகம்\n\nNarration: AI voice"
+  },
+  "te": {
+   "title": "ఇప్పుడే సైరన్ మోగితే మీరు ఎక్కడికి పరుగెత్తుతారు? 🚨",
+   "description": "దక్షిణ కొరియాలో సుమారు 17,000 పౌర రక్షణ ఆశ్రయాలు: అపార్ట్‌మెంట్ బేస్‌మెంట్లు, సబ్‌వే స్టేషన్లు, భూగర్భ మాల్స్. 30 జూన్ 2023 నుంచి మ్యాప్ యాప్‌లలో వెతకవచ్చు. మూలం: అంతర్గత వ్యవహారాలు & భద్రతా మంత్రిత్వ శాఖ\n\nNarration: AI voice"
+  },
+  "ml": {
+   "title": "ഇപ്പോൾ സൈറൺ മുഴങ്ങിയാൽ നിങ്ങൾ എവിടേക്ക് ഓടും? 🚨",
+   "description": "ദക്ഷിണ കൊറിയയിൽ ഏകദേശം 17,000 സിവിൽ ഡിഫൻസ് ഷെൽട്ടറുകൾ: അപ്പാർട്ട്മെന്റ് ബേസ്‌മെന്റുകൾ, സബ്‌വേ സ്റ്റേഷനുകൾ, ഭൂഗർഭ മാളുകൾ. 2023 ജൂൺ 30 മുതൽ മാപ്പ് ആപ്പുകളിൽ തിരയാം. ഉറവിടം: ആഭ്യന്തര-സുരക്ഷാ മന്ത്രാലയം\n\nNarration: AI voice"
+  },
+  "ar": {
+   "title": "إلى أين ستركض لو دوّت صفارة إنذار الآن؟ 🚨",
+   "description": "في كوريا الجنوبية نحو 17,000 ملجأ للدفاع المدني: أقبية الشقق ومحطات المترو والمراكز التجارية تحت الأرض. منذ 30 يونيو 2023 يمكن البحث عنها في تطبيقات الخرائط. المصدر: وزارة الداخلية والسلامة\n\nNarration: AI voice"
+  },
+  "he": {
+   "title": "לאן הייתם רצים אם הייתה נשמעת אזעקה עכשיו? 🚨",
+   "description": "בדרום קוריאה כ-17,000 מקלטים: מרתפי בניינים, תחנות רכבת תחתית וקניונים תת-קרקעיים. מאז 30.6.2023 אפשר לחפש אותם באפליקציות מפות. מקור: משרד הפנים והבטיחות\n\nNarration: AI voice"
+  }
+ },
+ "file": "/workspace/next6/eng_test/country/korea-shelters/korea-shelters.mp4",
+ "firstComment": "Do you know where your nearest shelter is? 👇",
+ "doNotUpload": true,
+ "doNotUploadReason": "awaiting user review (Clean v2 rebuild 2026-10-21 KST, 31.3 s; no upload requested)"
+}

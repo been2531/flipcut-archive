@@ -1,0 +1,72 @@
+{
+"flags": [
+{
+"t": 3.55,
+"type": "margin",
+"a": "1:Label:Japan",
+"bbox": [
+1004,
+808,
+1080,
+852
+],
+"out": [
+-950,
+54,
+-683,
+-684
+],
+"allowed": true
+},
+{
+"t": 3.55,
+"type": "margin",
+"a": "2:Label:China",
+"bbox": [
+0,
+684,
+104,
+724
+],
+"out": [
+54,
+-922,
+-559,
+-812
+],
+"allowed": true
+}
+],
+"summary": [
+{
+"type": "margin",
+"a": "1:Label:Japan",
+"b": null,
+"t0": 3.55,
+"t1": 3.55,
+"n": 1,
+"allowed": true,
+"max_out": [
+-950,
+54,
+-683,
+-684
+]
+},
+{
+"type": "margin",
+"a": "2:Label:China",
+"b": null,
+"t0": 3.55,
+"t1": 3.55,
+"n": 1,
+"allowed": true,
+"max_out": [
+54,
+-922,
+-559,
+-812
+]
+}
+]
+}

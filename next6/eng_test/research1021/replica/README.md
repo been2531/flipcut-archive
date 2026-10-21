@@ -3,7 +3,7 @@
 |---|---|
 | BREAKDOWN.md | global grammar, hex colours, shot list + 0.5 s table (camera, elements, animation, captions, SFX, music, voice) |
 | strips/ | frame strips (2 fps, key, detail, cuts, captions) |
-| replica_DO_NOT_UPLOAD.mp4 | final replica (pass 4), 1080x1920, 73.13 s |
+| replica_DO_NOT_UPLOAD.mp4 | final replica (pass 9: wide shots + destreak), 1080x1920, 73.13 s |
 | sidebyside_orig_vs_replica_DO_NOT_UPLOAD.mp4 | orig left / ours right, synced, L ch = orig audio, R ch = ours |
 | framepairs_1s.jpg | frame pairs every 1 s with gap score |
 | gaps_per_second.json / GAPS.md | per-second gap scores + gap list |

@@ -60,9 +60,80 @@ def grade_clean2(a):
         s=s*(1-sea)*0.88+s*sea*0.85; v=(v*1.08+0.02)*(1-sea)+(v*1.28+0.05)*sea
         out[y0:y0+256]=np.clip(_hsv2rgb(h,s,np.clip(v,0,1))*255+0.5,0,255).astype(np.uint8)
     return out
-def _graded(name,a):   # opt-in per-mosaic grade: GRADES["<grade>:<layer>"] wins over GRADES["<grade>"]
-    gd=f"{M3}/_grade"; fn=f"{gd}/{name}_{GRADE}.png"
+# ---------------------------------------------------------------- opt-in pre-grade clean-up ("destreak")
+# The steep GGT LUT grades amplified two texture defects into visible streaks/blocks: JPEG 4:2:0 chroma blocks (16 px MCUs that line
+# up in columns -> faint vertical streaks / patchwork in the sea) and bathymetry relief (ridges, fracture zones).  PRECLEAN (None = off,
+# existing episodes unchanged) = dict(chroma=σpx, sea=σ in radians of map (scaled by the mosaic's px/rad, clipped to sea_px), dither=LSB):
+#   chroma blur everywhere, masked (normalised) luma+chroma blur on open sea only (sea = polygon sea AND colour sea, so islands stay), dither.
+PRECLEAN=None
+def set_preclean(p):
+    global PRECLEAN; PRECLEAN=p; LAY.clear()
+def _boxb(x,k,ax):
+    if k<1: return x
+    n=x.shape[ax]; pad=[(k+1,k) if i==ax else (0,0) for i in range(x.ndim)]
+    c=np.cumsum(np.pad(x,pad,mode="edge"),axis=ax,dtype=np.float64)
+    hi=np.take(c,np.arange(2*k+1,2*k+1+n),axis=ax); lo=np.take(c,np.arange(0,n),axis=ax)
+    return ((hi-lo)/(2*k+1)).astype(np.float32)
+def gblur(x,sig):
+    """~Gaussian blur (3 box passes per axis), float32, any trailing channels"""
+    if sig<=0.3: return x
+    k=max(1,int(round((math.sqrt(4*sig*sig/3+1)-1)/2)))
+    for _ in range(3): x=_boxb(_boxb(x,k,0),k,1)
+    return x
+_LANDP=[None]
+def _polysea(j,h,w):
+    """1 = sea by Natural Earth polygons over this mosaic's mercator extent"""
+    import skia as _sk
+    if _LANDP[0] is None:
+        p=_sk.Path(); p.setFillType(_sk.PathFillType.kWinding)
+        for c in COUNTRIES:
+            for r in c["rings"]:
+                if len(r)<3: continue
+                x,y=merc(np.asarray(r)[:,0],np.asarray(r)[:,1]); p.moveTo(float(x[0]),float(y[0]))
+                for u,v in zip(x[1:],y[1:]): p.lineTo(float(u),float(v))
+                p.close()
+        _LANDP[0]=p
+    sf=_sk.Surface(w,h); c=sf.getCanvas(); c.clear(_sk.ColorWHITE)
+    c.scale(w/(j["x1"]-j["x0"]),-h/(j["ytop"]-j["ybot"])); c.translate(-j["x0"],-j["ytop"])
+    c.drawPath(_LANDP[0],_sk.Paint(AntiAlias=True,Color=_sk.ColorBLACK))
+    return sf.makeImageSnapshot().toarray()[...,0].astype(np.float32)/255
+def destripe_fft(Y,land,ang=18,pmin=12,pmax=150,att=0.85):
+    """remove near-vertical stripes (within ±ang deg of vertical, periods pmin..pmax px) from luma Y on land; sea is filled with the land mean"""
+    h,w=Y.shape; m=land>0.5
+    if not m.any() or pmax<=pmin*1.2: return Y
+    mu=float(Y[m].mean()); fill=np.where(m,Y,mu).astype(np.float32)
+    F=np.fft.rfft2(fill-mu); ky=np.fft.fftfreq(h)[:,None]; kx=np.fft.rfftfreq(w)[None,:]
+    k=np.hypot(kx,ky); an=np.degrees(np.arctan2(np.abs(ky),np.abs(kx)+1e-12))     # 0 deg = horizontal frequency = vertical stripes
+    wedge=np.clip((ang+4-an)/4,0,1); bk=np.clip((k-1/pmax)/(0.3/pmax),0,1)*np.clip((1/pmin-k)/(0.3/pmin),0,1)
+    out=np.fft.irfft2(F*(1-att*wedge*bk),s=(h,w))+mu
+    return np.where(m,out,Y).astype(np.float32)
+PRECLEAN_VER="v4"   # bump when preclean() changes (cache key)
+def preclean(name,a,P=None):
+    P=P or PRECLEAN; j=json.load(open(f"{M3}/{name}.json")); f=a.astype(np.float32); h,w=f.shape[:2]
+    Y=f@np.array([0.299,0.587,0.114],np.float32); Cb=f[...,2]-Y; Cr=f[...,0]-Y
+    sat0=f.max(-1)-f.min(-1); wb=1-np.clip((Y-165)/40,0,1)*np.clip((45-sat0)/25,0,1)       # ice/snow/cloud weight 0: no chroma bleed into or out of white
+    C0=np.dstack([Cb,Cr]); cs=P.get("chroma",4.0)
+    C=gblur(C0*wb[...,None],cs)/np.maximum(gblur(wb,cs),1e-3)[...,None]; C=C*wb[...,None]+C0*(1-wb[...,None])   # edge-aware JPEG chroma deblock
+    native=w/(j["x1"]-j["x0"]); sp=float(np.clip(P.get("sea",0.006)*native,1.5,P.get("sea_px",40)))
+    r,g,b=f[...,0],f[...,1],f[...,2]; csea=((b>r+8)&(f.max(-1)<215)).astype(np.float32)
+    sea=_polysea(j,h,w)*csea*(wb>0.5)*np.clip((150-Y)/25,0,1)   # light shelf/ice-edge water stays sharp (no glow)
+    sea=np.clip(gblur(sea,1.5)*1.6-0.3,0,1)                                            # soft, slightly eroded edge (coasts keep their line)
+    m=sea[...,None]; S=gblur(np.dstack([Y,C[...,0],C[...,1]])*m,sp); N=gblur(m,sp)
+    sm=S/np.maximum(N,1e-3); k=np.clip(N*4,0,1)*m                                      # normalised (sea-only) smoothing
+    Y2=Y*(1-k[...,0])+sm[...,0]*k[...,0]; Cb2=C[...,0]*(1-k[...,0])+sm[...,1]*k[...,0]; Cr2=C[...,1]*(1-k[...,0])+sm[...,2]*k[...,0]
+    if P.get("land_destripe"):                                                         # Sentinel-2 swath stripes on land (near-vertical bands)
+        sat=f.max(-1)-f.min(-1); bright=np.clip((Y2-170)/40,0,1)*np.clip((40-sat)/25,0,1)   # ice/snow/cloud: never destripe (LUT turns tiny shifts there into pink/green)
+        lm=np.clip(gblur((1-sea)*(1-bright),3.0)*1.4-0.2,0,1)
+        Yd=destripe_fft(Y2,lm,ang=P.get("ds_ang",18),pmin=P.get("ds_pmin",0.018)*native,pmax=min(P.get("ds_pmax",0.23)*native,min(h,w)/2),att=float(P["land_destripe"]))
+        Y2=Y2+np.clip(Yd-Y2,-P.get("ds_clip",8),P.get("ds_clip",8))*lm*(Y2<235)                  # bounded, land-only correction
+    R_=Y2+Cr2; B_=Y2+Cb2; G_=(Y2-0.299*R_-0.114*B_)/0.587
+    out=np.dstack([R_,G_,B_])
+    if P.get("dither",0.5): out+=(np.random.default_rng(7).random(out.shape[:2],np.float32)[...,None]-np.random.default_rng(8).random(out.shape[:2],np.float32)[...,None])*P.get("dither",0.5)
+    return np.clip(out+0.5,0,255).astype(np.uint8)
+def _graded(name,a):   # opt-in per-mosaic grade: GRADES["<grade>:<layer>"] wins over GRADES["<grade>"]; opt-in PRECLEAN before it
+    gd=f"{M3}/_grade"; pc=("_pc"+PRECLEAN_VER+"_".join(f"{k}{v}" for k,v in sorted(PRECLEAN.items()))) if PRECLEAN else ""; fn=f"{gd}/{name}_{GRADE}{pc}.png"
     if os.path.exists(fn) and os.path.getmtime(fn)>=os.path.getmtime(f"{M3}/{name}.jpg"): return np.asarray(Image.open(fn).convert("RGB"))
+    if PRECLEAN: a=preclean(name,a)
     os.makedirs(gd,exist_ok=True); g=(GRADES.get(f"{GRADE}:{name}") or GRADES.get(GRADE) or {"clean1":grade_clean1,"clean2":grade_clean2}[GRADE])(a); tmp=fn+f".{os.getpid()}.tmp.png"; Image.fromarray(g).save(tmp,compress_level=1); os.replace(tmp,fn); return g
 def _layer(name,feather=0.06):
     j=json.load(open(f"{M3}/{name}.json")); a=np.asarray(Image.open(f"{M3}/{name}.jpg").convert("RGB"))

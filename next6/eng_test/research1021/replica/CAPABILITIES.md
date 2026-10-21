@@ -61,3 +61,8 @@ How this applies to Korea:
   - `widecrops.py` (orig | before | after sheet).
 - `place.py KEEP=1 PFPS=5 ONLY=…`: re-place only some labels while keeping the others' placements.
 - ep_replica env switches: `RWIDE=0` (pass-6 camera/grade/flags), `WIDE_SKIP`, `RGRADE`, `ALIFT`, `ASCALE`, `AFS`, `HLIFT`, `HSCALE`.
+
+## Destreak (pass 9, 2026-10-21)
+- `mapr3.set_preclean(dict(chroma=4.0, sea=0.008, sea_px=40, dither=0.5, land_destripe=0.85))` — opt-in mosaic pre-clean before the LUT grade (chroma deblock, sea smoothing, land swath destripe, dither); cached per `PRECLEAN_VER`.
+- `geo_template/streak_qc.py ours.mp4 ref.mp4|- [fps] [out.json]` — streak/seam QC (sea `v`, land `vl`), flags half-seconds vs the reference.
+- Prewarm the grade cache in one process before a parallel render (8 workers precleaning at once ran out of memory once).

@@ -217,6 +217,11 @@
    "youtube_url": null
   },
   {
+   "path": "next6/eng_test/research1021/replica/cmp/p9_sbs.mp4",
+   "size": 32363583,
+   "youtube_url": null
+  },
+  {
    "path": "next6/eng_test/research1021/replica/cmp/replica_pass1_DO_NOT_UPLOAD.mp4",
    "size": 74903738,
    "youtube_url": null
@@ -272,18 +277,28 @@
    "youtube_url": null
   },
   {
+   "path": "next6/eng_test/research1021/replica/cmp/replica_pass8_DO_NOT_UPLOAD.mp4",
+   "size": 81592320,
+   "youtube_url": null
+  },
+  {
+   "path": "next6/eng_test/research1021/replica/cmp/replica_pass9_DO_NOT_UPLOAD.mp4",
+   "size": 80893892,
+   "youtube_url": null
+  },
+  {
    "path": "next6/eng_test/research1021/replica/ep/build/video.mp4",
-   "size": 90665862,
+   "size": 78459308,
    "youtube_url": null
   },
   {
    "path": "next6/eng_test/research1021/replica/ep/replica_DO_NOT_UPLOAD.mp4",
-   "size": 93100218,
+   "size": 80893892,
    "youtube_url": null
   },
   {
    "path": "next6/eng_test/research1021/replica/preview_sbs_1080_DO_NOT_UPLOAD.mp4",
-   "size": 11258492,
+   "size": 8876816,
    "youtube_url": null
   },
   {
@@ -298,7 +313,7 @@
   },
   {
    "path": "next6/eng_test/research1021/replica/sidebyside_orig_vs_replica_DO_NOT_UPLOAD.mp4",
-   "size": 33960790,
+   "size": 32363583,
    "youtube_url": null
   },
   {
@@ -412,7 +427,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-21T19:53:25",
+ "updated": "2026-10-21T20:42:24",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -532,6 +547,15 @@
    "size": 53928966,
    "tag": "videos-20261021",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261021/next6__eng_test__country__korea-shelters__build_gt__korea-shelters_v3_before.mp4"
+  },
+  "next6/eng_test/country/korea-shelters/ggt/korea-shelters.mp4": {
+   "asset": "next6__eng_test__country__korea-shelters__ggt__korea-shelters.mp4",
+   "mtime": "2026-10-21T20:37:30",
+   "path": "next6/eng_test/country/korea-shelters/ggt/korea-shelters.mp4",
+   "sha256": "d48209048743386c36bc8ab13e229db5c22728ad9423888d17966a72fd52bd97",
+   "size": 59583985,
+   "tag": "videos-20261021",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261021/next6__eng_test__country__korea-shelters__ggt__korea-shelters.mp4"
   },
   "next6/eng_test/country/korea-shelters/korea-shelters.mp4": {
    "asset": "next6__eng_test__country__korea-shelters__korea-shelters.mp4",
