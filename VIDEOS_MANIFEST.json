@@ -232,13 +232,18 @@
    "youtube_url": null
   },
   {
+   "path": "next6/eng_test/research1021/replica/cmp/replica_pass6b_DO_NOT_UPLOAD.mp4",
+   "size": 97997921,
+   "youtube_url": null
+  },
+  {
    "path": "next6/eng_test/research1021/replica/ep/build/video.mp4",
-   "size": 96409931,
+   "size": 95563569,
    "youtube_url": null
   },
   {
    "path": "next6/eng_test/research1021/replica/ep/replica_DO_NOT_UPLOAD.mp4",
-   "size": 98849331,
+   "size": 97997921,
    "youtube_url": null
   },
   {
@@ -367,7 +372,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-21T18:06:58",
+ "updated": "2026-10-21T18:12:33",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",

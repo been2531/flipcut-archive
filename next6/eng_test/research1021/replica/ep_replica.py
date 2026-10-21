@@ -21,8 +21,9 @@ def iso(*cs):
     for c in cs: out+= (fra() if c=="FRA" else (fg() if c=="GUF" else M.BYISO[c]["rings"]))
     return out
 EUROPE=["ALB","AUT","BEL","BGR","BIH","BLR","CHE","CZE","DEU","DNK","ESP","EST","FIN","FRA","GBR","GRC","HRV","HUN","IRL","ISL","ITA","LTU","LUX","LVA","MDA","MKD","MNE","NLD","NOR","POL","PRT","ROU","SRB","SVK","SVN","SWE","UKR","KOS","RUS","AND","MCO","LIE","SMR"]
-SA_SPAIN=["ARG","BOL","CHL","COL","ECU","PER","PRY","URY","VEN"]; SA_PORT=["BRA","GUY","SUR","GUF"]
-C=dict(spain=(196,118,34),port=(37,112,5),eublue=(9,81,125),fnavy=(28,58,110),eng=(158,0,3),
+SA_SPAIN=["ARG","BOL","CHL","COL","ECU","PER","PRY","URY","VEN"]; SA_PORT=["BRA","GUY","SUR","GUF"]; SA_PORT2=["BRA"]   # from 41.3 the Guianas are unclaimed (beige) in the original
+C=dict(spain=(172,98,23),port=(33,100,4),   # pass 6: measured orig fills (163,93,22)/(34,97,7) after our shading
+       eublue=(9,81,125),fnavy=(28,58,110),eng=(158,0,3),
        gcol=(24,194,151),ebra=(86,195,54),peru=(226,140,40),bol=(202,162,13),chl=(45,95,145),arg=(190,0,12),pry=(90,5,120),
        britg=(160,0,2),dutchg=(209,177,42),frg=(1,69,107),fgblue=(38,94,205))
 F=lambda n:K.flag(n)
@@ -91,7 +92,7 @@ A.append(K.FlagChar(34.9,39.2,"Flag_of_France",G(37.9,0.48,0.535),size=200,face=
 A.append(K.FlagChar(36.45,39.2,"Flag_of_England",G(37.9,0.36,0.385),size=200,face="eyes",arms=True))
 A.append(K.FlagChar(37.3,39.2,"Flag_of_the_Netherlands",G(37.9,0.58,0.40),size=190,face="angry",arms=True))
 A.append(K.Terr(39.25,41.3,iso(*SA_SPAIN),col=C["spain"],ow=2)); A.append(K.Terr(39.25,41.3,iso(*SA_PORT),col=C["port"],ow=2))
-A.append(K.Terr(41.3,49.17,iso(*SA_SPAIN),col=C["spain"],ow=2.4)); A.append(K.Terr(41.3,49.17,iso(*SA_PORT),col=C["port"],ow=2.4))   # restored (lost in pass-5 rebuild)
+A.append(K.Terr(41.3,49.17,iso(*SA_SPAIN),col=C["spain"],ow=2.4)); A.append(K.Terr(41.3,49.17,iso(*SA_PORT2),col=C["port"],ow=2.4))   # restored (lost in pass-5 rebuild)
 A.append(K.Icon(39.3,41.3,"reserved",G(40.5,0.22,0.37),size=95,sound="stamp")); A.append(K.Icon(39.5,41.3,"reserved",G(40.5,0.46,0.475),size=95,sound="stamp"))
 A.append(K.FlagChar(39.3,41.3,"Flag_of_Spain",G(40.5,0.27,0.46),size=125,face="angry",sound=None)); A.append(K.FlagChar(39.3,41.3,"Flag_of_Portugal",G(40.5,0.51,0.555),size=125,face="angry",sound=None))
 for i,(fl,xy) in enumerate([("Flag_of_England",(0.62,0.40)),("Flag_of_the_Netherlands",(0.73,0.47)),("Flag_of_France",(0.66,0.56))]):
@@ -106,7 +107,7 @@ for i,(x,y) in enumerate([(0.40,0.245),(0.73,0.25),(0.60,0.385)]):
 # SHOT E — 'Still better than nothing'
 A.append(K.FlagChar(49.17,51.5,"Flag_of_England",("scr",0.5,0.43),size=330,face="sad",arms=True,sound="boop"))
 # SHOT F — battle, three Guianas, independence
-A.append(K.Terr(51.25,63.3,iso(*SA_SPAIN),col=C["spain"],ow=2.4)); A.append(K.Terr(51.25,59.6,iso(*SA_PORT),col=C["port"],ow=2.4))
+A.append(K.Terr(51.25,63.3,iso(*SA_SPAIN),col=C["spain"],ow=2.4)); A.append(K.Terr(51.25,59.6,iso(*SA_PORT2),col=C["port"],ow=2.4))
 A.append(K.SerifText(51.25,54.6,"PORTUGAL",[(53.4,-56.9,-2.1),(54.0,-56.9,-3.4)],size=22,pop=False,scale_ref=SREF,scale_pow=0.8)); A.append(K.SerifText(54.75,59.6,"PORTUGAL",(-56.9,-10.2),size=22,scale_ref=SREF,scale_pow=0.8)); A.append(K.SerifText(51.25,53.4,"SPAIN",SPN,size=20,pop=False,scale_ref=SREF,scale_pow=0.8)); A.append(K.SerifText(55.8,59.6,"SPAIN",(-66.0,-10.5),size=20,scale_ref=SREF,scale_pow=0.8))
 BT=[(51.56,"Flag_of_England",(-0.1,0.30),(0.45,0.40),(0.60,0.46),175,"eyes"),(52.02,"Flag_of_the_Netherlands",(1.1,0.30),(0.62,0.38),(0.43,0.36),120,"angry"),(52.7,"Flag_of_France",(1.1,0.50),(0.70,0.48),(0.58,0.55),140,"angry")]
 for i,(t0,fl,a,b,c_,sz,fc) in enumerate(BT):
@@ -157,10 +158,10 @@ for cls,key,t0,dim,px in REF:
 CAPS={k:[("*"+c if k in ITALIC else c) for c in ch] for k,_,_,_,ch in LDEF}
 gt.cap_chunks=lambda caps,maxw=5: caps
 # globe camera mode (opt-in, RGLOBE=0 disables): curvature keys g(t) for the wide satellite shots; g eases to 0 for the flat zooms
-GK=json.loads(os.environ["RGLOBEK"]) if os.environ.get("RGLOBEK") else [(0.0,0.15),(0.6,0.0),(15.4,0.0),(15.6,0.45),(18.25,0.45),(19.0,0.3),(19.75,0.0),(66.99,0.0),(67.0,0.4),(67.6,0.3),(68.4,0.0)]   # fitted by eye vs orig 16.5/18.7/67.4 (globefit.py is noisy)
+GK=json.loads(os.environ["RGLOBEK"]) if os.environ.get("RGLOBEK") else [(0.0,0.15),(0.6,0.0),(15.4,0.0),(15.6,0.32),(18.25,0.32),(19.0,0.22),(19.75,0.0),(66.99,0.0),(67.0,0.3),(67.6,0.22),(68.4,0.0)]   # fitted by eye vs orig 16.5/18.7/67.4 (globefit.py is noisy)
 Ep=K.GlobeEpisode if os.environ.get("RGLOBE","1")!="0" else Episode
 ep=Ep("replica_DO_NOT_UPLOAD",EP,[("world4",0,0,0),("atl5",0,0,0.02),("europe6",1300,2100,0.04),("sam6",1300,2100,0.04),("guy8",3800,6500,0.04)],cam,A,caps=CAPS,
-    music=dict(file="/workspace/next6/lib3/curious-kitten.mp3",start=54.0,tempo=0.9556,db=-17,duck=-4,mixer="v2",seed=3,beat_snap=False),
+    music=dict(file="/workspace/next6/lib3/curious-kitten.mp3",start=54.0,tempo=0.9665,db=-17,duck=-4,mixer="v2",seed=3,beat_snap=False),
     gaps=TM["gaps"],head=TM["head"],tail=TM["tail"],flashes=[(22.0,0.25),(19.8,0.2)],vign=0.25,auto_flash=False,build_dir="build",**({"globe":GK} if Ep is not Episode else {}))
 CAPT=[(0.0,"This"),(0.667,"is France"),(1.533,"It shares land borders"),(2.7,"with Spain"),(3.467,"Belgium"),(4.0,"Germany"),(4.667,"Switzerland"),(5.4,"and Italy"),
 (6.0,"And don't forget"),(6.533,"Andorra"),(7.167,"Luxembourg"),(7.7,"Monaco"),(8.567,"Suriname"),(9.233,"and Brazil"),(10.3,""),(11.233,"Yeah"),(11.533,"that Brazil"),(12.467,"So"),
