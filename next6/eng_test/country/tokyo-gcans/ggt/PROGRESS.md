@@ -53,3 +53,4 @@ Asks: 1) captions = GGT size (measure) 2) thin white edge + soft drop shadow, fl
 - [x] t6b render done 04:14; QC running (/tmp/qc_t6.log)
 - [x] final t6b copied (t5b -> tokyo-gcans_t5b_backup.mp4), meta/result t6b (backups *_t5b_backup.json)
 - [x] REPORT/QC_SUMMARY t6b written (backups *_t5b_backup.md); sync 04:19
+- [x] synced 2x. ALL DONE (t6b) — final report only
