@@ -542,7 +542,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-22T08:19:00",
+ "updated": "2026-10-22T09:36:13",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -663,24 +663,178 @@
    "tag": "videos-20261021",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261021/next6__eng_test__country__korea-shelters__build_gt__korea-shelters_v3_before.mp4"
   },
+  "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p00.mp4": {
+   "asset": "next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p00.mp4",
+   "mtime": "2026-10-21T23:27:53",
+   "path": "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p00.mp4",
+   "sha256": "4e64fa5f6d2f521cbe629801f212525b493a0b1f52a65312e8bb4b426d070f70",
+   "size": 5325013,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p00.mp4"
+  },
+  "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p01.mp4": {
+   "asset": "next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p01.mp4",
+   "mtime": "2026-10-21T23:27:57",
+   "path": "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p01.mp4",
+   "sha256": "85b5e988dbad2f5e93ac610c47d619cd14a01106a32ac2a580ad58f20fd25284",
+   "size": 3018926,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p01.mp4"
+  },
+  "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p02.mp4": {
+   "asset": "next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p02.mp4",
+   "mtime": "2026-10-21T23:28:02",
+   "path": "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p02.mp4",
+   "sha256": "84763ed744956b8e9c76fa2595e0ec0c7a299c8dd8b8a58ba3be8a3be964a788",
+   "size": 3186241,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p02.mp4"
+  },
+  "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p03.mp4": {
+   "asset": "next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p03.mp4",
+   "mtime": "2026-10-21T23:28:06",
+   "path": "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p03.mp4",
+   "sha256": "bdb7783553ebdc1d60ebcd75620c36cd4b66c917abcf923c6c2cddf2353834f7",
+   "size": 3028311,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p03.mp4"
+  },
+  "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p04.mp4": {
+   "asset": "next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p04.mp4",
+   "mtime": "2026-10-21T23:27:59",
+   "path": "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p04.mp4",
+   "sha256": "da9257411381670635406b7598ba76b7fe091576f1956c5f8fc34c9d6d69177a",
+   "size": 9076063,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p04.mp4"
+  },
+  "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p05.mp4": {
+   "asset": "next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p05.mp4",
+   "mtime": "2026-10-21T23:28:29",
+   "path": "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p05.mp4",
+   "sha256": "ae78a8b05ec1ca8837b60b6d6cd214224ee6898cba1cc940adbcfc2d57635bcd",
+   "size": 8017032,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p05.mp4"
+  },
+  "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p06.mp4": {
+   "asset": "next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p06.mp4",
+   "mtime": "2026-10-21T23:28:39",
+   "path": "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p06.mp4",
+   "sha256": "20532265290f6fdb690b9de46420898282cd059b5fd738f030919d431d1d0250",
+   "size": 4490071,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p06.mp4"
+  },
+  "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p07.mp4": {
+   "asset": "next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p07.mp4",
+   "mtime": "2026-10-21T23:28:39",
+   "path": "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p07.mp4",
+   "sha256": "252d46c604ae4ff9e9da58f1523678039ba1d2a0e1ff52fc2538e5c8244426bf",
+   "size": 2774216,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p07.mp4"
+  },
+  "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p08.mp4": {
+   "asset": "next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p08.mp4",
+   "mtime": "2026-10-21T23:28:36",
+   "path": "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p08.mp4",
+   "sha256": "17136f779c00ad5da2c1249f131a919ab32b9637037ac9a9b97028938dbd94ba",
+   "size": 2519485,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p08.mp4"
+  },
+  "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p09.mp4": {
+   "asset": "next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p09.mp4",
+   "mtime": "2026-10-21T23:28:42",
+   "path": "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p09.mp4",
+   "sha256": "00511e0317089f3072588d3166135271d4bb714b2349fd4eab094250a65f2c5d",
+   "size": 9524579,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p09.mp4"
+  },
+  "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p10.mp4": {
+   "asset": "next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p10.mp4",
+   "mtime": "2026-10-21T23:29:03",
+   "path": "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p10.mp4",
+   "sha256": "20525210bb89df10119baa2121f5a779b395fd42c742f7e1842a12b6fafe8fb9",
+   "size": 8376686,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p10.mp4"
+  },
+  "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p11.mp4": {
+   "asset": "next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p11.mp4",
+   "mtime": "2026-10-21T23:29:12",
+   "path": "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p11.mp4",
+   "sha256": "6b824a07d260ca0bfac7d60d1c198dfb4af68e5718b8530f727ce9031980a182",
+   "size": 4520824,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p11.mp4"
+  },
+  "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p12.mp4": {
+   "asset": "next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p12.mp4",
+   "mtime": "2026-10-21T23:29:15",
+   "path": "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p12.mp4",
+   "sha256": "639adbdfd0956912ac450416a666aabd7306f27d72a029e61c20b6ee8370cf7a",
+   "size": 6184366,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p12.mp4"
+  },
+  "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p13.mp4": {
+   "asset": "next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p13.mp4",
+   "mtime": "2026-10-21T23:29:21",
+   "path": "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p13.mp4",
+   "sha256": "96336875d2b8d69c1845a61f73a80c3cb25daf4762fb61bd739442f828f705a4",
+   "size": 10238424,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p13.mp4"
+  },
+  "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p14.mp4": {
+   "asset": "next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p14.mp4",
+   "mtime": "2026-10-21T23:29:19",
+   "path": "next6/eng_test/country/korea-shelters/ggt/build_ggt/parts_ggt3/p14.mp4",
+   "sha256": "2d529ca63446e96d2f4857aad0671ab8d8167b240e4a0f48cf2244b65f6c8776",
+   "size": 5782118,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p14.mp4"
+  },
   "next6/eng_test/country/korea-shelters/ggt/korea-shelters.mp4": {
    "asset": "next6__eng_test__country__korea-shelters__korea-shelters.mp4",
    "dedup_of": "next6/eng_test/country/korea-shelters/korea-shelters.mp4",
-   "mtime": "2026-10-21T23:29:26",
+   "mtime": "2026-10-22T08:58:33",
    "path": "next6/eng_test/country/korea-shelters/ggt/korea-shelters.mp4",
+   "sha256": "efa03c93b2ae4f5596e88642ba985dcce76a7d8468df9ff3602ebd756619d1a8",
+   "size": 83630152,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__korea-shelters.mp4"
+  },
+  "next6/eng_test/country/korea-shelters/ggt/korea-shelters_ggt3.mp4": {
+   "asset": "next6__eng_test__country__korea-shelters__korea-shelters.mp4",
+   "dedup_of": "next6/eng_test/country/korea-shelters/korea-shelters.mp4",
+   "mtime": "2026-10-21T23:29:26",
+   "path": "next6/eng_test/country/korea-shelters/ggt/korea-shelters_ggt3.mp4",
    "sha256": "42e8e897e964f7128718b44fa0095986ba2cd45cfa0433ac8e10e8036321fd9f",
    "size": 87568623,
    "tag": "videos-20261021",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261021/next6__eng_test__country__korea-shelters__korea-shelters.mp4"
   },
+  "next6/eng_test/country/korea-shelters/ggt/qc/korea-shelters_preview720.mp4": {
+   "asset": "next6__eng_test__country__korea-shelters__ggt__qc__korea-shelters_preview720.mp4",
+   "mtime": "2026-10-22T09:01:24",
+   "path": "next6/eng_test/country/korea-shelters/ggt/qc/korea-shelters_preview720.mp4",
+   "sha256": "2d941319775cbaf5207aa92f721f98bb6ecb405059bf98099927229f5b6229cd",
+   "size": 15269102,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__ggt__qc__korea-shelters_preview720.mp4"
+  },
   "next6/eng_test/country/korea-shelters/korea-shelters.mp4": {
    "asset": "next6__eng_test__country__korea-shelters__korea-shelters.mp4",
-   "mtime": "2026-10-21T23:29:27",
+   "mtime": "2026-10-22T09:05:26",
    "path": "next6/eng_test/country/korea-shelters/korea-shelters.mp4",
-   "sha256": "42e8e897e964f7128718b44fa0095986ba2cd45cfa0433ac8e10e8036321fd9f",
-   "size": 87568623,
-   "tag": "videos-20261021",
-   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261021/next6__eng_test__country__korea-shelters__korea-shelters.mp4"
+   "sha256": "efa03c93b2ae4f5596e88642ba985dcce76a7d8468df9ff3602ebd756619d1a8",
+   "size": 83630152,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__korea-shelters.mp4"
   },
   "next6/eng_test/country/korea-shelters/korea-shelters_clean1.mp4": {
    "asset": "next6__eng_test__country__korea-shelters__korea-shelters.mp4",
@@ -719,6 +873,16 @@
    "path": "next6/eng_test/country/korea-shelters/korea-shelters_ggt2.mp4",
    "sha256": "9305df552c1ca46a4d4f35b97f731babb3c52c2870f13499b50bb86a2ce1421f",
    "size": 59115650,
+   "tag": "videos-20261021",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261021/next6__eng_test__country__korea-shelters__korea-shelters.mp4"
+  },
+  "next6/eng_test/country/korea-shelters/korea-shelters_ggt3_backup.mp4": {
+   "asset": "next6__eng_test__country__korea-shelters__korea-shelters.mp4",
+   "dedup_of": "next6/eng_test/country/korea-shelters/korea-shelters.mp4",
+   "mtime": "2026-10-21T23:29:27",
+   "path": "next6/eng_test/country/korea-shelters/korea-shelters_ggt3_backup.mp4",
+   "sha256": "42e8e897e964f7128718b44fa0095986ba2cd45cfa0433ac8e10e8036321fd9f",
+   "size": 87568623,
    "tag": "videos-20261021",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261021/next6__eng_test__country__korea-shelters__korea-shelters.mp4"
   },
@@ -813,14 +977,69 @@
    "tag": "videos-20261022",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t1__p05.mp4"
   },
-  "next6/eng_test/country/netherlands-maeslant/ggt/netherlands-maeslant.mp4": {
-   "asset": "next6__eng_test__country__netherlands-maeslant__ggt__netherlands-maeslant.mp4",
-   "mtime": "2026-10-22T08:13:16",
-   "path": "next6/eng_test/country/netherlands-maeslant/ggt/netherlands-maeslant.mp4",
-   "sha256": "4af10ca4d997b4e34cb38943bfa7e0f444f536df4f7fa0be952d1a2a9435dd09",
-   "size": 103653665,
+  "next6/eng_test/country/netherlands-maeslant/ggt/build_ggt/parts_t3/p00.mp4": {
+   "asset": "next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t3__p00.mp4",
+   "mtime": "2026-10-22T08:09:22",
+   "path": "next6/eng_test/country/netherlands-maeslant/ggt/build_ggt/parts_t3/p00.mp4",
+   "sha256": "d58452ccea4e33bc8ae92b12e859a290c6a3ecdb8df9c04c81e146aa7d6e6efd",
+   "size": 19459063,
    "tag": "videos-20261022",
-   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__netherlands-maeslant.mp4"
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t3__p00.mp4"
+  },
+  "next6/eng_test/country/netherlands-maeslant/ggt/build_ggt/parts_t3/p01.mp4": {
+   "asset": "next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t3__p01.mp4",
+   "mtime": "2026-10-22T08:09:03",
+   "path": "next6/eng_test/country/netherlands-maeslant/ggt/build_ggt/parts_t3/p01.mp4",
+   "sha256": "bbabc63e535d47772bf8af993134bb700f6d5aab3ce99977482b2eed5131753e",
+   "size": 14577767,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t3__p01.mp4"
+  },
+  "next6/eng_test/country/netherlands-maeslant/ggt/build_ggt/parts_t3/p02.mp4": {
+   "asset": "next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t3__p02.mp4",
+   "mtime": "2026-10-22T08:10:41",
+   "path": "next6/eng_test/country/netherlands-maeslant/ggt/build_ggt/parts_t3/p02.mp4",
+   "sha256": "0ef4f6fdc2b376b07d236ca8ec474c9932d66b823b0761828a34677e065093e2",
+   "size": 13524382,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t3__p02.mp4"
+  },
+  "next6/eng_test/country/netherlands-maeslant/ggt/build_ggt/parts_t3/p03.mp4": {
+   "asset": "next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t3__p03.mp4",
+   "mtime": "2026-10-22T08:10:45",
+   "path": "next6/eng_test/country/netherlands-maeslant/ggt/build_ggt/parts_t3/p03.mp4",
+   "sha256": "d182344513cd2ad8dc78a468e56bcf30cea7eca598d6236d4c03c1c47f81baa9",
+   "size": 17370839,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t3__p03.mp4"
+  },
+  "next6/eng_test/country/netherlands-maeslant/ggt/build_ggt/parts_t3/p04.mp4": {
+   "asset": "next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t3__p04.mp4",
+   "mtime": "2026-10-22T08:12:22",
+   "path": "next6/eng_test/country/netherlands-maeslant/ggt/build_ggt/parts_t3/p04.mp4",
+   "sha256": "b19167e6d3c1ca5f7a2a8a51c51e3e4af2b75c97a6b5b460eb2c8c7ed0b628e6",
+   "size": 15491173,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t3__p04.mp4"
+  },
+  "next6/eng_test/country/netherlands-maeslant/ggt/build_ggt/parts_t3/p05.mp4": {
+   "asset": "next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t3__p05.mp4",
+   "mtime": "2026-10-22T08:13:09",
+   "path": "next6/eng_test/country/netherlands-maeslant/ggt/build_ggt/parts_t3/p05.mp4",
+   "sha256": "c47017019a6b07511fc5a7eee44776edf80a6b9180a25e74dca539fd15d9641b",
+   "size": 21160244,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__build_ggt__parts_t3__p05.mp4"
+  },
+  "next6/eng_test/country/netherlands-maeslant/ggt/netherlands-maeslant.mp4": {
+   "asset": "next6__eng_test__country__netherlands-maeslant__netherlands-maeslant.mp4",
+   "dedup_of": "next6/eng_test/country/netherlands-maeslant/netherlands-maeslant.mp4",
+   "mtime": "2026-10-22T08:45:07",
+   "path": "next6/eng_test/country/netherlands-maeslant/ggt/netherlands-maeslant.mp4",
+   "sha256": "d4863a525933be6646496b29db21dd9261baba6d7adc3a248104722c84230bb9",
+   "size": 107415735,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__netherlands-maeslant.mp4"
   },
   "next6/eng_test/country/netherlands-maeslant/ggt/netherlands-maeslant_t1.mp4": {
    "asset": "next6__eng_test__country__netherlands-maeslant__ggt__netherlands-maeslant.mp4",
@@ -829,6 +1048,16 @@
    "path": "next6/eng_test/country/netherlands-maeslant/ggt/netherlands-maeslant_t1.mp4",
    "sha256": "cb1eeeafe6ad893debc4f8fecb39023451691d4440fb00e09a8e9f77b6696f83",
    "size": 100064230,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__netherlands-maeslant.mp4"
+  },
+  "next6/eng_test/country/netherlands-maeslant/ggt/netherlands-maeslant_t3.mp4": {
+   "asset": "next6__eng_test__country__netherlands-maeslant__ggt__netherlands-maeslant.mp4",
+   "dedup_of": "next6/eng_test/country/netherlands-maeslant/ggt/netherlands-maeslant.mp4",
+   "mtime": "2026-10-22T08:13:16",
+   "path": "next6/eng_test/country/netherlands-maeslant/ggt/netherlands-maeslant_t3.mp4",
+   "sha256": "4af10ca4d997b4e34cb38943bfa7e0f444f536df4f7fa0be952d1a2a9435dd09",
+   "size": 103653665,
    "tag": "videos-20261022",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__netherlands-maeslant.mp4"
   },
@@ -843,10 +1072,10 @@
   },
   "next6/eng_test/country/netherlands-maeslant/ggt/qc/netherlands-maeslant_preview720.mp4": {
    "asset": "next6__eng_test__country__netherlands-maeslant__ggt__qc__netherlands-maeslant_preview720.mp4",
-   "mtime": "2026-10-22T05:15:39",
+   "mtime": "2026-10-22T08:49:58",
    "path": "next6/eng_test/country/netherlands-maeslant/ggt/qc/netherlands-maeslant_preview720.mp4",
-   "sha256": "01524b0332e956f33907499561d1e93f8384a388c9d80539bf1d63a682471e1f",
-   "size": 24836904,
+   "sha256": "9f16b7294c8b9fdee0ee074ce7f022a68ab38d2daa140684bdfd1175b1b630f8",
+   "size": 24882688,
    "tag": "videos-20261022",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__qc__netherlands-maeslant_preview720.mp4"
   },
@@ -860,14 +1089,13 @@
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__qc__seg__gates_v.mp4"
   },
   "next6/eng_test/country/netherlands-maeslant/netherlands-maeslant.mp4": {
-   "asset": "next6__eng_test__country__netherlands-maeslant__ggt__netherlands-maeslant.mp4",
-   "dedup_of": "next6/eng_test/country/netherlands-maeslant/ggt/netherlands-maeslant.mp4",
-   "mtime": "2026-10-22T05:19:09",
+   "asset": "next6__eng_test__country__netherlands-maeslant__netherlands-maeslant.mp4",
+   "mtime": "2026-10-22T08:53:44",
    "path": "next6/eng_test/country/netherlands-maeslant/netherlands-maeslant.mp4",
-   "sha256": "cb1eeeafe6ad893debc4f8fecb39023451691d4440fb00e09a8e9f77b6696f83",
-   "size": 100064230,
+   "sha256": "d4863a525933be6646496b29db21dd9261baba6d7adc3a248104722c84230bb9",
+   "size": 107415735,
    "tag": "videos-20261022",
-   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__netherlands-maeslant.mp4"
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__netherlands-maeslant.mp4"
   },
   "next6/eng_test/country/netherlands-maeslant/netherlands-maeslant_t1_backup.mp4": {
    "asset": "next6__eng_test__country__netherlands-maeslant__ggt__netherlands-maeslant.mp4",
@@ -876,6 +1104,16 @@
    "path": "next6/eng_test/country/netherlands-maeslant/netherlands-maeslant_t1_backup.mp4",
    "sha256": "cb1eeeafe6ad893debc4f8fecb39023451691d4440fb00e09a8e9f77b6696f83",
    "size": 100064230,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__netherlands-maeslant.mp4"
+  },
+  "next6/eng_test/country/netherlands-maeslant/netherlands-maeslant_t3_backup.mp4": {
+   "asset": "next6__eng_test__country__netherlands-maeslant__ggt__netherlands-maeslant.mp4",
+   "dedup_of": "next6/eng_test/country/netherlands-maeslant/ggt/netherlands-maeslant.mp4",
+   "mtime": "2026-10-22T08:18:36",
+   "path": "next6/eng_test/country/netherlands-maeslant/netherlands-maeslant_t3_backup.mp4",
+   "sha256": "4af10ca4d997b4e34cb38943bfa7e0f444f536df4f7fa0be952d1a2a9435dd09",
+   "size": 103653665,
    "tag": "videos-20261022",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__netherlands-maeslant__ggt__netherlands-maeslant.mp4"
   },
@@ -916,33 +1154,205 @@
    "tag": "videos-20261021",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261021/next6__eng_test__country__tokyo-gcans__build_gt__tokyo-gcans_v2.mp4"
   },
+  "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p00.mp4": {
+   "asset": "next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p00.mp4",
+   "mtime": "2026-10-22T04:09:59",
+   "path": "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p00.mp4",
+   "sha256": "50b9a0dd123158ef6c549afba1da24dbc041ad53271fcbb319cf8204b4a5b873",
+   "size": 3284028,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p00.mp4"
+  },
+  "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p01.mp4": {
+   "asset": "next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p01.mp4",
+   "mtime": "2026-10-22T04:09:54",
+   "path": "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p01.mp4",
+   "sha256": "b3cb6c822979620b13b7199b230d8714b87e78f170b4215645038177d2316567",
+   "size": 7910740,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p01.mp4"
+  },
+  "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p02.mp4": {
+   "asset": "next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p02.mp4",
+   "mtime": "2026-10-22T04:10:18",
+   "path": "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p02.mp4",
+   "sha256": "95529e5827a74fbdc65b094d278267ea679beae64f31b024bf2898cc68f38bdc",
+   "size": 12707938,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p02.mp4"
+  },
+  "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p03.mp4": {
+   "asset": "next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p03.mp4",
+   "mtime": "2026-10-22T04:09:52",
+   "path": "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p03.mp4",
+   "sha256": "45e4a7c726887d699c4226c92baf82a93d4df9fff0714da5e10e3a786cb06b94",
+   "size": 6103025,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p03.mp4"
+  },
+  "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p04.mp4": {
+   "asset": "next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p04.mp4",
+   "mtime": "2026-10-22T04:09:51",
+   "path": "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p04.mp4",
+   "sha256": "bf548671ba816e044031b304ad6fcc305d6a1282c8ba58edbc90e13737a31051",
+   "size": 3346592,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p04.mp4"
+  },
+  "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p05.mp4": {
+   "asset": "next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p05.mp4",
+   "mtime": "2026-10-22T04:09:52",
+   "path": "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p05.mp4",
+   "sha256": "d1a985c5202110124640f218195142e67c60384d9bf3c18e02202142721cb57e",
+   "size": 3677470,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p05.mp4"
+  },
+  "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p06.mp4": {
+   "asset": "next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p06.mp4",
+   "mtime": "2026-10-22T04:10:27",
+   "path": "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p06.mp4",
+   "sha256": "791d8e56815bf72a65061b68f6f869c44928620a96f0e4660034293b48af99fa",
+   "size": 5848063,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p06.mp4"
+  },
+  "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p07.mp4": {
+   "asset": "next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p07.mp4",
+   "mtime": "2026-10-22T04:10:35",
+   "path": "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p07.mp4",
+   "sha256": "a649223f185f8bf2094ded5d287387ffc0b2149bbaab99575cd430a347458d82",
+   "size": 7842385,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p07.mp4"
+  },
+  "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p08.mp4": {
+   "asset": "next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p08.mp4",
+   "mtime": "2026-10-22T04:10:15",
+   "path": "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p08.mp4",
+   "sha256": "cf4154c7bb7294341e37e576b9f231361eacaceecb854cb129eef2334d779e21",
+   "size": 2826199,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p08.mp4"
+  },
+  "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p09.mp4": {
+   "asset": "next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p09.mp4",
+   "mtime": "2026-10-22T04:10:22",
+   "path": "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p09.mp4",
+   "sha256": "c7b4f4ef96e3c1f2289240febfa5a4a059de6931f4664cd1fd52533b4f011c49",
+   "size": 3790822,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p09.mp4"
+  },
+  "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p10.mp4": {
+   "asset": "next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p10.mp4",
+   "mtime": "2026-10-22T04:10:43",
+   "path": "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p10.mp4",
+   "sha256": "1698d69c5a4bf8e8f69e844d7d3cdb0f50d0616f2fa09fad0d5a484f6e235eec",
+   "size": 11135244,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p10.mp4"
+  },
+  "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p11.mp4": {
+   "asset": "next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p11.mp4",
+   "mtime": "2026-10-22T04:10:54",
+   "path": "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p11.mp4",
+   "sha256": "0702fefae7be941e8d8f60d4841ac2a4aadad1b759ff7186e1b138bb791140cc",
+   "size": 8362631,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p11.mp4"
+  },
+  "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p12.mp4": {
+   "asset": "next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p12.mp4",
+   "mtime": "2026-10-22T04:11:02",
+   "path": "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p12.mp4",
+   "sha256": "ac395c3a027ec8767c245c18ca5c77908dc40a33bbd357b4e27bc2c5091efebd",
+   "size": 8822883,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p12.mp4"
+  },
+  "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p13.mp4": {
+   "asset": "next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p13.mp4",
+   "mtime": "2026-10-22T04:11:06",
+   "path": "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p13.mp4",
+   "sha256": "8b82394787c2bbbbbef524b40fa0de7f69f46a456c2418b4f4f85732927e85cd",
+   "size": 7329448,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p13.mp4"
+  },
+  "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p14.mp4": {
+   "asset": "next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p14.mp4",
+   "mtime": "2026-10-22T04:11:04",
+   "path": "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p14.mp4",
+   "sha256": "744e24de6ec37b013ad1af45006af8725dca1237d4e5f03987462ee4ab795970",
+   "size": 6688523,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p14.mp4"
+  },
+  "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p15.mp4": {
+   "asset": "next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p15.mp4",
+   "mtime": "2026-10-22T04:11:21",
+   "path": "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p15.mp4",
+   "sha256": "4137dedb98349a3c9923ab379fe53ab5a3c38866bc19cbd44662c9d728669623",
+   "size": 6480369,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p15.mp4"
+  },
+  "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p16.mp4": {
+   "asset": "next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p16.mp4",
+   "mtime": "2026-10-22T04:11:12",
+   "path": "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p16.mp4",
+   "sha256": "52f68876cb62f6ec4c253433213bce2dd31fb244817810eae9cd3a2aaecab2f2",
+   "size": 6173127,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p16.mp4"
+  },
+  "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p17.mp4": {
+   "asset": "next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p17.mp4",
+   "mtime": "2026-10-22T04:11:52",
+   "path": "next6/eng_test/country/tokyo-gcans/ggt/build_ggt/parts_t6b/p17.mp4",
+   "sha256": "5d43a7c00af28225efa5a152d4da47f76f1fbddbe518e00a4aef3e038d0389f1",
+   "size": 9193981,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__build_ggt__parts_t6b__p17.mp4"
+  },
   "next6/eng_test/country/tokyo-gcans/ggt/qc/tokyo-gcans_preview720.mp4": {
    "asset": "next6__eng_test__country__tokyo-gcans__ggt__qc__tokyo-gcans_preview720.mp4",
-   "mtime": "2026-10-22T04:14:52",
+   "mtime": "2026-10-22T09:18:18",
    "path": "next6/eng_test/country/tokyo-gcans/ggt/qc/tokyo-gcans_preview720.mp4",
-   "sha256": "f9495b40548fbeea24603742d7ece5effa0a7af371d045f2a5a5a225502c1f4e",
-   "size": 13420110,
+   "sha256": "2ae9c9e7413d270c1db68939e5796806eca6b2f41e605100a220772602c8ed77",
+   "size": 13384972,
    "tag": "videos-20261022",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__qc__tokyo-gcans_preview720.mp4"
   },
   "next6/eng_test/country/tokyo-gcans/ggt/tokyo-gcans.mp4": {
-   "asset": "next6__eng_test__country__tokyo-gcans__ggt__tokyo-gcans.mp4",
-   "mtime": "2026-10-22T04:11:57",
+   "asset": "next6__eng_test__country__tokyo-gcans__tokyo-gcans.mp4",
+   "dedup_of": "next6/eng_test/country/tokyo-gcans/tokyo-gcans.mp4",
+   "mtime": "2026-10-22T09:10:43",
    "path": "next6/eng_test/country/tokyo-gcans/ggt/tokyo-gcans.mp4",
+   "sha256": "044220913237eacfd61a3bda181da6feaef706cee6c8cb673136f7635aa0f8ac",
+   "size": 138541885,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__tokyo-gcans.mp4"
+  },
+  "next6/eng_test/country/tokyo-gcans/ggt/tokyo-gcans_t6b.mp4": {
+   "asset": "next6__eng_test__country__tokyo-gcans__ggt__tokyo-gcans.mp4",
+   "dedup_of": "next6/eng_test/country/tokyo-gcans/tokyo-gcans.mp4",
+   "mtime": "2026-10-22T04:11:57",
+   "path": "next6/eng_test/country/tokyo-gcans/ggt/tokyo-gcans_t6b.mp4",
    "sha256": "527917ad79673889cd695748b07e2b849637a073314429e6051d1d9c4e96fd93",
    "size": 122615447,
    "tag": "videos-20261022",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__tokyo-gcans.mp4"
   },
   "next6/eng_test/country/tokyo-gcans/tokyo-gcans.mp4": {
-   "asset": "next6__eng_test__country__tokyo-gcans__ggt__tokyo-gcans.mp4",
-   "dedup_of": "next6/eng_test/country/tokyo-gcans/ggt/tokyo-gcans.mp4",
-   "mtime": "2026-10-22T04:18:53",
+   "asset": "next6__eng_test__country__tokyo-gcans__tokyo-gcans.mp4",
+   "mtime": "2026-10-22T09:23:35",
    "path": "next6/eng_test/country/tokyo-gcans/tokyo-gcans.mp4",
-   "sha256": "527917ad79673889cd695748b07e2b849637a073314429e6051d1d9c4e96fd93",
-   "size": 122615447,
+   "sha256": "044220913237eacfd61a3bda181da6feaef706cee6c8cb673136f7635aa0f8ac",
+   "size": 138541885,
    "tag": "videos-20261022",
-   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__tokyo-gcans.mp4"
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__tokyo-gcans.mp4"
   },
   "next6/eng_test/country/tokyo-gcans/tokyo-gcans_t4_backup.mp4": {
    "asset": "next6__eng_test__country__tokyo-gcans__ggt__tokyo-gcans.mp4",
@@ -961,6 +1371,16 @@
    "path": "next6/eng_test/country/tokyo-gcans/tokyo-gcans_t5b_backup.mp4",
    "sha256": "71155cd440155ccd4976b884e3902e0956240d9468b7db886c1354d1a6ad4b7b",
    "size": 122543306,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__tokyo-gcans.mp4"
+  },
+  "next6/eng_test/country/tokyo-gcans/tokyo-gcans_t6b_backup.mp4": {
+   "asset": "next6__eng_test__country__tokyo-gcans__ggt__tokyo-gcans.mp4",
+   "dedup_of": "next6/eng_test/country/tokyo-gcans/tokyo-gcans.mp4",
+   "mtime": "2026-10-22T04:18:53",
+   "path": "next6/eng_test/country/tokyo-gcans/tokyo-gcans_t6b_backup.mp4",
+   "sha256": "527917ad79673889cd695748b07e2b849637a073314429e6051d1d9c4e96fd93",
+   "size": 122615447,
    "tag": "videos-20261022",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__tokyo-gcans__ggt__tokyo-gcans.mp4"
   },

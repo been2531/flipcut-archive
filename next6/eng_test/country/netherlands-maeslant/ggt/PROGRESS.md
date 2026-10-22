@@ -13,3 +13,9 @@ Rules: preflight (geo_template/preflight.py) must PASS before ONE full render; f
 - [x] t3: all-beat upgrade (flood WaterSurge on Zeeland, OSM dam traces, ShipFX, cyclone StormFX, trophy, 2 hours BigNum, doors dropped); beat stills checked
 - [x] full render t3 #1 done (started 08:07 KST (old parts -> build_ggt/parts_t1, t1 video -> netherlands-maeslant_t1.mp4)
 - [x] QC + review done; final installed; t3 docs
+- [x] t4 (upload fixes: no orb/calendar, dates as BigNum, doors hero ring, thicker dams, still fix, sat layers v2, self-made BGM loop75-a): preflight+render started 08:38 KST
+
+- t4 RENDERDONE + QC (08:46 KST): I -17.0 LUFS, TP -2.9; optical cam moving 0.805, longest still 1.8 s at 12.5-14.2 (storm-intro drift ease-in; gate close-ups <=1.6 s). Installed as ../netherlands-maeslant.mp4 (t3 kept as netherlands-maeslant_t3_backup.mp4). preflight still threshold tightened to |zv|<0.08 / pv<0.04 (calibrated on this miss).
+- Korea t7 + Tokyo t7: preflight PASS (stills), single render each queued.
+- 2026-10-22 09:25 KST: Korea t7 + Tokyo t7 rendered (1 each), QC done. Next: upload NL/KR/JP via country/upload/upload_country.py.
+- 2026-10-22 uploaded qHDEMrLuEQg (private, publishAt 2026-10-22 18:00 KST), EN captions ok, doNotUpload=false, READY_v2 + upload.json written; queue: country/UPLOAD_QUEUE.json

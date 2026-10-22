@@ -68,3 +68,10 @@ labels 4 (JAPAN ×2 loop, Tokyo, Kasukabe), label overlaps/ui/margin 0 · cuts 0
 - Flag cloth white sits a bit darker than GGT (p50 157 vs 180).
 - Template defaults changed (captions 50 px, NeonTerr style "ggt"): older episode scripts that relied on the old defaults render differently if re-run (backups in research1021/replica/cmp/*_before_t5.py).
 - Music: re-download "The Curious Kitten" from YouTube Studio before any upload (current file is a third-party copy).
+
+## t7 (2026-10-22, upload build) — installed as tokyo-gcans.mp4 (t6b kept as tokyo-gcans_t6b_backup.mp4)
+- Icon-vs-graphic rules: the L08 cloud icon became a StormFX storm deck with rain; the L11 water-wave icon became a WaterSurge flow along the real Edogawa (OSM centreline buffered 70 m, front running downstream from the outlet); the L12 swimmer became a "1 pool" BigNum (stopwatch kept). HeroFocus is on the tank ("tank"). DECL/FOCUS/HERO declared.
+- Premium icons: Fluent props sized to their source resolution (no upscaling). Vivid grade: aerial layers *_v3 (saturation x2.1, gsi12k x1.75) and kanto11_v2 (x1.6). Preflight still saturation 0.369.
+- Camera: stronger drifts. Optical QC: moving 88.8 %, longest still 0.97 s, 0 cuts. Loop seam MAD 1.16.
+- Music: self-made synth BGM loop75-c (no samples). I -17.1 LUFS, TP -2.8 dBFS.
+- Renders: 1.

@@ -1,0 +1,64 @@
+{
+ "channel": "UCnHLNv3MZ3WuPRThbD5q8gA",
+ "items": [
+  {
+   "ep": "netherlands-maeslant",
+   "id": "qHDEMrLuEQg",
+   "url": "https://youtube.com/shorts/qHDEMrLuEQg",
+   "publishAt": "2026-10-22T09:00:00Z",
+   "publishAt_kst": "2026-10-22 18:00 KST",
+   "caption": true,
+   "verify": {
+    "privacy": "private",
+    "publishAt": "2026-10-22T09:00:00Z",
+    "madeForKids": null,
+    "synthetic": null,
+    "category": "27",
+    "lang": "en",
+    "audio": "en",
+    "localizations": 21
+   }
+  },
+  {
+   "ep": "korea-shelters",
+   "id": "ykRkDA4SZwU",
+   "url": "https://youtube.com/shorts/ykRkDA4SZwU",
+   "publishAt": "2026-10-23T09:00:00Z",
+   "publishAt_kst": "2026-10-23 18:00 KST",
+   "caption": true,
+   "verify": {
+    "privacy": "private",
+    "publishAt": "2026-10-23T09:00:00Z",
+    "madeForKids": false,
+    "synthetic": null,
+    "category": "27",
+    "lang": "en",
+    "audio": "en",
+    "localizations": 21
+   }
+  },
+  {
+   "ep": "tokyo-gcans",
+   "id": "OfaOBaLUmmk",
+   "url": "https://youtube.com/shorts/OfaOBaLUmmk",
+   "publishAt": "2026-10-24T09:00:00Z",
+   "publishAt_kst": "2026-10-24 18:00 KST",
+   "caption": true,
+   "verify": {
+    "privacy": "private",
+    "publishAt": "2026-10-24T09:00:00Z",
+    "madeForKids": false,
+    "synthetic": null,
+    "category": "27",
+    "lang": "en",
+    "audio": "en",
+    "localizations": 21
+   }
+  }
+ ],
+ "slots": {
+  "netherlands-maeslant": "2026-10-22T09:00:00Z",
+  "korea-shelters": "2026-10-23T09:00:00Z",
+  "tokyo-gcans": "2026-10-24T09:00:00Z"
+ }
+}

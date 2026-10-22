@@ -52,3 +52,12 @@ Captions: Roboto 38 px at 0.70H, 2–4 words (R18). Rule 6 is kept: no parchment
   - `icons_hf.enable_web()` / `web_path()`.
   - `qc_kit` classes.
   - `ggt/motion_qc.py`, `ggt/layer_cover.py`, `ggt/sbs_ggt.py`, `ggt/sheets_g3.py`.
+
+## t7 (2026-10-22, upload build) — installed as korea-shelters.mp4 (ggt3 kept as korea-shelters_ggt3_backup.mp4)
+- All current rules: GGT captions (50 px), thin-edge + soft-shadow Taegukgi cut-outs (GGT_CUTOUT), SOUTH KOREA GGT country label with arrow, premium BigNums (17,103 count-up, June 30, 2013->2023, 610 m, 8 MIN), "You" word-timed label, HeroFocus on the nearest shelter ("nearest"), SatDim <= 0.12, no thick neon/dim.
+- Icon-vs-graphic + ambiguous-icon ban: dropped the opening flag badge, the city/category badge clusters, the grey "gov" glyph badge (now a "Government sites" label), the L07 magnifier and the timer prop. Icon share 0.605. Kept Higgsfield 3D props only (siren, shelter sign, bunker+no-sign, tree, apartment, subway entrance, underground parking, magnifier, phone).
+- VO: original narration time-stretched x1.24 (pitch kept) to 180 wpm (GGT 176-211); originals in ggt/tts_slow_t7. Length 37.5 s.
+- Camera: stronger zoom/pan keys so no analytic still > 1.33 s; optical QC moving 82.9 %, longest still 1.27 s.
+- Music: self-made synth BGM loop75-b (no samples). QC: I -17.1 LUFS, TP -2.9 dBFS.
+- Known minor: ~0.5 s at 22.6 s where the L08 flag fill is still fading while the camera dives into Seoul (large pale flag wash for a moment).
+- Renders: 1.

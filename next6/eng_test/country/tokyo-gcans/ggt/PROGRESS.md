@@ -54,3 +54,5 @@ Asks: 1) captions = GGT size (measure) 2) thin white edge + soft drop shadow, fl
 - [x] final t6b copied (t5b -> tokyo-gcans_t5b_backup.mp4), meta/result t6b (backups *_t5b_backup.json)
 - [x] REPORT/QC_SUMMARY t6b written (backups *_t5b_backup.md); sync 04:19
 - [x] synced 2x. ALL DONE (t6b) — final report only
+- 2026-10-22 t7: preflight PASS (stills), ONE render done, QC done, final installed in the episode dir; upload next.
+- 2026-10-22 uploaded OfaOBaLUmmk (private, publishAt 2026-10-24 18:00 KST), EN captions ok, doNotUpload=false, READY_v2 + upload.json written; queue: country/UPLOAD_QUEUE.json

@@ -1,0 +1,13 @@
+{
+ "video": "korea-shelters.mp4",
+ "frames": 1125,
+ "hard_cuts": 1,
+ "cut_times": [
+  13.93
+ ],
+ "max_static_s": 0.17,
+ "max_static_at": 17.13,
+ "static_spans_gt_0p5s": [],
+ "static_thr_grey_per_frame": 0.25,
+ "median_motion": 4.616
+}

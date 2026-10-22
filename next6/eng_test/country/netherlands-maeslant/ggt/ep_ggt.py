@@ -52,12 +52,12 @@ SEGS=[(0.0,1.7,V(5.45,52.5,330),"drift"),                              # whole N
       (1.7,a("L02",0.55),V(4.25,51.93,22),"move"),                      # dive to the Nieuwe Waterweg
       (a("L02",0.55),a("L03",0.0),V(4.31,51.905,34),"drift"),            # barrier + Rotterdam labels
       (a("L03",0.0),a("L03",1.3),V(*loc2ll(0,40),1.45),"move"),          # onto the gates
-      (a("L03",1.3),a("L05",0.0),V(*loc2ll(60,10),1.25),"drift"),
+      (a("L03",1.3),a("L05",0.0),V(*loc2ll(120,-50),1.08),"drift"),
       (a("L05",0.0),a("L06",0.0),V(3.95,51.68,150),"move"),             # pull out to the 1953 delta
       (a("L06",0.0),a("L07",0.0),V(3.92,51.64,120),"drift"),
       (a("L07",0.0),a("L08",0.0),V(3.95,51.60,100),"drift"),
       (a("L08",0.0),a("L09",0.0),V(4.02,51.70,116),"drift"),
-      (a("L09",0.0),a("L10",0.0),V(4.14,51.80,122),"drift"),             # Delta Works pins
+      (a("L09",0.0),a("L10",0.0),V(4.24,51.87,138),"drift"),             # Delta Works pins
       (a("L10",0.0),a("L11",0.0),V(3.98,51.66,132),"drift"),             # 700 km -> 80 km
       (a("L11",0.0),a("L11",2.0),V(*loc2ll(0,0),2.6),"move"),            # back to the barrier
       (a("L11",2.0),a("L13",0.0),V(*loc2ll(-40,30),1.6),"drift"),
@@ -179,7 +179,7 @@ A.append(P(on("L04",4),b("L04",-0.15),"trophy",("scr",0.5,0.30),215,("L04",4),of
 # --- L05 1953; L06 storm + spring tide; Zeeland (hit hardest) red area
 A.append(GM.BigNum(on("L05",6),b("L05",-0.1),"1953",NUM,190,word=("L05",6),beat_end=b("L05"),enter="slam"))
 A.append(FX.StormFX(on("L06",4),b("L06",-0.1),cover=0.40,rain=0.7,tag="storm1953",flashes=(w("L06",9,0.05),)))   # graphic: storm deck + rain (was cloud icon)
-A.append(P(on("L06",8),b("L06",-0.15),"full_moon",("scr",0.70,0.22),220,("L06",8),off=(0,0),beat_end=b("L06"),exit="shrink"))
+A.append(GM.BigNum(on("L06",1),b("L06",-0.1),"Feb 1, 1953",NUM,150,word=("L06",1),beat_end=b("L06")))   # date as big text (was moon orb)
 # 1953 flood: water spreads over the (real) Zeeland islands from the sea side on 'struck' / 'Dikes broke in' (graphic, not icon)
 ZEE=[np.asarray(r_) for r_ in gt.rings_of(("NLD","Zeeland")) if len(r_)>20]
 A.append(FX.WaterSurge(on("L06",9),b("L08",0.0),[r_.tolist() for r_ in ZEE],front=((3.30,51.62),(4.35,51.58),[(on("L06",9),0.0),(b("L07",0.0),1.0)]),
@@ -194,7 +194,7 @@ A.append(GM.BigNum(on("L08",0),b("L08",-0.1),cnt("{:,}",0,1836,on("L08",0),0.9),
 BRICK=icons_hf.img(icons_hf.lib_path("brick"))
 DAMS=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"data","dams.json")))["dams"]
 for i,nm_ in enumerate(["Oosterscheldekering","Brouwersdam","Grevelingendam","Philipsdam","Oesterdam","Haringvlietdam","Hartelkering"]):
-    A.append(FX.HeroFocus(on("L09",5,-0.1)+0.12*i,b("L09",0.0),DAMS[nm_],dim=0.0,ring=False,col=(255,214,90),tag="dams"))
+    A.append(FX.HeroFocus(on("L09",5,-0.1)+0.12*i,b("L09",0.0),DAMS[nm_],dim=0.0,ring=False,col=(255,200,60),core=5.0,glow=18,draw_on=0.5,tag="dams"))
 for i,p in enumerate([]):
     A.append(GM.Badge(on("L09",5,-0.1)+0.07*i,b("L09",-0.4)+0.05*i,p,glyph="",img=BRICK,col=BLUE,size=104,word=("L09",5),beat_end=b("L09",0.2),sound="popb" if i==0 else None))
 # --- L10 700 km ragged coast (orange) -> 80 km schematic dam line (yellow)
@@ -251,10 +251,10 @@ A.append(GM.BigNum(on("L17",1),b("L17",-0.05),"2 hours",NUM,170,word=("L17",1),b
 for i,p in enumerate((PN,PS)): A.append(K.OpenRing(on("L18",3)+0.12*i,b("L18",-0.05),p,r=60,col=YEL,w=8))
 A.append(GM.BigNum(on("L18",5),b("L18",-0.1),cnt("{} m",0,10,on("L18",5),0.4),NUM,180,word=("L18",5),beat_end=b("L18")))
 # --- L19 every September a test closure
-A.append(P(on("L19",1),b("L19",-0.1),"spiral_calendar",("scr",0.33,0.30),240,("L19",1),off=(0,0),beat_end=b("L19"),exit="shrink"))
+A.append(GM.BigNum(on("L19",1),w("L19",6,-0.2),"September",NUM,130,word=("L19",1),beat_end=w("L19",6)))   # was calendar icon
 A.append(P(on("L19",6),b("L19",-0.05),"check_mark_button",("scr",0.68,0.30),200,("L19",6),off=(0,0),beat_end=b("L19"),exit="shrink"))
 # --- L20 first real closure: storm + Dec 2023
-A.append(FX.StormFX(on("L20",6),w("L20",9,0.15),cover=0.36,rain=0.6,tag="pia",flashes=(w("L20",6,0.15),)))  # was cloud_with_lightning icon
+A.append(FX.StormFX(on("L20",6),w("L20",9,-0.45),cover=0.36,rain=0.6,tag="pia",flashes=(w("L20",6,0.15),)))  # was cloud_with_lightning icon
 #A.append(P(on("L20",6),b("L20",-0.1),"cloud_with_lightning",("scr",0.5,0.36),260,("L20",6),off=(0,0),beat_end=b("L20"),exit="shrink"))
 A.append(GM.BigNum(on("L20",9),b("L20",-0.05),"Dec 2023",NUM,160,word=("L20",9),beat_end=b("L20"),enter="slam"))
 # --- L21 all six storm surge barriers (rings) + shield; L22 South Holland + 2 million
@@ -264,6 +264,7 @@ A.append(K2.NeonTerr(on("L22",5),a("L22",2.0),("NLD","South Holland"),col=GRN,mi
 A.append(GM.BigNum(on("L22",1),b("L22",-0.3),cnt("{} million",0,2,on("L22",1),0.4),NUM,170,word=("L22",1),beat_end=b("L22")))
 #A.append(P(on("L22",3),b("L22",-0.1),"busts_in_silhouette",("scr",0.5,0.36),230,("L22",3),off=(0,0),beat_end=b("L22"),exit="shrink"))
 # ---------------------------------------------------------------- captions
+A.append(FX.HeroFocus(on("L01",5),b("L01",0.1),lambda t: gate_lines(0.0),dim=0.25,ring=True,tag="doors"))
 # hero focus whenever the barrier is narrated (L02 name, L03 width, L11 'this barrier')
 A.append(FX.HeroFocus(on("L02",3),b("L02",0.0),lambda t: gate_lines(0.0),dim=0.25,ring=True,tag="name"))
 A.append(FX.HeroFocus(a("L04",0.0),b("L04",0.0),lambda t: gate_lines(0.0),dim=0.0,ring=False,tag="record"))
@@ -272,16 +273,16 @@ A.append(FX.HeroFocus(on("L11",6),b("L11",0.1),lambda t: gate_lines(0.0),dim=0.2
 # ---- plan semantics for preflight (playbook L): (match, kind, why[, allow])
 DECL=[("CountryLabel","label","place names on their word (rule K)"),
       ("BigNum","number","numbers shown as big text (rule L3)"),("trophy","prop","'bigger moving parts than any other' = a world record -> trophy"),
-      ("full_moon","prop","spring tide is caused by the moon: literal cause; the storm itself is StormFX"),
+      
       ("Badge&@L07","badge","dike-breach sites on the map (schematic X marks)"),
       
-      ("spiral_calendar","prop","'every September': date concept, no map feature"),("check_mark_button","prop","'closed as a test' passed: status concept"),
+      ("check_mark_button","prop","'closed as a test' passed: status concept"),
       ("shield","prop","protection concept; rings mark the six real barrier sites")]
 FOCUS={"L01":"CountryLabel:NETHERLANDS","L02":"Maeslant Barrier","L03":"BigNum&@L03","L04":"trophy","L05":"BigNum:1953","L06":"StormFX&#storm1953",
        "L07":"WaterSurge&#flood1953","L08":"BigNum&@L08","L09":"HeroFocus&#dams","L10":"GlowRoute","L11":"BigNum:1997","L12":"HeroFocus&#docks","L13":"ShipFX",
-       "L14":"WaterSurge","L15":"HeroFocus&#gates","L16":"HeroFocus&#gates","L17":"BigNum&@L17","L18":"OpenRing","L19":"spiral_calendar","L20":"StormFX&#pia",
+       "L14":"WaterSurge","L15":"HeroFocus&#gates","L16":"HeroFocus&#gates","L17":"BigNum&@L17","L18":"OpenRing","L19":"BigNum&@L19","L20":"StormFX&#pia",
        "L21":"OpenRing","L22":"NeonTerr"}
-HERO=dict(words=r"\b(barrier|gates?|doors)\b",actor="HeroFocus",exempt=("L01","L18","L21"))
+HERO=dict(words=r"\b(barrier|gates?|doors)\b",actor="HeroFocus",exempt=("L18","L21"))
 CAPS={"L01":["Why does this country","keep two giant doors","next to the sea?"],"L02":["This is the Maeslant Barrier,","near Rotterdam."],"L03":["Each gate is","210 meters wide."],
       "L04":["No flood barrier","has bigger moving parts."],"L05":["To see why,","go back to 1953."],"L06":["One winter night,","a storm and a spring tide","struck together."],
       "L07":["Dikes broke in","over 150 places."],"L08":["1,836 people died."],"L09":["So they built the Delta Works:","dams, locks","and storm barriers."],
@@ -291,11 +292,11 @@ CAPS={"L01":["Why does this country","keep two giant doors","next to the sea?"],
       "L19":["Every September,","it's closed as a test."],"L20":["But it first closed","at full storm level","in December 2023,"],
       "L21":["alongside every storm barrier","in the country,"],"L22":["guarding 2 million people","in South Holland."]}
 LAYERS=[("world4",0,0,0),("europe6",500,1100,0.04),("nl8",2500,4000,0.04),("nl9",30000,40000,0.05),("delta_s2_11",45000,58000,0.05),
-        ("ms14_ng_v",480000,580000,0.04),("ms16c_ng_v",1150000,1400000,0.03)]
+        ("ms14_ng_v2",480000,580000,0.04),("ms16c_ng_v2",1150000,1400000,0.03)]
 BLURS=[(1.8,a("L02",0.4),4),(a("L03",0.05),a("L03",1.2),3),(a("L05",0.1),a("L06",-0.1),4),(a("L11",0.1),a("L11",1.9),4),(a("L21",0.1),a("L22",-0.1),3),(a("L22",1.7),TOT-0.15,4)]
 gt.cap_chunks=lambda caps,maxw=5: caps
 ep=K.GlobeEpisode("netherlands-maeslant",HERE,LAYERS,cam,A,caps=CAPS,
-    music=dict(file="/workspace/next6/lib3/curious-kitten.mp3",start=30.0,tempo=0.9665,db=-15,duck=-4,mixer="v2",seed=11,beat_snap=False),
+    music=dict(file="/workspace/next6/bgm/loop75-a.wav",start=0.0,tempo=1.0,db=-15,duck=-4,mixer="v2",seed=11,beat_snap=False),
     extra_sfx=[(1.75,"whooshL",-4),(a("L03"),"whoosh",-6),(a("L05"),"whooshL",-4),(a("L11"),"whooshL",-4),(on("L16",2),"sweep",-5),(on("L16",8),"thud",-5),
                (a("L21"),"whooshL",-5),(a("L22",1.6),"whooshL",-4)],
     flashes=[],transitions=[],vign=0.25,auto_flash=False,build_dir="build_ggt",blurs=BLURS,**TLK)

@@ -7,7 +7,7 @@ motion blur on fast zooms, close zoom 2.15-3.0 km on darkened seam-fixed GSI aer
 Data: MLIT Edogawa River Office (G-Cans facts), GSI aerial (Poisson seam fix), OSM roads/rivers, Natural Earth coast."""
 import sys,os,json,math,numpy as np
 sys.path.insert(0,"/workspace/next6/eng_test/geo_template")
-import gt, ggt_kit as K, props as PR, skia, jflag, icons_hf, ggt_kit2 as K2, ggt_motion as GM
+import ggt_fx as FX, gt, ggt_kit as K, props as PR, skia, jflag, icons_hf, ggt_kit2 as K2, ggt_motion as GM
 HERE=os.path.dirname(os.path.abspath(__file__)); EPD=os.path.dirname(HERE)
 K.make_lut_grade("ggt2","ggt","/workspace/next6/eng_test/research1021/replica/fit/lut_ggt2.json")
 gt.M.set_grade("ggt2")
@@ -53,9 +53,9 @@ SEGS=[(0.0,0.95,V(137.9,37.35,1560),"drift"),                         # slow pus
       (2.45,3.75,V(139.73,35.915,66),"drift"),                         # Tokyo tower + Kasukabe area fill
       (3.75,5.3,V(*ll(FIELD,0,-40),2.8),"move"),                       # dive onto the tank
       (5.3,8.55,V(*ll(FIELD,15,-10),1.35),"drift"),                     # slow push (closest 1.45 km: pillar grid readable)
-      (8.55,12.35,V(*ll(FIELD,-70,-95),1.75),"drift"),
-      (12.35,14.35,V(139.772,35.996,10.5),"move"),                         # pull out to the whole tunnel
-      (14.35,19.3,V(139.7795,35.9985,7.4),"drift"),                        # pan along the tunnel
+      (8.55,12.35,V(*ll(FIELD,-110,-140),2.3),"drift"),
+      (12.35,14.35,V(139.772,35.996,12.5),"move"),                         # pull out to the whole tunnel
+      (14.35,19.3,V(139.7795,35.9985,7.6),"drift"),                        # pan along the tunnel
       (19.3,20.95,V(139.8125,35.9963,3.0),"move"),                      # push in on 'lands here'
       (20.95,23.45,V(139.8133,35.9968,3.8),"drift"),
       (23.45,24.95,V(139.8125,35.9950,5.8),"move"),
@@ -138,18 +138,19 @@ A.append(GM.CountryLabel(-1.0,0.80,"JAPAN",JLBL_AT,**JLBL))
 A.append(GM.CountryLabel(32.85,TOT+1.0,"JAPAN",JLBL_AT,**JLBL))
 A.append(SatDim(-1.0,TOT+1.0,[(0.0,0.0),(1.6,0.0),(2.2,0.06),(4.4,0.06),(5.0,0.10),(12.6,0.10),(13.6,0.06),(19.6,0.06),(20.6,0.12),(23.6,0.12),(24.6,0.08),(27.4,0.08),(28.4,0.10),(31.3,0.10),(32.0,0.0),(TOT,0.0)]))
 A.append(K2.StreetLines(-1.0,TOT+1.0,f"{HERE}/data/osm_roads.osm",alpha=[(0.0,0.0),(4.6,0.0),(5.15,0.85),(12.55,0.85),(13.3,0.0),(20.3,0.0),(20.9,0.85),(23.6,0.85),(24.3,0.0),(28.2,0.0),(28.9,0.85),(31.2,0.85),(31.6,0.0),(TOT,0.0)]))
-A.append(P(on("L01",4),b("L01",-0.2),"soccer_ball",FIELD,250,("L01",4),beat_end=b("L01"),exit="shrink"))
+A.append(P(on("L01",4),b("L01",-0.2),"soccer_ball",FIELD,232,("L01",4),beat_end=b("L01"),exit="shrink"))
 A.append(GM.Badge(on("L01",5),b("L01",-0.2),FIELD,glyph="?",col=RED,size=120,off=(190,-410),tail=False,word=("L01",5),beat_end=b("L01"),sound="popb"))
 # --- B2 L02: Kanto; flag badge + rings (country), Tokyo Tower on 'Tokyo', Kasukabe city area fill (GGT green fill) + pill on 'Kasukabe'
 FLAG=skia.Image.MakeFromEncoded(skia.Data.MakeFromFileName(f"{HERE}/data/jp_badge.png"))   # Hinomaru disc (3/5 of the height, official proportion) on a round badge
 A.append(GM.FlagBadge(on("L02",0),b("L02",-0.1),("scr",0.24,0.205),FLAG,size=140,crop=(0.5,0.5,1.0),word=("L02",0),beat_end=b("L02"),exit="fly"))
-A.append(P(on("L02",3),w("L02",5,-0.25),"tokyo_tower",TOKYO,260,("L02",3),off=(0,-215),beat_end=w("L02",5),exit="shrink"))
+A.append(P(on("L02",3),w("L02",5,-0.25),"tokyo_tower",TOKYO,245,("L02",3),off=(0,-215),beat_end=w("L02",5),exit="shrink"))
 A.append(GM.CountryLabel(on("L02",3,0.04),w("L02",5,-0.25),"Tokyo",TOKYO,cap=0.028,tilt=-4.0,stagger=0.03,off=(0,-385),word=("L02",3),beat_end=w("L02",5)))   # t6: GGT city label (was a pill)
 KASU=json.load(open(f"{HERE}/data/kasukabe_rings.json"))
 A.append(K2.NeonTerr(on("L02",5),on("L03",2,-0.15),[KASU[0]],col=GRN,minarea=0))
 A.append(GM.CountryLabel(on("L02",5,0.04),on("L03",2,-0.25),"Kasukabe",(139.775,36.0),cap=0.028,tilt=-4.0,stagger=0.025,off=(0,-120),word=("L02",5),beat_end=b("L02",0.1)))   # t6: GGT city label (was a pill)
 # --- B3 L03: dive onto the tank; tank area fill on 'tank', -22 m count-up on 'twenty-two' (no generic bunker prop)
 A.append(K2.NeonTerr(on("L03",3),b("L05",0.0),TANK,col=CYAN,minarea=0))
+A.append(FX.HeroFocus(on("L03",3),b("L03",0.1),[TANK[0].tolist()],dim=0.25,ring=False,closed=True,tag="tank"))   # t7 hero: the tank
 A.append(GM.BigNum(on("L03",4),b("L03",-0.15),cnt("−{} m",0,22,on("L03",4)),NUM,170,word=("L03",4),beat_end=b("L03")))
 # --- B4 L04: measure line along the long axis + 177 m count-up
 A.append(Arrow(on("L04",1),b("L04",-0.15),tankpt(-88.5,-58),tankpt(88.5,-58)))
@@ -158,7 +159,7 @@ A.append(GM.BigNum(on("L04",1),b("L04",-0.15),cnt("{} m",0,177,on("L04",1),0.8),
 A.append(GM.BigNum(on("L05",0),w("L05",2,-0.1),cnt("{}",0,59,on("L05",0),0.6),NUM,190,word=("L05",0),beat_end=w("L05",2)))
 A.append(Dots(on("L05",0),b("L05",-0.05),dur=0.6))                     # 59 pillars appear with the 0->59 count-up (literal, schematic grid)
 A.append(GM.BigNum(on("L05",3),w("L05",7,-0.1),cnt("{} t",0,500,on("L05",3),0.6),NUM,170,word=("L05",3),beat_end=w("L05",7)))
-A.append(P(on("L05",10),b("L05",-0.05),"up_arrow",FIELD,260,("L05",10),bob=4.0,beat_end=b("L05"),exit="shrink"))
+A.append(P(on("L05",10),b("L05",-0.05),"up_arrow",FIELD,245,("L05",10),bob=4.0,beat_end=b("L05"),exit="shrink"))
 A.append(GM.NoSign(on("L05",11),b("L05",-0.05),FIELD,size=330,off=(0,-265),word=("L05",11),beat_end=b("L05"),exit="shrink"))
 # --- B6 L07: pull out; the flood tunnel draws to the tank on 'flood tunnel'; -50 m
 A.append(K2.GlowRoute(on("L07",5),b("L08",0.0),TUN,dur=1.0,col=BLUE,w=12,glow=34))
@@ -166,7 +167,7 @@ A.append(GM.BigNum(on("L07",7),b("L07",-0.15),cnt("−{} m",0,50,on("L07",7),0.6
 for i,sp in enumerate(S): A.append(Ring(on("L07",6,0.1)+0.1*i,b("L07",-0.1),sp,col=BLUE,maxr=60,period=1.2,n=1,width=4))
 # --- B7 L08: rivers glow on 'rivers', rain cloud grows on 'overflow', shaft badges drop on 'drops' (stagger 0.15 s)
 A.append(Highlight(on("L08",1),b("L08",-0.1),[l for n in ("Naka","Kuramatsu","Ootoshifurutone") for l in RIV[n]],col=WATER))
-A.append(P(on("L08",2),w("L08",6,-0.1),"cloud_with_rain",(139.786,36.019),300,("L08",2),off=(0,0),enter="grow",beat_end=w("L08",6)))
+A.append(FX.StormFX(on("L08",2),w("L08",6,-0.1),cover=0.30,rain=0.65,tag="rain"))   # t7 graphic: storm deck + rain (was cloud icon)
 DROP=icons_hf.img(icons_hf.lib_path("droplet"))
 for i,sp in enumerate(S): A.append(GM.Badge(on("L08",4,-0.28)+0.12*i,b("L08",-0.45)+0.05*i,sp,glyph="",img=DROP,col=BLUE,size=118,word=("L08",4),beat_end=b("L08",0.25),sound="popb" if i==0 else None))
 # --- B8 L09: water races through the tunnel (droplet avatar), lands at the tank on 'here'
@@ -181,16 +182,27 @@ A.append(Highlight(on("L10",6),b("L12",-0.1),RIV["Edogawa"],col=WATER,wd=6,glow=
 A.append(GM.Pill(on("L10",6),b("L10",-0.05),"EDOGAWA",EDO_LBL,bg=WATER,fg=(10,20,40),size=40,word=("L10",6),beat_end=b("L10")))
 # --- B10 L11: 200 m3/s count-up, water wave prop at the outlet on 'cubic'
 A.append(GM.BigNum(on("L11",0),b("L11",-0.1),cnt("{} m³/s",0,200,on("L11",0),0.7),NUM,150,word=("L11",0),beat_end=b("L11")))
-A.append(P(on("L11",2),b("L11",-0.25),"water_wave",EDO_OUT,280,("L11",2),off=(0,-205),beat_end=b("L11"),exit="shrink"))
+EW=json.load(open(f"{HERE}/data/edogawa_water.json"))   # OSM Edogawa centreline buffered 70 m, 2.6 km around the outlet
+A.append(FX.WaterSurge(on("L11",0),b("L11",0.0),EW["polys"],front=(tuple(EW["flow"][0]),tuple(EW["flow"][1]),[(on("L11",0),0.05),(on("L11",0)+1.4,1.0)]),col=(40,150,255),a=0.42,chevrons=3,tag="edogawa"))   # t7 graphic (was water_wave icon)
 # --- B11 L12: a school pool (swimmer) every second (stopwatch), pulses on the outlet each second
-A.append(P(on("L12",2),b("L12",-0.1),"person_swimming",EDO_OUT,290,("L12",2),off=(-165,-265),beat_end=b("L12"),exit="fly"))
-A.append(P(on("L12",4),b("L12",-0.1),"stopwatch",EDO_OUT,250,("L12",4),off=(170,-265),beat_end=b("L12"),exit="fly"))
+A.append(GM.BigNum(on("L12",2),b("L12",-0.1),"1 pool",NUM,170,word=("L12",2),beat_end=b("L12")))   # t7: number, not a swimmer icon
+A.append(P(on("L12",4),b("L12",-0.1),"stopwatch",EDO_OUT,245,("L12",4),off=(0,-120),beat_end=b("L12"),exit="fly"))
 A.append(Pulse(on("L12",4),b("L12",-0.1),EDO_OUT,col=WATER,maxr=150,speed=1.0))
 # --- B12 L13: back to the field (loop): neon outline on 'roof', people badge on 'People', ball on 'football'
 A.append(K2.NeonTerr(on("L13",4),31.4,TANK,col=GRN,minarea=0))
 A.append(P(on("L13",7),b("L13",-0.1),"goal_net",FIELD,240,("L13",7),off=(-150,-230),beat_end=b("L13"),exit="shrink"))
-A.append(P(on("L13",8),b("L13",-0.1),"soccer_ball",FIELD,250,("L13",8),off=(150,-250),beat_end=b("L13"),exit="shrink"))
+A.append(P(on("L13",8),b("L13",-0.1),"soccer_ball",FIELD,232,("L13",8),off=(150,-250),beat_end=b("L13"),exit="shrink"))
 # ---------------------------------------------------------------- captions (2-4 words, 0.70H)
+# ---- plan semantics for preflight (playbook L)
+DECL=[("soccer_ball","prop","literal football field / 'play football'"),("Badge&@L01","badge","'?' question badge on 'field?'"),
+      ("FlagBadge","badge","Hinomaru = Japan"),("tokyo_tower","prop","Tokyo Tower = the word 'Tokyo' (landmark)"),
+      ("up_arrow","prop","'floating up' direction, negated by the no-sign"),("NoSign","badge","'keep it from floating up' negation"),
+      ("Badge&@L08","badge","water-droplet badges on the real shaft positions ('water drops down giant shafts')"),
+      ("Badge&@L10","badge","pump-glyph badges: 'four pumps'"),("stopwatch","prop","'every single second'"),("goal_net","prop","'play football' on the roof"),
+      ("BigNum","number","numbers as big text"),("CountryLabel","label","country / city labels on their word"),("Pill","label","river name on its word")]
+FOCUS={"L01":"soccer_ball&@L01","L02":"Kasukabe","L03":"HeroFocus&#tank","L04":"BigNum&@L04","L05":"BigNum&@L05","L07":"BigNum&@L07",
+       "L08":"StormFX&#rain","L09":"GlowRoute","L10":"Pill:EDOGAWA","L11":"WaterSurge&#edogawa","L12":"BigNum&@L12","L13":"goal_net"}
+HERO=dict(words=r"\btank\b",actor="HeroFocus",exempt=())
 CAPS={"L01":["What's hiding","under this","football field?"],"L02":["Just north","of Tokyo","in Kasukabe"],
       "L03":["There's a","concrete tank","22 metres","underground"],"L04":["177 metres","long"],
       "L05":["59 pillars","about 500 tons","each","keep it from","floating up"],"L07":["It's the end","of a flood tunnel","50 metres","below the ground"],
@@ -201,11 +213,11 @@ gt.cap_chunks=lambda caps,maxw=5: caps
 def _blurs():
     out=[]; ts=np.arange(0,TOT,1/30.0)
     return out
-LAYERS=[("world4",0,0,0),("asia6",500,1100,0.04),("jp9",8700,9940,0.05),("kanto11",38500,50000,0.05),("gsi12k_v",126000,150000,0.05),
-        ("gsi13k_v",262000,330000,0.04),("gc16_lo_v",650000,740000,0.04),("gc16_c_v",1200000,1400000,0.02)]
+LAYERS=[("world4",0,0,0),("asia6",500,1100,0.04),("jp9",8700,9940,0.05),("kanto11_v2",38500,50000,0.05),("gsi12k_v3",126000,150000,0.05),
+        ("gsi13k_v3",262000,330000,0.04),("gc16_lo_v3",650000,740000,0.04),("gc16_c_v3",1200000,1400000,0.02)]
 BLURS=[(1.05,2.35,4),(3.9,5.15,4),(12.6,14.1,3),(19.45,20.8,3),(23.6,24.8,3),(27.35,28.85,3),(31.45,33.15,5)]
 ep=K.GlobeEpisode("tokyo-gcans",HERE,LAYERS,cam,A,caps=CAPS,
-    music=dict(file="/workspace/next6/lib3/curious-kitten.mp3",start=54.0,tempo=0.9665,db=-15,duck=-4,mixer="v2",seed=11,beat_snap=False),
+    music=dict(file="/workspace/next6/bgm/loop75-c.wav",start=0.0,tempo=1.0,db=-15,duck=-4,mixer="v2",seed=11,beat_snap=False),
     extra_sfx=[(1.0,"whooshL",-4),(3.8,"whooshL",-4),(on("L03",4),"thud",-4),(on("L04",1),"sweep",-5),(on("L05",11),"stamp",-3),
                (12.55,"whoosh",-5),(on("L07",5),"sweep",-4),(on("L09",0),"whoosh",-4),(on("L09",6),"ding",-4),(23.5,"whoosh",-6),(27.25,"whooshL",-5),(31.3,"whooshL",-4)],
     flashes=[],transitions=[],vign=0.25,auto_flash=False,build_dir="build_ggt",blurs=BLURS,**TLK)

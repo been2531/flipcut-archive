@@ -69,3 +69,10 @@ No GGT comparison sheets / side-by-sides unless the user asks. Re-render only fo
 - [ ] One icon family per episode (no fluent + 3dicons mix).
 - [ ] Vehicles (ship, boat, car, plane, train) are never sticker props. Use a vehicle graphic (ShipFX) at true scale and top-down to match the satellite view, with a contact shadow, moving with ease along REAL geometry (channel, route) and leaving a wake or trail.
 - [ ] Every beat is checked on a still (preflight stills + one still per changed beat) before the single render.
+
+## 12. Added 2026-10-22 (upload builds)
+- Ambiguous icons are banned: calendar, moon/orb/disc/sphere/coin/plain circles. Every badge must be instantly recognisable (glyph or image, never an empty disc). Dates and counts go in BigNum text ('Feb 1, 1953', 'Dec 2023').
+- K.Icon (Higgsfield hw:/hf:) props count as icons for share, DECL and the quality gate, just like GM.Prop.
+- Camera still is measured at |zv|<0.08 and pv<0.04 (calibrated: optical camprof saw 1.8 s where 0.06 saw 1.15 s).
+- Layer coverage: a frame outside a layer extent fails unless the episode declares COVER_OK={layer: reason}. Use it only for feathered layers over the same source, and check the seam on the stills.
+- VO pace must be 176-211 wpm. Slow TTS may be time-stretched (atempo, pitch kept); keep the originals.

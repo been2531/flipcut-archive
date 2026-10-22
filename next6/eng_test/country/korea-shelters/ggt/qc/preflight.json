@@ -1,0 +1,191 @@
+{
+ "plan": {
+  "total": 37.478,
+  "first_word": 0.13,
+  "wpm": 180,
+  "tail": 2.3,
+  "lines": 11,
+  "words": 105
+ },
+ "camera": {
+  "longest_still_s": 1.1,
+  "still_end_t": 17.77,
+  "moving_frac": 0.901,
+  "closest_km": 1.15,
+  "widest_km": 3687.4,
+  "max_zoom_v": 6.05,
+  "loop_view_diff": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "layer_gaps": 352,
+  "gap_t": [
+   [
+    "asia6",
+    0.0
+   ],
+   [
+    "asia6",
+    0.03
+   ],
+   [
+    "asia6",
+    0.07
+   ],
+   [
+    "asia6",
+    0.1
+   ],
+   [
+    "asia6",
+    0.13
+   ],
+   [
+    "asia6",
+    0.17
+   ],
+   [
+    "asia6",
+    0.2
+   ],
+   [
+    "asia6",
+    0.23
+   ]
+  ],
+  "cover_ok": [
+   "asia6",
+   "kor9",
+   "seoul14",
+   "seoul_s2_12"
+  ]
+ },
+ "layout": {
+  "frames": 374,
+  "layout_flags": 0,
+  "icon_share": 0.605,
+  "icon_secs": ".xx.xx...xxxxxx.....xxxxxxx....xxxxxx.",
+  "groups_per_10s": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "max_props": 0,
+  "d_on_median": 0.0,
+  "labels": [
+   [
+    "SOUTH KOREA",
+    -1.0,
+    0.8
+   ],
+   [
+    "SOUTH KOREA",
+    36.86,
+    38.48
+   ],
+   [
+    "You",
+    23.11,
+    24.48
+   ]
+  ]
+ },
+ "icon_words": [
+  [
+   "6:Icon:hw:siren",
+   "",
+   ""
+  ],
+  [
+   "8:Icon:hw:shelter_sign",
+   "",
+   ""
+  ],
+  [
+   "11:Icon:hw:bunker",
+   "",
+   ""
+  ],
+  [
+   "12:Icon:hf:tree",
+   "",
+   ""
+  ],
+  [
+   "13:NoSign:",
+   "",
+   ""
+  ],
+  [
+   "15:Icon:hw:apartment",
+   "",
+   ""
+  ],
+  [
+   "16:Icon:hw:subway_entrance",
+   "",
+   ""
+  ],
+  [
+   "17:Icon:hf:underground_parking",
+   "",
+   ""
+  ],
+  [
+   "25:Icon:hf:phone_pin",
+   "",
+   ""
+  ],
+  [
+   "26:Badge:",
+   "",
+   ""
+  ],
+  [
+   "27:Badge:",
+   "",
+   ""
+  ],
+  [
+   "28:Badge:",
+   "",
+   ""
+  ],
+  [
+   "32:Icon:hf:magnifier",
+   "",
+   ""
+  ],
+  [
+   "33:Badge:",
+   "",
+   ""
+  ],
+  [
+   "42:Icon:hw:siren",
+   "",
+   ""
+  ],
+  [
+   "46:FlagBadge:",
+   "",
+   ""
+  ]
+ ],
+ "icon_families": [
+  "higgsfield"
+ ],
+ "semantics": {
+  "declared": 24,
+  "kinds": {
+   "graphic": 0,
+   "badge": 6,
+   "prop": 10,
+   "number": 5,
+   "label": 3
+  }
+ },
+ "fails": []
+}

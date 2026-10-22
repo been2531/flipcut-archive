@@ -3,9 +3,9 @@
  "frames": 1852,
  "hard_cuts": 0,
  "cut_times": [],
- "max_static_s": 0.2,
- "max_static_at": 25.13,
+ "max_static_s": 0.1,
+ "max_static_at": 25.23,
  "static_spans_gt_0p5s": [],
  "static_thr_grey_per_frame": 0.25,
- "median_motion": 3.256
+ "median_motion": 3.741
 }

@@ -8,12 +8,12 @@
   "words": 186
  },
  "camera": {
-  "longest_still_s": 0.73,
-  "still_end_t": 10.37,
-  "moving_frac": 0.894,
-  "closest_km": 1.12,
+  "longest_still_s": 1.33,
+  "still_end_t": 35.13,
+  "moving_frac": 0.815,
+  "closest_km": 1.08,
   "widest_km": 360.0,
-  "max_zoom_v": 5.64,
+  "max_zoom_v": 5.6,
   "loop_view_diff": [
    0.0,
    0.0,
@@ -25,17 +25,17 @@
  "layout": {
   "frames": 617,
   "layout_flags": 0,
-  "icon_share": 0.516,
+  "icon_share": 0.484,
   "groups_per_10s": [
    1,
-   2,
+   1,
    0,
    0,
-   2,
+   1,
    1,
    0
   ],
-  "max_props": 2,
+  "max_props": 1,
   "d_on_median": -0.08,
   "labels": [
    [
@@ -72,11 +72,6 @@
    "bigger"
   ],
   [
-   "13:Prop:lib:full_moon",
-   "L06",
-   "tide"
-  ],
-  [
    "15:Badge:",
    "L07",
    "broke"
@@ -107,11 +102,6 @@
    "broke"
   ],
   [
-   "46:Prop:lib:spiral_calendar",
-   "L19",
-   "September,"
-  ],
-  [
    "47:Prop:lib:check_mark_button",
    "L19",
    "test."
@@ -128,11 +118,11 @@
  "semantics": {
   "declared": 28,
   "kinds": {
+   "prop": 3,
    "graphic": 0,
    "label": 5,
-   "badge": 6,
-   "number": 12,
-   "prop": 5
+   "number": 14,
+   "badge": 6
   }
  },
  "stills": {
@@ -154,13 +144,13 @@
    0.345,
    0.361,
    0.443,
-   0.459,
-   0.357,
-   0.333,
-   0.365,
+   0.475,
+   0.49,
+   0.443,
+   0.494,
    0.475
   ],
-  "sat_median": 0.404,
+  "sat_median": 0.475,
   "loop_still_mad": 0.0,
   "sheet": "/workspace/next6/eng_test/country/netherlands-maeslant/ggt/qc/preflight_stills.jpg"
  },

@@ -25,3 +25,12 @@ door (L01 doors), 1st_place_medal (bigger), cloud_with_lightning_and_rain + full
 - **Ship:** a procedural top-down container ship at true scale, with contact shadow and wake, moving along the real channel (ShipFX).
 - **Icons:** door dropped (flat); medal → trophy; people/wave/lightning/droplet/computer/hourglass removed; "2 hours" is a BigNum.
 - Backups: *_t1_backup.*, ggt/netherlands-maeslant_t1.mp4, ggt/build_ggt/parts_t1, ep_ggt.py.bak_t1/.bak_t2.
+
+## t4 (2026-10-22, upload build) — installed as netherlands-maeslant.mp4
+- Removed the full_moon orb badge (storm beat) and the calendar icon; dates are now premium BigNums: "1953", "Feb 1, 1953", "September", "Dec 2023".
+- "Two giant doors": HeroFocus ring/dim on the real gate geometry at the coast (no door icon). Delta Works dams: thicker glow traces (core 5, glow 18, draw-on 0.5 s, staggered) from OSM (ODbL).
+- Close-up layers ms14_ng_v2 / ms16c_ng_v2 (saturation x1.32, contrast x1.04): preflight still saturation median ~0.47.
+- Music: self-made synth BGM (/workspace/next6/bgm/loop75-a.wav, make_bgm.py, no samples). The "Curious Kitten" mp3 was a third-party re-upload copy, so it is no longer used anywhere.
+- preflight: ambiguous-icon ban (calendar, moon/orb/disc/sphere/coin/plain circles) + unlabeled badges fail; still threshold tightened to |zv|<0.08 / pv<0.04 after this render (optical 1.8 s still at 12.5-14.2 s, storm-intro drift ease-in, which 0.06 missed).
+- QC: I -17.0 LUFS, TP -2.9 dBFS; optical camera moving 80.5 %, longest still 1.8 s (12.5-14.2 s), gate close-ups <= 1.6 s. 0.5 s review: no orb or calendar, dates readable, no clipped text.
+- Renders for this episode: t1, t3, t4 full + 1 gate-segment preview.

@@ -1,0 +1,2 @@
+- 2026-10-22 t7: preflight PASS (stills), ONE render done, QC done, final installed in the episode dir; upload next.
+- 2026-10-22 uploaded ykRkDA4SZwU (private, publishAt 2026-10-23 18:00 KST), EN captions ok, doNotUpload=false, READY_v2 + upload.json written; queue: country/UPLOAD_QUEUE.json

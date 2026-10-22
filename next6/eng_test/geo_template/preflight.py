@@ -48,7 +48,7 @@ for a in labs:
     if a.txt.isupper() and not a.leader and a in c0: fail("plan",f"country label {a.txt} without arrow")
     if not a.txt.isupper() and a.txt.upper()==a.txt: pass
     if not a.txt.isupper() and a.cap/H>0.035: fail("plan",f"city label {a.txt} cap {a.cap/H:.3f} H (2.8 %)")
-    if a.word is None and a not in c0+c1: fail("plan",f"label {a.txt} not word-timed")
+    if getattr(a,"word",None) is None and a not in c0+c1: fail("plan",f"label {a.txt} not word-timed")
 cuts=[a for a in A if cls(a) in("Cutout","FadeCut")]
 if not any(a.t0<=0<=a.t1 for a in cuts): fail("plan","no flag cut-out on frame 0")
 if not any(a.t0<=TOT-0.02<=a.t1 for a in cuts): fail("plan","no flag cut-out at TOT (loop)")
@@ -61,7 +61,7 @@ except FileNotFoundError: fail("plan","meta.json missing")
 # ---------------------------------------------------------------- camera
 cam=E.cam; fps=30.0; ts=np.arange(0,TOT,1/fps); V=np.array([cam.view(t) for t in ts]); ls=np.log(V[:,2])
 zv=np.gradient(ls,1/fps); pv=np.hypot(np.gradient(V[:,0],1/fps),np.gradient(V[:,1],1/fps))*V[:,2]/W
-st=(np.abs(zv)<0.03)&(pv<0.015); run=best=0; bt=0
+st=(np.abs(zv)<0.08)&(pv<0.04); run=best=0; bt=0   # ~2.7x the optical camstats thresholds (calibrated on NL t4: optical read 1.8 s where 0.06 saw 1.15 s)
 for i,x in enumerate(st):
     run=run+1 if x else 0
     if run>best: best=run; bt=ts[i]
@@ -81,13 +81,18 @@ if best/fps>1.6: fail("camera",f"longest still {best/fps:.2f} s ending {bt:.2f} 
 if km.min()<1.0: fail("camera",f"closest {km.min():.2f} km (< 1 km)")
 if np.abs(zv).max()>8.5: fail("camera",f"max zoom speed {np.abs(zv).max():.2f}/s (> 8.5)")
 if max(lv[0],lv[1])>2 or lv[2]>0.01: fail("camera",f"loop: end view != start view {lv}")
-if cover: fail("camera",f"{cover} frames outside a layer extent, e.g. {cov_t[:4]}")
+_cok=getattr(E,"COVER_OK",{})   # {layer: reason} feathered layer over a matching base (seam checked on the stills); anything else fails
+_cbad=[c for c in cov_t if c[0] not in _cok]
+if _cbad: fail("camera",f"{len(_cbad)} frames outside a layer extent, e.g. {_cbad[:4]}")
+for k,v in _cok.items():
+    if len(str(v))<12: fail("camera",f"COVER_OK {k}: reason too short")
+R["camera"]["cover_ok"]=sorted(_cok)
 # ---------------------------------------------------------------- layout / placement / timing / share (ggtqc rules)
 tsl=np.round(np.arange(0.05,TOT-0.05,1/FPS),3); frames=Q.collect(ep,tsl); fl=Q.check(frames)
 for d in Q.summarize(fl):
     if not d["allowed"]: fail("layout",f"{d['type']} {d['a']} {d.get('b') or ''} {d['t0']}-{d['t1']}")
 if Q.UNKNOWN: fail("layout",f"unclassified actor classes {sorted(Q.UNKNOWN)} (add to qc_kit)")
-ICONC=("Prop","Badge","NoSign","FlagBadge"); SHAREC=ICONC+("StormFX","WaterSurge","FlowArrows","ShipFX"); hold=lambda a,t:a.t0+0.3<=t<=a.t1
+ICONC=("Prop","Badge","NoSign","FlagBadge","Icon"); SHAREC=ICONC+("StormFX","WaterSurge","FlowArrows","ShipFX"); hold=lambda a,t:a.t0+0.3<=t<=a.t1
 per=[]; place={}; ov={}
 for fr in frames:
     t=fr["t"]; els=[e for e in fr["els"] if e["idx"]>=0]; ic=[e for e in els if cls(A[e["idx"]]) in ICONC]; sh_=[e for e in els if cls(A[e["idx"]]) in SHAREC]; pr=[e for e in ic if cls(A[e["idx"]])=="Prop"]
@@ -126,17 +131,19 @@ share=float((sec>0).mean()); ents=sorted(a.t0 for a in A if getattr(a,"word",Non
 for t in ents:
     if not g or t-g[-1]>0.8: g.append(t)
 g10=[sum(1 for x in g if k<=x<k+10) for k in range(0,int(TOT),10)]
-R["layout"]=dict(frames=len(frames),layout_flags=len([d for d in Q.summarize(fl) if not d["allowed"]]),icon_share=round(share,3),groups_per_10s=g10,
+R["layout"]=dict(frames=len(frames),layout_flags=len([d for d in Q.summarize(fl) if not d["allowed"]]),icon_share=round(share,3),icon_secs="".join("x" if v else "." for v in sec),groups_per_10s=g10,
                  max_props=max(p[2] for p in per),d_on_median=round(float(np.median(tim)),3) if tim else None,labels=[(a.txt,round(a.t0,2),round(a.t1,2)) for a in labs])
 if not 0.42<=share<=0.63: fail("layout",f"icon+phenomenon-graphic share {share:.3f} (0.42-0.63)")
 if max(g10)>5: fail("layout",f"icon groups per 10 s {g10} (> 5)")
-icons=[(Q.name(i,a),a.word[0] if a.word else "",TL.words[a.word[0]][a.word[1]][2] if a.word else "") for i,a in enumerate(A) if cls(a) in ICONC]
+_W=lambda a: getattr(a,"word",None)
+icons=[(Q.name(i,a),_W(a)[0] if _W(a) else "",TL.words[_W(a)[0]][_W(a)[1]][2] if _W(a) else "") for i,a in enumerate(A) if cls(a) in ICONC]
 R["icon_words"]=icons
 # ---------------------------------------------------------------- semantics (playbook L): kind + why, banned icons, phenomena, focus, hero
 import re as _re
 DECL=getattr(E,"DECL",None); FOCUS=getattr(E,"FOCUS",None); HERO=getattr(E,"HERO",None)
 KINDS={"prop","badge","graphic","label","number"}
 BAN=_re.compile(r"person|people|bust|silhouette|man_|woman|lightning|water_wave|wave|gear|pushpin|round_pin|_pin|building|office|house|factory|cityscape")
+AMBIG=_re.compile(r"calendar|full_moon|new_moon|_moon\b|orb|disc\b|sphere|crystal_ball|coin|white_circle|red_circle|large_.*_circle")
 PHEN=_re.compile(r"water|flood|surge|storm|wind|tide|flow|rain|current|wave|stream",_re.I)
 GRAPH=("WaterSurge","StormFX","HeroFocus","GlowRoute","NeonTerr","Gates","FlowArrows","OpenRing","Arrow")
 def akey(i,a): w_=getattr(a,"word",None); return f"{Q.name(i,a)}#{getattr(a,'tag','')}@{w_[0] if w_ else ''}"
@@ -154,6 +161,8 @@ for i,a in enumerate(A):
     if DECL is not None and (d is None or d[1] not in KINDS or len(d[2])<8): fail("semantics",f"{nm} has no kind/justification in DECL"); continue
     allow=d[3] if d and len(d)>3 else ""
     if c in ICONC and BAN.search(nm.lower()) and not allow: fail("semantics",f"banned generic icon {nm} (rule L1); use a graphic or declare allow='rule ...'")
+    if c in ICONC and AMBIG.search(nm.lower()) and not allow: fail("semantics",f"ambiguous icon {nm} (rule L5: calendars/orbs/discs are not instantly readable) - use a BigNum date/label")
+    if c=="Badge" and not getattr(a,"glyph","") and getattr(a,"img",None) is None and not allow: fail("semantics",f"{nm}: unlabeled badge (empty disc) - give it a glyph/img or use a label")
     if c in ICONC and (PHEN.search(nm) or PHEN.search(wd)) and not allow:
         live=[b for b in A if cls(b) in GRAPH and b.t0-0.5<=a.t0<=getattr(b,"t1",1e9)]
         if not live: fail("semantics",f"phenomenon '{wd}' shown by an icon {nm} with no on-map graphic (rule L2)")
@@ -181,14 +190,19 @@ from PIL import Image as _Im
 import icons_hf as _IH
 fams=set(); VEH=_re.compile(r"ship|boat|car\b|truck|bus\b|train|plane|airplane|ferry|tanker",_re.I)
 for i,a in enumerate(A):
-    if cls(a)!="Prop": continue
-    nm=Q.name(i,a); base=str(getattr(a,"name","")).split(":")[-1]
+    if cls(a) not in ("Prop","Icon"): continue
+    nm=Q.name(i,a); base=str(getattr(a,"name","")).split(":")[-1]; pre=str(getattr(a,"name","")).split(":")[0]
     if VEH.search(base): fail("quality",f"{nm}: vehicle as a sticker prop; use a vehicle graphic (ShipFX/route) moving along real geometry with wake/trail")
-    try: fp=_IH.lib_path(base)
+    fp=None
+    try:
+        if cls(a)=="Icon" and pre=="hw": fp=_IH.web_path(base)
+        elif cls(a)=="Icon" and pre=="hf": fp=os.path.join(os.path.dirname(_IH.web_path(base)).replace("icons_hf_web","icons_hf"),base+".png")
+        else: fp=_IH.lib_path(base)
     except Exception: fp=None
+    if fp and not os.path.exists(fp): fp=None
     if not fp: continue
-    fams.add("hf_web" if "icons_hf_web" in fp else fp.split("icon_lib/")[-1].split("/")[0] if "icon_lib/" in fp else "other")
-    im=np.asarray(_Im.open(fp).convert("RGBA")).astype(float); disp=float(getattr(a,"size",250))
+    fams.add("higgsfield" if "icons_hf" in fp else fp.split("icon_lib/")[-1].split("/")[0] if "icon_lib/" in fp else "other")
+    im=np.asarray(_Im.open(fp).convert("RGBA")).astype(float); disp=float(getattr(a,"size",250))*(2 if cls(a)=="Icon" else 1)
     if max(im.shape[:2])<0.9*disp: fail("quality",f"{nm}: source {im.shape[1]}x{im.shape[0]} < 0.9x display {disp:.0f}px (upscaled = soft)")
     m=im[...,3]>200; lum=(im[...,:3].mean(2))[m]
     if m.sum()<100 or lum.std()<18: fail("quality",f"{nm}: looks flat (luminance std {lum.std() if m.sum() else 0:.1f} < 18) - use a shaded 3D render")

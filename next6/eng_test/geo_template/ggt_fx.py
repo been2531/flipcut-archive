@@ -31,6 +31,7 @@ class WaterSurge(gt.Actor):
         s.col=col; s.a=a; s.chev=chevrons; s.fi=fi; s.fo=fo; r=np.random.default_rng(seed); s.sx=r.random(n_streaks); s.sy=r.random(n_streaks)*2-1; s.sl=0.5+r.random(n_streaks)
     def _clip(s,view,t):
         if s.clip: return _path(view,s.clip(t))
+        if not s.front: p=skia.Path(); p.addRect(skia.Rect.MakeXYWH(-4*W,-4*H,9*W,9*H)); return p
         (a0,b0),(a1,b1),keys=s.front; f=_keys(keys,t)
         x0,y0=gt.scr(view,a0,b0); x1,y1=gt.scr(view,a1,b1); dx,dy=x1-x0,y1-y0; L=math.hypot(dx,dy)+1e-6; nx,ny=-dy/L*4*H,dx/L*4*H
         fx,fy=x0+dx*f,y0+dy*f; bx,by=x0-dx/L*4*H,y0-dy/L*4*H
@@ -108,8 +109,8 @@ class HeroFocus(gt.Actor):
     dim: surround darkening (feathered radial hole on the hero bbox), only within [t0,t1]. Trace: draw-on (0.6 s) thin white
     line + soft cyan glow. ring: pulsing ring at the hero centre (period 1.1 s). closed: polylines are rings."""
     z=8.5; qc_kind="region"
-    def __init__(s,t0,t1,shape,dim=0.32,trace=True,ring=True,col=(120,220,255),closed=False,pad=1.6,fi=0.35,fo=0.45,**kw):
-        super().__init__(t0,t1,**kw); s.tag=kw.get("tag",""); s.shape=shape; s.dim=dim; s.trace=trace; s.ring=ring; s.col=col; s.closed=closed; s.pad=pad; s.fi=fi; s.fo=fo
+    def __init__(s,t0,t1,shape,dim=0.32,trace=True,ring=True,col=(120,220,255),closed=False,pad=1.6,fi=0.35,fo=0.45,core=2.6,glow=9,draw_on=0.6,**kw):
+        super().__init__(t0,t1,**kw); s.tag=kw.get("tag",""); s.shape=shape; s.dim=dim; s.trace=trace; s.ring=ring; s.col=col; s.closed=closed; s.pad=pad; s.fi=fi; s.fo=fo; s.core=core; s.glow=glow; s.don=draw_on
     def draw(s,cv,view,t):
         al=_env(t,s.t0,s.t1+s.fo,s.fi,s.fo)
         if al<=0.01: return
@@ -120,12 +121,12 @@ class HeroFocus(gt.Actor):
             sh=skia.GradientShader.MakeRadial((cx,cy),r*s.pad*1.9,[skia.Color4f(0,0,0,0),skia.Color4f(0,0,0,0),skia.Color4f(0.02,0.03,0.05,s.dim*al)],[0.0,0.48,1.0])
             cv.drawPaint(PR.P(shader=sh,a=1.0))
         if s.trace:
-            u=_ee((t-s.t0)/0.6)
+            u=_ee((t-s.t0)/s.don)
             for pl in shp:
                 p=_path(view,pl,close=s.closed)
                 if u<1:
                     m=skia.PathMeasure(p,False); L=m.getLength(); q=skia.Path(); m.getSegment(0,L*u,q,True); p=q
-                cv.drawPath(p,PR.P(s.col,0.75*al,stroke=9,blur=6)); cv.drawPath(p,PR.P((255,255,255),0.95*al,stroke=2.6))
+                cv.drawPath(p,PR.P(s.col,0.75*al,stroke=s.glow,blur=s.glow*0.66)); cv.drawPath(p,PR.P((255,255,255),0.95*al,stroke=s.core))
         if s.ring:
             ph=((t-s.t0)%1.1)/1.1; rr=r*(1.05+0.45*ph)
             cv.drawCircle(cx,cy,rr,PR.P((255,255,255),0.8*al*(1-ph),stroke=3.0))
