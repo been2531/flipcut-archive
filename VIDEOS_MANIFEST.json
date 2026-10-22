@@ -542,7 +542,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-22T13:23:56",
+ "updated": "2026-10-22T14:01:32",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -1148,17 +1148,27 @@
   "next6/eng_test/country/saemangeum-seawall/ggt/saemangeum-seawall.mp4": {
    "asset": "next6__eng_test__country__saemangeum-seawall__saemangeum-seawall.mp4",
    "dedup_of": "next6/eng_test/country/saemangeum-seawall/saemangeum-seawall.mp4",
-   "mtime": "2026-10-22T13:15:42",
+   "mtime": "2026-10-22T13:50:38",
    "path": "next6/eng_test/country/saemangeum-seawall/ggt/saemangeum-seawall.mp4",
-   "sha256": "00a80a30138f79fab5e533a424ae44e7e61af29e437072659809ef618c096576",
-   "size": 90126000,
+   "sha256": "8b9095fdba56682f1381d2a9c7b5d6d67c81e8667fa1e535b45853ed9e66790e",
+   "size": 90625811,
    "tag": "videos-20261022",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__saemangeum-seawall__saemangeum-seawall.mp4"
   },
   "next6/eng_test/country/saemangeum-seawall/saemangeum-seawall.mp4": {
    "asset": "next6__eng_test__country__saemangeum-seawall__saemangeum-seawall.mp4",
-   "mtime": "2026-10-22T13:18:28",
+   "mtime": "2026-10-22T13:55:41",
    "path": "next6/eng_test/country/saemangeum-seawall/saemangeum-seawall.mp4",
+   "sha256": "8b9095fdba56682f1381d2a9c7b5d6d67c81e8667fa1e535b45853ed9e66790e",
+   "size": 90625811,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__saemangeum-seawall__saemangeum-seawall.mp4"
+  },
+  "next6/eng_test/country/saemangeum-seawall/saemangeum-seawall_t1_backup.mp4": {
+   "asset": "next6__eng_test__country__saemangeum-seawall__saemangeum-seawall.mp4",
+   "dedup_of": "next6/eng_test/country/saemangeum-seawall/saemangeum-seawall.mp4",
+   "mtime": "2026-10-22T13:18:28",
+   "path": "next6/eng_test/country/saemangeum-seawall/saemangeum-seawall_t1_backup.mp4",
    "sha256": "00a80a30138f79fab5e533a424ae44e7e61af29e437072659809ef618c096576",
    "size": 90126000,
    "tag": "videos-20261022",

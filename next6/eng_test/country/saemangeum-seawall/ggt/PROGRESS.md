@@ -8,3 +8,5 @@ Rules: MAP_FORMAT.md + GGT_PLAYBOOK A–L + PRERENDER_CHECKLIST (§13) ; preflig
 - [x] preflight --no-stills PASS (still 1.53 s, moving 0.80, layout 0, share 0.433); layers reduced (sm12_v = sm13_v/2, sm13c_v crop) after OOM at 9.9 GB
 - 10-22 13:08 stills polished (newland colour, Buan label, gate arrows), thumbnail thumb/thumb_saemangeum-seawall.jpg, preflight --release PASS; render started
 - 10-22 13:22 render done (59.333333s), QC done (see QC_SUMMARY.md), upload.json + UPLOAD_QUEUE pending approval (10/25 18:00 KST proposed). NOT uploaded.
+- 10-22 13:37 t2 fixes: L02 respelled Seh-mahn-gum (heard 'Semangam'), WallErase (dyke painted to sea in L08-L10), RockFill replaces rock prop, L15 old route fades before new road, Gunsan exit earlier; preflight --release PASS; render t2 started
+- 10-22 14:01 t2 rendered + QC pass; uploaded zYeZfTQqVSw private, publishAt 2026-10-25T09:00:00Z, thumb set, captions, playlist PLWJKaXrmHH34 (13-char id is the real full id), pending comment queued; build intermediates removed

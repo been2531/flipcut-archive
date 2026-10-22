@@ -163,6 +163,85 @@ class CarFX(gt.Actor):
         cv.drawRect(skia.Rect(-Lc*0.18,-Bc*0.40,Lc*0.04,Bc*0.40),PR.P((235,70,75),al))                                     # roof highlight
         cv.restore()
 # ---------------------------------------------------------------- actors
+class WallErase(gt.Actor):
+    """'before the wall': paints the already-finished dyke (2016 imagery) back to sea along the REAL OSM crest corridor for the
+    1991-2006 beats, so only the construction lines show progress. Inpaint = normalised blur of the surrounding sea + sea texture;
+    vegetated island pixels (G>>B) are kept, so the real islands on the line stay."""
+    z=-50; qc_kind="skip"
+    def __init__(s,t0,t1,pts,width_m=650,fi=0.45,fo=0.45,trim=0.012,**kw):
+        super().__init__(t0,t1,**kw); s.tag=kw.get("tag",""); n=len(pts); s.pts=pts[int(n*trim):n-int(n*trim)]; s.wm=width_m; s.fi=fi; s.fo=fo
+    def draw(s,cv,view,t):
+        al=FX._env(t,s.t0,s.t1+s.fo,s.fi,s.fo)
+        if al<=0.01: return
+        from scipy.ndimage import gaussian_filter
+        P=np.array([gt.scr(view,*p) for p in s.pts]); hw=max(7.0,s.wm*_ppm(view,s.pts[len(s.pts)//2])/2)
+        m=int(hw*6+20); x0=int(max(0,P[:,0].min()-m)); x1=int(min(W,P[:,0].max()+m)); y0=int(max(0,P[:,1].min()-m)); y1=int(min(H,P[:,1].max()+m))
+        if x1-x0<8 or y1-y0<8: return
+        img=cv.getSurface().makeImageSnapshot(skia.IRect.MakeLTRB(x0,y0,x1,y1)).toarray(colorType=skia.kRGBA_8888_ColorType)[...,:3].astype(np.float32)
+        ms=skia.Surface(x1-x0,y1-y0); mc=ms.getCanvas(); mc.clear(skia.Color(0,0,0,255)); pa=skia.Path(); pa.moveTo(P[0,0]-x0,P[0,1]-y0)
+        for x,y in P[1:]: pa.lineTo(x-x0,y-y0)
+        q=skia.Paint(AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=2*hw,Color=skia.Color(255,255,255,255)); q.setStrokeCap(skia.Paint.kRound_Cap); q.setStrokeJoin(skia.Paint.kRound_Join); mc.drawPath(pa,q)
+        M=ms.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[...,0].astype(np.float32)/255
+        R,G,B=img[...,0],img[...,1],img[...,2]; veg=((G-B)>16)&(G>=R-4)&(G<150)
+        Mk=M*(1-gaussian_filter(veg.astype(np.float32),1.2))
+        keep=1-np.clip(M*1.0,0,1); sg=max(4.0,hw*1.3)
+        num=np.stack([gaussian_filter(img[...,c]*keep,sg) for c in range(3)],-1); den=gaussian_filter(keep,sg)[...,None]+1e-4; fill=num/den
+        sh=int(round(2.6*hw)); src=np.roll(img,sh,axis=1); tex=src-np.stack([gaussian_filter(src[...,c],3) for c in range(3)],-1)
+        fill=fill+0.45*np.clip(tex,-18,18)
+        a_=gaussian_filter(Mk,1.0)[...,None]*al
+        out=img*(1-a_)+fill*a_
+        cv.drawImage(skia.Image.fromarray(np.dstack([np.clip(out,0,255).astype(np.uint8),np.full(out.shape[:2],255,np.uint8)]),colorType=skia.kRGBA_8888_ColorType),x0,y0)
+class RockFill(gt.Actor):
+    """construction graphic: shaded boulders drop into the REAL final gap (dike 2) from both closure ends inward, each with a
+    splash ring; the middle stays open in L09 and closes before 'sealed' (L10). Boulder size is illustrative (schematic)."""
+    z=10; qc_kind="region"
+    def __init__(s,t0,t1,pts,t_part,t_seal,n=150,band_m=380,fo=0.35,**kw):
+        super().__init__(t0,t1,**kw); s.tag=kw.get("tag",""); s.pts=np.array(pts,float); s.fo=fo; s.bm=band_m
+        d=np.diff(s.pts,axis=0); s.cum=np.r_[0,np.cumsum(np.hypot(d[:,0]*CL,d[:,1]))]
+        r=np.random.default_rng(11); u=np.sort(r.random(n)); s.u=u; s.lat=(r.random(n)*2-1)*0.85; s.sz=9+r.random(n)*11
+        s.shape=[0.72+0.38*r.random(7) for _ in range(n)]; s.rot=r.random(n)*6.28; s.tone=r.random(n)
+        rank=np.argsort(np.argsort(np.minimum(u,1-u))); k=rank/(n-1); s.tland=np.where(k<0.72,t0+0.25+(k/0.72)*(t_part-t0-0.45),t_part+0.25+((k-0.72)/0.28)*(t_seal-t_part-0.35))
+    def _at(s,u):
+        m=u*s.cum[-1]; i=min(len(s.cum)-2,int(np.searchsorted(s.cum,m,side="right")-1)); f=(m-s.cum[i])/max(1e-12,s.cum[i+1]-s.cum[i])
+        p=s.pts[i]+(s.pts[i+1]-s.pts[i])*f; return p,s.pts[i+1]-s.pts[i]
+    def draw(s,cv,view,t):
+        al=FX._env(t,s.t0,s.t1+s.fo,0.05,s.fo)
+        if al<=0.01: return
+        ppm=_ppm(view,tuple(s.pts[len(s.pts)//2])); band=max(10.0,s.bm*ppm/2); sc=max(0.7,min(1.6,ppm*1000/135))
+        # rubble mound (the growing causeway) under the boulders: from each closure end to its current fill front
+        land=s.tland<=t; fl=max([0.0]+[s.u[i] for i in range(len(s.u)) if land[i] and s.u[i]<0.5]); fr=min([1.0]+[s.u[i] for i in range(len(s.u)) if land[i] and s.u[i]>=0.5])
+        for ua,ub in ((0.0,fl),(fr,1.0)):
+            if ub-ua<0.005: continue
+            pm=skia.Path()
+            for j,uu in enumerate(np.linspace(ua,ub,24)):
+                q_,_=s._at(uu); x,y=gt.scr(view,*q_); pm.moveTo(x,y) if j==0 else pm.lineTo(x,y)
+            def st_(c,a_,wd,bl=0):
+                q=PR.P(c,a_,stroke=wd,blur=bl) if bl else PR.P(c,a_,stroke=wd); q.setStrokeCap(skia.Paint.kRound_Cap); q.setStrokeJoin(skia.Paint.kRound_Join); return q
+            cv.drawPath(pm,st_((235,245,250),0.35*al,band*2.3+10,6)); cv.drawPath(pm,st_((40,34,30),0.55*al,band*2.0+4,4))
+            cv.drawPath(pm,st_((128,118,104),0.95*al,band*1.85)); cv.drawPath(pm,st_((176,166,150),0.8*al,band*0.7,3))
+        for i in np.argsort(s.tland):
+            dt=t-s.tland[i]
+            if dt<-0.3: continue
+            p,dv=s._at(s.u[i]); x,y=gt.scr(view,*p); x2,y2=gt.scr(view,p[0]+dv[0]*0.01,p[1]+dv[1]*0.01); L=math.hypot(x2-x,y2-y)+1e-6; nx,ny=-(y2-y)/L,(x2-x)/L
+            x+=nx*band*s.lat[i]; y+=ny*band*s.lat[i]; r_=s.sz[i]*sc
+            if dt<0: u=1+dt/0.3; yo=-70*(1-u)**2; k_=1.18-0.18*u; aa=al*u
+            else: yo=0; k_=1.0; aa=al
+            if 0<=dt<0.45:                                    # splash ring + foam
+                e=dt/0.45; rr=r_*(1.1+1.9*e); cv.drawCircle(x,y,rr,PR.P((235,248,255),0.75*(1-e)*al,stroke=2.5))
+                for j in range(5):
+                    an=s.rot[i]+j*1.256; cv.drawCircle(x+math.cos(an)*rr*0.9,y+math.sin(an)*rr*0.55,2.2*(1-e)+0.6,PR.P((255,255,255),0.8*(1-e)*al))
+            cv.save(); cv.translate(x,y+yo); cv.rotate(math.degrees(s.rot[i])); cv.scale(k_,k_)
+            pth=skia.Path(); sh=s.shape[i]
+            for j in range(7):
+                an=j*2*math.pi/7; px,py=math.cos(an)*r_*sh[j],math.sin(an)*r_*sh[j]*0.82
+                pth.moveTo(px,py) if j==0 else pth.lineTo(px,py)
+            pth.close()
+            cv.save(); cv.rotate(-math.degrees(s.rot[i])); cv.translate(3+0.4*(-yo)*0.1,5-yo*0.6); cv.rotate(math.degrees(s.rot[i])); cv.drawPath(pth,PR.P((0,15,25),0.5*aa,blur=4)); cv.restore()
+            tn=s.tone[i]; hi=(int(212+20*tn),int(204+16*tn),int(188+10*tn)); mid=(int(138+18*tn),int(128+14*tn),int(116+10*tn)); lo=(62,57,52)
+            c0=-math.degrees(s.rot[i]); lx,ly=math.cos(math.radians(c0-135))*r_*0.45,math.sin(math.radians(c0-135))*r_*0.45
+            g=skia.GradientShader.MakeRadial((lx,ly),r_*1.5,[skia.Color(*hi,int(255*aa)),skia.Color(*mid,int(255*aa)),skia.Color(*lo,int(255*aa))],[0,0.5,1])
+            cv.drawPath(pth,PR.P(shader=g,a=1.0)); cv.drawPath(pth,PR.P((40,36,32),0.7*aa,stroke=1.3))
+            cv.restore()
 A=[]; CYAN=(80,225,255); YEL=(255,214,40); ORG=(255,140,40); GRN=(110,215,95); SAND=(214,170,100)
 NUM=("scr",0.5,0.185)
 def P(t0,t1,name,pos,px,word,**kw):
@@ -215,7 +294,8 @@ SOUTHW=cut_at(0.0,GF-GH); NORTHW=cut_at(GF+GH,1.0)[::-1]; GAPW=cut_at(GF-GH-0.00
 A.append(K2.GlowRoute(on("L08",2),a("L11",0.2),SOUTHW,dur=2.2,col=YEL,w=10,glow=28))
 A.append(K2.GlowRoute(on("L08",2),a("L11",0.2),NORTHW,dur=2.6,col=YEL,w=10,glow=28))
 A.append(FlowArrows(on("L09",3),w("L10",4,0.1),(GAPC[0]-0.03,GAPC[1]-0.012),(GAPC[0]+0.03,GAPC[1]+0.012),width_m=2300,n=4,speed=1.1,tag="current"))
-A.append(P(on("L09",1),b("L09",-0.15),"rock",GAPC,220,("L09",1),off=(-180,-250),beat_end=b("L09"),exit="shrink"))
+A.append(WallErase(a("L08",0.05),a("L11",0.25),SW,tag="before"))
+A.append(RockFill(on("L09",1),a("L11",0.2),GAPW,b("L09",-0.1),on("L10",4),tag="rockfill"))
 A.append(GM.BigNum(on("L09",6),b("L09",-0.05),"7 m/s",NUM,175,word=("L09",6),beat_end=b("L09")))
 A.append(K2.GlowRoute(on("L10",4),a("L11",0.2),GAPW,dur=0.5,col=YEL,w=10,glow=28))
 A.append(FX.HeroFocus(on("L10",2),b("L10",0.1),[GAPW],dim=0.25,ring=True,core=3.0,glow=12,draw_on=0.3,tag="gap"))
@@ -238,13 +318,14 @@ A.append(SeoulShape(on("L14",4),b("L14",0.15),SEO,(126.615,35.84),tag="seoul"))
 A.append(GM.CountryLabel(on("L14",9,0.04),b("L14",0.3),"Seoul",(126.615,35.84),cap=0.028,tilt=-4.0,stagger=0.03,word=("L14",9),beat_end=b("L14")))
 # --- L15 the road on top: Gunsan -> Buan, old inland drive (orange, schematic) vs the wall road (car on the real crest road)
 OLDR=[(126.715,35.955),(126.80,35.905),(126.86,35.85),GIMJE,(126.86,35.76),(126.79,35.735),(126.745,35.728)]
-A.append(GM.CountryLabel(on("L15",11,0.04),b("L15",0.3),"Gunsan",(126.735,35.985),cap=0.028,tilt=-4.0,stagger=0.03,word=("L15",11),beat_end=b("L15")))
+A.append(GM.CountryLabel(on("L15",11,0.04),b("L15",-0.3),"Gunsan",(126.735,35.985),cap=0.028,tilt=-4.0,stagger=0.03,word=("L15",11),beat_end=b("L15",-0.3)))
 A.append(GM.CountryLabel(on("L15",13,0.04),b("L15",-0.1),"Buan",(126.765,35.680),cap=0.028,tilt=-4.0,stagger=0.03,word=("L15",13),beat_end=b("L15",-0.1)))
-A.append(K2.GlowRoute(on("L15",9),b("L15",0.15),OLDR,dur=1.0,col=ORG,w=8,glow=20))
+A.append(K2.GlowRoute(on("L15",7),w("L15",12,0.05),OLDR,dur=0.9,col=ORG,w=8,glow=20))
 NEWR=list(reversed(SW))+[(126.555,35.693),(126.60,35.705),(126.68,35.715),(126.745,35.728)]
 NEWR=[(126.70,35.962),(126.62,35.954)]+[p for p in reversed(SW)][1:]+[(126.60,35.703),(126.68,35.716),(126.745,35.728)]
-A.append(K2.GlowRoute(on("L15",5),b("L15",0.15),NEWR,dur=2.6,col=YEL,w=10,glow=26))
-A.append(CarFX(on("L15",5),w("L15",14,0.0),NEWR,tag="car"))
+A.append(FX.HeroFocus(on("L15",4),w("L15",12,0.1),[SW],dim=0.0,ring=False,core=3.0,glow=12,draw_on=0.5,tag="road"))
+A.append(K2.GlowRoute(w("L15",12,0.0),b("L15",0.15),NEWR,dur=1.3,col=YEL,w=10,glow=26))
+A.append(CarFX(w("L15",12,0.0),b("L15",-0.2),NEWR,tag="car"))
 A.append(GM.BigNum(on("L15",15),b("L15",-0.05),"-50 km",NUM,175,word=("L15",15),beat_end=b("L15")))
 # --- L16 two sluice gates exchange seawater (rings on the real gates + water flowing in, then out)
 for i,p in enumerate((SINSI,GARYEOK)): A.append(K.OpenRing(on("L16",3)+0.12*i,b("L16",-0.05),p,r=62,col=YEL,w=8))
@@ -259,8 +340,7 @@ A.append(FX.HeroFocus(on("L17",1),TOT+1.0,[SW],dim=0.0,ring=False,core=3.0,glow=
 DECL=[("CountryLabel","label","country / place names on their word (rule K)"),
       ("BigNum","number","numbers and years shown as big text (rule L3)"),
       ("trophy","prop","'Guinness calls it the longest' = a world record -> trophy on the wall"),
-      ("FlagBadge","badge","Dutch flag disc marks 'the Dutch record holder' on its stopping point"),
-      ("rock","prop","literal 'dumping rock' into the closing gap (construction material)")]
+      ("FlagBadge","badge","Dutch flag disc marks 'the Dutch record holder' on its stopping point")]
 FOCUS={"L01":"HeroFocus&#hook","L02":"Saemangeum","L03":"BigNum&@L03","L04":"trophy","L05":"GlowRoute","L06":"NeonTerr","L07":"WaterSurge&#tide",
        "L08":"BigNum:1991","L09":"FlowArrows&#current","L10":"HeroFocus&#gap","L11":"BigNum:2010","L12":"Footprint","L13":"WaterSurge&#newland",
        "L14":"SeoulShape","L15":"CarFX","L16":"OpenRing","L17":"HeroFocus&#payoff"}

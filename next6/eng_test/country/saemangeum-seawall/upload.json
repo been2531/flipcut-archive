@@ -1,12 +1,12 @@
 {
- "id": null,
- "url": null,
- "status": "pending_user_approval",
+ "id": "zYeZfTQqVSw",
+ "url": "https://youtube.com/shorts/zYeZfTQqVSw",
+ "status": "uploaded_scheduled",
  "file": "/workspace/next6/eng_test/country/saemangeum-seawall/saemangeum-seawall.mp4",
  "publishAt": "2026-10-25T09:00:00Z",
  "publishAt_kst": "2026-10-25 18:00 KST (proposed)",
  "title": "South Korea Built a 33 km Wall Across the Sea 🌊",
- "description": "The Saemangeum Seawall on South Korea's west coast runs 33.9 km between two headlands south of Gunsan, linking Biung-do, Yami-do and Sinsi-do to Daehang-ri in Buan. Guinness World Records lists it as the longest sea dam (completed 27 April 2010); the Korean government noted it is 1.4 km longer than the Dutch Afsluitdijk (32.5 km). Work began in November 1991, the final closure of the last gap came in April 2006, and the wall was completed in 2010 after 19 years. During spring tides the currents reached up to 7 m per second. The wall averages 36 m in height (up to 54 m) and 290 m across at its base, so most of it is underwater. Behind it, the former estuary and tidal flat is being turned into about 400 km² of new land and lakes (409 km² in total), roughly two thirds the size of Seoul. The road on top shortens the drive between Gunsan and Buan by about 50 km, and two sluice gates (Sinsi and Garyeok) still exchange water with the sea.\n\nSources: Saemangeum Development and Investment Agency (새만금개발청), \"방조제\" (https://www.saemangeum.go.kr/sda/content.do?key=2009074449199) and \"새만금방조제\" (https://www.saemangeum.go.kr/sda/content.do?key=2010083671336); Korea Policy Briefing / Ministry for Food, Agriculture, Forestry and Fisheries, 2010-04-26 \"19년 대역사 새만금 시대 '활짝'\" (https://www.korea.kr/briefing/policyBriefingView.do?newsId=148692970); Guinness World Records, \"Longest sea dam\" (https://guinnessworldrecords.com/world-records/longest-dike); Saemangeum Development Corporation, project overview (https://www.sdco.or.kr/menu.es?mid=a10101000000).\n\nSatellite imagery: Sentinel-2 cloudless (https://s2maps.eu) by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), CC BY 4.0 (colour-graded).\nSeawall, roads and sluice-gate positions: © OpenStreetMap contributors (ODbL). Borders, country and Seoul outlines: Natural Earth (public domain). Ocean/globe: NASA Blue Marble (public domain).\nSchematic elements: the tidal-flat area, tide and new-land fills, the old inland Gunsan–Buan route, the construction sequence and gap position, and the water-flow arrows are illustrative; the Dutch record line is drawn along the Saemangeum wall to compare lengths (32.5 vs 33.9 km); the underwater base band is drawn at the average 290 m width; the car is not to scale.\nIcons: Microsoft Fluent Emoji 3D (MIT). Font: Fredoka (SIL OFL 1.1).\nMusic: original background track made for FlipCut (synthesised in code from scratch, no samples or third-party recordings). Sound effects: Kenney (CC0).\n\nNarration: AI voice\n\n#SouthKorea #Engineering #Shorts",
+ "description": "The Saemangeum Seawall on South Korea's west coast runs 33.9 km between two headlands south of Gunsan, linking Biung-do, Yami-do and Sinsi-do to Daehang-ri in Buan. Guinness World Records lists it as the longest sea dam (completed 27 April 2010); the Korean government noted it is 1.4 km longer than the Dutch Afsluitdijk (32.5 km). Work began in November 1991, the final closure of the last gap came in April 2006, and the wall was completed in 2010 after 19 years. During spring tides the currents reached up to 7 m per second. The wall averages 36 m in height (up to 54 m) and 290 m across at its base, so most of it is underwater. Behind it, the former estuary and tidal flat is being turned into about 400 km² of new land and lakes (409 km² in total), roughly two thirds the size of Seoul. The road on top shortens the drive between Gunsan and Buan by about 50 km, and two sluice gates (Sinsi and Garyeok) still exchange water with the sea.\n\nSources: Saemangeum Development and Investment Agency (새만금개발청), \"방조제\" (https://www.saemangeum.go.kr/sda/content.do?key=2009074449199) and \"새만금방조제\" (https://www.saemangeum.go.kr/sda/content.do?key=2010083671336); Korea Policy Briefing / Ministry for Food, Agriculture, Forestry and Fisheries, 2010-04-26 \"19년 대역사 새만금 시대 '활짝'\" (https://www.korea.kr/briefing/policyBriefingView.do?newsId=148692970); Guinness World Records, \"Longest sea dam\" (https://guinnessworldrecords.com/world-records/longest-dike); Saemangeum Development Corporation, project overview (https://www.sdco.or.kr/menu.es?mid=a10101000000).\n\nSatellite imagery: Sentinel-2 cloudless (https://s2maps.eu) by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), CC BY 4.0 (colour-graded).\nSeawall, roads and sluice-gate positions: © OpenStreetMap contributors (ODbL). Borders, country and Seoul outlines: Natural Earth (public domain). Ocean/globe: NASA Blue Marble (public domain).\nSchematic elements: the tidal-flat area, tide and new-land fills, the old inland Gunsan–Buan route, the construction sequence and gap position, the rock-fill boulders (not to scale), and the water-flow arrows are illustrative; in the 1991–2006 scenes the finished wall is digitally painted out of the 2016 satellite image; the Dutch record line is drawn along the Saemangeum wall to compare lengths (32.5 vs 33.9 km); the underwater base band is drawn at the average 290 m width; the car is not to scale.\nIcons: Microsoft Fluent Emoji 3D (MIT). Font: Fredoka (SIL OFL 1.1).\nMusic: original background track made for FlipCut (synthesised in code from scratch, no samples or third-party recordings). Sound effects: Kenney (CC0).\n\nNarration: AI voice\n\n#SouthKorea #Engineering #Shorts",
  "tags": [
   "South Korea",
   "Saemangeum",
@@ -111,8 +111,56 @@
  },
  "firstComment": "Would you drive 33.9 km on a road with the sea on both sides? 👇",
  "thumbnail": {
-  "file": "/workspace/next6/eng_test/country/saemangeum-seawall/thumb/thumb_saemangeum-seawall.jpg"
+  "file": "/workspace/next6/eng_test/country/saemangeum-seawall/thumb/thumb_saemangeum-seawall.jpg",
+  "set": "2026-10-22 14:00 KST via thumbnails.set"
  },
- "doNotUpload": true,
- "note": "Awaiting explicit user approval; do not upload. playlistId as given (13 chars) - resolve full id before upload."
+ "doNotUpload": false,
+ "note": "Awaiting explicit user approval; do not upload. playlistId as given (13 chars) - resolve full id before upload.",
+ "uploaded": "2026-10-22T14:00:11.323903+09:00",
+ "caption": "AUieDaaHm9-MOrNGCjFtmDpsBBxb8ZdiqMfp2oBdxDqmVJExZY5iGYt3",
+ "playlistItem": "UExXSkthWHJtSEgzNC41MjE1MkI0OTQ2QzJGNzNG",
+ "verify": {
+  "privacy": "private",
+  "publishAt": "2026-10-25T09:00:00Z",
+  "madeForKids": false,
+  "selfDeclaredMadeForKids": false,
+  "synthetic": null,
+  "category": "27",
+  "lang": "en",
+  "audio": "en",
+  "localizations": 21,
+  "thumbnails": {
+   "default": [
+    "https://i9.ytimg.com/vi/zYeZfTQqVSw/default.jpg?sqp=CNCw5tYG&rs=AOn4CLBn6tRAk1-pfWw-Ef3WfqN-ox-13g",
+    120,
+    90
+   ],
+   "medium": [
+    "https://i9.ytimg.com/vi/zYeZfTQqVSw/mqdefault.jpg?sqp=CNCw5tYG&rs=AOn4CLCLNbM4p1-DGDxm6cM9fgd77pCe8Q",
+    320,
+    180
+   ],
+   "high": [
+    "https://i9.ytimg.com/vi/zYeZfTQqVSw/hqdefault.jpg?sqp=CNCw5tYG&rs=AOn4CLAOg3uUZ9pHyDcpzOb-Wy264eQjTA",
+    480,
+    360
+   ],
+   "standard": [
+    "https://i9.ytimg.com/vi/zYeZfTQqVSw/sddefault.jpg?sqp=CNCw5tYG&rs=AOn4CLBJH8EAjt89bSigS90EX_qgO_rX2Q",
+    640,
+    480
+   ],
+   "maxres": [
+    "https://i9.ytimg.com/vi/zYeZfTQqVSw/maxresdefault.jpg?sqp=CNCw5tYG&rs=AOn4CLAoQcAqxT7iN8ZFQeFJEPCpkaQAWA",
+    1280,
+    720
+   ],
+   "qhd": [
+    "https://i9.ytimg.com/vi/zYeZfTQqVSw/qhddefault.jpg?sqp=CNCw5tYG&rs=AOn4CLDDe647rpgCDYGJIijOafWMdvLOFA",
+    2560,
+    1440
+   ]
+  },
+  "in_playlist": true
+ }
 }

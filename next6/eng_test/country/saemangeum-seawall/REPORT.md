@@ -11,7 +11,7 @@ basin outline / old coast, old inland Gunsan–Buan route via Gimje, tide & new-
 |---|---|---|
 | L04 | 3D trophy prop | "Guinness … longest" |
 | L05 | NL FlagBadge + orange 32.5 km line on our wall | Dutch record comparison |
-| L09 | 3D rock prop + flow arrows at the real final gap | rock vs 7 m/s current |
+| L09 | drawn rock-fill boulders + rubble mound + flow arrows at the real final gap | rock vs 7 m/s current |
 | L12 | true-scale 290 m base band | 36 m tall, mostly underwater |
 | L14 | Natural Earth Seoul outline at true scale | 400 km² ≈ 2/3 Seoul |
 | L15 | drawn car on the crest road | road cuts drive |

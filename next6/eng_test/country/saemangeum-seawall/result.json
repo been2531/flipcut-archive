@@ -1,1 +1,64 @@
-{"ep":"saemangeum-seawall","version":"ggt-sm-t1","video":"/workspace/next6/eng_test/country/saemangeum-seawall/saemangeum-seawall.mp4","preview720":"/workspace/next6/eng_test/country/saemangeum-seawall/ggt/qc/saemangeum-seawall_preview720.mp4","thumbnail":"/workspace/next6/eng_test/country/saemangeum-seawall/thumb/thumb_saemangeum-seawall.jpg","duration_s":59.333333,"title":"South Korea Built a 33 km Wall Across the Sea 🌊","preflight_release":"PASS","loudness":{"I":-17.0,"TP":-2.9},"uploaded":false,"status":"pending_user_approval","proposed_publishAt":"2026-10-25T09:00:00Z"}
+{
+ "ep": "saemangeum-seawall",
+ "version": "ggt-sm-t2",
+ "video": "/workspace/next6/eng_test/country/saemangeum-seawall/saemangeum-seawall.mp4",
+ "preview720": "/workspace/next6/eng_test/country/saemangeum-seawall/ggt/qc/saemangeum-seawall_preview720.mp4",
+ "thumbnail": "/workspace/next6/eng_test/country/saemangeum-seawall/thumb/thumb_saemangeum-seawall.jpg",
+ "duration_s": 59.53,
+ "title": "South Korea Built a 33 km Wall Across the Sea 🌊",
+ "preflight_release": "PASS",
+ "loudness": {
+  "I": -17.0,
+  "TP": -2.9
+ },
+ "uploaded": true,
+ "status": "scheduled_private",
+ "id": "zYeZfTQqVSw",
+ "url": "https://youtube.com/shorts/zYeZfTQqVSw",
+ "publishAt": "2026-10-25T09:00:00Z",
+ "playlistId": "PLWJKaXrmHH34",
+ "verify": {
+  "privacy": "private",
+  "publishAt": "2026-10-25T09:00:00Z",
+  "madeForKids": false,
+  "selfDeclaredMadeForKids": false,
+  "synthetic": null,
+  "category": "27",
+  "lang": "en",
+  "audio": "en",
+  "localizations": 21,
+  "thumbnails": {
+   "default": [
+    "https://i9.ytimg.com/vi/zYeZfTQqVSw/default.jpg?sqp=CNCw5tYG&rs=AOn4CLBn6tRAk1-pfWw-Ef3WfqN-ox-13g",
+    120,
+    90
+   ],
+   "medium": [
+    "https://i9.ytimg.com/vi/zYeZfTQqVSw/mqdefault.jpg?sqp=CNCw5tYG&rs=AOn4CLCLNbM4p1-DGDxm6cM9fgd77pCe8Q",
+    320,
+    180
+   ],
+   "high": [
+    "https://i9.ytimg.com/vi/zYeZfTQqVSw/hqdefault.jpg?sqp=CNCw5tYG&rs=AOn4CLAOg3uUZ9pHyDcpzOb-Wy264eQjTA",
+    480,
+    360
+   ],
+   "standard": [
+    "https://i9.ytimg.com/vi/zYeZfTQqVSw/sddefault.jpg?sqp=CNCw5tYG&rs=AOn4CLBJH8EAjt89bSigS90EX_qgO_rX2Q",
+    640,
+    480
+   ],
+   "maxres": [
+    "https://i9.ytimg.com/vi/zYeZfTQqVSw/maxresdefault.jpg?sqp=CNCw5tYG&rs=AOn4CLAoQcAqxT7iN8ZFQeFJEPCpkaQAWA",
+    1280,
+    720
+   ],
+   "qhd": [
+    "https://i9.ytimg.com/vi/zYeZfTQqVSw/qhddefault.jpg?sqp=CNCw5tYG&rs=AOn4CLDDe647rpgCDYGJIijOafWMdvLOFA",
+    2560,
+    1440
+   ]
+  },
+  "in_playlist": true
+ }
+}
