@@ -110,8 +110,9 @@
   },
   {
    "ep": "naro-space-center",
-   "id": "nfjBQCdLacQ",
-   "url": "https://youtube.com/shorts/nfjBQCdLacQ",
+   "id": "Pd7lzB7GHQ8",
+   "version": "t2",
+   "url": "https://youtube.com/shorts/Pd7lzB7GHQ8",
    "publishAt": "2026-10-26T09:00:00Z",
    "publishAt_kst": "2026-10-26 18:00 KST",
    "caption": true,
@@ -156,57 +157,38 @@
     "localizations": 25,
     "thumbnails": {
      "default": [
-      "https://i9.ytimg.com/vi/nfjBQCdLacQ/default.jpg?sqp=COTT5tYG&rs=AOn4CLCqB1xIEYpCr63ep3cMpwStmvr5Lg",
+      "https://i9.ytimg.com/vi/Pd7lzB7GHQ8/default.jpg?sqp=COzh5tYG&rs=AOn4CLAkLmKhBcAbZbyulvbjEdWUZDgQdQ",
       120,
       90
      ],
      "medium": [
-      "https://i9.ytimg.com/vi/nfjBQCdLacQ/mqdefault.jpg?sqp=COTT5tYG&rs=AOn4CLDBiY9lkctqJUOv3FU8Ad8QFZ4pYw",
+      "https://i9.ytimg.com/vi/Pd7lzB7GHQ8/mqdefault.jpg?sqp=COzh5tYG&rs=AOn4CLBlD-3r6tEzMhSAKvG4cQw2-e4Bog",
       320,
       180
      ],
      "high": [
-      "https://i9.ytimg.com/vi/nfjBQCdLacQ/hqdefault.jpg?sqp=COTT5tYG&rs=AOn4CLAG3xTQpfZj2BwFaSt_Hk2-C5Rd4w",
+      "https://i9.ytimg.com/vi/Pd7lzB7GHQ8/hqdefault.jpg?sqp=COzh5tYG&rs=AOn4CLDL4nBmhyjwROdeN7HKYHVdTKumWA",
       480,
       360
      ],
      "standard": [
-      "https://i9.ytimg.com/vi/nfjBQCdLacQ/sddefault.jpg?sqp=COTT5tYG&rs=AOn4CLAle2ON7AfWpZyG1alTZ6eNLK0c5w",
+      "https://i9.ytimg.com/vi/Pd7lzB7GHQ8/sddefault.jpg?sqp=COzh5tYG&rs=AOn4CLCK8nzxQHL5LY0HRdcHOxbQr3UmbQ",
       640,
       480
      ],
      "maxres": [
-      "https://i9.ytimg.com/vi/nfjBQCdLacQ/maxresdefault.jpg?sqp=COTT5tYG&rs=AOn4CLCxjv_HnJiCGDcFoAHs3z-SWiu2Pw",
+      "https://i9.ytimg.com/vi/Pd7lzB7GHQ8/maxresdefault.jpg?sqp=COzh5tYG&rs=AOn4CLAAJfjCBnMe1IFRtbryYubqLhYlKQ",
       1280,
       720
      ],
      "qhd": [
-      "https://i9.ytimg.com/vi/nfjBQCdLacQ/qhddefault.jpg?sqp=COTT5tYG&rs=AOn4CLBsDLry8jqQh_7Zo4Yns22jZ8kfng",
+      "https://i9.ytimg.com/vi/Pd7lzB7GHQ8/qhddefault.jpg?sqp=COzh5tYG&rs=AOn4CLBoGksssCvQvOTE-onQiEYFd22w2A",
       2560,
       1440
      ]
     },
     "in_playlist": true,
-    "synthetic_note": "videos.list omits containsSyntheticMedia; videos.update(status) response 2026-10-22 15:2x KST returned containsSyntheticMedia=true"
-   },
-   "replacement_pending": {
-    "new_id": "Pd7lzB7GHQ8",
-    "version": "t2",
-    "uploaded": "2026-10-22 15:45 KST",
-    "done": [
-     "upload private+publishAt 2026-10-26T09:00:00Z with 24 localizations/category 27/not for kids/synthetic (insert body)",
-     "English captions",
-     "pending_comments switched to new id"
-    ],
-    "blocked": "YouTube refresh token invalid_grant (expired/revoked) at 15:45 KST right after captions",
-    "todo": [
-     "thumbnails.set",
-     "playlistItems.insert PLPieavUuLBEo",
-     "videos.list verify",
-     "old nfjBQCdLacQ -> private, no publishAt",
-     "remove old from playlist"
-    ],
-    "resume": "after re-auth: /workspace/venv-map/bin/python /workspace/next6/eng_test/country/upload/upload_naro2.py (idempotent)"
+    "synthetic_note": "videos.list omits the field; value from the videos.update(status) response"
    }
   }
  ],
@@ -217,5 +199,14 @@
   "saemangeum-seawall": "2026-10-25T09:00:00Z",
   "naro-space-center": "2026-10-26T09:00:00Z"
  },
- "proposed": {}
+ "proposed": {},
+ "replaced": [
+  {
+   "ep": "naro-space-center",
+   "old_id": "nfjBQCdLacQ",
+   "new_id": "Pd7lzB7GHQ8",
+   "when": "2026-10-22T15:49:01.819350+09:00",
+   "old_state": "private, unscheduled, kept (not deleted)"
+  }
+ ]
 }

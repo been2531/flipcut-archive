@@ -542,7 +542,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-22T15:46:27",
+ "updated": "2026-10-22T15:49:13",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -923,6 +923,15 @@
    "size": 51069755,
    "tag": "videos-20261022",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__naro-space-center__naro-space-center.mp4"
+  },
+  "next6/eng_test/country/naro-space-center/ggt/qc/naro-space-center_preview720.mp4": {
+   "asset": "next6__eng_test__country__naro-space-center__ggt__qc__naro-space-center_preview720.mp4",
+   "mtime": "2026-10-22T15:44:32",
+   "path": "next6/eng_test/country/naro-space-center/ggt/qc/naro-space-center_preview720.mp4",
+   "sha256": "c6c3896836217c1ec98bae7dd89392a2acad12c9b0746e53d7c98caf2b5e3bfe",
+   "size": 8226474,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__naro-space-center__ggt__qc__naro-space-center_preview720.mp4"
   },
   "next6/eng_test/country/naro-space-center/ggt/qc/naro-space-center_t1_preview720_backup.mp4": {
    "asset": "next6__eng_test__country__naro-space-center__ggt__qc__naro-space-center_t1_preview720_backup.mp4",

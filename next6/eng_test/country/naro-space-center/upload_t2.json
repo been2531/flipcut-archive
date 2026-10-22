@@ -8,5 +8,94 @@
  "status": "uploaded_scheduled",
  "doNotUpload": false,
  "caption": "AUieDaZTOOOBU99zfoFb0cOu2KJLZ_W28L--9e6GLn6YUhHYTCMqXT6B",
- "playlistId": "PLPieavUuLBEo"
+ "playlistId": "PLPieavUuLBEo",
+ "thumbnail": {
+  "file": "/workspace/next6/eng_test/country/naro-space-center/thumb/thumb_naro-space-center.jpg",
+  "set": "2026-10-22 15:48 KST via thumbnails.set"
+ },
+ "playlistItem": "UExQaWVhdlV1TEJFby4yODlGNEE0NkRGMEEzMEQy",
+ "verify": {
+  "loc_keys": [
+   "ar",
+   "de",
+   "de-DE",
+   "en",
+   "es",
+   "es-US",
+   "fr",
+   "fr-FR",
+   "hi",
+   "id",
+   "it",
+   "ja",
+   "ko",
+   "ms",
+   "nl",
+   "pl",
+   "pt",
+   "pt-BR",
+   "ru",
+   "th",
+   "tr",
+   "uk",
+   "vi",
+   "zh-Hans",
+   "zh-Hant"
+  ],
+  "title_live": "Why Korea Launches Every Rocket From One Tiny Island 🚀",
+  "privacy": "private",
+  "publishAt": "2026-10-26T09:00:00Z",
+  "madeForKids": false,
+  "selfDeclaredMadeForKids": false,
+  "synthetic": true,
+  "category": "27",
+  "lang": "en",
+  "audio": "en",
+  "localizations": 25,
+  "thumbnails": {
+   "default": [
+    "https://i9.ytimg.com/vi/Pd7lzB7GHQ8/default.jpg?sqp=COzh5tYG&rs=AOn4CLAkLmKhBcAbZbyulvbjEdWUZDgQdQ",
+    120,
+    90
+   ],
+   "medium": [
+    "https://i9.ytimg.com/vi/Pd7lzB7GHQ8/mqdefault.jpg?sqp=COzh5tYG&rs=AOn4CLBlD-3r6tEzMhSAKvG4cQw2-e4Bog",
+    320,
+    180
+   ],
+   "high": [
+    "https://i9.ytimg.com/vi/Pd7lzB7GHQ8/hqdefault.jpg?sqp=COzh5tYG&rs=AOn4CLDL4nBmhyjwROdeN7HKYHVdTKumWA",
+    480,
+    360
+   ],
+   "standard": [
+    "https://i9.ytimg.com/vi/Pd7lzB7GHQ8/sddefault.jpg?sqp=COzh5tYG&rs=AOn4CLCK8nzxQHL5LY0HRdcHOxbQr3UmbQ",
+    640,
+    480
+   ],
+   "maxres": [
+    "https://i9.ytimg.com/vi/Pd7lzB7GHQ8/maxresdefault.jpg?sqp=COzh5tYG&rs=AOn4CLAAJfjCBnMe1IFRtbryYubqLhYlKQ",
+    1280,
+    720
+   ],
+   "qhd": [
+    "https://i9.ytimg.com/vi/Pd7lzB7GHQ8/qhddefault.jpg?sqp=COzh5tYG&rs=AOn4CLBoGksssCvQvOTE-onQiEYFd22w2A",
+    2560,
+    1440
+   ]
+  },
+  "in_playlist": true,
+  "synthetic_note": "videos.list omits the field; value from the videos.update(status) response"
+ },
+ "old_video": {
+  "id": "nfjBQCdLacQ",
+  "update": "ok",
+  "playlist_removed": [
+   "ok"
+  ],
+  "privacy": "private",
+  "publishAt": null,
+  "in_playlist": true,
+  "in_pending": false
+ }
 }
