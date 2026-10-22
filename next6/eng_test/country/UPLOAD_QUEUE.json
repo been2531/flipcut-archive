@@ -54,11 +54,22 @@
     "audio": "en",
     "localizations": 21
    }
+  },
+  {
+   "ep": "saemangeum-seawall",
+   "id": null,
+   "status": "pending_user_approval",
+   "proposed_publishAt": "2026-10-25T09:00:00Z",
+   "proposed_publishAt_kst": "2026-10-25 18:00 KST",
+   "upload_json": "saemangeum-seawall/upload.json"
   }
  ],
  "slots": {
   "netherlands-maeslant": "2026-10-22T09:00:00Z",
   "korea-shelters": "2026-10-23T09:00:00Z",
   "tokyo-gcans": "2026-10-24T09:00:00Z"
+ },
+ "proposed": {
+  "saemangeum-seawall": "2026-10-25T09:00:00Z"
  }
 }

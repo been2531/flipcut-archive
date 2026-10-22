@@ -1,0 +1,157 @@
+{
+ "plan": {
+  "total": 59.308,
+  "first_word": 0.0,
+  "wpm": 180,
+  "tail": 2.0,
+  "lines": 17,
+  "words": 172
+ },
+ "camera": {
+  "longest_still_s": 1.53,
+  "still_end_t": 22.87,
+  "moving_frac": 0.799,
+  "closest_km": 6.2,
+  "widest_km": 640.0,
+  "max_zoom_v": 3.45,
+  "loop_view_diff": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "layer_gaps": 0,
+  "gap_t": [],
+  "cover_ok": []
+ },
+ "layout": {
+  "frames": 593,
+  "layout_flags": 0,
+  "icon_share": 0.433,
+  "icon_secs": "...........xxx.xxxxxxxx..xxxxx..........xxxxxxx......xxx....",
+  "groups_per_10s": [
+   0,
+   2,
+   1,
+   0,
+   0,
+   0
+  ],
+  "max_props": 1,
+  "d_on_median": -0.08,
+  "labels": [
+   [
+    "SOUTH KOREA",
+    -1.0,
+    1.45
+   ],
+   [
+    "SOUTH KOREA",
+    58.61,
+    60.31
+   ],
+   [
+    "Saemangeum Seawall",
+    3.95,
+    5.9
+   ],
+   [
+    "Yellow Sea",
+    20.48,
+    22.35
+   ],
+   [
+    "Seoul",
+    45.66,
+    46.42
+   ],
+   [
+    "Gunsan",
+    48.71,
+    51.62
+   ],
+   [
+    "Buan",
+    49.51,
+    51.22
+   ]
+  ]
+ },
+ "icon_words": [
+  [
+   "11:Prop:lib:trophy",
+   "L04",
+   "longest"
+  ],
+  [
+   "15:FlagBadge:",
+   "L05",
+   "Dutch"
+  ],
+  [
+   "25:Prop:lib:rock",
+   "L09",
+   "rock"
+  ]
+ ],
+ "icon_families": [
+  "fluent"
+ ],
+ "thumb": {
+  "plan": {
+   "text": [
+    "33 KM WALL",
+    "ACROSS THE SEA"
+   ],
+   "hero": "HeroFocus#name (the glowing 33.9 km seawall cutting across the sea)",
+   "t": null,
+   "view": [
+    126.55,
+    35.83,
+    40
+   ],
+   "label": "Saemangeum",
+   "why": "title: South Korea built a 33 km wall across the sea"
+  },
+  "file": "/workspace/next6/eng_test/country/saemangeum-seawall/thumb/thumb_saemangeum-seawall.jpg"
+ },
+ "semantics": {
+  "declared": 21,
+  "kinds": {
+   "badge": 1,
+   "graphic": 0,
+   "prop": 2,
+   "label": 7,
+   "number": 11
+  }
+ },
+ "stills": {
+  "times": [
+   0.0,
+   0.8,
+   4.73,
+   11.68,
+   20.72,
+   28.01,
+   38.07,
+   46.05,
+   49.87,
+   59.27
+  ],
+  "map_sat": [
+   0.51,
+   0.51,
+   0.412,
+   0.388,
+   0.443,
+   0.494,
+   0.431,
+   0.439,
+   0.42,
+   0.51
+  ],
+  "sat_median": 0.441,
+  "loop_still_mad": 0.0,
+  "sheet": "/workspace/next6/eng_test/country/saemangeum-seawall/ggt/qc/preflight_stills.jpg"
+ },
+ "fails": []
+}

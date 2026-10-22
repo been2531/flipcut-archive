@@ -1,0 +1,6723 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-10-22T03:42:49Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 6567096,
+  "bounds": {
+    "minlat": 53.0929015,
+    "minlon": 5.3761466,
+    "maxlat": 53.0945182,
+    "maxlon": 5.3798569
+  },
+  "nodes": [
+    13542074862,
+    13542074863,
+    47929904,
+    1496558018,
+    13541647005,
+    47928310
+  ],
+  "geometry": [
+    { "lat": 53.0945182, "lon": 5.3798569 },
+    { "lat": 53.0943934, "lon": 5.3795271 },
+    { "lat": 53.0942246, "lon": 5.3790866 },
+    { "lat": 53.0936377, "lon": 5.3776770 },
+    { "lat": 53.0932718, "lon": 5.3769089 },
+    { "lat": 53.0929015, "lon": 5.3761466 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 6567111,
+  "bounds": {
+    "minlat": 53.0849390,
+    "minlon": 5.3625843,
+    "maxlat": 53.0890043,
+    "maxlon": 5.3694422
+  },
+  "nodes": [
+    1473262699,
+    13541647016,
+    47914542,
+    13541647015,
+    13541622366
+  ],
+  "geometry": [
+    { "lat": 53.0890043, "lon": 5.3694422 },
+    { "lat": 53.0882903, "lon": 5.3682464 },
+    { "lat": 53.0875548, "lon": 5.3670040 },
+    { "lat": 53.0854474, "lon": 5.3634440 },
+    { "lat": 53.0849390, "lon": 5.3625843 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "destination": "Amsterdam;Den Helder",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 6567255,
+  "bounds": {
+    "minlat": 53.0958478,
+    "minlon": 5.3968615,
+    "maxlat": 53.0970376,
+    "maxlon": 5.4066860
+  },
+  "nodes": [
+    47938091,
+    6515170733,
+    966342240,
+    47937801,
+    6515170731,
+    47937183,
+    6515170728,
+    47936599,
+    966342228,
+    6515170727,
+    966342250,
+    8722771244
+  ],
+  "geometry": [
+    { "lat": 53.0970376, "lon": 5.3968615 },
+    { "lat": 53.0970304, "lon": 5.3973023 },
+    { "lat": 53.0970010, "lon": 5.3980140 },
+    { "lat": 53.0969479, "lon": 5.3989795 },
+    { "lat": 53.0968669, "lon": 5.3999822 },
+    { "lat": 53.0967615, "lon": 5.4010365 },
+    { "lat": 53.0966549, "lon": 5.4019680 },
+    { "lat": 53.0965143, "lon": 5.4029598 },
+    { "lat": 53.0963769, "lon": 5.4038037 },
+    { "lat": 53.0962268, "lon": 5.4046800 },
+    { "lat": 53.0960622, "lon": 5.4055528 },
+    { "lat": 53.0958478, "lon": 5.4066860 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "destination": "Groningen;Sneek",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 6567260,
+  "bounds": {
+    "minlat": 53.0956656,
+    "minlon": 5.3834488,
+    "maxlat": 53.0970786,
+    "maxlon": 5.3917581
+  },
+  "nodes": [
+    47938100,
+    966328976,
+    4881585163,
+    47937489,
+    4881585164,
+    290031535,
+    6515177069,
+    47935927,
+    290031536,
+    47934543
+  ],
+  "geometry": [
+    { "lat": 53.0970786, "lon": 5.3917581 },
+    { "lat": 53.0970238, "lon": 5.3911187 },
+    { "lat": 53.0969532, "lon": 5.3904438 },
+    { "lat": 53.0968410, "lon": 5.3895068 },
+    { "lat": 53.0966909, "lon": 5.3884130 },
+    { "lat": 53.0965244, "lon": 5.3873826 },
+    { "lat": 53.0964077, "lon": 5.3867145 },
+    { "lat": 53.0962828, "lon": 5.3860671 },
+    { "lat": 53.0959946, "lon": 5.3847560 },
+    { "lat": 53.0956656, "lon": 5.3834488 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "destination": "Den Helder;Amsterdam",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 6567277,
+  "bounds": {
+    "minlat": 53.0954653,
+    "minlon": 5.3834496,
+    "maxlat": 53.0969202,
+    "maxlon": 5.3921007
+  },
+  "nodes": [
+    47933765,
+    47934677,
+    6515177068,
+    47935551,
+    6515177070,
+    47936095,
+    6515177071,
+    47936704,
+    966328998,
+    6515177084,
+    47937154
+  ],
+  "geometry": [
+    { "lat": 53.0954653, "lon": 5.3834496 },
+    { "lat": 53.0958009, "lon": 5.3847646 },
+    { "lat": 53.0959713, "lon": 5.3855022 },
+    { "lat": 53.0961253, "lon": 5.3862345 },
+    { "lat": 53.0962210, "lon": 5.3867386 },
+    { "lat": 53.0963460, "lon": 5.3874271 },
+    { "lat": 53.0964593, "lon": 5.3881093 },
+    { "lat": 53.0965919, "lon": 5.3890547 },
+    { "lat": 53.0968180, "lon": 5.3909170 },
+    { "lat": 53.0969004, "lon": 5.3918592 },
+    { "lat": 53.0969202, "lon": 5.3921007 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 6567284,
+  "bounds": {
+    "minlat": 53.0956199,
+    "minlon": 5.3832803,
+    "maxlat": 53.0956656,
+    "maxlon": 5.3834488
+  },
+  "nodes": [
+    47934543,
+    47934109
+  ],
+  "geometry": [
+    { "lat": 53.0956656, "lon": 5.3834488 },
+    { "lat": 53.0956199, "lon": 5.3832803 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 6567285,
+  "bounds": {
+    "minlat": 53.0954216,
+    "minlon": 5.3832881,
+    "maxlat": 53.0954653,
+    "maxlon": 5.3834496
+  },
+  "nodes": [
+    47933348,
+    47933765
+  ],
+  "geometry": [
+    { "lat": 53.0954216, "lon": 5.3832881 },
+    { "lat": 53.0954653, "lon": 5.3834496 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 6567341,
+  "bounds": {
+    "minlat": 53.0749836,
+    "minlon": 5.3414246,
+    "maxlat": 53.0763668,
+    "maxlon": 5.3470785
+  },
+  "nodes": [
+    4857635501,
+    5524910694,
+    47889848,
+    47888747,
+    12105150707,
+    962342168,
+    12105150708,
+    47887491,
+    12105150709,
+    47887125,
+    47886876
+  ],
+  "geometry": [
+    { "lat": 53.0763668, "lon": 5.3470785 },
+    { "lat": 53.0762579, "lon": 5.3467450 },
+    { "lat": 53.0761018, "lon": 5.3462505 },
+    { "lat": 53.0758032, "lon": 5.3452677 },
+    { "lat": 53.0756600, "lon": 5.3447266 },
+    { "lat": 53.0755204, "lon": 5.3441770 },
+    { "lat": 53.0753942, "lon": 5.3436309 },
+    { "lat": 53.0752772, "lon": 5.3430898 },
+    { "lat": 53.0751839, "lon": 5.3425956 },
+    { "lat": 53.0750926, "lon": 5.3421015 },
+    { "lat": 53.0749836, "lon": 5.3414246 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "destination": "Amsterdam;Den Helder",
+    "hazard": "queues_likely",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxheight:signed": "no",
+    "maxspeed": "100",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 6567345,
+  "bounds": {
+    "minlat": 53.0752986,
+    "minlon": 5.3442358,
+    "maxlat": 53.0867162,
+    "maxlon": 5.3659913
+  },
+  "nodes": [
+    1551855430,
+    5524910695,
+    47888132,
+    47888925,
+    1551855435,
+    47890402,
+    47891003,
+    47891746,
+    5920468847,
+    47893305,
+    47895927,
+    966328966,
+    4881585172
+  ],
+  "geometry": [
+    { "lat": 53.0752986, "lon": 5.3442358 },
+    { "lat": 53.0754522, "lon": 5.3448232 },
+    { "lat": 53.0756046, "lon": 5.3453731 },
+    { "lat": 53.0759259, "lon": 5.3464140 },
+    { "lat": 53.0762893, "lon": 5.3474877 },
+    { "lat": 53.0766575, "lon": 5.3484373 },
+    { "lat": 53.0769723, "lon": 5.3491815 },
+    { "lat": 53.0773448, "lon": 5.3499965 },
+    { "lat": 53.0777167, "lon": 5.3507516 },
+    { "lat": 53.0781200, "lon": 5.3514800 },
+    { "lat": 53.0795939, "lon": 5.3539698 },
+    { "lat": 53.0832798, "lon": 5.3602212 },
+    { "lat": 53.0867162, "lon": 5.3659913 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "destination": "Groningen;Leeuwarden",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 6569969,
+  "bounds": {
+    "minlat": 52.9290404,
+    "minlon": 5.0356257,
+    "maxlat": 52.9323898,
+    "maxlon": 5.0387348
+  },
+  "nodes": [
+    47628817,
+    5658832358,
+    966313492,
+    5658832359,
+    47629852,
+    47630533,
+    5584950135,
+    47631252,
+    817716085,
+    966313485
+  ],
+  "geometry": [
+    { "lat": 52.9290404, "lon": 5.0356257 },
+    { "lat": 52.9294875, "lon": 5.0358683 },
+    { "lat": 52.9298244, "lon": 5.0360877 },
+    { "lat": 52.9301342, "lon": 5.0363083 },
+    { "lat": 52.9303589, "lon": 5.0364771 },
+    { "lat": 52.9307972, "lon": 5.0368698 },
+    { "lat": 52.9311188, "lon": 5.0371722 },
+    { "lat": 52.9313917, "lon": 5.0374647 },
+    { "lat": 52.9318389, "lon": 5.0379828 },
+    { "lat": 52.9323898, "lon": 5.0387348 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "100",
+    "maxspeed:type": "sign",
+    "maxwidth": "3",
+    "name": "Rijksweg",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 6569982,
+  "bounds": {
+    "minlat": 52.9291255,
+    "minlon": 5.0351385,
+    "maxlat": 52.9313208,
+    "maxlon": 5.0366682
+  },
+  "nodes": [
+    5658832362,
+    47630770,
+    5658832360,
+    47630061,
+    5658832363,
+    47629482,
+    5658832364,
+    47628657
+  ],
+  "geometry": [
+    { "lat": 52.9313208, "lon": 5.0366682 },
+    { "lat": 52.9309532, "lon": 5.0363274 },
+    { "lat": 52.9308246, "lon": 5.0362231 },
+    { "lat": 52.9304501, "lon": 5.0359273 },
+    { "lat": 52.9301922, "lon": 5.0357431 },
+    { "lat": 52.9299640, "lon": 5.0355906 },
+    { "lat": 52.9294950, "lon": 5.0353203 },
+    { "lat": 52.9291255, "lon": 5.0351385 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "destination": "Amsterdam;Hoorn",
+    "destination:ref": "A7",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "name": "Rijksweg",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 6569986,
+  "bounds": {
+    "minlat": 52.9288457,
+    "minlon": 5.0355317,
+    "maxlat": 52.9290404,
+    "maxlon": 5.0356257
+  },
+  "nodes": [
+    47627754,
+    47628817
+  ],
+  "geometry": [
+    { "lat": 52.9288457, "lon": 5.0355317 },
+    { "lat": 52.9290404, "lon": 5.0356257 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:type": "sign",
+    "maxwidth": "3",
+    "name": "Rijksweg",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 6569987,
+  "bounds": {
+    "minlat": 52.9289272,
+    "minlon": 5.0350546,
+    "maxlat": 52.9291255,
+    "maxlon": 5.0351385
+  },
+  "nodes": [
+    47628657,
+    47628159
+  ],
+  "geometry": [
+    { "lat": 52.9291255, "lon": 5.0351385 },
+    { "lat": 52.9289272, "lon": 5.0350546 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Li",
+    "destination": "Amsterdam;Hoorn",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "name": "Rijksweg",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 6569991,
+  "bounds": {
+    "minlat": 52.9240268,
+    "minlon": 5.0346080,
+    "maxlat": 52.9289272,
+    "maxlon": 5.0351678
+  },
+  "nodes": [
+    47628159,
+    9326428841,
+    5469337609,
+    47627317,
+    47626610,
+    47625938,
+    47625050,
+    966313486,
+    966313495,
+    11807081072,
+    11807081073,
+    47623807
+  ],
+  "geometry": [
+    { "lat": 52.9289272, "lon": 5.0350546 },
+    { "lat": 52.9286510, "lon": 5.0349485 },
+    { "lat": 52.9283941, "lon": 5.0348678 },
+    { "lat": 52.9282500, "lon": 5.0348269 },
+    { "lat": 52.9277268, "lon": 5.0346940 },
+    { "lat": 52.9271494, "lon": 5.0346140 },
+    { "lat": 52.9264967, "lon": 5.0346080 },
+    { "lat": 52.9257851, "lon": 5.0347188 },
+    { "lat": 52.9251783, "lon": 5.0348504 },
+    { "lat": 52.9249561, "lon": 5.0349082 },
+    { "lat": 52.9246367, "lon": 5.0349972 },
+    { "lat": 52.9240268, "lon": 5.0351678 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "name": "Rijksweg",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 6569993,
+  "bounds": {
+    "minlat": 52.9245763,
+    "minlon": 5.0349780,
+    "maxlat": 52.9288457,
+    "maxlon": 5.0355317
+  },
+  "nodes": [
+    47623918,
+    11807081074,
+    966313487,
+    5584950136,
+    47624619,
+    5584950139,
+    47625258,
+    966313493,
+    47626502,
+    5469337610,
+    9326428842,
+    5469337611,
+    5584950140,
+    47627754
+  ],
+  "geometry": [
+    { "lat": 52.9245763, "lon": 5.0352741 },
+    { "lat": 52.9248098, "lon": 5.0352071 },
+    { "lat": 52.9250934, "lon": 5.0351376 },
+    { "lat": 52.9254189, "lon": 5.0350773 },
+    { "lat": 52.9257983, "lon": 5.0350220 },
+    { "lat": 52.9259386, "lon": 5.0350131 },
+    { "lat": 52.9264885, "lon": 5.0349780 },
+    { "lat": 52.9270985, "lon": 5.0350069 },
+    { "lat": 52.9277087, "lon": 5.0351405 },
+    { "lat": 52.9279550, "lon": 5.0351975 },
+    { "lat": 52.9282666, "lon": 5.0352975 },
+    { "lat": 52.9284963, "lon": 5.0353814 },
+    { "lat": 52.9286174, "lon": 5.0354295 },
+    { "lat": 52.9288457, "lon": 5.0355317 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:type": "sign",
+    "maxwidth": "3",
+    "name": "Rijksweg",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 6569994,
+  "bounds": {
+    "minlat": 52.9222707,
+    "minlon": 5.0357359,
+    "maxlat": 52.9227136,
+    "maxlon": 5.0358116
+  },
+  "nodes": [
+    47621138,
+    4998725308
+  ],
+  "geometry": [
+    { "lat": 52.9222707, "lon": 5.0358116 },
+    { "lat": 52.9227136, "lon": 5.0357359 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "name": "Rijksweg",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 6569997,
+  "bounds": {
+    "minlat": 52.9222593,
+    "minlon": 5.0351678,
+    "maxlat": 52.9240268,
+    "maxlon": 5.0355508
+  },
+  "nodes": [
+    47623807,
+    4998725307,
+    11807081069,
+    11807081070,
+    47620930
+  ],
+  "geometry": [
+    { "lat": 52.9240268, "lon": 5.0351678 },
+    { "lat": 52.9234559, "lon": 5.0353242 },
+    { "lat": 52.9231333, "lon": 5.0353995 },
+    { "lat": 52.9228329, "lon": 5.0354589 },
+    { "lat": 52.9222593, "lon": 5.0355508 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "name": "Rijksweg",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|merge_to_left",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 6570005,
+  "bounds": {
+    "minlat": 52.9114890,
+    "minlon": 5.0328823,
+    "maxlat": 52.9209395,
+    "maxlon": 5.0356457
+  },
+  "nodes": [
+    966291432,
+    11807064068,
+    47617397,
+    8207479917,
+    47615418,
+    8207479918,
+    966291400,
+    47612344,
+    966291411,
+    47611028,
+    4998725311
+  ],
+  "geometry": [
+    { "lat": 52.9209395, "lon": 5.0356457 },
+    { "lat": 52.9203146, "lon": 5.0356413 },
+    { "lat": 52.9195785, "lon": 5.0355828 },
+    { "lat": 52.9189016, "lon": 5.0354726 },
+    { "lat": 52.9181742, "lon": 5.0353382 },
+    { "lat": 52.9175022, "lon": 5.0351733 },
+    { "lat": 52.9167847, "lon": 5.0349730 },
+    { "lat": 52.9151911, "lon": 5.0344802 },
+    { "lat": 52.9146042, "lon": 5.0342553 },
+    { "lat": 52.9128576, "lon": 5.0335534 },
+    { "lat": 52.9114890, "lon": 5.0328823 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "name": "Rijksweg",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 6570006,
+  "bounds": {
+    "minlat": 52.9107053,
+    "minlon": 5.0327772,
+    "maxlat": 52.9220911,
+    "maxlon": 5.0358900
+  },
+  "nodes": [
+    47606675,
+    47610595,
+    966291404,
+    47612538,
+    966291431,
+    966291415,
+    11807064066,
+    47616289,
+    11807064067,
+    47617962,
+    47619812,
+    47620343
+  ],
+  "geometry": [
+    { "lat": 52.9107053, "lon": 5.0327772 },
+    { "lat": 52.9128449, "lon": 5.0337547 },
+    { "lat": 52.9145832, "lon": 5.0344997 },
+    { "lat": 52.9151718, "lon": 5.0347046 },
+    { "lat": 52.9167776, "lon": 5.0352175 },
+    { "lat": 52.9181735, "lon": 5.0355633 },
+    { "lat": 52.9189098, "lon": 5.0357134 },
+    { "lat": 52.9196318, "lon": 5.0358216 },
+    { "lat": 52.9201782, "lon": 5.0358670 },
+    { "lat": 52.9206886, "lon": 5.0358900 },
+    { "lat": 52.9215510, "lon": 5.0358679 },
+    { "lat": 52.9220911, "lon": 5.0358301 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "name": "Rijksweg",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 6570007,
+  "bounds": {
+    "minlat": 52.9220804,
+    "minlon": 5.0355508,
+    "maxlat": 52.9222593,
+    "maxlon": 5.0355712
+  },
+  "nodes": [
+    47620930,
+    12487314216,
+    47620217
+  ],
+  "geometry": [
+    { "lat": 52.9222593, "lon": 5.0355508 },
+    { "lat": 52.9221705, "lon": 5.0355595 },
+    { "lat": 52.9220804, "lon": 5.0355712 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "layer": "1",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "name": "Rijksweg",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|merge_to_left",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 6570008,
+  "bounds": {
+    "minlat": 52.9220911,
+    "minlon": 5.0358116,
+    "maxlat": 52.9222707,
+    "maxlon": 5.0358301
+  },
+  "nodes": [
+    47620343,
+    12487314215,
+    47621138
+  ],
+  "geometry": [
+    { "lat": 52.9220911, "lon": 5.0358301 },
+    { "lat": 52.9221798, "lon": 5.0358196 },
+    { "lat": 52.9222707, "lon": 5.0358116 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "name": "Rijksweg",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 22719794,
+  "bounds": {
+    "minlat": 52.9338325,
+    "minlon": 5.0403081,
+    "maxlat": 52.9342201,
+    "maxlon": 5.0411235
+  },
+  "nodes": [
+    243687280,
+    47635032,
+    3799277879
+  ],
+  "geometry": [
+    { "lat": 52.9342201, "lon": 5.0411235 },
+    { "lat": 52.9338729, "lon": 5.0403925 },
+    { "lat": 52.9338325, "lon": 5.0403081 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 22719797,
+  "bounds": {
+    "minlat": 52.9343647,
+    "minlon": 5.0425345,
+    "maxlat": 52.9354287,
+    "maxlon": 5.0441088
+  },
+  "nodes": [
+    243687281,
+    47635807,
+    5584950129,
+    5584950128,
+    47636232,
+    5715695301,
+    5715695300,
+    47637078,
+    5715695299,
+    1247400960
+  ],
+  "geometry": [
+    { "lat": 52.9343647, "lon": 5.0425345 },
+    { "lat": 52.9344306, "lon": 5.0426665 },
+    { "lat": 52.9345003, "lon": 5.0427856 },
+    { "lat": 52.9345676, "lon": 5.0428859 },
+    { "lat": 52.9347724, "lon": 5.0431428 },
+    { "lat": 52.9348961, "lon": 5.0432939 },
+    { "lat": 52.9351865, "lon": 5.0436567 },
+    { "lat": 52.9352875, "lon": 5.0438230 },
+    { "lat": 52.9353603, "lon": 5.0439544 },
+    { "lat": 52.9354287, "lon": 5.0441088 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "maxwidth": "3",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 51707134,
+  "bounds": {
+    "minlat": 52.9434047,
+    "minlon": 5.0597377,
+    "maxlat": 52.9642079,
+    "maxlon": 5.0992700
+  },
+  "nodes": [
+    4948894276,
+    47658941,
+    966328964
+  ],
+  "geometry": [
+    { "lat": 52.9642079, "lon": 5.0992700 },
+    { "lat": 52.9493679, "lon": 5.0710612 },
+    { "lat": 52.9434047, "lon": 5.0597377 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "130",
+    "maxspeed:type": "NL:motorway",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 51707135,
+  "bounds": {
+    "minlat": 52.9668389,
+    "minlon": 5.1042627,
+    "maxlat": 52.9715364,
+    "maxlon": 5.1132259
+  },
+  "nodes": [
+    47693607,
+    966328973,
+    47686396
+  ],
+  "geometry": [
+    { "lat": 52.9715364, "lon": 5.1132259 },
+    { "lat": 52.9691030, "lon": 5.1085212 },
+    { "lat": 52.9668389, "lon": 5.1042627 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "130",
+    "maxspeed:type": "NL:motorway",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 51708266,
+  "bounds": {
+    "minlat": 53.0894475,
+    "minlon": 5.3706186,
+    "maxlat": 53.0942391,
+    "maxlon": 5.3796845
+  },
+  "nodes": [
+    47920341,
+    6515143679,
+    6515143680,
+    966328989,
+    6515143686,
+    966328997,
+    6515143687,
+    47927633,
+    966328982,
+    47929336,
+    13542074861,
+    13542074860
+  ],
+  "geometry": [
+    { "lat": 53.0894475, "lon": 5.3706186 },
+    { "lat": 53.0899558, "lon": 5.3714736 },
+    { "lat": 53.0916078, "lon": 5.3742703 },
+    { "lat": 53.0919795, "lon": 5.3749104 },
+    { "lat": 53.0924896, "lon": 5.3758286 },
+    { "lat": 53.0928401, "lon": 5.3765032 },
+    { "lat": 53.0930766, "lon": 5.3769786 },
+    { "lat": 53.0933404, "lon": 5.3775412 },
+    { "lat": 53.0936719, "lon": 5.3782796 },
+    { "lat": 53.0939991, "lon": 5.3790693 },
+    { "lat": 53.0941681, "lon": 5.3794976 },
+    { "lat": 53.0942391, "lon": 5.3796845 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "destination": "Bolsward;Sneek;Groningen",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 83065765,
+  "bounds": {
+    "minlat": 52.9323898,
+    "minlon": 5.0387348,
+    "maxlat": 52.9334948,
+    "maxlon": 5.0406815
+  },
+  "nodes": [
+    966313485,
+    5584950132,
+    3799277858,
+    47633714,
+    3799277883
+  ],
+  "geometry": [
+    { "lat": 52.9323898, "lon": 5.0387348 },
+    { "lat": 52.9327891, "lon": 5.0393690 },
+    { "lat": 52.9329438, "lon": 5.0396375 },
+    { "lat": 52.9331227, "lon": 5.0399594 },
+    { "lat": 52.9334948, "lon": 5.0406815 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "maxwidth": "3",
+    "name": "Rijksweg",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|merge_to_left",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 83065769,
+  "bounds": {
+    "minlat": 52.9379664,
+    "minlon": 5.0491178,
+    "maxlat": 52.9399328,
+    "maxlon": 5.0531394
+  },
+  "nodes": [
+    47642577,
+    12857796413,
+    6010366056,
+    47641984,
+    1247400971
+  ],
+  "geometry": [
+    { "lat": 52.9399328, "lon": 5.0531394 },
+    { "lat": 52.9398551, "lon": 5.0529908 },
+    { "lat": 52.9394260, "lon": 5.0521704 },
+    { "lat": 52.9389552, "lon": 5.0512339 },
+    { "lat": 52.9379664, "lon": 5.0491178 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "destination": "Amsterdam;Den Helder",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 83069033,
+  "bounds": {
+    "minlat": 52.9399328,
+    "minlon": 5.0531394,
+    "maxlat": 52.9434047,
+    "maxlon": 5.0597377
+  },
+  "nodes": [
+    966328964,
+    47642577
+  ],
+  "geometry": [
+    { "lat": 52.9434047, "lon": 5.0597377 },
+    { "lat": 52.9399328, "lon": 5.0531394 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "destination": "Amsterdam;Den Helder",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "130",
+    "maxspeed:type": "NL:motorway",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 83069561,
+  "bounds": {
+    "minlat": 53.0771020,
+    "minlon": 5.3489638,
+    "maxlat": 53.0784772,
+    "maxlon": 5.3516699
+  },
+  "nodes": [
+    47893643,
+    13541586651,
+    4998725299,
+    4998725300,
+    13541586650,
+    47891604
+  ],
+  "geometry": [
+    { "lat": 53.0784772, "lon": 5.3516699 },
+    { "lat": 53.0780740, "lon": 5.3509566 },
+    { "lat": 53.0777915, "lon": 5.3504264 },
+    { "lat": 53.0775125, "lon": 5.3498614 },
+    { "lat": 53.0772530, "lon": 5.3493050 },
+    { "lat": 53.0771020, "lon": 5.3489638 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "destination": "Amsterdam;Den Helder",
+    "hazard": "queues_likely",
+    "hazard:lanes": "||turn",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|right",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 83069562,
+  "bounds": {
+    "minlat": 53.0243307,
+    "minlon": 5.2144118,
+    "maxlat": 53.0712908,
+    "maxlon": 5.3171034
+  },
+  "nodes": [
+    12753842193,
+    966342252,
+    10743029260,
+    10743029269,
+    10743029276,
+    6514783163,
+    6514783161,
+    47874273,
+    1473260274,
+    10743029288,
+    47873757,
+    6514783166,
+    47872568,
+    10743029295,
+    6514783167,
+    47871231,
+    6514783169,
+    47870167,
+    10743068112,
+    10743068117,
+    10743068125,
+    47868383,
+    10743068151,
+    10743068155,
+    966328967,
+    47811968,
+    47793693,
+    47779988,
+    47779376,
+    47778102,
+    47777281,
+    6514783159,
+    4174504431,
+    4948894275
+  ],
+  "geometry": [
+    { "lat": 53.0712908, "lon": 5.3171034 },
+    { "lat": 53.0711103, "lon": 5.3159553 },
+    { "lat": 53.0707557, "lon": 5.3137449 },
+    { "lat": 53.0701825, "lon": 5.3101071 },
+    { "lat": 53.0690818, "lon": 5.3031308 },
+    { "lat": 53.0689743, "lon": 5.3024870 },
+    { "lat": 53.0688523, "lon": 5.3018115 },
+    { "lat": 53.0687350, "lon": 5.3012114 },
+    { "lat": 53.0685600, "lon": 5.3004264 },
+    { "lat": 53.0684271, "lon": 5.2998825 },
+    { "lat": 53.0682425, "lon": 5.2991923 },
+    { "lat": 53.0680606, "lon": 5.2985670 },
+    { "lat": 53.0678261, "lon": 5.2978220 },
+    { "lat": 53.0676583, "lon": 5.2973280 },
+    { "lat": 53.0674464, "lon": 5.2967549 },
+    { "lat": 53.0671821, "lon": 5.2960802 },
+    { "lat": 53.0669694, "lon": 5.2955760 },
+    { "lat": 53.0667223, "lon": 5.2950330 },
+    { "lat": 53.0664671, "lon": 5.2944971 },
+    { "lat": 53.0662225, "lon": 5.2940075 },
+    { "lat": 53.0659302, "lon": 5.2934421 },
+    { "lat": 53.0655339, "lon": 5.2926809 },
+    { "lat": 53.0624849, "lon": 5.2868442 },
+    { "lat": 53.0584996, "lon": 5.2792100 },
+    { "lat": 53.0517308, "lon": 5.2662218 },
+    { "lat": 53.0425227, "lon": 5.2485983 },
+    { "lat": 53.0342501, "lon": 5.2327880 },
+    { "lat": 53.0275055, "lon": 5.2199011 },
+    { "lat": 53.0268958, "lon": 5.2187750 },
+    { "lat": 53.0264370, "lon": 5.2180123 },
+    { "lat": 53.0254638, "lon": 5.2164478 },
+    { "lat": 53.0251437, "lon": 5.2159058 },
+    { "lat": 53.0247761, "lon": 5.2152584 },
+    { "lat": 53.0243307, "lon": 5.2144118 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "130",
+    "maxspeed:type": "NL:motorway",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 108802066,
+  "bounds": {
+    "minlat": 52.9373630,
+    "minlon": 5.0482488,
+    "maxlat": 52.9378433,
+    "maxlon": 5.0492771
+  },
+  "nodes": [
+    1247400997,
+    1247400905
+  ],
+  "geometry": [
+    { "lat": 52.9373630, "lon": 5.0482488 },
+    { "lat": 52.9378433, "lon": 5.0492771 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "maxwidth": "3",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 108802101,
+  "bounds": {
+    "minlat": 52.9359081,
+    "minlon": 5.0451358,
+    "maxlat": 52.9364044,
+    "maxlon": 5.0461840
+  },
+  "nodes": [
+    1247401162,
+    1247400939
+  ],
+  "geometry": [
+    { "lat": 52.9359081, "lon": 5.0451358 },
+    { "lat": 52.9364044, "lon": 5.0461840 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "maxwidth": "3",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 108802119,
+  "bounds": {
+    "minlat": 52.9365275,
+    "minlon": 5.0460268,
+    "maxlat": 52.9369992,
+    "maxlon": 5.0470396
+  },
+  "nodes": [
+    1247400913,
+    1247400978
+  ],
+  "geometry": [
+    { "lat": 52.9369992, "lon": 5.0470396 },
+    { "lat": 52.9365275, "lon": 5.0460268 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Li",
+    "destination": "Amsterdam;Den Helder",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 108802197,
+  "bounds": {
+    "minlat": 52.9369992,
+    "minlon": 5.0470396,
+    "maxlat": 52.9374934,
+    "maxlon": 5.0481021
+  },
+  "nodes": [
+    1247401051,
+    1247400913
+  ],
+  "geometry": [
+    { "lat": 52.9374934, "lon": 5.0481021 },
+    { "lat": 52.9369992, "lon": 5.0470396 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "destination": "Amsterdam;Den Helder",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 108802269,
+  "bounds": {
+    "minlat": 52.9374934,
+    "minlon": 5.0481021,
+    "maxlat": 52.9379664,
+    "maxlon": 5.0491178
+  },
+  "nodes": [
+    1247400971,
+    1247401051
+  ],
+  "geometry": [
+    { "lat": 52.9379664, "lon": 5.0491178 },
+    { "lat": 52.9374934, "lon": 5.0481021 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Li",
+    "destination": "Amsterdam;Den Helder",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 108802300,
+  "bounds": {
+    "minlat": 52.9368775,
+    "minlon": 5.0472043,
+    "maxlat": 52.9373630,
+    "maxlon": 5.0482488
+  },
+  "nodes": [
+    1247401132,
+    1247400997
+  ],
+  "geometry": [
+    { "lat": 52.9368775, "lon": 5.0472043 },
+    { "lat": 52.9373630, "lon": 5.0482488 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "maxwidth": "3",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 108802319,
+  "bounds": {
+    "minlat": 52.9355591,
+    "minlon": 5.0439637,
+    "maxlat": 52.9360248,
+    "maxlon": 5.0449649
+  },
+  "nodes": [
+    1247400929,
+    1247400995
+  ],
+  "geometry": [
+    { "lat": 52.9360248, "lon": 5.0449649 },
+    { "lat": 52.9355591, "lon": 5.0439637 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Li",
+    "destination": "Amsterdam;Den Helder",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 108802382,
+  "bounds": {
+    "minlat": 52.9354287,
+    "minlon": 5.0441088,
+    "maxlat": 52.9359081,
+    "maxlon": 5.0451358
+  },
+  "nodes": [
+    1247400960,
+    1247401162
+  ],
+  "geometry": [
+    { "lat": 52.9354287, "lon": 5.0441088 },
+    { "lat": 52.9359081, "lon": 5.0451358 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "maxwidth": "3",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 108802455,
+  "bounds": {
+    "minlat": 52.9378433,
+    "minlon": 5.0492771,
+    "maxlat": 52.9416266,
+    "maxlon": 5.0566050
+  },
+  "nodes": [
+    1247400905,
+    47641789,
+    12857796423,
+    12857796427,
+    1322977276
+  ],
+  "geometry": [
+    { "lat": 52.9378433, "lon": 5.0492771 },
+    { "lat": 52.9385507, "lon": 5.0506975 },
+    { "lat": 52.9394147, "lon": 5.0523569 },
+    { "lat": 52.9400144, "lon": 5.0535086 },
+    { "lat": 52.9416266, "lon": 5.0566050 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "maxwidth": "3",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 108802623,
+  "bounds": {
+    "minlat": 52.9360248,
+    "minlon": 5.0449649,
+    "maxlat": 52.9365275,
+    "maxlon": 5.0460268
+  },
+  "nodes": [
+    1247400978,
+    1247400929
+  ],
+  "geometry": [
+    { "lat": 52.9365275, "lon": 5.0460268 },
+    { "lat": 52.9360248, "lon": 5.0449649 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "destination": "Amsterdam;Den Helder",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 108802753,
+  "bounds": {
+    "minlat": 52.9347284,
+    "minlon": 5.0422048,
+    "maxlat": 52.9355591,
+    "maxlon": 5.0439637
+  },
+  "nodes": [
+    1247400995,
+    47637919,
+    5715695307,
+    5715695312,
+    243687279
+  ],
+  "geometry": [
+    { "lat": 52.9355591, "lon": 5.0439637 },
+    { "lat": 52.9353932, "lon": 5.0436160 },
+    { "lat": 52.9350256, "lon": 5.0428358 },
+    { "lat": 52.9347948, "lon": 5.0423457 },
+    { "lat": 52.9347284, "lon": 5.0422048 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 108802903,
+  "bounds": {
+    "minlat": 52.9364044,
+    "minlon": 5.0461840,
+    "maxlat": 52.9368775,
+    "maxlon": 5.0472043
+  },
+  "nodes": [
+    1247400939,
+    1247401132
+  ],
+  "geometry": [
+    { "lat": 52.9364044, "lon": 5.0461840 },
+    { "lat": 52.9368775, "lon": 5.0472043 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "maxwidth": "3",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 117425824,
+  "bounds": {
+    "minlat": 53.0734055,
+    "minlon": 5.3311808,
+    "maxlat": 53.0735031,
+    "maxlon": 5.3324918
+  },
+  "nodes": [
+    4221349933,
+    5920450808,
+    5920450807,
+    47884109,
+    5920450806,
+    966328962,
+    1803089344
+  ],
+  "geometry": [
+    { "lat": 53.0734055, "lon": 5.3311808 },
+    { "lat": 53.0734471, "lon": 5.3314196 },
+    { "lat": 53.0734684, "lon": 5.3315728 },
+    { "lat": 53.0734843, "lon": 5.3317543 },
+    { "lat": 53.0734954, "lon": 5.3319337 },
+    { "lat": 53.0735008, "lon": 5.3321234 },
+    { "lat": 53.0735031, "lon": 5.3324918 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "carriageway_ref:backward": "Li",
+    "change:lanes": "no|no",
+    "destination": "Groningen;Leeuwarden",
+    "hazard": "queues_likely",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 117425825,
+  "bounds": {
+    "minlat": 53.0253344,
+    "minlon": 5.2164835,
+    "maxlat": 53.0671169,
+    "maxlon": 5.2961868
+  },
+  "nodes": [
+    47777333,
+    47778750,
+    47779284,
+    47780390,
+    47793072,
+    47793260,
+    47811770,
+    966328985,
+    10743068154,
+    10743068150,
+    47868989,
+    10743068126,
+    10743068118,
+    10743068113,
+    10743068107,
+    6514783170,
+    47871511
+  ],
+  "geometry": [
+    { "lat": 53.0253344, "lon": 5.2164835 },
+    { "lat": 53.0263365, "lon": 5.2180797 },
+    { "lat": 53.0268189, "lon": 5.2188889 },
+    { "lat": 53.0271115, "lon": 5.2194063 },
+    { "lat": 53.0339408, "lon": 5.2324489 },
+    { "lat": 53.0349087, "lon": 5.2342913 },
+    { "lat": 53.0424522, "lon": 5.2487150 },
+    { "lat": 53.0516656, "lon": 5.2663492 },
+    { "lat": 53.0584336, "lon": 5.2793083 },
+    { "lat": 53.0624196, "lon": 5.2869408 },
+    { "lat": 53.0654615, "lon": 5.2927710 },
+    { "lat": 53.0658586, "lon": 5.2935356 },
+    { "lat": 53.0661561, "lon": 5.2941113 },
+    { "lat": 53.0663954, "lon": 5.2945901 },
+    { "lat": 53.0666496, "lon": 5.2951171 },
+    { "lat": 53.0668978, "lon": 5.2956701 },
+    { "lat": 53.0671169, "lon": 5.2961868 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "destination": "Groningen;Leeuwarden",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "130",
+    "maxspeed:type": "NL:motorway",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 117425826,
+  "bounds": {
+    "minlat": 52.9326073,
+    "minlon": 5.0381878,
+    "maxlat": 52.9336581,
+    "maxlon": 5.0399382
+  },
+  "nodes": [
+    47634353,
+    3799277887,
+    3282746142,
+    47632661
+  ],
+  "geometry": [
+    { "lat": 52.9336581, "lon": 5.0399382 },
+    { "lat": 52.9332812, "lon": 5.0392255 },
+    { "lat": 52.9332518, "lon": 5.0391708 },
+    { "lat": 52.9326073, "lon": 5.0381878 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "name": "Rijksweg",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|slight_right",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 117425827,
+  "bounds": {
+    "minlat": 52.9665029,
+    "minlon": 5.1038440,
+    "maxlat": 52.9715438,
+    "maxlon": 5.1134484
+  },
+  "nodes": [
+    966328995,
+    966328994,
+    290031541
+  ],
+  "geometry": [
+    { "lat": 52.9665029, "lon": 5.1038440 },
+    { "lat": 52.9690462, "lon": 5.1086421 },
+    { "lat": 52.9715438, "lon": 5.1134484 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 117425828,
+  "bounds": {
+    "minlat": 52.9416266,
+    "minlon": 5.0566050,
+    "maxlat": 52.9629216,
+    "maxlon": 5.0970419
+  },
+  "nodes": [
+    1322977276,
+    11807081077,
+    5761685925,
+    4788274371,
+    1322977279,
+    1322977252
+  ],
+  "geometry": [
+    { "lat": 52.9416266, "lon": 5.0566050 },
+    { "lat": 52.9455101, "lon": 5.0639583 },
+    { "lat": 52.9494292, "lon": 5.0714064 },
+    { "lat": 52.9504624, "lon": 5.0733719 },
+    { "lat": 52.9609421, "lon": 5.0933000 },
+    { "lat": 52.9629216, "lon": 5.0970419 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "130",
+    "maxspeed:type": "NL:motorway",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 141775883,
+  "bounds": {
+    "minlat": 52.9730274,
+    "minlon": 5.1160526,
+    "maxlat": 53.0170778,
+    "maxlon": 5.2005551
+  },
+  "nodes": [
+    47763284,
+    5584896663,
+    4174504423,
+    47762238,
+    47761668,
+    3126149737,
+    47760701,
+    47748200,
+    47739314,
+    47734716,
+    9373518908,
+    10742999272,
+    290031540,
+    12969641394,
+    12969620164,
+    4948894278
+  ],
+  "geometry": [
+    { "lat": 53.0170778, "lon": 5.2005551 },
+    { "lat": 53.0166599, "lon": 5.1997307 },
+    { "lat": 53.0162750, "lon": 5.1989177 },
+    { "lat": 53.0156844, "lon": 5.1975699 },
+    { "lat": 53.0152278, "lon": 5.1965278 },
+    { "lat": 53.0149357, "lon": 5.1958868 },
+    { "lat": 53.0145280, "lon": 5.1951352 },
+    { "lat": 53.0064587, "lon": 5.1797284 },
+    { "lat": 53.0023031, "lon": 5.1717563 },
+    { "lat": 52.9994861, "lon": 5.1664293 },
+    { "lat": 52.9923782, "lon": 5.1528856 },
+    { "lat": 52.9906681, "lon": 5.1496223 },
+    { "lat": 52.9784032, "lon": 5.1262747 },
+    { "lat": 52.9762789, "lon": 5.1222322 },
+    { "lat": 52.9741557, "lon": 5.1181991 },
+    { "lat": 52.9730274, "lon": 5.1160526 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "130",
+    "maxspeed:type": "NL:motorway",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 141775886,
+  "bounds": {
+    "minlat": 53.0743116,
+    "minlon": 5.3360702,
+    "maxlat": 53.0743776,
+    "maxlon": 5.3365482
+  },
+  "nodes": [
+    5524897004,
+    1803089369
+  ],
+  "geometry": [
+    { "lat": 53.0743776, "lon": 5.3365482 },
+    { "lat": 53.0743116, "lon": 5.3360702 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "destination": "Amsterdam;Den Helder",
+    "hazard": "queues_likely",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 141775889,
+  "bounds": {
+    "minlat": 53.0735723,
+    "minlon": 5.3341533,
+    "maxlat": 53.0736445,
+    "maxlon": 5.3346031
+  },
+  "nodes": [
+    13541764797,
+    243692440,
+    4337578996,
+    13541903604
+  ],
+  "geometry": [
+    { "lat": 53.0735723, "lon": 5.3341533 },
+    { "lat": 53.0736205, "lon": 5.3344536 },
+    { "lat": 53.0736303, "lon": 5.3345171 },
+    { "lat": 53.0736445, "lon": 5.3346031 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "carriageway_ref:backward": "Li",
+    "change:lanes": "no|no",
+    "destination": "Groningen;Leeuwarden",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 141775890,
+  "bounds": {
+    "minlat": 53.0705428,
+    "minlon": 5.3129993,
+    "maxlat": 53.0721335,
+    "maxlon": 5.3231237
+  },
+  "nodes": [
+    4337589786,
+    10743029261,
+    966342231,
+    1322977231
+  ],
+  "geometry": [
+    { "lat": 53.0705428, "lon": 5.3129993 },
+    { "lat": 53.0706698, "lon": 5.3137869 },
+    { "lat": 53.0709943, "lon": 5.3158748 },
+    { "lat": 53.0721335, "lon": 5.3231237 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "destination": "Groningen;Leeuwarden",
+    "hazard": "queues_likely",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 141776242,
+  "bounds": {
+    "minlat": 52.9345801,
+    "minlon": 5.0418907,
+    "maxlat": 52.9347284,
+    "maxlon": 5.0422048
+  },
+  "nodes": [
+    243687279,
+    4337572473,
+    4170418092
+  ],
+  "geometry": [
+    { "lat": 52.9347284, "lon": 5.0422048 },
+    { "lat": 52.9347124, "lon": 5.0421709 },
+    { "lat": 52.9345801, "lon": 5.0418907 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 141776244,
+  "bounds": {
+    "minlat": 52.9338940,
+    "minlon": 5.0415233,
+    "maxlat": 52.9340002,
+    "maxlon": 5.0417530
+  },
+  "nodes": [
+    243687282,
+    4337572472,
+    4170418089
+  ],
+  "geometry": [
+    { "lat": 52.9338940, "lon": 5.0415233 },
+    { "lat": 52.9339084, "lon": 5.0415540 },
+    { "lat": 52.9340002, "lon": 5.0417530 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "maxwidth": "3",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 416222542,
+  "bounds": {
+    "minlat": 52.9340002,
+    "minlon": 5.0417530,
+    "maxlat": 52.9342559,
+    "maxlon": 5.0422935
+  },
+  "nodes": [
+    4170418089,
+    4170418090
+  ],
+  "geometry": [
+    { "lat": 52.9340002, "lon": 5.0417530 },
+    { "lat": 52.9342559, "lon": 5.0422935 }
+  ],
+  "tags": {
+    "bridge": "movable",
+    "bridge:movable": "swing",
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "maxwidth": "3",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 416222543,
+  "bounds": {
+    "minlat": 52.9342559,
+    "minlon": 5.0422935,
+    "maxlat": 52.9343647,
+    "maxlon": 5.0425345
+  },
+  "nodes": [
+    4170418090,
+    243687281
+  ],
+  "geometry": [
+    { "lat": 52.9342559, "lon": 5.0422935 },
+    { "lat": 52.9343647, "lon": 5.0425345 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "maxwidth": "3",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 416222544,
+  "bounds": {
+    "minlat": 52.9343208,
+    "minlon": 5.0413382,
+    "maxlat": 52.9345801,
+    "maxlon": 5.0418907
+  },
+  "nodes": [
+    4170418092,
+    4170418091
+  ],
+  "geometry": [
+    { "lat": 52.9345801, "lon": 5.0418907 },
+    { "lat": 52.9343208, "lon": 5.0413382 }
+  ],
+  "tags": {
+    "bridge": "movable",
+    "bridge:movable": "swing",
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 416222545,
+  "bounds": {
+    "minlat": 52.9342201,
+    "minlon": 5.0411235,
+    "maxlat": 52.9343208,
+    "maxlon": 5.0413382
+  },
+  "nodes": [
+    4170418091,
+    243687280
+  ],
+  "geometry": [
+    { "lat": 52.9343208, "lon": 5.0413382 },
+    { "lat": 52.9342201, "lon": 5.0411235 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 422396320,
+  "bounds": {
+    "minlat": 53.0732204,
+    "minlon": 5.3299731,
+    "maxlat": 53.0734055,
+    "maxlon": 5.3311808
+  },
+  "nodes": [
+    966328978,
+    4221349933
+  ],
+  "geometry": [
+    { "lat": 53.0732204, "lon": 5.3299731 },
+    { "lat": 53.0734055, "lon": 5.3311808 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Re",
+    "carriageway_ref:backward": "Li",
+    "change:lanes": "no|no",
+    "destination": "Groningen;Leeuwarden",
+    "hazard": "queues_likely",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 422396321,
+  "bounds": {
+    "minlat": 53.0729574,
+    "minlon": 5.3273990,
+    "maxlat": 53.0731400,
+    "maxlon": 5.3285913
+  },
+  "nodes": [
+    4221349924,
+    966328970
+  ],
+  "geometry": [
+    { "lat": 53.0731400, "lon": 5.3285913 },
+    { "lat": 53.0729574, "lon": 5.3273990 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Li",
+    "carriageway_ref:backward": "Re",
+    "change:lanes": "no|no",
+    "destination": "Amsterdam;Den Helder",
+    "hazard": "side_winds",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 422396322,
+  "bounds": {
+    "minlat": 53.0728221,
+    "minlon": 5.3274500,
+    "maxlat": 53.0730093,
+    "maxlon": 5.3286389
+  },
+  "nodes": [
+    47883399,
+    4221349922
+  ],
+  "geometry": [
+    { "lat": 53.0728221, "lon": 5.3274500 },
+    { "lat": 53.0730093, "lon": 5.3286389 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Re",
+    "carriageway_ref:backward": "Li",
+    "change:lanes": "no|no",
+    "destination": "Groningen;Leeuwarden",
+    "hazard": "queues_likely",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 422396323,
+  "bounds": {
+    "minlat": 53.0733482,
+    "minlon": 5.3299129,
+    "maxlat": 53.0735448,
+    "maxlon": 5.3311380
+  },
+  "nodes": [
+    4221349935,
+    47883893
+  ],
+  "geometry": [
+    { "lat": 53.0735448, "lon": 5.3311380 },
+    { "lat": 53.0733482, "lon": 5.3299129 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Li",
+    "carriageway_ref:backward": "Re",
+    "change:lanes": "no|no",
+    "destination": "Amsterdam;Den Helder",
+    "hazard": "side_winds",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 422396324,
+  "bounds": {
+    "minlat": 53.0731400,
+    "minlon": 5.3285913,
+    "maxlat": 53.0733482,
+    "maxlon": 5.3299129
+  },
+  "nodes": [
+    47883893,
+    4221349924
+  ],
+  "geometry": [
+    { "lat": 53.0733482, "lon": 5.3299129 },
+    { "lat": 53.0731400, "lon": 5.3285913 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "carriageway_ref:backward": "Re",
+    "change:lanes": "no|no",
+    "destination": "Amsterdam;Den Helder",
+    "hazard": "side_winds",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 422396325,
+  "bounds": {
+    "minlat": 53.0722968,
+    "minlon": 5.3241450,
+    "maxlat": 53.0724889,
+    "maxlon": 5.3253799
+  },
+  "nodes": [
+    5920450809,
+    5522393230,
+    13541764774
+  ],
+  "geometry": [
+    { "lat": 53.0722968, "lon": 5.3241450 },
+    { "lat": 53.0723962, "lon": 5.3247983 },
+    { "lat": 53.0724889, "lon": 5.3253799 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "destination": "Groningen;Leeuwarden",
+    "hazard": "queues_likely",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 422396326,
+  "bounds": {
+    "minlat": 53.0730093,
+    "minlon": 5.3286389,
+    "maxlat": 53.0732204,
+    "maxlon": 5.3299731
+  },
+  "nodes": [
+    4221349922,
+    966328978
+  ],
+  "geometry": [
+    { "lat": 53.0730093, "lon": 5.3286389 },
+    { "lat": 53.0732204, "lon": 5.3299731 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "carriageway_ref:backward": "Li",
+    "change:lanes": "no|no",
+    "destination": "Groningen;Leeuwarden",
+    "hazard": "queues_likely",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 435867323,
+  "bounds": {
+    "minlat": 53.0745312,
+    "minlon": 5.3377222,
+    "maxlat": 53.0749836,
+    "maxlon": 5.3414246
+  },
+  "nodes": [
+    47886876,
+    13541764773,
+    13541586649,
+    5524897003,
+    12105150706,
+    1551855412
+  ],
+  "geometry": [
+    { "lat": 53.0749836, "lon": 5.3414246 },
+    { "lat": 53.0749290, "lon": 5.3410460 },
+    { "lat": 53.0748799, "lon": 5.3406784 },
+    { "lat": 53.0747754, "lon": 5.3398530 },
+    { "lat": 53.0746408, "lon": 5.3386420 },
+    { "lat": 53.0745312, "lon": 5.3377222 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "destination": "Amsterdam;Den Helder",
+    "hazard": "queues_likely",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 435867325,
+  "bounds": {
+    "minlat": 53.0740410,
+    "minlon": 5.3371443,
+    "maxlat": 53.0741905,
+    "maxlon": 5.3381142
+  },
+  "nodes": [
+    4337589788,
+    4998725306,
+    1551855402
+  ],
+  "geometry": [
+    { "lat": 53.0740410, "lon": 5.3371443 },
+    { "lat": 53.0741131, "lon": 5.3376124 },
+    { "lat": 53.0741905, "lon": 5.3381142 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "carriageway_ref:backward": "Li",
+    "destination": "Groningen;Leeuwarden",
+    "hazard:backward": "queues_likely",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "100",
+    "maxspeed:backward": "70",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:backward": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|slight_right",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 435867326,
+  "bounds": {
+    "minlat": 53.0724783,
+    "minlon": 5.3245809,
+    "maxlat": 53.0727489,
+    "maxlon": 5.3261633
+  },
+  "nodes": [
+    5522393231,
+    5522393233,
+    12753842199
+  ],
+  "geometry": [
+    { "lat": 53.0727489, "lon": 5.3261633 },
+    { "lat": 53.0725300, "lon": 5.3248718 },
+    { "lat": 53.0724783, "lon": 5.3245809 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "change:lanes": "no|no",
+    "destination": "Amsterdam;Den Helder",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 464431597,
+  "bounds": {
+    "minlat": 52.9629216,
+    "minlon": 5.0970419,
+    "maxlat": 52.9653083,
+    "maxlon": 5.1015844
+  },
+  "nodes": [
+    1322977252,
+    4948894279
+  ],
+  "geometry": [
+    { "lat": 52.9629216, "lon": 5.0970419 },
+    { "lat": 52.9653083, "lon": 5.1015844 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 490475022,
+  "bounds": {
+    "minlat": 53.0209621,
+    "minlon": 5.2082462,
+    "maxlat": 53.0238731,
+    "maxlon": 5.2137624
+  },
+  "nodes": [
+    47770991,
+    47774623
+  ],
+  "geometry": [
+    { "lat": 53.0209621, "lon": 5.2082462 },
+    { "lat": 53.0238731, "lon": 5.2137624 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "130",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 490475023,
+  "bounds": {
+    "minlat": 53.0197104,
+    "minlon": 5.2058424,
+    "maxlat": 53.0203121,
+    "maxlon": 5.2069992
+  },
+  "nodes": [
+    4826584270,
+    9303738304
+  ],
+  "geometry": [
+    { "lat": 53.0197104, "lon": 5.2058424 },
+    { "lat": 53.0203121, "lon": 5.2069992 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "no",
+    "maxspeed": "130",
+    "maxspeed:lanes": "||90",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|slight_right",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 490475024,
+  "bounds": {
+    "minlat": 53.0238731,
+    "minlon": 5.2137624,
+    "maxlat": 53.0253344,
+    "maxlon": 5.2164835
+  },
+  "nodes": [
+    47774623,
+    4174504430,
+    6514783160,
+    47777333
+  ],
+  "geometry": [
+    { "lat": 53.0238731, "lon": 5.2137624 },
+    { "lat": 53.0247132, "lon": 5.2154106 },
+    { "lat": 53.0250198, "lon": 5.2159495 },
+    { "lat": 53.0253344, "lon": 5.2164835 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "destination": "Groningen;Leeuwarden",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "no",
+    "maxspeed": "130",
+    "maxspeed:type": "NL:motorway",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|merge_to_left"
+  }
+},
+{
+  "type": "way",
+  "id": 496455249,
+  "bounds": {
+    "minlat": 53.0970786,
+    "minlon": 5.3917581,
+    "maxlat": 53.0972323,
+    "maxlon": 5.3954042
+  },
+  "nodes": [
+    47938611,
+    13541647021,
+    13541647022,
+    13541647020,
+    4881585168,
+    13541647019,
+    13541647023,
+    47938100
+  ],
+  "geometry": [
+    { "lat": 53.0972323, "lon": 5.3954042 },
+    { "lat": 53.0972257, "lon": 5.3947915 },
+    { "lat": 53.0972142, "lon": 5.3942763 },
+    { "lat": 53.0971944, "lon": 5.3937283 },
+    { "lat": 53.0971699, "lon": 5.3931867 },
+    { "lat": 53.0971427, "lon": 5.3926827 },
+    { "lat": 53.0971196, "lon": 5.3923283 },
+    { "lat": 53.0970786, "lon": 5.3917581 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|slight_right",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 496455252,
+  "bounds": {
+    "minlat": 53.0867162,
+    "minlon": 5.3659913,
+    "maxlat": 53.0883880,
+    "maxlon": 5.3688299
+  },
+  "nodes": [
+    4881585172,
+    47913627,
+    4881585173
+  ],
+  "geometry": [
+    { "lat": 53.0867162, "lon": 5.3659913 },
+    { "lat": 53.0874234, "lon": 5.3672136 },
+    { "lat": 53.0883880, "lon": 5.3688299 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "destination": "Groningen;Leeuwarden",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|slight_right",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 496455253,
+  "bounds": {
+    "minlat": 53.0883880,
+    "minlon": 5.3688299,
+    "maxlat": 53.0894475,
+    "maxlon": 5.3706186
+  },
+  "nodes": [
+    4881585173,
+    47920341
+  ],
+  "geometry": [
+    { "lat": 53.0883880, "lon": 5.3688299 },
+    { "lat": 53.0894475, "lon": 5.3706186 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "destination": "Groningen;Leeuwarden",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "4",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|slight_right|slight_right",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 504773512,
+  "bounds": {
+    "minlat": 53.0170778,
+    "minlon": 5.2005551,
+    "maxlat": 53.0183973,
+    "maxlon": 5.2030877
+  },
+  "nodes": [
+    1551857762,
+    3126149740,
+    47763284
+  ],
+  "geometry": [
+    { "lat": 53.0183973, "lon": 5.2030877 },
+    { "lat": 53.0173158, "lon": 5.2010313 },
+    { "lat": 53.0170778, "lon": 5.2005551 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "no",
+    "maxspeed": "130",
+    "maxspeed:type": "NL:motorway",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|merge_to_left"
+  }
+},
+{
+  "type": "way",
+  "id": 504773516,
+  "bounds": {
+    "minlat": 53.0183973,
+    "minlon": 5.2030877,
+    "maxlat": 53.0232649,
+    "maxlon": 5.2123750
+  },
+  "nodes": [
+    1551855394,
+    47770295,
+    1551857762
+  ],
+  "geometry": [
+    { "lat": 53.0232649, "lon": 5.2123750 },
+    { "lat": 53.0207315, "lon": 5.2075410 },
+    { "lat": 53.0183973, "lon": 5.2030877 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "130",
+    "maxspeed:type": "NL:motorway",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 504773519,
+  "bounds": {
+    "minlat": 53.0232649,
+    "minlon": 5.2123750,
+    "maxlat": 53.0243307,
+    "maxlon": 5.2144118
+  },
+  "nodes": [
+    4948894275,
+    1551855394
+  ],
+  "geometry": [
+    { "lat": 53.0243307, "lon": 5.2144118 },
+    { "lat": 53.0232649, "lon": 5.2123750 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "no",
+    "maxspeed": "130",
+    "maxspeed:type": "NL:motorway",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|slight_right"
+  }
+},
+{
+  "type": "way",
+  "id": 504773523,
+  "bounds": {
+    "minlat": 52.9642079,
+    "minlon": 5.0992700,
+    "maxlat": 52.9668389,
+    "maxlon": 5.1042627
+  },
+  "nodes": [
+    47686396,
+    4948894276
+  ],
+  "geometry": [
+    { "lat": 52.9668389, "lon": 5.1042627 },
+    { "lat": 52.9642079, "lon": 5.0992700 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "130",
+    "maxspeed:type": "NL:motorway",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|merge_to_left"
+  }
+},
+{
+  "type": "way",
+  "id": 504773526,
+  "bounds": {
+    "minlat": 52.9715364,
+    "minlon": 5.1132259,
+    "maxlat": 52.9730274,
+    "maxlon": 5.1160526
+  },
+  "nodes": [
+    4948894278,
+    47693607
+  ],
+  "geometry": [
+    { "lat": 52.9730274, "lon": 5.1160526 },
+    { "lat": 52.9715364, "lon": 5.1132259 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "no",
+    "maxspeed": "130",
+    "maxspeed:type": "NL:motorway",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|slight_right"
+  }
+},
+{
+  "type": "way",
+  "id": 504773530,
+  "bounds": {
+    "minlat": 52.9653083,
+    "minlon": 5.1015844,
+    "maxlat": 52.9661562,
+    "maxlon": 5.1031878
+  },
+  "nodes": [
+    4948894279,
+    12969620167
+  ],
+  "geometry": [
+    { "lat": 52.9653083, "lon": 5.1015844 },
+    { "lat": 52.9661562, "lon": 5.1031878 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|slight_right",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 504773533,
+  "bounds": {
+    "minlat": 52.9740972,
+    "minlon": 5.1183077,
+    "maxlat": 53.0197104,
+    "maxlon": 5.2058424
+  },
+  "nodes": [
+    12969620163,
+    12969641393,
+    47703965,
+    10742999271,
+    9373518907,
+    47734535,
+    47739263,
+    47747767,
+    47760645,
+    47761315,
+    47762255,
+    4174504422,
+    47763802,
+    4174504424,
+    4826584270
+  ],
+  "geometry": [
+    { "lat": 52.9740972, "lon": 5.1183077 },
+    { "lat": 52.9762267, "lon": 5.1223597 },
+    { "lat": 52.9783433, "lon": 5.1263818 },
+    { "lat": 52.9905958, "lon": 5.1497111 },
+    { "lat": 52.9923018, "lon": 5.1529654 },
+    { "lat": 52.9994211, "lon": 5.1665323 },
+    { "lat": 53.0022358, "lon": 5.1719339 },
+    { "lat": 53.0062651, "lon": 5.1795845 },
+    { "lat": 53.0144378, "lon": 5.1951873 },
+    { "lat": 53.0151084, "lon": 5.1965922 },
+    { "lat": 53.0156522, "lon": 5.1978287 },
+    { "lat": 53.0161789, "lon": 5.1990041 },
+    { "lat": 53.0167559, "lon": 5.2002239 },
+    { "lat": 53.0175675, "lon": 5.2018037 },
+    { "lat": 53.0197104, "lon": 5.2058424 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "130",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 510879566,
+  "bounds": {
+    "minlat": 53.0784772,
+    "minlon": 5.3516699,
+    "maxlat": 53.0797362,
+    "maxlon": 5.3538018
+  },
+  "nodes": [
+    47896521,
+    5524910696,
+    47893643
+  ],
+  "geometry": [
+    { "lat": 53.0797362, "lon": 5.3538018 },
+    { "lat": 53.0787449, "lon": 5.3521258 },
+    { "lat": 53.0784772, "lon": 5.3516699 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "destination": "Amsterdam;Den Helder",
+    "hazard": "queues_likely",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 575531752,
+  "bounds": {
+    "minlat": 53.0740588,
+    "minlon": 5.3344459,
+    "maxlat": 53.0740841,
+    "maxlon": 5.3346128
+  },
+  "nodes": [
+    5522417380,
+    13541903602
+  ],
+  "geometry": [
+    { "lat": 53.0740841, "lon": 5.3346128 },
+    { "lat": 53.0740588, "lon": 5.3344459 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Li",
+    "carriageway_ref:backward": "Re",
+    "change:lanes": "no|no",
+    "destination": "Amsterdam;Den Helder",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 575531756,
+  "bounds": {
+    "minlat": 53.0740841,
+    "minlon": 5.3346128,
+    "maxlat": 53.0741899,
+    "maxlon": 5.3352844
+  },
+  "nodes": [
+    5522417379,
+    5522417380
+  ],
+  "geometry": [
+    { "lat": 53.0741899, "lon": 5.3352844 },
+    { "lat": 53.0740841, "lon": 5.3346128 }
+  ],
+  "tags": {
+    "bridge": "movable",
+    "bridge:movable": "swing",
+    "carriageway_ref": "Li",
+    "carriageway_ref:backward": "Re",
+    "change:lanes": "no|no",
+    "destination": "Amsterdam;Den Helder",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 575531768,
+  "bounds": {
+    "minlat": 53.0736765,
+    "minlon": 5.3348104,
+    "maxlat": 53.0737767,
+    "maxlon": 5.3354481
+  },
+  "nodes": [
+    5522417375,
+    5522417374
+  ],
+  "geometry": [
+    { "lat": 53.0736765, "lon": 5.3348104 },
+    { "lat": 53.0737767, "lon": 5.3354481 }
+  ],
+  "tags": {
+    "bridge": "movable",
+    "bridge:movable": "swing",
+    "carriageway_ref": "Re",
+    "carriageway_ref:backward": "Li",
+    "change:lanes": "no|no",
+    "destination": "Groningen;Leeuwarden",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 575882537,
+  "bounds": {
+    "minlat": 53.0744155,
+    "minlon": 5.3368188,
+    "maxlat": 53.0745312,
+    "maxlon": 5.3377222
+  },
+  "nodes": [
+    1551855412,
+    13541586654,
+    13541586655,
+    13542003353
+  ],
+  "geometry": [
+    { "lat": 53.0745312, "lon": 5.3377222 },
+    { "lat": 53.0744925, "lon": 5.3373993 },
+    { "lat": 53.0744651, "lon": 5.3371771 },
+    { "lat": 53.0744155, "lon": 5.3368188 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "destination": "Amsterdam;Den Helder",
+    "hazard": "queues_likely",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|merge_to_left",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 575882539,
+  "bounds": {
+    "minlat": 53.0739033,
+    "minlon": 5.3362566,
+    "maxlat": 53.0740410,
+    "maxlon": 5.3371443
+  },
+  "nodes": [
+    1803089359,
+    5524897006,
+    4337589788
+  ],
+  "geometry": [
+    { "lat": 53.0739033, "lon": 5.3362566 },
+    { "lat": 53.0739488, "lon": 5.3365384 },
+    { "lat": 53.0740410, "lon": 5.3371443 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "carriageway_ref:backward": "Li",
+    "destination": "Groningen;Leeuwarden",
+    "hazard:backward": "queues_likely",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|slight_right",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 575884542,
+  "bounds": {
+    "minlat": 53.0763668,
+    "minlon": 5.3470785,
+    "maxlat": 53.0771020,
+    "maxlon": 5.3489638
+  },
+  "nodes": [
+    47891604,
+    4857635505,
+    6515138682,
+    13541586652,
+    4857635501
+  ],
+  "geometry": [
+    { "lat": 53.0771020, "lon": 5.3489638 },
+    { "lat": 53.0768835, "lon": 5.3484456 },
+    { "lat": 53.0767013, "lon": 5.3479863 },
+    { "lat": 53.0765340, "lon": 5.3475420 },
+    { "lat": 53.0763668, "lon": 5.3470785 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "change:lanes": "yes|not_right|no",
+    "destination": "Amsterdam;Den Helder",
+    "hazard": "queues_likely",
+    "hazard:lanes": "||turn",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|right",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 575884547,
+  "bounds": {
+    "minlat": 53.0747990,
+    "minlon": 5.3419043,
+    "maxlat": 53.0752986,
+    "maxlon": 5.3442358
+  },
+  "nodes": [
+    47886255,
+    47886638,
+    47886991,
+    1551855430
+  ],
+  "geometry": [
+    { "lat": 53.0747990, "lon": 5.3419043 },
+    { "lat": 53.0748943, "lon": 5.3424001 },
+    { "lat": 53.0750383, "lon": 5.3431058 },
+    { "lat": 53.0752986, "lon": 5.3442358 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "destination": "Groningen;Leeuwarden",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|merge_to_left"
+  }
+},
+{
+  "type": "way",
+  "id": 582650027,
+  "bounds": {
+    "minlat": 53.0959894,
+    "minlon": 5.3954042,
+    "maxlat": 53.0972337,
+    "maxlon": 5.4069340
+  },
+  "nodes": [
+    8722771245,
+    6515177009,
+    1496547422,
+    47937078,
+    47937691,
+    6515170729,
+    6515170730,
+    47938248,
+    47938529,
+    6515170732,
+    47938621,
+    4881585167,
+    47938611
+  ],
+  "geometry": [
+    { "lat": 53.0959894, "lon": 5.4069340 },
+    { "lat": 53.0960071, "lon": 5.4068433 },
+    { "lat": 53.0964320, "lon": 5.4046168 },
+    { "lat": 53.0966945, "lon": 5.4030479 },
+    { "lat": 53.0968892, "lon": 5.4015484 },
+    { "lat": 53.0969673, "lon": 5.4008412 },
+    { "lat": 53.0970367, "lon": 5.4001208 },
+    { "lat": 53.0970918, "lon": 5.3995161 },
+    { "lat": 53.0971587, "lon": 5.3984759 },
+    { "lat": 53.0972025, "lon": 5.3975657 },
+    { "lat": 53.0972246, "lon": 5.3967139 },
+    { "lat": 53.0972337, "lon": 5.3957164 },
+    { "lat": 53.0972323, "lon": 5.3954042 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "destination": "Zurich;Den Helder;Amsterdam",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 584236021,
+  "bounds": {
+    "minlat": 52.9334948,
+    "minlon": 5.0406815,
+    "maxlat": 52.9338940,
+    "maxlon": 5.0415233
+  },
+  "nodes": [
+    3799277883,
+    966313483,
+    4337572471,
+    9197346982,
+    243687282
+  ],
+  "geometry": [
+    { "lat": 52.9334948, "lon": 5.0406815 },
+    { "lat": 52.9335818, "lon": 5.0408746 },
+    { "lat": 52.9337462, "lon": 5.0412128 },
+    { "lat": 52.9337834, "lon": 5.0412910 },
+    { "lat": 52.9338940, "lon": 5.0415233 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "maxwidth": "3",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 584236023,
+  "bounds": {
+    "minlat": 52.9233359,
+    "minlon": 5.0353333,
+    "maxlat": 52.9243530,
+    "maxlon": 5.0356147
+  },
+  "nodes": [
+    5584950138,
+    11807081071
+  ],
+  "geometry": [
+    { "lat": 52.9233359, "lon": 5.0356147 },
+    { "lat": 52.9243530, "lon": 5.0353333 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:type": "sign",
+    "name": "Rijksweg",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|slight_right",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 584236024,
+  "bounds": {
+    "minlat": 52.9227136,
+    "minlon": 5.0356147,
+    "maxlat": 52.9233359,
+    "maxlon": 5.0357359
+  },
+  "nodes": [
+    4998725308,
+    5584950138
+  ],
+  "geometry": [
+    { "lat": 52.9227136, "lon": 5.0357359 },
+    { "lat": 52.9233359, "lon": 5.0356147 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "name": "Rijksweg",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|slight_right",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 627150572,
+  "bounds": {
+    "minlat": 53.0721335,
+    "minlon": 5.3231237,
+    "maxlat": 53.0722968,
+    "maxlon": 5.3241450
+  },
+  "nodes": [
+    1322977231,
+    5920450809
+  ],
+  "geometry": [
+    { "lat": 53.0721335, "lon": 5.3231237 },
+    { "lat": 53.0722968, "lon": 5.3241450 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "destination": "Groningen;Leeuwarden",
+    "hazard": "queues_likely",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 627152345,
+  "bounds": {
+    "minlat": 53.0744137,
+    "minlon": 5.3395276,
+    "maxlat": 53.0747990,
+    "maxlon": 5.3419043
+  },
+  "nodes": [
+    13541764765,
+    5920468850,
+    13541534530,
+    47886255
+  ],
+  "geometry": [
+    { "lat": 53.0744137, "lon": 5.3395276 },
+    { "lat": 53.0745362, "lon": 5.3403022 },
+    { "lat": 53.0746581, "lon": 5.3410740 },
+    { "lat": 53.0747990, "lon": 5.3419043 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "destination": "Groningen;Leeuwarden",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 637558319,
+  "bounds": {
+    "minlat": 52.9313208,
+    "minlon": 5.0366682,
+    "maxlat": 52.9326073,
+    "maxlon": 5.0381878
+  },
+  "nodes": [
+    47632661,
+    966313490,
+    47632092,
+    5658832361,
+    5658832362
+  ],
+  "geometry": [
+    { "lat": 52.9326073, "lon": 5.0381878 },
+    { "lat": 52.9324280, "lon": 5.0379287 },
+    { "lat": 52.9318900, "lon": 5.0372500 },
+    { "lat": 52.9314684, "lon": 5.0368098 },
+    { "lat": 52.9313208, "lon": 5.0366682 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "destination": "Amsterdam;Hoorn",
+    "destination:ref": "A7",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "name": "Rijksweg",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 640155703,
+  "bounds": {
+    "minlat": 52.9715438,
+    "minlon": 5.1134484,
+    "maxlat": 52.9734581,
+    "maxlon": 5.1170914
+  },
+  "nodes": [
+    290031541,
+    4948894280
+  ],
+  "geometry": [
+    { "lat": 52.9715438, "lon": 5.1134484 },
+    { "lat": 52.9734581, "lon": 5.1170914 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|merge_to_left",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1008461191,
+  "bounds": {
+    "minlat": 53.0203121,
+    "minlon": 5.2069992,
+    "maxlat": 53.0206650,
+    "maxlon": 5.2076770
+  },
+  "nodes": [
+    9303738304,
+    9303738305
+  ],
+  "geometry": [
+    { "lat": 53.0203121, "lon": 5.2069992 },
+    { "lat": 53.0206650, "lon": 5.2076770 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "no",
+    "maxspeed": "130",
+    "maxspeed:lanes": "||70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|slight_right",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1008461192,
+  "bounds": {
+    "minlat": 53.0206650,
+    "minlon": 5.2076770,
+    "maxlat": 53.0209621,
+    "maxlon": 5.2082462
+  },
+  "nodes": [
+    9303738305,
+    47770991
+  ],
+  "geometry": [
+    { "lat": 53.0206650, "lon": 5.2076770 },
+    { "lat": 53.0209621, "lon": 5.2082462 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "destination": "Groningen;Leeuwarden",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "no",
+    "maxspeed": "130",
+    "maxspeed:lanes": "||50",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|slight_right",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1093822565,
+  "bounds": {
+    "minlat": 53.0969202,
+    "minlon": 5.3921007,
+    "maxlat": 53.0970545,
+    "maxlon": 5.3968615
+  },
+  "nodes": [
+    47937154,
+    10018223488,
+    1496547317,
+    47938046,
+    10018223487,
+    4881585166,
+    47938091
+  ],
+  "geometry": [
+    { "lat": 53.0969202, "lon": 5.3921007 },
+    { "lat": 53.0969708, "lon": 5.3928793 },
+    { "lat": 53.0970039, "lon": 5.3935773 },
+    { "lat": 53.0970328, "lon": 5.3944933 },
+    { "lat": 53.0970462, "lon": 5.3950262 },
+    { "lat": 53.0970545, "lon": 5.3956081 },
+    { "lat": 53.0970376, "lon": 5.3968615 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "destination": "Groningen;Sneek",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|merge_to_left",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1093823528,
+  "bounds": {
+    "minlat": 53.0890043,
+    "minlon": 5.3694422,
+    "maxlat": 53.0929015,
+    "maxlon": 5.3761466
+  },
+  "nodes": [
+    47928310,
+    966328984,
+    13541647014,
+    1473262699
+  ],
+  "geometry": [
+    { "lat": 53.0929015, "lon": 5.3761466 },
+    { "lat": 53.0920020, "lon": 5.3745097 },
+    { "lat": 53.0904906, "lon": 5.3719519 },
+    { "lat": 53.0890043, "lon": 5.3694422 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "destination": "Amsterdam;Den Helder",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|merge_to_left",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1093824043,
+  "bounds": {
+    "minlat": 52.9209395,
+    "minlon": 5.0355712,
+    "maxlat": 52.9220804,
+    "maxlon": 5.0356457
+  },
+  "nodes": [
+    47620217,
+    47619673,
+    966291432
+  ],
+  "geometry": [
+    { "lat": 52.9220804, "lon": 5.0355712 },
+    { "lat": 52.9215406, "lon": 5.0356267 },
+    { "lat": 52.9209395, "lon": 5.0356457 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "name": "Rijksweg",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|merge_to_left",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1222542395,
+  "bounds": {
+    "minlat": 53.0947049,
+    "minlon": 5.3803674,
+    "maxlat": 53.0948379,
+    "maxlon": 5.3807391
+  },
+  "nodes": [
+    11338931355,
+    11338931356
+  ],
+  "geometry": [
+    { "lat": 53.0948379, "lon": 5.3807391 },
+    { "lat": 53.0947049, "lon": 5.3803674 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1222542396,
+  "bounds": {
+    "minlat": 53.0948379,
+    "minlon": 5.3807391,
+    "maxlat": 53.0956199,
+    "maxlon": 5.3832803
+  },
+  "nodes": [
+    47934109,
+    47933301,
+    47932688,
+    11338931355
+  ],
+  "geometry": [
+    { "lat": 53.0956199, "lon": 5.3832803 },
+    { "lat": 53.0953028, "lon": 5.3821588 },
+    { "lat": 53.0949132, "lon": 5.3809497 },
+    { "lat": 53.0948379, "lon": 5.3807391 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1222542397,
+  "bounds": {
+    "minlat": 53.0945209,
+    "minlon": 5.3804460,
+    "maxlat": 53.0954216,
+    "maxlon": 5.3832881
+  },
+  "nodes": [
+    4881585162,
+    47930919,
+    47932754,
+    47933348
+  ],
+  "geometry": [
+    { "lat": 53.0945209, "lon": 5.3804460 },
+    { "lat": 53.0947206, "lon": 5.3810350 },
+    { "lat": 53.0951309, "lon": 5.3823030 },
+    { "lat": 53.0954216, "lon": 5.3832881 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1222542398,
+  "bounds": {
+    "minlat": 53.0943808,
+    "minlon": 5.3800542,
+    "maxlat": 53.0945209,
+    "maxlon": 5.3804460
+  },
+  "nodes": [
+    11338931358,
+    4881585162
+  ],
+  "geometry": [
+    { "lat": 53.0943808, "lon": 5.3800542 },
+    { "lat": 53.0945209, "lon": 5.3804460 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1271441885,
+  "bounds": {
+    "minlat": 52.9243530,
+    "minlon": 5.0352741,
+    "maxlat": 52.9245763,
+    "maxlon": 5.0353333
+  },
+  "nodes": [
+    11807081071,
+    47623918
+  ],
+  "geometry": [
+    { "lat": 52.9243530, "lon": 5.0353333 },
+    { "lat": 52.9245763, "lon": 5.0352741 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "change:lanes": "yes|not_right|no",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:type": "sign",
+    "name": "Rijksweg",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|slight_right",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1377396073,
+  "bounds": {
+    "minlat": 53.0712908,
+    "minlon": 5.3171034,
+    "maxlat": 53.0723953,
+    "maxlon": 5.3240866
+  },
+  "nodes": [
+    4337589787,
+    1473260300,
+    1473260272,
+    12753842193
+  ],
+  "geometry": [
+    { "lat": 53.0723953, "lon": 5.3240866 },
+    { "lat": 53.0722025, "lon": 5.3228909 },
+    { "lat": 53.0717430, "lon": 5.3199792 },
+    { "lat": 53.0712908, "lon": 5.3171034 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "130",
+    "maxspeed:type": "NL:motorway",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1377396074,
+  "bounds": {
+    "minlat": 53.0723953,
+    "minlon": 5.3240866,
+    "maxlat": 53.0724783,
+    "maxlon": 5.3245809
+  },
+  "nodes": [
+    12753842199,
+    4337589787
+  ],
+  "geometry": [
+    { "lat": 53.0724783, "lon": 5.3245809 },
+    { "lat": 53.0723953, "lon": 5.3240866 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "destination": "Amsterdam;Den Helder",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1411470764,
+  "bounds": {
+    "minlat": 52.9734581,
+    "minlon": 5.1170914,
+    "maxlat": 52.9740972,
+    "maxlon": 5.1183077
+  },
+  "nodes": [
+    4948894280,
+    12969620163
+  ],
+  "geometry": [
+    { "lat": 52.9734581, "lon": 5.1170914 },
+    { "lat": 52.9740972, "lon": 5.1183077 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1411470769,
+  "bounds": {
+    "minlat": 52.9661562,
+    "minlon": 5.1031878,
+    "maxlat": 52.9665029,
+    "maxlon": 5.1038440
+  },
+  "nodes": [
+    12969620167,
+    966328995
+  ],
+  "geometry": [
+    { "lat": 52.9661562, "lon": 5.1031878 },
+    { "lat": 52.9665029, "lon": 5.1038440 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "change:lanes": "yes|not_right|no",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:lanes": "||70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|slight_right",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1476265506,
+  "bounds": {
+    "minlat": 53.0738091,
+    "minlon": 5.3356473,
+    "maxlat": 53.0738843,
+    "maxlon": 5.3361307
+  },
+  "nodes": [
+    13541903606,
+    5715701869,
+    243692442,
+    4998725305
+  ],
+  "geometry": [
+    { "lat": 53.0738091, "lon": 5.3356473 },
+    { "lat": 53.0738231, "lon": 5.3357428 },
+    { "lat": 53.0738309, "lon": 5.3357929 },
+    { "lat": 53.0738843, "lon": 5.3361307 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "carriageway_ref:backward": "Li",
+    "destination": "Groningen;Leeuwarden",
+    "hazard:backward:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1476281496,
+  "bounds": {
+    "minlat": 53.0742203,
+    "minlon": 5.3354780,
+    "maxlat": 53.0743017,
+    "maxlon": 5.3359962
+  },
+  "nodes": [
+    4337578998,
+    243692443,
+    4337578997,
+    13541903608
+  ],
+  "geometry": [
+    { "lat": 53.0743017, "lon": 5.3359962 },
+    { "lat": 53.0742470, "lon": 5.3356399 },
+    { "lat": 53.0742348, "lon": 5.3355676 },
+    { "lat": 53.0742203, "lon": 5.3354780 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "carriageway_ref:backward": "Re",
+    "destination": "Amsterdam;Den Helder",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1476281497,
+  "bounds": {
+    "minlat": 53.0735405,
+    "minlon": 5.3339536,
+    "maxlat": 53.0735723,
+    "maxlon": 5.3341533
+  },
+  "nodes": [
+    47884288,
+    13541622365,
+    13541764797
+  ],
+  "geometry": [
+    { "lat": 53.0735405, "lon": 5.3339536 },
+    { "lat": 53.0735429, "lon": 5.3339676 },
+    { "lat": 53.0735723, "lon": 5.3341533 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "carriageway_ref:backward": "Li",
+    "change:lanes": "no|no",
+    "destination": "Groningen;Leeuwarden",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1476281498,
+  "bounds": {
+    "minlat": 53.0671169,
+    "minlon": 5.2961868,
+    "maxlat": 53.0705428,
+    "maxlon": 5.3129993
+  },
+  "nodes": [
+    47871511,
+    6514783168,
+    10743029296,
+    47873112,
+    6514783165,
+    47873915,
+    10743029289,
+    1473260265,
+    47874276,
+    6514783162,
+    6514783164,
+    10743029275,
+    10743029268,
+    4337589786
+  ],
+  "geometry": [
+    { "lat": 53.0671169, "lon": 5.2961868 },
+    { "lat": 53.0673692, "lon": 5.2968274 },
+    { "lat": 53.0675787, "lon": 5.2973987 },
+    { "lat": 53.0677456, "lon": 5.2978876 },
+    { "lat": 53.0679813, "lon": 5.2986298 },
+    { "lat": 53.0681606, "lon": 5.2992500 },
+    { "lat": 53.0683447, "lon": 5.2999424 },
+    { "lat": 53.0684751, "lon": 5.3004765 },
+    { "lat": 53.0686483, "lon": 5.3012600 },
+    { "lat": 53.0687642, "lon": 5.3018419 },
+    { "lat": 53.0688881, "lon": 5.3025247 },
+    { "lat": 53.0689947, "lon": 5.3031650 },
+    { "lat": 53.0700961, "lon": 5.3101423 },
+    { "lat": 53.0705428, "lon": 5.3129993 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "destination": "Groningen;Leeuwarden",
+    "hazard": "queues_likely",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "130",
+    "maxspeed:type": "NL:motorway",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1476281499,
+  "bounds": {
+    "minlat": 53.0797362,
+    "minlon": 5.3538018,
+    "maxlat": 53.0849390,
+    "maxlon": 5.3625843
+  },
+  "nodes": [
+    13541622366,
+    13541622367,
+    47903998,
+    47901706,
+    47896521
+  ],
+  "geometry": [
+    { "lat": 53.0849390, "lon": 5.3625843 },
+    { "lat": 53.0843926, "lon": 5.3616623 },
+    { "lat": 53.0834150, "lon": 5.3600099 },
+    { "lat": 53.0822878, "lon": 5.3581086 },
+    { "lat": 53.0797362, "lon": 5.3538018 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "destination": "Amsterdam;Den Helder",
+    "hazard": "queues_likely",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1476292472,
+  "bounds": {
+    "minlat": 53.0741905,
+    "minlon": 5.3381142,
+    "maxlat": 53.0744137,
+    "maxlon": 5.3395276
+  },
+  "nodes": [
+    1551855402,
+    13541764772,
+    13541764765
+  ],
+  "geometry": [
+    { "lat": 53.0741905, "lon": 5.3381142 },
+    { "lat": 53.0743719, "lon": 5.3392635 },
+    { "lat": 53.0744137, "lon": 5.3395276 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "carriageway_ref:backward": "Li",
+    "destination": "Groningen;Leeuwarden",
+    "hazard:backward": "queues_likely",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "100",
+    "maxspeed:backward": "70",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:backward": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1476292474,
+  "bounds": {
+    "minlat": 53.0724889,
+    "minlon": 5.3253799,
+    "maxlat": 53.0726212,
+    "maxlon": 5.3262324
+  },
+  "nodes": [
+    13541764774,
+    5522393232
+  ],
+  "geometry": [
+    { "lat": 53.0724889, "lon": 5.3253799 },
+    { "lat": 53.0726212, "lon": 5.3262324 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "change:lanes": "no|no",
+    "destination": "Groningen;Leeuwarden",
+    "hazard": "queues_likely",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1476292475,
+  "bounds": {
+    "minlat": 53.0726212,
+    "minlon": 5.3262324,
+    "maxlat": 53.0728221,
+    "maxlon": 5.3274500
+  },
+  "nodes": [
+    5522393232,
+    47883399
+  ],
+  "geometry": [
+    { "lat": 53.0726212, "lon": 5.3262324 },
+    { "lat": 53.0728221, "lon": 5.3274500 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "carriageway_ref:backward": "Li",
+    "change:lanes": "no|no",
+    "destination": "Groningen;Leeuwarden",
+    "hazard": "queues_likely",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1476292476,
+  "bounds": {
+    "minlat": 53.0727489,
+    "minlon": 5.3261633,
+    "maxlat": 53.0729574,
+    "maxlon": 5.3273990
+  },
+  "nodes": [
+    966328970,
+    5522393231
+  ],
+  "geometry": [
+    { "lat": 53.0729574, "lon": 5.3273990 },
+    { "lat": 53.0727489, "lon": 5.3261633 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "carriageway_ref:backward": "Re",
+    "change:lanes": "no|no",
+    "destination": "Amsterdam;Den Helder",
+    "hazard:backward": "queues_likely",
+    "hazard:backward:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1476292482,
+  "bounds": {
+    "minlat": 53.0738843,
+    "minlon": 5.3361307,
+    "maxlat": 53.0738962,
+    "maxlon": 5.3362136
+  },
+  "nodes": [
+    4998725305,
+    13541852068
+  ],
+  "geometry": [
+    { "lat": 53.0738843, "lon": 5.3361307 },
+    { "lat": 53.0738962, "lon": 5.3362136 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "carriageway_ref:backward": "Li",
+    "destination": "Groningen;Leeuwarden",
+    "hazard:backward:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|slight_right",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1476292483,
+  "bounds": {
+    "minlat": 53.0743017,
+    "minlon": 5.3359962,
+    "maxlat": 53.0743116,
+    "maxlon": 5.3360702
+  },
+  "nodes": [
+    1803089369,
+    4337578998
+  ],
+  "geometry": [
+    { "lat": 53.0743116, "lon": 5.3360702 },
+    { "lat": 53.0743017, "lon": 5.3359962 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "carriageway_ref:backward": "Re",
+    "destination": "Amsterdam;Den Helder",
+    "hazard": "queues_likely",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1476292485,
+  "bounds": {
+    "minlat": 53.0735001,
+    "minlon": 5.3324918,
+    "maxlat": 53.0735405,
+    "maxlon": 5.3339536
+  },
+  "nodes": [
+    1803089344,
+    47884154,
+    962342280,
+    1725231867,
+    47884288
+  ],
+  "geometry": [
+    { "lat": 53.0735031, "lon": 5.3324918 },
+    { "lat": 53.0735001, "lon": 5.3332969 },
+    { "lat": 53.0735153, "lon": 5.3337016 },
+    { "lat": 53.0735293, "lon": 5.3338607 },
+    { "lat": 53.0735405, "lon": 5.3339536 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "carriageway_ref:backward": "Li",
+    "change:lanes": "no|no",
+    "destination": "Groningen;Leeuwarden",
+    "hazard": "queues_likely",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1476292486,
+  "bounds": {
+    "minlat": 53.0738088,
+    "minlon": 5.3328508,
+    "maxlat": 53.0739432,
+    "maxlon": 5.3336914
+  },
+  "nodes": [
+    1803089360,
+    13542003352
+  ],
+  "geometry": [
+    { "lat": 53.0739432, "lon": 5.3336914 },
+    { "lat": 53.0738088, "lon": 5.3328508 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "carriageway_ref:backward": "Re",
+    "change:lanes": "no|no",
+    "destination": "Amsterdam;Den Helder",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1476292487,
+  "bounds": {
+    "minlat": 53.0735448,
+    "minlon": 5.3311380,
+    "maxlat": 53.0737433,
+    "maxlon": 5.3324204
+  },
+  "nodes": [
+    1803089357,
+    5920401759,
+    4221349935
+  ],
+  "geometry": [
+    { "lat": 53.0737433, "lon": 5.3324204 },
+    { "lat": 53.0735735, "lon": 5.3313270 },
+    { "lat": 53.0735448, "lon": 5.3311380 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "carriageway_ref:backward": "Re",
+    "change:lanes": "no|no",
+    "destination": "Amsterdam;Den Helder",
+    "hazard": "side_winds",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1476306479,
+  "bounds": {
+    "minlat": 53.0739432,
+    "minlon": 5.3336914,
+    "maxlat": 53.0740588,
+    "maxlon": 5.3344459
+  },
+  "nodes": [
+    13541903602,
+    243692445,
+    5920401766,
+    13541902686,
+    1803089360
+  ],
+  "geometry": [
+    { "lat": 53.0740588, "lon": 5.3344459 },
+    { "lat": 53.0740422, "lon": 5.3343358 },
+    { "lat": 53.0739811, "lon": 5.3339442 },
+    { "lat": 53.0739766, "lon": 5.3339142 },
+    { "lat": 53.0739432, "lon": 5.3336914 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "carriageway_ref:backward": "Re",
+    "change:lanes": "no|no",
+    "destination": "Amsterdam;Den Helder",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1476306481,
+  "bounds": {
+    "minlat": 53.0736445,
+    "minlon": 5.3346031,
+    "maxlat": 53.0736765,
+    "maxlon": 5.3348104
+  },
+  "nodes": [
+    13541903604,
+    5522417375
+  ],
+  "geometry": [
+    { "lat": 53.0736445, "lon": 5.3346031 },
+    { "lat": 53.0736765, "lon": 5.3348104 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Re",
+    "carriageway_ref:backward": "Li",
+    "change:lanes": "no|no",
+    "destination": "Groningen;Leeuwarden",
+    "hazard:wet": "slippery",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1476306483,
+  "bounds": {
+    "minlat": 53.0737767,
+    "minlon": 5.3354481,
+    "maxlat": 53.0738091,
+    "maxlon": 5.3356473
+  },
+  "nodes": [
+    5522417374,
+    13541903606
+  ],
+  "geometry": [
+    { "lat": 53.0737767, "lon": 5.3354481 },
+    { "lat": 53.0738091, "lon": 5.3356473 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Re",
+    "carriageway_ref:backward": "Li",
+    "destination": "Groningen;Leeuwarden",
+    "hazard:wet": "slippery",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1476306485,
+  "bounds": {
+    "minlat": 53.0741899,
+    "minlon": 5.3352844,
+    "maxlat": 53.0742203,
+    "maxlon": 5.3354780
+  },
+  "nodes": [
+    13541903608,
+    5522417379
+  ],
+  "geometry": [
+    { "lat": 53.0742203, "lon": 5.3354780 },
+    { "lat": 53.0741899, "lon": 5.3352844 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "carriageway_ref": "Li",
+    "carriageway_ref:backward": "Re",
+    "destination": "Amsterdam;Den Helder",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1476320559,
+  "bounds": {
+    "minlat": 53.0737433,
+    "minlon": 5.3324204,
+    "maxlat": 53.0738088,
+    "maxlon": 5.3328508
+  },
+  "nodes": [
+    13542003352,
+    1803089357
+  ],
+  "geometry": [
+    { "lat": 53.0738088, "lon": 5.3328508 },
+    { "lat": 53.0737433, "lon": 5.3324204 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "carriageway_ref:backward": "Re",
+    "change:lanes": "no|no",
+    "destination": "Amsterdam;Den Helder",
+    "hazard": "side_winds",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1476320560,
+  "bounds": {
+    "minlat": 53.0743776,
+    "minlon": 5.3365482,
+    "maxlat": 53.0744155,
+    "maxlon": 5.3368188
+  },
+  "nodes": [
+    13542003353,
+    5524897004
+  ],
+  "geometry": [
+    { "lat": 53.0744155, "lon": 5.3368188 },
+    { "lat": 53.0743776, "lon": 5.3365482 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "destination": "Amsterdam;Den Helder",
+    "hazard": "queues_likely",
+    "hazard:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|merge_to_left",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1476320561,
+  "bounds": {
+    "minlat": 53.0738962,
+    "minlon": 5.3362136,
+    "maxlat": 53.0739033,
+    "maxlon": 5.3362566
+  },
+  "nodes": [
+    13541852068,
+    1803089359
+  ],
+  "geometry": [
+    { "lat": 53.0738962, "lon": 5.3362136 },
+    { "lat": 53.0739033, "lon": 5.3362566 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "carriageway_ref:backward": "Li",
+    "destination": "Groningen;Leeuwarden",
+    "hazard:backward": "queues_likely",
+    "hazard:backward:conditional": "slippery_road @ wet",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "maxspeed:type": "sign",
+    "name": "Afsluitdijk",
+    "name:af": "Afsluitdyk",
+    "name:de": "Abschlussdeich",
+    "name:eo": "Fermdigo",
+    "name:fy": "Ofslútdyk",
+    "name:lb": "Ofschlossdäich",
+    "name:lt": "Afleitdeikas",
+    "name:nds": "Afslussdiek",
+    "name:nds-nl": "Ofsluutdiek",
+    "name:nl": "Afsluitdijk",
+    "name:vls": "Ofsluutdyk",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "placement": "right_of:1",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "turn:lanes": "none|none|slight_right",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1476325632,
+  "bounds": {
+    "minlat": 53.0942391,
+    "minlon": 5.3796845,
+    "maxlat": 53.0943808,
+    "maxlon": 5.3800542
+  },
+  "nodes": [
+    13542074860,
+    6515143690,
+    11338931358
+  ],
+  "geometry": [
+    { "lat": 53.0942391, "lon": 5.3796845 },
+    { "lat": 53.0942906, "lon": 5.3798194 },
+    { "lat": 53.0943808, "lon": 5.3800542 }
+  ],
+  "tags": {
+    "carriageway_ref": "Re",
+    "destination": "Bolsward;Sneek;Groningen",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1476325633,
+  "bounds": {
+    "minlat": 53.0945182,
+    "minlon": 5.3798569,
+    "maxlat": 53.0947049,
+    "maxlon": 5.3803674
+  },
+  "nodes": [
+    11338931356,
+    6515138619,
+    13542074862
+  ],
+  "geometry": [
+    { "lat": 53.0947049, "lon": 5.3803674 },
+    { "lat": 53.0945653, "lon": 5.3799773 },
+    { "lat": 53.0945182, "lon": 5.3798569 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "maxspeed:conditional": "130 @ (19:00-06:00)",
+    "maxspeed:type": "sign",
+    "maxspeed:type:conditional": "NL:motorway @ (19:00-06:00)",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+},
+{
+  "type": "way",
+  "id": 1476329871,
+  "bounds": {
+    "minlat": 52.9336581,
+    "minlon": 5.0399382,
+    "maxlat": 52.9338325,
+    "maxlon": 5.0403081
+  },
+  "nodes": [
+    3799277879,
+    47634353
+  ],
+  "geometry": [
+    { "lat": 52.9338325, "lon": 5.0403081 },
+    { "lat": 52.9336581, "lon": 5.0399382 }
+  ],
+  "tags": {
+    "carriageway_ref": "Li",
+    "highway": "motorway",
+    "int_ref": "E 22",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "maxspeed:type": "sign",
+    "name": "Rijksweg",
+    "oneway": "yes",
+    "operator": "Rijkswaterstaat",
+    "ref": "A7",
+    "surface": "asphalt",
+    "toll:hgv": "yes",
+    "zone:traffic": "NL:rural"
+  }
+}
+
+  ]
+}

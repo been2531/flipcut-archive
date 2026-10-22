@@ -1,0 +1,2413 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-10-22T03:35:41Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 10979281175,
+  "lat": 35.7316295,
+  "lon": 126.5253805,
+  "tags": {
+    "seamark:type": "gate",
+    "waterway": "lock_gate"
+  }
+},
+{
+  "type": "node",
+  "id": 10979281176,
+  "lat": 35.7312576,
+  "lon": 126.5250403,
+  "tags": {
+    "seamark:type": "gate",
+    "waterway": "lock_gate"
+  }
+},
+{
+  "type": "way",
+  "id": 112414067,
+  "bounds": {
+    "minlat": 35.7160417,
+    "minlon": 126.6264282,
+    "maxlat": 35.7161005,
+    "maxlon": 126.6267608
+  },
+  "geometry": [
+    { "lat": 35.7160417, "lon": 126.6264282 },
+    { "lat": 35.7161005, "lon": 126.6267608 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "장신육교",
+    "bridge:name:en": "Jangsin Overpass",
+    "bridge:name:ko": "장신육교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산바다로",
+    "name:en": "Byeonsanbada-ro",
+    "name:ko": "변산바다로",
+    "oneway": "yes",
+    "ref": "30"
+  }
+},
+{
+  "type": "way",
+  "id": 470193946,
+  "bounds": {
+    "minlat": 35.8133119,
+    "minlon": 126.4447768,
+    "maxlat": 35.8144048,
+    "maxlon": 126.4493491
+  },
+  "geometry": [
+    { "lat": 35.8144048, "lon": 126.4493491 },
+    { "lat": 35.8143713, "lon": 126.4480641 },
+    { "lat": 35.8143332, "lon": 126.4473965 },
+    { "lat": 35.8141965, "lon": 126.4467103 },
+    { "lat": 35.8141150, "lon": 126.4464173 },
+    { "lat": 35.8137725, "lon": 126.4455075 },
+    { "lat": 35.8133119, "lon": 126.4447768 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "신시교",
+    "bridge:name:en": "Sinsi bridge",
+    "bridge:name:ko": "신시교",
+    "highway": "primary",
+    "layer": "1",
+    "name": "고군산로",
+    "name:en": "Gogunsan-ro",
+    "name:ko": "고군산로",
+    "ref": "12"
+  }
+},
+{
+  "type": "way",
+  "id": 470193948,
+  "bounds": {
+    "minlat": 35.8106430,
+    "minlon": 126.4408963,
+    "maxlat": 35.8129589,
+    "maxlon": 126.4442610
+  },
+  "geometry": [
+    { "lat": 35.8129589, "lon": 126.4442610 },
+    { "lat": 35.8106430, "lon": 126.4408963 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "고군산대교",
+    "bridge:name:en": "Gogunsan bridge",
+    "bridge:name:ko": "고군산대교",
+    "bridge:structure": "suspension",
+    "highway": "primary",
+    "layer": "1",
+    "name": "고군산로",
+    "name:en": "Gogunsan-ro",
+    "name:ko": "고군산로",
+    "ref": "12",
+    "wikipedia": "ko:고군산대교"
+  }
+},
+{
+  "type": "way",
+  "id": 470193951,
+  "bounds": {
+    "minlat": 35.8088124,
+    "minlon": 126.4389278,
+    "maxlat": 35.8103599,
+    "maxlon": 126.4404570
+  },
+  "geometry": [
+    { "lat": 35.8103599, "lon": 126.4404570 },
+    { "lat": 35.8100787, "lon": 126.4400713 },
+    { "lat": 35.8098626, "lon": 126.4398179 },
+    { "lat": 35.8096486, "lon": 126.4395819 },
+    { "lat": 35.8094675, "lon": 126.4394065 },
+    { "lat": 35.8092399, "lon": 126.4392119 },
+    { "lat": 35.8088124, "lon": 126.4389278 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "무녀교",
+    "bridge:name:en": "Muyeo bridge",
+    "bridge:name:ko": "무녀교",
+    "highway": "primary",
+    "layer": "1",
+    "name": "고군산로",
+    "name:en": "Gogunsan-ro",
+    "name:ko": "고군산로",
+    "ref": "12"
+  }
+},
+{
+  "type": "way",
+  "id": 470193953,
+  "bounds": {
+    "minlat": 35.8233552,
+    "minlon": 126.4664603,
+    "maxlat": 35.8242052,
+    "maxlon": 126.4721272
+  },
+  "geometry": [
+    { "lat": 35.8233552, "lon": 126.4721272 },
+    { "lat": 35.8235351, "lon": 126.4714372 },
+    { "lat": 35.8237558, "lon": 126.4705817 },
+    { "lat": 35.8239147, "lon": 126.4698219 },
+    { "lat": 35.8240200, "lon": 126.4691351 },
+    { "lat": 35.8240853, "lon": 126.4685219 },
+    { "lat": 35.8241304, "lon": 126.4679626 },
+    { "lat": 35.8241686, "lon": 126.4674915 },
+    { "lat": 35.8242052, "lon": 126.4664603 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "신시해안교",
+    "bridge:name:en": "Sinsicoast bridge",
+    "bridge:name:ko": "신시해안교",
+    "highway": "primary",
+    "layer": "1",
+    "name": "고군산로",
+    "name:en": "Gogunsan-ro",
+    "name:ko": "고군산로",
+    "ref": "12"
+  }
+},
+{
+  "type": "way",
+  "id": 492071918,
+  "bounds": {
+    "minlat": 35.8251239,
+    "minlon": 126.4023815,
+    "maxlat": 35.8258264,
+    "maxlon": 126.4031204
+  },
+  "geometry": [
+    { "lat": 35.8258264, "lon": 126.4023815 },
+    { "lat": 35.8257513, "lon": 126.4024713 },
+    { "lat": 35.8251620, "lon": 126.4031204 },
+    { "lat": 35.8251239, "lon": 126.4030574 },
+    { "lat": 35.8257002, "lon": 126.4024432 },
+    { "lat": 35.8256730, "lon": 126.4024070 },
+    { "lat": 35.8258264, "lon": 126.4023815 }
+  ],
+  "tags": {
+    "man_made": "breakwater"
+  }
+},
+{
+  "type": "way",
+  "id": 553230267,
+  "bounds": {
+    "minlat": 35.7074246,
+    "minlon": 126.5920197,
+    "maxlat": 35.7074535,
+    "maxlon": 126.5931870
+  },
+  "geometry": [
+    { "lat": 35.7074535, "lon": 126.5920197 },
+    { "lat": 35.7074509, "lon": 126.5921248 },
+    { "lat": 35.7074246, "lon": 126.5931870 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "백련2교",
+    "bridge:name:en": "Baengnyeon 2 Bridge",
+    "bridge:name:ko": "백련2교",
+    "expressway": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "변산바다로",
+    "name:en": "Byeonsanbada-ro",
+    "name:ko": "변산바다로",
+    "oneway": "yes",
+    "ref": "30"
+  }
+},
+{
+  "type": "way",
+  "id": 553230270,
+  "bounds": {
+    "minlat": 35.7010758,
+    "minlon": 126.5798462,
+    "maxlat": 35.7013540,
+    "maxlon": 126.5801454
+  },
+  "geometry": [
+    { "lat": 35.7010758, "lon": 126.5798462 },
+    { "lat": 35.7012225, "lon": 126.5800146 },
+    { "lat": 35.7013540, "lon": 126.5801454 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "비득치교",
+    "bridge:name:en": "Bideukchi Bridge",
+    "bridge:name:ko": "비득치교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산바다로",
+    "name:en": "Byeonsanbada-ro",
+    "name:ko": "변산바다로",
+    "oneway": "yes",
+    "ref": "30"
+  }
+},
+{
+  "type": "way",
+  "id": 553274859,
+  "bounds": {
+    "minlat": 35.6646964,
+    "minlon": 126.5146501,
+    "maxlat": 35.6648489,
+    "maxlon": 126.5148378
+  },
+  "geometry": [
+    { "lat": 35.6646964, "lon": 126.5146501 },
+    { "lat": 35.6648489, "lon": 126.5148378 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "운산육교",
+    "bridge:name:ko": "운산육교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산로",
+    "name:en": "Byeonsan-ro",
+    "name:ko": "변산로",
+    "oneway": "yes",
+    "ref": "30;77"
+  }
+},
+{
+  "type": "way",
+  "id": 558731466,
+  "bounds": {
+    "minlat": 35.7463273,
+    "minlon": 126.6120307,
+    "maxlat": 35.7471643,
+    "maxlon": 126.6131340
+  },
+  "geometry": [
+    { "lat": 35.7463273, "lon": 126.6131340 },
+    { "lat": 35.7471643, "lon": 126.6120307 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "주상천2교",
+    "bridge:name:ko": "주상천2교",
+    "highway": "tertiary",
+    "layer": "1",
+    "name:ko-Latn": "Jusangcheon 2-gyo"
+  }
+},
+{
+  "type": "way",
+  "id": 562263502,
+  "bounds": {
+    "minlat": 35.8110746,
+    "minlon": 126.3997450,
+    "maxlat": 35.8111119,
+    "maxlon": 126.4030970
+  },
+  "geometry": [
+    { "lat": 35.8110746, "lon": 126.4030970 },
+    { "lat": 35.8110838, "lon": 126.4023046 },
+    { "lat": 35.8111119, "lon": 126.3997450 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "장자교",
+    "bridge:name:ko": "장자교",
+    "bridge:structure": "cable-stayed",
+    "highway": "primary",
+    "layer": "1",
+    "name": "고군산로",
+    "name:en": "Gogunsan-ro",
+    "name:ko": "고군산로",
+    "ref": "12"
+  }
+},
+{
+  "type": "way",
+  "id": 666171531,
+  "bounds": {
+    "minlat": 35.6827259,
+    "minlon": 126.5387064,
+    "maxlat": 35.6829413,
+    "maxlon": 126.5387151
+  },
+  "geometry": [
+    { "lat": 35.6827259, "lon": 126.5387151 },
+    { "lat": 35.6829413, "lon": 126.5387064 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "해수욕장교",
+    "bridge:name:en": "Byeonsan Beach Bridge",
+    "bridge:name:ko": "해수욕장교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산바다로",
+    "name:en": "Byeonsanbada-ro",
+    "name:ko": "변산바다로",
+    "oneway": "yes",
+    "ref": "30;77"
+  }
+},
+{
+  "type": "way",
+  "id": 666171543,
+  "bounds": {
+    "minlat": 35.6784743,
+    "minlon": 126.5393208,
+    "maxlat": 35.6787733,
+    "maxlon": 126.5393641
+  },
+  "geometry": [
+    { "lat": 35.6784743, "lon": 126.5393641 },
+    { "lat": 35.6787733, "lon": 126.5393208 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "자미교",
+    "bridge:name:en": "Jami Bridge",
+    "bridge:name:ko": "자미교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산바다로",
+    "name:en": "Byeonsanbada-ro",
+    "name:ko": "변산바다로",
+    "oneway": "yes",
+    "ref": "30;77"
+  }
+},
+{
+  "type": "way",
+  "id": 666171547,
+  "bounds": {
+    "minlat": 35.6701762,
+    "minlon": 126.5301287,
+    "maxlat": 35.6702161,
+    "maxlon": 126.5305937
+  },
+  "geometry": [
+    { "lat": 35.6701762, "lon": 126.5301287 },
+    { "lat": 35.6702161, "lon": 126.5305937 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "변산IC교",
+    "bridge:name:en": "Byeonsan IC Overpass",
+    "bridge:name:ko": "변산IC교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산바다로",
+    "name:en": "Byeonsanbada-ro",
+    "name:ko": "변산바다로",
+    "oneway": "yes",
+    "ref": "30;77"
+  }
+},
+{
+  "type": "way",
+  "id": 677042565,
+  "bounds": {
+    "minlat": 35.7647871,
+    "minlon": 126.4337841,
+    "maxlat": 35.7820834,
+    "maxlon": 126.4422165
+  },
+  "geometry": [
+    { "lat": 35.7816927, "lon": 126.4341536 },
+    { "lat": 35.7817676, "lon": 126.4342196 },
+    { "lat": 35.7820834, "lon": 126.4340678 },
+    { "lat": 35.7819924, "lon": 126.4337841 },
+    { "lat": 35.7651341, "lon": 126.4417977 },
+    { "lat": 35.7647871, "lon": 126.4422165 },
+    { "lat": 35.7816927, "lon": 126.4341536 }
+  ],
+  "tags": {
+    "area": "yes",
+    "man_made": "breakwater"
+  }
+},
+{
+  "type": "way",
+  "id": 782693551,
+  "bounds": {
+    "minlat": 35.8060214,
+    "minlon": 126.4116402,
+    "maxlat": 35.8065820,
+    "maxlon": 126.4130584
+  },
+  "geometry": [
+    { "lat": 35.8064992, "lon": 126.4117099 },
+    { "lat": 35.8065176, "lon": 126.4121431 },
+    { "lat": 35.8060214, "lon": 126.4130304 },
+    { "lat": 35.8060593, "lon": 126.4130584 },
+    { "lat": 35.8065820, "lon": 126.4121851 },
+    { "lat": 35.8065434, "lon": 126.4116402 },
+    { "lat": 35.8064992, "lon": 126.4117099 }
+  ],
+  "tags": {
+    "area": "yes",
+    "man_made": "breakwater"
+  }
+},
+{
+  "type": "way",
+  "id": 800895881,
+  "bounds": {
+    "minlat": 35.7092277,
+    "minlon": 126.5981306,
+    "maxlat": 35.7095658,
+    "maxlon": 126.5985199
+  },
+  "geometry": [
+    { "lat": 35.7092277, "lon": 126.5981306 },
+    { "lat": 35.7095658, "lon": 126.5985199 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "백련육교",
+    "bridge:name:en": "Baengnyeon Overpass",
+    "bridge:name:ko": "백련육교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산바다로",
+    "name:en": "Byeonsanbada-ro",
+    "name:ko": "변산바다로",
+    "oneway": "yes",
+    "ref": "30"
+  }
+},
+{
+  "type": "way",
+  "id": 812449661,
+  "bounds": {
+    "minlat": 35.7153460,
+    "minlon": 126.6119758,
+    "maxlat": 35.7153536,
+    "maxlon": 126.6122944
+  },
+  "geometry": [
+    { "lat": 35.7153536, "lon": 126.6119758 },
+    { "lat": 35.7153460, "lon": 126.6122944 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "수조IC교",
+    "bridge:name:en": "Sujo IC Bridge",
+    "bridge:name:ko": "수조IC교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산바다로",
+    "name:en": "Byeonsanbada-ro",
+    "name:ko": "변산바다로",
+    "oneway": "yes",
+    "ref": "30"
+  }
+},
+{
+  "type": "way",
+  "id": 815863446,
+  "bounds": {
+    "minlat": 35.7161163,
+    "minlon": 126.6263834,
+    "maxlat": 35.7161754,
+    "maxlon": 126.6267144
+  },
+  "geometry": [
+    { "lat": 35.7161754, "lon": 126.6267144 },
+    { "lat": 35.7161163, "lon": 126.6263834 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "장신육교",
+    "bridge:name:en": "Jangsin Overpass",
+    "bridge:name:ko": "장신육교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산바다로",
+    "name:en": "Byeonsanbada-ro",
+    "name:ko": "변산바다로",
+    "oneway": "yes",
+    "ref": "30"
+  }
+},
+{
+  "type": "way",
+  "id": 815863458,
+  "bounds": {
+    "minlat": 35.7091918,
+    "minlon": 126.5979449,
+    "maxlat": 35.7095285,
+    "maxlon": 126.5983317
+  },
+  "geometry": [
+    { "lat": 35.7095285, "lon": 126.5983317 },
+    { "lat": 35.7091918, "lon": 126.5979449 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "백련육교",
+    "bridge:name:en": "Baengnyeon Overpass",
+    "bridge:name:ko": "백련육교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산바다로",
+    "name:en": "Byeonsanbada-ro",
+    "name:ko": "변산바다로",
+    "oneway": "yes",
+    "ref": "30"
+  }
+},
+{
+  "type": "way",
+  "id": 815863460,
+  "bounds": {
+    "minlat": 35.7075127,
+    "minlon": 126.5918888,
+    "maxlat": 35.7075493,
+    "maxlon": 126.5930568
+  },
+  "geometry": [
+    { "lat": 35.7075127, "lon": 126.5930568 },
+    { "lat": 35.7075493, "lon": 126.5918888 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "백련2교",
+    "bridge:name:en": "Baengnyeon 2 Bridge",
+    "bridge:name:ko": "백련2교",
+    "expressway": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "변산바다로",
+    "name:en": "Byeonsanbada-ro",
+    "name:ko": "변산바다로",
+    "oneway": "yes",
+    "ref": "30"
+  }
+},
+{
+  "type": "way",
+  "id": 815863462,
+  "bounds": {
+    "minlat": 35.7075894,
+    "minlon": 126.5903879,
+    "maxlat": 35.7075962,
+    "maxlon": 126.5907223
+  },
+  "geometry": [
+    { "lat": 35.7075894, "lon": 126.5907223 },
+    { "lat": 35.7075962, "lon": 126.5903879 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "백련1교",
+    "bridge:name:en": "Baengnyeon 1 Bridge",
+    "bridge:name:ko": "백련1교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산바다로",
+    "name:en": "Byeonsanbada-ro",
+    "name:ko": "변산바다로",
+    "oneway": "yes",
+    "ref": "30"
+  }
+},
+{
+  "type": "way",
+  "id": 815863464,
+  "bounds": {
+    "minlat": 35.7074986,
+    "minlon": 126.5903507,
+    "maxlat": 35.7075075,
+    "maxlon": 126.5906852
+  },
+  "geometry": [
+    { "lat": 35.7075075, "lon": 126.5903507 },
+    { "lat": 35.7074986, "lon": 126.5906852 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "백련1교",
+    "bridge:name:en": "Baengnyeon 1 Bridge",
+    "bridge:name:ko": "백련1교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산바다로",
+    "name:en": "Byeonsanbada-ro",
+    "name:ko": "변산바다로",
+    "oneway": "yes",
+    "ref": "30"
+  }
+},
+{
+  "type": "way",
+  "id": 815863468,
+  "bounds": {
+    "minlat": 35.7011412,
+    "minlon": 126.5797606,
+    "maxlat": 35.7014309,
+    "maxlon": 126.5800624
+  },
+  "geometry": [
+    { "lat": 35.7014309, "lon": 126.5800624 },
+    { "lat": 35.7011412, "lon": 126.5797606 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "비득치교",
+    "bridge:name:en": "Bideukchi Bridge",
+    "bridge:name:ko": "비득치교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산바다로",
+    "name:en": "Byeonsanbada-ro",
+    "name:ko": "변산바다로",
+    "oneway": "yes",
+    "ref": "30"
+  }
+},
+{
+  "type": "way",
+  "id": 816058312,
+  "bounds": {
+    "minlat": 35.6964832,
+    "minlon": 126.5738583,
+    "maxlat": 35.6967147,
+    "maxlon": 126.5740041
+  },
+  "geometry": [
+    { "lat": 35.6964832, "lon": 126.5738583 },
+    { "lat": 35.6967147, "lon": 126.5740041 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "소광천교",
+    "bridge:name:en": "Sogwang Creek Bridge",
+    "bridge:name:ko": "소광천교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산바다로",
+    "name:en": "Byeonsanbada-ro",
+    "name:ko": "변산바다로",
+    "oneway": "yes",
+    "ref": "30"
+  }
+},
+{
+  "type": "way",
+  "id": 816058314,
+  "bounds": {
+    "minlat": 35.6964841,
+    "minlon": 126.5737508,
+    "maxlat": 35.6967117,
+    "maxlon": 126.5738953
+  },
+  "geometry": [
+    { "lat": 35.6967117, "lon": 126.5738953 },
+    { "lat": 35.6964841, "lon": 126.5737508 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "소광천교",
+    "bridge:name:en": "Sogwang Creek Bridge",
+    "bridge:name:ko": "소광천교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산바다로",
+    "name:en": "Byeonsanbada-ro",
+    "name:ko": "변산바다로",
+    "oneway": "yes",
+    "ref": "30"
+  }
+},
+{
+  "type": "way",
+  "id": 816058337,
+  "bounds": {
+    "minlat": 35.6827114,
+    "minlon": 126.5386064,
+    "maxlat": 35.6829237,
+    "maxlon": 126.5386138
+  },
+  "geometry": [
+    { "lat": 35.6829237, "lon": 126.5386064 },
+    { "lat": 35.6827114, "lon": 126.5386138 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "해수욕장교",
+    "bridge:name:en": "Byeonsan Beach Bridge",
+    "bridge:name:ko": "해수욕장교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산바다로",
+    "name:en": "Byeonsanbada-ro",
+    "name:ko": "변산바다로",
+    "oneway": "yes",
+    "ref": "30"
+  }
+},
+{
+  "type": "way",
+  "id": 816058339,
+  "bounds": {
+    "minlat": 35.6809826,
+    "minlon": 126.5389240,
+    "maxlat": 35.6812165,
+    "maxlon": 126.5389516
+  },
+  "geometry": [
+    { "lat": 35.6809826, "lon": 126.5389516 },
+    { "lat": 35.6812165, "lon": 126.5389240 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "방포교",
+    "bridge:name:en": "Bangpo Bridge",
+    "bridge:name:ko": "방포교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산바다로",
+    "name:en": "Byeonsanbada-ro",
+    "name:ko": "변산바다로",
+    "oneway": "yes",
+    "ref": "30;77"
+  }
+},
+{
+  "type": "way",
+  "id": 816058341,
+  "bounds": {
+    "minlat": 35.6809694,
+    "minlon": 126.5388221,
+    "maxlat": 35.6812199,
+    "maxlon": 126.5388533
+  },
+  "geometry": [
+    { "lat": 35.6812199, "lon": 126.5388221 },
+    { "lat": 35.6809694, "lon": 126.5388533 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "방포교",
+    "bridge:name:en": "Bangpo Bridge",
+    "bridge:name:ko": "방포교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산바다로",
+    "name:en": "Byeonsanbada-ro",
+    "name:ko": "변산바다로",
+    "oneway": "yes",
+    "ref": "30"
+  }
+},
+{
+  "type": "way",
+  "id": 816058343,
+  "bounds": {
+    "minlat": 35.6784933,
+    "minlon": 126.5392107,
+    "maxlat": 35.6787617,
+    "maxlon": 126.5392374
+  },
+  "geometry": [
+    { "lat": 35.6787617, "lon": 126.5392107 },
+    { "lat": 35.6784933, "lon": 126.5392374 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "자미교",
+    "bridge:name:en": "Jami Bridge",
+    "bridge:name:ko": "자미교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산바다로",
+    "name:en": "Byeonsanbada-ro",
+    "name:ko": "변산바다로",
+    "oneway": "yes",
+    "ref": "30"
+  }
+},
+{
+  "type": "way",
+  "id": 816058346,
+  "bounds": {
+    "minlat": 35.6702605,
+    "minlon": 126.5301216,
+    "maxlat": 35.6703114,
+    "maxlon": 126.5305851
+  },
+  "geometry": [
+    { "lat": 35.6703114, "lon": 126.5305851 },
+    { "lat": 35.6702605, "lon": 126.5301216 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "변산IC교",
+    "bridge:name:en": "Byeonsan IC Overpass",
+    "bridge:name:ko": "변산IC교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산바다로",
+    "name:en": "Byeonsanbada-ro",
+    "name:ko": "변산바다로",
+    "oneway": "yes",
+    "ref": "30;77"
+  }
+},
+{
+  "type": "way",
+  "id": 817212056,
+  "bounds": {
+    "minlat": 35.6501646,
+    "minlon": 126.5255412,
+    "maxlat": 35.6517306,
+    "maxlon": 126.5280077
+  },
+  "geometry": [
+    { "lat": 35.6517306, "lon": 126.5255412 },
+    { "lat": 35.6514110, "lon": 126.5272397 },
+    { "lat": 35.6513506, "lon": 126.5273742 },
+    { "lat": 35.6512413, "lon": 126.5274485 },
+    { "lat": 35.6502348, "lon": 126.5280077 },
+    { "lat": 35.6501715, "lon": 126.5279334 },
+    { "lat": 35.6501646, "lon": 126.5278652 },
+    { "lat": 35.6512081, "lon": 126.5273094 },
+    { "lat": 35.6512724, "lon": 126.5271931 },
+    { "lat": 35.6515304, "lon": 126.5257367 },
+    { "lat": 35.6516155, "lon": 126.5255796 },
+    { "lat": 35.6517306, "lon": 126.5255412 }
+  ],
+  "tags": {
+    "area": "yes",
+    "waterway": "dam"
+  }
+},
+{
+  "type": "way",
+  "id": 817212065,
+  "bounds": {
+    "minlat": 35.6701259,
+    "minlon": 126.5286785,
+    "maxlat": 35.6701540,
+    "maxlon": 126.5289882
+  },
+  "geometry": [
+    { "lat": 35.6701540, "lon": 126.5289882 },
+    { "lat": 35.6701259, "lon": 126.5286785 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "지서IC교",
+    "bridge:name:ko": "지서IC교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산로",
+    "name:en": "Byeonsan-ro",
+    "name:ko": "변산로",
+    "oneway": "yes",
+    "ref": "30;77"
+  }
+},
+{
+  "type": "way",
+  "id": 817212069,
+  "bounds": {
+    "minlat": 35.6698638,
+    "minlon": 126.5259928,
+    "maxlat": 35.6699196,
+    "maxlon": 126.5265787
+  },
+  "geometry": [
+    { "lat": 35.6699196, "lon": 126.5265787 },
+    { "lat": 35.6698638, "lon": 126.5259928 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "운산교",
+    "bridge:name:ko": "운산교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산로",
+    "name:en": "Byeonsan-ro",
+    "name:ko": "변산로",
+    "oneway": "yes",
+    "ref": "30;77"
+  }
+},
+{
+  "type": "way",
+  "id": 817212078,
+  "bounds": {
+    "minlat": 35.6647388,
+    "minlon": 126.5145636,
+    "maxlat": 35.6648960,
+    "maxlon": 126.5147643
+  },
+  "geometry": [
+    { "lat": 35.6648960, "lon": 126.5147643 },
+    { "lat": 35.6647388, "lon": 126.5145636 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "운산육교",
+    "bridge:name:ko": "운산육교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산로",
+    "name:en": "Byeonsan-ro",
+    "name:ko": "변산로",
+    "oneway": "yes",
+    "ref": "30;77"
+  }
+},
+{
+  "type": "way",
+  "id": 826455810,
+  "bounds": {
+    "minlat": 35.7311647,
+    "minlon": 126.5203142,
+    "maxlat": 35.7330045,
+    "maxlon": 126.5223138
+  },
+  "geometry": [
+    { "lat": 35.7324656, "lon": 126.5223138 },
+    { "lat": 35.7330045, "lon": 126.5214488 },
+    { "lat": 35.7317057, "lon": 126.5203612 },
+    { "lat": 35.7315816, "lon": 126.5203142 },
+    { "lat": 35.7314837, "lon": 126.5203209 },
+    { "lat": 35.7313193, "lon": 126.5205127 },
+    { "lat": 35.7311799, "lon": 126.5207836 },
+    { "lat": 35.7311647, "lon": 126.5209325 },
+    { "lat": 35.7311843, "lon": 126.5210626 },
+    { "lat": 35.7312398, "lon": 126.5211926 },
+    { "lat": 35.7316317, "lon": 126.5215802 },
+    { "lat": 35.7324656, "lon": 126.5223138 }
+  ],
+  "tags": {
+    "area": "yes",
+    "man_made": "breakwater"
+  }
+},
+{
+  "type": "way",
+  "id": 826455813,
+  "bounds": {
+    "minlat": 35.7254523,
+    "minlon": 126.5316774,
+    "maxlat": 35.7259585,
+    "maxlon": 126.5323520
+  },
+  "geometry": [
+    { "lat": 35.7258496, "lon": 126.5323520 },
+    { "lat": 35.7259585, "lon": 126.5322004 },
+    { "lat": 35.7255775, "lon": 126.5316875 },
+    { "lat": 35.7255459, "lon": 126.5316774 },
+    { "lat": 35.7255176, "lon": 126.5316781 },
+    { "lat": 35.7254555, "lon": 126.5317632 },
+    { "lat": 35.7254523, "lon": 126.5318048 },
+    { "lat": 35.7254659, "lon": 126.5318343 },
+    { "lat": 35.7258496, "lon": 126.5323520 }
+  ],
+  "tags": {
+    "area": "yes",
+    "man_made": "breakwater"
+  }
+},
+{
+  "type": "way",
+  "id": 826465162,
+  "bounds": {
+    "minlat": 35.7244898,
+    "minlon": 126.5270680,
+    "maxlat": 35.7284816,
+    "maxlon": 126.5313347
+  },
+  "geometry": [
+    { "lat": 35.7281806, "lon": 126.5286425 },
+    { "lat": 35.7282971, "lon": 126.5288745 },
+    { "lat": 35.7284816, "lon": 126.5286069 },
+    { "lat": 35.7279106, "lon": 126.5276085 },
+    { "lat": 35.7277027, "lon": 126.5273108 },
+    { "lat": 35.7276047, "lon": 126.5272062 },
+    { "lat": 35.7275067, "lon": 126.5271270 },
+    { "lat": 35.7273271, "lon": 126.5270680 },
+    { "lat": 35.7271953, "lon": 126.5270828 },
+    { "lat": 35.7270375, "lon": 126.5271659 },
+    { "lat": 35.7268088, "lon": 126.5274180 },
+    { "lat": 35.7264060, "lon": 126.5279840 },
+    { "lat": 35.7254022, "lon": 126.5293559 },
+    { "lat": 35.7247076, "lon": 126.5302531 },
+    { "lat": 35.7245628, "lon": 126.5304288 },
+    { "lat": 35.7244920, "lon": 126.5305616 },
+    { "lat": 35.7244898, "lon": 126.5306796 },
+    { "lat": 35.7245138, "lon": 126.5308084 },
+    { "lat": 35.7246063, "lon": 126.5312811 },
+    { "lat": 35.7246700, "lon": 126.5313347 },
+    { "lat": 35.7247571, "lon": 126.5313347 },
+    { "lat": 35.7248241, "lon": 126.5313153 },
+    { "lat": 35.7248409, "lon": 126.5312751 },
+    { "lat": 35.7248382, "lon": 126.5312194 },
+    { "lat": 35.7248023, "lon": 126.5309170 },
+    { "lat": 35.7248132, "lon": 126.5308580 },
+    { "lat": 35.7248447, "lon": 126.5307936 },
+    { "lat": 35.7255992, "lon": 126.5297730 },
+    { "lat": 35.7254468, "lon": 126.5295558 },
+    { "lat": 35.7258671, "lon": 126.5289791 },
+    { "lat": 35.7259302, "lon": 126.5289000 },
+    { "lat": 35.7259890, "lon": 126.5288195 },
+    { "lat": 35.7260636, "lon": 126.5287256 },
+    { "lat": 35.7261686, "lon": 126.5285687 },
+    { "lat": 35.7269874, "lon": 126.5274516 },
+    { "lat": 35.7271975, "lon": 126.5272196 },
+    { "lat": 35.7273205, "lon": 126.5272102 },
+    { "lat": 35.7274054, "lon": 126.5272343 },
+    { "lat": 35.7274664, "lon": 126.5272866 },
+    { "lat": 35.7275132, "lon": 126.5273510 },
+    { "lat": 35.7276613, "lon": 126.5276554 },
+    { "lat": 35.7278257, "lon": 126.5279558 },
+    { "lat": 35.7279346, "lon": 126.5281825 },
+    { "lat": 35.7280402, "lon": 126.5283930 },
+    { "lat": 35.7281806, "lon": 126.5286425 }
+  ],
+  "tags": {
+    "area": "yes",
+    "man_made": "breakwater"
+  }
+},
+{
+  "type": "way",
+  "id": 826477895,
+  "bounds": {
+    "minlat": 35.6986114,
+    "minlon": 126.5548242,
+    "maxlat": 35.6990154,
+    "maxlon": 126.5554968
+  },
+  "geometry": [
+    { "lat": 35.6990154, "lon": 126.5553654 },
+    { "lat": 35.6987252, "lon": 126.5548289 },
+    { "lat": 35.6987028, "lon": 126.5548242 },
+    { "lat": 35.6986114, "lon": 126.5548926 },
+    { "lat": 35.6986114, "lon": 126.5549328 },
+    { "lat": 35.6989109, "lon": 126.5554968 },
+    { "lat": 35.6990154, "lon": 126.5553654 }
+  ],
+  "tags": {
+    "area": "yes",
+    "man_made": "breakwater"
+  }
+},
+{
+  "type": "way",
+  "id": 908053714,
+  "bounds": {
+    "minlat": 35.8139967,
+    "minlon": 126.4785915,
+    "maxlat": 35.8161721,
+    "maxlon": 126.4808656
+  },
+  "geometry": [
+    { "lat": 35.8161721, "lon": 126.4785915 },
+    { "lat": 35.8151351, "lon": 126.4796756 },
+    { "lat": 35.8139967, "lon": 126.4808656 }
+  ],
+  "tags": {
+    "name": "신시배수갑문",
+    "seamark:type": "gate",
+    "waterway": "lock_gate"
+  }
+},
+{
+  "type": "way",
+  "id": 908053715,
+  "bounds": {
+    "minlat": 35.8142883,
+    "minlon": 126.4790022,
+    "maxlat": 35.8165110,
+    "maxlon": 126.4812835
+  },
+  "geometry": [
+    { "lat": 35.8165110, "lon": 126.4790022 },
+    { "lat": 35.8142883, "lon": 126.4812835 }
+  ],
+  "tags": {
+    "name": "신시배수갑문",
+    "seamark:type": "gate",
+    "waterway": "lock_gate"
+  }
+},
+{
+  "type": "way",
+  "id": 908053717,
+  "bounds": {
+    "minlat": 35.8157063,
+    "minlon": 126.4777147,
+    "maxlat": 35.8158238,
+    "maxlon": 126.4778225
+  },
+  "geometry": [
+    { "lat": 35.8158238, "lon": 126.4777147 },
+    { "lat": 35.8157464, "lon": 126.4777411 },
+    { "lat": 35.8157063, "lon": 126.4778225 }
+  ],
+  "tags": {
+    "seamark:type": "gate",
+    "waterway": "lock_gate"
+  }
+},
+{
+  "type": "way",
+  "id": 908053718,
+  "bounds": {
+    "minlat": 35.8157509,
+    "minlon": 126.4777657,
+    "maxlat": 35.8158648,
+    "maxlon": 126.4778753
+  },
+  "geometry": [
+    { "lat": 35.8158648, "lon": 126.4777657 },
+    { "lat": 35.8158282, "lon": 126.4778455 },
+    { "lat": 35.8157509, "lon": 126.4778753 }
+  ],
+  "tags": {
+    "seamark:type": "gate",
+    "waterway": "lock_gate"
+  }
+},
+{
+  "type": "way",
+  "id": 908053719,
+  "bounds": {
+    "minlat": 35.8161742,
+    "minlon": 126.4782836,
+    "maxlat": 35.8163040,
+    "maxlon": 126.4784202
+  },
+  "geometry": [
+    { "lat": 35.8163040, "lon": 126.4782836 },
+    { "lat": 35.8162157, "lon": 126.4783251 },
+    { "lat": 35.8161742, "lon": 126.4784202 }
+  ],
+  "tags": {
+    "seamark:type": "gate",
+    "waterway": "lock_gate"
+  }
+},
+{
+  "type": "way",
+  "id": 946849629,
+  "bounds": {
+    "minlat": 35.6921505,
+    "minlon": 126.6352322,
+    "maxlat": 35.6922554,
+    "maxlon": 126.6352388
+  },
+  "geometry": [
+    { "lat": 35.6922554, "lon": 126.6352322 },
+    { "lat": 35.6922162, "lon": 126.6352346 },
+    { "lat": 35.6921709, "lon": 126.6352375 },
+    { "lat": 35.6921505, "lon": 126.6352388 }
+  ],
+  "tags": {
+    "waterway": "weir"
+  }
+},
+{
+  "type": "way",
+  "id": 946849630,
+  "bounds": {
+    "minlat": 35.6920924,
+    "minlon": 126.6343670,
+    "maxlat": 35.6921521,
+    "maxlon": 126.6344421
+  },
+  "geometry": [
+    { "lat": 35.6921521, "lon": 126.6343670 },
+    { "lat": 35.6921176, "lon": 126.6344104 },
+    { "lat": 35.6920924, "lon": 126.6344421 }
+  ],
+  "tags": {
+    "waterway": "weir"
+  }
+},
+{
+  "type": "way",
+  "id": 946849636,
+  "bounds": {
+    "minlat": 35.6973948,
+    "minlon": 126.6455694,
+    "maxlat": 35.6974689,
+    "maxlon": 126.6456176
+  },
+  "geometry": [
+    { "lat": 35.6973948, "lon": 126.6456176 },
+    { "lat": 35.6974689, "lon": 126.6455694 }
+  ],
+  "tags": {
+    "waterway": "weir"
+  }
+},
+{
+  "type": "way",
+  "id": 955985127,
+  "bounds": {
+    "minlat": 35.8032616,
+    "minlon": 126.5995451,
+    "maxlat": 35.8120776,
+    "maxlon": 126.6188871
+  },
+  "geometry": [
+    { "lat": 35.8112833, "lon": 126.6158992 },
+    { "lat": 35.8117579, "lon": 126.6157646 },
+    { "lat": 35.8118492, "lon": 126.6157190 },
+    { "lat": 35.8119370, "lon": 126.6156152 },
+    { "lat": 35.8120189, "lon": 126.6154911 },
+    { "lat": 35.8120754, "lon": 126.6153006 },
+    { "lat": 35.8120776, "lon": 126.6151544 },
+    { "lat": 35.8120624, "lon": 126.6150016 },
+    { "lat": 35.8117078, "lon": 126.6142680 },
+    { "lat": 35.8114218, "lon": 126.6136484 },
+    { "lat": 35.8106877, "lon": 126.6117695 },
+    { "lat": 35.8103940, "lon": 126.6108173 },
+    { "lat": 35.8102527, "lon": 126.6104498 },
+    { "lat": 35.8095849, "lon": 126.6089961 },
+    { "lat": 35.8090106, "lon": 126.6078106 },
+    { "lat": 35.8081318, "lon": 126.6062468 },
+    { "lat": 35.8075880, "lon": 126.6053671 },
+    { "lat": 35.8063460, "lon": 126.6035217 },
+    { "lat": 35.8059370, "lon": 126.6029692 },
+    { "lat": 35.8053432, "lon": 126.6022128 },
+    { "lat": 35.8043613, "lon": 126.6010454 },
+    { "lat": 35.8041382, "lon": 126.6005286 },
+    { "lat": 35.8034826, "lon": 126.5995451 },
+    { "lat": 35.8032616, "lon": 126.5995986 },
+    { "lat": 35.8038411, "lon": 126.6004640 },
+    { "lat": 35.8039352, "lon": 126.6006115 },
+    { "lat": 35.8039798, "lon": 126.6006906 },
+    { "lat": 35.8041663, "lon": 126.6011466 },
+    { "lat": 35.8050517, "lon": 126.6021967 },
+    { "lat": 35.8060741, "lon": 126.6034842 },
+    { "lat": 35.8071465, "lon": 126.6050237 },
+    { "lat": 35.8079883, "lon": 126.6063890 },
+    { "lat": 35.8087322, "lon": 126.6077086 },
+    { "lat": 35.8095610, "lon": 126.6094011 },
+    { "lat": 35.8101852, "lon": 126.6108254 },
+    { "lat": 35.8112989, "lon": 126.6136980 },
+    { "lat": 35.8118775, "lon": 126.6151169 },
+    { "lat": 35.8118992, "lon": 126.6152188 },
+    { "lat": 35.8118949, "lon": 126.6153221 },
+    { "lat": 35.8118699, "lon": 126.6154267 },
+    { "lat": 35.8118122, "lon": 126.6155501 },
+    { "lat": 35.8117568, "lon": 126.6156118 },
+    { "lat": 35.8111967, "lon": 126.6158277 },
+    { "lat": 35.8094739, "lon": 126.6166484 },
+    { "lat": 35.8087735, "lon": 126.6170910 },
+    { "lat": 35.8080688, "lon": 126.6176435 },
+    { "lat": 35.8076511, "lon": 126.6180097 },
+    { "lat": 35.8072792, "lon": 126.6183785 },
+    { "lat": 35.8068398, "lon": 126.6188653 },
+    { "lat": 35.8069121, "lon": 126.6188871 },
+    { "lat": 35.8069243, "lon": 126.6188867 },
+    { "lat": 35.8069377, "lon": 126.6188812 },
+    { "lat": 35.8071435, "lon": 126.6186573 },
+    { "lat": 35.8076653, "lon": 126.6181317 },
+    { "lat": 35.8079648, "lon": 126.6178627 },
+    { "lat": 35.8084657, "lon": 126.6174611 },
+    { "lat": 35.8089848, "lon": 126.6170774 },
+    { "lat": 35.8095207, "lon": 126.6167289 },
+    { "lat": 35.8112833, "lon": 126.6158992 }
+  ],
+  "tags": {
+    "area": "yes",
+    "man_made": "breakwater"
+  }
+},
+{
+  "type": "way",
+  "id": 955985229,
+  "bounds": {
+    "minlat": 35.7754189,
+    "minlon": 126.5727675,
+    "maxlat": 35.7771606,
+    "maxlon": 126.5749213
+  },
+  "geometry": [
+    { "lat": 35.7771606, "lon": 126.5727805 },
+    { "lat": 35.7771192, "lon": 126.5728347 },
+    { "lat": 35.7764261, "lon": 126.5737346 },
+    { "lat": 35.7755121, "lon": 126.5749213 },
+    { "lat": 35.7754189, "lon": 126.5748133 },
+    { "lat": 35.7763361, "lon": 126.5736173 },
+    { "lat": 35.7764655, "lon": 126.5735063 },
+    { "lat": 35.7769973, "lon": 126.5728024 },
+    { "lat": 35.7770462, "lon": 126.5727735 },
+    { "lat": 35.7771088, "lon": 126.5727675 },
+    { "lat": 35.7771606, "lon": 126.5727805 }
+  ],
+  "tags": {
+    "area": "yes",
+    "man_made": "breakwater"
+  }
+},
+{
+  "type": "way",
+  "id": 955985230,
+  "bounds": {
+    "minlat": 35.7784715,
+    "minlon": 126.5750647,
+    "maxlat": 35.8027818,
+    "maxlon": 126.5991271
+  },
+  "geometry": [
+    { "lat": 35.7853127, "lon": 126.5834373 },
+    { "lat": 35.7869570, "lon": 126.5849794 },
+    { "lat": 35.7913243, "lon": 126.5889675 },
+    { "lat": 35.8013597, "lon": 126.5981062 },
+    { "lat": 35.8018373, "lon": 126.5982800 },
+    { "lat": 35.8027478, "lon": 126.5988378 },
+    { "lat": 35.8027818, "lon": 126.5991271 },
+    { "lat": 35.8018909, "lon": 126.5985945 },
+    { "lat": 35.8013427, "lon": 126.5983880 },
+    { "lat": 35.7965088, "lon": 126.5939730 },
+    { "lat": 35.7910110, "lon": 126.5889761 },
+    { "lat": 35.7909436, "lon": 126.5888634 },
+    { "lat": 35.7904453, "lon": 126.5884075 },
+    { "lat": 35.7903344, "lon": 126.5883645 },
+    { "lat": 35.7892117, "lon": 126.5873507 },
+    { "lat": 35.7859437, "lon": 126.5843761 },
+    { "lat": 35.7851821, "lon": 126.5836197 },
+    { "lat": 35.7843379, "lon": 126.5827212 },
+    { "lat": 35.7784715, "lon": 126.5759352 },
+    { "lat": 35.7790979, "lon": 126.5751265 },
+    { "lat": 35.7791450, "lon": 126.5750647 },
+    { "lat": 35.7791698, "lon": 126.5751111 },
+    { "lat": 35.7791725, "lon": 126.5751664 },
+    { "lat": 35.7791638, "lon": 126.5752053 },
+    { "lat": 35.7786897, "lon": 126.5758581 },
+    { "lat": 35.7844213, "lon": 126.5825147 },
+    { "lat": 35.7853127, "lon": 126.5834373 }
+  ],
+  "tags": {
+    "area": "yes",
+    "man_made": "breakwater"
+  }
+},
+{
+  "type": "way",
+  "id": 970881521,
+  "bounds": {
+    "minlat": 35.7218093,
+    "minlon": 126.6393346,
+    "maxlat": 35.7219334,
+    "maxlon": 126.6407588
+  },
+  "geometry": [
+    { "lat": 35.7218093, "lon": 126.6393346 },
+    { "lat": 35.7219334, "lon": 126.6407588 }
+  ],
+  "tags": {
+    "waterway": "dam"
+  }
+},
+{
+  "type": "way",
+  "id": 971155379,
+  "bounds": {
+    "minlat": 35.9003306,
+    "minlon": 126.5879350,
+    "maxlat": 35.9011638,
+    "maxlon": 126.5879544
+  },
+  "geometry": [
+    { "lat": 35.9011638, "lon": 126.5879544 },
+    { "lat": 35.9003306, "lon": 126.5879350 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "남북9교",
+    "bridge:name:ko": "남북9교",
+    "change": "no",
+    "expressway": "yes",
+    "highway": "trunk",
+    "layer": "1",
+    "motorroad": "no",
+    "name": "새만금 남북도로",
+    "name:ko": "새만금 남북도로",
+    "oneway": "yes",
+    "ref": "4",
+    "start_date": "2022-12-29",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 971169398,
+  "bounds": {
+    "minlat": 35.7943757,
+    "minlon": 126.6169757,
+    "maxlat": 35.8128470,
+    "maxlon": 126.6445287
+  },
+  "geometry": [
+    { "lat": 35.8123353, "lon": 126.6171285 },
+    { "lat": 35.8123886, "lon": 126.6171326 },
+    { "lat": 35.8124582, "lon": 126.6171741 },
+    { "lat": 35.8124996, "lon": 126.6172332 },
+    { "lat": 35.8126703, "lon": 126.6178983 },
+    { "lat": 35.8126687, "lon": 126.6179188 },
+    { "lat": 35.8126575, "lon": 126.6179382 },
+    { "lat": 35.8126404, "lon": 126.6179423 },
+    { "lat": 35.8126880, "lon": 126.6181549 },
+    { "lat": 35.8127546, "lon": 126.6181263 },
+    { "lat": 35.8127862, "lon": 126.6181005 },
+    { "lat": 35.8128144, "lon": 126.6180589 },
+    { "lat": 35.8128367, "lon": 126.6180110 },
+    { "lat": 35.8128470, "lon": 126.6179456 },
+    { "lat": 35.8128384, "lon": 126.6178608 },
+    { "lat": 35.8126758, "lon": 126.6172385 },
+    { "lat": 35.8126301, "lon": 126.6171433 },
+    { "lat": 35.8125713, "lon": 126.6170695 },
+    { "lat": 35.8124756, "lon": 126.6170052 },
+    { "lat": 35.8123506, "lon": 126.6169757 },
+    { "lat": 35.8122429, "lon": 126.6169944 },
+    { "lat": 35.8115077, "lon": 126.6172412 },
+    { "lat": 35.8105420, "lon": 126.6176409 },
+    { "lat": 35.8100090, "lon": 126.6178822 },
+    { "lat": 35.8094761, "lon": 126.6181639 },
+    { "lat": 35.8089476, "lon": 126.6184562 },
+    { "lat": 35.8084016, "lon": 126.6188398 },
+    { "lat": 35.8079752, "lon": 126.6192046 },
+    { "lat": 35.8073074, "lon": 126.6198617 },
+    { "lat": 35.8068746, "lon": 126.6203928 },
+    { "lat": 35.8063372, "lon": 126.6211604 },
+    { "lat": 35.8057412, "lon": 126.6222650 },
+    { "lat": 35.8053499, "lon": 126.6232430 },
+    { "lat": 35.8051822, "lon": 126.6237643 },
+    { "lat": 35.8050321, "lon": 126.6243021 },
+    { "lat": 35.8046346, "lon": 126.6261988 },
+    { "lat": 35.8037266, "lon": 126.6307113 },
+    { "lat": 35.8032527, "lon": 126.6330072 },
+    { "lat": 35.8030874, "lon": 126.6336805 },
+    { "lat": 35.8028017, "lon": 126.6345934 },
+    { "lat": 35.8024804, "lon": 126.6354695 },
+    { "lat": 35.8020736, "lon": 126.6363841 },
+    { "lat": 35.8015755, "lon": 126.6373149 },
+    { "lat": 35.8009925, "lon": 126.6382375 },
+    { "lat": 35.8004497, "lon": 126.6389771 },
+    { "lat": 35.8000766, "lon": 126.6394030 },
+    { "lat": 35.7995567, "lon": 126.6399649 },
+    { "lat": 35.7990324, "lon": 126.6404718 },
+    { "lat": 35.7964307, "lon": 126.6426784 },
+    { "lat": 35.7951251, "lon": 126.6437857 },
+    { "lat": 35.7944518, "lon": 126.6443154 },
+    { "lat": 35.7943854, "lon": 126.6443798 },
+    { "lat": 35.7943757, "lon": 126.6444267 },
+    { "lat": 35.7943871, "lon": 126.6445287 },
+    { "lat": 35.7953101, "lon": 126.6438138 },
+    { "lat": 35.7961672, "lon": 126.6430977 },
+    { "lat": 35.7976118, "lon": 126.6418505 },
+    { "lat": 35.7991390, "lon": 126.6405442 },
+    { "lat": 35.7997307, "lon": 126.6399729 },
+    { "lat": 35.8003355, "lon": 126.6392943 },
+    { "lat": 35.8006879, "lon": 126.6388491 },
+    { "lat": 35.8010795, "lon": 126.6383126 },
+    { "lat": 35.8016538, "lon": 126.6374168 },
+    { "lat": 35.8021737, "lon": 126.6364297 },
+    { "lat": 35.8025870, "lon": 126.6355070 },
+    { "lat": 35.8029133, "lon": 126.6346300 },
+    { "lat": 35.8031918, "lon": 126.6337126 },
+    { "lat": 35.8033636, "lon": 126.6330206 },
+    { "lat": 35.8044448, "lon": 126.6277286 },
+    { "lat": 35.8050930, "lon": 126.6245288 },
+    { "lat": 35.8051996, "lon": 126.6241050 },
+    { "lat": 35.8053497, "lon": 126.6235900 },
+    { "lat": 35.8055063, "lon": 126.6231152 },
+    { "lat": 35.8058587, "lon": 126.6222945 },
+    { "lat": 35.8063046, "lon": 126.6214469 },
+    { "lat": 35.8068267, "lon": 126.6206583 },
+    { "lat": 35.8073857, "lon": 126.6199663 },
+    { "lat": 35.8080949, "lon": 126.6192743 },
+    { "lat": 35.8086234, "lon": 126.6188452 },
+    { "lat": 35.8091629, "lon": 126.6184750 },
+    { "lat": 35.8101700, "lon": 126.6179520 },
+    { "lat": 35.8115273, "lon": 126.6173807 },
+    { "lat": 35.8123353, "lon": 126.6171285 }
+  ],
+  "tags": {
+    "area": "yes",
+    "man_made": "breakwater"
+  }
+},
+{
+  "type": "way",
+  "id": 971169400,
+  "bounds": {
+    "minlat": 35.7993554,
+    "minlon": 126.6297589,
+    "maxlat": 35.8013221,
+    "maxlon": 126.6375777
+  },
+  "geometry": [
+    { "lat": 35.8012286, "lon": 126.6297589 },
+    { "lat": 35.8008271, "lon": 126.6342759 },
+    { "lat": 35.8007597, "lon": 126.6347171 },
+    { "lat": 35.8006226, "lon": 126.6352496 },
+    { "lat": 35.8004986, "lon": 126.6356277 },
+    { "lat": 35.8003028, "lon": 126.6361025 },
+    { "lat": 35.8000429, "lon": 126.6365907 },
+    { "lat": 35.7996567, "lon": 126.6371432 },
+    { "lat": 35.7993554, "lon": 126.6374798 },
+    { "lat": 35.7994055, "lon": 126.6375777 },
+    { "lat": 35.7995294, "lon": 126.6374341 },
+    { "lat": 35.7996926, "lon": 126.6372448 },
+    { "lat": 35.7999800, "lon": 126.6368615 },
+    { "lat": 35.8002169, "lon": 126.6364592 },
+    { "lat": 35.8004704, "lon": 126.6359442 },
+    { "lat": 35.8006172, "lon": 126.6355674 },
+    { "lat": 35.8007662, "lon": 126.6350846 },
+    { "lat": 35.8008924, "lon": 126.6345052 },
+    { "lat": 35.8009903, "lon": 126.6336027 },
+    { "lat": 35.8013221, "lon": 126.6297701 },
+    { "lat": 35.8012286, "lon": 126.6297589 }
+  ],
+  "tags": {
+    "area": "yes",
+    "man_made": "breakwater"
+  }
+},
+{
+  "type": "way",
+  "id": 971169401,
+  "bounds": {
+    "minlat": 35.8013596,
+    "minlon": 126.6187151,
+    "maxlat": 35.8066146,
+    "maxlon": 126.6270453
+  },
+  "geometry": [
+    { "lat": 35.8066146, "lon": 126.6187459 },
+    { "lat": 35.8064243, "lon": 126.6189793 },
+    { "lat": 35.8060806, "lon": 126.6194352 },
+    { "lat": 35.8059229, "lon": 126.6196445 },
+    { "lat": 35.8058728, "lon": 126.6196954 },
+    { "lat": 35.8038400, "lon": 126.6230240 },
+    { "lat": 35.8014275, "lon": 126.6269240 },
+    { "lat": 35.8013596, "lon": 126.6270453 },
+    { "lat": 35.8013601, "lon": 126.6268623 },
+    { "lat": 35.8023978, "lon": 126.6252047 },
+    { "lat": 35.8037835, "lon": 126.6229382 },
+    { "lat": 35.8053892, "lon": 126.6203416 },
+    { "lat": 35.8058098, "lon": 126.6196243 },
+    { "lat": 35.8059000, "lon": 126.6195412 },
+    { "lat": 35.8062687, "lon": 126.6190316 },
+    { "lat": 35.8065184, "lon": 126.6187225 },
+    { "lat": 35.8065456, "lon": 126.6187151 },
+    { "lat": 35.8065793, "lon": 126.6187231 },
+    { "lat": 35.8066146, "lon": 126.6187459 }
+  ],
+  "tags": {
+    "area": "yes",
+    "man_made": "breakwater"
+  }
+},
+{
+  "type": "way",
+  "id": 971169402,
+  "bounds": {
+    "minlat": 35.8013956,
+    "minlon": 126.6189444,
+    "maxlat": 35.8067876,
+    "maxlon": 126.6281030
+  },
+  "geometry": [
+    { "lat": 35.8067767, "lon": 126.6189444 },
+    { "lat": 35.8065744, "lon": 126.6191831 },
+    { "lat": 35.8062242, "lon": 126.6196646 },
+    { "lat": 35.8060860, "lon": 126.6198778 },
+    { "lat": 35.8059936, "lon": 126.6200280 },
+    { "lat": 35.8059294, "lon": 126.6201031 },
+    { "lat": 35.8044013, "lon": 126.6225842 },
+    { "lat": 35.8022303, "lon": 126.6261032 },
+    { "lat": 35.8020388, "lon": 126.6265082 },
+    { "lat": 35.8017919, "lon": 126.6270635 },
+    { "lat": 35.8013956, "lon": 126.6280906 },
+    { "lat": 35.8014992, "lon": 126.6281030 },
+    { "lat": 35.8015135, "lon": 126.6280237 },
+    { "lat": 35.8018909, "lon": 126.6270715 },
+    { "lat": 35.8021302, "lon": 126.6264975 },
+    { "lat": 35.8023308, "lon": 126.6260878 },
+    { "lat": 35.8044657, "lon": 126.6226705 },
+    { "lat": 35.8059654, "lon": 126.6201995 },
+    { "lat": 35.8060751, "lon": 126.6200656 },
+    { "lat": 35.8062743, "lon": 126.6197585 },
+    { "lat": 35.8067734, "lon": 126.6190846 },
+    { "lat": 35.8067870, "lon": 126.6190316 },
+    { "lat": 35.8067876, "lon": 126.6189907 },
+    { "lat": 35.8067767, "lon": 126.6189444 }
+  ],
+  "tags": {
+    "area": "yes",
+    "man_made": "breakwater"
+  }
+},
+{
+  "type": "way",
+  "id": 971169405,
+  "bounds": {
+    "minlat": 35.8066614,
+    "minlon": 126.6152074,
+    "maxlat": 35.8108862,
+    "maxlon": 126.6186742
+  },
+  "geometry": [
+    { "lat": 35.8108862, "lon": 126.6152074 },
+    { "lat": 35.8108525, "lon": 126.6153388 },
+    { "lat": 35.8108264, "lon": 126.6153932 },
+    { "lat": 35.8094130, "lon": 126.6163748 },
+    { "lat": 35.8087909, "lon": 126.6167530 },
+    { "lat": 35.8079731, "lon": 126.6173753 },
+    { "lat": 35.8075619, "lon": 126.6177455 },
+    { "lat": 35.8066810, "lon": 126.6186742 },
+    { "lat": 35.8066614, "lon": 126.6186132 },
+    { "lat": 35.8066630, "lon": 126.6185763 },
+    { "lat": 35.8066875, "lon": 126.6185313 },
+    { "lat": 35.8075032, "lon": 126.6176610 },
+    { "lat": 35.8079339, "lon": 126.6172841 },
+    { "lat": 35.8087757, "lon": 126.6166377 },
+    { "lat": 35.8093891, "lon": 126.6162729 },
+    { "lat": 35.8108458, "lon": 126.6152577 },
+    { "lat": 35.8108862, "lon": 126.6152074 }
+  ],
+  "tags": {
+    "area": "yes",
+    "man_made": "breakwater"
+  }
+},
+{
+  "type": "way",
+  "id": 972076683,
+  "bounds": {
+    "minlat": 35.8162111,
+    "minlon": 126.4783395,
+    "maxlat": 35.8163473,
+    "maxlon": 126.4784618
+  },
+  "geometry": [
+    { "lat": 35.8163473, "lon": 126.4783395 },
+    { "lat": 35.8163061, "lon": 126.4784312 },
+    { "lat": 35.8162111, "lon": 126.4784618 }
+  ],
+  "tags": {
+    "seamark:type": "gate",
+    "waterway": "lock_gate"
+  }
+},
+{
+  "type": "way",
+  "id": 1002050989,
+  "bounds": {
+    "minlat": 35.8128688,
+    "minlon": 126.6189531,
+    "maxlat": 35.8176761,
+    "maxlon": 126.6455324
+  },
+  "geometry": [
+    { "lat": 35.8136233, "lon": 126.6229146 },
+    { "lat": 35.8135273, "lon": 126.6226351 },
+    { "lat": 35.8134610, "lon": 126.6223562 },
+    { "lat": 35.8131662, "lon": 126.6206597 },
+    { "lat": 35.8130945, "lon": 126.6203700 },
+    { "lat": 35.8130553, "lon": 126.6202439 },
+    { "lat": 35.8130618, "lon": 126.6201165 },
+    { "lat": 35.8131086, "lon": 126.6199985 },
+    { "lat": 35.8131793, "lon": 126.6199207 },
+    { "lat": 35.8132304, "lon": 126.6198336 },
+    { "lat": 35.8132652, "lon": 126.6197182 },
+    { "lat": 35.8132554, "lon": 126.6196056 },
+    { "lat": 35.8131467, "lon": 126.6191764 },
+    { "lat": 35.8131162, "lon": 126.6190812 },
+    { "lat": 35.8130716, "lon": 126.6190141 },
+    { "lat": 35.8130075, "lon": 126.6189659 },
+    { "lat": 35.8129504, "lon": 126.6189531 },
+    { "lat": 35.8128688, "lon": 126.6189578 },
+    { "lat": 35.8129268, "lon": 126.6191973 },
+    { "lat": 35.8129504, "lon": 126.6191905 },
+    { "lat": 35.8129656, "lon": 126.6191932 },
+    { "lat": 35.8129775, "lon": 126.6192012 },
+    { "lat": 35.8129890, "lon": 126.6192207 },
+    { "lat": 35.8130814, "lon": 126.6196378 },
+    { "lat": 35.8130901, "lon": 126.6197035 },
+    { "lat": 35.8130847, "lon": 126.6197477 },
+    { "lat": 35.8130520, "lon": 126.6197973 },
+    { "lat": 35.8129389, "lon": 126.6199636 },
+    { "lat": 35.8129128, "lon": 126.6200870 },
+    { "lat": 35.8129128, "lon": 126.6202024 },
+    { "lat": 35.8131108, "lon": 126.6213047 },
+    { "lat": 35.8132772, "lon": 126.6224138 },
+    { "lat": 35.8132989, "lon": 126.6224876 },
+    { "lat": 35.8133816, "lon": 126.6225976 },
+    { "lat": 35.8134088, "lon": 126.6226526 },
+    { "lat": 35.8135399, "lon": 126.6229610 },
+    { "lat": 35.8136012, "lon": 126.6231018 },
+    { "lat": 35.8137383, "lon": 126.6233762 },
+    { "lat": 35.8138371, "lon": 126.6235457 },
+    { "lat": 35.8138951, "lon": 126.6236633 },
+    { "lat": 35.8139373, "lon": 126.6237910 },
+    { "lat": 35.8139625, "lon": 126.6239253 },
+    { "lat": 35.8139700, "lon": 126.6240629 },
+    { "lat": 35.8139596, "lon": 126.6242010 },
+    { "lat": 35.8139263, "lon": 126.6243424 },
+    { "lat": 35.8139164, "lon": 126.6244794 },
+    { "lat": 35.8139278, "lon": 126.6246163 },
+    { "lat": 35.8139602, "lon": 126.6247481 },
+    { "lat": 35.8140116, "lon": 126.6248683 },
+    { "lat": 35.8141031, "lon": 126.6249901 },
+    { "lat": 35.8142131, "lon": 126.6251367 },
+    { "lat": 35.8142992, "lon": 126.6252844 },
+    { "lat": 35.8143610, "lon": 126.6254516 },
+    { "lat": 35.8143951, "lon": 126.6256305 },
+    { "lat": 35.8144004, "lon": 126.6258141 },
+    { "lat": 35.8143765, "lon": 126.6259955 },
+    { "lat": 35.8143244, "lon": 126.6261677 },
+    { "lat": 35.8142461, "lon": 126.6263240 },
+    { "lat": 35.8141445, "lon": 126.6264585 },
+    { "lat": 35.8141059, "lon": 126.6265015 },
+    { "lat": 35.8140999, "lon": 126.6265210 },
+    { "lat": 35.8141026, "lon": 126.6265465 },
+    { "lat": 35.8144680, "lon": 126.6275355 },
+    { "lat": 35.8147812, "lon": 126.6284341 },
+    { "lat": 35.8150509, "lon": 126.6293111 },
+    { "lat": 35.8154707, "lon": 126.6307649 },
+    { "lat": 35.8162385, "lon": 126.6341418 },
+    { "lat": 35.8169214, "lon": 126.6369206 },
+    { "lat": 35.8170911, "lon": 126.6378486 },
+    { "lat": 35.8172042, "lon": 126.6387069 },
+    { "lat": 35.8173303, "lon": 126.6399783 },
+    { "lat": 35.8174173, "lon": 126.6413999 },
+    { "lat": 35.8174652, "lon": 126.6428912 },
+    { "lat": 35.8174217, "lon": 126.6443020 },
+    { "lat": 35.8173216, "lon": 126.6453910 },
+    { "lat": 35.8173107, "lon": 126.6454983 },
+    { "lat": 35.8174883, "lon": 126.6455324 },
+    { "lat": 35.8176305, "lon": 126.6443020 },
+    { "lat": 35.8176696, "lon": 126.6434222 },
+    { "lat": 35.8176761, "lon": 126.6422903 },
+    { "lat": 35.8176044, "lon": 126.6410780 },
+    { "lat": 35.8175304, "lon": 126.6398468 },
+    { "lat": 35.8173934, "lon": 126.6386319 },
+    { "lat": 35.8172390, "lon": 126.6375133 },
+    { "lat": 35.8167844, "lon": 126.6354158 },
+    { "lat": 35.8163886, "lon": 126.6340050 },
+    { "lat": 35.8158709, "lon": 126.6317573 },
+    { "lat": 35.8156186, "lon": 126.6307488 },
+    { "lat": 35.8152162, "lon": 126.6291985 },
+    { "lat": 35.8148769, "lon": 126.6281256 },
+    { "lat": 35.8143767, "lon": 126.6267657 },
+    { "lat": 35.8143223, "lon": 126.6265780 },
+    { "lat": 35.8143223, "lon": 126.6263875 },
+    { "lat": 35.8143723, "lon": 126.6261810 },
+    { "lat": 35.8144376, "lon": 126.6259718 },
+    { "lat": 35.8144615, "lon": 126.6257572 },
+    { "lat": 35.8144484, "lon": 126.6255346 },
+    { "lat": 35.8143788, "lon": 126.6252905 },
+    { "lat": 35.8142505, "lon": 126.6250491 },
+    { "lat": 35.8140961, "lon": 126.6248319 },
+    { "lat": 35.8140341, "lon": 126.6247179 },
+    { "lat": 35.8139960, "lon": 126.6245985 },
+    { "lat": 35.8139862, "lon": 126.6245140 },
+    { "lat": 35.8139938, "lon": 126.6244027 },
+    { "lat": 35.8140352, "lon": 126.6240326 },
+    { "lat": 35.8140156, "lon": 126.6238368 },
+    { "lat": 35.8139416, "lon": 126.6236061 },
+    { "lat": 35.8138285, "lon": 126.6233888 },
+    { "lat": 35.8136233, "lon": 126.6229146 }
+  ],
+  "tags": {
+    "area": "yes",
+    "man_made": "breakwater"
+  }
+},
+{
+  "type": "way",
+  "id": 1124955378,
+  "bounds": {
+    "minlat": 35.8856831,
+    "minlon": 126.5872474,
+    "maxlat": 35.8865084,
+    "maxlon": 126.5872893
+  },
+  "geometry": [
+    { "lat": 35.8856831, "lon": 126.5872474 },
+    { "lat": 35.8860736, "lon": 126.5872700 },
+    { "lat": 35.8863144, "lon": 126.5872799 },
+    { "lat": 35.8865084, "lon": 126.5872893 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "남북8교",
+    "bridge:name:ko": "남북8교",
+    "expressway": "yes",
+    "highway": "trunk",
+    "layer": "1",
+    "motorroad": "no",
+    "name": "새만금 남북도로",
+    "name:ko": "새만금 남북도로",
+    "oneway": "yes",
+    "ref": "4",
+    "start_date": "2022-12-29"
+  }
+},
+{
+  "type": "way",
+  "id": 1124955380,
+  "bounds": {
+    "minlat": 35.8856751,
+    "minlon": 126.5870861,
+    "maxlat": 35.8864847,
+    "maxlon": 126.5871322
+  },
+  "geometry": [
+    { "lat": 35.8864847, "lon": 126.5871322 },
+    { "lat": 35.8860682, "lon": 126.5871086 },
+    { "lat": 35.8856751, "lon": 126.5870861 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "남북8교",
+    "bridge:name:ko": "남북8교",
+    "expressway": "yes",
+    "highway": "trunk",
+    "layer": "1",
+    "motorroad": "no",
+    "name": "새만금 남북도로",
+    "name:ko": "새만금 남북도로",
+    "oneway": "yes",
+    "ref": "4",
+    "start_date": "2022-12-29"
+  }
+},
+{
+  "type": "way",
+  "id": 1124955382,
+  "bounds": {
+    "minlat": 35.9003310,
+    "minlon": 126.5880765,
+    "maxlat": 35.9011620,
+    "maxlon": 126.5880873
+  },
+  "geometry": [
+    { "lat": 35.9003310, "lon": 126.5880765 },
+    { "lat": 35.9011620, "lon": 126.5880873 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "남북9교",
+    "bridge:name:ko": "남북9교",
+    "expressway": "yes",
+    "highway": "trunk",
+    "layer": "1",
+    "motorroad": "no",
+    "name": "새만금 남북도로",
+    "name:ko": "새만금 남북도로",
+    "oneway": "yes",
+    "ref": "4",
+    "start_date": "2022-12-29",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1158577502,
+  "bounds": {
+    "minlat": 35.7487403,
+    "minlon": 126.6282612,
+    "maxlat": 35.7488121,
+    "maxlon": 126.6282653
+  },
+  "geometry": [
+    { "lat": 35.7488121, "lon": 126.6282612 },
+    { "lat": 35.7487403, "lon": 126.6282653 }
+  ],
+  "tags": {
+    "waterway": "sluice_gate"
+  }
+},
+{
+  "type": "way",
+  "id": 1158577503,
+  "bounds": {
+    "minlat": 35.7489467,
+    "minlon": 126.6282495,
+    "maxlat": 35.7490185,
+    "maxlon": 126.6282536
+  },
+  "geometry": [
+    { "lat": 35.7490185, "lon": 126.6282495 },
+    { "lat": 35.7489467, "lon": 126.6282536 }
+  ],
+  "tags": {
+    "waterway": "sluice_gate"
+  }
+},
+{
+  "type": "way",
+  "id": 1158577504,
+  "bounds": {
+    "minlat": 35.7491531,
+    "minlon": 126.6282378,
+    "maxlat": 35.7492249,
+    "maxlon": 126.6282419
+  },
+  "geometry": [
+    { "lat": 35.7492249, "lon": 126.6282378 },
+    { "lat": 35.7491842, "lon": 126.6282401 },
+    { "lat": 35.7491531, "lon": 126.6282419 }
+  ],
+  "tags": {
+    "waterway": "sluice_gate"
+  }
+},
+{
+  "type": "way",
+  "id": 1158577505,
+  "bounds": {
+    "minlat": 35.7493595,
+    "minlon": 126.6282261,
+    "maxlat": 35.7494313,
+    "maxlon": 126.6282302
+  },
+  "geometry": [
+    { "lat": 35.7494313, "lon": 126.6282261 },
+    { "lat": 35.7493595, "lon": 126.6282302 }
+  ],
+  "tags": {
+    "waterway": "sluice_gate"
+  }
+},
+{
+  "type": "way",
+  "id": 1182303093,
+  "bounds": {
+    "minlat": 35.7035226,
+    "minlon": 126.5321689,
+    "maxlat": 35.7283257,
+    "maxlon": 126.5547028
+  },
+  "geometry": [
+    { "lat": 35.7036303, "lon": 126.5536136 },
+    { "lat": 35.7042337, "lon": 126.5546723 },
+    { "lat": 35.7041833, "lon": 126.5547028 },
+    { "lat": 35.7035226, "lon": 126.5535429 },
+    { "lat": 35.7267130, "lon": 126.5339372 },
+    { "lat": 35.7272182, "lon": 126.5334624 },
+    { "lat": 35.7277212, "lon": 126.5328841 },
+    { "lat": 35.7279818, "lon": 126.5325771 },
+    { "lat": 35.7281016, "lon": 126.5324281 },
+    { "lat": 35.7281582, "lon": 126.5323114 },
+    { "lat": 35.7281809, "lon": 126.5321868 },
+    { "lat": 35.7281958, "lon": 126.5321716 },
+    { "lat": 35.7282312, "lon": 126.5321689 },
+    { "lat": 35.7283172, "lon": 126.5321877 },
+    { "lat": 35.7283257, "lon": 126.5322014 },
+    { "lat": 35.7283227, "lon": 126.5322226 },
+    { "lat": 35.7278006, "lon": 126.5329649 },
+    { "lat": 35.7274196, "lon": 126.5334193 },
+    { "lat": 35.7270113, "lon": 126.5338272 },
+    { "lat": 35.7036303, "lon": 126.5536136 }
+  ],
+  "tags": {
+    "area": "yes",
+    "man_made": "breakwater"
+  }
+},
+{
+  "type": "way",
+  "id": 1182303135,
+  "bounds": {
+    "minlat": 35.7275557,
+    "minlon": 126.5288554,
+    "maxlat": 35.7314603,
+    "maxlon": 126.5321562
+  },
+  "geometry": [
+    { "lat": 35.7308799, "lon": 126.5288554 },
+    { "lat": 35.7306998, "lon": 126.5291172 },
+    { "lat": 35.7306878, "lon": 126.5291816 },
+    { "lat": 35.7306976, "lon": 126.5292715 },
+    { "lat": 35.7312897, "lon": 126.5306597 },
+    { "lat": 35.7312935, "lon": 126.5306888 },
+    { "lat": 35.7312855, "lon": 126.5307205 },
+    { "lat": 35.7307151, "lon": 126.5316237 },
+    { "lat": 35.7306312, "lon": 126.5317042 },
+    { "lat": 35.7305017, "lon": 126.5317894 },
+    { "lat": 35.7302154, "lon": 126.5319322 },
+    { "lat": 35.7301185, "lon": 126.5319563 },
+    { "lat": 35.7300143, "lon": 126.5319709 },
+    { "lat": 35.7297244, "lon": 126.5319416 },
+    { "lat": 35.7285246, "lon": 126.5319496 },
+    { "lat": 35.7275905, "lon": 126.5319899 },
+    { "lat": 35.7275595, "lon": 126.5320113 },
+    { "lat": 35.7275557, "lon": 126.5320335 },
+    { "lat": 35.7275644, "lon": 126.5320489 },
+    { "lat": 35.7277010, "lon": 126.5321126 },
+    { "lat": 35.7281686, "lon": 126.5321092 },
+    { "lat": 35.7283733, "lon": 126.5321468 },
+    { "lat": 35.7287222, "lon": 126.5321562 },
+    { "lat": 35.7298735, "lon": 126.5321267 },
+    { "lat": 35.7302230, "lon": 126.5320871 },
+    { "lat": 35.7302763, "lon": 126.5320744 },
+    { "lat": 35.7306236, "lon": 126.5318598 },
+    { "lat": 35.7307858, "lon": 126.5317042 },
+    { "lat": 35.7310819, "lon": 126.5312576 },
+    { "lat": 35.7314325, "lon": 126.5307359 },
+    { "lat": 35.7314603, "lon": 126.5306675 },
+    { "lat": 35.7314586, "lon": 126.5305898 },
+    { "lat": 35.7308702, "lon": 126.5289315 },
+    { "lat": 35.7308799, "lon": 126.5288554 }
+  ],
+  "tags": {
+    "area": "yes",
+    "man_made": "breakwater"
+  }
+},
+{
+  "type": "way",
+  "id": 1182303139,
+  "bounds": {
+    "minlat": 35.7308348,
+    "minlon": 126.5243684,
+    "maxlat": 35.7322516,
+    "maxlon": 126.5266736
+  },
+  "geometry": [
+    { "lat": 35.7322516, "lon": 126.5243684 },
+    { "lat": 35.7316295, "lon": 126.5253805 },
+    { "lat": 35.7308348, "lon": 126.5266736 }
+  ],
+  "tags": {
+    "seamark:type": "gate",
+    "waterway": "lock_gate"
+  }
+},
+{
+  "type": "way",
+  "id": 1182303140,
+  "bounds": {
+    "minlat": 35.7304681,
+    "minlon": 126.5240299,
+    "maxlat": 35.7318846,
+    "maxlon": 126.5263124
+  },
+  "geometry": [
+    { "lat": 35.7318846, "lon": 126.5240299 },
+    { "lat": 35.7312576, "lon": 126.5250403 },
+    { "lat": 35.7304681, "lon": 126.5263124 }
+  ],
+  "tags": {
+    "seamark:type": "gate",
+    "waterway": "lock_gate"
+  }
+},
+{
+  "type": "way",
+  "id": 1182303141,
+  "bounds": {
+    "minlat": 35.7315450,
+    "minlon": 126.5235385,
+    "maxlat": 35.7315683,
+    "maxlon": 126.5235607
+  },
+  "geometry": [
+    { "lat": 35.7315450, "lon": 126.5235607 },
+    { "lat": 35.7315683, "lon": 126.5235385 }
+  ],
+  "tags": {
+    "seamark:type": "gate",
+    "waterway": "lock_gate"
+  }
+},
+{
+  "type": "way",
+  "id": 1182303142,
+  "bounds": {
+    "minlat": 35.7316055,
+    "minlon": 126.5235796,
+    "maxlat": 35.7316126,
+    "maxlon": 126.5236162
+  },
+  "geometry": [
+    { "lat": 35.7316126, "lon": 126.5235796 },
+    { "lat": 35.7316055, "lon": 126.5236162 }
+  ],
+  "tags": {
+    "seamark:type": "gate",
+    "waterway": "lock_gate"
+  }
+},
+{
+  "type": "way",
+  "id": 1182303145,
+  "bounds": {
+    "minlat": 35.7318345,
+    "minlon": 126.5238069,
+    "maxlat": 35.7318579,
+    "maxlon": 126.5238262
+  },
+  "geometry": [
+    { "lat": 35.7318579, "lon": 126.5238069 },
+    { "lat": 35.7318345, "lon": 126.5238262 }
+  ],
+  "tags": {
+    "seamark:type": "gate",
+    "waterway": "lock_gate"
+  }
+},
+{
+  "type": "way",
+  "id": 1182303146,
+  "bounds": {
+    "minlat": 35.7318909,
+    "minlon": 126.5238427,
+    "maxlat": 35.7318966,
+    "maxlon": 126.5238822
+  },
+  "geometry": [
+    { "lat": 35.7318966, "lon": 126.5238427 },
+    { "lat": 35.7318909, "lon": 126.5238822 }
+  ],
+  "tags": {
+    "seamark:type": "gate",
+    "waterway": "lock_gate"
+  }
+},
+{
+  "type": "way",
+  "id": 1194977125,
+  "bounds": {
+    "minlat": 35.6969977,
+    "minlon": 126.5535873,
+    "maxlat": 35.6991216,
+    "maxlon": 126.5547481
+  },
+  "geometry": [
+    { "lat": 35.6983028, "lon": 126.5535873 },
+    { "lat": 35.6981920, "lon": 126.5535879 },
+    { "lat": 35.6980909, "lon": 126.5536437 },
+    { "lat": 35.6971633, "lon": 126.5544378 },
+    { "lat": 35.6969977, "lon": 126.5545795 },
+    { "lat": 35.6970846, "lon": 126.5547481 },
+    { "lat": 35.6981687, "lon": 126.5538130 },
+    { "lat": 35.6982260, "lon": 126.5537813 },
+    { "lat": 35.6982702, "lon": 126.5537810 },
+    { "lat": 35.6983324, "lon": 126.5538147 },
+    { "lat": 35.6990249, "lon": 126.5543173 },
+    { "lat": 35.6990521, "lon": 126.5543174 },
+    { "lat": 35.6991216, "lon": 126.5541845 },
+    { "lat": 35.6991185, "lon": 126.5541619 },
+    { "lat": 35.6984043, "lon": 126.5536421 },
+    { "lat": 35.6983028, "lon": 126.5535873 }
+  ],
+  "tags": {
+    "area": "yes",
+    "man_made": "breakwater"
+  }
+},
+{
+  "type": "way",
+  "id": 1245407960,
+  "bounds": {
+    "minlat": 35.6699426,
+    "minlon": 126.5673974,
+    "maxlat": 35.6709969,
+    "maxlon": 126.5680386
+  },
+  "geometry": [
+    { "lat": 35.6709565, "lon": 126.5673974 },
+    { "lat": 35.6709969, "lon": 126.5674900 },
+    { "lat": 35.6701151, "lon": 126.5679408 },
+    { "lat": 35.6700388, "lon": 126.5680045 },
+    { "lat": 35.6699599, "lon": 126.5680386 },
+    { "lat": 35.6699426, "lon": 126.5678189 },
+    { "lat": 35.6699927, "lon": 126.5677961 },
+    { "lat": 35.6700690, "lon": 126.5677538 },
+    { "lat": 35.6707308, "lon": 126.5675000 },
+    { "lat": 35.6709565, "lon": 126.5673974 }
+  ],
+  "tags": {
+    "waterway": "dam"
+  }
+},
+{
+  "type": "way",
+  "id": 1341529884,
+  "bounds": {
+    "minlat": 35.9348850,
+    "minlon": 126.6291637,
+    "maxlat": 35.9353019,
+    "maxlon": 126.6300542
+  },
+  "geometry": [
+    { "lat": 35.9353019, "lon": 126.6291637 },
+    { "lat": 35.9349065, "lon": 126.6300081 },
+    { "lat": 35.9348850, "lon": 126.6300542 }
+  ],
+  "tags": {
+    "waterway": "dam"
+  }
+},
+{
+  "type": "way",
+  "id": 1342095962,
+  "bounds": {
+    "minlat": 35.9298339,
+    "minlon": 126.6459962,
+    "maxlat": 35.9345758,
+    "maxlon": 126.6517509
+  },
+  "geometry": [
+    { "lat": 35.9345758, "lon": 126.6517509 },
+    { "lat": 35.9339725, "lon": 126.6510132 },
+    { "lat": 35.9328200, "lon": 126.6495900 },
+    { "lat": 35.9319800, "lon": 126.6485800 },
+    { "lat": 35.9315648, "lon": 126.6481268 },
+    { "lat": 35.9314126, "lon": 126.6479342 },
+    { "lat": 35.9306150, "lon": 126.6469752 },
+    { "lat": 35.9298339, "lon": 126.6459962 }
+  ],
+  "tags": {
+    "waterway": "dam"
+  }
+},
+{
+  "type": "way",
+  "id": 1409966210,
+  "bounds": {
+    "minlat": 35.6700401,
+    "minlon": 126.5286936,
+    "maxlat": 35.6700686,
+    "maxlon": 126.5289884
+  },
+  "geometry": [
+    { "lat": 35.6700401, "lon": 126.5286936 },
+    { "lat": 35.6700686, "lon": 126.5289884 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "지서IC교",
+    "bridge:name:ko": "지서IC교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산로",
+    "name:en": "Byeonsan-ro",
+    "name:ko": "변산로",
+    "oneway": "yes",
+    "ref": "30;77"
+  }
+},
+{
+  "type": "way",
+  "id": 1409966212,
+  "bounds": {
+    "minlat": 35.6697824,
+    "minlon": 126.5260755,
+    "maxlat": 35.6698301,
+    "maxlon": 126.5265797
+  },
+  "geometry": [
+    { "lat": 35.6697824, "lon": 126.5260755 },
+    { "lat": 35.6698301, "lon": 126.5265797 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "운산교",
+    "bridge:name:ko": "운산교",
+    "expressway": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "변산로",
+    "name:en": "Byeonsan-ro",
+    "name:ko": "변산로",
+    "oneway": "yes",
+    "ref": "30;77"
+  }
+},
+{
+  "type": "way",
+  "id": 1532662183,
+  "bounds": {
+    "minlat": 35.8268470,
+    "minlon": 126.4195218,
+    "maxlat": 35.8277188,
+    "maxlon": 126.4202605
+  },
+  "geometry": [
+    { "lat": 35.8276895, "lon": 126.4195218 },
+    { "lat": 35.8268470, "lon": 126.4202058 },
+    { "lat": 35.8268762, "lon": 126.4202605 },
+    { "lat": 35.8277188, "lon": 126.4195767 },
+    { "lat": 35.8276895, "lon": 126.4195218 }
+  ],
+  "tags": {
+    "area": "yes",
+    "man_made": "breakwater"
+  }
+},
+{
+  "type": "relation",
+  "id": 13076572,
+  "bounds": {
+    "minlat": 35.6977744,
+    "minlon": 126.4752906,
+    "maxlat": 35.9344962,
+    "maxlon": 126.5566962
+  },
+  "tags": {
+    "name": "새만금 방조제",
+    "name:en": "Saemangeum Seawall",
+    "name:fr": "Digue de Saemangeum",
+    "name:ko": "새만금 방조제",
+    "type": "multipolygon",
+    "waterway": "dam",
+    "wikidata": "Q484217",
+    "wikipedia": "ko:새만금 방조제"
+  }
+}
+
+  ]
+}
