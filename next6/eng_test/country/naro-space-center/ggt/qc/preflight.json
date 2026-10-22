@@ -1,0 +1,197 @@
+{
+ "plan": {
+  "total": 41.214,
+  "first_word": 0.0,
+  "wpm": 176,
+  "tail": 2.0,
+  "lines": 12,
+  "words": 115
+ },
+ "camera": {
+  "longest_still_s": 1.43,
+  "still_end_t": 17.2,
+  "moving_frac": 0.817,
+  "closest_km": 15.5,
+  "widest_km": 2200.0,
+  "max_zoom_v": 6.55,
+  "loop_view_diff": [
+   0.214,
+   1.479,
+   0.0
+  ],
+  "layer_gaps": 191,
+  "gap_t": [
+   [
+    "kor9",
+    10.43
+   ],
+   [
+    "kor9",
+    19.8
+   ],
+   [
+    "kor9",
+    19.83
+   ],
+   [
+    "kor9",
+    19.87
+   ],
+   [
+    "kor9",
+    19.9
+   ],
+   [
+    "kor9",
+    19.93
+   ],
+   [
+    "kor9",
+    19.97
+   ],
+   [
+    "kor9",
+    20.0
+   ]
+  ],
+  "cover_ok": [
+   "kor9",
+   "nr13_v"
+  ]
+ },
+ "layout": {
+  "frames": 412,
+  "layout_flags": 0,
+  "icon_share": 0.548,
+  "icon_secs": "....xxxx....xxx....xxxxxxxxxxxxxxxx.......",
+  "groups_per_10s": [
+   1,
+   2,
+   0,
+   0,
+   0
+  ],
+  "max_props": 1,
+  "d_on_median": -0.08,
+  "labels": [
+   [
+    "SOUTH KOREA",
+    -1.0,
+    1.45
+   ],
+   [
+    "SOUTH KOREA",
+    40.51,
+    42.21
+   ],
+   [
+    "Naro Space Center",
+    4.49,
+    6.86
+   ],
+   [
+    "Japan",
+    12.6,
+    13.1
+   ],
+   [
+    "China",
+    14.33,
+    14.74
+   ],
+   [
+    "Jeju",
+    22.48,
+    25.09
+   ],
+   [
+    "Fukue Island",
+    24.05,
+    25.09
+   ],
+   [
+    "Philippines",
+    30.97,
+    33.99
+   ]
+  ]
+ },
+ "icon_words": [
+  [
+   "8:Prop:lib:rocket",
+   "L02",
+   "Space"
+  ],
+  [
+   "14:FlagBadge:",
+   "L04",
+   "over"
+  ],
+  [
+   "18:FlagBadge:",
+   "L05",
+   "over"
+  ]
+ ],
+ "icon_families": [
+  "fluent"
+ ],
+ "thumb": {
+  "plan": {
+   "text": [
+    "ONE ISLAND",
+    "TO SPACE"
+   ],
+   "hero": "WindowFan#window + RocketFX (the narrow 15-degree window from the tiny island)",
+   "t": null,
+   "view": [
+    128.0,
+    31.5,
+    1500
+   ],
+   "label": "Naro",
+   "why": "title: why Korea launches every rocket from one tiny island"
+  },
+  "file": "/workspace/next6/eng_test/country/naro-space-center/thumb/thumb_naro-space-center.jpg"
+ },
+ "semantics": {
+  "declared": 17,
+  "kinds": {
+   "prop": 1,
+   "graphic": 0,
+   "label": 8,
+   "number": 6,
+   "badge": 2
+  }
+ },
+ "stills": {
+  "times": [
+   0.0,
+   0.8,
+   5.24,
+   9.3,
+   12.99,
+   14.72,
+   22.01,
+   24.65,
+   31.54,
+   41.17
+  ],
+  "map_sat": [
+   0.51,
+   0.51,
+   0.725,
+   0.51,
+   0.651,
+   0.533,
+   0.51,
+   0.541,
+   0.988,
+   0.51
+  ],
+  "sat_median": 0.522,
+  "loop_still_mad": 0.0,
+  "sheet": "/workspace/next6/eng_test/country/naro-space-center/ggt/qc/preflight_stills.jpg"
+ },
+ "fails": []
+}

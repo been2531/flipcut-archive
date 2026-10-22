@@ -1,0 +1,53 @@
+{
+ "_doc": "TTS respellings for Supertonic M1 (English). Test up front with an STT round-trip (faster-whisper medium.en; optional multilingual 'small' in ko mode). Captions keep the real spelling; lines.json keeps the real spelling and tts text uses the respelling. 'heard' = what Whisper medium.en transcribed for the chosen respelling.",
+ "Saemangeum": {
+  "tts": "Seh-mahn-gum",
+  "ko": "새만금",
+  "heard": "Semangam",
+  "tested": "2026-10-22",
+  "bad": {
+   "Saemangeum": "Samangam / same engine",
+   "Sae-man-geum": "Saman Guwam"
+  }
+ },
+ "Goheung": {
+  "tts": "Go-heung",
+  "ko": "고흥",
+  "heard": "Gohyeong",
+  "tested": "2026-10-22",
+  "bad": {
+   "Go-hung": "Gohang"
+  }
+ },
+ "Naro": {
+  "tts": "Naro",
+  "ko": "나로",
+  "heard": "Naro",
+  "tested": "2026-10-22",
+  "bad": {
+   "Nah-ro": "Nauru"
+  }
+ },
+ "Nuri": {
+  "tts": "Nuri",
+  "ko": "누리",
+  "heard": "Nuri / Newry",
+  "tested": "2026-10-22"
+ },
+ "Jeju": {
+  "tts": "Jeju",
+  "ko": "제주",
+  "heard": "Jeju",
+  "tested": "2026-10-22"
+ },
+ "Fukue": {
+  "tts": "Foo-koo-eh",
+  "ko": "후쿠에",
+  "ja": "福江",
+  "heard": "Fukue",
+  "tested": "2026-10-22",
+  "bad": {
+   "Fukue": "Fuku"
+  }
+ }
+}

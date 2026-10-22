@@ -61,6 +61,47 @@ try:
     if "Narration: AI voice" not in meta.get("description",""): fail("plan","meta description lacks 'Narration: AI voice'")
     if str(meta.get("categoryId"))!="27" or meta.get("madeForKids") is not False: fail("plan","meta category 27 / madeForKids false")
 except FileNotFoundError: fail("plan","meta.json missing")
+import re as _re0
+# ---------------------------------------------------------------- LESSONS LOG checks (2026-10-22; research1021/PRERENDER_CHECKLIST.md)
+_TXT=" ".join(TL.txt(k) for k in TL.order)
+# (a) place-name pronunciation: PLACES listed, each in pronunciations.json with an STT-tested respelling; TTS takes record the respelling
+try: _PR=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"pronunciations.json")))
+except Exception: _PR={}
+_PL=getattr(E,"PLACES",None)
+if _PL is None: fail("plan","no PLACES list (Korean/foreign names spoken by TTS; [] if none) - lesson a")
+else:
+    try: _tk=json.load(open(f"{HERE}/tts/takes.json"))
+    except Exception: _tk={}
+    for _p in _PL:
+        _e=_PR.get(_p)
+        if not _e or not _e.get("tested"): fail("plan",f"place '{_p}' not STT-tested in pronunciations.json (lesson a)"); continue
+        for k in TL.order:
+            if _p.lower() in TL.txt(k).lower() and _e.get("tts")!=_p and _tk.get(k,{}).get("respelling")!=_e["tts"]: fail("plan",f"{k} speaks '{_p}' without the tested respelling '{_e['tts']}' (lesson a)")
+# (b) anachronism: lines narrating a year before the imagery year need a HISTORY entry (paint-out or why not needed)
+_IMY=int(getattr(E,"IMAGERY_YEAR",2016)); _HI=getattr(E,"HISTORY",{}) or {}
+for k in TL.order:
+    _ys=[int(y) for y in _re0.findall(r"\b(1[89]\d\d|20[0-2]\d)\b",TL.txt(k)+" "+" ".join(getattr(E,"CAPS",{}).get(k,[])))]
+    if any(y<_IMY for y in _ys) and (k not in _HI or len(str(_HI[k]))<10): fail("plan",f"{k} narrates {min(_ys)} (< imagery {_IMY}): declare HISTORY['{k}'] = paint-out / why the imagery is still valid (lesson b)")
+# (f) flag-fill flash: a cut-out shown < 1 s away from the loop ends
+for a in A:
+    if cls(a) in("Cutout","FadeCut") and 0.5<a.t0 and a.t1<TOT-0.5 and a.t1-a.t0<1.0: fail("plan",f"flag/cut-out flash {a.t0:.2f}-{a.t1:.2f} s (< 1 s, lesson f)")
+# (i) length 35-45 s unless LENGTH_WHY
+if not 35<=TOT<=45.5 and len(str(getattr(E,"LENGTH_WHY","")))<15: fail("plan",f"length {TOT:.1f} s outside 35-45 s; tighten the script or set LENGTH_WHY (lesson i)")
+# (d) old/new routes forming a closed loop while both visible
+_GR=[a for a in A if cls(a)=="GlowRoute"]
+def _pts(a):
+    for nm_ in("pts","path","route","points"):
+        v=getattr(a,nm_,None)
+        if v is not None and len(v)>=2: return np.asarray(v,float)
+    return None
+def _dk(p,q): return math.hypot((p[0]-q[0])*111.3*math.cos(math.radians(p[1])),(p[1]-q[1])*111.0)
+for i_,a in enumerate(_GR):
+    for b in _GR[i_+1:]:
+        pa,pb=_pts(a),_pts(b)
+        if pa is None or pb is None: continue
+        ov_=min(a.t1,b.t1)-max(a.t0,b.t0)
+        ends=sorted([_dk(pa[0],pb[0])+_dk(pa[-1],pb[-1]),_dk(pa[0],pb[-1])+_dk(pa[-1],pb[0])])[0]
+        if ov_>0.5 and ends<8.0 and _dk(pa[0],pa[-1])>5: fail("layout",f"two routes share both ends and are visible together {ov_:.1f} s ({max(a.t0,b.t0):.1f} s): closed-loop shape - fade the old one first (lesson d)")
 # ---------------------------------------------------------------- camera
 cam=E.cam; fps=30.0; ts=np.arange(0,TOT,1/fps); V=np.array([cam.view(t) for t in ts]); ls=np.log(V[:,2])
 zv=np.gradient(ls,1/fps); pv=np.hypot(np.gradient(V[:,0],1/fps),np.gradient(V[:,1],1/fps))*V[:,2]/W
@@ -80,7 +121,7 @@ for name,s0,s1,_ in E.LAYERS:
         if x0<j["x0"] or x1>j["x1"] or yt>j["ytop"] or yb<j["ybot"]: cover+=1; cov_t.append((name,round(float(t),2)))
 R["camera"]=dict(longest_still_s=round(best/fps,2),still_end_t=round(float(bt),2),moving_frac=round(float((~st).mean()),3),closest_km=round(float(km.min()),2),
                  widest_km=round(float(km.max()),1),max_zoom_v=round(float(np.abs(zv).max()),2),loop_view_diff=[round(x,3) for x in lv],layer_gaps=cover,gap_t=cov_t[:8])
-if best/fps>1.6: fail("camera",f"longest still {best/fps:.2f} s ending {bt:.2f} (> 1.6)")
+if best/fps>1.5: fail("camera",f"longest still {best/fps:.2f} s ending {bt:.2f} (> 1.5, lesson f)")
 if km.min()<1.0: fail("camera",f"closest {km.min():.2f} km (< 1 km)")
 if np.abs(zv).max()>8.5: fail("camera",f"max zoom speed {np.abs(zv).max():.2f}/s (> 8.5)")
 if max(lv[0],lv[1])>2 or lv[2]>0.01: fail("camera",f"loop: end view != start view {lv}")
@@ -90,6 +131,11 @@ if _cbad: fail("camera",f"{len(_cbad)} frames outside a layer extent, e.g. {_cba
 for k,v in _cok.items():
     if len(str(v))<12: fail("camera",f"COVER_OK {k}: reason too short")
 R["camera"]["cover_ok"]=sorted(_cok)
+# (e) labels on screen while the camera pans fast -> must exit before the pan (lesson e)
+for a in [x for x in A if cls(x)=="CountryLabel"]:
+    if a.t0<=0.0 or a.t1>=TOT-0.05 or isinstance(getattr(a,"pos",None),(tuple,list)) and len(a.pos) and a.pos[0]=="scr": continue
+    _m=(ts>=a.t0+0.3)&(ts<=a.t1)
+    if _m.any() and float(pv[_m].max())>0.25: fail("layout",f"label {a.txt} still on screen during a fast pan ({float(pv[_m].max()):.2f} W/s at {float(ts[_m][np.argmax(pv[_m])]):.2f} s) - exit before the pan (lesson e)")
 # ---------------------------------------------------------------- layout / placement / timing / share (ggtqc rules)
 tsl=np.round(np.arange(0.05,TOT-0.05,1/FPS),3); frames=Q.collect(ep,tsl); fl=Q.check(frames)
 for d in Q.summarize(fl):
@@ -108,7 +154,7 @@ for fr in frames:
         if c=="Prop" and getattr(a,"role","prop")!="badge":
             if not(0.2<=cx<=0.8 and 0.15<=cy<=0.55): place.setdefault(("prop_pos",e["id"]),[]).append(t)
             m=max(x1-x0,y1-y0)
-            if not(176<=m<=378): place.setdefault(("prop_size",e["id"]),[]).append(t)
+            if not(200<=m<=378): place.setdefault(("prop_size",e["id"]),[]).append(t)   # lesson c: small props fail
         if c=="Badge":
             if not(0.10<=cy<=0.65): place.setdefault(("badge_pos",e["id"]),[]).append(t)
             if not(93<=x1-x0<=165): place.setdefault(("badge_size",e["id"]),[]).append(t)
@@ -136,7 +182,7 @@ for i,a in enumerate(A):
 sec=np.zeros(int(math.ceil(TOT)),int)
 for t,n,_ in per: sec[int(t)]=max(sec[int(t)],n)
 for g_ in A:
-    if cls(g_) in SHAREC[len(ICONC):]:
+    if cls(g_) in SHAREC[len(ICONC):] or getattr(g_,"vehicle",False):   # vehicle graphics (ShipFX/CarFX/RocketFX on real paths) count like phenomenon graphics
         for k_ in range(max(0,int(g_.t0)),min(len(sec),int(min(g_.t1,TOT))+1)): sec[k_]=max(sec[k_],1)
 share=float((sec>0).mean()); ents=sorted(a.t0 for a in A if getattr(a,"word",None) is not None and cls(a) in ICONC); g=[]
 for t in ents:
@@ -220,6 +266,8 @@ for i,a in enumerate(A):
     if max(im.shape[:2])<0.9*disp: fail("quality",f"{nm}: source {im.shape[1]}x{im.shape[0]} < 0.9x display {disp:.0f}px (upscaled = soft)")
     m=im[...,3]>200; lum=(im[...,:3].mean(2))[m]
     if m.sum()<100 or lum.std()<18: fail("quality",f"{nm}: looks flat (luminance std {lum.std() if m.sum() else 0:.1f} < 18) - use a shaded 3D render")
+    _hs=np.asarray(_Im.open(fp).convert("RGB").convert("HSV")).astype(float)[...,1][m]/255 if m.sum() else np.array([1.0])
+    if m.sum() and lum.mean()>175 and np.median(_hs)<0.14: fail("quality",f"{nm}: pale prop (lum {lum.mean():.0f}, sat {np.median(_hs):.2f}) reads washed-out on satellite - use a drawn on-map graphic (lesson c)")
     if ((im[...,3]>10)&(im[...,3]<200)).mean()<0.002: fail("quality",f"{nm}: hard alpha edge (no soft AA/shadow)")
     try:                                           # premium gate (2026-10-22, Korea phone): many flat-fill patches = flat vector/cartoon art
         from scipy import ndimage as _nd
@@ -250,6 +298,16 @@ else:
         else:
             _ti=_Im.open(_tf)
             if _ti.size!=(1080,1920) or os.path.getsize(_tf)>2_000_000: fail("thumb",f"thumbnail {_ti.size} {os.path.getsize(_tf)} B (need 1080x1920 JPEG < 2 MB)")
+# (j) upload checklist on --release (lesson j)
+if "--release" in OPT:
+    try:
+        _m=json.load(open(f"{EPD}/meta.json")); _L=_m.get("localizations",{})
+        if len(_L)<24 or "ko" not in _L: fail("meta",f"{len(_L)} localizations (need 24 incl. ko; lesson j)")
+        if _m.get("containsSyntheticMedia") is not True: fail("meta","containsSyntheticMedia must be true")
+        if not _m.get("firstComment"): fail("meta","firstComment missing")
+        if not _m.get("playlistId"): fail("meta","playlistId missing")
+        if _m.get("defaultLanguage","en")!="en" or _m.get("defaultAudioLanguage","en")!="en": fail("meta","default languages must be en")
+    except FileNotFoundError: pass
 R["semantics"]=dict(declared=len(sem),kinds={k:sum(1 for _,x in sem if x==k) for k in KINDS})
 # ---------------------------------------------------------------- stills
 if "--no-stills" not in OPT:

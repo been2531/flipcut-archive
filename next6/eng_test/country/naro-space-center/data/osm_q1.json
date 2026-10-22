@@ -1,0 +1,132 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-10-22T05:40:31Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 350089066,
+  "center": {
+    "lat": 34.4380426,
+    "lon": 127.5261912
+  },
+  "tags": {
+    "aeroway": "spaceport",
+    "name": "나로우주센터",
+    "name:en": "Naro Space Center",
+    "name:ja": "羅老宇宙センター",
+    "name:ko": "나로우주센터",
+    "operator": "한국항공우주연구원",
+    "website": "http://www.narospacecenter.kr",
+    "wikidata": "Q495281",
+    "wikipedia": "ko:나로우주센터"
+  }
+},
+{
+  "type": "way",
+  "id": 483154610,
+  "center": {
+    "lat": 34.4536353,
+    "lon": 127.5181613
+  },
+  "tags": {
+    "building": "yes",
+    "name": "나로우주센터 우주과학관",
+    "name:en": "Naro Space Center Museum",
+    "name:ja": "羅老宇宙センター 宇宙科学館",
+    "name:ko": "나로우주센터 우주과학관",
+    "tourism": "museum"
+  }
+},
+{
+  "type": "way",
+  "id": 1003630969,
+  "center": {
+    "lat": 34.4316902,
+    "lon": 127.5345572
+  },
+  "tags": {
+    "building": "yes",
+    "height": "51",
+    "man_made": "tower",
+    "name": "나로우주센터 제2발사대 엄빌리칼 타워",
+    "tower:construction": "steel",
+    "tower:type": "launch_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 1003887485,
+  "center": {
+    "lat": 34.4317687,
+    "lon": 127.5343855
+  },
+  "tags": {
+    "aeroway": "launchpad",
+    "building": "industrial",
+    "name": "나로우주센터 제2발사대",
+    "ref": "LB-2"
+  }
+},
+{
+  "type": "way",
+  "id": 1003917385,
+  "center": {
+    "lat": 34.4318022,
+    "lon": 127.5363934
+  },
+  "tags": {
+    "aeroway": "launchpad",
+    "building": "industrial",
+    "name": "나로우주센터 제1발사대",
+    "ref": "LB-1"
+  }
+},
+{
+  "type": "relation",
+  "id": 11590506,
+  "center": {
+    "lat": 34.4440616,
+    "lon": 127.4940191
+  },
+  "tags": {
+    "name": "외나로도",
+    "name:en": "Oenarodo",
+    "name:ja": "外羅老島",
+    "name:ko": "외나로도",
+    "name:ko-Hani": "外羅老島",
+    "name:zh": "外羅老島",
+    "name:zh-Hans": "外罗老岛",
+    "name:zh-Hant": "外羅老島",
+    "place": "island",
+    "type": "multipolygon",
+    "wikidata": "Q27273026"
+  }
+},
+{
+  "type": "relation",
+  "id": 11595138,
+  "center": {
+    "lat": 34.5120554,
+    "lon": 127.4704696
+  },
+  "tags": {
+    "name": "내나로도",
+    "name:en": "Naenaro-do",
+    "name:ja": "内羅老島",
+    "name:ko": "내나로도",
+    "name:ko-Hani": "内羅老島",
+    "name:zh": "内羅老島",
+    "name:zh-Hans": "内罗老岛",
+    "name:zh-Hant": "内羅老島",
+    "place": "island",
+    "type": "multipolygon"
+  }
+}
+
+  ]
+}

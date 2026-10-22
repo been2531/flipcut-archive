@@ -1,0 +1,6 @@
+0 206 /workspace/next6/eng_test/country/naro-space-center/ggt/build_ggt/parts/p00.mp4
+206 412 /workspace/next6/eng_test/country/naro-space-center/ggt/build_ggt/parts/p01.mp4
+412 618 /workspace/next6/eng_test/country/naro-space-center/ggt/build_ggt/parts/p02.mp4
+618 825 /workspace/next6/eng_test/country/naro-space-center/ggt/build_ggt/parts/p03.mp4
+825 1031 /workspace/next6/eng_test/country/naro-space-center/ggt/build_ggt/parts/p04.mp4
+1031 1237 /workspace/next6/eng_test/country/naro-space-center/ggt/build_ggt/parts/p05.mp4

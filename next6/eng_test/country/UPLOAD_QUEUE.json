@@ -107,13 +107,96 @@
     },
     "in_playlist": true
    }
+  },
+  {
+   "ep": "naro-space-center",
+   "id": "nfjBQCdLacQ",
+   "url": "https://youtube.com/shorts/nfjBQCdLacQ",
+   "publishAt": "2026-10-26T09:00:00Z",
+   "publishAt_kst": "2026-10-26 18:00 KST",
+   "caption": true,
+   "playlist": "PLPieavUuLBEo",
+   "verify": {
+    "loc_keys": [
+     "ar",
+     "de",
+     "de-DE",
+     "en",
+     "es",
+     "es-US",
+     "fr",
+     "fr-FR",
+     "hi",
+     "id",
+     "it",
+     "ja",
+     "ko",
+     "ms",
+     "nl",
+     "pl",
+     "pt",
+     "pt-BR",
+     "ru",
+     "th",
+     "tr",
+     "uk",
+     "vi",
+     "zh-Hans",
+     "zh-Hant"
+    ],
+    "title_live": "Why Korea Launches Every Rocket From One Tiny Island 🚀",
+    "privacy": "private",
+    "publishAt": "2026-10-26T09:00:00Z",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "synthetic": true,
+    "category": "27",
+    "lang": "en",
+    "audio": "en",
+    "localizations": 25,
+    "thumbnails": {
+     "default": [
+      "https://i9.ytimg.com/vi/nfjBQCdLacQ/default.jpg?sqp=COTT5tYG&rs=AOn4CLCqB1xIEYpCr63ep3cMpwStmvr5Lg",
+      120,
+      90
+     ],
+     "medium": [
+      "https://i9.ytimg.com/vi/nfjBQCdLacQ/mqdefault.jpg?sqp=COTT5tYG&rs=AOn4CLDBiY9lkctqJUOv3FU8Ad8QFZ4pYw",
+      320,
+      180
+     ],
+     "high": [
+      "https://i9.ytimg.com/vi/nfjBQCdLacQ/hqdefault.jpg?sqp=COTT5tYG&rs=AOn4CLAG3xTQpfZj2BwFaSt_Hk2-C5Rd4w",
+      480,
+      360
+     ],
+     "standard": [
+      "https://i9.ytimg.com/vi/nfjBQCdLacQ/sddefault.jpg?sqp=COTT5tYG&rs=AOn4CLAle2ON7AfWpZyG1alTZ6eNLK0c5w",
+      640,
+      480
+     ],
+     "maxres": [
+      "https://i9.ytimg.com/vi/nfjBQCdLacQ/maxresdefault.jpg?sqp=COTT5tYG&rs=AOn4CLCxjv_HnJiCGDcFoAHs3z-SWiu2Pw",
+      1280,
+      720
+     ],
+     "qhd": [
+      "https://i9.ytimg.com/vi/nfjBQCdLacQ/qhddefault.jpg?sqp=COTT5tYG&rs=AOn4CLBsDLry8jqQh_7Zo4Yns22jZ8kfng",
+      2560,
+      1440
+     ]
+    },
+    "in_playlist": true,
+    "synthetic_note": "videos.list omits containsSyntheticMedia; videos.update(status) response 2026-10-22 15:2x KST returned containsSyntheticMedia=true"
+   }
   }
  ],
  "slots": {
   "netherlands-maeslant": "2026-10-22T09:00:00Z",
   "korea-shelters": "2026-10-23T09:00:00Z",
   "tokyo-gcans": "2026-10-24T09:00:00Z",
-  "saemangeum-seawall": "2026-10-25T09:00:00Z"
+  "saemangeum-seawall": "2026-10-25T09:00:00Z",
+  "naro-space-center": "2026-10-26T09:00:00Z"
  },
  "proposed": {}
 }

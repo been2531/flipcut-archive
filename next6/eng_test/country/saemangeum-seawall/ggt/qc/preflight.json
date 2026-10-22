@@ -112,41 +112,20 @@
  "semantics": {
   "declared": 20,
   "kinds": {
-   "prop": 1,
-   "graphic": 0,
    "badge": 1,
-   "number": 11,
-   "label": 7
+   "graphic": 0,
+   "label": 7,
+   "prop": 1,
+   "number": 11
   }
  },
- "stills": {
-  "times": [
-   0.0,
-   0.8,
-   4.75,
-   11.88,
-   20.92,
-   28.21,
-   38.28,
-   46.25,
-   50.07,
-   59.47
-  ],
-  "map_sat": [
-   0.51,
-   0.51,
-   0.412,
-   0.388,
-   0.443,
-   0.506,
-   0.431,
-   0.435,
-   0.408,
-   0.51
-  ],
-  "sat_median": 0.439,
-  "loop_still_mad": 0.0,
-  "sheet": "/workspace/next6/eng_test/country/saemangeum-seawall/ggt/qc/preflight_stills.jpg"
- },
- "fails": []
+ "fails": [
+  "[plan] meta doNotUpload is not true",
+  "[plan] no PLACES list (Korean/foreign names spoken by TTS; [] if none) - lesson a",
+  "[plan] L08 narrates 1991 (< imagery 2016): declare HISTORY['L08'] = paint-out / why the imagery is still valid (lesson b)",
+  "[plan] L10 narrates 2006 (< imagery 2016): declare HISTORY['L10'] = paint-out / why the imagery is still valid (lesson b)",
+  "[plan] L11 narrates 2010 (< imagery 2016): declare HISTORY['L11'] = paint-out / why the imagery is still valid (lesson b)",
+  "[plan] length 59.5 s outside 35-45 s; tighten the script or set LENGTH_WHY (lesson i)",
+  "[camera] longest still 1.53 s ending 23.07 (> 1.5, lesson f)"
+ ]
 }

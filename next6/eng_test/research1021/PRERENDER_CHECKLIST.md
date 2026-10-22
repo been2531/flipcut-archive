@@ -73,7 +73,7 @@ No GGT comparison sheets / side-by-sides unless the user asks. Re-render only fo
 ## 12. Added 2026-10-22 (upload builds)
 - Ambiguous icons are banned: calendar, moon/orb/disc/sphere/coin/plain circles. Every badge must be instantly recognisable (glyph or image, never an empty disc). Dates and counts go in BigNum text ('Feb 1, 1953', 'Dec 2023').
 - K.Icon (Higgsfield hw:/hf:) props count as icons for share, DECL and the quality gate, just like GM.Prop.
-- Camera still is measured at |zv|<0.08 and pv<0.04 (calibrated: optical camprof saw 1.8 s where 0.06 saw 1.15 s).
+- Camera still (≤ 1.5 s since the lessons log) is measured at |zv|<0.08 and pv<0.04 (calibrated: optical camprof saw 1.8 s where 0.06 saw 1.15 s).
 - Layer coverage: a frame outside a layer extent fails unless the episode declares COVER_OK={layer: reason}. Use it only for feathered layers over the same source, and check the seam on the stills.
 - VO pace must be 176-211 wpm. Slow TTS may be time-stretched (atempo, pitch kept); keep the originals.
 
@@ -83,3 +83,14 @@ No GGT comparison sheets / side-by-sides unless the user asks. Re-render only fo
 - [ ] **Premium 3D only**: props with flat vector/cartoon content fail (> 15 flat-fill patches; e.g. the Korea `phone_pin` with its cartoon map screen). Use a shaded 3D render or show the idea as an on-map graphic.
 - [ ] **Thumbnail** planned before render: `THUMB` dict (1–2 English lines, ≤ 3 words each, sharing the title's key words; hero = the title's promise, e.g. NL gates closing the channel); built from a caption-free hero still with `geo_template/thumbs/` (vivid map, thin white outline + soft shadow, Fredoka place label + curved arrow); 1080×1920 JPEG < 2 MB at `thumb/thumb_<slug>.jpg`; applied right after upload with `country/upload/set_thumb.py` and verified via videos.list.
 
+
+## LESSONS LOG (2026-10-22, from the NL/KR/Tokyo/Saemangeum uploads; preflight tag in brackets)
+- (a) Place names: every Korean/foreign name is STT round-trip tested BEFORE the build. Respellings are kept in `geo_template/pronunciations.json` (Saemangeum = Seh-mahn-gum). The episode lists `PLACES=[...]`, and the TTS text uses the respelling while captions keep the real spelling. [plan: PLACES / pronunciations]
+- (b) Imagery anachronism: a beat set before the imagery year (S2 2016) must not show structures that did not exist yet. Paint them out (WallErase-style inpaint) and declare `HISTORY={line: "how it is handled"}`. [plan: history]
+- (c, g) Small, pale or flat props fail (Saemangeum rock, Korea phone). Prefer a drawn graphic anchored to the real location; props ≥ 200 px, shaded, not pale. [quality: prop_size / pale]
+- (d) Old vs new routes never show together as a closed loop. Sequence them: the old one fades before the new one draws. [layout: route_loop]
+- (e) Labels exit before any pan and never leave the screen. [layout: label_pan]
+- (f) No flag-fill flash (a cut-out on screen < 1 s mid-video, Korea 22.6 s). Camera still ≤ 1.5 s. [plan: flash / camera]
+- (h) Title-fit thumbnail is required (THUMB plan + thumb file). [thumb]
+- (i) Target length 35–45 s; plan the script to that. Longer only with `LENGTH_WHY="..."`. [plan: length]
+- (j) Upload checklist: 24 localizations incl. ko (+ en), defaultLanguage/defaultAudioLanguage en, containsSyntheticMedia true, category 27, not for kids, title-fit thumbnail set, playlist, EN captions, first comment queued in pending_comments.json, UPLOAD_QUEUE updated, verify via videos.list. [--release: meta]

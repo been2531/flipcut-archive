@@ -542,7 +542,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-22T14:01:32",
+ "updated": "2026-10-22T15:17:22",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -914,6 +914,25 @@
    "tag": "videos-20261021",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261021/next6__eng_test__country__korea-shelters__korea-shelters_v1_geo3d.mp4"
   },
+  "next6/eng_test/country/naro-space-center/ggt/naro-space-center.mp4": {
+   "asset": "next6__eng_test__country__naro-space-center__naro-space-center.mp4",
+   "dedup_of": "next6/eng_test/country/naro-space-center/naro-space-center.mp4",
+   "mtime": "2026-10-22T15:12:26",
+   "path": "next6/eng_test/country/naro-space-center/ggt/naro-space-center.mp4",
+   "sha256": "29c43badf9134f5ef1610509e3d59fc4306f85caa41c75fcbe79949924875d99",
+   "size": 51069755,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__naro-space-center__naro-space-center.mp4"
+  },
+  "next6/eng_test/country/naro-space-center/naro-space-center.mp4": {
+   "asset": "next6__eng_test__country__naro-space-center__naro-space-center.mp4",
+   "mtime": "2026-10-22T15:13:49",
+   "path": "next6/eng_test/country/naro-space-center/naro-space-center.mp4",
+   "sha256": "29c43badf9134f5ef1610509e3d59fc4306f85caa41c75fcbe79949924875d99",
+   "size": 51069755,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__naro-space-center__naro-space-center.mp4"
+  },
   "next6/eng_test/country/netherlands-maeslant/build_gt/nl60_r1.mp4": {
    "asset": "next6__eng_test__country__netherlands-maeslant__build_gt__nl60_r1.mp4",
    "mtime": "2026-10-21T15:05:09",
@@ -1144,6 +1163,15 @@
    "size": 72205374,
    "tag": "videos-20261021",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261021/next6__eng_test__country__netherlands-maeslant__v34__netherlands-maeslant_34s.mp4"
+  },
+  "next6/eng_test/country/saemangeum-seawall/ggt/qc/saemangeum-seawall_preview720.mp4": {
+   "asset": "next6__eng_test__country__saemangeum-seawall__ggt__qc__saemangeum-seawall_preview720.mp4",
+   "mtime": "2026-10-22T14:33:01",
+   "path": "next6/eng_test/country/saemangeum-seawall/ggt/qc/saemangeum-seawall_preview720.mp4",
+   "sha256": "9e45da9c68162d6af8b5bbf75632a37a49ef5f95326b1181b93a2a2902676335",
+   "size": 23536697,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__saemangeum-seawall__ggt__qc__saemangeum-seawall_preview720.mp4"
   },
   "next6/eng_test/country/saemangeum-seawall/ggt/saemangeum-seawall.mp4": {
    "asset": "next6__eng_test__country__saemangeum-seawall__saemangeum-seawall.mp4",
