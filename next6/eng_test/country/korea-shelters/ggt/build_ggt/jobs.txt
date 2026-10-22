@@ -1,6 +1,3 @@
-0 188 /workspace/next6/eng_test/country/korea-shelters/ggt/build_ggt/parts/p00.mp4
-188 375 /workspace/next6/eng_test/country/korea-shelters/ggt/build_ggt/parts/p01.mp4
-375 562 /workspace/next6/eng_test/country/korea-shelters/ggt/build_ggt/parts/p02.mp4
-562 750 /workspace/next6/eng_test/country/korea-shelters/ggt/build_ggt/parts/p03.mp4
-750 938 /workspace/next6/eng_test/country/korea-shelters/ggt/build_ggt/parts/p04.mp4
-938 1125 /workspace/next6/eng_test/country/korea-shelters/ggt/build_ggt/parts/p05.mp4
+0 375 /workspace/next6/eng_test/country/korea-shelters/ggt/build_ggt/parts/p00.mp4
+375 750 /workspace/next6/eng_test/country/korea-shelters/ggt/build_ggt/parts/p01.mp4
+750 1125 /workspace/next6/eng_test/country/korea-shelters/ggt/build_ggt/parts/p02.mp4

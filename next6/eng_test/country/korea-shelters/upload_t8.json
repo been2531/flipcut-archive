@@ -1,0 +1,46 @@
+{
+ "id": "kg7YO29SpRg",
+ "url": "https://youtube.com/shorts/kg7YO29SpRg",
+ "file": "/workspace/next6/eng_test/country/korea-shelters/korea-shelters.mp4",
+ "publishAt": "2026-10-23T09:00:00Z",
+ "title": "Where Would You Run If a Siren Went Off? 🚨 South Korea's 17,000 Shelters 🇰🇷",
+ "version": "ggt-t8",
+ "replaces": "ykRkDA4SZwU",
+ "playlistId": "PLWJKaXrmHH34",
+ "uploaded": "2026-10-22T17:56:25.393230+09:00",
+ "status": "uploaded_scheduled",
+ "caption": "AUieDaYy6jXei8d3NGaHYDTnbeujfKarBjRSR6aPLZML7v7iCm2T0fEI",
+ "thumbnail": {
+  "file": "/workspace/next6/eng_test/country/korea-shelters/thumb/thumb_korea-shelters.jpg",
+  "set": "2026-10-22 17:56 KST via thumbnails.set"
+ },
+ "playlistItem": "UExXSkthWHJtSEgzNC4xMkVGQjNCMUM1N0RFNEUx",
+ "verify": {
+  "privacy": "private",
+  "publishAt": "2026-10-23T09:00:00Z",
+  "synthetic": true,
+  "synthetic_note": "from the videos.update(status) response (videos.list omits it)",
+  "selfDeclaredMadeForKids": false,
+  "category": "27",
+  "lang": "en",
+  "audio": "en",
+  "localizations": 25,
+  "thumb_maxres": false,
+  "in_playlist": true,
+  "position": 1,
+  "title_live": "Where Would You Run If a Siren Went Off? 🚨 South Korea's 17,000 Shelters 🇰🇷",
+  "caption": true
+ },
+ "old_video": {
+  "id": "ykRkDA4SZwU",
+  "update": "ok",
+  "playlist_removed": [
+   "ok"
+  ],
+  "privacy": "private",
+  "publishAt": null,
+  "in_playlist": true,
+  "in_pending": false,
+  "deleted": false
+ }
+}

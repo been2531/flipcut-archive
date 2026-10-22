@@ -542,7 +542,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-22T16:45:29",
+ "updated": "2026-10-22T17:58:16",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -837,14 +837,13 @@
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__ggt__build_ggt__parts_ggt3__p14.mp4"
   },
   "next6/eng_test/country/korea-shelters/ggt/korea-shelters.mp4": {
-   "asset": "next6__eng_test__country__korea-shelters__korea-shelters.mp4",
-   "dedup_of": "next6/eng_test/country/korea-shelters/korea-shelters.mp4",
-   "mtime": "2026-10-22T08:58:33",
+   "asset": "next6__eng_test__country__korea-shelters__ggt__korea-shelters.mp4",
+   "mtime": "2026-10-22T17:52:37",
    "path": "next6/eng_test/country/korea-shelters/ggt/korea-shelters.mp4",
-   "sha256": "efa03c93b2ae4f5596e88642ba985dcce76a7d8468df9ff3602ebd756619d1a8",
-   "size": 83630152,
+   "sha256": "a1afeb91137eb957bebe511fc56c308cd08cdcd92feaf4a6d8978ff75cfaa607",
+   "size": 73469499,
    "tag": "videos-20261022",
-   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__korea-shelters.mp4"
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__ggt__korea-shelters.mp4"
   },
   "next6/eng_test/country/korea-shelters/ggt/korea-shelters_ggt3.mp4": {
    "asset": "next6__eng_test__country__korea-shelters__korea-shelters.mp4",
@@ -855,6 +854,16 @@
    "size": 87568623,
    "tag": "videos-20261021",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261021/next6__eng_test__country__korea-shelters__korea-shelters.mp4"
+  },
+  "next6/eng_test/country/korea-shelters/ggt/korea-shelters_t7_ggtdir_backup.mp4": {
+   "asset": "next6__eng_test__country__korea-shelters__korea-shelters.mp4",
+   "dedup_of": "next6/eng_test/country/korea-shelters/korea-shelters.mp4",
+   "mtime": "2026-10-22T14:26:11",
+   "path": "next6/eng_test/country/korea-shelters/ggt/korea-shelters_t7_ggtdir_backup.mp4",
+   "sha256": "efa03c93b2ae4f5596e88642ba985dcce76a7d8468df9ff3602ebd756619d1a8",
+   "size": 83630152,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__korea-shelters.mp4"
   },
   "next6/eng_test/country/korea-shelters/ggt/qc/korea-shelters_preview720.mp4": {
    "asset": "next6__eng_test__country__korea-shelters__ggt__qc__korea-shelters_preview720.mp4",
@@ -943,6 +952,16 @@
    "tag": "videos-20261021",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261021/next6__eng_test__country__korea-shelters__korea-shelters_preview_720.mp4"
   },
+  "next6/eng_test/country/korea-shelters/korea-shelters_t7_final_backup.mp4": {
+   "asset": "next6__eng_test__country__korea-shelters__korea-shelters.mp4",
+   "dedup_of": "next6/eng_test/country/korea-shelters/korea-shelters.mp4",
+   "mtime": "2026-10-22T14:26:11",
+   "path": "next6/eng_test/country/korea-shelters/korea-shelters_t7_final_backup.mp4",
+   "sha256": "efa03c93b2ae4f5596e88642ba985dcce76a7d8468df9ff3602ebd756619d1a8",
+   "size": 83630152,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__korea-shelters.mp4"
+  },
   "next6/eng_test/country/korea-shelters/korea-shelters_v1_geo3d.mp4": {
    "asset": "next6__eng_test__country__korea-shelters__korea-shelters_v1_geo3d.mp4",
    "mtime": "2026-10-21T15:09:19",
@@ -991,10 +1010,10 @@
   },
   "next6/eng_test/country/naro-space-center/naro-space-center.mp4": {
    "asset": "next6__eng_test__country__naro-space-center__naro-space-center.mp4",
-   "mtime": "2026-10-22T15:43:42",
+   "mtime": "2026-10-22T16:43:58",
    "path": "next6/eng_test/country/naro-space-center/naro-space-center.mp4",
-   "sha256": "4bf24f9a36f36d62ab75f0083fbd954813677e714ad27f8534a1a8a994d53111",
-   "size": 55965679,
+   "sha256": "cb08da7571d5f0411b2762cfe4225b12fcaec368bc2d9296525bb255d7f51f9f",
+   "size": 57415646,
    "tag": "videos-20261022",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__naro-space-center__naro-space-center.mp4"
   },

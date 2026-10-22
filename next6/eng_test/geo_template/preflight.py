@@ -52,7 +52,7 @@ for a in labs:
     if not a.txt.isupper() and a.txt.upper()==a.txt: pass
     if not a.txt.isupper() and a.cap/H>0.035: fail("plan",f"city label {a.txt} cap {a.cap/H:.3f} H (2.8 %)")
     if getattr(a,"word",None) is None and a not in c0+c1: fail("plan",f"label {a.txt} not word-timed")
-cuts=[a for a in A if cls(a) in("Cutout","FadeCut","WipeCut")]
+cuts=[a for a in A if cls(a) in("Cutout","FadeCut","WipeCut","RadialCut")]
 if not any(a.t0<=0<=a.t1 for a in cuts): fail("plan","no flag cut-out on frame 0")
 if not any(a.t0<=TOT-0.02<=a.t1 for a in cuts): fail("plan","no flag cut-out at TOT (loop)")
 try:
@@ -84,7 +84,7 @@ for k in TL.order:
     if any(y<_IMY for y in _ys) and (k not in _HI or len(str(_HI[k]))<10): fail("plan",f"{k} narrates {min(_ys)} (< imagery {_IMY}): declare HISTORY['{k}'] = paint-out / why the imagery is still valid (lesson b)")
 # (f) flag-fill flash: a cut-out shown < 1 s away from the loop ends
 for a in A:
-    if cls(a) in("Cutout","FadeCut","WipeCut") and 0.5<a.t0 and a.t1<TOT-0.5 and a.t1-a.t0<1.0: fail("plan",f"flag/cut-out flash {a.t0:.2f}-{a.t1:.2f} s (< 1 s, lesson f)")
+    if cls(a) in("Cutout","FadeCut","WipeCut","RadialCut") and 0.5<a.t0 and a.t1<TOT-0.5 and a.t1-a.t0<1.0: fail("plan",f"flag/cut-out flash {a.t0:.2f}-{a.t1:.2f} s (< 1 s, lesson f)")
 # (i) length 35-45 s unless LENGTH_WHY
 if not 35<=TOT<=45.5 and len(str(getattr(E,"LENGTH_WHY","")))<15: fail("plan",f"length {TOT:.1f} s outside 35-45 s; tighten the script or set LENGTH_WHY (lesson i)")
 # (d) old/new routes forming a closed loop while both visible
@@ -131,6 +131,27 @@ if _cbad: fail("camera",f"{len(_cbad)} frames outside a layer extent, e.g. {_cba
 for k,v in _cok.items():
     if len(str(v))<12: fail("camera",f"COVER_OK {k}: reason too short")
 R["camera"]["cover_ok"]=sorted(_cok)
+# (r) cloud patches over land in wide-shot layers (lesson r, Kansai 2026-10-22): S2 cloud remnants read as white smears at phone size.
+#     z<=12 layers with > 1.5 % bright low-saturation blobs fail; fix with `decloud.py <layer>` or declare CLOUD_OK={layer: reason} (e.g. real snow/glacier).
+import cloud_qc as _CQ
+_clok=getattr(E,"CLOUD_OK",{}); R["clouds"]={}
+for name,s0,s1,_ in E.LAYERS:
+    try: _z=json.load(open(f"/workspace/next6/eng_test/maps3/{name}.json")).get("z",99)
+    except Exception: continue
+    if _z>12: continue
+    try: _cf=_CQ.cloud_frac(name)
+    except Exception: continue
+    R["clouds"][name]=round(_cf*100,2)
+    if _cf>0.015 and len(str(_clok.get(name,"")))<12: fail("map",f"layer {name} (z{_z}) has {_cf*100:.1f} % cloud-like white patches (> 1.5 %): run decloud.py {name} or declare CLOUD_OK (lesson r)")
+# (s) key objects must read on a phone (lesson s, Kansai tanker): every vehicle / key=True actor declares screen_px(view,t) (its drawn size in px);
+#     the median over its life must be >= 6 % of the frame width (65 px at 1080).
+for _a in A:
+    if not (getattr(_a,"vehicle",False) or getattr(_a,"key",False)): continue
+    _nm=f"{cls(_a)}#{getattr(_a,'tag','')}"
+    if not callable(getattr(_a,"screen_px",None)): fail("quality",f"{_nm}: key/vehicle actor without screen_px(view,t) - declare its drawn size (lesson s)"); continue
+    _t0=max(0.0,_a.t0); _t1=min(TOT,_a.t1); _sz=[float(_a.screen_px(cam.view(t),t)) for t in np.linspace(_t0+0.1*(_t1-_t0),_t1-0.1*(_t1-_t0),7)]
+    R.setdefault("key_px",{})[_nm]=round(float(np.median(_sz)),1)
+    if np.median(_sz)<0.06*W: fail("quality",f"{_nm}: median drawn size {np.median(_sz):.0f} px < {0.06*W:.0f} px - key object will not read on a phone (lesson s)")
 # (e) labels on screen while the camera pans fast -> must exit before the pan (lesson e)
 for a in [x for x in A if cls(x)=="CountryLabel"]:
     if a.t0<=0.0 or a.t1>=TOT-0.05 or isinstance(getattr(a,"pos",None),(tuple,list)) and len(a.pos) and a.pos[0]=="scr": continue
@@ -164,7 +185,7 @@ for _k in sorted(_CP):
         for m in _re2.finditer(r"([\d][\d,]*)\s*km",_bt):
             if _nums and float(m.group(1).replace(",","")) not in [n for _,n in _nums]: fail("geom",f"{_k} BigNum '{_bt}' does not match the caption numbers {_nums} (lesson k)")
 # (l) no empty beat: between the first and last word, some on-map/graphic actor must be visible at every moment; gaps > 0.5 s fail (lesson l)
-_vis=[x for x in A if cls(x) not in ("Cutout","FadeCut","WipeCut")]
+_vis=[x for x in A if cls(x) not in ("Cutout","FadeCut","WipeCut","RadialCut")]
 _tt=np.arange(0.5,TOT-0.5,0.05); _emp=np.array([not any(x.t0<=t<=x.t1 for x in _vis) for t in _tt])
 _run=0; _best=(0,0)
 for i,e in enumerate(_emp):

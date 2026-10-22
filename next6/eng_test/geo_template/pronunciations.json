@@ -82,5 +82,50 @@
     "heard": "Jebi",
     "tested": "2026-10-22",
     "bad": null
+  },
+  "Brasilia": {
+    "tts": "Brasilia",
+    "ko": "브라질리아",
+    "heard": "Brasilia",
+    "tested": "2026-10-22",
+    "bad": null
+  },
+  "Rio de Janeiro": {
+    "tts": "Rio de Janeiro",
+    "ko": "리우데자네이루",
+    "heard": "Rio de Janeiro",
+    "tested": "2026-10-22",
+    "bad": null
+  },
+  "Paranoa": {
+    "tts": "Paranoa",
+    "ko": "파라노아",
+    "heard": "Paranoa",
+    "tested": "2026-10-22",
+    "bad": null,
+    "note": "TTS text 'Paranoa' (ASCII); 'Paranoah' variant WER 0.25 (heard 'Parana' once) - keep 'Paranoa'"
+  },
+  "Seoul": {
+    "tts": "Soul",
+    "ko": "서울",
+    "heard": "Seoul",
+    "tested": "2026-10-22",
+    "bad": {
+      "Seoul": "Sewell (Supertonic M1 reads it as two syllables)"
+    }
+  },
+  "Naver": {
+    "tts": "Naver",
+    "ko": "네이버",
+    "heard": "Naver",
+    "tested": "2026-10-22",
+    "bad": null
+  },
+  "Kakao": {
+    "tts": "Kakao",
+    "ko": "카카오",
+    "heard": "KakaoMap",
+    "tested": "2026-10-22",
+    "bad": null
   }
 }

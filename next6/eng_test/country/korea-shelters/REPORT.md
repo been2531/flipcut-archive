@@ -61,3 +61,11 @@ Captions: Roboto 38 px at 0.70H, 2–4 words (R18). Rule 6 is kept: no parchment
 - Music: self-made synth BGM loop75-b (no samples). QC: I -17.1 LUFS, TP -2.9 dBFS.
 - Known minor: ~0.5 s at 22.6 s where the L08 flag fill is still fading while the camera dives into Seoul (large pale flag wash for a moment).
 - Renders: 1.
+
+## t8 rework (2026-10-22 KST) — replaces ykRkDA4SZwU with kg7YO29SpRg (same slot 2026-10-23 18:00 KST)
+- Opening: own signature (lesson q). Whole country at a 960 km frame, camera drifts NW to Seoul, and the Taegukgi spreads out of Seoul as a circular siren wavefront (`RadialCut`). Red siren rings sit on Seoul at "siren". The flag fill is smoothed (mainland + Jeju, inlets closed, same thin 2.3 px edge + soft shadow), the cloth is calm, and the fill leaves before the zoom so captions never sit on white.
+- Removed: the 22.6 s pale flag-fill flash, the flat phone prop, screen-fixed stickers, the 2013->2023 counter, "610 m" (now "600 m" = narration), and the Japan/China labels that had no narration.
+- New graphics: siren rings (drawn, on-map), map pins dropping onto real shelters plus NAVER / Kakao Map / T map pills, and a green safe-ring payoff on the nearest shelter at "where to go". Props are anchored to real places (shelter sign on Seoul, bunker on Bukhansan, tree on the Taebaek ridge, category props on real shelters of that category). The apartment icon is cream-tinted (`apartment_warm`) because the white tower read pale.
+- TTS: L02 re-take (the t7 take stuttered) and L10 "Seoul" respelled "Soul" (STT: "Sewell" -> "Seoul").
+- Thumbnail: "WHERE WOULD / YOU RUN?" over siren rings on Seoul with the glowing shelter dots (thumb/make_thumb_t8.py). t7 thumbnail kept as *_t7_backup.
+- QC: preflight --release PASS, one render, 0 cuts, max static 0.0 s, -17.1 LUFS / -2.8 dBTP, seamless loop.

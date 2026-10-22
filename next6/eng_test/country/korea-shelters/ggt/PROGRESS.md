@@ -1,2 +1,5 @@
 - 2026-10-22 t7: preflight PASS (stills), ONE render done, QC done, final installed in the episode dir; upload next.
 - 2026-10-22 uploaded ykRkDA4SZwU (private, publishAt 2026-10-23 18:00 KST), EN captions ok, doNotUpload=false, READY_v2 + upload.json written; queue: country/UPLOAD_QUEUE.json
+- 2026-10-22 t8: rework plan PREFLIGHT PASS (--release, stills), thumbnail t8 made; ONE render started 17:48 KST
+- 2026-10-22 t8: render done (1 render, EPJ=1), QC: 0 cuts, max static 0.0 s, -17.1 LUFS / -2.8 dBTP, loop seam 2.05 (< first-vs-second 2.75); installed as korea-shelters.mp4 (t7 kept as korea-shelters_t7_final_backup.mp4)
+- 2026-10-22 t8 uploaded kg7YO29SpRg (private, publishAt 2026-10-23 18:00 KST), replaces ykRkDA4SZwU (now private, unscheduled, out of playlist, kept); captions en, thumbnail t8 set, playlist PLWJKaXrmHH34 pos 1, pending comment swapped; opening registered (openings.json)

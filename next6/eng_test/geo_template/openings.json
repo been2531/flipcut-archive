@@ -5,62 +5,63 @@
   "path": [
    [
     0.0,
-    127.9,
-    36.5,
-    3687.4
+    127.5,
+    35.3,
+    960.0
    ],
    [
     0.25,
-    127.885,
-    36.441,
-    2932.8
+    127.481,
+    35.347,
+    937.9
    ],
    [
     0.5,
-    127.869,
-    36.375,
-    2294.0
+    127.462,
+    35.393,
+    916.3
    ],
    [
     0.75,
-    127.855,
-    36.322,
-    1855.2
+    127.443,
+    35.439,
+    895.2
    ],
    [
     1.0,
-    127.85,
-    36.3,
-    1631.0
+    127.424,
+    35.487,
+    874.5
    ],
    [
     1.25,
-    127.85,
-    36.3,
-    1539.5
+    127.404,
+    35.539,
+    854.1
    ],
    [
     1.5,
-    127.85,
-    36.3,
-    1481.1
+    127.384,
+    35.595,
+    834.2
    ],
    [
     1.75,
-    127.85,
-    36.3,
-    1438.9
+    127.363,
+    35.656,
+    815.2
    ],
    [
     2.0,
-    127.85,
-    36.3,
-    1398.4
+    127.341,
+    35.72,
+    796.3
    ]
   ],
   "style": {
-   "flag": "full-fade",
-   "focus": "country-centre"
+   "flag": "spreads out of Seoul as a circular siren wavefront (white front line + red glow); recedes back into Seoul at the loop",
+   "focus": "red siren rings pulsing on Seoul (north-west), not the country centre",
+   "camera": "opens on the whole country (900 km frame) and drifts north-west toward Seoul while zooming in"
   }
  },
  "saemangeum-seawall": {

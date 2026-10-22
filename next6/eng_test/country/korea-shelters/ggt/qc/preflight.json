@@ -1,6 +1,6 @@
 {
  "plan": {
-  "total": 37.478,
+  "total": 37.492,
   "first_word": 0.13,
   "wpm": 180,
   "tail": 2.3,
@@ -8,49 +8,49 @@
   "words": 105
  },
  "camera": {
-  "longest_still_s": 1.1,
-  "still_end_t": 17.77,
-  "moving_frac": 0.901,
+  "longest_still_s": 0.8,
+  "still_end_t": 8.57,
+  "moving_frac": 0.9,
   "closest_km": 1.15,
-  "widest_km": 3687.4,
-  "max_zoom_v": 6.05,
+  "widest_km": 960.0,
+  "max_zoom_v": 6.38,
   "loop_view_diff": [
    0.0,
    0.0,
    0.0
   ],
-  "layer_gaps": 352,
+  "layer_gaps": 112,
   "gap_t": [
    [
-    "asia6",
+    "kor9",
     0.0
    ],
    [
-    "asia6",
+    "kor9",
     0.03
    ],
    [
-    "asia6",
+    "kor9",
     0.07
    ],
    [
-    "asia6",
+    "kor9",
     0.1
    ],
    [
-    "asia6",
+    "kor9",
     0.13
    ],
    [
-    "asia6",
+    "kor9",
     0.17
    ],
    [
-    "asia6",
+    "kor9",
     0.2
    ],
    [
-    "asia6",
+    "kor9",
     0.23
    ]
   ],
@@ -61,162 +61,168 @@
    "seoul_s2_12"
   ]
  },
+ "clouds": {
+  "world4": 20.14,
+  "asia6": 0.0,
+  "kor9": 0.0,
+  "seoul_s2_12": 0.0
+ },
+ "empty_beat": {
+  "longest_s": 0.15,
+  "end_t": 36.85
+ },
+ "deep_ocean_still": {
+  "longest_s": 0,
+  "end_t": 0
+ },
+ "youtube_token": "ok",
+ "opening": [
+  [
+   "saemangeum-seawall",
+   {
+    "center": 0.135,
+    "logk": 0.249,
+    "same_zoom": false,
+    "pan_diff": 108.5
+   }
+  ],
+  [
+   "naro-space-center",
+   {
+    "center": 0.201,
+    "logk": 0.239,
+    "same_zoom": true,
+    "pan_diff": 18.6
+   }
+  ]
+ ],
  "layout": {
   "frames": 374,
   "layout_flags": 0,
-  "icon_share": 0.605,
-  "icon_secs": ".xx.xx...xxxxxx.....xxxxxxx....xxxxxx.",
+  "icon_share": 0.553,
+  "icon_secs": ".xxxxx...xxxxxx........xxxx....xxxxxx.",
   "groups_per_10s": [
-   0,
-   0,
-   0,
-   0
+   2,
+   2,
+   1,
+   1
   ],
-  "max_props": 0,
-  "d_on_median": 0.0,
+  "max_props": 2,
+  "d_on_median": -0.08,
   "labels": [
    [
     "SOUTH KOREA",
     -1.0,
-    0.8
+    1.59
    ],
    [
     "SOUTH KOREA",
-    36.86,
-    38.48
+    36.87,
+    38.49
    ],
    [
     "You",
-    23.11,
-    24.48
+    23.19,
+    23.72
    ]
   ]
  },
  "icon_words": [
   [
-   "6:Icon:hw:siren",
-   "",
-   ""
+   "6:Prop:hw:shelter_sign",
+   "L02",
+   "under"
   ],
   [
-   "8:Icon:hw:shelter_sign",
-   "",
-   ""
+   "9:Prop:hw:bunker",
+   "L04",
+   "bunkers"
   ],
   [
-   "11:Icon:hw:bunker",
-   "",
-   ""
+   "10:NoSign:",
+   "L04",
+   "bunkers"
   ],
   [
-   "12:Icon:hf:tree",
-   "",
-   ""
+   "11:Prop:hf:tree",
+   "L04",
+   "woods."
   ],
   [
-   "13:NoSign:",
-   "",
-   ""
+   "13:Prop:hw:apartment_warm",
+   "L05",
+   "basements,"
   ],
   [
-   "15:Icon:hw:apartment",
-   "",
-   ""
+   "14:Prop:hw:subway_entrance",
+   "L05",
+   "subway"
   ],
   [
-   "16:Icon:hw:subway_entrance",
-   "",
-   ""
+   "15:Prop:hf:underground_parking",
+   "L05",
+   "underground"
   ],
   [
-   "17:Icon:hf:underground_parking",
-   "",
-   ""
-  ],
-  [
-   "25:Icon:hf:phone_pin",
-   "",
-   ""
-  ],
-  [
-   "26:Badge:",
-   "",
-   ""
+   "26:Prop:hf:magnifier",
+   "L09",
+   "search,"
   ],
   [
    "27:Badge:",
-   "",
-   ""
+   "L09",
+   "nearest"
   ],
   [
-   "28:Badge:",
-   "",
-   ""
-  ],
-  [
-   "32:Icon:hf:magnifier",
-   "",
-   ""
-  ],
-  [
-   "33:Badge:",
-   "",
-   ""
-  ],
-  [
-   "42:Icon:hw:siren",
-   "",
-   ""
-  ],
-  [
-   "46:FlagBadge:",
-   "",
-   ""
+   "37:Badge:",
+   "L11",
+   "where"
   ]
  ],
  "icon_families": [
-  "higgsfield"
+  "3dicons"
  ],
  "thumb": {
   "plan": {
    "text": [
-    "17,000",
-    "SHELTERS"
+    "WHERE WOULD",
+    "YOU RUN?"
    ],
-   "hero": "Dots (all shelters) + white KOR outline",
-   "t": 7.5,
+   "hero": "SirenRings on Seoul over the glowing shelter dots (the siren alert the title asks about)",
+   "t": null,
    "view": [
-    127.85,
-    37.25,
-    600
+    127.0,
+    37.5,
+    60
    ],
-   "label": "South Korea"
+   "label": "Seoul"
   },
   "file": "/workspace/next6/eng_test/country/korea-shelters/thumb/thumb_korea-shelters.jpg"
  },
  "semantics": {
-  "declared": 24,
+  "declared": 21,
   "kinds": {
+   "badge": 3,
+   "number": 4,
+   "prop": 7,
    "graphic": 0,
-   "badge": 6,
-   "label": 3,
-   "number": 5,
-   "prop": 10
+   "label": 7
   }
  },
- "fails": [
-  "[plan] meta doNotUpload is not true",
-  "[place] icon_size>0.35W 25:Icon:hf:phone_pin 20.35-22.65",
-  "[place] 6:Icon:hw:siren: screen-anchored prop ('scr', 0.7, 0.32) - anchor it to the real map location (lon/lat) or declare allow='screen: <reason>'",
-  "[place] 8:Icon:hw:shelter_sign: screen-anchored prop ('scr', 0.27, 0.225) - anchor it to the real map location (lon/lat) or declare allow='screen: <reason>'",
-  "[place] 11:Icon:hw:bunker: screen-anchored prop ('scr', 0.36, 0.27) - anchor it to the real map location (lon/lat) or declare allow='screen: <reason>'",
-  "[place] 12:Icon:hf:tree: screen-anchored prop ('scr', 0.69, 0.255) - anchor it to the real map location (lon/lat) or declare allow='screen: <reason>'",
-  "[place] 15:Icon:hw:apartment: screen-anchored prop ('scr', 0.5, 0.205) - anchor it to the real map location (lon/lat) or declare allow='screen: <reason>'",
-  "[place] 16:Icon:hw:subway_entrance: screen-anchored prop ('scr', 0.5, 0.205) - anchor it to the real map location (lon/lat) or declare allow='screen: <reason>'",
-  "[place] 17:Icon:hf:underground_parking: screen-anchored prop ('scr', 0.5, 0.205) - anchor it to the real map location (lon/lat) or declare allow='screen: <reason>'",
-  "[place] 25:Icon:hf:phone_pin: screen-anchored prop ('scr', 0.37, 0.27) - anchor it to the real map location (lon/lat) or declare allow='screen: <reason>'",
-  "[quality] 25:Icon:hf:phone_pin: 25 flat-fill patches (> 15) = flat vector/cartoon content (cheap look) - use a premium shaded 3D render or an on-map graphic",
-  "[place] 32:Icon:hf:magnifier: screen-anchored prop ('scr', 0.5, 0.215) - anchor it to the real map location (lon/lat) or declare allow='screen: <reason>'",
-  "[place] 42:Icon:hw:siren: screen-anchored prop ('scr', 0.5, 0.205) - anchor it to the real map location (lon/lat) or declare allow='screen: <reason>'"
- ]
+ "stills": {
+  "times": [
+   0.0,
+   23.52,
+   37.45
+  ],
+  "map_sat": [
+   0.514,
+   0.259,
+   0.514
+  ],
+  "sat_median": 0.514,
+  "loop_still_mad": 0.0,
+  "sheet": "/workspace/next6/eng_test/country/korea-shelters/ggt/qc/preflight_stills.jpg"
+ },
+ "fails": []
 }

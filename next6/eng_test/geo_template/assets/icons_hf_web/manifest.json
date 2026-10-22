@@ -69,6 +69,15 @@
     808
    ],
    "shadow": true
+  },
+  "apartment_warm": {
+   "status": "ok",
+   "size": [
+    566,
+    808
+   ],
+   "shadow": true,
+   "note": "apartment.png cream-tinted (x(1.0,0.90,0.76)*0.90) 2026-10-22: the white tower read washed-out on satellite (lesson c)"
   }
  }
 }
