@@ -76,3 +76,10 @@ No GGT comparison sheets / side-by-sides unless the user asks. Re-render only fo
 - Camera still is measured at |zv|<0.08 and pv<0.04 (calibrated: optical camprof saw 1.8 s where 0.06 saw 1.15 s).
 - Layer coverage: a frame outside a layer extent fails unless the episode declares COVER_OK={layer: reason}. Use it only for feathered layers over the same source, and check the seam on the stills.
 - VO pace must be 176-211 wpm. Slow TTS may be time-stretched (atempo, pitch kept); keep the originals.
+
+## 13. Graphic placement / premium props / thumbnail (user note 2026-10-22; preflight: place, quality, thumb)
+- [ ] Graphics sit in **safe, intentional** positions measured against GGT placement: props centre 0.2–0.8 W, 0.15–0.55 H; any icon ≤ 0.35 W (378 px); never covering captions, labels, BigNums or Pills (preflight `covers_label`).
+- [ ] Every prop is **anchored to the real map location** (lon/lat pos, offset ≤ GGT 250 px above it). Screen-fixed stickers `("scr",x,y)` fail unless DECL allow says `screen: <reason>`.
+- [ ] **Premium 3D only**: props with flat vector/cartoon content fail (> 15 flat-fill patches; e.g. the Korea `phone_pin` with its cartoon map screen). Use a shaded 3D render or show the idea as an on-map graphic.
+- [ ] **Thumbnail** planned before render: `THUMB` dict (1–2 English lines, ≤ 3 words each, sharing the title's key words; hero = the title's promise, e.g. NL gates closing the channel); built from a caption-free hero still with `geo_template/thumbs/` (vivid map, thin white outline + soft shadow, Fredoka place label + curved arrow); 1080×1920 JPEG < 2 MB at `thumb/thumb_<slug>.jpg`; applied right after upload with `country/upload/set_thumb.py` and verified via videos.list.
+

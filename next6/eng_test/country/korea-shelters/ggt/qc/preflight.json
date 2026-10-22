@@ -177,15 +177,46 @@
  "icon_families": [
   "higgsfield"
  ],
+ "thumb": {
+  "plan": {
+   "text": [
+    "17,000",
+    "SHELTERS"
+   ],
+   "hero": "Dots (all shelters) + white KOR outline",
+   "t": 7.5,
+   "view": [
+    127.85,
+    37.25,
+    600
+   ],
+   "label": "South Korea"
+  },
+  "file": "/workspace/next6/eng_test/country/korea-shelters/thumb/thumb_korea-shelters.jpg"
+ },
  "semantics": {
   "declared": 24,
   "kinds": {
    "graphic": 0,
    "badge": 6,
-   "prop": 10,
+   "label": 3,
    "number": 5,
-   "label": 3
+   "prop": 10
   }
  },
- "fails": []
+ "fails": [
+  "[plan] meta doNotUpload is not true",
+  "[place] icon_size>0.35W 25:Icon:hf:phone_pin 20.35-22.65",
+  "[place] 6:Icon:hw:siren: screen-anchored prop ('scr', 0.7, 0.32) - anchor it to the real map location (lon/lat) or declare allow='screen: <reason>'",
+  "[place] 8:Icon:hw:shelter_sign: screen-anchored prop ('scr', 0.27, 0.225) - anchor it to the real map location (lon/lat) or declare allow='screen: <reason>'",
+  "[place] 11:Icon:hw:bunker: screen-anchored prop ('scr', 0.36, 0.27) - anchor it to the real map location (lon/lat) or declare allow='screen: <reason>'",
+  "[place] 12:Icon:hf:tree: screen-anchored prop ('scr', 0.69, 0.255) - anchor it to the real map location (lon/lat) or declare allow='screen: <reason>'",
+  "[place] 15:Icon:hw:apartment: screen-anchored prop ('scr', 0.5, 0.205) - anchor it to the real map location (lon/lat) or declare allow='screen: <reason>'",
+  "[place] 16:Icon:hw:subway_entrance: screen-anchored prop ('scr', 0.5, 0.205) - anchor it to the real map location (lon/lat) or declare allow='screen: <reason>'",
+  "[place] 17:Icon:hf:underground_parking: screen-anchored prop ('scr', 0.5, 0.205) - anchor it to the real map location (lon/lat) or declare allow='screen: <reason>'",
+  "[place] 25:Icon:hf:phone_pin: screen-anchored prop ('scr', 0.37, 0.27) - anchor it to the real map location (lon/lat) or declare allow='screen: <reason>'",
+  "[quality] 25:Icon:hf:phone_pin: 25 flat-fill patches (> 15) = flat vector/cartoon content (cheap look) - use a premium shaded 3D render or an on-map graphic",
+  "[place] 32:Icon:hf:magnifier: screen-anchored prop ('scr', 0.5, 0.215) - anchor it to the real map location (lon/lat) or declare allow='screen: <reason>'",
+  "[place] 42:Icon:hw:siren: screen-anchored prop ('scr', 0.5, 0.205) - anchor it to the real map location (lon/lat) or declare allow='screen: <reason>'"
+ ]
 }

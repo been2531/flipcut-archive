@@ -300,4 +300,6 @@ ep=K.GlobeEpisode("netherlands-maeslant",HERE,LAYERS,cam,A,caps=CAPS,
     extra_sfx=[(1.75,"whooshL",-4),(a("L03"),"whoosh",-6),(a("L05"),"whooshL",-4),(a("L11"),"whooshL",-4),(on("L16",2),"sweep",-5),(on("L16",8),"thud",-5),
                (a("L21"),"whooshL",-5),(a("L22",1.6),"whooshL",-4)],
     flashes=[],transitions=[],vign=0.25,auto_flash=False,build_dir="build_ggt",blurs=BLURS,**TLK)
+# thumbnail plan (preflight "thumb"; built by geo_template/thumbs, no video re-render)
+THUMB=dict(text=["2 GIANT","SEA DOORS"],hero="HeroFocus#gates (gates closed, surge blocked)",t=43.6,view=([-190,160],0.95),label="Netherlands",why="title: two giant doors next to the sea")
 if __name__=="__main__": run(ep)

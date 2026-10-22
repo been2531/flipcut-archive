@@ -5,6 +5,9 @@ Pre-render gate for GGT-template episodes (research1021/PRERENDER_CHECKLIST.md).
  camera   analytic EaseCam path at 30 fps: longest still <= 1.6 s, moving share, closest >= 1 km, max zoom speed, loop view, layer cover
  layout   qc_kit at --fps over the whole timeline: text overlaps, margins, Shorts UI column, caption band, prop/badge pos+size, <= 2 props,
           icon-icon overlaps, word timing (|d_on| <= 0.3, linger, flash), icon share 0.42-0.63, groups/10 s <= 5
+ place    props/badges/icons never cover labels/numbers/captions, Icon <= 0.35 W, props anchored to the map (no ("scr",..) sticker)
+ quality  + flat-vector gate: > 15 flat-fill patches = cheap/cartoon (Korea phone) -> fail
+ thumb    THUMB plan dict (1-2 English lines <= 3 words, hero, title keywords); --release: thumb/thumb_<slug>.jpg 1080x1920 < 2 MB
  stills   ~8 key stills (t=0, TOT, label beats, drift holds) -> map saturation (target ~0.47, 0.34-0.67), loop still MAD,
           contact sheet <ep>/qc/preflight_stills.jpg for a visual check
 Writes <ep>/qc/preflight.json; prints FAIL lines + 'PREFLIGHT PASS' / 'PREFLIGHT FAIL (n)'. Exit code 0 = pass."""
@@ -109,6 +112,14 @@ for fr in frames:
         if c=="Badge":
             if not(0.10<=cy<=0.65): place.setdefault(("badge_pos",e["id"]),[]).append(t)
             if not(93<=x1-x0<=165): place.setdefault(("badge_size",e["id"]),[]).append(t)
+    txt_=[e for e in els if cls(A[e["idx"]]) in("BigNum","Pill","CountryLabel","Label")]
+    for p in ic:                                   # graphic placement (2026-10-22): props/badges never cover labels / numbers
+        if not hold(A[p["idx"]],t): continue
+        for q in txt_:
+            if int((Q._dil(p["mask"],2)&q["mask"]).sum())>0: place.setdefault(("covers_label",p["id"]+" x "+q["id"]),[]).append(t)
+        if cls(A[p["idx"]])=="Icon":
+            x0,y0,x1,y1=p["bbox"]
+            if max(x1-x0,y1-y0)>378: place.setdefault(("icon_size>0.35W",p["id"]),[]).append(t)
     for i,p in enumerate(ic):
         for q in ic[i+1:]:
             if p["idx"]!=q["idx"] and "NoSign" not in p["id"]+q["id"] and int((Q._dil(p["mask"],2)&q["mask"]).sum())>0: ov.setdefault((p["id"],q["id"]),[]).append(t)
@@ -193,6 +204,9 @@ for i,a in enumerate(A):
     if cls(a) not in ("Prop","Icon"): continue
     nm=Q.name(i,a); base=str(getattr(a,"name","")).split(":")[-1]; pre=str(getattr(a,"name","")).split(":")[0]
     if VEH.search(base): fail("quality",f"{nm}: vehicle as a sticker prop; use a vehicle graphic (ShipFX/route) moving along real geometry with wake/trail")
+    _pos=getattr(a,"pos",None); _d=decl(akey(i,a)) if DECL is not None else None
+    if isinstance(_pos,(tuple,list)) and len(_pos)>0 and _pos[0]=="scr" and not (_d and len(_d)>3 and str(_d[3]).lower().startswith("screen:")):
+        fail("place",f"{nm}: screen-anchored prop {tuple(_pos)} - anchor it to the real map location (lon/lat) or declare allow='screen: <reason>'")
     fp=None
     try:
         if cls(a)=="Icon" and pre=="hw": fp=_IH.web_path(base)
@@ -207,10 +221,35 @@ for i,a in enumerate(A):
     m=im[...,3]>200; lum=(im[...,:3].mean(2))[m]
     if m.sum()<100 or lum.std()<18: fail("quality",f"{nm}: looks flat (luminance std {lum.std() if m.sum() else 0:.1f} < 18) - use a shaded 3D render")
     if ((im[...,3]>10)&(im[...,3]<200)).mean()<0.002: fail("quality",f"{nm}: hard alpha edge (no soft AA/shadow)")
+    try:                                           # premium gate (2026-10-22, Korea phone): many flat-fill patches = flat vector/cartoon art
+        from scipy import ndimage as _nd
+        _p=_Im.open(fp).convert("RGBA"); _k=512/max(_p.size); _p=np.asarray(_p.resize((max(8,int(_p.size[0]*_k)),max(8,int(_p.size[1]*_k))),_Im.LANCZOS)).astype(float)
+        _m=_p[...,3]>200; _g=np.hypot(*np.gradient(_nd.gaussian_filter(_p[...,:3].mean(2),1.0))); _fl=(_g<0.6)&_m
+        _lb,_n=_nd.label(_fl); _sz=_nd.sum(_fl,_lb,range(1,_n+1)) if _n else np.array([0]); _np=int((np.asarray(_sz)>0.004*max(1,_m.sum())).sum())
+        if _np>15: fail("quality",f"{nm}: {_np} flat-fill patches (> 15) = flat vector/cartoon content (cheap look) - use a premium shaded 3D render or an on-map graphic")
+    except ImportError: pass
 if len(fams)>1: fail("quality",f"mixed icon families {sorted(fams)} - keep one lighting/style family per episode")
 for i,a in enumerate(A):
     if getattr(a,"vehicle",False) and (len(getattr(a,"path",[]))<2 or not getattr(a,"wake",False)): fail("quality",f"{Q.name(i,a)}: vehicle without a real path or wake")
 R["icon_families"]=sorted(fams)
+# ---------------------------------------------------------------- thumbnail (user 2026-10-22: every episode needs a title-fit thumbnail)
+TH=getattr(E,"THUMB",None)
+if not isinstance(TH,dict): fail("thumb","no THUMB dict: dict(text=[2 short lines], hero='<HeroFocus tag or actor>', t=<s>, view=<lon,lat,k or None>, label='<place>')")
+else:
+    _tx=TH.get("text") or []
+    if not 1<=len(_tx)<=2 or any(len(str(x).split())>3 or len(str(x))>16 for x in _tx): fail("thumb",f"text {_tx}: 1-2 lines, <= 3 words / 16 chars each (minimal, large)")
+    if any(not str(x).isascii() for x in _tx): fail("thumb","thumbnail text must be English (ASCII)")
+    if not TH.get("hero"): fail("thumb","THUMB.hero missing: the thumbnail must show the title's promise (hero object/graphic), not a generic frame")
+    try: _ttl=json.load(open(f"{EPD}/meta.json")).get("title","")
+    except Exception: _ttl=""
+    _tw=set(_re.findall(r"[a-z0-9,]+",_ttl.lower())); _kw=set(_re.findall(r"[a-z0-9,]+"," ".join(map(str,_tx)).lower()))-{"the","a","of","this","in","to"}
+    if _ttl and _kw and not (_kw&_tw) and not TH.get("why"): fail("thumb",f"thumbnail words {sorted(_kw)} share nothing with the title - add THUMB.why or reuse the title's key words")
+    _tf=f"{EPD}/thumb/thumb_{os.path.basename(EPD)}.jpg"; R["thumb"]=dict(plan=TH,file=_tf if os.path.exists(_tf) else None)
+    if "--release" in OPT:
+        if not os.path.exists(_tf): fail("thumb",f"{_tf} missing (geo_template/thumbs/compose.py)")
+        else:
+            _ti=_Im.open(_tf)
+            if _ti.size!=(1080,1920) or os.path.getsize(_tf)>2_000_000: fail("thumb",f"thumbnail {_ti.size} {os.path.getsize(_tf)} B (need 1080x1920 JPEG < 2 MB)")
 R["semantics"]=dict(declared=len(sem),kinds={k:sum(1 for _,x in sem if x==k) for k in KINDS})
 # ---------------------------------------------------------------- stills
 if "--no-stills" not in OPT:

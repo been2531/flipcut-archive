@@ -15,5 +15,10 @@
   "lang": "en",
   "audio": "en",
   "localizations": 21
+ },
+ "thumbnail": {
+  "file": "/workspace/next6/eng_test/country/netherlands-maeslant/thumb/thumb_netherlands-maeslant.jpg",
+  "set": "2026-10-22 KST via thumbnails.set",
+  "verified": "videos.list maxres custom (rs=) OK"
  }
 }

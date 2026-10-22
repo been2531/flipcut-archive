@@ -15,5 +15,10 @@
   "lang": "en",
   "audio": "en",
   "localizations": 21
+ },
+ "thumbnail": {
+  "file": "/workspace/next6/eng_test/country/tokyo-gcans/thumb/thumb_tokyo-gcans.jpg",
+  "set": "2026-10-22 KST via thumbnails.set",
+  "verified": "videos.list maxres custom (rs=) OK"
  }
 }

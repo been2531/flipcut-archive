@@ -38,6 +38,11 @@
    - `meta.json`: doNotUpload=true, description에 "Narration: AI voice", 출처·라이선스·도식 요소 고지, category 27, madeForKids false
    - REPORT.md(라이선스, 아이콘 선택표), QC_SUMMARY.md, MISSING_ICONS.md, result.json
    - 기존 파일은 `*_backup`으로 **이름 변경**(삭제 금지)
+7-1. **썸네일 (필수, 영상 재렌더 없음)**: 모든 에피소드는 **제목에 딱 맞는 1080×1920 썸네일**이 있어야 합니다.
+   - 계획: `ep_ggt.py`에 `THUMB=dict(text=[2줄 이하·줄당 3단어 이하 영어], hero=<제목의 약속을 보여주는 히어로 그래픽>, t=<초>, view=<lon,lat,k>, label=<장소>)` → 프리플라이트 `thumb` 섹션이 검사합니다(제목 키워드 공유, 영어, 짧은 문구).
+   - 배경: 자막·숫자 없이 히어로 프레임 스틸 `geo_template/thumbs/still2.py <ggt폴더> ep_ggt '[[t,lon,lat,k]]' out_%.png` (EXCL=BigNum,Prop,… 로 스티커 제외, OUTLINE_ISO=KOR 처럼 국가 흰 윤곽 추가).
+   - 합성: `geo_template/thumbs/compose.py`(Fredoka Bold 큰 문구 + 부드러운 그림자, 노란 강조 1줄, GGT 장소 라벨 + 곡선 화살표, 비네팅) — 예시 `make_nl.py / make_ko.py / make_tk.py`. 문구는 위쪽 0.06–0.30H, 히어로는 0.35–0.70H, 라벨은 0.80H 위(하단 Shorts 제목 영역 회피), 오른쪽 가장자리 여백 ≥ 40 px.
+   - 저장: `$EP/thumb/thumb_<slug>.jpg`(< 2 MB) + png. 적용: `python3 country/upload/set_thumb.py <videoId> <jpg>` (thumbnails.set + videos.list 검증, 토큰 출력 금지). 업로드 직후 바로 적용합니다. 릴리스 검사: `preflight.py ... --release`.
 8. **동기화 1회**: `bash /workspace/next6/flipcut_sync.sh`(출력은 필터링하고, 토큰은 절대 출력하지 않습니다)
 
 ## 3. 참조 에피소드 (시작 템플릿)
@@ -85,3 +90,6 @@
 - 오디오: 약 −17 LUFS, TP ≤ −1 dBFS. 내레이션은 "AI voice" 표기
 - 진행 방식: **비교 시트·사이드바이사이드 금지**, 프리플라이트 통과 후 **렌더 1회**, PROGRESS.md 체크포인트, nohup 렌더
 - 릴리스: **승인 전까지 doNotUpload=true**, READY_v2에 넣지 않음, 동기화 1회, 비밀값 커밋·출력 금지, 삭제 대신 백업 이름 변경
+- 썸네일: 모든 에피소드에 제목 맞춤 썸네일 필수(2-7-1). 일반 프레임·저가 아이콘·애매한 배지 금지, 히어로가 제목의 약속을 직접 보여줘야 함
+- 그래픽 위치(2026-10-22): 그래픽·아이콘은 **실제 위치에 앵커**(화면 고정 스티커 `("scr",…)` 금지), 라벨·숫자·자막을 가리지 않음, GGT 배치 기준(prop 0.2–0.8W·0.15–0.55H, 크기 ≤ 0.35W)으로 측정
+- 프리미엄 소품만: 한국편 휴대폰처럼 납작한 벡터/카툰 화면을 가진 소품은 실패(평면 채움 패치 > 15). 고품질 3D 렌더 또는 지도 위 그래픽으로 대체

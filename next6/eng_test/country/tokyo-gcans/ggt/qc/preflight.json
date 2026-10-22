@@ -154,44 +154,34 @@
  "icon_families": [
   "fluent"
  ],
+ "thumb": {
+  "plan": {
+   "text": [
+    "WHAT'S UNDER",
+    "THIS FIELD?"
+   ],
+   "hero": "HeroFocus#tank + pillar grid",
+   "t": 10.5,
+   "view": [
+    139.8116,
+    35.9958,
+    0.72
+   ],
+   "label": "near Tokyo"
+  },
+  "file": "/workspace/next6/eng_test/country/tokyo-gcans/thumb/thumb_tokyo-gcans.jpg"
+ },
  "semantics": {
   "declared": 30,
   "kinds": {
    "badge": 12,
-   "graphic": 0,
+   "number": 7,
    "label": 5,
-   "prop": 6,
-   "number": 7
+   "graphic": 0,
+   "prop": 6
   }
  },
- "stills": {
-  "times": [
-   0.0,
-   0.47,
-   3.1,
-   3.22,
-   3.99,
-   10.45,
-   16.82,
-   26.07,
-   30.12,
-   33.32
-  ],
-  "map_sat": [
-   0.655,
-   0.659,
-   0.376,
-   0.369,
-   0.345,
-   0.341,
-   0.369,
-   0.361,
-   0.345,
-   0.655
-  ],
-  "sat_median": 0.369,
-  "loop_still_mad": 0.0,
-  "sheet": "/workspace/next6/eng_test/country/tokyo-gcans/ggt/qc/preflight_stills.jpg"
- },
- "fails": []
+ "fails": [
+  "[plan] meta doNotUpload is not true"
+ ]
 }

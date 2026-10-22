@@ -221,4 +221,6 @@ ep=K.GlobeEpisode("tokyo-gcans",HERE,LAYERS,cam,A,caps=CAPS,
     extra_sfx=[(1.0,"whooshL",-4),(3.8,"whooshL",-4),(on("L03",4),"thud",-4),(on("L04",1),"sweep",-5),(on("L05",11),"stamp",-3),
                (12.55,"whoosh",-5),(on("L07",5),"sweep",-4),(on("L09",0),"whoosh",-4),(on("L09",6),"ding",-4),(23.5,"whoosh",-6),(27.25,"whooshL",-5),(31.3,"whooshL",-4)],
     flashes=[],transitions=[],vign=0.25,auto_flash=False,build_dir="build_ggt",blurs=BLURS,**TLK)
+# thumbnail plan (preflight "thumb"; built by geo_template/thumbs, no video re-render)
+THUMB=dict(text=["WHAT'S UNDER","THIS FIELD?"],hero="HeroFocus#tank + pillar grid",t=10.5,view=(139.8116,35.9958,0.72),label="near Tokyo")
 if __name__=="__main__": run(ep)

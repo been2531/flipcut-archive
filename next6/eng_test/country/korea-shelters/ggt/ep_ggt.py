@@ -186,4 +186,6 @@ ep=K.GlobeEpisode("korea-shelters",HERE,LAYERS,cam,A,caps=CAPS,
               +[(t,"whoosh",-4) for t in (a("L05",0.0),a("L07",0.2),a("L09",0.2),b("L09",-0.5),a("L11",0.2))]
               +[(w("L08",5,0.0),"sweep",-4)]+[(w("L08",i),"click",-4) for i in (10,11,14)]+[(w("L12",1,0.0),"siren",-5),(TOT-1.2,"whooshL",-4)],
     flashes=[],transitions=[],vign=0.25,auto_flash=False,build_dir="build_ggt",roll=ROLL,**TLK)
+# thumbnail plan (preflight "thumb"; built by geo_template/thumbs, no video re-render)
+THUMB=dict(text=["17,000","SHELTERS"],hero="Dots (all shelters) + white KOR outline",t=7.5,view=(127.85,37.25,600),label="South Korea")
 if __name__=="__main__": run(ep)
