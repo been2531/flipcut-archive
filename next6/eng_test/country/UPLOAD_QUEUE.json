@@ -188,6 +188,25 @@
     },
     "in_playlist": true,
     "synthetic_note": "videos.list omits containsSyntheticMedia; videos.update(status) response 2026-10-22 15:2x KST returned containsSyntheticMedia=true"
+   },
+   "replacement_pending": {
+    "new_id": "Pd7lzB7GHQ8",
+    "version": "t2",
+    "uploaded": "2026-10-22 15:45 KST",
+    "done": [
+     "upload private+publishAt 2026-10-26T09:00:00Z with 24 localizations/category 27/not for kids/synthetic (insert body)",
+     "English captions",
+     "pending_comments switched to new id"
+    ],
+    "blocked": "YouTube refresh token invalid_grant (expired/revoked) at 15:45 KST right after captions",
+    "todo": [
+     "thumbnails.set",
+     "playlistItems.insert PLPieavUuLBEo",
+     "videos.list verify",
+     "old nfjBQCdLacQ -> private, no publishAt",
+     "remove old from playlist"
+    ],
+    "resume": "after re-auth: /workspace/venv-map/bin/python /workspace/next6/eng_test/country/upload/upload_naro2.py (idempotent)"
    }
   }
  ],

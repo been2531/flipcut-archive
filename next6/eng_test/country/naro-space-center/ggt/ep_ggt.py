@@ -35,10 +35,17 @@ def dest(p,brg,d):
     la1,lo1,bb=math.radians(p[1]),math.radians(p[0]),math.radians(brg); dd=d/R_E
     la2=math.asin(math.sin(la1)*math.cos(dd)+math.cos(la1)*math.sin(dd)*math.cos(bb))
     lo2=lo1+math.atan2(math.sin(bb)*math.sin(dd)*math.cos(la1),math.cos(dd)-math.sin(la1)*math.sin(la2)); return (math.degrees(lo2),math.degrees(la2))
-AZ=170.0
-PATH=[dest(PAD,AZ,d) for d in np.linspace(0,2800,141)]                 # schematic ground track 0..2,800 km (stage 2 drop)
+AZ=170.0      # official launch azimuth 170 deg (Korea.net / MSIT, Nuri 4th launch 2025-11-27)
+PLEN=3600.0
+PATH=[dest(PAD,AZ,d) for d in np.linspace(0,PLEN,181)]                 # ground track along the official azimuth (great circle) 0..3,600 km
+def hav(a,b):
+    la1,la2=math.radians(a[1]),math.radians(b[1]); dl=math.radians(b[0]-a[0])
+    return 2*R_E*math.asin(math.sqrt(math.sin((la2-la1)/2)**2+math.cos(la1)*math.cos(la2)*math.sin(dl/2)**2))
+# closest approach of that track to the real coastlines (Natural Earth 10m rings, measured 2026-10-22): Jeju 72 km (track km 96), Fukue 63 km (track km 217)
+JTR,JCO=dest(PAD,AZ,96),(126.9536,33.4650); FTR,FCO=dest(PAD,AZ,217),(128.6004,32.6142)
 D1=dest(PAD,AZ,413); D2=dest(PAD,AZ,2800); SEP1=dest(PAD,AZ,150); SEP2=dest(PAD,AZ,620)
-ORBIT=[dest(PAD,AZ,d) for d in np.linspace(2800,3900,40)]               # ground track continues (illustrative)
+SATK=2950.0; SATP=dest(PAD,AZ,SATK)
+ORBIT=[dest(PAD,AZ,d) for d in np.linspace(SATK,3500,30)]               # ground track continues after separation (illustrative)
 JEJU=(126.55,33.38); FUKUE=(128.80,32.70)
 POHANG=(129.40,36.03); TAEAN=(126.20,36.75)
 EAST=[POHANG]+[dest(POHANG,105,d) for d in np.linspace(60,1250,30)]       # hypothetical east-coast launch: crosses Honshu
@@ -59,17 +66,19 @@ SEGS=[(0.0,1.6,V(127.66,35.85,560),"drift"),                                   #
       (a("L05",0.0),a("L05",0.9),V(123.6,35.7,1450),"move"),                    # west coast -> over China
       (a("L05",0.9),a("L06",0.0),V(123.3,35.6,1560),"drift"),
       (a("L06",0.0),a("L06",1.1),V(127.8,31.6,1500),"move"),                    # the south is open
-      (a("L06",1.1),a("L07",0.0),V(127.9,31.3,1600),"drift"),
-      (a("L07",0.0),a("L08",0.0),V(128.0,30.3,1980),"drift"),                   # 15-degree window (out)
-      (a("L08",0.0),a("L08",1.2),V(128.0,33.45,520),"move"),                    # Nuri past Jeju / Fukue
-      (a("L08",1.2),w("L08",10,0.3),V(128.15,32.95,740),"drift"),
-      (w("L08",10,0.3),a("L09",0.7),V(128.4,31.9,900),"move"),                  # follow the rocket south
+      (a("L06",1.1),a("L07",0.0),V(128.0,31.0,1760),"drift"),
+      (a("L07",0.0),a("L08",0.0),V(128.1,30.0,2200),"drift"),                   # 15-degree window (out)
+      (a("L08",0.0),a("L08",1.2),V(128.0,33.45,500),"move"),                    # Nuri past Jeju / Fukue
+      (a("L08",1.2),w("L08",13,0.15),V(128.15,32.9,790),"drift"),
+      (w("L08",13,0.15),a("L09",0.7),V(128.4,31.9,900),"move"),                  # follow the rocket south
       (a("L09",0.7),a("L10",0.0),V(128.6,31.5,1300),"drift"),                    # stage 1 (~400 km)
       (a("L10",0.0),a("L10",1.4),V(127.8,22.6,1650),"move"),                    # stage 2 (~2,800 km, east of the Philippines)
       (a("L10",1.4),a("L11",0.0),V(128.4,22.0,2200),"drift"),
-      (a("L11",0.0),a("L11",1.0),V(131.2,13.6,1150),"move"),
-      (a("L11",1.0),a("L12",0.0),V(131.4,13.2,1450),"drift"),                   # satellites reach orbit
-      (a("L12",0.0),TOT,J0,"move")]                                              # back to frame 0
+      (a("L11",0.0),a("L11",1.0),V(131.6,11.2,1200),"move"),                    # satellites separate at ~2,950 km
+      (a("L11",1.0),w("L11",5,0.1),V(131.75,10.8,960),"drift"),
+      (w("L11",5,0.1),w("L12",2,-0.12),V(127.512,34.462,46),"move"),           # back to the island, settled on 'island'
+      (w("L12",2,-0.12),w("L12",4,0.0),V(127.515,34.458,40),"drift"),
+      (w("L12",4,0.0),TOT,J0,"move")]                                              # pull back to frame 0
 cam=GM.EaseCam(J0,SEGS,loop=True)
 # ---------------------------------------------------------------- local graphics (phenomena / vehicles = on-map graphics)
 def _sc(view,p): return gt.scr(view,*p)
@@ -127,7 +136,9 @@ class WindowFan(gt.Actor):
 class DistLine(gt.Actor):
     """measured gap: dashed white line from the track to an island with end ticks."""
     z=14; qc_kind="line"
-    def __init__(s,t0,t1,p,q,fo=0.3,**kw): super().__init__(t0,t1,**kw); s.tag=kw.get("tag",""); s.p=p; s.q=q; s.fo=fo
+    def __init__(s,t0,t1,p,q,fo=0.3,side=-1,**kw):
+        super().__init__(t0,t1,**kw); s.tag=kw.get("tag",""); s.p=p; s.q=q; s.fo=fo; s.side=side; s.geo=(p,q); s.km=int(round(hav(p,q)))
+        s.font=skia.Font(K._tf("Fredoka",700),44); s.txt=f"{s.km} km"
     def draw(s,cv,view,t):
         al=FX._env(t,s.t0,s.t1+s.fo,0.25,s.fo)
         if al<=0.01: return
@@ -135,13 +146,17 @@ class DistLine(gt.Actor):
         d=_st((255,255,255),0.95*al,4.5); d.setPathEffect(skia.DashPathEffect.Make([12,8],0)); cv.drawLine(x0,y0,x1,y1,_st((0,0,0),0.35*al,8,4)); cv.drawLine(x0,y0,x1,y1,d)
         an=math.atan2(y1-y0,x1-x0)+math.pi/2
         for (x,y) in ((x0,y0),(x1,y1)): cv.drawLine(x-9*math.cos(an),y-9*math.sin(an),x+9*math.cos(an),y+9*math.sin(an),_st((255,255,255),0.92*al,3.2))
+        if u>0.6:                                  # measured distance label (computed from the drawn geometry)
+            k=gt.clamp((u-0.6)/0.4); mx,my=(x0+x1)/2,(y0+y1)/2; tw=s.font.measureText(s.txt); oy=34*s.side
+            for dx,dy,c,aa in ((2,3,(0,0,0),0.5),(0,0,(255,255,255),1.0)):
+                cv.drawString(s.txt,mx-tw/2+dx,my+oy+14+dy,s.font,PR.P(c,aa*al*k))
 class RocketFX(gt.Actor):
     """Nuri as a drawn launch vehicle (white body, dark fins, flickering plume) flying the schematic ground track with eased
     speed keys [(t, km)], glowing trail behind; illustrative size."""
     z=22; qc_kind="region"; vehicle=True; wake=True
     def __init__(s,t0,t1,path,keys,fo=0.35,**kw):
         super().__init__(t0,t1,**kw); s.tag=kw.get("tag",""); s.path=path; s.keys=keys; s.fo=fo
-        s.cum=np.linspace(0,2800,len(path))
+        s.cum=np.linspace(0,PLEN,len(path))
     def _at(s,dkm):
         dkm=float(np.clip(dkm,0,s.cum[-1])); i=min(len(s.cum)-2,int(np.searchsorted(s.cum,dkm,side="right")-1)); u=(dkm-s.cum[i])/max(1e-9,s.cum[i+1]-s.cum[i])
         p0,p1=s.path[i],s.path[i+1]; return (p0[0]+(p1[0]-p0[0])*u,p0[1]+(p1[1]-p0[1])*u)
@@ -236,19 +251,19 @@ GCUT=dict(K2.GGT_CUTOUT); GCUT["cloth"]=dict(GCUT["cloth"])
 # --- L01 hook: whole South Korea under the waving Taegukgi, SOUTH KOREA label + arrow; the tiny island glows + ring; dive
 KCUT=FadeCut(-1.0,2.0,KOR,minarea=0.05,tex_tint=(0.86,0.86,0.88),fi=0.3,fo=0.45,**GCUT)
 KTEX=skia.Image.fromarray(kflag.for_cutout(KCUT,KOR,M.merc),colorType=skia.kRGBA_8888_ColorType); KCUT.tex=KTEX; A.append(KCUT)
-KCUT2=FadeCut(a("L12",0.5),TOT+1.0,KOR,minarea=0.05,tex_tint=(0.86,0.86,0.88),fi=0.45,fo=0.3,**GCUT); KCUT2.tex=KTEX; A.append(KCUT2)
+KCUT2=FadeCut(TOT-1.6,TOT+1.0,KOR,minarea=0.05,tex_tint=(0.86,0.86,0.88),fi=0.45,fo=0.3,**GCUT); KCUT2.tex=KTEX; A.append(KCUT2)
 KL=dict(cap=0.036,tilt=-5.0,arrow=dict(to=(127.6,37.25),off=(0,-6),bend=0.25,w=6,head=24))
 A.append(GM.CountryLabel(-1.0,1.45,"SOUTH KOREA",("scr",0.5,0.17),**KL))
 A.append(GM.CountryLabel(TOT-0.7,TOT+1.0,"SOUTH KOREA",("scr",0.5,0.17),**KL))
 A.append(FX.HeroFocus(-1.0,b("L01",0.1),[OEN],dim=0.0,ring=False,core=3.0,glow=12,tag="hook"))
 A.append(FX.HeroFocus(on("L01",10),b("L01",0.1),[OEN],dim=0.0,ring=True,trace=False,tag="hookring"))
 # --- L02 naming beat: spaceport outline + ring + callout; 3D rocket on the real launch pad
-A.append(FX.HeroFocus(on("L02",3),b("L02",0.05),[SPORT],dim=0.25,ring=True,tag="name"))
+A.append(FX.HeroFocus(on("L02",3),a("L03",0.65),[SPORT],dim=0.25,ring=True,tag="name"))
 A.append(GM.CountryLabel(on("L02",3,0.04),b("L02",-0.2),"Naro Space Center",(127.508,34.478),cap=0.026,tilt=-5.0,stagger=0.03,word=("L02",3),beat_end=b("L02"),
                          arrow=dict(to=(127.521,34.443),off=(0,0),bend=-0.25,w=5,head=20)))
 A.append(P(on("L02",4),b("L02",-0.1),"rocket",PAD,240,("L02",4),off=(170,-40),beat_end=b("L02"),exit="shrink"))
 # --- L03 eleven candidate sites -> BigNum; the whole coastline glows
-A.append(FX.HeroFocus(on("L03",3),b("L03",0.1),[max(KOR,key=len)],dim=0.0,ring=False,core=2.6,glow=10,draw_on=0.9,col=(255,230,120),tag="coast"))
+A.append(FX.HeroFocus(a("L03",0.6),b("L03",0.1),[max(KOR,key=len)],dim=0.0,ring=False,core=2.6,glow=10,draw_on=0.9,col=(255,230,120),tag="coast"))
 A.append(GM.BigNum(on("L03",5),b("L03",-0.05),"11 sites",NUM,170,word=("L03",5),beat_end=b("L03")))
 # --- L04 east coast -> would fly over Japan (red dashed track, X on Honshu, Japan tinted, flag badge); L05 west -> China
 A.append(BlockedRoute(on("L04",2),b("L04",0.1),EAST,EHIT,dur=1.3,t_hit=on("L04",9),tag="east"))
@@ -264,24 +279,26 @@ A.append(K.OpenRing(on("L06",2),b("L06",0.1),PAD,r=58,col=CYAN,w=7))
 A.append(WindowFan(on("L06",7),a("L08",0.6),PAD,AZ,7.5,1500,open_dur=1.6,tag="window"))
 A.append(GM.BigNum(on("L07",4),b("L07",-0.05),"15°",NUM,190,word=("L07",4),beat_end=b("L07")))
 # --- L08 Nuri threads the window past Jeju and Fukue Island (~100 km each side); L09 stage 1 ~400 km; L10 stage 2 ~2,800 km; L11 orbit
-TK=[(on("L08",0),0),(w("L08",8),150),(b("L08"),330),(w("L09",3),520),(b("L09"),700),(w("L10",6),2300),(b("L10",-0.3),2800)]
-A.append(RocketFX(on("L08",0),b("L10",0.0),PATH,TK,tag="nuri"))
-A.append(GM.CountryLabel(on("L08",8,0.04),b("L08",-0.05),"Jeju",(126.15,33.62),cap=0.026,tilt=-4.0,stagger=0.03,word=("L08",8),beat_end=b("L08")))
-A.append(GM.CountryLabel(on("L08",11,0.04),b("L08",-0.05),"Fukue Island",(128.88,32.3),cap=0.026,tilt=-4.0,stagger=0.03,word=("L08",11),beat_end=b("L08")))
-A.append(DistLine(on("L08",5),b("L08",-0.05),dest(PAD,AZ,115),(126.95,33.47),tag="d_jeju"))
-A.append(DistLine(on("L08",6),b("L08",-0.05),dest(PAD,AZ,200),(128.66,32.72),tag="d_fukue"))
-A.append(GM.BigNum(on("L08",5),b("L08",-0.05),"~100 km",NUM,165,word=("L08",5),beat_end=b("L08")))
-A.append(StageDrop(on("L09",1),b("L09",0.2),SEP1,D1,fall=1.3,tag="stage1"))
+TK=[(on("L08",0),0),(w("L08",9),96),(w("L08",12),217),(b("L08"),300),(w("L09",3),520),(b("L09"),700),(w("L10",6),2300),(b("L10",-0.3),2800),(a("L11",0.75),SATK)]
+A.append(RocketFX(on("L08",0),a("L11",0.7),PATH,TK,tag="nuri"))   # the rocket is at the measured closest points exactly on 'Jeju' / 'Fukue' 
+A.append(GM.CountryLabel(on("L08",9,0.04),b("L08",-0.05),"Jeju",(126.15,33.62),cap=0.026,tilt=-4.0,stagger=0.03,word=("L08",9),beat_end=b("L08")))
+A.append(GM.CountryLabel(on("L08",12,0.04),b("L08",-0.05),"Fukue Island",(129.5,33.62),cap=0.024,tilt=-4.0,stagger=0.03,word=("L08",12),beat_end=b("L08"),
+                         arrow=dict(to=(128.9,32.78),off=(0,0),bend=0.3,w=5,head=18)))
+A.append(DistLine(on("L08",9),b("L08",-0.05),JTR,JCO,tag="d_jeju"))
+A.append(DistLine(on("L08",12),b("L08",-0.05),FTR,FCO,side=-1,tag="d_fukue"))
+A.append(GM.BigNum(on("L08",6),b("L08",-0.05),"< 100 km",NUM,165,word=("L08",6),beat_end=b("L08")))
+A.append(StageDrop(on("L09",1),b("L09",0.2),SEP1,D1,fall=1.3,tag="stage1")); A[-1].geo=(PAD,D1)
 A.append(GM.BigNum(on("L09",8),b("L09",-0.05),"~400 km",NUM,165,word=("L09",8),beat_end=b("L09")))
-A.append(StageDrop(on("L10",1),b("L10",0.2),SEP2,D2,fall=1.8,tag="stage2"))
+A.append(StageDrop(on("L10",1),b("L10",0.2),SEP2,D2,fall=1.8,tag="stage2")); A[-1].geo=(PAD,D2)
 A.append(GM.CountryLabel(on("L10",6,0.04),b("L10",-0.05),"Philippines",(125.6,17.6),cap=0.025,tilt=-4.0,stagger=0.03,word=("L10",6),beat_end=b("L10")))
 #A.append(GM.FlagBadge(on("L10",6),b("L10",-0.05),(121.0,16.2),K.flag("Flag_of_the_Philippines"),size=110,off=(0,-60),crop=(0.36,0.5,0.95),word=("L10",6),beat_end=b("L10")))
 A.append(GM.BigNum(on("L10",7),b("L10",-0.05),"~2,800 km",NUM,160,word=("L10",7),beat_end=b("L10")))
-A.append(SatRelease(on("L11",3),b("L11",0.2),D2,ORBIT,tag="sats"))
+A.append(SatRelease(a("L11",0.5),w("L11",5,0.3),SATP,ORBIT,tag="sats"))
 A.append(GM.BigNum(on("L11",5),b("L11",-0.05),"ORBIT",NUM,165,word=("L11",5),beat_end=b("L11")))
 # --- L12 payoff: one tiny island (hero trace) + its window -> pull back to frame 0 (flag fill, label)
-A.append(FX.HeroFocus(on("L12",1),TOT+1.0,[OEN],dim=0.0,ring=False,core=3.0,glow=12,tag="payoff"))
-#A.append(WindowFan(on("L12",4),TOT-0.6,PAD,AZ,7.5,1100,open_dur=0.7,a_fill=0.2,fo=0.5,tag="window2"))
+A.append(FX.HeroFocus(w("L12",2,-0.05),w("L12",5,0.2),[OEN],dim=0.25,ring=True,tag="payoff"))          # lands on 'island', camera settled
+A.append(FX.HeroFocus(w("L12",5,0.0),TOT+1.0,[OEN],dim=0.0,ring=False,core=3.0,glow=12,tag="payoff2"))     # = frame-0 hook trace (loop)
+A.append(WindowFan(on("L12",5),TOT-1.0,PAD,AZ,7.5,900,open_dur=0.6,a_fill=0.35,fo=0.5,tag="window2"))
 # ---- plan semantics for preflight (playbook L): (match, kind, why[, allow])
 DECL=[("CountryLabel","label","country / place names on their word (rule K)"),
       ("BigNum","number","numbers shown as big text (rule L3); ORBIT is the payoff word"),
@@ -290,24 +307,26 @@ DECL=[("CountryLabel","label","country / place names on their word (rule K)"),
 FOCUS={"L01":"HeroFocus&#hook","L02":"Naro Space Center","L03":"BigNum&@L03","L04":"BlockedRoute&#east","L05":"BlockedRoute&#west","L06":"OpenRing",
        "L07":"WindowFan&#window","L08":"RocketFX","L09":"StageDrop&#stage1","L10":"StageDrop&#stage2","L11":"SatRelease","L12":"HeroFocus&#payoff"}
 HERO=dict(words=r"\b(island|Center)\b",actor="HeroFocus",exempt=("L08",))
+PAYOFF=dict(line="L12",word=2,tag="payoff")      # payoff highlight must land on 'island' with the camera settled
 PLACES=["Goheung","Naro","Nuri","Jeju","Fukue"]
 HISTORY={}                     # nothing before the imagery year is narrated
 IMAGERY_YEAR=2016
 CAPS={"L01":["Why does Korea's space rocket","always launch","from this one tiny island?"],"L02":["This is","the Naro Space Center,","at the tip of Goheung."],
       "L03":["To build it,","Korea compared","11 possible sites."],"L04":["From the east coast,","a rocket would fly","over Japan."],
       "L05":["From the west coast,","over China."],"L06":["But from here,","the sea to the south","is open:"],"L07":["a launch window","just 15 degrees wide."],
-      "L08":["Nuri threads it,","passing about 100 km","from Jeju and","Japan's Fukue Island."],"L09":["Its first stage","drops into the sea","about 400 km out."],
+      "L08":["Nuri threads it,","passing less than 100 km","from Jeju and","Japan's Fukue Island."],"L09":["Its first stage","drops into the sea","about 400 km out."],
       "L10":["The second falls","east of the Philippines,","2,800 km away."],"L11":["Minutes later,","its satellites reach orbit."],"L12":["One tiny island,","one narrow window","to space."]}
 COVER_OK={"kor9":"L04 move start + L08/L09 follow-the-rocket frames: bottom edge (south of 28.9N, open East China Sea only) falls on wpac7 (same BMNG source and preclean, feathered 0.05), checked on stills",
+          "nr11_v":"<=5 frames at ~36.5 s while the camera flies back to the island (zoom-through), edge only; feathered onto kor9",
           "nr13_v":"<=10 frames at ~3.9-4.1 s during the dive, top edge only; feathered 0.04 onto nr11_v (same S2 2016 grade)"}
 LAYERS=[("world4",0,0,0),("wpac7",1,2,0.03),("kor9",7000,8600,0.05),("nr11_v",52000,75000,0.04),("nr13_v",250000,282000,0.04)]
 BLURS=[(1.7,a("L02",0.4),4),(a("L03",0.05),a("L03",1.3),3),(a("L04",0.05),a("L04",1.0),3),(a("L05",0.05),a("L05",0.8),3),(a("L06",0.05),a("L06",1.0),3),
-       (a("L08",0.05),a("L08",1.1),3),(a("L10",0.05),a("L10",1.3),3),(a("L12",0.3),TOT-0.15,4)]
+       (a("L08",0.05),a("L08",1.1),3),(a("L10",0.05),a("L10",1.3),3),(w("L11",5,0.12),w("L12",2,-0.2),4),(w("L12",4,0.1),TOT-0.15,3)]
 gt.cap_chunks=lambda caps,maxw=5: caps
 ep=K.GlobeEpisode("naro-space-center",HERE,LAYERS,cam,A,caps=CAPS,
     music=dict(file="/workspace/next6/bgm/loop75-b.wav",start=0.0,tempo=1.0,db=-15,duck=-4,mixer="v2",seed=12,beat_snap=False),
     extra_sfx=[(1.65,"whooshL",-4),(a("L03"),"whooshL",-5),(a("L04"),"whoosh",-6),(a("L05"),"whoosh",-6),(a("L06"),"whoosh",-6),(on("L08",0),"whooshL",-4),
-               (on("L09",1)+1.3,"thud",-7),(a("L10"),"whooshL",-5),(a("L12",0.3),"whooshL",-4)],
+               (on("L09",1)+1.3,"thud",-7),(a("L10"),"whooshL",-5),(w("L11",5,0.1),"whooshL",-4),(w("L12",4),"whoosh",-6)],
     flashes=[],transitions=[],vign=0.25,auto_flash=False,build_dir="build_ggt",blurs=BLURS,**TLK)
 THUMB=dict(text=["ONE ISLAND","TO SPACE"],hero="WindowFan#window + RocketFX (the narrow 15-degree window from the tiny island)",t=None,view=(128.0,31.5,1500),label="Naro",
            why="title: why Korea launches every rocket from one tiny island")

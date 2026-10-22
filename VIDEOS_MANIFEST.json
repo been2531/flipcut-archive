@@ -542,7 +542,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-22T15:17:22",
+ "updated": "2026-10-22T15:46:27",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -924,10 +924,29 @@
    "tag": "videos-20261022",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__naro-space-center__naro-space-center.mp4"
   },
+  "next6/eng_test/country/naro-space-center/ggt/qc/naro-space-center_t1_preview720_backup.mp4": {
+   "asset": "next6__eng_test__country__naro-space-center__ggt__qc__naro-space-center_t1_preview720_backup.mp4",
+   "mtime": "2026-10-22T15:15:13",
+   "path": "next6/eng_test/country/naro-space-center/ggt/qc/naro-space-center_t1_preview720_backup.mp4",
+   "sha256": "ef2e4186e07cfd8fb65299a092666a57b10899a4b3bf632dc302719665581658",
+   "size": 7512518,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__naro-space-center__ggt__qc__naro-space-center_t1_preview720_backup.mp4"
+  },
   "next6/eng_test/country/naro-space-center/naro-space-center.mp4": {
    "asset": "next6__eng_test__country__naro-space-center__naro-space-center.mp4",
-   "mtime": "2026-10-22T15:13:49",
+   "mtime": "2026-10-22T15:43:42",
    "path": "next6/eng_test/country/naro-space-center/naro-space-center.mp4",
+   "sha256": "4bf24f9a36f36d62ab75f0083fbd954813677e714ad27f8534a1a8a994d53111",
+   "size": 55965679,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__naro-space-center__naro-space-center.mp4"
+  },
+  "next6/eng_test/country/naro-space-center/naro-space-center_t1_backup.mp4": {
+   "asset": "next6__eng_test__country__naro-space-center__naro-space-center.mp4",
+   "dedup_of": "next6/eng_test/country/naro-space-center/naro-space-center.mp4",
+   "mtime": "2026-10-22T15:13:49",
+   "path": "next6/eng_test/country/naro-space-center/naro-space-center_t1_backup.mp4",
    "sha256": "29c43badf9134f5ef1610509e3d59fc4306f85caa41c75fcbe79949924875d99",
    "size": 51069755,
    "tag": "videos-20261022",

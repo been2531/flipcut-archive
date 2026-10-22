@@ -136,6 +136,51 @@ for a in [x for x in A if cls(x)=="CountryLabel"]:
     if a.t0<=0.0 or a.t1>=TOT-0.05 or isinstance(getattr(a,"pos",None),(tuple,list)) and len(a.pos) and a.pos[0]=="scr": continue
     _m=(ts>=a.t0+0.3)&(ts<=a.t1)
     if _m.any() and float(pv[_m].max())>0.25: fail("layout",f"label {a.txt} still on screen during a fast pan ({float(pv[_m].max()):.2f} W/s at {float(ts[_m][np.argmax(pv[_m])]):.2f} s) - exit before the pan (lesson e)")
+# (k) on-screen geometry must match the narrated numbers (lesson k): every actor with .geo=((lon,lat),(lon,lat)) visible in a line is a drawn
+#     distance; its great-circle length must agree with the km number(s) the caption of that line says ("about N" +-15 %, "less than N" < N,
+#     plain N +-10 %); a DistLine's own label (.km) must equal its measured length; BigNum km text must equal the caption number.
+import re as _re2
+def _hv(a,b):
+    la1,la2=math.radians(a[1]),math.radians(b[1]); dl=math.radians(b[0]-a[0])
+    return 2*6371*math.asin(math.sqrt(math.sin((la2-la1)/2)**2+math.cos(la1)*math.cos(la2)*math.sin(dl/2)**2))
+_CP=getattr(E,"CAPS",{}) or {}
+for _k in sorted(_CP):
+    _txt=" ".join(_CP[_k]); _nums=[(m.group(1) or "",float(m.group(2).replace(",",""))) for m in _re2.finditer(r"(about|less than|under|more than|over|nearly|~)?\s*([\d][\d,]*)\s*(?:km|kilometers)\b",_txt)]
+    _a0,_a1=TL.a(_k),TL.b(_k)
+    _geo=[x for x in A if getattr(x,"geo",None) and min(x.t1,_a1)-max(x.t0,_a0)>0.3]
+    for g in _geo:
+        d=_hv(*g.geo)
+        if hasattr(g,"km") and abs(g.km-d)>max(1.5,0.03*d): fail("geom",f"{_k} {cls(g)} label {g.km} km != drawn {d:.0f} km (lesson k)")
+        if not _nums: continue
+        ok=False
+        for q,n in _nums:
+            if q in ("less than","under"): ok|=d<n
+            elif q in ("more than","over"): ok|=d>n
+            elif q in ("about","nearly","~"): ok|=abs(d-n)<=0.15*n
+            else: ok|=abs(d-n)<=0.10*n
+        if not ok: fail("geom",f"{_k} narrates {_nums} but {cls(g)}#{getattr(g,'tag','')} is drawn {d:.0f} km (lesson k)")
+    for bn in [x for x in A if cls(x)=="BigNum" and x.t0<_a1 and x.t1>_a0 and isinstance(getattr(x,"txt",getattr(x,"text",None)),str)]:
+        _bt=getattr(bn,"txt",getattr(bn,"text",""))
+        for m in _re2.finditer(r"([\d][\d,]*)\s*km",_bt):
+            if _nums and float(m.group(1).replace(",","")) not in [n for _,n in _nums]: fail("geom",f"{_k} BigNum '{_bt}' does not match the caption numbers {_nums} (lesson k)")
+# (l) no empty beat: between the first and last word, some on-map/graphic actor must be visible at every moment; gaps > 0.5 s fail (lesson l)
+_vis=[x for x in A if cls(x) not in ("Cutout","FadeCut")]
+_tt=np.arange(0.5,TOT-0.5,0.05); _emp=np.array([not any(x.t0<=t<=x.t1 for x in _vis) for t in _tt])
+_run=0; _best=(0,0)
+for i,e in enumerate(_emp):
+    _run=_run+1 if e else 0
+    if _run*0.05>_best[0]: _best=(_run*0.05,float(_tt[i]))
+R["empty_beat"]=dict(longest_s=round(_best[0],2),end_t=round(_best[1],2))
+if _best[0]>0.5: fail("timing",f"empty beat {_best[0]:.2f} s ending {_best[1]:.2f} s: nothing new on screen (lesson l)")
+# (m) the payoff highlight must land on its word with the camera settled (lesson m): PAYOFF=dict(line,word,tag)
+_PO=getattr(E,"PAYOFF",None)
+if _PO is None: fail("plan","no PAYOFF=dict(line=,word=,tag=) for the final highlight (lesson m)")
+else:
+    _wt=TL.w(_PO["line"],_PO["word"]); _h=[x for x in A if getattr(x,"tag","")==_PO["tag"]]
+    if not _h: fail("timing",f"PAYOFF actor #{_PO['tag']} missing")
+    elif not -0.2<=_h[0].t0-_wt<=0.05: fail("timing",f"payoff #{_PO['tag']} starts {_h[0].t0-_wt:+.2f} s from its word (need -0.2..+0.05; lesson m)")
+    _m=(ts>=_wt-0.1)&(ts<=_wt+0.3)
+    if _m.any() and (float(np.abs(zv[_m]).max())>0.25 or float(pv[_m].max())>0.06): fail("camera",f"camera not settled at the payoff word ({float(np.abs(zv[_m]).max()):.2f}/s zoom, {float(pv[_m].max()):.2f} W/s pan; lesson m)")
 # ---------------------------------------------------------------- layout / placement / timing / share (ggtqc rules)
 tsl=np.round(np.arange(0.05,TOT-0.05,1/FPS),3); frames=Q.collect(ep,tsl); fl=Q.check(frames)
 for d in Q.summarize(fl):

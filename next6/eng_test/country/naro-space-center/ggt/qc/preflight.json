@@ -1,25 +1,25 @@
 {
  "plan": {
-  "total": 41.214,
+  "total": 41.339,
   "first_word": 0.0,
-  "wpm": 176,
+  "wpm": 177,
   "tail": 2.0,
   "lines": 12,
-  "words": 115
+  "words": 116
  },
  "camera": {
-  "longest_still_s": 1.43,
-  "still_end_t": 17.2,
-  "moving_frac": 0.817,
+  "longest_still_s": 1.3,
+  "still_end_t": 21.5,
+  "moving_frac": 0.82,
   "closest_km": 15.5,
   "widest_km": 2200.0,
-  "max_zoom_v": 6.55,
+  "max_zoom_v": 7.63,
   "loop_view_diff": [
-   0.214,
-   1.479,
+   0.0,
+   0.0,
    0.0
   ],
-  "layer_gaps": 191,
+  "layer_gaps": 163,
   "gap_t": [
    [
     "kor9",
@@ -56,11 +56,16 @@
   ],
   "cover_ok": [
    "kor9",
+   "nr11_v",
    "nr13_v"
   ]
  },
+ "empty_beat": {
+  "longest_s": 0.5,
+  "end_t": 37.15
+ },
  "layout": {
-  "frames": 412,
+  "frames": 413,
   "layout_flags": 0,
   "icon_share": 0.548,
   "icon_secs": "....xxxx....xxx....xxxxxxxxxxxxxxxx.......",
@@ -81,8 +86,8 @@
    ],
    [
     "SOUTH KOREA",
-    40.51,
-    42.21
+    40.64,
+    42.34
    ],
    [
     "Naro Space Center",
@@ -101,18 +106,18 @@
    ],
    [
     "Jeju",
-    22.48,
-    25.09
+    22.76,
+    25.22
    ],
    [
     "Fukue Island",
-    24.05,
-    25.09
+    24.26,
+    25.22
    ],
    [
     "Philippines",
-    30.97,
-    33.99
+    31.1,
+    34.11
    ]
   ]
  },
@@ -157,11 +162,11 @@
  "semantics": {
   "declared": 17,
   "kinds": {
-   "prop": 1,
    "graphic": 0,
-   "label": 8,
+   "badge": 2,
+   "prop": 1,
    "number": 6,
-   "badge": 2
+   "label": 8
   }
  },
  "stills": {
@@ -171,11 +176,11 @@
    5.24,
    9.3,
    12.99,
-   14.72,
-   22.01,
-   24.65,
-   31.54,
-   41.17
+   16.5,
+   22.67,
+   27.76,
+   32.56,
+   41.3
   ],
   "map_sat": [
    0.51,
@@ -183,13 +188,13 @@
    0.725,
    0.51,
    0.651,
-   0.533,
+   0.635,
    0.51,
-   0.541,
-   0.988,
+   0.608,
+   0.963,
    0.51
   ],
-  "sat_median": 0.522,
+  "sat_median": 0.559,
   "loop_still_mad": 0.0,
   "sheet": "/workspace/next6/eng_test/country/naro-space-center/ggt/qc/preflight_stills.jpg"
  },

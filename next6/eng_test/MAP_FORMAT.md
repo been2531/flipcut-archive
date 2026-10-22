@@ -106,3 +106,6 @@
 | h | 제목 맞춤 썸네일 필수 | thumb |
 | i | 목표 길이 35–45 s (예외는 `LENGTH_WHY`) | length |
 | j | 업로드: 현지화 24개(ko 포함)+en, 기본 언어·오디오 en, 합성 미디어 true, 썸네일, 재생목록, 영어 자막, 첫 댓글 대기열, videos.list 검증 | --release meta |
+| k | 화면 거리·지오메트리 = 내레이션 숫자 (공식 방위각 등 실제 지오메트리, 불일치 시 내레이션 수정) | preflight `[geom]` (`.geo` 실측 비교) |
+| l | 빈 비트 0.5초 초과 금지 (다음 그래픽은 제 단어에 도착) | preflight `[timing] empty beat` |
+| m | 페이오프 하이라이트는 해당 단어에 정확히, 카메라 정착 상태 | preflight `PAYOFF` 검사 |

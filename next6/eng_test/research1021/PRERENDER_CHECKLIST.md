@@ -94,3 +94,6 @@ No GGT comparison sheets / side-by-sides unless the user asks. Re-render only fo
 - (h) Title-fit thumbnail is required (THUMB plan + thumb file). [thumb]
 - (i) Target length 35–45 s; plan the script to that. Longer only with `LENGTH_WHY="..."`. [plan: length]
 - (j) Upload checklist: 24 localizations incl. ko (+ en), defaultLanguage/defaultAudioLanguage en, containsSyntheticMedia true, category 27, not for kids, title-fit thumbnail set, playlist, EN captions, first comment queued in pending_comments.json, UPLOAD_QUEUE updated, verify via videos.list. [--release: meta]
+- (k) On-screen distances/geometry must match the narrated numbers: drawn tracks use the official geometry (e.g. launch azimuth); every drawn distance carries `.geo` and is measured; if the official figure disagrees with the real geometry, change the narration ("less than 100 km") so voice = screen. preflight `[geom]`.
+- (l) No empty beat > 0.5 s: the next graphic arrives on its word; nothing-on-screen gaps fail. preflight `[timing] empty beat`.
+- (m) Payoff highlight lands on its word (`PAYOFF=dict(line,word,tag)`, start −0.2…+0.05 s) with the camera settled (|zoom| ≤ 0.25/s, pan ≤ 0.06 W/s). preflight `[timing]/[camera]`.

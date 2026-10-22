@@ -41,13 +41,14 @@
   "tested": "2026-10-22"
  },
  "Fukue": {
-  "tts": "Foo-koo-eh",
+  "tts": "Fookoo-ay",
   "ko": "후쿠에",
   "ja": "福江",
-  "heard": "Fukue",
+  "heard": "Fukuei",
   "tested": "2026-10-22",
   "bad": {
-   "Fukue": "Fuku"
+   "Fukue": "Fuku",
+   "Foo-koo-eh": "Fukui"
   }
  }
 }

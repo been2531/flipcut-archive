@@ -47,38 +47,38 @@ is open:
 a launch window just 15 degrees wide.
 
 13
-00:00:19,171 --> 00:00:22,106
-Nuri threads it, passing about 100 km
+00:00:19,171 --> 00:00:22,442
+Nuri threads it, passing less than 100 km
 
 14
-00:00:22,106 --> 00:00:25,193
+00:00:22,442 --> 00:00:25,318
 from Jeju and Japan's Fukue Island.
 
 15
-00:00:25,193 --> 00:00:27,118
+00:00:25,318 --> 00:00:27,243
 Its first stage drops into the sea
 
 16
-00:00:27,118 --> 00:00:29,380
+00:00:27,243 --> 00:00:29,505
 about 400 km out.
 
 17
-00:00:29,380 --> 00:00:32,202
+00:00:29,505 --> 00:00:32,327
 The second falls east of the Philippines,
 
 18
-00:00:32,202 --> 00:00:34,085
+00:00:32,327 --> 00:00:34,210
 2,800 km away.
 
 19
-00:00:34,085 --> 00:00:36,640
+00:00:34,210 --> 00:00:36,765
 Minutes later, its satellites reach orbit.
 
 20
-00:00:36,640 --> 00:00:38,434
+00:00:36,765 --> 00:00:38,559
 One tiny island, one narrow window
 
 21
-00:00:38,434 --> 00:00:39,334
+00:00:38,559 --> 00:00:39,459
 to space.
 

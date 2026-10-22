@@ -1,8 +1,8 @@
-# naro-space-center — Why Korea Launches Every Rocket From One Tiny Island 🚀
-- YouTube nfjBQCdLacQ (private, publishAt 2026-10-26T09:00:00Z = 10/26 18:00 KST), playlist "Why Is It Built There? 🌍" (PLPieavUuLBEo, public, new)
-- 41.2 s, GGT map format, 12 lines (Supertonic, atempo 1.07), BGM loop75-b (original), -17 LUFS
-- Facts: KARI Naro page (11 sites, foreign-airspace criterion), KARI 15° window, MSIT/KARI Nuri sequence (413 / 2,800 km; ~100 km from Jeju & Fukue)
-- Path: schematic great circle from pad 2, azimuth 170° (disclosed in description)
-- Files: naro-space-center.mp4, ggt/qc/naro-space-center_preview720.mp4, thumb/thumb_naro-space-center.jpg, upload/naro-space-center.en.srt
-- Known flaws: ~1 s empty ocean frame at L11 start (34.1–35.3 s) before satellites; L12 "one tiny island" plays during the pull-back (island payoff lands at the loop);
-  optical still 1.67 s (L06–L07 drift); drawn distances to Jeju/Fukue ≈ 70 km vs quoted ~100 km (schematic track); Whisper hears "Fukue" as "Fukui".
+# naro-space-center t2 — Why Korea Launches Every Rocket From One Tiny Island 🚀
+t2 changes: track = official 170° launch azimuth (Korea.net/MSIT); measured closest approach 72 km (Jeju) / 63 km (Fukue) drawn with labels;
+L08 narration "less than one hundred kilometers" (KARI's "about 100 km" is a rough figure); rocket at each closest point on its word;
+rocket continues to ~2,950 km and releases satellites at L11 start (no empty beat); camera flies back on "reach orbit" and settles on the
+island exactly at 'island' (payoff ring), window wedge on 'window', pull back to frame 0; L03 coast trace starts at the pull-out;
+L06/L07 drifts stronger; Fukue respelled "Fookoo-ay" (STT hears "Fukuei"). Old t1 file: naro-space-center_t1_backup.mp4.
+Upload: Pd7lzB7GHQ8 uploaded (private, publishAt 2026-10-26T09:00:00Z, 24 loc, captions); thumbnail/playlist/verify/old-unschedule BLOCKED by
+expired/revoked YouTube token — resume with upload/upload_naro2.py after re-auth.
