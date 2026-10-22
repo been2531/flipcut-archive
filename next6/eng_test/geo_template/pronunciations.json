@@ -1,54 +1,86 @@
 {
- "_doc": "TTS respellings for Supertonic M1 (English). Test up front with an STT round-trip (faster-whisper medium.en; optional multilingual 'small' in ko mode). Captions keep the real spelling; lines.json keeps the real spelling and tts text uses the respelling. 'heard' = what Whisper medium.en transcribed for the chosen respelling.",
- "Saemangeum": {
-  "tts": "Seh-mahn-gum",
-  "ko": "새만금",
-  "heard": "Semangam",
-  "tested": "2026-10-22",
-  "bad": {
-   "Saemangeum": "Samangam / same engine",
-   "Sae-man-geum": "Saman Guwam"
+  "_doc": "TTS respellings for Supertonic M1 (English). Test up front with an STT round-trip (faster-whisper medium.en; optional multilingual 'small' in ko mode). Captions keep the real spelling; lines.json keeps the real spelling and tts text uses the respelling. 'heard' = what Whisper medium.en transcribed for the chosen respelling.",
+  "Saemangeum": {
+    "tts": "Seh-mahn-gum",
+    "ko": "새만금",
+    "heard": "Semangam",
+    "tested": "2026-10-22",
+    "bad": {
+      "Saemangeum": "Samangam / same engine",
+      "Sae-man-geum": "Saman Guwam"
+    }
+  },
+  "Goheung": {
+    "tts": "Go-heung",
+    "ko": "고흥",
+    "heard": "Gohyeong",
+    "tested": "2026-10-22",
+    "bad": {
+      "Go-hung": "Gohang"
+    }
+  },
+  "Naro": {
+    "tts": "Naro",
+    "ko": "나로",
+    "heard": "Naro",
+    "tested": "2026-10-22",
+    "bad": {
+      "Nah-ro": "Nauru"
+    }
+  },
+  "Nuri": {
+    "tts": "Nuri",
+    "ko": "누리",
+    "heard": "Nuri / Newry",
+    "tested": "2026-10-22"
+  },
+  "Jeju": {
+    "tts": "Jeju",
+    "ko": "제주",
+    "heard": "Jeju",
+    "tested": "2026-10-22"
+  },
+  "Fukue": {
+    "tts": "Fookoo-ay",
+    "ko": "후쿠에",
+    "ja": "福江",
+    "heard": "Fukuei",
+    "tested": "2026-10-22",
+    "bad": {
+      "Fukue": "Fuku",
+      "Foo-koo-eh": "Fukui"
+    }
+  },
+  "Kansai": {
+    "tts": "Kansai",
+    "ko": "간사이",
+    "ja": "関西",
+    "heard": "Kansai",
+    "tested": "2026-10-22",
+    "bad": null
+  },
+  "Itami": {
+    "tts": "Itami",
+    "ko": "이타미",
+    "ja": "伊丹",
+    "heard": "Itami",
+    "tested": "2026-10-22",
+    "bad": null
+  },
+  "Osaka": {
+    "tts": "Osaka",
+    "ko": "오사카",
+    "ja": "大阪",
+    "heard": "Osaka",
+    "tested": "2026-10-22",
+    "bad": null
+  },
+  "Jebi": {
+    "tts": "Jebi",
+    "ko": "제비",
+    "ja": "チェービー",
+    "heard": "Jebi",
+    "tested": "2026-10-22",
+    "bad": null
   }
- },
- "Goheung": {
-  "tts": "Go-heung",
-  "ko": "고흥",
-  "heard": "Gohyeong",
-  "tested": "2026-10-22",
-  "bad": {
-   "Go-hung": "Gohang"
-  }
- },
- "Naro": {
-  "tts": "Naro",
-  "ko": "나로",
-  "heard": "Naro",
-  "tested": "2026-10-22",
-  "bad": {
-   "Nah-ro": "Nauru"
-  }
- },
- "Nuri": {
-  "tts": "Nuri",
-  "ko": "누리",
-  "heard": "Nuri / Newry",
-  "tested": "2026-10-22"
- },
- "Jeju": {
-  "tts": "Jeju",
-  "ko": "제주",
-  "heard": "Jeju",
-  "tested": "2026-10-22"
- },
- "Fukue": {
-  "tts": "Fookoo-ay",
-  "ko": "후쿠에",
-  "ja": "福江",
-  "heard": "Fukuei",
-  "tested": "2026-10-22",
-  "bad": {
-   "Fukue": "Fuku",
-   "Foo-koo-eh": "Fukui"
-  }
- }
 }

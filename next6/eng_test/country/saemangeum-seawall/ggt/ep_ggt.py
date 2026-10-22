@@ -19,7 +19,10 @@ from gt import M,Cutout,run,W,H
 from epkit import Timeline
 icons_hf.enable(); icons_hf.enable_lib()
 K.set_captions("ggt")
-for n in ("NeonTerr","GlowRoute","FlowArrows","Footprint","SeoulShape","CarFX"): K.ROLL_SHAPES.add(n)
+for n in ("NeonTerr","GlowRoute","FlowArrows","Footprint","SeoulShape","CarFX","FadeCut","WipeCut","HeroFocus"): K.ROLL_SHAPES.add(n)
+COUNTRY="KOR"
+OPENING_STYLE=dict(flag="spreads from the Yellow Sea onto the land as a west->east wave (recedes back to sea at the loop)",focus="west-coast seawall line",
+                   camera="low over the Yellow Sea, rolled -90 deg (east up, peninsula side-on), pushes east, unrolls into the dive")
 TLK=dict(gaps={},default_gap=0.05,head=0.0,tail=2.0)
 TL=Timeline(HERE,**TLK)
 a=lambda L,d=0.0:TL.a(L)+d; b=lambda L,d=0.0:TL.b(L)+d; w=lambda L,i,d=0.0:TL.w(L,i)+d; TOT=TL.total
@@ -47,9 +50,10 @@ KOR=M.BYISO["KOR"]["rings"]
 def km(k,lat=LAT0): return W*6371.0*math.cos(math.radians(lat))/k
 V=lambda lon,lat,k: M.mview(lon,lat,km(k,lat))
 # ---------------------------------------------------------------- camera (one continuous EaseCam, loop = frame 0)
-J0=V(127.75,35.95,640)
+J0=V(124.3,35.9,560)                                                    # t3 opening: low over the Yellow Sea west of Korea, rolled east-up
 WALL=(126.553,35.815)
-SEGS=[(0.0,1.6,V(127.62,35.92,560),"drift"),                                   # whole Korea, flag fill + label, wall glowing
+SEGS=[(0.0,0.95,V(127.0,35.85,760),"move"),                                    # push east: the whole peninsula side-on by ~0.9 s (flag wave)
+      (0.95,1.6,V(127.25,35.85,720),"drift"),                                   # whole Korea, label, wall glowing
       (1.6,a("L02",0.55),V(WALL[0],WALL[1],52),"move"),                         # dive to Saemangeum
       (a("L02",0.55),a("L03",0.0),V(126.552,35.82,42),"drift"),                 # callout
       (a("L03",0.0),a("L04",0.0),V(126.565,35.815,29),"drift"),                 # 33.9 km trace (zoom in)
@@ -72,7 +76,8 @@ SEGS=[(0.0,1.6,V(127.62,35.92,560),"drift"),                                   #
       (a("L15",2.6),a("L16",0.0),V(126.65,35.835,70),"drift"),                  # (out, south)
       (a("L16",0.0),a("L16",1.3),V(126.502,35.774,17),"move"),                  # two sluice gates
       (a("L16",1.3),a("L17",0.0),V(126.500,35.776,13.5),"drift"),
-      (a("L17",0.0),TOT,J0,"move")]                                              # back to frame 0
+      (a("L17",0.0),TOT-0.8,V(127.1,35.85,760),"move"),                        # pull back: whole Korea side-on
+      (TOT-0.8,TOT,J0,"drift")]                                                  # glide back over the Yellow Sea = frame 0                                              # back to frame 0
 cam=GM.EaseCam(J0,SEGS,loop=True)
 # ---------------------------------------------------------------- local graphics (playbook L: phenomena = on-map graphics)
 def _ll2s(view,p): return gt.scr(view,*p)
@@ -253,14 +258,51 @@ class FadeCut(Cutout):
     def __init__(s,t0,t1,shape,fi=0.4,fo=0.5,**kw): super().__init__(t0,t1,shape,popin=False,**kw); s.fi_=fi; s.fo_=fo
     def life(s,t,fi=None,fo=None): return gt.Actor.life(s,t,s.fi_,s.fo_)
     def kout(s,t,fo=0.2): return 1.0
+class WipeCut(FadeCut):
+    """flag cut-out revealed/removed by a straight front moving along map direction d (canvas = north-up map; drawn on the rolled card).
+    keys [(t,u)], u = fraction hidden (1 = no flag). Front = white foam line + cyan wash clipped to the country (a wave)."""
+    def __init__(s,t0,t1,shape,keys,d=(1.0,0.0),**kw):
+        super().__init__(t0,t1,shape,**kw); s.keys=keys; n=math.hypot(*d); s.d=(d[0]/n,d[1]/n); s.rings=shape
+    def u(s,t):
+        k=s.keys
+        if t<=k[0][0]: return k[0][1]
+        for (ta,ua),(tb,ub) in zip(k,k[1:]):
+            if t<=tb:
+                v=(t-ta)/max(1e-6,tb-ta)
+                if getattr(s,"ease",True): v=v*v*(3-2*v)
+                return ua+(ub-ua)*v
+        return k[-1][1]
+    def draw(s,cv,view,t):
+        u=s.u(t)
+        if u>=0.999: return
+        sh=skia.Path()
+        for r in s.rings:
+            P=[gt.scr(view,*p) for p in r]; pa=skia.Path(); pa.moveTo(*P[0])
+            for q in P[1:]: pa.lineTo(*q)
+            pa.close(); sh.addPath(pa)
+        b=sh.computeTightBounds(); dx,dy=s.d; px,py=-dy,dx
+        cs=[x*dx+y*dy for x in (b.left(),b.right()) for y in (b.top(),b.bottom())]; s0,s1=min(cs)-30,max(cs)+30
+        sf=s1-(s1-s0)*(1-u)                       # visible: dot >= sf ... grows from the far (+d) side? no: from the -d side (sea side)
+        sf=s0+(s1-s0)*(1-u)                       # visible part = dot <= sf : the flag spreads along +d
+        R_=8000; cx,cy=dx*sf,dy*sf
+        clip=skia.Path(); clip.moveTo(cx+px*R_,cy+py*R_); clip.lineTo(cx-px*R_,cy-py*R_); clip.lineTo(cx-px*R_-dx*R_,cy-py*R_-dy*R_); clip.lineTo(cx+px*R_-dx*R_,cy+py*R_-dy*R_); clip.close()
+        cv.save(); cv.clipPath(clip,doAntiAlias=True); super().draw(cv,view,t); cv.restore()
+        if 0.002<u<0.998:
+            cv.save(); cv.clipPath(sh,doAntiAlias=True)
+            a0,a1=(cx+px*R_,cy+py*R_),(cx-px*R_,cy-py*R_)
+            g=skia.GradientShader.MakeLinear([(cx,cy),(cx-dx*90,cy-dy*90)],[skia.Color4f(0.75,0.95,1.0,0.55),skia.Color4f(0.45,0.85,1.0,0.0)])
+            band=skia.Path(); band.moveTo(*a0); band.lineTo(*a1); band.lineTo(a1[0]-dx*90,a1[1]-dy*90); band.lineTo(a0[0]-dx*90,a0[1]-dy*90); band.close()
+            cv.drawPath(band,PR.P(shader=g,a=1.0))
+            q=PR.P((255,255,255),0.55,stroke=26,blur=12); cv.drawLine(*a0,*a1,q); cv.drawLine(*a0,*a1,PR.P((255,255,255),0.95,stroke=5))
+            cv.restore()
 GCUT=dict(K2.GGT_CUTOUT); GCUT["cloth"]=dict(GCUT["cloth"])
 # --- L01 hook: whole South Korea under the waving Taegukgi, SOUTH KOREA label + arrow; the seawall glows on the west coast; dive
-KCUT=FadeCut(-1.0,2.0,KOR,minarea=0.05,tex_tint=(0.86,0.86,0.88),fi=0.3,fo=0.45,**GCUT)
-KTEX=skia.Image.fromarray(kflag.for_cutout(KCUT,KOR,M.merc),colorType=skia.kRGBA_8888_ColorType); KCUT.tex=KTEX; A.append(KCUT)
-KCUT2=FadeCut(a("L17",0.5),TOT+1.0,KOR,minarea=0.05,tex_tint=(0.86,0.86,0.88),fi=0.45,fo=0.3,**GCUT); KCUT2.tex=KTEX; A.append(KCUT2)
+KCUT=WipeCut(-1.0,2.0,KOR,[(0.0,1.0),(0.2,0.86),(1.0,0.32),(1.15,0.0)],d=(1.0,0.0),minarea=0.05,tex_tint=(0.86,0.86,0.88),fi=0.01,fo=0.45,**GCUT)   # t3: wave from the sea
+KTEX=skia.Image.fromarray(kflag.for_cutout(KCUT,KOR,M.merc),colorType=skia.kRGBA_8888_ColorType); KCUT.tex=KTEX; KCUT.ease=False; A.append(KCUT)   # linear: the front crosses the mainland over ~0.8 s
+KCUT2=WipeCut(a("L17",0.5),TOT+1.0,KOR,[(TOT-0.75,0.0),(TOT,1.0)],d=(1.0,0.0),minarea=0.05,tex_tint=(0.86,0.86,0.88),fi=0.45,fo=0.3,**GCUT); KCUT2.tex=KTEX; A.append(KCUT2)   # recedes to sea = frame 0
 KL=dict(cap=0.036,tilt=-5.0,arrow=dict(to=(127.6,37.25),off=(0,-6),bend=0.25,w=6,head=24))
 A.append(GM.CountryLabel(-1.0,1.45,"SOUTH KOREA",("scr",0.5,0.17),**KL))
-A.append(GM.CountryLabel(TOT-0.7,TOT+1.0,"SOUTH KOREA",("scr",0.5,0.17),**KL))
+A.append(GM.CountryLabel(TOT-1.9,TOT+1.0,"SOUTH KOREA",("scr",0.5,0.17),**KL))
 A.append(FX.HeroFocus(-1.0,b("L01",0.1),[SW],dim=0.0,ring=False,core=3.0,glow=12,tag="hook"))
 A.append(FX.HeroFocus(on("L01",6),b("L01",0.1),[SW],dim=0.0,ring=True,trace=False,tag="hookring"))
 # --- L02 naming beat: callout + ring + subtle surround dim (H2/H3)
@@ -357,12 +399,13 @@ CAPS={"L01":["Why did South Korea","build a wall","straight across the sea?"],"L
 LAYERS=[("world4",0,0,0),("asia6",500,1100,0.04),("kor9",2100,4700,0.05),("sm11_v",41000,58000,0.04),("sm12_v",105000,160000,0.04),("sm13c_v",200000,290000,0.04),("sm14_v",430000,620000,0.03)]
 BLURS=[(1.7,a("L02",0.4),4),(a("L09",0.05),a("L09",1.5),3),(a("L11",0.05),a("L11",1.5),3),(a("L12",0.05),a("L12",1.4),3),(a("L13",0.05),a("L13",1.2),3),
        (a("L16",0.05),a("L16",1.2),3),(a("L17",0.3),TOT-0.15,4)]
+ROLL=[(0.0,-90.0),(0.55,-90.0),(2.6,0.0),(a("L17",0.2),0.0),(TOT-0.8,-90.0),(TOT,-90.0)]   # east-up side-on opening, unrolls during the dive; loop rolls back
 gt.cap_chunks=lambda caps,maxw=5: caps
 ep=K.GlobeEpisode("saemangeum-seawall",HERE,LAYERS,cam,A,caps=CAPS,
     music=dict(file="/workspace/next6/bgm/loop75-a.wav",start=0.0,tempo=1.0,db=-15,duck=-4,mixer="v2",seed=11,beat_snap=False),
     extra_sfx=[(1.65,"whooshL",-4),(a("L09"),"whoosh",-6),(on("L10",4),"thud",-5),(a("L11"),"whooshL",-5),(a("L12"),"whoosh",-6),(a("L13"),"whooshL",-5),
                (on("L07",1),"sweep",-7),(a("L16"),"whoosh",-6),(a("L17",0.3),"whooshL",-4)],
-    flashes=[],transitions=[],vign=0.25,auto_flash=False,build_dir="build_ggt",blurs=BLURS,**TLK)
+    flashes=[],transitions=[],vign=0.25,auto_flash=False,build_dir="build_ggt",blurs=BLURS,roll=ROLL,**TLK)
 # thumbnail plan (preflight "thumb"; built by geo_template/thumbs, no video re-render)
 THUMB=dict(text=["33 KM WALL","ACROSS THE SEA"],hero="HeroFocus#name (the glowing 33.9 km seawall cutting across the sea)",t=None,view=(126.55,35.83,40),label="Saemangeum",
            why="title: South Korea built a 33 km wall across the sea")

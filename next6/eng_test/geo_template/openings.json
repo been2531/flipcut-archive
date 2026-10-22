@@ -1,0 +1,326 @@
+{
+ "korea-shelters": {
+  "ep": "korea-shelters",
+  "country": "KOR",
+  "path": [
+   [
+    0.0,
+    127.9,
+    36.5,
+    3687.4
+   ],
+   [
+    0.25,
+    127.885,
+    36.441,
+    2932.8
+   ],
+   [
+    0.5,
+    127.869,
+    36.375,
+    2294.0
+   ],
+   [
+    0.75,
+    127.855,
+    36.322,
+    1855.2
+   ],
+   [
+    1.0,
+    127.85,
+    36.3,
+    1631.0
+   ],
+   [
+    1.25,
+    127.85,
+    36.3,
+    1539.5
+   ],
+   [
+    1.5,
+    127.85,
+    36.3,
+    1481.1
+   ],
+   [
+    1.75,
+    127.85,
+    36.3,
+    1438.9
+   ],
+   [
+    2.0,
+    127.85,
+    36.3,
+    1398.4
+   ]
+  ],
+  "style": {
+   "flag": "full-fade",
+   "focus": "country-centre"
+  }
+ },
+ "saemangeum-seawall": {
+  "ep": "saemangeum-seawall",
+  "country": "KOR",
+  "path": [
+   [
+    0.0,
+    124.3,
+    35.9,
+    560.0
+   ],
+   [
+    0.25,
+    124.613,
+    35.894,
+    583.2
+   ],
+   [
+    0.5,
+    126.081,
+    35.867,
+    691.9
+   ],
+   [
+    0.75,
+    126.959,
+    35.851,
+    757.0
+   ],
+   [
+    1.0,
+    127.003,
+    35.85,
+    759.5
+   ],
+   [
+    1.25,
+    127.083,
+    35.85,
+    746.7
+   ],
+   [
+    1.5,
+    127.207,
+    35.85,
+    726.8
+   ],
+   [
+    1.75,
+    127.235,
+    35.849,
+    705.3
+   ],
+   [
+    2.0,
+    127.163,
+    35.846,
+    637.1
+   ]
+  ],
+  "style": {
+   "flag": "spreads from the Yellow Sea onto the land as a west->east wave (recedes back to sea at the loop)",
+   "focus": "west-coast seawall line",
+   "camera": "low over the Yellow Sea, rolled -90 deg (east up, peninsula side-on), pushes east, unrolls into the dive"
+  }
+ },
+ "naro-space-center": {
+  "ep": "naro-space-center",
+  "country": "KOR",
+  "path": [
+   [
+    0.0,
+    127.5,
+    32.6,
+    1500.0
+   ],
+   [
+    0.25,
+    127.506,
+    32.759,
+    1444.6
+   ],
+   [
+    0.5,
+    127.531,
+    33.396,
+    1223.9
+   ],
+   [
+    0.75,
+    127.546,
+    33.791,
+    1087.7
+   ],
+   [
+    1.0,
+    127.55,
+    33.9,
+    1050.0
+   ],
+   [
+    1.25,
+    127.55,
+    34.006,
+    1020.2
+   ],
+   [
+    1.5,
+    127.55,
+    34.11,
+    991.3
+   ],
+   [
+    1.75,
+    127.549,
+    34.157,
+    956.6
+   ],
+   [
+    2.0,
+    127.547,
+    34.182,
+    876.6
+   ]
+  ],
+  "style": {
+   "flag": "fills from the southern tip northward as a straight front (recedes back to the tip at the loop)",
+   "focus": "sparkle on tiny Oenaro Island (Goheung)",
+   "camera": "high from space over the sea south of Korea, rolled 180 deg (south coast at the top), descends north onto the south coast, unrolls into the dive"
+  }
+ },
+ "tokyo-gcans": {
+  "ep": "tokyo-gcans",
+  "country": "JPN",
+  "path": [
+   [
+    0.0,
+    137.75,
+    37.65,
+    1810.5
+   ],
+   [
+    0.25,
+    137.769,
+    37.611,
+    1774.7
+   ],
+   [
+    0.5,
+    137.814,
+    37.521,
+    1691.7
+   ],
+   [
+    0.75,
+    137.866,
+    37.419,
+    1596.9
+   ],
+   [
+    1.0,
+    137.918,
+    37.335,
+    1518.2
+   ],
+   [
+    1.25,
+    138.227,
+    37.069,
+    1264.1
+   ],
+   [
+    1.5,
+    138.994,
+    36.406,
+    624.9
+   ],
+   [
+    1.75,
+    139.451,
+    36.008,
+    238.9
+   ],
+   [
+    2.0,
+    139.583,
+    35.892,
+    126.8
+   ]
+  ],
+  "style": {
+   "flag": "full-fade",
+   "focus": "country-centre"
+  }
+ },
+ "kansai-airport": {
+  "ep": "kansai-airport",
+  "country": "JPN",
+  "path": [
+   [
+    0.0,
+    138.5,
+    38.7,
+    2250.0
+   ],
+   [
+    0.25,
+    138.401,
+    38.574,
+    2212.4
+   ],
+   [
+    0.5,
+    138.176,
+    38.285,
+    2125.9
+   ],
+   [
+    0.75,
+    137.925,
+    37.962,
+    2028.9
+   ],
+   [
+    1.0,
+    137.746,
+    37.73,
+    1940.7
+   ],
+   [
+    1.25,
+    137.397,
+    37.273,
+    1683.5
+   ],
+   [
+    1.5,
+    136.546,
+    36.148,
+    1043.2
+   ],
+   [
+    1.75,
+    135.796,
+    35.141,
+    461.9
+   ],
+   [
+    2.0,
+    135.457,
+    34.683,
+    194.7
+   ]
+  ],
+  "style": {
+   "flag": "full at frame 0, peels off by a NE->SW wipe with a glowing front (returns by the reverse wipe)",
+   "focus": "Osaka Bay airport ring",
+   "label": "JAPAN on the Pacific side, arrow onto Kansai",
+   "camera": "NE-centred whole Japan, SW drift then dive"
+  }
+ }
+}

@@ -10,24 +10,52 @@
  "camera": {
   "longest_still_s": 1.53,
   "still_end_t": 23.07,
-  "moving_frac": 0.802,
+  "moving_frac": 0.808,
   "closest_km": 6.2,
-  "widest_km": 640.0,
+  "widest_km": 760.0,
   "max_zoom_v": 3.45,
   "loop_view_diff": [
-   0.0,
-   0.0,
+   0.234,
+   0.005,
    0.0
   ],
   "layer_gaps": 0,
   "gap_t": [],
   "cover_ok": []
  },
+ "empty_beat": {
+  "longest_s": 0.85,
+  "end_t": 17.7
+ },
+ "deep_ocean_still": {
+  "longest_s": 4.9,
+  "end_t": 32.0
+ },
+ "opening": [
+  [
+   "korea-shelters",
+   {
+    "center": 0.098,
+    "logk": 1.033,
+    "same_zoom": false,
+    "pan_diff": 100.0
+   }
+  ],
+  [
+   "naro-space-center",
+   {
+    "center": 0.187,
+    "logk": 0.193,
+    "same_zoom": false,
+    "pan_diff": 109.8
+   }
+  ]
+ ],
  "layout": {
   "frames": 595,
   "layout_flags": 0,
-  "icon_share": 0.433,
-  "icon_secs": "...........xxx.xxxxxxxx...xxxxx.........xxxxxxx......xxx....",
+  "icon_share": 0.483,
+  "icon_secs": "...........xxx.xxxxxxxx...xxxxx.........xxxxxxx..xxx.xxx....",
   "groups_per_10s": [
    0,
    2,
@@ -46,7 +74,7 @@
    ],
    [
     "SOUTH KOREA",
-    58.81,
+    57.61,
     60.51
    ],
    [
@@ -112,12 +140,41 @@
  "semantics": {
   "declared": 20,
   "kinds": {
-   "badge": 1,
    "graphic": 0,
-   "label": 7,
    "prop": 1,
-   "number": 11
+   "label": 7,
+   "number": 11,
+   "badge": 1
   }
+ },
+ "stills": {
+  "times": [
+   0.0,
+   1.27,
+   4.75,
+   11.88,
+   20.92,
+   28.21,
+   41.54,
+   47.67,
+   50.27,
+   59.47
+  ],
+  "map_sat": [
+   0.49,
+   0.494,
+   0.412,
+   0.388,
+   0.443,
+   0.506,
+   0.435,
+   0.42,
+   0.412,
+   0.49
+  ],
+  "sat_median": 0.439,
+  "loop_still_mad": 0.0,
+  "sheet": "/workspace/next6/eng_test/country/saemangeum-seawall/ggt/qc/preflight_stills.jpg"
  },
  "fails": [
   "[plan] meta doNotUpload is not true",
@@ -126,6 +183,9 @@
   "[plan] L10 narrates 2006 (< imagery 2016): declare HISTORY['L10'] = paint-out / why the imagery is still valid (lesson b)",
   "[plan] L11 narrates 2010 (< imagery 2016): declare HISTORY['L11'] = paint-out / why the imagery is still valid (lesson b)",
   "[plan] length 59.5 s outside 35-45 s; tighten the script or set LENGTH_WHY (lesson i)",
-  "[camera] longest still 1.53 s ending 23.07 (> 1.5, lesson f)"
+  "[camera] longest still 1.53 s ending 23.07 (> 1.5, lesson f)",
+  "[timing] empty beat 0.85 s ending 17.70 s: nothing new on screen (lesson l)",
+  "[plan] no PAYOFF=dict(line=,word=,tag=) for the final highlight (lesson m)",
+  "[camera] deep-ocean still 4.9 s ending 32.0 s: add a moving cue or faster camera (lesson p)"
  ]
 }

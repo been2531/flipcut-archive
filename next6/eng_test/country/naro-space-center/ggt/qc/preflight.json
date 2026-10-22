@@ -10,7 +10,7 @@
  "camera": {
   "longest_still_s": 1.3,
   "still_end_t": 21.5,
-  "moving_frac": 0.82,
+  "moving_frac": 0.83,
   "closest_km": 15.5,
   "widest_km": 2200.0,
   "max_zoom_v": 7.63,
@@ -19,8 +19,32 @@
    0.0,
    0.0
   ],
-  "layer_gaps": 163,
+  "layer_gaps": 179,
   "gap_t": [
+   [
+    "kor9",
+    2.13
+   ],
+   [
+    "kor9",
+    2.17
+   ],
+   [
+    "kor9",
+    2.2
+   ],
+   [
+    "kor9",
+    2.23
+   ],
+   [
+    "kor9",
+    2.27
+   ],
+   [
+    "kor9",
+    2.3
+   ],
    [
     "kor9",
     10.43
@@ -28,30 +52,6 @@
    [
     "kor9",
     19.8
-   ],
-   [
-    "kor9",
-    19.83
-   ],
-   [
-    "kor9",
-    19.87
-   ],
-   [
-    "kor9",
-    19.9
-   ],
-   [
-    "kor9",
-    19.93
-   ],
-   [
-    "kor9",
-    19.97
-   ],
-   [
-    "kor9",
-    20.0
    ]
   ],
   "cover_ok": [
@@ -64,6 +64,30 @@
   "longest_s": 0.5,
   "end_t": 37.15
  },
+ "deep_ocean_still": {
+  "longest_s": 0,
+  "end_t": 0
+ },
+ "opening": [
+  [
+   "korea-shelters",
+   {
+    "center": 0.193,
+    "logk": 0.544,
+    "same_zoom": true,
+    "pan_diff": 170.1
+   }
+  ],
+  [
+   "saemangeum-seawall",
+   {
+    "center": 0.289,
+    "logk": 0.635,
+    "same_zoom": true,
+    "pan_diff": 103.1
+   }
+  ]
+ ],
  "layout": {
   "frames": 413,
   "layout_flags": 0,
@@ -123,17 +147,17 @@
  },
  "icon_words": [
   [
-   "8:Prop:lib:rocket",
+   "9:Prop:lib:rocket",
    "L02",
    "Space"
   ],
   [
-   "14:FlagBadge:",
+   "15:FlagBadge:",
    "L04",
    "over"
   ],
   [
-   "18:FlagBadge:",
+   "19:FlagBadge:",
    "L05",
    "over"
   ]
@@ -162,17 +186,17 @@
  "semantics": {
   "declared": 17,
   "kinds": {
-   "graphic": 0,
-   "badge": 2,
+   "label": 8,
    "prop": 1,
+   "badge": 2,
    "number": 6,
-   "label": 8
+   "graphic": 0
   }
  },
  "stills": {
   "times": [
    0.0,
-   0.8,
+   1.3,
    5.24,
    9.3,
    12.99,
@@ -183,8 +207,8 @@
    41.3
   ],
   "map_sat": [
-   0.51,
-   0.51,
+   0.549,
+   0.529,
    0.725,
    0.51,
    0.651,
@@ -192,11 +216,13 @@
    0.51,
    0.608,
    0.963,
-   0.51
+   0.549
   ],
-  "sat_median": 0.559,
+  "sat_median": 0.579,
   "loop_still_mad": 0.0,
   "sheet": "/workspace/next6/eng_test/country/naro-space-center/ggt/qc/preflight_stills.jpg"
  },
- "fails": []
+ "fails": [
+  "[plan] meta doNotUpload is not true"
+ ]
 }

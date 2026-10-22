@@ -542,7 +542,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-22T15:49:13",
+ "updated": "2026-10-22T16:45:29",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -579,6 +579,44 @@
    "size": 39637150,
    "tag": "videos-20261021",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261021/next6__eng_test__b1__b1_v1.mp4"
+  },
+  "next6/eng_test/country/kansai-airport/ggt/kansai-airport.mp4": {
+   "asset": "next6__eng_test__country__kansai-airport__kansai-airport.mp4",
+   "dedup_of": "next6/eng_test/country/kansai-airport/kansai-airport.mp4",
+   "mtime": "2026-10-22T16:24:00",
+   "path": "next6/eng_test/country/kansai-airport/ggt/kansai-airport.mp4",
+   "sha256": "2e88fbcf3f1e61af018d4d3d093cc7bd3825bb2651d2b3b31ad774886c64d6e3",
+   "size": 75231223,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__kansai-airport__kansai-airport.mp4"
+  },
+  "next6/eng_test/country/kansai-airport/ggt/qc/kansai-airport_preview720.mp4": {
+   "asset": "next6__eng_test__country__kansai-airport__kansai-airport_preview720.mp4",
+   "dedup_of": "next6/eng_test/country/kansai-airport/kansai-airport_preview720.mp4",
+   "mtime": "2026-10-22T16:27:15",
+   "path": "next6/eng_test/country/kansai-airport/ggt/qc/kansai-airport_preview720.mp4",
+   "sha256": "fe46aa312b4b29813bf0bcee84f74d8e4a3fed703dd6035978115662d0abeff7",
+   "size": 16799327,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__kansai-airport__kansai-airport_preview720.mp4"
+  },
+  "next6/eng_test/country/kansai-airport/kansai-airport.mp4": {
+   "asset": "next6__eng_test__country__kansai-airport__kansai-airport.mp4",
+   "mtime": "2026-10-22T16:27:49",
+   "path": "next6/eng_test/country/kansai-airport/kansai-airport.mp4",
+   "sha256": "2e88fbcf3f1e61af018d4d3d093cc7bd3825bb2651d2b3b31ad774886c64d6e3",
+   "size": 75231223,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__kansai-airport__kansai-airport.mp4"
+  },
+  "next6/eng_test/country/kansai-airport/kansai-airport_preview720.mp4": {
+   "asset": "next6__eng_test__country__kansai-airport__kansai-airport_preview720.mp4",
+   "mtime": "2026-10-22T16:27:49",
+   "path": "next6/eng_test/country/kansai-airport/kansai-airport_preview720.mp4",
+   "sha256": "fe46aa312b4b29813bf0bcee84f74d8e4a3fed703dd6035978115662d0abeff7",
+   "size": 16799327,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__kansai-airport__kansai-airport_preview720.mp4"
   },
   "next6/eng_test/country/korea-shelters/build_clean/korea-shelters_clean_pass1.mp4": {
    "asset": "next6__eng_test__country__korea-shelters__build_clean__korea-shelters_clean_pass1.mp4",
@@ -942,6 +980,15 @@
    "tag": "videos-20261022",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__naro-space-center__ggt__qc__naro-space-center_t1_preview720_backup.mp4"
   },
+  "next6/eng_test/country/naro-space-center/ggt/qc/naro-space-center_t3_preview720.mp4": {
+   "asset": "next6__eng_test__country__naro-space-center__ggt__qc__naro-space-center_t3_preview720.mp4",
+   "mtime": "2026-10-22T16:39:28",
+   "path": "next6/eng_test/country/naro-space-center/ggt/qc/naro-space-center_t3_preview720.mp4",
+   "sha256": "cac08c2e0d91124eaee3a1918d704c2d98a7d2cbd61adb24ba7ce3a7c60bcba7",
+   "size": 7948520,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__naro-space-center__ggt__qc__naro-space-center_t3_preview720.mp4"
+  },
   "next6/eng_test/country/naro-space-center/naro-space-center.mp4": {
    "asset": "next6__eng_test__country__naro-space-center__naro-space-center.mp4",
    "mtime": "2026-10-22T15:43:42",
@@ -958,6 +1005,16 @@
    "path": "next6/eng_test/country/naro-space-center/naro-space-center_t1_backup.mp4",
    "sha256": "29c43badf9134f5ef1610509e3d59fc4306f85caa41c75fcbe79949924875d99",
    "size": 51069755,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__naro-space-center__naro-space-center.mp4"
+  },
+  "next6/eng_test/country/naro-space-center/naro-space-center_t2_backup.mp4": {
+   "asset": "next6__eng_test__country__naro-space-center__naro-space-center.mp4",
+   "dedup_of": "next6/eng_test/country/naro-space-center/naro-space-center.mp4",
+   "mtime": "2026-10-22T16:38:28",
+   "path": "next6/eng_test/country/naro-space-center/naro-space-center_t2_backup.mp4",
+   "sha256": "4bf24f9a36f36d62ab75f0083fbd954813677e714ad27f8534a1a8a994d53111",
+   "size": 55965679,
    "tag": "videos-20261022",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__naro-space-center__naro-space-center.mp4"
   },
@@ -1201,6 +1258,15 @@
    "tag": "videos-20261022",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__saemangeum-seawall__ggt__qc__saemangeum-seawall_preview720.mp4"
   },
+  "next6/eng_test/country/saemangeum-seawall/ggt/qc/saemangeum-seawall_t3_preview720.mp4": {
+   "asset": "next6__eng_test__country__saemangeum-seawall__ggt__qc__saemangeum-seawall_t3_preview720.mp4",
+   "mtime": "2026-10-22T16:33:31",
+   "path": "next6/eng_test/country/saemangeum-seawall/ggt/qc/saemangeum-seawall_t3_preview720.mp4",
+   "sha256": "ca25fff02097bb3db552f3af9f1bcf02869e69a48b84c0454678fad546f60267",
+   "size": 13161505,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__saemangeum-seawall__ggt__qc__saemangeum-seawall_t3_preview720.mp4"
+  },
   "next6/eng_test/country/saemangeum-seawall/ggt/saemangeum-seawall.mp4": {
    "asset": "next6__eng_test__country__saemangeum-seawall__saemangeum-seawall.mp4",
    "dedup_of": "next6/eng_test/country/saemangeum-seawall/saemangeum-seawall.mp4",
@@ -1213,10 +1279,10 @@
   },
   "next6/eng_test/country/saemangeum-seawall/saemangeum-seawall.mp4": {
    "asset": "next6__eng_test__country__saemangeum-seawall__saemangeum-seawall.mp4",
-   "mtime": "2026-10-22T13:55:41",
+   "mtime": "2026-10-22T16:37:43",
    "path": "next6/eng_test/country/saemangeum-seawall/saemangeum-seawall.mp4",
-   "sha256": "8b9095fdba56682f1381d2a9c7b5d6d67c81e8667fa1e535b45853ed9e66790e",
-   "size": 90625811,
+   "sha256": "e4eb0fbb3dda3334517b2a33ac731bd382ddf9df1e1770701901735a86429cf4",
+   "size": 90296242,
    "tag": "videos-20261022",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__saemangeum-seawall__saemangeum-seawall.mp4"
   },
@@ -1227,6 +1293,16 @@
    "path": "next6/eng_test/country/saemangeum-seawall/saemangeum-seawall_t1_backup.mp4",
    "sha256": "00a80a30138f79fab5e533a424ae44e7e61af29e437072659809ef618c096576",
    "size": 90126000,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__saemangeum-seawall__saemangeum-seawall.mp4"
+  },
+  "next6/eng_test/country/saemangeum-seawall/saemangeum-seawall_t2_backup.mp4": {
+   "asset": "next6__eng_test__country__saemangeum-seawall__saemangeum-seawall.mp4",
+   "dedup_of": "next6/eng_test/country/saemangeum-seawall/saemangeum-seawall.mp4",
+   "mtime": "2026-10-22T16:28:35",
+   "path": "next6/eng_test/country/saemangeum-seawall/saemangeum-seawall_t2_backup.mp4",
+   "sha256": "8b9095fdba56682f1381d2a9c7b5d6d67c81e8667fa1e535b45853ed9e66790e",
+   "size": 90625811,
    "tag": "videos-20261022",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__saemangeum-seawall__saemangeum-seawall.mp4"
   },

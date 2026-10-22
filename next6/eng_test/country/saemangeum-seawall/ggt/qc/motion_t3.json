@@ -1,0 +1,11 @@
+{
+ "video": "saemangeum-seawall_t3.mp4",
+ "frames": 1786,
+ "hard_cuts": 0,
+ "cut_times": [],
+ "max_static_s": 0.17,
+ "max_static_at": 39.47,
+ "static_spans_gt_0p5s": [],
+ "static_thr_grey_per_frame": 0.25,
+ "median_motion": 3.575
+}

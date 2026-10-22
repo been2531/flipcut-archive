@@ -109,3 +109,7 @@
 | k | 화면 거리·지오메트리 = 내레이션 숫자 (공식 방위각 등 실제 지오메트리, 불일치 시 내레이션 수정) | preflight `[geom]` (`.geo` 실측 비교) |
 | l | 빈 비트 0.5초 초과 금지 (다음 그래픽은 제 단어에 도착) | preflight `[timing] empty beat` |
 | m | 페이오프 하이라이트는 해당 단어에 정확히, 카메라 정착 상태 | preflight `PAYOFF` 검사 |
+| n | 리서치 단계에서 공식 수치를 실제 지오메트리로 실측 확인 (불일치 시 내레이션을 사실대로) | plan 메모 |
+| o | 렌더 전 YouTube 토큰 확인 (반쪽 업로드 방지) | preflight --release `youtube_token` |
+| p | 대양 구간에는 움직임 단서 필수 (육지 < 6 %, 느린 카메라, 움직이는 그래픽 없음 → 1.0초 이하) | preflight `deep-ocean still` |
+| q | 같은 나라 에피소드 오프닝 중복 금지 (카메라 경로·방향·줌·첫 포커스·국기 등장 방식 변경, 전국은 초반에 표시) | preflight `opening` (openings.json 비교) |

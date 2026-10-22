@@ -21,7 +21,10 @@ from gt import M,Cutout,run,W,H
 from epkit import Timeline
 icons_hf.enable(); icons_hf.enable_lib()
 K.set_captions("ggt")
-for n in ("NeonTerr","GlowRoute","BlockedRoute","WindowFan","RocketFX","StageDrop","SatRelease","DistLine"): K.ROLL_SHAPES.add(n)
+for n in ("FadeCut","WipeCut","HeroFocus","Sparkle","NeonTerr","GlowRoute","BlockedRoute","WindowFan","RocketFX","StageDrop","SatRelease","DistLine"): K.ROLL_SHAPES.add(n)
+COUNTRY="KOR"
+OPENING_STYLE=dict(flag="fills from the southern tip northward as a straight front (recedes back to the tip at the loop)",focus="sparkle on tiny Oenaro Island (Goheung)",
+                   camera="high from space over the sea south of Korea, rolled 180 deg (south coast at the top), descends north onto the south coast, unrolls into the dive")
 TLK=dict(gaps={},default_gap=0.05,head=0.0,tail=2.0)
 TL=Timeline(HERE,**TLK)
 a=lambda L,d=0.0:TL.a(L)+d; b=lambda L,d=0.0:TL.b(L)+d; w=lambda L,i,d=0.0:TL.w(L,i)+d; TOT=TL.total
@@ -55,8 +58,9 @@ KOR=M.BYISO["KOR"]["rings"]; JPN=[r for r in M.BYISO["JPN"]["rings"] if len(r)>4
 def km(k,lat=34.4): return W*6371.0*math.cos(math.radians(lat))/k
 V=lambda lon,lat,k: M.mview(lon,lat,km(k,lat))
 # ---------------------------------------------------------------- camera (one continuous EaseCam, loop = frame 0)
-J0=V(127.75,35.95,640)
-SEGS=[(0.0,1.6,V(127.66,35.85,560),"drift"),                                   # whole Korea, flag fill + label, island ring
+J0=V(127.5,32.6,1500)                                                          # t3 opening: high over the sea south of Korea (rolled 180, south up)
+SEGS=[(0.0,1.0,V(127.55,33.9,1050),"move"),                                    # descend north: whole Korea, flag fills from the south tip
+      (1.0,1.6,V(127.55,34.15,980),"drift"),                                   # sparkle on Oenaro Island
       (1.6,a("L02",0.55),V(127.522,34.452,20),"move"),                          # dive to Oenaro Island
       (a("L02",0.55),a("L03",0.0),V(127.527,34.449,15.5),"drift"),             # Naro Space Center callout (in)
       (a("L03",0.0),a("L03",1.4),V(127.9,36.1,760),"move"),                     # 11 candidate sites: whole Korea
@@ -247,15 +251,71 @@ class FadeCut(Cutout):
     def __init__(s,t0,t1,shape,fi=0.4,fo=0.5,**kw): super().__init__(t0,t1,shape,popin=False,**kw); s.fi_=fi; s.fo_=fo
     def life(s,t,fi=None,fo=None): return gt.Actor.life(s,t,s.fi_,s.fo_)
     def kout(s,t,fo=0.2): return 1.0
+class WipeCut(FadeCut):
+    """flag cut-out revealed/removed by a straight front moving along map direction d (canvas = north-up map; drawn on the rolled card).
+    keys [(t,u)], u = fraction hidden (1 = no flag). Front = white foam line + cyan wash clipped to the country (a wave)."""
+    def __init__(s,t0,t1,shape,keys,d=(1.0,0.0),**kw):
+        super().__init__(t0,t1,shape,**kw); s.keys=keys; n=math.hypot(*d); s.d=(d[0]/n,d[1]/n); s.rings=shape
+    def u(s,t):
+        k=s.keys
+        if t<=k[0][0]: return k[0][1]
+        for (ta,ua),(tb,ub) in zip(k,k[1:]):
+            if t<=tb:
+                v=(t-ta)/max(1e-6,tb-ta)
+                if getattr(s,"ease",True): v=v*v*(3-2*v)
+                return ua+(ub-ua)*v
+        return k[-1][1]
+    def draw(s,cv,view,t):
+        u=s.u(t)
+        if u>=0.999: return
+        sh=skia.Path()
+        for r in s.rings:
+            P=[gt.scr(view,*p) for p in r]; pa=skia.Path(); pa.moveTo(*P[0])
+            for q in P[1:]: pa.lineTo(*q)
+            pa.close(); sh.addPath(pa)
+        b=sh.computeTightBounds(); dx,dy=s.d; px,py=-dy,dx
+        cs=[x*dx+y*dy for x in (b.left(),b.right()) for y in (b.top(),b.bottom())]; s0,s1=min(cs)-30,max(cs)+30
+        sf=s1-(s1-s0)*(1-u)                       # visible: dot >= sf ... grows from the far (+d) side? no: from the -d side (sea side)
+        sf=s0+(s1-s0)*(1-u)                       # visible part = dot <= sf : the flag spreads along +d
+        R_=8000; cx,cy=dx*sf,dy*sf
+        clip=skia.Path(); clip.moveTo(cx+px*R_,cy+py*R_); clip.lineTo(cx-px*R_,cy-py*R_); clip.lineTo(cx-px*R_-dx*R_,cy-py*R_-dy*R_); clip.lineTo(cx+px*R_-dx*R_,cy+py*R_-dy*R_); clip.close()
+        cv.save(); cv.clipPath(clip,doAntiAlias=True); super().draw(cv,view,t); cv.restore()
+        if 0.002<u<0.998:
+            cv.save(); cv.clipPath(sh,doAntiAlias=True)
+            a0,a1=(cx+px*R_,cy+py*R_),(cx-px*R_,cy-py*R_)
+            g=skia.GradientShader.MakeLinear([(cx,cy),(cx-dx*90,cy-dy*90)],[skia.Color4f(0.75,0.95,1.0,0.55),skia.Color4f(0.45,0.85,1.0,0.0)])
+            band=skia.Path(); band.moveTo(*a0); band.lineTo(*a1); band.lineTo(a1[0]-dx*90,a1[1]-dy*90); band.lineTo(a0[0]-dx*90,a0[1]-dy*90); band.close()
+            cv.drawPath(band,PR.P(shader=g,a=1.0))
+            q=PR.P((255,255,255),0.55,stroke=26,blur=12); cv.drawLine(*a0,*a1,q); cv.drawLine(*a0,*a1,PR.P((255,255,255),0.95,stroke=5))
+            cv.restore()
+class Sparkle(gt.Actor):
+    """first focus: a twinkling four-point star + soft glow on the tiny island (screen-space, size independent of zoom)."""
+    z=40; qc_kind="phenomenon"
+    def __init__(s,t0,t1,at,fi=0.2,fo=0.35,size=46,**kw):
+        super().__init__(t0,t1,**kw); s.tag=kw.get("tag",""); s.at=at; s.fi=fi; s.fo=fo; s.size=size
+    def draw(s,cv,view,t):
+        al=FX._env(t,s.t0,s.t1,s.fi,s.fo)
+        if al<=0.01: return
+        x,y=_sc(view,s.at); ph=(t-s.t0)*2*math.pi*1.6; R=s.size*(0.85+0.25*math.sin(ph)); r=R*0.16
+        cv.drawCircle(x,y,R*0.75,PR.P((255,240,170),0.45*al,blur=18)); cv.drawCircle(x,y,R*0.22,PR.P((255,255,255),0.9*al,blur=4))
+        for rot,k in ((ph*0.15,1.0),(ph*0.15+math.pi/4,0.55)):
+            st=skia.Path()
+            for q in range(8):
+                a_=rot+q*math.pi/4; rr=R*k if q%2==0 else r*k
+                px,py=x+rr*math.cos(a_),y+rr*math.sin(a_)
+                (st.moveTo if q==0 else st.lineTo)(px,py)
+            st.close(); cv.drawPath(st,PR.P((255,214,90),0.55*al,blur=6)); cv.drawPath(st,PR.P((255,255,240),0.95*al))
 GCUT=dict(K2.GGT_CUTOUT); GCUT["cloth"]=dict(GCUT["cloth"])
 # --- L01 hook: whole South Korea under the waving Taegukgi, SOUTH KOREA label + arrow; the tiny island glows + ring; dive
-KCUT=FadeCut(-1.0,2.0,KOR,minarea=0.05,tex_tint=(0.86,0.86,0.88),fi=0.3,fo=0.45,**GCUT)
-KTEX=skia.Image.fromarray(kflag.for_cutout(KCUT,KOR,M.merc),colorType=skia.kRGBA_8888_ColorType); KCUT.tex=KTEX; A.append(KCUT)
-KCUT2=FadeCut(TOT-1.6,TOT+1.0,KOR,minarea=0.05,tex_tint=(0.86,0.86,0.88),fi=0.45,fo=0.3,**GCUT); KCUT2.tex=KTEX; A.append(KCUT2)
-KL=dict(cap=0.036,tilt=-5.0,arrow=dict(to=(127.6,37.25),off=(0,-6),bend=0.25,w=6,head=24))
+KCUT=WipeCut(-1.0,2.0,KOR,[(0.0,0.74),(0.9,0.0)],d=(0.0,-1.0),minarea=0.05,tex_tint=(0.86,0.86,0.88),fi=0.01,fo=0.45,**GCUT)   # t3: fills south tip -> north
+KTEX=skia.Image.fromarray(kflag.for_cutout(KCUT,KOR,M.merc),colorType=skia.kRGBA_8888_ColorType); KCUT.tex=KTEX; KCUT.ease=False; A.append(KCUT)
+KCUT2=WipeCut(TOT-1.6,TOT+1.0,KOR,[(TOT-0.8,0.0),(TOT,0.74)],d=(0.0,-1.0),minarea=0.05,tex_tint=(0.86,0.86,0.88),fi=0.45,fo=0.3,**GCUT); KCUT2.tex=KTEX; A.append(KCUT2)   # recedes to the south tip = frame 0
+KL=dict(cap=0.036,tilt=-5.0,arrow=dict(to=(128.3,35.7),off=(0,-6),bend=0.25,w=6,head=24))
 A.append(GM.CountryLabel(-1.0,1.45,"SOUTH KOREA",("scr",0.5,0.17),**KL))
 A.append(GM.CountryLabel(TOT-0.7,TOT+1.0,"SOUTH KOREA",("scr",0.5,0.17),**KL))
 A.append(FX.HeroFocus(-1.0,b("L01",0.1),[OEN],dim=0.0,ring=False,core=3.0,glow=12,tag="hook"))
+OENC=tuple(np.mean(OEN,axis=0))
+A.append(Sparkle(0.05,1.9,OENC,size=62,tag="sparkle"))                                  # t3 first focus
 A.append(FX.HeroFocus(on("L01",10),b("L01",0.1),[OEN],dim=0.0,ring=True,trace=False,tag="hookring"))
 # --- L02 naming beat: spaceport outline + ring + callout; 3D rocket on the real launch pad
 A.append(FX.HeroFocus(on("L02",3),a("L03",0.65),[SPORT],dim=0.25,ring=True,tag="name"))
@@ -316,18 +376,19 @@ CAPS={"L01":["Why does Korea's space rocket","always launch","from this one tiny
       "L05":["From the west coast,","over China."],"L06":["But from here,","the sea to the south","is open:"],"L07":["a launch window","just 15 degrees wide."],
       "L08":["Nuri threads it,","passing less than 100 km","from Jeju and","Japan's Fukue Island."],"L09":["Its first stage","drops into the sea","about 400 km out."],
       "L10":["The second falls","east of the Philippines,","2,800 km away."],"L11":["Minutes later,","its satellites reach orbit."],"L12":["One tiny island,","one narrow window","to space."]}
-COVER_OK={"kor9":"L04 move start + L08/L09 follow-the-rocket frames: bottom edge (south of 28.9N, open East China Sea only) falls on wpac7 (same BMNG source and preclean, feathered 0.05), checked on stills",
+COVER_OK={"kor9":"t3 opening 2.13-2.30 s (south-up unroll during the dive): bottom-right corner over open sea falls on wpac7, no visible seam on the frames 62-71; L04 move start + L08/L09 follow-the-rocket frames: bottom edge (south of 28.9N, open East China Sea only) falls on wpac7 (same BMNG source and preclean, feathered 0.05), checked on stills",
           "nr11_v":"<=5 frames at ~36.5 s while the camera flies back to the island (zoom-through), edge only; feathered onto kor9",
           "nr13_v":"<=10 frames at ~3.9-4.1 s during the dive, top edge only; feathered 0.04 onto nr11_v (same S2 2016 grade)"}
 LAYERS=[("world4",0,0,0),("wpac7",1,2,0.03),("kor9",7000,8600,0.05),("nr11_v",52000,75000,0.04),("nr13_v",250000,282000,0.04)]
 BLURS=[(1.7,a("L02",0.4),4),(a("L03",0.05),a("L03",1.3),3),(a("L04",0.05),a("L04",1.0),3),(a("L05",0.05),a("L05",0.8),3),(a("L06",0.05),a("L06",1.0),3),
        (a("L08",0.05),a("L08",1.1),3),(a("L10",0.05),a("L10",1.3),3),(w("L11",5,0.12),w("L12",2,-0.2),4),(w("L12",4,0.1),TOT-0.15,3)]
 gt.cap_chunks=lambda caps,maxw=5: caps
+ROLL=[(0.0,180.0),(0.7,180.0),(2.4,0.0),(w("L12",4,0.2),0.0),(TOT-0.15,180.0),(TOT,180.0)]   # south-up opening, unrolls during the dive; loop rolls back
 ep=K.GlobeEpisode("naro-space-center",HERE,LAYERS,cam,A,caps=CAPS,
     music=dict(file="/workspace/next6/bgm/loop75-b.wav",start=0.0,tempo=1.0,db=-15,duck=-4,mixer="v2",seed=12,beat_snap=False),
     extra_sfx=[(1.65,"whooshL",-4),(a("L03"),"whooshL",-5),(a("L04"),"whoosh",-6),(a("L05"),"whoosh",-6),(a("L06"),"whoosh",-6),(on("L08",0),"whooshL",-4),
                (on("L09",1)+1.3,"thud",-7),(a("L10"),"whooshL",-5),(w("L11",5,0.1),"whooshL",-4),(w("L12",4),"whoosh",-6)],
-    flashes=[],transitions=[],vign=0.25,auto_flash=False,build_dir="build_ggt",blurs=BLURS,**TLK)
+    flashes=[],transitions=[],vign=0.25,auto_flash=False,build_dir="build_ggt",blurs=BLURS,roll=ROLL,**TLK)
 THUMB=dict(text=["ONE ISLAND","TO SPACE"],hero="WindowFan#window + RocketFX (the narrow 15-degree window from the tiny island)",t=None,view=(128.0,31.5,1500),label="Naro",
            why="title: why Korea launches every rocket from one tiny island")
 if __name__=="__main__": run(ep)

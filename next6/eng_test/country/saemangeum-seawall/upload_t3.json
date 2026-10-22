@@ -1,0 +1,47 @@
+{
+ "id": "z8nL9lahA0E",
+ "url": "https://youtube.com/shorts/z8nL9lahA0E",
+ "file": "/workspace/next6/eng_test/country/saemangeum-seawall/saemangeum-seawall.mp4",
+ "publishAt": "2026-10-25T09:00:00Z",
+ "title": "South Korea Built a 33 km Wall Across the Sea 🌊",
+ "version": "t3",
+ "replaces": "zYeZfTQqVSw",
+ "playlistId": "PLWJKaXrmHH34",
+ "uploaded": "2026-10-22T16:37:46.828731+09:00",
+ "status": "uploaded_scheduled",
+ "caption": "AUieDaZU9oKuFQoDoeZJlCdLa6lgCoj32C94iuaa--yEgw2n1iILEHc8",
+ "thumbnail": {
+  "file": "/workspace/next6/eng_test/country/saemangeum-seawall/thumb/thumb_saemangeum-seawall.jpg",
+  "set": "2026-10-22 16:37 KST via thumbnails.set"
+ },
+ "playlistItem": "UExXSkthWHJtSEgzNC4wOTA3OTZBNzVEMTUzOTMy",
+ "verify": {
+  "privacy": "private",
+  "publishAt": "2026-10-25T09:00:00Z",
+  "synthetic": true,
+  "synthetic_note": "from the videos.update(status) response (videos.list omits it)",
+  "selfDeclaredMadeForKids": false,
+  "category": "27",
+  "lang": "en",
+  "audio": "en",
+  "localizations": 25,
+  "thumb_maxres": true,
+  "in_playlist": true,
+  "position": 3,
+  "title_live": "South Korea Built a 33 km Wall Across the Sea 🌊",
+  "caption": true
+ },
+ "old_video": {
+  "id": "zYeZfTQqVSw",
+  "update": "ok",
+  "playlist_removed": [
+   "ok"
+  ],
+  "privacy": "private",
+  "publishAt": null,
+  "in_playlist": false,
+  "in_pending": false,
+  "deleted": false,
+  "in_playlist_note": "re-checked 20 s later (first read was stale)"
+ }
+}

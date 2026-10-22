@@ -57,8 +57,9 @@
   },
   {
    "ep": "saemangeum-seawall",
-   "id": "zYeZfTQqVSw",
-   "url": "https://youtube.com/shorts/zYeZfTQqVSw",
+   "id": "z8nL9lahA0E",
+   "version": "t3",
+   "url": "https://youtube.com/shorts/z8nL9lahA0E",
    "publishAt": "2026-10-25T09:00:00Z",
    "publishAt_kst": "2026-10-25 18:00 KST",
    "caption": true,
@@ -66,55 +67,52 @@
    "verify": {
     "privacy": "private",
     "publishAt": "2026-10-25T09:00:00Z",
-    "madeForKids": false,
+    "synthetic": true,
+    "synthetic_note": "from the videos.update(status) response (videos.list omits it)",
     "selfDeclaredMadeForKids": false,
-    "synthetic": null,
     "category": "27",
     "lang": "en",
     "audio": "en",
-    "localizations": 21,
-    "thumbnails": {
-     "default": [
-      "https://i9.ytimg.com/vi/zYeZfTQqVSw/default.jpg?sqp=CNCw5tYG&rs=AOn4CLBn6tRAk1-pfWw-Ef3WfqN-ox-13g",
-      120,
-      90
-     ],
-     "medium": [
-      "https://i9.ytimg.com/vi/zYeZfTQqVSw/mqdefault.jpg?sqp=CNCw5tYG&rs=AOn4CLCLNbM4p1-DGDxm6cM9fgd77pCe8Q",
-      320,
-      180
-     ],
-     "high": [
-      "https://i9.ytimg.com/vi/zYeZfTQqVSw/hqdefault.jpg?sqp=CNCw5tYG&rs=AOn4CLAOg3uUZ9pHyDcpzOb-Wy264eQjTA",
-      480,
-      360
-     ],
-     "standard": [
-      "https://i9.ytimg.com/vi/zYeZfTQqVSw/sddefault.jpg?sqp=CNCw5tYG&rs=AOn4CLBJH8EAjt89bSigS90EX_qgO_rX2Q",
-      640,
-      480
-     ],
-     "maxres": [
-      "https://i9.ytimg.com/vi/zYeZfTQqVSw/maxresdefault.jpg?sqp=CNCw5tYG&rs=AOn4CLAoQcAqxT7iN8ZFQeFJEPCpkaQAWA",
-      1280,
-      720
-     ],
-     "qhd": [
-      "https://i9.ytimg.com/vi/zYeZfTQqVSw/qhddefault.jpg?sqp=CNCw5tYG&rs=AOn4CLDDe647rpgCDYGJIijOafWMdvLOFA",
-      2560,
-      1440
-     ]
-    },
-    "in_playlist": true
+    "localizations": 25,
+    "thumb_maxres": true,
+    "in_playlist": true,
+    "position": 3,
+    "title_live": "South Korea Built a 33 km Wall Across the Sea 🌊",
+    "caption": true
    }
   },
   {
    "ep": "naro-space-center",
-   "id": "Pd7lzB7GHQ8",
-   "version": "t2",
-   "url": "https://youtube.com/shorts/Pd7lzB7GHQ8",
+   "id": "5MFuUmnYgIQ",
+   "version": "t3",
+   "url": "https://youtube.com/shorts/5MFuUmnYgIQ",
    "publishAt": "2026-10-26T09:00:00Z",
    "publishAt_kst": "2026-10-26 18:00 KST",
+   "caption": true,
+   "playlist": "PLPieavUuLBEo",
+   "verify": {
+    "privacy": "private",
+    "publishAt": "2026-10-26T09:00:00Z",
+    "synthetic": true,
+    "synthetic_note": "from the videos.update(status) response (videos.list omits it)",
+    "selfDeclaredMadeForKids": false,
+    "category": "27",
+    "lang": "en",
+    "audio": "en",
+    "localizations": 25,
+    "thumb_maxres": true,
+    "in_playlist": true,
+    "position": 0,
+    "title_live": "Why Korea Launches Every Rocket From One Tiny Island 🚀",
+    "caption": true
+   }
+  },
+  {
+   "ep": "kansai-airport",
+   "id": "13SO_p3qZmQ",
+   "url": "https://youtube.com/shorts/13SO_p3qZmQ",
+   "publishAt": "2026-10-27T09:00:00Z",
+   "publishAt_kst": "2026-10-27 18:00 KST",
    "caption": true,
    "playlist": "PLPieavUuLBEo",
    "verify": {
@@ -145,9 +143,9 @@
      "zh-Hans",
      "zh-Hant"
     ],
-    "title_live": "Why Korea Launches Every Rocket From One Tiny Island 🚀",
+    "title_live": "Why Japan Built an Airport Out at Sea ✈️",
     "privacy": "private",
-    "publishAt": "2026-10-26T09:00:00Z",
+    "publishAt": "2026-10-27T09:00:00Z",
     "madeForKids": false,
     "selfDeclaredMadeForKids": false,
     "synthetic": true,
@@ -157,38 +155,39 @@
     "localizations": 25,
     "thumbnails": {
      "default": [
-      "https://i9.ytimg.com/vi/Pd7lzB7GHQ8/default.jpg?sqp=COzh5tYG&rs=AOn4CLAkLmKhBcAbZbyulvbjEdWUZDgQdQ",
+      "https://i9.ytimg.com/vi/13SO_p3qZmQ/default.jpg?sqp=CMz05tYG&rs=AOn4CLDTipxYaWTPHszSlWopi_PDaotRhQ",
       120,
       90
      ],
      "medium": [
-      "https://i9.ytimg.com/vi/Pd7lzB7GHQ8/mqdefault.jpg?sqp=COzh5tYG&rs=AOn4CLBlD-3r6tEzMhSAKvG4cQw2-e4Bog",
+      "https://i9.ytimg.com/vi/13SO_p3qZmQ/mqdefault.jpg?sqp=CMz05tYG&rs=AOn4CLBJ4oOuldtJqu8se5FF0_hi2ryBzw",
       320,
       180
      ],
      "high": [
-      "https://i9.ytimg.com/vi/Pd7lzB7GHQ8/hqdefault.jpg?sqp=COzh5tYG&rs=AOn4CLDL4nBmhyjwROdeN7HKYHVdTKumWA",
+      "https://i9.ytimg.com/vi/13SO_p3qZmQ/hqdefault.jpg?sqp=CMz05tYG&rs=AOn4CLB2fbxBY82v7FLnjZXTkdT7ptMLvg",
       480,
       360
      ],
      "standard": [
-      "https://i9.ytimg.com/vi/Pd7lzB7GHQ8/sddefault.jpg?sqp=COzh5tYG&rs=AOn4CLCK8nzxQHL5LY0HRdcHOxbQr3UmbQ",
+      "https://i9.ytimg.com/vi/13SO_p3qZmQ/sddefault.jpg?sqp=CMz05tYG&rs=AOn4CLA3zk2KZgFRlYvMsHTgVcMR6DumHA",
       640,
       480
      ],
      "maxres": [
-      "https://i9.ytimg.com/vi/Pd7lzB7GHQ8/maxresdefault.jpg?sqp=COzh5tYG&rs=AOn4CLAAJfjCBnMe1IFRtbryYubqLhYlKQ",
+      "https://i9.ytimg.com/vi/13SO_p3qZmQ/maxresdefault.jpg?sqp=CMz05tYG&rs=AOn4CLCTj9zp2AH1jdUccRiGFY8njov7pw",
       1280,
       720
      ],
      "qhd": [
-      "https://i9.ytimg.com/vi/Pd7lzB7GHQ8/qhddefault.jpg?sqp=COzh5tYG&rs=AOn4CLBoGksssCvQvOTE-onQiEYFd22w2A",
+      "https://i9.ytimg.com/vi/13SO_p3qZmQ/qhddefault.jpg?sqp=CMz05tYG&rs=AOn4CLCa1M7pS8zFuJvwF5TmMdzC0qlhew",
       2560,
       1440
      ]
     },
     "in_playlist": true,
-    "synthetic_note": "videos.list omits the field; value from the videos.update(status) response"
+    "synthetic_note": "from the videos.update(status) response (videos.list omits it)",
+    "thumb_maxres": true
    }
   }
  ],
@@ -197,7 +196,8 @@
   "korea-shelters": "2026-10-23T09:00:00Z",
   "tokyo-gcans": "2026-10-24T09:00:00Z",
   "saemangeum-seawall": "2026-10-25T09:00:00Z",
-  "naro-space-center": "2026-10-26T09:00:00Z"
+  "naro-space-center": "2026-10-26T09:00:00Z",
+  "kansai-airport": "2026-10-27T09:00:00Z"
  },
  "proposed": {},
  "replaced": [
@@ -207,6 +207,22 @@
    "new_id": "Pd7lzB7GHQ8",
    "when": "2026-10-22T15:49:01.819350+09:00",
    "old_state": "private, unscheduled, kept (not deleted)"
+  },
+  {
+   "ep": "saemangeum-seawall",
+   "old_id": "zYeZfTQqVSw",
+   "new_id": "z8nL9lahA0E",
+   "when": "2026-10-22T16:37:53.688707+09:00",
+   "why": "opening redo (lesson q, user-approved)",
+   "old_state": "private, unscheduled, out of playlist, kept (not deleted)"
+  },
+  {
+   "ep": "naro-space-center",
+   "old_id": "Pd7lzB7GHQ8",
+   "new_id": "5MFuUmnYgIQ",
+   "when": "2026-10-22T16:44:09.940003+09:00",
+   "why": "opening redo (lesson q, user-approved)",
+   "old_state": "private, unscheduled, out of playlist, kept (not deleted)"
   }
  ]
 }

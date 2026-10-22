@@ -41,7 +41,7 @@ for a in A:
         vals=[v for _,v in a.amount] if isinstance(a.amount,list) else [a.amount]
         if max(vals)>0.121: fail("plan",f"SatDim max {max(vals)} (> 0.12: no surround dimming)")
         if K._keys(a.amount,0.0,a.tl,0.0)>0.003: fail("plan","SatDim > 0 at t=0 (wide country frame must not be dimmed)")
-    if n in("Cutout","FadeCut") and getattr(a,"thick",0)>0: fail("plan",f"cut-out with slab thick={a.thick} (GGT_CUTOUT: thick 0)")
+    if n in("Cutout","FadeCut","WipeCut") and getattr(a,"thick",0)>0: fail("plan",f"cut-out with slab thick={a.thick} (GGT_CUTOUT: thick 0)")
     if n=="NeonTerr" and getattr(a,"style","ggt")!="ggt": fail("plan","NeonTerr style neon (GGT: style='ggt')")
 labs=[a for a in A if cls(a)=="CountryLabel"]
 c0=[a for a in labs if a.t0<=0.0<=a.t1 and a.txt.isupper()]; c1=[a for a in labs if a.t0<=TOT-0.02<=a.t1 and a.txt.isupper()]
@@ -52,7 +52,7 @@ for a in labs:
     if not a.txt.isupper() and a.txt.upper()==a.txt: pass
     if not a.txt.isupper() and a.cap/H>0.035: fail("plan",f"city label {a.txt} cap {a.cap/H:.3f} H (2.8 %)")
     if getattr(a,"word",None) is None and a not in c0+c1: fail("plan",f"label {a.txt} not word-timed")
-cuts=[a for a in A if cls(a) in("Cutout","FadeCut")]
+cuts=[a for a in A if cls(a) in("Cutout","FadeCut","WipeCut")]
 if not any(a.t0<=0<=a.t1 for a in cuts): fail("plan","no flag cut-out on frame 0")
 if not any(a.t0<=TOT-0.02<=a.t1 for a in cuts): fail("plan","no flag cut-out at TOT (loop)")
 try:
@@ -84,7 +84,7 @@ for k in TL.order:
     if any(y<_IMY for y in _ys) and (k not in _HI or len(str(_HI[k]))<10): fail("plan",f"{k} narrates {min(_ys)} (< imagery {_IMY}): declare HISTORY['{k}'] = paint-out / why the imagery is still valid (lesson b)")
 # (f) flag-fill flash: a cut-out shown < 1 s away from the loop ends
 for a in A:
-    if cls(a) in("Cutout","FadeCut") and 0.5<a.t0 and a.t1<TOT-0.5 and a.t1-a.t0<1.0: fail("plan",f"flag/cut-out flash {a.t0:.2f}-{a.t1:.2f} s (< 1 s, lesson f)")
+    if cls(a) in("Cutout","FadeCut","WipeCut") and 0.5<a.t0 and a.t1<TOT-0.5 and a.t1-a.t0<1.0: fail("plan",f"flag/cut-out flash {a.t0:.2f}-{a.t1:.2f} s (< 1 s, lesson f)")
 # (i) length 35-45 s unless LENGTH_WHY
 if not 35<=TOT<=45.5 and len(str(getattr(E,"LENGTH_WHY","")))<15: fail("plan",f"length {TOT:.1f} s outside 35-45 s; tighten the script or set LENGTH_WHY (lesson i)")
 # (d) old/new routes forming a closed loop while both visible
@@ -164,7 +164,7 @@ for _k in sorted(_CP):
         for m in _re2.finditer(r"([\d][\d,]*)\s*km",_bt):
             if _nums and float(m.group(1).replace(",","")) not in [n for _,n in _nums]: fail("geom",f"{_k} BigNum '{_bt}' does not match the caption numbers {_nums} (lesson k)")
 # (l) no empty beat: between the first and last word, some on-map/graphic actor must be visible at every moment; gaps > 0.5 s fail (lesson l)
-_vis=[x for x in A if cls(x) not in ("Cutout","FadeCut")]
+_vis=[x for x in A if cls(x) not in ("Cutout","FadeCut","WipeCut")]
 _tt=np.arange(0.5,TOT-0.5,0.05); _emp=np.array([not any(x.t0<=t<=x.t1 for x in _vis) for t in _tt])
 _run=0; _best=(0,0)
 for i,e in enumerate(_emp):
@@ -181,6 +181,45 @@ else:
     elif not -0.2<=_h[0].t0-_wt<=0.05: fail("timing",f"payoff #{_PO['tag']} starts {_h[0].t0-_wt:+.2f} s from its word (need -0.2..+0.05; lesson m)")
     _m=(ts>=_wt-0.1)&(ts<=_wt+0.3)
     if _m.any() and (float(np.abs(zv[_m]).max())>0.25 or float(pv[_m].max())>0.06): fail("camera",f"camera not settled at the payoff word ({float(np.abs(zv[_m]).max()):.2f}/s zoom, {float(pv[_m].max()):.2f} W/s pan; lesson m)")
+# (p) deep-ocean stretches need visible motion cues (lesson p, Naro t2: optical still 1.67 s over featureless sea): frames with < 6 % land
+#     (BMNG world mask) where the camera moves slowly (|zoom| < 0.15/s and pan < 0.06 W/s) and no moving graphic (vehicle/wake actor) is
+#     visible must not last > 1.0 s.
+try:
+    from PIL import Image as _ImL; _ImL.MAX_IMAGE_PIXELS=None
+    _wm=np.asarray(_ImL.open("/workspace/next6/eng_test/maps3/world4_bmng.jpg").convert("L").resize((2048,2048)))>30
+    _mov=[x for x in A if getattr(x,"vehicle",False) or getattr(x,"wake",False)]
+    _gx,_gy=np.meshgrid(np.linspace(-0.45,0.45,10),np.linspace(-0.45,0.45,18))
+    _run=0; _bo=(0,0)
+    for t,v in zip(ts[::3],V[::3]):
+        X=v[0]+_gx.ravel()*W/v[2]; Yy=v[1]-_gy.ravel()*H/v[2]
+        px=np.clip(((X+math.pi)/(2*math.pi)*2048).astype(int),0,2047); py=np.clip(((math.pi-Yy)/(2*math.pi)*2048).astype(int),0,2047)
+        land=_wm[py,px].mean(); i=int(round(t*fps))
+        slow=abs(zv[min(i,len(zv)-1)])<0.15 and pv[min(i,len(pv)-1)]<0.06
+        cue=any(x.t0<=t<=x.t1 for x in _mov)
+        _run=_run+0.1 if (land<0.06 and slow and not cue) else 0
+        if _run>_bo[0]: _bo=(_run,float(t))
+    R["deep_ocean_still"]=dict(longest_s=round(_bo[0],2),end_t=round(_bo[1],2))
+    if _bo[0]>1.0: fail("camera",f"deep-ocean still {_bo[0]:.1f} s ending {_bo[1]:.1f} s: add a moving cue or faster camera (lesson p)")
+except FileNotFoundError: pass
+# (o) YouTube token must work before rendering (lesson o): --release refreshes the token via yt_common and calls channels.list (prints nothing secret)
+if "--release" in OPT:
+    import subprocess as _sp
+    _r=_sp.run(["/workspace/venv-map/bin/python","-c","import sys;sys.path.insert(0,'/workspace/next6')\ntry:\n from yt_common import api,Y\n r=api('GET',Y+'channels',{'part':'id','mine':'true'}); print('TOKEN_OK' if r.get('items') else 'TOKEN_BAD')\nexcept Exception as e: print('TOKEN_BAD',type(e).__name__)"],capture_output=True,text=True,timeout=60)
+    R["youtube_token"]="ok" if "TOKEN_OK" in _r.stdout else "bad"
+    if "TOKEN_OK" not in _r.stdout: fail("release","YouTube token does not work - re-auth before rendering (lesson o)")
+# (q) openings of episodes about the same country must differ (lesson q): COUNTRY (ISO3) + OPENING_STYLE=dict(flag=<reveal style>,
+#     focus=<first focus spot>) required; the 0-2 s camera path is compared with geo_template/openings.json (opening_sig.py)
+import opening_sig as _OS
+_ctry=getattr(E,"COUNTRY",None); _ost=getattr(E,"OPENING_STYLE",None)
+if not _ctry or not isinstance(_ost,dict) or not _ost.get("flag") or not _ost.get("focus"): fail("plan","declare COUNTRY='ISO3' and OPENING_STYLE=dict(flag=..., focus=...) (lesson q)")
+else:
+    _me=os.path.basename(EPD); _sg=_OS.sig_of(E,W)
+    _reg=json.load(open(_OS.REG)) if os.path.exists(_OS.REG) else {}
+    R["opening"]=[]
+    for _k,_o in _reg.items():
+        if _k==_me or _o.get("country")!=_ctry: continue
+        _c=_OS.compare(_sg,_o["path"]); R["opening"].append((_k,_c))
+        if _OS.too_similar(_c,_ost,_o.get("style")): fail("plan",f"opening too similar to {_k} ({_c}, style {_o.get('style')}) - vary camera path / direction / focus / flag reveal (lesson q)")
 # ---------------------------------------------------------------- layout / placement / timing / share (ggtqc rules)
 tsl=np.round(np.arange(0.05,TOT-0.05,1/FPS),3); frames=Q.collect(ep,tsl); fl=Q.check(frames)
 for d in Q.summarize(fl):
@@ -227,7 +266,7 @@ for i,a in enumerate(A):
 sec=np.zeros(int(math.ceil(TOT)),int)
 for t,n,_ in per: sec[int(t)]=max(sec[int(t)],n)
 for g_ in A:
-    if cls(g_) in SHAREC[len(ICONC):] or getattr(g_,"vehicle",False):   # vehicle graphics (ShipFX/CarFX/RocketFX on real paths) count like phenomenon graphics
+    if cls(g_) in SHAREC[len(ICONC):] or getattr(g_,"vehicle",False) or getattr(g_,"phenomenon",False):   # phenomenon=True: drawn on-map phenomenon graphics (noise rings, waves, subsidence)   # vehicle graphics (ShipFX/CarFX/RocketFX on real paths) count like phenomenon graphics
         for k_ in range(max(0,int(g_.t0)),min(len(sec),int(min(g_.t1,TOT))+1)): sec[k_]=max(sec[k_],1)
 share=float((sec>0).mean()); ents=sorted(a.t0 for a in A if getattr(a,"word",None) is not None and cls(a) in ICONC); g=[]
 for t in ents:

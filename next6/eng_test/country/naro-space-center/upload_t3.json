@@ -1,0 +1,47 @@
+{
+ "id": "5MFuUmnYgIQ",
+ "url": "https://youtube.com/shorts/5MFuUmnYgIQ",
+ "file": "/workspace/next6/eng_test/country/naro-space-center/naro-space-center.mp4",
+ "publishAt": "2026-10-26T09:00:00Z",
+ "title": "Why Korea Launches Every Rocket From One Tiny Island 🚀",
+ "version": "t3",
+ "replaces": "Pd7lzB7GHQ8",
+ "playlistId": "PLPieavUuLBEo",
+ "uploaded": "2026-10-22T16:44:02.084130+09:00",
+ "status": "uploaded_scheduled",
+ "caption": "AUieDabZc4DzzyvOEq7VOBCKXJVA8741zZXD-pQ6RVKFwzvnASEy4-x-",
+ "thumbnail": {
+  "file": "/workspace/next6/eng_test/country/naro-space-center/thumb/thumb_naro-space-center.jpg",
+  "set": "2026-10-22 16:44 KST via thumbnails.set"
+ },
+ "playlistItem": "UExQaWVhdlV1TEJFby41MjE1MkI0OTQ2QzJGNzNG",
+ "verify": {
+  "privacy": "private",
+  "publishAt": "2026-10-26T09:00:00Z",
+  "synthetic": true,
+  "synthetic_note": "from the videos.update(status) response (videos.list omits it)",
+  "selfDeclaredMadeForKids": false,
+  "category": "27",
+  "lang": "en",
+  "audio": "en",
+  "localizations": 25,
+  "thumb_maxres": true,
+  "in_playlist": true,
+  "position": 0,
+  "title_live": "Why Korea Launches Every Rocket From One Tiny Island 🚀",
+  "caption": true
+ },
+ "old_video": {
+  "id": "Pd7lzB7GHQ8",
+  "update": "ok",
+  "playlist_removed": [
+   "ok"
+  ],
+  "privacy": "private",
+  "publishAt": null,
+  "in_playlist": false,
+  "in_pending": false,
+  "deleted": false,
+  "in_playlist_note": "re-checked 15 s later (first read was stale)"
+ }
+}
