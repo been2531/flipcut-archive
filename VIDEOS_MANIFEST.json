@@ -542,7 +542,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-22T12:31:53",
+ "updated": "2026-10-22T13:23:56",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -1144,6 +1144,25 @@
    "size": 72205374,
    "tag": "videos-20261021",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261021/next6__eng_test__country__netherlands-maeslant__v34__netherlands-maeslant_34s.mp4"
+  },
+  "next6/eng_test/country/saemangeum-seawall/ggt/saemangeum-seawall.mp4": {
+   "asset": "next6__eng_test__country__saemangeum-seawall__saemangeum-seawall.mp4",
+   "dedup_of": "next6/eng_test/country/saemangeum-seawall/saemangeum-seawall.mp4",
+   "mtime": "2026-10-22T13:15:42",
+   "path": "next6/eng_test/country/saemangeum-seawall/ggt/saemangeum-seawall.mp4",
+   "sha256": "00a80a30138f79fab5e533a424ae44e7e61af29e437072659809ef618c096576",
+   "size": 90126000,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__saemangeum-seawall__saemangeum-seawall.mp4"
+  },
+  "next6/eng_test/country/saemangeum-seawall/saemangeum-seawall.mp4": {
+   "asset": "next6__eng_test__country__saemangeum-seawall__saemangeum-seawall.mp4",
+   "mtime": "2026-10-22T13:18:28",
+   "path": "next6/eng_test/country/saemangeum-seawall/saemangeum-seawall.mp4",
+   "sha256": "00a80a30138f79fab5e533a424ae44e7e61af29e437072659809ef618c096576",
+   "size": 90126000,
+   "tag": "videos-20261022",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__saemangeum-seawall__saemangeum-seawall.mp4"
   },
   "next6/eng_test/country/tokyo-gcans/build_gt/tokyo-gcans_v2.mp4": {
    "asset": "next6__eng_test__country__tokyo-gcans__build_gt__tokyo-gcans_v2.mp4",
