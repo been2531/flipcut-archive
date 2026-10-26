@@ -1,0 +1,194 @@
+{
+ "plan": {
+  "total": 43.352,
+  "first_word": 0.0,
+  "wpm": 187,
+  "tail": 2.0,
+  "lines": 11,
+  "words": 129
+ },
+ "camera": {
+  "longest_still_s": 0.63,
+  "still_end_t": 37.93,
+  "moving_frac": 0.883,
+  "closest_km": 4.2,
+  "widest_km": 4400.0,
+  "max_zoom_v": 8.25,
+  "loop_view_diff": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "layer_gaps": 4494,
+  "gap_t": [
+   [
+    "nam6",
+    0.0
+   ],
+   [
+    "nam6",
+    0.03
+   ],
+   [
+    "nam6",
+    0.07
+   ],
+   [
+    "nam6",
+    0.1
+   ],
+   [
+    "nam6",
+    0.13
+   ],
+   [
+    "nam6",
+    0.17
+   ],
+   [
+    "nam6",
+    0.2
+   ],
+   [
+    "nam6",
+    0.23
+   ]
+  ],
+  "cover_ok": [
+   "hsin13_hr",
+   "hsin15_hr",
+   "nam6",
+   "sc16_hr",
+   "sv11_hr",
+   "sv14_hr",
+   "tw9_hr"
+  ]
+ },
+ "clouds": {
+  "world4": 20.14,
+  "nam6": 0.04,
+  "tw9_hr": 0.0,
+  "sv11_hr": 0.0
+ },
+ "sharpness": {
+  "hsin13_hr": {
+   "z": 13,
+   "lap_var_p85": 26363.1,
+   "edge_grad_p85": 41.36
+  },
+  "sv14_hr": {
+   "z": 14,
+   "lap_var_p85": 26145.0,
+   "edge_grad_p85": 50.44
+  },
+  "hsin15_hr": {
+   "z": 15,
+   "lap_var_p85": 14710.9,
+   "edge_grad_p85": 35.83
+  },
+  "sc16_hr": {
+   "z": 16,
+   "lap_var_p85": 18279.3,
+   "edge_grad_p85": 41.35
+  }
+ },
+ "weather_fx": [
+  [
+   "TyphoonSpiralFX",
+   "typhoon",
+   true
+  ]
+ ],
+ "track": "company",
+ "key_px": {
+  "DinerBoothFX#sketch": 190.0,
+  "ChipDieFX#gpu": 230.0,
+  "TransPacificFlightFX#pac_out": 110.0,
+  "TyphoonSpiralFX#typhoon": 618.5,
+  "WaferFabFX#wafer": 210.0,
+  "TransPacificFlightFX#pac_back": 110.0
+ },
+ "empty_beat": {
+  "longest_s": 0.4,
+  "end_t": 18.35
+ },
+ "deep_ocean_still": {
+  "longest_s": 0,
+  "end_t": 0
+ },
+ "youtube_token": "ok",
+ "opening": [],
+ "layout": {
+  "frames": 433,
+  "layout_flags": 0,
+  "icon_share": 0.591,
+  "icon_secs": "........xxx...xxxxxxxx...xxxxxxx.xxxxxxxx...",
+  "groups_per_10s": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "max_props": 0,
+  "d_on_median": -0.02,
+  "labels": [
+   [
+    "UNITED STATES",
+    -1.0,
+    0.75
+   ],
+   [
+    "UNITED STATES",
+    42.2,
+    44.35
+   ],
+   [
+    "San Jose",
+    5.09,
+    6.19
+   ],
+   [
+    "Santa Clara",
+    12.03,
+    14.57
+   ],
+   [
+    "Hsinchu, Taiwan",
+    21.58,
+    24.76
+   ]
+  ]
+ },
+ "icon_words": [],
+ "icon_families": [],
+ "thumb": {
+  "plan": {
+   "text": [
+    "DINER TO",
+    "$4T CHIP GIANT"
+   ],
+   "hero": "ChipDieFX + DistLine (San Jose Denny's to Santa Clara NVIDIA HQ)",
+   "t": null,
+   "view": [
+    -121.922,
+    37.379,
+    16
+   ],
+   "label": "Silicon Valley",
+   "why": "title: How a Roadside Diner Built a $4 Trillion Chip Giant"
+  },
+  "file": "/workspace/next6/eng_test/country/nvidia-story/thumb/thumb_nvidia-story.jpg"
+ },
+ "semantics": {
+  "declared": 8,
+  "kinds": {
+   "number": 3,
+   "prop": 0,
+   "graphic": 0,
+   "label": 5,
+   "badge": 0
+  }
+ },
+ "fails": []
+}

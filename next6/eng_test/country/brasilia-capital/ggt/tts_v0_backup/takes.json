@@ -1,0 +1,68 @@
+{
+ "L01": {
+  "hash": "cb0f9b59af",
+  "wer": 0.0,
+  "heard": "Why did Brazil build its capital in the middle of nowhere?",
+  "take": 0
+ },
+ "L02": {
+  "hash": "acbdc83a57",
+  "wer": 0.0,
+  "heard": "This is Brasilia, on Brazil's central plateau.",
+  "take": 0
+ },
+ "L03": {
+  "hash": "8916df1440",
+  "wer": 0.0,
+  "heard": "For nearly 200 years, the capital was Rio de Janeiro, on the coast.",
+  "take": 0
+ },
+ "L04": {
+  "hash": "1355e8b083",
+  "wer": 0.0,
+  "heard": "Most people lived near the sea, while the vast interior was barely settled.",
+  "take": 0
+ },
+ "L05": {
+  "hash": "50b735044f",
+  "wer": 0.0,
+  "heard": "In 1891, the Constitution reserved land for a capital inland.",
+  "take": 0
+ },
+ "L06": {
+  "hash": "3163f2a590",
+  "wer": 0.0,
+  "heard": "Work finally began in 1957, 930 kilometers from Rio.",
+  "take": 0
+ },
+ "L07": {
+  "hash": "836821f9ed",
+  "wer": 0.0,
+  "heard": "Its plan is two crossing axes, often compared to a bird or an airplane.",
+  "take": 0
+ },
+ "L08": {
+  "hash": "60c0489fa3",
+  "wer": 0.0,
+  "heard": "A river was dammed to create Lake Paranoa to ease the dry climate.",
+  "take": 0
+ },
+ "L09": {
+  "hash": "2df5d71571",
+  "wer": 0.0,
+  "heard": "Brasilia opened in 1960, just over three years later.",
+  "take": 0
+ },
+ "L10": {
+  "hash": "f71593a0ce",
+  "wer": 0.1111111111111111,
+  "heard": "Today, about 2.8 million people live in its federal district.",
+  "take": 0
+ },
+ "L11": {
+  "hash": "71d0d67655",
+  "wer": 0.0,
+  "heard": "One planned city built to pull a nation inland.",
+  "take": 0
+ }
+}

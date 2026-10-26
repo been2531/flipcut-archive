@@ -14,7 +14,7 @@ SPLIT={"Cutout","DashMeasure","Route"}          # composite: their M.label calls
 SAFE=dict(l=0.05,r=0.95,t=0.065,b=0.80)  # Shorts UI-safe box (fractions of W/H): top bar, right/bottom UI
 UI_COL=dict(x=0.86,y0=0.42,y1=0.80)        # Shorts right action column (like/comment/share): big place labels must stay clear (flag "ui")
 UI_CHECK={"CountryLabel"}
-REGION={"FadeCut","WipeCut","RadialCut","NeonTerr","StreetLines","GlowRoute","SatDim","Cutout","Dots","Streets","Route","Marker","Ring","Dim","Fill","Highlight","Wipe"}   # map-anchored regions (not margin-checked)
+REGION={"FadeCut","WipeCut","RadialCut","NeonTerr","StreetLines","GlowRoute","SatDim","Cutout","Dots","Streets","Route","Marker","Ring","Dim","Fill","Highlight","Wipe","TyphoonSpiralFX","StormDeckFX"}   # map-anchored regions (not margin-checked)
 UNKNOWN=set()
 def kind(a):                 # every actor must be classified: unknown classes are boxed as icons (and listed in UNKNOWN) instead of silently skipped
     n=type(a).__name__

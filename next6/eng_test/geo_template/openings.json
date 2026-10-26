@@ -323,5 +323,200 @@
    "label": "JAPAN on the Pacific side, arrow onto Kansai",
    "camera": "NE-centred whole Japan, SW drift then dive"
   }
+ },
+ "nvidia-story": {
+  "ep": "nvidia-story",
+  "country": "USA",
+  "path": [
+   [
+    0.0,
+    -97.5,
+    38.0,
+    4400.0
+   ],
+   [
+    0.25,
+    -98.703,
+    37.94,
+    4235.4
+   ],
+   [
+    0.5,
+    -101.357,
+    37.807,
+    3871.2
+   ],
+   [
+    0.75,
+    -104.156,
+    37.667,
+    3485.6
+   ],
+   [
+    1.0,
+    -106.246,
+    37.59,
+    3150.7
+   ],
+   [
+    1.25,
+    -108.199,
+    37.565,
+    2760.0
+   ],
+   [
+    1.5,
+    -110.93,
+    37.53,
+    2213.2
+   ],
+   [
+    1.75,
+    -114.417,
+    37.484,
+    1514.0
+   ],
+   [
+    2.0,
+    -117.642,
+    37.442,
+    866.8
+   ]
+  ],
+  "style": {
+   "flag": "full US flag at frame 0, peels off from east to west toward California with a glowing green/white front (returns at loop)",
+   "focus": "San Jose / Silicon Valley ring on the California coast",
+   "camera": "opens on the contiguous United States (4,400 km frame), drifts west-southwest toward California, then dives into San Jose"
+  }
+ },
+ "ai-story": {
+  "ep": "ai-story",
+  "country": "USA",
+  "path": [
+   [
+    0.0,
+    -86.0,
+    40.5,
+    3500.0
+   ],
+   [
+    0.25,
+    -84.837,
+    40.777,
+    3317.8
+   ],
+   [
+    0.5,
+    -80.727,
+    41.748,
+    2684.8
+   ],
+   [
+    0.75,
+    -78.352,
+    42.302,
+    2326.9
+   ],
+   [
+    1.0,
+    -77.398,
+    42.524,
+    2156.2
+   ],
+   [
+    1.25,
+    -76.871,
+    42.647,
+    1931.8
+   ],
+   [
+    1.5,
+    -76.165,
+    42.811,
+    1631.8
+   ],
+   [
+    1.75,
+    -75.198,
+    43.035,
+    1223.7
+   ],
+   [
+    2.0,
+    -74.169,
+    43.273,
+    792.8
+   ]
+  ],
+  "style": {
+   "flag": "spreads out of Dartmouth (New Hampshire) as a circular cyan neural wavefront across the United States (recedes back at loop)",
+   "focus": "pulsing cyan neural rings on Dartmouth College in New England (north-east)",
+   "camera": "opens on the eastern/central United States (3,600 km frame, centred at -86W 40N) and pushes north-east into New Hampshire"
+  }
+ },
+ "unabomber-mystery": {
+  "ep": "unabomber-mystery",
+  "country": "USA",
+  "path": [
+   [
+    0.0,
+    -110.0,
+    45.5,
+    2600.0
+   ],
+   [
+    0.25,
+    -108.683,
+    45.284,
+    2547.1
+   ],
+   [
+    0.5,
+    -103.381,
+    44.405,
+    2329.2
+   ],
+   [
+    0.75,
+    -99.62,
+    43.774,
+    2169.8
+   ],
+   [
+    1.0,
+    -98.0,
+    43.5,
+    2100.0
+   ],
+   [
+    1.25,
+    -97.12,
+    43.378,
+    1926.3
+   ],
+   [
+    1.5,
+    -95.949,
+    43.216,
+    1693.9
+   ],
+   [
+    1.75,
+    -94.163,
+    42.968,
+    1337.1
+   ],
+   [
+    2.0,
+    -92.036,
+    42.67,
+    908.1
+   ]
+  ],
+  "style": {
+   "flag": "US flag wipes from north-west (Montana Rockies) to south-east (Great Lakes / Chicago) with an amber forensic scan line",
+   "focus": "amber forensic radar ring on Lincoln, Montana cabin in the northern Rockies",
+   "camera": "opens high over the northern Rockies (-110W 45.5N, 2,600 km frame) and sweeps east-southeast toward Chicago"
+  }
  }
 }

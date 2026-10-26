@@ -1,0 +1,234 @@
+{
+ "plan": {
+  "total": 43.759,
+  "first_word": 0.0,
+  "wpm": 204,
+  "tail": 2.0,
+  "lines": 11,
+  "words": 142
+ },
+ "camera": {
+  "longest_still_s": 1.47,
+  "still_end_t": 27.17,
+  "moving_frac": 0.892,
+  "closest_km": 4.2,
+  "widest_km": 2600.0,
+  "max_zoom_v": 8.18,
+  "loop_view_diff": [
+   0.001,
+   0.001,
+   0.0
+  ],
+  "layer_gaps": 3350,
+  "gap_t": [
+   [
+    "nam6",
+    0.0
+   ],
+   [
+    "nam6",
+    0.03
+   ],
+   [
+    "nam6",
+    0.07
+   ],
+   [
+    "nam6",
+    0.1
+   ],
+   [
+    "nam6",
+    0.13
+   ],
+   [
+    "nam6",
+    0.17
+   ],
+   [
+    "nam6",
+    0.2
+   ],
+   [
+    "nam6",
+    0.23
+   ]
+  ],
+  "cover_ok": [
+   "chi11_hr",
+   "chi15_hr",
+   "linc15_hr",
+   "mt11_hr",
+   "nam6",
+   "slc12_hr",
+   "sv11_hr"
+  ]
+ },
+ "clouds": {
+  "world4": 20.14,
+  "nam6": 0.11,
+  "chi11_hr": 0.0,
+  "mt11_hr": 0.04,
+  "sv11_hr": 0.0,
+  "slc12_hr": 0.08
+ },
+ "sharpness": {
+  "chi15_hr": {
+   "z": 15,
+   "lap_var_p85": 12527.7,
+   "edge_grad_p85": 38.0
+  },
+  "linc15_hr": {
+   "z": 15,
+   "lap_var_p85": 11381.0,
+   "edge_grad_p85": 32.87
+  }
+ },
+ "weather_fx": [
+  [
+   "TyphoonSpiralFX",
+   "storm",
+   true
+  ]
+ ],
+ "track": "mystery",
+ "key_px": {
+  "CaseMarkerFX#case1": 180.0,
+  "CaseMarkerFX#cases16": 180.0,
+  "PostmarkHubFX#hubs": 200.0,
+  "TyphoonSpiralFX#storm": 216.0,
+  "ManifestoMatchFX#match": 240.0,
+  "CabinBlueprintFX#cabin_bp": 210.0
+ },
+ "empty_beat": {
+  "longest_s": 0.15,
+  "end_t": 30.75
+ },
+ "deep_ocean_still": {
+  "longest_s": 0,
+  "end_t": 0
+ },
+ "youtube_token": "ok",
+ "opening": [
+  [
+   "nvidia-story",
+   {
+    "center": 0.737,
+    "logk": 0.358,
+    "same_zoom": true,
+    "pan_diff": 165.3
+   }
+  ],
+  [
+   "ai-story",
+   {
+    "center": 0.933,
+    "logk": 0.118,
+    "same_zoom": true,
+    "pan_diff": 29.8
+   }
+  ]
+ ],
+ "layout": {
+  "frames": 437,
+  "layout_flags": 0,
+  "icon_share": 0.591,
+  "icon_secs": "......xxxxxxx......xxxx.xxxxxxx...xxxxxxxx..",
+  "groups_per_10s": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "max_props": 0,
+  "d_on_median": -0.08,
+  "labels": [
+   [
+    "UNITED STATES",
+    -1.0,
+    0.75
+   ],
+   [
+    "UNITED STATES",
+    42.61,
+    44.76
+   ],
+   [
+    "Chicago",
+    7.56,
+    8.49
+   ],
+   [
+    "Salt Lake City",
+    13.94,
+    14.65
+   ],
+   [
+    "Lincoln, Montana",
+    33.25,
+    34.13
+   ]
+  ]
+ },
+ "icon_words": [],
+ "icon_families": [],
+ "thumb": {
+  "plan": {
+   "text": [
+    "18-YEAR MYSTERY",
+    "ONE TINY CABIN"
+   ],
+   "hero": "CabinBlueprintFX + HeroFocus on the remote forest cabin in Lincoln, Montana",
+   "t": null,
+   "view": [
+    -112.6817,
+    46.9056,
+    4.5
+   ],
+   "label": "Lincoln, Montana",
+   "why": "title: How One Tiny Cabin Solved an 18-Year FBI Mystery"
+  },
+  "file": "/workspace/next6/eng_test/country/unabomber-mystery/thumb/thumb_unabomber-mystery.jpg"
+ },
+ "semantics": {
+  "declared": 9,
+  "kinds": {
+   "label": 5,
+   "badge": 0,
+   "prop": 0,
+   "number": 4,
+   "graphic": 0
+  }
+ },
+ "stills": {
+  "times": [
+   0.0,
+   6.71,
+   8.01,
+   11.24,
+   14.6,
+   20.89,
+   33.67,
+   36.26,
+   41.17,
+   43.72
+  ],
+  "map_sat": [
+   0.667,
+   0.675,
+   0.647,
+   0.522,
+   0.439,
+   0.427,
+   0.702,
+   0.604,
+   0.639,
+   0.667
+  ],
+  "sat_median": 0.643,
+  "loop_still_mad": 0.0,
+  "sheet": "/workspace/next6/eng_test/country/unabomber-mystery/ggt/qc/preflight_stills.jpg"
+ },
+ "fails": []
+}

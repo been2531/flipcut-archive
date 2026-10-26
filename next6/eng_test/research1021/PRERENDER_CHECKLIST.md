@@ -108,3 +108,19 @@ No GGT comparison sheets / side-by-sides unless the user asks. Re-render only fo
 - (v) City-scale pull-backs must stay inside the detailed layer's extent (9:16 frame height = 1.78 × width): Seoul S2 (70 km tall) holds frames ≤ 32 km; beyond that the z9 base is upscaled and blurry (t7 L07 at 44 km).
 - (w) State changes on dots must contrast with the base: light-grey dots vanish on a city, so use a dark slate (72,82,104) for "greyed out". Check on a still.
 - (x) YouTube app overlays (phone screenshot): the chips row covers 0.13-0.19 H and the right action column x > 0.86 W, 0.42-0.80 H. Big numbers sit at ≥ 0.25 H and labels have their top edge below 0.19 H.
+
+## 14. Content Tracks & High-Res / Weather Standards (user note 2026-10-26; preflight: map, quality, plan)
+- [ ] **5 Content Tracks** (`TRACK` declared in `ep_ggt.py`):
+  1. `company` [MAIN]: Company Story + Map (e.g. NVIDIA: San Jose Denny's -> Hsinchu TSMC -> Santa Clara HQ; Coca-Cola: Atlanta pharmacy -> global network).
+  2. `ai` [MAIN]: AI Trend / AI Story + Map (e.g. Dartmouth 1956 -> DeepMind London / AlphaGo Seoul -> OpenAI SF -> global AI data center boom).
+  3. `mystery`: Mystery Cases + Map (investigative, geographic, forensic pattern, advertiser-safe tone; e.g. Unabomber 18-year mail trail from Chicago to Lincoln, Montana cabin; Whitechapel geometric cluster).
+  4. `history`: History Story + Map (Cretaceous dinosaurs, Goguryeo/Baekje, US Revolutionary War).
+  5. `people`: People / Biography Story + Map (e.g. Abraham Lincoln's life trail).
+  Every beat in non-disaster tracks must still be anchored to real coordinates, facilities, buildings, or routes on the satellite map.
+- [ ] **High-Resolution Map Tiles** (`maps3/mosaic_hr.py`): z>=13 layers must be built from +1/+2 zoom tiles (Esri World Imagery / USGS / EOX S2-2020) with Lanczos resampling and subtle unsharp mask so deep zooms into buildings/streets stay razor-sharp (`lap_var_p85 >= 350`, `edge_grad_p85 >= 8.0` in `preflight.py`).
+- [ ] **Realistic Weather / Typhoon Graphics** (`geo_template/weather_fx.py`): any typhoon/cyclone/storm actor must use `TyphoonSpiralFX` or `StormDeckFX` (multi-layer spiral rainbands, distinct eye/eyewall structure, soft cloud alpha gradients, and wind-field particle flow; flat arcs/ribbons fail in `preflight.py`).
+- [ ] **Lessons (y)-(aa)**:
+  - (y) High-res detail layers (z>=13) must pass numerical sharpness gate (`lap_var_p85 >= 350`, `edge_grad_p85 >= 8.0`). [map: sharpness]
+  - (z) Weather/typhoon actors must have multi-layer spiral clouds (`n_cloud_layers >= 2`), eye structure (`has_eye=True`), and wind particles (`has_wind_particles=True`). [quality: weather_fx]
+  - (aa) Declare `TRACK` in `('company','ai','mystery','history','people','geo')` and anchor every beat to real map coordinates. [plan: TRACK]
+  - (ab) Calibrate high-res Esri/USGS layer chroma for the `ggt2` LUT so `sat_median` stays inside 0.34–0.67, and pass `EXCL=BigNum` to `still2.py` when extracting thumbnail backgrounds. [stills / thumb]

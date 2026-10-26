@@ -180,3 +180,7 @@ class ShipFX(gt.Actor):
         cv.drawRect(skia.Rect.MakeXYWH(-L*0.43,-B*0.48,bw,B*0.96),PR.P((240,240,236),al))   # bridge
         cv.drawRect(skia.Rect.MakeXYWH(-L*0.47,-B*0.12,bw*0.5,B*0.24),PR.P((200,70,50),al))  # funnel
         cv.restore()
+
+# Realistic multi-layered weather/typhoon helpers (2026-10-26 upgrade)
+from weather_fx import TyphoonSpiralFX, StormDeckFX
+StormFX = StormDeckFX

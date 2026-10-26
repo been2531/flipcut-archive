@@ -1,0 +1,122 @@
+# GGT 스타일 지도 쇼츠 — 통합 가이드 (MAP_FORMAT)
+
+## 1. 목적 · 포맷 요약
+- 세로 1080×1920, 30 fps, 약 60 s 영어 쇼츠. 위성지도 위를 **컷 없이 연속으로 움직이는 카메라**로 한 나라의 공학·지리 이야기를 설명합니다.
+- 구조: 나라 전체 오프닝(국기 웨이브 채움 + 대문자 국가 라벨 + 화살표) → 다이브 → 핵심 장소 → 줌아웃/줌인 비트 → 처음 화면으로 돌아오는 루프 엔딩.
+- 단어 타이밍에 맞춘 아이콘·숫자·라벨, 하단 자막, AI 내레이션 + 배경음악.
+
+## 2. 제작 파이프라인 (정확한 명령)
+경로는 `/workspace/next6/eng_test/` 기준입니다. `EP=country/<slug>`
+1. **주제 선정 / 사실 확인**: 공식 출처만 사용하고, URL을 `meta.json`의 description 출처와 REPORT.md에 기록합니다.
+2. **대본 → TTS**: `$EP/lines.json`(L01..Lnn)을 작성한 뒤
+   `/workspace/venv-kokoro/bin/python tools/takes_nolock.py $EP $EP/lines.json`
+   → `tts/<L>_c.wav`, `tts/words.json`이 생성됩니다. 목표는 약 58 s 발화, 150–215 wpm입니다.
+3. **계획 (ep_ggt.py)**: 아래 3번 템플릿 중 가장 가까운 것을 `$EP/ggt/ep_ggt.py`로 복사하고, tts와 lines.json도 `ggt/`에 복사합니다. 수정할 항목은 SEGS(카메라), actors(단어 인덱스 `on("Lxx",i)`), CAPS, LAYERS(지도 램프), 음악입니다.
+   - 새 지도 레이어(maps3/):
+     - 타일 받기: `python fetch2.py lon0 lat0 lon1 lat1 z srcs`
+     - 모자이크: `python mosaic3.py z name lon0 lat0 lon1 lat1`
+     - 바다/저배율 보강: `python bmng.py name`
+     - 채도 보정: `python vivid.py name k green` → `name_v`
+4. **프리플라이트** (풀 렌더 없이 계획·카메라·레이아웃·스틸 검사):
+   `cd $EP/ggt && /workspace/venv-map/bin/python ../../../geo_template/preflight.py ep_ggt.py --target 60`
+   → `PREFLIGHT PASS`가 나올 때까지 스틸로만 수정합니다. 빠른 반복에는 `--no-stills`를 씁니다.
+   - 결과: `qc/preflight.json`, `qc/preflight_stills.jpg`
+5. **렌더 1회**: `cd $EP/ggt && EPJ=2 nohup /workspace/venv-map/bin/python ep_ggt.py all > /tmp/render.log 2>&1 &`
+   - 프로세스당 약 4.6 GB를 쓰므로 EPJ=6은 메모리 부족(OOM)이 납니다.
+   - 출력: `ggt/<slug>.mp4`
+   - 스틸 한 장: `python ep_ggt.py still 12.3,40 out_%.png`
+6. **자동 QC**(심각한 플래그일 때만 재렌더). 절차는 [geo_template/qc_nl_example.sh](geo_template/qc_nl_example.sh)(NL용 예시, 경로·파일명만 바꿔 사용)를 따릅니다.
+   - 모션: `motion_qc.py`(컷·정지)
+   - 루프 이음매·선명도: `sharp_seam.py`
+   - 라우드니스: `ffmpeg -af ebur128=peak=true`
+   - 줌 블러 줄무늬: `geo_template/streak_qc.py`
+   - 카메라 프로필: `research1021/motion2/camprof.py` + `camstats.py`
+   - 레이아웃: `qc_kit`(preflight에 포함, Tokyo `ggtqc.py`)
+   - 0.5 s 시트: `fps=2,tile=8x4`. **최종본에서 한 번만** 보고, 명백히 어색한 비트만 고칩니다.
+   - 미리보기 720p: `ffmpeg -i V -vf scale=720:1280 -c:v libx264 -b:v 3000k -preset slow -c:a aac -b:a 128k qc/<slug>_preview720.mp4`
+7. **메타/리포트**
+   - `meta.json`: doNotUpload=true, description에 "Narration: AI voice", 출처·라이선스·도식 요소 고지, category 27, madeForKids false
+   - REPORT.md(라이선스, 아이콘 선택표), QC_SUMMARY.md, MISSING_ICONS.md, result.json
+   - 기존 파일은 `*_backup`으로 **이름 변경**(삭제 금지)
+7-1. **썸네일 (필수, 영상 재렌더 없음)**: 모든 에피소드는 **제목에 딱 맞는 1080×1920 썸네일**이 있어야 합니다.
+   - 계획: `ep_ggt.py`에 `THUMB=dict(text=[2줄 이하·줄당 3단어 이하 영어], hero=<제목의 약속을 보여주는 히어로 그래픽>, t=<초>, view=<lon,lat,k>, label=<장소>)` → 프리플라이트 `thumb` 섹션이 검사합니다(제목 키워드 공유, 영어, 짧은 문구).
+   - 배경: 자막·숫자 없이 히어로 프레임 스틸 `geo_template/thumbs/still2.py <ggt폴더> ep_ggt '[[t,lon,lat,k]]' out_%.png` (EXCL=BigNum,Prop,… 로 스티커 제외, OUTLINE_ISO=KOR 처럼 국가 흰 윤곽 추가).
+   - 합성: `geo_template/thumbs/compose.py`(Fredoka Bold 큰 문구 + 부드러운 그림자, 노란 강조 1줄, GGT 장소 라벨 + 곡선 화살표, 비네팅) — 예시 `make_nl.py / make_ko.py / make_tk.py`. 문구는 위쪽 0.06–0.30H, 히어로는 0.35–0.70H, 라벨은 0.80H 위(하단 Shorts 제목 영역 회피), 오른쪽 가장자리 여백 ≥ 40 px.
+   - 저장: `$EP/thumb/thumb_<slug>.jpg`(< 2 MB) + png. 적용: `python3 country/upload/set_thumb.py <videoId> <jpg>` (thumbnails.set + videos.list 검증, 토큰 출력 금지). 업로드 직후 바로 적용합니다. 릴리스 검사: `preflight.py ... --release`.
+8. **동기화 1회**: `bash /workspace/next6/flipcut_sync.sh`(출력은 필터링하고, 토큰은 절대 출력하지 않습니다)
+
+## 3. 참조 에피소드 (시작 템플릿)
+| 에피소드 | 템플릿 | 특징 |
+|---|---|---|
+| Korea | [country/korea-shelters/ggt/ep_ggt.py](country/korea-shelters/ggt/ep_ggt.py) | 첫 GGT 버전, 도시 대피소 |
+| Tokyo | [country/tokyo-gcans/ggt/ep_ggt.py](country/tokyo-gcans/ggt/ep_ggt.py) | t6b: CountryLabel, 국가 오프닝, GSI·OSM |
+| Netherlands | [country/netherlands-maeslant/ggt/ep_ggt.py](country/netherlands-maeslant/ggt/ep_ggt.py) | ggt-nl-t1: 프리플라이트 후 1회 렌더, 애니메이션 갑문(Gates) |
+
+## 4. 문서 · 모듈 링크
+- 규칙·노하우: [GGT_PLAYBOOK.md](research1021/GGT_PLAYBOOK.md)(A–K), [PRERENDER_CHECKLIST.md](research1021/PRERENDER_CHECKLIST.md), [GRAPHICS.md](research1021/GRAPHICS.md)
+- geo_template:
+  - [gt.py](geo_template/gt.py): 지도 렌더 코어
+  - [ggt_kit.py](geo_template/ggt_kit.py): GlobeEpisode, 자막 프리셋 `set_captions("ggt")`, OpenRing
+  - [ggt_kit2.py](geo_template/ggt_kit2.py): NeonTerr, GlowRoute, Badge
+  - [ggt_motion.py](geo_template/ggt_motion.py): Prop, BigNum, NoSign, EaseCam, CountryLabel
+  - [ggt_fx.py](geo_template/ggt_fx.py): WaterSurge(실제 수면 위 해일 채움·흐름), StormFX(폭풍 오버레이), HeroFocus(실제 윤곽 트레이스·링·주변 감광) — 플레이북 L
+  - [qc_kit.py](geo_template/qc_kit.py): 레이아웃 QC
+  - [preflight.py](geo_template/preflight.py)
+  - [icons_hf.py](geo_template/icons_hf.py): `enable_lib()`, `lib_path(name)`, `img()`
+  - [streak_qc.py](geo_template/streak_qc.py)
+- 타임라인: [remake/geo3d/epkit.py](remake/geo3d/epkit.py)
+- 아이콘 라이브러리: [catalog.json](geo_template/assets/icon_lib/catalog.json), 검색 `python3 geo_template/assets/icon_lib/find.py "keyword"`, [README](geo_template/assets/icon_lib/README.md), [licences/](geo_template/assets/icon_lib/licences)(Fluent 3D MIT, 3dicons CC0), 웹 수집본 `geo_template/assets/icons_hf_web/`
+- 지도 도구: `maps3/`(fetch2.py, mosaic3.py, bmng.py, vivid.py, gsifix*.py)
+
+## 5. 지도 데이터 · 라이선스 (크레딧 문구)
+- **EOX Sentinel-2 cloudless 2016**: "Sentinel-2 cloudless – https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)", CC BY 4.0
+- NASA Blue Marble(BMNG): 퍼블릭 도메인
+- Natural Earth admin-0/1: 퍼블릭 도메인
+- OpenStreetMap(Overpass 도로·경계): ODbL, "© OpenStreetMap contributors"
+- GSI 일본 항공사진: "出典：国土地理院"(크레딧 표기 시 상업적 이용 가능, 가공 사실 명시)
+- PDOK Luchtfoto(네덜란드): CC BY 4.0
+- 아이콘: Microsoft Fluent Emoji 3D(MIT), 3dicons(CC0). 라벨 폰트 Fredoka(SIL OFL 1.1), 자막 Roboto Medium
+- **음악**: "The Curious Kitten"(Aaron Kenny, YouTube Audio Library, 저작자 표시 불필요). 현재 파일은 제3자 사본이므로 **업로드 전 YouTube Studio에서 다시 받아야 합니다**.
+- GGT 원본 영상은 연구용으로만 쓰고, 릴리스 에셋에는 절대 넣지 않습니다.
+
+## 6. 사용자 규칙 (필수)
+- 자막: 약 50 px Roboto Medium, 중심 0.713H, 오프화이트(off-white). 최대 5단어 청크
+- 강조: 얇은 약 2.3 px 흰 테두리 + 부드러운 드롭섀도. 두꺼운 네온, 주변 어둡게 하기 금지
+- 오프닝: 나라 전체 + 국기 웨이브 채움 + **대문자** 국가 라벨 + 화살표. 루프 끝 화면 = 첫 화면
+- 도시·장소 라벨: Mixed Case, 단어 타이밍. 자막 띠(>0.655H)와 Shorts 오른쪽 UI 열(x>0.86W, 0.42–0.80H)은 피합니다
+- 아이콘: 문자 그대로 맞는 아이콘, 동시 Prop 최대 2개, 아이콘 비중 0.42–0.63, 단어 ±0.3 s 진입, 이징 진입·퇴장
+- 카메라: 컷 0, 정지 ≤1.6 s, 최근접 ≥1 km, 끊김 없는 지도(레이어 범위 커버)
+- 색감: 선명한 그레이드, 지도 채도 약 0.47(0.34–0.67)
+- 오디오: 약 −17 LUFS, TP ≤ −1 dBFS. 내레이션은 "AI voice" 표기
+- 진행 방식: **비교 시트·사이드바이사이드 금지**, 프리플라이트 통과 후 **렌더 1회**, PROGRESS.md 체크포인트, nohup 렌더
+- 릴리스: **승인 전까지 doNotUpload=true**, READY_v2에 넣지 않음, 동기화 1회, 비밀값 커밋·출력 금지, 삭제 대신 백업 이름 변경
+- 썸네일: 모든 에피소드에 제목 맞춤 썸네일 필수(2-7-1). 일반 프레임·저가 아이콘·애매한 배지 금지, 히어로가 제목의 약속을 직접 보여줘야 함
+- 그래픽 위치(2026-10-22): 그래픽·아이콘은 **실제 위치에 앵커**(화면 고정 스티커 `("scr",…)` 금지), 라벨·숫자·자막을 가리지 않음, GGT 배치 기준(prop 0.2–0.8W·0.15–0.55H, 크기 ≤ 0.35W)으로 측정
+- 프리미엄 소품만: 한국편 휴대폰처럼 납작한 벡터/카툰 화면을 가진 소품은 실패(평면 채움 패치 > 15). 고품질 3D 렌더 또는 지도 위 그래픽으로 대체
+
+## LESSONS LOG (2026-10-22)
+| # | 교훈 | 자동 검사(preflight) |
+|---|---|---|
+| a | 한국어·외국 지명은 빌드 전에 TTS→STT 왕복 테스트. 대체 철자는 `geo_template/pronunciations.json` (Saemangeum = Seh-mahn-gum), 자막은 원래 철자 | `PLACES` 목록 + 발음표 등록 |
+| b | 위성사진 시대착오: 과거 장면(2016 이전)에 아직 없던 구조물은 지우기(페인트아웃) | `HISTORY` 선언 |
+| c·g | 작고 흐리거나 납작한 소품 실패(새만금 바위, 한국 휴대폰) → 실제 위치에 앵커된 그래픽 우선 | prop ≥200 px, pale 검사 |
+| d | 옛 경로와 새 경로가 겹쳐 닫힌 고리 모양 금지 → 옛 경로가 사라진 뒤 새 경로 | route_loop |
+| e | 라벨은 패닝 전에 퇴장, 화면 밖으로 나가지 않음 | label_pan |
+| f | 국기 채움 깜빡임(1 s 미만) 금지, 카메라 정지 ≤1.5 s | flash / still |
+| h | 제목 맞춤 썸네일 필수 | thumb |
+| i | 목표 길이 35–45 s (예외는 `LENGTH_WHY`) | length |
+| j | 업로드: 현지화 24개(ko 포함)+en, 기본 언어·오디오 en, 합성 미디어 true, 썸네일, 재생목록, 영어 자막, 첫 댓글 대기열, videos.list 검증 | --release meta |
+| k | 화면 거리·지오메트리 = 내레이션 숫자 (공식 방위각 등 실제 지오메트리, 불일치 시 내레이션 수정) | preflight `[geom]` (`.geo` 실측 비교) |
+| l | 빈 비트 0.5초 초과 금지 (다음 그래픽은 제 단어에 도착) | preflight `[timing] empty beat` |
+| m | 페이오프 하이라이트는 해당 단어에 정확히, 카메라 정착 상태 | preflight `PAYOFF` 검사 |
+| n | 리서치 단계에서 공식 수치를 실제 지오메트리로 실측 확인 (불일치 시 내레이션을 사실대로) | plan 메모 |
+| o | 렌더 전 YouTube 토큰 확인 (반쪽 업로드 방지) | preflight --release `youtube_token` |
+| p | 대양 구간에는 움직임 단서 필수 (육지 < 6 %, 느린 카메라, 움직이는 그래픽 없음 → 1.0초 이하) | preflight `deep-ocean still` |
+| q | 같은 나라 에피소드 오프닝 중복 금지 (카메라 경로·방향·줌·첫 포커스·국기 등장 방식 변경, 전국은 초반에 표시) | preflight `opening` (openings.json 비교) |
+| r | 와이드 샷 육지 위 구름 얼룩 금지 (z≤12 레이어 구름형 흰 얼룩 ≤ 1.5 %, `cloud_qc.py` / `decloud.py`, 실제 눈·빙하는 CLOUD_OK 사유) | preflight `[map]` |
+| s | 핵심 물체(배·비행기 등)는 폰에서 보여야 함 (vehicle / key=True 액터는 screen_px 선언, 중앙값 ≥ 화면 폭 6 % = 65 px) | preflight `[quality]` |
+| t | 흰 국기 채움 위 자막은 안 읽힘 → 국기 채움(제주 등 섬 포함)은 자막 띠(0.655H) 위에만, 줌인 전에 퇴장 | 스틸 확인 |
+| u | 고급 국기 채움: 매끈한 윤곽(본토+주요 섬, ±0.03° 버퍼로 만 메움), 섬도 같은 테두리·그림자, 잔잔한 천 효과(amp ≤0.005, shade ≤0.12). 도시에서 원형으로 퍼지는 `RadialCut` 등록 | preflight / qc_kit |
+| v | 도시 스케일 줌아웃은 상세 레이어 범위 안에서만 (서울 S2는 프레임 폭 ≤ 32 km), 넘으면 z9 확대로 흐려짐 | 스틸 확인 |
+| w | 점 상태 변화는 배경과 대비 (회색 점은 도시 위에서 사라짐 → 어두운 슬레이트) | 스틸 확인 |
+| x | 유튜브 앱 UI: 상단 칩 줄 0.13–0.19H, 오른쪽 버튼 열 → 큰 숫자 ≥0.25H, 라벨 상단 0.19H 아래 | 레이아웃 |

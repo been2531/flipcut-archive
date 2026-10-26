@@ -143,6 +143,42 @@ for name,s0,s1,_ in E.LAYERS:
     except Exception: continue
     R["clouds"][name]=round(_cf*100,2)
     if _cf>0.015 and len(str(_clok.get(name,"")))<12: fail("map",f"layer {name} (z{_z}) has {_cf*100:.1f} % cloud-like white patches (> 1.5 %): run decloud.py {name} or declare CLOUD_OK (lesson r)")
+# (y) high-resolution map sharpness gate (user directive 2026-10-26): z>=13 detail layers must be sharp (p85 Laplacian variance >= 350 and p85 edge gradient >= 8.0)
+from scipy import ndimage as _nd_sh
+from PIL import Image as _Im_sh
+_Im_sh.MAX_IMAGE_PIXELS=None
+_shok=getattr(E,"SHARP_OK",{}); R["sharpness"]={}
+for name,s0,s1,_ in E.LAYERS:
+    try: _jm=json.load(open(f"/workspace/next6/eng_test/maps3/{name}.json")); _z=int(_jm.get("z",0))
+    except Exception: continue
+    if _z<13: continue
+    if "sharp" in _jm and isinstance(_jm["sharp"],dict) and "lap_var_p85" in _jm["sharp"]:
+        _lv=float(_jm["sharp"]["lap_var_p85"]); _eg=float(_jm["sharp"]["edge_grad_p85"])
+    else:
+        try:
+            _im=_Im_sh.open(f"/workspace/next6/eng_test/maps3/{name}.jpg").convert("L")
+            _aa=np.asarray(_im,dtype=np.float32); _lp=_nd_sh.laplace(_aa); _gx,_gy=np.gradient(_aa); _gg=np.hypot(_gx,_gy)
+            _bh,_bw=max(1,_aa.shape[0]//8),max(1,_aa.shape[1]//8)
+            _lv=round(float(np.percentile([float(_lp[r*_bh:(r+1)*_bh,c*_bw:(c+1)*_bw].var()) for r in range(8) for c in range(8)],85)),1)
+            _eg=round(float(np.percentile([float(_gg[r*_bh:(r+1)*_bh,c*_bw:(c+1)*_bw].mean()) for r in range(8) for c in range(8)],85)),2)
+        except Exception: continue
+    R["sharpness"][name]=dict(z=_z,lap_var_p85=_lv,edge_grad_p85=_eg)
+    if (_lv<350.0 or _eg<8.0) and len(str(_shok.get(name,"")))<12:
+        fail("map",f"layer {name} (z{_z}) is soft (lap_var_p85={_lv:.1f} < 350 or edge_grad_p85={_eg:.2f} < 8.0): rebuild with mosaic_hr.py (+1/+2 zoom Esri/USGS/S2-2020 + Lanczos + unsharp) (lesson y)")
+# (z) realistic weather/typhoon graphic standard (user directive 2026-10-26): storm/typhoon actors must use weather_fx (multi-layer spiral + eye + wind particles)
+R["weather_fx"]=[]
+for _a in A:
+    _cn=cls(_a)
+    if any(k in _cn.lower() for k in ("typhoon","cyclone","hurricane","storm")):
+        _ok=bool(getattr(_a,"weather_realistic",False)) and int(getattr(_a,"n_cloud_layers",0))>=2 and bool(getattr(_a,"has_eye",False)) and bool(getattr(_a,"has_wind_particles",False))
+        R["weather_fx"].append((_cn,getattr(_a,"tag",""),_ok))
+        if not _ok: fail("quality",f"{_cn}#{getattr(_a,tag,)}: flat/legacy storm graphic; use weather_fx.TyphoonSpiralFX or StormDeckFX (multi-layer spiral rainbands + eye + wind particles) (lesson z)")
+# (aa) content track declaration (2026-10-26): optional TRACK in {company, ai, mystery, history, people, geo}
+_trk=getattr(E,"TRACK",None)
+if _trk is not None:
+    R["track"]=_trk
+    if _trk not in ("company","ai","mystery","history","people","geo"):
+        fail("plan",f"TRACK={_trk} not in (company,ai,mystery,history,people,geo)")
 # (s) key objects must read on a phone (lesson s, Kansai tanker): every vehicle / key=True actor declares screen_px(view,t) (its drawn size in px);
 #     the median over its life must be >= 6 % of the frame width (65 px at 1080).
 for _a in A:
@@ -246,7 +282,7 @@ tsl=np.round(np.arange(0.05,TOT-0.05,1/FPS),3); frames=Q.collect(ep,tsl); fl=Q.c
 for d in Q.summarize(fl):
     if not d["allowed"]: fail("layout",f"{d['type']} {d['a']} {d.get('b') or ''} {d['t0']}-{d['t1']}")
 if Q.UNKNOWN: fail("layout",f"unclassified actor classes {sorted(Q.UNKNOWN)} (add to qc_kit)")
-ICONC=("Prop","Badge","NoSign","FlagBadge","Icon"); SHAREC=ICONC+("StormFX","WaterSurge","FlowArrows","ShipFX"); hold=lambda a,t:a.t0+0.3<=t<=a.t1
+ICONC=("Prop","Badge","NoSign","FlagBadge","Icon"); SHAREC=ICONC+("StormFX","StormDeckFX","TyphoonSpiralFX","WaterSurge","FlowArrows","ShipFX"); hold=lambda a,t:a.t0+0.3<=t<=a.t1
 per=[]; place={}; ov={}
 for fr in frames:
     t=fr["t"]; els=[e for e in fr["els"] if e["idx"]>=0]; ic=[e for e in els if cls(A[e["idx"]]) in ICONC]; sh_=[e for e in els if cls(A[e["idx"]]) in SHAREC]; pr=[e for e in ic if cls(A[e["idx"]])=="Prop"]
@@ -307,7 +343,7 @@ KINDS={"prop","badge","graphic","label","number"}
 BAN=_re.compile(r"person|people|bust|silhouette|man_|woman|lightning|water_wave|wave|gear|pushpin|round_pin|_pin|building|office|house|factory|cityscape")
 AMBIG=_re.compile(r"calendar|full_moon|new_moon|_moon\b|orb|disc\b|sphere|crystal_ball|coin|white_circle|red_circle|large_.*_circle")
 PHEN=_re.compile(r"water|flood|surge|storm|wind|tide|flow|rain|current|wave|stream",_re.I)
-GRAPH=("WaterSurge","StormFX","HeroFocus","GlowRoute","NeonTerr","Gates","FlowArrows","OpenRing","Arrow")
+GRAPH=("WaterSurge","StormFX","StormDeckFX","TyphoonSpiralFX","HeroFocus","GlowRoute","NeonTerr","Gates","FlowArrows","OpenRing","Arrow")
 def akey(i,a): w_=getattr(a,"word",None); return f"{Q.name(i,a)}#{getattr(a,'tag','')}@{w_[0] if w_ else ''}"
 def kmatch(pat,key): return all(p_ in key for p_ in pat.split("&"))
 def decl(key):

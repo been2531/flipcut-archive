@@ -127,5 +127,91 @@
     "heard": "KakaoMap",
     "tested": "2026-10-22",
     "bad": null
+  },
+  "Nvidia": {
+    "tts": "Nvidia",
+    "heard": "This place is called Nvidia.",
+    "tested": "2026-10-26",
+    "bad": null
+  },
+  "San Jose": {
+    "tts": "San Ho-zay",
+    "heard": "In San Jose, California, three engineers met at a diner.",
+    "tested": "2026-10-26",
+    "bad": {
+      "San Jose": "San Joe's"
+    }
+  },
+  "Santa Clara": {
+    "tts": "Santa Clara",
+    "heard": "This place is called Santa Clara.",
+    "tested": "2026-10-26",
+    "bad": null
+  },
+  "Taiwan": {
+    "tts": "Taiwan",
+    "heard": "This place is called Taiwan.",
+    "tested": "2026-10-26",
+    "bad": null
+  },
+  "Hsinchu": {
+    "tts": "Shin-choo",
+    "heard": "This place is called Hsinchu.",
+    "tested": "2026-10-26",
+    "bad": null
+  },
+  "TSMC": {
+    "tts": "T S M C",
+    "heard": "This place is called TSMC.",
+    "tested": "2026-10-26",
+    "bad": null
+  },
+  "Dartmouth": {
+    "tts": "Dartmouth",
+    "heard": "This place is called Dartmouth.",
+    "tested": "2026-10-26",
+    "bad": null
+  },
+  "London": {
+    "tts": "London",
+    "heard": "This place is called London.",
+    "tested": "2026-10-26",
+    "bad": null
+  },
+  "San Francisco": {
+    "tts": "San Francisco",
+    "heard": "This place is called San Francisco.",
+    "tested": "2026-10-26",
+    "bad": null
+  },
+  "Abilene": {
+    "tts": "Abilene",
+    "heard": "This place is called Abilene.",
+    "tested": "2026-10-26",
+    "bad": null
+  },
+  "Chicago": {
+    "tts": "Chicago",
+    "heard": "This place is called Chicago.",
+    "tested": "2026-10-26",
+    "bad": null
+  },
+  "Salt Lake City": {
+    "tts": "Salt Lake City",
+    "heard": "This place is called Salt Lake City.",
+    "tested": "2026-10-26",
+    "bad": null
+  },
+  "Lincoln": {
+    "tts": "Lincoln",
+    "heard": "Near the town of Lincoln, Montana, agents found a tiny cabin.",
+    "tested": "2026-10-26",
+    "bad": null
+  },
+  "Montana": {
+    "tts": "Montana",
+    "heard": "Near the town of Lincoln, Montana, agents found a tiny cabin.",
+    "tested": "2026-10-26",
+    "bad": null
   }
 }

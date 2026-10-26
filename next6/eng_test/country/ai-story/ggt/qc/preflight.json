@@ -1,0 +1,220 @@
+{
+ "plan": {
+  "total": 42.037,
+  "first_word": 0.0,
+  "wpm": 187,
+  "tail": 2.0,
+  "lines": 10,
+  "words": 125
+ },
+ "camera": {
+  "longest_still_s": 0.9,
+  "still_end_t": 10.8,
+  "moving_frac": 0.899,
+  "closest_km": 3.8,
+  "widest_km": 3500.0,
+  "max_zoom_v": 8.37,
+  "loop_view_diff": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "layer_gaps": 9922,
+  "gap_t": [
+   [
+    "nam6",
+    0.0
+   ],
+   [
+    "nam6",
+    0.03
+   ],
+   [
+    "nam6",
+    0.07
+   ],
+   [
+    "nam6",
+    0.1
+   ],
+   [
+    "nam6",
+    0.13
+   ],
+   [
+    "nam6",
+    0.17
+   ],
+   [
+    "nam6",
+    0.2
+   ],
+   [
+    "nam6",
+    0.23
+   ]
+  ],
+  "cover_ok": [
+   "abi14_hr",
+   "asia6",
+   "dart15_hr",
+   "europe6",
+   "kor9",
+   "lon11_hr",
+   "lon15_hr",
+   "nam6",
+   "nh11_hr",
+   "seoul_s2_12",
+   "sf15_hr",
+   "sv11_hr"
+  ]
+ },
+ "clouds": {
+  "world4": 20.14,
+  "nam6": 0.11,
+  "europe6": 0.08,
+  "asia6": 0.0,
+  "kor9": 0.0,
+  "nh11_hr": 0.0,
+  "lon11_hr": 0.0,
+  "sv11_hr": 0.0,
+  "seoul_s2_12": 0.0
+ },
+ "sharpness": {
+  "abi14_hr": {
+   "z": 14,
+   "lap_var_p85": 14183.5,
+   "edge_grad_p85": 40.04
+  },
+  "dart15_hr": {
+   "z": 15,
+   "lap_var_p85": 11626.4,
+   "edge_grad_p85": 27.93
+  },
+  "lon15_hr": {
+   "z": 15,
+   "lap_var_p85": 20014.0,
+   "edge_grad_p85": 40.21
+  },
+  "sf15_hr": {
+   "z": 15,
+   "lap_var_p85": 19902.5,
+   "edge_grad_p85": 43.53
+  }
+ },
+ "weather_fx": [],
+ "track": "ai",
+ "key_px": {
+  "NeuralNodeFX#scientists": 220.0,
+  "FlightArcFX#to_lon": 120.0,
+  "GoBoardFX#go_lon": 210.0,
+  "FlightArcFX#to_seoul": 120.0,
+  "GoBoardFX#go_seoul": 210.0,
+  "FlightArcFX#to_sf": 120.0,
+  "ChatRippleFX#chat": 260.0,
+  "DataCenterFX#dc": 240.0
+ },
+ "empty_beat": {
+  "longest_s": 0.4,
+  "end_t": 11.5
+ },
+ "deep_ocean_still": {
+  "longest_s": 0,
+  "end_t": 0
+ },
+ "youtube_token": "ok",
+ "opening": [
+  [
+   "nvidia-story",
+   {
+    "center": 1.398,
+    "logk": 0.287,
+    "same_zoom": true,
+    "pan_diff": 164.9
+   }
+  ]
+ ],
+ "layout": {
+  "frames": 420,
+  "layout_flags": 0,
+  "icon_share": 0.512,
+  "icon_secs": ".......xxxxx.....xxxxxxx..xxxxxx.xxxx......",
+  "groups_per_10s": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "max_props": 0,
+  "d_on_median": 0.04,
+  "labels": [
+   [
+    "UNITED STATES",
+    -1.0,
+    0.8
+   ],
+   [
+    "UNITED STATES",
+    40.89,
+    43.04
+   ],
+   [
+    "Dartmouth College",
+    4.32,
+    5.65
+   ],
+   [
+    "London",
+    16.32,
+    18.65
+   ],
+   [
+    "Seoul",
+    19.57,
+    22.4
+   ],
+   [
+    "San Francisco",
+    23.95,
+    28.23
+   ],
+   [
+    "Abilene, Texas",
+    31.89,
+    36.14
+   ]
+  ]
+ },
+ "icon_words": [],
+ "icon_families": [],
+ "thumb": {
+  "plan": {
+   "text": [
+    "WHERE AI",
+    "WAS BORN"
+   ],
+   "hero": "NeuralNodeFX on Dartmouth College + cyan neural wavefront",
+   "t": null,
+   "view": [
+    -72.2887,
+    43.7044,
+    5.5
+   ],
+   "label": "Dartmouth, 1956",
+   "why": "title: Where Was Artificial Intelligence Actually Born?"
+  },
+  "file": "/workspace/next6/eng_test/country/ai-story/thumb/thumb_ai-story.jpg"
+ },
+ "semantics": {
+  "declared": 11,
+  "kinds": {
+   "number": 4,
+   "label": 7,
+   "prop": 0,
+   "badge": 0,
+   "graphic": 0
+  }
+ },
+ "fails": []
+}

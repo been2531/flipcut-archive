@@ -1,0 +1,84 @@
+1
+00:00:00,000 --> 00:00:01,744
+How did one college summer workshop
+
+2
+00:00:01,744 --> 00:00:03,963
+spark the global AI boom?
+
+3
+00:00:03,963 --> 00:00:04,926
+This is Dartmouth College
+
+4
+00:00:04,926 --> 00:00:05,797
+in New Hampshire.
+
+5
+00:00:05,797 --> 00:00:09,468
+In 1956, 10 scientists met here and coined
+
+6
+00:00:09,468 --> 00:00:10,762
+'Artificial Intelligence.'
+
+7
+00:00:10,762 --> 00:00:12,572
+For decades, progress moved slowly
+
+8
+00:00:12,572 --> 00:00:13,985
+across university labs.
+
+9
+00:00:13,985 --> 00:00:16,277
+In 2016, at DeepMind in London,
+
+10
+00:00:16,277 --> 00:00:19,101
+an AI mastered the game of Go,
+
+11
+00:00:19,101 --> 00:00:20,862
+and flew to Seoul to beat champion
+
+12
+00:00:20,862 --> 00:00:22,601
+Lee Sedol 4 to 1.
+
+13
+00:00:22,601 --> 00:00:24,976
+Six years later, in San Francisco,
+
+14
+00:00:24,976 --> 00:00:28,433
+OpenAI launched ChatGPT to the world.
+
+15
+00:00:28,433 --> 00:00:29,812
+In just two months, it reached
+
+16
+00:00:29,812 --> 00:00:31,169
+100 million users.
+
+17
+00:00:31,169 --> 00:00:33,478
+Today, in Abilene, Texas,
+
+18
+00:00:33,478 --> 00:00:34,757
+gigawatt data centers
+
+19
+00:00:34,757 --> 00:00:36,344
+train the next frontier.
+
+20
+00:00:36,344 --> 00:00:38,752
+From one hall in 1956 to a planet
+
+21
+00:00:38,752 --> 00:00:40,157
+wired for AI.
+

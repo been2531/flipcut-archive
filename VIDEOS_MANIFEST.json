@@ -542,7 +542,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-22T17:58:16",
+ "updated": "2026-10-26T13:17:30",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -579,6 +579,34 @@
    "size": 39637150,
    "tag": "videos-20261021",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261021/next6__eng_test__b1__b1_v1.mp4"
+  },
+  "next6/eng_test/country/ai-story/ai-story.mp4": {
+   "asset": "next6__eng_test__country__ai-story__ai-story.mp4",
+   "mtime": "2026-10-26T13:12:12",
+   "path": "next6/eng_test/country/ai-story/ai-story.mp4",
+   "sha256": "18b1edae0010d3b525f42f0bf01ac7cb94c1eb972c657ba1e4d011ea6109709e",
+   "size": 132850240,
+   "tag": "videos-20261026",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261026/next6__eng_test__country__ai-story__ai-story.mp4"
+  },
+  "next6/eng_test/country/ai-story/ggt/ai-story.mp4": {
+   "asset": "next6__eng_test__country__ai-story__ai-story.mp4",
+   "dedup_of": "next6/eng_test/country/ai-story/ai-story.mp4",
+   "mtime": "2026-10-26T13:12:12",
+   "path": "next6/eng_test/country/ai-story/ggt/ai-story.mp4",
+   "sha256": "18b1edae0010d3b525f42f0bf01ac7cb94c1eb972c657ba1e4d011ea6109709e",
+   "size": 132850240,
+   "tag": "videos-20261026",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261026/next6__eng_test__country__ai-story__ai-story.mp4"
+  },
+  "next6/eng_test/country/ai-story/ggt/qc/ai-story_preview720.mp4": {
+   "asset": "next6__eng_test__country__ai-story__ggt__qc__ai-story_preview720.mp4",
+   "mtime": "2026-10-26T13:12:23",
+   "path": "next6/eng_test/country/ai-story/ggt/qc/ai-story_preview720.mp4",
+   "sha256": "d1912a66b1bb1c85839f2f191ee2323e0f7824e5a7dc4c46cb15f0fc8ae7323f",
+   "size": 16005225,
+   "tag": "videos-20261026",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261026/next6__eng_test__country__ai-story__ggt__qc__ai-story_preview720.mp4"
   },
   "next6/eng_test/country/kansai-airport/ggt/kansai-airport.mp4": {
    "asset": "next6__eng_test__country__kansai-airport__kansai-airport.mp4",
@@ -875,13 +903,14 @@
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__ggt__qc__korea-shelters_preview720.mp4"
   },
   "next6/eng_test/country/korea-shelters/korea-shelters.mp4": {
-   "asset": "next6__eng_test__country__korea-shelters__korea-shelters.mp4",
-   "mtime": "2026-10-22T09:05:26",
+   "asset": "next6__eng_test__country__korea-shelters__ggt__korea-shelters.mp4",
+   "dedup_of": "next6/eng_test/country/korea-shelters/ggt/korea-shelters.mp4",
+   "mtime": "2026-10-23T17:21:01",
    "path": "next6/eng_test/country/korea-shelters/korea-shelters.mp4",
-   "sha256": "efa03c93b2ae4f5596e88642ba985dcce76a7d8468df9ff3602ebd756619d1a8",
-   "size": 83630152,
+   "sha256": "a1afeb91137eb957bebe511fc56c308cd08cdcd92feaf4a6d8978ff75cfaa607",
+   "size": 73469499,
    "tag": "videos-20261022",
-   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__korea-shelters.mp4"
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__korea-shelters__ggt__korea-shelters.mp4"
   },
   "next6/eng_test/country/korea-shelters/korea-shelters_clean1.mp4": {
    "asset": "next6__eng_test__country__korea-shelters__korea-shelters.mp4",
@@ -1267,6 +1296,34 @@
    "size": 72205374,
    "tag": "videos-20261021",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261021/next6__eng_test__country__netherlands-maeslant__v34__netherlands-maeslant_34s.mp4"
+  },
+  "next6/eng_test/country/nvidia-story/ggt/nvidia-story.mp4": {
+   "asset": "next6__eng_test__country__nvidia-story__nvidia-story.mp4",
+   "dedup_of": "next6/eng_test/country/nvidia-story/nvidia-story.mp4",
+   "mtime": "2026-10-26T13:08:17",
+   "path": "next6/eng_test/country/nvidia-story/ggt/nvidia-story.mp4",
+   "sha256": "cbb8365179eb076b050f4d8f822debd6cf872b5f5030b595941903f818f8bfcf",
+   "size": 241735229,
+   "tag": "videos-20261026",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261026/next6__eng_test__country__nvidia-story__nvidia-story.mp4"
+  },
+  "next6/eng_test/country/nvidia-story/ggt/qc/nvidia-story_preview720.mp4": {
+   "asset": "next6__eng_test__country__nvidia-story__ggt__qc__nvidia-story_preview720.mp4",
+   "mtime": "2026-10-26T13:08:31",
+   "path": "next6/eng_test/country/nvidia-story/ggt/qc/nvidia-story_preview720.mp4",
+   "sha256": "d435dc8742e0793da398a013b9abd48467ac7f41e849e643dfa8e41e2ff9a9b9",
+   "size": 17007668,
+   "tag": "videos-20261026",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261026/next6__eng_test__country__nvidia-story__ggt__qc__nvidia-story_preview720.mp4"
+  },
+  "next6/eng_test/country/nvidia-story/nvidia-story.mp4": {
+   "asset": "next6__eng_test__country__nvidia-story__nvidia-story.mp4",
+   "mtime": "2026-10-26T13:08:18",
+   "path": "next6/eng_test/country/nvidia-story/nvidia-story.mp4",
+   "sha256": "cbb8365179eb076b050f4d8f822debd6cf872b5f5030b595941903f818f8bfcf",
+   "size": 241735229,
+   "tag": "videos-20261026",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261026/next6__eng_test__country__nvidia-story__nvidia-story.mp4"
   },
   "next6/eng_test/country/saemangeum-seawall/ggt/qc/saemangeum-seawall_preview720.mp4": {
    "asset": "next6__eng_test__country__saemangeum-seawall__ggt__qc__saemangeum-seawall_preview720.mp4",
