@@ -107,15 +107,15 @@
  "weather_fx": [],
  "track": "ai",
  "key_px": {
-  "DartmouthWorkshopFX#scientists": 380.0,
+  "DartmouthWorkshopFX#scientists": 260.0,
   "FlightArcFX#to_lon": 180.0,
-  "DeepMindNeuralTreeFX#dmtree": 380.0,
+  "DeepMindNeuralTreeFX#dmtree": 250.0,
   "FlightArcFX#to_seoul": 180.0,
-  "GoBoardFX#go_seoul": 390.0,
+  "GoBoardFX#go_seoul": 260.0,
   "FlightArcFX#to_sf": 180.0,
-  "ChatPromptFX#chat": 400.0,
+  "ChatPromptFX#chat": 260.0,
   "FlightArcFX#to_abi": 180.0,
-  "DataCenterFX#dc": 400.0
+  "DataCenterFX#dc": 260.0
  },
  "empty_beat": {
   "longest_s": 0.4,
@@ -221,11 +221,11 @@
  "semantics": {
   "declared": 11,
   "kinds": {
+   "prop": 0,
    "number": 4,
-   "graphic": 0,
-   "label": 7,
    "badge": 0,
-   "prop": 0
+   "graphic": 0,
+   "label": 7
   }
  },
  "fails": []

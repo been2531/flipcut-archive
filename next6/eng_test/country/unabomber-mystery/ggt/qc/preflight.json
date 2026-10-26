@@ -89,16 +89,18 @@
  "weather_fx": [],
  "track": "mystery",
  "key_px": {
-  "ChicagoDossierFX#case1": 320.0,
-  "CaseBoard16FX#cases16": 360.0,
-  "PostmarkHubFX#hubs": 340.0,
-  "ForensicWebFX#web": 350.0,
-  "ManifestoMatchFX#match": 420.0,
-  "CabinBlueprintFX#cabin_bp": 380.0
+  "ParcelIncidentFX#case1": 230.0,
+  "PoliceCarConvoyFX#chi_police": 189.0,
+  "Nationwide16WebFX#cases16": 280.0,
+  "MailHubEnvelopesFX#hubs": 240.0,
+  "FBITriangulationFX#web": 260.0,
+  "ManifestoPairFX#match": 320.0,
+  "MontanaRaidFX#cabin_bp": 280.0,
+  "PoliceCarConvoyFX#mt_police": 189.0
  },
  "empty_beat": {
-  "longest_s": 0,
-  "end_t": 0
+  "longest_s": 0.15,
+  "end_t": 12.5
  },
  "deep_ocean_still": {
   "longest_s": 0,
@@ -180,7 +182,7 @@
     "18-YEAR MYSTERY",
     "ONE TINY CABIN"
    ],
-   "hero": "CabinBlueprintFX + HeroFocus on the remote forest cabin in Lincoln, Montana",
+   "hero": "MontanaRaidFX + HeroFocus on the remote forest cabin in Lincoln, Montana",
    "t": null,
    "view": [
     -112.6817,
@@ -195,11 +197,11 @@
  "semantics": {
   "declared": 10,
   "kinds": {
-   "number": 4,
+   "label": 6,
+   "graphic": 0,
    "badge": 0,
    "prop": 0,
-   "graphic": 0,
-   "label": 6
+   "number": 4
   }
  },
  "fails": []

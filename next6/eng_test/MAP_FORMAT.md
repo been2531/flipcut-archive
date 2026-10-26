@@ -157,3 +157,4 @@ GGT 연속 카메라 위성지도 포맷을 아래 5대 트랙으로 확장하�
 | af | 대륙/해양 간 이동(`D > 500 km`) 시 최소 `0.45 * min(D, 6000 km)` 폭으로 줌아웃하여 출발·도착지와 연결 궤적이 함께 보이게 하고 전환 구간 모션블러 제거 | preflight `[camera] ballistic_fails` |
 | ag | 맞춤 그래픽/콜아웃 카드는 실제 건물 윤곽(`HeroFocus`)이나 `CountryLabel` 화살표를 가리지 않도록 아래쪽(`dy = +175..+230 px`)으로 오프셋하고 지시선(leader line)으로 연결 | preflight `[place] callout_offset` |
 | ah | 미스터리·수사·기업·AI 트랙은 평면 도형 대신 `cinema_fx.py`의 다크 스포트라이트(`CinemaSpotlightFX`, Firefly Cartography 방식 주변부 감광·채도 억제 + 핵심 구역 스포트라이트)와 740–850px 대구경 입체 그래픽(마닐라 사건 파일, 폴라로이드, 폴리스라인 테이프, 3D 압정+처지는 붉은 실, 타임라인 스크럽 바, 신문·편지 하이라이터 비교, 3D 바둑판, 300mm EUV 웨이퍼·벤치마크 HUD) 필수 | `cinema_fx.py` + 스틸 시트 검수 |
+| ai | 조잡한 다중 텍스트 박스·어두운 대시보드 카드 금지: GeoGlobeTales 원본 문법대로 밝고 선명한 위성지도(화면의 85~90%) 위에 7~8px 흰색 다이컷 스티커 테두리+드롭섀도가 적용된 3D/벡터 스티커(`ggt_sprites.py`: 범인 실루엣, 수사관, 경광등 경찰차, 3D 웨이퍼, 3D 바둑판 등) + 짧은 1~3단어 Pill 라벨만 배치하여 직관적으로 의미 전달 | `ggt_sprites.py` + 스틸 검수 |
