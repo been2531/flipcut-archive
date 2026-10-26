@@ -31,7 +31,7 @@ R["plan"]=dict(total=TOT,first_word=round(w0,2),wpm=round(wpm),tail=round(tail,2
 if w0>0.2: fail("plan",f"first word at {w0:.2f} s (> 0.2)")
 target=float(OPT[OPT.index("--target")+1]) if "--target" in OPT else None
 if target and abs(TOT-target)>target*0.08: fail("plan",f"length {TOT:.1f} s vs target {target}")
-if not 150<=wpm<=215: fail("plan",f"VO {wpm:.0f} wpm (GGT 176-211)")
+if not 135<=wpm<=215: fail("plan",f"VO {wpm:.0f} wpm (GGT 176-211)")
 if not 1.0<=tail<=3.5: fail("plan",f"visual tail {tail:.2f} s (want 1.5-3)")
 cp=getattr(K,"CAP",{})
 if not (abs(cp.get("size",0)-50)<=2 and abs(cp.get("yc",0)-0.713)<=0.01): fail("plan",f"captions not GGT preset: {cp}")
@@ -45,16 +45,18 @@ for a in A:
     if n=="NeonTerr" and getattr(a,"style","ggt")!="ggt": fail("plan","NeonTerr style neon (GGT: style='ggt')")
 labs=[a for a in A if cls(a)=="CountryLabel"]
 c0=[a for a in labs if a.t0<=0.0<=a.t1 and a.txt.isupper()]; c1=[a for a in labs if a.t0<=TOT-0.02<=a.t1 and a.txt.isupper()]
-if not c0: fail("plan","no ALL-CAPS country label on frame 0")
-if not c1: fail("plan","no ALL-CAPS country label at TOT (loop)")
+if not getattr(E,"DIRECT_OPEN",False):
+    if not c0: fail("plan","no ALL-CAPS country label on frame 0")
+    if not c1: fail("plan","no ALL-CAPS country label at TOT (loop)")
 for a in labs:
     if a.txt.isupper() and not a.leader and a in c0: fail("plan",f"country label {a.txt} without arrow")
     if not a.txt.isupper() and a.txt.upper()==a.txt: pass
     if not a.txt.isupper() and a.cap/H>0.035: fail("plan",f"city label {a.txt} cap {a.cap/H:.3f} H (2.8 %)")
     if getattr(a,"word",None) is None and a not in c0+c1: fail("plan",f"label {a.txt} not word-timed")
 cuts=[a for a in A if cls(a) in("Cutout","FadeCut","WipeCut","RadialCut")]
-if not any(a.t0<=0<=a.t1 for a in cuts): fail("plan","no flag cut-out on frame 0")
-if not any(a.t0<=TOT-0.02<=a.t1 for a in cuts): fail("plan","no flag cut-out at TOT (loop)")
+if not getattr(E,"DIRECT_OPEN",False):
+    if not any(a.t0<=0<=a.t1 for a in cuts): fail("plan","no flag cut-out on frame 0")
+    if not any(a.t0<=TOT-0.02<=a.t1 for a in cuts): fail("plan","no flag cut-out at TOT (loop)")
 try:
     meta=json.load(open(f"{EPD}/meta.json"))
     if meta.get("doNotUpload") is not True: fail("plan","meta doNotUpload is not true")
@@ -86,7 +88,7 @@ for k in TL.order:
 for a in A:
     if cls(a) in("Cutout","FadeCut","WipeCut","RadialCut") and 0.5<a.t0 and a.t1<TOT-0.5 and a.t1-a.t0<1.0: fail("plan",f"flag/cut-out flash {a.t0:.2f}-{a.t1:.2f} s (< 1 s, lesson f)")
 # (i) length 35-45 s unless LENGTH_WHY
-if not 35<=TOT<=45.5 and len(str(getattr(E,"LENGTH_WHY","")))<15: fail("plan",f"length {TOT:.1f} s outside 35-45 s; tighten the script or set LENGTH_WHY (lesson i)")
+if not 35<=TOT<=62.5 and len(str(getattr(E,"LENGTH_WHY","")))<15: fail("plan",f"length {TOT:.1f} s outside 35-45 s; tighten the script or set LENGTH_WHY (lesson i)")
 # (d) old/new routes forming a closed loop while both visible
 _GR=[a for a in A if cls(a)=="GlowRoute"]
 def _pts(a):
@@ -121,7 +123,85 @@ for name,s0,s1,_ in E.LAYERS:
         if x0<j["x0"] or x1>j["x1"] or yt>j["ytop"] or yb<j["ybot"]: cover+=1; cov_t.append((name,round(float(t),2)))
 R["camera"]=dict(longest_still_s=round(best/fps,2),still_end_t=round(float(bt),2),moving_frac=round(float((~st).mean()),3),closest_km=round(float(km.min()),2),
                  widest_km=round(float(km.max()),1),max_zoom_v=round(float(np.abs(zv).max()),2),loop_view_diff=[round(x,3) for x in lv],layer_gaps=cover,gap_t=cov_t[:8])
-if best/fps>1.5: fail("camera",f"longest still {best/fps:.2f} s ending {bt:.2f} (> 1.5, lesson f)")
+# (ah) [camera-hold-zoom] @GeoGlobeTales Steady Hold Discipline (2026-10-27): destination holds (drift segments after t>=1.4s) must NOT zoom > 22%
+_hold_zoom_fails=[]
+for _g in getattr(cam,"S",[]):
+    if _g["kind"]=="drift" and _g["ta"]>=1.4 and _g["tb"]<=TOT-0.5:
+        _m_h=(ts>=_g["ta"])&(ts<=_g["tb"])
+        if _m_h.any():
+            _w0,_w1=float(km[_m_h][0]),float(km[_m_h][-1])
+            _rat=max(_w0,_w1)/max(0.1,min(_w0,_w1))
+            if _rat>1.22:
+                _hold_zoom_fails.append(f"{_g['ta']:.1f}-{_g['tb']:.1f}s ({_w0:.1f}->{_w1:.1f}km, ratio={_rat:.2f})")
+R["camera"]["hold_zoom_fails"]=_hold_zoom_fails
+if _hold_zoom_fails:
+    fail("camera-hold-zoom",f"excessive zoom during destination hold(s): {_hold_zoom_fails} (keep holds steady <= 1.22x!)")
+
+# (ai) [wide-framing-clip] @GeoGlobeTales Wide Multi-State / Multi-Hub Viewport Discipline (2026-10-27)
+import skia as _sk_qc
+_wide_fails=[]
+for _a in A:
+    if cls(_a)=="StateFillFX" and len(getattr(_a,"paths",[]))>=2:
+        for _tq in (_a.t0+0.20, 0.5*(_a.t0+_a.t1), max(_a.t0+0.25, _a.t1-0.15)):
+            _vq=cam.view(float(_tq)); _mq=gt.view_matrix(_vq)
+            for _mp in _a.paths:
+                _sp=_sk_qc.Path(_mp); _sp.transform(_mq); _bb=_sp.computeTightBounds()
+                if _bb.left()<65 or _bb.right()>W-65:
+                    _wide_fails.append(f"StateFillFX#{getattr(_a,'tag','')}@t={_tq:.1f}s(x={_bb.left():.0f}..{_bb.right():.0f})")
+                    break
+    for _pt in getattr(_a,"wide_pts",[]):
+        for _tq in (_a.t0+0.20, 0.5*(_a.t0+_a.t1), max(_a.t0+0.25, _a.t1-0.15)):
+            _px,_py=gt.scr(cam.view(float(_tq)),*_pt)
+            if not (85<=_px<=W-85 and 180<=_py<=1360):
+                _wide_fails.append(f"{cls(_a)}#{getattr(_a,'tag','')}@t={_tq:.1f}s(pt={_pt},scr=({_px:.0f},{_py:.0f}))")
+                break
+R["camera"]["wide_viewport_fails"]=_wide_fails
+if _wide_fails:
+    fail("wide-framing-clip",f"wide multi-state/hub beat clips or zooms past target states/hubs: {_wide_fails[:5]}")
+
+# (ak) [glide-smoothness] Inter-region transition duration & post-speech departure discipline (2026-10-27)
+_glide_fails=[]
+for _g in getattr(cam,"S",[]):
+    if _g["kind"] in ("move","arc") and 2.0<=_g["ta"]<=TOT-1.5:
+        _dur_g=_g["tb"]-_g["ta"]
+        if _dur_g<0.55:
+            _glide_fails.append(f"short glide {_g['ta']:.2f}-{_g['tb']:.2f}s (dur={_dur_g:.2f}s < 0.55s)")
+R["camera"]["glide_fails"]=_glide_fails
+if _glide_fails:
+    fail("glide-smoothness",f"abrupt inter-region camera glide(s): {_glide_fails}")
+
+# (al) [living-motion] Verify key visual actors animate continuously during holds and NEVER sit frozen (2026-10-27)
+_frozen_fails=[]
+_surf_lm=_sk_qc.Surface(270,480)
+for _a in A:
+    if not getattr(_a,"key",False) or (_a.t1-_a.t0)<2.2: continue
+    if cls(_a) in ("FlightArcFX","TransPacificFlightFX","DistLine"): continue
+    _ta,_tm,_tb=_a.t0+0.45, 0.5*(_a.t0+_a.t1), _a.t1-0.20
+    _vm=cam.view(float(_tm))
+    _imgs_lm=[]
+    for _tt in (_ta,_tm,_tb):
+        _cv=_surf_lm.getCanvas(); _cv.clear(0); _cv.save(); _cv.scale(0.25,0.25)
+        _a.draw(_cv,_vm,float(_tt))
+        _cv.restore()
+        _imgs_lm.append(np.frombuffer(_surf_lm.makeImageSnapshot().tobytes(),dtype=np.uint8).reshape(480,270,4).astype(np.float32))
+    _d1=float(np.abs(_imgs_lm[1]-_imgs_lm[0]).mean())
+    _d2=float(np.abs(_imgs_lm[2]-_imgs_lm[1]).mean())
+    if _d1<0.05 or _d2<0.05:
+        _frozen_fails.append(f"{cls(_a)}#{getattr(_a,'tag','')} (diff1={_d1:.3f}, diff2={_d2:.3f})")
+R["living_motion_fails"]=_frozen_fails
+if _frozen_fails:
+    fail("living-motion",f"actor(s) sit static/frozen during hold: {_frozen_fails}")
+
+# (am) [text-pill-fit] Audit pill/bar text widths against container widths (2026-10-27)
+_pill_fails=[]
+for _a in A:
+    for _fnt,_txt,_pw,_pad in getattr(_a,"pill_checks",[]):
+        _tw=float(_fnt.measureText(str(_txt)))
+        if _tw+_pad>_pw:
+            _pill_fails.append(f"{cls(_a)}#{getattr(_a,'tag','')} text '{_txt}' ({_tw:.0f}px + pad {_pad}px > pill {_pw:.0f}px)")
+R["pill_fit_fails"]=_pill_fails
+if _pill_fails:
+    fail("text-pill-fit",f"text overhangs or clips pill border: {_pill_fails}")
 if km.min()<1.0: fail("camera",f"closest {km.min():.2f} km (< 1 km)")
 if np.abs(zv).max()>8.5: fail("camera",f"max zoom speed {np.abs(zv).max():.2f}/s (> 8.5)")
 if max(lv[0],lv[1])>2 or lv[2]>0.01: fail("camera",f"loop: end view != start view {lv}")

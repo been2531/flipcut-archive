@@ -1,74 +1,85 @@
 {
  "plan": {
-  "total": 45.092,
+  "total": 63.072,
   "first_word": 0.0,
-  "wpm": 201,
-  "tail": 1.85,
+  "wpm": 142,
+  "tail": 1.95,
   "lines": 11,
   "words": 145
  },
  "camera": {
-  "longest_still_s": 1.0,
-  "still_end_t": 20.07,
-  "moving_frac": 0.871,
-  "closest_km": 5.2,
-  "widest_km": 3400.0,
-  "max_zoom_v": 6.41,
+  "longest_still_s": 12.13,
+  "still_end_t": 60.23,
+  "moving_frac": 0.231,
+  "closest_km": 5.3,
+  "widest_km": 5750.0,
+  "max_zoom_v": 8.14,
   "loop_view_diff": [
-   0.001,
-   0.001,
+   0.0,
+   0.0,
    0.0
   ],
-  "layer_gaps": 1619,
+  "layer_gaps": 3857,
   "gap_t": [
    [
-    "chi11_hr",
-    33.7
+    "chi8_hr",
+    46.4
    ],
    [
-    "chi11_hr",
-    33.73
+    "chi8_hr",
+    46.43
    ],
    [
-    "chi11_hr",
-    33.77
+    "chi8_hr",
+    46.47
    ],
    [
-    "chi11_hr",
-    33.8
+    "chi8_hr",
+    46.5
    ],
    [
-    "chi11_hr",
-    33.83
+    "chi8_hr",
+    46.53
    ],
    [
-    "chi11_hr",
-    33.87
+    "chi8_hr",
+    46.57
    ],
    [
-    "chi11_hr",
-    33.9
+    "chi8_hr",
+    46.6
    ],
    [
-    "chi11_hr",
-    33.93
+    "chi8_hr",
+    46.63
    ]
   ],
+  "hold_zoom_fails": [],
+  "wide_viewport_fails": [],
+  "glide_fails": [],
   "cover_ok": [
    "chi11_hr",
    "chi15_hr",
+   "chi8_hr",
    "linc15_hr",
    "mt11_hr",
+   "mt8_hr",
    "nam6",
    "slc12_hr",
-   "sv11_hr"
+   "sv11_hr",
+   "west8_hr"
   ],
   "partial_plate_edges": 0,
   "ballistic_fails": []
  },
+ "living_motion_fails": [],
+ "pill_fit_fails": [],
  "clouds": {
   "world4": 20.14,
   "nam6": 2.95,
+  "chi8_hr": 0.0,
+  "west8_hr": 0.5,
+  "mt8_hr": 0.0,
   "chi11_hr": 0.0,
   "mt11_hr": 0.04,
   "sv11_hr": 0.0,
@@ -89,18 +100,18 @@
  "weather_fx": [],
  "track": "mystery",
  "key_px": {
-  "ParcelIncidentFX#case1": 230.0,
-  "PoliceCarConvoyFX#chi_police": 189.0,
-  "Nationwide16WebFX#cases16": 280.0,
-  "MailHubEnvelopesFX#hubs": 240.0,
-  "FBITriangulationFX#web": 260.0,
-  "ManifestoPairFX#match": 320.0,
-  "MontanaRaidFX#cabin_bp": 280.0,
-  "PoliceCarConvoyFX#mt_police": 189.0
+  "ParcelIncidentFX#case1": 310.0,
+  "PoliceCarConvoyFX#chi_police": 195.0,
+  "Nationwide16WebFX#cases16": 380.0,
+  "MailHubEnvelopesFX#hubs": 300.0,
+  "FBITriangulationFX#web": 340.0,
+  "ManifestoPairFX#match": 440.0,
+  "MontanaRaidFX#cabin_bp": 360.0,
+  "PoliceCarConvoyFX#mt_police": 195.0
  },
  "empty_beat": {
-  "longest_s": 0.15,
-  "end_t": 12.5
+  "longest_s": 0,
+  "end_t": 0
  },
  "deep_ocean_still": {
   "longest_s": 0,
@@ -111,28 +122,30 @@
   [
    "nvidia-story",
    {
-    "center": 0.741,
-    "logk": 0.357,
+    "center": 0.596,
+    "logk": 0.382,
     "same_zoom": true,
-    "pan_diff": 165.3
+    "pan_diff": 165.0
    }
   ],
   [
    "ai-story",
    {
-    "center": 0.934,
-    "logk": 0.116,
+    "center": 0.915,
+    "logk": 0.222,
     "same_zoom": true,
-    "pan_diff": 29.8
+    "pan_diff": 30.1
    }
   ]
  ],
  "layout": {
-  "frames": 450,
+  "frames": 630,
   "layout_flags": 0,
-  "icon_share": 0.457,
-  "icon_secs": "......xxxxxxx.............xxxxxxx...xxxxxxx...",
+  "icon_share": 0.484,
+  "icon_secs": ".......xxxxxxxxxxx..................xxxxxxxxxx.....xxxxxxxxxx...",
   "groups_per_10s": [
+   0,
+   0,
    0,
    0,
    0,
@@ -145,32 +158,32 @@
    [
     "UNITED STATES",
     -1.0,
-    0.75
+    0.95
    ],
    [
     "UNITED STATES",
-    43.94,
-    46.09
+    61.92,
+    64.07
    ],
    [
     "Chicago",
-    7.53,
-    8.46
+    10.08,
+    11.13
    ],
    [
     "Salt Lake City",
-    13.85,
-    15.95
+    19.92,
+    22.83
    ],
    [
     "SF Bay Area",
-    15.04,
-    15.95
+    21.44,
+    22.83
    ],
    [
     "Lincoln, Montana",
-    34.79,
-    35.67
+    49.31,
+    50.58
    ]
   ]
  },
@@ -197,10 +210,10 @@
  "semantics": {
   "declared": 10,
   "kinds": {
+   "prop": 0,
    "label": 6,
    "graphic": 0,
    "badge": 0,
-   "prop": 0,
    "number": 4
   }
  },

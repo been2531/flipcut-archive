@@ -1,59 +1,62 @@
 {
  "plan": {
-  "total": 42.037,
+  "total": 57.731,
   "first_word": 0.0,
-  "wpm": 187,
-  "tail": 2.0,
+  "wpm": 135,
+  "tail": 2.2,
   "lines": 10,
   "words": 125
  },
  "camera": {
-  "longest_still_s": 1.5,
-  "still_end_t": 10.8,
-  "moving_frac": 0.91,
-  "closest_km": 5.5,
-  "widest_km": 3500.0,
-  "max_zoom_v": 7.51,
+  "longest_still_s": 8.9,
+  "still_end_t": 42.8,
+  "moving_frac": 0.37,
+  "closest_km": 6.2,
+  "widest_km": 5650.0,
+  "max_zoom_v": 8.14,
   "loop_view_diff": [
    0.0,
    0.0,
    0.0
   ],
-  "layer_gaps": 5360,
+  "layer_gaps": 15136,
   "gap_t": [
    [
     "nam6",
-    14.57
+    18.93
    ],
    [
     "nam6",
-    14.6
+    18.97
    ],
    [
     "nam6",
-    14.63
+    19.0
    ],
    [
     "nam6",
-    14.67
+    19.03
    ],
    [
     "nam6",
-    14.7
+    19.07
    ],
    [
     "nam6",
-    14.73
+    19.1
    ],
    [
     "nam6",
-    14.77
+    19.13
    ],
    [
     "nam6",
-    14.8
+    19.17
    ]
   ],
+  "hold_zoom_fails": [],
+  "wide_viewport_fails": [],
+  "glide_fails": [],
   "cover_ok": [
    "abi14_hr",
    "asia6",
@@ -64,18 +67,29 @@
    "lon15_hr",
    "nam6",
    "nh11_hr",
+   "nh8_hr",
+   "seoul15_hr",
    "seoul_s2_12",
    "sf15_hr",
-   "sv11_hr"
+   "sv11_hr",
+   "tx8_hr",
+   "uk8_hr",
+   "west8_hr"
   ],
   "partial_plate_edges": 0,
   "ballistic_fails": []
  },
+ "living_motion_fails": [],
+ "pill_fit_fails": [],
  "clouds": {
   "world4": 20.14,
   "nam6": 2.95,
   "europe6": 0.08,
   "asia6": 0.0,
+  "nh8_hr": 0.0,
+  "uk8_hr": 0.0,
+  "west8_hr": 0.5,
+  "tx8_hr": 0.0,
   "kor9": 0.0,
   "nh11_hr": 0.0,
   "lon11_hr": 0.0,
@@ -98,6 +112,11 @@
    "lap_var_p85": 25630.5,
    "edge_grad_p85": 48.09
   },
+  "seoul15_hr": {
+   "z": 15,
+   "lap_var_p85": 35494.1,
+   "edge_grad_p85": 55.2
+  },
   "sf15_hr": {
    "z": 14,
    "lap_var_p85": 26902.2,
@@ -107,19 +126,21 @@
  "weather_fx": [],
  "track": "ai",
  "key_px": {
-  "DartmouthWorkshopFX#scientists": 260.0,
-  "FlightArcFX#to_lon": 180.0,
-  "DeepMindNeuralTreeFX#dmtree": 250.0,
-  "FlightArcFX#to_seoul": 180.0,
-  "GoBoardFX#go_seoul": 260.0,
-  "FlightArcFX#to_sf": 180.0,
-  "ChatPromptFX#chat": 260.0,
-  "FlightArcFX#to_abi": 180.0,
-  "DataCenterFX#dc": 260.0
+  "DartmouthWorkshopFX#scientists": 340.0,
+  "LabNetworkFX#labs": 400.0,
+  "FlightArcFX#to_lon": 220.0,
+  "DeepMindNeuralTreeFX#dmtree": 350.0,
+  "FlightArcFX#to_seoul": 220.0,
+  "GoBoardFX#go_seoul": 350.0,
+  "FlightArcFX#to_sf": 220.0,
+  "ChatPromptFX#chat": 370.0,
+  "FlightArcFX#to_abi": 220.0,
+  "DataCenterFX#dc": 350.0,
+  "FlightArcFX#to_dart_end": 220.0
  },
  "empty_beat": {
-  "longest_s": 0.4,
-  "end_t": 11.5
+  "longest_s": 0,
+  "end_t": 0
  },
  "deep_ocean_still": {
   "longest_s": 0,
@@ -130,28 +151,29 @@
   [
    "nvidia-story",
    {
-    "center": 1.403,
-    "logk": 0.29,
+    "center": 2.429,
+    "logk": 1.996,
     "same_zoom": true,
-    "pan_diff": 164.9
+    "pan_diff": 12.9
    }
   ],
   [
    "unabomber-mystery",
    {
-    "center": 0.935,
-    "logk": 0.121,
+    "center": 1.998,
+    "logk": 1.648,
     "same_zoom": true,
-    "pan_diff": 29.8
+    "pan_diff": 152.5
    }
   ]
  ],
  "layout": {
-  "frames": 420,
+  "frames": 577,
   "layout_flags": 0,
-  "icon_share": 0.512,
-  "icon_secs": ".......xxxxx...xxxxxxxx...xxxxx..xxxx......",
+  "icon_share": 0.517,
+  "icon_secs": ".........xxxxx.xxxx..xxxx..xxxxx.....xxxxxx..xxxxxx.......",
   "groups_per_10s": [
+   0,
    0,
    0,
    0,
@@ -162,39 +184,39 @@
   "d_on_median": 0.04,
   "labels": [
    [
-    "UNITED STATES",
+    "NEW HAMPSHIRE",
     -1.0,
-    0.8
-   ],
-   [
-    "UNITED STATES",
-    40.89,
-    43.04
+    1.4
    ],
    [
     "Dartmouth College",
-    4.32,
-    5.65
+    5.37,
+    7.02
    ],
    [
     "London",
-    16.32,
-    16.97
+    21.49,
+    24.46
    ],
    [
     "Seoul",
-    19.57,
-    21.19
+    27.38,
+    29.03
    ],
    [
     "San Francisco",
-    23.95,
-    28.23
+    34.04,
+    39.15
    ],
    [
     "Abilene, Texas",
-    31.89,
-    36.14
+    45.23,
+    50.47
+   ],
+   [
+    "NEW HAMPSHIRE",
+    56.48,
+    58.73
    ]
   ]
  },
@@ -222,10 +244,10 @@
   "declared": 11,
   "kinds": {
    "prop": 0,
-   "number": 4,
-   "badge": 0,
+   "label": 7,
    "graphic": 0,
-   "label": 7
+   "badge": 0,
+   "number": 4
   }
  },
  "fails": []

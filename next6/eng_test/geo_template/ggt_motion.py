@@ -172,25 +172,32 @@ def _bump(u,rise=0.4):
     zero value, slope and curvature at both ends -> no acceleration step, no jerk spike at the move boundaries"""
     u=np.clip(u,0,1); return 280*u**3*(1-u)**4
 class EaseCam:
-    """one continuous camera through views (mview tuples). segs=[(ta,tb,view_b,kind)] contiguous in time, kind 'move' | 'drift'.
-    Path inside a segment = M.lerpview (zoom about the fixed point). Progress along the segment follows a cubic Hermite in the
-    path metric (|d ln s| + pan in frame widths) with continuous boundary speeds: at a boundary the speed is the adjacent drift
-    speed when the direction continues, 0 when it reverses (the camera eases to a turn, never jumps); 'move' segments add an
-    asymmetric minimum-jerk bump (peak at rise=0.42 of the move, GGT median 0.37-0.44). Loops (last boundary = first)."""
+    """one continuous camera through views (mview tuples). segs=[(ta,tb,view_b,kind)] contiguous in time,
+    kind = 'move' | 'drift' | ('arc', w_mid_km).
+    When kind is ('arc', w_mid_km), the camera flies from va to vb in a single unbroken bell-curve zoom + minimum-jerk S-curve pan
+    peaking at view width w_mid_km at u=0.5 with ZERO mid-ocean stop and ZERO whip-pan!"""
     def __init__(s,v0,segs,loop=True,rise=0.42):
         s.v0=v0; s.segs=segs; s.loop=loop; s.rise=rise
     def bind(s,tl):
         V=[s.v0]; s.S=[]
         for ta,tb,vb,kind in s.segs:
             ta=gt.T(ta,tl); tb=gt.T(tb,tl); va=V[-1]; V.append(vb)
-            dz=math.log(vb[2]/va[2]); dp=math.hypot(vb[0]-va[0],vb[1]-va[1])*min(va[2],vb[2])/W
-            d=abs(dz)+dp; dirv=np.array([dz,(vb[0]-va[0])*min(va[2],vb[2])/W,(vb[1]-va[1])*min(va[2],vb[2])/W]); dirv=dirv/(np.linalg.norm(dirv)+1e-12)
-            s.S.append(dict(ta=ta,tb=tb,va=va,vb=vb,d=max(d,1e-6),kind=kind,dir=dirv))
+            arc_s = None
+            if isinstance(kind, (tuple, list)) and len(kind)==2 and kind[0]=="arc":
+                lat_m = 0.5*(math.degrees(2*math.atan(math.exp(va[1]))-math.pi/2) + math.degrees(2*math.atan(math.exp(vb[1]))-math.pi/2))
+                arc_s = W*6371.0*math.cos(math.radians(lat_m))/float(kind[1])
+                kind_str = "arc"
+            else:
+                kind_str = str(kind)
+            dz=math.log(vb[2]/va[2]); dp=math.hypot(((vb[0]-va[0]+math.pi)%(2*math.pi))-math.pi,vb[1]-va[1])*min(va[2],vb[2])/W
+            d=abs(dz)+dp; dirv=np.array([dz,(((vb[0]-va[0]+math.pi)%(2*math.pi))-math.pi)*min(va[2],vb[2])/W,(vb[1]-va[1])*min(va[2],vb[2])/W]); dirv=dirv/(np.linalg.norm(dirv)+1e-12)
+            s.S.append(dict(ta=ta,tb=tb,va=va,vb=vb,d=max(d,1e-6),kind=kind_str,arc_s=arc_s,dir=dirv))
         for a,b in zip(s.S,s.S[1:]): assert abs(a["tb"]-b["ta"])<1e-6,(a["tb"],b["ta"])
         n=len(s.S); s.TOT=s.S[-1]["tb"]
         sp=lambda g:g["d"]/(g["tb"]-g["ta"])
         def bspeed(a,b):
-            if float(a["dir"]@b["dir"])<0.2: return 0.0                     # reversal / sharp turn: ease through zero
+            if a["kind"]=="arc" or b["kind"]=="arc": return 0.0
+            if float(a["dir"]@b["dir"])<0.2: return 0.0
             cand=[sp(g) for g in (a,b) if g["kind"]=="drift"]
             return min(cand) if cand else 0.6*min(sp(a),sp(b))
         for i,g in enumerate(s.S):
@@ -210,10 +217,25 @@ class EaseCam:
         t=clamp(t,0,s.TOT)
         for g in s.S:
             if t<=g["tb"]+1e-9:
-                u=clamp((t-g["ta"])/(g["tb"]-g["ta"])); return g,clamp(s._D(g,u)/g["d"])
+                u=clamp((t-g["ta"])/(g["tb"]-g["ta"]))
+                if g["kind"]=="arc": return g,u
+                return g,clamp(s._D(g,u)/g["d"])
         return s.S[-1],1.0
     def view(s,t):
-        g,p=s.prog(t); return M.lerpview(g["va"],g["vb"],p)
+        g,p=s.prog(t)
+        if g["kind"]=="arc":
+            va,vb,sm=g["va"],g["vb"],g["arc_s"]
+            u=p
+            # Smooth minimum-jerk S-curve pan (zero velocity at endpoints, smooth constant glide across mid-ocean!)
+            w=(u**4)*(35.0-84.0*u+70.0*u*u-20.0*u*u*u)
+            dx=((vb[0]-va[0]+math.pi)%(2*math.pi))-math.pi
+            cx=((va[0]+dx*w+math.pi)%(2*math.pi))-math.pi
+            cy=va[1]+(vb[1]-va[1])*w
+            # Smooth bell-curve altitude in log-scale peaking at sm at u=0.5
+            bell=math.sin(math.pi*u)**1.12
+            lns=(1.0-bell)*((1.0-w)*math.log(va[2])+w*math.log(vb[2]))+bell*math.log(sm)
+            return (cx,cy,math.exp(lns))
+        return M.lerpview(g["va"],g["vb"],p)
     def style(s,t): return [("sat",1.0)]
     def cuts(s): return []
 # ================================================================ GGT big place-name label (playbook K, measured 2026-10-22)

@@ -7,3 +7,6 @@ file '/workspace/next6/eng_test/country/unabomber-mystery/ggt/build_ggt/parts/p0
 file '/workspace/next6/eng_test/country/unabomber-mystery/ggt/build_ggt/parts/p06.mp4'
 file '/workspace/next6/eng_test/country/unabomber-mystery/ggt/build_ggt/parts/p07.mp4'
 file '/workspace/next6/eng_test/country/unabomber-mystery/ggt/build_ggt/parts/p08.mp4'
+file '/workspace/next6/eng_test/country/unabomber-mystery/ggt/build_ggt/parts/p09.mp4'
+file '/workspace/next6/eng_test/country/unabomber-mystery/ggt/build_ggt/parts/p10.mp4'
+file '/workspace/next6/eng_test/country/unabomber-mystery/ggt/build_ggt/parts/p11.mp4'
