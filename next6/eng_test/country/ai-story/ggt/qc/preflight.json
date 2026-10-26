@@ -107,15 +107,15 @@
  "weather_fx": [],
  "track": "ai",
  "key_px": {
-  "DartmouthWorkshopFX#scientists": 260.0,
-  "FlightArcFX#to_lon": 140.0,
-  "DeepMindNeuralTreeFX#dmtree": 250.0,
-  "FlightArcFX#to_seoul": 140.0,
-  "GoBoardFX#go_seoul": 235.0,
-  "FlightArcFX#to_sf": 140.0,
-  "ChatPromptFX#chat": 280.0,
-  "FlightArcFX#to_abi": 140.0,
-  "DataCenterFX#dc": 260.0
+  "DartmouthWorkshopFX#scientists": 380.0,
+  "FlightArcFX#to_lon": 180.0,
+  "DeepMindNeuralTreeFX#dmtree": 380.0,
+  "FlightArcFX#to_seoul": 180.0,
+  "GoBoardFX#go_seoul": 390.0,
+  "FlightArcFX#to_sf": 180.0,
+  "ChatPromptFX#chat": 400.0,
+  "FlightArcFX#to_abi": 180.0,
+  "DataCenterFX#dc": 400.0
  },
  "empty_beat": {
   "longest_s": 0.4,
@@ -149,8 +149,8 @@
  "layout": {
   "frames": 420,
   "layout_flags": 0,
-  "icon_share": 0.488,
-  "icon_secs": ".......xxxxx....xxxxxxx...xxxxx..xxxx......",
+  "icon_share": 0.512,
+  "icon_secs": ".......xxxxx...xxxxxxxx...xxxxx..xxxx......",
   "groups_per_10s": [
    0,
    0,
@@ -221,11 +221,11 @@
  "semantics": {
   "declared": 11,
   "kinds": {
+   "number": 4,
    "graphic": 0,
    "label": 7,
    "badge": 0,
-   "prop": 0,
-   "number": 4
+   "prop": 0
   }
  },
  "fails": []

@@ -156,3 +156,4 @@ GGT 연속 카메라 위성지도 포맷을 아래 5대 트랙으로 확장하�
   - 모든 썸네일 상단 제목과 지도 라벨(외곽선·그림자 포함)은 반드시 **`SAFE_BOX = (x: 110..970, y: 220..1540)`** 안쪽에 배치해야 하며(`compose.py` `y0 >= 245`, `max_w <= 790`), `preflight.py`가 `thumb_<slug>_layout.json`으로 자동 검증합니다.
 | af | 대륙/해양 간 이동(`D > 500 km`) 시 최소 `0.45 * min(D, 6000 km)` 폭으로 줌아웃하여 출발·도착지와 연결 궤적이 함께 보이게 하고 전환 구간 모션블러 제거 | preflight `[camera] ballistic_fails` |
 | ag | 맞춤 그래픽/콜아웃 카드는 실제 건물 윤곽(`HeroFocus`)이나 `CountryLabel` 화살표를 가리지 않도록 아래쪽(`dy = +175..+230 px`)으로 오프셋하고 지시선(leader line)으로 연결 | preflight `[place] callout_offset` |
+| ah | 미스터리·수사·기업·AI 트랙은 평면 도형 대신 `cinema_fx.py`의 다크 스포트라이트(`CinemaSpotlightFX`, Firefly Cartography 방식 주변부 감광·채도 억제 + 핵심 구역 스포트라이트)와 740–850px 대구경 입체 그래픽(마닐라 사건 파일, 폴라로이드, 폴리스라인 테이프, 3D 압정+처지는 붉은 실, 타임라인 스크럽 바, 신문·편지 하이라이터 비교, 3D 바둑판, 300mm EUV 웨이퍼·벤치마크 HUD) 필수 | `cinema_fx.py` + 스틸 시트 검수 |

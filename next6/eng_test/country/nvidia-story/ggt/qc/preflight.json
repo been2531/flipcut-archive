@@ -93,12 +93,12 @@
  "weather_fx": [],
  "track": "company",
  "key_px": {
-  "DinerBoothFX#sketch": 250.0,
-  "CPUvsGPUFX#gpu": 280.0,
-  "TransPacificFlightFX#pac_out": 140.0,
-  "WaferFabFX#wafer": 240.0,
-  "TransPacificFlightFX#pac_back": 140.0,
-  "HQCampusFX#hq_tri": 151.5
+  "DinerBoothFX#sketch": 380.0,
+  "CPUvsGPUFX#gpu": 410.0,
+  "TransPacificFlightFX#pac_out": 280.0,
+  "WaferFabFX#wafer": 390.0,
+  "TransPacificFlightFX#pac_back": 280.0,
+  "HQCampusFX#hq_tri": 360.0
  },
  "empty_beat": {
   "longest_s": 0,
@@ -197,8 +197,8 @@
    "label": 5,
    "badge": 0,
    "graphic": 0,
-   "prop": 0,
-   "number": 3
+   "number": 3,
+   "prop": 0
   }
  },
  "fails": []

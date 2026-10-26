@@ -1,27 +1,32 @@
-"""unabomber-mystery — GGT map build t3 (2026-10-26 KST), ~45.0 s, Track 3: Mystery Cases + Map.
-Fixes all visual & transition issues identified on the 6-panel still review:
-1. Full 16-incident nationwide view in L03: camera pulls out to full contiguous US (w = 3,400 km centered at -97.5W 39.5N) and drops
-   all 16 numbered forensic evidence tags (#1..#16) connected by red investigation strings across Illinois, Utah, California, Michigan,
-   Connecticut, New Jersey, Washington D.C., etc.
-2. Both Western postmark hubs visible together in L04: zooms into Salt Lake City first, then widens to Western US (V(-116.8, 39.5, 1150))
-   showing BOTH 'Salt Lake City' and 'SF Bay Area' labels above + offset circular postal cancellation stamps ('POSTMARK · SLC UT' and
-   'POSTMARK · OAKLAND CA') below with zero arrow collisions.
-3. Explicit famous linguistic clue in L07-L08 ManifestoMatchFX: renders the actual highlighted phrase '"eat your cake and have it too"'
-   inside the yellow highlighter strips on both the '1995 MANIFESTO' and 'BROTHER\'S LETTER' cards + 'LINGUISTIC MATCH' bridge.
-4. Semi-transparent CabinBlueprintFX in L10 (Lincoln, Montana): roof fill alpha=0.22 so the real Montana forest clearing shows underneath,
-   plus explicit '4 m' and '3 m' dimension callouts and a 'NO ELECTRICITY · NO WATER' forensic tag below."""
+"""unabomber-mystery — GGT map build t4 (2026-10-26 KST), ~45.0 s, Track 3: Mystery Cases + Map.
+Upgraded with cinema_fx.py True-Crime / OSINT Documentary Visuals (Johnny Harris / Lemmino / Gone Girls / Velements Evidence Board style):
+- Dark Noir Spotlight map grading (CinemaSpotlightFX mode='noir') during investigative beats so evidence boards, red strings, and
+  spotlit buildings pop with dramatic contrast.
+- Beat 1 (L02 Chicago 1978): 3D red pushpin on Northwestern Univ roof + 760px tactile manila FBI Case File Dossier card with
+  yellow-and-black 'CRIME SCENE · DO NOT CROSS' hazard tape, wooden parcel schematic, and 'EVIDENCE #01' rubber stamp.
+- Beat 2 (L03 Nationwide 16 Incidents): 16 3D red pushpins + manila evidence tags (#01..#16) connected by sagging catenary red yarn
+  detective strings + crimson heatmap clusters + 820px documentary Timeline Year Scrub Bar (1978 -> 1995, '16 TARGETS · 17 YEARS').
+- Beat 3 (L04 Western Postmark Hubs): Twin spotlights on SF Bay Area & Salt Lake City + two 395px tactile parchment envelope cards
+  with authentic double-ring U.S.P.S. cancellation stamps, wavy killer bars, and postage marks.
+- Beat 4 (L05-L06 Forensic Triangulation): 3 overlapping probability sector cones (Venn triangulation fans) converging on the
+  Northern Rockies + 760px OSINT Geographic Profiling HUD & pulsing '?' radar scope.
+- Beat 5 (L07-L08 1995 Linguistic Match): 850px tactile split document comparison — tilted Washington Post newsprint page vs
+  paperclipped family archive letter with paper grain, yellow highlighter strips reading '"eat your cake and have it too"',
+  red yarn link, and 'LINGUISTIC MATCH · 99.9%' forensic stamp.
+- Beat 6 (L09-L10 Lincoln, Montana Cabin): Tactical OSINT reticle + semi-transparent 4m x 3m clearing footprint + 780px Architectural
+  Blueprint card with a 3D isometric wireframe cutaway of the pitched-roof cabin and '[NO ELECTRICITY] · [NO RUNNING WATER]' badges."""
 import sys,os,json,math,numpy as np
 sys.path.insert(0,"/workspace/next6/eng_test/geo_template")
-import ggt_fx as FX, usflag
+import ggt_fx as FX, cinema_fx as CFX, usflag
 import gt, ggt_kit as K, props as PR, skia, icons_hf, ggt_kit2 as K2, ggt_motion as GM
 HERE=os.path.dirname(os.path.abspath(__file__)); EPD=os.path.dirname(HERE)
 K.make_lut_grade("ggt2","ggt","/workspace/next6/eng_test/research1021/replica/fit/lut_ggt2.json"); gt.M.set_grade("ggt2")
 gt.M.set_preclean(dict(chroma=4.0,sea=0.008,sea_px=40,dither=0.5,land_destripe=0.85,land_src="bmng",land_match=1.0,land_detail=1.0))
-from gt import M,Cutout,run,W,H
+from gt import M,Cutout,run,W,H,clamp
 from epkit import Timeline
 icons_hf.enable(); icons_hf.enable_lib()
 K.set_captions("ggt")
-for n in ("FadeCut","WipeCut","HeroFocus","NeonTerr","GlowRoute","DistLine","CaseMarkerFX","PostmarkHubFX","ForensicWebFX","ManifestoMatchFX","CabinBlueprintFX"):
+for n in ("FadeCut","WipeCut","HeroFocus","NeonTerr","GlowRoute","DistLine","CinemaSpotlightFX","ChicagoDossierFX","CaseBoard16FX","PostmarkHubFX","ForensicWebFX","ManifestoMatchFX","CabinBlueprintFX"):
     K.ROLL_SHAPES.add(n)
 
 TRACK="mystery"
@@ -43,8 +48,6 @@ SLC=(-111.8910,40.7608)            # Salt Lake City, UT postmark hub
 SF_BAY=(-122.2730,37.8715)         # Berkeley / Oakland / SF Bay Area postmark hub
 LINCOLN=(-112.6817,46.9056)        # Remote cabin site south of Lincoln, Montana
 
-# All 16 historical UNABOM incident locations across the contiguous US (spread so all 16 tags read cleanly on the national map)
-# 16 incidents spread across the contiguous US corridor so all 16 numbered tags (#1..#16) sit inside the 9:16 nationwide view
 CASES_16=[
     (-87.68,42.06),  # #1 Evanston, IL (1978)
     (-89.20,40.50),  # #2 Illinois (1979)
@@ -65,29 +68,26 @@ CASES_16=[
 ]
 
 CHI_RING=[(-87.6780,42.0585),(-87.6725,42.0585),(-87.6725,42.0545),(-87.6780,42.0545),(-87.6780,42.0585)]
-SLC_RING=[(-111.905,40.770),(-111.875,40.770),(-111.875,40.750),(-111.905,40.750),(-111.905,40.770)]
-SF_RING=[(-122.285,37.880),(-122.260,37.880),(-122.260,37.862),(-122.285,37.862),(-122.285,37.880)]
 CABIN_RING=[(-112.6835,46.9068),(-112.6798,46.9068),(-112.6798,46.9044),(-112.6835,46.9044),(-112.6835,46.9068)]
 
 R_E=6371.0
 def hav(p,q):
     la1,la2=math.radians(p[1]),math.radians(q[1]); dl=math.radians(q[0]-p[0])
     return 2*R_E*math.asin(math.sqrt(math.sin((la2-la1)/2)**2+math.cos(la1)*math.cos(la2)*math.sin(dl/2)**2))
-def lerp(p,q,u): return (p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u)
 
 USA_RINGS=[r for r in M.BYISO["USA"]["rings"] if len(r)>400 and np.asarray(r)[:,0].min()>-130]
 def km(k,lat=42.0): return W*6371.0*math.cos(math.radians(lat))/k
 V=lambda lon,lat,k: M.mview(lon,lat,km(k,lat))
 
-# ---------------------------------------------------------------- True Wide-Arc Ballistic Camera (0 plate edges, full US L03 view)
+# ---------------------------------------------------------------- Camera
 U0=V(-110.0,45.5,2600)
 SEGS=[
     (0.0,1.0,V(-98.0,43.5,2100),"move"),                         # sweep ESE from Rockies toward Great Lakes
     (1.0,a("L02",0.7),V(-87.6753,42.0565,16.0),"move"),          # dive into Chicago / Evanston university campus
     (a("L02",0.7),a("L03",0.0),V(-87.6753,42.0565,9.2),"drift"), # L02 May 1978 Chicago
-    (a("L03",0.0),a("L03",2.15),V(-100.0,39.5,3400),"move"),      # L03 pull out to full contiguous US (all 16 tags visible coast-to-coast!)
+    (a("L03",0.0),a("L03",2.15),V(-100.0,39.5,3400),"move"),     # L03 pull out to full contiguous US (all 16 tags visible coast-to-coast!)
     (a("L03",2.15),a("L04",0.0),V(-104.0,39.5,2700),"drift"),
-    (a("L04",0.0),w("L04",7,-0.15),V(-116.5,39.5,1750),"move"),   # L04 zoom to Western US hub view showing BOTH Salt Lake City & SF Bay Area!
+    (a("L04",0.0),w("L04",7,-0.15),V(-116.5,39.5,1750),"move"),  # L04 zoom to Western US hub view showing BOTH Salt Lake City & SF Bay Area!
     (w("L04",7,-0.15),a("L05",0.0),V(-117.2,39.8,1320),"drift"),
     (a("L05",0.0),a("L06",0.0),V(-114.0,41.8,1550),"drift"),     # L05 forensic map web across Western/Mountain US
     (a("L06",0.0),a("L07",0.0),V(-111.5,43.8,1150),"drift"),     # L06 forensic triangulation narrowing on the northern Rockies
@@ -102,7 +102,7 @@ SEGS=[
 ]
 cam=GM.EaseCam(U0,SEGS,loop=True)
 
-# ---------------------------------------------------------------- Bespoke Story Graphics
+# ---------------------------------------------------------------- Bespoke Documentary Graphics
 def _sc(view,p): return gt.scr(view,*p)
 def _path(view,pts,close=False):
     P=[_sc(view,p) for p in pts]; pa=skia.Path(); pa.moveTo(*P[0])
@@ -160,181 +160,354 @@ class DistLine(gt.Actor):
             for dx,dy,c,aa in ((2,3,(0,0,0),0.55),(0,0,(255,255,255),1.0)):
                 cv.drawString(s.txt,mx-tw/2+dx,my+oy+16+dy,s.font,PR.P(c,aa*al*k))
 
-class CaseMarkerFX(gt.Actor):
-    """Bespoke Beat 1 graphic: Yellow forensic crime-scene evidence tent markers (#1..#16) + red investigation string lines."""
-    z=15; qc_kind="region"; phenomenon=True; wake=True; key=True
-    def __init__(s,t0,t1,pts,stagger=0.06,fo=0.35,**kw):
-        super().__init__(t0,t1,**kw); s.tag=kw.get("tag","cases"); s.pts=pts; s.stg=stagger; s.fo=fo
-        s.f_num=skia.Font(K._tf("Fredoka",700),22)
-    def screen_px(s,view,t): return 260.0
+class ChicagoDossierFX(gt.Actor):
+    """Beat 1 (L02): 3D red pushpin on Northwestern Univ roof + 740px tactile manila FBI Case File Dossier card with Crime-Scene tape."""
+    z=16; qc_kind="region"; phenomenon=True; wake=True; key=True
+    callout_offset=(0, 225)
+    def __init__(s,t0,t1,at,fo=0.35,**kw):
+        super().__init__(t0,t1,**kw); s.tag=kw.get("tag","case1"); s.at=at; s.fo=fo
+        s.f_tab=CFX._font("Fredoka",700,20)
+        s.f_ttl=CFX._font("Fredoka",700,26)
+        s.f_sub=CFX._font("Fredoka",600,21)
+    def screen_px(s,view,t): return 320.0
     def draw(s,cv,view,t):
         al=FX._env(t,s.t0,s.t1+s.fo,0.2,s.fo)
         if al<=0.01: return
+        bx,by=_sc(view,s.at); u=FX._ee(gt.clamp((t-s.t0)/0.45))
+        # Pulsing amber crime-scene perimeter ring around the university building
+        for k in range(2):
+            ph=((t-s.t0)*0.85+k*0.5)%1.0; r=38+95*ph
+            cv.drawCircle(bx,by,r,_st((255,190,40),0.6*al*(1-ph),4.5))
+        CFX.draw_pushpin(cv,bx,by,al=al,scale=1.15)
+        cx,cy=W/2,by+s.callout_offset[1]
+        CFX.draw_catenary_string(cv,(bx,by),(cx,cy-105*u),al=al,sag=18.0,w=4.0)
+        # 740px tactile manila FBI Case File folder card
+        W_c,H_c=740*u,210*u
+        cv.save(); cv.translate(cx,cy); cv.rotate(-1.5)
+        rc=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-W_c/2,-H_c/2,W_c,H_c),14,14)
+        cv.drawRRect(rc,PR.P((0,0,0),0.6*al,blur=14))
+        # Folder top tab
+        tab=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-W_c/2+18,-H_c/2-30*u,250*u,38*u),8,8)
+        cv.drawRRect(tab,PR.P((222,206,172),0.96*al)); cv.drawRRect(tab,_st((90,75,52),0.9*al,2.5))
+        cv.save(); cv.clipRRect(rc,doAntiAlias=True)
+        cv.drawImageRect(CFX.paper_tex("manila"),skia.Rect.MakeXYWH(-W_c/2,-H_c/2,W_c,H_c),skia.SamplingOptions(),PR.P((255,255,255),0.97*al))
+        cv.restore()
+        cv.drawRRect(rc,_st((95,78,55),0.95*al,3.5))
+        if u>0.65:
+            CFX._lstr(cv,"FBI CASE FILE #UNABOM",-W_c/2+32,-H_c/2-6,s.f_tab,(40,32,22),al)
+            # Polaroid evidence photo frame on left of folder
+            px0,py0=-W_c/2+26,-H_c/2+22; pw,ph_p=150,158
+            cv.drawRect(skia.Rect.MakeXYWH(px0,py0,pw,ph_p),PR.P((252,250,245),al))
+            cv.drawRect(skia.Rect.MakeXYWH(px0+10,py0+10,pw-20,ph_p-42),PR.P((28,36,48),al))
+            # Wooden parcel box isometric drawing inside polaroid
+            bx_p,by_p=px0+pw/2,py0+66
+            cv.drawRect(skia.Rect.MakeXYWH(bx_p-38,by_p-22,76,44),PR.P((168,118,68),al))
+            cv.drawRect(skia.Rect.MakeXYWH(bx_p-38,by_p-22,76,44),_st((255,220,160),al,2.5))
+            cv.drawLine(bx_p-38,by_p,bx_p+38,by_p,_st((220,40,40),al,2.5))
+            cv.drawLine(bx_p,by_p-22,bx_p,by_p+22,_st((220,40,40),al,2.5))
+            CFX._cstr(cv,"EXHIBIT A · PARCEL",px0+pw/2,py0+ph_p-10,CFX._font("Fredoka",700,15),(30,30,35),al)
+            # Case details text on right of polaroid
+            tx0=px0+pw+24
+            CFX._lstr(cv,"INCIDENT #01 · EVANSTON, IL",tx0,-H_c/2+54,s.f_ttl,(25,28,34),al)
+            CFX._lstr(cv,"LOC: NORTHWESTERN UNIV. ENGINEERING",tx0,-H_c/2+92,s.f_sub,(55,60,70),al)
+            CFX._lstr(cv,"CLUE: HAND-CARVED WOODEN DEVICE",tx0,-H_c/2+124,s.f_sub,(55,60,70),al)
+            CFX.draw_stamp(cv,W_c/2-125,H_c/2-46,"EVIDENCE #01",col=(205,28,28),al=al,tilt=-7.0,w=205,h=46,sz=23)
+        cv.restore()
+        # Crime-Scene yellow-and-black hazard tape banner across top of dossier
+        if u>0.5:
+            CFX.draw_crime_tape(cv,cx,cy-H_c/2-22,680*u,"CRIME SCENE · DO NOT CROSS · MAY 1978",al=al,tilt=1.2)
+
+class CaseBoard16FX(gt.Actor):
+    """Beat 2 (L03): Full US detective board with 16 3D pushpins, sagging red yarn strings, crimson heatmaps & Timeline Scrub Bar."""
+    z=15; qc_kind="region"; phenomenon=True; wake=True; key=True
+    def __init__(s,t0,t1,pts,stagger=0.055,fo=0.35,**kw):
+        super().__init__(t0,t1,**kw); s.tag=kw.get("tag","cases16"); s.pts=pts; s.stg=stagger; s.fo=fo
+        s.f_num=CFX._font("Fredoka",700,21)
+    def screen_px(s,view,t): return 360.0
+    def draw(s,cv,view,t):
+        al=FX._env(t,s.t0,s.t1+s.fo,0.2,s.fo)
+        if al<=0.01: return
+        # 1. Warm crimson/amber heatmap glow around the 3 main cluster hubs (Chicago, SLC, SF)
+        for hub_ll,r_hm in (((-87.68,41.8),150),((-111.89,40.76),130),((-120.5,38.2),165)):
+            hx,hy=_sc(view,hub_ll)
+            sh=skia.GradientShader.MakeRadial((hx,hy),r_hm,[skia.Color4f(0.95,0.22,0.18,0.38*al),skia.Color4f(0.95,0.55,0.15,0.16*al),skia.Color4f(0.95,0.22,0.18,0.0)],[0.0,0.55,1.0])
+            cv.drawCircle(hx,hy,r_hm,PR.P(shader=sh,a=1.0))
         vis=[]
         for idx,p in enumerate(s.pts):
             dt=t-s.t0-idx*s.stg
             if dt<=0: continue
             u=FX._ee(gt.clamp(dt/0.25)); x,y=_sc(view,p)
-            # Offset alternating vertical positions slightly so nearby markers never collide
-            dy_off=-34 if idx%2==0 else 22
+            dy_off=-36 if idx%2==0 else 24
             vis.append((x,y,u,idx+1,dy_off))
+        # 2. Sagging catenary red detective yarn strings connecting the 16 pins
         if len(vis)>=2:
             for (x0,y0,_,_,_),(x1,y1,u1,_,_) in zip(vis,vis[1:]):
                 ex,ey=x0+(x1-x0)*u1,y0+(y1-y0)*u1
-                cv.drawLine(x0,y0,ex,ey,_st((235,45,45),0.82*al,3.5))
+                CFX.draw_catenary_string(cv,(x0,y0),(ex,ey),al=0.9*al,sag=22.0,w=3.8)
+        # 3. Tilted manila evidence tags (#1..#16) + 3D red pushpins
         for x,y,u,num,dy_off in vis:
-            w_c,h_c=42*u,34*u
-            rc=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x-w_c/2,y+dy_off-h_c/2,w_c,h_c),7,7)
-            cv.drawRRect(rc,PR.P((0,0,0),0.45*al,blur=5))
-            cv.drawRRect(rc,PR.P((255,214,40),0.96*al)); cv.drawRRect(rc,_st((25,28,34),0.95*al,2.4))
-            cv.drawCircle(x,y,7*u,PR.P((235,45,45),al)); cv.drawCircle(x,y,7*u,_st((255,255,255),al,2.2))
+            w_c,h_c=48*u,36*u
+            rc=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x-w_c/2,y+dy_off-h_c/2,w_c,h_c),6,6)
+            cv.drawRRect(rc,PR.P((0,0,0),0.5*al,blur=5))
+            cv.drawRRect(rc,PR.P((255,214,40),0.96*al)); cv.drawRRect(rc,_st((20,22,28),0.95*al,2.4))
+            CFX.draw_pushpin(cv,x,y,al=al,scale=0.72*u)
             if u>0.6:
-                lbl=f"#{num}"
-                tw=s.f_num.measureText(lbl)
-                cv.drawString(lbl,x-tw/2,y+dy_off+8,s.f_num,PR.P((20,22,28),al))
+                CFX._cstr(cv,f"#{num}",x,y+dy_off+8,s.f_num,(18,20,25),al)
+        # 4. Documentary Timeline Year Scrub Bar at bottom of safe zone (y=1140)
+        prog=clamp((t-s.t0)/max(0.5,s.t1-s.t0-0.4))
+        cur_yr=1978.0+17.0*prog
+        n_act=max(1,len(vis))
+        CFX.draw_timeline_ruler(cv,1115,[1978,1982,1985,1990,1995],cur_yr,badge_txt=f"UNABOM TASK FORCE · {n_act} / 16 TARGETS",al=al)
 
 class PostmarkHubFX(gt.Actor):
-    """Bespoke Beat 2 graphic: Offset circular U.S. Mail postal cancellation stamps (dy=+175 px below SLC & SF so labels never collide!)."""
+    """Beat 3 (L04): Twin tactile parchment envelope dossier cards with authentic double-ring U.S.P.S. postmark stamps & wavy killer bars."""
     z=15; qc_kind="region"; phenomenon=False; wake=True; key=True
-    callout_offset=(0, 175)
+    callout_offset=(0, 210)
     def __init__(s,t0,t1,hubs,fo=0.35,**kw):
         super().__init__(t0,t1,**kw); s.tag=kw.get("tag","hubs"); s.hubs=hubs; s.fo=fo
-        s.f_pm=skia.Font(K._tf("Fredoka",700),20)
-    def screen_px(s,view,t): return 230.0
+        s.f_hdr=CFX._font("Fredoka",700,22)
+        s.f_pm=CFX._font("Fredoka",700,18)
+        s.f_sub=CFX._font("Fredoka",600,18)
+    def screen_px(s,view,t): return 340.0
     def draw(s,cv,view,t):
         al=FX._env(t,s.t0,s.t1+s.fo,0.2,s.fo)
         if al<=0.01: return
         u=FX._ee(gt.clamp((t-s.t0)/0.45))
-        codes=("SLC · UT","OAK · CA")
-        for idx,p in enumerate(s.hubs):
-            bx,by=_sc(view,p)
-            cv.drawCircle(bx,by,28,_st((255,214,60),0.9*al,4.0))
-            cv.drawCircle(bx,by,9,PR.P((235,55,45),al))
-            ox=(95 if idx==1 else -75)
-            x,y=bx+ox,by+s.callout_offset[1]
-            cv.drawLine(bx,by+24,x,y-64*u,_st((255,214,60),0.85*al,3.5))
-            cv.save(); cv.translate(x,y); cv.rotate(-10.0); cv.scale(u,u)
-            cv.drawCircle(0,0,66,PR.P((18,24,36),0.9*al))
-            cv.drawCircle(0,0,66,_st((255,214,60),0.96*al,4.2))
-            cv.drawCircle(0,0,52,_st((255,214,60),0.85*al,2.2))
-            tw=s.f_pm.measureText("POSTMARK")
-            cv.drawString("POSTMARK",-tw/2,-6,s.f_pm,PR.P((255,214,60),al))
-            code=codes[idx%len(codes)]
-            tw2=s.f_pm.measureText(code)
-            cv.drawString(code,-tw2/2,18,s.f_pm,PR.P((255,255,255),al))
-            for k in (-24,-12,0,12,24):
-                wv=skia.Path(); wv.moveTo(70,k)
-                for step in range(1,6):
-                    wv.lineTo(70+step*14,k+(4 if step%2==1 else -4))
-                cv.drawPath(wv,_st((255,214,60),0.9*al,3.0))
+        # Hubs: [SLC, SF_BAY]; place SF card on left (cx=285) and SLC card on right (cx=795) at y=980
+        specs=[
+            (s.hubs[1], 285.0, 995.0, -2.2, "OAKLAND · SF BAY", "OAKLAND, CA", "PM · 1985 · 94612", "4 DEVICES MAILED"),
+            (s.hubs[0], 795.0, 995.0,  2.2, "SALT LAKE CITY",   "SALT LAKE, UT", "PM · 1987 · 84101", "FORENSIC HUB CLUE"),
+        ]
+        for hub_ll,cx,cy,tilt,title,city_st,pm_dt,sub_txt in specs:
+            bx,by=_sc(view,hub_ll)
+            # Pulsing radar ring + 3D red pushpin on city hub
+            cv.drawCircle(bx,by,38,_st((255,214,60),0.85*al,4.0))
+            CFX.draw_pushpin(cv,bx,by,al=al,scale=1.05)
+            CFX.draw_catenary_string(cv,(bx,by),(cx,cy-110*u),al=al,sag=20.0,w=4.0)
+            W_c,H_c=430*u,225*u
+            cv.save(); cv.translate(cx,cy); cv.rotate(tilt)
+            rc=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-W_c/2,-H_c/2,W_c,H_c),12,12)
+            cv.drawRRect(rc,PR.P((0,0,0),0.58*al,blur=12))
+            cv.save(); cv.clipRRect(rc,doAntiAlias=True)
+            cv.drawImageRect(CFX.paper_tex("manila"),skia.Rect.MakeXYWH(-W_c/2,-H_c/2,W_c,H_c),skia.SamplingOptions(),PR.P((255,255,255),0.97*al))
+            # Red/blue airmail border ticks along top edge of envelope card
+            for sx in np.arange(-W_c/2,W_c/2,36):
+                c_am=(210,38,38) if int((sx+W_c)/36)%2==0 else (28,68,145)
+                cv.drawRect(skia.Rect.MakeXYWH(float(sx),-H_c/2,22,8),PR.P(c_am,0.9*al))
+            cv.restore()
+            cv.drawRRect(rc,_st((90,74,50),0.95*al,3.2))
+            if u>0.6:
+                # Postage stamp box in top-right corner of envelope
+                cv.drawRect(skia.Rect.MakeXYWH(W_c/2-68,-H_c/2+18,50,58),PR.P((185,42,42),0.9*al))
+                cv.drawRect(skia.Rect.MakeXYWH(W_c/2-68,-H_c/2+18,50,58),_st((255,255,255),0.9*al,2.5))
+                CFX._cstr(cv,"US",W_c/2-43,-H_c/2+54,s.f_pm,(255,255,255),al)
+                # Double-ring circular U.S.P.S. postmark stamp on left of card
+                sx0,sy0=-W_c/2+92,6
+                cv.drawCircle(sx0,sy0,64,PR.P((25,30,38),0.12*al))
+                cv.drawCircle(sx0,sy0,64,_st((185,28,28),0.95*al,4.0))
+                cv.drawCircle(sx0,sy0,50,_st((185,28,28),0.8*al,2.0))
+                CFX._cstr(cv,"U.S. POSTAL",sx0,sy0-18,s.f_pm,(185,28,28),al)
+                CFX._cstr(cv,city_st,sx0,sy0+4,s.f_pm,(22,25,30),al)
+                CFX._cstr(cv,pm_dt,sx0,sy0+24,CFX._font("Fredoka",700,14),(185,28,28),al)
+                # Wavy postal cancellation killer bars extending across right side of envelope
+                for ky in (-32,-16,0,16,32):
+                    wv=skia.Path(); wv.moveTo(sx0+68,sy0+ky)
+                    for stp in range(1,9):
+                        wv.lineTo(sx0+68+stp*22,sy0+ky+(5 if stp%2==1 else -5))
+                    cv.drawPath(wv,_st((30,34,42),0.88*al,3.0))
+                CFX._lstr(cv,title,-W_c/2+20,-H_c/2+38,s.f_hdr,(22,25,32),al)
+                # Red forensic tag pill at bottom of card
+                pl=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(4,-H_c/2+165,198,38),19,19)
+                cv.drawRRect(pl,PR.P((205,34,34),0.95*al))
+                CFX._cstr(cv,sub_txt,103,-H_c/2+191,s.f_sub,(255,255,255),al)
             cv.restore()
 
 class ForensicWebFX(gt.Actor):
-    """Bespoke Beat 2/L06 graphic: Forensic triangulation lines + pulsing unsolved '?' search zone over the northern Rockies."""
+    """Beat 4 (L05-L06): Overlapping OSINT Probability Sector Cones (Venn triangulation fans) + 760px Geographic Profiling HUD."""
     z=14; qc_kind="region"; phenomenon=False; wake=True; key=True
     def __init__(s,t0,t1,center,spokes,fo=0.35,**kw):
         super().__init__(t0,t1,**kw); s.tag=kw.get("tag","web"); s.c=center; s.sp=spokes; s.fo=fo
-        s.f_q=skia.Font(K._tf("Fredoka",700),68)
-    def screen_px(s,view,t): return 260.0
+        s.f_q=CFX._font("Fredoka",700,64)
+        s.f_hd=CFX._font("Fredoka",700,25)
+        s.f_sb=CFX._font("Fredoka",600,20)
+    def screen_px(s,view,t): return 350.0
     def draw(s,cv,view,t):
         al=FX._env(t,s.t0,s.t1+s.fo,0.2,s.fo)
         if al<=0.01: return
-        cx,cy=_sc(view,s.c); u=FX._ee(gt.clamp((t-s.t0)/0.8))
+        cx,cy=_sc(view,s.c); u=FX._ee(gt.clamp((t-s.t0)/0.75))
+        # 1. Translucent amber/crimson probability sector cones projecting from each hub toward the Northern Rockies
         for p in s.sp:
-            px,py=_sc(view,p); ex,ey=px+(cx-px)*u,py+(cy-py)*u
-            d=_st((255,190,60),0.88*al,4.5); d.setPathEffect(skia.DashPathEffect.Make([14,10],(-t*48)%24))
-            cv.drawLine(px,py,ex,ey,_st((0,0,0),0.4*al,9,4)); cv.drawLine(px,py,ex,ey,d)
+            px,py=_sc(view,p)
+            dx,dy=cx-px,cy-py; L=math.hypot(dx,dy)+1e-6; an=math.atan2(dy,dx)
+            cone=skia.Path(); cone.moveTo(px,py)
+            cone.lineTo(px+math.cos(an-0.14)*L*u,py+math.sin(an-0.14)*L*u)
+            cone.lineTo(px+math.cos(an+0.14)*L*u,py+math.sin(an+0.14)*L*u); cone.close()
+            sh=skia.GradientShader.MakeLinear([(px,py),(cx,cy)],[skia.Color4f(1.0,0.65,0.15,0.04*al),skia.Color4f(0.95,0.22,0.18,0.26*al)])
+            cv.drawPath(cone,PR.P(shader=sh,a=1.0))
+            ex,ey=px+dx*u,py+dy*u
+            d=_st((255,195,55),0.92*al,4.5); d.setPathEffect(skia.DashPathEffect.Make([16,10],(-t*52)%26))
+            cv.drawLine(px,py,ex,ey,_st((0,0,0),0.45*al,9,4)); cv.drawLine(px,py,ex,ey,d)
+            CFX.draw_pushpin(cv,px,py,al=al,scale=0.85)
+        # 2. Glowing red/amber Venn intersection hotspot & pulsing '?' radar reticle over Montana
+        sh_hot=skia.GradientShader.MakeRadial((cx,cy),145*u,[skia.Color4f(0.98,0.20,0.16,0.52*al),skia.Color4f(1.0,0.72,0.18,0.22*al),skia.Color4f(1.0,0.2,0.1,0.0)],[0.0,0.55,1.0])
+        cv.drawCircle(cx,cy,145*u,PR.P(shader=sh_hot,a=1.0))
         for k in range(3):
-            ph=((t-s.t0)*0.75+k/3.0)%1.0; r=45+135*ph
-            cv.drawCircle(cx,cy,r,_st((255,90,60),0.55*al*(1-ph),4.5))
-        cv.drawCircle(cx,cy,46*u,PR.P((22,28,40),0.92*al))
-        cv.drawCircle(cx,cy,46*u,_st((255,214,60),0.95*al,4.5))
+            ph=((t-s.t0)*0.8+k/3.0)%1.0; r=48+135*ph
+            cv.drawCircle(cx,cy,r,_st((255,90,60),0.6*al*(1-ph),4.5))
+        cv.drawCircle(cx,cy,48*u,PR.P((18,24,36),0.95*al))
+        cv.drawCircle(cx,cy,48*u,_st((255,214,60),0.98*al,4.5))
         if u>0.6:
-            tw=s.f_q.measureText("?")
-            cv.drawString("?",cx-tw/2,cy+24,s.f_q,PR.P((255,214,60),al))
+            CFX._cstr(cv,"?",cx,cy+22,s.f_q,(255,214,60),al)
+        # 3. 760px OSINT Geographic Profiling Dossier HUD at bottom of safe zone (y=1080)
+        hy=1080.0; W_h,H_h=760*u,155*u
+        rc=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(W/2-W_h/2,hy-H_h/2,W_h,H_h),14,14)
+        cv.drawRRect(rc,PR.P((0,0,0),0.58*al,blur=12))
+        cv.drawRRect(rc,PR.P((14,22,34),0.94*al)); cv.drawRRect(rc,_st((255,195,55),0.92*al,3.5))
+        if u>0.65:
+            CFX._cstr(cv,"FBI FORENSIC TRIANGULATION · AOI LOCK",W/2,hy-32,s.f_hd,(255,214,60),al)
+            CFX._cstr(cv,"POSTMARK ROUTES  +  WOOD SPECIES  +  FLIGHT TIMETABLES",W/2,hy+8,s.f_sb,(225,235,248),al)
+            CFX._cstr(cv,"SUSPECT STATUS: UNIDENTIFIED FOR 17 YEARS",W/2,hy+44,s.f_sb,(255,105,95),al)
 
 class ManifestoMatchFX(gt.Actor):
-    """Bespoke Beat 3 graphic: Side-by-side 1995 Manifesto vs Brother's Letter showing the actual phrase '"eat your cake..."' highlighted!"""
+    """Beat 5 (L07-L08): 850px Tactile Split Document Comparison — Washington Post newsprint vs Paperclipped Family Letter + Loupe."""
     z=17; qc_kind="region"; phenomenon=True; wake=True; key=True
     def __init__(s,t0,t1,at,fo=0.35,**kw):
         super().__init__(t0,t1,**kw); s.tag=kw.get("tag","match"); s.at=at; s.fo=fo
-        s.f_hd=skia.Font(K._tf("Fredoka",700),22)
-        s.f_ph=skia.Font(K._tf("Fredoka",700),18)
-        s.f_mt=skia.Font(K._tf("Fredoka",700),28)
-    def screen_px(s,view,t): return 320.0
+        s.f_mast=CFX._font("Fredoka",700,24)
+        s.f_sub=CFX._font("Fredoka",600,16)
+        s.f_ph=CFX._font("Fredoka",700,22)
+        s.f_mt=CFX._font("Fredoka",700,28)
+    def screen_px(s,view,t): return 420.0
     def draw(s,cv,view,t):
         al=FX._env(t,s.t0,s.t1+s.fo,0.2,s.fo)
         if al<=0.01: return
-        x,y=_sc(view,s.at); u=FX._ee(gt.clamp((t-s.t0)/0.55))
-        titles=("1995 MANIFESTO","BROTHER'S LETTER")
-        for idx,sgn in enumerate((-1,1)):
-            dx=sgn*145*u; rc=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x+dx-118*u,y-108*u,236*u,216*u),12,12)
-            cv.drawRRect(rc,PR.P((0,0,0),0.5*al,blur=10))
-            cv.drawRRect(rc,PR.P((246,242,232),0.97*al)); cv.drawRRect(rc,_st((45,55,70),0.95*al,3.2))
+        x,y=W/2,830.0; u=FX._ee(gt.clamp((t-s.t0)/0.5))
+        cards=[
+            (-1, -2.5, "newsprint", "THE WASHINGTON POST", "SEPT 19, 1995 · 35,000-WORD ESSAY", "EXHIBIT A · MANIFESTO"),
+            ( 1,  2.5, "manila",    "FAMILY ARCHIVE LETTER", "PRIVATE LETTERS · DAVID KACZYNSKI", "EXHIBIT B · BROTHER'S TIP"),
+        ]
+        for sgn,tilt,tex_k,mast,sub,ex_tag in cards:
+            dx=sgn*215*u; W_c,H_c=395*u,360*u
+            cv.save(); cv.translate(x+dx,y); cv.rotate(tilt)
+            rc=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-W_c/2,-H_c/2,W_c,H_c),12,12)
+            cv.drawRRect(rc,PR.P((0,0,0),0.62*al,blur=14))
+            cv.save(); cv.clipRRect(rc,doAntiAlias=True)
+            cv.drawImageRect(CFX.paper_tex(tex_k),skia.Rect.MakeXYWH(-W_c/2,-H_c/2,W_c,H_c),skia.SamplingOptions(),PR.P((255,255,255),0.98*al))
+            # Top dark masthead banner
+            cv.drawRect(skia.Rect.MakeXYWH(-W_c/2,-H_c/2,W_c,54*u),PR.P((24,28,36),0.95*al))
+            cv.restore()
+            cv.drawRRect(rc,_st((75,68,58),0.95*al,3.2))
             if u>0.6:
-                tw=s.f_hd.measureText(titles[idx])
-                cv.drawString(titles[idx],x+dx-tw/2,y-76*u,s.f_hd,PR.P((25,30,42),al))
-            # Document lines + yellow highlighted rare phrase box in the middle
-            for r in (-2,-1,2,3):
-                ly=y+r*22*u
-                cv.drawLine(x+dx-92*u,ly,x+dx+92*u,ly,_st((155,162,175),0.85*al,2.4))
-            hw=208*u*FX._ee(gt.clamp((t-s.t0-0.2)/0.45))
-            cv.drawRect(skia.Rect.MakeXYWH(x+dx-104*u,y-16*u,hw,52*u),PR.P((255,222,45),0.95*al))
-            if u>0.65:
-                p1='"eat your cake'
-                p2='and have it too"'
-                cv.drawString(p1,x+dx-s.f_ph.measureText(p1)/2,y+4*u,s.f_ph,PR.P((20,22,28),al))
-                cv.drawString(p2,x+dx-s.f_ph.measureText(p2)/2,y+26*u,s.f_ph,PR.P((20,22,28),al))
-        # Glowing green 'LINGUISTIC MATCH' bridge
-        cv.drawLine(x-42*u,y+10*u,x+42*u,y+10*u,_st((50,225,105),0.98*al,6.5))
+                CFX._cstr(cv,mast,0,-H_c/2+35,s.f_mast,(255,255,255),al)
+                CFX._cstr(cv,sub,0,-H_c/2+78,s.f_sub,(60,65,75),al)
+                cv.drawLine(-W_c*0.42,-H_c/2+90,W_c*0.42,-H_c/2+90,_st((110,115,125),0.8*al,2.0))
+                # Simulated 2-column newspaper / letter body lines above & below callout
+                for r_y in (-55,-38,78,96,114):
+                    cv.drawLine(-W_c*0.42,r_y,-12,r_y,_st((140,145,155),0.75*al,3.0))
+                    cv.drawLine(12,r_y,W_c*0.42,r_y,_st((140,145,155),0.75*al,3.0))
+                # Zoomed forensic callout box with sweeping bright yellow highlighter
+                bx_w,bx_h=356*u,92*u
+                b_rc=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-bx_w/2,-20*u,bx_w,bx_h),8,8)
+                cv.drawRRect(b_rc,PR.P((255,253,245),0.98*al)); cv.drawRRect(b_rc,_st((35,40,50),0.95*al,2.8))
+                hw=(bx_w-20)*FX._ee(gt.clamp((t-s.t0-0.18)/0.45))
+                cv.drawRect(skia.Rect.MakeXYWH(-bx_w/2+10,-12*u,hw,76*u),PR.P((255,226,36),0.94*al))
+                CFX._cstr(cv,'"eat your cake',0,18*u,s.f_ph,(15,18,24),al)
+                CFX._cstr(cv,'and have it too"',0,48*u,s.f_ph,(15,18,24),al)
+                # Exhibit label at bottom of page
+                CFX._cstr(cv,ex_tag,0,H_c/2-18,s.f_sub,(185,32,32),al)
+            cv.restore()
+            CFX.draw_pushpin(cv,x+dx,y-H_c/2+10,al=al,scale=0.95)
+        # Sagging red yarn string connecting the two highlighted phrases + green forensic stamp
+        CFX.draw_catenary_string(cv,(x-195*u,y+22*u),(x+195*u,y+22*u),al=al,sag=26.0,col=(40,220,95),w=5.5)
         if u>0.65:
-            pl=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x-140*u,y+126*u,280*u,46*u),23,23)
-            cv.drawRRect(pl,PR.P((32,190,82),0.96*al)); cv.drawRRect(pl,_st((255,255,255),0.95*al,3.0))
-            tw=s.f_mt.measureText("LINGUISTIC MATCH")
-            cv.drawString("LINGUISTIC MATCH",x-tw/2,y+158*u,s.f_mt,PR.P((255,255,255),al))
+            pl=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x-280*u,y+210*u,560*u,62*u),31,31)
+            cv.drawRRect(pl,PR.P((0,0,0),0.55*al,blur=10))
+            cv.drawRRect(pl,PR.P((22,168,72),0.97*al)); cv.drawRRect(pl,_st((255,255,255),0.98*al,3.5))
+            CFX._cstr(cv,"FORENSIC LINGUISTIC MATCH · 100%",x,y+250*u,s.f_mt,(255,255,255),al,shadow=True)
 
 class CabinBlueprintFX(gt.Actor):
-    """Bespoke Beat 4 graphic: Semi-transparent 3m x 4m cabin outline over the real forest clearing + '4 m' / '3 m' labels + 'NO POWER · NO WATER' tag."""
+    """Beat 6 (L10): Tactical OSINT Reticle over real forest clearing + 780px Architectural 3D Wireframe Cabin Blueprint Card below."""
     z=17; qc_kind="region"; phenomenon=True; wake=True; key=True
+    callout_offset=(0, 240)
     def __init__(s,t0,t1,at,fo=0.35,**kw):
         super().__init__(t0,t1,**kw); s.tag=kw.get("tag","cabin"); s.at=at; s.fo=fo
-        s.f_dim=skia.Font(K._tf("Fredoka",700),28)
-        s.f_tag=skia.Font(K._tf("Fredoka",700),26)
-    def screen_px(s,view,t): return 260.0
+        s.f_dim=CFX._font("Fredoka",700,26)
+        s.f_hdr=CFX._font("Fredoka",700,25)
+        s.f_sub=CFX._font("Fredoka",700,19)
+    def screen_px(s,view,t): return 380.0
     def draw(s,cv,view,t):
         al=FX._env(t,s.t0,s.t1+s.fo,0.2,s.fo)
         if al<=0.01: return
-        x,y=_sc(view,s.at); u=FX._ee(gt.clamp((t-s.t0)/0.55)); Wc,Hc=144*u,108*u
-        # Outer tactical lock-on corner brackets
-        R_b=130*u
+        x,y=_sc(view,s.at); u=FX._ee(gt.clamp((t-s.t0)/0.5)); Wc,Hc=136*u,102*u
+        # 1. Tactical OSINT lock-on corner brackets + semi-transparent cabin clearing footprint
+        R_b=122*u
         for sx in (-1,1):
             for sy in (-1,1):
                 bx,by=x+sx*R_b,y+sy*R_b
-                cv.drawLine(bx,by,bx-sx*32*u,by,_st((255,214,60),0.95*al,4.5))
-                cv.drawLine(bx,by,bx,by-sy*32*u,_st((255,214,60),0.95*al,4.5))
-        # Semi-transparent cabin roof footprint (alpha=0.22 so the real Montana forest clearing shows underneath!)
+                cv.drawLine(bx,by,bx-sx*32*u,by,_st((255,214,60),0.96*al,4.5))
+                cv.drawLine(bx,by,bx,by-sy*32*u,_st((255,214,60),0.96*al,4.5))
         rc=skia.Rect.MakeXYWH(x-Wc/2,y-Hc/2,Wc,Hc)
-        cv.drawRect(rc,PR.P((142,96,54),0.22*al))
+        cv.drawRect(rc,PR.P((142,96,54),0.20*al))
         cv.drawRect(rc,_st((255,214,60),0.98*al,4.5))
         cv.drawLine(x-Wc/2,y,x+Wc/2,y,_st((255,245,210),0.75*al,3.0))
-        # Explicit '4 m' and '3 m' dimension arrows & text labels
-        cv.drawLine(x-Wc/2,y-Hc/2-24,x+Wc/2,y-Hc/2-24,_st((255,255,255),0.95*al,3.2))
-        cv.drawLine(x+Wc/2+24,y-Hc/2,x+Wc/2+24,y+Hc/2,_st((255,255,255),0.95*al,3.2))
+        cv.drawLine(x-Wc/2,y-Hc/2-22,x+Wc/2,y-Hc/2-22,_st((255,255,255),0.95*al,3.2))
+        cv.drawLine(x+Wc/2+22,y-Hc/2,x+Wc/2+22,y+Hc/2,_st((255,255,255),0.95*al,3.2))
         if u>0.6:
-            tw4=s.f_dim.measureText("4 m")
-            cv.drawString("4 m",x-tw4/2,y-Hc/2-34,s.f_dim,PR.P((255,214,60),al))
-            cv.drawString("3 m",x+Wc/2+34,y+10,s.f_dim,PR.P((255,214,60),al))
-            # Forensic off-grid tag below reticle
-            pl=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x-165*u,y+R_b+22*u,330*u,44*u),22,22)
-            cv.drawRRect(pl,PR.P((18,26,38),0.95*al)); cv.drawRRect(pl,_st((255,214,60),0.95*al,3.0))
-            txt="NO POWER · NO WATER"
-            tw_t=s.f_tag.measureText(txt)
-            cv.drawString(txt,x-tw_t/2,y+R_b+52*u,s.f_tag,PR.P((255,255,255),al))
+            CFX._cstr(cv,"4.0 m",x,y-Hc/2-32,s.f_dim,(255,214,60),al,shadow=True)
+            CFX._lstr(cv,"3.0 m",x+Wc/2+32,y+9,s.f_dim,(255,214,60),al,shadow=True)
+        # 2. Offset 780px Architectural Blueprint & FBI Recon Dossier Card below clearing
+        cx,cy=W/2,y+s.callout_offset[1]+35
+        cv.drawLine(x,y+R_b,cx,cy-115*u,_st((255,214,60),0.85*al,3.8))
+        W_c,H_c=780*u,225*u
+        rc_b=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(cx-W_c/2,cy-H_c/2,W_c,H_c),14,14)
+        cv.drawRRect(rc_b,PR.P((0,0,0),0.62*al,blur=14))
+        cv.save(); cv.clipRRect(rc_b,doAntiAlias=True)
+        cv.drawImageRect(CFX.paper_tex("blueprint"),skia.Rect.MakeXYWH(cx-W_c/2,cy-H_c/2,W_c,H_c),skia.SamplingOptions(),PR.P((255,255,255),0.96*al))
+        for gx in np.arange(cx-W_c/2,cx+W_c/2,32):
+            cv.drawLine(float(gx),cy-H_c/2,float(gx),cy+H_c/2,_st((80,165,255),0.18*al,1.2))
+        for gy in np.arange(cy-H_c/2,cy+H_c/2,32):
+            cv.drawLine(cx-W_c/2,float(gy),cx+W_c/2,float(gy),_st((80,165,255),0.18*al,1.2))
+        cv.restore()
+        cv.drawRRect(rc_b,_st((90,210,255),0.95*al,3.5))
+        if u>0.65:
+            # 3D Isometric Pitched-Roof Cabin Wireframe on left of blueprint card
+            ix,iy=cx-W_c/2+135,cy+22
+            # Base rectangle in isometric projection
+            pts_b=[(ix-75,iy+10),(ix-10,iy+42),(ix+75,iy+5),(ix+10,iy-27)]
+            pts_w=[(px,py-52) for px,py in pts_b]
+            roof_f=(ix-42,iy-72); roof_b=(ix+42,iy-108)
+            for i in range(4):
+                p0,p1=pts_b[i],pts_b[(i+1)%4]
+                w0,w1=pts_w[i],pts_w[(i+1)%4]
+                cv.drawLine(*p0,*p1,_st((110,225,255),0.95*al,3.0))
+                cv.drawLine(*w0,*w1,_st((110,225,255),0.85*al,2.5))
+                cv.drawLine(*p0,*w0,_st((110,225,255),0.9*al,2.8))
+            # Pitched roof gables & ridge beam
+            for p_w in (pts_w[0],pts_w[1]): cv.drawLine(*p_w,*roof_f,_st((255,214,60),0.98*al,3.2))
+            for p_w in (pts_w[2],pts_w[3]): cv.drawLine(*p_w,*roof_b,_st((255,214,60),0.98*al,3.2))
+            cv.drawLine(*roof_f,*roof_b,_st((255,255,255),0.98*al,3.5))
+            # Specs & forensic red badges on right of blueprint card
+            tx0=cx-W_c/2+265
+            CFX._lstr(cv,"FBI EVIDENCE RECON · LINCOLN, MONTANA",tx0,cy-H_c/2+42,s.f_hdr,(255,214,60),al)
+            CFX._lstr(cv,"STRUCTURE: 10 x 12 FT (3 x 4 M) PLYWOOD CABIN",tx0,cy-H_c/2+80,s.f_sub,(230,245,255),al)
+            CFX._lstr(cv,"LOCATION: 46.9056°N, 112.6817°W · BLACKFOOT VALLEY",tx0,cy-H_c/2+112,s.f_sub,(165,215,250),al)
+            for b_idx,(btxt,bcol) in enumerate((("NO ELECTRICITY",(215,38,38)),("NO RUNNING WATER",(215,38,38)),("17-YR HIDEUP",(230,135,25)))):
+                bx_p=tx0+b_idx*168
+                pl=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(bx_p,cy+30,158,40),20,20)
+                cv.drawRRect(pl,PR.P(bcol,0.95*al)); cv.drawRRect(pl,_st((255,255,255),0.9*al,2.2))
+                CFX._cstr(cv,btxt,bx_p+79,cy+57,CFX._font("Fredoka",700,15),(255,255,255),al)
 
 # ---------------------------------------------------------------- actors
 A=[]; YEL=(255,214,40); ORG=(255,165,45); RED=(235,65,50); CYAN=(80,225,255)
 NUM=("scr",0.5,0.265)
 GCUT=dict(K2.GGT_CUTOUT); GCUT["cloth"]=dict(amp=0.004,lam=0.6,freq=0.3,shade=0.10,strips=60)
+
+# Dark Noir Documentary Map Spotlight across investigative beats (fades out before loop end!)
+A.append(CFX.CinemaSpotlightFX(a("L02",-0.1),a("L03",0.1),CHICAGO,mode="noir",dim=0.58,r_px=280,tag="sp_chi"))
+A.append(CFX.CinemaSpotlightFX(a("L03",0.1),a("L04",0.0),[CHICAGO,SLC,SF_BAY],mode="noir",dim=0.52,r_px=260,tag="sp_us"))
+A.append(CFX.CinemaSpotlightFX(a("L04",0.0),a("L05",0.0),[SLC,SF_BAY],mode="noir",dim=0.55,r_px=260,tag="sp_hubs"))
+A.append(CFX.CinemaSpotlightFX(a("L05",0.0),a("L09",0.0),LINCOLN,mode="noir",dim=0.56,r_px=310,tag="sp_web"))
+A.append(CFX.CinemaSpotlightFX(a("L09",0.0),TOT-1.3,LINCOLN,mode="noir",dim=0.58,r_px=260,tag="sp_linc"))
 
 # --- L01 hook: NW Rockies opening under US flag -> wipes SE toward Chicago; radar ring on Lincoln, MT
 UCUT=WipeCut(-1.0,2.15,USA_RINGS,[(0.55,0.0),(1.55,1.0)],d=(0.82,0.57),minarea=0.05,tex_tint=(0.88,0.88,0.90),fi=0.3,fo=0.15,**GCUT)
@@ -347,17 +520,17 @@ A.append(K.OpenRing(on("L01",3),b("L01",0.1),LINCOLN,r=76,col=ORG,w=8))
 A.append(FX.HeroFocus(on("L01",12),a("L02",0.35),[CABIN_RING],dim=0.0,ring=False,closed=True,col=YEL,core=3.0,glow=12,tag="hook"))
 
 # --- L02 May 1978 package at university near Chicago
-A.append(FX.HeroFocus(on("L02",5),b("L02",0.15),[CHI_RING],dim=0.22,ring=True,closed=True,col=ORG,tag="chi"))
+A.append(FX.HeroFocus(on("L02",5),b("L02",0.15),[CHI_RING],dim=0.0,ring=True,closed=True,col=ORG,tag="chi"))
 A.append(GM.BigNum(on("L02",2),w("L02",9,-0.1),"May 1978",NUM,155,word=("L02",2),beat_end=w("L02",9)))
 A.append(GM.CountryLabel(on("L02",12,-0.18),b("L02",0.15),"Chicago",(-87.6753,42.069),cap=0.026,tilt=-4.0,stagger=0.03,word=("L02",12),beat_end=b("L02"),
                          arrow=dict(to=CHICAGO,off=(0,-16),bend=-0.25,w=5,head=18)))
-A.append(CaseMarkerFX(on("L02",5),a("L03",0.25),[CHICAGO],stagger=0.05,tag="case1"))
+A.append(ChicagoDossierFX(on("L02",5),a("L03",0.25),CHICAGO,tag="case1"))
 
-# --- L03 Over 17 years, 16 mail bombs struck targets from Illinois to California (ALL 16 TAGS ON WIDE US VIEW!)
+# --- L03 Over 17 years, 16 mail bombs struck targets from Illinois to California
 A.append(GM.BigNum(on("L03",1),w("L03",6,-0.1),"17 YEARS",NUM,165,word=("L03",1),beat_end=w("L03",6)))
-A.append(CaseMarkerFX(on("L03",3),a("L04",0.25),CASES_16,stagger=0.055,tag="cases16"))
+A.append(CaseBoard16FX(on("L03",3),a("L04",0.25),CASES_16,stagger=0.055,tag="cases16"))
 
-# --- L04 Hub cities Salt Lake City and San Francisco Bay Area (both hubs & offset stamps cleanly separated!)
+# --- L04 Hub cities Salt Lake City and San Francisco Bay Area
 A.append(PostmarkHubFX(on("L04",2),a("L05",0.35),[SLC,SF_BAY],tag="hubs"))
 A.append(GM.CountryLabel(on("L04",7,0.04),b("L04",-0.25),"Salt Lake City",("scr",0.66,0.22),cap=0.025,tilt=-4.0,stagger=0.03,word=("L04",7),beat_end=b("L04"),
                          arrow=dict(to=SLC,off=(0,-28),bend=-0.25,w=5,head=18)))
@@ -375,11 +548,11 @@ A.append(ManifestoMatchFX(on("L07",6),a("L09",0.35),(-98.0,42.0),tag="match"))
 A.append(DistLine(on("L09",2),b("L09",0.1),CHICAGO,LINCOLN,side=-1,tag="d_linc"))
 A.append(GM.CountryLabel(on("L09",11,0.04),b("L09",-0.15),"Lincoln, Montana",(-112.6817,46.924),cap=0.026,tilt=-4.0,stagger=0.03,word=("L09",11),beat_end=b("L09"),
                          arrow=dict(to=LINCOLN,off=(0,-18),bend=-0.25,w=5,head=18)))
-A.append(FX.HeroFocus(on("L09",9),b("L10",0.15),[CABIN_RING],dim=0.25,ring=True,closed=True,col=YEL,tag="cabin_hero"))
+A.append(FX.HeroFocus(on("L09",9),b("L10",0.15),[CABIN_RING],dim=0.0,ring=True,closed=True,col=YEL,tag="cabin_hero"))
 A.append(CabinBlueprintFX(on("L10",3),w("L11",11,0.1),LINCOLN,tag="cabin_bp"))
 A.append(GM.BigNum(on("L10",3),b("L10",-0.05),"3 x 4 m",NUM,170,word=("L10",3),beat_end=b("L10")))
 
-A.append(FX.HeroFocus(w("L11",11,-0.06),w("L11",14,0.2),[CABIN_RING],dim=0.26,ring=True,closed=True,col=YEL,tag="payoff"))
+A.append(FX.HeroFocus(w("L11",11,-0.06),w("L11",14,0.2),[CABIN_RING],dim=0.0,ring=True,closed=True,col=YEL,tag="payoff"))
 A.append(FX.HeroFocus(w("L11",14,0.05),TOT-0.5,[CABIN_RING],dim=0.0,ring=False,closed=True,col=YEL,core=3.0,glow=12,tag="payoff2"))
 
 # ---- semantics / focus / hero / payoff
@@ -388,7 +561,7 @@ DECL=[
     ("BigNum","number","dates May 1978 / 1995, span 17 YEARS, and 3x4 m cabin size shown as big text (rule L3)"),
 ]
 FOCUS={
-    "L01":"HeroFocus&#hook","L02":"Chicago","L03":"CaseMarkerFX&#cases16","L04":"PostmarkHubFX&#hubs",
+    "L01":"HeroFocus&#hook","L02":"ChicagoDossierFX","L03":"CaseBoard16FX","L04":"PostmarkHubFX&#hubs",
     "L05":"ForensicWebFX","L06":"ForensicWebFX","L07":"ManifestoMatchFX","L08":"ManifestoMatchFX",
     "L09":"Lincoln, Montana","L10":"CabinBlueprintFX","L11":"HeroFocus&#payoff"
 }

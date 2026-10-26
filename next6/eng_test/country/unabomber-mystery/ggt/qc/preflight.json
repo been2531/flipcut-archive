@@ -89,16 +89,16 @@
  "weather_fx": [],
  "track": "mystery",
  "key_px": {
-  "CaseMarkerFX#case1": 260.0,
-  "CaseMarkerFX#cases16": 260.0,
-  "PostmarkHubFX#hubs": 230.0,
-  "ForensicWebFX#web": 260.0,
-  "ManifestoMatchFX#match": 320.0,
-  "CabinBlueprintFX#cabin_bp": 260.0
+  "ChicagoDossierFX#case1": 320.0,
+  "CaseBoard16FX#cases16": 360.0,
+  "PostmarkHubFX#hubs": 340.0,
+  "ForensicWebFX#web": 350.0,
+  "ManifestoMatchFX#match": 420.0,
+  "CabinBlueprintFX#cabin_bp": 380.0
  },
  "empty_beat": {
-  "longest_s": 0.15,
-  "end_t": 12.5
+  "longest_s": 0,
+  "end_t": 0
  },
  "deep_ocean_still": {
   "longest_s": 0,
@@ -195,11 +195,11 @@
  "semantics": {
   "declared": 10,
   "kinds": {
-   "label": 6,
-   "graphic": 0,
-   "prop": 0,
    "number": 4,
-   "badge": 0
+   "badge": 0,
+   "prop": 0,
+   "graphic": 0,
+   "label": 6
   }
  },
  "fails": []
