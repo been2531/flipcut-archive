@@ -18,9 +18,13 @@ def mview(lon,lat,s):
 def lerpview(a,b,t):
     s=math.exp(math.log(a[2])+(math.log(b[2])-math.log(a[2]))*t)
     w=t if abs(1/a[2]-1/b[2])<1e-12 else (1/a[2]-1/s)/(1/a[2]-1/b[2])
-    return (a[0]+(b[0]-a[0])*w, a[1]+(b[1]-a[1])*w, s)
+    dx=((b[0]-a[0]+math.pi)%(2*math.pi))-math.pi
+    cx=((a[0]+dx*w+math.pi)%(2*math.pi))-math.pi
+    return (cx, a[1]+(b[1]-a[1])*w, s)
 def to_screen(view,lon,lat):
-    cx,cy,s=view[:3]; x,y=merc(np.asarray(lon,float),np.asarray(lat,float)); return W/2+(x-cx)*s, CY-(y-cy)*s
+    cx,cy,s=view[:3]; x,y=merc(np.asarray(lon,float),np.asarray(lat,float))
+    dx=((x-cx+math.pi)%(2*math.pi))-math.pi
+    return W/2+dx*s, CY-(y-cy)*s
 clamp=lambda x,a=0.,b=1.:max(a,min(b,x))
 ease=lambda t:(lambda u:u*u*(3-2*u))(clamp(t))
 eio=lambda t:(lambda u:4*u**3 if u<.5 else 1-(-2*u+2)**3/2)(clamp(t))
@@ -182,7 +186,7 @@ def draw_base(cv,view):
     cv.drawColor(skia.Color(12,30,60))
     for nm,a,b,fe in LAYER_SPEC:
         if a==0: put(L[nm],1.0,offs)
-        else: put(L[nm],zw(s,a,b))
+        else: put(L[nm],zw(s,a,b),offs)
     cv.restore()
 # ---------------------------------------------------------------- globe (orthographic, numpy)
 _G={}

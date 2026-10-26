@@ -8,50 +8,50 @@
   "words": 125
  },
  "camera": {
-  "longest_still_s": 0.9,
+  "longest_still_s": 1.5,
   "still_end_t": 10.8,
-  "moving_frac": 0.899,
-  "closest_km": 3.8,
+  "moving_frac": 0.91,
+  "closest_km": 5.5,
   "widest_km": 3500.0,
-  "max_zoom_v": 8.37,
+  "max_zoom_v": 7.51,
   "loop_view_diff": [
    0.0,
    0.0,
    0.0
   ],
-  "layer_gaps": 9922,
+  "layer_gaps": 5360,
   "gap_t": [
    [
     "nam6",
-    0.0
+    14.57
    ],
    [
     "nam6",
-    0.03
+    14.6
    ],
    [
     "nam6",
-    0.07
+    14.63
    ],
    [
     "nam6",
-    0.1
+    14.67
    ],
    [
     "nam6",
-    0.13
+    14.7
    ],
    [
     "nam6",
-    0.17
+    14.73
    ],
    [
     "nam6",
-    0.2
+    14.77
    ],
    [
     "nam6",
-    0.23
+    14.8
    ]
   ],
   "cover_ok": [
@@ -67,11 +67,13 @@
    "seoul_s2_12",
    "sf15_hr",
    "sv11_hr"
-  ]
+  ],
+  "partial_plate_edges": 0,
+  "ballistic_fails": []
  },
  "clouds": {
   "world4": 20.14,
-  "nam6": 0.11,
+  "nam6": 2.95,
   "europe6": 0.08,
   "asia6": 0.0,
   "kor9": 0.0,
@@ -82,37 +84,38 @@
  },
  "sharpness": {
   "abi14_hr": {
-   "z": 14,
-   "lap_var_p85": 14183.5,
-   "edge_grad_p85": 40.04
+   "z": 13,
+   "lap_var_p85": 14662.8,
+   "edge_grad_p85": 29.76
   },
   "dart15_hr": {
-   "z": 15,
-   "lap_var_p85": 11626.4,
-   "edge_grad_p85": 27.93
+   "z": 14,
+   "lap_var_p85": 8727.8,
+   "edge_grad_p85": 25.93
   },
   "lon15_hr": {
-   "z": 15,
-   "lap_var_p85": 20014.0,
-   "edge_grad_p85": 40.21
+   "z": 14,
+   "lap_var_p85": 25630.5,
+   "edge_grad_p85": 48.09
   },
   "sf15_hr": {
-   "z": 15,
-   "lap_var_p85": 19902.5,
-   "edge_grad_p85": 43.53
+   "z": 14,
+   "lap_var_p85": 26902.2,
+   "edge_grad_p85": 44.49
   }
  },
  "weather_fx": [],
  "track": "ai",
  "key_px": {
-  "NeuralNodeFX#scientists": 220.0,
-  "FlightArcFX#to_lon": 120.0,
-  "GoBoardFX#go_lon": 210.0,
-  "FlightArcFX#to_seoul": 120.0,
-  "GoBoardFX#go_seoul": 210.0,
-  "FlightArcFX#to_sf": 120.0,
-  "ChatRippleFX#chat": 260.0,
-  "DataCenterFX#dc": 240.0
+  "DartmouthWorkshopFX#scientists": 260.0,
+  "FlightArcFX#to_lon": 140.0,
+  "DeepMindNeuralTreeFX#dmtree": 250.0,
+  "FlightArcFX#to_seoul": 140.0,
+  "GoBoardFX#go_seoul": 235.0,
+  "FlightArcFX#to_sf": 140.0,
+  "ChatPromptFX#chat": 280.0,
+  "FlightArcFX#to_abi": 140.0,
+  "DataCenterFX#dc": 260.0
  },
  "empty_beat": {
   "longest_s": 0.4,
@@ -127,18 +130,27 @@
   [
    "nvidia-story",
    {
-    "center": 1.398,
-    "logk": 0.287,
+    "center": 1.403,
+    "logk": 0.29,
     "same_zoom": true,
     "pan_diff": 164.9
+   }
+  ],
+  [
+   "unabomber-mystery",
+   {
+    "center": 0.935,
+    "logk": 0.121,
+    "same_zoom": true,
+    "pan_diff": 29.8
    }
   ]
  ],
  "layout": {
   "frames": 420,
   "layout_flags": 0,
-  "icon_share": 0.512,
-  "icon_secs": ".......xxxxx.....xxxxxxx..xxxxxx.xxxx......",
+  "icon_share": 0.488,
+  "icon_secs": ".......xxxxx....xxxxxxx...xxxxx..xxxx......",
   "groups_per_10s": [
    0,
    0,
@@ -167,12 +179,12 @@
    [
     "London",
     16.32,
-    18.65
+    16.97
    ],
    [
     "Seoul",
     19.57,
-    22.4
+    21.19
    ],
    [
     "San Francisco",
@@ -194,7 +206,7 @@
     "WHERE AI",
     "WAS BORN"
    ],
-   "hero": "NeuralNodeFX on Dartmouth College + cyan neural wavefront",
+   "hero": "DartmouthWorkshopFX on Dartmouth College + cyan neural wavefront",
    "t": null,
    "view": [
     -72.2887,
@@ -209,11 +221,11 @@
  "semantics": {
   "declared": 11,
   "kinds": {
-   "number": 4,
+   "graphic": 0,
    "label": 7,
-   "prop": 0,
    "badge": 0,
-   "graphic": 0
+   "prop": 0,
+   "number": 4
   }
  },
  "fails": []

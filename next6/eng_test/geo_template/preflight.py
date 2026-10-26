@@ -131,6 +131,41 @@ if _cbad: fail("camera",f"{len(_cbad)} frames outside a layer extent, e.g. {_cba
 for k,v in _cok.items():
     if len(str(v))<12: fail("camera",f"COVER_OK {k}: reason too short")
 R["camera"]["cover_ok"]=sorted(_cok)
+# (ac) cross-region ballistic arc check (2026-10-26): moves > 200 km must widen to >= min(500 km, 0.30 * dist_km)
+# (ad) zero visible plate borders on 9:16 screen (2026-10-26): when a z>=8 layer is active (s >= s0) and intersects the screen, it must cover 100% of the 9:16 screen
+_part_edges=[]
+for _nm,_s0,_s1,_fe in E.LAYERS:
+    if _s0<=0: continue
+    _lj=json.load(open(f"/workspace/next6/eng_test/maps3/{_nm}.json"))
+    if int(_lj.get("z",0))<8: continue
+    for _t,_v in zip(ts,V):
+        if _v[2]<_s0: continue
+        _x0=_v[0]-W/2/_v[2]; _x1=_v[0]+W/2/_v[2]; _yt=_v[1]+M.CY/_v[2]; _yb=_v[1]-(H-M.CY)/_v[2]
+        _inter=not (_x1<_lj["x0"] or _x0>_lj["x1"] or _yt<_lj["ybot"] or _yb>_lj["ytop"])
+        _inside=(_x0>=_lj["x0"] and _x1<=_lj["x1"] and _yt<=_lj["ytop"] and _yb>=_lj["ybot"])
+        if _inter and not _inside: _part_edges.append((_nm,round(float(_t),2)))
+R["camera"]["partial_plate_edges"]=len(_part_edges)
+# (af) cross-region ballistic altitude check (2026-10-26): between consecutive lines/beats separated by D > 500 km, max view width w_max must reach >= 0.45 * min(D, 6000)
+_bal_fails=[]
+for _i1 in range(len(ks)-1):
+    _k1,_k2=ks[_i1],ks[_i1+1]
+    _t_a=0.5*(TL.a(_k1)+TL.b(_k1)); _t_b=0.5*(TL.a(_k2)+TL.b(_k2))
+    _va=cam.view(_t_a); _vb=cam.view(_t_b)
+    _la=math.degrees(2*math.atan(math.exp(_va[1]))-math.pi/2); _lb=math.degrees(2*math.atan(math.exp(_vb[1]))-math.pi/2)
+    _loa=math.degrees(_va[0]); _lob=math.degrees(_vb[0])
+    _dlon=math.radians(((_lob-_loa+180)%360)-180); _dlat=math.radians(_lb-_la)
+    _dist=2*6371*math.asin(math.sqrt(math.sin(_dlat/2)**2+math.cos(math.radians(_la))*math.cos(math.radians(_lb))*math.sin(_dlon/2)**2))
+    if _dist>500.0:
+        _sub=(ts>=TL.a(_k1))&(ts<=TL.b(_k2))
+        _wmax=float(km[_sub].max()) if _sub.any() else 0.0
+        _req=0.45*min(_dist,6000.0)
+        if _wmax<_req:
+            _bal_fails.append(f"{_k1}->{_k2} (dist={_dist:.0f}km, w_max={_wmax:.0f}km < {_req:.0f}km)")
+R["camera"]["ballistic_fails"]=_bal_fails
+if _bal_fails:
+    fail("camera",f"cross-region transition does not zoom out wide enough: {_bal_fails} (lesson af)")
+if _part_edges and _cok!="ALL":
+    fail("camera",f"{len(_part_edges)} frames show a visible rectangular plate edge inside the 9:16 viewport, e.g. {_part_edges[:4]} (lesson ad)")
 # (r) cloud patches over land in wide-shot layers (lesson r, Kansai 2026-10-22): S2 cloud remnants read as white smears at phone size.
 #     z<=12 layers with > 1.5 % bright low-saturation blobs fail; fix with `decloud.py <layer>` or declare CLOUD_OK={layer: reason} (e.g. real snow/glacier).
 import cloud_qc as _CQ
@@ -312,6 +347,12 @@ for fr in frames:
             if p["idx"]!=q["idx"] and "NoSign" not in p["id"]+q["id"] and int((Q._dil(p["mask"],2)&q["mask"]).sum())>0: ov.setdefault((p["id"],q["id"]),[]).append(t)
 for (k,i),v in place.items(): fail("place",f"{k} {i} {min(v)}-{max(v)}")
 for (p,q),v in ov.items(): fail("place",f"icon overlap {p} x {q} {min(v)}-{max(v)}")
+# (ag) bespoke callout cards must not occlude HeroFocus building footprint (>30%) or CountryLabel text/arrows
+for _a in A:
+    if getattr(_a,"callout_offset",None) is not None:
+        _dx,_dy=_a.callout_offset
+        if math.hypot(_dx,_dy)<160:
+            fail("place",f"{cls(_a)}#{getattr(_a,'tag','')} callout_offset={_a.callout_offset} too close to HeroFocus center (< 160 px; lesson ag)")
 tim=[]
 for i,a in enumerate(A):
     if getattr(a,"word",None) is None: continue

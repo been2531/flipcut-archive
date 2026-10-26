@@ -1,57 +1,57 @@
 {
  "plan": {
-  "total": 43.352,
+  "total": 44.044,
   "first_word": 0.0,
-  "wpm": 187,
+  "wpm": 184,
   "tail": 2.0,
   "lines": 11,
   "words": 129
  },
  "camera": {
-  "longest_still_s": 0.63,
-  "still_end_t": 37.93,
-  "moving_frac": 0.883,
-  "closest_km": 4.2,
+  "longest_still_s": 1.3,
+  "still_end_t": 39.0,
+  "moving_frac": 0.88,
+  "closest_km": 2.5,
   "widest_km": 4400.0,
-  "max_zoom_v": 8.25,
+  "max_zoom_v": 8.04,
   "loop_view_diff": [
-   0.0,
+   0.001,
    0.0,
    0.0
   ],
-  "layer_gaps": 4494,
+  "layer_gaps": 2499,
   "gap_t": [
    [
     "nam6",
-    0.0
+    19.8
    ],
    [
     "nam6",
-    0.03
+    19.83
    ],
    [
     "nam6",
-    0.07
+    19.87
    ],
    [
     "nam6",
-    0.1
+    19.9
    ],
    [
     "nam6",
-    0.13
+    19.93
    ],
    [
     "nam6",
-    0.17
+    19.97
    ],
    [
     "nam6",
-    0.2
+    20.0
    ],
    [
     "nam6",
-    0.23
+    20.03
    ]
   ],
   "cover_ok": [
@@ -62,67 +62,78 @@
    "sv11_hr",
    "sv14_hr",
    "tw9_hr"
-  ]
+  ],
+  "partial_plate_edges": 0,
+  "ballistic_fails": []
  },
  "clouds": {
   "world4": 20.14,
-  "nam6": 0.04,
+  "nam6": 2.95,
   "tw9_hr": 0.0,
-  "sv11_hr": 0.0
+  "sv11_hr": 0.0,
+  "hsin13_hr": 0.02
  },
  "sharpness": {
-  "hsin13_hr": {
-   "z": 13,
-   "lap_var_p85": 26363.1,
-   "edge_grad_p85": 41.36
-  },
   "sv14_hr": {
    "z": 14,
-   "lap_var_p85": 26145.0,
-   "edge_grad_p85": 50.44
+   "lap_var_p85": 40056.2,
+   "edge_grad_p85": 52.14
   },
   "hsin15_hr": {
-   "z": 15,
-   "lap_var_p85": 14710.9,
-   "edge_grad_p85": 35.83
+   "z": 14,
+   "lap_var_p85": 24524.0,
+   "edge_grad_p85": 39.25
   },
   "sc16_hr": {
-   "z": 16,
-   "lap_var_p85": 18279.3,
-   "edge_grad_p85": 41.35
+   "z": 15,
+   "lap_var_p85": 31931.0,
+   "edge_grad_p85": 54.64
   }
  },
- "weather_fx": [
-  [
-   "TyphoonSpiralFX",
-   "typhoon",
-   true
-  ]
- ],
+ "weather_fx": [],
  "track": "company",
  "key_px": {
-  "DinerBoothFX#sketch": 190.0,
-  "ChipDieFX#gpu": 230.0,
-  "TransPacificFlightFX#pac_out": 110.0,
-  "TyphoonSpiralFX#typhoon": 618.5,
-  "WaferFabFX#wafer": 210.0,
-  "TransPacificFlightFX#pac_back": 110.0
+  "DinerBoothFX#sketch": 250.0,
+  "CPUvsGPUFX#gpu": 280.0,
+  "TransPacificFlightFX#pac_out": 140.0,
+  "WaferFabFX#wafer": 240.0,
+  "TransPacificFlightFX#pac_back": 140.0,
+  "HQCampusFX#hq_tri": 151.5
  },
  "empty_beat": {
-  "longest_s": 0.4,
-  "end_t": 18.35
+  "longest_s": 0,
+  "end_t": 0
  },
  "deep_ocean_still": {
   "longest_s": 0,
   "end_t": 0
  },
  "youtube_token": "ok",
- "opening": [],
+ "opening": [
+  [
+   "ai-story",
+   {
+    "center": 1.432,
+    "logk": 0.273,
+    "same_zoom": true,
+    "pan_diff": 164.9
+   }
+  ],
+  [
+   "unabomber-mystery",
+   {
+    "center": 0.757,
+    "logk": 0.361,
+    "same_zoom": true,
+    "pan_diff": 165.3
+   }
+  ]
+ ],
  "layout": {
-  "frames": 433,
+  "frames": 440,
   "layout_flags": 0,
-  "icon_share": 0.591,
-  "icon_secs": "........xxx...xxxxxxxx...xxxxxxx.xxxxxxxx...",
+  "icon_share": 0.6,
+  "icon_secs": "........xxx...xxxxxxxx...xxxxxxxxxxxxxxxx....",
   "groups_per_10s": [
    0,
    0,
@@ -140,8 +151,8 @@
    ],
    [
     "UNITED STATES",
-    42.2,
-    44.35
+    42.89,
+    45.04
    ],
    [
     "San Jose",
@@ -151,7 +162,7 @@
    [
     "Santa Clara",
     12.03,
-    14.57
+    14.52
    ],
    [
     "Hsinchu, Taiwan",
@@ -168,7 +179,7 @@
     "DINER TO",
     "$4T CHIP GIANT"
    ],
-   "hero": "ChipDieFX + DistLine (San Jose Denny's to Santa Clara NVIDIA HQ)",
+   "hero": "CPUvsGPUFX + DistLine (San Jose Denny's to Santa Clara NVIDIA HQ)",
    "t": null,
    "view": [
     -121.922,
@@ -183,11 +194,11 @@
  "semantics": {
   "declared": 8,
   "kinds": {
-   "number": 3,
-   "prop": 0,
-   "graphic": 0,
    "label": 5,
-   "badge": 0
+   "badge": 0,
+   "graphic": 0,
+   "prop": 0,
+   "number": 3
   }
  },
  "fails": []
