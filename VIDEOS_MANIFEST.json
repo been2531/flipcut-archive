@@ -542,7 +542,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-26T13:17:30",
+ "updated": "2026-10-26T13:18:52",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -1639,6 +1639,24 @@
    "size": 100394225,
    "tag": "videos-20261021",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261021/next6__eng_test__country__tokyo-gcans__tokyo-gcans.mp4"
+  },
+  "next6/eng_test/country/unabomber-mystery/ggt/qc/unabomber-mystery_preview720.mp4": {
+   "asset": "next6__eng_test__country__unabomber-mystery__ggt__qc__unabomber-mystery_preview720.mp4",
+   "mtime": "2026-10-26T13:15:31",
+   "path": "next6/eng_test/country/unabomber-mystery/ggt/qc/unabomber-mystery_preview720.mp4",
+   "sha256": "48713074299a77145845c5669df728c89a029b82ad90076534e863103911ed2e",
+   "size": 17732104,
+   "tag": "videos-20261026",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261026/next6__eng_test__country__unabomber-mystery__ggt__qc__unabomber-mystery_preview720.mp4"
+  },
+  "next6/eng_test/country/unabomber-mystery/unabomber-mystery.mp4": {
+   "asset": "next6__eng_test__country__unabomber-mystery__unabomber-mystery.mp4",
+   "mtime": "2026-10-26T13:15:19",
+   "path": "next6/eng_test/country/unabomber-mystery/unabomber-mystery.mp4",
+   "sha256": "120b9af7abd38918b849483a13f4bb876f7ae62b156895b463f18c6aeb5e9f73",
+   "size": 169557519,
+   "tag": "videos-20261026",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261026/next6__eng_test__country__unabomber-mystery__unabomber-mystery.mp4"
   },
   "next6/eng_test/rebuild/e1-octopus/rb-e1/rb-e1.mp4": {
    "asset": "next6__eng_test__rebuild__e1-octopus__rb-e1__rb-e1.mp4",
