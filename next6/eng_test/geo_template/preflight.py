@@ -439,6 +439,13 @@ else:
         else:
             _ti=_Im.open(_tf)
             if _ti.size!=(1080,1920) or os.path.getsize(_tf)>2_000_000: fail("thumb",f"thumbnail {_ti.size} {os.path.getsize(_tf)} B (need 1080x1920 JPEG < 2 MB)")
+            _lf=os.path.splitext(_tf)[0]+"_layout.json"
+            if os.path.exists(_lf):
+                _lj=json.load(open(_lf))
+                for _el in _lj.get("elements",[]):
+                    _b=_el["bbox"]
+                    if _b[0]<95 or _b[1]<200 or _b[2]>985 or _b[3]>1560:
+                        fail("thumb",f"thumbnail {_el['kind']} '{_el.get('text','')}' bbox {_b} outside mobile Shorts grid safe box (95,200,985,1560) (lesson ae)")
 # (j) upload checklist on --release (lesson j)
 if "--release" in OPT:
     try:

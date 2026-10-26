@@ -1,0 +1,36 @@
+{
+ "grid_crop": [
+  52,
+  152,
+  1028,
+  1768
+ ],
+ "safe_box": [
+  110,
+  220,
+  970,
+  1540
+ ],
+ "elements": [
+  {
+   "kind": "headline",
+   "text": "WHERE AI / WAS BORN",
+   "bbox": [
+    143,
+    231,
+    952,
+    570
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Dartmouth, 1956",
+   "bbox": [
+    315,
+    1230,
+    907,
+    1347
+   ]
+  }
+ ]
+}

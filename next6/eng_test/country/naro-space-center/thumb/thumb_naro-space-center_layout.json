@@ -1,0 +1,36 @@
+{
+ "grid_crop": [
+  52,
+  152,
+  1028,
+  1768
+ ],
+ "safe_box": [
+  110,
+  220,
+  970,
+  1540
+ ],
+ "elements": [
+  {
+   "kind": "headline",
+   "text": "ONE ISLAND / TO SPACE",
+   "bbox": [
+    134,
+    227,
+    943,
+    546
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Naro Space Center",
+   "bbox": [
+    130,
+    1199,
+    706,
+    1300
+   ]
+  }
+ ]
+}

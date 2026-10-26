@@ -1,0 +1,36 @@
+{
+ "grid_crop": [
+  52,
+  152,
+  1028,
+  1768
+ ],
+ "safe_box": [
+  110,
+  220,
+  970,
+  1540
+ ],
+ "elements": [
+  {
+   "kind": "headline",
+   "text": "WHAT'S UNDER / THIS FIELD?",
+   "bbox": [
+    137,
+    228,
+    949,
+    512
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "near Tokyo",
+   "bbox": [
+    473,
+    1227,
+    892,
+    1329
+   ]
+  }
+ ]
+}

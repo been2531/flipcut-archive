@@ -1,0 +1,36 @@
+{
+ "grid_crop": [
+  52,
+  152,
+  1028,
+  1768
+ ],
+ "safe_box": [
+  110,
+  220,
+  970,
+  1540
+ ],
+ "elements": [
+  {
+   "kind": "headline",
+   "text": "AIRPORT / AT SEA",
+   "bbox": [
+    181,
+    228,
+    893,
+    582
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Kansai Airport",
+   "bbox": [
+    152,
+    1288,
+    613,
+    1387
+   ]
+  }
+ ]
+}

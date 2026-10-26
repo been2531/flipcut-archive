@@ -124,3 +124,13 @@ No GGT comparison sheets / side-by-sides unless the user asks. Re-render only fo
   - (z) Weather/typhoon actors must have multi-layer spiral clouds (`n_cloud_layers >= 2`), eye structure (`has_eye=True`), and wind particles (`has_wind_particles=True`). [quality: weather_fx]
   - (aa) Declare `TRACK` in `('company','ai','mystery','history','people','geo')` and anchor every beat to real map coordinates. [plan: TRACK]
   - (ab) Calibrate high-res Esri/USGS layer chroma for the `ggt2` LUT so `sat_median` stays inside 0.34–0.67, and pass `EXCL=BigNum` to `still2.py` when extracting thumbnail backgrounds. [stills / thumb]
+
+## 15. Step 0 Story Blueprint, Cross-Region Transitions & Mobile Grid Safe-Zone (2026-10-26)
+- [ ] **Step 0 — Story & Visual Direction Blueprint BEFORE Coding/Rendering**:
+  - Do not rush straight into rendering. First design: (1) Core geographic hook, (2) Beat-by-beat narrative flow where the map explains *why* each location matters, (3) Bespoke graphics/effects/icons tailored to each beat (no generic recycled rings/dots), and (4) Camera & transition choreography between locations.
+- [ ] **Lesson (ac) — Cross-Region Ballistic Camera Arc & Shortest-Longitude Wrap**:
+  - Moving between regions separated by `D > 60 km` must follow a ballistic zoom-out -> wide pan -> zoom-in arc (`w_apex >= min(800 km, 0.5 * D)`) so the camera never streaks across low-res base tiles at street-level zoom. Trans-Pacific moves (`-122° <-> +121°/+127°`) must wrap across `±180°` (the Pacific) rather than panning backwards across Eurasia/Atlantic. [camera: cross_region]
+- [ ] **Lesson (ad) — Zero Visible Plate Edges on 9:16 Screen**:
+  - Because 9:16 height is `1.78 × width`, any local plate (`z >= 11`) whose extent is smaller than the 9:16 viewport at its ramp-in scale `s0` appears as a floating rectangular patch with visible borders. Every layer in `LAYERS` must cover 100% of the screen whenever `zw(s, s0, s1) > 0.05` and the viewport intersects the layer (`partial_plate_edge == 0`). [camera: partial_plate_edge]
+- [ ] **Lesson (ae) — Mobile Shorts 3-Column Grid Thumbnail Safe Box**:
+  - YouTube mobile Shorts grid crops `1080×1920` thumbnails to `(52, 152, 1028, 1768)` and overlays view counts at `y = 1610..1768`. Every thumbnail headline and label bbox (recorded in `thumb_<slug>_layout.json` by `compose.save_thumb`) must sit strictly inside `SAFE_BOX = (110, 220, 970, 1540)`. [thumb: grid_safe]

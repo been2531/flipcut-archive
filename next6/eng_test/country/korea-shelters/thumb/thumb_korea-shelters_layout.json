@@ -1,0 +1,36 @@
+{
+ "grid_crop": [
+  52,
+  152,
+  1028,
+  1768
+ ],
+ "safe_box": [
+  110,
+  220,
+  970,
+  1540
+ ],
+ "elements": [
+  {
+   "kind": "headline",
+   "text": "WHERE WOULD / YOU RUN?",
+   "bbox": [
+    135,
+    227,
+    950,
+    523
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Seoul",
+   "bbox": [
+    230,
+    1374,
+    457,
+    1471
+   ]
+  }
+ ]
+}
