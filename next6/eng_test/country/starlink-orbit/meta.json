@@ -20,7 +20,7 @@
  "madeForKids": false,
  "selfDeclaredMadeForKids": false,
  "containsSyntheticMedia": true,
- "doNotUpload": true,
+ "doNotUpload": false,
  "playlistId": "PLPieavUuLBEo",
  "firstComment": "550 km vs 36,000 km — cutting signal lag from 600 ms down to 25 ms with orbital lasers! Have you ever seen a Starlink train in the night sky? 👇",
  "localizations": {
@@ -124,5 +124,6 @@
    "title": "Why SpaceX Put 7,000 Satellites Just 550 km Above Earth 🛰️",
    "description": "Why did SpaceX launch 7,000 Starlink satellites into a low 550 km orbit instead of 36,000 km geostationary space? From the Starlink factory in Redmond, Washington to Falcon 9 launches at Cape Canaveral, Florida, see how low-Earth orbit and space lasers cut internet latency from 600 ms down to 25 ms.\n\nNarration: AI voice. Map imagery: NASA Blue Marble, Sentinel-2 cloudless, Esri World Imagery.\n\n#SpaceX #Starlink #satellites #geography #map #internet #shorts"
   }
- }
+ },
+ "doNotUploadReason": "upload approved by the user 2026-10-27 14:46 KST (t608u)"
 }

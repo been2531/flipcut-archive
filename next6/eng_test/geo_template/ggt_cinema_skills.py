@@ -231,7 +231,7 @@ def draw_stacked_glass_pills(cv, x_left, y_top, items, dt, al=1.0):
     `items`: list of `(txt, bg_rgb)`."""
     if al <= 0.01:
         return
-    f = GS._font("Fredoka", 700, 30)
+    f = GS._font("Fredoka", 700, 34)
     for idx, (txt, bg_col) in enumerate(items):
         u = GS._spring(dt - idx * 0.16)
         if u <= 0.02:
@@ -263,7 +263,7 @@ def draw_prohibition_row(cv, cx, cy, dt, al=1.0):
         (   0.0, "drop",  "No Water"),
         ( 165.0, "phone", "No Phone"),
     ]
-    f_lb = GS._font("Fredoka", 700, 24)
+    f_lb = GS._font("Fredoka", 700, 28)
     for idx, (ox, kind, lbl) in enumerate(specs):
         u = GS._spring(dt - idx * 0.22)
         if u <= 0.02:
@@ -354,7 +354,7 @@ def draw_tactile_polaroid(cv, cx, cy, w, h, inside_fn, caption_txt="", tilt=-5.0
     cv.restore()
     cv.drawRect(ph_rc, _st((40, 48, 60), 0.45 * al, 2.0))
     if caption_txt:
-        GS._cstr(cv, caption_txt, 0, H_tot / 2 - 16, GS._font("Fredoka", 700, 22), (24, 28, 36), al, shadow=False, outline_w=0)
+        GS._cstr(cv, caption_txt, 0, H_tot / 2 - 16, GS._font("Fredoka", 700, 28), (24, 28, 36), al, shadow=False, outline_w=0)
     CFX.draw_pushpin(cv, 0, -H_tot / 2 + 8, al=al, col=pin_col, scale=1.05)
     cv.restore()
 

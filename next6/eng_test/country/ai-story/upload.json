@@ -6,7 +6,7 @@
  "publishAt_kst": "2026-10-30 18:00 KST",
  "title": "Where Was Artificial Intelligence Actually Born? 🤖",
  "uploaded": "2026-10-27T11:08:05.416539+09:00",
- "status": "uploaded_scheduled",
+ "status": "public",
  "doNotUpload": false,
  "version": "v12",
  "caption": "AUieDaYsCUkrLhh1CxKoFzIpsVAk5cWwC9DsoqzXWEpw8J9L5HpeksCg",
@@ -45,7 +45,7 @@
    "zh-Hant"
   ],
   "title_live": "Where Was Artificial Intelligence Actually Born? 🤖",
-  "privacy": "private",
+  "privacy": "public",
   "publishAt": "2026-10-30T09:00:00Z",
   "madeForKids": false,
   "selfDeclaredMadeForKids": false,

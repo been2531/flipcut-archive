@@ -580,6 +580,13 @@ if "--release" in OPT:
         if not _m.get("playlistId"): fail("meta","playlistId missing")
         if _m.get("defaultLanguage","en")!="en" or _m.get("defaultAudioLanguage","en")!="en": fail("meta","default languages must be en")
     except FileNotFoundError: pass
+# (ao) mobile minimum font size floor (lesson ao, 2026-10-27 t608u): no micro-fonts < 26px on 1080x1920 canvas for new episodes
+_LEGACY_FONT_EPS={"netherlands-maeslant","korea-shelters","tokyo-gcans","saemangeum-seawall","naro-space-center","kansai-airport","nvidia-story","unabomber-mystery","ai-story","undersea-cables","starlink-orbit","tibet-nofly"}
+_src_txt=open(SRC).read()
+_small_fonts=[int(m.group(1)) for m in _re2.finditer(r'_font\(\s*["\'][^"\']+["\']\s*,\s*\d+\s*,\s*(\d+)\s*\)',_src_txt) if int(m.group(1))<26]
+R["font_floor"]=dict(min_px=min([int(m.group(1)) for m in _re2.finditer(r'_font\(\s*["\'][^"\']+["\']\s*,\s*\d+\s*,\s*(\d+)\s*\)',_src_txt)] or [32]),below_26px=_small_fonts)
+if _small_fonts and os.path.basename(EPD) not in _LEGACY_FONT_EPS:
+    fail("layout",f"[font-size-floor] font sizes {_small_fonts} px < 26 px mobile legibility floor — compress copy to 2-4 words and use >= 28-36 px (lesson ao)")
 R["semantics"]=dict(declared=len(sem),kinds={k:sum(1 for _,x in sem if x==k) for k in KINDS})
 # ---------------------------------------------------------------- stills
 if "--no-stills" not in OPT:

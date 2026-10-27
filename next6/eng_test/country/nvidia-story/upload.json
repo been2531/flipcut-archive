@@ -6,7 +6,7 @@
  "publishAt_kst": "2026-10-28 18:00 KST",
  "title": "How a Roadside Diner Built a $4 Trillion Chip Giant 🍟",
  "uploaded": "2026-10-27T11:07:40.836887+09:00",
- "status": "uploaded_scheduled",
+ "status": "public",
  "doNotUpload": false,
  "version": "v12",
  "caption": "AUieDaa9KYM1cj51zn7Pfrufh34YH1k8M3tQrLv41ZAiQ5pOYYm_eyWh",
@@ -45,7 +45,7 @@
    "zh-Hant"
   ],
   "title_live": "How a Roadside Diner Built a $4 Trillion Chip Giant 🍟",
-  "privacy": "private",
+  "privacy": "public",
   "publishAt": "2026-10-28T09:00:00Z",
   "madeForKids": false,
   "selfDeclaredMadeForKids": false,

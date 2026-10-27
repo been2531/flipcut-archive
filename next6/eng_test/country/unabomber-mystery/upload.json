@@ -6,7 +6,7 @@
  "publishAt_kst": "2026-10-29 18:00 KST",
  "title": "How One Tiny Cabin Solved an 18-Year FBI Mystery 🌲",
  "uploaded": "2026-10-27T11:07:52.339515+09:00",
- "status": "uploaded_scheduled",
+ "status": "public",
  "doNotUpload": false,
  "version": "v12",
  "caption": "AUieDaZDz3URdZ0I7OueRON0gJkcZiQJkC4dAmzkRKJd-VfJEmPRPLf7",
@@ -45,7 +45,7 @@
    "zh-Hant"
   ],
   "title_live": "How One Tiny Cabin Solved an 18-Year FBI Mystery 🌲",
-  "privacy": "private",
+  "privacy": "public",
   "publishAt": "2026-10-29T09:00:00Z",
   "madeForKids": false,
   "selfDeclaredMadeForKids": false,

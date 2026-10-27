@@ -3,27 +3,57 @@
   "videoId": "uKLAZ2j5z8k",
   "ep": "nvidia-story",
   "title": "How a Roadside Diner Built a $4 Trillion Chip Giant 🍟",
-  "status": "private",
+  "status": "posted",
   "publishAt": "2026-10-28T09:00:00Z",
   "publishAt_kst": "2026-10-28 18:00 KST",
-  "comment": "From a Denny's booth with bottomless coffee to a $4 trillion AI giant. Which company's map story should we trace next? 👇"
+  "comment": "From a Denny's booth with bottomless coffee to a $4 trillion AI giant. Which company's map story should we trace next? 👇",
+  "commentId": "Ugwo-lH-3m7gtkGPzvt4AaABAg"
  },
  {
   "videoId": "Gtm0lFq6dqY",
   "ep": "unabomber-mystery",
   "title": "How One Tiny Cabin Solved an 18-Year FBI Mystery 🌲",
-  "status": "private",
+  "status": "posted",
   "publishAt": "2026-10-29T09:00:00Z",
   "publishAt_kst": "2026-10-29 18:00 KST",
-  "comment": "17 years of clues across the map, solved by recognizing a few rare phrases in a letter. What geographic mystery should we map next? 👇"
+  "comment": "17 years of clues across the map, solved by recognizing a few rare phrases in a letter. What geographic mystery should we map next? 👇",
+  "commentId": "UgyKA5rfMs1jnmdUqU54AaABAg"
  },
  {
   "videoId": "R61p3NDFjto",
   "ep": "ai-story",
   "title": "Where Was Artificial Intelligence Actually Born? 🤖",
+  "status": "posted",
+  "publishAt": "2026-10-30T09:00:00Z",
+  "publishAt_kst": "2026-10-30 18:00 KST",
+  "comment": "From 10 scientists in one college hall in 1956 to gigawatt data centers today. Where do you think the next AI breakthrough will come from? 👇",
+  "commentId": "UgyQecJGa1uGsZAjaz14AaABAg"
+ },
+ {
+  "videoId": "0FHZd9iRGGo",
+  "ep": "undersea-cables",
+  "title": "Why 99% of Global Internet Squeezes Through One Tiny Strait 🌐",
+  "status": "private",
+  "publishAt": "2026-10-28T09:00:00Z",
+  "publishAt_kst": "2026-10-28 18:00 KST",
+  "comment": "99% of global internet travels through garden-hose-thin cables on the seabed — not satellites! Which global chokepoint should we map next? 👇"
+ },
+ {
+  "videoId": "PZ1INWY2iUI",
+  "ep": "starlink-orbit",
+  "title": "Why SpaceX Put 7,000 Satellites Just 550 km Above Earth 🛰️",
+  "status": "private",
+  "publishAt": "2026-10-29T09:00:00Z",
+  "publishAt_kst": "2026-10-29 18:00 KST",
+  "comment": "550 km vs 36,000 km — cutting signal lag from 600 ms down to 25 ms with orbital lasers! Have you ever seen a Starlink train in the night sky? 👇"
+ },
+ {
+  "videoId": "BhYPpWt2lxo",
+  "ep": "tibet-nofly",
+  "title": "Why Airplanes Almost Never Fly Over Tibet ✈️",
   "status": "private",
   "publishAt": "2026-10-30T09:00:00Z",
   "publishAt_kst": "2026-10-30 18:00 KST",
-  "comment": "From 10 scientists in one college hall in 1956 to gigawatt data centers today. Where do you think the next AI breakthrough will come from? 👇"
+  "comment": "Cruising at 10,600 m is above Everest — until a cabin pressure emergency forces a descent to 3,000 m over a 4,500 m plateau! Which flight route mystery should we map next? 👇"
  }
 ]
