@@ -622,7 +622,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-27T18:57:53",
+ "updated": "2026-10-27T21:09:16",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -1491,19 +1491,19 @@
   },
   "next6/eng_test/country/starlink-orbit/starlink-orbit.mp4": {
    "asset": "next6__eng_test__country__starlink-orbit__starlink-orbit.mp4",
-   "mtime": "2026-10-27T18:08:11",
+   "mtime": "2026-10-27T20:37:22",
    "path": "next6/eng_test/country/starlink-orbit/starlink-orbit.mp4",
-   "sha256": "d2cc4b0149e594792a9a4100a0a49e4686f1487adb1e4a134989522e7a357c1a",
-   "size": 98280348,
+   "sha256": "cb7467c7d5ab919f23bf73f62626eb4780573ef7335e2e53654cef71fd5e283f",
+   "size": 89589026,
    "tag": "videos-20261027",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__country__starlink-orbit__starlink-orbit.mp4"
   },
   "next6/eng_test/country/tibet-nofly/tibet-nofly.mp4": {
    "asset": "next6__eng_test__country__tibet-nofly__tibet-nofly.mp4",
-   "mtime": "2026-10-27T18:10:47",
+   "mtime": "2026-10-27T19:50:10",
    "path": "next6/eng_test/country/tibet-nofly/tibet-nofly.mp4",
-   "sha256": "a6f00d2fcc88f124047eac279e77061472fae631f12742a0a8de282fcfd79c72",
-   "size": 82554044,
+   "sha256": "f4b86e210cdb730baace67aad391cb19d4896521a4717a78ef7b23a64f3200bc",
+   "size": 84063579,
    "tag": "videos-20261027",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__country__tibet-nofly__tibet-nofly.mp4"
   },
@@ -1785,10 +1785,10 @@
   },
   "next6/eng_test/country/undersea-cables/undersea-cables.mp4": {
    "asset": "next6__eng_test__country__undersea-cables__undersea-cables.mp4",
-   "mtime": "2026-10-27T18:17:39",
+   "mtime": "2026-10-27T19:46:17",
    "path": "next6/eng_test/country/undersea-cables/undersea-cables.mp4",
-   "sha256": "90722ad9637d3212d87eea4fa6707359d8f2af794f26c3d22178cd90fe5d19b2",
-   "size": 66296549,
+   "sha256": "affcb856cf42f2029877570c455674eda90bd24161e4e1c64f7a1bcbf750e345",
+   "size": 65310529,
    "tag": "videos-20261027",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__country__undersea-cables__undersea-cables.mp4"
   },
