@@ -1,129 +1,133 @@
 {
-  "title": "How a Roadside Diner Built a $4 Trillion Chip Giant 🍟",
-  "description": "In April 1993, Jensen Huang, Chris Malachowsky, and Curtis Priem sketched the plan for NVIDIA in a corner booth at the Berryessa Denny's in San Jose, California. Just 10 km west in Santa Clara, they designed a parallel graphics processor (GPU) capable of running thousands of calculations at once. Because NVIDIA is a fabless chip designer, its blueprints travel about 10,400 km across the Pacific to Hsinchu Science Park in Taiwan, where TSMC's cleanrooms etch billions of transistors onto silicon wafers—even as Pacific typhoons sweep the Taiwan Strait—before finished chips fly back to NVIDIA's Endeavor and Voyager headquarters in Santa Clara.\n\nSources: NVIDIA Corporate Timeline & Official Blog, \"How a Denny's Booth Helped Birth NVIDIA\" (2655 Berryessa Rd, San Jose; 2788 San Tomas Expressway, Santa Clara); TSMC Fab 12 / Hsinchu Science Park official documentation; U.S. SEC filings.\n\nSatellite imagery: Esri World Imagery (high-resolution oversampled mosaic) & NASA Blue Marble Next Generation (public domain). Borders: Natural Earth (public domain). Flag: Wikimedia Commons (public domain).\nSchematic elements: the trans-Pacific supply route, wafer/GPU die graphics, and the Pacific typhoon spiral are illustrative drawings, not to scale.\nFont: Fredoka (SIL OFL 1.1).\nMusic: original background track made for FlipCut (synthesised in code from scratch). Sound effects: Kenney (CC0).\n\nNarration: AI voice\n\n#NVIDIA #Semiconductors #Geography #Shorts",
-  "tags": [
-    "NVIDIA",
-    "Jensen Huang",
-    "TSMC",
-    "Silicon Valley",
-    "San Jose",
-    "Santa Clara",
-    "Taiwan",
-    "Hsinchu",
-    "geography",
-    "map",
-    "shorts"
-  ],
-  "categoryId": "27",
-  "defaultLanguage": "en",
-  "defaultAudioLanguage": "en",
-  "privacyStatus": "public",
-  "madeForKids": false,
-  "containsSyntheticMedia": true,
-  "file": "/workspace/next6/eng_test/country/nvidia-story/nvidia-story.mp4",
-  "firstComment": "From a Denny's booth with bottomless coffee to a $4 trillion AI giant. Which company's map story should we trace next? 👇",
-  "playlistId": "PLPieavUuLBEo",
-  "playlistTitle": "World Map Stories 🌍",
-  "titlePattern": "how",
-  "doNotUpload": true,
-  "doNotUploadReason": "awaiting user review of first 3 new-track episodes (2026-10-26)",
-  "version": "ggt-nvidia-t1",
-  "localizations": {
-    "ko": {
-      "title": "동네 식당 부스에서 탄생한 4조 달러 반도체 제국 🍟",
-      "description": "1993년 산호세의 데니스 식당 구석 자리에서 시작된 엔비디아가 10km 옆 산타클라라 본사와 태평양 건너 1만km 밖 대만 신주 TSMC 파운드리를 잇는 글로벌 공급망으로 세계 최대 AI 반도체 기업이 되기까지의 지리적 이야기입니다.\n\nNarration: AI voice"
-    },
-    "ja": {
-      "title": "ダイナーの片隅から生まれた4兆ドル半導体帝国 🍟",
-      "description": "1993年、サンノゼのデニーズのブースで構想されたNVIDIAが、10km先のサンタクララ本社と太平洋を越えた約1万km先の台湾・新竹TSMCを結ぶ供給網で世界最大のAI半導体企業になるまでの地図ストーリー。\n\nNarration: AI voice"
-    },
-    "zh-Hans": {
-      "title": "从路边餐厅卡座诞生的4万亿美元芯片巨头 🍟",
-      "description": "1993年，三位工程师在圣何塞丹尼餐厅的卡座里构想出英伟达（NVIDIA），从10公里外的圣克拉拉总部到跨越太平洋一万公里的台湾新竹台积电晶圆厂，追踪造就AI芯片巨头的地理轨迹。\n\nNarration: AI voice"
-    },
-    "zh-Hant": {
-      "title": "從路邊餐廳卡座誕生的4兆美元晶片巨頭 🍟",
-      "description": "1993年，三位工程師在聖荷西丹尼餐廳的卡座裡構想出輝達（NVIDIA），從10公里外的聖塔克拉拉總部到跨越太平洋一萬公里的台灣新竹台積電晶圓廠，追蹤造就AI晶片巨頭的地理軌跡。\n\nNarration: AI voice"
-    },
-    "es": {
-      "title": "Cómo una cafetería creó un gigante de chips de $4 billones 🍟",
-      "description": "En 1993, tres ingenieros esbozaron NVIDIA en un restaurante Denny's de San José, California, conectando Santa Clara con las fundiciones de TSMC en Hsinchu, Taiwán, a 10.000 km a través del Pacífico.\n\nNarration: AI voice"
-    },
-    "es-US": {
-      "title": "Cómo una cafetería creó un gigante de chips de $4 billones 🍟",
-      "description": "En 1993, tres ingenieros esbozaron NVIDIA en un restaurante Denny's de San José, California, conectando Santa Clara con las fundiciones de TSMC en Hsinchu, Taiwán, a 10.000 km a través del Pacífico.\n\nNarration: AI voice"
-    },
-    "pt": {
-      "title": "Como uma lanchonete criou uma gigante de chips de US$ 4 trilhões 🍟",
-      "description": "Em 1993, três engenheiros esboçaram a NVIDIA em uma mesa do Denny's em San Jose, Califórnia, ligando Santa Clara às fábricas da TSMC em Hsinchu, Taiwan, a 10.000 km pelo Pacífico.\n\nNarration: AI voice"
-    },
-    "pt-BR": {
-      "title": "Como uma lanchonete criou uma gigante de chips de US$ 4 trilhões 🍟",
-      "description": "Em 1993, três engenheiros esboçaram a NVIDIA em uma mesa do Denny's em San Jose, Califórnia, ligando Santa Clara às fábricas da TSMC em Hsinchu, Taiwan, a 10.000 km pelo Pacífico.\n\nNarration: AI voice"
-    },
-    "fr": {
-      "title": "Comment un diner a donné naissance à un géant des puces à 4 000 Mds $ 🍟",
-      "description": "En 1993, trois ingénieurs ont esquissé NVIDIA dans un restaurant Denny's à San José, reliant Santa Clara aux fonderies TSMC de Hsinchu à Taïwan, à 10 000 km à travers le Pacifique.\n\nNarration: AI voice"
-    },
-    "fr-FR": {
-      "title": "Comment un diner a donné naissance à un géant des puces à 4 000 Mds $ 🍟",
-      "description": "En 1993, trois ingénieurs ont esquissé NVIDIA dans un restaurant Denny's à San José, reliant Santa Clara aux fonderies TSMC de Hsinchu à Taïwan, à 10 000 km à travers le Pacifique.\n\nNarration: AI voice"
-    },
-    "de": {
-      "title": "Wie aus einem Diner ein 4-Billionen-Dollar-Chip-Gigant wurde 🍟",
-      "description": "1993 entwarfen drei Ingenieure NVIDIA in einem Denny's-Diner in San Jose und verbanden Santa Clara über 10.000 km über den Pazifik mit den TSMC-Fabriken im taiwanesischen Hsinchu.\n\nNarration: AI voice"
-    },
-    "de-DE": {
-      "title": "Wie aus einem Diner ein 4-Billionen-Dollar-Chip-Gigant wurde 🍟",
-      "description": "1993 entwarfen drei Ingenieure NVIDIA in einem Denny's-Diner in San Jose und verbanden Santa Clara über 10.000 km über den Pazifik mit den TSMC-Fabriken im taiwanesischen Hsinchu.\n\nNarration: AI voice"
-    },
-    "it": {
-      "title": "Come una tavola calda ha creato un colosso dei chip da 4.000 miliardi $ 🍟",
-      "description": "Nel 1993 tre ingegneri progettarono NVIDIA in un Denny's di San Jose, collegando Santa Clara alle fonderie TSMC di Hsinchu, Taiwan, a 10.000 km attraverso il Pacifico.\n\nNarration: AI voice"
-    },
-    "nl": {
-      "title": "Hoe een wegrestaurant een chipgigant van $ 4 biljoen bouwde 🍟",
-      "description": "In 1993 schetsten drie ingenieurs NVIDIA in een Denny's in San Jose, en verbonden Santa Clara over 10.000 km via de Stille Oceaan met de TSMC-fabrieken in Hsinchu, Taiwan.\n\nNarration: AI voice"
-    },
-    "pl": {
-      "title": "Jak przydrożny bar stworzył giganta chipów wartego 4 biliony $ 🍟",
-      "description": "W 1993 roku trzej inżynierowie naszkicowali plan NVIDIA w restauracji Denny's w San Jose, łącząc Santa Clara z fabrykami TSMC w Hsinchu na Tajwanie, 10 000 km przez Pacyfik.\n\nNarration: AI voice"
-    },
-    "ru": {
-      "title": "Как придорожное кафе создало чип-гиганта на $4 трлн 🍟",
-      "description": "В 1993 году трое инженеров набросали план NVIDIA за столиком кафе Denny's в Сан-Хосе, соединив Санта-Клару через 10 000 км Тихого океана с фабриками TSMC в тайваньском Синьчжу.\n\nNarration: AI voice"
-    },
-    "uk": {
-      "title": "Як придорожнє кафе створило чип-гіганта на $4 трлн 🍟",
-      "description": "У 1993 році троє інженерів накидали план NVIDIA за столиком кафе Denny's у Сан-Хосе, з'єднавши Санта-Клару через 10 000 км Тихого океану з фабриками TSMC у тайванському Сіньчжу.\n\nNarration: AI voice"
-    },
-    "tr": {
-      "title": "Bir Yol Kenarı Lokantası 4 Trilyon Dolarlık Çip Devini Nasıl Kurdu 🍟",
-      "description": "1993'te üç mühendis San Jose'deki bir Denny's lokantasında NVIDIA'yı tasarladı; Santa Clara'yı Pasifik'in 10.000 km ötesindeki Tayvan Hsinchu TSMC tesislerine bağladı.\n\nNarration: AI voice"
-    },
-    "ar": {
-      "title": "كيف بنى مطعم على الطريق عملاق رقائق بقيمة 4 تريليونات دولار 🍟",
-      "description": "في عام 1993 رسم ثلاثة مهندسين خطة إنفيديا في مطعم بمدينة سان خوسيه، ليربطوا سانتا كلارا عبر 10 آلاف كم فوق المحيط الهادئ بمصانع TSMC في شينتشو بتايوان.\n\nNarration: AI voice"
-    },
-    "hi": {
-      "title": "कैसे एक डाइनर बूथ ने $4 ट्रिलियन की चिप कंपनी बनाई 🍟",
-      "description": "1993 में सैन होज़े के एक डेनीज़ रेस्तरां में तीन इंजीनियरों ने NVIDIA की नींव रखी, जो सांता क्लारा को प्रशांत महासागर के पार 10,000 किमी दूर ताइवान के TSMC प्लांट से जोड़ती है।\n\nNarration: AI voice"
-    },
-    "id": {
-      "title": "Bagaimana Restoran Pinggir Jalan Membangun Raksasa Chip $4 Triliun 🍟",
-      "description": "Pada 1993, tiga insinyur merancang NVIDIA di restoran Denny's San Jose, menghubungkan Santa Clara sejauh 10.000 km melintasi Pasifik ke pabrik TSMC di Hsinchu, Taiwan.\n\nNarration: AI voice"
-    },
-    "ms": {
-      "title": "Bagaimana Restoran Tepi Jalan Membina Gergasi Cip $4 Trilion 🍟",
-      "description": "Pada 1993, tiga jurutera melakar NVIDIA di restoran Denny's San Jose, menghubungkan Santa Clara sejauh 10,000 km merentasi Pasifik ke kilang TSMC di Hsinchu, Taiwan.\n\nNarration: AI voice"
-    },
-    "th": {
-      "title": "ร้านอาหารริมทางสร้างยักษ์ใหญ่ชิปมูลค่า 4 ล้านล้านดอลลาร์ได้อย่างไร 🍟",
-      "description": "ในปี 1993 วิศวกรสามคนร่างแผนสร้าง NVIDIA ที่ร้าน Denny's ในซานโฮเซ เชื่อมซานตาคลาราข้ามมหาสมุทรแปซิฟิกกว่า 10,000 กม. ไปยังโรงงาน TSMC ในซินจู๋ ไต้หวัน\n\nNarration: AI voice"
-    },
-    "vi": {
-      "title": "Quán ăn ven đường đã tạo nên gã khổng lồ chip 4 nghìn tỷ USD thế nào 🍟",
-      "description": "Năm 1993, ba kỹ sư phác thảo NVIDIA tại quán Denny's ở San Jose, kết nối Santa Clara vượt 10.000 km qua Thái Bình Dương tới nhà máy TSMC ở Tân Trúc, Đài Loan.\n\nNarration: AI voice"
-    }
+ "title": "How a Roadside Diner Built a $4 Trillion Chip Giant 🍟",
+ "description": "In April 1993, Jensen Huang, Chris Malachowsky, and Curtis Priem sketched the plan for NVIDIA in a corner booth at the Berryessa Denny's in San Jose, California. Just 10 km west in Santa Clara, they designed a parallel graphics processor (GPU) capable of running thousands of calculations at once. Because NVIDIA is a fabless chip designer, its blueprints travel about 10,400 km across the Pacific to Hsinchu Science Park in Taiwan, where TSMC's cleanrooms etch billions of transistors onto silicon wafers—even as Pacific typhoons sweep the Taiwan Strait—before finished chips fly back to NVIDIA's Endeavor and Voyager headquarters in Santa Clara.\n\nSources: NVIDIA Corporate Timeline & Official Blog, \"How a Denny's Booth Helped Birth NVIDIA\" (2655 Berryessa Rd, San Jose; 2788 San Tomas Expressway, Santa Clara); TSMC Fab 12 / Hsinchu Science Park official documentation; U.S. SEC filings.\n\nSatellite imagery: Esri World Imagery (high-resolution oversampled mosaic) & NASA Blue Marble Next Generation (public domain). Borders: Natural Earth (public domain). Flag: Wikimedia Commons (public domain).\nSchematic elements: the trans-Pacific supply route, wafer/GPU die graphics, and the Pacific typhoon spiral are illustrative drawings, not to scale.\nFont: Fredoka (SIL OFL 1.1).\nMusic: original background track made for FlipCut (synthesised in code from scratch). Sound effects: Kenney (CC0).\n\nNarration: AI voice\n\n#NVIDIA #Semiconductors #Geography #Shorts",
+ "tags": [
+  "NVIDIA",
+  "Jensen Huang",
+  "TSMC",
+  "Silicon Valley",
+  "San Jose",
+  "Santa Clara",
+  "Taiwan",
+  "Hsinchu",
+  "geography",
+  "map",
+  "shorts"
+ ],
+ "categoryId": "27",
+ "defaultLanguage": "en",
+ "defaultAudioLanguage": "en",
+ "privacyStatus": "public",
+ "madeForKids": false,
+ "containsSyntheticMedia": true,
+ "file": "/workspace/next6/eng_test/country/nvidia-story/nvidia-story.mp4",
+ "firstComment": "From a Denny's booth with bottomless coffee to a $4 trillion AI giant. Which company's map story should we trace next? 👇",
+ "playlistId": "PLPieavUuLBEo",
+ "playlistTitle": "World Map Stories 🌍",
+ "titlePattern": "how",
+ "doNotUpload": false,
+ "doNotUploadReason": "upload approved by the user 2026-10-27 11:05 KST (t592u)",
+ "version": "ggt-nvidia-t1",
+ "localizations": {
+  "ko": {
+   "title": "동네 식당 부스에서 탄생한 4조 달러 반도체 제국 🍟",
+   "description": "1993년 산호세의 데니스 식당 구석 자리에서 시작된 엔비디아가 10km 옆 산타클라라 본사와 태평양 건너 1만km 밖 대만 신주 TSMC 파운드리를 잇는 글로벌 공급망으로 세계 최대 AI 반도체 기업이 되기까지의 지리적 이야기입니다.\n\nNarration: AI voice"
+  },
+  "ja": {
+   "title": "ダイナーの片隅から生まれた4兆ドル半導体帝国 🍟",
+   "description": "1993年、サンノゼのデニーズのブースで構想されたNVIDIAが、10km先のサンタクララ本社と太平洋を越えた約1万km先の台湾・新竹TSMCを結ぶ供給網で世界最大のAI半導体企業になるまでの地図ストーリー。\n\nNarration: AI voice"
+  },
+  "zh-Hans": {
+   "title": "从路边餐厅卡座诞生的4万亿美元芯片巨头 🍟",
+   "description": "1993年，三位工程师在圣何塞丹尼餐厅的卡座里构想出英伟达（NVIDIA），从10公里外的圣克拉拉总部到跨越太平洋一万公里的台湾新竹台积电晶圆厂，追踪造就AI芯片巨头的地理轨迹。\n\nNarration: AI voice"
+  },
+  "zh-Hant": {
+   "title": "從路邊餐廳卡座誕生的4兆美元晶片巨頭 🍟",
+   "description": "1993年，三位工程師在聖荷西丹尼餐廳的卡座裡構想出輝達（NVIDIA），從10公里外的聖塔克拉拉總部到跨越太平洋一萬公里的台灣新竹台積電晶圓廠，追蹤造就AI晶片巨頭的地理軌跡。\n\nNarration: AI voice"
+  },
+  "es": {
+   "title": "Cómo una cafetería creó un gigante de chips de $4 billones 🍟",
+   "description": "En 1993, tres ingenieros esbozaron NVIDIA en un restaurante Denny's de San José, California, conectando Santa Clara con las fundiciones de TSMC en Hsinchu, Taiwán, a 10.000 km a través del Pacífico.\n\nNarration: AI voice"
+  },
+  "es-US": {
+   "title": "Cómo una cafetería creó un gigante de chips de $4 billones 🍟",
+   "description": "En 1993, tres ingenieros esbozaron NVIDIA en un restaurante Denny's de San José, California, conectando Santa Clara con las fundiciones de TSMC en Hsinchu, Taiwán, a 10.000 km a través del Pacífico.\n\nNarration: AI voice"
+  },
+  "pt": {
+   "title": "Como uma lanchonete criou uma gigante de chips de US$ 4 trilhões 🍟",
+   "description": "Em 1993, três engenheiros esboçaram a NVIDIA em uma mesa do Denny's em San Jose, Califórnia, ligando Santa Clara às fábricas da TSMC em Hsinchu, Taiwan, a 10.000 km pelo Pacífico.\n\nNarration: AI voice"
+  },
+  "pt-BR": {
+   "title": "Como uma lanchonete criou uma gigante de chips de US$ 4 trilhões 🍟",
+   "description": "Em 1993, três engenheiros esboçaram a NVIDIA em uma mesa do Denny's em San Jose, Califórnia, ligando Santa Clara às fábricas da TSMC em Hsinchu, Taiwan, a 10.000 km pelo Pacífico.\n\nNarration: AI voice"
+  },
+  "fr": {
+   "title": "Comment un diner a donné naissance à un géant des puces à 4 000 Mds $ 🍟",
+   "description": "En 1993, trois ingénieurs ont esquissé NVIDIA dans un restaurant Denny's à San José, reliant Santa Clara aux fonderies TSMC de Hsinchu à Taïwan, à 10 000 km à travers le Pacifique.\n\nNarration: AI voice"
+  },
+  "fr-FR": {
+   "title": "Comment un diner a donné naissance à un géant des puces à 4 000 Mds $ 🍟",
+   "description": "En 1993, trois ingénieurs ont esquissé NVIDIA dans un restaurant Denny's à San José, reliant Santa Clara aux fonderies TSMC de Hsinchu à Taïwan, à 10 000 km à travers le Pacifique.\n\nNarration: AI voice"
+  },
+  "de": {
+   "title": "Wie aus einem Diner ein 4-Billionen-Dollar-Chip-Gigant wurde 🍟",
+   "description": "1993 entwarfen drei Ingenieure NVIDIA in einem Denny's-Diner in San Jose und verbanden Santa Clara über 10.000 km über den Pazifik mit den TSMC-Fabriken im taiwanesischen Hsinchu.\n\nNarration: AI voice"
+  },
+  "de-DE": {
+   "title": "Wie aus einem Diner ein 4-Billionen-Dollar-Chip-Gigant wurde 🍟",
+   "description": "1993 entwarfen drei Ingenieure NVIDIA in einem Denny's-Diner in San Jose und verbanden Santa Clara über 10.000 km über den Pazifik mit den TSMC-Fabriken im taiwanesischen Hsinchu.\n\nNarration: AI voice"
+  },
+  "it": {
+   "title": "Come una tavola calda ha creato un colosso dei chip da 4.000 miliardi $ 🍟",
+   "description": "Nel 1993 tre ingegneri progettarono NVIDIA in un Denny's di San Jose, collegando Santa Clara alle fonderie TSMC di Hsinchu, Taiwan, a 10.000 km attraverso il Pacifico.\n\nNarration: AI voice"
+  },
+  "nl": {
+   "title": "Hoe een wegrestaurant een chipgigant van $ 4 biljoen bouwde 🍟",
+   "description": "In 1993 schetsten drie ingenieurs NVIDIA in een Denny's in San Jose, en verbonden Santa Clara over 10.000 km via de Stille Oceaan met de TSMC-fabrieken in Hsinchu, Taiwan.\n\nNarration: AI voice"
+  },
+  "pl": {
+   "title": "Jak przydrożny bar stworzył giganta chipów wartego 4 biliony $ 🍟",
+   "description": "W 1993 roku trzej inżynierowie naszkicowali plan NVIDIA w restauracji Denny's w San Jose, łącząc Santa Clara z fabrykami TSMC w Hsinchu na Tajwanie, 10 000 km przez Pacyfik.\n\nNarration: AI voice"
+  },
+  "ru": {
+   "title": "Как придорожное кафе создало чип-гиганта на $4 трлн 🍟",
+   "description": "В 1993 году трое инженеров набросали план NVIDIA за столиком кафе Denny's в Сан-Хосе, соединив Санта-Клару через 10 000 км Тихого океана с фабриками TSMC в тайваньском Синьчжу.\n\nNarration: AI voice"
+  },
+  "uk": {
+   "title": "Як придорожнє кафе створило чип-гіганта на $4 трлн 🍟",
+   "description": "У 1993 році троє інженерів накидали план NVIDIA за столиком кафе Denny's у Сан-Хосе, з'єднавши Санта-Клару через 10 000 км Тихого океану з фабриками TSMC у тайванському Сіньчжу.\n\nNarration: AI voice"
+  },
+  "tr": {
+   "title": "Bir Yol Kenarı Lokantası 4 Trilyon Dolarlık Çip Devini Nasıl Kurdu 🍟",
+   "description": "1993'te üç mühendis San Jose'deki bir Denny's lokantasında NVIDIA'yı tasarladı; Santa Clara'yı Pasifik'in 10.000 km ötesindeki Tayvan Hsinchu TSMC tesislerine bağladı.\n\nNarration: AI voice"
+  },
+  "ar": {
+   "title": "كيف بنى مطعم على الطريق عملاق رقائق بقيمة 4 تريليونات دولار 🍟",
+   "description": "في عام 1993 رسم ثلاثة مهندسين خطة إنفيديا في مطعم بمدينة سان خوسيه، ليربطوا سانتا كلارا عبر 10 آلاف كم فوق المحيط الهادئ بمصانع TSMC في شينتشو بتايوان.\n\nNarration: AI voice"
+  },
+  "hi": {
+   "title": "कैसे एक डाइनर बूथ ने $4 ट्रिलियन की चिप कंपनी बनाई 🍟",
+   "description": "1993 में सैन होज़े के एक डेनीज़ रेस्तरां में तीन इंजीनियरों ने NVIDIA की नींव रखी, जो सांता क्लारा को प्रशांत महासागर के पार 10,000 किमी दूर ताइवान के TSMC प्लांट से जोड़ती है।\n\nNarration: AI voice"
+  },
+  "id": {
+   "title": "Bagaimana Restoran Pinggir Jalan Membangun Raksasa Chip $4 Triliun 🍟",
+   "description": "Pada 1993, tiga insinyur merancang NVIDIA di restoran Denny's San Jose, menghubungkan Santa Clara sejauh 10.000 km melintasi Pasifik ke pabrik TSMC di Hsinchu, Taiwan.\n\nNarration: AI voice"
+  },
+  "ms": {
+   "title": "Bagaimana Restoran Tepi Jalan Membina Gergasi Cip $4 Trilion 🍟",
+   "description": "Pada 1993, tiga jurutera melakar NVIDIA di restoran Denny's San Jose, menghubungkan Santa Clara sejauh 10,000 km merentasi Pasifik ke kilang TSMC di Hsinchu, Taiwan.\n\nNarration: AI voice"
+  },
+  "th": {
+   "title": "ร้านอาหารริมทางสร้างยักษ์ใหญ่ชิปมูลค่า 4 ล้านล้านดอลลาร์ได้อย่างไร 🍟",
+   "description": "ในปี 1993 วิศวกรสามคนร่างแผนสร้าง NVIDIA ที่ร้าน Denny's ในซานโฮเซ เชื่อมซานตาคลาราข้ามมหาสมุทรแปซิฟิกกว่า 10,000 กม. ไปยังโรงงาน TSMC ในซินจู๋ ไต้หวัน\n\nNarration: AI voice"
+  },
+  "vi": {
+   "title": "Quán ăn ven đường đã tạo nên gã khổng lồ chip 4 nghìn tỷ USD thế nào 🍟",
+   "description": "Năm 1993, ba kỹ sư phác thảo NVIDIA tại quán Denny's ở San Jose, kết nối Santa Clara vượt 10.000 km qua Thái Bình Dương tới nhà máy TSMC ở Tân Trúc, Đài Loan.\n\nNarration: AI voice"
+  },
+  "en": {
+   "title": "How a Roadside Diner Built a $4 Trillion Chip Giant 🍟",
+   "description": "In April 1993, Jensen Huang, Chris Malachowsky, and Curtis Priem sketched the plan for NVIDIA in a corner booth at the Berryessa Denny's in San Jose, California. Just 10 km west in Santa Clara, they designed a parallel graphics processor (GPU) capable of running thousands of calculations at once. Because NVIDIA is a fabless chip designer, its blueprints travel about 10,400 km across the Pacific to Hsinchu Science Park in Taiwan, where TSMC's cleanrooms etch billions of transistors onto silicon wafers—even as Pacific typhoons sweep the Taiwan Strait—before finished chips fly back to NVIDIA's Endeavor and Voyager headquarters in Santa Clara.\n\nSources: NVIDIA Corporate Timeline & Official Blog, \"How a Denny's Booth Helped Birth NVIDIA\" (2655 Berryessa Rd, San Jose; 2788 San Tomas Expressway, Santa Clara); TSMC Fab 12 / Hsinchu Science Park official documentation; U.S. SEC filings.\n\nSatellite imagery: Esri World Imagery (high-resolution oversampled mosaic) & NASA Blue Marble Next Generation (public domain). Borders: Natural Earth (public domain). Flag: Wikimedia Commons (public domain).\nSchematic elements: the trans-Pacific supply route, wafer/GPU die graphics, and the Pacific typhoon spiral are illustrative drawings, not to scale.\nFont: Fredoka (SIL OFL 1.1).\nMusic: original background track made for FlipCut (synthesised in code from scratch). Sound effects: Kenney (CC0).\n\nNarration: AI voice\n\n#NVIDIA #Semiconductors #Geography #Shorts"
   }
+ }
 }

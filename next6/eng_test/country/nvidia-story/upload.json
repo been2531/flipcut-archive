@@ -1,0 +1,93 @@
+{
+ "id": "uKLAZ2j5z8k",
+ "url": "https://youtube.com/shorts/uKLAZ2j5z8k",
+ "file": "/workspace/next6/eng_test/country/nvidia-story/nvidia-story.mp4",
+ "publishAt": "2026-10-28T09:00:00Z",
+ "publishAt_kst": "2026-10-28 18:00 KST",
+ "title": "How a Roadside Diner Built a $4 Trillion Chip Giant 🍟",
+ "uploaded": "2026-10-27T11:07:40.836887+09:00",
+ "status": "uploaded_scheduled",
+ "doNotUpload": false,
+ "version": "v12",
+ "caption": "AUieDaa9KYM1cj51zn7Pfrufh34YH1k8M3tQrLv41ZAiQ5pOYYm_eyWh",
+ "thumbnail": {
+  "file": "/workspace/next6/eng_test/country/nvidia-story/thumb/thumb_nvidia-story.jpg",
+  "set": "2026-10-27 11:07 KST via thumbnails.set"
+ },
+ "playlistItem": "UExQaWVhdlV1TEJFby45NDk1REZENzhEMzU5MDQz",
+ "playlistId": "PLPieavUuLBEo",
+ "verify": {
+  "loc_keys": [
+   "ar",
+   "de",
+   "de-DE",
+   "en",
+   "es",
+   "es-US",
+   "fr",
+   "fr-FR",
+   "hi",
+   "id",
+   "it",
+   "ja",
+   "ko",
+   "ms",
+   "nl",
+   "pl",
+   "pt",
+   "pt-BR",
+   "ru",
+   "th",
+   "tr",
+   "uk",
+   "vi",
+   "zh-Hans",
+   "zh-Hant"
+  ],
+  "title_live": "How a Roadside Diner Built a $4 Trillion Chip Giant 🍟",
+  "privacy": "private",
+  "publishAt": "2026-10-28T09:00:00Z",
+  "madeForKids": false,
+  "selfDeclaredMadeForKids": false,
+  "synthetic": true,
+  "category": "27",
+  "lang": "en",
+  "audio": "en",
+  "localizations": 25,
+  "thumbnails": {
+   "default": [
+    "https://i9.ytimg.com/vi/uKLAZ2j5z8k/default.jpg?sqp=CMyNgNcG&rs=AOn4CLCyLOMnzhUHhScvRTZKMq2bBFgo-g",
+    120,
+    90
+   ],
+   "medium": [
+    "https://i9.ytimg.com/vi/uKLAZ2j5z8k/mqdefault.jpg?sqp=CMyNgNcG&rs=AOn4CLCc_QZisMN2rEJovodNchhXtqpwqA",
+    320,
+    180
+   ],
+   "high": [
+    "https://i9.ytimg.com/vi/uKLAZ2j5z8k/hqdefault.jpg?sqp=CMyNgNcG&rs=AOn4CLBh20Xit47w6UbrISOoxYF04B0Oeg",
+    480,
+    360
+   ],
+   "standard": [
+    "https://i9.ytimg.com/vi/uKLAZ2j5z8k/sddefault.jpg?sqp=CMyNgNcG&rs=AOn4CLDPnyVxRYn8ghKYpcvBy0vyEOqJxQ",
+    640,
+    480
+   ],
+   "maxres": [
+    "https://i9.ytimg.com/vi/uKLAZ2j5z8k/maxresdefault.jpg?sqp=CMyNgNcG&rs=AOn4CLCDFCbGh4NS344H8fRg0CqN9YK54A",
+    1280,
+    720
+   ],
+   "qhd": [
+    "https://i9.ytimg.com/vi/uKLAZ2j5z8k/qhddefault.jpg?sqp=CMyNgNcG&rs=AOn4CLC51oCCAoPWI0UBSsvguHkINMh8JA",
+    2560,
+    1440
+   ]
+  },
+  "thumb_maxres": true,
+  "in_playlist": true,
+  "synthetic_note": "from the videos.update(status) response (videos.list omits it)"
+ }
+}

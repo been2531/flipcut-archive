@@ -1,0 +1,36 @@
+{
+ "grid_crop": [
+  52,
+  152,
+  1028,
+  1768
+ ],
+ "safe_box": [
+  110,
+  220,
+  970,
+  1540
+ ],
+ "elements": [
+  {
+   "kind": "headline",
+   "text": "99% INTERNET / 1 TINY STRAIT",
+   "bbox": [
+    136,
+    236,
+    943,
+    510
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Bab el-Mandeb",
+   "bbox": [
+    131,
+    618,
+    610,
+    718
+   ]
+  }
+ ]
+}

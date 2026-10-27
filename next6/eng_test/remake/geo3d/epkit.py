@@ -143,8 +143,17 @@ class Scene:
             return
         if cmd=="part":
             f0,f1,out=int(argv[2]),int(argv[3]),argv[4]
+            th_bytes=None
+            if f0==0 and os.environ.get("EMBED_THUMB_FRAME0","1")!="0":
+                for _tp in (os.path.join(os.path.dirname(s.ep),"thumb",f"thumb_{s.slug}.jpg"), os.path.join(s.ep,"thumb",f"thumb_{s.slug}.jpg")):
+                    if os.path.exists(_tp):
+                        from PIL import Image as _PIm
+                        th_bytes=np.asarray(_PIm.open(_tp).convert("RGBA").resize((W,H),_PIm.LANCZOS),dtype=np.uint8).tobytes()
+                        break
             p=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgba","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","libx264","-preset","medium","-crf","15","-pix_fmt","yuv420p",out],stdin=subprocess.PIPE)
-            for fi in range(f0,f1): p.stdin.write(M.to_np(s.frame(fi/FPS)).tobytes())
+            for fi in range(f0,f1):
+                if fi<2 and th_bytes is not None: p.stdin.write(th_bytes)
+                else: p.stdin.write(M.to_np(s.frame(fi/FPS)).tobytes())
             p.stdin.close(); p.wait(); print("done",f0,f1,file=sys.stderr); return
         if cmd in("all","video"):
             N=s.tl.nframes; P=int(os.environ.get("EPJ","6")); nparts=P*3; os.makedirs(f"{B}/parts",exist_ok=True)

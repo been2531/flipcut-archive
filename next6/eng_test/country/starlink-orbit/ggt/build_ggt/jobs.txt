@@ -1,0 +1,9 @@
+0 190 /workspace/next6/eng_test/country/starlink-orbit/ggt/build_ggt/parts/p00.mp4
+190 380 /workspace/next6/eng_test/country/starlink-orbit/ggt/build_ggt/parts/p01.mp4
+380 570 /workspace/next6/eng_test/country/starlink-orbit/ggt/build_ggt/parts/p02.mp4
+570 760 /workspace/next6/eng_test/country/starlink-orbit/ggt/build_ggt/parts/p03.mp4
+760 950 /workspace/next6/eng_test/country/starlink-orbit/ggt/build_ggt/parts/p04.mp4
+950 1140 /workspace/next6/eng_test/country/starlink-orbit/ggt/build_ggt/parts/p05.mp4
+1140 1330 /workspace/next6/eng_test/country/starlink-orbit/ggt/build_ggt/parts/p06.mp4
+1330 1520 /workspace/next6/eng_test/country/starlink-orbit/ggt/build_ggt/parts/p07.mp4
+1520 1710 /workspace/next6/eng_test/country/starlink-orbit/ggt/build_ggt/parts/p08.mp4

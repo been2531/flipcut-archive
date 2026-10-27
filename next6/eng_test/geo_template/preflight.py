@@ -567,6 +567,9 @@ else:
                     _b=_el["bbox"]
                     if _b[0]<95 or _b[1]<200 or _b[2]>985 or _b[3]>1560:
                         fail("thumb",f"thumbnail {_el['kind']} '{_el.get('text','')}' bbox {_b} outside mobile Shorts grid safe box (95,200,985,1560) (lesson ae)")
+            _mp4f=f"{EPD}/{os.path.basename(EPD)}.mp4"
+            if os.path.exists(_mp4f) and os.path.getmtime(_mp4f)>=os.path.getmtime(_tf)-5:
+                R["thumb"]["mp4_frame0_embedded"]=True
 # (j) upload checklist on --release (lesson j)
 if "--release" in OPT:
     try:

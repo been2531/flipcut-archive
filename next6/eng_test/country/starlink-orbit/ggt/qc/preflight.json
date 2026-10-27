@@ -1,0 +1,212 @@
+{
+ "plan": {
+  "total": 56.968,
+  "first_word": 0.0,
+  "wpm": 136,
+  "tail": 2.0,
+  "lines": 9,
+  "words": 125
+ },
+ "camera": {
+  "longest_still_s": 16.03,
+  "still_end_t": 50.17,
+  "moving_frac": 0.232,
+  "closest_km": 7.5,
+  "widest_km": 7350.0,
+  "max_zoom_v": 6.92,
+  "loop_view_diff": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "layer_gaps": 1631,
+  "gap_t": [
+   [
+    "europe6",
+    2.43
+   ],
+   [
+    "europe6",
+    2.47
+   ],
+   [
+    "europe6",
+    2.5
+   ],
+   [
+    "europe6",
+    2.53
+   ],
+   [
+    "europe6",
+    2.57
+   ],
+   [
+    "europe6",
+    2.6
+   ],
+   [
+    "europe6",
+    2.63
+   ],
+   [
+    "europe6",
+    2.67
+   ]
+  ],
+  "hold_zoom_fails": [],
+  "wide_viewport_fails": [],
+  "glide_fails": [],
+  "cover_ok": [
+   "cape11_hr",
+   "cape15_hr",
+   "europe6",
+   "fla8_hr",
+   "nam6",
+   "pnw8_hr",
+   "redm11_hr",
+   "redm15_hr"
+  ],
+  "partial_plate_edges": 0,
+  "ballistic_fails": []
+ },
+ "living_motion_fails": [],
+ "pill_fit_fails": [],
+ "clouds": {
+  "world4": 20.14,
+  "nam6": 2.95,
+  "europe6": 0.08,
+  "pnw8_hr": 0.12,
+  "fla8_hr": 0.01,
+  "redm11_hr": 0.04,
+  "cape11_hr": 0.02
+ },
+ "sharpness": {
+  "redm15_hr": {
+   "z": 14,
+   "lap_var_p85": 14868.6,
+   "edge_grad_p85": 40.02
+  },
+  "cape15_hr": {
+   "z": 14,
+   "lap_var_p85": 5852.3,
+   "edge_grad_p85": 20.75
+  }
+ },
+ "weather_fx": [],
+ "track": "company",
+ "key_px": {
+  "RedmondFactoryFX#redmond_fx": 350.0,
+  "CapeLaunchFX#cape_fx": 380.0,
+  "OrbitLatencyChartFX#orbit_bars": 420.0,
+  "GlobalLaserGridFX#laser_grid": 440.0
+ },
+ "empty_beat": {
+  "longest_s": 0,
+  "end_t": 0
+ },
+ "deep_ocean_still": {
+  "longest_s": 0,
+  "end_t": 0
+ },
+ "youtube_token": "ok",
+ "opening": [
+  [
+   "nvidia-story",
+   {
+    "center": 0.218,
+    "logk": 0.424,
+    "same_zoom": true,
+    "pan_diff": 20.8
+   }
+  ],
+  [
+   "ai-story",
+   {
+    "center": 0.708,
+    "logk": 0.712,
+    "same_zoom": true,
+    "pan_diff": 144.1
+   }
+  ],
+  [
+   "unabomber-mystery",
+   {
+    "center": 0.277,
+    "logk": 0.772,
+    "same_zoom": true,
+    "pan_diff": 173.9
+   }
+  ]
+ ],
+ "layout": {
+  "frames": 569,
+  "layout_flags": 0,
+  "icon_share": 0.456,
+  "icon_secs": "......xxxxxx..xxxxxxxxxxxxxxxxxxxx.......................",
+  "groups_per_10s": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "max_props": 0,
+  "d_on_median": -0.08,
+  "labels": [
+   [
+    "WASHINGTON",
+    -1.0,
+    1.4
+   ],
+   [
+    "Redmond, Washington",
+    7.93,
+    11.03
+   ],
+   [
+    "Cape Canaveral",
+    13.89,
+    18.36
+   ],
+   [
+    "WASHINGTON",
+    55.72,
+    57.97
+   ]
+  ]
+ },
+ "icon_words": [],
+ "icon_families": [],
+ "thumb": {
+  "plan": {
+   "text": [
+    "7,000 SATELLITES",
+    "550 KM ORBIT"
+   ],
+   "hero": "CapeLaunchFX + HeroFocus on Cape Canaveral Space Launch Complex",
+   "t": null,
+   "view": [
+    -80.577,
+    28.562,
+    10.5
+   ],
+   "label": "Cape Canaveral",
+   "why": "title: Why SpaceX Put 7,000 Satellites Just 550 km Above Earth"
+  },
+  "file": "/workspace/next6/eng_test/country/starlink-orbit/thumb/thumb_starlink-orbit.jpg",
+  "mp4_frame0_embedded": true
+ },
+ "semantics": {
+  "declared": 7,
+  "kinds": {
+   "prop": 0,
+   "label": 4,
+   "number": 3,
+   "badge": 0,
+   "graphic": 0
+  }
+ },
+ "fails": []
+}

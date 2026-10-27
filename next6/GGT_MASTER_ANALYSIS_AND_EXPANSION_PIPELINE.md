@@ -107,3 +107,14 @@ To guarantee zero OOM crashes on the `15 GiB` Linux box while maintaining rapid 
    /workspace/venv-map/bin/python /workspace/next6/eng_test/country/upload/gen_srt.py <episode_dir>/ggt /workspace/next6/eng_test/country/upload/<slug>.en.srt
    /workspace/venv-map/bin/python /tmp/make_qc_12up.py <slug>
    ```
+
+---
+
+## 9. Lesson AN (2026-10-27 12:50 KST) — 지형 밀착형 수로·해협·케이블 그래픽 표준 & 최대 2회 집중 이터레이션 원칙
+
+1. **지형 밀착형(Terrain-Aware / Bathymetric Curve) 그래픽 원칙 (`lesson an`)**:
+   - 해협(바브엘만데브, 호르무즈 등), 운하, 강줄기, 산맥 우회 항로, 해저 광케이블 다발을 시각화할 때 **절대 육지를 가로지르는 뻣뻣한 직선이나 단순 사각형 테두리로 처리하지 않는다.**
+   - 모든 해저 케이블·선박 항로·물류 라인은 실제 바닷길/수로의 중심선(Catmull-Rom / Bezier 다중 제어점 곡선)을 따라 자연스럽게 휘어지며 통과해야 하며, 해안선·반도(예: 호르무즈 해협의 무산담 반도, 바브엘만데브의 페림섬·예멘 해안)를 침범하지 않아야 한다.
+   - 병목(Chokepoint) 구간에서는 양안 해안선 핀치 브래킷(Pinch Brackets)과 레이저 거리 캘리퍼(`29 km`, `39 km`), 그리고 사건 발생 지점(선박 닻 끌림 궤적, 케이블 절단 스파크 및 신호 소실 점멸)의 물리적 인과관계를 한눈에 읽히도록 계층화한다.
+2. **자체 개선 최대 2회 이터레이션 캡 (`Max 2 Iterations Cap`)**:
+   - 에피소드 제작 후 개선 작업은 **최대 2회 이터레이션(1차 구조·그래픽 업그레이드 ➔ 2차 정밀 프레임 검수 및 마감)**으로 엄격히 제한해 메모리·시간 낭비 없이 한 번에 높은 밀도로 완성한다.

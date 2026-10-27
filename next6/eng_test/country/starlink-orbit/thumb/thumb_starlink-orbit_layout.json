@@ -1,0 +1,36 @@
+{
+ "grid_crop": [
+  52,
+  152,
+  1028,
+  1768
+ ],
+ "safe_box": [
+  110,
+  220,
+  970,
+  1540
+ ],
+ "elements": [
+  {
+   "kind": "headline",
+   "text": "7,000 SATELLITES / 550 KM ORBIT",
+   "bbox": [
+    139,
+    233,
+    944,
+    503
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Cape Canaveral",
+   "bbox": [
+    130,
+    601,
+    620,
+    711
+   ]
+  }
+ ]
+}

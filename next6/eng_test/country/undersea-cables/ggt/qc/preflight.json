@@ -1,0 +1,198 @@
+{
+ "plan": {
+  "total": 59.286,
+  "first_word": 0.0,
+  "wpm": 140,
+  "tail": 2.0,
+  "lines": 10,
+  "words": 134
+ },
+ "camera": {
+  "longest_still_s": 21.13,
+  "still_end_t": 44.43,
+  "moving_frac": 0.183,
+  "closest_km": 29.0,
+  "widest_km": 4750.0,
+  "max_zoom_v": 6.67,
+  "loop_view_diff": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "layer_gaps": 2537,
+  "gap_t": [
+   [
+    "mideast6",
+    0.9
+   ],
+   [
+    "mideast6",
+    0.93
+   ],
+   [
+    "mideast6",
+    0.97
+   ],
+   [
+    "mideast6",
+    1.0
+   ],
+   [
+    "mideast6",
+    1.03
+   ],
+   [
+    "mideast6",
+    1.07
+   ],
+   [
+    "mideast6",
+    1.1
+   ],
+   [
+    "mideast6",
+    1.13
+   ]
+  ],
+  "hold_zoom_fails": [],
+  "wide_viewport_fails": [],
+  "glide_fails": [],
+  "cover_ok": [
+   "babel12_hr",
+   "babel13_hr",
+   "hormuz11_hr",
+   "hormuz13_hr",
+   "hormuz8_hr",
+   "mideast6",
+   "redsea8_hr"
+  ],
+  "partial_plate_edges": 0,
+  "ballistic_fails": []
+ },
+ "living_motion_fails": [],
+ "pill_fit_fails": [],
+ "clouds": {
+  "world4": 20.14,
+  "mideast6": 0.1,
+  "redsea8_hr": 0.0,
+  "hormuz8_hr": 0.18,
+  "babel12_hr": 0.01,
+  "hormuz11_hr": 0.0
+ },
+ "sharpness": {
+  "babel13_hr": {
+   "z": 13,
+   "lap_var_p85": 2137.5,
+   "edge_grad_p85": 13.81
+  },
+  "hormuz13_hr": {
+   "z": 13,
+   "lap_var_p85": 7072.1,
+   "edge_grad_p85": 17.25
+  }
+ },
+ "weather_fx": [],
+ "track": "geo",
+ "key_px": {
+  "SatelliteVsFiberFX#sat_vs_fib": 380.0,
+  "RedSeaFunnelFX#funnel": 380.0,
+  "BabCableBundleFX#bundle17": 410.0,
+  "AnchorCutFX#anchor_cut": 400.0,
+  "HormuzBundleFX#hormuz_fx": 390.0
+ },
+ "empty_beat": {
+  "longest_s": 0,
+  "end_t": 0
+ },
+ "deep_ocean_still": {
+  "longest_s": 0,
+  "end_t": 0
+ },
+ "youtube_token": "ok",
+ "opening": [],
+ "layout": {
+  "frames": 592,
+  "layout_flags": 0,
+  "icon_share": 0.483,
+  "icon_secs": "......xxxxxxxxxxxx.........xxxxxxx.xxxxxxxxxx...............",
+  "groups_per_10s": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "max_props": 0,
+  "d_on_median": 0.04,
+  "labels": [
+   [
+    "RED SEA",
+    -1.0,
+    1.4
+   ],
+   [
+    "Egypt",
+    20.4,
+    21.74
+   ],
+   [
+    "Red Sea",
+    21.18,
+    21.74
+   ],
+   [
+    "Bab el-Mandeb",
+    24.64,
+    26.96
+   ],
+   [
+    "Yemen",
+    26.54,
+    26.96
+   ],
+   [
+    "Strait of Hormuz",
+    47.39,
+    52.03
+   ],
+   [
+    "RED SEA",
+    58.04,
+    60.29
+   ]
+  ]
+ },
+ "icon_words": [],
+ "icon_families": [],
+ "thumb": {
+  "plan": {
+   "text": [
+    "99% INTERNET",
+    "1 TINY STRAIT"
+   ],
+   "hero": "BabCableBundleFX + HeroFocus on the 29 km Bab el-Mandeb Strait",
+   "t": null,
+   "view": [
+    43.35,
+    12.63,
+    32.0
+   ],
+   "label": "Bab el-Mandeb",
+   "why": "title: Why 99% of Global Internet Squeezes Through One Tiny Strait"
+  },
+  "file": "/workspace/next6/eng_test/country/undersea-cables/thumb/thumb_undersea-cables.jpg",
+  "mp4_frame0_embedded": true
+ },
+ "semantics": {
+  "declared": 10,
+  "kinds": {
+   "badge": 0,
+   "number": 3,
+   "label": 7,
+   "graphic": 0,
+   "prop": 0
+  }
+ },
+ "fails": []
+}

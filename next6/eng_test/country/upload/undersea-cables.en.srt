@@ -1,0 +1,92 @@
+1
+00:00:00,000 --> 00:00:03,160
+Why does 99% of global internet traffic
+
+2
+00:00:03,160 --> 00:00:05,830
+squeeze through one Middle East strait?
+
+3
+00:00:06,160 --> 00:00:08,660
+Most people think internet lives in space,
+
+4
+00:00:08,660 --> 00:00:11,404
+but satellites carry less than 1%.
+
+5
+00:00:11,734 --> 00:00:13,714
+Instead, 500,000 miles
+
+6
+00:00:13,714 --> 00:00:15,234
+of thin fiber cables
+
+7
+00:00:15,234 --> 00:00:17,191
+cross the ocean floor.
+
+8
+00:00:17,721 --> 00:00:19,521
+To link Europe and Asia,
+
+9
+00:00:19,521 --> 00:00:20,361
+cables thread through
+
+10
+00:00:20,361 --> 00:00:21,914
+Egypt and the Red Sea,
+
+11
+00:00:22,544 --> 00:00:25,784
+squeezing through the 29 km Bab el-Mandeb
+
+12
+00:00:25,784 --> 00:00:27,132
+Strait beside Yemen.
+
+13
+00:00:27,662 --> 00:00:30,582
+Inside this bottleneck, 17 cables owned by
+
+14
+00:00:30,582 --> 00:00:33,861
+Google, Meta & Amazon lie side by side.
+
+15
+00:00:34,391 --> 00:00:36,531
+In 2024, one sinking
+
+16
+00:00:36,531 --> 00:00:38,291
+cargo ship dragged its
+
+17
+00:00:38,291 --> 00:00:39,893
+anchor on the seabed,
+
+18
+00:00:40,123 --> 00:00:42,463
+severing multiple cables and slowing data
+
+19
+00:00:42,463 --> 00:00:44,539
+across two continents.
+
+20
+00:00:45,469 --> 00:00:49,409
+Eastward in the 39 km Strait of Hormuz,
+
+21
+00:00:49,409 --> 00:00:52,196
+another fiber bundle faces the same risk.
+
+22
+00:00:52,926 --> 00:00:55,206
+One dragging anchor in one narrow strait
+
+23
+00:00:55,206 --> 00:00:57,406
+can shake the entire global internet.
+

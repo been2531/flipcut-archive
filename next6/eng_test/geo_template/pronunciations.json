@@ -213,5 +213,83 @@
     "heard": "Near the town of Lincoln, Montana, agents found a tiny cabin.",
     "tested": "2026-10-26",
     "bad": null
+  },
+  "Red Sea": {
+    "tts": "Red Sea",
+    "heard": "Red Sea",
+    "tested": "2026-10-27",
+    "bad": null
+  },
+  "Bab el-Mandeb": {
+    "tts": "Bab el Man-deb",
+    "heard": "Bab el-Mandeb",
+    "tested": "2026-10-27",
+    "bad": null
+  },
+  "Yemen": {
+    "tts": "Yemen",
+    "heard": "Yemen",
+    "tested": "2026-10-27",
+    "bad": null
+  },
+  "Strait of Hormuz": {
+    "tts": "Strait of Hor-mooz",
+    "heard": "Strait of Hormuz",
+    "tested": "2026-10-27",
+    "bad": null
+  },
+  "Egypt": {
+    "tts": "Egypt",
+    "heard": "Egypt",
+    "tested": "2026-10-27",
+    "bad": null
+  },
+  "Redmond": {
+    "tts": "Redmond",
+    "heard": "Redmond",
+    "tested": "2026-10-27",
+    "bad": null
+  },
+  "Washington": {
+    "tts": "Washington",
+    "heard": "Washington",
+    "tested": "2026-10-27",
+    "bad": null
+  },
+  "Cape Canaveral": {
+    "tts": "Cape Ca-nav-er-al",
+    "heard": "Cape Canaveral",
+    "tested": "2026-10-27",
+    "bad": null
+  },
+  "Florida": {
+    "tts": "Florida",
+    "heard": "Florida",
+    "tested": "2026-10-27",
+    "bad": null
+  },
+  "Tibet": {
+    "tts": "Tibet",
+    "heard": "Tibet",
+    "tested": "2026-10-27",
+    "bad": null
+  },
+  "Himalayas": {
+    "tts": "Him-uh-lay-uhs",
+    "heard": "Himalayas",
+    "tested": "2026-10-27",
+    "bad": null
+  },
+  "Mount Everest": {
+    "tts": "Mount Everest",
+    "heard": "Mount Everest",
+    "tested": "2026-10-27",
+    "bad": null
+  },
+  "Lhasa": {
+    "tts": "Lah-suh",
+    "heard": "Lhasa",
+    "tested": "2026-10-27",
+    "bad": null
   }
 }

@@ -1,0 +1,11 @@
+{
+ "L01": "Why did SpaceX launch seven thousand satellites just five hundred fifty kilometers above Earth?",
+ "L02": "This is the SpaceX Starlink factory in Redmond, Washington, building six satellites a day.",
+ "L03": "From Cape Canaveral, Florida, Falcon Nine rockets pack sixty flat satellites into each nosecone.",
+ "L04": "Traditional internet satellites orbit thirty-six thousand kilometers high, causing a six-hundred-millisecond lag.",
+ "L05": "Starlink orbits sixty-five times closer at five hundred fifty kilometers, cutting lag to twenty-five milliseconds.",
+ "L06": "Because each low satellite sees only a small patch, thousands must weave a continuous global grid.",
+ "L07": "In space, laser beams link satellites at two hundred gigabits per second across the Atlantic,",
+ "L08": "connecting remote islands, ships, and airplanes from North America to Europe.",
+ "L09": "One Redmond factory, one low orbit shell, and a planet wrapped in laser internet."
+}

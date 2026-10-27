@@ -1,129 +1,133 @@
 {
-  "title": "Where Was Artificial Intelligence Actually Born? 🤖",
-  "description": "In the summer of 1956, ten researchers gathered at Dartmouth College in Hanover, New Hampshire, and coined the term \"Artificial Intelligence.\" Sixty years later, in 2016, Google DeepMind in London trained AlphaGo to master the ancient board game of Go, flying to Seoul to defeat world champion Lee Sedol 4 games to 1. In November 2022, OpenAI in San Francisco's Mission District launched ChatGPT, reaching 100 million users in just two months. Today, in Abilene, Texas, massive gigawatt-scale AI data center campuses are rising across the plains to train the next generation of frontier models.\n\nSources: Dartmouth Artificial Intelligence Project Proposal (McCarthy, Minsky, Rochester, Shannon, 1955/1956, Dartmouth College); Nature 529, 484–489 (2016), \"Mastering the game of Go with deep neural networks and tree search\" (Google DeepMind, London / Seoul match March 2016); OpenAI official announcements (San Francisco Mission District; Stargate Phase 1 campus in Abilene, Texas).\n\nSatellite imagery: Esri World Imagery & USGS National Map Imagery (high-resolution oversampled mosaic) and NASA Blue Marble Next Generation (public domain). Borders: Natural Earth (public domain). Flag: Wikimedia Commons (public domain).\nSchematic elements: the neural network arcs, Go board grid, user wave, and data center racks are illustrative drawings, not to scale.\nFont: Fredoka (SIL OFL 1.1).\nMusic: original background track made for FlipCut (synthesised in code from scratch). Sound effects: Kenney (CC0).\n\nNarration: AI voice\n\n#AI #ArtificialIntelligence #Geography #Shorts",
-  "tags": [
-    "Artificial Intelligence",
-    "AI history",
-    "Dartmouth College",
-    "DeepMind",
-    "AlphaGo",
-    "OpenAI",
-    "ChatGPT",
-    "data center",
-    "geography",
-    "map",
-    "shorts"
-  ],
-  "categoryId": "27",
-  "defaultLanguage": "en",
-  "defaultAudioLanguage": "en",
-  "privacyStatus": "public",
-  "madeForKids": false,
-  "containsSyntheticMedia": true,
-  "file": "/workspace/next6/eng_test/country/ai-story/ai-story.mp4",
-  "firstComment": "From 10 scientists in one college hall in 1956 to gigawatt data centers today. Where do you think the next AI breakthrough will come from? 👇",
-  "playlistId": "PLPieavUuLBEo",
-  "playlistTitle": "World Map Stories 🌍",
-  "titlePattern": "where",
-  "doNotUpload": true,
-  "doNotUploadReason": "awaiting user review of first 3 new-track episodes (2026-10-26)",
-  "version": "ggt-ai-t1",
-  "localizations": {
-    "ko": {
-      "title": "인공지능(AI)은 지구 어디에서 처음 탄생했을까? 🤖",
-      "description": "1956년 미국 뉴햄프셔 다트머스 대학교의 작은 여름 워크숍에서 '인공지능'이라는 단어가 처음 탄생한 뒤, 2016년 런던 딥마인드와 서울 알파고 대국, 2022년 샌프란시스코 OpenAI의 챗GPT 출시, 그리고 오늘날 텍사스 애빌린의 초대형 기가와트 AI 데이터센터까지 이어진 AI의 지리적 역사입니다.\n\nNarration: AI voice"
-    },
-    "ja": {
-      "title": "人工知能（AI）は地球のどこで生まれたのか？ 🤖",
-      "description": "1956年、ニューハンプシャー州ダートマス大学の夏期ワークショップで「人工知能」という言葉が誕生してから、2016年ロンドンDeepMindとソウルのAlphaGo対局、2022年サンフランシスコOpenAIのChatGPT公開、そしてテキサス州アビリーンの巨大AIデータセンターまでを地図でたどります。\n\nNarration: AI voice"
-    },
-    "zh-Hans": {
-      "title": "人工智能（AI）究竟诞生在地球上的哪个角落？ 🤖",
-      "description": "从1956年美国新罕布什尔州达特茅斯学院首次提出“人工智能”一词，到2016年伦敦DeepMind与首尔AlphaGo围棋大战、2022年旧金山OpenAI发布ChatGPT，再到得克萨斯州阿比林的吉瓦级AI数据中心，在地图上追踪AI的诞生与爆发。\n\nNarration: AI voice"
-    },
-    "zh-Hant": {
-      "title": "人工智慧（AI）究竟誕生在地球上的哪個角落？ 🤖",
-      "description": "從1956年美國新罕布夏州達特茅斯學院首次提出「人工智慧」一詞，到2016年倫敦DeepMind與首爾AlphaGo圍棋大戰、2022年舊金山OpenAI發布ChatGPT，再到德州阿比林的吉瓦級AI資料中心，在地圖上追蹤AI的誕生與爆發。\n\nNarration: AI voice"
-    },
-    "es": {
-      "title": "¿Dónde nació realmente la Inteligencia Artificial? 🤖",
-      "description": "Desde el taller de verano de 1956 en el Dartmouth College donde se acuñó el término IA, pasando por DeepMind en Londres y AlphaGo en Seúl en 2016, el lanzamiento de ChatGPT en San Francisco en 2022, hasta los megacentros de datos en Abilene, Texas.\n\nNarration: AI voice"
-    },
-    "es-US": {
-      "title": "¿Dónde nació realmente la Inteligencia Artificial? 🤖",
-      "description": "Desde el taller de verano de 1956 en el Dartmouth College donde se acuñó el término IA, pasando por DeepMind en Londres y AlphaGo en Seúl en 2016, el lanzamiento de ChatGPT en San Francisco en 2022, hasta los megacentros de datos en Abilene, Texas.\n\nNarration: AI voice"
-    },
-    "pt": {
-      "title": "Onde a Inteligência Artificial realmente nasceu? 🤖",
-      "description": "Do workshop de verão de 1956 no Dartmouth College, onde o termo IA foi criado, passando pela DeepMind em Londres e AlphaGo em Seul em 2016, o lançamento do ChatGPT em São Francisco em 2022, até os megacentros de dados em Abilene, Texas.\n\nNarration: AI voice"
-    },
-    "pt-BR": {
-      "title": "Onde a Inteligência Artificial realmente nasceu? 🤖",
-      "description": "Do workshop de verão de 1956 no Dartmouth College, onde o termo IA foi criado, passando pela DeepMind em Londres e AlphaGo em Seul em 2016, o lançamento do ChatGPT em São Francisco em 2022, até os megacentros de dados em Abilene, Texas.\n\nNarration: AI voice"
-    },
-    "fr": {
-      "title": "Où l'intelligence artificielle est-elle vraiment née ? 🤖",
-      "description": "De l'atelier d'été de 1956 au Dartmouth College où le terme IA a été inventé, à DeepMind à Londres et AlphaGo à Séoul en 2016, au lancement de ChatGPT à San Francisco en 2022, jusqu'aux mégacentres de données d'Abilene au Texas.\n\nNarration: AI voice"
-    },
-    "fr-FR": {
-      "title": "Où l'intelligence artificielle est-elle vraiment née ? 🤖",
-      "description": "De l'atelier d'été de 1956 au Dartmouth College où le terme IA a été inventé, à DeepMind à Londres et AlphaGo à Séoul en 2016, au lancement de ChatGPT à San Francisco en 2022, jusqu'aux mégacentres de données d'Abilene au Texas.\n\nNarration: AI voice"
-    },
-    "de": {
-      "title": "Wo wurde Künstliche Intelligenz eigentlich geboren? 🤖",
-      "description": "Vom Sommer-Workshop 1956 am Dartmouth College über Google DeepMind in London und AlphaGo in Seoul 2016 sowie den Start von ChatGPT in San Francisco 2022 bis zu den Gigawatt-Rechenzentren in Abilene, Texas.\n\nNarration: AI voice"
-    },
-    "de-DE": {
-      "title": "Wo wurde Künstliche Intelligenz eigentlich geboren? 🤖",
-      "description": "Vom Sommer-Workshop 1956 am Dartmouth College über Google DeepMind in London und AlphaGo in Seoul 2016 sowie den Start von ChatGPT in San Francisco 2022 bis zu den Gigawatt-Rechenzentren in Abilene, Texas.\n\nNarration: AI voice"
-    },
-    "it": {
-      "title": "Dove è nata davvero l'Intelligenza Artificiale? 🤖",
-      "description": "Dal workshop estivo del 1956 al Dartmouth College dove fu coniato il termine IA, a DeepMind a Londra e AlphaGo a Seul nel 2016, al lancio di ChatGPT a San Francisco nel 2022, fino ai megadata center di Abilene, in Texas.\n\nNarration: AI voice"
-    },
-    "nl": {
-      "title": "Waar werd kunstmatige intelligentie eigenlijk geboren? 🤖",
-      "description": "Van de zomerworkshop in 1956 op Dartmouth College waar de term AI werd bedacht, via DeepMind in Londen en AlphaGo in Seoel in 2016 en de lancering van ChatGPT in San Francisco in 2022 tot de gigawatt-datacenters in Abilene, Texas.\n\nNarration: AI voice"
-    },
-    "pl": {
-      "title": "Gdzie naprawdę narodziła się sztuczna inteligencja? 🤖",
-      "description": "Od letnich warsztatów w Dartmouth College w 1956 roku, przez DeepMind w Londynie i mecz AlphaGo w Seulu w 2016 roku, premierę ChatGPT w San Francisco w 2022 roku, aż po gigawatowe centra danych w Abilene w Teksasie.\n\nNarration: AI voice"
-    },
-    "ru": {
-      "title": "Где на самом деле родился искусственный интеллект? 🤖",
-      "description": "От летнего семинара 1956 года в Дартмутском колледже, где появился термин ИИ, через лондонский DeepMind и матч AlphaGo в Сеуле в 2016 году и запуск ChatGPT в Сан-Франциско в 2022-м до гигаваттных дата-центров в Абилине, Техас.\n\nNarration: AI voice"
-    },
-    "uk": {
-      "title": "Де насправді народився штучний інтелект? 🤖",
-      "description": "Від літнього семінару 1956 року в Дартмутському коледжі, де з'явився термін ШІ, через лондонський DeepMind і матч AlphaGo в Сеулі у 2016 році та запуск ChatGPT у Сан-Франциско у 2022-му до гігаватних дата-центрів в Абіліні, Техас.\n\nNarration: AI voice"
-    },
-    "tr": {
-      "title": "Yapay Zeka Gerçekte Nerede Doğdu? 🤖",
-      "description": "1956'da Dartmouth Koleji'ndeki yaz çalıştayından 2016'da Londra DeepMind ve Seul AlphaGo maçına, 2022'de San Francisco'da ChatGPT'nin çıkışından Teksas Abilene'deki gigavatlık veri merkezlerine uzanan yapay zeka haritası.\n\nNarration: AI voice"
-    },
-    "ar": {
-      "title": "أين وُلد الذكاء الاصطناعي حقًا؟ 🤖",
-      "description": "من ورشة صيف 1956 في كلية دارتموث حيث صيغ مصطلح الذكاء الاصطناعي، مرورًا بـ DeepMind في لندن ومباراة AlphaGo في سيول عام 2016 وإطلاق ChatGPT في سان فرانسيسكو عام 2022، وصولًا إلى مراكز البيانات العملاقة في أبيلين بولاية تكساس.\n\nNarration: AI voice"
-    },
-    "hi": {
-      "title": "आर्टिफिशियल इंटेलिजेंस का जन्म वास्तव में कहाँ हुआ था? 🤖",
-      "description": "1956 में डार्टमाउथ कॉलेज की कार्यशाला से लेकर 2016 में लंदन के डीपमाइंड और सियोल के अल्फागो मैच, 2022 में सैन फ्रांसिस्को में ChatGPT के लॉन्च और टेक्सास के अबिलीन में विशाल डेटा सेंटर तक का नक्शा।\n\nNarration: AI voice"
-    },
-    "id": {
-      "title": "Di Mana Kecerdasan Buatan Sebenarnya Lahir? 🤖",
-      "description": "Dari lokakarya musim panas 1956 di Dartmouth College tempat istilah AI diciptakan, hingga DeepMind di London dan AlphaGo di Seoul pada 2016, peluncuran ChatGPT di San Francisco pada 2022, serta pusat data gigawatt di Abilene, Texas.\n\nNarration: AI voice"
-    },
-    "ms": {
-      "title": "Di Mana Kecerdasan Buatan Sebenarnya Dilahirkan? 🤖",
-      "description": "Daripada bengkel musim panas 1956 di Kolej Dartmouth tempat istilah AI dicipta, kepada DeepMind di London dan AlphaGo di Seoul pada 2016, pelancaran ChatGPT di San Francisco pada 2022, serta pusat data gigawatt di Abilene, Texas.\n\nNarration: AI voice"
-    },
-    "th": {
-      "title": "ปัญญาประดิษฐ์ (AI) ถือกำเนิดขึ้นที่ไหนกันแน่? 🤖",
-      "description": "จากการประชุมฤดูร้อนปี 1956 ที่วิทยาลัยดาร์ตมัธซึ่งบัญญัติคำว่า AI สู่ DeepMind ในลอนดอนและศึก AlphaGo ที่โซลในปี 2016 การเปิดตัว ChatGPT ที่ซานฟรานซิสโกในปี 2022 ไปจนถึงดาต้าเซ็นเตอร์ระดับกิกะวัตต์ในเท็กซัส\n\nNarration: AI voice"
-    },
-    "vi": {
-      "title": "Trí tuệ nhân tạo (AI) thực sự ra đời ở đâu? 🤖",
-      "description": "Từ hội thảo mùa hè năm 1956 tại Đại học Dartmouth nơi thuật ngữ AI ra đời, đến DeepMind ở London và trận AlphaGo tại Seoul năm 2016, sự kiện ra mắt ChatGPT ở San Francisco năm 2022, cho tới các trung tâm dữ liệu gigawatt tại Abilene, Texas.\n\nNarration: AI voice"
-    }
+ "title": "Where Was Artificial Intelligence Actually Born? 🤖",
+ "description": "In the summer of 1956, ten researchers gathered at Dartmouth College in Hanover, New Hampshire, and coined the term \"Artificial Intelligence.\" Sixty years later, in 2016, Google DeepMind in London trained AlphaGo to master the ancient board game of Go, flying to Seoul to defeat world champion Lee Sedol 4 games to 1. In November 2022, OpenAI in San Francisco's Mission District launched ChatGPT, reaching 100 million users in just two months. Today, in Abilene, Texas, massive gigawatt-scale AI data center campuses are rising across the plains to train the next generation of frontier models.\n\nSources: Dartmouth Artificial Intelligence Project Proposal (McCarthy, Minsky, Rochester, Shannon, 1955/1956, Dartmouth College); Nature 529, 484–489 (2016), \"Mastering the game of Go with deep neural networks and tree search\" (Google DeepMind, London / Seoul match March 2016); OpenAI official announcements (San Francisco Mission District; Stargate Phase 1 campus in Abilene, Texas).\n\nSatellite imagery: Esri World Imagery & USGS National Map Imagery (high-resolution oversampled mosaic) and NASA Blue Marble Next Generation (public domain). Borders: Natural Earth (public domain). Flag: Wikimedia Commons (public domain).\nSchematic elements: the neural network arcs, Go board grid, user wave, and data center racks are illustrative drawings, not to scale.\nFont: Fredoka (SIL OFL 1.1).\nMusic: original background track made for FlipCut (synthesised in code from scratch). Sound effects: Kenney (CC0).\n\nNarration: AI voice\n\n#AI #ArtificialIntelligence #Geography #Shorts",
+ "tags": [
+  "Artificial Intelligence",
+  "AI history",
+  "Dartmouth College",
+  "DeepMind",
+  "AlphaGo",
+  "OpenAI",
+  "ChatGPT",
+  "data center",
+  "geography",
+  "map",
+  "shorts"
+ ],
+ "categoryId": "27",
+ "defaultLanguage": "en",
+ "defaultAudioLanguage": "en",
+ "privacyStatus": "public",
+ "madeForKids": false,
+ "containsSyntheticMedia": true,
+ "file": "/workspace/next6/eng_test/country/ai-story/ai-story.mp4",
+ "firstComment": "From 10 scientists in one college hall in 1956 to gigawatt data centers today. Where do you think the next AI breakthrough will come from? 👇",
+ "playlistId": "PLPieavUuLBEo",
+ "playlistTitle": "World Map Stories 🌍",
+ "titlePattern": "where",
+ "doNotUpload": false,
+ "doNotUploadReason": "upload approved by the user 2026-10-27 11:05 KST (t592u)",
+ "version": "ggt-ai-t1",
+ "localizations": {
+  "ko": {
+   "title": "인공지능(AI)은 지구 어디에서 처음 탄생했을까? 🤖",
+   "description": "1956년 미국 뉴햄프셔 다트머스 대학교의 작은 여름 워크숍에서 '인공지능'이라는 단어가 처음 탄생한 뒤, 2016년 런던 딥마인드와 서울 알파고 대국, 2022년 샌프란시스코 OpenAI의 챗GPT 출시, 그리고 오늘날 텍사스 애빌린의 초대형 기가와트 AI 데이터센터까지 이어진 AI의 지리적 역사입니다.\n\nNarration: AI voice"
+  },
+  "ja": {
+   "title": "人工知能（AI）は地球のどこで生まれたのか？ 🤖",
+   "description": "1956年、ニューハンプシャー州ダートマス大学の夏期ワークショップで「人工知能」という言葉が誕生してから、2016年ロンドンDeepMindとソウルのAlphaGo対局、2022年サンフランシスコOpenAIのChatGPT公開、そしてテキサス州アビリーンの巨大AIデータセンターまでを地図でたどります。\n\nNarration: AI voice"
+  },
+  "zh-Hans": {
+   "title": "人工智能（AI）究竟诞生在地球上的哪个角落？ 🤖",
+   "description": "从1956年美国新罕布什尔州达特茅斯学院首次提出“人工智能”一词，到2016年伦敦DeepMind与首尔AlphaGo围棋大战、2022年旧金山OpenAI发布ChatGPT，再到得克萨斯州阿比林的吉瓦级AI数据中心，在地图上追踪AI的诞生与爆发。\n\nNarration: AI voice"
+  },
+  "zh-Hant": {
+   "title": "人工智慧（AI）究竟誕生在地球上的哪個角落？ 🤖",
+   "description": "從1956年美國新罕布夏州達特茅斯學院首次提出「人工智慧」一詞，到2016年倫敦DeepMind與首爾AlphaGo圍棋大戰、2022年舊金山OpenAI發布ChatGPT，再到德州阿比林的吉瓦級AI資料中心，在地圖上追蹤AI的誕生與爆發。\n\nNarration: AI voice"
+  },
+  "es": {
+   "title": "¿Dónde nació realmente la Inteligencia Artificial? 🤖",
+   "description": "Desde el taller de verano de 1956 en el Dartmouth College donde se acuñó el término IA, pasando por DeepMind en Londres y AlphaGo en Seúl en 2016, el lanzamiento de ChatGPT en San Francisco en 2022, hasta los megacentros de datos en Abilene, Texas.\n\nNarration: AI voice"
+  },
+  "es-US": {
+   "title": "¿Dónde nació realmente la Inteligencia Artificial? 🤖",
+   "description": "Desde el taller de verano de 1956 en el Dartmouth College donde se acuñó el término IA, pasando por DeepMind en Londres y AlphaGo en Seúl en 2016, el lanzamiento de ChatGPT en San Francisco en 2022, hasta los megacentros de datos en Abilene, Texas.\n\nNarration: AI voice"
+  },
+  "pt": {
+   "title": "Onde a Inteligência Artificial realmente nasceu? 🤖",
+   "description": "Do workshop de verão de 1956 no Dartmouth College, onde o termo IA foi criado, passando pela DeepMind em Londres e AlphaGo em Seul em 2016, o lançamento do ChatGPT em São Francisco em 2022, até os megacentros de dados em Abilene, Texas.\n\nNarration: AI voice"
+  },
+  "pt-BR": {
+   "title": "Onde a Inteligência Artificial realmente nasceu? 🤖",
+   "description": "Do workshop de verão de 1956 no Dartmouth College, onde o termo IA foi criado, passando pela DeepMind em Londres e AlphaGo em Seul em 2016, o lançamento do ChatGPT em São Francisco em 2022, até os megacentros de dados em Abilene, Texas.\n\nNarration: AI voice"
+  },
+  "fr": {
+   "title": "Où l'intelligence artificielle est-elle vraiment née ? 🤖",
+   "description": "De l'atelier d'été de 1956 au Dartmouth College où le terme IA a été inventé, à DeepMind à Londres et AlphaGo à Séoul en 2016, au lancement de ChatGPT à San Francisco en 2022, jusqu'aux mégacentres de données d'Abilene au Texas.\n\nNarration: AI voice"
+  },
+  "fr-FR": {
+   "title": "Où l'intelligence artificielle est-elle vraiment née ? 🤖",
+   "description": "De l'atelier d'été de 1956 au Dartmouth College où le terme IA a été inventé, à DeepMind à Londres et AlphaGo à Séoul en 2016, au lancement de ChatGPT à San Francisco en 2022, jusqu'aux mégacentres de données d'Abilene au Texas.\n\nNarration: AI voice"
+  },
+  "de": {
+   "title": "Wo wurde Künstliche Intelligenz eigentlich geboren? 🤖",
+   "description": "Vom Sommer-Workshop 1956 am Dartmouth College über Google DeepMind in London und AlphaGo in Seoul 2016 sowie den Start von ChatGPT in San Francisco 2022 bis zu den Gigawatt-Rechenzentren in Abilene, Texas.\n\nNarration: AI voice"
+  },
+  "de-DE": {
+   "title": "Wo wurde Künstliche Intelligenz eigentlich geboren? 🤖",
+   "description": "Vom Sommer-Workshop 1956 am Dartmouth College über Google DeepMind in London und AlphaGo in Seoul 2016 sowie den Start von ChatGPT in San Francisco 2022 bis zu den Gigawatt-Rechenzentren in Abilene, Texas.\n\nNarration: AI voice"
+  },
+  "it": {
+   "title": "Dove è nata davvero l'Intelligenza Artificiale? 🤖",
+   "description": "Dal workshop estivo del 1956 al Dartmouth College dove fu coniato il termine IA, a DeepMind a Londra e AlphaGo a Seul nel 2016, al lancio di ChatGPT a San Francisco nel 2022, fino ai megadata center di Abilene, in Texas.\n\nNarration: AI voice"
+  },
+  "nl": {
+   "title": "Waar werd kunstmatige intelligentie eigenlijk geboren? 🤖",
+   "description": "Van de zomerworkshop in 1956 op Dartmouth College waar de term AI werd bedacht, via DeepMind in Londen en AlphaGo in Seoel in 2016 en de lancering van ChatGPT in San Francisco in 2022 tot de gigawatt-datacenters in Abilene, Texas.\n\nNarration: AI voice"
+  },
+  "pl": {
+   "title": "Gdzie naprawdę narodziła się sztuczna inteligencja? 🤖",
+   "description": "Od letnich warsztatów w Dartmouth College w 1956 roku, przez DeepMind w Londynie i mecz AlphaGo w Seulu w 2016 roku, premierę ChatGPT w San Francisco w 2022 roku, aż po gigawatowe centra danych w Abilene w Teksasie.\n\nNarration: AI voice"
+  },
+  "ru": {
+   "title": "Где на самом деле родился искусственный интеллект? 🤖",
+   "description": "От летнего семинара 1956 года в Дартмутском колледже, где появился термин ИИ, через лондонский DeepMind и матч AlphaGo в Сеуле в 2016 году и запуск ChatGPT в Сан-Франциско в 2022-м до гигаваттных дата-центров в Абилине, Техас.\n\nNarration: AI voice"
+  },
+  "uk": {
+   "title": "Де насправді народився штучний інтелект? 🤖",
+   "description": "Від літнього семінару 1956 року в Дартмутському коледжі, де з'явився термін ШІ, через лондонський DeepMind і матч AlphaGo в Сеулі у 2016 році та запуск ChatGPT у Сан-Франциско у 2022-му до гігаватних дата-центрів в Абіліні, Техас.\n\nNarration: AI voice"
+  },
+  "tr": {
+   "title": "Yapay Zeka Gerçekte Nerede Doğdu? 🤖",
+   "description": "1956'da Dartmouth Koleji'ndeki yaz çalıştayından 2016'da Londra DeepMind ve Seul AlphaGo maçına, 2022'de San Francisco'da ChatGPT'nin çıkışından Teksas Abilene'deki gigavatlık veri merkezlerine uzanan yapay zeka haritası.\n\nNarration: AI voice"
+  },
+  "ar": {
+   "title": "أين وُلد الذكاء الاصطناعي حقًا؟ 🤖",
+   "description": "من ورشة صيف 1956 في كلية دارتموث حيث صيغ مصطلح الذكاء الاصطناعي، مرورًا بـ DeepMind في لندن ومباراة AlphaGo في سيول عام 2016 وإطلاق ChatGPT في سان فرانسيسكو عام 2022، وصولًا إلى مراكز البيانات العملاقة في أبيلين بولاية تكساس.\n\nNarration: AI voice"
+  },
+  "hi": {
+   "title": "आर्टिफिशियल इंटेलिजेंस का जन्म वास्तव में कहाँ हुआ था? 🤖",
+   "description": "1956 में डार्टमाउथ कॉलेज की कार्यशाला से लेकर 2016 में लंदन के डीपमाइंड और सियोल के अल्फागो मैच, 2022 में सैन फ्रांसिस्को में ChatGPT के लॉन्च और टेक्सास के अबिलीन में विशाल डेटा सेंटर तक का नक्शा।\n\nNarration: AI voice"
+  },
+  "id": {
+   "title": "Di Mana Kecerdasan Buatan Sebenarnya Lahir? 🤖",
+   "description": "Dari lokakarya musim panas 1956 di Dartmouth College tempat istilah AI diciptakan, hingga DeepMind di London dan AlphaGo di Seoul pada 2016, peluncuran ChatGPT di San Francisco pada 2022, serta pusat data gigawatt di Abilene, Texas.\n\nNarration: AI voice"
+  },
+  "ms": {
+   "title": "Di Mana Kecerdasan Buatan Sebenarnya Dilahirkan? 🤖",
+   "description": "Daripada bengkel musim panas 1956 di Kolej Dartmouth tempat istilah AI dicipta, kepada DeepMind di London dan AlphaGo di Seoul pada 2016, pelancaran ChatGPT di San Francisco pada 2022, serta pusat data gigawatt di Abilene, Texas.\n\nNarration: AI voice"
+  },
+  "th": {
+   "title": "ปัญญาประดิษฐ์ (AI) ถือกำเนิดขึ้นที่ไหนกันแน่? 🤖",
+   "description": "จากการประชุมฤดูร้อนปี 1956 ที่วิทยาลัยดาร์ตมัธซึ่งบัญญัติคำว่า AI สู่ DeepMind ในลอนดอนและศึก AlphaGo ที่โซลในปี 2016 การเปิดตัว ChatGPT ที่ซานฟรานซิสโกในปี 2022 ไปจนถึงดาต้าเซ็นเตอร์ระดับกิกะวัตต์ในเท็กซัส\n\nNarration: AI voice"
+  },
+  "vi": {
+   "title": "Trí tuệ nhân tạo (AI) thực sự ra đời ở đâu? 🤖",
+   "description": "Từ hội thảo mùa hè năm 1956 tại Đại học Dartmouth nơi thuật ngữ AI ra đời, đến DeepMind ở London và trận AlphaGo tại Seoul năm 2016, sự kiện ra mắt ChatGPT ở San Francisco năm 2022, cho tới các trung tâm dữ liệu gigawatt tại Abilene, Texas.\n\nNarration: AI voice"
+  },
+  "en": {
+   "title": "Where Was Artificial Intelligence Actually Born? 🤖",
+   "description": "In the summer of 1956, ten researchers gathered at Dartmouth College in Hanover, New Hampshire, and coined the term \"Artificial Intelligence.\" Sixty years later, in 2016, Google DeepMind in London trained AlphaGo to master the ancient board game of Go, flying to Seoul to defeat world champion Lee Sedol 4 games to 1. In November 2022, OpenAI in San Francisco's Mission District launched ChatGPT, reaching 100 million users in just two months. Today, in Abilene, Texas, massive gigawatt-scale AI data center campuses are rising across the plains to train the next generation of frontier models.\n\nSources: Dartmouth Artificial Intelligence Project Proposal (McCarthy, Minsky, Rochester, Shannon, 1955/1956, Dartmouth College); Nature 529, 484–489 (2016), \"Mastering the game of Go with deep neural networks and tree search\" (Google DeepMind, London / Seoul match March 2016); OpenAI official announcements (San Francisco Mission District; Stargate Phase 1 campus in Abilene, Texas).\n\nSatellite imagery: Esri World Imagery & USGS National Map Imagery (high-resolution oversampled mosaic) and NASA Blue Marble Next Generation (public domain). Borders: Natural Earth (public domain). Flag: Wikimedia Commons (public domain).\nSchematic elements: the neural network arcs, Go board grid, user wave, and data center racks are illustrative drawings, not to scale.\nFont: Fredoka (SIL OFL 1.1).\nMusic: original background track made for FlipCut (synthesised in code from scratch). Sound effects: Kenney (CC0).\n\nNarration: AI voice\n\n#AI #ArtificialIntelligence #Geography #Shorts"
   }
+ }
 }

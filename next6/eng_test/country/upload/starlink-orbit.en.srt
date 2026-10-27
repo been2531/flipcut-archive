@@ -1,0 +1,84 @@
+1
+00:00:00,000 --> 00:00:02,920
+Why did SpaceX launch 7,000 satellites
+
+2
+00:00:02,920 --> 00:00:05,425
+just 550 km above Earth?
+
+3
+00:00:05,705 --> 00:00:08,625
+This is the SpaceX Starlink factory in
+
+4
+00:00:08,625 --> 00:00:11,198
+Redmond, Washington, building 6 a day.
+
+5
+00:00:12,428 --> 00:00:16,048
+From Cape Canaveral, Falcon 9 rockets pack
+
+6
+00:00:16,048 --> 00:00:18,533
+60 flat satellites into each nosecone.
+
+7
+00:00:19,463 --> 00:00:20,943
+Old internet satellites
+
+8
+00:00:20,943 --> 00:00:24,003
+orbit 36,000 km high,
+
+9
+00:00:24,003 --> 00:00:26,250
+causing a 600 ms lag.
+
+10
+00:00:26,480 --> 00:00:30,980
+Starlink orbits 65x closer at 550 km,
+
+11
+00:00:30,980 --> 00:00:33,152
+cutting lag to 25 ms.
+
+12
+00:00:33,682 --> 00:00:35,202
+Because each low satellite
+
+13
+00:00:35,202 --> 00:00:37,662
+sees a small patch, thousands weave a
+
+14
+00:00:37,662 --> 00:00:39,196
+continuous global grid.
+
+15
+00:00:39,576 --> 00:00:42,596
+In space, laser beams link satellites at
+
+16
+00:00:42,596 --> 00:00:45,049
+200 Gbps across the Atlantic,
+
+17
+00:00:45,279 --> 00:00:46,899
+connecting remote islands,
+
+18
+00:00:46,899 --> 00:00:49,119
+ships, and airplanes from North America
+
+19
+00:00:49,119 --> 00:00:49,917
+to Europe.
+
+20
+00:00:50,447 --> 00:00:52,387
+One Redmond factory, one low-orbit shell,
+
+21
+00:00:52,387 --> 00:00:55,088
+and a planet wrapped in laser internet.
+
