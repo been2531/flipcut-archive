@@ -1,129 +1,130 @@
 {
- "title": "Where Would You Run If a Siren Went Off? 🚨 South Korea's 17,000 Shelters 🇰🇷",
- "description": "South Korea has about 17,000 civil-defense shelters, and most are not bunkers in the woods: they are apartment basements, subway stations and underground shopping malls. For years you could only look them up on government sites and apps. From 30 June 2023 they became searchable in Naver, Kakao Map and T map, showing the nearest shelter's name and address.\n\nSource: Ministry of the Interior and Safety via Korea.kr policy briefing, 29 June 2023 (https://www.korea.kr/news/policyNewsView.do?newsId=148917037). Shelter registry: Ministry of the Interior and Safety, civil-defense shelter dataset on the Public Data Portal (https://www.data.go.kr/data/15044951/fileData.do).\n\nSatellite imagery: Sentinel-2 cloudless (https://s2maps.eu) by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0.\nLand colour on the regional views: Blue Marble Next Generation, NASA Earth Observatory, served by NASA GIBS (public domain).\nBorders and territory cut-outs: Natural Earth admin-0 1:10m (public domain). Flag of South Korea: public domain.\nIllustrations: 3D-style prop icons (siren, shelter sign, bunker, tree, apartment, subway entrance, underground parking, phone, magnifier, walking person) are AI-generated (Higgsfield Seedream 4.5 and an AI image generator); badges, labels, route and map graphics are drawn in code.\nShelter dots and pins: real positions of all 17,103 civil-defense shelters in the official National Disaster and Safety Portal (safekorea) dataset, October 2017 snapshot, as mirrored at https://github.com/vuski/civilDefenseShelter. The current Ministry dataset on data.go.kr could not be downloaded for this build, so individual sites may have opened or closed since 2017; the 'about 17,000' total follows the Ministry briefing above.\nStreet-level map: map data (c) OpenStreetMap contributors, ODbL (https://www.openstreetmap.org/copyright), drawn as white road lines over the darkened satellite view; the shelter dots on them come from the same 2017 dataset, and the walking route to the nearest shelter (about 610 m, ~8 min at 80 m/min; 200 m in a straight line) is the shortest path on the OpenStreetMap streets. App tiles and icons are generic letters/illustrations (no app logos).\nMusic: original background track made for FlipCut (synthesised in code from scratch, no samples or third-party recordings). Sound effects: Kenney (CC0).\n\nNarration: AI voice\n\n#Korea #Seoul #Shorts",
- "tags": [
-  "Korea",
-  "Seoul",
-  "South Korea",
-  "civil defense",
-  "did you know",
-  "emergency",
-  "map",
-  "safety",
-  "shelter",
-  "shorts"
- ],
- "categoryId": "27",
- "defaultLanguage": "en",
- "defaultAudioLanguage": "en",
- "privacyStatus": "private",
- "madeForKids": false,
- "containsSyntheticMedia": true,
- "localizations": {
-  "ru": {
-   "title": "Куда бы вы побежали, если бы прямо сейчас завыла сирена? 🚨",
-   "description": "В Южной Корее около 17 000 убежищ гражданской обороны: подвалы домов, станции метро, подземные торговые центры. С 30.06.2023 их можно найти в картах. Источник: Министерство внутренних дел и безопасности\n\nNarration: AI voice"
+  "title": "Where Would You Run If a Siren Went Off? 🚨 South Korea's 17,000 Shelters 🇰🇷",
+  "description": "South Korea has about 17,000 civil-defense shelters, and most are not bunkers in the woods: they are apartment basements, subway stations and underground shopping malls. For years you could only look them up on government sites and apps. From 30 June 2023 they became searchable in Naver, Kakao Map and T map, showing the nearest shelter's name and address.\n\nSource: Ministry of the Interior and Safety via Korea.kr policy briefing, 29 June 2023 (https://www.korea.kr/news/policyNewsView.do?newsId=148917037). Shelter registry: Ministry of the Interior and Safety, civil-defense shelter dataset on the Public Data Portal (https://www.data.go.kr/data/15044951/fileData.do).\n\nSatellite imagery: Sentinel-2 cloudless (https://s2maps.eu) by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0.\nLand colour on the regional views: Blue Marble Next Generation, NASA Earth Observatory, served by NASA GIBS (public domain).\nBorders and territory cut-outs: Natural Earth admin-0 1:10m (public domain). Flag of South Korea: public domain.\nIllustrations: 3D-style prop icons (siren, shelter sign, bunker, tree, apartment, subway entrance, underground parking, phone, magnifier, walking person) are AI-generated (Higgsfield Seedream 4.5 and an AI image generator); badges, labels, route and map graphics are drawn in code.\nShelter dots and pins: real positions of all 17,103 civil-defense shelters in the official National Disaster and Safety Portal (safekorea) dataset, October 2017 snapshot, as mirrored at https://github.com/vuski/civilDefenseShelter. The current Ministry dataset on data.go.kr could not be downloaded for this build, so individual sites may have opened or closed since 2017; the 'about 17,000' total follows the Ministry briefing above.\nStreet-level map: map data (c) OpenStreetMap contributors, ODbL (https://www.openstreetmap.org/copyright), drawn as white road lines over the darkened satellite view; the shelter dots on them come from the same 2017 dataset, and the walking route to the nearest shelter (about 610 m, ~8 min at 80 m/min; 200 m in a straight line) is the shortest path on the OpenStreetMap streets. App tiles and icons are generic letters/illustrations (no app logos).\nMusic: original background track made for FlipCut (synthesised in code from scratch, no samples or third-party recordings). Sound effects: Kenney (CC0).\n\nNarration: AI voice\n\n#Korea #Seoul #Shorts",
+  "tags": [
+    "Korea",
+    "Seoul",
+    "South Korea",
+    "civil defense",
+    "did you know",
+    "emergency",
+    "map",
+    "safety",
+    "shelter",
+    "shorts"
+  ],
+  "categoryId": "27",
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en",
+  "privacyStatus": "private",
+  "madeForKids": false,
+  "containsSyntheticMedia": true,
+  "localizations": {
+    "ru": {
+      "title": "Куда бы вы побежали, если бы прямо сейчас завыла сирена? 🚨",
+      "description": "В Южной Корее около 17 000 убежищ гражданской обороны: подвалы домов, станции метро, подземные торговые центры. С 30.06.2023 их можно найти в картах. Источник: Министерство внутренних дел и безопасности\n\nNarration: AI voice"
+    },
+    "hi": {
+      "title": "अगर अभी सायरन बजे तो आप कहाँ भागेंगे? 🚨",
+      "description": "दक्षिण कोरिया में लगभग 17,000 नागरिक-सुरक्षा शेल्टर हैं: अपार्टमेंट बेसमेंट, सबवे स्टेशन, भूमिगत मॉल। 30 जून 2023 से मैप ऐप में खोज सकते हैं। स्रोत: गृह और सुरक्षा मंत्रालय\n\nNarration: AI voice"
+    },
+    "es-US": {
+      "title": "¿A dónde correrías si sonara una sirena? 🚨 Los 17,000 refugios de Corea del Sur 🇰🇷",
+      "description": "Corea del Sur cuenta con aproximadamente 17.000 refugios de defensa civil, la mayoría de los cuales no son búnkeres en el bosque: se trata de sótanos de edificios de apartamentos, estaciones de metro y centros comerciales subterráneos. Durante años, solo se podían consultar en sitios web y aplicaciones gubernamentales. A partir del 30 de junio de 2023, se pudieron buscar en Naver, Kakao Maps y Tmap, mostrando el nombre y la dirección del refugio más cercano.\n\nFuente: Ministerio del Interior y Seguridad a través del informe de políticas de Korea.kr, 29 de junio de 2023 (https://www.korea.kr/news/policyNewsView.do?newsId=148917037). Registro de refugios: Ministerio del Interior y Seguridad, conjunto de datos de refugios de defensa civil en el Portal de Datos Públicos (https://www.data.go.kr/data/15044951/fileData.do).\n\nImágenes satelitales: Sentinel-2 sin nubes (https://s2maps.eu) de EOX IT Services GmbH (contiene datos modificados de Copernicus Sentinel 2016 y 2017), CC BY 4.0.\nColor del terreno en las vistas regionales: Blue Marble Next Generation, Observatorio Terrestre de la NASA, proporcionado por NASA GIBS (dominio público).\nFronteras y recortes de territorio: Natural Earth admin-0 1:10m (dominio público). Bandera de Corea del Sur: dominio público.\n\nIlustraciones: Los iconos de objetos en 3D (sirena, señal de refugio, búnker, árbol, apartamento, entrada de metro, aparcamiento subterráneo, teléfono, lupa, persona caminando) se generan mediante IA (Higgsfield Seedream 4.5 y un generador de imágenes de IA); las insignias, etiquetas, rutas y gráficos de mapas se dibujan mediante código. Puntos y marcadores de refugios: posiciones reales de los 17.103 refugios de defensa civil en el conjunto de datos oficial del Portal Nacional de Seguridad y Desastres (safekorea), instantánea de octubre de 2017, tal como se refleja en https://github.com/vuski/civilDefenseShelter. El conjunto de datos actual del Ministerio en data.go.kr no se pudo descargar para esta compilación, por lo que es posible que algunos sitios hayan abierto o cerrado desde 2017; el total de \"aproximadamente 17.000\" sigue la información del Ministerio mencionada anteriormente.\nMapa a nivel de calle: datos del mapa (c) colaboradores de OpenStreetMap, ODbL (https://www.openstreetmap.org/copyright), dibujados como líneas de carretera blancas sobre la vista satelital oscurecida; Los puntos que indican los refugios provienen del mismo conjunto de datos de 2017, y la ruta a pie hasta el refugio más cercano (unos 610 m, ~8 min a 80 m/min; 200 m en línea recta) es el camino más corto en las calles de OpenStreetMap. Los iconos y mosaicos de la aplicación son letras/ilustraciones genéricas (sin logotipos de la aplicación).\n\nMúsica: pista de fondo original creada para FlipCut (sintetizada desde cero mediante código, sin samples ni grabaciones de terceros). Efectos de sonido: Kenney (CC0).\n\nNarración: voz de IA\n\n#Corea #Seúl #Cortos"
+    },
+    "pa": {
+      "title": "ਜੇ ਹੁਣੇ ਸਾਇਰਨ ਵੱਜੇ ਤਾਂ ਤੁਸੀਂ ਕਿੱਥੇ ਭੱਜੋਗੇ? 🚨",
+      "description": "ਦੱਖਣੀ ਕੋਰੀਆ ਵਿੱਚ ਲਗਭਗ 17,000 ਸਿਵਲ-ਡਿਫੈਂਸ ਸ਼ੈਲਟਰ ਹਨ: ਅਪਾਰਟਮੈਂਟ ਬੇਸਮੈਂਟ, ਸਬਵੇ ਸਟੇਸ਼ਨ, ਜ਼ਮੀਨਦੋਜ਼ ਮਾਲ। 30 ਜੂਨ 2023 ਤੋਂ ਮੈਪ ਐਪਾਂ ਵਿੱਚ ਲੱਭੇ ਜਾ ਸਕਦੇ ਹਨ। ਸਰੋਤ: ਗ੍ਰਹਿ ਅਤੇ ਸੁਰੱਖਿਆ ਮੰਤਰਾਲਾ\n\nNarration: AI voice"
+    },
+    "pl": {
+      "title": "Dokąd pobiegłbyś, gdyby teraz zawyła syrena? 🚨",
+      "description": "Korea Płd. ma ok. 17 000 schronów obrony cywilnej: piwnice bloków, stacje metra, podziemne galerie. Od 30.06.2023 są w aplikacjach mapowych. Źródło: Ministerstwo Spraw Wewnętrznych i Bezpieczeństwa\n\nNarration: AI voice"
+    },
+    "uk": {
+      "title": "Куди б ви побігли, якби зараз завила сирена? 🚨",
+      "description": "У Південній Кореї близько 17 000 укриттів цивільної оборони: підвали будинків, станції метро, підземні торгові центри. З 30.06.2023 їх видно в картах. Джерело: Міністерство внутрішніх справ і безпеки\n\nNarration: AI voice"
+    },
+    "te": {
+      "title": "ఇప్పుడే సైరన్ మోగితే మీరు ఎక్కడికి పరుగెత్తుతారు? 🚨",
+      "description": "దక్షిణ కొరియాలో సుమారు 17,000 పౌర రక్షణ ఆశ్రయాలు: అపార్ట్‌మెంట్ బేస్‌మెంట్లు, సబ్‌వే స్టేషన్లు, భూగర్భ మాల్స్. 30 జూన్ 2023 నుంచి మ్యాప్ యాప్‌లలో వెతకవచ్చు. మూలం: అంతర్గత వ్యవహారాలు & భద్రతా మంత్రిత్వ శాఖ\n\nNarration: AI voice"
+    },
+    "id": {
+      "title": "Ke mana kamu lari kalau sirene berbunyi sekarang? 🚨",
+      "description": "Korea Selatan punya sekitar 17.000 tempat perlindungan: basement apartemen, stasiun subway, mal bawah tanah. Sejak 30/6/2023 bisa dicari di aplikasi peta. Sumber: Kementerian Dalam Negeri dan Keselamatan\n\nNarration: AI voice"
+    },
+    "bn": {
+      "title": "এখনই সাইরেন বাজলে আপনি কোথায় দৌড়াবেন? 🚨",
+      "description": "দক্ষিণ কোরিয়ায় প্রায় ১৭,০০০ সিভিল-ডিফেন্স আশ্রয়: অ্যাপার্টমেন্টের বেসমেন্ট, সাবওয়ে স্টেশন, ভূগর্ভস্থ মল। ৩০ জুন ২০২৩ থেকে ম্যাপ অ্যাপে খোঁজা যায়। সূত্র: স্বরাষ্ট্র ও নিরাপত্তা মন্ত্রণালয়\n\nNarration: AI voice"
+    },
+    "ml": {
+      "title": "ഇപ്പോൾ സൈറൺ മുഴങ്ങിയാൽ നിങ്ങൾ എവിടേക്ക് ഓടും? 🚨",
+      "description": "ദക്ഷിണ കൊറിയയിൽ ഏകദേശം 17,000 സിവിൽ ഡിഫൻസ് ഷെൽട്ടറുകൾ: അപ്പാർട്ട്മെന്റ് ബേസ്‌മെന്റുകൾ, സബ്‌വേ സ്റ്റേഷനുകൾ, ഭൂഗർഭ മാളുകൾ. 2023 ജൂൺ 30 മുതൽ മാപ്പ് ആപ്പുകളിൽ തിരയാം. ഉറവിടം: ആഭ്യന്തര-സുരക്ഷാ മന്ത്രാലയം\n\nNarration: AI voice"
+    },
+    "ja": {
+      "title": "今サイレンが鳴ったら、どこへ逃げますか？ 🚨",
+      "description": "韓国には約1万7千か所の民防衛避難所があり、多くはマンション地下・地下鉄駅・地下街。2023年6月30日から地図アプリで検索可能に。出典：韓国行政安全部\n\nNarration: AI voice"
+    },
+    "iw": {
+      "title": "לאן הייתם רצים אם הייתה נשמעת אזעקה עכשיו? 🚨",
+      "description": "בדרום קוריאה כ-17,000 מקלטים: מרתפי בניינים, תחנות רכבת תחתית וקניונים תת-קרקעיים. מאז 30.6.2023 אפשר לחפש אותם באפליקציות מפות. מקור: משרד הפנים והבטיחות\n\nNarration: AI voice"
+    },
+    "de-DE": {
+      "title": "Wohin würdest du rennen, wenn jetzt eine Sirene ertönt? 🚨 Südkoreas 17.000 Schutzräume 🇰🇷",
+      "description": "Südkorea verfügt über rund 17.000 Zivilschutzbunker, die sich meist nicht in Waldbunkern befinden, sondern in Kellern von Wohnhäusern, U-Bahn-Stationen oder unterirdischen Einkaufszentren. Jahrelang waren sie nur auf Regierungswebseiten und in Apps zu finden. Seit dem 30. Juni 2023 sind sie auch über Naver, Kakao Map und T Map auffindbar, wobei Name und Adresse des nächstgelegenen Bunkers angezeigt werden.\n\nQuelle: Ministerium für Inneres und Sicherheit, Korea.kr Policy Briefing, 29. Juni 2023 (https://www.korea.kr/news/policyNewsView.do?newsId=148917037). Bunkerregister: Ministerium für Inneres und Sicherheit, Datensatz zu Zivilschutzbunkern auf dem öffentlichen Datenportal (https://www.data.go.kr/data/15044951/fileData.do).\n\nSatellitenbilder: Sentinel-2 cloudless (https://s2maps.eu) von EOX IT Services GmbH (enthält modifizierte Copernicus Sentinel-Daten von 2016 und 2017), CC BY 4.0.\nLandfarben in den Regionalansichten: Blue Marble Next Generation, NASA Earth Observatory, bereitgestellt von NASA GIBS (gemeinfrei).\nGrenzen und Gebietsausschnitte: Natural Earth admin-0 1:10m (gemeinfrei). Flagge von Südkorea: gemeinfrei.\nIllustrationen: 3D-Requisiten-Icons (Sirene, Schutzraumschild, Bunker, Baum, Wohnung, U-Bahn-Eingang, Tiefgarage, Telefon, Lupe, Fußgänger) wurden KI-generiert (Higgsfield Seedream 4.5 und ein KI-Bildgenerator); Abzeichen, Beschriftungen, Routen- und Kartengrafiken wurden programmiert.\n\nPunkte und Markierungen der Schutzräume: Tatsächliche Positionen aller 17.103 Zivilschutzschutzräume im offiziellen Datensatz des Nationalen Katastrophen- und Sicherheitsportals (safekorea), Stand Oktober 2017, wie auf https://github.com/vuski/civilDefenseShelter abgebildet. Der aktuelle Datensatz des Ministeriums auf data.go.kr konnte für diese Version nicht heruntergeladen werden, daher können einzelne Standorte seit 2017 geöffnet oder geschlossen worden sein; die Gesamtzahl von „etwa 17.000“ entspricht der obigen Angabe des Ministeriums.\nStraßenkarte: Kartendaten (c) OpenStreetMap-Mitwirkende, ODbL (https://www.openstreetmap.org/copyright), dargestellt als weiße Straßenlinien über der abgedunkelten Satellitenansicht. Die Markierungen für Schutzhütten stammen aus demselben Datensatz von 2017. Der Fußweg zur nächsten Schutzhütte (ca. 610 m, ~8 Min. bei 80 m/min; 200 m Luftlinie) ist der kürzeste Weg auf den Straßen von OpenStreetMap. App-Kacheln und -Symbole sind generische Buchstaben/Illustrationen (keine App-Logos).\n\nMusik: Original-Hintergrundmusik, speziell für FlipCut komponiert (von Grund auf selbst programmiert, keine Samples oder Aufnahmen von Drittanbietern). Soundeffekte: Kenney (CC0).\n\nSprecher: KI-Stimme\n\n#Korea #Seoul #Shorts"
+    },
+    "it": {
+      "title": "Dove correresti se suonasse una sirena adesso? 🚨",
+      "description": "La Corea del Sud ha circa 17.000 rifugi di protezione civile: seminterrati, stazioni della metro, centri commerciali sotterranei. Dal 30/6/2023 sono nelle app di mappe. Fonte: Ministero dell'Interno e della Sicurezza\n\nNarration: AI voice"
+    },
+    "de": {
+      "title": "Wohin würdest du laufen, wenn jetzt eine Sirene heult? 🚨",
+      "description": "Südkorea hat rund 17.000 Zivilschutzräume: Kellergeschosse, U-Bahn-Stationen, unterirdische Einkaufspassagen. Seit 30.6.2023 in Karten-Apps suchbar. Quelle: Ministerium für Inneres und Sicherheit\n\nNarration: AI voice"
+    },
+    "fr-FR": {
+      "title": "Où vous réfugieriez-vous si une sirène retentissait ? 🚨 Les 17 000 abris de Corée du Sud 🇰🇷",
+      "description": "La Corée du Sud compte environ 17 000 abris de défense civile, la plupart n'étant pas des bunkers en forêt : il s'agit de sous-sols d'immeubles, de stations de métro et de centres commerciaux souterrains. Pendant des années, il était uniquement possible de les trouver sur les sites web et applications gouvernementaux. Depuis le 30 juin 2023, ils sont référencés sur Naver, Kakao Map et T map, qui affichent le nom et l'adresse de l'abri le plus proche.\n\nSource : Ministère de l'Intérieur et de la Sécurité, via Korea.kr Policy Briefing, 29 juin 2023 (https://www.korea.kr/news/policyNewsView.do?newsId=148917037). Registre des abris : Ministère de l'Intérieur et de la Sécurité, base de données des abris de défense civile sur le Portail des données publiques (https://www.data.go.kr/data/15044951/fileData.do).\n\nImagerie satellite : Sentinel-2 sans nuages ​​(https://s2maps.eu) par EOX IT Services GmbH (contient des données Copernicus Sentinel modifiées de 2016 et 2017), CC BY 4.0.\n\nCouleur du terrain sur les vues régionales : Blue Marble Next Generation, NASA Earth Observatory, géré par NASA GIBS (domaine public).\n\nFrontières et découpages territoriaux : Natural Earth admin-0 1:10m (domaine public). Drapeau de la Corée du Sud : domaine public.\n\nIllustrations : Les icônes d’accessoires en 3D (sirène, panneau d’abri, bunker, arbre, appartement, entrée de métro, parking souterrain, téléphone, loupe, piéton) sont générées par IA (Higgsfield Seedream 4.5 et un générateur d’images IA) ; les badges, étiquettes, itinéraires et éléments graphiques de la carte sont générés par le code. Points et épingles des abris : positions réelles des 17 103 abris de protection civile recensés dans la base de données officielle du Portail national de la sécurité et des catastrophes (safekorea), instantané d’octobre 2017, disponible sur https://github.com/vuski/civilDefenseShelter. La base de données actuelle du ministère sur data.go.kr n’a pas pu être téléchargée pour cette version ; certains sites ont donc pu ouvrir ou fermer depuis 2017. Le total d’« environ 17 000 » correspond aux informations fournies par le ministère ci-dessus.\n\nCarte au niveau de la rue : données cartographiques (c) Contributeurs d’OpenStreetMap, ODbL (https://www.openstreetmap.org/copyright), représentées par des lignes blanches sur la vue satellite assombrie. Les points indiquant les abris proviennent du même jeu de données de 2017. L'itinéraire piétonnier jusqu'à l'abri le plus proche (environ 610 m, soit environ 8 min à 80 m/min ; 200 m à vol d'oiseau) correspond au chemin le plus court sur OpenStreetMap. Les vignettes et icônes de l'application sont des illustrations génériques (aucun logo).\n\nMusique : piste originale créée pour FlipCut (synthétisée entièrement par le code, sans échantillons ni enregistrements tiers). Effets sonores : Kenney (CC0).\n\nNarration : voix IA\n\n#Corée #Séoul #Courts-métrages"
+    },
+    "ar": {
+      "title": "إلى أين ستركض لو دوّت صفارة إنذار الآن؟ 🚨",
+      "description": "في كوريا الجنوبية نحو 17,000 ملجأ للدفاع المدني: أقبية الشقق ومحطات المترو والمراكز التجارية تحت الأرض. منذ 30 يونيو 2023 يمكن البحث عنها في تطبيقات الخرائط. المصدر: وزارة الداخلية والسلامة\n\nNarration: AI voice"
+    },
+    "nl": {
+      "title": "Waar zou je heen rennen als er nu een sirene klonk? 🚨",
+      "description": "Zuid-Korea heeft zo'n 17.000 schuilplaatsen: kelders van flats, metrostations en ondergrondse winkelcentra. Sinds 30-6-2023 vindbaar in kaartapps. Bron: Ministerie van Binnenlandse Zaken en Veiligheid\n\nNarration: AI voice"
+    },
+    "pt-BR": {
+      "title": "Para onde você correria se uma sirene tocasse? 🚨 Os 17 mil abrigos da Coreia do Sul 🇰🇷",
+      "description": "A Coreia do Sul possui cerca de 17.000 abrigos de defesa civil, e a maioria não são bunkers na floresta: são porões de apartamentos, estações de metrô e shoppings subterrâneos. Durante anos, só era possível encontrá-los em sites e aplicativos do governo. A partir de 30 de junho de 2023, eles passaram a ser pesquisáveis ​​no Naver, Kakao Map e T-Map, mostrando o nome e o endereço do abrigo mais próximo.\n\nFonte: Ministério do Interior e Segurança via relatório de políticas da Korea.kr, 29 de junho de 2023 (https://www.korea.kr/news/policyNewsView.do?newsId=148917037). Cadastro de abrigos: Ministério do Interior e Segurança, conjunto de dados de abrigos de defesa civil no Portal de Dados Públicos (https://www.data.go.kr/data/15044951/fileData.do).\n\nImagens de satélite: Sentinel-2 sem nuvens (https://s2maps.eu) por EOX IT Services GmbH (Contém dados modificados do Copernicus Sentinel de 2016 e 2017), CC BY 4.0.\nCor da terra nas vistas regionais: Blue Marble Next Generation, NASA Earth Observatory, fornecido pela NASA GIBS (domínio público).\nFronteiras e recortes de território: Natural Earth admin-0 1:10m (domínio público). Bandeira da Coreia do Sul: domínio público.\n\nIlustrações: Ícones de objetos em estilo 3D (sirene, placa de abrigo, bunker, árvore, apartamento, entrada do metrô, estacionamento subterrâneo, telefone, lupa, pessoa caminhando) são gerados por IA (Higgsfield Seedream 4.5 e um gerador de imagens de IA); emblemas, rótulos, rotas e gráficos de mapas são desenhados em código.\nPontos e marcadores de abrigos: posições reais de todos os 17.103 abrigos de defesa civil no conjunto de dados oficial do Portal Nacional de Segurança e Desastres (safekorea), instantâneo de outubro de 2017, conforme espelhado em https://github.com/vuski/civilDefenseShelter. O conjunto de dados atual do Ministério em data.go.kr não pôde ser baixado para esta versão, portanto, alguns locais podem ter aberto ou fechado desde 2017; o total de 'cerca de 17.000' segue o briefing do Ministério acima.\nMapa em nível de rua: dados do mapa (c) Colaboradores do OpenStreetMap, ODbL (https://www.openstreetmap.org/copyright), desenhados como linhas de estrada brancas sobre a vista de satélite escurecida; Os pontos que indicam os abrigos vêm do mesmo conjunto de dados de 2017, e a rota a pé até o abrigo mais próximo (cerca de 610 m, aproximadamente 8 min a 80 m/min; 200 m em linha reta) é o caminho mais curto nas ruas do OpenStreetMap. Os ícones e blocos dos aplicativos são letras/ilustrações genéricas (sem logotipos de aplicativos).\n\nMúsica: faixa de fundo original criada para o FlipCut (sintetizada em código do zero, sem samples ou gravações de terceiros). Efeitos sonoros: Kenney (CC0).\n\nNarração: voz de IA\n\n#Coreia #Seul #Curtas"
+    },
+    "ta": {
+      "title": "இப்போதே சைரன் ஒலித்தால் நீங்கள் எங்கே ஓடுவீர்கள்? 🚨",
+      "description": "தென் கொரியாவில் சுமார் 17,000 குடிமைப் பாதுகாப்பு தங்குமிடங்கள்: அடுக்குமாடி அடித்தளங்கள், மெட்ரோ நிலையங்கள், நிலத்தடி வணிக வளாகங்கள். 30 ஜூன் 2023 முதல் மேப் ஆப்களில் தேடலாம். ஆதாரம்: உள்துறை மற்றும் பாதுகாப்பு அமைச்சகம்\n\nNarration: AI voice"
+    },
+    "fr": {
+      "title": "Où courriez-vous si une sirène retentissait maintenant ? 🚨",
+      "description": "La Corée du Sud compte environ 17 000 abris de défense civile : sous-sols, stations de métro, galeries souterraines. Depuis le 30/06/2023, ils sont dans les applis de cartes. Source : ministère de l'Intérieur et de la Sécurité\n\nNarration: AI voice"
+    },
+    "es": {
+      "title": "¿A dónde correrías si sonara una sirena ahora mismo? 🚨",
+      "description": "Corea del Sur tiene unos 17.000 refugios de defensa civil: sótanos, estaciones de metro y centros comerciales subterráneos. Desde el 30/6/2023 aparecen en apps de mapas. Fuente: Ministerio del Interior y Seguridad\n\nNarration: AI voice"
+    },
+    "pt": {
+      "title": "Para onde você correria se uma sirene tocasse agora? 🚨",
+      "description": "A Coreia do Sul tem cerca de 17.000 abrigos de defesa civil: porões, estações de metrô e shoppings subterrâneos. Desde 30/6/2023 aparecem em apps de mapas. Fonte: Ministério do Interior e Segurança\n\nNarration: AI voice"
+    },
+    "ko": {
+      "title": "지금 당장 사이렌이 울리면 어디로 갈 건가요? 🚨",
+      "description": "전국 약 1만 7천 곳의 민방위 대피소는 숲속 벙커가 아니라 아파트 지하, 지하철역, 지하상가예요. 2023년 6월 30일부터 네이버·카카오맵·티맵에서 검색돼요. 출처: 행정안전부(정책브리핑 2023.6.29)\n\nNarration: AI voice"
+    }
   },
-  "hi": {
-   "title": "अगर अभी सायरन बजे तो आप कहाँ भागेंगे? 🚨",
-   "description": "दक्षिण कोरिया में लगभग 17,000 नागरिक-सुरक्षा शेल्टर हैं: अपार्टमेंट बेसमेंट, सबवे स्टेशन, भूमिगत मॉल। 30 जून 2023 से मैप ऐप में खोज सकते हैं। स्रोत: गृह और सुरक्षा मंत्रालय\n\nNarration: AI voice"
-  },
-  "es-US": {
-   "title": "¿A dónde correrías si sonara una sirena? 🚨 Los 17,000 refugios de Corea del Sur 🇰🇷",
-   "description": "Corea del Sur cuenta con aproximadamente 17.000 refugios de defensa civil, la mayoría de los cuales no son búnkeres en el bosque: se trata de sótanos de edificios de apartamentos, estaciones de metro y centros comerciales subterráneos. Durante años, solo se podían consultar en sitios web y aplicaciones gubernamentales. A partir del 30 de junio de 2023, se pudieron buscar en Naver, Kakao Maps y Tmap, mostrando el nombre y la dirección del refugio más cercano.\n\nFuente: Ministerio del Interior y Seguridad a través del informe de políticas de Korea.kr, 29 de junio de 2023 (https://www.korea.kr/news/policyNewsView.do?newsId=148917037). Registro de refugios: Ministerio del Interior y Seguridad, conjunto de datos de refugios de defensa civil en el Portal de Datos Públicos (https://www.data.go.kr/data/15044951/fileData.do).\n\nImágenes satelitales: Sentinel-2 sin nubes (https://s2maps.eu) de EOX IT Services GmbH (contiene datos modificados de Copernicus Sentinel 2016 y 2017), CC BY 4.0.\nColor del terreno en las vistas regionales: Blue Marble Next Generation, Observatorio Terrestre de la NASA, proporcionado por NASA GIBS (dominio público).\nFronteras y recortes de territorio: Natural Earth admin-0 1:10m (dominio público). Bandera de Corea del Sur: dominio público.\n\nIlustraciones: Los iconos de objetos en 3D (sirena, señal de refugio, búnker, árbol, apartamento, entrada de metro, aparcamiento subterráneo, teléfono, lupa, persona caminando) se generan mediante IA (Higgsfield Seedream 4.5 y un generador de imágenes de IA); las insignias, etiquetas, rutas y gráficos de mapas se dibujan mediante código. Puntos y marcadores de refugios: posiciones reales de los 17.103 refugios de defensa civil en el conjunto de datos oficial del Portal Nacional de Seguridad y Desastres (safekorea), instantánea de octubre de 2017, tal como se refleja en https://github.com/vuski/civilDefenseShelter. El conjunto de datos actual del Ministerio en data.go.kr no se pudo descargar para esta compilación, por lo que es posible que algunos sitios hayan abierto o cerrado desde 2017; el total de \"aproximadamente 17.000\" sigue la información del Ministerio mencionada anteriormente.\nMapa a nivel de calle: datos del mapa (c) colaboradores de OpenStreetMap, ODbL (https://www.openstreetmap.org/copyright), dibujados como líneas de carretera blancas sobre la vista satelital oscurecida; Los puntos que indican los refugios provienen del mismo conjunto de datos de 2017, y la ruta a pie hasta el refugio más cercano (unos 610 m, ~8 min a 80 m/min; 200 m en línea recta) es el camino más corto en las calles de OpenStreetMap. Los iconos y mosaicos de la aplicación son letras/ilustraciones genéricas (sin logotipos de la aplicación).\n\nMúsica: pista de fondo original creada para FlipCut (sintetizada desde cero mediante código, sin samples ni grabaciones de terceros). Efectos de sonido: Kenney (CC0).\n\nNarración: voz de IA\n\n#Corea #Seúl #Cortos"
-  },
-  "pa": {
-   "title": "ਜੇ ਹੁਣੇ ਸਾਇਰਨ ਵੱਜੇ ਤਾਂ ਤੁਸੀਂ ਕਿੱਥੇ ਭੱਜੋਗੇ? 🚨",
-   "description": "ਦੱਖਣੀ ਕੋਰੀਆ ਵਿੱਚ ਲਗਭਗ 17,000 ਸਿਵਲ-ਡਿਫੈਂਸ ਸ਼ੈਲਟਰ ਹਨ: ਅਪਾਰਟਮੈਂਟ ਬੇਸਮੈਂਟ, ਸਬਵੇ ਸਟੇਸ਼ਨ, ਜ਼ਮੀਨਦੋਜ਼ ਮਾਲ। 30 ਜੂਨ 2023 ਤੋਂ ਮੈਪ ਐਪਾਂ ਵਿੱਚ ਲੱਭੇ ਜਾ ਸਕਦੇ ਹਨ। ਸਰੋਤ: ਗ੍ਰਹਿ ਅਤੇ ਸੁਰੱਖਿਆ ਮੰਤਰਾਲਾ\n\nNarration: AI voice"
-  },
-  "pl": {
-   "title": "Dokąd pobiegłbyś, gdyby teraz zawyła syrena? 🚨",
-   "description": "Korea Płd. ma ok. 17 000 schronów obrony cywilnej: piwnice bloków, stacje metra, podziemne galerie. Od 30.06.2023 są w aplikacjach mapowych. Źródło: Ministerstwo Spraw Wewnętrznych i Bezpieczeństwa\n\nNarration: AI voice"
-  },
-  "uk": {
-   "title": "Куди б ви побігли, якби зараз завила сирена? 🚨",
-   "description": "У Південній Кореї близько 17 000 укриттів цивільної оборони: підвали будинків, станції метро, підземні торгові центри. З 30.06.2023 їх видно в картах. Джерело: Міністерство внутрішніх справ і безпеки\n\nNarration: AI voice"
-  },
-  "te": {
-   "title": "ఇప్పుడే సైరన్ మోగితే మీరు ఎక్కడికి పరుగెత్తుతారు? 🚨",
-   "description": "దక్షిణ కొరియాలో సుమారు 17,000 పౌర రక్షణ ఆశ్రయాలు: అపార్ట్‌మెంట్ బేస్‌మెంట్లు, సబ్‌వే స్టేషన్లు, భూగర్భ మాల్స్. 30 జూన్ 2023 నుంచి మ్యాప్ యాప్‌లలో వెతకవచ్చు. మూలం: అంతర్గత వ్యవహారాలు & భద్రతా మంత్రిత్వ శాఖ\n\nNarration: AI voice"
-  },
-  "id": {
-   "title": "Ke mana kamu lari kalau sirene berbunyi sekarang? 🚨",
-   "description": "Korea Selatan punya sekitar 17.000 tempat perlindungan: basement apartemen, stasiun subway, mal bawah tanah. Sejak 30/6/2023 bisa dicari di aplikasi peta. Sumber: Kementerian Dalam Negeri dan Keselamatan\n\nNarration: AI voice"
-  },
-  "bn": {
-   "title": "এখনই সাইরেন বাজলে আপনি কোথায় দৌড়াবেন? 🚨",
-   "description": "দক্ষিণ কোরিয়ায় প্রায় ১৭,০০০ সিভিল-ডিফেন্স আশ্রয়: অ্যাপার্টমেন্টের বেসমেন্ট, সাবওয়ে স্টেশন, ভূগর্ভস্থ মল। ৩০ জুন ২০২৩ থেকে ম্যাপ অ্যাপে খোঁজা যায়। সূত্র: স্বরাষ্ট্র ও নিরাপত্তা মন্ত্রণালয়\n\nNarration: AI voice"
-  },
-  "ml": {
-   "title": "ഇപ്പോൾ സൈറൺ മുഴങ്ങിയാൽ നിങ്ങൾ എവിടേക്ക് ഓടും? 🚨",
-   "description": "ദക്ഷിണ കൊറിയയിൽ ഏകദേശം 17,000 സിവിൽ ഡിഫൻസ് ഷെൽട്ടറുകൾ: അപ്പാർട്ട്മെന്റ് ബേസ്‌മെന്റുകൾ, സബ്‌വേ സ്റ്റേഷനുകൾ, ഭൂഗർഭ മാളുകൾ. 2023 ജൂൺ 30 മുതൽ മാപ്പ് ആപ്പുകളിൽ തിരയാം. ഉറവിടം: ആഭ്യന്തര-സുരക്ഷാ മന്ത്രാലയം\n\nNarration: AI voice"
-  },
-  "ja": {
-   "title": "今サイレンが鳴ったら、どこへ逃げますか？ 🚨",
-   "description": "韓国には約1万7千か所の民防衛避難所があり、多くはマンション地下・地下鉄駅・地下街。2023年6月30日から地図アプリで検索可能に。出典：韓国行政安全部\n\nNarration: AI voice"
-  },
-  "iw": {
-   "title": "לאן הייתם רצים אם הייתה נשמעת אזעקה עכשיו? 🚨",
-   "description": "בדרום קוריאה כ-17,000 מקלטים: מרתפי בניינים, תחנות רכבת תחתית וקניונים תת-קרקעיים. מאז 30.6.2023 אפשר לחפש אותם באפליקציות מפות. מקור: משרד הפנים והבטיחות\n\nNarration: AI voice"
-  },
-  "de-DE": {
-   "title": "Wohin würdest du rennen, wenn jetzt eine Sirene ertönt? 🚨 Südkoreas 17.000 Schutzräume 🇰🇷",
-   "description": "Südkorea verfügt über rund 17.000 Zivilschutzbunker, die sich meist nicht in Waldbunkern befinden, sondern in Kellern von Wohnhäusern, U-Bahn-Stationen oder unterirdischen Einkaufszentren. Jahrelang waren sie nur auf Regierungswebseiten und in Apps zu finden. Seit dem 30. Juni 2023 sind sie auch über Naver, Kakao Map und T Map auffindbar, wobei Name und Adresse des nächstgelegenen Bunkers angezeigt werden.\n\nQuelle: Ministerium für Inneres und Sicherheit, Korea.kr Policy Briefing, 29. Juni 2023 (https://www.korea.kr/news/policyNewsView.do?newsId=148917037). Bunkerregister: Ministerium für Inneres und Sicherheit, Datensatz zu Zivilschutzbunkern auf dem öffentlichen Datenportal (https://www.data.go.kr/data/15044951/fileData.do).\n\nSatellitenbilder: Sentinel-2 cloudless (https://s2maps.eu) von EOX IT Services GmbH (enthält modifizierte Copernicus Sentinel-Daten von 2016 und 2017), CC BY 4.0.\nLandfarben in den Regionalansichten: Blue Marble Next Generation, NASA Earth Observatory, bereitgestellt von NASA GIBS (gemeinfrei).\nGrenzen und Gebietsausschnitte: Natural Earth admin-0 1:10m (gemeinfrei). Flagge von Südkorea: gemeinfrei.\nIllustrationen: 3D-Requisiten-Icons (Sirene, Schutzraumschild, Bunker, Baum, Wohnung, U-Bahn-Eingang, Tiefgarage, Telefon, Lupe, Fußgänger) wurden KI-generiert (Higgsfield Seedream 4.5 und ein KI-Bildgenerator); Abzeichen, Beschriftungen, Routen- und Kartengrafiken wurden programmiert.\n\nPunkte und Markierungen der Schutzräume: Tatsächliche Positionen aller 17.103 Zivilschutzschutzräume im offiziellen Datensatz des Nationalen Katastrophen- und Sicherheitsportals (safekorea), Stand Oktober 2017, wie auf https://github.com/vuski/civilDefenseShelter abgebildet. Der aktuelle Datensatz des Ministeriums auf data.go.kr konnte für diese Version nicht heruntergeladen werden, daher können einzelne Standorte seit 2017 geöffnet oder geschlossen worden sein; die Gesamtzahl von „etwa 17.000“ entspricht der obigen Angabe des Ministeriums.\nStraßenkarte: Kartendaten (c) OpenStreetMap-Mitwirkende, ODbL (https://www.openstreetmap.org/copyright), dargestellt als weiße Straßenlinien über der abgedunkelten Satellitenansicht. Die Markierungen für Schutzhütten stammen aus demselben Datensatz von 2017. Der Fußweg zur nächsten Schutzhütte (ca. 610 m, ~8 Min. bei 80 m/min; 200 m Luftlinie) ist der kürzeste Weg auf den Straßen von OpenStreetMap. App-Kacheln und -Symbole sind generische Buchstaben/Illustrationen (keine App-Logos).\n\nMusik: Original-Hintergrundmusik, speziell für FlipCut komponiert (von Grund auf selbst programmiert, keine Samples oder Aufnahmen von Drittanbietern). Soundeffekte: Kenney (CC0).\n\nSprecher: KI-Stimme\n\n#Korea #Seoul #Shorts"
-  },
-  "it": {
-   "title": "Dove correresti se suonasse una sirena adesso? 🚨",
-   "description": "La Corea del Sud ha circa 17.000 rifugi di protezione civile: seminterrati, stazioni della metro, centri commerciali sotterranei. Dal 30/6/2023 sono nelle app di mappe. Fonte: Ministero dell'Interno e della Sicurezza\n\nNarration: AI voice"
-  },
-  "de": {
-   "title": "Wohin würdest du laufen, wenn jetzt eine Sirene heult? 🚨",
-   "description": "Südkorea hat rund 17.000 Zivilschutzräume: Kellergeschosse, U-Bahn-Stationen, unterirdische Einkaufspassagen. Seit 30.6.2023 in Karten-Apps suchbar. Quelle: Ministerium für Inneres und Sicherheit\n\nNarration: AI voice"
-  },
-  "fr-FR": {
-   "title": "Où vous réfugieriez-vous si une sirène retentissait ? 🚨 Les 17 000 abris de Corée du Sud 🇰🇷",
-   "description": "La Corée du Sud compte environ 17 000 abris de défense civile, la plupart n'étant pas des bunkers en forêt : il s'agit de sous-sols d'immeubles, de stations de métro et de centres commerciaux souterrains. Pendant des années, il était uniquement possible de les trouver sur les sites web et applications gouvernementaux. Depuis le 30 juin 2023, ils sont référencés sur Naver, Kakao Map et T map, qui affichent le nom et l'adresse de l'abri le plus proche.\n\nSource : Ministère de l'Intérieur et de la Sécurité, via Korea.kr Policy Briefing, 29 juin 2023 (https://www.korea.kr/news/policyNewsView.do?newsId=148917037). Registre des abris : Ministère de l'Intérieur et de la Sécurité, base de données des abris de défense civile sur le Portail des données publiques (https://www.data.go.kr/data/15044951/fileData.do).\n\nImagerie satellite : Sentinel-2 sans nuages ​​(https://s2maps.eu) par EOX IT Services GmbH (contient des données Copernicus Sentinel modifiées de 2016 et 2017), CC BY 4.0.\n\nCouleur du terrain sur les vues régionales : Blue Marble Next Generation, NASA Earth Observatory, géré par NASA GIBS (domaine public).\n\nFrontières et découpages territoriaux : Natural Earth admin-0 1:10m (domaine public). Drapeau de la Corée du Sud : domaine public.\n\nIllustrations : Les icônes d’accessoires en 3D (sirène, panneau d’abri, bunker, arbre, appartement, entrée de métro, parking souterrain, téléphone, loupe, piéton) sont générées par IA (Higgsfield Seedream 4.5 et un générateur d’images IA) ; les badges, étiquettes, itinéraires et éléments graphiques de la carte sont générés par le code. Points et épingles des abris : positions réelles des 17 103 abris de protection civile recensés dans la base de données officielle du Portail national de la sécurité et des catastrophes (safekorea), instantané d’octobre 2017, disponible sur https://github.com/vuski/civilDefenseShelter. La base de données actuelle du ministère sur data.go.kr n’a pas pu être téléchargée pour cette version ; certains sites ont donc pu ouvrir ou fermer depuis 2017. Le total d’« environ 17 000 » correspond aux informations fournies par le ministère ci-dessus.\n\nCarte au niveau de la rue : données cartographiques (c) Contributeurs d’OpenStreetMap, ODbL (https://www.openstreetmap.org/copyright), représentées par des lignes blanches sur la vue satellite assombrie. Les points indiquant les abris proviennent du même jeu de données de 2017. L'itinéraire piétonnier jusqu'à l'abri le plus proche (environ 610 m, soit environ 8 min à 80 m/min ; 200 m à vol d'oiseau) correspond au chemin le plus court sur OpenStreetMap. Les vignettes et icônes de l'application sont des illustrations génériques (aucun logo).\n\nMusique : piste originale créée pour FlipCut (synthétisée entièrement par le code, sans échantillons ni enregistrements tiers). Effets sonores : Kenney (CC0).\n\nNarration : voix IA\n\n#Corée #Séoul #Courts-métrages"
-  },
-  "ar": {
-   "title": "إلى أين ستركض لو دوّت صفارة إنذار الآن؟ 🚨",
-   "description": "في كوريا الجنوبية نحو 17,000 ملجأ للدفاع المدني: أقبية الشقق ومحطات المترو والمراكز التجارية تحت الأرض. منذ 30 يونيو 2023 يمكن البحث عنها في تطبيقات الخرائط. المصدر: وزارة الداخلية والسلامة\n\nNarration: AI voice"
-  },
-  "nl": {
-   "title": "Waar zou je heen rennen als er nu een sirene klonk? 🚨",
-   "description": "Zuid-Korea heeft zo'n 17.000 schuilplaatsen: kelders van flats, metrostations en ondergrondse winkelcentra. Sinds 30-6-2023 vindbaar in kaartapps. Bron: Ministerie van Binnenlandse Zaken en Veiligheid\n\nNarration: AI voice"
-  },
-  "pt-BR": {
-   "title": "Para onde você correria se uma sirene tocasse? 🚨 Os 17 mil abrigos da Coreia do Sul 🇰🇷",
-   "description": "A Coreia do Sul possui cerca de 17.000 abrigos de defesa civil, e a maioria não são bunkers na floresta: são porões de apartamentos, estações de metrô e shoppings subterrâneos. Durante anos, só era possível encontrá-los em sites e aplicativos do governo. A partir de 30 de junho de 2023, eles passaram a ser pesquisáveis ​​no Naver, Kakao Map e T-Map, mostrando o nome e o endereço do abrigo mais próximo.\n\nFonte: Ministério do Interior e Segurança via relatório de políticas da Korea.kr, 29 de junho de 2023 (https://www.korea.kr/news/policyNewsView.do?newsId=148917037). Cadastro de abrigos: Ministério do Interior e Segurança, conjunto de dados de abrigos de defesa civil no Portal de Dados Públicos (https://www.data.go.kr/data/15044951/fileData.do).\n\nImagens de satélite: Sentinel-2 sem nuvens (https://s2maps.eu) por EOX IT Services GmbH (Contém dados modificados do Copernicus Sentinel de 2016 e 2017), CC BY 4.0.\nCor da terra nas vistas regionais: Blue Marble Next Generation, NASA Earth Observatory, fornecido pela NASA GIBS (domínio público).\nFronteiras e recortes de território: Natural Earth admin-0 1:10m (domínio público). Bandeira da Coreia do Sul: domínio público.\n\nIlustrações: Ícones de objetos em estilo 3D (sirene, placa de abrigo, bunker, árvore, apartamento, entrada do metrô, estacionamento subterrâneo, telefone, lupa, pessoa caminhando) são gerados por IA (Higgsfield Seedream 4.5 e um gerador de imagens de IA); emblemas, rótulos, rotas e gráficos de mapas são desenhados em código.\nPontos e marcadores de abrigos: posições reais de todos os 17.103 abrigos de defesa civil no conjunto de dados oficial do Portal Nacional de Segurança e Desastres (safekorea), instantâneo de outubro de 2017, conforme espelhado em https://github.com/vuski/civilDefenseShelter. O conjunto de dados atual do Ministério em data.go.kr não pôde ser baixado para esta versão, portanto, alguns locais podem ter aberto ou fechado desde 2017; o total de 'cerca de 17.000' segue o briefing do Ministério acima.\nMapa em nível de rua: dados do mapa (c) Colaboradores do OpenStreetMap, ODbL (https://www.openstreetmap.org/copyright), desenhados como linhas de estrada brancas sobre a vista de satélite escurecida; Os pontos que indicam os abrigos vêm do mesmo conjunto de dados de 2017, e a rota a pé até o abrigo mais próximo (cerca de 610 m, aproximadamente 8 min a 80 m/min; 200 m em linha reta) é o caminho mais curto nas ruas do OpenStreetMap. Os ícones e blocos dos aplicativos são letras/ilustrações genéricas (sem logotipos de aplicativos).\n\nMúsica: faixa de fundo original criada para o FlipCut (sintetizada em código do zero, sem samples ou gravações de terceiros). Efeitos sonoros: Kenney (CC0).\n\nNarração: voz de IA\n\n#Coreia #Seul #Curtas"
-  },
-  "ta": {
-   "title": "இப்போதே சைரன் ஒலித்தால் நீங்கள் எங்கே ஓடுவீர்கள்? 🚨",
-   "description": "தென் கொரியாவில் சுமார் 17,000 குடிமைப் பாதுகாப்பு தங்குமிடங்கள்: அடுக்குமாடி அடித்தளங்கள், மெட்ரோ நிலையங்கள், நிலத்தடி வணிக வளாகங்கள். 30 ஜூன் 2023 முதல் மேப் ஆப்களில் தேடலாம். ஆதாரம்: உள்துறை மற்றும் பாதுகாப்பு அமைச்சகம்\n\nNarration: AI voice"
-  },
-  "fr": {
-   "title": "Où courriez-vous si une sirène retentissait maintenant ? 🚨",
-   "description": "La Corée du Sud compte environ 17 000 abris de défense civile : sous-sols, stations de métro, galeries souterraines. Depuis le 30/06/2023, ils sont dans les applis de cartes. Source : ministère de l'Intérieur et de la Sécurité\n\nNarration: AI voice"
-  },
-  "es": {
-   "title": "¿A dónde correrías si sonara una sirena ahora mismo? 🚨",
-   "description": "Corea del Sur tiene unos 17.000 refugios de defensa civil: sótanos, estaciones de metro y centros comerciales subterráneos. Desde el 30/6/2023 aparecen en apps de mapas. Fuente: Ministerio del Interior y Seguridad\n\nNarration: AI voice"
-  },
-  "pt": {
-   "title": "Para onde você correria se uma sirene tocasse agora? 🚨",
-   "description": "A Coreia do Sul tem cerca de 17.000 abrigos de defesa civil: porões, estações de metrô e shoppings subterrâneos. Desde 30/6/2023 aparecem em apps de mapas. Fonte: Ministério do Interior e Segurança\n\nNarration: AI voice"
-  },
-  "ko": {
-   "title": "지금 당장 사이렌이 울리면 어디로 갈 건가요? 🚨",
-   "description": "전국 약 1만 7천 곳의 민방위 대피소는 숲속 벙커가 아니라 아파트 지하, 지하철역, 지하상가예요. 2023년 6월 30일부터 네이버·카카오맵·티맵에서 검색돼요. 출처: 행정안전부(정책브리핑 2023.6.29)\n\nNarration: AI voice"
-  }
- },
- "file": "/workspace/next6/eng_test/country/korea-shelters/korea-shelters.mp4",
- "firstComment": "Do you know where your nearest shelter is? 👇",
- "doNotUpload": false,
- "doNotUploadReason": "upload approved by the user 2026-10-22 (NL, Korea, Tokyo only)",
- "notes": [
-  "ggt3 (2026-10-21 KST): GGT playbook rebuild. Prop icons in geo_template/assets/icons_hf were made with the built-in image generator (Grok Bot GenerateImage), NOT Higgsfield (Higgsfield credits unavailable). Contains AI-generated images: review the synthetic-media disclosure before any upload. doNotUpload stays true. Update 23:30 KST: 7 props now use the Higgsfield Seedream 4.5 set (assets/icons_hf_web); 4 remain from the built-in image generator."
- ],
- "version": "ggt-t8",
- "playlistId": "PLWJKaXrmHH34"
+  "file": "/workspace/next6/eng_test/country/korea-shelters/korea-shelters.mp4",
+  "firstComment": "Do you know where your nearest shelter is? 👇",
+  "doNotUpload": false,
+  "doNotUploadReason": "upload approved by the user 2026-10-22 (NL, Korea, Tokyo only)",
+  "notes": [
+    "ggt3 (2026-10-21 KST): GGT playbook rebuild. Prop icons in geo_template/assets/icons_hf were made with the built-in image generator (Grok Bot GenerateImage), NOT Higgsfield (Higgsfield credits unavailable). Contains AI-generated images: review the synthetic-media disclosure before any upload. doNotUpload stays true. Update 23:30 KST: 7 props now use the Higgsfield Seedream 4.5 set (assets/icons_hf_web); 4 remain from the built-in image generator."
+  ],
+  "version": "ggt-t8",
+  "playlistId": "PLPieavUuLBEo",
+  "playlistTitle": "World Map Stories 🌍"
 }

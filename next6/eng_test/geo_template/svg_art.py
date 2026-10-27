@@ -817,3 +817,399 @@ def offgrid_badges_svg():
     st_im = _diecut_sticker(raw, 210, 105, rim_px=6)
     _CACHE[key] = st_im
     return st_im
+
+
+# ==============================================================================
+# 12. INSTITUTIONAL CRESTS & OFFICIAL BRAND LOGO MEDALLIONS (`ai-story` v6)
+# ==============================================================================
+def dartmouth_crest_svg():
+    """Dartmouth College 1769 Forest-Green Heraldic Shield with Lone Pine Tree & Gold Trim."""
+    key = "dartmouth_crest"
+    if key in _CACHE:
+        return _CACHE[key]
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" width="240" height="260" viewBox="0 0 120 130">
+      <defs>
+        <linearGradient id="dartGreen" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0b8a52"/>
+          <stop offset="100%" stop-color="#004d2c"/>
+        </linearGradient>
+      </defs>
+      <path d="M 60 8 C 84 8, 106 16, 108 26 C 108 72, 90 102, 60 122 C 30 102, 12 72, 12 26 C 14 16, 36 8, 60 8 Z"
+            fill="url(#dartGreen)" stroke="#ffd646" stroke-width="5"/>
+      <!-- Open Heraldic Book at Top -->
+      <rect x="42" y="22" width="36" height="16" rx="2" fill="#fffdf5" stroke="#18222e" stroke-width="2"/>
+      <line x1="60" y1="22" x2="60" y2="38" stroke="#18222e" stroke-width="2"/>
+      <!-- Iconic Dartmouth Lone Pine Tree -->
+      <polygon points="60,42 36,68 48,68 32,88 88,88 72,68 84,68" fill="#ffffff"/>
+      <rect x="55" y="88" width="10" height="14" fill="#ffd646"/>
+    </svg>"""
+    raw = _render_svg_dom(svg, 240, 260)
+    surf = skia.Surface(240, 260)
+    with surf as cv:
+        cv.drawImage(raw, 0, 0)
+        _cstr(cv, "1769", 120, 226, _font("Fredoka", 700, 28), (255, 214, 70))
+    st_im = _diecut_sticker(surf.makeImageSnapshot(), 132, 142, rim_px=6)
+    _CACHE[key] = st_im
+    return st_im
+
+
+def univ_crest_svg(uni="MIT", frozen=False):
+    """Distinct University Emblem Shields for MIT (Cardinal/Grey Dome & Bars), Toronto (Royal Blue Shield & Oak/Crown),
+    and Stanford (Cardinal Shield & Block 'S' + Redwood Tree)."""
+    key = ("univ_crest", uni, bool(frozen))
+    if key in _CACHE:
+        return _CACHE[key]
+    if uni == "MIT":
+        bg1, bg2, rim = "#b81d33", "#6b111e", "#d4d8e0"
+        inner = """
+          <!-- MIT Great Dome Silhouette + Geometric Monogram Bars -->
+          <path d="M 34 46 C 34 26, 86 26, 86 46 Z" fill="#e8ecf2"/>
+          <rect x="28" y="46" width="64" height="6" fill="#ffd646"/>
+          <!-- Iconic MIT Geometric Bars -->
+          <rect x="28" y="58" width="9" height="34" fill="#ffffff"/>
+          <rect x="41" y="58" width="9" height="22" fill="#ffffff"/>
+          <rect x="54" y="58" width="9" height="34" fill="#ffffff"/>
+          <rect x="68" y="58" width="9" height="9" fill="#ffd646"/>
+          <rect x="68" y="70" width="9" height="22" fill="#ffffff"/>
+          <rect x="81" y="58" width="14" height="9" fill="#ffd646"/>
+          <rect x="81" y="70" width="9" height="22" fill="#ffffff"/>
+        """
+    elif uni == "TORONTO":
+        bg1, bg2, rim = "#144b9e", "#092552", "#ffd646"
+        inner = """
+          <!-- U of Toronto Gold Crown + White Oak Tree + Open Books -->
+          <polygon points="42,32 50,20 60,29 70,20 78,32" fill="#ffd646"/>
+          <circle cx="60" cy="56" r="18" fill="#ffffff"/>
+          <circle cx="48" cy="60" r="13" fill="#ffffff"/>
+          <circle cx="72" cy="60" r="13" fill="#ffffff"/>
+          <rect x="55" y="70" width="10" height="20" fill="#ffd646"/>
+          <rect x="34" y="92" width="20" height="11" rx="2" fill="#fffdf5"/>
+          <rect x="66" y="92" width="20" height="11" rx="2" fill="#fffdf5"/>
+        """
+    else:  # STANFORD
+        bg1, bg2, rim = "#9e1b1b", "#590d0d", "#ffd646"
+        inner = """
+          <!-- Stanford Block 'S' + Palo Alto Redwood Pine Tree -->
+          <path d="M 78 40 C 74 30, 44 30, 44 45 C 44 60, 78 56, 78 76 C 78 92, 44 92, 40 78"
+                fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+          <polygon points="60,26 43,54 52,54 40,76 80,76 68,54 77,54" fill="#189e4b" stroke="#ffffff" stroke-width="2"/>
+          <rect x="56" y="76" width="8" height="18" fill="#d99b4e"/>
+        """
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="240" height="260" viewBox="0 0 120 130">
+      <defs>
+        <linearGradient id="uBg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="{bg1}"/>
+          <stop offset="100%" stop-color="{bg2}"/>
+        </linearGradient>
+      </defs>
+      <path d="M 60 8 C 86 8, 108 16, 110 26 C 110 74, 92 104, 60 122 C 28 104, 10 74, 10 26 C 12 16, 34 8, 60 8 Z"
+            fill="url(#uBg)" stroke="{rim}" stroke-width="5.5"/>
+      {inner}
+    </svg>"""
+    raw = _render_svg_dom(svg, 240, 260)
+    surf = skia.Surface(240, 260)
+    with surf as cv:
+        cv.drawImage(raw, 0, 0)
+        if frozen:
+            cv.drawCircle(120, 130, 104, _st((255, 52, 52), 0.96, 14.0))
+            cv.drawLine(48, 58, 192, 202, _st((255, 52, 52), 0.96, 14.0))
+    st_im = _diecut_sticker(surf.makeImageSnapshot(), 126, 136, rim_px=6)
+    _CACHE[key] = st_im
+    return st_im
+
+
+def deepmind_logo_svg():
+    """Iconic Google DeepMind Geometric Cyan/Blue/Indigo Spiral-Gem Emblem Medallion."""
+    key = "deepmind_logo"
+    if key in _CACHE:
+        return _CACHE[key]
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 180 180">
+      <defs>
+        <linearGradient id="dmDisc" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0d1b36"/>
+          <stop offset="100%" stop-color="#060d1c"/>
+        </linearGradient>
+        <linearGradient id="dmCyan" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#5ce6ff"/>
+          <stop offset="100%" stop-color="#1488e8"/>
+        </linearGradient>
+        <linearGradient id="dmBlue" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2b82ff"/>
+          <stop offset="100%" stop-color="#1240ab"/>
+        </linearGradient>
+        <linearGradient id="dmGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffe259"/>
+          <stop offset="100%" stop-color="#ffa751"/>
+        </linearGradient>
+      </defs>
+      <circle cx="90" cy="90" r="78" fill="url(#dmDisc)" stroke="#48d8ff" stroke-width="5.5"/>
+      <!-- Google DeepMind Multi-Faceted Geometric Gem / Spiral Star -->
+      <polygon points="90,22 134,48 90,74 46,48" fill="url(#dmCyan)" stroke="#ffffff" stroke-width="2"/>
+      <polygon points="134,48 152,96 106,108 90,74" fill="url(#dmBlue)" stroke="#ffffff" stroke-width="2"/>
+      <polygon points="46,48 90,74 74,108 28,96" fill="#1864c9" stroke="#ffffff" stroke-width="2"/>
+      <polygon points="90,74 134,126 90,154 46,126" fill="url(#dmCyan)" stroke="#ffffff" stroke-width="2"/>
+      <!-- Glowing Central AI Spark Core -->
+      <polygon points="90,48 104,78 134,90 104,102 90,132 76,102 46,90 76,78" fill="url(#dmGold)" stroke="#ffffff" stroke-width="2.2"/>
+      <circle cx="90" cy="90" r="10" fill="#ffffff"/>
+    </svg>"""
+    raw = _render_svg_dom(svg, 360, 360)
+    st_im = _diecut_sticker(raw, 182, 182, rim_px=7)
+    _CACHE[key] = st_im
+    return st_im
+
+
+def brand_app_logo_svg(brand="OPENAI"):
+    """Official-Style High-Contrast App Logo Medallions for Beat 5:
+    - 'NETFLIX': Glossy dark-slate tile with the iconic 3D red Netflix 'N' ribbon.
+    - 'INSTAGRAM': Iconic sunset-gradient camera icon with white lens & viewfinder dot.
+    - 'OPENAI': Official emerald-teal (#10A37F) tile with the 6-fold interwoven white OpenAI floral knot!"""
+    key = ("brand_app_logo", brand)
+    if key in _CACHE:
+        return _CACHE[key]
+    if brand == "NETFLIX":
+        svg = """<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 110 110">
+          <rect x="10" y="10" width="90" height="90" rx="22" fill="#141414" stroke="#ff3842" stroke-width="4"/>
+          <!-- Left & Right Vertical Red Pillars -->
+          <rect x="28" y="24" width="16" height="62" fill="#b80710"/>
+          <rect x="66" y="24" width="16" height="62" fill="#b80710"/>
+          <!-- Iconic Diagonal Bright Red 'N' Ribbon with Drop Shadow -->
+          <polygon points="28,24 44,24 82,86 66,86" fill="#e50914"/>
+        </svg>"""
+    elif brand == "INSTAGRAM":
+        svg = """<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 110 110">
+          <defs>
+            <radialGradient id="igGrad" cx="30%" cy="100%" r="110%">
+              <stop offset="0%" stop-color="#ffd854"/>
+              <stop offset="28%" stop-color="#ff543e"/>
+              <stop offset="58%" stop-color="#dd2a7b"/>
+              <stop offset="92%" stop-color="#515bd4"/>
+            </radialGradient>
+          </defs>
+          <rect x="10" y="10" width="90" height="90" rx="22" fill="url(#igGrad)"/>
+          <rect x="24" y="24" width="62" height="62" rx="16" fill="none" stroke="#ffffff" stroke-width="6.5"/>
+          <circle cx="55" cy="55" r="15" fill="none" stroke="#ffffff" stroke-width="6.5"/>
+          <circle cx="73" cy="37" r="4.5" fill="#ffffff"/>
+        </svg>"""
+    else:  # OPENAI / CHATGPT
+        svg = """<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 110 110">
+          <defs>
+            <linearGradient id="oaiGrn" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#19c393"/>
+              <stop offset="100%" stop-color="#0b7a5b"/>
+            </linearGradient>
+          </defs>
+          <rect x="10" y="10" width="90" height="90" rx="22" fill="url(#oaiGrn)" stroke="#8affd8" stroke-width="4"/>
+          <!-- 6-Fold Interwoven White OpenAI Floral Knot -->
+          <g transform="translate(55,55)" fill="none" stroke="#ffffff" stroke-width="6.2" stroke-linecap="round">
+            <path d="M 0,-12 C 14,-26 30,-10 18,8 L -6,22" transform="rotate(0)"/>
+            <path d="M 0,-12 C 14,-26 30,-10 18,8 L -6,22" transform="rotate(60)"/>
+            <path d="M 0,-12 C 14,-26 30,-10 18,8 L -6,22" transform="rotate(120)"/>
+            <path d="M 0,-12 C 14,-26 30,-10 18,8 L -6,22" transform="rotate(180)"/>
+            <path d="M 0,-12 C 14,-26 30,-10 18,8 L -6,22" transform="rotate(240)"/>
+            <path d="M 0,-12 C 14,-26 30,-10 18,8 L -6,22" transform="rotate(300)"/>
+          </g>
+        </svg>"""
+    raw = _render_svg_dom(svg, 220, 220)
+    st_im = _diecut_sticker(raw, 96, 96, rim_px=5)
+    _CACHE[key] = st_im
+    return st_im
+
+
+def oracle_logo_svg():
+    """Crisp Oracle / Stargate Partner Crimson Emblem Badge for Beat 6 (Abilene, Texas)."""
+    key = "oracle_logo"
+    if key in _CACHE:
+        return _CACHE[key]
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 110 110">
+      <rect x="10" y="10" width="90" height="90" rx="22" fill="#c71c22" stroke="#ffd646" stroke-width="4"/>
+      <rect x="24" y="37" width="62" height="36" rx="18" fill="none" stroke="#ffffff" stroke-width="8"/>
+    </svg>"""
+    raw = _render_svg_dom(svg, 220, 220)
+    st_im = _diecut_sticker(raw, 96, 96, rim_px=5)
+    _CACHE[key] = st_im
+    return st_im
+
+
+def nvidia_logo_svg():
+    """Official-Style NVIDIA Neon-Green Eye / Swirl Emblem Badge with White Die-Cut Sticker Border."""
+    key = "nvidia_logo"
+    if key in _CACHE:
+        return _CACHE[key]
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 160 160">
+      <defs>
+        <linearGradient id="nvGrn" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#88ff2b"/>
+          <stop offset="100%" stop-color="#58b800"/>
+        </linearGradient>
+      </defs>
+      <rect x="14" y="14" width="132" height="132" rx="28" fill="#121820" stroke="#76b900" stroke-width="5.5"/>
+      <!-- Iconic NVIDIA Green Eye Swirl -->
+      <path d="M 28 80 C 48 44, 92 40, 130 68 C 106 104, 62 112, 28 80 Z"
+            fill="none" stroke="url(#nvGrn)" stroke-width="11" stroke-linejoin="round"/>
+      <path d="M 48 80 C 64 58, 94 58, 112 76 C 94 94, 66 94, 48 80 Z"
+            fill="url(#nvGrn)"/>
+      <circle cx="80" cy="78" r="11" fill="#121820"/>
+      <path d="M 36 102 C 64 122, 104 118, 132 92" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/>
+    </svg>"""
+    raw = _render_svg_dom(svg, 320, 320)
+    st_im = _diecut_sticker(raw, 168, 168, rim_px=7)
+    _CACHE[key] = st_im
+    return st_im
+
+
+def kslv_nuri_svg():
+    """High-craft 3D KSLV-II Nuri Launch Vehicle cutout + Korean Taegukgi & KARI badge."""
+    key = ("kslv_nuri_v1",)
+    if key in _CACHE: return _CACHE[key]
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" width="280" height="320" viewBox="0 0 280 320">
+      <defs>
+        <linearGradient id="nrBody" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#e2e8f0"/><stop offset="45%" stop-color="#ffffff"/><stop offset="100%" stop-color="#94a3b8"/>
+        </linearGradient>
+        <linearGradient id="nrPlume" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#fde047"/><stop offset="75%" stop-color="#f97316"/><stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g transform="translate(140,155) rotate(-18)">
+        <!-- Exhaust plume -->
+        <polygon points="-24,78 24,78 44,148 0,165 -44,148" fill="url(#nrPlume)"/>
+        <polygon points="-14,78 14,78 22,128 0,142 -22,128" fill="#fef08a"/>
+        <!-- Fins & nozzles -->
+        <polygon points="-24,48 -42,76 -22,76" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+        <polygon points="24,48 42,76 22,76" fill="#b91c1c" stroke="#ffffff" stroke-width="2"/>
+        <rect x="-20" y="72" width="12" height="10" rx="2" fill="#334155"/>
+        <rect x="-6" y="72" width="12" height="10" rx="2" fill="#334155"/>
+        <rect x="8" y="72" width="12" height="10" rx="2" fill="#334155"/>
+        <!-- Rocket fuselage -->
+        <rect x="-24" y="-62" width="48" height="136" rx="4" fill="url(#nrBody)" stroke="#1e293b" stroke-width="3.5"/>
+        <!-- Nose cone fairing -->
+        <path d="M -24 -62 Q -24 -112 0 -132 Q 24 -112 24 -62 Z" fill="url(#nrBody)" stroke="#1e293b" stroke-width="3.5"/>
+        <!-- Stage separation bands -->
+        <rect x="-24" y="-22" width="48" height="8" fill="#1e293b"/>
+        <rect x="-24" y="28" width="48" height="9" fill="#dc2626"/>
+        <!-- Taegukgi disc on fuselage -->
+        <circle cx="0" cy="-42" r="10" fill="#ef4444"/>
+        <path d="M -10 -42 A 10 10 0 0 0 10 -42 A 5 5 0 0 0 0 -42 A 5 5 0 0 1 -10 -42 Z" fill="#2563eb"/>
+        <text x="0" y="12" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="900" font-size="13" fill="#0f172a">NURI</text>
+      </g>
+    </svg>"""
+    _CACHE[key] = _render_svg_dom(svg, 280, 320)
+    return _CACHE[key]
+
+
+def seawall_sluice_svg():
+    """High-craft 3D Saemangeum Seawall & Sluice Gate cross-section cutout (`33.9 KM · 36m TALL`)."""
+    key = ("seawall_sluice_v1",)
+    if key in _CACHE: return _CACHE[key]
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" width="320" height="230" viewBox="0 0 320 230">
+      <rect x="10" y="12" width="300" height="206" rx="22" fill="#0f172a" stroke="#facc15" stroke-width="6"/>
+      <!-- Open Yellow Sea (left) vs Reclaimed Land/Lake (right) -->
+      <path d="M 18 118 Q 55 104 95 118 L 95 198 L 18 198 Z" fill="#0284c7"/>
+      <path d="M 215 135 L 302 135 L 302 198 L 215 198 Z" fill="#16a34a"/>
+      <!-- 36m Rockfill Seawall Trapezoid -->
+      <polygon points="72,198 118,68 202,68 248,198" fill="#64748b" stroke="#f8fafc" stroke-width="4"/>
+      <!-- 4-lane highway on crest -->
+      <rect x="116" y="58" width="88" height="14" rx="4" fill="#1e293b" stroke="#facc15" stroke-width="2.5"/>
+      <line x1="126" y1="65" x2="194" y2="65" stroke="#facc15" stroke-width="2.5" stroke-dasharray="8,6"/>
+      <!-- Sluice gate tower -->
+      <rect x="142" y="28" width="36" height="32" rx="4" fill="#e2e8f0" stroke="#1e293b" stroke-width="3"/>
+      <rect x="148" y="36" width="24" height="14" fill="#38bdf8"/>
+      <!-- Dimension labels -->
+      <text x="160" y="138" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="900" font-size="24" fill="#fde047">36m TALL</text>
+      <text x="160" y="165" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="800" font-size="15" fill="#ffffff">290m WIDE BASE</text>
+    </svg>"""
+    _CACHE[key] = _render_svg_dom(svg, 320, 230)
+    return _CACHE[key]
+
+
+def gcans_cathedral_svg():
+    """High-craft 3D Tokyo G-Cans Underground Flood Cathedral cutaway (`59 PILLARS · -50m`)."""
+    key = ("gcans_cathedral_v1",)
+    if key in _CACHE: return _CACHE[key]
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" width="320" height="230" viewBox="0 0 320 230">
+      <rect x="10" y="12" width="300" height="206" rx="22" fill="#091526" stroke="#38bdf8" stroke-width="6"/>
+      <!-- Green pitch roof on top -->
+      <rect x="16" y="18" width="288" height="20" rx="8" fill="#16a34a"/>
+      <text x="160" y="33" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="900" font-size="13" fill="#ffffff">SURFACE FOOTBALL FIELD</text>
+      <!-- Glowing cyan floodwater at bottom of cavern -->
+      <rect x="16" y="152" width="288" height="60" rx="12" fill="#0284c7" opacity="0.85"/>
+      <path d="M 20 154 Q 90 142 160 154 T 300 154" fill="none" stroke="#7dd3fc" stroke-width="4"/>
+      <!-- 5 Towering 500-ton Cathedral Pillars -->
+      <g fill="#cbd5e1" stroke="#0f172a" stroke-width="3">
+        <rect x="38" y="42" width="26" height="135" rx="3"/>
+        <rect x="92" y="42" width="26" height="135" rx="3"/>
+        <rect x="147" y="42" width="26" height="135" rx="3"/>
+        <rect x="202" y="42" width="26" height="135" rx="3"/>
+        <rect x="256" y="42" width="26" height="135" rx="3"/>
+      </g>
+      <!-- Label badge -->
+      <rect x="48" y="92" width="224" height="40" rx="10" fill="#0f172a" opacity="0.92" stroke="#fde047" stroke-width="3"/>
+      <text x="160" y="119" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="900" font-size="22" fill="#fde047">59 PILLARS · -50m</text>
+    </svg>"""
+    _CACHE[key] = _render_svg_dom(svg, 320, 230)
+    return _CACHE[key]
+
+
+def civil_shelter_bunker_svg():
+    """High-craft Korean Civil Defense (`대피소 / SHELTER`) emblem + underground bunker card."""
+    key = ("civil_shelter_bunker_v1",)
+    if key in _CACHE: return _CACHE[key]
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" width="320" height="230" viewBox="0 0 320 230">
+      <rect x="10" y="12" width="300" height="206" rx="22" fill="#0f172a" stroke="#facc15" stroke-width="6"/>
+      <!-- Official Civil Defense Yellow/Blue Triangle-in-Circle -->
+      <circle cx="88" cy="108" r="54" fill="#facc15" stroke="#ffffff" stroke-width="5"/>
+      <polygon points="88,64 46,134 130,134" fill="#1d4ed8"/>
+      <text x="88" y="128" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="900" font-size="16" fill="#ffffff">SHELTER</text>
+      <!-- Right side stats -->
+      <text x="218" y="84" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="900" font-size="30" fill="#fde047">17,000+</text>
+      <text x="218" y="114" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="900" font-size="20" fill="#ffffff">BUNKERS</text>
+      <rect x="154" y="128" width="128" height="34" rx="10" fill="#dc2626" stroke="#ffffff" stroke-width="2.5"/>
+      <text x="218" y="151" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="900" font-size="16" fill="#ffffff">SUBWAY &amp; MALL</text>
+    </svg>"""
+    _CACHE[key] = _render_svg_dom(svg, 320, 230)
+    return _CACHE[key]
+
+
+def kansai_jet_island_svg():
+    """High-craft 3D Widebody Airliner + Sinking Artificial Island gauge (`-13.7m CLAY`)."""
+    key = ("kansai_jet_island_v1",)
+    if key in _CACHE: return _CACHE[key]
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" width="320" height="230" viewBox="0 0 320 230">
+      <rect x="10" y="12" width="300" height="206" rx="22" fill="#0c192c" stroke="#facc15" stroke-width="6"/>
+      <!-- 3D White Widebody Jetliner -->
+      <g transform="translate(105,105) rotate(-18)">
+        <path d="M -70,0 L 65,0 Q 82,0 88,-6 Q 82,-14 65,-14 L -70,-14 Z" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+        <polygon points="-10,-6 -35,-58 -12,-58 22,-6" fill="#38bdf8" stroke="#0f172a" stroke-width="2.5"/>
+        <polygon points="-10,0 -35,52 -12,52 22,0" fill="#0284c7" stroke="#0f172a" stroke-width="2.5"/>
+        <polygon points="-68,-12 -84,-42 -64,-42 -50,-12" fill="#ef4444" stroke="#0f172a" stroke-width="2.5"/>
+      </g>
+      <!-- Sinking depth gauge on right -->
+      <rect x="200" y="34" width="94" height="162" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+      <text x="247" y="68" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="900" font-size="15" fill="#7dd3fc">SINKING</text>
+      <text x="247" y="106" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="900" font-size="24" fill="#fde047">-13.7m</text>
+      <path d="M 247 118 L 247 168 M 231 152 L 247 172 L 263 152" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>"""
+    _CACHE[key] = _render_svg_dom(svg, 320, 230)
+    return _CACHE[key]
+
+
+def maeslant_truss_svg():
+    """High-craft 3D Maeslantkering Twin Curved Steel Truss Gates (`2 × 210m ARMS`)."""
+    key = ("maeslant_truss_v1",)
+    if key in _CACHE: return _CACHE[key]
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" width="320" height="230" viewBox="0 0 320 230">
+      <rect x="10" y="12" width="300" height="206" rx="22" fill="#0c192c" stroke="#38bdf8" stroke-width="6"/>
+      <!-- Canal channel -->
+      <rect x="115" y="18" width="90" height="194" fill="#0284c7"/>
+      <!-- Left & Right Curved White Tubular Truss Gates closing across canal -->
+      <path d="M 32 108 L 146 62 A 130 130 0 0 1 146 154 Z" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M 288 108 L 174 62 A 130 130 0 0 0 174 154 Z" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/>
+      <!-- 10m Ball Joints -->
+      <circle cx="36" cy="108" r="14" fill="#facc15" stroke="#0f172a" stroke-width="3.5"/>
+      <circle cx="284" cy="108" r="14" fill="#facc15" stroke="#0f172a" stroke-width="3.5"/>
+      <!-- Bottom Pill -->
+      <rect x="44" y="162" width="232" height="42" rx="10" fill="#0f172a" opacity="0.94" stroke="#facc15" stroke-width="3"/>
+      <text x="160" y="190" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="900" font-size="22" fill="#fde047">2 × 210m GATES</text>
+    </svg>"""
+    _CACHE[key] = _render_svg_dom(svg, 320, 230)
+    return _CACHE[key]

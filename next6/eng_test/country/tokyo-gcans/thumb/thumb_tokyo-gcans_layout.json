@@ -17,19 +17,19 @@
    "text": "WHAT'S UNDER / THIS FIELD?",
    "bbox": [
     137,
-    228,
+    225,
     949,
-    512
+    509
    ]
   },
   {
    "kind": "label",
    "text": "near Tokyo",
    "bbox": [
-    473,
-    1227,
-    892,
-    1329
+    204,
+    1235,
+    641,
+    1339
    ]
   }
  ]

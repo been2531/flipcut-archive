@@ -232,7 +232,7 @@ class EaseCam:
             cx=((va[0]+dx*w+math.pi)%(2*math.pi))-math.pi
             cy=va[1]+(vb[1]-va[1])*w
             # Smooth bell-curve altitude in log-scale peaking at sm at u=0.5
-            bell=math.sin(math.pi*u)**1.12
+            bell=math.sin(math.pi*u)
             lns=(1.0-bell)*((1.0-w)*math.log(va[2])+w*math.log(vb[2]))+bell*math.log(sm)
             return (cx,cy,math.exp(lns))
         return M.lerpview(g["va"],g["vb"],p)

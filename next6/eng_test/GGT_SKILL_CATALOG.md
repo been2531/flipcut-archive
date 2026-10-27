@@ -47,3 +47,33 @@
 | `Isometric3DPillarsFX` | `b4LUewGSPJQ` @85s | 3D extruded isometric skyscrapers/valuation pillars with glowing network beams on the map |
 | `TerrainSnakeRouteFX` | `iZS0b9U9UPs` @10s, `D_vFH6eKcsw` @12.5s | Progressive neon route with moving head vehicle/plane & live counting distance badge |
 | `TriangulationSpheresFX` | `zsh8aoGtOr0` @46–54s | Intersecting translucent radar spheres + shrinking target perimeter locking onto one spot |
+
+---
+
+## 4. Mandatory Pre-Render Visual Checklist (Updated 2026-10-26)
+- [x] **Real Official Logos, Crests & Archival Photos on Every Beat**: Whenever a company, lab, university, product, government agency, or historical figure is mentioned (e.g., Dartmouth, IBM, MIT, U of Toronto, Stanford, Google DeepMind, AlphaGo, OpenAI/ChatGPT, Instagram, Netflix, NVIDIA, TSMC, Sony, Sega, FBI, UC Berkeley, etc.), NEVER rely solely on abstract dots/lines/shapes. Always anchor the motion graphic with the recognizable **official logo / institutional emblem / real archival photo medallion** so the viewer recognizes it in 0.2 seconds.
+- [x] **Progressive Line, Route, Arrow & Perimeter Drawing (`0% -> 100%`)**: Never show pre-drawn static lines, routes, borders, or arrows. Every curved callout arrow (`draw_progressive_callout`), perimeter border (`ProgressivePerimeterFX`), and inter-city route (`draw_progressive_path` / `FlightArcFX`) must actively trace from `0% -> 100%` with a glowing leading head.
+- [x] **3-Phase Sequential Arrival Choreography**: (1) Camera flight with route arc only -> (2) Landing perimeter trace + curved arrow + bold standalone Location Name (`56–64 px`) -> (3) Hero visual/logo/photo enters `+0.40s` later in a non-overlapping zone.
+- [x] **Zero Small-Text Rectangular Boxes**: Ban cramped multi-line rectangular text pins (`draw_ggt_pin` boxes) and dark PowerPoint dashboard containers.
+
+---
+
+## 5. Proven Viral & Visual Formula (Naro Space Center `5MFuUmnYgIQ` Breakout + `ai-story` v6 Benchmark — 2026-10-26)
+Recorded from Day-1 YouTube performance (`5MFuUmnYgIQ`: **7,862 views, 402 likes [5.1% like rate], 15 comments** — 4x–7x higher than sibling uploads) and user review (`t531u–t548u`):
+
+1. **Geographic Dilemma / Spatial Constraint Visible at a Glance on the Map**:
+   - *Why Naro-ho popped*: The map visually proved *why* Korea had no other choice — blocked by China to the west, Japan to the east, and North Korea to the north, leaving only a narrow `15°` southern ocean launch corridor from Oenarodo Island.
+   - *Rule for every episode*: Turn the core hook into an unmistakable **spatial/geographic constraint, corridor, or contrast** on the map (e.g., narrow launch wedge, 10,000 km ocean bridge, 3-hub triangulation cone, continental lab spread vs freeze).
+2. **Comment-Sparking Curiosity Gap & Pinned Question**:
+   - *Why Naro-ho drove 15 comments & 5.1% likes*: Viewers naturally debated the map geometry (*"I wonder why they didn't opt for North... 🤧"* [17 likes], *"I thought rockets went straight up"*), amplified by a crisp pinned question (*"Only 15 degrees of open sky to aim at. Which country has the trickiest launch site? 👇"*).
+   - *Rule*: Leave one intuitive visual counter-question on the map + pair with a sharp, specific `firstComment` question in `meta.json`.
+3. **Official Logos, Institutional Crests & Real Archival Cutouts on Every Beat**:
+   - Never use abstract dots or generic shapes alone when an institution, company, university, app, agency, or historical figure is named.
+   - Always anchor the beat with the recognizable **official logo / institutional crest** (`Dartmouth 1769`, `MIT`, `U of Toronto`, `Stanford`, `Google DeepMind`, `OpenAI / ChatGPT`, `Oracle`, `Netflix`, `Instagram`, `NVIDIA`, `TSMC`, `FBI`) and **real archival photo medallions** (`John McCarthy`, `Claude Shannon`, `IBM 704`, `Demis Hassabis`, `Lee Sedol`).
+4. **Progressive Line, Border & Route Drawing (`@GeoGlobeTales` Choreography — Zero Pre-Drawn Static Lines)**:
+   - Never show static pre-drawn lines, borders, or arrows.
+   - Trace building/site perimeters progressively (`0% -> 100%`, `ProgressivePerimeterFX`), grow curved callout arrows from the map point out to the label (`draw_progressive_callout`), and draw multi-hub route arcs sequentially (`MIT -> Toronto -> Stanford`, `draw_progressive_path`).
+5. **3-Phase Sequential Landing Breath (Zero Cluttered Simultaneous Pop-Ups)**:
+   - Phase 1 (Flight): Only the satellite map and the progressively drawing flight arc (`FlightArcFX`) are visible.
+   - Phase 2 (Landing `0.0..0.40s`): Perimeter trace + curved white arrow + bold standalone Location Name (`54–64 px`, zero rectangular text boxes).
+   - Phase 3 (`+0.40s` onward): Hero visual + official logos/photos pop in cleanly in a separate, non-overlapping zone.
