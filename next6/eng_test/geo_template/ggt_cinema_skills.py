@@ -410,17 +410,203 @@ def logo_card_sticker(fname, w=220, h=96, pad=14, rim_px=5, circle=False, bg_col
     return _ARCH_CACHE[key]
 
 
+_QC_BOXES = []
+
+def clean_ascii_label(txt):
+    """Strips non-ASCII characters / emojis (like ✅, ❌) and replaces bullets with hyphens so Fredoka Bold NEVER renders a tofu box (□)."""
+    s = str(txt).replace("•", "-").replace("·", "-").replace("—", "-").replace("–", "-")
+    s = "".join(ch for ch in s if 32 <= ord(ch) <= 126 or ch == "°")
+    return " ".join(s.split())
+
 def draw_pill_label(cv, txt, cx, cy, fnt, text_col=(255, 255, 255), bg_col=(10, 18, 34), border_col=(255, 255, 255), al=1.0, pad_x=24.0, pad_y=12.0):
-    """High-contrast dark-glass pill badge with a crisp colored border so bold >= 34-46 px labels inside cards/diagrams
-    or over map features NEVER collide with lines or terrain!"""
+    """High-contrast dark-glass pill badge with a crisp colored border so bold >= 34-56 px labels over map features NEVER collide with lines, terrain, or subtitles!
+    Automatically strips non-ASCII/emoji characters (zero tofu boxes!) and clamps y so the bottom edge never exceeds 1120 px (subtitle safe zone)."""
     if al <= 0.01 or not txt:
         return
-    tw = float(fnt.measureText(str(txt)))
+    clean_txt = clean_ascii_label(txt)
+    if not clean_txt:
+        return
+    tw = float(fnt.measureText(clean_txt))
     sz = float(fnt.getSize())
     pw = tw + 2.0 * pad_x
     ph = sz + 2.0 * pad_y
-    rc = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(float(cx - pw / 2.0), float(cy - ph / 2.0), float(pw), float(ph)), ph * 0.42, ph * 0.42)
+    raw_y1 = float(cy) + ph / 2.0
+    _QC_BOXES.append(("pill:" + clean_txt, float(cx - pw / 2.0), float(cy - ph / 2.0), float(cx + pw / 2.0), raw_y1))
+    cy_clamped = min(float(cy), 1120.0 - ph / 2.0)
+    rc = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(float(cx - pw / 2.0), float(cy_clamped - ph / 2.0), float(pw), float(ph)), ph * 0.42, ph * 0.42)
     cv.drawRRect(rc, PR.P((0, 0, 0), 0.58 * al, blur=8))
     cv.drawRRect(rc, PR.P(bg_col, 0.92 * al))
     cv.drawRRect(rc, _st(border_col, 0.92 * al, 3.2))
-    GS._cstr(cv, str(txt), float(cx), float(cy + sz * 0.34), fnt, text_col, al=al, shadow=True, outline_w=6.0)
+    GS._cstr(cv, clean_txt, float(cx), float(cy_clamped + sz * 0.34), fnt, text_col, al=al, shadow=True, outline_w=6.0)
+
+
+# ==============================================================================
+# ON-MAP VEHICLE & ORBITAL PHENOMENON CHOREOGRAPHY (`naro-space-center` style)
+# ==============================================================================
+def draw_falcon_rocket(cv, x, y, ang_deg, t, scale=1.0, al=1.0):
+    """Naro/Falcon-9 style drawn launch vehicle (white cylindrical fuselage, black interstage & grid-fin bands,
+    swept landing fins, and flickering multi-layer exhaust plume) flying along an on-map trajectory."""
+    if al <= 0.01 or scale <= 0.01:
+        return
+    cv.save()
+    cv.translate(float(x), float(y))
+    cv.rotate(float(ang_deg))
+    cv.scale(float(scale), float(scale))
+    Lr, Br = 104.0, 22.0
+    fl = 0.85 + 0.16 * math.sin(t * 47.0) + 0.09 * math.sin(t * 83.0)
+    pl = skia.Path()
+    pl.moveTo(-Lr * 0.46, -Br * 0.44)
+    pl.quadTo(-Lr * (0.48 + 0.95 * fl), 0.0, -Lr * 0.46, Br * 0.44)
+    pl.close()
+    cv.drawPath(pl, PR.P((255, 145, 35), 0.80 * al, blur=7))
+    cv.drawPath(pl, PR.P((255, 238, 155), 0.95 * al, blur=2))
+    cv.save()
+    cv.translate(3, 6)
+    cv.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-Lr / 2, -Br / 2, Lr, Br), 6, 6), PR.P((0, 0, 0), 0.45 * al, blur=5))
+    cv.restore()
+    for sgn in (-1, 1):
+        fn = skia.Path()
+        fn.moveTo(-Lr * 0.42, sgn * Br * 0.45)
+        fn.lineTo(-Lr * 0.58, sgn * Br * 1.12)
+        fn.lineTo(-Lr * 0.24, sgn * Br * 0.45)
+        fn.close()
+        cv.drawPath(fn, PR.P((38, 44, 56), al))
+    body = skia.Path()
+    body.moveTo(-Lr * 0.48, -Br / 2)
+    body.lineTo(Lr * 0.30, -Br / 2)
+    body.quadTo(Lr * 0.58, 0.0, Lr * 0.30, Br / 2)
+    body.lineTo(-Lr * 0.48, Br / 2)
+    body.close()
+    g = skia.GradientShader.MakeLinear(
+        [(0.0, -Br / 2), (0.0, Br / 2)],
+        [skia.Color4f(1, 1, 1, al), skia.Color4f(0.84, 0.88, 0.94, al), skia.Color4f(0.55, 0.62, 0.72, al)],
+        [0.0, 0.55, 1.0]
+    )
+    cv.drawPath(body, PR.P(shader=g, a=1.0))
+    cv.drawPath(body, _st((45, 55, 70), 0.85 * al, 1.8))
+    # Falcon 9 black interstage & payload fairing band
+    cv.drawRect(skia.Rect.MakeXYWH(-Lr * 0.12, -Br / 2, Lr * 0.09, Br), PR.P((28, 34, 44), 0.92 * al))
+    cv.drawRect(skia.Rect.MakeXYWH(Lr * 0.14, -Br / 2, Lr * 0.05, Br), PR.P((28, 34, 44), 0.92 * al))
+    cv.restore()
+
+
+_LIB_SPRITE_CACHE = {}
+
+def _draw_sprite_img(cv, im, cx, cy, scale=1.0, rot_deg=0.0, al=1.0):
+    if im is None or al <= 0.01 or scale <= 0.01:
+        return
+    cv.save()
+    cv.translate(float(cx), float(cy))
+    if abs(rot_deg) > 0.01:
+        cv.rotate(float(rot_deg))
+    cv.scale(float(scale), float(scale))
+    p = skia.Paint(AntiAlias=True)
+    p.setAlphaf(float(max(0.0, min(1.0, al))))
+    samp = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)
+    cv.drawImage(im, float(-im.width() / 2), float(-im.height() / 2), samp, p)
+    cv.restore()
+
+
+def _lib_sticker(rel_path, target_px=96, rim_px=4):
+    """Loads a shaded 3D PNG icon from `assets/<rel_path>`, resizes cleanly with Lanczos, and adds a crisp white die-cut rim + drop shadow."""
+    key = (rel_path, int(target_px), int(rim_px))
+    if key in _LIB_SPRITE_CACHE:
+        return _LIB_SPRITE_CACHE[key]
+    p = f"/workspace/next6/eng_test/geo_template/assets/{rel_path}"
+    pil = Image.open(p).convert("RGBA")
+    sc = float(target_px) / max(1, max(pil.size))
+    nw, nh = max(1, int(round(pil.width * sc))), max(1, int(round(pil.height * sc)))
+    arr2 = np.asarray(pil.resize((nw * 2, nh * 2), Image.LANCZOS), dtype=np.uint8)
+    im2 = skia.Image.fromarray(arr2, colorType=skia.kRGBA_8888_ColorType)
+    st = SA._diecut_sticker(im2, nw, nh, rim_px=rim_px, shadow_blur=5.0)
+    _LIB_SPRITE_CACHE[key] = st
+    return st
+
+
+def draw_starlink_sat(cv, x, y, ang_deg, t, idx=0, scale=1.0, al=1.0, col_panel=(45, 135, 250), col_bus=(255, 215, 75), glint=True):
+    """Renders the real 3D shaded `icon_lib/fluent/tech/satellite.png` sprite with an orbital glow halo (ZERO procedural rectangles!)."""
+    if al <= 0.01 or scale <= 0.01:
+        return
+    if glint:
+        gl = 0.55 + 0.45 * math.sin(t * 5.0 + idx * 1.3)
+        cv.drawCircle(float(x), float(y), float((22.0 + 10.0 * gl) * scale), PR.P(col_panel, 0.35 * gl * al, blur=8))
+    im = _lib_sticker("icon_lib/fluent/tech/satellite.png", target_px=76, rim_px=4)
+    _draw_sprite_img(cv, im, float(x), float(y), scale=0.82 * float(scale), rot_deg=float(ang_deg) * 0.15, al=al)
+
+
+def draw_airliner_topdown(cv, x, y, ang_deg, scale=1.0, al=1.0, col_body=(255, 255, 255), col_wing=(75, 225, 255), contrail_len=78.0):
+    """Renders dual contrails + the shaded 3D `icon_lib/fluent/transport/airplane.png` sprite."""
+    if al <= 0.01 or scale <= 0.01:
+        return
+    if contrail_len > 5.0:
+        cv.save()
+        cv.translate(float(x), float(y))
+        cv.rotate(float(ang_deg))
+        cv.scale(float(scale), float(scale))
+        for sy in (-10.0, 10.0):
+            g_ct = skia.GradientShader.MakeLinear(
+                [(-16.0, sy), (-16.0 - contrail_len, sy)],
+                [skia.Color4f(0.85, 0.96, 1.0, 0.78 * al), skia.Color4f(0.85, 0.96, 1.0, 0.0)]
+            )
+            cv.drawLine(-16.0, sy, -16.0 - contrail_len, sy, PR.P(shader=g_ct, a=1.0, stroke=4.2))
+        cv.restore()
+    im = _lib_sticker("icon_lib/fluent/transport/airplane.png", target_px=78, rim_px=4)
+    # Fluent airplane points toward top-right (~-45 deg), so rotate by ang_deg + 45
+    _draw_sprite_img(cv, im, float(x), float(y), scale=0.85 * float(scale), rot_deg=float(ang_deg) + 45.0, al=al)
+
+
+def draw_cargo_ship_topdown(cv, x, y, ang_deg, t, scale=1.0, al=1.0, wake=True):
+    """Renders Kelvin V-wake + the shaded 3D `icons_hf/ship.png` container/cargo ship sprite."""
+    if al <= 0.01 or scale <= 0.01:
+        return
+    if wake:
+        cv.save()
+        cv.translate(float(x), float(y))
+        cv.rotate(float(ang_deg))
+        cv.scale(float(scale), float(scale))
+        L, B = 76.0, 24.0
+        for sg in (-1, 1):
+            w_pa = skia.Path()
+            w_pa.moveTo(-L * 0.35, 0.0)
+            w_pa.lineTo(-L * 1.25, sg * B * 1.35)
+            cv.drawPath(w_pa, _st((255, 255, 255), 0.58 * al, 4.5, 2))
+        for k in range(1, 5):
+            cv.drawCircle(-L * (0.35 + 0.22 * k), 0.0, B * (0.32 + 0.16 * k), PR.P((255, 255, 255), 0.28 * al * (1.0 - k / 5.5), blur=4))
+        cv.restore()
+    im = _lib_sticker("icons_hf/ship.png", target_px=105, rim_px=5)
+    _draw_sprite_img(cv, im, float(x), float(y), scale=0.90 * float(scale), rot_deg=0.0, al=al)
+
+
+def draw_red_x_stamp(cv, x, y, r=42.0, al=1.0):
+    """`naro-space-center` `BlockedRoute`-style bold white-rimmed crimson X stamp."""
+    if al <= 0.01 or r <= 1.0:
+        return
+    for c_, wd in (((0, 0, 0), 22.0), ((255, 255, 255), 18.0), ((235, 38, 38), 11.0)):
+        q = _st(c_, (0.55 if c_ == (0, 0, 0) else 1.0) * al, wd, 4 if c_ == (0, 0, 0) else 0)
+        cv.drawLine(float(x - r), float(y - r), float(x + r), float(y + r), q)
+        cv.drawLine(float(x - r), float(y + r), float(x + r), float(y - r), q)
+
+
+def draw_anchor_hook(cv, x, y, ang_deg=0.0, scale=1.0, al=1.0):
+    """Renders the shaded 3D `icon_lib/fluent/water/anchor.png` sprite with a glowing red seabed fault ring."""
+    if al <= 0.01 or scale <= 0.01:
+        return
+    cv.drawCircle(float(x), float(y), float(30.0 * scale), PR.P((255, 55, 42), 0.42 * al, blur=8))
+    im = _lib_sticker("icon_lib/fluent/water/anchor.png", target_px=72, rim_px=4)
+    _draw_sprite_img(cv, im, float(x), float(y), scale=0.85 * float(scale), rot_deg=-15.0, al=al)
+
+
+def draw_stage_booster(cv, x, y, rot_deg, al=1.0):
+    """Naro-style tumbling spent 1st-stage cylindrical booster."""
+    if al <= 0.01:
+        return
+    cv.save()
+    cv.translate(float(x), float(y))
+    cv.rotate(float(rot_deg))
+    rc = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-20, -7.5, 40, 15), 3.5, 3.5)
+    cv.drawRRect(rc, PR.P((0, 0, 0), 0.48 * al, blur=4))
+    g_st = skia.GradientShader.MakeLinear([(0, -7.5), (0, 7.5)], [skia.Color4f(0.96, 0.97, 1.0, al), skia.Color4f(0.55, 0.60, 0.68, al)])
+    cv.drawRRect(rc, PR.P(shader=g_st, a=1.0))
+    cv.drawRRect(rc, _st((40, 48, 60), 0.85 * al, 1.5))
+    cv.drawRect(skia.Rect.MakeXYWH(10, -7.5, 6, 15), PR.P((28, 34, 44), 0.92 * al))
+    cv.restore()

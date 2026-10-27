@@ -154,7 +154,7 @@ class PanamaCanalRouteFX(gt.Actor):
             CS.draw_pill_label(cv,"ATLANTIC TO PACIFIC",W/2,1222+bob*0.4,s.f_sub,(60,235,255),(10,18,34),(60,235,255),al=al*u_fl,pad_x=24,pad_y=8)
 
 class SeaLevelFailureFX(gt.Actor):
-    """Beat 2 (L03-L04): Naro-Style Elimination — Why a Flat Sea-Level Canal Failed in 1881 ❌!
+    """Beat 2 (L03-L04): Naro-Style Elimination — Why a Flat Sea-Level Canal Failed in 1881!
     - Single Centered 410x265 Archival Photo + Giant 60-66px Pill Banner!"""
     z=16; qc_kind="region"; phenomenon=False; wake=True; key=True
     def __init__(s,t0,t1,t_l04,fo=0.25,**kw):
@@ -185,8 +185,8 @@ class SeaLevelFailureFX(gt.Actor):
             for c_,wd in (((255,255,255),24.0),((235,38,38),14.0)):
                 q=_st(c_,al,wd); cv.drawLine(mx-r_x,my-r_x,mx+r_x,my+r_x,q); cv.drawLine(mx-r_x,my+r_x,mx+r_x,my-r_x,q)
             bob=math.sin(dt*3.1)*5.5
-            SA.draw_img(cv,s.im_cut,W/2,1055+bob,scale=u_x*(1.0+0.02*math.sin(dt*3.5)),rot_deg=-2.0,al=al)
-            CS.draw_pill_label(cv,"SEA-LEVEL FAILED ❌",W/2,1255+bob*0.4,s.f_hdr,(255,255,255),(195,28,32),(255,214,45),al=al*u_x,pad_x=30,pad_y=12)
+            SA.draw_img(cv,s.im_cut,W/2,835+bob,scale=u_x*(1.0+0.02*math.sin(dt*3.5)),rot_deg=-2.0,al=al)
+            CS.draw_pill_label(cv,"SEA-LEVEL FAILED",W/2,995+bob*0.4,s.f_hdr,(255,255,255),(195,28,32),(255,214,45),al=al*u_x,pad_x=30,pad_y=12)
 
 class PanamaLockElevatorProfileFX(gt.Actor):
     """Beat 3 (L05-L06): Open-Map Curved 26m Water-Elevator Ribbon + Single Centered 410x265 Real Gatun Locks Photos + Giant 60-66px Typography!"""
@@ -221,17 +221,17 @@ class PanamaLockElevatorProfileFX(gt.Actor):
                         cv.drawCircle(float(pos.x()),float(pos.y()),15,PR.P((255,214,45),0.95*al,blur=4))
                         cv.drawCircle(float(pos.x()),float(pos.y()),7.5,PR.P((255,255,255),al))
 
-        CS.draw_pill_label(cv,"+26m LAKE ELEVATOR ✅",W/2,585,s.f_hdr,(80,250,175),(10,22,38),(45,245,175),al=al*GS._spring(dt-0.12),pad_x=30,pad_y=12)
+        CS.draw_pill_label(cv,"+26m LAKE ELEVATOR",W/2,585,s.f_hdr,(80,250,175),(10,22,38),(45,245,175),al=al*GS._spring(dt-0.12),pad_x=30,pad_y=12)
 
         bob=math.sin(dt*3.1)*5.5
         dt6=t-s.t_l06
         if dt6<=0:
-            SA.draw_img(cv,s.im_lk,W/2,1055+bob,scale=GS._spring(dt-0.15),rot_deg=-1.8,al=al)
-            GS._cstr(cv,"GATUN LOCKS (+26m)",W/2,1255+bob*0.4,s.f_big,(255,230,55),al*u_in,outline_w=14.0)
+            SA.draw_img(cv,s.im_lk,W/2,835+bob,scale=GS._spring(dt-0.15),rot_deg=-1.8,al=al)
+            GS._cstr(cv,"GATUN LOCKS (+26m)",W/2,995+bob*0.4,s.f_big,(255,230,55),al*u_in,outline_w=14.0)
         else:
             u6=GS._spring(dt6)
-            SA.draw_img(cv,s.im_np,W/2,1055+bob,scale=u6,rot_deg=1.8,al=al)
-            GS._cstr(cv,"3 LOCK STEPS ✅",W/2,1255+bob*0.4,s.f_big,(80,245,255),al*u6,outline_w=14.0)
+            SA.draw_img(cv,s.im_np,W/2,835+bob,scale=u6,rot_deg=1.8,al=al)
+            GS._cstr(cv,"3 LOCK STEPS",W/2,995+bob*0.4,s.f_big,(80,245,255),al*u6,outline_w=14.0)
 
 class GravityFlushDroughtFX(gt.Actor):
     """Beat 4 (L07-L08): 200 Million Liters Gravity Flush per Ship & $4M Drought Queue Auction!
@@ -269,8 +269,8 @@ class GravityFlushDroughtFX(gt.Actor):
         if dt8>0:
             u8=GS._spring(dt8)
             bob=math.sin(dt*3.1)*5.5
-            SA.draw_img(cv,s.im_np,W/2,1055+bob,scale=u8*(1.0+0.02*math.sin(dt*3.5)),rot_deg=-2.0,al=al)
-            CS.draw_pill_label(cv,"$4M QUEUE AUCTION!",W/2,1255+bob*0.4,s.f_hdr,(255,255,255),(195,28,32),(255,214,45),al=al*u8,pad_x=30,pad_y=12)
+            SA.draw_img(cv,s.im_np,W/2,835+bob,scale=u8*(1.0+0.02*math.sin(dt*3.5)),rot_deg=-2.0,al=al)
+            CS.draw_pill_label(cv,"$4M QUEUE AUCTION!",W/2,995+bob*0.4,s.f_hdr,(255,255,255),(195,28,32),(255,214,45),al=al*u8,pad_x=30,pad_y=12)
 
 class PanamaPayoffFX(gt.Actor):
     """L09 Wide Panama Isthmus Payoff."""

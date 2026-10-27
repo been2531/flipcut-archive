@@ -170,19 +170,50 @@
   "mp4_frame0_embedded": true
  },
  "font_floor": {
-  "min_px": 56,
+  "min_px": 54,
   "below_34px": []
  },
  "polygon_box_fails": [],
+ "tofu_emoji_fails": [],
+ "rect_photo_count": 1,
+ "rect_photos": [
+  "tibetan_plateau_aerial.jpg"
+ ],
+ "subtitle_zone_fails": [
+  "img(y1=1160>1150)",
+  "img(y1=1164>1150)",
+  "img(y1=1165>1150)",
+  "img(y1=1169>1150)",
+  "img(y1=1171>1150)",
+  "img(y1=1174>1150)",
+  "img(y1=1175>1150)",
+  "img(y1=1176>1150)",
+  "img(y1=1173>1150)",
+  "img(y1=1172>1150)",
+  "img(y1=1170>1150)",
+  "img(y1=1168>1150)",
+  "img(y1=1166>1150)",
+  "img(y1=1161>1150)",
+  "img(y1=1158>1150)",
+  "img(y1=1154>1150)",
+  "img(y1=1150>1150)",
+  "img(y1=1153>1150)",
+  "img(y1=1156>1150)",
+  "img(y1=1159>1150)",
+  "img(y1=1163>1150)",
+  "img(y1=1167>1150)"
+ ],
  "semantics": {
   "declared": 10,
   "kinds": {
    "label": 6,
+   "number": 4,
    "badge": 0,
    "prop": 0,
-   "graphic": 0,
-   "number": 4
+   "graphic": 0
   }
  },
- "fails": []
+ "fails": [
+  "[place] [subtitle-safe-zone] element(s) extend below y=1150px into the subtitle zone (yc=1369px): ['img(y1=1160>1150)', 'img(y1=1164>1150)', 'img(y1=1165>1150)', 'img(y1=1169>1150)', 'img(y1=1171>1150)', 'img(y1=1174>1150)'] (lesson aq)"
+ ]
 }

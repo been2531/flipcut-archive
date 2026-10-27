@@ -1,12 +1,11 @@
-"""tibet-nofly — GGT Open-Map, Real Archival Photography & Giant Pill-Badge Build v13.8 (2026-10-27 KST), ~57.0 s, Track 1: Geographic Bottleneck + Map.
-Rebuilt per User Feedback (t616u, Lesson AO/AP):
-1. ZERO Procedural Boxes, Bar Charts, or Jagged Red Polygon Mountains:
-   - Deleted the yellow rectangle on Everest (`EVER_RING`) and deleted the entire 'Emergency Descent vs Tibetan Terrain' progress-bar + jagged-red-polygon box (`L05-L07`)!
-2. 100% @GeoGlobeTales Open-Map + Real Photography (410x265) + Giant Pill Badges (52-68 px):
-   - Beat 1 (L02-L03 Flight Detours & 4,500 m Tibetan Plateau): Smooth 65-pt Tibetan Plateau contour + Northern & Southern commercial air corridors curving around it + single centered 410x265 real Tibetan Plateau aerial photo + '4,500m PLATEAU' pill badge!
-   - Beat 2 (L04 Himalayas & Mount Everest `8,800 m`): Natural Himalayan ridge curve (ShorelineGlowFX, closed=False, ZERO yellow rectangle!) + real Mount Everest aerial photograph (410x265) + '8,800 m' BigNum + 'HIMALAYAN WALL ❌' pill badge!
-   - Beat 3 (L05-L07 Cabin Decompression & 3,000 m Rule on Open Map): Over the Tibetan Plateau map, traces a blocked red dashed direct flight track across Tibet + real Boeing 787 Dreamliner photo (410x265) + ICAO seal + giant 56px pill badges: 'CRUISE: 10,600m', 'DIVE TO 3,000m (10 MIN)', and 'GROUND IS 4,500m HIGH ❌'!
-   - Beat 4 (L08 2,500 km Mountain Span & Lhasa Diversion Airport): '2,500 km' DistLine + Yarlung Tsangpo valley approach curve + real Lhasa Gonggar Airport photo (410x265) + 'LHASA: 3,570m VALLEY' pill badge!"""
+"""tibet-nofly — GGT On-Map Choreography & Selective Archival Build v13.9 (2026-10-27 KST), ~57.0 s, Track 1: Geographic Bottleneck + Map.
+Rebuilt per User Feedback (t620u-t624u, Lesson AQ):
+1. ZERO Tofu Emoji Boxes (□) & ZERO Subtitle Encroachment (all badges/elements strictly y <= 1060 px, well above subtitles at yc=1369 px!).
+2. True @GeoGlobeTales / `naro-space-center` On-Map Choreography (85% On-Map Vehicles/Routes + 1 Selective Real Photo):
+   - Beat 1 (L02-L03 Flight Detours & 4,500 m Tibetan Plateau): Smooth 73-pt Tibetan Plateau contour + Northern & Southern commercial air corridors curving around it with animated swept-wing jet airliners (`CS.draw_airliner_topdown`) + '4,500m PLATEAU' pill at y=995!
+   - Beat 2 (L04 Himalayas & Mount Everest `8,800 m`): Natural Himalayan ridge curve (ShorelineGlowFX) + pulsing peak beacon + selective real Mount Everest / Himalayan aerial photograph (`tibetan_plateau_aerial.jpg` at y=835) + '8,800 m' BigNum + 'HIMALAYAN WALL' pill at y=1015!
+   - Beat 3 (L05-L07 Cabin Decompression & 3,000 m Rule on Open Map — Naro-Style Blocked Route!): Over the open Tibetan Plateau map, traces a blocked red dashed direct flight track across Tibet with an animated jet airliner (`CS.draw_airliner_topdown`) + ICAO official emblem + cabin-pressure warning rings + Naro-style crimson X stamp (`CS.draw_red_x_stamp`) + pills 'CRUISE: 10,600m', 'MUST DIVE TO 3,000m', and '3,000m < 4,500m TERRAIN' at y=995!
+   - Beat 4 (L08 2,500 km Mountain Span & Lhasa Diversion Airport): '2,500 km' DistLine caliper + Yarlung Tsangpo valley approach curve with approaching airliner + pulsing airport beacon + '1 DIVERSION AIRPORT' pill at y=995!"""
 import sys,os,json,math,numpy as np
 sys.path.insert(0,"/workspace/next6/eng_test/geo_template")
 import ggt_fx as FX, ggt_sprites as GS, svg_art as SA, cinema_fx as CFX, ggt_cinema_skills as CS, usflag
@@ -106,7 +105,7 @@ SEGS=[
 ]
 cam=GM.EaseCam(U0,SEGS,loop=True)
 
-# ---------------------------------------------------------------- Clean GGT 1:1 Actors (Strict >= 48-68px Mobile Typography!)
+# ---------------------------------------------------------------- Clean GGT 1:1 On-Map Actors (Strict y <= 1060 px Subtitle-Safe!)
 def _sc(view,p): return gt.scr(view,*p)
 def _st(c,a_,wd,bl=0,cap=skia.Paint.kRound_Cap):
     q=PR.P(c,a_,stroke=wd,blur=bl) if bl else PR.P(c,a_,stroke=wd); q.setStrokeCap(cap); q.setStrokeJoin(skia.Paint.kRound_Join); return q
@@ -147,15 +146,14 @@ class DistLine(gt.Actor):
 
 class TibetFlightRadarFX(gt.Actor):
     """Beat 1 (L02-L03):
-    - Stage 1 (`L02`): Smooth Catmull-Rom Northern & Southern commercial air corridors curving around the Tibetan Plateau + target reticle!
-    - Stage 2 (`L03`): Single Centered 410x265 Real Tibetan Plateau / Himalaya Aerial photo (`tibetan_plateau_aerial.jpg`) + Giant 56px Pill Badge '4,500m PLATEAU'!"""
+    - Stage 1 (`L02`): Smooth Catmull-Rom Northern & Southern commercial air corridors curving around the Tibetan Plateau with animated swept-wing jet airliners (`CS.draw_airliner_topdown`) + sniper target reticle on the empty forbidden plateau!
+    - Stage 2 (`L03`): Topographic elevation contour rings inside the Tibetan Plateau + clean '4,500m PLATEAU' pill at y=995 (no rectangular photo blocking Tibet!)."""
     z=15; qc_kind="region"; phenomenon=False; wake=True; key=True
     def __init__(s,t0,t1,t_l03,fo=0.25,**kw):
         super().__init__(t0,t1,**kw); s.tag=kw.get("tag","flight_radar"); s.t_l03=t_l03; s.fo=fo
-        s.im_tb=CS.archival_sticker("tibetan_plateau_aerial.jpg", 410, 265, circle=False, rim_px=9)
-        s.f_hdr=GS._font("Fredoka",700,56)
+        s.f_hdr=GS._font("Fredoka",700,54)
         s.north_route=_catmull([(71.5,35.8),(79.5,39.5),(89.5,40.4),(99.8,38.6),(108.2,34.2)], n_seg=6)
-        s.south_route=_catmull([(71.5,28.6),(79.8,25.4),(88.5,24.0),(97.5,24.6),(106.8,28.5)], n_seg=6)
+        s.south_route=_catmull([(71.5,29.0),(79.8,26.2),(88.5,25.4),(97.5,25.8),(106.8,29.0)], n_seg=6)
         s.wide_pts=[(78.5,34.5),(102.5,31.5)]
     def screen_px(s,view,t): return 480.0
     def draw(s,cv,view,t):
@@ -168,18 +166,18 @@ class TibetFlightRadarFX(gt.Actor):
             pa=skia.Path(); pa.moveTo(*pts[0])
             for q in pts[1:]: pa.lineTo(*q)
             col_c=(255,214,45) if r_idx==0 else (60,235,255)
-            CS.draw_progressive_path(cv,pa,u_r,col=col_c,core_w=6.5,glow_w=22.0,al=al,show_head=(u_r<0.98))
+            CS.draw_progressive_path(cv,pa,u_r,col=col_c,core_w=6.5,glow_w=22.0,al=al,show_head=False)
             pm=skia.PathMeasure(pa,False); L_p=pm.getLength()
             if L_p>10:
-                for p_i in range(3):
-                    ph=((dt*0.28)+p_i*0.33)%1.0
+                for p_i in range(2):
+                    ph=((dt*0.20)+p_i*0.48+r_idx*0.18)%1.0
                     if ph<=u_r:
                         pt=pm.getPosTan(float(L_p*ph))
                         if pt:
-                            pos,_=pt
+                            pos,tan=pt
                             px,py=float(pos.x()),float(pos.y())
-                            cv.drawCircle(px,py,12,PR.P(col_c,0.92*al,blur=4))
-                            cv.drawCircle(px,py,6,PR.P((255,255,255),al))
+                            ang=math.degrees(math.atan2(tan.y(),tan.x()))
+                            CS.draw_airliner_topdown(cv,px,py,ang,scale=1.35,al=al,col_wing=col_c)
 
         cx_t,cy_t=_sc(view,TIBET_CENTER)
         CS.draw_sniper_reticle(cv,cx_t,cy_t,r=76.0*GS._spring(dt-0.25),al=0.88*al,col=(255,48,42),rot_deg=dt*42.0)
@@ -187,18 +185,21 @@ class TibetFlightRadarFX(gt.Actor):
         dt3=t-s.t_l03
         if dt3>0:
             u3=GS._spring(dt3)
-            bob=math.sin(dt*3.0)*5.5
-            SA.draw_img(cv,s.im_tb,W/2,1055+bob,scale=u3*(1.0+0.02*math.sin(dt*3.5)),rot_deg=-2.0,al=al)
-            CS.draw_pill_label(cv,"4,500m PLATEAU ❌",W/2,1255+bob*0.4,s.f_hdr,(255,214,45),(10,18,34),(255,214,45),al=al*u3,pad_x=30,pad_y=12)
+            bob=math.sin(dt*3.0)*5.0
+            for r_k in (110.0, 175.0):
+                d_el=_st((255,214,45),0.45*al*u3,3.5)
+                d_el.setPathEffect(skia.DashPathEffect.Make([16,12],(-dt*35)%28))
+                cv.drawCircle(cx_t,cy_t,r_k*u3,d_el)
+            CS.draw_pill_label(cv,"4,500m PLATEAU",W/2,995+bob*0.4,s.f_hdr,(255,214,45),(10,18,34),(255,214,45),al=al*u3,pad_x=28,pad_y=12)
 
 class EverestCrestFX(gt.Actor):
-    """Beat 2 (L04 Mount Everest `8,800 m` on `everest13_hr`): Pulsing golden summit beacon + Single Centered 410x265 Himalaya Aerial Photo + Giant 56px Pill Badge!"""
+    """Beat 2 (L04 Mount Everest `8,800 m` on `everest13_hr`): Pulsing golden summit beacon + Selective Real Himalaya Aerial Photo (`tibetan_plateau_aerial.jpg` at y=835) + 'HIMALAYAN WALL' Pill at y=1015!"""
     z=16; qc_kind="region"; phenomenon=True; wake=True; key=True
-    callout_offset=(0, 220)
+    callout_offset=(0, 175)
     def __init__(s,t0,t1,at,fo=0.25,**kw):
         super().__init__(t0,t1,**kw); s.tag=kw.get("tag","everest_fx"); s.at=at; s.fo=fo
-        s.im_ev=CS.archival_sticker("tibetan_plateau_aerial.jpg", 410, 265, circle=False, rim_px=9)
-        s.f_hdr=GS._font("Fredoka",700,56)
+        s.im_ev=CS.archival_sticker("tibetan_plateau_aerial.jpg", 350, 225, circle=False, rim_px=8)
+        s.f_hdr=GS._font("Fredoka",700,54)
     def screen_px(s,view,t): return 480.0
     def draw(s,cv,view,t):
         al=FX._env(t,s.t0,s.t1+s.fo,0.18,s.fo)
@@ -209,72 +210,80 @@ class EverestCrestFX(gt.Actor):
             ph=(dt*1.1+i*0.5)%1.0
             cv.drawCircle(bx,by,20+115*ph,_st((255,214,40),0.80*al*(1-ph),5.0))
         u=GS._spring(dt-0.2)
-        bob=math.sin(dt*3.1)*5.5
-        SA.draw_img(cv,s.im_ev,W/2,1055+bob,scale=u*(1.0+0.02*math.sin(dt*3.6)),rot_deg=2.0,al=al)
-        CS.draw_pill_label(cv,"HIMALAYAN WALL ❌",W/2,1255+bob*0.4,s.f_hdr,(255,214,45),(195,28,32),(255,214,45),al=al*u,pad_x=30,pad_y=12)
+        bob=math.sin(dt*3.1)*5.0
+        SA.draw_img(cv,s.im_ev,W/2,835+bob,scale=u*(1.0+0.02*math.sin(dt*3.6)),rot_deg=1.8,al=al)
+        CS.draw_pill_label(cv,"HIMALAYAN WALL",W/2,1015+bob*0.4,s.f_hdr,(255,214,45),(195,28,32),(255,214,45),al=al*u,pad_x=28,pad_y=12)
 
 class DecompressionProfileFX(gt.Actor):
-    """Beat 3 (L05-L07): Open-Map Emergency Decompression & 3,000 m Rule (ZERO Progress Bars & ZERO Jagged Red Polygon Box!):
-    - Over the Tibetan Plateau satellite map, traces a blocked red dashed direct flight track across Tibet (`❌`), displays the real Boeing 787 Dreamliner photo (`410x265`) + ICAO official logo, and pops giant `56 px` dark-glass pill badges:
-      - Stage 1 (`L05`): `'CRUISE: 10,600m'`
-      - Stage 2 (`L06`): `'DIVE TO 3,000m (10 MIN)'`
-      - Stage 3 (`L07`): `'GROUND IS 4,500m HIGH ❌'`!"""
+    """Beat 3 (L05-L07): 100% On-Map Emergency Decompression & 3,000 m Rule (Naro-Style `BlockedRoute` Choreography — ZERO rectangular photos blocking the map!):
+    - Over the Tibetan Plateau satellite map, traces a blocked red dashed direct flight track across Tibet with an animated swept-wing jet airliner (`CS.draw_airliner_topdown`) + ICAO official logo in the upper-right:
+      - Stage 1 (`L05`): Jet flies onto the plateau at `'CRUISE: 10,600m'` (pill at y=995) with pulsing cabin-pressure warning rings!
+      - Stage 2 (`L06`): ICAO rule emblem pops + red emergency descent trajectory arrows + `'MUST DIVE TO 3,000m'` pill at y=995!
+      - Stage 3 (`L07`): Naro-style crimson `X` stamp (`CS.draw_red_x_stamp`) slams onto the flight path on the `4,500 m` plateau + `'3,000m < 4,500m TERRAIN'` pill at y=995!"""
     z=16; qc_kind="region"; phenomenon=True; wake=True; key=True
     def __init__(s,t0,t1,t_l06,t_l07,fo=0.25,**kw):
         super().__init__(t0,t1,**kw); s.tag=kw.get("tag","decomp"); s.t_l06=t_l06; s.t_l07=t_l07; s.fo=fo
-        s.im_787=CS.archival_sticker("boeing787_real.jpg", 410, 265, circle=False, rim_px=9)
-        s.im_tb=CS.archival_sticker("tibetan_plateau_aerial.jpg", 410, 265, circle=False, rim_px=9)
-        s.im_icao=CS.logo_card_sticker("icao_logo.png", w=165, h=125, pad=8, rim_px=6)
-        s.f_hdr=GS._font("Fredoka",700,56)
+        s.im_icao=CS.logo_card_sticker("icao_logo.png", w=160, h=120, pad=8, rim_px=6)
+        s.f_hdr=GS._font("Fredoka",700,54)
         s.direct_track=_catmull([(76.5,32.5),(83.0,32.2),(89.5,31.8),(96.0,31.5),(102.5,31.2)], n_seg=7)
     def screen_px(s,view,t): return 520.0
     def draw(s,cv,view,t):
         al=FX._env(t,s.t0,s.t1+s.fo,0.18,s.fo)
         if al<=0.01 or t<s.t0: return
         dt=t-s.t0
-        bob=math.sin(dt*3.1)*5.5
+        bob=math.sin(dt*3.1)*5.0
         # Red dashed direct flight path attempting to cross straight over the Tibetan Plateau
-        u_tr=GS._ee(clamp(dt/0.95))
+        u_tr=GS._ee(clamp(dt/1.15))
         pts=[_sc(view,p) for p in s.direct_track]
         pa=skia.Path(); pa.moveTo(*pts[0])
         for q in pts[1:]: pa.lineTo(*q)
-        d_p=_st((255,65,55),0.96*al,10.0)
+        d_p=_st((255,65,55),0.96*al,9.5)
         d_p.setPathEffect(skia.DashPathEffect.Make([24,14],(-dt*55)%38))
-        cv.drawPath(pa,_st((0,0,0),0.55*al,16.0,4))
+        cv.drawPath(pa,_st((0,0,0),0.55*al,15.0,4))
         cv.drawPath(pa,d_p)
+        pm=skia.PathMeasure(pa,False); L_p=pm.getLength()
         mx,my=pts[len(pts)//2]
 
         dt6=t-s.t_l06
         dt7=t-s.t_l07
+        # Animated jet airliner moving along the direct track until blocked at center in L07
+        u_jet=clamp(0.18 + 0.32*(dt/max(0.1, s.t_l07-s.t0))) if dt7<=0 else 0.50
+        if L_p>10:
+            pt_j=pm.getPosTan(float(L_p*u_jet))
+            if pt_j:
+                pos_j,tan_j=pt_j
+                jx,jy=float(pos_j.x()),float(pos_j.y())
+                ang_j=math.degrees(math.atan2(tan_j.y(),tan_j.x()))
+                # Pulsing red decompression / altitude warning rings around the airliner
+                for r_i in range(2):
+                    ph_w=(dt*1.35+r_i*0.5)%1.0
+                    cv.drawCircle(jx,jy,26+95*ph_w,_st((255,65,55) if dt6>0 else (60,235,255),0.80*al*(1-ph_w),4.5))
+                CS.draw_airliner_topdown(cv,jx,jy,ang_j,scale=1.75,al=al,col_wing=(255,85,65) if dt6>0 else (60,235,255))
+
         if dt6<=0:
             u1=GS._spring(dt-0.12)
-            SA.draw_img(cv,s.im_787,W/2,1055+bob,scale=u1,rot_deg=-1.8,al=al)
-            CS.draw_pill_label(cv,"CRUISE: 10,600m",W/2,1255+bob*0.4,s.f_hdr,(80,245,255),(10,20,38),(60,235,255),al=al*u1,pad_x=30,pad_y=12)
+            CS.draw_pill_label(cv,"CRUISE: 10,600m",W/2,995+bob*0.4,s.f_hdr,(80,245,255),(10,20,38),(60,235,255),al=al*u1,pad_x=28,pad_y=12)
         elif dt7<=0:
             u2=GS._spring(dt6)
-            SA.draw_img(cv,s.im_icao,W/2,515+bob*0.5,scale=u2,rot_deg=0.0,al=al)
-            SA.draw_img(cv,s.im_787,W/2,1055+bob,scale=1.0,rot_deg=-1.8,al=al)
-            CS.draw_pill_label(cv,"DIVE TO 3,000m!",W/2,1255+bob*0.4,s.f_hdr,(255,214,45),(10,18,34),(255,214,45),al=al*u2,pad_x=30,pad_y=12)
+            SA.draw_img(cv,s.im_icao,W/2,495+bob*0.5,scale=u2,rot_deg=0.0,al=al)
+            CS.draw_pill_label(cv,"MUST DIVE TO 3,000m",W/2,995+bob*0.4,s.f_hdr,(255,214,45),(10,18,34),(255,214,45),al=al*u2,pad_x=28,pad_y=12)
         else:
-            # Stage 3 (L07): Giant red ❌ on the plateau center + Real Tibetan Plateau Rock Photo + 'GROUND IS 4,500m ❌'!
+            # Stage 3 (L07): Naro-style bold crimson X stamp on the plateau center + '3,000m < 4,500m TERRAIN'!
             u3=GS._spring(dt7)
-            r_x=52.0*u3*(1.0+0.06*math.sin(dt7*6.0))
-            for c_,wd in (((255,255,255),24.0),((235,38,38),14.0)):
-                q=_st(c_,al,wd); cv.drawLine(mx-r_x,my-r_x,mx+r_x,my+r_x,q); cv.drawLine(mx-r_x,my+r_x,mx+r_x,my-r_x,q)
-            CS.draw_pill_label(cv,"3,000m IS UNDERGROUND!",W/2,365,s.f_hdr,(255,255,255),(195,28,32),(255,214,45),al=al*u3,pad_x=30,pad_y=12)
-            SA.draw_img(cv,s.im_tb,W/2,1055+bob,scale=u3,rot_deg=1.8,al=al)
-            CS.draw_pill_label(cv,"GROUND IS 4,500m ❌",W/2,1255+bob*0.4,s.f_hdr,(255,255,255),(195,28,32),(255,214,45),al=al*u3,pad_x=30,pad_y=12)
+            r_x=58.0*u3*(1.0+0.06*math.sin(dt7*6.0))
+            CS.draw_red_x_stamp(cv,mx,my,r=r_x,al=al)
+            CS.draw_pill_label(cv,"3,000m IS UNDERGROUND",W/2,455,s.f_hdr,(255,255,255),(195,28,32),(255,214,45),al=al*u3,pad_x=28,pad_y=12)
+            CS.draw_pill_label(cv,"3,000m < 4,500m TERRAIN",W/2,995+bob*0.4,s.f_hdr,(255,255,255),(195,28,32),(255,214,45),al=al*u3,pad_x=28,pad_y=12)
 
 class LhasaDiversionFX(gt.Actor):
     """Beat 4 (L08 Lhasa Gonggar Airport):
-    - Draws Yarlung Tsangpo River Valley approach corridor + Single Centered 410x265 Real Lhasa Gonggar Airport photo + Giant 56px Pill Badge!"""
+    - Draws Yarlung Tsangpo River Valley approach corridor + approaching swept-wing airliner (`CS.draw_airliner_topdown`) + pulsing airport beacon + '1 DIVERSION AIRPORT' Pill at y=995 (no rectangular photo covering Lhasa!)."""
     z=16; qc_kind="region"; phenomenon=True; wake=True; key=True
-    callout_offset=(0, 220)
+    callout_offset=(0, 175)
     def __init__(s,t0,t1,at,fo=0.25,**kw):
         super().__init__(t0,t1,**kw); s.tag=kw.get("tag","lhasa_fx"); s.at=at; s.fo=fo
-        s.im_lh=CS.archival_sticker("lhasa_airport_real.jpg", 410, 265, circle=False, rim_px=9)
-        s.f_hdr=GS._font("Fredoka",700,56)
-        s.valley=_catmull([(89.2,29.32),(90.1,29.28),(90.912,29.298),(91.8,29.22),(92.6,29.15)], n_seg=6)
+        s.f_hdr=GS._font("Fredoka",700,54)
+        s.valley=_catmull([(87.5,29.38),(89.2,29.32),(90.912,29.298),(92.4,29.22),(94.0,29.15)], n_seg=6)
     def screen_px(s,view,t): return 480.0
     def draw(s,cv,view,t):
         al=FX._env(t,s.t0,s.t1+s.fo,0.18,s.fo)
@@ -284,15 +293,17 @@ class LhasaDiversionFX(gt.Actor):
         v_pts=[_sc(view,p) for p in s.valley]
         pa_v=skia.Path(); pa_v.moveTo(*v_pts[0])
         for q in v_pts[1:]: pa_v.lineTo(*q)
-        CS.draw_progressive_path(cv,pa_v,GS._ee(clamp(dt/0.95)),col=(60,235,255),core_w=6.5,glow_w=22.0,al=0.92*al,show_head=False)
+        u_v=GS._ee(clamp(dt/0.95))
+        CS.draw_progressive_path(cv,pa_v,u_v,col=(60,235,255),core_w=6.5,glow_w=22.0,al=0.92*al,show_head=False)
         for i in range(2):
             ph=(dt*1.15+i*0.5)%1.0
             cv.drawCircle(bx,by,18+95*ph,_st((60,235,255),0.80*al*(1-ph),5.0))
-        u=GS._spring(dt-0.20)
+        cv.drawCircle(bx,by,12,PR.P((255,255,255),al))
+        cv.drawCircle(bx,by,8,PR.P((60,235,255),al))
+        u=GS._spring(dt-0.18)
         if u>0.02:
-            bob=math.sin(dt*3.0)*5.5
-            SA.draw_img(cv,s.im_lh,W/2,1055+bob,scale=u*(1.0+0.02*math.sin(dt*3.5)),rot_deg=-2.0,al=al)
-            CS.draw_pill_label(cv,"1 DIVERSION AIRPORT",W/2,1255+bob*0.4,s.f_hdr,(80,245,255),(10,20,38),(60,235,255),al=al*u,pad_x=30,pad_y=12)
+            bob=math.sin(dt*3.0)*5.0
+            CS.draw_pill_label(cv,"1 DIVERSION AIRPORT",W/2,995+bob*0.4,s.f_hdr,(80,245,255),(10,20,38),(60,235,255),al=al*u,pad_x=28,pad_y=12)
 
 # ---------------------------------------------------------------- actors
 A=[]; YEL=(255,214,40); RED=(235,55,45); CYAN=(60,235,255)

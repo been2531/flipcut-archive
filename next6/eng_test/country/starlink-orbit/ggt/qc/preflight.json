@@ -10,16 +10,16 @@
  "camera": {
   "longest_still_s": 16.03,
   "still_end_t": 50.17,
-  "moving_frac": 0.232,
+  "moving_frac": 0.222,
   "closest_km": 7.5,
   "widest_km": 7350.0,
-  "max_zoom_v": 6.92,
+  "max_zoom_v": 6.98,
   "loop_view_diff": [
    0.0,
    0.0,
    0.0
   ],
-  "layer_gaps": 1515,
+  "layer_gaps": 972,
   "gap_t": [
    [
     "europe6",
@@ -97,7 +97,7 @@
  "track": "company",
  "key_px": {
   "RedmondFactoryFX#redmond_fx": 420.0,
-  "CapeLaunchFX#cape_fx": 480.0,
+  "CapeLaunchFX#cape_fx": 520.0,
   "OrbitLatencyChartFX#orbit_bars": 520.0,
   "GlobalLaserGridFX#laser_grid": 520.0
  },
@@ -142,8 +142,8 @@
  "layout": {
   "frames": 569,
   "layout_flags": 0,
-  "icon_share": 0.456,
-  "icon_secs": "......xxxxxx..xxxxxxxxxxxxxxxxxxxx.......................",
+  "icon_share": 0.491,
+  "icon_secs": "......xxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
   "groups_per_10s": [
    0,
    0,
@@ -167,7 +167,7 @@
    ],
    [
     "Cape Canaveral",
-    13.89,
+    12.87,
     18.36
    ],
    [
@@ -199,17 +199,21 @@
   "mp4_frame0_embedded": true
  },
  "font_floor": {
-  "min_px": 56,
+  "min_px": 36,
   "below_34px": []
  },
  "polygon_box_fails": [],
+ "tofu_emoji_fails": [],
+ "rect_photo_count": 0,
+ "rect_photos": [],
+ "subtitle_zone_fails": [],
  "semantics": {
   "declared": 7,
   "kinds": {
-   "graphic": 0,
    "label": 4,
    "badge": 0,
    "number": 3,
+   "graphic": 0,
    "prop": 0
   }
  },

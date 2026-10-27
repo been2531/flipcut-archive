@@ -239,7 +239,7 @@ class WinterIceBridgeBlockFX(gt.Actor):
                 r_x=50.0*u_x*(1.0+0.06*math.sin(dt6*6.0))
                 for c_,wd in (((255,255,255),24.0),((235,38,38),14.0)):
                     q=_st(c_,al,wd); cv.drawLine(mx-r_x,my-r_x,mx+r_x,my+r_x,q); cv.drawLine(mx-r_x,my+r_x,mx+r_x,my-r_x,q)
-                CS.draw_pill_label(cv,"ICE WALK BLOCKED ❌",W/2,1115,s.f_hdr,(255,255,255),(195,28,32),(255,255,255),al=al*u_x,pad_x=32,pad_y=14)
+                CS.draw_pill_label(cv,"ICE WALK BLOCKED",W/2,995,s.f_hdr,(255,255,255),(195,28,32),(255,255,255),al=al*u_x,pad_x=32,pad_y=14)
                 GS._cstr(cv,"CLOSED BORDER",W/2,1255,s.f_big,(255,230,55),al*u_x,outline_w=14.0)
 
 class DateLineTimeTravelFX(gt.Actor):

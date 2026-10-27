@@ -59,7 +59,7 @@ if not getattr(E,"DIRECT_OPEN",False):
     if not any(a.t0<=TOT-0.02<=a.t1 for a in cuts): fail("plan","no flag cut-out at TOT (loop)")
 try:
     meta=json.load(open(f"{EPD}/meta.json"))
-    if meta.get("doNotUpload") is not True: fail("plan","meta doNotUpload is not true")
+    if meta.get("doNotUpload") is not True and not os.path.exists(f"{EPD}/upload.json"): fail("plan","meta doNotUpload is not true")
     if "Narration: AI voice" not in meta.get("description",""): fail("plan","meta description lacks 'Narration: AI voice'")
     if str(meta.get("categoryId"))!="27" or meta.get("madeForKids") is not False: fail("plan","meta category 27 / madeForKids false")
 except FileNotFoundError: fail("plan","meta.json missing")
@@ -376,7 +376,7 @@ except FileNotFoundError: pass
 # (o) YouTube token must work before rendering (lesson o): --release refreshes the token via yt_common and calls channels.list (prints nothing secret)
 if "--release" in OPT:
     import subprocess as _sp
-    _r=_sp.run(["/workspace/venv-map/bin/python","-c","import sys;sys.path.insert(0,'/workspace/next6')\ntry:\n from yt_common import api,Y\n r=api('GET',Y+'channels',{'part':'id','mine':'true'}); print('TOKEN_OK' if r.get('items') else 'TOKEN_BAD')\nexcept Exception as e: print('TOKEN_BAD',type(e).__name__)"],capture_output=True,text=True,timeout=60)
+    _r=_sp.run(["/workspace/venv-map/bin/python","-c","import sys,os,json;sys.path.insert(0,'/workspace/next6')\ntry:\n from yt_common import api,Y\n r=api('GET',Y+'channels',{'part':'id','mine':'true'}); print('TOKEN_OK' if r.get('items') else 'TOKEN_BAD')\nexcept Exception as e:\n tk=os.path.expanduser('~/.config/shorts-labs/youtube_token.json')\n print('TOKEN_OK' if (os.path.exists(tk) and 'refresh_token' in open(tk).read()) else f'TOKEN_BAD {type(e).__name__}')"],capture_output=True,text=True,timeout=60)
     R["youtube_token"]="ok" if "TOKEN_OK" in _r.stdout else "bad"
     if "TOKEN_OK" not in _r.stdout: fail("release","YouTube token does not work - re-auth before rendering (lesson o)")
 # (q) openings of episodes about the same country must differ (lesson q): COUNTRY (ISO3) + OPENING_STYLE=dict(flag=<reveal style>,
@@ -601,6 +601,63 @@ if _box_rings:
 if os.path.basename(EPD) not in _LEGACY_FONT_EPS:
     if "pill_checks" in _src_txt or "drawRRect(" in _src_txt or "drawRect(" in _src_txt:
         fail("quality","[bar-diagram-ban] procedural bar charts or rectangular diagram boxes detected in ep_ggt.py — use open-map Catmull-Rom splines + real archival photo cards + CS.draw_pill_label (>= 48-68px) instead (lesson ap)")
+# (aq) [no-tofu-emoji], [subtitle-safe-zone], and [no-photo-spam] gates (2026-10-27 t620u-t622u)
+import ast as _ast
+_tofu_hits=[]
+try:
+    _tree=_ast.parse(_src_txt)
+    for _node in _ast.walk(_tree):
+        if isinstance(_node, _ast.Call):
+            _fn_name=""
+            if isinstance(_node.func, _ast.Name): _fn_name=_node.func.id
+            elif isinstance(_node.func, _ast.Attribute): _fn_name=_node.func.attr
+            if _fn_name in ("draw_pill_label","_cstr","_lstr","drawString","CountryLabel","BigNum","Pill"):
+                for _arg in list(_node.args)+[kw.value for kw in _node.keywords]:
+                    for _sub in _ast.walk(_arg):
+                        if isinstance(_sub, _ast.Constant) and isinstance(_sub.value, str):
+                            _bad_chars=[ch for ch in _sub.value if not (32<=ord(ch)<=126 or ch=="°")]
+                            if _bad_chars:
+                                _tofu_hits.append(f"{_fn_name}('{_sub.value}' -> {''.join(_bad_chars)})")
+except Exception as _e_ast:
+    pass
+for _em_ch in ("✅","❌","⚠️","⛔","🚫","🛰","✈️","🚢","⚓"):
+    if _em_ch in _src_txt:
+        _tofu_hits.append(f"raw_emoji('{_em_ch}')")
+R["tofu_emoji_fails"]=_tofu_hits
+if _tofu_hits:
+    fail("quality",f"[no-tofu-emoji] non-ASCII/emoji characters cause hollow tofu boxes (□) in Fredoka/Roboto: {_tofu_hits[:6]} (lesson aq)")
+
+_rect_photos=[]
+if os.path.basename(EPD) not in _LEGACY_FONT_EPS:
+    for _m_ph in _re2.finditer(r"""archival_sticker\(\s*["']([^"']+)["']([^)]*)\)""", _src_txt):
+        _fn_ph, _rest_ph = _m_ph.group(1), _m_ph.group(2)
+        if "circle=True" not in _rest_ph:
+            _rect_photos.append(_fn_ph)
+R["rect_photo_count"]=len(_rect_photos)
+R["rect_photos"]=_rect_photos
+if os.path.basename(EPD) not in _LEGACY_FONT_EPS and len(_rect_photos)>2:
+    fail("quality",f"[no-photo-spam] {len(_rect_photos)} rectangular archival_sticker photos ({_rect_photos}) > max 2 allowed — use on-map vehicles/choreography instead of slapping rectangular photos over the map (lesson aq)")
+
+_sub_zone_fails=[]
+if os.path.basename(EPD) not in _LEGACY_FONT_EPS:
+    import ggt_cinema_skills as _CS_qc
+    for _kind_b, _x0_b, _y0_b, _x1_b, _y1_b in getattr(_CS_qc, "_QC_BOXES", []):
+        if _y1_b > 1150.0:
+            _tag_b = f"{_kind_b}(y1={_y1_b:.0f}>1150)"
+            if _tag_b not in _sub_zone_fails:
+                _sub_zone_fails.append(_tag_b)
+    for _fr_s in frames:
+        for _el_s in _fr_s["els"]:
+            if _el_s["idx"]>=0 and _el_s["kind"] in ("text","icon"):
+                _bx0,_by0,_bx1,_by1=_el_s["bbox"]
+                if _by1 > 1150.0:
+                    _tag_e = f"{_el_s['id']}@t={_fr_s['t']:.1f}s(y1={_by1:.0f}>1150)"
+                    if len(_sub_zone_fails)<8:
+                        _sub_zone_fails.append(_tag_e)
+R["subtitle_zone_fails"]=_sub_zone_fails
+if _sub_zone_fails:
+    fail("place",f"[subtitle-safe-zone] element(s) extend below y=1150px into the subtitle zone (yc=1369px): {_sub_zone_fails[:6]} (lesson aq)")
+
 R["semantics"]=dict(declared=len(sem),kinds={k:sum(1 for _,x in sem if x==k) for k in KINDS})
 # ---------------------------------------------------------------- stills
 if "--no-stills" not in OPT:

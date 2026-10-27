@@ -1,14 +1,12 @@
-"""undersea-cables — GGT Open-Map, Real Archival Photography & Giant Pill-Badge Build v13.8 (2026-10-27 KST), ~58.5 s, Track 1: Global Bottleneck + Map.
-Rebuilt per User Feedback (t616u, Lesson AO/AP):
-1. ZERO 4-Point Trapezoidal Boxes, Bar Charts, or Clip-Art Ship Doodles:
-   - Deleted the 4-point trapezoidal boxes on Bab el-Mandeb (`BABEL_JAW_W/E`) and Hormuz (`HORMUZ_JAW_N/S`), replaced with open natural 65-point coastal curves (`ShorelineGlowFX`, `closed=False`) along the actual Djibouti/Yemen and Iran/Oman coastlines!
-   - Deleted the horizontal bar chart in `L02-L03` and deleted the 2D clip-art ship doodle in `L07-L08`!
-2. 100% @GeoGlobeTales Open-Map + Real Photography (410x265) + Giant Pill Badges (52-68 px):
-   - Beat 1 (L02-L03 Space <1% vs 99% Subsea Fiber): Over the wide Europe-Red Sea-Asia map, shows glowing subsea fiber trunk lines + Single Centered 410x265 Real Armored Subsea Fiber Cross-Section Photo (`subsea_cable_cross_section.jpg`) + Giant 56px Pill Badges `'SPACE SATS: < 1% ❌'` and `'99% SUBSEA FIBER ✅'`!
-   - Beat 2 (L04 Europe-to-Asia Red Sea Funnel): 7 curved subsea trunks funneling through Egypt and the Red Sea + `'EUROPE TO ASIA'` pill badge!
-   - Beat 3 (L05-L06 29 km Bab el-Mandeb & 17 Cables): Open natural Yemen/Djibouti coastal curves + 29 km laser caliper + 17 curved subsea fiber cables + official Google, Meta & AWS logos + `'17 SUBSEA CABLES'` pill badge!
-   - Beat 4 (L07-L08 2024 Cargo Ship Dragging Anchor & 4 Cables Cut): Curved seabed anchor scar severing 4 cables + Single Centered 410x265 Real Cargo Ship (`cargo_ship_real.jpg`) and Heavy Steel Anchor (`ship_anchor_real.jpg`) Photos + `'DRAGGING ANCHOR'` and `'4 CABLES CUT ❌'` pill badges!
-   - Beat 5 (L09 39 km Strait of Hormuz): Open natural Iran/Oman Musandam coastal curves + 7 curved Gulf fiber cables + 39 km caliper + `'39 KM HORMUZ STRAIT'` pill badge!"""
+"""undersea-cables — GGT On-Map Choreography & Selective Archival Build v13.9 (2026-10-27 KST), ~58.5 s, Track 1: Global Bottleneck + Map.
+Rebuilt per User Feedback (t620u-t624u, Lesson AQ):
+1. ZERO Tofu Emoji Boxes (□) & ZERO Subtitle Encroachment (all badges/elements strictly y <= 1060 px, well above subtitles at yc=1369 px!).
+2. True @GeoGlobeTales / `naro-space-center` On-Map Choreography (85% On-Map Vehicles/Cables + 1 Selective Real Photo):
+   - Beat 1 (L02-L03 Space <1% vs 99% Subsea Fiber): Over the wide Europe-Red Sea-Asia map, shows glowing subsea fiber trunk lines + stacked high-contrast pills `'SPACE SATS: < 1%'` (y=880) and `'99% SUBSEA FIBER'` (y=1000), then in L03 shows selective real Armored Subsea Fiber Cross-Section Photo (`subsea_cable_cross_section.jpg` at y=835) + `'ARMORED SEA FIBER'` pill at y=1015!
+   - Beat 2 (L04 Europe-to-Asia Red Sea Funnel): 7 curved subsea trunks funneling through Egypt and the Red Sea + `'EUROPE TO ASIA TRUNK'` pill at y=995!
+   - Beat 3 (L05-L06 29 km Bab el-Mandeb & 17 Cables): Open natural Yemen/Djibouti coastal curves + 29 km laser caliper + 17 curved subsea fiber cables + official Google, Meta & AWS logos at y=835 + `'GOOGLE - META - AWS'` pill at y=995!
+   - Beat 4 (L07-L08 2024 Cargo Ship Dragging Anchor & 4 Cables Cut — 100% On-Map Vehicle Choreography!): Animated top-down cargo ship (`CS.draw_cargo_ship_topdown` with container bays & white V-wake) drifting along the Red Sea channel dragging a red-hot anchor line (`CS.draw_anchor_hook`) across the subsea cables -> 4 cables violently snap with electric fault sparks + `'DRAGGING ANCHOR'` and `'4 CABLES SEVERED'` pills at y=995 (zero rectangular photos covering Bab el-Mandeb!).
+   - Beat 5 (L09 39 km Strait of Hormuz): Open natural Iran/Oman Musandam coastal curves + 7 curved Gulf fiber cables + 39 km caliper + `'GULF FIBER CHOKEPOINT'` pill at y=995!"""
 import sys,os,json,math,numpy as np
 sys.path.insert(0,"/workspace/next6/eng_test/geo_template")
 import ggt_fx as FX, ggt_sprites as GS, svg_art as SA, cinema_fx as CFX, ggt_cinema_skills as CS, usflag
@@ -123,7 +121,7 @@ SEGS=[
 ]
 cam=GM.EaseCam(U0,SEGS,loop=True)
 
-# ---------------------------------------------------------------- Clean GGT 1:1 Actors (Strict >= 48-68px Mobile Typography!)
+# ---------------------------------------------------------------- Clean GGT 1:1 On-Map Actors (Strict y <= 1060 px Subtitle-Safe!)
 def _sc(view,p): return gt.scr(view,*p)
 def _st(c,a_,wd,bl=0,cap=skia.Paint.kRound_Cap):
     q=PR.P(c,a_,stroke=wd,blur=bl) if bl else PR.P(c,a_,stroke=wd); q.setStrokeCap(cap); q.setStrokeJoin(skia.Paint.kRound_Join); return q
@@ -156,13 +154,13 @@ class ShorelineGlowFX(gt.Actor):
             CS.draw_progressive_path(cv,pa,u,col=col,core_w=6.0,glow_w=20.0,al=0.92*al,show_head=(u<0.98))
 
 class DistLine(gt.Actor):
-    """Giant-typography laser caliper (56 px distance + 48 px pill sub-label) with shore brackets and travelling beacons."""
+    """Giant-typography laser caliper (56 px distance + 46 px pill sub-label, clamped strictly above y=1060 px!)."""
     z=18; qc_kind="line"; wake=True
     def __init__(s,t0,t1,p,q,sub_lbl="29 KM NARROWS",fo=0.25,side=-1,**kw):
         super().__init__(t0,t1,**kw); s.tag=kw.get("tag",""); s.p=p; s.q=q; s.fo=fo; s.side=side; s.geo=(p,q); s.km=int(round(hav(p,q)))
         s.sub_lbl=sub_lbl
-        s.font=skia.Font(K._tf("Fredoka",700),56); s.txt=f"{s.km:,} km"
-        s.f_sub=GS._font("Fredoka",700,48)
+        s.font=skia.Font(K._tf("Fredoka",700),54); s.txt=f"{s.km:,} km"
+        s.f_sub=GS._font("Fredoka",700,44)
     def draw(s,cv,view,t):
         al=FX._env(t,s.t0,s.t1+s.fo,0.18,s.fo)
         if al<=0.01 or t<s.t0: return
@@ -182,21 +180,22 @@ class DistLine(gt.Actor):
             if ph<=u:
                 cv.drawCircle(x0+dx*ph,y0+dy*ph,9,PR.P((255,255,255),0.95*al))
         if u>0.40:
-            k=gt.clamp((u-0.40)/0.45); mx,my=(x0+x1)/2,(y0+y1)/2; oy=74*s.side
-            GS._cstr(cv,s.txt,mx,my+oy,s.font,(255,230,55),al*k,outline_w=12.0)
+            k=gt.clamp((u-0.40)/0.45); mx,my=(x0+x1)/2,(y0+y1)/2; oy=70*s.side
+            ly=min(915.0, float(my+oy))
+            GS._cstr(cv,s.txt,mx,ly,s.font,(255,230,55),al*k,outline_w=12.0)
             if s.sub_lbl:
-                CS.draw_pill_label(cv,s.sub_lbl,mx,my+oy+58,s.f_sub,(255,255,255),(10,18,34),(255,214,45),al=al*k,pad_x=24,pad_y=10)
+                CS.draw_pill_label(cv,s.sub_lbl,mx,ly+56,s.f_sub,(255,255,255),(10,18,34),(255,214,45),al=al*k,pad_x=22,pad_y=9)
 
 class SatelliteVsFiberFX(gt.Actor):
-    """Beat 1 (L01-L03): Open-Map Space <1% vs 99% Subsea Fiber (ZERO Bar Chart!):
+    """Beat 1 (L01-L03): Open-Map Space <1% vs 99% Subsea Fiber:
     - Draws glowing subsea trunk lines snaking from the Mediterranean through the Red Sea to the Indian Ocean.
-    - Stage 1 (L02): Pops Giant 56px Red Pill Badge `'SPACE SATS: < 1% ❌'` + `'99% SUBSEA FIBER ✅'`!
-    - Stage 2 (L03): Single Centered 410x265 Real Armored Subsea Fiber Cross-Section Photo (`subsea_cable_cross_section.jpg`) + `'ARMORED SEA FIBER ✅'` pill badge!"""
+    - Stage 1 (L02): Pops stacked high-contrast pills `'SPACE SATS: < 1%'` (y=880) and `'99% SUBSEA FIBER'` (y=1000)!
+    - Stage 2 (L03): Selective real Armored Subsea Fiber Cross-Section Photo (`subsea_cable_cross_section.jpg` at y=835) + `'ARMORED SEA FIBER'` pill at y=1015!"""
     z=15; qc_kind="region"; phenomenon=True; wake=True; key=True
     def __init__(s,t0,t1,t_l02,t_l03,fo=0.25,**kw):
         super().__init__(t0,t1,**kw); s.tag=kw.get("tag","sat_vs_fib"); s.t_l02=t_l02; s.t_l03=t_l03; s.fo=fo
-        s.im_cab=CS.archival_sticker("subsea_cable_cross_section.jpg", 410, 265, circle=False, rim_px=9)
-        s.f_hdr=GS._font("Fredoka",700,56)
+        s.im_cab=CS.archival_sticker("subsea_cable_cross_section.jpg", 350, 225, circle=False, rim_px=8)
+        s.f_hdr=GS._font("Fredoka",700,54)
         s.trunk=_catmull([
             (29.8, 32.8), (32.55, 29.97), (35.4, 26.3), (38.5, 20.5),
             (41.3, 15.6), (43.33, 12.61), (47.5, 12.4), (54.5, 14.2)
@@ -226,15 +225,15 @@ class SatelliteVsFiberFX(gt.Actor):
         dt2=t-s.t_l02
         dt3=t-s.t_l03
         if dt2<=0: return
-        bob=math.sin(dt*3.1)*5.5
+        bob=math.sin(dt*3.1)*5.0
         if dt3<=0:
             u2=GS._spring(dt2)
-            CS.draw_pill_label(cv,"SPACE SATS: < 1% ❌",W/2,1085+bob*0.4,s.f_hdr,(255,255,255),(195,28,32),(255,214,45),al=al*u2,pad_x=30,pad_y=14)
-            CS.draw_pill_label(cv,"99% SUBSEA FIBER ✅",W/2,1225-bob*0.4,s.f_hdr,(80,250,175),(10,22,38),(45,245,175),al=al*u2,pad_x=30,pad_y=14)
+            CS.draw_pill_label(cv,"SPACE SATS: < 1%",W/2,880+bob*0.4,s.f_hdr,(255,255,255),(195,28,32),(255,214,45),al=al*u2,pad_x=28,pad_y=12)
+            CS.draw_pill_label(cv,"99% SUBSEA FIBER",W/2,1000-bob*0.4,s.f_hdr,(80,250,175),(10,22,38),(45,245,175),al=al*u2,pad_x=28,pad_y=12)
         else:
             u3=GS._spring(dt3)
-            SA.draw_img(cv,s.im_cab,W/2,1055+bob,scale=u3*(1.0+0.02*math.sin(dt*3.6)),rot_deg=-2.0,al=al)
-            CS.draw_pill_label(cv,"ARMORED SEA FIBER ✅",W/2,1255+bob*0.4,s.f_hdr,(80,245,255),(10,20,38),(60,235,255),al=al*u3,pad_x=30,pad_y=12)
+            SA.draw_img(cv,s.im_cab,W/2,835+bob,scale=u3*(1.0+0.02*math.sin(dt*3.6)),rot_deg=-1.8,al=al)
+            CS.draw_pill_label(cv,"ARMORED SEA FIBER",W/2,1015+bob*0.4,s.f_hdr,(80,245,255),(10,20,38),(60,235,255),al=al*u3,pad_x=28,pad_y=12)
 
 class RedSeaFunnelFX(gt.Actor):
     """Beat 2 (L04): 7 Europe-to-Asia curved subsea trunk lines funneling through Suez and down the Red Sea trench to Bab el-Mandeb!"""
@@ -246,7 +245,7 @@ class RedSeaFunnelFX(gt.Actor):
             (36.8,23.8),(38.8,20.2),(41.2,16.0),(43.33,12.61),(46.2,12.1)
         ]
         s.wide_pts=[(32.55,29.97),(38.5,20.5),(43.33,12.61)]
-        s.f_hdr=GS._font("Fredoka",700,54)
+        s.f_hdr=GS._font("Fredoka",700,52)
     def screen_px(s,view,t): return 420.0
     def draw(s,cv,view,t):
         al=FX._env(t,s.t0,s.t1+s.fo,0.18,s.fo)
@@ -274,21 +273,21 @@ class RedSeaFunnelFX(gt.Actor):
                         pos,_=pt
                         cv.drawCircle(float(pos.x()),float(pos.y()),12,PR.P(col_l,0.9*al,blur=4))
                         cv.drawCircle(float(pos.x()),float(pos.y()),6,PR.P((255,255,255),al))
-        CS.draw_pill_label(cv,"EUROPE TO ASIA TRUNK",W/2,1215,s.f_hdr,(255,214,45),(10,18,34),(255,214,45),al=al*GS._spring(dt-0.25),pad_x=28,pad_y=12)
+        CS.draw_pill_label(cv,"EUROPE TO ASIA TRUNK",W/2,995,s.f_hdr,(255,214,45),(10,18,34),(255,214,45),al=al*GS._spring(dt-0.25),pad_x=28,pad_y=12)
 
 class BabCableBundleFX(gt.Actor):
     """Beat 3 (L05-L06 Bab el-Mandeb 17 Curved Subsea Cables):
     - Routes 17 distinct color-coded glowing fiber trunk lines organically along the curved deep-water shipping channel of Bab el-Mandeb (ZERO land crossing!).
-    - Sequentially pops official **Google**, **Meta**, and **AWS** logo cards + Giant 56px Pill Badge `'GOOGLE • META • AWS'`!"""
+    - Sequentially pops official **Google**, **Meta**, and **AWS** logo cards at y=835 + Giant 52px Pill Badge `'GOOGLE - META - AWS'` at y=995!"""
     z=16; qc_kind="region"; phenomenon=True; wake=True; key=True
-    callout_offset=(0, 235)
+    callout_offset=(0, 175)
     def __init__(s,t0,t1,t_l06,t_g,t_m,t_a,at,fo=0.25,**kw):
         super().__init__(t0,t1,**kw); s.tag=kw.get("tag","bundle17"); s.at=at; s.fo=fo
         s.t_l06=t_l06; s.t_g=t_g; s.t_m=t_m; s.t_a=t_a
-        s.im_g=CS.logo_card_sticker("google_logo.png", w=225, h=84, pad=10, rim_px=6)
-        s.im_m=CS.logo_card_sticker("meta_logo.png", w=225, h=84, pad=10, rim_px=6)
-        s.im_a=CS.logo_card_sticker("aws_logo.png", w=205, h=84, pad=10, rim_px=6)
-        s.f_hdr=GS._font("Fredoka",700,54)
+        s.im_g=CS.logo_card_sticker("google_logo.png", w=220, h=82, pad=10, rim_px=6)
+        s.im_m=CS.logo_card_sticker("meta_logo.png", w=220, h=82, pad=10, rim_px=6)
+        s.im_a=CS.logo_card_sticker("aws_logo.png", w=200, h=82, pad=10, rim_px=6)
+        s.f_hdr=GS._font("Fredoka",700,52)
     def screen_px(s,view,t): return 440.0
     def draw(s,cv,view,t):
         al=FX._env(t,s.t0,s.t1+s.fo,0.18,s.fo)
@@ -322,33 +321,34 @@ class BabCableBundleFX(gt.Actor):
                         cv.drawCircle(float(pos.x()),float(pos.y()),4.5 if is_hero else 3.2,PR.P((255,255,255),al))
 
         if dt6>0:
-            cx,cy=W/2,by+s.callout_offset[1]
+            cx=W/2
+            cy=min(840.0, float(by)+s.callout_offset[1])
             logos=[
-                (s.t_g, s.im_g, cx-255, cy, mid_anchors[min(3,len(mid_anchors)-1)], (60,235,255)),
+                (s.t_g, s.im_g, cx-250, cy, mid_anchors[min(3,len(mid_anchors)-1)], (60,235,255)),
                 (s.t_m, s.im_m, cx,     cy, mid_anchors[len(mid_anchors)//2],       (255,214,45)),
-                (s.t_a, s.im_a, cx+255, cy, mid_anchors[max(0,len(mid_anchors)-4)], (35,235,175)),
+                (s.t_a, s.im_a, cx+250, cy, mid_anchors[max(0,len(mid_anchors)-4)], (35,235,175)),
             ]
             for idx,(t_on,im_l,lx,ly,anc_pt,l_col) in enumerate(logos):
                 u_l=GS._spring(t-t_on)
                 if u_l>0.02:
-                    bob=math.sin(dt*3.1+idx)*5.5
+                    bob=math.sin(dt*3.1+idx)*5.0
                     cv.drawLine(lx,ly-38+bob,anc_pt[0],anc_pt[1],_st(l_col,0.72*al*u_l,3.5))
                     cv.drawCircle(anc_pt[0],anc_pt[1],8*u_l,PR.P(l_col,al))
                     SA.draw_img(cv,im_l,lx,ly+bob,scale=0.95*u_l*(1.0+0.02*math.sin(dt*3.6+idx)),rot_deg=math.cos(dt*2.2+idx)*1.8,al=al)
-            CS.draw_pill_label(cv,"GOOGLE • META • AWS",cx,cy+118,s.f_hdr,(80,245,255),(10,20,38),(60,235,255),al=al*GS._spring(dt6-0.15),pad_x=28,pad_y=12)
+            CS.draw_pill_label(cv,"GOOGLE - META - AWS",cx,cy+150,s.f_hdr,(80,245,255),(10,20,38),(60,235,255),al=al*GS._spring(dt6-0.15),pad_x=28,pad_y=12)
 
 class AnchorCutFX(gt.Actor):
-    """Beat 4 (L07-L08 2024 Red Sea Cargo Ship Dragging Anchor & 4 Cables Cut):
-    - ZERO 2D clip-art ship doodle!
-    - Stage 1 (`L07`): Curved seabed anchor furrow slicing across the 17-cable bundle + Single Centered 410x265 Real Heavy Steel Anchor Photo (`ship_anchor_real.jpg`) + `'DRAGGING ANCHOR'` pill badge!
-    - Stage 2 (`L08`): 4 cables violently snap with electric fault sparks + Single Centered 410x265 Real Cargo Ship Photo (`cargo_ship_real.jpg`) + `'4 CABLES CUT ❌'` pill badge!"""
-    z=18; qc_kind="region"; phenomenon=True; wake=True; key=True
-    callout_offset=(0, 235)
+    """Beat 4 (L07-L08 2024 Red Sea Cargo Ship Dragging Anchor & 4 Cables Cut — 100% On-Map Vehicle Choreography!):
+    - ZERO rectangular photos covering Bab el-Mandeb!
+    - Animates a top-down cargo ship (`CS.draw_cargo_ship_topdown` with container bays & white V-wake) drifting along the Red Sea channel while dragging a glowing red chain & steel anchor hook (`CS.draw_anchor_hook`) across the 11-cable bundle!
+    - Stage 1 (`L07`): Ship + dragging anchor slices toward the cables + `'DRAGGING ANCHOR'` pill at y=995!
+    - Stage 2 (`L08`): 4 cables violently snap with electric fault sparks, downstream segments go dark/dashed + `'4 CABLES SEVERED'` pill at y=995!"""
+    z=18; qc_kind="region"; phenomenon=True; vehicle=True; wake=True; key=True
+    callout_offset=(0, 175)
     def __init__(s,t0,t1,t_cut,at,fo=0.25,**kw):
         super().__init__(t0,t1,**kw); s.tag=kw.get("tag","anchor_cut"); s.at=at; s.t_cut=t_cut; s.fo=fo
-        s.im_an=CS.archival_sticker("ship_anchor_real.jpg", 410, 265, circle=False, rim_px=9)
-        s.im_sh=CS.archival_sticker("cargo_ship_real.jpg", 410, 265, circle=False, rim_px=9)
-        s.f_hdr=GS._font("Fredoka",700,56)
+        s.f_hdr=GS._font("Fredoka",700,54)
+        s.path=[(43.20,12.74),(43.27,12.69),(43.34,12.64),(43.41,12.60)]
     def screen_px(s,view,t): return 480.0
     def draw(s,cv,view,t):
         al=FX._env(t,s.t0,s.t1+s.fo,0.18,s.fo)
@@ -375,7 +375,7 @@ class AnchorCutFX(gt.Actor):
                     pos,_=pt
                     cv.drawCircle(float(pos.x()),float(pos.y()),6.0,PR.P((255,255,255),al))
             else:
-                gap_u=0.055*clamp(dt_c/0.45)
+                gap_u=0.065*clamp(dt_c/0.45)
                 seg1=skia.Path(); seg2=skia.Path()
                 pm.getSegment(0.0, float(L_p*(0.48-gap_u)), seg1, True)
                 pm.getSegment(float(L_p*(0.52+gap_u)), float(L_p), seg2, True)
@@ -389,37 +389,56 @@ class AnchorCutFX(gt.Actor):
                     pos_c,_=pt_c
                     cut_pts.append((float(pos_c.x()),float(pos_c.y())))
 
-        u_drag=GS._ee(clamp(dt/1.85))
-        drag_geo=[(43.22,12.56),(43.29,12.59),(43.36,12.63),(43.42,12.66)]
-        d_pts=[_sc(view,p) for p in _catmull(drag_geo,n_seg=6)]
+        u_drag=GS._ee(clamp(dt/2.20))
+        d_pts=[_sc(view,p) for p in _catmull(s.path,n_seg=6)]
         pa_d=skia.Path(); pa_d.moveTo(*d_pts[0])
         for q in d_pts[1:]: pa_d.lineTo(*q)
-        CS.draw_progressive_path(cv,pa_d,u_drag,col=(255,85,35),core_w=8.0,glow_w=26.0,al=al,show_head=True)
+        CS.draw_progressive_path(cv,pa_d,u_drag,col=(255,85,35),core_w=7.5,glow_w=24.0,al=al,show_head=False)
 
-        bob=math.sin(dt*3.1)*5.5
+        # Draw on-map top-down Cargo Ship + dragging anchor chain + steel anchor hook!
+        pm_d=skia.PathMeasure(pa_d,False); L_d=pm_d.getLength()
+        if L_d>10:
+            pt_sh=pm_d.getPosTan(float(L_d*u_drag))
+            pt_an=pm_d.getPosTan(float(L_d*max(0.0, u_drag-0.22)))
+            if pt_sh and pt_an:
+                pos_sh,tan_sh=pt_sh
+                pos_an,tan_an=pt_an
+                shx,shy=float(pos_sh.x()),float(pos_sh.y())
+                anx,any_=float(pos_an.x()),float(pos_an.y())
+                ang_sh=math.degrees(math.atan2(tan_sh.y(),tan_sh.x()))
+                # Dashed glowing anchor chain from stern to seabed anchor hook
+                d_ch=_st((255,214,45),0.95*al,5.5)
+                d_ch.setPathEffect(skia.DashPathEffect.Make([10,8],(-dt*45)%18))
+                cv.drawLine(shx,shy,anx,any_,d_ch)
+                CS.draw_anchor_hook(cv,anx,any_,ang_deg=ang_sh+90.0,scale=1.35,al=al)
+                CS.draw_cargo_ship_topdown(cv,shx,shy,ang_sh,t,scale=1.55,al=al,wake=True)
+
+        bob=math.sin(dt*3.1)*5.0
         if not is_cut:
             u_an=GS._spring(dt-0.18)
-            SA.draw_img(cv,s.im_an,W/2,1055+bob,scale=u_an*(1.0+0.02*math.sin(dt*3.6)),rot_deg=-2.0,al=al)
-            CS.draw_pill_label(cv,"DRAGGING ANCHOR",W/2,1255+bob*0.4,s.f_hdr,(255,214,45),(10,18,34),(255,214,45),al=al*u_an,pad_x=30,pad_y=12)
+            CS.draw_pill_label(cv,"DRAGGING ANCHOR",W/2,995+bob*0.4,s.f_hdr,(255,214,45),(10,18,34),(255,214,45),al=al*u_an,pad_x=28,pad_y=12)
         else:
-            for (fx,fy) in cut_pts:
-                cv.drawCircle(fx,fy,18,PR.P((255,60,40),0.88*al,blur=6))
-                cv.drawCircle(fx,fy,8,PR.P((255,255,200),al))
+            for idx_f,(fx,fy) in enumerate(cut_pts):
+                cv.drawCircle(fx,fy,22,PR.P((255,60,40),0.88*al,blur=7))
+                cv.drawCircle(fx,fy,9,PR.P((255,255,200),al))
+                for k_sp in range(4):
+                    ang_sp=dt_c*8.0 + idx_f*1.1 + k_sp*1.57
+                    r_sp=16.0 + 18.0*((dt_c*3.5+k_sp*0.25)%1.0)
+                    cv.drawLine(fx,fy,fx+math.cos(ang_sp)*r_sp,fy+math.sin(ang_sp)*r_sp,_st((255,230,80),0.9*al,3.2))
             for i in range(2):
                 ph=(dt_c*1.25+i*0.5)%1.0
                 cv.drawCircle(bx,by,24+155*ph,_st((255,45,42),0.85*al*(1-ph),6.0))
             u_st=GS._spring(dt_c)
-            SA.draw_img(cv,s.im_sh,W/2,1055+bob,scale=u_st*(1.0+0.02*math.cos(dt*3.5)),rot_deg=2.0,al=al)
-            CS.draw_pill_label(cv,"4 CABLES CUT ❌",W/2,1255+bob*0.4,s.f_hdr,(255,255,255),(195,28,32),(255,214,45),al=al*u_st,pad_x=30,pad_y=12)
+            CS.draw_pill_label(cv,"4 CABLES SEVERED",W/2,995+bob*0.4,s.f_hdr,(255,255,255),(195,28,32),(255,214,45),al=al*u_st,pad_x=28,pad_y=12)
 
 class HormuzBundleFX(gt.Actor):
     """Beat 5 (L09 Strait of Hormuz):
     - Routes 7 subsea fiber cables along the real curved inverted-V deep-water channel around Oman's Musandam Peninsula (ZERO lines crossing dry land!).
-    - Shows rotating sniper target reticle + Giant 54px Pill Badge `'GULF FIBER BUNDLE'`!"""
+    - Shows rotating sniper target reticle + Giant 52px Pill Badge `'GULF FIBER CHOKEPOINT'` at y=995!"""
     z=15; qc_kind="region"; phenomenon=False; wake=True; key=True
     def __init__(s,t0,t1,at,fo=0.25,**kw):
         super().__init__(t0,t1,**kw); s.tag=kw.get("tag","hormuz_fx"); s.at=at; s.fo=fo
-        s.f_hdr=GS._font("Fredoka",700,54)
+        s.f_hdr=GS._font("Fredoka",700,52)
     def screen_px(s,view,t): return 420.0
     def draw(s,cv,view,t):
         al=FX._env(t,s.t0,s.t1+s.fo,0.18,s.fo)
@@ -444,12 +463,12 @@ class HormuzBundleFX(gt.Actor):
                             cv.drawCircle(float(pos.x()),float(pos.y()),9.5 if is_mid else 7.0,PR.P(col_c,0.9*al,blur=4))
                             cv.drawCircle(float(pos.x()),float(pos.y()),4.8 if is_mid else 3.5,PR.P((255,255,255),al))
 
-        CS.draw_pill_label(cv,"GULF FIBER BUNDLE",W/2,1215,s.f_hdr,(80,245,255),(10,20,38),(60,235,255),al=al*GS._spring(dt-0.25),pad_x=28,pad_y=12)
+        CS.draw_pill_label(cv,"GULF FIBER CHOKEPOINT",W/2,995,s.f_hdr,(80,245,255),(10,20,38),(60,235,255),al=al*GS._spring(dt-0.25),pad_x=28,pad_y=12)
         CS.draw_sniper_reticle(cv,bx,by,r=88.0*GS._spring(dt)*(1.0+0.05*math.sin(dt*4.0)),al=al,col=(255,48,42),rot_deg=dt*48.0)
 
 class DualStraitPayoffFX(gt.Actor):
     """L10 Wide Middle East Dual-Chokepoint Payoff:
-    Connects both Red Sea (Bab el-Mandeb 29 km) and Persian Gulf (Strait of Hormuz 39 km) subsea corridors with synchronized twin sniper reticles and giant pill banner!"""
+    Connects both Red Sea (Bab el-Mandeb 29 km) and Persian Gulf (Strait of Hormuz 39 km) subsea corridors with synchronized twin sniper reticles and giant pill banner at y=995!"""
     z=15; qc_kind="region"; phenomenon=False; wake=True; key=False
     def __init__(s,t0,t1,fo=0.25,**kw):
         super().__init__(t0,t1,**kw); s.tag=kw.get("tag","dual_payoff"); s.fo=fo
@@ -470,7 +489,7 @@ class DualStraitPayoffFX(gt.Actor):
         bx2,by2=_sc(view,HORMUZ)
         CS.draw_sniper_reticle(cv,bx1,by1,r=62.0*u,al=al,col=(255,48,42),rot_deg=dt*45.0)
         CS.draw_sniper_reticle(cv,bx2,by2,r=62.0*u,al=al,col=(255,48,42),rot_deg=-dt*45.0)
-        CS.draw_pill_label(cv,"29 KM & 39 KM STRAITS",W/2,1185,s.f_hdr,(255,214,45),(10,18,34),(255,214,45),al=al*u,pad_x=28,pad_y=12)
+        CS.draw_pill_label(cv,"29 KM & 39 KM STRAITS",W/2,995,s.f_hdr,(255,214,45),(10,18,34),(255,214,45),al=al*u,pad_x=28,pad_y=12)
 
 # ---------------------------------------------------------------- actors
 A=[]; YEL=(255,214,40); ORG=(255,165,45); RED=(235,65,50); CYAN=(60,235,255)

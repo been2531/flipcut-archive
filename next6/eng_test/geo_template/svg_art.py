@@ -87,6 +87,11 @@ def _diecut_sticker(img_2x, target_w, target_h, rim_px=7, shadow_blur=7.0):
 def draw_img(cv, im, cx, cy, scale=1.0, rot_deg=0.0, al=1.0):
     if im is None or al <= 0.01 or scale <= 0.01:
         return
+    import sys as _sys
+    _cs = _sys.modules.get("ggt_cinema_skills")
+    if _cs is not None and hasattr(_cs, "_QC_BOXES"):
+        _hw, _hh = 0.5 * im.width() * float(scale), 0.5 * im.height() * float(scale)
+        _cs._QC_BOXES.append(("img", float(cx - _hw), float(cy - _hh), float(cx + _hw), float(cy + _hh)))
     cv.save()
     cv.translate(float(cx), float(cy))
     if abs(rot_deg) > 0.01:

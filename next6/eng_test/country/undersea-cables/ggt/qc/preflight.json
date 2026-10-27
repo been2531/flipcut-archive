@@ -185,18 +185,24 @@
   "mp4_frame0_embedded": true
  },
  "font_floor": {
-  "min_px": 48,
+  "min_px": 44,
   "below_34px": []
  },
  "polygon_box_fails": [],
+ "tofu_emoji_fails": [],
+ "rect_photo_count": 1,
+ "rect_photos": [
+  "subsea_cable_cross_section.jpg"
+ ],
+ "subtitle_zone_fails": [],
  "semantics": {
   "declared": 10,
   "kinds": {
-   "label": 7,
-   "graphic": 0,
-   "prop": 0,
+   "badge": 0,
    "number": 3,
-   "badge": 0
+   "prop": 0,
+   "graphic": 0,
+   "label": 7
   }
  },
  "fails": []

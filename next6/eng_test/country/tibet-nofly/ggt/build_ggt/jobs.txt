@@ -1,6 +1,9 @@
-0 284 /workspace/next6/eng_test/country/tibet-nofly/ggt/build_ggt/parts/p00.mp4
-284 569 /workspace/next6/eng_test/country/tibet-nofly/ggt/build_ggt/parts/p01.mp4
-569 853 /workspace/next6/eng_test/country/tibet-nofly/ggt/build_ggt/parts/p02.mp4
-853 1137 /workspace/next6/eng_test/country/tibet-nofly/ggt/build_ggt/parts/p03.mp4
-1137 1422 /workspace/next6/eng_test/country/tibet-nofly/ggt/build_ggt/parts/p04.mp4
-1422 1706 /workspace/next6/eng_test/country/tibet-nofly/ggt/build_ggt/parts/p05.mp4
+0 190 /workspace/next6/eng_test/country/tibet-nofly/ggt/build_ggt/parts/p00.mp4
+190 379 /workspace/next6/eng_test/country/tibet-nofly/ggt/build_ggt/parts/p01.mp4
+379 569 /workspace/next6/eng_test/country/tibet-nofly/ggt/build_ggt/parts/p02.mp4
+569 758 /workspace/next6/eng_test/country/tibet-nofly/ggt/build_ggt/parts/p03.mp4
+758 948 /workspace/next6/eng_test/country/tibet-nofly/ggt/build_ggt/parts/p04.mp4
+948 1137 /workspace/next6/eng_test/country/tibet-nofly/ggt/build_ggt/parts/p05.mp4
+1137 1327 /workspace/next6/eng_test/country/tibet-nofly/ggt/build_ggt/parts/p06.mp4
+1327 1516 /workspace/next6/eng_test/country/tibet-nofly/ggt/build_ggt/parts/p07.mp4
+1516 1706 /workspace/next6/eng_test/country/tibet-nofly/ggt/build_ggt/parts/p08.mp4

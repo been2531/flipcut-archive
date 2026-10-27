@@ -157,7 +157,7 @@ class DistLine(gt.Actor):
 class BridgeEliminationFX(gt.Actor):
     """Beat 1 (L02-L03):
     - Stage 1 (L02): Spain & Morocco flag badges on both shores + real Strait of Gibraltar aerial photo medallion!
-    - Stage 2 (L03): Naro-style red dashed hypothetical bridge line attempts to cross the 14 km gap -> slammed with a pulsing crimson ❌ + 'BRIDGE BLOCKED ❌' pill badge!"""
+    - Stage 2 (L03): Naro-style red dashed hypothetical bridge line attempts to cross the 14 km gap -> slammed with a pulsing crimson + 'BRIDGE BLOCKED' pill badge!"""
     z=16; qc_kind="region"; phenomenon=False; wake=True; key=True
     def __init__(s,t0,t1,t_l03,fo=0.25,**kw):
         super().__init__(t0,t1,**kw); s.tag=kw.get("tag","bridge_elim"); s.t_l03=t_l03; s.fo=fo
@@ -196,7 +196,7 @@ class BridgeEliminationFX(gt.Actor):
                 r_x=44.0*u_x*(1.0+0.06*math.sin(dt3*6.0))
                 for c_,wd in (((255,255,255),22.0),((235,38,38),13.0)):
                     q=_st(c_,al,wd); cv.drawLine(cx_m-r_x,cy_m-r_x,cx_m+r_x,cy_m+r_x,q); cv.drawLine(cx_m-r_x,cy_m+r_x,cx_m+r_x,cy_m-r_x,q)
-                CS.draw_pill_label(cv,"WHY NO BRIDGE?",755,1115,s.f_hdr,(255,255,255),(195,28,32),(255,255,255),al=al*u_x,pad_x=26,pad_y=12)
+                CS.draw_pill_label(cv,"WHY NO BRIDGE?",755,995,s.f_hdr,(255,255,255),(195,28,32),(255,255,255),al=al*u_x,pad_x=26,pad_y=12)
                 CS.draw_pill_label(cv,"2X SHORTER!",755,1215,s.f_sub,(255,214,45),(10,18,34),(255,214,45),al=al*u_x,pad_x=24,pad_y=10)
 
 class GibraltarAbyssProfileFX(gt.Actor):
@@ -224,7 +224,7 @@ class GibraltarAbyssProfileFX(gt.Actor):
         cv.drawPath(pa_t,_st((235,32,32),0.36*al*u_tr,78.0,20))
         CS.draw_progressive_path(cv,pa_t,u_tr,col=(255,65,55),core_w=9.0,glow_w=30.0,al=al,show_head=(u_tr<0.98))
         mx,my=t_pts[len(t_pts)//2]
-        GS._cstr(cv,"900m DEEP ABYSS ❌",W/2,my-85,s.f_big,(255,95,85),al*GS._spring(dt-0.12),outline_w=14.0)
+        GS._cstr(cv,"900m DEEP ABYSS",W/2,my-85,s.f_big,(255,95,85),al*GS._spring(dt-0.12),outline_w=14.0)
 
         # Stage 2 (L05): Large 410x265 Real Burj Khalifa Dubai Photo + Two-Way Ocean Current Splines + Giant 60-66px Text!
         dt5=t-s.t_l05
@@ -285,11 +285,11 @@ class ShippingFaultBlockFX(gt.Actor):
                 jit=12.0*math.sin(i*2.1+dt*12.0)
                 pa_f.lineTo(qx,qy+jit)
             CS.draw_progressive_path(cv,pa_f,u_f,col=(255,50,45),core_w=6.0,glow_w=22.0,al=al,show_head=True)
-            CS.draw_pill_label(cv,"FLOATING BRIDGE ❌",W/2,1115,s.f_hdr,(255,255,255),(195,28,32),(255,255,255),al=al*u_f,pad_x=28,pad_y=12)
+            CS.draw_pill_label(cv,"FLOATING BRIDGE",W/2,995,s.f_hdr,(255,255,255),(195,28,32),(255,255,255),al=al*u_f,pad_x=28,pad_y=12)
             CS.draw_pill_label(cv,"300 SHIPS + FAULT LINE",W/2,1218,s.f_sub,(255,214,45),(10,18,34),(255,214,45),al=al*u_f,pad_x=24,pad_y=10)
 
 class TangierRailTunnelFX(gt.Actor):
-    """Beat 4 (L07-L08): ✅ THE ONLY PATH — 300 m Camarinal Sill & 38 km Subsea Rail Tunnel!
+    """Beat 4 (L07-L08): THE ONLY PATH — 300 m Camarinal Sill & 38 km Subsea Rail Tunnel!
     - ZERO cyan parallelogram box! Draws a smooth curved bathymetric ridge band along `TUNNEL_SPINE` + twin-bore high-speed rail tunnel lines + real Spanish AVE High-Speed Train photo!"""
     z=18; qc_kind="region"; phenomenon=True; wake=True; key=True
     def __init__(s,t0,t1,t_l08,fo=0.25,**kw):
@@ -311,7 +311,7 @@ class TangierRailTunnelFX(gt.Actor):
         cv.drawPath(pa_t,_st((45,245,175),0.28*al*u_sill,68.0,18))
         CS.draw_progressive_path(cv,pa_t,u_sill,col=(45,245,175),core_w=6.0,glow_w=22.0,al=0.85*al,show_head=(u_sill<0.98))
         sx,sy=_sc(view,SILL_MID)
-        CS.draw_pill_label(cv,"300m SHALLOW SILL ✅",clamp(sx,300,W-300),clamp(sy-95,430,780),s.f_sub,(80,250,175),(10,22,38),(45,245,175),al=al*GS._spring(dt-0.15),pad_x=26,pad_y=10)
+        CS.draw_pill_label(cv,"300m SHALLOW SILL",clamp(sx,300,W-300),clamp(sy-95,430,780),s.f_sub,(80,250,175),(10,22,38),(45,245,175),al=al*GS._spring(dt-0.15),pad_x=26,pad_y=10)
 
         # Stage 2 (L08): Twin-bore 38 km subsea rail tunnel + travelling train pulses + AVE photo
         dt8=t-s.t_l08
@@ -332,10 +332,10 @@ class TangierRailTunnelFX(gt.Actor):
             u_ph=GS._spring(dt8-0.20)
             bob=math.sin(dt*3.2)*5.5
             SA.draw_img(cv,s.im_tr,W/2,1110+bob,scale=u_ph*(1.0+0.02*math.sin(dt*3.6)),rot_deg=-2.0+math.cos(dt*2.4)*1.5,al=al)
-            CS.draw_pill_label(cv,"38 KM RAIL TUNNEL ✅",W/2,1255+bob*0.4,s.f_hdr,(80,250,175),(10,22,38),(45,245,175),al=al*u_ph,pad_x=28,pad_y=10)
+            CS.draw_pill_label(cv,"38 KM RAIL TUNNEL",W/2,995+bob*0.4,s.f_hdr,(80,250,175),(10,22,38),(45,245,175),al=al*u_ph,pad_x=28,pad_y=10)
 
 class GibraltarPayoffFX(gt.Actor):
-    """L09 Wide Spain-Morocco Payoff comparing 14 km / 900 m Abyss ❌ vs 38 km Rail Tunnel ✅."""
+    """L09 Wide Spain-Morocco Payoff comparing 14 km / 900 m Abyss vs 38 km Rail Tunnel."""
     z=15; qc_kind="region"; phenomenon=False; wake=True; key=False
     def __init__(s,t0,t1,fo=0.25,**kw):
         super().__init__(t0,t1,**kw); s.tag=kw.get("tag","gib_payoff"); s.fo=fo
