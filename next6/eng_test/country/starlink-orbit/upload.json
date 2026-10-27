@@ -1,21 +1,21 @@
 {
- "id": "m7HOPOjUIOQ",
- "replaced_id": "PZ1INWY2iUI",
- "url": "https://youtube.com/shorts/m7HOPOjUIOQ",
+ "id": "3vJ54xyxg70",
+ "replaced_id": "m7HOPOjUIOQ",
+ "url": "https://youtube.com/shorts/3vJ54xyxg70",
  "file": "/workspace/next6/eng_test/country/starlink-orbit/starlink-orbit.mp4",
- "publishAt": "2026-10-29T09:00:00Z",
- "publishAt_kst": "2026-10-29 18:00 KST",
- "title": "Why SpaceX Put 7,000 Satellites Just 550 km Above Earth 🛰️",
- "uploaded": "2026-10-27T18:19:49.902534+09:00",
+ "publishAt": "2026-11-01T09:00:00Z",
+ "publishAt_kst": "2026-11-01 18:00 KST",
+ "title": "Why SpaceX Launches 7,000 Satellites 65x Closer to Earth 🚀",
+ "uploaded": "2026-10-27T20:59:29.323546+09:00",
  "status": "uploaded_scheduled",
  "doNotUpload": false,
- "version": "v13.8",
- "caption": "AUieDaZ58eLHlZm5rbnRXH97wYl15Yymmf4utSwoDY5vqmGWSV7A7ZCX",
+ "version": "v14.1",
+ "caption": "AUieDabysCtEGvl73uYM2VwMyTMY4g8Z8t91L8uT0p7mpil261y75RIo",
  "thumbnail": {
   "file": "/workspace/next6/eng_test/country/starlink-orbit/thumb/thumb_starlink-orbit.jpg",
   "note": "Frame 0 baked into MP4; set vertical custom thumb via YouTube Studio web (/video/<id>/edit)"
  },
- "playlistItem": "UExQaWVhdlV1TEJFby5EQUE1NTFDRjcwMDg0NEMz",
+ "playlistItem": "UExQaWVhdlV1TEJFby45RTgxNDRBMzUwRjQ0MDhC",
  "playlistId": "PLPieavUuLBEo",
  "verify": {
   "loc_keys": [
@@ -45,9 +45,9 @@
    "zh-Hans",
    "zh-Hant"
   ],
-  "title_live": "Why SpaceX Put 7,000 Satellites Just 550 km Above Earth 🛰️",
+  "title_live": "Why SpaceX Launches 7,000 Satellites 65x Closer to Earth 🚀",
   "privacy": "private",
-  "publishAt": "2026-10-29T09:00:00Z",
+  "publishAt": "2026-11-01T09:00:00Z",
   "madeForKids": false,
   "selfDeclaredMadeForKids": false,
   "synthetic": true,
