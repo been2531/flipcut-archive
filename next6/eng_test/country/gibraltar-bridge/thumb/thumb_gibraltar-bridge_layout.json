@@ -1,0 +1,36 @@
+{
+ "grid_crop": [
+  52,
+  152,
+  1028,
+  1768
+ ],
+ "safe_box": [
+  110,
+  220,
+  970,
+  1540
+ ],
+ "elements": [
+  {
+   "kind": "headline",
+   "text": "14 KM GAP / ZERO BRIDGES",
+   "bbox": [
+    146,
+    235,
+    952,
+    552
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Gibraltar",
+   "bbox": [
+    177,
+    628,
+    478,
+    713
+   ]
+  }
+ ]
+}

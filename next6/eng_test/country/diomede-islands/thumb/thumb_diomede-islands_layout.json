@@ -1,0 +1,36 @@
+{
+ "grid_crop": [
+  52,
+  152,
+  1028,
+  1768
+ ],
+ "safe_box": [
+  110,
+  220,
+  970,
+  1540
+ ],
+ "elements": [
+  {
+   "kind": "headline",
+   "text": "US TO RUSSIA / 3.8 KM APART",
+   "bbox": [
+    134,
+    236,
+    945,
+    523
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Diomede Islands",
+   "bbox": [
+    131,
+    618,
+    614,
+    718
+   ]
+  }
+ ]
+}

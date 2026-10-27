@@ -94,11 +94,11 @@
  "weather_fx": [],
  "track": "geo",
  "key_px": {
-  "SatelliteVsFiberFX#sat_vs_fib": 380.0,
-  "RedSeaFunnelFX#funnel": 380.0,
-  "BabCableBundleFX#bundle17": 410.0,
-  "AnchorCutFX#anchor_cut": 400.0,
-  "HormuzBundleFX#hormuz_fx": 390.0
+  "SatelliteVsFiberFX#sat_vs_fib": 480.0,
+  "RedSeaFunnelFX#funnel": 420.0,
+  "BabCableBundleFX#bundle17": 440.0,
+  "AnchorCutFX#anchor_cut": 480.0,
+  "HormuzBundleFX#hormuz_fx": 420.0
  },
  "empty_beat": {
   "longest_s": 0,
@@ -184,14 +184,19 @@
   "file": "/workspace/next6/eng_test/country/undersea-cables/thumb/thumb_undersea-cables.jpg",
   "mp4_frame0_embedded": true
  },
+ "font_floor": {
+  "min_px": 48,
+  "below_34px": []
+ },
+ "polygon_box_fails": [],
  "semantics": {
   "declared": 10,
   "kinds": {
-   "badge": 0,
-   "number": 3,
    "label": 7,
    "graphic": 0,
-   "prop": 0
+   "prop": 0,
+   "number": 3,
+   "badge": 0
   }
  },
  "fails": []

@@ -1,0 +1,170 @@
+{
+ "plan": {
+  "total": 56.552,
+  "first_word": 0.02,
+  "wpm": 144,
+  "tail": 2.0,
+  "lines": 9,
+  "words": 131
+ },
+ "camera": {
+  "longest_still_s": 38.17,
+  "still_end_t": 49.13,
+  "moving_frac": 0.04,
+  "closest_km": 13.5,
+  "widest_km": 430.0,
+  "max_zoom_v": 6.43,
+  "loop_view_diff": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "layer_gaps": 0,
+  "gap_t": [],
+  "hold_zoom_fails": [],
+  "wide_viewport_fails": [],
+  "glide_fails": [],
+  "cover_ok": [
+   "bering10_hr",
+   "bering7_hr",
+   "diom13_hr"
+  ],
+  "partial_plate_edges": 0,
+  "ballistic_fails": []
+ },
+ "living_motion_fails": [],
+ "pill_fit_fails": [],
+ "clouds": {
+  "world4": 20.14,
+  "bering7_hr": 0.0,
+  "bering10_hr": 0.0
+ },
+ "sharpness": {
+  "diom13_hr": {
+   "z": 13,
+   "lap_var_p85": 1.1,
+   "edge_grad_p85": 0.07
+  }
+ },
+ "weather_fx": [],
+ "track": "geo",
+ "key_px": {
+  "BeringStraitWideFX#bering_wide": 380.0,
+  "DiomedePinchFX#diom_pinch": 480.0,
+  "WinterIceBridgeBlockFX#ice_bridge": 460.0,
+  "DateLineTimeTravelFX#dateline_fx": 520.0
+ },
+ "empty_beat": {
+  "longest_s": 0,
+  "end_t": 0
+ },
+ "deep_ocean_still": {
+  "longest_s": 0,
+  "end_t": 0
+ },
+ "youtube_token": "ok",
+ "opening": [
+  [
+   "nvidia-story",
+   {
+    "center": 3.665,
+    "logk": 1.855,
+    "same_zoom": true,
+    "pan_diff": 180.0
+   }
+  ],
+  [
+   "ai-story",
+   {
+    "center": 5.724,
+    "logk": 1.568,
+    "same_zoom": true,
+    "pan_diff": 180.0
+   }
+  ],
+  [
+   "unabomber-mystery",
+   {
+    "center": 4.647,
+    "logk": 1.508,
+    "same_zoom": true,
+    "pan_diff": 180.0
+   }
+  ]
+ ],
+ "layout": {
+  "frames": 565,
+  "layout_flags": 0,
+  "icon_share": 0.456,
+  "icon_secs": "........................xxxxxxxxxxxxxxxxxxxxxxxxxx.......",
+  "groups_per_10s": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "max_props": 0,
+  "d_on_median": 0.04,
+  "labels": [
+   [
+    "BERING STRAIT",
+    -1.0,
+    1.4
+   ],
+   [
+    "Alaska",
+    6.63,
+    9.79
+   ],
+   [
+    "Russia",
+    7.3,
+    9.79
+   ],
+   [
+    "BERING STRAIT",
+    55.3,
+    57.55
+   ]
+  ]
+ },
+ "icon_words": [],
+ "icon_families": [],
+ "thumb": {
+  "plan": {
+   "text": [
+    "US TO RUSSIA",
+    "3.8 KM APART"
+   ],
+   "hero": "DiomedePinchFX + 3.8 km channel caliper + International Date Line",
+   "t": null,
+   "view": [
+    -168.985,
+    65.755,
+    14.2
+   ],
+   "label": "Diomede Islands",
+   "why": "title: Why the US and Russia Are Only 3.8 km Apart at These Two Tiny Islands"
+  },
+  "file": "/workspace/next6/eng_test/country/diomede-islands/thumb/thumb_diomede-islands.jpg",
+  "mp4_frame0_embedded": true
+ },
+ "font_floor": {
+  "min_px": 52,
+  "below_34px": []
+ },
+ "polygon_box_fails": [],
+ "semantics": {
+  "declared": 5,
+  "kinds": {
+   "label": 4,
+   "badge": 0,
+   "graphic": 0,
+   "prop": 0,
+   "number": 1
+  }
+ },
+ "fails": []
+}

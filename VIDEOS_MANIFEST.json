@@ -252,6 +252,86 @@
    "youtube_url": null
   },
   {
+   "path": "next6/eng_test/research1021/new_refs/-gSX7VYD9oA.mp4",
+   "size": 4107385,
+   "youtube_url": "https://www.youtube.com/shorts/-gSX7VYD9oA"
+  },
+  {
+   "path": "next6/eng_test/research1021/new_refs/-ln_AOjZKWs.mp4",
+   "size": 5327650,
+   "youtube_url": "https://www.youtube.com/shorts/-ln_AOjZKWs"
+  },
+  {
+   "path": "next6/eng_test/research1021/new_refs/0EOyWgiKrzM.mp4",
+   "size": 4621552,
+   "youtube_url": "https://www.youtube.com/shorts/0EOyWgiKrzM"
+  },
+  {
+   "path": "next6/eng_test/research1021/new_refs/15-CJpriMYg.mp4",
+   "size": 4417465,
+   "youtube_url": "https://www.youtube.com/shorts/15-CJpriMYg"
+  },
+  {
+   "path": "next6/eng_test/research1021/new_refs/6-MSOANUAWQ.mp4",
+   "size": 4718300,
+   "youtube_url": "https://www.youtube.com/shorts/6-MSOANUAWQ"
+  },
+  {
+   "path": "next6/eng_test/research1021/new_refs/BmNSUb8HxCA.mp4",
+   "size": 7510165,
+   "youtube_url": "https://www.youtube.com/shorts/BmNSUb8HxCA"
+  },
+  {
+   "path": "next6/eng_test/research1021/new_refs/D_vFH6eKcsw.mp4",
+   "size": 5830573,
+   "youtube_url": "https://www.youtube.com/shorts/D_vFH6eKcsw"
+  },
+  {
+   "path": "next6/eng_test/research1021/new_refs/NCkQ9WDCftM.mp4",
+   "size": 5172214,
+   "youtube_url": "https://www.youtube.com/shorts/NCkQ9WDCftM"
+  },
+  {
+   "path": "next6/eng_test/research1021/new_refs/_t8ujQL3xnY.mp4",
+   "size": 5529701,
+   "youtube_url": "https://www.youtube.com/shorts/_t8ujQL3xnY"
+  },
+  {
+   "path": "next6/eng_test/research1021/new_refs/b4LUewGSPJQ.mp4",
+   "size": 6405425,
+   "youtube_url": "https://www.youtube.com/shorts/b4LUewGSPJQ"
+  },
+  {
+   "path": "next6/eng_test/research1021/new_refs/bLk2dEvKzTs.mp4",
+   "size": 5259019,
+   "youtube_url": "https://www.youtube.com/shorts/bLk2dEvKzTs"
+  },
+  {
+   "path": "next6/eng_test/research1021/new_refs/iZS0b9U9UPs.mp4",
+   "size": 5805180,
+   "youtube_url": "https://www.youtube.com/shorts/iZS0b9U9UPs"
+  },
+  {
+   "path": "next6/eng_test/research1021/new_refs/ref_2305/PPe8yNfztYc.mp4",
+   "size": 4121278,
+   "youtube_url": "https://www.youtube.com/shorts/PPe8yNfztYc"
+  },
+  {
+   "path": "next6/eng_test/research1021/new_refs/ref_2305/oGrW_SVy-UI.mp4",
+   "size": 7875772,
+   "youtube_url": "https://www.youtube.com/shorts/oGrW_SVy-UI"
+  },
+  {
+   "path": "next6/eng_test/research1021/new_refs/uZiBwwJvEzs.mp4",
+   "size": 3841711,
+   "youtube_url": "https://www.youtube.com/shorts/uZiBwwJvEzs"
+  },
+  {
+   "path": "next6/eng_test/research1021/new_refs/zsh8aoGtOr0.mp4",
+   "size": 5704139,
+   "youtube_url": "https://www.youtube.com/shorts/zsh8aoGtOr0"
+  },
+  {
    "path": "next6/eng_test/research1021/ref_9fDvCtga7fA/ref.mp4",
    "size": 4468656,
    "youtube_url": null
@@ -542,7 +622,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-26T15:51:29",
+ "updated": "2026-10-27T18:57:53",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -582,12 +662,12 @@
   },
   "next6/eng_test/country/ai-story/ai-story.mp4": {
    "asset": "next6__eng_test__country__ai-story__ai-story.mp4",
-   "mtime": "2026-10-26T13:12:12",
+   "mtime": "2026-10-27T04:10:08",
    "path": "next6/eng_test/country/ai-story/ai-story.mp4",
-   "sha256": "18b1edae0010d3b525f42f0bf01ac7cb94c1eb972c657ba1e4d011ea6109709e",
-   "size": 132850240,
-   "tag": "videos-20261026",
-   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261026/next6__eng_test__country__ai-story__ai-story.mp4"
+   "sha256": "fa3b7b7755f81d3262e4d78803838d8293aefe3c0f26172e37a5a416e8d05c83",
+   "size": 189720677,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__country__ai-story__ai-story.mp4"
   },
   "next6/eng_test/country/ai-story/ggt/ai-story.mp4": {
    "asset": "next6__eng_test__country__ai-story__ai-story.mp4",
@@ -607,6 +687,24 @@
    "size": 16005225,
    "tag": "videos-20261026",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261026/next6__eng_test__country__ai-story__ggt__qc__ai-story_preview720.mp4"
+  },
+  "next6/eng_test/country/diomede-islands/diomede-islands.mp4": {
+   "asset": "next6__eng_test__country__diomede-islands__diomede-islands.mp4",
+   "mtime": "2026-10-27T16:28:44",
+   "path": "next6/eng_test/country/diomede-islands/diomede-islands.mp4",
+   "sha256": "11daaec8e0ae57ede99f0ba565973af108af520f7d798f40841cbf85c2acd590",
+   "size": 47214397,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__country__diomede-islands__diomede-islands.mp4"
+  },
+  "next6/eng_test/country/gibraltar-bridge/gibraltar-bridge.mp4": {
+   "asset": "next6__eng_test__country__gibraltar-bridge__gibraltar-bridge.mp4",
+   "mtime": "2026-10-27T16:25:22",
+   "path": "next6/eng_test/country/gibraltar-bridge/gibraltar-bridge.mp4",
+   "sha256": "5cb959b0ced55516f6ccea505106dbd98e913b03a06185b57ba0a0a7f3f89de7",
+   "size": 166612990,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__country__gibraltar-bridge__gibraltar-bridge.mp4"
   },
   "next6/eng_test/country/kansai-airport/ggt/kansai-airport.mp4": {
    "asset": "next6__eng_test__country__kansai-airport__kansai-airport.mp4",
@@ -1318,12 +1416,21 @@
   },
   "next6/eng_test/country/nvidia-story/nvidia-story.mp4": {
    "asset": "next6__eng_test__country__nvidia-story__nvidia-story.mp4",
-   "mtime": "2026-10-26T13:08:18",
+   "mtime": "2026-10-27T04:07:09",
    "path": "next6/eng_test/country/nvidia-story/nvidia-story.mp4",
-   "sha256": "cbb8365179eb076b050f4d8f822debd6cf872b5f5030b595941903f818f8bfcf",
-   "size": 241735229,
-   "tag": "videos-20261026",
-   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261026/next6__eng_test__country__nvidia-story__nvidia-story.mp4"
+   "sha256": "2e00966b9f1a8c844bb8634ed7d6ca5eefe53786419826da063bb6f18fe3d3f8",
+   "size": 186031359,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__country__nvidia-story__nvidia-story.mp4"
+  },
+  "next6/eng_test/country/panama-drought/panama-drought.mp4": {
+   "asset": "next6__eng_test__country__panama-drought__panama-drought.mp4",
+   "mtime": "2026-10-27T16:33:34",
+   "path": "next6/eng_test/country/panama-drought/panama-drought.mp4",
+   "sha256": "d19e0ff8e789fffd6e48361220882c927de14bcee2d69387ccaae03e00fe5efb",
+   "size": 175177080,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__country__panama-drought__panama-drought.mp4"
   },
   "next6/eng_test/country/saemangeum-seawall/ggt/qc/saemangeum-seawall_preview720.mp4": {
    "asset": "next6__eng_test__country__saemangeum-seawall__ggt__qc__saemangeum-seawall_preview720.mp4",
@@ -1381,6 +1488,24 @@
    "size": 90625811,
    "tag": "videos-20261022",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261022/next6__eng_test__country__saemangeum-seawall__saemangeum-seawall.mp4"
+  },
+  "next6/eng_test/country/starlink-orbit/starlink-orbit.mp4": {
+   "asset": "next6__eng_test__country__starlink-orbit__starlink-orbit.mp4",
+   "mtime": "2026-10-27T18:08:11",
+   "path": "next6/eng_test/country/starlink-orbit/starlink-orbit.mp4",
+   "sha256": "d2cc4b0149e594792a9a4100a0a49e4686f1487adb1e4a134989522e7a357c1a",
+   "size": 98280348,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__country__starlink-orbit__starlink-orbit.mp4"
+  },
+  "next6/eng_test/country/tibet-nofly/tibet-nofly.mp4": {
+   "asset": "next6__eng_test__country__tibet-nofly__tibet-nofly.mp4",
+   "mtime": "2026-10-27T18:10:47",
+   "path": "next6/eng_test/country/tibet-nofly/tibet-nofly.mp4",
+   "sha256": "a6f00d2fcc88f124047eac279e77061472fae631f12742a0a8de282fcfd79c72",
+   "size": 82554044,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__country__tibet-nofly__tibet-nofly.mp4"
   },
   "next6/eng_test/country/tokyo-gcans/build_gt/tokyo-gcans_v2.mp4": {
    "asset": "next6__eng_test__country__tokyo-gcans__build_gt__tokyo-gcans_v2.mp4",
@@ -1651,12 +1776,345 @@
   },
   "next6/eng_test/country/unabomber-mystery/unabomber-mystery.mp4": {
    "asset": "next6__eng_test__country__unabomber-mystery__unabomber-mystery.mp4",
-   "mtime": "2026-10-26T13:15:19",
+   "mtime": "2026-10-27T04:03:41",
    "path": "next6/eng_test/country/unabomber-mystery/unabomber-mystery.mp4",
-   "sha256": "120b9af7abd38918b849483a13f4bb876f7ae62b156895b463f18c6aeb5e9f73",
-   "size": 169557519,
-   "tag": "videos-20261026",
-   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261026/next6__eng_test__country__unabomber-mystery__unabomber-mystery.mp4"
+   "sha256": "1739652c948332decad140fb77b1c2fba8cf6eb269dee4b43a8bb2719f2d9f0e",
+   "size": 148885430,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__country__unabomber-mystery__unabomber-mystery.mp4"
+  },
+  "next6/eng_test/country/undersea-cables/undersea-cables.mp4": {
+   "asset": "next6__eng_test__country__undersea-cables__undersea-cables.mp4",
+   "mtime": "2026-10-27T18:17:39",
+   "path": "next6/eng_test/country/undersea-cables/undersea-cables.mp4",
+   "sha256": "90722ad9637d3212d87eea4fa6707359d8f2af794f26c3d22178cd90fe5d19b2",
+   "size": 66296549,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__country__undersea-cables__undersea-cables.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos/Mi543mIs5Ks.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos__Mi543mIs5Ks.mp4",
+   "mtime": "2026-10-27T01:57:41",
+   "path": "next6/eng_test/ggt_channel_study/videos/Mi543mIs5Ks.mp4",
+   "sha256": "a868c6e68744f15030d78f6950e323b714e7fdf037963b848ce8a0b289858a58",
+   "size": 7220941,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos__Mi543mIs5Ks.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos/T2muEW1Jn3M.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos__T2muEW1Jn3M.mp4",
+   "mtime": "2026-10-27T01:57:41",
+   "path": "next6/eng_test/ggt_channel_study/videos/T2muEW1Jn3M.mp4",
+   "sha256": "35af4beda6ea914d6437ce229033115e1d2f52553ffe99b8438c7f8d4836241b",
+   "size": 7220695,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos__T2muEW1Jn3M.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos/iaeYlPNeZio.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos__iaeYlPNeZio.mp4",
+   "mtime": "2026-10-27T01:57:41",
+   "path": "next6/eng_test/ggt_channel_study/videos/iaeYlPNeZio.mp4",
+   "sha256": "911dd4dc1d5a3795d44e278aad0f3aed8f34c9dc164005dfe977b3f958c70a8e",
+   "size": 9149796,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos__iaeYlPNeZio.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos/xGmyqt_Ild0.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos__xGmyqt_Ild0.mp4",
+   "mtime": "2026-10-27T01:57:41",
+   "path": "next6/eng_test/ggt_channel_study/videos/xGmyqt_Ild0.mp4",
+   "sha256": "98e67683e71d09b784c1c5d34c9defe444cab4c9ea06cd4fa243a17b993f228f",
+   "size": 8759442,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos__xGmyqt_Ild0.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/3G9Ce2UK1fg.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__3G9Ce2UK1fg.mp4",
+   "mtime": "2026-10-27T01:57:41",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/3G9Ce2UK1fg.mp4",
+   "sha256": "96ca8f914869c5045cf5772d19612ae89a2d6c26a71c0d00749569606439f9a4",
+   "size": 3427251,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__3G9Ce2UK1fg.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/50Hvy-PZMaM.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__50Hvy-PZMaM.mp4",
+   "mtime": "2026-10-27T01:57:41",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/50Hvy-PZMaM.mp4",
+   "sha256": "2221ec2bf2807c845216960790a5f31b07fe2ab6c5acd8ff80c891ca12195ae8",
+   "size": 1920745,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__50Hvy-PZMaM.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/5cTE8SLstEc.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__5cTE8SLstEc.mp4",
+   "mtime": "2026-10-27T01:57:41",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/5cTE8SLstEc.mp4",
+   "sha256": "5800cf413dc95803c0314f77ad508c7dbefe125b739ec8417d7be20a2c45b0c5",
+   "size": 3467751,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__5cTE8SLstEc.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/6dKcLN5i0O0.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__6dKcLN5i0O0.mp4",
+   "mtime": "2026-10-27T01:57:41",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/6dKcLN5i0O0.mp4",
+   "sha256": "5c21c596423a3d325018576f8adb192fd3dc52e4d8c892b8fb5aca9e76d4571a",
+   "size": 3464682,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__6dKcLN5i0O0.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/6yqQ2N7Yy1Q.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__6yqQ2N7Yy1Q.mp4",
+   "mtime": "2026-10-27T01:57:41",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/6yqQ2N7Yy1Q.mp4",
+   "sha256": "40761ea9975de2473adde457071ce39e4c833432e34ede46d190e67fb5054451",
+   "size": 2998233,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__6yqQ2N7Yy1Q.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/9Xvc6tkRSVc.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__9Xvc6tkRSVc.mp4",
+   "mtime": "2026-10-27T01:57:41",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/9Xvc6tkRSVc.mp4",
+   "sha256": "04779882410a78653646f2febbd9af3fa304b22fccd2088d2b8d1c6aea56043f",
+   "size": 4691126,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__9Xvc6tkRSVc.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/9bu4pyTeNxM.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__9bu4pyTeNxM.mp4",
+   "mtime": "2026-10-27T01:57:41",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/9bu4pyTeNxM.mp4",
+   "sha256": "54f58c10c3f13514c32eb58a756c0e9f697cb5fc16ef3f0004e70196e4110064",
+   "size": 3233221,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__9bu4pyTeNxM.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/9rPFqhphbRM.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__9rPFqhphbRM.mp4",
+   "mtime": "2026-10-27T01:57:41",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/9rPFqhphbRM.mp4",
+   "sha256": "d57e10fbc1066b4d376253169d2abc28f4a03801dd0154c475347f1a35d41f46",
+   "size": 3067362,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__9rPFqhphbRM.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/B1P_PvkVbg8.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__B1P_PvkVbg8.mp4",
+   "mtime": "2026-10-27T01:57:41",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/B1P_PvkVbg8.mp4",
+   "sha256": "2bc9301165ed59f5bb68e7b4040477e92e7e389ec8ab3bc0e02e7bc2ba7be057",
+   "size": 3061451,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__B1P_PvkVbg8.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/CWcQ-W7hUZY.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__CWcQ-W7hUZY.mp4",
+   "mtime": "2026-10-27T01:57:41",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/CWcQ-W7hUZY.mp4",
+   "sha256": "c8b610492d04c30e3fe47fa8af1a6bb4776b7b9143f989e8b4aa25b01c4e7446",
+   "size": 3191010,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__CWcQ-W7hUZY.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/DjhZuN0woDY.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__DjhZuN0woDY.mp4",
+   "mtime": "2026-10-27T01:57:41",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/DjhZuN0woDY.mp4",
+   "sha256": "d6d1da31082bfed47dc040d59751e89c719ef2bf148282732c4b2d19b3d570c6",
+   "size": 2836012,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__DjhZuN0woDY.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/FmWxPKSGdms.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__FmWxPKSGdms.mp4",
+   "mtime": "2026-10-27T01:57:41",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/FmWxPKSGdms.mp4",
+   "sha256": "ed8b6644dbbc46fc3f81d94d2c667ddbcc32bd978b422c5e6fb7fafaf43eeca0",
+   "size": 3634284,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__FmWxPKSGdms.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/JwRDszzj7EU.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__JwRDszzj7EU.mp4",
+   "mtime": "2026-10-27T01:57:41",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/JwRDszzj7EU.mp4",
+   "sha256": "d01b84ff6b13b9b8383f5d610364aef0e36cd1302aa3cae3fee37f12783d24bf",
+   "size": 4972981,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__JwRDszzj7EU.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/MYles8JV_1Q.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__MYles8JV_1Q.mp4",
+   "mtime": "2026-10-27T01:57:41",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/MYles8JV_1Q.mp4",
+   "sha256": "195b67f9c9dcd536a588a19a2290e1dfe576a0f3d2aedc876e9b3a60ab455cce",
+   "size": 3383685,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__MYles8JV_1Q.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/PrwelKiqJs0.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__PrwelKiqJs0.mp4",
+   "mtime": "2026-10-27T01:57:42",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/PrwelKiqJs0.mp4",
+   "sha256": "13466e981bd1425dc4169f91a3441227939970cbd33877dfa926d7e3a7099102",
+   "size": 3589867,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__PrwelKiqJs0.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/RFJhzBwVFSs.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__RFJhzBwVFSs.mp4",
+   "mtime": "2026-10-27T01:57:42",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/RFJhzBwVFSs.mp4",
+   "sha256": "92e3a6393273f043b5bb927038eaa34355e6d11d2a14ee60f540157f95d39dfd",
+   "size": 3193643,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__RFJhzBwVFSs.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/Yd9W0Cwuuqo.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__Yd9W0Cwuuqo.mp4",
+   "mtime": "2026-10-27T01:57:42",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/Yd9W0Cwuuqo.mp4",
+   "sha256": "3a9b307720e0bdf1a506b79aff594147f1f4901fcab46a0101709050897e804d",
+   "size": 3015975,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__Yd9W0Cwuuqo.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/YkAgTs3qydA.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__YkAgTs3qydA.mp4",
+   "mtime": "2026-10-27T01:57:42",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/YkAgTs3qydA.mp4",
+   "sha256": "ddf4d951c7b88fd5970b4f8ab410035e0df4a91aff3b6615c87acdc3828f442e",
+   "size": 3889470,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__YkAgTs3qydA.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/Z46agqI5HHY.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__Z46agqI5HHY.mp4",
+   "mtime": "2026-10-27T01:57:42",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/Z46agqI5HHY.mp4",
+   "sha256": "d79bfc8b09a0142b2c550e8db46566a678670d7ffcd1d4ce2530555c23cb24f7",
+   "size": 5865006,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__Z46agqI5HHY.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/aPVyZlpE_Y0.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__aPVyZlpE_Y0.mp4",
+   "mtime": "2026-10-27T01:57:42",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/aPVyZlpE_Y0.mp4",
+   "sha256": "8cedfd162909e1876e1d314b9ba91e9d6a59f46745aa82232f6ba096e81158f1",
+   "size": 3445115,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__aPVyZlpE_Y0.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/c1q6jnTsxn8.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__c1q6jnTsxn8.mp4",
+   "mtime": "2026-10-27T01:57:42",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/c1q6jnTsxn8.mp4",
+   "sha256": "b37aa65c5151ae453ed5d3eba4faa1c783de3bdb446109d93ba4345e98d282a0",
+   "size": 4059849,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__c1q6jnTsxn8.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/dIsxL4iI_1A.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__dIsxL4iI_1A.mp4",
+   "mtime": "2026-10-27T01:57:42",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/dIsxL4iI_1A.mp4",
+   "sha256": "9a71bb97527b1a509500243944856fcc28cbc5a2bf1724d9ec710c747489913e",
+   "size": 3558287,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__dIsxL4iI_1A.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/g0ZWZ34i8PE.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__g0ZWZ34i8PE.mp4",
+   "mtime": "2026-10-27T01:57:42",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/g0ZWZ34i8PE.mp4",
+   "sha256": "48d92aa74af4fc63a18df8a09b972290b1ef3611b854fda28bb5ab732c87f638",
+   "size": 2860863,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__g0ZWZ34i8PE.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/mFkqE5kq3I8.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__mFkqE5kq3I8.mp4",
+   "mtime": "2026-10-27T01:57:42",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/mFkqE5kq3I8.mp4",
+   "sha256": "e76c6c2a5fe4c7f5a5254459c773a7c2668434f8a6ef190211a82ff86371949f",
+   "size": 5104376,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__mFkqE5kq3I8.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/mlZ-kqdqCC4.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__mlZ-kqdqCC4.mp4",
+   "mtime": "2026-10-27T01:57:42",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/mlZ-kqdqCC4.mp4",
+   "sha256": "170770a0a0b04e1e11778f330752035332eadc68b14d4d2bffb6f44c62760830",
+   "size": 4349328,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__mlZ-kqdqCC4.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/nZrFFhHGH-w.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__nZrFFhHGH-w.mp4",
+   "mtime": "2026-10-27T01:57:42",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/nZrFFhHGH-w.mp4",
+   "sha256": "318d07cd21ce5a38a44c1ff128af6d899baca4d18454244b9c49b481591143d9",
+   "size": 2845888,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__nZrFFhHGH-w.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/pBQ8QfqjrD8.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__pBQ8QfqjrD8.mp4",
+   "mtime": "2026-10-27T01:57:42",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/pBQ8QfqjrD8.mp4",
+   "sha256": "52f3f879d463419d99d3ee7ea02177835e65fb7587609ae942b5295efed687e3",
+   "size": 3244678,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__pBQ8QfqjrD8.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/pFwruouNxis.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__pFwruouNxis.mp4",
+   "mtime": "2026-10-27T01:57:42",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/pFwruouNxis.mp4",
+   "sha256": "59cfd6860a9fece8fa8e990d5c7d40283b0e1951fb43d18f0bf551937eeba6e4",
+   "size": 1872769,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__pFwruouNxis.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/r4BuA9MNq3E.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__r4BuA9MNq3E.mp4",
+   "mtime": "2026-10-27T01:57:42",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/r4BuA9MNq3E.mp4",
+   "sha256": "625d7434e4d25989e22b8eccef0fb2fbbcaefa12590d29dd33384b303590e0d7",
+   "size": 3342551,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__r4BuA9MNq3E.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/xTbZNJCLHQw.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__xTbZNJCLHQw.mp4",
+   "mtime": "2026-10-27T01:57:42",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/xTbZNJCLHQw.mp4",
+   "sha256": "12f619b04cd52113d52358c1d91505ae7718cdc24cfba163269034e5b2d12ae2",
+   "size": 7725543,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__xTbZNJCLHQw.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/yNKTjkGzEZA.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__yNKTjkGzEZA.mp4",
+   "mtime": "2026-10-27T01:57:42",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/yNKTjkGzEZA.mp4",
+   "sha256": "7ba539e338b61915726713993b8fdce866a082a375ba19c02377adc8eeda2f52",
+   "size": 3051396,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__yNKTjkGzEZA.mp4"
+  },
+  "next6/eng_test/ggt_channel_study/videos_batch2/zM5dsxZucKM.mp4": {
+   "asset": "next6__eng_test__ggt_channel_study__videos_batch2__zM5dsxZucKM.mp4",
+   "mtime": "2026-10-27T01:57:42",
+   "path": "next6/eng_test/ggt_channel_study/videos_batch2/zM5dsxZucKM.mp4",
+   "sha256": "96f67608837337755eee8c3ba3b8ef88c5455018a98a9fc8fbb3aa8beabf5b42",
+   "size": 2787003,
+   "tag": "videos-20261027",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__ggt_channel_study__videos_batch2__zM5dsxZucKM.mp4"
   },
   "next6/eng_test/rebuild/e1-octopus/rb-e1/rb-e1.mp4": {
    "asset": "next6__eng_test__rebuild__e1-octopus__rb-e1__rb-e1.mp4",

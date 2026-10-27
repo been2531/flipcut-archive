@@ -1,0 +1,6 @@
+0 283 /workspace/next6/eng_test/country/diomede-islands/ggt/build_ggt/parts/p00.mp4
+283 566 /workspace/next6/eng_test/country/diomede-islands/ggt/build_ggt/parts/p01.mp4
+566 848 /workspace/next6/eng_test/country/diomede-islands/ggt/build_ggt/parts/p02.mp4
+848 1131 /workspace/next6/eng_test/country/diomede-islands/ggt/build_ggt/parts/p03.mp4
+1131 1414 /workspace/next6/eng_test/country/diomede-islands/ggt/build_ggt/parts/p04.mp4
+1414 1697 /workspace/next6/eng_test/country/diomede-islands/ggt/build_ggt/parts/p05.mp4

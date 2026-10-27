@@ -1,0 +1,147 @@
+{
+ "plan": {
+  "total": 52.065,
+  "first_word": 0.02,
+  "wpm": 147,
+  "tail": 2.0,
+  "lines": 9,
+  "words": 123
+ },
+ "camera": {
+  "longest_still_s": 26.9,
+  "still_end_t": 32.33,
+  "moving_frac": 0.164,
+  "closest_km": 25.0,
+  "widest_km": 460.0,
+  "max_zoom_v": 1.4,
+  "loop_view_diff": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "layer_gaps": 0,
+  "gap_t": [],
+  "hold_zoom_fails": [],
+  "wide_viewport_fails": [],
+  "glide_fails": [],
+  "cover_ok": [
+   "gib10_hr",
+   "gib13_hr",
+   "gib7_hr"
+  ],
+  "partial_plate_edges": 0,
+  "ballistic_fails": []
+ },
+ "living_motion_fails": [],
+ "pill_fit_fails": [],
+ "clouds": {
+  "world4": 20.14,
+  "gib7_hr": 0.01,
+  "gib10_hr": 0.01
+ },
+ "sharpness": {
+  "gib13_hr": {
+   "z": 13,
+   "lap_var_p85": 10648.4,
+   "edge_grad_p85": 27.8
+  }
+ },
+ "weather_fx": [],
+ "track": "geo",
+ "key_px": {
+  "BridgeEliminationFX#bridge_elim": 400.0,
+  "GibraltarAbyssProfileFX#abyss_profile": 520.0,
+  "ShippingFaultBlockFX#ship_fault": 420.0,
+  "TangierRailTunnelFX#rail_tunnel": 440.0
+ },
+ "empty_beat": {
+  "longest_s": 0,
+  "end_t": 0
+ },
+ "deep_ocean_still": {
+  "longest_s": 0,
+  "end_t": 0
+ },
+ "youtube_token": "ok",
+ "opening": [],
+ "layout": {
+  "frames": 520,
+  "layout_flags": 0,
+  "icon_share": 0.547,
+  "icon_secs": "...............xxxxxxxxxxxxxxxxxxxxxxxxxxxxx.........",
+  "groups_per_10s": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "max_props": 0,
+  "d_on_median": -0.08,
+  "labels": [
+   [
+    "GIBRALTAR",
+    -1.0,
+    1.4
+   ],
+   [
+    "Spain",
+    7.07,
+    10.89
+   ],
+   [
+    "Morocco",
+    8.13,
+    10.89
+   ],
+   [
+    "Tangier",
+    37.45,
+    37.94
+   ],
+   [
+    "GIBRALTAR",
+    50.81,
+    53.06
+   ]
+  ]
+ },
+ "icon_words": [],
+ "icon_families": [],
+ "thumb": {
+  "plan": {
+   "text": [
+    "14 KM GAP",
+    "ZERO BRIDGES"
+   ],
+   "hero": "BridgeEliminationFX + 14 km Strait of Gibraltar caliper",
+   "t": null,
+   "view": [
+    -5.55,
+    35.96,
+    26.5
+   ],
+   "label": "Gibraltar",
+   "why": "title: Why Europe and Africa Still Have Zero Bridges Across This 14 km Gap"
+  },
+  "file": "/workspace/next6/eng_test/country/gibraltar-bridge/thumb/thumb_gibraltar-bridge.jpg",
+  "mp4_frame0_embedded": true
+ },
+ "font_floor": {
+  "min_px": 40,
+  "below_34px": []
+ },
+ "polygon_box_fails": [],
+ "semantics": {
+  "declared": 10,
+  "kinds": {
+   "badge": 0,
+   "number": 5,
+   "graphic": 0,
+   "label": 5,
+   "prop": 0
+  }
+ },
+ "fails": []
+}

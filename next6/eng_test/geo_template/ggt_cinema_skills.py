@@ -408,3 +408,19 @@ def logo_card_sticker(fname, w=220, h=96, pad=14, rim_px=5, circle=False, bg_col
         cv.drawRRect(rc_out, _st((220, 228, 240), 0.95, 2.5))
     _ARCH_CACHE[key] = surf.makeImageSnapshot()
     return _ARCH_CACHE[key]
+
+
+def draw_pill_label(cv, txt, cx, cy, fnt, text_col=(255, 255, 255), bg_col=(10, 18, 34), border_col=(255, 255, 255), al=1.0, pad_x=24.0, pad_y=12.0):
+    """High-contrast dark-glass pill badge with a crisp colored border so bold >= 34-46 px labels inside cards/diagrams
+    or over map features NEVER collide with lines or terrain!"""
+    if al <= 0.01 or not txt:
+        return
+    tw = float(fnt.measureText(str(txt)))
+    sz = float(fnt.getSize())
+    pw = tw + 2.0 * pad_x
+    ph = sz + 2.0 * pad_y
+    rc = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(float(cx - pw / 2.0), float(cy - ph / 2.0), float(pw), float(ph)), ph * 0.42, ph * 0.42)
+    cv.drawRRect(rc, PR.P((0, 0, 0), 0.58 * al, blur=8))
+    cv.drawRRect(rc, PR.P(bg_col, 0.92 * al))
+    cv.drawRRect(rc, _st(border_col, 0.92 * al, 3.2))
+    GS._cstr(cv, str(txt), float(cx), float(cy + sz * 0.34), fnt, text_col, al=al, shadow=True, outline_w=6.0)

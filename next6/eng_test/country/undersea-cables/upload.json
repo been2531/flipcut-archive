@@ -1,20 +1,21 @@
 {
- "id": "0FHZd9iRGGo",
- "url": "https://youtube.com/shorts/0FHZd9iRGGo",
+ "id": "R0zs0gbSuSk",
+ "replaced_id": "0FHZd9iRGGo",
+ "url": "https://youtube.com/shorts/R0zs0gbSuSk",
  "file": "/workspace/next6/eng_test/country/undersea-cables/undersea-cables.mp4",
  "publishAt": "2026-10-28T09:00:00Z",
  "publishAt_kst": "2026-10-28 18:00 KST",
  "title": "Why 99% of Global Internet Squeezes Through One Tiny Strait 🌐",
- "uploaded": "2026-10-27T14:47:36.764808+09:00",
+ "uploaded": "2026-10-27T18:19:43.707653+09:00",
  "status": "uploaded_scheduled",
  "doNotUpload": false,
- "version": "v12",
- "caption": "AUieDabKBeCPk0PewhLMY61TtHDy68TtNclJZFjTZH7O5WLZCs-iP6yx",
+ "version": "v13.8",
+ "caption": "AUieDaaK8zQ2-rSmuPoYkfo06mxwrCkk_c4CDTon8RA2XP5h1QQ47a94",
  "thumbnail": {
   "file": "/workspace/next6/eng_test/country/undersea-cables/thumb/thumb_undersea-cables.jpg",
   "note": "Frame 0 baked into MP4; set vertical custom thumb via YouTube Studio web (/video/<id>/edit)"
  },
- "playlistItem": "UExQaWVhdlV1TEJFby5EMEEwRUY5M0RDRTU3NDJC",
+ "playlistItem": "UExQaWVhdlV1TEJFby41Mzk2QTAxMTkzNDk4MDhF",
  "playlistId": "PLPieavUuLBEo",
  "verify": {
   "loc_keys": [
@@ -47,7 +48,7 @@
   "title_live": "Why 99% of Global Internet Squeezes Through One Tiny Strait 🌐",
   "privacy": "private",
   "publishAt": "2026-10-28T09:00:00Z",
-  "madeForKids": false,
+  "madeForKids": null,
   "selfDeclaredMadeForKids": false,
   "synthetic": true,
   "category": "27",

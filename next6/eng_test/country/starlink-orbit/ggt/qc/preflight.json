@@ -19,7 +19,7 @@
    0.0,
    0.0
   ],
-  "layer_gaps": 1631,
+  "layer_gaps": 1515,
   "gap_t": [
    [
     "europe6",
@@ -96,10 +96,10 @@
  "weather_fx": [],
  "track": "company",
  "key_px": {
-  "RedmondFactoryFX#redmond_fx": 350.0,
-  "CapeLaunchFX#cape_fx": 380.0,
-  "OrbitLatencyChartFX#orbit_bars": 420.0,
-  "GlobalLaserGridFX#laser_grid": 440.0
+  "RedmondFactoryFX#redmond_fx": 420.0,
+  "CapeLaunchFX#cape_fx": 480.0,
+  "OrbitLatencyChartFX#orbit_bars": 520.0,
+  "GlobalLaserGridFX#laser_grid": 520.0
  },
  "empty_beat": {
   "longest_s": 0,
@@ -198,14 +198,19 @@
   "file": "/workspace/next6/eng_test/country/starlink-orbit/thumb/thumb_starlink-orbit.jpg",
   "mp4_frame0_embedded": true
  },
+ "font_floor": {
+  "min_px": 56,
+  "below_34px": []
+ },
+ "polygon_box_fails": [],
  "semantics": {
   "declared": 7,
   "kinds": {
-   "prop": 0,
+   "graphic": 0,
    "label": 4,
-   "number": 3,
    "badge": 0,
-   "graphic": 0
+   "number": 3,
+   "prop": 0
   }
  },
  "fails": []

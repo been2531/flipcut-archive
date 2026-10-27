@@ -1,0 +1,141 @@
+{
+ "plan": {
+  "total": 55.084,
+  "first_word": 0.02,
+  "wpm": 152,
+  "tail": 2.0,
+  "lines": 9,
+  "words": 134
+ },
+ "camera": {
+  "longest_still_s": 34.83,
+  "still_end_t": 47.27,
+  "moving_frac": 0.045,
+  "closest_km": 23.5,
+  "widest_km": 420.0,
+  "max_zoom_v": 5.26,
+  "loop_view_diff": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "layer_gaps": 0,
+  "gap_t": [],
+  "hold_zoom_fails": [],
+  "wide_viewport_fails": [],
+  "glide_fails": [],
+  "cover_ok": [
+   "gatun13_hr",
+   "pan10_hr",
+   "pan7_hr"
+  ],
+  "partial_plate_edges": 0,
+  "ballistic_fails": []
+ },
+ "living_motion_fails": [],
+ "pill_fit_fails": [],
+ "clouds": {
+  "world4": 20.14,
+  "pan7_hr": 0.0,
+  "pan10_hr": 0.0
+ },
+ "sharpness": {
+  "gatun13_hr": {
+   "z": 13,
+   "lap_var_p85": 5796.5,
+   "edge_grad_p85": 19.46
+  }
+ },
+ "weather_fx": [],
+ "track": "geo",
+ "key_px": {
+  "PanamaCanalRouteFX#pan_route": 380.0,
+  "SeaLevelFailureFX#sealevel_fail": 480.0,
+  "PanamaLockElevatorProfileFX#lock_profile": 520.0,
+  "GravityFlushDroughtFX#gravity_drought": 480.0
+ },
+ "empty_beat": {
+  "longest_s": 0,
+  "end_t": 0
+ },
+ "deep_ocean_still": {
+  "longest_s": 0,
+  "end_t": 0
+ },
+ "youtube_token": "ok",
+ "opening": [],
+ "layout": {
+  "frames": 550,
+  "layout_flags": 0,
+  "icon_share": 0.446,
+  "icon_secs": ".......................xxxxxxxxxxxxxxxxxxxxxxxxx........",
+  "groups_per_10s": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "max_props": 0,
+  "d_on_median": -0.08,
+  "labels": [
+   [
+    "PANAMA",
+    -1.0,
+    1.4
+   ],
+   [
+    "Gatun Lake",
+    25.56,
+    25.97
+   ],
+   [
+    "Culebra Cut",
+    33.38,
+    34.24
+   ],
+   [
+    "PANAMA",
+    53.83,
+    56.08
+   ]
+  ]
+ },
+ "icon_words": [],
+ "icon_families": [],
+ "thumb": {
+  "plan": {
+   "text": [
+    "26M CLIMB",
+    "OVER PANAMA"
+   ],
+   "hero": "PanamaLockElevatorProfileFX + 82 km Panama Canal corridor",
+   "t": null,
+   "view": [
+    -79.76,
+    9.14,
+    24.8
+   ],
+   "label": "Panama Canal",
+   "why": "title: Why Ships Must Climb 26 Meters Over Land to Cross the Panama Canal"
+  },
+  "file": "/workspace/next6/eng_test/country/panama-drought/thumb/thumb_panama-drought.jpg"
+ },
+ "font_floor": {
+  "min_px": 52,
+  "below_34px": []
+ },
+ "polygon_box_fails": [],
+ "semantics": {
+  "declared": 8,
+  "kinds": {
+   "label": 4,
+   "badge": 0,
+   "number": 4,
+   "graphic": 0,
+   "prop": 0
+  }
+ },
+ "fails": []
+}

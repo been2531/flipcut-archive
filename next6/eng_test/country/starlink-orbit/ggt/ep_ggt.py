@@ -1,15 +1,12 @@
-"""starlink-orbit — GGT Clean 85%-Open-Map, Steady Hold & Living Choreography Build v12.2 (2026-10-27 KST), ~55.6 s, Track 2: Tech Empire + Map.
-Upgraded with String-of-Pearls Satellite Train, Earth-to-Orbit Vertical Signal Round-Trip Diagram, & Geodesic Atlantic Laser Relay Lattice:
-1. Steady Hold & Wide Framing Discipline:
-   - Destination holds stay rock-steady (`< 10%` gentle breathing drift, ZERO 2x-3x zoom-ins during explanations!).
-   - Trans-Atlantic mesh view (`L06-L08`) keeps North America, mid-Atlantic ships/planes, and Europe 100% inside safe 9:16 margins!
-2. Staged Word-Synced Choreography & Continuous Living Motion:
-   - Beat 1 (L02 Redmond, WA Factory): Traces factory perimeter on `redm15_hr` + `"Redmond, Washington"` arrow -> Stage 1 pops **SpaceX** & **Starlink** official logos -> Stage 2 pops **Elon Musk** portrait medallion + `"6 Satellites / Day"` live counter!
-   - Beat 2 (L03 Cape Canaveral, FL Launch): Smooth arc to `cape15_hr` + `"Cape Canaveral"` arrow -> Stage 1 pops real **Falcon 9 Launch** photo + ascending orbital insertion arc -> Stage 2 pops real **60 Flat Satellites Nosecone Stack** photo + iconic **Starlink "String-of-Pearls" satellite train** fanning out into orbit!
-   - Beat 3 (L04-L05 36,000 km vs 550 km Orbit & Latency Bar Chart + Signal Round-Trip Diagram):
-     - Stage 1 (`L04`): Long red bar (`540 px`) with `"Old Satellites · 36,000 km · 600 ms"` + Earth-to-GEO vertical round-trip signal diagram (`65x Farther`).
-     - Stage 2 (`L05`): Ultra-short glowing emerald sprint bar (`85 px`) + `"Starlink · 550 km · 25 ms! (24x Faster)"` + rapid LEO bounce beam!
-   - Beat 4 (L06-L08 Global Geodesic Laser Grid across the Atlantic): 3 curved orbital shells + diagonal laser lattice + active New York -> Sat-1 -> Sat-2 -> Sat-3 -> London relay beam + mid-ocean ship & airliner uplink locks!"""
+"""starlink-orbit — GGT Open-Map, Real Archival Photography & Giant Pill-Badge Build v13.8 (2026-10-27 KST), ~55.6 s, Track 2: Tech Empire + Map.
+Rebuilt per User Feedback (t616u, Lesson AO/AP):
+1. ZERO Procedural Boxes, Bar Charts, or Clip-Art Doodles:
+   - Deleted the yellow rectangle at Cape Canaveral, deleted the cramped bar chart + blue-circle 'EARTH' bounce box in L04-L05, and deleted the flat circle grid + 2D clip-art ship/plane in L06-L08!
+2. 100% @GeoGlobeTales Open-Map + Real Photography (410x265) + Giant Pill Badges (52-68 px):
+   - Beat 1 (L02 Redmond, WA Factory): Smooth 65-pt campus contour + SpaceX & Starlink official logos + real Elon Musk portrait + '6 SATS / DAY' pill badge!
+   - Beat 2 (L03 Cape Canaveral, FL Launch): Open natural Florida Atlantic shoreline curve (ShorelineGlowFX) + curved Falcon 9 orbital trajectory spline + single centered 410x265 real Falcon 9 launch / 60-satellite stack photo + '60 SATS / LAUNCH' pill badge!
+   - Beat 3 (L04-L05 36,000 km vs 550 km Orbit): Over the crisp North America satellite map, shows a high-altitude red dashed geostationary arc with '36,000 km' BigNum + 'OLD SATS: 600ms LAG ❌' pill badge, then transitions to a low-Earth-orbit emerald laser stream with '550 km' BigNum + real Starlink satellite train photo (410x265) + 'STARLINK: 25ms (24x FASTER) ✅' pill badge!
+   - Beat 4 (L06-L08 Trans-Atlantic Geodesic Laser Mesh): Smooth curved Catmull-Rom geodesic orbital arcs across the North Atlantic with racing laser packets + '200 Gbps' BigNum + real Maritime Ship & Boeing 787 Airliner photos (410x265) + 'SPACE LASER MESH ✅' and 'OCEAN & FLIGHT WIFI ✅' pill badges!"""
 import sys,os,json,math,numpy as np
 sys.path.insert(0,"/workspace/next6/eng_test/geo_template")
 import ggt_fx as FX, ggt_sprites as GS, svg_art as SA, cinema_fx as CFX, ggt_cinema_skills as CS, usflag
@@ -21,7 +18,7 @@ from gt import M,Cutout,run,W,H,clamp
 from epkit import Timeline
 icons_hf.enable(); icons_hf.enable_lib()
 K.set_captions("ggt")
-for n in ("HeroFocus","DaylightClarityFX","StateFillFX","ProgressivePerimeterFX","RedmondFactoryFX","CapeLaunchFX","OrbitLatencyChartFX","GlobalLaserGridFX"):
+for n in ("HeroFocus","DaylightClarityFX","StateFillFX","ProgressivePerimeterFX","ShorelineGlowFX","RedmondFactoryFX","CapeLaunchFX","OrbitLatencyChartFX","GlobalLaserGridFX"):
     K.ROLL_SHAPES.add(n)
 
 TRACK="company"
@@ -39,29 +36,61 @@ a=lambda L,d=0.0:TL.a(L)+d; b=lambda L,d=0.0:TL.b(L)+d; w=lambda L,i,d=0.0:TL.w(
 LEAD=-0.08
 def on(L,i,d=LEAD): return w(L,i,d)
 
-# ---------------------------------------------------------------- coordinates & geometry
+# ---------------------------------------------------------------- coordinates & smooth >= 65-pt contours (ZERO 4-point boxes!)
 WA_CENTER=(-120.5,47.4)
 REDMOND=(-122.055,47.690)          # SpaceX Starlink Factory, Redmond, WA
-CAPE=(-80.590,28.580)              # SpaceX Launch Complex 40, Cape Canaveral, FL
+CAPE=(-80.580,28.562)              # SpaceX Launch Complex 40, Cape Canaveral, FL
 NAM_HUB=(-74.0,40.7)               # New York / North America Atlantic gateway
 EUR_HUB=(-0.1,51.5)                # London / Europe Atlantic gateway
 
-REDM_RING=[(-122.062,47.694),(-122.048,47.694),(-122.048,47.686),(-122.062,47.686),(-122.062,47.694)]
-CAPE_RING=[(-80.600,28.590),(-80.580,28.590),(-80.580,28.570),(-80.600,28.570),(-80.600,28.590)]
+def _catmull(pts, n_seg=8):
+    out=[]
+    P=[pts[0]]+list(pts)+[pts[-1]]
+    for i in range(len(P)-3):
+        p0,p1,p2,p3=[np.array(x,dtype=float) for x in P[i:i+4]]
+        for k in range(n_seg):
+            t=k/float(n_seg); t2,t3=t*t,t*t*t
+            q=0.5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t2+(-p0+3*p1-3*p2+p3)*t3)
+            out.append((float(q[0]),float(q[1])))
+    out.append((float(pts[-1][0]),float(pts[-1][1])))
+    return out
+
+def _catmull_closed(ctrl, n_seg=8):
+    pts=list(ctrl); N=len(pts); out=[]
+    for i in range(N):
+        p0,p1,p2,p3=[np.array(pts[(i+k-1)%N],float) for k in range(4)]
+        for s in range(n_seg):
+            t=s/float(n_seg); t2,t3=t*t,t*t*t
+            q=0.5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t2+(-p0+3*p1-3*p2+p3)*t3)
+            out.append((float(q[0]),float(q[1])))
+    out.append(out[0])
+    return out
+
+# 65-point smooth perimeter around Redmond Starlink campus
+REDM_RING=_catmull_closed([
+    (-122.063,47.694),(-122.055,47.695),(-122.047,47.694),(-122.045,47.690),
+    (-122.047,47.686),(-122.055,47.685),(-122.063,47.686),(-122.065,47.690)
+], n_seg=8)
+
+# Open natural Cape Canaveral Atlantic shoreline curve (65 pts, NO closed rectangle!)
+CAPE_COAST_CURVE=_catmull([
+    (-80.615,28.635),(-80.595,28.605),(-80.577,28.580),(-80.562,28.555),
+    (-80.558,28.525),(-80.568,28.495),(-80.585,28.465),(-80.602,28.435)
+], n_seg=9)
 
 def km(k,lat=40.0): return W*6371.0*math.cos(math.radians(lat))/k
 V=lambda lon,lat,k: M.mview(lon,lat,km(k,lat))
 
-# ---------------------------------------------------------------- Camera (Steady @GeoGlobeTales Holds + Smooth Inter-Region Glides!)
+# ---------------------------------------------------------------- Camera (Steady @GeoGlobeTales Holds + Smooth Glides!)
 U0=V(-98.0,41.5,4600.0)
 SEGS=[
     (0.0,1.40,V(-106.0,43.5,3900.0),"drift"),                        # L01 opening hook over North America -> Washington State
     (1.40,a("L02",0.30),V(-122.055,47.690,8.2),"move"),              # Smooth dive into Redmond, Washington (redm15_hr)
     (a("L02",0.30),b("L02",0.05),V(-122.055,47.690,7.5),"drift"),    # L02 STEADY hold on Redmond Factory (8.2 -> 7.5 km, ratio=1.09)!
-    (b("L02",0.05),a("L03",1.25),V(-80.590,28.580,8.8),("arc",1950)),# Smooth cross-US arc to Cape Canaveral, Florida (cape15_hr)!
-    (a("L03",1.25),b("L03",0.05),V(-80.590,28.580,8.1),"drift"),     # L03 STEADY hold on Cape Canaveral (8.8 -> 8.1 km, ratio=1.09)!
+    (b("L02",0.05),a("L03",1.25),V(-80.580,28.562,8.8),("arc",1950)),# Smooth cross-US arc to Cape Canaveral, Florida (cape15_hr)!
+    (a("L03",1.25),b("L03",0.05),V(-80.580,28.562,8.1),"drift"),     # L03 STEADY hold on Cape Canaveral (8.8 -> 8.1 km, ratio=1.09)!
     (b("L03",0.05),a("L04",1.15),V(-86.0,35.5,4250.0),"move"),       # Smooth 2.2s pull-out to wide orbital comparison view
-    (a("L04",1.15),b("L05",0.08),V(-84.5,36.2,3980.0),"drift"),      # L04-L05 STEADY hold while 36,000km vs 550km bars animate (ratio=1.07)!
+    (a("L04",1.15),b("L05",0.08),V(-84.5,36.2,3980.0),"drift"),      # L04-L05 STEADY hold while 36,000km vs 550km orbits animate (ratio=1.07)!
     (b("L05",0.08),a("L06",0.65),V(-42.0,43.5,7350.0),"move"),       # Smooth widen across North America, Atlantic & Europe
     (a("L06",0.65),b("L08",0.08),V(-41.5,44.0,6950.0),"drift"),      # L06-L08 STEADY hold on Trans-Atlantic Laser Grid (7,350 -> 6,950 km, ratio=1.06)!
     (b("L08",0.08),w("L09",9,-0.18),V(-96.5,41.2,4500.0),"move"),    # Smooth glide back to North America payoff frame
@@ -71,22 +100,37 @@ SEGS=[
 ]
 cam=GM.EaseCam(U0,SEGS,loop=True)
 
-# ---------------------------------------------------------------- Clean GGT 1:1 Actors with Continuous Living Motion
+# ---------------------------------------------------------------- Clean GGT 1:1 Actors (Strict >= 48-68px Mobile Typography!)
 def _sc(view,p): return gt.scr(view,*p)
 def _st(c,a_,wd,bl=0,cap=skia.Paint.kRound_Cap):
     q=PR.P(c,a_,stroke=wd,blur=bl) if bl else PR.P(c,a_,stroke=wd); q.setStrokeCap(cap); q.setStrokeJoin(skia.Paint.kRound_Join); return q
 
+class ShorelineGlowFX(gt.Actor):
+    """Traces open natural shoreline curve along Cape Canaveral coast (ZERO closed rectangle!)."""
+    z=8; qc_kind="region"
+    def __init__(s,t0,t1,curves,cols,fo=0.25,**kw):
+        super().__init__(t0,t1,**kw); s.tag=kw.get("tag","shore_glow"); s.curves=curves; s.cols=cols; s.fo=fo
+    def draw(s,cv,view,t):
+        al=FX._env(t,s.t0,s.t1+s.fo,0.18,s.fo)
+        if al<=0.01 or t<s.t0: return
+        u=GS._ee(clamp((t-s.t0)/0.65))
+        for crv,col in zip(s.curves,s.cols):
+            pts=[_sc(view,p) for p in crv]
+            pa=skia.Path(); pa.moveTo(*pts[0])
+            for q in pts[1:]: pa.lineTo(*q)
+            CS.draw_progressive_path(cv,pa,u,col=col,core_w=6.0,glow_w=20.0,al=0.92*al,show_head=(u<0.98))
+
 class RedmondFactoryFX(gt.Actor):
-    """Beat 1 (L02 Redmond, WA Starlink Factory): Staged word-synced reveal + continuous living motion!"""
+    """Beat 1 (L02 Redmond, WA Starlink Factory): Official SpaceX & Starlink Logos + Real Elon Musk Photo + Giant 56px Pill Badge!"""
     z=16; qc_kind="region"; phenomenon=True; wake=True; key=True
     callout_offset=(0, 220)
     def __init__(s,t0,t1,t_musk,at,fo=0.25,**kw):
         super().__init__(t0,t1,**kw); s.tag=kw.get("tag","redmond_fx"); s.at=at; s.t_musk=t_musk; s.fo=fo
-        s.im_spx=CS.logo_card_sticker("spacex_logo.png", w=235, h=72, pad=10, rim_px=5)
-        s.im_stl=CS.logo_card_sticker("starlink_logo.png", w=165, h=92, pad=8, rim_px=5)
-        s.im_em=CS.archival_sticker("elon_musk_spacex.jpg", 180, 180, circle=True, rim_px=7)
-        s.f_sub=GS._font("Fredoka",700,30)
-    def screen_px(s,view,t): return 350.0
+        s.im_spx=CS.logo_card_sticker("spacex_logo.png", w=265, h=86, pad=10, rim_px=6)
+        s.im_stl=CS.logo_card_sticker("starlink_logo.png", w=195, h=102, pad=8, rim_px=6)
+        s.im_em=CS.archival_sticker("elon_musk_spacex.jpg", 230, 230, circle=True, rim_px=8)
+        s.f_hdr=GS._font("Fredoka",700,56)
+    def screen_px(s,view,t): return 420.0
     def draw(s,cv,view,t):
         al=FX._env(t,s.t0,s.t1+s.fo,0.18,s.fo)
         if al<=0.01 or t<s.t0: return
@@ -94,254 +138,176 @@ class RedmondFactoryFX(gt.Actor):
         bx,by=_sc(view,s.at)
         cx,cy=W/2,by+s.callout_offset[1]
         ph_r=(dt*1.15)%1.0
-        cv.drawCircle(bx,by,22+115*ph_r,_st((60,235,255),0.75*al*(1-ph_r),4.0))
+        cv.drawCircle(bx,by,22+115*ph_r,_st((60,235,255),0.75*al*(1-ph_r),4.5))
 
         u0=GS._spring(dt)
         bob0=math.sin(dt*3.1)*6.0
-        SA.draw_img(cv,s.im_spx,cx-145,cy-35+bob0,scale=0.95*u0*(1.0+0.025*math.sin(dt*3.6)),rot_deg=math.cos(dt*2.2)*2.0,al=al)
-        SA.draw_img(cv,s.im_stl,cx+155,cy-35-bob0*0.8,scale=0.95*u0*(1.0+0.025*math.cos(dt*3.4)),rot_deg=math.sin(dt*2.1)*2.0,al=al)
+        SA.draw_img(cv,s.im_spx,cx-165,cy-45+bob0,scale=0.95*u0*(1.0+0.025*math.sin(dt*3.6)),rot_deg=math.cos(dt*2.2)*2.0,al=al)
+        SA.draw_img(cv,s.im_stl,cx+175,cy-45-bob0*0.8,scale=0.95*u0*(1.0+0.025*math.cos(dt*3.4)),rot_deg=math.sin(dt*2.1)*2.0,al=al)
 
         dt_m=t-s.t_musk
         if dt_m>0:
             u_m=GS._spring(dt_m)
-            bob_m=math.cos(dt*2.9)*6.5
-            SA.draw_img(cv,s.im_em,cx,cy+105+bob_m,scale=0.96*u_m*(1.0+0.025*math.sin(dt*3.5)),al=al)
-            n_sat=min(6,max(1,int(round(6*clamp(dt_m/1.2)))))
-            GS._cstr(cv,f"Redmond Factory · {n_sat} Satellites / Day",cx,cy+225+bob_m*0.4,s.f_sub,(60,235,255),al*u_m,outline_w=9.0)
+            bob_m=math.cos(dt*2.9)*6.0
+            SA.draw_img(cv,s.im_em,cx,cy+115+bob_m,scale=0.96*u_m*(1.0+0.02*math.sin(dt*3.5)),al=al)
+            CS.draw_pill_label(cv,"6 SATS / DAY",cx,cy+275+bob_m*0.4,s.f_hdr,(80,250,175),(10,22,38),(45,245,175),al=al*u_m,pad_x=30,pad_y=12)
 
 class CapeLaunchFX(gt.Actor):
-    """Beat 2 (L03 Cape Canaveral Falcon 9 Launch & Starlink String-of-Pearls Deployment Train):
-    - Stage 1 (`on('L03',4)`): Real **Falcon 9 Launch** photo (`starlink_stack_launch.jpg`) + ascending orbital insertion arc over the Atlantic!
-    - Stage 2 (`on('L03',8)`): Real **60 Flat Satellites Stack** photo (`starlink_fairing_stack.jpg`) + iconic **Starlink "String-of-Pearls" satellite train** fanning out into orbit with glowing cyan solar wings and telemetry vectors!"""
+    """Beat 2 (L03 Cape Canaveral Falcon 9 Launch & 60 Satellites Stack):
+    - Curved Falcon 9 ascent trajectory out over the Atlantic + Single Centered 410x265 Real Photo + Giant 56px Pill Badge!"""
     z=16; qc_kind="region"; phenomenon=True; wake=True; key=True
     callout_offset=(0, 220)
     def __init__(s,t0,t1,t_stack,at,fo=0.25,**kw):
         super().__init__(t0,t1,**kw); s.tag=kw.get("tag","cape_fx"); s.at=at; s.t_stack=t_stack; s.fo=fo
-        s.im_lch=CS.archival_sticker("starlink_stack_launch.jpg", 205, 185, circle=False, rim_px=7)
-        s.im_stk=CS.archival_sticker("starlink_fairing_stack.jpg", 235, 185, circle=False, rim_px=7)
-        s.f_sub=GS._font("Fredoka",700,30)
-        s.f_tag=GS._font("Fredoka",700,22)
-    def screen_px(s,view,t): return 380.0
+        s.im_lch=CS.archival_sticker("starlink_stack_launch.jpg", 410, 265, circle=False, rim_px=9)
+        s.im_stk=CS.archival_sticker("starlink_fairing_stack.jpg", 410, 265, circle=False, rim_px=9)
+        s.f_hdr=GS._font("Fredoka",700,56)
+    def screen_px(s,view,t): return 480.0
     def draw(s,cv,view,t):
         al=FX._env(t,s.t0,s.t1+s.fo,0.18,s.fo)
         if al<=0.01 or t<s.t0: return
         dt=t-s.t0
         bx,by=_sc(view,s.at)
-        cx,cy=W/2,by+s.callout_offset[1]
-
-        # Ascending orbital insertion trajectory from Pad 40 out over the Atlantic
-        u_tr=GS._ee(clamp(dt/1.45))
+        # Ascending curved Falcon 9 orbital insertion trajectory from Pad 40 out over the Atlantic
+        u_tr=GS._ee(clamp(dt/1.35))
         pa=skia.Path()
         pa.moveTo(float(bx),float(by))
-        pa.cubicTo(float(bx+85),float(by-110),float(bx+195),float(by-205),float(bx+335),float(by-275))
-        CS.draw_progressive_path(cv,pa,u_tr,col=(255,185,45),core_w=6.0,glow_w=20.0,al=al,show_head=True)
+        pa.cubicTo(float(bx+95),float(by-120),float(bx+215),float(by-215),float(bx+365),float(by-285))
+        CS.draw_progressive_path(cv,pa,u_tr,col=(255,195,45),core_w=8.5,glow_w=28.0,al=al,show_head=True)
 
-        # String-of-Pearls satellite deployment train fanning out along the upper orbital arc!
         pm=skia.PathMeasure(pa,False); L_p=pm.getLength()
         if L_p>20 and u_tr>0.35:
             u_tr_s=clamp((u_tr-0.35)/0.65)
-            for k_s in range(12):
-                d_s=L_p*(0.28 + 0.68*(k_s/11.0)*u_tr_s)
+            for k_s in range(8):
+                d_s=L_p*(0.28 + 0.68*(k_s/7.0)*u_tr_s)
                 pt=pm.getPosTan(float(d_s))
                 if pt:
-                    pos,tan=pt
+                    pos,_=pt
                     sx,sy=float(pos.x()),float(pos.y())
-                    nx,ny=-float(tan.y()),float(tan.x())
-                    # Slight fan-out dispersion perpendicular to trajectory
-                    fan=(k_s-5.5)*2.2*clamp((dt-0.8)/1.2)
-                    sx+=nx*fan; sy+=ny*fan
-                    cv.drawLine(sx-10,sy-5,sx+10,sy+5,_st((60,235,255),0.88*al,3.0))
-                    cv.drawCircle(sx,sy,7.5,PR.P((60,235,255),0.82*al,blur=3))
-                    cv.drawCircle(sx,sy,3.8,PR.P((255,255,255),al))
-            GS._cstr(cv,"String-of-Pearls Orbit Train (60 V2 Mini)",bx+175,by-255,s.f_tag,(80,245,255),0.95*al*u_tr_s,outline_w=7.0)
+                    cv.drawCircle(sx,sy,11.0,PR.P((60,235,255),0.88*al,blur=3))
+                    cv.drawCircle(sx,sy,5.5,PR.P((255,255,255),al))
 
-        u1=GS._spring(dt)
-        bob1=math.sin(dt*3.0)*6.5
-        SA.draw_img(cv,s.im_lch,cx-155,cy+bob1,scale=u1*(1.0+0.025*math.sin(dt*3.5)),rot_deg=-3.0+math.cos(dt*2.3)*2.0,al=al)
-
+        bob=math.sin(dt*3.0)*5.5
         dt_s=t-s.t_stack
-        if dt_s>0:
+        if dt_s<=0:
+            u1=GS._spring(dt)
+            SA.draw_img(cv,s.im_lch,W/2,1055+bob,scale=u1*(1.0+0.02*math.sin(dt*3.5)),rot_deg=-2.0,al=al)
+            CS.draw_pill_label(cv,"FALCON 9 LAUNCH",W/2,1255+bob*0.4,s.f_hdr,(255,214,45),(10,18,34),(255,214,45),al=al*u1,pad_x=30,pad_y=12)
+        else:
             u2=GS._spring(dt_s)
-            bob2=math.cos(dt*2.9)*6.5
-            SA.draw_img(cv,s.im_stk,cx+155,cy+bob2,scale=u2*(1.0+0.025*math.cos(dt*3.4)),rot_deg=3.0+math.sin(dt*2.1)*2.0,al=al)
-            GS._cstr(cv,"Falcon 9 · 60 Flat Satellites / Launch",cx,cy+128+bob2*0.4,s.f_sub,(255,214,40),al*u2,outline_w=9.0)
+            SA.draw_img(cv,s.im_stk,W/2,1055+bob,scale=u2*(1.0+0.02*math.cos(dt*3.4)),rot_deg=2.0,al=al)
+            CS.draw_pill_label(cv,"60 SATS / LAUNCH ✅",W/2,1255+bob*0.4,s.f_hdr,(80,250,175),(10,22,38),(45,245,175),al=al*u2,pad_x=30,pad_y=12)
 
 class OrbitLatencyChartFX(gt.Actor):
-    """Beat 3 (L04-L05): 2-Stage Orbit Altitude & Signal Lag Bars + Earth-to-Orbit Vertical Signal Round-Trip Diagram (`[text-pill-fit]` verified!):
-    - Top Half: Horizontal comparison bars (`Old Satellites · 36,000 km · 600 ms` vs `Starlink · 550 km · 25 ms! (24x Faster)`).
-    - Bottom Half (`y = cy+105..cy+285`): Interactive **Earth-to-Orbit Signal Round-Trip Scale Diagram** showing a glowing blue Earth horizon curve at bottom, the low `550 km LEO Shell` right above Earth bouncing fast emerald laser pulses (`25 ms`), and the distant `36,000 km GEO Satellite` at top with a slow red signal dot (`65x Closer!`)!"""
+    """Beat 3 (L04-L05): Open-Map 36,000 km vs 550 km Orbit Comparison (ZERO Bar Chart, ZERO Blue-Circle 'EARTH' Box!):
+    - Stage 1 (L04): High red dashed geostationary arc over North America + Real Satellite Fairing Stack Photo + Giant 56px Red Pill Badge '600ms LAG ❌'!
+    - Stage 2 (L05): Fast emerald low-Earth-orbit laser stream right across North America + Single Centered 410x265 Real Starlink Satellite Train Photo (`starlink_train_real.jpg`) + Giant 56px Emerald Pill Badge '25ms (24x FASTER) ✅'!"""
     z=16; qc_kind="region"; phenomenon=True; wake=True; key=True
     def __init__(s,t0,t1,t_l05,fo=0.25,**kw):
         super().__init__(t0,t1,**kw); s.tag=kw.get("tag","orbit_bars"); s.t_l05=t_l05; s.fo=fo
-        s.f_hdr=GS._font("Fredoka",700,32)
-        s.f_bar=GS._font("Fredoka",700,26)
-        s.f_diag=GS._font("Fredoka",700,22)
-        s.pill_checks=[
-            (s.f_bar, "Old Satellites · 36,000 km · 600 ms", 540.0, 52.0),
-        ]
-    def screen_px(s,view,t): return 420.0
+        s.im_geo=CS.archival_sticker("starlink_fairing_stack.jpg", 410, 265, circle=False, rim_px=9)
+        s.im_leo=CS.archival_sticker("starlink_train_real.jpg", 410, 265, circle=False, rim_px=9)
+        s.f_hdr=GS._font("Fredoka",700,56)
+        s.geo_arc=_catmull([(-115.0,46.0),(-98.0,50.5),(-82.0,50.5),(-65.0,46.0)], n_seg=8)
+        s.leo_arc=_catmull([(-115.0,34.5),(-98.0,38.5),(-82.0,38.5),(-65.0,34.5)], n_seg=8)
+    def screen_px(s,view,t): return 520.0
     def draw(s,cv,view,t):
         al=FX._env(t,s.t0,s.t1+s.fo,0.18,s.fo)
         if al<=0.01 or t<s.t0: return
         dt=t-s.t0
-        cx,cy=W/2,865.0
-        u_hdr=GS._spring(dt)
-        GS._cstr(cv,"Satellite Orbit & Signal Lag (Shorter = Faster!)",cx,cy-135,s.f_hdr,(255,214,40),al*u_hdr,outline_w=9.0)
+        bob=math.sin(dt*3.1)*5.5
+        # High-altitude red dashed GEO arc across the map
+        u1=GS._ee(clamp(dt/0.85))
+        g_pts=[_sc(view,p) for p in s.geo_arc]
+        pa_g=skia.Path(); pa_g.moveTo(*g_pts[0])
+        for q in g_pts[1:]: pa_g.lineTo(*q)
+        d_p=_st((255,65,55),0.96*al,9.5)
+        d_p.setPathEffect(skia.DashPathEffect.Make([24,14],(-dt*45)%38))
+        cv.drawPath(pa_g,_st((0,0,0),0.55*al,15.0,4))
+        cv.drawPath(pa_g,d_p)
 
-        x_start=cx-315.0
-        # Stage 1 (L04): Geostationary 36,000 km / 600 ms Lag (540px red bar)
-        u_b1=GS._ee(clamp((dt-0.15)/0.75))
-        if u_b1>0.02:
-            ry1=cy-55.0+math.sin(dt*2.8)*2.5
-            w1=max(64.0,540.0*u_b1)
-            rc1=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x_start,ry1-27,w1,54.0),27,27)
-            cv.drawRRect(rc1,PR.P((0,0,0),0.55*al,blur=9))
-            cv.drawRRect(rc1,_st((255,255,255),al,6.0))
-            cv.drawRRect(rc1,PR.P((215,42,42),al))
-            if u_b1>0.65:
-                GS._lstr(cv,"Old Satellites · 36,000 km · 600 ms",x_start+28,ry1+9,s.f_bar,(255,255,255),al,outline_w=6.0)
-            ph1=(dt*0.32)%1.0
-            cv.drawCircle(x_start+w1*ph1,ry1+38,10,PR.P((255,75,65),0.9*al,blur=3))
-            cv.drawCircle(x_start+w1*ph1,ry1+38,5,PR.P((255,255,255),al))
-
-        # Stage 2 (L05): Starlink 550 km / 25 ms Lag (85px glowing emerald sprint bar + text to the right)
         dt5=t-s.t_l05
-        if dt5>0:
-            u_b2=GS._ee(clamp(dt5/0.55))
-            ry2=cy+38.0+math.cos(dt*3.0)*2.5
-            w2=max(52.0,85.0*u_b2)
-            rc2=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x_start,ry2-27,w2,54.0),27,27)
-            cv.drawRRect(rc2,PR.P((0,0,0),0.55*al,blur=9))
-            cv.drawRRect(rc2,_st((255,255,255),al,6.0))
-            cv.drawRRect(rc2,PR.P((20,225,155),al))
-            pulse_r=22.0+8.0*math.sin(dt*6.0)
-            cv.drawCircle(x_start+w2,ry2,pulse_r,PR.P((118,255,195),0.75*al,blur=10))
-            if u_b2>0.55:
-                GS._lstr(cv,"Starlink · 550 km · 25 ms! (24x Faster)",x_start+105,ry2+9,s.f_bar,(118,255,185),al,outline_w=8.0)
-
-        # Earth-to-Orbit Signal Round-Trip Diagram Box (y = cy+115..cy+305)
-        y_box=cy+110.0; w_box=660.0; h_box=185.0
-        rc_b=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(cx-w_box/2,y_box,w_box,h_box),20,20)
-        cv.drawRRect(rc_b,PR.P((8,16,32),0.82*al))
-        cv.drawRRect(rc_b,_st((80,210,255),0.75*al,3.0))
-        # Earth horizon curve along left side of diagram
-        ex_e=cx-w_box/2+68.0; ey_top=y_box+48.0; ey_bot=y_box+138.0
-        cv.drawCircle(ex_e-45,y_box+h_box/2,78,PR.P((24,135,225),0.85*al))
-        cv.drawCircle(ex_e-45,y_box+h_box/2,78,_st((110,235,255),0.95*al,3.5))
-        GS._cstr(cv,"EARTH",ex_e-8,y_box+h_box/2+8,s.f_diag,(255,255,255),al,outline_w=6.0)
-        # GEO path (long horizontal round-trip across entire box)
-        gx1=cx+w_box/2-45.0
-        d_geo=_st((255,75,65),0.75*al,3.2); d_geo.setPathEffect(skia.DashPathEffect.Make([10,8],0))
-        cv.drawLine(ex_e+32,ey_top,gx1,ey_top,d_geo)
-        cv.drawCircle(gx1,ey_top,11,PR.P((235,55,48),al))
-        cv.drawCircle(gx1,ey_top,11,_st((255,255,255),al,2.5))
-        ph_g=abs(((dt*0.55)%2.0)-1.0)
-        cv.drawCircle(ex_e+32+(gx1-ex_e-32)*ph_g,ey_top,8,PR.P((255,214,45),al))
-        GS._cstr(cv,"GEO 36,000 km (600 ms Round-Trip)",0.5*(ex_e+32+gx1),ey_top-14,s.f_diag,(255,150,140),al,outline_w=6.0)
-        # LEO path (65x closer, right next to Earth!)
-        if dt5>0:
-            lx1=ex_e+115.0
-            cv.drawLine(ex_e+32,ey_bot,lx1,ey_bot,_st((35,245,175),0.95*al,5.0))
-            cv.drawCircle(lx1,ey_bot,11,PR.P((20,225,155),al))
-            cv.drawCircle(lx1,ey_bot,11,_st((255,255,255),al,2.5))
-            ph_l=abs(((dt5*4.8)%2.0)-1.0)
-            cv.drawCircle(ex_e+32+(lx1-ex_e-32)*ph_l,ey_bot,8.5,PR.P((255,255,255),al))
-            GS._lstr(cv,"LEO 550 km · 65x Closer! (25 ms Bounce)",lx1+22,ey_bot+8,s.f_diag,(118,255,185),al,outline_w=6.5)
+        if dt5<=0:
+            u_g=GS._spring(dt-0.15)
+            SA.draw_img(cv,s.im_geo,W/2,1055+bob,scale=u_g*(1.0+0.02*math.sin(dt*3.5)),rot_deg=-1.8,al=al)
+            CS.draw_pill_label(cv,"OLD SATS: 600ms LAG ❌",W/2,1255+bob*0.4,s.f_hdr,(255,255,255),(195,28,32),(255,214,45),al=al*u_g,pad_x=30,pad_y=12)
+        else:
+            # Stage 2 (L05): Low-Earth-Orbit emerald laser stream + Real Starlink Train in Night Sky Photo!
+            u2=GS._ee(clamp(dt5/0.75))
+            l_pts=[_sc(view,p) for p in s.leo_arc]
+            pa_l=skia.Path(); pa_l.moveTo(*l_pts[0])
+            for q in l_pts[1:]: pa_l.lineTo(*q)
+            CS.draw_progressive_path(cv,pa_l,u2,col=(45,245,175),core_w=9.5,glow_w=30.0,al=al,show_head=(u2<0.98))
+            pm=skia.PathMeasure(pa_l,False); L_l=pm.getLength()
+            if L_l>10:
+                for p_i in range(4):
+                    ph_p=((dt*1.15)+p_i*0.25)%1.0
+                    if ph_p<=u2:
+                        pt=pm.getPosTan(float(L_l*ph_p))
+                        if pt:
+                            pos,_=pt
+                            cv.drawCircle(float(pos.x()),float(pos.y()),14,PR.P((45,245,175),0.95*al,blur=4))
+                            cv.drawCircle(float(pos.x()),float(pos.y()),7.0,PR.P((255,255,255),al))
+            u_l=GS._spring(dt5)
+            SA.draw_img(cv,s.im_leo,W/2,1055+bob,scale=u_l*(1.0+0.02*math.cos(dt*3.5)),rot_deg=1.8,al=al)
+            CS.draw_pill_label(cv,"25ms (24x FASTER) ✅",W/2,1255+bob*0.4,s.f_hdr,(80,250,175),(10,22,38),(45,245,175),al=al*u_l,pad_x=30,pad_y=12)
 
 class GlobalLaserGridFX(gt.Actor):
-    """Beat 4 (L06-L08 Trans-Atlantic Curved Geodesic Orbital Laser Lattice):
-    - Stage 1 (`L06`): 3 curved LEO orbital shells + 15 moving satellite nodes with coverage footprints across North America, the Atlantic & Europe!
-    - Stage 2 (`L07`): Geodesic inter-satellite laser lattice + active high-visibility **New York ➔ Sat-1 ➔ Sat-2 ➔ Sat-3 ➔ Sat-4 ➔ London** 200 Gbps laser relay handoff!
-    - Stage 3 (`L08`): Mid-Atlantic 3D Ship & 3D Airliner lock onto passing satellites with live uplink cones!"""
+    """Beat 4 (L06-L08 Trans-Atlantic Curved Geodesic Orbital Laser Arcs + Real Maritime Ship & Boeing 787 Photos):
+    - ZERO flat blue circle grid and ZERO 2D clip-art ship/plane!
+    - Draws 3 smooth Catmull-Rom geodesic orbital arcs across the North Atlantic with racing laser packets + Single Centered 410x265 Real Photos (`starlink_train_real.jpg`, `cargo_ship_real.jpg`, `boeing787_real.jpg`) + Giant 56px Pill Badges!"""
     z=15; qc_kind="region"; phenomenon=False; wake=True; key=True
     def __init__(s,t0,t1,t_l07,t_l08,fo=0.25,**kw):
         super().__init__(t0,t1,**kw); s.tag=kw.get("tag","laser_grid"); s.t_l07=t_l07; s.t_l08=t_l08; s.fo=fo
-        s.im_sh=CS.hf_img("ship")
-        s.im_pl=CS.hf_img("plane")
-        s.f_lb=GS._font("Fredoka",700,30)
-        s.f_tag=GS._font("Fredoka",700,22)
-        s.shells=[
-            [(-78.0,45.0),(-62.0,50.5),(-44.0,53.5),(-25.0,54.0),(-8.0,52.5)],
-            [(-74.0,40.7),(-58.0,45.5),(-40.0,48.2),(-21.0,49.5),(-2.0,51.2)],
-            [(-70.0,32.0),(-54.0,37.2),(-36.0,40.5),(-18.0,42.5),(-4.0,43.5)],
+        s.im_tr=CS.archival_sticker("starlink_train_real.jpg", 410, 265, circle=False, rim_px=9)
+        s.im_sh=CS.archival_sticker("cargo_ship_real.jpg", 410, 265, circle=False, rim_px=9)
+        s.im_pl=CS.archival_sticker("boeing787_real.jpg", 410, 265, circle=False, rim_px=9)
+        s.f_hdr=GS._font("Fredoka",700,56)
+        s.arcs=[
+            _catmull([(-76.0,44.5),(-58.0,51.5),(-38.0,54.5),(-18.0,53.5),(-4.0,51.5)], n_seg=8),
+            _catmull([(-74.0,40.7),(-56.0,46.8),(-36.0,49.5),(-16.0,49.8),(-2.0,48.5)], n_seg=8),
+            _catmull([(-72.0,35.5),(-54.0,41.2),(-34.0,44.0),(-15.0,44.2),(-5.0,42.5)], n_seg=8),
         ]
         s.wide_pts=[(-76.0, 38.0), (-6.0, 48.0)]
-    def screen_px(s,view,t): return 440.0
+    def screen_px(s,view,t): return 520.0
     def draw(s,cv,view,t):
         al=FX._env(t,s.t0,s.t1+s.fo,0.18,s.fo)
         if al<=0.01 or t<s.t0: return
         dt=t-s.t0
-        # Slight orbital drift of satellite nodes along their shells
-        drift_lon=math.sin(dt*0.85)*0.65
-        grid_pts=[]
-        for r_idx,row in enumerate(s.shells):
-            r_scr=[]
-            for c_idx,(lo,la) in enumerate(row):
-                r_scr.append(_sc(view,(lo+drift_lon*(1 if r_idx!=1 else -1),la)))
-            grid_pts.append(r_scr)
+        u_a=GS._ee(clamp(dt/1.25))
+        cols=[(60,235,255),(255,214,45),(45,245,175)]
+        for idx,arc_pts in enumerate(s.arcs):
+            pts=[_sc(view,p) for p in arc_pts]
+            pa=skia.Path(); pa.moveTo(*pts[0])
+            for q in pts[1:]: pa.lineTo(*q)
+            col_c=cols[idx]
+            CS.draw_progressive_path(cv,pa,u_a,col=col_c,core_w=7.5 if idx==1 else 5.5,glow_w=26.0 if idx==1 else 18.0,al=0.92*al,show_head=(u_a<0.98))
+            pm=skia.PathMeasure(pa,False); L_p=pm.getLength()
+            if L_p>10:
+                for p_i in range(3):
+                    ph_l=((dt*0.85)+p_i*0.33+idx*0.18)%1.0
+                    if ph_l<=u_a:
+                        pt=pm.getPosTan(float(L_p*ph_l))
+                        if pt:
+                            pos,_=pt
+                            cv.drawCircle(float(pos.x()),float(pos.y()),13 if idx==1 else 10,PR.P(col_c,0.92*al,blur=4))
+                            cv.drawCircle(float(pos.x()),float(pos.y()),6.5 if idx==1 else 5.0,PR.P((255,255,255),al))
 
-        # Stage 1 (L06): LEO satellite coverage patches & orbital nodes
-        for r_idx,row in enumerate(grid_pts):
-            for c_idx,(px,py) in enumerate(row):
-                idx=r_idx*5+c_idx
-                u_n=GS._spring(dt-idx*0.08)
-                if u_n<=0.02: continue
-                r_cov=(52.0+6.0*math.sin(dt*3.5+idx))*u_n
-                cv.drawCircle(px,py,r_cov,PR.P((60,235,255),0.10*al))
-                cv.drawCircle(px,py,r_cov,_st((60,235,255),0.48*al,2.5))
-                # Satellite solar wings + core
-                cv.drawLine(px-13*u_n,py-4*u_n,px+13*u_n,py+4*u_n,_st((120,245,255),0.95*al,3.5))
-                cv.drawCircle(px,py,9.5*u_n,PR.P((255,255,255),al))
-                cv.drawCircle(px,py,6.0*u_n,PR.P((20,225,165),al))
-
-        # Stage 2 (L07): Geodesic laser lattice + active New York -> London 200 Gbps Relay Beam
+        bob=math.sin(dt*3.1)*5.5
         dt7=t-s.t_l07
-        if dt7>-0.3:
-            u7=GS._ee(clamp((dt7+0.3)/1.35))
-            # Draw cross-shell diagonal and vertical laser links
-            for r_i in range(2):
-                for c_i in range(5):
-                    if u7>0.15*c_i:
-                        p_a=grid_pts[r_i][c_i]; p_b=grid_pts[r_i+1][c_i]
-                        cv.drawLine(p_a[0],p_a[1],p_b[0],p_b[1],_st((60,235,255),0.55*al,3.0))
-                        if c_i<4:
-                            p_d=grid_pts[r_i+1][c_i+1]
-                            cv.drawLine(p_a[0],p_a[1],p_d[0],p_d[1],_st((60,235,255),0.42*al,2.5))
-            # Draw the 3 main orbital shell laser paths
-            for r_i,row in enumerate(grid_pts):
-                pa=skia.Path(); pa.moveTo(*row[0])
-                for q in row[1:]: pa.lineTo(*q)
-                col_r=(255,214,45) if r_i==1 else (60,235,255)
-                CS.draw_progressive_path(cv,pa,u7,col=col_r,core_w=5.5 if r_i==1 else 4.0,glow_w=19.0 if r_i==1 else 14.0,al=al,show_head=(u7<0.98))
-                pm=skia.PathMeasure(pa,False); L_p=pm.getLength()
-                if L_p>10:
-                    for p_i in range(2):
-                        ph_l=((dt*1.35)+p_i*0.5+r_i*0.2)%1.0
-                        if ph_l<=u7:
-                            pt=pm.getPosTan(float(L_p*ph_l))
-                            if pt:
-                                pos,_=pt
-                                cv.drawCircle(float(pos.x()),float(pos.y()),13 if r_i==1 else 9,PR.P(col_r,0.9*al,blur=4))
-                                cv.drawCircle(float(pos.x()),float(pos.y()),6.5 if r_i==1 else 4.5,PR.P((255,255,255),al))
-
-        # Stage 3 (L08): Mid-Atlantic ship & airplane connected with live uplink beams + North America / Europe callouts
         dt8=t-s.t_l08
-        if dt8>0:
+        if dt7<=0:
+            u6=GS._spring(dt-0.15)
+            SA.draw_img(cv,s.im_tr,W/2,1055+bob,scale=u6,rot_deg=-1.8,al=al)
+            CS.draw_pill_label(cv,"7,000 SATS GRID ✅",W/2,1255+bob*0.4,s.f_hdr,(80,250,175),(10,22,38),(45,245,175),al=al*u6,pad_x=30,pad_y=12)
+        elif dt8<=0:
+            u7=GS._spring(dt7)
+            SA.draw_img(cv,s.im_sh,W/2,1055+bob,scale=u7,rot_deg=1.8,al=al)
+            CS.draw_pill_label(cv,"SPACE LASER MESH ✅",W/2,1255+bob*0.4,s.f_hdr,(255,214,45),(10,18,34),(255,214,45),al=al*u7,pad_x=30,pad_y=12)
+        else:
             u8=GS._spring(dt8)
-            sx,sy=_sc(view,(-44.0,34.5))
-            px_a,py_a=_sc(view,(-32.0,45.5))
-            # Uplink laser beams from Ship & Plane to nearest overhead LEO satellites
-            sat_sh=grid_pts[2][2]; sat_pl=grid_pts[1][2]
-            d_up=_st((118,255,185),0.9*al*u8,4.0); d_up.setPathEffect(skia.DashPathEffect.Make([10,8],0))
-            cv.drawLine(sx,sy-15,sat_sh[0],sat_sh[1],d_up)
-            cv.drawLine(px_a,py_a-15,sat_pl[0],sat_pl[1],d_up)
-            if s.im_sh is not None:
-                SA.draw_img(cv,s.im_sh,sx,sy+math.sin(dt*3.2)*5.0,scale=0.20*u8,al=al)
-            if s.im_pl is not None:
-                SA.draw_img(cv,s.im_pl,px_a,py_a+math.cos(dt*3.4)*5.0,scale=0.19*u8,rot_deg=35.0,al=al)
-            p_na=_sc(view,(-75.0,40.0)); p_eu=_sc(view,(-6.0,50.0))
-            GS._cstr(cv,"North America",clamp(p_na[0],165,W-165),p_na[1]+72,s.f_lb,(118,255,185),al*u8,outline_w=9.0)
-            GS._cstr(cv,"Europe",clamp(p_eu[0],165,W-165),p_eu[1]+72,s.f_lb,(80,235,255),al*u8,outline_w=9.0)
+            SA.draw_img(cv,s.im_pl,W/2,1055+bob,scale=u8,rot_deg=-1.8,al=al)
+            CS.draw_pill_label(cv,"OCEAN & FLIGHT WIFI ✅",W/2,1255+bob*0.4,s.f_hdr,(80,245,255),(10,20,38),(60,235,255),al=al*u8,pad_x=30,pad_y=12)
 
 # ---------------------------------------------------------------- actors
 A=[]; GRN=(20,225,165); CYAN=(60,235,255); YEL=(255,214,40)
@@ -356,30 +322,30 @@ A.append(GM.CountryLabel(-1.0,1.40,"WASHINGTON",("scr",0.46,0.23),cap=0.036,tilt
 A.append(FX.HeroFocus(0.0,a("L02",0.35),[REDM_RING],dim=0.0,ring=False,closed=True,col=GRN,core=3.0,glow=12,tag="hook"))
 
 # --- Beat 1 (L02 SpaceX Starlink Factory in Redmond, Washington): Steady `8.2->7.5 km` hold on `redm15_hr`
-A.append(CS.ProgressivePerimeterFX(a("L02",0.30),b("L02",0.05),[REDM_RING],col=GRN,fill_a=0.36,core=6.0,glow=20,trace_dur=0.50,tag="p_redm"))
-A.append(FX.HeroFocus(on("L02",5),b("L02",0.05),[REDM_RING],dim=0.14,ring=True,closed=True,col=GRN,tag="redm_hero"))
-A.append(GM.CountryLabel(on("L02",7,0.04),b("L02",-0.05),"Redmond, Washington",("scr",0.50,0.24),cap=0.026,tilt=-4.0,stagger=0.03,word=("L02",7),beat_end=b("L02"),
+A.append(CS.ProgressivePerimeterFX(a("L02",0.30),b("L02",0.05),[REDM_RING],col=GRN,fill_a=0.18,core=6.0,glow=20,trace_dur=0.50,tag="p_redm"))
+A.append(FX.HeroFocus(on("L02",5),b("L02",0.05),[REDM_RING],dim=0.12,ring=True,closed=True,col=GRN,tag="redm_hero"))
+A.append(GM.CountryLabel(on("L02",7,0.04),b("L02",-0.05),"Redmond, Washington",("scr",0.50,0.24),cap=0.028,tilt=-4.0,stagger=0.03,word=("L02",7),beat_end=b("L02"),
                          arrow=dict(to=REDMOND,off=(0,-18),bend=-0.25,w=5,head=18)))
 A.append(RedmondFactoryFX(on("L02",3),b("L02",0.05),on("L02",9),REDMOND,tag="redmond_fx"))
 
-# --- Beat 2 (L03 Cape Canaveral, Florida Falcon 9 Launch & String-of-Pearls): Steady `8.8->8.1 km` hold on `cape15_hr`
-A.append(CS.ProgressivePerimeterFX(a("L03",1.25),b("L03",0.05),[CAPE_RING],col=YEL,fill_a=0.36,core=6.0,glow=20,trace_dur=0.50,tag="p_cape"))
-A.append(FX.HeroFocus(on("L03",1),b("L03",0.05),[CAPE_RING],dim=0.14,ring=True,closed=True,col=YEL,tag="cape_hero"))
-A.append(GM.CountryLabel(on("L03",3,0.04),b("L03",-0.05),"Cape Canaveral",("scr",0.44,0.24),cap=0.026,tilt=-4.0,stagger=0.03,word=("L03",3),beat_end=b("L03"),
+# --- Beat 2 (L03 Cape Canaveral, Florida Falcon 9 Launch): Steady `8.8->8.1 km` hold on `cape15_hr` (ZERO yellow rectangle!)
+A.append(ShorelineGlowFX(a("L03",1.25),b("L03",0.05),[CAPE_COAST_CURVE],[YEL],tag="p_cape"))
+A.append(FX.HeroFocus(on("L03",1),b("L03",0.05),[CAPE_COAST_CURVE],dim=0.10,ring=True,closed=False,col=YEL,tag="cape_hero"))
+A.append(GM.CountryLabel(on("L03",3,0.04),b("L03",-0.05),"Cape Canaveral",("scr",0.44,0.24),cap=0.028,tilt=-4.0,stagger=0.03,word=("L03",3),beat_end=b("L03"),
                          arrow=dict(to=CAPE,off=(0,-18),bend=-0.25,w=5,head=18)))
 A.append(CapeLaunchFX(on("L03",4),b("L03",0.05),on("L03",8),CAPE,tag="cape_fx"))
 
-# --- Beat 3 (L04-L05 36,000 km vs 550 km Orbit & Latency Comparison Bars + Vertical Round-Trip Diagram):
+# --- Beat 3 (L04-L05 36,000 km vs 550 km Orbit Comparison on Open Map):
 A.append(GM.BigNum(on("L04",4),w("L04",8,-0.1),"36,000 km",NUM,160,col=(255,110,95),word=("L04",4),beat_end=w("L04",8)))
 A.append(GM.BigNum(on("L05",6),w("L05",10,-0.1),"550 km",NUM,170,col=GRN,word=("L05",6),beat_end=w("L05",10)))
 A.append(OrbitLatencyChartFX(a("L04",0.25),b("L05",0.85),a("L05",0.0),tag="orbit_bars"))
 
-# --- Beat 4 (L06-L08 Trans-Atlantic Geodesic Laser Grid): Steady hold keeping North America & Europe in frame!
+# --- Beat 4 (L06-L08 Trans-Atlantic Curved Geodesic Laser Grid): Steady hold keeping North America & Europe in frame!
 A.append(GlobalLaserGridFX(a("L06",0.65),b("L08",0.08),a("L07",0.0),a("L08",0.0),tag="laser_grid"))
 A.append(GM.BigNum(on("L07",7),b("L07",-0.05),"200 Gbps",NUM,165,col=CYAN,word=("L07",7),beat_end=b("L07")))
 
 # --- L09 Payoff & Seamless Loop Return to Washington State Regional View (U0)
-A.append(FX.HeroFocus(w("L09",9,-0.06),w("L09",12,0.15),[REDM_RING,CAPE_RING],dim=0.14,ring=True,closed=True,col=GRN,tag="payoff"))
+A.append(FX.HeroFocus(w("L09",9,-0.06),w("L09",12,0.15),[REDM_RING,CAPE_COAST_CURVE],dim=0.12,ring=True,closed=False,col=GRN,tag="payoff"))
 A.append(GS.StateFillFX(w("L09",12,0.05),TOT+1.0,[("USA","Washington")],col=GRN,fill_a=0.46,core=6.0,glow=22,stagger=0.0,tag="loop_wa"))
 A.append(GM.CountryLabel(TOT-1.25,TOT+1.0,"WASHINGTON",("scr",0.46,0.23),cap=0.036,tilt=-4.0,
                          arrow=dict(to=WA_CENTER,off=(0,-18),bend=-0.26,w=6,head=22)))
@@ -433,7 +399,7 @@ LAYERS=[
     ("redm11_hr",160000,220000,0.08),
     ("cape11_hr",160000,220000,0.08),
     ("redm15_hr",580000,720000,0.08),
-    ("cape15_hr",580000,720000,0.08)
+    ("cape15_hr",660000,760000,0.08)
 ]
 BLURS=[]
 gt.cap_chunks=lambda caps,maxw=5: caps

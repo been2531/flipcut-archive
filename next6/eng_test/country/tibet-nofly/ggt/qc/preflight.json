@@ -84,11 +84,11 @@
  "weather_fx": [],
  "track": "geo",
  "key_px": {
-  "TibetFlightRadarFX#flight_radar": 400.0,
-  "EverestCrestFX#everest_fx": 340.0,
-  "DecompressionProfileFX#decomp": 430.0,
-  "LhasaDiversionFX#lhasa_fx": 360.0,
-  "TibetFlightRadarFX#detour_end": 400.0
+  "TibetFlightRadarFX#flight_radar": 480.0,
+  "EverestCrestFX#everest_fx": 480.0,
+  "DecompressionProfileFX#decomp": 520.0,
+  "LhasaDiversionFX#lhasa_fx": 480.0,
+  "TibetFlightRadarFX#detour_end": 480.0
  },
  "empty_beat": {
   "longest_s": 0,
@@ -169,14 +169,19 @@
   "file": "/workspace/next6/eng_test/country/tibet-nofly/thumb/thumb_tibet-nofly.jpg",
   "mp4_frame0_embedded": true
  },
+ "font_floor": {
+  "min_px": 56,
+  "below_34px": []
+ },
+ "polygon_box_fails": [],
  "semantics": {
   "declared": 10,
   "kinds": {
-   "prop": 0,
-   "number": 4,
+   "label": 6,
    "badge": 0,
+   "prop": 0,
    "graphic": 0,
-   "label": 6
+   "number": 4
   }
  },
  "fails": []

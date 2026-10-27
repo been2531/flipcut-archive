@@ -1,0 +1,6 @@
+0 276 /workspace/next6/eng_test/country/panama-drought/ggt/build_ggt/parts/p00.mp4
+276 551 /workspace/next6/eng_test/country/panama-drought/ggt/build_ggt/parts/p01.mp4
+551 826 /workspace/next6/eng_test/country/panama-drought/ggt/build_ggt/parts/p02.mp4
+826 1102 /workspace/next6/eng_test/country/panama-drought/ggt/build_ggt/parts/p03.mp4
+1102 1378 /workspace/next6/eng_test/country/panama-drought/ggt/build_ggt/parts/p04.mp4
+1378 1653 /workspace/next6/eng_test/country/panama-drought/ggt/build_ggt/parts/p05.mp4
