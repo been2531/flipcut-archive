@@ -133,8 +133,8 @@ class WideContinentTagsFX(gt.Actor):
         al=FX._env(t,s.t0,s.t1+s.fo,0.15,s.fo)
         if al<=0.01 or t<s.t0: return
         dt=t-s.t0; u=GS._spring(dt*1.3); bob=4.0*math.sin(dt*2.8)
-        SA.draw_img(cv,s.lg_esp,285,455+bob,scale=u,rot_deg=-2.5,al=al)
-        CS.draw_pill_label(cv,"EUROPE (SPAIN)",285,540+bob*0.4,s.f_pil,(255,255,255),(12,20,36),(255,165,45),al=al*u,pad_x=20,pad_y=8)
+        SA.draw_img(cv,s.lg_esp,230,455+bob,scale=u,rot_deg=-2.5,al=al)
+        CS.draw_pill_label(cv,"EUROPE (SPAIN)",230,545+bob*0.4,s.f_pil,(255,255,255),(12,20,36),(255,165,45),al=al*u,pad_x=20,pad_y=8)
         u2=GS._spring((dt-0.15)*1.3)
         if u2>0.02:
             SA.draw_img(cv,s.lg_mar,795,920-bob,scale=u2,rot_deg=2.5,al=al)
@@ -192,7 +192,7 @@ class BridgeEliminationFX(gt.Actor):
         bob=math.sin(dt*3.1)*5.0
         u_fl=GS._spring(dt-0.12)
         if u_fl>0.02:
-            SA.draw_img(cv,s.lg_esp,230,480+bob,scale=u_fl,rot_deg=-2.5+math.sin(dt*2.4)*1.5,al=al)
+            SA.draw_img(cv,s.lg_esp,200,520+bob,scale=u_fl,rot_deg=-2.5+math.sin(dt*2.4)*1.5,al=al)
             SA.draw_img(cv,s.lg_mar,860,520-bob,scale=u_fl,rot_deg=2.5+math.cos(dt*2.4)*1.5,al=al)
         dt_b=t-s.t_blk
         if dt_b>0:
@@ -290,7 +290,7 @@ class ShippingFaultBlockFX(gt.Actor):
             CS.draw_progressive_path(cv,pa_f,u_f,col=(255,50,45),core_w=6.5,glow_w=24.0,al=al,show_head=True)
             mx,my=f_pts[len(f_pts)//2]
             CS.draw_red_x_stamp(cv,mx,my+32.0,r=42.0*u_f,al=al)
-            CS.draw_pill_label(cv,"300 SHIPS + FAULT LINE",705,985,s.f_sub,(255,214,45),(195,28,32),(255,255,255),al=al*u_f,pad_x=24,pad_y=10)
+            CS.draw_pill_label(cv,"300 SHIPS + FAULT LINE",340,595,s.f_sub,(255,214,45),(195,28,32),(255,255,255),al=al*u_f,pad_x=24,pad_y=10)
 
 class TangierRailTunnelFX(gt.Actor):
     """Beat 4 (L06-L07): THE ONLY PATH — 300 m Camarinal Sill & 38 km Subsea Rail Tunnel (pills at (725, 965) so TUNNEL_SPINE on left is 100% uncovered!)"""
@@ -312,7 +312,7 @@ class TangierRailTunnelFX(gt.Actor):
         CS.draw_progressive_path(cv,pa_t,u_sill,col=(45,245,175),core_w=6.0,glow_w=22.0,al=0.85*al,show_head=(u_sill<0.98))
         dt7=t-s.t_l07
         if dt7<=0:
-            CS.draw_pill_label(cv,"300m SHALLOW RIDGE",725,965,s.f_hdr,(80,250,175),(10,22,38),(45,245,175),al=al*GS._spring(dt-0.12),pad_x=24,pad_y=10)
+            CS.draw_pill_label(cv,"300m SHALLOW RIDGE",725,625,s.f_hdr,(80,250,175),(10,22,38),(45,245,175),al=al*GS._spring(dt-0.12),pad_x=24,pad_y=10)
         else:
             u_tun=GS._ee(clamp(dt7/0.95))
             cv.drawPath(pa_t,_st((0,0,0),0.75*al,26.0,5))
@@ -327,7 +327,7 @@ class TangierRailTunnelFX(gt.Actor):
                             pos,_=pt
                             cv.drawCircle(float(pos.x()),float(pos.y()),14,PR.P((45,245,175),0.95*al,blur=4))
                             cv.drawCircle(float(pos.x()),float(pos.y()),7.0,PR.P((255,255,255),al))
-            CS.draw_pill_label(cv,"38 KM RAIL TUNNEL",725,965,s.f_hdr,(80,250,175),(10,22,38),(60,235,255),al=al*GS._spring(dt7-0.12),pad_x=26,pad_y=10)
+            CS.draw_pill_label(cv,"38 KM RAIL TUNNEL",725,625,s.f_hdr,(80,250,175),(10,22,38),(60,235,255),al=al*GS._spring(dt7-0.12),pad_x=26,pad_y=10)
 
 class GibraltarPayoffFX(gt.Actor):
     """L08 Wide Spain-Morocco Payoff comparing 14 km / 900 m Abyss vs 38 km Rail Tunnel (pill at y=1015 below the Strait!)."""
@@ -355,7 +355,7 @@ A.append(GS.DaylightClarityFX(0.0,TOT,alpha=0.12,col=(255,188,52),fi=0.01,fo=0.0
 # --- L01 Opening Regional Hook (Spain + Morocco + 14 km Strait of Gibraltar):
 A.append(GS.StateFillFX(0.0,a("L02",0.25),["ESP"],col=ORG,fill_a=0.42,core=6.0,glow=22,stagger=0.0,tag="open_esp"))
 A.append(GS.StateFillFX(0.0,a("L02",0.25),["MAR"],col=YEL,fill_a=0.38,core=6.0,glow=22,stagger=0.0,tag="open_mar"))
-A.append(GM.CountryLabel(-1.0,w("L01",11,0.20),"GIBRALTAR",("scr",0.55,0.23),cap=0.036,tilt=-4.0,
+A.append(GM.CountryLabel(-1.0,w("L01",11,0.20),"GIBRALTAR",("scr",0.60,0.22),cap=0.036,tilt=-4.0,
                          arrow=dict(to=GIB_CENTER,off=(0,-18),bend=-0.22,w=6,head=22)))
 A.append(WideContinentTagsFX(on("L01",4),w("L01",11,0.20),tag="wide_tags"))
 A.append(K.OpenRing(on("L01",8),w("L01",11,0.20),GIB_CENTER,r=76,col=RED,w=8))
@@ -365,7 +365,7 @@ A.append(FX.HeroFocus(0.0,a("L02",0.25),[SPAIN_COAST_CURVE,MOROCCO_COAST_CURVE],
 A.append(ShorelineGlowFX(a("L02",0.25),b("L07",0.04),[SPAIN_COAST_CURVE,MOROCCO_COAST_CURVE],[ORG,YEL],tag="shore_glow"))
 A.append(FX.HeroFocus(on("L02",2),b("L05",0.04),[SPAIN_COAST_CURVE,MOROCCO_COAST_CURVE],dim=0.08,ring=True,closed=False,col=RED,tag="gib_hero"))
 A.append(DistLine(a("L02",0.25),on("L02",9,-0.05),SPAIN_PT,MOROCCO_PT,sub_lbl="14 KM NARROWS",side=-1,tag="d_14km"))
-A.append(GM.CountryLabel(on("L02",5,0.04),b("L02",-0.05),"Spain",("scr",0.34,0.20),cap=0.028,tilt=-4.0,stagger=0.03,word=("L02",5),beat_end=b("L02"),
+A.append(GM.CountryLabel(on("L02",5,0.04),b("L02",-0.05),"Spain",("scr",0.44,0.19),cap=0.028,tilt=-4.0,stagger=0.03,word=("L02",5),beat_end=b("L02"),
                          arrow=dict(to=SPAIN_LBL,off=(0,-14),bend=-0.20,w=5,head=18)))
 A.append(GM.CountryLabel(on("L02",7,0.04),b("L02",-0.05),"Morocco",("scr",0.75,0.37),cap=0.028,tilt=-4.0,stagger=0.03,word=("L02",7),beat_end=b("L02"),
                          arrow=dict(to=MOROCCO_LBL,off=(0,-16),bend=0.18,w=5,head=18)))
@@ -383,17 +383,17 @@ A.append(ShippingFaultBlockFX(a("L05",0.04),b("L05",0.04),tag="ship_fault"))
 # --- Beat 4 (L06-L07 300 m Camarinal Sill Ridge & 38 km Subsea Rail Tunnel to Tangier): Steady hold on `gib13_hr`
 A.append(FX.HeroFocus(on("L06",4),b("L07",0.04),[TUNNEL_SPINE],dim=0.08,ring=True,closed=False,col=GRN,tag="tunnel_hero"))
 A.append(GM.BigNum(on("L06",5),w("L06",7,-0.05),"300 m",("scr",0.68,0.24),165,col=GRN,word=("L06",5),beat_end=b("L06")))
-A.append(GM.CountryLabel(on("L06",10,0.04),b("L06",-0.05),"Tangier",("scr",0.64,0.42),cap=0.028,tilt=-4.0,stagger=0.03,word=("L06",10),beat_end=b("L06"),
+A.append(GM.CountryLabel(on("L06",10,0.04),b("L06",-0.05),"Tangier",("scr",0.64,0.48),cap=0.028,tilt=-4.0,stagger=0.03,word=("L06",10),beat_end=b("L06"),
                          arrow=dict(to=TANGIER,off=(16,-14),bend=0.18,w=5,head=18)))
 A.append(TangierRailTunnelFX(a("L06",0.75),b("L07",0.04),a("L07",0.0),tag="rail_tunnel"))
 A.append(GM.BigNum(on("L07",6),w("L07",9,-0.05),"38 km",("scr",0.68,0.24),170,col=CYAN,word=("L07",6),beat_end=b("L07")))
 
 # --- L08 Payoff & Seamless Loop Return to Spain-Morocco Wide View (U0)
-A.append(GibraltarPayoffFX(a("L08",0.15),w("L08",11,0.05),tag="gib_payoff"))
+A.append(GibraltarPayoffFX(w("L08",8,-0.06),w("L08",11,0.05),tag="gib_payoff"))
 A.append(FX.HeroFocus(w("L08",8,-0.06),w("L08",11,0.15),[TUNNEL_SPINE],dim=0.12,ring=True,closed=False,col=GRN,tag="payoff"))
 A.append(GS.StateFillFX(w("L08",11,0.05),TOT+1.0,["ESP"],col=ORG,fill_a=0.42,core=6.0,glow=22,stagger=0.0,tag="loop_esp"))
 A.append(GS.StateFillFX(w("L08",11,0.05),TOT+1.0,["MAR"],col=YEL,fill_a=0.38,core=6.0,glow=22,stagger=0.0,tag="loop_mar"))
-A.append(GM.CountryLabel(TOT-1.25,TOT+1.0,"GIBRALTAR",("scr",0.55,0.23),cap=0.036,tilt=-4.0,
+A.append(GM.CountryLabel(TOT-1.25,TOT+1.0,"GIBRALTAR",("scr",0.60,0.22),cap=0.036,tilt=-4.0,
                          arrow=dict(to=GIB_CENTER,off=(0,-18),bend=-0.22,w=6,head=22)))
 A.append(FX.HeroFocus(w("L08",11,0.05),TOT+0.5,[SPAIN_COAST_CURVE,MOROCCO_COAST_CURVE],dim=0.0,ring=False,closed=False,col=RED,core=3.0,glow=12,tag="payoff2"))
 

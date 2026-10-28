@@ -209,11 +209,11 @@ class PanamaLockElevatorProfileFX(gt.Actor):
         bob=math.sin(dt*3.1)*5.0
         dt4=t-s.t_l04
         if dt4<=0:
-            CS.draw_pill_label(cv,"+26m GATUN LAKE",755,595,s.f_hdr,(80,250,175),(10,22,38),(45,245,175),al=al*GS._spring(dt-0.12),pad_x=24,pad_y=10)
+            CS.draw_pill_label(cv,"+26m GATUN LAKE",755,645,s.f_hdr,(80,250,175),(10,22,38),(45,245,175),al=al*GS._spring(dt-0.12),pad_x=24,pad_y=10)
         else:
             u4=GS._spring(dt4)
-            SA.draw_img(cv,s.im_lk,285,815+bob,scale=u4*(1.0+0.02*math.sin(dt*3.4)),rot_deg=-1.8,al=al)
-            CS.draw_pill_label(cv,"3 LOCK ELEVATORS",285,965+bob*0.3,s.f_hdr,(80,245,255),(10,22,38),(60,235,255),al=al*u4,pad_x=24,pad_y=10)
+            SA.draw_img(cv,s.im_lk,765,505+bob,scale=u4*(1.0+0.02*math.sin(dt*3.4)),rot_deg=-1.8,al=al)
+            CS.draw_pill_label(cv,"3 LOCK ELEVATORS",755,650+bob*0.3,s.f_hdr,(80,245,255),(10,22,38),(60,235,255),al=al*u4,pad_x=24,pad_y=10)
 
 class GravityFlushDroughtFX(gt.Actor):
     """Beat 4 (L05-L06):
@@ -300,7 +300,7 @@ A.append(GM.CountryLabel(on("L03",7,0.04),on("L03",9,-0.38),"Gatun Lake",("scr",
                          arrow=dict(to=GATUN_LAKE,off=(0,-18),bend=-0.22,w=5,head=18)))
 A.append(GM.BigNum(on("L03",9),b("L03",-0.05),"26 m",("scr",0.72,0.28),145,col=GRN,word=("L03",9),beat_end=b("L03")))
 A.append(PanamaLockElevatorProfileFX(a("L03",0.04),b("L04",0.04),a("L04",0.0),tag="lock_profile"))
-A.append(GM.CountryLabel(on("L04",11,0.04),b("L04",-0.05),"Culebra Cut",("scr",0.72,0.22),cap=0.028,tilt=-4.0,stagger=0.03,word=("L04",11),beat_end=b("L04"),
+A.append(GM.CountryLabel(on("L04",11,0.04),b("L04",-0.05),"Culebra Cut",("scr",0.63,0.43),cap=0.028,tilt=-4.0,stagger=0.03,word=("L04",11),beat_end=b("L04"),
                          arrow=dict(to=CULEBRA_CUT,off=(0,-18),bend=0.18,w=5,head=18)))
 
 # --- Beat 4 (L05-L06 200 Million Liters Gravity Flush & $4M Drought Queue Auction): Steady hold on `gatun13_hr`
@@ -309,7 +309,7 @@ A.append(GravityFlushDroughtFX(a("L05",0.04),b("L06",0.04),a("L06",0.0),tag="gra
 A.append(GM.BigNum(on("L06",10),w("L06",13,-0.05),"$4M BID",NUM,155,col=YEL,word=("L06",10),beat_end=b("L06")))
 
 # --- L07 Payoff & Seamless Loop Return to Panama Wide View (U0)
-A.append(PanamaPayoffFX(a("L07",0.15),w("L07",11,0.05),tag="pan_payoff"))
+A.append(PanamaPayoffFX(w("L07",8,-0.06),w("L07",11,0.05),tag="pan_payoff"))
 A.append(FX.HeroFocus(w("L07",8,-0.06),w("L07",11,0.15),[CANAL_RING],dim=0.12,ring=True,closed=True,col=GRN,tag="payoff"))
 A.append(GS.StateFillFX(w("L07",11,0.05),TOT+1.0,["PAN"],col=ORG,fill_a=0.40,core=6.0,glow=22,stagger=0.0,tag="loop_pan"))
 A.append(GM.CountryLabel(TOT-1.25,TOT+1.0,"PANAMA",("scr",0.48,0.23),cap=0.036,tilt=-4.0,

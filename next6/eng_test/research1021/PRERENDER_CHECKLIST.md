@@ -154,3 +154,15 @@ No GGT comparison sheets / side-by-sides unless the user asks. Re-render only fo
   - Total duration must be `40.0s <= TOT <= 44.0s` with `TLK = dict(gaps={}, default_gap=0.05, head=0.0, tail=2.0)` and at most **1 rectangular archival photo** per episode (`len(_rect_photos) <= 1`), keeping 85–90% pure on-map choreography.
 - [x] **Daily Upload Schedule — `10:00 KST` (`01:00 UTC`) US Peak Window**:
   - YouTube Analytics confirms **73.4%–80.6%** of English Shorts views come from the **United States (US)**. Scheduling daily releases at **`10:00 KST` (`01:00 UTC`)** hits **9:00 PM EDT / 8:00 PM CDT / 6:00 PM PDT** (US evening prime time), matching the exact release window of `naro-space-center` (`5MFuUmnYgIQ`, published at `10:51 KST`).
+
+## 17. v14.5 Zero-Blind-Spot Pre-Render Gates (2026-10-29, Lesson AV+)
+- [x] **Blind Spot 1 Fixed — Dense 24-Point Spine & Island Polygon Occlusion (`_QC_TIMED_FEATURES`)**:
+  - `CS.draw_progressive_path`, `CS.draw_red_x_stamp`, and `CS.draw_progressive_callout` automatically project 24 dense sample points / red-X centers / callout anchors through `cv.getTotalMatrix()` into `1080×1920` screen coordinates (`_QC_TIMED_FEATURES`), and `HeroFocus` island contours (`70 px <= size <= 0.45 H`) are projected at every 10 fps frame.
+  - Any pill, flag, or photo card that covers `>= 2` visible spine points, a `red_x` stamp, a `DistLine` caliper midpoint, an `OpenRing` center, or a compact island `HeroFocus` center immediately fails `[box-occlusion]`.
+- [x] **Blind Spot 2 Fixed — 3D Vehicle/Icon Sprite & `BigNum`/`CountryLabel` Occlusion (`_QC_TIMED_SPRITES`)**:
+  - `CS._draw_sprite_img` records every 3D vehicle/icon bounding box (`ship.png`, `airplane.png`, `satellite.png`, `no_entry.png`, `anchor.png`) in `_QC_TIMED_SPRITES`.
+  - Any pill, flag, or photo box (`w >= 120 px`) overlapping a 3D sprite (`> 12 px`) or a held `BigNum` / `CountryLabel` (`> 10 px`) immediately fails `[box-occlusion]`.
+- [x] **Blind Spot 3 Fixed — Fast Camera Dive/Pan Static Box Ban (`[camera-pan-zoom-box]`)**:
+  - During the middle of any inter-region camera `move` or `arc` segment (`ta + 0.25s .. tb - 0.20s`, `1.25s <= t <= TOT - 1.25s`) where `|zv| > 0.65/s` or `pv > 0.28 W/s`, any static pill/flag/photo box with `al >= 0.65` immediately fails `[camera-pan-zoom-box]`.
+- [x] **Blind Spot 4 Fixed — Built-in 12-Frame High-Res Beat Contact Sheet (`<ep>/qc/<slug>_42s_sheet.jpg`)**:
+  - Running `preflight.py <ep>/ggt/ep_ggt.py` automatically renders a `1080×2560` (3×4 grid of `360×640` frames with timestamps) beat-by-beat contact sheet to `<ep>/qc/<slug>_42s_sheet.jpg` alongside `preflight_stills.jpg`.

@@ -89,6 +89,21 @@ def draw_progressive_path(cv, path, u_prog, col=(80, 235, 255), core_w=6.5, glow
         return None
     seg = skia.Path()
     pm.getSegment(0.0, float(L * u), seg, True)
+    if _QC_CUR_T is not None and L > 20.0:
+        _m_cv = cv.getTotalMatrix()
+        _inv_sc = 1080.0 / max(1.0, float(cv.getBaseLayerSize().width()))
+        _bb_p = path.computeTightBounds()
+        if max(_bb_p.width(), _bb_p.height()) * _inv_sc < 1450.0 or not path.isLastContourClosed():
+            _pts_f = []
+            for _qf in np.linspace(0.05, 0.95, 24):
+                if _qf <= u:
+                    _pt_f = pm.getPosTan(float(L * _qf))
+                    if _pt_f:
+                        _pos_f, _ = _pt_f
+                        _mp_f = _m_cv.mapXY(float(_pos_f.x()), float(_pos_f.y()))
+                        _pts_f.append((float(_mp_f.x() * _inv_sc), float(_mp_f.y() * _inv_sc)))
+            if _pts_f:
+                _QC_TIMED_FEATURES.append((float(_QC_CUR_T), int(_QC_CUR_IDX), float(al), "path", _pts_f))
     cv.drawPath(seg, _st((0, 0, 0), 0.52 * al, core_w + 6.0, 5))
     cv.drawPath(seg, _st(col, 0.58 * al, glow_w, 8))
     cv.drawPath(seg, _st((255, 255, 255), 0.98 * al, core_w))
@@ -108,6 +123,11 @@ def draw_progressive_callout(cv, tx, ty, lx, ly, txt, dt, col=(255, 255, 255), d
     if dt <= 0.0 or al <= 0.01:
         return
     u_dot = GS._spring(dt)
+    if _QC_CUR_T is not None:
+        _m_cv = cv.getTotalMatrix()
+        _inv_sc = 1080.0 / max(1.0, float(cv.getBaseLayerSize().width()))
+        _mp_t = _m_cv.mapXY(float(tx), float(ty))
+        _QC_TIMED_FEATURES.append((float(_QC_CUR_T), int(_QC_CUR_IDX), float(al), "callout:" + str(txt), [(float(_mp_t.x() * _inv_sc), float(_mp_t.y() * _inv_sc))]))
     # 1. Glowing target dot + expanding pulse ring at map anchor (tx, ty)
     ph = (dt * 1.15) % 1.0
     cv.drawCircle(float(tx), float(ty), float((18 + 54 * ph) * u_dot), _st(dot_col, 0.75 * al * (1.0 - ph), 4.5))
@@ -412,6 +432,8 @@ def logo_card_sticker(fname, w=220, h=96, pad=14, rim_px=5, circle=False, bg_col
 
 _QC_BOXES = []
 _QC_TIMED_BOXES = []
+_QC_TIMED_FEATURES = []
+_QC_TIMED_SPRITES = []
 _QC_CUR_T = None
 _QC_CUR_IDX = -1
 
@@ -504,6 +526,13 @@ _LIB_SPRITE_CACHE = {}
 def _draw_sprite_img(cv, im, cx, cy, scale=1.0, rot_deg=0.0, al=1.0):
     if im is None or al <= 0.01 or scale <= 0.01:
         return
+    if _QC_CUR_T is not None:
+        _hw, _hh = 0.42 * im.width() * float(scale), 0.42 * im.height() * float(scale)
+        _m_cv = cv.getTotalMatrix()
+        _inv_sc = 1080.0 / max(1.0, float(cv.getBaseLayerSize().width()))
+        _r_loc = skia.Rect.MakeXYWH(float(cx - _hw), float(cy - _hh), float(2.0 * _hw), float(2.0 * _hh))
+        _r_scr = _m_cv.mapRect(_r_loc)
+        _QC_TIMED_SPRITES.append((float(_QC_CUR_T), int(_QC_CUR_IDX), float(al), "sprite", float(_r_scr.left() * _inv_sc), float(_r_scr.top() * _inv_sc), float(_r_scr.right() * _inv_sc), float(_r_scr.bottom() * _inv_sc)))
     cv.save()
     cv.translate(float(cx), float(cy))
     if abs(rot_deg) > 0.01:
@@ -590,6 +619,11 @@ def draw_red_x_stamp(cv, x, y, r=42.0, al=1.0):
     """`naro-space-center` `BlockedRoute`-style bold white-rimmed crimson X stamp."""
     if al <= 0.01 or r <= 1.0:
         return
+    if _QC_CUR_T is not None:
+        _m_cv = cv.getTotalMatrix()
+        _inv_sc = 1080.0 / max(1.0, float(cv.getBaseLayerSize().width()))
+        _mp_x = _m_cv.mapXY(float(x), float(y))
+        _QC_TIMED_FEATURES.append((float(_QC_CUR_T), int(_QC_CUR_IDX), float(al), "red_x", [(float(_mp_x.x() * _inv_sc), float(_mp_x.y() * _inv_sc))]))
     for c_, wd in (((0, 0, 0), 22.0), ((255, 255, 255), 18.0), ((235, 38, 38), 11.0)):
         q = _st(c_, (0.55 if c_ == (0, 0, 0) else 1.0) * al, wd, 4 if c_ == (0, 0, 0) else 0)
         cv.drawLine(float(x - r), float(y - r), float(x + r), float(y + r), q)

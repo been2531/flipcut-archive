@@ -677,20 +677,43 @@ if _sub_zone_fails:
     fail("place",f"[subtitle-safe-zone] element(s) extend below y={_y_lim:.0f}px toward the subtitle zone (yc=1369px): {_sub_zone_fails[:6]} (lesson aq/av)")
 
 _occ_fails=[]
+_pan_box_fails=[]
 if os.path.basename(EPD) not in _LEGACY_42S_EPS:
     import ggt_cinema_skills as _CS_qc
     _by_t = {}
     for _tb, _idxb, _alb, _kb, _x0b, _y0b, _x1b, _y1b in getattr(_CS_qc, "_QC_TIMED_BOXES", []):
         if _alb < 0.60 or ((_x1b - _x0b) < 130 and (_y1b - _y0b) < 130):
             continue # skip fade tails & small moving vehicle sprites (ships/footprints)
-        _by_t.setdefault(round(float(_tb), 3), []).append((_idxb, _kb, _x0b, _y0b, _x1b, _y1b))
+        _by_t.setdefault(round(float(_tb), 3), []).append((_idxb, _alb, _kb, _x0b, _y0b, _x1b, _y1b))
+    _feat_by_t = {}
+    for _tb, _idxf, _alf, _kf, _ptsf in getattr(_CS_qc, "_QC_TIMED_FEATURES", []):
+        if _alf >= 0.45:
+            _feat_by_t.setdefault(round(float(_tb), 3), []).append((_idxf, _kf, _ptsf))
+    _spr_by_t = {}
+    for _tb, _idxs, _als, _ks, _x0s, _y0s, _x1s, _y1s in getattr(_CS_qc, "_QC_TIMED_SPRITES", []):
+        if _als >= 0.50:
+            _spr_by_t.setdefault(round(float(_tb), 3), []).append((_idxs, _ks, _x0s, _y0s, _x1s, _y1s))
+    _fr_by_t = {round(float(_fr["t"]), 3): _fr["els"] for _fr in frames}
+
     for _tb, _b_list in sorted(_by_t.items()):
         _vw = cam.view(float(_tb))
+        # Blind Spot 3: Fast camera dive / zoom / pan box check ([camera-pan-zoom-box])
+        if 1.25 <= _tb <= TOT - 1.25:
+            _i_cam = min(len(zv) - 1, max(0, int(round(_tb * fps))))
+            _zv_t, _pv_t = float(abs(zv[_i_cam])), float(pv[_i_cam])
+            _in_move_seg = any((_g["kind"] in ("move", "arc") and (_g["ta"] + 0.25) <= _tb <= (_g["tb"] - 0.20)) for _g in getattr(cam, "S", []))
+            if _in_move_seg and (_pv_t > 0.28 or _zv_t > 0.65):
+                for _idxb, _alb, _kb, _x0b, _y0b, _x1b, _y1b in _b_list:
+                    if _alb >= 0.65:
+                        _pmsg = f"{_kb}@t={_tb:.1f}s(zv={_zv_t:.2f}/s,pv={_pv_t:.2f}W/s)"
+                        if len(_pan_box_fails) < 6 and _pmsg not in _pan_box_fails:
+                            _pan_box_fails.append(_pmsg)
+
         # 1. Box-vs-Box overlap at timestamp _tb
         for _i_b in range(len(_b_list)):
-            _idx1, _k1, _xa0, _ya0, _xa1, _ya1 = _b_list[_i_b]
+            _idx1, _al1, _k1, _xa0, _ya0, _xa1, _ya1 = _b_list[_i_b]
             for _j_b in range(_i_b + 1, len(_b_list)):
-                _idx2, _k2, _xb0, _yb0, _xb1, _yb1 = _b_list[_j_b]
+                _idx2, _al2, _k2, _xb0, _yb0, _xb1, _yb1 = _b_list[_j_b]
                 if _idx1 == _idx2 and ("img" in (_k1, _k2)):
                     continue # composite actor's own image + caption pill pair
                 _ox = min(_xa1, _xb1) - max(_xa0, _xb0)
@@ -699,32 +722,97 @@ if os.path.basename(EPD) not in _LEGACY_42S_EPS:
                     _msg = f"{_k1}[{_xa0:.0f},{_ya0:.0f},{_xa1:.0f},{_ya1:.0f}] x {_k2}[{_xb0:.0f},{_yb0:.0f},{_xb1:.0f},{_yb1:.0f}]@t={_tb:.1f}s"
                     if len(_occ_fails) < 8 and _msg not in _occ_fails:
                         _occ_fails.append(_msg)
-        # 2. Box-vs-Map-Feature (DistLine caliper midpoint / OpenRing center) occlusion at timestamp _tb
+
+        # 2. Blind Spot 1: Box-vs-Map-Feature (DistLine / OpenRing / _QC_TIMED_FEATURES / Island HeroFocus polygons)
         for _a_m in A:
             _cn_m = cls(_a_m)
             if _cn_m == "DistLine" and (_a_m.t0 + 0.25) <= _tb <= (_a_m.t1 - 0.15):
                 _p0, _p1 = gt.scr(_vw, *_a_m.p), gt.scr(_vw, *_a_m.q)
                 _mx, _my = 0.5 * (_p0[0] + _p1[0]), 0.5 * (_p0[1] + _p1[1])
-                for _idxb, _kb, _x0b, _y0b, _x1b, _y1b in _b_list:
+                for _idxb, _alb, _kb, _x0b, _y0b, _x1b, _y1b in _b_list:
                     if (_x0b + 10) <= _mx <= (_x1b - 10) and (_y0b + 10) <= _my <= (_y1b - 10):
                         _msg = f"{_kb}[{_x0b:.0f},{_y0b:.0f},{_x1b:.0f},{_y1b:.0f}] covers DistLine#{getattr(_a_m,'tag','')} mid({_mx:.0f},{_my:.0f})@t={_tb:.1f}s"
                         if len(_occ_fails) < 8 and _msg not in _occ_fails:
                             _occ_fails.append(_msg)
             elif _cn_m == "OpenRing" and (_a_m.t0 + 0.15) <= _tb <= (_a_m.t1 - 0.10):
                 _rx, _ry = gt.scr(_vw, *_a_m.pos)
-                for _idxb, _kb, _x0b, _y0b, _x1b, _y1b in _b_list:
+                for _idxb, _alb, _kb, _x0b, _y0b, _x1b, _y1b in _b_list:
                     if (_x0b + 8) <= _rx <= (_x1b - 8) and (_y0b + 8) <= _ry <= (_y1b - 8):
                         _msg = f"{_kb}[{_x0b:.0f},{_y0b:.0f},{_x1b:.0f},{_y1b:.0f}] covers OpenRing({_rx:.0f},{_ry:.0f})@t={_tb:.1f}s"
                         if len(_occ_fails) < 8 and _msg not in _occ_fails:
                             _occ_fails.append(_msg)
+            elif _cn_m == "HeroFocus" and getattr(_a_m, "closed", True) and (_a_m.t0 + 0.25) <= _tb <= (_a_m.t1 - 0.15):
+                for _ring_h in getattr(_a_m, "shape", getattr(_a_m, "rings", [])):
+                    if not hasattr(_ring_h, "__len__") or len(_ring_h) < 4:
+                        continue
+                    _spts = [gt.scr(_vw, *_pt_h) for _pt_h in _ring_h[::max(1, len(_ring_h)//16)]]
+                    _xs_h = [p[0] for p in _spts]; _ys_h = [p[1] for p in _spts]
+                    _rw, _rh = max(_xs_h) - min(_xs_h), max(_ys_h) - min(_ys_h)
+                    # Check compact islands/features (70 px <= size <= 45% of screen), skipping tiny wide-view specks or huge lakes
+                    if 70.0 <= max(_rw, _rh) <= 0.45 * H and _rw <= 0.48 * W:
+                        _rcx, _rcy = 0.5 * (min(_xs_h) + max(_xs_h)), 0.5 * (min(_ys_h) + max(_ys_h))
+                        for _idxb, _alb, _kb, _x0b, _y0b, _x1b, _y1b in _b_list:
+                            if not _kb.startswith("pill:"):
+                                continue
+                            if (_x0b + 6) <= _rcx <= (_x1b - 6) and (_y0b + 6) <= _rcy <= (_y1b - 6):
+                                _msg = f"{_kb}[{_x0b:.0f},{_y0b:.0f},{_x1b:.0f},{_y1b:.0f}] covers HeroFocus#{getattr(_a_m,'tag','')} island center({_rcx:.0f},{_rcy:.0f})@t={_tb:.1f}s"
+                                if len(_occ_fails) < 8 and _msg not in _occ_fails:
+                                    _occ_fails.append(_msg)
+
+        for _idxf, _kf, _ptsf in _feat_by_t.get(_tb, []):
+            _vis_pts = [(_px, _py) for (_px, _py) in _ptsf if 80.0 <= _px <= 1000.0 and 280.0 <= _py <= 1040.0]
+            for _idxb, _alb, _kb, _x0b, _y0b, _x1b, _y1b in _b_list:
+                _hits_f = [(_px, _py) for (_px, _py) in _vis_pts if (_x0b + 10) <= _px <= (_x1b - 10) and (_y0b + 10) <= _py <= (_y1b - 10)]
+                if _kf == "red_x" and _hits_f:
+                    _msg = f"{_kb}[{_x0b:.0f},{_y0b:.0f},{_x1b:.0f},{_y1b:.0f}] covers red_x({_hits_f[0][0]:.0f},{_hits_f[0][1]:.0f})@t={_tb:.1f}s"
+                    if len(_occ_fails) < 8 and _msg not in _occ_fails:
+                        _occ_fails.append(_msg)
+                elif _kf == "path" and len(_vis_pts) >= 4 and len(_hits_f) >= 2 and not (_idxf != _idxb and getattr(A[_idxf], 'tag', '') == 'shore_glow'):
+                    _msg = f"{_kb}[{_x0b:.0f},{_y0b:.0f},{_x1b:.0f},{_y1b:.0f}] covers {len(_hits_f)}/{len(_vis_pts)} visible spine pts (e.g. ({_hits_f[0][0]:.0f},{_hits_f[0][1]:.0f}))@t={_tb:.1f}s"
+                    if len(_occ_fails) < 8 and _msg not in _occ_fails:
+                        _occ_fails.append(_msg)
+
+        # 3. Blind Spot 2: Box-vs-3D-Sprite & Box-vs-BigNum/CountryLabel overlap at timestamp _tb
+        for _idxs, _ks, _x0s, _y0s, _x1s, _y1s in _spr_by_t.get(_tb, []):
+            for _idxb, _alb, _kb, _x0b, _y0b, _x1b, _y1b in _b_list:
+                if _idxs == _idxb and _ks == "img_sprite" and _kb == "img":
+                    continue # same image
+                if (_x1b - _x0b) < 120:
+                    continue
+                # Skip tiny background ship wakes if they are not actual 3D sprites
+                _ox = min(_x1b, _x1s) - max(_x0b, _x0s)
+                _oy = min(_y1b, _y1s) - max(_y0b, _y0s)
+                if _ox > 12.0 and _oy > 12.0:
+                    _msg = f"{_kb}[{_x0b:.0f},{_y0b:.0f},{_x1b:.0f},{_y1b:.0f}] covers 3D {_ks}[{_x0s:.0f},{_y0s:.0f},{_x1s:.0f},{_y1s:.0f}]@t={_tb:.1f}s"
+                    if len(_occ_fails) < 8 and _msg not in _occ_fails:
+                        _occ_fails.append(_msg)
+
+        for _el_f in _fr_by_t.get(_tb, []):
+            if _el_f["idx"] >= 0 and cls(A[_el_f["idx"]]) in ("BigNum", "CountryLabel"):
+                if not hold(A[_el_f["idx"]], _tb):
+                    continue
+                _ex0, _ey0, _ex1, _ey1 = _el_f["bbox"]
+                for _idxb, _alb, _kb, _x0b, _y0b, _x1b, _y1b in _b_list:
+                    if (_x1b - _x0b) < 120:
+                        continue
+                    _ox = min(_x1b, _ex1) - max(_x0b, _ex0)
+                    _oy = min(_y1b, _ey1) - max(_y0b, _ey0)
+                    if _ox > 10.0 and _oy > 10.0:
+                        _msg = f"{_kb}[{_x0b:.0f},{_y0b:.0f},{_x1b:.0f},{_y1b:.0f}] overlaps {_el_f['id']}[{_ex0:.0f},{_ey0:.0f},{_ex1:.0f},{_ey1:.0f}]@t={_tb:.1f}s"
+                        if len(_occ_fails) < 8 and _msg not in _occ_fails:
+                            _occ_fails.append(_msg)
+
 R["box_occlusion_fails"]=_occ_fails
 if _occ_fails:
-    fail("place",f"[box-occlusion] pill/flag/photo box occludes map graphic or another box: {_occ_fails[:5]} (lesson av)")
+    fail("place",f"[box-occlusion] pill/flag/photo box occludes map spine/island/3D-sprite/label or another box: {_occ_fails[:5]} (lesson av)")
+R["camera_pan_zoom_box_fails"]=_pan_box_fails
+if _pan_box_fails:
+    fail("layout",f"[camera-pan-zoom-box] static pill/flag/photo box remains visible during fast camera dive/pan: {_pan_box_fails[:5]} — fade out before camera move (lesson av)")
 
 R["semantics"]=dict(declared=len(sem),kinds={k:sum(1 for _,x in sem if x==k) for k in KINDS})
-# ---------------------------------------------------------------- stills
+# ---------------------------------------------------------------- stills & 12-frame contact sheet
 if "--no-stills" not in OPT:
-    from PIL import Image
+    from PIL import Image, ImageDraw, ImageFont
     holds=[(s[0]+s[1])/2 for s in getattr(cam,"segs_in",[])] or []
     try: holds=[(g_[0]+g_[1])/2 for g_ in E.SEGS if g_[3]=="drift"]
     except Exception: pass
@@ -745,7 +833,36 @@ if "--no-stills" not in OPT:
     S=Image.new("RGB",(216*min(6,len(ims)),384*math.ceil(len(ims)/6)))
     for i,im in enumerate(ims): S.paste(im,((i%6)*216,(i//6)*384))
     S.save(f"{HERE}/qc/preflight_stills.jpg",quality=80)
-    R["stills"]=dict(times=picks,map_sat=sats,sat_median=round(float(np.median(sats)),3),loop_still_mad=round(mad,2),sheet=f"{HERE}/qc/preflight_stills.jpg")
+
+    # Blind Spot 4: Auto-generate 12-frame high-res beat contact sheet (<ep>/qc/<slug>_42s_sheet.jpg)
+    _slug_s = os.path.basename(EPD)
+    _c_cand = [0.0, 1.0]
+    for _k_l in ks:
+        _la, _lb = TL.a(_k_l), TL.b(_k_l)
+        _c_cand.append(round(_la + 0.35 * (_lb - _la), 2))
+        _c_cand.append(round(_la + 0.72 * (_lb - _la), 2))
+    _c_cand.append(round(TOT - 0.80, 2))
+    _c_cand = sorted(set(x for x in _c_cand if 0.0 <= x < TOT))
+    _idx_12 = np.linspace(0, len(_c_cand) - 1, 12).astype(int)
+    _ts12 = [_c_cand[i] for i in _idx_12]
+    _W12, _H12 = 360, 640
+    _sheet12 = Image.new("RGB", (_W12 * 3, _H12 * 4), (10, 14, 22))
+    _f12 = ImageFont.truetype("/usr/share/fonts/truetype/sand-box/google/Fredoka/Fredoka-VariableFont_wdth,wght.ttf", 28)
+    _th_p = f"{EPD}/thumb/thumb_{_slug_s}.jpg"
+    for _i12, _t12 in enumerate(_ts12):
+        if _i12 == 0 and os.path.exists(_th_p):
+            _im12 = Image.open(_th_p).convert("RGB").resize((_W12, _H12), Image.LANCZOS)
+        else:
+            _arr12 = gt.M.to_np(ep.frame(float(_t12)))[..., :3]
+            _im12 = Image.fromarray(_arr12).resize((_W12, _H12), Image.LANCZOS)
+        _d12 = ImageDraw.Draw(_im12)
+        _d12.rectangle([8, 8, 155, 46], fill=(0, 0, 0))
+        _d12.text((16, 12), f"t={_t12:.1f}s", fill=(255, 230, 60), font=_f12)
+        _sheet12.paste(_im12, ((_i12 % 3) * _W12, (_i12 // 3) * _H12))
+    _sheet12_path = f"{HERE}/qc/{_slug_s}_42s_sheet.jpg"
+    _sheet12.save(_sheet12_path, quality=90)
+
+    R["stills"]=dict(times=picks,map_sat=sats,sat_median=round(float(np.median(sats)),3),loop_still_mad=round(mad,2),sheet=f"{HERE}/qc/preflight_stills.jpg",sheet_12up=_sheet12_path,times_12up=_ts12)
     if not 0.34<=np.median(sats)<=0.67: fail("stills",f"map saturation median {np.median(sats):.3f} (GGT 0.34-0.67, ~0.47)")
     if mad>4.0: fail("stills",f"loop: first vs last still MAD {mad:.2f} (> 4)")
 R["fails"]=FL; json.dump(R,open(f"{HERE}/qc/preflight.json","w"),indent=1,default=str)

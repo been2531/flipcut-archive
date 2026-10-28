@@ -172,14 +172,15 @@
  ],
  "subtitle_zone_fails": [],
  "box_occlusion_fails": [],
+ "camera_pan_zoom_box_fails": [],
  "semantics": {
   "declared": 7,
   "kinds": {
-   "label": 6,
+   "number": 1,
    "graphic": 0,
-   "badge": 0,
    "prop": 0,
-   "number": 1
+   "label": 6,
+   "badge": 0
   }
  },
  "fails": []
