@@ -1,19 +1,19 @@
 {
  "plan": {
-  "total": 55.084,
-  "first_word": 0.02,
-  "wpm": 152,
+  "total": 42.501,
+  "first_word": 0.0,
+  "wpm": 147,
   "tail": 2.0,
-  "lines": 9,
-  "words": 134
+  "lines": 7,
+  "words": 99
  },
  "camera": {
-  "longest_still_s": 34.83,
-  "still_end_t": 47.27,
-  "moving_frac": 0.045,
+  "longest_still_s": 25.47,
+  "still_end_t": 35.83,
+  "moving_frac": 0.085,
   "closest_km": 23.5,
   "widest_km": 420.0,
-  "max_zoom_v": 5.26,
+  "max_zoom_v": 5.89,
   "loop_view_diff": [
    0.0,
    0.0,
@@ -62,15 +62,13 @@
   "longest_s": 0,
   "end_t": 0
  },
- "youtube_token": "ok",
  "opening": [],
  "layout": {
-  "frames": 550,
+  "frames": 425,
   "layout_flags": 0,
-  "icon_share": 0.446,
-  "icon_secs": ".......................xxxxxxxxxxxxxxxxxxxxxxxxx........",
+  "icon_share": 0.512,
+  "icon_secs": "..............xxxxxxxxxxxxxxxxxxxxxx.......",
   "groups_per_10s": [
-   0,
    0,
    0,
    0,
@@ -87,18 +85,18 @@
    ],
    [
     "Gatun Lake",
-    25.56,
-    25.97
+    16.7,
+    17.38
    ],
    [
     "Culebra Cut",
-    33.38,
-    34.24
+    23.12,
+    23.95
    ],
    [
     "PANAMA",
-    53.83,
-    56.08
+    41.25,
+    43.5
    ]
   ]
  },
@@ -123,18 +121,24 @@
   "file": "/workspace/next6/eng_test/country/panama-drought/thumb/thumb_panama-drought.jpg"
  },
  "font_floor": {
-  "min_px": 52,
+  "min_px": 44,
   "below_34px": []
  },
  "polygon_box_fails": [],
+ "tofu_emoji_fails": [],
+ "rect_photo_count": 1,
+ "rect_photos": [
+  "gatun_locks_ship_real.jpg"
+ ],
+ "subtitle_zone_fails": [],
  "semantics": {
   "declared": 8,
   "kinds": {
-   "label": 4,
-   "badge": 0,
    "number": 4,
-   "graphic": 0,
-   "prop": 0
+   "badge": 0,
+   "label": 4,
+   "prop": 0,
+   "graphic": 0
   }
  },
  "fails": []

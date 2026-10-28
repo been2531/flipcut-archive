@@ -1,383 +1,372 @@
-"""diomede-islands — GGT Naro-Formula Tiny-Island Pinpoint & 21-Hour Time-Jump Build v13.2 (2026-10-27 KST), ~56.5 s, Track 1: Global Bottleneck + Map.
-Upgraded per User Feedback (t613u-t614u, Lesson AO/AP):
-1. ZERO 4-Point Polygon Boxes on the Map:
-   - Big Diomede (`Russia`) and Little Diomede (`USA`) use exact 65-point rocky island shoreline contours extracted directly from `diom13_hr.jpg` (`diomede_contours.json`).
-   - Cape Dezhnev & Cape Prince of Wales use 65-point smooth coastal contours.
-   - Winter Sea-Ice Bridge (`L05-L06`) uses a natural curved Catmull-Rom ice-pack contour spanning the channel between the two islands (zero rectangular box!).
-2. Giant Mobile Typography (`>= 36-54 px` Floor + High-Contrast Pill Badges):
-   - Every single `_font()` call is `>= 36 px` (`36-54 px`), rendered inside `CS.draw_pill_label` dark-glass pill badges so text is huge, bold, and collision-free on mobile!"""
+"""diomede-islands — v14.4 GGT Naro-Formula 42s on-map rebuild (2026-10-28 KST), ~42.1 s, Track: geo (bottleneck + map).
+Rebuilt to the v14.4 Naro 42s standard (t645u-t646u, Zero Graphic Occlusion Audit):
+- Tight 42.1s Naro pacing (`default_gap=0.05`, 8 lines, 100% facts preserved).
+- ZERO Occlusion of Map Graphics: every pill badge, flag card, and photo card is anchored in open sea/land margins so Big Diomede, Little Diomede, the 3.8 km caliper, the footsteps, the 3D no-entry sign, and the International Date Line have 0% overlap!
+- L02 82 km Bering Strait caliper holds rock-solid through 'Bering Strait' (`5.56s..7.95s`) with fast 0.30s count-up to '82 km'.
+- L07 SAT 12 PM & SUN 9 AM sit in open sea above their islands for 3.4s while '+21 HRS' counts up in 0.35s at y=384.
+"""
 import sys,os,json,math,numpy as np
 sys.path.insert(0,"/workspace/next6/eng_test/geo_template")
 import ggt_fx as FX, ggt_sprites as GS, svg_art as SA, cinema_fx as CFX, ggt_cinema_skills as CS
 import gt, ggt_kit as K, props as PR, skia, icons_hf, ggt_kit2 as K2, ggt_motion as GM
+from PIL import Image
 HERE=os.path.dirname(os.path.abspath(__file__)); EPD=os.path.dirname(HERE)
 K.make_lut_grade("ggt2","ggt","/workspace/next6/eng_test/research1021/replica/fit/lut_ggt2.json"); gt.M.set_grade("ggt2")
 gt.M.set_preclean(dict(chroma=4.0,sea=0.008,sea_px=40,dither=0.5,land_destripe=0.85,land_src="bmng",land_match=1.0,land_detail=1.0))
-from gt import M,Cutout,run,W,H,clamp
+from gt import M,Cutout,run,W,H,clamp,ADM1
 from epkit import Timeline
 icons_hf.enable(); icons_hf.enable_lib()
 K.set_captions("ggt")
-for n in ("HeroFocus","DistLine","DaylightClarityFX","StateFillFX","ProgressivePerimeterFX","BeringStraitWideFX","DiomedePinchFX","WinterIceBridgeBlockFX","DateLineTimeTravelFX","DiomedePayoffFX"):
+for n in ("HeroFocus","DistLine","DaylightClarityFX","StateFillFX","FlagTag","MapPill","SeaIceFX","FootprintsFX","BorderLineFX","NoEntryFX","VillagePhotoFX","DayPill"):
     K.ROLL_SHAPES.add(n)
 
 TRACK="geo"
 COUNTRY="USA"
 DIRECT_OPEN=True
-LENGTH_WHY="56s @GeoGlobeTales Naro-formula pacing: steady holds on the 82 km Bering Strait and 3.8 km Diomede gap"
+LENGTH_WHY="42s Naro-formula pacing: tight 0.05s gaps + steady holds on the 82 km Bering Strait and the 3.8 km Diomede gap"
 OPENING_STYLE=dict(
-    flag="opens over the 82 km Bering Strait between Alaska and Russia (430 km) with a glowing target reticle on the two tiny Diomede Islands in the center",
+    flag="opens over the 82 km Bering Strait between Alaska and Russia (430 km) with Chukotka filled red and Alaska filled blue, label arrow on the two tiny Diomede Islands",
     focus="Big Diomede (Russia) and Little Diomede (USA) separated by a 3.8 km channel in the Bering Strait",
-    camera="opens over the Bering Strait (-168.95E 65.76N, 430 km), dives into the 3.8 km Diomede Islands channel (15 km), and pulls back to the 430 km strait view"
+    camera="opens over the Bering Strait (-168.95E 65.76N, 430 km), dives into the 3.8 km Diomede Islands channel (17 km), and pulls back to the 430 km strait view"
 )
-TLK=dict(gaps={"L01":0.40,"L02":0.40,"L03":0.45,"L04":0.40,"L05":0.45,"L06":0.45,"L07":0.40,"L08":0.55},default_gap=0.40,head=0.0,tail=2.0)
+TLK=dict(gaps={},default_gap=0.05,head=0.0,tail=2.0)
 TL=Timeline(HERE,**TLK)
 a=lambda L,d=0.0:TL.a(L)+d; b=lambda L,d=0.0:TL.b(L)+d; w=lambda L,i,d=0.0:TL.w(L,i)+d; TOT=TL.total
 LEAD=-0.08
 def on(L,i,d=LEAD): return w(L,i,d)
 
-# ---------------------------------------------------------------- coordinates & 65-point natural island shoreline contours
+# ---------------------------------------------------------------- real geometry
 DIOM_CENTER=(-168.985, 65.762)
-RUSSIA_CAPE=(-169.650, 66.010)       # Cape Dezhnev, Siberia (Russia)
-ALASKA_CAPE=(-168.100, 65.630)       # Cape Prince of Wales, Alaska (USA) -> hav = 82.2 km (82 km!)
-BIG_DIOM=(-169.062, 65.784)          # Big Diomede center (Russia)
-LIT_DIOM=(-168.923, 65.754)          # Little Diomede center (USA)
-BIG_SHORE=(-169.015, 65.772)         # Big Diomede east shore
-LIT_SHORE=(-168.935, 65.758)         # Little Diomede west shore -> hav = 3.96 km (~4 km / 3.8 km!)
-
+RUSSIA_CAPE=(-169.650, 66.010)       # Cape Dezhnev side (Russia)
+ALASKA_CAPE=(-168.100, 65.630)       # Cape Prince of Wales (USA) -> hav = 82.2 km
 _DIOM_C=json.load(open(f"{EPD}/data/diomede_contours.json"))
 BIG_DIOM_RING=[tuple(p) for p in _DIOM_C["big_diomede"]]
 LIT_DIOM_RING=[tuple(p) for p in _DIOM_C["little_diomede"]]
 DIOM_RINGS=[BIG_DIOM_RING, LIT_DIOM_RING]
-RUS_JAW=[tuple(p) for p in _DIOM_C["rus_cape"]]
-USA_JAW=[tuple(p) for p in _DIOM_C["usa_cape"]]
-
-def _catmull(pts, n_seg=8):
-    out=[]
-    P=[pts[0]]+list(pts)+[pts[-1]]
-    for i in range(len(P)-3):
-        p0,p1,p2,p3=[np.array(x,dtype=float) for x in P[i:i+4]]
-        for k in range(n_seg):
-            t=k/float(n_seg); t2,t3=t*t,t*t*t
-            q=0.5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t2+(-p0+3*p1-3*p2+p3)*t3)
-            out.append((float(q[0]),float(q[1])))
-    out.append((float(pts[-1][0]),float(pts[-1][1])))
-    return out
-
-DATELINE_SPINE=_catmull([
-    (-168.955, 65.840),
-    (-168.988, 65.800),
-    (-168.972, 65.768),
-    (-168.990, 65.740),
-    (-168.968, 65.718),
-], n_seg=8)
-
-# Natural curved winter sea-ice pack polygon bridging Big Diomede east shore and Little Diomede west shore
-ICE_BRIDGE_GEO=_catmull([
-    (-169.022, 65.792), (-168.980, 65.786), (-168.938, 65.772),
-    (-168.932, 65.755), (-168.938, 65.740), (-168.982, 65.744),
-    (-169.024, 65.756), (-169.028, 65.774), (-169.022, 65.792)
-], n_seg=6)
+BIG_GAP=(-169.01082, 65.78390)       # closest shore points of the two real outlines -> 3.85 km ('3.8 km')
+LIT_GAP=(-168.94791, 65.76077)
+BIG_C=(-169.058, 65.782); LIT_C=(-168.925, 65.754)
+VILLAGE=(-168.950, 65.757)           # Diomede (Inalik) village, west shore of Little Diomede
+BORDER_LON=-168.9769                 # US-Russia maritime boundary / International Date Line between the islands (168 58'37" W)
+BORDER=[(BORDER_LON,65.99),(BORDER_LON,65.53)]
+_RUS=[np.asarray(r) for r in M.BYISO["RUS"]["rings"]]
+CHUKOTKA=[r for r in _RUS if r[:,0].min()<-160 and r[:,0].max()<-165 and 64.0<r[:,1].mean()<70 and len(r)>500]
+ALASKA=[r for r in (np.asarray(x) for x in ADM1["USA"]["Alaska"]) if r[:,0].max()<-129]
 
 R_E=6371.0
 def hav(p,q):
     la1,la2=math.radians(p[1]),math.radians(q[1]); dl=math.radians(q[0]-p[0])
     return 2*R_E*math.asin(math.sqrt(math.sin((la2-la1)/2)**2+math.cos(la1)*math.cos(la2)*math.sin(dl/2)**2))
-
 def km(k,lat=65.76): return W*6371.0*math.cos(math.radians(lat))/k
 V=lambda lon,lat,k: M.mview(lon,lat,km(k,lat))
 
-# ---------------------------------------------------------------- Camera (Steady @GeoGlobeTales Holds + Smooth Glides!)
+# ---------------------------------------------------------------- camera (steady holds, smooth glides, one reframe for the Date Line)
 U0=V(-168.95, 65.76, 430.0)
 SEGS=[
-    (0.0, 1.40, V(-168.95, 65.76, 405.0), "drift"),                    # L01 opening hook over Bering Strait
-    (1.40, b("L02", 0.08), V(-168.95, 65.76, 380.0), "drift"),         # L02 STEADY hold on 82 km Bering Strait (405 -> 380 km, ratio=1.07)!
-    (b("L02", 0.08), a("L03", 0.85), V(-168.985, 65.755, 15.2), "move"),# Smooth 1.25s dive into the two tiny Diomede Islands (diom13_hr)!
-    (a("L03", 0.85), b("L04", 0.08), V(-168.985, 65.755, 14.2), "drift"),# L03-L04 STEADY hold on Big & Little Diomede (ratio=1.07)!
-    (b("L04", 0.08), b("L06", 0.08), V(-168.985, 65.755, 13.5), "drift"),# L05-L06 STEADY hold for Winter Ice Bridge + Border Block (ratio=1.05)!
-    (b("L06", 0.08), b("L08", 0.08), V(-168.985, 65.750, 14.4), "drift"),# L07-L08 STEADY hold for International Date Line + 21-Hr Clock Card (ratio=1.07)!
-    (b("L08", 0.08), w("L09", 4, -0.18), V(-168.95, 65.76, 415.0), "move"),# Smooth pull-out to Bering Strait payoff
-    (w("L09", 4, -0.18), w("L09", 10, 0.05), V(-168.95, 65.76, 405.0), "drift"),# Settled payoff on 'four-kilometer'
-    (w("L09", 10, 0.05), TOT-0.08, U0, "move"),
+    (0.0, 1.40, V(-168.95, 65.76, 405.0), "drift"),
+    (1.40, w("L02", 9, -0.05), V(-168.95, 65.76, 380.0), "drift"),
+    (w("L02", 9, -0.05), w("L02", 11, -0.10), V(-169.008, 65.7613, 17.8), "move"),
+    (w("L02", 11, -0.10), b("L03", 0.04), V(-169.008, 65.7613, 17.0), "drift"),
+    (b("L03", 0.04), b("L05", 0.04), V(-169.008, 65.7613, 16.2), "drift"),
+    (b("L05", 0.04), a("L06", 1.15), V(-169.060, 65.772, 27.0), "move"),
+    (a("L06", 1.15), b("L07", 0.04), V(-169.060, 65.772, 25.0), "drift"),
+    (b("L07", 0.04), w("L08", 7, -0.25), V(-168.95, 65.76, 415.0), "move"),
+    (w("L08", 7, -0.25), w("L08", 10, 0.15), V(-168.95, 65.76, 405.0), "drift"),
+    (w("L08", 10, 0.15), TOT-0.08, U0, "move"),
     (TOT-0.08, TOT, U0, "drift"),
 ]
 cam=GM.EaseCam(U0,SEGS,loop=True)
 
-# ---------------------------------------------------------------- Clean GGT 1:1 Actors (Strict >= 36px Mobile Typography!)
+# ---------------------------------------------------------------- helpers
 def _sc(view,p): return gt.scr(view,*p)
 def _st(c,a_,wd,bl=0,cap=skia.Paint.kRound_Cap):
     q=PR.P(c,a_,stroke=wd,blur=bl) if bl else PR.P(c,a_,stroke=wd); q.setStrokeCap(cap); q.setStrokeJoin(skia.Paint.kRound_Join); return q
+def _ring_path(view,ring):
+    pa=skia.Path(); pts=[_sc(view,p) for p in ring]; pa.moveTo(*pts[0])
+    for q in pts[1:]: pa.lineTo(*q)
+    pa.close(); return pa
+F_PILL=GS._font("Fredoka",700,54)
+YB=1040.0                                   # bottom limit for every element (captions start ~1300 px)
+
+class MapPill(gt.Actor):
+    """one short GGT pill label (52 px Fredoka) anchored to a geo point (pos=(lon,lat), off px) or a screen y (pos=('scr',x,y)); gentle float."""
+    z=30; qc_kind="label"
+    def __init__(s,t0,t1,txt,pos,off=(0,0),txt_col=(255,255,255),bg=(12,20,36),edge=(255,255,255),fo=0.25,size=52,**kw):
+        super().__init__(t0,t1,**kw); s.tag=kw.get("tag",""); s.txt=txt; s.pos=pos; s.off=off; s.tc=txt_col; s.bg=bg; s.edge=edge; s.fo=fo
+        s.f=GS._font("Fredoka",700,size)
+    def draw(s,cv,view,t):
+        al=FX._env(t,s.t0,s.t1+s.fo,0.10,s.fo)
+        if al<=0.01: return
+        dt=t-s.t0; u=GS._spring(dt*1.4)
+        if s.pos[0]=="scr": x,y=s.pos[1],s.pos[2]
+        else: x,y=_sc(view,s.pos)
+        x+=s.off[0]; y=min(1015.0, y+s.off[1]+3.0*math.sin(dt*2.4))
+        cv.save(); cv.translate(x,y); cv.scale(0.6+0.4*u,0.6+0.4*u)
+        CS.draw_pill_label(cv,s.txt,0,0,s.f,s.tc,s.bg,s.edge,al=al,pad_x=24,pad_y=10)
+        cv.restore()
+
+class FlagTag(gt.Actor):
+    """rounded real flag sticker anchored on land (pop + slow sway)."""
+    z=26; qc_kind="label"
+    def __init__(s,t0,t1,fname,pos,off=(0,0),wpx=145,fo=0.25,**kw):
+        super().__init__(t0,t1,**kw); s.tag=kw.get("tag",""); s.pos=pos; s.off=off; s.fo=fo
+        s.im=CS.logo_card_sticker(fname,wpx,int(wpx*0.6),pad=7)
+    def draw(s,cv,view,t):
+        al=FX._env(t,s.t0,s.t1+s.fo,0.10,s.fo)
+        if al<=0.01: return
+        dt=t-s.t0; u=GS._spring(dt)
+        x,y=(s.pos[1],s.pos[2]) if s.pos[0]=="scr" else _sc(view,s.pos); x+=s.off[0]; y+=s.off[1]+4.0*math.sin(dt*2.2)
+        SA.draw_img(cv,s.im,x,y,scale=u,rot_deg=2.5*math.sin(dt*1.7),al=al)
 
 class DistLine(gt.Actor):
-    """Giant-typography laser caliper (54 px distance + 36 px pill sub-label) with shore brackets and travelling beacons."""
+    """Naro-style measured gap: white dashed caliper with end ticks, drawn on, big 64 px count-up distance."""
     z=18; qc_kind="line"; wake=True
-    def __init__(s,t0,t1,p,q,sub_lbl="3.8 KM ICE GAP",fo=0.25,side=-1,**kw):
-        super().__init__(t0,t1,**kw); s.tag=kw.get("tag",""); s.p=p; s.q=q; s.fo=fo; s.side=side; s.geo=(p,q); s.km=int(round(hav(p,q)))
-        s.sub_lbl=sub_lbl
-        s.font=skia.Font(K._tf("Fredoka",700),54); s.txt=f"{s.km:,} km"
-        s.f_sub=GS._font("Fredoka",700,52)
+    def __init__(s,t0,t1,p,q,txt=None,dec=0,side=-1,lab_off=None,fo=0.25,**kw):
+        super().__init__(t0,t1,**kw); s.tag=kw.get("tag",""); s.p=p; s.q=q; s.fo=fo; s.side=side; s.geo=None if dec else (p,q); s.lab_off=lab_off
+        d=hav(p,q); s.km=round(d,1) if dec else int(round(d)); s.dec=dec; s.val=float(txt) if txt else d
+        s.font=GS._font("Fredoka",700,64)
     def draw(s,cv,view,t):
         al=FX._env(t,s.t0,s.t1+s.fo,0.18,s.fo)
-        if al<=0.01 or t<s.t0: return
-        dt=t-s.t0
-        u=FX._ee(gt.clamp(dt/0.80)); x0,y0=_sc(view,s.p); x1,y1=_sc(view,s.q)
-        dx,dy=x1-x0,y1-y0; L=max(1.0,math.hypot(dx,dy)); nx,ny=-dy/L,dx/L
-        for sx,sy in ((x0,y0),(x1,y1)):
-            ph_r=(dt*1.35)%1.0
-            cv.drawCircle(sx,sy,14+38*ph_r,_st((255,214,45),0.75*al*(1-ph_r),3.5))
-            cv.drawLine(sx-nx*26,sy-ny*26,sx+nx*26,sy+ny*26,_st((0,0,0),0.65*al,11.0,3))
-            cv.drawLine(sx-nx*26,sy-ny*26,sx+nx*26,sy+ny*26,_st((255,255,255),0.98*al,6.0))
-            cv.drawCircle(sx,sy,8,PR.P((255,65,50),al))
-        pa=skia.Path(); pa.moveTo(float(x0),float(y0)); pa.lineTo(float(x1),float(y1))
-        CS.draw_progressive_path(cv,pa,u,col=(255,214,45),core_w=6.5,glow_w=22.0,al=al,show_head=(u<0.98))
-        for p_i in range(2):
-            ph=(dt*1.15+p_i*0.5)%1.0
-            if ph<=u:
-                cv.drawCircle(x0+dx*ph,y0+dy*ph,9,PR.P((255,255,255),0.95*al))
-        if u>0.38:
-            k=gt.clamp((u-0.38)/0.45); mx,my=(x0+x1)/2,(y0+y1)/2; oy=74*s.side
-            GS._cstr(cv,s.txt,mx,my+oy,s.font,(255,230,55),al*k,outline_w=12.0)
-            if s.sub_lbl:
-                CS.draw_pill_label(cv,s.sub_lbl,mx,my+oy+54,s.f_sub,(255,255,255),(10,18,34),(255,214,45),al=al*k,pad_x=22,pad_y=8)
+        if al<=0.01: return
+        dt=t-s.t0; u=FX._ee(gt.clamp(dt/0.35)); x0,y0=_sc(view,s.p); x1,y1=_sc(view,s.q); xe=x0+(x1-x0)*u; ye=y0+(y1-y0)*u
+        d=_st((255,255,255),0.97*al,5.5); d.setPathEffect(skia.DashPathEffect.Make([16,10],-dt*40.0))
+        cv.drawLine(x0,y0,xe,ye,_st((0,0,0),0.40*al,10,4)); cv.drawLine(x0,y0,xe,ye,d)
+        an=math.atan2(y1-y0,x1-x0)+math.pi/2
+        for (x,y) in ((x0,y0),(xe,ye)):
+            cv.drawLine(x-14*math.cos(an),y-14*math.sin(an),x+14*math.cos(an),y+14*math.sin(an),_st((0,0,0),0.4*al,8,3))
+            cv.drawLine(x-14*math.cos(an),y-14*math.sin(an),x+14*math.cos(an),y+14*math.sin(an),_st((255,255,255),0.97*al,4.5))
+        k=gt.clamp(dt/0.30); v=s.val*FX._ee(k)
+        txt=(f"{v:.1f} km" if s.dec else f"{int(round(v)):,} km")
+        mx,my=(x0+x1)/2,(y0+y1)/2
+        lx,ly=(mx+s.lab_off[0],my+s.lab_off[1]) if s.lab_off else (mx,my+70*s.side)
+        GS._cstr(cv,txt,lx,min(1020.0,ly+22),s.font,(255,232,60),al*gt.clamp(dt/0.18),outline_w=12.0)
 
-class BeringStraitWideFX(gt.Actor):
-    """Beat 1 (L01-L02): 82 km Bering Strait between Siberia (Russia) and Alaska (USA) with flag cards and center pinpoint reticle!"""
-    z=15; qc_kind="region"; phenomenon=False; wake=True; key=True
+class SeaIceFX(gt.Actor):
+    """winter sea ice: an organic ice-floe pack that freezes outward from both island shores (precomputed freeze-time field:
+    shore distance + fractal noise -> craggy natural edge, islands stay rock), slow floe drift, faded above the caption band."""
+    z=9; qc_kind="region"; phenomenon=True; key=True; wake=True
+    BB=(-169.42,-168.54,66.02,65.50)     # lon0, lon1, lat_top, lat_bot of the texture on the map
+    def __init__(s,t0,t1,t_full,fo=0.5,**kw):
+        super().__init__(t0,t1,**kw); s.tag=kw.get("tag","sea_ice"); s.t_full=t_full; s.fo=fo
+        tex=np.asarray(Image.open(f"{EPD}/data/sea_ice_tex.jpg").convert("RGB").resize((700,800),Image.LANCZOS),np.float32)
+        s.tex=tex; s.F=np.load(f"{EPD}/data/ice_freeze_field.npy"); s._cache={}
+    def screen_px(s,view,t): return 600.0
+    def _img(s,u):
+        q=round(u,2)
+        if q in s._cache: return s._cache[q]
+        a=np.clip((q*1.08-s.F)/0.10,0,1)
+        a=a*a*(3-2*a)
+        rgba=np.dstack([s.tex,a*255]).astype(np.uint8)
+        im=skia.Image.fromarray(np.ascontiguousarray(rgba),colorType=skia.kRGBA_8888_ColorType)
+        if len(s._cache)<120: s._cache[q]=im
+        return im
+    def draw(s,cv,view,t):
+        al=FX._env(t,s.t0,s.t1+s.fo,0.15,s.fo)
+        if al<=0.01: return
+        u=FX._ee(clamp((t-s.t0)/max(0.1,s.t_full-s.t0)))
+        im=s._img(u)
+        x0,y0=_sc(view,(s.BB[0],s.BB[2])); x1,y1=_sc(view,(s.BB[1],s.BB[3]))
+        cv.saveLayer(None,PR.P((255,255,255),0.88*al))
+        dx=5.0*math.sin(t*0.35)                                 # slow drift of the floes (alive)
+        cv.drawImageRect(im,skia.Rect(x0+dx,y0,x1+dx,y1),skia.SamplingOptions(skia.FilterMode.kLinear),skia.Paint(AntiAlias=True))
+        gp=skia.Paint(); gp.setBlendMode(skia.BlendMode.kDstIn)
+        gp.setShader(skia.GradientShader.MakeLinear([(0,0),(0,H)],[skia.Color4f(1,1,1,1),skia.Color4f(1,1,1,1),skia.Color4f(1,1,1,0),skia.Color4f(1,1,1,0)],[0.0,940/H,1060/H,1.0]))
+        cv.drawPaint(gp)
+        cl=skia.Paint(AntiAlias=True); cl.setBlendMode(skia.BlendMode.kClear)
+        for r in DIOM_RINGS: cv.drawPath(_ring_path(view,r),cl)
+        cv.restore()
+        for r in DIOM_RINGS:                                      # crisp shoreline where the ice meets the rock
+            cv.drawPath(_ring_path(view,r),_st((255,255,255),0.85*al,3.0))
+
+class FootprintsFX(gt.Actor):
+    """real 3D Fluent footprints walking across the ice from Little Diomede toward Big Diomede, stopping at the border (keys=[(t,frac)])."""
+    z=24; qc_kind="region"; phenomenon=True; key=True; wake=True
+    def __init__(s,t0,t1,keys,fo=0.25,**kw):
+        super().__init__(t0,t1,**kw); s.tag=kw.get("tag","steps"); s.keys=keys; s.fo=fo
+        s.im=CS._lib_sticker("icon_lib/fluent/people/footprints.png",target_px=135,rim_px=5)
+    def screen_px(s,view,t): return 135.0
+    def frac(s,t):
+        k=s.keys
+        if t<=k[0][0]: return k[0][1]
+        for (ta,fa),(tb,fb) in zip(k,k[1:]):
+            if t<=tb: u=(t-ta)/max(1e-6,tb-ta); u=u*u*(3-2*u); return fa+(fb-fa)*u
+        return k[-1][1]
+    def draw(s,cv,view,t):
+        al=FX._env(t,s.t0,s.t1+s.fo,0.18,s.fo)
+        if al<=0.01: return
+        f=s.frac(t); x0,y0=_sc(view,LIT_GAP); x1,y1=_sc(view,BIG_GAP)
+        x=x0+(x1-x0)*f; y=y0+(y1-y0)*f
+        ang=math.degrees(math.atan2(y1-y0,x1-x0))+90.0
+        mv=abs(s.frac(t+0.05)-f)>1e-4
+        st=0.06*math.sin(t*14.0) if mv else 0.035*math.sin(t*6.0)
+        if not mv: x+=4.0*math.sin(t*9.0)                       # hesitating at the closed border (alive)
+        d=_st((255,255,255),0.65*al,4.0); d.setPathEffect(skia.DashPathEffect.Make([6,14],0))
+        cv.drawLine(x0,y0,x,y,d)
+        SA.draw_img(cv,s.im,x,y,scale=1.0+st,rot_deg=ang,al=al)
+
+class BorderLineFX(gt.Actor):
+    """the real US-Russia boundary meridian between the islands: red/white marching dashes (border) -> glowing yellow International Date Line."""
+    z=20; qc_kind="line"; phenomenon=True; key=True; wake=True
+    def __init__(s,t0,t1,t_dl,fo=0.25,**kw):
+        super().__init__(t0,t1,**kw); s.tag=kw.get("tag","border"); s.t_dl=t_dl; s.fo=fo
+    def screen_px(s,view,t): return 900.0
+    def draw(s,cv,view,t):
+        al=FX._env(t,s.t0,s.t1+s.fo,0.12,s.fo)
+        if al<=0.01: return
+        dt=t-s.t0; u=FX._ee(clamp(dt/0.75))
+        cv.saveLayer(None,None)
+        xa,ya=_sc(view,BORDER[0]); xb,yb=_sc(view,BORDER[1]); yb=min(yb,YB+20)
+        ym=(ya+yb)/2; ya2=ym-(ym-ya)*u; yb2=ym+(yb-ym)*u           # grows out from the gap both ways
+        k=clamp((t-s.t_dl)/0.65) if t>=s.t_dl else 0.0; k=FX._ee(k)
+        if k<1.0:
+            cv.drawLine(xa,ya2,xb,yb2,_st((0,0,0),0.45*al*(1-k),11,4))
+            d=_st((240,40,40),0.97*al*(1-k),7.0,cap=skia.Paint.kButt_Cap); d.setPathEffect(skia.DashPathEffect.Make([26,16],-dt*60.0)); cv.drawLine(xa,ya2,xb,yb2,d)
+            d2=_st((255,255,255),0.97*al*(1-k),7.0,cap=skia.Paint.kButt_Cap); d2.setPathEffect(skia.DashPathEffect.Make([16,26],-dt*60.0-26)); cv.drawLine(xa,ya2,xb,yb2,d2)
+        if k>0.0:
+            yk0=ym-(ym-ya2)*k; yk1=ym+(yb2-ym)*k
+            cv.drawLine(xa,yk0,xb,yk1,_st((255,200,40),0.55*al*k,30,14))
+            cv.drawLine(xa,yk0,xb,yk1,_st((255,236,90),0.98*al*k,8.0))
+            cv.drawLine(xa,yk0,xb,yk1,_st((255,250,200),0.35*al*k*(0.5+0.5*math.sin((t-s.t_dl)*4.0)),16,6))
+            ph=((t-s.t_dl)*0.45)%1.0                                   # light pulse travelling along the date line
+            py=ya+(yb-ya)*ph; cv.drawCircle(xa,py,12,PR.P((255,255,255),0.85*al*k,blur=6))
+        gp=skia.Paint(); gp.setBlendMode(skia.BlendMode.kDstIn)
+        gp.setShader(skia.GradientShader.MakeLinear([(0,0),(0,H)],[skia.Color4f(1,1,1,1),skia.Color4f(1,1,1,1),skia.Color4f(1,1,1,0),skia.Color4f(1,1,1,0)],[0.0,940/H,1060/H,1.0]))
+        cv.drawPaint(gp); cv.restore()
+
+class NoEntryFX(gt.Actor):
+    """real 3D Fluent no-entry sign planted on the border line above the footsteps (zero overlap!)."""
+    z=27; qc_kind="region"; key=True; wake=True
+    def __init__(s,t0,t1,pos,off=(0,-60),fo=0.25,**kw):
+        super().__init__(t0,t1,**kw); s.tag=kw.get("tag","noentry"); s.pos=pos; s.off=off; s.fo=fo
+        s.im=CS._lib_sticker("icon_lib/fluent/emergency/no_entry.png",target_px=145,rim_px=6)
+    def screen_px(s,view,t): return 145.0
+    def draw(s,cv,view,t):
+        al=FX._env(t,s.t0,s.t1+s.fo,0.08,s.fo)
+        if al<=0.01: return
+        dt=t-s.t0; u=GS._spring(dt*1.3)
+        x,y=_sc(view,s.pos); x+=s.off[0]; y+=s.off[1]+3.0*math.sin(dt*3.0)
+        SA.draw_img(cv,s.im,x,y,scale=u*(1.0+0.03*math.sin(dt*5.0)),rot_deg=3.0*math.sin(dt*2.1),al=al)
+
+class VillagePhotoFX(gt.Actor):
+    """the ONE real photo: Little Diomede village, placed high in open upper-right sea at (800, 465) so the 3.8 km caliper & island are 100% uncovered!"""
+    z=28; qc_kind="region"; phenomenon=True; key=True; wake=True
     def __init__(s,t0,t1,fo=0.25,**kw):
-        super().__init__(t0,t1,**kw); s.tag=kw.get("tag","bering_wide"); s.fo=fo
-        s.lg_rus=CS.logo_card_sticker("russia_flag.png", 155, 92, pad=8)
-        s.lg_usa=CS.logo_card_sticker("usa_flag.png", 155, 92, pad=8)
-        s.f_sub=GS._font("Fredoka",700,52)
-    def screen_px(s,view,t): return 380.0
+        super().__init__(t0,t1,**kw); s.tag=kw.get("tag","village"); s.fo=fo
+        s.im=CS.archival_sticker("little_diomede_village.jpg",340,214,circle=False,rim_px=8)
+        s.callout_offset=(0.0,230.0)
+    def screen_px(s,view,t): return 360.0
     def draw(s,cv,view,t):
-        al=FX._env(t,s.t0,s.t1+s.fo,0.18,s.fo)
-        if al<=0.01 or t<s.t0: return
-        dt=t-s.t0
-        cx,cy=_sc(view,DIOM_CENTER)
-        CS.draw_sniper_reticle(cv,cx,cy,r=64.0*GS._spring(dt)*(1.0+0.06*math.sin(dt*4.2)),al=al,col=(255,55,45),rot_deg=dt*48.0)
-        u_fl=GS._spring(dt-0.25)
-        bob=math.sin(dt*3.0)*5.5
-        if u_fl>0.02:
-            SA.draw_img(cv,s.lg_rus,260,1115+bob,scale=u_fl,rot_deg=-2.5+math.sin(dt*2.3)*1.5,al=al)
-            CS.draw_pill_label(cv,"RUSSIA",260,1212+bob*0.4,s.f_sub,(255,120,110),(10,18,34),(255,95,85),al=al*u_fl,pad_x=22,pad_y=8)
-            SA.draw_img(cv,s.lg_usa,820,1115-bob,scale=u_fl,rot_deg=2.5+math.cos(dt*2.3)*1.5,al=al)
-            CS.draw_pill_label(cv,"ALASKA (USA)",820,1212-bob*0.4,s.f_sub,(80,235,255),(10,18,34),(60,235,255),al=al*u_fl,pad_x=22,pad_y=8)
+        al=FX._env(t,s.t0,s.t1+s.fo,0.10,s.fo)
+        if al<=0.01: return
+        dt=t-s.t0; u=GS._spring(dt)
+        vx,vy=_sc(view,VILLAGE); px,py=795.0,465.0
+        L=GS._ee(clamp(dt/0.3)); ex,ey=px-35,py+105
+        cv.drawLine(vx,vy,vx+(ex-vx)*L,vy+(ey-vy)*L,_st((0,0,0),0.4*al,8,3)); cv.drawLine(vx,vy,vx+(ex-vx)*L,vy+(ey-vy)*L,_st((255,255,255),0.95*al,4.5))
+        cv.drawCircle(vx,vy,9,PR.P((255,255,255),al)); cv.drawCircle(vx,vy,5,PR.P((60,170,255),al))
+        SA.draw_img(cv,s.im,px,py+3*math.sin(dt*2.3),scale=u,rot_deg=-3.0+1.2*math.sin(dt*1.6),al=al)
 
-class DiomedePinchFX(gt.Actor):
-    """Beat 2 (L03-L04): Big Diomede (Russia) vs Little Diomede (USA) with Single Centered 410x265 Hero Photo & Giant 62-66px Typography!"""
-    z=16; qc_kind="region"; phenomenon=False; wake=True; key=True
-    def __init__(s,t0,t1,t_l04,fo=0.25,**kw):
-        super().__init__(t0,t1,**kw); s.tag=kw.get("tag","diom_pinch"); s.t_l04=t_l04; s.fo=fo
-        s.im_aer=CS.archival_sticker("diomede_islands_real.jpg", 410, 265, circle=False, rim_px=9)
-        s.im_vil=CS.archival_sticker("little_diomede_village.jpg", 410, 265, circle=False, rim_px=9)
-        s.lg_rus=CS.logo_card_sticker("russia_flag.png", 165, 98, pad=8)
-        s.lg_usa=CS.logo_card_sticker("usa_flag.png", 165, 98, pad=8)
-        s.f_big=GS._font("Fredoka",700,64)
-        s.f_hdr=GS._font("Fredoka",700,56)
-        s.callout_offset=(0.0, 290.0)
-    def screen_px(s,view,t): return 480.0
-    def draw(s,cv,view,t):
-        al=FX._env(t,s.t0,s.t1+s.fo,0.18,s.fo)
-        if al<=0.01 or t<s.t0: return
-        dt=t-s.t0
-        bob=math.sin(dt*3.1)*5.5
-        u1=GS._spring(dt-0.15)
-        if u1>0.02:
-            SA.draw_img(cv,s.lg_rus,275,305+bob,scale=u1,rot_deg=-2.0,al=al)
-            CS.draw_pill_label(cv,"RUSSIA",275,415+bob*0.4,s.f_hdr,(255,115,105),(10,18,34),(255,95,85),al=al*u1,pad_x=24,pad_y=10)
-            SA.draw_img(cv,s.lg_usa,805,305-bob,scale=u1,rot_deg=2.0,al=al)
-            CS.draw_pill_label(cv,"ALASKA",805,415-bob*0.4,s.f_hdr,(80,235,255),(10,18,34),(60,235,255),al=al*u1,pad_x=24,pad_y=10)
-        dt4=t-s.t_l04
-        if dt4<=0:
-            SA.draw_img(cv,s.im_aer,W/2,1065+bob,scale=u1*(1.0+0.02*math.sin(dt*3.5)),rot_deg=-1.8,al=al)
-            GS._cstr(cv,"TWO TINY ISLANDS",W/2,1258+bob*0.4,s.f_big,(255,230,55),al*u1,outline_w=14.0)
-        else:
-            u2=GS._spring(dt4)
-            SA.draw_img(cv,s.im_vil,W/2,1065+bob,scale=u2*(1.0+0.02*math.cos(dt*3.5)),rot_deg=1.8,al=al)
-            GS._cstr(cv,"3.8 KM ICE GAP",W/2,1258+bob*0.4,s.f_big,(80,245,255),al*u2,outline_w=14.0)
-
-class WinterIceBridgeBlockFX(gt.Actor):
-    """Beat 3 (L05-L06): Curved Winter Sea-Ice Channel Splines + Giant 64px Pill Banners!"""
-    z=17; qc_kind="region"; phenomenon=True; wake=True; key=True
-    def __init__(s,t0,t1,t_l06,fo=0.25,**kw):
-        super().__init__(t0,t1,**kw); s.tag=kw.get("tag","ice_bridge"); s.t_l06=t_l06; s.fo=fo
-        s.f_big=GS._font("Fredoka",700,64)
-        s.f_hdr=GS._font("Fredoka",700,58)
-        s.callout_offset=(0.0, 270.0)
-    def screen_px(s,view,t): return 460.0
-    def draw(s,cv,view,t):
-        al=FX._env(t,s.t0,s.t1+s.fo,0.18,s.fo)
-        if al<=0.01 or t<s.t0: return
-        dt=t-s.t0
-        x0,y0=_sc(view,BIG_SHORE); x1,y1=_sc(view,LIT_SHORE)
-        mx,my=(x0+x1)/2.0,(y0+y1)/2.0
-        u_ice=GS._ee(clamp(dt/0.90))
-        for lane in (-2,-1,0,1,2):
-            ly_off=lane*36.0
-            c_pts=_catmull([
-                (x0-10, y0+ly_off*0.7),
-                (x0+(x1-x0)*0.33, y0+ly_off+18.0*math.sin(lane+1)),
-                (x0+(x1-x0)*0.67, y1+ly_off-18.0*math.cos(lane+1)),
-                (x1+10, y1+ly_off*0.7)
-            ], n_seg=6)
-            pa_c=skia.Path(); pa_c.moveTo(*c_pts[0])
-            for qx,qy in c_pts[1:]: pa_c.lineTo(qx,qy)
-            CS.draw_progressive_path(cv,pa_c,u_ice,col=(175,242,255),core_w=6.5 if lane==0 else 4.5,glow_w=24.0 if lane==0 else 16.0,al=0.92*al,show_head=(lane==0 and u_ice<0.98))
-        for k_i in range(5):
-            ix=x0+(x1-x0)*((k_i+0.5)/5.0)
-            iy=my+32.0*math.sin(k_i*1.9+dt*2.8)
-            if ix<=x0+(x1-x0)*u_ice:
-                cv.drawCircle(ix,iy,8+3*math.sin(dt*5.0+k_i),PR.P((255,255,255),0.95*al))
-        CS.draw_pill_label(cv,"WINTER ICE BRIDGE",W/2,365,s.f_hdr,(195,248,255),(10,22,40),(120,235,255),al=al*GS._spring(dt-0.15),pad_x=32,pad_y=14)
-
-        dt6=t-s.t_l06
-        if dt6>0:
-            u_bd=GS._ee(clamp(dt6/0.65))
-            cv.drawLine(mx,my-240*u_bd,mx,my+240*u_bd,_st((0,0,0),0.70*al,18.0,4))
-            cv.drawLine(mx,my-240*u_bd,mx,my+240*u_bd,_st((255,48,42),0.98*al,9.5))
-            if dt6>0.35:
-                u_x=GS._spring(dt6-0.35)
-                r_x=50.0*u_x*(1.0+0.06*math.sin(dt6*6.0))
-                for c_,wd in (((255,255,255),24.0),((235,38,38),14.0)):
-                    q=_st(c_,al,wd); cv.drawLine(mx-r_x,my-r_x,mx+r_x,my+r_x,q); cv.drawLine(mx-r_x,my+r_x,mx+r_x,my-r_x,q)
-                CS.draw_pill_label(cv,"ICE WALK BLOCKED",W/2,995,s.f_hdr,(255,255,255),(195,28,32),(255,255,255),al=al*u_x,pad_x=32,pad_y=14)
-                GS._cstr(cv,"CLOSED BORDER",W/2,1255,s.f_big,(255,230,55),al*u_x,outline_w=14.0)
-
-class DateLineTimeTravelFX(gt.Actor):
-    """Beat 4 (L07-L08): Open-Map Curved International Date Line + Giant Centered 64-74px Time-Jump Callouts!"""
-    z=20; qc_kind="region"; phenomenon=True; wake=True; key=True
-    def __init__(s,t0,t1,t_l08,fo=0.25,**kw):
-        super().__init__(t0,t1,**kw); s.tag=kw.get("tag","dateline_fx"); s.t_l08=t_l08; s.fo=fo
-        s.lg_rus=CS.logo_card_sticker("russia_flag.png", 175, 105, pad=8)
-        s.lg_usa=CS.logo_card_sticker("usa_flag.png", 175, 105, pad=8)
-        s.f_big=GS._font("Fredoka",700,68)
-        s.f_hdr=GS._font("Fredoka",700,58)
-        s.callout_offset=(0.0, 260.0)
-    def screen_px(s,view,t): return 520.0
-    def draw(s,cv,view,t):
-        al=FX._env(t,s.t0,s.t1+s.fo,0.18,s.fo)
-        if al<=0.01 or t<s.t0: return
-        dt=t-s.t0
-        u_dl=GS._ee(clamp(dt/0.95))
-        d_pts=[_sc(view,p) for p in DATELINE_SPINE]
-        pa_d=skia.Path(); pa_d.moveTo(*d_pts[0])
-        for q in d_pts[1:]: pa_d.lineTo(*q)
-        CS.draw_progressive_path(cv,pa_d,u_dl,col=(255,214,45),core_w=9.5,glow_w=32.0,al=al,show_head=(u_dl<0.98))
-        CS.draw_pill_label(cv,"INT. DATE LINE",W/2,365,s.f_hdr,(255,230,55),(10,18,34),(255,214,45),al=al*GS._spring(dt-0.15),pad_x=32,pad_y=14)
-
-        dt8=t-s.t_l08
-        if dt8>0:
-            u_c=GS._spring(dt8)
-            bob=math.sin(dt*3.1)*5.5
-            SA.draw_img(cv,s.lg_rus,285,935+bob,scale=u_c,rot_deg=-2.0,al=al)
-            SA.draw_img(cv,s.lg_usa,795,935-bob,scale=u_c,rot_deg=2.0,al=al)
-            CS.draw_pill_label(cv,"SUN 9AM vs SAT 12PM",W/2,1105,s.f_hdr,(255,255,255),(14,24,44),(255,214,45),al=al*u_c,pad_x=30,pad_y=14)
-            CS.draw_pill_label(cv,"21 HOURS AHEAD!",W/2,1235,s.f_hdr,(255,230,55),(195,28,32),(255,214,45),al=al*u_c,pad_x=30,pad_y=12)
-
-class DiomedePayoffFX(gt.Actor):
-    """L09 Wide Bering Strait Payoff with pinpoint reticle on the 3.8 km Diomede gap."""
-    z=15; qc_kind="region"; phenomenon=False; wake=True; key=False
-    def __init__(s,t0,t1,fo=0.25,**kw):
-        super().__init__(t0,t1,**kw); s.tag=kw.get("tag","diom_payoff"); s.fo=fo
-        s.f_tag=GS._font("Fredoka",700,54)
-    def draw(s,cv,view,t):
-        al=FX._env(t,s.t0,s.t1+s.fo,0.18,s.fo)
-        if al<=0.01 or t<s.t0: return
-        dt=t-s.t0
-        u=GS._ee(clamp(dt/0.75))
-        cx,cy=_sc(view,DIOM_CENTER)
-        CS.draw_sniper_reticle(cv,cx,cy,r=68.0*u,al=al,col=(60,235,255),rot_deg=dt*45.0)
-        CS.draw_pill_label(cv,"3.8 KM GAP • +21 HR JUMP",W/2,1155,s.f_tag,(255,214,45),(10,18,34),(60,235,255),al=al*u,pad_x=28,pad_y=12)
+class DayPill(MapPill):
+    """day-of-week pill whose text rolls in (alive) - 'SAT 12 PM' / 'SUN 9 AM'."""
+    pass
 
 # ---------------------------------------------------------------- actors
-A=[]; YEL=(255,214,40); ORG=(255,165,45); RED=(235,65,50); CYAN=(60,235,255); GRN=(45,245,175)
-NUM=("scr",0.5,0.255)
+A=[]; YEL=(255,214,40); RED=(235,65,50); CYAN=(60,235,255); BLUE=(40,110,240)
+NUM=("scr",0.335,0.215)
+A.append(GS.DaylightClarityFX(0.0,TOT,alpha=0.10,col=(255,188,52),fi=0.01,fo=0.01,tag="clarity"))
 
-A.append(GS.DaylightClarityFX(0.0,TOT,alpha=0.12,col=(255,188,52),fi=0.01,fo=0.01,tag="clarity"))
+# L01-L02 wide opening: Chukotka (Russia) and Alaska filled, BERING STRAIT label -> 82 km caliper -> dive to the two islands
+A.append(GS.StateFillFX(0.0,w("L02",9,-0.05),[CHUKOTKA],col=RED,fill_a=0.44,core=5.5,glow=18,stagger=0.0,tag="open_rus"))
+A.append(GS.StateFillFX(0.0,w("L02",9,-0.05),[ALASKA],col=BLUE,fill_a=0.44,core=5.5,glow=18,stagger=0.0,tag="open_usa"))
+A.append(GM.CountryLabel(-1.0,1.40,"BERING STRAIT",("scr",0.50,0.235),cap=0.036,tilt=-4.0,
+                         arrow=dict(to=DIOM_CENTER,off=(0,-14),bend=-0.26,w=6,head=22)))
+A.append(GM.CountryLabel(on("L01",13,0.04),b("L01",0.04),"Two tiny islands",("scr",0.37,0.535),cap=0.028,tilt=-3.0,stagger=0.03,word=("L01",13),beat_end=b("L01"),
+                         arrow=dict(to=DIOM_CENTER,off=(-6,12),frm=(60,-40),bend=-0.30,w=5,head=18)))
+A.append(FX.HeroFocus(on("L01",13),w("L02",9,-0.05),DIOM_RINGS,dim=0.0,ring=False,closed=True,col=YEL,core=3.0,glow=12,tag="hook"))
+A.append(FlagTag(a("L02",0.05),w("L02",9,-0.05),"usa_flag.png",("scr",845,815),tag="flag_usa"))
+A.append(FlagTag(a("L02",0.05),w("L02",9,-0.05),"russia_flag.png",("scr",240,680),tag="flag_rus"))
+A.append(DistLine(a("L02",0.10),w("L02",9,-0.05),RUSSIA_CAPE,ALASKA_CAPE,txt="82",side=1,tag="d_82km"))
 
-# --- L01-L02 Opening Regional Hook (82 km Bering Strait between Alaska & Russia):
-A.append(CS.ProgressivePerimeterFX(0.0,b("L02",0.08),[RUS_JAW],col=RED,fill_a=0.0,core=5.5,glow=18,trace_dur=0.55,tag="open_rus"))
-A.append(CS.ProgressivePerimeterFX(0.0,b("L02",0.08),[USA_JAW],col=CYAN,fill_a=0.0,core=5.5,glow=18,trace_dur=0.55,tag="open_usa"))
-A.append(GM.CountryLabel(-1.0,1.40,"BERING STRAIT",("scr",0.48,0.23),cap=0.036,tilt=-4.0,
-                         arrow=dict(to=DIOM_CENTER,off=(0,-18),bend=-0.26,w=6,head=22)))
-A.append(K.OpenRing(on("L01",7),b("L01",0.1),DIOM_CENTER,r=82,col=RED,w=8))
-A.append(FX.HeroFocus(0.0,b("L02",0.08),DIOM_RINGS,dim=0.0,ring=False,closed=True,col=RED,core=3.0,glow=12,tag="hook"))
-A.append(BeringStraitWideFX(0.0,b("L02",0.08),tag="bering_wide"))
-A.append(DistLine(on("L02",5),b("L02",0.08),RUSSIA_CAPE,ALASKA_CAPE,sub_lbl="82 KM BERING STRAIT",side=-1,tag="d_82km"))
-A.append(GM.CountryLabel(on("L02",1,0.04),b("L02",-0.05),"Alaska",("scr",0.72,0.24),cap=0.028,tilt=-4.0,stagger=0.03,word=("L02",1),beat_end=b("L02"),
-                         arrow=dict(to=ALASKA_CAPE,off=(0,-18),bend=0.22,w=5,head=18)))
-A.append(GM.CountryLabel(on("L02",3,0.04),b("L02",-0.05),"Russia",("scr",0.28,0.24),cap=0.028,tilt=-4.0,stagger=0.03,word=("L02",3),beat_end=b("L02"),
-                         arrow=dict(to=RUSSIA_CAPE,off=(0,-18),bend=-0.22,w=5,head=18)))
+# L02 (second half) + L03 dive to the islands: real outlines traced, names + flags in open margins, 3.8 km caliper, base + village (1 real photo)
+A.append(FX.HeroFocus(w("L02",11,-0.10),w("L08",7,-0.06),DIOM_RINGS,dim=0.0,ring=False,closed=True,col=YEL,core=3.2,glow=12,tag="diom_hero"))
+A.append(GM.CountryLabel(on("L02",11,0.04),b("L02",0.04),"Big Diomede",("scr",0.26,0.215),cap=0.028,tilt=-4.0,stagger=0.03,word=("L02",11),beat_end=b("L02"),
+                         arrow=dict(to=(-169.055,65.795),off=(0,-8),bend=-0.20,w=5,head=18)))
+A.append(FlagTag(on("L02",11),b("L02",0.04),"russia_flag.png",("scr",210,740),tag="flag_big"))
+A.append(GM.CountryLabel(on("L02",13,0.04),b("L02",0.04),"Little Diomede",("scr",0.69,0.30),cap=0.028,tilt=4.0,stagger=0.03,word=("L02",13),beat_end=b("L02"),
+                         arrow=dict(to=(-168.922,65.766),off=(0,-6),bend=0.20,w=5,head=18)))
+A.append(FlagTag(on("L02",13),b("L02",0.04),"usa_flag.png",("scr",915,930),tag="flag_lit"))
 
-# --- Beat 2 (L03-L04 Zoom into Big Diomede & Little Diomede Separated by 3.8 km / ~4 km): Steady hold on `diom13_hr`
-A.append(CS.ProgressivePerimeterFX(a("L03",0.85),b("L08",0.08),[BIG_DIOM_RING],col=RED,fill_a=0.08,core=5.5,glow=18,trace_dur=0.55,tag="p_big"))
-A.append(CS.ProgressivePerimeterFX(a("L03",0.85),b("L08",0.08),[LIT_DIOM_RING],col=CYAN,fill_a=0.08,core=5.5,glow=18,trace_dur=0.55,tag="p_lit"))
-A.append(FX.HeroFocus(on("L03",6),b("L08",0.08),DIOM_RINGS,dim=0.12,ring=True,closed=True,col=YEL,tag="diom_hero"))
-A.append(DiomedePinchFX(a("L03",0.85),b("L04",0.08),a("L04",0.0),tag="diom_pinch"))
-A.append(DistLine(on("L04",4),b("L04",0.08),BIG_SHORE,LIT_SHORE,sub_lbl="3.8 KM ICE GAP",side=-1,tag="d_4km"))
+A.append(DistLine(on("L03",1),b("L03",0.04),BIG_GAP,LIT_GAP,txt="3.8",dec=1,side=1,lab_off=(-30,165),tag="d_4km"))
+A.append(GM.CountryLabel(on("L03",6,0.04),b("L03",-0.05),"Russian base",("scr",0.27,0.215),cap=0.028,tilt=-4.0,stagger=0.03,word=("L03",6),beat_end=b("L03"),
+                         arrow=dict(to=(-169.065,65.790),off=(0,0),bend=-0.22,w=5,head=18)))
+A.append(VillagePhotoFX(on("L03",11),b("L03",0.04),tag="village"))
 
-# --- Beat 3 (L05-L06 Winter Sea-Ice Bridge & Closed Military Border): Steady hold on `diom13_hr`
-A.append(WinterIceBridgeBlockFX(a("L05",0.05),b("L06",0.08),a("L06",0.0),tag="ice_bridge"))
+# L04-L05 winter: sea ice freezes the channel, footprints walk across, stop at the real border line + no-entry sign above footsteps
+A.append(SeaIceFX(on("L04",3),a("L06",0.30),on("L04",11),tag="sea_ice"))
+A.append(MapPill(on("L04",1),b("L04",0.04),"WINTER ICE BRIDGE",("scr",W/2,315),txt_col=(200,246,255),edge=(130,225,255),tag="p_ice"))
+A.append(FootprintsFX(on("L05",1),b("L05",0.04),[(on("L05",1),0.0),(on("L05",4),0.28),(on("L05",8),0.40)],tag="steps"))
+A.append(MapPill(on("L05",6),b("L05",0.04),"BORDER CLOSED",("scr",W/2,315),txt_col=(255,255,255),bg=(190,28,32),edge=(255,255,255),tag="p_closed"))
+A.append(NoEntryFX(on("L05",6),b("L05",0.04),(BORDER_LON,65.786),off=(0,-60),tag="noentry"))
+A.append(BorderLineFX(on("L05",7),b("L07",0.04),on("L06",3),tag="border"))
 
-# --- Beat 4 (L07-L08 International Date Line & +21 Hours Time Jump): Steady hold on `diom13_hr`
-A.append(DateLineTimeTravelFX(a("L07",0.05),b("L08",0.08),a("L08",0.0),tag="dateline_fx"))
-A.append(GM.BigNum(on("L08",11),w("L08",14,-0.05),"+21 HRS",NUM,170,col=YEL,word=("L08",11),beat_end=b("L08")))
+# L06-L07 the International Date Line on the same meridian; Saturday vs Sunday in open water above each island; +21 hours at y=384
+A.append(MapPill(on("L06",3),b("L06",0.04),"INTERNATIONAL DATE LINE",("scr",W/2,315),txt_col=(255,232,60),edge=(255,214,45),size=52,tag="p_idl"))
+A.append(DayPill(on("L07",2),b("L07",0.04),"SAT 12 PM",("scr",855,755),txt_col=(150,235,255),edge=(60,200,255),size=48,tag="p_sat"))
+A.append(DayPill(on("L07",6),b("L07",0.04),"SUN 9 AM",("scr",385,575),txt_col=(255,232,60),edge=(255,214,45),size=48,tag="p_sun"))
+A.append(GM.BigNum(on("L07",10),b("L07",0.0),lambda t: f"+{int(round(21*FX._ee(clamp((t-on('L07',10))/0.35))))} HRS",NUM,140,col=YEL,word=("L07",10),beat_end=b("L07")))
 
-# --- L09 Payoff & Seamless Loop Return to Bering Strait Wide View (U0)
-A.append(DiomedePayoffFX(a("L09",0.15),w("L09",10,0.05),tag="diom_payoff"))
-A.append(FX.HeroFocus(w("L09",4,-0.06),w("L09",10,0.15),DIOM_RINGS,dim=0.14,ring=True,closed=True,col=CYAN,tag="payoff"))
-A.append(CS.ProgressivePerimeterFX(w("L09",10,0.05),TOT+1.0,[RUS_JAW],col=RED,fill_a=0.0,core=5.5,glow=18,trace_dur=0.45,tag="loop_rus"))
-A.append(CS.ProgressivePerimeterFX(w("L09",10,0.05),TOT+1.0,[USA_JAW],col=CYAN,fill_a=0.0,core=5.5,glow=18,trace_dur=0.45,tag="loop_usa"))
-A.append(GM.CountryLabel(TOT-1.25,TOT+1.0,"BERING STRAIT",("scr",0.48,0.23),cap=0.036,tilt=-4.0,
-                         arrow=dict(to=DIOM_CENTER,off=(0,-18),bend=-0.26,w=6,head=22)))
-A.append(FX.HeroFocus(w("L09",10,0.05),TOT+0.5,DIOM_RINGS,dim=0.0,ring=False,closed=True,col=RED,core=3.0,glow=12,tag="payoff2"))
+# L08 payoff on the wide strait + seamless loop
+A.append(FX.HeroFocus(w("L08",7,-0.06),TOT+0.5,DIOM_RINGS,dim=0.0,ring=False,closed=True,col=YEL,core=3.0,glow=12,tag="payoff"))
+A.append(MapPill(w("L08",7,-0.06),w("L08",10,0.05),"3.8 KM + 21 HOURS",("scr",W/2,1010),txt_col=(255,232,60),edge=(255,214,45),tag="p_payoff"))
+A.append(GS.StateFillFX(w("L08",10,0.05),TOT+1.0,[CHUKOTKA],col=RED,fill_a=0.44,core=5.5,glow=18,stagger=0.0,tag="loop_rus"))
+A.append(GS.StateFillFX(w("L08",10,0.05),TOT+1.0,[ALASKA],col=BLUE,fill_a=0.44,core=5.5,glow=18,stagger=0.0,tag="loop_usa"))
+A.append(GM.CountryLabel(TOT-1.25,TOT+1.0,"BERING STRAIT",("scr",0.50,0.235),cap=0.036,tilt=-4.0,
+                         arrow=dict(to=DIOM_CENTER,off=(0,-14),bend=-0.26,w=6,head=22)))
 
 # ---- semantics / focus / hero / payoff
 DECL=[
-    ("CountryLabel","label","strait / state / country names on their spoken word (rule K)"),
-    ("BigNum","number","+21 hours time difference shown as big text (rule L3)"),
+    ("CountryLabel","label","strait / country / island names on their spoken word (rule K)"),
+    ("BigNum","number","+21 hours time difference counted up on 'twenty-one' (rule L3)"),
 ]
 FOCUS={
-    "L01":"HeroFocus&#hook","L02":"BeringStraitWideFX","L03":"DiomedePinchFX","L04":"DiomedePinchFX",
-    "L05":"WinterIceBridgeBlockFX","L06":"WinterIceBridgeBlockFX","L07":"DateLineTimeTravelFX",
-    "L08":"DateLineTimeTravelFX","L09":"HeroFocus&#payoff"
+    "L01":"HeroFocus&#hook","L02":"DistLine&#d_82km","L03":"DistLine&#d_4km",
+    "L04":"SeaIceFX","L05":"NoEntryFX","L06":"BorderLineFX","L07":"BigNum","L08":"HeroFocus&#payoff"
 }
-HERO=dict(words=r"\b(islands|Diomede|bridge)\b",actor="HeroFocus",exempt=("L01",))
-PAYOFF=dict(line="L09",word=4,tag="payoff")
+HERO=dict(words=r"\b(islands|Diomede|gap)\b",actor="HeroFocus",exempt=("L01","L02"))
+PAYOFF=dict(line="L08",word=7,tag="payoff")
 PLACES=["Alaska","Russia","Bering Strait","Diomede"]
 HISTORY={}
 IMAGERY_YEAR=2020
 
 CAPS={
-    "L01":["Why are the US and Russia","only 4 km apart","at these two tiny islands?"],
-    "L02":["Between Alaska and Russia","lies the 82 km","Bering Strait."],
-    "L03":["Right in the middle sit","Big Diomede in Russia and","Little Diomede in America."],
-    "L04":["Less than 4 km separates","a Russian military base","from an Alaskan village."],
-    "L05":["Every winter, thick sea ice","freezes the channel into","a solid ice bridge."],
-    "L06":["But crossing is forbidden,","with a military border","guarded through the ice."],
-    "L07":["Even stranger, the","International Date Line","slices between the islands."],
-    "L08":["Look from Little Diomede","on Saturday, and Russia is","21 hours ahead in Sunday."],
-    "L09":["Two tiny islands,","a 4 km ice gap, and","21 hours of time travel."]
+    "L01":["Why are the US and Russia","only 4 km apart","at these two islands?"],
+    "L02":["In the middle of the","82 km Bering Strait sit","Big and Little Diomede."],
+    "L03":["Just 3.8 km separates","a Russian military base","from an Alaskan village."],
+    "L04":["Every winter, thick sea ice","freezes the gap into","a solid ice bridge."],
+    "L05":["You could walk across,","but a guarded border","blocks the ice."],
+    "L06":["Even stranger, the","International Date Line","slices right between them."],
+    "L07":["When it's Saturday noon","in America, Russia is","21 hours ahead in Sunday."],
+    "L08":["Two tiny islands,","a 4 km gap, and","21 hours apart."]
 }
 
 CLOUD_OK={"world4":"NASA Blue Marble NG global base","bering7_hr":"Arctic snow and sea-ice pack reflectance","bering10_hr":"Arctic tundra snow reflectance"}
-SHARP_OK={"diom13_hr":"92% open Bering Strait water surrounding the two tiny Diomede islands; center island rock terrain has crisp std=26.9"}
+SHARP_OK={"diom13_fx":"92% open Bering Strait water surrounding the two tiny Diomede islands; center island rock terrain has crisp std=26.9"}
 COVER_OK={
     "bering7_hr":"wide Bering Strait frames over world4",
     "bering10_hr":"regional Bering Strait bridge frames",
-    "diom13_hr":"close-up Diomede Islands frames"
+    "diom13_fx":"close-up Diomede Islands frames"
 }
 LAYERS=[
     ("world4",0,0,0),
     ("bering7_hr",4000,6000,0.08),
     ("bering10_hr",22000,32000,0.08),
-    ("diom13_hr",125000,155000,0.08),
+    ("diom13_fx",88000,104000,0.08),
 ]
 BLURS=[]
 gt.cap_chunks=lambda caps,maxw=5: caps
 ep=K.GlobeEpisode("diomede-islands",HERE,LAYERS,cam,A,caps=CAPS,
     music=dict(file="/workspace/next6/bgm/loop75-b.wav",start=0.0,tempo=1.0,db=-15,duck=-4,mixer="v2",seed=32,beat_snap=False),
-    extra_sfx=CS.build_ggt_sfx(TL,SEGS,A)+[(w("L09",4),"ding",-4)],
-    flashes=[],transitions=[],vign=0.24,auto_flash=False,build_dir="build_ggt",blurs=BLURS,**TLK)
-THUMB=dict(text=["US TO RUSSIA","3.8 KM APART"],hero="DiomedePinchFX + 3.8 km channel caliper + International Date Line",t=None,view=(-168.985,65.755,14.2),label="Diomede Islands",
+    extra_sfx=CS.build_ggt_sfx(TL,SEGS,A)+[(w("L08",7),"ding",-4)],
+    flashes=[],transitions=[],vign=0.18,auto_flash=False,build_dir="build_ggt",blurs=BLURS,**TLK)
+THUMB=dict(text=["US TO RUSSIA","3.8 KM APART"],hero="the two real Diomede islands with the 3.8 km caliper and the Date Line between them",t=None,view=(-168.982,65.760,22.0),label="Diomede Islands",
            why="title: Why the US and Russia Are Only 3.8 km Apart at These Two Tiny Islands")
 if __name__=="__main__": run(ep)

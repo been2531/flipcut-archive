@@ -17,19 +17,49 @@
    "text": "14 KM GAP / ZERO BRIDGES",
    "bbox": [
     146,
-    235,
+    230,
     952,
-    552
+    547
    ]
   },
   {
    "kind": "label",
-   "text": "Gibraltar",
+   "text": "spain_flag.png",
    "bbox": [
-    177,
-    628,
-    478,
-    713
+    200,
+    1206,
+    400,
+    1353
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "morocco_flag.png",
+   "bbox": [
+    680,
+    1206,
+    880,
+    1353
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Spain",
+   "bbox": [
+    217,
+    1354,
+    388,
+    1442
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Morocco",
+   "bbox": [
+    653,
+    1356,
+    912,
+    1439
    ]
   }
  ]

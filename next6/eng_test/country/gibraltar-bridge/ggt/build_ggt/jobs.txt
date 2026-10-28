@@ -1,6 +1,9 @@
-0 260 /workspace/next6/eng_test/country/gibraltar-bridge/ggt/build_ggt/parts/p00.mp4
-260 521 /workspace/next6/eng_test/country/gibraltar-bridge/ggt/build_ggt/parts/p01.mp4
-521 781 /workspace/next6/eng_test/country/gibraltar-bridge/ggt/build_ggt/parts/p02.mp4
-781 1041 /workspace/next6/eng_test/country/gibraltar-bridge/ggt/build_ggt/parts/p03.mp4
-1041 1302 /workspace/next6/eng_test/country/gibraltar-bridge/ggt/build_ggt/parts/p04.mp4
-1302 1562 /workspace/next6/eng_test/country/gibraltar-bridge/ggt/build_ggt/parts/p05.mp4
+0 140 /workspace/next6/eng_test/country/gibraltar-bridge/ggt/build_ggt/parts/p00.mp4
+140 280 /workspace/next6/eng_test/country/gibraltar-bridge/ggt/build_ggt/parts/p01.mp4
+280 420 /workspace/next6/eng_test/country/gibraltar-bridge/ggt/build_ggt/parts/p02.mp4
+420 560 /workspace/next6/eng_test/country/gibraltar-bridge/ggt/build_ggt/parts/p03.mp4
+560 700 /workspace/next6/eng_test/country/gibraltar-bridge/ggt/build_ggt/parts/p04.mp4
+700 840 /workspace/next6/eng_test/country/gibraltar-bridge/ggt/build_ggt/parts/p05.mp4
+840 980 /workspace/next6/eng_test/country/gibraltar-bridge/ggt/build_ggt/parts/p06.mp4
+980 1120 /workspace/next6/eng_test/country/gibraltar-bridge/ggt/build_ggt/parts/p07.mp4
+1120 1260 /workspace/next6/eng_test/country/gibraltar-bridge/ggt/build_ggt/parts/p08.mp4

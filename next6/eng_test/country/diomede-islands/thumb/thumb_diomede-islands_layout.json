@@ -17,19 +17,49 @@
    "text": "US TO RUSSIA / 3.8 KM APART",
    "bbox": [
     134,
-    236,
+    231,
     945,
-    523
+    518
    ]
   },
   {
    "kind": "label",
-   "text": "Diomede Islands",
+   "text": "russia_flag.png",
    "bbox": [
-    131,
-    618,
-    614,
-    718
+    200,
+    1298,
+    400,
+    1445
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "usa_flag.png",
+   "bbox": [
+    691,
+    1310,
+    889,
+    1433
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Russia",
+   "bbox": [
+    204,
+    1446,
+    401,
+    1525
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "USA",
+   "bbox": [
+    726,
+    1447,
+    859,
+    1522
    ]
   }
  ]

@@ -4,3 +4,6 @@ file '/workspace/next6/eng_test/country/gibraltar-bridge/ggt/build_ggt/parts/p02
 file '/workspace/next6/eng_test/country/gibraltar-bridge/ggt/build_ggt/parts/p03.mp4'
 file '/workspace/next6/eng_test/country/gibraltar-bridge/ggt/build_ggt/parts/p04.mp4'
 file '/workspace/next6/eng_test/country/gibraltar-bridge/ggt/build_ggt/parts/p05.mp4'
+file '/workspace/next6/eng_test/country/gibraltar-bridge/ggt/build_ggt/parts/p06.mp4'
+file '/workspace/next6/eng_test/country/gibraltar-bridge/ggt/build_ggt/parts/p07.mp4'
+file '/workspace/next6/eng_test/country/gibraltar-bridge/ggt/build_ggt/parts/p08.mp4'

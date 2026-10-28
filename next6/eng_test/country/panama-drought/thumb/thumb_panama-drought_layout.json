@@ -17,19 +17,29 @@
    "text": "26M CLIMB / OVER PANAMA",
    "bbox": [
     134,
-    233,
+    228,
     950,
-    544
+    539
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "panama_flag.png",
+   "bbox": [
+    438,
+    1206,
+    641,
+    1354
    ]
   },
   {
    "kind": "label",
    "text": "Panama Canal",
    "bbox": [
-    131,
-    616,
-    590,
-    719
+    333,
+    1353,
+    753,
+    1443
    ]
   }
  ]

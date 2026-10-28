@@ -1,6 +1,9 @@
-0 283 /workspace/next6/eng_test/country/diomede-islands/ggt/build_ggt/parts/p00.mp4
-283 566 /workspace/next6/eng_test/country/diomede-islands/ggt/build_ggt/parts/p01.mp4
-566 848 /workspace/next6/eng_test/country/diomede-islands/ggt/build_ggt/parts/p02.mp4
-848 1131 /workspace/next6/eng_test/country/diomede-islands/ggt/build_ggt/parts/p03.mp4
-1131 1414 /workspace/next6/eng_test/country/diomede-islands/ggt/build_ggt/parts/p04.mp4
-1414 1697 /workspace/next6/eng_test/country/diomede-islands/ggt/build_ggt/parts/p05.mp4
+0 141 /workspace/next6/eng_test/country/diomede-islands/ggt/build_ggt/parts/p00.mp4
+141 281 /workspace/next6/eng_test/country/diomede-islands/ggt/build_ggt/parts/p01.mp4
+281 422 /workspace/next6/eng_test/country/diomede-islands/ggt/build_ggt/parts/p02.mp4
+422 562 /workspace/next6/eng_test/country/diomede-islands/ggt/build_ggt/parts/p03.mp4
+562 703 /workspace/next6/eng_test/country/diomede-islands/ggt/build_ggt/parts/p04.mp4
+703 843 /workspace/next6/eng_test/country/diomede-islands/ggt/build_ggt/parts/p05.mp4
+843 984 /workspace/next6/eng_test/country/diomede-islands/ggt/build_ggt/parts/p06.mp4
+984 1124 /workspace/next6/eng_test/country/diomede-islands/ggt/build_ggt/parts/p07.mp4
+1124 1265 /workspace/next6/eng_test/country/diomede-islands/ggt/build_ggt/parts/p08.mp4
