@@ -622,7 +622,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-27T21:09:16",
+ "updated": "2026-10-29T00:01:15",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -690,21 +690,21 @@
   },
   "next6/eng_test/country/diomede-islands/diomede-islands.mp4": {
    "asset": "next6__eng_test__country__diomede-islands__diomede-islands.mp4",
-   "mtime": "2026-10-27T16:28:44",
+   "mtime": "2026-10-28T22:35:57",
    "path": "next6/eng_test/country/diomede-islands/diomede-islands.mp4",
-   "sha256": "11daaec8e0ae57ede99f0ba565973af108af520f7d798f40841cbf85c2acd590",
-   "size": 47214397,
-   "tag": "videos-20261027",
-   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__country__diomede-islands__diomede-islands.mp4"
+   "sha256": "d8a755e5b3158f17d256a6f10aa238241e6e79f4a74e60b44c5ef75dec895a72",
+   "size": 26197579,
+   "tag": "videos-20261029",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261029/next6__eng_test__country__diomede-islands__diomede-islands.mp4"
   },
   "next6/eng_test/country/gibraltar-bridge/gibraltar-bridge.mp4": {
    "asset": "next6__eng_test__country__gibraltar-bridge__gibraltar-bridge.mp4",
-   "mtime": "2026-10-27T16:25:22",
+   "mtime": "2026-10-28T22:33:09",
    "path": "next6/eng_test/country/gibraltar-bridge/gibraltar-bridge.mp4",
-   "sha256": "5cb959b0ced55516f6ccea505106dbd98e913b03a06185b57ba0a0a7f3f89de7",
-   "size": 166612990,
-   "tag": "videos-20261027",
-   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__country__gibraltar-bridge__gibraltar-bridge.mp4"
+   "sha256": "5d1c0378d449a65b3152f3955b64ae014b883bb2cca87d13825aceb660d934a2",
+   "size": 131235924,
+   "tag": "videos-20261029",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261029/next6__eng_test__country__gibraltar-bridge__gibraltar-bridge.mp4"
   },
   "next6/eng_test/country/kansai-airport/ggt/kansai-airport.mp4": {
    "asset": "next6__eng_test__country__kansai-airport__kansai-airport.mp4",
@@ -1425,12 +1425,12 @@
   },
   "next6/eng_test/country/panama-drought/panama-drought.mp4": {
    "asset": "next6__eng_test__country__panama-drought__panama-drought.mp4",
-   "mtime": "2026-10-27T16:33:34",
+   "mtime": "2026-10-28T22:40:32",
    "path": "next6/eng_test/country/panama-drought/panama-drought.mp4",
-   "sha256": "d19e0ff8e789fffd6e48361220882c927de14bcee2d69387ccaae03e00fe5efb",
-   "size": 175177080,
-   "tag": "videos-20261027",
-   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261027/next6__eng_test__country__panama-drought__panama-drought.mp4"
+   "sha256": "9094e70d1e5fb78dbb56eae0e32f41ade92095885ff0ea09d25acd1ab3c3876c",
+   "size": 130939741,
+   "tag": "videos-20261029",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261029/next6__eng_test__country__panama-drought__panama-drought.mp4"
   },
   "next6/eng_test/country/saemangeum-seawall/ggt/qc/saemangeum-seawall_preview720.mp4": {
    "asset": "next6__eng_test__country__saemangeum-seawall__ggt__qc__saemangeum-seawall_preview720.mp4",
