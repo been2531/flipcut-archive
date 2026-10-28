@@ -411,6 +411,9 @@ def logo_card_sticker(fname, w=220, h=96, pad=14, rim_px=5, circle=False, bg_col
 
 
 _QC_BOXES = []
+_QC_TIMED_BOXES = []
+_QC_CUR_T = None
+_QC_CUR_IDX = -1
 
 def clean_ascii_label(txt):
     """Strips non-ASCII characters / emojis (like ✅, ❌) and replaces bullets with hyphens so Fredoka Bold NEVER renders a tofu box (□)."""
@@ -420,7 +423,7 @@ def clean_ascii_label(txt):
 
 def draw_pill_label(cv, txt, cx, cy, fnt, text_col=(255, 255, 255), bg_col=(10, 18, 34), border_col=(255, 255, 255), al=1.0, pad_x=24.0, pad_y=12.0):
     """High-contrast dark-glass pill badge with a crisp colored border so bold >= 34-56 px labels over map features NEVER collide with lines, terrain, or subtitles!
-    Automatically strips non-ASCII/emoji characters (zero tofu boxes!) and clamps y so the bottom edge never exceeds 1120 px (subtitle safe zone)."""
+    Automatically strips non-ASCII/emoji characters (zero tofu boxes!) and clamps y so the bottom edge never exceeds 1060 px (subtitle safe zone)."""
     if al <= 0.01 or not txt:
         return
     clean_txt = clean_ascii_label(txt)
@@ -430,9 +433,15 @@ def draw_pill_label(cv, txt, cx, cy, fnt, text_col=(255, 255, 255), bg_col=(10, 
     sz = float(fnt.getSize())
     pw = tw + 2.0 * pad_x
     ph = sz + 2.0 * pad_y
-    raw_y1 = float(cy) + ph / 2.0
-    _QC_BOXES.append(("pill:" + clean_txt, float(cx - pw / 2.0), float(cy - ph / 2.0), float(cx + pw / 2.0), raw_y1))
-    cy_clamped = min(float(cy), 1120.0 - ph / 2.0)
+    _m_cv = cv.getTotalMatrix()
+    _inv_sc = 1080.0 / max(1.0, float(cv.getBaseLayerSize().width()))
+    _r_loc = skia.Rect.MakeXYWH(float(cx - pw / 2.0), float(cy - ph / 2.0), float(pw), float(ph))
+    _r_scr = _m_cv.mapRect(_r_loc)
+    _sx0, _sy0, _sx1, _sy1 = float(_r_scr.left() * _inv_sc), float(_r_scr.top() * _inv_sc), float(_r_scr.right() * _inv_sc), float(_r_scr.bottom() * _inv_sc)
+    _QC_BOXES.append(("pill:" + clean_txt, _sx0, _sy0, _sx1, _sy1))
+    if _QC_CUR_T is not None:
+        _QC_TIMED_BOXES.append((float(_QC_CUR_T), int(_QC_CUR_IDX), float(al), "pill:" + clean_txt, _sx0, _sy0, _sx1, _sy1))
+    cy_clamped = min(float(cy), 1060.0 - ph / 2.0) if float(cy) > 100.0 else float(cy)
     rc = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(float(cx - pw / 2.0), float(cy_clamped - ph / 2.0), float(pw), float(ph)), ph * 0.42, ph * 0.42)
     cv.drawRRect(rc, PR.P((0, 0, 0), 0.58 * al, blur=8))
     cv.drawRRect(rc, PR.P(bg_col, 0.92 * al))

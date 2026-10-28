@@ -91,7 +91,14 @@ def draw_img(cv, im, cx, cy, scale=1.0, rot_deg=0.0, al=1.0):
     _cs = _sys.modules.get("ggt_cinema_skills")
     if _cs is not None and hasattr(_cs, "_QC_BOXES"):
         _hw, _hh = 0.5 * im.width() * float(scale), 0.5 * im.height() * float(scale)
-        _cs._QC_BOXES.append(("img", float(cx - _hw), float(cy - _hh), float(cx + _hw), float(cy + _hh)))
+        _m_cv = cv.getTotalMatrix()
+        _inv_sc = 1080.0 / max(1.0, float(cv.getBaseLayerSize().width()))
+        _r_loc = skia.Rect.MakeXYWH(float(cx - _hw), float(cy - _hh), float(2.0 * _hw), float(2.0 * _hh))
+        _r_scr = _m_cv.mapRect(_r_loc)
+        _sx0, _sy0, _sx1, _sy1 = float(_r_scr.left() * _inv_sc), float(_r_scr.top() * _inv_sc), float(_r_scr.right() * _inv_sc), float(_r_scr.bottom() * _inv_sc)
+        _cs._QC_BOXES.append(("img", _sx0, _sy0, _sx1, _sy1))
+        if getattr(_cs, "_QC_CUR_T", None) is not None:
+            _cs._QC_TIMED_BOXES.append((float(_cs._QC_CUR_T), int(getattr(_cs, "_QC_CUR_IDX", -1)), float(al), "img", _sx0, _sy0, _sx1, _sy1))
     cv.save()
     cv.translate(float(cx), float(cy))
     if abs(rot_deg) > 0.01:

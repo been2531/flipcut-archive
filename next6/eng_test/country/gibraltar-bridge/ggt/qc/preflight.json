@@ -130,20 +130,22 @@
   "below_34px": []
  },
  "polygon_box_fails": [],
+ "diagram_reticle_ban_fails": [],
  "tofu_emoji_fails": [],
  "rect_photo_count": 1,
  "rect_photos": [
   "burj_khalifa_photo.jpg"
  ],
  "subtitle_zone_fails": [],
+ "box_occlusion_fails": [],
  "semantics": {
   "declared": 10,
   "kinds": {
-   "label": 5,
-   "badge": 0,
-   "number": 5,
    "prop": 0,
-   "graphic": 0
+   "label": 5,
+   "graphic": 0,
+   "badge": 0,
+   "number": 5
   }
  },
  "fails": []

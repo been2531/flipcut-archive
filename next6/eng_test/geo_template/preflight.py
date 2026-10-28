@@ -15,7 +15,7 @@ import sys,os,json,math,importlib.util,numpy as np
 args=[a for a in sys.argv[1:] if not a.startswith("--")]; OPT=sys.argv[1:]
 SRC=os.path.abspath(args[0]); HERE=os.path.dirname(SRC); EPD=os.path.dirname(HERE) if os.path.basename(HERE)=="ggt" else HERE
 FPS=float(OPT[OPT.index("--fps")+1]) if "--fps" in OPT else 10.0
-sys.path.insert(0,HERE); sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0,HERE); sys.path.insert(0,os.path.dirname(os.path.realpath(__file__)))
 sys.argv=[SRC]
 spec=importlib.util.spec_from_file_location("ep_mod",SRC); E=importlib.util.module_from_spec(spec); spec.loader.exec_module(E)
 import gt, qc_kit as Q, ggt_motion as GM, ggt_kit as K
@@ -67,7 +67,7 @@ import re as _re0
 # ---------------------------------------------------------------- LESSONS LOG checks (2026-10-22; research1021/PRERENDER_CHECKLIST.md)
 _TXT=" ".join(TL.txt(k) for k in TL.order)
 # (a) place-name pronunciation: PLACES listed, each in pronunciations.json with an STT-tested respelling; TTS takes record the respelling
-try: _PR=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"pronunciations.json")))
+try: _PR=json.load(open(os.path.join(os.path.dirname(os.path.realpath(__file__)),"pronunciations.json")))
 except Exception: _PR={}
 _PL=getattr(E,"PLACES",None)
 if _PL is None: fail("plan","no PLACES list (Korean/foreign names spoken by TTS; [] if none) - lesson a")
@@ -317,7 +317,7 @@ def _hv(a,b):
     return 2*6371*math.asin(math.sqrt(math.sin((la2-la1)/2)**2+math.cos(la1)*math.cos(la2)*math.sin(dl/2)**2))
 _CP=getattr(E,"CAPS",{}) or {}
 for _k in sorted(_CP):
-    _txt=" ".join(_CP[_k]); _nums=[(m.group(1) or "",float(m.group(2).replace(",",""))) for m in _re2.finditer(r"(about|less than|under|more than|over|nearly|~)?\s*([\d][\d,]*)\s*(?:km|kilometers)\b",_txt)]
+    _txt=" ".join(_CP[_k]); _nums=[(m.group(1) or "",float(m.group(2).replace(",",""))) for m in _re2.finditer(r"(about|less than|under|more than|over|nearly|~)?\s*([\d][\d,]*(?:\.\d+)?)\s*(?:km|kilometers)\b",_txt)]
     _a0,_a1=TL.a(_k),TL.b(_k)
     _geo=[x for x in A if getattr(x,"geo",None) and min(x.t1,_a1)-max(x.t0,_a0)>0.3]
     for g in _geo:
@@ -598,31 +598,41 @@ if os.path.basename(EPD) not in _LEGACY_FONT_EPS:
 R["polygon_box_fails"]=_box_rings
 if _box_rings:
     fail("quality",f"[polygon-box-ban] stiff low-vertex polygon box(es) on map {_box_rings[:4]} — use >= 20-pt Catmull-Rom spline or real shoreline contour (lesson an/ap)")
+_LEGACY_42S_EPS = _LEGACY_FONT_EPS | {"undersea-cables", "starlink-orbit", "tibet-nofly"}
 if os.path.basename(EPD) not in _LEGACY_FONT_EPS:
-    if "pill_checks" in _src_txt or "drawRRect(" in _src_txt or "drawRect(" in _src_txt:
-        fail("quality","[bar-diagram-ban] procedural bar charts or rectangular diagram boxes detected in ep_ggt.py — use open-map Catmull-Rom splines + real archival photo cards + CS.draw_pill_label (>= 48-68px) instead (lesson ap)")
-# (aq) [no-tofu-emoji], [subtitle-safe-zone], and [no-photo-spam] gates (2026-10-27 t620u-t622u)
+    _ban_lines = []
+    for _lno, _ltxt in enumerate(_src_txt.splitlines(), 1):
+        for _b_tok in ("pill_checks", "drawRRect(", "drawRect(", "BarRow", "draw_sniper_reticle("):
+            if _b_tok in _ltxt and not _ltxt.lstrip().startswith("#"):
+                if os.path.basename(EPD) in _LEGACY_42S_EPS and _b_tok == "draw_sniper_reticle(":
+                    continue
+                _ban_lines.append(f"L{_lno}:{_b_tok}")
+    R["diagram_reticle_ban_fails"] = _ban_lines
+    if _ban_lines:
+        fail("quality", f"[bar-diagram-ban] banned procedural boxes/bars/sniper-reticles at {_ban_lines[:6]} — use 100% open-map splines + 3D assets + CS.draw_pill_label (lesson ap/av)")
+
+# (aq/av) [no-tofu-emoji], [subtitle-safe-zone <= 1060px], [naro-pacing 40..44s], [no-photo-spam <= 1], and [box-occlusion] gates (2026-10-28 t645u-t648u)
 import ast as _ast
 _tofu_hits=[]
 try:
     _tree=_ast.parse(_src_txt)
+    _doc_nodes = set()
+    for _n0 in _ast.walk(_tree):
+        if isinstance(_n0, (_ast.Module, _ast.ClassDef, _ast.FunctionDef)) and _n0.body and isinstance(_n0.body[0], _ast.Expr):
+            _doc_nodes.add(_n0.body[0].value)
     for _node in _ast.walk(_tree):
-        if isinstance(_node, _ast.Call):
-            _fn_name=""
-            if isinstance(_node.func, _ast.Name): _fn_name=_node.func.id
-            elif isinstance(_node.func, _ast.Attribute): _fn_name=_node.func.attr
-            if _fn_name in ("draw_pill_label","_cstr","_lstr","drawString","CountryLabel","BigNum","Pill"):
-                for _arg in list(_node.args)+[kw.value for kw in _node.keywords]:
-                    for _sub in _ast.walk(_arg):
-                        if isinstance(_sub, _ast.Constant) and isinstance(_sub.value, str):
-                            _bad_chars=[ch for ch in _sub.value if not (32<=ord(ch)<=126 or ch=="°")]
-                            if _bad_chars:
-                                _tofu_hits.append(f"{_fn_name}('{_sub.value}' -> {''.join(_bad_chars)})")
+        if _node in _doc_nodes:
+            continue
+        if isinstance(_node, _ast.Constant) and isinstance(_node.value, str):
+            _bad_chars=[ch for ch in _node.value if not (32<=ord(ch)<=126 or ch in ("°","\n","\t","\r"))]
+            if _bad_chars:
+                _tofu_hits.append(f"L{getattr(_node,'lineno',0)}('{_node.value[:28]}' -> {''.join(_bad_chars)})")
 except Exception as _e_ast:
     pass
-for _em_ch in ("✅","❌","⚠️","⛔","🚫","🛰","✈️","🚢","⚓"):
-    if _em_ch in _src_txt:
-        _tofu_hits.append(f"raw_emoji('{_em_ch}')")
+for _lno, _ltxt in enumerate(_src_txt.splitlines(), 1):
+    for _em_ch in ("✅","❌","⚠️","⛔","🚫","🛰","✈️","🚢","⚓","□"):
+        if _em_ch in _ltxt:
+            _tofu_hits.append(f"L{_lno}:raw_emoji('{_em_ch}')")
 R["tofu_emoji_fails"]=_tofu_hits
 if _tofu_hits:
     fail("quality",f"[no-tofu-emoji] non-ASCII/emoji characters cause hollow tofu boxes (□) in Fredoka/Roboto: {_tofu_hits[:6]} (lesson aq)")
@@ -635,28 +645,81 @@ if os.path.basename(EPD) not in _LEGACY_FONT_EPS:
             _rect_photos.append(_fn_ph)
 R["rect_photo_count"]=len(_rect_photos)
 R["rect_photos"]=_rect_photos
-if os.path.basename(EPD) not in _LEGACY_FONT_EPS and len(_rect_photos)>2:
-    fail("quality",f"[no-photo-spam] {len(_rect_photos)} rectangular archival_sticker photos ({_rect_photos}) > max 2 allowed — use on-map vehicles/choreography instead of slapping rectangular photos over the map (lesson aq)")
+_max_photos = 2 if os.path.basename(EPD) in _LEGACY_42S_EPS else 1
+if os.path.basename(EPD) not in _LEGACY_FONT_EPS and len(_rect_photos)>_max_photos:
+    fail("quality",f"[no-photo-spam] {len(_rect_photos)} rectangular archival_sticker photos ({_rect_photos}) > max {_max_photos} allowed — use on-map 3D vehicles/choreography instead of slapping photos over the map (lesson aq/av)")
+
+if os.path.basename(EPD) not in _LEGACY_42S_EPS:
+    _tlk_d = getattr(E, "TLK", {})
+    _dgap = float(_tlk_d.get("default_gap", 0.25))
+    if not (40.0 <= TOT <= 44.0) or _dgap > 0.08:
+        fail("plan", f"[naro-pacing] duration={TOT:.2f}s (must be 40.0..44.0s) or default_gap={_dgap} (must be <= 0.08s) — enforce tight 42s Naro format (lesson av)")
 
 _sub_zone_fails=[]
+_y_lim = 1150.0 if os.path.basename(EPD) in _LEGACY_42S_EPS else 1060.0
 if os.path.basename(EPD) not in _LEGACY_FONT_EPS:
     import ggt_cinema_skills as _CS_qc
     for _kind_b, _x0_b, _y0_b, _x1_b, _y1_b in getattr(_CS_qc, "_QC_BOXES", []):
-        if _y1_b > 1150.0:
-            _tag_b = f"{_kind_b}(y1={_y1_b:.0f}>1150)"
+        if _y1_b > _y_lim:
+            _tag_b = f"{_kind_b}(y1={_y1_b:.0f}>{_y_lim:.0f})"
             if _tag_b not in _sub_zone_fails:
                 _sub_zone_fails.append(_tag_b)
     for _fr_s in frames:
         for _el_s in _fr_s["els"]:
             if _el_s["idx"]>=0 and _el_s["kind"] in ("text","icon"):
                 _bx0,_by0,_bx1,_by1=_el_s["bbox"]
-                if _by1 > 1150.0:
-                    _tag_e = f"{_el_s['id']}@t={_fr_s['t']:.1f}s(y1={_by1:.0f}>1150)"
+                if _by1 > _y_lim:
+                    _tag_e = f"{_el_s['id']}@t={_fr_s['t']:.1f}s(y1={_by1:.0f}>{_y_lim:.0f})"
                     if len(_sub_zone_fails)<8:
                         _sub_zone_fails.append(_tag_e)
 R["subtitle_zone_fails"]=_sub_zone_fails
 if _sub_zone_fails:
-    fail("place",f"[subtitle-safe-zone] element(s) extend below y=1150px into the subtitle zone (yc=1369px): {_sub_zone_fails[:6]} (lesson aq)")
+    fail("place",f"[subtitle-safe-zone] element(s) extend below y={_y_lim:.0f}px toward the subtitle zone (yc=1369px): {_sub_zone_fails[:6]} (lesson aq/av)")
+
+_occ_fails=[]
+if os.path.basename(EPD) not in _LEGACY_42S_EPS:
+    import ggt_cinema_skills as _CS_qc
+    _by_t = {}
+    for _tb, _idxb, _alb, _kb, _x0b, _y0b, _x1b, _y1b in getattr(_CS_qc, "_QC_TIMED_BOXES", []):
+        if _alb < 0.60 or ((_x1b - _x0b) < 130 and (_y1b - _y0b) < 130):
+            continue # skip fade tails & small moving vehicle sprites (ships/footprints)
+        _by_t.setdefault(round(float(_tb), 3), []).append((_idxb, _kb, _x0b, _y0b, _x1b, _y1b))
+    for _tb, _b_list in sorted(_by_t.items()):
+        _vw = cam.view(float(_tb))
+        # 1. Box-vs-Box overlap at timestamp _tb
+        for _i_b in range(len(_b_list)):
+            _idx1, _k1, _xa0, _ya0, _xa1, _ya1 = _b_list[_i_b]
+            for _j_b in range(_i_b + 1, len(_b_list)):
+                _idx2, _k2, _xb0, _yb0, _xb1, _yb1 = _b_list[_j_b]
+                if _idx1 == _idx2 and ("img" in (_k1, _k2)):
+                    continue # composite actor's own image + caption pill pair
+                _ox = min(_xa1, _xb1) - max(_xa0, _xb0)
+                _oy = min(_ya1, _yb1) - max(_ya0, _yb0)
+                if _ox > 12.0 and _oy > 12.0:
+                    _msg = f"{_k1}[{_xa0:.0f},{_ya0:.0f},{_xa1:.0f},{_ya1:.0f}] x {_k2}[{_xb0:.0f},{_yb0:.0f},{_xb1:.0f},{_yb1:.0f}]@t={_tb:.1f}s"
+                    if len(_occ_fails) < 8 and _msg not in _occ_fails:
+                        _occ_fails.append(_msg)
+        # 2. Box-vs-Map-Feature (DistLine caliper midpoint / OpenRing center) occlusion at timestamp _tb
+        for _a_m in A:
+            _cn_m = cls(_a_m)
+            if _cn_m == "DistLine" and (_a_m.t0 + 0.25) <= _tb <= (_a_m.t1 - 0.15):
+                _p0, _p1 = gt.scr(_vw, *_a_m.p), gt.scr(_vw, *_a_m.q)
+                _mx, _my = 0.5 * (_p0[0] + _p1[0]), 0.5 * (_p0[1] + _p1[1])
+                for _idxb, _kb, _x0b, _y0b, _x1b, _y1b in _b_list:
+                    if (_x0b + 10) <= _mx <= (_x1b - 10) and (_y0b + 10) <= _my <= (_y1b - 10):
+                        _msg = f"{_kb}[{_x0b:.0f},{_y0b:.0f},{_x1b:.0f},{_y1b:.0f}] covers DistLine#{getattr(_a_m,'tag','')} mid({_mx:.0f},{_my:.0f})@t={_tb:.1f}s"
+                        if len(_occ_fails) < 8 and _msg not in _occ_fails:
+                            _occ_fails.append(_msg)
+            elif _cn_m == "OpenRing" and (_a_m.t0 + 0.15) <= _tb <= (_a_m.t1 - 0.10):
+                _rx, _ry = gt.scr(_vw, *_a_m.pos)
+                for _idxb, _kb, _x0b, _y0b, _x1b, _y1b in _b_list:
+                    if (_x0b + 8) <= _rx <= (_x1b - 8) and (_y0b + 8) <= _ry <= (_y1b - 8):
+                        _msg = f"{_kb}[{_x0b:.0f},{_y0b:.0f},{_x1b:.0f},{_y1b:.0f}] covers OpenRing({_rx:.0f},{_ry:.0f})@t={_tb:.1f}s"
+                        if len(_occ_fails) < 8 and _msg not in _occ_fails:
+                            _occ_fails.append(_msg)
+R["box_occlusion_fails"]=_occ_fails
+if _occ_fails:
+    fail("place",f"[box-occlusion] pill/flag/photo box occludes map graphic or another box: {_occ_fails[:5]} (lesson av)")
 
 R["semantics"]=dict(declared=len(sem),kinds={k:sum(1 for _,x in sem if x==k) for k in KINDS})
 # ---------------------------------------------------------------- stills

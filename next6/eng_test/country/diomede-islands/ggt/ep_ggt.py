@@ -279,7 +279,7 @@ A.append(GS.StateFillFX(0.0,w("L02",9,-0.05),[CHUKOTKA],col=RED,fill_a=0.44,core
 A.append(GS.StateFillFX(0.0,w("L02",9,-0.05),[ALASKA],col=BLUE,fill_a=0.44,core=5.5,glow=18,stagger=0.0,tag="open_usa"))
 A.append(GM.CountryLabel(-1.0,1.40,"BERING STRAIT",("scr",0.50,0.235),cap=0.036,tilt=-4.0,
                          arrow=dict(to=DIOM_CENTER,off=(0,-14),bend=-0.26,w=6,head=22)))
-A.append(GM.CountryLabel(on("L01",13,0.04),b("L01",0.04),"Two tiny islands",("scr",0.37,0.535),cap=0.028,tilt=-3.0,stagger=0.03,word=("L01",13),beat_end=b("L01"),
+A.append(GM.CountryLabel(on("L01",13,0.04),b("L01",-0.12),"Two tiny islands",("scr",0.37,0.515),cap=0.028,tilt=-3.0,stagger=0.03,word=("L01",13),beat_end=b("L01"),
                          arrow=dict(to=DIOM_CENTER,off=(-6,12),frm=(60,-40),bend=-0.30,w=5,head=18)))
 A.append(FX.HeroFocus(on("L01",13),w("L02",9,-0.05),DIOM_RINGS,dim=0.0,ring=False,closed=True,col=YEL,core=3.0,glow=12,tag="hook"))
 A.append(FlagTag(a("L02",0.05),w("L02",9,-0.05),"usa_flag.png",("scr",845,815),tag="flag_usa"))

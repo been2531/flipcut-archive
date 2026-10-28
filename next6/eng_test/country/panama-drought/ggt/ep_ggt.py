@@ -2,7 +2,7 @@
 Upgraded per User Feedback (t645u-t646u, Zero Graphic Occlusion Audit):
 1. Tight 42.5s Naro Pacing (`default_gap=0.05`, 7 lines, 100% facts preserved).
 2. ZERO Occlusion of Map Graphics: every pill badge, flag card, and photo card is anchored in open land/water margins (`x=745..770, y=510..655` or `y=1015`) so the Panama Canal spine, Gatun Lake, the 82 km caliper, the 1881 red X, the climbing 3D ship, and the 5 stalled drought ships have 0% overlap!
-3. ZERO Sniper Reticles, ZERO Procedural Diagram Boxes, ZERO Emoji Tofu (`□`), ZERO Subtitle Overlap (`y <= 1040 px`)."""
+3. ZERO Sniper Reticles, ZERO Procedural Diagram Boxes, ZERO Emoji Tofu (tofu boxes), ZERO Subtitle Overlap (`y <= 1040 px`)."""
 import sys,os,json,math,numpy as np
 sys.path.insert(0,"/workspace/next6/eng_test/geo_template")
 import ggt_fx as FX, ggt_sprites as GS, svg_art as SA, cinema_fx as CFX, ggt_cinema_skills as CS

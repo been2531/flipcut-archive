@@ -49,9 +49,13 @@ def _bbox(m,sc):
 def collect(ep, times, sc=0.5, caption=True, only=None):
     M.label=_label; out=[]
     try:
+        import sys as _sys_q
+        _cs_q = _sys_q.modules.get("ggt_cinema_skills")
         for t in times:
+            if _cs_q is not None: _cs_q._QC_CUR_T = round(float(t), 3)
             view=ep.camk.view(t); els=[]
             for i,a in enumerate(ep.actors):
+                if _cs_q is not None: _cs_q._QC_CUR_IDX = i
                 k=kind(a)
                 if k=="skip" or not (a.t0-0.02<=t<=a.t1+0.3): continue
                 if only is not None and i not in only: continue
@@ -82,7 +86,10 @@ def collect(ep, times, sc=0.5, caption=True, only=None):
                     s,c=_surf(sc); M.caption(c,cap[0]["text"],1.0,1.0); m=_mask(s)
                     if m.any(): els.append(dict(id="caption:"+cap[0]["text"].lstrip("*")[:22],idx=-1,kind="caption",mask=m,bbox=_bbox(m,sc),layer="screen"))
             out.append(dict(t=round(float(t),3),els=els))
-    finally: M.label=_orig_label
+    finally:
+        M.label=_orig_label
+        if _sys_q.modules.get("ggt_cinema_skills") is not None:
+            _sys_q.modules["ggt_cinema_skills"]._QC_CUR_T = None
     return out
 def _dil(m,r):
     if r<=0: return m

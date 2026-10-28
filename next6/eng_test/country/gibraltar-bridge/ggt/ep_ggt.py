@@ -2,7 +2,7 @@
 Upgraded per User Feedback (t645u-t646u, Zero Graphic Occlusion Audit):
 1. Tight 42.0s Naro Pacing (`default_gap=0.05`, 8 lines, 100% facts preserved).
 2. ZERO Occlusion of Map Graphics: every pill badge, flag card, and photo card is positioned in open land/sea zones so the Strait of Gibraltar, 14 km caliper, red dashed bridge + X, 900m canyon + 2-way currents, 3D cargo ships, and 38 km rail tunnel are 100% uncovered!
-3. ZERO Sniper Reticles, ZERO Procedural Diagram Boxes, ZERO Emoji Tofu (`□`), ZERO Subtitle Overlap (`y <= 1040 px`)."""
+3. ZERO Sniper Reticles, ZERO Procedural Diagram Boxes, ZERO Emoji Tofu (tofu boxes), ZERO Subtitle Overlap (`y <= 1040 px`)."""
 import sys,os,json,math,numpy as np
 sys.path.insert(0,"/workspace/next6/eng_test/geo_template")
 import ggt_fx as FX, ggt_sprites as GS, svg_art as SA, cinema_fx as CFX, ggt_cinema_skills as CS

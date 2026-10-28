@@ -125,19 +125,21 @@
   "below_34px": []
  },
  "polygon_box_fails": [],
+ "diagram_reticle_ban_fails": [],
  "tofu_emoji_fails": [],
  "rect_photo_count": 1,
  "rect_photos": [
   "gatun_locks_ship_real.jpg"
  ],
  "subtitle_zone_fails": [],
+ "box_occlusion_fails": [],
  "semantics": {
   "declared": 8,
   "kinds": {
-   "number": 4,
-   "badge": 0,
-   "label": 4,
    "prop": 0,
+   "label": 4,
+   "badge": 0,
+   "number": 4,
    "graphic": 0
   }
  },
