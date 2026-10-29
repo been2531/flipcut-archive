@@ -622,7 +622,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-29T18:13:23",
+ "updated": "2026-10-29T18:14:04",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -1101,19 +1101,19 @@
   "next6/eng_test/country/kourou-rocket/ggt/kourou-rocket.mp4": {
    "asset": "next6__eng_test__country__kourou-rocket__kourou-rocket.mp4",
    "dedup_of": "next6/eng_test/country/kourou-rocket/kourou-rocket.mp4",
-   "mtime": "2026-10-29T17:02:01",
+   "mtime": "2026-10-29T18:11:27",
    "path": "next6/eng_test/country/kourou-rocket/ggt/kourou-rocket.mp4",
-   "sha256": "e48d359f084e08357104b3779b00d04a3fa015d320097a9aba26dfa05d6c6f0d",
-   "size": 43712634,
+   "sha256": "c8bbb528d2c8c76bc13a4f91f325dc73efc62ec0c135a5702899c74516f4f226",
+   "size": 73516472,
    "tag": "videos-20261029",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261029/next6__eng_test__country__kourou-rocket__kourou-rocket.mp4"
   },
   "next6/eng_test/country/kourou-rocket/kourou-rocket.mp4": {
    "asset": "next6__eng_test__country__kourou-rocket__kourou-rocket.mp4",
-   "mtime": "2026-10-29T17:02:01",
+   "mtime": "2026-10-29T18:11:27",
    "path": "next6/eng_test/country/kourou-rocket/kourou-rocket.mp4",
-   "sha256": "e48d359f084e08357104b3779b00d04a3fa015d320097a9aba26dfa05d6c6f0d",
-   "size": 43712634,
+   "sha256": "c8bbb528d2c8c76bc13a4f91f325dc73efc62ec0c135a5702899c74516f4f226",
+   "size": 73516472,
    "tag": "videos-20261029",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261029/next6__eng_test__country__kourou-rocket__kourou-rocket.mp4"
   },
