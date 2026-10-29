@@ -55,6 +55,9 @@ def load(ep_file, spec_path=None):
     import gt, ggt_kit as K, ggt_motion as GM, ggt_fx as FX, ggt_sprites as GS, ggt_cinema_skills as CS, icons_hf
     import fc_actors as FA, fc_geo as G
     from epkit import Timeline
+    # (t703u) shared ship preset - ONE line per episode: "ship_scale": "readable" | "readable_icon" | "true" | {"preset": ..., overrides}
+    import fc_truefleet, fc_shipscale  # noqa: F401  (TrueFleetFX + readable-scale HeroShipFX hooks)
+    fc_shipscale.configure(S.get("ship_scale"))
     gr = S.get("grade", {})
     if gr.get("lut"): K.make_lut_grade(*gr["lut"])
     if gr.get("name") and gr.get("sea_match"):   # t688u: one sea colour across zoom layers (map ocean == photo ocean, no teal<->navy jump)

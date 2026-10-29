@@ -352,6 +352,30 @@
    "quote": "처음에 나온 배가 움직임에 따른 물결이 자연스럽게 따라오지 못하고 있는 것 같고, 그래픽이 자막을 가려버리면 안되고, 크게 나온 배와 작게 나온 배가 같이 있는 장면은 더욱 더 아마추어같아 / 현실성있게 다가가야지",
    "rule": "All ships in a frame share the camera's ground scale: every ship (hero, fleet, rider) is drawn at true px-per-metre for the current view; max/min px/m within a frame and vs. ground must stay within 15%. Queues/fleets are TrueFleetFX true-scale ships at the same zoom, never fixed-px riders.",
    "enforcement": "preflight:mixed-scale-ships"
+  },
+  {
+   "id": "L043",
+   "date": "2026-10-30",
+   "ref": "t703u",
+   "quote": "현실성있게 다가가지만, 어느정도 유도리있게 가야지. 우리가 레퍼런스 삼았던 그 영상들을 분석하면서 어떻게 하겠다 정리했었던 것도 있고 / 어떤 방향으로 구도나 크기나 이런걸 잘잡아가자 / 사실상 레퍼런스에서 답이 다 있었어 / 사실적인 요소를 잘녹이는 포인트를 가져갈 필요도 있겠지 / 화면을 크게 잡을 때는 점처럼 보이면 안되니까 키워야겠고, 그때든 아이콘 느낌처럼 가던지 / 그리고 줌 될때는 자세하게 보여주던지",
+   "rule": "Readable-scale ships (supersedes the size part of L040/L042; fc_shipscale, per-episode episode.json ship_scale): close shots are TRUE scale with the detailed photoreal hull, hull-locked wake, foam and cast shadow; as the camera widens the hull eases (soft-max p=6, a continuous function of camera width - never a pop) to a readable ~0.15 W (162 px) like GGT's Red Sea top-down ships (50Hvy-PZMaM @13.5 s, ggt_channel_study bible #29) and per research1021/PRERENDER_CHECKLIST (s) 'the tanker was a speck: draw ships at a minimum screen size, not true scale'; wide_style enlarged (default) or icon (GGT cut-out rim, GGT_PLAYBOOK J2). One scale factor per frame for every ship (+-15%), key ships >= 120 px, ships that must fit a true-scale structure (lock chambers) cap at max_factor and leave via fade_km before the frame widens, queues fade out on pull-out, enlarged hulls only on water wide enough to hold them. Realism points: one world-fixed sun direction for every cast shadow matched to the satellite plate (real ship shadow in gatunlocks16 falls E-NE), wake far trail world-anchored + octave-decimated and shortened in wide shots (~1-2 hulls), wide stays wide (no zoom just to show a ship).",
+   "enforcement": "preflight:mixed-scale-ships"
+  },
+  {
+   "id": "L044",
+   "date": "2026-10-30",
+   "ref": "t703u",
+   "quote": "X 표시도 겹쳐서 2번 할 이유가 잘 안보인다",
+   "rule": "Never stack the same marker twice in one spot: identical markers (X stamp, reticle, pushpin, text stamp, map pin) whose centres are within the larger radius in the same frame fail [duplicate-marker]; BlockedTrajectoriesFX merges tracks that end at the same spot into ONE X timed on the last track. Several distinct, non-overlapping marks are fine (07:02 clarification).",
+   "enforcement": "preflight:duplicate-marker"
+  },
+  {
+   "id": "L045",
+   "date": "2026-10-30",
+   "ref": "t703u",
+   "quote": "(review of t703 before/after) 그래픽이 자막을 가려버리면 안되고 - extended: an enlarged ship's wake touched the ZERO PUMPS pill",
+   "rule": "Ship hulls AND wake trails never overlap a pill, CountryLabel or BigNum (> 150 px of overlap at any 0.2 s sample fails [ship-label-overlap]); retime ships to join after the pill or route them clear - enlarged readable-scale ships make this likelier, so it is checked every build.",
+   "enforcement": "preflight:ship-label-overlap"
   }
  ]
 }

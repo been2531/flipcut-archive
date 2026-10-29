@@ -105,6 +105,7 @@
   "LockStep3FX#lockstep3": 400.0,
   "LockShipsFX#lock_ships": 400.0,
   "CanalTrafficFX#canal_traffic": 400.0,
+  "CanalTrafficAtlFX#canal_traffic_atl": 400.0,
   "CulebraCutFX#culebra": 400.0,
   "FlowAtlFX#flowatlfx": 400.0,
   "FlowPacFX#flowpacfx": 400.0,
@@ -160,7 +161,7 @@
    "kind": "ship",
    "closeup": true,
    "min_px": 250.0,
-   "max_px": 259,
+   "max_px": 262,
    "secs_ok": 1.5
   },
   "Ship1FX#ship1_loop": {
@@ -171,7 +172,7 @@
    "kind": "ship",
    "closeup": true,
    "min_px": 250.0,
-   "max_px": 259,
+   "max_px": 262,
    "secs_ok": 1.1
   }
  },
@@ -228,8 +229,7 @@
    "ships",
    "ship",
    [
-    "LockShipsFX#lock_ships",
-    "CanalTrafficFX#canal_traffic"
+    "LockShipsFX#lock_ships"
    ]
   ],
   [
@@ -247,7 +247,7 @@
    "ship",
    [
     "CanalTrafficFX#canal_traffic",
-    "Ship2FX#ship2"
+    "CanalTrafficAtlFX#canal_traffic_atl"
    ]
   ],
   [
@@ -325,6 +325,7 @@
   "fc_post",
   "fc_render",
   "fc_seamatch",
+  "fc_shipscale",
   "fc_spec",
   "fc_truefleet",
   "ggt_cinema_skills",
@@ -356,11 +357,11 @@
  "semantics": {
   "declared": 9,
   "kinds": {
+   "label": 3,
+   "number": 6,
    "graphic": 0,
    "prop": 0,
-   "label": 3,
-   "badge": 0,
-   "number": 6
+   "badge": 0
   }
  },
  "stills": {
@@ -383,12 +384,12 @@
    0.737,
    0.706,
    0.706,
-   0.631,
    0.608,
+   0.592,
    0.612,
-   0.678
+   0.655
   ],
-  "sat_median": 0.665,
+  "sat_median": 0.653,
   "loop_still_mad": 0.0,
   "sheet": "/workspace/next6/eng_test/country/panama-drought-fc/ggt/qc/preflight_stills.jpg",
   "sheet_12up": "/workspace/next6/eng_test/country/panama-drought-fc/ggt/qc/panama-drought-fc_42s_sheet.jpg",
@@ -462,6 +463,14 @@
   "samples_failing": 0,
   "first": []
  },
+ "duplicate_markers": {
+  "samples_failing": 0,
+  "first": []
+ },
+ "ship_label_overlap": {
+  "samples_failing": 0,
+  "first": []
+ },
  "lessons": {
   "enforced": [
    "L001:no-2d-procedural-art",
@@ -492,7 +501,10 @@
    "L034:thumb-empty",
    "L039:land-sea-leak",
    "L041:caption-occlusion",
-   "L042:mixed-scale-ships"
+   "L042:mixed-scale-ships",
+   "L043:mixed-scale-ships",
+   "L044:duplicate-marker",
+   "L045:ship-label-overlap"
   ],
   "review_or_actor": [
    "L013:actor:fc_actors.HeroShipFX/HeroLaunchFX/SpeedPinsFX/HurricaneBeltFX/SeaSurfaceFX",

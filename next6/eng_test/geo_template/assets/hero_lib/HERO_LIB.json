@@ -1,5 +1,5 @@
 {
- "doc": "Reusable high-quality 3D hero assets / FX presets. status: candidate -> approved (only after 중현 님 approves). fc_spec: actor {\"hero\": \"<id>\"} pulls type+params (episode kw wins). New episodes prefer approved items (flipcut.py lib list).",
+ "doc": "Reusable high-quality 3D hero assets / FX presets. status: candidate -> approved (only after 중현 님 approves). fc_spec: actor {\"hero\": \"<id>\"} pulls type+params (episode kw wins). New episodes prefer approved items (flipcut.py lib list). license (t703u 07:03): every item records source_url + license; only CC0 / public domain / commercial-use-OK (CC-BY with attribution recorded) or in-house generated art - never NC/ND or unclear-licence assets.",
  "items": {
   "ship_container_3d": {
    "type": "3d_sprite+actor",
@@ -459,7 +459,50 @@
    "preview": "previews/container_neopanamax_photoreal_3d.png",
    "added": "2026-10-30",
    "flat_frac": 0.021,
-   "source": "1x GenerateImage on #00FF00 -> geo_template/hero_key.py (raw/container_neopanamax_topdown_green.jpg)"
+   "source": "1x GenerateImage on #00FF00 -> geo_template/hero_key.py (raw/container_neopanamax_topdown_green.jpg)",
+   "license": {
+    "kind": "in-house generated",
+    "source_url": null,
+    "attribution": null,
+    "note": "1x GenerateImage render keyed by hero_key.py; no third-party asset"
+   }
+  },
+  "ship_readable_scale_policy": {
+   "type": "fx_preset",
+   "actor": "fc_truefleet.TrueFleetFX / HeroShipFX (true_m size)",
+   "fn": "fc_shipscale.configure(episode.json ship_scale)",
+   "params": {
+    "mode": "readable",
+    "wide_px": 162.0,
+    "p": 6.0,
+    "read_min_px": 120.0,
+    "frame_tol": 0.15,
+    "sun_dir": [
+     0.95,
+     -0.31
+    ],
+    "sun_len": 0.045,
+    "sun_blur": 0.02,
+    "sun_a": 0.55,
+    "wide_style": "enlarged",
+    "icon_f": [
+     1.6,
+     3.0
+    ],
+    "icon_rim": 2.3
+   },
+   "use": "ships: true scale in close shots, eased to a readable ~0.15 W hull in wide shots (GGT Red Sea 50Hvy @13.5 s), one scale per frame, world-fixed sun cast shadow, compact octave-decimated wake; wide_style 'icon' adds the GGT cut-out rim",
+   "status": "candidate",
+   "id": "ship_readable_scale_policy",
+   "episodes": [
+    "panama-drought-fc"
+   ],
+   "added": "2026-10-30",
+   "license": {
+    "kind": "in-house code",
+    "source_url": null
+   },
+   "source": "t703u 중현 님 feedback + research1021/PRERENDER_CHECKLIST (s), ggt_channel_study bible #29"
   }
  }
 }

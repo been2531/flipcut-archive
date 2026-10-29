@@ -66,7 +66,7 @@ S["splines"]["LAKE_OUT"] = dict(pts=LK["outer"], n_seg=1)
 for i, h in enumerate(LK["holes"]): S["splines"][f"LAKE_H{i}"] = dict(pts=h, n_seg=1)
 LAKE = ["@LAKE_OUT"] + [f"@LAKE_H{i}" for i in range(len(LK["holes"]))]
 # anchored queue at the Pacific anchorage (tiny splines -> ships swing/drift almost in place)
-QOFF = [(330, 300, 248), (-400, 140, 243), (150, -320, 252), (-260, -390, 246), (470, -560, 250), (-470, -600, 244), (60, 640, 249), (-640, 520, 247), (720, 90, 251)]
+QOFF = [(430, 80, 248), (-420, -40, 243), (150, -320, 252), (-260, -390, 246), (470, -560, 250), (-470, -600, 244), (-600, -120, 249), (640, -300, 247), (720, 90, 251)]
 QSHIPS = [dict(at=off_m(P2, de, dn), heading=hd, length_m=SHIP_M) for de, dn, hd in QOFF]
 QA = [[-79.885, 9.445], [-79.865, 9.432], [-79.90, 9.462], [-79.848, 9.452], [-79.872, 9.47]]          # Atlantic anchorage outside the breakwater
 for i, p in enumerate(QA): S["splines"][f"ANA{i}"] = dict(pts=[p, [p[0] - 0.0035, p[1] - 0.0028]], n_seg=2)
@@ -109,24 +109,29 @@ PROG1E = [[0.0, round(U1 - V1 * 1.6 / L1, 6)], [3.0, round(U1 + V1 * 1.4 / L1, 6
 PROG2 = [[0.0, round(U2, 6)], [20.0, round(U2 + V2 * 20.0 / L2, 6)]]
 ACP = [[-79.915, 9.300], [-79.9142, 9.290], AC_N]
 LOCKSHIPS = [dict(route="@AC_PATH", speed=0.8, s0=round(polylen(ACP) + f * dist_m(AC_N, AC_S), 1), length_m=SHIP_M, wake=False) for f in (0.165, 0.50, 0.835)]
-TRAFFIC = [dict(route="@SPINE", speed=v, s0=s0, length_m=SHIP_M, wake_a=0.9) for s0, v in ((2500, 6.0), (27000, 5.0), (39000, 6.5), (56000, 5.5), (74000, 6.0))]
+# t703u readable-scale policy (fc_shipscale.DEFAULT, GGT Red Sea 50Hvy @13.5 s ~0.15 W ships): close shots true, wide shots ease to ~162 px
+S["ship_scale"] = dict(preset="readable", sun_dir=[0.95, -0.31])   # one line (fc_shipscale preset); sun: the real ship's shadow in gatunlocks16_hr falls E-NE
+# t703u: readable-size traffic only where the water is wide enough to hold an enlarged hull in wide frames (Limon Bay, open Gatun Lake,
+# Pacific approach) - no enlarged hulls sitting on the land beside the narrow Culebra Cut / Miraflores channel
+TRAFFIC = [dict(route="@SPINE", speed=v, s0=s0, length_m=SHIP_M, wake_a=0.9) for s0, v in ((75500, 6.0),)]
+TRAFFIC_ATL = [dict(route="@SPINE", speed=v, s0=s0, length_m=SHIP_M, wake_a=0.9) for s0, v in ((2100, 6.0), (24100, 5.0))]   # Limon Bay + lake ships join after the ZERO PUMPS pill (t703u review: a wake touched the pill)
 MATCH = dict(mask_layer="pan10_hr")
 A = []
 A.append(dict(beat="all", type="GS.DaylightClarityFX", t0=0.0, t1="TOT", kw=dict(alpha=0.12, col=[255, 200, 110], fi=0.01, fo=0.01, tag="clarity")))
 # ---- L01 hook: Neopanamax container ship pushing in toward the Atlantic entrance, then the whole canal
 A.append(dict(beat="L01", type="SeaSurfaceFX", t0=0.0, t1=6.4, kw=dict(tag="sea_ship1", tile_km=0.5, a=0.95, photo="ocean_photo_seamless.jpg",
               glint=dict(file="ocean_glint.png", x=0.78, y=0.24, r=0.8, a=0.85), k_full=55.0, k_max=130.0, drift_kmps=[0.03, -0.02], match=[40, 66, 92], match_k=0.5, **MATCH)))
-A.append(dict(beat="L01", hero="container_neopanamax_photoreal_3d", as_="Ship1FX", class_attrs=HEROCA, t0=0.0, t1=7.0,
+A.append(dict(beat="L01", hero="container_neopanamax_photoreal_3d", as_="Ship1FX", class_attrs=HEROCA, t0=0.0, t1=5.8,
               kw=dict(file=SHIP, livery={}, route="@SHIP1", dur=6.0, tag="ship1", screen_px=520.0, prog=PROG1, size=SIZE, wake_photo=WAKE(V1)),
               shows=["ship", "cargo"]))
 A.append(dict(beat="L07", hero="container_neopanamax_photoreal_3d", as_="Ship1FX", class_attrs=HEROCA, t0="TOT-1.6", t1="TOT+0.5",
               kw=dict(file=SHIP, livery={}, route="@SHIP1", dur=6.0, tag="ship1_loop", screen_px=520.0, prog=PROG1E, size=SIZE, wake_photo=WAKE(V1)),
               shows=["ship"]))
-A.append(bignum("L01", "26 M", [0.5, 0.13], 175, "on:L01:6", "w:L01:10", GOLD, ["L01", 6]))
+A.append(bignum("L01", "26 M", [0.34, 0.115], 175, "on:L01:6", "w:L01:10", GOLD, ["L01", 6]))
 A.append(dict(beat="L01", type="GlowSplineFX", as_="CanalSpineFX", class_attrs=dict(phenomenon=True, z=12), t0=5.0, t1="w:L02:10",
               kw=dict(spline="@SPINE", col=CYAN, core_w=6.5, glow_w=22.0, head=True, grow=1.4, tag="spine1",
                       halo=dict(col=CYAN, a=0.34, pulse=0.07, freq=3.6, width=70.0, blur=14), sweep=dict(period=1.8, len=0.14, n=3, col=WHITE, w=12.0, a=0.9),
-                      label=pill("ATLANTIC TO PACIFIC", 540, 236, fg=CYAN, border=CYAN, anim="ee", delay=0.8, until=2.9)), shows=["canal"]))
+                      label=pill("ATLANTIC TO PACIFIC", 540, 236, fg=CYAN, border=CYAN, anim="ee", delay=1.4, until=2.9)), shows=["canal"]))
 # ---- L02 the French sea-level attempt (1881) and why it stopped
 A.append(dict(beat="L02", type="BlockedTrajectoriesFX", as_="FrenchTrenchFX", class_attrs=dict(phenomenon=True), t0="on:L02:4", t1="b:L02+0.7",
               kw=dict(tracks=["@TRENCH_A", "@TRENCH_P"], stagger=0.35, grow=1.4, x_at=2.6, x_r=56.0, width=13.0, tag="french_trench")))
@@ -153,8 +158,9 @@ for i, (nm, t0) in enumerate((("LockStep1FX", "a:L04+0.15"), ("LockStep2FX", "a:
 A.append(dict(beat="L04", type="PayoffRoutesFX", as_="LockClimbFX", class_attrs=dict(phenomenon=True), t0="b:L03-0.4", t1="w:L04:7+0.3",
               kw=dict(routes=[], riders=[], tag="lock_climb",
                       label=pill("3 STEPS UP = 26 M", 540, 236, fg=CYAN, border=CYAN, anim="ee", delay=1.7, until=3.0)), shows=["lock"]))
-A.append(dict(beat="L04", type="TrueFleetFX", as_="LockShipsFX", t0="b:L03-1.0", t1="a:L05+0.5", kw=dict(ships=LOCKSHIPS, tag="lock_ships", key=False), shows=["ship"]))
-A.append(dict(beat="L04", type="TrueFleetFX", as_="CanalTrafficFX", t0="a:L04+2.4", t1="TOT-1.0", kw=dict(ships=TRAFFIC, tag="canal_traffic", wake_photo=WAKE(6.0), key=False), shows=["ship"]))
+A.append(dict(beat="L04", type="TrueFleetFX", as_="LockShipsFX", t0="b:L03-1.0", t1="a:L05+0.5", kw=dict(ships=LOCKSHIPS, tag="lock_ships", key=False, max_factor=1.0, fade_km=[3.4, 6.0]), shows=["ship"]))
+A.append(dict(beat="L04", type="TrueFleetFX", as_="CanalTrafficFX", t0="a:L05-0.2", t1="TOT-1.0", kw=dict(ships=TRAFFIC, tag="canal_traffic", wake_photo=WAKE(6.0), key=False), shows=["ship"]))
+A.append(dict(beat="L06", type="TrueFleetFX", as_="CanalTrafficAtlFX", t0="a:L06+0.4", t1="a:L07+0.2", kw=dict(ships=TRAFFIC_ATL, tag="canal_traffic_atl", wake_photo=WAKE(6.0), key=False), shows=["ship"]))
 A.append(dict(beat="L04", type="GlowSplineFX", as_="CulebraCutFX", class_attrs=dict(phenomenon=True), t0="w:L04:9", t1="w:L05:7",
               kw=dict(spline="@CUTSEG", col=GOLD, core_w=6.5, glow_w=24.0, head=True, grow=0.8, tag="culebra",
                       halo=dict(col=GOLD, a=0.26, pulse=0.09, freq=3.5, width=44.0, blur=12), sweep=dict(period=1.3, len=0.18, n=2, col=WHITE, w=10.0, a=0.85)),
@@ -178,7 +184,7 @@ A.append(dict(beat="L06", type="SeaSurfaceFX", t0="a:L06+0.8", t1="a:L07+2.8", k
 A.append(dict(beat="L06", hero="container_neopanamax_photoreal_3d", as_="Ship2FX", class_attrs=HEROCA, t0="w:L06:4", t1="b:L06+0.4",
               kw=dict(file=SHIP, livery=dict(warm=0.45, sat=0.92), route="@SHIP2", dur=9.0, tag="ship2", screen_px=520.0, prog=PROG2, size=SIZE2, wake_photo=WAKE(V2)),
               shows=["ship"]))
-A.append(dict(beat="L06", type="TrueFleetFX", as_="AnchorQueueFX", t0="a:L06+0.45", t1="b:L06+0.4", kw=dict(ships=QSHIPS, tag="anchor_queue"), shows=["ship"]))
+A.append(dict(beat="L06", type="TrueFleetFX", as_="AnchorQueueFX", t0="a:L06+0.45", t1="b:L06", kw=dict(ships=QSHIPS, tag="anchor_queue", fade_km=[2.0, 3.6]), shows=["ship"]))
 A.append(bignum("L06", "$4M BID", [0.5, 0.13], 150, "on:L06:12", "b:L06-0.3", GOLD, ["L06", 12]))
 # ---- L07 payoff: 82 km of canal, ships through it, all lifted by rain-fed lake water; loop to U0
 A.append(dict(beat="L07", type="GlowSplineFX", as_="CanalSpineFX", class_attrs=dict(phenomenon=True, z=12), t0="a:L07-0.2", t1="TOT-2.1",

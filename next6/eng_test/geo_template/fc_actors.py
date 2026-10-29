@@ -119,7 +119,7 @@ class BlockedTrajectoriesFX(FCActor):
     def draw(s, cv, view, t):
         al = s.env(t)
         if not al: return
-        dt = t - s.t0; bob = s.bobv(dt); per = float(sum(s.dash))
+        dt = t - s.t0; bob = s.bobv(dt); per = float(sum(s.dash)); ends = []
         for idx, tr in enumerate(s.tracks):
             u = GS._ee(clamp((dt - idx * s.stagger) / s.grow))
             if u <= 0.02: continue
@@ -130,10 +130,19 @@ class BlockedTrajectoriesFX(FCActor):
             d_p.setPathEffect(skia.DashPathEffect.Make(s.dash, (-dt * s.speed) % per))
             cv.drawPath(pa, CS._st((0, 0, 0), 0.55 * al, s.width + 5.5, 4))
             cv.drawPath(pa, d_p)
-            if dt > s.x_at + idx * s.stagger:
-                ux = GS._spring(dt - (s.x_at + idx * s.stagger)) * (1.0 + 0.05 * math.sin(dt * 5.5))
-                hx, hy = pts[-1]
-                CS.draw_red_x_stamp(cv, hx, hy, r=s.x_r * ux, al=al)
+            ends.append((idx, pts[-1]))
+        # (t703u "X 표시도 겹쳐서 2번 할 이유가 잘 안보인다") tracks that end at the SAME spot (stamps would stack) share ONE X; separate X marks stay: it lands at their mean end point,
+        # timed on the LAST track of the group (when the blockage is complete); separate ends keep their own X
+        groups = []
+        for idx, (hx, hy) in ends:
+            g = next((g for g in groups if math.hypot(hx - g["x"], hy - g["y"]) < 1.5 * s.x_r), None)
+            if g: g["pts"].append((hx, hy)); g["idx"] = max(g["idx"], idx); g["x"] = sum(p[0] for p in g["pts"]) / len(g["pts"]); g["y"] = sum(p[1] for p in g["pts"]) / len(g["pts"])
+            else: groups.append(dict(x=hx, y=hy, idx=idx, pts=[(hx, hy)]))
+        for g in groups:
+            tx = s.x_at + g["idx"] * s.stagger
+            if dt > tx:
+                ux = GS._spring(dt - tx) * (1.0 + 0.05 * math.sin(dt * 5.5))
+                CS.draw_red_x_stamp(cv, g["x"], g["y"], r=s.x_r * ux, al=al)
         draw_label(cv, s.label, dt, bob, al, s.f_lab)
 
 # ------------------------------------------------------------------ 3. launch / approach corridor fan
@@ -454,8 +463,9 @@ def _wake_slices(file, n=3, w_frac=0.07, xs=(0.40, 0.47, 0.54)):
         f = 0.5 - 0.5 * np.cos(np.linspace(0, 2 * np.pi, ww)); sl[..., 3] *= f[None, :]
         out.append((skia.Image.fromarray(np.ascontiguousarray(sl.clip(0, 255).astype(np.uint8)), colorType=skia.kRGBA_8888_ColorType), xf))
     _WS[k] = out; return out
+_SUN_SPRITE = None   # set by fc_truefleet (sun_sprite: one world-fixed sun direction for every ship's cast shadow, t703u)
 def coupled_wake(cv, pm, L_p, u, du, x, y, ang, L, t, al, file="wake_photoreal_matte.png", length=2.9, apex=0.53, cy=0.52, boil=0.018,
-                 trail=3.6, tan_half=0.25, near=1.05, **_):
+                 trail=3.6, tan_half=0.25, near=1.05, scale_f=1.0, **_):
     """(t687u "배가 크게 보일 때 항적이 배의 움직임과 어색해") physically coupled wake for a hull of screen length L travelling a path:
       * near field (bow collar .. just aft of the stern) = the real wake plate rigidly locked to the hull (Kelvin pattern is stationary in
         the ship frame), no texture sliding; foam boil is a displacement whose noise offset is tied to DISTANCE TRAVELLED (u), so the
@@ -468,7 +478,15 @@ def coupled_wake(cv, pm, L_p, u, du, x, y, ang, L, t, al, file="wake_photoreal_m
     samp = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)
     Lu = L / max(1.0, L_p)                                                     # ship length in route fraction (current zoom)
     # ---- far field: world-anchored stamps (drawn first, under the near plate)
-    sl = _wake_slices(file); step_px = du * L_p
+    sl = _wake_slices(file)
+    # (t703u readable scale) the hull may be drawn scale_f x its true size in wide shots; the far trail spans the DRAWN hull lengths, so the
+    # world-anchored stamp grid is decimated by octaves (multiples of the fixed du stay world-locked) and the odd stamps of the finer
+    # octave fade out as scale_f grows (no flicker, constant stamp count, no sliding)
+    lv = math.log2(max(1.0, scale_f)); n0 = int(math.floor(lv)); fr = lv - n0; m0 = 2 ** n0; du = du * m0
+    # an enlarged hull keeps a short, compact wake (GGT Red Sea cut-outs: ~1 hull of foam), not a true-length trail blown up x scale_f
+    if scale_f > 1.0: trail = max(1.0, trail / scale_f ** 0.65); sy_cap = 2.6 - 1.0 * min(1.0, (scale_f - 1.0) / 2.0)
+    else: sy_cap = 2.6
+    step_px = du * L_p
     cv0 = cv
     if step_px > 1.5 and al > 0.01 and WAKE_FAR_HALF:   # perf: far-field foam stamps composited at half res (they decay + spread anyway)
         sfw = _half_surface2(); cv = sfw.getCanvas(); cv.clear(skia.Color4f(0, 0, 0, 0)); cv.save(); cv.scale(0.5, 0.5)
@@ -486,11 +504,14 @@ def coupled_wake(cv, pm, L_p, u, du, x, y, ang, L, t, al, file="wake_photoreal_m
             fout = (1.0 - clamp((dist_L - near) / trail)) ** 1.25
             a_ = al * fin * fout
             if a_ < 0.01: continue
-            img, xf = sl[k % len(sl)]
+            odd = (k % 2) != 0
+            if odd: a_ *= (1.0 - fr)
+            if a_ < 0.01: continue
+            img, xf = sl[(k * m0) % len(sl)]
             xb = x0 + xf * Ww; dist_b = apex * L - xb                         # birth column distance from the bow apex
             sy = max(1.0, (dist_L * L + apex * L) / max(1e-3, dist_b))         # V keeps opening with distance (Kelvin)
-            sy = min(sy, 2.6); sy_w = 1.0 + 0.10 * (dist_L - near)            # wash slowly spreads
-            w_px = 2.2 * step_px; h_px = Hw * sy
+            sy = min(sy, sy_cap); sy_w = 1.0 + 0.10 * (dist_L - near)            # wash slowly spreads
+            w_px = 2.2 * step_px * (1.0 if odd else 1.0 + fr); h_px = Hw * sy
             cv.save(); cv.translate(float(pos.x()), float(pos.y())); cv.rotate(math.degrees(math.atan2(tg.y(), tg.x())))
             cv.scale(1.0, 1.0)
             cv.drawImageRect(img, skia.Rect.MakeXYWH(-w_px / 2, -cy * h_px, w_px, h_px), samp, skia.Paint(Alphaf=float(min(1.0, a_))))
@@ -565,9 +586,11 @@ class HeroShipFX(ShipVoyageFX):
                 if s.refract and not s.wake_photo.get("coupled", True):   # backdrop refraction (perf t687u: skipped under the coupled wake - PSNR 41-45 dB without it)
                     refract_region(cv, x - math.cos(a_) * 0.9 * Lpx, y - math.sin(a_) * 0.9 * Lpx, 1.9 * Lpx, 0.55 * Lpx, ang, t, s.refract * Lpx)
                 wp = dict(s.wake_photo)
-                if wp.pop("coupled", True): coupled_wake(cv, pm, L_p, u, s._wake_du(), x, y, ang, Lpx, t, al, **wp)
+                sf_ = s.scale_factor(view, t) if hasattr(s, "scale_factor") else 1.0
+                if wp.pop("coupled", True): coupled_wake(cv, pm, L_p, u, s._wake_du(), x, y, ang, Lpx, t, al, scale_f=sf_, **wp)
                 else: photo_wake(cv, x, y, ang, Lpx, t, al, **wp)
-                HR.sprite(cv, s.file, x, y, Lpx, ang, al, shadow=(Lpx * 0.022, Lpx * 0.034, Lpx * 0.022, 0.62), livery=s.livery)
+                if _SUN_SPRITE: _SUN_SPRITE(cv, s.file, x, y, Lpx, ang, al, livery=s.livery, fs=sf_)   # (t703u) world-fixed sun shadow
+                else: HR.sprite(cv, s.file, x, y, Lpx, ang, al, shadow=(Lpx * 0.022, Lpx * 0.034, Lpx * 0.022, 0.62), livery=s.livery)
                 if s.deck_glow: s._deck_glow(cv, x, y, ang, Lpx, t, al)
             elif pt:
                 pos, tan = pt; x, y = float(pos.x()), float(pos.y()); ang = math.degrees(math.atan2(tan.y(), tan.x()))

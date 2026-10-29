@@ -21020,6 +21020,13 @@
    }
   ]
  },
+ "ship_scale": {
+  "preset": "readable",
+  "sun_dir": [
+   0.95,
+   -0.31
+  ]
+ },
  "actors": [
   {
    "beat": "all",
@@ -21077,7 +21084,7 @@
     "hero_min": 250.0
    },
    "t0": 0.0,
-   "t1": 7.0,
+   "t1": 5.8,
    "kw": {
     "file": "container_neopanamax_photoreal_3d.png",
     "livery": {},
@@ -21170,8 +21177,8 @@
     "26 M",
     [
      "scr",
-     0.5,
-     0.13
+     0.34,
+     0.115
     ],
     175
    ],
@@ -21257,7 +21264,7 @@
      "pad_x": 24,
      "pad_y": 10,
      "anim": "ee",
-     "delay": 0.8,
+     "delay": 1.4,
      "until": 2.9
     },
     "screen_px": 400.0
@@ -21788,6 +21795,11 @@
     ],
     "tag": "lock_ships",
     "key": false,
+    "max_factor": 1.0,
+    "fade_km": [
+     3.4,
+     6.0
+    ],
     "screen_px": 400.0
    },
    "shows": [
@@ -21798,42 +21810,14 @@
   {
    "beat": "L04",
    "type": "TrueFleetFX",
-   "t0": "a:L04+2.4",
+   "t0": "a:L05-0.2",
    "t1": "TOT-1.0",
    "kw": {
     "ships": [
      {
       "route": "@SPINE",
       "speed": 6.0,
-      "s0": 2500,
-      "length_m": 240.0,
-      "wake_a": 0.9
-     },
-     {
-      "route": "@SPINE",
-      "speed": 5.0,
-      "s0": 27000,
-      "length_m": 240.0,
-      "wake_a": 0.9
-     },
-     {
-      "route": "@SPINE",
-      "speed": 6.5,
-      "s0": 39000,
-      "length_m": 240.0,
-      "wake_a": 0.9
-     },
-     {
-      "route": "@SPINE",
-      "speed": 5.5,
-      "s0": 56000,
-      "length_m": 240.0,
-      "wake_a": 0.9
-     },
-     {
-      "route": "@SPINE",
-      "speed": 6.0,
-      "s0": 74000,
+      "s0": 75500,
       "length_m": 240.0,
       "wake_a": 0.9
      }
@@ -21853,6 +21837,44 @@
     "ship"
    ],
    "as": "CanalTrafficFX"
+  },
+  {
+   "beat": "L06",
+   "type": "TrueFleetFX",
+   "t0": "a:L06+0.4",
+   "t1": "a:L07+0.2",
+   "kw": {
+    "ships": [
+     {
+      "route": "@SPINE",
+      "speed": 6.0,
+      "s0": 2100,
+      "length_m": 240.0,
+      "wake_a": 0.9
+     },
+     {
+      "route": "@SPINE",
+      "speed": 5.0,
+      "s0": 24100,
+      "length_m": 240.0,
+      "wake_a": 0.9
+     }
+    ],
+    "tag": "canal_traffic_atl",
+    "wake_photo": {
+     "file": "wake_photoreal_matte.png",
+     "length": 2.9,
+     "flow": 0.55,
+     "boil": 0.018,
+     "trail": 3.5
+    },
+    "key": false,
+    "screen_px": 400.0
+   },
+   "shows": [
+    "ship"
+   ],
+   "as": "CanalTrafficAtlFX"
   },
   {
    "beat": "L04",
@@ -22255,21 +22277,21 @@
    "beat": "L06",
    "type": "TrueFleetFX",
    "t0": "a:L06+0.45",
-   "t1": "b:L06+0.4",
+   "t1": "b:L06",
    "kw": {
     "ships": [
      {
       "at": [
-       -79.467,
-       8.832713
+       -79.466091,
+       8.830723
       ],
       "heading": 248,
       "length_m": 240.0
      },
      {
       "at": [
-       -79.473636,
-       8.831266
+       -79.473818,
+       8.829638
       ],
       "heading": 243,
       "length_m": 240.0
@@ -22308,16 +22330,16 @@
      },
      {
       "at": [
-       -79.469455,
-       8.835788
+       -79.475455,
+       8.828915
       ],
       "heading": 249,
       "length_m": 240.0
      },
      {
       "at": [
-       -79.475818,
-       8.834703
+       -79.464182,
+       8.827287
       ],
       "heading": 247,
       "length_m": 240.0
@@ -22332,6 +22354,10 @@
      }
     ],
     "tag": "anchor_queue",
+    "fade_km": [
+     2.0,
+     3.6
+    ],
     "screen_px": 400.0
    },
    "shows": [

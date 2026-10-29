@@ -1248,7 +1248,15 @@ try:
     _ms_rows, _ms_f = _CG.mixed_scale(ep, TOT)
     R["mixed_scale_ships"] = dict(samples_failing=len(_ms_rows), first=_ms_rows[:6])
     for _m in _ms_f[:12]: fail("mixed-scale-ships", _m)
-    print("CAPTION-OCCLUSION", len(_co_rows), "MIXED-SCALE", len(_ms_rows))
+    # [duplicate-marker] (t703u "X 표시도 겹쳐서 2번 할 이유가 잘 안보인다"): identical markers (X stamp / reticle / pin / stamp) drawn twice in one spot
+    _dm_rows, _dm_f = _CG.duplicate_markers(ep, TOT)
+    R["duplicate_markers"] = dict(samples_failing=len(_dm_rows), first=_dm_rows[:6])
+    for _m in _dm_f[:8]: fail("duplicate-marker", _m)
+    # [ship-label-overlap] (t703u review) ship hulls + wake trails vs pills / labels / big numbers
+    _sl_rows, _sl_f = _CG.ship_label_overlap(ep, TOT)
+    R["ship_label_overlap"] = dict(samples_failing=len(_sl_rows), first=_sl_rows[:6])
+    for _m in _sl_f: fail("ship-label-overlap", _m)
+    print("CAPTION-OCCLUSION", len(_co_rows), "MIXED-SCALE", len(_ms_rows), "DUP-MARKER", len(_dm_rows), "SHIP-LABEL", len(_sl_rows))
 except ImportError: pass
 # ---------------------------------------------------------------- lessons ledger: which lessons this run enforced vs review-only
 try:
