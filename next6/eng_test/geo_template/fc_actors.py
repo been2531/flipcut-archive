@@ -423,9 +423,17 @@ def photo_wake(cv, x, y, ang, L, t, al, file="wake_photoreal_matte.png", length=
     for q in (ph, (ph + 0.5) % 1.0):
         w = 1.0 - abs(2.0 * q - 1.0)
         if w > 0.01: cv.drawImageRect(im, dst(q * D), samp, skia.Paint(Alphaf=float(al * w)))
-    _xmask(cv, -0.05 * L, 0.30 * L, True); cv.restore()
-    cv.saveLayer(lay, None); cv.drawImageRect(im, dst(0.0), samp, skia.Paint(Alphaf=float(al))); _xmask(cv, -0.05 * L, 0.30 * L, False); cv.restore()
+    _xmask(cv, -0.05 * L, 0.30 * L, True); _plate_edges(cv, x0, y0, Ww, Hw, L); cv.restore()
+    cv.saveLayer(lay, None); cv.drawImageRect(im, dst(0.0), samp, skia.Paint(Alphaf=float(al))); _xmask(cv, -0.05 * L, 0.30 * L, False); _plate_edges(cv, x0, y0, Ww, Hw, L); cv.restore()
     cv.restore()
+def _plate_edges(cv, x0, y0, Ww, Hw, L):
+    """(hormuz 2026-10-29) feather the wake plate's own rectangle: the bow-side edge (x0+Ww, just ahead of the stem) and the
+    top/bottom edges showed as straight cut lines in close-ups on rotated ships.  Soft ramps: 0.10 L at the bow edge, 14 % of the
+    plate height top/bottom."""
+    xr = x0 + Ww; k0, k1 = skia.Color4f(0, 0, 0, 1), skia.Color4f(0, 0, 0, 0)
+    for a_, b_ in (((xr - 0.10 * L, 0), (xr, 0)), ((0, y0 + 0.14 * Hw), (0, y0)), ((0, y0 + 0.86 * Hw), (0, y0 + Hw))):
+        sh = skia.GradientShader.MakeLinear([skia.Point(*a_), skia.Point(*b_)], [k0, k1])
+        cv.drawPaint(skia.Paint(Shader=sh, BlendMode=skia.BlendMode.kDstIn))
 
 class HeroShipFX(ShipVoyageFX):
     """ShipVoyageFX at hero scale (lesson L012): the 3D container ship is drawn from the full-res hero_lib asset at
@@ -662,15 +670,34 @@ def _land_mask():
         from PIL import Image as _I; _I.MAX_IMAGE_PIXELS = None
         _LANDM["m"] = np.asarray(_I.open("/workspace/next6/eng_test/maps3/world4_bmng.jpg").convert("L").resize((4096, 4096))) > 30
     return _LANDM["m"]
+_WM = {}
+def _water_mask(name, maxpx=2048):
+    """fine water mask (uint8 0/255) from a mapr3 mosaic: dark, blue-dominant pixels; small specks removed, 1 px soft edge."""
+    if name not in _WM:
+        import json as _j
+        from PIL import Image as _I; from scipy import ndimage as _nd; _I.MAX_IMAGE_PIXELS = None
+        D = "/workspace/next6/eng_test/maps3"; j = _j.load(open(f"{D}/{name}.json")); im = _I.open(f"{D}/{name}.jpg").convert("RGB")
+        k = maxpx / max(im.size); im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), _I.BILINEAR)
+        a = np.asarray(im).astype(np.float32); r, g, b = a[..., 0], a[..., 1], a[..., 2]; Y = a @ np.array([0.299, 0.587, 0.114], np.float32)
+        w = (b > r + 4) & (Y < 120)
+        w = _nd.binary_opening(w, iterations=2); w = _nd.binary_closing(w, iterations=2)
+        lab, n = _nd.label(w); sz = _nd.sum(w, lab, range(1, n + 1)); keep = np.zeros(n + 1, bool); keep[1:] = sz > 400; w = keep[lab]
+        _WM[name] = ((w * 255).astype(np.uint8), j)
+    return _WM[name]
 class SeaSurfaceFX(FCActor):
     """Geo-anchored FFT swell (overlay-blended, land-masked) that scrolls under the camera in close-ups so open water reads as
     moving sea, not a flat colour.  Fades with zoom: full below k_full km view width, gone above k_max.
       tile_km=22, a=0.75, layers=2 (crossing swells drifting at drift_kmps)"""
     z = 3; key = False
-    def __init__(s, t0, t1, tile_km=22.0, a=0.75, k_full=150.0, k_max=600.0, drift_kmps=(0.9, -0.5), seed=5, photo=None, glint=None, **kw):
+    def __init__(s, t0, t1, tile_km=22.0, a=0.75, k_full=150.0, k_max=600.0, drift_kmps=(0.9, -0.5), seed=5, photo=None, glint=None,
+                 mask_layer=None, match=None, match_k=0.75, **kw):
         kw.setdefault("fi", 0.3); kw.setdefault("fo", 0.3); super().__init__(t0, t1, **kw)
         s.tile_km = tile_km; s.a = a; s.k_full = k_full; s.k_max = k_max; s.drift = drift_kmps; s.seed = seed
         s.photo = photo; s.glint = glint   # photo: real aerial ocean plate (mirror-tiled, geo-anchored); glint: dict(file, x, y, r, a) sun glint
+        s.mask_layer = mask_layer          # (hormuz 2026-10-29) mosaic name -> fine water mask from that plate (narrow straits/islands);
+                                           # the 4096-px world mask is ~10 km/px and shows as square blocks in close-ups near coasts
+        s.match = match; s.match_k = match_k   # (L023) [r,g,b] graded map-sea colour: the photo plate is colour-matched toward it,
+                                               # so the photo-sea <-> map-sea crossfade during zooms shows no hue band
     def draw(s, cv, view, t):
         al = s.env(t)
         if not al: return
@@ -678,10 +705,15 @@ class SeaSurfaceFX(FCActor):
         if al <= 0.01: return
         ppk = W / k                                   # px per km at the view centre
         # land mask on a coarse grid -> alpha image
-        m = _land_mask(); gx, gy = np.meshgrid(np.linspace(0, W, 55), np.linspace(0, H, 97))
+        m = _land_mask(); nx, ny = (109, 193) if s.mask_layer else (55, 97); gx, gy = np.meshgrid(np.linspace(0, W, nx), np.linspace(0, H, ny))
         X = view[0] + (gx - W / 2) / view[2]; Yy = view[1] - (gy - M.CY) / view[2]
         px = np.clip(((X + math.pi) / (2 * math.pi) * 4096).astype(int), 0, 4095); py = np.clip(((math.pi - Yy) / (2 * math.pi) * 4096).astype(int), 0, 4095)
         sea = (~m[py, px]).astype(np.uint8) * 255
+        if s.mask_layer:
+            wm, j = _water_mask(s.mask_layer); hh, ww = wm.shape
+            u = (X - j["x0"]) / (j["x1"] - j["x0"]); v = (j["ytop"] - Yy) / (j["ytop"] - j["ybot"]); inside = (u >= 0) & (u < 1) & (v >= 0) & (v < 1)
+            fine = wm[np.clip((v * hh).astype(int), 0, hh - 1), np.clip((u * ww).astype(int), 0, ww - 1)]
+            sea = np.where(inside, fine, sea).astype(np.uint8)
         if sea.max() == 0: return
         mimg = skia.Image.fromarray(np.dstack([sea, sea, sea, sea]), colorType=skia.kRGBA_8888_ColorType)
         ox, oy = M.to_screen(view, -40.0, 20.0)                               # fixed geo origin -> texture scrolls with the camera
@@ -699,6 +731,12 @@ class SeaSurfaceFX(FCActor):
         mp = skia.Paint(BlendMode=skia.BlendMode.kDstIn)
         cv.drawImageRect(mimg, skia.Rect(0, 0, W, H), skia.SamplingOptions(skia.FilterMode.kLinear), mp)
         cv.restore()
+def _photo_mean(f):
+    k = ("mean", f)
+    if k not in _PH:
+        from PIL import Image as _I
+        _PH[k] = np.asarray(_I.open(HR._path(f)).convert("RGB")).reshape(-1, 3).mean(0)
+    return _PH[k]
 def _sea_photo(s, cv, view, t, al, ppk, ox, oy, mimg):
     """real aerial ocean plate: base swell (geo-anchored, mirror-tiled) + a second slower swell layer drifting across it (the sea
     moves even when the camera holds) + sun glint sparkles through a screen-fixed glint lobe (glint is view-dependent)."""
@@ -706,7 +744,11 @@ def _sea_photo(s, cv, view, t, al, ppk, ox, oy, mimg):
     def sh(f, tile_km, rot, dx, dy):
         im = photo_img(f); tp = tile_km * ppk; mx = skia.Matrix(); mx.setScale(tp / im.width(), tp / im.width()); mx.postRotate(rot)
         mx.postTranslate(ox + dx * ppk, oy + dy * ppk); return im.makeShader(skia.TileMode.kMirror, skia.TileMode.kMirror, samp, mx)
-    cv.saveLayer(skia.Rect(0, 0, W, H), skia.Paint(Alphaf=min(1.0, s.a * al)))
+    lp = skia.Paint(Alphaf=min(1.0, s.a * al))
+    if s.match:   # (L023) per-channel gain pulling the photo plate's mean colour toward the graded map sea -> no hue band in the crossfade
+        mu = _photo_mean(s.photo); k = s.match_k; gn = [(1 - k) + k * float(s.match[c]) / max(mu[c], 1.0) for c in range(3)]
+        lp.setColorFilter(skia.ColorFilters.Matrix([gn[0], 0, 0, 0, 0, 0, gn[1], 0, 0, 0, 0, 0, gn[2], 0, 0, 0, 0, 0, 1, 0]))
+    cv.saveLayer(skia.Rect(0, 0, W, H), lp)
     cv.drawPaint(skia.Paint(Shader=sh(s.photo, s.tile_km, 0.0, 0.0, 0.0)))
     cv.drawPaint(skia.Paint(Shader=sh(s.photo, s.tile_km * 0.71, 31.0, s.drift[0] * t, s.drift[1] * t), Alphaf=0.38))
     g = s.glint

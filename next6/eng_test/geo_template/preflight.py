@@ -533,7 +533,12 @@ R["static_elements"] = {k: round(v, 1) for k, v in _st_fail.items()}
 #        abstract nouns are not checked.
 _NOUNS = {"rocket": ("rocket", "rockets", "ariane"), "stage": ("stage", "stages", "booster", "boosters"), "ship": ("ship", "ships", "voyage", "cargo"),
           "satellite": ("satellite", "satellites"), "storm": ("storm", "storms", "hurricane", "hurricanes", "cyclone", "typhoon"),
-          "telescope": ("telescope", "webb"), "europe": ("europe", "europe's"), "kourou": ("kourou", "spaceport", "pad"), "equator": ("equator",)}
+          "telescope": ("telescope", "webb"), "europe": ("europe", "europe's"), "kourou": ("kourou", "spaceport", "pad"), "equator": ("equator",),
+          # hormuz-chokepoint (2026-10-29): tankers / oil / lanes / islands / pipelines / named countries must be on screen when spoken
+          "tanker": ("tanker", "tankers", "supertanker", "supertankers", "supertankers'"), "oil": ("oil", "barrels"),
+          "strait": ("strait", "hormuz"), "gulf": ("gulf",), "lane": ("lane", "lanes"), "island": ("island", "islands"), "base": ("base",),
+          "pipeline": ("pipeline", "pipelines"), "oman": ("oman", "oman's"), "iran": ("iran", "iran's"), "kuwait": ("kuwait",), "iraq": ("iraq",),
+          "qatar": ("qatar",), "saudi": ("saudi",), "uae": ("emirati", "uae")}
 _n_of = {w: k for k, ws in _NOUNS.items() for w in ws}
 def _shows(a):
     sh = set(getattr(a, "shows", set()) or set())

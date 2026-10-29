@@ -22,6 +22,8 @@ def thumb(ns, force=False):
         hero = (T.get("hero") or "").split(" ")[0]
         hs = [a for a in ep.actors if type(a).__name__ == hero]
         t = (hs[0].t0 + 0.6 * (min(hs[0].t1, ep.TOT) - hs[0].t0)) if hs else 0.6 * ep.TOT
+    if isinstance(t, str):   # spec time language (2026-10-29 hormuz)
+        import fc_spec; t = fc_spec.time_fn(ns["TL"], ns.get("LEAD", -0.08))(t)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     bg = os.path.join(EPD, "thumb", "bg_0.png"); Image.fromarray(_still(ep, float(t))).save(bg)
     im = C.base(bg)
@@ -45,7 +47,10 @@ def closeups(ns, crop=440, up=2):
         if not hasattr(a, "qc_anchor") and "center" not in cfg: continue
         if tag in done: continue
         done.add(tag)
-        t = float(cfg.get("t", a.t0 + 0.55 * (min(a.t1, ep.TOT) - a.t0))); cr = int(cfg.get("crop", crop))
+        t = cfg.get("t", a.t0 + 0.55 * (min(a.t1, ep.TOT) - a.t0))
+        if isinstance(t, str):   # spec time language (a:L04+1.0, w:L03:11, TOT-0.6) - 2026-10-29 hormuz
+            import fc_spec; t = fc_spec.time_fn(ns["TL"], ns.get("LEAD", -0.08))(t)
+        t = float(t); cr = int(cfg.get("crop", crop))
         img = _still(ep, t, captions=True); view = ep.camk.view(t)
         x, y = cfg["center"] if "center" in cfg else a.qc_anchor(view, t)
         x0 = int(min(max(0, x - cr / 2), img.shape[1] - cr)); y0 = int(min(max(0, y - cr / 2), img.shape[0] - cr))

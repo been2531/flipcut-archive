@@ -1,0 +1,2955 @@
+{
+ "slug": "hormuz-chokepoint",
+ "version": "v1.0: photoreal VLCC tanker hero (new hero_lib tanker_vlcc_photoreal_3d) + photo wake/sea, TSS lanes, Gulf exporters, bypass pipelines",
+ "track": "geo",
+ "country": "IRN",
+ "direct_open": true,
+ "length_why": "42s Naro-formula pacing: hook on a supertanker close-up, then step-by-step on-map reveal of the chokepoint",
+ "opening_style": {
+  "flag": "opens wide on the Gulf + strait and dives straight onto a photoreal supertanker ploughing the outbound lane",
+  "focus": "Strait of Hormuz: 39 km gap, 20 mb/d, two 2-mile TSS lanes past Oman/Iran, Gulf exporters with no other sea route, Saudi/UAE bypass pipelines",
+  "camera": "U0 wide Gulf -> tanker hero close-up -> strait gauge -> Gulf -> convoy -> lane tanker close-up -> islands -> Gulf exporters -> pipelines -> strait -> U0"
+ },
+ "grade": {
+  "lut": [
+   "ggt2",
+   "ggt",
+   "/workspace/next6/eng_test/research1021/replica/fit/lut_ggt2.json"
+  ],
+  "name": "ggt2",
+  "preclean": {
+   "chroma": 4.0,
+   "sea": 0.008,
+   "sea_px": 40,
+   "dither": 0.5,
+   "land_destripe": 0.85,
+   "land_src": "bmng",
+   "land_match": 1.0,
+   "land_detail": 1.0
+  }
+ },
+ "captions_style": "ggt",
+ "tlk": {
+  "gaps": {},
+  "default_gap": 0.05,
+  "head": 0.0,
+  "tail": 1.3
+ },
+ "lead": -0.08,
+ "roll_shapes": [],
+ "points": {
+  "QUOIN": [
+   56.52,
+   26.5
+  ],
+  "LARAK": [
+   56.36,
+   26.86
+  ],
+  "BANDAR": [
+   56.28,
+   27.18
+  ],
+  "HORMUZ_IS": [
+   56.46,
+   27.06
+  ],
+  "MUSANDAM": [
+   56.33,
+   26.3
+  ],
+  "GULF_LBL": [
+   52.2,
+   27.0
+  ],
+  "RAS_TANURA": [
+   50.25,
+   26.7
+  ],
+  "KUWAIT_P": [
+   48.3,
+   29.0
+  ],
+  "BASRA": [
+   48.85,
+   29.65
+  ],
+  "RAS_LAFFAN": [
+   51.62,
+   25.98
+  ],
+  "ABQAIQ": [
+   49.68,
+   25.93
+  ],
+  "YANBU": [
+   38.1,
+   24.09
+  ],
+  "HABSHAN": [
+   53.65,
+   23.85
+  ],
+  "FUJAIRAH": [
+   56.36,
+   25.12
+  ],
+  "EXIT": [
+   58.8,
+   24.8
+  ],
+  "KWT_L": [
+   47.6,
+   29.35
+  ],
+  "IRQ_L": [
+   47.4,
+   30.6
+  ],
+  "QAT_L": [
+   51.2,
+   25.3
+  ],
+  "SAU_L": [
+   44.0,
+   24.6
+  ],
+  "UAE_L": [
+   54.3,
+   23.6
+  ],
+  "IRN_L": [
+   57.0,
+   27.6
+  ],
+  "OMN_L": [
+   56.25,
+   26.05
+  ]
+ },
+ "rings": {
+  "MUSANDAM_R": {
+   "iso": "OMN",
+   "lon": [
+    55.5,
+    57.0
+   ],
+   "lat": [
+    25.4,
+    26.7
+   ]
+  },
+  "IRN_R": {
+   "iso": "IRN"
+  }
+ },
+ "splines": {
+  "GAP39": {
+   "pts": [
+    "@QUOIN",
+    [
+     56.44,
+     26.68
+    ],
+    "@LARAK"
+   ],
+   "n_seg": 8
+  },
+  "LANE_OUT": {
+   "pts": [
+    [
+     55.4,
+     26.22
+    ],
+    [
+     55.73,
+     26.34
+    ],
+    [
+     55.97,
+     26.48
+    ],
+    [
+     56.19,
+     26.58
+    ],
+    [
+     56.41,
+     26.595
+    ],
+    [
+     56.62,
+     26.47
+    ],
+    [
+     56.75,
+     26.27
+    ],
+    [
+     56.88,
+     26.0
+    ],
+    [
+     57.25,
+     25.5
+    ]
+   ],
+   "n_seg": 8
+  },
+  "LANE_IN": {
+   "pts": [
+    [
+     57.2,
+     25.62
+    ],
+    [
+     56.97,
+     26.05
+    ],
+    [
+     56.83,
+     26.36
+    ],
+    [
+     56.66,
+     26.585
+    ],
+    [
+     56.43,
+     26.685
+    ],
+    [
+     56.17,
+     26.675
+    ],
+    [
+     55.93,
+     26.57
+    ],
+    [
+     55.67,
+     26.43
+    ],
+    [
+     55.35,
+     26.3
+    ]
+   ],
+   "n_seg": 8
+  },
+  "SHIP1": {
+   "pts": [
+    [
+     55.95,
+     26.47
+    ],
+    [
+     56.19,
+     26.58
+    ],
+    [
+     56.41,
+     26.595
+    ],
+    [
+     56.62,
+     26.47
+    ],
+    [
+     56.75,
+     26.27
+    ]
+   ],
+   "n_seg": 12
+  },
+  "SHIP2": {
+   "pts": [
+    [
+     56.83,
+     26.36
+    ],
+    [
+     56.66,
+     26.585
+    ],
+    [
+     56.43,
+     26.685
+    ],
+    [
+     56.17,
+     26.675
+    ]
+   ],
+   "n_seg": 12
+  },
+  "R_TANURA": {
+   "pts": [
+    "@RAS_TANURA",
+    [
+     51.5,
+     27.0
+    ],
+    [
+     53.0,
+     26.75
+    ],
+    [
+     54.4,
+     26.45
+    ],
+    [
+     55.4,
+     26.25
+    ],
+    [
+     55.73,
+     26.34
+    ],
+    [
+     55.97,
+     26.48
+    ],
+    [
+     56.19,
+     26.58
+    ],
+    [
+     56.41,
+     26.595
+    ],
+    [
+     56.62,
+     26.47
+    ],
+    [
+     56.75,
+     26.27
+    ],
+    [
+     56.88,
+     26.0
+    ],
+    [
+     57.25,
+     25.5
+    ],
+    [
+     57.9,
+     25.1
+    ],
+    [
+     58.8,
+     24.8
+    ]
+   ],
+   "n_seg": 8
+  },
+  "R_KUWAIT": {
+   "pts": [
+    "@KUWAIT_P",
+    [
+     48.9,
+     28.5
+    ],
+    [
+     50.2,
+     27.65
+    ],
+    [
+     51.8,
+     27.0
+    ],
+    [
+     53.4,
+     26.65
+    ],
+    [
+     54.6,
+     26.4
+    ],
+    [
+     55.4,
+     26.25
+    ],
+    [
+     55.73,
+     26.34
+    ],
+    [
+     55.97,
+     26.48
+    ],
+    [
+     56.19,
+     26.58
+    ],
+    [
+     56.41,
+     26.595
+    ],
+    [
+     56.62,
+     26.47
+    ],
+    [
+     56.75,
+     26.27
+    ],
+    [
+     56.88,
+     26.0
+    ]
+   ],
+   "n_seg": 8
+  },
+  "R_BASRA": {
+   "pts": [
+    "@BASRA",
+    [
+     49.25,
+     29.15
+    ],
+    [
+     50.0,
+     28.35
+    ],
+    [
+     51.4,
+     27.45
+    ],
+    [
+     53.2,
+     26.75
+    ],
+    [
+     54.6,
+     26.4
+    ],
+    [
+     55.4,
+     26.25
+    ],
+    [
+     55.73,
+     26.34
+    ],
+    [
+     55.97,
+     26.48
+    ],
+    [
+     56.19,
+     26.58
+    ],
+    [
+     56.41,
+     26.595
+    ],
+    [
+     56.62,
+     26.47
+    ],
+    [
+     56.75,
+     26.27
+    ],
+    [
+     56.88,
+     26.0
+    ]
+   ],
+   "n_seg": 8
+  },
+  "R_QATAR": {
+   "pts": [
+    "@RAS_LAFFAN",
+    [
+     52.3,
+     26.25
+    ],
+    [
+     53.6,
+     26.35
+    ],
+    [
+     54.6,
+     26.32
+    ],
+    [
+     55.4,
+     26.25
+    ],
+    [
+     55.73,
+     26.34
+    ],
+    [
+     55.97,
+     26.48
+    ],
+    [
+     56.19,
+     26.58
+    ],
+    [
+     56.41,
+     26.595
+    ],
+    [
+     56.62,
+     26.47
+    ],
+    [
+     56.75,
+     26.27
+    ],
+    [
+     56.88,
+     26.0
+    ]
+   ],
+   "n_seg": 8
+  },
+  "PIPE_SA": {
+   "pts": [
+    "@ABQAIQ",
+    [
+     47.6,
+     25.3
+    ],
+    [
+     45.2,
+     24.75
+    ],
+    [
+     42.6,
+     24.45
+    ],
+    [
+     40.2,
+     24.25
+    ],
+    "@YANBU"
+   ],
+   "n_seg": 10
+  },
+  "PIPE_UAE": {
+   "pts": [
+    "@HABSHAN",
+    [
+     54.6,
+     24.2
+    ],
+    [
+     55.5,
+     24.6
+    ],
+    [
+     56.05,
+     24.95
+    ],
+    "@FUJAIRAH"
+   ],
+   "n_seg": 10
+  }
+ },
+ "camera": {
+  "loop": true,
+  "views": {
+   "U0": [
+    54.6,
+    25.6,
+    1100.0
+   ]
+  },
+  "start": "U0",
+  "segs": [
+   [
+    0.0,
+    1.6,
+    [
+     54.6,
+     25.6,
+     1080.0
+    ],
+    "drift"
+   ],
+   [
+    1.6,
+    "w:L01:13-0.25",
+    [
+     56.48,
+     26.55,
+     175.0
+    ],
+    "move"
+   ],
+   [
+    "w:L01:13-0.25",
+    "b:L01+0.04",
+    [
+     56.48,
+     26.55,
+     165.0
+    ],
+    "drift"
+   ],
+   [
+    "b:L01+0.04",
+    "a:L02+1.5",
+    [
+     53.3,
+     26.2,
+     1000.0
+    ],
+    "move"
+   ],
+   [
+    "a:L02+1.5",
+    "b:L02+0.04",
+    [
+     53.3,
+     26.2,
+     960.0
+    ],
+    "drift"
+   ],
+   [
+    "b:L02+0.04",
+    "a:L03+0.9",
+    [
+     56.15,
+     26.2,
+     470.0
+    ],
+    "move"
+   ],
+   [
+    "a:L03+0.9",
+    "b:L03-0.2",
+    [
+     56.15,
+     26.2,
+     450.0
+    ],
+    "drift"
+   ],
+   [
+    "b:L03-0.2",
+    "w:L04:9+0.4",
+    [
+     56.52,
+     26.52,
+     95.0
+    ],
+    "move"
+   ],
+   [
+    "w:L04:9+0.4",
+    "b:L04+0.04",
+    [
+     56.52,
+     26.52,
+     90.0
+    ],
+    "drift"
+   ],
+   [
+    "b:L04+0.04",
+    "a:L05+0.8",
+    [
+     56.36,
+     26.42,
+     165.0
+    ],
+    "move"
+   ],
+   [
+    "a:L05+0.8",
+    "b:L05+0.04",
+    [
+     56.36,
+     26.42,
+     158.0
+    ],
+    "drift"
+   ],
+   [
+    "b:L05+0.04",
+    "a:L06+0.9",
+    [
+     51.0,
+     25.3,
+     1150.0
+    ],
+    "move"
+   ],
+   [
+    "a:L06+0.9",
+    "b:L06+0.04",
+    [
+     51.0,
+     25.3,
+     1110.0
+    ],
+    "drift"
+   ],
+   [
+    "b:L06+0.04",
+    "a:L07+0.9",
+    [
+     47.3,
+     25.8,
+     2150.0
+    ],
+    "move"
+   ],
+   [
+    "a:L07+0.9",
+    "b:L07+0.04",
+    [
+     47.3,
+     25.8,
+     2080.0
+    ],
+    "drift"
+   ],
+   [
+    "b:L07+0.04",
+    "a:L08+0.7",
+    [
+     56.48,
+     26.55,
+     175.0
+    ],
+    "move"
+   ],
+   [
+    "a:L08+0.7",
+    "w:L08:3",
+    [
+     56.48,
+     26.55,
+     165.0
+    ],
+    "drift"
+   ],
+   [
+    "w:L08:3",
+    "w:L08:7-0.1",
+    [
+     54.6,
+     25.6,
+     1130.0
+    ],
+    "move"
+   ],
+   [
+    "w:L08:7-0.1",
+    "TOT-0.08",
+    "U0",
+    "drift"
+   ],
+   [
+    "TOT-0.08",
+    "TOT",
+    "U0",
+    "drift"
+   ]
+  ],
+  "track": [
+   {
+    "tag": "tanker1",
+    "t0": 0.0,
+    "t1": 3.0,
+    "k": [
+     [
+      0.95,
+      40.0
+     ],
+     [
+      1.6,
+      36.0
+     ],
+     [
+      2.4,
+      30.0
+     ]
+    ],
+    "rin": 0.95,
+    "rout": 0.9,
+    "off": [
+     0.0,
+     -20.0
+    ]
+   },
+   {
+    "tag": "tanker2",
+    "t0": "a:L04-0.05",
+    "t1": "w:L04:7+0.4",
+    "k": [
+     [
+      "a:L04+0.6",
+      32.0
+     ],
+     [
+      "w:L04:7",
+      30.0
+     ]
+    ],
+    "rin": 0.7,
+    "rout": 0.8,
+    "off": [
+     0.0,
+     -20.0
+    ]
+   }
+  ]
+ },
+ "actors": [
+  {
+   "beat": "all",
+   "type": "GS.DaylightClarityFX",
+   "t0": 0.0,
+   "t1": "TOT",
+   "kw": {
+    "alpha": 0.12,
+    "col": [
+     255,
+     188,
+     52
+    ],
+    "fi": 0.01,
+    "fo": 0.01,
+    "tag": "clarity"
+   }
+  },
+  {
+   "beat": "L01",
+   "type": "SeaSurfaceFX",
+   "t0": 0.0,
+   "t1": 3.9,
+   "kw": {
+    "tag": "sea_ship1",
+    "tile_km": 22.0,
+    "a": 0.95,
+    "photo": "ocean_photo_flat.jpg",
+    "glint": {
+     "file": "ocean_glint.png",
+     "x": 0.8,
+     "y": 0.22,
+     "r": 0.8,
+     "a": 0.9
+    },
+    "k_full": 60.0,
+    "k_max": 140.0,
+    "drift_kmps": [
+     0.03,
+     -0.02
+    ],
+    "mask_layer": "hormuz10_hr",
+    "match": [
+     31,
+     49,
+     63
+    ],
+    "match_k": 0.8
+   }
+  },
+  {
+   "beat": "L01",
+   "hero": "tanker_vlcc_photoreal_3d",
+   "t0": 0.0,
+   "t1": "b:L01+0.05",
+   "kw": {
+    "route": "@SHIP1",
+    "dur": 5.0,
+    "tag": "tanker1",
+    "screen_px": 520.0,
+    "prog": [
+     [
+      0.0,
+      0.3
+     ],
+     [
+      3.0,
+      0.36
+     ],
+     [
+      5.2,
+      0.78
+     ]
+    ],
+    "size": {
+     "close_px": 900.0,
+     "k_close": 30.0,
+     "wide_px": 110.0,
+     "k_wide": 600.0
+    }
+   },
+   "shows": [
+    "tanker",
+    "ship",
+    "oil"
+   ],
+   "as": "Tanker1FX"
+  },
+  {
+   "beat": "L01",
+   "type": "GM.BigNum",
+   "t0": "on:L01:3",
+   "t1": "w:L01:12",
+   "args": [
+    "1/5",
+    [
+     "scr",
+     0.5,
+     0.115
+    ],
+    170
+   ],
+   "kw": {
+    "col": [
+     255,
+     214,
+     45
+    ],
+    "word": [
+     "L01",
+     3
+    ],
+    "beat_end": "=w:L01:12",
+    "bob": 5.0
+   }
+  },
+  {
+   "beat": "L01",
+   "type": "GlowSplineFX",
+   "class_attrs": {
+    "phenomenon": true
+   },
+   "t0": "w:L01:11-0.2",
+   "t1": "b:L01+0.1",
+   "kw": {
+    "spline": "@GAP39",
+    "col": [
+     255,
+     214,
+     45
+    ],
+    "core_w": 7.0,
+    "glow_w": 24.0,
+    "head": true,
+    "grow": 0.6,
+    "tag": "gap39",
+    "halo": {
+     "col": [
+      255,
+      200,
+      40
+     ],
+     "a": 0.3,
+     "pulse": 0.08,
+     "freq": 4.0,
+     "width": 44.0,
+     "blur": 14
+    },
+    "sweep": {
+     "period": 1.0,
+     "len": 0.2,
+     "n": 2,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "w": 12.0,
+     "a": 0.95
+    },
+    "screen_px": 400.0
+   },
+   "shows": [
+    "strait"
+   ],
+   "as": "GapGaugeFX"
+  },
+  {
+   "beat": "L01",
+   "type": "GM.BigNum",
+   "t0": "on:L01:13",
+   "t1": "b:L01+0.1",
+   "args": [
+    "39 KM",
+    [
+     "scr",
+     0.5,
+     0.2
+    ],
+    165
+   ],
+   "kw": {
+    "col": [
+     255,
+     214,
+     45
+    ],
+    "word": [
+     "L01",
+     13
+    ],
+    "beat_end": "=b:L01+0.1",
+    "bob": 5.0
+   }
+  },
+  {
+   "beat": "L01",
+   "type": "PayoffRoutesFX",
+   "class_attrs": {
+    "phenomenon": true
+   },
+   "t0": "w:L01:8",
+   "t1": "b:L01+0.1",
+   "kw": {
+    "routes": [],
+    "riders": [
+     {
+      "spline": "@LANE_IN",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 120,
+      "dur": 6.0,
+      "delay": -2.0,
+      "glow": [
+       45,
+       245,
+       175
+      ],
+      "loop": true
+     },
+     {
+      "spline": "@LANE_IN",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 120,
+      "dur": 6.0,
+      "delay": -4.0,
+      "glow": [
+       45,
+       245,
+       175
+      ],
+      "loop": true
+     },
+     {
+      "spline": "@LANE_IN",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 120,
+      "dur": 6.0,
+      "delay": -6.0,
+      "glow": [
+       45,
+       245,
+       175
+      ],
+      "loop": true
+     }
+    ],
+    "tag": "strait_traffic",
+    "screen_px": 400.0
+   },
+   "shows": [
+    "tanker"
+   ],
+   "as": "StraitTrafficFX"
+  },
+  {
+   "beat": "L02",
+   "type": "GM.CountryLabel",
+   "t0": "on:L02:3",
+   "t1": "b:L02-0.05",
+   "args": [
+    "STRAIT OF HORMUZ",
+    [
+     "scr",
+     0.56,
+     0.32
+    ]
+   ],
+   "kw": {
+    "cap": 0.025,
+    "tilt": -4.0,
+    "arrow": {
+     "to": "@QUOIN",
+     "off": [
+      0,
+      -10
+     ],
+     "bend": 0.2,
+     "w": 5,
+     "head": 18
+    },
+    "word": [
+     "L02",
+     3
+    ],
+    "beat_end": "=b:L02-0.05"
+   }
+  },
+  {
+   "beat": "L02",
+   "type": "GM.CountryLabel",
+   "t0": "on:L02:13",
+   "t1": "b:L02+0.3",
+   "args": [
+    "PERSIAN GULF",
+    [
+     "scr",
+     0.34,
+     0.4
+    ]
+   ],
+   "kw": {
+    "cap": 0.026,
+    "tilt": -4.0,
+    "arrow": {
+     "to": "@GULF_LBL",
+     "off": [
+      0,
+      -14
+     ],
+     "bend": -0.2,
+     "w": 5,
+     "head": 18
+    },
+    "word": [
+     "L02",
+     13
+    ],
+    "beat_end": "=b:L02+0.3"
+   }
+  },
+  {
+   "beat": "L02",
+   "type": "PayoffRoutesFX",
+   "class_attrs": {
+    "phenomenon": true
+   },
+   "t0": "a:L02+0.05",
+   "t1": "b:L02+0.05",
+   "kw": {
+    "routes": [
+     {
+      "spline": "@R_TANURA",
+      "col": [
+       45,
+       245,
+       175
+      ],
+      "core": 5.0,
+      "glow": 18.0,
+      "dur": 1.0,
+      "delay": 0.0
+     },
+     {
+      "spline": "@R_KUWAIT",
+      "col": [
+       45,
+       245,
+       175
+      ],
+      "core": 5.0,
+      "glow": 18.0,
+      "dur": 1.0,
+      "delay": 0.15
+     },
+     {
+      "spline": "@R_QATAR",
+      "col": [
+       45,
+       245,
+       175
+      ],
+      "core": 5.0,
+      "glow": 18.0,
+      "dur": 1.0,
+      "delay": 0.3
+     }
+    ],
+    "riders": [
+     {
+      "spline": "@R_TANURA",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 150,
+      "dur": 4.5,
+      "delay": -1.0,
+      "glow": [
+       45,
+       245,
+       175
+      ],
+      "loop": true
+     },
+     {
+      "spline": "@R_TANURA",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 150,
+      "dur": 4.5,
+      "delay": -3.2,
+      "glow": [
+       45,
+       245,
+       175
+      ],
+      "loop": true
+     },
+     {
+      "spline": "@R_KUWAIT",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 150,
+      "dur": 4.5,
+      "delay": -2.0,
+      "glow": [
+       45,
+       245,
+       175
+      ],
+      "loop": true
+     },
+     {
+      "spline": "@R_KUWAIT",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 150,
+      "dur": 4.5,
+      "delay": -0.2,
+      "glow": [
+       45,
+       245,
+       175
+      ],
+      "loop": true
+     },
+     {
+      "spline": "@R_QATAR",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 150,
+      "dur": 4.5,
+      "delay": -1.5,
+      "glow": [
+       45,
+       245,
+       175
+      ],
+      "loop": true
+     },
+     {
+      "spline": "@R_QATAR",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 150,
+      "dur": 4.5,
+      "delay": -3.6,
+      "glow": [
+       45,
+       245,
+       175
+      ],
+      "loop": true
+     }
+    ],
+    "screen_px": 400.0,
+    "tag": "gulf_exit",
+    "label": {
+     "text": "ONLY SEA DOOR",
+     "x": 540,
+     "y": 250,
+     "size": 44,
+     "fg": [
+      255,
+      214,
+      45
+     ],
+     "bg": [
+      10,
+      18,
+      34
+     ],
+     "border": [
+      45,
+      245,
+      175
+     ],
+     "pad_x": 24,
+     "pad_y": 10,
+     "anim": "ee",
+     "delay": 1.6,
+     "gate": true
+    }
+   },
+   "shows": [
+    "gulf",
+    "tanker",
+    "strait"
+   ],
+   "as": "GulfExitFX"
+  },
+  {
+   "beat": "L03",
+   "type": "PayoffRoutesFX",
+   "class_attrs": {
+    "phenomenon": true
+   },
+   "t0": "b:L02-0.1",
+   "t1": "b:L03+0.2",
+   "kw": {
+    "routes": [
+     {
+      "spline": "@R_TANURA",
+      "col": [
+       45,
+       245,
+       175
+      ],
+      "core": 5.0,
+      "glow": 18.0,
+      "dur": 0.8
+     }
+    ],
+    "riders": [
+     {
+      "spline": "@R_TANURA",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 110,
+      "dur": 10.0,
+      "delay": -9.7,
+      "glow": [
+       45,
+       245,
+       175
+      ],
+      "loop": true
+     },
+     {
+      "spline": "@R_TANURA",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 110,
+      "dur": 10.0,
+      "delay": -8.7,
+      "glow": [
+       45,
+       245,
+       175
+      ],
+      "loop": true
+     },
+     {
+      "spline": "@R_TANURA",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 110,
+      "dur": 10.0,
+      "delay": -7.7,
+      "glow": [
+       45,
+       245,
+       175
+      ],
+      "loop": true
+     },
+     {
+      "spline": "@R_TANURA",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 110,
+      "dur": 10.0,
+      "delay": -6.7,
+      "glow": [
+       45,
+       245,
+       175
+      ],
+      "loop": true
+     },
+     {
+      "spline": "@R_TANURA",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 110,
+      "dur": 10.0,
+      "delay": -5.7,
+      "glow": [
+       45,
+       245,
+       175
+      ],
+      "loop": true
+     },
+     {
+      "spline": "@R_TANURA",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 110,
+      "dur": 10.0,
+      "delay": -4.7,
+      "glow": [
+       45,
+       245,
+       175
+      ],
+      "loop": true
+     },
+     {
+      "spline": "@R_TANURA",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 110,
+      "dur": 10.0,
+      "delay": -3.7,
+      "glow": [
+       45,
+       245,
+       175
+      ],
+      "loop": true
+     },
+     {
+      "spline": "@R_TANURA",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 110,
+      "dur": 10.0,
+      "delay": -2.7,
+      "glow": [
+       45,
+       245,
+       175
+      ],
+      "loop": true
+     },
+     {
+      "spline": "@R_TANURA",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 110,
+      "dur": 10.0,
+      "delay": -1.7,
+      "glow": [
+       45,
+       245,
+       175
+      ],
+      "loop": true
+     },
+     {
+      "spline": "@R_TANURA",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 110,
+      "dur": 10.0,
+      "delay": -0.7,
+      "glow": [
+       45,
+       245,
+       175
+      ],
+      "loop": true
+     }
+    ],
+    "tag": "convoy",
+    "screen_px": 400.0
+   },
+   "shows": [
+    "tanker",
+    "oil"
+   ],
+   "as": "ConvoyFX"
+  },
+  {
+   "beat": "L03",
+   "type": "GM.BigNum",
+   "t0": "on:L03:4",
+   "t1": "b:L03-0.05",
+   "args": [
+    "20M BARRELS",
+    [
+     "scr",
+     0.5,
+     0.1
+    ],
+    120
+   ],
+   "kw": {
+    "col": [
+     255,
+     214,
+     45
+    ],
+    "word": [
+     "L03",
+     4
+    ],
+    "beat_end": "=b:L03-0.05",
+    "bob": 5.0
+   }
+  },
+  {
+   "beat": "L03",
+   "type": "PhotoCalloutFX",
+   "t0": "w:L03:9-0.3",
+   "t1": "b:L03-0.05",
+   "kw": {
+    "photo": {
+     "file": "hormuz_tanker_real.jpg",
+     "w": 460,
+     "h": 168,
+     "x": 540,
+     "y": 410,
+     "circle": false,
+     "rim": 8,
+     "rot": -2.0
+    },
+    "tag": "tanker_photo",
+    "label": {
+     "text": "10 SUPERTANKERS A DAY",
+     "x": 540,
+     "y": 570,
+     "size": 42,
+     "fg": [
+      255,
+      214,
+      45
+     ],
+     "bg": [
+      10,
+      18,
+      34
+     ],
+     "border": [
+      255,
+      214,
+      45
+     ],
+     "pad_x": 20,
+     "pad_y": 8,
+     "delay": 0.0,
+     "bob_k": 0.3
+    },
+    "screen_px": 400.0
+   },
+   "shows": [
+    "tanker",
+    "oil"
+   ],
+   "as": "SupertankerPhotoFX"
+  },
+  {
+   "beat": "L04",
+   "type": "SeaSurfaceFX",
+   "t0": "b:L03-0.4",
+   "t1": "w:L04:7+0.6",
+   "kw": {
+    "tag": "sea_ship2",
+    "tile_km": 22.0,
+    "a": 0.95,
+    "photo": "ocean_photo_flat.jpg",
+    "glint": {
+     "file": "ocean_glint.png",
+     "x": 0.25,
+     "y": 0.25,
+     "r": 0.8,
+     "a": 0.8
+    },
+    "k_full": 60.0,
+    "k_max": 140.0,
+    "drift_kmps": [
+     -0.03,
+     0.02
+    ],
+    "mask_layer": "hormuz10_hr",
+    "match": [
+     31,
+     49,
+     63
+    ],
+    "match_k": 0.8
+   }
+  },
+  {
+   "beat": "L04",
+   "hero": "tanker_vlcc_photoreal_3d",
+   "t0": "b:L03-0.4",
+   "t1": "b:L05",
+   "kw": {
+    "route": "@SHIP2",
+    "dur": 9.0,
+    "tag": "tanker2",
+    "screen_px": 520.0,
+    "prog": [
+     [
+      0.0,
+      0.18
+     ],
+     [
+      3.2,
+      0.26
+     ],
+     [
+      9.0,
+      0.75
+     ]
+    ],
+    "size": {
+     "close_px": 900.0,
+     "k_close": 30.0,
+     "wide_px": 110.0,
+     "k_wide": 600.0
+    }
+   },
+   "shows": [
+    "tanker",
+    "ship",
+    "strait"
+   ],
+   "as": "Tanker2FX"
+  },
+  {
+   "beat": "L04",
+   "type": "GlowSplineFX",
+   "class_attrs": {
+    "phenomenon": true
+   },
+   "t0": "on:L04:9+0.0",
+   "t1": "b:L05+0.05",
+   "kw": {
+    "spline": "@LANE_OUT",
+    "col": [
+     255,
+     214,
+     45
+    ],
+    "core_w": 6.0,
+    "glow_w": 22.0,
+    "head": false,
+    "grow": 0.5,
+    "tag": "laneoutfx",
+    "halo": {
+     "col": [
+      255,
+      214,
+      45
+     ],
+     "a": 0.22,
+     "pulse": 0.06,
+     "freq": 3.5,
+     "width": 40.0,
+     "blur": 12
+    },
+    "sweep": {
+     "period": 1.4,
+     "len": 0.12,
+     "n": 3,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "w": 11.0,
+     "a": 0.9
+    },
+    "screen_px": 400.0
+   },
+   "shows": [
+    "lane"
+   ],
+   "as": "LaneOutFX"
+  },
+  {
+   "beat": "L04",
+   "type": "GlowSplineFX",
+   "class_attrs": {
+    "phenomenon": true
+   },
+   "t0": "on:L04:9+0.15",
+   "t1": "b:L05+0.05",
+   "kw": {
+    "spline": "@LANE_IN",
+    "col": [
+     45,
+     245,
+     175
+    ],
+    "core_w": 6.0,
+    "glow_w": 22.0,
+    "head": false,
+    "grow": 0.5,
+    "tag": "laneinfx",
+    "halo": {
+     "col": [
+      45,
+      245,
+      175
+     ],
+     "a": 0.22,
+     "pulse": 0.06,
+     "freq": 3.5,
+     "width": 40.0,
+     "blur": 12
+    },
+    "sweep": {
+     "period": 1.4,
+     "len": 0.12,
+     "n": 3,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "w": 11.0,
+     "a": 0.9
+    },
+    "screen_px": 400.0
+   },
+   "shows": [
+    "lane"
+   ],
+   "as": "LaneInFX"
+  },
+  {
+   "beat": "L04",
+   "type": "PayoffRoutesFX",
+   "class_attrs": {
+    "phenomenon": true
+   },
+   "t0": "on:L04:9+0.3",
+   "t1": "b:L05+0.05",
+   "kw": {
+    "routes": [],
+    "riders": [
+     {
+      "spline": "@LANE_OUT",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 120,
+      "dur": 7.0,
+      "delay": 0.0,
+      "glow": [
+       255,
+       214,
+       45
+      ],
+      "loop": true
+     },
+     {
+      "spline": "@LANE_IN",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 120,
+      "dur": 7.0,
+      "delay": 2.0,
+      "glow": [
+       45,
+       245,
+       175
+      ],
+      "loop": true
+     }
+    ],
+    "tag": "lane_traffic",
+    "label": {
+     "text": "2 LANES, 3 KM EACH",
+     "x": 540,
+     "y": 290,
+     "size": 44,
+     "fg": [
+      255,
+      214,
+      45
+     ],
+     "bg": [
+      10,
+      18,
+      34
+     ],
+     "border": [
+      255,
+      214,
+      45
+     ],
+     "pad_x": 24,
+     "pad_y": 10,
+     "anim": "ee",
+     "until": 2.1
+    },
+    "screen_px": 400.0
+   },
+   "shows": [
+    "lane",
+    "tanker"
+   ],
+   "as": "LaneTrafficFX"
+  },
+  {
+   "beat": "L05",
+   "type": "GS.StateFillFX",
+   "t0": "on:L05:4-0.1",
+   "t1": "b:L05-0.05",
+   "args": [
+    [
+     "@MUSANDAM_R"
+    ]
+   ],
+   "kw": {
+    "col": [
+     45,
+     245,
+     175
+    ],
+    "fill_a": 0.44,
+    "core": 5.5,
+    "glow": 18,
+    "stagger": 0.0,
+    "tag": "oman_fill"
+   },
+   "shows": [
+    "oman"
+   ]
+  },
+  {
+   "beat": "L05",
+   "type": "GM.CountryLabel",
+   "t0": "on:L05:4",
+   "t1": "b:L05-0.05",
+   "args": [
+    "OMAN",
+    [
+     "scr",
+     0.24,
+     0.47
+    ]
+   ],
+   "kw": {
+    "cap": 0.032,
+    "tilt": -4.0,
+    "arrow": {
+     "to": "@MUSANDAM",
+     "off": [
+      0,
+      -14
+     ],
+     "bend": 0.2,
+     "w": 5,
+     "head": 18
+    },
+    "word": [
+     "L05",
+     4
+    ],
+    "beat_end": "=b:L05-0.05"
+   }
+  },
+  {
+   "beat": "L05",
+   "type": "GM.CountryLabel",
+   "t0": "on:L05:9",
+   "t1": "b:L05-0.05",
+   "args": [
+    "IRAN",
+    [
+     "scr",
+     0.72,
+     0.18
+    ]
+   ],
+   "kw": {
+    "cap": 0.034,
+    "tilt": -4.0,
+    "arrow": {
+     "to": "@IRN_L",
+     "off": [
+      0,
+      -14
+     ],
+     "bend": -0.2,
+     "w": 5,
+     "head": 18
+    },
+    "word": [
+     "L05",
+     9
+    ],
+    "beat_end": "=b:L05-0.05"
+   }
+  },
+  {
+   "beat": "L05",
+   "type": "SpeedPinsFX",
+   "t0": "on:L05:10",
+   "t1": "b:L05-0.05",
+   "kw": {
+    "tag": "iran_pins",
+    "stagger": 0.5,
+    "count": 0.01,
+    "pins": [
+     {
+      "at": "@LARAK",
+      "name": "ISLANDS",
+      "value": 0,
+      "fmt": "",
+      "col": [
+       255,
+       120,
+       90
+      ],
+      "off": [
+       -170,
+       -60
+      ],
+      "delay": 0.0
+     },
+     {
+      "at": "@BANDAR",
+      "name": "NAVY BASE",
+      "value": 1,
+      "fmt": "",
+      "col": [
+       255,
+       120,
+       90
+      ],
+      "off": [
+       -170,
+       -40
+      ],
+      "delay": 0.45
+     }
+    ],
+    "screen_px": 300.0
+   },
+   "shows": [
+    "island",
+    "base",
+    "iran"
+   ],
+   "as": "IranPinsFX"
+  },
+  {
+   "beat": "L06",
+   "type": "GS.StateFillFX",
+   "t0": "on:L06:5-0.1",
+   "t1": "b:L06+0.1",
+   "args": [
+    [
+     "KWT"
+    ]
+   ],
+   "kw": {
+    "col": [
+     235,
+     65,
+     50
+    ],
+    "fill_a": 0.46,
+    "core": 5.5,
+    "glow": 18,
+    "stagger": 0.0,
+    "tag": "kwt_fill"
+   },
+   "shows": [
+    "kuwait"
+   ]
+  },
+  {
+   "beat": "L06",
+   "type": "GM.CountryLabel",
+   "t0": "on:L06:5",
+   "t1": "b:L06-0.1",
+   "args": [
+    "KUWAIT",
+    [
+     "scr",
+     0.2,
+     0.32
+    ]
+   ],
+   "kw": {
+    "cap": 0.03,
+    "tilt": -4.0,
+    "arrow": {
+     "to": "@KWT_L",
+     "off": [
+      0,
+      -14
+     ],
+     "bend": 0.18,
+     "w": 5,
+     "head": 18
+    },
+    "word": [
+     "L06",
+     5
+    ],
+    "beat_end": "=b:L06-0.1"
+   }
+  },
+  {
+   "beat": "L06",
+   "type": "GS.StateFillFX",
+   "t0": "on:L06:6-0.1",
+   "t1": "b:L06+0.1",
+   "args": [
+    [
+     "IRQ"
+    ]
+   ],
+   "kw": {
+    "col": [
+     235,
+     65,
+     50
+    ],
+    "fill_a": 0.46,
+    "core": 5.5,
+    "glow": 18,
+    "stagger": 0.0,
+    "tag": "irq_fill"
+   },
+   "shows": [
+    "iraq"
+   ]
+  },
+  {
+   "beat": "L06",
+   "type": "GM.CountryLabel",
+   "t0": "on:L06:6",
+   "t1": "b:L06-0.1",
+   "args": [
+    "IRAQ",
+    [
+     "scr",
+     0.18,
+     0.12
+    ]
+   ],
+   "kw": {
+    "cap": 0.03,
+    "tilt": -4.0,
+    "arrow": {
+     "to": "@IRQ_L",
+     "off": [
+      0,
+      -14
+     ],
+     "bend": 0.18,
+     "w": 5,
+     "head": 18
+    },
+    "word": [
+     "L06",
+     6
+    ],
+    "beat_end": "=b:L06-0.1"
+   }
+  },
+  {
+   "beat": "L06",
+   "type": "GS.StateFillFX",
+   "t0": "on:L06:8-0.1",
+   "t1": "b:L06+0.1",
+   "args": [
+    [
+     "QAT"
+    ]
+   ],
+   "kw": {
+    "col": [
+     235,
+     65,
+     50
+    ],
+    "fill_a": 0.46,
+    "core": 5.5,
+    "glow": 18,
+    "stagger": 0.0,
+    "tag": "qat_fill"
+   },
+   "shows": [
+    "qatar"
+   ]
+  },
+  {
+   "beat": "L06",
+   "type": "GM.CountryLabel",
+   "t0": "on:L06:8",
+   "t1": "b:L06-0.1",
+   "args": [
+    "QATAR",
+    [
+     "scr",
+     0.3,
+     0.5
+    ]
+   ],
+   "kw": {
+    "cap": 0.03,
+    "tilt": -4.0,
+    "arrow": {
+     "to": "@QAT_L",
+     "off": [
+      0,
+      -14
+     ],
+     "bend": -0.18,
+     "w": 5,
+     "head": 18
+    },
+    "word": [
+     "L06",
+     8
+    ],
+    "beat_end": "=b:L06-0.1"
+   }
+  },
+  {
+   "beat": "L06",
+   "type": "PayoffRoutesFX",
+   "class_attrs": {
+    "phenomenon": true
+   },
+   "t0": "a:L06+0.3",
+   "t1": "b:L06+0.1",
+   "kw": {
+    "routes": [
+     {
+      "spline": "@R_KUWAIT",
+      "col": [
+       235,
+       65,
+       50
+      ],
+      "core": 5.0,
+      "glow": 18.0,
+      "dur": 0.9,
+      "delay": 0.0
+     },
+     {
+      "spline": "@R_BASRA",
+      "col": [
+       235,
+       65,
+       50
+      ],
+      "core": 5.0,
+      "glow": 18.0,
+      "dur": 0.9,
+      "delay": 0.25
+     },
+     {
+      "spline": "@R_QATAR",
+      "col": [
+       235,
+       65,
+       50
+      ],
+      "core": 5.0,
+      "glow": 18.0,
+      "dur": 0.9,
+      "delay": 0.5
+     }
+    ],
+    "riders": [
+     {
+      "spline": "@R_KUWAIT",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 120,
+      "dur": 4.2,
+      "delay": 0.3,
+      "glow": [
+       255,
+       120,
+       90
+      ],
+      "loop": true
+     },
+     {
+      "spline": "@R_BASRA",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 120,
+      "dur": 4.2,
+      "delay": 0.6499999999999999,
+      "glow": [
+       255,
+       120,
+       90
+      ],
+      "loop": true
+     },
+     {
+      "spline": "@R_QATAR",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 120,
+      "dur": 4.2,
+      "delay": 1.0,
+      "glow": [
+       255,
+       120,
+       90
+      ],
+      "loop": true
+     }
+    ],
+    "nodes": [
+     {
+      "at": "@QUOIN",
+      "col": [
+       255,
+       214,
+       45
+      ],
+      "r": 60
+     }
+    ],
+    "tag": "exporters",
+    "label": {
+     "text": "ONLY WAY OUT: HORMUZ",
+     "x": 640,
+     "y": 170,
+     "size": 44,
+     "fg": [
+      255,
+      214,
+      45
+     ],
+     "bg": [
+      10,
+      18,
+      34
+     ],
+     "border": [
+      235,
+      65,
+      50
+     ],
+     "pad_x": 24,
+     "pad_y": 10,
+     "anim": "ee",
+     "delay": 1.0
+    },
+    "screen_px": 400.0
+   },
+   "shows": [
+    "tanker",
+    "strait"
+   ],
+   "as": "ExportersFX"
+  },
+  {
+   "beat": "L07",
+   "type": "GlowSplineFX",
+   "class_attrs": {
+    "phenomenon": true
+   },
+   "t0": "on:L07:0",
+   "t1": "b:L07+0.05",
+   "kw": {
+    "spline": "@PIPE_SA",
+    "col": [
+     255,
+     214,
+     45
+    ],
+    "core_w": 8.0,
+    "glow_w": 28.0,
+    "head": true,
+    "grow": 0.9,
+    "tag": "saudipipefx",
+    "halo": {
+     "col": [
+      255,
+      214,
+      45
+     ],
+     "a": 0.3,
+     "pulse": 0.08,
+     "freq": 4.0,
+     "width": 48.0,
+     "blur": 14
+    },
+    "sweep": {
+     "period": 1.0,
+     "len": 0.14,
+     "n": 3,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "w": 13.0,
+     "a": 0.95
+    },
+    "screen_px": 400.0
+   },
+   "shows": [
+    "pipeline",
+    "oil"
+   ],
+   "as": "SaudiPipeFX"
+  },
+  {
+   "beat": "L07",
+   "type": "GlowSplineFX",
+   "class_attrs": {
+    "phenomenon": true
+   },
+   "t0": "on:L07:2",
+   "t1": "b:L07+0.05",
+   "kw": {
+    "spline": "@PIPE_UAE",
+    "col": [
+     45,
+     245,
+     175
+    ],
+    "core_w": 8.0,
+    "glow_w": 28.0,
+    "head": true,
+    "grow": 0.9,
+    "tag": "uaepipefx",
+    "halo": {
+     "col": [
+      45,
+      245,
+      175
+     ],
+     "a": 0.3,
+     "pulse": 0.08,
+     "freq": 4.0,
+     "width": 48.0,
+     "blur": 14
+    },
+    "sweep": {
+     "period": 1.0,
+     "len": 0.14,
+     "n": 3,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "w": 13.0,
+     "a": 0.95
+    },
+    "screen_px": 400.0
+   },
+   "shows": [
+    "pipeline",
+    "oil"
+   ],
+   "as": "UaePipeFX"
+  },
+  {
+   "beat": "L07",
+   "type": "GM.CountryLabel",
+   "t0": "a:L07+0.15",
+   "t1": "b:L07+0.05",
+   "args": [
+    "SAUDI ARABIA",
+    [
+     "scr",
+     0.3,
+     0.36
+    ]
+   ],
+   "kw": {
+    "cap": 0.026,
+    "tilt": -4.0,
+    "arrow": {
+     "to": "@SAU_L",
+     "off": [
+      0,
+      -14
+     ],
+     "bend": 0.18,
+     "w": 5,
+     "head": 18
+    },
+    "word": [
+     "L07",
+     0
+    ],
+    "beat_end": "=b:L07+0.05"
+   }
+  },
+  {
+   "beat": "L07",
+   "type": "GM.CountryLabel",
+   "t0": "on:L07:2",
+   "t1": "b:L07+0.05",
+   "args": [
+    "UAE",
+    [
+     "scr",
+     0.76,
+     0.4
+    ]
+   ],
+   "kw": {
+    "cap": 0.028,
+    "tilt": -4.0,
+    "arrow": {
+     "to": "@UAE_L",
+     "off": [
+      0,
+      -14
+     ],
+     "bend": -0.2,
+     "w": 5,
+     "head": 18
+    },
+    "word": [
+     "L07",
+     2
+    ],
+    "beat_end": "=b:L07+0.05"
+   }
+  },
+  {
+   "beat": "L07",
+   "type": "PayoffRoutesFX",
+   "class_attrs": {
+    "phenomenon": true
+   },
+   "t0": "on:L07:3",
+   "t1": "b:L07+0.05",
+   "kw": {
+    "routes": [],
+    "nodes": [
+     {
+      "at": "@YANBU",
+      "col": [
+       255,
+       214,
+       45
+      ],
+      "r": 54
+     },
+     {
+      "at": "@FUJAIRAH",
+      "col": [
+       45,
+       245,
+       175
+      ],
+      "r": 54
+     }
+    ],
+    "tag": "bypass_ports",
+    "label": {
+     "text": "BYPASS PIPELINES",
+     "x": 540,
+     "y": 330,
+     "size": 44,
+     "fg": [
+      255,
+      214,
+      45
+     ],
+     "bg": [
+      10,
+      18,
+      34
+     ],
+     "border": [
+      45,
+      245,
+      175
+     ],
+     "pad_x": 24,
+     "pad_y": 10,
+     "anim": "ee"
+    },
+    "screen_px": 400.0
+   },
+   "shows": [
+    "pipeline"
+   ],
+   "as": "BypassPortsFX"
+  },
+  {
+   "beat": "L07",
+   "type": "GM.BigNum",
+   "t0": "on:L07:13",
+   "t1": "b:L07-0.05",
+   "args": [
+    "3-5M OF 20M",
+    [
+     "scr",
+     0.5,
+     0.1
+    ],
+    110
+   ],
+   "kw": {
+    "col": [
+     255,
+     120,
+     90
+    ],
+    "word": [
+     "L07",
+     13
+    ],
+    "beat_end": "=b:L07-0.05",
+    "bob": 5.0
+   }
+  },
+  {
+   "beat": "L08",
+   "type": "GlowSplineFX",
+   "class_attrs": {
+    "phenomenon": true
+   },
+   "t0": "a:L08+0.1",
+   "t1": "w:L08:3+0.3",
+   "kw": {
+    "spline": "@GAP39",
+    "col": [
+     255,
+     214,
+     45
+    ],
+    "core_w": 7.0,
+    "glow_w": 24.0,
+    "head": true,
+    "grow": 0.5,
+    "tag": "gap39b",
+    "halo": {
+     "col": [
+      255,
+      200,
+      40
+     ],
+     "a": 0.3,
+     "pulse": 0.08,
+     "freq": 4.0,
+     "width": 44.0,
+     "blur": 14
+    },
+    "sweep": {
+     "period": 1.0,
+     "len": 0.2,
+     "n": 2,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "w": 12.0,
+     "a": 0.95
+    },
+    "screen_px": 400.0
+   },
+   "shows": [
+    "strait"
+   ],
+   "as": "GapGauge2FX"
+  },
+  {
+   "beat": "L08",
+   "type": "GM.BigNum",
+   "t0": "on:L08:0+0.1",
+   "t1": "w:L08:3+0.1",
+   "args": [
+    "39 KM",
+    [
+     "scr",
+     0.5,
+     0.2
+    ],
+    165
+   ],
+   "kw": {
+    "col": [
+     255,
+     214,
+     45
+    ],
+    "word": [
+     "L08",
+     0
+    ],
+    "beat_end": "=w:L08:3+0.1",
+    "bob": 5.0
+   }
+  },
+  {
+   "beat": "L08",
+   "type": "SeaSurfaceFX",
+   "t0": "b:L07",
+   "t1": "w:L08:3+0.5",
+   "kw": {
+    "tag": "sea_end",
+    "tile_km": 6.0,
+    "a": 0.6,
+    "k_full": 120.0,
+    "k_max": 400.0
+   }
+  },
+  {
+   "beat": "L08",
+   "type": "PayoffRoutesFX",
+   "t0": "w:L08:7-0.15",
+   "t1": "TOT+0.5",
+   "kw": {
+    "routes": [
+     {
+      "spline": "@R_TANURA",
+      "col": [
+       45,
+       245,
+       175
+      ],
+      "core": 6.5,
+      "glow": 20.0,
+      "dur": 0.9
+     },
+     {
+      "spline": "@R_QATAR",
+      "col": [
+       255,
+       214,
+       45
+      ],
+      "core": 6.0,
+      "glow": 20.0,
+      "dur": 0.9,
+      "delay": 0.2
+     }
+    ],
+    "riders": [
+     {
+      "spline": "@R_TANURA",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 150,
+      "dur": 3.6,
+      "delay": 0.1,
+      "glow": [
+       45,
+       245,
+       175
+      ],
+      "loop": true
+     },
+     {
+      "spline": "@R_TANURA",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 150,
+      "dur": 3.6,
+      "delay": 1.3,
+      "glow": [
+       45,
+       245,
+       175
+      ],
+      "loop": true
+     },
+     {
+      "spline": "@R_TANURA",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 150,
+      "dur": 3.6,
+      "delay": 2.5,
+      "glow": [
+       45,
+       245,
+       175
+      ],
+      "loop": true
+     },
+     {
+      "spline": "@R_QATAR",
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "px": 150,
+      "dur": 3.0,
+      "delay": 0.6,
+      "glow": [
+       255,
+       214,
+       45
+      ],
+      "loop": true
+     }
+    ],
+    "nodes": [
+     {
+      "at": "@QUOIN",
+      "col": [
+       255,
+       214,
+       45
+      ],
+      "r": 60
+     }
+    ],
+    "tag": "hormuz_payoff",
+    "label": {
+     "text": "1/5 OF WORLD OIL, 39 KM WIDE",
+     "x": 540,
+     "y": 190,
+     "size": 44,
+     "fg": [
+      255,
+      214,
+      45
+     ],
+     "bg": [
+      10,
+      18,
+      34
+     ],
+     "border": [
+      45,
+      245,
+      175
+     ],
+     "pad_x": 24,
+     "pad_y": 10,
+     "anim": "ee",
+     "dur": 0.65,
+     "delay": 0.25,
+     "gate": true
+    },
+    "screen_px": 400.0
+   },
+   "shows": [
+    "tanker",
+    "strait",
+    "oil"
+   ],
+   "as": "HormuzPayoffFX"
+  }
+ ],
+ "qc_closeups": {
+  "tanker1": {
+   "name": "tanker_wake_closeup",
+   "t": 1.8,
+   "crop": 700
+  },
+  "tanker2": {
+   "name": "lane_tanker_closeup",
+   "t": "a:L04+1.0",
+   "crop": 700
+  },
+  "convoy": {
+   "name": "convoy_photo_closeup",
+   "t": "w:L03:11",
+   "center": [
+    540,
+    600
+   ],
+   "crop": 1000
+  },
+  "lane_traffic": {
+   "name": "lanes_closeup",
+   "t": "w:L04:13",
+   "center": [
+    540,
+    700
+   ],
+   "crop": 1000
+  },
+  "exporters": {
+   "name": "exporters_closeup",
+   "t": "w:L06:12",
+   "center": [
+    540,
+    600
+   ],
+   "crop": 1060
+  },
+  "hormuz_payoff": {
+   "name": "ending_closeup",
+   "t": "TOT-0.6",
+   "center": [
+    540,
+    700
+   ],
+   "crop": 1060
+  }
+ },
+ "decl": [
+  [
+   "CountryLabel",
+   "label",
+   "strait / gulf / country names on their spoken word (rule K)"
+  ],
+  [
+   "BigNum",
+   "number",
+   "1/5, 39 km, 20M barrels and 3-5M bypass as big text (rule L3)"
+  ]
+ ],
+ "focus": {
+  "L01": "Tanker1FX",
+  "L02": "GulfExitFX",
+  "L03": "ConvoyFX",
+  "L04": "Tanker2FX",
+  "L05": "IranPinsFX",
+  "L06": "ExportersFX",
+  "L07": "SaudiPipeFX",
+  "L08": "HormuzPayoffFX"
+ },
+ "hero": {
+  "words": "\\b(strait|Hormuz)\\b",
+  "actor": "GulfExitFX",
+  "exempt": [
+   "L03",
+   "L04",
+   "L05",
+   "L06",
+   "L07"
+  ]
+ },
+ "payoff": {
+  "line": "L08",
+  "word": 7,
+  "tag": "hormuz_payoff"
+ },
+ "places": [
+  "Strait of Hormuz",
+  "Persian Gulf",
+  "Oman",
+  "Iran",
+  "Kuwait",
+  "Iraq",
+  "Qatar",
+  "Saudi",
+  "Emirati"
+ ],
+ "history": {},
+ "imagery_year": 2020,
+ "caps": {
+  "L01": [
+   "Why does 1/5 of",
+   "the world's oil squeeze",
+   "through a gap",
+   "just 39 km wide?"
+  ],
+  "L02": [
+   "This is the",
+   "Strait of Hormuz,",
+   "the only sea door",
+   "out of the Persian Gulf."
+  ],
+  "L03": [
+   "Every day,",
+   "20 million barrels",
+   "of oil pass through,",
+   "10 supertankers' worth."
+  ],
+  "L04": [
+   "But tankers can't use",
+   "the whole strait:",
+   "just two lanes,",
+   "each 3 km wide."
+  ],
+  "L05": [
+   "Those lanes hug",
+   "Oman's tip, right across",
+   "from Iran's islands",
+   "and navy base."
+  ],
+  "L06": [
+   "And there's no way around:",
+   "Kuwait, Iraq and Qatar",
+   "have no other",
+   "sea route at all."
+  ],
+  "L07": [
+   "Saudi and Emirati",
+   "pipelines bypass it,",
+   "but carry only a few",
+   "million barrels a day."
+  ],
+  "L08": [
+   "39 km of water,",
+   "and the world's economy",
+   "rides on every tanker",
+   "passing through."
+  ]
+ },
+ "cloud_ok": {
+  "world4": "NASA Blue Marble NG global base",
+  "mideast6": "Esri World Imagery Middle East desert haze",
+  "hormuz8_hr": "Esri Gulf coastal reflectance",
+  "hormuz11_hr": "Esri strait reflectance"
+ },
+ "cover_ok": {
+  "hormuz8_hr": "wide Gulf + strait frames over mideast6",
+  "hormuz11_hr": "strait / lane close-ups"
+ },
+ "layers": [
+  [
+   "world4",
+   0,
+   0,
+   0
+  ],
+  [
+   "arabia5_hr",
+   2200,
+   2600,
+   0.08
+  ],
+  [
+   "mideast6",
+   5000,
+   5400,
+   0.08
+  ],
+  [
+   "hormuz8_hr",
+   13300,
+   16500,
+   0.08
+  ],
+  [
+   "hormuz10_hr",
+   33500,
+   36500,
+   0.08
+  ],
+  [
+   "hormuz11_hr",
+   75000,
+   90000,
+   0.08
+  ]
+ ],
+ "blurs": [],
+ "episode": {
+  "music": {
+   "file": "/workspace/next6/bgm/loop75-b.wav",
+   "start": 0.0,
+   "tempo": 1.0,
+   "db": -15,
+   "duck": -4,
+   "mixer": "v2",
+   "seed": 35,
+   "beat_snap": false
+  },
+  "auto_sfx": true,
+  "extra_sfx": [
+   [
+    "w:L08:7",
+    "ding",
+    -4
+   ]
+  ],
+  "vign": 0.22,
+  "auto_flash": false,
+  "build_dir": "build_ggt",
+  "globe": []
+ },
+ "thumb": {
+  "text": [
+   "39 KM GAP",
+   "20% OF OIL"
+  ],
+  "hero": "Photoreal supertanker close-up in the Strait of Hormuz outbound lane (wake, sea)",
+  "t": "a:L04+1.0",
+  "view": [
+   54.6,
+   25.6,
+   1100.0
+  ],
+  "label": "Hormuz",
+  "why": "title: Why 20% of the World's Oil Squeezes Through This 39 km Gap"
+ }
+}

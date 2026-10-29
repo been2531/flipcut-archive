@@ -436,5 +436,40 @@
   "tts": "Kyiv",
   "tested": true,
   "note": "phonetic respelling for Kyiv"
+ },
+ "Kuwait": {
+  "tts": "Kuwait",
+  "heard": "Kuwait",
+  "tested": "2026-10-29",
+  "bad": null,
+  "note": "hormuz-chokepoint TTS take 0 WER 0 (Whisper heard it verbatim)"
+ },
+ "Iraq": {
+  "tts": "Iraq",
+  "heard": "Iraq",
+  "tested": "2026-10-29",
+  "bad": null,
+  "note": "hormuz-chokepoint TTS take 0 WER 0 (Whisper heard it verbatim)"
+ },
+ "Qatar": {
+  "tts": "Qatar",
+  "heard": "Qatar",
+  "tested": "2026-10-29",
+  "bad": null,
+  "note": "hormuz-chokepoint TTS take 0 WER 0 (Whisper heard it verbatim)"
+ },
+ "Emirati": {
+  "tts": "Emirati",
+  "heard": "Emirati",
+  "tested": "2026-10-29",
+  "bad": null,
+  "note": "hormuz-chokepoint TTS take 0 WER 0 (Whisper heard it verbatim)"
+ },
+ "Saudi": {
+  "tts": "Saudi",
+  "heard": "Saudi",
+  "tested": "2026-10-29",
+  "bad": null,
+  "note": "hormuz-chokepoint TTS take 0 WER 0 (Whisper heard it verbatim)"
  }
 }

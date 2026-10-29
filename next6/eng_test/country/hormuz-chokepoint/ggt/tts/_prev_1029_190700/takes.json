@@ -1,0 +1,51 @@
+{
+ "L01": {
+  "hash": "83e9f2887f",
+  "wer": 0.0,
+  "heard": "Why does one fifth of the world's oil squeeze through a gap just 39 kilometers wide?",
+  "take": 0
+ },
+ "L02": {
+  "hash": "777305e101",
+  "wer": 0.0,
+  "heard": "This is the Strait of Hormuz, the only sea door out of the Persian Gulf.",
+  "take": 0,
+  "respelling": "Strait of Hor-mooz"
+ },
+ "L03": {
+  "hash": "2e4ae34901",
+  "wer": 0.0,
+  "heard": "Every day, about 20 million barrels of oil sail through, the cargo of 10 giant supertankers.",
+  "take": 0
+ },
+ "L04": {
+  "hash": "230c6114dc",
+  "wer": 0.0,
+  "heard": "But tankers can't use the whole strait.  Traffic squeezes into two lanes just three kilometers wide.",
+  "take": 0
+ },
+ "L05": {
+  "hash": "9ae151029c",
+  "wer": 0.0,
+  "heard": "Those lanes hug the tip of Oman, right across from Iran's islands and its navy base.",
+  "take": 1
+ },
+ "L06": {
+  "hash": "0653d37ada",
+  "wer": 0.0,
+  "heard": "And there's no way around.  Kuwait, Iraq and Qatar have no other sea route at all.",
+  "take": 0
+ },
+ "L07": {
+  "hash": "65e9ed4a6c",
+  "wer": 0.0,
+  "heard": "Saudi and Emirati pipelines can bypass the strait,  but they carry only a few million barrels a day.",
+  "take": 0
+ },
+ "L08": {
+  "hash": "3d0990fac7",
+  "wer": 0.0,
+  "heard": "39 kilometers of water, and the world's economy rides on every tanker passing through.",
+  "take": 0
+ }
+}
