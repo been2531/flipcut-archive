@@ -70,25 +70,39 @@ class Pipeline:
             note += f" ({len(S['actors'])} actors)"
         s.done("spec", key, time.time() - t, note=note)
     def st_tts(s):
-        """text-hash cache: only lines whose text (+pronunciation override) changed are re-synthesised."""
+        """SAFE text-hash cache. Lines with NO audio are synthesised. Existing (approved) takes are NEVER re-voiced
+        automatically: a text/hash mismatch only warns. Re-voice explicitly with --force tts (all stale) or --force tts:L03."""
         t = time.time(); lines = json.load(open(f"{s.HERE}/lines.json"))
         PR = json.load(open(f"{TPL}/pronunciations.json")) if os.path.exists(f"{TPL}/pronunciations.json") else {}
-        import re
         info = json.load(open(f"{s.HERE}/tts/takes.json")) if os.path.exists(f"{s.HERE}/tts/takes.json") else {}
-        stale = []
+        missing, drift = [], []
         for k, txt in lines.items():
             used = None
             for pn, pe in PR.items():
                 if isinstance(pe, dict) and pe.get("tts") and pn.lower() in txt.lower() and pe["tts"] != pn: used = pe["tts"]
             h = hashlib.md5((txt + "|" + str(used)).encode()).hexdigest()[:10]
-            if info.get(k, {}).get("hash") != h or not os.path.exists(f"{s.HERE}/tts/{k}_c.wav"): stale.append(k)
+            if not os.path.exists(f"{s.HERE}/tts/{k}_c.wav"): missing.append(k)
+            elif info.get(k, {}).get("hash") != h: drift.append(k)
+        forced = [f for f in s.o["force"] if f == "tts" or f.startswith("tts:")]
+        redo = list(missing)
+        if "tts" in forced: redo += [k for k in drift if not info.get(k, {}).get("pinned")] + [k for k in drift if info.get(k, {}).get("pinned")]
+        redo += [f.split(":", 1)[1] for f in forced if ":" in f]
+        redo = [k for k in dict.fromkeys(redo) if k in lines]
+        if drift and not redo: print(f"[tts      ] WARN text changed since synthesis for {drift}; keeping existing approved takes (use --force tts:<L> to re-voice)", flush=True)
         key = H(lines, fsig(*[f"{s.HERE}/tts/{k}_c.wav" for k in lines]))
-        if not stale and s.cached("tts", key): return s.skip("tts")
-        if stale:
-            print(f"[tts      ] synthesising {stale} (best-of-5 Supertonic + Whisper WER)", flush=True)
-            subprocess.run([PY_KOKORO, f"{ROOT}/tools/takes_nolock.py", s.HERE, f"{s.HERE}/lines.json"], check=True, cwd=s.HERE)
-            key = H(lines, fsig(*[f"{s.HERE}/tts/{k}_c.wav" for k in lines]))
-        s.done("tts", key, time.time() - t, note=f"{len(lines)} lines, {len(stale)} re-synthesised")
+        if not redo and s.cached("tts", key): return s.skip("tts")
+        if redo:
+            print(f"[tts      ] synthesising {redo} (best-of-5 Supertonic + Whisper WER)", flush=True)
+            bk = f"{s.HERE}/tts/_prev_{time.strftime('%m%d_%H%M%S')}"; os.makedirs(bk, exist_ok=True)
+            for f in os.listdir(f"{s.HERE}/tts"):
+                if f.endswith((".wav", ".json")): shutil.copy2(f"{s.HERE}/tts/{f}", bk)
+            for k in redo:   # takes_nolock re-voices any hash mismatch it is given -> give it only `redo`, and drop their hash
+                info.pop(k, None)
+            json.dump(info, open(f"{s.HERE}/tts/takes.json", "w"), indent=1)
+            sub = f"{s.HERE}/tts/_redo_lines.json"; json.dump({k: lines[k] for k in redo}, open(sub, "w"), indent=1)
+            subprocess.run([PY_KOKORO, f"{ROOT}/tools/takes_nolock.py", s.HERE, sub], check=True, cwd=s.HERE)
+            os.remove(sub); key = H(lines, fsig(*[f"{s.HERE}/tts/{k}_c.wav" for k in lines]))
+        s.done("tts", key, time.time() - t, note=f"{len(lines)} lines, re-voiced={redo}, text-drift kept={[k for k in drift if k not in redo]}")
     def st_maps(s):
         """mosaics must exist; graded + feathered layers are cached as raw .npy (mapr3 LCACHE) keyed by layer/grade/mtime."""
         t = time.time(); ns = s.load_ns(); import mapr3 as M
