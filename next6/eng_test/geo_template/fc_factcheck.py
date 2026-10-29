@@ -34,6 +34,9 @@ _TEENS = {"thirteen": 13, "fourteen": 14, "sixteen": 16, "seventeen": 17, "eight
 def _phrase_val(ws):
     """spoken number phrase -> value: 'sixteen hundred seventy' 1670, 'hundred and two' 102, 'thirty nine' 39, 'seven thousand' 7000."""
     tot = cur = 0
+    TENS = ("ten", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety")
+    if len(ws) >= 2 and ws[0] in TENS + tuple(_TEENS) and ws[1] in TENS + tuple(_TEENS) + ("oh",):   # spoken year: 'twenty twenty-six' 2026, 'nineteen eighty' 1980
+        return _phrase_val(ws[:1]) * 100 + _phrase_val(ws[1:])
     for w in ws:
         v = _TEENS.get(w, _NW.get(w))
         if w in ("hundred",): cur = max(cur, 1) * 100

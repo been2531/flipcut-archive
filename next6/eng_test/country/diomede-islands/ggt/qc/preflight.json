@@ -1,16 +1,16 @@
 {
  "plan": {
-  "total": 42.138,
+  "total": 43.298,
   "first_word": 0.0,
-  "wpm": 154,
-  "tail": 2.0,
+  "wpm": 155,
+  "tail": 1.6,
   "lines": 8,
-  "words": 103
+  "words": 108
  },
  "camera": {
-  "longest_still_s": 17.4,
-  "still_end_t": 26.13,
-  "moving_frac": 0.089,
+  "longest_still_s": 17.7,
+  "still_end_t": 26.43,
+  "moving_frac": 0.088,
   "closest_km": 16.2,
   "widest_km": 430.0,
   "max_zoom_v": 7.94,
@@ -24,6 +24,18 @@
   "hold_zoom_fails": [],
   "wide_viewport_fails": [],
   "glide_fails": [],
+  "smooth": {
+   "max_zoom_v": 7.94,
+   "max_pan_v": 0.25,
+   "max_zoom_a": 31.06,
+   "max_pan_a": 0.82,
+   "fails": [
+    "zoom 7.94/s @ 8.3s (> 2.6)",
+    "zoom snap 31.06/s^2 @ 8.1s (> 7.0)",
+    "move 7.94-8.84s lasts 0.90s (< 1.3)",
+    "move 26.34-27.50s lasts 1.16s (< 1.3)"
+   ]
+  },
   "cover_ok": [
    "bering10_hr",
    "bering7_hr",
@@ -60,8 +72,8 @@
   "end_t": 0
  },
  "deep_ocean_still": {
-  "longest_s": 0.2,
-  "end_t": 35.9
+  "longest_s": 0.3,
+  "end_t": 37.1
  },
  "opening": [
   [
@@ -93,10 +105,10 @@
   ]
  ],
  "layout": {
-  "frames": 421,
+  "frames": 432,
   "layout_flags": 0,
-  "icon_share": 0.465,
-  "icon_secs": "................xxxxxxxxxxxxxxxxxxxx.......",
+  "icon_share": 0.477,
+  "icon_secs": "................xxxxxxxxxxxxxxxxxxxxx.......",
   "groups_per_10s": [
    0,
    0,
@@ -128,17 +140,58 @@
     11.52
    ],
    [
-    "Russian base",
-    14.61,
-    17.38
+    "Border post",
+    14.47,
+    17.01
    ],
    [
     "BERING STRAIT",
-    40.89,
-    43.14
+    42.05,
+    44.3
    ]
   ]
  },
+ "layout_icon_only_share": 0.0,
+ "hero_size": {},
+ "land_only": {
+  "max_land": 0.3,
+  "min_motion": 0.0,
+  "worst": null
+ },
+ "static_elements": {},
+ "safe_area": {},
+ "short_pops": {},
+ "rider_speed": [],
+ "staging": {
+  "shots": [],
+  "warnings": [],
+  "compared": [
+   "kourou-rocket",
+   "hormuz-chokepoint"
+  ]
+ },
+ "vo_noun_match": [
+  [
+   4.76,
+   "islands",
+   "island",
+   []
+  ],
+  [
+   7.64,
+   "strait",
+   "strait",
+   []
+  ],
+  [
+   37.43,
+   "islands",
+   "island",
+   []
+  ]
+ ],
+ "hero_photoreal": {},
+ "ending_endpoints_out": [],
  "icon_words": [],
  "icon_families": [],
  "thumb": {
@@ -161,10 +214,54 @@
  },
  "font_floor": {
   "min_px": 54,
-  "below_34px": []
+  "below_36px": []
  },
  "polygon_box_fails": [],
  "diagram_reticle_ban_fails": [],
+ "no_2d_scanned_modules": [
+  "fc_actors",
+  "fc_arctic",
+  "fc_assets",
+  "fc_factcheck",
+  "fc_geo",
+  "fc_hero",
+  "fc_post",
+  "fc_render",
+  "fc_seamatch",
+  "fc_spec",
+  "ggt_cinema_skills",
+  "ggt_fx",
+  "ggt_sprites",
+  "weather_fx"
+ ],
+ "no_2d_legacy_exempt": [
+  "cinema_fx",
+  "cloud_qc",
+  "ggt_kit",
+  "ggt_kit2",
+  "ggt_motion",
+  "gt",
+  "icons_hf",
+  "opening_sig",
+  "preflight",
+  "props",
+  "qc_kit",
+  "svg_art"
+ ],
+ "no_2d_procedural_art_fails": [
+  "ep_ggt.py:FootprintsFX:L210:drawLine",
+  "ep_ggt.py:BorderLineFX:L228:drawLine",
+  "ep_ggt.py:BorderLineFX:L229:drawLine",
+  "ep_ggt.py:BorderLineFX:L230:drawLine",
+  "ep_ggt.py:BorderLineFX:L233:drawLine",
+  "ep_ggt.py:BorderLineFX:L234:drawLine",
+  "ep_ggt.py:BorderLineFX:L235:drawLine",
+  "ep_ggt.py:BorderLineFX:L237:drawCircle",
+  "ep_ggt.py:VillagePhotoFX:L270:drawLine",
+  "ep_ggt.py:VillagePhotoFX:L270:drawLine",
+  "ep_ggt.py:VillagePhotoFX:L271:drawCircle",
+  "ep_ggt.py:VillagePhotoFX:L271:drawCircle"
+ ],
  "tofu_emoji_fails": [],
  "rect_photo_count": 1,
  "rect_photos": [
@@ -176,12 +273,58 @@
  "semantics": {
   "declared": 7,
   "kinds": {
-   "number": 1,
+   "badge": 0,
    "graphic": 0,
    "prop": 0,
-   "label": 6,
-   "badge": 0
+   "number": 1,
+   "label": 6
   }
  },
- "fails": []
+ "lessons": {
+  "enforced": [
+   "L001:no-2d-procedural-art",
+   "L002:no-tofu-emoji",
+   "L003:subtitle-safe-zone",
+   "L004:box-occlusion",
+   "L004b:camera-pan-zoom-box",
+   "L005:naro-pacing",
+   "L006:no-photo-spam",
+   "L007:polygon-box-ban",
+   "L008:font-size-floor",
+   "L009:living-motion",
+   "L010:static-element",
+   "L010b:ending-endpoints",
+   "L011:land-only",
+   "L012:hero-size",
+   "L014:icon-share",
+   "L015:flat-vector",
+   "L021:vo-noun-match",
+   "L022:hero-photoreal",
+   "L024:camera-smooth",
+   "L025:hero-size",
+   "L026:short-pop",
+   "L027:rider-speed",
+   "L031:factcheck",
+   "L032:staging-repeat",
+   "L033:safe-area-clip"
+  ],
+  "review_or_actor": [
+   "L013:actor:fc_actors.HeroShipFX/HeroLaunchFX/SpeedPinsFX/HurricaneBeltFX/SeaSurfaceFX",
+   "L016:review:thumb-frame0",
+   "L017:review:polish-iterations",
+   "L018:actor:fc_spec.hero-lib",
+   "L019:review:ledger-updated",
+   "L020:actor:flipcut.st_tts",
+   "L023:review:hero-readability-and-ocean-blend",
+   "L028:actor:fc_actors.HeroShipFX/coupled_wake",
+   "L029:actor:fc_render/fc_actors perf",
+   "L030:actor:fc_seamatch"
+  ],
+  "missing_gate": []
+ },
+ "fails": [
+  "[camera-smooth] [camera-smooth] 4: ['zoom 7.94/s @ 8.3s (> 2.6)', 'zoom snap 31.06/s^2 @ 8.1s (> 7.0)', 'move 7.94-8.84s lasts 0.90s (< 1.3)', 'move 26.34-27.50s lasts 1.16s (< 1.3)'] (lesson t686u)",
+  "[vo-noun] [vo-noun-match] VO names something not on screen: ['islands@4.76s', 'strait@7.64s', 'islands@37.43s'] - show it in that beat or declare \"shows\" on the actor that does (lesson L021)",
+  "[quality] [no-2d-procedural-art] banned 2D procedural shapes/lines/circles detected: ['ep_ggt.py:FootprintsFX:L210:drawLine', 'ep_ggt.py:BorderLineFX:L228:drawLine', 'ep_ggt.py:BorderLineFX:L229:drawLine', 'ep_ggt.py:BorderLineFX:L230:drawLine', 'ep_ggt.py:BorderLineFX:L233:drawLine', 'ep_ggt.py:BorderLineFX:L234:drawLine', 'ep_ggt.py:BorderLineFX:L235:drawLine', 'ep_ggt.py:BorderLineFX:L237:drawCircle'] \u2014 use 3D shaded assets + FBM shader textures + ocean pixel displacement (lesson aw)"
+ ]
 }

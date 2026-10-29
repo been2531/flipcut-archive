@@ -1,0 +1,51 @@
+{
+ "L02": {
+  "hash": "777305e101",
+  "wer": 0.0,
+  "heard": "This is the Strait of Hormuz, the only sea door out of the Persian Gulf.",
+  "take": 0,
+  "respelling": "Strait of Hor-mooz"
+ },
+ "L06": {
+  "hash": "0653d37ada",
+  "wer": 0.0,
+  "heard": "And there's no way around.  Kuwait, Iraq and Qatar have no other sea route at all.",
+  "take": 0
+ },
+ "L08": {
+  "hash": "3d0990fac7",
+  "wer": 0.0,
+  "heard": "39 kilometers of water, and the world's economy rides on every tanker passing through.",
+  "take": 0
+ },
+ "L05": {
+  "hash": "7bb1c75e64",
+  "wer": 0.0,
+  "heard": "Those lanes hug Oman's tip right across from Iran's islands and navy base.",
+  "take": 0
+ },
+ "L04": {
+  "hash": "26b9f9a1ba",
+  "wer": 0.0,
+  "heard": "But tankers can't use the whole strait, just two lanes, each three kilometers wide.",
+  "take": 1
+ },
+ "L07": {
+  "hash": "e53384e729",
+  "wer": 0.0,
+  "heard": "Saudi and Emirati pipelines can bypass it, but only for a fraction of that flow.",
+  "take": 0
+ },
+ "L01": {
+  "hash": "15a7ba4e05",
+  "wer": 0.07142857142857142,
+  "heard": "For the 2026 war, one fifth of the world's oil squeezed through a gap just 39 kilometers wide.",
+  "take": 4
+ },
+ "L03": {
+  "hash": "f437dc26c4",
+  "wer": 0.1,
+  "heard": "Before the war, 20 million barrels a day passed through, 10 supertankers worth.",
+  "take": 0
+ }
+}

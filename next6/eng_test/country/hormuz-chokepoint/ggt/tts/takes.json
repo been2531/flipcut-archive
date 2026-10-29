@@ -1,10 +1,4 @@
 {
- "L01": {
-  "hash": "83e9f2887f",
-  "wer": 0.0,
-  "heard": "Why does one fifth of the world's oil squeeze through a gap just 39 kilometers wide?",
-  "take": 0
- },
  "L02": {
   "hash": "777305e101",
   "wer": 0.0,
@@ -24,12 +18,6 @@
   "heard": "39 kilometers of water, and the world's economy rides on every tanker passing through.",
   "take": 0
  },
- "L03": {
-  "hash": "8cc220fd7b",
-  "wer": 0.1111111111111111,
-  "heard": "Every day, 20 million barrels of oil pass through, 10 supertankers worth.",
-  "take": 0
- },
  "L05": {
   "hash": "7bb1c75e64",
   "wer": 0.0,
@@ -43,9 +31,21 @@
   "take": 1
  },
  "L07": {
-  "hash": "d5a9953433",
+  "hash": "e53384e729",
   "wer": 0.0,
-  "heard": "Saudi and Emirati pipelines bypass it, but carry only a few million barrels a day.",
+  "heard": "Saudi and Emirati pipelines can bypass it, but only for a fraction of that flow.",
+  "take": 0
+ },
+ "L03": {
+  "hash": "f437dc26c4",
+  "wer": 0.1,
+  "heard": "Before the war, 20 million barrels a day passed through, 10 supertankers worth.",
+  "take": 0
+ },
+ "L01": {
+  "hash": "5ea1fbcd0f",
+  "wer": 0.0,
+  "heard": "Before the 2026 war, one fifth of the world's oil squeezed through a gap just 39 kilometers wide.",
   "take": 0
  }
 }

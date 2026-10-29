@@ -1,0 +1,187 @@
+{
+ "plan": {
+  "total": 42.138,
+  "first_word": 0.0,
+  "wpm": 154,
+  "tail": 2.0,
+  "lines": 8,
+  "words": 103
+ },
+ "camera": {
+  "longest_still_s": 17.4,
+  "still_end_t": 26.13,
+  "moving_frac": 0.089,
+  "closest_km": 16.2,
+  "widest_km": 430.0,
+  "max_zoom_v": 7.94,
+  "loop_view_diff": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "layer_gaps": 0,
+  "gap_t": [],
+  "hold_zoom_fails": [],
+  "wide_viewport_fails": [],
+  "glide_fails": [],
+  "cover_ok": [
+   "bering10_hr",
+   "bering7_hr",
+   "diom13_fx"
+  ],
+  "partial_plate_edges": 0,
+  "ballistic_fails": []
+ },
+ "living_motion_fails": [],
+ "pill_fit_fails": [],
+ "clouds": {
+  "world4": 20.14,
+  "bering7_hr": 0.0,
+  "bering10_hr": 0.0
+ },
+ "sharpness": {
+  "diom13_fx": {
+   "z": 13,
+   "lap_var_p85": 1.1,
+   "edge_grad_p85": 0.07
+  }
+ },
+ "weather_fx": [],
+ "track": "geo",
+ "key_px": {
+  "VillagePhotoFX#village": 360.0,
+  "SeaIceFX#sea_ice": 600.0,
+  "FootprintsFX#steps": 135.0,
+  "NoEntryFX#noentry": 145.0,
+  "BorderLineFX#border": 900.0
+ },
+ "empty_beat": {
+  "longest_s": 0,
+  "end_t": 0
+ },
+ "deep_ocean_still": {
+  "longest_s": 0.2,
+  "end_t": 35.9
+ },
+ "opening": [
+  [
+   "nvidia-story",
+   {
+    "center": 3.665,
+    "logk": 1.855,
+    "same_zoom": true,
+    "pan_diff": 180.0
+   }
+  ],
+  [
+   "ai-story",
+   {
+    "center": 5.724,
+    "logk": 1.568,
+    "same_zoom": true,
+    "pan_diff": 180.0
+   }
+  ],
+  [
+   "unabomber-mystery",
+   {
+    "center": 4.648,
+    "logk": 1.508,
+    "same_zoom": true,
+    "pan_diff": 180.0
+   }
+  ]
+ ],
+ "layout": {
+  "frames": 421,
+  "layout_flags": 0,
+  "icon_share": 0.465,
+  "icon_secs": "................xxxxxxxxxxxxxxxxxxxx.......",
+  "groups_per_10s": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "max_props": 0,
+  "d_on_median": 0.04,
+  "labels": [
+   [
+    "BERING STRAIT",
+    -1.0,
+    1.4
+   ],
+   [
+    "Two tiny islands",
+    4.49,
+    5.29
+   ],
+   [
+    "Big Diomede",
+    8.98,
+    11.52
+   ],
+   [
+    "Little Diomede",
+    10.24,
+    11.52
+   ],
+   [
+    "Russian base",
+    14.61,
+    17.38
+   ],
+   [
+    "BERING STRAIT",
+    40.89,
+    43.14
+   ]
+  ]
+ },
+ "icon_words": [],
+ "icon_families": [],
+ "thumb": {
+  "plan": {
+   "text": [
+    "US TO RUSSIA",
+    "3.8 KM APART"
+   ],
+   "hero": "the two real Diomede islands with the 3.8 km caliper and the Date Line between them",
+   "t": null,
+   "view": [
+    -168.982,
+    65.76,
+    22.0
+   ],
+   "label": "Diomede Islands",
+   "why": "title: Why the US and Russia Are Only 3.8 km Apart at These Two Tiny Islands"
+  },
+  "file": "/workspace/next6/eng_test/country/diomede-islands/thumb/thumb_diomede-islands.jpg"
+ },
+ "font_floor": {
+  "min_px": 54,
+  "below_34px": []
+ },
+ "polygon_box_fails": [],
+ "diagram_reticle_ban_fails": [],
+ "tofu_emoji_fails": [],
+ "rect_photo_count": 1,
+ "rect_photos": [
+  "little_diomede_village.jpg"
+ ],
+ "subtitle_zone_fails": [],
+ "box_occlusion_fails": [],
+ "camera_pan_zoom_box_fails": [],
+ "semantics": {
+  "declared": 7,
+  "kinds": {
+   "number": 1,
+   "graphic": 0,
+   "prop": 0,
+   "label": 6,
+   "badge": 0
+  }
+ },
+ "fails": []
+}

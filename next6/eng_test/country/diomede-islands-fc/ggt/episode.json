@@ -1,0 +1,2128 @@
+{
+ "slug": "diomede-islands-fc",
+ "version": "v2.0 (2026-10-30): flipcut port + photoreal sea, photoreal freezing pack ice, photoreal walker, glowing date line with split light, photoreal tear-off calendars; evergreen 'almost a day' fix",
+ "track": "geo",
+ "country": "USA",
+ "direct_open": true,
+ "length_why": "42s Naro pacing: wide Bering Strait -> slow dive to the two islands -> ice / walker / border -> date line + calendars -> pull-back loop",
+ "opening_style": {
+  "flag": "opens over the 82 km Bering Strait with Chukotka (red) and Alaska (blue) and a glowing outline on the two tiny Diomede islands",
+  "focus": "Big Diomede (Russia) vs Little Diomede (USA), 3.8 km apart, frozen sea between, border + International Date Line on the same meridian",
+  "camera": "U0 430 km strait -> slow eased dive to 17 km islands -> gentle push for the ice -> reframe on the date line -> slow pull-back to U0"
+ },
+ "grade": {
+  "lut": [
+   "ggt2",
+   "ggt",
+   "/workspace/next6/eng_test/research1021/replica/fit/lut_ggt2.json"
+  ],
+  "name": "ggt2",
+  "preclean": {
+   "chroma": 4.0,
+   "sea": 0.008,
+   "sea_px": 40,
+   "dither": 0.5,
+   "land_destripe": 0.85,
+   "land_src": "bmng",
+   "land_match": 1.0,
+   "land_detail": 1.0
+  },
+  "sea_match": {
+   "target": [
+    16,
+    72,
+    92
+   ],
+   "layers": {
+    "world4": 0.5,
+    "bering7_hr": 0.9,
+    "bering10_hr": 1.0,
+    "diom13_fx": 1.0
+   }
+  }
+ },
+ "captions_style": "ggt",
+ "tlk": {
+  "gaps": {},
+  "default_gap": 0.05,
+  "head": 0.0,
+  "tail": 1.3
+ },
+ "lead": -0.08,
+ "roll_shapes": [],
+ "points": {
+  "DIOM_C": [
+   -168.985,
+   65.762
+  ],
+  "RUS_CAPE": [
+   -169.65,
+   66.01
+  ],
+  "AK_CAPE": [
+   -168.1,
+   65.63
+  ],
+  "BIG_GAP": [
+   -169.01082,
+   65.7839
+  ],
+  "LIT_GAP": [
+   -168.94791,
+   65.76077
+  ],
+  "VILLAGE": [
+   -168.95,
+   65.757
+  ],
+  "BIG_C": [
+   -169.058,
+   65.782
+  ],
+  "LIT_C": [
+   -168.925,
+   65.754
+  ],
+  "POST": [
+   -169.035,
+   65.793
+  ],
+  "BIG_LBL": [
+   -169.055,
+   65.795
+  ],
+  "LIT_LBL": [
+   -168.922,
+   65.766
+  ],
+  "DIOM_RINGS": [
+   [
+    [
+     -169.01082,
+     65.7839
+    ],
+    [
+     -169.01499,
+     65.78207
+    ],
+    [
+     -169.02058,
+     65.78061
+    ],
+    [
+     -169.02513,
+     65.77937
+    ],
+    [
+     -169.02812,
+     65.77819
+    ],
+    [
+     -169.0299,
+     65.77689
+    ],
+    [
+     -169.03087,
+     65.7754
+    ],
+    [
+     -169.03162,
+     65.77371
+    ],
+    [
+     -169.03235,
+     65.77177
+    ],
+    [
+     -169.03336,
+     65.76964
+    ],
+    [
+     -169.03513,
+     65.76749
+    ],
+    [
+     -169.03726,
+     65.76495
+    ],
+    [
+     -169.03963,
+     65.76174
+    ],
+    [
+     -169.04286,
+     65.75794
+    ],
+    [
+     -169.04751,
+     65.754
+    ],
+    [
+     -169.05393,
+     65.75077
+    ],
+    [
+     -169.06192,
+     65.74801
+    ],
+    [
+     -169.07099,
+     65.7457
+    ],
+    [
+     -169.0804,
+     65.74507
+    ],
+    [
+     -169.08911,
+     65.74641
+    ],
+    [
+     -169.09627,
+     65.74918
+    ],
+    [
+     -169.10204,
+     65.75258
+    ],
+    [
+     -169.10767,
+     65.75548
+    ],
+    [
+     -169.11341,
+     65.7579
+    ],
+    [
+     -169.11758,
+     65.76076
+    ],
+    [
+     -169.1173,
+     65.76482
+    ],
+    [
+     -169.11297,
+     65.7695
+    ],
+    [
+     -169.10878,
+     65.77335
+    ],
+    [
+     -169.1062,
+     65.77617
+    ],
+    [
+     -169.10481,
+     65.77843
+    ],
+    [
+     -169.10408,
+     65.78036
+    ],
+    [
+     -169.1034,
+     65.78214
+    ],
+    [
+     -169.10255,
+     65.78383
+    ],
+    [
+     -169.10156,
+     65.78545
+    ],
+    [
+     -169.10072,
+     65.78704
+    ],
+    [
+     -169.10026,
+     65.78869
+    ],
+    [
+     -169.10037,
+     65.79049
+    ],
+    [
+     -169.10046,
+     65.79243
+    ],
+    [
+     -169.09999,
+     65.79443
+    ],
+    [
+     -169.0991,
+     65.79655
+    ],
+    [
+     -169.0981,
+     65.79893
+    ],
+    [
+     -169.09682,
+     65.80159
+    ],
+    [
+     -169.09514,
+     65.80465
+    ],
+    [
+     -169.09285,
+     65.80811
+    ],
+    [
+     -169.08964,
+     65.81208
+    ],
+    [
+     -169.08491,
+     65.81576
+    ],
+    [
+     -169.07797,
+     65.81769
+    ],
+    [
+     -169.06985,
+     65.81807
+    ],
+    [
+     -169.06176,
+     65.81726
+    ],
+    [
+     -169.05403,
+     65.81581
+    ],
+    [
+     -169.04656,
+     65.81481
+    ],
+    [
+     -169.03893,
+     65.81436
+    ],
+    [
+     -169.03114,
+     65.81391
+    ],
+    [
+     -169.0235,
+     65.81302
+    ],
+    [
+     -169.01561,
+     65.81196
+    ],
+    [
+     -169.0078,
+     65.81067
+    ],
+    [
+     -169.00238,
+     65.80821
+    ],
+    [
+     -168.99974,
+     65.80477
+    ],
+    [
+     -168.99903,
+     65.80112
+    ],
+    [
+     -169.00062,
+     65.79738
+    ],
+    [
+     -169.00379,
+     65.79381
+    ],
+    [
+     -169.00646,
+     65.79079
+    ],
+    [
+     -169.00791,
+     65.78827
+    ],
+    [
+     -169.00896,
+     65.78601
+    ],
+    [
+     -169.01082,
+     65.7839
+    ]
+   ],
+   [
+    [
+     -168.90256,
+     65.75389
+    ],
+    [
+     -168.90134,
+     65.753
+    ],
+    [
+     -168.90061,
+     65.75208
+    ],
+    [
+     -168.9004,
+     65.75108
+    ],
+    [
+     -168.89973,
+     65.74992
+    ],
+    [
+     -168.89893,
+     65.7486
+    ],
+    [
+     -168.89834,
+     65.74711
+    ],
+    [
+     -168.89766,
+     65.74531
+    ],
+    [
+     -168.89755,
+     65.74343
+    ],
+    [
+     -168.89908,
+     65.74198
+    ],
+    [
+     -168.90199,
+     65.7411
+    ],
+    [
+     -168.9053,
+     65.74041
+    ],
+    [
+     -168.90868,
+     65.73987
+    ],
+    [
+     -168.91235,
+     65.73979
+    ],
+    [
+     -168.91606,
+     65.73997
+    ],
+    [
+     -168.91952,
+     65.74019
+    ],
+    [
+     -168.92284,
+     65.74045
+    ],
+    [
+     -168.92605,
+     65.74062
+    ],
+    [
+     -168.92913,
+     65.74092
+    ],
+    [
+     -168.93204,
+     65.74144
+    ],
+    [
+     -168.93476,
+     65.74207
+    ],
+    [
+     -168.93728,
+     65.74281
+    ],
+    [
+     -168.93957,
+     65.74362
+    ],
+    [
+     -168.94161,
+     65.74451
+    ],
+    [
+     -168.94338,
+     65.74546
+    ],
+    [
+     -168.94467,
+     65.74653
+    ],
+    [
+     -168.94545,
+     65.74769
+    ],
+    [
+     -168.94613,
+     65.74878
+    ],
+    [
+     -168.94701,
+     65.7498
+    ],
+    [
+     -168.94787,
+     65.75079
+    ],
+    [
+     -168.9485,
+     65.75181
+    ],
+    [
+     -168.94914,
+     65.75286
+    ],
+    [
+     -168.94979,
+     65.75392
+    ],
+    [
+     -168.95045,
+     65.75504
+    ],
+    [
+     -168.95159,
+     65.75629
+    ],
+    [
+     -168.95242,
+     65.75761
+    ],
+    [
+     -168.95166,
+     65.75879
+    ],
+    [
+     -168.94989,
+     65.75983
+    ],
+    [
+     -168.94791,
+     65.76077
+    ],
+    [
+     -168.94574,
+     65.7616
+    ],
+    [
+     -168.94359,
+     65.76242
+    ],
+    [
+     -168.94146,
+     65.76321
+    ],
+    [
+     -168.93915,
+     65.76391
+    ],
+    [
+     -168.93668,
+     65.76452
+    ],
+    [
+     -168.93416,
+     65.76513
+    ],
+    [
+     -168.93163,
+     65.76585
+    ],
+    [
+     -168.929,
+     65.76678
+    ],
+    [
+     -168.9261,
+     65.76772
+    ],
+    [
+     -168.92284,
+     65.76823
+    ],
+    [
+     -168.91937,
+     65.76837
+    ],
+    [
+     -168.91575,
+     65.76848
+    ],
+    [
+     -168.91179,
+     65.76874
+    ],
+    [
+     -168.90775,
+     65.76883
+    ],
+    [
+     -168.90449,
+     65.76808
+    ],
+    [
+     -168.9031,
+     65.76623
+    ],
+    [
+     -168.90328,
+     65.76386
+    ],
+    [
+     -168.90354,
+     65.76192
+    ],
+    [
+     -168.90355,
+     65.76047
+    ],
+    [
+     -168.90383,
+     65.75918
+    ],
+    [
+     -168.90429,
+     65.75802
+    ],
+    [
+     -168.90461,
+     65.75703
+    ],
+    [
+     -168.90471,
+     65.75618
+    ],
+    [
+     -168.90424,
+     65.75541
+    ],
+    [
+     -168.90344,
+     65.75468
+    ],
+    [
+     -168.90256,
+     65.75389
+    ]
+   ]
+  ]
+ },
+ "rings": {
+  "CHUKOTKA": {
+   "iso": "RUS",
+   "lon": [
+    -180.0,
+    -165.5
+   ],
+   "lat": [
+    64.0,
+    70.0
+   ]
+  },
+  "ALASKA": {
+   "iso": "USA",
+   "lon": [
+    -169.0,
+    -129.0
+   ],
+   "lat": [
+    54.0,
+    72.0
+   ]
+  }
+ },
+ "splines": {
+  "GAP82": {
+   "pts": [
+    "@RUS_CAPE",
+    "@AK_CAPE"
+   ],
+   "n_seg": 4
+  },
+  "GAP38": {
+   "pts": [
+    "@BIG_GAP",
+    "@LIT_GAP"
+   ],
+   "n_seg": 4
+  },
+  "BORDER": {
+   "pts": [
+    [
+     -168.9769,
+     65.93
+    ],
+    [
+     -168.9769,
+     65.8
+    ],
+    [
+     -168.9769,
+     65.74
+    ],
+    [
+     -168.9769,
+     65.6
+    ]
+   ],
+   "n_seg": 6
+  }
+ },
+ "camera": {
+  "loop": true,
+  "views": {
+   "U0": [
+    -168.95,
+    65.76,
+    430.0
+   ]
+  },
+  "start": "U0",
+  "auto_hero": false,
+  "segs": [
+   [
+    0.0,
+    "a:L02+2.0",
+    [
+     -168.95,
+     65.76,
+     395.0
+    ],
+    "drift"
+   ],
+   [
+    "a:L02+2.0",
+    "a:L02+5.1",
+    [
+     -169.0,
+     65.765,
+     18.5
+    ],
+    "move"
+   ],
+   [
+    "a:L02+5.1",
+    "b:L03+0.04",
+    [
+     -169.0,
+     65.765,
+     17.2
+    ],
+    "drift"
+   ],
+   [
+    "b:L03+0.04",
+    "a:L04+1.9",
+    [
+     -168.985,
+     65.767,
+     15.0
+    ],
+    "move"
+   ],
+   [
+    "a:L04+1.9",
+    "b:L05+0.04",
+    [
+     -168.985,
+     65.767,
+     14.2
+    ],
+    "drift"
+   ],
+   [
+    "b:L05+0.04",
+    "a:L06+2.1",
+    [
+     -169.01,
+     65.768,
+     23.0
+    ],
+    "move"
+   ],
+   [
+    "a:L06+2.1",
+    "b:L07+0.04",
+    [
+     -169.01,
+     65.768,
+     21.5
+    ],
+    "drift"
+   ],
+   [
+    "b:L07+0.04",
+    "a:L08+2.9",
+    [
+     -168.95,
+     65.76,
+     410.0
+    ],
+    "move"
+   ],
+   [
+    "a:L08+2.9",
+    "TOT-1.6",
+    [
+     -168.95,
+     65.76,
+     400.0
+    ],
+    "drift"
+   ],
+   [
+    "TOT-1.6",
+    "TOT-0.08",
+    "U0",
+    "move"
+   ],
+   [
+    "TOT-0.08",
+    "TOT",
+    "U0",
+    "drift"
+   ]
+  ]
+ },
+ "actors": [
+  {
+   "beat": "all",
+   "type": "GS.DaylightClarityFX",
+   "t0": 0.0,
+   "t1": "TOT",
+   "kw": {
+    "alpha": 0.1,
+    "col": [
+     255,
+     188,
+     52
+    ],
+    "fi": 0.01,
+    "fo": 0.01,
+    "tag": "clarity"
+   }
+  },
+  {
+   "beat": "all",
+   "type": "SeaSurfaceFX",
+   "t0": 0.0,
+   "t1": "TOT",
+   "kw": {
+    "tag": "sea_wide",
+    "tile_km": 30.0,
+    "a": 0.62,
+    "photo": "ocean_photo_flat.jpg",
+    "glint": {
+     "file": "ocean_glint.png",
+     "x": 0.78,
+     "y": 0.2,
+     "r": 0.8,
+     "a": 0.55
+    },
+    "k_full": 160.0,
+    "k_max": 900.0,
+    "drift_kmps": [
+     0.3,
+     -0.15
+    ],
+    "mask_layer": "bering10_hr",
+    "match": [
+     16,
+     72,
+     92
+    ],
+    "match_k": 0.75
+   }
+  },
+  {
+   "beat": "all",
+   "type": "SeaSurfaceFX",
+   "t0": "a:L02+3.0",
+   "t1": "TOT",
+   "kw": {
+    "tag": "sea_close",
+    "tile_km": 4.0,
+    "a": 0.85,
+    "photo": "ocean_photo_flat.jpg",
+    "glint": {
+     "file": "ocean_glint.png",
+     "x": 0.72,
+     "y": 0.3,
+     "r": 0.7,
+     "a": 0.6
+    },
+    "k_full": 40.0,
+    "k_max": 140.0,
+    "drift_kmps": [
+     0.05,
+     -0.03
+    ],
+    "mask_layer": "diom13_fx",
+    "match": [
+     16,
+     72,
+     92
+    ],
+    "match_k": 0.7
+   }
+  },
+  {
+   "beat": "L01",
+   "type": "GS.StateFillFX",
+   "t0": 0.0,
+   "t1": "a:L02+2.4",
+   "args": [
+    [
+     "@CHUKOTKA"
+    ]
+   ],
+   "kw": {
+    "col": [
+     235,
+     65,
+     50
+    ],
+    "fill_a": 0.36,
+    "core": 5.0,
+    "glow": 18,
+    "stagger": 0.0,
+    "tag": "open_rus"
+   },
+   "shows": [
+    "russia"
+   ]
+  },
+  {
+   "beat": "L01",
+   "type": "GS.StateFillFX",
+   "t0": 0.0,
+   "t1": "a:L02+2.4",
+   "args": [
+    [
+     "@ALASKA"
+    ]
+   ],
+   "kw": {
+    "col": [
+     40,
+     110,
+     240
+    ],
+    "fill_a": 0.36,
+    "core": 5.0,
+    "glow": 18,
+    "stagger": 0.0,
+    "tag": "open_usa"
+   },
+   "shows": [
+    "america",
+    "alaska"
+   ]
+  },
+  {
+   "beat": "L01",
+   "type": "GM.CountryLabel",
+   "t0": -1.0,
+   "t1": 1.6,
+   "args": [
+    "BERING STRAIT",
+    [
+     "scr",
+     0.5,
+     0.235
+    ]
+   ],
+   "kw": {
+    "cap": 0.036,
+    "tilt": -4.0,
+    "arrow": {
+     "to": "@DIOM_C",
+     "off": [
+      0,
+      -14
+     ],
+     "bend": -0.26,
+     "w": 6,
+     "head": 22
+    }
+   }
+  },
+  {
+   "beat": "L01",
+   "type": "FX.HeroFocus",
+   "t0": "w:L01:12-0.2",
+   "t1": "a:L02+2.4",
+   "args": [
+    "@DIOM_RINGS"
+   ],
+   "kw": {
+    "dim": 0.0,
+    "ring": false,
+    "closed": true,
+    "col": [
+     255,
+     214,
+     40
+    ],
+    "core": 3.0,
+    "glow": 12,
+    "tag": "hook"
+   },
+   "shows": [
+    "island"
+   ]
+  },
+  {
+   "beat": "L01",
+   "type": "GM.CountryLabel",
+   "t0": "w:L01:12",
+   "t1": "b:L01-0.05",
+   "args": [
+    "Two tiny islands",
+    [
+     "scr",
+     0.37,
+     0.515
+    ]
+   ],
+   "kw": {
+    "cap": 0.028,
+    "tilt": -3.0,
+    "stagger": 0.03,
+    "word": [
+     "L01",
+     13
+    ],
+    "beat_end": "=b:L01",
+    "arrow": {
+     "to": "@DIOM_C",
+     "off": [
+      -6,
+      12
+     ],
+     "frm": [
+      60,
+      -40
+     ],
+     "bend": -0.3,
+     "w": 5,
+     "head": 18
+    }
+   }
+  },
+  {
+   "beat": "L02",
+   "type": "GM.CountryLabel",
+   "t0": "a:L02+0.2",
+   "t1": "a:L02+2.3",
+   "args": [
+    "BERING STRAIT",
+    [
+     "scr",
+     0.5,
+     0.235
+    ]
+   ],
+   "kw": {
+    "cap": 0.036,
+    "tilt": -4.0,
+    "arrow": {
+     "to": "@DIOM_C",
+     "off": [
+      0,
+      -14
+     ],
+     "bend": -0.26,
+     "w": 6,
+     "head": 22
+    }
+   }
+  },
+  {
+   "beat": "L02",
+   "type": "FlagCardFX",
+   "t0": "a:L02+0.05",
+   "t1": "a:L02+2.3",
+   "args": [
+    "usa_flag.png",
+    [
+     "scr",
+     845,
+     815
+    ]
+   ],
+   "kw": {
+    "tag": "flag_usa"
+   }
+  },
+  {
+   "beat": "L02",
+   "type": "FlagCardFX",
+   "t0": "a:L02+0.05",
+   "t1": "a:L02+2.3",
+   "args": [
+    "russia_flag.png",
+    [
+     "scr",
+     240,
+     680
+    ]
+   ],
+   "kw": {
+    "tag": "flag_rus"
+   }
+  },
+  {
+   "beat": "L02",
+   "type": "ClipGlowSplineFX",
+   "t0": "w:L02:5-0.35",
+   "t1": "a:L02+2.3",
+   "kw": {
+    "spline": "@GAP82",
+    "col": [
+     255,
+     232,
+     60
+    ],
+    "core_w": 6.0,
+    "glow_w": 22.0,
+    "head": true,
+    "grow": 0.6,
+    "tag": "gap82",
+    "halo": {
+     "col": [
+      255,
+      214,
+      45
+     ],
+     "a": 0.26,
+     "pulse": 0.08,
+     "freq": 4.0,
+     "width": 40.0,
+     "blur": 14
+    },
+    "sweep": {
+     "period": 1.1,
+     "len": 0.18,
+     "n": 2,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "w": 10.0,
+     "a": 0.9
+    }
+   },
+   "shows": [
+    "strait"
+   ]
+  },
+  {
+   "beat": "L02",
+   "type": "GM.BigNum",
+   "t0": "w:L02:5",
+   "t1": "a:L02+2.3",
+   "args": [
+    "82 KM",
+    [
+     "scr",
+     0.5,
+     0.36
+    ],
+    120
+   ],
+   "kw": {
+    "col": [
+     255,
+     214,
+     40
+    ],
+    "word": [
+     "L02",
+     5
+    ],
+    "beat_end": "=a:L02+2.3"
+   }
+  },
+  {
+   "beat": "L02",
+   "type": "FX.HeroFocus",
+   "t0": "a:L02+3.6",
+   "t1": "w:L08:7-0.06",
+   "args": [
+    "@DIOM_RINGS"
+   ],
+   "kw": {
+    "dim": 0.0,
+    "ring": false,
+    "closed": true,
+    "col": [
+     255,
+     214,
+     40
+    ],
+    "core": 3.0,
+    "glow": 12,
+    "tag": "diom_hero"
+   },
+   "shows": [
+    "island"
+   ]
+  },
+  {
+   "beat": "L02",
+   "type": "GM.CountryLabel",
+   "t0": "a:L02+3.9",
+   "t1": "b:L03-0.1",
+   "args": [
+    "Big Diomede",
+    [
+     "scr",
+     0.27,
+     0.24
+    ]
+   ],
+   "kw": {
+    "cap": 0.028,
+    "tilt": -4.0,
+    "stagger": 0.03,
+    "word": [
+     "L02",
+     11
+    ],
+    "beat_end": "=b:L03-0.1",
+    "arrow": {
+     "to": "@BIG_LBL",
+     "off": [
+      0,
+      -8
+     ],
+     "bend": -0.2,
+     "w": 5,
+     "head": 18
+    }
+   }
+  },
+  {
+   "beat": "L02",
+   "type": "FlagCardFX",
+   "t0": "a:L02+3.9",
+   "t1": "b:L03-0.1",
+   "args": [
+    "russia_flag.png",
+    [
+     "scr",
+     200,
+     1000
+    ]
+   ],
+   "kw": {
+    "tag": "flag_big",
+    "wpx": 130
+   }
+  },
+  {
+   "beat": "L02",
+   "type": "GM.CountryLabel",
+   "t0": "w:L02:13",
+   "t1": "b:L03-0.1",
+   "args": [
+    "Little Diomede",
+    [
+     "scr",
+     0.69,
+     0.32
+    ]
+   ],
+   "kw": {
+    "cap": 0.028,
+    "tilt": 4.0,
+    "stagger": 0.03,
+    "word": [
+     "L02",
+     13
+    ],
+    "beat_end": "=b:L03-0.1",
+    "arrow": {
+     "to": "@LIT_LBL",
+     "off": [
+      0,
+      -6
+     ],
+     "bend": 0.2,
+     "w": 5,
+     "head": 18
+    }
+   }
+  },
+  {
+   "beat": "L02",
+   "type": "FlagCardFX",
+   "t0": "w:L02:13",
+   "t1": "b:L03-0.1",
+   "args": [
+    "usa_flag.png",
+    [
+     "scr",
+     880,
+     1000
+    ]
+   ],
+   "kw": {
+    "tag": "flag_lit",
+    "wpx": 130
+   }
+  },
+  {
+   "beat": "L03",
+   "type": "ClipGlowSplineFX",
+   "t0": "a:L03+0.35",
+   "t1": "b:L03+0.04",
+   "kw": {
+    "spline": "@GAP38",
+    "col": [
+     255,
+     232,
+     60
+    ],
+    "core_w": 6.0,
+    "glow_w": 22.0,
+    "head": true,
+    "grow": 0.5,
+    "tag": "gap38",
+    "halo": {
+     "col": [
+      255,
+      214,
+      45
+     ],
+     "a": 0.26,
+     "pulse": 0.08,
+     "freq": 4.0,
+     "width": 40.0,
+     "blur": 14
+    },
+    "sweep": {
+     "period": 1.0,
+     "len": 0.22,
+     "n": 2,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "w": 9.0,
+     "a": 0.9
+    }
+   }
+  },
+  {
+   "beat": "L03",
+   "type": "GM.BigNum",
+   "t0": "a:L03+0.45",
+   "t1": "b:L03-0.05",
+   "args": [
+    "3.8 KM",
+    [
+     "scr",
+     0.5,
+     0.13
+    ],
+    130
+   ],
+   "kw": {
+    "col": [
+     255,
+     214,
+     40
+    ],
+    "word": [
+     "L03",
+     1
+    ],
+    "beat_end": "=b:L03-0.05"
+   }
+  },
+  {
+   "beat": "L03",
+   "type": "SpeedPinsFX",
+   "t0": "w:L03:6",
+   "t1": "b:L03+0.04",
+   "kw": {
+    "tag": "post_pin",
+    "stagger": 0.0,
+    "count": 0.01,
+    "pin_px": 88.0,
+    "name_size": 38,
+    "pins": [
+     {
+      "at": "@POST",
+      "name": "BORDER POST",
+      "value": 0,
+      "fmt": "",
+      "col": [
+       255,
+       120,
+       90
+      ],
+      "off": [
+       -150,
+       -235
+      ],
+      "delay": 0.0
+     }
+    ]
+   },
+   "shows": [
+    "post"
+   ]
+  },
+  {
+   "beat": "L03",
+   "type": "PhotoCalloutFX",
+   "t0": "w:L03:11-0.1",
+   "t1": "a:L04+1.2",
+   "kw": {
+    "photo": {
+     "file": "little_diomede_village.jpg",
+     "w": 330,
+     "h": 208,
+     "x": 790,
+     "y": 430,
+     "circle": false,
+     "rim": 8,
+     "rot": -3.0
+    },
+    "tag": "village",
+    "screen_px": 360.0,
+    "label": {
+     "text": "ALASKAN VILLAGE",
+     "x": 790,
+     "y": 575,
+     "size": 40,
+     "fg": [
+      255,
+      255,
+      255
+     ],
+     "bg": [
+      10,
+      18,
+      34
+     ],
+     "border": [
+      60,
+      200,
+      255
+     ],
+     "anim": "spring",
+     "delay": 0.0,
+     "pad_x": 20,
+     "pad_y": 9
+    }
+   },
+   "shows": [
+    "village"
+   ]
+  },
+  {
+   "beat": "L04",
+   "type": "PhotoSeaIceFX",
+   "t0": "a:L04+0.15",
+   "t1": "a:L06+0.4",
+   "kw": {
+    "t_full": "=w:L04:14",
+    "field": "/workspace/next6/eng_test/country/diomede-islands-fc/data/ice_freeze_field.npy",
+    "bb": [
+     -169.42,
+     -168.54,
+     66.02,
+     65.5
+    ],
+    "photo": "sea_ice_photo.jpg",
+    "tile_km": 3.2,
+    "holes": "@DIOM_RINGS",
+    "tag": "sea_ice",
+    "label": {
+     "text": "WINTER ICE BRIDGE",
+     "x": 540,
+     "y": 300,
+     "size": 48,
+     "fg": [
+      200,
+      246,
+      255
+     ],
+     "bg": [
+      10,
+      18,
+      34
+     ],
+     "border": [
+      130,
+      225,
+      255
+     ],
+     "pad_x": 24,
+     "pad_y": 10,
+     "anim": "ee",
+     "dur": 0.6,
+     "delay": 0.5
+    }
+   },
+   "shows": [
+    "ice",
+    "bridge"
+   ]
+  },
+  {
+   "beat": "L05",
+   "type": "IceWalkerFX",
+   "t0": "b:L04-0.5",
+   "t1": "b:L05+0.35",
+   "kw": {
+    "p0": "@LIT_GAP",
+    "p1": "@BIG_GAP",
+    "keys": [
+     [
+      "=b:L04-0.5",
+      0.0
+     ],
+     [
+      "=w:L05:4",
+      0.27
+     ],
+     [
+      "=w:L05:8",
+      0.4
+     ]
+    ],
+    "px": 112.0,
+    "tag": "walker",
+    "label": {
+     "text": "BORDER CLOSED",
+     "x": 540,
+     "y": 300,
+     "size": 48,
+     "fg": [
+      255,
+      255,
+      255
+     ],
+     "bg": [
+      190,
+      28,
+      32
+     ],
+     "border": [
+      255,
+      255,
+      255
+     ],
+     "pad_x": 24,
+     "pad_y": 10,
+     "anim": "ee",
+     "dur": 0.6,
+     "delay": 2.45
+    }
+   }
+  },
+  {
+   "beat": "L05",
+   "type": "ClipGlowSplineFX",
+   "t0": "w:L05:7-0.1",
+   "t1": "w:L06:4+0.5",
+   "kw": {
+    "spline": "@BORDER",
+    "col": [
+     240,
+     50,
+     45
+    ],
+    "core_w": 7.0,
+    "glow_w": 26.0,
+    "head": false,
+    "grow": 0.7,
+    "tag": "border",
+    "halo": {
+     "col": [
+      255,
+      60,
+      50
+     ],
+     "a": 0.3,
+     "pulse": 0.1,
+     "freq": 4.5,
+     "width": 44.0,
+     "blur": 16
+    }
+   },
+   "shows": [
+    "border"
+   ]
+  },
+  {
+   "beat": "L06",
+   "type": "ClipGlowSplineFX",
+   "t0": "w:L06:3",
+   "t1": "b:L07+0.04",
+   "kw": {
+    "spline": "@BORDER",
+    "col": [
+     255,
+     226,
+     70
+    ],
+    "core_w": 8.0,
+    "glow_w": 30.0,
+    "head": false,
+    "grow": 0.75,
+    "tag": "date_line",
+    "halo": {
+     "col": [
+      255,
+      200,
+      40
+     ],
+     "a": 0.34,
+     "pulse": 0.1,
+     "freq": 3.6,
+     "width": 56.0,
+     "blur": 18
+    },
+    "sweep": {
+     "period": 1.6,
+     "len": 0.16,
+     "n": 2,
+     "col": [
+      255,
+      255,
+      235
+     ],
+     "w": 12.0,
+     "a": 0.95
+    },
+    "label": {
+     "text": "INTERNATIONAL DATE LINE",
+     "x": 540,
+     "y": 300,
+     "size": 46,
+     "fg": [
+      255,
+      232,
+      60
+     ],
+     "bg": [
+      10,
+      18,
+      34
+     ],
+     "border": [
+      255,
+      214,
+      45
+     ],
+     "pad_x": 24,
+     "pad_y": 10,
+     "anim": "ee",
+     "dur": 0.6,
+     "delay": 0.25
+    }
+   },
+   "shows": [
+    "line"
+   ]
+  },
+  {
+   "beat": "L06",
+   "type": "DayLightSplitFX",
+   "t0": "w:L06:5",
+   "t1": "b:L07+0.1",
+   "kw": {
+    "lon": -168.9769,
+    "west_col": [
+     255,
+     165,
+     70
+    ],
+    "east_col": [
+     110,
+     185,
+     255
+    ],
+    "a": 0.2,
+    "tag": "daysplit"
+   }
+  },
+  {
+   "beat": "L07",
+   "type": "CalendarFlipFX",
+   "t0": "w:L07:2-0.25",
+   "t1": "b:L07+0.04",
+   "kw": {
+    "pos": [
+     "scr",
+     815,
+     520
+    ],
+    "day0": "SAT",
+    "sub0": "USA",
+    "px": 220.0,
+    "tag": "cal_us"
+   },
+   "shows": [
+    "saturday",
+    "america"
+   ]
+  },
+  {
+   "beat": "L07",
+   "type": "CalendarFlipFX",
+   "t0": "w:L07:5-0.2",
+   "t1": "b:L07+0.04",
+   "kw": {
+    "pos": [
+     "scr",
+     265,
+     520
+    ],
+    "day0": "SAT",
+    "day1": "SUN",
+    "sub0": "RUSSIA",
+    "sub1": "RUSSIA",
+    "flip_at": "=w:L07:10-0.35",
+    "px": 220.0,
+    "tag": "cal_ru"
+   },
+   "shows": [
+    "sunday",
+    "russia"
+   ]
+  },
+  {
+   "beat": "L07",
+   "type": "GM.BigNum",
+   "t0": "w:L07:11-0.1",
+   "t1": "b:L07+0.04",
+   "args": [
+    "ALMOST 1 DAY",
+    [
+     "scr",
+     0.5,
+     0.16
+    ],
+    104
+   ],
+   "kw": {
+    "col": [
+     255,
+     214,
+     40
+    ],
+    "word": [
+     "L07",
+     11
+    ],
+    "beat_end": "=b:L07+0.04"
+   }
+  },
+  {
+   "beat": "L08",
+   "type": "FX.HeroFocus",
+   "t0": "w:L08:1-0.3",
+   "t1": "TOT+0.5",
+   "args": [
+    "@DIOM_RINGS"
+   ],
+   "kw": {
+    "dim": 0.0,
+    "ring": false,
+    "closed": true,
+    "col": [
+     255,
+     214,
+     40
+    ],
+    "core": 3.0,
+    "glow": 12,
+    "tag": "payoff"
+   },
+   "shows": [
+    "island"
+   ]
+  },
+  {
+   "beat": "L08",
+   "type": "PayoffRoutesFX",
+   "t0": "w:L08:7-0.06",
+   "t1": "TOT+0.5",
+   "kw": {
+    "routes": [],
+    "nodes": [
+     {
+      "at": "@DIOM_C",
+      "col": [
+       255,
+       214,
+       45
+      ],
+      "r": 60
+     }
+    ],
+    "tag": "payoff_lbl",
+    "label": {
+     "text": "3.8 KM, ALMOST 1 DAY",
+     "x": 540,
+     "y": 1000,
+     "size": 46,
+     "fg": [
+      255,
+      232,
+      60
+     ],
+     "bg": [
+      10,
+      18,
+      34
+     ],
+     "border": [
+      255,
+      214,
+      45
+     ],
+     "pad_x": 24,
+     "pad_y": 10,
+     "anim": "ee",
+     "dur": 0.6
+    }
+   },
+   "shows": [
+    "island",
+    "gap"
+   ]
+  },
+  {
+   "beat": "L08",
+   "type": "GS.StateFillFX",
+   "t0": "w:L08:7",
+   "t1": "TOT+1.0",
+   "args": [
+    [
+     "@CHUKOTKA"
+    ]
+   ],
+   "kw": {
+    "col": [
+     235,
+     65,
+     50
+    ],
+    "fill_a": 0.36,
+    "core": 5.0,
+    "glow": 18,
+    "stagger": 0.0,
+    "tag": "loop_rus"
+   }
+  },
+  {
+   "beat": "L08",
+   "type": "GS.StateFillFX",
+   "t0": "w:L08:7",
+   "t1": "TOT+1.0",
+   "args": [
+    [
+     "@ALASKA"
+    ]
+   ],
+   "kw": {
+    "col": [
+     40,
+     110,
+     240
+    ],
+    "fill_a": 0.36,
+    "core": 5.0,
+    "glow": 18,
+    "stagger": 0.0,
+    "tag": "loop_usa"
+   }
+  },
+  {
+   "beat": "L08",
+   "type": "GM.CountryLabel",
+   "t0": "TOT-1.4",
+   "t1": "TOT+1.0",
+   "args": [
+    "BERING STRAIT",
+    [
+     "scr",
+     0.5,
+     0.235
+    ]
+   ],
+   "kw": {
+    "cap": 0.036,
+    "tilt": -4.0,
+    "arrow": {
+     "to": "@DIOM_C",
+     "off": [
+      0,
+      -14
+     ],
+     "bend": -0.26,
+     "w": 6,
+     "head": 22
+    }
+   }
+  }
+ ],
+ "decl": [
+  [
+   "CountryLabel",
+   "label",
+   "strait / island names on their spoken word (rule K)"
+  ],
+  [
+   "BigNum",
+   "number",
+   "82 KM, 3.8 KM and ALMOST 1 DAY as big numbers (rule L3)"
+  ]
+ ],
+ "focus": {
+  "L01": "HeroFocus",
+  "L02": "ClipGlowSplineFX",
+  "L03": "ClipGlowSplineFX",
+  "L04": "PhotoSeaIceFX",
+  "L05": "IceWalkerFX",
+  "L06": "ClipGlowSplineFX",
+  "L07": "CalendarFlipFX",
+  "L08": "HeroFocus"
+ },
+ "hero": {
+  "words": "\\b(islands|Diomede|gap)\\b",
+  "actor": "HeroFocus",
+  "exempt": [
+   "L01",
+   "L02",
+   "L04",
+   "L05",
+   "L06",
+   "L07"
+  ]
+ },
+ "payoff": {
+  "line": "L08",
+  "word": 7,
+  "tag": "payoff"
+ },
+ "places": [
+  "Alaska",
+  "Russia",
+  "Bering Strait",
+  "Diomede"
+ ],
+ "history": {},
+ "imagery_year": 2020,
+ "caps": {
+  "L01": [
+   "Why are the US and Russia",
+   "only 4 km apart",
+   "at these two islands?"
+  ],
+  "L02": [
+   "In the middle of the",
+   "82 km Bering Strait sit",
+   "Big and Little Diomede."
+  ],
+  "L03": [
+   "Just 3.8 km separates",
+   "a Russian border post",
+   "from an Alaskan village."
+  ],
+  "L04": [
+   "In cold winters, thick sea ice",
+   "can freeze the gap into",
+   "a solid ice bridge."
+  ],
+  "L05": [
+   "You could walk across,",
+   "but a guarded border",
+   "blocks the ice."
+  ],
+  "L06": [
+   "Even stranger, the",
+   "International Date Line",
+   "slices right between them."
+  ],
+  "L07": [
+   "When it's Saturday",
+   "in America, Russia is already",
+   "Sunday, almost a day ahead."
+  ],
+  "L08": [
+   "Two tiny islands,",
+   "a 4 km gap, and",
+   "almost a whole day apart."
+  ]
+ },
+ "cloud_ok": {
+  "world4": "NASA Blue Marble NG global base",
+  "bering7_hr": "Arctic snow and sea-ice pack reflectance",
+  "bering10_hr": "Arctic tundra snow reflectance"
+ },
+ "sharp_ok": {
+  "diom13_fx": "92% open Bering Strait water surrounding the two tiny Diomede islands; island rock terrain crisp"
+ },
+ "cover_ok": {
+  "bering7_hr": "wide Bering Strait frames over world4",
+  "bering10_hr": "regional Bering Strait frames",
+  "diom13_fx": "close-up Diomede Islands frames"
+ },
+ "layers": [
+  [
+   "world4",
+   0,
+   0,
+   0
+  ],
+  [
+   "bering7_hr",
+   4000,
+   6000,
+   0.08
+  ],
+  [
+   "bering10_hr",
+   22000,
+   32000,
+   0.08
+  ],
+  [
+   "diom13_fx",
+   88000,
+   104000,
+   0.08
+  ]
+ ],
+ "blurs": [],
+ "episode": {
+  "music": {
+   "file": "/workspace/next6/bgm/loop75-b.wav",
+   "start": 0.0,
+   "tempo": 1.0,
+   "db": -15,
+   "duck": -4,
+   "mixer": "v2",
+   "seed": 32,
+   "beat_snap": false
+  },
+  "auto_sfx": true,
+  "extra_sfx": [
+   [
+    "w:L08:7",
+    "ding",
+    -4
+   ]
+  ],
+  "vign": 0.2,
+  "auto_flash": false,
+  "build_dir": "build_ggt",
+  "globe": []
+ },
+ "thumb": {
+  "text": [
+   "3.8 KM APART",
+   "ALMOST 1 DAY"
+  ],
+  "hero": "the two real Diomede islands big, frozen sea between, glowing date line, SAT/SUN calendars",
+  "t": 2.0,
+  "view": [
+   -168.982,
+   65.763,
+   14.0
+  ],
+  "label": "Diomede Islands",
+  "why": "title: Why the US and Russia Are Only 3.8 km Apart at These Two Tiny Islands"
+ },
+ "qc_closeups": {
+  "sea_ice": {
+   "name": "ice_closeup",
+   "t": "w:L04:13",
+   "center": [
+    540,
+    760
+   ],
+   "crop": 900
+  },
+  "walker": {
+   "name": "walker_closeup",
+   "t": "w:L05:9",
+   "center": [
+    560,
+    760
+   ],
+   "crop": 620
+  },
+  "date_line": {
+   "name": "dateline_closeup",
+   "t": "w:L06:8",
+   "center": [
+    540,
+    700
+   ],
+   "crop": 1000
+  },
+  "cal_ru": {
+   "name": "calendar_closeup",
+   "t": "w:L07:12",
+   "center": [
+    540,
+    560
+   ],
+   "crop": 1000
+  },
+  "gap38": {
+   "name": "gap_closeup",
+   "t": "w:L03:4",
+   "center": [
+    540,
+    760
+   ],
+   "crop": 900
+  },
+  "payoff_lbl": {
+   "name": "ending_closeup",
+   "t": "TOT-0.6",
+   "center": [
+    540,
+    700
+   ],
+   "crop": 1060
+  },
+  "sea_wide": {
+   "name": "wide_sea_closeup",
+   "t": 3.0,
+   "center": [
+    540,
+    700
+   ],
+   "crop": 1000
+  }
+ }
+}

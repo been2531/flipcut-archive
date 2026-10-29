@@ -1,0 +1,17 @@
+{
+ "about": "t693u thumbnail composition presets per episode; [thumb-repeat] FAILs when a preset matches any of the last 3 episodes.",
+ "presets": [
+  "diagonal",
+  "hero_bottom",
+  "split",
+  "closeup",
+  "map_reveal"
+ ],
+ "episodes": [
+  {
+   "episode": "hormuz-chokepoint",
+   "preset": "map_reveal",
+   "file": "/workspace/next6/eng_test/country/hormuz-chokepoint/thumb/thumb_hormuz-chokepoint.jpg"
+  }
+ ]
+}

@@ -1,15 +1,15 @@
 {
  "slug": "hormuz-chokepoint",
- "checked_kst": "2026-10-29 23:21",
+ "checked_kst": "2026-10-30 00:17",
  "ref": "t689u",
- "status_note": "Pre-war (2025) figures verified, but the 2026 Iran war changed the present. Iran declared the strait closed on 28 Feb / 2 Mar 2026. In Oct 2026 tanker crossings average about 14/day vs about 50 pre-war (Kpler, 22 Oct 2026); an AIS monitor estimates about 1.2 mb/d of outbound oil (about 6% of pre-war). Present-tense VO lines L01/L03 are FALSE TODAY, and L07 is outdated. Release is blocked until the VO is reworded and re-voiced (owner decision).",
+ "status_note": "2026-10-30: VO L01/L03/L07 re-voiced in past tense (owner approval t694u); all claims verified/approx/fixed. Context: since the 2026 war (Iran declared the strait closed 28 Feb / 2 Mar 2026) flows are far below pre-war (Kpler 22 Oct 2026: about 14 tanker crossings/day vs about 50 pre-war).",
  "claims": [
   {
    "id": "vo_L01_fifth",
-   "where": "VO L01 + thumb '20% OF OIL' + meta title",
-   "claim": "one fifth of the world's oil squeezes through (present tense)",
-   "verdict": "outdated",
-   "detail": "True for 2025: 20 mb/d, about 20% of world petroleum liquids consumption (EIA) and about 25% of seaborne oil trade (IEA). False now: Oct 2026 flows are a fraction of that.",
+   "where": "VO L01 + caption + meta title",
+   "claim": "Before the 2026 war, one fifth of the world's oil squeezed through (past tense)",
+   "verdict": "fixed",
+   "detail": "True for 2025: 20 mb/d, about 20% of world petroleum liquids consumption (EIA) and about 25% of seaborne oil trade (IEA). False now: Oct 2026 flows are a fraction of that. FIXED 2026-10-30 (t694u approval): VO re-voiced in past tense 'Before the twenty twenty-six war, one fifth ... squeezed through'; thumb v2 shows '39 KM / OIL CHOKEPOINT' + inset '20M BARRELS/DAY (2025)'.",
    "sources": [
     "https://www.iea.org/about/oil-security-and-emergency-reserve/strait-of-hormuz",
     "https://marketing.kpler.com/hubfs/Media%20Briefings%20pdfs/Kpler%20media%20briefing%2022%20Oct%202026.pdf",
@@ -40,10 +40,10 @@
   },
   {
    "id": "vo_L03_20mb",
-   "where": "VO L03, BigNum '20M BARRELS'",
-   "claim": "every day 20 million barrels pass through (present tense)",
-   "verdict": "outdated",
-   "detail": "2025 average was 19.87 mb/d (IEA). Oct 2026: about 14 tanker crossings/day vs 50 pre-war (Kpler); AIS lower bound about 1.17 mb/d of outbound oil.",
+   "where": "VO L03, BigNum '20M BARRELS/DAY (2025)', thumb inset caption",
+   "claim": "Before the war, 20 million barrels a day passed through (2025)",
+   "verdict": "fixed",
+   "detail": "2025 average was 19.87 mb/d (IEA). Oct 2026: about 14 tanker crossings/day vs 50 pre-war (Kpler); AIS lower bound about 1.17 mb/d of outbound oil. FIXED 2026-10-30: VO past tense + BigNum dated (2025). 2025 = EIA/IEA 20 mb/d (about 20% of world consumption).",
    "sources": [
     "https://www.iea.org/about/oil-security-and-emergency-reserve/strait-of-hormuz",
     "https://hormuz.data-tracking.net/stats/2026-10"
@@ -96,9 +96,9 @@
   {
    "id": "vo_L07_bypass",
    "where": "VO L07, BigNum '3-5M OF 20M'",
-   "claim": "Saudi/UAE pipelines bypass it but carry only a few million barrels a day",
-   "verdict": "outdated",
-   "detail": "Pre-war: Saudi East-West design 5 mb/d (7 claimed), about 2 mb/d used; UAE ADCOP 1.5-1.8 mb/d, about 1.1 used. IEA spare 3.5-5.5 mb/d. In Oct 2026 Fujairah+Oman loadings alone average 4.4 mb/d (Kpler), so present-tense 'only a few million' is now understated. The BigNum '3-5M' did not match IEA's 3.5-5.5.",
+   "claim": "Saudi and Emirati pipelines can bypass it, but only for a fraction of that flow; BigNum 3.5-5.5M SPARE",
+   "verdict": "fixed",
+   "detail": "Pre-war: Saudi East-West design 5 mb/d (7 claimed), about 2 mb/d used; UAE ADCOP 1.5-1.8 mb/d, about 1.1 used. IEA spare 3.5-5.5 mb/d. In Oct 2026 Fujairah+Oman loadings alone average 4.4 mb/d (Kpler), so present-tense 'only a few million' is now understated. The BigNum '3-5M' did not match IEA's 3.5-5.5. FIXED 2026-10-30: VO no longer states a present daily volume; 'a fraction' holds both pre-war (3.5-5.5 of 20 mb/d spare, IEA) and now.",
    "sources": [
     "https://www.iea.org/about/oil-security-and-emergency-reserve/strait-of-hormuz",
     "https://marketing.kpler.com/hubfs/Media%20Briefings%20pdfs/Kpler%20media%20briefing%2022%20Oct%202026.pdf"
@@ -110,7 +110,7 @@
    "where": "VO L08, pill",
    "claim": "39 km of water; the world's economy rides on every tanker",
    "verdict": "verified",
-   "detail": "Rhetorical; 39 km verified. The pill '1/5 OF WORLD OIL' is pre-war.",
+   "detail": "Rhetorical; 39 km verified. The pill '1/5 OF WORLD OIL' is pre-war. End pill now 'THE WORLD'S OIL VALVE'.",
    "sources": [
     "https://www.iea.org/about/oil-security-and-emergency-reserve/strait-of-hormuz"
    ],
@@ -127,5 +127,5 @@
    ]
   }
  ],
- "lines_sha": "b8d4c3f1ce0c"
+ "lines_sha": "d7afd122065e"
 }

@@ -1,7 +1,65 @@
 {
- "id": "l1bR-quZO3U",
+ "id": "bEsS9XnrP0c",
+ "url": "https://youtube.com/shorts/bEsS9XnrP0c",
  "file": "/workspace/next6/eng_test/country/diomede-islands/diomede-islands.mp4",
  "publishAt": "2026-10-30T01:00:00Z",
+ "publishAt_kst": "2026-10-30 10:00 KST",
  "title": "Why the US and Russia Are Only 3.8 km Apart at These Two Tiny Islands ❄️",
- "publishAt_KST": "2026-10-30 10:00:00 KST"
+ "uploaded": "2026-10-30T00:17:03.775801+09:00",
+ "status": "uploaded_scheduled",
+ "doNotUpload": false,
+ "version": "v14.5-evergreen-1030",
+ "caption": "AUieDaZd1_Oh7vMYzdS7mci1hKkMZ7U9Po9iOfC-7LEz0e3AsYblFjdz",
+ "thumbnail": {
+  "file": "/workspace/next6/eng_test/country/diomede-islands/thumb/thumb_diomede-islands.jpg",
+  "note": "Frame 0 baked into MP4; set vertical custom thumb via YouTube Studio web (/video/<id>/edit)"
+ },
+ "playlistItem": "UExQaWVhdlV1TEJFby5DNzE1RjZEMUZCMjA0RDBB",
+ "playlistId": "PLPieavUuLBEo",
+ "verify": {
+  "loc_keys": [
+   "ar",
+   "de",
+   "de-DE",
+   "en",
+   "es",
+   "es-US",
+   "fr",
+   "fr-FR",
+   "hi",
+   "id",
+   "it",
+   "ja",
+   "ko",
+   "ms",
+   "nl",
+   "pl",
+   "pt",
+   "pt-BR",
+   "ru",
+   "th",
+   "tr",
+   "uk",
+   "vi",
+   "zh-Hans",
+   "zh-Hant"
+  ],
+  "title_live": "Why the US and Russia Are Only 3.8 km Apart at These Two Tiny Islands ❄️",
+  "privacy": "private",
+  "publishAt": "2026-10-30T01:00:00Z",
+  "madeForKids": false,
+  "selfDeclaredMadeForKids": false,
+  "synthetic": true,
+  "category": "27",
+  "lang": "en",
+  "audio": "en",
+  "localizations": 25,
+  "in_playlist": true,
+  "synthetic_note": "from the videos.update(status) response (videos.list omits it)"
+ },
+ "replaced": {
+  "old_id": "l1bR-quZO3U",
+  "action": "unscheduled -> private, no publishAt (2026-10-30 00:18 KST); not deleted yet",
+  "reason": "evergreen fix: 21 h -> almost a day (20 h AKDT / 21 h AKST); ice bridge 'in cold winters ... can'; 'military base' -> 'border post'"
+ }
 }

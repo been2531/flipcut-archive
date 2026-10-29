@@ -20,7 +20,7 @@ S = dict(
  opening_style=dict(flag="opens wide on the Gulf + strait and dives straight onto a photoreal supertanker ploughing the outbound lane",
                     focus="Strait of Hormuz: 39 km gap, 20 mb/d, two 2-mile TSS lanes past Oman/Iran, Gulf exporters with no other sea route, Saudi/UAE bypass pipelines",
                     camera="U0 wide Gulf -> tanker hero close-up -> strait gauge -> Gulf -> convoy -> lane tanker close-up -> islands -> Gulf exporters -> pipelines -> strait -> U0"),
- grade=dict(K["grade"], sea_match=dict(target=[10, 100, 100], layers=dict(hormuz10_hr=1.0, hormuz11_hr=1.0, hormuz8_hr=0.6, mideast6=0.4, arabia5_hr=0.4, world4=0.3))), captions_style="ggt", tlk=dict(gaps={}, default_gap=0.05, head=0.0, tail=1.3), lead=-0.08, roll_shapes=[],
+ grade=dict(K["grade"], sea_match=dict(target=[10, 100, 100], layers=dict(hormuz10_hr=1.0, hormuz11_hr=1.0, hormuz8_hr=0.6, mideast6=0.4, arabia5_hr=0.4, world4=0.3))), captions_style="ggt", tlk=dict(gaps={}, default_gap=0.05, head=0.0, tail=1.1), lead=-0.08, roll_shapes=[],
  points=dict(QUOIN=[56.52, 26.50], LARAK=[56.36, 26.86], BANDAR=[56.28, 27.18], HORMUZ_IS=[56.46, 27.06], MUSANDAM=[56.33, 26.30],
              GULF_LBL=[52.2, 27.0], RAS_TANURA=[50.25, 26.70], KUWAIT_P=[48.30, 29.0], BASRA=[48.85, 29.65], RAS_LAFFAN=[51.62, 25.98],
              ABQAIQ=[49.68, 25.93], YANBU=[38.10, 24.09], HABSHAN=[53.65, 23.85], FUJAIRAH=[56.36, 25.12], EXIT=[58.8, 24.8],
@@ -42,7 +42,7 @@ S = dict(
    PIPE_UAE=dict(pts=["@HABSHAN", [54.6, 24.2], [55.5, 24.6], [56.05, 24.95], "@FUJAIRAH"], n_seg=10),
  ),
 )
-V = dict(U0=[57.1, 25.3, 540.0], STRAIT=[56.48, 26.55, 175.0], GULF=[54.4, 26.3, 820.0], STRAIT2=[56.5, 26.47, 215.0], MID=[56.15, 26.2, 470.0], LANES=[56.52, 26.52, 95.0],
+V = dict(U0=[57.1, 25.3, 540.0], STRAIT=[56.48, 26.55, 175.0], GULF=[55.9, 26.0, 620.0], STRAIT2=[56.5, 26.47, 215.0], MID=[56.7, 25.5, 440.0], LANES=[56.52, 26.52, 95.0],
          ISL=[56.36, 26.42, 165.0], GULFW=[51.0, 25.3, 1150.0], PIPE=[47.3, 25.8, 2150.0])
 S["camera"] = dict(loop=True, views=dict(U0=V["U0"]), start="U0", segs=[
   # t686u: every move >= 1.6 s, eased, >= 2.5 s apart; the hero track ramps are >= 1.4 s (no snaps)
@@ -50,9 +50,9 @@ S["camera"] = dict(loop=True, views=dict(U0=V["U0"]), start="U0", segs=[
   [1.4, 3.5, V["STRAIT"], "move"],
   [3.5, "b:L01-0.4", [56.48, 26.55, 165.0], "drift"],
   ["b:L01-0.4", "a:L02+1.6", V["GULF"], "move"],
-  ["a:L02+1.6", "b:L02-0.5", [54.4, 26.3, 790.0], "drift"],
+  ["a:L02+1.6", "b:L02-0.5", [55.85, 26.02, 590.0], "drift"],
   ["b:L02-0.5", "a:L03+1.3", V["MID"], "move"],
-  ["a:L03+1.3", "b:L03-0.6", [56.15, 26.2, 450.0], "drift"],
+  ["a:L03+1.3", "b:L03-0.6", [56.74, 25.46, 420.0], "drift"],
   ["b:L03-0.6", "w:L04:7-0.3", V["LANES"], "move"],
   ["w:L04:7-0.3", "b:L04-0.3", [56.52, 26.52, 90.0], "drift"],
   ["b:L04-0.3", "a:L05+1.5", V["ISL"], "move"],
@@ -82,12 +82,12 @@ A.append(dict(beat="L01", type="SeaSurfaceFX", t0=0.0, t1=3.9, kw=dict(tag="sea_
               glint=dict(file="ocean_glint.png", x=0.8, y=0.22, r=0.8, a=0.9), k_full=60.0, k_max=140.0, drift_kmps=[0.03, -0.02], **MATCH)))
 A.append(dict(beat="L01", hero="tanker_vlcc_photoreal_3d", as_="Tanker1FX", t0=0.0, t1="b:L01+0.05",
               kw=dict(livery=dict(warm=1.0), route="@SHIP1", dur=5.0, tag="tanker1", screen_px=520.0, prog=[[0.0, 0.30], [3.0, 0.36], [5.2, 0.78]], size=SIZE), shows=["tanker", "ship", "oil"]))
-A.append(bignum("L01", "1/5", [0.5, 0.115], 170, "on:L01:3", "w:L01:12", GOLD, ["L01", 3]))
-A.append(dict(beat="L01", type="GlowSplineFX", as_="GapGaugeFX", class_attrs=dict(phenomenon=True), t0="w:L01:11-0.2", t1="b:L01+0.1",
+A.append(bignum("L01", "1/5", [0.5, 0.115], 170, "on:L01:5", "w:L01:14", GOLD, ["L01", 5]))
+A.append(dict(beat="L01", type="GlowSplineFX", as_="GapGaugeFX", class_attrs=dict(phenomenon=True), t0="w:L01:13-0.2", t1="b:L01+0.1",
               kw=dict(spline="@GAP39", col=GOLD, core_w=7.0, glow_w=24.0, head=True, grow=0.6, tag="gap39",
                       halo=dict(col=[255, 200, 40], a=0.3, pulse=0.08, freq=4.0, width=44.0, blur=14), sweep=dict(period=1.0, len=0.2, n=2, col=WHITE, w=12.0, a=0.95)),
               shows=["strait"]))
-A.append(bignum("L01", "39 KM", [0.5, 0.2], 165, "on:L01:13", "b:L01+0.1", GOLD, ["L01", 13]))
+A.append(bignum("L01", "39 KM", [0.5, 0.2], 165, "on:L01:15", "b:L01+0.1", GOLD, ["L01", 15]))
 A.append(dict(beat="L01", type="PayoffRoutesFX", as_="StraitTrafficFX", class_attrs=dict(phenomenon=True), t0=3.3, t1="a:L02+1.8",
               kw=dict(routes=[], riders=[dict(spline="@LANE_IN", file="tanker_vlcc_photoreal_3d.png", px=120, dur=13.0, delay=-3.0 - 4.3 * i, glow=TEAL, loop=True) for i in range(3)],
                       tag="strait_traffic"), shows=["tanker"]))
@@ -104,8 +104,8 @@ A.append(dict(beat="L03", type="PayoffRoutesFX", as_="ConvoyFX", class_attrs=dic
               kw=dict(routes=[dict(spline="@R_TANURA", col=TEAL, core=5.0, glow=18.0, dur=0.8)],
                       riders=[dict(spline="@R_TANURA", file="tanker_vlcc_photoreal_3d.png", px=110, dur=13.0, delay=1.3 * i - 13.0 + 0.3, glow=TEAL, loop=True) for i in range(10)],
                       tag="convoy"), shows=["tanker", "oil"]))
-A.append(bignum("L03", "20M BARRELS", [0.5, 0.10], 98, "on:L03:4", "b:L03-0.05", GOLD, ["L03", 4]))
-A.append(dict(beat="L03", type="PhotoCalloutFX", as_="SupertankerPhotoFX", t0="on:L03:6", t1="b:L03-1.15",
+A.append(bignum("L03", "20M BARRELS/DAY (2025)", [0.5, 0.10], 70, "on:L03:5", "b:L03-0.05", GOLD, ["L03", 5]))
+A.append(dict(beat="L03", type="PhotoCalloutFX", as_="SupertankerPhotoFX", t0="on:L03:8", t1="b:L03-1.15",
               kw=dict(photo=dict(file="hormuz_tanker_real.jpg", w=460, h=168, x=540, y=410, circle=False, rim=8, rot=-2.0), tag="tanker_photo",
                       label=pill("10 SUPERTANKERS A DAY", 540, 570, size=42, fg=GOLD, delay=0.0, bob_k=0.3, pad_x=20, pad_y=8)), shows=["tanker", "oil"]))
 # ---- L04 two lanes, 3 km each: second tanker hero close-up in the inbound lane, then the lanes
@@ -157,7 +157,7 @@ A.append(dict(beat="L07", type="PayoffRoutesFX", as_="BypassPortsFX", class_attr
                               dict(spline="@FUJ_OUT", file="tanker_vlcc_photoreal_3d.png", px=120, dur=6.0, delay=0.9, glow=TEAL, loop=True)],
                       tag="bypass_ports",
                       label=pill("BYPASS PIPELINES", 540, 330, fg=GOLD, border=TEAL, anim="ee", until=3.6)), shows=["pipeline"]))
-A.append(bignum("L07", "3.5-5.5M SPARE", [0.5, 0.10], 84, "on:L07:10", "b:L07+0.3", [255, 120, 90], ["L07", 10]))
+A.append(bignum("L07", "3.5-5.5M SPARE", [0.5, 0.10], 84, "on:L07:11", "b:L07+0.3", [255, 120, 90], ["L07", 11]))
 # ---- L08 payoff: back to the 39 km gap, then every tanker out of the Gulf, loop to U0
 A.append(dict(beat="L08", type="GlowSplineFX", as_="GapGauge2FX", class_attrs=dict(phenomenon=True), t0="a:L08+0.6", t1="w:L08:7+0.4",
               kw=dict(spline="@GAP39", col=GOLD, core_w=7.0, glow_w=24.0, head=True, grow=0.5, tag="gap39b",
@@ -172,7 +172,7 @@ A.append(dict(beat="L08", type="PayoffRoutesFX", as_="StraitTraffic2FX", class_a
                       tag="strait_traffic2"), shows=["tanker", "strait", "oil"]))
 A.append(dict(beat="L08", type="PayoffRoutesFX", as_="HormuzPayoffFX", t0="w:L08:11-0.15", t1="TOT+0.5",
               kw=dict(routes=[], nodes=[dict(at="@QUOIN", col=GOLD, r=60)], tag="hormuz_payoff",
-                      label=pill("39 KM: THE WORLD'S OIL VALVE", 540, 190, fg=GOLD, border=TEAL, anim="ee", dur=0.8, delay=0.15, gate=True)), shows=["tanker", "strait", "oil"]))
+                      label=pill("THE WORLD'S OIL VALVE", 540, 210, fg=GOLD, border=TEAL, size=64, pad_x=34, pad_y=16, anim="ee", dur=0.8, delay=0.15, gate=True)), shows=["tanker", "strait", "oil"]))
 for a in A:
     if "as_" in a: a["as"] = a.pop("as_")
     if a.get("type") in ("GlowSplineFX", "PayoffRoutesFX", "SpeedPinsFX", "PhotoCalloutFX") or a.get("hero"):
@@ -180,7 +180,7 @@ for a in A:
 S["actors"] = A
 S["qc_closeups"] = dict(tanker1=dict(name="tanker_wake_closeup", t=1.8, crop=700),
                         tanker2=dict(name="lane_tanker_closeup", t="a:L04+1.0", crop=700),
-                        convoy=dict(name="convoy_photo_closeup", t="w:L03:11", center=[540, 600], crop=1000),
+                        convoy=dict(name="convoy_photo_closeup", t="w:L03:12", center=[540, 600], crop=1000),
                         lane_traffic=dict(name="lanes_closeup", t="w:L04:13", center=[540, 700], crop=1000),
                         exporters=dict(name="exporters_closeup", t="w:L06:12", center=[540, 600], crop=1060),
                         hormuz_payoff=dict(name="ending_closeup", t="TOT-0.6", center=[540, 700], crop=1060))
@@ -192,13 +192,13 @@ S["payoff"] = dict(line="L08", word=11, tag="hormuz_payoff")
 S["places"] = ["Strait of Hormuz", "Persian Gulf", "Oman", "Iran", "Kuwait", "Iraq", "Qatar", "Saudi", "Emirati"]
 S["history"] = {}; S["imagery_year"] = 2020
 S["caps"] = {
- "L01": ["Why does 1/5 of", "the world's oil squeeze", "through a gap", "just 39 km wide?"],
+ "L01": ["Before the 2026 war,", "1/5 of the world's oil", "squeezed through a gap", "just 39 km wide."],
  "L02": ["This is the", "Strait of Hormuz,", "the only sea door", "out of the Persian Gulf."],
- "L03": ["Every day,", "20 million barrels", "of oil pass through,", "10 supertankers' worth."],
+ "L03": ["Before the war,", "20 million barrels a day", "passed through,", "10 supertankers' worth."],
  "L04": ["But tankers can't use", "the whole strait:", "just two lanes,", "each 3 km wide."],
  "L05": ["Those lanes hug", "Oman's tip, right across", "from Iran's islands", "and navy base."],
  "L06": ["And there's no way around:", "Kuwait, Iraq and Qatar", "have no other", "sea route at all."],
- "L07": ["Saudi and Emirati", "pipelines bypass it,", "but carry only a few", "million barrels a day."],
+ "L07": ["Saudi and Emirati", "pipelines can bypass it,", "but only for a fraction", "of that flow."],
  "L08": ["39 km of water,", "and the world's economy", "rides on every tanker", "passing through."]}
 S["cloud_ok"] = dict(world4="NASA Blue Marble NG global base", mideast6="Esri World Imagery Middle East desert haze", hormuz8_hr="Esri Gulf coastal reflectance", hormuz11_hr="Esri strait reflectance")
 S["cover_ok"] = dict(hormuz8_hr="wide Gulf + strait frames over mideast6", hormuz11_hr="strait / lane close-ups")
@@ -206,7 +206,8 @@ S["layers"] = [["world4", 0, 0, 0], ["arabia5_hr", 2200, 2600, 0.08], ["mideast6
 S["blurs"] = []
 E_ = copy.deepcopy(K["episode"]); E_["extra_sfx"] = [["w:L08:7", "ding", -4]]; E_["globe"] = []; E_.pop("globe_style", None); E_["music"]["seed"] = 35
 S["episode"] = E_
-S["thumb"] = dict(text=["39 KM GAP", "OIL CHOKEPOINT"], hero="Photoreal supertanker close-up in the Strait of Hormuz outbound lane (wake, sea)",
-                  t=2.0, hide=["BigNum"], view=V["U0"], label="Hormuz", why="title: Why 20% of the World's Oil Squeezes Through This 39 km Gap")
+S["thumb"] = dict(text=["39 KM", "OIL CHOKEPOINT", "ONLY WAY OUT", "20M BARRELS/DAY (2025)"], hero="giant photoreal VLCC + wake heading for the strait (map_reveal)",
+                  t=3.9, v2="thumb_v2.json", bg_keep="Clarity|SeaSurface|Grade", bg_view=[0.9857619615263973, 0.4809181450914226, 35475.146182076],
+                  label="Hormuz", why="title: Why 20% of the World's Oil Depended on This 39 km Gap (t693u thumb v2)")
 json.dump(S, open("episode.json", "w"), indent=1, ensure_ascii=False)
 print("actors", len(A))

@@ -13,16 +13,16 @@
   "respelling": "Dye-oh-meed"
  },
  "L03": {
-  "hash": "7d82afbf3d",
+  "hash": "1464d49e79",
   "wer": 0.08333333333333333,
-  "heard": "just 3.8 kilometers separates a Russian military base from an Alaskan village",
+  "heard": "Just 3.8 kilometers separates a Russian border post from an Alaskan village.",
   "take": 0
  },
  "L04": {
-  "hash": "722ba5a22a",
+  "hash": "5a895fa102",
   "wer": 0.0,
-  "heard": "Every winter, thick Arctic sea ice freezes the gap into a solid bridge.",
-  "take": 0
+  "heard": "In cold winters, thick arctic sea ice can freeze the gap into a solid bridge.",
+  "take": 1
  },
  "L05": {
   "hash": "85dbeb8e7f",
@@ -37,15 +37,15 @@
   "take": 2
  },
  "L07": {
-  "hash": "e819ed8631",
+  "hash": "cf1c68c36e",
   "wer": 0.0,
-  "heard": "When it's Saturday noon in America, Russia next door is 21 hours ahead in Sunday.",
-  "take": 0
+  "heard": "When it's Saturday noon in America, Russia next door is already Sunday, almost a day ahead.",
+  "take": 3
  },
  "L08": {
-  "hash": "33314a9f27",
+  "hash": "5bd87c0cb7",
   "wer": 0.0,
-  "heard": "Two tiny islands, a four kilometer gap, and 21 hours apart.",
+  "heard": "Two tiny islands, a 4-kilometer gap, and almost a whole day apart.",
   "take": 0
  }
 }

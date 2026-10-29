@@ -1,0 +1,120 @@
+{
+ "preset": "diagonal",
+ "steps": [
+  [
+   "plate",
+   {
+    "zoom": 1.0,
+    "focus": [
+     560,
+     1150,
+     620
+    ],
+    "soft": 2.5,
+    "falloff": 0.3,
+    "sat": 1.05
+   }
+  ],
+  [
+   "hero",
+   {
+    "f": "ship_rocket_photoreal_3d.png",
+    "center": [
+     560,
+     1180
+    ],
+    "length": 1040,
+    "ang": -38,
+    "wake": {
+     "len": 2.6,
+     "alpha": 0.95
+    },
+    "shadow": [
+     16,
+     24,
+     0.5
+    ],
+    "key_frac": [
+     0.35,
+     0.95
+    ]
+   }
+  ],
+  [
+   "inset",
+   {
+    "f": "/workspace/next6/eng_test/thumb_v2/kourou_map_card.png",
+    "center": [
+     700,
+     1600
+    ],
+    "w": 400,
+    "tilt": 4,
+    "kind": "proof",
+    "name": "voyage_map_card",
+    "caption": "EUROPE TO SOUTH AMERICA"
+   }
+  ],
+  [
+   "inset",
+   {
+    "f": "ariane5_jwst_kourou.jpg",
+    "center": [
+     245,
+     1540
+    ],
+    "w": 270,
+    "tilt": -5,
+    "crop": [
+     380,
+     0,
+     780,
+     720
+    ],
+    "caption": "ARIANE 5, KOUROU"
+   }
+  ],
+  [
+   "flag",
+   {
+    "f": "france_flag.png",
+    "center": [
+     565,
+     1395
+    ],
+    "w": 120,
+    "tilt": -8
+   }
+  ],
+  [
+   "number",
+   {
+    "lines": [
+     [
+      "7,000 KM",
+      184,
+      [
+       255,
+       214,
+       40
+      ]
+     ],
+     [
+      "TO LAUNCH A ROCKET",
+      78,
+      [
+       255,
+       255,
+       255
+      ]
+     ]
+    ],
+    "center": [
+     535,
+     430
+    ],
+    "tilt": -4
+   }
+  ]
+ ]
+}

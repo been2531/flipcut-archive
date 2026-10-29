@@ -622,7 +622,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-29T23:56:28",
+ "updated": "2026-10-30T00:18:04",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -660,6 +660,16 @@
    "tag": "videos-20261021",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261021/next6__eng_test__b1__b1_v1.mp4"
   },
+  "next6/eng_test/country/_diomede_ggt_backup_1030/diomede-islands.mp4": {
+   "asset": "next6__eng_test__country__diomede-islands__diomede-islands.mp4",
+   "dedup_of": "next6/eng_test/country/diomede-islands/diomede-islands.mp4",
+   "mtime": "2026-10-29T12:20:59",
+   "path": "next6/eng_test/country/_diomede_ggt_backup_1030/diomede-islands.mp4",
+   "sha256": "d8a755e5b3158f17d256a6f10aa238241e6e79f4a74e60b44c5ef75dec895a72",
+   "size": 26197579,
+   "tag": "videos-20261029",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261029/next6__eng_test__country__diomede-islands__diomede-islands.mp4"
+  },
   "next6/eng_test/country/ai-story/ai-story.mp4": {
    "asset": "next6__eng_test__country__ai-story__ai-story.mp4",
    "mtime": "2026-10-27T04:10:08",
@@ -687,6 +697,16 @@
    "size": 16005225,
    "tag": "videos-20261026",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261026/next6__eng_test__country__ai-story__ggt__qc__ai-story_preview720.mp4"
+  },
+  "next6/eng_test/country/diomede-islands/_bak_1030_0004/diomede-islands.mp4": {
+   "asset": "next6__eng_test__country__diomede-islands__diomede-islands.mp4",
+   "dedup_of": "next6/eng_test/country/diomede-islands/diomede-islands.mp4",
+   "mtime": "2026-10-30T00:04:43",
+   "path": "next6/eng_test/country/diomede-islands/_bak_1030_0004/diomede-islands.mp4",
+   "sha256": "d8a755e5b3158f17d256a6f10aa238241e6e79f4a74e60b44c5ef75dec895a72",
+   "size": 26197579,
+   "tag": "videos-20261029",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261029/next6__eng_test__country__diomede-islands__diomede-islands.mp4"
   },
   "next6/eng_test/country/diomede-islands/diomede-islands.mp4": {
    "asset": "next6__eng_test__country__diomede-islands__diomede-islands.mp4",

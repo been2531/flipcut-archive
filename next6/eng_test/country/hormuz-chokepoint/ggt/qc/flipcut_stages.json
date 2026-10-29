@@ -1,13 +1,13 @@
 {
  "tts": {
-  "key": "f80878e1f0939b888af2a480d4dd3b5309424751",
+  "key": "95719ef7e8a33153c808fdd655fd8ff584faba99",
   "ok": true,
-  "seconds": 140.27,
-  "at": "2026-10-29 19:09:20 KST",
-  "note": "8 lines, re-voiced=['L03', 'L05', 'L04', 'L07'], text-drift kept=[]"
+  "seconds": 43.52,
+  "at": "2026-10-30 00:08:50 KST",
+  "note": "8 lines, re-voiced=['L01'], text-drift kept=[]"
  },
  "_last_build": {
-  "total_s": 203.3,
+  "total_s": 43.5,
   "stages": [
    {
     "stage": "spec",
@@ -16,82 +16,17 @@
    },
    {
     "stage": "tts",
-    "s": 0.0,
-    "status": "cached"
-   },
-   {
-    "stage": "maps",
-    "s": 1.43,
+    "s": 43.52,
     "status": "ok"
-   },
-   {
-    "stage": "assets",
-    "s": 0.13,
-    "status": "ok"
-   },
-   {
-    "stage": "build",
-    "s": 0.0,
-    "status": "ok"
-   },
-   {
-    "stage": "factcheck",
-    "s": 0.0,
-    "status": "ok"
-   },
-   {
-    "stage": "thumb",
-    "s": 3.47,
-    "status": "ok"
-   },
-   {
-    "stage": "preflight",
-    "s": 78.51,
-    "status": "ok"
-   },
-   {
-    "stage": "render",
-    "s": 112.06,
-    "status": "ok"
-   },
-   {
-    "stage": "mix",
-    "s": 4.51,
-    "status": "ok"
-   },
-   {
-    "stage": "qc",
-    "s": 2.19,
-    "status": "ok"
-   },
-   {
-    "stage": "meta",
-    "s": 0.0,
-    "status": "ok"
-   },
-   {
-    "stage": "package",
-    "s": 1.01,
-    "status": "ok"
-   },
-   {
-    "stage": "cleanup",
-    "s": 0.01,
-    "status": "ok"
-   },
-   {
-    "stage": "sync",
-    "s": 0.0,
-    "status": "skipped"
    }
   ],
-  "at": "2026-10-29 23:52:46 KST"
+  "at": "2026-10-30 00:08:50 KST"
  },
  "spec": {
-  "key": "19fcdad76c0e6014ce938517edeea339dc4996df",
+  "key": "bb578ef9d0ea4b8ae77c40eacc48ef165936e103",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-29 23:49:23 KST",
+  "at": "2026-10-30 00:17:22 KST",
   "note": "declarative episode.json (41 actors)"
  },
  "maps": {
@@ -104,16 +39,16 @@
  "assets": {
   "key": "44e1bc28edbac13bb7e3af5f1e4c6cf5bf118f4c",
   "ok": true,
-  "seconds": 0.13,
-  "at": "2026-10-29 23:49:24 KST",
+  "seconds": 0.15,
+  "at": "2026-10-30 00:17:23 KST",
   "note": "4 assets, missing=[]"
  },
  "build": {
-  "key": "692490c2a5ae72e9acbc99a1b0575dd8649e4592",
+  "key": "76c42966c0b6ca488a11eafb875d303d14d46ef1",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-29 23:49:24 KST",
-  "note": "41 actors, TOT=42.83s, 1285 frames"
+  "at": "2026-10-30 00:17:23 KST",
+  "note": "41 actors, TOT=43.18s, 1296 frames"
  },
  "preflight": {
   "key": "d5c93883edf31fa52910949a18df59a22a059a4c",
@@ -124,11 +59,11 @@
   "fails": []
  },
  "thumb": {
-  "key": "469557b9ce3036a31f38803d3cf3197347baf142",
+  "key": "68b60e18f29a5f5a6443f04f28a30affbbcd1d9a",
   "ok": true,
-  "seconds": 3.47,
-  "at": "2026-10-29 23:49:28 KST",
-  "note": "generated thumb_hormuz-chokepoint.jpg 591 KB"
+  "seconds": 4.98,
+  "at": "2026-10-30 00:17:28 KST",
+  "note": "generated v2 map_reveal thumb_hormuz-chokepoint.jpg 584 KB"
  },
  "render": {
   "key": "",
@@ -196,7 +131,8 @@
   "key": "",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-29 23:49:24 KST",
-  "note": "WARN draft: 3 issue(s) - --release would FAIL; {'approx': 1, 'fixed': 1, 'outdated': 3, 'verified': 6}"
+  "at": "2026-10-30 00:17:23 KST",
+  "note": "11 claims {'approx': 1, 'fixed': 4, 'verified': 6}",
+  "fails": []
  }
 }

@@ -823,7 +823,7 @@ class SeaSurfaceFX(FCActor):
         cv.restore()
 SEA_HALF_RES = True
 _HS = {}
-WAKE_FAR_HALF = True
+WAKE_FAR_HALF = False   # t696u: far-field wake looked soft at half res -> full res (quality over ~5% render time)
 def _half_surface2():
     if "w" not in _HS: _HS["w"] = skia.Surface(W // 2, H // 2)
     return _HS["w"]

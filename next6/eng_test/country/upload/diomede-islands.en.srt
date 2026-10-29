@@ -1,92 +1,80 @@
 1
-00:00:00,000 --> 00:00:03,933
+00:00:00,000 --> 00:00:03,872
 Why are the US and Russia only 4 km apart
 
 2
-00:00:03,933 --> 00:00:05,591
-at these two tiny islands?
+00:00:03,872 --> 00:00:05,457
+at these two islands?
 
 3
-00:00:05,871 --> 00:00:09,109
-Between Alaska and Russia lies the 82 km
+00:00:05,457 --> 00:00:06,270
+In the middle of the
 
 4
-00:00:09,109 --> 00:00:09,963
-Bering Strait.
+00:00:06,270 --> 00:00:08,942
+82 km Bering Strait sit
 
 5
-00:00:10,244 --> 00:00:12,003
-Right in the middle sit
+00:00:08,942 --> 00:00:11,529
+Big and Little Diomede.
 
 6
-00:00:12,003 --> 00:00:15,177
-Big Diomede in Russia and
+00:00:11,529 --> 00:00:13,269
+Just 3.8 km separates
 
 7
-00:00:15,177 --> 00:00:17,264
-Little Diomede in America.
+00:00:13,269 --> 00:00:15,709
+a Russian border post
 
 8
-00:00:17,594 --> 00:00:20,173
-Less than 4 km separates
-
-9
-00:00:20,173 --> 00:00:22,410
-a Russian military base
-
-10
-00:00:22,410 --> 00:00:24,049
+00:00:15,709 --> 00:00:17,311
 from an Alaskan village.
 
+9
+00:00:17,311 --> 00:00:19,511
+In cold winters, thick sea ice
+
+10
+00:00:19,511 --> 00:00:20,811
+can freeze the gap into
+
 11
-00:00:24,329 --> 00:00:27,373
-Every winter, thick sea ice
-
-12
-00:00:27,373 --> 00:00:28,734
-freezes the channel into
-
-13
-00:00:28,734 --> 00:00:30,179
+00:00:20,811 --> 00:00:22,249
 a solid ice bridge.
 
+12
+00:00:22,249 --> 00:00:23,604
+You could walk across,
+
+13
+00:00:23,604 --> 00:00:26,347
+but a guarded border blocks the ice.
+
 14
-00:00:30,509 --> 00:00:33,226
-But crossing is forbidden,
-
-15
-00:00:33,226 --> 00:00:34,353
-with a military border
-
-16
-00:00:34,353 --> 00:00:35,929
-guarded through the ice.
-
-17
-00:00:36,259 --> 00:00:39,533
+00:00:26,347 --> 00:00:28,670
 Even stranger, the International Date Line
 
+15
+00:00:28,670 --> 00:00:30,469
+slices right between them.
+
+16
+00:00:30,469 --> 00:00:31,929
+When it's Saturday noon
+
+17
+00:00:31,929 --> 00:00:34,129
+in America, Russia is already
+
 18
-00:00:39,533 --> 00:00:41,265
-slices between the islands.
+00:00:34,129 --> 00:00:36,888
+Sunday, almost a day ahead.
 
 19
-00:00:41,545 --> 00:00:43,876
-Look from Little Diomede
+00:00:36,888 --> 00:00:40,088
+Two tiny islands, a 4 km gap, and
 
 20
-00:00:43,876 --> 00:00:46,760
-on Saturday, and Russia is
-
-21
-00:00:46,760 --> 00:00:49,118
-21 hours ahead in Sunday.
-
-22
-00:00:49,548 --> 00:00:52,506
-Two tiny islands, a 4 km ice gap, and
-
-23
-00:00:52,506 --> 00:00:54,672
-21 hours of time travel.
+00:00:40,088 --> 00:00:41,818
+almost a whole day apart.
 

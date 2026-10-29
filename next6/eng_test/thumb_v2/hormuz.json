@@ -1,0 +1,151 @@
+{
+ "preset": "map_reveal",
+ "steps": [
+  [
+   "plate",
+   {
+    "zoom": 1.0,
+    "focus": [
+     640,
+     1000,
+     640
+    ],
+    "soft": 2.0,
+    "falloff": 0.3,
+    "sea_photo": true
+   }
+  ],
+  [
+   "warn_glow",
+   {
+    "center": [
+     670,
+     860
+    ],
+    "r": 420,
+    "op": 0.7,
+    "name": "strait_warning"
+   }
+  ],
+  [
+   "caliper",
+   {
+    "p1": [
+     485,
+     935
+    ],
+    "p2": [
+     850,
+     770
+    ],
+    "label": "ONLY WAY OUT",
+    "px": 50,
+    "side": -1,
+    "name": "gap_caliper",
+    "label_at": [
+     470,
+     700
+    ]
+   }
+  ],
+  [
+   "hero",
+   {
+    "f": "tanker_vlcc_photoreal_3d.png",
+    "center": [
+     760,
+     1430
+    ],
+    "length": 900,
+    "ang": -62,
+    "wake": {
+     "len": 2.2,
+     "alpha": 0.95,
+     "spread": 0.85
+    },
+    "shadow": [
+     16,
+     24,
+     0.5
+    ],
+    "key_frac": [
+     0.6,
+     1.0
+    ]
+   }
+  ],
+  [
+   "flag",
+   {
+    "f": "iran_flag.png",
+    "center": [
+     760,
+     590
+    ],
+    "w": 170,
+    "tilt": 4
+   }
+  ],
+  [
+   "flag",
+   {
+    "f": "oman_flag.png",
+    "center": [
+     235,
+     1130
+    ],
+    "w": 170,
+    "tilt": -5
+   }
+  ],
+  [
+   "inset",
+   {
+    "f": "hormuz_tanker_real.jpg",
+    "center": [
+     270,
+     1480
+    ],
+    "w": 340,
+    "tilt": -4,
+    "crop": [
+     0,
+     60,
+     960,
+     330
+    ],
+    "caption": "20M BARRELS/DAY (2025)"
+   }
+  ],
+  [
+   "number",
+   {
+    "lines": [
+     [
+      "39 KM",
+      230,
+      [
+       255,
+       214,
+       40
+      ]
+     ],
+     [
+      "OIL CHOKEPOINT",
+      96,
+      [
+       255,
+       255,
+       255
+      ]
+     ]
+    ],
+    "center": [
+     540,
+     400
+    ],
+    "tilt": -4
+   }
+  ]
+ ]
+}

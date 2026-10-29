@@ -48,7 +48,7 @@
   "gaps": {},
   "default_gap": 0.05,
   "head": 0.0,
-  "tail": 1.3
+  "tail": 1.1
  },
  "lead": -0.08,
  "roll_shapes": [],
@@ -658,9 +658,9 @@
     "b:L01-0.4",
     "a:L02+1.6",
     [
-     54.4,
-     26.3,
-     820.0
+     55.9,
+     26.0,
+     620.0
     ],
     "move"
    ],
@@ -668,9 +668,9 @@
     "a:L02+1.6",
     "b:L02-0.5",
     [
-     54.4,
-     26.3,
-     790.0
+     55.85,
+     26.02,
+     590.0
     ],
     "drift"
    ],
@@ -678,9 +678,9 @@
     "b:L02-0.5",
     "a:L03+1.3",
     [
-     56.15,
-     26.2,
-     470.0
+     56.7,
+     25.5,
+     440.0
     ],
     "move"
    ],
@@ -688,9 +688,9 @@
     "a:L03+1.3",
     "b:L03-0.6",
     [
-     56.15,
-     26.2,
-     450.0
+     56.74,
+     25.46,
+     420.0
     ],
     "drift"
    ],
@@ -991,8 +991,8 @@
   {
    "beat": "L01",
    "type": "GM.BigNum",
-   "t0": "on:L01:3",
-   "t1": "w:L01:12",
+   "t0": "on:L01:5",
+   "t1": "w:L01:14",
    "args": [
     "1/5",
     [
@@ -1010,9 +1010,9 @@
     ],
     "word": [
      "L01",
-     3
+     5
     ],
-    "beat_end": "=w:L01:12",
+    "beat_end": "=w:L01:14",
     "bob": 5.0
    }
   },
@@ -1022,7 +1022,7 @@
    "class_attrs": {
     "phenomenon": true
    },
-   "t0": "w:L01:11-0.2",
+   "t0": "w:L01:13-0.2",
    "t1": "b:L01+0.1",
    "kw": {
     "spline": "@GAP39",
@@ -1070,7 +1070,7 @@
   {
    "beat": "L01",
    "type": "GM.BigNum",
-   "t0": "on:L01:13",
+   "t0": "on:L01:15",
    "t1": "b:L01+0.1",
    "args": [
     "39 KM",
@@ -1089,7 +1089,7 @@
     ],
     "word": [
      "L01",
-     13
+     15
     ],
     "beat_end": "=b:L01+0.1",
     "bob": 5.0
@@ -1550,16 +1550,16 @@
   {
    "beat": "L03",
    "type": "GM.BigNum",
-   "t0": "on:L03:4",
+   "t0": "on:L03:5",
    "t1": "b:L03-0.05",
    "args": [
-    "20M BARRELS",
+    "20M BARRELS/DAY (2025)",
     [
      "scr",
      0.5,
      0.1
     ],
-    98
+    70
    ],
    "kw": {
     "col": [
@@ -1569,7 +1569,7 @@
     ],
     "word": [
      "L03",
-     4
+     5
     ],
     "beat_end": "=b:L03-0.05",
     "bob": 5.0
@@ -1578,7 +1578,7 @@
   {
    "beat": "L03",
    "type": "PhotoCalloutFX",
-   "t0": "on:L03:6",
+   "t0": "on:L03:8",
    "t1": "b:L03-1.15",
    "kw": {
     "photo": {
@@ -2591,7 +2591,7 @@
   {
    "beat": "L07",
    "type": "GM.BigNum",
-   "t0": "on:L07:10",
+   "t0": "on:L07:11",
    "t1": "b:L07+0.3",
    "args": [
     "3.5-5.5M SPARE",
@@ -2610,7 +2610,7 @@
     ],
     "word": [
      "L07",
-     10
+     11
     ],
     "beat_end": "=b:L07+0.3",
     "bob": 5.0
@@ -2860,10 +2860,10 @@
     ],
     "tag": "hormuz_payoff",
     "label": {
-     "text": "39 KM: THE WORLD'S OIL VALVE",
+     "text": "THE WORLD'S OIL VALVE",
      "x": 540,
-     "y": 190,
-     "size": 44,
+     "y": 210,
+     "size": 64,
      "fg": [
       255,
       214,
@@ -2879,8 +2879,8 @@
       245,
       175
      ],
-     "pad_x": 24,
-     "pad_y": 10,
+     "pad_x": 34,
+     "pad_y": 16,
      "anim": "ee",
      "dur": 0.8,
      "delay": 0.15,
@@ -2909,7 +2909,7 @@
   },
   "convoy": {
    "name": "convoy_photo_closeup",
-   "t": "w:L03:11",
+   "t": "w:L03:12",
    "center": [
     540,
     600
@@ -2997,10 +2997,10 @@
  "imagery_year": 2020,
  "caps": {
   "L01": [
-   "Why does 1/5 of",
-   "the world's oil squeeze",
-   "through a gap",
-   "just 39 km wide?"
+   "Before the 2026 war,",
+   "1/5 of the world's oil",
+   "squeezed through a gap",
+   "just 39 km wide."
   ],
   "L02": [
    "This is the",
@@ -3009,9 +3009,9 @@
    "out of the Persian Gulf."
   ],
   "L03": [
-   "Every day,",
-   "20 million barrels",
-   "of oil pass through,",
+   "Before the war,",
+   "20 million barrels a day",
+   "passed through,",
    "10 supertankers' worth."
   ],
   "L04": [
@@ -3034,9 +3034,9 @@
   ],
   "L07": [
    "Saudi and Emirati",
-   "pipelines bypass it,",
-   "but carry only a few",
-   "million barrels a day."
+   "pipelines can bypass it,",
+   "but only for a fraction",
+   "of that flow."
   ],
   "L08": [
    "39 km of water,",
@@ -3120,20 +3120,21 @@
  },
  "thumb": {
   "text": [
-   "39 KM GAP",
-   "OIL CHOKEPOINT"
+   "39 KM",
+   "OIL CHOKEPOINT",
+   "ONLY WAY OUT",
+   "20M BARRELS/DAY (2025)"
   ],
-  "hero": "Photoreal supertanker close-up in the Strait of Hormuz outbound lane (wake, sea)",
-  "t": 2.0,
-  "hide": [
-   "BigNum"
-  ],
-  "view": [
-   57.1,
-   25.3,
-   540.0
+  "hero": "giant photoreal VLCC + wake heading for the strait (map_reveal)",
+  "t": 3.9,
+  "v2": "thumb_v2.json",
+  "bg_keep": "Clarity|SeaSurface|Grade",
+  "bg_view": [
+   0.9857619615263973,
+   0.4809181450914226,
+   35475.146182076
   ],
   "label": "Hormuz",
-  "why": "title: Why 20% of the World's Oil Squeezes Through This 39 km Gap"
+  "why": "title: Why 20% of the World's Oil Depended on This 39 km Gap (t693u thumb v2)"
  }
 }

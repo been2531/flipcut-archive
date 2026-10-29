@@ -1,26 +1,253 @@
 {
- "grid_crop": [
-  52,
-  152,
-  1028,
-  1768
- ],
- "safe_box": [
-  110,
-  220,
-  970,
-  1540
+ "slug": "hormuz-chokepoint",
+ "preset": "map_reveal",
+ "size": [
+  1080,
+  1920
  ],
  "elements": [
   {
-   "kind": "headline",
-   "text": "39 KM GAP / OIL CHOKEPOINT",
+   "kind": "proof",
+   "name": "strait_warning",
    "bbox": [
-    139,
-    225,
-    945,
-    527
+    376,
+    566,
+    964,
+    1154
+   ]
+  },
+  {
+   "kind": "proof",
+   "name": "gap_caliper",
+   "bbox": [
+    446,
+    715,
+    889,
+    990
+   ]
+  },
+  {
+   "kind": "pill",
+   "name": "gap_caliper_label",
+   "bbox": [
+    266,
+    665,
+    673,
+    735
+   ]
+  },
+  {
+   "kind": "hero",
+   "name": "hero",
+   "bbox": [
+    153,
+    976,
+    1034,
+    1920
+   ],
+   "key": [
+    708,
+    939,
+    1064,
+    1444
+   ]
+  },
+  {
+   "kind": "flag",
+   "name": "iran_flag.png",
+   "bbox": [
+    663,
+    526,
+    857,
+    653
+   ]
+  },
+  {
+   "kind": "flag",
+   "name": "oman_flag.png",
+   "bbox": [
+    137,
+    1065,
+    333,
+    1194
+   ]
+  },
+  {
+   "kind": "inset",
+   "name": "hormuz_tanker_real.jpg",
+   "bbox": [
+    82,
+    1379,
+    458,
+    1580
+   ]
+  },
+  {
+   "kind": "number",
+   "name": "39 KM / OIL CHOKEPOINT",
+   "bbox": [
+    161,
+    236,
+    932,
+    586
    ]
   }
- ]
+ ],
+ "recipe": {
+  "preset": "map_reveal",
+  "steps": [
+   [
+    "plate",
+    {
+     "zoom": 1.0,
+     "focus": [
+      640,
+      1000,
+      640
+     ],
+     "soft": 2.0,
+     "falloff": 0.3,
+     "sea_photo": true
+    }
+   ],
+   [
+    "warn_glow",
+    {
+     "center": [
+      670,
+      860
+     ],
+     "r": 420,
+     "op": 0.7,
+     "name": "strait_warning"
+    }
+   ],
+   [
+    "caliper",
+    {
+     "p1": [
+      485,
+      935
+     ],
+     "p2": [
+      850,
+      770
+     ],
+     "label": "ONLY WAY OUT",
+     "px": 50,
+     "side": -1,
+     "name": "gap_caliper",
+     "label_at": [
+      470,
+      700
+     ]
+    }
+   ],
+   [
+    "hero",
+    {
+     "f": "tanker_vlcc_photoreal_3d.png",
+     "center": [
+      760,
+      1430
+     ],
+     "length": 900,
+     "ang": -62,
+     "wake": {
+      "len": 2.2,
+      "alpha": 0.95,
+      "spread": 0.85
+     },
+     "shadow": [
+      16,
+      24,
+      0.5
+     ],
+     "key_frac": [
+      0.6,
+      1.0
+     ]
+    }
+   ],
+   [
+    "flag",
+    {
+     "f": "iran_flag.png",
+     "center": [
+      760,
+      590
+     ],
+     "w": 170,
+     "tilt": 4
+    }
+   ],
+   [
+    "flag",
+    {
+     "f": "oman_flag.png",
+     "center": [
+      235,
+      1130
+     ],
+     "w": 170,
+     "tilt": -5
+    }
+   ],
+   [
+    "inset",
+    {
+     "f": "hormuz_tanker_real.jpg",
+     "center": [
+      270,
+      1480
+     ],
+     "w": 340,
+     "tilt": -4,
+     "crop": [
+      0,
+      60,
+      960,
+      330
+     ],
+     "caption": "20M BARRELS/DAY (2025)"
+    }
+   ],
+   [
+    "number",
+    {
+     "lines": [
+      [
+       "39 KM",
+       230,
+       [
+        255,
+        214,
+        40
+       ]
+      ],
+      [
+       "OIL CHOKEPOINT",
+       96,
+       [
+        255,
+        255,
+        255
+       ]
+      ]
+     ],
+     "center": [
+      540,
+      400
+     ],
+     "tilt": -4
+    }
+   ]
+  ]
+ },
+ "gates": {
+  "low_detail": 0.217,
+  "bare_bg": 0.165,
+  "hero_frac": 0.401,
+  "fails": []
+ }
 }

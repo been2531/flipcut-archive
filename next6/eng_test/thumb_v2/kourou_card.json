@@ -1,0 +1,6 @@
+{"preset": "card", "steps": [
+ ["plate", {"zoom": 1.0, "focus": [540, 760, 700], "soft": 0, "falloff": 0.1, "top_dark": 0, "bot_dark": 0, "sea_photo": 0.6}],
+ ["glow_line", {"pts": [[205, 1020], [330, 760], [520, 560], [720, 470], [905, 445]], "col": [255, 214, 40], "w": 14, "glow": 22, "dash": 34, "name": "voyage"}],
+ ["pill", {"txt": "KOUROU", "center": [300, 1110], "px": 60, "bgc": [16, 22, 34]}],
+ ["pill", {"txt": "EUROPE", "center": [820, 360], "px": 60, "bgc": [16, 22, 34]}]
+]}

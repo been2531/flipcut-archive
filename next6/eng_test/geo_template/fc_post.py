@@ -25,6 +25,20 @@ def thumb(ns, force=False):
     if isinstance(t, str):   # spec time language (2026-10-29 hormuz)
         import fc_spec; t = fc_spec.time_fn(ns["TL"], ns.get("LEAD", -0.08))(t)
     os.makedirs(os.path.dirname(out), exist_ok=True)
+    if T.get("v2"):   # (t693u) thumb v2: photoreal hero + number + proof graphic + filled lower area, preset rotated via THUMB_LOG
+        import json as _j, re as _re, thumb2
+        rc = _j.load(open(os.path.join(ns["HERE"], T["v2"]))); bg = T.get("bg")
+        if not bg:
+            bg = os.path.join(EPD, "thumb", "bg_0.png"); keep = ep.actors
+            if T.get("bg_keep"): ep.actors = [a for a in keep if _re.search(T["bg_keep"], type(a).__name__ + "#" + str(getattr(a, "tag", "")))]
+            cam0 = ep.camk.view
+            if T.get("bg_view"): ep.camk.view = lambda _t, v=tuple(T["bg_view"]): v     # fixed framing (recipe coords are tied to it)
+            try: Image.fromarray(_still(ep, float(t))).save(bg)
+            finally: ep.actors = keep; ep.camk.view = cam0
+        L = thumb2.build(rc, bg, out, slug)
+        if L["gates"]["fails"]: print("   thumb v2 gates:", L["gates"]["fails"])
+        else: thumb2.log(slug, rc["preset"], out)
+        return dict(status="generated v2 " + rc["preset"], path=out, t=round(float(t), 2), bytes=os.path.getsize(out), gates=L["gates"])
     bg = os.path.join(EPD, "thumb", "bg_0.png")
     hide = tuple(T.get("hide") or ())   # class names kept out of the thumb background (e.g. BigNum would ghost behind the thumb text)
     keep = ep.actors
