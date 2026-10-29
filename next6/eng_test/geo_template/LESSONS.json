@@ -192,6 +192,14 @@
    "quote": "물결도 그렇고 화물선도 아직 약해",
    "rule": "Hero 3D assets must be photoreal, not low-poly toy: textured heroes (ships, wakes, sea plates) need real surface detail (weathering, AO, shadows, foam); flat-fill share must stay <= 0.10",
    "enforcement": "preflight:hero-photoreal"
+  },
+  {
+   "id": "L023",
+   "date": "2026-10-29",
+   "ref": "t684u",
+   "quote": "확실히 좋아졌어 아쉬운점은 다음에",
+   "rule": "Deferred kourou-rocket weaknesses for next episodes: (1) a deck/hero rocket must read as a rocket without a text label — visible nose cone/fairing, interstage bands, engine bell/nozzle detail, not a plain white cylinder; (2) falling boosters/stages at map scale must be larger (>=180px on screen) and photoreal, not thin sticks; (3) at map-ocean <-> photo-ocean transitions, match hue/value so no green/teal blend band appears (colour-match or crossfade through a matched grade).",
+   "enforcement": "review:hero-readability-and-ocean-blend"
   }
  ]
 }

@@ -74,13 +74,17 @@
    },
    "min_px": 250,
    "use": "launch hero: rocket -> booster sep -> fairing sep -> payload",
-   "status": "candidate",
+   "status": "approved",
    "id": "ariane_rocket_boosters",
    "episodes": [
     "kourou-rocket"
    ],
    "preview": "previews/ariane_rocket_boosters.png",
-   "added": "2026-10-29"
+   "added": "2026-10-29",
+   "approved": {
+    "at": "2026-10-29 18:51 KST",
+    "by": "중현 님 t684u"
+   }
   },
   "rocket_plume": {
    "type": "fx_preset",
@@ -90,13 +94,17 @@
    },
    "min_px": 120,
    "use": "Mach-diamond exhaust plume + FBM smoke (any rocket/missile)",
-   "status": "candidate",
+   "status": "approved",
    "id": "rocket_plume",
    "episodes": [
     "kourou-rocket"
    ],
    "preview": "previews/rocket_plume.png",
-   "added": "2026-10-29"
+   "added": "2026-10-29",
+   "approved": {
+    "at": "2026-10-29 18:51 KST",
+    "by": "중현 님 t684u"
+   }
   },
   "booster_splash": {
    "type": "fx_preset",
@@ -109,13 +117,17 @@
    },
    "min_px": 60,
    "use": "falling stage tumbles into the sea -> foam rings + spray",
-   "status": "candidate",
+   "status": "approved",
    "id": "booster_splash",
    "episodes": [
     "kourou-rocket"
    ],
    "preview": "previews/booster_splash.png",
-   "added": "2026-10-29"
+   "added": "2026-10-29",
+   "approved": {
+    "at": "2026-10-29 18:51 KST",
+    "by": "중현 님 t684u"
+   }
   },
   "hurricane_spiral": {
    "type": "fx_actor",
@@ -136,13 +148,17 @@
    },
    "min_px": 180,
    "use": "animated FBM cyclones drifting along tracks + belt/safe bands",
-   "status": "candidate",
+   "status": "approved",
    "id": "hurricane_spiral",
    "episodes": [
     "kourou-rocket"
    ],
    "preview": "previews/hurricane_spiral.png",
-   "added": "2026-10-29"
+   "added": "2026-10-29",
+   "approved": {
+    "at": "2026-10-29 18:51 KST",
+    "by": "중현 님 t684u"
+   }
   },
   "equator_glow": {
    "type": "fx_actor",
@@ -182,13 +198,17 @@
    },
    "min_px": 600,
    "use": "glowing line with travelling comets (rotation / flow); globe:true follows the curved globe",
-   "status": "candidate",
+   "status": "approved",
    "id": "equator_glow",
    "episodes": [
     "kourou-rocket"
    ],
    "preview": "previews/equator_glow.png",
-   "added": "2026-10-29"
+   "added": "2026-10-29",
+   "approved": {
+    "at": "2026-10-29 18:51 KST",
+    "by": "중현 님 t684u"
+   }
   },
   "jwst_3d": {
    "type": "3d_sprite",
@@ -197,13 +217,17 @@
    ],
    "min_px": 120,
    "use": "JWST payload sprite (deploys from HeroLaunchFX payload)",
-   "status": "candidate",
+   "status": "approved",
    "id": "jwst_3d",
    "episodes": [
     "kourou-rocket"
    ],
    "preview": "previews/jwst_3d.png",
-   "added": "2026-10-29"
+   "added": "2026-10-29",
+   "approved": {
+    "at": "2026-10-29 18:51 KST",
+    "by": "중현 님 t684u"
+   }
   },
   "ship_rocket_photoreal_3d": {
    "type": "3d_sprite+actor",
@@ -237,14 +261,18 @@
    },
    "min_px": 400,
    "use": "photoreal top-down cargo ship carrying an Ariane stage on deck (bow +X, cargo u 0.36-0.90) with photo wake + refraction; set deck_glow.t to the VO word",
-   "status": "candidate",
+   "status": "approved",
    "id": "ship_rocket_photoreal_3d",
    "episodes": [
     "kourou-rocket"
    ],
    "preview": "previews/ship_rocket_photoreal_3d.png",
    "added": "2026-10-29",
-   "flat_frac": 0.019
+   "flat_frac": 0.019,
+   "approved": {
+    "at": "2026-10-29 18:51 KST",
+    "by": "중현 님 t684u"
+   }
   },
   "ship_wake_photoreal": {
    "type": "photo_matte",
@@ -261,14 +289,18 @@
    },
    "min_px": 300,
    "use": "bow wave + turbulent Kelvin arms + turquoise prop wash; apex at right edge, wash runs left; flow-scrolled + boil displacement",
-   "status": "candidate",
+   "status": "approved",
    "id": "ship_wake_photoreal",
    "episodes": [
     "kourou-rocket"
    ],
    "preview": "previews/ship_wake_photoreal.png",
    "added": "2026-10-29",
-   "flat_frac": 0.002
+   "flat_frac": 0.002,
+   "approved": {
+    "at": "2026-10-29 18:51 KST",
+    "by": "중현 님 t684u"
+   }
   },
   "ocean_photo_surface": {
    "type": "photo_tile",
@@ -290,13 +322,17 @@
    },
    "min_px": 0,
    "use": "open-ocean close-up surface: mirror-tiled swell photo + drifting 2nd layer + screen-fixed sun glint, land-masked",
-   "status": "candidate",
+   "status": "approved",
    "id": "ocean_photo_surface",
    "episodes": [
     "kourou-rocket"
    ],
    "preview": "previews/ocean_photo_surface.png",
-   "added": "2026-10-29"
+   "added": "2026-10-29",
+   "approved": {
+    "at": "2026-10-29 18:51 KST",
+    "by": "중현 님 t684u"
+   }
   }
  }
 }

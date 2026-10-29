@@ -19,34 +19,110 @@
  "madeForKids": false,
  "selfDeclaredMadeForKids": false,
  "containsSyntheticMedia": true,
- "doNotUpload": true,
+ "doNotUpload": false,
  "playlistId": "PLPieavUuLBEo",
  "firstComment": "Sitting just 5 degrees from the Equator gives European rockets a free 1,670 km/h slingshot boost! Did you know French Guiana is legally part of France and uses the Euro? 👇",
  "localizations": {
-  "ar": {"title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."},
-  "de": {"title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."},
-  "de-DE": {"title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."},
-  "en": {"title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."},
-  "es": {"title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."},
-  "es-US": {"title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."},
-  "fr": {"title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."},
-  "fr-FR": {"title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."},
-  "hi": {"title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."},
-  "id": {"title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."},
-  "it": {"title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."},
-  "ja": {"title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."},
-  "ko": {"title": "유럽이 로켓을 대서양 건너 남미 정글까지 배로 실어 날라서 쏘는 이유 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."},
-  "ms": {"title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."},
-  "nl": {"title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."},
-  "pl": {"title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."},
-  "pt": {"title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."},
-  "pt-BR": {"title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."},
-  "ru": {"title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."},
-  "th": {"title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."},
-  "tr": {"title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."},
-  "uk": {"title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."},
-  "vi": {"title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."},
-  "zh-Hans": {"title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."},
-  "zh-Hant": {"title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀", "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."}
- }
+  "ar": {
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  },
+  "de": {
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  },
+  "de-DE": {
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  },
+  "en": {
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  },
+  "es": {
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  },
+  "es-US": {
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  },
+  "fr": {
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  },
+  "fr-FR": {
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  },
+  "hi": {
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  },
+  "id": {
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  },
+  "it": {
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  },
+  "ja": {
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  },
+  "ko": {
+   "title": "유럽이 로켓을 대서양 건너 남미 정글까지 배로 실어 날라서 쏘는 이유 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  },
+  "ms": {
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  },
+  "nl": {
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  },
+  "pl": {
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  },
+  "pt": {
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  },
+  "pt-BR": {
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  },
+  "ru": {
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  },
+  "th": {
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  },
+  "tr": {
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  },
+  "uk": {
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  },
+  "vi": {
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  },
+  "zh-Hans": {
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  },
+  "zh-Hant": {
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "description": "Why does Europe ship its giant space rockets 7,000 km across the Atlantic Ocean to launch from the jungle of South America?\n\nNarration: AI voice."
+  }
+ },
+ "doNotUploadReason": "scheduled upload: 2026-10-28 schedule refill task (FlipCut Shorts Manager)"
 }
