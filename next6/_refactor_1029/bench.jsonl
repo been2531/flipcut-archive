@@ -11,3 +11,8 @@
 {"label": "flipcut_build_after_recover", "wall_s": 0.5, "peak_tree_rss_mb": 27, "peak_tree_pss_mb": 18, "rc": 1}
 {"label": "flipcut_build_after_recover", "wall_s": 76.3, "peak_tree_rss_mb": 3672, "peak_tree_pss_mb": 2496, "rc": 0}
 {"label": "flipcut_incremental_words", "wall_s": 18.4, "peak_tree_rss_mb": 2526, "peak_tree_pss_mb": 1739, "rc": 0}
+{"label": "before_like_legacy_video_pss", "wall_s": 71.6, "peak_tree_rss_mb": 3730, "peak_tree_pss_mb": 3482, "rc": 0}
+{"label": "after_video_pss_cold", "wall_s": 0.5, "peak_tree_rss_mb": 20, "peak_tree_pss_mb": 14, "rc": 0}
+{"label": "after_video_pss_cold", "wall_s": 57.1, "peak_tree_rss_mb": 3705, "peak_tree_pss_mb": 2532, "rc": 0}
+{"label": "after_video_pss_warm", "wall_s": 1.6, "peak_tree_rss_mb": 182, "peak_tree_pss_mb": 159, "rc": 0}
+{"label": "flipcut_nochange", "wall_s": 5.0, "peak_tree_rss_mb": 457, "peak_tree_pss_mb": 446, "rc": 0}
