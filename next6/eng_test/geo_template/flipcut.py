@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """flipcut.py — ONE entry point for the whole FlipCut GGT episode pipeline (stage graph in MODULES.md).
 
-    /workspace/venv-map/bin/python geo_template/flipcut.py build <slug> [--release] [--sync] [--force STAGE[,STAGE]] [--only STAGE[,..]] [--from STAGE]
+    python3 geo_template/flipcut.py build <slug> [--release] [--sync] [--force STAGE[,STAGE]] [--only STAGE[,..]] [--from STAGE]
     /workspace/venv-map/bin/python geo_template/flipcut.py status <slug>
     /workspace/venv-map/bin/python geo_template/flipcut.py clean <slug> [--purge-cache]
 
@@ -13,6 +13,9 @@ os.environ.setdefault("OMP_NUM_THREADS", "1")
 TPL = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(TPL)
 sys.path.insert(0, TPL)
 PY_MAP = "/workspace/venv-map/bin/python"; PY_KOKORO = "/workspace/venv-kokoro/bin/python"
+if __name__ == "__main__" and os.path.exists(PY_MAP) and not os.environ.get("FC_REEXEC"):
+    try: import skia  # noqa: F401
+    except ImportError: os.environ["FC_REEXEC"] = "1"; os.execv(PY_MAP, [PY_MAP] + sys.argv)   # `python3 flipcut.py ...` works too: hop into the render venv
 STAGES = ["spec", "tts", "maps", "assets", "build", "thumb", "preflight", "render", "mix", "qc", "meta", "package", "cleanup", "sync"]
 
 def H(*parts):
@@ -125,7 +128,8 @@ class Pipeline:
         s.done("thumb", H(fsig(r["path"])), time.time() - t, note=f"{r['status']} {os.path.basename(r['path'])} {r['bytes']//1024} KB")
     def st_preflight(s):
         t = time.time(); rel = s.o["release"]
-        key = H(code_sig(), fsig(s.SRC, s.SPEC, f"{s.HERE}/lines.json", f"{s.EPD}/meta.json", f"{s.EPD}/thumb/thumb_{s.slug}.jpg"), rel)
+        key = H(code_sig(), fsig(s.SRC, s.SPEC, f"{s.HERE}/lines.json", f"{s.EPD}/meta.json", f"{s.EPD}/thumb/thumb_{s.slug}.jpg",
+                                       f"{s.HERE}/tts/words.json", f"{s.HERE}/tts/takes.json", *sorted(glob.glob(f"{s.HERE}/tts/L*_c.wav"))), rel)
         if s.cached("preflight", key): return s.skip("preflight")
         r = subprocess.run([PY_MAP, f"{TPL}/preflight.py", s.SRC] + (["--release"] if rel else []), capture_output=True, text=True, cwd=s.HERE)
         ok = "PREFLIGHT PASS" in r.stdout

@@ -1,0 +1,342 @@
+"""preflight.py <episode script.py> [--no-stills] [--fps 10]
+Pre-render gate for GGT-template episodes (research1021/PRERENDER_CHECKLIST.md). NO full render: imports the episode, then checks
+ plan     first word <= 0.2 s, length, wpm, visual tail, captions = GGT preset, SatDim <= 0.12 (0 at t=0), cut-outs thin-edge preset,
+          NeonTerr style, labels (country ALL CAPS w/ arrow at t=0 and TOT, cities Mixed Case), meta doNotUpload / AI-voice line
+ camera   analytic EaseCam path at 30 fps: longest still <= 1.6 s, moving share, closest >= 1 km, max zoom speed, loop view, layer cover
+ layout   qc_kit at --fps over the whole timeline: text overlaps, margins, Shorts UI column, caption band, prop/badge pos+size, <= 2 props,
+          icon-icon overlaps, word timing (|d_on| <= 0.3, linger, flash), icon share 0.42-0.63, groups/10 s <= 5
+ place    props/badges/icons never cover labels/numbers/captions, Icon <= 0.35 W, props anchored to the map (no ("scr",..) sticker)
+ quality  + flat-vector gate: > 15 flat-fill patches = cheap/cartoon (Korea phone) -> fail
+ thumb    THUMB plan dict (1-2 English lines <= 3 words, hero, title keywords); --release: thumb/thumb_<slug>.jpg 1080x1920 < 2 MB
+ stills   ~8 key stills (t=0, TOT, label beats, drift holds) -> map saturation (target ~0.47, 0.34-0.67), loop still MAD,
+          contact sheet <ep>/qc/preflight_stills.jpg for a visual check
+Writes <ep>/qc/preflight.json; prints FAIL lines + 'PREFLIGHT PASS' / 'PREFLIGHT FAIL (n)'. Exit code 0 = pass."""
+import sys,os,json,math,importlib.util,numpy as np
+args=[a for a in sys.argv[1:] if not a.startswith("--")]; OPT=sys.argv[1:]
+SRC=os.path.abspath(args[0]); HERE=os.path.dirname(SRC); EPD=os.path.dirname(HERE) if os.path.basename(HERE)=="ggt" else HERE
+FPS=float(OPT[OPT.index("--fps")+1]) if "--fps" in OPT else 10.0
+sys.path.insert(0,HERE); sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+sys.argv=[SRC]
+spec=importlib.util.spec_from_file_location("ep_mod",SRC); E=importlib.util.module_from_spec(spec); spec.loader.exec_module(E)
+import gt, qc_kit as Q, ggt_motion as GM, ggt_kit as K
+from gt import M,W,H
+ep=E.ep; A=ep.actors; TL=E.TL; TOT=E.TOT; os.makedirs(f"{HERE}/qc",exist_ok=True)
+FL=[]; R={}
+def fail(sec,msg): FL.append(f"[{sec}] {msg}")
+cls=lambda a:type(a).__name__
+# ---------------------------------------------------------------- plan
+ks=TL.order; w0=TL.a(ks[0])+max(0.0,TL.words[ks[0]][0][0]); lastw=TL.b(ks[-1]); nw=sum(len(TL.txt(k).split()) for k in ks)
+wpm=nw/(lastw-w0)*60; tail=TOT-lastw
+R["plan"]=dict(total=TOT,first_word=round(w0,2),wpm=round(wpm),tail=round(tail,2),lines=len(ks),words=nw)
+if w0>0.2: fail("plan",f"first word at {w0:.2f} s (> 0.2)")
+target=float(OPT[OPT.index("--target")+1]) if "--target" in OPT else None
+if target and abs(TOT-target)>target*0.08: fail("plan",f"length {TOT:.1f} s vs target {target}")
+if not 150<=wpm<=215: fail("plan",f"VO {wpm:.0f} wpm (GGT 176-211)")
+if not 1.0<=tail<=3.5: fail("plan",f"visual tail {tail:.2f} s (want 1.5-3)")
+cp=getattr(K,"CAP",{})
+if not (abs(cp.get("size",0)-50)<=2 and abs(cp.get("yc",0)-0.713)<=0.01): fail("plan",f"captions not GGT preset: {cp}")
+for a in A:
+    n=cls(a)
+    if n=="SatDim":
+        vals=[v for _,v in a.amount] if isinstance(a.amount,list) else [a.amount]
+        if max(vals)>0.121: fail("plan",f"SatDim max {max(vals)} (> 0.12: no surround dimming)")
+        if K._keys(a.amount,0.0,a.tl,0.0)>0.003: fail("plan","SatDim > 0 at t=0 (wide country frame must not be dimmed)")
+    if n in("Cutout","FadeCut") and getattr(a,"thick",0)>0: fail("plan",f"cut-out with slab thick={a.thick} (GGT_CUTOUT: thick 0)")
+    if n=="NeonTerr" and getattr(a,"style","ggt")!="ggt": fail("plan","NeonTerr style neon (GGT: style='ggt')")
+labs=[a for a in A if cls(a)=="CountryLabel"]
+c0=[a for a in labs if a.t0<=0.0<=a.t1 and a.txt.isupper()]; c1=[a for a in labs if a.t0<=TOT-0.02<=a.t1 and a.txt.isupper()]
+if not c0: fail("plan","no ALL-CAPS country label on frame 0")
+if not c1: fail("plan","no ALL-CAPS country label at TOT (loop)")
+for a in labs:
+    if a.txt.isupper() and not a.leader and a in c0: fail("plan",f"country label {a.txt} without arrow")
+    if not a.txt.isupper() and a.txt.upper()==a.txt: pass
+    if not a.txt.isupper() and a.cap/H>0.035: fail("plan",f"city label {a.txt} cap {a.cap/H:.3f} H (2.8 %)")
+    if getattr(a,"word",None) is None and a not in c0+c1: fail("plan",f"label {a.txt} not word-timed")
+cuts=[a for a in A if cls(a) in("Cutout","FadeCut")]
+if not any(a.t0<=0<=a.t1 for a in cuts): fail("plan","no flag cut-out on frame 0")
+if not any(a.t0<=TOT-0.02<=a.t1 for a in cuts): fail("plan","no flag cut-out at TOT (loop)")
+try:
+    meta=json.load(open(f"{EPD}/meta.json"))
+    if meta.get("doNotUpload") is not True: fail("plan","meta doNotUpload is not true")
+    if "Narration: AI voice" not in meta.get("description",""): fail("plan","meta description lacks 'Narration: AI voice'")
+    if str(meta.get("categoryId"))!="27" or meta.get("madeForKids") is not False: fail("plan","meta category 27 / madeForKids false")
+except FileNotFoundError: fail("plan","meta.json missing")
+import re as _re0
+# ---------------------------------------------------------------- LESSONS LOG checks (2026-10-22; research1021/PRERENDER_CHECKLIST.md)
+_TXT=" ".join(TL.txt(k) for k in TL.order)
+# (a) place-name pronunciation: PLACES listed, each in pronunciations.json with an STT-tested respelling; TTS takes record the respelling
+try: _PR=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"pronunciations.json")))
+except Exception: _PR={}
+_PL=getattr(E,"PLACES",None)
+if _PL is None: fail("plan","no PLACES list (Korean/foreign names spoken by TTS; [] if none) - lesson a")
+else:
+    try: _tk=json.load(open(f"{HERE}/tts/takes.json"))
+    except Exception: _tk={}
+    for _p in _PL:
+        _e=_PR.get(_p)
+        if not _e or not _e.get("tested"): fail("plan",f"place '{_p}' not STT-tested in pronunciations.json (lesson a)"); continue
+        for k in TL.order:
+            if _p.lower() in TL.txt(k).lower() and _e.get("tts")!=_p and _tk.get(k,{}).get("respelling")!=_e["tts"]: fail("plan",f"{k} speaks '{_p}' without the tested respelling '{_e['tts']}' (lesson a)")
+# (b) anachronism: lines narrating a year before the imagery year need a HISTORY entry (paint-out or why not needed)
+_IMY=int(getattr(E,"IMAGERY_YEAR",2016)); _HI=getattr(E,"HISTORY",{}) or {}
+for k in TL.order:
+    _ys=[int(y) for y in _re0.findall(r"\b(1[89]\d\d|20[0-2]\d)\b",TL.txt(k)+" "+" ".join(getattr(E,"CAPS",{}).get(k,[])))]
+    if any(y<_IMY for y in _ys) and (k not in _HI or len(str(_HI[k]))<10): fail("plan",f"{k} narrates {min(_ys)} (< imagery {_IMY}): declare HISTORY['{k}'] = paint-out / why the imagery is still valid (lesson b)")
+# (f) flag-fill flash: a cut-out shown < 1 s away from the loop ends
+for a in A:
+    if cls(a) in("Cutout","FadeCut") and 0.5<a.t0 and a.t1<TOT-0.5 and a.t1-a.t0<1.0: fail("plan",f"flag/cut-out flash {a.t0:.2f}-{a.t1:.2f} s (< 1 s, lesson f)")
+# (i) length 35-45 s unless LENGTH_WHY
+if not 35<=TOT<=45.5 and len(str(getattr(E,"LENGTH_WHY","")))<15: fail("plan",f"length {TOT:.1f} s outside 35-45 s; tighten the script or set LENGTH_WHY (lesson i)")
+# (d) old/new routes forming a closed loop while both visible
+_GR=[a for a in A if cls(a)=="GlowRoute"]
+def _pts(a):
+    for nm_ in("pts","path","route","points"):
+        v=getattr(a,nm_,None)
+        if v is not None and len(v)>=2: return np.asarray(v,float)
+    return None
+def _dk(p,q): return math.hypot((p[0]-q[0])*111.3*math.cos(math.radians(p[1])),(p[1]-q[1])*111.0)
+for i_,a in enumerate(_GR):
+    for b in _GR[i_+1:]:
+        pa,pb=_pts(a),_pts(b)
+        if pa is None or pb is None: continue
+        ov_=min(a.t1,b.t1)-max(a.t0,b.t0)
+        ends=sorted([_dk(pa[0],pb[0])+_dk(pa[-1],pb[-1]),_dk(pa[0],pb[-1])+_dk(pa[-1],pb[0])])[0]
+        if ov_>0.5 and ends<8.0 and _dk(pa[0],pa[-1])>5: fail("layout",f"two routes share both ends and are visible together {ov_:.1f} s ({max(a.t0,b.t0):.1f} s): closed-loop shape - fade the old one first (lesson d)")
+# ---------------------------------------------------------------- camera
+cam=E.cam; fps=30.0; ts=np.arange(0,TOT,1/fps); V=np.array([cam.view(t) for t in ts]); ls=np.log(V[:,2])
+zv=np.gradient(ls,1/fps); pv=np.hypot(np.gradient(V[:,0],1/fps),np.gradient(V[:,1],1/fps))*V[:,2]/W
+st=(np.abs(zv)<0.08)&(pv<0.04); run=best=0; bt=0   # ~2.7x the optical camstats thresholds (calibrated on NL t4: optical read 1.8 s where 0.06 saw 1.15 s)
+for i,x in enumerate(st):
+    run=run+1 if x else 0
+    if run>best: best=run; bt=ts[i]
+lat=np.degrees(2*np.arctan(np.exp(V[:,1]))-np.pi/2); km=W*6371*np.cos(np.radians(lat))/V[:,2]
+lv=[float(abs(V[-1][0]-V[0][0])*V[0][2]),float(abs(V[-1][1]-V[0][1])*V[0][2]),float(abs(math.log(V[-1][2]/V[0][2])))]
+cover=0; cov_t=[]
+for name,s0,s1,_ in E.LAYERS:
+    if s0<=0: continue
+    j=json.load(open(f"/workspace/next6/eng_test/maps3/{name}.json"))
+    for t,v in zip(ts,V):
+        if v[2]<s0: continue
+        x0=v[0]-W/2/v[2]; x1=v[0]+W/2/v[2]; yt=v[1]+M.CY/v[2]; yb=v[1]-(H-M.CY)/v[2]
+        if x0<j["x0"] or x1>j["x1"] or yt>j["ytop"] or yb<j["ybot"]: cover+=1; cov_t.append((name,round(float(t),2)))
+R["camera"]=dict(longest_still_s=round(best/fps,2),still_end_t=round(float(bt),2),moving_frac=round(float((~st).mean()),3),closest_km=round(float(km.min()),2),
+                 widest_km=round(float(km.max()),1),max_zoom_v=round(float(np.abs(zv).max()),2),loop_view_diff=[round(x,3) for x in lv],layer_gaps=cover,gap_t=cov_t[:8])
+if best/fps>1.5: fail("camera",f"longest still {best/fps:.2f} s ending {bt:.2f} (> 1.5, lesson f)")
+if km.min()<1.0: fail("camera",f"closest {km.min():.2f} km (< 1 km)")
+if np.abs(zv).max()>8.5: fail("camera",f"max zoom speed {np.abs(zv).max():.2f}/s (> 8.5)")
+if max(lv[0],lv[1])>2 or lv[2]>0.01: fail("camera",f"loop: end view != start view {lv}")
+_cok=getattr(E,"COVER_OK",{})   # {layer: reason} feathered layer over a matching base (seam checked on the stills); anything else fails
+_cbad=[c for c in cov_t if c[0] not in _cok]
+if _cbad: fail("camera",f"{len(_cbad)} frames outside a layer extent, e.g. {_cbad[:4]}")
+for k,v in _cok.items():
+    if len(str(v))<12: fail("camera",f"COVER_OK {k}: reason too short")
+R["camera"]["cover_ok"]=sorted(_cok)
+# (e) labels on screen while the camera pans fast -> must exit before the pan (lesson e)
+for a in [x for x in A if cls(x)=="CountryLabel"]:
+    if a.t0<=0.0 or a.t1>=TOT-0.05 or isinstance(getattr(a,"pos",None),(tuple,list)) and len(a.pos) and a.pos[0]=="scr": continue
+    _m=(ts>=a.t0+0.3)&(ts<=a.t1)
+    if _m.any() and float(pv[_m].max())>0.25: fail("layout",f"label {a.txt} still on screen during a fast pan ({float(pv[_m].max()):.2f} W/s at {float(ts[_m][np.argmax(pv[_m])]):.2f} s) - exit before the pan (lesson e)")
+# ---------------------------------------------------------------- layout / placement / timing / share (ggtqc rules)
+tsl=np.round(np.arange(0.05,TOT-0.05,1/FPS),3); frames=Q.collect(ep,tsl); fl=Q.check(frames)
+for d in Q.summarize(fl):
+    if not d["allowed"]: fail("layout",f"{d['type']} {d['a']} {d.get('b') or ''} {d['t0']}-{d['t1']}")
+if Q.UNKNOWN: fail("layout",f"unclassified actor classes {sorted(Q.UNKNOWN)} (add to qc_kit)")
+ICONC=("Prop","Badge","NoSign","FlagBadge","Icon"); SHAREC=ICONC+("StormFX","WaterSurge","FlowArrows","ShipFX"); hold=lambda a,t:a.t0+0.3<=t<=a.t1
+per=[]; place={}; ov={}
+for fr in frames:
+    t=fr["t"]; els=[e for e in fr["els"] if e["idx"]>=0]; ic=[e for e in els if cls(A[e["idx"]]) in ICONC]; sh_=[e for e in els if cls(A[e["idx"]]) in SHAREC]; pr=[e for e in ic if cls(A[e["idx"]])=="Prop"]
+    per.append((t,len(sh_),len(pr)))
+    if len(pr)>2: place.setdefault(("props>2",""),[]).append(t)
+    for e in ic+[e for e in els if cls(A[e["idx"]]) in("BigNum","Pill","CountryLabel")]:
+        a=A[e["idx"]]; x0,y0,x1,y1=e["bbox"]; cx,cy=(x0+x1)/2/W,(y0+y1)/2/H; c=cls(a)
+        if not hold(a,t): continue
+        if y1>0.655*H: place.setdefault(("caption_band",e["id"]),[]).append(t)
+        if c=="Prop" and getattr(a,"role","prop")!="badge":
+            if not(0.2<=cx<=0.8 and 0.15<=cy<=0.55): place.setdefault(("prop_pos",e["id"]),[]).append(t)
+            m=max(x1-x0,y1-y0)
+            if not(200<=m<=378): place.setdefault(("prop_size",e["id"]),[]).append(t)   # lesson c: small props fail
+        if c=="Badge":
+            if not(0.10<=cy<=0.65): place.setdefault(("badge_pos",e["id"]),[]).append(t)
+            if not(93<=x1-x0<=165): place.setdefault(("badge_size",e["id"]),[]).append(t)
+    txt_=[e for e in els if cls(A[e["idx"]]) in("BigNum","Pill","CountryLabel","Label")]
+    for p in ic:                                   # graphic placement (2026-10-22): props/badges never cover labels / numbers
+        if not hold(A[p["idx"]],t): continue
+        for q in txt_:
+            if int((Q._dil(p["mask"],2)&q["mask"]).sum())>0: place.setdefault(("covers_label",p["id"]+" x "+q["id"]),[]).append(t)
+        if cls(A[p["idx"]])=="Icon":
+            x0,y0,x1,y1=p["bbox"]
+            if max(x1-x0,y1-y0)>378: place.setdefault(("icon_size>0.35W",p["id"]),[]).append(t)
+    for i,p in enumerate(ic):
+        for q in ic[i+1:]:
+            if p["idx"]!=q["idx"] and "NoSign" not in p["id"]+q["id"] and int((Q._dil(p["mask"],2)&q["mask"]).sum())>0: ov.setdefault((p["id"],q["id"]),[]).append(t)
+for (k,i),v in place.items(): fail("place",f"{k} {i} {min(v)}-{max(v)}")
+for (p,q),v in ov.items(): fail("place",f"icon overlap {p} x {q} {min(v)}-{max(v)}")
+tim=[]
+for i,a in enumerate(A):
+    if getattr(a,"word",None) is None: continue
+    d=a.t0-a.word_t; lin=a.t1-a.beat_end; dur=a.t1+getattr(a,"dur_out",GM.EXIT.get(getattr(a,"exit","none"),0))-a.t0
+    tim.append(round(d,2))
+    if abs(d)>0.3: fail("timing",f"{Q.name(i,a)} enters {d:+.2f} s from its word")
+    if lin>0.3: fail("timing",f"{Q.name(i,a)} lingers {lin:.2f} s after its beat")
+    if dur<0.6: fail("timing",f"{Q.name(i,a)} on screen {dur:.2f} s (flash)")
+sec=np.zeros(int(math.ceil(TOT)),int)
+for t,n,_ in per: sec[int(t)]=max(sec[int(t)],n)
+for g_ in A:
+    if cls(g_) in SHAREC[len(ICONC):] or getattr(g_,"vehicle",False):   # vehicle graphics (ShipFX/CarFX/RocketFX on real paths) count like phenomenon graphics
+        for k_ in range(max(0,int(g_.t0)),min(len(sec),int(min(g_.t1,TOT))+1)): sec[k_]=max(sec[k_],1)
+share=float((sec>0).mean()); ents=sorted(a.t0 for a in A if getattr(a,"word",None) is not None and cls(a) in ICONC); g=[]
+for t in ents:
+    if not g or t-g[-1]>0.8: g.append(t)
+g10=[sum(1 for x in g if k<=x<k+10) for k in range(0,int(TOT),10)]
+R["layout"]=dict(frames=len(frames),layout_flags=len([d for d in Q.summarize(fl) if not d["allowed"]]),icon_share=round(share,3),icon_secs="".join("x" if v else "." for v in sec),groups_per_10s=g10,
+                 max_props=max(p[2] for p in per),d_on_median=round(float(np.median(tim)),3) if tim else None,labels=[(a.txt,round(a.t0,2),round(a.t1,2)) for a in labs])
+if not 0.42<=share<=0.63: fail("layout",f"icon+phenomenon-graphic share {share:.3f} (0.42-0.63)")
+if max(g10)>5: fail("layout",f"icon groups per 10 s {g10} (> 5)")
+_W=lambda a: getattr(a,"word",None)
+icons=[(Q.name(i,a),_W(a)[0] if _W(a) else "",TL.words[_W(a)[0]][_W(a)[1]][2] if _W(a) else "") for i,a in enumerate(A) if cls(a) in ICONC]
+R["icon_words"]=icons
+# ---------------------------------------------------------------- semantics (playbook L): kind + why, banned icons, phenomena, focus, hero
+import re as _re
+DECL=getattr(E,"DECL",None); FOCUS=getattr(E,"FOCUS",None); HERO=getattr(E,"HERO",None)
+KINDS={"prop","badge","graphic","label","number"}
+BAN=_re.compile(r"person|people|bust|silhouette|man_|woman|lightning|water_wave|wave|gear|pushpin|round_pin|_pin|building|office|house|factory|cityscape")
+AMBIG=_re.compile(r"calendar|full_moon|new_moon|_moon\b|orb|disc\b|sphere|crystal_ball|coin|white_circle|red_circle|large_.*_circle")
+PHEN=_re.compile(r"water|flood|surge|storm|wind|tide|flow|rain|current|wave|stream",_re.I)
+GRAPH=("WaterSurge","StormFX","HeroFocus","GlowRoute","NeonTerr","Gates","FlowArrows","OpenRing","Arrow")
+def akey(i,a): w_=getattr(a,"word",None); return f"{Q.name(i,a)}#{getattr(a,'tag','')}@{w_[0] if w_ else ''}"
+def kmatch(pat,key): return all(p_ in key for p_ in pat.split("&"))
+def decl(key):
+    for m in (DECL or []):
+        if kmatch(m[0],key): return m
+    return None
+if DECL is None: fail("semantics","no DECL list in the episode: every word-timed element needs (match, kind, why[, allow])")
+sem=[]
+for i,a in enumerate(A):
+    c=cls(a); nm=Q.name(i,a)
+    if c not in ICONC+("BigNum","CountryLabel") and getattr(a,"word",None) is None: continue
+    d=decl(akey(i,a)); wd=TL.words[a.word[0]][a.word[1]][2] if getattr(a,"word",None) else ""
+    if DECL is not None and (d is None or d[1] not in KINDS or len(d[2])<8): fail("semantics",f"{nm} has no kind/justification in DECL"); continue
+    allow=d[3] if d and len(d)>3 else ""
+    if c in ICONC and BAN.search(nm.lower()) and not allow: fail("semantics",f"banned generic icon {nm} (rule L1); use a graphic or declare allow='rule ...'")
+    if c in ICONC and AMBIG.search(nm.lower()) and not allow: fail("semantics",f"ambiguous icon {nm} (rule L5: calendars/orbs/discs are not instantly readable) - use a BigNum date/label")
+    if c=="Badge" and not getattr(a,"glyph","") and getattr(a,"img",None) is None and not allow: fail("semantics",f"{nm}: unlabeled badge (empty disc) - give it a glyph/img or use a label")
+    if c in ICONC and (PHEN.search(nm) or PHEN.search(wd)) and not allow:
+        live=[b for b in A if cls(b) in GRAPH and b.t0-0.5<=a.t0<=getattr(b,"t1",1e9)]
+        if not live: fail("semantics",f"phenomenon '{wd}' shown by an icon {nm} with no on-map graphic (rule L2)")
+    sem.append((nm,d[1] if d else None))
+ks=TL.order
+if FOCUS is None: fail("focus","no FOCUS dict {line: actor-name substring} — every beat needs exactly one focus target")
+else:
+    for k in ks:
+        tg=FOCUS.get(k)
+        if not tg or isinstance(tg,(list,tuple)): fail("focus",f"{k}: needs exactly one focus target"); continue
+        t0,t1=TL.a(k),TL.b(k); hit=[a for i,a in enumerate(A) if kmatch(tg,akey(i,a)) and a.t0<t1 and getattr(a,"t1",1e9)>t0]
+        if not hit and tg not in ("camera","map"): fail("focus",f"{k}: focus '{tg}' not on screen during the beat")
+if HERO:
+    rx=_re.compile(HERO["words"],_re.I); hf=[a for a in A if cls(a)==HERO.get("actor","HeroFocus")]
+    for k in ks:
+        if k in HERO.get("exempt",()) or not rx.search(TL.txt(k)): continue
+        t0,t1=TL.a(k),TL.b(k)
+        for w_ in TL.words[k]:
+            if rx.search(w_[2]): t0=max(t0,TL.a(k)+w_[0]); break
+        cov=sum(max(0,min(t1,a.t1)-max(t0,a.t0)) for a in hf)
+        if cov<0.5*(t1-t0): fail("hero",f"{k} narrates the hero ('{rx.search(TL.txt(k)).group(0)}') but hero focus covers {cov:.1f}/{t1-t0:.1f} s")
+else: fail("hero","no HERO dict (words regex, actor, exempt)")
+# icon quality gate (premium): source res >= 0.9x display px, shaded (not flat), has soft alpha, one style family; vehicles = graphics on real paths
+from PIL import Image as _Im
+import icons_hf as _IH
+fams=set(); VEH=_re.compile(r"ship|boat|car\b|truck|bus\b|train|plane|airplane|ferry|tanker",_re.I)
+for i,a in enumerate(A):
+    if cls(a) not in ("Prop","Icon"): continue
+    nm=Q.name(i,a); base=str(getattr(a,"name","")).split(":")[-1]; pre=str(getattr(a,"name","")).split(":")[0]
+    if VEH.search(base): fail("quality",f"{nm}: vehicle as a sticker prop; use a vehicle graphic (ShipFX/route) moving along real geometry with wake/trail")
+    _pos=getattr(a,"pos",None); _d=decl(akey(i,a)) if DECL is not None else None
+    if isinstance(_pos,(tuple,list)) and len(_pos)>0 and _pos[0]=="scr" and not (_d and len(_d)>3 and str(_d[3]).lower().startswith("screen:")):
+        fail("place",f"{nm}: screen-anchored prop {tuple(_pos)} - anchor it to the real map location (lon/lat) or declare allow='screen: <reason>'")
+    fp=None
+    try:
+        if cls(a)=="Icon" and pre=="hw": fp=_IH.web_path(base)
+        elif cls(a)=="Icon" and pre=="hf": fp=os.path.join(os.path.dirname(_IH.web_path(base)).replace("icons_hf_web","icons_hf"),base+".png")
+        else: fp=_IH.lib_path(base)
+    except Exception: fp=None
+    if fp and not os.path.exists(fp): fp=None
+    if not fp: continue
+    fams.add("higgsfield" if "icons_hf" in fp else fp.split("icon_lib/")[-1].split("/")[0] if "icon_lib/" in fp else "other")
+    im=np.asarray(_Im.open(fp).convert("RGBA")).astype(float); disp=float(getattr(a,"size",250))*(2 if cls(a)=="Icon" else 1)
+    if max(im.shape[:2])<0.9*disp: fail("quality",f"{nm}: source {im.shape[1]}x{im.shape[0]} < 0.9x display {disp:.0f}px (upscaled = soft)")
+    m=im[...,3]>200; lum=(im[...,:3].mean(2))[m]
+    if m.sum()<100 or lum.std()<18: fail("quality",f"{nm}: looks flat (luminance std {lum.std() if m.sum() else 0:.1f} < 18) - use a shaded 3D render")
+    _hs=np.asarray(_Im.open(fp).convert("RGB").convert("HSV")).astype(float)[...,1][m]/255 if m.sum() else np.array([1.0])
+    if m.sum() and lum.mean()>175 and np.median(_hs)<0.14: fail("quality",f"{nm}: pale prop (lum {lum.mean():.0f}, sat {np.median(_hs):.2f}) reads washed-out on satellite - use a drawn on-map graphic (lesson c)")
+    if ((im[...,3]>10)&(im[...,3]<200)).mean()<0.002: fail("quality",f"{nm}: hard alpha edge (no soft AA/shadow)")
+    try:                                           # premium gate (2026-10-22, Korea phone): many flat-fill patches = flat vector/cartoon art
+        from scipy import ndimage as _nd
+        _p=_Im.open(fp).convert("RGBA"); _k=512/max(_p.size); _p=np.asarray(_p.resize((max(8,int(_p.size[0]*_k)),max(8,int(_p.size[1]*_k))),_Im.LANCZOS)).astype(float)
+        _m=_p[...,3]>200; _g=np.hypot(*np.gradient(_nd.gaussian_filter(_p[...,:3].mean(2),1.0))); _fl=(_g<0.6)&_m
+        _lb,_n=_nd.label(_fl); _sz=_nd.sum(_fl,_lb,range(1,_n+1)) if _n else np.array([0]); _np=int((np.asarray(_sz)>0.004*max(1,_m.sum())).sum())
+        if _np>15: fail("quality",f"{nm}: {_np} flat-fill patches (> 15) = flat vector/cartoon content (cheap look) - use a premium shaded 3D render or an on-map graphic")
+    except ImportError: pass
+if len(fams)>1: fail("quality",f"mixed icon families {sorted(fams)} - keep one lighting/style family per episode")
+for i,a in enumerate(A):
+    if getattr(a,"vehicle",False) and (len(getattr(a,"path",[]))<2 or not getattr(a,"wake",False)): fail("quality",f"{Q.name(i,a)}: vehicle without a real path or wake")
+R["icon_families"]=sorted(fams)
+# ---------------------------------------------------------------- thumbnail (user 2026-10-22: every episode needs a title-fit thumbnail)
+TH=getattr(E,"THUMB",None)
+if not isinstance(TH,dict): fail("thumb","no THUMB dict: dict(text=[2 short lines], hero='<HeroFocus tag or actor>', t=<s>, view=<lon,lat,k or None>, label='<place>')")
+else:
+    _tx=TH.get("text") or []
+    if not 1<=len(_tx)<=2 or any(len(str(x).split())>3 or len(str(x))>16 for x in _tx): fail("thumb",f"text {_tx}: 1-2 lines, <= 3 words / 16 chars each (minimal, large)")
+    if any(not str(x).isascii() for x in _tx): fail("thumb","thumbnail text must be English (ASCII)")
+    if not TH.get("hero"): fail("thumb","THUMB.hero missing: the thumbnail must show the title's promise (hero object/graphic), not a generic frame")
+    try: _ttl=json.load(open(f"{EPD}/meta.json")).get("title","")
+    except Exception: _ttl=""
+    _tw=set(_re.findall(r"[a-z0-9,]+",_ttl.lower())); _kw=set(_re.findall(r"[a-z0-9,]+"," ".join(map(str,_tx)).lower()))-{"the","a","of","this","in","to"}
+    if _ttl and _kw and not (_kw&_tw) and not TH.get("why"): fail("thumb",f"thumbnail words {sorted(_kw)} share nothing with the title - add THUMB.why or reuse the title's key words")
+    _tf=f"{EPD}/thumb/thumb_{os.path.basename(EPD)}.jpg"; R["thumb"]=dict(plan=TH,file=_tf if os.path.exists(_tf) else None)
+    if "--release" in OPT:
+        if not os.path.exists(_tf): fail("thumb",f"{_tf} missing (geo_template/thumbs/compose.py)")
+        else:
+            _ti=_Im.open(_tf)
+            if _ti.size!=(1080,1920) or os.path.getsize(_tf)>2_000_000: fail("thumb",f"thumbnail {_ti.size} {os.path.getsize(_tf)} B (need 1080x1920 JPEG < 2 MB)")
+# (j) upload checklist on --release (lesson j)
+if "--release" in OPT:
+    try:
+        _m=json.load(open(f"{EPD}/meta.json")); _L=_m.get("localizations",{})
+        if len(_L)<24 or "ko" not in _L: fail("meta",f"{len(_L)} localizations (need 24 incl. ko; lesson j)")
+        if _m.get("containsSyntheticMedia") is not True: fail("meta","containsSyntheticMedia must be true")
+        if not _m.get("firstComment"): fail("meta","firstComment missing")
+        if not _m.get("playlistId"): fail("meta","playlistId missing")
+        if _m.get("defaultLanguage","en")!="en" or _m.get("defaultAudioLanguage","en")!="en": fail("meta","default languages must be en")
+    except FileNotFoundError: pass
+R["semantics"]=dict(declared=len(sem),kinds={k:sum(1 for _,x in sem if x==k) for k in KINDS})
+# ---------------------------------------------------------------- stills
+if "--no-stills" not in OPT:
+    from PIL import Image
+    holds=[(s[0]+s[1])/2 for s in getattr(cam,"segs_in",[])] or []
+    try: holds=[(g_[0]+g_[1])/2 for g_ in E.SEGS if g_[3]=="drift"]
+    except Exception: pass
+    picks=[0.0,TOT-0.04]+[a.t0+getattr(a,"dur_in",0.3)+0.05 for a in labs if 0<a.t0<TOT-0.5]+holds
+    picks=sorted(set(round(x,2) for x in picks if 0<=x<TOT))
+    if len(picks)>10: picks=picks[:2]+list(np.array(picks[2:])[np.linspace(0,len(picks)-3,8).astype(int)])
+    od=f"{HERE}/qc/preflight"; os.makedirs(od,exist_ok=True)
+    ep.main([SRC,"still",",".join(f"{x:.2f}" for x in picks),f"{od}/s_%.png"])
+    sats=[]; ims=[]
+    for x in picks:
+        f=f"{od}/s_{x:.2f}.png"
+        if not os.path.exists(f): f=f"{od}/s_{x}.png"
+        im=Image.open(f).convert("RGB"); ims.append(im.resize((216,384)))
+        hsv=np.asarray(im.resize((270,480)).convert("HSV")).astype(float)/255; band=np.r_[0:300,370:480]
+        sats.append(round(float(np.median(hsv[band,:,1])),3))
+    a0=np.asarray(ims[0]).astype(float); a1=np.asarray(ims[1]).astype(float) if picks[1]>TOT-0.1 else a0
+    mad=float(np.abs(a0-a1).mean())
+    S=Image.new("RGB",(216*min(6,len(ims)),384*math.ceil(len(ims)/6)))
+    for i,im in enumerate(ims): S.paste(im,((i%6)*216,(i//6)*384))
+    S.save(f"{HERE}/qc/preflight_stills.jpg",quality=80)
+    R["stills"]=dict(times=picks,map_sat=sats,sat_median=round(float(np.median(sats)),3),loop_still_mad=round(mad,2),sheet=f"{HERE}/qc/preflight_stills.jpg")
+    if not 0.34<=np.median(sats)<=0.67: fail("stills",f"map saturation median {np.median(sats):.3f} (GGT 0.34-0.67, ~0.47)")
+    if mad>4.0: fail("stills",f"loop: first vs last still MAD {mad:.2f} (> 4)")
+R["fails"]=FL; json.dump(R,open(f"{HERE}/qc/preflight.json","w"),indent=1,default=str)
+print(json.dumps({k:R[k] for k in ("plan","camera")},default=str)); print(json.dumps({k:v for k,v in R["layout"].items() if k!="labels"}))
+if "stills" in R: print(json.dumps({k:R["stills"][k] for k in ("sat_median","loop_still_mad","sheet")}))
+for f in FL: print("FAIL",f)
+print("PREFLIGHT PASS" if not FL else f"PREFLIGHT FAIL ({len(FL)})"); sys.exit(0 if not FL else 1)

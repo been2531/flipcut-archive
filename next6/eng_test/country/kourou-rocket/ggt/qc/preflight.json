@@ -1,29 +1,33 @@
 {
  "plan": {
-  "total": 44.587,
+  "total": 42.059,
   "first_word": 0.0,
-  "wpm": 166,
+  "wpm": 177,
   "tail": 2.0,
   "lines": 8,
   "words": 118
  },
  "camera": {
-  "longest_still_s": 11.17,
-  "still_end_t": 22.77,
-  "moving_frac": 0.073,
+  "longest_still_s": 9.9,
+  "still_end_t": 21.5,
+  "moving_frac": 0.078,
   "closest_km": 136.0,
   "widest_km": 5500.0,
-  "max_zoom_v": 8.37,
+  "max_zoom_v": 8.39,
   "loop_view_diff": [
    0.0,
    0.0,
    0.0
   ],
-  "layer_gaps": 1,
+  "layer_gaps": 2,
   "gap_t": [
    [
     "kourou7_hr",
     11.33
+   ],
+   [
+    "kourou7_hr",
+    35.23
    ]
   ],
   "hold_zoom_fails": [],
@@ -73,10 +77,10 @@
  "youtube_token": "ok",
  "opening": [],
  "layout": {
-  "frames": 445,
+  "frames": 420,
   "layout_flags": 0,
-  "icon_share": 0.644,
-  "icon_secs": "xxxxxx.....xxxxxxxxxxxxxxxxxxxxxxx...........",
+  "icon_share": 0.605,
+  "icon_secs": "xxxxxx.....xxxxxxxxxxxxxxxxxxxx............",
   "groups_per_10s": [
    0,
    0,
@@ -94,13 +98,13 @@
    ],
    [
     "Kourou",
-    13.36,
-    14.68
+    13.01,
+    13.83
    ],
    [
     "EUROPE",
-    38.31,
-    45.59
+    35.79,
+    43.06
    ]
   ]
  },
@@ -170,11 +174,11 @@
  "semantics": {
   "declared": 7,
   "kinds": {
-   "number": 4,
    "label": 3,
+   "prop": 0,
    "badge": 0,
    "graphic": 0,
-   "prop": 0
+   "number": 4
   }
  },
  "stills": {
@@ -182,13 +186,13 @@
    0.0,
    2.72,
    8.47,
-   13.78,
-   17.19,
-   28.46,
-   35.87,
-   38.83,
-   40.34,
-   44.55
+   13.43,
+   16.57,
+   26.57,
+   33.35,
+   36.31,
+   37.81,
+   42.02
   ],
   "map_sat": [
    1.0,
@@ -197,7 +201,7 @@
    0.855,
    0.875,
    0.506,
-   0.698,
+   0.702,
    0.549,
    0.561,
    0.537
@@ -211,18 +215,15 @@
    1.0,
    3.88,
    7.3,
-   13.18,
-   19.42,
-   21.29,
-   27.35,
-   32.24,
-   35.04,
-   39.58,
-   43.79
+   12.75,
+   18.17,
+   20.04,
+   25.18,
+   29.72,
+   32.51,
+   37.05,
+   41.26
   ]
  },
- "fails": [
-  "[layout] icon+phenomenon-graphic share 0.644 (0.42-0.63)",
-  "[plan] [naro-pacing] duration=44.59s (must be 40.0..44.0s) or default_gap=0.05 (must be <= 0.08s) \u2014 enforce tight 42s Naro format (lesson av)"
- ]
+ "fails": []
 }

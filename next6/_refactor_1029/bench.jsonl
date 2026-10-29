@@ -7,3 +7,7 @@
 {"label": "after_full_all_warm_nochange", "wall_s": 5.2, "peak_tree_rss_mb": 492, "rc": 0}
 {"label": "after_preflight_release", "wall_s": 19.4, "peak_tree_rss_mb": 891, "rc": 0}
 {"label": "flipcut_build_cold_chunks", "wall_s": 178.0, "peak_tree_rss_mb": 3036, "rc": 1}
+{"label": "flipcut_build_after_recover", "wall_s": 0.5, "peak_tree_rss_mb": 27, "peak_tree_pss_mb": 17, "rc": 1}
+{"label": "flipcut_build_after_recover", "wall_s": 0.5, "peak_tree_rss_mb": 27, "peak_tree_pss_mb": 18, "rc": 1}
+{"label": "flipcut_build_after_recover", "wall_s": 76.3, "peak_tree_rss_mb": 3672, "peak_tree_pss_mb": 2496, "rc": 0}
+{"label": "flipcut_incremental_words", "wall_s": 18.4, "peak_tree_rss_mb": 2526, "peak_tree_pss_mb": 1739, "rc": 0}

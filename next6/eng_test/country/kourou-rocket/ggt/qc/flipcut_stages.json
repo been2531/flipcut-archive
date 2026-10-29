@@ -7,11 +7,11 @@
   "note": "declarative episode.json (22 actors)"
  },
  "tts": {
-  "key": "be6dbc26a8aedef6093c5fe2737a9cc0fd82913a",
+  "key": "ed063c95c22c1b24c21e11267ea11e454c21aa66",
   "ok": true,
-  "seconds": 156.04,
-  "at": "2026-10-29 16:28:02 KST",
-  "note": "8 lines, 2 re-synthesised"
+  "seconds": 0.0,
+  "at": "2026-10-29 16:52:16 KST",
+  "note": "8 lines, re-voiced=[], text-drift kept=[]"
  },
  "maps": {
   "key": "79cd4d2d2a1485975885606c44d353cc69a3d6fd",
@@ -23,34 +23,96 @@
  "assets": {
   "key": "4cbb98e177494ef3a4ed0a04f08b5a3516128293",
   "ok": true,
-  "seconds": 0.14,
-  "at": "2026-10-29 16:28:03 KST",
+  "seconds": 0.15,
+  "at": "2026-10-29 16:57:19 KST",
   "note": "6 assets, missing=[]"
  },
  "build": {
-  "key": "30b97ac28e88f2c3b015e2259d4c67dffc9e0e96",
+  "key": "f2b70fbce5e7c8f095f9b2baf01fce7b98d2a87c",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-29 16:28:03 KST",
-  "note": "22 actors, TOT=44.59s, 1338 frames"
+  "at": "2026-10-29 16:57:19 KST",
+  "note": "22 actors, TOT=42.06s, 1262 frames"
  },
  "thumb": {
   "key": "e994c67f12e4fef60d0b1e2de146d4957279c77d",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-29 16:28:03 KST",
+  "at": "2026-10-29 16:57:19 KST",
   "note": "kept thumb_kourou-rocket.jpg 364 KB"
  },
  "preflight": {
-  "key": "36290a94773eb1668523dd5db796badb89a8ad8d",
-  "ok": false,
-  "seconds": 20.69,
-  "at": "2026-10-29 16:28:24 KST",
-  "note": "FAIL (--release)",
-  "fails": [
-   "FAIL [layout] icon+phenomenon-graphic share 0.644 (0.42-0.63)",
-   "FAIL [plan] [naro-pacing] duration=44.59s (must be 40.0..44.0s) or default_gap=0.05 (must be <= 0.08s) \u2014 enforce tight 42s Naro format (lesson av)",
-   "PREFLIGHT FAIL (2)"
-  ]
+  "key": "0183d66634207991194ceb5e16a55bf4a1d3cbf1",
+  "ok": true,
+  "seconds": 19.92,
+  "at": "2026-10-29 16:58:12 KST",
+  "note": "PASS (--release)",
+  "fails": []
+ },
+ "render": {
+  "key": "",
+  "ok": true,
+  "seconds": 13.27,
+  "at": "2026-10-29 16:57:32 KST",
+  "note": "2/11 chunks rendered (9 cached), EPJ=3",
+  "stats": {
+   "chunks": 11,
+   "rendered": 2,
+   "skipped": 9,
+   "sig_s": 0.02,
+   "workers": 3,
+   "warm_s": 0.37,
+   "render_s": 12.42,
+   "concat_s": 0.46,
+   "total_s": 13.27,
+   "cache_gb": 0.058,
+   "freed_gb": 0.0
+  }
+ },
+ "mix": {
+  "key": "7529697e437c2b9712d367f47a118db3515bde3a",
+  "ok": true,
+  "seconds": 3.86,
+  "at": "2026-10-29 16:57:36 KST",
+  "note": "mixed; 42.07s, streams=['video', 'audio'], I=-17.0 LUFS"
+ },
+ "qc": {
+  "key": "",
+  "ok": true,
+  "seconds": 0.34,
+  "at": "2026-10-29 16:57:36 KST",
+  "note": "ship_water_3d_closeup.jpg, rocket_3d_closeup.jpg + 12-up sheet from preflight"
+ },
+ "meta": {
+  "key": "1140c92e44ac8862ececb1524e5a3b80408fe419",
+  "ok": true,
+  "seconds": 0.0,
+  "at": "2026-10-29 16:57:37 KST",
+  "note": "kept; missing=[]; prepared only (no upload)"
+ },
+ "package": {
+  "key": "",
+  "ok": true,
+  "seconds": 0.07,
+  "at": "2026-10-29 16:57:37 KST",
+  "note": "kourou-rocket.mp4 kourou-rocket_qc_12up.jpg"
+ },
+ "cleanup": {
+  "key": "",
+  "ok": true,
+  "seconds": 0.01,
+  "at": "2026-10-29 16:57:37 KST",
+  "note": "freed 58 MB; render cache 0.058 GB"
+ },
+ "_last_build": {
+  "total_s": 19.9,
+  "stages": [
+   {
+    "stage": "preflight",
+    "s": 19.92,
+    "status": "ok"
+   }
+  ],
+  "at": "2026-10-29 16:58:12 KST"
  }
 }
