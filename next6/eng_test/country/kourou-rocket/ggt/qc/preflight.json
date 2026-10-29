@@ -8,33 +8,56 @@
   "words": 118
  },
  "camera": {
-  "longest_still_s": 9.9,
-  "still_end_t": 21.5,
-  "moving_frac": 0.078,
-  "closest_km": 136.0,
-  "widest_km": 5500.0,
-  "max_zoom_v": 8.39,
+  "longest_still_s": 6.37,
+  "still_end_t": 42.03,
+  "moving_frac": 0.393,
+  "closest_km": 40.5,
+  "widest_km": 11860.0,
+  "max_zoom_v": 7.24,
   "loop_view_diff": [
    0.0,
    0.0,
    0.0
   ],
-  "layer_gaps": 2,
+  "layer_gaps": 110,
   "gap_t": [
    [
     "kourou7_hr",
-    11.33
+    0.53
    ],
    [
     "kourou7_hr",
-    35.23
+    0.57
+   ],
+   [
+    "kourou7_hr",
+    0.6
+   ],
+   [
+    "kourou7_hr",
+    0.63
+   ],
+   [
+    "kourou7_hr",
+    0.67
+   ],
+   [
+    "kourou7_hr",
+    0.7
+   ],
+   [
+    "kourou7_hr",
+    0.73
+   ],
+   [
+    "kourou7_hr",
+    0.77
    ]
   ],
   "hold_zoom_fails": [],
   "wide_viewport_fails": [],
   "glide_fails": [],
   "cover_ok": [
-   "kourou10_hr",
    "kourou13_hr",
    "kourou7_hr"
   ],
@@ -45,8 +68,7 @@
  "pill_fit_fails": [],
  "clouds": {
   "world4": 20.14,
-  "kourou7_hr": 0.0,
-  "kourou10_hr": 0.0
+  "kourou7_hr": 0.0
  },
  "sharpness": {
   "kourou13_hr": {
@@ -60,11 +82,12 @@
  "key_px": {
   "TransatlanticShipFX#atl_ship": 420.0,
   "EuropeBlockedLaunchFX#eu_blocked": 450.0,
-  "WindowFan#window": 480.0,
-  "EquatorialSpinFX#eq_spin": 460.0,
+  "WindowFan#window": 620.0,
+  "EquatorialSpinFX#eq_spin": 900.0,
+  "EquatorSpeedPins#speed_pins": 300.0,
   "ArianeLaunchFX#ariane_launch": 460.0,
   "JWSTOrbitFX#jwst_orbit": 420.0,
-  "EquatorialSafeZoneFX#eq_safe": 420.0
+  "EquatorialSafeZoneFX#eq_safe": 700.0
  },
  "empty_beat": {
   "longest_s": 0,
@@ -79,8 +102,8 @@
  "layout": {
   "frames": 420,
   "layout_flags": 0,
-  "icon_share": 0.605,
-  "icon_secs": "xxxxxx.....xxxxxxxxxxxxxxxxxxxx............",
+  "icon_share": 0.721,
+  "icon_secs": "xxxxxx.....xxxxxxxxxxxxxxxxxxxxxxxxx.......",
   "groups_per_10s": [
    0,
    0,
@@ -94,20 +117,47 @@
    [
     "EUROPE",
     -1.0,
-    5.24
+    0.45
    ],
    [
     "Kourou",
     13.01,
-    13.83
+    16.26
    ],
    [
     "EUROPE",
     35.79,
     43.06
+   ],
+   [
+    "Kourou",
+    35.54,
+    40.31
    ]
   ]
  },
+ "layout_icon_only_share": 0.0,
+ "hero_size": {
+  "TransatlanticShipFX#atl_ship": {
+   "kind": "ship",
+   "min_px": 300.0,
+   "max_px": 430,
+   "secs_ok": 1.8
+  },
+  "ArianeLaunchFX#ariane_launch": {
+   "kind": "rocket",
+   "min_px": 250.0,
+   "max_px": 360,
+   "secs_ok": 4.9
+  }
+ },
+ "land_only": {
+  "max_land": 0.48,
+  "min_motion": 0.0,
+  "worst": null
+ },
+ "static_elements": {},
+ "ending_endpoints_out": [],
  "icon_words": [],
  "icon_families": [],
  "thumb": {
@@ -116,12 +166,12 @@
     "7,000 KM VOYAGE",
     "TO LAUNCH"
    ],
-   "hero": "ArianeLaunchFX + 102-degree open ocean corridor from Kourou",
-   "t": null,
+   "hero": "ArianeLaunchFX close-up over the Atlantic (3D rocket, plume, sea surface)",
+   "t": 23.5,
    "view": [
-    -52.4,
-    5.5,
-    136.0
+    -25.2,
+    15.0,
+    7500.0
    ],
    "label": "Kourou",
    "why": "title: Why Europe Launches Its Rockets From the Jungle of South America"
@@ -132,7 +182,7 @@
  "spec": "/workspace/next6/eng_test/country/kourou-rocket/ggt/episode.json",
  "font_floor": {
   "min_px": 42,
-  "below_34px": []
+  "below_36px": []
  },
  "polygon_box_fails": [],
  "diagram_reticle_ban_fails": [],
@@ -140,6 +190,7 @@
   "fc_actors",
   "fc_assets",
   "fc_geo",
+  "fc_hero",
   "fc_post",
   "fc_render",
   "fc_spec",
@@ -174,11 +225,11 @@
  "semantics": {
   "declared": 7,
   "kinds": {
-   "label": 3,
-   "prop": 0,
    "badge": 0,
+   "prop": 0,
    "graphic": 0,
-   "number": 4
+   "label": 4,
+   "number": 3
   }
  },
  "stills": {
@@ -187,26 +238,22 @@
    2.72,
    8.47,
    13.43,
-   16.57,
-   26.57,
-   33.35,
+   36.06,
    36.31,
    37.81,
    42.02
   ],
   "map_sat": [
    1.0,
-   0.545,
+   0.459,
    0.4,
-   0.855,
-   0.875,
-   0.506,
-   0.702,
+   0.647,
    0.549,
-   0.561,
-   0.537
+   0.549,
+   0.557,
+   0.553
   ],
-  "sat_median": 0.555,
+  "sat_median": 0.551,
   "loop_still_mad": 0.0,
   "sheet": "/workspace/next6/eng_test/country/kourou-rocket/ggt/qc/preflight_stills.jpg",
   "sheet_12up": "/workspace/next6/eng_test/country/kourou-rocket/ggt/qc/kourou-rocket_42s_sheet.jpg",
@@ -224,6 +271,35 @@
    37.05,
    41.26
   ]
+ },
+ "lessons": {
+  "enforced": [
+   "L001:no-2d-procedural-art",
+   "L002:no-tofu-emoji",
+   "L003:subtitle-safe-zone",
+   "L004:box-occlusion",
+   "L004b:camera-pan-zoom-box",
+   "L005:naro-pacing",
+   "L006:no-photo-spam",
+   "L007:polygon-box-ban",
+   "L008:font-size-floor",
+   "L009:living-motion",
+   "L010:static-element",
+   "L010b:ending-endpoints",
+   "L011:land-only",
+   "L012:hero-size",
+   "L014:icon-share",
+   "L015:flat-vector"
+  ],
+  "review_or_actor": [
+   "L013:actor:fc_actors.HeroShipFX/HeroLaunchFX/SpeedPinsFX/HurricaneBeltFX/SeaSurfaceFX",
+   "L016:review:thumb-frame0",
+   "L017:review:polish-iterations",
+   "L018:actor:fc_spec.hero-lib",
+   "L019:review:ledger-updated",
+   "L020:actor:flipcut.st_tts"
+  ],
+  "missing_gate": []
  },
  "fails": []
 }

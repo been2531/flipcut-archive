@@ -1,150 +1,1825 @@
 {
  "slug": "kourou-rocket",
- "version": "v16.0 declarative (fc_spec) - frame-identical port of hand-written v15.0",
+ "version": "v17.0 restage: hero close-ups (ship/rocket), sea-first framing, globe equator pins, hurricane belt, wide EU+Kourou ending",
  "track": "geo",
  "country": "FRA",
  "direct_open": true,
  "length_why": "42s @GeoGlobeTales Naro-formula pacing: tight 0.05s gaps + step-by-step on-map elimination and rocket launch",
  "opening_style": {
-  "flag": "opens over the North Atlantic (5,500 km) showing Europe and French Guiana linked by a 7,000 km rocket transport route",
-  "focus": "Guiana Space Centre in Kourou, French Guiana (5.2 deg N) with its 102-degree open Atlantic launch corridor",
-  "camera": "opens over the North Atlantic (-26.0E 26.0N, 5500 km), checks Europe (2900 km), dives into Kourou & the Equator (420 km -> 140 km), and pulls back to the full transatlantic payoff at the start of L08"
+  "flag": "opens on the wide Atlantic (Europe + Kourou in frame) and dives straight onto the 3D container ship ploughing the sea",
+  "focus": "Guiana Space Centre in Kourou (5.2 deg N): ocean launch window, equator spin, launch with booster splashdown, hurricane-free band",
+  "camera": "U0 wide Atlantic (7,500 km) -> ship hero close-up (60 km) -> pull-back -> Europe -> 102 deg ocean window -> globe -> rocket hero close-up -> pull-back -> hurricane belt -> U0"
  },
  "grade": {
-  "lut": ["ggt2", "ggt", "/workspace/next6/eng_test/research1021/replica/fit/lut_ggt2.json"],
+  "lut": [
+   "ggt2",
+   "ggt",
+   "/workspace/next6/eng_test/research1021/replica/fit/lut_ggt2.json"
+  ],
   "name": "ggt2",
-  "preclean": {"chroma": 4.0, "sea": 0.008, "sea_px": 40, "dither": 0.5, "land_destripe": 0.85, "land_src": "bmng", "land_match": 1.0, "land_detail": 1.0}
+  "preclean": {
+   "chroma": 4.0,
+   "sea": 0.008,
+   "sea_px": 40,
+   "dither": 0.5,
+   "land_destripe": 0.85,
+   "land_src": "bmng",
+   "land_match": 1.0,
+   "land_detail": 1.0
+  }
  },
  "captions_style": "ggt",
- "tlk": {"gaps": {}, "default_gap": 0.05, "head": 0.0, "tail": 2.0},
+ "tlk": {
+  "gaps": {},
+  "default_gap": 0.05,
+  "head": 0.0,
+  "tail": 2.0
+ },
  "lead": -0.08,
- "roll_shapes": ["HeroFocus", "DaylightClarityFX", "StateFillFX", "TransatlanticShipFX", "EuropeBlockedLaunchFX", "WindowFan", "EquatorialSpinFX", "ArianeLaunchFX", "JWSTOrbitFX", "EquatorialSafeZoneFX", "KourouPayoffFX"],
-
+ "roll_shapes": [],
  "points": {
-  "PARIS": [2.35, 48.86],
-  "EUR_LBL": [6.0, 50.5],
-  "KM_LBL": [-44.0, 37.0],
-  "KOUROU": [-52.768, 5.236]
- },
- "rings": {
-  "MAINLAND_FRA": {"iso": "FRA", "lon": [-6.0, 10.0], "lat": [41.0, 52.0]}
- },
- "splines": {
-  "ATL_SHIP_ROUTE": {"pts": ["@PARIS", [-8.5, 43.5], [-20.0, 34.0], [-33.0, 23.0], [-44.0, 13.0], "@KOUROU"], "n_seg": 8},
-  "GUIANA_COAST": {"pts": [[-54.6, 5.95], [-53.8, 5.65], [-53.2, 5.42], [-52.768, 5.236], [-52.3, 4.92], [-51.8, 4.45], [-51.3, 4.10]], "n_seg": 8},
-  "EQUATOR_SPINE": {"pts": [[-56.2, 0.0], [-54.5, 0.0], [-52.768, 0.0], [-51.0, 0.0], [-49.2, 0.0]], "n_seg": 7},
-  "ARIANE_TRACK": {"pts": ["@KOUROU", [-52.52, 5.45], [-52.26, 5.68], [-52.00, 5.91], [-51.74, 6.14]], "n_seg": 8},
-  "WIDE_LAUNCH_ARC": {"pts": ["@KOUROU", [-44.0, 6.5], [-34.0, 7.8], [-24.0, 8.8], [-14.0, 9.5]], "n_seg": 7}
- },
-
- "camera": {
-  "loop": true,
-  "views": {"U0": [-26.0, 26.0, 5500.0]},
-  "start": "U0",
-  "segs": [
-   [0.0, "b:L01+0.04", [-26.0, 26.0, 5200.0], "drift"],
-   ["b:L01+0.04", "a:L02+0.70", [8.0, 46.5, 2950.0], "move"],
-   ["a:L02+0.70", "b:L02+0.04", [8.0, 46.5, 2850.0], "drift"],
-   ["b:L02+0.04", "a:L03+0.85", [-52.76, 4.20, 420.0], "move"],
-   ["a:L03+0.85", "b:L04+0.04", [-52.76, 3.80, 400.0], "drift"],
-   ["b:L04+0.04", "a:L05+0.70", [-52.45, 5.45, 145.0], "move"],
-   ["a:L05+0.70", "b:L06+0.04", [-52.40, 5.50, 136.0], "drift"],
-   ["b:L06+0.04", "a:L07+0.70", [-52.76, 5.20, 410.0], "move"],
-   ["a:L07+0.70", "b:L07-0.35", [-52.76, 5.20, 395.0], "drift"],
-   ["b:L07-0.35", "a:L08+0.35", [-26.0, 26.0, 5350.0], "move"],
-   ["a:L08+0.35", "w:L08:12+0.25", [-26.0, 26.0, 5250.0], "drift"],
-   ["w:L08:12+0.25", "TOT-0.08", "U0", "move"],
-   ["TOT-0.08", "TOT", "U0", "drift"]
+  "PARIS": [
+   2.35,
+   48.86
+  ],
+  "LEHAVRE": [
+   0.11,
+   49.49
+  ],
+  "EUR_LBL": [
+   6.0,
+   50.5
+  ],
+  "KM_LBL": [
+   -30.0,
+   30.0
+  ],
+  "KOUROU": [
+   -52.768,
+   5.236
+  ],
+  "CANAVERAL": [
+   -80.6,
+   28.5
+  ],
+  "BAIKONUR": [
+   63.3,
+   45.9
   ]
  },
-
+ "rings": {
+  "MAINLAND_FRA": {
+   "iso": "FRA",
+   "lon": [
+    -6.0,
+    10.0
+   ],
+   "lat": [
+    41.0,
+    52.0
+   ]
+  }
+ },
+ "splines": {
+  "ATL_SHIP_ROUTE": {
+   "pts": [
+    "@LEHAVRE",
+    [
+     -5.5,
+     48.6
+    ],
+    [
+     -11.5,
+     44.5
+    ],
+    [
+     -18.0,
+     37.5
+    ],
+    [
+     -28.0,
+     27.0
+    ],
+    [
+     -40.0,
+     15.5
+    ],
+    [
+     -48.5,
+     8.5
+    ],
+    "@KOUROU"
+   ],
+   "n_seg": 10
+  },
+  "GUIANA_COAST": {
+   "pts": [
+    [
+     -54.6,
+     5.95
+    ],
+    [
+     -53.8,
+     5.65
+    ],
+    [
+     -53.2,
+     5.42
+    ],
+    [
+     -52.768,
+     5.236
+    ],
+    [
+     -52.3,
+     4.92
+    ],
+    [
+     -51.8,
+     4.45
+    ],
+    [
+     -51.3,
+     4.1
+    ]
+   ],
+   "n_seg": 8
+  },
+  "EQUATOR": {
+   "pts": [
+    [
+     -95.0,
+     0.0
+    ],
+    [
+     -90.0,
+     0.0
+    ],
+    [
+     -85.0,
+     0.0
+    ],
+    [
+     -80.0,
+     0.0
+    ],
+    [
+     -75.0,
+     0.0
+    ],
+    [
+     -70.0,
+     0.0
+    ],
+    [
+     -65.0,
+     0.0
+    ],
+    [
+     -60.0,
+     0.0
+    ],
+    [
+     -55.0,
+     0.0
+    ],
+    [
+     -50.0,
+     0.0
+    ],
+    [
+     -45.0,
+     0.0
+    ],
+    [
+     -40.0,
+     0.0
+    ],
+    [
+     -35.0,
+     0.0
+    ],
+    [
+     -30.0,
+     0.0
+    ],
+    [
+     -25.0,
+     0.0
+    ],
+    [
+     -20.0,
+     0.0
+    ],
+    [
+     -15.0,
+     0.0
+    ],
+    [
+     -10.0,
+     0.0
+    ],
+    [
+     -5.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     5.0,
+     0.0
+    ],
+    [
+     10.0,
+     0.0
+    ],
+    [
+     15.0,
+     0.0
+    ],
+    [
+     20.0,
+     0.0
+    ],
+    [
+     25.0,
+     0.0
+    ],
+    [
+     30.0,
+     0.0
+    ],
+    [
+     35.0,
+     0.0
+    ],
+    [
+     40.0,
+     0.0
+    ],
+    [
+     45.0,
+     0.0
+    ],
+    [
+     50.0,
+     0.0
+    ],
+    [
+     55.0,
+     0.0
+    ],
+    [
+     60.0,
+     0.0
+    ],
+    [
+     65.0,
+     0.0
+    ],
+    [
+     70.0,
+     0.0
+    ],
+    [
+     75.0,
+     0.0
+    ]
+   ],
+   "n_seg": 2
+  },
+  "ARIANE_TRACK": {
+   "pts": [
+    "@KOUROU",
+    [
+     -52.2,
+     5.6
+    ],
+    [
+     -50.8,
+     6.4
+    ],
+    [
+     -48.5,
+     7.4
+    ],
+    [
+     -45.5,
+     8.4
+    ],
+    [
+     -42.5,
+     9.3
+    ]
+   ],
+   "n_seg": 10
+  },
+  "WIDE_LAUNCH_ARC": {
+   "pts": [
+    "@KOUROU",
+    [
+     -44.0,
+     8.0
+    ],
+    [
+     -34.0,
+     11.0
+    ],
+    [
+     -24.0,
+     13.0
+    ],
+    [
+     -14.0,
+     14.0
+    ]
+   ],
+   "n_seg": 8
+  }
+ },
+ "camera": {
+  "loop": true,
+  "views": {
+   "U0": [
+    -25.2,
+    15.0,
+    7500.0
+   ]
+  },
+  "start": "U0",
+  "segs": [
+   [
+    0.0,
+    "b:L01+0.04",
+    [
+     -25.2,
+     15.0,
+     7300.0
+    ],
+    "drift"
+   ],
+   [
+    "b:L01+0.04",
+    "a:L02+0.70",
+    [
+     8.0,
+     46.5,
+     2950.0
+    ],
+    "move"
+   ],
+   [
+    "a:L02+0.70",
+    "b:L02+0.04",
+    [
+     8.0,
+     46.5,
+     2850.0
+    ],
+    "drift"
+   ],
+   [
+    "b:L02+0.04",
+    "a:L03+0.85",
+    [
+     -48.8,
+     6.3,
+     1300.0
+    ],
+    "move"
+   ],
+   [
+    "a:L03+0.85",
+    "b:L03+0.04",
+    [
+     -48.6,
+     6.4,
+     1220.0
+    ],
+    "move"
+   ],
+   [
+    "b:L03+0.04",
+    "a:L04+0.85",
+    [
+     -6.0,
+     12.0,
+     11860.0
+    ],
+    "move"
+   ],
+   [
+    "a:L04+0.85",
+    "b:L04+0.04",
+    [
+     -11.0,
+     12.0,
+     11500.0
+    ],
+    "move"
+   ],
+   [
+    "b:L04+0.04",
+    "a:L05+2.0",
+    [
+     -50.5,
+     7.0,
+     900.0
+    ],
+    "move"
+   ],
+   [
+    "a:L05+2.0",
+    "b:L06+0.04",
+    [
+     -44.6,
+     8.7,
+     1350.0
+    ],
+    "move"
+   ],
+   [
+    "b:L06+0.04",
+    "a:L07+0.70",
+    [
+     -46.0,
+     9.5,
+     4300.0
+    ],
+    "move"
+   ],
+   [
+    "a:L07+0.70",
+    "b:L07-0.35",
+    [
+     -46.5,
+     9.5,
+     4050.0
+    ],
+    "move"
+   ],
+   [
+    "b:L07-0.35",
+    "a:L08+0.35",
+    [
+     -25.2,
+     15.0,
+     7700.0
+    ],
+    "move"
+   ],
+   [
+    "a:L08+0.35",
+    "w:L08:12+0.25",
+    [
+     -25.2,
+     15.0,
+     7350.0
+    ],
+    "drift"
+   ],
+   [
+    "w:L08:12+0.25",
+    "TOT-0.08",
+    "U0",
+    "move"
+   ],
+   [
+    "TOT-0.08",
+    "TOT",
+    "U0",
+    "drift"
+   ]
+  ],
+  "track": [
+   {
+    "tag": "atl_ship",
+    "t0": 0.0,
+    "t1": 3.7,
+    "k": [
+     [
+      0.4,
+      60.0
+     ],
+     [
+      2.4,
+      75.0
+     ]
+    ],
+    "rin": 0.95,
+    "rout": 1.25,
+    "off": [
+     0.0,
+     40.0
+    ]
+   },
+   {
+    "tag": "ariane_launch",
+    "t0": "b:L04+0.04",
+    "t1": "a:L06+2.0",
+    "k": [
+     [
+      "a:L05+0.6",
+      34.0
+     ],
+     [
+      "a:L05+2.2",
+      42.0
+     ],
+     [
+      "a:L05+3.4",
+      240.0
+     ],
+     [
+      "a:L05+4.6",
+      330.0
+     ],
+     [
+      "b:L05+1.2",
+      320.0
+     ]
+    ],
+    "rin": 1.8,
+    "rout": 0.8,
+    "off": [
+     170.0,
+     -170.0
+    ]
+   }
+  ]
+ },
  "actors": [
-  {"beat": "all", "type": "GS.DaylightClarityFX", "t0": 0.0, "t1": "TOT", "kw": {"alpha": 0.12, "col": [255, 188, 52], "fi": 0.01, "fo": 0.01, "tag": "clarity"}},
-
-  {"beat": "L01", "type": "GS.StateFillFX", "t0": 0.0, "t1": "b:L01+0.04", "args": [["@MAINLAND_FRA"]], "kw": {"col": [45, 135, 255], "fill_a": 0.42, "core": 5.5, "glow": 18, "stagger": 0.0, "tag": "open_eu"}},
-  {"beat": "L01", "type": "GM.CountryLabel", "t0": -1.0, "t1": "b:L01-0.15", "args": ["EUROPE", ["scr", 0.64, 0.17]], "kw": {"cap": 0.036, "tilt": -4.0, "arrow": {"to": "@EUR_LBL", "off": [0, -16], "bend": -0.18, "w": 6, "head": 22}}},
-  {"beat": "L01", "type": "FX.HeroFocus", "t0": 0.0, "t1": "b:L01+0.04", "args": [["@GUIANA_COAST"]], "kw": {"dim": 0.0, "ring": false, "closed": false, "col": [255, 214, 40], "core": 3.5, "glow": 14, "tag": "hook"}},
-  {"beat": "L01", "type": "ShipVoyageFX", "as": "TransatlanticShipFX", "t0": 0.05, "t1": "b:L01-0.15",
-   "kw": {"route": "@ATL_SHIP_ROUTE", "dur": 3.55, "tag": "atl_ship", "screen_px": 420.0,
-          "card": {"file": "eu_flag.png", "w": 145, "h": 88, "pad": 7, "x": 210, "y": 480},
-          "count": {"value": 7000, "fmt": "{val:,} km", "at": "@KM_LBL", "size": 62, "col": [255, 230, 55]}}},
-
-  {"beat": "L02", "type": "GS.StateFillFX", "t0": "a:L02+0.70", "t1": "b:L02-0.10", "args": [["@MAINLAND_FRA"]], "kw": {"col": [235, 65, 50], "fill_a": 0.30, "core": 5.0, "glow": 16, "stagger": 0.0, "tag": "eu_red"}},
-  {"beat": "L02", "type": "BlockedTrajectoriesFX", "as": "EuropeBlockedLaunchFX", "t0": "a:L02+0.70", "t1": "b:L02-0.10",
-   "kw": {"tracks": [["@PARIS", [8.5, 48.5], [15.0, 48.0], [21.0, 47.2]], ["@PARIS", [4.5, 44.5], [7.5, 40.5], [11.0, 36.8]]], "tag": "eu_blocked", "screen_px": 450.0,
-          "label": {"text": "CITIES IN DROP ZONE", "x": 540.0, "y": 995, "size": 46, "fg": [255, 255, 255], "bg": [195, 28, 32], "border": [255, 214, 45], "delay": 0.45, "gate": true, "pad_x": 26, "pad_y": 10}}},
-
-  {"beat": "L03", "type": "FX.HeroFocus", "t0": "a:L03+0.85", "t1": "b:L07-0.35", "args": [["@GUIANA_COAST"]], "kw": {"dim": 0.0, "ring": false, "closed": false, "col": [45, 245, 175], "core": 4.0, "glow": 14, "tag": "kourou_hero"}},
-  {"beat": "L03", "type": "GM.CountryLabel", "t0": "on:L03:6+0.04", "t1": "on:L03:10-0.32", "args": ["Kourou", ["scr", 0.26, 0.34]], "kw": {"cap": 0.028, "tilt": -4.0, "stagger": 0.03, "word": ["L03", 6], "beat_end": "=on:L03:10", "arrow": {"to": "@KOUROU", "off": [-12, -14], "bend": -0.20, "w": 5, "head": 18}}},
-  {"beat": "L03", "type": "CorridorFan", "as": "WindowFan", "t0": "a:L03+0.85", "t1": "b:L04-0.10",
-   "kw": {"apex": "@KOUROU", "az": 40.5, "half": 51.0, "r_km": 310.0, "tag": "window", "screen_px": 480.0,
-          "label": {"text": "102° OPEN OCEAN WINDOW", "x": 360, "y": 995, "size": 44, "fg": [80, 250, 175], "bg": [10, 22, 38], "border": [45, 245, 175], "delay": 0.20, "until": 4.5}}},
-  {"beat": "L03", "type": "GM.BigNum", "t0": "on:L03:10", "t1": "b:L03-0.08", "args": ["102°", ["scr", 0.68, 0.23], 165], "kw": {"col": [45, 245, 175], "word": ["L03", 10], "beat_end": "=b:L03"}},
-
-  {"beat": "L04", "type": "GlowSplineFX", "as": "EquatorialSpinFX", "class_attrs": {"phenomenon": true}, "t0": "a:L04+0.04", "t1": "b:L04-0.10",
-   "kw": {"spline": "@EQUATOR_SPINE", "col": [255, 214, 45], "core_w": 7.5, "glow_w": 24.0, "head": true, "grow": 0.60, "tag": "eq_spin", "screen_px": 460.0,
-          "halo": {"col": [255, 200, 40], "a": 0.28, "pulse": 0.08, "freq": 4.0, "width": 44.0, "blur": 14},
-          "label": {"text": "EQUATOR SPIN: 1,670 KM/H", "x": 700, "y": 995, "size": 44, "fg": [255, 230, 55], "bg": [10, 18, 34], "border": [255, 214, 45], "delay": 0.15}}},
-  {"beat": "L04", "type": "GM.BigNum", "t0": "on:L04:11", "t1": "b:L04-0.08", "args": ["1,670 km/h", ["scr", 0.50, 0.23], 140], "kw": {"col": [255, 214, 40], "word": ["L04", 11], "beat_end": "=b:L04"}},
-
-  {"beat": "L05", "type": "LaunchSequenceFX", "as": "ArianeLaunchFX", "t0": "a:L05+0.70", "t1": "b:L06-0.10",
-   "kw": {"track": "@ARIANE_TRACK", "dur": 7.2, "tag": "ariane_launch", "screen_px": 460.0,
-          "label": {"text": "15% EXTRA PAYLOAD", "x": 760, "y": 1005, "size": 44, "fg": [80, 250, 175], "bg": [10, 22, 38], "border": [45, 245, 175], "delay": 0.25}}},
-  {"beat": "L05", "type": "GM.BigNum", "t0": "on:L05:8", "t1": "b:L05-0.08", "args": ["+15%", ["scr", 0.32, 0.23], 165], "kw": {"col": [45, 245, 175], "word": ["L05", 8], "beat_end": "=b:L05"}},
-  {"beat": "L06", "type": "PhotoCalloutFX", "as": "JWSTOrbitFX", "t0": "a:L06+0.04", "t1": "b:L06-0.10",
-   "kw": {"photo": {"file": "ariane5_jwst_kourou.jpg", "w": 330, "h": 210, "x": 295, "y": 470, "circle": false, "rim": 8, "rot": -2.0},
-          "sats": {"points": [[-51.92, 5.98], [-51.68, 5.72]], "scale": 1.32}, "tag": "jwst_orbit", "screen_px": 420.0,
-          "label": {"text": "JAMES WEBB LAUNCH PAD", "x": 295, "y": 620, "size": 42, "fg": [255, 230, 55], "bg": [10, 18, 34], "border": [255, 214, 45], "delay": 0.0, "bob_k": 0.3, "pad_x": 20, "pad_y": 8}}},
-
-  {"beat": "L07", "type": "GlowSplineFX", "as": "EquatorialSafeZoneFX", "t0": "a:L07+0.70", "t1": "b:L07-0.35",
-   "kw": {"spline": "@GUIANA_COAST", "col": [45, 245, 175], "core_w": 7.0, "glow_w": 24.0, "head": false, "grow": 0.65, "tag": "eq_safe", "screen_px": 420.0,
-          "label": {"text": "5° N: ZERO HURRICANES", "x": 330, "y": 1005, "size": 46, "fg": [80, 250, 175], "bg": [10, 22, 38], "border": [45, 245, 175], "delay": 0.15, "pad_x": 26, "pad_y": 10}}},
-  {"beat": "L07", "type": "GM.BigNum", "t0": "on:L07:10", "t1": "b:L07-0.35", "args": ["0 STORMS", ["scr", 0.50, 0.23], 150], "kw": {"col": [60, 235, 255], "word": ["L07", 10], "beat_end": "=b:L07"}},
-
-  {"beat": "L08", "type": "GS.StateFillFX", "t0": "a:L08+0.35", "t1": "TOT+1.0", "args": [["@MAINLAND_FRA"]], "kw": {"col": [45, 135, 255], "fill_a": 0.42, "core": 5.5, "glow": 18, "stagger": 0.0, "tag": "loop_eu"}},
-  {"beat": "L08", "type": "GM.CountryLabel", "t0": "a:L08+0.35", "t1": "TOT+1.0", "args": ["EUROPE", ["scr", 0.64, 0.17]], "kw": {"cap": 0.036, "tilt": -4.0, "arrow": {"to": "@EUR_LBL", "off": [0, -16], "bend": -0.18, "w": 6, "head": 22}}},
-  {"beat": "L08", "type": "FX.HeroFocus", "t0": "w:L08:4-0.06", "t1": "TOT+0.5", "args": [["@GUIANA_COAST"]], "kw": {"dim": 0.0, "ring": false, "closed": false, "col": [255, 214, 40], "core": 3.5, "glow": 14, "tag": "payoff"}},
-  {"beat": "L08", "type": "PayoffRoutesFX", "as": "KourouPayoffFX", "t0": "w:L08:4-0.06", "t1": "w:L08:12+0.15",
-   "kw": {"routes": [{"spline": "@ATL_SHIP_ROUTE", "col": [45, 245, 175], "core": 6.5, "glow": 20.0, "head": false, "dur": 0.65},
-                     {"spline": "@WIDE_LAUNCH_ARC", "col": [255, 190, 50], "core": 6.5, "glow": 22.0, "head": true, "delay": 0.30, "dur": 0.85, "min_u": 0.02}],
-          "tag": "kourou_payoff",
-          "label": {"text": "7,000 KM TO EQUATOR PAD", "x": 715, "y": 1005, "size": 46, "fg": [255, 214, 45], "bg": [10, 18, 34], "border": [45, 245, 175], "anim": "ee", "dur": 0.65, "pad_x": 26, "pad_y": 10}}}
+  {
+   "beat": "all",
+   "type": "GS.DaylightClarityFX",
+   "t0": 0.0,
+   "t1": "TOT",
+   "kw": {
+    "alpha": 0.12,
+    "col": [
+     255,
+     188,
+     52
+    ],
+    "fi": 0.01,
+    "fo": 0.01,
+    "tag": "clarity"
+   }
+  },
+  {
+   "beat": "L01",
+   "type": "SeaSurfaceFX",
+   "t0": 0.0,
+   "t1": 4.2,
+   "kw": {
+    "tag": "sea_ship",
+    "tile_km": 20.0,
+    "a": 0.8
+   }
+  },
+  {
+   "beat": "L05",
+   "type": "SeaSurfaceFX",
+   "t0": "b:L04+0.3",
+   "t1": "b:L06",
+   "kw": {
+    "tag": "sea_launch",
+    "tile_km": 22.0,
+    "a": 0.5,
+    "k_full": 120.0,
+    "k_max": 700.0
+   }
+  },
+  {
+   "beat": "L01",
+   "type": "GS.StateFillFX",
+   "t0": 0.0,
+   "t1": "b:L01+0.04",
+   "args": [
+    [
+     "@MAINLAND_FRA"
+    ]
+   ],
+   "kw": {
+    "col": [
+     45,
+     135,
+     255
+    ],
+    "fill_a": 0.42,
+    "core": 5.5,
+    "glow": 18,
+    "stagger": 0.0,
+    "tag": "open_eu"
+   }
+  },
+  {
+   "beat": "L01",
+   "type": "GM.CountryLabel",
+   "t0": -1.0,
+   "t1": 0.45,
+   "args": [
+    "EUROPE",
+    [
+     "scr",
+     0.64,
+     0.17
+    ]
+   ],
+   "kw": {
+    "cap": 0.036,
+    "tilt": -4.0,
+    "arrow": {
+     "to": "@EUR_LBL",
+     "off": [
+      0,
+      -16
+     ],
+     "bend": -0.18,
+     "w": 6,
+     "head": 22
+    }
+   }
+  },
+  {
+   "beat": "L01",
+   "type": "FX.HeroFocus",
+   "t0": 3.55,
+   "t1": "b:L01+0.04",
+   "args": [
+    [
+     "@GUIANA_COAST"
+    ]
+   ],
+   "kw": {
+    "dim": 0.0,
+    "ring": false,
+    "closed": false,
+    "col": [
+     255,
+     214,
+     40
+    ],
+    "core": 3.5,
+    "glow": 14,
+    "tag": "hook"
+   }
+  },
+  {
+   "beat": "L01",
+   "hero": "ship_container_3d",
+   "as": "TransatlanticShipFX",
+   "t0": 0.0,
+   "t1": "b:L01-0.15",
+   "kw": {
+    "route": "@ATL_SHIP_ROUTE",
+    "dur": 5.1,
+    "tag": "atl_ship",
+    "screen_px": 420.0,
+    "prog": [
+     [
+      0.0,
+      0.3
+     ],
+     [
+      2.9,
+      0.3075
+     ],
+     [
+      4.35,
+      0.93
+     ],
+     [
+      4.95,
+      1.0
+     ]
+    ],
+    "size": {
+     "close_px": 430.0,
+     "wide_px": 190.0,
+     "k_close": 70.0,
+     "k_wide": 5000.0
+    },
+    "wake_k": 2.3,
+    "count": {
+     "value": 7000,
+     "fmt": "{val:,} km",
+     "at": "@KM_LBL",
+     "size": 64,
+     "col": [
+      255,
+      230,
+      55
+     ]
+    }
+   }
+  },
+  {
+   "beat": "L02",
+   "type": "GS.StateFillFX",
+   "t0": "a:L02+0.70",
+   "t1": "b:L02-0.10",
+   "args": [
+    [
+     "@MAINLAND_FRA"
+    ]
+   ],
+   "kw": {
+    "col": [
+     235,
+     65,
+     50
+    ],
+    "fill_a": 0.3,
+    "core": 5.0,
+    "glow": 16,
+    "stagger": 0.0,
+    "tag": "eu_red"
+   }
+  },
+  {
+   "beat": "L02",
+   "type": "BlockedTrajectoriesFX",
+   "as": "EuropeBlockedLaunchFX",
+   "t0": "a:L02+0.70",
+   "t1": "b:L02-0.10",
+   "kw": {
+    "tracks": [
+     [
+      "@PARIS",
+      [
+       8.5,
+       48.5
+      ],
+      [
+       15.0,
+       48.0
+      ],
+      [
+       21.0,
+       47.2
+      ]
+     ],
+     [
+      "@PARIS",
+      [
+       4.5,
+       44.5
+      ],
+      [
+       7.5,
+       40.5
+      ],
+      [
+       11.0,
+       36.8
+      ]
+     ]
+    ],
+    "tag": "eu_blocked",
+    "screen_px": 450.0,
+    "label": {
+     "text": "CITIES IN DROP ZONE",
+     "x": 540.0,
+     "y": 995,
+     "size": 46,
+     "fg": [
+      255,
+      255,
+      255
+     ],
+     "bg": [
+      195,
+      28,
+      32
+     ],
+     "border": [
+      255,
+      214,
+      45
+     ],
+     "delay": 0.45,
+     "gate": true,
+     "pad_x": 26,
+     "pad_y": 10
+    }
+   }
+  },
+  {
+   "beat": "L03",
+   "type": "FX.HeroFocus",
+   "t0": "a:L03+0.85",
+   "t1": "b:L03+0.04",
+   "args": [
+    [
+     "@GUIANA_COAST"
+    ]
+   ],
+   "kw": {
+    "dim": 0.0,
+    "ring": false,
+    "closed": false,
+    "col": [
+     45,
+     245,
+     175
+    ],
+    "core": 4.0,
+    "glow": 14,
+    "tag": "kourou_hero"
+   }
+  },
+  {
+   "beat": "L03",
+   "type": "GM.CountryLabel",
+   "t0": "on:L03:6+0.04",
+   "t1": "b:L03-0.10",
+   "args": [
+    "Kourou",
+    [
+     "scr",
+     0.2,
+     0.4
+    ]
+   ],
+   "kw": {
+    "cap": 0.028,
+    "tilt": -4.0,
+    "stagger": 0.03,
+    "word": [
+     "L03",
+     6
+    ],
+    "beat_end": "=b:L03",
+    "arrow": {
+     "to": "@KOUROU",
+     "off": [
+      -12,
+      -14
+     ],
+     "bend": -0.2,
+     "w": 5,
+     "head": 18
+    }
+   }
+  },
+  {
+   "beat": "L03",
+   "type": "CorridorFan",
+   "as": "WindowFan",
+   "t0": "a:L03+0.85",
+   "t1": "b:L03+0.30",
+   "kw": {
+    "apex": "@KOUROU",
+    "az": 40.5,
+    "half": 51.0,
+    "r_km": 980.0,
+    "tag": "window",
+    "screen_px": 620.0,
+    "rays": {
+     "n": 9,
+     "dash": [
+      26,
+      18
+     ],
+     "speed": 120,
+     "w": 4.0,
+     "a": 0.75
+    },
+    "sweep": {
+     "period": 1.6,
+     "width": 14.0,
+     "a": 0.55
+    },
+    "label": {
+     "text": "102° OPEN OCEAN WINDOW",
+     "x": 540,
+     "y": 1005,
+     "size": 44,
+     "fg": [
+      80,
+      250,
+      175
+     ],
+     "bg": [
+      10,
+      22,
+      38
+     ],
+     "border": [
+      45,
+      245,
+      175
+     ],
+     "delay": 0.2
+    }
+   }
+  },
+  {
+   "beat": "L03",
+   "type": "GM.BigNum",
+   "t0": "on:L03:10",
+   "t1": "b:L03-0.08",
+   "args": [
+    "102°",
+    [
+     "scr",
+     0.7,
+     0.2
+    ],
+    165
+   ],
+   "kw": {
+    "col": [
+     45,
+     245,
+     175
+    ],
+    "word": [
+     "L03",
+     10
+    ],
+    "beat_end": "=b:L03"
+   }
+  },
+  {
+   "beat": "L04",
+   "type": "GlowSplineFX",
+   "as": "EquatorialSpinFX",
+   "globe": true,
+   "class_attrs": {
+    "phenomenon": true
+   },
+   "t0": "a:L04+0.30",
+   "t1": "b:L04-0.05",
+   "kw": {
+    "spline": "@EQUATOR",
+    "col": [
+     255,
+     214,
+     45
+    ],
+    "core_w": 7.0,
+    "glow_w": 26.0,
+    "head": false,
+    "grow": 0.55,
+    "tag": "eq_spin",
+    "screen_px": 900.0,
+    "halo": {
+     "col": [
+      255,
+      200,
+      40
+     ],
+     "a": 0.3,
+     "pulse": 0.08,
+     "freq": 4.0,
+     "width": 46.0,
+     "blur": 14
+    },
+    "sweep": {
+     "period": 1.3,
+     "len": 0.14,
+     "n": 3,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "w": 14.0,
+     "a": 0.95
+    }
+   }
+  },
+  {
+   "beat": "L04",
+   "type": "SpeedPinsFX",
+   "as": "EquatorSpeedPins",
+   "globe": true,
+   "t0": "a:L04+0.85",
+   "t1": "b:L04-0.05",
+   "kw": {
+    "tag": "speed_pins",
+    "stagger": 0.55,
+    "count": 1.0,
+    "pins": [
+     {
+      "at": "@KOUROU",
+      "name": "KOUROU 5°N",
+      "value": 1670,
+      "col": [
+       45,
+       245,
+       175
+      ],
+      "off": [
+       60,
+       -150
+      ],
+      "delay": 0.0
+     },
+     {
+      "at": "@CANAVERAL",
+      "name": "CAPE CANAVERAL 28°N",
+      "value": 1470,
+      "col": [
+       255,
+       214,
+       45
+      ],
+      "off": [
+       190,
+       -150
+      ],
+      "delay": 0.6
+     },
+     {
+      "at": "@BAIKONUR",
+      "name": "BAIKONUR 46°N",
+      "value": 1160,
+      "col": [
+       255,
+       120,
+       90
+      ],
+      "off": [
+       -90,
+       -150
+      ],
+      "delay": 1.2
+     }
+    ],
+    "screen_px": 300.0
+   }
+  },
+  {
+   "beat": "L05",
+   "hero": "ariane_rocket_boosters",
+   "as": "ArianeLaunchFX",
+   "t0": "a:L05+0.30",
+   "t1": "b:L06-0.10",
+   "kw": {
+    "track": "@ARIANE_TRACK",
+    "dur": 9.2,
+    "accel": 1.6,
+    "tag": "ariane_launch",
+    "screen_px": 460.0,
+    "size": {
+     "close_px": 360.0,
+     "wide_px": 230.0,
+     "k_close": 42.0,
+     "k_wide": 1500.0
+    },
+    "boosters": {
+     "at": 0.255,
+     "fall": 1.25,
+     "drift_km": [
+      -14.0,
+      22.0
+     ],
+     "splash_px": 1.6
+    },
+    "fairing": {
+     "at": 0.6
+    },
+    "payload": {
+     "file": "jwst_3d.png",
+     "at": 0.63,
+     "px": 0.95
+    }
+   }
+  },
+  {
+   "beat": "L05",
+   "type": "GM.BigNum",
+   "t0": "on:L05:8",
+   "t1": "b:L05-0.08",
+   "args": [
+    "+15%",
+    [
+     "scr",
+     0.27,
+     0.2
+    ],
+    165
+   ],
+   "kw": {
+    "col": [
+     45,
+     245,
+     175
+    ],
+    "word": [
+     "L05",
+     8
+    ],
+    "beat_end": "=b:L05"
+   }
+  },
+  {
+   "beat": "L06",
+   "type": "PhotoCalloutFX",
+   "as": "JWSTOrbitFX",
+   "t0": "a:L06+2.05",
+   "t1": "b:L06-0.10",
+   "kw": {
+    "photo": {
+     "file": "ariane5_jwst_kourou.jpg",
+     "w": 330,
+     "h": 210,
+     "x": 215,
+     "y": 300,
+     "circle": false,
+     "rim": 8,
+     "rot": -2.0
+    },
+    "tag": "jwst_orbit",
+    "screen_px": 420.0,
+    "label": {
+     "text": "JAMES WEBB LAUNCH",
+     "x": 250,
+     "y": 455,
+     "size": 42,
+     "fg": [
+      255,
+      230,
+      55
+     ],
+     "bg": [
+      10,
+      18,
+      34
+     ],
+     "border": [
+      255,
+      214,
+      45
+     ],
+     "delay": 0.0,
+     "bob_k": 0.3,
+     "pad_x": 20,
+     "pad_y": 8
+    }
+   }
+  },
+  {
+   "beat": "L07",
+   "type": "FX.HeroFocus",
+   "t0": "a:L07+0.70",
+   "t1": "b:L07-0.35",
+   "args": [
+    [
+     "@GUIANA_COAST"
+    ]
+   ],
+   "kw": {
+    "dim": 0.0,
+    "ring": false,
+    "closed": false,
+    "col": [
+     45,
+     245,
+     175
+    ],
+    "core": 4.0,
+    "glow": 14,
+    "tag": "kourou_safe"
+   }
+  },
+  {
+   "beat": "L07",
+   "hero": "hurricane_spiral",
+   "as": "EquatorialSafeZoneFX",
+   "t0": "a:L07+0.30",
+   "t1": "b:L07+0.10",
+   "kw": {
+    "tag": "eq_safe",
+    "screen_px": 700.0,
+    "storms": [
+     {
+      "track": [
+       [
+        -31.5,
+        15.0
+       ],
+       [
+        -40.0,
+        17.0
+       ]
+      ],
+      "r_km": 520.0,
+      "seed": 17
+     },
+     {
+      "track": [
+       [
+        -46.0,
+        20.0
+       ],
+       [
+        -54.5,
+        22.5
+       ]
+      ],
+      "r_km": 470.0,
+      "seed": 23
+     },
+     {
+      "track": [
+       [
+        -58.0,
+        13.5
+       ],
+       [
+        -65.0,
+        16.0
+       ]
+      ],
+      "r_km": 400.0,
+      "seed": 31
+     },
+     {
+      "track": [
+       [
+        -27.0,
+        22.5
+       ],
+       [
+        -33.0,
+        24.0
+       ]
+      ],
+      "r_km": 380.0,
+      "seed": 41,
+      "t0": 0.6
+     }
+    ],
+    "belt": {
+     "lat": [
+      10.0,
+      25.0
+     ],
+     "lon": [
+      -80.0,
+      -20.0
+     ],
+     "col": [
+      255,
+      90,
+      60
+     ],
+     "a": 0.16
+    },
+    "safe": {
+     "lat": [
+      2.6,
+      8.2
+     ],
+     "lon": [
+      -58.0,
+      -30.0
+     ],
+     "col": [
+      45,
+      245,
+      175
+     ],
+     "a": 0.24
+    },
+    "label": {
+     "text": "5° N: ZERO HURRICANES",
+     "x": 540,
+     "y": 330,
+     "size": 46,
+     "fg": [
+      80,
+      250,
+      175
+     ],
+     "bg": [
+      10,
+      22,
+      38
+     ],
+     "border": [
+      45,
+      245,
+      175
+     ],
+     "delay": 0.75,
+     "pad_x": 26,
+     "pad_y": 10,
+     "until": 3.65
+    }
+   }
+  },
+  {
+   "beat": "L07",
+   "type": "GM.BigNum",
+   "t0": "on:L07:10",
+   "t1": "b:L07-0.35",
+   "args": [
+    "0 STORMS",
+    [
+     "scr",
+     0.5,
+     0.105
+    ],
+    130
+   ],
+   "kw": {
+    "col": [
+     60,
+     235,
+     255
+    ],
+    "word": [
+     "L07",
+     10
+    ],
+    "beat_end": "=b:L07"
+   }
+  },
+  {
+   "beat": "L08",
+   "type": "GS.StateFillFX",
+   "t0": "a:L08+0.35",
+   "t1": "TOT+1.0",
+   "args": [
+    [
+     "@MAINLAND_FRA"
+    ]
+   ],
+   "kw": {
+    "col": [
+     45,
+     135,
+     255
+    ],
+    "fill_a": 0.42,
+    "core": 5.5,
+    "glow": 18,
+    "stagger": 0.0,
+    "tag": "loop_eu"
+   }
+  },
+  {
+   "beat": "L08",
+   "type": "GM.CountryLabel",
+   "t0": "a:L08+0.35",
+   "t1": "TOT+1.0",
+   "args": [
+    "EUROPE",
+    [
+     "scr",
+     0.64,
+     0.17
+    ]
+   ],
+   "kw": {
+    "cap": 0.036,
+    "tilt": -4.0,
+    "arrow": {
+     "to": "@EUR_LBL",
+     "off": [
+      0,
+      -16
+     ],
+     "bend": -0.18,
+     "w": 6,
+     "head": 22
+    }
+   }
+  },
+  {
+   "beat": "L08",
+   "type": "GM.CountryLabel",
+   "t0": "on:L08:0+0.10",
+   "t1": "b:L08+0.25",
+   "args": [
+    "Kourou",
+    [
+     "scr",
+     0.2,
+     0.42
+    ]
+   ],
+   "kw": {
+    "cap": 0.028,
+    "tilt": -4.0,
+    "arrow": {
+     "to": "@KOUROU",
+     "off": [
+      -12,
+      -14
+     ],
+     "bend": 0.2,
+     "w": 5,
+     "head": 18
+    },
+    "word": [
+     "L08",
+     0
+    ],
+    "beat_end": "=b:L08"
+   }
+  },
+  {
+   "beat": "L08",
+   "type": "FX.HeroFocus",
+   "t0": "w:L08:4-0.06",
+   "t1": "TOT+0.5",
+   "args": [
+    [
+     "@GUIANA_COAST"
+    ]
+   ],
+   "kw": {
+    "dim": 0.0,
+    "ring": false,
+    "closed": false,
+    "col": [
+     255,
+     214,
+     40
+    ],
+    "core": 3.5,
+    "glow": 14,
+    "tag": "payoff"
+   }
+  },
+  {
+   "beat": "L08",
+   "type": "PayoffRoutesFX",
+   "as": "KourouPayoffFX",
+   "t0": "a:L08+0.05",
+   "t1": "TOT+0.5",
+   "kw": {
+    "routes": [
+     {
+      "spline": "@ATL_SHIP_ROUTE",
+      "col": [
+       45,
+       245,
+       175
+      ],
+      "core": 6.5,
+      "glow": 20.0,
+      "head": false,
+      "dur": 0.9
+     },
+     {
+      "spline": "@WIDE_LAUNCH_ARC",
+      "col": [
+       255,
+       190,
+       50
+      ],
+      "core": 6.5,
+      "glow": 22.0,
+      "head": true,
+      "delay": 0.15,
+      "dur": 1.1,
+      "min_u": 0.02
+     }
+    ],
+    "riders": [
+     {
+      "spline": "@ATL_SHIP_ROUTE",
+      "file": "cargo_ship_3d_topdown.png",
+      "px": 190,
+      "dur": 3.6,
+      "delay": 0.2,
+      "glow": [
+       45,
+       245,
+       175
+      ],
+      "loop": true
+     },
+     {
+      "spline": "@WIDE_LAUNCH_ARC",
+      "file": "ariane_rocket_3d.png",
+      "px": 190,
+      "dur": 2.6,
+      "delay": 0.5,
+      "glow": [
+       255,
+       190,
+       50
+      ],
+      "plume": true,
+      "loop": true
+     }
+    ],
+    "nodes": [
+     {
+      "at": "@PARIS",
+      "col": [
+       45,
+       135,
+       255
+      ],
+      "r": 50
+     },
+     {
+      "at": "@KOUROU",
+      "col": [
+       45,
+       245,
+       175
+      ],
+      "r": 54
+     }
+    ],
+    "tag": "kourou_payoff",
+    "label": {
+     "text": "7,000 KM TO EQUATOR PAD",
+     "x": 330,
+     "y": 190,
+     "size": 46,
+     "fg": [
+      255,
+      214,
+      45
+     ],
+     "bg": [
+      10,
+      18,
+      34
+     ],
+     "border": [
+      45,
+      245,
+      175
+     ],
+     "anim": "ee",
+     "dur": 0.65,
+     "pad_x": 26,
+     "pad_y": 10
+    }
+   }
+  },
+  {
+   "beat": "L06",
+   "type": "FX.HeroFocus",
+   "t0": "a:L06+0.04",
+   "t1": "b:L06-0.05",
+   "args": [
+    [
+     "@GUIANA_COAST"
+    ]
+   ],
+   "kw": {
+    "dim": 0.0,
+    "ring": false,
+    "closed": false,
+    "col": [
+     45,
+     245,
+     175
+    ],
+    "core": 4.0,
+    "glow": 14,
+    "tag": "pad_hero"
+   }
+  }
  ],
-
- "qc_closeups": {"atl_ship": "ship_water_3d_closeup", "ariane_launch": "rocket_3d_closeup"},
+ "qc_closeups": {
+  "atl_ship": {
+   "name": "ship_wake_closeup",
+   "t": 1.6,
+   "crop": 620
+  },
+  "ariane_launch": {
+   "name": "launch_booster_closeup",
+   "t": 26.5,
+   "center": [
+    440,
+    700
+   ],
+   "crop": 880
+  },
+  "speed_pins": {
+   "name": "equator_compare_closeup",
+   "t": 20.6,
+   "center": [
+    540,
+    700
+   ],
+   "crop": 1000
+  },
+  "eq_safe": {
+   "name": "hurricanes_closeup",
+   "t": 33.2,
+   "center": [
+    540,
+    660
+   ],
+   "crop": 1000
+  },
+  "kourou_payoff": {
+   "name": "ending_closeup",
+   "t": 40.6,
+   "center": [
+    540,
+    600
+   ],
+   "crop": 1060
+  },
+  "sea_launch": {
+   "name": "rocket_hero_closeup",
+   "t": 23.4,
+   "center": [
+    640,
+    640
+   ],
+   "crop": 760
+  }
+ },
  "decl": [
-  ["CountryLabel", "label", "continent / spaceport names on their spoken word (rule K)"],
-  ["BigNum", "number", "102 deg corridor, 1,670 km/h equatorial speed, +15% payload, and 0 storms shown as big text (rule L3)"]
+  [
+   "CountryLabel",
+   "label",
+   "continent / spaceport names on their spoken word (rule K)"
+  ],
+  [
+   "BigNum",
+   "number",
+   "102 deg window, +15% payload and 0 storms as big text (rule L3); equator speeds are on-map pin count-ups"
+  ]
  ],
- "focus": {"L01": "TransatlanticShipFX", "L02": "EuropeBlockedLaunchFX", "L03": "WindowFan&#window", "L04": "EquatorialSpinFX", "L05": "ArianeLaunchFX",
-           "L06": "JWSTOrbitFX", "L07": "EquatorialSafeZoneFX", "L08": "HeroFocus&#payoff"},
- "hero": {"words": "\\b(Kourou|corridor|pad|gateway)\\b", "actor": "HeroFocus", "exempt": ["L01", "L02"]},
- "payoff": {"line": "L08", "word": 4, "tag": "payoff"},
- "places": ["Europe", "South America", "French Guiana", "Kourou", "Ariane"],
+ "focus": {
+  "L01": "TransatlanticShipFX",
+  "L02": "EuropeBlockedLaunchFX",
+  "L03": "WindowFan&#window",
+  "L04": "EquatorialSpinFX",
+  "L05": "ArianeLaunchFX",
+  "L06": "ArianeLaunchFX",
+  "L07": "EquatorialSafeZoneFX",
+  "L08": "HeroFocus&#payoff"
+ },
+ "hero": {
+  "words": "\\b(Kourou|corridor|pad|gateway)\\b",
+  "actor": "HeroFocus",
+  "exempt": [
+   "L01",
+   "L02"
+  ]
+ },
+ "payoff": {
+  "line": "L08",
+  "word": 4,
+  "tag": "payoff"
+ },
+ "places": [
+  "Europe",
+  "South America",
+  "French Guiana",
+  "Kourou",
+  "Ariane"
+ ],
  "history": {},
  "imagery_year": 2020,
  "caps": {
-  "L01": ["Why does Europe ship", "its giant space rockets", "about 7,000 km across", "to South America?"],
-  "L02": ["Launching east from Europe", "would drop rocket stages", "over crowded cities", "and foreign countries."],
-  "L03": ["Instead, in French Guiana", "sits the Kourou Spaceport,", "with a 102-degree", "open ocean corridor."],
-  "L04": ["Just 5 degrees north", "of the Equator, Earth spins", "east at 1,670 km/h."],
-  "L05": ["That free slingshot boosts", "Ariane payload by 15%", "as stages drop safely", "at sea."],
-  "L06": ["From this jungle pad,", "Europe launched the", "James Webb Telescope", "deep into space."],
-  "L07": ["Sitting outside the", "Atlantic hurricane belt", "also keeps the pad safe", "from tropical storms."],
-  "L08": ["One 7,000 km voyage,", "one equatorial slingshot,", "and Europe's gateway", "to space."]
+  "L01": [
+   "Why does Europe ship",
+   "its giant space rockets",
+   "about 7,000 km across",
+   "to South America?"
+  ],
+  "L02": [
+   "Launching east from Europe",
+   "would drop rocket stages",
+   "over crowded cities",
+   "and foreign countries."
+  ],
+  "L03": [
+   "Instead, in French Guiana",
+   "sits the Kourou Spaceport,",
+   "with a 102-degree",
+   "open ocean corridor."
+  ],
+  "L04": [
+   "Just 5 degrees north",
+   "of the Equator, Earth spins",
+   "east at 1,670 km/h."
+  ],
+  "L05": [
+   "That free slingshot boosts",
+   "Ariane payload by 15%",
+   "as stages drop safely",
+   "at sea."
+  ],
+  "L06": [
+   "From this jungle pad,",
+   "Europe launched the",
+   "James Webb Telescope",
+   "deep into space."
+  ],
+  "L07": [
+   "Sitting outside the",
+   "Atlantic hurricane belt",
+   "also keeps the pad safe",
+   "from tropical storms."
+  ],
+  "L08": [
+   "One 7,000 km voyage,",
+   "one equatorial slingshot,",
+   "and Europe's gateway",
+   "to space."
+  ]
  },
- "cloud_ok": {"world4": "NASA Blue Marble NG global base", "kourou7_hr": "tropical Amazon coastal cumulus reflectance", "kourou10_hr": "equatorial coastal reflectance"},
- "cover_ok": {"kourou7_hr": "wide French Guiana and Equator frames over world4", "kourou10_hr": "regional Kourou bridge frames", "kourou13_hr": "close-up Guiana Space Centre launch pad frames"},
- "layers": [["world4", 0, 0, 0], ["kourou7_hr", 12000, 15500, 0.08], ["kourou10_hr", 42000, 48000, 0.08], ["kourou13_hr", 190000, 225000, 0.08]],
+ "cloud_ok": {
+  "world4": "NASA Blue Marble NG global base",
+  "kourou7_hr": "tropical Amazon coastal cumulus reflectance",
+  "kourou10_hr": "equatorial coastal reflectance"
+ },
+ "cover_ok": {
+  "kourou7_hr": "wide French Guiana and Equator frames over world4",
+  "kourou13_hr": "close-up Guiana Space Centre launch pad frames"
+ },
+ "layers": [
+  [
+   "world4",
+   0,
+   0,
+   0
+  ],
+  [
+   "kourou7_hr",
+   12000,
+   15500,
+   0.08
+  ],
+  [
+   "kourou13_hr",
+   190000,
+   225000,
+   0.08
+  ]
+ ],
  "blurs": [],
  "episode": {
-  "music": {"file": "/workspace/next6/bgm/loop75-b.wav", "start": 0.0, "tempo": 1.0, "db": -15, "duck": -4, "mixer": "v2", "seed": 34, "beat_snap": false},
+  "music": {
+   "file": "/workspace/next6/bgm/loop75-b.wav",
+   "start": 0.0,
+   "tempo": 1.0,
+   "db": -15,
+   "duck": -4,
+   "mixer": "v2",
+   "seed": 34,
+   "beat_snap": false
+  },
   "auto_sfx": true,
-  "extra_sfx": [["w:L08:4", "ding", -4]],
+  "extra_sfx": [
+   [
+    "w:L08:4",
+    "ding",
+    -4
+   ]
+  ],
   "vign": 0.22,
   "auto_flash": false,
-  "build_dir": "build_ggt"
+  "build_dir": "build_ggt",
+  "globe": [
+   [
+    "b:L03+0.04",
+    0.0
+   ],
+   [
+    "a:L04+0.85",
+    1.0
+   ],
+   [
+    "b:L04+0.04",
+    1.0
+   ],
+   [
+    "a:L05+0.55",
+    0.0
+   ]
+  ],
+  "globe_style": {
+   "limb": 1.0,
+   "atmo": 1.0
+  }
  },
- "thumb": {"text": ["7,000 KM VOYAGE", "TO LAUNCH"], "hero": "ArianeLaunchFX + 102-degree open ocean corridor from Kourou", "t": null, "view": [-52.40, 5.50, 136.0], "label": "Kourou",
-           "why": "title: Why Europe Launches Its Rockets From the Jungle of South America"}
+ "thumb": {
+  "text": [
+   "7,000 KM VOYAGE",
+   "TO LAUNCH"
+  ],
+  "hero": "ArianeLaunchFX close-up over the Atlantic (3D rocket, plume, sea surface)",
+  "t": 23.5,
+  "view": [
+   -25.2,
+   15.0,
+   7500.0
+  ],
+  "label": "Kourou",
+  "why": "title: Why Europe Launches Its Rockets From the Jungle of South America"
+ }
 }

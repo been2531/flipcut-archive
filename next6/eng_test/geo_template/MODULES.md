@@ -55,7 +55,10 @@ Encoder unchanged: libx264 medium, crf 15, yuv420p; thumbnail baked into frames 
 | `fc_render.py` | fork-pool chunked incremental renderer | `render_video(ep, B, P, chunk, force)`, `warm(ep)`, `prune_cache()` |
 | `fc_assets.py` | shared sprite resolution/cache | `resolve(name)`, `check(spec)`, `warm(ep)` |
 | `fc_post.py` | post stages | `thumb(ns)`, `closeups(ns)`, `meta(ns)`, `package(ns)` |
-| `flipcut.py` | pipeline orchestrator | see top |
+| `fc_hero.py` | hero 3D sprites + hero camera (lesson L012) | `sprite(cv,file,x,y,len_px,ang,al,shadow)` (full-res hero_lib/icons_hf, offset shadow, no halo), `size_for(view,size)`, `geo_along(pts,u)`, `HeroTrackCam(base, shots)`, `hero_windows(cam)`, `lib()`, `lib_item(id)` |
+| `flipcut.py` | pipeline orchestrator | see top; also `lessons`, `add-lesson`, `lib list|promote` |
+| `LESSONS.json` / `LESSONS.md` | lessons ledger (L019) | every correction -> rule + enforcement (`preflight:<gate>` / `actor:<module>` / `review:<item>`) |
+| `assets/hero_lib/HERO_LIB.json` | reusable hero 3D asset / FX registry (L018) | items: id, type, actor/fn, params, files, min_px, status candidate->approved, episodes, preview |
 
 ### fc_actors catalog
 | actor | key params | used by kourou-rocket as |
@@ -66,7 +69,14 @@ Encoder unchanged: libx264 medium, crf 15, yuv420p; thumbnail baked into frames 
 | `GlowSplineFX` | `spline, col, core_w, glow_w, head, grow, halo` | EquatorialSpinFX (L04, `class_attrs: {phenomenon: true}`), EquatorialSafeZoneFX (L07) |
 | `LaunchSequenceFX` | `track, dur, trail, rocket_scale, booster`; `qc_anchor` | ArianeLaunchFX (L05) |
 | `PhotoCalloutFX` | `photo, sats` | JWSTOrbitFX (L06) |
-| `PayoffRoutesFX` | `routes` | KourouPayoffFX (L08) |
+| `PayoffRoutesFX` | `routes, riders=[{spline,file,px,dur,delay,glow,plume,loop}], nodes=[{at,col,r}]` | KourouPayoffFX (L08) |
+| `CorridorFan` + | `rays={n,dash,speed,w,a}` flowing azimuth dashes, `sweep={period,width,a}` radar beam | WindowFan (L03) |
+| `GlowSplineFX` + | `sweep={period,len,n,col,w,a}` travelling comets; entry `"globe": true` = drawn after the globe re-projection | EquatorialSpinFX (L04) |
+| `HeroShipFX` | `route, prog=[(t_rel,u)] (PCHIP), size={close_px,wide_px,k_close,k_wide}, wake_k, count`; `hero_kind="ship"`, `hero_min=300`, `geo_at`, `hero_px` | TransatlanticShipFX (L01, hero_lib `ship_container_3d`) |
+| `HeroLaunchFX` | `track, dur, accel, size, boosters={at,fall,drift_km,splash_px}, fairing={at}, payload={file,at,px}, smoke, trail, ground`; `hero_kind="rocket"`, `hero_min=250` | ArianeLaunchFX (L05-L06, hero_lib `ariane_rocket_boosters`) |
+| `SpeedPinsFX` | `pins=[{at,name,value,fmt,col,off,delay}], stagger, count` (3D pin drop + count-up, no bars); globe-aware | EquatorSpeedPins (L04) |
+| `HurricaneBeltFX` | `storms=[{track,r_km,seed,t0,t1}], belt={lat,lon,col,a}, safe={...}` (weather_fx FBM cyclones) | EquatorialSafeZoneFX (L07, hero_lib `hurricane_spiral`) |
+| `SeaSurfaceFX` | `tile_km, a, k_full, k_max, drift_kmps` geo-anchored FFT swell, overlay-blended, BMNG land-masked, fades with zoom | sea_ship (L01), sea_launch (L05-L06) |
 
 Common kwargs (FCActor): `fi, fo, bob=(amp,hz), label={text,x,y,size,fg,bg,border,delay,dur,anim,gate,until,bob_k}, screen_px`.
 
@@ -80,6 +90,26 @@ country/<slug>/ggt/ep_ggt.py      # 3-line shim:
 ```
 Actor entry: `{"beat":"L03","type":"CorridorFan","as":"WindowFan","t0":"on:L03:6","t1":"b:L03","args":[...],"kw":{...},"class_attrs":{...}}`.
 `type` is a REGISTRY name or `GS.`/`GM.`/`FX.`/`CS.` + class from ggt_sprites / ggt_motion / ggt_fx / ggt_cinema_skills.
+
+### Hero camera: close-up then pull-back (lesson L012, t679u)
+`camera.track = [{"tag": <actor tag>, "t0", "t1", "k": km | [[t, km], ...], "rin": 0.6, "rout": 0.9, "off": [dx, dy]}]` wraps the EaseCam in
+`fc_hero.HeroTrackCam`: weight = smoothstep ramp in over `rin` s / out over `rout` s, target = the actor's `geo_at(t)` at width `k`
+(log-interpolated keys allowed), `off` places the hero off-centre (lead room).  Outside the ramps the base EaseCam is untouched, so the
+pull-back is simply the base path.  Any `hero_kind` actor without a shot gets an automatic 3 s close-up at its `size.k_close`
+(`camera.auto_hero: false` to opt out).  Keep `rin` long enough that `max_zoom_v` <= 8.5/s (dive 7,500 -> 60 km needs ~0.95 s).
+
+### Reuse: hero_lib (lesson L018, t681u)
+`{"hero": "ship_container_3d", ...}` in an actor entry pulls `type` (= the item's `actor`) and default `params` from HERO_LIB.json; the
+episode's own `kw` wins.  `flipcut.py lib list` lists approved first; `flipcut.py lib promote <id> --by "중현 님 tNNNu"` only after
+중현 님 approves.  `flipcut.py build` prints the episode's hero_lib refs and any approved items it does not use yet.
+
+### Lessons ledger (lesson L019, t680u)
+`flipcut.py build` prints the active lessons; preflight prints which lessons it enforced (gate tag found in preflight.py) and which are
+actor-embodied / review-only, and FAILs if a lesson claims a gate that does not exist.  New correction ->
+`flipcut.py add-lesson --quote "<their words>" --rule "<rule>" --enforce preflight:<gate>|actor:<module>|review:<item> --ref tNNNu`
+(regenerates LESSONS.md).  Gates added 2026-10-29: `[hero-size]`, `[land-only]`, `[static-element]`, `[ending-endpoints]`, `[icon-share]`
+(0.63 cap now only on static icons; moving geo graphics count to the 0.42 floor), `[flat-vector]` tag; font floor 34 -> 36 px; pacing
+40-44 -> 41-43.5 s.  fc_spec defaults: CountryLabel `float` 4 px idle drift (`label_float: 0` disables), auto hero close-up.
 
 ## Shared-core optimizations (affect every GGT episode)
 - `mapr3._layer`: graded+feathered RGBA cached as raw `.npy` (`FC_LAYER_CACHE`, `FC_LAYER_CACHE_GB=4`, off: `FC_NO_LAYER_CACHE=1`).

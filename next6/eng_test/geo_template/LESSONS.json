@@ -1,0 +1,181 @@
+{
+ "doc": "FlipCut lessons ledger. enforcement: preflight:<gate tag> (FAILs automatically) | actor:<module> (embodied in shared code/defaults) | review:<item> (human/agent review). flipcut.py build prints these; preflight reports enforced vs review-only; add with flipcut.py add-lesson.",
+ "lessons": [
+  {
+   "id": "L001",
+   "date": "2026-10-29",
+   "ref": "t661u-t665u",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "No 2D procedural shapes/lines/circles for art: 3D shaded assets, FBM shader textures, real-sea pixel displacement only.",
+   "enforcement": "preflight:no-2d-procedural-art"
+  },
+  {
+   "id": "L002",
+   "date": "2026-10-28",
+   "ref": "t645u-t648u",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "No emoji / glyphs the bundled fonts cannot render (tofu).",
+   "enforcement": "preflight:no-tofu-emoji"
+  },
+  {
+   "id": "L003",
+   "date": "2026-10-28",
+   "ref": "t645u-t648u",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "All visuals stay at y <= 1060 px (subtitle-safe zone).",
+   "enforcement": "preflight:subtitle-safe-zone"
+  },
+  {
+   "id": "L004",
+   "date": "2026-10-28",
+   "ref": "t645u-t648u",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "No pill/flag/photo box over core graphics or during fast camera moves.",
+   "enforcement": "preflight:box-occlusion"
+  },
+  {
+   "id": "L004b",
+   "date": "2026-10-28",
+   "ref": "t645u-t648u",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "Static boxes fade out before fast camera dives/pans.",
+   "enforcement": "preflight:camera-pan-zoom-box"
+  },
+  {
+   "id": "L005",
+   "date": "2026-10-28",
+   "ref": "t645u-t648u",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "Duration 41.0-43.5 s, default gap <= 0.08 s.",
+   "enforcement": "preflight:naro-pacing"
+  },
+  {
+   "id": "L006",
+   "date": "2026-10-28",
+   "ref": "t645u-t648u",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "On-map first: at most 1 archival photo per episode.",
+   "enforcement": "preflight:no-photo-spam"
+  },
+  {
+   "id": "L007",
+   "date": "2026-10-29 (backfill)",
+   "ref": "backfill (pre-ledger)",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "Curves/areas follow real coastlines: >= 20-pt Catmull-Rom or real shoreline contour, no stiff polygons.",
+   "enforcement": "preflight:polygon-box-ban"
+  },
+  {
+   "id": "L008",
+   "date": "2026-10-29",
+   "ref": "t678u brief",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "Fonts >= 36 px.",
+   "enforcement": "preflight:font-size-floor"
+  },
+  {
+   "id": "L009",
+   "date": "2026-10-29 (backfill)",
+   "ref": "backfill (pre-ledger)",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "Key visual actors animate continuously during holds.",
+   "enforcement": "preflight:living-motion"
+  },
+  {
+   "id": "L010",
+   "date": "2026-10-29",
+   "ref": "t680u brief",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "No overlay element may stay pixel-identical for > 2 s.",
+   "enforcement": "preflight:static-element"
+  },
+  {
+   "id": "L010b",
+   "date": "2026-10-29",
+   "ref": "t678u brief",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "Ending frame shows both story endpoints (e.g. Europe AND Kourou), never an empty-ocean ending.",
+   "enforcement": "preflight:ending-endpoints"
+  },
+  {
+   "id": "L011",
+   "date": "2026-10-29",
+   "ref": "t678u",
+   "quote": "애꿎은 땅만 많이 보이고",
+   "rule": "No 2 s window that is mostly land with almost no moving graphics; frame the sea and moving elements.",
+   "enforcement": "preflight:land-only"
+  },
+  {
+   "id": "L012",
+   "date": "2026-10-29",
+   "ref": "t679u",
+   "quote": "화물선 3D로 뽑으면 뭐해 저리 작아서 보이기나 잘보여?",
+   "rule": "Hero 3D subjects get a camera close-up (fc_hero.HeroTrackCam via camera.track) then a pull-back: ship >= 300 px long, rocket >= 250 px tall.",
+   "enforcement": "preflight:hero-size"
+  },
+  {
+   "id": "L013",
+   "date": "2026-10-29",
+   "ref": "t679u",
+   "quote": "점점 발전을 해야지. 고퀄리티 그래픽이 있어야 쇼츠 시간이 짧아보이지.",
+   "rule": "High graphic density per beat: every beat has a moving focal element (hero actor, FBM FX, flowing splines, count-ups); close-ups get SeaSurfaceFX.",
+   "enforcement": "actor:fc_actors.HeroShipFX/HeroLaunchFX/SpeedPinsFX/HurricaneBeltFX/SeaSurfaceFX"
+  },
+  {
+   "id": "L014",
+   "date": "2026-10-29",
+   "ref": "t678u",
+   "quote": "많이 아쉬운데? 볼거리가 없어",
+   "rule": "Icon/graphic share floor 0.42 counts moving geo graphics; static icons capped at 0.63 (moving graphics uncapped).",
+   "enforcement": "preflight:icon-share"
+  },
+  {
+   "id": "L015",
+   "date": "2026-10-29 (backfill)",
+   "ref": "backfill (pre-ledger)",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "Realistic 3D assets, not toy emoji or flat vector clip-art (flat-fill patch gate).",
+   "enforcement": "preflight:flat-vector"
+  },
+  {
+   "id": "L016",
+   "date": "2026-10-29 (backfill)",
+   "ref": "backfill (pre-ledger)",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "Thumbnail baked into frame 0 of the mp4.",
+   "enforcement": "review:thumb-frame0"
+  },
+  {
+   "id": "L017",
+   "date": "2026-10-29 (backfill)",
+   "ref": "backfill (pre-ledger)",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "Max 2 polish iterations on one look before changing approach.",
+   "enforcement": "review:polish-iterations"
+  },
+  {
+   "id": "L018",
+   "date": "2026-10-29",
+   "ref": "t681u",
+   "quote": "고퀄리티 그래픽이 3D가 잘 표현되기 시작하면 그건 또 재사용하던지",
+   "rule": "Reusable hero assets/FX live in assets/hero_lib + HERO_LIB.json; episodes reference them by id (\"hero\": \"<id>\"), prefer approved items.",
+   "enforcement": "actor:fc_spec.hero-lib"
+  },
+  {
+   "id": "L019",
+   "date": "2026-10-29",
+   "ref": "t680u",
+   "quote": "이런 개선 내용이 다음 작업을 개선시키고 선순환되어야지",
+   "rule": "Every user correction becomes a ledger entry with an enforcement (gate/actor/review) via flipcut.py add-lesson.",
+   "enforcement": "review:ledger-updated"
+  },
+  {
+   "id": "L020",
+   "date": "2026-10-29",
+   "ref": "phase-1 brief (TTS incident)",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "Never re-voice a finished episode unless asked: the TTS stage is non-destructive (--force tts backs up).",
+   "enforcement": "actor:flipcut.st_tts"
+  }
+ ]
+}

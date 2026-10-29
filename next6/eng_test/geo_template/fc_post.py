@@ -33,18 +33,25 @@ def thumb(ns, force=False):
 
 # ------------------------------------------------------------------ 10. QC closeups (+ 12-up sheet comes from preflight)
 def closeups(ns, crop=440, up=2):
-    """one closeup per vehicle actor (anything with a qc_anchor), mid-beat, 2x upscale -> qc/<name>.jpg"""
+    """one closeup per vehicle actor (anything with a qc_anchor), mid-beat, 2x upscale -> qc/<name>.jpg.
+    qc_closeups: {tag: "name"} (anchor, mid-beat) | {tag: {"name", "t", "center": [x, y], "crop"}} (explicit beat closeups; actor
+    needs no qc_anchor) — used for the review closeups (wake, booster splash, equator compare, hurricanes, ending)."""
     from PIL import Image
     ep = ns["ep"]; HERE = ns["HERE"]; names = (ns.get("SPEC") or {}).get("qc_closeups", {})
-    out = []
+    out = []; done = set()
     for a in ep.actors:
-        if not hasattr(a, "qc_anchor"): continue
-        t = a.t0 + 0.55 * (min(a.t1, ep.TOT) - a.t0)
-        img = _still(ep, float(t), captions=True); view = ep.camk.view(t)
-        x, y = a.qc_anchor(view, t)
-        x0 = int(min(max(0, x - crop / 2), img.shape[1] - crop)); y0 = int(min(max(0, y - crop / 2), img.shape[0] - crop))
-        im = Image.fromarray(img[y0:y0 + crop, x0:x0 + crop]).resize((crop * up, crop * up), Image.LANCZOS)
-        p = os.path.join(HERE, "qc", names.get(getattr(a, "tag", ""), f"{getattr(a, 'tag', 'vehicle')}_closeup") + ".jpg")
+        tag = getattr(a, "tag", ""); cfg = names.get(tag)
+        if isinstance(cfg, str) or cfg is None: cfg = dict(name=cfg) if cfg else {}
+        if not hasattr(a, "qc_anchor") and "center" not in cfg: continue
+        if tag in done: continue
+        done.add(tag)
+        t = float(cfg.get("t", a.t0 + 0.55 * (min(a.t1, ep.TOT) - a.t0))); cr = int(cfg.get("crop", crop))
+        img = _still(ep, t, captions=True); view = ep.camk.view(t)
+        x, y = cfg["center"] if "center" in cfg else a.qc_anchor(view, t)
+        x0 = int(min(max(0, x - cr / 2), img.shape[1] - cr)); y0 = int(min(max(0, y - cr / 2), img.shape[0] - cr))
+        sz = min(1320, cr * up)
+        im = Image.fromarray(img[y0:y0 + cr, x0:x0 + cr]).resize((sz, sz), Image.LANCZOS)
+        p = os.path.join(HERE, "qc", (cfg.get("name") or f"{tag or 'vehicle'}_closeup") + ".jpg")
         im.save(p, quality=90); out.append(dict(actor=type(a).__name__, t=round(t, 2), path=p))
     return out
 

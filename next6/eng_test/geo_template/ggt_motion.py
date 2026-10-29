@@ -261,7 +261,7 @@ class CountryLabel(_Motion):
         arrow: None | dict(to=(lon,lat)|('scr',xf,yf), off=(dx,dy) px added to the tip, frm=(dx,dy) tail offset from the label
         centre (default: 20 px below the label), bend=0.25 (+ bends left of travel), w=6, head=24)."""
         mk={k:kw.pop(k) for k in list(kw) if k in("off","word","beat_end","role")}
-        mk.setdefault("role","label")
+        mk.setdefault("role","label"); s.float_px=float(kw.pop("float",0.0))   # float: idle vertical drift amplitude px (0 = legacy static label)
         super().__init__(t0,t1,**kw); s._mset(enter="none",exit="none",bob=0.0,rot=0.0,**mk)
         s.txt=txt; s.pos=pos; s.cap=cap*H if cap<=1 else cap; s.tilt=tilt; s.arc=arc; s.font=font; s.col=col
         s.leader=arrow; s.stagger=stagger; s.xstagger=xstagger; s.shadow=shadow
@@ -288,6 +288,7 @@ class CountryLabel(_Motion):
     def draw(s,cv,view,t):
         if t<s.t0 or t>s.t1+s.dur_out: return
         x,y=_pos(s.pos,view,t); x+=s.off[0]; y+=s.off[1]; n=len(s.txt); sd=s.shadow
+        if s.float_px: y+=s.float_px*math.sin((t-s.t0)*2*math.pi/2.6)*min(1.0,max(0.0,(t-s.t0)/0.6))
         ks=[]
         for i in range(n):
             k=s._lk(t-s.t0-i*s.stagger)

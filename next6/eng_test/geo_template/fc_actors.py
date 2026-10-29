@@ -15,8 +15,9 @@ Shared conventions
 Use `named("MyBeatFX", ShipVoyageFX, z=19, vehicle=True)` to give a beat its own class name (FOCUS keys, SFX, QC)."""
 import math, numpy as np, skia
 import gt, props as PR, ggt_kit as K, ggt_fx as FX, ggt_sprites as GS, svg_art as SA, ggt_cinema_skills as CS
-from gt import W, clamp
+from gt import W, H, M, clamp
 from fc_geo import dest, sc as _sc, screen_path
+import fc_hero as HR
 
 # ------------------------------------------------------------------ helpers
 def _ease(kind, x):
@@ -46,6 +47,16 @@ class FCActor(gt.Actor):
         al = FX._env(t, s.t0, s.t1 + s.fo, s.fi, s.fo)
         return 0.0 if (al <= 0.01 or t < s.t0) else al
     def bobv(s, dt): return s.bob[0] * math.sin(dt * s.bob[1])
+    globe_fn = None   # set by fc_spec for actors with globe=True: t -> curvature g (screen-layer actors then follow the curved globe)
+    def P(s, view, t, p):
+        g = s.globe_fn(t) if s.globe_fn else 0.0
+        if g > 0.01: return K.globe_point(view, g, p[0], p[1])
+        return _sc(view, p)
+    def spath(s, view, t, pts):
+        if not s.globe_fn: return screen_path(view, pts)
+        q = [s.P(view, t, p) for p in pts]; pa = skia.Path(); pa.moveTo(*q[0])
+        for z in q[1:]: pa.lineTo(*z)
+        return pa
 
 def named(name, base, **class_attrs):
     """subclass `base` under a beat-specific class name (keeps FOCUS/ROLL_SHAPES/QC keys stable)."""
@@ -130,10 +141,12 @@ class CorridorFan(FCActor):
       apex (lon,lat), az centre bearing, half half-angle deg, r_km radius, open_dur, a_fill, col=(45,245,175)"""
     z = 9; phenomenon = True
     def __init__(s, t0, t1, apex, az=40.5, half=51.0, r_km=320.0, open_dur=0.75, a_fill=0.44, col=(45, 245, 175),
-                 grad=(0.25, 0.96, 0.68), edge=(80, 250, 185), edge_dark=(0, 40, 60), **kw):
+                 grad=(0.25, 0.96, 0.68), edge=(80, 250, 185), edge_dark=(0, 40, 60), sweep=None, rays=None, **kw):
         kw.setdefault("fi", 0.18); kw.setdefault("fo", 0.20); kw.setdefault("bob", (4.5, 3.1)); super().__init__(t0, t1, **kw)
         s.ap = tuple(apex); s.az = az; s.hf = half; s.r = r_km; s.od = open_dur; s.af = a_fill; s.col = tuple(col)
         s.grad = tuple(grad); s.edge = tuple(edge); s.edge_dark = tuple(edge_dark)
+        s.sweep = sweep   # dict(period=1.6, width=7.0, a=0.55): radar-style beam sweeping across the open wedge
+        s.rays = rays     # dict(n=5, dash=(26,18), speed=90, w=4.0, a=0.75): launch azimuths flowing outward over the sea
     def draw(s, cv, view, t):
         al = s.env(t)
         if not al: return
@@ -152,25 +165,49 @@ class CorridorFan(FCActor):
             pe = skia.Path(); pe.moveTo(*pts_s[0])
             for q in pts_s[1:]: pe.lineTo(*q)
             cv.drawPath(pe, CS._st(s.edge_dark, 0.45 * al, 12, 6)); cv.drawPath(pe, CS._st(s.edge, 0.95 * al, 5.5))
+        if s.rays and u > 0.2:
+            ry = s.rays; n = ry.get("n", 5); per = float(sum(ry.get("dash", (26, 18))))
+            for i in range(n):
+                b = s.az - h + 2 * h * (i + 0.5) / n; pts = [_sc(view, dest(s.ap, b, d)) for d in np.linspace(0, s.r * 0.97 * u, 10)]
+                pr = skia.Path(); pr.moveTo(*pts[0])
+                for q in pts[1:]: pr.lineTo(*q)
+                pd = CS._st((235, 255, 245), ry.get("a", 0.75) * al, ry.get("w", 4.0)); pd.setPathEffect(skia.DashPathEffect.Make(list(ry.get("dash", (26, 18))), (-dt * ry.get("speed", 90.0)) % per))
+                cv.drawPath(pr, pd)
+        if s.sweep and u > 0.6:
+            sw = s.sweep; c = (dt / sw.get("period", 1.6)) % 1.0; b0 = s.az - h + 2 * h * GS._ee(c if int(dt / sw.get("period", 1.6)) % 2 == 0 else 1 - c)
+            bw = sw.get("width", 7.0); arc2 = [dest(s.ap, b0 - bw + 2 * bw * k / 8, s.r) for k in range(9)]
+            pb = skia.Path(); pb.moveTo(ax, ay)
+            for p_ in arc2: pb.lineTo(*_sc(view, p_))
+            pb.close(); fb = _sc(view, dest(s.ap, b0, s.r))
+            gb = skia.GradientShader.MakeLinear([(ax, ay), fb], [skia.Color4f(1, 1, 1, sw.get("a", 0.55) * al), skia.Color4f(0.6, 1, 0.85, 0.05 * al)])
+            cv.drawPath(pb, PR.P(shader=gb, a=1.0))
         draw_label(cv, s.label, dt, bob, al, s.f_lab)
 
 # ------------------------------------------------------------------ 4. glowing spline (equator, safe coast, border, river...)
 class GlowSplineFX(FCActor):
     """Progressive glowing geo spline (draw-on with optional comet head) + optional pulsing halo + pill label.
       spline, col, core_w=7.0, glow_w=24.0, head=False, grow=0.65, halo=dict(col, a=0.28, pulse=0.08, freq=4.0, width=44.0, blur=14)"""
-    def __init__(s, t0, t1, spline, col=(45, 245, 175), core_w=7.0, glow_w=24.0, head=False, grow=0.65, halo=None, **kw):
+    def __init__(s, t0, t1, spline, col=(45, 245, 175), core_w=7.0, glow_w=24.0, head=False, grow=0.65, halo=None, sweep=None, **kw):
         kw.setdefault("bob", (5.0, 3.4)); super().__init__(t0, t1, **kw)
         s.spline = list(spline); s.col = tuple(col); s.core_w = core_w; s.glow_w = glow_w; s.head = head; s.grow = grow; s.halo = halo
+        s.sweep = sweep   # dict(period=1.1, len=0.18, n=2, col=(255,255,255), w=16.0, a=0.95): bright comets travelling the line (rotation / flow)
     def draw(s, cv, view, t):
         al = s.env(t)
         if not al: return
         dt = t - s.t0; u = GS._ee(clamp(dt / s.grow)); bob = s.bobv(dt)
-        pa = screen_path(view, s.spline)
+        pa = s.spath(view, t, s.spline)
         if s.halo:
             hl = s.halo
             cv.drawPath(pa, CS._st(tuple(hl.get("col", s.col)), (hl.get("a", 0.28) + hl.get("pulse", 0.08) * math.sin(dt * hl.get("freq", 4.0))) * al * u,
                                    hl.get("width", 44.0), hl.get("blur", 14)))
         CS.draw_progressive_path(cv, pa, u, col=s.col, core_w=s.core_w, glow_w=s.glow_w, al=al, show_head=s.head)
+        if s.sweep and u > 0.3:
+            sw = s.sweep; pm = skia.PathMeasure(pa, False); L = pm.getLength()
+            for k in range(sw.get("n", 2)):
+                c = ((dt / sw.get("period", 1.1)) + k / sw.get("n", 2)) % 1.0; ln = sw.get("len", 0.18)
+                q = skia.Path(); pm.getSegment(float(L * max(0.0, c - ln)), float(L * c), q, True)
+                cv.drawPath(q, CS._st(tuple(sw.get("col", (255, 255, 255))), 0.55 * al, sw.get("w", 16.0) * 2.2, sw.get("w", 16.0)))
+                cv.drawPath(q, CS._st(tuple(sw.get("col", (255, 255, 255))), sw.get("a", 0.95) * al, sw.get("w", 16.0) * 0.45))
         draw_label(cv, s.label, dt, bob, al, s.f_lab)
 
 # ------------------------------------------------------------------ 5. launch sequence
@@ -244,9 +281,11 @@ class PayoffRoutesFX(FCActor):
       routes = [dict(spline, col, core=6.5, glow=20.0, head=False, delay=0.0, dur=0.65, min_u=None)]
       env_dur: ease duration for the label (anim "ee")"""
     z = 15; key = False
-    def __init__(s, t0, t1, routes, **kw):
+    def __init__(s, t0, t1, routes, riders=None, nodes=None, **kw):
         kw.setdefault("fo", 0.20); kw.setdefault("bob", (4.0, 3.0)); super().__init__(t0, t1, **kw)
         s.routes = [dict(r, spline=list(r["spline"])) for r in routes]
+        s.riders = [dict(r, spline=list(r["spline"])) for r in (riders or [])]   # [dict(spline, file, px, dur, delay=0, glow=(r,g,b), loop=False)] 3D sprites travelling the routes
+        s.nodes = list(nodes or [])                                              # [dict(at, col, r=46)] pulsing glow nodes (endpoints)
     def draw(s, cv, view, t):
         al = s.env(t)
         if not al: return
@@ -256,6 +295,323 @@ class PayoffRoutesFX(FCActor):
             else: u = GS._ee(clamp(dt / r.get("dur", 0.65)))
             if r.get("min_u") is not None and not u > r["min_u"]: continue
             CS.draw_progressive_path(cv, screen_path(view, r["spline"]), u, col=tuple(r["col"]), core_w=r.get("core", 6.5), glow_w=r.get("glow", 20.0), al=al, show_head=r.get("head", False))
+        for n_ in s.nodes:
+            x, y = _sc(view, n_["at"]); pu = 0.75 + 0.25 * math.sin(dt * 4.2 + x * 0.01)
+            glow_dot(cv, x, y, n_.get("r", 46.0) * pu, tuple(n_.get("col", (255, 214, 45))), al * min(1.0, dt / 0.4))
+        for r in s.riders:
+            u = clamp((dt - r.get("delay", 0.0)) / r.get("dur", 2.0))
+            if r.get("loop"): u = ((dt - r.get("delay", 0.0)) / r.get("dur", 2.0)) % 1.0
+            if dt < r.get("delay", 0.0): continue
+            pm = skia.PathMeasure(screen_path(view, r["spline"]), False); L = pm.getLength(); pt = pm.getPosTan(float(L * GS._ee(u)))
+            if not pt: continue
+            pos, tan = pt; x, y = float(pos.x()), float(pos.y())
+            if r.get("glow"): glow_dot(cv, x, y, r["px"] * 0.55, tuple(r["glow"]), 0.55 * al)
+            if r.get("plume"): plume(cv, x, y, math.degrees(math.atan2(tan.y(), tan.x())), r["px"], dt, al)
+            HR.sprite(cv, r["file"], x, y, r["px"], math.degrees(math.atan2(tan.y(), tan.x())) + r.get("ang_off", 0.0), al)
         draw_label(cv, s.label, dt, bob, al, s.f_lab)
 
-REGISTRY = {c.__name__: c for c in (ShipVoyageFX, BlockedTrajectoriesFX, CorridorFan, GlowSplineFX, LaunchSequenceFX, PhotoCalloutFX, PayoffRoutesFX)}
+
+
+# ================================================================== hero-scale actors (lessons L012-L015: hero 3D assets read big)
+_TEX = {}
+def _glow_img():
+    return CS._get_fx_textures()[4]
+def glow_dot(cv, x, y, r, col, al):
+    """soft additive-looking optical glow (shader texture, tinted) - no 2D circle primitive."""
+    if al <= 0.01 or r <= 1: return
+    im = _glow_img(); p = skia.Paint(AntiAlias=True); p.setAlphaf(float(min(1.0, al)))
+    p.setColorFilter(skia.ColorFilters.Blend(skia.Color(*col), skia.BlendMode.kSrcIn))
+    cv.drawImageRect(im, skia.Rect.MakeXYWH(x - r, y - r, 2 * r, 2 * r), skia.SamplingOptions(skia.FilterMode.kLinear), p)
+
+def _smoke_frames():
+    """8 frames of a billowing FBM launch-pad smoke/steam cloud (256x256): white-grey puffs, warm under-light near the core."""
+    if "smoke" in _TEX: return _TEX["smoke"]
+    import weather_fx as WFX
+    n1 = WFX._fbm((256, 512), 6, 401); n2 = WFX._fbm((256, 512), 5, 433)
+    yy, xx = np.mgrid[-1:1:256j, -1:1:256j].astype(np.float32); rr = np.hypot(xx, yy); th = np.arctan2(yy, xx)
+    fr = []
+    for k in range(8):
+        a1 = n1[:, (np.arange(256) + k * 9) % 512]; a2 = n2[:, (np.arange(256) + 512 - k * 13) % 512]
+        r_w = rr * (1.0 + 0.35 * (a1 - 0.5)) + 0.08 * np.sin(5 * th + k * 0.6) * rr
+        puff = np.clip(1.0 - r_w / 0.92, 0, 1) ** 0.75 * np.clip((0.35 + 0.9 * a2), 0, 1.2)
+        a = np.clip(puff * 1.25, 0, 1)
+        lum = 175 + 70 * np.clip(a2 * 1.2, 0, 1) - 40 * np.clip(rr, 0, 1)
+        warm = np.exp(-(rr / 0.28) ** 2) * 0.8
+        rgb = np.dstack([lum + 60 * warm, lum + 25 * warm, lum - 25 * warm])
+        fr.append(skia.Image.fromarray(np.ascontiguousarray(np.dstack([np.clip(rgb, 0, 255), a * 235]).astype(np.uint8)), colorType=skia.kRGBA_8888_ColorType))
+    _TEX["smoke"] = fr; return fr
+
+def smoke(cv, x, y, r, t, al, rot=0.0):
+    if al <= 0.01 or r <= 2: return
+    im = _smoke_frames()[int(t * 9) % 8]; p = skia.Paint(AntiAlias=True); p.setAlphaf(float(min(1.0, al)))
+    cv.save(); cv.translate(x, y); cv.rotate(rot); cv.drawImageRect(im, skia.Rect.MakeXYWH(-r, -r, 2 * r, 2 * r), skia.SamplingOptions(skia.FilterMode.kLinear), p); cv.restore()
+
+def plume(cv, x, y, ang, len_px, t, al, n=3):
+    """Mach-diamond plasma jets (CS FBM texture) behind a rocket body of on-screen length len_px (nose +X); n=3 core+2 SRB, 1 core."""
+    fr = CS._plasma_plume_frames()[int((t * 18.0) % 8)]; fl = 0.92 + 0.10 * math.sin(t * 41.0) + 0.05 * math.cos(t * 77.0)
+    k = len_px / 172.0; hl, hw = 86.0, 17.5
+    cv.save(); cv.translate(x, y); cv.rotate(ang); cv.scale(k, k)
+    p = skia.Paint(AntiAlias=True); p.setAlphaf(float(min(1.0, al))); samp = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)
+    jets = ((-hw * 0.62, 150.0, 34.0), (hw * 0.62, 150.0, 34.0), (0.0, 190.0, 44.0)) if n == 3 else ((0.0, 165.0, 34.0),)
+    for oy, ln, wd in jets:
+        L = ln * fl; cv.drawImageRect(fr, skia.Rect.MakeXYWH(-hl + 3.0 - L, oy - wd / 2.0, L, wd), samp, p)
+    pa = skia.Paint(AntiAlias=True, BlendMode=skia.BlendMode.kPlus); pa.setAlphaf(float(min(1.0, al * 0.55)))   # additive hot core
+    for oy, ln, wd in jets:
+        L = ln * 0.55 * fl; cv.drawImageRect(fr, skia.Rect.MakeXYWH(-hl + 3.0 - L, oy - wd * 0.3, L, wd * 0.6), samp, pa)
+    cv.restore()
+    a = math.radians(ang); nx, ny = x - math.cos(a) * len_px * 0.5, y - math.sin(a) * len_px * 0.5      # nozzle bloom
+    glow_dot(cv, nx, ny, len_px * 0.30 * fl, (255, 236, 190), al * 0.85)
+
+def _pchip(keys):
+    from scipy.interpolate import PchipInterpolator
+    ks = sorted(keys); f = PchipInterpolator([k[0] for k in ks], [k[1] for k in ks], extrapolate=False)
+    return lambda x: float(f(min(max(x, ks[0][0]), ks[-1][0])))
+
+class HeroShipFX(ShipVoyageFX):
+    """ShipVoyageFX at hero scale (lesson L012): the 3D container ship is drawn from the full-res hero_lib asset at
+    size_for(view, size) px (>=300 px in the close-up), the camera can lock onto geo_at(t) (HeroTrackCam), the Kelvin V
+    pushes real sea pixels harder (wake_k) and the FBM foam ribbon scales with the hull.
+      prog  [(t_rel, route_u), ...] PCHIP-smoothed progress (slow in the close-up, fast during the pull-back)
+      size  dict(close_px=420, wide_px=150, k_close=40, k_wide=3000)      wake_k 2.0"""
+    hero_kind = "ship"; hero_min = 300.0
+    def __init__(s, t0, t1, route, prog=None, size=None, wake_k=2.0, file="cargo_ship_3d_topdown.png", **kw):
+        super().__init__(t0, t1, route, **kw)
+        s.prog = _pchip(prog) if prog else (lambda x: clamp(s.ph0 + s.span * x / s.dur))
+        s.size = size or dict(close_px=420.0, wide_px=150.0, k_close=40.0, k_wide=3000.0); s.wake_k = wake_k; s.file = file
+    def geo_at(s, t): return HR.geo_along(s.path, s.prog(t - s.t0))
+    def hero_px(s, view, t): return HR.size_for(view, s.size)
+    def qc_anchor(s, view, t): lon, lat, _ = s.geo_at(t); return _sc(view, (lon, lat))
+    def draw(s, cv, view, t):
+        al = s.env(t)
+        if not al: return
+        dt = t - s.t0; bob = s.bobv(dt); u = s.prog(dt); Lpx = s.hero_px(view, t)
+        if s.lg is not None:
+            c = s.card; SA.draw_img(cv, s.lg, c["x"], c["y"] + bob, scale=GS._spring((dt - c.get("delay", 0.0)) * c.get("k", 1.3)), rot_deg=c.get("rot", -2.5), al=al * (dt > c.get("delay", 0.0)))
+        pa = screen_path(view, s.path); pm = skia.PathMeasure(pa, False); L_p = pm.getLength()
+        if L_p > 10:
+            rb = s.ribbon; back = min(rb["back"], 4.5 * Lpx / L_p); gap = 0.35 * Lpx / L_p
+            CS.draw_ocean_wake_ribbon(cv, pa, max(0.0, u - back), max(0.0, u - gap), t, width=max(rb["width"], 0.62 * Lpx), al=rb["a"] * al)
+            pt = pm.getPosTan(float(L_p * u))
+            if pt:
+                pos, tan = pt; x, y = float(pos.x()), float(pos.y()); ang = math.degrees(math.atan2(tan.y(), tan.x()))
+                CS.draw_cargo_ship_topdown(cv, x, y, ang, t, scale=Lpx / 150.0, al=al, wake=True, wake_k=s.wake_k, hull=False)
+                HR.sprite(cv, s.file, x, y, Lpx, ang, al, shadow=(Lpx * 0.018, Lpx * 0.026, Lpx * 0.01, 0.5))
+            c = s.count
+            if c and dt > c.get("delay", 0.12):
+                k = gt.clamp((dt - c.get("delay", 0.12)) / c.get("fade", 0.30))
+                val = int(round(c["value"] * FX._ee(gt.clamp((dt - c.get("delay", 0.12)) / c.get("ramp", 0.45)))))
+                kx, ky = c["at"] if c.get("screen") else _sc(view, c["at"])
+                GS._cstr(cv, c.get("fmt", "{val:,} km").format(val=val), kx, ky + bob * c.get("bob_k", 0.5), s.f_cnt, tuple(c.get("col", (255, 230, 55))), al * k, outline_w=c.get("outline", 12.0))
+        draw_label(cv, s.label, dt, bob, al, s.f_lab)
+
+def geo_dashed(cv, geo_path, col, a, w, dash, phase):
+    """flowing dashed geo spline (ground tracks, azimuth rays): a map line, not vehicle art."""
+    pd = CS._st(col, a, w); pd.setPathEffect(skia.DashPathEffect.Make(list(dash), phase)); cv.drawPath(geo_path, pd)
+class HeroLaunchFX(FCActor):
+    """Full Ariane launch at hero scale (lessons L012/L013): FBM pad flash + billowing smoke, 3D rocket (hero_lib sprites)
+    climbing `track` over the sea with Mach-diamond plume and exhaust trail, dashed ground-track ahead, twin SRB separation
+    (clean offset-shadow boosters tumbling down to FBM foam splashes in the ocean), fairing separation and a 3D payload
+    (JWST) deploying.  All positions are geographic, so a HeroTrackCam close-up and the pull-back stay consistent.
+      track, dur, accel=1.6, size=dict(close_px, wide_px, k_close, k_wide)
+      boosters=dict(at=0.30, fall=1.5, drift_km=(-28, 26), splash_px=1.3)   fairing=dict(at=0.62)   payload=dict(file, at=0.66, px=0.9)"""
+    z = 22; vehicle = True; phenomenon = True; hero_kind = "rocket"; hero_min = 250.0
+    def __init__(s, t0, t1, track, dur=4.5, accel=1.6, size=None, boosters=None, fairing=None, payload=None, smoke=None,
+                 trail=None, ground=None, **kw):
+        kw.setdefault("fo", 0.25); kw.setdefault("bob", (4.0, 3.0)); super().__init__(t0, t1, **kw)
+        s.path = list(track); s.dur = dur; s.accel = accel
+        s.size = size or dict(close_px=330.0, wide_px=150.0, k_close=40.0, k_wide=1500.0)
+        s.bo = dict(dict(at=0.30, fall=1.5, drift_km=(-28.0, 26.0), splash_px=1.3), **(boosters or {})) if boosters is not False else None
+        s.fa = dict(dict(at=0.62, drift=0.9), **(fairing or {})) if fairing is not False else None
+        s.pl = dict(dict(file="jwst_3d.png", at=0.66, px=0.95), **(payload or {})) if payload else None
+        s.sm = dict(dict(r=1.1, rise=2.4), **(smoke or {})); s.tr = dict(dict(col=(255, 175, 50), core=6.0, glow=22.0, a=0.85, lag=0.04), **(trail or {}))
+        s.gr = ground if ground is not None else dict(col=(255, 230, 120), a=0.55, w=3.5, dash=(18, 14))
+    def u_at(s, dt): return clamp(dt / s.dur) ** s.accel
+    def t_of(s, u): return s.t0 + s.dur * (u ** (1.0 / s.accel))
+    def geo_at(s, t): return HR.geo_along(s.path, s.u_at(t - s.t0))
+    def hero_px(s, view, t): return HR.size_for(view, s.size)
+    def qc_anchor(s, view, t): lon, lat, _ = s.geo_at(t); return _sc(view, (lon, lat))
+    def _geo_off(s, p, dkm_fwd, dkm_side, hd):
+        """offset a geo point by km along / across a screen heading (deg, y-down)."""
+        a = math.radians(hd); dx = dkm_fwd * math.cos(a) - dkm_side * math.sin(a); dy = dkm_fwd * math.sin(a) + dkm_side * math.cos(a)
+        return (p[0] + dx / (111.32 * math.cos(math.radians(p[1]))), p[1] - dy / 110.57)
+    def draw(s, cv, view, t):
+        al = s.env(t)
+        if not al: return
+        dt = t - s.t0; u = s.u_at(dt); Lpx = s.hero_px(view, t); kmpx = HR.view_km(view) / gt.W
+        pa = screen_path(view, s.path); pm = skia.PathMeasure(pa, False); Lp = pm.getLength()
+        if Lp < 10: return
+        lon, lat, hd = s.geo_at(t); x, y = _sc(view, (lon, lat)); px0, py0 = _sc(view, s.path[0])
+        # ground track ahead (dashed, flowing) + exhaust trail behind
+        if s.gr:
+            q = skia.Path(); pm.getSegment(float(Lp * u), float(Lp), q, True); per = float(sum(s.gr["dash"]))
+            geo_dashed(cv, q, tuple(s.gr["col"]), s.gr["a"] * al, s.gr["w"], s.gr["dash"], (-dt * 60.0) % per)
+        CS.draw_progressive_path(cv, pa, max(0.0, u - s.tr["lag"]), col=tuple(s.tr["col"]), core_w=s.tr["core"] * max(1.0, Lpx / 220), glow_w=s.tr["glow"] * max(1.0, Lpx / 220), al=s.tr["a"] * al, show_head=False)
+        # pad: ignition flash + billowing smoke that keeps rising/spreading
+        fl = clamp(1.0 - dt / 0.9); glow_dot(cv, px0, py0, Lpx * (0.9 + 0.8 * (1 - fl)), (255, 236, 170), al * (0.35 + 0.65 * fl))
+        sr = Lpx * s.sm["r"] * (0.35 + 0.65 * GS._ee(clamp(dt / s.sm["rise"])))
+        for i in range(3):
+            smoke(cv, px0 + (i - 1) * sr * 0.42, py0 + (0.18 - 0.1 * i) * sr, sr * (0.75 + 0.15 * i), t + i * 0.37, al * 0.88, rot=dt * (12 + 6 * i) * (-1) ** i)
+        sep_b = s.bo and u >= s.bo["at"]; sep_f = s.fa and u >= s.fa["at"]
+        # spent boosters: geographic ballistic fall + tumble + splash into the sea
+        if s.bo and sep_b:
+            tb = s.t_of(s.bo["at"]); ps = s.geo_at(tb); ft = clamp((t - tb) / s.bo["fall"])
+            for sd in (-1, 1):
+                fw, sdk = s.bo["drift_km"]; g = s._geo_off(ps[:2], fw * GS._ee(ft), sd * (0.16 * Lpx * kmpx + sdk * GS._ee(ft)), ps[2])
+                bx, by = _sc(view, g)
+                if ft < 1.0:
+                    HR.sprite(cv, "ariane_booster_3d_clean.png", bx, by, 0.80 * Lpx * (1.0 - 0.25 * ft), ps[2] + sd * (14 + 38 * ft ** 1.2), al * (1.0 - 0.3 * ft), shadow=(3.0, 4.0, 1.5, 0.35))
+                    smoke(cv, bx - math.cos(math.radians(ps[2])) * 0.4 * Lpx, by - math.sin(math.radians(ps[2])) * 0.4 * Lpx, 0.18 * Lpx, t, al * 0.5 * (1 - ft))
+                sp = clamp((t - tb - s.bo["fall"]) / 1.6)
+                if 0 < sp < 1:
+                    R = s.bo["splash_px"] * Lpx * 0.35
+                    for r_i in range(3):
+                        rk = clamp(sp * 1.3 - r_i * 0.2)
+                        if 0 < rk < 1: CS.draw_ocean_splash_foam(cv, bx, by, radius=R * (0.4 + 1.2 * rk), al=0.95 * al * (1.0 - rk), rot_deg=dt * 40 + r_i * 90)
+                    smoke(cv, bx, by, R * (0.5 + 0.6 * sp), t, al * 0.75 * (1 - sp))
+        # fairing halves drifting apart + payload deploying
+        if s.fa and sep_f:
+            tf = s.t_of(s.fa["at"]); pf = s.geo_at(tf); ff = clamp((t - tf) / 1.8)
+            for nm, sd in (("ariane_fairing_top_3d.png", -1), ("ariane_fairing_bot_3d.png", 1)):
+                g = s._geo_off(pf[:2], 0.40 * Lpx * kmpx - 30 * ff * kmpx * Lpx / 300, sd * (0.05 * Lpx + 0.55 * Lpx * GS._ee(ff)) * kmpx, pf[2])
+                fx, fy = _sc(view, g)
+                if ff < 1: HR.sprite(cv, nm, fx, fy, 0.95 * Lpx, pf[2] + sd * 70 * ff, al * (1 - ff ** 2), shadow=(3.0, 4.0, 1.5, 0.3))
+        if s.pl and u >= s.pl["at"]:
+            tp = s.t_of(s.pl["at"]); fp = clamp((t - tp) / 1.2); k = GS._spring(t - tp)
+            ahead = (0.55 + 0.45 * GS._ee(fp)) * Lpx; a = math.radians(hd)
+            jx, jy = x + math.cos(a) * ahead, y + math.sin(a) * ahead
+            glow_dot(cv, jx, jy, 0.75 * Lpx * s.pl["px"], (255, 215, 120), 0.55 * al * fp)
+            HR.sprite(cv, s.pl["file"], jx, jy, s.pl["px"] * Lpx * (0.35 + 0.65 * k), hd + 25 * (1 - fp) + 6 * math.sin(dt * 1.7), al, shadow=(4.0, 6.0, 2.0, 0.4))
+        # the launcher itself
+        n = 1 if sep_b else 3; body = "ariane_upper_nofairing_3d.png" if sep_f else ("ariane_core_3d.png" if sep_b else "ariane_rocket_3d.png")
+        plume(cv, x, y, hd, Lpx, t, al, n=n)
+        HR.sprite(cv, body, x, y, Lpx, hd, al, shadow=(Lpx * 0.02, Lpx * 0.03, Lpx * 0.012, 0.45))
+        draw_label(cv, s.label, dt, s.bobv(dt), al, s.f_lab)
+
+class SpeedPinsFX(FCActor):
+    """On-map comparison pins with count-up numbers (no bar charts): each pin = 3D map_pin sprite dropping onto its site,
+    a pulsing glow at the base and a big number + name.  pins=[dict(at, name, value, fmt="{val:,} km/h", col, off=(dx,dy), delay)]"""
+    z = 23; phenomenon = True
+    def __init__(s, t0, t1, pins, stagger=0.45, count=0.9, pin_px=92.0, size=50, name_size=38, **kw):
+        kw.setdefault("bob", (4.0, 3.0)); super().__init__(t0, t1, **kw)
+        s.pins = pins; s.stagger = stagger; s.count = count; s.pin_px = pin_px
+        s.f_num = skia.Font(K._tf("Fredoka", 700), size); s.f_name = skia.Font(K._tf("Fredoka", 700), name_size)
+    def draw(s, cv, view, t):
+        al = s.env(t)
+        if not al: return
+        dt = t - s.t0
+        for i, p in enumerate(s.pins):
+            d = dt - p.get("delay", i * s.stagger)
+            if d <= 0: continue
+            x, y = s.P(view, t, p["at"]); k = GS._spring(d); col = tuple(p.get("col", (255, 214, 45)))
+            glow_dot(cv, x, y, 70 * (0.8 + 0.2 * math.sin(d * 5)), col, al * 0.8 * min(1, d / 0.3))
+            bob = 6.0 * math.sin(d * 3.2 + i)
+            HR.sprite(cv, "map_pin.png", x, y - s.pin_px * 0.48 - 80 * (1 - min(1.0, k)) + bob, s.pin_px * k, 0.0, al, shadow=(4, 6, 2, 0.45))
+            ox, oy = p.get("off", (0, -150)); v = int(round(p["value"] * GS._ee(clamp(d / s.count)) / 10.0) * 10) if d < s.count else p["value"]
+            GS._cstr(cv, p.get("fmt", "{val:,} km/h").format(val=v), x + ox, y + oy + bob, s.f_num, col, al * min(1, d / 0.25), outline_w=12.0)
+            GS._cstr(cv, p["name"], x + ox, y + oy + 52 + bob, s.f_name, (255, 255, 255), al * min(1, d / 0.25), outline_w=10.0)
+        draw_label(cv, s.label, dt, s.bobv(dt), al, s.f_lab)
+
+class HurricaneBeltFX(FCActor):
+    """Atlantic hurricane belt: animated multi-layer FBM cyclones (weather_fx.TyphoonSpiralFX) drifting west through a
+    lat band, plus a highlighted SAFE band below.  storms=[dict(track=[(lon,lat)..], r_km, seed, t0=0, t1=dur)]
+      belt=dict(lat=(10,25), lon=(-75,-15), col=(255,90,60))   safe=dict(lat=(1.5,8.5), lon=(-62,-38), col=(45,245,175))"""
+    z = 20; phenomenon = True; vehicle = True; wake = True; weather_realistic = True
+    _LAY = {}
+    def __init__(s, t0, t1, storms, belt=None, safe=None, **kw):
+        kw.setdefault("bob", (4.0, 3.0)); super().__init__(t0, t1, **kw)
+        s.belt = belt; s.safe = safe; s.storms = storms; s.ty = []
+        s.path = [tuple(p) for p in storms[0]["track"]] if storms else []
+    def bind(s, tl):
+        super().bind(tl)
+        import weather_fx as WFX
+        s.ty = []
+        for i, st in enumerate(s.storms):
+            a = s.t0 + st.get("t0", 0.0); b = s.t0 + st.get("t1", s.t1 - s.t0)
+            seed = st.get("seed", 17 + i)
+            if seed not in HurricaneBeltFX._LAY: HurricaneBeltFX._LAY[seed] = WFX._make_cyclone_layers(384, seed=seed)
+            ty = WFX.TyphoonSpiralFX.__new__(WFX.TyphoonSpiralFX); gt.Actor.__init__(ty, a, b); ty.bind(tl)
+            ty.tag = f"storm{i}"; ty.tr = [tuple(p) for p in st["track"]]; ty.path = ty.tr; ty.keys = [(a, 0.0), (b, 1.0)]
+            ty.r_km = st.get("r_km", 260.0); ty.sgn = -1.0; ty.show_track = False; ty.fi = 0.45; ty.fo = 0.45; ty.layers = HurricaneBeltFX._LAY[seed]
+            s.ty.append(ty)
+    def _band(s, cv, view, b, al, dt, edge_a):
+        la0, la1 = b["lat"]; lo0, lo1 = b["lon"]; col = tuple(b["col"])
+        top = [_sc(view, (lo, la1)) for lo in np.linspace(lo0, lo1, 16)]; bot = [_sc(view, (lo, la0)) for lo in np.linspace(lo1, lo0, 16)]
+        pa = skia.Path(); pa.moveTo(*top[0])
+        for q in top[1:] + bot: pa.lineTo(*q)
+        pa.close(); cv.drawPath(pa, PR.P(col, b.get("a", 0.20) * al))
+        for edge in (top, bot[::-1]):
+            pe = skia.Path(); pe.moveTo(*edge[0])
+            for q in edge[1:]: pe.lineTo(*q)
+            pd = CS._st(col, edge_a * al, 5.0); pd.setPathEffect(skia.DashPathEffect.Make([30.0, 16.0], (-dt * 70.0) % 46.0)); cv.drawPath(pe, pd)
+    def draw(s, cv, view, t):
+        al = s.env(t)
+        if not al: return
+        dt = t - s.t0
+        if s.belt: s._band(cv, view, s.belt, al * GS._ee(clamp(dt / 0.6)), dt, 0.75)
+        if s.safe: s._band(cv, view, s.safe, al * GS._ee(clamp((dt - 0.5) / 0.6)) * (0.85 + 0.15 * math.sin(dt * 4.0)), -dt, 0.95)
+        for ty in s.ty: ty.draw(cv, view, t)
+        draw_label(cv, s.label, dt, s.bobv(dt), al, s.f_lab)
+    def geo_at(s, t): return s.ty[0]._pos(t)[0] if s.ty else (0.0, 0.0)
+
+REGISTRY = {c.__name__: c for c in (ShipVoyageFX, BlockedTrajectoriesFX, CorridorFan, GlowSplineFX, LaunchSequenceFX, PhotoCalloutFX, PayoffRoutesFX,
+                                    HeroShipFX, HeroLaunchFX, SpeedPinsFX, HurricaneBeltFX)}
+
+
+# ---------------------------------------------------------------- sea surface detail for close-ups (lesson L014: high graphic density)
+_SEA = {}
+def _sea_tex(seed=5, n=512, dir_deg=35.0):
+    """tileable FFT swell height -> sun-lit overlay texture (grey 128 = neutral), cached."""
+    key = (seed, n, dir_deg)
+    if key in _SEA: return _SEA[key]
+    rng = np.random.default_rng(seed); fx = np.fft.fftfreq(n)[None, :]; fy = np.fft.fftfreq(n)[:, None]
+    a = math.radians(dir_deg); ku = fx * math.cos(a) + fy * math.sin(a); kv = -fx * math.sin(a) + fy * math.cos(a)
+    kk = np.sqrt((ku * 2.2) ** 2 + (kv * 0.7) ** 2) + 1e-4                  # elongated crests across the swell direction
+    spec = (kk ** -1.9) * np.exp(-(kk * n / 110.0) ** 2) * (kk * n > 3)
+    h = np.real(np.fft.ifft2(spec * (rng.normal(size=(n, n)) + 1j * rng.normal(size=(n, n))))); h = (h - h.mean()) / (h.std() + 1e-9)
+    gy, gx = np.gradient(h); sh = (gx * 0.75 - gy * 0.65); sh = sh / (np.abs(sh).max() + 1e-9)
+    crest = np.clip(h - 1.4, 0, None) ** 1.5; crest = crest / (crest.max() + 1e-9)
+    g = np.clip(128 + sh * 95 + crest * 70, 0, 255).astype(np.uint8)
+    img = skia.Image.fromarray(np.dstack([g, g, g, np.full_like(g, 255)]), colorType=skia.kRGBA_8888_ColorType)
+    _SEA[key] = img; return img
+_LANDM = {}
+def _land_mask():
+    if "m" not in _LANDM:
+        from PIL import Image as _I; _I.MAX_IMAGE_PIXELS = None
+        _LANDM["m"] = np.asarray(_I.open("/workspace/next6/eng_test/maps3/world4_bmng.jpg").convert("L").resize((4096, 4096))) > 30
+    return _LANDM["m"]
+class SeaSurfaceFX(FCActor):
+    """Geo-anchored FFT swell (overlay-blended, land-masked) that scrolls under the camera in close-ups so open water reads as
+    moving sea, not a flat colour.  Fades with zoom: full below k_full km view width, gone above k_max.
+      tile_km=22, a=0.75, layers=2 (crossing swells drifting at drift_kmps)"""
+    z = 3; key = False
+    def __init__(s, t0, t1, tile_km=22.0, a=0.75, k_full=150.0, k_max=600.0, drift_kmps=(0.9, -0.5), seed=5, **kw):
+        kw.setdefault("fi", 0.3); kw.setdefault("fo", 0.3); super().__init__(t0, t1, **kw)
+        s.tile_km = tile_km; s.a = a; s.k_full = k_full; s.k_max = k_max; s.drift = drift_kmps; s.seed = seed
+    def draw(s, cv, view, t):
+        al = s.env(t)
+        if not al: return
+        k = HR.view_km(view); al *= clamp((math.log(s.k_max) - math.log(max(k, 1e-3))) / (math.log(s.k_max) - math.log(s.k_full)))
+        if al <= 0.01: return
+        ppk = W / k                                   # px per km at the view centre
+        # land mask on a coarse grid -> alpha image
+        m = _land_mask(); gx, gy = np.meshgrid(np.linspace(0, W, 55), np.linspace(0, H, 97))
+        X = view[0] + (gx - W / 2) / view[2]; Yy = view[1] - (gy - M.CY) / view[2]
+        px = np.clip(((X + math.pi) / (2 * math.pi) * 4096).astype(int), 0, 4095); py = np.clip(((math.pi - Yy) / (2 * math.pi) * 4096).astype(int), 0, 4095)
+        sea = (~m[py, px]).astype(np.uint8) * 255
+        if sea.max() == 0: return
+        mimg = skia.Image.fromarray(np.dstack([sea, sea, sea, sea]), colorType=skia.kRGBA_8888_ColorType)
+        ox, oy = M.to_screen(view, -40.0, 20.0)                               # fixed geo origin -> texture scrolls with the camera
+        lp = skia.Paint(BlendMode=skia.BlendMode.kOverlay, Alphaf=min(1.0, s.a * al))
+        cv.saveLayer(skia.Rect(0, 0, W, H), lp)
+        for i, (sc, rot, dk) in enumerate(((1.0, 0.0, s.drift), (0.57, 23.0, (-s.drift[1] * 0.8, s.drift[0] * 0.6)))):
+            img = _sea_tex(s.seed + i); tile_px = s.tile_km * sc * ppk
+            mx = skia.Matrix(); mx.setScale(tile_px / img.width(), tile_px / img.height())
+            mx.postRotate(rot); mx.postTranslate(ox + dk[0] * t * ppk, oy + dk[1] * t * ppk)
+            sh = img.makeShader(skia.TileMode.kRepeat, skia.TileMode.kRepeat, skia.SamplingOptions(skia.FilterMode.kLinear), mx)
+            p = skia.Paint(Shader=sh, Alphaf=1.0 if i == 0 else 0.55)
+            if i: p.setBlendMode(skia.BlendMode.kOverlay)
+            cv.drawPaint(p)
+        mp = skia.Paint(BlendMode=skia.BlendMode.kDstIn)
+        cv.drawImageRect(mimg, skia.Rect(0, 0, W, H), skia.SamplingOptions(skia.FilterMode.kLinear), mp)
+        cv.restore()
+REGISTRY["SeaSurfaceFX"] = SeaSurfaceFX

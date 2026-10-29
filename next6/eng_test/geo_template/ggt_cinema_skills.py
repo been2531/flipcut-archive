@@ -529,7 +529,7 @@ def _wake_noise():
         _SHADER_TEX_CACHE["wake_noise"] = (n1.astype(np.float32), n2.astype(np.float32))
     return _SHADER_TEX_CACHE["wake_noise"]
 
-def _kelvin_wake_field(u, v, t):
+def _kelvin_wake_field(u, v, t, widen=1.0):
     """Physical Kelvin wake field in ship-length units (bow apex at u=+0.5, stern at u=-0.5).
     Returns crest, trough, wash, foam arrays. Sharp V arms open from the BOW APEX at +-19.5 deg (cusp) and +-32 deg (divergent bow wave)."""
     n1, n2 = _wake_noise()
@@ -546,20 +546,20 @@ def _kelvin_wake_field(u, v, t):
     for th_deg, amp, decay in ((32.0, 1.00, 0.55), (19.5, 0.80, 1.35)):
         tn = math.tan(math.radians(th_deg))
         r = av - sp * tn                          # signed distance from the arm (+ outside, - inside)
-        w = (0.012 + 0.040 * sp) * (0.75 + 0.5 * nz)
+        w = (0.012 + 0.040 * sp) * (0.75 + 0.5 * nz) * widen
         feather = np.clip(0.80 + 0.20 * np.cos(2.0 * math.pi * (sp / 0.16) - t * 6.0 + 5.0 * nz) + 0.55 * (nz2 - 0.5), 0.25, 1.15)   # broken-up diverging echelons
         env = amp * np.exp(-sp / decay) * np.clip(sp / 0.015, 0.0, 1.0)
         crest = np.maximum(crest, np.exp(-(r / w) ** 2) * feather * env)
         trough = np.maximum(trough, np.exp(-((r + 2.1 * w) / (1.5 * w)) ** 2) * env)
     q = np.maximum(-0.5 - u, 0.0)                 # distance behind the stern
-    wid = 0.055 + 0.10 * q
+    wid = (0.055 + 0.10 * q) * widen
     wash = np.exp(-(v / wid) ** 2) * np.exp(-q / 1.7) * np.clip((-0.42 - u) / 0.10, 0.0, 1.0)
     hull = np.exp(-(v / 0.075) ** 2) * np.clip((u + 0.55) / 0.08, 0.0, 1.0) * np.clip((0.52 - u) / 0.05, 0.0, 1.0)
     foam = np.clip(crest * np.clip((nz2 - 0.18) / 0.55, 0.0, 1.0) * 0.95 + wash * np.clip((nz2 - 0.30) / 0.40, 0.0, 1.0) * 1.1 + hull * 0.55 * nz2, 0.0, 1.0)
     crest = np.where(ahead, crest, 0.0); trough = np.where(ahead, trough, 0.0)
     return crest, trough, wash, foam
 
-def draw_cargo_ship_topdown(cv, x, y, ang_deg, t, scale=1.0, al=1.0, wake=True):
+def draw_cargo_ship_topdown(cv, x, y, ang_deg, t, scale=1.0, al=1.0, wake=True, wake_k=1.0, hull=True):
     """Blender-baked top-down 3D container ship (`icons_hf/cargo_ship_3d_topdown.png`, bow = +X so it rotates 1:1 with `ang_deg`)
     + real satellite sea-pixel refraction: the BOW APEX splits the water into a sharp +-19.5/32 deg Kelvin V (outward pixel push,
     dark troughs inside the arms, bright crests), aerated turquoise propeller wash + multi-octave FBM foam behind the stern."""
@@ -589,21 +589,21 @@ def draw_cargo_ship_topdown(cv, x, y, ang_deg, t, scale=1.0, al=1.0, wake=True):
                 dx = gx + x0 - pxc; dy = gy + y0 - pyc
                 u = (dx * ca + dy * sa) / Ls
                 v = (-dx * sa + dy * ca) / Ls
-                crest, trough, wash, foam = _kelvin_wake_field(u, v, float(t))
+                crest, trough, wash, foam = _kelvin_wake_field(u, v, float(t), widen=(1.0 + 0.6 * (wake_k - 1.0)))
                 # outward push of the real sea pixels across each V arm (sample from the inside -> water piles outward)
                 sgn = np.where(v >= 0.0, 1.0, -1.0).astype(np.float32)
                 nxs, nys = -sa * sgn, ca * sgn
-                disp = (crest * 0.045 + trough * 0.030) * Ls
+                disp = (crest * 0.045 + trough * 0.030) * Ls * wake_k
                 sx = np.clip(gx - disp * nxs, 0, pw - 1).astype(np.int32)
                 sy = np.clip(gy - disp * nys, 0, ph - 1).astype(np.int32)
                 wv = sea[sy, sx, :3].astype(np.float32)
-                dark = 1.0 - 0.62 * trough
+                dark = 1.0 - min(0.88, 0.62 * wake_k) * trough
                 wv[..., 0] *= dark; wv[..., 1] *= dark; wv[..., 2] *= (1.0 - 0.35 * trough)
                 # aerated subsurface turquoise wash behind the stern
                 wa = np.clip(wash, 0.0, 1.0)[..., None]
                 wv = wv * (1.0 - 0.62 * wa) + np.array([40.0, 190.0, 185.0], np.float32) * 0.62 * wa
                 # crest highlights + FBM whitewater foam
-                fo = np.clip(foam * 1.15, 0.0, 1.0)[..., None]
+                fo = np.clip(foam * 1.15 * (1.0 + 0.35 * (wake_k - 1.0)), 0.0, 1.0)[..., None]
                 wv = wv * (1.0 - fo) + np.array([246.0, 252.0, 255.0], np.float32) * fo
                 wv += (np.clip(crest, 0, 1)[..., None] * np.array([18.0, 32.0, 36.0], np.float32))
                 eff = np.clip(np.maximum.reduce([crest * 1.6, trough * 1.4, wash * 1.3, foam * 1.3]), 0.0, 1.0)
@@ -613,7 +613,7 @@ def draw_cargo_ship_topdown(cv, x, y, ang_deg, t, scale=1.0, al=1.0, wake=True):
                 out[..., 3] = (eff * edge * 255.0 * float(al)).astype(np.uint8)
                 im_w = skia.Image.fromarray(np.ascontiguousarray(out), colorType=skia.kRGBA_8888_ColorType)
                 cv.save(); cv.resetMatrix(); cv.drawImage(im_w, float(x0), float(y0)); cv.restore()
-    _draw_sprite_img(cv, im_ship, float(x), float(y), scale=float(scale), rot_deg=float(ang_deg), al=al)
+    if hull: _draw_sprite_img(cv, im_ship, float(x), float(y), scale=float(scale), rot_deg=float(ang_deg), al=al)
 
 
 def _get_fx_textures():

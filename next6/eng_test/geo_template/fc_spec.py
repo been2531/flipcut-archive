@@ -79,7 +79,13 @@ def load(ep_file, spec_path=None):
     # ---- actors
     mods = dict(GS=GS, GM=GM, FX=FX, CS=CS, K=K, gt=gt)
     A = []; aliases = {}
+    import fc_hero as HR
     for e in S["actors"]:
+        if e.get("type") in ("GM.CountryLabel", "CountryLabel") and S.get("label_float", 4.0):   # lesson L010: labels never sit frozen
+            e = dict(e); e["kw"] = dict({"float": S.get("label_float", 4.0)}, **e.get("kw", {}))
+        if e.get("hero"):   # hero_lib reference: library preset supplies type + default kw (episode kw wins)
+            it = HR.lib_item(e["hero"]); e = dict(e); e.setdefault("type", it.get("actor"))
+            e["kw"] = dict(it.get("params", {}), **e.get("kw", {}))
         typ = e["type"]
         if "." in typ: m, c = typ.split(".", 1); cls = getattr(mods[m], c)
         else: cls = FA.REGISTRY[typ]
@@ -89,6 +95,21 @@ def load(ep_file, spec_path=None):
             cls = aliases[key]
         args = [R(x) for x in e.get("args", [])]; kw = {k: R(v) for k, v in e.get("kw", {}).items()}
         A.append(cls(T(e["t0"]), T(e["t1"]), *args, **kw))
+    # ---- hero tracking shots (lesson L012: hero close-up then pull-back)
+    shots = []
+    for sh in cs.get("track", []):
+        act = [a for a in A if getattr(a, "tag", None) == sh["tag"]]
+        if not act: raise ValueError(f"camera.track: no actor with tag {sh['tag']!r}")
+        shots.append(dict(actor=act[0], t0=T(sh["t0"]), t1=T(sh["t1"]), k=(float(sh["k"]) if not isinstance(sh["k"], list) else [(T(a), float(b)) for a, b in sh["k"]]), rin=float(sh.get("rin", 0.6)),
+                          rout=float(sh.get("rout", 0.9)), off=tuple(sh.get("off", (0.0, 0.0)))))
+    # lesson L012 default: a hero_kind actor without an explicit camera.track shot gets an automatic close-up (its k_close) for its
+    # first 3 s, then the base camera pulls back.  Opt out with camera.auto_hero = false (the [hero-size] gate will then FAIL it).
+    if cs.get("auto_hero", True):
+        for a in A:
+            if getattr(a, "hero_kind", None) and not any(q["actor"] is a for q in shots) and hasattr(a, "geo_at"):
+                t0a = T(a.t0r) if not isinstance(a.t0r, (int, float)) else float(a.t0r); t1a = T(a.t1r) if not isinstance(a.t1r, (int, float)) else float(a.t1r)
+                shots.append(dict(actor=a, t0=t0a, t1=min(t1a, t0a + 3.0), k=float(getattr(a, "size", {}).get("k_close", 60.0)), rin=0.9, rout=1.0, off=(0.0, 0.0), auto=True))
+    if shots: cam = HR.HeroTrackCam(cam, shots)
     for n in S.get("roll_shapes", []): K.ROLL_SHAPES.add(n)
     # ---- episode
     E = S["episode"]; LAYERS = [tuple(l) for l in S["layers"]]; CAPS = S["caps"]
@@ -97,7 +118,10 @@ def load(ep_file, spec_path=None):
     sfx = (CS.build_ggt_sfx(TL, SEGS, A) if E.get("auto_sfx", True) else []) + extra
     ep = K.GlobeEpisode(S["slug"], HERE, LAYERS, cam, A, caps=CAPS, music=E["music"], extra_sfx=sfx,
                         flashes=[(T(t), v) for t, v in E.get("flashes", [])], transitions=E.get("transitions", []), vign=E.get("vign", 0.22),
-                        auto_flash=E.get("auto_flash", False), build_dir=E.get("build_dir", "build_ggt"), blurs=S.get("blurs", []), **TLK)
+                        auto_flash=E.get("auto_flash", False), build_dir=E.get("build_dir", "build_ggt"), blurs=S.get("blurs", []),
+                        globe=[(T(t), g) for t, g in E.get("globe", [])], **TLK)
+    for a, e in zip(A, S["actors"]):
+        if e.get("globe"): a.layer = "screen"; a.globe_fn = ep.globe_at   # drawn after the globe re-projection, positions follow the curvature
     th = dict(S.get("thumb", {}))
     if "view" in th: th["view"] = tuple(th["view"])
     ns = dict(TRACK=S.get("track", "geo"), COUNTRY=S.get("country"), DIRECT_OPEN=S.get("direct_open", True), LENGTH_WHY=S.get("length_why", ""),
@@ -136,7 +160,7 @@ def spec_text_for_gates(S):
         ph = e.get("kw", {}).get("photo")
         if isinstance(ph, dict) and ph.get("file"):
             out.append(f'archival_sticker("{ph["file"]}"{", circle=True" if ph.get("circle") else ""})')
-        if e["type"] in ("ShipVoyageFX",) and isinstance(e.get("kw", {}).get("count"), dict):
+        if (e.get("type") in ("ShipVoyageFX", "HeroShipFX") or e.get("hero")) and isinstance(e.get("kw", {}).get("count"), dict):
             out.append(f'_font("Fredoka",700,{int(e["kw"]["count"].get("size", 62))})')
     out.append("_SPEC_STRINGS = " + json.dumps(strings, ensure_ascii=False))
     return "\n".join(out) + "\n"

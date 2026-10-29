@@ -29,7 +29,11 @@ def resolve(name):
 def check(spec):
     used, missing = [], []
     for e in spec.get("actors", []):
-        kw = e.get("kw", {}); base = e["type"]
+        kw = e.get("kw", {}); base = e.get("type")
+        if e.get("hero"):                     # hero_lib reference: its sprites must exist in assets/hero_lib
+            import fc_hero as _HR
+            it = _HR.lib_item(e["hero"]); base = base or it.get("actor")
+            for f in it.get("files", []): used.append("hero_lib/" + f)
         for key in ("photo", "card"):
             f = (kw.get(key) or {}).get("file") if isinstance(kw.get(key), dict) else None
             if f: used.append(("archival/" + f))

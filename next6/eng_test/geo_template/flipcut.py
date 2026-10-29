@@ -4,6 +4,10 @@
     python3 geo_template/flipcut.py build <slug> [--release] [--sync] [--force STAGE[,STAGE]] [--only STAGE[,..]] [--from STAGE]
     /workspace/venv-map/bin/python geo_template/flipcut.py status <slug>
     /workspace/venv-map/bin/python geo_template/flipcut.py clean <slug> [--purge-cache]
+    flipcut.py lessons                                   print the lessons ledger (LESSONS.json)
+    flipcut.py add-lesson --quote "<user words>" --rule "<rule>" --enforce preflight:<gate>|actor:<module>|review:<item> [--ref tNNNu]
+    flipcut.py lib [list]                                hero_lib registry (approved first)
+    flipcut.py lib promote <id> [--by "중현 님 tNNNu"]     candidate -> approved (only after 중현 님 approves)
 
 Stages (each cached by an input hash; unchanged inputs are skipped):
    spec -> tts -> maps -> assets -> build -> thumb -> preflight -> render -> mix -> qc -> meta -> package -> cleanup -> sync
@@ -199,14 +203,64 @@ class Pipeline:
         for st, dt, stat, note in s.report: print(f"   {st:9s} {stat:7s} {dt:7.2f}s  {note}")
         s.state["_last_build"] = dict(total_s=round(tot, 1), stages=[dict(stage=a, s=b, status=c) for a, b, c, _ in s.report], at=time.strftime("%Y-%m-%d %H:%M:%S %Z")); s.save()
 
+# ---------------------------------------------------------------- lessons ledger + hero_lib registry (lessons L018/L019)
+LESSONS = f"{TPL}/LESSONS.json"; HERO_LIB = f"{TPL}/assets/hero_lib/HERO_LIB.json"
+def lessons_md():
+    J = json.load(open(LESSONS)); L = ["# FlipCut lessons ledger", "",
+         "Generated from LESSONS.json by `flipcut.py add-lesson` - edit the JSON, not this file. enforcement: `preflight:<gate>` FAILs",
+         "automatically, `actor:<module>` is embodied in shared code/defaults, `review:<item>` is checked by eye on the 12-up sheet.", "",
+         "| id | date | rule | enforcement | quote |", "|---|---|---|---|---|"]
+    for l in J["lessons"]: L.append(f"| {l['id']} | {l['date']} | {l['rule']} | `{l['enforcement']}` | {l['quote']} ({l.get('ref','')}) |")
+    open(f"{TPL}/LESSONS.md", "w").write("\n".join(L) + "\n")
+def print_lessons(short=True):
+    if not os.path.exists(LESSONS): return
+    J = json.load(open(LESSONS)); ls = J["lessons"]; byk = {}
+    for l in ls: byk.setdefault(l["enforcement"].split(":")[0], []).append(l)
+    print(f"== lessons ledger: {len(ls)} active ({', '.join(f'{k} {len(v)}' for k, v in byk.items())})")
+    for l in ls: print(f"   {l['id']:6s} [{l['enforcement']}] {l['rule'] if not short else l['rule'][:96]}")
+def add_lesson(argv):
+    def o(n, d=None): return argv[argv.index(n) + 1] if n in argv else d
+    q, r, e = o("--quote"), o("--rule"), o("--enforce")
+    if not (q and r and e) or e.split(":")[0] not in ("preflight", "actor", "review"):
+        print('need --quote "..." --rule "..." --enforce preflight:<gate>|actor:<module>|review:<item>'); return 2
+    if e.startswith("preflight:") and f"[{e.split(':', 1)[1]}]" not in open(f"{TPL}/preflight.py").read():
+        print(f"WARNING: preflight has no [{e.split(':', 1)[1]}] gate yet - preflight will FAIL until you add it (or use review:)")
+    J = json.load(open(LESSONS)); n = 1 + max(int("".join(c for c in l["id"][1:4] if c.isdigit()) or 0) for l in J["lessons"])
+    J["lessons"].append(dict(id=f"L{n:03d}", date=time.strftime("%Y-%m-%d"), ref=o("--ref", ""), quote=q, rule=r, enforcement=e))
+    json.dump(J, open(LESSONS, "w"), indent=1, ensure_ascii=False); lessons_md(); print(f"added L{n:03d}; LESSONS.md regenerated"); return 0
+def lib_cmd(argv):
+    J = json.load(open(HERO_LIB)); it = J["items"]; sub = argv[2] if len(argv) > 2 else "list"
+    if sub == "list":
+        for k, v in sorted(it.items(), key=lambda kv: (kv[1]["status"] != "approved", kv[0])):
+            print(f"  {v['status']:9s} {k:24s} {v['type']:16s} {v.get('actor', v.get('fn', '')):22s} min {v.get('min_px', '-')}px  eps={','.join(v.get('episodes', []))}  {v.get('use', '')}")
+        return 0
+    if sub == "promote" and len(argv) > 3:
+        i = argv[3]
+        if i not in it: print(f"no hero_lib item {i}"); return 2
+        it[i]["status"] = "approved"; it[i]["approved"] = dict(at=time.strftime("%Y-%m-%d %H:%M %Z"), by=argv[argv.index("--by") + 1] if "--by" in argv else "")
+        json.dump(J, open(HERO_LIB, "w"), indent=1, ensure_ascii=False); print(f"{i}: approved"); return 0
+    print(__doc__); return 2
+def print_hero_refs(spec_path):
+    try:
+        S = json.load(open(spec_path)); it = json.load(open(HERO_LIB))["items"]
+        refs = [a["hero"] for a in S.get("actors", []) if a.get("hero")]
+        if refs: print("== hero_lib refs: " + ", ".join(f"{r} ({it.get(r, {}).get('status', 'MISSING')})" for r in refs))
+        appr = [k for k, v in it.items() if v["status"] == "approved" and k not in refs]
+        if appr: print("   approved hero_lib items not used here (prefer them): " + ", ".join(appr))
+    except Exception as e: print(f"   hero_lib: {e}")
+
 def main(argv):
+    if len(argv) >= 2 and argv[1] == "lessons": print_lessons(short=False); return 0
+    if len(argv) >= 2 and argv[1] == "add-lesson": return add_lesson(argv)
+    if len(argv) >= 2 and argv[1] == "lib": return lib_cmd(argv)
     if len(argv) < 3: print(__doc__); return 2
     cmd, slug = argv[1], argv[2]
     def opt(name):
         return argv[argv.index(name) + 1].split(",") if name in argv else []
     o = dict(release="--release" in argv, sync="--sync" in argv, force=set(opt("--force")), only=set(opt("--only")), **{"from": (opt("--from") or [None])[0]})
     p = Pipeline(slug, o)
-    if cmd == "build": p.run()
+    if cmd == "build":
+        print_lessons(); print_hero_refs(f"{ROOT}/country/{slug}/ggt/episode.json"); p.run()
     elif cmd == "status": print(json.dumps(p.state, indent=1))
     elif cmd == "clean":
         p.o["only"] = {"cleanup"}; p.run()

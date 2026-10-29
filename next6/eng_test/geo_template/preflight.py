@@ -452,7 +452,95 @@ for t in ents:
 g10=[sum(1 for x in g if k<=x<k+10) for k in range(0,int(TOT),10)]
 R["layout"]=dict(frames=len(frames),layout_flags=len([d for d in Q.summarize(fl) if not d["allowed"]]),icon_share=round(share,3),icon_secs="".join("x" if v else "." for v in sec),groups_per_10s=g10,
                  max_props=max(p[2] for p in per),d_on_median=round(float(np.median(tim)),3) if tim else None,labels=[(a.txt,round(a.t0,2),round(a.t1,2)) for a in labs])
-if not 0.42<=share<=0.63: fail("layout",f"icon+phenomenon-graphic share {share:.3f} (0.42-0.63)")
+# share split (2026-10-29 lesson L016 "dense on-map motion every beat" t678u/t680u): the 0.63 cap exists to stop sticker/icon spam, so it
+# now applies to static icons only; moving geo phenomenon/vehicle graphics count toward the 0.42 floor but are not capped.
+_isec=np.zeros(int(math.ceil(TOT)),int)
+for t,n,_ in per: _isec[int(t)]=max(_isec[int(t)],n)
+ishare=float((_isec>0).mean()); R["layout_icon_only_share"]=round(ishare,3)
+if share<0.42: fail("layout",f"[icon-share] icon+phenomenon-graphic share {share:.3f} (< 0.42)")
+if ishare>0.63: fail("layout",f"[icon-share] static icon share {ishare:.3f} (> 0.63)")
+# (L012) [hero-size] hero 3D subjects must read big during their hero beat (t679u "저리 작아서 보이기나 잘보여?"): every actor with
+#        hero_kind needs a camera close-up (fc_hero.HeroTrackCam shot, weight >= 0.95) and must be drawn >= hero_min px there for >= 1.0 s
+#        (ship >= 300 px long, rocket >= 250 px tall).  hero_px(view,t) is the size the actor really draws at.
+import fc_hero as _HR, skia
+_hero_rep = {}
+_hw = _HR.hero_windows(ep.camk) if hasattr(ep.camk, "shots") else {}
+for _a in A:
+    _hk = getattr(_a, "hero_kind", None)
+    if not _hk: continue
+    _nm = f"{cls(_a)}#{getattr(_a, 'tag', '')}"
+    _sh = [q for q in getattr(ep.camk, "shots", []) if q["actor"] is _a]
+    if not _sh: fail("hero-size", f"[hero-size] {_nm} ({_hk}) has no camera close-up shot (camera.track) - hero 3D assets must be framed big (lesson L012)"); continue
+    _ok = 0.0; _mx = 0.0
+    for _t in np.arange(_sh[0]["t0"], _sh[0]["t1"], 0.1):
+        _w, _q = ep.camk.weight(_t)
+        if _q is None or _q["actor"] is not _a or _w < 0.95: continue
+        _px = float(_a.hero_px(ep.camk.view(_t), _t)); _mx = max(_mx, _px)
+        if _px >= _a.hero_min: _ok += 0.1
+    _hero_rep[_nm] = dict(kind=_hk, min_px=_a.hero_min, max_px=round(_mx), secs_ok=round(_ok, 1))
+    if _ok < 1.0: fail("hero-size", f"[hero-size] {_nm}: drawn >= {_a.hero_min:.0f} px for only {_ok:.1f} s of its close-up (max {_mx:.0f} px; need >= 1.0 s; lesson L012)")
+R["hero_size"] = _hero_rep
+
+# (L011/L016) [land-only] no 2 s window may be mostly land with almost no moving graphic (t678u "애꿎은 땅만 많이 보이고"): moving/hero
+#        actors (vehicle / phenomenon / hero_kind / wake) are rendered alone at 1/4 res every 0.25 s; land share = BMNG mask over the
+#        visual zone (y <= 1060).  FAIL if a window has land > 0.50 AND moving-graphic area < 3 %.  Globe frames (g > 0.3) are exempt.
+try:
+    from PIL import Image as _ImL2; _ImL2.MAX_IMAGE_PIXELS = None
+    _wm2 = np.asarray(_ImL2.open("/workspace/next6/eng_test/maps3/world4_bmng.jpg").convert("L").resize((2048, 2048))) > 30
+    _movA = [a for a in A if getattr(a, "vehicle", False) or getattr(a, "phenomenon", False) or getattr(a, "hero_kind", None) or getattr(a, "wake", False)]
+    _gx2, _gy2 = np.meshgrid(np.linspace(0, W, 28), np.linspace(0, 1060, 28))
+    _lo = []
+    for _t in np.arange(0.0, TOT, 0.25):
+        _v = ep.camk.view(_t)
+        if hasattr(ep, "globe_at") and ep.globe_at(_t) > 0.3: _lo.append((_t, 0.0, 1.0)); continue
+        _X = _v[0] + (_gx2 - W / 2) / _v[2]; _Y = _v[1] - (_gy2 - M.CY) / _v[2]
+        _px = np.clip(((_X + math.pi) / (2 * math.pi) * 2048).astype(int), 0, 2047); _py = np.clip(((math.pi - _Y) / (2 * math.pi) * 2048).astype(int), 0, 2047)
+        _land = float(_wm2[_py, _px].mean())
+        _sf = skia.Surface(W // 4, H // 4); _cv = _sf.getCanvas(); _cv.clear(skia.Color4f(0, 0, 0, 0)); _cv.scale(0.25, 0.25)
+        for _a in _movA:
+            if _a.t0 <= _t <= _a.t1:
+                try: _a.draw(_cv, _v, _t)
+                except Exception: pass
+        _al = _sf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[: 1060 // 4, :, 3]
+        _lo.append((_t, _land, float((_al > 40).mean())))
+    _worst = None
+    for _i in range(0, max(1, len(_lo) - 7)):
+        _wd = _lo[_i:_i + 8]; _ml = np.mean([q[1] for q in _wd]); _mm = np.mean([q[2] for q in _wd])
+        if _ml > 0.50 and _mm < 0.03 and (_worst is None or _mm < _worst[2]): _worst = (_wd[0][0], _ml, _mm)
+    R["land_only"] = dict(max_land=round(max(q[1] for q in _lo), 2), min_motion=round(min(q[2] for q in _lo), 3), worst=_worst)
+    if _worst: fail("land-only", f"[land-only] 2 s window from {_worst[0]:.1f} s is {_worst[1]*100:.0f}% land with only {_worst[2]*100:.1f}% moving graphics - frame the sea / a moving hero (lesson L011)")
+except FileNotFoundError: pass
+
+# (L010) [static-element] nothing on screen may sit frozen: an overlay element (text / icon / line, captions excluded) whose mask stays
+#        identical (IoU > 0.995) for > 2.0 s FAILs (t680u "nothing frozen").  Map-anchored regions move with the camera and are exempt.
+_st_run = {}; _st_prev = {}; _st_fail = {}
+for _fr in frames:
+    _seen = set()
+    for _e in _fr["els"]:
+        if _e["idx"] < 0: continue
+        _k = _e["id"]; _seen.add(_k); _m = _e["mask"]; _pm = _st_prev.get(_k)
+        if _pm is not None:
+            _iou = float((_m & _pm).sum()) / max(1.0, float((_m | _pm).sum()))
+            _st_run[_k] = _st_run.get(_k, 0.0) + 1.0 / FPS if _iou > 0.995 else 0.0
+            if _st_run[_k] > 2.0: _st_fail[_k] = max(_st_fail.get(_k, 0.0), _st_run[_k])
+        _st_prev[_k] = _m
+    for _k in list(_st_prev):
+        if _k not in _seen: _st_prev.pop(_k); _st_run.pop(_k, None)
+R["static_elements"] = {k: round(v, 1) for k, v in _st_fail.items()}
+# (L010b) [ending-endpoints] the ending must show both ends of the story (t678u "Europe AND Kourou clearly in frame, no empty-ocean
+#        ending"): every PayoffRoutesFX route endpoint must sit inside x 40..1040, y 80..1060 at TOT-0.1 s.
+_ee_f = []
+for _a in A:
+    if cls(_a) == "PayoffRoutesFX" or (cls(_a).endswith("PayoffFX") and hasattr(_a, "routes")):
+        _v = ep.camk.view(TOT - 0.1)
+        for _r in _a.routes:
+            for _p in (_r["spline"][0], _r["spline"][-1]):
+                _x, _y = M.to_screen(_v, _p[0], _p[1])
+                if not (40 <= _x <= 1040 and 80 <= _y <= 1060): _ee_f.append((round(_p[0], 1), round(_p[1], 1), int(_x), int(_y)))
+R["ending_endpoints_out"] = _ee_f
+if _ee_f: fail("ending", f"[ending-endpoints] payoff route endpoints off the ending frame {_ee_f[:4]} - widen/recentre U0 (lesson L010b)")
+if _st_fail: fail("static", f"[static-element] frozen overlay element(s) > 2 s: {sorted(_st_fail.items(), key=lambda q: -q[1])[:5]} - add bob/drift/pulse (lesson L010)")
+
 if max(g10)>5: fail("layout",f"icon groups per 10 s {g10} (> 5)")
 _W=lambda a: getattr(a,"word",None)
 icons=[(Q.name(i,a),_W(a)[0] if _W(a) else "",TL.words[_W(a)[0]][_W(a)[1]][2] if _W(a) else "") for i,a in enumerate(A) if cls(a) in ICONC]
@@ -536,7 +624,7 @@ for i,a in enumerate(A):
         _p=_Im.open(fp).convert("RGBA"); _k=512/max(_p.size); _p=np.asarray(_p.resize((max(8,int(_p.size[0]*_k)),max(8,int(_p.size[1]*_k))),_Im.LANCZOS)).astype(float)
         _m=_p[...,3]>200; _g=np.hypot(*np.gradient(_nd.gaussian_filter(_p[...,:3].mean(2),1.0))); _fl=(_g<0.6)&_m
         _lb,_n=_nd.label(_fl); _sz=_nd.sum(_fl,_lb,range(1,_n+1)) if _n else np.array([0]); _np=int((np.asarray(_sz)>0.004*max(1,_m.sum())).sum())
-        if _np>15: fail("quality",f"{nm}: {_np} flat-fill patches (> 15) = flat vector/cartoon content (cheap look) - use a premium shaded 3D render or an on-map graphic")
+        if _np>15: fail("quality",f"[flat-vector] {nm}: {_np} flat-fill patches (> 15) = flat vector/cartoon content (cheap look) - use a premium shaded 3D render or an on-map graphic")
     except ImportError: pass
 if len(fams)>1: fail("quality",f"mixed icon families {sorted(fams)} - keep one lighting/style family per episode")
 for i,a in enumerate(A):
@@ -590,10 +678,10 @@ if getattr(E,"SPEC",None):
     _src_txt=_src_txt+"\n"+_FS.spec_text_for_gates(E.SPEC)
     R["spec"]=getattr(E,"SPEC_PATH","")
 _all_fnts=[int(m.group(1)) for m in _re2.finditer(r'(?:_font\(\s*["\'][^"\']+["\']\s*,\s*\d+|Font\([^,]+)\s*,\s*(\d+)\s*\)',_src_txt)]
-_small_fonts=[x for x in _all_fnts if x<34]
-R["font_floor"]=dict(min_px=min(_all_fnts or [36]),below_34px=_small_fonts)
+_small_fonts=[x for x in _all_fnts if x<36]   # 36 px floor (t678u hard rule "fonts >= 36px"; was 34)
+R["font_floor"]=dict(min_px=min(_all_fnts or [36]),below_36px=_small_fonts)
 if _small_fonts and os.path.basename(EPD) not in _LEGACY_FONT_EPS:
-    fail("layout",f"[font-size-floor] font sizes {_small_fonts} px < 34 px mobile diagram/label floor — use >= 34-54 px bold with pill badges (lesson ao/ap)")
+    fail("layout",f"[font-size-floor] font sizes {_small_fonts} px < 36 px mobile diagram/label floor — use >= 36-54 px bold with pill badges (lesson ao/ap, L008)")
 _box_rings=[]
 if os.path.basename(EPD) not in _LEGACY_FONT_EPS:
     for _a in A:
@@ -734,8 +822,8 @@ if os.path.basename(EPD) not in _LEGACY_FONT_EPS and len(_rect_photos)>_max_phot
 if os.path.basename(EPD) not in _LEGACY_42S_EPS:
     _tlk_d = getattr(E, "TLK", {})
     _dgap = float(_tlk_d.get("default_gap", 0.25))
-    if not (40.0 <= TOT <= 44.0) or _dgap > 0.08:
-        fail("plan", f"[naro-pacing] duration={TOT:.2f}s (must be 40.0..44.0s) or default_gap={_dgap} (must be <= 0.08s) — enforce tight 42s Naro format (lesson av)")
+    if not (41.0 <= TOT <= 43.5) or _dgap > 0.08:
+        fail("plan", f"[naro-pacing] duration={TOT:.2f}s (must be 41.0..43.5s) or default_gap={_dgap} (must be <= 0.08s) — enforce tight 42s Naro format (lesson av)")
 
 _sub_zone_fails=[]
 _y_lim = 1150.0 if os.path.basename(EPD) in _LEGACY_42S_EPS else 1060.0
@@ -947,6 +1035,21 @@ if "--no-stills" not in OPT:
     R["stills"]=dict(times=picks,map_sat=sats,sat_median=round(float(np.median(sats)),3),loop_still_mad=round(mad,2),sheet=f"{HERE}/qc/preflight_stills.jpg",sheet_12up=_sheet12_path,times_12up=_ts12)
     if not 0.34<=np.median(sats)<=0.67: fail("stills",f"map saturation median {np.median(sats):.3f} (GGT 0.34-0.67, ~0.47)")
     if mad>4.0: fail("stills",f"loop: first vs last still MAD {mad:.2f} (> 4)")
+# ---------------------------------------------------------------- lessons ledger: which lessons this run enforced vs review-only
+try:
+    _LJ = json.load(open(os.path.join(os.path.dirname(os.path.realpath(__file__)), "LESSONS.json")))
+    _src_self = open(os.path.realpath(__file__)).read(); _enf = []; _rev = []; _miss = []
+    for _l in _LJ["lessons"]:
+        _en = _l.get("enforcement", "")
+        if _en.startswith("preflight:"):
+            _g = _en.split(":", 1)[1]
+            (_enf if f"[{_g}]" in _src_self else _miss).append(f"{_l['id']}:{_g}")
+        else: _rev.append(f"{_l['id']}:{_en}")
+    R["lessons"] = dict(enforced=_enf, review_or_actor=_rev, missing_gate=_miss)
+    print(f"LESSONS enforced by preflight ({len(_enf)}): {' '.join(_enf)}")
+    print(f"LESSONS actor-embodied / review-only ({len(_rev)}): {' '.join(_rev)}")
+    if _miss: fail("lessons", f"lesson(s) claim a preflight gate that does not exist: {_miss}")
+except FileNotFoundError: pass
 R["fails"]=FL; json.dump(R,open(f"{HERE}/qc/preflight.json","w"),indent=1,default=str)
 print(json.dumps({k:R[k] for k in ("plan","camera")},default=str)); print(json.dumps({k:v for k,v in R["layout"].items() if k!="labels"}))
 if "stills" in R: print(json.dumps({k:R["stills"][k] for k in ("sat_median","loop_still_mad","sheet")}))
