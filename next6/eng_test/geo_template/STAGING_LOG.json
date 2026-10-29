@@ -63,14 +63,6 @@
    "date": "2026-10-30",
    "shots": [
     {
-     "tag": "ship1",
-     "asset": "container_neopanamax_photoreal_3d",
-     "preset": "distant_push",
-     "angle": "top-down",
-     "grading": "day",
-     "livery": "{}"
-    },
-    {
      "tag": "ship2",
      "asset": "container_neopanamax_photoreal_3d",
      "preset": "lateral_glide",

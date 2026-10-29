@@ -376,6 +376,14 @@
    "quote": "(review of t703 before/after) 그래픽이 자막을 가려버리면 안되고 - extended: an enlarged ship's wake touched the ZERO PUMPS pill",
    "rule": "Ship hulls AND wake trails never overlap a pill, CountryLabel or BigNum (> 150 px of overlap at any 0.2 s sample fails [ship-label-overlap]); retime ships to join after the pill or route them clear - enlarged readable-scale ships make this likelier, so it is checked every build.",
    "enforcement": "preflight:ship-label-overlap"
+  },
+  {
+   "id": "L046",
+   "date": "2026-10-30",
+   "ref": "t716u",
+   "quote": "아직도 이상해. 처음 장면들이 인위적이랄까? / 그냥 전체적으로 연출이 아쉬워 / 흐름이 깔끔하고 보기 좋아야하는데 / 배만 비교할게 아니라 연출적인 면을 고려해봐",
+   "rule": "Stage every episode as a beat-by-beat copy of the closest GGT reference flow first (GGT 3G9Ce2UK1fg for canals/isthmus): open WIDE and already moving, eased continuous push onto the subject, one new element every 0.5-1.5 s on its spoken word, every number placed ON the map thing it measures (lake, trench, ship, canal), causes as 3D icons over the terrain, no lone hero ship on empty ocean, no oversized fan wake, one sea colour across zoom layers; build a ref-vs-ours beat sheet (camera, entry order, transitions, number anchoring, density) before showing the user",
+   "enforcement": "review:reference-flow-copy"
   }
  ]
 }
