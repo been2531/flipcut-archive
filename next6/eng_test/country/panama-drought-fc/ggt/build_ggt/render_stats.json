@@ -2,12 +2,12 @@
  "chunks": 11,
  "rendered": 11,
  "skipped": 0,
- "sig_s": 0.1,
+ "sig_s": 0.05,
  "workers": 3,
- "warm_s": 0.79,
- "render_s": 112.77,
- "concat_s": 0.81,
- "total_s": 114.47,
- "cache_gb": 0.469,
+ "warm_s": 0.03,
+ "render_s": 162.44,
+ "concat_s": 0.77,
+ "total_s": 163.3,
+ "cache_gb": 0.495,
  "freed_gb": 0.0
 }
