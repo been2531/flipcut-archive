@@ -1,0 +1,66 @@
+{
+ "grid_crop": [
+  52,
+  152,
+  1028,
+  1768
+ ],
+ "safe_box": [
+  110,
+  220,
+  970,
+  1540
+ ],
+ "elements": [
+  {
+   "kind": "headline",
+   "text": "7,000 KM VOYAGE / TO LAUNCH",
+   "bbox": [
+    140,
+    227,
+    952,
+    507
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "eu_flag.png",
+   "bbox": [
+    210,
+    1211,
+    410,
+    1358
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "france_flag.png",
+   "bbox": [
+    670,
+    1211,
+    870,
+    1358
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Europe",
+   "bbox": [
+    203,
+    1367,
+    420,
+    1440
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Kourou",
+   "bbox": [
+    664,
+    1363,
+    880,
+    1443
+   ]
+  }
+ ]
+}

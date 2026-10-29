@@ -287,7 +287,7 @@ for _a in A:
     if any(k in _cn.lower() for k in ("typhoon","cyclone","hurricane","storm")):
         _ok=bool(getattr(_a,"weather_realistic",False)) and int(getattr(_a,"n_cloud_layers",0))>=2 and bool(getattr(_a,"has_eye",False)) and bool(getattr(_a,"has_wind_particles",False))
         R["weather_fx"].append((_cn,getattr(_a,"tag",""),_ok))
-        if not _ok: fail("quality",f"{_cn}#{getattr(_a,tag,)}: flat/legacy storm graphic; use weather_fx.TyphoonSpiralFX or StormDeckFX (multi-layer spiral rainbands + eye + wind particles) (lesson z)")
+        if not _ok: fail("quality",f"{_cn}#{getattr(_a,'tag','')}: flat/legacy storm graphic; use weather_fx.TyphoonSpiralFX or StormDeckFX (multi-layer spiral rainbands + eye + wind particles) (lesson z)")
 # (aa) content track declaration (2026-10-26): optional TRACK in {company, ai, mystery, history, people, geo}
 _trk=getattr(E,"TRACK",None)
 if _trk is not None:
@@ -610,6 +610,60 @@ if os.path.basename(EPD) not in _LEGACY_FONT_EPS:
     R["diagram_reticle_ban_fails"] = _ban_lines
     if _ban_lines:
         fail("quality", f"[bar-diagram-ban] banned procedural boxes/bars/sniper-reticles at {_ban_lines[:6]} — use 100% open-map splines + 3D assets + CS.draw_pill_label (lesson ap/av)")
+
+# (aw) [no-2d-procedural-art] Full AST 2D Shape & Line Gate across ggt_cinema_skills.py, weather_fx.py, ggt_sprites.py, ggt_fx.py, and ep_ggt.py (2026-10-29 t661u-t665u)
+import ast as _ast_2d
+_2d_art_fails = []
+_TPL_DIR = os.path.dirname(os.path.realpath(__file__))
+
+# 1. Inspect ggt_cinema_skills.py AST
+_cs_path = os.path.join(_TPL_DIR, "ggt_cinema_skills.py")
+if os.path.exists(_cs_path):
+    _cs_tree = _ast_2d.parse(open(_cs_path).read())
+    _ALLOWED_RECT_FNS = {"draw_pill_label", "archival_sticker", "logo_card_sticker"}
+    _ZERO_2D_VEHICLE_FNS = {
+        "draw_cargo_ship_topdown", "draw_falcon_rocket", "draw_stage_booster",
+        "draw_airliner_topdown", "draw_starlink_sat", "draw_anchor_hook",
+        "draw_ocean_wake_ribbon", "draw_ocean_splash_foam", "draw_sniper_reticle",
+        "draw_prohibition_row", "draw_stacked_glass_pills"
+    }
+    for _fn_node in _cs_tree.body:
+        if isinstance(_fn_node, (_ast_2d.FunctionDef, _ast_2d.ClassDef)):
+            _fname = _fn_node.name
+            for _sub in _ast_2d.walk(_fn_node):
+                if isinstance(_sub, _ast_2d.Call) and isinstance(_sub.func, _ast_2d.Attribute):
+                    _mname = _sub.func.attr
+                    if _mname in ("drawRect", "drawRRect") and _fname not in _ALLOWED_RECT_FNS:
+                        _2d_art_fails.append(f"ggt_cinema_skills.py:{_fname}:L{_sub.lineno}:{_mname}")
+                    if _fname in _ZERO_2D_VEHICLE_FNS and _mname in ("drawLine", "drawPath", "drawCircle", "drawOval", "drawRect", "drawRRect", "drawPolygon"):
+                        _2d_art_fails.append(f"ggt_cinema_skills.py:{_fname}:L{_sub.lineno}:{_mname}")
+
+# 2. Inspect weather_fx.py, ggt_sprites.py, ggt_fx.py AST (ZERO 2D drawRect/drawRRect/drawCircle/drawOval/drawLine!)
+for _mod_fn in ("weather_fx.py", "ggt_sprites.py", "ggt_fx.py"):
+    _mp = os.path.join(_TPL_DIR, _mod_fn)
+    if os.path.exists(_mp):
+        _mtree = _ast_2d.parse(open(_mp).read())
+        for _sub in _ast_2d.walk(_mtree):
+            if isinstance(_sub, _ast_2d.Call) and isinstance(_sub.func, _ast_2d.Attribute):
+                if _sub.func.attr in ("drawRect", "drawRRect", "drawCircle", "drawOval", "drawLine", "drawPolygon"):
+                    _2d_art_fails.append(f"{_mod_fn}:L{_sub.lineno}:{_sub.func.attr}")
+
+# 3. Inspect episode script AST (ep_ggt.py)
+if os.path.basename(EPD) not in (_LEGACY_42S_EPS | {"panama-drought", "gibraltar-bridge"}):
+    _ep_tree = _ast_2d.parse(_src_txt)
+    for _top_n in _ep_tree.body:
+        _tname = getattr(_top_n, "name", "module")
+        for _sub in _ast_2d.walk(_top_n):
+            if isinstance(_sub, _ast_2d.Call) and isinstance(_sub.func, _ast_2d.Attribute):
+                _mname = _sub.func.attr
+                if _mname in ("drawRect", "drawRRect", "drawOval", "drawPolygon"):
+                    _2d_art_fails.append(f"ep_ggt.py:{_tname}:L{_sub.lineno}:{_mname}")
+                elif _mname in ("drawCircle", "drawLine") and _tname != "DistLine":
+                    _2d_art_fails.append(f"ep_ggt.py:{_tname}:L{_sub.lineno}:{_mname}")
+
+R["no_2d_procedural_art_fails"] = _2d_art_fails
+if _2d_art_fails:
+    fail("quality", f"[no-2d-procedural-art] banned 2D procedural shapes/lines/circles detected: {_2d_art_fails[:8]} — use 3D shaded assets + FBM shader textures + ocean pixel displacement (lesson aw)")
 
 # (aq/av) [no-tofu-emoji], [subtitle-safe-zone <= 1060px], [naro-pacing 40..44s], [no-photo-spam <= 1], and [box-occlusion] gates (2026-10-28 t645u-t648u)
 import ast as _ast

@@ -1,0 +1,9 @@
+0 140 /workspace/next6/eng_test/country/kourou-rocket/ggt/build_ggt/parts/p00.mp4
+140 280 /workspace/next6/eng_test/country/kourou-rocket/ggt/build_ggt/parts/p01.mp4
+280 421 /workspace/next6/eng_test/country/kourou-rocket/ggt/build_ggt/parts/p02.mp4
+421 561 /workspace/next6/eng_test/country/kourou-rocket/ggt/build_ggt/parts/p03.mp4
+561 701 /workspace/next6/eng_test/country/kourou-rocket/ggt/build_ggt/parts/p04.mp4
+701 841 /workspace/next6/eng_test/country/kourou-rocket/ggt/build_ggt/parts/p05.mp4
+841 982 /workspace/next6/eng_test/country/kourou-rocket/ggt/build_ggt/parts/p06.mp4
+982 1122 /workspace/next6/eng_test/country/kourou-rocket/ggt/build_ggt/parts/p07.mp4
+1122 1262 /workspace/next6/eng_test/country/kourou-rocket/ggt/build_ggt/parts/p08.mp4

@@ -1,0 +1,202 @@
+{
+ "plan": {
+  "total": 42.059,
+  "first_word": 0.0,
+  "wpm": 177,
+  "tail": 2.0,
+  "lines": 8,
+  "words": 118
+ },
+ "camera": {
+  "longest_still_s": 9.9,
+  "still_end_t": 21.5,
+  "moving_frac": 0.078,
+  "closest_km": 136.0,
+  "widest_km": 5500.0,
+  "max_zoom_v": 8.39,
+  "loop_view_diff": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "layer_gaps": 2,
+  "gap_t": [
+   [
+    "kourou7_hr",
+    11.33
+   ],
+   [
+    "kourou7_hr",
+    35.23
+   ]
+  ],
+  "hold_zoom_fails": [],
+  "wide_viewport_fails": [],
+  "glide_fails": [],
+  "cover_ok": [
+   "kourou10_hr",
+   "kourou13_hr",
+   "kourou7_hr"
+  ],
+  "partial_plate_edges": 0,
+  "ballistic_fails": []
+ },
+ "living_motion_fails": [],
+ "pill_fit_fails": [],
+ "clouds": {
+  "world4": 20.14,
+  "kourou7_hr": 0.0,
+  "kourou10_hr": 0.0
+ },
+ "sharpness": {
+  "kourou13_hr": {
+   "z": 13,
+   "lap_var_p85": 1380.8,
+   "edge_grad_p85": 10.34
+  }
+ },
+ "weather_fx": [],
+ "track": "geo",
+ "key_px": {
+  "TransatlanticShipFX#atl_ship": 420.0,
+  "EuropeBlockedLaunchFX#eu_blocked": 450.0,
+  "WindowFan#window": 480.0,
+  "EquatorialSpinFX#eq_spin": 460.0,
+  "ArianeLaunchFX#ariane_launch": 460.0,
+  "JWSTOrbitFX#jwst_orbit": 420.0,
+  "EquatorialSafeZoneFX#eq_safe": 420.0
+ },
+ "empty_beat": {
+  "longest_s": 0,
+  "end_t": 0
+ },
+ "deep_ocean_still": {
+  "longest_s": 0,
+  "end_t": 0
+ },
+ "youtube_token": "ok",
+ "opening": [],
+ "layout": {
+  "frames": 420,
+  "layout_flags": 0,
+  "icon_share": 0.605,
+  "icon_secs": "xxxxxx.....xxxxxxxxxxxxxxxxxxxx............",
+  "groups_per_10s": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "max_props": 0,
+  "d_on_median": -0.08,
+  "labels": [
+   [
+    "EUROPE",
+    -1.0,
+    5.24
+   ],
+   [
+    "Kourou",
+    13.01,
+    13.83
+   ],
+   [
+    "EUROPE",
+    35.79,
+    43.06
+   ]
+  ]
+ },
+ "icon_words": [],
+ "icon_families": [],
+ "thumb": {
+  "plan": {
+   "text": [
+    "7,000 KM VOYAGE",
+    "TO LAUNCH"
+   ],
+   "hero": "ArianeLaunchFX + 102-degree open ocean corridor from Kourou",
+   "t": null,
+   "view": [
+    -52.4,
+    5.5,
+    136.0
+   ],
+   "label": "Kourou",
+   "why": "title: Why Europe Launches Its Rockets From the Jungle of South America"
+  },
+  "file": "/workspace/next6/eng_test/country/kourou-rocket/thumb/thumb_kourou-rocket.jpg",
+  "mp4_frame0_embedded": true
+ },
+ "font_floor": {
+  "min_px": 42,
+  "below_34px": []
+ },
+ "polygon_box_fails": [],
+ "diagram_reticle_ban_fails": [],
+ "no_2d_procedural_art_fails": [],
+ "tofu_emoji_fails": [],
+ "rect_photo_count": 1,
+ "rect_photos": [
+  "ariane5_jwst_kourou.jpg"
+ ],
+ "subtitle_zone_fails": [],
+ "box_occlusion_fails": [],
+ "camera_pan_zoom_box_fails": [],
+ "semantics": {
+  "declared": 7,
+  "kinds": {
+   "graphic": 0,
+   "label": 3,
+   "number": 4,
+   "badge": 0,
+   "prop": 0
+  }
+ },
+ "stills": {
+  "times": [
+   0.0,
+   2.72,
+   8.47,
+   13.43,
+   16.57,
+   26.57,
+   33.35,
+   36.31,
+   37.81,
+   42.02
+  ],
+  "map_sat": [
+   1.0,
+   0.545,
+   0.4,
+   0.855,
+   0.875,
+   0.506,
+   0.702,
+   0.549,
+   0.561,
+   0.537
+  ],
+  "sat_median": 0.555,
+  "loop_still_mad": 0.0,
+  "sheet": "/workspace/next6/eng_test/country/kourou-rocket/ggt/qc/preflight_stills.jpg",
+  "sheet_12up": "/workspace/next6/eng_test/country/kourou-rocket/ggt/qc/kourou-rocket_42s_sheet.jpg",
+  "times_12up": [
+   0.0,
+   1.0,
+   3.88,
+   7.3,
+   12.75,
+   18.17,
+   20.04,
+   25.18,
+   29.72,
+   32.51,
+   37.05,
+   41.26
+  ]
+ },
+ "fails": []
+}

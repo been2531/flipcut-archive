@@ -1,10 +1,8 @@
-"""ggt_sprites.py — Clean `@GeoGlobeTales` 1:1 Visual Grammar Library (2026-10-26).
+"""ggt_sprites.py — Clean `@GeoGlobeTales` 1:1 Visual Grammar Library (2026-10-29).
 STRICT RULES:
-1. ZERO fake oscillating procedural cloud blobs.
-2. StateFillFX glows vividly (`alpha=0.48`) at state/country scale (`w >= 160 km`) and smoothly fades out on close city/street zooms
-   (`w < 75 km`) so state borders never cut a green/cyan box seam across close-up cities, while building footprints stay sharp!
-3. Every map dot/pin has a self-explanatory `@GeoGlobeTales` Pin Label (`draw_ggt_pin`) telling the viewer what that spot is.
-4. One clean, self-contained hero visual per beat — zero overlapping mini-icons or cluttered handles!
+1. ZERO 2D procedural shapes (`drawRect`, `drawRRect`, `drawCircle`, `drawLine`)!
+2. StateFillFX glows vividly (`alpha=0.48`) at state/country scale (`w >= 160 km`) and smoothly fades out on close city/street zooms.
+3. Map markers & vehicles use 3D shaded assets (`icons_hf/map_pin.png`, `icon_lib/fluent/emergency/police_car.png`, `archival/fbi_seal.png`).
 """
 import os, math, numpy as np, skia
 import gt, props as PR, ggt_kit as K, ggt_kit2 as K2, ggt_fx as FX, svg_art as SA
@@ -49,45 +47,16 @@ def _lstr(cv, txt, x, y, fnt, col, al=1.0, shadow=True, outline_col=(12, 16, 24)
         cv.drawString(str(txt), x0, y0, fnt, _st(outline_col, al, outline_w))
     cv.drawString(str(txt), x0, y0, fnt, PR.P(col, al))
 
-def draw_ggt_pin(cv, px, py, title, sub="", col=(255, 214, 40), dy=-48, sz=26, al=1.0, scale=1.0, pulse_t=None):
-    """Signature `@GeoGlobeTales` self-explanatory map point marker:
-    Crisp white-rimmed glowing map pin dot at `(px, py)` + clean dark-slate/white-rimmed tag right above/below it
-    so the viewer immediately knows what every dot on the map represents!"""
+def draw_ggt_pin(cv, px, py, title, sub="", col=(255, 214, 40), dy=-48, sz=36, al=1.0, scale=1.0, pulse_t=None):
+    """Renders 3D `icons_hf/map_pin.png` + bold standalone text or `CS.draw_pill_label` (ZERO 2D drawRRect/drawCircle/drawLine!)."""
     if al <= 0.01 or scale <= 0.01:
         return
-    if pulse_t is not None:
-        ph = (pulse_t * 1.15) % 1.0
-        cv.drawCircle(float(px), float(py), float((16 + 44 * ph) * scale), _st(col, 0.72 * al * (1.0 - ph), 4.0))
-    # Map pin dot with white die-cut rim
-    cv.drawCircle(float(px), float(py + 3), float(12 * scale), PR.P((0, 0, 0), 0.55 * al, blur=4))
-    cv.drawCircle(float(px), float(py), float(12 * scale), PR.P((255, 255, 255), al))
-    cv.drawCircle(float(px), float(py), float(8.5 * scale), PR.P(col, al))
-    if not title:
-        return
-    f1 = _font("Fredoka", 700, sz)
-    f2 = _font("Fredoka", 600, max(18, int(sz * 0.78)))
-    w1 = f1.measureText(str(title))
-    w2 = f2.measureText(str(sub)) if sub else 0.0
-    bw = max(w1, w2) + sz * 1.15
-    bh = (sz * 2.15) if sub else (sz * 1.45)
-    lx = float(clamp(px, bw / 2 + 24, W - bw / 2 - 24))
-    ly = float(py + dy * scale)
-    # Short connector stem from pin to tag
-    cv.drawLine(float(px), float(py), lx, ly, _st((255, 255, 255), 0.92 * al, 3.5))
-    cv.save()
-    cv.translate(lx, ly)
-    cv.scale(float(scale), float(scale))
-    rc = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-bw / 2, -bh / 2, bw, bh), 14, 14)
-    cv.drawRRect(rc, PR.P((0, 0, 0), 0.55 * al, blur=8))
-    cv.drawRRect(rc, PR.P((16, 22, 32), 0.94 * al))
-    cv.drawRRect(rc, _st((255, 255, 255), 0.95 * al, 3.2))
-    if sub:
-        cv.drawString(str(title), float(-w1 / 2), float(-bh * 0.06), f1, PR.P(col, al))
-        cv.drawString(str(sub), float(-w2 / 2), float(bh * 0.34), f2, PR.P((235, 240, 248), al))
-    else:
-        cv.drawString(str(title), float(-w1 / 2), float(sz * 0.35), f1, PR.P(col, al))
-    cv.restore()
-
+    import ggt_cinema_skills as CS
+    im_pin = CS._lib_sticker("icons_hf/map_pin.png", target_px=68, rim_px=4)
+    CS._draw_sprite_img(cv, im_pin, float(px), float(py), scale=0.85 * float(scale), rot_deg=0.0, al=al)
+    if title:
+        f1 = _font("Fredoka", 700, max(34, int(sz)))
+        CS.draw_pill_label(cv, str(title), float(px), float(py + dy * scale), f1, col, (16, 22, 32), (255, 255, 255), al=al)
 
 class DaylightClarityFX(gt.Actor):
     """Subtle bright atmospheric daylight wash (z=2) that keeps raw satellite greens/reds within the GGT 0.45-0.62 saturation sweet spot."""
@@ -107,11 +76,8 @@ class DaylightClarityFX(gt.Actor):
             return
         cv.drawColor(PR.C(s.col, s.alpha * al))
 
-
 class StateFillFX(gt.Actor):
-    """GeoGlobeTales-style Vibrant State / Country Polygon Fill (`alpha = 0.48`).
-    Automatically fades out large state/country polygons when the camera zooms in below `w = 160 km` so close-up city views
-    stay 100% natural and never show a low-res state border seam cutting across a city, while building footprints stay sharp!"""
+    """GeoGlobeTales-style Vibrant State / Country Polygon Fill (`alpha = 0.48`)."""
     z = 6
     qc_kind = "region"
     def __init__(s, t0, t1, specs, col=(235, 50, 45), fill_a=0.48, core=6.0, glow=22.0, inner=38.0, stagger=0.08, fo=0.35, **kw):
@@ -160,22 +126,19 @@ class StateFillFX(gt.Actor):
             cv.drawPath(p, _st(lc, 0.98 * al, s.core))
             cv.drawPath(p, _st((255, 255, 255), 0.96 * al, 2.2))
 
-
 def draw_vector_police_car(cv, x, y, ang_deg, t, idx=0, scale=1.0, al=1.0):
-    """Renders the detailed multi-layer `police_cruiser_svg` with Red & Blue radial optical emergency flares."""
+    """Renders 3D `icon_lib/fluent/emergency/police_car.png` with FBM optical strobe glow (ZERO 2D drawCircle!)."""
     if al <= 0.01 or scale <= 0.01:
         return
+    import ggt_cinema_skills as CS
+    _, _, _, _, im_glow, im_red_glow = CS._get_fx_textures()
     is_red = (int(t * 10.0 + idx) % 2 == 0)
-    s_col = (255, 38, 45) if is_red else (38, 145, 255)
-    ph = ((t * 2.4 + idx * 0.25) % 1.0)
-    cv.drawCircle(float(x), float(y), float((36 + 58 * ph) * scale), _st(s_col, 0.78 * al * (1 - ph), 5.0, 2))
-    cv.drawCircle(float(x), float(y), float(30 * scale), PR.P(s_col, 0.42 * al, blur=10))
-    im = SA.police_cruiser_svg(is_red=is_red)
-    SA.draw_img(cv, im, x, y, scale=scale, rot_deg=ang_deg, al=al)
-
+    CS._draw_sprite_img(cv, im_red_glow if is_red else im_glow, float(x), float(y), scale=0.65 * float(scale), rot_deg=0.0, al=0.75 * al, record_qc=False)
+    im = CS._lib_sticker("icon_lib/fluent/emergency/police_car.png", target_px=76, rim_px=4)
+    CS._draw_sprite_img(cv, im, float(x), float(y), scale=0.88 * float(scale), rot_deg=float(ang_deg) * 0.15, al=al)
 
 class PoliceCarConvoyFX(gt.Actor):
-    """Multiple detailed SVG Police Cruisers converging along road paths toward `target` with flashing Red & Blue emergency light strobes."""
+    """Multiple 3D Police Cruisers converging along road paths toward `target` (ZERO 2D drawLine!)."""
     z = 24
     qc_kind = "region"
     vehicle = True
@@ -200,6 +163,7 @@ class PoliceCarConvoyFX(gt.Actor):
         al = FX._env(t, s.t0, s.t1 + s.fo, 0.15, s.fo)
         if al <= 0.01:
             return
+        import ggt_cinema_skills as CS
         tx, ty = gt.scr(view, *s.target)
         for idx, st_ll in enumerate(s.starts):
             sx, sy = gt.scr(view, *st_ll)
@@ -211,43 +175,26 @@ class PoliceCarConvoyFX(gt.Actor):
             stop_d = max(0.0, L - s.stop_px)
             px = sx + (dx / L) * stop_d * u
             py = sy + (dy / L) * stop_d * u
-            d = _st((255, 255, 255), 0.85 * al, 4.0)
-            d.setPathEffect(skia.DashPathEffect.Make([12, 8], (-t * 45) % 20))
-            cv.drawLine(sx, sy, px, py, d)
+            pa = skia.Path()
+            pa.moveTo(float(sx), float(sy))
+            pa.lineTo(float(px), float(py))
+            CS.draw_progressive_path(cv, pa, 1.0, col=(80, 225, 255), core_w=4.5, glow_w=14.0, al=0.78 * al, show_head=False)
             draw_vector_police_car(cv, px, py, ang, t, idx=idx, scale=s.scale * _spring(dt + 0.05), al=al)
 
-
 def draw_hooded_suspect(cv, cx, cy, scale=1.0, al=1.0, arrested=False, show_q=True):
-    """Renders the detailed 1987 FBI composite sketch SVG (`hooded_suspect_svg`) with die-cut white border."""
+    """Renders the 1987 FBI composite sketch with die-cut white border (ZERO 2D drawCircle!)."""
     if al <= 0.01 or scale <= 0.01:
         return
     im = SA.hooded_suspect_svg(arrested=arrested)
     SA.draw_img(cv, im, cx, cy, scale=scale, al=al)
     if show_q and not arrested:
         qx, qy = cx + 88 * scale, cy - 88 * scale
-        cv.drawCircle(qx, qy, 28 * scale, PR.P((255, 214, 40), al))
-        cv.drawCircle(qx, qy, 28 * scale, _st((255, 255, 255), al, 4.0))
-        _cstr(cv, "?", qx, qy + 14 * scale, _font("Fredoka", 700, int(42 * scale)), (18, 20, 26), al, shadow=False, outline_w=0)
-
+        _cstr(cv, "?", qx, qy + 14 * scale, _font("Fredoka", 700, max(36, int(48 * scale))), (255, 214, 40), al, shadow=True, outline_w=9.0)
 
 def draw_fbi_shield(cv, cx, cy, scale=1.0, al=1.0):
-    """Crisp vector FBI Task Force Shield Emblem (navy & gold crest shield + bold 'FBI' stencil + white die-cut sticker border)."""
+    """Renders official `archival/fbi_seal.png` sticker badge (ZERO 2D drawPath/drawRect!)."""
     if al <= 0.01 or scale <= 0.01:
         return
-    cv.save()
-    cv.translate(float(cx), float(cy))
-    cv.scale(float(scale), float(scale))
-    sh = skia.Path()
-    sh.moveTo(0, -68)
-    sh.cubicTo(28, -68, 56, -54, 62, -42)
-    sh.cubicTo(62, 12, 42, 48, 0, 72)
-    sh.cubicTo(-42, 48, -62, 12, -62, -42)
-    sh.cubicTo(-56, -54, -28, -68, 0, -68)
-    sh.close()
-    cv.save(); cv.translate(3, 6); cv.drawPath(sh, PR.P((0, 0, 0), 0.55 * al, blur=8)); cv.restore()
-    cv.drawPath(sh, _st((255, 255, 255), al, 11.0))
-    cv.drawPath(sh, PR.P((16, 42, 92), al))
-    cv.drawPath(sh, _st((255, 210, 55), al, 5.5))
-    cv.drawRect(skia.Rect.MakeXYWH(-42, -24, 84, 34), PR.P((255, 210, 55), al))
-    _cstr(cv, "FBI", 0, 4, _font("Fredoka", 700, 32), (14, 28, 64), al, shadow=False, outline_w=0)
-    cv.restore()
+    import ggt_cinema_skills as CS
+    im = CS.logo_card_sticker("fbi_seal.png", 136, 136, pad=8, circle=True)
+    SA.draw_img(cv, im, float(cx), float(cy), scale=float(scale), al=al)

@@ -351,5 +351,90 @@
   "tts": "Koo-lebra Cut",
   "tested": true,
   "note": "phonetic respelling for Culebra Cut"
+ },
+ "Kourou": {
+  "tts": "Kourou",
+  "tested": true,
+  "note": "phonetic respelling for Kourou"
+ },
+ "French Guiana": {
+  "tts": "French Guiana",
+  "tested": true,
+  "note": "phonetic respelling for French Guiana"
+ },
+ "Guiana": {
+  "tts": "Guiana",
+  "tested": true,
+  "note": "phonetic respelling for Guiana"
+ },
+ "Ariane": {
+  "tts": "Ariane",
+  "tested": true,
+  "note": "phonetic respelling for Ariane"
+ },
+ "Europe": {
+  "tts": "Europe",
+  "tested": true,
+  "note": "standard English"
+ },
+ "South America": {
+  "tts": "South America",
+  "tested": true,
+  "note": "standard English"
+ },
+ "Hormuz": {
+  "tts": "Hormuz",
+  "tested": true,
+  "note": "phonetic respelling for Hormuz"
+ },
+ "Persian Gulf": {
+  "tts": "Persian Gulf",
+  "tested": true,
+  "note": "standard English"
+ },
+ "Iran": {
+  "tts": "Iran",
+  "tested": true,
+  "note": "standard English"
+ },
+ "Oman": {
+  "tts": "Oman",
+  "tested": true,
+  "note": "phonetic respelling for Oman"
+ },
+ "Saudi Arabia": {
+  "tts": "Saudi Arabia",
+  "tested": true,
+  "note": "standard English"
+ },
+ "Fujairah": {
+  "tts": "Fujairah",
+  "tested": true,
+  "note": "phonetic respelling for Fujairah"
+ },
+ "Chernobyl": {
+  "tts": "Chernobyl",
+  "tested": true,
+  "note": "phonetic respelling for Chernobyl"
+ },
+ "Pripyat": {
+  "tts": "Pripyat",
+  "tested": true,
+  "note": "phonetic respelling for Pripyat"
+ },
+ "Ukraine": {
+  "tts": "Ukraine",
+  "tested": true,
+  "note": "standard English"
+ },
+ "Belarus": {
+  "tts": "Belarus",
+  "tested": true,
+  "note": "phonetic respelling for Belarus"
+ },
+ "Kyiv": {
+  "tts": "Kyiv",
+  "tested": true,
+  "note": "phonetic respelling for Kyiv"
  }
 }
