@@ -176,6 +176,22 @@
    "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
    "rule": "Never re-voice a finished episode unless asked: the TTS stage is non-destructive (--force tts backs up).",
    "enforcement": "actor:flipcut.st_tts"
+  },
+  {
+   "id": "L021",
+   "date": "2026-10-29",
+   "ref": "t682u",
+   "quote": "로켓이라면서 화물선이 지나고 있는데?",
+   "rule": "VO nouns must match on-screen visuals: when the narration names a concrete thing (rocket, stage, ship, storm, telescope, Europe, Kourou, equator) that thing must be visible in the same beat (word -0.3 s .. +0.4 s); declare coverage via actor 'shows'",
+   "enforcement": "preflight:vo-noun-match"
+  },
+  {
+   "id": "L022",
+   "date": "2026-10-29",
+   "ref": "t682u",
+   "quote": "물결도 그렇고 화물선도 아직 약해",
+   "rule": "Hero 3D assets must be photoreal, not low-poly toy: textured heroes (ships, wakes, sea plates) need real surface detail (weathering, AO, shadows, foam); flat-fill share must stay <= 0.10",
+   "enforcement": "preflight:hero-photoreal"
   }
  ]
 }

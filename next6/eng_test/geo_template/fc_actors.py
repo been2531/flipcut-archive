@@ -71,6 +71,7 @@ class ShipVoyageFX(FCActor):
       ribbon     dict(back=0.40, gap=0.045, width=40.0, a=0.55)  FBM foam trail behind the ship
       card       dict(file, w, h, pad, x, y, rot=-2.5, k=1.3) logo_card_sticker (screen px)
       count      dict(value, fmt="{val:,} km", at=(lon,lat), delay=0.12, fade=0.30, ramp=0.45, size=62, col, outline=12.0, bob_k=0.5)"""
+    shows = {"ship"}
     z = 19; vehicle = True
     def __init__(s, t0, t1, route, dur=3.55, ph0=0.10, span=0.85, ribbon=None, card=None, count=None, ship_scale=1.0, **kw):
         kw.setdefault("bob", (4.0, 2.8)); super().__init__(t0, t1, **kw)
@@ -216,6 +217,7 @@ class LaunchSequenceFX(FCActor):
     progressive exhaust trail, optional spent booster tumbling to sea with FBM splash rings, pill label.
       track, dur=7.2, trail=dict(lag=0.16, col=(255,175,50), core=6.0, glow=22.0, a=0.85), rocket_scale=1.0
       booster=dict(at=1.4, fall=1.2, pos=0.48, drift=(95,85), spin=220.0, splash_n=2, splash_r=(16,42), splash_a=0.88, splash_spin=35.0) | None"""
+    shows = {"rocket", "stage"}
     z = 22; vehicle = True; phenomenon = True
     def __init__(s, t0, t1, track, dur=7.2, trail=None, rocket_scale=1.0, booster=None, **kw):
         kw.setdefault("fo", 0.20); kw.setdefault("bob", (4.5, 3.2)); super().__init__(t0, t1, **kw)
@@ -367,19 +369,91 @@ def _pchip(keys):
     ks = sorted(keys); f = PchipInterpolator([k[0] for k in ks], [k[1] for k in ks], extrapolate=False)
     return lambda x: float(f(min(max(x, ks[0][0]), ks[-1][0])))
 
+
+# ---------------------------------------------------------------- photoreal hero water (lesson L022, t682u): photo plates + live displacement
+_PH = {}
+def photo_img(f):
+    """hero_lib photo / matte -> skia.Image (cached)."""
+    if f not in _PH:
+        from PIL import Image as _I
+        a = np.asarray(_I.open(HR._path(f)).convert("RGBA")).copy()
+        _PH[f] = skia.Image.fromarray(a, colorType=skia.kRGBA_8888_ColorType)
+    return _PH[f]
+def _noise_field(n=256, seed=9):
+    """tileable smooth vector noise (RG, 128 = no shift) for skia DisplacementMap, cached; returned twice-tiled for scrolling."""
+    k = ("nf", n, seed)
+    if k not in _PH:
+        rng = np.random.default_rng(seed); fx = np.fft.fftfreq(n)[None, :]; fy = np.fft.fftfreq(n)[:, None]; kk = np.sqrt(fx ** 2 + fy ** 2) + 1e-4
+        ch = []
+        for _ in range(2):
+            sp = (kk ** -1.6) * np.exp(-(kk * n / 22.0) ** 2) * (kk * n > 1.5)
+            h = np.real(np.fft.ifft2(sp * (rng.normal(size=(n, n)) + 1j * rng.normal(size=(n, n))))); h = h / (np.abs(h).max() + 1e-9)
+            ch.append(np.clip(128 + 120 * h, 0, 255).astype(np.uint8))
+        arr = np.dstack([ch[0], ch[1], np.full((n, n), 128, np.uint8), np.full((n, n), 255, np.uint8)])
+        _PH[k] = np.tile(arr, (2, 2, 1))
+    return _PH[k]
+def disp_filter(t, rect, scale_px, speed=(0.0, 0.0), seed=9, n=256):
+    """animated DisplacementMap: smooth noise scrolled by speed (noise px/s) mapped onto rect (local coords)."""
+    big = _noise_field(n, seed); ox = int(t * speed[0]) % n; oy = int(t * speed[1]) % n
+    win = np.ascontiguousarray(big[oy:oy + n, ox:ox + n]); im = skia.Image.fromarray(win, colorType=skia.kRGBA_8888_ColorType)
+    src = skia.ImageFilters.Image(im, skia.Rect(0, 0, n, n), rect, skia.SamplingOptions(skia.FilterMode.kLinear))
+    return skia.ImageFilters.DisplacementMap(skia.ColorChannel.kR, skia.ColorChannel.kG, float(scale_px), src, skia.ImageFilters.Offset(0.0, 0.0))
+def refract_region(cv, cx, cy, rx, ry, ang, t, amt, speed=(0.0, -26.0)):
+    """refraction/displacement of the ALREADY DRAWN sea inside a feathered ellipse (backdrop DisplacementMap)."""
+    R = max(rx, ry) * 1.05; rect = skia.Rect(cx - R, cy - R, cx + R, cy + R)
+    bd = disp_filter(t, rect, amt, speed, seed=13); rec = skia.Canvas.SaveLayerRec(rect, None, bd, 0); cv.saveLayer(rec)   # keep bd alive
+    cv.save(); cv.translate(cx, cy); cv.rotate(ang); cv.scale(rx / max(ry, 1e-3), 1.0)
+    sh = skia.GradientShader.MakeRadial(skia.Point(0, 0), float(ry), [skia.Color4f(0, 0, 0, 1), skia.Color4f(0, 0, 0, 1), skia.Color4f(0, 0, 0, 0)], [0.0, 0.55, 1.0])
+    cv.drawPaint(skia.Paint(Shader=sh, BlendMode=skia.BlendMode.kDstIn)); cv.restore(); cv.restore()
+def _xmask(cv, x0, x1, keep_left):
+    """dstIn horizontal ramp in local coords: keep_left -> opaque left of x0 fading out by x1, else the complement."""
+    c = [skia.Color4f(0, 0, 0, 1), skia.Color4f(0, 0, 0, 0)] if keep_left else [skia.Color4f(0, 0, 0, 0), skia.Color4f(0, 0, 0, 1)]
+    sh = skia.GradientShader.MakeLinear([skia.Point(x0, 0), skia.Point(x1, 0)], c)
+    cv.drawPaint(skia.Paint(Shader=sh, BlendMode=skia.BlendMode.kDstIn))
+def photo_wake(cv, x, y, ang, L, t, al, file="wake_photoreal_matte.png", length=2.9, apex=0.53, cy=0.52, flow=0.55, boil=0.018):
+    """real aerial wake plate (Kelvin arms + turquoise propeller wash, matted, arms pinched into a bow collar) attached to a ship of
+    on-screen length L (bow +X at local x=+L/2).  Foam streams aft: two flow phases cross-faded, foam boils via animated
+    displacement; the bow part stays locked to the hull."""
+    im = photo_img(file); Ww = length * L; Hw = Ww * im.height() / im.width(); x0 = apex * L - Ww; y0 = -cy * Hw
+    dst = lambda dx: skia.Rect.MakeXYWH(x0 - dx, y0, Ww, Hw); samp = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)
+    cv.save(); cv.translate(float(x), float(y)); cv.rotate(float(ang))
+    lay = skia.Rect.MakeXYWH(x0 - 0.1 * Ww, y0, Ww * 1.2, Hw)
+    D = 0.045 * Ww; ph = (t * flow) % 1.0
+    lp = skia.Paint(ImageFilter=disp_filter(t, lay, boil * L, speed=(-38.0, 6.0), seed=21)); cv.saveLayer(lay, lp)
+    for q in (ph, (ph + 0.5) % 1.0):
+        w = 1.0 - abs(2.0 * q - 1.0)
+        if w > 0.01: cv.drawImageRect(im, dst(q * D), samp, skia.Paint(Alphaf=float(al * w)))
+    _xmask(cv, -0.05 * L, 0.30 * L, True); cv.restore()
+    cv.saveLayer(lay, None); cv.drawImageRect(im, dst(0.0), samp, skia.Paint(Alphaf=float(al))); _xmask(cv, -0.05 * L, 0.30 * L, False); cv.restore()
+    cv.restore()
+
 class HeroShipFX(ShipVoyageFX):
     """ShipVoyageFX at hero scale (lesson L012): the 3D container ship is drawn from the full-res hero_lib asset at
     size_for(view, size) px (>=300 px in the close-up), the camera can lock onto geo_at(t) (HeroTrackCam), the Kelvin V
     pushes real sea pixels harder (wake_k) and the FBM foam ribbon scales with the hull.
       prog  [(t_rel, route_u), ...] PCHIP-smoothed progress (slow in the close-up, fast during the pull-back)
       size  dict(close_px=420, wide_px=150, k_close=40, k_wide=3000)      wake_k 2.0"""
+    shows = {"ship"}
     hero_kind = "ship"; hero_min = 300.0
-    def __init__(s, t0, t1, route, prog=None, size=None, wake_k=2.0, file="cargo_ship_3d_topdown.png", **kw):
+    def __init__(s, t0, t1, route, prog=None, size=None, wake_k=2.0, file="cargo_ship_3d_topdown.png", wake_photo=None, refract=0.03, deck_glow=None, **kw):
         super().__init__(t0, t1, route, **kw)
+        s.deck_glow = deck_glow   # dict(t abs s, u0,u1 cargo span along hull 0=stern 1=bow, w hull-width frac, col, dur): highlight the cargo on the VO word
+        s.wake_photo = wake_photo; s.refract = refract   # wake_photo: dict(file, length, flow, boil) -> photoreal plate instead of the procedural V
         s.prog = _pchip(prog) if prog else (lambda x: clamp(s.ph0 + s.span * x / s.dur))
         s.size = size or dict(close_px=420.0, wide_px=150.0, k_close=40.0, k_wide=3000.0); s.wake_k = wake_k; s.file = file
     def geo_at(s, t): return HR.geo_along(s.path, s.prog(t - s.t0))
     def hero_px(s, view, t): return HR.size_for(view, s.size)
+    def _deck_glow(s, cv, x, y, ang, Lpx, t, al):
+        g = s.deck_glow; dt = t - g.get("t", 0.0); dur = g.get("dur", 1.3)
+        if dt < -0.15 or dt > dur: return
+        e = clamp((dt + 0.15) / 0.25) * (1.0 - clamp((dt - 0.35) / (dur - 0.35))) * (0.85 + 0.15 * math.sin(dt * 14.0))
+        u0, u1 = g.get("u0", 0.38), g.get("u1", 0.88); w = g.get("w", 0.13) * Lpx; L = (u1 - u0) * Lpx; cx = ((u0 + u1) / 2 - 0.5) * Lpx
+        im = _glow_img(); p = skia.Paint(AntiAlias=True); p.setAlphaf(float(min(1.0, al * e * g.get("a", 0.75))))
+        p.setColorFilter(skia.ColorFilters.Blend(skia.Color(*g.get("col", (255, 226, 140))), skia.BlendMode.kSrcIn)); p.setBlendMode(skia.BlendMode.kScreen)
+        cv.save(); cv.translate(x, y); cv.rotate(ang)
+        for k, (sl, sw) in enumerate(((1.25, 2.6), (1.05, 1.5))):
+            cv.drawImageRect(im, skia.Rect.MakeXYWH(cx - sl * L / 2, -sw * w / 2, sl * L, sw * w), skia.SamplingOptions(skia.FilterMode.kLinear), p)
+        cv.restore()
     def qc_anchor(s, view, t): lon, lat, _ = s.geo_at(t); return _sc(view, (lon, lat))
     def draw(s, cv, view, t):
         al = s.env(t)
@@ -390,9 +464,16 @@ class HeroShipFX(ShipVoyageFX):
         pa = screen_path(view, s.path); pm = skia.PathMeasure(pa, False); L_p = pm.getLength()
         if L_p > 10:
             rb = s.ribbon; back = min(rb["back"], 4.5 * Lpx / L_p); gap = 0.35 * Lpx / L_p
-            CS.draw_ocean_wake_ribbon(cv, pa, max(0.0, u - back), max(0.0, u - gap), t, width=max(rb["width"], 0.62 * Lpx), al=rb["a"] * al)
+            if not s.wake_photo: CS.draw_ocean_wake_ribbon(cv, pa, max(0.0, u - back), max(0.0, u - gap), t, width=max(rb["width"], 0.62 * Lpx), al=rb["a"] * al)
             pt = pm.getPosTan(float(L_p * u))
-            if pt:
+            if pt and s.wake_photo:
+                pos, tan = pt; x, y = float(pos.x()), float(pos.y()); ang = math.degrees(math.atan2(tan.y(), tan.x())); a_ = math.radians(ang)
+                if s.refract:   # sea pixels around hull + wake refracted / pushed (backdrop displacement of the drawn sea)
+                    refract_region(cv, x - math.cos(a_) * 0.9 * Lpx, y - math.sin(a_) * 0.9 * Lpx, 1.9 * Lpx, 0.55 * Lpx, ang, t, s.refract * Lpx)
+                wp = dict(s.wake_photo); photo_wake(cv, x, y, ang, Lpx, t, al, **wp)
+                HR.sprite(cv, s.file, x, y, Lpx, ang, al, shadow=(Lpx * 0.022, Lpx * 0.034, Lpx * 0.022, 0.62))
+                if s.deck_glow: s._deck_glow(cv, x, y, ang, Lpx, t, al)
+            elif pt:
                 pos, tan = pt; x, y = float(pos.x()), float(pos.y()); ang = math.degrees(math.atan2(tan.y(), tan.x()))
                 CS.draw_cargo_ship_topdown(cv, x, y, ang, t, scale=Lpx / 150.0, al=al, wake=True, wake_k=s.wake_k, hull=False)
                 HR.sprite(cv, s.file, x, y, Lpx, ang, al, shadow=(Lpx * 0.018, Lpx * 0.026, Lpx * 0.01, 0.5))
@@ -408,6 +489,7 @@ def geo_dashed(cv, geo_path, col, a, w, dash, phase):
     """flowing dashed geo spline (ground tracks, azimuth rays): a map line, not vehicle art."""
     pd = CS._st(col, a, w); pd.setPathEffect(skia.DashPathEffect.Make(list(dash), phase)); cv.drawPath(geo_path, pd)
 class HeroLaunchFX(FCActor):
+    shows = {"rocket", "stage", "telescope"}
     """Full Ariane launch at hero scale (lessons L012/L013): FBM pad flash + billowing smoke, 3D rocket (hero_lib sprites)
     climbing `track` over the sea with Mach-diamond plume and exhaust trail, dashed ground-track ahead, twin SRB separation
     (clean offset-shadow boosters tumbling down to FBM foam splashes in the ocean), fairing separation and a 3D payload
@@ -515,6 +597,7 @@ class HurricaneBeltFX(FCActor):
     """Atlantic hurricane belt: animated multi-layer FBM cyclones (weather_fx.TyphoonSpiralFX) drifting west through a
     lat band, plus a highlighted SAFE band below.  storms=[dict(track=[(lon,lat)..], r_km, seed, t0=0, t1=dur)]
       belt=dict(lat=(10,25), lon=(-75,-15), col=(255,90,60))   safe=dict(lat=(1.5,8.5), lon=(-62,-38), col=(45,245,175))"""
+    shows = {"storm"}
     z = 20; phenomenon = True; vehicle = True; wake = True; weather_realistic = True
     _LAY = {}
     def __init__(s, t0, t1, storms, belt=None, safe=None, **kw):
@@ -584,9 +667,10 @@ class SeaSurfaceFX(FCActor):
     moving sea, not a flat colour.  Fades with zoom: full below k_full km view width, gone above k_max.
       tile_km=22, a=0.75, layers=2 (crossing swells drifting at drift_kmps)"""
     z = 3; key = False
-    def __init__(s, t0, t1, tile_km=22.0, a=0.75, k_full=150.0, k_max=600.0, drift_kmps=(0.9, -0.5), seed=5, **kw):
+    def __init__(s, t0, t1, tile_km=22.0, a=0.75, k_full=150.0, k_max=600.0, drift_kmps=(0.9, -0.5), seed=5, photo=None, glint=None, **kw):
         kw.setdefault("fi", 0.3); kw.setdefault("fo", 0.3); super().__init__(t0, t1, **kw)
         s.tile_km = tile_km; s.a = a; s.k_full = k_full; s.k_max = k_max; s.drift = drift_kmps; s.seed = seed
+        s.photo = photo; s.glint = glint   # photo: real aerial ocean plate (mirror-tiled, geo-anchored); glint: dict(file, x, y, r, a) sun glint
     def draw(s, cv, view, t):
         al = s.env(t)
         if not al: return
@@ -601,6 +685,7 @@ class SeaSurfaceFX(FCActor):
         if sea.max() == 0: return
         mimg = skia.Image.fromarray(np.dstack([sea, sea, sea, sea]), colorType=skia.kRGBA_8888_ColorType)
         ox, oy = M.to_screen(view, -40.0, 20.0)                               # fixed geo origin -> texture scrolls with the camera
+        if s.photo: return s._draw_photo(cv, view, t, al, ppk, ox, oy, mimg)
         lp = skia.Paint(BlendMode=skia.BlendMode.kOverlay, Alphaf=min(1.0, s.a * al))
         cv.saveLayer(skia.Rect(0, 0, W, H), lp)
         for i, (sc, rot, dk) in enumerate(((1.0, 0.0, s.drift), (0.57, 23.0, (-s.drift[1] * 0.8, s.drift[0] * 0.6)))):
@@ -614,4 +699,50 @@ class SeaSurfaceFX(FCActor):
         mp = skia.Paint(BlendMode=skia.BlendMode.kDstIn)
         cv.drawImageRect(mimg, skia.Rect(0, 0, W, H), skia.SamplingOptions(skia.FilterMode.kLinear), mp)
         cv.restore()
+def _sea_photo(s, cv, view, t, al, ppk, ox, oy, mimg):
+    """real aerial ocean plate: base swell (geo-anchored, mirror-tiled) + a second slower swell layer drifting across it (the sea
+    moves even when the camera holds) + sun glint sparkles through a screen-fixed glint lobe (glint is view-dependent)."""
+    samp = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)
+    def sh(f, tile_km, rot, dx, dy):
+        im = photo_img(f); tp = tile_km * ppk; mx = skia.Matrix(); mx.setScale(tp / im.width(), tp / im.width()); mx.postRotate(rot)
+        mx.postTranslate(ox + dx * ppk, oy + dy * ppk); return im.makeShader(skia.TileMode.kMirror, skia.TileMode.kMirror, samp, mx)
+    cv.saveLayer(skia.Rect(0, 0, W, H), skia.Paint(Alphaf=min(1.0, s.a * al)))
+    cv.drawPaint(skia.Paint(Shader=sh(s.photo, s.tile_km, 0.0, 0.0, 0.0)))
+    cv.drawPaint(skia.Paint(Shader=sh(s.photo, s.tile_km * 0.71, 31.0, s.drift[0] * t, s.drift[1] * t), Alphaf=0.38))
+    g = s.glint
+    if g:
+        cv.saveLayer(skia.Rect(0, 0, W, H), skia.Paint(BlendMode=skia.BlendMode.kScreen, Alphaf=g.get("a", 0.9)))
+        cv.drawPaint(skia.Paint(Shader=sh(g["file"], s.tile_km * 0.5, 0.0, 0.3 * t, 0.0)))
+        lobe = skia.GradientShader.MakeRadial(skia.Point(g.get("x", 0.78) * W, g.get("y", 0.25) * H), g.get("r", 0.75) * W,
+                                              [skia.Color4f(0, 0, 0, 1), skia.Color4f(0, 0, 0, 0.35), skia.Color4f(0, 0, 0, 0)], [0.0, 0.5, 1.0])
+        cv.drawPaint(skia.Paint(Shader=lobe, BlendMode=skia.BlendMode.kDstIn)); cv.restore()
+    cv.drawImageRect(mimg, skia.Rect(0, 0, W, H), skia.SamplingOptions(skia.FilterMode.kLinear), skia.Paint(BlendMode=skia.BlendMode.kDstIn))
+    cv.restore()
+SeaSurfaceFX._draw_photo = _sea_photo
 REGISTRY["SeaSurfaceFX"] = SeaSurfaceFX
+
+class FallingStagesFX(FCActor):
+    """spent rocket stages (3D booster sprite) tumbling down onto map points, landing with an FBM smoke burst + hot glow
+    (illustrates "would drop rocket stages over cities").  drops=[dict(at=(lon,lat), delay, px=150, spin=1)], fall=1.0 s"""
+    z = 21; phenomenon = True; vehicle = True; wake = True; shows = {"stage", "rocket"}
+    def __init__(s, t0, t1, drops, fall=1.0, file="ariane_booster_3d_clean.png", **kw):
+        kw.setdefault("bob", (3.0, 2.6)); super().__init__(t0, t1, **kw)
+        s.drops = drops; s.fall = fall; s.file = file; s.path = [tuple(d["at"]) for d in drops]
+    def draw(s, cv, view, t):
+        al = s.env(t)
+        if not al: return
+        dt = t - s.t0
+        for i, d in enumerate(s.drops):
+            q = (dt - d.get("delay", 0.0)) / s.fall
+            if q <= 0: continue
+            x, y = _sc(view, d["at"]); px = d.get("px", 150.0); f = min(1.0, q)
+            hy = (1.0 - GS._ee(f) ** 1.6) * 260.0; hx = (1.0 - f) * 90.0 * d.get("spin", 1)
+            if q < 1.0:
+                smoke(cv, x - hx + 0.3 * px, y - hy - 0.25 * px, 0.22 * px, t + i, al * 0.6 * (1 - f))
+                HR.sprite(cv, s.file, x - hx, y - hy, px * (1.25 - 0.35 * f), 70.0 + d.get("spin", 1) * 260.0 * f, al, shadow=(6, 9, 3, 0.4))
+            else:
+                k = min(1.0, (q - 1.0) * s.fall / 0.6)
+                glow_dot(cv, x, y, px * (0.45 + 0.5 * k), (255, 120, 60), al * (1.0 - 0.5 * k))
+                smoke(cv, x, y - 0.12 * px * k, px * (0.35 + 0.45 * k), t + i, al * 0.85)
+                HR.sprite(cv, s.file, x + 0.08 * px, y + 0.04 * px, px * 0.9, 70.0 + d.get("spin", 1) * 260.0, al * 0.9, shadow=(6, 9, 3, 0.4))
+REGISTRY["FallingStagesFX"] = FallingStagesFX

@@ -148,3 +148,19 @@ Old `.bak_*` copies from geo_template were moved (not deleted) to `geo_template/
 | thumb / qc close-ups / meta / package / cleanup | manual | < 1.2 s total, automatic |
 | **whole build** | ≈ 108 s + manual steps | **75.7 s cold · 18.1 s incremental · 4.6 s no-op** |
 Per-frame CPU 0.137 s → 0.096 s (draw_base 49 → 42 ms, post 30 → ~8 ms).
+
+## t682u additions (VO-noun sync + photoreal ship/sea)
+- `fc_actors.HeroShipFX(wake_photo=dict(file,length,flow,boil), refract=0.03, deck_glow=dict(t,u0,u1,w,dur,a))`: photoreal sprite +
+  photo wake plate (`photo_wake`: two flow-phase copies + boil DisplacementMap, bow copy static) + backdrop refraction of the sea
+  (`refract_region`, SaveLayerRec backdrop DisplacementMap - keep the filter object referenced until restore or skia segfaults) +
+  soft drop shadow; `deck_glow` highlights the cargo span on a VO word.  HERO_LIB: `ship_rocket_photoreal_3d`, `ship_wake_photoreal`.
+- `SeaSurfaceFX(photo="ocean_photo_flat.jpg", glint=dict(file,x,y,r,a))`: mirror-tiled photo ocean + rotated drifting 2nd layer +
+  screen-fixed sun-glint lobe, land-masked.  HERO_LIB: `ocean_photo_surface`.
+- `FallingStagesFX(drops=[{at,delay,px,spin}], fall)`: spent booster sprites tumble onto map points, land with glow + FBM smoke.
+- `shows`: every actor has a class-level noun set (HeroLaunchFX rocket/stage/telescope, HeroShipFX ship, HurricaneBeltFX storm,
+  FallingStagesFX stage/rocket); spec entries add more with top-level `"shows": [...]`; CountryLabel text counts automatically.
+- preflight `[vo-noun-match]` (L021): each key VO noun (rocket/ariane, stage/booster, ship/voyage/cargo, satellite, storm/hurricane,
+  telescope/webb, europe, kourou/spaceport/pad, equator) needs an actor showing it within word-0.3..+0.4 s, else FAIL.
+  Adjectives ("equatorial") are intentionally not checked.  Report in qc/preflight.json `vo_noun_match`.
+- preflight `[hero-photoreal]` (L022): flat-fill share (5x5 luma std<1.5) of textured hero files (HeroShipFX sprite, wake plate)
+  must be <= 0.10 (old toy ship 0.19, photoreal ship 0.02); smooth sprites (rockets) are report-only.  `ship_container_3d` deprecated.

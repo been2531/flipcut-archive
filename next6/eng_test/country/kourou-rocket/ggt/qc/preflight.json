@@ -10,16 +10,16 @@
  "camera": {
   "longest_still_s": 6.37,
   "still_end_t": 42.03,
-  "moving_frac": 0.393,
-  "closest_km": 40.5,
+  "moving_frac": 0.394,
+  "closest_km": 31.0,
   "widest_km": 11860.0,
-  "max_zoom_v": 7.24,
+  "max_zoom_v": 7.21,
   "loop_view_diff": [
    0.0,
    0.0,
    0.0
   ],
-  "layer_gaps": 110,
+  "layer_gaps": 114,
   "gap_t": [
    [
     "kourou7_hr",
@@ -87,7 +87,8 @@
   "EquatorSpeedPins#speed_pins": 300.0,
   "ArianeLaunchFX#ariane_launch": 460.0,
   "JWSTOrbitFX#jwst_orbit": 420.0,
-  "EquatorialSafeZoneFX#eq_safe": 700.0
+  "EquatorialSafeZoneFX#eq_safe": 700.0,
+  "StageDropFX#stage_drop": 180.0
  },
  "empty_beat": {
   "longest_s": 0,
@@ -102,8 +103,8 @@
  "layout": {
   "frames": 420,
   "layout_flags": 0,
-  "icon_share": 0.721,
-  "icon_secs": "xxxxxx.....xxxxxxxxxxxxxxxxxxxxxxxxx.......",
+  "icon_share": 0.814,
+  "icon_secs": "xxxxxx.xxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......",
   "groups_per_10s": [
    0,
    0,
@@ -133,6 +134,16 @@
     "Kourou",
     35.54,
     40.31
+   ],
+   [
+    "EUROPE",
+    6.57,
+    10.65
+   ],
+   [
+    "EUROPE",
+    27.62,
+    28.61
    ]
   ]
  },
@@ -141,7 +152,7 @@
   "TransatlanticShipFX#atl_ship": {
    "kind": "ship",
    "min_px": 300.0,
-   "max_px": 430,
+   "max_px": 891,
    "secs_ok": 1.8
   },
   "ArianeLaunchFX#ariane_launch": {
@@ -157,6 +168,197 @@
   "worst": null
  },
  "static_elements": {},
+ "vo_noun_match": [
+  [
+   0.32,
+   "europe",
+   "europe",
+   [
+    "CountryLabel#"
+   ]
+  ],
+  [
+   0.55,
+   "ship",
+   "ship",
+   [
+    "TransatlanticShipFX#atl_ship"
+   ]
+  ],
+  [
+   1.96,
+   "rockets",
+   "rocket",
+   [
+    "TransatlanticShipFX#atl_ship"
+   ]
+  ],
+  [
+   6.65,
+   "europe",
+   "europe",
+   [
+    "StateFillFX#eu_red",
+    "CountryLabel#"
+   ]
+  ],
+  [
+   7.59,
+   "rocket",
+   "rocket",
+   [
+    "StageDropFX#stage_drop"
+   ]
+  ],
+  [
+   7.86,
+   "stages",
+   "stage",
+   [
+    "StageDropFX#stage_drop"
+   ]
+  ],
+  [
+   12.97,
+   "kourou",
+   "kourou",
+   [
+    "HeroFocus#kourou_hero",
+    "CountryLabel#"
+   ]
+  ],
+  [
+   13.28,
+   "spaceport",
+   "kourou",
+   [
+    "HeroFocus#kourou_hero",
+    "CountryLabel#"
+   ]
+  ],
+  [
+   17.64,
+   "equator",
+   "equator",
+   [
+    "EquatorialSpinFX#eq_spin"
+   ]
+  ],
+  [
+   22.8,
+   "ariane",
+   "rocket",
+   [
+    "ArianeLaunchFX#ariane_launch"
+   ]
+  ],
+  [
+   23.46,
+   "rocket",
+   "rocket",
+   [
+    "ArianeLaunchFX#ariane_launch"
+   ]
+  ],
+  [
+   25.18,
+   "stages",
+   "stage",
+   [
+    "ArianeLaunchFX#ariane_launch"
+   ]
+  ],
+  [
+   27.21,
+   "pad",
+   "kourou",
+   [
+    "HeroFocus#pad_hero"
+   ]
+  ],
+  [
+   27.87,
+   "europe",
+   "europe",
+   [
+    "CountryLabel#"
+   ]
+  ],
+  [
+   28.86,
+   "webb",
+   "telescope",
+   [
+    "ArianeLaunchFX#ariane_launch",
+    "JWSTOrbitFX#jwst_orbit"
+   ]
+  ],
+  [
+   29.35,
+   "telescope",
+   "telescope",
+   [
+    "ArianeLaunchFX#ariane_launch",
+    "JWSTOrbitFX#jwst_orbit"
+   ]
+  ],
+  [
+   32.12,
+   "hurricane",
+   "storm",
+   [
+    "EquatorialSafeZoneFX#eq_safe"
+   ]
+  ],
+  [
+   33.73,
+   "pad",
+   "kourou",
+   [
+    "HeroFocus#kourou_safe"
+   ]
+  ],
+  [
+   34.8,
+   "storms",
+   "storm",
+   [
+    "EquatorialSafeZoneFX#eq_safe",
+    "BigNum#"
+   ]
+  ],
+  [
+   36.52,
+   "voyage",
+   "ship",
+   [
+    "KourouPayoffFX#kourou_payoff"
+   ]
+  ],
+  [
+   38.78,
+   "europe's",
+   "europe",
+   [
+    "CountryLabel#",
+    "KourouPayoffFX#kourou_payoff"
+   ]
+  ]
+ ],
+ "hero_photoreal": {
+  "ship_rocket_photoreal_3d.png": [
+   0.019,
+   true
+  ],
+  "wake_photoreal_matte.png": [
+   0.002,
+   true
+  ],
+  "ariane_booster_3d_clean.png": [
+   0.383,
+   false
+  ]
+ },
  "ending_endpoints_out": [],
  "icon_words": [],
  "icon_families": [],
@@ -181,7 +383,7 @@
  },
  "spec": "/workspace/next6/eng_test/country/kourou-rocket/ggt/episode.json",
  "font_floor": {
-  "min_px": 42,
+  "min_px": 40,
   "below_36px": []
  },
  "polygon_box_fails": [],
@@ -223,21 +425,23 @@
  "box_occlusion_fails": [],
  "camera_pan_zoom_box_fails": [],
  "semantics": {
-  "declared": 7,
+  "declared": 9,
   "kinds": {
-   "badge": 0,
    "prop": 0,
+   "number": 3,
    "graphic": 0,
-   "label": 4,
-   "number": 3
+   "label": 6,
+   "badge": 0
   }
  },
  "stills": {
   "times": [
    0.0,
    2.72,
+   7.09,
    8.47,
    13.43,
+   28.14,
    36.06,
    36.31,
    37.81,
@@ -245,15 +449,17 @@
   ],
   "map_sat": [
    1.0,
-   0.459,
-   0.4,
+   0.631,
+   0.396,
+   0.388,
    0.647,
+   0.592,
    0.549,
    0.549,
    0.557,
    0.553
   ],
-  "sat_median": 0.551,
+  "sat_median": 0.555,
   "loop_still_mad": 0.0,
   "sheet": "/workspace/next6/eng_test/country/kourou-rocket/ggt/qc/preflight_stills.jpg",
   "sheet_12up": "/workspace/next6/eng_test/country/kourou-rocket/ggt/qc/kourou-rocket_42s_sheet.jpg",
@@ -289,7 +495,9 @@
    "L011:land-only",
    "L012:hero-size",
    "L014:icon-share",
-   "L015:flat-vector"
+   "L015:flat-vector",
+   "L021:vo-noun-match",
+   "L022:hero-photoreal"
   ],
   "review_or_actor": [
    "L013:actor:fc_actors.HeroShipFX/HeroLaunchFX/SpeedPinsFX/HurricaneBeltFX/SeaSurfaceFX",

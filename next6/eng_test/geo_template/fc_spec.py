@@ -95,6 +95,7 @@ def load(ep_file, spec_path=None):
             cls = aliases[key]
         args = [R(x) for x in e.get("args", [])]; kw = {k: R(v) for k, v in e.get("kw", {}).items()}
         A.append(cls(T(e["t0"]), T(e["t1"]), *args, **kw))
+        if e.get("shows"): A[-1].shows = set(getattr(A[-1], "shows", set())) | {str(x).lower() for x in e["shows"]}   # [vo-noun-match] coverage
     # ---- hero tracking shots (lesson L012: hero close-up then pull-back)
     shots = []
     for sh in cs.get("track", []):

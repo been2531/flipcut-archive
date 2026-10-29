@@ -527,6 +527,52 @@ for _fr in frames:
     for _k in list(_st_prev):
         if _k not in _seen: _st_prev.pop(_k); _st_run.pop(_k, None)
 R["static_elements"] = {k: round(v, 1) for k, v in _st_fail.items()}
+# (L021) [vo-noun-match] when the VO names a concrete thing, that thing must be on screen (t682u "로켓이라면서 화물선이 지나고 있는데?"):
+#        every key noun in the TTS word timings must be covered by an actor active from 0.3 s before the word to 0.4 s after it whose
+#        `shows` set (class default, or spec "shows": [...]) or label text contains the canonical noun.  Adjectives ("equatorial") and
+#        abstract nouns are not checked.
+_NOUNS = {"rocket": ("rocket", "rockets", "ariane"), "stage": ("stage", "stages", "booster", "boosters"), "ship": ("ship", "ships", "voyage", "cargo"),
+          "satellite": ("satellite", "satellites"), "storm": ("storm", "storms", "hurricane", "hurricanes", "cyclone", "typhoon"),
+          "telescope": ("telescope", "webb"), "europe": ("europe", "europe's"), "kourou": ("kourou", "spaceport", "pad"), "equator": ("equator",)}
+_n_of = {w: k for k, ws in _NOUNS.items() for w in ws}
+def _shows(a):
+    sh = set(getattr(a, "shows", set()) or set())
+    for tx in (getattr(a, "txt", None), (getattr(a, "label", None) or {}).get("text") if isinstance(getattr(a, "label", None), dict) else None):
+        if isinstance(tx, str):
+            for w in _re2.findall(r"[a-z']+", tx.lower()):
+                if w in _n_of: sh.add(_n_of[w])
+    return sh
+_vo_rep = []; _vo_fail = []
+for _k in TL.order:
+    for _w in TL.words[_k]:
+        _wd = _re2.sub(r"[^a-z']", "", str(_w[2]).lower())
+        if _wd not in _n_of: continue
+        _n = _n_of[_wd]; _ws, _we = TL.a(_k) + _w[0], TL.a(_k) + _w[1]
+        _cov = [f"{cls(a)}#{getattr(a, 'tag', '') or ''}" for a in A if _n in _shows(a) and a.t0 <= _we + 0.4 and a.t1 >= _ws - 0.3]
+        _vo_rep.append((round(_ws, 2), _wd, _n, _cov[:2]))
+        if not _cov: _vo_fail.append(f"{_wd}@{_ws:.2f}s")
+R["vo_noun_match"] = _vo_rep
+# (L022) [hero-photoreal] hero 3D textures must carry real surface detail, not low-poly toy flat fills (t682u "화물선도 아직 약해").
+#        metric = share of opaque pixels whose 5x5 luminance std < 1.5 (flat fill).  Textured surfaces (ships, wakes, sea plates)
+#        FAIL above 0.10 (old toy cargo_ship_3d_topdown = 0.19, photoreal ship = 0.02); smooth-bodied sprites (rockets) are report-only.
+def _flat_frac(fn):
+    import numpy as _np
+    from PIL import Image as _Im
+    from scipy.ndimage import uniform_filter as _uf
+    a = _np.asarray(_Im.open(_HR._path(fn)).convert("RGBA")).astype(float); m = a[..., 3] > 200
+    g = a[..., :3].mean(-1); mu = _uf(g, 5); sd = _np.sqrt(_np.maximum(_uf(g * g, 5) - mu * mu, 0))
+    return float((sd[m] < 1.5).mean()) if m.any() else 0.0
+_pr = {}
+for a in A:
+    if getattr(a, "kind", "") == "region" and not hasattr(a, "file"): pass
+    for fn, textured in ((getattr(a, "file", None), any(c.__name__ == "HeroShipFX" for c in type(a).__mro__)), ((getattr(a, "wake_photo", None) or {}).get("file"), True)):
+        if isinstance(fn, str) and fn.endswith(".png") and fn not in _pr:
+            try: _pr[fn] = (round(_flat_frac(fn), 3), textured)
+            except Exception as _e: _pr[fn] = (None, textured)
+R["hero_photoreal"] = _pr
+_pf = [f"{k}={v[0]}" for k, v in _pr.items() if v[1] and v[0] is not None and v[0] > 0.10]
+if _pf: fail("hero-photoreal", f"[hero-photoreal] toy-looking hero texture (flat-fill > 0.10): {_pf} - use a photoreal sprite (lesson L022)")
+if _vo_fail: fail("vo-noun", f"[vo-noun-match] VO names something not on screen: {_vo_fail} - show it in that beat or declare \"shows\" on the actor that does (lesson L021)")
 # (L010b) [ending-endpoints] the ending must show both ends of the story (t678u "Europe AND Kourou clearly in frame, no empty-ocean
 #        ending"): every PayoffRoutesFX route endpoint must sit inside x 40..1040, y 80..1060 at TOT-0.1 s.
 _ee_f = []

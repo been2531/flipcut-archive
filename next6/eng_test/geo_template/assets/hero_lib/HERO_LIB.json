@@ -18,13 +18,14 @@
    },
    "min_px": 300,
    "use": "hero ship voyage; pair with camera.track close-up then pull-back",
-   "status": "candidate",
+   "status": "deprecated",
    "id": "ship_container_3d",
    "episodes": [
     "kourou-rocket"
    ],
    "preview": "previews/ship_container_3d.png",
-   "added": "2026-10-29"
+   "added": "2026-10-29",
+   "note": "low-poly toy look (flat_frac 0.19) - superseded by ship_rocket_photoreal_3d (lesson L022, t682u)"
   },
   "ship_wake_preset": {
    "type": "fx_preset",
@@ -202,6 +203,99 @@
     "kourou-rocket"
    ],
    "preview": "previews/jwst_3d.png",
+   "added": "2026-10-29"
+  },
+  "ship_rocket_photoreal_3d": {
+   "type": "3d_sprite+actor",
+   "actor": "HeroShipFX",
+   "files": [
+    "ship_rocket_photoreal_3d.png",
+    "wake_photoreal_matte.png"
+   ],
+   "params": {
+    "file": "ship_rocket_photoreal_3d.png",
+    "wake_photo": {
+     "file": "wake_photoreal_matte.png",
+     "length": 2.9,
+     "flow": 0.55,
+     "boil": 0.018
+    },
+    "refract": 0.03,
+    "size": {
+     "close_px": 900.0,
+     "wide_px": 190.0,
+     "k_close": 30.0,
+     "k_wide": 5000.0
+    },
+    "deck_glow": {
+     "u0": 0.36,
+     "u1": 0.9,
+     "w": 0.14,
+     "dur": 1.4,
+     "a": 0.8
+    }
+   },
+   "min_px": 400,
+   "use": "photoreal top-down cargo ship carrying an Ariane stage on deck (bow +X, cargo u 0.36-0.90) with photo wake + refraction; set deck_glow.t to the VO word",
+   "status": "candidate",
+   "id": "ship_rocket_photoreal_3d",
+   "episodes": [
+    "kourou-rocket"
+   ],
+   "preview": "previews/ship_rocket_photoreal_3d.png",
+   "added": "2026-10-29",
+   "flat_frac": 0.019
+  },
+  "ship_wake_photoreal": {
+   "type": "photo_matte",
+   "actor": "HeroShipFX.wake_photo / photo_wake()",
+   "files": [
+    "wake_photoreal_matte.png"
+   ],
+   "params": {
+    "length": 2.9,
+    "apex": 0.53,
+    "cy": 0.52,
+    "flow": 0.55,
+    "boil": 0.018
+   },
+   "min_px": 300,
+   "use": "bow wave + turbulent Kelvin arms + turquoise prop wash; apex at right edge, wash runs left; flow-scrolled + boil displacement",
+   "status": "candidate",
+   "id": "ship_wake_photoreal",
+   "episodes": [
+    "kourou-rocket"
+   ],
+   "preview": "previews/ship_wake_photoreal.png",
+   "added": "2026-10-29",
+   "flat_frac": 0.002
+  },
+  "ocean_photo_surface": {
+   "type": "photo_tile",
+   "actor": "SeaSurfaceFX(photo=, glint=)",
+   "files": [
+    "ocean_photo_flat.jpg",
+    "ocean_glint.png"
+   ],
+   "params": {
+    "photo": "ocean_photo_flat.jpg",
+    "glint": {
+     "file": "ocean_glint.png",
+     "x": 0.8,
+     "y": 0.22,
+     "r": 0.8,
+     "a": 0.9
+    },
+    "tile_km": 26.0
+   },
+   "min_px": 0,
+   "use": "open-ocean close-up surface: mirror-tiled swell photo + drifting 2nd layer + screen-fixed sun glint, land-masked",
+   "status": "candidate",
+   "id": "ocean_photo_surface",
+   "episodes": [
+    "kourou-rocket"
+   ],
+   "preview": "previews/ocean_photo_surface.png",
    "added": "2026-10-29"
   }
  }

@@ -1,6 +1,6 @@
 {
  "slug": "kourou-rocket",
- "version": "v17.0 restage: hero close-ups (ship/rocket), sea-first framing, globe equator pins, hurricane belt, wide EU+Kourou ending",
+ "version": "v18.0 t682u: photoreal ship carrying Ariane stage + photo wake/sea, VO-noun sync (stages drop, EUROPE labels)",
  "track": "geo",
  "country": "FRA",
  "direct_open": true,
@@ -497,15 +497,23 @@
    {
     "tag": "atl_ship",
     "t0": 0.0,
-    "t1": 3.7,
+    "t1": 3.75,
     "k": [
      [
-      0.4,
+      0.95,
+      62.0
+     ],
+     [
+      1.4,
       60.0
      ],
      [
-      2.4,
-      75.0
+      2.1,
+      31.0
+     ],
+     [
+      2.95,
+      36.0
      ]
     ],
     "rin": 0.95,
@@ -575,8 +583,22 @@
    "t1": 4.2,
    "kw": {
     "tag": "sea_ship",
-    "tile_km": 20.0,
-    "a": 0.8
+    "tile_km": 26.0,
+    "a": 0.95,
+    "photo": "ocean_photo_flat.jpg",
+    "glint": {
+     "file": "ocean_glint.png",
+     "x": 0.8,
+     "y": 0.22,
+     "r": 0.8,
+     "a": 0.9
+    },
+    "k_full": 160.0,
+    "k_max": 900.0,
+    "drift_kmps": [
+     0.35,
+     -0.2
+    ]
    }
   },
   {
@@ -669,7 +691,7 @@
   },
   {
    "beat": "L01",
-   "hero": "ship_container_3d",
+   "hero": "ship_rocket_photoreal_3d",
    "as": "TransatlanticShipFX",
    "t0": 0.0,
    "t1": "b:L01-0.15",
@@ -696,12 +718,6 @@
       1.0
      ]
     ],
-    "size": {
-     "close_px": 430.0,
-     "wide_px": 190.0,
-     "k_close": 70.0,
-     "k_wide": 5000.0
-    },
     "wake_k": 2.3,
     "count": {
      "value": 7000,
@@ -713,8 +729,45 @@
       230,
       55
      ]
+    },
+    "label": {
+     "text": "ARIANE ROCKET ON DECK",
+     "x": 540,
+     "y": 300,
+     "size": 46,
+     "fg": [
+      255,
+      255,
+      255
+     ],
+     "bg": [
+      10,
+      18,
+      34
+     ],
+     "border": [
+      255,
+      214,
+      45
+     ],
+     "delay": 1.9,
+     "until": 3.35,
+     "pad_x": 26,
+     "pad_y": 10
+    },
+    "deck_glow": {
+     "t": 1.96,
+     "u0": 0.36,
+     "u1": 0.9,
+     "w": 0.14,
+     "dur": 1.4,
+     "a": 0.8
     }
-   }
+   },
+   "shows": [
+    "ship",
+    "rocket"
+   ]
   },
   {
    "beat": "L02",
@@ -737,7 +790,10 @@
     "glow": 16,
     "stagger": 0.0,
     "tag": "eu_red"
-   }
+   },
+   "shows": [
+    "europe"
+   ]
   },
   {
    "beat": "L02",
@@ -829,7 +885,10 @@
     "core": 4.0,
     "glow": 14,
     "tag": "kourou_hero"
-   }
+   },
+   "shows": [
+    "kourou"
+   ]
   },
   {
    "beat": "L03",
@@ -991,7 +1050,10 @@
      "w": 14.0,
      "a": 0.95
     }
-   }
+   },
+   "shows": [
+    "equator"
+   ]
   },
   {
    "beat": "L04",
@@ -1052,7 +1114,10 @@
      }
     ],
     "screen_px": 300.0
-   }
+   },
+   "shows": [
+    "kourou"
+   ]
   },
   {
    "beat": "L05",
@@ -1073,7 +1138,7 @@
      "k_wide": 1500.0
     },
     "boosters": {
-     "at": 0.255,
+     "at": 0.205,
      "fall": 1.25,
      "drift_km": [
       -14.0,
@@ -1129,7 +1194,7 @@
      "file": "ariane5_jwst_kourou.jpg",
      "w": 330,
      "h": 210,
-     "x": 215,
+     "x": 240,
      "y": 300,
      "circle": false,
      "rim": 8,
@@ -1138,10 +1203,10 @@
     "tag": "jwst_orbit",
     "screen_px": 420.0,
     "label": {
-     "text": "JAMES WEBB LAUNCH",
-     "x": 250,
+     "text": "EUROPE'S ARIANE + WEBB",
+     "x": 320,
      "y": 455,
-     "size": 42,
+     "size": 40,
      "fg": [
       255,
       230,
@@ -1162,7 +1227,12 @@
      "pad_x": 20,
      "pad_y": 8
     }
-   }
+   },
+   "shows": [
+    "europe",
+    "telescope",
+    "rocket"
+   ]
   },
   {
    "beat": "L07",
@@ -1186,7 +1256,10 @@
     "core": 4.0,
     "glow": 14,
     "tag": "kourou_safe"
-   }
+   },
+   "shows": [
+    "kourou"
+   ]
   },
   {
    "beat": "L07",
@@ -1448,7 +1521,10 @@
     "core": 3.5,
     "glow": 14,
     "tag": "payoff"
-   }
+   },
+   "shows": [
+    "kourou"
+   ]
   },
   {
    "beat": "L08",
@@ -1560,7 +1636,13 @@
      "pad_x": 26,
      "pad_y": 10
     }
-   }
+   },
+   "shows": [
+    "ship",
+    "rocket",
+    "europe",
+    "kourou"
+   ]
   },
   {
    "beat": "L06",
@@ -1584,6 +1666,101 @@
     "core": 4.0,
     "glow": 14,
     "tag": "pad_hero"
+   },
+   "shows": [
+    "kourou"
+   ]
+  },
+  {
+   "beat": "L02",
+   "type": "FallingStagesFX",
+   "as": "StageDropFX",
+   "t0": "on:L02:7-0.15",
+   "t1": "b:L02-0.10",
+   "shows": [
+    "stage",
+    "rocket"
+   ],
+   "kw": {
+    "tag": "stage_drop",
+    "screen_px": 180.0,
+    "fall": 0.85,
+    "drops": [
+     {
+      "at": [
+       8.6,
+       48.6
+      ],
+      "delay": 0.0,
+      "px": 250,
+      "spin": 1
+     },
+     {
+      "at": [
+       4.6,
+       44.6
+      ],
+      "delay": 0.25,
+      "px": 250,
+      "spin": -1
+     }
+    ]
+   }
+  },
+  {
+   "beat": "L02",
+   "type": "GM.CountryLabel",
+   "t0": "on:L02:4",
+   "t1": "b:L02-0.10",
+   "args": [
+    "EUROPE",
+    [
+     "scr",
+     0.64,
+     0.17
+    ]
+   ],
+   "kw": {
+    "cap": 0.036,
+    "tilt": -4.0,
+    "word": [
+     "L02",
+     4
+    ],
+    "beat_end": "=b:L02",
+    "arrow": {
+     "to": "@EUR_LBL",
+     "off": [
+      0,
+      -16
+     ],
+     "bend": -0.18,
+     "w": 6,
+     "head": 22
+    }
+   }
+  },
+  {
+   "beat": "L06",
+   "type": "GM.CountryLabel",
+   "t0": "on:L06:4-0.25",
+   "t1": "a:L06+1.95",
+   "args": [
+    "EUROPE",
+    [
+     "scr",
+     0.5,
+     0.16
+    ]
+   ],
+   "kw": {
+    "cap": 0.034,
+    "tilt": -3.0,
+    "word": [
+     "L06",
+     4
+    ],
+    "beat_end": "=a:L06+1.95"
    }
   }
  ],
