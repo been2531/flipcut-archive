@@ -98,84 +98,19 @@
  "cleanup": {
   "key": "",
   "ok": true,
-  "seconds": 0.01,
-  "at": "2026-10-29 17:02:02 KST",
-  "note": "freed 58 MB; render cache 0.058 GB"
+  "seconds": 0.04,
+  "at": "2026-10-29 17:03:01 KST",
+  "note": "freed 0 MB; render cache 0.058 GB"
  },
  "_last_build": {
-  "total_s": 4.6,
+  "total_s": 0.0,
   "stages": [
    {
-    "stage": "spec",
-    "s": 0.0,
-    "status": "cached"
-   },
-   {
-    "stage": "tts",
-    "s": 0.0,
-    "status": "cached"
-   },
-   {
-    "stage": "maps",
-    "s": 0.0,
-    "status": "cached"
-   },
-   {
-    "stage": "assets",
-    "s": 0.22,
-    "status": "ok"
-   },
-   {
-    "stage": "build",
-    "s": 0.0,
-    "status": "ok"
-   },
-   {
-    "stage": "thumb",
-    "s": 0.0,
-    "status": "ok"
-   },
-   {
-    "stage": "preflight",
-    "s": 0.0,
-    "status": "cached"
-   },
-   {
-    "stage": "render",
-    "s": 0.52,
-    "status": "ok"
-   },
-   {
-    "stage": "mix",
-    "s": 2.55,
-    "status": "ok"
-   },
-   {
-    "stage": "qc",
-    "s": 0.83,
-    "status": "ok"
-   },
-   {
-    "stage": "meta",
-    "s": 0.0,
-    "status": "ok"
-   },
-   {
-    "stage": "package",
-    "s": 0.08,
-    "status": "ok"
-   },
-   {
     "stage": "cleanup",
-    "s": 0.01,
+    "s": 0.04,
     "status": "ok"
-   },
-   {
-    "stage": "sync",
-    "s": 0.0,
-    "status": "skipped"
    }
   ],
-  "at": "2026-10-29 17:02:02 KST"
+  "at": "2026-10-29 17:03:01 KST"
  }
 }

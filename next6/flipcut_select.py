@@ -19,7 +19,7 @@ TEXT_EXT = {"py","sh","js","mjs","mts","cjs","ts","tsx","md","json","txt","yaml"
 IMG_EXT = {"jpg","jpeg","png","webp","gif"}
 AUD_EXT = {"mp3","wav","ogg","m4a","flac"}
 SKIP_DIRS = {"__pycache__","node_modules",".git","frames","frame","fr","thumbs","tiles","cache",
-             "_cache",".cache","tts","parts","_scratch","tmp","p","takes","tts_test","dl"}
+             "_cache",".cache",".fc_cache","_lcache","tts","parts","_scratch","tmp","p","takes","tts_test","dl"}
 SKIP_DIR_RE = re.compile(r"^(frames?_.*|.*_frames?|venv.*|\.venv)$")
 SECRET_NAME_RE = re.compile(r"(token|cookie|oauth|credential|secret|client_id|client_secret|passw|apikey|api_key|\.pem$|\.key$|^\.env|id_rsa|session)", re.I)
 SECRET_CONTENT_RE = re.compile(rb"(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|ya29\.[A-Za-z0-9_\-]{20,}|1//0[A-Za-z0-9_\-]{30,}|AIza[0-9A-Za-z_\-]{35}|sk-[A-Za-z0-9_\-]{32,}|xox[abposr]-[A-Za-z0-9\-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|\"(refresh_token|access_token|client_secret)\"\s*:\s*\"[^\"]{12,}\"|GOCSPX-[A-Za-z0-9_\-]{20,})")
@@ -41,6 +41,7 @@ def main(out_dir):
             rel_dp = os.path.relpath(dp, BASE)
             keep = []
             for d in dns:
+                if d == "tts" and rel_dp.endswith("/ggt"): keep.append(d); continue   # episode tts: words/takes json only (timing source of truth)
                 if d in SKIP_DIRS or SKIP_DIR_RE.match(d): continue
                 if rel_dp.endswith("voices") and d == "raw": continue
                 if rel_dp.endswith("maps3") and d == "tiles": continue
@@ -53,6 +54,7 @@ def main(out_dir):
                 except OSError: continue
                 if not os.path.isfile(p) or os.path.islink(p): continue
                 e = ext(f); sz = st.st_size
+                if "/ggt/tts" in rel and e != "json": continue
                 if e == "mp4":
                     if rel.startswith("xshorts/study/"):
                         refs.append({"path": rel, "size": sz, "source": "third-party X post (downloaded for study)"})
