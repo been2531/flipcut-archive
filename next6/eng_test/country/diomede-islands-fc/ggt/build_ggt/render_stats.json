@@ -4,10 +4,10 @@
  "skipped": 0,
  "sig_s": 0.03,
  "workers": 3,
- "warm_s": 0.75,
- "render_s": 216.09,
- "concat_s": 0.75,
- "total_s": 217.62,
- "cache_gb": 0.362,
+ "warm_s": 0.16,
+ "render_s": 232.49,
+ "concat_s": 0.83,
+ "total_s": 233.52,
+ "cache_gb": 0.361,
  "freed_gb": 0.0
 }

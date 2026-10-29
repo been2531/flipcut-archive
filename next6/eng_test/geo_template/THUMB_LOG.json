@@ -26,11 +26,9 @@
    "note": "draft only - not applied to the episode folder"
   },
   {
-   "episode": "panama-drought",
+   "episode": "panama-drought-fc",
    "preset": "closeup",
-   "file": "/workspace/next6/eng_test/thumb_v2/thumb_panama-drought_v2.jpg",
-   "draft": true,
-   "note": "draft only - not applied to the episode folder"
+   "file": "/workspace/next6/eng_test/country/panama-drought-fc/thumb/thumb_panama-drought-fc.jpg"
   }
  ]
 }

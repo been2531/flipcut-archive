@@ -1223,6 +1223,20 @@ if "--no-stills" not in OPT:
     R["stills"]=dict(times=picks,map_sat=sats,sat_median=round(float(np.median(sats)),3),loop_still_mad=round(mad,2),sheet=f"{HERE}/qc/preflight_stills.jpg",sheet_12up=_sheet12_path,times_12up=_ts12)
     if not 0.34<=np.median(sats)<=0.67: fail("stills",f"map saturation median {np.median(sats):.3f} (GGT 0.34-0.67, ~0.47)")
     if mad>4.0: fail("stills",f"loop: first vs last still MAD {mad:.2f} (> 4)")
+# ---------------------------------------------------------------- [land-sea-leak] (t698u "땅에도 바다 때문에 영향이 있는 것 같은데?")
+#        every 1 s: each sea actor (photo sea SeaSurfaceFX / PhotoSeaIceFX) drawn alone; its coverage over reference land (clear-land
+#        pixels of the visible layers + Natural Earth land core, eroded 2 px) must be <= 0.2 % with no blob >= 120 px; and the
+#        sea_match recolour may not tint land-core pixels by > 1.5 levels on any layer.  FAIL otherwise.
+try:
+    import fc_landleak as _LL
+    _ll_rows, _ll_f = _LL.audit(ep, [float(x) for x in np.arange(0.2, TOT, 1.0)])
+    _ll_tr, _ll_tf = _LL.tint_audit(M)
+    R["land_sea_leak"] = dict(samples=len(_ll_rows), worst=sorted(_ll_rows, key=lambda r: -r["frac"])[:5], tint=_ll_tr)
+    for _m in _ll_f[:8]: fail("land-sea-leak", _m)
+    if len(_ll_f) > 8: fail("land-sea-leak", f"... and {len(_ll_f) - 8} more leaking samples")
+    for _m in _ll_tf: fail("land-sea-leak", _m)
+    print("LAND-SEA-LEAK", json.dumps(R["land_sea_leak"], default=str)[:600])
+except ImportError: pass
 # ---------------------------------------------------------------- lessons ledger: which lessons this run enforced vs review-only
 try:
     _LJ = json.load(open(os.path.join(os.path.dirname(os.path.realpath(__file__)), "LESSONS.json")))

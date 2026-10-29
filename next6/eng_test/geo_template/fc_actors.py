@@ -13,7 +13,7 @@ Shared conventions
                  gate=False (draw only after delay), until=None (stop after dt>=until), bob_k=1.0)  -> CS.draw_pill_label
   screen_px optional constant used by QC (only set when given)
 Use `named("MyBeatFX", ShipVoyageFX, z=19, vehicle=True)` to give a beat its own class name (FOCUS keys, SFX, QC)."""
-import math, numpy as np, skia
+import math, os, numpy as np, skia
 import gt, props as PR, ggt_kit as K, ggt_fx as FX, ggt_sprites as GS, svg_art as SA, ggt_cinema_skills as CS
 from gt import W, H, M, clamp
 from fc_geo import dest, sc as _sc, screen_path
@@ -751,24 +751,107 @@ def _sea_tex(seed=5, n=512, dir_deg=35.0):
     _SEA[key] = img; return img
 _LANDM = {}
 def _land_mask():
+    """legacy 4096-px world land mask (~10 km/px).  Kept for old callers; SeaSurfaceFX no longer uses it (t698u)."""
     if "m" not in _LANDM:
         from PIL import Image as _I; _I.MAX_IMAGE_PIXELS = None
         _LANDM["m"] = np.asarray(_I.open("/workspace/next6/eng_test/maps3/world4_bmng.jpg").convert("L").resize((4096, 4096))) > 30
     return _LANDM["m"]
-_WM = {}
-def _water_mask(name, maxpx=2048):
-    """fine water mask (uint8 0/255) from a mapr3 mosaic: dark, blue-dominant pixels; small specks removed, 1 px soft edge."""
-    if name not in _WM:
-        import json as _j
-        from PIL import Image as _I; from scipy import ndimage as _nd; _I.MAX_IMAGE_PIXELS = None
-        D = "/workspace/next6/eng_test/maps3"; j = _j.load(open(f"{D}/{name}.json")); im = _I.open(f"{D}/{name}.jpg").convert("RGB")
-        k = maxpx / max(im.size); im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), _I.BILINEAR)
-        a = np.asarray(im).astype(np.float32); r, g, b = a[..., 0], a[..., 1], a[..., 2]; Y = a @ np.array([0.299, 0.587, 0.114], np.float32)
-        w = (b > r + 4) & (Y < 120)
-        w = _nd.binary_opening(w, iterations=2); w = _nd.binary_closing(w, iterations=2)
-        lab, n = _nd.label(w); sz = _nd.sum(w, lab, range(1, n + 1)); keep = np.zeros(n + 1, bool); keep[1:] = sz > 400; w = keep[lab]
-        _WM[name] = ((w * 255).astype(np.uint8), j)
-    return _WM[name]
+# ---------------------------------------------------------------- sea/land mask (t698u "땅에도 바다 때문에 영향이 있는 것 같은데?")
+# Root cause of the ocean-on-land leak (all SeaSurfaceFX episodes since the photo sea, 2026-10-29):
+#  1. the photo sea was masked by a 109x193 / 55x97 GRID sample, bilinear-upscaled -> ~10-20 px smeared coast, small islands eaten;
+#  2. outside the mask_layer plate the 4096-px world mask (~10 km/px) was used -> square blocks of sea over St. Lawrence Is. etc.;
+#  3. the mask came from ONE fixed plate (mask_layer) even when a different zoom layer was on screen -> coast of plate A over
+#     imagery of plate B;
+#  4. colour-only water test (dark & blue-ish) flagged dark tundra, cliff shadow, lakes and blue-graded land as sea;
+#  5. at SEA_HALF_RES the mask itself was applied at 0.72x and upscaled -> soft 2-3 px halo of sea over the coastline.
+# Now: per frame, a FULL-RES sea mask is composited exactly like mapr3.draw_base (same layers, zoom ramps, edge feathers, cull),
+# from per-layer water masks (full plate res, disk-cached) that are guarded by the Natural Earth land core (>= 2 km inland is never
+# sea; bmng layers: NE land exactly, because that land IS the polygon), opened (no specks), only large / plate-edge water bodies kept.
+# The mask is applied at full res AFTER the half-res photo sea is upscaled.
+SEA_MASK_VER = "t698u-v2"
+LAND_CORE_KM = 2.0          # NE w50 coasts (USA, ...) are off by up to ~1.5 km; inland of that a pixel can never be sea
+def _km_px(j, w):
+    lat = math.degrees(math.atan(math.sinh(0.5 * (j["ytop"] + j["ybot"]))))
+    return (j["x1"] - j["x0"]) * 6371.0 * math.cos(math.radians(lat)) / w
+def _bmng_land(name, j):
+    P = M.PRECLEAN or {}
+    return (P.get("land_src") == "bmng" and os.path.exists(f"{M.M3}/{name}_bmng.jpg") and int(j.get("z", 0)) <= P.get("land_zmax", 9)
+            and (not P.get("land_layers") or name in str(P["land_layers"]).split("+")))
+def land_guard(name, j, h, w):
+    """bool (h,w): pixels of plate `name` that can never be sea (Natural Earth land core; exact NE land for bmng layers)"""
+    from scipy import ndimage as _nd
+    land = (1.0 - M._polysea(j, h, w)) > 0.5
+    if _bmng_land(name, j): return land
+    return _nd.distance_transform_edt(land) > max(3.0, LAND_CORE_KM / max(_km_px(j, w), 1e-6))
+def _water_colour(a):
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]; Y = a @ np.array([0.299, 0.587, 0.114], np.float32)
+    return (b > r + 4) & (Y < 120)
+def water_mask_arr(name, maxpx=4096):
+    """uint8 (h,w) 255 = sea for mosaic `name` (disk-cached).  colour water minus the NE land guard, specks/necks opened, only
+    large or plate-edge-connected water bodies, sub-60-px land specks in open water dropped, 0.7 px soft edge."""
+    import json as _j, hashlib as _hl
+    from PIL import Image as _I; from scipy import ndimage as _nd; _I.MAX_IMAGE_PIXELS = None
+    D = M.M3; src = f"{D}/{name}.jpg"; j = _j.load(open(f"{D}/{name}.json"))
+    sig = _hl.sha1(f"{SEA_MASK_VER}|{name}|{os.path.getmtime(src):.0f}|{maxpx}|{_bmng_land(name, j)}|{LAND_CORE_KM}".encode()).hexdigest()[:12]
+    cdir = f"{D}/_grade/_seamask"; cf = f"{cdir}/{name}_{sig}.npy"
+    if os.path.exists(cf): return np.load(cf), j
+    im = _I.open(src).convert("RGB"); k = min(1.0, maxpx / max(im.size))
+    if k < 1: im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), _I.BILINEAR)
+    a = np.asarray(im).astype(np.float32); hh, ww = a.shape[:2]
+    w = _water_colour(a) & ~land_guard(name, j, hh, ww)
+    w = _nd.binary_opening(w, iterations=3); w = _nd.binary_closing(w, iterations=2)
+    lab, n = _nd.label(w)
+    if n:
+        sz = _nd.sum(w, lab, range(1, n + 1)); edge = np.zeros(n + 1, bool)
+        for e in (lab[0], lab[-1], lab[:, 0], lab[:, -1]): edge[np.unique(e)] = True
+        keep = np.zeros(n + 1, bool); keep[1:] = (sz > max(400, w.size * 4e-4)) | (edge[1:] & (sz > 400)); w = keep[lab]
+    land = ~w; lab2, n2 = _nd.label(land)
+    if n2:
+        sz2 = _nd.sum(land, lab2, range(1, n2 + 1)); k2 = np.ones(n2 + 1, bool); k2[0] = False; k2[1:] = sz2 >= 60; land = k2[lab2]
+    out = np.clip(_nd.gaussian_filter((~land).astype(np.float32), 0.7) * 255 + 0.5, 0, 255).astype(np.uint8)
+    try:
+        os.makedirs(cdir, exist_ok=True); tmp = f"{cf}.{os.getpid()}.tmp.npy"; np.save(tmp, out); os.replace(tmp, cf)
+    except Exception: pass
+    return out, j
+def _water_mask(name, maxpx=4096):   # back-compat name
+    return water_mask_arr(name, maxpx)
+_WMI = {}
+def _water_img(name, fe):
+    """RGBA skia image of the layer's water mask: RGB = sea (255) gray, A = the SAME edge feather mapr3._layer gives the imagery"""
+    k = (name, fe)
+    if k not in _WMI:
+        wm, j = water_mask_arr(name); h, w = wm.shape
+        al = np.full((h, w), 255, np.float32)
+        if fe > 0:
+            fx = np.clip(np.minimum(np.arange(w), w - 1 - np.arange(w)) / (fe * w), 0, 1); fy = np.clip(np.minimum(np.arange(h), h - 1 - np.arange(h)) / (fe * h), 0, 1)
+            al = 255 * np.outer(fy * fy * (3 - 2 * fy), fx * fx * (3 - 2 * fx))
+        a8 = al.astype(np.uint8); g = (wm.astype(np.uint16) * a8 // 255).astype(np.uint8)   # premultiplied
+        _WMI[k] = skia.Image.fromarray(np.ascontiguousarray(np.dstack([g, g, g, a8])), colorType=skia.kRGBA_8888_ColorType).withDefaultMipmaps()
+    return _WMI[k]
+_MS = {}
+LUMA_TO_ALPHA = skia.ColorFilters.Matrix([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0])
+def sea_mask(view):
+    """full-res sea mask for this view (RGB white = sea; apply with LUMA_TO_ALPHA + kDstIn), composited exactly like
+    mapr3.draw_base: same LAYER_SPEC zoom ramps, same feathers, same occlusion cull, antimeridian copies."""
+    if "s" not in _MS: _MS["s"] = skia.Surface(W, H)
+    sf = _MS["s"]; c = sf.getCanvas(); L = M.layers(); cx, cy, sc = view[:3]
+    c.clear(skia.ColorWHITE)                                   # draw_base's background colour is sea
+    c.save(); c.translate(W / 2, M.CY); c.scale(sc, -sc); c.translate(-cx, -cy)
+    half = (W / 2) / sc; offs = [o for o in (-2 * math.pi, 0, 2 * math.pi) if cx + half > -math.pi + o and cx - half < math.pi + o]
+    alphas = [(1.0 if a == 0 else M.zw(sc, a, b)) for nm, a, b, fe in M.LAYER_SPEC]
+    first = 0
+    for i in range(len(M.LAYER_SPEC) - 1, 0, -1):
+        if alphas[i] >= 1.0 and M._covers(L[M.LAYER_SPEC[i][0]], M.LAYER_SPEC[i][3], cx, cy, sc): first = i; break
+    samp = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)
+    for i, (nm, a, b, fe) in enumerate(M.LAYER_SPEC):
+        if i < first or alphas[i] <= 0.003: continue
+        l = L[nm]; img = _water_img(nm, fe); p = skia.Paint(AntiAlias=False); p.setAlphaf(alphas[i])
+        for o in offs:
+            r = skia.Rect(l["x0"] + o, l["ybot"], l["x1"] + o, l["ytop"])
+            c.save(); c.translate(r.left(), r.bottom()); c.scale(r.width() / img.width(), -r.height() / img.height())
+            c.drawImage(img, 0, 0, samp, p); c.restore()
+    c.restore()
+    return sf.makeImageSnapshot()
 class SeaSurfaceFX(FCActor):
     """Geo-anchored FFT swell (overlay-blended, land-masked) that scrolls under the camera in close-ups so open water reads as
     moving sea, not a flat colour.  Fades with zoom: full below k_full km view width, gone above k_max.
@@ -779,7 +862,7 @@ class SeaSurfaceFX(FCActor):
         kw.setdefault("fi", 0.3); kw.setdefault("fo", 0.3); super().__init__(t0, t1, **kw)
         s.tile_km = tile_km; s.a = a; s.k_full = k_full; s.k_max = k_max; s.drift = drift_kmps; s.seed = seed
         s.photo = photo; s.glint = glint   # photo: real aerial ocean plate (mirror-tiled, geo-anchored); glint: dict(file, x, y, r, a) sun glint
-        s.mask_layer = mask_layer          # (hormuz 2026-10-29) mosaic name -> fine water mask from that plate (narrow straits/islands);
+        s.mask_layer = mask_layer          # (t698u: legacy, ignored - the mask now follows the visible layers) (hormuz 2026-10-29) mosaic name -> fine water mask from that plate (narrow straits/islands);
                                            # the 4096-px world mask is ~10 km/px and shows as square blocks in close-ups near coasts
         s.match = match; s.match_k = match_k   # (L023) [r,g,b] graded map-sea colour: the photo plate is colour-matched toward it,
                                                # so the photo-sea <-> map-sea crossfade during zooms shows no hue band
@@ -789,25 +872,18 @@ class SeaSurfaceFX(FCActor):
         k = HR.view_km(view); al *= clamp((math.log(s.k_max) - math.log(max(k, 1e-3))) / (math.log(s.k_max) - math.log(s.k_full)))
         if al <= 0.01: return
         ppk = W / k                                   # px per km at the view centre
-        # land mask on a coarse grid -> alpha image
-        m = _land_mask(); nx, ny = (109, 193) if s.mask_layer else (55, 97); gx, gy = np.meshgrid(np.linspace(0, W, nx), np.linspace(0, H, ny))
-        X = view[0] + (gx - W / 2) / view[2]; Yy = view[1] - (gy - M.CY) / view[2]
-        px = np.clip(((X + math.pi) / (2 * math.pi) * 4096).astype(int), 0, 4095); py = np.clip(((math.pi - Yy) / (2 * math.pi) * 4096).astype(int), 0, 4095)
-        sea = (~m[py, px]).astype(np.uint8) * 255
-        if s.mask_layer:
-            wm, j = _water_mask(s.mask_layer); hh, ww = wm.shape
-            u = (X - j["x0"]) / (j["x1"] - j["x0"]); v = (j["ytop"] - Yy) / (j["ytop"] - j["ybot"]); inside = (u >= 0.004) & (u < 0.996) & (v >= 0.004) & (v < 0.996)   # (diomede 1030) edge rows of the plate mask are 0 -> flickering seam line
-            fine = wm[np.clip((v * hh).astype(int), 0, hh - 1), np.clip((u * ww).astype(int), 0, ww - 1)]
-            sea = np.where(inside, fine, sea).astype(np.uint8)
-        if sea.max() == 0: return
-        mimg = skia.Image.fromarray(np.dstack([sea, sea, sea, sea]), colorType=skia.kRGBA_8888_ColorType)
+        mimg = sea_mask(view)                                   # (t698u) full-res mask matching the imagery on screen
+        mp_ = skia.Paint(BlendMode=skia.BlendMode.kDstIn, ColorFilter=LUMA_TO_ALPHA)
         ox, oy = M.to_screen(view, -40.0, 20.0)                               # fixed geo origin -> texture scrolls with the camera
         if s.photo:
-            if SEA_HALF_RES:   # perf (t687u): the soft photo sea is composited at SEA_RES resolution and upscaled
+            cv.saveLayer(skia.Rect(0, 0, W, H), None)
+            if SEA_HALF_RES:   # perf (t687u): the soft photo sea is rendered at SEA_RES and upscaled; the land mask stays FULL res (t698u)
                 sf = _half_surface(); c2 = sf.getCanvas(); c2.clear(skia.Color4f(0, 0, 0, 0)); c2.save(); c2.scale(SEA_RES, SEA_RES)
-                s._draw_photo(c2, view, t, al, ppk, ox, oy, mimg); c2.restore()
-                cv.drawImageRect(sf.makeImageSnapshot(), skia.Rect(0, 0, W, H), skia.SamplingOptions(skia.FilterMode.kLinear)); return
-            return s._draw_photo(cv, view, t, al, ppk, ox, oy, mimg)
+                s._draw_photo(c2, view, t, al, ppk, ox, oy, None); c2.restore()
+                cv.drawImageRect(sf.makeImageSnapshot(), skia.Rect(0, 0, W, H), skia.SamplingOptions(skia.FilterMode.kLinear))
+            else: s._draw_photo(cv, view, t, al, ppk, ox, oy, None)
+            cv.drawImage(mimg, 0, 0, skia.SamplingOptions(), mp_)
+            cv.restore(); return
         lp = skia.Paint(BlendMode=skia.BlendMode.kOverlay, Alphaf=min(1.0, s.a * al))
         cv.saveLayer(skia.Rect(0, 0, W, H), lp)
         for i, (sc, rot, dk) in enumerate(((1.0, 0.0, s.drift), (0.57, 23.0, (-s.drift[1] * 0.8, s.drift[0] * 0.6)))):
@@ -818,8 +894,7 @@ class SeaSurfaceFX(FCActor):
             p = skia.Paint(Shader=sh, Alphaf=1.0 if i == 0 else 0.55)
             if i: p.setBlendMode(skia.BlendMode.kOverlay)
             cv.drawPaint(p)
-        mp = skia.Paint(BlendMode=skia.BlendMode.kDstIn)
-        cv.drawImageRect(mimg, skia.Rect(0, 0, W, H), skia.SamplingOptions(skia.FilterMode.kLinear), mp)
+        cv.drawImage(mimg, 0, 0, skia.SamplingOptions(), mp_)
         cv.restore()
 SEA_HALF_RES = True
 _HS = {}
@@ -860,7 +935,7 @@ def _sea_photo(s, cv, view, t, al, ppk, ox, oy, mimg):
         lobe = skia.GradientShader.MakeRadial(skia.Point(g.get("x", 0.78) * W, g.get("y", 0.25) * H), g.get("r", 0.75) * W,
                                               [skia.Color4f(0, 0, 0, 1), skia.Color4f(0, 0, 0, 0.35), skia.Color4f(0, 0, 0, 0)], [0.0, 0.5, 1.0])
         cv.drawPaint(skia.Paint(Shader=lobe, BlendMode=skia.BlendMode.kDstIn)); cv.restore()
-    cv.drawImageRect(mimg, skia.Rect(0, 0, W, H), skia.SamplingOptions(skia.FilterMode.kLinear), skia.Paint(BlendMode=skia.BlendMode.kDstIn))
+    if mimg is not None: cv.drawImage(mimg, 0, 0, skia.SamplingOptions(), skia.Paint(BlendMode=skia.BlendMode.kDstIn, ColorFilter=LUMA_TO_ALPHA))
     cv.restore()
 SeaSurfaceFX._draw_photo = _sea_photo
 REGISTRY["SeaSurfaceFX"] = SeaSurfaceFX

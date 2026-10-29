@@ -57,6 +57,28 @@
    "episode": "diomede-islands-fc",
    "date": "2026-10-30",
    "shots": []
+  },
+  {
+   "episode": "panama-drought-fc",
+   "date": "2026-10-30",
+   "shots": [
+    {
+     "tag": "ship1",
+     "asset": "container_neopanamax_photoreal_3d",
+     "preset": "distant_push",
+     "angle": "top-down",
+     "grading": "day",
+     "livery": "{}"
+    },
+    {
+     "tag": "ship2",
+     "asset": "container_neopanamax_photoreal_3d",
+     "preset": "lateral_glide",
+     "angle": "top-down",
+     "grading": "hazy_dry_season",
+     "livery": "{\"warm\": 0.45, \"sat\": 0.92}"
+    }
+   ]
   }
  ]
 }

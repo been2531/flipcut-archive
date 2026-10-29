@@ -320,6 +320,14 @@
    "quote": "그래픽은 고퀄이어야해 — existing sub-bar graphics must also be upgraded",
    "rule": "Sea ice = photo texture (seamless kRepeat + rotated second layer + freeze-field mask), never mirror-tiled or procedural; people/calendars = keyed photoreal 3D sprites (fc_arctic); date/border lines = ClipGlowSpline with sweep + screen_px; sea colour matched across all zoom layers (fc_seamatch, stills saturation 0.34-0.67).",
    "enforcement": "review:closeups"
+  },
+  {
+   "id": "L039",
+   "date": "2026-10-30",
+   "ref": "t698u",
+   "quote": "땅에도 바다 때문에 영향이 있는 것 같은데?",
+   "rule": "Sea layers (photo sea, sea ice, sea-colour match) must never paint or tint land: the sea mask is composited full-res from the SAME visible base layers (zoom ramps, feathers) as the map, guarded by the Natural Earth land core, applied at full res after the half-res sea; no grid-sampled or 10 km world masks. Gate measures sea-actor coverage over reference land every 1 s (<=0.2 %, no blob >=120 px) and land tint from sea_match (<=1.5 levels).",
+   "enforcement": "preflight:land-sea-leak"
   }
  ]
 }

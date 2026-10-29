@@ -14,31 +14,31 @@
   "note": "8 lines, re-voiced=[], text-drift kept=[]"
  },
  "maps": {
-  "key": "25412a7b27dd273cee590438d74b61db4617d09b",
+  "key": "206aa56da6756e0d7d4da7cee88f10189786aa14",
   "ok": true,
-  "seconds": 287.39,
-  "at": "2026-10-30 00:38:37 KST",
+  "seconds": 1.4,
+  "at": "2026-10-30 02:13:21 KST",
   "note": "4 layers graded+cached"
  },
  "assets": {
   "key": "ad5dcec7dc0b12f8d5fecc8ec428492f2e9e3ac8",
   "ok": true,
-  "seconds": 0.01,
-  "at": "2026-10-30 01:27:41 KST",
+  "seconds": 0.02,
+  "at": "2026-10-30 02:13:21 KST",
   "note": "2 assets, missing=[]"
  },
  "build": {
   "key": "ce64065edde03f5aa2fbc21574b795ac6b80e0d5",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-30 01:27:41 KST",
+  "at": "2026-10-30 02:13:21 KST",
   "note": "35 actors, TOT=42.38s, 1272 frames"
  },
  "factcheck": {
   "key": "",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-30 01:27:41 KST",
+  "at": "2026-10-30 02:13:21 KST",
   "note": "10 claims {'approx': 1, 'fixed': 3, 'verified': 6}",
   "fails": []
  },
@@ -46,19 +46,19 @@
   "key": "9cf0f774a649b9472b042e3903916208cf33e078",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-30 01:27:41 KST",
+  "at": "2026-10-30 02:13:21 KST",
   "note": "kept thumb_diomede-islands-fc.jpg 812 KB"
  },
  "preflight": {
-  "key": "d6bcb0f4186b938bf771707f584248bd6be2b9db",
+  "key": "efa0f6ca62017a0c4e9d3451cfedb90e13ed19fb",
   "ok": true,
-  "seconds": 217.76,
-  "at": "2026-10-30 01:31:19 KST",
+  "seconds": 230.98,
+  "at": "2026-10-30 02:17:12 KST",
   "note": "PASS (--release)",
   "fails": []
  },
  "_last_build": {
-  "total_s": 444.2,
+  "total_s": 473.2,
   "stages": [
    {
     "stage": "spec",
@@ -72,12 +72,12 @@
    },
    {
     "stage": "maps",
-    "s": 0.0,
-    "status": "cached"
+    "s": 1.4,
+    "status": "ok"
    },
    {
     "stage": "assets",
-    "s": 0.01,
+    "s": 0.02,
     "status": "ok"
    },
    {
@@ -97,22 +97,22 @@
    },
    {
     "stage": "preflight",
-    "s": 217.76,
+    "s": 230.98,
     "status": "ok"
    },
    {
     "stage": "render",
-    "s": 217.63,
+    "s": 233.52,
     "status": "ok"
    },
    {
     "stage": "mix",
-    "s": 2.73,
+    "s": 2.75,
     "status": "ok"
    },
    {
     "stage": "qc",
-    "s": 5.02,
+    "s": 4.25,
     "status": "ok"
    },
    {
@@ -122,7 +122,7 @@
    },
    {
     "stage": "package",
-    "s": 0.26,
+    "s": 0.22,
     "status": "ok"
    },
    {
@@ -136,13 +136,13 @@
     "status": "skipped"
    }
   ],
-  "at": "2026-10-30 01:35:05 KST"
+  "at": "2026-10-30 02:21:13 KST"
  },
  "render": {
   "key": "",
   "ok": true,
-  "seconds": 217.63,
-  "at": "2026-10-30 01:34:57 KST",
+  "seconds": 233.52,
+  "at": "2026-10-30 02:21:06 KST",
   "note": "11/11 chunks rendered (0 cached), EPJ=3",
   "stats": {
    "chunks": 11,
@@ -150,47 +150,47 @@
    "skipped": 0,
    "sig_s": 0.03,
    "workers": 3,
-   "warm_s": 0.75,
-   "render_s": 216.09,
-   "concat_s": 0.75,
-   "total_s": 217.62,
-   "cache_gb": 0.362,
+   "warm_s": 0.16,
+   "render_s": 232.49,
+   "concat_s": 0.83,
+   "total_s": 233.52,
+   "cache_gb": 0.361,
    "freed_gb": 0.0
   }
  },
  "mix": {
   "key": "4b263d842cdfd363d56281c57ffe18436cfced56",
   "ok": true,
-  "seconds": 2.73,
-  "at": "2026-10-30 01:34:59 KST",
+  "seconds": 2.75,
+  "at": "2026-10-30 02:21:08 KST",
   "note": "cache hit; 42.40s, streams=['video', 'audio'], I=-17.0 LUFS"
  },
  "qc": {
   "key": "",
   "ok": true,
-  "seconds": 5.02,
-  "at": "2026-10-30 01:35:04 KST",
+  "seconds": 4.25,
+  "at": "2026-10-30 02:21:13 KST",
   "note": "wide_sea_closeup.jpg, gap_closeup.jpg, ice_closeup.jpg, walker_closeup.jpg, dateline_closeup.jpg, calendar_closeup.jpg, ending_closeup.jpg + 12-up sheet from preflight"
  },
  "meta": {
   "key": "7b0b5a74e7c0b9ac1b67553ea21b596593d29022",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-30 01:35:04 KST",
+  "at": "2026-10-30 02:21:13 KST",
   "note": "kept; missing=[]; prepared only (no upload)"
  },
  "package": {
   "key": "",
   "ok": true,
-  "seconds": 0.26,
-  "at": "2026-10-30 01:35:05 KST",
+  "seconds": 0.22,
+  "at": "2026-10-30 02:21:13 KST",
   "note": "diomede-islands-fc.mp4 diomede-islands-fc_qc_12up.jpg"
  },
  "cleanup": {
   "key": "",
   "ok": true,
   "seconds": 0.02,
-  "at": "2026-10-30 01:35:05 KST",
-  "note": "freed 139 MB; render cache 0.362 GB"
+  "at": "2026-10-30 02:21:13 KST",
+  "note": "freed 139 MB; render cache 0.361 GB"
  }
 }

@@ -1,0 +1,555 @@
+{
+ "plan": {
+  "total": 42.772,
+  "first_word": 0.0,
+  "wpm": 153,
+  "tail": 1.5,
+  "lines": 7,
+  "words": 105
+ },
+ "camera": {
+  "longest_still_s": 7.9,
+  "still_end_t": 12.93,
+  "moving_frac": 0.408,
+  "closest_km": 2.55,
+  "widest_km": 112.0,
+  "max_zoom_v": 2.4,
+  "loop_view_diff": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "layer_gaps": 0,
+  "gap_t": [],
+  "hold_zoom_fails": [],
+  "wide_viewport_fails": [],
+  "glide_fails": [],
+  "smooth": {
+   "max_zoom_v": 2.4,
+   "max_pan_v": 1.34,
+   "max_zoom_a": 3.27,
+   "max_pan_a": 2.63,
+   "fails": []
+  },
+  "cover_ok": [
+   "gatun13w_hr",
+   "gatunlocks16_hr",
+   "pan10_hr",
+   "pan7_hr"
+  ],
+  "partial_plate_edges": 0,
+  "ballistic_fails": []
+ },
+ "living_motion_fails": [],
+ "pill_fit_fails": [],
+ "clouds": {
+  "world4": 20.14,
+  "pan7_hr": 0.0,
+  "pan10_hr": 0.0
+ },
+ "sharpness": {
+  "gatun13w_hr": {
+   "z": 13,
+   "lap_var_p85": 4492.1,
+   "edge_grad_p85": 17.87
+  },
+  "gatunlocks16_hr": {
+   "z": 16,
+   "lap_var_p85": 1261.1,
+   "edge_grad_p85": 12.69
+  }
+ },
+ "weather_fx": [],
+ "track": "geo",
+ "key_px": {
+  "Ship1FX#ship1": 520.0,
+  "CanalSpineFX#spine1": 400.0,
+  "FrenchTrenchFX#french_trench": 400.0,
+  "ChagresFX#chagres": 400.0,
+  "LockStep1FX#lockstep1": 400.0,
+  "LockStep2FX#lockstep2": 400.0,
+  "LockStep3FX#lockstep3": 400.0,
+  "CulebraCutFX#culebra": 400.0,
+  "FlowAtlFX#flowatlfx": 400.0,
+  "FlowPacFX#flowpacfx": 400.0,
+  "Ship2FX#ship2": 520.0,
+  "CanalSpineFX#spine2": 400.0
+ },
+ "empty_beat": {
+  "longest_s": 0,
+  "end_t": 0
+ },
+ "deep_ocean_still": {
+  "longest_s": 0,
+  "end_t": 0
+ },
+ "youtube_token": "ok",
+ "opening": [],
+ "layout": {
+  "frames": 427,
+  "layout_flags": 0,
+  "icon_share": 1.0,
+  "icon_secs": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "groups_per_10s": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "max_props": 0,
+  "d_on_median": -0.08,
+  "labels": [
+   [
+    "GATUN DAM",
+    14.48,
+    18.2
+   ],
+   [
+    "GATUN LAKE",
+    15.8,
+    17.0
+   ],
+   [
+    "CULEBRA CUT",
+    23.0,
+    26.88
+   ]
+  ]
+ },
+ "layout_icon_only_share": 0.0,
+ "hero_size": {
+  "Ship1FX#ship1": {
+   "kind": "ship",
+   "closeup": true,
+   "min_px": 300.0,
+   "max_px": 820,
+   "secs_ok": 2.3
+  },
+  "Ship2FX#ship2": {
+   "kind": "ship",
+   "closeup": true,
+   "min_px": 300.0,
+   "max_px": 638,
+   "secs_ok": 2.1
+  }
+ },
+ "land_only": {
+  "max_land": 0.82,
+  "min_motion": 0.0,
+  "worst": null
+ },
+ "static_elements": {},
+ "safe_area": {},
+ "short_pops": {},
+ "rider_speed": [
+  [
+   "GatunDamFX#gatun_dam",
+   17.98,
+   182
+  ],
+  [
+   "GatunDamFX#gatun_dam",
+   17.98,
+   182
+  ],
+  [
+   "GatunDamFX#gatun_dam",
+   17.98,
+   182
+  ],
+  [
+   "LockClimbFX#lock_climb",
+   20.9,
+   99
+  ],
+  [
+   "LockClimbFX#lock_climb",
+   20.9,
+   99
+  ],
+  [
+   "ZeroPumpsFX#zero_pumps",
+   29.26,
+   24
+  ],
+  [
+   "ZeroPumpsFX#zero_pumps",
+   29.26,
+   24
+  ],
+  [
+   "ZeroPumpsFX#zero_pumps",
+   29.26,
+   24
+  ],
+  [
+   "AnchorQueueFX#anchor_queue",
+   35.91,
+   0
+  ],
+  [
+   "AnchorQueueFX#anchor_queue",
+   35.91,
+   0
+  ],
+  [
+   "AnchorQueueFX#anchor_queue",
+   35.91,
+   0
+  ],
+  [
+   "AnchorQueueFX#anchor_queue",
+   35.91,
+   0
+  ],
+  [
+   "AnchorQueueFX#anchor_queue",
+   35.91,
+   0
+  ],
+  [
+   "AnchorQueueFX#anchor_queue",
+   35.91,
+   0
+  ],
+  [
+   "AnchorQueueFX#anchor_queue",
+   35.91,
+   0
+  ],
+  [
+   "AnchorQueueFX#anchor_queue",
+   35.91,
+   0
+  ],
+  [
+   "CanalPayoffFX#canal_payoff",
+   38.73,
+   23
+  ],
+  [
+   "CanalPayoffFX#canal_payoff",
+   38.73,
+   23
+  ],
+  [
+   "CanalPayoffFX#canal_payoff",
+   38.73,
+   23
+  ],
+  [
+   "CanalPayoffFX#canal_payoff",
+   38.73,
+   23
+  ]
+ ],
+ "staging": {
+  "shots": [
+   [
+    "distant_push",
+    "top-down",
+    "container_neopanamax_photoreal_3d",
+    "ship1"
+   ],
+   [
+    "lateral_glide",
+    "top-down",
+    "container_neopanamax_photoreal_3d",
+    "ship2"
+   ]
+  ],
+  "warnings": [],
+  "compared": [
+   "hormuz-chokepoint",
+   "kourou-rocket",
+   "diomede-islands-fc"
+  ]
+ },
+ "vo_noun_match": [
+  [
+   0.8,
+   "cargo",
+   "ship",
+   [
+    "Ship1FX#ship1"
+   ]
+  ],
+  [
+   1.18,
+   "ships",
+   "ship",
+   [
+    "Ship1FX#ship1"
+   ]
+  ],
+  [
+   21.41,
+   "ships",
+   "ship",
+   [
+    "LockClimbFX#lock_climb"
+   ]
+  ],
+  [
+   28.89,
+   "ship",
+   "ship",
+   [
+    "ZeroPumpsFX#zero_pumps"
+   ]
+  ],
+  [
+   30.91,
+   "ships",
+   "ship",
+   [
+    "Ship2FX#ship2",
+    "AnchorQueueFX#anchor_queue"
+   ]
+  ],
+  [
+   38.79,
+   "ship",
+   "ship",
+   [
+    "CanalPayoffFX#canal_payoff"
+   ]
+  ]
+ ],
+ "hero_photoreal": {
+  "container_neopanamax_photoreal_3d.png": [
+   0.021,
+   true
+  ],
+  "wake_photoreal_matte.png": [
+   0.002,
+   true
+  ]
+ },
+ "factcheck": {
+  "claims": 14,
+  "by_verdict": {
+   "approx": 3,
+   "fixed": 1,
+   "verified": 10
+  },
+  "uncovered": [],
+  "fails": []
+ },
+ "ending_endpoints_out": [],
+ "icon_words": [],
+ "icon_families": [],
+ "thumb": {
+  "plan": {
+   "text": [
+    "26 M",
+    "CLIMB OVER LAND"
+   ],
+   "text_small": [
+    "LOCK STEP",
+    "82 KM CANAL",
+    "ATLANTIC",
+    "PACIFIC"
+   ],
+   "hero": "real Gatun Locks photo extreme close-up (closeup preset) + lift caliper + 82 km map card",
+   "t": null,
+   "label": "Panama Canal",
+   "why": "title: Why Ships Must Climb 26 Meters Over Land to Cross the Panama Canal (t693u thumb v2 closeup)"
+  },
+  "file": "/workspace/next6/eng_test/country/panama-drought-fc/thumb/thumb_panama-drought-fc.jpg",
+  "v2": {
+   "preset": "closeup",
+   "gates": []
+  }
+ },
+ "spec": "/workspace/next6/eng_test/country/panama-drought-fc/ggt/episode.json",
+ "font_floor": {
+  "min_px": 46,
+  "below_36px": []
+ },
+ "polygon_box_fails": [],
+ "diagram_reticle_ban_fails": [],
+ "no_2d_scanned_modules": [
+  "fc_actors",
+  "fc_arctic",
+  "fc_assets",
+  "fc_factcheck",
+  "fc_geo",
+  "fc_hero",
+  "fc_landleak",
+  "fc_post",
+  "fc_render",
+  "fc_seamatch",
+  "fc_spec",
+  "ggt_cinema_skills",
+  "ggt_fx",
+  "ggt_sprites",
+  "weather_fx"
+ ],
+ "no_2d_legacy_exempt": [
+  "cinema_fx",
+  "cloud_qc",
+  "ggt_kit",
+  "ggt_kit2",
+  "ggt_motion",
+  "gt",
+  "icons_hf",
+  "opening_sig",
+  "preflight",
+  "props",
+  "qc_kit",
+  "svg_art"
+ ],
+ "no_2d_procedural_art_fails": [],
+ "tofu_emoji_fails": [],
+ "rect_photo_count": 0,
+ "rect_photos": [],
+ "subtitle_zone_fails": [],
+ "box_occlusion_fails": [],
+ "camera_pan_zoom_box_fails": [],
+ "semantics": {
+  "declared": 9,
+  "kinds": {
+   "label": 3,
+   "prop": 0,
+   "number": 6,
+   "graphic": 0,
+   "badge": 0
+  }
+ },
+ "stills": {
+  "times": [
+   0.0,
+   1.7,
+   9.26,
+   15.15,
+   15.94,
+   16.52,
+   23.77,
+   27.69,
+   34.18,
+   42.73
+  ],
+  "map_sat": [
+   1.0,
+   0.675,
+   0.667,
+   0.745,
+   0.702,
+   0.647,
+   0.569,
+   0.573,
+   0.639,
+   0.557
+  ],
+  "sat_median": 0.657,
+  "loop_still_mad": 0.0,
+  "sheet": "/workspace/next6/eng_test/country/panama-drought-fc/ggt/qc/preflight_stills.jpg",
+  "sheet_12up": "/workspace/next6/eng_test/country/panama-drought-fc/ggt/qc/panama-drought-fc_42s_sheet.jpg",
+  "times_12up": [
+   0.0,
+   1.0,
+   1.9,
+   8.19,
+   11.05,
+   16.89,
+   20.05,
+   25.4,
+   27.66,
+   33.9,
+   37.65,
+   41.97
+  ]
+ },
+ "land_sea_leak": {
+  "samples": 12,
+  "worst": [
+   {
+    "t": 0.2,
+    "actor": "SeaSurfaceFX#sea_ship1",
+    "frac": 0.0,
+    "blob": 0,
+    "land_px": 585387
+   },
+   {
+    "t": 1.2,
+    "actor": "SeaSurfaceFX#sea_ship1",
+    "frac": 0.0,
+    "blob": 0,
+    "land_px": 182110
+   },
+   {
+    "t": 2.2,
+    "actor": "SeaSurfaceFX#sea_ship1",
+    "frac": 0.0,
+    "blob": 0,
+    "land_px": 32636
+   },
+   {
+    "t": 3.2,
+    "actor": "SeaSurfaceFX#sea_ship1",
+    "frac": 0.0,
+    "blob": 0,
+    "land_px": 2100
+   },
+   {
+    "t": 4.2,
+    "actor": "SeaSurfaceFX#sea_ship1",
+    "frac": 0.0,
+    "blob": 0,
+    "land_px": 430764
+   }
+  ],
+  "tint": []
+ },
+ "lessons": {
+  "enforced": [
+   "L001:no-2d-procedural-art",
+   "L002:no-tofu-emoji",
+   "L003:subtitle-safe-zone",
+   "L004:box-occlusion",
+   "L004b:camera-pan-zoom-box",
+   "L005:naro-pacing",
+   "L006:no-photo-spam",
+   "L007:polygon-box-ban",
+   "L008:font-size-floor",
+   "L009:living-motion",
+   "L010:static-element",
+   "L010b:ending-endpoints",
+   "L011:land-only",
+   "L012:hero-size",
+   "L014:icon-share",
+   "L015:flat-vector",
+   "L021:vo-noun-match",
+   "L022:hero-photoreal",
+   "L024:camera-smooth",
+   "L025:hero-size",
+   "L026:short-pop",
+   "L027:rider-speed",
+   "L031:factcheck",
+   "L032:staging-repeat",
+   "L033:safe-area-clip",
+   "L034:thumb-empty",
+   "L039:land-sea-leak"
+  ],
+  "review_or_actor": [
+   "L013:actor:fc_actors.HeroShipFX/HeroLaunchFX/SpeedPinsFX/HurricaneBeltFX/SeaSurfaceFX",
+   "L016:review:thumb-frame0",
+   "L017:review:polish-iterations",
+   "L018:actor:fc_spec.hero-lib",
+   "L019:review:ledger-updated",
+   "L020:actor:flipcut.st_tts",
+   "L023:review:hero-readability-and-ocean-blend",
+   "L028:actor:fc_actors.HeroShipFX/coupled_wake",
+   "L029:actor:fc_render/fc_actors perf",
+   "L030:actor:fc_seamatch",
+   "L035:review:closeup-quality",
+   "L036:review:audit-all-beats",
+   "L037:actor:fc_render",
+   "L038:review:closeups"
+  ],
+  "missing_gate": []
+ },
+ "fails": []
+}

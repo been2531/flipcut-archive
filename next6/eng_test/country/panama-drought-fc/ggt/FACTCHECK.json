@@ -1,0 +1,167 @@
+{
+ "slug": "panama-drought-fc",
+ "checked_kst": "2026-10-30 03:05 KST",
+ "lines_sha": "bb75071cdf83",
+ "claims": [
+  {
+   "id": "c01",
+   "where": "L01 VO + BigNum '26 M' + thumb '26 M' + meta title",
+   "claim": "Ships are lifted 26 m (85 ft) above sea level to Gatun Lake to cross the canal; the canal crosses the isthmus over land via locks",
+   "verdict": "verified",
+   "detail": "ACP: Gatun Lake 26 m above sea level; locks lift ships 85 ft. 'Climb over land' = the locks lift ships into the land-locked lake level.",
+   "sources": [
+    "https://pancanal.com/en/history-of-the-panama-canal/",
+    "https://pancanal.com/en/design-of-the-locks/"
+   ]
+  },
+  {
+   "id": "c02",
+   "where": "L02 VO + BigNum '1881' + red trench",
+   "claim": "France began digging a sea-level canal in 1881",
+   "verdict": "verified",
+   "detail": "ACP: French construction of a sea-level canal began 1881 (UF: first ground broken Jan 1 1880, active work from 1881-82); de Lesseps plan was sea-level.",
+   "sources": [
+    "https://pancanal.com/en/the-french-canal-construction/",
+    "https://www.pbs.org/wgbh/americanexperience/features/tr-panama/"
+   ]
+  },
+  {
+   "id": "c03",
+   "where": "L02 VO + pill 'DISEASE + LANDSLIDES + DEBT'",
+   "claim": "Disease, landslides and debt stopped the French effort (company collapsed 1888-1889)",
+   "verdict": "fixed",
+   "detail": "Old VO blamed only landslides ('landslides buried it'). Now three causes: malaria/yellow fever (~20,000 deaths), Culebra slides, bankruptcy of the Compagnie Universelle (Dec 1888, liquidated 1889). L02 re-voiced.",
+   "sources": [
+    "https://pancanal.com/en/the-french-canal-construction/",
+    "https://www.pbs.org/wgbh/americanexperience/features/tr-panama/",
+    "https://ascelibrary.org/doi/10.1061/9780784412312.109"
+   ]
+  },
+  {
+   "id": "c04",
+   "where": "L03 VO + BigNum '26 M HIGH' + lake fill",
+   "claim": "Engineers dammed the Chagres River at Gatun to create Gatun Lake, 26 m above sea level",
+   "verdict": "verified",
+   "detail": "ACP and Wikipedia: Gatun Dam on the Chagres created Gatun Lake (85 ft / 26 m). Old 'mountain lake' wording removed (Gatun is a lowland reservoir).",
+   "sources": [
+    "https://pancanal.com/en/history-of-the-panama-canal/",
+    "https://en.wikipedia.org/wiki/Panama_Canal"
+   ]
+  },
+  {
+   "id": "c05",
+   "where": "L04 VO + pill '3 STEPS UP = 26 M' + 3 lock-chamber glows + thumb 'LOCK STEP'",
+   "claim": "Three lock steps (3 chambers, 1 2 3) lift ships about 26 m up to lake level, like water elevators",
+   "verdict": "verified",
+   "detail": "Gatun Locks: 3 steps (Pedro Miguel 1, Miraflores 2 on the Pacific side); Agua Clara/Cocoli Neopanamax locks: three nearly equal steps of about 26 m total. 26 m = 85 ft lift, Gatun Locks 3 steps per UF facts sheet.",
+   "sources": [
+    "https://www.uflib.ufl.edu/spec/pcm/InterestingFacts.pdf",
+    "https://www.porttechnology.org/wp-content/uploads/2019/05/Panama_Canal_MWH_PT63_V2.pdf",
+    "https://pancanal.com/en/design-of-the-locks/"
+   ]
+  },
+  {
+   "id": "c06",
+   "where": "L04 VO 'lifting ships over the Culebra Cut' + gold Culebra glow",
+   "claim": "Ships are lifted to lake level and cross the Continental Divide through the Culebra Cut",
+   "verdict": "approx",
+   "detail": "The locks lift ships to Gatun Lake level; the 13.7 km Culebra (Gaillard) Cut carries that lake level through the Divide. 'Over' is a simplification of 'up and through'.",
+   "sources": [
+    "https://pancanal.com/en/history-of-the-panama-canal/",
+    "https://www.britannica.com/topic/Panama-Canal"
+   ]
+  },
+  {
+   "id": "c07",
+   "where": "L05 VO 'zero pumps' + pill 'ZERO PUMPS: GRAVITY ONLY'",
+   "claim": "Zero (0) pumps: the locks are filled and emptied by gravity alone",
+   "verdict": "verified",
+   "detail": "ACP: 'No pumps are used'; water flows by gravity from Gatun Lake through culverts.",
+   "sources": [
+    "https://pancanal.com/en/design-of-the-locks/",
+    "https://pancanal.com/en/history-of-the-panama-canal/"
+   ]
+  },
+  {
+   "id": "c08",
+   "where": "L05 VO + BigNum '200M LITERS'",
+   "claim": "About 200 million liters (200,000,000 L) of fresh water per ship transit",
+   "verdict": "approx",
+   "detail": "52 million gallons ~= 197 million liters per Panamax transit (ACP/UF); Neopanamax locks reuse ~60% via water-saving basins so use less per transit.",
+   "sources": [
+    "https://www.uflib.ufl.edu/spec/pcm/InterestingFacts.pdf",
+    "https://en.wikipedia.org/wiki/Panama_Canal",
+    "https://www.porttechnology.org/wp-content/uploads/2019/05/Panama_Canal_MWH_PT63_V2.pdf"
+   ]
+  },
+  {
+   "id": "c09",
+   "where": "L06 VO + orange lake + pill 'DROUGHT: LAKE TOO LOW'",
+   "claim": "When drought lowers Gatun Lake, the ACP cuts daily transits and draft limits",
+   "verdict": "verified",
+   "detail": "2023-24 El Nino drought: transits cut to 22-24/day and draft limits imposed; ACP advisories in 2026 still describe a water deficit and reservation-based slots. ADV A-36-2026: booking system is the only transit guarantee; Neopanamax draft 49.0 ft.",
+   "sources": [
+    "https://pancanal.com/wp-content/uploads/2026/04/ADV-36-2026-Increase-in-the-Number-of-Neopanamax-Booking-Slots-Draft-Adjustment-and-Transit-Reservation-System.pdf",
+    "https://evtms-rpts.pancanal.com/eng/h2o/index.html",
+    "https://www.bloomberg.com/news/articles/2023-11-08/panama-canal-queue-jumper-pays-record-4-million-to-skip-line",
+    "https://www.carbonbrief.org/drought-behind-panama-canals-2023-shipping-disruption-unlikely-without-el-nino"
+   ]
+  },
+  {
+   "id": "c10",
+   "where": "L06 VO + anchored queue of ships at the Pacific anchorage",
+   "claim": "Ships without reservations waited weeks outside the canal",
+   "verdict": "verified",
+   "detail": "Waits of 11 to 21+ days reported in Aug-Nov 2023 (up to ~25 days for some LNG carriers).",
+   "sources": [
+    "https://naturalgasintel.com/news/panama-canal-congestion-boosting-costs-to-move-us-lng-to-asia/",
+    "https://maritime-executive.com/article/panama-canal-auction-sets-record-4m-for-slot-as-congestion-grows",
+    "https://www.reuters.com/world/americas/vessel-wait-times-panama-canal-increased-more-than-40-august-2023-09-02/"
+   ]
+  },
+  {
+   "id": "c11",
+   "where": "L06 VO + BigNum '$4M BID'",
+   "claim": "Ships bid up to 4 million dollars ($4M) in auctions to skip the line",
+   "verdict": "verified",
+   "detail": "Nov 2023: Eneos paid a record $3.98 million for a transit-slot auction. Old wording 'pay $4 million to pass' fixed to 'bid up to four million to skip the line'; L06 re-voiced.",
+   "sources": [
+    "https://www.bloomberg.com/news/articles/2023-11-08/panama-canal-queue-jumper-pays-record-4-million-to-skip-line",
+    "https://maritime-executive.com/article/panama-canal-auction-sets-record-4m-for-slot-as-congestion-grows"
+   ]
+  },
+  {
+   "id": "c12",
+   "where": "L07 VO + BigNum '82 KM' + thumb '82 KM CANAL'",
+   "claim": "The canal is about 82 km long",
+   "verdict": "approx",
+   "detail": "Commonly cited 82 km (51 mi) Atlantic-Pacific; ACP history page gives ~80 km. Old 'one eighty-two' VO (misheard as 182) rewritten; L07 re-voiced.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Panama_Canal",
+    "https://www.britannica.com/topic/Panama-Canal",
+    "https://pancanal.com/en/history-of-the-panama-canal/"
+   ]
+  },
+  {
+   "id": "c13",
+   "where": "L07 VO 'lifted by rainwater' + pill 'LIFTED BY RAINWATER' + lake fill",
+   "claim": "Every ship is lifted with fresh water from rain-fed Gatun Lake (and Alajuela)",
+   "verdict": "verified",
+   "detail": "Lock water comes from the rain-fed Chagres watershed lakes by gravity. Old 'powered entirely by rainwater' and 'mountain lake' dropped (gates and locomotives are electric).",
+   "sources": [
+    "https://pancanal.com/en/history-of-the-panama-canal/",
+    "https://pancanal.com/en/design-of-the-locks/"
+   ]
+  },
+  {
+   "id": "c14",
+   "where": "thumb text_small 'ATLANTIC' / 'PACIFIC' + L01 pill",
+   "claim": "The canal links the Atlantic (Caribbean) and the Pacific",
+   "verdict": "verified",
+   "detail": "Geographic fact.",
+   "sources": [
+    "https://pancanal.com/en/history-of-the-panama-canal/"
+   ]
+  }
+ ]
+}

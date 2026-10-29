@@ -1,0 +1,71 @@
+{
+ "tts": {
+  "key": "9874b736b35dec23c2d1b453e57e596033064bd0",
+  "ok": true,
+  "seconds": 25.37,
+  "at": "2026-10-30 01:48:52 KST",
+  "note": "7 lines, re-voiced=['L02'], text-drift kept=[]"
+ },
+ "_last_build": {
+  "total_s": 25.4,
+  "stages": [
+   {
+    "stage": "tts",
+    "s": 25.37,
+    "status": "ok"
+   }
+  ],
+  "at": "2026-10-30 01:48:52 KST"
+ },
+ "spec": {
+  "key": "9dee8e36723a96e93fa4a9cdda9ab163cb791526",
+  "ok": true,
+  "seconds": 0.0,
+  "at": "2026-10-30 02:25:10 KST",
+  "note": "declarative episode.json (34 actors)"
+ },
+ "maps": {
+  "key": "340eec7aacfe735fcf663d780f7e9332530f9f9c",
+  "ok": true,
+  "seconds": 40.63,
+  "at": "2026-10-30 02:23:23 KST",
+  "note": "5 layers graded+cached"
+ },
+ "assets": {
+  "key": "f802affc5fbf76bd4c780f0451055391314f6bac",
+  "ok": true,
+  "seconds": 0.12,
+  "at": "2026-10-30 02:25:11 KST",
+  "note": "2 assets, missing=[]"
+ },
+ "build": {
+  "key": "83a4ebb2a681e61f601610befc09f625b1b2f21a",
+  "ok": true,
+  "seconds": 0.0,
+  "at": "2026-10-30 02:25:11 KST",
+  "note": "34 actors, TOT=42.77s, 1284 frames"
+ },
+ "factcheck": {
+  "key": "",
+  "ok": true,
+  "seconds": 0.0,
+  "at": "2026-10-30 02:25:11 KST",
+  "note": "14 claims {'approx': 3, 'fixed': 1, 'verified': 10}",
+  "fails": []
+ },
+ "thumb": {
+  "key": "8d7f739cd47f39e2acc2df99320ec21fc2140b80",
+  "ok": true,
+  "seconds": 0.0,
+  "at": "2026-10-30 02:25:11 KST",
+  "note": "kept thumb_panama-drought-fc.jpg 508 KB"
+ },
+ "preflight": {
+  "key": "17bc99c31938cca2f32e7233b7fbe17bd46272cd",
+  "ok": true,
+  "seconds": 78.8,
+  "at": "2026-10-30 02:26:29 KST",
+  "note": "PASS (--release)",
+  "fails": []
+ }
+}

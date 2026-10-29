@@ -260,6 +260,7 @@
   "fc_factcheck",
   "fc_geo",
   "fc_hero",
+  "fc_landleak",
   "fc_post",
   "fc_render",
   "fc_seamatch",
@@ -295,11 +296,11 @@
  "semantics": {
   "declared": 9,
   "kinds": {
-   "number": 3,
-   "badge": 0,
    "label": 6,
+   "graphic": 0,
    "prop": 0,
-   "graphic": 0
+   "number": 3,
+   "badge": 0
   }
  },
  "stills": {
@@ -322,7 +323,7 @@
    0.541,
    0.573,
    0.565,
-   0.369,
+   0.373,
    0.553,
    0.537,
    0.525
@@ -344,6 +345,60 @@
    32.48,
    37.95,
    41.58
+  ]
+ },
+ "land_sea_leak": {
+  "samples": 87,
+  "worst": [
+   {
+    "t": 24.2,
+    "actor": "PhotoSeaIceFX#sea_ice",
+    "frac": 0.00041,
+    "blob": 26,
+    "land_px": 155688
+   },
+   {
+    "t": 22.2,
+    "actor": "PhotoSeaIceFX#sea_ice",
+    "frac": 0.00037,
+    "blob": 25,
+    "land_px": 150554
+   },
+   {
+    "t": 19.2,
+    "actor": "PhotoSeaIceFX#sea_ice",
+    "frac": 0.00034,
+    "blob": 15,
+    "land_px": 142556
+   },
+   {
+    "t": 25.2,
+    "actor": "PhotoSeaIceFX#sea_ice",
+    "frac": 0.00034,
+    "blob": 30,
+    "land_px": 157424
+   },
+   {
+    "t": 23.2,
+    "actor": "PhotoSeaIceFX#sea_ice",
+    "frac": 0.00033,
+    "blob": 17,
+    "land_px": 153262
+   }
+  ],
+  "tint": [
+   {
+    "layer": "world4",
+    "land_shift": 0.0
+   },
+   {
+    "layer": "bering7_hr",
+    "land_shift": 0.0
+   },
+   {
+    "layer": "bering10_hr",
+    "land_shift": 0.0
+   }
   ]
  },
  "lessons": {
@@ -373,7 +428,8 @@
    "L031:factcheck",
    "L032:staging-repeat",
    "L033:safe-area-clip",
-   "L034:thumb-empty"
+   "L034:thumb-empty",
+   "L039:land-sea-leak"
   ],
   "review_or_actor": [
    "L013:actor:fc_actors.HeroShipFX/HeroLaunchFX/SpeedPinsFX/HurricaneBeltFX/SeaSurfaceFX",

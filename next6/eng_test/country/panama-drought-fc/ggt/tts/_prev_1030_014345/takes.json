@@ -1,0 +1,46 @@
+{
+ "L01": {
+  "hash": "ef0786ff43",
+  "wer": 0.0,
+  "heard": "Why must giant cargo ships climb 26 meters over land to cross the Panama Canal?",
+  "take": 0
+ },
+ "L02": {
+  "hash": "dfbf4f73de",
+  "wer": 0.0,
+  "heard": "France tried digging a flat sea level trench across this 82 kilometer gap in 1881 until landslides buried it.",
+  "take": 0
+ },
+ "L03": {
+  "hash": "73645d3c22",
+  "wer": 0.0,
+  "heard": "Instead, engineers dammed a river to create Gatun Lake, 26 meters high.",
+  "take": 0,
+  "respelling": "Gahtoon Lake"
+ },
+ "L04": {
+  "hash": "5282b389c1",
+  "wer": 0.0,
+  "heard": "Three lock steps work like water elevators, lifting ships over the Culebra cut.",
+  "take": 2,
+  "respelling": "Koo-lebra Cut"
+ },
+ "L05": {
+  "hash": "77559f95d0",
+  "wer": 0.0,
+  "heard": "Zero pumps are used. Gravity flushes 200 million liters of fresh water per ship.",
+  "take": 0
+ },
+ "L06": {
+  "hash": "24172642e0",
+  "wer": 0.0,
+  "heard": "So, when drought hits, ships wait weeks outside, or pay 4 million dollars to pass.",
+  "take": 3
+ },
+ "L07": {
+  "hash": "f477c4c2b5",
+  "wer": 0.0,
+  "heard": "182-kilometer shortcut, powered entirely by rain and a mountain lake.",
+  "take": 0
+ }
+}

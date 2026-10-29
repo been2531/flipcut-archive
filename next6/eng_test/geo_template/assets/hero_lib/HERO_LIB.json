@@ -425,6 +425,41 @@
    ],
    "added": "2026-10-30",
    "note": "mirror tiling looked kaleidoscopic - use kRepeat seamless tile + 37deg second layer; module fc_arctic"
+  },
+  "container_neopanamax_photoreal_3d": {
+   "type": "3d_sprite+actor",
+   "actor": "HeroShipFX",
+   "files": [
+    "container_neopanamax_photoreal_3d.png",
+    "wake_photoreal_matte.png"
+   ],
+   "params": {
+    "file": "container_neopanamax_photoreal_3d.png",
+    "wake_photo": {
+     "file": "wake_photoreal_matte.png",
+     "length": 2.9,
+     "flow": 0.55,
+     "boil": 0.018
+    },
+    "refract": 0.03,
+    "size": {
+     "close_px": 900.0,
+     "wide_px": 190.0,
+     "k_close": 30.0,
+     "k_wide": 5000.0
+    }
+   },
+   "min_px": 400,
+   "use": "photoreal top-down Neopanamax container ship (bow +X, multicolour container stacks, white aft bridge) with photo wake + refraction; also a PayoffRoutesFX rider sprite at 80-150 px",
+   "status": "candidate",
+   "id": "container_neopanamax_photoreal_3d",
+   "episodes": [
+    "panama-drought-fc"
+   ],
+   "preview": "previews/container_neopanamax_photoreal_3d.png",
+   "added": "2026-10-30",
+   "flat_frac": 0.021,
+   "source": "1x GenerateImage on #00FF00 -> geo_template/hero_key.py (raw/container_neopanamax_topdown_green.jpg)"
   }
  }
 }
