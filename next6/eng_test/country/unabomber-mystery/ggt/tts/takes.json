@@ -1,0 +1,68 @@
+{
+ "L01": {
+  "hash": "7756e5604d",
+  "wer": 0.0,
+  "heard": "How did the FBI track an invisible criminal across America to one tiny mountain cabin?",
+  "take": 0
+ },
+ "L02": {
+  "hash": "89510f8527",
+  "wer": 0.0,
+  "heard": "In May 1978, a mysterious package was found at a university near Chicago.",
+  "take": 0
+ },
+ "L03": {
+  "hash": "a88742e799",
+  "wer": 0.1,
+  "heard": "Over 17 years, 16 male bombs struck targets from Illinois to California.",
+  "take": 0
+ },
+ "L04": {
+  "hash": "77398c782e",
+  "wer": 0.0,
+  "heard": "Several were mailed from hub cities like Salt Lake City and the San Francisco Bay Area.",
+  "take": 0
+ },
+ "L05": {
+  "hash": "c3334457b8",
+  "wer": 0.0,
+  "heard": "Investigators mapped every postmark, flight path, and timber clue.",
+  "take": 0
+ },
+ "L06": {
+  "hash": "74e1bf45b4",
+  "wer": 0.0,
+  "heard": "Even as mountain storms swept the Rockies, one clue stood out.",
+  "take": 1
+ },
+ "L07": {
+  "hash": "77b8decc3f",
+  "wer": 0.0,
+  "heard": "In 1995, a 35,000-word manifesto was sent to national newspapers.",
+  "take": 0
+ },
+ "L08": {
+  "hash": "88a39e0525",
+  "wer": 0.0,
+  "heard": "A social worker recognized its rare phrases as his estranged brother's writing.",
+  "take": 0
+ },
+ "L09": {
+  "hash": "aa9aedd2a9",
+  "wer": 0.0,
+  "heard": "Leading agents 2,000 kilometers west to a remote forest outside Lincoln, Montana.",
+  "take": 1
+ },
+ "L10": {
+  "hash": "9c26d06ea2",
+  "wer": 0.0,
+  "heard": "There stood a 3 by 4 meter plywood cabin with no electricity or running water.",
+  "take": 0
+ },
+ "L11": {
+  "hash": "334a25e938",
+  "wer": 0.0,
+  "heard": "17 years of clues, solved by one family letter and one dot in the woods.",
+  "take": 0
+ }
+}

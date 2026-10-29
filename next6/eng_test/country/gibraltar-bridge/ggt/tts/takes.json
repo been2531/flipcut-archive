@@ -1,0 +1,50 @@
+{
+ "L01": {
+  "hash": "f390e50845",
+  "wer": 0.0,
+  "heard": "Why is there still zero bridge across this 14-kilometer gap between Europe and Africa?",
+  "take": 0
+ },
+ "L02": {
+  "hash": "f005f8c2a4",
+  "wer": 0.0,
+  "heard": "At the Strait of Gibraltar, Spain and Morocco sit closer than many bridges in China.",
+  "take": 0
+ },
+ "L03": {
+  "hash": "8efac21b2d",
+  "wer": 0.0,
+  "heard": "First, right beneath this narrow channel drops a 900-meter underwater canyon.",
+  "take": 0
+ },
+ "L04": {
+  "hash": "86aea44481",
+  "wer": 0.0,
+  "heard": "That's deeper than the Burj Khalifa is tall, with violent two-way currents.",
+  "take": 1
+ },
+ "L05": {
+  "hash": "166e272bfb",
+  "wer": 0.0,
+  "heard": "Second, a floating bridge would block 300 ships a day over an active fault line.",
+  "take": 0
+ },
+ "L06": {
+  "hash": "11e474d579",
+  "wer": 0.0,
+  "heard": "Instead, engineers found a shallower 300-meter ridge west toward Tangier.",
+  "take": 0
+ },
+ "L07": {
+  "hash": "49de505286",
+  "wer": 0.0,
+  "heard": "Here, Spain and Morocco plan a 38-kilometer rail tunnel under the sea.",
+  "take": 0
+ },
+ "L08": {
+  "hash": "d55caae5db",
+  "wer": 0.0,
+  "heard": "One 14-kilometer gap, a 900-meter abyss, and one subsea tunnel.",
+  "take": 0
+ }
+}

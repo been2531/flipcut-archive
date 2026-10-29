@@ -1,0 +1,74 @@
+{
+ "L01": {
+  "hash": "3ed66b7449",
+  "wer": 0.0,
+  "heard": "Why did Japan build a major airport five kilometers out at sea?",
+  "take": 0
+ },
+ "L02": {
+  "hash": "1c395b4c07",
+  "wer": 0.0,
+  "heard": "This is Kansai International Airport, in Osaka Bay.",
+  "take": 0
+ },
+ "L03": {
+  "hash": "35d01988be",
+  "wer": 0.0,
+  "heard": "Osaka's old airport, Itami, sits right inside the city.",
+  "take": 0
+ },
+ "L04": {
+  "hash": "4256a12086",
+  "wer": 0.0,
+  "heard": "Because of the noise, it must close every night.",
+  "take": 0
+ },
+ "L05": {
+  "hash": "501187ce24",
+  "wer": 0.0,
+  "heard": "So Japan built a brand new island, five kilometers offshore.",
+  "take": 0
+ },
+ "L06": {
+  "hash": "e73fe3831e",
+  "wer": 0.0,
+  "heard": "With no homes nearby, it can fly 24 hours a day.",
+  "take": 0
+ },
+ "L07": {
+  "hash": "66d254bbba",
+  "wer": 0.0,
+  "heard": "but the seabed is soft clay.",
+  "take": 0
+ },
+ "L08": {
+  "hash": "479cb94f4c",
+  "wer": 0.0,
+  "heard": "The island has sunk almost 14 meters since construction began.",
+  "take": 0
+ },
+ "L09": {
+  "hash": "36c0e94c8c",
+  "wer": 0.0,
+  "heard": "In 2018, Typhoon Jebi's waves poured over the seawall.",
+  "take": 0
+ },
+ "L10": {
+  "hash": "8b56faba3b",
+  "wer": 0.0,
+  "heard": "A tanker hit the bridge, cutting the airport off.",
+  "take": 0
+ },
+ "L11": {
+  "hash": "d1805ffc35",
+  "wer": 0.1,
+  "heard": "So its seawalls were raised by up to 2.7 meters.",
+  "take": 0
+ },
+ "L12": {
+  "hash": "70e601f748",
+  "wer": 0.0,
+  "heard": "One island, built at sea to escape the noise.",
+  "take": 0
+ }
+}

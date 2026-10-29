@@ -15,7 +15,10 @@ __pycache__/
 node_modules/
 frames/
 frames_*/
-tts/
+tts/*
+!**/ggt/tts/*.json
+.fc_cache/
+_lcache/
 parts/
 _scratch/
 tiles/

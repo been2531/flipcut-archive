@@ -1,0 +1,134 @@
+{
+ "L01": {
+  "hash": "35122ea5f2",
+  "wer": 0.0,
+  "heard": "Why does this country keep two giant doors next to the sea?",
+  "take": 0
+ },
+ "L02": {
+  "hash": "02e78b2045",
+  "wer": 0.14285714285714285,
+  "heard": "This is the Maisland Barrier, near Rotterdam.",
+  "take": 0
+ },
+ "L03": {
+  "hash": "070c4ed2dc",
+  "wer": 0.0,
+  "heard": "Each gate is 210 meters wide.",
+  "take": 0
+ },
+ "L04": {
+  "hash": "d9e444c848",
+  "wer": 0.0,
+  "heard": "No flood barrier has bigger moving parts.",
+  "take": 0
+ },
+ "L05": {
+  "hash": "305756249d",
+  "wer": 0.0,
+  "heard": "To see why, go back to 91853.",
+  "take": 0
+ },
+ "L06": {
+  "hash": "cbc0398648",
+  "wer": 0.0,
+  "heard": "One winter night, a storm and a spring tide struck together.",
+  "take": 0
+ },
+ "L07": {
+  "hash": "29ab35e0c8",
+  "wer": 0.3333333333333333,
+  "heard": "Dykes broke in over 150 places.",
+  "take": 0
+ },
+ "L08": {
+  "hash": "f433fb2dbe",
+  "wer": 0.0,
+  "heard": "1,836 people died.",
+  "take": 0
+ },
+ "L09": {
+  "hash": "43078c5b8a",
+  "wer": 0.0,
+  "heard": "So they built the Delta Works, dams, locks and storm barriers.",
+  "take": 0
+ },
+ "L10": {
+  "hash": "8e4a8d33c8",
+  "wer": 0.0,
+  "heard": "A 700-kilometer coastline became 80.",
+  "take": 0
+ },
+ "L11": {
+  "hash": "1abb5a9d72",
+  "wer": 0.0,
+  "heard": "The last piece, in 1997, was this barrier.",
+  "take": 0
+ },
+ "L12": {
+  "hash": "317d01f620",
+  "wer": 0.0,
+  "heard": "But here's the twist. Its doors usually aren't in the water.",
+  "take": 0
+ },
+ "L13": {
+  "hash": "f996e51024",
+  "wer": 0.0,
+  "heard": "Each gate rests in a dock on the bank, so ships pass freely.",
+  "take": 0
+ },
+ "L14": {
+  "hash": "5200af38ee",
+  "wer": 0.0,
+  "heard": "If the water is forecast over 3 meters,",
+  "take": 0
+ },
+ "L15": {
+  "hash": "f25f07652d",
+  "wer": 0.0,
+  "heard": "They close automatically.",
+  "take": 0
+ },
+ "L16": {
+  "hash": "c64a586277",
+  "wer": 0.0,
+  "heard": "The gates swing out fill with water and sink to the bottom.",
+  "take": 0
+ },
+ "L17": {
+  "hash": "8ca906fbf5",
+  "wer": 0.0,
+  "heard": "within two hours.",
+  "take": 0
+ },
+ "L18": {
+  "hash": "548fd91240",
+  "wer": 0.0,
+  "heard": "(reused v34 take of the same line)",
+  "take": -1
+ },
+ "L19": {
+  "hash": "73caa8d22c",
+  "wer": 0.0,
+  "heard": "Every September, it's closed as a test.",
+  "take": 0
+ },
+ "L20": {
+  "hash": "e1d1d2b524",
+  "wer": 0.0,
+  "heard": "but it first closed at full storm level in December 2023.",
+  "take": 0
+ },
+ "L21": {
+  "hash": "71ba4b0ab1",
+  "wer": 0.0,
+  "heard": "alongside every storm barrier in the country.",
+  "take": 1
+ },
+ "L22": {
+  "hash": "d55b9372e5",
+  "wer": 0.0,
+  "heard": "guarding 2 million people in South Holland.",
+  "take": 0
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "L01": {
+  "hash": "5082b38c75",
+  "wer": 0.0,
+  "heard": "How did a quiet summer workshop on one college campus spark the global AI boom?",
+  "take": 0
+ },
+ "L02": {
+  "hash": "49dbedc413",
+  "wer": 0.0,
+  "heard": "This is Dartmouth College in New Hampshire.",
+  "take": 0
+ },
+ "L03": {
+  "hash": "626e60c0cd",
+  "wer": 0.0,
+  "heard": "In 1956, ten scientists met here and coined the term artificial intelligence.",
+  "take": 0
+ },
+ "L04": {
+  "hash": "ba45978cad",
+  "wer": 0.0,
+  "heard": "For decades, progress moved slowly across university labs.",
+  "take": 0
+ },
+ "L05": {
+  "hash": "092df784f6",
+  "wer": 0.0,
+  "heard": "Then in 2016, at Google DeepMind in London, an AI mastered the ancient game of Go.",
+  "take": 0
+ },
+ "L06": {
+  "hash": "3dba83dab1",
+  "wer": 0.0,
+  "heard": "and flew to Seoul to defeat world champion Lee Sedol four games to one.",
+  "take": 0,
+  "respelling": "Soul"
+ },
+ "L07": {
+  "hash": "1dd592d9ca",
+  "wer": 0.0,
+  "heard": "Six years later, in San Francisco's Mission District, OpenAI launched ChatGPT to the world.",
+  "take": 0
+ },
+ "L08": {
+  "hash": "82b72e4314",
+  "wer": 0.0,
+  "heard": "In just two months, it reached 100 million users.",
+  "take": 0
+ },
+ "L09": {
+  "hash": "803f49c241",
+  "wer": 0.0,
+  "heard": "Today, in Abilene, Texas, massive gigawatt data centers rise to train the next frontier.",
+  "take": 1
+ },
+ "L10": {
+  "hash": "a5ce5ca7d6",
+  "wer": 0.0,
+  "heard": "from one campus hall in 1956 to a planet wired for AI.",
+  "take": 0
+ }
+}

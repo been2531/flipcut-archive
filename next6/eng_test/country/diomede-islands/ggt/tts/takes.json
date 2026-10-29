@@ -1,0 +1,51 @@
+{
+ "L01": {
+  "hash": "b457730020",
+  "wer": 0.0,
+  "heard": "Why are the United States and Russia only four kilometers apart at these two islands?",
+  "take": 0
+ },
+ "L02": {
+  "hash": "e8f65450fa",
+  "wer": 0.0,
+  "heard": "In the middle of the 82-kilometer Bering Strait sit Big Diomede and Little Diomede.",
+  "take": 3,
+  "respelling": "Dye-oh-meed"
+ },
+ "L03": {
+  "hash": "7d82afbf3d",
+  "wer": 0.08333333333333333,
+  "heard": "just 3.8 kilometers separates a Russian military base from an Alaskan village",
+  "take": 0
+ },
+ "L04": {
+  "hash": "722ba5a22a",
+  "wer": 0.0,
+  "heard": "Every winter, thick Arctic sea ice freezes the gap into a solid bridge.",
+  "take": 0
+ },
+ "L05": {
+  "hash": "85dbeb8e7f",
+  "wer": 0.0,
+  "heard": "You could walk across, but a guarded  military border blocks the ice.",
+  "take": 0
+ },
+ "L06": {
+  "hash": "a0a57d39bb",
+  "wer": 0.0,
+  "heard": "Even stranger, the International Date Line slices right between them.",
+  "take": 2
+ },
+ "L07": {
+  "hash": "e819ed8631",
+  "wer": 0.0,
+  "heard": "When it's Saturday noon in America, Russia next door is 21 hours ahead in Sunday.",
+  "take": 0
+ },
+ "L08": {
+  "hash": "33314a9f27",
+  "wer": 0.0,
+  "heard": "Two tiny islands, a four kilometer gap, and 21 hours apart.",
+  "take": 0
+ }
+}

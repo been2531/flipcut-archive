@@ -1,0 +1,58 @@
+{
+ "L02": {
+  "hash": "da9e020bca",
+  "wer": 0.0,
+  "heard": "Open any live flight map over Asia, and planes curve around one giant empty zone.",
+  "take": 0
+ },
+ "L04": {
+  "hash": "a617dfc610",
+  "wer": 0.0,
+  "heard": "Along its southern edge  rise the Himalayas  and Mount Everest  at 8,800 meters.",
+  "take": 1,
+  "respelling": "Him-uh-lay-uhs"
+ },
+ "L05": {
+  "hash": "5cb70e582b",
+  "wer": 0.0,
+  "heard": "Airliners cruise higher at 10,600 meters, so why not fly straight across?",
+  "take": 2
+ },
+ "L06": {
+  "hash": "62740f1b34",
+  "wer": 0.0,
+  "heard": "If cabin pressure fails, oxygen masks last only 10 minutes while pilots dive to 3,000 meters.",
+  "take": 2
+ },
+ "L08": {
+  "hash": "f54c425679",
+  "wer": 0.09090909090909091,
+  "heard": "Across 2,500 kilometers  of mountains, Lhaso is one of the only diversion  airports.",
+  "take": 2,
+  "respelling": "Lah-suh"
+ },
+ "L09": {
+  "hash": "1d77691c68",
+  "wer": 0.0,
+  "heard": "So airlines detour thousands of kilometers north or south  around the roof of the world.",
+  "take": 0
+ },
+ "L01": {
+  "hash": "7c85ee8784",
+  "wer": 0.0,
+  "heard": "Why do commercial airplanes almost never fly directly over the Tibetan Plateau?",
+  "take": 0
+ },
+ "L03": {
+  "hash": "951ba6d6d5",
+  "wer": 0.0,
+  "heard": "This is Tibet, a vast roof of rock averaging 4,500 meters high.",
+  "take": 0
+ },
+ "L07": {
+  "hash": "5d07581253",
+  "wer": 0.0,
+  "heard": "Over Tibet, 3000 meters is underground, meaning a descending plane would hit the plateau.",
+  "take": 0
+ }
+}

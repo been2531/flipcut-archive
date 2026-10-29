@@ -1,0 +1,60 @@
+{
+ "L01": {
+  "hash": "0315e5f9b1",
+  "wer": 0.0,
+  "heard": "Why does Europe ship its giant space rockets 7,000 kilometers across the Atlantic to South America?",
+  "take": 0,
+  "pinned": true
+ },
+ "L02": {
+  "hash": "a36573975f",
+  "wer": 0.0,
+  "heard": "Launching east from mainland Europe would drop rocket stages over crowded cities and foreign countries.",
+  "take": 0,
+  "pinned": true
+ },
+ "L03": {
+  "hash": "261a069c0c",
+  "wer": 0.06666666666666667,
+  "heard": "Instead, in French gianou sits the Kourou spaceport with a 102 degree open ocean corridor.",
+  "take": null,
+  "recovered": "original approved take recovered from lossless build mix (mixkit2 inversion, 98.7% samples bit-exact int16); see _refactor_1029/recover",
+  "pinned": true
+ },
+ "L04": {
+  "hash": "63ad66c33e",
+  "wer": 0.07692307692307693,
+  "heard": "Just five degrees north of the equator, Earth spins east at 1,670 km per hour.",
+  "take": 0,
+  "pinned": true
+ },
+ "L05": {
+  "hash": "67307820cd",
+  "wer": 0.0,
+  "heard": "That free slingshot boosts Arianne rocket payload by 15% as stages drop safely at sea.",
+  "take": null,
+  "recovered": "original approved take recovered from lossless build mix (mixkit2 inversion, 98.7% samples bit-exact int16); see _refactor_1029/recover",
+  "pinned": true
+ },
+ "L06": {
+  "hash": "5187a52152",
+  "wer": 0.0,
+  "heard": "From this jungle pad, Europe launched the James Webb Space Telescope deep into space.",
+  "take": 0,
+  "pinned": true
+ },
+ "L07": {
+  "hash": "ce0d32bd28",
+  "wer": 0.0,
+  "heard": "Sitting outside the Atlantic Hurricane belt also keeps the pad safe from tropical storms.",
+  "take": 0,
+  "pinned": true
+ },
+ "L08": {
+  "hash": "fe7da02ddd",
+  "wer": 0.0,
+  "heard": "One 7,000-kilometer voyage, one equatorial slingshot, and Europe's gateway to space.",
+  "take": 0,
+  "pinned": true
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "L01": {
+  "hash": "7e34510b98",
+  "wer": 0.0,
+  "heard": "Why did SpaceX launch 7,000 satellites, just 550 kilometers above Earth?",
+  "take": 0
+ },
+ "L02": {
+  "hash": "1bd89cef5b",
+  "wer": 0.0,
+  "heard": "This is the SpaceX Starlink factory in Redmond, Washington, building six satellites a day.",
+  "take": 0
+ },
+ "L03": {
+  "hash": "a6c4e076fb",
+  "wer": 0.0,
+  "heard": "From Cape Canaveral, Florida, Falcon 9 rockets pack 60 flat satellites into each nosecone.",
+  "take": 1,
+  "respelling": "Cape Ca-nav-er-al"
+ },
+ "L04": {
+  "hash": "4cfa211790",
+  "wer": 0.0,
+  "heard": "Traditional Internet satellites orbit 36,000 kilometers high, causing a 600-millisecond lag.",
+  "take": 0
+ },
+ "L05": {
+  "hash": "920af8468c",
+  "wer": 0.0,
+  "heard": "Starlink orbits 65 times closer at 550 kilometers, cutting lag to 25 milliseconds.",
+  "take": 0
+ },
+ "L06": {
+  "hash": "ac114ffbb0",
+  "wer": 0.0,
+  "heard": "Because each low satellite sees only a  small patch,  thousands must weave a continuous global  grid.",
+  "take": 0
+ },
+ "L07": {
+  "hash": "5dbdd402ec",
+  "wer": 0.0,
+  "heard": "In space, laser beams link satellites at 200 gigabits per second across the Atlantic.",
+  "take": 0
+ },
+ "L08": {
+  "hash": "d7f980cf4c",
+  "wer": 0.0,
+  "heard": "Connecting remote islands, ships, and airplanes from North America to Europe.",
+  "take": 0
+ },
+ "L09": {
+  "hash": "48725b0c40",
+  "wer": 0.0,
+  "heard": "1 Redmond factory, 1 low-orbit shell, and a planet wrapped in laser internet.",
+  "take": 0
+ }
+}

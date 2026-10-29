@@ -1,0 +1,71 @@
+{
+ "L01": {
+  "hash": "ba36c7b933",
+  "wer": 0.0,
+  "heard": "How did one San Jose diner booth build the world's most valuable chip company?",
+  "take": 0,
+  "respelling": "San Ho-zay"
+ },
+ "L02": {
+  "hash": "c54ab0ee7a",
+  "wer": 0.0,
+  "heard": "This is the Berryessa Denny's in San Jose, California.",
+  "take": 0,
+  "respelling": "San Ho-zay"
+ },
+ "L03": {
+  "hash": "f5b6786938",
+  "wer": 0.0,
+  "heard": "In 1993, three engineers sketched NVIDIA here over bottomless coffee.",
+  "take": 0
+ },
+ "L04": {
+  "hash": "a7e1577791",
+  "wer": 0.0,
+  "heard": "Just 10 kilometers west in Santa Clara, they designed a radical new processor.",
+  "take": 0
+ },
+ "L05": {
+  "hash": "bf2eb62da1",
+  "wer": 0.0,
+  "heard": "A graphics chip that runs thousands of calculations at once.",
+  "take": 0
+ },
+ "L06": {
+  "hash": "b721ecccea",
+  "wer": 0.0,
+  "heard": "To build it, NVIDIA looked 10,000 kilometers across the Pacific.",
+  "take": 0
+ },
+ "L07": {
+  "hash": "80587cb6e2",
+  "wer": 0.0,
+  "heard": "To Hsinchu, Taiwan, home of TSMC's giant silicon foundries.",
+  "take": 0,
+  "respelling": "Shin-choo"
+ },
+ "L08": {
+  "hash": "6172a5541d",
+  "wer": 0.15384615384615385,
+  "heard": "Even through Pacific Typhoons, these clean rooms etch billions of transistors onto each wafer.",
+  "take": 0
+ },
+ "L09": {
+  "hash": "af271c12cf",
+  "wer": 0.0,
+  "heard": "Finished chips fly back to Santa Clara, where Nvidia's glass rings rise today.",
+  "take": 0
+ },
+ "L10": {
+  "hash": "9d02a456b8",
+  "wer": 0.0,
+  "heard": "When the AI boom hit, those gaming chips became the engine of artificial intelligence.",
+  "take": 1
+ },
+ "L11": {
+  "hash": "1aebc0fe52",
+  "wer": 0.1111111111111111,
+  "heard": "one roadside diner, one ocean bridge, and a $4 trillion giant.",
+  "take": 0
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "L01": {
+  "hash": "2fd2345ba1",
+  "wer": 0.0,
+  "heard": "Why does Korea's space rocket always launch from this one tiny island?",
+  "take": 1
+ },
+ "L02": {
+  "hash": "3056106e78",
+  "wer": 0.0,
+  "heard": "This is the Naro Space Center at the tip of Go Heung.",
+  "take": 3
+ },
+ "L03": {
+  "hash": "6509a2affe",
+  "wer": 0.0,
+  "heard": "To build it, Korea compared 11 possible sites.",
+  "take": 0
+ },
+ "L04": {
+  "hash": "7c27a37359",
+  "wer": 0.0,
+  "heard": "From the east coast, a rocket would fly over Japan.",
+  "take": 0
+ },
+ "L05": {
+  "hash": "8cb374fe72",
+  "wer": 0.0,
+  "heard": "From the West Coast over China",
+  "take": 0
+ },
+ "L06": {
+  "hash": "a15de8ddec",
+  "wer": 0.0,
+  "heard": "But from here, the sea to the south is open.",
+  "take": 0
+ },
+ "L07": {
+  "hash": "974d66b182",
+  "wer": 0.0,
+  "heard": "a launch window just 15 degrees wide",
+  "take": 0
+ },
+ "L08": {
+  "hash": "f8f87005d5",
+  "wer": 0.14285714285714285,
+  "heard": "Nuri threads it, passing less than 100 kilometers from Jeju and Japan's Fukuei Island.",
+  "take": 2,
+  "respelling": "Fookoo-ay"
+ },
+ "L09": {
+  "hash": "e6f1473bee",
+  "wer": 0.0,
+  "heard": "Its first stage drops into the sea about 400 kilometers out.",
+  "take": 0
+ },
+ "L10": {
+  "hash": "fd69b99412",
+  "wer": 0.0,
+  "heard": "The second falls east of the Philippines, 2,800 kilometers away.",
+  "take": 3
+ },
+ "L11": {
+  "hash": "d3fd5a2d8e",
+  "wer": 0.0,
+  "heard": "Minutes later, its satellites reach orbit.",
+  "take": 0
+ },
+ "L12": {
+  "hash": "e656e4d7d2",
+  "wer": 0.0,
+  "heard": "One tiny island, one narrow window to space.",
+  "take": 0
+ }
+}

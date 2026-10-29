@@ -1,0 +1,105 @@
+{
+ "L01": {
+  "hash": "a09ced15bf",
+  "wer": 0.0,
+  "heard": "Why did South Korea build a wall straight across the sea?",
+  "take": 2
+ },
+ "L02": {
+  "hash": "9bee25f548",
+  "wer": 0.0,
+  "heard": "This is the Semangam Sea Wall on the West Coast.",
+  "take": 4,
+  "respelling": "Seh-mahn-gum"
+ },
+ "L03": {
+  "hash": "3e2ab95b5a",
+  "wer": 0.16666666666666666,
+  "heard": "It runs 33.9 kilometers between two headlands.",
+  "take": 0
+ },
+ "L04": {
+  "hash": "61884c8d20",
+  "wer": 0.0,
+  "heard": "Guinness calls it the longest sea wall on earth.",
+  "take": 1
+ },
+ "L05": {
+  "hash": "b445aed1e8",
+  "wer": 0.125,
+  "heard": "1.4 kilometers longer than the Dutch record holder.",
+  "take": 0
+ },
+ "L06": {
+  "hash": "f3c1ef94ef",
+  "wer": 0.0,
+  "heard": "Before it, this bay was a vast tidal flat.",
+  "take": 0
+ },
+ "L07": {
+  "hash": "1edabcdedd",
+  "wer": 0.0,
+  "heard": "And twice a day, the Yellow Sea poured in and out.",
+  "take": 0
+ },
+ "L08": {
+  "hash": "8b168ecfb2",
+  "wer": 0.0,
+  "heard": "In 1991, crews started closing it off.",
+  "take": 2
+ },
+ "L09": {
+  "hash": "6c20f99e91",
+  "wer": 0.0,
+  "heard": "dumping rock into currents up to 7 meters per second.",
+  "take": 0
+ },
+ "L10": {
+  "hash": "8b3b3b0bc1",
+  "wer": 0.0,
+  "heard": "The last gap was sealed in 2006.",
+  "take": 0
+ },
+ "L11": {
+  "hash": "5fae782c90",
+  "wer": 0.0,
+  "heard": "And  the wall was finished in 2010, after 19 years.",
+  "take": 0
+ },
+ "L12": {
+  "hash": "4617d32f2f",
+  "wer": 0.0,
+  "heard": "It averages 36 meters tall, but most of it is underwater.",
+  "take": 0
+ },
+ "L13": {
+  "hash": "1c6f5ff237",
+  "wer": 0.0,
+  "heard": "Behind it, the old sea is becoming new land.",
+  "take": 0
+ },
+ "L14": {
+  "hash": "2b8011e883",
+  "wer": 0.0,
+  "heard": "about 400 square kilometers, two-thirds the size of Seoul.",
+  "take": 1
+ },
+ "L15": {
+  "hash": "ea00b33c8d",
+  "wer": 0.125,
+  "heard": "And on top runs a road that cuts the drive from Gunsan to Buon by 50 km.",
+  "take": 0
+ },
+ "L16": {
+  "hash": "c502073dc4",
+  "wer": 0.0,
+  "heard": "Today, just two sluice gates still let seawater in and out.",
+  "take": 1
+ },
+ "L17": {
+  "hash": "e68cd7cd8b",
+  "wer": 0.0,
+  "heard": "One wall and Korea's map was redrawn.",
+  "take": 0
+ }
+}

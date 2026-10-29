@@ -1,0 +1,64 @@
+{
+ "L01": {
+  "hash": "be20896653",
+  "wer": 0.07692307692307693,
+  "heard": "Why does 99% of global Internet traffic squeeze through one narrow Middle East Strait?",
+  "take": 0
+ },
+ "L02": {
+  "hash": "b369c14156",
+  "wer": 0.0,
+  "heard": "Most people think the internet lives in space, but satellites carry less than 1 percent.",
+  "take": 1
+ },
+ "L03": {
+  "hash": "ae8875ada3",
+  "wer": 0.0,
+  "heard": "Instead, 500,000 miles of garden hose-thin fiber cables cross the ocean floor.",
+  "take": 0
+ },
+ "L04": {
+  "hash": "d373637cbd",
+  "wer": 0.0,
+  "heard": "To link Europe and Asia, cables thread through Egypt and the Red Sea.",
+  "take": 0
+ },
+ "L05": {
+  "hash": "9a0596e499",
+  "wer": 0.0,
+  "heard": "squeezing through the 29-kilometer Bab el-Mandeb Strait beside Yemen.",
+  "take": 0,
+  "respelling": "Bab el Man-deb"
+ },
+ "L06": {
+  "hash": "4388f3f9e1",
+  "wer": 0.0,
+  "heard": "Inside this tiny bottleneck, 17 cables owned by Google Meta and Amazon lie side by side.",
+  "take": 0
+ },
+ "L07": {
+  "hash": "913e50074b",
+  "wer": 0.0,
+  "heard": "In 2024, one sinking cargo ship dragged its steel anchor across the seabed.",
+  "take": 0
+ },
+ "L08": {
+  "hash": "eece6f2c60",
+  "wer": 0.0,
+  "heard": "severing multiple cables at once and slowing data across two continents.",
+  "take": 0
+ },
+ "L09": {
+  "hash": "a4c0aa5b91",
+  "wer": 0.0,
+  "heard": "Eastward in the 39-kilometer strait of Hormuz, another critical fiber bundle faces the same risk.",
+  "take": 1,
+  "respelling": "Strait of Hor-mooz"
+ },
+ "L10": {
+  "hash": "b8cff0805a",
+  "wer": 0.0,
+  "heard": "One dragging anchor in one narrow strait can shake the entire global Internet.",
+  "take": 0
+ }
+}
