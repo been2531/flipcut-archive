@@ -622,7 +622,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-30T01:18:35",
+ "updated": "2026-10-30T01:38:13",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -700,20 +700,20 @@
   },
   "next6/eng_test/country/diomede-islands-fc/diomede-islands-fc.mp4": {
    "asset": "next6__eng_test__country__diomede-islands-fc__diomede-islands-fc.mp4",
-   "mtime": "2026-10-30T01:12:24",
+   "mtime": "2026-10-30T01:34:59",
    "path": "next6/eng_test/country/diomede-islands-fc/diomede-islands-fc.mp4",
-   "sha256": "fb5572cb24b13f05bf36a22847961c2da29e1fc4978ca043ee4cf00006548d1f",
-   "size": 116765994,
+   "sha256": "5db0cec6ed875a53ea98530a91d801d8b5410b8cbabb8a7a0d0cd465f15fc98b",
+   "size": 124085615,
    "tag": "videos-20261030",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261030/next6__eng_test__country__diomede-islands-fc__diomede-islands-fc.mp4"
   },
   "next6/eng_test/country/diomede-islands-fc/ggt/diomede-islands-fc.mp4": {
    "asset": "next6__eng_test__country__diomede-islands-fc__diomede-islands-fc.mp4",
    "dedup_of": "next6/eng_test/country/diomede-islands-fc/diomede-islands-fc.mp4",
-   "mtime": "2026-10-30T01:12:24",
+   "mtime": "2026-10-30T01:34:59",
    "path": "next6/eng_test/country/diomede-islands-fc/ggt/diomede-islands-fc.mp4",
-   "sha256": "fb5572cb24b13f05bf36a22847961c2da29e1fc4978ca043ee4cf00006548d1f",
-   "size": 116765994,
+   "sha256": "5db0cec6ed875a53ea98530a91d801d8b5410b8cbabb8a7a0d0cd465f15fc98b",
+   "size": 124085615,
    "tag": "videos-20261030",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261030/next6__eng_test__country__diomede-islands-fc__diomede-islands-fc.mp4"
   },
@@ -726,6 +726,16 @@
    "size": 26197579,
    "tag": "videos-20261029",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261029/next6__eng_test__country__diomede-islands__diomede-islands.mp4"
+  },
+  "next6/eng_test/country/diomede-islands/_bak_bEsS_1030/diomede-islands.mp4": {
+   "asset": "next6__eng_test__country__diomede-islands__diomede-islands.mp4",
+   "dedup_of": "next6/eng_test/country/diomede-islands/diomede-islands.mp4",
+   "mtime": "2026-10-30T00:15:55",
+   "path": "next6/eng_test/country/diomede-islands/_bak_bEsS_1030/diomede-islands.mp4",
+   "sha256": "680ba29775be2fad8e9d88abb880b77a955510e11529e39a10f0bdb66c5cc3dd",
+   "size": 26855204,
+   "tag": "videos-20261030",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261030/next6__eng_test__country__diomede-islands__diomede-islands.mp4"
   },
   "next6/eng_test/country/diomede-islands/diomede-islands.mp4": {
    "asset": "next6__eng_test__country__diomede-islands__diomede-islands.mp4",

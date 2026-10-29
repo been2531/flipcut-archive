@@ -796,7 +796,7 @@ class SeaSurfaceFX(FCActor):
         sea = (~m[py, px]).astype(np.uint8) * 255
         if s.mask_layer:
             wm, j = _water_mask(s.mask_layer); hh, ww = wm.shape
-            u = (X - j["x0"]) / (j["x1"] - j["x0"]); v = (j["ytop"] - Yy) / (j["ytop"] - j["ybot"]); inside = (u >= 0) & (u < 1) & (v >= 0) & (v < 1)
+            u = (X - j["x0"]) / (j["x1"] - j["x0"]); v = (j["ytop"] - Yy) / (j["ytop"] - j["ybot"]); inside = (u >= 0.004) & (u < 0.996) & (v >= 0.004) & (v < 0.996)   # (diomede 1030) edge rows of the plate mask are 0 -> flickering seam line
             fine = wm[np.clip((v * hh).astype(int), 0, hh - 1), np.clip((u * ww).astype(int), 0, ww - 1)]
             sea = np.where(inside, fine, sea).astype(np.uint8)
         if sea.max() == 0: return

@@ -32,11 +32,6 @@
    ]
   },
   {
-   "episode": "diomede-islands-fc",
-   "date": "2026-10-30",
-   "shots": []
-  },
-  {
    "episode": "kourou-rocket",
    "date": "2026-10-30",
    "shots": [
@@ -57,6 +52,11 @@
      "livery": "{}"
     }
    ]
+  },
+  {
+   "episode": "diomede-islands-fc",
+   "date": "2026-10-30",
+   "shots": []
   }
  ]
 }

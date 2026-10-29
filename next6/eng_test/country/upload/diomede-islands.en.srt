@@ -59,22 +59,22 @@ Even stranger, the International Date Line
 slices right between them.
 
 16
-00:00:30,469 --> 00:00:31,929
-When it's Saturday noon
+00:00:30,469 --> 00:00:31,249
+When it's Saturday
 
 17
-00:00:31,929 --> 00:00:34,129
+00:00:31,249 --> 00:00:33,749
 in America, Russia is already
 
 18
-00:00:34,129 --> 00:00:36,888
+00:00:33,749 --> 00:00:36,269
 Sunday, almost a day ahead.
 
 19
-00:00:36,888 --> 00:00:40,088
+00:00:36,269 --> 00:00:39,469
 Two tiny islands, a 4 km gap, and
 
 20
-00:00:40,088 --> 00:00:41,818
+00:00:39,469 --> 00:00:41,199
 almost a whole day apart.
 
