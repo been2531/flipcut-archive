@@ -224,6 +224,8 @@ for a_, b_ in zip(_mv, _mv[1:]):
     if b_["ta"] - a_["ta"] < CAM_GAP: _cfails.append(f"moves start {a_['ta']:.1f}s and {b_['ta']:.1f}s (< {CAM_GAP}s apart)")
 for sh in getattr(ep.camk, "shots", []):
     for kk in ("rin", "rout"):
+        if kk == "rin" and sh.get("t0", 1.0) <= 0.05: continue          # starts locked at frame 0 (cold open on the hero): no ramp-in exists
+        if kk == "rout" and sh.get("t1", 0.0) >= ep.TOT - 0.05: continue
         if sh.get(kk, 0.6) < CAM_RAMP_MIN: _cfails.append(f"hero track {getattr(sh['actor'],'tag','')} {kk}={sh.get(kk,0.6)} (< {CAM_RAMP_MIN})")
 R["camera"]["smooth"] = dict(_cs, fails=_cfails)
 if _cfails: fail("camera-smooth", f"[camera-smooth] {len(_cfails)}: {_cfails[:5]} (lesson t686u)")
@@ -595,6 +597,7 @@ for _sh in getattr(ep.camk, "shots", []):   # hero locked + camera still -> the 
     for _t in np.arange(_sh["t0"], _sh["t1"], 0.25):
         _wq, _q = ep.camk.weight(_t)
         if _q is not _sh or _wq < 0.95 or not hasattr(_a, "qc_anchor"): continue
+        if _sh.get("release_out") and _t > _sh["t1"] - _sh.get("rout", 0.9): continue   # lock released for the pull-back: hero may sail out
         _x, _y = _a.qc_anchor(ep.camk.view(_t), _t)
         if not (SAFE_M <= _x <= W - SAFE_M and SAFE_M <= _y <= SAFE_YMAX): _sa[f"hero {getattr(_a,'tag','')} @{_t:.1f}"] = ("-", [round(_x), round(_y)], ["hero centre off-frame during lock"])
 R["safe_area"] = {k: [v[0], v[1], v[2]] for k, v in _sa.items()}
@@ -813,6 +816,7 @@ if not isinstance(TH,dict): fail("thumb","no THUMB dict: dict(text=[2 short line
 else:
     _tx=TH.get("text") or []
     if not 1<=len(_tx)<=2 or any(len(str(x).split())>3 or len(str(x))>16 for x in _tx): fail("thumb",f"text {_tx}: 1-2 lines, <= 3 words / 16 chars each (minimal, large)")
+    if any(len(str(x).split())>4 for x in TH.get("text_small") or []): fail("thumb",f"text_small {TH.get('text_small')}: <= 4 words each (pills / captions)")
     if any(not str(x).isascii() for x in _tx): fail("thumb","thumbnail text must be English (ASCII)")
     if not TH.get("hero"): fail("thumb","THUMB.hero missing: the thumbnail must show the title's promise (hero object/graphic), not a generic frame")
     try: _ttl=json.load(open(f"{EPD}/meta.json")).get("title","")
@@ -828,8 +832,15 @@ else:
             _lf=os.path.splitext(_tf)[0]+"_layout.json"
             if os.path.exists(_lf):
                 _lj=json.load(open(_lf))
+                if _lj.get("preset"):   # (t693u) thumb v2: hero/number/proof/fill/repeat gates
+                    sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),"thumbs")); import thumb2 as _T2
+                    _g=_T2.check_image(_tf,_lj)["fails"]+_T2.repeat_check(os.path.basename(EPD),_lj["preset"])
+                    R["thumb"]["v2"]=dict(preset=_lj["preset"],gates=_g)
+                    for _x in _g: fail("thumb-repeat" if "repeat" in _x else "thumb-empty" if "empty" in _x else "thumb",f"{_x} (lesson t693u)")   # gates [thumb-empty] [thumb-repeat] (L034)
+                elif TH.get("v2"): fail("thumb","THUMB.v2 set but the layout json has no preset - regenerate with --force thumb")
                 for _el in _lj.get("elements",[]):
                     _b=_el["bbox"]
+                    if _el.get("kind")=="hero": continue   # v2 hero may bleed off the frame (dramatic crop); text never covers its key part
                     if _b[0]<95 or _b[1]<200 or _b[2]>985 or _b[3]>1560:
                         fail("thumb",f"thumbnail {_el['kind']} '{_el.get('text','')}' bbox {_b} outside mobile Shorts grid safe box (95,200,985,1560) (lesson ae)")
             _mp4f=f"{EPD}/{os.path.basename(EPD)}.mp4"

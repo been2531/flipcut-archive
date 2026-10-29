@@ -280,6 +280,46 @@
    "quote": "(paraphrased from the owner request) 텍스트와 그래픽이 잘리면 안된다",
    "rule": "Safe area: every text/label/badge/big number/flag/photo card fully inside >= 48 px from left/right/top, y <= 1060, clear of the Shorts button column (x > 960 for y 700-1500); FC pills checked from font metrics; a hero may leave the frame only while moving (frame_entry/pass_by), never during a still lock.",
    "enforcement": "preflight:safe-area-clip"
+  },
+  {
+   "id": "L034",
+   "date": "2026-10-30",
+   "ref": "",
+   "quote": "t693u 썸네일 신경써야 할듯. 최근에 올린 썸네일은 비어보여",
+   "rule": "Thumbnails use thumb2 (v2 recipe): photoreal hero fills 40-50% with depth (vignette/falloff/soft bg), one big number + one visual-proof graphic (caliper/warn glow/map card), lower area filled (flags/inset), text >=48px from edges inside the Shorts safe box and never over the hero key part; composition preset rotates (diagonal/hero_bottom/split/closeup/map_reveal) via THUMB_LOG.json - [thumb-repeat] FAIL vs last 3, [thumb-empty] FAIL if low-detail area >35%.",
+   "enforcement": "preflight:thumb-empty"
+  },
+  {
+   "id": "L035",
+   "date": "2026-10-30",
+   "ref": "",
+   "quote": "t695u 그래픽은 고퀄이어야해",
+   "rule": "Every graphic element (heroes, FX, pills, thumbnails) must be photoreal/cinematic at the kourou ship+wake level: inspect 1:1 closeups of every hero/FX beat before release and reject anything flat, toy-like, low-res, or stuck-on (no shadow/wake/blend with the sea).",
+   "enforcement": "review:closeup-quality"
+  },
+  {
+   "id": "L036",
+   "date": "2026-10-30",
+   "ref": "",
+   "quote": "t696u existing graphics below the bar must also be upgraded, not kept",
+   "rule": "Every build audits ALL beats against the CURRENT bar (not just the new/changed ones): re-run the full gate set + closeup review on old beats and upgrade sub-bar elements (half-desert wides, small pills, soft far-field wake, unreadable deck hero, tiny falling parts, colour-blend seams).",
+   "enforcement": "review:audit-all-beats"
+  },
+  {
+   "id": "L037",
+   "date": "2026-10-30",
+   "ref": "",
+   "quote": "render worker auto-detect counted its own memory-monitor loop as a parallel render",
+   "rule": "fc_render._auto_workers walks /proc, ignores its own ancestors/children and counts only python flipcut/fc_render/render_video/stills/ep_ggt processes; 3 workers if another render is live, else min(5, cores-3, mem/1.3GB).",
+   "enforcement": "actor:fc_render"
+  },
+  {
+   "id": "L038",
+   "date": "2026-10-30",
+   "ref": "t695u/t696u",
+   "quote": "그래픽은 고퀄이어야해 — existing sub-bar graphics must also be upgraded",
+   "rule": "Sea ice = photo texture (seamless kRepeat + rotated second layer + freeze-field mask), never mirror-tiled or procedural; people/calendars = keyed photoreal 3D sprites (fc_arctic); date/border lines = ClipGlowSpline with sweep + screen_px; sea colour matched across all zoom layers (fc_seamatch, stills saturation 0.34-0.67).",
+   "enforcement": "review:closeups"
   }
  ]
 }

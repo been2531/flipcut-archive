@@ -10,30 +10,8 @@
  ],
  "episodes": [
   {
-   "episode": "kourou-rocket",
-   "date": "2026-10-28",
-   "shots": [
-    {
-     "tag": "kourou_hero",
-     "asset": "ship_rocket_photoreal_3d",
-     "preset": "topdown_dive",
-     "angle": "top-down",
-     "grading": "day",
-     "livery": "default"
-    },
-    {
-     "tag": "ariane_launch",
-     "asset": "ariane_rocket_boosters",
-     "preset": "topdown_dive",
-     "angle": "top-down",
-     "grading": "day",
-     "livery": "default"
-    }
-   ]
-  },
-  {
    "episode": "hormuz-chokepoint",
-   "date": "2026-10-29",
+   "date": "2026-10-30",
    "shots": [
     {
      "tag": "tanker1",
@@ -50,6 +28,33 @@
      "angle": "top-down",
      "grading": "day",
      "livery": "{\"hue\": 195, \"sat\": 0.85}"
+    }
+   ]
+  },
+  {
+   "episode": "diomede-islands-fc",
+   "date": "2026-10-30",
+   "shots": []
+  },
+  {
+   "episode": "kourou-rocket",
+   "date": "2026-10-30",
+   "shots": [
+    {
+     "tag": "atl_ship",
+     "asset": "ship_rocket_photoreal_3d",
+     "preset": "topdown_dive",
+     "angle": "top-down",
+     "grading": "day",
+     "livery": "{}"
+    },
+    {
+     "tag": "ariane_launch",
+     "asset": "ariane_rocket_boosters",
+     "preset": "distant_push",
+     "angle": "top-down",
+     "grading": "day",
+     "livery": "{}"
     }
    ]
   }

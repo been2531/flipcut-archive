@@ -1,0 +1,120 @@
+{
+ "slug": "diomede-islands",
+ "checked_kst": "2026-10-30 00:40 KST",
+ "lines_sha": "3550128928f2",
+ "claims": [
+  {
+   "id": "C1",
+   "where": "VO L01, caps",
+   "claim": "The US and Russia are only about four (4) km apart at these two islands (3.8 km rounded up)",
+   "verdict": "approx",
+   "detail": "Closest points 3.8 km (2.4 mi); 'four kilometers' is the rounded hook, the exact 3.8 km is given in L03 and on screen",
+   "sources": [
+    "https://science.nasa.gov/earth/earth-observatory/yesterday-and-tomorrow-islands-91638/",
+    "https://en.wikipedia.org/wiki/Diomede_Islands"
+   ]
+  },
+  {
+   "id": "C2",
+   "where": "VO L01/L08, label 'Two tiny islands'",
+   "claim": "Two (2) islands: Big Diomede (Russia, ~29 km2) and Little Diomede (USA, ~7 km2)",
+   "verdict": "verified",
+   "detail": "total ~35 km2",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Diomede_Islands"
+   ]
+  },
+  {
+   "id": "C3",
+   "where": "VO L02, BigNum '82 KM', caliper",
+   "claim": "The Bering Strait is 82 km wide at its narrowest (Cape Dezhnev - Cape Prince of Wales); the Diomedes sit in the middle",
+   "verdict": "verified",
+   "detail": "NASA: about 82 kilometers (51 miles)",
+   "sources": [
+    "https://science.nasa.gov/earth/earth-observatory/yesterday-and-tomorrow-islands-91638/"
+   ]
+  },
+  {
+   "id": "C4",
+   "where": "VO L03, BigNum '3.8 KM', thumb '3.8 KM APART', meta title",
+   "claim": "3.8 km separates Big Diomede from Little Diomede at the closest points",
+   "verdict": "verified",
+   "detail": "NASA/Wikipedia 3.8 km (2.4 mi)",
+   "sources": [
+    "https://science.nasa.gov/earth/earth-observatory/yesterday-and-tomorrow-islands-91638/",
+    "https://en.wikipedia.org/wiki/Diomede_Islands"
+   ]
+  },
+  {
+   "id": "C5",
+   "where": "VO L03, pin 'BORDER POST'",
+   "claim": "Russia keeps a border guard post on Big Diomede (no civilian population)",
+   "verdict": "fixed",
+   "detail": "was 'military base'; AP: 'troops staffing a border guard station established on the island in the 1940s'",
+   "sources": [
+    "https://apnews.com/domestic-news-domestic-news-general-news-dcd4ea87dde840399e598ca9b16e1551",
+    "https://www.thetravel.com/what-happens-if-you-walk-from-usa-to-russia-diomede-islands/"
+   ],
+   "fix": "military base -> border post"
+  },
+  {
+   "id": "C6",
+   "where": "VO L03, photo 'ALASKAN VILLAGE'",
+   "claim": "An Alaskan village (Diomede, ~80 residents) is on Little Diomede's western shore facing Big Diomede",
+   "verdict": "verified",
+   "detail": "NASA: town on a small beach on the island's western side",
+   "sources": [
+    "https://science.nasa.gov/earth/earth-observatory/yesterday-and-tomorrow-islands-91638/",
+    "https://www.usgs.gov/media/images/diomede-islands"
+   ]
+  },
+  {
+   "id": "C7",
+   "where": "VO L04, ice FX, pill 'WINTER ICE BRIDGE'",
+   "claim": "In cold winters, thick Arctic sea ice can freeze the gap into a solid bridge",
+   "verdict": "fixed",
+   "detail": "was 'every winter' - the bridge no longer forms reliably (no good freeze-up 2013-2018, record-low 2018); USGS: 'in the right wintry conditions, an ice bridge forms'",
+   "sources": [
+    "https://www.usgs.gov/media/images/diomede-islands",
+    "https://www.science.org/content/article/qa-bering-sea-island-disappearing-ice-threatens-way-life",
+    "https://www.climate.gov/sites/default/files/BeringStraitWinter2018.pdf"
+   ],
+   "fix": "every winter -> in cold winters ... can"
+  },
+  {
+   "id": "C8",
+   "where": "VO L05, pill 'BORDER CLOSED'",
+   "claim": "Walking across is possible on the ice but crossing the guarded US-Russia border is forbidden",
+   "verdict": "verified",
+   "detail": "USGS: travel between one Diomede to the other is strictly forbidden; Russian border guards patrol",
+   "sources": [
+    "https://www.usgs.gov/media/images/diomede-islands",
+    "https://apnews.com/domestic-news-domestic-news-general-news-dcd4ea87dde840399e598ca9b16e1551"
+   ]
+  },
+  {
+   "id": "C9",
+   "where": "VO L06, date line FX",
+   "claim": "The International Date Line runs between the islands, on the maritime border (168 58'37\" W), ~2 km from each",
+   "verdict": "verified",
+   "detail": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Diomede_Islands",
+    "https://science.nasa.gov/earth/earth-observatory/yesterday-and-tomorrow-islands-91638/"
+   ]
+  },
+  {
+   "id": "C10",
+   "where": "VO L07/L08, BigNum 'ALMOST 1 DAY', calendars SAT/SUN, thumb 'ALMOST 1 DAY', meta",
+   "claim": "When it is Saturday on Little Diomede, Big Diomede is already Sunday: almost a (1) day ahead - 21 hours in Alaska standard time (UTC-9 vs Kamchatka UTC+12) and 20 hours in Alaska daylight time (UTC-8); e.g. Sat 12 PM vs Sun 9 AM / 8 AM",
+   "verdict": "fixed",
+   "detail": "was '21 hours ahead' - only true Nov-Mar; publish day 2026-10-30 is AKDT (20 h). 'almost a day' is true all year",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Diomede_Islands",
+    "https://www.timeanddate.com/time/zones/akst",
+    "https://www.usgs.gov/media/images/diomede-islands"
+   ],
+   "fix": "twenty-one hours -> almost a day"
+  }
+ ]
+}

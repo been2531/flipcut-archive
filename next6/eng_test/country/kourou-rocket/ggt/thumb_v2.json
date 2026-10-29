@@ -20,10 +20,10 @@
    {
     "f": "ship_rocket_photoreal_3d.png",
     "center": [
-     560,
-     1180
+     590,
+     960
     ],
-    "length": 1040,
+    "length": 960,
     "ang": -38,
     "wake": {
      "len": 2.6,
@@ -45,10 +45,10 @@
    {
     "f": "/workspace/next6/eng_test/thumb_v2/kourou_map_card.png",
     "center": [
-     700,
-     1600
+     690,
+     1335
     ],
-    "w": 400,
+    "w": 360,
     "tilt": 4,
     "kind": "proof",
     "name": "voyage_map_card",
@@ -60,10 +60,10 @@
    {
     "f": "ariane5_jwst_kourou.jpg",
     "center": [
-     245,
-     1540
+     235,
+     1320
     ],
-    "w": 270,
+    "w": 210,
     "tilt": -5,
     "crop": [
      380,
@@ -79,10 +79,10 @@
    {
     "f": "france_flag.png",
     "center": [
-     565,
-     1395
+     560,
+     1175
     ],
-    "w": 120,
+    "w": 110,
     "tilt": -8
    }
   ],
@@ -100,8 +100,8 @@
       ]
      ],
      [
-      "TO LAUNCH A ROCKET",
-      78,
+      "JUST TO LAUNCH",
+      92,
       [
        255,
        255,

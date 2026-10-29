@@ -12,6 +12,25 @@
    "episode": "hormuz-chokepoint",
    "preset": "map_reveal",
    "file": "/workspace/next6/eng_test/country/hormuz-chokepoint/thumb/thumb_hormuz-chokepoint.jpg"
+  },
+  {
+   "episode": "kourou-rocket",
+   "preset": "diagonal",
+   "file": "/workspace/next6/eng_test/country/kourou-rocket/thumb/thumb_kourou-rocket.jpg"
+  },
+  {
+   "episode": "diomede-islands",
+   "preset": "split",
+   "file": "/workspace/next6/eng_test/thumb_v2/thumb_diomede-islands_v2.jpg",
+   "draft": true,
+   "note": "draft only - not applied to the episode folder"
+  },
+  {
+   "episode": "panama-drought",
+   "preset": "closeup",
+   "file": "/workspace/next6/eng_test/thumb_v2/thumb_panama-drought_v2.jpg",
+   "draft": true,
+   "note": "draft only - not applied to the episode folder"
   }
  ]
 }

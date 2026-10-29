@@ -57,9 +57,12 @@ class PhotoSeaIceFX(FCActor):
         ox, oy = _sc(view, (s.bb[0], s.bb[2]))
         im = photo_img(s.photo); tp = s.tile_km * ppk
         mx = skia.Matrix(); mx.setScale(tp / im.width(), tp / im.width()); mx.postTranslate(ox + s.drift[0] * t * ppk * 60, oy)
-        sh = im.makeShader(skia.TileMode.kMirror, skia.TileMode.kMirror, _SAMP, mx)
+        sh = im.makeShader(skia.TileMode.kRepeat, skia.TileMode.kRepeat, _SAMP, mx)   # seamless tile (no mirror kaleidoscope)
+        m2 = skia.Matrix(); m2.setScale(tp * 0.61 / im.width(), tp * 0.61 / im.width()); m2.postRotate(37.0); m2.postTranslate(ox + 0.37 * tp, oy + 0.21 * tp)
+        sh2 = im.makeShader(skia.TileMode.kRepeat, skia.TileMode.kRepeat, _SAMP, m2)
         cv.saveLayer(skia.Rect(0, 0, W, H), skia.Paint(Alphaf=s.a * al))
         cv.drawPaint(skia.Paint(Shader=sh))
+        cv.drawPaint(skia.Paint(Shader=sh2, BlendMode=skia.BlendMode.kMultiply, Alphaf=0.55))   # second rotated scale breaks the repeat
         # cold light: very slight blue lift in the shadows, keeps the photo's own texture
         cv.drawPaint(skia.Paint(Color4f=skia.Color4f(0.55, 0.72, 0.95, 0.10), BlendMode=skia.BlendMode.kMultiply))
         rect = skia.Rect(x0, y0, x1, y1)

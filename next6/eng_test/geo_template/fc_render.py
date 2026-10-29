@@ -104,11 +104,24 @@ def prune_cache():
     return dict(cache_gb=round(tot / 1e9, 3), freed_gb=round(freed / 1e9, 3))
 
 def _auto_workers():
-    """(perf t687u) 3 workers while another bot is rendering (shared box), else up to cores-3 (max 5): each worker ~1 GB RSS."""
-    import subprocess
+    """(perf t687u) 3 workers while ANOTHER render/build is running (shared box), else up to cores-3 (max 5): each worker ~1 GB RSS.
+    (fix 2026-10-30) only real python processes count; our own ancestors/children and shell loops (e.g. a `while pgrep ...` RSS monitor
+    whose command line merely contains 'flipcut.py build') are ignored - that false match pinned the hormuz render to EPJ=3."""
     try:
-        me = os.getpid(); out = subprocess.run(["pgrep", "-f", "fc_render|flipcut.py build|render_video"], capture_output=True, text=True).stdout.split()
-        others = [p for p in out if int(p) not in (me, os.getppid())]
+        anc = set(); p = os.getpid()
+        while p > 1:
+            anc.add(p); p = int(open(f"/proc/{p}/stat").read().rsplit(")", 1)[1].split()[1])
+        others = []
+        for d in os.listdir("/proc"):
+            if not d.isdigit() or int(d) in anc: continue
+            try:
+                argv = open(f"/proc/{d}/cmdline", "rb").read().split(b"\0"); a0 = os.path.basename(argv[0].decode(errors="ignore"))
+                st = open(f"/proc/{d}/stat").read().rsplit(")", 1)[1].split(); ppid = int(st[1])
+            except Exception: continue
+            if not a0.startswith("python") or ppid in anc: continue
+            cmd = b" ".join(argv).decode(errors="ignore")
+            if ("flipcut.py" in cmd and " build" in cmd) or "fc_render" in cmd or "render_video" in cmd or "stills.py" in cmd or "ep_ggt.py" in cmd:
+                others.append(int(d))
         mem_gb = int(open("/proc/meminfo").read().split("MemAvailable:")[1].split()[0]) / 1e6
     except Exception: others, mem_gb = ["?"], 0
     if others: return 3

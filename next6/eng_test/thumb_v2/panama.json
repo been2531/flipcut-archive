@@ -63,9 +63,9 @@
     "f": "/tmp/pa_card.png",
     "center": [
      280,
-     1560
+     1340
     ],
-    "w": 330,
+    "w": 300,
     "tilt": -5,
     "kind": "proof",
     "name": "canal_map_card",
@@ -77,8 +77,8 @@
    {
     "f": "panama_flag.png",
     "center": [
-     840,
-     1620
+     850,
+     1490
     ],
     "w": 150,
     "tilt": 6
@@ -98,8 +98,8 @@
       ]
      ],
      [
-      "SHIPS CLIMB OVER LAND",
-      80,
+      "CLIMB OVER LAND",
+      96,
       [
        255,
        255,

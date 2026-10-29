@@ -634,7 +634,7 @@ class HeroLaunchFX(FCActor):
                 fw, sdk = s.bo["drift_km"]; g = s._geo_off(ps[:2], fw * GS._ee(ft), sd * (0.16 * Lpx * kmpx + sdk * GS._ee(ft)), ps[2])
                 bx, by = _sc(view, g)
                 if ft < 1.0:
-                    HR.sprite(cv, "ariane_booster_3d_clean.png", bx, by, 0.80 * Lpx * (1.0 - 0.25 * ft), ps[2] + sd * (14 + 38 * ft ** 1.2), al * (1.0 - 0.3 * ft), shadow=(3.0, 4.0, 1.5, 0.35))
+                    HR.sprite(cv, "ariane_booster_3d_clean.png", bx, by, s.bo.get("px", 0.80) * Lpx * (1.0 - 0.25 * ft), ps[2] + sd * (14 + 38 * ft ** 1.2), al * (1.0 - 0.3 * ft), shadow=(3.0, 4.0, 1.5, 0.35))
                     smoke(cv, bx - math.cos(math.radians(ps[2])) * 0.4 * Lpx, by - math.sin(math.radians(ps[2])) * 0.4 * Lpx, 0.18 * Lpx, t, al * 0.5 * (1 - ft))
                 sp = clamp((t - tb - s.bo["fall"]) / 1.6)
                 if 0 < sp < 1:

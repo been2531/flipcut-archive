@@ -107,6 +107,12 @@ class HeroTrackCam:
           distant_push   lock on the hero from far, slow push-in (k keys) - hero stays modest
           pass_by        no lock (background ship) - use no track at all; listed for the staging log"""
         a = sh["actor"]; pr = sh.get("preset", "topdown_dive")
+        if sh.get("release_out") and t > sh["t1"] - sh.get("rout", 0.9):
+            # (t686u smooth) pull-back releases the lock: the camera stops chasing a fast hero while it zooms out (no whip pan);
+            # the anchor coasts on the hero's velocity at release and decays (tau) -> no velocity step
+            tr_ = sh["t1"] - sh.get("rout", 0.9); tau = 0.5; p0 = a.geo_at(tr_)[:2]; p1 = a.geo_at(tr_ - 0.05)[:2]
+            c = tau * (1.0 - math.exp(-(t - tr_) / tau)) / 0.05
+            return (p0[0] + (p0[0] - p1[0]) * c, p0[1] + (p0[1] - p1[1]) * c)
         if pr == "frame_entry" and sh.get("hold_t") is not None: return a.geo_at(sh["hold_t"])[:2]
         if pr == "lateral_glide":
             tm = sh.get("hold_t") if sh.get("hold_t") is not None else 0.5 * (sh["t0"] + sh["t1"])

@@ -1,0 +1,86 @@
+{
+ "spec": {
+  "key": "96c0ff5a1c7d098ba97a30e7bc16c0371c262f41",
+  "ok": true,
+  "seconds": 0.0,
+  "at": "2026-10-30 00:44:52 KST",
+  "note": "declarative episode.json (35 actors)"
+ },
+ "tts": {
+  "key": "b56673c7a15ce6cf58898282624cb0273c202113",
+  "ok": true,
+  "seconds": 0.0,
+  "at": "2026-10-30 00:21:53 KST",
+  "note": "8 lines, re-voiced=[], text-drift kept=[]"
+ },
+ "maps": {
+  "key": "25412a7b27dd273cee590438d74b61db4617d09b",
+  "ok": true,
+  "seconds": 287.39,
+  "at": "2026-10-30 00:38:37 KST",
+  "note": "4 layers graded+cached"
+ },
+ "assets": {
+  "key": "ad5dcec7dc0b12f8d5fecc8ec428492f2e9e3ac8",
+  "ok": true,
+  "seconds": 0.02,
+  "at": "2026-10-30 01:08:23 KST",
+  "note": "2 assets, missing=[]"
+ },
+ "build": {
+  "key": "ce64065edde03f5aa2fbc21574b795ac6b80e0d5",
+  "ok": true,
+  "seconds": 0.0,
+  "at": "2026-10-30 01:08:23 KST",
+  "note": "35 actors, TOT=42.38s, 1272 frames"
+ },
+ "factcheck": {
+  "key": "",
+  "ok": true,
+  "seconds": 0.0,
+  "at": "2026-10-30 01:08:23 KST",
+  "note": "10 claims {'approx': 1, 'fixed': 3, 'verified': 6}",
+  "fails": []
+ },
+ "thumb": {
+  "key": "cb61f44253d8a4cc080f005582ba263820f20cfb",
+  "ok": true,
+  "seconds": 0.0,
+  "at": "2026-10-30 01:08:23 KST",
+  "note": "kept thumb_diomede-islands-fc.jpg 811 KB"
+ },
+ "preflight": {
+  "key": "508ad578dc5fe677bd12d80a729c9d5e5742f631",
+  "ok": true,
+  "seconds": 240.43,
+  "at": "2026-10-30 01:04:46 KST",
+  "note": "PASS (--release)",
+  "fails": []
+ },
+ "_last_build": {
+  "total_s": 241.2,
+  "stages": [
+   {
+    "stage": "spec",
+    "s": 0.0,
+    "status": "cached"
+   },
+   {
+    "stage": "build",
+    "s": 0.73,
+    "status": "ok"
+   },
+   {
+    "stage": "thumb",
+    "s": 0.0,
+    "status": "ok"
+   },
+   {
+    "stage": "preflight",
+    "s": 240.43,
+    "status": "ok"
+   }
+  ],
+  "at": "2026-10-30 01:04:46 KST"
+ }
+}

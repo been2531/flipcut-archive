@@ -1,26 +1,192 @@
 {
- "grid_crop": [
-  52,
-  152,
-  1028,
-  1768
- ],
- "safe_box": [
-  110,
-  220,
-  970,
-  1540
+ "slug": "kourou-rocket",
+ "preset": "diagonal",
+ "size": [
+  1080,
+  1920
  ],
  "elements": [
   {
-   "kind": "headline",
-   "text": "7,000 KM VOYAGE / TO LAUNCH",
+   "kind": "hero",
+   "name": "hero",
    "bbox": [
-    140,
-    225,
-    952,
-    505
+    0,
+    528,
+    1034,
+    1920
+   ],
+   "key": [
+    363,
+    580,
+    1043,
+    1162
+   ]
+  },
+  {
+   "kind": "proof",
+   "name": "voyage_map_card",
+   "bbox": [
+    484,
+    1117,
+    896,
+    1553
+   ]
+  },
+  {
+   "kind": "inset",
+   "name": "ariane5_jwst_kourou.jpg",
+   "bbox": [
+    98,
+    1081,
+    372,
+    1559
+   ]
+  },
+  {
+   "kind": "flag",
+   "name": "france_flag.png",
+   "bbox": [
+    491,
+    1121,
+    629,
+    1228
+   ]
+  },
+  {
+   "kind": "number",
+   "name": "7,000 KM / JUST TO LAUNCH",
+   "bbox": [
+    142,
+    265,
+    920,
+    603
    ]
   }
- ]
+ ],
+ "recipe": {
+  "preset": "diagonal",
+  "steps": [
+   [
+    "plate",
+    {
+     "zoom": 1.0,
+     "focus": [
+      560,
+      1150,
+      620
+     ],
+     "soft": 2.5,
+     "falloff": 0.3,
+     "sat": 1.05
+    }
+   ],
+   [
+    "hero",
+    {
+     "f": "ship_rocket_photoreal_3d.png",
+     "center": [
+      590,
+      960
+     ],
+     "length": 960,
+     "ang": -38,
+     "wake": {
+      "len": 2.6,
+      "alpha": 0.95
+     },
+     "shadow": [
+      16,
+      24,
+      0.5
+     ],
+     "key_frac": [
+      0.35,
+      0.95
+     ]
+    }
+   ],
+   [
+    "inset",
+    {
+     "f": "/workspace/next6/eng_test/thumb_v2/kourou_map_card.png",
+     "center": [
+      690,
+      1335
+     ],
+     "w": 360,
+     "tilt": 4,
+     "kind": "proof",
+     "name": "voyage_map_card",
+     "caption": "EUROPE TO SOUTH AMERICA"
+    }
+   ],
+   [
+    "inset",
+    {
+     "f": "ariane5_jwst_kourou.jpg",
+     "center": [
+      235,
+      1320
+     ],
+     "w": 210,
+     "tilt": -5,
+     "crop": [
+      380,
+      0,
+      780,
+      720
+     ],
+     "caption": "ARIANE 5, KOUROU"
+    }
+   ],
+   [
+    "flag",
+    {
+     "f": "france_flag.png",
+     "center": [
+      560,
+      1175
+     ],
+     "w": 110,
+     "tilt": -8
+    }
+   ],
+   [
+    "number",
+    {
+     "lines": [
+      [
+       "7,000 KM",
+       184,
+       [
+        255,
+        214,
+        40
+       ]
+      ],
+      [
+       "JUST TO LAUNCH",
+       92,
+       [
+        255,
+        255,
+        255
+       ]
+      ]
+     ],
+     "center": [
+      535,
+      430
+     ],
+     "tilt": -4
+    }
+   ]
+  ]
+ },
+ "gates": {
+  "low_detail": 0.224,
+  "bare_bg": 0.076,
+  "hero_frac": 0.694,
+  "fails": []
+ }
 }

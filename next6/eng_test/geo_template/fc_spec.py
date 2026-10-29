@@ -105,7 +105,7 @@ def load(ep_file, spec_path=None):
         if not act: raise ValueError(f"camera.track: no actor with tag {sh['tag']!r}")
         shots.append(dict(actor=act[0], t0=T(sh["t0"]), t1=T(sh["t1"]), k=(float(sh["k"]) if not isinstance(sh["k"], list) else [(T(a), float(b)) for a, b in sh["k"]]), rin=float(sh.get("rin", 0.6)),
                           rout=float(sh.get("rout", 0.9)), off=tuple(sh.get("off", (0.0, 0.0))),
-                          preset=sh.get("preset", "topdown_dive"), hold_t=(T(sh["hold_t"]) if "hold_t" in sh else None), glide=float(sh.get("glide", 0.55)),
+                          preset=sh.get("preset", "topdown_dive"), hold_t=(T(sh["hold_t"]) if "hold_t" in sh else None), glide=float(sh.get("glide", 0.55)), release_out=bool(sh.get("release_out", False)),
                           staging={k: sh[k] for k in ("preset", "angle", "asset", "grading", "livery") if k in sh}))
     # lesson L012 default: a hero_kind actor without an explicit camera.track shot gets an automatic close-up (its k_close) for its
     # first 3 s, then the base camera pulls back.  Opt out with camera.auto_hero = false (the [hero-size] gate will then FAIL it).

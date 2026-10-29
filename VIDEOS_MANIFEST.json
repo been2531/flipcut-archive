@@ -622,7 +622,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-30T00:18:04",
+ "updated": "2026-10-30T01:09:50",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -710,12 +710,12 @@
   },
   "next6/eng_test/country/diomede-islands/diomede-islands.mp4": {
    "asset": "next6__eng_test__country__diomede-islands__diomede-islands.mp4",
-   "mtime": "2026-10-28T22:35:57",
+   "mtime": "2026-10-30T00:15:55",
    "path": "next6/eng_test/country/diomede-islands/diomede-islands.mp4",
-   "sha256": "d8a755e5b3158f17d256a6f10aa238241e6e79f4a74e60b44c5ef75dec895a72",
-   "size": 26197579,
-   "tag": "videos-20261029",
-   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261029/next6__eng_test__country__diomede-islands__diomede-islands.mp4"
+   "sha256": "680ba29775be2fad8e9d88abb880b77a955510e11529e39a10f0bdb66c5cc3dd",
+   "size": 26855204,
+   "tag": "videos-20261030",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261030/next6__eng_test__country__diomede-islands__diomede-islands.mp4"
   },
   "next6/eng_test/country/gibraltar-bridge/gibraltar-bridge.mp4": {
    "asset": "next6__eng_test__country__gibraltar-bridge__gibraltar-bridge.mp4",
@@ -729,21 +729,21 @@
   "next6/eng_test/country/hormuz-chokepoint/ggt/hormuz-chokepoint.mp4": {
    "asset": "next6__eng_test__country__hormuz-chokepoint__hormuz-chokepoint.mp4",
    "dedup_of": "next6/eng_test/country/hormuz-chokepoint/hormuz-chokepoint.mp4",
-   "mtime": "2026-10-29T23:52:43",
+   "mtime": "2026-10-30T00:55:22",
    "path": "next6/eng_test/country/hormuz-chokepoint/ggt/hormuz-chokepoint.mp4",
-   "sha256": "f5d09c7b9d1a75ef767943c8cf97b4781e09e6e557d0ef257d2cfd9fa00da257",
-   "size": 94274791,
-   "tag": "videos-20261029",
-   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261029/next6__eng_test__country__hormuz-chokepoint__hormuz-chokepoint.mp4"
+   "sha256": "20fd939b8ca0de9d0306f03103e4c8696a0ca223b87dd4256e7f2931bd565c45",
+   "size": 89077904,
+   "tag": "videos-20261030",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261030/next6__eng_test__country__hormuz-chokepoint__hormuz-chokepoint.mp4"
   },
   "next6/eng_test/country/hormuz-chokepoint/hormuz-chokepoint.mp4": {
    "asset": "next6__eng_test__country__hormuz-chokepoint__hormuz-chokepoint.mp4",
-   "mtime": "2026-10-29T23:52:43",
+   "mtime": "2026-10-30T00:55:22",
    "path": "next6/eng_test/country/hormuz-chokepoint/hormuz-chokepoint.mp4",
-   "sha256": "f5d09c7b9d1a75ef767943c8cf97b4781e09e6e557d0ef257d2cfd9fa00da257",
-   "size": 94274791,
-   "tag": "videos-20261029",
-   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261029/next6__eng_test__country__hormuz-chokepoint__hormuz-chokepoint.mp4"
+   "sha256": "20fd939b8ca0de9d0306f03103e4c8696a0ca223b87dd4256e7f2931bd565c45",
+   "size": 89077904,
+   "tag": "videos-20261030",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261030/next6__eng_test__country__hormuz-chokepoint__hormuz-chokepoint.mp4"
   },
   "next6/eng_test/country/kansai-airport/ggt/kansai-airport.mp4": {
    "asset": "next6__eng_test__country__kansai-airport__kansai-airport.mp4",

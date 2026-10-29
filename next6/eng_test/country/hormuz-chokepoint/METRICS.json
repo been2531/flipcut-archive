@@ -152,5 +152,26 @@
   "generate_image": "0-1",
   "notes": "this ep paid one-off costs: new tanker hero asset + chroma tool, 2 new HR mosaics, SeaSurface mask_layer/match, preflight noun list, fc_post time-language fixes, 1 TTS re-voice for overlength script",
   "notes_polish2": "polish 2 was mostly one-off pipeline work (6 new gates, wake rewrite, seamatch, factcheck). Steady state with the new gates: ~30-40 min wall, 50-70 tool calls, 0-1 GenerateImage, +5-10 min for fact-check research."
+ },
+ "polish_3": {
+  "date": "2026-10-30",
+  "window_kst": "23:58-01:15",
+  "work": "re-voice L01/L03/L07 (--force tts only those 3; atempo 1.025 on all 8 _c.wav, no other re-voicing) + factcheck fixed; wide reframes (MID east over Gulf of Oman, LANES move longer, hormuz10_hr fade 52-58k), pills 44->50px, payoff pill 64px, full-res far-field wake, v2 thumb (map_reveal)",
+  "duration_s": 43.2,
+  "preflight_release": "PASS (79-84 s per run, 14 runs total incl. fixes)",
+  "render": {
+   "before": {
+    "render_s": 112,
+    "EPJ": 3,
+    "note": "worker auto-detect false-matched own RSS monitor loop"
+   },
+   "after": {
+    "render_s": 81.65,
+    "EPJ": 5,
+    "full_build_wall_s": 171,
+    "note": "also heavier: far-field wake now full-res"
+   }
+  },
+  "factcheck": "11 claims {approx 1, fixed 4, verified 6}"
  }
 }

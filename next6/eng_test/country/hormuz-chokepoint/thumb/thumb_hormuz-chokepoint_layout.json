@@ -76,10 +76,10 @@
    "kind": "inset",
    "name": "hormuz_tanker_real.jpg",
    "bbox": [
-    82,
-    1379,
-    458,
-    1580
+    112,
+    1334,
+    488,
+    1535
    ]
   },
   {
@@ -198,8 +198,8 @@
     {
      "f": "hormuz_tanker_real.jpg",
      "center": [
-      270,
-      1480
+      300,
+      1435
      ],
      "w": 340,
      "tilt": -4,
@@ -245,8 +245,8 @@
   ]
  },
  "gates": {
-  "low_detail": 0.217,
-  "bare_bg": 0.165,
+  "low_detail": 0.22,
+  "bare_bg": 0.173,
   "hero_frac": 0.401,
   "fails": []
  }

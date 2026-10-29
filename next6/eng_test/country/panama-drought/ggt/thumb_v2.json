@@ -1,0 +1,118 @@
+{
+ "preset": "closeup",
+ "steps": [
+  [
+   "photo_hero",
+   {
+    "f": "gatun_locks_ship_real.jpg",
+    "box": [
+     0,
+     0,
+     1080,
+     1920
+    ],
+    "key": [
+     300,
+     560,
+     760,
+     1300
+    ]
+   }
+  ],
+  [
+   "plate",
+   {
+    "zoom": 1.0,
+    "focus": [
+     540,
+     1000,
+     620
+    ],
+    "soft": 0,
+    "falloff": 0.18,
+    "sat": 1.12,
+    "con": 1.1,
+    "top_dark": 0.25,
+    "bot_dark": 0.35
+   }
+  ],
+  [
+   "caliper",
+   {
+    "p1": [
+     930,
+     1330
+    ],
+    "p2": [
+     930,
+     780
+    ],
+    "label": "LOCK STEP",
+    "px": 50,
+    "side": 1,
+    "label_at": [
+     790,
+     1420
+    ],
+    "name": "lift_caliper"
+   }
+  ],
+  [
+   "inset",
+   {
+    "f": "/tmp/pa_card.png",
+    "center": [
+     280,
+     1340
+    ],
+    "w": 300,
+    "tilt": -5,
+    "kind": "proof",
+    "name": "canal_map_card",
+    "caption": "82 KM CANAL"
+   }
+  ],
+  [
+   "flag",
+   {
+    "f": "panama_flag.png",
+    "center": [
+     850,
+     1490
+    ],
+    "w": 150,
+    "tilt": 6
+   }
+  ],
+  [
+   "number",
+   {
+    "lines": [
+     [
+      "26 M",
+      230,
+      [
+       255,
+       214,
+       40
+      ]
+     ],
+     [
+      "CLIMB OVER LAND",
+      96,
+      [
+       255,
+       255,
+       255
+      ]
+     ]
+    ],
+    "center": [
+     520,
+     410
+    ],
+    "tilt": -4
+   }
+  ]
+ ]
+}

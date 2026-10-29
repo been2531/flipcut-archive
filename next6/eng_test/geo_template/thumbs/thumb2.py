@@ -25,6 +25,7 @@ W, H = 1080, 1920
 LIB = f"{TPL}/assets/hero_lib"; ARC = f"{TPL}/assets/archival"
 TEXT_BOX = (110, 220, 950, 1540)          # headline / numbers / pills (grid crop safe box, minus the action column)
 EDGE = 48                                 # every element >= 48 px from the frame edge
+GRID_SAFE = (95, 200, 985, 1560)          # Shorts channel-grid tile crop minus margins + the bottom view-count bar (lesson ae)
 UI_COL = (960, 700, 1080, 1500)           # Shorts action buttons
 PRESETS = ["diagonal", "hero_bottom", "split", "closeup", "map_reveal"]
 LOG = f"{TPL}/THUMB_LOG.json"
@@ -262,7 +263,8 @@ def check_image(path, L=None, max_low=0.35, max_bare=0.55):
                     ov = (min(c, key[2]) - max(a, key[0])) * (min(d, key[3]) - max(b, key[1])) / max(1, (c - a) * (d - b))
                     if ov > 0.12: fails.append(f"[thumb-hero-cover] {e['kind']} '{e['name']}' covers {ov:.0%} of the hero key part")
             if e["kind"] in ("flag", "inset", "headline", "number", "pill", "label") or (e["kind"] == "proof" and e["name"].endswith("_card")):
-                if a < EDGE or b < EDGE or c > W - EDGE or d > H - EDGE: fails.append(f"[thumb-safe] {e['kind']} '{e['name']}' {e['bbox']} < {EDGE}px from the edge")
+                g = GRID_SAFE
+                if a < g[0] or b < g[1] or c > g[2] or d > g[3]: fails.append(f"[thumb-safe] {e['kind']} '{e['name']}' {e['bbox']} outside the Shorts grid safe box {g} (>= {EDGE}px from edges, above the view-count bar)")
                 if c > UI_COL[0] and not (d < UI_COL[1] or b > UI_COL[3]): fails.append(f"[thumb-safe] {e['kind']} '{e['name']}' {e['bbox']} in the Shorts action column")
         if not any(e["kind"] == "proof" for e in L["elements"]): fails.append("[thumb-proof] no visual-proof graphic (caliper / warning glow / glow line)")
         if not any(e["kind"] == "number" for e in L["elements"]): fails.append("[thumb-number] no big number")

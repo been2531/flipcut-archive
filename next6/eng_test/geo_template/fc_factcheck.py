@@ -25,7 +25,7 @@ def _texts(HERE, EPD):
         for a in S.get("actors", []):
             if a.get("type") == "GM.BigNum": out.append(("bignum", a["args"][0]))
             if a.get("type") == "GM.CountryLabel": out.append(("label", a["args"][0]))
-        out += [("thumb", t) for t in (S.get("thumb") or {}).get("text", [])]
+        out += [("thumb", t) for t in (S.get("thumb") or {}).get("text", []) + (S.get("thumb") or {}).get("text_small", [])]
     except FileNotFoundError: pass
     try: M = json.load(open(f"{EPD}/meta.json")); out.append(("meta title", M.get("title", "")))
     except FileNotFoundError: pass

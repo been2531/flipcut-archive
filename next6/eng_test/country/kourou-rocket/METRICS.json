@@ -1,0 +1,16 @@
+{
+ "upgrade_2026-10-30": {
+  "window_kst": "00:10-01:15",
+  "no_revoice": true,
+  "work": "camera retime to camera-smooth (zv 2.53/pv 1.23/za 6.33/pa 2.4 vs limits 2.6/1.5/7/4), HeroTrackCam release_out with velocity-coast, dive from U0 (loop-safe), screen-pinned 7,000 km counter on the VO word, boosters bigger/earlier (px 1.0, at 0.12, splash 2.2), FRENCH GUIANA label, pills fade before camera moves, rider dur x1.5, payoff pill 7,000 KM TO LAUNCH (safe-area), v2 thumb (diagonal)",
+  "duration_s": 42.07,
+  "preflight_release": "PASS (10 runs ~55 s each)",
+  "render": {
+   "full_render_s": 180.85,
+   "EPJ": 5,
+   "chunks": 11,
+   "rerender_after_fix_s": 51.68,
+   "cached_chunks": 7
+  }
+ }
+}

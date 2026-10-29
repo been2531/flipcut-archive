@@ -29,9 +29,9 @@
   },
   "sea_match": {
    "target": [
-    16,
-    72,
-    92
+    46,
+    86,
+    100
    ],
    "layers": {
     "world4": 0.5,
@@ -824,8 +824,8 @@
    "t1": "TOT",
    "kw": {
     "tag": "sea_wide",
-    "tile_km": 30.0,
-    "a": 0.62,
+    "tile_km": 42.0,
+    "a": 0.85,
     "photo": "ocean_photo_flat.jpg",
     "glint": {
      "file": "ocean_glint.png",
@@ -834,17 +834,17 @@
      "r": 0.8,
      "a": 0.55
     },
-    "k_full": 160.0,
-    "k_max": 900.0,
+    "k_full": 420.0,
+    "k_max": 1400.0,
     "drift_kmps": [
      0.3,
      -0.15
     ],
     "mask_layer": "bering10_hr",
     "match": [
-     16,
-     72,
-     92
+     46,
+     86,
+     100
     ],
     "match_k": 0.75
    }
@@ -874,9 +874,9 @@
     ],
     "mask_layer": "diom13_fx",
     "match": [
-     16,
-     72,
-     92
+     46,
+     86,
+     100
     ],
     "match_k": 0.7
    }
@@ -1028,14 +1028,14 @@
   {
    "beat": "L02",
    "type": "GM.CountryLabel",
-   "t0": "a:L02+0.2",
-   "t1": "a:L02+2.3",
+   "t0": "w:L02:7",
+   "t1": "a:L02+3.1",
    "args": [
     "BERING STRAIT",
     [
      "scr",
      0.5,
-     0.235
+     0.17
     ]
    ],
    "kw": {
@@ -1050,7 +1050,12 @@
      "bend": -0.26,
      "w": 6,
      "head": 22
-    }
+    },
+    "word": [
+     "L02",
+     7
+    ],
+    "beat_end": "=a:L02+3.1"
    }
   },
   {
@@ -1127,11 +1132,16 @@
      ],
      "w": 10.0,
      "a": 0.9
-    }
+    },
+    "screen_px": 300.0
    },
    "shows": [
     "strait"
-   ]
+   ],
+   "as": "Gap82FX",
+   "class_attrs": {
+    "phenomenon": true
+   }
   },
   {
    "beat": "L02",
@@ -1143,9 +1153,9 @@
     [
      "scr",
      0.5,
-     0.36
+     0.505
     ],
-    120
+    108
    ],
    "kw": {
     "col": [
@@ -1157,7 +1167,8 @@
      "L02",
      5
     ],
-    "beat_end": "=a:L02+2.3"
+    "beat_end": "=a:L02+2.3",
+    "bob": 5.0
    }
   },
   {
@@ -1188,8 +1199,8 @@
   {
    "beat": "L02",
    "type": "GM.CountryLabel",
-   "t0": "a:L02+3.9",
-   "t1": "b:L03-0.1",
+   "t0": "on:L02:11",
+   "t1": "w:L03:6-0.15",
    "args": [
     "Big Diomede",
     [
@@ -1206,7 +1217,7 @@
      "L02",
      11
     ],
-    "beat_end": "=b:L03-0.1",
+    "beat_end": "=w:L03:6-0.15",
     "arrow": {
      "to": "@BIG_LBL",
      "off": [
@@ -1222,14 +1233,14 @@
   {
    "beat": "L02",
    "type": "FlagCardFX",
-   "t0": "a:L02+3.9",
-   "t1": "b:L03-0.1",
+   "t0": "a:L02+5.15",
+   "t1": "w:L03:6-0.15",
    "args": [
     "russia_flag.png",
     [
      "scr",
      200,
-     1000
+     962
     ]
    ],
    "kw": {
@@ -1241,7 +1252,7 @@
    "beat": "L02",
    "type": "GM.CountryLabel",
    "t0": "w:L02:13",
-   "t1": "b:L03-0.1",
+   "t1": "w:L03:6-0.15",
    "args": [
     "Little Diomede",
     [
@@ -1258,7 +1269,7 @@
      "L02",
      13
     ],
-    "beat_end": "=b:L03-0.1",
+    "beat_end": "=w:L03:6-0.15",
     "arrow": {
      "to": "@LIT_LBL",
      "off": [
@@ -1274,14 +1285,14 @@
   {
    "beat": "L02",
    "type": "FlagCardFX",
-   "t0": "w:L02:13",
-   "t1": "b:L03-0.1",
+   "t0": "a:L02+5.15",
+   "t1": "w:L03:6-0.15",
    "args": [
     "usa_flag.png",
     [
      "scr",
      880,
-     1000
+     962
     ]
    ],
    "kw": {
@@ -1329,7 +1340,12 @@
      ],
      "w": 9.0,
      "a": 0.9
-    }
+    },
+    "screen_px": 330.0
+   },
+   "as": "Gap38FX",
+   "class_attrs": {
+    "phenomenon": true
    }
   },
   {
@@ -1356,7 +1372,8 @@
      "L03",
      1
     ],
-    "beat_end": "=b:L03-0.05"
+    "beat_end": "=b:L03-0.05",
+    "bob": 5.0
    }
   },
   {
@@ -1382,12 +1399,13 @@
        90
       ],
       "off": [
-       -150,
-       -235
+       -120,
+       -200
       ],
       "delay": 0.0
      }
-    ]
+    ],
+    "screen_px": 200.0
    },
    "shows": [
     "post"
@@ -1397,14 +1415,14 @@
    "beat": "L03",
    "type": "PhotoCalloutFX",
    "t0": "w:L03:11-0.1",
-   "t1": "a:L04+1.2",
+   "t1": "a:L04+0.35",
    "kw": {
     "photo": {
      "file": "little_diomede_village.jpg",
      "w": 330,
      "h": 208,
      "x": 790,
-     "y": 430,
+     "y": 482,
      "circle": false,
      "rim": 8,
      "rot": -3.0
@@ -1414,7 +1432,7 @@
     "label": {
      "text": "ALASKAN VILLAGE",
      "x": 790,
-     "y": 575,
+     "y": 628,
      "size": 40,
      "fg": [
       255,
@@ -1483,7 +1501,8 @@
      "pad_y": 10,
      "anim": "ee",
      "dur": 0.6,
-     "delay": 0.5
+     "delay": 0.5,
+     "until": 4.7
     }
    },
    "shows": [
@@ -1506,14 +1525,14 @@
      ],
      [
       "=w:L05:4",
-      0.27
+      0.2
      ],
      [
       "=w:L05:8",
-      0.4
+      0.31
      ]
     ],
-    "px": 112.0,
+    "px": 84.0,
     "tag": "walker",
     "label": {
      "text": "BORDER CLOSED",
@@ -1571,11 +1590,28 @@
      "freq": 4.5,
      "width": 44.0,
      "blur": 16
+    },
+    "screen_px": 900.0,
+    "sweep": {
+     "period": 1.4,
+     "len": 0.14,
+     "n": 2,
+     "col": [
+      255,
+      235,
+      235
+     ],
+     "w": 10.0,
+     "a": 0.9
     }
    },
    "shows": [
     "border"
-   ]
+   ],
+   "as": "BorderLineFX",
+   "class_attrs": {
+    "phenomenon": true
+   }
   },
   {
    "beat": "L06",
@@ -1642,12 +1678,18 @@
      "pad_y": 10,
      "anim": "ee",
      "dur": 0.6,
-     "delay": 0.25
-    }
+     "delay": 0.25,
+     "until": 2.95
+    },
+    "screen_px": 900.0
    },
    "shows": [
     "line"
-   ]
+   ],
+   "as": "DateLineFX",
+   "class_attrs": {
+    "phenomenon": true
+   }
   },
   {
    "beat": "L06",
@@ -1725,9 +1767,9 @@
     [
      "scr",
      0.5,
-     0.16
+     0.125
     ],
-    104
+    80
    ],
    "kw": {
     "col": [
@@ -1739,13 +1781,14 @@
      "L07",
      11
     ],
-    "beat_end": "=b:L07+0.04"
+    "beat_end": "=b:L07+0.04",
+    "bob": 5.0
    }
   },
   {
    "beat": "L08",
    "type": "FX.HeroFocus",
-   "t0": "w:L08:1-0.3",
+   "t0": "w:L08:7-0.06",
    "t1": "TOT+0.5",
    "args": [
     "@DIOM_RINGS"
@@ -1770,7 +1813,7 @@
   {
    "beat": "L08",
    "type": "PayoffRoutesFX",
-   "t0": "w:L08:7-0.06",
+   "t0": "w:L08:1-0.2",
    "t1": "TOT+0.5",
    "kw": {
     "routes": [],
@@ -1809,7 +1852,9 @@
      "pad_x": 24,
      "pad_y": 10,
      "anim": "ee",
-     "dur": 0.6
+     "dur": 0.6,
+     "delay": 2.9,
+     "gate": true
     }
    },
    "shows": [
@@ -1820,7 +1865,7 @@
   {
    "beat": "L08",
    "type": "GS.StateFillFX",
-   "t0": "w:L08:7",
+   "t0": "w:L08:1-0.2",
    "t1": "TOT+1.0",
    "args": [
     [
@@ -1843,7 +1888,7 @@
   {
    "beat": "L08",
    "type": "GS.StateFillFX",
-   "t0": "w:L08:7",
+   "t0": "w:L08:1-0.2",
    "t1": "TOT+1.0",
    "args": [
     [
@@ -1906,11 +1951,11 @@
  ],
  "focus": {
   "L01": "HeroFocus",
-  "L02": "ClipGlowSplineFX",
-  "L03": "ClipGlowSplineFX",
+  "L02": "gap82",
+  "L03": "gap38",
   "L04": "PhotoSeaIceFX",
   "L05": "IceWalkerFX",
-  "L06": "ClipGlowSplineFX",
+  "L06": "date_line",
   "L07": "CalendarFlipFX",
   "L08": "HeroFocus"
  },

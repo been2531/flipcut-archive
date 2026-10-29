@@ -368,6 +368,63 @@
    "added": "2026-10-29",
    "flat_frac": 0.001,
    "source": "1x GenerateImage on #00FF00 -> geo_template/hero_key.py (raw/tanker_vlcc_topdown_green.jpg)"
+  },
+  "walker_parka_photoreal_3d": {
+   "id": "walker_parka_photoreal_3d",
+   "type": "3d_sprite+actor",
+   "actor": "IceWalkerFX",
+   "files": [
+    "walker_parka_photoreal_3d.png"
+   ],
+   "params": {
+    "px": 84
+   },
+   "min_px": 70,
+   "use": "person walking across sea ice / frozen strait; keyframed along p0->p1 with footprint trail",
+   "status": "candidate",
+   "episodes": [
+    "diomede-islands-fc"
+   ],
+   "added": "2026-10-30",
+   "note": "GenerateImage green-screen, hero_key; flat_frac 0.09; module fc_arctic"
+  },
+  "calendar_blank_photoreal_3d": {
+   "id": "calendar_blank_photoreal_3d",
+   "type": "3d_sprite+actor",
+   "actor": "CalendarFlipFX",
+   "files": [
+    "calendar_blank_photoreal_3d.png"
+   ],
+   "params": {
+    "px": 220
+   },
+   "min_px": 180,
+   "use": "day/date flip (SAT->SUN) for time-zone / date-line beats",
+   "status": "candidate",
+   "episodes": [
+    "diomede-islands-fc"
+   ],
+   "added": "2026-10-30",
+   "note": "ring-enclosed green re-keyed; module fc_arctic"
+  },
+  "sea_ice_photo": {
+   "id": "sea_ice_photo",
+   "type": "photo_texture+actor",
+   "actor": "PhotoSeaIceFX",
+   "files": [
+    "sea_ice_photo.jpg"
+   ],
+   "params": {
+    "tile_km": 3.2
+   },
+   "min_px": 0,
+   "use": "photoreal pack ice freezing over water (seamless tile + rotated 2nd layer, freeze field mask, island holes)",
+   "status": "candidate",
+   "episodes": [
+    "diomede-islands-fc"
+   ],
+   "added": "2026-10-30",
+   "note": "mirror tiling looked kaleidoscopic - use kRepeat seamless tile + 37deg second layer; module fc_arctic"
   }
  }
 }
