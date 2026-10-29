@@ -19,7 +19,12 @@ import math,numpy as np,skia
 import gt, props as R
 from gt import M,W,H,Actor,_pos,T,clamp,spring,eo,eio,merc_path,rings_of,view_matrix,SAMP,scr
 FONTS="/usr/share/fonts/truetype/sand-box/google"
+_TF_CACHE={}
 def _tf(fam,wt=400,italic=False):
+    k=(fam,wt,italic)
+    if k not in _TF_CACHE: _TF_CACHE[k]=_tf_load(fam,wt,italic)
+    return _TF_CACHE[k]
+def _tf_load(fam,wt=400,italic=False):
     return skia.FontMgr().matchFamilyStyle(fam,skia.FontStyle(wt,5,skia.FontStyle.kItalic_Slant if italic else skia.FontStyle.kUpright_Slant)) or M.TF_CAP
 TF_LABEL=None
 TF_FELL=skia.Typeface.MakeFromFile(f"{FONTS}/IM Fell English SC/IMFellEnglishSC-Regular.ttf") or gt.TF_SERIF
@@ -676,6 +681,15 @@ class GlobeEpisode(gt.Episode):
     def __init__(s,*a,globe=(),globe_style=None,roll=(),**kw):
         super().__init__(*a,**kw); s.gk=sorted([(T(t,s.tl),g) for t,g in globe]); s.gst=globe_style or {}
         s.rk=sorted([(T(t,s.tl),r) for t,r in roll])
+    def main(s,argv):
+        """`all`/`video` -> fc_render (fork-shared workers, 4 s chunks, unchanged chunks skipped); FC_LEGACY_RENDER=1 = old epkit path"""
+        cmd=argv[1] if len(argv)>1 else "all"
+        if cmd in ("all","video") and os.environ.get("FC_LEGACY_RENDER")!="1":
+            import fc_render; B=f"{s.ep}/"+getattr(s,"build_dir","build"); os.makedirs(B,exist_ok=True)
+            fc_render.render_video(s,B)
+            if cmd=="all": return gt.Episode.main(s,[argv[0],"audio"])
+            return
+        return gt.Episode.main(s,argv)
     def globe_at(s,t): return _gkeys(s.gk,t)
     def roll_at(s,t): return _gkeys(s.rk,t)
     def _flat(s,c,t):

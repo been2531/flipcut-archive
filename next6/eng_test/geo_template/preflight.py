@@ -583,6 +583,12 @@ if "--release" in OPT:
 # (ao/ap) mobile minimum font size floor >= 34px & stiff 4-point polygon box ban (lesson ao/ap, 2026-10-27 t613u-t614u)
 _LEGACY_FONT_EPS={"netherlands-maeslant","korea-shelters","tokyo-gcans","saemangeum-seawall","naro-space-center","kansai-airport","nvidia-story","unabomber-mystery","ai-story"}
 _src_txt=open(SRC).read()
+# declarative episodes (fc_spec): the spec's visual fields are synthesised into python text so every source-text gate
+# (font floor, photo count, tofu, banned tokens) still sees what the episode draws
+if getattr(E,"SPEC",None):
+    import fc_spec as _FS
+    _src_txt=_src_txt+"\n"+_FS.spec_text_for_gates(E.SPEC)
+    R["spec"]=getattr(E,"SPEC_PATH","")
 _all_fnts=[int(m.group(1)) for m in _re2.finditer(r'(?:_font\(\s*["\'][^"\']+["\']\s*,\s*\d+|Font\([^,]+)\s*,\s*(\d+)\s*\)',_src_txt)]
 _small_fonts=[x for x in _all_fnts if x<34]
 R["font_floor"]=dict(min_px=min(_all_fnts or [36]),below_34px=_small_fonts)
@@ -611,14 +617,31 @@ if os.path.basename(EPD) not in _LEGACY_FONT_EPS:
     if _ban_lines:
         fail("quality", f"[bar-diagram-ban] banned procedural boxes/bars/sniper-reticles at {_ban_lines[:6]} — use 100% open-map splines + 3D assets + CS.draw_pill_label (lesson ap/av)")
 
-# (aw) [no-2d-procedural-art] Full AST 2D Shape & Line Gate across ggt_cinema_skills.py, weather_fx.py, ggt_sprites.py, ggt_fx.py, and ep_ggt.py (2026-10-29 t661u-t665u)
+# (aw) [no-2d-procedural-art] Full AST 2D Shape & Line Gate (2026-10-29 t661u-t665u; auto-discovery 2026-10-29 t674u-t675u)
+# Every geo_template module the episode actually imports (+ every fc_*.py) is scanned automatically, so a NEW shared
+# module can never slip past the gate. Only the legacy pre-rule toolkits below are exempt (listed by name, reported).
 import ast as _ast_2d
 _2d_art_fails = []
 _TPL_DIR = os.path.dirname(os.path.realpath(__file__))
+_LEGACY_2D_MODULES = {"gt", "ggt_kit", "ggt_kit2", "ggt_motion", "props", "props_premium", "svg_art", "cinema_fx", "icons_hf",
+                      "preflight", "qc_kit", "qc_gt", "qc_clean", "clean", "osm_render", "stills", "montage", "usflag", "jflag",
+                      "opening_sig", "projections", "streak_qc", "cloud_qc", "decloud", "tools_icon_lib", "tools_icons_hf", "tools_icons_web"}
+_STRICT_BANNED = ("drawRect", "drawRRect", "drawCircle", "drawOval", "drawLine", "drawPolygon", "drawArc", "drawPoints", "drawDRRect")
+_VEHICLE_NAME = _re2.compile(r"(?i)(ship|rocket|booster|plane|airliner|aircraft|sat|vehicle|car|truck|train|wake|splash|foam|plume|launch|voyage)")
+_scan = {}
+for _mn, _mm in list(sys.modules.items()):
+    _mf = getattr(_mm, "__file__", None) or ""
+    if _mf.endswith(".py") and os.path.dirname(os.path.realpath(_mf)) == _TPL_DIR:
+        _scan[os.path.basename(_mf)[:-3]] = os.path.realpath(_mf)
+for _ff in os.listdir(_TPL_DIR):
+    if _ff.startswith("fc_") and _ff.endswith(".py"): _scan.setdefault(_ff[:-3], os.path.join(_TPL_DIR, _ff))
+for _ff in ("weather_fx", "ggt_sprites", "ggt_fx", "ggt_cinema_skills"): _scan.setdefault(_ff, os.path.join(_TPL_DIR, _ff + ".py"))
+R["no_2d_scanned_modules"] = sorted(k for k in _scan if k not in _LEGACY_2D_MODULES)
+R["no_2d_legacy_exempt"] = sorted(k for k in _scan if k in _LEGACY_2D_MODULES)
 
-# 1. Inspect ggt_cinema_skills.py AST
-_cs_path = os.path.join(_TPL_DIR, "ggt_cinema_skills.py")
-if os.path.exists(_cs_path):
+# 1. ggt_cinema_skills.py: rect only inside the label/sticker builders; vehicle/FX functions fully 2D-free
+_cs_path = _scan.get("ggt_cinema_skills")
+if _cs_path and os.path.exists(_cs_path):
     _cs_tree = _ast_2d.parse(open(_cs_path).read())
     _ALLOWED_RECT_FNS = {"draw_pill_label", "archival_sticker", "logo_card_sticker"}
     _ZERO_2D_VEHICLE_FNS = {
@@ -638,15 +661,20 @@ if os.path.exists(_cs_path):
                     if _fname in _ZERO_2D_VEHICLE_FNS and _mname in ("drawLine", "drawPath", "drawCircle", "drawOval", "drawRect", "drawRRect", "drawPolygon"):
                         _2d_art_fails.append(f"ggt_cinema_skills.py:{_fname}:L{_sub.lineno}:{_mname}")
 
-# 2. Inspect weather_fx.py, ggt_sprites.py, ggt_fx.py AST (ZERO 2D drawRect/drawRRect/drawCircle/drawOval/drawLine!)
-for _mod_fn in ("weather_fx.py", "ggt_sprites.py", "ggt_fx.py"):
-    _mp = os.path.join(_TPL_DIR, _mod_fn)
-    if os.path.exists(_mp):
-        _mtree = _ast_2d.parse(open(_mp).read())
-        for _sub in _ast_2d.walk(_mtree):
+# 2. every other scanned module (weather_fx, ggt_sprites, ggt_fx, fc_* and any future shared module): no rect/circle/oval/
+#    line/polygon/arc/points anywhere; drawPath allowed only for geo splines/fans, never inside a vehicle/FX-named class/function
+for _mod_n, _mp in sorted(_scan.items()):
+    if _mod_n in _LEGACY_2D_MODULES or _mod_n == "ggt_cinema_skills" or not os.path.exists(_mp): continue
+    _mtree = _ast_2d.parse(open(_mp).read())
+    for _top in _mtree.body:
+        _owner = getattr(_top, "name", "module")
+        for _sub in _ast_2d.walk(_top):
             if isinstance(_sub, _ast_2d.Call) and isinstance(_sub.func, _ast_2d.Attribute):
-                if _sub.func.attr in ("drawRect", "drawRRect", "drawCircle", "drawOval", "drawLine", "drawPolygon"):
-                    _2d_art_fails.append(f"{_mod_fn}:L{_sub.lineno}:{_sub.func.attr}")
+                _a = _sub.func.attr
+                if _a in _STRICT_BANNED:
+                    _2d_art_fails.append(f"{_mod_n}.py:{_owner}:L{_sub.lineno}:{_a}")
+                elif _a == "drawPath" and _VEHICLE_NAME.search(_owner) and _mod_n.startswith("fc_"):
+                    _2d_art_fails.append(f"{_mod_n}.py:{_owner}:L{_sub.lineno}:drawPath(vehicle)")
 
 # 3. Inspect episode script AST (ep_ggt.py)
 if os.path.basename(EPD) not in (_LEGACY_42S_EPS | {"panama-drought", "gibraltar-bridge"}):

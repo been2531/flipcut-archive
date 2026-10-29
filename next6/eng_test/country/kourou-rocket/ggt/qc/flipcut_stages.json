@@ -1,0 +1,56 @@
+{
+ "spec": {
+  "key": "70eca99f21aa388df7fff3426e7b11696ff7554b",
+  "ok": true,
+  "seconds": 0.0,
+  "at": "2026-10-29 16:25:26 KST",
+  "note": "declarative episode.json (22 actors)"
+ },
+ "tts": {
+  "key": "be6dbc26a8aedef6093c5fe2737a9cc0fd82913a",
+  "ok": true,
+  "seconds": 156.04,
+  "at": "2026-10-29 16:28:02 KST",
+  "note": "8 lines, 2 re-synthesised"
+ },
+ "maps": {
+  "key": "79cd4d2d2a1485975885606c44d353cc69a3d6fd",
+  "ok": true,
+  "seconds": 0.88,
+  "at": "2026-10-29 16:28:03 KST",
+  "note": "4 layers graded+cached"
+ },
+ "assets": {
+  "key": "4cbb98e177494ef3a4ed0a04f08b5a3516128293",
+  "ok": true,
+  "seconds": 0.14,
+  "at": "2026-10-29 16:28:03 KST",
+  "note": "6 assets, missing=[]"
+ },
+ "build": {
+  "key": "30b97ac28e88f2c3b015e2259d4c67dffc9e0e96",
+  "ok": true,
+  "seconds": 0.0,
+  "at": "2026-10-29 16:28:03 KST",
+  "note": "22 actors, TOT=44.59s, 1338 frames"
+ },
+ "thumb": {
+  "key": "e994c67f12e4fef60d0b1e2de146d4957279c77d",
+  "ok": true,
+  "seconds": 0.0,
+  "at": "2026-10-29 16:28:03 KST",
+  "note": "kept thumb_kourou-rocket.jpg 364 KB"
+ },
+ "preflight": {
+  "key": "36290a94773eb1668523dd5db796badb89a8ad8d",
+  "ok": false,
+  "seconds": 20.69,
+  "at": "2026-10-29 16:28:24 KST",
+  "note": "FAIL (--release)",
+  "fails": [
+   "FAIL [layout] icon+phenomenon-graphic share 0.644 (0.42-0.63)",
+   "FAIL [plan] [naro-pacing] duration=44.59s (must be 40.0..44.0s) or default_gap=0.05 (must be <= 0.08s) \u2014 enforce tight 42s Naro format (lesson av)",
+   "PREFLIGHT FAIL (2)"
+  ]
+ }
+}

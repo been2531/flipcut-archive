@@ -1,33 +1,29 @@
 {
  "plan": {
-  "total": 42.059,
+  "total": 44.587,
   "first_word": 0.0,
-  "wpm": 177,
+  "wpm": 166,
   "tail": 2.0,
   "lines": 8,
   "words": 118
  },
  "camera": {
-  "longest_still_s": 9.9,
-  "still_end_t": 21.5,
-  "moving_frac": 0.078,
+  "longest_still_s": 11.17,
+  "still_end_t": 22.77,
+  "moving_frac": 0.073,
   "closest_km": 136.0,
   "widest_km": 5500.0,
-  "max_zoom_v": 8.39,
+  "max_zoom_v": 8.37,
   "loop_view_diff": [
    0.0,
    0.0,
    0.0
   ],
-  "layer_gaps": 2,
+  "layer_gaps": 1,
   "gap_t": [
    [
     "kourou7_hr",
     11.33
-   ],
-   [
-    "kourou7_hr",
-    35.23
    ]
   ],
   "hold_zoom_fails": [],
@@ -77,10 +73,10 @@
  "youtube_token": "ok",
  "opening": [],
  "layout": {
-  "frames": 420,
+  "frames": 445,
   "layout_flags": 0,
-  "icon_share": 0.605,
-  "icon_secs": "xxxxxx.....xxxxxxxxxxxxxxxxxxxx............",
+  "icon_share": 0.644,
+  "icon_secs": "xxxxxx.....xxxxxxxxxxxxxxxxxxxxxxx...........",
   "groups_per_10s": [
    0,
    0,
@@ -98,13 +94,13 @@
    ],
    [
     "Kourou",
-    13.01,
-    13.83
+    13.36,
+    14.68
    ],
    [
     "EUROPE",
-    35.79,
-    43.06
+    38.31,
+    45.59
    ]
   ]
  },
@@ -129,12 +125,39 @@
   "file": "/workspace/next6/eng_test/country/kourou-rocket/thumb/thumb_kourou-rocket.jpg",
   "mp4_frame0_embedded": true
  },
+ "spec": "/workspace/next6/eng_test/country/kourou-rocket/ggt/episode.json",
  "font_floor": {
   "min_px": 42,
   "below_34px": []
  },
  "polygon_box_fails": [],
  "diagram_reticle_ban_fails": [],
+ "no_2d_scanned_modules": [
+  "fc_actors",
+  "fc_assets",
+  "fc_geo",
+  "fc_post",
+  "fc_render",
+  "fc_spec",
+  "ggt_cinema_skills",
+  "ggt_fx",
+  "ggt_sprites",
+  "weather_fx"
+ ],
+ "no_2d_legacy_exempt": [
+  "cinema_fx",
+  "cloud_qc",
+  "ggt_kit",
+  "ggt_kit2",
+  "ggt_motion",
+  "gt",
+  "icons_hf",
+  "opening_sig",
+  "preflight",
+  "props",
+  "qc_kit",
+  "svg_art"
+ ],
  "no_2d_procedural_art_fails": [],
  "tofu_emoji_fails": [],
  "rect_photo_count": 1,
@@ -147,10 +170,10 @@
  "semantics": {
   "declared": 7,
   "kinds": {
-   "graphic": 0,
-   "label": 3,
    "number": 4,
+   "label": 3,
    "badge": 0,
+   "graphic": 0,
    "prop": 0
   }
  },
@@ -159,13 +182,13 @@
    0.0,
    2.72,
    8.47,
-   13.43,
-   16.57,
-   26.57,
-   33.35,
-   36.31,
-   37.81,
-   42.02
+   13.78,
+   17.19,
+   28.46,
+   35.87,
+   38.83,
+   40.34,
+   44.55
   ],
   "map_sat": [
    1.0,
@@ -174,7 +197,7 @@
    0.855,
    0.875,
    0.506,
-   0.702,
+   0.698,
    0.549,
    0.561,
    0.537
@@ -188,15 +211,18 @@
    1.0,
    3.88,
    7.3,
-   12.75,
-   18.17,
-   20.04,
-   25.18,
-   29.72,
-   32.51,
-   37.05,
-   41.26
+   13.18,
+   19.42,
+   21.29,
+   27.35,
+   32.24,
+   35.04,
+   39.58,
+   43.79
   ]
  },
- "fails": []
+ "fails": [
+  "[layout] icon+phenomenon-graphic share 0.644 (0.42-0.63)",
+  "[plan] [naro-pacing] duration=44.59s (must be 40.0..44.0s) or default_gap=0.05 (must be <= 0.08s) \u2014 enforce tight 42s Naro format (lesson av)"
+ ]
 }

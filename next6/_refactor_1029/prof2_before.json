@@ -1,0 +1,29 @@
+{
+ "setup_import": 0.65,
+ "layer_load": 2.63,
+ "frames": 85,
+ "per_frame": 0.1373,
+ "est_frames_total_cpu": 173.3,
+ "maxrss_mb": 605,
+ "breakdown_ms_per_frame": {
+  "map:draw_base": 51.3,
+  "map:layers(load)": 30.9,
+  "post": 30.4,
+  "actor:HeroFocus": 10.6,
+  "actor:TransatlanticShipFX": 10.3,
+  "caption": 7.2,
+  "actor:DaylightClarityFX": 5.4,
+  "to_np": 4.1,
+  "actor:KourouPayoffFX": 3.2,
+  "actor:ArianeLaunchFX": 3.1,
+  "actor:StateFillFX": 2.2,
+  "actor:BigNum": 2.2,
+  "actor:WindowFan": 2.1,
+  "actor:EquatorialSafeZoneFX": 1.7,
+  "actor:CountryLabel": 0.8,
+  "actor:EuropeBlockedLaunchFX": 0.7,
+  "actor:JWSTOrbitFX": 0.5,
+  "actor:EquatorialSpinFX": 0.3,
+  "tilt_compose": 0.0
+ }
+}

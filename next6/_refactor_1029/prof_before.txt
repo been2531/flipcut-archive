@@ -1,0 +1,95 @@
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+import/setup 3.31s
+frames 85  0.169s/frame  (est full 1262 frames x1 proc: 213s)
+maxrss MB 630.2421875
+         210634 function calls (209247 primitive calls) in 6.986 seconds
+
+   Ordered by: cumulative time
+   List reduced from 375 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        4    2.904    0.726    7.058    1.764 /workspace/next6/eng_test/remake/b1v3/mapr3.py:155(_layer)
+       85    0.002    0.000    2.907    0.034 /workspace/next6/eng_test/remake/b1v3/mapr3.py:168(layers)
+       24    0.000    0.000    1.693    0.071 /workspace/venv-map/lib/python3.13/site-packages/PIL/Image.py:1016(convert)
+        4    0.011    0.003    1.491    0.373 /workspace/next6/eng_test/remake/b1v3/mapr3.py:150(_graded)
+       24    0.004    0.000    1.437    0.060 /workspace/venv-map/lib/python3.13/site-packages/PIL/ImageFile.py:296(load)
+     1019    1.379    0.001    1.379    0.001 {method 'decode' of 'ImagingDecoder' objects}
+       99    0.701    0.007    0.702    0.007 /workspace/next6/eng_test/geo_template/ggt_kit.py:22(_tf)
+       10    0.336    0.034    0.370    0.037 /workspace/next6/eng_test/geo_template/ggt_cinema_skills.py:532(_kelvin_wake_field)
+    21095    0.009    0.000    0.345    0.000 {built-in method numpy.asarray}
+       17    0.000    0.000    0.336    0.020 /workspace/venv-map/lib/python3.13/site-packages/PIL/Image.py:809(__array_interface__)
+       17    0.002    0.000    0.336    0.020 /workspace/venv-map/lib/python3.13/site-packages/PIL/Image.py:847(tobytes)
+       12    0.290    0.024    0.290    0.024 /workspace/venv-map/lib/python3.13/site-packages/numpy/lib/_shape_base_impl.py:655(dstack)
+       12    0.000    0.000    0.255    0.021 /workspace/venv-map/lib/python3.13/site-packages/PIL/Image.py:1355(copy)
+       12    0.254    0.021    0.254    0.021 {method 'copy' of 'ImagingCore' objects}
+       17    0.245    0.014    0.245    0.014 {method 'join' of 'bytes' objects}
+       50    0.103    0.002    0.103    0.002 {built-in method skia.fromarray}
+    10511    0.006    0.000    0.099    0.000 /workspace/next6/eng_test/geo_template/gt.py:34(scr)
+    10511    0.015    0.000    0.093    0.000 /workspace/next6/eng_test/remake/b1v3/mapr3.py:24(to_screen)
+       10    0.033    0.003    0.087    0.009 /workspace/next6/eng_test/geo_template/ggt_cinema_skills.py:369(_get_kelvin_wake_frames)
+     4899    0.087    0.000    0.087    0.000 {method 'encode' of 'ImagingEncoder' objects}
+       11    0.081    0.007    0.086    0.008 /workspace/next6/eng_test/geo_template/weather_fx.py:18(_fbm)
+        3    0.082    0.027    0.082    0.027 /workspace/venv-map/lib/python3.13/site-packages/numpy/_core/numeric.py:905(outer)
+    10511    0.025    0.000    0.070    0.000 /workspace/next6/eng_test/remake/b1v3/mapr3.py:14(merc)
+    10869    0.011    0.000    0.069    0.000 /workspace/venv-map/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:2245(clip)
+     3148    0.069    0.000    0.069    0.000 {method 'read' of '_io.BufferedReader' objects}
+      393    0.069    0.000    0.069    0.000 {method 'astype' of 'numpy.ndarray' objects}
+    10869    0.005    0.000    0.059    0.000 /workspace/venv-map/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:48(_wrapfunc)
+        4    0.055    0.014    0.056    0.014 /workspace/venv-map/lib/python3.13/site-packages/numpy/_core/numeric.py:323(full)
+    11056    0.005    0.000    0.054    0.000 {method 'clip' of 'numpy.ndarray' objects}
+    11056    0.049    0.000    0.049    0.000 /workspace/venv-map/lib/python3.13/site-packages/numpy/_core/_methods.py:96(_clip)
+     3625    0.002    0.000    0.039    0.000 /workspace/next6/eng_test/country/kourou-rocket/ggt/ep_ggt.py:114(_sc)
+       12    0.000    0.000    0.035    0.003 /workspace/venv-map/lib/python3.13/site-packages/PIL/Image.py:3600(open)
+      890    0.002    0.000    0.034    0.000 /workspace/venv-map/lib/python3.13/site-packages/PIL/PngImagePlugin.py:1012(load_read)
+        2    0.004    0.002    0.029    0.014 /workspace/next6/eng_test/geo_template/svg_art.py:43(_diecut_sticker)
+       19    0.015    0.001    0.023    0.001 /workspace/venv-map/lib/python3.13/site-packages/numpy/lib/_index_tricks_impl.py:146(__getitem__)
+       18    0.007    0.000    0.020    0.001 /workspace/next6/eng_test/geo_template/ggt_cinema_skills.py:730(_plasma_plume_frames)
+      215    0.020    0.000    0.020    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+       10    0.000    0.000    0.016    0.002 /workspace/next6/eng_test/geo_template/ggt_cinema_skills.py:525(_wake_noise)
+       32    0.001    0.000    0.016    0.000 /workspace/next6/eng_test/geo_template/ggt_cinema_skills.py:618(_get_fx_textures)
+      129    0.000    0.000    0.010    0.000 /workspace/venv-map/lib/python3.13/site-packages/PIL/JpegImagePlugin.py:422(load_read)
+       12    0.000    0.000    0.009    0.001 /workspace/venv-map/lib/python3.13/site-packages/PIL/ImageFile.py:448(load_prepare)
+       12    0.009    0.001    0.009    0.001 {built-in method PIL._imaging.new}
+       17    0.008    0.000    0.008    0.000 /workspace/venv-map/lib/python3.13/site-packages/numpy/_core/numeric.py:1726(indices)
+     1781    0.008    0.000    0.008    0.000 /workspace/next6/eng_test/geo_template/props.py:6(C)
+      920    0.003    0.000    0.005    0.000 /workspace/next6/eng_test/country/kourou-rocket/ggt/ep_ggt.py:59(dest)
+
+
+         210634 function calls (209247 primitive calls) in 6.986 seconds
+
+   Ordered by: internal time
+   List reduced from 375 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        4    2.904    0.726    7.058    1.764 /workspace/next6/eng_test/remake/b1v3/mapr3.py:155(_layer)
+     1019    1.379    0.001    1.379    0.001 {method 'decode' of 'ImagingDecoder' objects}
+       99    0.701    0.007    0.702    0.007 /workspace/next6/eng_test/geo_template/ggt_kit.py:22(_tf)
+       10    0.336    0.034    0.370    0.037 /workspace/next6/eng_test/geo_template/ggt_cinema_skills.py:532(_kelvin_wake_field)
+       12    0.290    0.024    0.290    0.024 /workspace/venv-map/lib/python3.13/site-packages/numpy/lib/_shape_base_impl.py:655(dstack)
+       12    0.254    0.021    0.254    0.021 {method 'copy' of 'ImagingCore' objects}
+       17    0.245    0.014    0.245    0.014 {method 'join' of 'bytes' objects}
+       50    0.103    0.002    0.103    0.002 {built-in method skia.fromarray}
+     4899    0.087    0.000    0.087    0.000 {method 'encode' of 'ImagingEncoder' objects}
+        3    0.082    0.027    0.082    0.027 /workspace/venv-map/lib/python3.13/site-packages/numpy/_core/numeric.py:905(outer)
+       11    0.081    0.007    0.086    0.008 /workspace/next6/eng_test/geo_template/weather_fx.py:18(_fbm)
+     3148    0.069    0.000    0.069    0.000 {method 'read' of '_io.BufferedReader' objects}
+      393    0.069    0.000    0.069    0.000 {method 'astype' of 'numpy.ndarray' objects}
+        4    0.055    0.014    0.056    0.014 /workspace/venv-map/lib/python3.13/site-packages/numpy/_core/numeric.py:323(full)
+    11056    0.049    0.000    0.049    0.000 /workspace/venv-map/lib/python3.13/site-packages/numpy/_core/_methods.py:96(_clip)
+       10    0.033    0.003    0.087    0.009 /workspace/next6/eng_test/geo_template/ggt_cinema_skills.py:369(_get_kelvin_wake_frames)
+    10511    0.025    0.000    0.070    0.000 /workspace/next6/eng_test/remake/b1v3/mapr3.py:14(merc)
+      215    0.020    0.000    0.020    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+    10511    0.015    0.000    0.093    0.000 /workspace/next6/eng_test/remake/b1v3/mapr3.py:24(to_screen)
+       19    0.015    0.001    0.023    0.001 /workspace/venv-map/lib/python3.13/site-packages/numpy/lib/_index_tricks_impl.py:146(__getitem__)
+        4    0.011    0.003    1.491    0.373 /workspace/next6/eng_test/remake/b1v3/mapr3.py:150(_graded)
+    10869    0.011    0.000    0.069    0.000 /workspace/venv-map/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:2245(clip)
+       12    0.009    0.001    0.009    0.001 {built-in method PIL._imaging.new}
+    21095    0.009    0.000    0.345    0.000 {built-in method numpy.asarray}
+       17    0.008    0.000    0.008    0.000 /workspace/venv-map/lib/python3.13/site-packages/numpy/_core/numeric.py:1726(indices)
+     1781    0.008    0.000    0.008    0.000 /workspace/next6/eng_test/geo_template/props.py:6(C)
+       18    0.007    0.000    0.020    0.001 /workspace/next6/eng_test/geo_template/ggt_cinema_skills.py:730(_plasma_plume_frames)
+    10511    0.006    0.000    0.099    0.000 /workspace/next6/eng_test/geo_template/gt.py:34(scr)
+    10869    0.005    0.000    0.059    0.000 /workspace/venv-map/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:48(_wrapfunc)
+    11056    0.005    0.000    0.054    0.000 {method 'clip' of 'numpy.ndarray' objects}
+
+

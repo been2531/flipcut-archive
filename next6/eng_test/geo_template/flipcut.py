@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""flipcut.py — ONE entry point for the whole FlipCut GGT episode pipeline (stage graph in MODULES.md).
+
+    /workspace/venv-map/bin/python geo_template/flipcut.py build <slug> [--release] [--sync] [--force STAGE[,STAGE]] [--only STAGE[,..]] [--from STAGE]
+    /workspace/venv-map/bin/python geo_template/flipcut.py status <slug>
+    /workspace/venv-map/bin/python geo_template/flipcut.py clean <slug> [--purge-cache]
+
+Stages (each cached by an input hash; unchanged inputs are skipped):
+   spec -> tts -> maps -> assets -> build -> thumb -> preflight -> render -> mix -> qc -> meta -> package -> cleanup -> sync
+Per-stage seconds + cache hits go to country/<slug>/ggt/qc/flipcut_stages.json.  Never uploads or schedules anything."""
+import os, sys, json, time, hashlib, subprocess, shutil, glob
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+TPL = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(TPL)
+sys.path.insert(0, TPL)
+PY_MAP = "/workspace/venv-map/bin/python"; PY_KOKORO = "/workspace/venv-kokoro/bin/python"
+STAGES = ["spec", "tts", "maps", "assets", "build", "thumb", "preflight", "render", "mix", "qc", "meta", "package", "cleanup", "sync"]
+
+def H(*parts):
+    h = hashlib.sha1()
+    for p in parts:
+        if isinstance(p, (bytes, bytearray)): h.update(p)
+        else: h.update(json.dumps(p, sort_keys=True, default=str).encode())
+    return h.hexdigest()
+
+def fsig(*paths):
+    return [(p, os.path.getsize(p), int(os.path.getmtime(p))) if os.path.exists(p) else (p, None) for p in paths]
+
+def code_sig():
+    fs = sorted(glob.glob(f"{TPL}/*.py")) + [f"{ROOT}/remake/geo3d/epkit.py", f"{ROOT}/remake/b1v3/mapr3.py", f"{ROOT}/remake/geo3d/mixkit.py", f"{ROOT}/remake/geo3d/mixkit2.py"]
+    return H(*[open(f, "rb").read() for f in fs if os.path.exists(f)])
+
+class Pipeline:
+    def __init__(s, slug, opts):
+        s.slug = slug; s.o = opts
+        s.EPD = f"{ROOT}/country/{slug}"; s.HERE = f"{s.EPD}/ggt"; s.SRC = f"{s.HERE}/ep_ggt.py"; s.SPEC = f"{s.HERE}/episode.json"
+        s.B = f"{s.HERE}/build_ggt"; os.makedirs(f"{s.HERE}/qc", exist_ok=True)
+        s.state_p = f"{s.HERE}/qc/flipcut_stages.json"
+        s.state = json.load(open(s.state_p)) if os.path.exists(s.state_p) else {}
+        s.ns = None; s.report = []
+    # -------------------------------------------------------------- helpers
+    def save(s): json.dump(s.state, open(s.state_p, "w"), indent=1)
+    def cached(s, stage, key):
+        st = s.state.get(stage, {})
+        return (stage not in s.o["force"]) and st.get("key") == key and st.get("ok")
+    def done(s, stage, key, dt, ok=True, **info):
+        s.state[stage] = dict(key=key, ok=ok, seconds=round(dt, 2), at=time.strftime("%Y-%m-%d %H:%M:%S %Z"), **info); s.save()
+        s.report.append((stage, round(dt, 2), "ok" if ok else "FAIL", info.get("note", "")))
+        print(f"[{stage:9s}] {'ok ' if ok else 'FAIL'} {dt:7.2f}s  {info.get('note','')}", flush=True)
+        if not ok: raise SystemExit(f"stage {stage} failed: {info}")
+    def skip(s, stage):
+        st = s.state.get(stage, {}); s.report.append((stage, 0.0, "cached", st.get("note", "")))
+        print(f"[{stage:9s}] cached (inputs unchanged)", flush=True)
+    def load_ns(s):
+        if s.ns is None:
+            import importlib.util
+            os.chdir(s.HERE); sys.argv = [s.SRC]
+            spec = importlib.util.spec_from_file_location("ep_mod", s.SRC); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+            s.ns = vars(m)
+            s.ns.setdefault("HERE", s.HERE); s.ns.setdefault("EPD", s.EPD)
+        return s.ns
+    # -------------------------------------------------------------- stages
+    def st_spec(s):
+        t = time.time(); key = H(fsig(s.SRC, s.SPEC, f"{s.HERE}/lines.json"))
+        if s.cached("spec", key): return s.skip("spec")
+        assert os.path.exists(s.SRC) and os.path.exists(f"{s.HERE}/lines.json"), "need ggt/ep_ggt.py + ggt/lines.json"
+        note = "declarative episode.json" if os.path.exists(s.SPEC) else "legacy hand-written ep_ggt.py"
+        if os.path.exists(s.SPEC):
+            S = json.load(open(s.SPEC))
+            for k in ("slug", "tlk", "camera", "actors", "layers", "caps", "episode"): assert k in S, f"episode.json missing '{k}'"
+            note += f" ({len(S['actors'])} actors)"
+        s.done("spec", key, time.time() - t, note=note)
+    def st_tts(s):
+        """text-hash cache: only lines whose text (+pronunciation override) changed are re-synthesised."""
+        t = time.time(); lines = json.load(open(f"{s.HERE}/lines.json"))
+        PR = json.load(open(f"{TPL}/pronunciations.json")) if os.path.exists(f"{TPL}/pronunciations.json") else {}
+        import re
+        info = json.load(open(f"{s.HERE}/tts/takes.json")) if os.path.exists(f"{s.HERE}/tts/takes.json") else {}
+        stale = []
+        for k, txt in lines.items():
+            used = None
+            for pn, pe in PR.items():
+                if isinstance(pe, dict) and pe.get("tts") and pn.lower() in txt.lower() and pe["tts"] != pn: used = pe["tts"]
+            h = hashlib.md5((txt + "|" + str(used)).encode()).hexdigest()[:10]
+            if info.get(k, {}).get("hash") != h or not os.path.exists(f"{s.HERE}/tts/{k}_c.wav"): stale.append(k)
+        key = H(lines, fsig(*[f"{s.HERE}/tts/{k}_c.wav" for k in lines]))
+        if not stale and s.cached("tts", key): return s.skip("tts")
+        if stale:
+            print(f"[tts      ] synthesising {stale} (best-of-5 Supertonic + Whisper WER)", flush=True)
+            subprocess.run([PY_KOKORO, f"{ROOT}/tools/takes_nolock.py", s.HERE, f"{s.HERE}/lines.json"], check=True, cwd=s.HERE)
+            key = H(lines, fsig(*[f"{s.HERE}/tts/{k}_c.wav" for k in lines]))
+        s.done("tts", key, time.time() - t, note=f"{len(lines)} lines, {len(stale)} re-synthesised")
+    def st_maps(s):
+        """mosaics must exist; graded + feathered layers are cached as raw .npy (mapr3 LCACHE) keyed by layer/grade/mtime."""
+        t = time.time(); ns = s.load_ns(); import mapr3 as M
+        miss = [n for n, *_ in ns["LAYERS"] if not os.path.exists(f"{M.M3}/{n}.jpg")]
+        if miss: return s.done("maps", "", time.time() - t, ok=False, note=f"missing mosaics {miss}: fetch them first (MAP_FORMAT.md)")
+        key = H(ns["LAYERS"], fsig(*[f"{M.M3}/{n}.jpg" for n, *_ in ns["LAYERS"]]), M.GRADE, M.PRECLEAN)
+        if s.cached("maps", key) and all(os.path.exists(M._layer_key(n, fe)) for n, a, b, fe in ns["LAYERS"]): return s.skip("maps")
+        M.layers()
+        s.done("maps", key, time.time() - t, note=f"{len(ns['LAYERS'])} layers graded+cached")
+    def st_assets(s):
+        t = time.time(); ns = s.load_ns(); import fc_assets
+        r = fc_assets.check(ns.get("SPEC") or {}); fc_assets.warm(ns["ep"])
+        s.done("assets", H(r), time.time() - t, ok=r["ok"], note=f"{len(r['used'])} assets, missing={r['missing']}")
+    def st_build(s):
+        t = time.time(); ns = s.load_ns()
+        s.done("build", H(ns["TOT"]), time.time() - t, note=f"{len(ns['ep'].actors)} actors, TOT={ns['TOT']:.2f}s, {ns['ep'].tl.nframes} frames")
+    def st_thumb(s):
+        t = time.time(); ns = s.load_ns(); import fc_post
+        r = fc_post.thumb(ns, force="thumb" in s.o["force"])
+        s.done("thumb", H(fsig(r["path"])), time.time() - t, note=f"{r['status']} {os.path.basename(r['path'])} {r['bytes']//1024} KB")
+    def st_preflight(s):
+        t = time.time(); rel = s.o["release"]
+        key = H(code_sig(), fsig(s.SRC, s.SPEC, f"{s.HERE}/lines.json", f"{s.EPD}/meta.json", f"{s.EPD}/thumb/thumb_{s.slug}.jpg"), rel)
+        if s.cached("preflight", key): return s.skip("preflight")
+        r = subprocess.run([PY_MAP, f"{TPL}/preflight.py", s.SRC] + (["--release"] if rel else []), capture_output=True, text=True, cwd=s.HERE)
+        ok = "PREFLIGHT PASS" in r.stdout
+        fails = [l for l in r.stdout.splitlines() if l.startswith("[") or "FAIL" in l][:12]
+        if not ok: print(r.stdout[-4000:])
+        s.done("preflight", key, time.time() - t, ok=ok, note=("PASS" if ok else "FAIL") + (" (--release)" if rel else ""), fails=fails)
+    def st_render(s):
+        t = time.time(); ns = s.load_ns(); import fc_render
+        os.makedirs(s.B, exist_ok=True); st = fc_render.render_video(ns["ep"], s.B)
+        s.done("render", "", time.time() - t, note=f"{st['rendered']}/{st['chunks']} chunks rendered ({st['skipped']} cached), EPJ={st['workers']}", stats=st)
+    def st_mix(s):
+        """voice + BGM + SFX mix (mixkit2, -17 LUFS) cached by its inputs; then mux."""
+        t = time.time(); ns = s.load_ns(); ep = ns["ep"]; B = s.B
+        ep.tl.dump(f"{B}/timeline.json"); json.dump(ep.sfx(), open(f"{B}/sfx.json", "w")); json.dump(ep.music, open(f"{B}/music.json", "w"))
+        tl = json.load(open(f"{B}/timeline.json"))
+        key = H(open(f"{B}/timeline.json", "rb").read(), open(f"{B}/sfx.json", "rb").read(), open(f"{B}/music.json", "rb").read(),
+                fsig(*[f"{s.HERE}/tts/{k}_c.wav" for k in tl["lines"]], ep.music["file"]),
+                open(f"{ROOT}/remake/geo3d/mixkit.py", "rb").read(), open(f"{ROOT}/remake/geo3d/mixkit2.py", "rb").read() if os.path.exists(f"{ROOT}/remake/geo3d/mixkit2.py") else b"")
+        cdir = f"/workspace/next6/.fc_cache/{s.slug}"; os.makedirs(cdir, exist_ok=True); cmix = f"{cdir}/mix_{key[:16]}.wav"
+        hit = os.path.exists(cmix) and "mix" not in s.o["force"]
+        if hit: shutil.copy2(cmix, f"{B}/mix.wav")
+        else:
+            subprocess.run(["/usr/bin/python3", f"{ROOT}/remake/geo3d/mixkit.py", B], check=True)
+            for old in glob.glob(f"{cdir}/mix_*.wav"): os.remove(old)
+            shutil.copy2(f"{B}/mix.wav", cmix)
+        out = f"{s.HERE}/{s.slug}.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{B}/video.mp4", "-i", f"{B}/mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-ar", "48000",
+                        "-t", str(ep.tl.total), "-movflags", "+faststart", out], check=True)
+        pr = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type", "-of", "json", out], capture_output=True, text=True)
+        j = json.loads(pr.stdout); kinds = [x["codec_type"] for x in j["streams"]]; dur = float(j["format"]["duration"])
+        mi = json.load(open(f"{B}/mixinfo.json")) if os.path.exists(f"{B}/mixinfo.json") else {}
+        s.done("mix", key, time.time() - t, ok=("audio" in kinds and 41.0 <= dur <= 43.5), note=f"{'cache hit' if hit else 'mixed'}; {dur:.2f}s, streams={kinds}, I={mi.get('I')} LUFS")
+    def st_qc(s):
+        t = time.time(); ns = s.load_ns(); import fc_post
+        r = fc_post.closeups(ns)
+        s.done("qc", "", time.time() - t, note=", ".join(os.path.basename(x["path"]) for x in r) + " + 12-up sheet from preflight")
+    def st_meta(s):
+        t = time.time(); ns = s.load_ns(); import fc_post
+        r = fc_post.meta(ns)
+        s.done("meta", H(fsig(r["path"])), time.time() - t, ok=not r["missing"], note=f"{r['status']}; missing={r['missing']}; prepared only (no upload)")
+    def st_package(s):
+        t = time.time(); ns = s.load_ns(); import fc_post
+        r = fc_post.package(ns); s.done("package", "", time.time() - t, note=" ".join(os.path.relpath(v, s.EPD) for v in r.values()))
+    def st_cleanup(s):
+        """standing rule: remove build_ggt/parts, video.mp4, mix.wav after every render (chunk/mix caches live in .fc_cache, LRU-capped)."""
+        t = time.time(); freed = 0
+        for p in (f"{s.B}/parts", f"{s.B}/video.mp4", f"{s.B}/mix.wav"):
+            if os.path.isdir(p): freed += sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(p) for f in fs); shutil.rmtree(p)
+            elif os.path.exists(p): freed += os.path.getsize(p); os.remove(p)
+        import fc_render; pc = fc_render.prune_cache()
+        s.done("cleanup", "", time.time() - t, note=f"freed {freed/1e6:.0f} MB; render cache {pc['cache_gb']} GB")
+    def st_sync(s):
+        t = time.time()
+        if not s.o["sync"]: s.report.append(("sync", 0.0, "skipped", "pass --sync")); print("[sync     ] skipped (pass --sync)"); return
+        r = subprocess.run(["bash", "/workspace/next6/flipcut_sync.sh"], capture_output=True, text=True)
+        ok = "pushed to github.com" in r.stdout or "no file changes" in r.stdout
+        s.done("sync", "", time.time() - t, ok=ok, note=" | ".join(l for l in r.stdout.splitlines() if "pushed" in l or "committed" in l or "ERROR" in l)[:200])
+    # -------------------------------------------------------------- driver
+    def run(s):
+        sel = STAGES
+        if s.o["only"]: sel = [x for x in STAGES if x in s.o["only"]]
+        elif s.o["from"]: sel = STAGES[STAGES.index(s.o["from"]):]
+        t0 = time.time()
+        for st in sel: getattr(s, "st_" + st)()
+        tot = time.time() - t0
+        print(f"\n== flipcut build {s.slug}: {tot:.1f}s")
+        for st, dt, stat, note in s.report: print(f"   {st:9s} {stat:7s} {dt:7.2f}s  {note}")
+        s.state["_last_build"] = dict(total_s=round(tot, 1), stages=[dict(stage=a, s=b, status=c) for a, b, c, _ in s.report], at=time.strftime("%Y-%m-%d %H:%M:%S %Z")); s.save()
+
+def main(argv):
+    if len(argv) < 3: print(__doc__); return 2
+    cmd, slug = argv[1], argv[2]
+    def opt(name):
+        return argv[argv.index(name) + 1].split(",") if name in argv else []
+    o = dict(release="--release" in argv, sync="--sync" in argv, force=set(opt("--force")), only=set(opt("--only")), **{"from": (opt("--from") or [None])[0]})
+    p = Pipeline(slug, o)
+    if cmd == "build": p.run()
+    elif cmd == "status": print(json.dumps(p.state, indent=1))
+    elif cmd == "clean":
+        p.o["only"] = {"cleanup"}; p.run()
+        if "--purge-cache" in argv: shutil.rmtree(f"/workspace/next6/.fc_cache/{slug}", ignore_errors=True); print("purged cache")
+    else: print(__doc__); return 2
+    return 0
+
+if __name__ == "__main__": sys.exit(main(sys.argv))

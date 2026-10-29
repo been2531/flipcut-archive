@@ -1,0 +1,77 @@
+"""fc_post — stages 9-12 of flipcut.py: thumbnail, QC closeups/sheet, upload metadata (prepare only), packaging.
+Nothing here uploads anything or touches YouTube."""
+import os, json, shutil, hashlib, math
+import numpy as np
+
+def _still(ep, t, captions=False):
+    import mapr3 as M
+    surf = ep.frame(t) if captions else ep.base(t)
+    return M.to_np(surf)[..., :3]
+
+# ------------------------------------------------------------------ 9. thumbnail (baked into frame 0 by the renderer)
+def thumb(ns, force=False):
+    """thumb/thumb_<slug>.jpg (1080x1920, <2 MB) + layout json from the THUMB plan; existing approved thumbs are kept."""
+    from PIL import Image
+    ep = ns["ep"]; EPD = ns["EPD"]; slug = ep.slug; T = ns.get("THUMB") or {}
+    out = os.path.join(EPD, "thumb", f"thumb_{slug}.jpg")
+    if os.path.exists(out) and not force: return dict(status="kept", path=out, bytes=os.path.getsize(out))
+    import sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "thumbs"))
+    import compose as C
+    t = T.get("t")
+    if t is None:          # hero actor's mid-beat, else 60% of the episode
+        hero = (T.get("hero") or "").split(" ")[0]
+        hs = [a for a in ep.actors if type(a).__name__ == hero]
+        t = (hs[0].t0 + 0.6 * (min(hs[0].t1, ep.TOT) - hs[0].t0)) if hs else 0.6 * ep.TOT
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    bg = os.path.join(EPD, "thumb", "bg_0.png"); Image.fromarray(_still(ep, float(t))).save(bg)
+    im = C.base(bg)
+    lines = T.get("text") or [slug.upper()]
+    cols = [(255, 214, 40), (255, 255, 255)]
+    im, _ = C.text(im, [(ln, 170 if i == 0 else 150, cols[i % 2]) for i, ln in enumerate(lines[:2])], 245)
+    C.save_thumb(im, out, png_path=out[:-4] + ".png")
+    return dict(status="generated", path=out, t=round(float(t), 2), bytes=os.path.getsize(out))
+
+# ------------------------------------------------------------------ 10. QC closeups (+ 12-up sheet comes from preflight)
+def closeups(ns, crop=440, up=2):
+    """one closeup per vehicle actor (anything with a qc_anchor), mid-beat, 2x upscale -> qc/<name>.jpg"""
+    from PIL import Image
+    ep = ns["ep"]; HERE = ns["HERE"]; names = (ns.get("SPEC") or {}).get("qc_closeups", {})
+    out = []
+    for a in ep.actors:
+        if not hasattr(a, "qc_anchor"): continue
+        t = a.t0 + 0.55 * (min(a.t1, ep.TOT) - a.t0)
+        img = _still(ep, float(t), captions=True); view = ep.camk.view(t)
+        x, y = a.qc_anchor(view, t)
+        x0 = int(min(max(0, x - crop / 2), img.shape[1] - crop)); y0 = int(min(max(0, y - crop / 2), img.shape[0] - crop))
+        im = Image.fromarray(img[y0:y0 + crop, x0:x0 + crop]).resize((crop * up, crop * up), Image.LANCZOS)
+        p = os.path.join(HERE, "qc", names.get(getattr(a, "tag", ""), f"{getattr(a, 'tag', 'vehicle')}_closeup") + ".jpg")
+        im.save(p, quality=90); out.append(dict(actor=type(a).__name__, t=round(t, 2), path=p))
+    return out
+
+# ------------------------------------------------------------------ 11. upload metadata (prepare only, no upload)
+REQ = ("title", "description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage", "containsSyntheticMedia", "playlistId", "firstComment")
+def meta(ns):
+    EPD = ns["EPD"]; p = os.path.join(EPD, "meta.json"); slug = ns["ep"].slug
+    if not os.path.exists(p):
+        S = ns.get("SPEC") or {}; T = ns.get("THUMB") or {}
+        title = (T.get("why") or slug).split("title:", 1)[-1].strip()
+        lines = json.load(open(os.path.join(ns["HERE"], "lines.json")))
+        m = dict(title=title[:95], description=" ".join(lines.values()) + "\n\nNarration: AI voice. Map imagery: NASA Blue Marble, Sentinel-2 cloudless, Esri World Imagery.\n\n#shorts #geography #maps",
+                 tags=list(S.get("places", []))[:10] + ["geography", "map", "shorts"], categoryId="27", defaultLanguage="en", defaultAudioLanguage="en",
+                 madeForKids=False, selfDeclaredMadeForKids=False, containsSyntheticMedia=True, doNotUpload=True, playlistId="", firstComment="")
+        json.dump(m, open(p, "w"), indent=1, ensure_ascii=False)
+        status = "draft-created"
+    else:
+        m = json.load(open(p)); status = "kept"
+    missing = [k for k in REQ if not m.get(k) and m.get(k) is not False]
+    return dict(status=status, path=p, missing=missing, doNotUpload=bool(m.get("doNotUpload")), title=m.get("title", "")[:80])
+
+# ------------------------------------------------------------------ 12. package
+def package(ns):
+    """copy the muxed ggt/<slug>.mp4 + 12-up sheet to the episode root (the deliverable location)."""
+    ep = ns["ep"]; HERE = ns["HERE"]; EPD = ns["EPD"]; slug = ep.slug
+    src = os.path.join(HERE, f"{slug}.mp4"); dst = os.path.join(EPD, f"{slug}.mp4"); res = {}
+    if os.path.exists(src): shutil.copy2(src, dst); res["video"] = dst
+    sh = os.path.join(HERE, "qc", f"{slug}_42s_sheet.jpg")
+    if os.path.exists(sh): shutil.copy2(sh, os.path.join(EPD, f"{slug}_qc_12up.jpg")); res["sheet"] = os.path.join(EPD, f"{slug}_qc_12up.jpg")
+    return res

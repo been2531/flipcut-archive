@@ -152,14 +152,39 @@ def _graded(name,a):   # opt-in per-mosaic grade: GRADES["<grade>:<layer>"] wins
     if os.path.exists(fn) and os.path.getmtime(fn)>=os.path.getmtime(f"{M3}/{name}.jpg"): return np.asarray(Image.open(fn).convert("RGB"))
     if PRECLEAN: a=preclean(name,a)
     os.makedirs(gd,exist_ok=True); g=(GRADES.get(f"{GRADE}:{name}") or GRADES.get(GRADE) or {"clean1":grade_clean1,"clean2":grade_clean2}[GRADE])(a); tmp=fn+f".{os.getpid()}.tmp.png"; Image.fromarray(g).save(tmp,compress_level=1); os.replace(tmp,fn); return g
+LCACHE=os.environ.get("FC_LAYER_CACHE",f"{M3}/_grade/_lcache")   # final graded+feathered RGBA per (layer,grade,preclean,feather): raw .npy, mmap-loaded
+LCACHE_MAX_GB=float(os.environ.get("FC_LAYER_CACHE_GB","4"))
+def _layer_key(name,feather):
+    src=f"{M3}/{name}.jpg"; pc=("_pc"+PRECLEAN_VER+"_".join(f"{k}{v}" for k,v in sorted(PRECLEAN.items()))) if (PRECLEAN and GRADE) else ""
+    gfn=f"{M3}/_grade/{name}_{GRADE}{pc}.png" if GRADE else ""
+    sig=f"{name}|{GRADE}|{pc}|{feather}|{os.path.getmtime(src):.0f}|{os.path.getmtime(gfn) if gfn and os.path.exists(gfn) else 0:.0f}"
+    import hashlib; return f"{LCACHE}/{name}_{hashlib.sha1(sig.encode()).hexdigest()[:16]}.npy"
+def _lcache_prune():
+    try:
+        fs=sorted((os.path.getatime(f),os.path.getsize(f),f) for f in (os.path.join(LCACHE,x) for x in os.listdir(LCACHE)) if f.endswith(".npy"))
+        tot=sum(z for _,z,_ in fs)
+        while fs and tot>LCACHE_MAX_GB*1e9: _,z,f=fs.pop(0); os.remove(f); tot-=z
+    except Exception: pass
 def _layer(name,feather=0.06):
-    j=json.load(open(f"{M3}/{name}.json")); a=np.asarray(Image.open(f"{M3}/{name}.jpg").convert("RGB"))
-    if GRADE: a=_graded(name,a)
-    h,w=a.shape[:2]; al=np.full((h,w),255,np.float32)
-    if feather>0:
-        fx=np.clip(np.minimum(np.arange(w),w-1-np.arange(w))/(feather*w),0,1); fy=np.clip(np.minimum(np.arange(h),h-1-np.arange(h))/(feather*h),0,1)
-        al=255*np.outer(fy*fy*(3-2*fy),fx*fx*(3-2*fx))
-    img=skia.Image.fromarray(np.dstack([a,al.astype(np.uint8)]),colorType=skia.kRGBA_8888_ColorType).withDefaultMipmaps()
+    j=json.load(open(f"{M3}/{name}.json"))
+    ck=_layer_key(name,feather) if os.environ.get("FC_NO_LAYER_CACHE")!="1" else None
+    if ck and os.path.exists(ck) and (not GRADE or os.path.exists(ck)):
+        rgba=np.load(ck,mmap_mode="r"); os.utime(ck)
+    else:
+        a=np.asarray(Image.open(f"{M3}/{name}.jpg").convert("RGB"))
+        if GRADE: a=_graded(name,a)
+        h,w=a.shape[:2]; al=np.full((h,w),255,np.float32)
+        if feather>0:
+            fx=np.clip(np.minimum(np.arange(w),w-1-np.arange(w))/(feather*w),0,1); fy=np.clip(np.minimum(np.arange(h),h-1-np.arange(h))/(feather*h),0,1)
+            al=255*np.outer(fy*fy*(3-2*fy),fx*fx*(3-2*fx))
+        rgba=np.dstack([a,al.astype(np.uint8)])
+        if ck:
+            try:
+                os.makedirs(LCACHE,exist_ok=True); ck=_layer_key(name,feather)   # grade png may have just been written
+                tmp=f"{ck}.{os.getpid()}.tmp.npy"; np.save(tmp,rgba); os.replace(tmp,ck); _lcache_prune()
+            except Exception: pass
+    h,w=rgba.shape[:2]
+    img=skia.Image.fromarray(np.ascontiguousarray(rgba),colorType=skia.kRGBA_8888_ColorType).withDefaultMipmaps()
     j["img"]=img; j["native"]=w/(j["x1"]-j["x0"]); return j
 LAY={}
 LAYER_SPEC=[("world4",0,0,0),("asia6",500,1300,0.05),("kor9",1900,4200,0.05)]   # (mosaic, ramp start s, ramp full s, edge feather)
@@ -183,11 +208,23 @@ def draw_base(cv,view):
             cv.save(); cv.translate(r.left(),r.bottom()); cv.scale(r.width()/l["w"],-r.height()/l["h"])
             cv.drawImage(l["img"],0,0,SAMP,p); cv.restore()
     half=(W/2)/s; offs=[o for o in (-2*math.pi,0,2*math.pi) if cx+half>-math.pi+o and cx-half<math.pi+o]
-    cv.drawColor(skia.Color(12,30,60))
-    for nm,a,b,fe in LAYER_SPEC:
-        if a==0: put(L[nm],1.0,offs)
-        else: put(L[nm],zw(s,a,b),offs)
+    alphas=[(1.0 if a==0 else zw(s,a,b)) for nm,a,b,fe in LAYER_SPEC]
+    # occlusion cull (pixel-identical): layers under a fully-opaque layer whose feather-free interior covers the whole frame are invisible
+    first=0
+    for i in range(len(LAYER_SPEC)-1,0,-1):
+        if alphas[i]>=1.0 and _covers(L[LAYER_SPEC[i][0]],LAYER_SPEC[i][3],cx,cy,s): first=i; break
+    if first==0: cv.drawColor(skia.Color(12,30,60))
+    for i,(nm,a,b,fe) in enumerate(LAYER_SPEC):
+        if i<first: continue
+        put(L[nm],alphas[i],offs)
     cv.restore()
+def _covers(l,fe,cx,cy,s):
+    """True if the alpha==255 interior of layer l (feather fe, minus a mip-safe margin) covers the whole W x H frame"""
+    if os.environ.get("FC_NO_CULL")=="1": return False
+    lw,lh=l["x1"]-l["x0"],l["ytop"]-l["ybot"]; tpp=(l["w"]/lw)/max(s,1e-9)      # layer texels per screen pixel
+    mx=fe*lw+max(16.0,32.0*tpp)*lw/l["w"]; my=fe*lh+max(16.0,32.0*tpp)*lh/l["h"]
+    X0=W/2+(l["x0"]+mx-cx)*s; X1=W/2+(l["x1"]-mx-cx)*s; Y0=CY-(l["ytop"]-my-cy)*s; Y1=CY-(l["ybot"]+my-cy)*s
+    return X0<=-2 and X1>=W+2 and Y0<=-2 and Y1>=H+2
 # ---------------------------------------------------------------- globe (orthographic, numpy)
 _G={}
 def _gtex():
@@ -491,6 +528,14 @@ def post(surf,f,vign=0.55,sep=0.0,bright=1.0,flash=0.0):
         cv.drawImageRect(nimg,skia.Rect(0,0,W,H),skia.SamplingOptions(),skia.Paint(BlendMode=skia.BlendMode.kOverlay))
     if bright<1: cv.drawRect(skia.Rect(0,0,W,H),skia.Paint(Color=skia.Color4f(0,0,0.02,1-bright)))
     if flash>0: cv.drawRect(skia.Rect(0,0,W,H),skia.Paint(Color=skia.Color4f(1,0.97,0.85,flash),BlendMode=skia.BlendMode.kScreen))
-    v=skia.Paint(Shader=skia.GradientShader.MakeRadial((W/2,H*0.46),H*0.72,[0x00000000,0x00000000,skia.Color4f(0,0.01,0.04,vign).toColor()],[0,0.55,1]))
-    cv.drawRect(skia.Rect(0,0,W,H),v)
+    _vignette(cv,vign)
+_VIG={}
+def _vignette(cv,vign):
+    """radial vignette; the gradient paint is built once per strength (same shader, same pixels) instead of every frame"""
+    p=_VIG.get(vign)
+    if p is None:
+        p=_VIG[vign]=skia.Paint(Shader=skia.GradientShader.MakeRadial((W/2,H*0.46),H*0.72,[0x00000000,0x00000000,skia.Color4f(0,0.01,0.04,vign).toColor()],[0,0.55,1]))
+    # the gradient is exactly transparent inside 0.55*R: skip those pixels (bit-identical, ~3x faster)
+    cv.save(); pa=skia.Path(); pa.addCircle(W/2,H*0.46,0.55*H*0.72-2); cv.clipPath(pa,skia.ClipOp.kDifference,False)
+    cv.drawRect(skia.Rect(0,0,W,H),p); cv.restore()
 def to_np(surf): return surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)

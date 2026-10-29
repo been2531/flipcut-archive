@@ -1,0 +1,9 @@
+{"label": "before_full_all", "wall_s": 75.8, "peak_tree_rss_mb": 3543, "rc": 1}
+{"label": "before_full_all", "wall_s": 76.1, "peak_tree_rss_mb": 3540, "rc": 1}
+{"label": "before_full_all", "wall_s": 82.6, "peak_tree_rss_mb": 3629, "rc": 0}
+{"label": "before_preflight_release", "wall_s": 25.7, "peak_tree_rss_mb": 1032, "rc": 0}
+{"label": "before_audio_mux", "wall_s": 4.9, "peak_tree_rss_mb": 502, "rc": 0}
+{"label": "after_full_all_cold", "wall_s": 60.5, "peak_tree_rss_mb": 3709, "rc": 0}
+{"label": "after_full_all_warm_nochange", "wall_s": 5.2, "peak_tree_rss_mb": 492, "rc": 0}
+{"label": "after_preflight_release", "wall_s": 19.4, "peak_tree_rss_mb": 891, "rc": 0}
+{"label": "flipcut_build_cold_chunks", "wall_s": 178.0, "peak_tree_rss_mb": 3036, "rc": 1}

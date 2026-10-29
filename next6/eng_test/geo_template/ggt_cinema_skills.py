@@ -537,10 +537,11 @@ def _kelvin_wake_field(u, v, t):
     ahead = s > 0.0
     sp = np.maximum(s, 0.0)
     av = np.abs(v)
-    ia = ((sp * 70.0 + t * 46.0) % 256).astype(np.int32)
-    ib = ((v * 70.0 + 128.0) % 256).astype(np.int32)
+    # `& 255` guards float-modulo rounding (x % 256 can return 256.0 for tiny negative x -> IndexError)
+    ia = ((sp * 70.0 + t * 46.0) % 256).astype(np.int32) & 255
+    ib = ((v * 70.0 + 128.0) % 256).astype(np.int32) & 255
     nz = n1[ia, ib]
-    nz2 = n2[((sp * 140.0 + t * 80.0) % 256).astype(np.int32), ((v * 150.0 + 64.0) % 256).astype(np.int32)]
+    nz2 = n2[((sp * 140.0 + t * 80.0) % 256).astype(np.int32) & 255, ((v * 150.0 + 64.0) % 256).astype(np.int32) & 255]
     crest = np.zeros_like(u); trough = np.zeros_like(u)
     for th_deg, amp, decay in ((32.0, 1.00, 0.55), (19.5, 0.80, 1.35)):
         tn = math.tan(math.radians(th_deg))
