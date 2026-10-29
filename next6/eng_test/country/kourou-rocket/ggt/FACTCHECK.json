@@ -1,0 +1,103 @@
+{
+ "slug": "kourou-rocket",
+ "checked_kst": "2026-10-29 23:21",
+ "ref": "t689u",
+ "video_id": "HvKwTdopUwI",
+ "status_note": "No false claims found. Two soft points: (1) 1,670 km/h is Earth's EQUATORIAL spin speed; at Kourou (5.2-5.3 N) it is about 1,660 km/h (ESA: about 460 m/s = 1,656 km/h), so it is rounding-level. (2) The +15% payload figure is from secondary sources and is relative to Cape Canaveral for due-east launches; CNES cites a broader 27% 'rendement' advantage. Nothing needs fixing before publish; an optional pinned-comment tweak is below.",
+ "claims": [
+  {
+   "id": "L01_7000",
+   "claim": "rockets shipped 7,000 km across the Atlantic",
+   "verdict": "verified",
+   "detail": "Great circle Le Havre-Kourou 6,960 km; Bremen-Kourou 7,680 km (Ariane 6 stages sail from both on Canopee). 'Seven thousand' is the right order.",
+   "sources": [
+    "https://www.arianespace.com/the-guiana-space-center/"
+   ]
+  },
+  {
+   "id": "L02_dropzone",
+   "claim": "launching east from mainland Europe would drop stages over cities/foreign countries",
+   "verdict": "verified",
+   "detail": "Eastward azimuths from continental Europe overfly populated land.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Guiana_Space_Centre"
+   ]
+  },
+  {
+   "id": "L03_102",
+   "claim": "102-degree open ocean corridor",
+   "verdict": "verified",
+   "detail": "ESA: 'launch angle of 102 degrees, from east to north'.",
+   "sources": [
+    "https://www.esa.int/Enabling_Support/Space_Transportation/Europe_s_Spaceport/Europe_s_Spaceport2"
+   ]
+  },
+  {
+   "id": "L04_5N",
+   "claim": "five degrees north of the Equator",
+   "verdict": "verified",
+   "detail": "5.2-5.3 N (CNES).",
+   "sources": [
+    "https://cnes.fr/geoimage/kourou-centre-spatial-guyanais-port-spatial-europeen"
+   ]
+  },
+  {
+   "id": "L04_1670",
+   "claim": "Earth spins east at 1,670 km/h (there)",
+   "verdict": "approx",
+   "detail": "1,670 km/h is the equatorial value; 1,670 x cos(5.2 deg) = 1,663 km/h. Rounding-level (0.4%).",
+   "sources": [
+    "https://www.esa.int/Enabling_Support/Space_Transportation/Europe_s_Spaceport/Europe_s_Spaceport2"
+   ]
+  },
+  {
+   "id": "L05_15pct",
+   "claim": "boosts Ariane payload by 15%",
+   "verdict": "approx",
+   "detail": "Widely cited as about 15% more payload than Cape Canaveral for eastward/GTO launches (satobs FAQ, Caribbean Beat); CNES says 27% 'rendement' vs Canaveral. No ESA primary page with exactly 15%.",
+   "sources": [
+    "http://www.satobs.org/faq/Chapter-09.txt",
+    "https://www.caribbean-beat.com/issue-2/french-guianas-ariane-reaches-stars",
+    "https://cnes.fr/geoimage/kourou-centre-spatial-guyanais-port-spatial-europeen"
+   ]
+  },
+  {
+   "id": "L06_webb",
+   "claim": "Europe launched JWST from Kourou",
+   "verdict": "verified",
+   "detail": "JWST launched 25 Dec 2021 on Ariane 5 VA256 from ELA-3, Kourou (ESA contribution).",
+   "sources": [
+    "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+   ]
+  },
+  {
+   "id": "L07_hurricane",
+   "claim": "outside the Atlantic hurricane belt",
+   "verdict": "verified",
+   "detail": "CNES: 'hurricane free area'. On-screen '0 STORMS' = no hurricane has made landfall on French Guiana in the record; tropical cyclones form poleward of about 8-10 N.",
+   "sources": [
+    "https://cras.web.uniroma1.it/sites/default/files/download/Astorg%20Conference%207%20May%202019.pdf"
+   ],
+   "where": "VO L07, labels '5 N: ZERO HURRICANES', BigNum '0 STORMS'"
+  },
+  {
+   "id": "pin_france_euro",
+   "claim": "French Guiana is legally part of France and uses the euro",
+   "verdict": "verified",
+   "detail": "Overseas department/region of France and an EU outermost region; currency is the euro.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/French_Guiana"
+   ]
+  },
+  {
+   "id": "pin_1670",
+   "claim": "pinned: 'free 1,670 km/h slingshot boost'",
+   "verdict": "approx",
+   "detail": "Same rounding as L04. Optional tweak: 'a free ~1,660 km/h boost from Earth's spin'.",
+   "sources": [
+    "https://www.esa.int/Enabling_Support/Space_Transportation/Europe_s_Spaceport/Europe_s_Spaceport2"
+   ]
+  }
+ ],
+ "lines_sha": "b5cb950be283"
+}

@@ -38,12 +38,30 @@ def _load(f, shadow):
     out = (surf.makeImageSnapshot(), float(arr.shape[1]), pad)
     _IMG[key] = out; return out
 
-def sprite(cv, f, x, y, len_px, ang_deg=0.0, al=1.0, shadow=(5.0, 7.0, 2.5, 0.45), clip_u=None):
+_CF = {}
+def livery_filter(liv):
+    """(t690u) asset look variants without new art: dict(hue=deg, sat=x, warm=x (golden hour), dark=x (dusk/night), grey=x (overcast))."""
+    if not liv: return None
+    key = json.dumps(liv, sort_keys=True)
+    if key in _CF: return _CF[key]
+    h = math.radians(liv.get("hue", 0.0)); c, s_ = math.cos(h), math.sin(h)
+    R = np.array([[.213 + c * .787 - s_ * .213, .715 - c * .715 - s_ * .715, .072 - c * .072 + s_ * .928],
+                  [.213 - c * .213 + s_ * .143, .715 + c * .285 + s_ * .140, .072 - c * .072 - s_ * .283],
+                  [.213 - c * .213 - s_ * .787, .715 - c * .715 + s_ * .715, .072 + c * .928 + s_ * .072]])
+    sat = liv.get("sat", 1.0) * (1.0 - liv.get("grey", 0.0) * 0.6); L = np.array([.2126, .7152, .0722])
+    S = (1 - sat) * np.outer(np.ones(3), L) + sat * np.eye(3); Mx = S @ R
+    gain = np.array([1.0 + 0.12 * liv.get("warm", 0), 1.0 + 0.02 * liv.get("warm", 0), 1.0 - 0.14 * liv.get("warm", 0)]) * (1.0 - 0.45 * liv.get("dark", 0))
+    Mx = Mx * gain[:, None]; m = [0.0] * 20
+    for i in range(3):
+        for j in range(3): m[i * 5 + j] = float(Mx[i, j])
+    m[18] = 1.0; _CF[key] = skia.ColorFilters.Matrix(m); return _CF[key]
+def sprite(cv, f, x, y, len_px, ang_deg=0.0, al=1.0, shadow=(5.0, 7.0, 2.5, 0.45), clip_u=None, livery=None):
     """draw sprite `f` centred at (x,y), rotated to ang_deg, scaled so its trimmed body is len_px long."""
     if al <= 0.01 or len_px <= 1: return
     im, w0, pad = _load(f, tuple(shadow) if shadow else None); k = float(len_px) / w0
     cv.save(); cv.translate(float(x), float(y)); cv.rotate(float(ang_deg)); cv.scale(k, k)
     p = skia.Paint(AntiAlias=True); p.setAlphaf(float(max(0.0, min(1.0, al))))
+    if livery: p.setColorFilter(livery_filter(livery))
     cv.drawImage(im, -im.width() / 2.0, -im.height() / 2.0, _SAMP, p)
     cv.restore()
 
@@ -81,8 +99,21 @@ class HeroTrackCam:
                     _ss((b - t) / sh.get("rout", 0.9)) if sh.get("rout", 0.9) > 0 else 1.0)
             if w > best[0]: best = (w, sh)
         return best
+    def _anchor(s, sh, t):
+        """(t690u) staging presets - where the camera looks during the shot:
+          topdown_dive   lock on the hero, zoom from the base view straight down onto it (kourou-rocket)
+          frame_entry    camera HOLDS on the point the hero reaches at hold_t; the ship sails into frame and through it
+          lateral_glide  camera glides alongside at `glide` x the hero's speed, so the hull slowly overtakes the frame (parallax vs sea)
+          distant_push   lock on the hero from far, slow push-in (k keys) - hero stays modest
+          pass_by        no lock (background ship) - use no track at all; listed for the staging log"""
+        a = sh["actor"]; pr = sh.get("preset", "topdown_dive")
+        if pr == "frame_entry" and sh.get("hold_t") is not None: return a.geo_at(sh["hold_t"])[:2]
+        if pr == "lateral_glide":
+            tm = sh.get("hold_t") if sh.get("hold_t") is not None else 0.5 * (sh["t0"] + sh["t1"])
+            return a.geo_at(tm + sh.get("glide", 0.55) * (t - tm))[:2]
+        return a.geo_at(t)[:2]
     def target(s, sh, t):
-        lon, lat = sh["actor"].geo_at(t)[:2]; v = M.mview(lon, lat, 1.0)
+        lon, lat = s._anchor(sh, t); v = M.mview(lon, lat, 1.0)
         k = sh["k"]
         if isinstance(k, (list, tuple)):   # [(t, km), ...] log-interpolated zoom keys inside the shot
             ks = sorted(k); k = ks[0][1] if t <= ks[0][0] else ks[-1][1]

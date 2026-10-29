@@ -25,7 +25,12 @@ def thumb(ns, force=False):
     if isinstance(t, str):   # spec time language (2026-10-29 hormuz)
         import fc_spec; t = fc_spec.time_fn(ns["TL"], ns.get("LEAD", -0.08))(t)
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    bg = os.path.join(EPD, "thumb", "bg_0.png"); Image.fromarray(_still(ep, float(t))).save(bg)
+    bg = os.path.join(EPD, "thumb", "bg_0.png")
+    hide = tuple(T.get("hide") or ())   # class names kept out of the thumb background (e.g. BigNum would ghost behind the thumb text)
+    keep = ep.actors
+    if hide: ep.actors = [a for a in keep if not any(h in type(a).__name__ for h in hide)]
+    try: Image.fromarray(_still(ep, float(t))).save(bg)
+    finally: ep.actors = keep
     im = C.base(bg)
     lines = T.get("text") or [slug.upper()]
     cols = [(255, 214, 40), (255, 255, 255)]

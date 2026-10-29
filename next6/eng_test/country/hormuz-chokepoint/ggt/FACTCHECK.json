@@ -1,0 +1,131 @@
+{
+ "slug": "hormuz-chokepoint",
+ "checked_kst": "2026-10-29 23:21",
+ "ref": "t689u",
+ "status_note": "Pre-war (2025) figures verified, but the 2026 Iran war changed the present. Iran declared the strait closed on 28 Feb / 2 Mar 2026. In Oct 2026 tanker crossings average about 14/day vs about 50 pre-war (Kpler, 22 Oct 2026); an AIS monitor estimates about 1.2 mb/d of outbound oil (about 6% of pre-war). Present-tense VO lines L01/L03 are FALSE TODAY, and L07 is outdated. Release is blocked until the VO is reworded and re-voiced (owner decision).",
+ "claims": [
+  {
+   "id": "vo_L01_fifth",
+   "where": "VO L01 + thumb '20% OF OIL' + meta title",
+   "claim": "one fifth of the world's oil squeezes through (present tense)",
+   "verdict": "outdated",
+   "detail": "True for 2025: 20 mb/d, about 20% of world petroleum liquids consumption (EIA) and about 25% of seaborne oil trade (IEA). False now: Oct 2026 flows are a fraction of that.",
+   "sources": [
+    "https://www.iea.org/about/oil-security-and-emergency-reserve/strait-of-hormuz",
+    "https://marketing.kpler.com/hubfs/Media%20Briefings%20pdfs/Kpler%20media%20briefing%2022%20Oct%202026.pdf",
+    "https://hormuz.data-tracking.net/stats/2026-10"
+   ],
+   "fix": "VO: 'Before the 2026 war, one fifth of the world's oil squeezed through a gap just thirty-nine kilometers wide.' Thumb FIXED to '39 KM GAP' / 'OIL CHOKEPOINT'; end pill FIXED to '39 KM: THE WORLD'S OIL VALVE'; meta title FIXED to past tense."
+  },
+  {
+   "id": "vo_L01_39km",
+   "where": "VO L01/L08, BigNum '39 KM', thumb",
+   "claim": "the gap is 39 km wide",
+   "verdict": "verified",
+   "detail": "21 nautical miles (39 km) at its narrowest point (IEA, Wikipedia, USNI). EIA says '21 miles'.",
+   "sources": [
+    "https://www.iea.org/about/oil-security-and-emergency-reserve/strait-of-hormuz",
+    "https://en.wikipedia.org/wiki/Strait_of_Hormuz"
+   ]
+  },
+  {
+   "id": "vo_L02_only_door",
+   "where": "VO L02, pill 'ONLY SEA DOOR'",
+   "claim": "the only sea door out of the Persian Gulf",
+   "verdict": "verified",
+   "detail": "The Persian Gulf connects to the open ocean only through Hormuz.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Strait_of_Hormuz"
+   ]
+  },
+  {
+   "id": "vo_L03_20mb",
+   "where": "VO L03, BigNum '20M BARRELS'",
+   "claim": "every day 20 million barrels pass through (present tense)",
+   "verdict": "outdated",
+   "detail": "2025 average was 19.87 mb/d (IEA). Oct 2026: about 14 tanker crossings/day vs 50 pre-war (Kpler); AIS lower bound about 1.17 mb/d of outbound oil.",
+   "sources": [
+    "https://www.iea.org/about/oil-security-and-emergency-reserve/strait-of-hormuz",
+    "https://hormuz.data-tracking.net/stats/2026-10"
+   ],
+   "fix": "VO: 'Before the war, twenty million barrels a day passed through, ten supertankers' worth.' BigNum: '20M BARRELS/DAY (2025)'."
+  },
+  {
+   "id": "vo_L03_10vlcc",
+   "where": "VO L03, pill '10 SUPERTANKERS A DAY'",
+   "claim": "20 mb/d = ten supertankers' worth",
+   "verdict": "verified",
+   "detail": "A VLCC carries about 2 million barrels, so 20 mb/d is about 10 VLCC loads (an equivalence, pre-war volume).",
+   "sources": [
+    "https://www.iea.org/about/oil-security-and-emergency-reserve/strait-of-hormuz"
+   ]
+  },
+  {
+   "id": "vo_L04_lanes",
+   "where": "VO L04, pill '2 LANES, 3 KM EACH'",
+   "claim": "two lanes, each three kilometers wide",
+   "verdict": "approx",
+   "detail": "Two TSS lanes of 2 miles each (EIA; 2 statute mi = 3.2 km). IEA and Wikipedia give 2 nautical miles = 3.7 km. '3 km' is the low end; '3-4 km' / 'under 4 km' would be exact.",
+   "sources": [
+    "https://www.eia.gov/todayinenergy/detail.php?id=4430",
+    "https://www.iea.org/about/oil-security-and-emergency-reserve/strait-of-hormuz"
+   ],
+   "fix": "optional VO: 'just two lanes, each under four kilometers wide'"
+  },
+  {
+   "id": "vo_L05_oman_iran",
+   "where": "VO L05, labels OMAN/IRAN, pins ISLANDS/NAVY BASE",
+   "claim": "lanes hug Oman's tip across from Iran's islands and navy base",
+   "verdict": "verified",
+   "detail": "The TSS lies in Omani waters off Musandam. Iran's Larak, Hormuz and Qeshm islands and the Bandar Abbas naval HQ face it.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
+    "https://www.congress.gov/crs-product/R45281"
+   ]
+  },
+  {
+   "id": "vo_L06_no_route",
+   "where": "VO L06, pill 'ONLY WAY OUT: HORMUZ'",
+   "claim": "Kuwait, Iraq and Qatar have no other sea route",
+   "verdict": "verified",
+   "detail": "All three coastlines are inside the Gulf only. IEA: Iran, Iraq, Kuwait, Qatar and Bahrain rely on the Strait for the vast majority of oil exports. Nuance: Iraq also pipes small volumes north to Ceyhan (land, not sea).",
+   "sources": [
+    "https://www.iea.org/about/oil-security-and-emergency-reserve/strait-of-hormuz"
+   ]
+  },
+  {
+   "id": "vo_L07_bypass",
+   "where": "VO L07, BigNum '3-5M OF 20M'",
+   "claim": "Saudi/UAE pipelines bypass it but carry only a few million barrels a day",
+   "verdict": "outdated",
+   "detail": "Pre-war: Saudi East-West design 5 mb/d (7 claimed), about 2 mb/d used; UAE ADCOP 1.5-1.8 mb/d, about 1.1 used. IEA spare 3.5-5.5 mb/d. In Oct 2026 Fujairah+Oman loadings alone average 4.4 mb/d (Kpler), so present-tense 'only a few million' is now understated. The BigNum '3-5M' did not match IEA's 3.5-5.5.",
+   "sources": [
+    "https://www.iea.org/about/oil-security-and-emergency-reserve/strait-of-hormuz",
+    "https://marketing.kpler.com/hubfs/Media%20Briefings%20pdfs/Kpler%20media%20briefing%2022%20Oct%202026.pdf"
+   ],
+   "fix": "BigNum changed to '3.5-5.5M SPARE' (IEA). VO: 'Saudi and Emirati pipelines can bypass it, but only for a fraction of that flow.'"
+  },
+  {
+   "id": "vo_L08_economy",
+   "where": "VO L08, pill",
+   "claim": "39 km of water; the world's economy rides on every tanker",
+   "verdict": "verified",
+   "detail": "Rhetorical; 39 km verified. The pill '1/5 OF WORLD OIL' is pre-war.",
+   "sources": [
+    "https://www.iea.org/about/oil-security-and-emergency-reserve/strait-of-hormuz"
+   ],
+   "fix": "pill -> '39 KM: THE WORLD'S OIL VALVE'"
+  },
+  {
+   "id": "meta_title",
+   "where": "meta title/description",
+   "claim": "present tense 20% squeezes through",
+   "verdict": "fixed",
+   "detail": "Title and description rewritten to past/pre-war plus a note on the 2026 closure.",
+   "sources": [
+    "https://www.congress.gov/crs-product/R45281"
+   ]
+  }
+ ],
+ "lines_sha": "b8d4c3f1ce0c"
+}

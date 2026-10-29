@@ -7,7 +7,7 @@
   "note": "8 lines, re-voiced=['L03', 'L05', 'L04', 'L07'], text-drift kept=[]"
  },
  "_last_build": {
-  "total_s": 248.8,
+  "total_s": 203.3,
   "stages": [
    {
     "stage": "spec",
@@ -21,12 +21,12 @@
    },
    {
     "stage": "maps",
-    "s": 0.0,
-    "status": "cached"
+    "s": 1.43,
+    "status": "ok"
    },
    {
     "stage": "assets",
-    "s": 0.12,
+    "s": 0.13,
     "status": "ok"
    },
    {
@@ -35,28 +35,33 @@
     "status": "ok"
    },
    {
+    "stage": "factcheck",
+    "s": 0.0,
+    "status": "ok"
+   },
+   {
     "stage": "thumb",
-    "s": 3.88,
+    "s": 3.47,
     "status": "ok"
    },
    {
     "stage": "preflight",
-    "s": 70.23,
+    "s": 78.51,
     "status": "ok"
    },
    {
     "stage": "render",
-    "s": 133.27,
+    "s": 112.06,
     "status": "ok"
    },
    {
     "stage": "mix",
-    "s": 2.35,
+    "s": 4.51,
     "status": "ok"
    },
    {
     "stage": "qc",
-    "s": 3.11,
+    "s": 2.19,
     "status": "ok"
    },
    {
@@ -66,7 +71,7 @@
    },
    {
     "stage": "package",
-    "s": 0.19,
+    "s": 1.01,
     "status": "ok"
    },
    {
@@ -76,109 +81,109 @@
    },
    {
     "stage": "sync",
-    "s": 35.11,
-    "status": "ok"
+    "s": 0.0,
+    "status": "skipped"
    }
   ],
-  "at": "2026-10-29 19:33:20 KST"
+  "at": "2026-10-29 23:52:46 KST"
  },
  "spec": {
-  "key": "2117cbc149942d78f83efb64faf55d8ec8f8c93a",
+  "key": "19fcdad76c0e6014ce938517edeea339dc4996df",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-29 19:29:11 KST",
-  "note": "declarative episode.json (39 actors)"
+  "at": "2026-10-29 23:49:23 KST",
+  "note": "declarative episode.json (41 actors)"
  },
  "maps": {
-  "key": "5df80b937745dae55cbdf6a9663fbe5cb44c4109",
+  "key": "7dcd24854c161a53c38887bb7ffd9f1a48698720",
   "ok": true,
-  "seconds": 1.07,
-  "at": "2026-10-29 19:22:22 KST",
+  "seconds": 1.43,
+  "at": "2026-10-29 23:49:24 KST",
   "note": "6 layers graded+cached"
  },
  "assets": {
   "key": "44e1bc28edbac13bb7e3af5f1e4c6cf5bf118f4c",
   "ok": true,
-  "seconds": 0.12,
-  "at": "2026-10-29 19:29:12 KST",
+  "seconds": 0.13,
+  "at": "2026-10-29 23:49:24 KST",
   "note": "4 assets, missing=[]"
  },
  "build": {
   "key": "692490c2a5ae72e9acbc99a1b0575dd8649e4592",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-29 19:29:12 KST",
-  "note": "39 actors, TOT=42.83s, 1285 frames"
+  "at": "2026-10-29 23:49:24 KST",
+  "note": "41 actors, TOT=42.83s, 1285 frames"
  },
  "preflight": {
-  "key": "d37fdd0c5f80572469baa938e844b25fa65896f2",
+  "key": "d5c93883edf31fa52910949a18df59a22a059a4c",
   "ok": true,
-  "seconds": 70.23,
-  "at": "2026-10-29 19:30:26 KST",
-  "note": "PASS (--release)",
+  "seconds": 78.51,
+  "at": "2026-10-29 23:50:46 KST",
+  "note": "PASS",
   "fails": []
  },
  "thumb": {
-  "key": "56ba66b7c9ae1be1d317d0f688369f83a9c31b58",
+  "key": "469557b9ce3036a31f38803d3cf3197347baf142",
   "ok": true,
-  "seconds": 3.88,
-  "at": "2026-10-29 19:29:16 KST",
-  "note": "generated thumb_hormuz-chokepoint.jpg 629 KB"
+  "seconds": 3.47,
+  "at": "2026-10-29 23:49:28 KST",
+  "note": "generated thumb_hormuz-chokepoint.jpg 591 KB"
  },
  "render": {
   "key": "",
   "ok": true,
-  "seconds": 133.27,
-  "at": "2026-10-29 19:32:39 KST",
+  "seconds": 112.06,
+  "at": "2026-10-29 23:52:38 KST",
   "note": "11/11 chunks rendered (0 cached), EPJ=3",
   "stats": {
    "chunks": 11,
    "rendered": 11,
    "skipped": 0,
-   "sig_s": 0.06,
+   "sig_s": 0.09,
    "workers": 3,
    "warm_s": 0.02,
-   "render_s": 132.57,
-   "concat_s": 0.61,
-   "total_s": 133.27,
-   "cache_gb": 0.226,
+   "render_s": 111.23,
+   "concat_s": 0.68,
+   "total_s": 112.04,
+   "cache_gb": 0.202,
    "freed_gb": 0.0
   }
  },
  "mix": {
-  "key": "e84d4f8c0f646a9557afa4a6e155d8746f963078",
+  "key": "820da52fe6843831a457218570856cd7ce5165c0",
   "ok": true,
-  "seconds": 2.35,
-  "at": "2026-10-29 19:32:42 KST",
-  "note": "cache hit; 42.83s, streams=['video', 'audio'], I=-17.0 LUFS"
+  "seconds": 4.51,
+  "at": "2026-10-29 23:52:43 KST",
+  "note": "mixed; 42.83s, streams=['video', 'audio'], I=-17.0 LUFS"
  },
  "qc": {
   "key": "",
   "ok": true,
-  "seconds": 3.11,
-  "at": "2026-10-29 19:32:45 KST",
+  "seconds": 2.19,
+  "at": "2026-10-29 23:52:45 KST",
   "note": "tanker_wake_closeup.jpg, convoy_photo_closeup.jpg, lane_tanker_closeup.jpg, lanes_closeup.jpg, exporters_closeup.jpg, ending_closeup.jpg + 12-up sheet from preflight"
  },
  "meta": {
-  "key": "4cd494592b9cad62a18c53ff618f84a58e4fe0de",
+  "key": "afd1a26ccfa7ea2e44e2e1396e39e2654615bb0f",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-29 19:32:45 KST",
+  "at": "2026-10-29 23:52:45 KST",
   "note": "kept; missing=[]; prepared only (no upload)"
  },
  "package": {
   "key": "",
   "ok": true,
-  "seconds": 0.19,
-  "at": "2026-10-29 19:32:45 KST",
+  "seconds": 1.01,
+  "at": "2026-10-29 23:52:46 KST",
   "note": "hormuz-chokepoint.mp4 hormuz-chokepoint_qc_12up.jpg"
  },
  "cleanup": {
   "key": "",
   "ok": true,
   "seconds": 0.01,
-  "at": "2026-10-29 19:32:45 KST",
-  "note": "freed 133 MB; render cache 0.226 GB"
+  "at": "2026-10-29 23:52:46 KST",
+  "note": "freed 109 MB; render cache 0.202 GB"
  },
  "sync": {
   "key": "",
@@ -186,5 +191,12 @@
   "seconds": 35.11,
   "at": "2026-10-29 19:33:20 KST",
   "note": "committed 63 files | pushed to github.com/been2531/flipcut-archive"
+ },
+ "factcheck": {
+  "key": "",
+  "ok": true,
+  "seconds": 0.0,
+  "at": "2026-10-29 23:49:24 KST",
+  "note": "WARN draft: 3 issue(s) - --release would FAIL; {'approx': 1, 'fixed': 1, 'outdated': 3, 'verified': 6}"
  }
 }

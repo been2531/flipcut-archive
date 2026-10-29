@@ -20,7 +20,7 @@ PY_MAP = "/workspace/venv-map/bin/python"; PY_KOKORO = "/workspace/venv-kokoro/b
 if __name__ == "__main__" and os.path.exists(PY_MAP) and not os.environ.get("FC_REEXEC"):
     try: import skia  # noqa: F401
     except ImportError: os.environ["FC_REEXEC"] = "1"; os.execv(PY_MAP, [PY_MAP] + sys.argv)   # `python3 flipcut.py ...` works too: hop into the render venv
-STAGES = ["spec", "tts", "maps", "assets", "build", "thumb", "preflight", "render", "mix", "qc", "meta", "package", "cleanup", "sync"]
+STAGES = ["spec", "tts", "maps", "assets", "build", "factcheck", "thumb", "preflight", "render", "mix", "qc", "meta", "package", "cleanup", "sync"]
 
 def H(*parts):
     h = hashlib.sha1()
@@ -126,6 +126,14 @@ class Pipeline:
     def st_build(s):
         t = time.time(); ns = s.load_ns()
         s.done("build", H(ns["TOT"]), time.time() - t, note=f"{len(ns['ep'].actors)} actors, TOT={ns['TOT']:.2f}s, {ns['ep'].tl.nframes} frames")
+    def st_factcheck(s):
+        """(lesson t689u) FACTCHECK.json must exist and every claim be verified/approx/fixed with a source URL; --release FAILs otherwise,
+        a draft build only warns."""
+        t = time.time(); import fc_factcheck as FC
+        ok, fails, rep = FC.check(s.HERE, s.EPD, release=s.o["release"])
+        for f in fails: print("   " + f)
+        if not ok and not s.o["release"]: return s.done("factcheck", "", time.time() - t, ok=True, note=f"WARN draft: {len(fails)} issue(s) - --release would FAIL; {rep.get('by_verdict')}")
+        s.done("factcheck", "", time.time() - t, ok=ok, note=f"{rep.get('claims', 0)} claims {rep.get('by_verdict')}" + ("" if ok else f"; {len(fails)} issue(s)"), fails=fails[:12])
     def st_thumb(s):
         t = time.time(); ns = s.load_ns(); import fc_post
         r = fc_post.thumb(ns, force="thumb" in s.o["force"])
@@ -139,7 +147,18 @@ class Pipeline:
         ok = "PREFLIGHT PASS" in r.stdout
         fails = [l for l in r.stdout.splitlines() if l.startswith("[") or "FAIL" in l][:12]
         if not ok: print(r.stdout[-4000:])
+        if ok and rel: s.log_staging()
         s.done("preflight", key, time.time() - t, ok=ok, note=("PASS" if ok else "FAIL") + (" (--release)" if rel else ""), fails=fails)
+    def log_staging(s):
+        """(t690u) record this episode's hero staging in STAGING_LOG.json (replaces its previous entry)."""
+        try:
+            pj = json.load(open(f"{s.HERE}/qc/preflight.json")); sh = pj.get("staging", {}).get("shots", [])
+            L = json.load(open(f"{TPL}/STAGING_LOG.json")); L["episodes"] = [e for e in L["episodes"] if e["episode"] != s.slug]
+            S = json.load(open(s.SPEC)); tr = {q["tag"]: q for q in S.get("camera", {}).get("track", [])}
+            L["episodes"].append(dict(episode=s.slug, date=time.strftime("%Y-%m-%d"), shots=[dict(tag=q[3], asset=q[2], preset=q[0], angle=q[1],
+                                 grading=tr.get(q[3], {}).get("grading", "day"), livery=json.dumps(tr.get(q[3], {}).get("livery", "default"))) for q in sh]))
+            json.dump(L, open(f"{TPL}/STAGING_LOG.json", "w"), indent=1, ensure_ascii=False)
+        except Exception as e: print(f"   staging log: {e}")
     def st_render(s):
         t = time.time(); ns = s.load_ns(); import fc_render
         os.makedirs(s.B, exist_ok=True); st = fc_render.render_video(ns["ep"], s.B)

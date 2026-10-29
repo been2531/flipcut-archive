@@ -57,7 +57,9 @@ def load(ep_file, spec_path=None):
     from epkit import Timeline
     gr = S.get("grade", {})
     if gr.get("lut"): K.make_lut_grade(*gr["lut"])
-    if gr.get("name"): gt.M.set_grade(gr["name"])
+    if gr.get("name") and gr.get("sea_match"):   # t688u: one sea colour across zoom layers (map ocean == photo ocean, no teal<->navy jump)
+        import fc_seamatch; gt.M.set_grade(fc_seamatch.register(gt.M, gr["name"], gr["sea_match"]))
+    elif gr.get("name"): gt.M.set_grade(gr["name"])
     if gr.get("preclean"): gt.M.set_preclean(dict(gr["preclean"]))
     if S.get("icons_hf", True): icons_hf.enable(); icons_hf.enable_lib()
     K.set_captions(S.get("captions_style", "ggt"))
@@ -102,14 +104,16 @@ def load(ep_file, spec_path=None):
         act = [a for a in A if getattr(a, "tag", None) == sh["tag"]]
         if not act: raise ValueError(f"camera.track: no actor with tag {sh['tag']!r}")
         shots.append(dict(actor=act[0], t0=T(sh["t0"]), t1=T(sh["t1"]), k=(float(sh["k"]) if not isinstance(sh["k"], list) else [(T(a), float(b)) for a, b in sh["k"]]), rin=float(sh.get("rin", 0.6)),
-                          rout=float(sh.get("rout", 0.9)), off=tuple(sh.get("off", (0.0, 0.0)))))
+                          rout=float(sh.get("rout", 0.9)), off=tuple(sh.get("off", (0.0, 0.0))),
+                          preset=sh.get("preset", "topdown_dive"), hold_t=(T(sh["hold_t"]) if "hold_t" in sh else None), glide=float(sh.get("glide", 0.55)),
+                          staging={k: sh[k] for k in ("preset", "angle", "asset", "grading", "livery") if k in sh}))
     # lesson L012 default: a hero_kind actor without an explicit camera.track shot gets an automatic close-up (its k_close) for its
     # first 3 s, then the base camera pulls back.  Opt out with camera.auto_hero = false (the [hero-size] gate will then FAIL it).
-    if cs.get("auto_hero", True):
+    if cs.get("auto_hero", False):   # t686u: off by default - wide heroes are fine; 1-2 explicit key close-ups instead
         for a in A:
             if getattr(a, "hero_kind", None) and not any(q["actor"] is a for q in shots) and hasattr(a, "geo_at"):
                 t0a = T(a.t0r) if not isinstance(a.t0r, (int, float)) else float(a.t0r); t1a = T(a.t1r) if not isinstance(a.t1r, (int, float)) else float(a.t1r)
-                shots.append(dict(actor=a, t0=t0a, t1=min(t1a, t0a + 3.0), k=float(getattr(a, "size", {}).get("k_close", 60.0)), rin=0.9, rout=1.0, off=(0.0, 0.0), auto=True))
+                shots.append(dict(actor=a, t0=t0a, t1=min(t1a, t0a + 3.0), k=float(getattr(a, "size", {}).get("k_close", 60.0)), rin=1.4, rout=1.5, off=(0.0, 0.0), auto=True))
     if shots: cam = HR.HeroTrackCam(cam, shots)
     for n in S.get("roll_shapes", []): K.ROLL_SHAPES.add(n)
     # ---- episode

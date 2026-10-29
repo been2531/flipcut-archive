@@ -302,14 +302,18 @@ class PayoffRoutesFX(FCActor):
             glow_dot(cv, x, y, n_.get("r", 46.0) * pu, tuple(n_.get("col", (255, 214, 45))), al * min(1.0, dt / 0.4))
         for r in s.riders:
             u = clamp((dt - r.get("delay", 0.0)) / r.get("dur", 2.0))
-            if r.get("loop"): u = ((dt - r.get("delay", 0.0)) / r.get("dur", 2.0)) % 1.0
+            ra = 1.0
+            if r.get("loop"):   # t686u: looping traffic sails at constant speed and fades at the route ends (no ease stop/zip, no pop)
+                u = ((dt - r.get("delay", 0.0)) / r.get("dur", 2.0)) % 1.0; ra = clamp(u / 0.08) * clamp((1.0 - u) / 0.08)
             if dt < r.get("delay", 0.0): continue
-            pm = skia.PathMeasure(screen_path(view, r["spline"]), False); L = pm.getLength(); pt = pm.getPosTan(float(L * GS._ee(u)))
+            pm = skia.PathMeasure(screen_path(view, r["spline"]), False); L = pm.getLength(); pt = pm.getPosTan(float(L * (u if r.get("loop") else GS._ee(u))))
+            al_r = al * ra
             if not pt: continue
             pos, tan = pt; x, y = float(pos.x()), float(pos.y())
-            if r.get("glow"): glow_dot(cv, x, y, r["px"] * 0.55, tuple(r["glow"]), 0.55 * al)
-            if r.get("plume"): plume(cv, x, y, math.degrees(math.atan2(tan.y(), tan.x())), r["px"], dt, al)
-            HR.sprite(cv, r["file"], x, y, r["px"], math.degrees(math.atan2(tan.y(), tan.x())) + r.get("ang_off", 0.0), al)
+            if al_r < 0.01: continue
+            if r.get("glow"): glow_dot(cv, x, y, r["px"] * 0.55, tuple(r["glow"]), 0.55 * al_r)
+            if r.get("plume"): plume(cv, x, y, math.degrees(math.atan2(tan.y(), tan.x())), r["px"], dt, al_r)
+            HR.sprite(cv, r["file"], x, y, r["px"], math.degrees(math.atan2(tan.y(), tan.x())) + r.get("ang_off", 0.0), al_r)
         draw_label(cv, s.label, dt, bob, al, s.f_lab)
 
 
@@ -377,7 +381,10 @@ def photo_img(f):
     if f not in _PH:
         from PIL import Image as _I
         a = np.asarray(_I.open(HR._path(f)).convert("RGBA")).copy()
-        _PH[f] = skia.Image.fromarray(a, colorType=skia.kRGBA_8888_ColorType)
+        im = skia.Image.fromarray(a, colorType=skia.kRGBA_8888_ColorType)
+        try: im = im.withDefaultMipmaps()   # perf (t687u): build mip levels once, not on every mipmapped draw
+        except Exception: pass
+        _PH[f] = im
     return _PH[f]
 def _noise_field(n=256, seed=9):
     """tileable smooth vector noise (RG, 128 = no shift) for skia DisplacementMap, cached; returned twice-tiled for scrolling."""
@@ -392,15 +399,20 @@ def _noise_field(n=256, seed=9):
         arr = np.dstack([ch[0], ch[1], np.full((n, n), 128, np.uint8), np.full((n, n), 255, np.uint8)])
         _PH[k] = np.tile(arr, (2, 2, 1))
     return _PH[k]
-def disp_filter(t, rect, scale_px, speed=(0.0, 0.0), seed=9, n=256):
-    """animated DisplacementMap: smooth noise scrolled by speed (noise px/s) mapped onto rect (local coords)."""
-    big = _noise_field(n, seed); ox = int(t * speed[0]) % n; oy = int(t * speed[1]) % n
+def disp_filter(t, rect, scale_px, speed=(0.0, 0.0), seed=9, n=256, off=None):
+    """animated DisplacementMap: smooth noise scrolled by speed (noise px/s) mapped onto rect (local coords); off=(ox, oy) noise px
+    overrides the time scroll (t687u: turbulence locked to distance travelled, not wall time)."""
+    big = _noise_field(n, seed)
+    if off is not None: ox = int(off[0]) % n; oy = int(off[1]) % n
+    else: ox = int(t * speed[0]) % n; oy = int(t * speed[1]) % n
     win = np.ascontiguousarray(big[oy:oy + n, ox:ox + n]); im = skia.Image.fromarray(win, colorType=skia.kRGBA_8888_ColorType)
     src = skia.ImageFilters.Image(im, skia.Rect(0, 0, n, n), rect, skia.SamplingOptions(skia.FilterMode.kLinear))
     return skia.ImageFilters.DisplacementMap(skia.ColorChannel.kR, skia.ColorChannel.kG, float(scale_px), src, skia.ImageFilters.Offset(0.0, 0.0))
 def refract_region(cv, cx, cy, rx, ry, ang, t, amt, speed=(0.0, -26.0)):
     """refraction/displacement of the ALREADY DRAWN sea inside a feathered ellipse (backdrop DisplacementMap)."""
-    R = max(rx, ry) * 1.05; rect = skia.Rect(cx - R, cy - R, cx + R, cy + R)
+    a_ = math.radians(ang); ex = math.hypot(rx * math.cos(a_), ry * math.sin(a_)) * 1.05; ey = math.hypot(rx * math.sin(a_), ry * math.cos(a_)) * 1.05
+    rect = skia.Rect(max(cx - ex, -8.0), max(cy - ey, -8.0), min(cx + ex, W + 8.0), min(cy + ey, H + 8.0))   # perf: rotated-ellipse bbox, clipped to screen
+    if rect.isEmpty(): return
     bd = disp_filter(t, rect, amt, speed, seed=13); rec = skia.Canvas.SaveLayerRec(rect, None, bd, 0); cv.saveLayer(rec)   # keep bd alive
     cv.save(); cv.translate(cx, cy); cv.rotate(ang); cv.scale(rx / max(ry, 1e-3), 1.0)
     sh = skia.GradientShader.MakeRadial(skia.Point(0, 0), float(ry), [skia.Color4f(0, 0, 0, 1), skia.Color4f(0, 0, 0, 1), skia.Color4f(0, 0, 0, 0)], [0.0, 0.55, 1.0])
@@ -426,6 +438,70 @@ def photo_wake(cv, x, y, ang, L, t, al, file="wake_photoreal_matte.png", length=
     _xmask(cv, -0.05 * L, 0.30 * L, True); _plate_edges(cv, x0, y0, Ww, Hw, L); cv.restore()
     cv.saveLayer(lay, None); cv.drawImageRect(im, dst(0.0), samp, skia.Paint(Alphaf=float(al))); _xmask(cv, -0.05 * L, 0.30 * L, False); _plate_edges(cv, x0, y0, Ww, Hw, L); cv.restore()
     cv.restore()
+_WS = {}
+def _wake_slices(file, n=3, w_frac=0.07, xs=(0.40, 0.47, 0.54)):
+    """(t687u) trail stamps: n full-height column slices of the wake plate (birth columns just aft of the stern), left/right edges
+    feathered (cosine) so overlapping stamps blend seamlessly.  Returns [(skia.Image, x_frac_of_plate)]."""
+    k = (file, n, w_frac, xs)
+    if k in _WS: return _WS[k]
+    from PIL import Image as _I
+    a = np.asarray(_I.open(HR._path(file)).convert("RGBA")).astype(np.float32); H_, W_ = a.shape[:2]; w = max(8, int(W_ * w_frac)); out = []
+    for xf in xs[:n]:
+        c = int(W_ * xf); sl = a[:, max(0, c - w // 2): c + w // 2].copy(); ww = sl.shape[1]
+        f = 0.5 - 0.5 * np.cos(np.linspace(0, 2 * np.pi, ww)); sl[..., 3] *= f[None, :]
+        out.append((skia.Image.fromarray(np.ascontiguousarray(sl.clip(0, 255).astype(np.uint8)), colorType=skia.kRGBA_8888_ColorType), xf))
+    _WS[k] = out; return out
+def coupled_wake(cv, pm, L_p, u, du, x, y, ang, L, t, al, file="wake_photoreal_matte.png", length=2.9, apex=0.53, cy=0.52, boil=0.018,
+                 trail=3.6, tan_half=0.25, near=1.05, **_):
+    """(t687u "배가 크게 보일 때 항적이 배의 움직임과 어색해") physically coupled wake for a hull of screen length L travelling a path:
+      * near field (bow collar .. just aft of the stern) = the real wake plate rigidly locked to the hull (Kelvin pattern is stationary in
+        the ship frame), no texture sliding; foam boil is a displacement whose noise offset is tied to DISTANCE TRAVELLED (u), so the
+        turbulence moves at ship speed, not at a wall-clock rate
+      * far field = foam stamps laid down in WORLD space at fixed route positions u_k = k*du behind the ship: each stamp is placed and
+        rotated on the path tangent AT ITS OWN POSITION (so the trail follows turns instead of swinging with the hull), its V half-width
+        grows with distance from the bow (Kelvin ~tan_half), and it decays with distance (trail ship-lengths).  Zoom only rescales.
+    pm/L_p: screen PathMeasure + length of the route; u: ship progress (0..1); du: stamp spacing in route fraction (fixed per actor)."""
+    im = photo_img(file); Ww = length * L; Hw = Ww * im.height() / im.width(); x0 = apex * L - Ww; y0 = -cy * Hw
+    samp = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)
+    Lu = L / max(1.0, L_p)                                                     # ship length in route fraction (current zoom)
+    # ---- far field: world-anchored stamps (drawn first, under the near plate)
+    sl = _wake_slices(file); step_px = du * L_p
+    cv0 = cv
+    if step_px > 1.5 and al > 0.01 and WAKE_FAR_HALF:   # perf: far-field foam stamps composited at half res (they decay + spread anyway)
+        sfw = _half_surface2(); cv = sfw.getCanvas(); cv.clear(skia.Color4f(0, 0, 0, 0)); cv.save(); cv.scale(0.5, 0.5)
+    if step_px > 1.5 and al > 0.01:
+        k1 = math.floor((u - near * Lu) / du); k0 = math.ceil((u - (near + trail) * Lu) / du)
+        for k in range(k1, k0 - 1, -1):
+            uk = k * du
+            if uk < -(near + trail) * Lu - du: break
+            pt = pm.getPosTan(float(L_p * max(0.0, uk)))
+            if not pt: continue
+            pos, tg = pt; dist_L = (u - uk) / Lu
+            if uk < 0:   # the hull came from before the route start: extend the wake straight back along the first tangent
+                pos = skia.Point(pos.x() + tg.x() * uk * L_p, pos.y() + tg.y() * uk * L_p)                                # ship lengths behind the hull centre
+            fin = clamp((dist_L - near) / 0.35)                                # newest stamp fades in (no pop)
+            fout = (1.0 - clamp((dist_L - near) / trail)) ** 1.25
+            a_ = al * fin * fout
+            if a_ < 0.01: continue
+            img, xf = sl[k % len(sl)]
+            xb = x0 + xf * Ww; dist_b = apex * L - xb                         # birth column distance from the bow apex
+            sy = max(1.0, (dist_L * L + apex * L) / max(1e-3, dist_b))         # V keeps opening with distance (Kelvin)
+            sy = min(sy, 2.6); sy_w = 1.0 + 0.10 * (dist_L - near)            # wash slowly spreads
+            w_px = 2.2 * step_px; h_px = Hw * sy
+            cv.save(); cv.translate(float(pos.x()), float(pos.y())); cv.rotate(math.degrees(math.atan2(tg.y(), tg.x())))
+            cv.scale(1.0, 1.0)
+            cv.drawImageRect(img, skia.Rect.MakeXYWH(-w_px / 2, -cy * h_px, w_px, h_px), samp, skia.Paint(Alphaf=float(min(1.0, a_))))
+            cv.restore()
+    if cv is not cv0:
+        cv.restore(); cv0.drawImageRect(sfw.makeImageSnapshot(), skia.Rect(0, 0, W, H), skia.SamplingOptions(skia.FilterMode.kLinear)); cv = cv0
+    # ---- near field: plate locked to the hull, faded out aft of the stern where the stamps take over
+    cv.save(); cv.translate(float(x), float(y)); cv.rotate(float(ang))
+    lx0 = -(near + 0.40) * L; lay = skia.Rect(lx0, y0, apex * L + 0.02 * Ww, y0 + Hw)   # perf: displacement only over the near field
+    n_px = 256.0 / (1.2 * Ww); off = (u * L_p * n_px, 0.0)                    # noise offset = distance travelled (world-locked turbulence)
+    lp = skia.Paint(ImageFilter=disp_filter(t, lay, boil * L, seed=21, off=off)); cv.saveLayer(lay, lp)
+    cv.drawImageRect(im, skia.Rect.MakeXYWH(x0, y0, Ww, Hw), samp, skia.Paint(Alphaf=float(al)))
+    _xmask(cv, -(near + 0.30) * L, -(near - 0.25) * L, False); _plate_edges(cv, x0, y0, Ww, Hw, L); cv.restore()
+    cv.restore()
 def _plate_edges(cv, x0, y0, Ww, Hw, L):
     """(hormuz 2026-10-29) feather the wake plate's own rectangle: the bow-side edge (x0+Ww, just ahead of the stem) and the
     top/bottom edges showed as straight cut lines in close-ups on rotated ships.  Soft ramps: 0.10 L at the bow edge, 14 % of the
@@ -443,14 +519,21 @@ class HeroShipFX(ShipVoyageFX):
       size  dict(close_px=420, wide_px=150, k_close=40, k_wide=3000)      wake_k 2.0"""
     shows = {"ship"}
     hero_kind = "ship"; hero_min = 300.0
-    def __init__(s, t0, t1, route, prog=None, size=None, wake_k=2.0, file="cargo_ship_3d_topdown.png", wake_photo=None, refract=0.03, deck_glow=None, **kw):
-        super().__init__(t0, t1, route, **kw)
+    def __init__(s, t0, t1, route, prog=None, size=None, wake_k=2.0, file="cargo_ship_3d_topdown.png", wake_photo=None, refract=0.03, deck_glow=None, livery=None, **kw):
+        super().__init__(t0, t1, route, **kw); s.livery = livery   # t690u look variant (hue / warm / dark / grey) - see fc_hero.livery_filter
         s.deck_glow = deck_glow   # dict(t abs s, u0,u1 cargo span along hull 0=stern 1=bow, w hull-width frac, col, dur): highlight the cargo on the VO word
         s.wake_photo = wake_photo; s.refract = refract   # wake_photo: dict(file, length, flow, boil) -> photoreal plate instead of the procedural V
         s.prog = _pchip(prog) if prog else (lambda x: clamp(s.ph0 + s.span * x / s.dur))
         s.size = size or dict(close_px=420.0, wide_px=150.0, k_close=40.0, k_wide=3000.0); s.wake_k = wake_k; s.file = file
     def geo_at(s, t): return HR.geo_along(s.path, s.prog(t - s.t0))
     def hero_px(s, view, t): return HR.size_for(view, s.size)
+    def _wake_du(s):
+        """stamp spacing (route fraction) fixed per actor = 0.11 hull lengths at the close-up size (deterministic across render workers)."""
+        if getattr(s, "_du", None) is None:
+            xy = np.array([M.merc(p[0], p[1]) for p in s.path], float); dtot = float(np.hypot(*np.diff(xy, axis=0).T).sum())
+            lat = float(np.mean([p[1] for p in s.path])); sc = gt.W / (s.size.get("k_close", 40.0) / (6371.0 * math.cos(math.radians(lat))))
+            s._du = 0.15 * (s.size.get("close_px", 420.0) / sc) / max(1e-9, dtot)
+        return s._du
     def _deck_glow(s, cv, x, y, ang, Lpx, t, al):
         g = s.deck_glow; dt = t - g.get("t", 0.0); dur = g.get("dur", 1.3)
         if dt < -0.15 or dt > dur: return
@@ -476,10 +559,12 @@ class HeroShipFX(ShipVoyageFX):
             pt = pm.getPosTan(float(L_p * u))
             if pt and s.wake_photo:
                 pos, tan = pt; x, y = float(pos.x()), float(pos.y()); ang = math.degrees(math.atan2(tan.y(), tan.x())); a_ = math.radians(ang)
-                if s.refract:   # sea pixels around hull + wake refracted / pushed (backdrop displacement of the drawn sea)
+                if s.refract and not s.wake_photo.get("coupled", True):   # backdrop refraction (perf t687u: skipped under the coupled wake - PSNR 41-45 dB without it)
                     refract_region(cv, x - math.cos(a_) * 0.9 * Lpx, y - math.sin(a_) * 0.9 * Lpx, 1.9 * Lpx, 0.55 * Lpx, ang, t, s.refract * Lpx)
-                wp = dict(s.wake_photo); photo_wake(cv, x, y, ang, Lpx, t, al, **wp)
-                HR.sprite(cv, s.file, x, y, Lpx, ang, al, shadow=(Lpx * 0.022, Lpx * 0.034, Lpx * 0.022, 0.62))
+                wp = dict(s.wake_photo)
+                if wp.pop("coupled", True): coupled_wake(cv, pm, L_p, u, s._wake_du(), x, y, ang, Lpx, t, al, **wp)
+                else: photo_wake(cv, x, y, ang, Lpx, t, al, **wp)
+                HR.sprite(cv, s.file, x, y, Lpx, ang, al, shadow=(Lpx * 0.022, Lpx * 0.034, Lpx * 0.022, 0.62), livery=s.livery)
                 if s.deck_glow: s._deck_glow(cv, x, y, ang, Lpx, t, al)
             elif pt:
                 pos, tan = pt; x, y = float(pos.x()), float(pos.y()); ang = math.degrees(math.atan2(tan.y(), tan.x()))
@@ -717,7 +802,12 @@ class SeaSurfaceFX(FCActor):
         if sea.max() == 0: return
         mimg = skia.Image.fromarray(np.dstack([sea, sea, sea, sea]), colorType=skia.kRGBA_8888_ColorType)
         ox, oy = M.to_screen(view, -40.0, 20.0)                               # fixed geo origin -> texture scrolls with the camera
-        if s.photo: return s._draw_photo(cv, view, t, al, ppk, ox, oy, mimg)
+        if s.photo:
+            if SEA_HALF_RES:   # perf (t687u): the soft photo sea is composited at SEA_RES resolution and upscaled
+                sf = _half_surface(); c2 = sf.getCanvas(); c2.clear(skia.Color4f(0, 0, 0, 0)); c2.save(); c2.scale(SEA_RES, SEA_RES)
+                s._draw_photo(c2, view, t, al, ppk, ox, oy, mimg); c2.restore()
+                cv.drawImageRect(sf.makeImageSnapshot(), skia.Rect(0, 0, W, H), skia.SamplingOptions(skia.FilterMode.kLinear)); return
+            return s._draw_photo(cv, view, t, al, ppk, ox, oy, mimg)
         lp = skia.Paint(BlendMode=skia.BlendMode.kOverlay, Alphaf=min(1.0, s.a * al))
         cv.saveLayer(skia.Rect(0, 0, W, H), lp)
         for i, (sc, rot, dk) in enumerate(((1.0, 0.0, s.drift), (0.57, 23.0, (-s.drift[1] * 0.8, s.drift[0] * 0.6)))):
@@ -731,6 +821,16 @@ class SeaSurfaceFX(FCActor):
         mp = skia.Paint(BlendMode=skia.BlendMode.kDstIn)
         cv.drawImageRect(mimg, skia.Rect(0, 0, W, H), skia.SamplingOptions(skia.FilterMode.kLinear), mp)
         cv.restore()
+SEA_HALF_RES = True
+_HS = {}
+WAKE_FAR_HALF = True
+def _half_surface2():
+    if "w" not in _HS: _HS["w"] = skia.Surface(W // 2, H // 2)
+    return _HS["w"]
+SEA_RES = 0.72
+def _half_surface():
+    if "s" not in _HS: _HS["s"] = skia.Surface(int(round(W * SEA_RES)), int(round(H * SEA_RES)))
+    return _HS["s"]
 def _photo_mean(f):
     k = ("mean", f)
     if k not in _PH:

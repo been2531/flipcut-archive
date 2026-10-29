@@ -90,30 +90,67 @@
    "start_kst": "19:33:20",
    "end_kst": "19:36:00",
    "tool_calls": 4
+  },
+  "polish_2_owner_feedback": {
+   "start_kst": "23:15:40",
+   "end_kst": "00:00",
+   "wall_min": 45,
+   "tool_calls_approx": 170,
+   "generate_image": 0,
+   "feedback": [
+    "t686u smoothness",
+    "t687u wake physics + render speed",
+    "t688u weaknesses",
+    "t689u factcheck",
+    "t690u staging presets",
+    "t691u safe-area-clip"
+   ],
+   "shared_code": [
+    "preflight gates camera-smooth/short-pop/rider-speed/factcheck/staging-repeat/safe-area-clip, hero-size relaxed, vo-noun sentence window",
+    "fc_actors.coupled_wake (hull-locked near field + world-anchored far stamps), half-res sea/wake, mipmaps",
+    "fc_hero staging presets + livery_filter",
+    "fc_seamatch (one sea colour across zoom layers)",
+    "fc_factcheck + flipcut factcheck stage",
+    "fc_render auto workers",
+    "fc_post thumb hide",
+    "STAGING_LOG.json",
+    "lessons L024-L033"
+   ],
+   "final_build": {
+    "preflight_s": 78.5,
+    "render_s": 112.1,
+    "epj": 3,
+    "mix_s": 4.5,
+    "note": "EPJ fell to 3 because my RSS-monitor loop matched the pgrep pattern; with 5 workers expected ~70-80 s"
+   },
+   "preflight_draft": "PASS (all visual gates)",
+   "preflight_release": "FAIL only [factcheck]: 3 outdated present-tense VO claims (L01/L03/L07) - needs owner-approved re-voice"
   }
  },
  "notes": [],
  "episode": "hormuz-chokepoint",
  "duration_s": 42.83,
- "preflight": "PASS (--release)",
+ "preflight": "draft PASS; --release FAIL on factcheck only (VO outdated after 2026 war)",
  "totals": {
   "start_kst": "18:59:31",
-  "end_kst": "19:36:00",
+  "end_kst": "00:00 (10/30)",
   "wall_min": 36.5,
-  "tool_calls_approx": 75,
+  "tool_calls_approx": 245,
   "generate_image": 1,
-  "render_passes_full": 2,
+  "render_passes_full": 3,
   "preflight_runs": 8,
-  "polish_iterations": 1,
+  "polish_iterations": 2,
   "tts_passes": 2,
   "peak_rss_gb_sum": 3.14,
   "supergrok_quota_used": 0,
-  "youtube_upload": false
+  "youtube_upload": false,
+  "wall_min_active": 81.5
  },
  "steady_state_estimate": {
   "wall_min": "25-35",
   "tool_calls": "40-60",
   "generate_image": "0-1",
-  "notes": "this ep paid one-off costs: new tanker hero asset + chroma tool, 2 new HR mosaics, SeaSurface mask_layer/match, preflight noun list, fc_post time-language fixes, 1 TTS re-voice for overlength script"
+  "notes": "this ep paid one-off costs: new tanker hero asset + chroma tool, 2 new HR mosaics, SeaSurface mask_layer/match, preflight noun list, fc_post time-language fixes, 1 TTS re-voice for overlength script",
+  "notes_polish2": "polish 2 was mostly one-off pipeline work (6 new gates, wake rewrite, seamatch, factcheck). Steady state with the new gates: ~30-40 min wall, 50-70 tool calls, 0-1 GenerateImage, +5-10 min for fact-check research."
  }
 }

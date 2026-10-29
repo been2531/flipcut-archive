@@ -103,6 +103,16 @@ def prune_cache():
         _, z, p = fs.pop(0); os.remove(p); tot -= z; freed += z
     return dict(cache_gb=round(tot / 1e9, 3), freed_gb=round(freed / 1e9, 3))
 
+def _auto_workers():
+    """(perf t687u) 3 workers while another bot is rendering (shared box), else up to cores-3 (max 5): each worker ~1 GB RSS."""
+    import subprocess
+    try:
+        me = os.getpid(); out = subprocess.run(["pgrep", "-f", "fc_render|flipcut.py build|render_video"], capture_output=True, text=True).stdout.split()
+        others = [p for p in out if int(p) not in (me, os.getppid())]
+        mem_gb = int(open("/proc/meminfo").read().split("MemAvailable:")[1].split()[0]) / 1e6
+    except Exception: others, mem_gb = ["?"], 0
+    if others: return 3
+    return int(max(3, min(5, (os.cpu_count() or 4) - 3, int(mem_gb // 1.3))))
 # ------------------------------------------------------------------ workers
 _EP = None
 def _render_chunk(job):
@@ -142,7 +152,7 @@ def warm(ep):
 def render_video(ep, B, P=None, chunk=None, force=None):
     import mapr3 as M
     FPS = M.FPS
-    P = int(P or os.environ.get("EPJ", "3")); chunk = int(chunk or os.environ.get("FC_CHUNK", "120"))
+    P = int(P or os.environ.get("EPJ", "0") or 0) or _auto_workers(); chunk = int(chunk or os.environ.get("FC_CHUNK", "120"))
     force = force if force is not None else os.environ.get("FC_FORCE") == "1"
     N = ep.tl.nframes; PD = chunk_dir(ep); os.makedirs(PD, exist_ok=True)
     jobs = [(f0, min(N, f0 + chunk)) for f0 in range(0, N, chunk)]

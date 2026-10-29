@@ -57,6 +57,29 @@
   "hold_zoom_fails": [],
   "wide_viewport_fails": [],
   "glide_fails": [],
+  "smooth": {
+   "max_zoom_v": 7.21,
+   "max_pan_v": 8.99,
+   "max_zoom_a": 25.37,
+   "max_pan_a": 36.26,
+   "fails": [
+    "zoom 7.21/s @ 0.5s (> 2.6)",
+    "pan 8.99 W/s @ 11.2s (> 1.5)",
+    "zoom snap 25.37/s^2 @ 16.6s (> 7.0)",
+    "pan snap 36.26 W/s^2 @ 11.0s (> 4.0)",
+    "move 5.43-6.14s lasts 0.71s (< 1.3)",
+    "move 10.79-11.65s lasts 0.86s (< 1.3)",
+    "move 16.40-17.26s lasts 0.86s (< 1.3)",
+    "move 30.95-31.66s lasts 0.71s (< 1.3)",
+    "move 35.04-35.79s lasts 0.75s (< 1.3)",
+    "moves start 10.8s and 11.6s (< 2.5s apart)",
+    "moves start 16.4s and 17.3s (< 2.5s apart)",
+    "moves start 21.5s and 23.5s (< 2.5s apart)",
+    "moves start 30.9s and 31.7s (< 2.5s apart)",
+    "hero track atl_ship rin=0.95 (< 1.2)",
+    "hero track ariane_launch rout=0.8 (< 1.2)"
+   ]
+  },
   "cover_ok": [
    "kourou13_hr",
    "kourou7_hr"
@@ -98,7 +121,6 @@
   "longest_s": 0,
   "end_t": 0
  },
- "youtube_token": "ok",
  "opening": [],
  "layout": {
   "frames": 420,
@@ -151,12 +173,14 @@
  "hero_size": {
   "TransatlanticShipFX#atl_ship": {
    "kind": "ship",
+   "closeup": true,
    "min_px": 300.0,
    "max_px": 891,
    "secs_ok": 1.8
   },
   "ArianeLaunchFX#ariane_launch": {
    "kind": "rocket",
+   "closeup": true,
    "min_px": 250.0,
    "max_px": 360,
    "secs_ok": 4.9
@@ -168,14 +192,73 @@
   "worst": null
  },
  "static_elements": {},
+ "safe_area": {
+  "16:BigNum:+15%": [
+   24.15,
+   [
+    0,
+    316,
+    550,
+    482
+   ],
+   [
+    "left 0"
+   ]
+  ],
+  "KourouPayoffFX#kourou_payoff/pill '7,000 KM TO EQUATOR PAD'": [
+   "-",
+   [
+    0,
+    141,
+    660,
+    239
+   ],
+   [
+    "left 0"
+   ]
+  ]
+ },
+ "short_pops": {},
+ "rider_speed": [
+  [
+   "KourouPayoffFX#kourou_payoff",
+   40.19,
+   330
+  ],
+  [
+   "KourouPayoffFX#kourou_payoff",
+   39.99,
+   242
+  ]
+ ],
+ "staging": {
+  "shots": [
+   [
+    "topdown_dive",
+    "top-down",
+    "ship_rocket_photoreal_3d",
+    "atl_ship"
+   ],
+   [
+    "topdown_dive",
+    "top-down",
+    "?",
+    "ariane_launch"
+   ]
+  ],
+  "warnings": [
+   "preset topdown_dive used twice"
+  ],
+  "compared": [
+   "hormuz-chokepoint"
+  ]
+ },
  "vo_noun_match": [
   [
    0.32,
    "europe",
    "europe",
-   [
-    "CountryLabel#"
-   ]
+   []
   ],
   [
    0.55,
@@ -281,6 +364,7 @@
    "europe",
    "europe",
    [
+    "JWSTOrbitFX#jwst_orbit",
     "CountryLabel#"
    ]
   ],
@@ -307,7 +391,8 @@
    "hurricane",
    "storm",
    [
-    "EquatorialSafeZoneFX#eq_safe"
+    "EquatorialSafeZoneFX#eq_safe",
+    "BigNum#"
    ]
   ],
   [
@@ -378,8 +463,7 @@
    "label": "Kourou",
    "why": "title: Why Europe Launches Its Rockets From the Jungle of South America"
   },
-  "file": "/workspace/next6/eng_test/country/kourou-rocket/thumb/thumb_kourou-rocket.jpg",
-  "mp4_frame0_embedded": true
+  "file": "/workspace/next6/eng_test/country/kourou-rocket/thumb/thumb_kourou-rocket.jpg"
  },
  "spec": "/workspace/next6/eng_test/country/kourou-rocket/ggt/episode.json",
  "font_floor": {
@@ -391,10 +475,12 @@
  "no_2d_scanned_modules": [
   "fc_actors",
   "fc_assets",
+  "fc_factcheck",
   "fc_geo",
   "fc_hero",
   "fc_post",
   "fc_render",
+  "fc_seamatch",
   "fc_spec",
   "ggt_cinema_skills",
   "ggt_fx",
@@ -427,56 +513,12 @@
  "semantics": {
   "declared": 9,
   "kinds": {
-   "prop": 0,
-   "number": 3,
-   "graphic": 0,
    "label": 6,
-   "badge": 0
+   "badge": 0,
+   "prop": 0,
+   "graphic": 0,
+   "number": 3
   }
- },
- "stills": {
-  "times": [
-   0.0,
-   2.72,
-   7.09,
-   8.47,
-   13.43,
-   28.14,
-   36.06,
-   36.31,
-   37.81,
-   42.02
-  ],
-  "map_sat": [
-   1.0,
-   0.631,
-   0.396,
-   0.388,
-   0.647,
-   0.592,
-   0.549,
-   0.549,
-   0.557,
-   0.553
-  ],
-  "sat_median": 0.555,
-  "loop_still_mad": 0.0,
-  "sheet": "/workspace/next6/eng_test/country/kourou-rocket/ggt/qc/preflight_stills.jpg",
-  "sheet_12up": "/workspace/next6/eng_test/country/kourou-rocket/ggt/qc/kourou-rocket_42s_sheet.jpg",
-  "times_12up": [
-   0.0,
-   1.0,
-   3.88,
-   7.3,
-   12.75,
-   18.17,
-   20.04,
-   25.18,
-   29.72,
-   32.51,
-   37.05,
-   41.26
-  ]
  },
  "lessons": {
   "enforced": [
@@ -497,7 +539,14 @@
    "L014:icon-share",
    "L015:flat-vector",
    "L021:vo-noun-match",
-   "L022:hero-photoreal"
+   "L022:hero-photoreal",
+   "L024:camera-smooth",
+   "L025:hero-size",
+   "L026:short-pop",
+   "L027:rider-speed",
+   "L031:factcheck",
+   "L032:staging-repeat",
+   "L033:safe-area-clip"
   ],
   "review_or_actor": [
    "L013:actor:fc_actors.HeroShipFX/HeroLaunchFX/SpeedPinsFX/HurricaneBeltFX/SeaSurfaceFX",
@@ -505,9 +554,19 @@
    "L017:review:polish-iterations",
    "L018:actor:fc_spec.hero-lib",
    "L019:review:ledger-updated",
-   "L020:actor:flipcut.st_tts"
+   "L020:actor:flipcut.st_tts",
+   "L023:review:hero-readability-and-ocean-blend",
+   "L028:actor:fc_actors.HeroShipFX/coupled_wake",
+   "L029:actor:fc_render/fc_actors perf",
+   "L030:actor:fc_seamatch"
   ],
   "missing_gate": []
  },
- "fails": []
+ "fails": [
+  "[camera-smooth] [camera-smooth] 15: ['zoom 7.21/s @ 0.5s (> 2.6)', 'pan 8.99 W/s @ 11.2s (> 1.5)', 'zoom snap 25.37/s^2 @ 16.6s (> 7.0)', 'pan snap 36.26 W/s^2 @ 11.0s (> 4.0)', 'move 5.43-6.14s lasts 0.71s (< 1.3)'] (lesson t686u)",
+  "[safe-area-clip] [safe-area-clip] 2 element(s) outside the safe area: [('16:BigNum:+15%', (24.15, [0, 316, 550, 482], ['left 0'])), (\"KourouPayoffFX#kourou_payoff/pill '7,000 KM TO EQUATOR PAD'\", ('-', [0, 141, 660, 239], ['left 0']))] (lesson t691u)",
+  "[rider-speed] [rider-speed] riders zip across the screen (> 320 px/s peak): [('KourouPayoffFX#kourou_payoff', 40.19, 330)] - lengthen dur (t686u)",
+  "[staging-repeat] [staging-repeat] ['atl_ship: staging must declare preset/angle/asset/grading', 'ariane_launch: staging must declare preset/angle/asset/grading'] (lesson t690u)",
+  "[vo-noun] [vo-noun-match] VO names something not on screen: ['europe@0.32s'] - show it in that beat or declare \"shows\" on the actor that does (lesson L021)"
+ ]
 }

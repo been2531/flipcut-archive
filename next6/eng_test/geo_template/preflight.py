@@ -128,6 +128,8 @@ _hold_zoom_fails=[]
 for _g in getattr(cam,"S",[]):
     if _g["kind"]=="drift" and _g["ta"]>=1.4 and _g["tb"]<=TOT-0.5:
         _m_h=(ts>=_g["ta"])&(ts<=_g["tb"])
+        if hasattr(ep.camk,"shots"):   # hero-track ramps are camera moves (checked by [camera-smooth]), not hold zooms
+            _m_h&=np.array([ep.camk.weight(float(_t))[0]<0.02 for _t in ts])
         if _m_h.any():
             _w0,_w1=float(km[_m_h][0]),float(km[_m_h][-1])
             _rat=max(_w0,_w1)/max(0.1,min(_w0,_w1))
@@ -203,7 +205,28 @@ R["pill_fit_fails"]=_pill_fails
 if _pill_fails:
     fail("text-pill-fit",f"text overhangs or clips pill border: {_pill_fails}")
 if km.min()<1.0: fail("camera",f"closest {km.min():.2f} km (< 1 km)")
-if np.abs(zv).max()>8.5: fail("camera",f"max zoom speed {np.abs(zv).max():.2f}/s (> 8.5)")
+# (t686u) [camera-smooth] "너무 빠른 속도로 할 필요도 없으며, 움직임은 부드러워야한다": zoom <= 2.6 ln/s (was 8.5), pan <= 1.5 W/s,
+#        zoom accel <= 7 ln/s^2 and pan accel <= 4 W/s^2 (no snaps / whips between beats), every 'move' seg >= 1.3 s, hero-track ramps
+#        (rin/rout) >= 1.2 s, and camera moves start >= 2.5 s apart (no move pile-ups).
+CAM_ZV, CAM_PV, CAM_ZA, CAM_PA, CAM_MOVE_MIN, CAM_RAMP_MIN, CAM_GAP = 2.6, 1.5, 7.0, 4.0, 1.3, 1.2, 2.5
+_za = np.gradient(zv, 1/fps); _pa = np.gradient(pv, 1/fps)
+_k3 = np.ones(5) / 5.0; _za = np.convolve(_za, _k3, "same"); _pa = np.convolve(_pa, _k3, "same")   # 1/6 s box: ignore 1-frame numeric spikes
+_cs = dict(max_zoom_v=round(float(np.abs(zv).max()), 2), max_pan_v=round(float(pv.max()), 2), max_zoom_a=round(float(np.abs(_za[3:-3]).max()), 2), max_pan_a=round(float(np.abs(_pa[3:-3]).max()), 2))
+_cfails = []
+if _cs["max_zoom_v"] > CAM_ZV: _cfails.append(f"zoom {_cs['max_zoom_v']}/s @ {ts[int(np.abs(zv).argmax())]:.1f}s (> {CAM_ZV})")
+if _cs["max_pan_v"] > CAM_PV: _cfails.append(f"pan {_cs['max_pan_v']} W/s @ {ts[int(pv.argmax())]:.1f}s (> {CAM_PV})")
+if _cs["max_zoom_a"] > CAM_ZA: _cfails.append(f"zoom snap {_cs['max_zoom_a']}/s^2 @ {ts[3+int(np.abs(_za[3:-3]).argmax())]:.1f}s (> {CAM_ZA})")
+if _cs["max_pan_a"] > CAM_PA: _cfails.append(f"pan snap {_cs['max_pan_a']} W/s^2 @ {ts[3+int(np.abs(_pa[3:-3]).argmax())]:.1f}s (> {CAM_PA})")
+_mv = [g for g in getattr(cam, "S", []) if g["kind"] == "move"]
+for g in _mv:
+    if g["tb"] - g["ta"] < CAM_MOVE_MIN - 1e-6: _cfails.append(f"move {g['ta']:.2f}-{g['tb']:.2f}s lasts {g['tb']-g['ta']:.2f}s (< {CAM_MOVE_MIN})")
+for a_, b_ in zip(_mv, _mv[1:]):
+    if b_["ta"] - a_["ta"] < CAM_GAP: _cfails.append(f"moves start {a_['ta']:.1f}s and {b_['ta']:.1f}s (< {CAM_GAP}s apart)")
+for sh in getattr(ep.camk, "shots", []):
+    for kk in ("rin", "rout"):
+        if sh.get(kk, 0.6) < CAM_RAMP_MIN: _cfails.append(f"hero track {getattr(sh['actor'],'tag','')} {kk}={sh.get(kk,0.6)} (< {CAM_RAMP_MIN})")
+R["camera"]["smooth"] = dict(_cs, fails=_cfails)
+if _cfails: fail("camera-smooth", f"[camera-smooth] {len(_cfails)}: {_cfails[:5]} (lesson t686u)")
 if max(lv[0],lv[1])>2 or lv[2]>0.01: fail("camera",f"loop: end view != start view {lv}")
 _cok=getattr(E,"COVER_OK",{})   # {layer: reason} feathered layer over a matching base (seam checked on the stills); anything else fails
 _cbad=[c for c in cov_t if c[0] not in _cok]
@@ -470,15 +493,20 @@ for _a in A:
     if not _hk: continue
     _nm = f"{cls(_a)}#{getattr(_a, 'tag', '')}"
     _sh = [q for q in getattr(ep.camk, "shots", []) if q["actor"] is _a]
-    if not _sh: fail("hero-size", f"[hero-size] {_nm} ({_hk}) has no camera close-up shot (camera.track) - hero 3D assets must be framed big (lesson L012)"); continue
+    if not _sh: _hero_rep[_nm] = dict(kind=_hk, closeup=False); continue   # t686u: wide-framed heroes are fine ("매번 다 크게 할순 없고")
     _ok = 0.0; _mx = 0.0
     for _t in np.arange(_sh[0]["t0"], _sh[0]["t1"], 0.1):
         _w, _q = ep.camk.weight(_t)
         if _q is None or _q["actor"] is not _a or _w < 0.95: continue
         _px = float(_a.hero_px(ep.camk.view(_t), _t)); _mx = max(_mx, _px)
         if _px >= _a.hero_min: _ok += 0.1
-    _hero_rep[_nm] = dict(kind=_hk, min_px=_a.hero_min, max_px=round(_mx), secs_ok=round(_ok, 1))
-    if _ok < 1.0: fail("hero-size", f"[hero-size] {_nm}: drawn >= {_a.hero_min:.0f} px for only {_ok:.1f} s of its close-up (max {_mx:.0f} px; need >= 1.0 s; lesson L012)")
+    _hero_rep[_nm] = dict(kind=_hk, closeup=True, min_px=_a.hero_min, max_px=round(_mx), secs_ok=round(_ok, 1))
+# (L012 relaxed by t686u) the episode needs 1-2 KEY close-up beats where a hero reads big (>= hero_min px for >= 1.0 s); other hero
+#        appearances may stay small when that is the natural framing.  > 3 close-up shots = forced, FAIL.
+_good = [k for k, v in _hero_rep.items() if v.get("closeup") and v.get("secs_ok", 0) >= 1.0]
+_nshots = len(getattr(ep.camk, "shots", []))
+if _hero_rep and not _good: fail("hero-size", f"[hero-size] no hero close-up beat reads big (>= hero_min px for >= 1 s): {_hero_rep} (lessons L012/t686u)")
+if _nshots > 3: fail("hero-size", f"[hero-size] {_nshots} hero close-up shots (> 3): keep 1-2 key beats, let the rest be natural wide framing (t686u)")
 R["hero_size"] = _hero_rep
 
 # (L011/L016) [land-only] no 2 s window may be mostly land with almost no moving graphic (t678u "애꿎은 땅만 많이 보이고"): moving/hero
@@ -527,6 +555,98 @@ for _fr in frames:
     for _k in list(_st_prev):
         if _k not in _seen: _st_prev.pop(_k); _st_run.pop(_k, None)
 R["static_elements"] = {k: round(v, 1) for k, v in _st_fail.items()}
+# (t691u) [safe-area-clip] "text and graphics must never be cut off": every text / label / badge / big number / flag / photo card
+#        must sit fully inside the safe area: >= 48 px from left, right and top, y <= 1060 (caption/UI zone below), and clear of the
+#        Shorts action-button column (x > 960 for y 700-1500).  FC pills (qc_kind region, not in the frame masks) are checked
+#        analytically from their font metrics; hero sprites may only leave the frame while moving (not during a camera-still lock).
+SAFE_M, SAFE_YMAX, SAFE_COL_X, SAFE_COL_Y = 48, 1060, 960, (700, 1500)
+def _unsafe(b):
+    x0, y0, x1, y1 = b; why = []
+    if x0 < SAFE_M: why.append(f"left {x0}")
+    if x1 > W - SAFE_M: why.append(f"right {x1}")
+    if y0 < SAFE_M: why.append(f"top {y0}")
+    if y1 > SAFE_YMAX: why.append(f"bottom {y1}")
+    if x1 > SAFE_COL_X and y1 > SAFE_COL_Y[0] and y0 < SAFE_COL_Y[1]: why.append(f"Shorts button column x1={x1}")
+    return why
+_sa = {}
+for _fr in frames:
+    for _e in _fr["els"]:
+        if _e["idx"] < 0 or _e.get("kind") not in ("text", "icon") or not _e.get("bbox"): continue
+        _a = A[_e["idx"]]
+        if getattr(_a, "layer", "") == "map" and _e.get("kind") == "icon": continue   # map-anchored glyphs scroll with the map
+        _w = _unsafe(_e["bbox"])
+        if _w and _e["id"] not in _sa: _sa[_e["id"]] = (round(float(_fr["t"]), 2), _e["bbox"], _w)
+from fc_actors import FCActor as _FCA
+for _a in A:
+    _lb = getattr(_a, "label", None)
+    if isinstance(_a, _FCA) and isinstance(_lb, dict) and _lb.get("text") and getattr(_a, "f_lab", None) is not None:
+        _tw = float(_a.f_lab.measureText(str(_lb["text"]))); _pw = _tw + 2 * _lb.get("pad_x", 22) + 8; _ph = _lb.get("size", 44) * 1.25 + 2 * _lb.get("pad_y", 10) + 8
+        _b = [round(_lb["x"] - _pw / 2), round(_lb["y"] - _ph / 2 - 6), round(_lb["x"] + _pw / 2), round(_lb["y"] + _ph / 2 + 6)]
+        _w = _unsafe(_b)
+        if _w: _sa[f"{cls(_a)}#{getattr(_a,'tag','')}/pill '{_lb['text']}'"] = ("-", _b, _w)
+    _ph_ = getattr(_a, "photo", None)
+    if isinstance(_ph_, dict) and "w" in _ph_:
+        _b = [round(_ph_["x"] - _ph_["w"] / 2 - 10), round(_ph_["y"] - _ph_["h"] / 2 - 10), round(_ph_["x"] + _ph_["w"] / 2 + 10), round(_ph_["y"] + _ph_["h"] / 2 + 10)]
+        _w = _unsafe(_b)
+        if _w: _sa[f"{cls(_a)}#{getattr(_a,'tag','')}/photo"] = ("-", _b, _w)
+for _sh in getattr(ep.camk, "shots", []):   # hero locked + camera still -> the hero centre must be well inside the frame
+    _a = _sh["actor"]
+    if _sh.get("preset") in ("frame_entry", "pass_by"): continue   # the moving hull is MEANT to enter / leave the held frame
+    for _t in np.arange(_sh["t0"], _sh["t1"], 0.25):
+        _wq, _q = ep.camk.weight(_t)
+        if _q is not _sh or _wq < 0.95 or not hasattr(_a, "qc_anchor"): continue
+        _x, _y = _a.qc_anchor(ep.camk.view(_t), _t)
+        if not (SAFE_M <= _x <= W - SAFE_M and SAFE_M <= _y <= SAFE_YMAX): _sa[f"hero {getattr(_a,'tag','')} @{_t:.1f}"] = ("-", [round(_x), round(_y)], ["hero centre off-frame during lock"])
+R["safe_area"] = {k: [v[0], v[1], v[2]] for k, v in _sa.items()}
+if _sa: fail("safe-area-clip", f"[safe-area-clip] {len(_sa)} element(s) outside the safe area: {list(_sa.items())[:5]} (lesson t691u)")
+# (t686u) [short-pop] "억지로 끼워맞춘 티가 없어야해": no overlay element (label / pill / number / icon) may be on screen for < 1.0 s in one
+#        run (sampled at FPS), except runs touching t=0 or TOT.  Elements must fade/move in and linger long enough to read.
+_pr_run = {}; _pr_fail = {}; _pr_t0 = {}
+for _fr in frames:
+    _ids = {_e["id"] for _e in _fr["els"] if _e["idx"] >= 0}
+    for _k in _ids:
+        if _k not in _pr_t0: _pr_t0[_k] = float(_fr["t"])
+        _pr_run[_k] = float(_fr["t"])
+    for _k in list(_pr_t0):
+        if _k not in _ids:
+            _d = _pr_run[_k] - _pr_t0[_k] + 1.0 / FPS
+            if _d < 1.0 and _pr_t0[_k] > 0.2: _pr_fail[_k] = (round(_pr_t0[_k], 2), round(_d, 2))
+            _pr_t0.pop(_k)
+R["short_pops"] = _pr_fail
+if _pr_fail: fail("short-pop", f"[short-pop] element(s) visible < 1.0 s: {sorted(_pr_fail.items(), key=lambda q: q[1][1])[:6]} - let them linger or drop them (t686u)")
+# (t686u) [rider-speed] sprites travelling routes (PayoffRoutesFX riders) must not zip: on-screen speed <= 320 px/s (sampled every 0.25 s)
+_rs = []
+from fc_geo import screen_path as _scp
+for _a in A:
+    for _r in getattr(_a, "riders", []) or []:
+        _best = None
+        for _t in np.arange(max(0.0, _a.t0 + max(0.0, _r.get("delay", 0.0))), min(TOT, _a.t1), 0.5):
+            _v = ep.camk.view(_t); _Lr = skia.PathMeasure(_scp(_v, _r["spline"]), False).getLength()
+            _sp = _Lr / max(0.1, _r.get("dur", 2.0)) * (1.0 if _r.get("loop") else 1.5)   # loop riders sail at constant speed; eased peak ~1.5x
+            if _best is None or _sp > _best[2]: _best = (f"{cls(_a)}#{getattr(_a,'tag','')}", round(float(_t), 2), round(_sp))
+        if _best: _rs.append(_best)
+_rsf = [q for q in _rs if q[2] > 320]
+R["rider_speed"] = _rs[:20]
+if _rsf: fail("rider-speed", f"[rider-speed] riders zip across the screen (> 320 px/s peak): {_rsf[:5]} - lengthen dur (t686u)")
+# (t690u) [staging-repeat] recurring heroes must not feel repetitive across episodes: every hero track shot declares a staging
+#        (preset/angle/asset/grading); FAIL if preset+angle+asset matches any shot of the last 3 OTHER episodes in STAGING_LOG.json,
+#        FAIL if two shots in this episode share preset+angle+asset, WARN (report) if a preset repeats within the episode.
+_SL = json.load(open(os.path.join(os.path.dirname(os.path.realpath(__file__)), "STAGING_LOG.json")))
+_slug = os.path.basename(EPD); _prev = [e for e in _SL["episodes"] if e["episode"] != _slug][-3:]
+_used = {(q.get("preset"), q.get("angle"), q.get("asset")): e["episode"] for e in _prev for q in e["shots"]}
+_st_fails = []; _st_seen = {}; _st_warn = []
+for _sh in getattr(ep.camk, "shots", []):
+    _sg = dict(_sh.get("staging") or {}); _sg.setdefault("preset", _sh.get("preset", "topdown_dive"))
+    _ak = (_sg.get("preset"), _sg.get("angle", "top-down"), _sg.get("asset", getattr(_sh["actor"], "file", "?").replace(".png", "")))
+    _tg = getattr(_sh["actor"], "tag", "")
+    if "angle" not in _sg or "asset" not in _sg or "grading" not in _sg: _st_fails.append(f"{_tg}: staging must declare preset/angle/asset/grading")
+    if _ak in _used: _st_fails.append(f"{_tg}: {_ak} repeats {_used[_ak]} (last 3 episodes)")
+    if _ak in _st_seen: _st_fails.append(f"{_tg}: {_ak} same as {_st_seen[_ak]} in this episode")
+    if any(k[0] == _ak[0] for k in _st_seen): _st_warn.append(f"preset {_ak[0]} used twice")
+    _st_seen[_ak] = _tg
+R["staging"] = dict(shots=[list(k) + [v] for k, v in _st_seen.items()], warnings=_st_warn, compared=[e["episode"] for e in _prev])
+if _st_fails: fail("staging-repeat", f"[staging-repeat] {_st_fails[:4]} (lesson t690u)")
+if _st_warn: print("WARN [staging-repeat] " + "; ".join(_st_warn))
 # (L021) [vo-noun-match] when the VO names a concrete thing, that thing must be on screen (t682u "로켓이라면서 화물선이 지나고 있는데?"):
 #        every key noun in the TTS word timings must be covered by an actor active from 0.3 s before the word to 0.4 s after it whose
 #        `shows` set (class default, or spec "shows": [...]) or label text contains the canonical noun.  Adjectives ("equatorial") and
@@ -553,7 +673,9 @@ for _k in TL.order:
         _wd = _re2.sub(r"[^a-z']", "", str(_w[2]).lower())
         if _wd not in _n_of: continue
         _n = _n_of[_wd]; _ws, _we = TL.a(_k) + _w[0], TL.a(_k) + _w[1]
-        _cov = [f"{cls(a)}#{getattr(a, 'tag', '') or ''}" for a in A if _n in _shows(a) and a.t0 <= _we + 0.4 and a.t1 >= _ws - 0.3]
+        # t686u: satisfied by anything visible anywhere inside the sentence (line a-0.3 .. b+0.4) - no quick pop just for the word
+        _cov = [f"{cls(a)}#{getattr(a, 'tag', '') or ''}" for a in A if _n in _shows(a) and a.t0 <= TL.b(_k) + 0.4 and a.t1 >= TL.a(_k) - 0.3
+                and min(a.t1, TL.b(_k) + 0.4) - max(a.t0, TL.a(_k) - 0.3) >= 0.8]
         _vo_rep.append((round(_ws, 2), _wd, _n, _cov[:2]))
         if not _cov: _vo_fail.append(f"{_wd}@{_ws:.2f}s")
 R["vo_noun_match"] = _vo_rep
@@ -577,6 +699,10 @@ for a in A:
 R["hero_photoreal"] = _pr
 _pf = [f"{k}={v[0]}" for k, v in _pr.items() if v[1] and v[0] is not None and v[0] > 0.10]
 if _pf: fail("hero-photoreal", f"[hero-photoreal] toy-looking hero texture (flat-fill > 0.10): {_pf} - use a photoreal sprite (lesson L022)")
+if "--release" in OPT:   # (t689u) [factcheck]: "내용이 틀리면 안돼. 신뢰성을 잃게 되기 때문에"
+    import fc_factcheck as _FC
+    _fok, _ff, _frep = _FC.check(HERE, EPD, release=True); R["factcheck"] = dict(_frep, fails=_ff)
+    if not _fok: fail("factcheck", f"[factcheck] {len(_ff)} issue(s): {_ff[:3]} (lesson t689u)")
 if _vo_fail: fail("vo-noun", f"[vo-noun-match] VO names something not on screen: {_vo_fail} - show it in that beat or declare \"shows\" on the actor that does (lesson L021)")
 # (L010b) [ending-endpoints] the ending must show both ends of the story (t678u "Europe AND Kourou clearly in frame, no empty-ocean
 #        ending"): every PayoffRoutesFX route endpoint must sit inside x 40..1040, y 80..1060 at TOT-0.1 s.
