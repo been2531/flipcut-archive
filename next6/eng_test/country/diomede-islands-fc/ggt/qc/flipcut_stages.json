@@ -1,9 +1,9 @@
 {
  "spec": {
-  "key": "96c0ff5a1c7d098ba97a30e7bc16c0371c262f41",
+  "key": "4266bed0eecdd5c327f5a3b31ff924ff1bb4d36a",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-30 00:44:52 KST",
+  "at": "2026-10-30 01:17:39 KST",
   "note": "declarative episode.json (35 actors)"
  },
  "tts": {
@@ -24,30 +24,30 @@
   "key": "ad5dcec7dc0b12f8d5fecc8ec428492f2e9e3ac8",
   "ok": true,
   "seconds": 0.02,
-  "at": "2026-10-30 01:08:23 KST",
+  "at": "2026-10-30 01:17:40 KST",
   "note": "2 assets, missing=[]"
  },
  "build": {
   "key": "ce64065edde03f5aa2fbc21574b795ac6b80e0d5",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-30 01:08:23 KST",
+  "at": "2026-10-30 01:17:40 KST",
   "note": "35 actors, TOT=42.38s, 1272 frames"
  },
  "factcheck": {
   "key": "",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-30 01:08:23 KST",
+  "at": "2026-10-30 01:17:40 KST",
   "note": "10 claims {'approx': 1, 'fixed': 3, 'verified': 6}",
   "fails": []
  },
  "thumb": {
-  "key": "cb61f44253d8a4cc080f005582ba263820f20cfb",
+  "key": "9cf0f774a649b9472b042e3903916208cf33e078",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-30 01:08:23 KST",
-  "note": "kept thumb_diomede-islands-fc.jpg 811 KB"
+  "at": "2026-10-30 01:17:40 KST",
+  "note": "kept thumb_diomede-islands-fc.jpg 812 KB"
  },
  "preflight": {
   "key": "508ad578dc5fe677bd12d80a729c9d5e5742f631",
@@ -58,7 +58,7 @@
   "fails": []
  },
  "_last_build": {
-  "total_s": 241.2,
+  "total_s": 247.1,
   "stages": [
    {
     "stage": "spec",
@@ -66,8 +66,28 @@
     "status": "cached"
    },
    {
+    "stage": "tts",
+    "s": 0.0,
+    "status": "cached"
+   },
+   {
+    "stage": "maps",
+    "s": 0.0,
+    "status": "cached"
+   },
+   {
+    "stage": "assets",
+    "s": 0.02,
+    "status": "ok"
+   },
+   {
     "stage": "build",
-    "s": 0.73,
+    "s": 0.0,
+    "status": "ok"
+   },
+   {
+    "stage": "factcheck",
+    "s": 0.0,
     "status": "ok"
    },
    {
@@ -77,10 +97,100 @@
    },
    {
     "stage": "preflight",
-    "s": 240.43,
+    "s": 0.0,
+    "status": "cached"
+   },
+   {
+    "stage": "render",
+    "s": 237.35,
     "status": "ok"
+   },
+   {
+    "stage": "mix",
+    "s": 4.05,
+    "status": "ok"
+   },
+   {
+    "stage": "qc",
+    "s": 5.1,
+    "status": "ok"
+   },
+   {
+    "stage": "meta",
+    "s": 0.0,
+    "status": "ok"
+   },
+   {
+    "stage": "package",
+    "s": 0.08,
+    "status": "ok"
+   },
+   {
+    "stage": "cleanup",
+    "s": 0.02,
+    "status": "ok"
+   },
+   {
+    "stage": "sync",
+    "s": 0.0,
+    "status": "skipped"
    }
   ],
-  "at": "2026-10-30 01:04:46 KST"
+  "at": "2026-10-30 01:12:30 KST"
+ },
+ "render": {
+  "key": "",
+  "ok": true,
+  "seconds": 237.35,
+  "at": "2026-10-30 01:12:20 KST",
+  "note": "11/11 chunks rendered (0 cached), EPJ=3",
+  "stats": {
+   "chunks": 11,
+   "rendered": 11,
+   "skipped": 0,
+   "sig_s": 0.02,
+   "workers": 3,
+   "warm_s": 0.74,
+   "render_s": 235.91,
+   "concat_s": 0.68,
+   "total_s": 237.35,
+   "cache_gb": 0.338,
+   "freed_gb": 0.0
+  }
+ },
+ "mix": {
+  "key": "4b263d842cdfd363d56281c57ffe18436cfced56",
+  "ok": true,
+  "seconds": 4.05,
+  "at": "2026-10-30 01:12:25 KST",
+  "note": "mixed; 42.40s, streams=['video', 'audio'], I=-17.0 LUFS"
+ },
+ "qc": {
+  "key": "",
+  "ok": true,
+  "seconds": 5.1,
+  "at": "2026-10-30 01:12:30 KST",
+  "note": "wide_sea_closeup.jpg, gap_closeup.jpg, ice_closeup.jpg, walker_closeup.jpg, dateline_closeup.jpg, calendar_closeup.jpg, ending_closeup.jpg + 12-up sheet from preflight"
+ },
+ "meta": {
+  "key": "7b0b5a74e7c0b9ac1b67553ea21b596593d29022",
+  "ok": true,
+  "seconds": 0.0,
+  "at": "2026-10-30 01:12:30 KST",
+  "note": "kept; missing=[]; prepared only (no upload)"
+ },
+ "package": {
+  "key": "",
+  "ok": true,
+  "seconds": 0.08,
+  "at": "2026-10-30 01:12:30 KST",
+  "note": "diomede-islands-fc.mp4 diomede-islands-fc_qc_12up.jpg"
+ },
+ "cleanup": {
+  "key": "",
+  "ok": true,
+  "seconds": 0.02,
+  "at": "2026-10-30 01:12:30 KST",
+  "note": "freed 132 MB; render cache 0.354 GB"
  }
 }

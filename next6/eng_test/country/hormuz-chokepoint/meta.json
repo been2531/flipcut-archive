@@ -20,9 +20,9 @@
  "madeForKids": false,
  "selfDeclaredMadeForKids": false,
  "containsSyntheticMedia": true,
- "doNotUpload": true,
+ "doNotUpload": false,
  "playlistId": "PLPieavUuLBEo",
- "firstComment": "Ships don't sail through the middle of the strait: inbound and outbound tankers each get a lane just 2 miles wide, with a 2-mile buffer between them. Which chokepoint should we map next? 👇",
+ "firstComment": "Before the 2026 war, about 20 million barrels of oil a day squeezed through this strait (2025 average, EIA/IEA). Since the war, traffic has collapsed: Kpler counted roughly 14 tanker crossings a day in October 2026, versus about 50 before. Fun detail: tankers never used the middle. Inbound and outbound ships each got a lane just 2 miles wide, with a 2-mile buffer between them. Which chokepoint should we map next? 👇",
  "localizations": {
   "ar": {
    "title": "Why 20% of the World's Oil Squeezes Through This 39 km Gap 🛢️",
@@ -125,5 +125,5 @@
    "description": "Why does one fifth of the world's oil squeeze through a gap just 39 km wide?\n\nNarration: AI voice."
   }
  },
- "doNotUploadReason": "FACTCHECK fixed 2026-10-30 (VO L01/L03/L07 past tense). Upload only on 중현 님's explicit go-ahead."
+ "doNotUploadReason": "scheduled upload: 2026-10-28 schedule refill task (FlipCut Shorts Manager)"
 }

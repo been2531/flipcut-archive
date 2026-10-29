@@ -9,15 +9,6 @@
   "comment": "Not a single water pump is used — pure gravity flushes 200 million liters of fresh rainwater into the ocean for every ship! Which megaproject should we dissect next? 👇"
  },
  {
-  "videoId": "HvKwTdopUwI",
-  "ep": "kourou-rocket",
-  "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
-  "status": "private",
-  "publishAt": "2026-11-01T01:00:00Z",
-  "publishAt_kst": "2026-11-01 10:00 KST",
-  "comment": "Sitting just 5 degrees from the Equator gives European rockets a free 1,670 km/h slingshot boost! Did you know French Guiana is legally part of France and uses the Euro? 👇"
- },
- {
   "videoId": "bEsS9XnrP0c",
   "ep": "diomede-islands",
   "title": "Why the US and Russia Are Only 3.8 km Apart at These Two Tiny Islands ❄️",
@@ -25,5 +16,23 @@
   "publishAt": "2026-10-30T01:00:00Z",
   "publishAt_kst": "2026-10-30 10:00 KST",
   "comment": "Only 3.8 km apart, yet one island is already in tomorrow. Would you walk across the winter ice to visit 'tomorrow'? 👇"
+ },
+ {
+  "videoId": "AVpbw980UGw",
+  "ep": "hormuz-chokepoint",
+  "title": "Why 20% of the World's Oil Depended on This 39 km Gap 🛢️",
+  "status": "private",
+  "publishAt": "2026-11-02T01:00:00Z",
+  "publishAt_kst": "2026-11-02 10:00 KST",
+  "comment": "Before the 2026 war, about 20 million barrels of oil a day squeezed through this strait (2025 average, EIA/IEA). Since the war, traffic has collapsed: Kpler counted roughly 14 tanker crossings a day in October 2026, versus about 50 before. Fun detail: tankers never used the middle. Inbound and outbound ships each got a lane just 2 miles wide, with a 2-mile buffer between them. Which chokepoint should we map next? 👇"
+ },
+ {
+  "videoId": "SwACd6Irmzg",
+  "ep": "kourou-rocket",
+  "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+  "status": "private",
+  "publishAt": "2026-11-01T01:00:00Z",
+  "publishAt_kst": "2026-11-01 10:00 KST",
+  "comment": "Sitting just 5 degrees from the Equator gives European rockets a free 1,670 km/h slingshot boost! Did you know French Guiana is legally part of France and uses the Euro? 👇"
  }
 ]

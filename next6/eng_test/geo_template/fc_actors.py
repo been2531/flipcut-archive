@@ -843,7 +843,9 @@ def _sea_photo(s, cv, view, t, al, ppk, ox, oy, mimg):
     samp = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)
     def sh(f, tile_km, rot, dx, dy):
         im = photo_img(f); tp = tile_km * ppk; mx = skia.Matrix(); mx.setScale(tp / im.width(), tp / im.width()); mx.postRotate(rot)
-        mx.postTranslate(ox + dx * ppk, oy + dy * ppk); return im.makeShader(skia.TileMode.kMirror, skia.TileMode.kMirror, samp, mx)
+        mx.postTranslate(ox + dx * ppk, oy + dy * ppk)
+        tm = skia.TileMode.kRepeat if 'seamless' in f else skia.TileMode.kMirror   # (diomede t696u) seamless plates tile without the mirror diamond
+        return im.makeShader(tm, tm, samp, mx)
     lp = skia.Paint(Alphaf=min(1.0, s.a * al))
     if s.match:   # (L023) per-channel gain pulling the photo plate's mean colour toward the graded map sea -> no hue band in the crossfade
         mu = _photo_mean(s.photo); k = s.match_k; gn = [(1 - k) + k * float(s.match[c]) / max(mu[c], 1.0) for c in range(3)]

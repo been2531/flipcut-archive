@@ -26,6 +26,21 @@ def _fade_bottom(cv, y0=940.0, y1=1060.0):
                                                 [0.0, y0 / H, y1 / H, 1.0]))
     cv.drawPaint(gp)
 
+def _ice_edge_fade(cv, sh, y0=880.0, y1=1052.0):
+    """natural broken pack-ice edge above the caption band (no straight fade line): the ice photo's own luminance is added to a
+    vertical ramp and thresholded, so the edge breaks apart along the real dark cracks into floes; sh is the geo-anchored ice
+    shader, so the floe edge travels with the ice. Nothing survives below y1."""
+    lp = skia.Paint(BlendMode=skia.BlendMode.kDstIn)
+    lp.setColorFilter(skia.ColorFilters.Matrix([0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 7.0, -3.3]))
+    cv.saveLayer(skia.Rect(0, 0, W, H), lp)
+    ramp = skia.GradientShader.MakeLinear([(0, 0), (0, H)], [skia.Color4f(1, 1, 1, 0.62), skia.Color4f(1, 1, 1, 0.62), skia.Color4f(1, 1, 1, 0.0), skia.Color4f(1, 1, 1, 0.0)],
+                                          [0.0, y0 / H, y1 / H, 1.0])
+    cv.drawPaint(skia.Paint(Shader=ramp, BlendMode=skia.BlendMode.kSrc))
+    lum = skia.Paint(Shader=sh, BlendMode=skia.BlendMode.kPlus)
+    lum.setColorFilter(skia.ColorFilters.Matrix([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.336, 0.660, 0.128, 0, -0.62]))
+    cv.drawPaint(lum)
+    cv.restore()
+
 class PhotoSeaIceFX(FCActor):
     """real aerial pack-ice photo, geo-anchored (mirror-tiled every tile_km), revealed by a precomputed freeze-time field
     (shore distance + fractal noise -> craggy natural front), a bright slush rim on the advancing front, slow floe drift,
@@ -70,7 +85,7 @@ class PhotoSeaIceFX(FCActor):
         cv.drawImageRect(ma, rect, _SAMP, skia.Paint(BlendMode=skia.BlendMode.kDstIn))
         cl = skia.Paint(AntiAlias=True); cl.setBlendMode(skia.BlendMode.kClear)
         for r in s.holes: cv.drawPath(_ring_path(view, r), cl)
-        _fade_bottom(cv)
+        _ice_edge_fade(cv, sh)
         cv.restore()
         draw_label(cv, s.label, t - s.t0, s.bobv(t - s.t0), al, s.f_lab)
 

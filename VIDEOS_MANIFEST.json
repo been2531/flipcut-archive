@@ -622,7 +622,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-30T01:09:50",
+ "updated": "2026-10-30T01:18:35",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -697,6 +697,25 @@
    "size": 16005225,
    "tag": "videos-20261026",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261026/next6__eng_test__country__ai-story__ggt__qc__ai-story_preview720.mp4"
+  },
+  "next6/eng_test/country/diomede-islands-fc/diomede-islands-fc.mp4": {
+   "asset": "next6__eng_test__country__diomede-islands-fc__diomede-islands-fc.mp4",
+   "mtime": "2026-10-30T01:12:24",
+   "path": "next6/eng_test/country/diomede-islands-fc/diomede-islands-fc.mp4",
+   "sha256": "fb5572cb24b13f05bf36a22847961c2da29e1fc4978ca043ee4cf00006548d1f",
+   "size": 116765994,
+   "tag": "videos-20261030",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261030/next6__eng_test__country__diomede-islands-fc__diomede-islands-fc.mp4"
+  },
+  "next6/eng_test/country/diomede-islands-fc/ggt/diomede-islands-fc.mp4": {
+   "asset": "next6__eng_test__country__diomede-islands-fc__diomede-islands-fc.mp4",
+   "dedup_of": "next6/eng_test/country/diomede-islands-fc/diomede-islands-fc.mp4",
+   "mtime": "2026-10-30T01:12:24",
+   "path": "next6/eng_test/country/diomede-islands-fc/ggt/diomede-islands-fc.mp4",
+   "sha256": "fb5572cb24b13f05bf36a22847961c2da29e1fc4978ca043ee4cf00006548d1f",
+   "size": 116765994,
+   "tag": "videos-20261030",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261030/next6__eng_test__country__diomede-islands-fc__diomede-islands-fc.mp4"
   },
   "next6/eng_test/country/diomede-islands/_bak_1030_0004/diomede-islands.mp4": {
    "asset": "next6__eng_test__country__diomede-islands__diomede-islands.mp4",
@@ -1140,21 +1159,21 @@
   "next6/eng_test/country/kourou-rocket/ggt/kourou-rocket.mp4": {
    "asset": "next6__eng_test__country__kourou-rocket__kourou-rocket.mp4",
    "dedup_of": "next6/eng_test/country/kourou-rocket/kourou-rocket.mp4",
-   "mtime": "2026-10-29T18:39:34",
+   "mtime": "2026-10-30T01:08:12",
    "path": "next6/eng_test/country/kourou-rocket/ggt/kourou-rocket.mp4",
-   "sha256": "ade111f33b04c0e97643a53dc2effa105c96988ca88c90f78328433d135469a4",
-   "size": 78590438,
-   "tag": "videos-20261029",
-   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261029/next6__eng_test__country__kourou-rocket__kourou-rocket.mp4"
+   "sha256": "160ad9f67c901c5af9410b70f4c1e03bc82c230a2ce07ed8c01683a7b1a8d255",
+   "size": 78562254,
+   "tag": "videos-20261030",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261030/next6__eng_test__country__kourou-rocket__kourou-rocket.mp4"
   },
   "next6/eng_test/country/kourou-rocket/kourou-rocket.mp4": {
    "asset": "next6__eng_test__country__kourou-rocket__kourou-rocket.mp4",
-   "mtime": "2026-10-29T18:39:34",
+   "mtime": "2026-10-30T01:08:12",
    "path": "next6/eng_test/country/kourou-rocket/kourou-rocket.mp4",
-   "sha256": "ade111f33b04c0e97643a53dc2effa105c96988ca88c90f78328433d135469a4",
-   "size": 78590438,
-   "tag": "videos-20261029",
-   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261029/next6__eng_test__country__kourou-rocket__kourou-rocket.mp4"
+   "sha256": "160ad9f67c901c5af9410b70f4c1e03bc82c230a2ce07ed8c01683a7b1a8d255",
+   "size": 78562254,
+   "tag": "videos-20261030",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261030/next6__eng_test__country__kourou-rocket__kourou-rocket.mp4"
   },
   "next6/eng_test/country/naro-space-center/ggt/naro-space-center.mp4": {
    "asset": "next6__eng_test__country__naro-space-center__naro-space-center.mp4",

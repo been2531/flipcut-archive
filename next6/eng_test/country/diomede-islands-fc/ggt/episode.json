@@ -824,9 +824,9 @@
    "t1": "TOT",
    "kw": {
     "tag": "sea_wide",
-    "tile_km": 42.0,
+    "tile_km": 110.0,
     "a": 0.85,
-    "photo": "ocean_photo_flat.jpg",
+    "photo": "ocean_photo_seamless.jpg",
     "glint": {
      "file": "ocean_glint.png",
      "x": 0.78,
@@ -856,9 +856,9 @@
    "t1": "TOT",
    "kw": {
     "tag": "sea_close",
-    "tile_km": 4.0,
+    "tile_km": 5.0,
     "a": 0.85,
-    "photo": "ocean_photo_flat.jpg",
+    "photo": "ocean_photo_seamless.jpg",
     "glint": {
      "file": "ocean_glint.png",
      "x": 0.72,
@@ -1700,15 +1700,15 @@
     "lon": -168.9769,
     "west_col": [
      255,
-     165,
-     70
+     206,
+     140
     ],
     "east_col": [
-     110,
-     185,
+     120,
+     190,
      255
     ],
-    "a": 0.2,
+    "a": 0.11,
     "tag": "daysplit"
    }
   },

@@ -7,6 +7,7 @@ import importlib.util
 sp = importlib.util.spec_from_file_location("ep_mod", HERE + "/ep_ggt.py"); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
 import gt, fc_geo as G, compose as C, fc_arctic
 fc_arctic._fade_bottom = lambda *a, **k: None   # the thumbnail has no caption band
+fc_arctic._ice_edge_fade = lambda *a, **k: None
 from PIL import Image, ImageDraw, ImageFilter
 ep = m.ep; VIEW = G.V(-168.983, 65.790, 11.2)
 pick = {"sea_close": 30.0, "sea_ice": 22.5, "date_line": 33.0, "daysplit": 33.0, "gap38": 16.0, "diom_hero": 20.0, "cal_us": 33.5, "cal_ru": 35.6}

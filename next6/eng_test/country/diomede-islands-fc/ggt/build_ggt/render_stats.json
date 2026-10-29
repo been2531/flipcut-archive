@@ -1,0 +1,13 @@
+{
+ "chunks": 11,
+ "rendered": 11,
+ "skipped": 0,
+ "sig_s": 0.02,
+ "workers": 3,
+ "warm_s": 0.74,
+ "render_s": 235.91,
+ "concat_s": 0.68,
+ "total_s": 237.35,
+ "cache_gb": 0.338,
+ "freed_gb": 0.0
+}
