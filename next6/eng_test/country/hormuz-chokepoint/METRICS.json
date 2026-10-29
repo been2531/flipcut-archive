@@ -49,7 +49,71 @@
     0
    ],
    "notes": "plan-only (stills) iterations before the first render; counted separately from post-render polish iterations"
+  },
+  "build_render_1": {
+   "start_kst": "19:23:40",
+   "end_kst": "19:26:57",
+   "wall_s": 207,
+   "preflight_s": 67.1,
+   "render_s": 128.6,
+   "mix_s": 4.1,
+   "tool_calls": 2,
+   "peak_rss_gb_sum_workers": 3.14
+  },
+  "qc_review_1": {
+   "start_kst": "19:27:00",
+   "end_kst": "19:29:10",
+   "tool_calls": 8,
+   "findings": [
+    "wake plate bow edge visible as straight cut",
+    "sea photo tile 2.2 km -> repeating diamond pattern",
+    "convoy 10 riders on short lane overlapped into a red 'snake'",
+    "thumb t=1.9 had 1/5 BigNum ghost behind text"
+   ]
+  },
+  "polish_1_build_render_sync": {
+   "start_kst": "19:29:10",
+   "end_kst": "19:33:20",
+   "wall_s": 249,
+   "preflight_s": 70.2,
+   "render_s": 133.3,
+   "sync_s": 35.1,
+   "tool_calls": 5,
+   "fixes": [
+    "fc_actors._plate_edges feather (global, benefits all eps)",
+    "tile_km 22",
+    "convoy on R_TANURA, px110, 1.0 s spacing",
+    "thumb t=a:L04+1.0 (fc_post accepts spec time)"
+   ]
+  },
+  "final_qc_metrics": {
+   "start_kst": "19:33:20",
+   "end_kst": "19:36:00",
+   "tool_calls": 4
   }
  },
- "notes": []
+ "notes": [],
+ "episode": "hormuz-chokepoint",
+ "duration_s": 42.83,
+ "preflight": "PASS (--release)",
+ "totals": {
+  "start_kst": "18:59:31",
+  "end_kst": "19:36:00",
+  "wall_min": 36.5,
+  "tool_calls_approx": 75,
+  "generate_image": 1,
+  "render_passes_full": 2,
+  "preflight_runs": 8,
+  "polish_iterations": 1,
+  "tts_passes": 2,
+  "peak_rss_gb_sum": 3.14,
+  "supergrok_quota_used": 0,
+  "youtube_upload": false
+ },
+ "steady_state_estimate": {
+  "wall_min": "25-35",
+  "tool_calls": "40-60",
+  "generate_image": "0-1",
+  "notes": "this ep paid one-off costs: new tanker hero asset + chroma tool, 2 new HR mosaics, SeaSurface mask_layer/match, preflight noun list, fc_post time-language fixes, 1 TTS re-voice for overlength script"
+ }
 }

@@ -7,7 +7,7 @@
   "note": "8 lines, re-voiced=['L03', 'L05', 'L04', 'L07'], text-drift kept=[]"
  },
  "_last_build": {
-  "total_s": 207.0,
+  "total_s": 248.8,
   "stages": [
    {
     "stage": "spec",
@@ -36,27 +36,27 @@
    },
    {
     "stage": "thumb",
-    "s": 3.73,
+    "s": 3.88,
     "status": "ok"
    },
    {
     "stage": "preflight",
-    "s": 67.06,
+    "s": 70.23,
     "status": "ok"
    },
    {
     "stage": "render",
-    "s": 128.57,
+    "s": 133.27,
     "status": "ok"
    },
    {
     "stage": "mix",
-    "s": 4.12,
+    "s": 2.35,
     "status": "ok"
    },
    {
     "stage": "qc",
-    "s": 2.81,
+    "s": 3.11,
     "status": "ok"
    },
    {
@@ -66,7 +66,7 @@
    },
    {
     "stage": "package",
-    "s": 0.07,
+    "s": 0.19,
     "status": "ok"
    },
    {
@@ -76,11 +76,11 @@
    },
    {
     "stage": "sync",
-    "s": 0.0,
-    "status": "skipped"
+    "s": 35.11,
+    "status": "ok"
    }
   ],
-  "at": "2026-10-29 19:27:07 KST"
+  "at": "2026-10-29 19:33:20 KST"
  },
  "spec": {
   "key": "2117cbc149942d78f83efb64faf55d8ec8f8c93a",
@@ -179,5 +179,12 @@
   "seconds": 0.01,
   "at": "2026-10-29 19:32:45 KST",
   "note": "freed 133 MB; render cache 0.226 GB"
+ },
+ "sync": {
+  "key": "",
+  "ok": true,
+  "seconds": 35.11,
+  "at": "2026-10-29 19:33:20 KST",
+  "note": "committed 63 files | pushed to github.com/been2531/flipcut-archive"
  }
 }
