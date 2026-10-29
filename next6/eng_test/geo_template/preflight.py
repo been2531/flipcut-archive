@@ -1237,6 +1237,19 @@ try:
     for _m in _ll_tf: fail("land-sea-leak", _m)
     print("LAND-SEA-LEAK", json.dumps(R["land_sea_leak"], default=str)[:600])
 except ImportError: pass
+# ---------------------------------------------------------------- [caption-occlusion] + [mixed-scale-ships] (t701u/t702u "그래픽이 자막을 가려버리면
+#        안되고 / 크게 나온 배와 작게 나온 배가 같이 있는 장면은 아마추어같아 / 현실성있게") - see fc_capgate.py for the exact rules
+try:
+    import fc_capgate as _CG
+    _co_rows, _co_f = _CG.caption_occlusion(ep, TOT, list(getattr(ep, "caps", []) or []))
+    R["caption_occlusion"] = dict(samples_failing=len(_co_rows), shorts_zone=list(_CG.SHORTS_CC), first=_co_rows[:6])
+    for _m in _co_f[:12]: fail("caption-occlusion", _m)
+    if len(_co_f) > 12: fail("caption-occlusion", f"... and {len(_co_f) - 12} more runs")
+    _ms_rows, _ms_f = _CG.mixed_scale(ep, TOT)
+    R["mixed_scale_ships"] = dict(samples_failing=len(_ms_rows), first=_ms_rows[:6])
+    for _m in _ms_f[:12]: fail("mixed-scale-ships", _m)
+    print("CAPTION-OCCLUSION", len(_co_rows), "MIXED-SCALE", len(_ms_rows))
+except ImportError: pass
 # ---------------------------------------------------------------- lessons ledger: which lessons this run enforced vs review-only
 try:
     _LJ = json.load(open(os.path.join(os.path.dirname(os.path.realpath(__file__)), "LESSONS.json")))

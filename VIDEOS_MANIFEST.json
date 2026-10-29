@@ -622,7 +622,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-30T02:31:53",
+ "updated": "2026-10-30T03:29:02",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -737,13 +737,23 @@
    "tag": "videos-20261030",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261030/next6__eng_test__country__diomede-islands__diomede-islands.mp4"
   },
+  "next6/eng_test/country/diomede-islands/_bak_s0j1_1030/diomede-islands.mp4": {
+   "asset": "next6__eng_test__country__diomede-islands-fc__diomede-islands-fc.mp4",
+   "dedup_of": "next6/eng_test/country/diomede-islands/diomede-islands.mp4",
+   "mtime": "2026-10-30T01:36:29",
+   "path": "next6/eng_test/country/diomede-islands/_bak_s0j1_1030/diomede-islands.mp4",
+   "sha256": "5db0cec6ed875a53ea98530a91d801d8b5410b8cbabb8a7a0d0cd465f15fc98b",
+   "size": 124085615,
+   "tag": "videos-20261030",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261030/next6__eng_test__country__diomede-islands-fc__diomede-islands-fc.mp4"
+  },
   "next6/eng_test/country/diomede-islands/diomede-islands.mp4": {
    "asset": "next6__eng_test__country__diomede-islands-fc__diomede-islands-fc.mp4",
    "dedup_of": "next6/eng_test/country/diomede-islands-fc/ggt/diomede-islands-fc.mp4",
-   "mtime": "2026-10-30T01:36:29",
+   "mtime": "2026-10-30T02:34:52",
    "path": "next6/eng_test/country/diomede-islands/diomede-islands.mp4",
-   "sha256": "5db0cec6ed875a53ea98530a91d801d8b5410b8cbabb8a7a0d0cd465f15fc98b",
-   "size": 124085615,
+   "sha256": "9143026453fe6f79aa7c7847df1952d82e07f6f4d2632233fbdea90b5af3f943",
+   "size": 123972456,
    "tag": "videos-20261030",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261030/next6__eng_test__country__diomede-islands-fc__diomede-islands-fc.mp4"
   },
@@ -756,22 +766,32 @@
    "tag": "videos-20261029",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261029/next6__eng_test__country__gibraltar-bridge__gibraltar-bridge.mp4"
   },
-  "next6/eng_test/country/hormuz-chokepoint/ggt/hormuz-chokepoint.mp4": {
+  "next6/eng_test/country/hormuz-chokepoint/_bak_AVpb_1030/hormuz-chokepoint.mp4": {
    "asset": "next6__eng_test__country__hormuz-chokepoint__hormuz-chokepoint.mp4",
    "dedup_of": "next6/eng_test/country/hormuz-chokepoint/hormuz-chokepoint.mp4",
    "mtime": "2026-10-30T00:55:22",
-   "path": "next6/eng_test/country/hormuz-chokepoint/ggt/hormuz-chokepoint.mp4",
+   "path": "next6/eng_test/country/hormuz-chokepoint/_bak_AVpb_1030/hormuz-chokepoint.mp4",
    "sha256": "20fd939b8ca0de9d0306f03103e4c8696a0ca223b87dd4256e7f2931bd565c45",
    "size": 89077904,
    "tag": "videos-20261030",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261030/next6__eng_test__country__hormuz-chokepoint__hormuz-chokepoint.mp4"
   },
+  "next6/eng_test/country/hormuz-chokepoint/ggt/hormuz-chokepoint.mp4": {
+   "asset": "next6__eng_test__country__hormuz-chokepoint__hormuz-chokepoint.mp4",
+   "dedup_of": "next6/eng_test/country/hormuz-chokepoint/hormuz-chokepoint.mp4",
+   "mtime": "2026-10-30T02:40:54",
+   "path": "next6/eng_test/country/hormuz-chokepoint/ggt/hormuz-chokepoint.mp4",
+   "sha256": "216680ab6e49d95ad28712e9feb956a8d02b87bb52f79b32dd9e38968c653aa1",
+   "size": 88854477,
+   "tag": "videos-20261030",
+   "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261030/next6__eng_test__country__hormuz-chokepoint__hormuz-chokepoint.mp4"
+  },
   "next6/eng_test/country/hormuz-chokepoint/hormuz-chokepoint.mp4": {
    "asset": "next6__eng_test__country__hormuz-chokepoint__hormuz-chokepoint.mp4",
-   "mtime": "2026-10-30T00:55:22",
+   "mtime": "2026-10-30T02:40:54",
    "path": "next6/eng_test/country/hormuz-chokepoint/hormuz-chokepoint.mp4",
-   "sha256": "20fd939b8ca0de9d0306f03103e4c8696a0ca223b87dd4256e7f2931bd565c45",
-   "size": 89077904,
+   "sha256": "216680ab6e49d95ad28712e9feb956a8d02b87bb52f79b32dd9e38968c653aa1",
+   "size": 88854477,
    "tag": "videos-20261030",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261030/next6__eng_test__country__hormuz-chokepoint__hormuz-chokepoint.mp4"
   },

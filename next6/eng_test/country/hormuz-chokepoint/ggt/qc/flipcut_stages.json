@@ -7,7 +7,7 @@
   "note": "8 lines, re-voiced=[], text-drift kept=[]"
  },
  "_last_build": {
-  "total_s": 170.9,
+  "total_s": 211.5,
   "stages": [
    {
     "stage": "spec",
@@ -21,12 +21,12 @@
    },
    {
     "stage": "maps",
-    "s": 0.0,
-    "status": "cached"
+    "s": 1.98,
+    "status": "ok"
    },
    {
     "stage": "assets",
-    "s": 0.12,
+    "s": 0.13,
     "status": "ok"
    },
    {
@@ -46,22 +46,22 @@
    },
    {
     "stage": "preflight",
-    "s": 80.96,
+    "s": 94.76,
     "status": "ok"
    },
    {
     "stage": "render",
-    "s": 81.65,
+    "s": 109.34,
     "status": "ok"
    },
    {
     "stage": "mix",
-    "s": 4.44,
+    "s": 2.57,
     "status": "ok"
    },
    {
     "stage": "qc",
-    "s": 2.92,
+    "s": 2.53,
     "status": "ok"
    },
    {
@@ -71,7 +71,7 @@
    },
    {
     "stage": "package",
-    "s": 0.12,
+    "s": 0.14,
     "status": "ok"
    },
    {
@@ -85,105 +85,111 @@
     "status": "skipped"
    }
   ],
-  "at": "2026-10-30 00:55:25 KST"
+  "at": "2026-10-30 02:40:57 KST"
  },
  "spec": {
-  "key": "9375bda1729ce9ebec7a02b85a0475c96dab697d",
+  "key": "c10d2f401271fef48101b1edebfb8b9dd14fb76a",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-30 00:46:18 KST",
-  "note": "declarative episode.json (41 actors)"
+  "at": "2026-10-30 03:15:29 KST",
+  "note": "declarative episode.json (43 actors)"
  },
  "maps": {
-  "key": "bff987893b749a114495323fe1005f9e186986c9",
+  "key": "b7ce3241d99f17e6f1a7dcd989621dc71616e5ad",
   "ok": true,
-  "seconds": 1.39,
-  "at": "2026-10-30 00:52:12 KST",
+  "seconds": 1.98,
+  "at": "2026-10-30 02:37:28 KST",
   "note": "6 layers graded+cached"
  },
  "assets": {
   "key": "44e1bc28edbac13bb7e3af5f1e4c6cf5bf118f4c",
   "ok": true,
-  "seconds": 0.12,
-  "at": "2026-10-30 00:52:35 KST",
+  "seconds": 0.13,
+  "at": "2026-10-30 03:15:30 KST",
   "note": "4 assets, missing=[]"
  },
  "build": {
   "key": "76c42966c0b6ca488a11eafb875d303d14d46ef1",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-30 00:52:35 KST",
-  "note": "41 actors, TOT=43.18s, 1296 frames"
+  "at": "2026-10-30 03:15:30 KST",
+  "note": "43 actors, TOT=43.18s, 1296 frames"
  },
  "preflight": {
-  "key": "b0edbc19ff7a6c90167cccddb3713643cc7aa155",
-  "ok": true,
-  "seconds": 80.96,
-  "at": "2026-10-30 00:53:56 KST",
-  "note": "PASS (--release)",
-  "fails": []
+  "key": "b22ca3fa82e48002a6123f98deaeb0e1e192cdbb",
+  "ok": false,
+  "seconds": 176.91,
+  "at": "2026-10-30 03:18:27 KST",
+  "note": "FAIL (--release)",
+  "fails": [
+   "FAIL [living-motion] actor(s) sit static/frozen during hold: ['Tanker1FX#tanker1 (diff1=0.000, diff2=0.000)', 'Tanker2FX#tanker2 (diff1=0.000, diff2=0.000)']",
+   "FAIL [camera-smooth] [camera-smooth] 4: ['zoom 5.23/s @ 0.9s (> 2.6)', 'pan 2.6 W/s @ 16.0s (> 1.5)', 'zoom snap 12.55/s^2 @ 2.2s (> 7.0)', 'pan snap 6.16 W/s^2 @ 15.4s (> 4.0)'] (lesson t686u)",
+   "FAIL [camera] 2 frames show a visible rectangular plate edge inside the 9:16 viewport, e.g. [('hormuz11_hr', 15.9), ('hormuz11_hr', 15.93)] (lesson ad)",
+   "FAIL [land-only] [land-only] 2 s window from 3.5 s is 76% land with only 0.6% moving graphics - frame the sea / a moving hero (lesson L011)",
+   "PREFLIGHT FAIL (4)"
+  ]
  },
  "thumb": {
   "key": "6d1edb702bc22289ff7b4463d7897ff830a20bd2",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-30 00:52:35 KST",
+  "at": "2026-10-30 03:15:30 KST",
   "note": "kept thumb_hormuz-chokepoint.jpg 582 KB"
  },
  "render": {
   "key": "",
   "ok": true,
-  "seconds": 81.65,
-  "at": "2026-10-30 00:55:18 KST",
-  "note": "11/11 chunks rendered (0 cached), EPJ=5",
+  "seconds": 109.34,
+  "at": "2026-10-30 02:40:52 KST",
+  "note": "11/11 chunks rendered (0 cached), EPJ=3",
   "stats": {
    "chunks": 11,
    "rendered": 11,
    "skipped": 0,
-   "sig_s": 0.08,
-   "workers": 5,
-   "warm_s": 0.53,
-   "render_s": 80.47,
-   "concat_s": 0.56,
-   "total_s": 81.64,
-   "cache_gb": 0.223,
+   "sig_s": 0.1,
+   "workers": 3,
+   "warm_s": 0.02,
+   "render_s": 108.62,
+   "concat_s": 0.6,
+   "total_s": 109.34,
+   "cache_gb": 0.486,
    "freed_gb": 0.0
   }
  },
  "mix": {
   "key": "f5c06657976ad0230ec15d8ca63099718a28da1a",
   "ok": true,
-  "seconds": 4.44,
-  "at": "2026-10-30 00:55:22 KST",
-  "note": "mixed; 43.20s, streams=['video', 'audio'], I=-17.0 LUFS"
+  "seconds": 2.57,
+  "at": "2026-10-30 02:40:55 KST",
+  "note": "cache hit; 43.20s, streams=['video', 'audio'], I=-17.0 LUFS"
  },
  "qc": {
   "key": "",
   "ok": true,
-  "seconds": 2.92,
-  "at": "2026-10-30 00:55:25 KST",
+  "seconds": 2.53,
+  "at": "2026-10-30 02:40:57 KST",
   "note": "tanker_wake_closeup.jpg, convoy_photo_closeup.jpg, lane_tanker_closeup.jpg, lanes_closeup.jpg, exporters_closeup.jpg, ending_closeup.jpg + 12-up sheet from preflight"
  },
  "meta": {
-  "key": "5d2749f56a399a15d7e3dbca057ab0de2c83d6fa",
+  "key": "1103dd8f757afc666cba2ad9975a2db1e01d529b",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-30 00:55:25 KST",
+  "at": "2026-10-30 02:40:57 KST",
   "note": "kept; missing=[]; prepared only (no upload)"
  },
  "package": {
   "key": "",
   "ok": true,
-  "seconds": 0.12,
-  "at": "2026-10-30 00:55:25 KST",
+  "seconds": 0.14,
+  "at": "2026-10-30 02:40:57 KST",
   "note": "hormuz-chokepoint.mp4 hormuz-chokepoint_qc_12up.jpg"
  },
  "cleanup": {
   "key": "",
   "ok": true,
   "seconds": 0.01,
-  "at": "2026-10-30 00:55:25 KST",
-  "note": "freed 104 MB; render cache 0.223 GB"
+  "at": "2026-10-30 02:40:57 KST",
+  "note": "freed 104 MB; render cache 0.486 GB"
  },
  "sync": {
   "key": "",
@@ -196,7 +202,7 @@
   "key": "",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-30 00:52:35 KST",
+  "at": "2026-10-30 03:15:30 KST",
   "note": "11 claims {'approx': 1, 'fixed': 4, 'verified': 6}",
   "fails": []
  }

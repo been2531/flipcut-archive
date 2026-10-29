@@ -199,13 +199,16 @@ class GlowSplineFX(FCActor):
         pa = s.spath(view, t, s.spline)
         if s.halo:
             hl = s.halo
-            cv.drawPath(pa, CS._st(tuple(hl.get("col", s.col)), (hl.get("a", 0.28) + hl.get("pulse", 0.08) * math.sin(dt * hl.get("freq", 4.0))) * al * u,
+            pa_h = pa
+            if u < 0.999:   # t702u: halo/sweep only on the grown part (no glow running ahead of the growing line)
+                _pmh = skia.PathMeasure(pa, False); pa_h = skia.Path(); _pmh.getSegment(0.0, float(_pmh.getLength() * u), pa_h, True)
+            cv.drawPath(pa_h, CS._st(tuple(hl.get("col", s.col)), (hl.get("a", 0.28) + hl.get("pulse", 0.08) * math.sin(dt * hl.get("freq", 4.0))) * al * u,
                                    hl.get("width", 44.0), hl.get("blur", 14)))
         CS.draw_progressive_path(cv, pa, u, col=s.col, core_w=s.core_w, glow_w=s.glow_w, al=al, show_head=s.head)
         if s.sweep and u > 0.3:
             sw = s.sweep; pm = skia.PathMeasure(pa, False); L = pm.getLength()
             for k in range(sw.get("n", 2)):
-                c = ((dt / sw.get("period", 1.1)) + k / sw.get("n", 2)) % 1.0; ln = sw.get("len", 0.18)
+                c = (((dt / sw.get("period", 1.1)) + k / sw.get("n", 2)) % 1.0) * u; ln = sw.get("len", 0.18)
                 q = skia.Path(); pm.getSegment(float(L * max(0.0, c - ln)), float(L * c), q, True)
                 cv.drawPath(q, CS._st(tuple(sw.get("col", (255, 255, 255))), 0.55 * al, sw.get("w", 16.0) * 2.2, sw.get("w", 16.0)))
                 cv.drawPath(q, CS._st(tuple(sw.get("col", (255, 255, 255))), sw.get("a", 0.95) * al, sw.get("w", 16.0) * 0.45))

@@ -328,6 +328,30 @@
    "quote": "땅에도 바다 때문에 영향이 있는 것 같은데?",
    "rule": "Sea layers (photo sea, sea ice, sea-colour match) must never paint or tint land: the sea mask is composited full-res from the SAME visible base layers (zoom ramps, feathers) as the map, guarded by the Natural Earth land core, applied at full res after the half-res sea; no grid-sampled or 10 km world masks. Gate measures sea-actor coverage over reference land every 1 s (<=0.2 %, no blob >=120 px) and land tint from sea_match (<=1.5 levels).",
    "enforcement": "preflight:land-sea-leak"
+  },
+  {
+   "id": "L040",
+   "date": "2026-10-30",
+   "ref": "t701u",
+   "quote": "처음에 나온 배가 움직임에 따른 물결이 자연스럽게 따라오지 못하고 있는 것 같고, 그래픽이 자막을 가려버리면 안되고, 크게 나온 배와 작게 나온 배가 같이 있는 장면은 더욱 더 아마추어같아 / 현실성있게 다가가야지",
+   "rule": "Hero ship wakes are driven by the hull: draw the hull at true scale (px = length_m x camera px/m, never an artificial hero size), move it at a constant real speed (no PCHIP speed-ups), use coupled_wake with the near-field plate locked to the hull and the far trail stamped in world space along the actual route, trail length = 2 + 0.25*speed(m/s) ship lengths; verify with consecutive-frame closeups at hold and during camera moves.",
+   "enforcement": "actor:fc_truefleet"
+  },
+  {
+   "id": "L041",
+   "date": "2026-10-30",
+   "ref": "t702u",
+   "quote": "처음에 나온 배가 움직임에 따른 물결이 자연스럽게 따라오지 못하고 있는 것 같고, 그래픽이 자막을 가려버리면 안되고, 크게 나온 배와 작게 나온 배가 같이 있는 장면은 더욱 더 아마추어같아 / 현실성있게 다가가야지",
+   "rule": "No graphic (pill, BigNum, label, flag, photo, arrow, glow route/fill, ship or wake) may overlap the burned-in caption box of the active cue (Roboto 50 px at 0.713H, measured per cue) or, for graphics, the YouTube Shorts caption zone (90,1220)-(990,1500) at any frame - time fills/routes to fade before camera moves that sweep them down.",
+   "enforcement": "preflight:caption-occlusion"
+  },
+  {
+   "id": "L042",
+   "date": "2026-10-30",
+   "ref": "t702u",
+   "quote": "처음에 나온 배가 움직임에 따른 물결이 자연스럽게 따라오지 못하고 있는 것 같고, 그래픽이 자막을 가려버리면 안되고, 크게 나온 배와 작게 나온 배가 같이 있는 장면은 더욱 더 아마추어같아 / 현실성있게 다가가야지",
+   "rule": "All ships in a frame share the camera's ground scale: every ship (hero, fleet, rider) is drawn at true px-per-metre for the current view; max/min px/m within a frame and vs. ground must stay within 15%. Queues/fleets are TrueFleetFX true-scale ships at the same zoom, never fixed-px riders.",
+   "enforcement": "preflight:mixed-scale-ships"
   }
  ]
 }

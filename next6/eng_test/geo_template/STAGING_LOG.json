@@ -10,28 +10,6 @@
  ],
  "episodes": [
   {
-   "episode": "hormuz-chokepoint",
-   "date": "2026-10-30",
-   "shots": [
-    {
-     "tag": "tanker1",
-     "asset": "tanker_vlcc_photoreal_3d",
-     "preset": "frame_entry",
-     "angle": "top-down",
-     "grading": "golden_hour",
-     "livery": "{\"warm\": 1.0}"
-    },
-    {
-     "tag": "tanker2",
-     "asset": "tanker_vlcc_photoreal_3d",
-     "preset": "lateral_glide",
-     "angle": "top-down",
-     "grading": "day",
-     "livery": "{\"hue\": 195, \"sat\": 0.85}"
-    }
-   ]
-  },
-  {
    "episode": "kourou-rocket",
    "date": "2026-10-30",
    "shots": [
@@ -57,6 +35,28 @@
    "episode": "diomede-islands-fc",
    "date": "2026-10-30",
    "shots": []
+  },
+  {
+   "episode": "hormuz-chokepoint",
+   "date": "2026-10-30",
+   "shots": [
+    {
+     "tag": "tanker1",
+     "asset": "tanker_vlcc_photoreal_3d",
+     "preset": "frame_entry",
+     "angle": "top-down",
+     "grading": "golden_hour",
+     "livery": "{\"warm\": 1.0}"
+    },
+    {
+     "tag": "tanker2",
+     "asset": "tanker_vlcc_photoreal_3d",
+     "preset": "lateral_glide",
+     "angle": "top-down",
+     "grading": "day",
+     "livery": "{\"hue\": 195, \"sat\": 0.85}"
+    }
+   ]
   },
   {
    "episode": "panama-drought-fc",

@@ -88,38 +88,38 @@
   "at": "2026-10-30 02:28:31 KST"
  },
  "spec": {
-  "key": "9dee8e36723a96e93fa4a9cdda9ab163cb791526",
+  "key": "761d6b97033612d2afeecc4397b1a956d442debf",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-30 02:25:10 KST",
-  "note": "declarative episode.json (34 actors)"
+  "at": "2026-10-30 03:25:00 KST",
+  "note": "declarative episode.json (37 actors)"
  },
  "maps": {
-  "key": "340eec7aacfe735fcf663d780f7e9332530f9f9c",
+  "key": "af023ffea6e4923b5c385415f7d3c8bff077a43a",
   "ok": true,
-  "seconds": 40.63,
-  "at": "2026-10-30 02:23:23 KST",
+  "seconds": 1.94,
+  "at": "2026-10-30 03:25:02 KST",
   "note": "5 layers graded+cached"
  },
  "assets": {
   "key": "f802affc5fbf76bd4c780f0451055391314f6bac",
   "ok": true,
   "seconds": 0.12,
-  "at": "2026-10-30 02:25:11 KST",
+  "at": "2026-10-30 03:25:02 KST",
   "note": "2 assets, missing=[]"
  },
  "build": {
   "key": "83a4ebb2a681e61f601610befc09f625b1b2f21a",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-30 02:25:11 KST",
-  "note": "34 actors, TOT=42.77s, 1284 frames"
+  "at": "2026-10-30 03:25:02 KST",
+  "note": "37 actors, TOT=42.77s, 1284 frames"
  },
  "factcheck": {
   "key": "",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-30 02:25:11 KST",
+  "at": "2026-10-30 03:25:02 KST",
   "note": "14 claims {'approx': 3, 'fixed': 1, 'verified': 10}",
   "fails": []
  },
@@ -127,14 +127,14 @@
   "key": "8d7f739cd47f39e2acc2df99320ec21fc2140b80",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-30 02:25:11 KST",
+  "at": "2026-10-30 03:25:02 KST",
   "note": "kept thumb_panama-drought-fc.jpg 508 KB"
  },
  "preflight": {
-  "key": "17bc99c31938cca2f32e7233b7fbe17bd46272cd",
+  "key": "96d272e519c52f0f3a3c7bc6fe142be21456cfee",
   "ok": true,
-  "seconds": 78.8,
-  "at": "2026-10-30 02:26:29 KST",
+  "seconds": 165.44,
+  "at": "2026-10-30 03:27:48 KST",
   "note": "PASS (--release)",
   "fails": []
  },

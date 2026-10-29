@@ -761,9 +761,9 @@
   },
   {
    "ep": "diomede-islands",
-   "id": "s0j1DPP4_Tw",
-   "version": "v15-fc-highbar-1030",
-   "url": "https://youtube.com/shorts/s0j1DPP4_Tw",
+   "id": "CW5dvbNdiT4",
+   "version": "v16-landfix-t698u",
+   "url": "https://youtube.com/shorts/CW5dvbNdiT4",
    "publishAt": "2026-10-30T01:00:00Z",
    "publishAt_kst": "2026-10-30 10:00 KST",
    "caption": true,
@@ -870,6 +870,14 @@
    "old_state": "private (publishAt removed, not deleted)",
    "reason": "retimed release 2026-10-30 approved by 중현 님",
    "at": "2026-10-30T01:17:23.338538"
+  },
+  {
+   "ep": "diomede-islands",
+   "old_id": "s0j1DPP4_Tw",
+   "new_id": "CW5dvbNdiT4",
+   "when": "2026-10-30T02:36:38.698094+09:00",
+   "why": "t698u land-sea-leak fix (ocean texture bleeding onto land), user-approved replacement",
+   "old_state": "private, unscheduled (no publishAt), kept (not deleted), still in playlist"
   }
  ]
 }

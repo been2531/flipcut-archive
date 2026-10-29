@@ -10,28 +10,24 @@
  "camera": {
   "longest_still_s": 3.67,
   "still_end_t": 35.7,
-  "moving_frac": 0.449,
-  "closest_km": 30.36,
+  "moving_frac": 0.424,
+  "closest_km": 1.0,
   "widest_km": 2150.0,
-  "max_zoom_v": 2.21,
+  "max_zoom_v": 5.23,
   "loop_view_diff": [
    0.0,
    0.0,
    0.001
   ],
-  "layer_gaps": 25,
+  "layer_gaps": 26,
   "gap_t": [
    [
     "hormuz8_hr",
-    0.27
+    0.17
    ],
    [
     "hormuz8_hr",
-    0.3
-   ],
-   [
-    "hormuz8_hr",
-    0.33
+    0.2
    ],
    [
     "hormuz8_hr",
@@ -52,26 +48,38 @@
    [
     "hormuz8_hr",
     11.77
+   ],
+   [
+    "hormuz8_hr",
+    11.8
    ]
   ],
   "hold_zoom_fails": [],
   "wide_viewport_fails": [],
   "glide_fails": [],
   "smooth": {
-   "max_zoom_v": 2.21,
-   "max_pan_v": 1.41,
-   "max_zoom_a": 4.67,
-   "max_pan_a": 3.14,
-   "fails": []
+   "max_zoom_v": 5.23,
+   "max_pan_v": 2.6,
+   "max_zoom_a": 12.55,
+   "max_pan_a": 6.16,
+   "fails": [
+    "zoom 5.23/s @ 0.9s (> 2.6)",
+    "pan 2.6 W/s @ 16.0s (> 1.5)",
+    "zoom snap 12.55/s^2 @ 2.2s (> 7.0)",
+    "pan snap 6.16 W/s^2 @ 15.4s (> 4.0)"
+   ]
   },
   "cover_ok": [
    "hormuz11_hr",
    "hormuz8_hr"
   ],
-  "partial_plate_edges": 0,
+  "partial_plate_edges": 2,
   "ballistic_fails": []
  },
- "living_motion_fails": [],
+ "living_motion_fails": [
+  "Tanker1FX#tanker1 (diff1=0.000, diff2=0.000)",
+  "Tanker2FX#tanker2 (diff1=0.000, diff2=0.000)"
+ ],
  "pill_fit_fails": [],
  "clouds": {
   "world4": 20.14,
@@ -94,7 +102,9 @@
   "IranPinsFX#iran_pins": 300.0,
   "SaudiPipeFX#saudipipefx": 400.0,
   "UaePipeFX#uaepipefx": 400.0,
-  "GapGauge2FX#gap39b": 400.0
+  "GapGauge2FX#gap39b": 400.0,
+  "StraitTrafficFleetFX#strait_traffic_fleet": 400.0,
+  "StraitTraffic2FleetFX#strait_traffic2_fleet": 400.0
  },
  "empty_beat": {
   "longest_s": 0,
@@ -173,128 +183,31 @@
   "Tanker1FX#tanker1": {
    "kind": "ship",
    "closeup": true,
-   "min_px": 300.0,
-   "max_px": 753,
+   "min_px": 250.0,
+   "max_px": 356,
    "secs_ok": 0.8
   },
   "Tanker2FX#tanker2": {
    "kind": "ship",
    "closeup": true,
-   "min_px": 300.0,
-   "max_px": 891,
+   "min_px": 250.0,
+   "max_px": 356,
    "secs_ok": 1.4
   }
  },
  "land_only": {
   "max_land": 0.92,
   "min_motion": 0.0,
-  "worst": null
+  "worst": [
+   3.5,
+   0.7571747448979591,
+   0.005999301187980434
+  ]
  },
  "static_elements": {},
  "safe_area": {},
  "short_pops": {},
- "rider_speed": [
-  [
-   "StraitTrafficFX#strait_traffic",
-   3.3,
-   147
-  ],
-  [
-   "StraitTrafficFX#strait_traffic",
-   3.3,
-   147
-  ],
-  [
-   "StraitTrafficFX#strait_traffic",
-   3.3,
-   147
-  ],
-  [
-   "GulfExitFX#gulf_exit",
-   7.45,
-   263
-  ],
-  [
-   "GulfExitFX#gulf_exit",
-   7.45,
-   263
-  ],
-  [
-   "GulfExitFX#gulf_exit",
-   7.45,
-   268
-  ],
-  [
-   "GulfExitFX#gulf_exit",
-   7.45,
-   268
-  ],
-  [
-   "GulfExitFX#gulf_exit",
-   7.45,
-   158
-  ],
-  [
-   "GulfExitFX#gulf_exit",
-   7.45,
-   158
-  ],
-  [
-   "ConvoyFX#convoy",
-   15.26,
-   258
-  ],
-  [
-   "ConvoyFX#convoy",
-   15.26,
-   258
-  ],
-  [
-   "ConvoyFX#convoy",
-   15.26,
-   258
-  ],
-  [
-   "ConvoyFX#convoy",
-   15.26,
-   258
-  ],
-  [
-   "ConvoyFX#convoy",
-   15.26,
-   258
-  ],
-  [
-   "ConvoyFX#convoy",
-   15.26,
-   258
-  ],
-  [
-   "ConvoyFX#convoy",
-   15.26,
-   258
-  ],
-  [
-   "ConvoyFX#convoy",
-   15.26,
-   258
-  ],
-  [
-   "ConvoyFX#convoy",
-   15.26,
-   258
-  ],
-  [
-   "ConvoyFX#convoy",
-   15.26,
-   258
-  ],
-  [
-   "LaneTrafficFX#lane_traffic",
-   19.18,
-   206
-  ]
- ],
+ "rider_speed": [],
  "staging": {
   "shots": [
    [
@@ -312,8 +225,9 @@
   ],
   "warnings": [],
   "compared": [
+   "kourou-rocket",
    "diomede-islands-fc",
-   "kourou-rocket"
+   "panama-drought-fc"
   ]
  },
  "vo_noun_match": [
@@ -550,7 +464,8 @@
   "v2": {
    "preset": "map_reveal",
    "gates": []
-  }
+  },
+  "mp4_frame0_embedded": true
  },
  "spec": "/workspace/next6/eng_test/country/hormuz-chokepoint/ggt/episode.json",
  "font_floor": {
@@ -563,13 +478,16 @@
   "fc_actors",
   "fc_arctic",
   "fc_assets",
+  "fc_capgate",
   "fc_factcheck",
   "fc_geo",
   "fc_hero",
+  "fc_landleak",
   "fc_post",
   "fc_render",
   "fc_seamatch",
   "fc_spec",
+  "fc_truefleet",
   "ggt_cinema_skills",
   "ggt_fx",
   "ggt_sprites",
@@ -601,11 +519,11 @@
  "semantics": {
   "declared": 14,
   "kinds": {
-   "number": 5,
    "badge": 0,
    "graphic": 0,
-   "prop": 0,
-   "label": 9
+   "number": 5,
+   "label": 9,
+   "prop": 0
   }
  },
  "stills": {
@@ -623,17 +541,17 @@
   ],
   "map_sat": [
    0.294,
-   0.408,
-   0.396,
+   0.769,
+   0.427,
    0.388,
-   0.714,
-   0.4,
+   0.722,
+   0.435,
    0.373,
    0.376,
    0.412,
-   0.376
+   0.38
   ],
-  "sat_median": 0.392,
+  "sat_median": 0.4,
   "loop_still_mad": 0.0,
   "sheet": "/workspace/next6/eng_test/country/hormuz-chokepoint/ggt/qc/preflight_stills.jpg",
   "sheet_12up": "/workspace/next6/eng_test/country/hormuz-chokepoint/ggt/qc/hormuz-chokepoint_42s_sheet.jpg",
@@ -651,6 +569,86 @@
    38.32,
    42.38
   ]
+ },
+ "land_sea_leak": {
+  "samples": 5,
+  "worst": [
+   {
+    "t": 37.2,
+    "actor": "SeaSurfaceFX#sea_end",
+    "frac": 2e-05,
+    "blob": 18,
+    "land_px": 788596
+   },
+   {
+    "t": 0.2,
+    "actor": "SeaSurfaceFX#sea_ship1",
+    "frac": 0.0,
+    "blob": 0,
+    "land_px": 757382
+   },
+   {
+    "t": 3.2,
+    "actor": "SeaSurfaceFX#sea_ship1",
+    "frac": 0.0,
+    "blob": 0,
+    "land_px": 125133
+   },
+   {
+    "t": 38.2,
+    "actor": "SeaSurfaceFX#sea_end",
+    "frac": 0.0,
+    "blob": 0,
+    "land_px": 739574
+   },
+   {
+    "t": 39.2,
+    "actor": "SeaSurfaceFX#sea_end",
+    "frac": 0.0,
+    "blob": 0,
+    "land_px": 759862
+   }
+  ],
+  "tint": [
+   {
+    "layer": "hormuz10_hr",
+    "land_shift": 0.0
+   },
+   {
+    "layer": "hormuz11_hr",
+    "land_shift": 0.0
+   },
+   {
+    "layer": "hormuz8_hr",
+    "land_shift": 0.0
+   },
+   {
+    "layer": "mideast6",
+    "land_shift": 0.0
+   },
+   {
+    "layer": "arabia5_hr",
+    "land_shift": 0.0
+   },
+   {
+    "layer": "world4",
+    "land_shift": 0.0
+   }
+  ]
+ },
+ "caption_occlusion": {
+  "samples_failing": 0,
+  "shorts_zone": [
+   90,
+   1220,
+   990,
+   1500
+  ],
+  "first": []
+ },
+ "mixed_scale_ships": {
+  "samples_failing": 0,
+  "first": []
  },
  "lessons": {
   "enforced": [
@@ -679,7 +677,10 @@
    "L031:factcheck",
    "L032:staging-repeat",
    "L033:safe-area-clip",
-   "L034:thumb-empty"
+   "L034:thumb-empty",
+   "L039:land-sea-leak",
+   "L041:caption-occlusion",
+   "L042:mixed-scale-ships"
   ],
   "review_or_actor": [
    "L013:actor:fc_actors.HeroShipFX/HeroLaunchFX/SpeedPinsFX/HurricaneBeltFX/SeaSurfaceFX",
@@ -694,9 +695,16 @@
    "L030:actor:fc_seamatch",
    "L035:review:closeup-quality",
    "L036:review:audit-all-beats",
-   "L037:actor:fc_render"
+   "L037:actor:fc_render",
+   "L038:review:closeups",
+   "L040:actor:fc_truefleet"
   ],
   "missing_gate": []
  },
- "fails": []
+ "fails": [
+  "[living-motion] actor(s) sit static/frozen during hold: ['Tanker1FX#tanker1 (diff1=0.000, diff2=0.000)', 'Tanker2FX#tanker2 (diff1=0.000, diff2=0.000)']",
+  "[camera-smooth] [camera-smooth] 4: ['zoom 5.23/s @ 0.9s (> 2.6)', 'pan 2.6 W/s @ 16.0s (> 1.5)', 'zoom snap 12.55/s^2 @ 2.2s (> 7.0)', 'pan snap 6.16 W/s^2 @ 15.4s (> 4.0)'] (lesson t686u)",
+  "[camera] 2 frames show a visible rectangular plate edge inside the 9:16 viewport, e.g. [('hormuz11_hr', 15.9), ('hormuz11_hr', 15.93)] (lesson ad)",
+  "[land-only] [land-only] 2 s window from 3.5 s is 76% land with only 0.6% moving graphics - frame the sea / a moving hero (lesson L011)"
+ ]
 }

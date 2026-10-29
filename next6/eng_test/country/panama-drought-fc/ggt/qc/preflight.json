@@ -8,27 +8,60 @@
   "words": 105
  },
  "camera": {
-  "longest_still_s": 7.9,
-  "still_end_t": 12.93,
-  "moving_frac": 0.408,
-  "closest_km": 2.55,
+  "longest_still_s": 6.73,
+  "still_end_t": 13.0,
+  "moving_frac": 0.493,
+  "closest_km": 1.0,
   "widest_km": 112.0,
-  "max_zoom_v": 2.4,
+  "max_zoom_v": 2.54,
   "loop_view_diff": [
    0.0,
    0.0,
    0.0
   ],
-  "layer_gaps": 0,
-  "gap_t": [],
+  "layer_gaps": 225,
+  "gap_t": [
+   [
+    "gatunlocks16_hr",
+    1.2
+   ],
+   [
+    "gatunlocks16_hr",
+    1.23
+   ],
+   [
+    "gatunlocks16_hr",
+    1.27
+   ],
+   [
+    "gatunlocks16_hr",
+    1.3
+   ],
+   [
+    "gatunlocks16_hr",
+    1.33
+   ],
+   [
+    "gatunlocks16_hr",
+    1.37
+   ],
+   [
+    "gatunlocks16_hr",
+    1.4
+   ],
+   [
+    "gatunlocks16_hr",
+    1.43
+   ]
+  ],
   "hold_zoom_fails": [],
   "wide_viewport_fails": [],
   "glide_fails": [],
   "smooth": {
-   "max_zoom_v": 2.4,
-   "max_pan_v": 1.34,
-   "max_zoom_a": 3.27,
-   "max_pan_a": 2.63,
+   "max_zoom_v": 2.54,
+   "max_pan_v": 1.41,
+   "max_zoom_a": 4.86,
+   "max_pan_a": 2.24,
    "fails": []
   },
   "cover_ok": [
@@ -63,16 +96,20 @@
  "track": "geo",
  "key_px": {
   "Ship1FX#ship1": 520.0,
+  "Ship1FX#ship1_loop": 520.0,
   "CanalSpineFX#spine1": 400.0,
   "FrenchTrenchFX#french_trench": 400.0,
   "ChagresFX#chagres": 400.0,
   "LockStep1FX#lockstep1": 400.0,
   "LockStep2FX#lockstep2": 400.0,
   "LockStep3FX#lockstep3": 400.0,
+  "LockShipsFX#lock_ships": 400.0,
+  "CanalTrafficFX#canal_traffic": 400.0,
   "CulebraCutFX#culebra": 400.0,
   "FlowAtlFX#flowatlfx": 400.0,
   "FlowPacFX#flowpacfx": 400.0,
   "Ship2FX#ship2": 520.0,
+  "AnchorQueueFX#anchor_queue": 400.0,
   "CanalSpineFX#spine2": 400.0
  },
  "empty_beat": {
@@ -122,128 +159,31 @@
   "Ship1FX#ship1": {
    "kind": "ship",
    "closeup": true,
-   "min_px": 300.0,
-   "max_px": 820,
-   "secs_ok": 2.3
+   "min_px": 250.0,
+   "max_px": 259,
+   "secs_ok": 1.5
+  },
+  "Ship1FX#ship1_loop": {
+   "kind": "ship",
+   "closeup": false
   },
   "Ship2FX#ship2": {
    "kind": "ship",
    "closeup": true,
-   "min_px": 300.0,
-   "max_px": 638,
-   "secs_ok": 2.1
+   "min_px": 250.0,
+   "max_px": 259,
+   "secs_ok": 1.1
   }
  },
  "land_only": {
-  "max_land": 0.82,
+  "max_land": 0.87,
   "min_motion": 0.0,
   "worst": null
  },
  "static_elements": {},
  "safe_area": {},
  "short_pops": {},
- "rider_speed": [
-  [
-   "GatunDamFX#gatun_dam",
-   17.98,
-   182
-  ],
-  [
-   "GatunDamFX#gatun_dam",
-   17.98,
-   182
-  ],
-  [
-   "GatunDamFX#gatun_dam",
-   17.98,
-   182
-  ],
-  [
-   "LockClimbFX#lock_climb",
-   20.9,
-   99
-  ],
-  [
-   "LockClimbFX#lock_climb",
-   20.9,
-   99
-  ],
-  [
-   "ZeroPumpsFX#zero_pumps",
-   29.26,
-   24
-  ],
-  [
-   "ZeroPumpsFX#zero_pumps",
-   29.26,
-   24
-  ],
-  [
-   "ZeroPumpsFX#zero_pumps",
-   29.26,
-   24
-  ],
-  [
-   "AnchorQueueFX#anchor_queue",
-   35.91,
-   0
-  ],
-  [
-   "AnchorQueueFX#anchor_queue",
-   35.91,
-   0
-  ],
-  [
-   "AnchorQueueFX#anchor_queue",
-   35.91,
-   0
-  ],
-  [
-   "AnchorQueueFX#anchor_queue",
-   35.91,
-   0
-  ],
-  [
-   "AnchorQueueFX#anchor_queue",
-   35.91,
-   0
-  ],
-  [
-   "AnchorQueueFX#anchor_queue",
-   35.91,
-   0
-  ],
-  [
-   "AnchorQueueFX#anchor_queue",
-   35.91,
-   0
-  ],
-  [
-   "AnchorQueueFX#anchor_queue",
-   35.91,
-   0
-  ],
-  [
-   "CanalPayoffFX#canal_payoff",
-   38.73,
-   23
-  ],
-  [
-   "CanalPayoffFX#canal_payoff",
-   38.73,
-   23
-  ],
-  [
-   "CanalPayoffFX#canal_payoff",
-   38.73,
-   23
-  ],
-  [
-   "CanalPayoffFX#canal_payoff",
-   38.73,
-   23
-  ]
- ],
+ "rider_speed": [],
  "staging": {
   "shots": [
    [
@@ -261,9 +201,9 @@
   ],
   "warnings": [],
   "compared": [
-   "hormuz-chokepoint",
    "kourou-rocket",
-   "diomede-islands-fc"
+   "diomede-islands-fc",
+   "hormuz-chokepoint"
   ]
  },
  "vo_noun_match": [
@@ -288,7 +228,8 @@
    "ships",
    "ship",
    [
-    "LockClimbFX#lock_climb"
+    "LockShipsFX#lock_ships",
+    "CanalTrafficFX#canal_traffic"
    ]
   ],
   [
@@ -296,7 +237,8 @@
    "ship",
    "ship",
    [
-    "ZeroPumpsFX#zero_pumps"
+    "LockShipsFX#lock_ships",
+    "CanalTrafficFX#canal_traffic"
    ]
   ],
   [
@@ -304,8 +246,8 @@
    "ships",
    "ship",
    [
-    "Ship2FX#ship2",
-    "AnchorQueueFX#anchor_queue"
+    "CanalTrafficFX#canal_traffic",
+    "Ship2FX#ship2"
    ]
   ],
   [
@@ -313,7 +255,7 @@
    "ship",
    "ship",
    [
-    "CanalPayoffFX#canal_payoff"
+    "CanalTrafficFX#canal_traffic"
    ]
   ]
  ],
@@ -361,7 +303,8 @@
   "v2": {
    "preset": "closeup",
    "gates": []
-  }
+  },
+  "mp4_frame0_embedded": true
  },
  "spec": "/workspace/next6/eng_test/country/panama-drought-fc/ggt/episode.json",
  "font_floor": {
@@ -374,6 +317,7 @@
   "fc_actors",
   "fc_arctic",
   "fc_assets",
+  "fc_capgate",
   "fc_factcheck",
   "fc_geo",
   "fc_hero",
@@ -382,6 +326,7 @@
   "fc_render",
   "fc_seamatch",
   "fc_spec",
+  "fc_truefleet",
   "ggt_cinema_skills",
   "ggt_fx",
   "ggt_sprites",
@@ -411,39 +356,39 @@
  "semantics": {
   "declared": 9,
   "kinds": {
-   "label": 3,
-   "prop": 0,
-   "number": 6,
    "graphic": 0,
-   "badge": 0
+   "prop": 0,
+   "label": 3,
+   "badge": 0,
+   "number": 6
   }
  },
  "stills": {
   "times": [
    0.0,
-   1.7,
-   9.26,
+   1.45,
+   9.46,
    15.15,
    15.94,
    16.52,
    23.77,
-   27.69,
-   34.18,
+   26.99,
+   34.23,
    42.73
   ],
   "map_sat": [
-   1.0,
-   0.675,
-   0.667,
-   0.745,
-   0.702,
-   0.647,
-   0.569,
-   0.573,
-   0.639,
-   0.557
+   0.867,
+   0.612,
+   0.651,
+   0.737,
+   0.706,
+   0.706,
+   0.631,
+   0.608,
+   0.612,
+   0.678
   ],
-  "sat_median": 0.657,
+  "sat_median": 0.665,
   "loop_still_mad": 0.0,
   "sheet": "/workspace/next6/eng_test/country/panama-drought-fc/ggt/qc/preflight_stills.jpg",
   "sheet_12up": "/workspace/next6/eng_test/country/panama-drought-fc/ggt/qc/panama-drought-fc_42s_sheet.jpg",
@@ -463,45 +408,59 @@
   ]
  },
  "land_sea_leak": {
-  "samples": 12,
+  "samples": 6,
   "worst": [
    {
     "t": 0.2,
     "actor": "SeaSurfaceFX#sea_ship1",
     "frac": 0.0,
     "blob": 0,
-    "land_px": 585387
+    "land_px": 11829
    },
    {
-    "t": 1.2,
+    "t": 5.2,
     "actor": "SeaSurfaceFX#sea_ship1",
     "frac": 0.0,
     "blob": 0,
-    "land_px": 182110
+    "land_px": 483087
    },
    {
-    "t": 2.2,
+    "t": 6.2,
     "actor": "SeaSurfaceFX#sea_ship1",
     "frac": 0.0,
     "blob": 0,
-    "land_px": 32636
+    "land_px": 796732
    },
    {
-    "t": 3.2,
-    "actor": "SeaSurfaceFX#sea_ship1",
+    "t": 31.2,
+    "actor": "SeaSurfaceFX#sea_ship2",
     "frac": 0.0,
     "blob": 0,
-    "land_px": 2100
+    "land_px": 5468
    },
    {
-    "t": 4.2,
-    "actor": "SeaSurfaceFX#sea_ship1",
+    "t": 37.2,
+    "actor": "SeaSurfaceFX#sea_ship2",
     "frac": 0.0,
-    "blob": 0,
-    "land_px": 430764
+    "blob": 1,
+    "land_px": 370356
    }
   ],
   "tint": []
+ },
+ "caption_occlusion": {
+  "samples_failing": 0,
+  "shorts_zone": [
+   90,
+   1220,
+   990,
+   1500
+  ],
+  "first": []
+ },
+ "mixed_scale_ships": {
+  "samples_failing": 0,
+  "first": []
  },
  "lessons": {
   "enforced": [
@@ -531,7 +490,9 @@
    "L032:staging-repeat",
    "L033:safe-area-clip",
    "L034:thumb-empty",
-   "L039:land-sea-leak"
+   "L039:land-sea-leak",
+   "L041:caption-occlusion",
+   "L042:mixed-scale-ships"
   ],
   "review_or_actor": [
    "L013:actor:fc_actors.HeroShipFX/HeroLaunchFX/SpeedPinsFX/HurricaneBeltFX/SeaSurfaceFX",
@@ -547,7 +508,8 @@
    "L035:review:closeup-quality",
    "L036:review:audit-all-beats",
    "L037:actor:fc_render",
-   "L038:review:closeups"
+   "L038:review:closeups",
+   "L040:actor:fc_truefleet"
   ],
   "missing_gate": []
  },

@@ -1,6 +1,6 @@
 {
  "slug": "hormuz-chokepoint",
- "version": "v1.0: photoreal VLCC tanker hero (new hero_lib tanker_vlcc_photoreal_3d) + photo wake/sea, TSS lanes, Gulf exporters, bypass pipelines",
+ "version": "v1.0: photoreal VLCC tanker hero (new hero_lib tanker_vlcc_photoreal_3d) + photo wake/sea, TSS lanes, Gulf exporters, bypass pipelines | t701u/t702u local: no hero+traffic co-presence, uniform zoom-scaled traffic, no rider glow, caption-band fade (hz_local.py)",
  "track": "geo",
  "country": "IRN",
  "direct_open": true,
@@ -822,16 +822,7 @@
     "tag": "tanker1",
     "t0": 0.0,
     "t1": 3.6,
-    "k": [
-     [
-      1.8,
-      40.0
-     ],
-     [
-      2.6,
-      36.0
-     ]
-    ],
+    "k": 1.0,
     "rin": 1.8,
     "rout": 1.5,
     "off": [
@@ -851,16 +842,7 @@
     "tag": "tanker2",
     "t0": "b:L03-1.0",
     "t1": "w:L04:9+0.7",
-    "k": [
-     [
-      "a:L04+0.6",
-      32.0
-     ],
-     [
-      "w:L04:7",
-      30.0
-     ]
-    ],
+    "k": 1.0,
     "rin": 1.8,
     "rout": 1.5,
     "off": [
@@ -922,7 +904,7 @@
    "t1": 3.9,
    "kw": {
     "tag": "sea_ship1",
-    "tile_km": 22.0,
+    "tile_km": 0.5,
     "a": 0.95,
     "photo": "ocean_photo_flat.jpg",
     "glint": {
@@ -966,19 +948,23 @@
       0.3
      ],
      [
-      3.0,
-      0.36
-     ],
-     [
-      5.2,
-      0.78
+      60.0,
+      0.3042170409162062
      ]
     ],
     "size": {
-     "close_px": 900.0,
-     "k_close": 30.0,
-     "wide_px": 110.0,
-     "k_wide": 600.0
+     "close_px": 2376.0,
+     "k_close": 0.15,
+     "wide_px": 0.8909999999999999,
+     "k_wide": 400.0,
+     "true_m": 330.0
+    },
+    "wake_photo": {
+     "file": "wake_photoreal_matte.png",
+     "length": 2.9,
+     "flow": 0.55,
+     "boil": 0.018,
+     "trail": 4.0
     }
    },
    "shows": [
@@ -986,7 +972,10 @@
     "ship",
     "oil"
    ],
-   "as": "Tanker1FX"
+   "as": "Tanker1FX",
+   "class_attrs": {
+    "hero_min": 250.0
+   }
   },
   {
    "beat": "L01",
@@ -1101,51 +1090,23 @@
    "class_attrs": {
     "phenomenon": true
    },
-   "t0": 3.3,
+   "t0": "b:L01+0.05",
    "t1": "a:L02+1.8",
    "kw": {
-    "routes": [],
-    "riders": [
+    "routes": [
      {
       "spline": "@LANE_IN",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 120,
-      "dur": 13.0,
-      "delay": -3.0,
-      "glow": [
+      "col": [
        45,
        245,
        175
       ],
-      "loop": true
-     },
-     {
-      "spline": "@LANE_IN",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 120,
-      "dur": 13.0,
-      "delay": -7.3,
-      "glow": [
-       45,
-       245,
-       175
-      ],
-      "loop": true
-     },
-     {
-      "spline": "@LANE_IN",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 120,
-      "dur": 13.0,
-      "delay": -11.6,
-      "glow": [
-       45,
-       245,
-       175
-      ],
-      "loop": true
+      "core": 5.0,
+      "glow": 18.0,
+      "dur": 1.2
      }
     ],
+    "riders": [],
     "tag": "strait_traffic",
     "screen_px": 400.0
    },
@@ -1267,86 +1228,7 @@
       "delay": 0.3
      }
     ],
-    "riders": [
-     {
-      "spline": "@R_TANURA",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 130,
-      "dur": 10.0,
-      "delay": -2.0,
-      "glow": [
-       45,
-       245,
-       175
-      ],
-      "loop": true
-     },
-     {
-      "spline": "@R_TANURA",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 130,
-      "dur": 10.0,
-      "delay": -7.0,
-      "glow": [
-       45,
-       245,
-       175
-      ],
-      "loop": true
-     },
-     {
-      "spline": "@R_KUWAIT",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 130,
-      "dur": 10.0,
-      "delay": -4.0,
-      "glow": [
-       45,
-       245,
-       175
-      ],
-      "loop": true
-     },
-     {
-      "spline": "@R_KUWAIT",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 130,
-      "dur": 10.0,
-      "delay": -9.0,
-      "glow": [
-       45,
-       245,
-       175
-      ],
-      "loop": true
-     },
-     {
-      "spline": "@R_QATAR",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 130,
-      "dur": 10.0,
-      "delay": -3.0,
-      "glow": [
-       45,
-       245,
-       175
-      ],
-      "loop": true
-     },
-     {
-      "spline": "@R_QATAR",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 130,
-      "dur": 10.0,
-      "delay": -8.0,
-      "glow": [
-       45,
-       245,
-       175
-      ],
-      "loop": true
-     }
-    ],
+    "riders": [],
     "screen_px": 400.0,
     "tag": "gulf_exit",
     "label": {
@@ -1391,7 +1273,7 @@
     "phenomenon": true
    },
    "t0": "b:L02-0.1",
-   "t1": "b:L03-0.9",
+   "t1": "b:L03-1.2",
    "kw": {
     "routes": [
      {
@@ -1406,138 +1288,7 @@
       "dur": 0.8
      }
     ],
-    "riders": [
-     {
-      "spline": "@R_TANURA",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 110,
-      "dur": 13.0,
-      "delay": -12.7,
-      "glow": [
-       45,
-       245,
-       175
-      ],
-      "loop": true
-     },
-     {
-      "spline": "@R_TANURA",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 110,
-      "dur": 13.0,
-      "delay": -11.399999999999999,
-      "glow": [
-       45,
-       245,
-       175
-      ],
-      "loop": true
-     },
-     {
-      "spline": "@R_TANURA",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 110,
-      "dur": 13.0,
-      "delay": -10.1,
-      "glow": [
-       45,
-       245,
-       175
-      ],
-      "loop": true
-     },
-     {
-      "spline": "@R_TANURA",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 110,
-      "dur": 13.0,
-      "delay": -8.799999999999999,
-      "glow": [
-       45,
-       245,
-       175
-      ],
-      "loop": true
-     },
-     {
-      "spline": "@R_TANURA",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 110,
-      "dur": 13.0,
-      "delay": -7.5,
-      "glow": [
-       45,
-       245,
-       175
-      ],
-      "loop": true
-     },
-     {
-      "spline": "@R_TANURA",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 110,
-      "dur": 13.0,
-      "delay": -6.2,
-      "glow": [
-       45,
-       245,
-       175
-      ],
-      "loop": true
-     },
-     {
-      "spline": "@R_TANURA",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 110,
-      "dur": 13.0,
-      "delay": -4.8999999999999995,
-      "glow": [
-       45,
-       245,
-       175
-      ],
-      "loop": true
-     },
-     {
-      "spline": "@R_TANURA",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 110,
-      "dur": 13.0,
-      "delay": -3.6000000000000005,
-      "glow": [
-       45,
-       245,
-       175
-      ],
-      "loop": true
-     },
-     {
-      "spline": "@R_TANURA",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 110,
-      "dur": 13.0,
-      "delay": -2.3,
-      "glow": [
-       45,
-       245,
-       175
-      ],
-      "loop": true
-     },
-     {
-      "spline": "@R_TANURA",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 110,
-      "dur": 13.0,
-      "delay": -0.9999999999999989,
-      "glow": [
-       45,
-       245,
-       175
-      ],
-      "loop": true
-     }
-    ],
+    "riders": [],
     "tag": "convoy",
     "screen_px": 400.0
    },
@@ -1632,7 +1383,7 @@
    "t1": "w:L04:9+0.9",
    "kw": {
     "tag": "sea_ship2",
-    "tile_km": 22.0,
+    "tile_km": 0.5,
     "a": 0.95,
     "photo": "ocean_photo_flat.jpg",
     "glint": {
@@ -1677,19 +1428,23 @@
       0.18
      ],
      [
-      3.2,
-      0.26
-     ],
-     [
-      9.0,
-      0.75
+      60.0,
+      0.1851545199098029
      ]
     ],
     "size": {
-     "close_px": 900.0,
-     "k_close": 30.0,
-     "wide_px": 110.0,
-     "k_wide": 600.0
+     "close_px": 2376.0,
+     "k_close": 0.15,
+     "wide_px": 0.8909999999999999,
+     "k_wide": 400.0,
+     "true_m": 330.0
+    },
+    "wake_photo": {
+     "file": "wake_photoreal_matte.png",
+     "length": 2.9,
+     "flow": 0.55,
+     "boil": 0.018,
+     "trail": 4.0
     }
    },
    "shows": [
@@ -1697,7 +1452,10 @@
     "ship",
     "strait"
    ],
-   "as": "Tanker2FX"
+   "as": "Tanker2FX",
+   "class_attrs": {
+    "hero_min": 250.0
+   }
   },
   {
    "beat": "L04",
@@ -1811,34 +1569,7 @@
    "t1": "b:L05+0.05",
    "kw": {
     "routes": [],
-    "riders": [
-     {
-      "spline": "@LANE_OUT",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 120,
-      "dur": 18.0,
-      "delay": -6.0,
-      "glow": [
-       255,
-       214,
-       45
-      ],
-      "loop": true
-     },
-     {
-      "spline": "@LANE_IN",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 120,
-      "dur": 18.0,
-      "delay": -11.0,
-      "glow": [
-       45,
-       245,
-       175
-      ],
-      "loop": true
-     }
-    ],
+    "riders": [],
     "tag": "lane_traffic",
     "label": {
      "text": "2 LANES, 3 KM EACH",
@@ -2241,47 +1972,7 @@
       "delay": 0.5
      }
     ],
-    "riders": [
-     {
-      "spline": "@R_KUWAIT",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 120,
-      "dur": 9.0,
-      "delay": -2.0,
-      "glow": [
-       255,
-       120,
-       90
-      ],
-      "loop": true
-     },
-     {
-      "spline": "@R_BASRA",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 120,
-      "dur": 9.0,
-      "delay": -4.5,
-      "glow": [
-       255,
-       120,
-       90
-      ],
-      "loop": true
-     },
-     {
-      "spline": "@R_QATAR",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 120,
-      "dur": 9.0,
-      "delay": -7.0,
-      "glow": [
-       255,
-       120,
-       90
-      ],
-      "loop": true
-     }
-    ],
+    "riders": [],
     "nodes": [
      {
       "at": "@QUOIN",
@@ -2527,34 +2218,7 @@
       "r": 70
      }
     ],
-    "riders": [
-     {
-      "spline": "@YANBU_OUT",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 120,
-      "dur": 7.0,
-      "delay": 0.4,
-      "glow": [
-       255,
-       214,
-       45
-      ],
-      "loop": true
-     },
-     {
-      "spline": "@FUJ_OUT",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 120,
-      "dur": 6.0,
-      "delay": 0.9,
-      "glow": [
-       45,
-       245,
-       175
-      ],
-      "loop": true
-     }
-    ],
+    "riders": [],
     "tag": "bypass_ports",
     "label": {
      "text": "BYPASS PIPELINES",
@@ -2750,86 +2414,7 @@
       "delay": 0.3
      }
     ],
-    "riders": [
-     {
-      "spline": "@LANE_OUT",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 130,
-      "dur": 14.0,
-      "delay": -1.5,
-      "glow": [
-       255,
-       214,
-       45
-      ],
-      "loop": true
-     },
-     {
-      "spline": "@LANE_OUT",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 130,
-      "dur": 14.0,
-      "delay": -6.1,
-      "glow": [
-       255,
-       214,
-       45
-      ],
-      "loop": true
-     },
-     {
-      "spline": "@LANE_OUT",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 130,
-      "dur": 14.0,
-      "delay": -10.7,
-      "glow": [
-       255,
-       214,
-       45
-      ],
-      "loop": true
-     },
-     {
-      "spline": "@LANE_IN",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 130,
-      "dur": 14.0,
-      "delay": -3.8,
-      "glow": [
-       45,
-       245,
-       175
-      ],
-      "loop": true
-     },
-     {
-      "spline": "@LANE_IN",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 130,
-      "dur": 14.0,
-      "delay": -8.399999999999999,
-      "glow": [
-       45,
-       245,
-       175
-      ],
-      "loop": true
-     },
-     {
-      "spline": "@LANE_IN",
-      "file": "tanker_vlcc_photoreal_3d.png",
-      "px": 130,
-      "dur": 14.0,
-      "delay": -13.0,
-      "glow": [
-       45,
-       245,
-       175
-      ],
-      "loop": true
-     }
-    ],
+    "riders": [],
     "tag": "strait_traffic2",
     "screen_px": 400.0
    },
@@ -2894,6 +2479,126 @@
     "oil"
    ],
    "as": "HormuzPayoffFX"
+  },
+  {
+   "beat": "L01",
+   "type": "TrueFleetFX",
+   "t0": "b:L01+0.05",
+   "t1": "a:L02+1.8",
+   "kw": {
+    "ships": [
+     {
+      "route": "@LANE_IN",
+      "speed": 7.0,
+      "s0": 60808.3,
+      "length_m": 330.0,
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "wake_a": 0.9
+     },
+     {
+      "route": "@LANE_IN",
+      "speed": 7.0,
+      "s0": 147966.9,
+      "length_m": 330.0,
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "wake_a": 0.9
+     },
+     {
+      "route": "@LANE_IN",
+      "speed": 7.0,
+      "s0": 235125.5,
+      "length_m": 330.0,
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "wake_a": 0.9
+     }
+    ],
+    "tag": "strait_traffic_fleet",
+    "key": false,
+    "screen_px": 400.0,
+    "wake_photo": {
+     "file": "wake_photoreal_matte.png",
+     "length": 2.9,
+     "flow": 0.55,
+     "boil": 0.018,
+     "trail": 3.5
+    }
+   },
+   "shows": [
+    "ship"
+   ],
+   "as": "StraitTrafficFleetFX"
+  },
+  {
+   "beat": "L08",
+   "type": "TrueFleetFX",
+   "t0": "a:L08+0.3",
+   "t1": "TOT+0.5",
+   "kw": {
+    "ships": [
+     {
+      "route": "@LANE_OUT",
+      "speed": 7.0,
+      "s0": 27950.2,
+      "length_m": 330.0,
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "wake_a": 0.9
+     },
+     {
+      "route": "@LANE_OUT",
+      "speed": 7.0,
+      "s0": 113664.2,
+      "length_m": 330.0,
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "wake_a": 0.9
+     },
+     {
+      "route": "@LANE_OUT",
+      "speed": 7.0,
+      "s0": 199378.2,
+      "length_m": 330.0,
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "wake_a": 0.9
+     },
+     {
+      "route": "@LANE_IN",
+      "speed": 7.0,
+      "s0": 71522.2,
+      "length_m": 330.0,
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "wake_a": 0.9
+     },
+     {
+      "route": "@LANE_IN",
+      "speed": 7.0,
+      "s0": 158101.6,
+      "length_m": 330.0,
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "wake_a": 0.9
+     },
+     {
+      "route": "@LANE_IN",
+      "speed": 7.0,
+      "s0": 244681.1,
+      "length_m": 330.0,
+      "file": "tanker_vlcc_photoreal_3d.png",
+      "wake_a": 0.9
+     }
+    ],
+    "tag": "strait_traffic2_fleet",
+    "key": false,
+    "screen_px": 400.0,
+    "wake_photo": {
+     "file": "wake_photoreal_matte.png",
+     "length": 2.9,
+     "flow": 0.55,
+     "boil": 0.018,
+     "trail": 3.5
+    }
+   },
+   "shows": [
+    "ship"
+   ],
+   "as": "StraitTraffic2FleetFX"
   }
  ],
  "qc_closeups": {
