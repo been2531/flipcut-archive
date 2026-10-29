@@ -17,6 +17,7 @@ frames/
 frames_*/
 tts/*
 !**/ggt/tts/*.json
+!**/ggt/tts/L*_c.wav
 .fc_cache/
 _lcache/
 parts/

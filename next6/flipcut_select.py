@@ -41,7 +41,8 @@ def main(out_dir):
             rel_dp = os.path.relpath(dp, BASE)
             keep = []
             for d in dns:
-                if d == "tts" and rel_dp.endswith("/ggt"): keep.append(d); continue   # episode tts: words/takes json only (timing source of truth)
+                if d == "tts" and rel_dp.endswith("/ggt"): keep.append(d); continue
+                if d == "thumbs" and rel_dp.endswith("geo_template"): keep.append(d); continue   # thumbnail composer code (fc_post thumb stage)   # episode tts: words/takes json only (timing source of truth)
                 if d in SKIP_DIRS or SKIP_DIR_RE.match(d): continue
                 if rel_dp.endswith("voices") and d == "raw": continue
                 if rel_dp.endswith("maps3") and d == "tiles": continue
@@ -54,7 +55,9 @@ def main(out_dir):
                 except OSError: continue
                 if not os.path.isfile(p) or os.path.islink(p): continue
                 e = ext(f); sz = st.st_size
-                if "/ggt/tts" in rel and e != "json": continue
+                if "/ggt/tts" in rel and not (e == "json" or re.match(r"^L\d+[a-z]?_c\.wav$", f)): continue
+                if "/ggt/tts" in rel and e == "wav": ok_voice = sz <= MAX_GIT
+                else: ok_voice = False
                 if e == "mp4":
                     if rel.startswith("xshorts/study/"):
                         refs.append({"path": rel, "size": sz, "source": "third-party X post (downloaded for study)"})
@@ -77,7 +80,7 @@ def main(out_dir):
                     if sz > MAX_IMG_HFWEB or hfweb_bytes + sz > HFWEB_BUDGET: skipped["too_big"].append(rel); continue
                     ok = True; hfweb_bytes += sz
                 elif e in IMG_EXT: ok = sz <= MAX_IMG
-                elif e in AUD_EXT: ok = ("/sfxlib/" in rel) and sz <= MAX_AUDIO
+                elif e in AUD_EXT: ok = (("/sfxlib/" in rel) and sz <= MAX_AUDIO) or ok_voice
                 if not ok:
                     if e in TEXT_EXT and sz > MAX_GIT: skipped["too_big"].append(rel)
                     continue
