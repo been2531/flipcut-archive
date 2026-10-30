@@ -703,7 +703,8 @@ class GlobeEpisode(gt.Episode):
         cv.restore()
         gt.LATE=[]
         try:
-            for a in sorted([a for a in s.actors if a.layer=="map"],key=lambda a:a.z): draw_actor(a,cv,view,t,rl)
+            import fc_keepout as _KO   # t721u text keep-out (shared default)
+            _KO.draw_map_actors(s,cv,view,t,[a for a in s.actors if a.layer=="map"],lambda a,c,v,tt:draw_actor(a,c,v,tt,rl),W,H)
             for f in gt.LATE: f(cv)
         finally: gt.LATE=None
         s._view=view; p,y,z=s.tilt_at(t)

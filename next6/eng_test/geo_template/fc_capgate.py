@@ -214,3 +214,62 @@ def ship_label_overlap(ep, TOT, step=0.2, a_min=0.20, max_px=150):
     if rows:
         fails.append(f"[ship-label-overlap] {rows[0]['t']:.1f}-{rows[-1]['t']:.1f}s ship hull/wake overlaps a pill/label/number (max {max(r['px'] for r in rows)} px) by {sorted(set(s for r in rows for s in r['ships']))} - move/retime the ship or trim its wake")
     return rows, fails
+
+# ---------------------------------------------------------------- [text-occlusion] (t721u 중현 님: "그리고 글자 좀 가리지마 그래픽이든 뭐든")
+# EVERY rendered text element (burned captions, CountryLabels, BigNums, Pills/Badges text, actor pill labels) vs EVERY graphic layer
+# (glows, fills, splines, routes, X stamps, icons/props, flags, photos, ships, wakes, leader arrows of OTHER labels), sampled at EVERY
+# frame (1/30 s) at half resolution.  Text mask = text pixels with alpha >= 0.5 (leader arrows excluded: they point AT things by design;
+# an actor's pill text = its render with the label minus its render without it).  Graphic mask = alpha >= 0.15.  Overlap > px_min
+# half-res pixels (~4x full-res) in any frame -> FAIL.  Only the map plate, sea-surface plates and full-frame grades are exempt.
+TEXT_KIND_TYPES = ("CountryLabel", "BigNum", "Pill", "Label", "SerifText", "YearText", "BigTag", "GStamp", "Tag", "Counter", "Stamp")
+def _alpha_s(acts, view, t, sc, Ws, Hs):
+    sf = skia.Surface(Ws, Hs); c = sf.getCanvas(); c.clear(skia.Color4f(0, 0, 0, 0)); c.scale(sc, sc)
+    for a in sorted(acts, key=lambda a: getattr(a, "z", 0)):
+        try: a.draw(c, view, t)
+        except Exception: pass
+    return sf.makeImageSnapshot().toarray()[..., 3].astype(np.float32) / 255.0
+RAW_A = 0.35; RAW_FRAC = 0.04
+def text_occlusion(ep, TOT, caps=None, fps=30.0, sc=0.5, a_text=0.5, a_gfx=0.15, px_min=12):
+    """every frame, on the SAME composite the renderer uses (fc_keepout): text alpha vs graphics alpha after the keep-out knock-out.
+    With keep-out on this is the safety net (catches screen-layer / bypassing actors); with it off it measures raw occlusion."""
+    import gt, fc_keepout as KO
+    W, H = gt.W, gt.H; rows = []
+    acts = [a for a in ep.actors if getattr(a, "layer", "map") == "map"]
+    n = int(TOT * fps)
+    for i in range(n + 1):
+        t = round(i / fps, 4); view = ep.cam(t)[1]
+        if not (isinstance(view, tuple) and len(view) >= 3): continue
+        live = [a for a in acts if _on(a, t)]
+        if not live: continue
+        ta, ga = KO.keepout_alpha(ep, live, view, t, W, H, sc)
+        tm = ta >= a_text
+        if not tm.any(): continue
+        k = int((tm & (ga >= a_gfx)).sum())
+        # (t721u review) placement: the knock-out only hides; text must also be AUTHORED clear of glows / outlines / fills / ships.
+        # raw (pre-knock-out) graphics under the text's dilated glyph zone > RAW_FRAC of it -> FAIL as well
+        en = KO.ENABLED[0]; KO.ENABLED[0] = False
+        try: _, graw = KO.keepout_alpha(ep, live, view, t, W, H, sc)
+        finally: KO.ENABLED[0] = en
+        rf = float((tm & (graw >= RAW_A)).sum()) / max(1, int(tm.sum()))
+        if rf > RAW_FRAC: k = max(k, px_min + 1); rf_ = rf
+        else: rf_ = None
+        if k > px_min:
+            who = []
+            for a in live:
+                if KO.kind(a) != "gfx": continue
+                _, g1 = KO.keepout_alpha(ep, [a] + [b for b in live if KO.kind(b) == "text"], view, t, W, H, sc)
+                kk = int((tm & (g1 >= a_gfx)).sum())
+                if kk > px_min: who.append((_name(a), kk))
+                elif rf_ is not None:
+                    en = KO.ENABLED[0]; KO.ENABLED[0] = False
+                    try: _, g2 = KO.keepout_alpha(ep, [a] + [b for b in live if KO.kind(b) == "text"], view, t, W, H, sc)
+                    finally: KO.ENABLED[0] = en
+                    f2 = float((tm & (g2 >= RAW_A)).sum()) / max(1, int(tm.sum()))
+                    if f2 > RAW_FRAC / 2: who.append((_name(a) + f" under text {f2:.0%}", int(f2 * 100)))
+            rows.append(dict(t=t, px=k, hits=who or [("(combined)", k)]))
+    runs = []
+    for r in rows:
+        if runs and r["t"] - runs[-1][-1]["t"] <= 1.5 / fps: runs[-1].append(r)
+        else: runs.append([r])
+    fails = [f"[text-occlusion] {rs[0]['t']:.2f}-{rs[-1]['t']:.2f}s graphics cover text: {sorted(set(h[0] for x in rs for h in x['hits']))} (max {max(x['px'] for x in rs)} half-res px)" for rs in runs]
+    return rows, fails

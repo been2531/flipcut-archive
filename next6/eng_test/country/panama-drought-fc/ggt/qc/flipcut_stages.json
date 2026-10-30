@@ -7,49 +7,119 @@
   "note": "7 lines, re-voiced=['L02'], text-drift kept=[]"
  },
  "_last_build": {
-  "total_s": 0.0,
+  "total_s": 530.8,
   "stages": [
    {
-    "stage": "cleanup",
-    "s": 0.04,
+    "stage": "spec",
+    "s": 0.0,
+    "status": "cached"
+   },
+   {
+    "stage": "tts",
+    "s": 0.0,
+    "status": "cached"
+   },
+   {
+    "stage": "maps",
+    "s": 0.0,
+    "status": "cached"
+   },
+   {
+    "stage": "assets",
+    "s": 0.11,
     "status": "ok"
+   },
+   {
+    "stage": "build",
+    "s": 0.0,
+    "status": "ok"
+   },
+   {
+    "stage": "factcheck",
+    "s": 0.0,
+    "status": "ok"
+   },
+   {
+    "stage": "thumb",
+    "s": 0.0,
+    "status": "ok"
+   },
+   {
+    "stage": "preflight",
+    "s": 0.0,
+    "status": "cached"
+   },
+   {
+    "stage": "render",
+    "s": 518.21,
+    "status": "ok"
+   },
+   {
+    "stage": "mix",
+    "s": 4.21,
+    "status": "ok"
+   },
+   {
+    "stage": "qc",
+    "s": 7.34,
+    "status": "ok"
+   },
+   {
+    "stage": "meta",
+    "s": 0.0,
+    "status": "ok"
+   },
+   {
+    "stage": "package",
+    "s": 0.19,
+    "status": "ok"
+   },
+   {
+    "stage": "cleanup",
+    "s": 0.01,
+    "status": "ok"
+   },
+   {
+    "stage": "sync",
+    "s": 0.0,
+    "status": "skipped"
    }
   ],
-  "at": "2026-10-30 08:54:12 KST"
+  "at": "2026-10-30 10:16:15 KST"
  },
  "spec": {
-  "key": "3fb41a1e9c59a2f3ddb9a2c0916450690608d9d1",
+  "key": "3ae2876f8b3a0679dd52144323d2b571d3ac1b1c",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-30 08:47:39 KST",
-  "note": "declarative episode.json (40 actors)"
+  "at": "2026-10-30 09:58:47 KST",
+  "note": "declarative episode.json (41 actors)"
  },
  "maps": {
-  "key": "f42a8ffc6512a4466b936c20457fe45b20956dd7",
+  "key": "afbf11841c04429bf380f38485eee1ea39afc325",
   "ok": true,
-  "seconds": 159.74,
-  "at": "2026-10-30 08:50:19 KST",
-  "note": "5 layers graded+cached"
+  "seconds": 1.62,
+  "at": "2026-10-30 09:58:48 KST",
+  "note": "6 layers graded+cached"
  },
  "assets": {
   "key": "f802affc5fbf76bd4c780f0451055391314f6bac",
   "ok": true,
-  "seconds": 0.1,
-  "at": "2026-10-30 08:50:19 KST",
+  "seconds": 0.11,
+  "at": "2026-10-30 10:07:25 KST",
   "note": "2 assets, missing=[]"
  },
  "build": {
   "key": "83a4ebb2a681e61f601610befc09f625b1b2f21a",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-30 08:50:19 KST",
-  "note": "40 actors, TOT=42.77s, 1284 frames"
+  "at": "2026-10-30 10:07:25 KST",
+  "note": "41 actors, TOT=42.77s, 1284 frames"
  },
  "factcheck": {
   "key": "",
   "ok": true,
-  "seconds": 0.01,
-  "at": "2026-10-30 08:50:19 KST",
+  "seconds": 0.0,
+  "at": "2026-10-30 10:07:25 KST",
   "note": "14 claims {'approx': 3, 'fixed': 1, 'verified': 10}",
   "fails": []
  },
@@ -57,70 +127,70 @@
   "key": "8d7f739cd47f39e2acc2df99320ec21fc2140b80",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-30 08:50:19 KST",
+  "at": "2026-10-30 10:07:25 KST",
   "note": "kept thumb_panama-drought-fc.jpg 508 KB"
  },
  "preflight": {
-  "key": "b304b387985247dcc5d8446fa974396059098ffb",
+  "key": "bc260f2f161dff99d16eb4b2a998be1d7b7906f6",
   "ok": true,
-  "seconds": 119.9,
-  "at": "2026-10-30 08:52:19 KST",
+  "seconds": 263.3,
+  "at": "2026-10-30 10:03:12 KST",
   "note": "PASS (--release)",
   "fails": []
  },
  "render": {
   "key": "",
   "ok": true,
-  "seconds": 67.52,
-  "at": "2026-10-30 08:53:27 KST",
+  "seconds": 518.21,
+  "at": "2026-10-30 10:16:03 KST",
   "note": "11/11 chunks rendered (0 cached), EPJ=3",
   "stats": {
    "chunks": 11,
    "rendered": 11,
    "skipped": 0,
-   "sig_s": 0.04,
+   "sig_s": 0.03,
    "workers": 3,
-   "warm_s": 0.03,
-   "render_s": 66.86,
-   "concat_s": 0.58,
-   "total_s": 67.51,
-   "cache_gb": 0.472,
+   "warm_s": 1.08,
+   "render_s": 515.98,
+   "concat_s": 1.11,
+   "total_s": 518.2,
+   "cache_gb": 0.475,
    "freed_gb": 0.0
   }
  },
  "mix": {
-  "key": "f8e9f7c889f4da51300cfc027705496bc169c83b",
+  "key": "464e23bb05ebaee6f44217f4212e7b70f1deecc3",
   "ok": true,
-  "seconds": 2.53,
-  "at": "2026-10-30 08:53:29 KST",
-  "note": "cache hit; 42.80s, streams=['video', 'audio'], I=-17.0 LUFS"
+  "seconds": 4.21,
+  "at": "2026-10-30 10:16:08 KST",
+  "note": "mixed; 42.80s, streams=['video', 'audio'], I=-17.0 LUFS"
  },
  "qc": {
   "key": "",
   "ok": true,
-  "seconds": 1.69,
-  "at": "2026-10-30 08:53:31 KST",
+  "seconds": 7.34,
+  "at": "2026-10-30 10:16:15 KST",
   "note": "approach_fleet_closeup.jpg, lake_closeup.jpg, locks_closeup.jpg, flow_closeup.jpg, anchorage_ship_closeup.jpg, ending_closeup.jpg + 12-up sheet from preflight"
  },
  "meta": {
   "key": "70902f3d2053ae3d655d54a50d38a693f9a38676",
   "ok": true,
   "seconds": 0.0,
-  "at": "2026-10-30 08:53:31 KST",
+  "at": "2026-10-30 10:16:15 KST",
   "note": "kept; missing=[]; prepared only (no upload)"
  },
  "package": {
   "key": "",
   "ok": true,
-  "seconds": 0.18,
-  "at": "2026-10-30 08:53:31 KST",
+  "seconds": 0.19,
+  "at": "2026-10-30 10:16:15 KST",
   "note": "panama-drought-fc.mp4 panama-drought-fc_qc_12up.jpg"
  },
  "cleanup": {
   "key": "",
   "ok": true,
-  "seconds": 0.04,
-  "at": "2026-10-30 08:54:12 KST",
-  "note": "freed 0 MB; render cache 0.472 GB"
+  "seconds": 0.01,
+  "at": "2026-10-30 10:16:15 KST",
+  "note": "freed 114 MB; render cache 0.475 GB"
  }
 }

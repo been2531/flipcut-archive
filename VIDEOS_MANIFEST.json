@@ -622,7 +622,7 @@
    "source": "third-party X post (downloaded for study)"
   }
  ],
- "updated": "2026-10-30T08:54:46",
+ "updated": "2026-10-30T10:20:19",
  "videos": {
   "next6/eng_test/a1/a1_v1.mp4": {
    "asset": "next6__eng_test__a1__a1_v1.mp4",
@@ -1534,19 +1534,19 @@
   "next6/eng_test/country/panama-drought-fc/ggt/panama-drought-fc.mp4": {
    "asset": "next6__eng_test__country__panama-drought-fc__panama-drought-fc.mp4",
    "dedup_of": "next6/eng_test/country/panama-drought-fc/panama-drought-fc.mp4",
-   "mtime": "2026-10-30T07:50:05",
+   "mtime": "2026-10-30T10:16:07",
    "path": "next6/eng_test/country/panama-drought-fc/ggt/panama-drought-fc.mp4",
-   "sha256": "986ddc61fc7325801fa399e10e235d2d291e53ea4e0dd333764d1ec64061df9f",
-   "size": 121090143,
+   "sha256": "756b45546a4081b2c88c437827c50518626f4eb74293cc12fa6f337335a67477",
+   "size": 98657590,
    "tag": "videos-20261030",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261030/next6__eng_test__country__panama-drought-fc__panama-drought-fc.mp4"
   },
   "next6/eng_test/country/panama-drought-fc/panama-drought-fc.mp4": {
    "asset": "next6__eng_test__country__panama-drought-fc__panama-drought-fc.mp4",
-   "mtime": "2026-10-30T07:50:05",
+   "mtime": "2026-10-30T10:16:07",
    "path": "next6/eng_test/country/panama-drought-fc/panama-drought-fc.mp4",
-   "sha256": "986ddc61fc7325801fa399e10e235d2d291e53ea4e0dd333764d1ec64061df9f",
-   "size": 121090143,
+   "sha256": "756b45546a4081b2c88c437827c50518626f4eb74293cc12fa6f337335a67477",
+   "size": 98657590,
    "tag": "videos-20261030",
    "url": "https://github.com/been2531/flipcut-archive/releases/download/videos-20261030/next6__eng_test__country__panama-drought-fc__panama-drought-fc.mp4"
   },

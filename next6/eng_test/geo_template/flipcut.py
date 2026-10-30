@@ -163,6 +163,11 @@ class Pipeline:
         t = time.time(); ns = s.load_ns(); import fc_render
         os.makedirs(s.B, exist_ok=True); st = fc_render.render_video(ns["ep"], s.B)
         s.done("render", "", time.time() - t, note=f"{st['rendered']}/{st['chunks']} chunks rendered ({st['skipped']} cached), EPJ={st['workers']}", stats=st)
+    def len_ok(s, dur):
+        """(t721u) per-episode length range from episode.json "length" {min,max}; default any Shorts length 10..180 s."""
+        try: L = json.load(open(s.SPEC)).get("length") or {}
+        except Exception: L = {}
+        return float(L.get("min", 10.0)) <= dur <= float(L.get("max", 180.0))
     def st_mix(s):
         """voice + BGM + SFX mix (mixkit2, -17 LUFS) cached by its inputs; then mux."""
         t = time.time(); ns = s.load_ns(); ep = ns["ep"]; B = s.B
@@ -184,7 +189,7 @@ class Pipeline:
         pr = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type", "-of", "json", out], capture_output=True, text=True)
         j = json.loads(pr.stdout); kinds = [x["codec_type"] for x in j["streams"]]; dur = float(j["format"]["duration"])
         mi = json.load(open(f"{B}/mixinfo.json")) if os.path.exists(f"{B}/mixinfo.json") else {}
-        s.done("mix", key, time.time() - t, ok=("audio" in kinds and 41.0 <= dur <= 43.5), note=f"{'cache hit' if hit else 'mixed'}; {dur:.2f}s, streams={kinds}, I={mi.get('I')} LUFS")
+        s.done("mix", key, time.time() - t, ok=("audio" in kinds and s.len_ok(dur)), note=f"{'cache hit' if hit else 'mixed'}; {dur:.2f}s, streams={kinds}, I={mi.get('I')} LUFS")
     def st_qc(s):
         t = time.time(); ns = s.load_ns(); import fc_post
         r = fc_post.closeups(ns)

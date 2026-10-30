@@ -809,6 +809,57 @@
     "in_playlist": true,
     "synthetic_note": "from the videos.update(status) response (videos.list omits it)"
    }
+  },
+  {
+   "ep": "panama-drought-fc",
+   "id": "6GY1aUQXFTU",
+   "version": "v14-t721u-keepout-zoomfit-heading",
+   "url": "https://youtube.com/shorts/6GY1aUQXFTU",
+   "publishAt": "2026-10-31T01:00:00Z",
+   "publishAt_kst": "2026-10-31 10:00 KST",
+   "caption": true,
+   "playlist": "PLPieavUuLBEo",
+   "verify": {
+    "loc_keys": [
+     "ar",
+     "de",
+     "de-DE",
+     "en",
+     "es",
+     "es-US",
+     "fr",
+     "fr-FR",
+     "hi",
+     "id",
+     "it",
+     "ja",
+     "ko",
+     "ms",
+     "nl",
+     "pl",
+     "pt",
+     "pt-BR",
+     "ru",
+     "th",
+     "tr",
+     "uk",
+     "vi",
+     "zh-Hans",
+     "zh-Hant"
+    ],
+    "title_live": "Why Ships Must Climb 26 Meters Over Land to Cross the Panama Canal 🚢",
+    "privacy": "private",
+    "publishAt": "2026-10-31T01:00:00Z",
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false,
+    "synthetic": true,
+    "category": "27",
+    "lang": "en",
+    "audio": "en",
+    "localizations": 25,
+    "in_playlist": true,
+    "synthetic_note": "from the videos.update(status) response (videos.list omits it)"
+   }
   }
  ],
  "slots": {
@@ -828,7 +879,8 @@
   "diomede-islands": "2026-10-30T01:00:00Z",
   "panama-drought": "2026-10-31T01:00:00Z",
   "kourou-rocket": "2026-11-01T01:00:00Z",
-  "hormuz-chokepoint": "2026-11-02T01:00:00Z"
+  "hormuz-chokepoint": "2026-11-02T01:00:00Z",
+  "panama-drought-fc": "2026-10-31T01:00:00Z"
  },
  "proposed": {},
  "replaced": [
@@ -877,6 +929,14 @@
    "new_id": "CW5dvbNdiT4",
    "when": "2026-10-30T02:36:38.698094+09:00",
    "why": "t698u land-sea-leak fix (ocean texture bleeding onto land), user-approved replacement",
+   "old_state": "private, unscheduled (no publishAt), kept (not deleted), still in playlist"
+  },
+  {
+   "ep": "panama-drought-fc",
+   "old_id": "JJVCV45SIWQ",
+   "new_id": "6GY1aUQXFTU",
+   "when": "2026-10-30T10:19:42.109086+09:00",
+   "why": "t721u: user-approved flow + polish (text keep-out, content-fit zoom, heading consistency); replaces 10/31 10:00 KST slot",
    "old_state": "private, unscheduled (no publishAt), kept (not deleted), still in playlist"
   }
  ]

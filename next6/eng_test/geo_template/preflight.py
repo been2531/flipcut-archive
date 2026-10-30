@@ -947,6 +947,7 @@ for _mod_n, _mp in sorted(_scan.items()):
         for _sub in _ast_2d.walk(_top):
             if isinstance(_sub, _ast_2d.Call) and isinstance(_sub.func, _ast_2d.Attribute):
                 _a = _sub.func.attr
+                if _a in _STRICT_BANNED and (_mod_n, _owner) in {("fc_keepout", "keepout_image")}: continue   # invisible keep-out MASK, never drawn as art (t721u)
                 if _a in _STRICT_BANNED:
                     _2d_art_fails.append(f"{_mod_n}.py:{_owner}:L{_sub.lineno}:{_a}")
                 elif _a == "drawPath" and _VEHICLE_NAME.search(_owner) and _mod_n.startswith("fc_"):
@@ -1010,8 +1011,12 @@ if os.path.basename(EPD) not in _LEGACY_FONT_EPS and len(_rect_photos)>_max_phot
 if os.path.basename(EPD) not in _LEGACY_42S_EPS:
     _tlk_d = getattr(E, "TLK", {})
     _dgap = float(_tlk_d.get("default_gap", 0.25))
-    if not (41.0 <= TOT <= 43.5) or _dgap > 0.08:
-        fail("plan", f"[naro-pacing] duration={TOT:.2f}s (must be 41.0..43.5s) or default_gap={_dgap} (must be <= 0.08s) — enforce tight 42s Naro format (lesson av)")
+    # (t721u, 09:28 KST) length is per-episode: episode.json "length": {"min": s, "max": s}; default = any Shorts length (10..180 s)
+    try: _len = json.load(open(f"{HERE}/episode.json")).get("length") or {}
+    except Exception: _len = {}
+    _lmin, _lmax = float(_len.get("min", 10.0)), float(_len.get("max", 180.0)); R["length_range"] = [_lmin, _lmax]
+    if not (_lmin <= TOT <= _lmax) or _dgap > 0.08:
+        fail("plan", f"[naro-pacing] duration={TOT:.2f}s (episode length range {_lmin}..{_lmax}s) or default_gap={_dgap} (must be <= 0.08s) (lesson av, length per-episode since t721u)")
 
 _sub_zone_fails=[]
 _y_lim = 1150.0 if os.path.basename(EPD) in _LEGACY_42S_EPS else 1060.0
@@ -1252,6 +1257,22 @@ try:
     _dm_rows, _dm_f = _CG.duplicate_markers(ep, TOT)
     R["duplicate_markers"] = dict(samples_failing=len(_dm_rows), first=_dm_rows[:6])
     for _m in _dm_f[:8]: fail("duplicate-marker", _m)
+    # [text-occlusion] (t721u "그리고 글자 좀 가리지마 그래픽이든 뭐든") ALL text (captions, labels, numbers, pill text) vs ALL graphics, every frame
+    _to_rows, _to_f = _CG.text_occlusion(ep, TOT, list(getattr(ep, "caps", []) or []), fps=15.0)
+    R["text_occlusion"] = dict(frames_failing=len(_to_rows), first=_to_rows[:6])
+    for _m in _to_f[:15]: fail("text-occlusion", _m)
+    if len(_to_f) > 15: fail("text-occlusion", f"... and {len(_to_f) - 15} more runs")
+    # [zoom-fit] (t721u 09:25 "그래픽, 글자가 다 잘보이도록 카메라 줌인 줌아웃 레벨도 고려해야 하고") content-derived zoom band per sample:
+    # every active text fully in the safe area at readable size, leader arrows land on screen, graphics on-frame and readable (fc_zoomfit)
+    import fc_zoomfit as _ZF
+    _zf_rows, _zf_f = _ZF.audit(ep, TOT)
+    R["zoom_fit"] = dict(samples_failing=len(_zf_rows), first=[list(r) for r in _zf_rows[:8]])
+    for _m in _zf_f[:15]: fail("zoom-fit", _m)
+    # [heading-consistency] (t721u "same size, same direction") every on-screen hull within 15 deg of the frame mean unless spec marks maneuver
+    import fc_heading as _HD
+    _hd_rows, _hd_f = _HD.audit(ep, TOT)
+    R["heading_consistency"] = dict(samples_failing=len(_hd_rows), first=_hd_rows[:6])
+    for _m in _hd_f[:10]: fail("heading-consistency", _m)
     # [ship-label-overlap] (t703u review) ship hulls + wake trails vs pills / labels / big numbers
     _sl_rows, _sl_f = _CG.ship_label_overlap(ep, TOT)
     R["ship_label_overlap"] = dict(samples_failing=len(_sl_rows), first=_sl_rows[:6])

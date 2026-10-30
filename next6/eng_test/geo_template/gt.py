@@ -893,7 +893,8 @@ class Episode(Scene):
         if len(sty)==1: BASE.draw(cv,view,sty[0][0],t)
         else:
             BASE.draw(cv,view,sty[0][0],t); cv.saveLayerAlpha(None,int(255*sty[1][1])); BASE.draw(cv,view,sty[1][0],t); cv.restore()
-        for a in sorted([a for a in s.actors if a.layer=="map"],key=lambda a:a.z): a.draw(cv,view,t)
+        import fc_keepout as _KO   # t721u: text keep-out is the shared default (graphics knocked out under every text element)
+        _KO.draw_map_actors(s,cv,view,t,[a for a in s.actors if a.layer=="map"],lambda a,c,v,tt:a.draw(c,v,tt),W,H)
         s._view=view
         p,y,z=s.tilt_at(t)
         return tilt_compose(surf,p,y,z)
@@ -940,10 +941,29 @@ class Episode(Scene):
         ev+=s.extra
         ev+=[(t0,"sweep",-29) for t0,k,d in s.trans]
         if s.badge_t: ev+=[(s.badge_t,"popb",-27),(s.badge_t+0.05,"spk",-31)]
+        ev+=_auto_entry_sfx(s,ev)
         ev=sorted([e for e in ev if 0<=e[0]<s.TOT-0.05])
         out=[]; last={}
         for t0,n,d in ev:          # thin out: same sound within 0.16 s, any sound within 0.07 s
             if t0-last.get(n,-9)<0.16 or (out and t0-out[-1][0]<0.07): continue
             out.append([round(t0,3),n,d]); last[n]=t0
         return out
+_SFX_SKIP=("Sea","Clarity","Cloud","Fleet","Ship","Traffic","Rain","Haze","Grade")
+def _auto_entry_sfx(ep,ev,win=0.25):
+    """(t721u shared default, reference bar: every element lands with a sound) every text / number / icon / pill / graphic entry that
+    has no SFX within win s gets one: popb for text, numbers, icons and pills, a soft whoosh for glows / fills / routes.
+    Opt out per actor with kw quiet=True or class attr sfx_auto=False."""
+    import fc_keepout as KO
+    have=sorted(e[0] for e in ev); add=[]
+    def near(t): return any(abs(t-h)<win for h in have+[x[0] for x in add])
+    for a in ep.actors:
+        nm=type(a).__name__
+        if KO.kind(a)=="base" or any(k in nm for k in _SFX_SKIP) or getattr(a,"sfx_auto",True) is False or (getattr(a,"kw",{}) or {}).get("quiet"): continue
+        if not hasattr(a,"t0") or a.t0<0.15: continue
+        ents=[(a.t0,"popb" if KO.kind(a)=="text" or "Icon" in nm or "Prop" in nm else "whoosh")]
+        lb=getattr(a,"label",None)
+        if isinstance(lb,dict) and lb.get("text"): ents.append((a.t0+float(lb.get("delay",0.0)),"popb"))
+        for t0,n in ents:
+            if not near(t0): add.append((t0,n,-29 if n=="popb" else -33))
+    return add
 def run(ep): ep.main(sys.argv)
