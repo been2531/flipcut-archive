@@ -14,7 +14,8 @@ Old thumbs: text only at the top, bare map below, tiny hero, same layout every e
         map_reveal    map plate with the giant hero crossing the subject + caliper
   * gates (preflight + this module's check()):  [thumb-repeat] preset used in any of the last 3 episodes -> FAIL;
     [thumb-empty] low-detail area > 35% of the grid crop or bare background (no element) > 55% -> FAIL;
-    [thumb-safe] text/flag/inset bbox outside its safe box -> FAIL.
+    [thumb-safe] text/flag/inset bbox outside its safe box -> FAIL;
+    [thumb-text-occlusion] any element drawn after a text element within fc_keepout.PAD px of its bbox -> FAIL (t721u).
 Layout json (thumb_<slug>_layout.json) records every element bbox with its kind; the gates read it."""
 import os, sys, json, math, numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageFont, ImageChops
@@ -179,7 +180,9 @@ class Thumb:
         if caption:
             d = ImageDraw.Draw(card); bb = d.textbbox((0, 0), caption, font=f_); d.text(((card.width - (bb[2] - bb[0])) / 2 - bb[0], h + 18 + (cap_h - (bb[3] - bb[1])) / 2 - bb[1]), caption, font=f_, fill=(30, 30, 34))
         m = Image.new("L", card.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, card.width - 1, card.height - 1], 16, fill=255); card.putalpha(m)
-        return s._card(card, center, tilt, kind, name or os.path.basename(f))
+        s._card(card, center, tilt, kind, name or os.path.basename(f))
+        if caption and s.el: s.el[-1]["text"] = caption      # caption text inside the card: protected by [thumb-text-occlusion]
+        return s
     def _card(s, card, center, tilt, kind, name):
         rc = card.rotate(-tilt, resample=Image.BICUBIC, expand=True); lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         sh = Image.new("RGBA", rc.size, (0, 0, 0, 0)); sh.putalpha(rc.split()[3].filter(ImageFilter.GaussianBlur(16)).point(lambda v: int(v * 0.6)))
@@ -266,9 +269,28 @@ def check_image(path, L=None, max_low=0.35, max_bare=0.55):
                 g = GRID_SAFE
                 if a < g[0] or b < g[1] or c > g[2] or d > g[3]: fails.append(f"[thumb-safe] {e['kind']} '{e['name']}' {e['bbox']} outside the Shorts grid safe box {g} (>= {EDGE}px from edges, above the view-count bar)")
                 if c > UI_COL[0] and not (d < UI_COL[1] or b > UI_COL[3]): fails.append(f"[thumb-safe] {e['kind']} '{e['name']}' {e['bbox']} in the Shorts action column")
+        fails += text_occlusion(L["elements"])
         if not any(e["kind"] == "proof" for e in L["elements"]): fails.append("[thumb-proof] no visual-proof graphic (caliper / warning glow / glow line)")
         if not any(e["kind"] == "number" for e in L["elements"]): fails.append("[thumb-number] no big number")
     R["fails"] = fails; return R
+TEXT_KINDS = ("headline", "number", "pill", "label")
+def text_occlusion(elements, pad=None):
+    """[thumb-text-occlusion] (t721u rule "글자 좀 가리지마 그래픽이든 뭐든", shared with fc_keepout): layout order = draw order, so any
+    element drawn AFTER a text element (headline / number / pill / label / captioned inset) whose bbox comes within fc_keepout.PAD px
+    of the text bbox covers (or crowds) that text -> FAIL.  Elements drawn before text sit underneath it and are fine; hero plates excluded."""
+    if pad is None:
+        try: import fc_keepout as K; pad = int(K.PAD)
+        except Exception: pad = 10
+    fails = []
+    for i, t in enumerate(elements):
+        if not (t["kind"] in TEXT_KINDS or t.get("text")): continue
+        a, b, c, d = t["bbox"]; a, b, c, d = a - pad, b - pad, c + pad, d + pad
+        for o in elements[i + 1:]:
+            if o["kind"] in ("hero", "bg"): continue
+            p, q, r, u = o["bbox"]
+            if p < c and r > a and q < d and u > b:
+                fails.append(f"[thumb-text-occlusion] {o['kind']} '{o['name']}' {o['bbox']} drawn over / within {pad}px of text {t['kind']} '{t['name']}' {t['bbox']} - move it (keep-out rule t721u)")
+    return fails
 def repeat_check(slug, preset, n=3):
     try: E = [e for e in json.load(open(LOG))["episodes"] if e["episode"] != slug]
     except FileNotFoundError: E = []

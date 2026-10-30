@@ -245,7 +245,7 @@ S["blurs"] = []
 E_ = copy.deepcopy(K["episode"]); E_["extra_sfx"] = [["w:L07:13", "ding", -4]]; E_["globe"] = []; E_.pop("globe_style", None); E_["music"]["seed"] = 33
 S["episode"] = E_
 S["length"] = dict(min=41.0, max=43.5)   # t721u: approved voice track, no re-voicing (length range is per-episode now)
-S["thumb"] = dict(text=["26 M", "CLIMB OVER LAND"], text_small=["LOCK STEP", "82 KM CANAL", "ATLANTIC", "PACIFIC"], hero="real Gatun Locks photo extreme close-up (closeup preset) + lift caliper + 82 km map card",
+S["thumb"] = dict(v2="thumb_v2.json", text=["26 M", "CLIMB OVER LAND"], text_small=["LOCK STEP", "82 KM CANAL", "ATLANTIC", "PACIFIC"], hero="real Gatun Locks photo extreme close-up (closeup preset) + lift caliper + 82 km map card",
                   t=None, label="Panama Canal", why="title: Why Ships Must Climb 26 Meters Over Land to Cross the Panama Canal (t693u thumb v2 closeup)")
 json.dump(S, open("episode.json", "w"), indent=1, ensure_ascii=False)
 print("actors", len(A))

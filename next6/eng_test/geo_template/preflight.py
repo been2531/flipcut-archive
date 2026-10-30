@@ -836,7 +836,7 @@ else:
                     sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),"thumbs")); import thumb2 as _T2
                     _g=_T2.check_image(_tf,_lj)["fails"]+_T2.repeat_check(os.path.basename(EPD),_lj["preset"])
                     R["thumb"]["v2"]=dict(preset=_lj["preset"],gates=_g)
-                    for _x in _g: fail("thumb-repeat" if "repeat" in _x else "thumb-empty" if "empty" in _x else "thumb",f"{_x} (lesson t693u)")   # gates [thumb-empty] [thumb-repeat] (L034)
+                    for _x in _g: fail("thumb-repeat" if "repeat" in _x else "thumb-empty" if "empty" in _x else "thumb-text-occlusion" if "text-occlusion" in _x else "thumb",f"{_x} (lesson t693u)")   # gates [thumb-empty] [thumb-repeat] (L034)
                 elif TH.get("v2"): fail("thumb","THUMB.v2 set but the layout json has no preset - regenerate with --force thumb")
                 for _el in _lj.get("elements",[]):
                     _b=_el["bbox"]

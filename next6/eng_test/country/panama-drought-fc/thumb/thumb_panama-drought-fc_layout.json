@@ -36,9 +36,9 @@
    "kind": "pill",
    "name": "lift_caliper_label",
    "bbox": [
-    620,
+    655,
     1386,
-    919,
+    954,
     1454
    ]
   },
@@ -50,16 +50,17 @@
     1125,
     459,
     1554
-   ]
+   ],
+   "text": "82 KM CANAL"
   },
   {
    "kind": "flag",
    "name": "panama_flag.png",
    "bbox": [
-    761,
-    1423,
-    939,
-    1557
+    482,
+    1381,
+    638,
+    1499
    ]
   },
   {
@@ -126,7 +127,7 @@
      "px": 50,
      "side": 1,
      "label_at": [
-      770,
+      805,
       1420
      ],
      "name": "lift_caliper"
@@ -152,10 +153,10 @@
     {
      "f": "panama_flag.png",
      "center": [
-      850,
-      1490
+      560,
+      1440
      ],
-     "w": 150,
+     "w": 130,
      "tilt": 6
     }
    ],
@@ -192,7 +193,7 @@
   ]
  },
  "gates": {
-  "low_detail": 0.3,
+  "low_detail": 0.303,
   "bare_bg": 0.0,
   "hero_frac": 1.0,
   "fails": []

@@ -503,6 +503,29 @@
     "source_url": null
    },
    "source": "t703u 중현 님 feedback + research1021/PRERENDER_CHECKLIST (s), ggt_channel_study bible #29"
+  },
+  "gatun_locks_photo_real": {
+   "type": "archival_photo",
+   "files": [
+    "../archival/gatun_locks_ship_real.jpg"
+   ],
+   "use": "full-bleed real photo hero (thumb v2 closeup preset): Gatun Locks chambers + ship",
+   "status": "candidate",
+   "id": "gatun_locks_photo_real",
+   "episodes": [
+    "panama-drought-fc"
+   ],
+   "added": "2026-10-30",
+   "source": "Wikimedia Commons File:Panama_Canal_Gatun_Locks_opening.jpg",
+   "license": {
+    "kind": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Panama_Canal_Gatun_Locks_opening.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Panama_Canal_Gatun_Locks_opening.jpg",
+    "attribution": "Stan Shebs",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit_line": "Photo: Stan Shebs, CC BY-SA 3.0 (Wikimedia Commons)",
+    "note": "credit line required in every video description that uses it; manifest: assets/archival/LICENSES.json"
+   }
   }
  }
 }

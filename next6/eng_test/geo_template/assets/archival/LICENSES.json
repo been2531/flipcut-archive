@@ -1,0 +1,365 @@
+{
+ "about": "Archival photo/logo licence manifest (t703u licence rule; 2026-10-30). Only CC0 / public domain / CC BY / CC BY-SA (credit line in the video description) or commercial-use-OK; never NC/ND/unclear. 'unverified' = not yet documented: do not reuse until verified.",
+ "files": {
+  "ariane5_jwst_kourou.jpg": {
+   "status": "unverified",
+   "sha1": "c19abd0f2a6dda092596d095477e2b0674a5218f",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "aws_logo.png": {
+   "status": "unverified",
+   "sha1": "58f331ef88a674a0406970ba8b5285ac5dca5ef6",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "boeing787_real.jpg": {
+   "status": "unverified",
+   "sha1": "016ff33808fffbbc724773355016e71e3453b988",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "burj_khalifa_cutout.png": {
+   "status": "unverified",
+   "sha1": "9972edd85c328dd3024e55eb68bac820ac1298e5",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "burj_khalifa_diagram.png": {
+   "status": "unverified",
+   "sha1": "d381449b2f0f2a5e9102849d93124ba7e81cfae1",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "burj_khalifa_photo.jpg": {
+   "status": "unverified",
+   "sha1": "cd4ee1d7a66d8ea297dfdcb45cff8c839754910d",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "burj_khalifa_real.jpg": {
+   "status": "unverified",
+   "sha1": "25d94ef0aba360e256e752717f993a88c3b9698c",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "cargo_ship_real.jpg": {
+   "status": "unverified",
+   "sha1": "f7a89e211e3b1820a1fd3d8e72fe784cea09138f",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "chernobyl_arch_real.jpg": {
+   "status": "unverified",
+   "sha1": "f5dadedaefeab31fdaedb99b22a28061e7ef537f",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "claude_shannon_1958.jpg": {
+   "status": "verified",
+   "sha1": "e754a78959c382bd4b14ff7364c1e5e40bc43699",
+   "title": "File:Claude_Shannon_1958_MIT_portrait_cropped.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Claude_Shannon_1958_MIT_portrait_cropped.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Claude_Shannon_1958_MIT_portrait_cropped.jpg",
+   "author": "Unknown photographer, MIT Photo Service (MIT Museum GCP-00023018)",
+   "license": "Public domain",
+   "license_url": null,
+   "credit_line": null,
+   "verified": "2026-10-30 exact SHA-1 match on Commons + extmetadata API"
+  },
+  "culebra_cut_1907.jpg": {
+   "status": "unverified",
+   "sha1": "d2b55fded672cff9caf6a145ba0fa3605a9b1bc5",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "dartmouth_hall.jpg": {
+   "status": "unverified",
+   "sha1": "9b162c83f8b4d65275d596006f7fb63112a24d99",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "demis_hassabis.jpg": {
+   "status": "unverified",
+   "sha1": "cf85661b72267bf93274a44c4a3d34afc5a71e87",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "dennys_logo.png": {
+   "status": "unverified",
+   "sha1": "3410812d465e1f10548d8f8bd09bf1ba6f13a005",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "diomede_islands_real.jpg": {
+   "status": "unverified",
+   "sha1": "b1e413fe8153191b613ad207a51b5cf118959f07",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "eiffel_tower_cutout.png": {
+   "status": "unverified",
+   "sha1": "ef6ab96a66bde9a3e3882b1a7df6b0ea2d02cd70",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "elon_musk_spacex.jpg": {
+   "status": "unverified",
+   "sha1": "719d2bef4b1ef00f6f432c3d0d7d37fc35d5c5c1",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "eu_flag.png": {
+   "status": "unverified",
+   "sha1": "075007948700093b13b14b01a2812590e3b02ed3",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "fbi_bomb_evidence.jpg": {
+   "status": "unverified",
+   "sha1": "3a6c7bec844bcff71276065ae65e5e3c590e74a8",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "fbi_reward_poster.jpg": {
+   "status": "unverified",
+   "sha1": "c3b8f95493206767f624b5c23d9f8535fc9a46b1",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "fbi_seal.png": {
+   "status": "unverified",
+   "sha1": "8d5bce2c0756161aa9156bbff2a4a0dd9a888a2a",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "france_flag.png": {
+   "status": "unverified",
+   "sha1": "1ec6b401ec4fe246f7b81850e18d1d1db2062463",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "gatun_locks_ship_real.jpg": {
+   "status": "verified",
+   "sha1": "644fe7a58c866da184045298c74cabfa34373837",
+   "title": "File:Panama_Canal_Gatun_Locks_opening.jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Panama_Canal_Gatun_Locks_opening.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Panama_Canal_Gatun_Locks_opening.jpg",
+   "author": "Stan Shebs",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "credit_line": "Photo: Stan Shebs, CC BY-SA 3.0 (Wikimedia Commons)",
+   "verified": "2026-10-30 pixel match vs Commons original (downscaled 1000x1361 -> 960x1307; corr 0.99997) + Commons extmetadata API",
+   "episodes": [
+    "panama-drought-fc"
+   ],
+   "note": "ShareAlike: thumbnails/frames derived from it are adaptations -> credit + licence in the video description is required."
+  },
+  "gcans_pillars.jpg": {
+   "status": "unverified",
+   "sha1": "6749eb2d69e34912fa95e34a3bb1bb0f6eb96d37",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "gibraltar_strait_real.jpg": {
+   "status": "unverified",
+   "sha1": "0280765a059d208f97e94590035ed79a9f106eed",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "google_logo.png": {
+   "status": "unverified",
+   "sha1": "acf25fd6214fd9aca7fa6445c44c35badaa7b3a0",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "gpu_die.jpg": {
+   "status": "unverified",
+   "sha1": "a4226a48fd9c9a3be621243124c6f5a85e9be444",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "hormuz_tanker_real.jpg": {
+   "status": "unverified",
+   "sha1": "0d81ee35b03776233a7f08069e5aa2d8f3659392",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "ibm704_1956.jpg": {
+   "status": "unverified",
+   "sha1": "97089662e2ff5a7ea4866f7abba0fa8fc6c40c9c",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "icao_logo.png": {
+   "status": "unverified",
+   "sha1": "6df2752b7cf6f67b3b05a782ef7d54067fc7843a",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "iran_flag.png": {
+   "status": "unverified",
+   "sha1": "9e9cb7333ec87993a964349d28792402fba0c268",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "jensen_huang.jpg": {
+   "status": "unverified",
+   "sha1": "56a55e0ac0c504ff717952e5d7391f74459e9491",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "john_mccarthy.jpg": {
+   "status": "unverified",
+   "sha1": "517ef4604884b7a47dddcdd1f98824e4fd322fb9",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "kaczynski_cabin.jpg": {
+   "status": "unverified",
+   "sha1": "6676bf9f3769e92bec5a9c6759e8503bae124206",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "kaczynski_mugshot.jpg": {
+   "status": "unverified",
+   "sha1": "cee91a1fa1f603913b4e26becccddfa1bdef4c85",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "kansai_jet.jpg": {
+   "status": "unverified",
+   "sha1": "3baaca34b16995e171561fbb638379948dd4623f",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "korea_shelter.jpg": {
+   "status": "unverified",
+   "sha1": "8008aa7375c4a1bc34aae6311ae3163ac58f7196",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "lee_sedol_2016.jpg": {
+   "status": "verified",
+   "sha1": "533db4135bb97361e9cfb19d07519a5e1b9b4eeb",
+   "title": "File:Lee_Se-Dol_-_2016_(cropped).jpg",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Lee_Se-Dol_-_2016_%28cropped%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lee_Se-Dol_-_2016_(cropped).jpg",
+   "author": "LG Electronics",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "credit_line": "Photo: LG Electronics, CC BY 2.0 (Wikimedia Commons)",
+   "verified": "2026-10-30 exact SHA-1 match on Commons + extmetadata API"
+  },
+  "lhasa_airport_real.jpg": {
+   "status": "unverified",
+   "sha1": "e3c82b73e754ee36ead63f9254f38950bb237618",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "little_diomede_village.jpg": {
+   "status": "unverified",
+   "sha1": "c71ec343c1b5a4fd479a280982387a0e4605e515",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "maeslantkering.jpg": {
+   "status": "unverified",
+   "sha1": "465c154f3eff1f31ff3bcab1d396163c83a6ef7a",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "meta_logo.png": {
+   "status": "unverified",
+   "sha1": "9479c537be03386f048ccd08d4e8920e60281cb0",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "morocco_flag.png": {
+   "status": "unverified",
+   "sha1": "97a94a8cd865c6b66127a3da0706af4a38d528f3",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "nuri_launch.jpg": {
+   "status": "unverified",
+   "sha1": "b77bc1de0f3c036435bab2d4f2ce60d2bdd8d892",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "nvidia_logo.png": {
+   "status": "unverified",
+   "sha1": "e85568cc205dbe6587c8fd8e7f7f312216653eab",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "oman_flag.png": {
+   "status": "unverified",
+   "sha1": "4c464fba0b9c2bb57c82f9a1d747a4b99ad1220f",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "panama_flag.png": {
+   "status": "unverified",
+   "sha1": "16dfd0bdbeddad8e3d62670e2fc69cd2c02aeab7",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "panama_neopanamax_real.jpg": {
+   "status": "unverified",
+   "sha1": "4e7e2b40d5a2ebca9ddfe8ed846560e6ef78dfbf",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "russia_flag.png": {
+   "status": "unverified",
+   "sha1": "7547e5667275c99543c83769015a04595f35b4b5",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "saemangeum_wall.jpg": {
+   "status": "unverified",
+   "sha1": "919d2a47cf43c5c7cd2480ce5d75d4c1bba603ad",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "ship_anchor_real.jpg": {
+   "status": "unverified",
+   "sha1": "1c4767b48c7180f62d51f17904f654ddc41ed34d",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "silicon_wafer.jpg": {
+   "status": "unverified",
+   "sha1": "c2f098b9ca3b866bc8e4fbbb44cba9976f80ddb8",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "skyscraper_scale.png": {
+   "status": "unverified",
+   "sha1": "d7c167d107ed8bd05a498879bb6486d3e0324ca1",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "spacex_logo.png": {
+   "status": "unverified",
+   "sha1": "71697077db8ec4a5a4162c7743ecfdc77089c080",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "spain_ave_train.jpg": {
+   "status": "unverified",
+   "sha1": "8667f2c4080044f3b268f328d29287438eccf704",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "spain_flag.png": {
+   "status": "unverified",
+   "sha1": "73d3e1efaf1cecf311c4710e377a6cbde6d0cca0",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "starlink_fairing_stack.jpg": {
+   "status": "unverified",
+   "sha1": "70c4dbbab73b2489b8ae9bd80993aefebee962a8",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "starlink_logo.png": {
+   "status": "unverified",
+   "sha1": "13fa98e03f5134a91b068e90a5c43c8aeed87f25",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "starlink_stack_launch.jpg": {
+   "status": "unverified",
+   "sha1": "779e55dfaec426727008405449f580d90a62472d",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "subsea_cable_cross_section.jpg": {
+   "status": "unverified",
+   "sha1": "5799737f177f13ed2dd66a588239ceacef4481b0",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "tibetan_plateau_aerial.jpg": {
+   "status": "unverified",
+   "sha1": "aa16bb3e006f639f941f03e966a866506c86d140",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "tsmc_logo.png": {
+   "status": "unverified",
+   "sha1": "9ed6df74ac22c8821d7153bff7424c3861ccbd00",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "ukraine_flag.png": {
+   "status": "unverified",
+   "sha1": "f70f34a4cd8aa8dbaa592d514219d6979ca04178",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "unabomber_manifesto.jpg": {
+   "status": "unverified",
+   "sha1": "9eeb0c7adcd984c8d308818101d50bb300485054",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "unabomber_sketch.jpg": {
+   "status": "unverified",
+   "sha1": "e7bbda44bef66e389d21e9e934ceb212df3406f5",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "usa_flag.png": {
+   "status": "unverified",
+   "sha1": "eed9e0bfdb0dc8ecc4d3ba8e7f072dc847237be9",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  },
+  "washington_post_logo.png": {
+   "status": "unverified",
+   "sha1": "d5bca66bbe311c1408aa1c4b914be3c6a78d8b4e",
+   "note": "source/licence not yet documented - find the primary source (Commons sha1/visual match) and record it before reusing in a new episode"
+  }
+ }
+}

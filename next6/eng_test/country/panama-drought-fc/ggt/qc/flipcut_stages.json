@@ -7,85 +7,15 @@
   "note": "7 lines, re-voiced=['L02'], text-drift kept=[]"
  },
  "_last_build": {
-  "total_s": 530.8,
+  "total_s": 4.2,
   "stages": [
    {
-    "stage": "spec",
-    "s": 0.0,
-    "status": "cached"
-   },
-   {
-    "stage": "tts",
-    "s": 0.0,
-    "status": "cached"
-   },
-   {
-    "stage": "maps",
-    "s": 0.0,
-    "status": "cached"
-   },
-   {
-    "stage": "assets",
-    "s": 0.11,
-    "status": "ok"
-   },
-   {
-    "stage": "build",
-    "s": 0.0,
-    "status": "ok"
-   },
-   {
-    "stage": "factcheck",
-    "s": 0.0,
-    "status": "ok"
-   },
-   {
     "stage": "thumb",
-    "s": 0.0,
+    "s": 4.24,
     "status": "ok"
-   },
-   {
-    "stage": "preflight",
-    "s": 0.0,
-    "status": "cached"
-   },
-   {
-    "stage": "render",
-    "s": 518.21,
-    "status": "ok"
-   },
-   {
-    "stage": "mix",
-    "s": 4.21,
-    "status": "ok"
-   },
-   {
-    "stage": "qc",
-    "s": 7.34,
-    "status": "ok"
-   },
-   {
-    "stage": "meta",
-    "s": 0.0,
-    "status": "ok"
-   },
-   {
-    "stage": "package",
-    "s": 0.19,
-    "status": "ok"
-   },
-   {
-    "stage": "cleanup",
-    "s": 0.01,
-    "status": "ok"
-   },
-   {
-    "stage": "sync",
-    "s": 0.0,
-    "status": "skipped"
    }
   ],
-  "at": "2026-10-30 10:16:15 KST"
+  "at": "2026-10-30 10:23:42 KST"
  },
  "spec": {
   "key": "3ae2876f8b3a0679dd52144323d2b571d3ac1b1c",
@@ -124,11 +54,11 @@
   "fails": []
  },
  "thumb": {
-  "key": "8d7f739cd47f39e2acc2df99320ec21fc2140b80",
+  "key": "415a29b71d944760619849d22a49b708a1012358",
   "ok": true,
-  "seconds": 0.0,
-  "at": "2026-10-30 10:07:25 KST",
-  "note": "kept thumb_panama-drought-fc.jpg 508 KB"
+  "seconds": 4.24,
+  "at": "2026-10-30 10:23:42 KST",
+  "note": "generated v2 closeup thumb_panama-drought-fc.jpg 509 KB"
  },
  "preflight": {
   "key": "bc260f2f161dff99d16eb4b2a998be1d7b7906f6",
