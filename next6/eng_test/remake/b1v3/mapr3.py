@@ -153,7 +153,7 @@ def _graded(name,a):   # opt-in per-mosaic grade: GRADES["<grade>:<layer>"] wins
     if PRECLEAN: a=preclean(name,a)
     os.makedirs(gd,exist_ok=True); g=(GRADES.get(f"{GRADE}:{name}") or GRADES.get(GRADE) or {"clean1":grade_clean1,"clean2":grade_clean2}[GRADE])(a); tmp=fn+f".{os.getpid()}.tmp.png"; Image.fromarray(g).save(tmp,compress_level=1); os.replace(tmp,fn); return g
 LCACHE=os.environ.get("FC_LAYER_CACHE",f"{M3}/_grade/_lcache")   # final graded+feathered RGBA per (layer,grade,preclean,feather): raw .npy, mmap-loaded
-LCACHE_MAX_GB=float(os.environ.get("FC_LAYER_CACHE_GB","4"))
+LCACHE_MAX_GB=float(os.environ.get("FC_LAYER_CACHE_GB","12"))
 def _layer_key(name,feather):
     src=f"{M3}/{name}.jpg"; pc=("_pc"+PRECLEAN_VER+"_".join(f"{k}{v}" for k,v in sorted(PRECLEAN.items()))) if (PRECLEAN and GRADE) else ""
     gfn=f"{M3}/_grade/{name}_{GRADE}{pc}.png" if GRADE else ""
@@ -161,9 +161,12 @@ def _layer_key(name,feather):
     import hashlib; return f"{LCACHE}/{name}_{hashlib.sha1(sig.encode()).hexdigest()[:16]}.npy"
 def _lcache_prune():
     try:
-        fs=sorted((os.path.getatime(f),os.path.getsize(f),f) for f in (os.path.join(LCACHE,x) for x in os.listdir(LCACHE)) if f.endswith(".npy"))
-        tot=sum(z for _,z,_ in fs)
-        while fs and tot>LCACHE_MAX_GB*1e9: _,z,f=fs.pop(0); os.remove(f); tot-=z
+        import time as _time
+        cutoff=_time.time()-30*86400
+        allf=[(os.path.getatime(f),os.path.getsize(f),f) for f in (os.path.join(LCACHE,x) for x in os.listdir(LCACHE)) if f.endswith(".npy")]
+        tot=sum(z for _,z,_ in allf)
+        evict=sorted((t for t in allf if t[0]<cutoff))   # never LRU-evict layers touched in the last 30 days
+        while evict and tot>LCACHE_MAX_GB*1e9: _,z,f=evict.pop(0); os.remove(f); tot-=z
     except Exception: pass
 def _layer(name,feather=0.06):
     j=json.load(open(f"{M3}/{name}.json"))

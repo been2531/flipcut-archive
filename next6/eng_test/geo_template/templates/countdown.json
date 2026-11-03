@@ -1,0 +1,32 @@
+{
+  "slug": "countdown-template",
+  "style": "lean2d",
+  "track": "geo",
+  "length": {"min": 55, "max": 90},
+  "tlk": {"fps": 30, "lead": -0.08},
+  "lead": -0.08,
+  "camera": {
+    "start": "world",
+    "loop": true,
+    "views": {
+      "world": [0, 0.35, 12000000],
+      "pair": [0, 0.5, 800000]
+    },
+    "segs": [
+      ["=0", "=2", "world", "move"],
+      ["=a:L02", "=b:L02", "pair", "move"]
+    ]
+  },
+  "layers": [["world4", 0, 0, 0.06]],
+  "caps": [],
+  "actors": [
+    {"type": "BigNum", "t0": "=0", "t1": "=2", "args": ["1", ["scr", 0.5, 0.35]], "kw": {"size": 200}},
+    {"type": "Cutout", "t0": "=0", "t1": "=TOT", "args": ["USA"], "kw": {"thick": 0}}
+  ],
+  "episode": {
+    "music": {"file": "assets/bgm/geo_pulse.mp3", "vol": 0.22},
+    "tts_speed": 1.10,
+    "auto_sfx": true
+  },
+  "thumb": {"text": ["ALMOST", "TOUCH"], "hero": "flags"}
+}

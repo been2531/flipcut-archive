@@ -1,57 +1,133 @@
-# venv-kokoro: python takes_nolock.py <ep_dir> lines.json  → tts/<k>.wav, <k>_c.wav, words.json, takes.json (best-of-N Supertonic takes by Whisper WER)
-import sys,json,subprocess,numpy as np,soundfile as sf,re,os,hashlib,jiwer
+# venv-kokoro: python takes_nolock.py <ep_dir> lines.json  → tts/<k>.wav, <k>_c.wav, words.json, takes.json
+import concurrent.futures
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+
+import jiwer
+import numpy as np
+import soundfile as sf
 from faster_whisper import WhisperModel
-D=sys.argv[1]; lines=json.load(open(sys.argv[2])); os.makedirs(f"{D}/tts",exist_ok=True)
-PR_PATH="/workspace/next6/eng_test/geo_template/pronunciations.json"
-PR=json.load(open(PR_PATH)) if os.path.exists(PR_PATH) else {}
-m=WhisperModel("medium.en",device="cpu",compute_type="int8")
-NUMW=set("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth twentieth thirtieth".split())
-norm=lambda s:" ".join(w for w in re.sub(r"[^a-z0-9' ]"," ",s.lower().replace("-"," ")).split() if w not in NUMW and not re.search(r"\d",w))
-def load16(p): return np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",p,"-f","f32le","-ac","1","-ar","16000","-"],capture_output=True).stdout,np.float32)
-def text(a,pad=8000):
-    segs,_=m.transcribe(np.pad(a,(pad,pad)),language="en",condition_on_previous_text=False,beam_size=5); return " ".join(s.text for s in segs).strip()
-def words(a,n):
-    best=None
-    for pad in (8000,16000,4000):
-        segs,_=m.transcribe(np.pad(a,(pad,pad)),word_timestamps=True,language="en",condition_on_previous_text=False,beam_size=5)
-        w=[[round(x.start-pad/16000,3),round(x.end-pad/16000,3),x.word.strip()] for s in segs for x in s.words]
-        if len(w)==n: return w
-        if best is None or abs(len(w)-n)<abs(len(best)-n): best=w
+
+sys.path.insert(0, "/workspace/next6/eng_test/geo_template")
+from fc_tts_norm import normalise_wer_text
+
+D = sys.argv[1]
+raw = json.load(open(sys.argv[2]))
+lines = {k: v for k, v in raw.items() if re.match(r"^L\d", k, re.I) and isinstance(v, str)}
+os.makedirs(f"{D}/tts", exist_ok=True)
+PR_PATH = "/workspace/next6/eng_test/geo_template/pronunciations.json"
+PR = json.load(open(PR_PATH)) if os.path.exists(PR_PATH) else {}
+MAX_TAKES = int(os.environ.get("FC_TTS_MAX_TAKES", "2"))
+TTS_SPEED = float(os.environ.get("FC_TTS_SPEED", "1.10"))
+WORKERS = int(os.environ.get("FC_TTS_WORKERS", "2"))
+WER_OK = float(os.environ.get("FC_TTS_WER_MAX", "0.15"))
+MODEL = os.environ.get("FC_WHISPER_MODEL", "small.en")
+
+_whisper = None
+
+
+def _model():
+    global _whisper
+    if _whisper is None:
+        _whisper = WhisperModel(MODEL, device="cpu", compute_type="int8")
+    return _whisper
+
+
+def load16(p):
+    return np.frombuffer(
+        subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"], capture_output=True).stdout,
+        np.float32,
+    )
+
+
+def text(a, pad=8000):
+    segs, _ = _model().transcribe(np.pad(a, (pad, pad)), language="en", condition_on_previous_text=False, beam_size=5)
+    return " ".join(s.text for s in segs).strip()
+
+
+def words(a, n):
+    best = None
+    for pad in (8000, 16000, 4000):
+        segs, _ = _model().transcribe(np.pad(a, (pad, pad)), word_timestamps=True, language="en", condition_on_previous_text=False, beam_size=5)
+        w = [[round(x.start - pad / 16000, 3), round(x.end - pad / 16000, 3), x.word.strip()] for s in segs for x in s.words]
+        if len(w) == n:
+            return w
+        if best is None or abs(len(w) - n) < abs(len(best) - n):
+            best = w
     return best
-info=json.load(open(f"{D}/tts/takes.json")) if os.path.exists(f"{D}/tts/takes.json") else {}
-ww=json.load(open(f"{D}/tts/words.json")) if os.path.exists(f"{D}/tts/words.json") else {}
-for k,txt in lines.items():
-    tts_txt=txt; resp_used=None
-    for pname,pentry in PR.items():
-        if not isinstance(pentry,dict) or not pentry.get("tts"): continue
-        if pname.lower() in txt.lower() and pentry["tts"]!=pname:
-            tts_txt=re.sub(re.escape(pname),pentry["tts"],tts_txt,flags=re.I)
-            resp_used=pentry["tts"]
-    h=hashlib.md5((txt+"|"+str(resp_used)).encode()).hexdigest()[:10]
-    if info.get(k,{}).get("hash")==h and os.path.exists(f"{D}/tts/{k}_c.wav"): continue
-    best=None
-    for take in range(5):
-        raw=f"{D}/tts/{k}_raw{take}.wav"
-        subprocess.run(['/workspace/venv-supertonic/bin/supertonic','tts',tts_txt,'-o',raw,'--voice','M1','--lang','en','--steps','12','--speed','0.92'],check=True,capture_output=True)
-        x,sr=sf.read(raw); x=x if x.ndim==1 else x.mean(1)
-        idx=np.where(np.abs(x)>0.02*np.abs(x).max())[0]
-        x=x[max(0,idx[0]-int(0.01*sr)):min(len(x),idx[-1]+int(0.08*sr))].copy()
-        n=int(0.004*sr); x[:n]*=np.linspace(0,1,n); n=int(0.03*sr); x[-n:]*=np.linspace(1,0,n)
-        t=f"{D}/tts/{k}_t{take}.wav"; sf.write(t,x,sr)
-        heard=text(load16(t)); wer=jiwer.wer(norm(txt),norm(heard)) if norm(heard) else 1.0
-        print(k,"take",take,"WER %.2f"%wer,"|",heard,flush=True)
-        if best is None or wer<best[0]: best=(wer,t,heard,take)
-        if wer==0: break
-    wer,t,heard,take=best
-    subprocess.run(["ffmpeg","-v","error","-y","-i",t,"-ar","48000","-ac","1",f"{D}/tts/{k}.wav"],check=True)
-    subprocess.run(["ffmpeg","-v","error","-y","-i",f"{D}/tts/{k}.wav","-af","highpass=f=70,acompressor=threshold=-24dB:ratio=3:attack=4:release=90:knee=4:makeup=1","-ar","48000",f"{D}/tts/{k}_c.wav"],check=True)
-    ww[k]=words(load16(f"{D}/tts/{k}.wav"),len(txt.split()))
-    entry=dict(hash=h,wer=wer,heard=heard,take=take)
-    if resp_used: entry["respelling"]=resp_used
-    info[k]=entry
-    json.dump(info,open(f"{D}/tts/takes.json","w"),indent=1); json.dump(ww,open(f"{D}/tts/words.json","w"),indent=1)
+
+
+def synth_one(k, txt):
+    tts_txt = txt
+    resp_used = None
+    for pname, pentry in PR.items():
+        if not isinstance(pentry, dict) or not pentry.get("tts"):
+            continue
+        if pname.lower() in txt.lower() and pentry["tts"] != pname:
+            tts_txt = re.sub(re.escape(pname), pentry["tts"], tts_txt, flags=re.I)
+            resp_used = pentry["tts"]
+    h = hashlib.md5((txt + "|" + str(resp_used)).encode()).hexdigest()[:10]
+    info = json.load(open(f"{D}/tts/takes.json")) if os.path.exists(f"{D}/tts/takes.json") else {}
+    if info.get(k, {}).get("hash") == h and os.path.exists(f"{D}/tts/{k}_c.wav"):
+        return k, None
+    ref = normalise_wer_text(txt, PR)
+    best = None
+    for take in range(MAX_TAKES):
+        raw_w = f"{D}/tts/{k}_raw{take}.wav"
+        subprocess.run(
+            ["/workspace/venv-supertonic/bin/supertonic", "tts", tts_txt, "-o", raw_w, "--voice", "M1", "--lang", "en", "--steps", "12", f"--speed", str(TTS_SPEED)],
+            check=True,
+            capture_output=True,
+        )
+        x, sr = sf.read(raw_w)
+        x = x if x.ndim == 1 else x.mean(1)
+        idx = np.where(np.abs(x) > 0.02 * np.abs(x).max())[0]
+        x = x[max(0, idx[0] - int(0.01 * sr)): min(len(x), idx[-1] + int(0.08 * sr))].copy()
+        n = int(0.004 * sr)
+        x[:n] *= np.linspace(0, 1, n)
+        n = int(0.03 * sr)
+        x[-n:] *= np.linspace(1, 0, n)
+        tpath = f"{D}/tts/{k}_t{take}.wav"
+        sf.write(tpath, x, sr)
+        heard = text(load16(tpath))
+        wer = jiwer.wer(ref, normalise_wer_text(heard, PR)) if heard else 1.0
+        print(k, "take", take, "WER %.2f" % wer, "|", heard, flush=True)
+        if best is None or wer < best[0]:
+            best = (wer, tpath, heard, take)
+        if wer <= WER_OK:
+            break
+    wer, tpath, heard, take = best
+    if wer > WER_OK:
+        print(f"WARN {k} best WER {wer:.2f} > {WER_OK} after {MAX_TAKES} takes", flush=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tpath, "-ar", "48000", "-ac", "1", f"{D}/tts/{k}.wav"], check=True)
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-y", "-i", f"{D}/tts/{k}.wav", "-af", "highpass=f=70,acompressor=threshold=-24dB:ratio=3:attack=4:release=90:knee=4:makeup=1", "-ar", "48000", f"{D}/tts/{k}_c.wav"],
+        check=True,
+    )
+    ww = json.load(open(f"{D}/tts/words.json")) if os.path.exists(f"{D}/tts/words.json") else {}
+    ww[k] = words(load16(f"{D}/tts/{k}.wav"), len(txt.split()))
+    entry = dict(hash=h, wer=wer, heard=heard, take=take)
+    if resp_used:
+        entry["respelling"] = resp_used
+    info[k] = entry
+    json.dump(info, open(f"{D}/tts/takes.json", "w"), indent=1)
+    json.dump(ww, open(f"{D}/tts/words.json", "w"), indent=1)
+    return k, entry
+
+
+info = json.load(open(f"{D}/tts/takes.json")) if os.path.exists(f"{D}/tts/takes.json") else {}
+with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as ex:
+    list(ex.map(lambda kv: synth_one(kv[0], kv[1]), lines.items()))
+
 for f in os.listdir(f"{D}/tts"):
-    if "_raw" in f or "_t" in f:
-        try: os.remove(f"{D}/tts/{f}")
-        except Exception: pass
-print("WER:",{k:round(v["wer"],2) for k,v in info.items() if k in lines})
+    if "_raw" in f or re.search(r"_t\d+\.wav", f):
+        try:
+            os.remove(f"{D}/tts/{f}")
+        except Exception:
+            pass
+info = json.load(open(f"{D}/tts/takes.json"))
+print("WER:", {k: round(v["wer"], 2) for k, v in info.items() if k in lines})

@@ -51,7 +51,8 @@ def load(ep_file, spec_path=None):
     """build everything the old hand-written ep_ggt.py module exposed (ep, TL, TOT, SEGS, cam, A, THUMB, FOCUS, ...)."""
     HERE = os.path.dirname(os.path.abspath(ep_file))
     spec_path = spec_path or os.path.join(HERE, "episode.json")
-    S = json.load(open(spec_path))
+    from fc_constants import apply_style_defaults
+    S = apply_style_defaults(json.load(open(spec_path)))
     import gt, ggt_kit as K, ggt_motion as GM, ggt_fx as FX, ggt_sprites as GS, ggt_cinema_skills as CS, icons_hf
     import fc_actors as FA, fc_geo as G
     import fc_cross_section, fc_before_after, fc_same_scale_compare, fc_dot_density, fc_election, fc_cartoon_faces
@@ -134,6 +135,21 @@ def load(ep_file, spec_path=None):
                         flashes=[(T(t), v) for t, v in E.get("flashes", [])], transitions=E.get("transitions", []), vign=E.get("vign", 0.22),
                         auto_flash=E.get("auto_flash", False), build_dir=E.get("build_dir", "build_ggt"), blurs=S.get("blurs", []),
                         globe=[(T(t), g) for t, g in E.get("globe", [])], **TLK)
+    try:
+        import fc_layout as _FL
+        _FL.solve(ep, caps=CAPS, here=HERE, spec_path=spec_path, log=lambda *a, **k: None)
+    except Exception as _le:
+        print(f"[fc_spec] WARN fc_layout.solve: {_le}", flush=True)
+    if S.get("style") == "lean2d":
+        try:
+            import fc_zoomfit as _ZF
+            for i, seg in enumerate(SEGS):
+                tm = (seg[0] + seg[1]) / 2
+                band = _ZF.zoom_range(ep, tm)
+                if band:
+                    pass  # band available for authors; camera segs should stay inside
+        except Exception:
+            pass
     for a, e in zip(A, S["actors"]):
         if e.get("globe"): a.layer = "screen"; a.globe_fn = ep.globe_at   # drawn after the globe re-projection, positions follow the curvature
     th = dict(S.get("thumb", {}))
