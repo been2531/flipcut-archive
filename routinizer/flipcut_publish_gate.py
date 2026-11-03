@@ -130,6 +130,11 @@ def target_status(it, cur_status, t):
     keep = {k: cur_status[k] for k in ("embeddable", "license", "publicStatsViewable", "containsSyntheticMedia")
             if k in cur_status}
     keep["selfDeclaredMadeForKids"] = cur_status.get("selfDeclaredMadeForKids", cur_status.get("madeForKids", False))
+    if "containsSyntheticMedia" not in keep:  # videos.list omits it; a status PUT without it would reset the AI-content label
+        try:
+            keep["containsSyntheticMedia"] = bool(json.load(open(it["meta"], encoding="utf-8")).get("containsSyntheticMedia", True))
+        except (OSError, ValueError, KeyError, TypeError):
+            keep["containsSyntheticMedia"] = True
     pa = rz.parse_time(it.get("intended_publishAt"))
     if pa and (pa - t).total_seconds() > SCHEDULE_MIN_AHEAD_S:
         return "scheduled", dict(keep, privacyStatus="private",
@@ -258,9 +263,15 @@ def cycle(st, dry):
             continue
         update_item(vid, dry, state="flipping", claim_at=rz.iso(), claim_target=body, check=det)
         try:
-            api_put_status(at, vid, body)
-            v2 = list_videos(at, [vid]).get(vid, {}).get("status", {})
-            good = v2.get("privacyStatus") == body["privacyStatus"] and (kind != "scheduled" or v2.get("publishAt"))
+            resp = api_put_status(at, vid, body).get("status", {})
+            for _ in range(6):  # videos.list is eventually consistent right after an update
+                v2 = list_videos(at, [vid]).get(vid, {}).get("status", {})
+                good = v2.get("privacyStatus") == body["privacyStatus"] and (kind != "scheduled" or v2.get("publishAt"))
+                if good:
+                    break
+                time.sleep(10)
+            if not good and resp.get("privacyStatus") == body["privacyStatus"] and (kind != "scheduled" or resp.get("publishAt")):
+                good, v2 = True, dict(resp, verified_from="update_response")
             update_item(vid, dry, state=kind if good else "flip_uncertain", verified=v2, flipped_at=rz.iso())
             conf.pop(vid, None)
             rz.alert(st, "published" if kind == "published" else "scheduled", vid,
