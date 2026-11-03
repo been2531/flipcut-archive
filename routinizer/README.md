@@ -51,3 +51,52 @@ playlists and verification, and the pipeline (`eng_test/geo_template`) is being 
 `<episode>/UPLOAD_READY.json` {file sha256, meta.json sha256, publishAt, approved_by, approved_msg} ->
 watcher checks upload.json has no id + channel has no video with the same title -> claim -> resumable insert
 (private + publishAt) -> captions.insert -> write upload.json -> verify; never thumbnails.set.
+
+# Routinizer: GlobeFlip publish gate (thumbnail first, then public)
+
+A GlobeFlip (FlipCut) video goes public / gets its publishAt **only after its custom thumbnail is confirmed live**.
+
+1. Upload scripts upload **private, no publishAt** and register the video:
+   ```python
+   sys.path.insert(0, "/home/box/routinizer/repos/flipcut-archive-routinizer/routinizer")
+   import fc_publish_queue as pq
+   body["status"] = pq.private_status(body["status"])        # forces private, strips publishAt
+   ...resumable upload...
+   pq.register(video_id, meta_json_path, meta)                 # intended publishAt/privacy + thumb/*.jpg path
+   ```
+   Already-uploaded private video: `python3 fc_publish_queue.py add <videoId> <meta.json>`; `fc_publish_queue.py list`.
+   Queue: `/home/box/routinizer/flipcut/publish_queue.json` (`items.<videoId>.state`: pending, thumb_needed,
+   flipping, scheduled, published, done_private, done_external, flip_uncertain, missing).
+   First user: `eng_test/country/midterm-2022-map/upload_scheduled.py` (backup `upload_scheduled.py.bak_20261103_pregate`).
+2. Shorts Studio (browser) uploads the thumb in Studio `/video/<id>/edit`. **Nothing here ever calls thumbnails.set.**
+3. `flipcut_publish_gate.py` (every 3 min): videos.list (owner OAuth) -> `snippet.thumbnails` high + maxres URLs
+   (private videos get signed `i9.ytimg.com/...?sqp=` URLs; public `i.ytimg.com/vi/<id>/` 404s while private) ->
+   centre 9:16 crop -> 16x16 dHash (<= 40/256) + 64x36 grey mean-abs-diff (<= 12) vs the local thumb. Both images must
+   match on 2 consecutive cycles >= 2 min apart (Studio shows stale values; served images lag 2-3 min).
+4. Confirmed -> `videos.update part=status`: private + publishAt if intended publishAt is > 5 min ahead, else the intended
+   privacy (public/unlisted). Claim (`state=flipping`) written before the call, verified after; never re-sent.
+   Videos not in the queue, or whose privacy someone already changed (`done_external`), are never touched.
+5. Not confirmed 20 min after registration (`FC_THUMB_GRACE_MIN`) or intended publish time passed -> stays private and
+   ONE `thumb_needed` alert (dedupe by video id). Gate keeps polling and flips as soon as the thumbnail matches
+   (publishAt already past -> public immediately).
+
+`thumb_needed` alert (alerts.jsonl):
+```json
+{"at": "...+09:00", "watcher": "flipcut_publish_gate", "kind": "thumb_needed", "key": "<videoId>", "severity": "warn",
+ "message": "...", "dry_run": false, "videoId": "<videoId>", "title": "...",
+ "studio_edit": "https://studio.youtube.com/video/<videoId>/edit", "thumb": "/abs/path/thumb/<x>.jpg",
+ "intended_privacy": "public", "intended_publishAt": "2026-11-05T09:00:00Z|null"}
+```
+Shorts Studio, after uploading the thumb in Studio, appends to `/home/box/routinizer/handled.jsonl`:
+`{"kind":"thumb_needed","key":"<videoId>","handled_at":"<iso +09:00>","by":"Shorts Studio","note":"thumb uploaded in Studio"}`
+(do NOT change privacy yourself; the gate does it after confirming). If still unmatched 30 min after handled_at ->
+one `thumb_unconfirmed` alert. Other alerts: `scheduled` / `published` (info, after a flip), `flip_uncertain` (error,
+never retried), `video_missing`, `token_expired`, `watcher_error`.
+
+```bash
+python3 repos/flipcut-archive-routinizer/routinizer/flipcut_publish_gate.py --check <videoId> <thumb.jpg>  # read-only
+python3 repos/flipcut-archive-routinizer/routinizer/flipcut_publish_gate.py --once --dry-run
+nohup nice -n 10 python3 -u repos/flipcut-archive-routinizer/routinizer/flipcut_publish_gate.py --interval 180 >> logs/flipcut_publish_gate.log 2>&1 &
+```
+Caveats: other per-batch uploaders (`eng_test/country/upload/upload_*.py`, `remake/upload_*.py`) still set publishAt at
+upload and are NOT gated yet; a thumb that equals the video's own opening frame can't be told apart from an auto frame.
