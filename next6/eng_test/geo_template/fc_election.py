@@ -38,10 +38,10 @@ class ElectionMapFX(FA.FCActor):
         s.states = load_states(states_geojson)
         s.as_of = as_of or "As of — ET"
         s.flips = set(flips or [])
-        s.lon0, s.lat0, s.sc = -98.0, 39.0, 12.5
+        s.lon0, s.lat0, s.sc = -96.0, 38.5, 1.0  # x*sc*18 px/deg: 12.5 put the US ~13,000 px wide
         extras = [
-            make_label(s.as_of, W // 2 - 160, 88, size=36, delay=0.1),
-            make_label("House 435 · Senate · Governors", W // 2 - 200, 130, size=34, delay=0.15),
+            make_label(s.as_of, W // 2, 100, size=36, delay=0.1),
+            make_label("House 435 · Senate · Governors", W // 2, 168, size=34, delay=0.15),
         ]
         register_extra_labels(s, extras + ([dict(s.label)] if s.label else []))
 
@@ -89,12 +89,13 @@ class ElectionMapFX(FA.FCActor):
                 pulse = 0.5 + 0.5 * math.sin(dt * 5.0)
                 cv.drawPath(pa, CS._st((255, 230, 120), (0.25 + 0.35 * pulse) * al, 4.0))
         totals = s._seat_totals()
-        bar_y = 168
+        bar_y = 222
         x = 120
         for p, c in (("D", PARTY_FILL["D"]), ("R", PARTY_FILL["R"])):
             w = max(20, totals.get(p, 0) * 2)
             bar = skia.Image.fromarray(np.full((16, int(w), 4), [*c, int(200 * al)], np.uint8), colorType=skia.kRGBA_8888_ColorType)
             cv.drawImageRect(bar, skia.Rect(x, bar_y, x + w, bar_y + 16), skia.SamplingOptions(skia.FilterMode.kLinear))
             x += w + 24
+        import fc_panel_util as _PU; _PU.draw_extra_labels(s, cv, dt, bob, al)
         FA.draw_label(cv, s.label, dt, bob, al, s.f_lab)
 

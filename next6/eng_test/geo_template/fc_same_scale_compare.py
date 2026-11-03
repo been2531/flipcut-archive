@@ -40,12 +40,12 @@ class SameScaleCompareFX(FA.FCActor):
         s.anchor = tuple(anchor)
         s.drag_dur = float(drag_dur)
         extras = [make_label(r.get("name", ""), 80, 120 + 46 * i, size=38, delay=r.get("delay", 0.12) + 0.2) for i, r in enumerate(s.regions)]
-        km_lbl = make_label("1 km scale matched", W - 320, H - 180, size=36, delay=0.35)
+        km_lbl = make_label("Same scale · bar = 50 km", W // 2, H - 300, size=36, delay=0.35)
         register_extra_labels(s, extras + [km_lbl] + ([dict(s.label)] if s.label else []))
 
     def _side_px(s, view, side_km):
         lat = s.anchor[1]
-        return side_km / max(view[2] / _km(1.0, lat), 1e-6) * W
+        return side_km * view[2] / _km(1.0, lat) * W  # view[2]/km(1) = 1/frame_km; old code divided -> k^2 too big
 
     def draw(s, cv, view, t):
         al = s.env(t)
@@ -73,4 +73,5 @@ class SameScaleCompareFX(FA.FCActor):
         bx, by = ax + 40, ay + 60
         bar_im = _region_box_img(ref_km, (240, 240, 240))
         cv.drawImageRect(bar_im, skia.Rect.MakeXYWH(bx, by, bar, 8), skia.SamplingOptions(skia.FilterMode.kLinear), skia.Paint(Alphaf=0.9 * al))
+        import fc_panel_util as _PU; _PU.draw_extra_labels(s, cv, dt, bob, al)
         FA.draw_label(cv, s.label, dt, bob, al, s.f_lab)

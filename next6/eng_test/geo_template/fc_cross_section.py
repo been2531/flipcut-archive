@@ -96,4 +96,5 @@ class CrossSectionFX(FA.FCActor):
                 if end:
                     pos, _ = end
                     FA.glow_dot(cv, float(pos.x()), float(pos.y()), 38.0, (255, 214, 45), al * 0.7)
+        import fc_panel_util as _PU; _PU.draw_extra_labels(s, cv, dt, bob, al)
         FA.draw_label(cv, s.label, dt, bob, al, s.f_lab)

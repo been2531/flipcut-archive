@@ -455,6 +455,7 @@
   "fc_actors",
   "fc_arctic",
   "fc_assets",
+  "fc_bgm",
   "fc_capgate",
   "fc_factcheck",
   "fc_geo",
@@ -462,13 +463,17 @@
   "fc_hero",
   "fc_keepout",
   "fc_landleak",
+  "fc_licence",
+  "fc_mapfetch",
   "fc_place",
   "fc_post",
   "fc_render",
   "fc_seamatch",
+  "fc_searoute",
   "fc_shipscale",
   "fc_spec",
   "fc_truefleet",
+  "fc_wordalign",
   "fc_zoomfit",
   "ggt_cinema_skills",
   "ggt_fx",
@@ -506,8 +511,8 @@
   "declared": 10,
   "kinds": {
    "number": 3,
-   "label": 7,
    "prop": 0,
+   "label": 7,
    "graphic": 0,
    "badge": 0
   }
@@ -861,6 +866,15 @@
    }
   ]
  },
+ "licence": {
+  "ok": false,
+  "credits": [],
+  "fails": [
+   "archival/ariane5_jwst_kourou.jpg: status unverified \u2014 document source_url + license before release",
+   "map mosaic kourou7_hr: source 'esri' commercial_ok=false (Esri Master Agreement / attribution required; no unrestricted commercial tile use) \u2014 rebuild with release_default_src",
+   "map mosaic kourou13_hr: source 'esri' commercial_ok=false (Esri Master Agreement / attribution required; no unrestricted commercial tile use) \u2014 rebuild with release_default_src"
+  ]
+ },
  "lessons": {
   "enforced": [
    "L001:no-2d-procedural-art",
@@ -899,7 +913,8 @@
    "L050:zoom-fit",
    "L053:naro-pacing",
    "L054:heading-consistency",
-   "L055:text-occlusion"
+   "L055:text-occlusion",
+   "L056:licence"
   ],
   "review_or_actor": [
    "L013:actor:fc_actors.HeroShipFX/HeroLaunchFX/SpeedPinsFX/HurricaneBeltFX/SeaSurfaceFX",
@@ -951,6 +966,9 @@
   "[zoom-fit] [zoom-fit] 27.0-30.4s HeroFocus#pad_hero: graphic partly off-frame (0% visible) at camera 797.9 km wide; content-fit band at 28.8s = (np.float64(437.92), np.float64(3952.23)) km",
   "[zoom-fit] [zoom-fit] 31.4-31.8s EquatorialSafeZoneFX#eq_safe: graphic mostly off-frame (7% visible) at camera 2165.7 km wide; content-fit band at 31.6s = (np.float64(2645.22), np.float64(10726.91)) km",
   "[zoom-fit] [zoom-fit] 34.8-35.4s EquatorialSafeZoneFX#eq_safe: graphic partly off-frame (74% visible) at camera 8467.1 km wide; content-fit band at 35.2s = (np.float64(6932.26), np.float64(41937.7)) km",
-  "[ship-label-overlap] [ship-label-overlap] 0.2-2.6s ship hull/wake overlaps a pill/label/number (max 46187 px) by ['TransatlanticShipFX#atl_ship'] - move/retime the ship or trim its wake"
+  "[ship-label-overlap] [ship-label-overlap] 0.2-2.6s ship hull/wake overlaps a pill/label/number (max 46187 px) by ['TransatlanticShipFX#atl_ship'] - move/retime the ship or trim its wake",
+  "[licence] [licence] archival/ariane5_jwst_kourou.jpg: status unverified \u2014 document source_url + license before release",
+  "[licence] [licence] map mosaic kourou7_hr: source 'esri' commercial_ok=false (Esri Master Agreement / attribution required; no unrestricted commercial tile use) \u2014 rebuild with release_default_src",
+  "[licence] [licence] map mosaic kourou13_hr: source 'esri' commercial_ok=false (Esri Master Agreement / attribution required; no unrestricted commercial tile use) \u2014 rebuild with release_default_src"
  ]
 }

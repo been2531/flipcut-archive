@@ -57,7 +57,7 @@ def draw_panel(cv, rect, al, slide_u=1.0, side="right"):
     im = _rounded_panel(pw, ph)
     p = skia.Paint(AntiAlias=True, Alphaf=float(min(1.0, al)))
     cv.drawImageRect(im, skia.Rect.MakeXYWH(x0 + dx, y0 + dy, pw, ph), skia.SamplingOptions(skia.FilterMode.kLinear), p)
-    return skia.Rect.MakeXYWH(x0 + dx, y0 + dy, x1 + dx, y1 + dy)
+    return skia.Rect.MakeLTRB(x0 + dx, y0 + dy, x1 + dx, y1 + dy)  # was MakeXYWH(…, x1, y1): content overflowed the panel
 
 
 def pill_labels(extra_labels, cv, dt, bob, al):
@@ -67,6 +67,12 @@ def pill_labels(extra_labels, cv, dt, bob, al):
             continue
         f = lab.get("_font") or GS._font("Fredoka", 700, lab.get("size", 38))
         FA.draw_label(cv, lab, dt, bob, al, f)
+
+
+def draw_extra_labels(actor, cv, dt, bob, al):
+    """extra_labels were registered for keep-out but never drawn; draw them (main label excluded: FA.draw_label does it)."""
+    main = getattr(actor, "label", None)
+    pill_labels([l for l in getattr(actor, "extra_labels", []) if l != main], cv, dt, bob, al)
 
 
 def make_label(text, x, y, size=38, delay=0.0, **kw):

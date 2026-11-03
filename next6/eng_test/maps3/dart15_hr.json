@@ -7,11 +7,14 @@
  "h": 4352,
  "z": 14,
  "z_fetch": 14,
- "src": "esri+usgs",
+ "src": "usgs+s2y16",
  "sharp": {
-  "lap_var_p85": 8727.8,
-  "edge_grad_p85": 25.93,
-  "lap_var_mean": 7188.4,
-  "edge_grad_mean": 23.49
- }
+  "lap_var_p85": 12862.5,
+  "edge_grad_p85": 29.87,
+  "lap_var_mean": 11269.9,
+  "edge_grad_mean": 27.41
+ },
+ "src_detail": "usgs=USGS NAIP/Imagery Only (public domain); s2y16=EOX s2cloudless 2016 layer s2cloudless_3857, CC BY 4.0, credit 'Sentinel-2 cloudless 2016 by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)'",
+ "commercial_ok": true,
+ "regen": "2026-11-03 13:06 KST"
 }

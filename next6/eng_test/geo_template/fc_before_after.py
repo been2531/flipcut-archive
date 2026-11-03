@@ -50,7 +50,8 @@ class BeforeAfterFX(FA.FCActor):
         s.margin = margin
         extras = []
         for i, fr in enumerate(s.frames):
-            extras.append(make_label(str(fr.get("year", fr.get("label", ""))), W // 2 - 80, s.margin + 28 + i * 52, size=40, delay=0.1 * i))
+            half = (H - 2 * s.margin - 160) // 2  # pills are centre-anchored; one per half in split mode
+            extras.append(make_label(str(fr.get("year", fr.get("label", ""))), W // 2, s.margin + 40 + 40 + i * half if mode == "split" else s.margin + 28 + i * 52, size=40, delay=0.1 * i))
         register_extra_labels(s, extras + ([dict(s.label)] if s.label else []))
 
     def draw(s, cv, view, t):
@@ -88,4 +89,5 @@ class BeforeAfterFX(FA.FCActor):
             mid = y0 + half
             div = skia.Image.fromarray(np.full((3, pw, 4), [255, 255, 255, int(230 * al)], np.uint8), colorType=skia.kRGBA_8888_ColorType)
             cv.drawImageRect(div, skia.Rect(x0, mid - 1, x1, mid + 2), skia.SamplingOptions(skia.FilterMode.kLinear))
+        import fc_panel_util as _PU; _PU.draw_extra_labels(s, cv, dt, bob, al)
         FA.draw_label(cv, s.label, dt, bob, al, s.f_lab)
