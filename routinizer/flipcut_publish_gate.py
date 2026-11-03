@@ -153,16 +153,20 @@ def list_videos(at, ids):
     return out
 
 
+STATUS_READ_ONLY = ("uploadStatus", "failureReason", "rejectionReason", "madeForKids")
+
+
 def target_status(it, cur_status, t):
     """-> (kind, status_body) or (None, None) when nothing to do (intended private)."""
-    keep = {k: cur_status[k] for k in ("embeddable", "license", "publicStatsViewable", "containsSyntheticMedia")
-            if k in cur_status}
+    # full status as read back (part=status only -> snippet/localizations untouched); drop read-only keys + the two we set
+    keep = {k: v for k, v in cur_status.items() if k not in STATUS_READ_ONLY and k not in ("privacyStatus", "publishAt")}
     keep["selfDeclaredMadeForKids"] = cur_status.get("selfDeclaredMadeForKids", cur_status.get("madeForKids", False))
-    if "containsSyntheticMedia" not in keep:  # videos.list omits it; a status PUT without it would reset the AI-content label
-        try:
-            keep["containsSyntheticMedia"] = bool(json.load(open(it["meta"], encoding="utf-8")).get("containsSyntheticMedia", True))
-        except (OSError, ValueError, KeyError, TypeError):
-            keep["containsSyntheticMedia"] = True
+    # videos.list omits containsSyntheticMedia and a status PUT without it resets the AI-content label -> always true
+    # (meta may only say false explicitly)
+    try:
+        keep["containsSyntheticMedia"] = bool(json.load(open(it["meta"], encoding="utf-8")).get("containsSyntheticMedia", True))
+    except (OSError, ValueError, KeyError, TypeError):
+        keep["containsSyntheticMedia"] = True
     pa = rz.parse_time(it.get("intended_publishAt"))
     if pa and (pa - t).total_seconds() > SCHEDULE_MIN_AHEAD_S:
         return "scheduled", dict(keep, privacyStatus="private",
