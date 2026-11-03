@@ -19,8 +19,18 @@ DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
 RADII = (0, 48, 96, 144, 220, 320)
 
 
+def _solver_code_hash():
+    here = os.path.dirname(os.path.abspath(__file__))
+    h = hashlib.sha1()
+    for fn in ("fc_layout.py", "fc_place.py", "fc_keepout.py"):
+        p = os.path.join(here, fn)
+        if os.path.exists(p):
+            h.update(open(p, "rb").read())
+    return h.hexdigest()[:12]
+
+
 def _hash_key(spec_path, here):
-    parts = [open(spec_path, "rb").read()]
+    parts = [open(spec_path, "rb").read(), _solver_code_hash().encode()]
     wp = os.path.join(here, "tts", "words.json")
     if os.path.exists(wp):
         parts.append(open(wp, "rb").read())
@@ -28,6 +38,116 @@ def _hash_key(spec_path, here):
     if os.path.exists(lp):
         parts.append(open(lp, "rb").read())
     return hashlib.sha1(b"".join(parts)).hexdigest()[:16]
+
+
+def _cache_key(a):
+    lab = getattr(a, "label", None)
+    if isinstance(lab, dict) and lab.get("text"):
+        return (type(a).__name__, str(lab.get("text")))
+    return (type(a).__name__, str(getattr(a, "txt", "") or getattr(a, "tag", "")))
+
+
+def _layout_entry(a):
+    ent = dict(type=type(a).__name__, txt=getattr(a, "txt", ""), off=list(getattr(a, "off", (0, 0)) or (0, 0)))
+    ent["t0"] = float(a.t0 if isinstance(a.t0, (int, float)) else a.t0)
+    ent["t1"] = float(a.t1 if isinstance(a.t1, (int, float)) else a.t1)
+    if hasattr(a, "cap"):
+        ent["cap"] = float(getattr(a, "cap", 0))
+    if hasattr(a, "size") and isinstance(getattr(a, "size", None), (int, float)):
+        ent["size"] = float(a.size)
+    lab = getattr(a, "label", None)
+    if isinstance(lab, dict) and lab.get("text"):
+        ent["label"] = dict(text=lab["text"], x=lab.get("x"), y=lab.get("y"), size=lab.get("size"))
+    return ent
+
+
+def _apply_layout_entry(a, ent):
+    if ent.get("off"):
+        a.off = list(ent["off"])
+    if ent.get("t0") is not None:
+        a.t0 = float(ent["t0"])
+    t0 = float(a.t0 if isinstance(a.t0, (int, float)) else a.t0)
+    if ent.get("t1") is not None:
+        a.t1 = max(t0 + _MIN_LIFE, float(ent["t1"]))
+    if ent.get("cap") is not None and hasattr(a, "cap"):
+        a.cap = float(ent["cap"])
+    if ent.get("size") is not None and hasattr(a, "size"):
+        a.size = float(ent["size"])
+    lab = getattr(a, "label", None)
+    if isinstance(lab, dict) and isinstance(ent.get("label"), dict):
+        for k in ("x", "y", "size"):
+            if ent["label"].get(k) is not None:
+                lab[k] = ent["label"][k]
+
+
+def _leader_line_box(a, view, t, width=14):
+    if type(a).__name__ != "CountryLabel" or not getattr(a, "leader", None):
+        return None
+    from gt import _pos
+    x, y = _pos(a.pos, view, t)
+    x += getattr(a, "off", (0, 0))[0]
+    y += getattr(a, "off", (0, 0))[1]
+    try:
+        (sx, sy), (cx, cy), (tx, ty) = a._arrow_path(x, y, view, t)
+    except Exception:
+        return None
+    xs, ys = [sx, cx, tx], [sy, cy, ty]
+    pad = width
+    return (min(xs) - pad, min(ys) - pad, max(xs) + pad, max(ys) + pad)
+
+
+def _spline_obstacle_box(a, ep, view, t):
+    if not hasattr(a, "spline"):
+        return None
+    try:
+        import skia
+        import ggt_sprites as GS
+        dt = t - float(a.t0)
+        u = GS._ee(max(0.0, min(1.0, dt / max(getattr(a, "grow", 0.65), 0.01))))
+        pa = a.spath(view, t, a.spline)
+        pm = skia.PathMeasure(pa, False)
+        ln = float(pm.getLength()) * u
+        pts = []
+        for i in range(25):
+            pos = pm.getPosTan(ln * i / 24.0)
+            if pos:
+                pts.append((float(pos[0].x()), float(pos[0].y())))
+        if not pts:
+            return None
+        margin = float(getattr(a, "glow_w", 24)) + float((getattr(a, "halo", None) or {}).get("width", 44)) + 24
+        xs = [p[0] for p in pts]
+        ys = [p[1] for p in pts]
+        return (min(xs) - margin, min(ys) - margin, max(xs) + margin, max(ys) + margin)
+    except Exception:
+        return None
+
+
+def _gfx_obstacle_box(a, ep, view, t):
+    n = type(a).__name__
+    if n == "GlowSplineFX" or hasattr(a, "spline"):
+        b = _spline_obstacle_box(a, ep, view, t)
+        if b:
+            return b
+    if n in ("FlagBadge", "Icon", "Prop", "NoSign"):
+        return _sprite_box(a, view, t, getattr(a, "off", (0, 0)))
+    if n == "CountryLabel" and getattr(a, "leader", None):
+        return _leader_line_box(a, view, t)
+    return _sprite_box(a, view, t, getattr(a, "off", (0, 0)))
+
+
+def _obstacle_hits(a, ep, off, t, obstacles, caps):
+    ba = _box_at(a, ep, off, t)
+    if not ba:
+        return False
+    t0, t1 = _life(a)
+    for ob in obstacles:
+        ot0, ot1 = ob["t0"], ob["t1"]
+        if not _times_overlap(t0, t1, ot0, ot1):
+            continue
+        bb = ob["box_fn"](t)
+        if bb and _intersects(ba, bb):
+            return True
+    return False
 
 
 def _actor_id(a):
@@ -204,8 +324,21 @@ def _hits_caption(a, ep, off, caps, t0, t1, other_a=None):
     return False
 
 
-def _collides(a, ep, off, placed, caps):
+def _collides(a, ep, off, placed, caps, obstacles=None, label_xy=None):
     t0, t1 = _life(a)
+    lab = getattr(a, "label", None)
+    _lab_restore = None
+    if label_xy is not None and isinstance(lab, dict):
+        _lab_restore = (lab.get("x"), lab.get("y"))
+        lab["x"], lab["y"] = label_xy[0], label_xy[1]
+    try:
+        return _collides_inner(a, ep, off, placed, caps, obstacles, t0, t1)
+    finally:
+        if _lab_restore is not None:
+            lab["x"], lab["y"] = _lab_restore
+
+
+def _collides_inner(a, ep, off, placed, caps, obstacles, t0, t1):
     for p in placed:
         if not _times_overlap(t0, t1, p["t0"], p["t1"]):
             continue
@@ -214,6 +347,10 @@ def _collides(a, ep, off, placed, caps):
         bb = _box_at(p["actor"], ep, p["off"], tm)
         if ba and bb and _intersects(ba, bb):
             return True
+    if obstacles:
+        for tm in (t0 + 0.35 * (t1 - t0), 0.5 * (t0 + t1), t0 + 0.65 * (t1 - t0)):
+            if _obstacle_hits(a, ep, off, tm, obstacles, caps):
+                return True
     if _hits_caption(a, ep, off, caps, t0, t1):
         return True
     ub = _union_box_over_life(a, ep, off)
@@ -231,15 +368,41 @@ def _candidates(anchor_off):
             yield (ox + dx * r, oy + dy * r)
 
 
-def apply_cached(actors, cached):
-    """Restore actor.off from layout.json (same key). Returns True if all matched."""
-    by = {(x.get("type"), x.get("txt")): x for x in cached.get("actors", []) if x.get("off")}
+def _enforce_min_on_screen(actors, ep_actors=None):
+    """Replay min hold + flag timing after cache hit or partial apply."""
+    import fc_keepout as KO
+    pool = list(actors)
+    if ep_actors:
+        for a in ep_actors:
+            if a not in pool:
+                pool.append(a)
+    for a in pool:
+        t0 = float(a.t0 if isinstance(a.t0, (int, float)) else a.t0)
+        t1 = float(a.t1 if isinstance(a.t1, (int, float)) else a.t1)
+        if t1 - t0 > 0 and t1 - t0 < _MIN_LIFE and (KO.kind(a) == "text" or type(a).__name__ in ("FlagBadge", "Icon", "BigNum", "CountryLabel", "Pill")):
+            a.t1 = t0 + _MIN_LIFE
+        if type(a).__name__ in ("FlagBadge", "Cutout", "FadeCut", "FlagFill") and t1 - t0 < 1.0:
+            a.t1 = max(t1, t0 + 1.0)
+
+
+def apply_cached(actors, cached, ep_actors=None):
+    """Restore layout.json fields (offsets, timing, caps, embedded label positions)."""
+    by = {}
+    for x in cached.get("actors", []):
+        k = (x.get("type"), x.get("txt"))
+        if x.get("label", {}).get("text"):
+            k = (x.get("type"), str(x["label"]["text"]))
+        by[k] = x
     ok = 0
     for a in actors:
-        k = (type(a).__name__, getattr(a, "txt", ""))
+        k = _cache_key(a)
         if k in by:
-            a.off = list(by[k]["off"])
+            ent = by[k]
+            _apply_layout_entry(a, ent)
+            if ent.get("shrunk") and hasattr(a, "cap") and ent.get("cap") is not None:
+                a.cap = float(ent["cap"])
             ok += 1
+    _enforce_min_on_screen(actors, ep_actors)
     return ok > 0
 
 
@@ -251,7 +414,31 @@ def solve(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, force=Fa
     for a in ep.actors:
         if KO.kind(a) == "text" or type(a).__name__ in ("Cutout", "FadeCut", "FlagBadge", "Icon", "BigNum"):
             actors.append(a)
+        elif isinstance(getattr(a, "label", None), dict) and a.label.get("text"):
+            actors.append(a)
     actors.sort(key=lambda a: (_actor_priority(a), getattr(a, "t0", 0)))
+    obstacles = []
+    for a in ep.actors:
+        if a in actors:
+            continue
+        if KO.kind(a) != "gfx" and type(a).__name__ not in ("GlowSplineFX", "FlagBadge", "Icon"):
+            continue
+        t0, t1 = _life(a)
+
+        def _box_fn(t, actor=a):
+            view = ep.cam(t)[1]
+            return _gfx_obstacle_box(actor, ep, view, t)
+
+        obstacles.append(dict(actor=a, t0=t0, t1=t1, box_fn=_box_fn))
+    for a in actors:
+        if type(a).__name__ == "CountryLabel" and getattr(a, "leader", None):
+            t0, t1 = _life(a)
+
+            def _lb_fn(t, actor=a):
+                view = ep.cam(t)[1]
+                return _leader_line_box(actor, view, t)
+
+            obstacles.append(dict(actor=a, t0=t0, t1=t1, box_fn=_lb_fn))
 
     layout_path = os.path.join(here, "qc", "layout.json") if here else None
     key = _hash_key(spec_path, here) if (here and spec_path) else None
@@ -259,7 +446,7 @@ def solve(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, force=Fa
         if os.path.exists(layout_path):
             try:
                 cached = json.load(open(layout_path))
-                if cached.get("key") == key and apply_cached(actors, cached):
+                if cached.get("key") == key and apply_cached(actors, cached, ep_actors=ep.actors):
                     cached["cached_hit"] = True
                     return cached
             except Exception:
@@ -271,21 +458,32 @@ def solve(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, force=Fa
         pri = _actor_priority(a)
         o0 = list(getattr(a, "off", (0, 0)) or (0, 0))
         t0, t1 = _life(a)
+        lab = getattr(a, "label", None)
+        label_cands = []
+        if isinstance(lab, dict) and lab.get("text"):
+            lx, ly = float(lab.get("x", W // 2)), float(lab.get("y", H // 2))
+            if "DATE LINE" in str(lab.get("text", "")).upper():
+                lab["size"] = max(int(lab.get("size", 46)), 52)
+            for cand in _candidates((0, 0)):
+                label_cands.append((lx + cand[0], ly + cand[1]))
         best = None
-        for cand in _candidates(o0):
-            off = list(cand)
-            if _collides(a, ep, off, placed, caps):
+        trials = [(list(c), None) for c in _candidates(o0)]
+        trials += [(list(getattr(a, "off", (0, 0)) or (0, 0)), xy) for xy in label_cands]
+        for off, lxy in trials:
+            if _collides(a, ep, off, placed, caps, obstacles=obstacles, label_xy=lxy):
                 continue
             ub = _union_box_over_life(a, ep, off)
             if ub is None or not _in_safe(ub):
                 continue
-            dist = math.hypot(cand[0] - o0[0], cand[1] - o0[1])
+            dist = math.hypot(off[0] - o0[0], off[1] - o0[1]) + (0 if not lxy else math.hypot(lxy[0] - lab.get("x", 0), lxy[1] - lab.get("y", 0)) * 0.5)
             if best is None or dist < best[0]:
-                best = (dist, off)
+                best = (dist, off, lxy)
         if best:
             a.off = best[1]
+            if best[2] and isinstance(lab, dict):
+                lab["x"], lab["y"] = best[2][0], best[2][1]
             placed.append(dict(actor=a, t0=t0, t1=t1, off=a.off))
-            layout["actors"].append(dict(type=type(a).__name__, txt=getattr(a, "txt", ""), off=a.off))
+            layout["actors"].append(_layout_entry(a))
         elif pri >= _PRI["cutout"]:
             a.t1 = a.t0
             layout["dropped"].append(type(a).__name__)
@@ -311,7 +509,7 @@ def solve(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, force=Fa
             if off and ov < 0.12:
                 trial = list(off)
                 others = [p for p in placed if p.get("actor") is not a]
-                if not _collides(a, ep, trial, others, caps):
+                if not _collides(a, ep, trial, others, caps, obstacles=obstacles):
                     a.off = trial
                 else:
                     a.off = o_before
@@ -321,6 +519,13 @@ def solve(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, force=Fa
         if p:
             p["off"] = a.off
 
+    for a in ep.actors:
+        t0 = float(a.t0 if isinstance(a.t0, (int, float)) else a.t0)
+        t1 = float(a.t1 if isinstance(a.t1, (int, float)) else a.t1)
+        if t1 - t0 > 0 and t1 - t0 < _MIN_LIFE and (KO.kind(a) == "text" or type(a).__name__ in ("FlagBadge", "Icon", "BigNum", "CountryLabel", "Pill")):
+            a.t1 = t0 + _MIN_LIFE
+        if type(a).__name__ in ("FlagBadge", "Cutout", "FadeCut", "FlagFill") and t1 - t0 < 1.0:
+            a.t1 = max(t1, t0 + 1.0)
     if layout_path and key:
         os.makedirs(os.path.dirname(layout_path), exist_ok=True)
         json.dump(layout, open(layout_path, "w"), indent=1)

@@ -92,13 +92,35 @@ def meta(ns):
         cred_block = ""
         if os.path.exists(cred_p):
             cred_block = "\n\n" + open(cred_p).read().strip()
+        ep_meta = S.get("episode") or {}
+        playlist = ep_meta.get("playlistId") or S.get("playlistId") or ""
+        first_comment = ep_meta.get("firstComment") or S.get("firstComment") or ""
+        if not first_comment.strip():
+            first_comment = (lines.get("L01") or next(iter(lines.values()), "")).strip()
+            if first_comment and len(first_comment) > 220:
+                first_comment = first_comment[:217].rsplit(" ", 1)[0] + "..."
         m = dict(title=title[:95], description=" ".join(lines.values()) + "\n\nNarration: AI voice. Map imagery: USGS, EOX Sentinel-2 cloudless 2016 (CC BY 4.0), NASA Blue Marble where noted." + cred_block + "\n\n#shorts #geography #maps",
                  tags=list(S.get("places", []))[:10] + ["geography", "map", "shorts"], categoryId="27", defaultLanguage="en", defaultAudioLanguage="en",
-                 madeForKids=False, selfDeclaredMadeForKids=False, containsSyntheticMedia=True, doNotUpload=True, playlistId="", firstComment="")
+                 madeForKids=False, selfDeclaredMadeForKids=False, containsSyntheticMedia=True, doNotUpload=True, playlistId=playlist, firstComment=first_comment)
         json.dump(m, open(p, "w"), indent=1, ensure_ascii=False)
         status = "draft-created"
     else:
         m = json.load(open(p)); status = "kept"
+        S = ns.get("SPEC") or {}
+        ep_meta = S.get("episode") or {}
+        changed = False
+        if not m.get("firstComment"):
+            import fc_lines as _FL
+            _, lines = _FL.load_lines(os.path.join(ns["HERE"], "lines.json"))
+            fc = (ep_meta.get("firstComment") or S.get("firstComment") or lines.get("L01") or "").strip()
+            if fc:
+                m["firstComment"] = fc[:220]
+                changed = True
+        if not m.get("playlistId") and (ep_meta.get("playlistId") or S.get("playlistId")):
+            m["playlistId"] = ep_meta.get("playlistId") or S.get("playlistId")
+            changed = True
+        if changed:
+            json.dump(m, open(p, "w"), indent=1, ensure_ascii=False)
     cred_p = os.path.join(ns["HERE"], "qc", "licence_credits.txt")
     if os.path.exists(cred_p):
         block = open(cred_p).read().strip()

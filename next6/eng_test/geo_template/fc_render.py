@@ -15,7 +15,8 @@ import os, sys, json, hashlib, time, math, subprocess, numpy as np
 
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "15", "-pix_fmt", "yuv420p"]   # identical to epkit 'part'
 TPL = os.path.dirname(os.path.abspath(__file__))
-ROOT = "/workspace/next6/eng_test"
+sys.path.insert(0, TPL)
+from fc_paths import ENG_TEST as ROOT, FC_CACHE
 
 # ------------------------------------------------------------------ signatures
 def _stable(o, depth=0):
@@ -85,7 +86,7 @@ def chunk_sigs(ep, jobs, global_sig, fps):
         out.append(h.hexdigest())
     return out
 
-CACHE = os.environ.get("FC_CACHE", "/workspace/next6/.fc_cache")
+CACHE = FC_CACHE
 CACHE_MAX_GB = float(os.environ.get("FC_CACHE_GB", "3"))
 def chunk_dir(ep):
     """chunk cache lives OUTSIDE build_ggt so the standing cleanup rule (rm parts/video.mp4/mix.wav) keeps working."""
@@ -152,6 +153,8 @@ def _render_chunk(job):
 def warm(ep):
     """load everything forked workers should share: map layers, typefaces, FX textures, sprites (one frame per actor window)."""
     import mapr3 as M
+    if hasattr(M, "prewarm_layer_cache"):
+        M.prewarm_layer_cache()
     M.layers()
     try:
         import ggt_cinema_skills as CS

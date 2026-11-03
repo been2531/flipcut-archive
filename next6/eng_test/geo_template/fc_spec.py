@@ -99,6 +99,9 @@ def load(ep_file, spec_path=None):
     U0 = VW(cs["start"])
     SEGS = [(T(a), T(b), VW(v), kind) for a, b, v, kind in cs["segs"]]
     cam = GM.EaseCam(U0, SEGS, loop=cs.get("loop", True))
+    _motion_lim = None
+    if cs.get("motion_limits", S.get("style") == "lean2d") is not False:
+        _motion_lim = cs.get("motion_limits") if isinstance(cs.get("motion_limits"), dict) else {}
     # ---- actors
     mods = dict(GS=GS, GM=GM, FX=FX, CS=CS, K=K, gt=gt)
     A = []; aliases = {}
@@ -152,6 +155,8 @@ def load(ep_file, spec_path=None):
                         flashes=[(T(t), v) for t, v in E.get("flashes", [])], transitions=E.get("transitions", []), vign=E.get("vign", 0.22),
                         auto_flash=E.get("auto_flash", False), build_dir=E.get("build_dir", "build_ggt"), blurs=S.get("blurs", []),
                         globe=[(T(t), g) for t, g in E.get("globe", [])], **TLK)
+    if _motion_lim is not None:
+        cam.apply_motion_limits(**_motion_lim)
     try:
         import fc_layout as _FL
         _FL.solve(ep, caps=CAPS, here=HERE, spec_path=spec_path, log=lambda *a, **k: None)

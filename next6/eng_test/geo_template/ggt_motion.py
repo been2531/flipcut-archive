@@ -244,6 +244,33 @@ class EaseCam:
                 if g["kind"]=="arc": return g,u
                 return g,clamp(s._D(g,u)/g["d"])
         return s.S[-1],1.0
+    def apply_motion_limits(s, zoom_v=2.6, pan_v=1.5, zoom_a=7.0, pan_a=4.0, min_move=1.3):
+        """Clamp segment distance/duration so analytic preflight camera-smooth limits are met in the path itself."""
+        for _pass in range(3):
+            for i, g in enumerate(s.S):
+                dur = max(1e-3, g["tb"] - g["ta"])
+                if g["kind"] == "move" and dur < min_move:
+                    g["tb"] = g["ta"] + min_move
+                    dur = g["tb"] - g["ta"]
+                    if i + 1 < len(s.S) and abs(s.S[i + 1]["ta"] - g["tb"]) < 1e-6:
+                        s.S[i + 1]["ta"] = g["tb"]
+                cap_d = min(zoom_v * dur * 0.88, pan_v * dur * 0.88)
+                if g["kind"] in ("move", "drift") and g["d"] > cap_d:
+                    need = g["d"] / max(zoom_v * 0.88, 1e-3)
+                    if need > dur + 1e-3:
+                        g["tb"] = g["ta"] + need
+                        dur = g["tb"] - g["ta"]
+                        if i + 1 < len(s.S) and abs(s.S[i + 1]["ta"] - g["tb"]) < 1e-6:
+                            s.S[i + 1]["ta"] = g["tb"]
+                        cap_d = zoom_v * dur * 0.88
+                    r = cap_d / g["d"]
+                    g["d"] = cap_d
+                    g["hb"] *= r
+                    g["amp"] *= r
+                if g["kind"] == "arc" and g.get("arc_s") and g["d"] > cap_d * 1.15:
+                    g["arc_s"] = min(g["arc_s"] * 1.35, max(g["va"][2], g["vb"][2]) * 8.0)
+            if s.S:
+                s.TOT = s.S[-1]["tb"]
     def view(s,t):
         g,p=s.prog(t)
         if g["kind"]=="arc":

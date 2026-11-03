@@ -6,7 +6,16 @@ from PIL import Image
 Image.MAX_IMAGE_PIXELS=None
 W,H,FPS=1080,1920,30
 CY=880
-M3="/workspace/next6/eng_test/maps3"; D="/workspace/next6/eng_test/b1"
+try:
+    _GT = os.path.join(os.environ.get("FLIPCUT_ROOT", "/workspace/next6"), "eng_test", "geo_template")
+    if _GT not in sys.path:
+        sys.path.insert(0, _GT)
+    from fc_paths import MAPS3, ENG_TEST
+    M3 = MAPS3
+    D = os.path.join(ENG_TEST, "b1")
+except Exception:
+    M3 = "/workspace/next6/eng_test/maps3"
+    D = "/workspace/next6/eng_test/b1"
 FONTS="/usr/share/fonts/truetype/sand-box/google"
 TF_LAB=skia.Typeface.MakeFromFile(f"{FONTS}/Montserrat/static/Montserrat-ExtraBold.ttf") if os.path.exists(f"{FONTS}/Montserrat/static/Montserrat-ExtraBold.ttf") else skia.Typeface.MakeFromFile(f"{FONTS}/Poppins/Poppins-ExtraBold.ttf")
 TF_CAP=skia.Typeface.MakeFromFile(f"{FONTS}/Poppins/Poppins-SemiBold.ttf")
@@ -211,6 +220,13 @@ LAY={}
 LAYER_SPEC=[("world4",0,0,0),("asia6",500,1300,0.05),("kor9",1900,4200,0.05)]   # (mosaic, ramp start s, ramp full s, edge feather)
 def set_layers(spec):
     global LAYER_SPEC; LAYER_SPEC=spec; LAY.clear()
+def prewarm_layer_cache():
+    """Grade+feather every mosaic in LAYER_SPEC once (mmap .npy in LCACHE) before per-frame render."""
+    for nm, a, b, fe in LAYER_SPEC:
+        _layer(nm, fe)
+    layers()
+
+
 def layers():
     if not LAY:
         for nm,a,b,fe in LAYER_SPEC: LAY[nm]=_layer(nm,fe)
@@ -237,8 +253,30 @@ def draw_base(cv,view):
     if first==0: cv.drawColor(skia.Color(12,30,60))
     for i,(nm,a,b,fe) in enumerate(LAYER_SPEC):
         if i<first: continue
+        if alphas[i] <= 0.003:
+            continue
+        if not _layer_on_screen(L[nm], cx, cy, s):
+            continue
         put(L[nm],alphas[i],offs)
     cv.restore()
+def _layer_on_screen(l, cx, cy, s):
+    """False when this mosaic's mercator extent cannot intersect the current view (pixel-identical skip)."""
+    if os.environ.get("FC_NO_CULL") == "1":
+        return True
+    half = (W / 2) / max(s, 1e-9)
+    y0 = CY - (l["ytop"] - cy) * s
+    y1 = CY - (l["ybot"] - cy) * s
+    if max(y0, y1) < -4 or min(y0, y1) > H + 4:
+        return False
+    for o in (-2 * math.pi, 0, 2 * math.pi):
+        xc = cx + o
+        x0 = W / 2 + (l["x0"] - xc) * s
+        x1 = W / 2 + (l["x1"] - xc) * s
+        if x1 >= -4 and x0 <= W + 4:
+            return True
+    return False
+
+
 def _covers(l,fe,cx,cy,s):
     """True if the alpha==255 interior of layer l (feather fe, minus a mip-safe margin) covers the whole W x H frame"""
     if os.environ.get("FC_NO_CULL")=="1": return False

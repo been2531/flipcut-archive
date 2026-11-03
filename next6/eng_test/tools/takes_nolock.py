@@ -85,6 +85,10 @@ def _line_hash(txt, resp_used, speed):
     return hashlib.md5((txt + "|" + str(resp_used) + f"|sp{speed:.3f}").encode()).hexdigest()[:10]
 
 
+def _legacy_line_hash(txt, resp_used):
+    return hashlib.md5((txt + "|" + str(resp_used)).encode()).hexdigest()[:10]
+
+
 def synth_one(k, txt):
     tts_txt = txt
     resp_used = None
@@ -95,16 +99,26 @@ def synth_one(k, txt):
             tts_txt = re.sub(re.escape(pname), pentry["tts"], tts_txt, flags=re.I)
             resp_used = pentry["tts"]
     h = _line_hash(txt, resp_used, TTS_SPEED)
+    legacy_h = _legacy_line_hash(txt, resp_used)
     with _io_lock:
         info = json.load(open(f"{D}/tts/takes.json")) if os.path.exists(f"{D}/tts/takes.json") else {}
-    if info.get(k, {}).get("hash") == h and os.path.exists(f"{D}/tts/{k}_c.wav"):
+    prev = info.get(k, {})
+    prev_h = prev.get("hash")
+    prev_sp = float(prev.get("speed", TTS_SPEED))
+    if os.path.exists(f"{D}/tts/{k}_c.wav") and prev_h in (h, legacy_h) and abs(prev_sp - TTS_SPEED) < 1e-3:
+        if prev_h != h:
+            prev = dict(prev, hash=h, speed=TTS_SPEED)
+            info[k] = prev
+            with _io_lock:
+                json.dump(info, open(f"{D}/tts/takes.json", "w"), indent=1)
         return k, None
     ref = normalise_wer_text(txt, PR)
     best = None
-    for take in range(MAX_TAKES):
+
+    def _attempt_take(take, speed):
         raw_w = f"{D}/tts/{k}_raw{take}.wav"
         subprocess.run(
-            [VENV_SUPERTONIC, "tts", tts_txt, "-o", raw_w, "--voice", "M1", "--lang", "en", "--steps", "12", f"--speed", str(TTS_SPEED)],
+            [VENV_SUPERTONIC, "tts", tts_txt, "-o", raw_w, "--voice", "M1", "--lang", "en", "--steps", "12", f"--speed", str(speed)],
             check=True,
             capture_output=True,
         )
@@ -121,12 +135,20 @@ def synth_one(k, txt):
         sf.write(tpath, x, sr)
         heard = text(load16(tpath))
         wer = jiwer.wer(ref, normalise_wer_text(heard, PR)) if heard else 1.0
-        print(k, "take", take, "WER %.2f" % wer, "speed", TTS_SPEED, "|", heard, flush=True)
+        print(k, "take", take, "WER %.2f" % wer, "speed", speed, "|", heard, flush=True)
+        return wer, tpath, heard, take
+
+    for take in range(MAX_TAKES):
+        wer, tpath, heard, take_i = _attempt_take(take, TTS_SPEED)
         if best is None or wer < best[0]:
-            best = (wer, tpath, heard, take)
+            best = (wer, tpath, heard, take_i)
         if wer <= WER_OK:
             break
     wer, tpath, heard, take = best
+    if wer > WER_OK and abs(TTS_SPEED - 1.0) > 1e-3:
+        wer1, tpath1, heard1, take1 = _attempt_take(MAX_TAKES, 1.0)
+        if wer1 < wer:
+            wer, tpath, heard, take = wer1, tpath1, heard1, take1
     warn_high_wer = wer > WER_OK
     if warn_high_wer:
         print(f"WARN {k} best WER {wer:.2f} > {WER_OK} after {MAX_TAKES} takes (keeping best take)", flush=True)

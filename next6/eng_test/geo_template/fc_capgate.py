@@ -266,13 +266,33 @@ def text_occlusion(ep, TOT, caps=None, fps=30.0, sc=0.5, a_text=0.5, a_gfx=0.15,
                     finally: KO.ENABLED[0] = en
                     f2 = float((tm & (g2 >= RAW_A)).sum()) / max(1, int(tm.sum()))
                     if f2 > RAW_FRAC / 2: who.append((_name(a) + f" under text {f2:.0%}", int(f2 * 100)))
-            rows.append(dict(t=t, px=k, hits=who or [("(combined)", k)]))
+            rows.append(dict(t=t, px=k, raw_frac=rf_, hits=who or [("(combined)", k)]))
     runs = []
     for r in rows:
         if runs and r["t"] - runs[-1][-1]["t"] <= 1.5 / fps: runs[-1].append(r)
         else: runs.append([r])
-    fails = [f"[text-occlusion] {rs[0]['t']:.2f}-{rs[-1]['t']:.2f}s graphics cover text: {sorted(set(h[0] for x in rs for h in x['hits']))} (max {max(x['px'] for x in rs)} half-res px)" for rs in runs]
+    fails = [f"[text-occlusion] {rs[0]['t']:.2f}-{rs[-1]['t']:.2f}s graphics cover text: {sorted(set(h[0] for x in rs for h in x['hits']))} (max {max(x['px'] for x in rs)} half-res px, raw {max((x.get('raw_frac') or 0) for x in rs) * 100:.0f}%)" for rs in runs]
     return rows, fails
+
+
+def classify_text_occlusion_lean(rows, fps, min_dur=0.3, min_frac=0.05):
+    """lean2d: FAIL when raw coverage >= min_frac for >= min_dur; shorter/smaller -> warn."""
+    runs = []
+    for r in rows:
+        if runs and r["t"] - runs[-1][-1]["t"] <= 1.5 / fps:
+            runs[-1].append(r)
+        else:
+            runs.append([r])
+    hard, warn = [], []
+    for rs in runs:
+        dur = rs[-1]["t"] - rs[0]["t"]
+        rf = max((x.get("raw_frac") or 0) for x in rs)
+        msg = f"[text-occlusion] {rs[0]['t']:.2f}-{rs[-1]['t']:.2f}s graphics cover text: {sorted(set(h[0] for x in rs for h in x['hits']))} (max {max(x['px'] for x in rs)} half-res px, raw {rf * 100:.0f}%)"
+        if dur + 1e-6 >= min_dur and rf >= min_frac:
+            hard.append(msg)
+        else:
+            warn.append(msg)
+    return hard, warn
 
 
 def split_occlusion_runs(fails, min_dur=0.3):

@@ -292,8 +292,10 @@ for _i1 in range(len(ks)-1):
         if _wmax<_req:
             _bal_fails.append(f"{_k1}->{_k2} (dist={_dist:.0f}km, w_max={_wmax:.0f}km < {_req:.0f}km)")
 R["camera"]["ballistic_fails"]=_bal_fails
-if _bal_fails:
+if _bal_fails and not _LEAN:
     fail("camera",f"cross-region transition does not zoom out wide enough: {_bal_fails} (lesson af)")
+elif _bal_fails and _LEAN:
+    for _m in _bal_fails: _warn("camera", f"ballistic (lean2d n/a): {_m}")
 if _part_edges and _cok!="ALL":
     fail("camera",f"{len(_part_edges)} frames show a visible rectangular plate edge inside the 9:16 viewport, e.g. {_part_edges[:4]} (lesson ad)")
 # (2026-11-03) [land-seam] Sentinel-2 swath/mosaic seams on land (lesson 2026-10-21 pass 10/11, user 2026-11-03 "already solved"):
@@ -903,16 +905,21 @@ else:
             _mp4f=f"{EPD}/{os.path.basename(EPD)}.mp4"
             if os.path.exists(_mp4f) and os.path.getmtime(_mp4f)>=os.path.getmtime(_tf)-5:
                 R["thumb"]["mp4_frame0_embedded"]=True
-# (j) upload checklist on --release (lesson j)
-if "--release" in OPT:
-    try:
-        _m=json.load(open(f"{EPD}/meta.json")); _L=_m.get("localizations",{})
-        if len(_L)<24 or "ko" not in _L: fail("meta",f"{len(_L)} localizations (need 24 incl. ko; lesson j)")
-        if _m.get("containsSyntheticMedia") is not True: fail("meta","containsSyntheticMedia must be true")
-        if not _m.get("firstComment"): fail("meta","firstComment missing")
-        if not _m.get("playlistId"): fail("meta","playlistId missing")
-        if _m.get("defaultLanguage","en")!="en" or _m.get("defaultAudioLanguage","en")!="en": fail("meta","default languages must be en")
-    except FileNotFoundError: pass
+# (j) upload checklist on --release (lesson j); lean2d dev builds warn until packaging fills meta
+try:
+    _m=json.load(open(f"{EPD}/meta.json")); _L=_m.get("localizations",{})
+    _meta_issues=[]
+    if len(_L)<24 or "ko" not in _L: _meta_issues.append(f"{len(_L)} localizations (need 24 incl. ko)")
+    if _m.get("containsSyntheticMedia") is not True: _meta_issues.append("containsSyntheticMedia must be true")
+    if not _m.get("firstComment"): _meta_issues.append("firstComment missing")
+    if not _m.get("playlistId"): _meta_issues.append("playlistId missing")
+    if _m.get("defaultLanguage","en")!="en" or _m.get("defaultAudioLanguage","en")!="en": _meta_issues.append("default languages must be en")
+    if _meta_issues:
+        if "--release" in OPT: 
+            for _mi in _meta_issues: fail("meta", _mi + " (lesson j)")
+        elif _LEAN:
+            for _mi in _meta_issues: _warn("meta", _mi + " (fill via fc_post.meta / episode.json before --release)")
+except FileNotFoundError: pass
 # (ao/ap) mobile minimum font size floor >= 34px & stiff 4-point polygon box ban (lesson ao/ap, 2026-10-27 t613u-t614u)
 _LEGACY_FONT_EPS={"netherlands-maeslant","korea-shelters","tokyo-gcans","saemangeum-seawall","naro-space-center","kansai-airport","nvidia-story","unabomber-mystery","ai-story"}
 _src_txt=open(SRC).read()
@@ -1330,7 +1337,9 @@ try:
     _to_rows, _to_f = _CG.text_occlusion(ep, TOT, list(getattr(ep, "caps", []) or []), fps=_oc_fps)
     R["text_occlusion"] = dict(frames_failing=len(_to_rows), first=_to_rows[:6])
     if _LEAN:
-        for _m in _to_f[:20]: _warn("text-occlusion", _m)
+        _toh, _tow = _CG.classify_text_occlusion_lean(_to_rows, _oc_fps, min_dur=0.3, min_frac=0.05)
+        for _m in _toh[:15]: fail("text-occlusion", _m)
+        for _m in _tow[:20]: _warn("text-occlusion", _m)
     else:
         for _m in _to_f[:15]: fail("text-occlusion", _m)
         if len(_to_f) > 15: fail("text-occlusion", f"... and {len(_to_f) - 15} more runs")

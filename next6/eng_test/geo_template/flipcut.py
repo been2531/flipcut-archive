@@ -16,7 +16,7 @@ import os, sys, json, time, hashlib, subprocess, shutil, glob
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 TPL = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TPL)
-from fc_paths import FLIPCUT_ROOT, ENG_TEST, VENV_MAP, VENV_KOKORO
+from fc_paths import FLIPCUT_ROOT, ENG_TEST, FC_CACHE, FLIPCUT_SYNC, VENV_MAP, VENV_KOKORO
 
 ROOT = ENG_TEST
 PY_MAP = VENV_MAP
@@ -154,7 +154,10 @@ class Pipeline:
         if miss: return s.done("maps", "", time.time() - t, ok=False, note=f"missing mosaics {miss}: fetch them first (MAP_FORMAT.md)")
         key = maps_sig(ns["LAYERS"])
         if s.cached("maps", key) and all(os.path.exists(M._layer_key(n, fe)) for n, a, b, fe in ns["LAYERS"]): return s.skip("maps")
-        M.layers()
+        if hasattr(M, "prewarm_layer_cache"):
+            M.prewarm_layer_cache()
+        else:
+            M.layers()
         s.done("maps", key, time.time() - t, note=f"{len(ns['LAYERS'])} layers graded+cached")
     def st_assets(s):
         t = time.time(); ns = s.load_ns(); import fc_assets
@@ -224,7 +227,7 @@ class Pipeline:
         key = H(open(f"{B}/timeline.json", "rb").read(), open(f"{B}/sfx.json", "rb").read(), open(f"{B}/music.json", "rb").read(),
                 fsig(*[f"{s.HERE}/tts/{k}_c.wav" for k in tl["lines"]], ep.music["file"]),
                 open(f"{ROOT}/remake/geo3d/mixkit.py", "rb").read(), open(f"{ROOT}/remake/geo3d/mixkit2.py", "rb").read() if os.path.exists(f"{ROOT}/remake/geo3d/mixkit2.py") else b"")
-        cdir = f"/workspace/next6/.fc_cache/{s.slug}"; os.makedirs(cdir, exist_ok=True); cmix = f"{cdir}/mix_{key[:16]}.wav"
+        cdir = os.path.join(FC_CACHE, s.slug); os.makedirs(cdir, exist_ok=True); cmix = f"{cdir}/mix_{key[:16]}.wav"
         hit = os.path.exists(cmix) and "mix" not in s.o["force"]
         import fc_bgm as _BG
         _BG.ensure(ep.music["file"])
@@ -262,7 +265,7 @@ class Pipeline:
     def st_sync(s):
         t = time.time()
         if not s.o["sync"]: s.report.append(("sync", 0.0, "skipped", "pass --sync")); print("[sync     ] skipped (pass --sync)"); return
-        r = subprocess.run(["bash", "/workspace/next6/flipcut_sync.sh"], capture_output=True, text=True)
+        r = subprocess.run(["bash", FLIPCUT_SYNC], capture_output=True, text=True)
         ok = "pushed to github.com" in r.stdout or "no file changes" in r.stdout
         s.done("sync", "", time.time() - t, ok=ok, note=" | ".join(l for l in r.stdout.splitlines() if "pushed" in l or "committed" in l or "ERROR" in l)[:200])
     # -------------------------------------------------------------- driver
@@ -364,7 +367,7 @@ def main(argv):
     elif cmd == "status": print(json.dumps(p.state, indent=1))
     elif cmd == "clean":
         p.o["only"] = {"cleanup"}; p.run()
-        if "--purge-cache" in argv: shutil.rmtree(f"/workspace/next6/.fc_cache/{slug}", ignore_errors=True); print("purged cache")
+        if "--purge-cache" in argv: shutil.rmtree(os.path.join(FC_CACHE, slug), ignore_errors=True); print("purged cache")
     else: print(__doc__); return 2
     return 0
 
