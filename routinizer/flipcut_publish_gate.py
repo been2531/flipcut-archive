@@ -30,6 +30,7 @@ import os
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -117,6 +118,33 @@ def api_put_status(at, video_id, status):
     return json.load(urllib.request.urlopen(r, timeout=60))
 
 
+WRITE_SCOPES = ("https://www.googleapis.com/auth/youtube", "https://www.googleapis.com/auth/youtube.force-ssl")
+CHANNELS = os.environ.get("RZ_CHANNELS", "/home/box/routinizer/channels.json")
+_DEFAULT = {"globeflip": {"channel_id": yt.CHANNEL, "token": yt.TOKEN, "client": yt.CLIENT}}
+
+
+def channel_auth(ch):
+    """-> (access_token, scopes) for a channel profile, after verifying the token's own channel id (before any write)."""
+    try:
+        prof = json.load(open(CHANNELS, encoding="utf-8"))[ch]
+    except (OSError, ValueError, KeyError):
+        prof = _DEFAULT[ch]
+    c = json.load(open(os.path.expanduser(prof["client"])))
+    c = c.get("installed") or c.get("web") or c
+    t = json.load(open(os.path.expanduser(prof["token"])))
+    body = urllib.parse.urlencode(dict(client_id=c["client_id"], client_secret=c["client_secret"],
+                                       refresh_token=t["refresh_token"], grant_type="refresh_token")).encode()
+    try:
+        r = json.load(urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", data=body), timeout=30))
+    except urllib.error.HTTPError as e:
+        raise yt.AuthError(f"token refresh failed: HTTP {e.code}")
+    at = r["access_token"]
+    ids = [i["id"] for i in yt.get(at, yt.Y + "/channels", dict(part="id", mine="true")).get("items", [])]
+    if ids != [prof["channel_id"]]:
+        raise RuntimeError(f"token channel {ids} != expected {prof['channel_id']}")
+    return at, (r.get("scope") or t.get("scope") or "").split()
+
+
 def list_videos(at, ids):
     out = {}
     for i in range(0, len(ids), 50):
@@ -195,17 +223,25 @@ def cycle(st, dry):
         rz.log(NAME, "skip cycle (yield):", why)
         st.heartbeat(result="yielded", reason=why, pending=len(items), dry_run=dry)
         return
-    try:
-        at = yt.access_token()
-    except yt.AuthError as e:
-        rz.alert(st, "token_expired", "youtube", f"YouTube auth failed: {e}. Re-login needed (npm run upload -- login).",
-                 severity="error", dry_run=dry)
+    auth, vids = {}, {}
+    for ch in sorted({i.get("channel", "globeflip") for i in items.values()}):
+        try:
+            auth[ch] = channel_auth(ch)
+        except (yt.AuthError, RuntimeError, KeyError, OSError, ValueError) as e:
+            rz.alert(st, "token_expired" if isinstance(e, yt.AuthError) else "channel_guard", ch,
+                     f"{ch}: YouTube auth/channel check failed: {str(e)[:200]}; its queue items are skipped", severity="error", dry_run=dry)
+            continue
+        vids.update(list_videos(auth[ch][0], [k for k, i in items.items() if i.get("channel", "globeflip") == ch]))
+    if not auth:
         st.heartbeat(result="auth_error", dry_run=dry)
         return
-    vids = list_videos(at, list(items))
     conf = st.data.setdefault("confirm", {})
     report = []
     for vid, it in items.items():
+        ch = it.get("channel", "globeflip")
+        if ch not in auth:
+            report.append((vid, f"SKIP {ch} auth failed")); continue
+        at, scopes = auth[ch]
         v = vids.get(vid)
         if not v:
             rz.alert(st, "video_missing", vid, f"publish queue item {vid} not found on channel", dry_run=dry)
@@ -261,6 +297,11 @@ def cycle(st, dry):
         if dry:
             report.append((vid, f"WOULD FLIP -> {kind} {body.get('privacyStatus')} {body.get('publishAt', '')} {json.dumps(det)}"))
             continue
+        if not any(x in scopes for x in WRITE_SCOPES):
+            rz.alert(st, "scope_missing", ch, f"{ch} token lacks youtube/youtube.force-ssl: cannot publish {vid}; re-auth that "
+                     f"channel with youtube.force-ssl (video stays private, thumbnail confirmed)", severity="error",
+                     repeat_hours=24, dry_run=dry)
+            report.append((vid, "CONFIRMED but token cannot videos.update")); continue
         update_item(vid, dry, state="flipping", claim_at=rz.iso(), claim_target=body, check=det)
         try:
             resp = api_put_status(at, vid, body).get("status", {})

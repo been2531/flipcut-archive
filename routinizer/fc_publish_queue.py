@@ -112,7 +112,7 @@ def _thumb_path(meta_path, meta):
     return t
 
 
-def register(video_id, meta_path, meta=None, uploaded_status=None, publishAt=None, privacy=None, thumb=None):
+def register(video_id, meta_path, meta=None, uploaded_status=None, publishAt=None, privacy=None, thumb=None, channel="globeflip"):
     """Add an uploaded (private) video to the publish queue. Idempotent: re-registering keeps progress.
     publishAt / privacy / thumb override meta.json (scripts whose schedule comes from argv or a constant)."""
     if video_id in NEVER_QUEUE:
@@ -127,7 +127,7 @@ def register(video_id, meta_path, meta=None, uploaded_status=None, publishAt=Non
         if cur:
             return cur
         q["items"][video_id] = it = dict(
-            videoId=video_id, title=meta.get("title"), meta=os.path.abspath(meta_path), thumb=thumb,
+            videoId=video_id, channel=channel, title=meta.get("title"), meta=os.path.abspath(meta_path), thumb=thumb,
             thumb_exists=bool(thumb and os.path.exists(thumb)),
             intended_privacy="public" if pa else intended, intended_publishAt=pa,
             uploaded_status=uploaded_status, registered_at=rz.iso(), state="pending",
