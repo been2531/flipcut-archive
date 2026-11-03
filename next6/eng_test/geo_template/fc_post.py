@@ -86,7 +86,8 @@ def meta(ns):
     if not os.path.exists(p):
         S = ns.get("SPEC") or {}; T = ns.get("THUMB") or {}
         title = (T.get("why") or slug).split("title:", 1)[-1].strip()
-        lines = json.load(open(os.path.join(ns["HERE"], "lines.json")))
+        import fc_lines as _FL
+        _, lines = _FL.load_lines(os.path.join(ns["HERE"], "lines.json"))
         cred_p = os.path.join(ns["HERE"], "qc", "licence_credits.txt")
         cred_block = ""
         if os.path.exists(cred_p):

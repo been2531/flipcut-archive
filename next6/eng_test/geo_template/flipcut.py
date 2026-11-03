@@ -14,9 +14,13 @@ Stages (each cached by an input hash; unchanged inputs are skipped):
 Per-stage seconds + cache hits go to country/<slug>/ggt/qc/flipcut_stages.json.  Never uploads or schedules anything."""
 import os, sys, json, time, hashlib, subprocess, shutil, glob
 os.environ.setdefault("OMP_NUM_THREADS", "1")
-TPL = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(TPL)
+TPL = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TPL)
-PY_MAP = "/workspace/venv-map/bin/python"; PY_KOKORO = "/workspace/venv-kokoro/bin/python"
+from fc_paths import FLIPCUT_ROOT, ENG_TEST, VENV_MAP, VENV_KOKORO
+
+ROOT = ENG_TEST
+PY_MAP = VENV_MAP
+PY_KOKORO = VENV_KOKORO
 if __name__ == "__main__" and os.path.exists(PY_MAP) and not os.environ.get("FC_REEXEC"):
     try: import skia  # noqa: F401
     except ImportError: os.environ["FC_REEXEC"] = "1"; os.execv(PY_MAP, [PY_MAP] + sys.argv)   # `python3 flipcut.py ...` works too: hop into the render venv
@@ -93,7 +97,8 @@ class Pipeline:
         import fc_lines as _FL
         script_locked, lines = _FL.load_lines(f"{s.HERE}/lines.json")
         try:
-            tts_speed = json.load(open(s.SPEC)).get("episode", {}).get("tts_speed", 1.10)
+            _S = json.load(open(s.SPEC))
+            tts_speed = float(_S["tts_speed"]) if _S.get("tts_speed") is not None else float(_S.get("episode", {}).get("tts_speed", 1.10))
         except Exception:
             tts_speed = 1.10
         PR = json.load(open(f"{TPL}/pronunciations.json")) if os.path.exists(f"{TPL}/pronunciations.json") else {}
@@ -103,7 +108,7 @@ class Pipeline:
             used = None
             for pn, pe in PR.items():
                 if isinstance(pe, dict) and pe.get("tts") and pn.lower() in txt.lower() and pe["tts"] != pn: used = pe["tts"]
-            h = hashlib.md5((txt + "|" + str(used)).encode()).hexdigest()[:10]
+            h = _FL.tts_line_hash(txt, used, tts_speed)
             if not os.path.exists(f"{s.HERE}/tts/{k}_c.wav"): missing.append(k)
             elif info.get(k, {}).get("hash") != h: drift.append(k)
         forced = [f for f in s.o["force"] if f == "tts" or f.startswith("tts:")]
@@ -115,7 +120,7 @@ class Pipeline:
         redo += [f.split(":", 1)[1] for f in forced if ":" in f]
         redo = [k for k in dict.fromkeys(redo) if k in lines]
         if drift and not redo: print(f"[tts      ] WARN text changed since synthesis for {drift}; keeping existing approved takes (use --force tts:<L> to re-voice)", flush=True)
-        key = H(lines, fsig(*[f"{s.HERE}/tts/{k}_c.wav" for k in lines]))
+        key = H(lines, round(tts_speed, 3), fsig(*[f"{s.HERE}/tts/{k}_c.wav" for k in lines]))
         if not redo and s.cached("tts", key): return s.skip("tts")
         if redo:
             print(f"[tts      ] synthesising {redo} (max 2 takes, WER<=0.15, speed={tts_speed})", flush=True)
@@ -129,14 +134,19 @@ class Pipeline:
             json.dump(info, open(f"{s.HERE}/tts/takes.json", "w"), indent=1)
             sub = f"{s.HERE}/tts/_redo_lines.json"; json.dump({k: lines[k] for k in redo}, open(sub, "w"), indent=1)
             subprocess.run([PY_KOKORO, f"{ROOT}/tools/takes_nolock.py", s.HERE, sub], check=True, cwd=s.HERE)
-            os.remove(sub); key = H(lines, fsig(*[f"{s.HERE}/tts/{k}_c.wav" for k in lines]))
+            os.remove(sub); key = H(lines, round(tts_speed, 3), fsig(*[f"{s.HERE}/tts/{k}_c.wav" for k in lines]))
         if redo or "wordalign" in s.o["force"] or not os.path.exists(f"{s.HERE}/tts/words.json"):
             try:
                 import fc_wordalign as WA
                 WA.align_episode(s.HERE, lines)
             except Exception as e:
                 print(f"[tts      ] WARN wordalign: {e} (timeline uses proportional fallback)", flush=True)
-        s.done("tts", key, time.time() - t, note=f"{len(lines)} lines, re-voiced={redo}, text-drift kept={[k for k in drift if k not in redo]}")
+        info = json.load(open(f"{s.HERE}/tts/takes.json")) if os.path.exists(f"{s.HERE}/tts/takes.json") else {}
+        wer_warn = [k for k in lines if info.get(k, {}).get("wer_warn")]
+        note = f"{len(lines)} lines, re-voiced={redo}, text-drift kept={[k for k in drift if k not in redo]}"
+        if wer_warn:
+            note += f", WER>{0.15} kept best take (warn): {wer_warn}"
+        s.done("tts", key, time.time() - t, note=note)
     def st_maps(s):
         """mosaics must exist; graded + feathered layers are cached as raw .npy (mapr3 LCACHE) keyed by layer/grade/mtime."""
         t = time.time(); ns = s.load_ns(); import mapr3 as M

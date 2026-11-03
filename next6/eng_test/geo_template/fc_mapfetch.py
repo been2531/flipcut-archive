@@ -63,7 +63,17 @@ def regenerate_mosaic(name, src=None, for_release=True):
     lon0, lat0, lon1, lat1 = meta_bounds_lonlat(meta)
     src = resolve_src(src or meta.get("src"), for_release=for_release)
     os.chdir(M3)
-    return mosaic_hr.build_hr(z, name, lon0, lat0, lon1, lat1, src=src)
+    meta = mosaic_hr.build_hr(z, name, lon0, lat0, lon1, lat1, src=src)
+    ensure_deseam(name)
+    return meta
+
+
+def ensure_deseam(name):
+    """default land-seam step for every (re)built mosaic (2026-11-03): seam-free BMNG land reference on the exact grid
+    (maps3/deseam.py); without it mapr3.preclean's land_src=bmng fix is silently skipped."""
+    sys.path.insert(0, M3)
+    import deseam
+    return deseam.ensure_bmng(name)
 
 
 def list_episode_mosaics():

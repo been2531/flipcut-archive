@@ -183,7 +183,8 @@ class EaseCam:
         for ta,tb,vb,kind in s.segs:
             ta=gt.T(ta,tl); tb=gt.T(tb,tl); va=V[-1]; V.append(vb)
             arc_s = None
-            if isinstance(kind, (tuple, list)) and len(kind)==2 and kind[0]=="arc":
+            smooth = isinstance(kind, (tuple, list)) and len(kind)==2 and kind[0]=="arc2"   # (2026-11-03) arc2 = arc with a C2-smooth altitude bell
+            if isinstance(kind, (tuple, list)) and len(kind)==2 and kind[0] in ("arc","arc2"):
                 lat_m = 0.5*(math.degrees(2*math.atan(math.exp(va[1]))-math.pi/2) + math.degrees(2*math.atan(math.exp(vb[1]))-math.pi/2))
                 arc_s = W*6371.0*math.cos(math.radians(lat_m))/float(kind[1])
                 kind_str = "arc"
@@ -191,7 +192,12 @@ class EaseCam:
                 kind_str = str(kind)
             dz=math.log(vb[2]/va[2]); dp=math.hypot(((vb[0]-va[0]+math.pi)%(2*math.pi))-math.pi,vb[1]-va[1])*min(va[2],vb[2])/W
             d=abs(dz)+dp; dirv=np.array([dz,(((vb[0]-va[0]+math.pi)%(2*math.pi))-math.pi)*min(va[2],vb[2])/W,(vb[1]-va[1])*min(va[2],vb[2])/W]); dirv=dirv/(np.linalg.norm(dirv)+1e-12)
-            s.S.append(dict(ta=ta,tb=tb,va=va,vb=vb,d=max(d,1e-6),kind=kind_str,arc_s=arc_s,dir=dirv))
+            g_=dict(ta=ta,tb=tb,va=va,vb=vb,d=max(d,1e-6),kind=kind_str,arc_s=arc_s,dir=dirv,smooth=smooth)
+            if smooth:   # arc2 pan progress weighted by 1/scale x min-jerk speed: the camera travels while it is high (screen pan speed stays low)
+                uu=np.linspace(0,1,401); mj=(uu**4)*(35-84*uu+70*uu*uu-20*uu**3); bell=16*uu*uu*(1-uu)**2
+                lns=(1-bell)*((1-mj)*math.log(va[2])+mj*math.log(vb[2]))+bell*math.log(arc_s)
+                wt=np.exp(-lns)*140*uu**3*(1-uu)**3; cw=np.concatenate([[0.0],np.cumsum((wt[1:]+wt[:-1])/2)]); g_["wtab"]=(uu,cw/cw[-1])
+            s.S.append(g_)
         for a,b in zip(s.S,s.S[1:]): assert abs(a["tb"]-b["ta"])<1e-6,(a["tb"],b["ta"])
         n=len(s.S); s.TOT=s.S[-1]["tb"]
         sp=lambda g:g["d"]/(g["tb"]-g["ta"])
@@ -228,11 +234,12 @@ class EaseCam:
             u=p
             # Smooth minimum-jerk S-curve pan (zero velocity at endpoints, smooth constant glide across mid-ocean!)
             w=(u**4)*(35.0-84.0*u+70.0*u*u-20.0*u*u*u)
+            wp=float(np.interp(u,*g["wtab"])) if g.get("wtab") is not None else w   # arc2: altitude-weighted pan progress
             dx=((vb[0]-va[0]+math.pi)%(2*math.pi))-math.pi
-            cx=((va[0]+dx*w+math.pi)%(2*math.pi))-math.pi
-            cy=va[1]+(vb[1]-va[1])*w
+            cx=((va[0]+dx*wp+math.pi)%(2*math.pi))-math.pi
+            cy=va[1]+(vb[1]-va[1])*wp
             # Smooth bell-curve altitude in log-scale peaking at sm at u=0.5
-            bell=math.sin(math.pi*u)
+            bell=16.0*u*u*(1.0-u)**2 if g.get("smooth") else math.sin(math.pi*u)   # arc2: zero zoom velocity+accel at both ends (passes [camera-smooth])
             lns=(1.0-bell)*((1.0-w)*math.log(va[2])+w*math.log(vb[2]))+bell*math.log(sm)
             return (cx,cy,math.exp(lns))
         return M.lerpview(g["va"],g["vb"],p)

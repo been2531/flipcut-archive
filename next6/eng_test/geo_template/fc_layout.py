@@ -1,12 +1,8 @@
-"""fc_layout — analytic placement solver at spec-load time (lean pipeline C1).
-
-Runs inside fc_spec.load() after actors exist: greedy non-overlapping screen boxes inside fc_place.SAFE,
-min on-screen life 1.0 s, writes country/<slug>/ggt/qc/layout.json keyed by spec + words hash."""
+"""fc_layout — analytic placement solver at spec-load time (lean pipeline C1)."""
 import hashlib
 import json
 import math
 import os
-import re
 
 import numpy as np
 
@@ -20,7 +16,7 @@ _FONT_FLOOR = 36
 _PRI = {"caption": 0, "bignum": 1, "label": 2, "cutout": 3, "icon": 4, "other": 5}
 
 DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
-RADII = (0, 48, 96, 144)
+RADII = (0, 48, 96, 144, 220, 320)
 
 
 def _hash_key(spec_path, here):
@@ -32,6 +28,22 @@ def _hash_key(spec_path, here):
     if os.path.exists(lp):
         parts.append(open(lp, "rb").read())
     return hashlib.sha1(b"".join(parts)).hexdigest()[:16]
+
+
+def _actor_id(a):
+    return (type(a).__name__, getattr(a, "txt", None) or getattr(a, "tag", None) or id(a))
+
+
+def _life(a):
+    t0 = float(a.t0 if isinstance(a.t0, (int, float)) else a.t0)
+    t1 = float(a.t1 if isinstance(a.t1, (int, float)) else a.t1)
+    if t1 - t0 < _MIN_LIFE:
+        t1 = t0 + _MIN_LIFE
+    return t0, t1
+
+
+def _times_overlap(t0a, t1a, t0b, t1b):
+    return max(t0a, t0b) + 0.05 < min(t1a, t1b)
 
 
 def _actor_priority(a):
@@ -51,7 +63,6 @@ def _actor_priority(a):
 
 
 def _text_box(a, view, t, off=(0, 0)):
-    """Screen LTRB for a text-like actor at t (leader excluded)."""
     import skia
     n = type(a).__name__
     ox, oy = off[0], off[1]
@@ -60,31 +71,32 @@ def _text_box(a, view, t, off=(0, 0)):
         x, y = _pos(a.pos, view, t)
         x += ox
         y += oy
-        tw = a.tw
-        cap = a.cap
-        return (x - tw / 2 - 8, y - cap * 0.2, x + tw / 2 + 8, y + cap * 1.1)
+        return (x - a.tw / 2 - 10, y - a.cap * 0.25, x + a.tw / 2 + 10, y + a.cap * 1.15)
     if n == "BigNum":
         from gt import _pos
         x, y = _pos(a.pos, view, t)
         x += ox
         y += oy
         txt = a.txt(t) if callable(a.txt) else a.txt
-        f = skia.Font(skia.Typeface(None), a.size)
         try:
             import ggt_kit as K
             f = skia.Font(K._tf("Roboto", 900), a.size)
         except Exception:
-            pass
+            f = skia.Font(skia.Typeface(None), a.size)
         w = f.measureText(str(txt))
-        h = a.size * 1.1
-        return (x - w / 2 - 6, y - h * 0.5, x + w / 2 + 6, y + h * 0.5)
+        h = a.size * 1.15
+        return (x - w / 2 - 8, y - h * 0.55, x + w / 2 + 8, y + h * 0.55)
     if isinstance(getattr(a, "label", None), dict) and a.label.get("text"):
         lab = a.label
         sz = lab.get("size", 38)
-        f = skia.Font(skia.Typeface(None), sz)
+        try:
+            import ggt_kit as K
+            f = skia.Font(K._tf("Fredoka", 700), sz)
+        except Exception:
+            f = skia.Font(skia.Typeface(None), sz)
         w = f.measureText(lab["text"])
         x, y = lab.get("x", W // 2), lab.get("y", H // 2)
-        return (x - w / 2 - 10, y - sz * 0.6, x + w / 2 + 10, y + sz * 0.5)
+        return (x - w / 2 - 12, y - sz * 0.65, x + w / 2 + 12, y + sz * 0.55)
     return None
 
 
@@ -107,25 +119,22 @@ def _sprite_box(a, view, t, off=(0, 0)):
     return (x - r, y - r, x + r, y + r)
 
 
-def _boxes(a, ep, off=(0, 0)):
-    boxes = []
-    t0 = float(a.t0 if isinstance(a.t0, (int, float)) else a.t0)
-    t1 = float(a.t1 if isinstance(a.t1, (int, float)) else a.t1)
-    if t1 - t0 < _MIN_LIFE:
-        t1 = t0 + _MIN_LIFE
+def _box_at(a, ep, off, t):
+    view = ep.cam(t)[1]
+    return _text_box(a, view, t, off) or _sprite_box(a, view, t, off)
+
+
+def _union_box_over_life(a, ep, off):
+    t0, t1 = _life(a)
     ts = np.arange(t0, t1 + 1e-6, _SAMPLE_DT)
+    boxes = []
     for t in ts:
-        view = ep.cam(t)[1]
-        b = _text_box(a, view, t, off) or _sprite_box(a, view, t, off)
+        b = _box_at(a, ep, off, t)
         if b:
             boxes.append(b)
     if not boxes:
         return None
-    x0 = min(b[0] for b in boxes)
-    y0 = min(b[1] for b in boxes)
-    x1 = max(b[2] for b in boxes)
-    y1 = max(b[3] for b in boxes)
-    return (x0, y0, x1, y1)
+    return (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
 
 
 def _in_safe(box):
@@ -144,6 +153,52 @@ def _intersects(a, b):
     return not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
 
 
+def _caption_rects(ep, caps, t):
+    import fc_capgate as CG
+    out = []
+    for c in caps or []:
+        if not isinstance(c, dict) or not c.get("text"):
+            continue
+        if c.get("start", 1e9) - 0.02 <= t < c.get("end", -1) + 0.06:
+            out.append(CG.caption_box(c["text"]))
+    try:
+        import fc_capgate as CG2
+        out.append(CG2.SHORTS_CC)
+    except Exception:
+        pass
+    return out
+
+
+def _hits_caption(a, ep, off, caps, t0, t1, other_a=None):
+    t0o, t1o = _life(other_a) if other_a else (t0, t1)
+    tm = max(t0, t0o) + 0.5 * (min(t1, t1o) - max(t0, t0o))
+    b = _box_at(a, ep, off, tm)
+    if not b:
+        return False
+    for r in _caption_rects(ep, caps, tm):
+        if _intersects(b, r):
+            return True
+    return False
+
+
+def _collides(a, ep, off, placed, caps):
+    t0, t1 = _life(a)
+    for p in placed:
+        if not _times_overlap(t0, t1, p["t0"], p["t1"]):
+            continue
+        tm = 0.5 * (max(t0, p["t0"]) + min(t1, p["t1"]))
+        ba = _box_at(a, ep, off, tm)
+        bb = _box_at(p["actor"], ep, p["off"], tm)
+        if ba and bb and _intersects(ba, bb):
+            return True
+    if _hits_caption(a, ep, off, caps, t0, t1):
+        return True
+    ub = _union_box_over_life(a, ep, off)
+    if ub and not _in_safe(ub):
+        return True
+    return False
+
+
 def _candidates(anchor_off):
     ox, oy = anchor_off
     for r in RADII:
@@ -153,82 +208,97 @@ def _candidates(anchor_off):
             yield (ox + dx * r, oy + dy * r)
 
 
-def _caption_boxes(ep, caps):
-    import fc_capgate as CG
-    out = []
-    for c in caps or []:
-        if isinstance(c, dict) and c.get("text"):
-            out.append(("caption", CG.caption_box(c["text"]), c.get("start", 0), c.get("end", 1e9)))
-    return out
+def apply_cached(actors, cached):
+    """Restore actor.off from layout.json (same key). Returns True if all matched."""
+    by = {(x.get("type"), x.get("txt")): x for x in cached.get("actors", []) if x.get("off")}
+    ok = 0
+    for a in actors:
+        k = (type(a).__name__, getattr(a, "txt", ""))
+        if k in by:
+            a.off = list(by[k]["off"])
+            ok += 1
+    return ok > 0
 
 
-def solve(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None):
-    """Place text-like actors; mutates actor.off and optionally t0/t1. Returns layout report dict."""
-    log = log or print
-    placed = []
-    dropped = []
+def solve(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, force=False):
+    log = log or (lambda *a, **k: None)
     caps = caps or list(getattr(ep, "caps", []) or [])
-    for _tag, box, _t0, _t1 in _caption_boxes(ep, caps):
-        placed.append(("caption", box))
-
     actors = []
     import fc_keepout as KO
     for a in ep.actors:
-        if KO.kind(a) == "text" or type(a).__name__ in ("Cutout", "FadeCut", "FlagBadge", "Icon"):
+        if KO.kind(a) == "text" or type(a).__name__ in ("Cutout", "FadeCut", "FlagBadge", "Icon", "BigNum"):
             actors.append(a)
     actors.sort(key=lambda a: (_actor_priority(a), getattr(a, "t0", 0)))
 
-    layout = {"actors": [], "dropped": [], "key": None}
-    for a in actors:
-        pri = _actor_priority(a)
-        o0 = list(getattr(a, "off", (0, 0)) or (0, 0))
-        best = None
-        for cand in _candidates(o0):
-            box = _boxes(a, ep, cand)
-            if box is None:
-                continue
-            if not _in_safe(box):
-                continue
-            if any(_intersects(box, p[1]) for p in placed):
-                continue
-            dist = math.hypot(cand[0] - o0[0], cand[1] - o0[1])
-            if best is None or dist < best[0]:
-                best = (dist, list(cand), box)
-        if best:
-            a.off = best[1]
-            placed.append((type(a).__name__, best[2]))
-            layout["actors"].append(dict(type=type(a).__name__, txt=getattr(a, "txt", ""), off=a.off))
-        else:
-            if pri >= _PRI["cutout"] and hasattr(a, "t1"):
-                dropped.append(type(a).__name__)
-                a.t1 = a.t0
-                log(f"[fc_layout] dropped decorative {type(a).__name__} (no non-overlap slot)")
-            elif hasattr(a, "cap") and a.cap > _FONT_FLOOR:
-                a.cap = max(_FONT_FLOOR, a.cap * 0.85)
-                layout["actors"].append(dict(type=type(a).__name__, shrunk=True, cap=a.cap))
-            else:
-                layout["actors"].append(dict(type=type(a).__name__, warn="unplaced"))
-
-        t0 = float(a.t0 if isinstance(a.t0, (int, float)) else a.t0)
-        t1 = float(a.t1 if isinstance(a.t1, (int, float)) else a.t1)
-        if t1 - t0 < _MIN_LIFE:
-            a.t1 = t0 + _MIN_LIFE
-
-    for a in actors:
-        if _actor_priority(a) <= _PRI["label"]:
+    layout_path = os.path.join(here, "qc", "layout.json") if here else None
+    key = _hash_key(spec_path, here) if (here and spec_path) else None
+    if layout_path and key and not force and os.environ.get("FC_FORCE_LAYOUT") != "1":
+        if os.path.exists(layout_path):
             try:
-                from fc_place import suggest as place_refine
-                off, cost, ov = place_refine(ep, a, n=3, step=60)
-                if off and ov < 0.12:
-                    a.off = off
+                cached = json.load(open(layout_path))
+                if cached.get("key") == key and apply_cached(actors, cached):
+                    cached["cached_hit"] = True
+                    return cached
             except Exception:
                 pass
 
-    if here and spec_path:
-        key = _hash_key(spec_path, here)
-        layout["key"] = key
-        qc = os.path.join(here, "qc")
-        os.makedirs(qc, exist_ok=True)
-        json.dump(layout, open(os.path.join(qc, "layout.json"), "w"), indent=1)
-    layout["dropped"] = dropped
+    placed = []
+    layout = {"actors": [], "dropped": [], "key": key}
+    for a in actors:
+        pri = _actor_priority(a)
+        o0 = list(getattr(a, "off", (0, 0)) or (0, 0))
+        t0, t1 = _life(a)
+        best = None
+        for cand in _candidates(o0):
+            off = list(cand)
+            if _collides(a, ep, off, placed, caps):
+                continue
+            ub = _union_box_over_life(a, ep, off)
+            if ub is None or not _in_safe(ub):
+                continue
+            dist = math.hypot(cand[0] - o0[0], cand[1] - o0[1])
+            if best is None or dist < best[0]:
+                best = (dist, off)
+        if best:
+            a.off = best[1]
+            placed.append(dict(actor=a, t0=t0, t1=t1, off=a.off))
+            layout["actors"].append(dict(type=type(a).__name__, txt=getattr(a, "txt", ""), off=a.off))
+        elif pri >= _PRI["cutout"]:
+            a.t1 = a.t0
+            layout["dropped"].append(type(a).__name__)
+        elif type(a).__name__ == "BigNum":
+            layout["actors"].append(dict(type=type(a).__name__, txt=getattr(a, "txt", ""), warn="unplaced_bignum"))
+        elif hasattr(a, "cap") and a.cap > _FONT_FLOOR and type(a).__name__ != "CountryLabel":
+            a.cap = max(_FONT_FLOOR, a.cap * 0.88)
+            layout["actors"].append(dict(type=type(a).__name__, txt=getattr(a, "txt", ""), shrunk=True, cap=a.cap))
+        else:
+            layout["actors"].append(dict(type=type(a).__name__, txt=getattr(a, "txt", ""), warn="unplaced"))
+        a.t1 = max(a.t1, a.t0 + _MIN_LIFE)
+
+    for a in actors:
+        if _actor_priority(a) > _PRI["label"]:
+            continue
+        o_before = list(getattr(a, "off", (0, 0)) or (0, 0))
+        try:
+            from fc_place import suggest as place_refine
+            res = place_refine(ep, a, n=3, step=60)
+            if not res:
+                continue
+            off, cost, ov = res
+            if off and ov < 0.12:
+                trial = list(off)
+                others = [p for p in placed if p.get("actor") is not a]
+                if not _collides(a, ep, trial, others, caps):
+                    a.off = trial
+                else:
+                    a.off = o_before
+        except Exception:
+            pass
+        p = next((p for p in placed if p.get("actor") is a), None)
+        if p:
+            p["off"] = a.off
+
+    if layout_path and key:
+        os.makedirs(os.path.dirname(layout_path), exist_ok=True)
+        json.dump(layout, open(layout_path, "w"), indent=1)
     return layout

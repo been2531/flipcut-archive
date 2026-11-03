@@ -17,7 +17,10 @@ def lerp(a,b,k): return a+(b-a)*k
 # ------------------------------------------------------------------ timeline
 class Timeline:
     def __init__(s,ep,gaps=None,default_gap=0.25,head=0.22,tail=0.35):
-        s.ep=ep; s.lines=json.load(open(f"{ep}/lines.json"))
+        s.ep=ep
+        sys.path.insert(0,"/workspace/next6/eng_test/geo_template")
+        import fc_lines as _FL
+        _, s.lines = _FL.load_lines(f"{ep}/lines.json")
         try:
             s.words=json.load(open(f"{ep}/tts/words.json"))
         except (FileNotFoundError, json.JSONDecodeError):

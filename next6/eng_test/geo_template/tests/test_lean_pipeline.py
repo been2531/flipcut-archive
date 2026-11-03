@@ -38,6 +38,24 @@ def test_layout_solver_safe_boxes():
     assert _intersects((0, 0, 25, 25), (20, 20, 30, 30))
 
 
+def test_lean2d_fx_off_skips_sea():
+    from fc_lean_fx import actor_allowed
+
+    spec = {"style": "lean2d", "_lean2d_fx_off": ["photo_sea"]}
+    assert not actor_allowed({"type": "SeaSurfaceFX"}, spec)
+    assert actor_allowed({"type": "GM.CountryLabel"}, spec)
+
+
+def test_load_lines_locked():
+    from fc_lines import load_lines, dump_lines
+    import tempfile
+
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f:
+        dump_lines(f.name, {"L01": "hello"}, locked=True)
+        locked, lines = load_lines(f.name)
+    assert locked and lines == {"L01": "hello"}
+
+
 def test_fastcheck_time_budget():
     """preflight_fast on a minimal stub should stay under 10s (no full episode import)."""
     t0 = time.time()

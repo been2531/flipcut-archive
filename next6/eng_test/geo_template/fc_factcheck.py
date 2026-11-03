@@ -9,10 +9,11 @@ OK = {"verified", "approx", "fixed"}
 _NW = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12,
        "fifteen": 15, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90, "hundred": 100,
        "thousand": 1000, "million": 10**6, "fifth": 5, "half": 2, "third": 3, "quarter": 4}
-def lines_sha(lines): return hashlib.sha1(json.dumps(lines, sort_keys=True).encode()).hexdigest()[:12]
 def _texts(HERE, EPD):
+    import fc_lines as _FL
     out = []
-    L = json.load(open(f"{HERE}/lines.json")); out += [(f"VO {k}", v) for k, v in L.items()]
+    _, L = _FL.load_lines(f"{HERE}/lines.json")
+    out += [(f"VO {k}", v) for k, v in L.items()]
     try:
         S = json.load(open(f"{HERE}/episode.json"))
         def walk(o):
@@ -62,7 +63,8 @@ def check(HERE, EPD, release=True):
     if not os.path.exists(p): return False, [f"[factcheck] {p} missing - extract every claim/number from VO, labels, thumb, meta and verify against primary sources (lesson t689u)"], {}
     J = json.load(open(p)); C = J.get("claims", []); fails = []
     L, texts = _texts(HERE, EPD)
-    if J.get("lines_sha") and J["lines_sha"] != lines_sha(L): fails.append(f"[factcheck] lines.json changed after the fact-check (sha {J['lines_sha']} != {lines_sha(L)}) - re-check")
+    from fc_lines import lines_sha as _lines_sha
+    if J.get("lines_sha") and J["lines_sha"] != _lines_sha(L): fails.append(f"[factcheck] lines.json changed after the fact-check (sha {J['lines_sha']} != {_lines_sha(L)}) - re-check")
     if not J.get("lines_sha"): fails.append("[factcheck] FACTCHECK.json has no lines_sha")
     for c in C:
         if c.get("verdict") not in OK: fails.append(f"[factcheck] {c.get('id')}: verdict '{c.get('verdict')}' ({c.get('where','')}) - {c.get('fix','fix the wording')}")

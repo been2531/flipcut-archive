@@ -86,7 +86,7 @@ for t in np.arange(0, TOT, 0.25):
             if j <= i:
                 continue
             if FLAY._intersects(b0, b1):
-                fail("layout", f"overlap at t={t:.2f}s between boxes")
+                fail("layout", f"overlap at t={t:.2f}s between {boxes[i][0]} and {boxes[j][0]}")
                 break
 # ---- safe area
 for a in A:

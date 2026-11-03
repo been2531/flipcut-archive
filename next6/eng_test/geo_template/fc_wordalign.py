@@ -73,7 +73,9 @@ def align_line(wav_path, line_text):
 
 def align_episode(ep_dir, lines=None):
     ep_dir = ep_dir.rstrip("/")
-    lines = lines or json.load(open(f"{ep_dir}/lines.json"))
+    if lines is None:
+        import fc_lines as _FL
+        _, lines = _FL.load_lines(f"{ep_dir}/lines.json")
     out = {}
     meta = {}
     for k, txt in lines.items():
@@ -94,7 +96,8 @@ def align_episode(ep_dir, lines=None):
 def merge_or_fallback(ep_dir):
     """Load words.json; if missing or empty, build proportional from lines + wav duration."""
     ep_dir = ep_dir.rstrip("/")
-    lines = json.load(open(f"{ep_dir}/lines.json"))
+    import fc_lines as _FL
+    _, lines = _FL.load_lines(f"{ep_dir}/lines.json")
     wp = f"{ep_dir}/tts/words.json"
     if os.path.exists(wp):
         w = json.load(open(wp))

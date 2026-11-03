@@ -464,6 +464,14 @@
    "quote": "Every image, map tile, and audio asset must have a documented licence; release builds must be commercial-OK.",
    "rule": "Preflight [licence] (fc_licence): every asset used by the episode appears in a manifest with source URL, licence, commercial_ok, and credit line when required. FAIL on missing, NC/ND, commercial_ok=false, or unverified archival on --release. Append CC BY credits to meta description.",
    "enforcement": "preflight:licence"
+  },
+  {
+   "id": "L057",
+   "date": "2026-11-03",
+   "ref": "lean-acceptance-1103",
+   "quote": "lean2d must skip photoreal FX and cache analytic layout so box builds stay under 20 min.",
+   "rule": "style lean2d applies _lean2d_fx_off (SeaSurfaceFX, hero photoreal ships, weather FX, etc.) unless episode.json \"fx\" opts in; fc_layout.solve writes qc/layout.json keyed by spec+lines+words and replays offsets on cache hit; preflight gates L044-L055 that assume full 3D compositing are n/a for lean2d.",
+   "enforcement": "review:lean2d-pipeline"
   }
  ]
 }
