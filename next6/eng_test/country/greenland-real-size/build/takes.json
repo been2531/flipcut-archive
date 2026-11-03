@@ -1,0 +1,50 @@
+{
+ "L01": {
+  "hash": "ef6fafb917",
+  "wer": 0.0,
+  "heard": "On this map, Greenland looks as big as Africa.",
+  "take": 0
+ },
+ "L02": {
+  "hash": "7d5c7db99c",
+  "wer": 0.0,
+  "heard": "But the map is lying.  The Mercator projection stretches land more  and more the closer it gets to the poles.",
+  "take": 0
+ },
+ "L03": {
+  "hash": "c69dfef475",
+  "wer": 0.0,
+  "heard": "So let's slide Greenland down to the equator, right onto Africa.",
+  "take": 0
+ },
+ "L04": {
+  "hash": "021d74a1f0",
+  "wer": 0.0,
+  "heard": "Watch it shrink, and shrink, and shrink, until it finally shows its real size.",
+  "take": 0
+ },
+ "L05": {
+  "hash": "b1b711e2e7",
+  "wer": 0.16666666666666666,
+  "heard": "Greenland is about 2.2 million square kilometers.",
+  "take": 0
+ },
+ "L06": {
+  "hash": "aa8906934b",
+  "wer": 0.25,
+  "heard": "Africa is about 30.4 million.",
+  "take": 0
+ },
+ "L07": {
+  "hash": "091ceccb24",
+  "wer": 0.0,
+  "heard": "That makes Africa about 14 times bigger than Greenland.",
+  "take": 0
+ },
+ "L08": {
+  "hash": "8950198d1b",
+  "wer": 0.0,
+  "heard": "14 times.  Yet on most world maps, they look almost the same size.  So next time you see one, remember.",
+  "take": 0
+ }
+}
