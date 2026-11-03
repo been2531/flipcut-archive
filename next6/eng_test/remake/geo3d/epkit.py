@@ -17,7 +17,18 @@ def lerp(a,b,k): return a+(b-a)*k
 # ------------------------------------------------------------------ timeline
 class Timeline:
     def __init__(s,ep,gaps=None,default_gap=0.25,head=0.22,tail=0.35):
-        s.ep=ep; s.lines=json.load(open(f"{ep}/lines.json")); s.words=json.load(open(f"{ep}/tts/words.json"))
+        s.ep=ep; s.lines=json.load(open(f"{ep}/lines.json"))
+        try:
+            s.words=json.load(open(f"{ep}/tts/words.json"))
+        except (FileNotFoundError, json.JSONDecodeError):
+            s.words={}
+        if not s.words or not all(s.words.get(k) for k in s.lines):
+            try:
+                sys.path.insert(0,"/workspace/next6/eng_test/geo_template")
+                import fc_wordalign as WA
+                s.words=WA.merge_or_fallback(ep)
+            except Exception:
+                pass
         t=head; s.T={}; s.order=list(s.lines); gaps=gaps or {}
         for k in s.order:
             d=wdur(f"{ep}/tts/{k}_c.wav"); s.T[k]=(t,t+d); t+=d+gaps.get(k,default_gap)

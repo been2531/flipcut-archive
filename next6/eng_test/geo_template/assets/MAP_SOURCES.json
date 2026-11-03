@@ -1,0 +1,135 @@
+{
+  "about": "FlipCut map tile / basemap licence manifest. Keys match maps3/fetch2.py URL ids. commercial_ok=false blocks --release builds; use only behind episode.json allow_non_commercial_map (preflight still FAILs on release).",
+  "sources": {
+    "usgs": {
+      "name": "USGS Imagery (The National Map)",
+      "source_url": "https://www.usgs.gov/core-science-systems/ngp/tnm-delivery",
+      "license": "Public domain (US government work)",
+      "license_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "commercial_ok": true,
+      "credit_line": "Imagery © USGS (The National Map)"
+    },
+    "s2y16": {
+      "name": "EOX Sentinel-2 cloudless 2016",
+      "source_url": "https://s2maps.eu/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "commercial_ok": true,
+      "credit_line": "Contains modified Copernicus Sentinel data 2016, processed by EOX IT Services GmbH / CC BY 4.0"
+    },
+    "s2": {
+      "name": "EOX Sentinel-2 cloudless (latest composite)",
+      "source_url": "https://s2maps.eu/",
+      "license": "CC BY-NC-SA 4.0 (EOX terms; not for commercial redistribution of tiles)",
+      "license_url": "https://s2maps.eu/",
+      "commercial_ok": false,
+      "credit_line": "Sentinel-2 cloudless © EOX IT Services (non-commercial tile use only)"
+    },
+    "s2y17": {
+      "name": "EOX Sentinel-2 cloudless 2017",
+      "source_url": "https://s2maps.eu/",
+      "license": "CC BY-NC-SA 4.0",
+      "license_url": "https://s2maps.eu/",
+      "commercial_ok": false,
+      "credit_line": "Sentinel-2 cloudless 2017 © EOX IT Services (non-commercial tile use only)"
+    },
+    "s2y20": {
+      "name": "EOX Sentinel-2 cloudless 2020",
+      "source_url": "https://s2maps.eu/",
+      "license": "CC BY-NC-SA 4.0",
+      "license_url": "https://s2maps.eu/",
+      "commercial_ok": false,
+      "credit_line": "Sentinel-2 cloudless 2020 © EOX IT Services (non-commercial tile use only)"
+    },
+    "esri": {
+      "name": "Esri World Imagery",
+      "source_url": "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febacb75",
+      "license": "Esri Master Agreement / attribution required; no unrestricted commercial tile use",
+      "license_url": "https://www.esri.com/en-us/legal/terms/full-master-agreement",
+      "commercial_ok": false,
+      "credit_line": "Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community"
+    },
+    "gsi": {
+      "name": "GSI seamless aerial photo",
+      "source_url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "GSI tile terms (attribution required)",
+      "license_url": "https://maps.gsi.go.jp/help/howtouse.html",
+      "commercial_ok": true,
+      "credit_line": "出典：国土地理院"
+    },
+    "ort": {
+      "name": "GSI orthophoto",
+      "source_url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "GSI tile terms",
+      "license_url": "https://maps.gsi.go.jp/help/howtouse.html",
+      "commercial_ok": true,
+      "credit_line": "出典：国土地理院"
+    },
+    "pdok": {
+      "name": "PDOK Actueel Ortho25",
+      "source_url": "https://www.pdok.nl/",
+      "license": "CC0 1.0 (PDOK open data)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "commercial_ok": true,
+      "credit_line": "Aerial imagery © PDOK / Kadaster (CC0)"
+    },
+    "dem": {
+      "name": "Mapzen Terrarium DEM",
+      "source_url": "https://github.com/tilezen/joerd",
+      "license": "MIT",
+      "license_url": "https://opensource.org/licenses/MIT",
+      "commercial_ok": true,
+      "credit_line": null
+    },
+    "osm_vector": {
+      "name": "OpenStreetMap-derived vector render (FlipCut osm_render.py)",
+      "source_url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0 (data); rendered tiles produced in-house",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "commercial_ok": true,
+      "credit_line": "© OpenStreetMap contributors (ODbL)"
+    },
+    "nasa_bmng": {
+      "name": "NASA Blue Marble / Visible Earth",
+      "source_url": "https://visibleearth.nasa.gov/",
+      "license": "Public domain (NASA)",
+      "license_url": "https://www.nasa.gov/multimedia/guidelines/index.html",
+      "commercial_ok": true,
+      "credit_line": "NASA Visible Earth / Blue Marble"
+    },
+    "nasa_black_marble": {
+      "name": "NASA Black Marble (VIIRS night lights)",
+      "source_url": "https://earthdata.nasa.gov/",
+      "license": "Public domain (NASA)",
+      "license_url": "https://www.nasa.gov/multimedia/guidelines/index.html",
+      "commercial_ok": true,
+      "credit_line": "NASA Black Marble (VIIRS)"
+    },
+    "natural_earth": {
+      "name": "Natural Earth raster",
+      "source_url": "https://www.naturalearthdata.com/",
+      "license": "Public domain",
+      "license_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "commercial_ok": true,
+      "credit_line": "Made with Natural Earth"
+    },
+    "copernicus_s2": {
+      "name": "Copernicus Sentinel-2 (open licence, processed mosaics)",
+      "source_url": "https://dataspace.copernicus.eu/",
+      "license": "Copernicus Sentinel data licence",
+      "license_url": "https://sentinel.esa.int/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "commercial_ok": true,
+      "credit_line": "Contains modified Copernicus Sentinel data"
+    },
+    "searoute_py": {
+      "name": "searoute-py (maritime routing library)",
+      "source_url": "https://pypi.org/project/searoute/",
+      "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "commercial_ok": true,
+      "credit_line": null
+    }
+  },
+  "release_default_src": "usgs+s2y16",
+  "release_fallback_src": "usgs"
+}

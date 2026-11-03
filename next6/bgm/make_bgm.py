@@ -68,7 +68,8 @@ def render(preset):
     out=out+rev
     out=np.tanh(out/np.max(np.abs(out))*1.1)*0.8  # gentle soft-clip, peak < 0.8
     st=np.stack([out,np.roll(out,int(0.006*SR))*0.97],1)
-    with wave.open(f"bgm-{preset}.wav","wb") as w:
-        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((st*32767).astype(np.int16).tobytes())
-    print(preset,bpm,"bpm",bars,"bars",round(L/SR,2),"s")
+    for fname in (f"bgm-{preset}.wav", f"loop75-{preset}.wav"):
+        with wave.open(fname, "wb") as w:
+            w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((st * 32767).astype(np.int16).tobytes())
+    print(preset, bpm, "bpm", bars, "bars", round(L / SR, 2), "s -> bgm-%s.wav loop75-%s.wav" % (preset, preset))
 for p in sys.argv[1:] or "abc": render(p)

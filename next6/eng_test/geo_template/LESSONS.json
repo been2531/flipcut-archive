@@ -456,6 +456,14 @@
    "quote": "(09:39 review) 26 M UP / 26 M HIGH sat on the lake glow; 82 KM floated over empty sea",
    "rule": "Text is authored clear of graphics, not just masked: fc_place.suggest/CLI picks each label/number offset where glows, outlines, fills, ships and wakes under the padded glyph zone are about 0, inside the safe area and close to the anchor. preflight [text-occlusion] also fails when raw (pre-knock-out) graphics cover more than 4% of a text zone. Anchor rule (fc_zoomfit): a label with a leader only shows while its target is in frame; a number with no arrow appears only once the thing it describes is visible.",
    "enforcement": "preflight:text-occlusion"
+  },
+  {
+   "id": "L056",
+   "date": "2026-11-03",
+   "ref": "t703u-licence",
+   "quote": "Every image, map tile, and audio asset must have a documented licence; release builds must be commercial-OK.",
+   "rule": "Preflight [licence] (fc_licence): every asset used by the episode appears in a manifest with source URL, licence, commercial_ok, and credit line when required. FAIL on missing, NC/ND, commercial_ok=false, or unverified archival on --release. Append CC BY credits to meta description.",
+   "enforcement": "preflight:licence"
   }
  ]
 }

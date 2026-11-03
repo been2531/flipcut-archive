@@ -109,6 +109,12 @@ class Pipeline:
             sub = f"{s.HERE}/tts/_redo_lines.json"; json.dump({k: lines[k] for k in redo}, open(sub, "w"), indent=1)
             subprocess.run([PY_KOKORO, f"{ROOT}/tools/takes_nolock.py", s.HERE, sub], check=True, cwd=s.HERE)
             os.remove(sub); key = H(lines, fsig(*[f"{s.HERE}/tts/{k}_c.wav" for k in lines]))
+        if redo or "wordalign" in s.o["force"] or not os.path.exists(f"{s.HERE}/tts/words.json"):
+            try:
+                import fc_wordalign as WA
+                WA.align_episode(s.HERE, lines)
+            except Exception as e:
+                print(f"[tts      ] WARN wordalign: {e} (timeline uses proportional fallback)", flush=True)
         s.done("tts", key, time.time() - t, note=f"{len(lines)} lines, re-voiced={redo}, text-drift kept={[k for k in drift if k not in redo]}")
     def st_maps(s):
         """mosaics must exist; graded + feathered layers are cached as raw .npy (mapr3 LCACHE) keyed by layer/grade/mtime."""
@@ -178,6 +184,8 @@ class Pipeline:
                 open(f"{ROOT}/remake/geo3d/mixkit.py", "rb").read(), open(f"{ROOT}/remake/geo3d/mixkit2.py", "rb").read() if os.path.exists(f"{ROOT}/remake/geo3d/mixkit2.py") else b"")
         cdir = f"/workspace/next6/.fc_cache/{s.slug}"; os.makedirs(cdir, exist_ok=True); cmix = f"{cdir}/mix_{key[:16]}.wav"
         hit = os.path.exists(cmix) and "mix" not in s.o["force"]
+        import fc_bgm as _BG
+        _BG.ensure(ep.music["file"])
         if hit: shutil.copy2(cmix, f"{B}/mix.wav")
         else:
             subprocess.run(["/usr/bin/python3", f"{ROOT}/remake/geo3d/mixkit.py", B], check=True)

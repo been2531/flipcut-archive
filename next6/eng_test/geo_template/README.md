@@ -176,6 +176,19 @@ r = shapefile.Reader("/workspace/next6/eng_test/b1/data/ne10_adm1/ne_10m_admin_1
 # then add them to data/adm1.pkl
 ```
 
+## Licence gate, maps, BGM, routes, word sync (2026-11)
+
+| piece | module / tool |
+|---|---|
+| **[licence] preflight gate** | `fc_licence.gate()` — archival `assets/archival/LICENSES.json`, icons in `icon_lib/catalog.json`, mosaic tile `src` in `assets/MAP_SOURCES.json`, BGM in `bgm/MANIFEST.json`. Release FAILs on missing entries, `commercial_ok=false`, NC/ND, or unverified archival. CC BY credits → `ggt/qc/licence_credits.txt` merged into `meta.json` description. |
+| **Commercial basemaps** | Default `maps3/mosaic_hr.py` / `fetch2.py` stack `usgs+s2y16`. Esri / EOX 2018+ remain in manifests as `commercial_ok=false`; `episode.json` `allow_non_commercial_map` is draft-only (release still FAILs). Regenerate missing JPGs: `python3 tools/regenerate_missing_maps.py [--dry-run]`. |
+| **BGM** | `bgm/make_bgm.py` (numpy synthesis, no samples) writes `loop75-{a,b,c}.wav`. `fc_bgm.ensure()` runs at mix time; clear `[bgm]` error if missing. |
+| **Sea routes** | `episode.json` → `"sea_routes": {"id": {"from": [lon,lat], "to": [lon,lat], "as": "named_spline"}}` via `searoute-py` (`fc_searoute`). |
+| **Word timings** | `fc_wordalign.align_episode()` after TTS (faster-whisper on CPU; WhisperX skipped as too heavy for CPU-only agents). `epkit.Timeline` falls back to proportional word splits if `words.json` is absent. |
+| **Episode length** | `episode.json` `"length": {"min": 10, "max": 180}` drives `[naro-pacing]` (no fixed 41–43.5 s default). |
+
+Dev tests: `pip install -r geo_template/requirements-dev.txt && pytest geo_template/tests/`
+
 ## v4: completeness pass (Korea first)
 | feature | where | notes |
 |---|---|---|

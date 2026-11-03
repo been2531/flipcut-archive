@@ -7,6 +7,7 @@ Pre-render gate for GGT-template episodes (research1021/PRERENDER_CHECKLIST.md).
           icon-icon overlaps, word timing (|d_on| <= 0.3, linger, flash), icon share 0.42-0.63, groups/10 s <= 5
  place    props/badges/icons never cover labels/numbers/captions, Icon <= 0.35 W, props anchored to the map (no ("scr",..) sticker)
  quality  + flat-vector gate: > 15 flat-fill patches = cheap/cartoon (Korea phone) -> fail
+ licence  [licence] every image/tile/audio asset documented; release FAILs on NC/ND, commercial_ok=false, or missing manifest (fc_licence)
  thumb    THUMB plan dict (1-2 English lines <= 3 words, hero, title keywords); --release: thumb/thumb_<slug>.jpg 1080x1920 < 2 MB
  stills   ~8 key stills (t=0, TOT, label beats, drift holds) -> map saturation (target ~0.47, 0.34-0.67), loop still MAD,
           contact sheet <ep>/qc/preflight_stills.jpg for a visual check
@@ -304,7 +305,7 @@ for name,s0,s1,_ in E.LAYERS:
         except Exception: continue
     R["sharpness"][name]=dict(z=_z,lap_var_p85=_lv,edge_grad_p85=_eg)
     if (_lv<350.0 or _eg<8.0) and len(str(_shok.get(name,"")))<12:
-        fail("map",f"layer {name} (z{_z}) is soft (lap_var_p85={_lv:.1f} < 350 or edge_grad_p85={_eg:.2f} < 8.0): rebuild with mosaic_hr.py (+1/+2 zoom Esri/USGS/S2-2020 + Lanczos + unsharp) (lesson y)")
+        fail("map",f"layer {name} (z{_z}) is soft (lap_var_p85={_lv:.1f} < 350 or edge_grad_p85={_eg:.2f} < 8.0): rebuild with mosaic_hr.py (+1/+2 zoom usgs+s2y16 + Lanczos + unsharp) (lesson y)")
 # (z) realistic weather/typhoon graphic standard (user directive 2026-10-26): storm/typhoon actors must use weather_fx (multi-layer spiral + eye + wind particles)
 R["weather_fx"]=[]
 for _a in A:
@@ -1279,6 +1280,17 @@ try:
     for _m in _sl_f: fail("ship-label-overlap", _m)
     print("CAPTION-OCCLUSION", len(_co_rows), "MIXED-SCALE", len(_ms_rows), "DUP-MARKER", len(_dm_rows), "SHIP-LABEL", len(_sl_rows))
 except ImportError: pass
+# ---------------------------------------------------------------- [licence] asset / tile / BGM manifest gate (release + draft)
+try:
+    import fc_licence as _LIC
+    _rel = "--release" in OPT
+    _ok_lic, _lic_fails, _lic_cred = _LIC.gate(HERE, EPD, ep, episode_mod=E, release=_rel)
+    R["licence"] = dict(ok=_ok_lic, credits=_lic_cred, fails=_lic_fails[:20])
+    _LIC.write_credits_sidecar(HERE, _lic_cred)
+    for _m in _lic_fails:
+        fail("licence", f"[licence] {_m}")
+except Exception as _le:
+    fail("licence", f"[licence] gate error: {_le}")
 # ---------------------------------------------------------------- lessons ledger: which lessons this run enforced vs review-only
 try:
     _LJ = json.load(open(os.path.join(os.path.dirname(os.path.realpath(__file__)), "LESSONS.json")))
