@@ -1,0 +1,125 @@
+{
+ "ok": false,
+ "total": 34.305,
+ "wpm": 171.4,
+ "n_errors": 85,
+ "errors": [
+  "length 34.30s outside 40-43.5",
+  "t=6.0 'STRETCHES THE POLES' covers Greenland",
+  "t=6.2 'STRETCHES THE POLES' covers Greenland",
+  "t=6.4 'STRETCHES THE POLES' covers Greenland",
+  "t=6.6 'STRETCHES THE POLES' covers Greenland",
+  "t=6.8 'STRETCHES THE POLES' covers Greenland",
+  "t=7.0 'STRETCHES THE POLES' covers Greenland",
+  "t=7.2 'STRETCHES THE POLES' covers Greenland",
+  "t=7.4 'STRETCHES THE POLES' covers Greenland",
+  "t=7.6 'STRETCHES THE POLES' covers Greenland",
+  "t=7.8 'STRETCHES THE POLES' covers Greenland",
+  "t=8.0 'STRETCHES THE POLES' covers Greenland",
+  "t=8.2 'STRETCHES THE POLES' covers Greenland",
+  "t=8.4 'STRETCHES THE POLES' covers Greenland",
+  "t=8.6 'STRETCHES THE POLES' covers Greenland",
+  "t=8.8 'STRETCHES THE POLES' covers Greenland",
+  "t=9.0 'STRETCHES THE POLES' covers Greenland",
+  "t=11.0 'EQUATOR' under right rail",
+  "t=11.2 'EQUATOR' under right rail",
+  "t=11.4 'EQUATOR' under right rail",
+  "t=11.6 'EQUATOR' under right rail",
+  "t=11.8 'EQUATOR' under right rail",
+  "t=12.0 'EQUATOR' under right rail",
+  "t=12.2 'EQUATOR' under right rail",
+  "t=12.4 'EQUATOR' under right rail",
+  "t=12.6 'EQUATOR' under right rail",
+  "t=12.8 'EQUATOR' under right rail",
+  "t=13.0 'EQUATOR' under right rail",
+  "t=13.2 'EQUATOR' under right rail",
+  "t=13.4 'EQUATOR' under right rail",
+  "t=13.6 'EQUATOR' under right rail",
+  "t=13.8 'EQUATOR' under right rail",
+  "t=22.2 overlap 'AFRICA' x '30.4M km\u00b2'",
+  "t=24.8 '14\u00d7' outside safe area",
+  "t=25.0 '14\u00d7' outside safe area",
+  "t=25.2 '14\u00d7' outside safe area",
+  "t=25.4 '14\u00d7' outside safe area",
+  "t=25.6 '14\u00d7' outside safe area",
+  "t=25.6 overlap '14\u00d7' x 'BIGGER'",
+  "t=25.8 '14\u00d7' outside safe area",
+  "t=25.8 overlap '14\u00d7' x 'BIGGER'",
+  "t=26.0 '14\u00d7' outside safe area",
+  "t=26.0 overlap '14\u00d7' x 'BIGGER'",
+  "t=26.2 '14\u00d7' outside safe area",
+  "t=26.2 overlap '14\u00d7' x 'BIGGER'",
+  "t=26.4 '14\u00d7' outside safe area",
+  "t=26.4 overlap '14\u00d7' x 'BIGGER'",
+  "t=26.6 '14\u00d7' outside safe area",
+  "t=26.6 overlap '14\u00d7' x 'BIGGER'",
+  "t=26.8 '14\u00d7' outside safe area",
+  "t=26.8 overlap '14\u00d7' x 'BIGGER'",
+  "t=27.0 '14\u00d7' outside safe area",
+  "t=27.0 overlap '14\u00d7' x 'BIGGER'",
+  "t=27.2 '14\u00d7' outside safe area",
+  "t=27.4 '14\u00d7' outside safe area",
+  "t=27.6 '14\u00d7' outside safe area",
+  "t=27.8 '14\u00d7' outside safe area",
+  "t=28.0 '14\u00d7' outside safe area",
+  "t=28.2 '14\u00d7' outside safe area",
+  "t=28.4 '14\u00d7' outside safe area",
+  "t=28.6 '14\u00d7' outside safe area",
+  "t=28.8 '14\u00d7' outside safe area",
+  "t=29.0 '14\u00d7' outside safe area",
+  "t=29.2 '14\u00d7' outside safe area",
+  "t=29.4 '14\u00d7' outside safe area",
+  "t=29.6 '14\u00d7' outside safe area",
+  "t=29.8 '14\u00d7' outside safe area",
+  "t=30.0 '14\u00d7' outside safe area",
+  "t=30.2 '14\u00d7' outside safe area",
+  "t=30.4 '14\u00d7' outside safe area",
+  "t=30.6 '14\u00d7' outside safe area",
+  "t=30.8 '14\u00d7' outside safe area",
+  "t=31.0 '14\u00d7' outside safe area",
+  "t=31.2 '14\u00d7' outside safe area",
+  "t=31.4 '14\u00d7' outside safe area",
+  "t=31.6 '14\u00d7' outside safe area",
+  "t=31.8 '14\u00d7' outside safe area",
+  "t=32.0 '14\u00d7' outside safe area",
+  "t=32.2 '14\u00d7' outside safe area",
+  "t=32.4 '14\u00d7' outside safe area"
+ ],
+ "warnings": [
+  "speech rate 171 wpm"
+ ],
+ "timeline": {
+  "L01": [
+   0.15,
+   2.922688
+  ],
+  "L02": [
+   3.2226879999999998,
+   8.985501
+  ],
+  "L03": [
+   9.285501,
+   12.910730000000001
+  ],
+  "L04": [
+   13.21073,
+   17.325438
+  ],
+  "L05": [
+   17.625438,
+   21.082834
+  ],
+  "L06": [
+   21.382834,
+   23.531917
+  ],
+  "L07": [
+   23.831916999999997,
+   26.836854999999996
+  ],
+  "L08": [
+   27.136854999999997,
+   33.404937999999994
+  ]
+ }
+}

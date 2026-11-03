@@ -1,0 +1,170 @@
+{
+ "spec": {
+  "key": "13ef52c10db7111689db594b00f9b489d8b8e3a6",
+  "ok": true,
+  "seconds": 0.0,
+  "at": "2026-11-03 22:25:40 KST",
+  "note": "declarative episode.json (35 actors)"
+ },
+ "maps": {
+  "key": "2ddbd080c15207e2ba49f90589578f7ab78cab81",
+  "ok": true,
+  "seconds": 303.07,
+  "at": "2026-11-03 22:19:55 KST",
+  "note": "10 layers graded+cached"
+ },
+ "assets": {
+  "key": "d0fa043017d56cfcf8cdb1f800ad2ea3a7285032",
+  "ok": true,
+  "seconds": 0.0,
+  "at": "2026-11-03 22:19:55 KST",
+  "note": "0 assets, missing=[]"
+ },
+ "build": {
+  "key": "820fd1244d5c507e859027aebf833cfe667c3cac",
+  "ok": true,
+  "seconds": 0.51,
+  "at": "2026-11-03 22:25:40 KST",
+  "note": "35 actors, TOT=42.95s, 1289 frames"
+ },
+ "factcheck": {
+  "key": "",
+  "ok": true,
+  "seconds": 0.01,
+  "at": "2026-11-03 22:19:55 KST",
+  "note": "6 claims {'approx': 1, 'verified': 5}",
+  "fails": []
+ },
+ "thumb": {
+  "key": "6643f85e6f0916298396d41011818e5509740956",
+  "ok": true,
+  "seconds": 0.0,
+  "at": "2026-11-03 22:25:40 KST",
+  "note": "kept thumb_almost-touch-countdown.jpg 246 KB"
+ },
+ "preflight": {
+  "key": "045ee03322b56926691903de8f8a9ac7d1a1004d",
+  "ok": false,
+  "seconds": 201.67,
+  "at": "2026-11-03 22:23:16 KST",
+  "note": "FAIL",
+  "fails": [
+   "FAIL [layout] margin 15:CountryLabel:AUSTRALIA  18.35-20.25",
+   "FAIL [layout] overlap 15:CountryLabel:AUSTRALIA/leader 16:CountryLabel:PAPUA NEW GUINEA 19.25-20.25",
+   "FAIL [layout] overlap 28:CalendarFlipFX:SAT USA 30:CountryLabel:DATE LINE 35.65-35.65",
+   "FAIL [safe-area-clip] [safe-area-clip] 1 element(s) outside the safe area: [('15:CountryLabel:AUSTRALIA', (18.35, [44, 918, 80, 954], ['left 44']))] (lesson t691u)",
+   "FAIL [place] [box-occlusion] pill/flag/photo box occludes map spine/island/3D-sprite/label or another box: ['img[110,572,310,712] overlaps 8:CountryLabel:DENMARK/leader[214,624,530,950]@t=9.2s', 'img[110,573,310,713] overlaps 8:CountryLabel:DENMARK/leader[214,622,530,952]@t=9.3s', 'img[110,574,310,714] overlaps 8:CountryLabel:DENMARK/leader[214,622,530,952]@t=9.4s', 'img[110,574,310,714] overlaps 8:CountryLabel:DENMARK/leader[214,622,530,952]@t=9.6s', 'img[110,574,310,714] overlaps 8:CountryLabel:DENMARK/leader[214,622,530,952]@t=9.7s'] (lesson av)",
+   "FAIL [layout] [camera-pan-zoom-box] static pill/flag/photo box remains visible during fast camera dive/pan: ['img@t=11.1s(zv=0.79/s,pv=0.19W/s)', 'img@t=11.2s(zv=1.00/s,pv=0.25W/s)', 'img@t=11.2s(zv=1.42/s,pv=0.35W/s)', 'img@t=11.3s(zv=1.62/s,pv=0.40W/s)', 'img@t=11.4s(zv=1.96/s,pv=0.48W/s)'] \u2014 fade out before camera move (lesson av)",
+   "FAIL [zoom-fit] [zoom-fit] 18.8-19.8s CountryLabel#AUSTRALIA: text off safe area (97% inside, box 36,892-392,960) at camera 204.7 km wide; content-fit band at 19.4s = None km",
+   "PREFLIGHT FAIL (7)"
+  ]
+ },
+ "tts": {
+  "key": "9d5461954391f15c11ed43f735aa7831d830e286",
+  "ok": true,
+  "seconds": 114.74,
+  "at": "2026-11-03 20:26:59 KST",
+  "note": "7 lines, re-voiced=[], text-drift kept=['L01', 'L02', 'L03', 'L04', 'L05', 'L06', 'L07']"
+ },
+ "_last_build": {
+  "total_s": 486.5,
+  "stages": [
+   {
+    "stage": "spec",
+    "s": 0.0,
+    "status": "ok"
+   },
+   {
+    "stage": "build",
+    "s": 0.51,
+    "status": "ok"
+   },
+   {
+    "stage": "thumb",
+    "s": 0.0,
+    "status": "ok"
+   },
+   {
+    "stage": "render",
+    "s": 477.98,
+    "status": "ok"
+   },
+   {
+    "stage": "mix",
+    "s": 3.64,
+    "status": "ok"
+   },
+   {
+    "stage": "qc",
+    "s": 4.29,
+    "status": "ok"
+   },
+   {
+    "stage": "package",
+    "s": 0.09,
+    "status": "ok"
+   },
+   {
+    "stage": "cleanup",
+    "s": 0.01,
+    "status": "ok"
+   }
+  ],
+  "at": "2026-11-03 22:33:46 KST"
+ },
+ "meta": {
+  "key": "6db4aa7bbfdde6fcb13cd68a7673a82db0b84b53",
+  "ok": false,
+  "seconds": 0.62,
+  "at": "2026-11-03 16:20:45 KST",
+  "note": "draft-created; missing=['playlistId', 'firstComment']; prepared only (no upload)"
+ },
+ "render": {
+  "key": "",
+  "ok": true,
+  "seconds": 477.98,
+  "at": "2026-11-03 22:33:38 KST",
+  "note": "11/11 chunks rendered (0 cached), EPJ=3",
+  "stats": {
+   "chunks": 11,
+   "rendered": 11,
+   "skipped": 0,
+   "sig_s": 0.02,
+   "workers": 3,
+   "warm_s": 1.31,
+   "render_s": 476.26,
+   "concat_s": 0.38,
+   "total_s": 477.97,
+   "cache_gb": 0.074,
+   "freed_gb": 0.0
+  }
+ },
+ "mix": {
+  "key": "6ac03844b008221301267d9424e606000bb34bcc",
+  "ok": true,
+  "seconds": 3.64,
+  "at": "2026-11-03 22:33:42 KST",
+  "note": "mixed; 42.97s, streams=['video', 'audio'], I=-17.0 LUFS"
+ },
+ "qc": {
+  "key": "",
+  "ok": true,
+  "seconds": 4.29,
+  "at": "2026-11-03 22:33:46 KST",
+  "note": "ore_closeup.jpg, saib_closeup.jpg, dateline_closeup.jpg, ending_closeup.jpg + 12-up sheet from preflight"
+ },
+ "package": {
+  "key": "",
+  "ok": true,
+  "seconds": 0.09,
+  "at": "2026-11-03 22:33:46 KST",
+  "note": "almost-touch-countdown.mp4 almost-touch-countdown_qc_12up.jpg"
+ },
+ "cleanup": {
+  "key": "",
+  "ok": true,
+  "seconds": 0.01,
+  "at": "2026-11-03 22:33:46 KST",
+  "note": "freed 74 MB; render cache 0.074 GB"
+ }
+}

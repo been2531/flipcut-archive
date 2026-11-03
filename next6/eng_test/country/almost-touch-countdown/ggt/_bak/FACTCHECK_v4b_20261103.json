@@ -1,0 +1,145 @@
+{
+ "slug": "almost-touch-countdown",
+ "checked_kst": "2026-11-03 17:00 KST (lines v4)",
+ "lines_sha": "a278d7451076",
+ "claims": [
+  {
+   "id": "C1",
+   "where": "VO L01/L07/L09, BigNum '3.8 KM', thumb '3.8 KM', caps",
+   "claim": "Big Diomede (Russia) and Little Diomede (USA) are 3.8 km apart at the closest points; two (2) islands, two (2) countries",
+   "verdict": "verified",
+   "detail": "NASA Earth Observatory: 3.8 km (2.4 mi). Imagery check: 3.73 km on diom13_s (own measurement 2026-11-03 on the regenerated EOX Sentinel-2 cloudless 2016 10 m mosaics (water/land mask, closest land pixels, haversine)).",
+   "sources": [
+    "https://science.nasa.gov/earth/earth-observatory/yesterday-and-tomorrow-islands-91638/",
+    "https://en.wikipedia.org/wiki/Diomede_Islands"
+   ]
+  },
+  {
+   "id": "C2",
+   "where": "VO L02, countdown cards #5 #4 #3 #2 #1",
+   "claim": "Five (5) pairs ranked 5,4,3,2,1 by closest water gap: 26 km > 12 km > 4.1 km > ~4.0 km > 3.8 km",
+   "verdict": "approx",
+   "detail": "Order by one consistent method (imagery: 26.2 / 12.0 / 4.1 / 3.9-4.0 / 3.73 km). #3 vs #2 differ by ~0.1-0.5 km depending on tide/source (DAFF says Saibai 3.6 km, which would put it above Diomede); wording avoids 'closest on Earth' (Kastellorizo-Turkey ~2 km is closer).",
+   "sources": [
+    "https://tsirc.qld.gov.au/communities/saibai/",
+    "https://science.nasa.gov/earth/earth-observatory/yesterday-and-tomorrow-islands-91638/"
+   ]
+  },
+  {
+   "id": "C3",
+   "where": "VO L03, BigNum '26 KM'",
+   "claim": "Yemen and Djibouti mainland coasts are 26 km apart across Bab-el-Mandeb",
+   "verdict": "verified",
+   "detail": "Wikipedia: ~26 km Ras Menheli (Yemen) - Ras Siyyan (Djibouti); imagery 26.2 km. EIA gives 18 mi (29 km) for the strait; Yemen's Perim Island is ~20 km from Djibouti (imagery 20.0 km) - VO says 'twenty-six kilometers of sea' = mainland-to-mainland.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bab-el-Mandeb",
+    "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints"
+   ]
+  },
+  {
+   "id": "C4",
+   "where": "VO L03",
+   "claim": "Bab-el-Mandeb ('Gate of Tears'), between Yemen and Djibouti, is where the Red Sea meets the ocean (Gulf of Aden), and is one of the world's key shipping chokepoints",
+   "verdict": "verified",
+   "detail": "Arabic bāb al-mandab, 'gate of grief/tears' | v3 wording: 'Where the Red Sea meets the ocean' + 'one of the world's key shipping chokepoints' - EIA lists Bab el-Mandeb among the World Oil Transit Chokepoints.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bab-el-Mandeb"
+   ]
+  },
+  {
+   "id": "C5",
+   "where": "VO L04, BigNum '12 KM'",
+   "claim": "Trinidad (Icacos Point) and Venezuela are about 12 km apart across the Serpent's Mouth (Columbus Channel)",
+   "verdict": "approx",
+   "detail": "Imagery 12.0 km Icacos Point - Venezuelan coast; Britannica: Trinidad is 7 mi (11 km) from Venezuela at its nearest point; Wikipedia gives the Columbus Channel as ~14 km wide. 'About twelve' matches the gap shown.",
+   "sources": [
+    "https://kids.britannica.com/scholars/article/Trinidad-and-Tobago/117403",
+    "https://en.wikipedia.org/wiki/Columbus_Channel"
+   ]
+  },
+  {
+   "id": "C6",
+   "where": "VO L05, BigNum '4 KM'",
+   "claim": "Denmark (Helsingør) and Sweden (Helsingborg) are about 4 km apart where the Øresund strait narrows",
+   "verdict": "verified",
+   "detail": "SNL: about 4 km at Helsingør-Helsingborg; imagery Kronborg tip - Helsingborg harbour ~4.1 km (Britannica gives 3 mi / 5 km). | v3 wording 'the strait narrows to about four kilometers' (SNL: ~4 km at the narrowest; imagery 4.1 km).",
+   "sources": [
+    "https://snl.no/%C3%98resund"
+   ]
+  },
+  {
+   "id": "C7",
+   "where": "VO L05, label '400 YEARS'",
+   "claim": "For four hundred (400) years Denmark made passing ships pay a toll (Sound Dues) at Helsingør",
+   "verdict": "verified",
+   "detail": "Sound Dues 1429-1857 (428 years), collected at Helsingør/Kronborg; some ships (e.g. Hanseatic, at times) were exempt, so VO says 'passing ships' not 'every ship'.",
+   "sources": [
+    "https://snl.no/%C3%98resundstollen",
+    "https://en.wikipedia.org/wiki/Sound_Dues"
+   ]
+  },
+  {
+   "id": "C8",
+   "where": "VO L06, BigNum '4 KM'",
+   "claim": "Australia's Saibai Island is about 4 km from Papua New Guinea",
+   "verdict": "verified",
+   "detail": "TSIRC (Torres Strait Island Regional Council): 'only 4 km from the Papua New Guinea mainland'; imagery 3.9-4.0 km to the mangrove line (tide-dependent); DAFF quotes 3.6 km.",
+   "sources": [
+    "https://tsirc.qld.gov.au/communities/saibai/",
+    "https://en.wikipedia.org/wiki/Saibai_Island"
+   ]
+  },
+  {
+   "id": "C9",
+   "where": "VO L06, label '140 KM'",
+   "claim": "Saibai is about a hundred and forty (140) km from the Australian mainland (northern tip of Cape York)",
+   "verdict": "verified",
+   "detail": "indigenous.gov.au: 'around 140 kilometres from the northern tip of Cape York, Queensland' | v3: on screen '140 KM TO MAINLAND AUSTRALIA'.",
+   "sources": [
+    "https://www.indigenous.gov.au/community/saibai-island"
+   ]
+  },
+  {
+   "id": "C10",
+   "where": "VO L08, calendars SAT/SUN, label 'ALMOST 1 DAY'",
+   "claim": "The International Date Line runs between the Diomedes, so Big Diomede (Russia) is almost one (1) day ahead",
+   "verdict": "verified",
+   "detail": "NASA EO 'Yesterday and Tomorrow islands'; 21 h offset most of the year (UTC+12 vs UTC-9), hence 'almost a day' (evergreen wording kept from diomede-islands-fc)",
+   "sources": [
+    "https://science.nasa.gov/earth/earth-observatory/yesterday-and-tomorrow-islands-91638/"
+   ]
+  },
+  {
+   "id": "C11",
+   "where": "VO L04",
+   "claim": "The Serpent's Mouth (Columbus Channel) was named by Christopher Columbus",
+   "verdict": "verified",
+   "detail": "Wikipedia Columbus Channel: 'The passage was named by Christopher Columbus on his third voyage' (Boca de la Serpiente). Year deliberately not stated.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Columbus_Channel"
+   ]
+  },
+  {
+   "id": "C12",
+   "where": "VO L06/L07",
+   "claim": "Saibai Island lies in the Torres Strait; the Diomede Islands lie in the Bering Strait",
+   "verdict": "verified",
+   "detail": "TSIRC community page (Saibai, Torres Strait Island Regional Council); NASA Earth Observatory 'Yesterday and Tomorrow Islands' (Bering Strait).",
+   "sources": [
+    "https://www.tsirc.qld.gov.au/communities/saibai",
+    "https://earthobservatory.nasa.gov/images/91638/yesterday-and-tomorrow-islands"
+   ]
+  },
+  {
+   "id": "C13",
+   "where": "VO L05",
+   "claim": "Kronborg castle at Helsingør, above the Sound toll station, is Shakespeare's Elsinore ('Hamlet's castle')",
+   "verdict": "verified",
+   "detail": "Wikipedia Kronborg: 'Immortalised as Elsinore in William Shakespeare's play Hamlet'; the Sound Dues were collected at Helsingør/Kronborg (SNL Øresundstollen).",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kronborg",
+    "https://snl.no/%C3%98resundstollen"
+   ]
+  }
+ ]
+}

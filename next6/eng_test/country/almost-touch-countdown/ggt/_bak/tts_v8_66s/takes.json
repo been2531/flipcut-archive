@@ -1,0 +1,57 @@
+{
+ "L01": {
+  "hash": "faca4df8bc",
+  "wer": 0.1111111111111111,
+  "heard": "3.8 kilometers. That's all that separates Russia from America.",
+  "take": 0
+ },
+ "L02": {
+  "hash": "191166529f",
+  "wer": 0.0,
+  "heard": "Here are five neighbors that almost touch, but never do.",
+  "take": 0
+ },
+ "L06": {
+  "hash": "353234d555",
+  "wer": 0.07692307692307693,
+  "heard": "Number 2.  In the Torres Strait, Australia and Papua New Guinea, Australia's Saibai Island sits  just 4 kilometers from New Guinea, but 140 from the Australian mainland.",
+  "take": 0
+ },
+ "L04": {
+  "hash": "23aa7d72c9",
+  "wer": 0.0,
+  "heard": "Number 4.  Off the coast of South America, Venezuela and Trinidad, across the Serpent's Mouth,  they're only about 12 kilometers apart, a strait named by Christopher Columbus.",
+  "take": 2
+ },
+ "L08": {
+  "hash": "719862f925",
+  "wer": 0.125,
+  "heard": "The international dateline runs between them, so the Russian island is almost a day ahead.",
+  "take": 3
+ },
+ "L09": {
+  "hash": "b982ac35d7",
+  "wer": 0.16666666666666666,
+  "heard": "Two islands, two countries, and just 3.8 kilometers.",
+  "take": 2
+ },
+ "L05": {
+  "hash": "c75b0aa46b",
+  "wer": 0.02702702702702703,
+  "heard": "3. Up in Northern Europe, at one of the few gateways to the Baltic, Denmark and Sweden.  Here the strait narrows to about 4 kilometers, and for 400 years, Denmark made passing ships  pay a toll, right below Hamlet's Castle.",
+  "take": 0
+ },
+ "L03": {
+  "hash": "7f512a6728",
+  "wer": 0.10344827586206896,
+  "heard": "5. Where the Red Sea meets the Gulf of Aden, Yemen and Djibouti. Between them, the Gate  of Tears, 26 kilometers of water, and one of the world's key shipping choke points.",
+  "take": 2
+ },
+ "L07": {
+  "hash": "90a4dcce2f",
+  "wer": 0.0625,
+  "heard": "And number 1, in the Bering Strait, Russia and America, big and little Diomede, 3.8  kilometers apart.",
+  "take": 0,
+  "respelling": "Dye-oh-meed"
+ }
+}

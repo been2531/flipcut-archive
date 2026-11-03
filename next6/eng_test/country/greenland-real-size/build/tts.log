@@ -1,0 +1,17 @@
+L01 take 0 WER 0.00 | On this map, Greenland looks as big as Africa.
+L02 take 0 WER 0.00 | But the map is lying.  The Mercator projection stretches land more and more toward the poles.
+L03 take 0 WER 0.00 | So, let's slide Greenland down to the equator, right onto Africa.
+L04 take 0 WER 0.00 | Watch it shrink and shrink until it shows its real size.
+L05 take 0 WER 0.17 | Greenland is about 2.2 million square kilometers.
+L05 take 1 WER 0.17 | Greenland is about 2.2 million square kilometers.
+L05 take 2 WER 0.17 | Greenland is about 2.2 million square kilometers.
+L05 take 3 WER 0.17 | Greenland is about 2.2 million square kilometers.
+L05 take 4 WER 0.17 | Greenland is about 2.2 million square kilometers.
+L06 take 0 WER 0.25 | Africa is about 30.4 million.
+L06 take 1 WER 0.25 | Africa is about 30.4 million.
+L06 take 2 WER 1.00 | euro-.
+L06 take 3 WER 0.25 | Africa is about 30.4 million.
+L06 take 4 WER 0.25 | Africa is about 30.4 million.
+L07 take 0 WER 0.00 | That makes Africa 14 times bigger than Greenland.
+L08 take 0 WER 0.00 | 14 times, yet on most world maps they look the same.  So next time you see one, remember.
+WER: {'L01': 0.0, 'L02': 0.0, 'L03': 0.0, 'L04': 0.0, 'L05': 0.17, 'L06': 0.25, 'L07': 0.0, 'L08': 0.0}

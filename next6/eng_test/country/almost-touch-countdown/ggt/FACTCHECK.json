@@ -1,0 +1,71 @@
+{
+ "slug": "almost-touch-countdown",
+ "checked_kst": "2026-11-03 20:35 KST (lines v5, 3-spot cut)",
+ "lines_sha": "cc2b174d5370",
+ "claims": [
+  {
+   "id": "C1",
+   "where": "VO L01/L05/L07, BigNum '3.8 KM', thumb '3.8 KM', caps",
+   "claim": "Big Diomede (Russia) and Little Diomede (USA) are 3.8 km apart at the closest points; two (2) islands, two (2) countries",
+   "verdict": "verified",
+   "detail": "NASA Earth Observatory: 3.8 km (2.4 mi). Imagery check: 3.73 km on diom13_s (own measurement 2026-11-03 on the regenerated EOX Sentinel-2 cloudless 2016 10 m mosaics (water/land mask, closest land pixels, haversine)).",
+   "sources": [
+    "https://science.nasa.gov/earth/earth-observatory/yesterday-and-tomorrow-islands-91638/",
+    "https://en.wikipedia.org/wiki/Diomede_Islands"
+   ]
+  },
+  {
+   "id": "C2",
+   "where": "VO L02, countdown cards #3 #2 #1",
+   "claim": "Three (3) pairs ranked 3,2,1 by closest water gap: 4.1 km (Oresund) > ~4.0 km (Saibai-PNG) > 3.8 km (Diomedes)",
+   "verdict": "approx",
+   "detail": "Order by one consistent method (imagery 4.1 / 3.9-4.0 / 3.73 km). #3 vs #2 differ by ~0.1 km; DAFF gives Saibai 3.6 km. Wording never says 'closest on Earth' (Kastellorizo-Turkey ~2 km is closer); VO says 'three neighbors that almost touch'.",
+   "sources": [
+    "https://tsirc.qld.gov.au/communities/saibai/",
+    "https://science.nasa.gov/earth/earth-observatory/yesterday-and-tomorrow-islands-91638/"
+   ]
+  },
+  {
+   "id": "C6",
+   "where": "VO L03, BigNum '4 KM'",
+   "claim": "Denmark (Helsingor) and Sweden (Helsingborg) are about 4 km apart",
+   "verdict": "verified",
+   "detail": "SNL: about 4 km at Helsingør-Helsingborg; imagery Kronborg tip - Helsingborg harbour ~4.1 km (Britannica gives 3 mi / 5 km). | v3 wording 'the strait narrows to about four kilometers' (SNL: ~4 km at the narrowest; imagery 4.1 km).",
+   "sources": [
+    "https://snl.no/%C3%98resund"
+   ]
+  },
+  {
+   "id": "C7",
+   "where": "VO L03, label '400 YEARS OF SHIP TOLLS'",
+   "claim": "For four hundred (400) years (1429-1857) Denmark made passing ships pay a toll (Sound Dues) here at Helsingor",
+   "verdict": "verified",
+   "detail": "Sound Dues 1429-1857 (428 years), collected at Helsingør/Kronborg; some ships (e.g. Hanseatic, at times) were exempt, so VO says 'passing ships' not 'every ship'.",
+   "sources": [
+    "https://snl.no/%C3%98resundstollen",
+    "https://en.wikipedia.org/wiki/Sound_Dues"
+   ]
+  },
+  {
+   "id": "C8",
+   "where": "VO L04, BigNum '4 KM'",
+   "claim": "Australia's Saibai Island sits about four (4) km from New Guinea (Papua New Guinea)",
+   "verdict": "verified",
+   "detail": "TSIRC (Torres Strait Island Regional Council): 'only 4 km from the Papua New Guinea mainland'; imagery 3.9-4.0 km to the mangrove line (tide-dependent); DAFF quotes 3.6 km.",
+   "sources": [
+    "https://tsirc.qld.gov.au/communities/saibai/",
+    "https://en.wikipedia.org/wiki/Saibai_Island"
+   ]
+  },
+  {
+   "id": "C10",
+   "where": "VO L06, calendars SAT/SUN, label 'ALMOST 1 DAY'",
+   "claim": "The (International) Date Line runs between the Diomedes, so the Russian island (Big Diomede) is almost one (1) day ahead",
+   "verdict": "verified",
+   "detail": "NASA EO 'Yesterday and Tomorrow islands'; 21 h offset most of the year (UTC+12 vs UTC-9), hence 'almost a day' (evergreen wording kept from diomede-islands-fc)",
+   "sources": [
+    "https://science.nasa.gov/earth/earth-observatory/yesterday-and-tomorrow-islands-91638/"
+   ]
+  }
+ ]
+}
