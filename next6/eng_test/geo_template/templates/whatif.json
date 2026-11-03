@@ -1,0 +1,32 @@
+{
+  "slug": "whatif-template",
+  "style": "lean2d",
+  "track": "geo",
+  "length": {"min": 45, "max": 85},
+  "tlk": {"fps": 30, "lead": -0.08},
+  "lead": -0.08,
+  "camera": {
+    "start": "regional",
+    "loop": true,
+    "views": {
+      "regional": [10, 50, 2500000]
+    },
+    "segs": [
+      ["=0", "=TOT", "regional", "hold"]
+    ]
+  },
+  "layers": [["europe8_hr", 0, 0, 0.06]],
+  "caps": [
+    {"start": "=0", "end": "=3", "text": "*What if this happened?*"}
+  ],
+  "actors": [
+    {"type": "Cutout", "t0": "=0", "t1": "=TOT", "args": ["RUS"], "kw": {"thick": 0}}
+  ],
+  "episode": {
+    "music": {"file": "assets/bgm/geo_pulse.mp3", "vol": 0.22},
+    "tts_speed": 1.10,
+    "auto_sfx": true
+  },
+  "focus": {"attacker": "RUS"},
+  "thumb": {"text": ["WHAT IF"], "hero": "flag"}
+}

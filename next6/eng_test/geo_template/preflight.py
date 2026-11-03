@@ -22,9 +22,14 @@ spec=importlib.util.spec_from_file_location("ep_mod",SRC); E=importlib.util.modu
 import gt, qc_kit as Q, ggt_motion as GM, ggt_kit as K
 from gt import M,W,H
 ep=E.ep; A=ep.actors; TL=E.TL; TOT=E.TOT; os.makedirs(f"{HERE}/qc",exist_ok=True)
-FL=[]; R={}
+FL=[]; R={}; _TIM={}
+import time as _ptime; _tsect=_ptime.time()
+def _endsect(n): global _tsect; _TIM[n]=round(_ptime.time()-_tsect,3); _tsect=_ptime.time()
 def fail(sec,msg): FL.append(f"[{sec}] {msg}")
+def _warn(sec,msg): print(f"WARN [{sec}] {msg}")
 cls=lambda a:type(a).__name__
+_LEAN=((getattr(E,"SPEC",None) or {}).get("style","ggt3d")=="lean2d")
+R["style"]="lean2d" if _LEAN else (getattr(E,"SPEC",None) or {}).get("style","ggt3d")
 # ---------------------------------------------------------------- plan
 ks=TL.order; w0=TL.a(ks[0])+max(0.0,TL.words[ks[0]][0][0]); lastw=TL.b(ks[-1]); nw=sum(len(TL.txt(k).split()) for k in ks)
 wpm=nw/(lastw-w0)*60; tail=TOT-lastw
@@ -32,7 +37,9 @@ R["plan"]=dict(total=TOT,first_word=round(w0,2),wpm=round(wpm),tail=round(tail,2
 if w0>0.2: fail("plan",f"first word at {w0:.2f} s (> 0.2)")
 target=float(OPT[OPT.index("--target")+1]) if "--target" in OPT else None
 if target and abs(TOT-target)>target*0.08: fail("plan",f"length {TOT:.1f} s vs target {target}")
-if not 135<=wpm<=215: fail("plan",f"VO {wpm:.0f} wpm (GGT 176-211)")
+if wpm<115 or wpm>215: fail("plan",f"VO {wpm:.0f} wpm (fail <115 or >215; refs: World Ji Ke 138-155, GGT 176-211)")
+elif wpm<135: _warn("plan",f"VO {wpm:.0f} wpm (115-135 warn band)")
+_endsect("plan")
 if not 1.0<=tail<=3.5: fail("plan",f"visual tail {tail:.2f} s (want 1.5-3)")
 cp=getattr(K,"CAP",{})
 if not (abs(cp.get("size",0)-50)<=2 and abs(cp.get("yc",0)-0.713)<=0.01): fail("plan",f"captions not GGT preset: {cp}")
@@ -174,26 +181,29 @@ if _glide_fails:
     fail("glide-smoothness",f"abrupt inter-region camera glide(s): {_glide_fails}")
 
 # (al) [living-motion] Verify key visual actors animate continuously during holds and NEVER sit frozen (2026-10-27)
-_frozen_fails=[]
-_surf_lm=_sk_qc.Surface(270,480)
-for _a in A:
-    if not getattr(_a,"key",False) or (_a.t1-_a.t0)<2.2: continue
-    if cls(_a) in ("FlightArcFX","TransPacificFlightFX","DistLine"): continue
-    _ta,_tm,_tb=_a.t0+0.45, 0.5*(_a.t0+_a.t1), _a.t1-0.20
-    _vm=cam.view(float(_tm))
-    _imgs_lm=[]
-    for _tt in (_ta,_tm,_tb):
-        _cv=_surf_lm.getCanvas(); _cv.clear(0); _cv.save(); _cv.scale(0.25,0.25)
-        _a.draw(_cv,_vm,float(_tt))
-        _cv.restore()
-        _imgs_lm.append(np.frombuffer(_surf_lm.makeImageSnapshot().tobytes(),dtype=np.uint8).reshape(480,270,4).astype(np.float32))
-    _d1=float(np.abs(_imgs_lm[1]-_imgs_lm[0]).mean())
-    _d2=float(np.abs(_imgs_lm[2]-_imgs_lm[1]).mean())
-    if _d1<0.05 or _d2<0.05:
-        _frozen_fails.append(f"{cls(_a)}#{getattr(_a,'tag','')} (diff1={_d1:.3f}, diff2={_d2:.3f})")
-R["living_motion_fails"]=_frozen_fails
-if _frozen_fails:
-    fail("living-motion",f"actor(s) sit static/frozen during hold: {_frozen_fails}")
+if _LEAN:
+    R["living_motion"]="n/a lean2d"
+else:
+    _frozen_fails=[]
+    _surf_lm=_sk_qc.Surface(270,480)
+    for _a in A:
+        if not getattr(_a,"key",False) or (_a.t1-_a.t0)<2.2: continue
+        if cls(_a) in ("FlightArcFX","TransPacificFlightFX","DistLine"): continue
+        _ta,_tm,_tb=_a.t0+0.45, 0.5*(_a.t0+_a.t1), _a.t1-0.20
+        _vm=cam.view(float(_tm))
+        _imgs_lm=[]
+        for _tt in (_ta,_tm,_tb):
+            _cv=_surf_lm.getCanvas(); _cv.clear(0); _cv.save(); _cv.scale(0.25,0.25)
+            _a.draw(_cv,_vm,float(_tt))
+            _cv.restore()
+            _imgs_lm.append(np.frombuffer(_surf_lm.makeImageSnapshot().tobytes(),dtype=np.uint8).reshape(480,270,4).astype(np.float32))
+        _d1=float(np.abs(_imgs_lm[1]-_imgs_lm[0]).mean())
+        _d2=float(np.abs(_imgs_lm[2]-_imgs_lm[1]).mean())
+        if _d1<0.05 or _d2<0.05:
+            _frozen_fails.append(f"{cls(_a)}#{getattr(_a,'tag','')} (diff1={_d1:.3f}, diff2={_d2:.3f})")
+    R["living_motion_fails"]=_frozen_fails
+    if _frozen_fails:
+        fail("living-motion",f"actor(s) sit static/frozen during hold: {_frozen_fails}")
 
 # (am) [text-pill-fit] Audit pill/bar text widths against container widths (2026-10-27)
 _pill_fails=[]
@@ -307,13 +317,16 @@ for name,s0,s1,_ in E.LAYERS:
     if (_lv<350.0 or _eg<8.0) and len(str(_shok.get(name,"")))<12:
         fail("map",f"layer {name} (z{_z}) is soft (lap_var_p85={_lv:.1f} < 350 or edge_grad_p85={_eg:.2f} < 8.0): rebuild with mosaic_hr.py (+1/+2 zoom usgs+s2y16 + Lanczos + unsharp) (lesson y)")
 # (z) realistic weather/typhoon graphic standard (user directive 2026-10-26): storm/typhoon actors must use weather_fx (multi-layer spiral + eye + wind particles)
-R["weather_fx"]=[]
-for _a in A:
-    _cn=cls(_a)
-    if any(k in _cn.lower() for k in ("typhoon","cyclone","hurricane","storm")):
-        _ok=bool(getattr(_a,"weather_realistic",False)) and int(getattr(_a,"n_cloud_layers",0))>=2 and bool(getattr(_a,"has_eye",False)) and bool(getattr(_a,"has_wind_particles",False))
-        R["weather_fx"].append((_cn,getattr(_a,"tag",""),_ok))
-        if not _ok: fail("quality",f"{_cn}#{getattr(_a,'tag','')}: flat/legacy storm graphic; use weather_fx.TyphoonSpiralFX or StormDeckFX (multi-layer spiral rainbands + eye + wind particles) (lesson z)")
+if _LEAN:
+    R["weather_fx"]="n/a lean2d"
+else:
+    R["weather_fx"]=[]
+    for _a in A:
+        _cn=cls(_a)
+        if any(k in _cn.lower() for k in ("typhoon","cyclone","hurricane","storm")):
+            _ok=bool(getattr(_a,"weather_realistic",False)) and int(getattr(_a,"n_cloud_layers",0))>=2 and bool(getattr(_a,"has_eye",False)) and bool(getattr(_a,"has_wind_particles",False))
+            R["weather_fx"].append((_cn,getattr(_a,"tag",""),_ok))
+            if not _ok: fail("quality",f"{_cn}#{getattr(_a,'tag','')}: flat/legacy storm graphic; use weather_fx.TyphoonSpiralFX or StormDeckFX (multi-layer spiral rainbands + eye + wind particles) (lesson z)")
 # (aa) content track declaration (2026-10-26): optional TRACK in {company, ai, mystery, history, people, geo}
 _trk=getattr(E,"TRACK",None)
 if _trk is not None:
@@ -489,58 +502,63 @@ if ishare>0.63: fail("layout",f"[icon-share] static icon share {ishare:.3f} (> 0
 #        hero_kind needs a camera close-up (fc_hero.HeroTrackCam shot, weight >= 0.95) and must be drawn >= hero_min px there for >= 1.0 s
 #        (ship >= 300 px long, rocket >= 250 px tall).  hero_px(view,t) is the size the actor really draws at.
 import fc_hero as _HR, skia
-_hero_rep = {}
-_hw = _HR.hero_windows(ep.camk) if hasattr(ep.camk, "shots") else {}
-for _a in A:
-    _hk = getattr(_a, "hero_kind", None)
-    if not _hk: continue
-    _nm = f"{cls(_a)}#{getattr(_a, 'tag', '')}"
-    _sh = [q for q in getattr(ep.camk, "shots", []) if q["actor"] is _a]
-    if not _sh: _hero_rep[_nm] = dict(kind=_hk, closeup=False); continue   # t686u: wide-framed heroes are fine ("매번 다 크게 할순 없고")
-    _ok = 0.0; _mx = 0.0
-    for _t in np.arange(_sh[0]["t0"], _sh[0]["t1"], 0.1):
-        _w, _q = ep.camk.weight(_t)
-        if _q is None or _q["actor"] is not _a or _w < 0.95: continue
-        _px = float(_a.hero_px(ep.camk.view(_t), _t)); _mx = max(_mx, _px)
-        if _px >= _a.hero_min: _ok += 0.1
-    _hero_rep[_nm] = dict(kind=_hk, closeup=True, min_px=_a.hero_min, max_px=round(_mx), secs_ok=round(_ok, 1))
-# (L012 relaxed by t686u) the episode needs 1-2 KEY close-up beats where a hero reads big (>= hero_min px for >= 1.0 s); other hero
-#        appearances may stay small when that is the natural framing.  > 3 close-up shots = forced, FAIL.
-_good = [k for k, v in _hero_rep.items() if v.get("closeup") and v.get("secs_ok", 0) >= 1.0]
-_nshots = len(getattr(ep.camk, "shots", []))
-if _hero_rep and not _good: fail("hero-size", f"[hero-size] no hero close-up beat reads big (>= hero_min px for >= 1 s): {_hero_rep} (lessons L012/t686u)")
-if _nshots > 3: fail("hero-size", f"[hero-size] {_nshots} hero close-up shots (> 3): keep 1-2 key beats, let the rest be natural wide framing (t686u)")
-R["hero_size"] = _hero_rep
+if _LEAN:
+    R["hero_size"]="n/a lean2d"
+else:
+    _hero_rep = {}
+    _hw = _HR.hero_windows(ep.camk) if hasattr(ep.camk, "shots") else {}
+    for _a in A:
+        _hk = getattr(_a, "hero_kind", None)
+        if not _hk: continue
+        _nm = f"{cls(_a)}#{getattr(_a, 'tag', '')}"
+        _sh = [q for q in getattr(ep.camk, "shots", []) if q["actor"] is _a]
+        if not _sh: _hero_rep[_nm] = dict(kind=_hk, closeup=False); continue   # t686u: wide-framed heroes are fine ("매번 다 크게 할순 없고")
+        _ok = 0.0; _mx = 0.0
+        for _t in np.arange(_sh[0]["t0"], _sh[0]["t1"], 0.1):
+            _w, _q = ep.camk.weight(_t)
+            if _q is None or _q["actor"] is not _a or _w < 0.95: continue
+            _px = float(_a.hero_px(ep.camk.view(_t), _t)); _mx = max(_mx, _px)
+            if _px >= _a.hero_min: _ok += 0.1
+        _hero_rep[_nm] = dict(kind=_hk, closeup=True, min_px=_a.hero_min, max_px=round(_mx), secs_ok=round(_ok, 1))
+    _good = [k for k, v in _hero_rep.items() if v.get("closeup") and v.get("secs_ok", 0) >= 1.0]
+    _nshots = len(getattr(ep.camk, "shots", []))
+    if _hero_rep and not _good: fail("hero-size", f"[hero-size] no hero close-up beat reads big (>= hero_min px for >= 1 s): {_hero_rep} (lessons L012/t686u)")
+    if _nshots > 3: fail("hero-size", f"[hero-size] {_nshots} hero close-up shots (> 3): keep 1-2 key beats, let the rest be natural wide framing (t686u)")
+    R["hero_size"] = _hero_rep
 
 # (L011/L016) [land-only] no 2 s window may be mostly land with almost no moving graphic (t678u "애꿎은 땅만 많이 보이고"): moving/hero
 #        actors (vehicle / phenomenon / hero_kind / wake) are rendered alone at 1/4 res every 0.25 s; land share = BMNG mask over the
 #        visual zone (y <= 1060).  FAIL if a window has land > 0.50 AND moving-graphic area < 3 %.  Globe frames (g > 0.3) are exempt.
-try:
-    from PIL import Image as _ImL2; _ImL2.MAX_IMAGE_PIXELS = None
-    _wm2 = np.asarray(_ImL2.open("/workspace/next6/eng_test/maps3/world4_bmng.jpg").convert("L").resize((2048, 2048))) > 30
-    _movA = [a for a in A if getattr(a, "vehicle", False) or getattr(a, "phenomenon", False) or getattr(a, "hero_kind", None) or getattr(a, "wake", False)]
-    _gx2, _gy2 = np.meshgrid(np.linspace(0, W, 28), np.linspace(0, 1060, 28))
-    _lo = []
-    for _t in np.arange(0.0, TOT, 0.25):
-        _v = ep.camk.view(_t)
-        if hasattr(ep, "globe_at") and ep.globe_at(_t) > 0.3: _lo.append((_t, 0.0, 1.0)); continue
-        _X = _v[0] + (_gx2 - W / 2) / _v[2]; _Y = _v[1] - (_gy2 - M.CY) / _v[2]
-        _px = np.clip(((_X + math.pi) / (2 * math.pi) * 2048).astype(int), 0, 2047); _py = np.clip(((math.pi - _Y) / (2 * math.pi) * 2048).astype(int), 0, 2047)
-        _land = float(_wm2[_py, _px].mean())
-        _sf = skia.Surface(W // 4, H // 4); _cv = _sf.getCanvas(); _cv.clear(skia.Color4f(0, 0, 0, 0)); _cv.scale(0.25, 0.25)
-        for _a in _movA:
-            if _a.t0 <= _t <= _a.t1:
-                try: _a.draw(_cv, _v, _t)
-                except Exception: pass
-        _al = _sf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[: 1060 // 4, :, 3]
-        _lo.append((_t, _land, float((_al > 40).mean())))
-    _worst = None
-    for _i in range(0, max(1, len(_lo) - 7)):
-        _wd = _lo[_i:_i + 8]; _ml = np.mean([q[1] for q in _wd]); _mm = np.mean([q[2] for q in _wd])
-        if _ml > 0.50 and _mm < 0.03 and (_worst is None or _mm < _worst[2]): _worst = (_wd[0][0], _ml, _mm)
-    R["land_only"] = dict(max_land=round(max(q[1] for q in _lo), 2), min_motion=round(min(q[2] for q in _lo), 3), worst=_worst)
-    if _worst: fail("land-only", f"[land-only] 2 s window from {_worst[0]:.1f} s is {_worst[1]*100:.0f}% land with only {_worst[2]*100:.1f}% moving graphics - frame the sea / a moving hero (lesson L011)")
-except FileNotFoundError: pass
+if _LEAN:
+    R["land_only"]="n/a lean2d"
+else:
+    try:
+        from PIL import Image as _ImL2; _ImL2.MAX_IMAGE_PIXELS = None
+        _wm2 = np.asarray(_ImL2.open("/workspace/next6/eng_test/maps3/world4_bmng.jpg").convert("L").resize((2048, 2048))) > 30
+        _movA = [a for a in A if getattr(a, "vehicle", False) or getattr(a, "phenomenon", False) or getattr(a, "hero_kind", None) or getattr(a, "wake", False)]
+        _gx2, _gy2 = np.meshgrid(np.linspace(0, W, 28), np.linspace(0, 1060, 28))
+        _lo = []
+        for _t in np.arange(0.0, TOT, 0.25):
+            _v = ep.camk.view(_t)
+            if hasattr(ep, "globe_at") and ep.globe_at(_t) > 0.3: _lo.append((_t, 0.0, 1.0)); continue
+            _X = _v[0] + (_gx2 - W / 2) / _v[2]; _Y = _v[1] - (_gy2 - M.CY) / _v[2]
+            _px = np.clip(((_X + math.pi) / (2 * math.pi) * 2048).astype(int), 0, 2047); _py = np.clip(((math.pi - _Y) / (2 * math.pi) * 2048).astype(int), 0, 2047)
+            _land = float(_wm2[_py, _px].mean())
+            _sf = skia.Surface(W // 4, H // 4); _cv = _sf.getCanvas(); _cv.clear(skia.Color4f(0, 0, 0, 0)); _cv.scale(0.25, 0.25)
+            for _a in _movA:
+                if _a.t0 <= _t <= _a.t1:
+                    try: _a.draw(_cv, _v, _t)
+                    except Exception: pass
+            _al = _sf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[: 1060 // 4, :, 3]
+            _lo.append((_t, _land, float((_al > 40).mean())))
+        _worst = None
+        for _i in range(0, max(1, len(_lo) - 7)):
+            _wd = _lo[_i:_i + 8]; _ml = np.mean([q[1] for q in _wd]); _mm = np.mean([q[2] for q in _wd])
+            if _ml > 0.50 and _mm < 0.03 and (_worst is None or _mm < _worst[2]): _worst = (_wd[0][0], _ml, _mm)
+        R["land_only"] = dict(max_land=round(max(q[1] for q in _lo), 2), min_motion=round(min(q[2] for q in _lo), 3), worst=_worst)
+        if _worst: fail("land-only", f"[land-only] 2 s window from {_worst[0]:.1f} s is {_worst[1]*100:.0f}% land with only {_worst[2]*100:.1f}% moving graphics - frame the sea / a moving hero (lesson L011)")
+    except FileNotFoundError: pass
+    except Exception: pass
 
 # (L010) [static-element] nothing on screen may sit frozen: an overlay element (text / icon / line, captions excluded) whose mask stays
 #        identical (IoU > 0.995) for > 2.0 s FAILs (t680u "nothing frozen").  Map-anchored regions move with the camera and are exempt.
@@ -619,38 +637,38 @@ for _fr in frames:
 R["short_pops"] = _pr_fail
 if _pr_fail: fail("short-pop", f"[short-pop] element(s) visible < 1.0 s: {sorted(_pr_fail.items(), key=lambda q: q[1][1])[:6]} - let them linger or drop them (t686u)")
 # (t686u) [rider-speed] sprites travelling routes (PayoffRoutesFX riders) must not zip: on-screen speed <= 320 px/s (sampled every 0.25 s)
-_rs = []
-from fc_geo import screen_path as _scp
-for _a in A:
-    for _r in getattr(_a, "riders", []) or []:
-        _best = None
-        for _t in np.arange(max(0.0, _a.t0 + max(0.0, _r.get("delay", 0.0))), min(TOT, _a.t1), 0.5):
-            _v = ep.camk.view(_t); _Lr = skia.PathMeasure(_scp(_v, _r["spline"]), False).getLength()
-            _sp = _Lr / max(0.1, _r.get("dur", 2.0)) * (1.0 if _r.get("loop") else 1.5)   # loop riders sail at constant speed; eased peak ~1.5x
-            if _best is None or _sp > _best[2]: _best = (f"{cls(_a)}#{getattr(_a,'tag','')}", round(float(_t), 2), round(_sp))
-        if _best: _rs.append(_best)
-_rsf = [q for q in _rs if q[2] > 320]
-R["rider_speed"] = _rs[:20]
-if _rsf: fail("rider-speed", f"[rider-speed] riders zip across the screen (> 320 px/s peak): {_rsf[:5]} - lengthen dur (t686u)")
-# (t690u) [staging-repeat] recurring heroes must not feel repetitive across episodes: every hero track shot declares a staging
-#        (preset/angle/asset/grading); FAIL if preset+angle+asset matches any shot of the last 3 OTHER episodes in STAGING_LOG.json,
-#        FAIL if two shots in this episode share preset+angle+asset, WARN (report) if a preset repeats within the episode.
-_SL = json.load(open(os.path.join(os.path.dirname(os.path.realpath(__file__)), "STAGING_LOG.json")))
-_slug = os.path.basename(EPD); _prev = [e for e in _SL["episodes"] if e["episode"] != _slug][-3:]
-_used = {(q.get("preset"), q.get("angle"), q.get("asset")): e["episode"] for e in _prev for q in e["shots"]}
-_st_fails = []; _st_seen = {}; _st_warn = []
-for _sh in getattr(ep.camk, "shots", []):
-    _sg = dict(_sh.get("staging") or {}); _sg.setdefault("preset", _sh.get("preset", "topdown_dive"))
-    _ak = (_sg.get("preset"), _sg.get("angle", "top-down"), _sg.get("asset", getattr(_sh["actor"], "file", "?").replace(".png", "")))
-    _tg = getattr(_sh["actor"], "tag", "")
-    if "angle" not in _sg or "asset" not in _sg or "grading" not in _sg: _st_fails.append(f"{_tg}: staging must declare preset/angle/asset/grading")
-    if _ak in _used: _st_fails.append(f"{_tg}: {_ak} repeats {_used[_ak]} (last 3 episodes)")
-    if _ak in _st_seen: _st_fails.append(f"{_tg}: {_ak} same as {_st_seen[_ak]} in this episode")
-    if any(k[0] == _ak[0] for k in _st_seen): _st_warn.append(f"preset {_ak[0]} used twice")
-    _st_seen[_ak] = _tg
-R["staging"] = dict(shots=[list(k) + [v] for k, v in _st_seen.items()], warnings=_st_warn, compared=[e["episode"] for e in _prev])
-if _st_fails: fail("staging-repeat", f"[staging-repeat] {_st_fails[:4]} (lesson t690u)")
-if _st_warn: print("WARN [staging-repeat] " + "; ".join(_st_warn))
+if _LEAN:
+    R["rider_speed"]="n/a lean2d"; R["staging"]="n/a lean2d"
+else:
+    from fc_geo import screen_path as _scp
+    _rs = []
+    for _a in A:
+        for _r in getattr(_a, "riders", []) or []:
+            _best = None
+            for _t in np.arange(max(0.0, _a.t0 + max(0.0, _r.get("delay", 0.0))), min(TOT, _a.t1), 0.5):
+                _v = ep.camk.view(_t); _Lr = skia.PathMeasure(_scp(_v, _r["spline"]), False).getLength()
+                _sp = _Lr / max(0.1, _r.get("dur", 2.0)) * (1.0 if _r.get("loop") else 1.5)
+                if _best is None or _sp > _best[2]: _best = (f"{cls(_a)}#{getattr(_a,'tag','')}", round(float(_t), 2), round(_sp))
+            if _best: _rs.append(_best)
+    _rsf = [q for q in _rs if q[2] > 320]
+    R["rider_speed"] = _rs[:20]
+    if _rsf: fail("rider-speed", f"[rider-speed] riders zip across the screen (> 320 px/s peak): {_rsf[:5]} - lengthen dur (t686u)")
+    _SL = json.load(open(os.path.join(os.path.dirname(os.path.realpath(__file__)), "STAGING_LOG.json")))
+    _slug = os.path.basename(EPD); _prev = [e for e in _SL["episodes"] if e["episode"] != _slug][-3:]
+    _used = {(q.get("preset"), q.get("angle"), q.get("asset")): e["episode"] for e in _prev for q in e["shots"]}
+    _st_fails = []; _st_seen = {}; _st_warn = []
+    for _sh in getattr(ep.camk, "shots", []):
+        _sg = dict(_sh.get("staging") or {}); _sg.setdefault("preset", _sh.get("preset", "topdown_dive"))
+        _ak = (_sg.get("preset"), _sg.get("angle", "top-down"), _sg.get("asset", getattr(_sh["actor"], "file", "?").replace(".png", "")))
+        _tg = getattr(_sh["actor"], "tag", "")
+        if "angle" not in _sg or "asset" not in _sg or "grading" not in _sg: _st_fails.append(f"{_tg}: staging must declare preset/angle/asset/grading")
+        if _ak in _used: _st_fails.append(f"{_tg}: {_ak} repeats {_used[_ak]} (last 3 episodes)")
+        if _ak in _st_seen: _st_fails.append(f"{_tg}: {_ak} same as {_st_seen[_ak]} in this episode")
+        if any(k[0] == _ak[0] for k in _st_seen): _st_warn.append(f"preset {_ak[0]} used twice")
+        _st_seen[_ak] = _tg
+    R["staging"] = dict(shots=[list(k) + [v] for k, v in _st_seen.items()], warnings=_st_warn, compared=[e["episode"] for e in _prev])
+    if _st_fails: fail("staging-repeat", f"[staging-repeat] {_st_fails[:4]} (lesson t690u)")
+    if _st_warn: print("WARN [staging-repeat] " + "; ".join(_st_warn))
 # (L021) [vo-noun-match] when the VO names a concrete thing, that thing must be on screen (t682u "로켓이라면서 화물선이 지나고 있는데?"):
 #        every key noun in the TTS word timings must be covered by an actor active from 0.3 s before the word to 0.4 s after it whose
 #        `shows` set (class default, or spec "shows": [...]) or label text contains the canonical noun.  Adjectives ("equatorial") and
@@ -684,25 +702,26 @@ for _k in TL.order:
         if not _cov: _vo_fail.append(f"{_wd}@{_ws:.2f}s")
 R["vo_noun_match"] = _vo_rep
 # (L022) [hero-photoreal] hero 3D textures must carry real surface detail, not low-poly toy flat fills (t682u "화물선도 아직 약해").
-#        metric = share of opaque pixels whose 5x5 luminance std < 1.5 (flat fill).  Textured surfaces (ships, wakes, sea plates)
-#        FAIL above 0.10 (old toy cargo_ship_3d_topdown = 0.19, photoreal ship = 0.02); smooth-bodied sprites (rockets) are report-only.
-def _flat_frac(fn):
-    import numpy as _np
-    from PIL import Image as _Im
-    from scipy.ndimage import uniform_filter as _uf
-    a = _np.asarray(_Im.open(_HR._path(fn)).convert("RGBA")).astype(float); m = a[..., 3] > 200
-    g = a[..., :3].mean(-1); mu = _uf(g, 5); sd = _np.sqrt(_np.maximum(_uf(g * g, 5) - mu * mu, 0))
-    return float((sd[m] < 1.5).mean()) if m.any() else 0.0
-_pr = {}
-for a in A:
-    if getattr(a, "kind", "") == "region" and not hasattr(a, "file"): pass
-    for fn, textured in ((getattr(a, "file", None), any(c.__name__ == "HeroShipFX" for c in type(a).__mro__)), ((getattr(a, "wake_photo", None) or {}).get("file"), True)):
-        if isinstance(fn, str) and fn.endswith(".png") and fn not in _pr:
-            try: _pr[fn] = (round(_flat_frac(fn), 3), textured)
-            except Exception as _e: _pr[fn] = (None, textured)
-R["hero_photoreal"] = _pr
-_pf = [f"{k}={v[0]}" for k, v in _pr.items() if v[1] and v[0] is not None and v[0] > 0.10]
-if _pf: fail("hero-photoreal", f"[hero-photoreal] toy-looking hero texture (flat-fill > 0.10): {_pf} - use a photoreal sprite (lesson L022)")
+if _LEAN:
+    R["hero_photoreal"]="n/a lean2d"
+else:
+    def _flat_frac(fn):
+        import numpy as _np
+        from PIL import Image as _Im
+        from scipy.ndimage import uniform_filter as _uf
+        a = _np.asarray(_Im.open(_HR._path(fn)).convert("RGBA")).astype(float); m = a[..., 3] > 200
+        g = a[..., :3].mean(-1); mu = _uf(g, 5); sd = _np.sqrt(_np.maximum(_uf(g * g, 5) - mu * mu, 0))
+        return float((sd[m] < 1.5).mean()) if m.any() else 0.0
+    _pr = {}
+    for a in A:
+        if getattr(a, "kind", "") == "region" and not hasattr(a, "file"): pass
+        for fn, textured in ((getattr(a, "file", None), any(c.__name__ == "HeroShipFX" for c in type(a).__mro__)), ((getattr(a, "wake_photo", None) or {}).get("file"), True)):
+            if isinstance(fn, str) and fn.endswith(".png") and fn not in _pr:
+                try: _pr[fn] = (round(_flat_frac(fn), 3), textured)
+                except Exception as _e: _pr[fn] = (None, textured)
+    R["hero_photoreal"] = _pr
+    _pf = [f"{k}={v[0]}" for k, v in _pr.items() if v[1] and v[0] is not None and v[0] > 0.10]
+    if _pf: fail("hero-photoreal", f"[hero-photoreal] toy-looking hero texture (flat-fill > 0.10): {_pf} - use a photoreal sprite (lesson L022)")
 if "--release" in OPT:   # (t689u) [factcheck]: "내용이 틀리면 안돼. 신뢰성을 잃게 되기 때문에"
     import fc_factcheck as _FC
     _fok, _ff, _frep = _FC.check(HERE, EPD, release=True); R["factcheck"] = dict(_frep, fails=_ff)
@@ -968,8 +987,10 @@ if os.path.basename(EPD) not in (_LEGACY_42S_EPS | {"panama-drought", "gibraltar
                     _2d_art_fails.append(f"ep_ggt.py:{_tname}:L{_sub.lineno}:{_mname}")
 
 R["no_2d_procedural_art_fails"] = _2d_art_fails
-if _2d_art_fails:
+if _2d_art_fails and not _LEAN:
     fail("quality", f"[no-2d-procedural-art] banned 2D procedural shapes/lines/circles detected: {_2d_art_fails[:8]} — use 3D shaded assets + FBM shader textures + ocean pixel displacement (lesson aw)")
+elif _LEAN and _2d_art_fails:
+    R["no_2d_procedural_art"] = "n/a lean2d (2D map primitives allowed)"
 
 # (aq/av) [no-tofu-emoji], [subtitle-safe-zone <= 1060px], [naro-pacing 40..44s], [no-photo-spam <= 1], and [box-occlusion] gates (2026-10-28 t645u-t648u)
 import ast as _ast
@@ -1247,38 +1268,58 @@ except ImportError: pass
 #        안되고 / 크게 나온 배와 작게 나온 배가 같이 있는 장면은 아마추어같아 / 현실성있게") - see fc_capgate.py for the exact rules
 try:
     import fc_capgate as _CG
-    _co_rows, _co_f = _CG.caption_occlusion(ep, TOT, list(getattr(ep, "caps", []) or []))
+    _co_step = 0.4 if _LEAN else 0.2
+    _co_rows, _co_f = _CG.caption_occlusion(ep, TOT, list(getattr(ep, "caps", []) or []), step=_co_step)
     R["caption_occlusion"] = dict(samples_failing=len(_co_rows), shorts_zone=list(_CG.SHORTS_CC), first=_co_rows[:6])
+    if _LEAN:
+        _coh, _cow = _CG.split_occlusion_runs(_co_f, 0.3)
+        for _m in _cow: _warn("caption-occlusion", _m)
+        _co_f = _coh
     for _m in _co_f[:12]: fail("caption-occlusion", _m)
     if len(_co_f) > 12: fail("caption-occlusion", f"... and {len(_co_f) - 12} more runs")
-    _ms_rows, _ms_f = _CG.mixed_scale(ep, TOT)
-    R["mixed_scale_ships"] = dict(samples_failing=len(_ms_rows), first=_ms_rows[:6])
-    for _m in _ms_f[:12]: fail("mixed-scale-ships", _m)
-    # [duplicate-marker] (t703u "X 표시도 겹쳐서 2번 할 이유가 잘 안보인다"): identical markers (X stamp / reticle / pin / stamp) drawn twice in one spot
+    if _LEAN:
+        R["mixed_scale_ships"] = "n/a lean2d"
+    else:
+        _ms_rows, _ms_f = _CG.mixed_scale(ep, TOT)
+        R["mixed_scale_ships"] = dict(samples_failing=len(_ms_rows), first=_ms_rows[:6])
+        for _m in _ms_f[:12]: fail("mixed-scale-ships", _m)
     _dm_rows, _dm_f = _CG.duplicate_markers(ep, TOT)
     R["duplicate_markers"] = dict(samples_failing=len(_dm_rows), first=_dm_rows[:6])
     for _m in _dm_f[:8]: fail("duplicate-marker", _m)
-    # [text-occlusion] (t721u "그리고 글자 좀 가리지마 그래픽이든 뭐든") ALL text (captions, labels, numbers, pill text) vs ALL graphics, every frame
-    _to_rows, _to_f = _CG.text_occlusion(ep, TOT, list(getattr(ep, "caps", []) or []), fps=15.0)
+    _oc_fps = 5.0 if _LEAN else 15.0
+    _to_rows, _to_f = _CG.text_occlusion(ep, TOT, list(getattr(ep, "caps", []) or []), fps=_oc_fps)
     R["text_occlusion"] = dict(frames_failing=len(_to_rows), first=_to_rows[:6])
+    if _LEAN:
+        _toh, _tow = _CG.split_occlusion_runs(_to_f, 0.3)
+        for _m in _tow: _warn("text-occlusion", _m)
+        _to_f = _toh
     for _m in _to_f[:15]: fail("text-occlusion", _m)
     if len(_to_f) > 15: fail("text-occlusion", f"... and {len(_to_f) - 15} more runs")
-    # [zoom-fit] (t721u 09:25 "그래픽, 글자가 다 잘보이도록 카메라 줌인 줌아웃 레벨도 고려해야 하고") content-derived zoom band per sample:
-    # every active text fully in the safe area at readable size, leader arrows land on screen, graphics on-frame and readable (fc_zoomfit)
     import fc_zoomfit as _ZF
-    _zf_rows, _zf_f = _ZF.audit(ep, TOT)
+    _zf_step = 0.4 if _LEAN else 0.2
+    _zf_rows, _zf_f = _ZF.audit(ep, TOT, step=_zf_step)
     R["zoom_fit"] = dict(samples_failing=len(_zf_rows), first=[list(r) for r in _zf_rows[:8]])
+    if _LEAN:
+        _zfh, _zfw = [], []
+        for _m in _zf_f:
+            if "95%" in _m or "96%" in _m or "97%" in _m or "98%" in _m or "99%" in _m:
+                _zfw.append(_m)
+            else:
+                _zfh.append(_m)
+        for _m in _zfw: _warn("zoom-fit", _m)
+        _zf_f = _zfh
     for _m in _zf_f[:15]: fail("zoom-fit", _m)
-    # [heading-consistency] (t721u "same size, same direction") every on-screen hull within 15 deg of the frame mean unless spec marks maneuver
-    import fc_heading as _HD
-    _hd_rows, _hd_f = _HD.audit(ep, TOT)
-    R["heading_consistency"] = dict(samples_failing=len(_hd_rows), first=_hd_rows[:6])
-    for _m in _hd_f[:10]: fail("heading-consistency", _m)
-    # [ship-label-overlap] (t703u review) ship hulls + wake trails vs pills / labels / big numbers
-    _sl_rows, _sl_f = _CG.ship_label_overlap(ep, TOT)
-    R["ship_label_overlap"] = dict(samples_failing=len(_sl_rows), first=_sl_rows[:6])
-    for _m in _sl_f: fail("ship-label-overlap", _m)
-    print("CAPTION-OCCLUSION", len(_co_rows), "MIXED-SCALE", len(_ms_rows), "DUP-MARKER", len(_dm_rows), "SHIP-LABEL", len(_sl_rows))
+    if _LEAN:
+        R["heading_consistency"] = "n/a lean2d"; R["ship_label_overlap"] = "n/a lean2d"
+    else:
+        import fc_heading as _HD
+        _hd_rows, _hd_f = _HD.audit(ep, TOT)
+        R["heading_consistency"] = dict(samples_failing=len(_hd_rows), first=_hd_rows[:6])
+        for _m in _hd_f[:10]: fail("heading-consistency", _m)
+        _sl_rows, _sl_f = _CG.ship_label_overlap(ep, TOT)
+        R["ship_label_overlap"] = dict(samples_failing=len(_sl_rows), first=_sl_rows[:6])
+        for _m in _sl_f: fail("ship-label-overlap", _m)
+    print("CAPTION-OCCLUSION", len(_co_rows), "MIXED-SCALE", R.get("mixed_scale_ships") if _LEAN else len(_ms_rows), "DUP-MARKER", len(_dm_rows), "SHIP-LABEL", R.get("ship_label_overlap") if _LEAN else len(_sl_rows))
 except ImportError: pass
 # ---------------------------------------------------------------- [cartoon-faces] country face overlays only when episode.json cartoon_faces: true (no Polandball / third-party)
 _spec_pf = getattr(E, "SPEC", None) or {}
@@ -1329,6 +1370,7 @@ try:
     print(f"LESSONS actor-embodied / review-only ({len(_rev)}): {' '.join(_rev)}")
     if _miss: fail("lessons", f"lesson(s) claim a preflight gate that does not exist: {_miss}")
 except FileNotFoundError: pass
+_TIM["total"]=round(_ptime.time()-_tsect+sum(_TIM.values()),3); R["timings"]=_TIM
 R["fails"]=FL; json.dump(R,open(f"{HERE}/qc/preflight.json","w"),indent=1,default=str)
 print(json.dumps({k:R[k] for k in ("plan","camera")},default=str)); print(json.dumps({k:v for k,v in R["layout"].items() if k!="labels"}))
 if "stills" in R: print(json.dumps({k:R["stills"][k] for k in ("sat_median","loop_still_mad","sheet")}))

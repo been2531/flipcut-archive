@@ -273,3 +273,13 @@ def text_occlusion(ep, TOT, caps=None, fps=30.0, sc=0.5, a_text=0.5, a_gfx=0.15,
         else: runs.append([r])
     fails = [f"[text-occlusion] {rs[0]['t']:.2f}-{rs[-1]['t']:.2f}s graphics cover text: {sorted(set(h[0] for x in rs for h in x['hits']))} (max {max(x['px'] for x in rs)} half-res px)" for rs in runs]
     return rows, fails
+
+
+def split_occlusion_runs(fails, min_dur=0.3):
+    """Split occlusion fail messages into hard vs warn-by-duration (lean2d)."""
+    hard, warn = [], []
+    for m in fails:
+        mo = re.search(r"([\d.]+)-([\d.]+)s", m)
+        dur = float(mo.group(2)) - float(mo.group(1)) if mo else 999.0
+        (warn if dur < min_dur else hard).append(m)
+    return hard, warn

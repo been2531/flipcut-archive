@@ -1,0 +1,22 @@
+{
+  "_doc": "Reusable standard plates for lean2d templates (C7). Reference by mosaic name in episode layers.",
+  "plates": {
+    "world": "world4",
+    "europe": "europe8_hr",
+    "asia": "asia8_hr",
+    "namerica": "nam6",
+    "sam": "sam6",
+    "mideast": "mideast6",
+    "hormuz": "hormuz8_hr",
+    "suez": "suez13_hr",
+    "panama": "pan7_hr",
+    "kourou": "kourou7_hr",
+    "diomede": "bering9_hr",
+    "wpac": "wpac7"
+  },
+  "regions": [
+    "world4", "europe8_hr", "asia8_hr", "nam6", "sam6", "mideast6",
+    "hormuz8_hr", "suez13_hr", "pan7_hr", "kourou7_hr", "bering9_hr", "wpac7",
+    "redsea8_hr", "gibraltar8_hr", "malacca9_hr", "bosphorus8_hr"
+  ]
+}
