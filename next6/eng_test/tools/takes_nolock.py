@@ -145,10 +145,13 @@ def synth_one(k, txt):
         if wer <= WER_OK:
             break
     wer, tpath, heard, take = best
+    used_speed = TTS_SPEED
     if wer > WER_OK and abs(TTS_SPEED - 1.0) > 1e-3:
         wer1, tpath1, heard1, take1 = _attempt_take(MAX_TAKES, 1.0)
         if wer1 < wer:
             wer, tpath, heard, take = wer1, tpath1, heard1, take1
+            used_speed = 1.0
+    h = _line_hash(txt, resp_used, used_speed)
     warn_high_wer = wer > WER_OK
     if warn_high_wer:
         print(f"WARN {k} best WER {wer:.2f} > {WER_OK} after {MAX_TAKES} takes (keeping best take)", flush=True)
@@ -159,7 +162,7 @@ def synth_one(k, txt):
     )
     ww = json.load(open(f"{D}/tts/words.json")) if os.path.exists(f"{D}/tts/words.json") else {}
     ww[k] = words(load16(f"{D}/tts/{k}.wav"), len(txt.split()))
-    entry = dict(hash=h, wer=wer, heard=heard, take=take, speed=TTS_SPEED)
+    entry = dict(hash=h, wer=wer, heard=heard, take=take, speed=used_speed)
     if warn_high_wer:
         entry["wer_warn"] = True
     if resp_used:

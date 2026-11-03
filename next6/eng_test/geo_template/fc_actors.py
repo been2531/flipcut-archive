@@ -205,6 +205,8 @@ class GlowSplineFX(FCActor):
         al = s.env(t)
         if not al: return
         dt = t - s.t0; u = GS._ee(clamp(dt / s.grow)); bob = s.bobv(dt)
+        if s.label:
+            draw_label(cv, s.label, dt, bob, al, s.f_lab)
         pa = s.spath(view, t, s.spline)
         if s.halo:
             hl = s.halo
@@ -221,7 +223,6 @@ class GlowSplineFX(FCActor):
                 q = skia.Path(); pm.getSegment(float(L * max(0.0, c - ln)), float(L * c), q, True)
                 cv.drawPath(q, CS._st(tuple(sw.get("col", (255, 255, 255))), 0.55 * al, sw.get("w", 16.0) * 2.2, sw.get("w", 16.0)))
                 cv.drawPath(q, CS._st(tuple(sw.get("col", (255, 255, 255))), sw.get("a", 0.95) * al, sw.get("w", 16.0) * 0.45))
-        draw_label(cv, s.label, dt, bob, al, s.f_lab)
 
 # ------------------------------------------------------------------ 5. launch sequence
 class LaunchSequenceFX(FCActor):
@@ -780,7 +781,8 @@ def _land_mask():
     """legacy 4096-px world land mask (~10 km/px).  Kept for old callers; SeaSurfaceFX no longer uses it (t698u)."""
     if "m" not in _LANDM:
         from PIL import Image as _I; _I.MAX_IMAGE_PIXELS = None
-        _LANDM["m"] = np.asarray(_I.open("/workspace/next6/eng_test/maps3/world4_bmng.jpg").convert("L").resize((4096, 4096))) > 30
+        from fc_paths import MAPS3
+        _LANDM["m"] = np.asarray(_I.open(os.path.join(MAPS3, "world4_bmng.jpg")).convert("L").resize((4096, 4096))) > 30
     return _LANDM["m"]
 # ---------------------------------------------------------------- sea/land mask (t698u "땅에도 바다 때문에 영향이 있는 것 같은데?")
 # Root cause of the ocean-on-land leak (all SeaSurfaceFX episodes since the photo sea, 2026-10-29):

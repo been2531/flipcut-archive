@@ -1,7 +1,10 @@
 """fc_bgm — ensure episode BGM exists (synthesized loop75-*); fail clearly when missing."""
 import os, re, subprocess, sys
-
-BGM_DIR = "/workspace/next6/bgm"
+_TPL = os.path.dirname(os.path.abspath(__file__))
+if _TPL not in sys.path:
+    sys.path.insert(0, _TPL)
+from fc_paths import FLIPCUT_ROOT
+BGM_DIR = os.path.join(FLIPCUT_ROOT, "bgm")
 MAKE = os.path.join(BGM_DIR, "make_bgm.py")
 PRESET = {"loop75-a.wav": "a", "loop75-b.wav": "b", "loop75-c.wav": "c", "bgm-a.wav": "a", "bgm-b.wav": "b", "bgm-c.wav": "c"}
 

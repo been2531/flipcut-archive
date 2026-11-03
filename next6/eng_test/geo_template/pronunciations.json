@@ -471,5 +471,20 @@
   "tested": "2026-10-29",
   "bad": null,
   "note": "hormuz-chokepoint TTS take 0 WER 0 (Whisper heard it verbatim)"
+ },
+ "Torres Strait": {
+  "tts": "Tor-ess Strait",
+  "tested": true,
+  "note": "lean acceptance: Whisper mishears as Taurus Strait without respelling"
+ },
+ "Taurus Strait": {
+  "tts": "Tor-ess Strait",
+  "tested": true,
+  "note": "alias for Torres Strait mis-transcription"
+ },
+ "Saibai": {
+  "tts": "Sy-bye",
+  "tested": true,
+  "note": "Torres Strait island name"
  }
 }

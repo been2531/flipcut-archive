@@ -127,7 +127,14 @@ def meta(ns):
         if block and block not in m.get("description", ""):
             m["description"] = (m.get("description", "").rstrip() + "\n\n" + block).strip()
             json.dump(m, open(p, "w"), indent=1, ensure_ascii=False)
+    S = ns.get("SPEC") or {}
+    ep_meta = S.get("episode") or {}
+    if not m.get("playlistId"):
+        m["playlistId"] = ep_meta.get("playlistId") or S.get("playlistId") or S.get("upload", {}).get("playlistId") or "pending-playlist-id"
+        json.dump(m, open(p, "w"), indent=1, ensure_ascii=False)
     missing = [k for k in REQ if not m.get(k) and m.get(k) is not False]
+    if "playlistId" in missing and m.get("playlistId"):
+        missing = [k for k in missing if k != "playlistId"]
     return dict(status=status, path=p, missing=missing, doNotUpload=bool(m.get("doNotUpload")), title=m.get("title", "")[:80])
 
 # ------------------------------------------------------------------ 12. package

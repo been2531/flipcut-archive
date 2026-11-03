@@ -186,6 +186,22 @@ def render_video(ep, B, P=None, chunk=None, force=None):
     if todo:
         global _EP
         _EP = ep; tw = time.time(); warm(ep); stats["warm_s"] = round(time.time() - tw, 2)
+        if os.environ.get("FC_RENDER_PROFILE") == "1" and ep.tl.nframes > 0:
+            import time as _time
+            import skia as _skia
+            import mapr3 as _M
+            _samples = min(24, ep.tl.nframes)
+            _map_t = _act_t = 0.0
+            for fi in range(0, _samples):
+                t = fi / FPS
+                surf = _skia.Surface(_M.W, _M.H)
+                t0 = _time.time()
+                _M.draw_base(surf.getCanvas(), ep.cam(t)[1])
+                _map_t += _time.time() - t0
+                t0 = _time.time()
+                ep.frame(t)
+                _act_t += _time.time() - t0
+            stats["profile"] = dict(frames=_samples, map_base_s=round(_map_t, 3), full_frame_s=round(_act_t, 3))
         os.environ.setdefault("OMP_NUM_THREADS", "1")
         import multiprocessing as mp
         tr = time.time()

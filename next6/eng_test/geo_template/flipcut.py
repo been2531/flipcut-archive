@@ -104,13 +104,34 @@ class Pipeline:
         PR = json.load(open(f"{TPL}/pronunciations.json")) if os.path.exists(f"{TPL}/pronunciations.json") else {}
         info = json.load(open(f"{s.HERE}/tts/takes.json")) if os.path.exists(f"{s.HERE}/tts/takes.json") else {}
         missing, drift = [], []
+        migrated = False
         for k, txt in lines.items():
             used = None
             for pn, pe in PR.items():
                 if isinstance(pe, dict) and pe.get("tts") and pn.lower() in txt.lower() and pe["tts"] != pn: used = pe["tts"]
             h = _FL.tts_line_hash(txt, used, tts_speed)
-            if not os.path.exists(f"{s.HERE}/tts/{k}_c.wav"): missing.append(k)
-            elif info.get(k, {}).get("hash") != h: drift.append(k)
+            leg = _FL.tts_line_hash_legacy(txt, used)
+            if not os.path.exists(f"{s.HERE}/tts/{k}_c.wav"):
+                missing.append(k)
+            elif info.get(k, {}).get("hash") not in (h, leg):
+                drift.append(k)
+            elif info.get(k, {}).get("hash") == leg:
+                prev_sp = float(info.get(k, {}).get("speed", tts_speed))
+                if abs(prev_sp - tts_speed) < 1e-3:
+                    info[k] = dict(info[k], hash=h, speed=tts_speed)
+                    migrated = True
+                else:
+                    drift.append(k)
+        if migrated:
+            json.dump(info, open(f"{s.HERE}/tts/takes.json", "w"), indent=1)
+            drift = []
+            for k, txt in lines.items():
+                used = None
+                for pn, pe in PR.items():
+                    if isinstance(pe, dict) and pe.get("tts") and pn.lower() in txt.lower() and pe["tts"] != pn:
+                        used = pe["tts"]
+                if info.get(k, {}).get("hash") != _FL.tts_line_hash(txt, used, tts_speed):
+                    drift.append(k)
         forced = [f for f in s.o["force"] if f == "tts" or f.startswith("tts:")]
         if script_locked and forced and not s.o.get("unlock"):
             print("[tts      ] FAIL script locked — use --unlock to re-voice after lock", flush=True)
@@ -352,7 +373,7 @@ def main(argv):
         import fc_lines as _FL
         _FL.dump_lines(f"{ggt}/lines.json", lines, locked=bool(_o("--lock")))
         open(f"{ggt}/ep_ggt.py", "w").write(
-            'import sys; sys.path.insert(0,"/workspace/next6/eng_test/geo_template")\n'
+            f'import sys; sys.path.insert(0,{TPL!r})\n'
             'import fc_spec; globals().update(fc_spec.load(__file__))\n'
             'if __name__=="__main__": fc_spec.run(globals())\n')
         print(f"created {epd} from template {tmpl}"); return 0

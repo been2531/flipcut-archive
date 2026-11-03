@@ -12,6 +12,7 @@ SAFE = (max(48, round(0.05 * 1080)), round(0.065 * 1920), min(1032, round(0.95 *
 
 _SAMPLE_DT = 0.25
 _MIN_LIFE = 1.0
+_MAX_LINGER = 0.28
 _FONT_FLOOR = 36
 _PRI = {"caption": 0, "bignum": 1, "label": 2, "cutout": 3, "icon": 4, "other": 5}
 
@@ -40,15 +41,16 @@ def _hash_key(spec_path, here):
     return hashlib.sha1(b"".join(parts)).hexdigest()[:16]
 
 
+def _layout_id(a):
+    return int(getattr(a, "layout_id", id(a) % 10_000_000))
+
+
 def _cache_key(a):
-    lab = getattr(a, "label", None)
-    if isinstance(lab, dict) and lab.get("text"):
-        return (type(a).__name__, str(lab.get("text")))
-    return (type(a).__name__, str(getattr(a, "txt", "") or getattr(a, "tag", "")))
+    return _layout_id(a)
 
 
 def _layout_entry(a):
-    ent = dict(type=type(a).__name__, txt=getattr(a, "txt", ""), off=list(getattr(a, "off", (0, 0)) or (0, 0)))
+    ent = dict(layout_id=_layout_id(a), type=type(a).__name__, txt=getattr(a, "txt", ""), off=list(getattr(a, "off", (0, 0)) or (0, 0)))
     ent["t0"] = float(a.t0 if isinstance(a.t0, (int, float)) else a.t0)
     ent["t1"] = float(a.t1 if isinstance(a.t1, (int, float)) else a.t1)
     if hasattr(a, "cap"):
@@ -68,7 +70,9 @@ def _apply_layout_entry(a, ent):
         a.t0 = float(ent["t0"])
     t0 = float(a.t0 if isinstance(a.t0, (int, float)) else a.t0)
     if ent.get("t1") is not None:
-        a.t1 = max(t0 + _MIN_LIFE, float(ent["t1"]))
+        a.t1 = float(ent["t1"])
+    t0, t1 = _life(a)
+    a.t0, a.t1 = t0, t1
     if ent.get("cap") is not None and hasattr(a, "cap"):
         a.cap = float(ent["cap"])
     if ent.get("size") is not None and hasattr(a, "size"):
@@ -114,7 +118,7 @@ def _spline_obstacle_box(a, ep, view, t):
                 pts.append((float(pos[0].x()), float(pos[0].y())))
         if not pts:
             return None
-        margin = float(getattr(a, "glow_w", 24)) + float((getattr(a, "halo", None) or {}).get("width", 44)) + 24
+        margin = max(10.0, float(getattr(a, "glow_w", 18)) * 0.35 + float((getattr(a, "halo", None) or {}).get("width", 0)) * 0.25 + 8.0)
         xs = [p[0] for p in pts]
         ys = [p[1] for p in pts]
         return (min(xs) - margin, min(ys) - margin, max(xs) + margin, max(ys) + margin)
@@ -154,12 +158,28 @@ def _actor_id(a):
     return (type(a).__name__, getattr(a, "txt", None) or getattr(a, "tag", None) or id(a))
 
 
-def _life(a):
+def _beat_end(a):
+    be = getattr(a, "beat_end", None)
+    if be is None:
+        return None
+    return float(be if isinstance(be, (int, float)) else be)
+
+
+def _life(a, respect_beat=True):
     t0 = float(a.t0 if isinstance(a.t0, (int, float)) else a.t0)
     t1 = float(a.t1 if isinstance(a.t1, (int, float)) else a.t1)
+    be = _beat_end(a) if respect_beat else None
     if t1 - t0 < _MIN_LIFE:
         t1 = t0 + _MIN_LIFE
+    if be is not None:
+        cap = be + _MAX_LINGER
+        if t1 > cap:
+            t1 = max(t0 + min(_MIN_LIFE, cap - t0), cap)
     return t0, t1
+
+
+def _is_flag_cutout(a):
+    return type(a).__name__ == "Cutout" and getattr(a, "tex", None) is not None
 
 
 def _times_overlap(t0a, t1a, t0b, t1b):
@@ -370,18 +390,15 @@ def _candidates(anchor_off):
 
 def _enforce_min_on_screen(actors, ep_actors=None):
     """Replay min hold + flag timing after cache hit or partial apply."""
-    import fc_keepout as KO
     pool = list(actors)
     if ep_actors:
         for a in ep_actors:
             if a not in pool:
                 pool.append(a)
     for a in pool:
-        t0 = float(a.t0 if isinstance(a.t0, (int, float)) else a.t0)
-        t1 = float(a.t1 if isinstance(a.t1, (int, float)) else a.t1)
-        if t1 - t0 > 0 and t1 - t0 < _MIN_LIFE and (KO.kind(a) == "text" or type(a).__name__ in ("FlagBadge", "Icon", "BigNum", "CountryLabel", "Pill")):
-            a.t1 = t0 + _MIN_LIFE
-        if type(a).__name__ in ("FlagBadge", "Cutout", "FadeCut", "FlagFill") and t1 - t0 < 1.0:
+        t0, t1 = _life(a)
+        a.t0, a.t1 = t0, t1
+        if _is_flag_cutout(a) and t1 - t0 < 1.0:
             a.t1 = max(t1, t0 + 1.0)
 
 
@@ -389,10 +406,10 @@ def apply_cached(actors, cached, ep_actors=None):
     """Restore layout.json fields (offsets, timing, caps, embedded label positions)."""
     by = {}
     for x in cached.get("actors", []):
-        k = (x.get("type"), x.get("txt"))
-        if x.get("label", {}).get("text"):
-            k = (x.get("type"), str(x["label"]["text"]))
-        by[k] = x
+        lid = x.get("layout_id")
+        if lid is None:
+            continue
+        by[int(lid)] = x
     ok = 0
     for a in actors:
         k = _cache_key(a)
@@ -402,8 +419,35 @@ def apply_cached(actors, cached, ep_actors=None):
             if ent.get("shrunk") and hasattr(a, "cap") and ent.get("cap") is not None:
                 a.cap = float(ent["cap"])
             ok += 1
+    drop_ids = {int(d["layout_id"]) for d in cached.get("dropped", []) if d.get("layout_id") is not None}
+    if ep_actors and drop_ids:
+        for a in ep_actors:
+            if _layout_id(a) in drop_ids:
+                a.t1 = a.t0
     _enforce_min_on_screen(actors, ep_actors)
     return ok > 0
+
+
+def spline_text_conflicts(ep, actors, sample_dt=0.35):
+    """Return [(t, actor_name, spline_name)] when a glowing spline box hits readable text."""
+    out = []
+    splines = [a for a in ep.actors if hasattr(a, "spline") or type(a).__name__ in ("GlowSplineFX", "ClipGlowSplineFX")]
+    texts = list(actors)
+    for a in texts:
+        t0, t1 = _life(a, respect_beat=False)
+        for t in np.arange(t0, t1 + 1e-6, sample_dt):
+            view = ep.cam(t)[1]
+            tb = _text_box(a, view, t, getattr(a, "off", (0, 0)))
+            if not tb:
+                continue
+            for sp in splines:
+                if not (float(sp.t0) <= t <= float(sp.t1)):
+                    continue
+                sb = _spline_obstacle_box(sp, ep, view, t)
+                if sb and _intersects(tb, sb):
+                    out.append((round(t, 2), type(a).__name__, type(sp).__name__, getattr(a, "txt", "") or (a.label or {}).get("text", "")))
+                    break
+    return out
 
 
 def solve(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, force=False):
@@ -420,6 +464,8 @@ def solve(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, force=Fa
     obstacles = []
     for a in ep.actors:
         if a in actors:
+            continue
+        if _is_flag_cutout(a):
             continue
         if KO.kind(a) != "gfx" and type(a).__name__ not in ("GlowSplineFX", "FlagBadge", "Icon"):
             continue
@@ -464,6 +510,9 @@ def solve(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, force=Fa
             lx, ly = float(lab.get("x", W // 2)), float(lab.get("y", H // 2))
             if "DATE LINE" in str(lab.get("text", "")).upper():
                 lab["size"] = max(int(lab.get("size", 46)), 52)
+                for dx in (-140, -90, 90, 140, 0):
+                    for dy in (-80, -40, 40, 80, 0):
+                        label_cands.append((lx + dx, ly + dy))
             for cand in _candidates((0, 0)):
                 label_cands.append((lx + cand[0], ly + cand[1]))
         best = None
@@ -485,16 +534,21 @@ def solve(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, force=Fa
             placed.append(dict(actor=a, t0=t0, t1=t1, off=a.off))
             layout["actors"].append(_layout_entry(a))
         elif pri >= _PRI["cutout"]:
-            a.t1 = a.t0
-            layout["dropped"].append(type(a).__name__)
+            if _is_flag_cutout(a):
+                placed.append(dict(actor=a, t0=t0, t1=t1, off=a.off))
+                layout["actors"].append(_layout_entry(a))
+            else:
+                a.t1 = a.t0
+                layout["dropped"].append(dict(layout_id=_layout_id(a), type=type(a).__name__, txt=getattr(a, "txt", "")))
         elif type(a).__name__ == "BigNum":
             layout["actors"].append(dict(type=type(a).__name__, txt=getattr(a, "txt", ""), warn="unplaced_bignum"))
         elif hasattr(a, "cap") and a.cap > _FONT_FLOOR and type(a).__name__ != "CountryLabel":
             a.cap = max(_FONT_FLOOR, a.cap * 0.88)
             layout["actors"].append(dict(type=type(a).__name__, txt=getattr(a, "txt", ""), shrunk=True, cap=a.cap))
         else:
-            layout["actors"].append(dict(type=type(a).__name__, txt=getattr(a, "txt", ""), warn="unplaced"))
-        a.t1 = max(a.t1, a.t0 + _MIN_LIFE)
+            layout["actors"].append(_layout_entry(a) | dict(warn="unplaced"))
+        t0, t1 = _life(a)
+        a.t0, a.t1 = t0, t1
 
     for a in actors:
         if _actor_priority(a) > _PRI["label"]:
@@ -520,11 +574,11 @@ def solve(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, force=Fa
             p["off"] = a.off
 
     for a in ep.actors:
-        t0 = float(a.t0 if isinstance(a.t0, (int, float)) else a.t0)
-        t1 = float(a.t1 if isinstance(a.t1, (int, float)) else a.t1)
-        if t1 - t0 > 0 and t1 - t0 < _MIN_LIFE and (KO.kind(a) == "text" or type(a).__name__ in ("FlagBadge", "Icon", "BigNum", "CountryLabel", "Pill")):
-            a.t1 = t0 + _MIN_LIFE
-        if type(a).__name__ in ("FlagBadge", "Cutout", "FadeCut", "FlagFill") and t1 - t0 < 1.0:
+        if not hasattr(a, "layout_id"):
+            a.layout_id = ep.actors.index(a)
+        t0, t1 = _life(a)
+        a.t0, a.t1 = t0, t1
+        if _is_flag_cutout(a) and t1 - t0 < 1.0:
             a.t1 = max(t1, t0 + 1.0)
     if layout_path and key:
         os.makedirs(os.path.dirname(layout_path), exist_ok=True)

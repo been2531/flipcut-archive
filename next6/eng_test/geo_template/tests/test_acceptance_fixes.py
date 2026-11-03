@@ -40,20 +40,37 @@ def test_classify_text_occlusion_lean():
 
 
 def test_apply_layout_entry_restores_min_life():
-    from fc_layout import _apply_layout_entry, _MIN_LIFE
+    from fc_layout import _apply_layout_entry, _MIN_LIFE, _MAX_LINGER
 
     class A:
+        layout_id = 7
         t0 = 10.0
         t1 = 10.19
         off = (0, 0)
         cap = 0.04
         txt = "DJIBOUTI"
+        beat_end = 10.35
 
     a = A()
-    _apply_layout_entry(a, {"t0": 10.0, "t1": 10.19, "off": [12, -4], "cap": 0.032})
+    _apply_layout_entry(a, {"layout_id": 7, "t0": 10.0, "t1": 10.19, "off": [12, -4], "cap": 0.032})
     assert a.off == [12, -4]
     assert a.cap == 0.032
     assert a.t1 >= a.t0 + _MIN_LIFE
+    assert a.t1 <= a.beat_end + _MAX_LINGER + 0.01
+
+
+def test_layout_cache_key_unique_per_actor():
+    from fc_layout import _cache_key
+
+    class A:
+        layout_id = 1
+        txt = "3.8 KM"
+
+    class B:
+        layout_id = 9
+        txt = "3.8 KM"
+
+    assert _cache_key(A()) != _cache_key(B())
 
 
 def test_tts_line_hash_migration():

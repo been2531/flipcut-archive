@@ -292,10 +292,8 @@ for _i1 in range(len(ks)-1):
         if _wmax<_req:
             _bal_fails.append(f"{_k1}->{_k2} (dist={_dist:.0f}km, w_max={_wmax:.0f}km < {_req:.0f}km)")
 R["camera"]["ballistic_fails"]=_bal_fails
-if _bal_fails and not _LEAN:
-    fail("camera",f"cross-region transition does not zoom out wide enough: {_bal_fails} (lesson af)")
-elif _bal_fails and _LEAN:
-    for _m in _bal_fails: _warn("camera", f"ballistic (lean2d n/a): {_m}")
+if _bal_fails:
+    fail("camera", f"cross-region transition does not zoom out wide enough: {_bal_fails} (lesson af)")
 if _part_edges and _cok!="ALL":
     fail("camera",f"{len(_part_edges)} frames show a visible rectangular plate edge inside the 9:16 viewport, e.g. {_part_edges[:4]} (lesson ad)")
 # (2026-11-03) [land-seam] Sentinel-2 swath/mosaic seams on land (lesson 2026-10-21 pass 10/11, user 2026-11-03 "already solved"):

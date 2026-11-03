@@ -99,9 +99,7 @@ def load(ep_file, spec_path=None):
     U0 = VW(cs["start"])
     SEGS = [(T(a), T(b), VW(v), kind) for a, b, v, kind in cs["segs"]]
     cam = GM.EaseCam(U0, SEGS, loop=cs.get("loop", True))
-    _motion_lim = None
-    if cs.get("motion_limits", S.get("style") == "lean2d") is not False:
-        _motion_lim = cs.get("motion_limits") if isinstance(cs.get("motion_limits"), dict) else {}
+    _motion_lim = cs.get("motion_limits") if isinstance(cs.get("motion_limits"), dict) else None
     # ---- actors
     mods = dict(GS=GS, GM=GM, FX=FX, CS=CS, K=K, gt=gt)
     A = []; aliases = {}
@@ -127,6 +125,9 @@ def load(ep_file, spec_path=None):
             cls = aliases[key]
         args = [R(x) for x in e.get("args", [])]; kw = {k: R(v) for k, v in e.get("kw", {}).items()}
         A.append(cls(T(e["t0"]), T(e["t1"]), *args, **kw))
+        A[-1].layout_id = len(A) - 1
+        if e.get("beat"):
+            A[-1].layout_beat = e["beat"]
         if e.get("shows"): A[-1].shows = set(getattr(A[-1], "shows", set())) | {str(x).lower() for x in e["shows"]}   # [vo-noun-match] coverage
     # ---- hero tracking shots (lesson L012: hero close-up then pull-back)
     shots = []
@@ -155,7 +156,7 @@ def load(ep_file, spec_path=None):
                         flashes=[(T(t), v) for t, v in E.get("flashes", [])], transitions=E.get("transitions", []), vign=E.get("vign", 0.22),
                         auto_flash=E.get("auto_flash", False), build_dir=E.get("build_dir", "build_ggt"), blurs=S.get("blurs", []),
                         globe=[(T(t), g) for t, g in E.get("globe", [])], **TLK)
-    if _motion_lim is not None:
+    if _motion_lim is not None and S.get("style") != "lean2d":
         cam.apply_motion_limits(**_motion_lim)
     try:
         import fc_layout as _FL

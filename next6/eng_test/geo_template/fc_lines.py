@@ -22,6 +22,10 @@ def tts_line_hash(txt, resp_used, speed):
     return hashlib.md5((txt + "|" + str(resp_used) + f"|sp{speed:.3f}").encode()).hexdigest()[:10]
 
 
+def tts_line_hash_legacy(txt, resp_used):
+    return hashlib.md5((txt + "|" + str(resp_used)).encode()).hexdigest()[:10]
+
+
 def dump_lines(path, lines, locked=None):
     out = dict(lines)
     if locked is not None:
