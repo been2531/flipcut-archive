@@ -9,9 +9,9 @@
  "z_fetch": 13,
  "src": "esri",
  "sharp": {
-  "lap_var_p85": 1380.8,
-  "edge_grad_p85": 10.34,
-  "lap_var_mean": 610.5,
-  "edge_grad_mean": 4.99
+  "lap_var_p85": 1311.5,
+  "edge_grad_p85": 10.13,
+  "lap_var_mean": 580.1,
+  "edge_grad_mean": 4.89
  }
 }

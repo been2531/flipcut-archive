@@ -74,14 +74,14 @@
  "living_motion_fails": [],
  "pill_fit_fails": [],
  "clouds": {
-  "world4": 20.14,
+  "world4": 20.09,
   "kourou7_hr": 0.0
  },
  "sharpness": {
   "kourou13_hr": {
    "z": 13,
-   "lap_var_p85": 1380.8,
-   "edge_grad_p85": 10.34
+   "lap_var_p85": 1311.5,
+   "edge_grad_p85": 10.13
   }
  },
  "weather_fx": [],
@@ -98,10 +98,6 @@
   "StageDropFX#stage_drop": 180.0
  },
  "empty_beat": {
-  "longest_s": 0,
-  "end_t": 0
- },
- "deep_ocean_still": {
   "longest_s": 0,
   "end_t": 0
  },
@@ -176,11 +172,6 @@
    "secs_ok": 3.3
   }
  },
- "land_only": {
-  "max_land": 0.47,
-  "min_motion": 0.0,
-  "worst": null
- },
  "static_elements": {},
  "safe_area": {},
  "short_pops": {},
@@ -213,8 +204,9 @@
   ],
   "warnings": [],
   "compared": [
+   "diomede-islands-fc",
    "hormuz-chokepoint",
-   "diomede-islands-fc"
+   "panama-drought-fc"
   ]
  },
  "vo_noun_match": [
@@ -450,8 +442,7 @@
   "v2": {
    "preset": "diagonal",
    "gates": []
-  },
-  "mp4_frame0_embedded": true
+  }
  },
  "spec": "/workspace/next6/eng_test/country/kourou-rocket/ggt/episode.json",
  "font_floor": {
@@ -464,13 +455,21 @@
   "fc_actors",
   "fc_arctic",
   "fc_assets",
+  "fc_capgate",
   "fc_factcheck",
   "fc_geo",
+  "fc_heading",
   "fc_hero",
+  "fc_keepout",
+  "fc_landleak",
+  "fc_place",
   "fc_post",
   "fc_render",
   "fc_seamatch",
+  "fc_shipscale",
   "fc_spec",
+  "fc_truefleet",
+  "fc_zoomfit",
   "ggt_cinema_skills",
   "ggt_fx",
   "ggt_sprites",
@@ -496,6 +495,10 @@
  "rect_photos": [
   "ariane5_jwst_kourou.jpg"
  ],
+ "length_range": [
+  10.0,
+  180.0
+ ],
  "subtitle_zone_fails": [],
  "box_occlusion_fails": [],
  "camera_pan_zoom_box_fails": [],
@@ -503,10 +506,10 @@
   "declared": 10,
   "kinds": {
    "number": 3,
-   "badge": 0,
-   "graphic": 0,
+   "label": 7,
    "prop": 0,
-   "label": 7
+   "graphic": 0,
+   "badge": 0
   }
  },
  "stills": {
@@ -523,18 +526,18 @@
    42.02
   ],
   "map_sat": [
-   1.0,
-   0.549,
+   0.847,
+   0.439,
    0.659,
-   0.396,
-   0.537,
-   0.647,
-   0.6,
-   0.518,
-   0.541,
-   0.553
+   0.439,
+   0.459,
+   0.549,
+   0.439,
+   0.443,
+   0.459,
+   0.455
   ],
-  "sat_median": 0.551,
+  "sat_median": 0.457,
   "loop_still_mad": 0.0,
   "sheet": "/workspace/next6/eng_test/country/kourou-rocket/ggt/qc/preflight_stills.jpg",
   "sheet_12up": "/workspace/next6/eng_test/country/kourou-rocket/ggt/qc/kourou-rocket_42s_sheet.jpg",
@@ -551,6 +554,311 @@
    32.51,
    37.05,
    41.26
+  ]
+ },
+ "land_sea_leak": {
+  "samples": 1,
+  "worst": [
+   {
+    "t": 0.2,
+    "actor": "SeaSurfaceFX#sea_ship",
+    "frac": 0.0,
+    "blob": 0,
+    "land_px": 231767
+   }
+  ],
+  "tint": []
+ },
+ "caption_occlusion": {
+  "samples_failing": 45,
+  "shorts_zone": [
+   90,
+   1220,
+   990,
+   1500
+  ],
+  "first": [
+   {
+    "t": 1.6,
+    "kind": "caption",
+    "text": "its giant space rockets",
+    "frac": 0.1324,
+    "who": [
+     "TransatlanticShipFX#atl_ship"
+    ]
+   },
+   {
+    "t": 3.8,
+    "kind": "caption",
+    "text": "about 7,000 km across",
+    "frac": 0.0172,
+    "who": [
+     "TransatlanticShipFX#atl_ship"
+    ]
+   },
+   {
+    "t": 4.0,
+    "kind": "caption",
+    "text": "about 7,000 km across",
+    "frac": 0.0131,
+    "who": [
+     "TransatlanticShipFX#atl_ship"
+    ]
+   },
+   {
+    "t": 6.6,
+    "kind": "shorts_zone",
+    "frac": 0.002,
+    "who": [
+     "EuropeBlockedLaunchFX#eu_blocked"
+    ]
+   },
+   {
+    "t": 6.63,
+    "kind": "shorts_zone",
+    "frac": 0.0021,
+    "who": [
+     "EuropeBlockedLaunchFX#eu_blocked"
+    ]
+   },
+   {
+    "t": 6.7,
+    "kind": "shorts_zone",
+    "frac": 0.0022,
+    "who": [
+     "EuropeBlockedLaunchFX#eu_blocked"
+    ]
+   }
+  ]
+ },
+ "mixed_scale_ships": {
+  "samples_failing": 59,
+  "first": [
+   {
+    "t": 0.2,
+    "kind": "mix",
+    "worst": 1.17,
+    "n": 1,
+    "ships": [
+     "TransatlanticShipFX#atl_ship"
+    ],
+    "policy_ppm": 0.675
+   },
+   {
+    "t": 0.4,
+    "kind": "mix",
+    "worst": 1.17,
+    "n": 1,
+    "ships": [
+     "TransatlanticShipFX#atl_ship"
+    ],
+    "policy_ppm": 0.675
+   },
+   {
+    "t": 0.6,
+    "kind": "mix",
+    "worst": 1.22,
+    "n": 1,
+    "ships": [
+     "TransatlanticShipFX#atl_ship"
+    ],
+    "policy_ppm": 0.675
+   },
+   {
+    "t": 0.8,
+    "kind": "mix",
+    "worst": 1.36,
+    "n": 1,
+    "ships": [
+     "TransatlanticShipFX#atl_ship"
+    ],
+    "policy_ppm": 0.675
+   },
+   {
+    "t": 1.0,
+    "kind": "mix",
+    "worst": 1.54,
+    "n": 1,
+    "ships": [
+     "TransatlanticShipFX#atl_ship"
+    ],
+    "policy_ppm": 0.675
+   },
+   {
+    "t": 1.2,
+    "kind": "mix",
+    "worst": 1.76,
+    "n": 1,
+    "ships": [
+     "TransatlanticShipFX#atl_ship"
+    ],
+    "policy_ppm": 0.675
+   }
+  ]
+ },
+ "duplicate_markers": {
+  "samples_failing": 0,
+  "first": []
+ },
+ "text_occlusion": {
+  "frames_failing": 156,
+  "first": [
+   {
+    "t": 0.2667,
+    "px": 13,
+    "hits": [
+     [
+      "TransatlanticShipFX#atl_ship under text 4%",
+      4
+     ]
+    ]
+   },
+   {
+    "t": 0.3333,
+    "px": 13,
+    "hits": [
+     [
+      "TransatlanticShipFX#atl_ship under text 9%",
+      8
+     ]
+    ]
+   },
+   {
+    "t": 0.4,
+    "px": 13,
+    "hits": [
+     [
+      "TransatlanticShipFX#atl_ship under text 9%",
+      9
+     ]
+    ]
+   },
+   {
+    "t": 0.4667,
+    "px": 13,
+    "hits": [
+     [
+      "TransatlanticShipFX#atl_ship under text 9%",
+      8
+     ]
+    ]
+   },
+   {
+    "t": 0.5333,
+    "px": 13,
+    "hits": [
+     [
+      "TransatlanticShipFX#atl_ship under text 9%",
+      8
+     ]
+    ]
+   },
+   {
+    "t": 0.6,
+    "px": 13,
+    "hits": [
+     [
+      "TransatlanticShipFX#atl_ship under text 10%",
+      9
+     ]
+    ]
+   }
+  ]
+ },
+ "zoom_fit": {
+  "samples_failing": 88,
+  "first": [
+   [
+    0.4,
+    "StateFillFX#open_eu",
+    "graphic partly off-frame (69% visible)"
+   ],
+   [
+    0.4,
+    "CountryLabel#EUROPE",
+    "anchor target off-frame (1105,133) - show the label once its subject is in frame"
+   ],
+   [
+    0.6,
+    "StateFillFX#open_eu",
+    "graphic partly off-frame (25% visible)"
+   ],
+   [
+    0.6,
+    "CountryLabel#EUROPE",
+    "anchor target off-frame (1225,50) - show the label once its subject is in frame"
+   ],
+   [
+    0.8,
+    "StateFillFX#open_eu",
+    "graphic partly off-frame (1% visible)"
+   ],
+   [
+    0.8,
+    "CountryLabel#EUROPE",
+    "anchor target off-frame (1429,-92) - show the label once its subject is in frame"
+   ],
+   [
+    1.0,
+    "StateFillFX#open_eu",
+    "graphic partly off-frame (0% visible)"
+   ],
+   [
+    1.2,
+    "StateFillFX#open_eu",
+    "graphic mostly off-frame (0% visible)"
+   ]
+  ]
+ },
+ "heading_consistency": {
+  "samples_failing": 0,
+  "first": []
+ },
+ "ship_label_overlap": {
+  "samples_failing": 13,
+  "first": [
+   {
+    "t": 0.2,
+    "px": 985,
+    "ships": [
+     "TransatlanticShipFX#atl_ship"
+    ]
+   },
+   {
+    "t": 0.4,
+    "px": 7591,
+    "ships": [
+     "TransatlanticShipFX#atl_ship"
+    ]
+   },
+   {
+    "t": 0.6,
+    "px": 7120,
+    "ships": [
+     "TransatlanticShipFX#atl_ship"
+    ]
+   },
+   {
+    "t": 0.8,
+    "px": 7972,
+    "ships": [
+     "TransatlanticShipFX#atl_ship"
+    ]
+   },
+   {
+    "t": 1.0,
+    "px": 8805,
+    "ships": [
+     "TransatlanticShipFX#atl_ship"
+    ]
+   },
+   {
+    "t": 1.2,
+    "px": 9482,
+    "ships": [
+     "TransatlanticShipFX#atl_ship"
+    ]
+   }
   ]
  },
  "lessons": {
@@ -580,7 +888,18 @@
    "L031:factcheck",
    "L032:staging-repeat",
    "L033:safe-area-clip",
-   "L034:thumb-empty"
+   "L034:thumb-empty",
+   "L039:land-sea-leak",
+   "L041:caption-occlusion",
+   "L042:mixed-scale-ships",
+   "L043:mixed-scale-ships",
+   "L044:duplicate-marker",
+   "L045:ship-label-overlap",
+   "L047:text-occlusion",
+   "L050:zoom-fit",
+   "L053:naro-pacing",
+   "L054:heading-consistency",
+   "L055:text-occlusion"
   ],
   "review_or_actor": [
    "L013:actor:fc_actors.HeroShipFX/HeroLaunchFX/SpeedPinsFX/HurricaneBeltFX/SeaSurfaceFX",
@@ -595,9 +914,43 @@
    "L030:actor:fc_seamatch",
    "L035:review:closeup-quality",
    "L036:review:audit-all-beats",
-   "L037:actor:fc_render"
+   "L037:actor:fc_render",
+   "L038:review:closeups",
+   "L040:actor:fc_truefleet",
+   "L046:review:reference-flow-copy",
+   "L048:actor:fc_keepout",
+   "L049:review:one-final-render",
+   "L051:review:self-audit",
+   "L052:review:shared-defaults"
   ],
   "missing_gate": []
  },
- "fails": []
+ "fails": [
+  "[caption-occlusion] [caption-occlusion] caption covered 1.6-1.6s (max 13.2% of the caption box) by ['TransatlanticShipFX#atl_ship'] over 'its giant space rockets'",
+  "[caption-occlusion] [caption-occlusion] caption covered 3.8-4.0s (max 1.7% of the caption box) by ['TransatlanticShipFX#atl_ship'] over 'about 7,000 km across'",
+  "[caption-occlusion] [caption-occlusion] caption covered 17.0-17.0s (max 61.1% of the caption box) by ['EquatorialSpinFX#eq_spin'] over 'Just 5 degrees north'",
+  "[caption-occlusion] [caption-occlusion] caption covered 21.4-21.4s (max 40.5% of the caption box) by ['EquatorialSpinFX#eq_spin'] over 'east at 1,670 km/h.'",
+  "[caption-occlusion] [caption-occlusion] shorts_zone covered 6.6-10.0s (max 2.2% of the Shorts caption zone) by ['EuropeBlockedLaunchFX#eu_blocked']",
+  "[caption-occlusion] [caption-occlusion] shorts_zone covered 17.0-17.2s (max 18.6% of the Shorts caption zone) by ['EquatorialSpinFX#eq_spin']",
+  "[caption-occlusion] [caption-occlusion] shorts_zone covered 21.2-21.6s (max 16.4% of the Shorts caption zone) by ['EquatorialSpinFX#eq_spin']",
+  "[caption-occlusion] [caption-occlusion] shorts_zone covered 23.0-23.6s (max 1.2% of the Shorts caption zone) by ['ArianeLaunchFX#ariane_launch']",
+  "[caption-occlusion] [caption-occlusion] shorts_zone covered 24.8-24.8s (max 0.8% of the Shorts caption zone) by ['ArianeLaunchFX#ariane_launch']",
+  "[caption-occlusion] [caption-occlusion] shorts_zone covered 25.8-26.2s (max 0.7% of the Shorts caption zone) by ['ArianeLaunchFX#ariane_launch']",
+  "[mixed-scale-ships] [mixed-scale-ships] 0.2-5.2s ships off the frame's one ship scale (policy readable) / each other by up to x5.15 (> 1.15): ['TransatlanticShipFX#atl_ship'] - use fc_truefleet / fc_shipscale",
+  "[mixed-scale-ships] [mixed-scale-ships] 35.6-42.0s ships off the frame's one ship scale (policy readable) / each other by up to x1.17 (> 1.15): ['KourouPayoffFX#kourou_payoff'] - use fc_truefleet / fc_shipscale",
+  "[text-occlusion] [text-occlusion] 0.27-2.33s graphics cover text: ['TransatlanticShipFX#atl_ship under text 10%', 'TransatlanticShipFX#atl_ship under text 11%', 'TransatlanticShipFX#atl_ship under text 12%', 'TransatlanticShipFX#atl_ship under text 13%', 'TransatlanticShipFX#atl_ship under text 14%', 'TransatlanticShipFX#atl_ship under text 19%', 'TransatlanticShipFX#atl_ship under text 21%', 'TransatlanticShipFX#atl_ship under text 4%', 'TransatlanticShipFX#atl_ship under text 9%'] (max 13 half-res px)",
+  "[text-occlusion] [text-occlusion] 6.67-9.27s graphics cover text: ['StageDropFX#stage_drop', 'StateFillFX#eu_red'] (max 13 half-res px)",
+  "[text-occlusion] [text-occlusion] 14.33-16.40s graphics cover text: ['HeroFocus#kourou_hero', 'WindowFan#window under text 12%', 'WindowFan#window under text 19%', 'WindowFan#window under text 20%', 'WindowFan#window under text 21%', 'WindowFan#window under text 24%', 'WindowFan#window under text 25%', 'WindowFan#window under text 26%', 'WindowFan#window under text 27%', 'WindowFan#window under text 30%', 'WindowFan#window under text 32%', 'WindowFan#window under text 33%', 'WindowFan#window under text 34%', 'WindowFan#window under text 4%', 'WindowFan#window under text 5%', 'WindowFan#window under text 8%'] (max 13 half-res px)",
+  "[text-occlusion] [text-occlusion] 28.87-28.87s graphics cover text: ['JWSTOrbitFX#jwst_orbit under text 5%'] (max 13 half-res px)",
+  "[text-occlusion] [text-occlusion] 36.07-36.87s graphics cover text: ['KourouPayoffFX#kourou_payoff under text 3%', 'KourouPayoffFX#kourou_payoff under text 4%', 'StateFillFX#loop_eu under text 2%'] (max 13 half-res px)",
+  "[text-occlusion] [text-occlusion] 38.53-41.00s graphics cover text: ['KourouPayoffFX#kourou_payoff under text 2%', 'KourouPayoffFX#kourou_payoff under text 3%', 'KourouPayoffFX#kourou_payoff under text 4%', 'KourouPayoffFX#kourou_payoff under text 5%', 'StateFillFX#loop_eu under text 3%', 'StateFillFX#loop_eu under text 4%'] (max 13 half-res px)",
+  "[zoom-fit] [zoom-fit] 0.4-1.4s StateFillFX#open_eu: graphic partly off-frame (69% visible) at camera 2443.5 km wide; content-fit band at 1.0s = (np.float64(493.34), np.float64(12102.77)) km",
+  "[zoom-fit] [zoom-fit] 0.4-0.8s CountryLabel#EUROPE: anchor target off-frame (1105,133) - show the label once its subject is in frame at camera 4882.7 km wide; content-fit band at 0.6s = (np.float64(7284.15), np.float64(24184.23)) km",
+  "[zoom-fit] [zoom-fit] 14.6-16.0s HeroFocus#kourou_hero: graphic partly off-frame (97% visible) at camera 1264.0 km wide; content-fit band at 15.4s = (np.float64(1543.88), np.float64(6260.74)) km",
+  "[zoom-fit] [zoom-fit] 22.0-30.8s ArianeLaunchFX#ariane_launch: graphic mostly off-frame (28% visible) at camera 331.2 km wide; content-fit band at 26.4s = (np.float64(603.45), np.float64(1640.36)) km",
+  "[zoom-fit] [zoom-fit] 27.0-30.4s HeroFocus#pad_hero: graphic partly off-frame (0% visible) at camera 797.9 km wide; content-fit band at 28.8s = (np.float64(437.92), np.float64(3952.23)) km",
+  "[zoom-fit] [zoom-fit] 31.4-31.8s EquatorialSafeZoneFX#eq_safe: graphic mostly off-frame (7% visible) at camera 2165.7 km wide; content-fit band at 31.6s = (np.float64(2645.22), np.float64(10726.91)) km",
+  "[zoom-fit] [zoom-fit] 34.8-35.4s EquatorialSafeZoneFX#eq_safe: graphic partly off-frame (74% visible) at camera 8467.1 km wide; content-fit band at 35.2s = (np.float64(6932.26), np.float64(41937.7)) km",
+  "[ship-label-overlap] [ship-label-overlap] 0.2-2.6s ship hull/wake overlaps a pill/label/number (max 46187 px) by ['TransatlanticShipFX#atl_ship'] - move/retime the ship or trim its wake"
+ ]
 }
