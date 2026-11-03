@@ -111,7 +111,7 @@ def destripe_fft(Y,land,ang=18,pmin=12,pmax=150,att=0.85):
     wedge=np.clip((ang+4-an)/4,0,1); bk=np.clip((k-1/pmax)/(0.3/pmax),0,1)*np.clip((1/pmin-k)/(0.3/pmin),0,1)
     out=np.fft.irfft2(F*(1-att*wedge*bk),s=(h,w))+mu
     return np.where(m,out,Y).astype(np.float32)
-PRECLEAN_VER="v5"   # bump when preclean() changes (cache key)
+PRECLEAN_VER="v5"   # land_hz_m (2026-11-03) is a new opt-in key: it changes the cache key only for specs that set it   # bump when preclean() changes (cache key)
 def preclean(name,a,P=None):
     P=P or PRECLEAN; j=json.load(open(f"{M3}/{name}.json")); f=a.astype(np.float32); h,w=f.shape[:2]
     Y=f@np.array([0.299,0.587,0.114],np.float32); Cb=f[...,2]-Y; Cr=f[...,0]-Y
@@ -145,11 +145,28 @@ def preclean(name,a,P=None):
             if dt>0:                                                                               # optional fine S2 texture (sigma 1.5 px high-pass, clipped: no band steps survive)
                 d=out-gblur(out,1.5); bm+=np.clip(d,-10,10)*dt
             out=out*(1-lw[...,None])+bm*lw[...,None]
+    elif P.get("land_src")=="bmng" and P.get("land_hz_m") and os.path.exists(bmf) and int(j.get("z",0))>P.get("land_zmax",9):
+        # (2026-11-03) high-zoom swath de-seam: z>land_zmax keeps ALL S2 detail finer than land_hz_m; only the low-frequency land tone
+        # (swath brightness/colour bands) is replaced by the seam-free BMNG tone (mean-matched).  Bounded (+-ds_hz_clip), snow/cloud skipped.
+        bm=np.asarray(Image.open(bmf).convert("RGB")).astype(np.float32)
+        if bm.shape[:2]==out.shape[:2]:
+            land=1.0-_polysea(j,h,w); lm=land>0.99
+            mpp=(j["x1"]-j["x0"])*6378137/w*math.cos(2*math.atan(math.exp((j["ytop"]+j["ybot"])/2))-math.pi/2)
+            sg=max(1.5,float(P["land_hz_m"])/max(mpp,1e-3))
+            sat=out.max(-1)-out.min(-1); Yo=out@np.array([0.299,0.587,0.114],np.float32)
+            wv=lm*(1-np.clip((Yo-185)/30,0,1)*np.clip((45-sat)/25,0,1))                              # land weight, not snow/ice/cloud
+            if wv.sum()>1000:
+                for c_ in range(3): bm[...,c_]+=float(out[...,c_][wv>0.5].mean())-float(bm[...,c_][wv>0.5].mean())
+                N=gblur(wv,sg); lo_o=gblur(out*wv[...,None],sg)/np.maximum(N,1e-3)[...,None]; lo_b=gblur(bm*wv[...,None],sg)/np.maximum(N,1e-3)[...,None]
+                cl=P.get("ds_hz_clip",18.0); corr=np.clip(lo_b-lo_o,-cl,cl)*np.clip(N*1.4-0.2,0,1)[...,None]
+                lw=np.clip(gblur(land,P.get("land_feather",1.2)),0,1)
+                out=out+corr*float(P.get("land_hz",1.0))*lw[...,None]
     if P.get("dither",0.5): out+=(np.random.default_rng(7).random(out.shape[:2],np.float32)[...,None]-np.random.default_rng(8).random(out.shape[:2],np.float32)[...,None])*P.get("dither",0.5)
     return np.clip(out+0.5,0,255).astype(np.uint8)
 def _graded(name,a):   # opt-in per-mosaic grade: GRADES["<grade>:<layer>"] wins over GRADES["<grade>"]; opt-in PRECLEAN before it
     gd=f"{M3}/_grade"; pc=("_pc"+PRECLEAN_VER+"_".join(f"{k}{v}" for k,v in sorted(PRECLEAN.items()))) if PRECLEAN else ""; fn=f"{gd}/{name}_{GRADE}{pc}.png"
-    if os.path.exists(fn) and os.path.getmtime(fn)>=os.path.getmtime(f"{M3}/{name}.jpg"): return np.asarray(Image.open(fn).convert("RGB"))
+    _bm=f"{M3}/{name}_bmng.jpg"; _bmt=os.path.getmtime(_bm) if (PRECLEAN and PRECLEAN.get("land_src")=="bmng" and os.path.exists(_bm)) else 0   # (2026-11-03) a newer _bmng.jpg invalidates the graded cache
+    if os.path.exists(fn) and os.path.getmtime(fn)>=max(os.path.getmtime(f"{M3}/{name}.jpg"),_bmt): return np.asarray(Image.open(fn).convert("RGB"))
     if PRECLEAN: a=preclean(name,a)
     os.makedirs(gd,exist_ok=True); g=(GRADES.get(f"{GRADE}:{name}") or GRADES.get(GRADE) or {"clean1":grade_clean1,"clean2":grade_clean2}[GRADE])(a); tmp=fn+f".{os.getpid()}.tmp.png"; Image.fromarray(g).save(tmp,compress_level=1); os.replace(tmp,fn); return g
 LCACHE=os.environ.get("FC_LAYER_CACHE",f"{M3}/_grade/_lcache")   # final graded+feathered RGBA per (layer,grade,preclean,feather): raw .npy, mmap-loaded
@@ -157,7 +174,8 @@ LCACHE_MAX_GB=float(os.environ.get("FC_LAYER_CACHE_GB","4"))
 def _layer_key(name,feather):
     src=f"{M3}/{name}.jpg"; pc=("_pc"+PRECLEAN_VER+"_".join(f"{k}{v}" for k,v in sorted(PRECLEAN.items()))) if (PRECLEAN and GRADE) else ""
     gfn=f"{M3}/_grade/{name}_{GRADE}{pc}.png" if GRADE else ""
-    sig=f"{name}|{GRADE}|{pc}|{feather}|{os.path.getmtime(src):.0f}|{os.path.getmtime(gfn) if gfn and os.path.exists(gfn) else 0:.0f}"
+    _bm=f"{M3}/{name}_bmng.jpg"
+    sig=f"{name}|{GRADE}|{pc}|{feather}|{os.path.getmtime(src):.0f}|{os.path.getmtime(gfn) if gfn and os.path.exists(gfn) else 0:.0f}|{os.path.getmtime(_bm) if (pc and os.path.exists(_bm)) else 0:.0f}"
     import hashlib; return f"{LCACHE}/{name}_{hashlib.sha1(sig.encode()).hexdigest()[:16]}.npy"
 def _lcache_prune():
     try:

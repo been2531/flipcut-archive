@@ -4,6 +4,8 @@ from faster_whisper import WhisperModel
 D=sys.argv[1]; lines=json.load(open(sys.argv[2])); os.makedirs(f"{D}/tts",exist_ok=True)
 PR_PATH="/workspace/next6/eng_test/geo_template/pronunciations.json"
 PR=json.load(open(PR_PATH)) if os.path.exists(PR_PATH) else {}
+try: SPEED=float(json.load(open(f"{D}/episode.json")).get("tts_speed",0.92))   # (2026-11-03) per-episode Supertonic speed; house default 0.92
+except Exception: SPEED=0.92
 m=WhisperModel("medium.en",device="cpu",compute_type="int8")
 NUMW=set("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth twentieth thirtieth".split())
 norm=lambda s:" ".join(w for w in re.sub(r"[^a-z0-9' ]"," ",s.lower().replace("-"," ")).split() if w not in NUMW and not re.search(r"\d",w))
@@ -27,12 +29,12 @@ for k,txt in lines.items():
         if pname.lower() in txt.lower() and pentry["tts"]!=pname:
             tts_txt=re.sub(re.escape(pname),pentry["tts"],tts_txt,flags=re.I)
             resp_used=pentry["tts"]
-    h=hashlib.md5((txt+"|"+str(resp_used)).encode()).hexdigest()[:10]
+    h=hashlib.md5((txt+"|"+str(resp_used)+("" if SPEED==0.92 else "|sp%.2f"%SPEED)).encode()).hexdigest()[:10]
     if info.get(k,{}).get("hash")==h and os.path.exists(f"{D}/tts/{k}_c.wav"): continue
     best=None
     for take in range(5):
         raw=f"{D}/tts/{k}_raw{take}.wav"
-        subprocess.run(['/workspace/venv-supertonic/bin/supertonic','tts',tts_txt,'-o',raw,'--voice','M1','--lang','en','--steps','12','--speed','0.92'],check=True,capture_output=True)
+        subprocess.run(['/workspace/venv-supertonic/bin/supertonic','tts',tts_txt,'-o',raw,'--voice','M1','--lang','en','--steps','12','--speed','%.2f'%SPEED],check=True,capture_output=True)
         x,sr=sf.read(raw); x=x if x.ndim==1 else x.mean(1)
         idx=np.where(np.abs(x)>0.02*np.abs(x).max())[0]
         x=x[max(0,idx[0]-int(0.01*sr)):min(len(x),idx[-1]+int(0.08*sr))].copy()

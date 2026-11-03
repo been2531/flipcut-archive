@@ -10,6 +10,7 @@ Spec value mini-language (inside actor args / camera / extra_sfx):
     [scalars]          -> tuple (colours, ("scr",x,y), (line,word)); nested lists stay lists
 See MODULES.md for the full schema and episode.json of kourou-rocket for a worked example."""
 import os, sys, re, json
+import numpy as np
 TPL = os.path.dirname(os.path.abspath(__file__))
 if TPL not in sys.path: sys.path.insert(0, TPL)
 
@@ -39,6 +40,8 @@ def resolver(named, T):
         if isinstance(v, str):
             if v.startswith("@"): return named[v[1:]]
             if v.startswith("="): return T(v)
+            if v.startswith("flag:"):   # (2026-11-03) flag texture for gt.Cutout tex= (maps3/flags/Flag_of_<name>.png; licence in assets/archival/LICENSES.json)
+                import ggt_kit as _K; return _K.flag("Flag_of_" + v[5:])
             return v
         if isinstance(v, dict): return {k: R(x) for k, x in v.items()}
         if isinstance(v, list):
@@ -67,14 +70,21 @@ def load(ep_file, spec_path=None):
     if gr.get("name") and gr.get("sea_match"):   # t688u: one sea colour across zoom layers (map ocean == photo ocean, no teal<->navy jump)
         import fc_seamatch; gt.M.set_grade(fc_seamatch.register(gt.M, gr["name"], gr["sea_match"]))
     elif gr.get("name"): gt.M.set_grade(gr["name"])
-    if gr.get("preclean"): gt.M.set_preclean(dict(gr["preclean"]))
+    if gr.get("preclean"):
+        pc = dict(gr["preclean"])
+        # (2026-11-03) land-seam fix is a default: BMNG land base (z<=9, lesson 2026-10-21) + high-zoom tone match (z>9).
+        # Opt out per spec with "land_src": "s2" or "land_hz_m": 0.
+        pc.setdefault("land_src", "bmng"); pc.setdefault("land_match", 1.0); pc.setdefault("land_detail", 1.0); pc.setdefault("land_hz_m", 1200)
+        if not pc.get("land_hz_m"): pc.pop("land_hz_m", None)
+        gt.M.set_preclean(pc)
     if S.get("icons_hf", True): icons_hf.enable(); icons_hf.enable_lib()
     K.set_captions(S.get("captions_style", "ggt"))
     TLK = dict(S["tlk"]); TL = Timeline(HERE, **TLK); lead = S.get("lead", -0.08); T = time_fn(TL, lead)
     # ---- geometry
     named = {}
     for k, p in S.get("points", {}).items(): named[k] = tuple(p)
-    for k, r in S.get("rings", {}).items(): named[k] = G.iso_rings(r["iso"], r.get("lon"), r.get("lat"))
+    for k, r in S.get("rings", {}).items():   # (2026-11-03) {"pts": [[[lon,lat],..],..]} = explicit (e.g. NE 1:10m clipped) rings
+        named[k] = [np.asarray(x, float) for x in r["pts"]] if "pts" in r else G.iso_rings(r["iso"], r.get("lon"), r.get("lat"))
     import fc_searoute as SR
     SR.register_named(named, S)
     for k, sp in S.get("splines", {}).items():
