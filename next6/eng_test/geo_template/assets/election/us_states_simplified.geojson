@@ -1,0 +1,33 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "source": "Simplified boxes for pipeline tests; replace with US Census cartographic boundary / Natural Earth admin-1 (public domain) for production.",
+    "licence": "Public domain (test geometry only)"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "stusps": "CA", "name": "California" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-124.4, 42.0], [-114.1, 42.0], [-114.1, 32.5], [-124.4, 32.5], [-124.4, 42.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "stusps": "TX", "name": "Texas" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-106.6, 36.5], [-93.5, 36.5], [-93.5, 25.8], [-106.6, 25.8], [-106.6, 36.5]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "stusps": "FL", "name": "Florida" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-87.6, 31.0], [-80.0, 31.0], [-80.0, 24.5], [-87.6, 24.5], [-87.6, 31.0]]]
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "demo-cross-section",
+  "tlk": { "L01": [0.0, 4.0, "Lake Baikal is the deepest freshwater lake on Earth."] },
+  "camera": { "start": "U0", "views": { "U0": [106.0, 53.5, 900.0] }, "segs": [[0.0, 4.0, [106.0, 53.5, 900.0], "drift"]] },
+  "layers": [["s2y16", 0, 999, 0.02]],
+  "caps": {},
+  "episode": { "music": { "file": "loop75-b.wav", "db": -18 }, "auto_sfx": false, "build_dir": "build_ggt" },
+  "actors": [{
+    "type": "CrossSectionFX",
+    "t0": 0.2,
+    "t1": 3.8,
+    "kw": {
+      "profile": [[0, 0], [30, 400], [60, 800], [90, 450]],
+      "water_depth_m": 1642,
+      "map_line": [[105.8, 53.2], [106.4, 53.7]],
+      "depth_labels": [{ "text": "1,642 m max depth" }],
+      "label": { "text": "Cross-section", "x": 100, "y": 180, "size": 40 }
+    }
+  }]
+}

@@ -77,6 +77,12 @@ Encoder unchanged: libx264 medium, crf 15, yuv420p; thumbnail baked into frames 
 | `SpeedPinsFX` | `pins=[{at,name,value,fmt,col,off,delay}], stagger, count` (3D pin drop + count-up, no bars); globe-aware | EquatorSpeedPins (L04) |
 | `HurricaneBeltFX` | `storms=[{track,r_km,seed,t0,t1}], belt={lat,lon,col,a}, safe={...}` (weather_fx FBM cyclones) | EquatorialSafeZoneFX (L07, hero_lib `hurricane_spiral`) |
 | `SeaSurfaceFX` | `tile_km, a, k_full, k_max, drift_kmps` geo-anchored FFT swell, overlay-blended, BMNG land-masked, fades with zoom | sea_ship (L01), sea_launch (L05-L06) |
+| `CrossSectionFX` | `profile, water_depth_m, map_line, depth_labels, slide_dur` (screen panel + map tie line) | Baikal / depth shorts |
+| `BeforeAfterFX` | `frames[{file,year}], mode=split\|wipe, cycle` | Landsat-style timelapse |
+| `SameScaleCompareFX` | `regions[{name,side_km,at}], anchor, drag_dur` | equal-area km compare |
+| `DotDensityFX` | `data` CSV/GeoJSON, `dot_scale_px`, `legend` | population / density |
+| `ElectionMapFX` | `results` CSV, `as_of`, `flips`, `states_geojson` | 2026 midterms template |
+| `CartoonCountryFaceFX` | `at, expression, size_px, party_icon?` + spec `cartoon_faces: true` | country reaction faces |
 
 Common kwargs (FCActor): `fi, fo, bob=(amp,hz), label={text,x,y,size,fg,bg,border,delay,dur,anim,gate,until,bob_k}, screen_px`.
 

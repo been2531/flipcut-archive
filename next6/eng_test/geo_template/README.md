@@ -189,6 +189,23 @@ r = shapefile.Reader("/workspace/next6/eng_test/b1/data/ne10_adm1/ne_10m_admin_1
 
 Dev tests: `pip install -r geo_template/requirements-dev.txt && pytest geo_template/tests/`
 
+## Direction modules (Discover-the-Planet style) + 2026 election + cartoon faces
+
+| Actor | Module | Spec highlights |
+|---|---|---|
+| `CrossSectionFX` | `fc_cross_section.py` | `profile` (dist km, elev m from DEM or spec), `water_depth_m`, `map_line`, `depth_labels` → panel slides in; labels registered in `fc_keepout.extra_labels`. |
+| `BeforeAfterFX` | `fc_before_after.py` | `frames[{file,year}]`, `mode`: `split` or `wipe` timelapse. |
+| `SameScaleCompareFX` | `fc_same_scale_compare.py` | `regions[{name,side_km,at}]`, `anchor` — equal km scale overlay, drag-in. |
+| `DotDensityFX` | `fc_dot_density.py` | `data` CSV/GeoJSON (`lon,lat,value`), animated reveal + legend. |
+| `ElectionMapFX` | `fc_election.py` | `results` CSV, `as_of`, `flips`; neutral party fills; only `called` rows colored. Dummy CSVs under `assets/election/`. |
+| `CartoonCountryFaceFX` | `fc_cartoon_faces.py` | Requires `"cartoon_faces": true`; expressions `neutral|shocked|smug|sad|happy`; optional neutral `party_icon` donkey/elephant. |
+
+Preflight gates: `[election-cross-check]` (dual CSV via `election.cross_check`), `[football-safe]` when `"tags"` includes `football`, `[cartoon-faces]` blocks face actors without the spec flag.
+
+Proxy stills (540×960): `python3 geo_template/tools/render_module_proxies.py` → `geo_template/demos/proxy/*_proxy.png`. Demo specs: `geo_template/demos/demo_*.json`.
+
+Licence notes: election test boundaries are simplified placeholders — swap in US Census cartographic boundary / Natural Earth admin-1 (public domain) for production. Elevation numbers should cite Copernicus GLO-30 or SRTM PD when sourced from DEM; Landsat-style frames need USGS/NASA licence per `fc_licence` / `MAP_SOURCES.json`.
+
 ## v4: completeness pass (Korea first)
 | feature | where | notes |
 |---|---|---|

@@ -52,7 +52,20 @@ def keepout_image(ep, acts, view, t, draw, W, H, sc=1.0):
             except Exception: pass
             finally:
                 if ld: a.leader = ld
-        elif k == "gfx" and _pilled(a): _draw_pill(a, c, t)
+        elif k == "gfx":
+            if _pilled(a): _draw_pill(a, c, t)
+            for lab in getattr(a, "extra_labels", None) or []:
+                if lab.get("text"):
+                    import fc_actors as FA
+                    f = lab.get("_font") or (getattr(a, "f_lab", None) if lab is getattr(a, "label", None) else None)
+                    if f is None:
+                        import ggt_sprites as GS
+                        f = GS._font("Fredoka", 700, lab.get("size", 38))
+                    try:
+                        dt = t - a.t0
+                        FA.draw_label(c, lab, dt, a.bobv(dt) if hasattr(a, "bobv") else 0.0, a.env(t) if hasattr(a, "env") else 1.0, f)
+                    except Exception:
+                        pass
     r = _caption_rect(ep, t)
     if r: c.drawRect(skia.Rect(*r), skia.Paint(Color=skia.ColorWHITE))
     return sf.makeImageSnapshot()
@@ -79,6 +92,17 @@ def draw_map_actors(ep, cv, view, t, actors, draw, W, H):
     for a in txt: draw(a, cv, view, t)
     for a in gfx:
         if _pilled(a): _draw_pill(a, cv, t)
+        for lab in getattr(a, "extra_labels", None) or []:
+            if lab is getattr(a, "label", None) or not lab.get("text"):
+                continue
+            import ggt_sprites as GS
+            f = lab.get("_font") or GS._font("Fredoka", 700, lab.get("size", 38))
+            try:
+                dt = t - a.t0
+                import fc_actors as FA
+                FA.draw_label(cv, lab, dt, a.bobv(dt), a.env(t), f)
+            except Exception:
+                pass
 def keepout_alpha(ep, actors, view, t, W, H, sc=0.5):
     """(gate) (text_alpha, graphics_alpha_after_knockout) at scale sc, from the same composite rules as the render."""
     acts = sorted(actors, key=lambda a: getattr(a, "z", 0)); draw = lambda a, c, v, tt: a.draw(c, v, tt)

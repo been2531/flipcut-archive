@@ -54,6 +54,10 @@ def load(ep_file, spec_path=None):
     S = json.load(open(spec_path))
     import gt, ggt_kit as K, ggt_motion as GM, ggt_fx as FX, ggt_sprites as GS, ggt_cinema_skills as CS, icons_hf
     import fc_actors as FA, fc_geo as G
+    import fc_cross_section, fc_before_after, fc_same_scale_compare, fc_dot_density, fc_election, fc_cartoon_faces
+    for _c in (fc_cross_section.CrossSectionFX, fc_before_after.BeforeAfterFX, fc_same_scale_compare.SameScaleCompareFX,
+               fc_dot_density.DotDensityFX, fc_election.ElectionMapFX, fc_cartoon_faces.CartoonCountryFaceFX):
+        FA.REGISTRY.setdefault(_c.__name__, _c)
     from epkit import Timeline
     # (t703u) shared ship preset - ONE line per episode: "ship_scale": "readable" | "readable_icon" | "true" | {"preset": ..., overrides}
     import fc_truefleet, fc_shipscale  # noqa: F401  (TrueFleetFX + readable-scale HeroShipFX hooks)
@@ -166,7 +170,11 @@ def spec_text_for_gates(S):
         elif isinstance(v, list):
             for x in v: walk(x)
     walk(S.get("actors", [])); walk(S.get("caps", {})); walk(S.get("thumb", {}).get("text", []))
+    if S.get("cartoon_faces"):
+        out.append("# cartoon_faces: approved country face overlays")
     for e in S.get("actors", []):
+        if e.get("type") in ("CartoonCountryFaceFX",):
+            out.append(f"cartoon_face({e.get('kw', {}).get('expression', 'neutral')})")
         ph = e.get("kw", {}).get("photo")
         if isinstance(ph, dict) and ph.get("file"):
             out.append(f'archival_sticker("{ph["file"]}"{", circle=True" if ph.get("circle") else ""})')
