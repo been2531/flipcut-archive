@@ -194,6 +194,7 @@ def render_video(ep, B, P=None, chunk=None, force=None):
             _n = ep.tl.nframes
             _idx = sorted({int(round(x * (_n - 1))) for x in np.linspace(0, 1, 12)})
             _map_t = _act_t = _actors_t = 0.0
+            _frame_base_t = _frame_post_t = 0.0
             _by_type = {}
             for fi in _idx:
                 t = fi / FPS
@@ -203,7 +204,7 @@ def render_video(ep, B, P=None, chunk=None, force=None):
                 _map_t += _time.time() - t0
                 t0 = _time.time()
                 base = surf.makeImageSnapshot()
-                cv = skia.Surface(_M.W, _M.H).getCanvas()
+                cv = _skia.Surface(_M.W, _M.H).getCanvas()
                 cv.drawImage(base, 0, 0)
                 view = ep.cam(t)[1]
                 for a in ep.actors:
@@ -217,6 +218,16 @@ def render_video(ep, B, P=None, chunk=None, force=None):
                     dt = _time.time() - ta
                     _by_type[type(a).__name__] = _by_type.get(type(a).__name__, 0.0) + dt
                     _actors_t += dt
+                tb = _time.time()
+                try:
+                    _b = ep.base(t)
+                    _frame_base_t += _time.time() - tb
+                    tp = _time.time()
+                    pf = ep.postfx(t)
+                    _M.post(_b, int(t * FPS), pf.get("vign", 0.5), pf.get("sep", 0.0), pf.get("bright", 1.0), pf.get("flash", 0.0))
+                    _frame_post_t += _time.time() - tp
+                except Exception:
+                    pass
                 t0 = _time.time()
                 ep.frame(t)
                 _act_t += _time.time() - t0
@@ -238,6 +249,8 @@ def render_video(ep, B, P=None, chunk=None, force=None):
                 sample_indices=_idx,
                 map_base_s=round(_map_t, 3),
                 actors_draw_s=round(_actors_t, 3),
+                episode_base_s=round(_frame_base_t, 3),
+                episode_post_grade_s=round(_frame_post_t, 3),
                 full_frame_s=round(_act_t, 3),
                 by_actor_type={k: round(v, 3) for k, v in sorted(_by_type.items(), key=lambda kv: -kv[1])[:12]},
                 encode_sample_s=round(_enc_t, 3),

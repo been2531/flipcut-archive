@@ -99,6 +99,7 @@ def load(ep_file, spec_path=None):
     U0 = VW(cs["start"])
 
     def _widen_lean_arc_kind(kind, va, vb, min_peak_km=3000.0):
+        """Raise arc peak width (km) toward min_peak_km by lowering kind[1] (EaseCam arc divisor)."""
         import math
         from fc_constants import W as _W
         if not isinstance(kind, (tuple, list)) or len(kind) < 2 or kind[0] not in ("arc", "arc2"):
@@ -107,14 +108,16 @@ def load(ep_file, spec_path=None):
         peak = _W * 6371.0 * math.cos(math.radians(lat_m)) / float(kind[1])
         if peak >= min_peak_km:
             return kind
-        return (kind[0], float(kind[1]) * (peak / min_peak_km))
+        scale = peak / min_peak_km
+        return (kind[0], float(kind[1]) * scale)
 
     SEGS = []
     _vprev = U0
     _min_arc = float(cs.get("min_arc_peak_km", 3000 if S.get("style") == "lean2d" else 0))
+    _widen_pairs = {tuple(x) for x in (cs.get("widen_arc_beats") or [["L02", "L03"]])}
     for a, b, v, kind in cs["segs"]:
         vb = VW(v)
-        if _min_arc > 0:
+        if _min_arc > 0 and (a, b) in _widen_pairs:
             kind = _widen_lean_arc_kind(kind, _vprev, vb, _min_arc)
         SEGS.append((T(a), T(b), vb, kind))
         _vprev = vb

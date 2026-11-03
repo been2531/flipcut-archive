@@ -97,12 +97,32 @@ def _upload_title(S, slug, lines, thumb):
     return (hook[:72] + "…") if len(hook) > 75 else (hook or slug.replace("-", " ").title())[:95]
 
 
+def _payoff_text(val):
+    if isinstance(val, dict):
+        return (val.get("text") or val.get("comment") or val.get("hook") or "").strip()
+    if isinstance(val, str):
+        return val.strip()
+    return ""
+
+
+def _meta_looks_like_spec_draft(m, lines):
+    title = (m.get("title") or "").strip()
+    fc = (m.get("firstComment") or "").strip()
+    l01 = (lines.get("L01") or "").strip()
+    tl = title.lower()
+    if "visual hook" in tl or tl.startswith("#") or "title:" in tl:
+        return True
+    if fc and l01 and fc == l01 and "?" not in fc[:40]:
+        return True
+    return False
+
+
 def _upload_first_comment(S, lines):
     ep = S.get("episode") or {}
     fc = (ep.get("firstComment") or S.get("firstComment") or "").strip()
     if fc and fc != lines.get("L01"):
         return fc[:220]
-    payoff = (S.get("payoff") or ep.get("payoff") or "").strip()
+    payoff = _payoff_text(S.get("payoff") or ep.get("payoff"))
     if payoff:
         return payoff[:220]
     qs = [v.strip() for v in lines.values() if isinstance(v, str) and v.strip().endswith("?")]
@@ -113,10 +133,12 @@ def _upload_first_comment(S, lines):
 
 def meta(ns):
     EPD = ns["EPD"]; p = os.path.join(EPD, "meta.json"); slug = ns["ep"].slug
-    if not os.path.exists(p):
-        S = ns.get("SPEC") or {}; T = ns.get("THUMB") or {}
-        import fc_lines as _FL
-        _, lines = _FL.load_lines(os.path.join(ns["HERE"], "lines.json"))
+    S = ns.get("SPEC") or {}; T = ns.get("THUMB") or {}
+    import fc_lines as _FL
+    _, lines = _FL.load_lines(os.path.join(ns["HERE"], "lines.json"))
+    force = os.environ.get("FC_FORCE_META") == "1"
+    had_meta = os.path.exists(p)
+    if not had_meta or force:
         title = _upload_title(S, slug, lines, T)
         cred_p = os.path.join(ns["HERE"], "qc", "licence_credits.txt")
         cred_block = ""
@@ -129,15 +151,16 @@ def meta(ns):
                  tags=list(S.get("places", []))[:10] + ["geography", "map", "shorts"], categoryId="27", defaultLanguage="en", defaultAudioLanguage="en",
                  madeForKids=False, selfDeclaredMadeForKids=False, containsSyntheticMedia=True, doNotUpload=True, playlistId=playlist, firstComment=first_comment)
         json.dump(m, open(p, "w"), indent=1, ensure_ascii=False)
-        status = "draft-created"
+        status = "rebuilt" if had_meta else "draft-created"
     else:
         m = json.load(open(p)); status = "kept"
-        S = ns.get("SPEC") or {}
         ep_meta = S.get("episode") or {}
         changed = False
+        if _meta_looks_like_spec_draft(m, lines):
+            m["title"] = _upload_title(S, slug, lines, T)[:95]
+            m["firstComment"] = _upload_first_comment(S, lines)[:220]
+            changed = True
         if not m.get("firstComment"):
-            import fc_lines as _FL
-            _, lines = _FL.load_lines(os.path.join(ns["HERE"], "lines.json"))
             fc = (ep_meta.get("firstComment") or S.get("firstComment") or lines.get("L01") or "").strip()
             if fc:
                 m["firstComment"] = fc[:220]
@@ -147,6 +170,7 @@ def meta(ns):
             changed = True
         if changed:
             json.dump(m, open(p, "w"), indent=1, ensure_ascii=False)
+            status = "refreshed"
     cred_p = os.path.join(ns["HERE"], "qc", "licence_credits.txt")
     if os.path.exists(cred_p):
         block = open(cred_p).read().strip()

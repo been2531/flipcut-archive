@@ -14,10 +14,37 @@ _SAMPLE_DT = 0.25
 _MIN_LIFE = 1.0
 _MAX_LINGER = 0.22
 _FONT_FLOOR = 36
+_HERO_SPLINE_TYPES = frozenset({"GlowSplineFX", "ClipGlowSplineFX"})
 
 
 class LayoutSolveError(RuntimeError):
     pass
+
+
+def _is_hero_spline_fx(a):
+    n = type(a).__name__
+    if n in _HERO_SPLINE_TYPES or (n.endswith("FX") and hasattr(a, "spline")):
+        return True
+    tag = str(getattr(a, "tag", "") or "")
+    if tag in ("date_line", "gap", "gapfx") or "gap" in tag.lower():
+        return True
+    return False
+
+
+def _cap_px(a):
+    if not hasattr(a, "cap"):
+        return None
+    c = float(a.cap)
+    if type(a).__name__ == "CountryLabel" or c > 1.5:
+        return c
+    return c * H
+
+
+def _set_cap_px(a, px):
+    if type(a).__name__ == "CountryLabel" or float(getattr(a, "cap", 0)) > 1.5:
+        a.cap = float(px)
+    else:
+        a.cap = float(px) / H
 
 
 def _actor_off(a):
@@ -317,8 +344,8 @@ def _clamp_off_into_safe(a, ep, off, label_xy=None):
         _lab_restore = (lab.get("x"), lab.get("y"))
         lab["x"], lab["y"] = label_xy[0], label_xy[1]
     try:
-        for dy in (0, -40, -80, -120, -160, -200, 40, 80):
-            for dx in (0, -60, 60, -120, 120):
+        for dy in (0, -40, -80, -120, -160, -200, -280, -360, 40, 80):
+            for dx in (0, -60, 60, -120, 120, -180, 180):
                 trial = [off[0] + dx, off[1] + dy]
                 ub = _union_box_over_life(a, ep, trial)
                 if ub and _in_safe(ub):
@@ -341,7 +368,7 @@ def _label_clear_of_splines(ep, a, off, lxy, t_mid):
     if not tb:
         return True
     for sp in ep.actors:
-        if not hasattr(sp, "spline") and type(sp).__name__ not in ("GlowSplineFX", "ClipGlowSplineFX"):
+        if not hasattr(sp, "spline") and type(sp).__name__ not in _HERO_SPLINE_TYPES and not _is_hero_spline_fx(sp):
             continue
         if not (float(sp.t0) <= t_mid <= float(sp.t1)):
             continue
@@ -373,8 +400,8 @@ def _in_safe(box):
     sx0, sy0, sx1, sy1 = SAFE
     if x0 < sx0 or y0 < sy0 or x1 > sx1 or y1 > sy1:
         return False
-    if y0 > 1060 and y1 > 1060:
-        return True
+    if y1 > sy1:
+        return False
     if x1 > 960 and 700 <= y0 <= 1500:
         return False
     return True
@@ -456,14 +483,17 @@ def _candidates(anchor_off):
             yield (ox + dx * r, oy + dy * r)
 
 
-def _enforce_min_on_screen(actors, ep_actors=None):
+def _enforce_min_on_screen(actors, ep_actors=None, drop_ids=None):
     """Replay min hold + flag timing after cache hit or partial apply."""
+    drop_ids = drop_ids or set()
     pool = list(actors)
     if ep_actors:
         for a in ep_actors:
             if a not in pool:
                 pool.append(a)
     for a in pool:
+        if _layout_id(a) in drop_ids:
+            continue
         t0, t1 = _life(a)
         a.t0, a.t1 = t0, t1
         if _is_flag_cutout(a) and t1 - t0 < 1.0:
@@ -490,9 +520,9 @@ def apply_cached(actors, cached, ep_actors=None):
     drop_ids = {int(d["layout_id"]) for d in cached.get("dropped", []) if d.get("layout_id") is not None}
     if ep_actors and drop_ids:
         for a in ep_actors:
-            if _layout_id(a) in drop_ids:
+            if _layout_id(a) in drop_ids and not _is_hero_spline_fx(a):
                 a.t1 = a.t0
-    _enforce_min_on_screen(actors, ep_actors)
+    _enforce_min_on_screen(actors, ep_actors, drop_ids=drop_ids)
     return ok > 0
 
 
@@ -537,7 +567,8 @@ def _solve_inner(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, f
         if KO.kind(a) == "text" or type(a).__name__ in ("Cutout", "FadeCut", "FlagBadge", "Icon", "BigNum"):
             actors.append(a)
         elif isinstance(getattr(a, "label", None), dict) and a.label.get("text"):
-            actors.append(a)
+            if not _is_hero_spline_fx(a):
+                actors.append(a)
     actors.sort(key=lambda a: (_actor_priority(a), getattr(a, "t0", 0)))
     obstacles = []
     for a in ep.actors:
@@ -545,7 +576,7 @@ def _solve_inner(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, f
             continue
         if _is_flag_cutout(a):
             continue
-        if KO.kind(a) != "gfx" and type(a).__name__ not in ("GlowSplineFX", "FlagBadge", "Icon"):
+        if KO.kind(a) != "gfx" and type(a).__name__ not in ("GlowSplineFX", "ClipGlowSplineFX", "FlagBadge", "Icon") and not _is_hero_spline_fx(a):
             continue
         t0, t1 = _life(a)
 
@@ -598,8 +629,6 @@ def _solve_inner(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, f
                         label_cands.append((lx + dx, ly + dy))
             for cand in _candidates((0, 0)):
                 label_cands.append((lx + cand[0], ly + cand[1]))
-        if type(a).__name__ == "CountryLabel" and len(str(getattr(a, "txt", ""))) > 18 and hasattr(a, "cap"):
-            a.cap = min(float(a.cap), 0.032)
         t_mid = 0.5 * (t0 + t1)
         best = None
         trials = [(list(c), None) for c in _candidates(o0)]
@@ -623,6 +652,8 @@ def _solve_inner(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, f
                 lab["x"], lab["y"] = best[2][0], best[2][1]
             placed.append(dict(actor=a, t0=t0, t1=t1, off=_actor_off(a)))
             layout["actors"].append(_layout_entry(a))
+        elif _is_hero_spline_fx(a):
+            layout["actors"].append(_layout_entry(a) | dict(hero_fx=True))
         elif pri >= _PRI["cutout"]:
             if _is_flag_cutout(a):
                 a.off = _actor_off(a)
@@ -634,11 +665,15 @@ def _solve_inner(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, f
         elif type(a).__name__ == "CountryLabel":
             a.off = _clamp_off_into_safe(a, ep, _actor_off(a))
             if hasattr(a, "cap"):
-                for _ in range(4):
+                for _ in range(8):
                     ub = _union_box_over_life(a, ep, a.off)
                     if ub and _in_safe(ub):
                         break
-                    a.cap = max(_FONT_FLOOR / 100.0, float(a.cap) * 0.88)
+                    px = _cap_px(a)
+                    if px is None:
+                        break
+                    _set_cap_px(a, max(_FONT_FLOOR, px * 0.92))
+                    a.off = _clamp_off_into_safe(a, ep, a.off)
             placed.append(dict(actor=a, t0=t0, t1=t1, off=_actor_off(a)))
             layout["actors"].append(_layout_entry(a))
         elif type(a).__name__ == "BigNum":
@@ -673,6 +708,30 @@ def _solve_inner(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, f
         p = next((p for p in placed if p.get("actor") is a), None)
         if p:
             p["off"] = a.off
+
+    for p in placed:
+        a = p.get("actor")
+        if not _is_flag_cutout(a):
+            continue
+        off = list(p.get("off") or _actor_off(a))
+        t0, t1 = _life(a)
+        tm = 0.5 * (t0 + t1)
+        for lp in placed:
+            la = lp.get("actor")
+            if type(la).__name__ != "CountryLabel":
+                continue
+            ba = _box_at(a, ep, off, tm)
+            bb = _box_at(la, ep, lp.get("off") or _actor_off(la), tm)
+            if not (ba and bb and _intersects(ba, bb)):
+                continue
+            for dx, dy in ((0, -56), (64, -56), (-64, -56), (0, -112), (96, -72), (-96, -72)):
+                trial = [off[0] + dx, off[1] + dy]
+                ba2 = _box_at(a, ep, trial, tm)
+                if ba2 and bb and not _intersects(ba2, bb):
+                    off = trial
+                    break
+        a.off = off
+        p["off"] = off
 
     for a in ep.actors:
         if not hasattr(a, "layout_id"):
