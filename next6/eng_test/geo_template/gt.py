@@ -6,7 +6,7 @@ and calls run(Episode(...)).  Times can be numbers or anchors made with at("L03"
 See README.md for the full spec."""
 import os,sys,math,json,pickle,numpy as np,skia
 HERE=os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0,"/workspace/next6/eng_test/remake/geo3d"); sys.path.insert(0,HERE)
+sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake/geo3d"); sys.path.insert(0,HERE)
 from epkit import Scene,Timeline,fade,seg,pop,M,W,H,FPS,clamp,ease,eio,eo,spring,SAMP
 import fx, props as R
 CY=M.CY

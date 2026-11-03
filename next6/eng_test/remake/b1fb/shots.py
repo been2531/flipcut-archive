@@ -236,5 +236,5 @@ if "s10" in which:
             surf=g if surf is None else mix(surf,g,(t-0.6)/0.25)
         e.put(surf)
     e.close()
-json.dump(anchors,open(f"/workspace/next6/eng_test/remake/b1fb/build/anchors_{'_'.join(sorted(which))}.json","w"))
+json.dump(anchors,open(f"/workspace/lean_main/next6/eng_test/remake/b1fb/build/anchors_{'_'.join(sorted(which))}.json","w"))
 print(anchors)

@@ -3,7 +3,7 @@ import json, os, re, subprocess, hashlib, copy, sys
 import numpy as np, soundfile as sf
 from PIL import Image
 FPS=30; W,H=1080,1920; GAP=0.3; TAIL=0.55; END=2.0
-ROOT="/workspace/next6/eng_test/remake"; KIN="/workspace/wt-pair1/packages/kinetic"; KP=KIN+"/public"; PR="/workspace/wt-pair1/video/projects"
+ROOT="/workspace/lean_main/next6/eng_test/remake"; KIN="/workspace/wt-pair1/packages/kinetic"; KP=KIN+"/public"; PR="/workspace/wt-pair1/video/projects"
 fr=lambda s: round(s*FPS)
 plain=lambda t: re.sub(r"\[\[|\]\]","",t)
 STOP={"the","a","an","of","to","and","or","in","on","at","for","with","into","your","is","are","was","were","it","so","but","that","this","its"}

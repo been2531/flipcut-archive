@@ -1,7 +1,7 @@
 import subprocess,json,re,sys
-sys.path.insert(0,"/workspace/next6/eng_test/remake")
+sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake")
 from ig import *
-D="/workspace/next6/eng_test/remake/a1fb"; KIN="/workspace/wt-pair1/packages/kinetic"
+D="/workspace/lean_main/next6/eng_test/remake/a1fb"; KIN="/workspace/wt-pair1/packages/kinetic"
 TL,MIX,SUBS,DUR,NAME=sys.argv[1],sys.argv[2],sys.argv[3],float(sys.argv[4]),sys.argv[5]
 subprocess.run(f"cd {KIN} && npx remotion render src/index.ts HostShort {D}/{NAME}_video.mp4 --props='{{\"timeline\":\"{TL}\"}}' --muted --concurrency=4 --log=error",shell=True,check=True)
 hdr=["[Script Info]","ScriptType: v4.00+","PlayResX: 1080","PlayResY: 1920","WrapStyle: 0","","[V4+ Styles]",

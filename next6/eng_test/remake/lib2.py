@@ -1,5 +1,5 @@
 import re, json, os, sys
-sys.path.insert(0,"/workspace/next6/eng_test/remake")
+sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake")
 from lib import Ep, KP
 import ig
 def setup(slug,epfile):

@@ -18,7 +18,7 @@ _ARCH_CACHE = {}
 def hf_img(name):
     if name in _HF_CACHE:
         return _HF_CACHE[name]
-    p = f"/workspace/next6/eng_test/geo_template/assets/icons_hf/{name}.png"
+    p = f"/workspace/lean_main/next6/eng_test/geo_template/assets/icons_hf/{name}.png"
     im = skia.Image.open(p) if os.path.exists(p) else None
     _HF_CACHE[name] = im
     return im
@@ -29,7 +29,7 @@ def archival_sticker(filename, w, h, circle=False, rim_px=8, tint_sepia=False):
     key = (filename, int(w), int(h), bool(circle), int(rim_px), bool(tint_sepia))
     if key in _ARCH_CACHE:
         return _ARCH_CACHE[key]
-    p = f"/workspace/next6/eng_test/geo_template/assets/archival/{filename}"
+    p = f"/workspace/lean_main/next6/eng_test/geo_template/assets/archival/{filename}"
     pil = Image.open(p).convert("RGB")
     pil = ImageOps.fit(pil, (int(w), int(h)), Image.LANCZOS, centering=(0.5, 0.38))
     arr = np.asarray(pil).astype(np.float32)
@@ -275,7 +275,7 @@ def logo_card_sticker(fname, w=220, h=96, pad=14, rim_px=5, circle=False, bg_col
     key = ("logo_card_v1", fname, int(w), int(h), int(pad), int(rim_px), bool(circle), tuple(bg_col))
     if key in _ARCH_CACHE:
         return _ARCH_CACHE[key]
-    p = f"/workspace/next6/eng_test/geo_template/assets/archival/{fname}"
+    p = f"/workspace/lean_main/next6/eng_test/geo_template/assets/archival/{fname}"
     im = Image.open(p).convert("RGBA")
     avail_w = max(16, int(w - 2 * pad))
     avail_h = max(16, int(h - 2 * pad))
@@ -345,7 +345,7 @@ def _lib_sticker(rel_path, target_px=96, rim_px=4):
     key = (rel_path, int(target_px), int(rim_px))
     if key in _LIB_SPRITE_CACHE:
         return _LIB_SPRITE_CACHE[key]
-    p = f"/workspace/next6/eng_test/geo_template/assets/{rel_path}"
+    p = f"/workspace/lean_main/next6/eng_test/geo_template/assets/{rel_path}"
     pil = Image.open(p).convert("RGBA")
     sc = float(target_px) / max(1, max(pil.size))
     nw, nh = max(1, int(round(pil.width * sc))), max(1, int(round(pil.height * sc)))
@@ -504,7 +504,7 @@ def _asset_sprite(name, target_len_px):
     key = (name, int(target_len_px))
     if key in _ASSET_CACHE:
         return _ASSET_CACHE[key]
-    pil = Image.open(f"/workspace/next6/eng_test/geo_template/assets/icons_hf/{name}.png").convert("RGBA")
+    pil = Image.open(f"/workspace/lean_main/next6/eng_test/geo_template/assets/icons_hf/{name}.png").convert("RGBA")
     a = np.asarray(pil)[..., 3]
     ys, xs = np.where(a > 12)
     pil = pil.crop((int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1))

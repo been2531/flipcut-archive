@@ -1,7 +1,7 @@
 """fc_spec — declarative episode spec (JSON) -> GGT episode.  Stage 1 + 5 of flipcut.py (spec, timeline/actor build).
 
 An episode folder needs only:  lines.json (script), ggt/episode.json (this spec), ggt/ep_ggt.py (3-line shim):
-    import sys; sys.path.insert(0,"/workspace/next6/eng_test/geo_template")
+    import sys; sys.path.insert(0,"/workspace/lean_main/next6/eng_test/geo_template")
     import fc_spec; globals().update(fc_spec.load(__file__))
     if __name__=="__main__": fc_spec.run(globals())
 Spec value mini-language (inside actor args / camera / extra_sfx):

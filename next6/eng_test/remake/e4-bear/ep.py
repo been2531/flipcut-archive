@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,"/workspace/next6/eng_test/remake")
+import sys; sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake")
 from lib import Ep, W, H
 L={"N1":"This bear just fell asleep next to a [[fire risk]].",
    "N2":"A heater, in a power strip, plugged into [[another power strip]].",

@@ -4,7 +4,7 @@ any render, and warms every per-process sprite/texture cache so fc_render's fork
     check(spec)              -> dict(ok, missing[], used[])   (photos, logo cards, Blender-baked 3D vehicle sprites)
     warm(ep)                 -> prebakes FBM/plume/wake textures + vehicle sprites used by the episode's actors"""
 import os, glob
-ASSETS = "/workspace/next6/eng_test/geo_template/assets"
+ASSETS = "/workspace/lean_main/next6/eng_test/geo_template/assets"
 # Blender/Cycles-baked PBR sprites that fc_actors / ggt_cinema_skills draw for each actor family
 VEHICLE_SPRITES = {
     "ShipVoyageFX": ["icons_hf/cargo_ship_3d_topdown.png"],

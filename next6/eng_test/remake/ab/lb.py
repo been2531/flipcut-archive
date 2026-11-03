@@ -1,8 +1,8 @@
 """letterbox re-render (no title, no source line): work mp4 (1080x1200 + final mix) -> 1080x1920 empty bars + own ASS captions in safe area"""
 import sys,json,re,subprocess
-sys.path.insert(0,"/workspace/next6/eng_test/remake")
+sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake")
 name,work,subs,dur=sys.argv[1],sys.argv[2],sys.argv[3],float(sys.argv[4])
-D=f"/workspace/next6/eng_test/remake/ab/{name}"; import os; os.makedirs(D,exist_ok=True)
+D=f"/workspace/lean_main/next6/eng_test/remake/ab/{name}"; import os; os.makedirs(D,exist_ok=True)
 hdr=["[Script Info]","ScriptType: v4.00+","PlayResX: 1080","PlayResY: 1920","WrapStyle: 0","",
  "[V4+ Styles]","Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
  "Style: Caption,Black Han Sans,64,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,-1,0,1,7,2,2,120,120,550,1","",

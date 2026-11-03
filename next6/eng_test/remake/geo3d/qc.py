@@ -34,7 +34,7 @@ def grab(f,t,w=270):
     im=Image.open(tmp).convert("RGB"); return im
 m=dict(file=vid,motion=motion(vid),loudness=loud(vid),dur=round(dur(vid),3))
 # hangul OCR
-hs=subprocess.run([sys.executable if False else "/usr/bin/python3","/workspace/next6/eng_test/remake/hscan/scan.py",vid,slug],capture_output=True,text=True).stdout.strip()
+hs=subprocess.run([sys.executable if False else "/usr/bin/python3","/workspace/lean_main/next6/eng_test/remake/hscan/scan.py",vid,slug],capture_output=True,text=True).stdout.strip()
 m["hangul_ocr"]=hs.splitlines()[0] if hs else "?"
 for nm,f in REFS[:1]: m["ref_"+nm.split()[0]]=motion(f)
 json.dump(m,open(f"{D}/measure.json","w"),indent=1); print(json.dumps(m,indent=1))

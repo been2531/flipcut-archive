@@ -1,9 +1,9 @@
 """Google-Earth-style tilted satellite terrain samples (real imagery on DEM, overlays only; no procedural objects)."""
 import sys,math,json,numpy as np,skia
-sys.path.insert(0,"/workspace/next6/eng_test/remake/geo3d")
+sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake/geo3d")
 from epkit import *
 import fx
-OUT="/workspace/next6/eng_test/country/samples"
+OUT="/workspace/lean_main/next6/eng_test/country/samples"
 def shoot(e,cam,over,name):
     cam=cam[1] if isinstance(cam,tuple) else cam
     eye,up=cam_eye(cam); a=e.render(eye,cam["tgt"],fov=cam["fov"],up=up)
@@ -14,7 +14,7 @@ def haze_day(e,fogd):
     e.sky_top=(0.32,0.52,0.86); e.sky_hor=(0.80,0.86,0.94); e.fogc=(0.78,0.84,0.92); e.fogd=fogd; e.night=0.0; e.bright=1.02
     e.sun=np.array([0.45,-0.55,0.70]); e.sun/=np.linalg.norm(e.sun)
 # ---------------- Netherlands: real PDOK aerial (gates visible) on DEM
-A="/workspace/next6/eng_test/country/netherlands-maeslant/build/assets"
+A="/workspace/lean_main/next6/eng_test/country/netherlands-maeslant/build/assets"
 GJ=json.load(open(f"{A}/gates.json")); FR=G.Frame(*GJ["origin"])
 e=G.Engine(W,H,samples=4,shadow_res=2048)
 e.add_terrain(FR,"ms_s2_13",demname="ms_dem12",grid=257,relief=0.5,priority=0)

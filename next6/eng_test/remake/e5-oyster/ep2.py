@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,"/workspace/next6/eng_test/remake")
+import sys; sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake")
 from lib2 import *
 from ig import *
 e,P,CH,LB=setup("e5-oyster","ep.py"); T,Tw=e.T,e.Tw

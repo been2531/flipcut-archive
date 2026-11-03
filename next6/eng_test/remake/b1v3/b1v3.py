@@ -1,12 +1,12 @@
 """B1v3 — Korea 110V→220V, satellite map-zoom remake. Usage: b1v3.py <f0> <f1> <out.mp4> | still <t> <png>"""
 import sys, math, json, re, subprocess, numpy as np, skia
-sys.path.insert(0,"/workspace/next6/eng_test/remake/b1v3")
+sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake/b1v3")
 from mapr3 import *
 from shapely.geometry import Polygon, Point
 from shapely.ops import unary_union
 from shapely.prepared import prep
 SP=1.058; TOT=36.57/SP; NF=int(round(TOT*FPS))
-SUBS=chunk_captions(json.load(open("/workspace/next6/eng_test/remake/b1loop/subs.json")),SP,4)
+SUBS=chunk_captions(json.load(open("/workspace/lean_main/next6/eng_test/remake/b1loop/subs.json")),SP,4)
 # ---------------- voltage classes (US DOC "Electric Current Abroad" 2002; US DOE)
 volt=json.load(open(f"{D}/data/eca_volt.json"))
 ALIAS={"China, Peoples Republic of":"China","Congo, Republic of":"Republic of the Congo","Czech Republic a.c.":"Czechia","Djibouti, Republic of":"Djibouti",

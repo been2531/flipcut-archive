@@ -339,7 +339,7 @@ def main(argv):
         import fc_lines as _FL
         _FL.dump_lines(f"{ggt}/lines.json", lines, locked=bool(_o("--lock")))
         open(f"{ggt}/ep_ggt.py", "w").write(
-            'import sys; sys.path.insert(0,"/workspace/next6/eng_test/geo_template")\n'
+            'import sys; sys.path.insert(0,"/workspace/lean_main/next6/eng_test/geo_template")\n'
             'import fc_spec; globals().update(fc_spec.load(__file__))\n'
             'if __name__=="__main__": fc_spec.run(globals())\n')
         print(f"created {epd} from template {tmpl}"); return 0

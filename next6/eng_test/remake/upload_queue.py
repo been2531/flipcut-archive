@@ -3,7 +3,7 @@ Order = earliest slot first among ready eps. Cutoff: never upload later than slo
 Guard: for every replaced slot, if old is still scheduled while new is scheduled, clear old again; within 20 min of slot, if still both, clear NEW (old stays) so two never go public.
 Never prints tokens."""
 import json,os,subprocess,time,datetime as dt,sys
-sys.path.insert(0,'/workspace/next6'); R="/workspace/next6/eng_test/remake"
+sys.path.insert(0,'/workspace/next6'); R="/workspace/lean_main/next6/eng_test/remake"
 Q=[("../rebuild/e3-humid/rb-e3","-","2026-10-22T09:00:00Z"),("../rebuild/e5-oyster/rb-e5","-","2026-10-23T03:00:00Z"),
    ("ab/a1","jKAkOSv1DOw","2026-10-23T09:00:00Z"),("ab/b1","_AtwrqO6zo0","2026-10-24T09:00:00Z"),
    ("../rebuild/e2-flu/rb-e2","-","2026-10-24T03:00:00Z"),("../rebuild/e1-octopus/rb-e1","-","2026-10-25T03:00:00Z"),("../rebuild/e4-heater/rb-e4","-","2026-10-26T03:00:00Z")]

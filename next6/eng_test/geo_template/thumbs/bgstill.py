@@ -3,7 +3,7 @@ Used by thumb2 to get a clean background plate for the thumbnail (works for lega
 import sys, os, re, importlib.util
 slug, t, out = sys.argv[1], float(sys.argv[2]), sys.argv[3]
 keep = sys.argv[4] if len(sys.argv) > 4 else "-"; hide = sys.argv[5] if len(sys.argv) > 5 else ""
-HERE = f"/workspace/next6/eng_test/country/{slug}/ggt"; SRC = f"{HERE}/ep_ggt.py"
+HERE = f"/workspace/lean_main/next6/eng_test/country/{slug}/ggt"; SRC = f"{HERE}/ep_ggt.py"
 os.chdir(HERE); sys.argv = [SRC]
 spec = importlib.util.spec_from_file_location("ep_mod", SRC); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 ep = m.ep

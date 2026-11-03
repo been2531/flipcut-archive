@@ -5,8 +5,8 @@ def box(x,k):
 PLACE=json.load(open(f"{D}/v3/place.json")); PLACE["N8"]=27.75
 v=np.zeros(N)
 for k,at in PLACE.items():
-    x,_=sf.read(f"{D}/v2/tts/{k}_c.wav" if k!="N8" else "/workspace/next6/eng_test/remake/a1loop/tts/N8_c.wav"); s=int(at*SR); v[s:s+len(x)]+=x[:N-s]
-sf.write("/workspace/next6/eng_test/remake/a1loop/voice.wav",v,SR,subtype="FLOAT")
+    x,_=sf.read(f"{D}/v2/tts/{k}_c.wav" if k!="N8" else "/workspace/lean_main/next6/eng_test/remake/a1loop/tts/N8_c.wav"); s=int(at*SR); v[s:s+len(x)]+=x[:N-s]
+sf.write("/workspace/lean_main/next6/eng_test/remake/a1loop/voice.wav",v,SR,subtype="FLOAT")
 b,_=sf.read(f"{D}/build/bgm.wav"); b=np.pad(b,(0,N))[:N]
 w=int(.05*SR);e=np.sqrt(box(v**2,w));act=e>0.01*e.max();rms=lambda x:np.sqrt(np.mean(x**2))+1e-12
 sp=box(act.astype(float),int(.4*SR))>0;g=box(np.where(sp,10**(-2/20),1.),int(.25*SR))
@@ -67,4 +67,4 @@ print("limiter max GR %.2f dB, samples touched %.3f%%"%(-20*np.log10(gl.min()),1
 mix=mix*gl
 for k in np.where(gl<0.85)[0][::2400]: print("GR@%.2fs %.1fdB"%(k/SR,-20*np.log10(gl[k])))
 pk=np.abs(mix).max(); print("mix sample peak %.2f dBFS (gain %+.2f dB)"%(20*np.log10(pk),GDB))
-sf.write("/workspace/next6/eng_test/remake/a1loop/mix.wav",np.stack([mix,mix],1),SR,subtype="FLOAT")
+sf.write("/workspace/lean_main/next6/eng_test/remake/a1loop/mix.wav",np.stack([mix,mix],1),SR,subtype="FLOAT")

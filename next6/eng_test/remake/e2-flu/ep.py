@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,"/workspace/next6/eng_test/remake")
+import sys; sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake")
 from lib import Ep
 L={"N1":"In Korea, flu season was declared on [[September eleventh]].",
    "N2":"And that switches on a [[special rule]].",

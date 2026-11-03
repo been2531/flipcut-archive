@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,"/workspace/next6/eng_test/remake")
+import sys; sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake")
 from lib import Ep
 L={"N1":"In Korea, some raw oysters say this on the pack: [[for cooking]].",
    "N2":"That label means [[cook it]], because of norovirus.",

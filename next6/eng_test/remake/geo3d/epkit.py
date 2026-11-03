@@ -1,7 +1,7 @@
 """epkit — episode framework: TTS timeline, captions, 2D map / 3D (geo3d) cameras with matched transitions,
 motion blur, parallel render, mix (mixkit.py), mux, measurements.  Scene scripts subclass Scene."""
 import os,sys,json,math,subprocess,re,wave,numpy as np,skia
-HERE=os.path.dirname(os.path.abspath(__file__)); B1V3="/workspace/next6/eng_test/remake/b1v3"
+HERE=os.path.dirname(os.path.abspath(__file__)); B1V3="/workspace/lean_main/next6/eng_test/remake/b1v3"
 sys.path.insert(0,B1V3); sys.path.insert(0,HERE)
 import mapr3 as M
 from mapr3 import W,H,FPS,clamp,ease,eio,eo,spring,SAMP
@@ -24,7 +24,7 @@ class Timeline:
             s.words={}
         if not s.words or not all(s.words.get(k) for k in s.lines):
             try:
-                sys.path.insert(0,"/workspace/next6/eng_test/geo_template")
+                sys.path.insert(0,"/workspace/lean_main/next6/eng_test/geo_template")
                 import fc_wordalign as WA
                 s.words=WA.merge_or_fallback(ep)
             except Exception:

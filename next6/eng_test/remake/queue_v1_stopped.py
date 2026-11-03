@@ -1,7 +1,7 @@
 """Retry runner for pre-approved replacement uploads (slot order). Blocks on uploadLimitExceeded and retries every 20 min.
 Never uploads a replacement later than 1 h before its slot (then the old video stays scheduled). Never prints tokens."""
 import json,os,subprocess,time,datetime as dt,sys
-R="/workspace/next6/eng_test/remake"
+R="/workspace/lean_main/next6/eng_test/remake"
 Q=[("e3-humid","8mRKSlImkhM","2026-10-22T03:00:00Z"),("e4-bear","8nT7tqiR0Jo","2026-10-22T09:00:00Z"),
    ("e5-oyster","uzGtVmcaFvI","2026-10-23T03:00:00Z"),("ab/a1","jKAkOSv1DOw","2026-10-23T09:00:00Z"),("ab/b1","_AtwrqO6zo0","2026-10-24T09:00:00Z")]
 def now(): return dt.datetime.now(dt.timezone.utc)

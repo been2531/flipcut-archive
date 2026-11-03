@@ -12,14 +12,14 @@ import numpy as np
 import soundfile as sf
 from faster_whisper import WhisperModel
 
-sys.path.insert(0, "/workspace/next6/eng_test/geo_template")
+sys.path.insert(0, "/workspace/lean_main/next6/eng_test/geo_template")
 from fc_tts_norm import normalise_wer_text
 
 D = sys.argv[1]
 raw = json.load(open(sys.argv[2]))
 lines = {k: v for k, v in raw.items() if re.match(r"^L\d", k, re.I) and isinstance(v, str)}
 os.makedirs(f"{D}/tts", exist_ok=True)
-PR_PATH = "/workspace/next6/eng_test/geo_template/pronunciations.json"
+PR_PATH = "/workspace/lean_main/next6/eng_test/geo_template/pronunciations.json"
 PR = json.load(open(PR_PATH)) if os.path.exists(PR_PATH) else {}
 MAX_TAKES = int(os.environ.get("FC_TTS_MAX_TAKES", "2"))
 TTS_SPEED = float(os.environ.get("FC_TTS_SPEED", "1.10"))
@@ -76,7 +76,7 @@ def synth_one(k, txt):
         if pname.lower() in txt.lower() and pentry["tts"] != pname:
             tts_txt = re.sub(re.escape(pname), pentry["tts"], tts_txt, flags=re.I)
             resp_used = pentry["tts"]
-    h = hashlib.md5((txt + "|" + str(resp_used) + ("" if abs(TTS_SPEED - 0.92) < 1e-6 else "|sp%.2f" % TTS_SPEED)).encode()).hexdigest()[:10]
+    h = hashlib.md5((txt + "|" + str(resp_used)).encode()).hexdigest()[:10]
     info = json.load(open(f"{D}/tts/takes.json")) if os.path.exists(f"{D}/tts/takes.json") else {}
     if info.get(k, {}).get("hash") == h and os.path.exists(f"{D}/tts/{k}_c.wav"):
         return k, None

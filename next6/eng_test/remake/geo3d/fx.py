@@ -1,6 +1,6 @@
 """fx — screen-space infographic glyphs (no faces, no logos)."""
 import math,numpy as np,skia,sys
-sys.path.insert(0,"/workspace/next6/eng_test/remake/b1v3")
+sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake/b1v3")
 import mapr3 as M
 from mapr3 import W,H,clamp,ease,eo,spring
 GOLD=(255,211,77); RED=(232,50,60); BLUE=(80,170,255); WHITE=(255,255,255)

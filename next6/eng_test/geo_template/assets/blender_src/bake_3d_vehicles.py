@@ -2,7 +2,7 @@
 Native heading for every asset = +X (bow / nose points RIGHT in the PNG, 0 deg) so on-map rot_deg == heading."""
 import bpy, bmesh, math, random, sys, os
 from mathutils import Vector
-OUT="/workspace/next6/eng_test/geo_template/assets/icons_hf"
+OUT="/workspace/lean_main/next6/eng_test/geo_template/assets/icons_hf"
 def reset():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc=bpy.context.scene; sc.render.engine="CYCLES"; sc.cycles.device="CPU"; sc.cycles.samples=64

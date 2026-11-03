@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """write meta.json / result.json / DESCRIPTION.md for the three country episodes (upload_remake.py format). Does NOT upload."""
 import json,re,subprocess,os
-C="/workspace/next6/eng_test/country"
+C="/workspace/lean_main/next6/eng_test/country"
 S2="Satellite imagery: Sentinel-2 cloudless (https://s2maps.eu) by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0."
 TER="Terrain: Terrain Tiles on AWS (Mapzen): SRTM, GMTED2010, ETOPO1."
 NE="Borders and territory cut-outs: Natural Earth admin-0 / admin-1 (public domain). Ocean/globe: NASA Blue Marble."

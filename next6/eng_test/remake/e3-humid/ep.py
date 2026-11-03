@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,"/workspace/next6/eng_test/remake")
+import sys; sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake")
 from lib import Ep
 L={"N1":"In Korea, you never put [[disinfectant]] in a humidifier.",
    "N2":"In twenty eleven, health officials told everyone to stop, while probing mysterious [[lung injuries]].",
