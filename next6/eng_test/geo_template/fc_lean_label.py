@@ -45,7 +45,7 @@ def draw_stroked_centered(cv, txt, cx, cy, fnt, text_col, al=1.0, outline_col=(8
     sz = float(fnt.getSize())
     ow = stroke_width(sz)
     y = _baseline_y(cy, sz)
-    GS._cstr(cv, clean, float(cx), y, fnt, tuple(text_col), al=al, shadow=True, outline_col=outline_col, outline_w=ow)
+    GS._cstr(cv, clean, float(cx), y, fnt, tuple(text_col), al=al, shadow=False, outline_col=outline_col, outline_w=ow)
 
 
 def draw_stroked_baseline(cv, txt, x, y, fnt, text_col, al=1.0, outline_col=(8, 10, 16)):
@@ -53,4 +53,4 @@ def draw_stroked_baseline(cv, txt, x, y, fnt, text_col, al=1.0, outline_col=(8, 
 
     sz = float(fnt.getSize())
     ow = stroke_width(sz)
-    GS._lstr(cv, str(txt), float(x), float(y), fnt, tuple(text_col), al=al, shadow=True, outline_col=outline_col, outline_w=ow)
+    GS._lstr(cv, str(txt), float(x), float(y), fnt, tuple(text_col), al=al, shadow=False, outline_col=outline_col, outline_w=ow)

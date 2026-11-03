@@ -190,18 +190,58 @@ def render_video(ep, B, P=None, chunk=None, force=None):
             import time as _time
             import skia as _skia
             import mapr3 as _M
-            _samples = min(24, ep.tl.nframes)
-            _map_t = _act_t = 0.0
-            for fi in range(0, _samples):
+            import gt as _gt
+            _n = ep.tl.nframes
+            _idx = sorted({int(round(x * (_n - 1))) for x in np.linspace(0, 1, 12)})
+            _map_t = _act_t = _actors_t = 0.0
+            _by_type = {}
+            for fi in _idx:
                 t = fi / FPS
                 surf = _skia.Surface(_M.W, _M.H)
                 t0 = _time.time()
                 _M.draw_base(surf.getCanvas(), ep.cam(t)[1])
                 _map_t += _time.time() - t0
                 t0 = _time.time()
+                base = surf.makeImageSnapshot()
+                cv = skia.Surface(_M.W, _M.H).getCanvas()
+                cv.drawImage(base, 0, 0)
+                view = ep.cam(t)[1]
+                for a in ep.actors:
+                    if not (getattr(a, "t0", 0) <= t <= getattr(a, "t1", 0)):
+                        continue
+                    ta = _time.time()
+                    try:
+                        a.draw(cv, view, t)
+                    except Exception:
+                        pass
+                    dt = _time.time() - ta
+                    _by_type[type(a).__name__] = _by_type.get(type(a).__name__, 0.0) + dt
+                    _actors_t += dt
+                t0 = _time.time()
                 ep.frame(t)
                 _act_t += _time.time() - t0
-            stats["profile"] = dict(frames=_samples, map_base_s=round(_map_t, 3), full_frame_s=round(_act_t, 3))
+            _enc_t = 0.0
+            if todo:
+                f0, f1, o = todo[0]
+                prof = o + ".prof.mp4"
+                t0 = _time.time()
+                try:
+                    _render_chunk((f0, min(f0 + 3, f1), prof))
+                    _enc_t = _time.time() - t0
+                finally:
+                    try:
+                        os.remove(prof)
+                    except OSError:
+                        pass
+            stats["profile"] = dict(
+                sample_frames=len(_idx),
+                sample_indices=_idx,
+                map_base_s=round(_map_t, 3),
+                actors_draw_s=round(_actors_t, 3),
+                full_frame_s=round(_act_t, 3),
+                by_actor_type={k: round(v, 3) for k, v in sorted(_by_type.items(), key=lambda kv: -kv[1])[:12]},
+                encode_sample_s=round(_enc_t, 3),
+            )
         os.environ.setdefault("OMP_NUM_THREADS", "1")
         import multiprocessing as mp
         tr = time.time()

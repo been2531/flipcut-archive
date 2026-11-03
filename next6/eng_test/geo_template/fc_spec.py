@@ -97,7 +97,27 @@ def load(ep_file, spec_path=None):
     cs = S["camera"]; views = {k: G.V(*v) for k, v in cs.get("views", {}).items()}
     def VW(v): return views[v] if isinstance(v, str) else G.V(*v)
     U0 = VW(cs["start"])
-    SEGS = [(T(a), T(b), VW(v), kind) for a, b, v, kind in cs["segs"]]
+
+    def _widen_lean_arc_kind(kind, va, vb, min_peak_km=3000.0):
+        import math
+        from fc_constants import W as _W
+        if not isinstance(kind, (tuple, list)) or len(kind) < 2 or kind[0] not in ("arc", "arc2"):
+            return kind
+        lat_m = 0.5 * (math.degrees(2 * math.atan(math.exp(va[1])) - math.pi / 2) + math.degrees(2 * math.atan(math.exp(vb[1])) - math.pi / 2))
+        peak = _W * 6371.0 * math.cos(math.radians(lat_m)) / float(kind[1])
+        if peak >= min_peak_km:
+            return kind
+        return (kind[0], float(kind[1]) * (peak / min_peak_km))
+
+    SEGS = []
+    _vprev = U0
+    _min_arc = float(cs.get("min_arc_peak_km", 3000 if S.get("style") == "lean2d" else 0))
+    for a, b, v, kind in cs["segs"]:
+        vb = VW(v)
+        if _min_arc > 0:
+            kind = _widen_lean_arc_kind(kind, _vprev, vb, _min_arc)
+        SEGS.append((T(a), T(b), vb, kind))
+        _vprev = vb
     cam = GM.EaseCam(U0, SEGS, loop=cs.get("loop", True))
     _motion_lim = cs.get("motion_limits") if isinstance(cs.get("motion_limits"), dict) else None
     # ---- actors
@@ -158,11 +178,8 @@ def load(ep_file, spec_path=None):
                         globe=[(T(t), g) for t, g in E.get("globe", [])], **TLK)
     if _motion_lim is not None and S.get("style") != "lean2d":
         cam.apply_motion_limits(**_motion_lim)
-    try:
-        import fc_layout as _FL
-        _FL.solve(ep, caps=CAPS, here=HERE, spec_path=spec_path, log=lambda *a, **k: None)
-    except Exception as _le:
-        print(f"[fc_spec] WARN fc_layout.solve: {_le}", flush=True)
+    import fc_layout as _FL
+    _FL.solve(ep, caps=CAPS, here=HERE, spec_path=spec_path, log=lambda *a, **k: None)
     if S.get("style") == "lean2d":
         try:
             import fc_zoomfit as _ZF

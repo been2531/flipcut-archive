@@ -205,9 +205,28 @@ class GlowSplineFX(FCActor):
         al = s.env(t)
         if not al: return
         dt = t - s.t0; u = GS._ee(clamp(dt / s.grow)); bob = s.bobv(dt)
-        if s.label:
+        gap_rect = None
+        if s.label and isinstance(s.label, dict) and s.label.get("text"):
             draw_label(cv, s.label, dt, bob, al, s.f_lab)
+            try:
+                import ggt_kit as K
+                sz = float(s.label.get("size", 44))
+                f = skia.Font(K._tf("Fredoka", 700), sz)
+                from fc_constants import lean_map_labels
+                if lean_map_labels():
+                    import fc_lean_label as LL
+                    gap_rect = skia.Rect.Make(*LL.text_bounds_cx_cy(f, s.label["text"], float(s.label.get("x", W / 2)), float(s.label.get("y", H / 2))))
+                else:
+                    tw = f.measureText(s.label["text"])
+                    gap_rect = skia.Rect.Make(float(s.label.get("x", 0)) - tw / 2 - 20, float(s.label.get("y", 0)) - sz, float(s.label.get("x", 0)) + tw / 2 + 20, float(s.label.get("y", 0)) + sz)
+            except Exception:
+                gap_rect = None
         pa = s.spath(view, t, s.spline)
+        if gap_rect is not None:
+            cv.save()
+            clip = skia.Path()
+            clip.addRect(gap_rect)
+            cv.clipPath(clip, skia.ClipOp.kDifference, doAntiAlias=True)
         if s.halo:
             hl = s.halo
             pa_h = pa
@@ -223,6 +242,8 @@ class GlowSplineFX(FCActor):
                 q = skia.Path(); pm.getSegment(float(L * max(0.0, c - ln)), float(L * c), q, True)
                 cv.drawPath(q, CS._st(tuple(sw.get("col", (255, 255, 255))), 0.55 * al, sw.get("w", 16.0) * 2.2, sw.get("w", 16.0)))
                 cv.drawPath(q, CS._st(tuple(sw.get("col", (255, 255, 255))), sw.get("a", 0.95) * al, sw.get("w", 16.0) * 0.45))
+        if gap_rect is not None:
+            cv.restore()
 
 # ------------------------------------------------------------------ 5. launch sequence
 class LaunchSequenceFX(FCActor):

@@ -12,8 +12,17 @@ SAFE = (max(48, round(0.05 * 1080)), round(0.065 * 1920), min(1032, round(0.95 *
 
 _SAMPLE_DT = 0.25
 _MIN_LIFE = 1.0
-_MAX_LINGER = 0.28
+_MAX_LINGER = 0.22
 _FONT_FLOOR = 36
+
+
+class LayoutSolveError(RuntimeError):
+    pass
+
+
+def _actor_off(a):
+    o = getattr(a, "off", (0, 0)) or (0, 0)
+    return list(o) if isinstance(o, (list, tuple)) else [0, 0]
 _PRI = {"caption": 0, "bignum": 1, "label": 2, "cutout": 3, "icon": 4, "other": 5}
 
 DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
@@ -168,13 +177,13 @@ def _beat_end(a):
 def _life(a, respect_beat=True):
     t0 = float(a.t0 if isinstance(a.t0, (int, float)) else a.t0)
     t1 = float(a.t1 if isinstance(a.t1, (int, float)) else a.t1)
-    be = _beat_end(a) if respect_beat else None
     if t1 - t0 < _MIN_LIFE:
         t1 = t0 + _MIN_LIFE
+    be = _beat_end(a) if respect_beat else None
     if be is not None:
-        cap = be + _MAX_LINGER
-        if t1 > cap:
-            t1 = max(t0 + min(_MIN_LIFE, cap - t0), cap)
+        linger_cap = be + _MAX_LINGER
+        if t1 > linger_cap and (linger_cap - t0) >= _MIN_LIFE * 0.85:
+            t1 = linger_cap
     return t0, t1
 
 
@@ -298,6 +307,65 @@ def _union_box_over_life(a, ep, off):
     if not boxes:
         return None
     return (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
+
+
+def _clamp_off_into_safe(a, ep, off, label_xy=None):
+    trial = list(off)
+    lab = getattr(a, "label", None)
+    _lab_restore = None
+    if label_xy and isinstance(lab, dict):
+        _lab_restore = (lab.get("x"), lab.get("y"))
+        lab["x"], lab["y"] = label_xy[0], label_xy[1]
+    try:
+        for dy in (0, -40, -80, -120, -160, -200, 40, 80):
+            for dx in (0, -60, 60, -120, 120):
+                trial = [off[0] + dx, off[1] + dy]
+                ub = _union_box_over_life(a, ep, trial)
+                if ub and _in_safe(ub):
+                    return trial
+        return list(off)
+    finally:
+        if _lab_restore is not None:
+            lab["x"], lab["y"] = _lab_restore
+
+
+def _label_clear_of_splines(ep, a, off, lxy, t_mid):
+    view = ep.cam(t_mid)[1]
+    tb = _text_box(a, view, t_mid, off)
+    if lxy and isinstance(getattr(a, "label", None), dict):
+        lab = a.label
+        ox, oy = lab.get("x"), lab.get("y")
+        lab["x"], lab["y"] = lxy[0], lxy[1]
+        tb = _text_box(a, view, t_mid, off) or tb
+        lab["x"], lab["y"] = ox, oy
+    if not tb:
+        return True
+    for sp in ep.actors:
+        if not hasattr(sp, "spline") and type(sp).__name__ not in ("GlowSplineFX", "ClipGlowSplineFX"):
+            continue
+        if not (float(sp.t0) <= t_mid <= float(sp.t1)):
+            continue
+        sb = _spline_obstacle_box(sp, ep, view, t_mid)
+        if sb and _intersects(tb, sb):
+            return False
+    return True
+
+
+def _sync_layout_entries(layout, actors, ep):
+    by_id = {int(x["layout_id"]): x for x in layout.get("actors", []) if x.get("layout_id") is not None}
+    pool = list(actors)
+    for a in ep.actors:
+        if a not in pool:
+            pool.append(a)
+    for a in pool:
+        lid = _layout_id(a)
+        ent = by_id.get(lid)
+        if ent is None:
+            ent = _layout_entry(a)
+            layout.setdefault("actors", []).append(ent)
+            by_id[lid] = ent
+        else:
+            ent.update(_layout_entry(a))
 
 
 def _in_safe(box):
@@ -452,6 +520,16 @@ def spline_text_conflicts(ep, actors, sample_dt=0.35):
 
 def solve(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, force=False):
     log = log or (lambda *a, **k: None)
+    try:
+        return _solve_inner(ep, caps=caps, here=here, spec_path=spec_path, W=W, H=H, log=log, force=force)
+    except LayoutSolveError:
+        raise
+    except Exception as e:
+        raise LayoutSolveError(str(e)) from e
+
+
+def _solve_inner(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, force=False):
+    log = log or (lambda *a, **k: None)
     caps = caps or list(getattr(ep, "caps", []) or [])
     actors = []
     import fc_keepout as KO
@@ -508,38 +586,61 @@ def solve(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, force=Fa
         label_cands = []
         if isinstance(lab, dict) and lab.get("text"):
             lx, ly = float(lab.get("x", W // 2)), float(lab.get("y", H // 2))
-            if "DATE LINE" in str(lab.get("text", "")).upper():
+            txt_u = str(lab.get("text", "")).upper()
+            if "DATE LINE" in txt_u:
                 lab["size"] = max(int(lab.get("size", 46)), 52)
-                for dx in (-140, -90, 90, 140, 0):
-                    for dy in (-80, -40, 40, 80, 0):
+                for dx in (-240, -200, -160, 200, 240, -120, 120):
+                    label_cands.append((lx + dx, ly - 60))
+                    label_cands.append((lx + dx, ly + 40))
+            elif "STRAIT" in txt_u:
+                for dx in (-100, 100, 0):
+                    for dy in (-120, -80, 80):
                         label_cands.append((lx + dx, ly + dy))
             for cand in _candidates((0, 0)):
                 label_cands.append((lx + cand[0], ly + cand[1]))
+        if type(a).__name__ == "CountryLabel" and len(str(getattr(a, "txt", ""))) > 18 and hasattr(a, "cap"):
+            a.cap = min(float(a.cap), 0.032)
+        t_mid = 0.5 * (t0 + t1)
         best = None
         trials = [(list(c), None) for c in _candidates(o0)]
-        trials += [(list(getattr(a, "off", (0, 0)) or (0, 0)), xy) for xy in label_cands]
+        trials += [(list(_actor_off(a)), xy) for xy in label_cands]
         for off, lxy in trials:
             if _collides(a, ep, off, placed, caps, obstacles=obstacles, label_xy=lxy):
+                continue
+            if lxy and not _label_clear_of_splines(ep, a, off, lxy, t_mid):
                 continue
             ub = _union_box_over_life(a, ep, off)
             if ub is None or not _in_safe(ub):
                 continue
             dist = math.hypot(off[0] - o0[0], off[1] - o0[1]) + (0 if not lxy else math.hypot(lxy[0] - lab.get("x", 0), lxy[1] - lab.get("y", 0)) * 0.5)
+            if lxy and isinstance(lab, dict) and "DATE LINE" in str(lab.get("text", "")).upper():
+                dist -= 200.0
             if best is None or dist < best[0]:
                 best = (dist, off, lxy)
         if best:
             a.off = best[1]
             if best[2] and isinstance(lab, dict):
                 lab["x"], lab["y"] = best[2][0], best[2][1]
-            placed.append(dict(actor=a, t0=t0, t1=t1, off=a.off))
+            placed.append(dict(actor=a, t0=t0, t1=t1, off=_actor_off(a)))
             layout["actors"].append(_layout_entry(a))
         elif pri >= _PRI["cutout"]:
             if _is_flag_cutout(a):
-                placed.append(dict(actor=a, t0=t0, t1=t1, off=a.off))
+                a.off = _actor_off(a)
+                placed.append(dict(actor=a, t0=t0, t1=t1, off=_actor_off(a)))
                 layout["actors"].append(_layout_entry(a))
             else:
                 a.t1 = a.t0
                 layout["dropped"].append(dict(layout_id=_layout_id(a), type=type(a).__name__, txt=getattr(a, "txt", "")))
+        elif type(a).__name__ == "CountryLabel":
+            a.off = _clamp_off_into_safe(a, ep, _actor_off(a))
+            if hasattr(a, "cap"):
+                for _ in range(4):
+                    ub = _union_box_over_life(a, ep, a.off)
+                    if ub and _in_safe(ub):
+                        break
+                    a.cap = max(_FONT_FLOOR / 100.0, float(a.cap) * 0.88)
+            placed.append(dict(actor=a, t0=t0, t1=t1, off=_actor_off(a)))
+            layout["actors"].append(_layout_entry(a))
         elif type(a).__name__ == "BigNum":
             layout["actors"].append(dict(type=type(a).__name__, txt=getattr(a, "txt", ""), warn="unplaced_bignum"))
         elif hasattr(a, "cap") and a.cap > _FONT_FLOOR and type(a).__name__ != "CountryLabel":
@@ -580,6 +681,7 @@ def solve(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, force=Fa
         a.t0, a.t1 = t0, t1
         if _is_flag_cutout(a) and t1 - t0 < 1.0:
             a.t1 = max(t1, t0 + 1.0)
+    _sync_layout_entries(layout, actors, ep)
     if layout_path and key:
         os.makedirs(os.path.dirname(layout_path), exist_ok=True)
         json.dump(layout, open(layout_path, "w"), indent=1)

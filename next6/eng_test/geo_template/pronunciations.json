@@ -474,17 +474,42 @@
  },
  "Torres Strait": {
   "tts": "Tor-ess Strait",
-  "tested": true,
-  "note": "lean acceptance: Whisper mishears as Taurus Strait without respelling"
- },
- "Taurus Strait": {
-  "tts": "Tor-ess Strait",
-  "tested": true,
-  "note": "alias for Torres Strait mis-transcription"
+  "note": "lean acceptance: Whisper mishears as Taurus without respelling"
  },
  "Saibai": {
   "tts": "Sy-bye",
-  "tested": true,
   "note": "Torres Strait island name"
+ },
+ "Djibouti": {
+  "tts": "Jih-boo-tee",
+  "note": "lean acceptance place name"
+ },
+ "Venezuela": {
+  "tts": "Ven-eh-zway-la",
+  "note": "lean acceptance place name"
+ },
+ "Trinidad": {
+  "tts": "Trin-ih-dad",
+  "note": "lean acceptance place name"
+ },
+ "Denmark": {
+  "tts": "Den-mark",
+  "note": "lean acceptance place name"
+ },
+ "Sweden": {
+  "tts": "Swee-den",
+  "note": "lean acceptance place name"
+ },
+ "Australia": {
+  "tts": "Oss-tray-lee-a",
+  "note": "lean acceptance place name"
+ },
+ "Papua New Guinea": {
+  "tts": "Pap-wah New Gin-ee",
+  "note": "lean acceptance place name"
+ },
+ "America": {
+  "tts": "America",
+  "note": "lean acceptance place name"
  }
 }

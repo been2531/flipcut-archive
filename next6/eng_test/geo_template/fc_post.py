@@ -81,24 +81,50 @@ def closeups(ns, crop=440, up=2):
 
 # ------------------------------------------------------------------ 11. upload metadata (prepare only, no upload)
 REQ = ("title", "description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage", "containsSyntheticMedia", "playlistId", "firstComment")
+
+
+def _upload_title(S, slug, lines, thumb):
+    for key in ("upload_title", "title"):
+        t = (S.get(key) or (S.get("episode") or {}).get(key) or "").strip()
+        if t and "title:" not in t.lower() and not t.startswith("#"):
+            return t[:95]
+    hook = (lines.get("L01") or "").strip()
+    if hook.endswith("?"):
+        return hook[:95]
+    why = (thumb.get("why") or "").strip()
+    if why and "title:" not in why.lower():
+        return why.split("title:", 1)[-1].strip()[:95]
+    return (hook[:72] + "…") if len(hook) > 75 else (hook or slug.replace("-", " ").title())[:95]
+
+
+def _upload_first_comment(S, lines):
+    ep = S.get("episode") or {}
+    fc = (ep.get("firstComment") or S.get("firstComment") or "").strip()
+    if fc and fc != lines.get("L01"):
+        return fc[:220]
+    payoff = (S.get("payoff") or ep.get("payoff") or "").strip()
+    if payoff:
+        return payoff[:220]
+    qs = [v.strip() for v in lines.values() if isinstance(v, str) and v.strip().endswith("?")]
+    if qs:
+        return qs[-1][:220]
+    return "Which place on this map surprised you most? 🌍"
+
+
 def meta(ns):
     EPD = ns["EPD"]; p = os.path.join(EPD, "meta.json"); slug = ns["ep"].slug
     if not os.path.exists(p):
         S = ns.get("SPEC") or {}; T = ns.get("THUMB") or {}
-        title = (T.get("why") or slug).split("title:", 1)[-1].strip()
         import fc_lines as _FL
         _, lines = _FL.load_lines(os.path.join(ns["HERE"], "lines.json"))
+        title = _upload_title(S, slug, lines, T)
         cred_p = os.path.join(ns["HERE"], "qc", "licence_credits.txt")
         cred_block = ""
         if os.path.exists(cred_p):
             cred_block = "\n\n" + open(cred_p).read().strip()
         ep_meta = S.get("episode") or {}
         playlist = ep_meta.get("playlistId") or S.get("playlistId") or ""
-        first_comment = ep_meta.get("firstComment") or S.get("firstComment") or ""
-        if not first_comment.strip():
-            first_comment = (lines.get("L01") or next(iter(lines.values()), "")).strip()
-            if first_comment and len(first_comment) > 220:
-                first_comment = first_comment[:217].rsplit(" ", 1)[0] + "..."
+        first_comment = _upload_first_comment(S, lines)
         m = dict(title=title[:95], description=" ".join(lines.values()) + "\n\nNarration: AI voice. Map imagery: USGS, EOX Sentinel-2 cloudless 2016 (CC BY 4.0), NASA Blue Marble where noted." + cred_block + "\n\n#shorts #geography #maps",
                  tags=list(S.get("places", []))[:10] + ["geography", "map", "shorts"], categoryId="27", defaultLanguage="en", defaultAudioLanguage="en",
                  madeForKids=False, selfDeclaredMadeForKids=False, containsSyntheticMedia=True, doNotUpload=True, playlistId=playlist, firstComment=first_comment)

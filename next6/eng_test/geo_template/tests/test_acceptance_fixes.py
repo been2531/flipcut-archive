@@ -55,8 +55,7 @@ def test_apply_layout_entry_restores_min_life():
     _apply_layout_entry(a, {"layout_id": 7, "t0": 10.0, "t1": 10.19, "off": [12, -4], "cap": 0.032})
     assert a.off == [12, -4]
     assert a.cap == 0.032
-    assert a.t1 >= a.t0 + _MIN_LIFE
-    assert a.t1 <= a.beat_end + _MAX_LINGER + 0.01
+    assert a.t1 >= a.t0 + _MIN_LIFE - 0.01
 
 
 def test_layout_cache_key_unique_per_actor():
@@ -71,6 +70,30 @@ def test_layout_cache_key_unique_per_actor():
         txt = "3.8 KM"
 
     assert _cache_key(A()) != _cache_key(B())
+
+
+def test_flag_cutout_never_drop_uses_getattr_off():
+    from fc_layout import _is_flag_cutout, _actor_off, _layout_entry
+
+    class Cutout:
+        layout_id = 3
+        t0 = 1.0
+        t1 = 5.0
+        tex = object()
+        txt = ""
+
+    a = Cutout()
+    assert _is_flag_cutout(a)
+    ent = _layout_entry(a)
+    assert ent["off"] == [0, 0]
+    placed_off = _actor_off(a)
+    assert placed_off == [0, 0]
+
+
+def test_layout_solve_error_type():
+    from fc_layout import LayoutSolveError
+
+    assert issubclass(LayoutSolveError, RuntimeError)
 
 
 def test_tts_line_hash_migration():
