@@ -217,8 +217,14 @@ class Pipeline:
         if s.cached("preflight", key): return s.skip("preflight")
         r = subprocess.run([PY_MAP, f"{TPL}/preflight.py", s.SRC] + (["--release"] if rel else []), capture_output=True, text=True, cwd=s.HERE)
         ok = "PREFLIGHT PASS" in r.stdout
-        fails = [l for l in r.stdout.splitlines() if l.startswith("[") or "FAIL" in l][:12]
-        if not ok: print(r.stdout[-4000:])
+        fails = [l for l in r.stdout.splitlines() if l.startswith("FAIL ") or (l.startswith("[") and "FAIL" in l)][:12]
+        if not ok:
+            print(r.stdout[-4000:])
+            if r.stderr.strip():
+                print(r.stderr[-4000:], file=sys.stderr)
+            if not fails and "PREFLIGHT FAIL" not in r.stdout:
+                tail = (r.stdout + "\n" + r.stderr).strip()[-6000:]
+                fails = [tail[-800:] if tail else "preflight produced no verdict (see stdout/stderr above)"]
         if ok and rel: s.log_staging()
         s.done("preflight", key, time.time() - t, ok=ok, note=("PASS" if ok else "FAIL") + (" (--release)" if rel else ""), fails=fails)
     def log_staging(s):

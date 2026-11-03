@@ -133,7 +133,7 @@ class ClipGlowSplineFX(GlowSplineFX):
         gap_rect = s._label_gap_rect(view, t, lab=lab)
         al = s.env(t)
         dt = t - s.t0
-        s._draw_spline_glow(s, cv, view, t, al, gap_rect=gap_rect)
+        s._draw_spline_glow(cv, view, t, al, gap_rect=s._gap_clip_rect(view, t, gap_rect))
         _fade_bottom(cv, 940.0, 1050.0)
         cv.restore()
         draw_label(cv, lab, dt, s.bobv(dt), al, s.f_lab)

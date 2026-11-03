@@ -201,6 +201,42 @@ class GlowSplineFX(FCActor):
         kw.setdefault("bob", (5.0, 3.4)); super().__init__(t0, t1, **kw)
         s.spline = list(spline); s.col = tuple(col); s.core_w = core_w; s.glow_w = glow_w; s.head = head; s.grow = grow; s.halo = halo
         s.sweep = sweep   # dict(period=1.1, len=0.18, n=2, col=(255,255,255), w=16.0, a=0.95): bright comets travelling the line (rotation / flow)
+    def _gap_clip_rect(s, view, t, label_rect=None):
+        """Union label pill + any map text (BigNum, etc.) overlapping this spline for glow clipping."""
+        rects = []
+        if label_rect is not None:
+            rects.append(label_rect)
+        elif s.label and isinstance(s.label, dict) and s.label.get("text"):
+            lr = s._label_gap_rect(view, t)
+            if lr is not None:
+                rects.append(lr)
+        ep = getattr(s, "_render_ep", None)
+        if ep is not None and getattr(s, "spline", None):
+            try:
+                from fc_layout import _intersects, _spline_obstacle_box, _text_box
+                import fc_keepout as KO
+
+                sb = _spline_obstacle_box(s, ep, view, t)
+                if sb:
+                    for a in ep.actors:
+                        if a is s or not (float(a.t0) <= t <= float(a.t1)):
+                            continue
+                        if KO.kind(a) != "text" and type(a).__name__ not in ("BigNum",):
+                            continue
+                        tb = _text_box(a, view, t, getattr(a, "off", (0, 0)) or (0, 0))
+                        if tb and _intersects(tb, sb):
+                            rects.append(skia.Rect.Make(*tb))
+            except Exception:
+                pass
+        if not rects:
+            return None
+        pad = 40.0 if str(getattr(s, "tag", "")).lower() in ("date_line", "gap", "gapfx") else 28.0
+        x0 = min(r.left() for r in rects) - pad
+        y0 = min(r.top() for r in rects) - pad
+        x1 = max(r.right() for r in rects) + pad
+        y1 = max(r.bottom() for r in rects) + pad
+        return skia.Rect.Make(x0, y0, x1, y1)
+
     def _label_gap_rect(s, view, t, lab=None):
         lab = lab if lab is not None else s.label
         if not (lab and isinstance(lab, dict) and lab.get("text")):
@@ -250,7 +286,7 @@ class GlowSplineFX(FCActor):
         if s.label and isinstance(s.label, dict) and s.label.get("text"):
             draw_label(cv, s.label, dt, bob, al, s.f_lab)
             gap_rect = s._label_gap_rect(view, t)
-        s._draw_spline_glow(s, cv, view, t, al, gap_rect=gap_rect)
+        s._draw_spline_glow(cv, view, t, al, gap_rect=s._gap_clip_rect(view, t, gap_rect))
 
 # ------------------------------------------------------------------ 5. launch sequence
 class LaunchSequenceFX(FCActor):

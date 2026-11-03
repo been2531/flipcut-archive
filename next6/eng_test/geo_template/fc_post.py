@@ -91,9 +91,15 @@ def _upload_title(S, slug, lines, thumb):
     hook = (lines.get("L01") or "").strip()
     if hook.endswith("?"):
         return hook[:95]
+    topic = (S.get("topic") or S.get("hook") or (S.get("episode") or {}).get("topic") or "").strip()
+    if topic and "visual hook" not in topic.lower():
+        return topic[:95]
     why = (thumb.get("why") or "").strip()
-    if why and "title:" not in why.lower():
-        return why.split("title:", 1)[-1].strip()[:95]
+    if why:
+        if "title:" in why.lower():
+            why = why.split("title:", 1)[-1].strip()
+        if why and "visual hook" not in why.lower() and not why.startswith("#"):
+            return why[:95]
     return (hook[:72] + "…") if len(hook) > 75 else (hook or slug.replace("-", " ").title())[:95]
 
 
@@ -110,7 +116,7 @@ def _meta_looks_like_spec_draft(m, lines):
     fc = (m.get("firstComment") or "").strip()
     l01 = (lines.get("L01") or "").strip()
     tl = title.lower()
-    if "visual hook" in tl or tl.startswith("#") or "title:" in tl:
+    if "visual hook" in tl or tl.startswith("#") or "title:" in tl or "satellite" in tl and "gap" in tl:
         return True
     if fc and l01 and fc == l01 and "?" not in fc[:40]:
         return True

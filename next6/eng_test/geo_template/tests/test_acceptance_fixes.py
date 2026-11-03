@@ -274,6 +274,37 @@ def test_render_profile_block_no_skia_nameerror(monkeypatch):
         ep.frame(t)
 
 
+def test_glow_and_clip_spline_fx_draw_real():
+    pytest.importorskip("skia")
+    import skia
+    from fc_constants import W, H
+    from fc_actors import GlowSplineFX
+    from fc_arctic import ClipGlowSplineFX
+
+    spline = [(10.0, 20.0), (90.0, 25.0)]
+    lab = {"text": "INTERNATIONAL DATE LINE", "x": W / 2, "y": 300, "size": 46}
+    view = (0.0, 0.0, 1.0)
+    fx = GlowSplineFX(1.0, 8.0, spline, label=lab, grow=0.65, tag="date_line")
+    clip = ClipGlowSplineFX(1.0, 8.0, spline, label=dict(lab), grow=0.65, tag="date_line")
+    cv = skia.Surface(W, H).getCanvas()
+    fx.draw(cv, view, 3.0)
+    clip.draw(cv, view, 3.0)
+    from fc_keepout import _skip_pill_in_mask
+
+    assert _skip_pill_in_mask(fx)
+    assert _skip_pill_in_mask(clip)
+
+
+def test_upload_title_skips_visual_hook_thumb_why():
+    from fc_post import _upload_title
+
+    S = {"upload_title": "", "episode": {}}
+    lines = {"L01": "How close can two countries get?"}
+    thumb = {"why": "visual hook = the real gap on satellite imagery"}
+    assert "visual hook" not in _upload_title(S, slug="x", lines=lines, thumb=thumb).lower()
+    assert _upload_title(S, slug="x", lines=lines, thumb=thumb).endswith("?")
+
+
 def test_layout_solve_does_not_drop_dateline_fx(monkeypatch):
     pytest.importorskip("skia")
     from fc_layout import solve, _is_hero_spline_fx

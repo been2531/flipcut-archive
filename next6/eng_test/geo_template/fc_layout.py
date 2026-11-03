@@ -13,6 +13,7 @@ SAFE = (max(48, round(0.05 * 1080)), round(0.065 * 1920), min(1032, round(0.95 *
 _SAMPLE_DT = 0.25
 _MIN_LIFE = 1.0
 _MAX_LINGER = 0.22
+_MAX_LINGER_LABEL = 0.12
 _FONT_FLOOR = 36
 _HERO_SPLINE_TYPES = frozenset({"GlowSplineFX", "ClipGlowSplineFX"})
 
@@ -38,6 +39,24 @@ def _cap_px(a):
     if type(a).__name__ == "CountryLabel" or c > 1.5:
         return c
     return c * H
+
+
+def _shrink_until_fits_safe(a, ep, off):
+    sx1 = SAFE[2]
+    for _ in range(10):
+        ub = _union_box_over_life(a, ep, off)
+        if ub is None or ub[2] <= sx1:
+            return off
+        if hasattr(a, "size"):
+            a.size = max(_FONT_FLOOR, float(a.size) * 0.9)
+        elif hasattr(a, "cap"):
+            px = _cap_px(a)
+            if px is None:
+                break
+            _set_cap_px(a, max(_FONT_FLOOR, px * 0.9))
+        else:
+            break
+    return off
 
 
 def _set_cap_px(a, px):
@@ -208,7 +227,8 @@ def _life(a, respect_beat=True):
         t1 = t0 + _MIN_LIFE
     be = _beat_end(a) if respect_beat else None
     if be is not None:
-        linger_cap = be + _MAX_LINGER
+        max_l = _MAX_LINGER_LABEL if type(a).__name__ == "CountryLabel" else _MAX_LINGER
+        linger_cap = be + max_l
         if t1 > linger_cap and (linger_cap - t0) >= _MIN_LIFE * 0.85:
             t1 = linger_cap
     return t0, t1
@@ -575,6 +595,13 @@ def _solve_inner(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, f
         if a in actors:
             continue
         if _is_flag_cutout(a):
+            t0, t1 = _life(a)
+
+            def _flag_ob(t, actor=a):
+                view = ep.cam(t)[1]
+                return _sprite_box(actor, view, t, _actor_off(actor))
+
+            obstacles.append(dict(actor=a, t0=t0, t1=t1, box_fn=_flag_ob))
             continue
         if KO.kind(a) != "gfx" and type(a).__name__ not in ("GlowSplineFX", "ClipGlowSplineFX", "FlagBadge", "Icon") and not _is_hero_spline_fx(a):
             continue
@@ -674,10 +701,33 @@ def _solve_inner(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, f
                         break
                     _set_cap_px(a, max(_FONT_FLOOR, px * 0.92))
                     a.off = _clamp_off_into_safe(a, ep, a.off)
+            a.off = _shrink_until_fits_safe(a, ep, a.off)
             placed.append(dict(actor=a, t0=t0, t1=t1, off=_actor_off(a)))
             layout["actors"].append(_layout_entry(a))
         elif type(a).__name__ == "BigNum":
-            layout["actors"].append(dict(type=type(a).__name__, txt=getattr(a, "txt", ""), warn="unplaced_bignum"))
+            o0 = list(getattr(a, "off", (0, 0)) or (0, 0))
+            best_bn = None
+            for off in _candidates(o0):
+                if _collides(a, ep, off, placed, caps, obstacles=obstacles):
+                    continue
+                ub = _union_box_over_life(a, ep, off)
+                if ub is None or not _in_safe(ub):
+                    continue
+                if best_bn is None or math.hypot(off[0] - o0[0], off[1] - o0[1]) < best_bn[0]:
+                    best_bn = (math.hypot(off[0] - o0[0], off[1] - o0[1]), off)
+            if best_bn:
+                a.off = best_bn[1]
+                placed.append(dict(actor=a, t0=t0, t1=t1, off=_actor_off(a)))
+                layout["actors"].append(_layout_entry(a))
+            else:
+                if hasattr(a, "size"):
+                    for _ in range(6):
+                        ub = _union_box_over_life(a, ep, _actor_off(a))
+                        if ub and _in_safe(ub) and ub[2] <= SAFE[2]:
+                            break
+                        a.size = max(_FONT_FLOOR, float(a.size) * 0.9)
+                placed.append(dict(actor=a, t0=t0, t1=t1, off=_actor_off(a)))
+                layout["actors"].append(_layout_entry(a))
         elif hasattr(a, "cap") and a.cap > _FONT_FLOOR and type(a).__name__ != "CountryLabel":
             a.cap = max(_FONT_FLOOR, a.cap * 0.88)
             layout["actors"].append(dict(type=type(a).__name__, txt=getattr(a, "txt", ""), shrunk=True, cap=a.cap))
@@ -728,6 +778,30 @@ def _solve_inner(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, f
                 trial = [off[0] + dx, off[1] + dy]
                 ba2 = _box_at(a, ep, trial, tm)
                 if ba2 and bb and not _intersects(ba2, bb):
+                    off = trial
+                    break
+        a.off = off
+        p["off"] = off
+
+    for p in placed:
+        a = p.get("actor")
+        if type(a).__name__ != "CountryLabel":
+            continue
+        off = list(p.get("off") or _actor_off(a))
+        t0, t1 = _life(a)
+        tm = 0.5 * (t0 + t1)
+        for fp in placed:
+            fa = fp.get("actor")
+            if not _is_flag_cutout(fa):
+                continue
+            ba = _box_at(fa, ep, fp.get("off") or _actor_off(fa), tm)
+            bb = _box_at(a, ep, off, tm)
+            if not (ba and bb and _intersects(ba, bb)):
+                continue
+            for dx, dy in ((0, -72), (80, -48), (-80, -48), (0, -120), (120, 0), (-120, 0)):
+                trial = [off[0] + dx, off[1] + dy]
+                bb2 = _box_at(a, ep, trial, tm)
+                if bb2 and ba and not _intersects(ba, bb2):
                     off = trial
                     break
         a.off = off

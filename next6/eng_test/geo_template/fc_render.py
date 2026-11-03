@@ -153,6 +153,8 @@ def _render_chunk(job):
 def warm(ep):
     """load everything forked workers should share: map layers, typefaces, FX textures, sprites (one frame per actor window)."""
     import mapr3 as M
+    for a in getattr(ep, "actors", []) or []:
+        a._render_ep = ep
     if hasattr(M, "prewarm_layer_cache"):
         M.prewarm_layer_cache()
     M.layers()
@@ -194,8 +196,10 @@ def render_video(ep, B, P=None, chunk=None, force=None):
             _n = ep.tl.nframes
             _idx = sorted({int(round(x * (_n - 1))) for x in np.linspace(0, 1, 12)})
             _map_t = _act_t = _actors_t = 0.0
-            _frame_base_t = _frame_post_t = 0.0
+            _frame_base_t = _frame_post_t = _keepout_t = 0.0
             _by_type = {}
+            import fc_keepout as _KO
+            _KO._PROFILE_KO_S = 0.0
             for fi in _idx:
                 t = fi / FPS
                 surf = _skia.Surface(_M.W, _M.H)
@@ -220,7 +224,9 @@ def render_video(ep, B, P=None, chunk=None, force=None):
                     _actors_t += dt
                 tb = _time.time()
                 try:
+                    _ko0 = _KO._PROFILE_KO_S
                     _b = ep.base(t)
+                    _keepout_t += _KO._PROFILE_KO_S - _ko0
                     _frame_base_t += _time.time() - tb
                     tp = _time.time()
                     pf = ep.postfx(t)
@@ -251,6 +257,7 @@ def render_video(ep, B, P=None, chunk=None, force=None):
                 actors_draw_s=round(_actors_t, 3),
                 episode_base_s=round(_frame_base_t, 3),
                 episode_post_grade_s=round(_frame_post_t, 3),
+                keepout_s=round(_keepout_t, 3),
                 full_frame_s=round(_act_t, 3),
                 by_actor_type={k: round(v, 3) for k, v in sorted(_by_type.items(), key=lambda kv: -kv[1])[:12]},
                 encode_sample_s=round(_enc_t, 3),

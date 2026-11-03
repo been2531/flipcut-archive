@@ -114,10 +114,9 @@ def load(ep_file, spec_path=None):
     SEGS = []
     _vprev = U0
     _min_arc = float(cs.get("min_arc_peak_km", 3000 if S.get("style") == "lean2d" else 0))
-    _widen_pairs = {tuple(x) for x in (cs.get("widen_arc_beats") or [["L02", "L03"]])}
     for a, b, v, kind in cs["segs"]:
         vb = VW(v)
-        if _min_arc > 0 and (a, b) in _widen_pairs:
+        if _min_arc > 0 and isinstance(kind, (tuple, list)) and len(kind) >= 2 and kind[0] in ("arc", "arc2"):
             kind = _widen_lean_arc_kind(kind, _vprev, vb, _min_arc)
         SEGS.append((T(a), T(b), vb, kind))
         _vprev = vb
