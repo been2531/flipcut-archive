@@ -103,11 +103,18 @@ class Pill(_Motion):
         e=s.env(view,t)
         if e is None: return
         x,y,k,al,_=e
-        f=skia.Font(K._tf("Roboto",800),s.size); f.setSubpixel(True); w=f.measureText(s.txt); h=s.size*1.45; pw=w+s.size*1.1
+        f=skia.Font(K._tf("Roboto",800),s.size); f.setSubpixel(True)
         cv.save(); cv.translate(x,y); cv.scale(k,k)
-        rr=skia.RRect.MakeRectXY(skia.Rect(-pw/2,-h/2,pw/2,h/2),h/2,h/2); p=skia.Path(); p.addRRect(rr); K2._shadow(cv,p,al,3,6,10,0.45)
-        cv.drawRRect(rr,R.P(s.bg,al)); cv.drawRRect(rr,R.P((255,255,255),0.9*al,stroke=3))
-        cv.drawString(s.txt,-w/2,s.size*0.36,f,R.P(s.fg,al)); cv.restore()
+        from fc_constants import lean_map_labels
+        if lean_map_labels():
+            import fc_lean_label as LL
+            LL.draw_stroked_centered(cv, s.txt, 0, 0, f, s.fg, al=al)
+        else:
+            w=f.measureText(s.txt); h=s.size*1.45; pw=w+s.size*1.1
+            rr=skia.RRect.MakeRectXY(skia.Rect(-pw/2,-h/2,pw/2,h/2),h/2,h/2); p=skia.Path(); p.addRRect(rr); K2._shadow(cv,p,al,3,6,10,0.45)
+            cv.drawRRect(rr,R.P(s.bg,al)); cv.drawRRect(rr,R.P((255,255,255),0.9*al,stroke=3))
+            cv.drawString(s.txt,-w/2,s.size*0.36,f,R.P(s.fg,al))
+        cv.restore()
     def sfx(s): return [(s.t0,"popb",-28)]
 class BigNum(_Motion):
     """heavy white sans count-up (120-200 px), txt = str or fn(t)"""
@@ -115,16 +122,26 @@ class BigNum(_Motion):
     def __init__(s,t0,t1,txt,pos,size=180,col=(255,255,255),sub=None,**kw):
         mk={k:kw.pop(k) for k in list(kw) if k in("enter","exit","off","bob","rot","slide","into","peak","word","beat_end","role")}
         mk.setdefault("bob",0.0); mk.setdefault("rot",0.0); mk.setdefault("role","number"); mk.setdefault("enter","slam"); mk.setdefault("exit","fade")
-        super().__init__(t0,t1,**kw); s.txt=txt; s.pos=pos; s.size=size; s.col=col; s._mset(**mk)
+        super().__init__(t0,t1,**kw); s.txt=txt; s.pos=pos; s.size=size; s.col=col; s.sub=sub; s._mset(**mk)
     def draw(s,cv,view,t):
         e=s.env(view,t)
         if e is None: return
         x,y,k,al,_=e; txt=s.txt(t) if callable(s.txt) else s.txt
         f=skia.Font(K._tf("Roboto",900),s.size); f.setSubpixel(True); w=f.measureText(txt)
         cv.save(); cv.translate(x,y); cv.scale(k,k)
-        cv.drawString(txt,-w/2+3,s.size*0.36+6,f,R.P((0,0,0),0.55*al,blur=10))
-        pp=R.P((10,12,18),0.9*al,stroke=s.size*0.06); pp.setStrokeJoin(skia.Paint.kRound_Join); cv.drawString(txt,-w/2,s.size*0.36,f,pp)
-        cv.drawString(txt,-w/2,s.size*0.36,f,R.P(s.col,al)); cv.restore()
+        from fc_constants import lean_map_labels
+        import fc_lean_label as LL
+        if lean_map_labels():
+            LL.draw_stroked_centered(cv, txt, 0, 0, f, s.col, al=al)
+            if s.sub:
+                sub = s.sub(t) if callable(s.sub) else s.sub
+                f2 = skia.Font(K._tf("Roboto", 800), s.size * 0.38); f2.setSubpixel(True)
+                LL.draw_stroked_centered(cv, sub, 0, s.size * 0.55, f2, (255, 255, 255), al=al)
+        else:
+            cv.drawString(txt,-w/2+3,s.size*0.36+6,f,R.P((0,0,0),0.55*al,blur=10))
+            pp=R.P((10,12,18),0.9*al,stroke=s.size*0.06); pp.setStrokeJoin(skia.Paint.kRound_Join); cv.drawString(txt,-w/2,s.size*0.36,f,pp)
+            cv.drawString(txt,-w/2,s.size*0.36,f,R.P(s.col,al))
+        cv.restore()
 class NoSign(_Motion):
     z=27
     def __init__(s,t0,t1,pos,size=300,col=(232,30,40),sound="stamp",**kw):
@@ -310,7 +327,14 @@ class CountryLabel(_Motion):
                 cv.save(); cv.translate(xc,yo+s.cap*0.5); cv.rotate(rr); cv.scale(k,k)     # pivot at the letter's baseline centre
                 wc=s.ws[i]
                 if pas==0: cv.drawString(c,-wc/2+sd[0],sd[1],s.f,R.P((0,0,0),sd[3]*min(1,k),blur=sd[2]))
-                else: cv.drawString(c,-wc/2,0,s.f,R.P(s.col,min(1.0,k*1.5)))
+                elif pas==1:
+                    from fc_constants import lean_map_labels
+                    import fc_lean_label as LL
+                    if lean_map_labels():
+                        sw = LL.stroke_width(s.cap * k)
+                        pp = R.P((8, 10, 16), min(1.0, k * 1.5), stroke=sw); pp.setStrokeJoin(skia.Paint.kRound_Join)
+                        cv.drawString(c, -wc / 2, 0, s.f, pp)
+                    cv.drawString(c,-wc/2,0,s.f,R.P(s.col,min(1.0,k*1.5)))
                 cv.restore()
         cv.restore()
         if s.leader: s._draw_arrow(cv,x,y,view,t)

@@ -38,6 +38,27 @@ def test_layout_solver_safe_boxes():
     assert _intersects((0, 0, 25, 25), (20, 20, 30, 30))
 
 
+def test_lean2d_draw_pill_label_no_plate():
+    pytest.importorskip("skia")
+    from unittest.mock import MagicMock
+
+    from fc_constants import set_episode_label_style
+    import ggt_cinema_skills as CS
+
+    f = MagicMock()
+    f.measureText.return_value = 220.0
+    f.getSize.return_value = 40.0
+    cv_lean = MagicMock()
+    set_episode_label_style("lean_map")
+    CS.draw_pill_label(cv_lean, "INTERNATIONAL DATE LINE", 200, 100, f, border_col=(255, 214, 45), al=1.0)
+    cv_lean.drawRRect.assert_not_called()
+    cv_pill = MagicMock()
+    set_episode_label_style("ggt3d")
+    CS.draw_pill_label(cv_pill, "INTERNATIONAL DATE LINE", 200, 100, f, al=1.0)
+    assert cv_pill.drawRRect.called
+    set_episode_label_style("ggt3d")
+
+
 def test_lean2d_fx_off_skips_sea():
     from fc_lean_fx import actor_allowed
 

@@ -251,8 +251,26 @@ def draw_pill_label(cv, txt, cx, cy, fnt, text_col=(255, 255, 255), bg_col=(10, 
     clean_txt = clean_ascii_label(txt)
     if not clean_txt:
         return
+    from fc_constants import lean_map_labels
+    import fc_lean_label as LL
+
     tw = float(fnt.measureText(clean_txt))
     sz = float(fnt.getSize())
+    cy_clamped = float(cy)
+    if lean_map_labels():
+        fg = tuple(text_col)
+        if border_col and max(border_col) >= 200 and border_col[0] > border_col[2]:
+            fg = tuple(border_col) if sum(border_col) > sum(text_col) else fg
+        x0, y0, x1, y1 = LL.text_bounds_cx_cy(fnt, clean_txt, cx, cy_clamped)
+        _m_cv = cv.getTotalMatrix()
+        _inv_sc = 1080.0 / max(1.0, float(cv.getBaseLayerSize().width()))
+        _r_scr = _m_cv.mapRect(skia.Rect.MakeLTRB(x0, y0, x1, y1))
+        _sx0, _sy0, _sx1, _sy1 = float(_r_scr.left() * _inv_sc), float(_r_scr.top() * _inv_sc), float(_r_scr.right() * _inv_sc), float(_r_scr.bottom() * _inv_sc)
+        _QC_BOXES.append(("label:" + clean_txt, _sx0, _sy0, _sx1, _sy1))
+        if _QC_CUR_T is not None:
+            _QC_TIMED_BOXES.append((float(_QC_CUR_T), int(_QC_CUR_IDX), float(al), "label:" + clean_txt, _sx0, _sy0, _sx1, _sy1))
+        LL.draw_stroked_centered(cv, clean_txt, cx, cy_clamped, fnt, fg, al=al)
+        return
     pw = tw + 2.0 * pad_x
     ph = sz + 2.0 * pad_y
     _m_cv = cv.getTotalMatrix()

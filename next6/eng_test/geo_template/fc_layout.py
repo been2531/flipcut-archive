@@ -71,6 +71,13 @@ def _text_box(a, view, t, off=(0, 0)):
         x, y = _pos(a.pos, view, t)
         x += ox
         y += oy
+        try:
+            from fc_constants import lean_map_labels
+            if lean_map_labels():
+                import fc_lean_label as LL
+                return LL.text_bounds_country_label(a, x, y)
+        except Exception:
+            pass
         return (x - a.tw / 2 - 10, y - a.cap * 0.25, x + a.tw / 2 + 10, y + a.cap * 1.15)
     if n == "BigNum":
         from gt import _pos
@@ -85,7 +92,15 @@ def _text_box(a, view, t, off=(0, 0)):
             f = skia.Font(skia.Typeface(None), a.size)
         w = f.measureText(str(txt))
         h = a.size * 1.15
-        return (x - w / 2 - 8, y - h * 0.55, x + w / 2 + 8, y + h * 0.55)
+        pad = 8
+        try:
+            from fc_constants import lean_map_labels
+            if lean_map_labels():
+                import fc_lean_label as LL
+                pad = LL.stroke_width(a.size) + 10
+        except Exception:
+            pass
+        return (x - w / 2 - pad, y - h * 0.55 - pad * 0.5, x + w / 2 + pad, y + h * 0.55 + pad * 0.5)
     if isinstance(getattr(a, "label", None), dict) and a.label.get("text"):
         lab = a.label
         sz = lab.get("size", 38)
@@ -96,7 +111,15 @@ def _text_box(a, view, t, off=(0, 0)):
             f = skia.Font(skia.Typeface(None), sz)
         w = f.measureText(lab["text"])
         x, y = lab.get("x", W // 2), lab.get("y", H // 2)
-        return (x - w / 2 - 12, y - sz * 0.65, x + w / 2 + 12, y + sz * 0.55)
+        pad = 12
+        try:
+            from fc_constants import lean_map_labels
+            if lean_map_labels():
+                import fc_lean_label as LL
+                return LL.text_bounds_cx_cy(f, lab["text"], x, y)
+        except Exception:
+            pass
+        return (x - w / 2 - pad, y - sz * 0.65, x + w / 2 + pad, y + sz * 0.55)
     return None
 
 

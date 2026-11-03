@@ -54,8 +54,9 @@ def load(ep_file, spec_path=None):
     """build everything the old hand-written ep_ggt.py module exposed (ep, TL, TOT, SEGS, cam, A, THUMB, FOCUS, ...)."""
     HERE = os.path.dirname(os.path.abspath(ep_file))
     spec_path = spec_path or os.path.join(HERE, "episode.json")
-    from fc_constants import apply_style_defaults
+    from fc_constants import apply_style_defaults, set_episode_label_style
     S = apply_style_defaults(json.load(open(spec_path)))
+    set_episode_label_style(S.get("label_style", "ggt3d" if S.get("style") != "lean2d" else "lean_map"))
     import gt, ggt_kit as K, ggt_motion as GM, ggt_fx as FX, ggt_sprites as GS, ggt_cinema_skills as CS, icons_hf
     import fc_actors as FA, fc_geo as G
     import fc_cross_section, fc_before_after, fc_same_scale_compare, fc_dot_density, fc_election, fc_cartoon_faces

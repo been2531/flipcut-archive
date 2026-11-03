@@ -300,8 +300,17 @@ class DashMeasure(Actor):
             a=math.degrees(math.atan2(y1-y0,x1-x0)); a=a-180 if a>90 else (a+180 if a<-90 else a); la=al*clamp((k-0.6)/0.3)
             mx,my=x0+(x1-x0)*s.lu,y0+(y1-y0)*s.lu
             cv.save(); cv.translate(mx,my); cv.rotate(a)
-            M.label(cv,s.txt,0,-s.size*0.55,s.size,la,1.0,tf=_tf("Roboto",700),track=0.0)
-            if s.sub: M.label(cv,s.sub,0,s.size*0.55,s.size*0.62,la,1.0,tf=_tf("Roboto",600),track=0.0)
+            from fc_constants import lean_map_labels
+            if lean_map_labels():
+                import fc_lean_label as LL
+                f1 = skia.Font(_tf("Roboto", 700), s.size); f1.setSubpixel(True)
+                LL.draw_stroked_baseline(cv, s.txt, -f1.measureText(s.txt) / 2, -s.size * 0.55, f1, (255, 255, 255), al=la)
+                if s.sub:
+                    f2 = skia.Font(_tf("Roboto", 600), s.size * 0.62); f2.setSubpixel(True)
+                    LL.draw_stroked_baseline(cv, s.sub, -f2.measureText(s.sub) / 2, s.size * 0.55, f2, (255, 214, 45), al=la)
+            else:
+                M.label(cv,s.txt,0,-s.size*0.55,s.size,la,1.0,tf=_tf("Roboto",700),track=0.0)
+                if s.sub: M.label(cv,s.sub,0,s.size*0.55,s.size*0.62,la,1.0,tf=_tf("Roboto",600),track=0.0)
             cv.restore()
     def sfx(s): return [(s.t0,"whoosh",-30)]
 class OpenRing(Actor):
