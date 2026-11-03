@@ -1,0 +1,12 @@
+{
+ "why": "2026 election night context: the 2022 midterm map. Hook = the same House number (222) won control for opposite parties in 2020 and 2022.",
+ "lines": [
+  {"k": "L01", "text": "{HOUSE_R} seats won the House twice in a row, for two different parties.", "scene": "hook"},
+  {"k": "L02", "text": "In [[2020|twenty twenty]], Democrats won the House with {HOUSE_2020_D} seats.", "scene": "house_prev"},
+  {"k": "L03", "text": "In the [[2022|twenty twenty-two]] midterms, Republicans flipped it with exactly {HOUSE_R}. Just {HOUSE_MARGIN} more than the {HOUSE_MAJ} needed.", "scene": "house_now"},
+  {"k": "L04", "text": "The Senate map barely moved. {SENATE_UP} seats were on the ballot, and only {N_FLIPS} changed parties.", "scene": "senate_map"},
+  {"k": "L05", "text": "{FLIP_NAMES}, from {FLIP_FROM} to {FLIP_TO}.", "scene": "flip", "when": "N_FLIPS == 1"},
+  {"k": "L06", "text": "That gave Democrats {SENATE_D} seats, counting independents, to {SENATE_R}.", "scene": "senate_total"},
+  {"k": "L07", "text": "And in [[2026|twenty twenty-six]], all {NEXT_HOUSE_UP} House seats and {NEXT_SENATE_UP} Senate seats are up again. Will the map flip?", "scene": "next"}
+ ]
+}

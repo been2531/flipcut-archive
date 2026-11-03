@@ -1,0 +1,22 @@
+{
+ "slug": "midterm-2022-map",
+ "year": 2022,
+ "results_csv": "data/results_2022.csv",
+ "template": "script_2022.json",
+ "example": false,
+ "house_total": 435,
+ "house_majority": 218,
+ "senate_before": {"D": 48, "I": 2, "R": 50},
+ "independents_caucus_with": "D",
+ "facts": {
+  "HOUSE_2020_D": {"value": 222, "source": "Clerk of the House, Statistics of the Congressional Election of Nov 8, 2022 - party division table, 117th Congress (2021-2023): House Democrats 222"},
+  "NEXT_HOUSE_UP": {"value": 435, "source": "U.S. Constitution Art. I s.2 (two-year terms); Clerk of the House: 435 Representatives"},
+  "NEXT_SENATE_UP": {"value": 35, "source": "senate.gov Senators list (accessed 2026-11-03): 33 Class II senators (terms expire 2027) + special elections for the Ohio (Husted) and Florida (Moody) seats"}
+ },
+ "expect": {
+  "HOUSE_R": 222, "HOUSE_D": 213, "SENATE_UP": 35, "SENATE_D": 51, "SENATE_R": 49, "N_FLIPS": 1,
+  "_why": "cross-check vs Clerk 2022 party table (118th: House D 213 / R 222; Senate D 49, R 49, other 2) and senate.gov party division (117th start 48 D / 50 R / 2 I; 118th start 48 D / 49 R / 3 I)"
+ },
+ "tts_speed": 0.95,
+ "length": {"min": 30, "max": 45}
+}

@@ -1,0 +1,16 @@
+{
+ "slug": "midterm-2026-results",
+ "year": 2026,
+ "results_csv": "data/results_2026.csv",
+ "template": "script_2026.json",
+ "out_dir": "../midterm-2026-results",
+ "example": false,
+ "house_total": 435,
+ "house_majority": 218,
+ "senate_before": {"R": 53, "D": 45, "I": 2},
+ "independents_caucus_with": "D",
+ "facts": {},
+ "expect": {"SENATE_UP": 35, "_why": "senate.gov 2026-11-03: 33 Class II + OH/FL specials; before = 53 R / 45 D / 2 I. Fill HOUSE/SENATE expectations from the 2nd source before final."},
+ "tts_speed": 0.95,
+ "length": {"min": 30, "max": 45}
+}

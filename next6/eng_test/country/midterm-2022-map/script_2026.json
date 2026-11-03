@@ -1,0 +1,16 @@
+{
+ "why": "2026 results. Works for any outcome: 'when' picks the honest variant (called / still counting, 0 / 1 / many flips). Only called races count.",
+ "lines": [
+  {"k": "L01", "text": "This is the [[2026|twenty twenty-six]] midterm map, and it decides who controls Congress.", "scene": "hook"},
+  {"k": "L02", "text": "In the House, {HOUSE_LEAD_NAME} won {HOUSE_LEAD_N} seats, {HOUSE_MARGIN} more than the {HOUSE_MAJ} needed.", "scene": "house_now", "when": "HOUSE_CTRL != ''"},
+  {"k": "L02", "text": "In the House, {HOUSE_LEAD_NAME} lead {HOUSE_LEAD_N} to {HOUSE_TRAIL_N}, with {HOUSE_UNCALLED} races still uncalled.", "scene": "house_now", "when": "HOUSE_CTRL == ''"},
+  {"k": "L03", "text": "In the Senate, {SENATE_UP} seats were on the ballot, and not a single one changed parties.", "scene": "senate_map", "when": "N_FLIPS == 0"},
+  {"k": "L03", "text": "In the Senate, {SENATE_UP} seats were on the ballot, and only {N_FLIPS} changed parties.", "scene": "senate_map", "when": "N_FLIPS == 1"},
+  {"k": "L03", "text": "In the Senate, {SENATE_UP} seats were on the ballot, and {N_FLIPS} changed parties.", "scene": "senate_map", "when": "N_FLIPS >= 2"},
+  {"k": "L04", "text": "{FLIP_NAMES}, from {FLIP_FROM} to {FLIP_TO}.", "scene": "flip", "when": "N_FLIPS == 1"},
+  {"k": "L04", "text": "{FLIP_NAMES}.", "scene": "flip", "when": "N_FLIPS >= 2"},
+  {"k": "L05", "text": "That puts the Senate at {SENATE_R} Republicans to {SENATE_D} Democrats, counting independents.", "scene": "senate_total", "when": "SENATE_UNCALLED == 0"},
+  {"k": "L05", "text": "With {SENATE_UNCALLED} races still uncalled, the Senate stands at {SENATE_R} Republicans to {SENATE_D} Democrats, counting independents.", "scene": "senate_total", "when": "SENATE_UNCALLED > 0"},
+  {"k": "L06", "text": "Follow for the final map.", "scene": "next"}
+ ]
+}

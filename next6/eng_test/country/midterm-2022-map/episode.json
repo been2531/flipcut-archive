@@ -1,0 +1,490 @@
+{
+ "slug": "midterm-2022-map",
+ "year": 2022,
+ "example": false,
+ "tts_speed": 0.95,
+ "length": {
+  "min": 30,
+  "max": 45
+ },
+ "captions": {
+  "L01": [
+   [
+    "222",
+    3
+   ],
+   [
+    "seats",
+    1
+   ],
+   [
+    "won",
+    1
+   ],
+   [
+    "the",
+    1
+   ],
+   [
+    "House",
+    1
+   ],
+   [
+    "twice",
+    1
+   ],
+   [
+    "in",
+    1
+   ],
+   [
+    "a",
+    1
+   ],
+   [
+    "row,",
+    1
+   ],
+   [
+    "for",
+    1
+   ],
+   [
+    "two",
+    1
+   ],
+   [
+    "different",
+    1
+   ],
+   [
+    "parties.",
+    1
+   ]
+  ],
+  "L02": [
+   [
+    "In",
+    1
+   ],
+   [
+    "2020,",
+    2
+   ],
+   [
+    "Democrats",
+    1
+   ],
+   [
+    "won",
+    1
+   ],
+   [
+    "the",
+    1
+   ],
+   [
+    "House",
+    1
+   ],
+   [
+    "with",
+    1
+   ],
+   [
+    "222",
+    3
+   ],
+   [
+    "seats.",
+    1
+   ]
+  ],
+  "L03": [
+   [
+    "In",
+    1
+   ],
+   [
+    "the",
+    1
+   ],
+   [
+    "2022",
+    2
+   ],
+   [
+    "midterms,",
+    1
+   ],
+   [
+    "Republicans",
+    1
+   ],
+   [
+    "flipped",
+    1
+   ],
+   [
+    "it",
+    1
+   ],
+   [
+    "with",
+    1
+   ],
+   [
+    "exactly",
+    1
+   ],
+   [
+    "222.",
+    3
+   ],
+   [
+    "Just",
+    1
+   ],
+   [
+    "4",
+    1
+   ],
+   [
+    "more",
+    1
+   ],
+   [
+    "than",
+    1
+   ],
+   [
+    "the",
+    1
+   ],
+   [
+    "218",
+    3
+   ],
+   [
+    "needed.",
+    1
+   ]
+  ],
+  "L04": [
+   [
+    "The",
+    1
+   ],
+   [
+    "Senate",
+    1
+   ],
+   [
+    "map",
+    1
+   ],
+   [
+    "barely",
+    1
+   ],
+   [
+    "moved.",
+    1
+   ],
+   [
+    "35",
+    1
+   ],
+   [
+    "seats",
+    1
+   ],
+   [
+    "were",
+    1
+   ],
+   [
+    "on",
+    1
+   ],
+   [
+    "the",
+    1
+   ],
+   [
+    "ballot,",
+    1
+   ],
+   [
+    "and",
+    1
+   ],
+   [
+    "only",
+    1
+   ],
+   [
+    "1",
+    1
+   ],
+   [
+    "changed",
+    1
+   ],
+   [
+    "parties.",
+    1
+   ]
+  ],
+  "L05": [
+   [
+    "Pennsylvania,",
+    1
+   ],
+   [
+    "from",
+    1
+   ],
+   [
+    "Republican",
+    1
+   ],
+   [
+    "to",
+    1
+   ],
+   [
+    "Democrat.",
+    1
+   ]
+  ],
+  "L06": [
+   [
+    "That",
+    1
+   ],
+   [
+    "gave",
+    1
+   ],
+   [
+    "Democrats",
+    1
+   ],
+   [
+    "51",
+    1
+   ],
+   [
+    "seats,",
+    1
+   ],
+   [
+    "counting",
+    1
+   ],
+   [
+    "independents,",
+    1
+   ],
+   [
+    "to",
+    1
+   ],
+   [
+    "49.",
+    1
+   ]
+  ],
+  "L07": [
+   [
+    "And",
+    1
+   ],
+   [
+    "in",
+    1
+   ],
+   [
+    "2026,",
+    2
+   ],
+   [
+    "all",
+    1
+   ],
+   [
+    "435",
+    3
+   ],
+   [
+    "House",
+    1
+   ],
+   [
+    "seats",
+    1
+   ],
+   [
+    "and",
+    1
+   ],
+   [
+    "35",
+    1
+   ],
+   [
+    "Senate",
+    1
+   ],
+   [
+    "seats",
+    1
+   ],
+   [
+    "are",
+    1
+   ],
+   [
+    "up",
+    1
+   ],
+   [
+    "again.",
+    1
+   ],
+   [
+    "Will",
+    1
+   ],
+   [
+    "the",
+    1
+   ],
+   [
+    "map",
+    1
+   ],
+   [
+    "flip?",
+    1
+   ]
+  ]
+ },
+ "scenes": {
+  "L01": "hook",
+  "L02": "house_prev",
+  "L03": "house_now",
+  "L04": "senate_map",
+  "L05": "flip",
+  "L06": "senate_total",
+  "L07": "next"
+ },
+ "slots": {
+  "HOUSE_D": 213,
+  "HOUSE_R": 222,
+  "HOUSE_I": 0,
+  "HOUSE_CALLED": 435,
+  "HOUSE_UNCALLED": 0,
+  "HOUSE_MAJ": 218,
+  "HOUSE_LEAD": "R",
+  "HOUSE_CTRL": "R",
+  "HOUSE_MARGIN": 4,
+  "HOUSE_TOTAL": 435,
+  "HOUSE_LEAD_N": 222,
+  "HOUSE_TRAIL_N": 213,
+  "HOUSE_LEAD_NAME": "Republicans",
+  "HOUSE_NEED": 0,
+  "SENATE_UP": 35,
+  "SENATE_CALLED": 35,
+  "SENATE_UNCALLED": 0,
+  "SENATE_D": 51,
+  "SENATE_R": 49,
+  "N_FLIPS": 1,
+  "FLIPS": [
+   "PA"
+  ],
+  "FLIP_STATES": [
+   "PA"
+  ],
+  "FLIP_NAMES": "Pennsylvania",
+  "FLIP_FROM": "Republican",
+  "FLIP_TO": "Democrat",
+  "HOUSE_2020_D": 222,
+  "NEXT_HOUSE_UP": 435,
+  "NEXT_SENATE_UP": 35,
+  "STATE_FILL": {
+   "AL": "R",
+   "AK": "R",
+   "AZ": "D",
+   "AR": "R",
+   "CA": "D",
+   "CO": "D",
+   "CT": "D",
+   "FL": "R",
+   "GA": "D",
+   "HI": "D",
+   "ID": "R",
+   "IL": "D",
+   "IN": "R",
+   "IA": "R",
+   "KS": "R",
+   "KY": "R",
+   "LA": "R",
+   "MD": "D",
+   "MO": "R",
+   "NV": "D",
+   "NH": "D",
+   "NY": "D",
+   "NC": "R",
+   "ND": "R",
+   "OH": "R",
+   "OK": "R",
+   "OR": "D",
+   "PA": "D",
+   "SC": "R",
+   "SD": "R",
+   "UT": "R",
+   "VT": "D",
+   "WA": "D",
+   "WI": "R"
+  },
+  "STATE_PREV": {
+   "AL": "R",
+   "AK": "R",
+   "AZ": "D",
+   "AR": "R",
+   "CA": "D",
+   "CO": "D",
+   "CT": "D",
+   "FL": "R",
+   "GA": "D",
+   "HI": "D",
+   "ID": "R",
+   "IL": "D",
+   "IN": "R",
+   "IA": "R",
+   "KS": "R",
+   "KY": "R",
+   "LA": "R",
+   "MD": "D",
+   "MO": "R",
+   "NV": "D",
+   "NH": "D",
+   "NY": "D",
+   "NC": "R",
+   "ND": "R",
+   "OH": "R",
+   "OK": "R",
+   "OR": "D",
+   "PA": "R",
+   "SC": "R",
+   "SD": "R",
+   "UT": "R",
+   "VT": "D",
+   "WA": "D",
+   "WI": "R"
+  }
+ },
+ "house_total": 435
+}
