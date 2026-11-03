@@ -98,5 +98,16 @@ python3 repos/flipcut-archive-routinizer/routinizer/flipcut_publish_gate.py --ch
 python3 repos/flipcut-archive-routinizer/routinizer/flipcut_publish_gate.py --once --dry-run
 nohup nice -n 10 python3 -u repos/flipcut-archive-routinizer/routinizer/flipcut_publish_gate.py --interval 180 >> logs/flipcut_publish_gate.log 2>&1 &
 ```
-Caveats: other per-batch uploaders (`eng_test/country/upload/upload_*.py`, `remake/upload_*.py`) still set publishAt at
-upload and are NOT gated yet; a thumb that equals the video's own opening frame can't be told apart from an auto frame.
+Gated uploaders (2026-11-03; originals kept as `<name>.bak_20261103_pregate`): `country/midterm-2022-map/upload_scheduled.py`,
+`country/upload/upload_{country,kix,naro,naro2,saemangeum,batch3,batch4,one_v14}.py`, `country/upload/replace_{batch4_v13_8,batch4_v14,upload}.py`,
+`remake/upload_remake.py`, `eng_test/upload_ab.py`; helpers `country/upload/post_verify.py`, `country/upload/retire_old.py`.
+Each: upload body via `pq.gate_body(body)` (private, no publishAt) -> `pq.register_safe(id, meta, m, publishAt=PUB, thumb=TH)`
+-> upload.json gets `publish_gate`, `intended_publishAt`, `privacyStatus: private` (its `publishAt` key keeps the INTENDED time
+because resume/verify code reads it) -> later status PUTs use `pq.post_upload_status(st2, V)` (pending: private/no publishAt;
+already flipped by the gate: keep the gate's result; not in queue = pre-gate video: unchanged) -> "publishAt == PUB" verify
+checks also accept "in gate queue and no publishAt". Their old `thumbnails.set` blocks are disabled (`if False:`).
+Not edited: `set_thumb.py` (a thumbnails.set-only tool: do not run it), `remake/upload_queue.py` / `queue_v1_stopped.py`
+(wrappers that call `upload_remake.py`, they never upload or schedule), `geo_template/` (off limits).
+
+Caveats: a thumb that equals the video's own opening frame can't be told apart from an auto frame; remake episodes have no
+`thumb/*.jpg`, so the gate can never confirm them (-> thumb_needed) until a thumb file is put in `<ep>/thumb/`.

@@ -8,6 +8,8 @@ Upload scripts call (stdlib only, no secrets):
     body["status"] = pq.private_status(body["status"])          # strips publishAt, forces private
     ... upload ...
     pq.register(video_id, meta_path, meta)                       # intended privacy/publishAt + thumb path
+  (or pq.register_safe(..., publishAt=PUB, thumb=TH): never raises; alerts gate_register_failed instead)
+  Later status PUTs in the same script: {"id": V, "status": pq.post_upload_status(st2, V)}
 
 Manual / repair CLI:
     fc_publish_queue.py add <videoId> <meta.json>      # register an already-uploaded private video
@@ -30,6 +32,8 @@ import rz_common as rz  # noqa: E402
 QDIR = os.path.join(rz.ROOT, "flipcut")
 QUEUE = os.environ.get("FC_PUBLISH_QUEUE", os.path.join(QDIR, "publish_queue.json"))
 LOCK = os.path.join(rz.ROOT, "locks", "publish_queue.write.lock")
+NEVER_QUEUE = {"hoxrMGGBlhs"}  # already public with its thumbnail (2026-11-03)
+FLIPPED = ("scheduled", "published", "done_external", "flip_uncertain")
 
 
 def private_status(status):
@@ -37,6 +41,34 @@ def private_status(status):
     s = dict(status)
     s.pop("publishAt", None)
     s["privacyStatus"] = "private"
+    return s
+
+
+def gate_body(body):
+    """In-place: force the upload body's status private with no publishAt. Returns body (for json.dumps(pq.gate_body(body)))."""
+    body["status"] = private_status(body.get("status", {}))
+    return body
+
+
+def in_queue(video_id):
+    return video_id in load()["items"]
+
+
+def post_upload_status(status, video_id):
+    """Status body for a later videos.update(status) in an uploader (synthetic flag fix, verify step, post_verify.py):
+    - video not in the gate queue (uploaded before the gate existed) -> unchanged (legacy behaviour)
+    - in the queue, not yet flipped by the gate                      -> private, no publishAt
+    - already flipped by the gate                                    -> keep what the gate set (never undo it)"""
+    it = load()["items"].get(video_id)
+    if not it:
+        return status
+    s = private_status(status)
+    if it.get("state") in FLIPPED:
+        tgt = it.get("verified") or it.get("claim_target") or it.get("external_status") or {}
+        if tgt.get("privacyStatus"):
+            s["privacyStatus"] = tgt["privacyStatus"]
+        if tgt.get("publishAt"):
+            s["publishAt"] = tgt["publishAt"]
     return s
 
 
@@ -80,13 +112,16 @@ def _thumb_path(meta_path, meta):
     return t
 
 
-def register(video_id, meta_path, meta=None, uploaded_status=None):
-    """Add an uploaded (private) video to the publish queue. Idempotent: re-registering keeps progress."""
+def register(video_id, meta_path, meta=None, uploaded_status=None, publishAt=None, privacy=None, thumb=None):
+    """Add an uploaded (private) video to the publish queue. Idempotent: re-registering keeps progress.
+    publishAt / privacy / thumb override meta.json (scripts whose schedule comes from argv or a constant)."""
+    if video_id in NEVER_QUEUE:
+        return None
     meta = meta if meta is not None else json.load(open(meta_path, encoding="utf-8"))
-    pa = meta.get("publishAt")
-    intended = "private+publishAt" if pa else meta.get("privacyStatus", "private")
+    pa = publishAt or meta.get("publishAt")
+    intended = "private+publishAt" if pa else (privacy or meta.get("privacyStatus", "private"))
     assert intended in ("private+publishAt", "public", "unlisted", "private"), f"bad privacyStatus {intended}"
-    thumb = _thumb_path(meta_path, meta)
+    thumb = thumb if thumb and os.path.exists(thumb) else _thumb_path(meta_path, meta)
     with Locked() as q:
         cur = q["items"].get(video_id)
         if cur:
@@ -98,6 +133,27 @@ def register(video_id, meta_path, meta=None, uploaded_status=None):
             uploaded_status=uploaded_status, registered_at=rz.iso(), state="pending",
             studio_edit=f"https://studio.youtube.com/video/{video_id}/edit")
     return it
+
+
+def register_safe(video_id, meta_path, meta=None, **kw):
+    """register() that never raises (an uploader must still write its upload.json); on failure it appends a
+    gate_register_failed alert so the AI registers it by hand: fc_publish_queue.py add <id> <meta.json>."""
+    try:
+        it = register(video_id, meta_path, meta, **kw)
+        print("publish gate: registered", video_id, "(private until the thumbnail is confirmed) ->", QUEUE, flush=True)
+        return it
+    except Exception as e:  # noqa: BLE001
+        print("PUBLISH GATE REGISTER FAILED", video_id, type(e).__name__, str(e)[:200], flush=True)
+        try:
+            with open(rz.ALERTS, "a", encoding="utf-8") as f:
+                f.write(json.dumps(dict(at=rz.iso(), watcher="fc_publish_queue", kind="gate_register_failed", key=video_id,
+                                        severity="error", dry_run=False, meta=meta_path,
+                                        message=f"{type(e).__name__}: {str(e)[:200]}; video is PRIVATE and not in the "
+                                                f"publish queue. Run: fc_publish_queue.py add {video_id} {meta_path}"),
+                                   ensure_ascii=False) + "\n")
+        except OSError:
+            pass
+        return None
 
 
 def main():
