@@ -1,0 +1,22 @@
+{
+  "slug": "demo-election-2026",
+  "cartoon_faces": false,
+  "election": {
+    "cross_check": ["results_primary.csv", "results_crosscheck.csv"]
+  },
+  "tlk": { "L01": [0.0, 5.0, "As results come in, only called races get color on the map."] },
+  "camera": { "start": "U0", "views": { "U0": [-98.0, 39.0, 4500.0] }, "segs": [[0.0, 5.0, [-98.0, 39.0, 4500.0], "drift"]] },
+  "layers": [["s2y16", 0, 999, 0.02]],
+  "caps": {},
+  "episode": { "music": { "file": "loop75-b.wav", "db": -18 }, "auto_sfx": true, "build_dir": "build_ggt" },
+  "actors": [{
+    "type": "ElectionMapFX",
+    "t0": 0.0,
+    "t1": 5.0,
+    "kw": {
+      "results": "results_primary.csv",
+      "as_of": "As of Nov 4, 8:00 PM ET",
+      "flips": ["FL"]
+    }
+  }]
+}

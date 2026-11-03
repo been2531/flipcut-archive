@@ -1280,6 +1280,29 @@ try:
     for _m in _sl_f: fail("ship-label-overlap", _m)
     print("CAPTION-OCCLUSION", len(_co_rows), "MIXED-SCALE", len(_ms_rows), "DUP-MARKER", len(_dm_rows), "SHIP-LABEL", len(_sl_rows))
 except ImportError: pass
+# ---------------------------------------------------------------- [cartoon-faces] country face overlays only when episode.json cartoon_faces: true (no Polandball / third-party)
+_spec_pf = getattr(E, "SPEC", None) or {}
+_face_acts = [a for a in A if cls(a) == "CartoonCountryFaceFX"]
+if _face_acts and not _spec_pf.get("cartoon_faces"):
+    fail("quality", f"[cartoon-faces] {len(_face_acts)} CartoonCountryFaceFX actor(s) but cartoon_faces is not true in episode.json")
+R["cartoon_faces"] = dict(enabled=bool(_spec_pf.get("cartoon_faces")), actors=len(_face_acts))
+# ---------------------------------------------------------------- [election-cross-check] dual CSV sources must match on called races
+if _spec_pf.get("election"):
+    import fc_election_data as _EL
+    _ec_ok, _ec_msgs = _EL.gate_cross_check(_spec_pf, release="--release" in OPT)
+    R["election_cross_check"] = dict(ok=_ec_ok, messages=_ec_msgs[:12])
+    if not _ec_ok:
+        fail("election", f"[election-cross-check] results CSV mismatch: {_ec_msgs[:6]}")
+# ---------------------------------------------------------------- [football-safe] football-tagged episodes: no club/FIFA logos, trophies, player photos, broadcast frames
+try:
+    import fc_football_safe as _FB
+    _fb_ok, _fb_msgs = _FB.audit(_spec_pf, _src_txt)
+    R["football_safe"] = dict(ok=_fb_ok, messages=_fb_msgs)
+    if not _fb_ok:
+        for _m in _fb_msgs: fail("football-safe", f"[football-safe] {_m}")
+except Exception as _fbe:
+    if _spec_pf.get("tags") and "football" in [str(t).lower() for t in (_spec_pf.get("tags") or [])]:
+        fail("football-safe", f"[football-safe] gate error: {_fbe}")
 # ---------------------------------------------------------------- [licence] asset / tile / BGM manifest gate (release + draft)
 try:
     import fc_licence as _LIC
