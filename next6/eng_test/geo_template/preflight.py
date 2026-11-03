@@ -114,7 +114,7 @@ for i_,a in enumerate(_GR):
         if ov_>0.5 and ends<8.0 and _dk(pa[0],pa[-1])>5: fail("layout",f"two routes share both ends and are visible together {ov_:.1f} s ({max(a.t0,b.t0):.1f} s): closed-loop shape - fade the old one first (lesson d)")
 # ---------------------------------------------------------------- camera
 cam=E.cam; fps=30.0; ts=np.arange(0,TOT,1/fps); V=np.array([cam.view(t) for t in ts]); ls=np.log(V[:,2])
-zv=np.gradient(ls,1/fps); pv=np.hypot(np.gradient(V[:,0],1/fps),np.gradient(V[:,1],1/fps))*V[:,2]/W
+zv=np.gradient(ls,1/fps); pv=np.hypot(np.gradient(np.unwrap(V[:,0]),1/fps),np.gradient(V[:,1],1/fps))*V[:,2]/W   # (2026-11-03) unwrap: an antimeridian crossing is not a 2*pi pan snap
 st=(np.abs(zv)<0.08)&(pv<0.04); run=best=0; bt=0   # ~2.7x the optical camstats thresholds (calibrated on NL t4: optical read 1.8 s where 0.06 saw 1.15 s)
 for i,x in enumerate(st):
     run=run+1 if x else 0
@@ -222,12 +222,24 @@ if km.min()<1.0: fail("camera",f"closest {km.min():.2f} km (< 1 km)")
 CAM_ZV, CAM_PV, CAM_ZA, CAM_PA, CAM_MOVE_MIN, CAM_RAMP_MIN, CAM_GAP = 2.6, 1.5, 7.0, 4.0, 1.3, 1.2, 2.5
 _za = np.gradient(zv, 1/fps); _pa = np.gradient(pv, 1/fps)
 _k3 = np.ones(5) / 5.0; _za = np.convolve(_za, _k3, "same"); _pa = np.convolve(_pa, _k3, "same")   # 1/6 s box: ignore 1-frame numeric spikes
+# (2026-11-03, user "shorten the globe hops to ~3-4 s") opt-in per episode: spec "camera_limits": {"arc": {zoom_v, pan_v, zoom_a, pan_a}, "why": ...}
+#   relaxes the limits ONLY inside arc/arc2 globe-hop segments (+-0.2 s); drifts, zoom moves and holds keep the t686u limits.
+_cl = ((getattr(E, "SPEC", None) or {}).get("camera_limits") or {}).get("arc")
+if _cl:
+    _arcm = np.zeros(len(ts), bool)
+    for _g in getattr(cam, "S", []) or getattr(getattr(E, "ep", None), "camk", None).S:
+        if _g.get("kind") == "arc": _arcm |= (ts >= _g["ta"] - 0.2) & (ts <= _g["tb"] + 0.2)
+    _sc = lambda lim, key: np.where(_arcm, float(_cl.get(key, lim)) / lim, 1.0)
+    zv_n, pv_n = zv / _sc(CAM_ZV, "zoom_v"), pv / _sc(CAM_PV, "pan_v"); _za_n, _pa_n = _za / _sc(CAM_ZA, "zoom_a"), _pa / _sc(CAM_PA, "pan_a")
+    R["camera_limits_arc"] = dict(_cl, frames=int(_arcm.sum()), raw_max=dict(zoom_v=round(float(np.abs(zv[_arcm]).max()), 2), pan_v=round(float(pv[_arcm].max()), 2)))
+    _zv_raw, _pv_raw = zv, pv; zv, pv, _za, _pa = zv_n, pv_n, _za_n, _pa_n   # normalised to the standard limits for the camera-smooth checks only
 _cs = dict(max_zoom_v=round(float(np.abs(zv).max()), 2), max_pan_v=round(float(pv.max()), 2), max_zoom_a=round(float(np.abs(_za[3:-3]).max()), 2), max_pan_a=round(float(np.abs(_pa[3:-3]).max()), 2))
 _cfails = []
 if _cs["max_zoom_v"] > CAM_ZV: _cfails.append(f"zoom {_cs['max_zoom_v']}/s @ {ts[int(np.abs(zv).argmax())]:.1f}s (> {CAM_ZV})")
 if _cs["max_pan_v"] > CAM_PV: _cfails.append(f"pan {_cs['max_pan_v']} W/s @ {ts[int(pv.argmax())]:.1f}s (> {CAM_PV})")
 if _cs["max_zoom_a"] > CAM_ZA: _cfails.append(f"zoom snap {_cs['max_zoom_a']}/s^2 @ {ts[3+int(np.abs(_za[3:-3]).argmax())]:.1f}s (> {CAM_ZA})")
 if _cs["max_pan_a"] > CAM_PA: _cfails.append(f"pan snap {_cs['max_pan_a']} W/s^2 @ {ts[3+int(np.abs(_pa[3:-3]).argmax())]:.1f}s (> {CAM_PA})")
+if _cl: zv, pv = _zv_raw, _pv_raw   # later gates (labels in fast pans, payoff settle) use the real camera speed
 _mv = [g for g in getattr(cam, "S", []) if g["kind"] == "move"]
 for g in _mv:
     if g["tb"] - g["ta"] < CAM_MOVE_MIN - 1e-6: _cfails.append(f"move {g['ta']:.2f}-{g['tb']:.2f}s lasts {g['tb']-g['ta']:.2f}s (< {CAM_MOVE_MIN})")
@@ -282,6 +294,29 @@ if _bal_fails:
     fail("camera",f"cross-region transition does not zoom out wide enough: {_bal_fails} (lesson af)")
 if _part_edges and _cok!="ALL":
     fail("camera",f"{len(_part_edges)} frames show a visible rectangular plate edge inside the 9:16 viewport, e.g. {_part_edges[:4]} (lesson ad)")
+# (2026-11-03) [land-seam] Sentinel-2 swath/mosaic seams on land (lesson 2026-10-21 pass 10/11, user 2026-11-03 "already solved"):
+#   the fix is mapr3.preclean land_src=bmng (z<=land_zmax) + land_hz_m (z>land_zmax); it needs maps3/<layer>_bmng.jpg on the exact grid,
+#   otherwise it is SILENTLY skipped.  FAIL when the grade preclean lacks the fix, when a layer's _bmng.jpg is missing/stale/wrong size,
+#   or when a raw layer scores >= deseam.BAND_FAIL and no fix covers its zoom.
+try:
+    sys.path.insert(0,"/workspace/next6/eng_test/maps3"); import deseam as _DS
+    _pcl=dict(getattr(M,"PRECLEAN",None) or {}); R["land_seam"]={}
+    for name,s0,s1,_ in E.LAYERS:
+        try: _jz=json.load(open(f"/workspace/next6/eng_test/maps3/{name}.json"))
+        except Exception: continue
+        _z=int(_jz.get("z",0)); _src=str(_jz.get("src") or "")
+        if name=="world4" or "s2" not in _src and "usgs" not in _src: continue     # BMNG/NASA bases are seam-free
+        _ok=_DS.bmng_ok(name); _raw=(_jz.get("deseam") or {}).get("raw_band")
+        if _raw is None and _ok:
+            try: _raw=_DS.band_score(name)["band"]
+            except Exception: _raw=None
+        _cov=(_pcl.get("land_src")=="bmng") and (_z<=_pcl.get("land_zmax",9) or bool(_pcl.get("land_hz_m")))
+        R["land_seam"][name]=dict(z=_z,bmng_ok=_ok,raw_band=_raw,fix_active=bool(_cov and _ok))
+        if _pcl.get("land_src")!="bmng": fail("map",f"[land-seam] grade preclean has no land_src=bmng: S2 swath seams on {name} are not fixed (lesson 2026-10-21)")
+        elif not _ok: fail("map",f"[land-seam] {name}_bmng.jpg missing/stale/wrong size: the de-seam is silently skipped - run maps3/deseam.py {name}")
+        elif _raw is not None and _raw>=_DS.BAND_FAIL and not _cov: fail("map",f"[land-seam] {name} (z{_z}) raw swath-band score {_raw} >= {_DS.BAND_FAIL} and no fix covers z{_z} (set land_hz_m)")
+except Exception as _e:
+    fail("map",f"[land-seam] gate error: {type(_e).__name__}: {_e}")
 # (r) cloud patches over land in wide-shot layers (lesson r, Kansai 2026-10-22): S2 cloud remnants read as white smears at phone size.
 #     z<=12 layers with > 1.5 % bright low-saturation blobs fail; fix with `decloud.py <layer>` or declare CLOUD_OK={layer: reason} (e.g. real snow/glacier).
 import cloud_qc as _CQ
