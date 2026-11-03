@@ -1,0 +1,23 @@
+{
+  "about": "FlipCut background music (synthesized in-repo; no third-party samples).",
+  "files": {
+    "loop75-a.wav": {
+      "generator": "next6/bgm/make_bgm.py preset a",
+      "license": "Public domain (FlipCut original synthesis)",
+      "commercial_ok": true,
+      "credit_line": null
+    },
+    "loop75-b.wav": {
+      "generator": "next6/bgm/make_bgm.py preset b",
+      "license": "Public domain (FlipCut original synthesis)",
+      "commercial_ok": true,
+      "credit_line": null
+    },
+    "loop75-c.wav": {
+      "generator": "next6/bgm/make_bgm.py preset c",
+      "license": "Public domain (FlipCut original synthesis)",
+      "commercial_ok": true,
+      "credit_line": null
+    }
+  }
+}

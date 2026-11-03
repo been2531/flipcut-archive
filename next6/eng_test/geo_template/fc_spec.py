@@ -71,8 +71,10 @@ def load(ep_file, spec_path=None):
     named = {}
     for k, p in S.get("points", {}).items(): named[k] = tuple(p)
     for k, r in S.get("rings", {}).items(): named[k] = G.iso_rings(r["iso"], r.get("lon"), r.get("lat"))
+    import fc_searoute as SR
+    SR.register_named(named, S)
     for k, sp in S.get("splines", {}).items():
-        pts = [named[p[1:]] if isinstance(p, str) else tuple(p) for p in sp["pts"]]
+        pts = [named[p[1:]] if isinstance(p, str) and p.startswith("@") else tuple(p) for p in sp["pts"]]
         named[k] = G.catmull(pts, n_seg=sp.get("n_seg", 8))
     R = resolver(named, T)
     # ---- camera

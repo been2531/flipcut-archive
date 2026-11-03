@@ -87,13 +87,23 @@ def meta(ns):
         S = ns.get("SPEC") or {}; T = ns.get("THUMB") or {}
         title = (T.get("why") or slug).split("title:", 1)[-1].strip()
         lines = json.load(open(os.path.join(ns["HERE"], "lines.json")))
-        m = dict(title=title[:95], description=" ".join(lines.values()) + "\n\nNarration: AI voice. Map imagery: NASA Blue Marble, Sentinel-2 cloudless, Esri World Imagery.\n\n#shorts #geography #maps",
+        cred_p = os.path.join(ns["HERE"], "qc", "licence_credits.txt")
+        cred_block = ""
+        if os.path.exists(cred_p):
+            cred_block = "\n\n" + open(cred_p).read().strip()
+        m = dict(title=title[:95], description=" ".join(lines.values()) + "\n\nNarration: AI voice. Map imagery: USGS, EOX Sentinel-2 cloudless 2016 (CC BY 4.0), NASA Blue Marble where noted." + cred_block + "\n\n#shorts #geography #maps",
                  tags=list(S.get("places", []))[:10] + ["geography", "map", "shorts"], categoryId="27", defaultLanguage="en", defaultAudioLanguage="en",
                  madeForKids=False, selfDeclaredMadeForKids=False, containsSyntheticMedia=True, doNotUpload=True, playlistId="", firstComment="")
         json.dump(m, open(p, "w"), indent=1, ensure_ascii=False)
         status = "draft-created"
     else:
         m = json.load(open(p)); status = "kept"
+    cred_p = os.path.join(ns["HERE"], "qc", "licence_credits.txt")
+    if os.path.exists(cred_p):
+        block = open(cred_p).read().strip()
+        if block and block not in m.get("description", ""):
+            m["description"] = (m.get("description", "").rstrip() + "\n\n" + block).strip()
+            json.dump(m, open(p, "w"), indent=1, ensure_ascii=False)
     missing = [k for k in REQ if not m.get(k) and m.get(k) is not False]
     return dict(status=status, path=p, missing=missing, doNotUpload=bool(m.get("doNotUpload")), title=m.get("title", "")[:80])
 

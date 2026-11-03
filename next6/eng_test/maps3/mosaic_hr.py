@@ -1,6 +1,6 @@
 """mosaic_hr.py z name lon0 lat0 lon1 lat1 [src=esri] [oversample_dz=1] [unsharp=1.15]
 High-resolution satellite tile fetcher + compositor (user directive 2026-10-26).
-Pulls tiles at z_fetch = z + oversample_dz (up to z=18 for Esri World Imagery / USGS / S2-2020), stitches into a high-res
+Pulls tiles at z_fetch = z + oversample_dz (up to z=18). Default src is commercial-OK (usgs+s2y16); Esri / EOX 2018+ only via explicit non-release flag.
 plate, resamples cleanly with Image.LANCZOS to target plate resolution (2K-5K px), applies a subtle unsharp mask so deep
 zooms into buildings/facilities/streets stay razor-sharp, and computes Laplacian variance & edge gradient in <name>.json.
 Also supports hybrid fallback: if a high-zoom tile is missing or soft (< threshold), falls back to the secondary source."""
@@ -35,7 +35,7 @@ def sharpness_metrics(rgb_arr):
         edge_grad_mean=round(float(eg.mean()), 2),
     )
 
-def build_hr(z, name, lon0, lat0, lon1, lat1, src="esri", dz=1, unsharp_pct=115, vivid_k=1.18, green_push=6.0):
+def build_hr(z, name, lon0, lat0, lon1, lat1, src="usgs+s2y16", dz=1, unsharp_pct=115, vivid_k=1.18, green_push=6.0):
     z = int(z)
     dz = int(dz)
     zf = min(18, z + dz)
@@ -141,7 +141,7 @@ if __name__ == "__main__":
     z_ = int(sys.argv[1])
     nm_ = sys.argv[2]
     lo0, la0, lo1, la1 = map(float, sys.argv[3:7])
-    src_ = sys.argv[7] if len(sys.argv) > 7 else "esri"
+    src_ = sys.argv[7] if len(sys.argv) > 7 else "usgs+s2y16"
     dz_ = int(sys.argv[8]) if len(sys.argv) > 8 else 1
     us_ = int(sys.argv[9]) if len(sys.argv) > 9 else 115
     vk_ = float(sys.argv[10]) if len(sys.argv) > 10 else 1.18
