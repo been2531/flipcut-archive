@@ -23,6 +23,12 @@ PR_PATH = "/workspace/next6/eng_test/geo_template/pronunciations.json"
 PR = json.load(open(PR_PATH)) if os.path.exists(PR_PATH) else {}
 MAX_TAKES = int(os.environ.get("FC_TTS_MAX_TAKES", "2"))
 TTS_SPEED = float(os.environ.get("FC_TTS_SPEED", "1.10"))
+try:  # per-episode override (box fix 2026-11-03)
+    TTS_SPEED = float(json.load(open(f"{D}/episode.json")).get("tts_speed", TTS_SPEED))
+except Exception:
+    pass
+import threading
+_IO_LOCK = threading.Lock()
 WORKERS = int(os.environ.get("FC_TTS_WORKERS", "2"))
 WER_OK = float(os.environ.get("FC_TTS_WER_MAX", "0.15"))
 MODEL = os.environ.get("FC_WHISPER_MODEL", "small.en")
@@ -70,7 +76,7 @@ def synth_one(k, txt):
         if pname.lower() in txt.lower() and pentry["tts"] != pname:
             tts_txt = re.sub(re.escape(pname), pentry["tts"], tts_txt, flags=re.I)
             resp_used = pentry["tts"]
-    h = hashlib.md5((txt + "|" + str(resp_used)).encode()).hexdigest()[:10]
+    h = hashlib.md5((txt + "|" + str(resp_used) + ("" if abs(TTS_SPEED - 0.92) < 1e-6 else "|sp%.2f" % TTS_SPEED)).encode()).hexdigest()[:10]
     info = json.load(open(f"{D}/tts/takes.json")) if os.path.exists(f"{D}/tts/takes.json") else {}
     if info.get(k, {}).get("hash") == h and os.path.exists(f"{D}/tts/{k}_c.wav"):
         return k, None
@@ -108,14 +114,17 @@ def synth_one(k, txt):
         ["ffmpeg", "-v", "error", "-y", "-i", f"{D}/tts/{k}.wav", "-af", "highpass=f=70,acompressor=threshold=-24dB:ratio=3:attack=4:release=90:knee=4:makeup=1", "-ar", "48000", f"{D}/tts/{k}_c.wav"],
         check=True,
     )
-    ww = json.load(open(f"{D}/tts/words.json")) if os.path.exists(f"{D}/tts/words.json") else {}
-    ww[k] = words(load16(f"{D}/tts/{k}.wav"), len(txt.split()))
+    wk = words(load16(f"{D}/tts/{k}.wav"), len(txt.split()))
     entry = dict(hash=h, wer=wer, heard=heard, take=take)
     if resp_used:
         entry["respelling"] = resp_used
-    info[k] = entry
-    json.dump(info, open(f"{D}/tts/takes.json", "w"), indent=1)
-    json.dump(ww, open(f"{D}/tts/words.json", "w"), indent=1)
+    with _IO_LOCK:  # threads must not lose each other's takes/words updates
+        ww = json.load(open(f"{D}/tts/words.json")) if os.path.exists(f"{D}/tts/words.json") else {}
+        ww[k] = wk
+        info = json.load(open(f"{D}/tts/takes.json")) if os.path.exists(f"{D}/tts/takes.json") else {}
+        info[k] = entry
+        json.dump(info, open(f"{D}/tts/takes.json", "w"), indent=1)
+        json.dump(ww, open(f"{D}/tts/words.json", "w"), indent=1)
     return k, entry
 
 
