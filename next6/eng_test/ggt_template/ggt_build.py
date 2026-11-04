@@ -115,8 +115,15 @@ def main(argv):
         if r.returncode or "checked" not in r.stdout: return False,"checker crashed"
         E=json.load(open(f"{HERE}/episode.json")); ign={tuple(x) for x in E.get("check_ignore",[])}
         issues=[l for l in r.stdout.splitlines() if l.startswith("(")]
-        hard=[l for l in issues if not any(f"'{a}', '{b}'" in l for a,b in ign)]
-        json.dump(dict(command="python3 scenes.py check",pass_criteria="0 CUT, 0 OVERLAP (>4% of smaller bbox) among labels/props/subtitles (badges exempt, episode.json check_ignore pairs allowed), 0 UI (label/prop bbox below y=1500 or in the right action-button column x>990,y>880), 0 STATIC (>3.0 s with no camera change and no new element), declutter (t875u): 0 CLUTTER (>3 text labels on screen), 0 NUMBERS (>1 big number), 0 WORDS (label >3 words), 0 STALE (label past the end of the next narration line), 0 DUPBADGE/DUPLABEL, 0 CHROME (series tag past 4 s)",issues=issues,blocking=hard),open(f"{WK}/check.json","w"),indent=1)
+        # every rule is BLOCKING (QC_RULES.md); check_ignore pairs only waive an OVERLAP between two named elements
+        hard=[l for l in issues if not (", 'OVERLAP', " in l and any(f"'{a}', '{b}'" in l for a,b in ign))]
+        try:
+            M=json.load(open(f"{EPD}/meta.json")); ae,_=asset_audit(HERE,M,E)
+        except Exception as ex: ae=[f"licence audit crashed: {ex}"]
+        lic=[f"(0.0, 'LICENCE', {x!r}, '')" for x in ae]; issues+=lic; hard+=lic
+        rub=[json.loads(l[7:]) for l in r.stdout.splitlines() if l.startswith("RUBRIC ")]
+        quality=dict(rubric="amateur-look rubric per beat, 0-5 each, any score < 3 = blocking AMATEUR line (QC_RULES.md)",min_score=3,beats=rub[0] if rub else [])
+        json.dump(dict(command="python3 scenes.py check",rules_doc="research/ggt_refs/QC_RULES.md",quality=quality,pass_criteria="ALL issue lines are blocking (QC_RULES.md) except OVERLAP pairs listed in episode.json check_ignore. Rules: CUT, OVERLAP, UI, STATIC, CLUTTER, NUMBERS, WORDS, STALE, DUPBADGE, DUPLABEL, CHROME (series title <= 2.5 s), ROT (any non-subtitle text != 0 deg), CAPGAP (< 77 px to the subtitle box), SPACING (people < 120 px, other objects < 48 px), EDGE (< 40 px to frame edge), SIZE (props 9-21 % W, badges 6-11 %, icons 6-12 %, people 14-26 %, hero 30-40 %), NAMEDUP (label repeats an on-screen person tag), ANCHOR (label with a screen anchor or an absent on() target), ZONES (text in 3 vertical zones at once), LICENCE (asset not in ASSET_LICENSES.json / sha1 changed / not commercial), AMATEUR (rubric score < 3). Legacy summary:  0 CUT, 0 OVERLAP (>4% of smaller bbox) among labels/props/subtitles (badges exempt, episode.json check_ignore pairs allowed), 0 UI (label/prop bbox below y=1500 or in the right action-button column x>990,y>880), 0 STATIC (>3.0 s with no camera change and no new element), declutter (t875u): 0 CLUTTER (>3 text labels on screen), 0 NUMBERS (>1 big number), 0 WORDS (label >3 words), 0 STALE (label past the end of the next narration line), 0 DUPBADGE/DUPLABEL, 0 CHROME (series tag past 4 s)",issues=issues,blocking=hard),open(f"{WK}/check.json","w"),indent=1)
         return not hard,f"{len(issues)} issue(s), {len(hard)} blocking"+(f": {hard[:4]}" if hard else "")
     def v_render():
         if run(["nice","-n","10","python3","scenes.py","render",str(nw)],HERE,LOG): return False,"render failed"

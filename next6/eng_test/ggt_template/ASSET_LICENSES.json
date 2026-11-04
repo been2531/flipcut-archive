@@ -78,7 +78,8 @@
    "attribution": "none",
    "credit_required": false,
    "commercial_ok": true,
-   "sha1": "65e1a3d4c9e131b9cdf704d8752410af02fc0d9f"
+   "sha1": "65e1a3d4c9e131b9cdf704d8752410af02fc0d9f",
+   "style_family": "glossy3d-v1"
   },
   {
    "id": "alaska-purchase:prop:raw_cannon.jpg",
@@ -89,7 +90,8 @@
    "attribution": "none",
    "credit_required": false,
    "commercial_ok": true,
-   "sha1": "78a59d30482557e7753f9f846478b87bbd510bb0"
+   "sha1": "78a59d30482557e7753f9f846478b87bbd510bb0",
+   "style_family": "glossy3d-v1"
   },
   {
    "id": "alaska-purchase:prop:raw_goldpan.jpg",
@@ -100,7 +102,8 @@
    "attribution": "none",
    "credit_required": false,
    "commercial_ok": true,
-   "sha1": "48957631b2be1d878a4778836b3043f681b59fb6"
+   "sha1": "48957631b2be1d878a4778836b3043f681b59fb6",
+   "style_family": "glossy3d-v1"
   },
   {
    "id": "alaska-purchase:prop:raw_icebox.jpg",
@@ -111,7 +114,8 @@
    "attribution": "none",
    "credit_required": false,
    "commercial_ok": true,
-   "sha1": "8a5814a4df7a57f4d788e4254551868a168691d3"
+   "sha1": "8a5814a4df7a57f4d788e4254551868a168691d3",
+   "style_family": "glossy3d-v1"
   },
   {
    "id": "alaska-purchase:prop:raw_oil.jpg",
@@ -122,7 +126,8 @@
    "attribution": "none",
    "credit_required": false,
    "commercial_ok": true,
-   "sha1": "0ad617327a510fc8d203370856dc6785230eb0ac"
+   "sha1": "0ad617327a510fc8d203370856dc6785230eb0ac",
+   "style_family": "glossy3d-v1"
   },
   {
    "id": "alaska-purchase:prop:raw_scroll.jpg",
@@ -133,7 +138,8 @@
    "attribution": "none",
    "credit_required": false,
    "commercial_ok": true,
-   "sha1": "cc8f458efed5ece9df808ef14d79927792076142"
+   "sha1": "cc8f458efed5ece9df808ef14d79927792076142",
+   "style_family": "glossy3d-v1"
   },
   {
    "id": "alaska-purchase:flag:russia_flag.png",
@@ -204,12 +210,13 @@
    "id": "egypt-nile-ribbon:prop:raw_pyr.jpg",
    "path": "country/egypt-nile-ribbon/ggt/props/raw_pyr.jpg",
    "kind": "prop",
-   "source_url": "in-house: generated 2026-11-04 KST with Grok Bot GenerateImage on green screen (no reference assets), chroma-keyed by engine.py",
+   "source_url": "in-house: regenerated 2026-11-04 KST (t884u icon audit) with Grok Bot GenerateImage on green screen; style references = our own props only (raw_wheat/raw_castle/raw_taxi), chroma-keyed by engine.py",
    "license": "Own generated asset (GlobeFlip)",
    "attribution": "none",
    "credit_required": false,
    "commercial_ok": true,
-   "sha1": "94ee6f9611c718e5c29334822a9c425849aae573"
+   "sha1": "7f0539ef6b475b0e49d7a861f8a1674679a242d4",
+   "style_family": "glossy3d-v1"
   },
   {
    "id": "egypt-nile-ribbon:prop:raw_sun.jpg",
@@ -220,7 +227,9 @@
    "attribution": "none",
    "credit_required": false,
    "commercial_ok": true,
-   "sha1": "8e9d448e3e8a9bb338cf9ae123618697ae2297ff"
+   "sha1": "8e9d448e3e8a9bb338cf9ae123618697ae2297ff",
+   "style_family": "retired",
+   "notes": "t884u: retired (amateur look: flat sun on a cracked tile); DESERT beat uses the clean label only"
   },
   {
    "id": "egypt-nile-ribbon:prop:raw_wheat.jpg",
@@ -231,7 +240,8 @@
    "attribution": "none",
    "credit_required": false,
    "commercial_ok": true,
-   "sha1": "a8bcf25ab30c0b88881b84cbd194b97adc525991"
+   "sha1": "a8bcf25ab30c0b88881b84cbd194b97adc525991",
+   "style_family": "glossy3d-v1"
   },
   {
    "id": "spain-africa-cities:flag:eu_flag.png",
@@ -281,18 +291,20 @@
    "attribution": "none",
    "credit_required": false,
    "commercial_ok": true,
-   "sha1": "262e18e46e9ebd4a8b9829b53ccba2e6299122ce"
+   "sha1": "262e18e46e9ebd4a8b9829b53ccba2e6299122ce",
+   "style_family": "glossy3d-v1"
   },
   {
    "id": "spain-africa-cities:prop:raw_fence.jpg",
    "path": "country/spain-africa-cities/ggt/props/raw_fence.jpg",
    "kind": "prop",
-   "source_url": "in-house: generated 2026-11-04 KST with Grok Bot GenerateImage on green screen (no reference assets), chroma-keyed by engine.py",
+   "source_url": "in-house: regenerated 2026-11-04 KST (t884u icon audit) with Grok Bot GenerateImage on green screen; style references = our own props only (raw_wheat/raw_castle/raw_taxi), chroma-keyed by engine.py",
    "license": "Own generated asset (GlobeFlip)",
    "attribution": "none",
    "credit_required": false,
    "commercial_ok": true,
-   "sha1": "ac8cf5e8746c41fb5fc65ac3bfd63477ab059408"
+   "sha1": "83e6a0b0b2042562a1f11f49de0a5d27285b7ba7",
+   "style_family": "glossy3d-v1"
   },
   {
    "id": "spain-africa-cities:prop:raw_taxi.jpg",
@@ -303,7 +315,8 @@
    "attribution": "none",
    "credit_required": false,
    "commercial_ok": true,
-   "sha1": "4eedd861094c5bf0430c7174685307f5529b0ec8"
+   "sha1": "4eedd861094c5bf0430c7174685307f5529b0ec8",
+   "style_family": "glossy3d-v1"
   },
   {
    "id": "spain-africa-cities:flag:spain_flag.png",

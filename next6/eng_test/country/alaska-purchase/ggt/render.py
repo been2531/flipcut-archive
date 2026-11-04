@@ -31,7 +31,8 @@ def wi(k,word,occ=0):
     raise KeyError((k,word))
 # ------------------------------------------------------------------ sprites
 def _font(sz): return ImageFont.truetype(FONT,sz)
-def text_sprite(t,size=70,col='white',rot=-4,stroke=None):
+def text_sprite(t,size=70,col='white',rot=0,stroke=None):
+    AN.log_rot(t,rot)
     ft=_font(size); st=stroke or max(4,size//12); bb=ImageDraw.Draw(Image.new('L',(1,1))).textbbox((0,0),t,font=ft,stroke_width=st)
     w,h=bb[2]-bb[0]+60,bb[3]-bb[1]+60; im=Image.new('RGBA',(w,h)); d=ImageDraw.Draw(im)
     d.text((w//2+5,h//2+6),t,font=ft,fill=(0,0,0,150),anchor='mm',stroke_width=st+2,stroke_fill=(0,0,0,150)); im=im.filter(ImageFilter.GaussianBlur(4))
@@ -86,12 +87,12 @@ class View:
 EL=[]
 import sys as _sys; _sys.dont_write_bytecode=True; _sys.path.insert(0,'/workspace/next6/eng_test/ggt_template'); import anim as AN
 from anim import Person,Hero,Inset,FlipLabel,Connector,DoubleArrow,FacingPair,FillWipe,OutlineDraw,PathProp,CountUp,YearTicker,InvasionArrow,Flash,Carry
-_EP=json.load(open(HERE+'/episode.json')); AN.set_episode(_EP)
+_EP=json.load(open(HERE+'/episode.json')); AN.set_episode(_EP); AN.HOST=EL; on=AN.on
 def pop_env(t,a,b,dur=None):
     """v3 envelope shared with ggt_template (anim.env): 0->110->100 % in 0.25 s, pop-out 0.18 s"""
     al,sc,_=AN.env(t,a,b,dur); return al,sc
-def Label(text,anchor,a,b,size=70,col='white',rot=-4,dx=0,dy=0):
-    EL.append(dict(kind='spr',spr=text_sprite(text,size,col,rot),anchor=anchor,a=a,b=b,dx=dx,dy=dy,txt=text,size=size))
+def Label(text,anchor,a,b,size=70,col='white',rot=0,dx=0,dy=0):
+    EL.append(dict(kind='spr',spr=text_sprite(text,size,col,rot),anchor=anchor,a=a,b=b,dx=dx,dy=dy,txt=text,size=size,label=True))
 def Prop(name,anchor,a,b,w='M',rot=0,dx=0,dy=0,bob=True):   # S/M/L scale + 12 px grid (ggt_template anim.LAY)
     w=AN.prop_width(w); spr=prop_sprite(name,w,rot)
     if anchor[0]=='scr': anchor=('scr',)+AN.snap_scr(anchor[1],anchor[2],w,spr.height-80)
@@ -104,6 +105,7 @@ def Route(path,a,b,t_draw,col=(255,255,255)): EL.append(dict(kind='route',path=p
 def Shape(rings_km,anchor,a,b,col): EL.append(dict(kind='shape',rk=rings_km,anchor=anchor,a=a,b=b,col=col))
 def Dot(anchor,a,b,r=13,col=(230,30,40)): EL.append(dict(kind='dot',anchor=anchor,a=a,b=b,r=r,col=col))
 def apos(v,anc,dx,dy):
+    if anc[0]=='on': return AN.apos(v,anc,dx,dy)
     if anc[0]=='geo': x,y=v(anc[1],anc[2]); return x+dx,y+dy
     return anc[1]+dx,anc[2]+dy
 def paste_spr(fr,spr,x,y,al,sc,rot=0):
@@ -129,7 +131,7 @@ def draw_el(fr,d,v,e,t):
     al,sc,dsc=AN.env(t,e['a'],e['b'])
     if al<=0: return
     if e['kind']=='spr':
-        x,y=apos(v,e['anchor'],e['dx'],e['dy']); rot=0
+        x,y=AN.lead(fr,v,e,t,al,e['spr'].height*0.3) if e.get('label') else apos(v,e['anchor'],e['dx'],e['dy']); rot=0
         if e.get('bob'): y+=6*math.sin(2*math.pi*(t-e['a'])/2.4); rot=1.5*math.sin(2*math.pi*(t-e['a'])/3.1)
         AN.paste(fr,e['spr'],x,y,al,sc*AN.breathe(t,e['a'])*AN.beat_gain(t),rot,dsc)
     elif e['kind']=='loop':

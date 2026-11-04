@@ -18,8 +18,8 @@ HV=(-4.5,36.5,17); CAM.extend([(end('L02'),-4.3,36.3,15.5)]); hook_flyin(HV)
 hb=end('L02')+0.1; HA=0.75   # hero labels pop once the fly-in lands
 CountryFill(ESPM,0,hb,line='L01',flag=HERE+'/props/spain_flag.png',mode='fade',txt='esp_flag'); CountryFill(mar,0,hb,line='L01',flag=HERE+'/props/morocco_flag.png',mode='fade',txt='mar_flag')   # intro = who-vs-who -> flags
 Badge('spain_flag.png',geo(-4,40),HA,hb,dy=-100)   # t875u: flag fill + badge name the country; text labels = the 2 cities
-Badge('morocco_flag.png',geo(-6,32.6),HA,hb,dx=-270,dy=-110)
-for (lo,la),nm,dx,dy in [(CE,'Ceuta',-150,150),(ME,'Melilla',110,160)]:
+Badge('morocco_flag.png',geo(-6,32.6),HA,hb,dx=-270,dy=-170)
+for (lo,la),nm,dx,dy in [(CE,'Ceuta',-150,150),(ME,'Melilla',110,148)]:
     Dot(geo(lo,la),HA,hb,14,(230,30,40)); Loop(geo(lo,la),HA,hb,62)
     Label(nm,geo(lo,la),HA,hb,56,dx=dx,dy=dy)
     Arrow(('geo',lo,la),('geo',lo,la),0,0)  # placeholder removed below
@@ -29,29 +29,29 @@ def Arr(lo,la,dx0,dy0,dx1,dy1,a,b,col=(255,255,255)):
     EL.append(dict(kind='arrow2',lo=lo,la=la,d0=(dx0,dy0),d1=(dx1,dy1),a=a,b=b,col=col))
 Arr(*CE,-110,110,-40,40,HA,hb); Arr(*ME,80,120,20,50,HA,hb)
 Prop('raw_castle.jpg',geo(*ME),HA,hb,190,0,dx=160,dy=-170)
-Label('2 AFRICAN CITIES',scr(540,330),0,hb,62,YEL,rot=-2)
-Label('WHY IS IT LIKE THAT? · PART 2',scr(540,150),0,3.6,38,rot=0)
+Label('2 AFRICAN CITIES',geo(-4.3,35.6),0,hb,62,YEL,dy=-320)   # t885u: between the two cities it names
+Label('WHY IS IT LIKE THAT? · PART 2',scr(540,150),0,2.0,38)
 # ---------------- L03 Melilla 1497
 CAM+= [(beg('L03')-0.3,-4.3,36.3,15.5),(beg('L03')+1.0,ME[0],ME[1],0.19)]
 a3=beg('L03')+0.8; e3=end('L03')+0.1; Whip(beg('L03')+0.35)
 Label('MELILLA',geo(*ME),a3,e3,72,dy=-330); Badge('spain_flag.png',geo(*ME),a3+0.1,e3,dy=-430)
-YearTicker([(a3,1497),(wi('L04','1415')-0.05,1415),(wi('L04','1580')-0.05,1580)],scr(540,215),a3,end('L04')+0.1,size=70)
+YearTicker([(a3,1497)],geo(*ME),a3,e3,size=70); AN.A[-1]['dy']=-205   # t885u: the year hangs on the city it dates
 Label('SPAIN',geo(*ME),wi('L03','spain')-0.05,e3,54,dx=0,dy=290)
-Prop('raw_castle.jpg',scr(230,1060),wi('L03','stayed')-0.1,e3,230)
-Label('MOROCCO',scr(220,760),a3+0.3,e3,52)
+Prop('raw_castle.jpg',geo(*ME),wi('L03','stayed')-0.1,e3,230,dx=-260)   # t885u: the fortress sits on Melilla
+Label('MOROCCO',geo(ME[0]-0.05,ME[1]-0.02),a3+0.3,e3,52,dx=150)
 # ---------------- L04 Ceuta 1415 / 1580
 CAM+= [(end('L03')+0.05,ME[0],ME[1],0.19),(beg('L04')+0.9,CE[0],CE[1],0.17)]
 a4=beg('L04')+0.85; e4=end('L04')+0.1
-Label('CEUTA',geo(*CE),a4,e4,72,dy=-330)
+Label('CEUTA',geo(*CE),a4,e4,72,dy=-330); YearTicker([(a4,1415),(wi('L04','1580')-0.05,1580)],geo(*CE),a4,e4,size=70); AN.A[-1]['dy']=-205
 Badge('portugal_flag.png',geo(*CE),wi('L04','portugal')-0.1,wi('L04','spain')-0.1,dx=-150,dy=190)
 CountryFill([r for r in esp if _inbox(r,CE)],wi('L04','portugal')-0.1,wi('L04','spain')-0.1,line='L04',flag=HERE+'/props/portugal_flag.png',mode='fade',txt='ceuta_portugal')   # 1415-1580 Ceuta = Portugal
-Badge('spain_flag.png',geo(*CE),wi('L04','spain')-0.1,e4,dx=-150,dy=310)
-Label('GIBRALTAR STRAIT',scr(540,345),a4+0.2,e4,48)
+Badge('spain_flag.png',geo(*CE),wi('L04','spain')-0.1,e4,dx=-150,dy=260)
+Label('GIBRALTAR STRAIT',geo(CE[0]+0.02,CE[1]+0.06),a4+0.2,e4,48)
 # ---------------- L05 1956 independence (wide)
 CAM+= [(end('L04')+0.1,CE[0],CE[1],0.17),(beg('L05')+1.0,-4.2,34.3,8.0)]
 a5=beg('L05')+0.8; e5=end('L06')+0.1
-Badge('morocco_flag.png',geo(-5.6,33.4),a5+0.1,e5,dy=-100)
-Label('INDEPENDENT 1956',scr(540,820),wi('L05','1956')-0.1,end('L05')+0.1,58,YEL,rot=-2)
+Badge('morocco_flag.png',geo(-5.6,33.4),a5+0.1,e5,dy=-240)
+Label('INDEPENDENT 1956',geo(-5.6,33.4),wi('L05','1956')-0.1,end('L05')+0.1,58,YEL,dx=130,dy=-130)   # on Morocco, under its flag
 for (lo,la),nm,dx in [(CE,'CEUTA',-30),(ME,'MELILLA',40)]:
     Dot(geo(lo,la),a5,e5,13,(230,30,40)); Loop(geo(lo,la),wi('L05','kept')-0.1,e5,56)
     Label(nm,geo(lo,la),a5+0.15,e5,48,dx=dx,dy=-95)
@@ -61,11 +61,11 @@ Badge('spain_flag.png',geo(*CE),wi('L06','spain')-0.1,e5,d=80,dx=-60,dy=-180)
 Badge('eu_flag.png',geo(*CE),wi('L06','european')-0.1,e5,d=80,dx=50,dy=-180)
 Badge('spain_flag.png',geo(*ME),wi('L06','spain')-0.05,e5,d=80,dx=-50,dy=-180)
 Badge('eu_flag.png',geo(*ME),wi('L06','european')-0.05,e5,d=80,dx=60,dy=-180)
-Label('IN THE EU',scr(540,820),wi('L06','european')-0.1,e5,62,YEL,rot=-2)
+Label('IN THE EU',geo(-4.2,35.6),wi('L06','european')-0.1,e5,62,YEL,dy=-280)
 # ---------------- L07 fences (Melilla close)
 CAM+= [(end('L06')+0.1,-4.2,34.3,8.0),(beg('L07')+0.9,ME[0]-0.01,ME[1]-0.005,0.13)]
 a7=beg('L07')+0.7; e7=end('L07')+0.1
-Label('6 M FENCES',scr(540,330),wi('L07','six')-0.15,e7,70,YEL)
+Label('6 M FENCES',on('raw_fence.jpg'),wi('L07','six')-0.15,e7,70,YEL,dx=-150,dy=-170)
 Prop('raw_fence.jpg',scr(820,1100),wi('L07','fences')-0.2,e7,300)
 Label('MELILLA',geo(*ME),a7,e7,64,dx=60,dy=-120); Label('MOROCCO',geo(ME[0]-0.034,ME[1]-0.012),a7+0.2,e7,52)  # was a screen anchor that sat on Spanish Melilla (ghost label)
 # ---------------- L08-L09 Ceuta tiny vs Manhattan
@@ -74,7 +74,7 @@ a8=beg('L08')+0.8; e9=end('L09')+0.15; Flash(beg('L08')+0.05)
 CEU=[r for r in esp if min(p[0] for p in r)<=CE[0]<=max(p[0] for p in r) and min(p[1] for p in r)<=CE[1]<=max(p[1] for p in r)]
 CountryFill(CEU,wi('L08','tiny')-0.1,e9,line='L08',col=RED,odd=True,txt='ceuta_size'); OutlineDraw(CEU,wi('L08','tiny')-0.15,e9,(255,230,120),dur=0.8,width=6)
 Label('CEUTA',geo(*CE),a8,e9,64,dy=-110); Badge('spain_flag.png',geo(*CE),a8+0.1,e9,d=80,dx=-170,dy=-110)
-CountUp(0,18.5,'{:.1f} km²',geo(*CE),wi('L08','eighteen')-0.05,e9,dur=0.9,size=66,col=YEL,rot=-4)['dx']=40
+CountUp(0,18.5,'{:.1f} km²',geo(*CE),wi('L08','eighteen')-0.05,e9,dur=0.9,size=66,col=YEL)['dx']=40
 A_=AN.A[-1]; A_['dy']=100
 import shapefile
 s=shapefile.Reader('/tmp/cb_county/cb_2023_us_county_500k'); fl=[f[0] for f in s.fields[1:]]
@@ -82,36 +82,36 @@ for sr in s.iterShapeRecords():
     if dict(zip(fl,sr.record))['GEOID']=='36061':
         p=sr.shape.points; pa=list(sr.shape.parts)+[len(p)]; mr=max([p[pa[i]:pa[i+1]] for i in range(len(pa)-1)],key=len)
 MAN=km_rings([mr]); ta=wi('L09','drop')
-Shape(MAN,geo(-5.465,35.76),ta,e9,(40,110,255),110); EL[-1]['drop']=0.55; Label('MANHATTAN',geo(-5.465,35.76),wi('L09','manhattan')-0.3,e9,44,rot=61)
-Label('= 1/3 OF MANHATTAN',scr(540,330),wi('L09','third')-0.1,e9,58,YEL,rot=-2)
-Prop('raw_taxi.jpg',scr(840,1150),wi('L09','york')-0.1,e9,240)
+Shape(MAN,geo(-5.465,35.76),ta,e9,(40,110,255),110); EL[-1]['drop']=0.55; Label('MANHATTAN',geo(-5.465,35.76),wi('L09','manhattan')-0.3,e9,44)
+Label('= 1/3 OF MANHATTAN',geo(-5.465,35.76),wi('L09','third')-0.1,e9,58,YEL,dx=130,dy=75)
+Prop('raw_taxi.jpg',scr(852,960),wi('L09','york')-0.1,e9,240)
 # ---------------- L10 Melilla 12 km2, 80k+
 CAM+= [(end('L09')+0.1,-5.38,35.80,0.48),(beg('L10')+1.0,ME[0],ME[1],0.17)]
 a10=beg('L10')+0.8; e10=end('L10')+0.1
 Label('MELILLA',geo(*ME),a10,e10,70,dy=-330); Badge('spain_flag.png',geo(*ME),a10+0.1,e10,dx=-210,dy=-330)
-CountUp(0,12,'{:.0f} km²',geo(*ME),wi('L10','twelve')-0.05,e10,dur=0.8,size=84,col=YEL,rot=-4); AN.A[-1]['dy']=190
-CountUp(0,80000,'{:,.0f}+ PEOPLE',geo(*ME),wi('L10','eighty')-0.05,e10,dur=1.0,size=62,col=(255,255,255),rot=-4); AN.A[-1]['dy']=290
+CountUp(0,12,'{:.0f} km²',geo(*ME),wi('L10','twelve')-0.05,e10,dur=0.8,size=84,col=YEL); AN.A[-1]['dy']=190
+CountUp(0,80000,'{:,.0f}+ PEOPLE',geo(*ME),wi('L10','eighty')-0.05,e10,dur=1.0,size=62,col=(255,255,255)); AN.A[-1]['dy']=290
 # ---------------- L11-L12 claims (wide)
 CAM+= [(end('L10')+0.15,ME[0],ME[1],0.17),(beg('L11')+1.1,-4.2,34.6,7.0)]; Flash(end('L10')+0.2)
 a11=beg('L11')+0.9; e12=end('L12')+0.1
-Label('MOROCCO',geo(-5.4,33.5),a11,e12,76); Badge('morocco_flag.png',geo(-5.4,33.5),a11+0.1,e12,dy=-100)
-Label('MOROCCO: "OURS"',scr(540,900),wi('L11','claims')-0.1,e12,58,(170,255,170),rot=-2)
+Label('MOROCCO',geo(-5.4,33.5),a11,e12,76,dy=-24); Badge('morocco_flag.png',geo(-5.4,33.5),a11+0.1,e12,dy=-124)
+Label('MOROCCO: "OURS"',geo(-5.4,33.5),wi('L11','claims')-0.1,wi('L12','centuries')-0.3,58,(170,255,170),dx=150,dy=-210)
 for (lo,la) in (CE,ME): Dot(geo(lo,la),a11,e12,13,(230,30,40)); Loop(geo(lo,la),wi('L11','both')-0.1,e12,56)
 EL.append(dict(kind='arrow2',lo=-5.4,la=33.5,d0=(-60,-150),d1=(0,0),a=0,b=0,col=YEL))
 Arrow(geo(-5.0,34.2),geo(-5.30,35.75),wi('L11','claims'),e12,col=(170,255,170),bend=0.2)
 Arrow(geo(-4.0,34.2),geo(-3.05,35.15),wi('L11','claims')+0.1,e12,col=(170,255,170),bend=-0.2)
 CountryFill(mar,wi('L11','morocco')-0.05,e12,line='L11',flag=HERE+'/props/morocco_flag.png',txt='mar_flag')
 CountryFill(ESPM,wi('L12','spain')-0.05,e12,line='L12',flag=HERE+'/props/spain_flag.png',txt='esp_flag')   # today's claims = who-vs-who -> flags
-Badge('spain_flag.png',geo(-4.2,37.4),a11+0.1,e12,dx=-260,dy=150)   # t875u: the quote names Spain
-Label('SPAIN: "ALWAYS OURS"',scr(540,250),wi('L12','centuries')-0.25,e12,58,(255,170,170),rot=-2)
+Badge('spain_flag.png',geo(-4.2,37.4),a11+0.1,e12,dy=50)   # t875u: the quote names Spain
+Label('SPAIN: "ALWAYS OURS"',geo(-4.2,37.4),wi('L12','centuries')-0.25,e12,58,(255,170,170),dy=150)
 # ---------------- L13 back to hero
 CAM+= [(end('L12')+0.1,-4.2,34.6,7.0),(beg('L13')+1.0,*HV),(TOTAL,-4.5,36.4,16.2)]
 a13=beg('L13')+0.7; Z=TOTAL+1
 Badge('spain_flag.png',geo(-4,40),a13,Z,dy=-100)
 Badge('morocco_flag.png',geo(-6,32.6),a13,Z,dx=-270,dy=-110)
-for (lo,la),nm,dx,dy in [(CE,'Ceuta',-150,150),(ME,'Melilla',110,160)]:
+for (lo,la),nm,dx,dy in [(CE,'Ceuta',-150,150),(ME,'Melilla',110,148)]:
     Dot(geo(lo,la),a13,Z,14,(230,30,40)); Loop(geo(lo,la),a13+0.1,Z,62); Label(nm,geo(lo,la),a13+0.1,Z,56,dx=dx,dy=dy)
-Label('AFRICA OR EUROPE?',scr(540,330),wi('L13','africa')-0.1,Z,64,YEL,rot=-2)
+Label('AFRICA OR EUROPE?',geo(-4.3,35.6),wi('L13','africa')-0.1,Z,64,YEL,dy=-150)
 EL[:]=[e for e in EL if not (e['kind']=='arrow2' and e['b']==0)]
 # arrow with screen offsets from a geo anchor
 _d=E.draw_el

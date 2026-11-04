@@ -51,9 +51,51 @@ def beat_gain(t):
     for p in BEATS:
         if 0<=t-p<0.22: g+=CFG['beat_gain']*math.sin(math.pi*(t-p)/0.22)
     return g
+HOST=[]   # host (engine / Alaska) element list, set by the host so 'on' anchors can find host props / labels
+def on(txt,at=None):
+    """t885u anchor: attach a label to another element (person medallion, prop, badge, label) by its txt; at = time hint when the
+    same txt exists twice.  The label grows out of that element (leader line when it sits > 90 px away) and moves with it."""
+    return ('on',txt,at)
+def _find(txt,at=None):
+    c=[e for e in list(HOST)+A if e.get('txt')==txt and e.get('b',0)>=e.get('a',0)]
+    if not c: return None
+    if at is None: return c[0]
+    live=[e for e in c if e['a']-0.6<=at<=e['b']]
+    return min(live or c,key=lambda e:abs(e['a']-at))
+def _tpos(v,tg):
+    x,y=apos(v,tg['anchor'],tg.get('dx',0),tg.get('dy',0))
+    if tg.get('kind')=='person' and tg.get('style')=='medallion':
+        r=tg['d']/2+LAY['edge']; x=min(max(x,r),W-r); y=min(max(y,LAY['top']+r*0.6),LAY['bottom']-r)
+    return x,y
+def _trad(tg):
+    if tg is None: return 10
+    if tg.get('kind')=='person' and tg.get('d'): return tg['d']*0.5+8
+    if tg.get('kind')=='inset': return tg['d']*0.5+8
+    s=tg.get('spr'); return (min(s.width,s.height)*0.42) if s is not None else 14
 def apos(v,anc,dx=0,dy=0):
+    if anc[0]=='on':
+        tg=_find(anc[1],anc[2] if len(anc)>2 else None)
+        if tg is None: return -9999,-9999
+        x,y=_tpos(v,tg); return x+dx,y+dy
     if anc[0]=='geo': x,y=v(anc[1],anc[2]); return x+dx,y+dy
     return anc[1]+dx,anc[2]+dy
+def lead(fr,v,e,t,al,hh=30):
+    """t885u: a label grows out of its anchor (geo point / attached element) over 0.35 s and, when it sits > 90 px away, keeps a thin
+    leader line back to it, so no text floats unconnected.  Returns the label centre for this frame."""
+    anc=e['anchor']; Q=apos(v,anc,e.get('dx',0),e.get('dy',0))
+    if anc[0]=='scr': return Q
+    P=apos(v,anc,0,0); dx,dy=Q[0]-P[0],Q[1]-P[1]; dist=math.hypot(dx,dy)
+    if dist<1: return Q
+    u=1.0 if e['a']<=0.001 else ease_out(min(1.0,max(0.0,(t-e['a'])/0.35)))
+    X=(P[0]+dx*u,P[1]+dy*u)
+    if dist>90 and al>0.25 and e.get('leader',True):
+        ux,uy=dx/dist,dy/dist; r0=_trad(_find(anc[1],anc[2] if len(anc)>2 else None)) if anc[0]=='on' else 10
+        x0,y0=P[0]+ux*r0,P[1]+uy*r0; L=dist*u-r0-hh-6
+        if L>12:
+            x1,y1=x0+ux*L,y0+uy*L; d=ImageDraw.Draw(fr)
+            d.line([(x0,y0),(x1,y1)],fill=(20,20,28,int(200*al)),width=6); d.line([(x0,y0),(x1,y1)],fill=(255,255,255,int(235*al)),width=3)
+            if anc[0]=='geo': d.ellipse([P[0]-7,P[1]-7,P[0]+7,P[1]+7],fill=(255,255,255,int(255*al)),outline=(20,20,28,int(220*al)),width=3)
+    return X
 def _clip_paste(fr,s,x,y):
     if x>=W or y>=H or x+s.width<=0 or y+s.height<=0: return
     l,tp=max(0,-x),max(0,-y); r,b=min(s.width,W-x),min(s.height,H-y); fr.alpha_composite(s.crop((l,tp,r,b)),(x+l,y+tp))
@@ -88,7 +130,11 @@ def sticker(img,stroke=10,col=INK,shadow=True,inner=0):
         k=np.clip(inner+0.8-dist,0,1)*0; pass
     body=Image.new('RGBA',big.size); body.paste(img,(pad,pad),img); out.alpha_composite(body)
     return out.crop(out.getbbox())
+ROTLOG=[]   # t881u: every non-subtitle text is upright; any text sprite made with rot != 0 is logged and fails check (ROT)
+def log_rot(t,rot):
+    if rot: ROTLOG.append((str(t),rot))
 def text_sprite(t,size=60,col=WHITE,stroke=None,rot=0):
+    log_rot(t,rot)
     ft=_font(size); st=stroke or max(4,size//11); d0=ImageDraw.Draw(Image.new('L',(1,1))); bb=d0.textbbox((0,0),t,font=ft,stroke_width=st)
     w,h=bb[2]-bb[0]+40,bb[3]-bb[1]+40; im=Image.new('RGBA',(w,h)); d=ImageDraw.Draw(im)
     d.text((w//2+4,h//2+5),t,font=ft,fill=(0,0,0,140),anchor='mm',stroke_width=st+1,stroke_fill=(0,0,0,140)); im=im.filter(ImageFilter.GaussianBlur(3))
@@ -105,7 +151,8 @@ LAY=dict(margin=54,top=192,bottom=1500,grid=12,
          prop=dict(S=0.11,M=0.15,L=0.19),            # prop width / frame width (refs: icons/props 5-16 % W; ours v3 was 23-33 %)
          prop_range=(0.09,0.21),icon_range=(0.06,0.12),badge_range=(0.06,0.11),
          person_d=0.20,person_range=(0.14,0.26),hero_range=(0.30,0.40),   # medallion diameter / W (ref3: 14.5-20 %, hero polygon 39 %)
-         gap_person=120,gap_obj=48,edge=40)
+         gap_person=120,gap_obj=48,edge=40,
+         cap_gap=77)   # t881u: anything >= 4 % H (77 px) away from the subtitle box
 CHAR=(34,34,38); ACC=(245,197,24)                     # ref3 name-tag charcoal + yellow accent
 def prop_width(w):
     """scale tokens: S/M/L (or a legacy pixel width mapped to the nearest token)"""
@@ -117,8 +164,9 @@ def snap_scr(x,y,w=0,h=0):
     x=min(max(x,m+w/2),W-m-w/2); y=min(max(y,LAY['top']+h/2),LAY['bottom']-h/2); return x,y
 def _title(name):
     return ' '.join(w if w.upper() in ('II','III','IV','VI','VII','VIII','IX','X','US','USA','UK','EU','CIA') else (w[:1].upper()+w[1:].lower()) for w in name.split())
-def name_tag(name,fs=36,rot=-3):
-    """ref3 name tag: charcoal rounded bar, yellow Title Case text, slight -3 deg tilt, soft shadow"""
+def name_tag(name,fs=36,rot=0):
+    """ref3 name tag: charcoal rounded bar, yellow Title Case text, upright (user t881u: no tilted text), soft shadow"""
+    log_rot(name,rot)
     ft=_font(fs); t=_title(name); bb=ImageDraw.Draw(Image.new('L',(1,1))).textbbox((0,0),t,font=ft)
     tw,th=bb[2]-bb[0],bb[3]-bb[1]; px,py=int(fs*0.55),int(fs*0.32); w,h=tw+2*px,th+2*py; pad=16
     im=Image.new('RGBA',(w+2*pad,h+2*pad)); sh=Image.new('L',im.size); ImageDraw.Draw(sh).rounded_rectangle([pad,pad+4,pad+w,pad+h+4],radius=int(fs*0.3),fill=120)
@@ -287,7 +335,7 @@ def PathProp(icon,path,a,b,td,col=WHITE,trail='dash',heading=None,counter=None,w
     if isinstance(icon,str): e['icon']=icon; e['isize']=size or 110
     if counter: e['counter']=counter
     return e
-def CountUp(v0,v1,fmt,anchor,a,b,dur=1.0,size=90,col=YEL,rot=-4,txt=None):
+def CountUp(v0,v1,fmt,anchor,a,b,dur=1.0,size=90,col=YEL,rot=0,txt=None):
     """COPY (refs: numbers count up when said).  UPGRADE: ease-out-expo (fast then settles on the spoken value) + 'punch' scale on landing."""
     return _add(kind='count',v0=v0,v1=v1,fmt=fmt,anchor=anchor,a=a,b=b,dur=dur,size=size,col=col,rot=rot,txt=txt or 'count:'+fmt.format(v1))
 def YearTicker(keys,anchor,a,b,size=84,col=WHITE,bg=(200,30,35),txt='year'):
@@ -408,6 +456,16 @@ def _items_el(host):
         elif k=='conn' and e['txt']!='conn:': out.append((e,e['txt'][5:],'label',52))
         elif k=='path' and e.get('counter'): out.append((e,'counter','number',e['counter'].get('size',72)))
     return out
+def _ntok(s): return {w.strip("().,:'\"!?").lower() for w in str(s).replace('flip:','').replace('person:','').split()}-{'','the','of','w','mr','st'}
+def _names_person(tx,persons):
+    tk={w for w in _ntok(tx) if len(w)>=3}
+    return any(tk & {w for w in _ntok(p[1]) if len(w)>=3} for p in persons)
+def rot_check():
+    """t881u: every non-subtitle text must be upright"""
+    out=[]; seen=set()
+    for t,r in ROTLOG:
+        if (t,r) not in seen: seen.add((t,r)); out.append((0.0,'ROT',t,f'{r} deg'))
+    return out
 DLOG=[]
 def auto_declutter(host,TL,total):
     """Template default (t875u), run before check/render: (1) a label/number/badge lives at most to the end of the next narration
@@ -433,6 +491,11 @@ def auto_declutter(host,TL,total):
             for x in live:
                 if x[2]=='badge' and x[1]==tx: DLOG.append(('evict',x[1],round(x[0]['b'],2),'->',round(e['a']-0.02,2),'by person',tx)); x[0]['b']=e['a']-0.02; n+=1
             continue
+        if cls=='label' and _names_person(tx,[x for x in live if x[2]=='person']):   # t883: the medallion tag already names them
+            DLOG.append(('skip',tx,round(e['a'],2),'person tag has it')); e['a']=e['b']=-10.0; n+=1; continue
+        if cls=='person':
+            for x in live:
+                if x[2]=='label' and _names_person(x[1],[(e,tx,cls,size)]): DLOG.append(('evict',x[1],round(x[0]['b'],2),'->',round(e['a']-0.02,2),'by person',tx)); x[0]['b']=e['a']-0.02; n+=1
         if cls=='badge':
             if any(x[2]=='pbadge' and x[1]==tx for x in live): DLOG.append(('skip',tx,round(e['a'],2),'person has it')); e['a']=e['b']=-10.0; n+=1; continue
             vic=[x for x in live if x[2]=='badge' and x[1]==tx]
@@ -479,7 +542,7 @@ def declutter_check(host,TL,total,fps=30,step=5,words=None):
         return i
     for tx,cls,a,b,size in it:
         if cls=='chrome':
-            if b>4.0: bad.append((round(a,2),'CHROME',tx,f'b={b:.2f}>4.0'))
+            if b>2.5: bad.append((round(a,2),'CHROME',tx,f'b={b:.2f}>2.5 (t885u: series title only briefly at the start)'))
             continue
         if cls in ('label','number') and not tx.startswith(('year:','counter:')) and nwords(tx)>DECL['max_words']: bad.append((round(a,2),'WORDS',tx,nwords(tx)))
         if cls in ('label','number','badge'):
@@ -500,6 +563,10 @@ def declutter_check(host,TL,total,fps=30,step=5,words=None):
         if len(labs)>DECL['max_labels']: bad.append((round(t,2),'CLUTTER',len(labs),'|'.join(x[0] for x in labs)))
         if len(nums)>DECL['max_numbers']: bad.append((round(t,2),'NUMBERS',len(nums),'|'.join(x[0] for x in nums)))
         bd=[x[0] for x in vis if x[1]=='badge']; lb=[x[0] for x in labs]
+        pn=[(None,e.get('name_txt') or ''.join(c for c in e['txt'].replace('person:','') if not c.isdigit())) for e in A if e['kind'] in ('person','inset') and env(t,e['a'],e['b'])[0]>=0.6 and t<=e['b']]
+        for x in labs:
+            if x[0] in [p[1] for p in pn] or x[0].startswith(('year:','counter:')): continue
+            if _names_person(x[0],pn): bad.append((round(t,2),'NAMEDUP',x[0],'person tag on screen'))
         for d in set(bd):
             if bd.count(d)>1: bad.append((round(t,2),'DUPBADGE',d,bd.count(d)))
         for d in set(lb):
@@ -509,11 +576,36 @@ def declutter_check(host,TL,total,fps=30,step=5,words=None):
         key=(x[1],x[2]) if x[1] in ('WORDS','STALE','CHROME') else (x[1],x[3])
         if key not in seen: seen.add(key); out.append(x)
     return out,warn
+def _is_text(n):
+    n=str(n)
+    return not (n.startswith(('person:','inset:','badge:','CAP:','path:','icon:','darrow','conn:')) or n.lower().endswith(_IMG) or _chrome(n))
+def anchor_check(host):
+    """t885u: every non-subtitle label must hang on a graphic: a geo point (country / city / pin / route) or an element via on();
+    a fixed screen anchor = floating text = ANCHOR (blocking).  on() targets must be on screen when the label pops."""
+    bad=[]
+    its=[(e,e.get('txt')) for e in host if e.get('label')]+[(e,e.get('txt')) for e in A if e['kind'] in ('count','type','year','flip')]
+    its+=[(dict(e['counter'],a=e['a'],b=e['b']),'counter:'+e['counter']['fmt']) for e in A if e['kind']=='path' and e.get('counter')]
+    for e,tx in its:
+        if e['b']<e['a'] or e['b']<0 or _chrome(str(tx)): continue
+        anc=e['anchor']
+        if anc[0]=='scr': bad.append((round(e['a'],2),'ANCHOR',str(tx),'floating (screen anchor, no graphic)'))
+        elif anc[0]=='on':
+            tg=_find(anc[1],anc[2] if len(anc)>2 else e['a'])
+            if tg is None or tg['a']>e['a']+0.5 or tg['b']<e['a']+0.1: bad.append((round(e['a'],2),'ANCHOR',str(tx),f'target {anc[1]} not on screen'))
+    return bad
 def layout_check(boxes,sizes=None):
     """t880u layout rules: people >= gap_person px apart, people/props/insets/badges >= gap_obj px apart, nothing within edge px of
     the frame; sizes (name -> (kind, px)) inside the measured ranges.  boxes: [(name, (x0,y0,x1,y1))] for one frame."""
     bad=[]; g=lambda b1,b2: max(b2[0]-b1[2],b1[0]-b2[2],b2[1]-b1[3],b1[1]-b2[3])
     kind=lambda n:'person' if n.startswith(('person:','inset:')) else 'prop' if n.lower().endswith(('.jpg','.jpeg')) or n.startswith('icon:') else 'badge' if n.lower().endswith('.png') else None
+    caps=[b for n,b in boxes if n.startswith('CAP:')]   # (ZONES below: t885u one text cluster per beat)
+    for n,b in boxes:   # t881u: nothing crowds the subtitle (labels, people, props, badges, icons)
+        if n.startswith('CAP:') or _chrome(n): continue
+        for c in caps:
+            if g(b,c)<LAY['cap_gap']: bad.append(('CAPGAP',n,f'{max(0,g(b,c)):.0f}px<{LAY["cap_gap"]}'))
+    tb=[(n,b) for n,b in boxes if _is_text(n)]
+    zs={min(2,max(0,int(((b[1]+b[3])/2-LAY['top'])/((LAY['bottom']-LAY['top'])/3)))) for n,b in tb}
+    if len(zs)>=3: bad.append(('ZONES','|'.join(sorted(n[:18] for n,b in tb)),f'{len(zs)} vertical zones'))
     obj=[(n,b,kind(n)) for n,b in boxes if kind(n)]
     for i,(n1,b1,k1) in enumerate(obj):
         if k1!='badge' and (b1[0]<LAY['edge'] or b1[2]>W-LAY['edge'] or b1[1]<LAY['edge'] or b1[3]>H-LAY['edge']): bad.append(('EDGE',n1,''))
@@ -555,7 +647,7 @@ def FlagFill(rings,flag,a,b,mode='grow',dur=0.45,alpha=235,layer='under',glow=(2
 def Whip(t,dur=0.28,strength=0.22):
     """COPY (ref2 12.0 s / 16.1 s): radial zoom-blur 'whip' transition peaking on the cut. Ref way kept as-is."""
     return _add(kind='whip',a=t-dur/2,b=t+dur/2,t0=t,dur=dur,strength=strength,layer='top')
-def TypeLabel(text,anchor,a,b,size=58,col=WHITE,cps=22,rot=-2,txt=None):
+def TypeLabel(text,anchor,a,b,size=58,col=WHITE,cps=22,rot=0,txt=None):
     """COPY (O96 31.6 s 'Biological Boundary'): label typed letter by letter. Ref way kept (cps ~22)."""
     return _add(kind='type',text=text,anchor=anchor,a=a,b=b,size=size,col=col,cps=cps,rot=rot,txt=txt or text)
 # ------------------------------------------------------------------ beats
@@ -614,7 +706,7 @@ def _thick(d,pts,col,w,ol=True):
     for p in (pts[0],pts[-1]): d.ellipse([p[0]-r,p[1]-r,p[0]+r,p[1]+r],fill=col)
 def _counter_sprite(c,val):
     s=c['fmt'].format(val); key=('cnt',s,c.get('size',80),tuple(c.get('col',YEL)))
-    if key not in _CACHE: _CACHE[key]=text_sprite(s,c.get('size',80),tuple(c.get('col',YEL)),rot=c.get('rot',-3))
+    if key not in _CACHE: _CACHE[key]=text_sprite(s,c.get('size',80),tuple(c.get('col',YEL)),rot=c.get('rot',0))
     return _CACHE[key]
 def _draw(fr,v,e,t,vp):
     k=e['kind']; d=ImageDraw.Draw(fr,'RGBA')
@@ -676,7 +768,7 @@ def _draw(fr,v,e,t,vp):
         if key not in _CACHE: _CACHE[key]=text_sprite(e['text'][:n] or ' ',e['size'],e['col'],rot=e['rot'])
         full=('type',e['text'],e['size'],e['col'],e['rot'])
         if full not in _CACHE: _CACHE[full]=text_sprite(e['text'],e['size'],e['col'],rot=e['rot'])
-        x,y=apos(v,e['anchor'],e['dx'],e['dy']); sp=_CACHE[key]; fw=_CACHE[full].width
+        x,y=lead(fr,v,e,t,al,e['size']*0.6); sp=_CACHE[key]; fw=_CACHE[full].width
         paste(fr,sp,x-(fw-sp.width)/2,y,al,1.0*beat_gain(t)); return
     if k=='wipe':
         u=ease((t-e['a'])/e['dur']) if e['a']>0.001 else 1.0
@@ -746,7 +838,7 @@ def _draw(fr,v,e,t,vp):
         if al<1: o.putalpha(o.getchannel('A').point(lambda q:int(q*al)))
         _clip_paste(fr,o,int(x-D/2),int(y-D/2)); return
     if k=='flip':
-        x,y=apos(v,e['anchor'],e['dx'],e['dy']); cur=e['seq'][0][1]; fy=1.0; shade=0
+        x,y=lead(fr,v,e,t,al,e['seq'][0][1].height*0.35); cur=e['seq'][0][1]; fy=1.0; shade=0
         for i,(t0,sp) in enumerate(e['seq']):
             if i==0: continue
             u=(t-t0)/0.32
@@ -788,15 +880,15 @@ def _draw(fr,v,e,t,vp):
             paste(fr,e['spr'],hx,hy,al,sc,-(ang+90)-bank,dsc)
         if 'counter' in e:
             cn=e['counter']; val=cn['v0']+(cn['v1']-cn['v0'])*u; step=cn.get('step',1); val=round(val/step)*step
-            sp=_counter_sprite(cn,val); cx,cy=apos(v,cn['anchor']); paste(fr,sp,cx,cy,al,sc*(1+0.05*(u0>=1)*max(0,1-(t-e['a']-e['td'])/0.25)))
+            sp=_counter_sprite(cn,val); cx,cy=apos(v,cn['anchor'],cn.get('dx',0),cn.get('dy',0)); paste(fr,sp,cx,cy,al,sc*(1+0.05*(u0>=1)*max(0,1-(t-e['a']-e['td'])/0.25)))
         return
     if k=='count':
         u=(t-e['a'])/e['dur']; f=1 if u>=1 else (1-2**(-10*u)); val=e['v0']+(e['v1']-e['v0'])*f
         sp=_counter_sprite(dict(fmt=e['fmt'],size=e['size'],col=e['col'],rot=e['rot']),val)
         punch=1+0.10*math.sin(math.pi*min(1,max(0,(u-1)/0.25*1.0))) if 1<=u<1.25 else 1.0
-        x,y=apos(v,e['anchor'],e['dx'],e['dy']); paste(fr,sp,x,y,al,sc*punch*beat_gain(t),0,dsc); return
+        x,y=lead(fr,v,e,t,al,sp.height*0.35); paste(fr,sp,x,y,al,sc*punch*beat_gain(t),0,dsc); return
     if k=='year':
-        x,y=apos(v,e['anchor'],e['dx'],e['dy']); keys=e['keys']; cur=keys[0][1]; prev=None; u=1
+        x,y=lead(fr,v,e,t,al,e['size']*0.7); keys=e['keys']; cur=keys[0][1]; prev=None; u=1
         for t0,yv in keys:
             if t>=t0: prev=cur if t0!=keys[0][0] else None; cur=yv; u=(t-t0)/0.28
         s=str(cur); ps=str(prev) if prev is not None else s; ft=_font(e['size']); cw=int(e['size']*0.66); n=max(len(s),len(ps))
@@ -873,3 +965,31 @@ def sfx():
         if k=='type' and e['a']>0.2: ev+=[[round(e['a']+i/e['cps'],3),'tick',-34] for i in range(0,len(e['text']),3)]
     for b in BEATS: ev.append([round(b,3),'tick',-30])
     return ev
+
+# ---- t885u/QC: amateur-look rubric (per beat, 0-5, blocking below QC_MIN) -- QC_RULES.md
+QC_MIN=3; STATIC_FILLS=[]   # build_layer records ('reveal'|'flag'|'glow'|'paint', key)
+STYLE_FAMILY='glossy3d-v1'
+def rubric(host,TL,cam_moves,prop_family):
+    """per narration line: motion_continuity (camera move or grow-out entrances), anchored_text (share of labels on a graphic),
+    icon_style (share of props in the house style family), natural_highlights (fills that keep the real terrain: reveal/flag/outline
+    vs painted glow bands).  Returns ([beat dict], [blocking AMATEUR lines])."""
+    its=[(e,e.get('txt')) for e in host if e.get('label')]+[(e,e.get('txt')) for e in A if e['kind'] in ('count','type','year','flip')]
+    props=[e for e in host if str(e.get('txt','')).lower().endswith(('.jpg','.jpeg')) and e.get('skind')=='prop']
+    paint=[k for k,_ in STATIC_FILLS if k=='paint']
+    out=[]; bad=[]
+    for k,(b0,b1) in sorted(TL.items(),key=lambda kv:kv[1][0]):
+        L=[(e,tx) for e,tx in its if e['b']>=e['a'] and b0-0.3<=e['a']<=b1 and not _chrome(str(tx))]
+        anc=[1 for e,tx in L if e['anchor'][0]!='scr']
+        grow=[1 for e,tx in L if e['anchor'][0]=='on' or (e['anchor'][0]=='geo')]
+        mv=cam_moves(b0,b1)
+        sh_anc=(len(anc)/len(L)) if L else 1.0; sh_grow=(len(grow)/len(L)) if L else 1.0
+        P=[e for e in props if e['b']>=e['a'] and e['a']<=b1 and e['b']>=b0]
+        sh_sty=(sum(1 for e in P if prop_family(e['txt'])==STYLE_FAMILY)/len(P)) if P else 1.0
+        cf=[e for e in A if e['kind'] in ('fill','cfill','countryfill') and e['a']<=b1 and e['b']>=b0]
+        nat=1.0 if paint else 5.0
+        sc=dict(line=k,motion_continuity=round(5*(0.5*sh_grow+0.5*(1.0 if mv else 0.6)),1),anchored_text=round(5*sh_anc,1),
+                icon_style=round(5*sh_sty,1),natural_highlights=nat)
+        out.append(sc)
+        for c in ('motion_continuity','anchored_text','icon_style','natural_highlights'):
+            if sc[c]<QC_MIN: bad.append((round(b0,2),'AMATEUR',f'{k}:{c}',sc[c]))
+    return out,bad

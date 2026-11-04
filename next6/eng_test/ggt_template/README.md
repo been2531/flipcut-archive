@@ -44,3 +44,11 @@ Country fills follow the beat: `flag` (identity/story/intro/who-vs-who), `glow` 
   - `SPACING`: person↔person ≥ 120 px, other pairs ≥ 48 px.
   - `EDGE`: ≥ 40 px from the frame edges.
   - `SIZE`: props 9–21 % W, badges 6–11 %, icons 6–12 %, people 14–26 % (hero 30–40 %).
+
+## Text anchoring, QC (t881u–t885u)
+- All non-subtitle text is upright (0°). Name tags and every `rot=` default are 0. Any rotated text sprite fails the ROT check.
+- Labels hang on a graphic: `geo(...)` or `on('<element txt>', at)`. They grow out of it (0.35 s) and keep a leader line when more than 90 px away (`anim.lead`).
+  - One text cluster per beat (ZONES).
+  - Series title only 0–2 s.
+- Natural river highlight: fill colour `'reveal'` (`engine.river_reveal`), with no painted band.
+- All rules are blocking, and `check.json.quality` holds the per-beat amateur-look rubric. Full list with origins: `research/ggt_refs/QC_RULES.md`.

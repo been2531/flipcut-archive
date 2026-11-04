@@ -8,15 +8,15 @@ for e in EL:
 # ---- hook: facing pair over the map (frame 0 / cover shows both faces)
 HA=0.75; hb=end('L02')+0.1
 Person(ALX,scr(204,600),HA,hb,230,flag=FL+'/russia_flag.png',name='ALEXANDER II',bubble=('Why sell?',wi('L02','why')-0.05,hb),txt='person:alexander')
-Person(SEW,scr(864,1152),HA+0.1,hb,250,flag=FL+'/usa_flag.png',name='SEWARD',txt='person:seward')
+Person(SEW,scr(864,1104),HA+0.1,hb,250,flag=FL+'/usa_flag.png',name='SEWARD',txt='person:seward')
 # ---- L05 Crimean War: the Tsar again, deep in debt
 e5=end('L05')+0.1
 Person(ALX,scr(744,600),wi('L05','lost')-0.1,e5,300,flag=FL+'/russia_flag.png',name='TSAR',txt='person:alexander5')
 # ---- L06-L07 the envoy and the deal
 e7=end('L07')+0.15; e8=end('L08')+0.1
 Person(STK,scr(192,960),wi('L06','offered')-0.1,e7,300,flag=FL+'/russia_flag.png',name='STOECKL',txt='person:stoeckl')
-Person(SEW,scr(816,1104),wi('L07','secretary')-0.1,e8,300,flag=FL+'/usa_flag.png',txt='person:seward7')
-FlipLabel([(wi('L07','secretary')-0.05,'SECRETARY'),(wi('L07','william')-0.05,'W. SEWARD')],scr(816,1296),wi('L07','secretary')-0.05,e8,40,txt='flip:seward')
+Person(SEW,scr(816,1104),wi('L07','secretary')-0.1,e8,300,flag=FL+'/usa_flag.png',name='SEWARD',txt='person:seward7')   # the tag names him -> the W. SEWARD flip label is auto-skipped (NAMEDUP)
+# t883: the separate 'W. SEWARD' flip label is gone; the medallion tag names him (NAMEDUP rule)
 DoubleArrow(scr(336,960),scr(672,1056),wi('L07','signed')-0.1,e7,col=YEL)
 Connector(scr(336,1080),scr(672,1176),wi('L07','deal')-0.1,e7,label='$7.2M',dur=0.35,travel=0.8,size=48)
 # ---- L13 ending: the two signatories as insets (circle -> hexagon on 'smart deal')

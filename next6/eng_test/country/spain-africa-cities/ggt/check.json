@@ -1,6 +1,104 @@
 {
  "command": "python3 scenes.py check",
- "pass_criteria": "0 CUT, 0 OVERLAP (>4% of smaller bbox) among labels/props/subtitles (badges exempt, episode.json check_ignore pairs allowed), 0 UI (label/prop bbox below y=1500 or in the right action-button column x>990,y>880), 0 STATIC (>3.0 s with no camera change and no new element), declutter (t875u): 0 CLUTTER (>3 text labels on screen), 0 NUMBERS (>1 big number), 0 WORDS (label >3 words), 0 STALE (label past the end of the next narration line), 0 DUPBADGE/DUPLABEL, 0 CHROME (series tag past 4 s)",
+ "rules_doc": "research/ggt_refs/QC_RULES.md",
+ "quality": {
+  "rubric": "amateur-look rubric per beat, 0-5 each, any score < 3 = blocking AMATEUR line (QC_RULES.md)",
+  "min_score": 3,
+  "beats": [
+   {
+    "line": "L01",
+    "motion_continuity": 5.0,
+    "anchored_text": 5.0,
+    "icon_style": 5.0,
+    "natural_highlights": 5.0
+   },
+   {
+    "line": "L02",
+    "motion_continuity": 5.0,
+    "anchored_text": 5.0,
+    "icon_style": 5.0,
+    "natural_highlights": 5.0
+   },
+   {
+    "line": "L03",
+    "motion_continuity": 5.0,
+    "anchored_text": 5.0,
+    "icon_style": 5.0,
+    "natural_highlights": 5.0
+   },
+   {
+    "line": "L04",
+    "motion_continuity": 5.0,
+    "anchored_text": 5.0,
+    "icon_style": 5.0,
+    "natural_highlights": 5.0
+   },
+   {
+    "line": "L05",
+    "motion_continuity": 5.0,
+    "anchored_text": 5.0,
+    "icon_style": 5.0,
+    "natural_highlights": 5.0
+   },
+   {
+    "line": "L06",
+    "motion_continuity": 4.0,
+    "anchored_text": 5.0,
+    "icon_style": 5.0,
+    "natural_highlights": 5.0
+   },
+   {
+    "line": "L07",
+    "motion_continuity": 5.0,
+    "anchored_text": 5.0,
+    "icon_style": 5.0,
+    "natural_highlights": 5.0
+   },
+   {
+    "line": "L08",
+    "motion_continuity": 5.0,
+    "anchored_text": 5.0,
+    "icon_style": 5.0,
+    "natural_highlights": 5.0
+   },
+   {
+    "line": "L09",
+    "motion_continuity": 4.0,
+    "anchored_text": 5.0,
+    "icon_style": 5.0,
+    "natural_highlights": 5.0
+   },
+   {
+    "line": "L10",
+    "motion_continuity": 5.0,
+    "anchored_text": 5.0,
+    "icon_style": 5.0,
+    "natural_highlights": 5.0
+   },
+   {
+    "line": "L11",
+    "motion_continuity": 5.0,
+    "anchored_text": 5.0,
+    "icon_style": 5.0,
+    "natural_highlights": 5.0
+   },
+   {
+    "line": "L12",
+    "motion_continuity": 5.0,
+    "anchored_text": 5.0,
+    "icon_style": 5.0,
+    "natural_highlights": 5.0
+   },
+   {
+    "line": "L13",
+    "motion_continuity": 5.0,
+    "anchored_text": 5.0,
+    "icon_style": 5.0,
+    "natural_highlights": 5.0
+   }
+  ]
+ },
+ "pass_criteria": "ALL issue lines are blocking (QC_RULES.md) except OVERLAP pairs listed in episode.json check_ignore. Rules: CUT, OVERLAP, UI, STATIC, CLUTTER, NUMBERS, WORDS, STALE, DUPBADGE, DUPLABEL, CHROME (series title <= 2.5 s), ROT (any non-subtitle text != 0 deg), CAPGAP (< 77 px to the subtitle box), SPACING (people < 120 px, other objects < 48 px), EDGE (< 40 px to frame edge), SIZE (props 9-21 % W, badges 6-11 %, icons 6-12 %, people 14-26 %, hero 30-40 %), NAMEDUP (label repeats an on-screen person tag), ANCHOR (label with a screen anchor or an absent on() target), ZONES (text in 3 vertical zones at once), LICENCE (asset not in ASSET_LICENSES.json / sha1 changed / not commercial), AMATEUR (rubric score < 3). Legacy summary:  0 CUT, 0 OVERLAP (>4% of smaller bbox) among labels/props/subtitles (badges exempt, episode.json check_ignore pairs allowed), 0 UI (label/prop bbox below y=1500 or in the right action-button column x>990,y>880), 0 STATIC (>3.0 s with no camera change and no new element), declutter (t875u): 0 CLUTTER (>3 text labels on screen), 0 NUMBERS (>1 big number), 0 WORDS (label >3 words), 0 STALE (label past the end of the next narration line), 0 DUPBADGE/DUPLABEL, 0 CHROME (series tag past 4 s)",
  "issues": [],
  "blocking": []
 }

@@ -1,0 +1,44 @@
+{
+ "alaska-purchase": {
+  "frames": 154,
+  "with_text": 136,
+  "mean_texts": 2.65,
+  "zones_dist": {
+   "1": 60,
+   "2": 73,
+   "3": 3
+  },
+  "pct_3zones": 2.2,
+  "median_spread_pctH": 18.0,
+  "min_gap_sub_pctH": 6.0,
+  "p10_gap_sub_pctH": 8.2
+ },
+ "egypt-nile-ribbon": {
+  "frames": 126,
+  "with_text": 111,
+  "mean_texts": 1.97,
+  "zones_dist": {
+   "1": 55,
+   "2": 56,
+   "3": 0
+  },
+  "pct_3zones": 0.0,
+  "median_spread_pctH": 6.5,
+  "min_gap_sub_pctH": 4.8,
+  "p10_gap_sub_pctH": 8.8
+ },
+ "spain-africa-cities": {
+  "frames": 141,
+  "with_text": 126,
+  "mean_texts": 2.38,
+  "zones_dist": {
+   "1": 39,
+   "2": 84,
+   "3": 3
+  },
+  "pct_3zones": 2.4,
+  "median_spread_pctH": 17.5,
+  "min_gap_sub_pctH": 5.8,
+  "p10_gap_sub_pctH": 6.4
+ }
+}

@@ -14,10 +14,10 @@ Label('ALASKA',geo(-152,64),0,hb,80,dx=10,dy=-60); Label('RUSSIA',geo(-178,67.5)
 Badge('russia_flag.png',geo(-178,67.5),0,hb,dy=-100)
 Prop('raw_bag.jpg',scr(264,1152),0,hb,'L',-6)
 t2=wi('L02','two')-0.05
-Label('$7.2M',scr(264,948),0,t2,100,YEL,rot=-6)
-Label('WHY IS IT LIKE THAT? · PART 1',scr(540,150),0,3.6,38,rot=0)
-Label('2 CENTS / ACRE',scr(540,330),t2,hb,62,YEL,rot=-4)
-Label('WHY SELL?',scr(270,870),wi('L02','why'),hb,60,YEL,rot=-3)
+Label('$7.2M',on('raw_bag.jpg',0),0,t2,100,YEL,dy=-204)   # t885u: grows out of the bag
+Label('WHY IS IT LIKE THAT? · PART 1',scr(540,150),0,2.0,38)   # series title: brief (t885u)
+Label('2 CENTS / ACRE',geo(-152,64),t2,hb,62,YEL,dx=-150,dy=40)   # under ALASKA (one cluster on the subject)
+Label('WHY SELL?',scr(270,870),wi('L02','why'),hb,60,YEL)
 # ---- L03 explorers
 CAM+= [(beg('L03')-0.05,-163.5,62,38.5),(beg('L03')+0.9,-172,61,40)]
 a3=beg('L03')+0.6; e3=end('L03')+0.1
@@ -36,17 +36,17 @@ path=[]
 for i in range(41):
     u=i/40; lo=224.7+(30.3-224.7)*u; la=57.05+(59.9-57.05)*u+6.5*math.sin(math.pi*u); path.append((lo if lo<=180 else lo-360,la))
 EL.append(dict(kind='route',path=path,a=ph,b=end('L05')-0.2,td=pe-ph,col=(255,255,255),eased=True))
-Label('FAR AWAY',scr(540,300),wi('L04','half'),pe,58)
+# t885u: 'FAR AWAY' dropped: the camera whips along the route, a text pinned to it would fly off; route + ST. PETERSBURG pin carry it
 Dot(geo(30.3,59.9),pe-0.25,end('L04')+0.5,14,(255,224,40))
-Label('ST. PETERSBURG',geo(30.3,59.9),pe-0.2,end('L04')+0.5,58,dy=-80,rot=-3)
-Label('CAPITAL',geo(30.3,59.9),pe-0.1,end('L04')+0.5,44,YEL,dy=72,rot=-3)
+Label('ST. PETERSBURG',geo(30.3,59.9),pe-0.2,end('L04')+0.5,58,dy=-80)
+Label('CAPITAL',geo(30.3,59.9),pe-0.1,end('L04')+0.5,44,YEL,dy=72)
 # ---- L05 Crimean War
 CAM+= [(end('L04')+0.6,30.3,59.9,30),(beg('L05')+0.9,34.5,46.0,18)]
 a5=beg('L05')+0.7; e5=end('L05')+0.1
-Label('CRIMEAN WAR',scr(540,330),a5-0.2,e5,70); Label('1853-56',scr(540,430),a5,e5,62,YEL,rot=-3)
+Label('CRIMEAN WAR',geo(34.2,45.3),beg('L05')+0.9,e5,70,dy=-160); Label('1853-56',geo(34.2,45.3),a5,e5,62,YEL,dy=130)   # on the Crimea loop
 Loop(geo(34.2,45.3),wi('L05','crimean'),e5,80)
 Prop('raw_cannon.jpg',scr(250,1120),wi('L05','lost')-0.1,e5,340,4)
-Label('DEBT',scr(780,1150),wi('L05','debt')-0.05,e5,100,(255,90,80),rot=-7)
+Label('DEBT',on('person:alexander5'),wi('L05','debt')-0.05,e5,100,(255,90,80),dy=-200)   # hangs from the Tsar
 # ---- L06 Britain next door
 a6=beg('L06')-0.4; ar6=wi('L06','britain')+0.35
 CAM+= [(a6,34.5,46.0,18),(ar6,-138,57,42)]
@@ -63,18 +63,18 @@ Label('USA',geo(-121,47),wi('L06','america')-0.05,e6,62,dx=-85,dy=-235)
 CAM+= [(end('L06')-0.1,-138,57,42),(beg('L07')+0.6,-152,62,32)]
 a7=beg('L07')+0.3; e7=end('L07')+0.15; sg=wi('L07','signed')
 R.US_T[0]=sg   # Alaska fill: Russian flag -> US flag when the treaty is signed
-Label('MARCH 30, 1867',scr(540,320),wi('L07','march'),e7,66,YEL,rot=-2)
+Label('MARCH 30, 1867',geo(-152,64.5),wi('L07','march'),e7,66,YEL,dy=-150)
 Label('ALASKA',geo(-152,64.5),a7,end('L08')+0.1,72,dy=-60)
 Badge('russia_flag.png',geo(-152,64.5),a7,sg,dx=-250,dy=-60)
 Badge('usa_flag.png',geo(-152,64.5),sg,end('L08')+0.1,dx=-250,dy=-60)
 Prop('raw_scroll.jpg',scr(235,1110),wi('L07','secretary')-0.2,e7,330,-5)
-Label('SOLD!',scr(560,530),sg,e7,110,YEL,rot=-9)
+Label('SOLD!',geo(-152,64.5),sg,e7,110,YEL,dy=50)
 # ---- L08 folly
 CAM+= [(end('L07'),-152,62,32),(end('L08'),-152,62,29.5)]
 e8=end('L08')+0.1
 Prop('raw_icebox.jpg',scr(780,1050),wi('L08','called')-0.1,e8,300,5)
-Label("SEWARD'S FOLLY",scr(540,500),wi('L08','folly')-0.2,e8,62,rot=-3)
-Label("SEWARD'S ICEBOX",scr(540,610),wi('L08','icebox')-0.25,e8,62,(160,220,255),rot=-3)
+Label("SEWARD'S FOLLY",on('raw_icebox.jpg'),wi('L08','folly')-0.2,e8,62,dx=60,dy=-270)
+Label("SEWARD'S ICEBOX",on('raw_icebox.jpg'),wi('L08','icebox')-0.25,e8,62,(160,220,255),dx=60,dy=-190)
 # ---- L09 gold
 CAM+= [(beg('L09')-0.15,-152,62,29.5),(beg('L09')+0.7,-141,62.5,20)]
 a9=beg('L09')+0.5; e9=end('L09')+0.1
@@ -89,10 +89,9 @@ Prop('raw_goldpan.jpg',scr(300,1110),wi('L09','gold')+0.05,e9,300,0)
 CAM+= [(beg('L10')-0.1,-141,62.5,20),(beg('L10')+0.7,-150,67.0,17)]
 a10=beg('L10')+0.5; e10=end('L10')+0.1
 Dot(geo(-148.4,70.3),wi('L10','oil')-0.1,e10,13,YEL); Loop(geo(-148.4,70.3),wi('L10','oil'),e10,58)
-Label('1968',scr(540,330),wi('L10','1968'),e10,76,YEL)
+Label('1968',geo(-148.4,70.3),wi('L10','1968'),e10,76,YEL,dy=-110)
 Label('PRUDHOE BAY',geo(-148.4,70.3),wi('L10','prudhoe')-0.1,e10,58,dy=110)
 Prop('raw_oil.jpg',scr(780,1080),wi('L10','oil')+0.05,e10,300,0)
-Label('ALASKA',geo(-152,64.0),a10,e10,64,dy=-110)
 # ---- L12 Bering Strait
 CAM+= [(beg('L12')-0.2,-150,67.0,17),(beg('L12')+0.9,-169,65.8,12)]
 a12=beg('L12')+0.6; e12=end('L12')+0.1
@@ -106,11 +105,11 @@ CAM+= [(beg('L13')-0.25,-169,65.8,12),(beg('L13')+0.9,-162,62,40),(TOTAL,-163.5,
 a13=beg('L13')+0.6
 Label('ALASKA',geo(-152,64),a13,TOTAL+1,80,dx=10,dy=-60); Label('RUSSIA',geo(-178,67.5),a13,TOTAL+1,70)
 Badge('usa_flag.png',geo(-152,64),a13+0.1,TOTAL+1,dx=10,dy=-160)   # t880u: Russia = Alexander II inset + flag fill (no badge crowding the inset)
-Prop('raw_bag.jpg',scr(820,1090),wi('L13','russia')-0.1,TOTAL+1,300,-6); Label('$7.2M',scr(770,1280),wi('L13','seven')-0.05,TOTAL+1,100,YEL,rot=-6)
-Label('MISTAKE OR STEAL?',scr(540,300),wi('L13','mistake')-0.1,TOTAL+1,56,(255,150,140),rot=-2)
+Prop('raw_bag.jpg',scr(820,1090),wi('L13','russia')-0.1,TOTAL+1,300,-6); Label('$7.2M',on('raw_bag.jpg',wi('L13','seven')),wi('L13','seven')-0.05,TOTAL+1,100,YEL,dx=-70,dy=122)
+Label('MISTAKE OR STEAL?',geo(-152,64),max(wi('L13','mistake')-0.1,beg('L13')+0.95),TOTAL+1,56,(255,150,140),dx=-200,dy=40)
 Prop('raw_oil.jpg',scr(290,1090),wi('L13','prudhoe')-0.1,TOTAL+1,270,0)
-Label('10 BILLION+',scr(290,1258),wi('L13','ten')-0.05,TOTAL+1,62,YEL,rot=-3)
-Label('BARRELS OF OIL',scr(290,1326),wi('L13','barrels')-0.05,TOTAL+1,40,rot=-3)
+Label('10 BILLION+',on('raw_oil.jpg',wi('L13','ten')),wi('L13','ten')-0.05,TOTAL+1,62,YEL,dy=106)
+Label('BARRELS OF OIL',on('raw_oil.jpg',wi('L13','ten')),wi('L13','barrels')-0.05,TOTAL+1,40,dy=172)
 # ==== v3 PEOPLE layer (type=people) — PD portraits, see portraits/SOURCES.json
 exec(open(HERE+'/people.py').read()) if os.path.exists(HERE+'/people.py') else None
 AN.auto_declutter(EL,T,TOTAL)   # t875u declutter (template default)
@@ -169,6 +168,19 @@ def bboxes(t):
         if a<=t<b:
             bb=spr.getchannel('A').point(lambda q:255 if q>90 else 0).getbbox(); w,h=bb[2]-bb[0],bb[3]-bb[1]; out.append(('CAP:'+txt,(W/2-w/2,CAP_Y-h/2,W/2+w/2,CAP_Y+h/2)))
     return out+AN.bboxes(v,t)
+
+def _cam_moves(b0,b1):
+    p=None
+    for i in range(int(b0*8),int(b1*8)+1):
+        c=cam_at(i/8)
+        if p and (abs(math.log(c[2]/p[2]))>0.002 or math.hypot(c[0]-p[0],c[1]-p[1])/c[2]>0.001): return True
+        p=c
+    return False
+def _prop_family(name):
+    A_=json.load(open('/workspace/next6/eng_test/ggt_template/ASSET_LICENSES.json')); n=os.path.basename(str(name))
+    for f in A_.get('files',[]):
+        if f.get('kind')=='prop' and os.path.basename(f.get('path',''))==n and HERE.rstrip('/').split('/')[-2] in f.get('path',''): return f.get('style_family')
+    return None
 def check():
     bad=[]
     for i in range(0,NF,5):
@@ -194,7 +206,8 @@ def check():
     for i in range(0,NF,5):   # layout rules (t880u)
         for x in AN.layout_check(bboxes(i/FPS)):
             if x not in seen2: seen2.add(x); res.append((round(i/FPS,2),)+x)
-    res+=AN.size_check(EL)
+    res+=AN.size_check(EL)+AN.rot_check()+AN.anchor_check(EL)
+    rb,rbad=AN.rubric(EL,T,_cam_moves,_prop_family); res+=rbad; print('RUBRIC '+json.dumps(rb))
     for w in dw: print('WARN',w)
     return res+dc
 def render_chunk(i0,i1,out):

@@ -31,6 +31,22 @@ def _fill(bg,m,col,a,gs):
     ew=max(3,int(5*min(gs,1.6))|1)
     edge=Image.fromarray(np.clip(np.array(m.filter(ImageFilter.MaxFilter(ew)),int)-np.array(m.filter(ImageFilter.MinFilter(3)),int),0,255).astype('uint8'))
     out.paste(Image.new('RGB',bg.size,tuple(min(255,c+120) for c in col)),(0,0),edge); return out
+def river_reveal(bg,m,gs,land=None,desat=0.55,col=(150,255,170)):
+    """t884u natural river/valley highlight (replaces the painted green band): the REAL satellite pixels inside the mask stay
+    (slightly richer), the land around it is desaturated + dimmed so the valley reads by contrast, plus a faint soft glow and a
+    1-2 px light edge that follow the true mask geometry.  No paint over the terrain."""
+    mf=m.filter(ImageFilter.GaussianBlur(1.2*gs)); A=np.array(mf,float)[...,None]/255
+    base=np.array(bg,float); grey=np.array(ImageEnhance.Color(bg).enhance(1-desat),float)*0.86
+    rich=np.array(ImageEnhance.Contrast(ImageEnhance.Color(bg).enhance(1.25)).enhance(1.06),float)
+    if land is not None: L=np.array(land.filter(ImageFilter.GaussianBlur(3*gs)),float)[...,None]/255
+    else: L=1.0
+    out=base*(1-L)+L*(grey*(1-A)+rich*A)
+    gl=np.array(m.filter(ImageFilter.MaxFilter(max(3,int(5*gs)|1))).filter(ImageFilter.GaussianBlur(10*min(gs,1.5))),float)[...,None]/255
+    gl=gl*(1-A)*0.30; out=out*(1-gl)+np.array(col,float)*gl
+    ew=max(3,int(3*min(gs,1.6))|1)
+    edge=np.clip(np.array(m.filter(ImageFilter.MaxFilter(ew)),float)-np.array(m,float),0,255)[...,None]/255*0.45
+    out=out*(1-edge)+np.array((225,255,225),float)*edge
+    return Image.fromarray(np.clip(out,0,255).astype('uint8'))
 def fill_spec(key,rs,line=None,flag=None,col=(255,170,60),alpha=None,odd=False,emph=None):
     """static-layer fill chosen by emphasis (anim.resolve_emphasis): flag -> flag_spec, glow -> solid glow, mute -> grey wash,
     outline (why beat, not the oddity) -> None (no fill; build_layer skips it, satellite stays visible)."""
@@ -50,7 +66,9 @@ def build_layer(name,fills,cache,ocean=True):
     x0=(meta['x0']/math.pi+1)/2*WPX; x1=(meta['x1']/math.pi+1)/2*WPX; y0=(1-meta['ytop']/math.pi)/2*WPX; y1=(1-meta['ybot']/math.pi)/2*WPX
     f=im.width/(x1-x0); L=dict(x0=x0,y0=y0,f=f,w=im.width,h=im.height,name=name)
     fills=[fl for fl in fills if fl]
-    keyset=json.dumps([name,'v4flag']+[(k[0],k[2:],os.path.getsize(k[2]) if isinstance(k[2],str) else 0) if not callable(k[1]) else (k[0],'fn',k[2:]) for k in fills],default=str)
+    for fl in fills:   # QC rubric natural_highlights: what each static fill does to the terrain
+        AN.STATIC_FILLS.append(('reveal' if fl[2]=='reveal' else 'flag' if isinstance(fl[2],str) else 'paint' if callable(fl[1]) else 'glow',fl[0]))
+    keyset=json.dumps([name,'v5reveal']+[(k[0],k[2:],os.path.getsize(k[2]) if isinstance(k[2],str) and os.path.exists(k[2]) else 0) if not callable(k[1]) else (k[0],'fn',k[2:]) for k in fills],default=str)
     import hashlib; hk=hashlib.md5(keyset.encode()).hexdigest()[:10]; cp=f"{cache}/L_{name}_{hk}.jpg"
     if os.path.exists(cp): L['img']=Image.open(cp); L['img'].load(); return L
     gs=max(0.6,min(3.0,f*0.7))
@@ -71,7 +89,7 @@ def build_layer(name,fills,cache,ocean=True):
             m=Image.new('L',bg.size,0); d=ImageDraw.Draw(m)
             for r in rs: d.polygon([toL(*p) for p in r],fill=255)
             if not (key.endswith('_noclip') and f<10): m=Image.fromarray(np.minimum(np.array(m),np.array(land)))
-        bg=flag_texture(bg,m,col,gs,alpha=al) if isinstance(col,str) else _fill(bg,m,col,al,gs)
+        bg=river_reveal(bg,m,gs,land) if col=='reveal' else flag_texture(bg,m,col,gs,alpha=al) if isinstance(col,str) else _fill(bg,m,col,al,gs)
     bg.save(cp,quality=93); L['img']=bg; return L
 # ------------------------------------------------------------------ timeline
 def setup(here,lead=0.30,gap=0.28,extra=None,tail=0.6):
@@ -98,7 +116,8 @@ def wi(k,word,occ=0):
     raise KeyError((k,word))
 # ------------------------------------------------------------------ sprites
 def _font(sz): return ImageFont.truetype(FONT,sz)
-def text_sprite(t,size=70,col='white',rot=-4,stroke=None):
+def text_sprite(t,size=70,col='white',rot=0,stroke=None):
+    AN.log_rot(t,rot)
     ft=_font(size); st=stroke or max(4,size//12); bb=ImageDraw.Draw(Image.new('L',(1,1))).textbbox((0,0),t,font=ft,stroke_width=st)
     w,h=bb[2]-bb[0]+60,bb[3]-bb[1]+60; im=Image.new('RGBA',(w,h)); d=ImageDraw.Draw(im)
     d.text((w//2+5,h//2+6),t,font=ft,fill=(0,0,0,150),anchor='mm',stroke_width=st+2,stroke_fill=(0,0,0,150)); im=im.filter(ImageFilter.GaussianBlur(4))
@@ -153,12 +172,12 @@ class View:
     def __call__(s,lo,la): X,Y=XY(lo,la); return ((X-s.Xc)/s.k+W/2,(Y-s.Yc)/s.k+H/2)
     def pxkm(s,la): return WPX/(40075.0*math.cos(math.radians(la)))/s.k
 # ------------------------------------------------------------------ elements
-EL=[]; CANW=[]
+EL=[]; CANW=[]; AN.HOST=EL; on=AN.on
 def pop_env(t,a,b,dur=None):
     """v3 envelope (anim.env): pop-in 0->110->100 % in 0.25 s (C1 spring), pop-out 100->108->0 in 0.18 s"""
     al,sc,_=AN.env(t,a,b,dur); return al,sc
 geo=lambda lo,la:('geo',lo,la); scr=lambda x,y:('scr',x,y)
-def Label(text,anchor,a,b,size=70,col='white',rot=-4,dx=0,dy=0): EL.append(dict(kind='spr',spr=text_sprite(text,size,col,rot),anchor=anchor,a=a,b=b,dx=dx,dy=dy,txt=text,size=size))
+def Label(text,anchor,a,b,size=70,col='white',rot=0,dx=0,dy=0): EL.append(dict(kind='spr',spr=text_sprite(text,size,col,rot),anchor=anchor,a=a,b=b,dx=dx,dy=dy,txt=text,size=size,label=True))
 def Prop(name,anchor,a,b,w='M',rot=0,dx=0,dy=0,bob=True):
     """props on the S/M/L scale (anim.LAY: 11/15/19 % of frame width; legacy pixel widths map to the nearest token); screen anchors
     snap to the 12 px grid inside the safe area"""
@@ -175,6 +194,7 @@ def km_rings(rs,min_pts=4):
     allp=[q for r in rs for q in r]; lo_c=(min(q[0] for q in allp)+max(q[0] for q in allp))/2; la_c=(min(q[1] for q in allp)+max(q[1] for q in allp))/2
     return [[((q[0]-lo_c)*111.32*math.cos(math.radians(q[1])),(q[1]-la_c)*110.57) for q in r] for r in rs if len(r)>=min_pts]
 def apos(v,anc,dx,dy):
+    if anc[0]=='on': return AN.apos(v,anc,dx,dy)
     if anc[0]=='geo': x,y=v(anc[1],anc[2]); return x+dx,y+dy
     return anc[1]+dx,anc[2]+dy
 def _paste_clip(fr,s,x,y):
@@ -200,7 +220,7 @@ def draw_el(fr,d,v,e,t):
     if al<=0: return
     k=e['kind']
     if k=='spr':
-        x,y=apos(v,e['anchor'],e['dx'],e['dy']); rot=0
+        x,y=AN.lead(fr,v,e,t,al,e['spr'].height*0.3) if e.get('label') else apos(v,e['anchor'],e['dx'],e['dy']); rot=0
         if e.get('bob'): y+=6*math.sin(2*math.pi*(t-e['a'])/2.4); rot=1.5*math.sin(2*math.pi*(t-e['a'])/3.1)
         sc*=AN.breathe(t,e['a'])*AN.beat_gain(t)
         AN.paste(fr,e['spr'],x,y,al,sc,rot,dsc)
@@ -287,6 +307,19 @@ def bboxes(t):
         if a<=t<b:
             bb=spr.getchannel('A').point(lambda q:255 if q>90 else 0).getbbox(); w,h=bb[2]-bb[0],bb[3]-bb[1]; out.append(('CAP:'+txt,(W/2-w/2,CAP_Y-h/2,W/2+w/2,CAP_Y+h/2)))
     return out+AN.bboxes(v,t)
+
+def _cam_moves(b0,b1):
+    p=None
+    for i in range(int(b0*8),int(b1*8)+1):
+        c=cam_at(i/8)
+        if p and (abs(math.log(c[2]/p[2]))>0.002 or math.hypot(c[0]-p[0],c[1]-p[1])/c[2]>0.001): return True
+        p=c
+    return False
+def _prop_family(name):
+    A_=json.load(open('/workspace/next6/eng_test/ggt_template/ASSET_LICENSES.json')); n=os.path.basename(str(name))
+    for f in A_.get('files',[]):
+        if f.get('kind')=='prop' and os.path.basename(f.get('path',''))==n and G['HERE'].rstrip('/').split('/')[-2] in f.get('path',''): return f.get('style_family')
+    return None
 def check(ignore=()):
     bad=[]; seen=set()
     for i in range(0,G['NF'],5):
@@ -311,7 +344,8 @@ def check(ignore=()):
     for i in range(0,G['NF'],5):   # layout rules (t880u): spacing between people / props / badges, edge margin
         for x in AN.layout_check(bboxes(i/FPS)):
             if x not in seen: seen.add(x); res.append((round(i/FPS,2),)+x)
-    res+=AN.size_check(EL)
+    res+=AN.size_check(EL)+AN.rot_check()+AN.anchor_check(EL)
+    rb,rbad=AN.rubric(EL,G['TL'],_cam_moves,_prop_family); res+=rbad; print('RUBRIC '+json.dumps(rb))
     for w in dw: print('WARN',w)
     return res+dc
 def sfx_events(named=None):
