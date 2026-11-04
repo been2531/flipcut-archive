@@ -421,19 +421,21 @@
   "s2y16": {
    "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
    "source_url": "https://s2maps.eu (EOX s2cloudless 2016, WMTS layer s2cloudless_3857, https://tiles.maps.eox.at)",
-   "attribution": "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)",
+   "attribution": "Satellite imagery: Sentinel-2 cloudless by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), licensed CC BY 4.0",
    "credit_required": true,
    "credit_token": "EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)",
    "commercial_ok": true,
-   "notes": "2016 vintage only; EOX 2018+ is CC BY-NC-SA (forbidden)"
+   "notes": "2016 vintage only; EOX 2018+ is CC BY-NC-SA (forbidden)",
+   "attribution_note": "paste this exact text into descriptions; never add a URL (titles/descriptions are URL-free, blocking META_URL)"
   },
   "usgs+s2y16": {
    "license": "CC BY 4.0 (EOX s2cloudless 2016); USGS part public domain (skipped outside US)",
    "source_url": "https://s2maps.eu",
-   "attribution": "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)",
+   "attribution": "Satellite imagery: Sentinel-2 cloudless by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), licensed CC BY 4.0",
    "credit_required": true,
    "credit_token": "EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)",
-   "commercial_ok": true
+   "commercial_ok": true,
+   "attribution_note": "paste this exact text into descriptions; never add a URL (titles/descriptions are URL-free, blocking META_URL)"
   }
  },
  "engines": {

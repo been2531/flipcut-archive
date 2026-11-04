@@ -47,8 +47,11 @@ Country fills follow the beat: `flag` (identity/story/intro/who-vs-who), `glow` 
 
 ## Text anchoring, QC (t881u–t885u)
 - All non-subtitle text is upright (0°). Name tags and every `rot=` default are 0. Any rotated text sprite fails the ROT check.
-- Labels hang on a graphic: `geo(...)` or `on('<element txt>', at)`. They grow out of it (0.35 s) and keep a leader line when more than 90 px away (`anim.lead`).
+- Labels hang on a graphic: `geo(...)` or `on('<element txt>', at)`. They grow out of it (0.35 s) and sit against it: box ≤ 60 px from the point, its `Loop` ring or the `on()` element (LDIST).
+  - t892u: no leader lines, no dot under/near text (LEADER / LDOT), no arrow end touching text (LLINE). Mark cities with `Loop`, not `Dot`.
+  - t893u: every non-subtitle text stays fully visible ≥ max(1.2 s, 0.25 s/word + 0.6 s) (DWELL) and a beat cluster changes text at most once per 0.8 s (CHURN). `auto_declutter` → `enforce_dwell` holds, drops or merges automatically; check `scenes.py declutter`.
+  - meta.json titles/descriptions are URL-free (META_URL, blocking); paste the attribution text from ASSET_LICENSES.json.
   - One text cluster per beat (ZONES).
-  - Series title only 0–2 s.
+  - Series title only at the start (≤ 2.5 s; 2.4 s so its 7 words pass DWELL).
 - Natural river highlight: fill colour `'reveal'` (`engine.river_reveal`), with no painted band.
 - All rules are blocking, and `check.json.quality` holds the per-beat amateur-look rubric. Full list with origins: `research/ggt_refs/QC_RULES.md`.

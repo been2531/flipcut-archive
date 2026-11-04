@@ -87,7 +87,7 @@ class View:
 EL=[]
 import sys as _sys; _sys.dont_write_bytecode=True; _sys.path.insert(0,'/workspace/next6/eng_test/ggt_template'); import anim as AN
 from anim import Person,Hero,Inset,FlipLabel,Connector,DoubleArrow,FacingPair,FillWipe,OutlineDraw,PathProp,CountUp,YearTicker,InvasionArrow,Flash,Carry
-_EP=json.load(open(HERE+'/episode.json')); AN.set_episode(_EP); AN.HOST=EL; on=AN.on
+_EP=json.load(open(HERE+'/episode.json')); AN.set_episode(_EP); AN.HOST=EL; on=AN.on; AN.VIEW[0]=lambda t: View(t)   # t893u dwell scheduler frame guard
 def pop_env(t,a,b,dur=None):
     """v3 envelope shared with ggt_template (anim.env): 0->110->100 % in 0.25 s, pop-out 0.18 s"""
     al,sc,_=AN.env(t,a,b,dur); return al,sc

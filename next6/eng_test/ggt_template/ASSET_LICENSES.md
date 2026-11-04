@@ -8,7 +8,7 @@ Rules: commercial-safe only. Allowed imagery: NASA Blue Marble, Natural Earth, G
 
 ## Required attribution text (in every meta.json description)
 
-- EOX layers (src `s2y16`, `usgs+s2y16`; Egypt, Spain): `Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), CC BY 4.0`
+- EOX layers (src `s2y16`, `usgs+s2y16`; Egypt, Spain): `Satellite imagery: Sentinel-2 cloudless by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), licensed CC BY 4.0` (no URL: titles/descriptions must stay URL-free, blocking META_URL)
 - TTS (all episodes, OpenRAIL-M use restriction: disclose machine-generated content): `AI voice` (plus `containsSyntheticMedia: true`)
 - Courtesy (not required): NASA Blue Marble, Natural Earth, U.S. Census Bureau, Wikimedia Commons flags, PD portrait photographers.
 - GEBCO: not used (oceans are Natural Earth bathymetry), so no GEBCO credit.
@@ -16,8 +16,8 @@ Rules: commercial-safe only. Allowed imagery: NASA Blue Marble, Natural Earth, G
 ## Basemap sources (maps3 layers, by `src`)
 
 - **bm** — Public domain. Source: https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg + https://naciscdn.org/naturalearth/10m/physical/ne_10m_bathymetry_all.zip. Attribution: Courtesy: NASA Blue Marble, Natural Earth.
-- **s2y16** — CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: https://s2maps.eu (EOX s2cloudless 2016, WMTS layer s2cloudless_3857, https://tiles.maps.eox.at). Attribution: Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016) (REQUIRED). 2016 vintage only; EOX 2018+ is CC BY-NC-SA (forbidden)
-- **usgs+s2y16** — CC BY 4.0 (EOX s2cloudless 2016); USGS part public domain (skipped outside US). Source: https://s2maps.eu. Attribution: Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016) (REQUIRED).
+- **s2y16** — CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: https://s2maps.eu (EOX s2cloudless 2016, WMTS layer s2cloudless_3857, https://tiles.maps.eox.at). Attribution: Satellite imagery: Sentinel-2 cloudless by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), licensed CC BY 4.0 (REQUIRED; no URL in descriptions). 2016 vintage only; EOX 2018+ is CC BY-NC-SA (forbidden)
+- **usgs+s2y16** — CC BY 4.0 (EOX s2cloudless 2016); USGS part public domain (skipped outside US). Source: https://s2maps.eu. Attribution: Satellite imagery: Sentinel-2 cloudless by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), licensed CC BY 4.0 (REQUIRED; no URL in descriptions).
 
 Layers used: Egypt `ggt_bm_egypt` (bm), `egy9_s2`, `nile11_s2` (s2y16). Spain `ggt_bm_spain` (bm), `mel10_s2`, `mel13_s2` (s2y16), `gib10_hr`, `gib13_hr` (usgs+s2y16; USGS skipped outside US). Alaska: no maps3 layer; canvas.py paints bm12000.jpg + ne_bathy_8192.png.
 

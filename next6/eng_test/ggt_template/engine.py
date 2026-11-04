@@ -173,6 +173,7 @@ class View:
     def pxkm(s,la): return WPX/(40075.0*math.cos(math.radians(la)))/s.k
 # ------------------------------------------------------------------ elements
 EL=[]; CANW=[]; AN.HOST=EL; on=AN.on
+AN.VIEW[0]=lambda t: View(t)   # t893u dwell scheduler: never hold a label into a cut / UI frame
 def pop_env(t,a,b,dur=None):
     """v3 envelope (anim.env): pop-in 0->110->100 % in 0.25 s (C1 spring), pop-out 100->108->0 in 0.18 s"""
     al,sc,_=AN.env(t,a,b,dur); return al,sc
@@ -345,6 +346,7 @@ def check(ignore=()):
         for x in AN.layout_check(bboxes(i/FPS)):
             if x not in seen: seen.add(x); res.append((round(i/FPS,2),)+x)
     res+=AN.size_check(EL)+AN.rot_check()+AN.anchor_check(EL)
+    res+=AN.text_rules_check(EL,G['TL'],G['TOTAL'],View)   # t892u LEADER/LDOT/LDIST, t893u DWELL/CHURN
     rb,rbad=AN.rubric(EL,G['TL'],_cam_moves,_prop_family); res+=rbad; print('RUBRIC '+json.dumps(rb))
     for w in dw: print('WARN',w)
     return res+dc

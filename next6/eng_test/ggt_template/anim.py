@@ -54,7 +54,8 @@ def beat_gain(t):
 HOST=[]   # host (engine / Alaska) element list, set by the host so 'on' anchors can find host props / labels
 def on(txt,at=None):
     """t885u anchor: attach a label to another element (person medallion, prop, badge, label) by its txt; at = time hint when the
-    same txt exists twice.  The label grows out of that element (leader line when it sits > 90 px away) and moves with it."""
+    same txt exists twice.  The label grows out of that element and sits right against it (<= LAY['anchor_gap'] px, LDIST rule);
+    t892u: no leader line, no dot."""
     return ('on',txt,at)
 def _find(txt,at=None):
     c=[e for e in list(HOST)+A if e.get('txt')==txt and e.get('b',0)>=e.get('a',0)]
@@ -80,22 +81,15 @@ def apos(v,anc,dx=0,dy=0):
     if anc[0]=='geo': x,y=v(anc[1],anc[2]); return x+dx,y+dy
     return anc[1]+dx,anc[2]+dy
 def lead(fr,v,e,t,al,hh=30):
-    """t885u: a label grows out of its anchor (geo point / attached element) over 0.35 s and, when it sits > 90 px away, keeps a thin
-    leader line back to it, so no text floats unconnected.  Returns the label centre for this frame."""
+    """t885u + t892u: a label grows out of its anchor (geo point / attached element) over 0.35 s and then sits RIGHT AGAINST it
+    (gap <= LAY['anchor_gap'] px, blocking LDIST).  User t892u ("글자 밑에 점에서부터 선그어지는거 조잡해"): leader lines and the dot
+    under the label are gone for good -- nothing is drawn here, the label itself is the only mark.  Returns the label centre."""
     anc=e['anchor']; Q=apos(v,anc,e.get('dx',0),e.get('dy',0))
     if anc[0]=='scr': return Q
-    P=apos(v,anc,0,0); dx,dy=Q[0]-P[0],Q[1]-P[1]; dist=math.hypot(dx,dy)
-    if dist<1: return Q
+    P=apos(v,anc,0,0); dx,dy=Q[0]-P[0],Q[1]-P[1]
+    if math.hypot(dx,dy)<1: return Q
     u=1.0 if e['a']<=0.001 else ease_out(min(1.0,max(0.0,(t-e['a'])/0.35)))
-    X=(P[0]+dx*u,P[1]+dy*u)
-    if dist>90 and al>0.25 and e.get('leader',True):
-        ux,uy=dx/dist,dy/dist; r0=_trad(_find(anc[1],anc[2] if len(anc)>2 else None)) if anc[0]=='on' else 10
-        x0,y0=P[0]+ux*r0,P[1]+uy*r0; L=dist*u-r0-hh-6
-        if L>12:
-            x1,y1=x0+ux*L,y0+uy*L; d=ImageDraw.Draw(fr)
-            d.line([(x0,y0),(x1,y1)],fill=(20,20,28,int(200*al)),width=6); d.line([(x0,y0),(x1,y1)],fill=(255,255,255,int(235*al)),width=3)
-            if anc[0]=='geo': d.ellipse([P[0]-7,P[1]-7,P[0]+7,P[1]+7],fill=(255,255,255,int(255*al)),outline=(20,20,28,int(220*al)),width=3)
-    return X
+    return (P[0]+dx*u,P[1]+dy*u)
 def _clip_paste(fr,s,x,y):
     if x>=W or y>=H or x+s.width<=0 or y+s.height<=0: return
     l,tp=max(0,-x),max(0,-y); r,b=min(s.width,W-x),min(s.height,H-y); fr.alpha_composite(s.crop((l,tp,r,b)),(x+l,y+tp))
@@ -152,7 +146,8 @@ LAY=dict(margin=54,top=192,bottom=1500,grid=12,
          prop_range=(0.09,0.21),icon_range=(0.06,0.12),badge_range=(0.06,0.11),
          person_d=0.20,person_range=(0.14,0.26),hero_range=(0.30,0.40),   # medallion diameter / W (ref3: 14.5-20 %, hero polygon 39 %)
          gap_person=120,gap_obj=48,edge=40,
-         cap_gap=77)   # t881u: anything >= 4 % H (77 px) away from the subtitle box
+         cap_gap=77,   # t881u: anything >= 4 % H (77 px) away from the subtitle box
+         anchor_gap=60,dot_clear=140)   # t892u: label box <= 60 px from its anchor (point / element box); no marker dot within 140 px of text
 CHAR=(34,34,38); ACC=(245,197,24)                     # ref3 name-tag charcoal + yellow accent
 def prop_width(w):
     """scale tokens: S/M/L (or a legacy pixel width mapped to the nearest token)"""
@@ -290,13 +285,19 @@ def Inset(src,anchor,a,b,d=280,hex_at=None,col=WHITE,txt=None,tone='bw',crop=Non
 def FlipLabel(seq,anchor,a,b,size=58,col=WHITE,txt=None):
     """COPY (ref3): name label 3-D flips to a new name.  seq=[(t,text),...].  UPGRADE: shading on the turning face + slight overshoot."""
     sp=[(t0,text_sprite(s,size,col)) for t0,s in seq]
-    return _add(kind='flip',seq=sp,anchor=anchor,a=a,b=b,txt=txt or 'flip:'+seq[0][1])
+    return _add(kind='flip',seq=sp,seq_txt=list(seq),anchor=anchor,a=a,b=b,txt=txt or 'flip:'+seq[0][1])
 def Connector(p0,p1,a,b,label=None,col=YEL,dur=0.45,travel=0.9,size=52,txt=None):
-    """COPY (ref3 money flows): yellow connector line person->map/badge with a money label travelling along it.
-    UPGRADE: line draws with ease-out + glowing head, nodes pulse once on arrival, label rides the line (not linear) and parks at the end."""
+    """COPY (ref3 money flows): yellow connector line person->map/badge with a money label.
+    UPGRADE: line draws with ease-out and lands with an arrow head.  t892u: no node dots / glowing head; the label pops as a tag sitting on
+    the line's midpoint (fused to the graphic, never a dot+line pointing at text)."""
     e=_add(kind='conn',p0=p0,p1=p1,a=a,b=b,col=col,dur=dur,travel=travel,txt=txt or 'conn:'+(label or ''))
     if label: e['lab']=text_sprite(label,size,col)
     return e
+def _conn_lab_pos(e,p0,p1):
+    mx,my=(p0[0]+p1[0])/2,(p0[1]+p1[1])/2; L=math.hypot(p1[0]-p0[0],p1[1]-p0[1]) or 1
+    nx,ny=(p1[1]-p0[1])/L,-(p1[0]-p0[0])/L
+    if ny>0: nx,ny=-nx,-ny   # sit on the upper side of the line
+    off=e['lab'].height*0.32+6; return mx+nx*off,my+ny*off
 def DoubleArrow(p0,p1,a,b,col=WHITE,dur=0.35):
     """COPY (ref3): two people facing each other with a double-headed arrow.  UPGRADE: draws out from the centre both ways + idle shimmer."""
     return _add(kind='darrow',p0=p0,p1=p1,a=a,b=b,col=col,dur=dur)
@@ -309,7 +310,7 @@ def FillWipe(rings,a,b,col=RED,alpha=170,dur=0.7,angle=0,layer='under',edge=True
     UPGRADE: soft 40-px wipe front with a bright leading edge, then the edge glow settles into a 4-px outline."""
     return _add(kind='wipe',rings=rings,a=a,b=b,col=col,alpha=alpha,dur=dur,angle=angle,layer=layer,edge=edge,txt=txt or 'wipe')
 def OutlineDraw(rings,a,b,col=WHITE,dur=1.0,width=6,layer='under'):
-    """COPY: border outline draws on.  UPGRADE: glowing pen-head dot + all rings draw simultaneously proportional to perimeter."""
+    """COPY: border outline draws on.  UPGRADE: all rings draw simultaneously proportional to perimeter (t892u: the glowing pen-head dot is gone)."""
     return _add(kind='outline',rings=rings,a=a,b=b,col=col,dur=dur,width=width,layer=layer)
 def icon_sprite(kind,w=110):
     """our own vector icons: ship / plane / walker / tank / truck."""
@@ -482,7 +483,9 @@ def auto_declutter(host,TL,total):
         L=lim_of(e['a'])
         if e['b']>L: DLOG.append(('trim',tx,round(e['b'],2),'->',round(L,2))); e['b']=L; n+=1
     its.sort(key=lambda x:x[0]['a'])
-    pr=lambda x:(1 if x[2]=='person' or (x[2]=='number' and x[1]=='year') else 0, x[0]['a'])   # evict plain labels first, oldest first
+    def pr(x,t=None):   # evict plain labels first; t893u: among them, ones already read (on screen >= dwell_need) first; then oldest
+        t=x[0]['a'] if t is None else t
+        return (1 if x[2]=='person' or (x[2]=='number' and x[1]=='year') else 0, 0 if (t-x[0]['a']-DWELL['grow'])>=dwell_need(x[1]) else 1, x[0]['a'])
     for e,tx,cls,size in its:
         if e['b']<e['a']: continue
         t=e['a']+0.01
@@ -502,14 +505,15 @@ def auto_declutter(host,TL,total):
         else:
             vic=[x for x in live if x[2] not in ('badge','pbadge') and x[1]==tx]; rest=[x for x in live if x[2] not in ('badge','pbadge') and x not in vic]
             if cls=='number' or _isnum(tx,'label',size):
-                nums=sorted([x for x in rest if _isnum(x[1],'number' if x[2]=='number' else 'label',x[3])],key=pr)
+                nums=sorted([x for x in rest if _isnum(x[1],'number' if x[2]=='number' else 'label',x[3])],key=lambda x:pr(x,e['a']))
                 while nums and len(nums)>=DECL['max_numbers']: x=nums.pop(0); vic.append(x); rest.remove(x)
-            labs=sorted(rest,key=pr)
+            labs=sorted(rest,key=lambda x:pr(x,e['a']))
             while len(labs)>=DECL['max_labels']: vic.append(labs.pop(0))
         if not vic: continue
         if any(e['a']-x[0]['a']<0.3 for x in vic):   # appeared together: keep the earlier-defined ones, skip the newcomer
             DLOG.append(('skip',tx,round(e['a'],2))); e['a']=e['b']=-10.0; n+=1; continue
         for x in vic: DLOG.append(('evict',x[1],round(x[0]['b'],2),'->',round(e['a']-0.02,2),'by',tx)); x[0]['b']=e['a']-0.02; n+=1
+    n+=enforce_dwell(host,TL,total)   # t893u: every text stays readable, no rapid churn
     return n
 def text_items(host):
     """host elements (engine/Alaska EL: kind 'spr' with txt, optional size) + kit elements -> [(text, cls, a, b, size)]"""
@@ -795,8 +799,7 @@ def _draw(fr,v,e,t,vp):
         for r in e['rings']:
             P=_poly_pts(v,r)
             if len(P)<2: continue
-            Q=_partial(P+[P[0]],u); c=tuple(e['col'])+(int(255*al),); _thick(d,Q,c,e['width'])
-            if u<1: h_=Q[-1]; d.ellipse([h_[0]-12,h_[1]-12,h_[0]+12,h_[1]+12],fill=(255,255,220,int(200*al)))
+            Q=_partial(P+[P[0]],u); c=tuple(e['col'])+(int(255*al),); _thick(d,Q,c,e['width'])   # t892u: no pen-head dot
         return
     if k=='person' and e.get('style')=='medallion':
         x,y=apos(v,e['anchor'],e['dx'],e['dy'])
@@ -848,19 +851,15 @@ def _draw(fr,v,e,t,vp):
         s=cur.resize((cur.width,max(1,int(cur.height*fy))),Image.BILINEAR)
         if shade>0: s=Image.composite(Image.new('RGBA',s.size,(0,0,0,255)),s,s.getchannel('A').point(lambda q:int(q*0.45*shade))).copy(); s.putalpha(cur.resize(s.size).getchannel('A'))
         paste(fr,s,x,y,al,sc*beat_gain(t),0,dsc); return
-    if k=='conn':
+    if k=='conn':   # t892u: a flow line (graphic) -- no node dots, no glowing head; its label is a tag fused to the line's midpoint
         p0=apos(v,e['p0']); p1=apos(v,e['p1']); u=ease_out((t-e['a'])/e['dur']); c=tuple(e['col'])+(int(255*al),)
         q=(p0[0]+(p1[0]-p0[0])*u,p0[1]+(p1[1]-p0[1])*u); _thick(d,[p0,q],c,8)
-        for p,show in ((p0,True),(p1,u>=1)):
-            if show:
-                pu=min(1,max(0,(t-e['a']-e['dur'])/0.3)) if p is p1 else 1; r=11+6*math.sin(math.pi*pu)*(p is p1)
-                d.ellipse([p[0]-r,p[1]-r,p[0]+r,p[1]+r],fill=c,outline=INK+(int(255*al),),width=4)
-        if u<1: d.ellipse([q[0]-14,q[1]-14,q[0]+14,q[1]+14],fill=(255,255,200,int(150*al)))
+        if u>=1:   # arrow head at the receiving end
+            ang=math.atan2(p1[1]-p0[1],p1[0]-p0[0])
+            for ds in (2.6,-2.6): _thick(d,[p1,(p1[0]+26*math.cos(ang+ds),p1[1]+26*math.sin(ang+ds))],c,8)
         if 'lab' in e:
-            lu=ease((t-e['a']-e['dur'])/e['travel'])
-            if t>=e['a']+e['dur']*0.6:
-                lx,ly=p0[0]+(p1[0]-p0[0])*lu,p0[1]+(p1[1]-p0[1])*lu-e['lab'].height*0.55; als,scs,ds=env(t,e['a']+e['dur']*0.6,e['b'])
-                paste(fr,e['lab'],lx,ly,al*als,scs*beat_gain(t),0,ds)
+            x,y=_conn_lab_pos(e,p0,p1); als,scs,ds=env(t,e['a']+e['dur'],e['b'])
+            paste(fr,e['lab'],x,y,al*als,scs*beat_gain(t),0,ds)
         return
     if k=='darrow':
         p0=apos(v,e['p0']); p1=apos(v,e['p1']); u=ease_out((t-e['a'])/e['dur']); mx,my=(p0[0]+p1[0])/2,(p0[1]+p1[1])/2
@@ -993,3 +992,211 @@ def rubric(host,TL,cam_moves,prop_family):
         for c in ('motion_continuity','anchored_text','icon_style','natural_highlights'):
             if sc[c]<QC_MIN: bad.append((round(b0,2),'AMATEUR',f'{k}:{c}',sc[c]))
     return out,bad
+
+# ---- t892u / t893u text rules (QC_RULES.md: LEADER, LDOT, LDIST, DWELL, CHURN) -----------------------------------------
+# t892u "글자 밑에 점에서부터 선그어지는거 조잡해": no leader lines, no marker dot under/near text; a label sits against its graphic.
+# t893u "흐름이 갑자기 너무 빠른 경우 글자 표출했다가 바로 사라지는점": every non-subtitle text stays fully visible >= max(1.2 s,
+#        0.25 s/word + 0.6 s) (pop/grow/count/type-in time excluded) and a cluster changes text at most once per 0.8 s.
+DWELL=dict(min=1.2,per_word=0.25,base=0.6,churn=0.8,merge=0.15,grow=0.35)
+def dwell_need(tx): return max(DWELL['min'],DWELL['per_word']*max(1,nwords(str(tx)))+DWELL['base'])
+def _line_of(TL):
+    ln=sorted(TL.items(),key=lambda kv:kv[1][0])
+    def idx(a):
+        i=0
+        for j,(k,(b0,b1)) in enumerate(ln):
+            if b0<=a+0.45: i=j
+        return i
+    return ln,idx
+def _stale_lim(TL,total,a):
+    ln,idx=_line_of(TL); i=idx(a)
+    return (total+1.5) if i>=len(ln)-2 else ln[i+1][1][1]+DECL['grace']
+def _text_units(host,total):
+    """every non-subtitle text unit: dict(e, tx, cls, a (pops), full (fully visible from), b (gone), kind 'el'|'key')"""
+    U=[]; g=DWELL['grow']; p=CFG['pop_dur']
+    def add(e,tx,cls,a,full,b,kind='el'): U.append(dict(e=e,tx=str(tx),cls=cls,a=a,full=full,b=min(b,total),kind=kind))
+    for e in host:
+        if e.get('kind')!='spr' or not e.get('label') or e['b']<e['a'] or e['b']<0: continue
+        a=e['a']; inn=0 if a<=0.001 else (p if e['anchor'][0]=='scr' else max(p,g))
+        add(e,e['txt'],'chrome' if _chrome(str(e['txt'])) else 'label',a,a+inn,e['b'])
+    for e in A:
+        if e['b']<e['a'] or e['b']<0: continue
+        k=e['kind']; a=e['a']; z=a<=0.001
+        if k=='person' and e.get('name_txt'): add(e,e['name_txt'],'tag',a,a+(0 if z else 0.48),e['b'])
+        elif k=='count': add(e,e['fmt'].format(e['v1']),'number',a,a+(0 if z else max(g,0.7*e['dur'])),e['b'])
+        elif k=='type': add(e,e['text'],'label',a,a+(0 if z else max(p,len(e['text'])/e['cps'])),e['b'])
+        elif k in ('year','flip'):
+            ks=sorted(e['keys']) if k=='year' else sorted(e.get('seq_txt') or [(a,e['txt'].replace('flip:',''))])
+            for i,(t0,val) in enumerate(ks):
+                s0=a if i==0 else max(a,t0); s1=min(e['b'],ks[i+1][0]) if i+1<len(ks) else e['b']
+                inn=(0 if z else max(p,g)) if i==0 else 0.32
+                add(e,str(val),'number' if k=='year' else 'label',s0,s0+inn,s1,'el' if i==0 else 'key')
+        elif k=='conn' and e.get('lab') is not None: add(e,e['txt'][5:],'label',a+e['dur'],a+e['dur']+p,e['b'])
+        elif k=='path' and e.get('counter'): cn=e['counter']; add(e,cn['fmt'].format(cn['v1']),'number',a,a+(0 if z else max(g,p)),e['b'])
+    return U
+def _live_text(host,t,skip=None):
+    """[(text, cls)] of text visible at t (same classes as the CLUTTER/NUMBERS check)"""
+    out=[]
+    for tx,cls,a,b,size in text_items(host):
+        if cls in ('chrome','prop','badge') or not (a<=t<=b): continue
+        out.append((tx,cls,size))
+    return out
+def enforce_dwell(host,TL,total):
+    """t893u scheduler (runs at the end of auto_declutter): a text unit that would be visible for less than dwell_need() is HELD longer
+    (up to the STALE limit, never past a slot that would make >3 labels / >1 big number / a duplicate); if it still can't be read in
+    time it is DROPPED (plain labels only).  Then exits that land < 0.8 s from another text change of the same beat cluster are
+    pushed later and merged into the next change (or held to the cluster's end).  Text is never sped up."""
+    n=0
+    for it in range(3):
+        changed=0
+        for u in sorted(_text_units(host,total),key=lambda u:u['a']):
+            e=u['e']; need=dwell_need(u['tx'])
+            if u['kind']!='el' or u['cls'] in ('chrome','tag') or u['b']-u['full']>=need-1e-3: continue
+            if e.get('kind')=='year' or e.get('kind')=='flip':
+                if len(e.get('keys') or e.get('seq_txt') or [])>1: continue   # multi-value tickers: fixed by key spacing in the scene
+            nb=_hold_to(host,TL,total,e,u['tx'],u['cls'],u['full']+need)
+            if nb-u['full']>=need-1e-3:
+                DLOG.append(('hold',u['tx'],round(e['b'],2),'->',round(nb,2))); e['b']=nb; changed+=1
+            elif u['cls']=='label' and (e.get('kind')=='spr' or e.get('kind')=='type'):
+                DLOG.append(('drop-dwell',u['tx'],round(e['a'],2),f"{u['b']-u['full']:.2f}s<{need:.2f}s")); e['a']=e['b']=-10.0; changed+=1
+        for g,prv,nxt,ex in _churn_pairs(host,TL,total):   # merge a too-early exit into the next change of the same cluster
+            for u in ex:
+                e=u['e']
+                if u['kind']!='el' or e['b']<=0: continue
+                for tgt in ([nxt['t']] if nxt is not None else [])+([prv['t']+DWELL['churn']+0.02] if prv is not None else []):
+                    if tgt<=e['b']+0.01: continue
+                    nb=_hold_to(host,TL,total,e,u['tx'],u['cls'],tgt)
+                    if nb>=tgt-0.02: DLOG.append(('merge-exit',u['tx'],round(e['b'],2),'->',round(tgt,2))); e['b']=tgt; changed+=1; break
+        n+=changed
+        if not changed: break
+    return n
+def _hold_to(host,TL,total,e,tx,cls,want):
+    """latest b in (e.b, want] that keeps STALE / CLUTTER / NUMBERS / DUP rules"""
+    lim=min(want,_stale_lim(TL,total,e['a']),total+1.0); b0=e['b']; t=b0
+    isn=cls=='number' or _isnum(tx,'label',e.get('size',70))
+    while t<lim:
+        t2=min(lim,t+1/30); live=_live_text(host,t2)   # e itself is not live past its current b
+        labs=[x for x in live if x[1] in ('label','number')]; nums=[x for x in labs if _isnum(*x)]
+        if len(labs)+1>DECL['max_labels'] or (isn and len(nums)+1>DECL['max_numbers']) or any(x[0]==tx for x in live) or not _frame_ok(e,t2): return t
+        t=t2
+    return max(b0,lim)
+def _churn_pairs(host,TL,total):
+    """per beat cluster (narration line of the element's start): text-change groups (entries / exits / ticker key changes merged within
+    0.15 s); yields (group, next group, exiting units) for every exit group that sits < 0.8 s from another change of the cluster."""
+    ln,idx=_line_of(TL); ev={}
+    for u in _text_units(host,total):
+        if u['cls']=='chrome' or u['b']<=u['a']: continue
+        cl=idx(u['e']['a'] if u['kind']=='key' else u['a'])
+        ev.setdefault(cl,[]).append((u['a'],'key' if u['kind']=='key' else 'in',u))
+        if u['b']<total-0.05: ev.setdefault(cl,[]).append((u['b'],'out',u))
+    out=[]
+    for cl,L in ev.items():
+        L.sort(key=lambda x:x[0]); G=[]
+        for t,k,u in L:
+            if G and t-G[-1]['t0']<=DWELL['merge']: G[-1]['ev'].append((t,k,u))
+            else: G.append(dict(t=t,t0=t,ev=[(t,k,u)]))
+        for i,g in enumerate(G):
+            if not any(k in ('out','key') for _,k,_ in g['ev']): continue
+            prv=G[i-1] if i>0 else None; nxt=G[i+1] if i+1<len(G) else None
+            if any(h is not None and abs(h['t']-g['t'])<DWELL['churn']-1e-6 for h in (prv,nxt)): out.append((g,prv,nxt,[u for _,k,u in g['ev'] if k=='out']))
+    return out
+def dwell_check(host,TL,total):
+    """blocking DWELL + CHURN (t893u)"""
+    bad=[]; seen=set()
+    for u in _text_units(host,total):
+        need=dwell_need(u['tx']); vis=u['b']-u['full']
+        if vis<need-1e-3: bad.append((round(u['a'],2),'DWELL',u['tx'],f'fully visible {vis:.2f}s < {need:.2f}s'))
+    for g,prv,nx,ex in _churn_pairs(host,TL,total):
+        key=round(g['t'],2)
+        if key in seen: continue
+        seen.add(key); bad.append((key,'CHURN','|'.join(sorted({u['tx'] for _,k,u in g['ev']}))[:60],'text change < 0.8 s from another in the same cluster'))
+    return bad
+_TB={}
+def _tight(spr,thr=90):
+    k=(id(spr),thr)
+    if k not in _TB: _TB[k]=(spr,spr.getchannel('A').point(lambda q:255 if q>thr else 0).getbbox() or (0,0,spr.width,spr.height))
+    return _TB[k][1]
+def _box_at(spr,x,y,thr=90):
+    bb=_tight(spr,thr); return (x-spr.width/2+bb[0],y-spr.height/2+bb[1],x-spr.width/2+bb[2],y-spr.height/2+bb[3])
+def _unit_spr(e):
+    k=e.get('kind')
+    if k=='spr' or k=='person': return e['spr']
+    if k=='count':
+        key=('chk_cnt',e['fmt'],e['v1'],e['size'])
+        if key not in _CACHE: _CACHE[key]=_counter_sprite(dict(fmt=e['fmt'],size=e['size'],col=e['col'],rot=e['rot']),e['v1'])
+        return _CACHE[key]
+    if k=='type':
+        key=('type',e['text'],e['size'],e['col'],e['rot'])
+        if key not in _CACHE: _CACHE[key]=text_sprite(e['text'],e['size'],e['col'],rot=e['rot'])
+        return _CACHE[key]
+    if k=='flip': return e['seq'][0][1]
+    if k=='year':
+        n=max(len(str(y)) for _,y in e['keys']); Wb=int(e['size']*0.66)*n+70; Hb=int(e['size']*1.35); return Image.new('RGBA',(Wb+10,Hb+10),(0,0,0,255))
+    if k=='path' and e.get('counter'): return _counter_sprite(e['counter'],e['counter']['v1'])
+    if k=='inset': return Image.new('RGBA',(e['d'],e['d']),(0,0,0,255))
+    return None
+def _ebox(e,v):
+    """screen box of a text element at view v (final position, no pop scale)"""
+    k=e.get('kind')
+    if k=='path': cn=e['counter']; x,y=apos(v,cn['anchor'],cn.get('dx',0),cn.get('dy',0)); return _box_at(_unit_spr(e),x,y)
+    if k=='person': x,y=_tpos(v,e); return _box_at(e['spr'],x,y,200)
+    if k=='conn': p0=apos(v,e['p0']); p1=apos(v,e['p1']); x,y=_conn_lab_pos(e,p0,p1); return _box_at(e['lab'],x,y)
+    x,y=apos(v,e['anchor'],e.get('dx',0),e.get('dy',0)); return _box_at(_unit_spr(e),x,y)
+VIEW=[None]   # host sets VIEW[0]=View so the dwell scheduler never holds a label into a frame where it would be cut / under the UI
+def _frame_ok(e,t):
+    if VIEW[0] is None or e.get('kind') not in ('spr','count','type','year','flip','path'): return True
+    try: b=_ebox(e,VIEW[0](t))
+    except Exception: return True
+    return b[0]>=8 and b[1]>=8 and b[2]<=W-8 and b[3]<=min(H-8,1500) and not (b[2]>990 and b[3]>880)
+def _gap(b1,b2): return max(0.0,b2[0]-b1[2],b1[0]-b2[2],b2[1]-b1[3],b1[1]-b2[3])
+def leader_check(host,view_fn,total):
+    """t892u blocking: LEADER (an element asks for a leader line), LDOT (a marker dot within LAY['dot_clear'] px of visible text),
+    LLINE (an arrow tail/head within 30 px of text), LDIST (a label's box sits more than LAY['anchor_gap'] px from its anchor point,
+    the Loop ring around that point, or its on() element box)."""
+    bad=[]; seen=set()
+    for e in list(host)+A:
+        if e.get('leader'): bad.append((round(e['a'],2),'LEADER',str(e.get('txt')),'leader line requested'))
+    U=[u for u in _text_units(host,total) if u['cls']!='chrome']
+    ubox=lambda u,v:_ebox(u['e'],v)
+    for d in [e for e in host if e.get('kind')=='dot' and e['b']>=e['a'] and e['b']>0]:
+        t=max(d['a'],0)
+        while t<=min(d['b'],total):
+            v=view_fn(t); x,y=apos(v,d['anchor'],0,0)
+            for u in U:
+                if u['a']<=t<=u['b'] and _gap((x,y,x,y),ubox(u,v))<LAY['dot_clear']:
+                    if ('LDOT',u['tx']) not in seen: seen.add(('LDOT',u['tx'])); bad.append((round(t,2),'LDOT',u['tx'],'marker dot under/near text'))
+            t+=0.25
+    # LLINE: an arrow / line end (tail or head) touching text = a leader line in disguise
+    lines=[(e,e['p0'],e['p1']) for e in host if e.get('kind')=='arrow' and e['b']>e['a'] and e['b']>0]+[(e,e['p0'],e['p1']) for e in A if e['kind']=='darrow' and e['b']>e['a']]
+    for e,p0,p1 in lines:
+        t=max(e['a'],0)+0.3
+        while t<=min(e['b'],total):
+            v=view_fn(t)
+            for P in (apos(v,p0),apos(v,p1)):
+                for u in U:
+                    if u['cls']!='tag' and u['a']<=t<=u['b'] and _gap((P[0],P[1],P[0],P[1]),ubox(u,v))<30 and ('LLINE',u['tx']) not in seen:
+                        seen.add(('LLINE',u['tx'])); bad.append((round(t,2),'LLINE',u['tx'],'arrow/line end touches text'))
+            t+=0.25
+    for u in U:
+        e=u['e']; k=e.get('kind')
+        if u['kind']!='el' or k in ('person','conn'): continue
+        anc=e['counter']['anchor'] if k=='path' else e.get('anchor')
+        if not anc or anc[0]=='scr': continue
+        worst=0.0; tw=u['full']
+        for t in (u['full'],(u['full']+u['b'])/2,u['b']-0.05):
+            if t<u['a'] or t>u['b']: continue
+            v=view_fn(max(0,t)); lb=ubox(u,v)
+            if anc[0]=='geo':   # the point, or the ring (Loop) drawn around that same point
+                x,y=v(anc[1],anc[2]); ab=(x,y,x,y)
+                for lp in host:
+                    if lp.get('kind')=='loop' and tuple(lp['anchor'])==tuple(anc) and lp['a']<=t<=lp['b']: r=lp['r']; ab=(x-1.15*r,y-r,x+1.15*r,y+r)
+            else:
+                tg=_find(anc[1],anc[2] if len(anc)>2 else e['a'])
+                if tg is None: continue
+                x,y=_tpos(v,tg); s_=_unit_spr(tg)
+                ab=_box_at(s_,x,y,200 if tg.get('kind')=='person' else 90) if s_ is not None else (x,y,x,y)
+            g=_gap(lb,ab)
+            if g>worst: worst,tw=g,t
+        if worst>LAY['anchor_gap']: bad.append((round(tw,2),'LDIST',u['tx'],f'{worst:.0f}px from its anchor > {LAY["anchor_gap"]}px'))
+    return bad
+def text_rules_check(host,TL,total,view_fn):
+    return leader_check(host,view_fn,total)+dwell_check(host,TL,total)

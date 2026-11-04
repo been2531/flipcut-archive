@@ -28,6 +28,13 @@ This file is the single list. To add a rule: implement it in `ggt_template/anim.
 | ZONES | non-subtitle text in all 3 vertical zones of the content area (192–1500 px split in 3) at once | ≥ 3 zones | t885u ("상단/중간/하단에 흩어진 글자"); ref OCR measurement (LAYOUT.md §Text clusters) |
 | LICENCE | an asset missing from ASSET_LICENSES.json, a changed sha1, a non-commercial asset, or a missing credit | – | t868u licence audit |
 | AMATEUR | any rubric score below the minimum | < 3 / 5 | t884u/t885u (rubric below) |
+| LEADER | any element asks for a leader line (`leader=True`); `anim.lead` draws none | – | t892u ("글자 밑에 점에서부터 선그어지는거 조잡해") |
+| LDOT | a marker dot (`Dot`) within 140 px of visible non-subtitle text (cities are marked with a `Loop` ring, not a dot) | < 140 px | t892u |
+| LLINE | an arrow / double-arrow end (tail or head) within 30 px of visible text = a leader in disguise | < 30 px | t892u |
+| LDIST | a label's box is more than 60 px from its anchor: the geo point, the `Loop` ring drawn on that point, or the `on()` element box. Labels sit against their graphic or are moved / dropped, never connected | > 60 px | t892u |
+| DWELL | a non-subtitle text unit (label, big number, name tag, type label, each year-ticker / flip value, connector tag, route counter) is fully visible for less than max(1.2 s, 0.25 s × words + 0.6 s); pop / grow (0.35 s) / count-up (0.7 × dur) / typing time is excluded | – | t893u ("흐름이 갑자기 너무 빠른 경우 글자 표출했다가 바로 사라지는점") |
+| CHURN | in one beat cluster (narration line of the element's start), an exit or ticker change lands < 0.8 s from another text change (changes within 0.15 s count as one swap) | < 0.8 s | t893u |
+| META_URL | `http://` or `https://` in meta.json title / description, any localization (validate stage + check.json) | – | uploader gate 2026-11-04 (credits are URL-free; ASSET_LICENSES.json attribution) |
 
 ## Amateur-look rubric (`check.json.quality.beats`, one row per narration line, 0–5)
 - **motion_continuity**: 5 × (0.5 × share of the beat's labels that grow out of a geo point or an `on()` element + 0.5 × camera-move factor). The camera factor is 1.0 if the camera moves during the beat, else 0.6. Origin: t885u ("애니메이션에서 흘러나오지 않고 그냥 뜨는 글자").
@@ -38,4 +45,6 @@ This file is the single list. To add a rule: implement it in `ggt_template/anim.
 ## Implementation map
 - `anim.rot_check`, `anim.layout_check` (CAPGAP / ZONES / SPACING / EDGE), `anim.size_check`, `anim.declutter_check` (+NAMEDUP), `anim.anchor_check`, `anim.rubric`
 - `ggt_build.v_check` (blocking, licence, quality)
-- The label anchor API is `on(txt, at)`. Labels grow out of their anchor over 0.35 s, and a thin leader line is drawn when the label sits more than 90 px away (`anim.lead`).
+- The label anchor API is `on(txt, at)`. Labels grow out of their anchor over 0.35 s and then sit against it (≤ 60 px). Since t892u no leader line and no dot is ever drawn (`anim.lead` draws nothing; `OutlineDraw` has no pen-head dot; `Connector` has no node dots and its label is a tag on the line's midpoint). Route lines / arrows stay (they are graphics), but their ends must not touch text (LLINE).
+- `anim.leader_check`, `anim.dwell_check` (= `anim.text_rules_check`, called from `engine.check` and the Alaska checker), `ggt_build.meta_url_audit`.
+- Scheduler (t893u): `anim.auto_declutter` evicts already-read labels first, then `anim.enforce_dwell` holds a short text longer (up to the STALE limit, never into a CLUTTER / NUMBERS / duplicate slot or a frame where it would be cut — host sets `anim.VIEW[0]`), drops a plain label it still can't make readable, and merges a too-early exit into the cluster's next change. Text is never sped up. `scenes.py declutter` prints the hold / drop / merge-exit log.

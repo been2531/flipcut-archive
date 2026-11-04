@@ -56,6 +56,13 @@ def asset_audit(HERE,M,E):
     for k,d in descs.items():
         if len(d)>5000: errs.append(f"meta {k} > 5000 chars")
     return errs,(len(used),nl,len(tokens))
+URL_RE=re.compile(r"https?://",re.I)
+def meta_url_audit(M):
+    """blocking META_URL: no http:// or https:// in the title / description or in any localization's title / description (uploader rejects
+    URLs; credits are written URL-free, ASSET_LICENSES.json attribution)."""
+    f={"title":M.get("title",""),"description":M.get("description","")}
+    for l,v in (M.get("localizations") or {}).items(): f[f"localizations.{l}.title"]=v.get("title",""); f[f"localizations.{l}.description"]=v.get("description","")
+    return [f"meta {k} contains a URL ({URL_RE.search(str(d)).group(0)}...)" for k,d in f.items() if URL_RE.search(str(d or ""))]
 def run(cmd,cwd,log):
     with open(log,"a") as f:
         f.write(f"\n$ {' '.join(cmd)}\n"); f.flush(); return subprocess.run(cmd,cwd=cwd,stdout=f,stderr=subprocess.STDOUT).returncode
@@ -98,7 +105,7 @@ def main(argv):
         if "thumbnail_file" in M: errs.append("meta has thumbnail_file (not allowed)")
         if len(M.get("localizations",{}))<24: errs.append(f"meta localizations {len(M.get('localizations',{}))} < 24")
         if len(M.get("title",""))>100: errs.append("title > 100 chars")
-        ae,ac=asset_audit(HERE,M,E); errs+=ae
+        ae,ac=asset_audit(HERE,M,E); errs+=ae; errs+=meta_url_audit(M)
         return not errs,("; ".join(errs) or f"{len(L)} lines, {len(FC.get('claims',[]))} claims, variant={E['variant'].get('id')}, type={E.get('type')}, licences ok: {ac[0]} files/{ac[1]} layers/{ac[2]} credits")
     def v_tts():
         need=[k for k in json.load(open(f"{HERE}/lines.json")) if not os.path.exists(f"{HERE}/tts/{k}_c.wav")]
@@ -120,10 +127,12 @@ def main(argv):
         try:
             M=json.load(open(f"{EPD}/meta.json")); ae,_=asset_audit(HERE,M,E)
         except Exception as ex: ae=[f"licence audit crashed: {ex}"]
-        lic=[f"(0.0, 'LICENCE', {x!r}, '')" for x in ae]; issues+=lic; hard+=lic
+        try: mu=meta_url_audit(json.load(open(f"{EPD}/meta.json")))
+        except Exception as ex: mu=[f"meta url audit crashed: {ex}"]
+        lic=[f"(0.0, 'LICENCE', {x!r}, '')" for x in ae]+[f"(0.0, 'META_URL', {x!r}, '')" for x in mu]; issues+=lic; hard+=lic
         rub=[json.loads(l[7:]) for l in r.stdout.splitlines() if l.startswith("RUBRIC ")]
         quality=dict(rubric="amateur-look rubric per beat, 0-5 each, any score < 3 = blocking AMATEUR line (QC_RULES.md)",min_score=3,beats=rub[0] if rub else [])
-        json.dump(dict(command="python3 scenes.py check",rules_doc="research/ggt_refs/QC_RULES.md",quality=quality,pass_criteria="ALL issue lines are blocking (QC_RULES.md) except OVERLAP pairs listed in episode.json check_ignore. Rules: CUT, OVERLAP, UI, STATIC, CLUTTER, NUMBERS, WORDS, STALE, DUPBADGE, DUPLABEL, CHROME (series title <= 2.5 s), ROT (any non-subtitle text != 0 deg), CAPGAP (< 77 px to the subtitle box), SPACING (people < 120 px, other objects < 48 px), EDGE (< 40 px to frame edge), SIZE (props 9-21 % W, badges 6-11 %, icons 6-12 %, people 14-26 %, hero 30-40 %), NAMEDUP (label repeats an on-screen person tag), ANCHOR (label with a screen anchor or an absent on() target), ZONES (text in 3 vertical zones at once), LICENCE (asset not in ASSET_LICENSES.json / sha1 changed / not commercial), AMATEUR (rubric score < 3). Legacy summary:  0 CUT, 0 OVERLAP (>4% of smaller bbox) among labels/props/subtitles (badges exempt, episode.json check_ignore pairs allowed), 0 UI (label/prop bbox below y=1500 or in the right action-button column x>990,y>880), 0 STATIC (>3.0 s with no camera change and no new element), declutter (t875u): 0 CLUTTER (>3 text labels on screen), 0 NUMBERS (>1 big number), 0 WORDS (label >3 words), 0 STALE (label past the end of the next narration line), 0 DUPBADGE/DUPLABEL, 0 CHROME (series tag past 4 s)",issues=issues,blocking=hard),open(f"{WK}/check.json","w"),indent=1)
+        json.dump(dict(command="python3 scenes.py check",rules_doc="research/ggt_refs/QC_RULES.md",quality=quality,pass_criteria="ALL issue lines are blocking (QC_RULES.md) except OVERLAP pairs listed in episode.json check_ignore. Rules: CUT, OVERLAP, UI, STATIC, CLUTTER, NUMBERS, WORDS, STALE, DUPBADGE, DUPLABEL, CHROME (series title <= 2.5 s), ROT (any non-subtitle text != 0 deg), CAPGAP (< 77 px to the subtitle box), SPACING (people < 120 px, other objects < 48 px), EDGE (< 40 px to frame edge), SIZE (props 9-21 % W, badges 6-11 %, icons 6-12 %, people 14-26 %, hero 30-40 %), NAMEDUP (label repeats an on-screen person tag), ANCHOR (label with a screen anchor or an absent on() target), ZONES (text in 3 vertical zones at once), LICENCE (asset not in ASSET_LICENSES.json / sha1 changed / not commercial), META_URL (http:// or https:// in a meta title/description, any language), AMATEUR (rubric score < 3), LEADER / LDOT / LLINE / LDIST (t892u: no leader line, no marker dot within 140 px of text, no arrow end within 30 px of text, label box <= 60 px from its anchor point / ring / on() element), DWELL (t893u: every non-subtitle text fully visible >= max(1.2 s, 0.25 s/word + 0.6 s), in-animation excluded), CHURN (t893u: an exit / ticker change < 0.8 s from another text change of the same beat cluster). Legacy summary:  0 CUT, 0 OVERLAP (>4% of smaller bbox) among labels/props/subtitles (badges exempt, episode.json check_ignore pairs allowed), 0 UI (label/prop bbox below y=1500 or in the right action-button column x>990,y>880), 0 STATIC (>3.0 s with no camera change and no new element), declutter (t875u): 0 CLUTTER (>3 text labels on screen), 0 NUMBERS (>1 big number), 0 WORDS (label >3 words), 0 STALE (label past the end of the next narration line), 0 DUPBADGE/DUPLABEL, 0 CHROME (series tag past 4 s)",issues=issues,blocking=hard),open(f"{WK}/check.json","w"),indent=1)
         return not hard,f"{len(issues)} issue(s), {len(hard)} blocking"+(f": {hard[:4]}" if hard else "")
     def v_render():
         if run(["nice","-n","10","python3","scenes.py","render",str(nw)],HERE,LOG): return False,"render failed"

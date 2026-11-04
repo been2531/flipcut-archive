@@ -11,17 +11,17 @@ Person(ALX,scr(204,600),HA,hb,230,flag=FL+'/russia_flag.png',name='ALEXANDER II'
 Person(SEW,scr(864,1104),HA+0.1,hb,250,flag=FL+'/usa_flag.png',name='SEWARD',txt='person:seward')
 # ---- L05 Crimean War: the Tsar again, deep in debt
 e5=end('L05')+0.1
-Person(ALX,scr(744,600),wi('L05','lost')-0.1,e5,300,flag=FL+'/russia_flag.png',name='TSAR',txt='person:alexander5')
+Person(ALX,scr(744,600),wi('L05','lost')-0.1,end('L05')+1.2,300,flag=FL+'/russia_flag.png',name='TSAR',txt='person:alexander5')
 # ---- L06-L07 the envoy and the deal
 e7=end('L07')+0.15; e8=end('L08')+0.1
 Person(STK,scr(192,960),wi('L06','offered')-0.1,e7,300,flag=FL+'/russia_flag.png',name='STOECKL',txt='person:stoeckl')
 Person(SEW,scr(816,1104),wi('L07','secretary')-0.1,e8,300,flag=FL+'/usa_flag.png',name='SEWARD',txt='person:seward7')   # the tag names him -> the W. SEWARD flip label is auto-skipped (NAMEDUP)
 # t883: the separate 'W. SEWARD' flip label is gone; the medallion tag names him (NAMEDUP rule)
 DoubleArrow(scr(336,960),scr(672,1056),wi('L07','signed')-0.1,e7,col=YEL)
-Connector(scr(336,1080),scr(672,1176),wi('L07','deal')-0.1,e7,label='$7.2M',dur=0.35,travel=0.8,size=48)
+# t893u: the $7.2M connector popped on the last word and vanished 0.04 s later; the double arrow carries the deal ($7.2M returns at the end)
 # ---- L13 ending: the two signatories as insets (circle -> hexagon on 'smart deal')
 Z=TOTAL+1
 Inset(PO+'/alexander2_src.jpg',scr(396,456),wi('L13','russia')-0.1,Z,210,hex_at=wi('L13','smart')-0.05,txt='inset:alexander',crop=(255,90,855,690))
 Inset(PO+'/seward_src.jpg',scr(780,456),wi('L13','russia'),Z,210,hex_at=wi('L13','smart'),txt='inset:seward',crop=(445,330,1005,890))
 # ---- scene-change flashes
-Flash(end('L04')+0.55); Flash(beg('L13')-0.05)
+Flash(end('L04')+0.95); Flash(beg('L13')-0.05)
