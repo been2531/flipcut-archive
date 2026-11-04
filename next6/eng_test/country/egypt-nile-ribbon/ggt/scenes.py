@@ -72,13 +72,13 @@ a8=beg('L08')+0.7; e9=beg('L10')+0.5
 CountUp(0,33000,'{:,.0f} km²',scr(540,330),wi('L08','thirty')-0.05,e9,dur=1.1,size=72,col=YEL,rot=-2)
 Label('NILE VALLEY + DELTA',geo(31.24,28.6),a8+0.1,end('L08')+0.1,44,dx=-250)
 bel=rings('BEL'); BK=km_rings(bel)
-FlagFill(BK,HERE+'/props/belgium_flag.png',wi('L09','roughly')-0.2,e9,km=True,anchor=geo(27.6,25.8),alpha=225,txt='belgium'); Badge('belgium_flag.png',geo(27.6,25.8),wi('L09','belgium')-0.1,e9,dy=-170)
+CountryFill(BK,wi('L09','roughly')-0.2,e9,line='L09',flag=HERE+'/props/belgium_flag.png',col=(255,214,0),km=True,anchor=geo(27.6,25.8),txt='belgium'); Badge('belgium_flag.png',geo(27.6,25.8),wi('L09','belgium')-0.1,e9,dy=-170)
 Label('BELGIUM',geo(27.6,25.8),wi('L09','belgium')-0.05,e9,56)
 Label('≈ SAME AREA',scr(540,1240),wi('L09','size')-0.1,e9,56,rot=-2)
 # ---- L10-L11 Egypt 1M km2, <4%
 CAM+= [(beg('L10')+0.3,30.3,26.8,15),(beg('L10')+1.2,30.5,26.6,21)]
 a10=beg('L10')+0.5; e11=end('L11')+0.1
-FillWipe(egy,beg('L10')+0.6,e11,(255,170,60),90,dur=0.9,angle=-90); OutlineDraw(egy,beg('L10')+0.5,e11,(255,230,170),dur=1.0,width=5)
+CountryFill(egy,beg('L10')+0.6,e11,line='L10',flag=HERE+'/props/egypt_flag.png',col=(255,170,60),dur=0.6,txt='egypt_area'); OutlineDraw(egy,beg('L10')+0.5,e11,(255,230,170),dur=1.0,width=5)
 Label('EGYPT',geo(27.5,27.5),a10,e11,80); Badge('egypt_flag.png',geo(27.5,27.5),a10+0.1,e11,dy=-100)
 CountUp(0,1000000,'~{:,.0f} km²',scr(540,330),wi('L10','million')-0.15,e11,dur=1.0,size=66,col=YEL,rot=-2)
 Label('VALLEY < 4%',scr(540,440),wi('L11','four')-0.15,e11,62,(150,255,140),rot=-2)

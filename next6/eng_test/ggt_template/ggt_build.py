@@ -7,6 +7,7 @@ Exit 0 only when every stage is ok. Never uploads; never calls thumbnails.set; n
 import os, sys, json, time, subprocess, hashlib, resource, shutil, glob, re
 ROOT="/workspace/next6/eng_test"; TPL=os.path.dirname(os.path.abspath(__file__))
 TYPES=("size","people","borders","why","route")   # fixed content types (TYPES.md)
+EMPHASIS=("flag","glow","mute","oddity")   # per-beat fill emphasis; defaults by type: people/borders=flag, size=glow, route=mute, why=oddity
 PY_KOKORO="/workspace/venv-kokoro/bin/python"; MIX=f"{ROOT}/remake/geo3d/mixkit.py"
 REQ_META=dict(categoryId="27",defaultLanguage="en",defaultAudioLanguage="en",containsSyntheticMedia=True,playlistId="PLPieavUuLBEo",privacyStatus="private")
 ASSET_EXT=(".jpg",".jpeg",".png",".webp",".tif",".tiff",".wav",".mp3",".ogg",".flac",".m4a",".ttf",".otf",".svg",".mp4",".mov",".gif",".shp")
@@ -77,6 +78,9 @@ def main(argv):
         except Exception as e: return False,f"missing/invalid input: {e}"
         if "variant" not in E: errs.append("episode.json: no variant")
         if E.get("type") not in TYPES: errs.append(f"episode.json type={E.get('type')!r} (need one of {TYPES}; see research/ggt_refs/TYPES.md)")
+        for k,v in (E.get("emphasis") or {}).items():   # per-beat fill emphasis (TYPES.md "Fill emphasis")
+            if v not in EMPHASIS: errs.append(f"episode.json emphasis[{k}]={v!r} (need one of {EMPHASIS})")
+            if k!="default" and k not in L: errs.append(f"episode.json emphasis key {k!r} is not a line id")
         for p in E.get("people",[]):   # PD portraits only: file + recorded source/licence
             if not str(p.get("file","")).startswith("cartoon:") and not os.path.exists(f"{HERE}/{p.get('file')}"): errs.append(f"people file missing {p.get('file')}")
             pf=FC.get("portraits",{}).get(p.get("name"),{})
@@ -112,7 +116,7 @@ def main(argv):
         E=json.load(open(f"{HERE}/episode.json")); ign={tuple(x) for x in E.get("check_ignore",[])}
         issues=[l for l in r.stdout.splitlines() if l.startswith("(")]
         hard=[l for l in issues if not any(f"'{a}', '{b}'" in l for a,b in ign)]
-        json.dump(dict(command="python3 scenes.py check",pass_criteria="0 CUT, 0 OVERLAP (>4% of smaller bbox) among labels/props/subtitles (badges exempt, episode.json check_ignore pairs allowed), 0 UI (label/prop bbox below y=1500 or in the right action-button column x>990,y>880), 0 STATIC (>3.0 s with no camera change and no new element)",issues=issues,blocking=hard),open(f"{WK}/check.json","w"),indent=1)
+        json.dump(dict(command="python3 scenes.py check",pass_criteria="0 CUT, 0 OVERLAP (>4% of smaller bbox) among labels/props/subtitles (badges exempt, episode.json check_ignore pairs allowed), 0 UI (label/prop bbox below y=1500 or in the right action-button column x>990,y>880), 0 STATIC (>3.0 s with no camera change and no new element), declutter (t875u): 0 CLUTTER (>3 text labels on screen), 0 NUMBERS (>1 big number), 0 WORDS (label >3 words), 0 STALE (label past the end of the next narration line), 0 DUPBADGE/DUPLABEL, 0 CHROME (series tag past 4 s)",issues=issues,blocking=hard),open(f"{WK}/check.json","w"),indent=1)
         return not hard,f"{len(issues)} issue(s), {len(hard)} blocking"+(f": {hard[:4]}" if hard else "")
     def v_render():
         if run(["nice","-n","10","python3","scenes.py","render",str(nw)],HERE,LOG): return False,"render failed"

@@ -70,3 +70,4 @@ Layers used: Egypt `ggt_bm_egypt` (bm), `egy9_s2`, `nile11_s2` (s2y16). Spain `g
 - Replaced all 9 flag PNGs (alaska: russia/uk/usa; egypt: belgium/egypt; spain: eu/morocco/portugal/spain). Old ones came from geo_template/assets/archival with licence 'unverified' or no record. New ones: Wikimedia Commons 1280px renders of the official Flag_of_*.svg files, licence Public domain (insignia restriction: no implied endorsement). Old files kept in `_bak_flags_1104/`.
 - meta.json descriptions (+ all 24 localizations): added Credits block with EOX CC BY 4.0 text and AI-voice disclosure.
 - ggt_build.py validate: new licence gate (asset_audit).
+- Flags are also used as map fill textures (emphasis `flag`, TYPES.md): Alaska russia/usa/uk (Canada 1867 = British North America), Spain spain/morocco/portugal. Same PD Commons files, same sha1 as above.

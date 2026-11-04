@@ -36,7 +36,7 @@ path=[]
 for i in range(41):
     u=i/40; lo=224.7+(30.3-224.7)*u; la=57.05+(59.9-57.05)*u+6.5*math.sin(math.pi*u); path.append((lo if lo<=180 else lo-360,la))
 EL.append(dict(kind='route',path=path,a=ph,b=end('L05')-0.2,td=pe-ph,col=(255,255,255),eased=True))
-Label('HALF A WORLD AWAY',scr(540,300),wi('L04','half'),pe,58)
+Label('FAR AWAY',scr(540,300),wi('L04','half'),pe,58)
 Dot(geo(30.3,59.9),pe-0.25,end('L04')+0.5,14,(255,224,40))
 Label('ST. PETERSBURG',geo(30.3,59.9),pe-0.2,end('L04')+0.5,58,dy=-80,rot=-3)
 Label('CAPITAL',geo(30.3,59.9),pe-0.1,end('L04')+0.5,44,YEL,dy=72,rot=-3)
@@ -62,6 +62,7 @@ Label('USA',geo(-121,47),wi('L06','america')-0.05,e6,62,dx=-85,dy=-235)
 # ---- L07 deal signed
 CAM+= [(end('L06')-0.1,-138,57,42),(beg('L07')+0.6,-152,62,32)]
 a7=beg('L07')+0.3; e7=end('L07')+0.15; sg=wi('L07','signed')
+R.US_T[0]=sg   # Alaska fill: Russian flag -> US flag when the treaty is signed
 Label('MARCH 30, 1867',scr(540,320),wi('L07','march'),e7,66,YEL,rot=-2)
 Label('ALASKA',geo(-152,64.5),a7,end('L08')+0.1,72,dy=-60)
 Badge('russia_flag.png',geo(-152,64.5),a7,sg,dx=-250,dy=-60)
@@ -106,12 +107,13 @@ a13=beg('L13')+0.6
 Label('ALASKA',geo(-152,64),a13,TOTAL+1,80,dx=10,dy=-60); Label('RUSSIA',geo(-178,67.5),a13,TOTAL+1,70)
 Badge('russia_flag.png',geo(-178,67.5),a13,TOTAL+1,dy=-100); Badge('usa_flag.png',geo(-152,64),a13+0.1,TOTAL+1,dx=10,dy=-160)
 Prop('raw_bag.jpg',scr(820,1090),wi('L13','russia')-0.1,TOTAL+1,300,-6); Label('$7.2M',scr(770,1280),wi('L13','seven')-0.05,TOTAL+1,100,YEL,rot=-6)
-Label('MISTAKE OR SMART DEAL?',scr(540,300),wi('L13','mistake')-0.1,TOTAL+1,56,(255,150,140),rot=-2)
+Label('MISTAKE OR STEAL?',scr(540,300),wi('L13','mistake')-0.1,TOTAL+1,56,(255,150,140),rot=-2)
 Prop('raw_oil.jpg',scr(290,1090),wi('L13','prudhoe')-0.1,TOTAL+1,270,0)
 Label('10 BILLION+',scr(290,1258),wi('L13','ten')-0.05,TOTAL+1,62,YEL,rot=-3)
 Label('BARRELS OF OIL',scr(290,1326),wi('L13','barrels')-0.05,TOTAL+1,40,rot=-3)
 # ==== v3 PEOPLE layer (type=people) — PD portraits, see portraits/SOURCES.json
 exec(open(HERE+'/people.py').read()) if os.path.exists(HERE+'/people.py') else None
+AN.auto_declutter(EL,T,TOTAL)   # t875u declutter (template default)
 CAM.sort(key=lambda k:k[0]); R.apply_drift()
 build_caps()
 def _beats():
@@ -131,8 +133,11 @@ def draw_all(fr,d,v,t):
     for e in EL: draw_el2(fr,d,v,e,t)
 def frame2(t,captions=True):
     v=View(t); bx=v.box(); ca=can_alpha(t)
-    fr=LAYERS['ra'].resize((W,H),Image.BILINEAR,box=bx)
-    if ca>0: fr=Image.blend(fr,LAYERS['rac'].resize((W,H),Image.BILINEAR,box=bx),ca)
+    ua=R.us_alpha(t); lay=lambda n:LAYERS[n].resize((W,H),Image.BILINEAR,box=bx)
+    def base(ru,us):   # Alaska under the Russian flag, cross-fading to the US flag at the signing
+        return lay(ru) if ua<=0 else lay(us) if ua>=1 else Image.blend(lay(ru),lay(us),ua)
+    fr=base('ra','rau')
+    if ca>0: fr=Image.blend(fr,base('rac','racu'),ca)
     fr=fr.convert('RGBA'); vp=View(max(0,t-1/FPS)); AN.draw(fr,v,t,'under',vp); d=ImageDraw.Draw(fr,'RGBA'); draw_all(fr,d,v,t)
     AN.draw(fr,v,t,'over',vp); AN.draw(fr,v,t,'top',vp)
     if captions: draw_cap(fr,t)
@@ -184,7 +189,9 @@ def check():
     for b in bad:
         k=b[1:3]+(b[3] if b[1]=='OVERLAP' else '',)
         if k not in seen: seen.add(k); res.append(b)
-    return res
+    dc,dw=AN.declutter_check(EL,T,TOTAL,FPS,words=LINES)   # declutter rules (t875u, shared with ggt_template)
+    for w in dw: print('WARN',w)
+    return res+dc
 def render_chunk(i0,i1,out):
     load_layers()
     p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-threads','2',out],stdin=subprocess.PIPE)
@@ -201,10 +208,12 @@ if __name__=='__main__':
         ts=sorted(set([round(i*0.5,2) for i in range(int(TOTAL/0.5)+1)]+[round(k[0],2) for k in CAM if 0<=k[0]<=TOTAL]))
         fr=[dict(t=t,camera=dict(zip(('lon','lat','hdeg'),[round(x,4) for x in cam_at(t)])),items=[dict(name=n,kind=('subtitle' if n.startswith('CAP:') else 'badge' if n.endswith('flag.png') else 'prop' if n.endswith(('.jpg','.png')) else 'label'),bbox=[int(q) for q in b]) for n,b in bboxes(t)]) for t in ts]
         json.dump(dict(frame_size=[W,H],fps=FPS,caption_y=CAP_Y,lines={k:[round(a,3),round(b,3)] for k,(a,b) in T.items()},frames=fr),open(f'{WK}/layout.json','w'))
+    elif cmd=='declutter': print('\n'.join(map(str,AN.DLOG)))
     elif cmd=='check':
         for b in check(): print(b)
         print('checked')
     elif cmd=='render':
+        R.ensure_layers()   # build canvas once before forking workers
         nw=int(sys.argv[2]) if len(sys.argv)>2 else 3; os.makedirs(f'{WK}/parts',exist_ok=True)
         cuts=[round(NF*j/nw) for j in range(nw+1)]; procs=[]
         for j in range(nw):

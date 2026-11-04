@@ -1,6 +1,6 @@
 {
  "command": "python3 scenes.py check",
- "pass_criteria": "0 CUT, 0 OVERLAP (>4% of smaller bbox) among labels/props/subtitles (badges exempt, episode.json check_ignore pairs allowed), 0 UI (label/prop bbox below y=1500 or in the right action-button column x>990,y>880), 0 STATIC (>3.0 s with no camera change and no new element)",
+ "pass_criteria": "0 CUT, 0 OVERLAP (>4% of smaller bbox) among labels/props/subtitles (badges exempt, episode.json check_ignore pairs allowed), 0 UI (label/prop bbox below y=1500 or in the right action-button column x>990,y>880), 0 STATIC (>3.0 s with no camera change and no new element), declutter (t875u): 0 CLUTTER (>3 text labels on screen), 0 NUMBERS (>1 big number), 0 WORDS (label >3 words), 0 STALE (label past the end of the next narration line), 0 DUPBADGE/DUPLABEL, 0 CHROME (series tag past 4 s)",
  "issues": [
   "(0.0, 'OVERLAP', 'raw_bag.jpg', '$7.2M')",
   "(1.0, 'OVERLAP', 'person:alexander', 'person:seward')",

@@ -86,12 +86,12 @@ class View:
 EL=[]
 import sys as _sys; _sys.dont_write_bytecode=True; _sys.path.insert(0,'/workspace/next6/eng_test/ggt_template'); import anim as AN
 from anim import Person,Hero,Inset,FlipLabel,Connector,DoubleArrow,FacingPair,FillWipe,OutlineDraw,PathProp,CountUp,YearTicker,InvasionArrow,Flash,Carry
-_EP=json.load(open(HERE+'/episode.json')); AN.configure(_EP.get('anim',{}))
+_EP=json.load(open(HERE+'/episode.json')); AN.set_episode(_EP)
 def pop_env(t,a,b,dur=None):
     """v3 envelope shared with ggt_template (anim.env): 0->110->100 % in 0.25 s, pop-out 0.18 s"""
     al,sc,_=AN.env(t,a,b,dur); return al,sc
 def Label(text,anchor,a,b,size=70,col='white',rot=-4,dx=0,dy=0):
-    EL.append(dict(kind='spr',spr=text_sprite(text,size,col,rot),anchor=anchor,a=a,b=b,dx=dx,dy=dy,txt=text))
+    EL.append(dict(kind='spr',spr=text_sprite(text,size,col,rot),anchor=anchor,a=a,b=b,dx=dx,dy=dy,txt=text,size=size))
 def Prop(name,anchor,a,b,w=300,rot=0,dx=0,dy=0,bob=True):
     EL.append(dict(kind='spr',spr=prop_sprite(name,w,rot),anchor=anchor,a=a,b=b,dx=dx,dy=dy,bob=bob,txt=name))
 def Badge(name,anchor,a,b,d=96,dx=0,dy=0):
@@ -195,9 +195,20 @@ def draw_cap(fr,t):
     return None
 # ------------------------------------------------------------------ frame
 LAYERS={}
+def ensure_layers():
+    """(re)build the world canvas variants when missing or when canvas.py / the PD flags changed"""
+    import hashlib
+    h=hashlib.md5(open(HERE+'/canvas.py','rb').read())
+    for fl in ('russia_flag.png','usa_flag.png','uk_flag.png'): h.update(open(f'{PR}/{fl}','rb').read())
+    key=h.hexdigest(); kf=f'{WK}/canvas_key.txt'
+    if all(os.path.exists(f'{WK}/{n}.jpg') for n in ('ra','rau','rac','racu')) and os.path.exists(kf) and open(kf).read()==key: return
+    subprocess.run([sys.executable,HERE+'/canvas.py'],check=True); open(kf,'w').write(key)
 def load_layers():
-    for n in ('ra','rac'): LAYERS[n]=Image.open(f'{WK}/{n}.jpg'); LAYERS[n].load()
+    ensure_layers()
+    for n in ('ra','rau','rac','racu'): LAYERS[n]=Image.open(f'{WK}/{n}.jpg'); LAYERS[n].load()
 CANW=[]  # (t_in,t_out) windows when Canada fill is on
+US_T=[1e9]  # time Alaska's fill switches from the Russian to the US flag (set in scenes.py)
+def us_alpha(t): return min(1,max(0,(t-US_T[0])/0.4))
 def can_alpha(t):
     for a,b in CANW:
         if a-0.4<=t<=b+0.4: return min(1,(t-a+0.4)/0.4,(b+0.4-t)/0.4)

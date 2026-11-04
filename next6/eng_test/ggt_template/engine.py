@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageEnhance
 import soundfile as sf
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import anim as AN
-from anim import Person,Hero,Inset,FlipLabel,Connector,DoubleArrow,FacingPair,FillWipe,OutlineDraw,PathProp,CountUp,YearTicker,InvasionArrow,Flash,Carry,FlagFill,Whip,TypeLabel,icon_sprite,text_sprite as anim_text
+from anim import Person,Hero,Inset,FlipLabel,Connector,DoubleArrow,FacingPair,FillWipe,OutlineDraw,PathProp,CountUp,YearTicker,InvasionArrow,Flash,Carry,FlagFill,CountryFill,Whip,TypeLabel,icon_sprite,text_sprite as anim_text,flag_texture
 Image.MAX_IMAGE_PIXELS=None
 W,H,FPS=1080,1920,30; ZW=8; WPX=256*2**ZW
 FONT='/usr/share/fonts/truetype/sand-box/google/Archivo Black/ArchivoBlack-Regular.ttf'
@@ -31,12 +31,26 @@ def _fill(bg,m,col,a,gs):
     ew=max(3,int(5*min(gs,1.6))|1)
     edge=Image.fromarray(np.clip(np.array(m.filter(ImageFilter.MaxFilter(ew)),int)-np.array(m.filter(ImageFilter.MinFilter(3)),int),0,255).astype('uint8'))
     out.paste(Image.new('RGB',bg.size,tuple(min(255,c+120) for c in col)),(0,0),edge); return out
+def fill_spec(key,rs,line=None,flag=None,col=(255,170,60),alpha=None,odd=False,emph=None):
+    """static-layer fill chosen by emphasis (anim.resolve_emphasis): flag -> flag_spec, glow -> solid glow, mute -> grey wash,
+    outline (why beat, not the oddity) -> None (no fill; build_layer skips it, satellite stays visible)."""
+    m=AN.resolve_emphasis(line,flag,odd,emph)
+    if m=='flag': return flag_spec(key,rs,flag,alpha or 0.93)
+    if m=='glow': return (key,rs,col,alpha or 0.5)
+    if m=='mute': return (key,rs,(120,120,125),alpha or 0.35)
+    return None
+def flag_spec(key,rs,flag,alpha=0.93):
+    """fill spec for build_layer: country rings filled with its own flag (flag = file name in ggt/props/, PD, in ASSET_LICENSES.json)"""
+    return (key,rs,flag if flag.startswith('/') else f"{G['PR']}/{flag}",alpha)
 def build_layer(name,fills,cache,ocean=True):
-    """name: maps3 mosaic; fills: [(key,rings,col,alpha)] or [(key,'mask',PIL L image fn)]; returns dict(img,x0,y0,f)."""
+    """name: maps3 mosaic; fills: [(key,rings,col,alpha)] or [(key,mask_fn,col,alpha)]; returns dict(img,x0,y0,f).
+    Country fills: build specs with fill_spec(...) so the look follows the beat emphasis (flag | glow | mute | oddity, TYPES.md);
+    col = flag path -> flag_texture (flag on the map surface, relief shading, thin outline); RGB tuple -> solid glow fill."""
     meta=json.load(open(f"{M3}/{name}.json")); im=Image.open(f"{M3}/{name}.jpg").convert('RGB')
     x0=(meta['x0']/math.pi+1)/2*WPX; x1=(meta['x1']/math.pi+1)/2*WPX; y0=(1-meta['ytop']/math.pi)/2*WPX; y1=(1-meta['ybot']/math.pi)/2*WPX
     f=im.width/(x1-x0); L=dict(x0=x0,y0=y0,f=f,w=im.width,h=im.height,name=name)
-    keyset=json.dumps([name]+[(k[0],k[2:]) if not callable(k[1]) else (k[0],'fn',k[2:]) for k in fills],default=str)
+    fills=[fl for fl in fills if fl]
+    keyset=json.dumps([name,'v4flag']+[(k[0],k[2:],os.path.getsize(k[2]) if isinstance(k[2],str) else 0) if not callable(k[1]) else (k[0],'fn',k[2:]) for k in fills],default=str)
     import hashlib; hk=hashlib.md5(keyset.encode()).hexdigest()[:10]; cp=f"{cache}/L_{name}_{hk}.jpg"
     if os.path.exists(cp): L['img']=Image.open(cp); L['img'].load(); return L
     gs=max(0.6,min(3.0,f*0.7))
@@ -49,6 +63,7 @@ def build_layer(name,fills,cache,ocean=True):
         omb=om.filter(ImageFilter.GaussianBlur(2*gs)); sea=np.clip(np.array(bg).astype(float)*np.array([1.0,1.25,1.4])+np.array([4,18,36]),0,255).astype('uint8')
         bg.paste(Image.fromarray(sea),(0,0),omb)
     toL=lambda lo,la:((wx(lo)-x0)*f,(wy(la)-y0)*f)
+    fills=[fl for fl in fills if fl]
     for fl in fills:
         key,rs,col,al=fl
         if callable(rs): m=rs(L,toL)
@@ -56,7 +71,7 @@ def build_layer(name,fills,cache,ocean=True):
             m=Image.new('L',bg.size,0); d=ImageDraw.Draw(m)
             for r in rs: d.polygon([toL(*p) for p in r],fill=255)
             if not (key.endswith('_noclip') and f<10): m=Image.fromarray(np.minimum(np.array(m),np.array(land)))
-        bg=_fill(bg,m,col,al,gs)
+        bg=flag_texture(bg,m,col,gs,alpha=al) if isinstance(col,str) else _fill(bg,m,col,al,gs)
     bg.save(cp,quality=93); L['img']=bg; return L
 # ------------------------------------------------------------------ timeline
 def setup(here,lead=0.30,gap=0.28,extra=None,tail=0.6):
@@ -67,7 +82,7 @@ def setup(here,lead=0.30,gap=0.28,extra=None,tail=0.6):
         t+=(extra or {}).get(k,0); d=sf.info(f'{here}/tts/{k}_c.wav').duration; TL[k]=(t,t+d); t+=d+gap
     G['TL']=TL; G['TOTAL']=round(t-gap+tail,3); G['NF']=int(round(G['TOTAL']*FPS))
     ep=json.load(open(here+'/episode.json')) if os.path.exists(here+'/episode.json') else {}
-    G['EP']=ep; G['TYPE']=ep.get('type'); AN.configure(ep.get('anim',{})); return TL,G['TOTAL']
+    G['EP']=ep; G['TYPE']=ep.get('type'); AN.set_episode(ep); return TL,G['TOTAL']
 def beg(k): return G['TL'][k][0]
 def end(k): return G['TL'][k][1]
 def wt(k,i):
@@ -143,7 +158,7 @@ def pop_env(t,a,b,dur=None):
     """v3 envelope (anim.env): pop-in 0->110->100 % in 0.25 s (C1 spring), pop-out 100->108->0 in 0.18 s"""
     al,sc,_=AN.env(t,a,b,dur); return al,sc
 geo=lambda lo,la:('geo',lo,la); scr=lambda x,y:('scr',x,y)
-def Label(text,anchor,a,b,size=70,col='white',rot=-4,dx=0,dy=0): EL.append(dict(kind='spr',spr=text_sprite(text,size,col,rot),anchor=anchor,a=a,b=b,dx=dx,dy=dy,txt=text))
+def Label(text,anchor,a,b,size=70,col='white',rot=-4,dx=0,dy=0): EL.append(dict(kind='spr',spr=text_sprite(text,size,col,rot),anchor=anchor,a=a,b=b,dx=dx,dy=dy,txt=text,size=size))
 def Prop(name,anchor,a,b,w=300,rot=0,dx=0,dy=0,bob=True): EL.append(dict(kind='spr',spr=prop_sprite(name,w,rot),anchor=anchor,a=a,b=b,dx=dx,dy=dy,bob=bob,txt=name))
 def Badge(name,anchor,a,b,d=96,dx=0,dy=0): EL.append(dict(kind='spr',spr=badge_sprite(name,d),anchor=anchor,a=a,b=b,dx=dx,dy=dy,txt='badge:'+name))
 def Loop(anchor,a,b,r=60,col=(255,220,0)): EL.append(dict(kind='loop',anchor=anchor,a=a,b=b,r=r,col=col))
@@ -287,7 +302,9 @@ def check(ignore=()):
     res=[]
     for b in bad:
         if b[1:] not in seen: seen.add(b[1:]); res.append(b)
-    return res
+    dc,dw=AN.declutter_check(EL,G['TL'],G['TOTAL'],FPS,words=G['LINES'])   # declutter rules (t875u)
+    for w in dw: print('WARN',w)
+    return res+dc
 def sfx_events(named=None):
     ev=[]
     for a,b in zip(CAM,CAM[1:]):
@@ -343,6 +360,7 @@ def schedule_beats():
     ev=[e['a'] for e in EL]+[e['a'] for e in AN.A]+[c[0] for a,c in zip(CAM,CAM[1:]) if round(a[0],4) not in HOLD and (abs(a[1]-c[1])+abs(a[2]-c[2])>1e-6 or abs(math.log(c[3]/a[3]))>0.02)]
     AN.auto_beats(ev,word_times(),G['TOTAL'])
 def main(named=None,check_ignore=()):
+    G['DECLUTTER']=AN.auto_declutter(EL,G['TL'],G['TOTAL'])   # t875u: <=3 labels, <=1 big number, no stale/duplicate labels or badges
     CAM.sort(key=lambda k:k[0]); apply_drift(); schedule_beats(); cmd=sys.argv[1] if len(sys.argv)>1 else 'info'
     if cmd=='info': print('TOTAL',G['TOTAL'],'NF',G['NF']); print(json.dumps({k:[round(a,2),round(b,2)] for k,(a,b) in G['TL'].items()}))
     elif cmd=='check':
@@ -352,6 +370,7 @@ def main(named=None,check_ignore=()):
     elif cmd=='render': render_all(int(sys.argv[2]) if len(sys.argv)>2 else 3,named)
     elif cmd=='summary': json.dump(dict(type=G.get('TYPE'),beats=len(AN.BEATS),anim_elements=len(AN.A),total=G['TOTAL'],nf=G['NF'],fps=FPS,lines={k:[round(a,3),round(b,3)] for k,(a,b) in G['TL'].items()},cover_t=G.get('COVER_T',0.0)),open(f"{G['WK']}/scene_info.json",'w'),indent=1)
     elif cmd=='layout': write_layout(f"{G['WK']}/layout.json")
+    elif cmd=='declutter': print('\n'.join(map(str,AN.DLOG)))
 
 def bm_mosaic(name,lon0,lat0,lon1,lat1):
     """Blue Marble (bm12000, PD) land + Natural Earth bathymetry (PD) ocean, resampled to Web Mercator at ZW -> maps3/<name>.jpg/.json (src='bm')."""

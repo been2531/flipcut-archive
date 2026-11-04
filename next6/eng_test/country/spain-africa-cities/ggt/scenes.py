@@ -6,15 +6,19 @@ HERE=os.path.dirname(os.path.abspath(__file__))
 TL,TOTAL=setup(HERE,extra={'L03':0.2,'L04':0.2,'L08':0.2,'L11':0.2,'L13':0.2})
 RED=(245,40,50); GRN=(40,200,70); YEL=(255,224,40)
 esp=rings('ESP',lambda r:min(p[1] for p in r)>34); mar=rings('MAR')
-F=[('ESP',[r for r in esp if max(p[1] for p in r)>36.0],RED,0.45),('MAR',mar,GRN,0.38),('EXC_noclip',[r for r in esp if any(min(p[0] for p in r)<=c[0]<=max(p[0] for p in r) and min(p[1] for p in r)<=c[1]<=max(p[1] for p in r) for c in ((-5.33,35.89),(-2.94,35.295)))],RED,0.5)]
+_inbox=lambda r,c: min(p[0] for p in r)<=c[0]<=max(p[0] for p in r) and min(p[1] for p in r)<=c[1]<=max(p[1] for p in r)
+ESPM=[r for r in esp if max(p[1] for p in r)>36.0]
+F=[fill_spec('ESP',ESPM,flag='spain_flag.png'),fill_spec('MAR',mar,flag='morocco_flag.png'),   # why type: not the oddity -> no static fill (satellite visible)
+   fill_spec('CEU_noclip',[r for r in esp if _inbox(r,(-5.33,35.89))],col=RED,odd=True),fill_spec('MEL_noclip',[r for r in esp if _inbox(r,(-2.94,35.295))],col=RED,odd=True)]   # oddity = the two exclaves (glow)
 bm_mosaic('ggt_bm_spain',-14,26,4,45.6)
 G['LAYERS']=[build_layer(n,F,G['WK']) for n in ('ggt_bm_spain','gib10_hr','mel10_s2','gib13_hr','mel13_s2')]
 CE=(-5.33,35.89); ME=(-2.94,35.295)
 # ---------------- L01-L02 hero (frame 0 = cover): v9 spain-africa look
 HV=(-4.5,36.5,17); CAM.extend([(end('L02'),-4.3,36.3,15.5)]); hook_flyin(HV)
 hb=end('L02')+0.1; HA=0.75   # hero labels pop once the fly-in lands
-Label('SPAIN',geo(-4,40),HA,hb,84); Badge('spain_flag.png',geo(-4,40),HA,hb,dy=-100)
-Label('MOROCCO',geo(-6,32.6),HA,hb,72,dy=-110); Badge('morocco_flag.png',geo(-6,32.6),HA,hb,dx=-270,dy=-110)
+CountryFill(ESPM,0,hb,line='L01',flag=HERE+'/props/spain_flag.png',mode='fade',txt='esp_flag'); CountryFill(mar,0,hb,line='L01',flag=HERE+'/props/morocco_flag.png',mode='fade',txt='mar_flag')   # intro = who-vs-who -> flags
+Badge('spain_flag.png',geo(-4,40),HA,hb,dy=-100)   # t875u: flag fill + badge name the country; text labels = the 2 cities
+Badge('morocco_flag.png',geo(-6,32.6),HA,hb,dx=-270,dy=-110)
 for (lo,la),nm,dx,dy in [(CE,'Ceuta',-150,150),(ME,'Melilla',110,160)]:
     Dot(geo(lo,la),HA,hb,14,(230,30,40)); Loop(geo(lo,la),HA,hb,62)
     Label(nm,geo(lo,la),HA,hb,56,dx=dx,dy=dy)
@@ -25,7 +29,7 @@ def Arr(lo,la,dx0,dy0,dx1,dy1,a,b,col=(255,255,255)):
     EL.append(dict(kind='arrow2',lo=lo,la=la,d0=(dx0,dy0),d1=(dx1,dy1),a=a,b=b,col=col))
 Arr(*CE,-110,110,-40,40,HA,hb); Arr(*ME,80,120,20,50,HA,hb)
 Prop('raw_castle.jpg',geo(*ME),HA,hb,190,0,dx=160,dy=-170)
-Label('2 CITIES IN AFRICA',scr(540,330),0,hb,62,YEL,rot=-2)
+Label('2 AFRICAN CITIES',scr(540,330),0,hb,62,YEL,rot=-2)
 Label('WHY IS IT LIKE THAT? · PART 2',scr(540,150),0,3.6,38,rot=0)
 # ---------------- L03 Melilla 1497
 CAM+= [(beg('L03')-0.3,-4.3,36.3,15.5),(beg('L03')+1.0,ME[0],ME[1],0.19)]
@@ -40,36 +44,35 @@ CAM+= [(end('L03')+0.05,ME[0],ME[1],0.19),(beg('L04')+0.9,CE[0],CE[1],0.17)]
 a4=beg('L04')+0.85; e4=end('L04')+0.1
 Label('CEUTA',geo(*CE),a4,e4,72,dy=-330)
 Badge('portugal_flag.png',geo(*CE),wi('L04','portugal')-0.1,wi('L04','spain')-0.1,dx=-150,dy=190)
-Label('1415',geo(*CE),wi('L04','1415')-0.05,e4,84,(255,140,120),dx=40,dy=190)
+CountryFill([r for r in esp if _inbox(r,CE)],wi('L04','portugal')-0.1,wi('L04','spain')-0.1,line='L04',flag=HERE+'/props/portugal_flag.png',mode='fade',txt='ceuta_portugal')   # 1415-1580 Ceuta = Portugal
 Badge('spain_flag.png',geo(*CE),wi('L04','spain')-0.1,e4,dx=-150,dy=310)
-Label('1580',geo(*CE),wi('L04','1580')-0.05,e4,84,YEL,dx=40,dy=310)
 Label('GIBRALTAR STRAIT',scr(540,345),a4+0.2,e4,48)
 # ---------------- L05 1956 independence (wide)
 CAM+= [(end('L04')+0.1,CE[0],CE[1],0.17),(beg('L05')+1.0,-4.2,34.3,8.0)]
 a5=beg('L05')+0.8; e5=end('L06')+0.1
-Label('MOROCCO',geo(-5.6,33.4),a5,e5,76); Badge('morocco_flag.png',geo(-5.6,33.4),a5+0.1,e5,dy=-100)
+Badge('morocco_flag.png',geo(-5.6,33.4),a5+0.1,e5,dy=-100)
 Label('INDEPENDENT 1956',scr(540,820),wi('L05','1956')-0.1,end('L05')+0.1,58,YEL,rot=-2)
 for (lo,la),nm,dx in [(CE,'CEUTA',-30),(ME,'MELILLA',40)]:
     Dot(geo(lo,la),a5,e5,13,(230,30,40)); Loop(geo(lo,la),wi('L05','kept')-0.1,e5,56)
     Label(nm,geo(lo,la),a5+0.15,e5,48,dx=dx,dy=-95)
-Label('SPAIN',geo(-4.2,37.6),a5,e5,76)
+pass  # t875u: SPAIN label dropped (city labels + 1956 carry this beat)
 # ---------------- L06 Spain + EU
 Badge('spain_flag.png',geo(*CE),wi('L06','spain')-0.1,e5,d=80,dx=-60,dy=-180)
 Badge('eu_flag.png',geo(*CE),wi('L06','european')-0.1,e5,d=80,dx=50,dy=-180)
 Badge('spain_flag.png',geo(*ME),wi('L06','spain')-0.05,e5,d=80,dx=-50,dy=-180)
 Badge('eu_flag.png',geo(*ME),wi('L06','european')-0.05,e5,d=80,dx=60,dy=-180)
-Label('PART OF THE EU',scr(540,820),wi('L06','european')-0.1,e5,62,YEL,rot=-2)
+Label('IN THE EU',scr(540,820),wi('L06','european')-0.1,e5,62,YEL,rot=-2)
 # ---------------- L07 fences (Melilla close)
 CAM+= [(end('L06')+0.1,-4.2,34.3,8.0),(beg('L07')+0.9,ME[0]-0.01,ME[1]-0.005,0.13)]
 a7=beg('L07')+0.7; e7=end('L07')+0.1
-Label('6 M HIGH FENCES',scr(540,330),wi('L07','six')-0.15,e7,70,YEL)
+Label('6 M FENCES',scr(540,330),wi('L07','six')-0.15,e7,70,YEL)
 Prop('raw_fence.jpg',scr(820,1100),wi('L07','fences')-0.2,e7,300)
 Label('MELILLA',geo(*ME),a7,e7,64,dx=60,dy=-120); Label('MOROCCO',geo(ME[0]-0.034,ME[1]-0.012),a7+0.2,e7,52)  # was a screen anchor that sat on Spanish Melilla (ghost label)
 # ---------------- L08-L09 Ceuta tiny vs Manhattan
 CAM+= [(end('L07')+0.15,ME[0]-0.01,ME[1]-0.005,0.13),(beg('L08')+1.0,-5.38,35.80,0.48)]
 a8=beg('L08')+0.8; e9=end('L09')+0.15; Flash(beg('L08')+0.05)
 CEU=[r for r in esp if min(p[0] for p in r)<=CE[0]<=max(p[0] for p in r) and min(p[1] for p in r)<=CE[1]<=max(p[1] for p in r)]
-FillWipe(CEU,wi('L08','tiny')-0.1,e9,RED,150,dur=0.6,angle=0); OutlineDraw(CEU,wi('L08','tiny')-0.15,e9,(255,230,120),dur=0.8,width=6)
+CountryFill(CEU,wi('L08','tiny')-0.1,e9,line='L08',col=RED,odd=True,txt='ceuta_size'); OutlineDraw(CEU,wi('L08','tiny')-0.15,e9,(255,230,120),dur=0.8,width=6)
 Label('CEUTA',geo(*CE),a8,e9,64,dy=-110); Badge('spain_flag.png',geo(*CE),a8+0.1,e9,d=80,dx=-170,dy=-110)
 CountUp(0,18.5,'{:.1f} km²',geo(*CE),wi('L08','eighteen')-0.05,e9,dur=0.9,size=66,col=YEL,rot=-4)['dx']=40
 A_=AN.A[-1]; A_['dy']=100
@@ -97,15 +100,15 @@ for (lo,la) in (CE,ME): Dot(geo(lo,la),a11,e12,13,(230,30,40)); Loop(geo(lo,la),
 EL.append(dict(kind='arrow2',lo=-5.4,la=33.5,d0=(-60,-150),d1=(0,0),a=0,b=0,col=YEL))
 Arrow(geo(-5.0,34.2),geo(-5.30,35.75),wi('L11','claims'),e12,col=(170,255,170),bend=0.2)
 Arrow(geo(-4.0,34.2),geo(-3.05,35.15),wi('L11','claims')+0.1,e12,col=(170,255,170),bend=-0.2)
-FlagFill(mar,HERE+'/props/morocco_flag.png',wi('L11','morocco')-0.05,e12,alpha=190,txt='mar_flag')
-FlagFill([r for r in esp if max(p[1] for p in r)>36.0],HERE+'/props/spain_flag.png',wi('L12','spain')-0.05,e12,alpha=190,txt='esp_flag')
-Label('SPAIN',geo(-4.2,37.4),a11,e12,76); Badge('spain_flag.png',geo(-4.2,37.4),a11+0.1,e12,dx=-200)
-Label('SPAIN: "SPANISH FOR CENTURIES"',scr(540,420),wi('L12','centuries')-0.25,e12,44,(255,170,170),rot=-2)
+CountryFill(mar,wi('L11','morocco')-0.05,e12,line='L11',flag=HERE+'/props/morocco_flag.png',txt='mar_flag')
+CountryFill(ESPM,wi('L12','spain')-0.05,e12,line='L12',flag=HERE+'/props/spain_flag.png',txt='esp_flag')   # today's claims = who-vs-who -> flags
+Badge('spain_flag.png',geo(-4.2,37.4),a11+0.1,e12,dx=-260,dy=150)   # t875u: the quote names Spain
+Label('SPAIN: "ALWAYS OURS"',scr(540,250),wi('L12','centuries')-0.25,e12,58,(255,170,170),rot=-2)
 # ---------------- L13 back to hero
 CAM+= [(end('L12')+0.1,-4.2,34.6,7.0),(beg('L13')+1.0,*HV),(TOTAL,-4.5,36.4,16.2)]
 a13=beg('L13')+0.7; Z=TOTAL+1
-Label('SPAIN',geo(-4,40),a13,Z,84); Badge('spain_flag.png',geo(-4,40),a13,Z,dy=-100)
-Label('MOROCCO',geo(-6,32.6),a13,Z,72,dy=-110); Badge('morocco_flag.png',geo(-6,32.6),a13,Z,dx=-270,dy=-110)
+Badge('spain_flag.png',geo(-4,40),a13,Z,dy=-100)
+Badge('morocco_flag.png',geo(-6,32.6),a13,Z,dx=-270,dy=-110)
 for (lo,la),nm,dx,dy in [(CE,'Ceuta',-150,150),(ME,'Melilla',110,160)]:
     Dot(geo(lo,la),a13,Z,14,(230,30,40)); Loop(geo(lo,la),a13+0.1,Z,62); Label(nm,geo(lo,la),a13+0.1,Z,56,dx=dx,dy=dy)
 Label('AFRICA OR EUROPE?',scr(540,330),wi('L13','africa')-0.1,Z,64,YEL,rot=-2)
@@ -119,4 +122,4 @@ def draw_el(fr,d,v,e,t):
     return _d(fr,d,v,e,t)
 E.draw_el=draw_el
 build_caps({'six meters':['6','meters'],'eighteen and a half square kilometers.':['18.5','km²'],'twelve square kilometers,':['12','km²,'],'eighty thousand':['80,000']})
-if __name__=='__main__': main(named={'6 M HIGH FENCES':('thud',-10)})
+if __name__=='__main__': main(named={'6 M FENCES':('thud',-10)})

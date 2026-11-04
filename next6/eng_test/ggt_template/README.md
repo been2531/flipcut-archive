@@ -26,3 +26,9 @@ carry `"anim": {...}` overrides of `anim.CFG` (e.g. `"beats": 0` disables the be
 
 ## Licences
 Every asset must be listed in `ASSET_LICENSES.json` (sha1, source URL, licence, attribution; human copy in `ASSET_LICENSES.md`). `validate` fails on any unlisted/changed/non-commercial asset, any maps3 layer from an unlisted source, or a missing required credit (EOX CC BY 4.0, "AI voice") in meta.json descriptions.
+
+## Fill emphasis
+Country fills follow the beat: `flag` (identity/story/intro/who-vs-who), `glow` (size/area), `mute` (route), `oddity` (why: only the odd region glows). Defaults by `type`; per-beat overrides in `episode.json` `"emphasis"`. Use `CountryFill` / `fill_spec`. See research/ggt_refs/TYPES.md.
+
+## Declutter (t875u)
+`anim.auto_declutter` runs before check/render: a label lives at most to the end of the next narration line; a new label pops the oldest one out when there would be >3 labels, >1 big number, or a duplicate label/badge. The checker (`scenes.py check`) fails CLUTTER / NUMBERS / WORDS (>3 words) / STALE / DUPBADGE / DUPLABEL / CHROME. One font (Archivo Black) and one style (`text_sprite`). See research/ggt_refs/TYPES.md.

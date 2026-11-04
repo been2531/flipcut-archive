@@ -1,6 +1,9 @@
-# Builds the episode world canvas (NASA Blue Marble land + Natural Earth bathymetry ocean) and glow-fill variants.
+# Builds the episode world canvas (NASA Blue Marble land + Natural Earth bathymetry ocean) and flag-fill variants (v4: focus countries = own PD flag).
 import math, numpy as np, shapefile, os
 from PIL import Image, ImageFilter, ImageEnhance, ImageDraw
+import sys as _s; _s.dont_write_bytecode=True; _s.path.insert(0,'/workspace/next6/eng_test/ggt_template'); from anim import flag_texture, set_episode, emphasis   # v4 fills follow the episode's emphasis
+import json as _j; set_episode(_j.load(open(os.path.dirname(os.path.abspath(__file__))+'/episode.json')))
+PR=os.path.dirname(os.path.abspath(__file__))+'/props'
 Image.MAX_IMAGE_PIXELS=None
 OUT=os.path.dirname(os.path.abspath(__file__))+'/work'
 LON0,LON1,LAT1,LAT0=0.0,265.0,84.0,22.0
@@ -42,6 +45,13 @@ if __name__=='__main__':
     land=land.filter(ImageFilter.UnsharpMask(2,150,2)); bg=land; bg.paste(oc,(0,0),om)
     bg=ImageEnhance.Color(bg).enhance(1.1); bg=ImageEnhance.Brightness(bg).enhance(0.95); bg=ImageEnhance.Contrast(bg).enhance(1.1)
     bg.save(f'{OUT}/base.jpg',quality=94)
-    ra=fill(bg,mask(rings('RUS')),(220,30,45),0.42); ra=fill(ra,mask(rings('USA',ak_keep)),(255,150,20),0.55); ra.save(f'{OUT}/ra.jpg',quality=94)
-    rac=fill(ra,mask(rings('CAN')),(40,110,255),0.40); rac.save(f'{OUT}/rac.jpg',quality=94)
+    GC={'russia_flag.png':(220,30,45),'usa_flag.png':(255,150,20),'uk_flag.png':(40,110,255)}
+    ff=(lambda b,m,fl,a=0.93,fit=None: flag_texture(b,m,f'{PR}/{fl}',gs=1.6,alpha=a,edge_w=5,fit=fit)) if emphasis()=='flag' else (lambda b,m,fl,a=0.93,fit=None: fill(b,m,GC[fl],0.5))   # people type -> flags
+    AKF=(*XY(-168.5,71.5),*XY(-141,58.5))   # fit Alaska's flag to the mainland (not the Aleutian chain)
+    mR=mask(rings('RUS')); mA=mask(rings('USA',ak_keep)); mC=mask(rings('CAN'))
+    r0=ff(bg,mR,'russia_flag.png')
+    for n,ak,can in (('ra','russia_flag.png',False),('rau','usa_flag.png',False),('rac','russia_flag.png',True),('racu','usa_flag.png',True)):
+        x=ff(r0,mA,ak,fit=AKF)   # Alaska: Russian until 'signed' (1867), then US
+        if can: x=ff(x,mC,'uk_flag.png',0.90)   # 1867: British North America (now Canada)
+        x.save(f'{OUT}/{n}.jpg',quality=94)
     print(CW,CH)

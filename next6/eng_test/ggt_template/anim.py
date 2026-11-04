@@ -149,7 +149,8 @@ def Person(src,anchor,a,b,h=340,flag=None,name=None,bubble=None,exit='slide',mir
     spr=person_sprite(src,h,flag,mirror,tone)
     e=_add(kind='person',spr=spr,anchor=anchor,a=a,b=b,exit=exit,par=CFG['parallax'] if parallax is None else parallax,
            txt=txt or ('person:'+(name or os.path.basename(src))),hero=hero)
-    if name: e['name']=text_sprite(name,max(30,h//9),WHITE)
+    if name: e['name']=text_sprite(name,max(30,h//9),WHITE); e['name_txt']=name
+    if flag: e['flag_name']=os.path.basename(str(flag))
     if bubble: e['bubble']=(bubble_sprite(bubble[0]),bubble[1],bubble[2])
     return e
 def Hero(figs,flag,a,b,h=None,flag_box=(90,330,990,900),zoom=0.035):
@@ -233,8 +234,218 @@ def Carry(spr,anc0,anc1,a,b,t0,dur=0.6,sc0=1.0,sc1=1.0,arc=0.18,txt='carry'):
     if isinstance(spr,str): spr=text_sprite(spr,70,WHITE)
     return _add(kind='carry',spr=spr,anc0=anc0,anc1=anc1,a=a,b=b,t0=t0,dur=dur,sc0=sc0,sc1=sc1,arc=arc,txt=txt)
 
+_FLAGS={}
+def _flag_rgb(flag):
+    if isinstance(flag,Image.Image): return flag.convert('RGB')
+    if flag not in _FLAGS: _FLAGS[flag]=Image.open(flag).convert('RGB')
+    return _FLAGS[flag]
+def flag_texture(bg,m,flag,gs=1.0,alpha=0.93,relief=1.0,edge=(255,255,255),edge_w=None,shadow=0.35,max_stretch=1.5,fit=None):
+    """DEFAULT country fill (t873u): the country is filled with its own flag on the map surface so it reads full and solid,
+    + relief: the map's own light/shadow (high-pass of the basemap luminance) and a soft inner shade multiply the flag,
+    + thin light outline and a faint dark outer shadow.  bg: RGB image, m: L mask (same size).  The flag is fitted to the
+    mask bbox (= visible part when m is in screen space; or fit=(x0,y0,x1,y1), e.g. the mainland without island chains); aspect stretch is capped at max_stretch, the rest is a centred cover crop.
+    Flags must be PD (Wikimedia Commons official flags) and listed in ASSET_LICENSES.json."""
+    bb=m.getbbox()
+    if not bb or alpha<=0: return bg
+    pad=int(max(8,40*gs)); X0,Y0=max(0,bb[0]-pad),max(0,bb[1]-pad); X1,Y1=min(bg.width,bb[2]+pad),min(bg.height,bb[3]+pad)
+    B=bg.crop((X0,Y0,X1,Y1)); M=m.crop((X0,Y0,X1,Y1))
+    if fit: bb=tuple(int(q) for q in fit)
+    bw,bh=bb[2]-bb[0],bb[3]-bb[1]
+    fl=_flag_rgb(flag); arf=fl.width/fl.height; arb=bw/max(1,bh); art=min(max(arb,arf/max_stretch),arf*max_stretch)
+    tw,th=(bw,bw/art) if art<arb else (bh*art,bh); tw,th=max(2,int(round(tw))),max(2,int(round(th)))
+    fi=fl.resize((tw,th),Image.LANCZOS if tw<fl.width else Image.BICUBIC)
+    F=Image.new('RGB',B.size,fi.getpixel((0,0))); F.paste(fi,(int(bb[0]-X0+(bw-tw)/2),int(bb[1]-Y0+(bh-th)/2)))
+    Lg=B.convert('L'); l=np.asarray(Lg,np.float32)/255; mk=np.asarray(M,np.float32)/255
+    lb=np.asarray(Lg.filter(ImageFilter.GaussianBlur(max(2,6*gs))),np.float32)/255
+    lm=float((l*mk).sum()/max(1,mk.sum())) or 0.5
+    sh=(1+relief*2.2*(l-lb))*(0.84+0.16*np.clip(l/max(lm,1e-3),0,2.2))
+    inner=np.asarray(M.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(max(2,10*gs))),np.float32)/255
+    sh=sh*(0.80+0.20*inner)
+    f=np.asarray(F,np.float32)*sh[...,None]; b=np.asarray(B,np.float32)
+    if shadow>0:
+        so=np.asarray(M.filter(ImageFilter.MaxFilter(max(3,int(5*gs))|1)).filter(ImageFilter.GaussianBlur(max(2,5*gs))),np.float32)/255*(1-mk)
+        b=b*(1-shadow*so[...,None])
+    a=(mk*alpha)[...,None]; o=b*(1-a)+f*a
+    ew=edge_w or max(3,int(3*gs)|1)
+    e=np.clip(np.asarray(M.filter(ImageFilter.MaxFilter(ew)),np.float32)-np.asarray(M.filter(ImageFilter.MinFilter(3)),np.float32),0,255)/255*min(1,alpha/0.9)
+    if edge is not None: o=o*(1-0.85*e[...,None])+np.array(edge,np.float32)*0.85*e[...,None]
+    out=bg.copy(); out.paste(Image.fromarray(np.clip(o,0,255).astype('uint8')),(X0,Y0)); return out
+# ---- per-beat fill emphasis (user t874u): the fill follows what the beat emphasises (TYPES.md "Fill emphasis")
+EMPHASIS=('flag','glow','mute','oddity')
+EMPHASIS_BY_TYPE={'people':'flag','borders':'flag','size':'glow','route':'mute','why':'oddity'}
+EP=dict(type=None,emphasis={})
+def set_episode(ep):
+    """episode.json: "type" sets the default emphasis; optional "emphasis": {"L03":"flag", ..., "default":"glow"} per beat (line id)."""
+    EP['type']=ep.get('type'); EP['emphasis']=dict(ep.get('emphasis',{})); configure(ep.get('anim',{}))
+def emphasis(line=None):
+    if line and line in EP['emphasis']: return EP['emphasis'][line]
+    return EP['emphasis'].get('default') or EMPHASIS_BY_TYPE.get(EP['type'],'flag')
+def resolve_emphasis(line=None,flag=None,odd=False,emph=None):
+    """-> 'flag' (identity/story/who-vs-who: own PD flag), 'glow' (size/area: solid glow), 'mute' (route: greyed so line+icon pop),
+    'outline' (why beat, not the oddity: thin outline only, satellite stays visible), 'glow' for the oddity region itself."""
+    m=emph or emphasis(line)
+    if m=='oddity': m='glow' if odd else 'outline'
+    if m=='flag' and not flag: m='glow'
+    return m
+def glow_fill(bg,m,col,a=0.55,gs=1.0):
+    """solid glow fill (size/area beats): soft outer glow + flat colour + bright thin edge (same look as engine._fill)."""
+    g=m.filter(ImageFilter.MaxFilter(max(3,int(9*gs)|1))).filter(ImageFilter.GaussianBlur(26*min(gs,1.2))).point(lambda v:min(255,int(v*1.4)))
+    g=Image.fromarray((np.array(g,int)*(1-np.array(m,int)/255*0.9)).astype('uint8'))
+    out=bg.copy(); out.paste(Image.new('RGB',bg.size,tuple(min(255,c+60) for c in col)),(0,0),g)
+    out.paste(Image.new('RGB',bg.size,col),(0,0),m.point(lambda v:int(v*a)))
+    ew=max(3,int(5*min(gs,1.6))|1)
+    edge=Image.fromarray(np.clip(np.array(m.filter(ImageFilter.MaxFilter(ew)),int)-np.array(m.filter(ImageFilter.MinFilter(3)),int),0,255).astype('uint8'))
+    out.paste(Image.new('RGB',bg.size,tuple(min(255,c+120) for c in col)),(0,0),edge); return out
+def mute_fill(bg,m,a=1.0,edge=(210,210,210)):
+    """route beats: country desaturated + dimmed, thin grey outline, so the route line and icon stand out."""
+    bb=m.getbbox()
+    if not bb: return bg
+    B=np.asarray(bg,np.float32); g=B.mean(2,keepdims=True); mk=(np.asarray(m,np.float32)/255*a)[...,None]
+    o=B*(1-mk)+((0.35*B+0.65*g)*0.78)*mk
+    e=(np.clip(np.asarray(m.filter(ImageFilter.MaxFilter(3)),np.float32)-np.asarray(m.filter(ImageFilter.MinFilter(3)),np.float32),0,255)/255*0.6*a)[...,None]
+    o=o*(1-e)+np.array(edge,np.float32)*e; return Image.fromarray(np.clip(o,0,255).astype('uint8'))
+def outline_only(bg,m,a=1.0,col=(255,255,255),w=3):
+    e=Image.fromarray(np.clip(np.asarray(m.filter(ImageFilter.MaxFilter(w)),np.int16)-np.asarray(m.filter(ImageFilter.MinFilter(3)),np.int16),0,255).astype('uint8')).point(lambda v:int(v*0.9*a))
+    out=bg.copy(); out.paste(Image.new('RGB',bg.size,col),(0,0),e); return out
+# ---- declutter rules (user t875u) -------------------------------------------------------------------------------------
+# <=3 text labels on screen at once, <=1 big number; labels 1-3 words, one font (Archivo Black) + one style (text_sprite);
+# a label lives only while its beat is narrated: gone by the end of the next narration line at the latest; no duplicate badges or
+# duplicate labels on screen.  Exempt: subtitles, the series tag "… · PART N" (chrome, first 4 s only), props, badges (badges have their own dup rule).
+DECL=dict(max_labels=3,max_numbers=1,max_words=3,big_number_size=56,grace=0.35)
+_IMG=('.png','.jpg','.jpeg','.webp')
+def _chrome(t): import re; return bool(re.search(r"·\s*PART\s*\d+\s*$",t))
+def nwords(tx): return sum(1 for w in tx.split() if any(c.isalnum() for c in w))
+def _items_el(host):
+    """[(element, text, cls, size)] for every on-screen text/badge element (host EL + kit A)"""
+    out=[]
+    for e in host:
+        if e.get('kind')!='spr': continue
+        tx=str(e.get('txt',''))
+        if tx.lower().endswith(_IMG):
+            if 'flag' in tx or tx.startswith('badge:'): out.append((e,tx.replace('badge:',''),'badge',0))
+            continue
+        if not _chrome(tx): out.append((e,tx,'label',e.get('size',70)))
+    for e in A:
+        k=e['kind']
+        if k=='person' and e.get('name_txt'): out.append((e,e['name_txt'],'person',36))
+        if k=='person' and e.get('flag_name'): out.append((e,e['flag_name'],'pbadge',0))   # a person's own flag badge counts as a badge
+        elif k=='count': out.append((e,e['fmt'].format(e['v1']),'number',e['size']))
+        elif k=='year': out.append((e,'year','number',e['size']))
+        elif k=='type': out.append((e,e['text'],'label',e['size']))
+        elif k=='flip': out.append((e,e['txt'].replace('flip:',''),'label',58))
+        elif k=='conn' and e['txt']!='conn:': out.append((e,e['txt'][5:],'label',52))
+        elif k=='path' and e.get('counter'): out.append((e,'counter','number',e['counter'].get('size',72)))
+    return out
+DLOG=[]
+def auto_declutter(host,TL,total):
+    """Template default (t875u), run before check/render: (1) a label/number/badge lives at most to the end of the next narration
+    line; (2) when a new label would make >3 on screen (or a 2nd big number / a duplicate badge or label), the OLDEST one is popped out
+    as the new one pops in (year tickers and people go last).  Returns the number of shortened elements."""
+    ln=sorted(TL.items(),key=lambda kv:kv[1][0]); g=DECL['grace']; n=0
+    def lim_of(a):
+        i=0
+        for j,(k,(b0,b1)) in enumerate(ln):
+            if b0<=a+0.45: i=j
+        return (total+1.5) if i>=len(ln)-2 else ln[i+1][1][1]+g
+    its=_items_el(host)
+    for e,tx,cls,size in its:
+        L=lim_of(e['a'])
+        if e['b']>L: DLOG.append(('trim',tx,round(e['b'],2),'->',round(L,2))); e['b']=L; n+=1
+    its.sort(key=lambda x:x[0]['a'])
+    pr=lambda x:(1 if x[2]=='person' or (x[2]=='number' and x[1]=='year') else 0, x[0]['a'])   # evict plain labels first, oldest first
+    for e,tx,cls,size in its:
+        if e['b']<e['a']: continue
+        t=e['a']+0.01
+        live=[x for x in its if x[0] is not e and x[0]['b']>=x[0]['a'] and x[0]['a']<=t and x[0]['b']>=t]
+        if cls=='pbadge':   # person arrives with flag X: map badges with flag X pop out (the person keeps theirs)
+            for x in live:
+                if x[2]=='badge' and x[1]==tx: DLOG.append(('evict',x[1],round(x[0]['b'],2),'->',round(e['a']-0.02,2),'by person',tx)); x[0]['b']=e['a']-0.02; n+=1
+            continue
+        if cls=='badge':
+            if any(x[2]=='pbadge' and x[1]==tx for x in live): DLOG.append(('skip',tx,round(e['a'],2),'person has it')); e['a']=e['b']=-10.0; n+=1; continue
+            vic=[x for x in live if x[2]=='badge' and x[1]==tx]
+        else:
+            vic=[x for x in live if x[2] not in ('badge','pbadge') and x[1]==tx]; rest=[x for x in live if x[2] not in ('badge','pbadge') and x not in vic]
+            if cls=='number' or _isnum(tx,'label',size):
+                nums=sorted([x for x in rest if _isnum(x[1],'number' if x[2]=='number' else 'label',x[3])],key=pr)
+                while nums and len(nums)>=DECL['max_numbers']: x=nums.pop(0); vic.append(x); rest.remove(x)
+            labs=sorted(rest,key=pr)
+            while len(labs)>=DECL['max_labels']: vic.append(labs.pop(0))
+        if not vic: continue
+        if any(e['a']-x[0]['a']<0.3 for x in vic):   # appeared together: keep the earlier-defined ones, skip the newcomer
+            DLOG.append(('skip',tx,round(e['a'],2))); e['a']=e['b']=-10.0; n+=1; continue
+        for x in vic: DLOG.append(('evict',x[1],round(x[0]['b'],2),'->',round(e['a']-0.02,2),'by',tx)); x[0]['b']=e['a']-0.02; n+=1
+    return n
+def text_items(host):
+    """host elements (engine/Alaska EL: kind 'spr' with txt, optional size) + kit elements -> [(text, cls, a, b, size)]"""
+    out=[]
+    for e in host:
+        if e.get('kind')!='spr': continue
+        tx=str(e.get('txt',''))
+        if tx.lower().endswith(_IMG): out.append((tx.replace('badge:',''),'badge' if ('flag' in tx or tx.startswith('badge:')) else 'prop',e['a'],e['b'],0)); continue
+        out.append((tx,'chrome' if _chrome(tx) else 'label',e['a'],e['b'],e.get('size',70)))
+    for e in A:
+        k=e['kind']
+        if k=='person' and e.get('name_txt'): out.append((e['name_txt'],'label',e['a']+0.08,e['b'],36))
+        if k=='person' and e.get('flag_name'): out.append((e['flag_name'],'badge',e['a'],e['b'],0))
+        elif k=='count': out.append((e['fmt'].format(e['v1']),'number',e['a'],e['b'],e['size']))
+        elif k=='year': out.append(('year:'+str(e['keys'][-1][1]),'number',e['a'],e['b'],e['size']))
+        elif k=='type': out.append((e['text'],'label',e['a'],e['b'],e['size']))
+        elif k=='flip': out.append((e['txt'].replace('flip:',''),'label',e['a'],e['b'],58))
+        elif k=='conn' and e['txt']!='conn:': out.append((e['txt'][5:],'label',e['a'],e['b'],52))
+        elif k=='path' and e.get('counter'): out.append(('counter:'+e['counter']['fmt'],'number',e['a'],e['b'],e['counter'].get('size',72)))
+    return out
+def _isnum(tx,cls,size): return cls=='number' or (cls=='label' and any(c.isdigit() for c in tx) and size>=DECL['big_number_size'])
+def declutter_check(host,TL,total,fps=30,step=5,words=None):
+    """returns blocking issues [(t,'CLUTTER'|'NUMBERS'|'WORDS'|'STALE'|'DUPBADGE'|'DUPLABEL'|'CHROME',a,b)] and warnings"""
+    it=text_items(host); bad=[]; warn=[]; seen=set()
+    ln=sorted(TL.items(),key=lambda kv:kv[1][0]); g=DECL['grace']
+    def line_idx(a):
+        i=0
+        for j,(k,(b0,b1)) in enumerate(ln):
+            if b0<=a+0.45: i=j
+        return i
+    for tx,cls,a,b,size in it:
+        if cls=='chrome':
+            if b>4.0: bad.append((round(a,2),'CHROME',tx,f'b={b:.2f}>4.0'))
+            continue
+        if cls in ('label','number') and not tx.startswith(('year:','counter:')) and nwords(tx)>DECL['max_words']: bad.append((round(a,2),'WORDS',tx,nwords(tx)))
+        if cls in ('label','number','badge'):
+            i=line_idx(a); lim=ln[min(i+1,len(ln)-1)][1][1]+g
+            if i>=len(ln)-2: lim=max(lim,total+1.5)
+            if b>lim: bad.append((round(a,2),'STALE',tx,f'b={b:.2f} > {lim:.2f} (end of {ln[min(i+1,len(ln)-1)][0]})'))
+            if words is not None and cls=='label':
+                k0=ln[i][0]; k1=ln[min(i+1,len(ln)-1)][0]; nar=(words.get(k0,'')+' '+words.get(k1,'')).lower()
+                tok=[w.strip("()?!.,:'\"").lower() for w in tx.split()]; tok=[w for w in tok if len(w)>=3 and w.isalpha()]
+                if tok and not any(w in nar for w in tok): warn.append((round(a,2),'UNMENTIONED',tx,k0))
+    for i in range(0,int(total*fps),step):
+        t=i/fps; vis=[]
+        for tx,cls,a,b,size in it:
+            if cls in ('chrome','prop'): continue
+            al,_,_=env(t,a,b)
+            if al>=0.6 and t<=b: vis.append((tx,cls,size))
+        labs=[x for x in vis if x[1] in ('label','number')]; nums=[x for x in labs if _isnum(*x)]
+        if len(labs)>DECL['max_labels']: bad.append((round(t,2),'CLUTTER',len(labs),'|'.join(x[0] for x in labs)))
+        if len(nums)>DECL['max_numbers']: bad.append((round(t,2),'NUMBERS',len(nums),'|'.join(x[0] for x in nums)))
+        bd=[x[0] for x in vis if x[1]=='badge']; lb=[x[0] for x in labs]
+        for d in set(bd):
+            if bd.count(d)>1: bad.append((round(t,2),'DUPBADGE',d,bd.count(d)))
+        for d in set(lb):
+            if lb.count(d)>1: bad.append((round(t,2),'DUPLABEL',d,lb.count(d)))
+    out=[]
+    for x in bad:
+        key=(x[1],x[2]) if x[1] in ('WORDS','STALE','CHROME') else (x[1],x[3])
+        if key not in seen: seen.add(key); out.append(x)
+    return out,warn
+def CountryFill(rings,a,b,line=None,flag=None,col=(255,170,60),odd=False,emph=None,km=None,anchor=None,mode='grow',dur=0.45,txt=None):
+    """Country/region fill whose look follows the beat's emphasis (resolve_emphasis). flag = PD flag path (ASSET_LICENSES.json)."""
+    m=resolve_emphasis(line,flag,odd,emph)
+    e=_add(kind='flagfill',rings=rings,flag=(_flag_rgb(flag) if m=='flag' else None),a=a,b=b,mode=mode,dur=dur,alpha=(235 if m=='flag' else 160),
+           layer='under',glow=None,txt=txt or f'cfill:{m}',km=km,anchor=anchor)
+    e['emph']=m; e['col']=col; return e
 def FlagFill(rings,flag,a,b,mode='grow',dur=0.45,alpha=235,layer='under',glow=(255,240,120),txt=None,km=None,anchor=None):
     """COPY (ref2 Coggnize): country filled with its own flag texture (flag image clipped to the border) + glowing outline;
+    v4: drawn with flag_texture (relief shading from the map under it + thin outline), alpha default 235 (full look).
     enters by growing from its centre. km/anchor: real-size mode (rings in km around anchor, like Shape).
     Upgrade: none needed beyond the shared spring envelope (ref way kept)."""
     fl=Image.open(flag).convert('RGB')
@@ -346,12 +557,17 @@ def _draw(fr,v,e,t,vp):
         m=Image.new('L',(W,H),0); md=ImageDraw.Draw(m)
         for r in P:
             if len(r)>2: md.polygon(r,fill=255)
-        fl=e['flag']; s_=max(bw/fl.width,bh/fl.height); fi=fl.resize((max(1,int(fl.width*s_)),max(1,int(fl.height*s_))),Image.BILINEAR)
-        lay=Image.new('RGBA',(W,H)); lay.paste(fi.convert('RGBA'),(int(cx-fi.width/2),int(cy-fi.height/2)))
-        lay.putalpha(m.point(lambda q:int(q*e['alpha']/255*al))); 
-        gl=m.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(10)); gl=ImageChops.subtract(gl,m.filter(ImageFilter.MinFilter(3)))
-        G=Image.new('RGBA',(W,H),tuple(e['glow'])+(0,)); G.putalpha(gl.point(lambda q:int(min(255,q*1.6)*al*(0.8+0.2*math.sin(2*math.pi*(t-e['a'])/1.6)))))
-        fr.alpha_composite(lay); fr.alpha_composite(G); return
+        base=fr.convert('RGB'); em=e.get('emph','flag')
+        if em=='flag': out=flag_texture(base,m,e['flag'],gs=1.0,alpha=e['alpha']/255*al,edge_w=3)
+        elif em=='glow': out=glow_fill(base,m.point(lambda q:int(q*al)),e['col'],e['alpha']/255,0.9)
+        elif em=='mute': out=mute_fill(base,m,al)
+        else: out=outline_only(base,m,al)
+        fr.paste(out.convert('RGBA'),(0,0))
+        if e.get('glow'):
+            gl=m.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(10)); gl=ImageChops.subtract(gl,m.filter(ImageFilter.MinFilter(3)))
+            G=Image.new('RGBA',(W,H),tuple(e['glow'])+(0,)); G.putalpha(gl.point(lambda q:int(min(255,q*0.9)*al*(0.8+0.2*math.sin(2*math.pi*(t-e['a'])/1.6)))))
+            fr.alpha_composite(G)
+        return
     if k=='type':
         n=len(e['text']) if e['a']<=0.001 else max(0,min(len(e['text']),int((t-e['a'])*e['cps'])+1))
         key=('type',e['text'][:n],e['size'],e['col'],e['rot'])

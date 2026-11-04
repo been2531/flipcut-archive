@@ -51,3 +51,31 @@ Evidence: GGT mtXDt-TJht4 "27 Years to Walk Around the World" (61.1M views, 103 
 3. 2–3 waypoint beats (pop labels, obstacles, `Flash` on ocean crossings).
 4. Comparison: same distance laid on a familiar place or a time conversion (`CountUp` in days/years).
 5. Number ending: total km / days.
+
+## Fill emphasis (user t873u + t874u, 2026-11-04 KST)
+The country/region fill follows what each beat emphasises. `episode.json` may carry `"emphasis": {"L03": "flag", ..., "default": "glow"}`
+(keys = line ids of lines.json, or `default`); anything not listed uses the type default. `ggt_build.py validate` rejects unknown values/keys.
+Code: `anim.CountryFill(rings, a, b, line=, flag=, col=, odd=)` (animated, screen space) and `engine.fill_spec(key, rings, line=, flag=, col=, odd=)`
+(static map layers) both call `anim.resolve_emphasis`.
+
+| emphasis | look | use for |
+|---|---|---|
+| `flag` | full flag-texture fill on the map surface (`anim.flag_texture`): own PD flag, relief shading from the map under it, thin light outline, faint shadow | country identity / story beats: people, borders, intros, who-vs-who |
+| `glow` | solid glow fill (`anim.glow_fill`), shape reads clearly | size / area beats, area comparisons |
+| `mute` | country desaturated + dimmed, thin grey outline (`anim.mute_fill`) | route beats: the line and icon stand out |
+| `oddity` | only the oddity region (`odd=True`) gets a glow fill; other countries get a thin outline only, satellite stays visible | why beats |
+
+Defaults by type: `people` = flag, `borders` = flag, `size` = glow, `route` = mute, `why` = oddity.
+Flags: Wikimedia Commons official flags (public domain, insignia restriction = no implied endorsement), sha1 in `ggt_template/ASSET_LICENSES.json`.
+Pilots: Alaska (people) all flag (Alaska = Russian flag until "signed", then US; Britain/Canada = UK flag); Egypt (size) Egypt + Belgium = glow, Nile ribbon glow;
+Spain (why) default oddity (Ceuta + Melilla glow, Spain/Morocco unfilled), overrides L01/L02 intro, L04 Ceuta under Portugal, L11/L12 claims = flag, L08/L09 Ceuta vs Manhattan = glow.
+
+## Declutter rules (user t875u, 2026-11-04 KST) — all types
+Place names, person names, distances and sizes on screen are good; cluttered screens are not.
+- At most **3 text labels** on screen at once (labels, count-ups, year ticker, typed labels, flip labels, person name tags, connector labels, route counters; subtitles and the series tag are not counted).
+- At most **1 big number** per beat (a count-up / ticker / counter, or a label with a digit at size ≥ 56).
+- Labels are **1–3 words** (tokens with a letter or digit; `/ + = < ~` don't count). One font (Archivo Black), one style (`text_sprite`: white/yellow fill, dark stroke, slight tilt).
+- A label appears while the narration mentions it and is gone by the end of the next narration line at the latest (`STALE`); the hook (L01+L02) and the ending (last two lines) count as one beat each.
+- No duplicate badges (same flag twice on screen) and no duplicate labels.
+- Template default: `anim.auto_declutter(EL, TL, TOTAL)` (engine.main runs it; Alaska scenes.py calls it) trims stale labels and pops the oldest label out when a new one would break a rule (people and year tickers go last); things that pop in together keep the earlier-defined ones. `python3 scenes.py declutter` prints what it changed.
+- Checker (`scenes.py check`, blocking in ggt_build): CLUTTER, NUMBERS, WORDS, STALE, DUPBADGE, DUPLABEL, CHROME (series tag "… · PART N" only in the first 4 s). UNMENTIONED (label words not in the narration) is a warning.
