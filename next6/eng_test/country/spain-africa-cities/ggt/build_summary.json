@@ -1,0 +1,68 @@
+{
+ "slug": "spain-africa-cities",
+ "started": "2026-11-04 18:06:18 KST",
+ "stages": {
+  "validate": {
+   "ok": true,
+   "seconds": 0.0,
+   "note": "13 lines, 12 claims, variant=B"
+  },
+  "tts": {
+   "ok": true,
+   "seconds": 0.0,
+   "note": "WER max 0.09"
+  },
+  "check": {
+   "ok": true,
+   "seconds": 4.0,
+   "note": "0 issue(s), 0 blocking"
+  },
+  "render": {
+   "ok": true,
+   "seconds": 39.3,
+   "note": "video.mp4"
+  },
+  "mix": {
+   "ok": true,
+   "seconds": 2.2,
+   "note": "I=-17.0 LUFS TP=-2.9"
+  },
+  "mux": {
+   "ok": true,
+   "seconds": 3.5,
+   "note": "70.47s (range 60-80) streams=['video', 'audio']"
+  },
+  "sheet": {
+   "ok": true,
+   "seconds": 3.6,
+   "note": "qc_sheet_spain-africa-cities.jpg (12 frames)"
+  },
+  "layout": {
+   "ok": true,
+   "seconds": 2.1,
+   "note": "ggt/layout.json"
+  },
+  "package": {
+   "ok": true,
+   "seconds": 0.0,
+   "note": "package.json"
+  },
+  "cleanup": {
+   "ok": true,
+   "seconds": 0.0,
+   "note": "freed 126 MB"
+  }
+ },
+ "gpu_required": false,
+ "webgl_required": false,
+ "builder": "/workspace/next6/eng_test/ggt_template/ggt_build.py",
+ "ok": true,
+ "mp4": "/workspace/next6/eng_test/country/spain-africa-cities/spain-africa-cities.mp4",
+ "duration": 70.473,
+ "hero_cover_t": 1.15,
+ "cover": "/workspace/next6/eng_test/country/spain-africa-cities/thumb/cover_spain-africa-cities.jpg",
+ "wall_s": 54.7,
+ "peak_rss_mb": 657,
+ "log": "/workspace/next6/eng_test/country/spain-africa-cities/ggt/work/build.log",
+ "finished": "2026-11-04 18:07:13 KST"
+}

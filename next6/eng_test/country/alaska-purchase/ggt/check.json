@@ -1,0 +1,18 @@
+{
+ "command": "python3 scenes.py check",
+ "pass_criteria": "0 CUT, 0 OVERLAP (>4% of smaller bbox) among labels/props/subtitles (badges exempt, episode.json check_ignore pairs allowed), 0 UI (label/prop bbox below y=1500 or in the right action-button column x>990,y>880), 0 STATIC (>3.0 s with no camera change and no new element)",
+ "issues": [
+  "(0.0, 'OVERLAP', 'raw_bag.jpg', '$7.2M')",
+  "(8.33, 'OVERLAP', 'raw_bag.jpg', '2 CENTS / ACRE')",
+  "(30.33, 'OVERLAP', 'BRITAIN', 'uk_flag.png')",
+  "(30.5, 'OVERLAP', 'ALASKA', 'russia_flag.png')",
+  "(32.83, 'OVERLAP', 'BRITAIN', '(NOW CANADA)')",
+  "(35.5, 'OVERLAP', 'usa_flag.png', 'USA')",
+  "(48.33, 'OVERLAP', 'YUKON', '(CANADA)')",
+  "(61.83, 'OVERLAP', 'RUSSIA', 'russia_flag.png')",
+  "(61.83, 'OVERLAP', 'USA', 'usa_flag.png')",
+  "(68.17, 'OVERLAP', 'ALASKA', 'usa_flag.png')",
+  "(74.83, 'OVERLAP', 'raw_oil.jpg', '10 BILLION+')"
+ ],
+ "blocking": []
+}

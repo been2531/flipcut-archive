@@ -1,0 +1,25 @@
+{
+ "slug": "spain-africa-cities",
+ "tts_speed": 0.93,
+ "length": {
+  "min": 60,
+  "max": 80
+ },
+ "variant": {
+  "id": "B",
+  "formula": "GGT",
+  "ending": "question (Africa or Europe?)",
+  "series": "Why Is It Like That? · Part 2",
+  "size_compare": "Ceuta true-scale on Manhattan (≈1/3)",
+  "cover": "frame 0 of video (series tag small at top, t<3.6s)"
+ },
+ "props": [
+  "raw_castle.jpg",
+  "raw_fence.jpg",
+  "raw_taxi.jpg",
+  "spain_flag.png",
+  "morocco_flag.png",
+  "portugal_flag.png",
+  "eu_flag.png"
+ ]
+}

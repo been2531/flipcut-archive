@@ -1,0 +1,101 @@
+{
+ "slug": "egypt-nile-ribbon",
+ "checked_kst": "2026-11-04 18:20 KST",
+ "ref": "ggt",
+ "lines_sha": "4644294d4b58",
+ "status_note": "ending = 95% / <4% number beat | v2 hook: L01 now speaks the title question; L02 reworded, same facts.",
+ "claims": [
+  {
+   "id": "L01_100M",
+   "claim": "Over 100 million people live in Egypt",
+   "verdict": "verified",
+   "detail": "CAPMAS: 102.87 M (Jan 2022); passed 100 M in 2020.",
+   "sources": [
+    "https://unfccc.int/sites/default/files/NDC/2023-06/Egypts%20Updated%20First%20Nationally%20Determined%20Contribution%202030%20%28Second%20Update%29.pdf"
+   ]
+  },
+  {
+   "id": "L04_51mm",
+   "claim": "Average rainfall 51 mm/yr, near zero in the south",
+   "verdict": "verified",
+   "detail": "FAO AQUASTAT: annual average 51 mm, ~200 mm on north coast to nearly zero in south. (World Bank WDI latest revision shows 18.1 mm for 2022; 51 mm is the FAO long-term figure.)",
+   "sources": [
+    "https://www.fao.org/fileadmin/user_upload/aquastat/pdf_files/EGY_egypt_cp.pdf"
+   ]
+  },
+  {
+   "id": "L05_1500km",
+   "claim": "Nile flows about 1,500 km through Egypt",
+   "verdict": "verified",
+   "detail": "Egypt SIS: ~1,532 km inside Egypt.",
+   "sources": [
+    "https://beta.sis.gov.eg/en/egypt/basic-information/"
+   ]
+  },
+  {
+   "id": "L06_branches",
+   "claim": "Splits north of Cairo into Damietta and Rosetta branches, forming the Delta",
+   "verdict": "verified",
+   "detail": "Egypt SIS.",
+   "sources": [
+    "https://beta.sis.gov.eg/en/egypt/basic-information/"
+   ]
+  },
+  {
+   "id": "L08_33000",
+   "claim": "Nile Valley + Delta ≈ 33,000 km²",
+   "verdict": "verified",
+   "detail": "Egypt SIS: 'less than 4% of the total area... about 33,000 km2'.",
+   "sources": [
+    "https://beta.sis.gov.eg/en/egypt/basic-information/"
+   ]
+  },
+  {
+   "id": "L09_belgium",
+   "claim": "Roughly the size of Belgium",
+   "verdict": "approx",
+   "detail": "Belgium 30,689 km² vs 33,000 km² (within ~8%). Overlay drawn at true scale.",
+   "sources": [
+    "https://www.britannica.com/place/Belgium"
+   ]
+  },
+  {
+   "id": "L10_1M",
+   "claim": "Egypt ≈ 1 million km²",
+   "verdict": "verified",
+   "detail": "~1,002,000 km² (SIS); 1,001,450 km².",
+   "sources": [
+    "https://beta.sis.gov.eg/en/egypt/basic-information/"
+   ]
+  },
+  {
+   "id": "L11_4pct",
+   "claim": "Valley < 4% of the country",
+   "verdict": "verified",
+   "detail": "SIS: less than 4%; 33,000/1,002,000 = 3.3%.",
+   "sources": [
+    "https://beta.sis.gov.eg/en/egypt/basic-information/",
+    "https://www.fao.org/fileadmin/user_upload/aquastat/pdf_files/EGY_egypt_cp.pdf"
+   ]
+  },
+  {
+   "id": "L12_95pct",
+   "claim": "About 95% of Egyptians live on it",
+   "verdict": "verified",
+   "detail": "Egypt NDC (2023): about 95% of the population lives in the Nile Valley and Delta (FAO: ~97%).",
+   "sources": [
+    "https://unfccc.int/sites/default/files/NDC/2023-06/Egypts%20Updated%20First%20Nationally%20Determined%20Contribution%202030%20%28Second%20Update%29.pdf"
+   ]
+  },
+  {
+   "id": "L01_95_4",
+   "claim": "95% of Egyptians live on less than 4% of the land",
+   "verdict": "verified",
+   "detail": "Same as L11/L12: SIS valley+delta <4% (~33,000 km2); NDC 2023 ~95% of population.",
+   "sources": [
+    "https://beta.sis.gov.eg/en/egypt/basic-information/",
+    "https://unfccc.int/sites/default/files/NDC/2023-06/Egypts%20Updated%20First%20Nationally%20Determined%20Contribution%202030%20%28Second%20Update%29.pdf"
+   ]
+  }
+ ]
+}

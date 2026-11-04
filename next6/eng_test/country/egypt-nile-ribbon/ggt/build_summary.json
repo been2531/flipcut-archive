@@ -1,0 +1,68 @@
+{
+ "slug": "egypt-nile-ribbon",
+ "started": "2026-11-04 18:07:13 KST",
+ "stages": {
+  "validate": {
+   "ok": true,
+   "seconds": 0.0,
+   "note": "13 lines, 10 claims, variant=C"
+  },
+  "tts": {
+   "ok": true,
+   "seconds": 0.0,
+   "note": "WER max 0.18"
+  },
+  "check": {
+   "ok": true,
+   "seconds": 9.6,
+   "note": "0 issue(s), 0 blocking"
+  },
+  "render": {
+   "ok": true,
+   "seconds": 43.9,
+   "note": "video.mp4"
+  },
+  "mix": {
+   "ok": true,
+   "seconds": 2.0,
+   "note": "I=-17.0 LUFS TP=-3.0"
+  },
+  "mux": {
+   "ok": true,
+   "seconds": 3.2,
+   "note": "62.81s (range 60-80) streams=['video', 'audio']"
+  },
+  "sheet": {
+   "ok": true,
+   "seconds": 4.1,
+   "note": "qc_sheet_egypt-nile-ribbon.jpg (12 frames)"
+  },
+  "layout": {
+   "ok": true,
+   "seconds": 4.8,
+   "note": "ggt/layout.json"
+  },
+  "package": {
+   "ok": true,
+   "seconds": 0.0,
+   "note": "package.json"
+  },
+  "cleanup": {
+   "ok": true,
+   "seconds": 0.0,
+   "note": "freed 127 MB"
+  }
+ },
+ "gpu_required": false,
+ "webgl_required": false,
+ "builder": "/workspace/next6/eng_test/ggt_template/ggt_build.py",
+ "ok": true,
+ "mp4": "/workspace/next6/eng_test/country/egypt-nile-ribbon/egypt-nile-ribbon.mp4",
+ "duration": 62.806,
+ "hero_cover_t": 1.15,
+ "cover": "/workspace/next6/eng_test/country/egypt-nile-ribbon/thumb/cover_egypt-nile-ribbon.jpg",
+ "wall_s": 67.7,
+ "peak_rss_mb": 1002,
+ "log": "/workspace/next6/eng_test/country/egypt-nile-ribbon/ggt/work/build.log",
+ "finished": "2026-11-04 18:08:21 KST"
+}
