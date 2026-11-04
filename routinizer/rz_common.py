@@ -15,6 +15,7 @@ import time
 
 ROOT = os.environ.get("ROUTINIZER_HOME", "/home/box/routinizer")
 ALERTS = os.path.join(ROOT, "alerts.jsonl")
+ERR_ALERTS = os.path.join(ROOT, "state", "alerts_for_routinizer.jsonl")   # severity=error only; read by a Routinizer routine
 KST = _dt.timezone(_dt.timedelta(hours=9))
 
 # processes that mean "a heavy Shorts render is running" (Shorts work has top box priority)
@@ -94,10 +95,12 @@ def alert(state, kind, key, message, severity="warn", repeat_hours=6, dry_run=Fa
         log(state.name, "ALERT(dry-run, not written):", json.dumps(rec, ensure_ascii=False))
         return True
     os.makedirs(ROOT, exist_ok=True)
-    with open(ALERTS, "a", encoding="utf-8") as f:
-        fcntl.flock(f, fcntl.LOCK_EX)
-        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-        fcntl.flock(f, fcntl.LOCK_UN)
+    for path in [ALERTS] + ([ERR_ALERTS] if severity == "error" else []):   # errors also surface to the Routinizer bot
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "a", encoding="utf-8") as f:
+            fcntl.flock(f, fcntl.LOCK_EX)
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            fcntl.flock(f, fcntl.LOCK_UN)
     state.data["alerts_sent"][k] = time.time()
     log(state.name, "ALERT:", kind, key, message)
     return True
