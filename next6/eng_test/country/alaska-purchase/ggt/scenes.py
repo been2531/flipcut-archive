@@ -12,9 +12,9 @@ HV=(-162,62,40); CAM.extend([(0,-162,62,40*1.5),(1.0,*HV),(end('L02'),-163.5,62,
 hb=end('L02')+0.1
 Label('ALASKA',geo(-152,64),0,hb,80,dx=10,dy=-60); Label('RUSSIA',geo(-178,67.5),0,hb,70)
 Badge('russia_flag.png',geo(-178,67.5),0,hb,dy=-100)
-Prop('raw_bag.jpg',scr(820,1090),0,hb,300,-6)
+Prop('raw_bag.jpg',scr(264,1152),0,hb,'L',-6)
 t2=wi('L02','two')-0.05
-Label('$7.2M',scr(770,1280),0,t2,100,YEL,rot=-6)
+Label('$7.2M',scr(264,948),0,t2,100,YEL,rot=-6)
 Label('WHY IS IT LIKE THAT? · PART 1',scr(540,150),0,3.6,38,rot=0)
 Label('2 CENTS / ACRE',scr(540,330),t2,hb,62,YEL,rot=-4)
 Label('WHY SELL?',scr(270,870),wi('L02','why'),hb,60,YEL,rot=-3)
@@ -105,7 +105,7 @@ Label('BERING STRAIT',geo(-169.0,65.77),wi('L12','bering')+0.1,e12,44,dy=-115)
 CAM+= [(beg('L13')-0.25,-169,65.8,12),(beg('L13')+0.9,-162,62,40),(TOTAL,-163.5,62,38.5)]
 a13=beg('L13')+0.6
 Label('ALASKA',geo(-152,64),a13,TOTAL+1,80,dx=10,dy=-60); Label('RUSSIA',geo(-178,67.5),a13,TOTAL+1,70)
-Badge('russia_flag.png',geo(-178,67.5),a13,TOTAL+1,dy=-100); Badge('usa_flag.png',geo(-152,64),a13+0.1,TOTAL+1,dx=10,dy=-160)
+Badge('usa_flag.png',geo(-152,64),a13+0.1,TOTAL+1,dx=10,dy=-160)   # t880u: Russia = Alexander II inset + flag fill (no badge crowding the inset)
 Prop('raw_bag.jpg',scr(820,1090),wi('L13','russia')-0.1,TOTAL+1,300,-6); Label('$7.2M',scr(770,1280),wi('L13','seven')-0.05,TOTAL+1,100,YEL,rot=-6)
 Label('MISTAKE OR STEAL?',scr(540,300),wi('L13','mistake')-0.1,TOTAL+1,56,(255,150,140),rot=-2)
 Prop('raw_oil.jpg',scr(290,1090),wi('L13','prudhoe')-0.1,TOTAL+1,270,0)
@@ -190,6 +190,11 @@ def check():
         k=b[1:3]+(b[3] if b[1]=='OVERLAP' else '',)
         if k not in seen: seen.add(k); res.append(b)
     dc,dw=AN.declutter_check(EL,T,TOTAL,FPS,words=LINES)   # declutter rules (t875u, shared with ggt_template)
+    seen2=set()
+    for i in range(0,NF,5):   # layout rules (t880u)
+        for x in AN.layout_check(bboxes(i/FPS)):
+            if x not in seen2: seen2.add(x); res.append((round(i/FPS,2),)+x)
+    res+=AN.size_check(EL)
     for w in dw: print('WARN',w)
     return res+dc
 def render_chunk(i0,i1,out):

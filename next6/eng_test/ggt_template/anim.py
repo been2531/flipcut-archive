@@ -7,7 +7,7 @@ Host calls  draw(fr,v,t,'under'|'over'|'top', vprev)  each frame, bboxes(v,t) in
 sfx() for the mixer, and env(t,a,b) (pop envelope v3) for its own sprites.  configure(ep['anim']) reads episode.json.
 All imagery is ours: PD portraits (pre-1929, sources in SOURCES/FACTCHECK), vector icons drawn here, NE geometry."""
 import math, os, numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, ImageChops
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, ImageChops, ImageEnhance
 W,H=1080,1920
 FONT='/usr/share/fonts/truetype/sand-box/google/Archivo Black/ArchivoBlack-Regular.ttf'
 YEL=(255,214,0); RED=(225,35,40); WHITE=(255,255,255); INK=(18,18,24)
@@ -100,6 +100,69 @@ def flag_badge(path,d=90):
     o=Image.new('RGBA',(d+16,d+16)); ImageDraw.Draw(o).ellipse([0,0,d+15,d+15],fill=WHITE+(255,)); o.alpha_composite(f,(8,8))
     return sticker(o,5,shadow=False)
 _CACHE={}
+# ---- layout system (measured from refs, research/ggt_refs/LAYOUT.md) -------------------------------------------------------
+LAY=dict(margin=54,top=192,bottom=1500,grid=12,
+         prop=dict(S=0.11,M=0.15,L=0.19),            # prop width / frame width (refs: icons/props 5-16 % W; ours v3 was 23-33 %)
+         prop_range=(0.09,0.21),icon_range=(0.06,0.12),badge_range=(0.06,0.11),
+         person_d=0.20,person_range=(0.14,0.26),hero_range=(0.30,0.40),   # medallion diameter / W (ref3: 14.5-20 %, hero polygon 39 %)
+         gap_person=120,gap_obj=48,edge=40)
+CHAR=(34,34,38); ACC=(245,197,24)                     # ref3 name-tag charcoal + yellow accent
+def prop_width(w):
+    """scale tokens: S/M/L (or a legacy pixel width mapped to the nearest token)"""
+    if isinstance(w,str): return int(round(LAY['prop'][w]*W))
+    k='S' if w<=200 else 'M' if w<=290 else 'L'; return int(round(LAY['prop'][k]*W))
+def snap_scr(x,y,w=0,h=0):
+    """snap a screen anchor to the 12 px grid and keep the box inside the safe area"""
+    g=LAY['grid']; m=LAY['margin']; x=round(x/g)*g; y=round(y/g)*g
+    x=min(max(x,m+w/2),W-m-w/2); y=min(max(y,LAY['top']+h/2),LAY['bottom']-h/2); return x,y
+def _title(name):
+    return ' '.join(w if w.upper() in ('II','III','IV','VI','VII','VIII','IX','X','US','USA','UK','EU','CIA') else (w[:1].upper()+w[1:].lower()) for w in name.split())
+def name_tag(name,fs=36,rot=-3):
+    """ref3 name tag: charcoal rounded bar, yellow Title Case text, slight -3 deg tilt, soft shadow"""
+    ft=_font(fs); t=_title(name); bb=ImageDraw.Draw(Image.new('L',(1,1))).textbbox((0,0),t,font=ft)
+    tw,th=bb[2]-bb[0],bb[3]-bb[1]; px,py=int(fs*0.55),int(fs*0.32); w,h=tw+2*px,th+2*py; pad=16
+    im=Image.new('RGBA',(w+2*pad,h+2*pad)); sh=Image.new('L',im.size); ImageDraw.Draw(sh).rounded_rectangle([pad,pad+4,pad+w,pad+h+4],radius=int(fs*0.3),fill=120)
+    im.putalpha(sh.filter(ImageFilter.GaussianBlur(5))); d=ImageDraw.Draw(im)
+    d.rounded_rectangle([pad,pad,pad+w,pad+h],radius=int(fs*0.3),fill=CHAR+(255,))
+    d.text((pad+w/2,pad+h/2),t,font=ft,fill=ACC+(255,),anchor='mm')
+    return im.rotate(rot,expand=True,resample=Image.BICUBIC) if rot else im
+def medallion_sprite(src,d=216,flag=None,name=None,tone='bw',mirror=False,accent=ACC,crop=None):
+    """DEFAULT person frame (user t880u, ref3 measured): circle medallion = flag disc (dimmed) behind the PD portrait (greyscale),
+    charcoal ring 4.5 % of d + thin accent ring, soft drop shadow, name tag attached under the ring (overlaps ring by 35 %).
+    The sprite is built so its centre == the circle centre."""
+    key=('med',src,d,flag,name,tone,mirror,crop)
+    if key in _CACHE: return _CACHE[key]
+    S=3; D=d*S; ring=max(8,int(d*0.045))*S; acc=max(2,int(d*0.014))*S; r_in=D//2-ring
+    disc=Image.new('RGB',(D,D),CHAR)
+    if flag:
+        f=Image.open(flag).convert('RGB'); s_=min(f.size); f=f.crop(((f.width-s_)//2,(f.height-s_)//2,(f.width+s_)//2,(f.height+s_)//2)).resize((D,D),Image.LANCZOS)
+        f=ImageEnhance.Color(f).enhance(0.75); disc=Image.blend(f,Image.new('RGB',(D,D),CHAR),0.35)
+    disc=disc.convert('RGBA')
+    if src.startswith('cartoon:'): por=cartoon_sprite(src.split(':',1)[1],int(d*1.1)).resize((int(d*1.1*S*0.8),int(d*1.1*S)),Image.LANCZOS)
+    else:
+        por=Image.open(src).convert('RGBA')
+        if crop: por=por.crop(crop)
+        if tone=='bw': g=ImageOps.autocontrast(ImageOps.grayscale(por.convert('RGB')),cutoff=1).convert('RGBA'); g.putalpha(por.getchannel('A')); por=g
+        hh=int(D*1.02); por=por.resize((max(1,int(por.width*hh/por.height)),hh),Image.LANCZOS)
+    if mirror: por=ImageOps.mirror(por)
+    # contact shadow of the figure on the disc
+    sh=Image.new('RGBA',por.size,(0,0,0,0)); sh.putalpha(por.getchannel('A').point(lambda q:int(q*0.45))); sh=sh.filter(ImageFilter.GaussianBlur(6*S))
+    disc.alpha_composite(sh,((D-por.width)//2+4*S,D-por.height+2*S)); disc.alpha_composite(por,((D-por.width)//2,D-por.height+int(D*0.06)))
+    m=Image.new('L',(D,D)); ImageDraw.Draw(m).ellipse([ring,ring,D-ring-1,D-ring-1],fill=255); disc.putalpha(ImageChops.multiply(disc.getchannel('A'),m))
+    med=Image.new('RGBA',(D,D)); dr=ImageDraw.Draw(med)
+    dr.ellipse([0,0,D-1,D-1],fill=CHAR+(255,)); med.alpha_composite(disc)
+    dr=ImageDraw.Draw(med); o=ring-acc-int(1.5*S); dr.ellipse([o,o,D-o-1,D-o-1],outline=accent+(255,),width=acc)
+    med=med.resize((d,d),Image.LANCZOS)
+    tag=name_tag(name,max(26,min(44,int(d*0.15)))) if name else None
+    # canvas: circle centred; room below for the tag, mirrored above so centre stays the circle centre
+    below=(int(tag.height*0.65)+8) if tag else 0; pad=int(d*0.12)
+    Wc=max(d,tag.width if tag else 0)+2*pad; Hc=d+2*max(below,pad)+2*pad
+    out=Image.new('RGBA',(Wc,Hc)); cx,cy=Wc//2,Hc//2
+    shd=Image.new('L',(Wc,Hc)); ImageDraw.Draw(shd).ellipse([cx-d/2,cy-d/2+int(d*0.05),cx+d/2,cy+d/2+int(d*0.05)],fill=125)
+    out.putalpha(shd.filter(ImageFilter.GaussianBlur(max(4,d*0.06))))
+    out.alpha_composite(med,(cx-d//2,cy-d//2))
+    if tag: out.alpha_composite(tag,(cx-tag.width//2,cy+d//2-int(tag.height*0.35)-8))
+    _CACHE[key]=out; return out
 def person_sprite(src,h=340,flag=None,mirror=False,tone='bw'):
     key=('p',src,h,flag,mirror,tone)
     if key in _CACHE: return _CACHE[key]
@@ -141,15 +204,23 @@ def bubble_sprite(text,size=40):
 # ------------------------------------------------------------------ primitives
 def _add(**k):
     k.setdefault('layer','over'); k.setdefault('dx',0); k.setdefault('dy',0); A.append(k); return k
-def Person(src,anchor,a,b,h=340,flag=None,name=None,bubble=None,exit='slide',mirror=False,parallax=None,txt=None,tone='bw',hero=False):
+def Person(src,anchor,a,b,h=340,flag=None,name=None,bubble=None,exit='slide',mirror=False,parallax=None,txt=None,tone='bw',hero=False,d=None):
     """COPY (ref3 Coggnize): desaturated head-and-shoulders cut-out, thick black stroke, drop shadow, round flag badge bottom-right,
     pop 0->110->100 % in 0.25 s, breathing idle, exit = fast slide off the bottom (or pop-out), optional speech bubble.
     UPGRADE: spring pop + motion blur, bottom-anchored breathing (shoulders stay put, head rises), 6 % parallax vs the map,
     name tag that pops 80 ms after the person, cleaner distance-field stroke."""
-    spr=person_sprite(src,h,flag,mirror,tone)
-    e=_add(kind='person',spr=spr,anchor=anchor,a=a,b=b,exit=exit,par=CFG['parallax'] if parallax is None else parallax,
-           txt=txt or ('person:'+(name or os.path.basename(src))),hero=hero)
-    if name: e['name']=text_sprite(name,max(30,h//9),WHITE); e['name_txt']=name
+    style=CFG.get('person_style','medallion')
+    if style=='medallion':   # t880u default: circle medallion + ring + attached name tag (ref3 measured, LAYOUT.md)
+        d=int(d or (0.34 if hero else LAY['person_d'])*W)   # one scale for everyone (h = legacy sticker height, ignored)
+        spr=medallion_sprite(src,d,flag,name,tone,mirror)
+        e=_add(kind='person',spr=spr,anchor=anchor,a=a,b=b,exit=('pop' if exit=='slide' else exit),par=CFG['parallax'] if parallax is None else parallax,
+               txt=txt or ('person:'+(name or os.path.basename(src))),hero=hero,style='medallion',d=d)
+        if name: e['name_txt']=name
+    else:
+        spr=person_sprite(src,h,flag,mirror,tone)
+        e=_add(kind='person',spr=spr,anchor=anchor,a=a,b=b,exit=exit,par=CFG['parallax'] if parallax is None else parallax,
+               txt=txt or ('person:'+(name or os.path.basename(src))),hero=hero)
+        if name: e['name']=text_sprite(name,max(30,h//9),WHITE); e['name_txt']=name
     if flag: e['flag_name']=os.path.basename(str(flag))
     if bubble: e['bubble']=(bubble_sprite(bubble[0]),bubble[1],bubble[2])
     return e
@@ -213,6 +284,7 @@ def PathProp(icon,path,a,b,td,col=WHITE,trail='dash',heading=None,counter=None,w
     spr=icon if isinstance(icon,Image.Image) else icon_sprite(icon,size or 110)
     if heading is None: heading=icon in ('ship','plane','tank')   # walkers / custom icons stay upright
     e=_add(kind='path',spr=spr,path=path,a=a,b=b,td=td,col=col,trail=trail,heading=heading,width=width,eased=eased,txt=txt or 'path:'+str(icon)[:20])
+    if isinstance(icon,str): e['icon']=icon; e['isize']=size or 110
     if counter: e['counter']=counter
     return e
 def CountUp(v0,v1,fmt,anchor,a,b,dur=1.0,size=90,col=YEL,rot=-4,txt=None):
@@ -437,6 +509,36 @@ def declutter_check(host,TL,total,fps=30,step=5,words=None):
         key=(x[1],x[2]) if x[1] in ('WORDS','STALE','CHROME') else (x[1],x[3])
         if key not in seen: seen.add(key); out.append(x)
     return out,warn
+def layout_check(boxes,sizes=None):
+    """t880u layout rules: people >= gap_person px apart, people/props/insets/badges >= gap_obj px apart, nothing within edge px of
+    the frame; sizes (name -> (kind, px)) inside the measured ranges.  boxes: [(name, (x0,y0,x1,y1))] for one frame."""
+    bad=[]; g=lambda b1,b2: max(b2[0]-b1[2],b1[0]-b2[2],b2[1]-b1[3],b1[1]-b2[3])
+    kind=lambda n:'person' if n.startswith(('person:','inset:')) else 'prop' if n.lower().endswith(('.jpg','.jpeg')) or n.startswith('icon:') else 'badge' if n.lower().endswith('.png') else None
+    obj=[(n,b,kind(n)) for n,b in boxes if kind(n)]
+    for i,(n1,b1,k1) in enumerate(obj):
+        if k1!='badge' and (b1[0]<LAY['edge'] or b1[2]>W-LAY['edge'] or b1[1]<LAY['edge'] or b1[3]>H-LAY['edge']): bad.append(('EDGE',n1,''))
+        for n2,b2,k2 in obj[i+1:]:
+            if 'badge' in (k1,k2) and 'person' not in (k1,k2): continue
+            need=LAY['gap_person'] if k1==k2=='person' else LAY['gap_obj']
+            if g(b1,b2)<need: bad.append(('SPACING',n1,n2))
+    return bad
+def size_check(host):
+    """element sizes vs LAY ranges (fraction of frame width)"""
+    bad=[]
+    for e in list(host)+A:
+        if e.get('kind')=='spr' and e.get('size_px') and e.get('skind'):
+            lo,hi=LAY[e['skind']+'_range']; f=e['size_px']/W
+            if not lo-1e-6<=f<=hi+1e-6: bad.append((round(e['a'],2),'SIZE',e.get('txt'),f'{f*100:.1f}% W not in {lo*100:.0f}-{hi*100:.0f}%'))
+        if e.get('kind')=='person' and e.get('style')=='medallion':
+            lo,hi=LAY['hero_range'] if e.get('hero') else LAY['person_range']; f=e['d']/W
+            if not lo-1e-6<=f<=hi+1e-6: bad.append((round(e['a'],2),'SIZE',e['txt'],f'{f*100:.1f}% W not in {lo*100:.0f}-{hi*100:.0f}%'))
+        if e.get('kind')=='inset':
+            lo,hi=LAY['person_range']; f=e['d']/W
+            if not lo-1e-6<=f<=hi+1e-6: bad.append((round(e['a'],2),'SIZE',e['txt'],f'{f*100:.1f}% W not in {lo*100:.0f}-{hi*100:.0f}%'))
+        if e.get('kind')=='path' and e.get('icon') and e.get('isize'):
+            lo,hi=LAY['icon_range']; f=e['isize']/W
+            if not lo-1e-6<=f<=hi+1e-6: bad.append((round(e['a'],2),'SIZE','icon:'+str(e.get('icon')),f'{f*100:.1f}% W'))
+    return bad
 def CountryFill(rings,a,b,line=None,flag=None,col=(255,170,60),odd=False,emph=None,km=None,anchor=None,mode='grow',dur=0.45,txt=None):
     """Country/region fill whose look follows the beat's emphasis (resolve_emphasis). flag = PD flag path (ASSET_LICENSES.json)."""
     m=resolve_emphasis(line,flag,odd,emph)
@@ -604,6 +706,15 @@ def _draw(fr,v,e,t,vp):
             Q=_partial(P+[P[0]],u); c=tuple(e['col'])+(int(255*al),); _thick(d,Q,c,e['width'])
             if u<1: h_=Q[-1]; d.ellipse([h_[0]-12,h_[1]-12,h_[0]+12,h_[1]+12],fill=(255,255,220,int(200*al)))
         return
+    if k=='person' and e.get('style')=='medallion':
+        x,y=apos(v,e['anchor'],e['dx'],e['dy'])
+        if vp is not None and e['anchor'][0]=='geo': px,py=apos(vp,e['anchor'],e['dx'],e['dy']); x+=(x-px)*e['par']*8; y+=(y-py)*e['par']*8
+        s=e['spr']; r=e['d']/2+LAY['edge']; x=min(max(x,r),W-r); y=min(max(y,LAY['top']+r*0.6),LAY['bottom']-r)   # never touch the edges
+        al,sc,dsc=env(t,e['a'],e['b'],dur=0.40)   # ref3: medallions pop in 0.4-0.6 s with overshoot
+        paste(fr,s,x,y,al,sc*breathe(t,e['a'],0.008,3.2)*beat_gain(t),0,dsc)
+        if 'bubble' in e:
+            bsp,b0,b1=e['bubble']; al3,sc3,d3=env(t,b0,b1); paste(fr,bsp,x+e['d']*0.62,y-e['d']*0.62,al3,sc3,0,d3)
+        return
     if k=='person':
         x,y=apos(v,e['anchor'],e['dx'],e['dy'])
         if vp is not None and e['anchor'][0]=='geo': px,py=apos(vp,e['anchor'],e['dx'],e['dy']); x+=(x-px)*e['par']*8; y+=(y-py)*e['par']*8
@@ -628,8 +739,10 @@ def _draw(fr,v,e,t,vp):
         D=int(dd_+60); S=2; m=Image.new('L',(D*S,D*S)); ImageDraw.Draw(m).polygon([((D/2+p[0])*S,(D/2+p[1])*S) for p in pts],fill=255); m=m.resize((D,D),Image.LANCZOS)
         ph=e['img'].resize((int(dd_*1.05),int(dd_*1.05)),Image.BILINEAR).convert('RGBA'); pl=Image.new('RGBA',(D,D)); pl.paste(ph,((D-ph.width)//2,(D-ph.height)//2)); pl.putalpha(m)
         ring=Image.new('RGBA',(D,D)); rd=ImageDraw.Draw(ring); P2=[(D/2+p[0],D/2+p[1]) for p in pts]
-        rd.line(P2+[P2[0],P2[1]],fill=INK+(255,),width=18,joint='curve'); rd.line(P2+[P2[0],P2[1]],fill=tuple(e['col'])+(255,),width=9,joint='curve')
-        o=Image.new('RGBA',(D,D)); o.alpha_composite(pl); o.alpha_composite(ring)
+        rw=max(8,int(dd_*0.045)); rd.line(P2+[P2[0],P2[1]],fill=CHAR+(255,),width=rw*2,joint='curve')
+        P3=[(D/2+p[0]*(1-rw*1.2/max(1,dd_/2)),D/2+p[1]*(1-rw*1.2/max(1,dd_/2))) for p in pts]; rd.line(P3+[P3[0],P3[1]],fill=(ACC if tuple(e['col'])==WHITE else tuple(e['col']))+(255,),width=max(2,int(dd_*0.014)),joint='curve')
+        o=Image.new('RGBA',(D,D)); shd=Image.new('L',(D,D)); ImageDraw.Draw(shd).polygon([(p[0],p[1]+dd_*0.05) for p in P2],fill=125); o.putalpha(shd.filter(ImageFilter.GaussianBlur(max(4,dd_*0.06))))
+        o.alpha_composite(pl); o.alpha_composite(ring)
         if al<1: o.putalpha(o.getchannel('A').point(lambda q:int(q*al)))
         _clip_paste(fr,o,int(x-D/2),int(y-D/2)); return
     if k=='flip':
@@ -728,6 +841,10 @@ def bboxes(v,t):
     for e in A:
         al,sc,_=env(t,e['a'],e['b'])
         if al<0.6 or t>e['b'] or e['kind'] not in ('person','count','year','flip','inset','type'): continue
+        if e['kind']=='person' and e.get('style')=='medallion':
+            x,y=apos(v,e['anchor'],e['dx'],e['dy']); r=e['d']/2+LAY['edge']; x=min(max(x,r),W-r); y=min(max(y,LAY['top']+r*0.6),LAY['bottom']-r)
+            bb=e['spr'].getchannel('A').point(lambda q:255 if q>200 else 0).getbbox(); s_=e['spr']
+            out.append((e['txt'],(x-s_.width/2*sc+bb[0]*sc,y-s_.height/2*sc+bb[1]*sc,x-s_.width/2*sc+bb[2]*sc,y-s_.height/2*sc+bb[3]*sc))); continue
         if e['kind']=='person':   # one box = sticker + its own name tag
             x,y=apos(v,e['anchor'],e['dx'],e['dy']); s=e['spr']; yb=y+s.height/2; w,h=s.width*sc*0.9,s.height*sc*0.95
             nb=e['name'].height*0.45 if 'name' in e else 0

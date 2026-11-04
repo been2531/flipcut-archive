@@ -1,27 +1,27 @@
-# v3 people layer for Alaska (episode type=people). exec'd by scenes.py after the map choreography.
+# v4 people layer for Alaska (t880u: circle medallions, each person on/next to their own country, >=120 px apart) (episode type=people). exec'd by scenes.py after the map choreography.
 # Portraits: PD (pre-1929) — portraits/SOURCES.json; cut-outs made by portraits/cutout.py (greyscale, our own cut).
 PO=HERE+'/portraits'; FL=HERE+'/props'
 SEW,ALX,STK=PO+'/seward_cut.png',PO+'/alexander2_cut.png',PO+'/stoeckl_cut.png'
 EL[:]=[e for e in EL if e.get('txt') not in ('WHY SELL?','raw_scroll.jpg')]   # replaced by bubble / Seward himself
 for e in EL:
-    if e.get('txt')=='raw_icebox.jpg': e['anchor']=('scr',285,1060)
+    if e.get('txt')=='raw_icebox.jpg': e['anchor']=('scr',288,1056)
 # ---- hook: facing pair over the map (frame 0 / cover shows both faces)
 HA=0.75; hb=end('L02')+0.1
-Person(ALX,scr(215,1150),HA,hb,230,flag=FL+'/russia_flag.png',name='ALEXANDER II',bubble=('Why sell?',wi('L02','why')-0.05,hb),txt='person:alexander')
-Person(SEW,scr(465,1140),HA+0.1,hb,250,flag=FL+'/usa_flag.png',name='SEWARD',txt='person:seward')
+Person(ALX,scr(204,600),HA,hb,230,flag=FL+'/russia_flag.png',name='ALEXANDER II',bubble=('Why sell?',wi('L02','why')-0.05,hb),txt='person:alexander')
+Person(SEW,scr(864,1152),HA+0.1,hb,250,flag=FL+'/usa_flag.png',name='SEWARD',txt='person:seward')
 # ---- L05 Crimean War: the Tsar again, deep in debt
 e5=end('L05')+0.1
-Person(ALX,scr(735,760),wi('L05','lost')-0.1,e5,300,flag=FL+'/russia_flag.png',name='TSAR',txt='person:alexander5')
+Person(ALX,scr(744,600),wi('L05','lost')-0.1,e5,300,flag=FL+'/russia_flag.png',name='TSAR',txt='person:alexander5')
 # ---- L06-L07 the envoy and the deal
 e7=end('L07')+0.15; e8=end('L08')+0.1
-Person(STK,scr(225,1010),wi('L06','offered')-0.1,e7,300,flag=FL+'/russia_flag.png',name='STOECKL',txt='person:stoeckl')
-Person(SEW,scr(800,1010),wi('L07','secretary')-0.1,e8,300,flag=FL+'/usa_flag.png',txt='person:seward7')
-FlipLabel([(wi('L07','secretary')-0.05,'SECRETARY'),(wi('L07','william')-0.05,'W. SEWARD')],scr(800,1262),wi('L07','secretary')-0.05,e8,46,txt='flip:seward')
-DoubleArrow(scr(395,960),scr(640,960),wi('L07','signed')-0.1,e7,col=YEL)
-Connector(scr(395,1060),scr(640,1060),wi('L07','deal')-0.1,e7,label='$7.2M',dur=0.35,travel=0.8,size=48)
+Person(STK,scr(192,960),wi('L06','offered')-0.1,e7,300,flag=FL+'/russia_flag.png',name='STOECKL',txt='person:stoeckl')
+Person(SEW,scr(816,1104),wi('L07','secretary')-0.1,e8,300,flag=FL+'/usa_flag.png',txt='person:seward7')
+FlipLabel([(wi('L07','secretary')-0.05,'SECRETARY'),(wi('L07','william')-0.05,'W. SEWARD')],scr(816,1296),wi('L07','secretary')-0.05,e8,40,txt='flip:seward')
+DoubleArrow(scr(336,960),scr(672,1056),wi('L07','signed')-0.1,e7,col=YEL)
+Connector(scr(336,1080),scr(672,1176),wi('L07','deal')-0.1,e7,label='$7.2M',dur=0.35,travel=0.8,size=48)
 # ---- L13 ending: the two signatories as insets (circle -> hexagon on 'smart deal')
 Z=TOTAL+1
-Inset(PO+'/alexander2_src.jpg',scr(370,478),wi('L13','russia')-0.1,Z,210,hex_at=wi('L13','smart')-0.05,txt='inset:alexander',crop=(255,90,855,690))
-Inset(PO+'/seward_src.jpg',scr(675,478),wi('L13','russia'),Z,210,hex_at=wi('L13','smart'),txt='inset:seward',crop=(445,330,1005,890))
+Inset(PO+'/alexander2_src.jpg',scr(396,456),wi('L13','russia')-0.1,Z,210,hex_at=wi('L13','smart')-0.05,txt='inset:alexander',crop=(255,90,855,690))
+Inset(PO+'/seward_src.jpg',scr(780,456),wi('L13','russia'),Z,210,hex_at=wi('L13','smart'),txt='inset:seward',crop=(445,330,1005,890))
 # ---- scene-change flashes
 Flash(end('L04')+0.55); Flash(beg('L13')-0.05)

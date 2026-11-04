@@ -32,3 +32,15 @@ Country fills follow the beat: `flag` (identity/story/intro/who-vs-who), `glow` 
 
 ## Declutter (t875u)
 `anim.auto_declutter` runs before check/render: a label lives at most to the end of the next narration line; a new label pops the oldest one out when there would be >3 labels, >1 big number, or a duplicate label/badge. The checker (`scenes.py check`) fails CLUTTER / NUMBERS / WORDS (>3 words) / STALE / DUPBADGE / DUPLABEL / CHROME. One font (Archivo Black) and one style (`text_sprite`). See research/ggt_refs/TYPES.md.
+
+## Layout system (t880u, from research/ggt_refs/LAYOUT.md)
+- People are circle medallions (`anim.medallion_sprite`). Each has a flag disc behind a greyscale PD portrait, a charcoal ring, an accent ring, a soft shadow and a yellow-on-charcoal Title Case name tag.
+  - D = 0.20 W (`LAY['person_d']`); hero 0.30–0.40 W.
+  - `CFG['person_style']='sticker'` restores the old look.
+- Place each person over or next to their own country, at most 2 per beat.
+- Prop sizes: `w='S'|'M'|'L'` gives 11/15/19 % W. Legacy pixel values are mapped to a token.
+  - Screen anchors snap to a 12 px grid inside the margins: 54 px on the sides, top 192, bottom 1500.
+- `check` adds blocking rules:
+  - `SPACING`: person↔person ≥ 120 px, other pairs ≥ 48 px.
+  - `EDGE`: ≥ 40 px from the frame edges.
+  - `SIZE`: props 9–21 % W, badges 6–11 %, icons 6–12 %, people 14–26 % (hero 30–40 %).

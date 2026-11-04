@@ -92,10 +92,12 @@ def pop_env(t,a,b,dur=None):
     al,sc,_=AN.env(t,a,b,dur); return al,sc
 def Label(text,anchor,a,b,size=70,col='white',rot=-4,dx=0,dy=0):
     EL.append(dict(kind='spr',spr=text_sprite(text,size,col,rot),anchor=anchor,a=a,b=b,dx=dx,dy=dy,txt=text,size=size))
-def Prop(name,anchor,a,b,w=300,rot=0,dx=0,dy=0,bob=True):
-    EL.append(dict(kind='spr',spr=prop_sprite(name,w,rot),anchor=anchor,a=a,b=b,dx=dx,dy=dy,bob=bob,txt=name))
+def Prop(name,anchor,a,b,w='M',rot=0,dx=0,dy=0,bob=True):   # S/M/L scale + 12 px grid (ggt_template anim.LAY)
+    w=AN.prop_width(w); spr=prop_sprite(name,w,rot)
+    if anchor[0]=='scr': anchor=('scr',)+AN.snap_scr(anchor[1],anchor[2],w,spr.height-80)
+    EL.append(dict(kind='spr',spr=spr,anchor=anchor,a=a,b=b,dx=dx,dy=dy,bob=bob,txt=name,size_px=w,skind='prop'))
 def Badge(name,anchor,a,b,d=96,dx=0,dy=0):
-    EL.append(dict(kind='spr',spr=badge_sprite(name,d),anchor=anchor,a=a,b=b,dx=dx,dy=dy,txt=name))
+    EL.append(dict(kind='spr',spr=badge_sprite(name,d),anchor=anchor,a=a,b=b,dx=dx,dy=dy,txt=name,size_px=d,skind='badge'))
 def Loop(anchor,a,b,r=60,col=(255,220,0)): EL.append(dict(kind='loop',anchor=anchor,a=a,b=b,r=r,col=col))
 def Arrow(p0,p1,a,b,col=(255,255,255),bend=0.25,dur=0.6): EL.append(dict(kind='arrow',p0=p0,p1=p1,a=a,b=b,col=col,bend=bend,dur=dur))
 def Route(path,a,b,t_draw,col=(255,255,255)): EL.append(dict(kind='route',path=path,a=a,b=b,td=t_draw,col=col))

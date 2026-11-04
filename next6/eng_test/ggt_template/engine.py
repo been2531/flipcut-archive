@@ -159,8 +159,13 @@ def pop_env(t,a,b,dur=None):
     al,sc,_=AN.env(t,a,b,dur); return al,sc
 geo=lambda lo,la:('geo',lo,la); scr=lambda x,y:('scr',x,y)
 def Label(text,anchor,a,b,size=70,col='white',rot=-4,dx=0,dy=0): EL.append(dict(kind='spr',spr=text_sprite(text,size,col,rot),anchor=anchor,a=a,b=b,dx=dx,dy=dy,txt=text,size=size))
-def Prop(name,anchor,a,b,w=300,rot=0,dx=0,dy=0,bob=True): EL.append(dict(kind='spr',spr=prop_sprite(name,w,rot),anchor=anchor,a=a,b=b,dx=dx,dy=dy,bob=bob,txt=name))
-def Badge(name,anchor,a,b,d=96,dx=0,dy=0): EL.append(dict(kind='spr',spr=badge_sprite(name,d),anchor=anchor,a=a,b=b,dx=dx,dy=dy,txt='badge:'+name))
+def Prop(name,anchor,a,b,w='M',rot=0,dx=0,dy=0,bob=True):
+    """props on the S/M/L scale (anim.LAY: 11/15/19 % of frame width; legacy pixel widths map to the nearest token); screen anchors
+    snap to the 12 px grid inside the safe area"""
+    w=AN.prop_width(w); spr=prop_sprite(name,w,rot)
+    if anchor[0]=='scr': anchor=('scr',)+AN.snap_scr(anchor[1],anchor[2],w,spr.height-80)
+    EL.append(dict(kind='spr',spr=spr,anchor=anchor,a=a,b=b,dx=dx,dy=dy,bob=bob,txt=name,size_px=w,skind='prop'))
+def Badge(name,anchor,a,b,d=96,dx=0,dy=0): EL.append(dict(kind='spr',spr=badge_sprite(name,d),anchor=anchor,a=a,b=b,dx=dx,dy=dy,txt='badge:'+name,size_px=d,skind='badge'))
 def Loop(anchor,a,b,r=60,col=(255,220,0)): EL.append(dict(kind='loop',anchor=anchor,a=a,b=b,r=r,col=col))
 def Arrow(p0,p1,a,b,col=(255,255,255),bend=0.25,dur=0.6): EL.append(dict(kind='arrow',p0=p0,p1=p1,a=a,b=b,col=col,bend=bend,dur=dur))
 def Shape(rings_km,anchor,a,b,col,alpha=120): EL.append(dict(kind='shape',rk=rings_km,anchor=anchor,a=a,b=b,col=col,alpha=alpha))
@@ -303,6 +308,10 @@ def check(ignore=()):
     for b in bad:
         if b[1:] not in seen: seen.add(b[1:]); res.append(b)
     dc,dw=AN.declutter_check(EL,G['TL'],G['TOTAL'],FPS,words=G['LINES'])   # declutter rules (t875u)
+    for i in range(0,G['NF'],5):   # layout rules (t880u): spacing between people / props / badges, edge margin
+        for x in AN.layout_check(bboxes(i/FPS)):
+            if x not in seen: seen.add(x); res.append((round(i/FPS,2),)+x)
+    res+=AN.size_check(EL)
     for w in dw: print('WARN',w)
     return res+dc
 def sfx_events(named=None):
