@@ -1,11 +1,11 @@
 {
  "slug": "egypt-nile-ribbon",
- "started": "2026-11-04 19:07:27 KST",
+ "started": "2026-11-04 19:30:38 KST",
  "stages": {
   "validate": {
    "ok": true,
    "seconds": 0.0,
-   "note": "13 lines, 10 claims, variant=C, type=size"
+   "note": "13 lines, 10 claims, variant=C, type=size, licences ok: 10 files/3 layers/2 credits"
   },
   "tts": {
    "ok": true,
@@ -14,17 +14,17 @@
   },
   "check": {
    "ok": true,
-   "seconds": 9.5,
+   "seconds": 10.1,
    "note": "0 issue(s), 0 blocking"
   },
   "render": {
    "ok": true,
-   "seconds": 70.3,
+   "seconds": 71.5,
    "note": "video.mp4"
   },
   "mix": {
    "ok": true,
-   "seconds": 2.5,
+   "seconds": 2.2,
    "note": "I=-17.0 LUFS TP=-3.0"
   },
   "mux": {
@@ -34,12 +34,12 @@
   },
   "sheet": {
    "ok": true,
-   "seconds": 4.0,
+   "seconds": 4.3,
    "note": "qc_sheet_egypt-nile-ribbon.jpg (12 frames)"
   },
   "layout": {
    "ok": true,
-   "seconds": 5.0,
+   "seconds": 5.3,
    "note": "ggt/layout.json"
   },
   "package": {
@@ -61,8 +61,8 @@
  "duration": 62.806,
  "hero_cover_t": 1.15,
  "cover": "/workspace/next6/eng_test/country/egypt-nile-ribbon/thumb/cover_egypt-nile-ribbon.jpg",
- "wall_s": 94.9,
- "peak_rss_mb": 1002,
+ "wall_s": 97.1,
+ "peak_rss_mb": 1005,
  "log": "/workspace/next6/eng_test/country/egypt-nile-ribbon/ggt/work/build.log",
- "finished": "2026-11-04 19:09:02 KST"
+ "finished": "2026-11-04 19:32:15 KST"
 }

@@ -1,11 +1,11 @@
 {
  "slug": "spain-africa-cities",
- "started": "2026-11-04 19:09:02 KST",
+ "started": "2026-11-04 19:32:15 KST",
  "stages": {
   "validate": {
    "ok": true,
-   "seconds": 0.0,
-   "note": "13 lines, 12 claims, variant=B, type=why"
+   "seconds": 0.1,
+   "note": "13 lines, 12 claims, variant=B, type=why, licences ok: 13 files/5 layers/2 credits"
   },
   "tts": {
    "ok": true,
@@ -14,17 +14,17 @@
   },
   "check": {
    "ok": true,
-   "seconds": 4.6,
+   "seconds": 4.8,
    "note": "0 issue(s), 0 blocking"
   },
   "render": {
    "ok": true,
-   "seconds": 120.6,
+   "seconds": 122.6,
    "note": "video.mp4"
   },
   "mix": {
    "ok": true,
-   "seconds": 2.5,
+   "seconds": 2.6,
    "note": "I=-17.0 LUFS TP=-2.9"
   },
   "mux": {
@@ -34,12 +34,12 @@
   },
   "sheet": {
    "ok": true,
-   "seconds": 3.5,
+   "seconds": 4.0,
    "note": "qc_sheet_spain-africa-cities.jpg (12 frames)"
   },
   "layout": {
    "ok": true,
-   "seconds": 2.1,
+   "seconds": 2.3,
    "note": "ggt/layout.json"
   },
   "package": {
@@ -61,8 +61,8 @@
  "duration": 70.473,
  "hero_cover_t": 1.15,
  "cover": "/workspace/next6/eng_test/country/spain-africa-cities/thumb/cover_spain-africa-cities.jpg",
- "wall_s": 137.2,
+ "wall_s": 140.2,
  "peak_rss_mb": 657,
  "log": "/workspace/next6/eng_test/country/spain-africa-cities/ggt/work/build.log",
- "finished": "2026-11-04 19:11:19 KST"
+ "finished": "2026-11-04 19:34:35 KST"
 }

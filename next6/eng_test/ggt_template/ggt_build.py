@@ -1,14 +1,60 @@
 #!/usr/bin/env python3
 """GlobeFlip GGT builder (non-interactive).   python3 ggt_build.py build <slug> [--workers N] [--force-tts]
 Inputs (AI-written, in country/<slug>/):  ggt/episode.json (with "variant"), ggt/lines.json, ggt/FACTCHECK.json, meta.json (24 localizations),
-  ggt/props/ (props listed in episode.json "props"), ggt/scenes.py (choreography spec; imports ggt_template/engine.py).
+  ggt/props/ (props listed in episode.json "props"; every asset must be in ggt_template/ASSET_LICENSES.json), ggt/scenes.py (choreography spec; imports ggt_template/engine.py).
 Stages: validate -> tts -> layers+check -> render -> mix -> mux+cover -> sheet -> layout -> package -> cleanup.  Writes ggt/build_summary.json.
 Exit 0 only when every stage is ok. Never uploads; never calls thumbnails.set; no network except cached S2-2016 tile fetch (maps3/tiles)."""
-import os, sys, json, time, subprocess, hashlib, resource, shutil, glob
+import os, sys, json, time, subprocess, hashlib, resource, shutil, glob, re
 ROOT="/workspace/next6/eng_test"; TPL=os.path.dirname(os.path.abspath(__file__))
 TYPES=("size","people","borders","why","route")   # fixed content types (TYPES.md)
 PY_KOKORO="/workspace/venv-kokoro/bin/python"; MIX=f"{ROOT}/remake/geo3d/mixkit.py"
 REQ_META=dict(categoryId="27",defaultLanguage="en",defaultAudioLanguage="en",containsSyntheticMedia=True,playlistId="PLPieavUuLBEo",privacyStatus="private")
+ASSET_EXT=(".jpg",".jpeg",".png",".webp",".tif",".tiff",".wav",".mp3",".ogg",".flac",".m4a",".ttf",".otf",".svg",".mp4",".mov",".gif",".shp")
+def asset_audit(HERE,M,E):
+    """Licence gate (ASSET_LICENSES.json): every asset file the episode uses must be in the manifest (sha1 match, commercial_ok),
+    every maps3 layer must come from a commercial_ok source, and every required credit must be in meta.json descriptions."""
+    try: A=json.load(open(f"{TPL}/ASSET_LICENSES.json"))
+    except Exception as e: return [f"ASSET_LICENSES.json unreadable: {e}"],0
+    def sha(p):
+        h=hashlib.sha1()
+        with open(p,"rb") as f:
+            for b in iter(lambda:f.read(1<<20),b""): h.update(b)
+        return h.hexdigest()
+    by={f["sha1"]:f for f in A.get("files",[])}; errs=[]; used=set(); tokens={}
+    for d in ("props","portraits"):
+        for p in glob.glob(f"{HERE}/{d}/*"):
+            if os.path.isfile(p) and p.lower().endswith(ASSET_EXT): used.add(os.path.realpath(p))
+    for p in E.get("people",[]):
+        if not str(p.get("file","")).startswith("cartoon:"): used.add(os.path.realpath(f"{HERE}/{p.get('file')}"))
+    code=sorted(glob.glob(f"{HERE}/*.py"))+[f"{TPL}/engine.py",f"{TPL}/anim.py"]
+    src="\n".join(open(c).read() for c in code if os.path.exists(c))
+    for q in set(re.findall(r"['\"](/(?:workspace|usr|home|tmp|opt|mnt)/[^'\"{}\n]+)['\"]",src)):
+        if q.lower().endswith(ASSET_EXT) and os.path.isfile(q): used.add(os.path.realpath(q))
+        elif os.path.isfile(q+".shp"): used.add(os.path.realpath(q+".shp"))
+    for p in sorted(used):
+        if not os.path.exists(p): errs.append(f"asset missing on disk {p}"); continue
+        f=by.get(sha(p))
+        if not f: errs.append(f"asset not in ASSET_LICENSES.json (or sha1 changed): {p}")
+        elif not f.get("commercial_ok"): errs.append(f"asset not commercial_ok: {p} ({f.get('license')})")
+        elif f.get("credit_required"): tokens[f["credit_token"]]=p
+    BS=A.get("basemap_sources",{}); nl=0
+    for n in sorted(set(re.findall(r"['\"]([A-Za-z0-9_.\-]+)['\"]",open(f"{HERE}/scenes.py").read()))):
+        mj=f"{ROOT}/maps3/{n}.json"
+        if not os.path.exists(mj): continue
+        nl+=1; lm=json.load(open(mj)); b=BS.get(lm.get("src"))
+        if not b: errs.append(f"maps3 layer {n}: src {lm.get('src')!r} not in ASSET_LICENSES.json basemap_sources"); continue
+        if not (b.get("commercial_ok") and lm.get("commercial_ok")): errs.append(f"maps3 layer {n}: not commercial_ok")
+        if b.get("credit_required"): tokens[b["credit_token"]]=f"maps3/{n}"
+    for k,e in A.get("engines",{}).items():
+        if not e.get("commercial_ok"): errs.append(f"engine {k} not commercial_ok")
+        if e.get("credit_required"): tokens[e["credit_token"]]=f"engine {k}"
+    descs={"description":M.get("description","")}; descs.update({f"localizations.{l}":v.get("description","") for l,v in M.get("localizations",{}).items()})
+    for t,why in tokens.items():
+        miss=[k for k,d in descs.items() if t not in d]
+        if miss: errs.append(f"credit {t!r} (for {why}) missing in meta {', '.join(miss[:4])}{'...' if len(miss)>4 else ''}")
+    for k,d in descs.items():
+        if len(d)>5000: errs.append(f"meta {k} > 5000 chars")
+    return errs,(len(used),nl,len(tokens))
 def run(cmd,cwd,log):
     with open(log,"a") as f:
         f.write(f"\n$ {' '.join(cmd)}\n"); f.flush(); return subprocess.run(cmd,cwd=cwd,stdout=f,stderr=subprocess.STDOUT).returncode
@@ -48,7 +94,8 @@ def main(argv):
         if "thumbnail_file" in M: errs.append("meta has thumbnail_file (not allowed)")
         if len(M.get("localizations",{}))<24: errs.append(f"meta localizations {len(M.get('localizations',{}))} < 24")
         if len(M.get("title",""))>100: errs.append("title > 100 chars")
-        return not errs,("; ".join(errs) or f"{len(L)} lines, {len(FC.get('claims',[]))} claims, variant={E['variant'].get('id')}, type={E.get('type')}")
+        ae,ac=asset_audit(HERE,M,E); errs+=ae
+        return not errs,("; ".join(errs) or f"{len(L)} lines, {len(FC.get('claims',[]))} claims, variant={E['variant'].get('id')}, type={E.get('type')}, licences ok: {ac[0]} files/{ac[1]} layers/{ac[2]} credits")
     def v_tts():
         need=[k for k in json.load(open(f"{HERE}/lines.json")) if not os.path.exists(f"{HERE}/tts/{k}_c.wav")]
         info=json.load(open(f"{HERE}/tts/takes.json")) if os.path.exists(f"{HERE}/tts/takes.json") else {}

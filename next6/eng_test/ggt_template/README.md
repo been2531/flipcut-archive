@@ -23,3 +23,6 @@ carry `"anim": {...}` overrides of `anim.CFG` (e.g. `"beats": 0` disables the be
 - Borders (type 3): `InvasionArrow([(lon,lat)...],a,b)`, `YearTicker`, `FillWipe` per year, `CountUp` for km²/%.
 - Transitions: `Flash(t)`, `Whip(t)`, `Carry(sprite|text, anc0, anc1, a, b, t0)`.
 - Layers: 'under' (fills, below labels) / 'over' (stickers) / 'top' (flash, whip). Checker includes people, counters, insets.
+
+## Licences
+Every asset must be listed in `ASSET_LICENSES.json` (sha1, source URL, licence, attribution; human copy in `ASSET_LICENSES.md`). `validate` fails on any unlisted/changed/non-commercial asset, any maps3 layer from an unlisted source, or a missing required credit (EOX CC BY 4.0, "AI voice") in meta.json descriptions.
