@@ -48,7 +48,7 @@ CONFIRM_GAP_S = 120
 SCHEDULE_MIN_AHEAD_S = 5 * 60
 DH_MAX = 40      # of 256 bits   (observed: match 1-16, non-match >= 107)
 MAD_MAX = 12.0   # grey 0-255    (observed: match 0.4-1.1, non-match >= 22)
-DONE = ("scheduled", "published", "done_private", "done_external", "flip_uncertain", "missing")
+DONE = ("scheduled", "published", "done_private", "done_external", "flip_uncertain", "missing", "held", "superseded")  # held: routinizer upload hold (never flipped while held); superseded: replaced by a re-upload, never flipped
 
 
 # ---------- image check ----------
