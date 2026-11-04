@@ -1,0 +1,957 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 2,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "dDurationMs": 80640,
+    "id": 1,
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 0,
+    "dDurationMs": 5320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Why"
+    }, {
+      "utf8": " the",
+      "tOffsetMs": 240
+    }, {
+      "utf8": " US",
+      "tOffsetMs": 400
+    }, {
+      "utf8": " created",
+      "tOffsetMs": 760
+    }, {
+      "utf8": " the",
+      "tOffsetMs": 1160
+    }, {
+      "utf8": " Taliban",
+      "tOffsetMs": 1240
+    }, {
+      "utf8": " and",
+      "tOffsetMs": 1800
+    }, {
+      "utf8": " then",
+      "tOffsetMs": 2000
+    } ]
+  }, {
+    "tStartMs": 2230,
+    "dDurationMs": 3090,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 2240,
+    "dDurationMs": 4880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "fought"
+    }, {
+      "utf8": " them",
+      "tOffsetMs": 320
+    }, {
+      "utf8": " decades",
+      "tOffsetMs": 560
+    }, {
+      "utf8": " later.",
+      "tOffsetMs": 1080
+    }, {
+      "utf8": " It",
+      "tOffsetMs": 1520
+    }, {
+      "utf8": " was",
+      "tOffsetMs": 1640
+    }, {
+      "utf8": " 1979",
+      "tOffsetMs": 1800
+    } ]
+  }, {
+    "tStartMs": 5310,
+    "dDurationMs": 1810,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 5320,
+    "dDurationMs": 3840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "and"
+    }, {
+      "utf8": " the",
+      "tOffsetMs": 280
+    }, {
+      "utf8": " Soviet",
+      "tOffsetMs": 400
+    }, {
+      "utf8": " Union",
+      "tOffsetMs": 880
+    }, {
+      "utf8": " invaded",
+      "tOffsetMs": 1240
+    } ]
+  }, {
+    "tStartMs": 7110,
+    "dDurationMs": 2050,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 7120,
+    "dDurationMs": 4200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Afghanistan."
+    }, {
+      "utf8": " Washington",
+      "tOffsetMs": 840
+    }, {
+      "utf8": " panicked.",
+      "tOffsetMs": 1360
+    }, {
+      "utf8": " They",
+      "tOffsetMs": 1920
+    } ]
+  }, {
+    "tStartMs": 9150,
+    "dDurationMs": 2170,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 9160,
+    "dDurationMs": 4960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wanted"
+    }, {
+      "utf8": " to",
+      "tOffsetMs": 280
+    }, {
+      "utf8": " stop",
+      "tOffsetMs": 360
+    }, {
+      "utf8": " Soviet",
+      "tOffsetMs": 680
+    }, {
+      "utf8": " expansion",
+      "tOffsetMs": 1080
+    }, {
+      "utf8": " fast.",
+      "tOffsetMs": 1600
+    } ]
+  }, {
+    "tStartMs": 11310,
+    "dDurationMs": 2810,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 11320,
+    "dDurationMs": 5040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "So,"
+    }, {
+      "utf8": " the",
+      "tOffsetMs": 280
+    }, {
+      "utf8": " CIA",
+      "tOffsetMs": 400
+    }, {
+      "utf8": " launches",
+      "tOffsetMs": 1080
+    }, {
+      "utf8": " Operation",
+      "tOffsetMs": 1560
+    }, {
+      "utf8": " Cyclone,",
+      "tOffsetMs": 2040
+    } ]
+  }, {
+    "tStartMs": 14110,
+    "dDurationMs": 2250,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 14120,
+    "dDurationMs": 4080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the"
+    }, {
+      "utf8": " largest,",
+      "tOffsetMs": 200
+    }, {
+      "utf8": " most",
+      "tOffsetMs": 840
+    }, {
+      "utf8": " expensive",
+      "tOffsetMs": 1160
+    }, {
+      "utf8": " covert",
+      "tOffsetMs": 1840
+    } ]
+  }, {
+    "tStartMs": 16350,
+    "dDurationMs": 1850,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 16360,
+    "dDurationMs": 3960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "operation"
+    }, {
+      "utf8": " in",
+      "tOffsetMs": 480
+    }, {
+      "utf8": " American",
+      "tOffsetMs": 600
+    }, {
+      "utf8": " history.",
+      "tOffsetMs": 1040
+    }, {
+      "utf8": " They",
+      "tOffsetMs": 1720
+    } ]
+  }, {
+    "tStartMs": 18190,
+    "dDurationMs": 2130,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 18200,
+    "dDurationMs": 4880,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "don't"
+    }, {
+      "utf8": " just",
+      "tOffsetMs": 240
+    }, {
+      "utf8": " send",
+      "tOffsetMs": 400
+    }, {
+      "utf8": " money,",
+      "tOffsetMs": 640
+    }, {
+      "utf8": " they",
+      "tOffsetMs": 1280
+    }, {
+      "utf8": " send",
+      "tOffsetMs": 1400
+    }, {
+      "utf8": " Stinger",
+      "tOffsetMs": 1760
+    } ]
+  }, {
+    "tStartMs": 20310,
+    "dDurationMs": 2770,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 20320,
+    "dDurationMs": 4360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "missiles,"
+    }, {
+      "utf8": " AK-47s,",
+      "tOffsetMs": 800
+    }, {
+      "utf8": " satellite",
+      "tOffsetMs": 2280
+    } ]
+  }, {
+    "tStartMs": 23070,
+    "dDurationMs": 1610,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 23080,
+    "dDurationMs": 3840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "intelligence,"
+    }, {
+      "utf8": " and",
+      "tOffsetMs": 640
+    }, {
+      "utf8": " military",
+      "tOffsetMs": 800
+    }, {
+      "utf8": " training",
+      "tOffsetMs": 1240
+    } ]
+  }, {
+    "tStartMs": 24670,
+    "dDurationMs": 2250,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 24680,
+    "dDurationMs": 5040,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "manuals."
+    }, {
+      "utf8": " Over",
+      "tOffsetMs": 560
+    }, {
+      "utf8": " $3",
+      "tOffsetMs": 800
+    }, {
+      "utf8": " billion",
+      "tOffsetMs": 1200
+    }, {
+      "utf8": " funneled",
+      "tOffsetMs": 1880
+    } ]
+  }, {
+    "tStartMs": 26910,
+    "dDurationMs": 2810,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 26920,
+    "dDurationMs": 4720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "through"
+    }, {
+      "utf8": " Pakistan's",
+      "tOffsetMs": 280
+    }, {
+      "utf8": " ISI",
+      "tOffsetMs": 1040
+    }, {
+      "utf8": " directly",
+      "tOffsetMs": 1760
+    }, {
+      "utf8": " into",
+      "tOffsetMs": 2440
+    }, {
+      "utf8": " the",
+      "tOffsetMs": 2680
+    } ]
+  }, {
+    "tStartMs": 29710,
+    "dDurationMs": 1930,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 29720,
+    "dDurationMs": 4400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hands"
+    }, {
+      "utf8": " of",
+      "tOffsetMs": 320
+    }, {
+      "utf8": " Afghan",
+      "tOffsetMs": 520
+    }, {
+      "utf8": " guerrilla",
+      "tOffsetMs": 960
+    }, {
+      "utf8": " fighters,",
+      "tOffsetMs": 1320
+    }, {
+      "utf8": " the",
+      "tOffsetMs": 1840
+    } ]
+  }, {
+    "tStartMs": 31630,
+    "dDurationMs": 2490,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 31640,
+    "dDurationMs": 5120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mujahideen."
+    }, {
+      "utf8": " Ronald",
+      "tOffsetMs": 959
+    }, {
+      "utf8": " Reagan",
+      "tOffsetMs": 1320
+    }, {
+      "utf8": " even",
+      "tOffsetMs": 1880
+    }, {
+      "utf8": " called",
+      "tOffsetMs": 2200
+    } ]
+  }, {
+    "tStartMs": 34110,
+    "dDurationMs": 2650,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 34120,
+    "dDurationMs": 5280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "them"
+    }, {
+      "utf8": " freedom",
+      "tOffsetMs": 440
+    }, {
+      "utf8": " fighters.",
+      "tOffsetMs": 840
+    }, {
+      "utf8": " The",
+      "tOffsetMs": 1560
+    }, {
+      "utf8": " Soviets",
+      "tOffsetMs": 1680
+    }, {
+      "utf8": " bleed",
+      "tOffsetMs": 2280
+    } ]
+  }, {
+    "tStartMs": 36750,
+    "dDurationMs": 2650,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 36760,
+    "dDurationMs": 5240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "for"
+    }, {
+      "utf8": " 9",
+      "tOffsetMs": 120
+    }, {
+      "utf8": " years,",
+      "tOffsetMs": 560
+    }, {
+      "utf8": " then",
+      "tOffsetMs": 1080
+    }, {
+      "utf8": " they",
+      "tOffsetMs": 1560
+    }, {
+      "utf8": " just",
+      "tOffsetMs": 1720
+    }, {
+      "utf8": " left",
+      "tOffsetMs": 2040
+    }, {
+      "utf8": " and",
+      "tOffsetMs": 2520
+    } ]
+  }, {
+    "tStartMs": 39390,
+    "dDurationMs": 2610,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 39400,
+    "dDurationMs": 5000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "America"
+    }, {
+      "utf8": " celebrated.",
+      "tOffsetMs": 600
+    }, {
+      "utf8": " Out",
+      "tOffsetMs": 1520
+    }, {
+      "utf8": " of",
+      "tOffsetMs": 1720
+    }, {
+      "utf8": " that",
+      "tOffsetMs": 1840
+    }, {
+      "utf8": " chaos",
+      "tOffsetMs": 2080
+    } ]
+  }, {
+    "tStartMs": 41990,
+    "dDurationMs": 2410,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 42000,
+    "dDurationMs": 4800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rises"
+    }, {
+      "utf8": " a",
+      "tOffsetMs": 480
+    }, {
+      "utf8": " movement.",
+      "tOffsetMs": 520
+    }, {
+      "utf8": " Those",
+      "tOffsetMs": 1240
+    }, {
+      "utf8": " same",
+      "tOffsetMs": 1560
+    }, {
+      "utf8": " fighters,",
+      "tOffsetMs": 1880
+    } ]
+  }, {
+    "tStartMs": 44390,
+    "dDurationMs": 2410,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 44400,
+    "dDurationMs": 4560,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "abandoned,"
+    }, {
+      "utf8": " radicalized,",
+      "tOffsetMs": 800
+    }, {
+      "utf8": " and",
+      "tOffsetMs": 1640
+    }, {
+      "utf8": " armed",
+      "tOffsetMs": 1880
+    }, {
+      "utf8": " with",
+      "tOffsetMs": 2280
+    } ]
+  }, {
+    "tStartMs": 46790,
+    "dDurationMs": 2170,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 46800,
+    "dDurationMs": 5200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "American"
+    }, {
+      "utf8": " weapons,",
+      "tOffsetMs": 440
+    }, {
+      "utf8": " evolved",
+      "tOffsetMs": 1040
+    }, {
+      "utf8": " into",
+      "tOffsetMs": 1720
+    }, {
+      "utf8": " the",
+      "tOffsetMs": 2040
+    } ]
+  }, {
+    "tStartMs": 48950,
+    "dDurationMs": 3050,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 48960,
+    "dDurationMs": 6200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Taliban."
+    }, {
+      "utf8": " By",
+      "tOffsetMs": 840
+    }, {
+      "utf8": " 1996,",
+      "tOffsetMs": 1000
+    }, {
+      "utf8": " they",
+      "tOffsetMs": 2320
+    }, {
+      "utf8": " controlled",
+      "tOffsetMs": 2480
+    } ]
+  }, {
+    "tStartMs": 51990,
+    "dDurationMs": 3170,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 52000,
+    "dDurationMs": 5760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Afghanistan."
+    }, {
+      "utf8": " By",
+      "tOffsetMs": 880
+    }, {
+      "utf8": " 2001,",
+      "tOffsetMs": 1080
+    }, {
+      "utf8": " they're",
+      "tOffsetMs": 2360
+    }, {
+      "utf8": " sheltering",
+      "tOffsetMs": 2560
+    } ]
+  }, {
+    "tStartMs": 55150,
+    "dDurationMs": 2610,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 55160,
+    "dDurationMs": 5400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Osama"
+    }, {
+      "utf8": " bin",
+      "tOffsetMs": 480
+    }, {
+      "utf8": " Laden.",
+      "tOffsetMs": 680
+    }, {
+      "utf8": " And",
+      "tOffsetMs": 1200
+    }, {
+      "utf8": " on",
+      "tOffsetMs": 1440
+    }, {
+      "utf8": " September",
+      "tOffsetMs": 1560
+    }, {
+      "utf8": " 11th,",
+      "tOffsetMs": 2000
+    } ]
+  }, {
+    "tStartMs": 57750,
+    "dDurationMs": 2810,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 57760,
+    "dDurationMs": 4760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "2001,"
+    }, {
+      "utf8": " Al-Qaeda",
+      "tOffsetMs": 1000
+    }, {
+      "utf8": " carried",
+      "tOffsetMs": 1520
+    }, {
+      "utf8": " out",
+      "tOffsetMs": 1880
+    }, {
+      "utf8": " coordinated",
+      "tOffsetMs": 2280
+    } ]
+  }, {
+    "tStartMs": 60550,
+    "dDurationMs": 1970,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 60560,
+    "dDurationMs": 4840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "attacks"
+    }, {
+      "utf8": " on",
+      "tOffsetMs": 440
+    }, {
+      "utf8": " the",
+      "tOffsetMs": 560
+    }, {
+      "utf8": " World",
+      "tOffsetMs": 640
+    }, {
+      "utf8": " Trade",
+      "tOffsetMs": 880
+    }, {
+      "utf8": " Center",
+      "tOffsetMs": 1120
+    }, {
+      "utf8": " and",
+      "tOffsetMs": 1680
+    } ]
+  }, {
+    "tStartMs": 62510,
+    "dDurationMs": 2890,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 62520,
+    "dDurationMs": 5400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "the"
+    }, {
+      "utf8": " Pentagon,",
+      "tOffsetMs": 80
+    }, {
+      "utf8": " resulting",
+      "tOffsetMs": 800
+    }, {
+      "utf8": " in",
+      "tOffsetMs": 1280
+    }, {
+      "utf8": " nearly",
+      "tOffsetMs": 1440
+    }, {
+      "utf8": " 3,000",
+      "tOffsetMs": 1800
+    } ]
+  }, {
+    "tStartMs": 65390,
+    "dDurationMs": 2530,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 65400,
+    "dDurationMs": 5400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "deaths"
+    }, {
+      "utf8": " on",
+      "tOffsetMs": 440
+    }, {
+      "utf8": " US",
+      "tOffsetMs": 640
+    }, {
+      "utf8": " soil.",
+      "tOffsetMs": 1080
+    }, {
+      "utf8": " So,",
+      "tOffsetMs": 1640
+    }, {
+      "utf8": " America",
+      "tOffsetMs": 1840
+    }, {
+      "utf8": " went",
+      "tOffsetMs": 2280
+    } ]
+  }, {
+    "tStartMs": 67910,
+    "dDurationMs": 2890,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 67920,
+    "dDurationMs": 4960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "back,"
+    }, {
+      "utf8": " spent",
+      "tOffsetMs": 400
+    }, {
+      "utf8": " $2.3",
+      "tOffsetMs": 880
+    }, {
+      "utf8": " trillion,",
+      "tOffsetMs": 1800
+    } ]
+  }, {
+    "tStartMs": 70790,
+    "dDurationMs": 2090,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 70800,
+    "dDurationMs": 5160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "lost"
+    }, {
+      "utf8": " thousands",
+      "tOffsetMs": 400
+    }, {
+      "utf8": " of",
+      "tOffsetMs": 880
+    }, {
+      "utf8": " soldiers,",
+      "tOffsetMs": 1000
+    }, {
+      "utf8": " and",
+      "tOffsetMs": 1600
+    }, {
+      "utf8": " fought",
+      "tOffsetMs": 1800
+    } ]
+  }, {
+    "tStartMs": 72870,
+    "dDurationMs": 3090,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 72880,
+    "dDurationMs": 7760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "for"
+    }, {
+      "utf8": " 20",
+      "tOffsetMs": 120
+    }, {
+      "utf8": " years.",
+      "tOffsetMs": 440
+    }, {
+      "utf8": " And",
+      "tOffsetMs": 1040
+    }, {
+      "utf8": " in",
+      "tOffsetMs": 1160
+    }, {
+      "utf8": " 2021,",
+      "tOffsetMs": 1280
+    }, {
+      "utf8": " the",
+      "tOffsetMs": 2400
+    }, {
+      "utf8": " Taliban",
+      "tOffsetMs": 2520
+    } ]
+  }, {
+    "tStartMs": 75950,
+    "dDurationMs": 4690,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 75960,
+    "dDurationMs": 4680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "took"
+    }, {
+      "utf8": " Afghanistan",
+      "tOffsetMs": 240
+    }, {
+      "utf8": " back",
+      "tOffsetMs": 1040
+    }, {
+      "utf8": " in",
+      "tOffsetMs": 1520
+    }, {
+      "utf8": " 11",
+      "tOffsetMs": 1680
+    }, {
+      "utf8": " days.",
+      "tOffsetMs": 2160
+    } ]
+  } ]
+}

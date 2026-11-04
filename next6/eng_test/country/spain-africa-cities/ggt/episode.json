@@ -21,5 +21,9 @@
   "morocco_flag.png",
   "portugal_flag.png",
   "eu_flag.png"
- ]
+ ],
+ "type": "why",
+ "anim": {
+  "beats": 1.8
+ }
 }

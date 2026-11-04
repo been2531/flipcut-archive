@@ -69,6 +69,35 @@
   [
    "YUKON",
    "(CANADA)"
+  ],
+  [
+   "person:alexander",
+   "person:seward"
+  ],
+  [
+   "10 BILLION+",
+   "BARRELS OF OIL"
   ]
+ ],
+ "type": "people",
+ "anim": {
+  "beats": 1.8
+ },
+ "people": [
+  {
+   "name": "William H. Seward",
+   "file": "portraits/seward_cut.png",
+   "source": "portraits/SOURCES.json#seward"
+  },
+  {
+   "name": "Alexander II",
+   "file": "portraits/alexander2_cut.png",
+   "source": "portraits/SOURCES.json#alexander2"
+  },
+  {
+   "name": "Eduard de Stoeckl",
+   "file": "portraits/stoeckl_cut.png",
+   "source": "portraits/SOURCES.json#stoeckl"
+  }
  ]
 }

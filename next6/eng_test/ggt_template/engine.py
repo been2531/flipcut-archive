@@ -1,9 +1,12 @@
-"""GlobeFlip GGT engine v1 (2026-11-04): Web-Mercator multi-resolution S2-2016 layers + glow fills + sprite labels/props/badges,
+"""GlobeFlip GGT engine v3 (2026-11-04; v3 = anim kit: spring pops+motion blur, breathing, beats, people/route/border primitives in anim.py): Web-Mercator multi-resolution S2-2016 layers + glow fills + sprite labels/props/badges,
 progressive loops/arrows/routes, real-size shape overlays, word-timed captions, overlap/cut checker, chunked render, mix, sheet.
 Episode scene files: `from engine import *`, call setup(HERE, layers=[...], fills=[...]) then define CAM/elements, then main()."""
 import math, json, os, sys, subprocess, numpy as np, shapefile
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageEnhance
 import soundfile as sf
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import anim as AN
+from anim import Person,Hero,Inset,FlipLabel,Connector,DoubleArrow,FacingPair,FillWipe,OutlineDraw,PathProp,CountUp,YearTicker,InvasionArrow,Flash,Carry,FlagFill,Whip,TypeLabel,icon_sprite,text_sprite as anim_text
 Image.MAX_IMAGE_PIXELS=None
 W,H,FPS=1080,1920,30; ZW=8; WPX=256*2**ZW
 FONT='/usr/share/fonts/truetype/sand-box/google/Archivo Black/ArchivoBlack-Regular.ttf'
@@ -62,7 +65,9 @@ def setup(here,lead=0.30,gap=0.28,extra=None,tail=0.6):
     TL={}; t=lead
     for k in G['LINES']:
         t+=(extra or {}).get(k,0); d=sf.info(f'{here}/tts/{k}_c.wav').duration; TL[k]=(t,t+d); t+=d+gap
-    G['TL']=TL; G['TOTAL']=round(t-gap+tail,3); G['NF']=int(round(G['TOTAL']*FPS)); return TL,G['TOTAL']
+    G['TL']=TL; G['TOTAL']=round(t-gap+tail,3); G['NF']=int(round(G['TOTAL']*FPS))
+    ep=json.load(open(here+'/episode.json')) if os.path.exists(here+'/episode.json') else {}
+    G['EP']=ep; G['TYPE']=ep.get('type'); AN.configure(ep.get('anim',{})); return TL,G['TOTAL']
 def beg(k): return G['TL'][k][0]
 def end(k): return G['TL'][k][1]
 def wt(k,i):
@@ -134,12 +139,9 @@ class View:
     def pxkm(s,la): return WPX/(40075.0*math.cos(math.radians(la)))/s.k
 # ------------------------------------------------------------------ elements
 EL=[]; CANW=[]
-def pop_env(t,a,b,dur=0.32):
-    if t<a or t>b+0.25: return 0,0
-    if a<=0.001: return (1 if t<=b else max(0,1-(t-b)/0.25)),1.0
-    u=(t-a)/dur
-    sc=1.0 if u>=1 else (0.55+0.53*ease(u/0.7) if u<0.7 else 1.08-0.08*ease((u-0.7)/0.3))
-    al=min(1,(t-a)/0.12)*(1 if t<=b else max(0,1-(t-b)/0.25)); return al,sc
+def pop_env(t,a,b,dur=None):
+    """v3 envelope (anim.env): pop-in 0->110->100 % in 0.25 s (C1 spring), pop-out 100->108->0 in 0.18 s"""
+    al,sc,_=AN.env(t,a,b,dur); return al,sc
 geo=lambda lo,la:('geo',lo,la); scr=lambda x,y:('scr',x,y)
 def Label(text,anchor,a,b,size=70,col='white',rot=-4,dx=0,dy=0): EL.append(dict(kind='spr',spr=text_sprite(text,size,col,rot),anchor=anchor,a=a,b=b,dx=dx,dy=dy,txt=text))
 def Prop(name,anchor,a,b,w=300,rot=0,dx=0,dy=0,bob=True): EL.append(dict(kind='spr',spr=prop_sprite(name,w,rot),anchor=anchor,a=a,b=b,dx=dx,dy=dy,bob=bob,txt=name))
@@ -174,13 +176,14 @@ def thick(d,pts,col,w):
     if len(pts)<2: return
     d.line(pts,fill=(20,20,30,200),width=w+6,joint='curve'); d.line(pts,fill=col,width=w,joint='curve')
 def draw_el(fr,d,v,e,t):
-    al,sc=pop_env(t,e['a'],e['b'])
+    al,sc,dsc=AN.env(t,e['a'],e['b'])
     if al<=0: return
     k=e['kind']
     if k=='spr':
         x,y=apos(v,e['anchor'],e['dx'],e['dy']); rot=0
         if e.get('bob'): y+=6*math.sin(2*math.pi*(t-e['a'])/2.4); rot=1.5*math.sin(2*math.pi*(t-e['a'])/3.1)
-        paste_spr(fr,e['spr'],x,y,al,sc,rot)
+        sc*=AN.breathe(t,e['a'])*AN.beat_gain(t)
+        AN.paste(fr,e['spr'],x,y,al,sc,rot,dsc)
     elif k=='loop':
         x,y=apos(v,e['anchor'],0,0); frac=1 if e['a']<=0.001 else min(1,(t-e['a'])/0.55); thick(d,loop_pts(x,y,e['r'],frac),tuple(e['col'])+(int(255*al),),9)
     elif k=='dot':
@@ -195,6 +198,8 @@ def draw_el(fr,d,v,e,t):
             for s2 in (2.55,-2.55): thick(d,[p1,(p1[0]+34*math.cos(ang+s2),p1[1]+34*math.sin(ang+s2))],c,7)
     elif k=='shape':
         lo,la=e['anchor'][1],e['anchor'][2]; cx,cy=v(lo,la); pk=v.pxkm(la)*sc
+        if e.get('drop'):   # real-size 'drop it on' beat: shape falls in from above and lands with a squash (GGT copy + bounce)
+            u=(t-e['a'])/e['drop']; cy-=(1-AN.ease_in(min(1,max(0,u))))*720 if u<1 else 0; pk=v.pxkm(la)*(1+0.06*math.sin(math.pi*min(1,max(0,(u-1)/0.35))) if 1<=u<1.35 else 1)
         ov=Image.new('RGBA',(W,H)); od=ImageDraw.Draw(ov)
         for r in e['rk']:
             pts=[(cx+x*pk,cy-y*pk) for x,y in r]; od.polygon(pts,fill=tuple(e['col'])+(int(e['alpha']*al),)); od.line(pts+[pts[0]],fill=(255,255,255,int(255*al)),width=5)
@@ -243,8 +248,10 @@ def frame(t,captions=True):
         cur=max(l['f'] for l in LS if _inside(l,bx) and l['f']<L['f']) if any(_inside(l,bx) and l['f']<L['f'] for l in LS) else LS[0]['f']
         r=cur*v.k; w=min(1,max(0,(1.3-r)/0.6))
         if w>0: f2,_=_sample(L,bx); fr=Image.blend(fr,f2,w) if w<1 else f2
-    fr=fr.convert('RGBA'); d=ImageDraw.Draw(fr,'RGBA')
+    fr=fr.convert('RGBA'); vp=View(max(0,t-1/FPS))
+    AN.draw(fr,v,t,'under',vp); d=ImageDraw.Draw(fr,'RGBA')
     for e in EL: draw_el(fr,d,v,e,t)
+    AN.draw(fr,v,t,'over',vp); AN.draw(fr,v,t,'top',vp)
     if captions: draw_cap(fr,t)
     return fr.convert('RGB')
 # ------------------------------------------------------------------ checks / render / mix
@@ -252,14 +259,14 @@ def bboxes(t):
     v=View(t); out=[]
     for e in EL:
         al,sc=pop_env(t,e['a'],e['b'])
-        if al<0.6 or e['kind']!='spr': continue
+        if al<0.6 or e['kind']!='spr' or t>e['b']: continue   # exiting (pop-out) elements don't count
         x,y=apos(v,e['anchor'],e['dx'],e['dy']); s=e['spr']; bb=s.getchannel('A').point(lambda q:255 if q>90 else 0).getbbox()
         w,h=(bb[2]-bb[0])*sc,(bb[3]-bb[1])*sc; cx=x-s.width*sc/2+(bb[0]+bb[2])/2*sc; cy=y-s.height*sc/2+(bb[1]+bb[3])/2*sc
         out.append((e['txt'],(cx-w/2,cy-h/2,cx+w/2,cy+h/2)))
     for a,b,txt,spr in CAPS:
         if a<=t<b:
             bb=spr.getchannel('A').point(lambda q:255 if q>90 else 0).getbbox(); w,h=bb[2]-bb[0],bb[3]-bb[1]; out.append(('CAP:'+txt,(W/2-w/2,CAP_Y-h/2,W/2+w/2,CAP_Y+h/2)))
-    return out
+    return out+AN.bboxes(v,t)
 def check(ignore=()):
     bad=[]; seen=set()
     for i in range(0,G['NF'],5):
@@ -272,7 +279,7 @@ def check(ignore=()):
                 ix=max(0,min(b1[2],b2[2])-max(b1[0],b2[0])); iy=max(0,min(b1[3],b2[3])-max(b1[1],b2[1]))
                 if ix*iy>0.04*min((b1[2]-b1[0])*(b1[3]-b1[1]),(b2[2]-b2[0])*(b2[3]-b2[1])): bad.append((round(t,2),'OVERLAP',n1,n2))
     # static spans: no camera change and no element popping in for > 3.0 s (refs: new visual every ~2-3 s)
-    pops=sorted(e['a'] for e in EL if e['a']>0); last=0.0; prev=cam_at(0)
+    pops=sorted([e['a'] for e in EL if e['a']>0]+AN.starts()); last=0.0; prev=cam_at(0)
     for i in range(1,int(G['TOTAL']*4)):
         t=i/4; c=cam_at(t); mv=abs(math.log(c[2]/prev[2]))*4>0.004 or math.hypot(c[0]-prev[0],c[1]-prev[1])/c[2]*4>0.002; prev=c
         if mv or any(t-0.25<p<=t for p in pops): last=t
@@ -290,9 +297,9 @@ def sfx_events(named=None):
         if e['a']>0.2 and e['kind']=='spr': ev.append([round(e['a'],3),'popb',-30])
     for e in EL:
         if (named or {}).get(e.get('txt')) and e['a']>0.2: ev.append([round(e['a'],3),*named[e['txt']]])
-    ev.sort(); out=[]
+    ev+=AN.sfx(); ev.sort(); out=[]
     for x in ev:
-        if out and x[1]=='popb' and abs(x[0]-out[-1][0])<0.12: continue
+        if out and x[1] in ('popb','tick') and abs(x[0]-out[-1][0])<0.12: continue
         out.append(x)
     return out
 def render_chunk(i0,i1,out):
@@ -324,15 +331,26 @@ def sheet(out,ts,src=None):
     for i,(t,im) in enumerate(zip(ts,ims)):
         x,y=(i%cols)*w,(i//cols)*(h+30); S.paste(im.resize((w,h),Image.LANCZOS),(x,y+30)); d.text((x+8,y+6),f't={t:.2f}s',fill='white',font=_font(20))
     S.save(out,quality=88)
+def word_times():
+    out=[]
+    for k in G['LINES']:
+        n=len(G['LINES'][k].split())
+        for i in range(n): out.append(wt(k,i))
+    return out
+def schedule_beats():
+    """beat scheduler: something new every ~1.5-2 s, snapped to word onsets (anim.CFG['beats'] s; 0 disables)"""
+    if not AN.CFG.get('beats'): return
+    ev=[e['a'] for e in EL]+[e['a'] for e in AN.A]+[c[0] for a,c in zip(CAM,CAM[1:]) if round(a[0],4) not in HOLD and (abs(a[1]-c[1])+abs(a[2]-c[2])>1e-6 or abs(math.log(c[3]/a[3]))>0.02)]
+    AN.auto_beats(ev,word_times(),G['TOTAL'])
 def main(named=None,check_ignore=()):
-    CAM.sort(key=lambda k:k[0]); apply_drift(); cmd=sys.argv[1] if len(sys.argv)>1 else 'info'
+    CAM.sort(key=lambda k:k[0]); apply_drift(); schedule_beats(); cmd=sys.argv[1] if len(sys.argv)>1 else 'info'
     if cmd=='info': print('TOTAL',G['TOTAL'],'NF',G['NF']); print(json.dumps({k:[round(a,2),round(b,2)] for k,(a,b) in G['TL'].items()}))
     elif cmd=='check':
         for b in check(check_ignore): print(b)
         print('checked')
     elif cmd=='pre': sheet(f"{G['WK']}/{sys.argv[2]}",[float(x) for x in sys.argv[3:]])
     elif cmd=='render': render_all(int(sys.argv[2]) if len(sys.argv)>2 else 3,named)
-    elif cmd=='summary': json.dump(dict(total=G['TOTAL'],nf=G['NF'],fps=FPS,lines={k:[round(a,3),round(b,3)] for k,(a,b) in G['TL'].items()},cover_t=G.get('COVER_T',0.0)),open(f"{G['WK']}/scene_info.json",'w'),indent=1)
+    elif cmd=='summary': json.dump(dict(type=G.get('TYPE'),beats=len(AN.BEATS),anim_elements=len(AN.A),total=G['TOTAL'],nf=G['NF'],fps=FPS,lines={k:[round(a,3),round(b,3)] for k,(a,b) in G['TL'].items()},cover_t=G.get('COVER_T',0.0)),open(f"{G['WK']}/scene_info.json",'w'),indent=1)
     elif cmd=='layout': write_layout(f"{G['WK']}/layout.json")
 
 def bm_mosaic(name,lon0,lat0,lon1,lat1):

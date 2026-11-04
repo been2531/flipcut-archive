@@ -1,11 +1,11 @@
 {
  "slug": "alaska-purchase",
- "started": "2026-11-04 18:05:17 KST",
+ "started": "2026-11-04 19:06:20 KST",
  "stages": {
   "validate": {
    "ok": true,
    "seconds": 0.0,
-   "note": "12 lines, 14 claims, variant=A"
+   "note": "12 lines, 14 claims, variant=A, type=people"
   },
   "tts": {
    "ok": true,
@@ -14,32 +14,32 @@
   },
   "check": {
    "ok": true,
-   "seconds": 3.9,
-   "note": "11 issue(s), 0 blocking"
+   "seconds": 4.8,
+   "note": "9 issue(s), 0 blocking"
   },
   "render": {
    "ok": true,
-   "seconds": 45.3,
+   "seconds": 49.3,
    "note": "video.mp4"
   },
   "mix": {
    "ok": true,
-   "seconds": 2.4,
-   "note": "I=-17.0 LUFS TP=-2.9"
+   "seconds": 2.8,
+   "note": "I=-17.1 LUFS TP=-2.9"
   },
   "mux": {
    "ok": true,
-   "seconds": 3.6,
+   "seconds": 3.9,
    "note": "77.17s (range 60-80) streams=['video', 'audio']"
   },
   "sheet": {
    "ok": true,
-   "seconds": 3.8,
+   "seconds": 3.7,
    "note": "qc_sheet_alaska-purchase.jpg (12 frames)"
   },
   "layout": {
    "ok": true,
-   "seconds": 1.9,
+   "seconds": 2.5,
    "note": "ggt/layout.json"
   },
   "package": {
@@ -50,7 +50,7 @@
   "cleanup": {
    "ok": true,
    "seconds": 0.0,
-   "note": "freed 180 MB"
+   "note": "freed 187 MB"
   }
  },
  "gpu_required": false,
@@ -61,8 +61,8 @@
  "duration": 77.166667,
  "hero_cover_t": 1.15,
  "cover": "/workspace/next6/eng_test/country/alaska-purchase/thumb/cover_alaska-purchase.jpg",
- "wall_s": 61.0,
+ "wall_s": 67.1,
  "peak_rss_mb": 731,
  "log": "/workspace/next6/eng_test/country/alaska-purchase/ggt/work/build.log",
- "finished": "2026-11-04 18:06:18 KST"
+ "finished": "2026-11-04 19:07:27 KST"
 }

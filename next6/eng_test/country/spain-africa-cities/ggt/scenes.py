@@ -1,6 +1,7 @@
-import sys,os; sys.path.insert(0,'/workspace/next6/eng_test/ggt_template')
+import sys,os; sys.dont_write_bytecode=True; sys.path.insert(0,'/workspace/next6/eng_test/ggt_template')  # keep ggt_template clean (== git head)
 from engine import *
 import engine as E
+import anim as AN
 HERE=os.path.dirname(os.path.abspath(__file__))
 TL,TOTAL=setup(HERE,extra={'L03':0.2,'L04':0.2,'L08':0.2,'L11':0.2,'L13':0.2})
 RED=(245,40,50); GRN=(40,200,70); YEL=(255,224,40)
@@ -28,9 +29,9 @@ Label('2 CITIES IN AFRICA',scr(540,330),0,hb,62,YEL,rot=-2)
 Label('WHY IS IT LIKE THAT? · PART 2',scr(540,150),0,3.6,38,rot=0)
 # ---------------- L03 Melilla 1497
 CAM+= [(beg('L03')-0.3,-4.3,36.3,15.5),(beg('L03')+1.0,ME[0],ME[1],0.19)]
-a3=beg('L03')+0.8; e3=end('L03')+0.1
+a3=beg('L03')+0.8; e3=end('L03')+0.1; Whip(beg('L03')+0.35)
 Label('MELILLA',geo(*ME),a3,e3,72,dy=-330); Badge('spain_flag.png',geo(*ME),a3+0.1,e3,dy=-430)
-Label('1497',geo(*ME),wi('L03','1497')-0.05,e3,100,YEL,dy=200)
+YearTicker([(a3,1497),(wi('L04','1415')-0.05,1415),(wi('L04','1580')-0.05,1580)],scr(540,215),a3,end('L04')+0.1,size=70)
 Label('SPAIN',geo(*ME),wi('L03','spain')-0.05,e3,54,dx=0,dy=290)
 Prop('raw_castle.jpg',scr(230,1060),wi('L03','stayed')-0.1,e3,230)
 Label('MOROCCO',scr(220,760),a3+0.3,e3,52)
@@ -42,7 +43,7 @@ Badge('portugal_flag.png',geo(*CE),wi('L04','portugal')-0.1,wi('L04','spain')-0.
 Label('1415',geo(*CE),wi('L04','1415')-0.05,e4,84,(255,140,120),dx=40,dy=190)
 Badge('spain_flag.png',geo(*CE),wi('L04','spain')-0.1,e4,dx=-150,dy=310)
 Label('1580',geo(*CE),wi('L04','1580')-0.05,e4,84,YEL,dx=40,dy=310)
-Label('GIBRALTAR STRAIT',scr(540,330),a4+0.2,e4,48)
+Label('GIBRALTAR STRAIT',scr(540,345),a4+0.2,e4,48)
 # ---------------- L05 1956 independence (wide)
 CAM+= [(end('L04')+0.1,CE[0],CE[1],0.17),(beg('L05')+1.0,-4.2,34.3,8.0)]
 a5=beg('L05')+0.8; e5=end('L06')+0.1
@@ -66,26 +67,29 @@ Prop('raw_fence.jpg',scr(820,1100),wi('L07','fences')-0.2,e7,300)
 Label('MELILLA',geo(*ME),a7,e7,64,dx=60,dy=-120); Label('MOROCCO',geo(ME[0]-0.034,ME[1]-0.012),a7+0.2,e7,52)  # was a screen anchor that sat on Spanish Melilla (ghost label)
 # ---------------- L08-L09 Ceuta tiny vs Manhattan
 CAM+= [(end('L07')+0.15,ME[0]-0.01,ME[1]-0.005,0.13),(beg('L08')+1.0,-5.38,35.80,0.48)]
-a8=beg('L08')+0.8; e9=end('L09')+0.15
+a8=beg('L08')+0.8; e9=end('L09')+0.15; Flash(beg('L08')+0.05)
+CEU=[r for r in esp if min(p[0] for p in r)<=CE[0]<=max(p[0] for p in r) and min(p[1] for p in r)<=CE[1]<=max(p[1] for p in r)]
+FillWipe(CEU,wi('L08','tiny')-0.1,e9,RED,150,dur=0.6,angle=0); OutlineDraw(CEU,wi('L08','tiny')-0.15,e9,(255,230,120),dur=0.8,width=6)
 Label('CEUTA',geo(*CE),a8,e9,64,dy=-110); Badge('spain_flag.png',geo(*CE),a8+0.1,e9,d=80,dx=-170,dy=-110)
-Label('18.5 km²',geo(*CE),wi('L08','eighteen')-0.05,e9,66,YEL,dx=40,dy=100)
+CountUp(0,18.5,'{:.1f} km²',geo(*CE),wi('L08','eighteen')-0.05,e9,dur=0.9,size=66,col=YEL,rot=-4)['dx']=40
+A_=AN.A[-1]; A_['dy']=100
 import shapefile
 s=shapefile.Reader('/tmp/cb_county/cb_2023_us_county_500k'); fl=[f[0] for f in s.fields[1:]]
 for sr in s.iterShapeRecords():
     if dict(zip(fl,sr.record))['GEOID']=='36061':
         p=sr.shape.points; pa=list(sr.shape.parts)+[len(p)]; mr=max([p[pa[i]:pa[i+1]] for i in range(len(pa)-1)],key=len)
 MAN=km_rings([mr]); ta=wi('L09','drop')
-Shape(MAN,geo(-5.465,35.76),ta,e9,(40,110,255),110); Label('MANHATTAN',geo(-5.465,35.76),wi('L09','manhattan')-0.3,e9,44,rot=61)
+Shape(MAN,geo(-5.465,35.76),ta,e9,(40,110,255),110); EL[-1]['drop']=0.55; Label('MANHATTAN',geo(-5.465,35.76),wi('L09','manhattan')-0.3,e9,44,rot=61)
 Label('= 1/3 OF MANHATTAN',scr(540,330),wi('L09','third')-0.1,e9,58,YEL,rot=-2)
 Prop('raw_taxi.jpg',scr(840,1150),wi('L09','york')-0.1,e9,240)
 # ---------------- L10 Melilla 12 km2, 80k+
 CAM+= [(end('L09')+0.1,-5.38,35.80,0.48),(beg('L10')+1.0,ME[0],ME[1],0.17)]
 a10=beg('L10')+0.8; e10=end('L10')+0.1
 Label('MELILLA',geo(*ME),a10,e10,70,dy=-330); Badge('spain_flag.png',geo(*ME),a10+0.1,e10,dx=-210,dy=-330)
-Label('12 km²',geo(*ME),wi('L10','twelve')-0.05,e10,84,YEL,dy=190)
-Label('80,000+ PEOPLE',geo(*ME),wi('L10','eighty')-0.05,e10,62,dy=290)
+CountUp(0,12,'{:.0f} km²',geo(*ME),wi('L10','twelve')-0.05,e10,dur=0.8,size=84,col=YEL,rot=-4); AN.A[-1]['dy']=190
+CountUp(0,80000,'{:,.0f}+ PEOPLE',geo(*ME),wi('L10','eighty')-0.05,e10,dur=1.0,size=62,col=(255,255,255),rot=-4); AN.A[-1]['dy']=290
 # ---------------- L11-L12 claims (wide)
-CAM+= [(end('L10')+0.15,ME[0],ME[1],0.17),(beg('L11')+1.1,-4.2,34.6,7.0)]
+CAM+= [(end('L10')+0.15,ME[0],ME[1],0.17),(beg('L11')+1.1,-4.2,34.6,7.0)]; Flash(end('L10')+0.2)
 a11=beg('L11')+0.9; e12=end('L12')+0.1
 Label('MOROCCO',geo(-5.4,33.5),a11,e12,76); Badge('morocco_flag.png',geo(-5.4,33.5),a11+0.1,e12,dy=-100)
 Label('MOROCCO: "OURS"',scr(540,900),wi('L11','claims')-0.1,e12,58,(170,255,170),rot=-2)
@@ -93,6 +97,8 @@ for (lo,la) in (CE,ME): Dot(geo(lo,la),a11,e12,13,(230,30,40)); Loop(geo(lo,la),
 EL.append(dict(kind='arrow2',lo=-5.4,la=33.5,d0=(-60,-150),d1=(0,0),a=0,b=0,col=YEL))
 Arrow(geo(-5.0,34.2),geo(-5.30,35.75),wi('L11','claims'),e12,col=(170,255,170),bend=0.2)
 Arrow(geo(-4.0,34.2),geo(-3.05,35.15),wi('L11','claims')+0.1,e12,col=(170,255,170),bend=-0.2)
+FlagFill(mar,HERE+'/props/morocco_flag.png',wi('L11','morocco')-0.05,e12,alpha=190,txt='mar_flag')
+FlagFill([r for r in esp if max(p[1] for p in r)>36.0],HERE+'/props/spain_flag.png',wi('L12','spain')-0.05,e12,alpha=190,txt='esp_flag')
 Label('SPAIN',geo(-4.2,37.4),a11,e12,76); Badge('spain_flag.png',geo(-4.2,37.4),a11+0.1,e12,dx=-200)
 Label('SPAIN: "SPANISH FOR CENTURIES"',scr(540,420),wi('L12','centuries')-0.25,e12,44,(255,170,170),rot=-2)
 # ---------------- L13 back to hero
@@ -113,4 +119,4 @@ def draw_el(fr,d,v,e,t):
     return _d(fr,d,v,e,t)
 E.draw_el=draw_el
 build_caps({'six meters':['6','meters'],'eighteen and a half square kilometers.':['18.5','km²'],'twelve square kilometers,':['12','km²,'],'eighty thousand':['80,000']})
-if __name__=='__main__': main(named={'1497':('ding',-8),'1580':('ding',-8),'18.5 km²':('ding',-8),'12 km²':('ding',-8),'6 M HIGH FENCES':('thud',-10)})
+if __name__=='__main__': main(named={'6 M HIGH FENCES':('thud',-10)})

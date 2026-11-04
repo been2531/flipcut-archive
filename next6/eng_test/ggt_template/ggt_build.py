@@ -6,6 +6,7 @@ Stages: validate -> tts -> layers+check -> render -> mix -> mux+cover -> sheet -
 Exit 0 only when every stage is ok. Never uploads; never calls thumbnails.set; no network except cached S2-2016 tile fetch (maps3/tiles)."""
 import os, sys, json, time, subprocess, hashlib, resource, shutil, glob
 ROOT="/workspace/next6/eng_test"; TPL=os.path.dirname(os.path.abspath(__file__))
+TYPES=("size","people","borders","why","route")   # fixed content types (TYPES.md)
 PY_KOKORO="/workspace/venv-kokoro/bin/python"; MIX=f"{ROOT}/remake/geo3d/mixkit.py"
 REQ_META=dict(categoryId="27",defaultLanguage="en",defaultAudioLanguage="en",containsSyntheticMedia=True,playlistId="PLPieavUuLBEo",privacyStatus="private")
 def run(cmd,cwd,log):
@@ -29,6 +30,11 @@ def main(argv):
             E=json.load(open(f"{HERE}/episode.json")); L=json.load(open(f"{HERE}/lines.json")); FC=json.load(open(f"{HERE}/FACTCHECK.json")); M=json.load(open(f"{EPD}/meta.json"))
         except Exception as e: return False,f"missing/invalid input: {e}"
         if "variant" not in E: errs.append("episode.json: no variant")
+        if E.get("type") not in TYPES: errs.append(f"episode.json type={E.get('type')!r} (need one of {TYPES}; see research/ggt_refs/TYPES.md)")
+        for p in E.get("people",[]):   # PD portraits only: file + recorded source/licence
+            if not str(p.get("file","")).startswith("cartoon:") and not os.path.exists(f"{HERE}/{p.get('file')}"): errs.append(f"people file missing {p.get('file')}")
+            pf=FC.get("portraits",{}).get(p.get("name"),{})
+            if "public domain" not in str(pf.get("license","")).lower() or not str(pf.get("page","")).startswith("http"): errs.append(f"portrait {p.get('name')}: FACTCHECK.portraits needs PD license + page url")
         if not os.path.exists(f"{HERE}/scenes.py"): errs.append("no ggt/scenes.py")
         for p in E.get("props",[]):
             if not os.path.exists(f"{HERE}/props/{p}"): errs.append(f"prop missing props/{p}")
@@ -42,7 +48,7 @@ def main(argv):
         if "thumbnail_file" in M: errs.append("meta has thumbnail_file (not allowed)")
         if len(M.get("localizations",{}))<24: errs.append(f"meta localizations {len(M.get('localizations',{}))} < 24")
         if len(M.get("title",""))>100: errs.append("title > 100 chars")
-        return not errs,("; ".join(errs) or f"{len(L)} lines, {len(FC.get('claims',[]))} claims, variant={E['variant'].get('id')}")
+        return not errs,("; ".join(errs) or f"{len(L)} lines, {len(FC.get('claims',[]))} claims, variant={E['variant'].get('id')}, type={E.get('type')}")
     def v_tts():
         need=[k for k in json.load(open(f"{HERE}/lines.json")) if not os.path.exists(f"{HERE}/tts/{k}_c.wav")]
         info=json.load(open(f"{HERE}/tts/takes.json")) if os.path.exists(f"{HERE}/tts/takes.json") else {}

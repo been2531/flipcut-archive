@@ -8,3 +8,18 @@ Engine defaults (v2, 2026-11-04, from research/ggt_refs/COMPARE.md):
 - `tail=0.6` s after the last word (loop).
 - Checker (`scenes.py check`) blocks on CUT, OVERLAP, UI (bbox below y=1500 or in the right button column), and STATIC (>3 s with no camera change or new element).
 Imagery: NASA Blue Marble + Natural Earth (public domain), or EOX s2cloudless **2016** (CC BY 4.0, credit in the description). Never Esri, Google, or EOX 2018+.
+
+## v3 anim kit (2026-11-04) — `anim.py`, on by default
+Shared by engine.py and the Alaska equirect renderer. Catalogue + ref timestamps: research/ggt_refs/anim/ANIMATION.md;
+per-type structure: research/ggt_refs/TYPES.md. `episode.json` now needs `"type"` (size|people|borders|why|route) and may
+carry `"anim": {...}` overrides of `anim.CFG` (e.g. `"beats": 0` disables the beat scheduler, `"motion_blur": false`).
+- Defaults for every sprite: spring pop 0→110→100 % in 0.25 s (+motion blur), pop-out 0.18 s, breathing 1.2 %, beat bumps.
+- People: `Person(src|'cartoon:kind', anchor, a, b, h, flag=, name=, bubble=(text,t0,t1), exit='slide'|'pop')`, `Hero`, `Inset(hex_at=, crop=)`,
+  `FlipLabel([(t,text)...])`, `Connector(p0,p1,a,b,label='$7.2M')`, `DoubleArrow`, `FacingPair`. PD portraits only:
+  `episode.json.people[]` + `FACTCHECK.portraits{name:{license,page,...}}` (validator blocks otherwise).
+- Fills/lines: `FillWipe(rings,a,b,col,angle=)`, `OutlineDraw`, `FlagFill(rings,flag,a,b[,km=True,anchor=])`, `Shape(...); EL[-1]['drop']=0.55`.
+- Numbers/text: `CountUp(v0,v1,fmt,anchor,a,b,dur)`, `YearTicker([(t,year)...],anchor,a,b)`, `TypeLabel`.
+- Routes (type 5): `PathProp('ship'|'plane'|'walker'|'tank'|PIL image, [(lon,lat)...], a, b, td, counter=dict(v0,v1,fmt,anchor,size,step))`.
+- Borders (type 3): `InvasionArrow([(lon,lat)...],a,b)`, `YearTicker`, `FillWipe` per year, `CountUp` for km²/%.
+- Transitions: `Flash(t)`, `Whip(t)`, `Carry(sprite|text, anc0, anc1, a, b, t0)`.
+- Layers: 'under' (fills, below labels) / 'over' (stickers) / 'top' (flash, whip). Checker includes people, counters, insets.

@@ -19,5 +19,9 @@
   "raw_wheat.jpg",
   "egypt_flag.png",
   "belgium_flag.png"
- ]
+ ],
+ "type": "size",
+ "anim": {
+  "beats": 1.8
+ }
 }

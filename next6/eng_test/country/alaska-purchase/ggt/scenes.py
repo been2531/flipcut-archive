@@ -16,7 +16,7 @@ Prop('raw_bag.jpg',scr(820,1090),0,hb,300,-6)
 t2=wi('L02','two')-0.05
 Label('$7.2M',scr(770,1280),0,t2,100,YEL,rot=-6)
 Label('WHY IS IT LIKE THAT? · PART 1',scr(540,150),0,3.6,38,rot=0)
-Label('2 CENTS / ACRE',scr(690,1285),t2,hb,62,YEL,rot=-5)
+Label('2 CENTS / ACRE',scr(540,330),t2,hb,62,YEL,rot=-4)
 Label('WHY SELL?',scr(270,870),wi('L02','why'),hb,60,YEL,rot=-3)
 # ---- L03 explorers
 CAM+= [(beg('L03')-0.05,-163.5,62,38.5),(beg('L03')+0.9,-172,61,40)]
@@ -29,7 +29,7 @@ Label('FUR TRADERS',geo(-179,51.6),wi('L03','fur'),e3,50,dy=-150)
 CAM+= [(beg('L04')-0.05,-172,61,40),(beg('L04')+0.8,-150,61,30)]
 a4=beg('L04')+0.5; ph=wi('L04','and')+0.1
 Label('ALASKA',geo(-152,64.5),a4,ph,72); Label('ONLY ~400',geo(-151,60.5),wi('L04','four'),ph,76,YEL)
-Label('SETTLERS',geo(-151,58.9),wi('L04','four')+0.1,ph,56)
+Label('SETTLERS',geo(-151,58.9),wi('L04','four')+0.1,ph,56,dy=14)
 pe=end('L04')+0.45
 CAM+= [(ph,-150,61,30),(pe,30.3,59.9,30)]
 path=[]
@@ -67,7 +67,7 @@ Label('ALASKA',geo(-152,64.5),a7,end('L08')+0.1,72,dy=-60)
 Badge('russia_flag.png',geo(-152,64.5),a7,sg,dx=-250,dy=-60)
 Badge('usa_flag.png',geo(-152,64.5),sg,end('L08')+0.1,dx=-250,dy=-60)
 Prop('raw_scroll.jpg',scr(235,1110),wi('L07','secretary')-0.2,e7,330,-5)
-Label('SOLD!',geo(-150,61.5),sg,e7,120,YEL,rot=-9)
+Label('SOLD!',scr(560,530),sg,e7,110,YEL,rot=-9)
 # ---- L08 folly
 CAM+= [(end('L07'),-152,62,32),(end('L08'),-152,62,29.5)]
 e8=end('L08')+0.1
@@ -108,10 +108,17 @@ Badge('russia_flag.png',geo(-178,67.5),a13,TOTAL+1,dy=-100); Badge('usa_flag.png
 Prop('raw_bag.jpg',scr(820,1090),wi('L13','russia')-0.1,TOTAL+1,300,-6); Label('$7.2M',scr(770,1280),wi('L13','seven')-0.05,TOTAL+1,100,YEL,rot=-6)
 Label('MISTAKE OR SMART DEAL?',scr(540,300),wi('L13','mistake')-0.1,TOTAL+1,56,(255,150,140),rot=-2)
 Prop('raw_oil.jpg',scr(290,1090),wi('L13','prudhoe')-0.1,TOTAL+1,270,0)
-Label('10 BILLION+',scr(290,1262),wi('L13','ten')-0.05,TOTAL+1,70,YEL,rot=-3)
-Label('BARRELS OF OIL',scr(290,1336),wi('L13','barrels')-0.05,TOTAL+1,40,rot=-3)
+Label('10 BILLION+',scr(290,1258),wi('L13','ten')-0.05,TOTAL+1,62,YEL,rot=-3)
+Label('BARRELS OF OIL',scr(290,1326),wi('L13','barrels')-0.05,TOTAL+1,40,rot=-3)
+# ==== v3 PEOPLE layer (type=people) — PD portraits, see portraits/SOURCES.json
+exec(open(HERE+'/people.py').read()) if os.path.exists(HERE+'/people.py') else None
 CAM.sort(key=lambda k:k[0]); R.apply_drift()
 build_caps()
+def _beats():
+    ev=[e['a'] for e in EL]+[e['a'] for e in AN.A]+[c[0] for a,c in zip(CAM,CAM[1:]) if round(a[0],4) not in R.HOLD and (abs(a[1]-c[1])+abs(a[2]-c[2])>1e-6 or abs(math.log(c[3]/a[3]))>0.02)]
+    ws=[wt(k,i) for k in LINES for i in range(len(LINES[k].split()))]
+    if AN.CFG.get('beats'): AN.auto_beats(ev,ws,TOTAL)
+_beats()
 # eased route: draw head matching camera ease
 _orig=R.draw_el
 def draw_el2(fr,d,v,e,t):
@@ -126,7 +133,8 @@ def frame2(t,captions=True):
     v=View(t); bx=v.box(); ca=can_alpha(t)
     fr=LAYERS['ra'].resize((W,H),Image.BILINEAR,box=bx)
     if ca>0: fr=Image.blend(fr,LAYERS['rac'].resize((W,H),Image.BILINEAR,box=bx),ca)
-    fr=fr.convert('RGBA'); d=ImageDraw.Draw(fr,'RGBA'); draw_all(fr,d,v,t)
+    fr=fr.convert('RGBA'); vp=View(max(0,t-1/FPS)); AN.draw(fr,v,t,'under',vp); d=ImageDraw.Draw(fr,'RGBA'); draw_all(fr,d,v,t)
+    AN.draw(fr,v,t,'over',vp); AN.draw(fr,v,t,'top',vp)
     if captions: draw_cap(fr,t)
     return fr.convert('RGB')
 NF=int(round(TOTAL*FPS))
@@ -139,23 +147,23 @@ def sfx():
     named={'SOLD!':('stamp',-6),'$7.2M':('ding',-8),'1896':('spk',-14),'10 BILLION+':('ding',-6),'DEBT':('thud',-10),'< 4 KM':('ding',-8)}
     for e in EL:
         if e.get('txt') in named and e['a']>0.2: ev.append([round(e['a'],3),*named[e['txt']]])
-    ev.sort(); out=[]
+    ev+=AN.sfx(); ev.sort(); out=[]
     for x in ev:
-        if out and x[1]=='popb' and abs(x[0]-out[-1][0])<0.12: continue
+        if out and x[1] in ('popb','tick') and abs(x[0]-out[-1][0])<0.12: continue
         out.append(x)
     return out
 def bboxes(t):
     v=View(t); out=[]
     for e in EL:
         al,sc=pop_env(t,e['a'],e['b'])
-        if al<0.6 or e['kind']!='spr': continue
+        if al<0.6 or e['kind']!='spr' or t>e['b']: continue   # exiting (pop-out) elements don't count
         x,y=apos(v,e['anchor'],e['dx'],e['dy']); s=e['spr']; bb=s.getchannel('A').point(lambda q:255 if q>90 else 0).getbbox()
         w,h=(bb[2]-bb[0])*sc,(bb[3]-bb[1])*sc; cx=x-s.width*sc/2+(bb[0]+bb[2])/2*sc; cy=y-s.height*sc/2+(bb[1]+bb[3])/2*sc
         out.append((e['txt'],(cx-w/2,cy-h/2,cx+w/2,cy+h/2)))
     for a,b,txt,spr in CAPS:
         if a<=t<b:
             bb=spr.getchannel('A').point(lambda q:255 if q>90 else 0).getbbox(); w,h=bb[2]-bb[0],bb[3]-bb[1]; out.append(('CAP:'+txt,(W/2-w/2,CAP_Y-h/2,W/2+w/2,CAP_Y+h/2)))
-    return out
+    return out+AN.bboxes(v,t)
 def check():
     bad=[]
     for i in range(0,NF,5):
@@ -167,7 +175,7 @@ def check():
                 if n1.endswith('.png') and not n2.endswith('.png'): pass
                 ix=max(0,min(b1[2],b2[2])-max(b1[0],b2[0])); iy=max(0,min(b1[3],b2[3])-max(b1[1],b2[1]))
                 if ix*iy>0.04*min((b1[2]-b1[0])*(b1[3]-b1[1]),(b2[2]-b2[0])*(b2[3]-b2[1])): bad.append((round(t,2),'OVERLAP',n1,n2))
-    pops=sorted(e['a'] for e in EL if e['a']>0); last=0.0; prev=cam_at(0)
+    pops=sorted([e['a'] for e in EL if e['a']>0]+AN.starts()); last=0.0; prev=cam_at(0)
     for i in range(1,int(TOTAL*4)):
         t=i/4; c=cam_at(t); mv=abs(math.log(c[2]/prev[2]))*4>0.004 or math.hypot(c[0]-prev[0],c[1]-prev[1])/c[2]*4>0.002; prev=c
         if mv or any(t-0.25<p<=t for p in pops): last=t

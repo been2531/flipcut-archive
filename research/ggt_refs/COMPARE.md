@@ -74,61 +74,31 @@ Earlier research folded in:
 - **Safe-zone discipline.** Refs' captions and labels sometimes fall under the UI. Ours are now checker-enforced.
 - **Speed.** About 1 minute per build with the same checker every time, so we can iterate per episode.
 
-## GlobeFlip content types (3-4 fixed formats)
-Each type keeps a fixed beat order, so the AI only fills lines and choreography.
+## GlobeFlip content types — FIXED by the user (t859u, t867u); replaces the old A–D proposal
+Full per-type beat structure: **TYPES.md**. `episode.json.type` is required and validated.
+1. `size` — real-size comparison. Pilot **Egypt** (Nile valley = Belgium, flag-textured true-size Belgium, count-ups).
+2. `people` — people-led story, Coggnize-style PD portrait stickers. Pilot **Alaska** (Alexander II, Seward, Stoeckl; ~48 % of runtime).
+3. `borders` — a country's border history through conquest/occupation (YearTicker, territory FillWipe per year, InvasionArrow,
+   area CountUp). Not built yet — first topics below.
+4. `why` — "Why Is It Like That?" geography oddity. Pilot **Spain** (leans into Ceuta vs Manhattan: flash, Ceuta wipe, 18.5 km²
+   count-up, Manhattan drop; flag fills for both claims).
+5. `route` — distance and route ("How far from X to Y?"): route draw-on + travelling icon + distance/day counter + number ending
+   (evidence: GGT mtXDt-TJht4, 61.1M views).
 
-### A. "Why Is It Like That?" (geography oddity explainer)
-- **Evidence:**
-  - GGT "Why" titles: median 5.50M (n=70).
-  - Chile 34M, Shelterbelt wall 34M, No bridge Europe-Africa 28M.
-  - RealLifeLore "Why 80% of New Zealand is Empty" 11.0M.
-  - Chris Torres "¿Por qué existen dos Californias?" 19.2M.
-- **Structure:**
-  - Hook (0-4 s): spoken title question over a fly-in to the subject, with the series tag.
-  - Middle: 3-4 cause beats (history → geography → consequence). Each beat gets one fill, arrow or route plus one number, with a new visual every ≤3 s.
-  - Ending: one sourced answer number that loops into the question.
-- **Pilot:** spain-africa-cities (Part 2).
-- **Next topics:** Why Russia has a piece of land inside the EU (Kaliningrad); Why the US-Canada border is a straight line; Why Africa's borders are so straight.
-- **Judge by:** D+3 engaged/views (swipe-through). Target ≥ 40 %, against our visual-episode median of ~37 %.
-
-### B. "Real Size" (true-scale comparison)
-- **Evidence:**
-  - GGT size/bigger titles: median 10.39M (n=5, highest bucket). "Hawaii Bigger Than You Think" 14.2M; "True Size of Hawaii" 2.3M.
-  - World Ji Ke "Big Countries and Their TINY Neighbours" 1.59M; "Almost EXACTLY the Same Size" 842k.
-- **Structure:**
-  - Hook: "X is way smaller/bigger than you think" with the shape on the map.
-  - Middle: drag the true-scale outline onto 2-3 familiar places (city → state → country), each with a km² number.
-  - Ending: the one ratio ("less than 4 %", "a third of Manhattan").
-- **Pilot:** egypt-nile-ribbon (Belgium + number ending). Spain's Manhattan overlay is a B-beat inside an A.
-- **Next topics:** Real size of Greenland vs Africa; Texas dropped on Europe; Sahara on the USA.
-- **Judge by:** average view % / rewatch (loop). Target AVP ≥ 90 % (FlipCut best so far: 69 % channel average).
-
-### C. "History Deal" (map that changes hands)
-- **Evidence:**
-  - GGT: "How America Bought Louisiana" 18.2M; "13 Colonies to 50 States" 6.07M; "Why Virginia Split Into Two States" 3.7M.
-  - History on Maps "Korean War in 1 minute" 5.28M.
-  - Coggnize "Why is Japan Spending BILLIONS…" 6.48M.
-- **Structure:**
-  - Hook: "Why did A buy/lose B for just $N?" over the before-map.
-  - Middle: timeline beats (date label + fill changing hands + one prop per beat: treaty, cannon, gold).
-  - Ending: what it is worth now (one sourced number).
-- **Pilot:** alaska-purchase (Part 1, number ending).
-- **Next topics:** How the US bought the Virgin Islands from Denmark ($25M, 1917); the Gadsden Purchase; Why Britain gave back Hong Kong.
-- **Judge by:** relative retention at 10 % (Analytics). Target ≥ 0.8, against our 0.62-0.73.
-
-### D. "Almost / Borders" countdown (list)
-- **Evidence:**
-  - World Ji Ke "Countries that almost touch" 8.98M; "Most Useless Coastlines" 15.37M.
-  - GGT "Spain's Strangest Borders" 47.05M; Diomede 36.70M; Darien Gap 48.23M.
-- **Structure:**
-  - Hook: "#5 …" item on screen at 0 s.
-  - Middle: 4-5 items, 10-14 s each, using fixed grammar (flag fills → distance line → big number).
-  - Ending: #1 has the most extreme number and cuts back to #5 for the loop.
-- **Pilot:** none of the 3. The closest is the earlier almost-touch v7 episode.
-- **Next topics:** 5 places you can walk between countries; narrowest gaps between continents; 5 exclaves you didn't know.
-- **Judge by:** 24 h views (Data API) plus engaged/views.
-
-All types: the primary metric stays the 24 h public views, secondary D+3 engaged/views and relativeRetention@10 % (season5/PLAN.md).
+### First topics for type 3 (`borders`), sourced, commercial-safe data plan
+1. **Mexico 1836–1853: how Mexico lost 55 % of its land.** Texas 1836 → Treaty of Guadalupe Hidalgo 1848 (≈525,000 sq mi,
+   55 % of pre-war territory, $15M) → Gadsden Purchase 1853/54 (29,670 sq mi, $10M). Sources: history.state.gov
+   (milestones/1830-1860/texas-annexation, …/gadsden-purchase), archives.gov (milestone-documents/treaty-of-guadalupe-hidalgo).
+   Geometry: Natural Earth admin-0/admin-1 (PD) — cession built from US state polygons (CA, NV, UT, AZ, NM, CO parts) + Gadsden strip.
+2. **Hungary 1920 (Trianon): 72 % gone overnight.** 325,411 km² → 93,073 km² (28 % kept), population 20.9M → 7.6M; Slovakia,
+   Transylvania, Croatia-Slavonia, Burgenland, Banat go to 5 neighbours. Sources: Britannica (Treaty of Trianon), Wikipedia
+   "Treaty of Trianon" (figures cited there). Geometry: NE present borders (PD) + 1914 Kingdom border traced by us from a PD
+   pre-1929 map (Commons PD tag recorded).
+3. **Poland 1772–1945: erased, reborn, moved west.** Partitions 1772 (211,200 km²), 1793 (307,300 km²), 1795 (rest, 215,000 km²)
+   → gone 123 years → 1918 rebirth → 1945 shift: ≈179,000 km² lost in the east, ≈101,000–104,000 km² gained in the west
+   (386,418 → 312,679 km²). Sources: Wikipedia "Partitions of Poland" (table), "1945 territorial changes of Poland"; World Bank
+   1948 survey PDF (389,800 → 312,700 km²); Leibniz GWZO. Geometry: NE present + borders traced by us from PD maps.
+Fallback 4th: Ottoman Empire 1683 → 1923 shrinkage (bigger tracing job).
 
 ## Not changed, and why
 - Fill opacity/style: the approved v9 look; only visual evidence. Candidate for an A/B.

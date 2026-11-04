@@ -84,13 +84,12 @@ class View:
     def __call__(s,lo,la): X,Y=CV.XY(lo,la); return ((X-s.Xc)/s.k+W/2,(Y-s.Yc)/s.k+H/2)
 # ------------------------------------------------------------------ elements
 EL=[]
-def pop_env(t,a,b,dur=0.32):
-    """(alpha, scale) for an element shown on [a,b]"""
-    if t<a or t>b+0.25: return 0,0
-    if a<=0.001: return (1 if t<=b else max(0,1-(t-b)/0.25)),1.0
-    u=(t-a)/dur
-    sc=1.0 if u>=1 else (0.55+0.53*ease(u/0.7) if u<0.7 else 1.08-0.08*ease((u-0.7)/0.3))
-    al=min(1,(t-a)/0.12)*(1 if t<=b else max(0,1-(t-b)/0.25)); return al,sc
+import sys as _sys; _sys.dont_write_bytecode=True; _sys.path.insert(0,'/workspace/next6/eng_test/ggt_template'); import anim as AN
+from anim import Person,Hero,Inset,FlipLabel,Connector,DoubleArrow,FacingPair,FillWipe,OutlineDraw,PathProp,CountUp,YearTicker,InvasionArrow,Flash,Carry
+_EP=json.load(open(HERE+'/episode.json')); AN.configure(_EP.get('anim',{}))
+def pop_env(t,a,b,dur=None):
+    """v3 envelope shared with ggt_template (anim.env): 0->110->100 % in 0.25 s, pop-out 0.18 s"""
+    al,sc,_=AN.env(t,a,b,dur); return al,sc
 def Label(text,anchor,a,b,size=70,col='white',rot=-4,dx=0,dy=0):
     EL.append(dict(kind='spr',spr=text_sprite(text,size,col,rot),anchor=anchor,a=a,b=b,dx=dx,dy=dy,txt=text))
 def Prop(name,anchor,a,b,w=300,rot=0,dx=0,dy=0,bob=True):
@@ -125,12 +124,12 @@ def thick(d,pts,col,w,outline=True):
     if outline: d.line(pts,fill=(20,20,30,200),width=w+6,joint='curve')
     d.line(pts,fill=col,width=w,joint='curve')
 def draw_el(fr,d,v,e,t):
-    al,sc=pop_env(t,e['a'],e['b'])
+    al,sc,dsc=AN.env(t,e['a'],e['b'])
     if al<=0: return
     if e['kind']=='spr':
         x,y=apos(v,e['anchor'],e['dx'],e['dy']); rot=0
         if e.get('bob'): y+=6*math.sin(2*math.pi*(t-e['a'])/2.4); rot=1.5*math.sin(2*math.pi*(t-e['a'])/3.1)
-        paste_spr(fr,e['spr'],x,y,al,sc,rot)
+        AN.paste(fr,e['spr'],x,y,al,sc*AN.breathe(t,e['a'])*AN.beat_gain(t),rot,dsc)
     elif e['kind']=='loop':
         x,y=apos(v,e['anchor'],0,0); frac=1 if e['a']<=0.001 else min(1,(t-e['a'])/0.55)
         c=tuple(e['col'])+(int(255*al),); thick(d,loop_pts(x,y,e['r'],frac),c,9)

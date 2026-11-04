@@ -139,5 +139,34 @@
     "https://history.state.gov/milestones/1866-1898/alaska-purchase"
    ]
   }
- ]
+ ],
+ "portraits": {
+  "William H. Seward": {
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Hon._William_H._Seward,_N.Y._Secretary_of_State_-_NARA_-_528448.jpg",
+   "file": "File:Hon. William H. Seward, N.Y. Secretary of State - NARA - 528448.jpg",
+   "date": "between circa 1860 and circa 1865date QS",
+   "artist": "Mathew Benjamin Brady",
+   "pd_basis": "US federal government work (NARA) / photo c.1860-65, author Mathew Brady d.1896: PD (pre-1929)",
+   "use": "greyscale cut-out made by us (portraits/cutout.py)"
+  },
+  "Alexander II": {
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Alexander_II_of_Russia_photo.jpg",
+   "file": "File:Alexander II of Russia photo.jpg",
+   "date": "circa 18 May 1874date QS:P571,+1874-05-1",
+   "artist": "Attributed to W. &amp; D. Downey",
+   "pd_basis": "photo c.1874, attributed to W. & D. Downey (William Downey d.1915): PD by age (pre-1929, author +70)",
+   "use": "greyscale cut-out made by us (portraits/cutout.py)"
+  },
+  "Eduard de Stoeckl": {
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Eduard_de_Stoeckl.jpg",
+   "file": "File:Eduard de Stoeckl.jpg",
+   "date": "between 1855 and 1865date QS:P,+1850-00-",
+   "artist": "Mathew Benjamin Brady",
+   "pd_basis": "photo 1855-65 by Mathew Brady (d.1896): PD (pre-1929)",
+   "use": "greyscale cut-out made by us (portraits/cutout.py)"
+  }
+ }
 }
