@@ -137,23 +137,19 @@ def prop_sprite(name,w,rot=0):
     wl=Image.new('RGBA',o.size,(255,255,255,0)); wl.putalpha(ring); o.alpha_composite(wl)
     o.alpha_composite(p,(pad,pad)); return o
 def badge_sprite(name,d=96):
-    f=Image.open(f"{G['PR']}/{name}").convert('RGB'); s=min(f.size); f=f.crop(((f.width-s)//2,(f.height-s)//2,(f.width+s)//2,(f.height+s)//2))
-    o=Image.new('RGBA',(d+40,d+40)); sh=Image.new('L',(d+40,d+40)); ImageDraw.Draw(sh).ellipse([24,28,d+28,d+32],fill=140); o.putalpha(sh.filter(ImageFilter.GaussianBlur(6)))
-    ring=Image.new('RGBA',(d+40,d+40)); ImageDraw.Draw(ring).ellipse([14,14,d+26,d+26],fill=(255,255,255,255)); o.alpha_composite(ring)
-    dd=d-4; m=Image.new('L',(dd*4,dd*4)); ImageDraw.Draw(m).ellipse([0,0,dd*4-1,dd*4-1],fill=255)
-    fl=f.resize((dd,dd),Image.LANCZOS).convert('RGBA'); fl.putalpha(m.resize((dd,dd),Image.LANCZOS)); o.alpha_composite(fl,(22,22)); return o
+    return AN.premium_medallion(Image.open(f"{G['PR']}/{name}"),d)   # t911u: layered 3D-shaded medallion (unified spec ICON_QUALITY)
 # ------------------------------------------------------------------ camera
 def ease(u): u=min(1,max(0,u)); return u*u*u*(u*(6*u-15)+10)
 CAM=[]; HOLD=set()
+import director as DR; Focus=DR.Focus   # t916u: scenes declare what a beat is about (anchor + km extent); the director derives the camera
 # COPY (MOTION.md / GGT medians): holds must read as moving under the optical-flow bar (zoom>1%/s or pan>0.02 H/s).
 # rate 0.10 ≈ 10 %/s zoom on a hold (GGT zoom median 11.85 %/s); pan_frac adds a micro follow-pan so pan is not ~0.
-DRIFT=dict(rate=0.10,cap=0.30,min_dt=0.50,sign=-1,pan_frac=0.0)
+DRIFT=dict(rate=0.01,cap=0.06,min_dt=0.50,sign=-1,pan_frac=0.0)   # GGT destination hold: w_start/w_end <= 1.12 (master analysis Dim A); lesson ah gate 1.22
 def _ref_th():
-    """thresholds written by refmeasure.py (medians of the GGT refs); fallback = MOTION.md 2026-11-05 values"""
-    try: return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'refs_metrics.json'))).get('thresholds') or {}
-    except Exception: return {}
+    """thresholds written by refmeasure.py: per-type when episode.json declares a type with >= 3 refs, else the GGT medians"""
+    return AN.ref_thresholds()
 _TH=_ref_th()
-CAM_STILL_LIM=float(_TH.get('cam_still_max_s',3.5))   # GGT median longest_no_camera_s
+CAM_STILL_LIM=float(_TH.get('cam_still_max_s',3.5))   # per-type (or GGT) median longest_no_camera_s
 GFX_STILL_LIM=float(_TH.get('gfx_still_max_s',3.5))   # GGT median longest_no_graphic_s
 AN.CFG.update(entrance_per_10s=float(_TH.get('entrance_min_per_10s',2.5)),snap_tol=_TH.get('sync_tol_ms',80)/1000,snap_lead=_TH.get('snap_lead_ms',40)/1000)
 def apply_drift():
@@ -162,7 +158,7 @@ def apply_drift():
     for i in range(1,len(CAM)):
         a,b=orig[i-1],orig[i]; dt=b[0]-a[0]
         if dt>=DRIFT['min_dt'] and abs(a[1]-b[1])<1e-6 and abs(a[2]-b[2])<1e-6 and abs(a[3]-b[3])<1e-6:
-            rate=DRIFT['rate']*(0.35 if a[3]<2.0 else 1.0)  # close-ups: gentle so city labels don't CUT
+            rate=DRIFT['rate']   # round 2: same calm breathing everywhere (<= cap)
             z=1-DRIFT['sign']*min(DRIFT['cap'],rate*dt)
             dlon=DRIFT['pan_frac']*a[3]*DRIFT['sign']*((-1)**i)
             dlat=DRIFT['pan_frac']*a[3]*0.35*((-1)**(i+1))
@@ -197,6 +193,7 @@ def ensure_cam_motion(total=None):
         CAM.append(k)
     CAM.sort(key=lambda k:k[0])
 def hook_flyin(hv,settle=1.0,k=1.7,cover_after=0.15):
+    raise SystemExit('HAND_CAM: hook_flyin is retired (t916u) -- the director flies in onto the L01 anchors; declare Focus() instead')
     """first second: fly in from a wider view onto the hero framing; cover frame = hero once settled"""
     CAM[:]=[c for c in CAM if c[0]>0.001]; CAM.extend([(0,hv[0],hv[1],hv[2]*k),(settle,*hv)]); G['COVER_T']=round(settle+cover_after,2)
 def ppd_lat(la): return WPX/360/math.cos(math.radians(la))
@@ -211,8 +208,10 @@ def cam_at(t):
             return lo,la,hd
     k=CAM[-1]; return k[1],k[2],k[3]
 class View:
+    NOCLAMP=False
     def __init__(s,t):
         s.lon,s.lat,s.hd=cam_at(t); s.k=s.hd*ppd_lat(s.lat)/H; s.Xc,s.Yc=XY(s.lon,s.lat)
+        if View.NOCLAMP: return   # director framing fit (t916u): unclamped projection
         L0=G['LAYERS'][0]; s.k=min(s.k,L0['w']/L0['f']/W*0.999,L0['h']/L0['f']/H*0.999); hw,hh=W/2*s.k,H/2*s.k
         s.Xc=min(max(s.Xc,L0['x0']+hw),L0['x0']+L0['w']/L0['f']-hw); s.Yc=min(max(s.Yc,L0['y0']+hh),L0['y0']+L0['h']/L0['f']-hh)
     def box(s): return (s.Xc-W/2*s.k,s.Yc-H/2*s.k,s.Xc+W/2*s.k,s.Yc+H/2*s.k)
@@ -269,11 +268,15 @@ def draw_el(fr,d,v,e,t):
     k=e['kind']
     if k=='spr':
         x,y=AN.lead(fr,v,e,t,al,e['spr'].height*0.3) if e.get('label') else apos(v,e['anchor'],e['dx'],e['dy']); rot=0
+        x,y=AN.pin_safe(x,y,e,sc)   # round 2: screen-safe pin during fast moves
         if e.get('bob'): y+=6*math.sin(2*math.pi*(t-e['a'])/2.4); rot=1.5*math.sin(2*math.pi*(t-e['a'])/3.1)
+        elif not e.get('label'): y+=AN.live_float(t,e['a']); rot=2.0*math.sin(2*math.pi*(t-e['a'])/2.9)   # round 2: icons/flags float + sway (lesson al)
         sc*=AN.breathe(t,e['a'])*AN.beat_gain(t)
-        AN.paste(fr,e['spr'],x,y,al,sc,rot,dsc)
+        AN.paste(fr,AN.gloss_sweep(e['spr'],t,e['a']) if e.get('skind')=='badge' else e['spr'],x,y,al,sc,rot,dsc)   # t911u/lesson al: gloss sweeps badges
     elif k=='loop':
-        x,y=apos(v,e['anchor'],0,0); frac=1 if e['a']<=0.001 else min(1,(t-e['a'])/0.55); thick(d,loop_pts(x,y,e['r'],frac),tuple(e['col'])+(int(255*al),),9)
+        x,y=apos(v,e['anchor'],0,0); frac=1 if e['a']<=0.001 else min(1,(t-e['a'])/0.55)
+        rr=e['r']*(AN.live_ring_r(t,e['a']) if frac>=1 else 1); P=loop_pts(x,y,rr,frac); thick(d,P,tuple(e['col'])+(int(255*al),),9)
+        if frac>=1: AN.live_glint(d,P,t,e['a']+0.55,al,9)   # round 2: rotating highlight (lesson al)
     elif k=='dot':
         x,y=apos(v,e['anchor'],0,0); r=e['r']*sc; d.ellipse([x-r,y-r,x+r,y+r],fill=tuple(e['col'])+(int(255*al),),outline=(255,255,255,int(255*al)),width=4)
     elif k=='arrow':
@@ -284,6 +287,7 @@ def draw_el(fr,d,v,e,t):
         if frac>=1:
             q=pts[-4]; ang=math.atan2(p1[1]-q[1],p1[0]-q[0])
             for s2 in (2.55,-2.55): thick(d,[p1,(p1[0]+34*math.cos(ang+s2),p1[1]+34*math.sin(ang+s2))],c,7)
+            AN.live_glint(d,pts,t,e['a']+e['dur'],al,7,closed=False)   # round 2: pulse travels along the arrow (lesson al)
     elif k=='shape':
         lo,la=e['anchor'][1],e['anchor'][2]; cx,cy=v(lo,la); pk=v.pxkm(la)*sc
         if e.get('drop'):   # real-size 'drop it on' beat: shape falls in from above and lands with a squash (GGT copy + bounce)
@@ -291,6 +295,7 @@ def draw_el(fr,d,v,e,t):
         ov=Image.new('RGBA',(W,H)); od=ImageDraw.Draw(ov)
         for r in e['rk']:
             pts=[(cx+x*pk,cy-y*pk) for x,y in r]; od.polygon(pts,fill=tuple(e['col'])+(int(e['alpha']*al),)); od.line(pts+[pts[0]],fill=(255,255,255,int(255*al)),width=5)
+            if t>e['a']+(e.get('drop') or 0)+0.35: AN.live_glint(od,pts[::max(1,len(pts)//120)],t,e['a'],al,6)   # round 2: highlighter sweeps the outline (lesson al)
         fr.alpha_composite(ov)
     elif k=='geopoly':
         ov=Image.new('RGBA',(W,H)); od=ImageDraw.Draw(ov)
@@ -348,7 +353,7 @@ def bboxes(t):
     for e in EL:
         al,sc=pop_env(t,e['a'],e['b'])
         if al<0.6 or e['kind']!='spr' or t>e['b']: continue   # exiting (pop-out) elements don't count
-        x,y=apos(v,e['anchor'],e['dx'],e['dy']); s=e['spr']; bb=s.getchannel('A').point(lambda q:255 if q>90 else 0).getbbox()
+        x,y=AN.pin_safe(*apos(v,e['anchor'],e['dx'],e['dy']),e,sc); s=e['spr']; bb=s.getchannel('A').point(lambda q:255 if q>90 else 0).getbbox()
         w,h=(bb[2]-bb[0])*sc,(bb[3]-bb[1])*sc; cx=x-s.width*sc/2+(bb[0]+bb[2])/2*sc; cy=y-s.height*sc/2+(bb[1]+bb[3])/2*sc
         out.append((e['txt'],(cx-w/2,cy-h/2,cx+w/2,cy+h/2)))
     for a,b,txt,spr in CAPS:
@@ -380,14 +385,15 @@ def check(ignore=()):
                 ix=max(0,min(b1[2],b2[2])-max(b1[0],b2[0])); iy=max(0,min(b1[3],b2[3])-max(b1[1],b2[1]))
                 if ix*iy>0.04*min((b1[2]-b1[0])*(b1[3]-b1[1]),(b2[2]-b2[0])*(b2[3]-b2[1])): bad.append((round(t,2),'OVERLAP',n1,n2))
     # STATIC (MOTION.md / t899u): OF-aligned. Camera still >3.5 s, or no-graphic still >3.5 s = blocking.
-    pops=sorted([e['a'] for e in EL if e['a']>0]+AN.starts()); last_cam=0.0; last_gfx=0.0; prev=cam_at(0)
+    _GL=AN.cam_segments(View,G['TOTAL'])[0]; GFX_LIM_=float(_TH.get('hold_no_entrance_max_s') or _TH.get('gfx_still_max_s') or 3.0)
+    pops=sorted([e['a'] for e in EL if e['a']>0]+AN.real_starts()); last_cam=0.0; last_gfx=0.0; prev=cam_at(0)
     for i in range(1,int(G['TOTAL']*4)):
         t=i/4; c=cam_at(t); mv=_of_moving(prev,(c[0],c[1],c[2]),0.25); prev=c
         hit=any(t-0.25<p<=t for p in pops)
         if mv: last_cam=t
-        if mv or hit: last_gfx=t
-        if t-last_cam>CAM_STILL_LIM: bad.append((round(last_cam,2),'STATIC',f'cam {t-last_cam:.1f}s','')); last_cam=t
-        if t-last_gfx>GFX_STILL_LIM: bad.append((round(last_gfx,2),'STATIC',f'gfx {t-last_gfx:.1f}s','')); last_gfx=t
+        if hit or any(_ga<=t<=_gb for _ga,_gb in _GL): last_gfx=t   # unified spec: a hold resets only on an entrance or a GLIDE (like the ref hold_no_entrance_s)
+        # round 2 (t899u reconciled with lesson ah): a still camera during a hold is allowed; STATIC gfx + LIVING + BEAT_SYNC carry the motion
+        if t-last_gfx>GFX_LIM_: bad.append((round(last_gfx,2),'HOLD_EMPTY',f'hold with no entrance {t-last_gfx:.1f}s > {GFX_LIM_:.2f}s from {last_gfx:.2f}s','')); last_gfx=t
     res=[]
     for b in bad:
         if b[1:] not in seen: seen.add(b[1:]); res.append(b)
@@ -399,8 +405,14 @@ def check(ignore=()):
     res+=AN.text_rules_check(EL,G['TL'],G['TOTAL'],View)   # t892u LEADER/LDOT/LDIST, t893u DWELL/CHURN
     res+=AN.region_mark_check(EL,G['TL'],G['LINES'],G['WORDS'],G.get('EP') or {})   # t899u REGION_MARK
     res+=AN.beat_sync_check(EL,word_times(),G['TOTAL'])   # t900u BEAT_SYNC
+    res+=AN.icon_quality_check(EL)   # t911u ICON_QUALITY
+    res+=AN.glide_speed_check(View,G['TOTAL'],_TH)   # unified spec SPEED: glides only
+    json.dump(dict(speed=AN.SPEED_STATS,grammar=getattr(AN,'GRAM_STATS',None),follow_n=getattr(AN,'FOLLOW_N',None)),open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])),'speed_sim.json'),'w'),indent=1)
+    res+=AN.camera_grammar_check(View,G['TOTAL'],EL)   # ported lessons ah/ai/ak: HOLD_ZOOM, WIDE_CLIP, GLIDE
+    res+=AN.living_motion_check(View,EL,draw_el,G['TOTAL'])   # ported lesson al: LIVING
     rb,rbad=AN.rubric(EL,G['TL'],_cam_moves,_prop_family); res+=rbad; print('RUBRIC '+json.dumps(rb))
     for w in dw: print('WARN',w)
+    res+=[tuple(x) for x in G.get('SOLVER',[])]   # t916u: SOLVER (unresolved) / HAND_CAM are blocking
     return res+dc
 def sfx_events(named=None):
     ev=[]
@@ -459,12 +471,32 @@ def schedule_beats():
 def main(named=None,check_ignore=()):
     AN.snap_to_words(EL,word_times(),lead=0.04)   # t900u/t901u: snap first so dwell/declutter see final times
     AN.snap_to_words(AN.A,word_times(),lead=0.04)
+    _snapEL=list(EL); _snapA=list(AN.A); _snapT=[(e,e['a'],e.get('b')) for e in EL+AN.A]   # t916u: declutter re-runs with the solved camera
     G['DECLUTTER']=AN.auto_declutter(EL,G['TL'],G['TOTAL'])   # t875u: <=3 labels, <=1 big number, no stale/duplicate labels or badges
-    CAM.sort(key=lambda k:k[0]); apply_drift(); ensure_cam_motion(G['TOTAL']); schedule_beats(); cmd=sys.argv[1] if len(sys.argv)>1 else 'info'
+    # t916u: the camera is derived by ggt_template/director.py (framing per line from the scene's anchors, hook fly-in, auto mid-glides
+    # in long holds, resolver loop over check()); scenes declare beats + anchors only (HAND_CAM blocks hand-placed keys)
+    def _finalize():
+        EL[:]=_snapEL; AN.A[:]=_snapA
+        for e,a_,b_ in _snapT: e['a']=a_; e['b']=b_
+        CAM.sort(key=lambda k:k[0]); G['DECLUTTER']=AN.auto_declutter(EL,G['TL'],G['TOTAL'])   # dwell guard now sees the real frame
+        CAM.sort(key=lambda k:k[0]); AN.FOLLOW_N=AN.follow_heads(CAM,HOLD,cam_at,EL,AN.A,G['TOTAL'],View)   # round 2 follow-pan on route/arrow heads
+        apply_drift(); schedule_beats()   # lesson ah / GGT hold grammar: steady holds, calm 1 %/s breathing
+    import director as DR
+    _files=[os.path.join(G['HERE'],f) for f in ('scenes.py','lines.json','tts/words.json','episode.json')]+[os.path.join(os.path.dirname(os.path.abspath(__file__)),f) for f in ('engine.py','anim.py','refs_metrics.json')]
+    G['CAMSOLVE']=DR.run(CAM,HOLD,View,G['TL'],[(wt(k,i),tok) for k in G['LINES'] for i,tok in enumerate(G['LINES'][k].split())],G['TOTAL'],EL,AN.A,
+        lambda: check(check_ignore),_finalize,ignore=check_ignore,bar=GFX_STILL_LIM,here=G['HERE'],G=G,files=_files,beats=AN.BEATS,bboxes=bboxes)
+    cmd=sys.argv[1] if len(sys.argv)>1 else 'info'
     if cmd=='info': print('TOTAL',G['TOTAL'],'NF',G['NF']); print(json.dumps({k:[round(a,2),round(b,2)] for k,(a,b) in G['TL'].items()}))
     elif cmd=='check':
         for b in check(check_ignore): print(b)
         print('checked')
+    elif cmd=='cam':   # debug: camera state + View box at the given times
+        for x in sys.argv[2:]:
+            v=View(float(x)); print(x,[round(q,3) for q in cam_at(float(x))],'k=%.4f'%v.k,'valley->',[round(q) for q in v(31.0,28.2)])
+    elif cmd=='starts':   # debug: entrances after snap/declutter in [t0,t1]
+        t0,t1=float(sys.argv[2]),float(sys.argv[3])
+        for e in sorted(EL+AN.A,key=lambda e:e['a']):
+            if t0<=e['a']<=t1: print(round(e['a'],2),round(e.get('b',0),2),e['kind'],str(e.get('txt',''))[:30])
     elif cmd=='pre': sheet(f"{G['WK']}/{sys.argv[2]}",[float(x) for x in sys.argv[3:]])
     elif cmd=='render': render_all(int(sys.argv[2]) if len(sys.argv)>2 else 3,named)
     elif cmd=='summary': json.dump(dict(type=G.get('TYPE'),beats=len(AN.BEATS),anim_elements=len(AN.A),total=G['TOTAL'],nf=G['NF'],fps=FPS,lines={k:[round(a,3),round(b,3)] for k,(a,b) in G['TL'].items()},cover_t=G.get('COVER_T',0.0)),open(f"{G['WK']}/scene_info.json",'w'),indent=1)

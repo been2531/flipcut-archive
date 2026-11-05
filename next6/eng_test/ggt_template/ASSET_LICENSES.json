@@ -1,6 +1,6 @@
 {
  "about": "GlobeFlip GGT asset licence manifest. ggt_build.py validate FAILS if any file the episode uses (props/, portraits/, absolute asset paths in scenes/render/canvas/engine/anim, maps3 layers) is missing here, has a different sha1, or is not commercial_ok; and if a credit_required attribution is missing from meta.json descriptions.",
- "updated": "2026-11-04 KST",
+ "updated": "2026-11-05 KST",
  "files": [
   {
    "id": "basemap_bm12000",
@@ -79,7 +79,9 @@
    "credit_required": false,
    "commercial_ok": true,
    "sha1": "65e1a3d4c9e131b9cdf704d8752410af02fc0d9f",
-   "style_family": "glossy3d-v1"
+   "style_family": "glossy3d-v1",
+   "icon_quality": "premium",
+   "icon_review": "2026-11-05 KST: layered 3D-shaded render, soft shadows + gloss, top-left key light (t911u bar)"
   },
   {
    "id": "alaska-purchase:prop:raw_cannon.jpg",
@@ -91,7 +93,9 @@
    "credit_required": false,
    "commercial_ok": true,
    "sha1": "78a59d30482557e7753f9f846478b87bbd510bb0",
-   "style_family": "glossy3d-v1"
+   "style_family": "glossy3d-v1",
+   "icon_quality": "premium",
+   "icon_review": "2026-11-05 KST: layered 3D-shaded render, soft shadows + gloss, top-left key light (t911u bar)"
   },
   {
    "id": "alaska-purchase:prop:raw_goldpan.jpg",
@@ -103,7 +107,9 @@
    "credit_required": false,
    "commercial_ok": true,
    "sha1": "48957631b2be1d878a4778836b3043f681b59fb6",
-   "style_family": "glossy3d-v1"
+   "style_family": "glossy3d-v1",
+   "icon_quality": "premium",
+   "icon_review": "2026-11-05 KST: layered 3D-shaded render, soft shadows + gloss, top-left key light (t911u bar)"
   },
   {
    "id": "alaska-purchase:prop:raw_icebox.jpg",
@@ -115,7 +121,9 @@
    "credit_required": false,
    "commercial_ok": true,
    "sha1": "8a5814a4df7a57f4d788e4254551868a168691d3",
-   "style_family": "glossy3d-v1"
+   "style_family": "glossy3d-v1",
+   "icon_quality": "premium",
+   "icon_review": "2026-11-05 KST: layered 3D-shaded render, soft shadows + gloss, top-left key light (t911u bar)"
   },
   {
    "id": "alaska-purchase:prop:raw_oil.jpg",
@@ -127,7 +135,9 @@
    "credit_required": false,
    "commercial_ok": true,
    "sha1": "0ad617327a510fc8d203370856dc6785230eb0ac",
-   "style_family": "glossy3d-v1"
+   "style_family": "glossy3d-v1",
+   "icon_quality": "premium",
+   "icon_review": "2026-11-05 KST: layered 3D-shaded render, soft shadows + gloss, top-left key light (t911u bar)"
   },
   {
    "id": "alaska-purchase:prop:raw_scroll.jpg",
@@ -139,7 +149,9 @@
    "credit_required": false,
    "commercial_ok": true,
    "sha1": "cc8f458efed5ece9df808ef14d79927792076142",
-   "style_family": "glossy3d-v1"
+   "style_family": "glossy3d-v1",
+   "icon_quality": "premium",
+   "icon_review": "2026-11-05 KST: layered 3D-shaded render, soft shadows + gloss, top-left key light (t911u bar)"
   },
   {
    "id": "alaska-purchase:flag:russia_flag.png",
@@ -152,7 +164,9 @@
    "credit_required": false,
    "commercial_ok": true,
    "notes": "official insignia: no implied endorsement by the state/organisation; replaced 2026-11-04 (old archival flags had unverified licence)",
-   "sha1": "c66582ba3d3a5209e9ce6e912c46be11e7244814"
+   "sha1": "c66582ba3d3a5209e9ce6e912c46be11e7244814",
+   "icon_quality": "premium_medallion",
+   "icon_review": "flat licence-clean flag source; only ever rendered through anim.premium_medallion (bevel rim, cloth shading, gloss, inner + drop shadow)"
   },
   {
    "id": "alaska-purchase:flag:uk_flag.png",
@@ -165,7 +179,9 @@
    "credit_required": false,
    "commercial_ok": true,
    "notes": "official insignia: no implied endorsement by the state/organisation; replaced 2026-11-04 (old archival flags had unverified licence)",
-   "sha1": "41ef473070a10847e9c46c333b0d400441de2ac9"
+   "sha1": "41ef473070a10847e9c46c333b0d400441de2ac9",
+   "icon_quality": "premium_medallion",
+   "icon_review": "flat licence-clean flag source; only ever rendered through anim.premium_medallion (bevel rim, cloth shading, gloss, inner + drop shadow)"
   },
   {
    "id": "alaska-purchase:flag:usa_flag.png",
@@ -178,7 +194,9 @@
    "credit_required": false,
    "commercial_ok": true,
    "notes": "official insignia: no implied endorsement by the state/organisation; replaced 2026-11-04 (old archival flags had unverified licence)",
-   "sha1": "4b4b1d4e6426b86d7d11b34ec4a513eb67c35240"
+   "sha1": "4b4b1d4e6426b86d7d11b34ec4a513eb67c35240",
+   "icon_quality": "premium_medallion",
+   "icon_review": "flat licence-clean flag source; only ever rendered through anim.premium_medallion (bevel rim, cloth shading, gloss, inner + drop shadow)"
   },
   {
    "id": "egypt-nile-ribbon:flag:belgium_flag.png",
@@ -191,7 +209,9 @@
    "credit_required": false,
    "commercial_ok": true,
    "notes": "official insignia: no implied endorsement by the state/organisation; replaced 2026-11-04 (old archival flags had unverified licence)",
-   "sha1": "4b1a86e4410c59c8b825f616ce2d3d1c58f9252d"
+   "sha1": "4b1a86e4410c59c8b825f616ce2d3d1c58f9252d",
+   "icon_quality": "premium_medallion",
+   "icon_review": "flat licence-clean flag source; only ever rendered through anim.premium_medallion (bevel rim, cloth shading, gloss, inner + drop shadow)"
   },
   {
    "id": "egypt-nile-ribbon:flag:egypt_flag.png",
@@ -204,7 +224,9 @@
    "credit_required": false,
    "commercial_ok": true,
    "notes": "official insignia: no implied endorsement by the state/organisation; replaced 2026-11-04 (old archival flags had unverified licence)",
-   "sha1": "659cd3fe4556ad60e29076a9b7010237b1a626cf"
+   "sha1": "659cd3fe4556ad60e29076a9b7010237b1a626cf",
+   "icon_quality": "premium_medallion",
+   "icon_review": "flat licence-clean flag source; only ever rendered through anim.premium_medallion (bevel rim, cloth shading, gloss, inner + drop shadow)"
   },
   {
    "id": "egypt-nile-ribbon:prop:raw_pyr.jpg",
@@ -216,7 +238,9 @@
    "credit_required": false,
    "commercial_ok": true,
    "sha1": "7f0539ef6b475b0e49d7a861f8a1674679a242d4",
-   "style_family": "glossy3d-v1"
+   "style_family": "glossy3d-v1",
+   "icon_quality": "premium",
+   "icon_review": "2026-11-05 KST: layered 3D-shaded render, soft shadows + gloss, top-left key light (t911u bar)"
   },
   {
    "id": "egypt-nile-ribbon:prop:raw_sun.jpg",
@@ -229,7 +253,9 @@
    "commercial_ok": true,
    "sha1": "8e9d448e3e8a9bb338cf9ae123618697ae2297ff",
    "style_family": "retired",
-   "notes": "t884u: retired (amateur look: flat sun on a cracked tile); DESERT beat uses the clean label only"
+   "notes": "t884u: retired (amateur look: flat sun on a cracked tile); DESERT beat uses the clean label only",
+   "icon_quality": "retired",
+   "icon_review": "t884u owner ruling: amateur sun-on-tile icon retired; never on the premium whitelist"
   },
   {
    "id": "egypt-nile-ribbon:prop:raw_wheat.jpg",
@@ -241,7 +267,9 @@
    "credit_required": false,
    "commercial_ok": true,
    "sha1": "a8bcf25ab30c0b88881b84cbd194b97adc525991",
-   "style_family": "glossy3d-v1"
+   "style_family": "glossy3d-v1",
+   "icon_quality": "premium",
+   "icon_review": "2026-11-05 KST: layered 3D-shaded render, soft shadows + gloss, top-left key light (t911u bar)"
   },
   {
    "id": "spain-africa-cities:flag:eu_flag.png",
@@ -254,7 +282,9 @@
    "credit_required": false,
    "commercial_ok": true,
    "notes": "official insignia: no implied endorsement by the state/organisation; replaced 2026-11-04 (old archival flags had unverified licence)",
-   "sha1": "b00ddd2b4e0d48ddbbb2184e90c6a03cdcdcb313"
+   "sha1": "b00ddd2b4e0d48ddbbb2184e90c6a03cdcdcb313",
+   "icon_quality": "premium_medallion",
+   "icon_review": "flat licence-clean flag source; only ever rendered through anim.premium_medallion (bevel rim, cloth shading, gloss, inner + drop shadow)"
   },
   {
    "id": "spain-africa-cities:flag:morocco_flag.png",
@@ -267,7 +297,9 @@
    "credit_required": false,
    "commercial_ok": true,
    "notes": "official insignia: no implied endorsement by the state/organisation; replaced 2026-11-04 (old archival flags had unverified licence)",
-   "sha1": "1798a3fe70b1fb4e9c9b12562218870199567b30"
+   "sha1": "1798a3fe70b1fb4e9c9b12562218870199567b30",
+   "icon_quality": "premium_medallion",
+   "icon_review": "flat licence-clean flag source; only ever rendered through anim.premium_medallion (bevel rim, cloth shading, gloss, inner + drop shadow)"
   },
   {
    "id": "spain-africa-cities:flag:portugal_flag.png",
@@ -280,7 +312,9 @@
    "credit_required": false,
    "commercial_ok": true,
    "notes": "official insignia: no implied endorsement by the state/organisation; replaced 2026-11-04 (old archival flags had unverified licence)",
-   "sha1": "076aab500f8fc131f1a3dc16442c021dfcb7caa3"
+   "sha1": "076aab500f8fc131f1a3dc16442c021dfcb7caa3",
+   "icon_quality": "premium_medallion",
+   "icon_review": "flat licence-clean flag source; only ever rendered through anim.premium_medallion (bevel rim, cloth shading, gloss, inner + drop shadow)"
   },
   {
    "id": "spain-africa-cities:prop:raw_castle.jpg",
@@ -292,7 +326,9 @@
    "credit_required": false,
    "commercial_ok": true,
    "sha1": "262e18e46e9ebd4a8b9829b53ccba2e6299122ce",
-   "style_family": "glossy3d-v1"
+   "style_family": "glossy3d-v1",
+   "icon_quality": "premium",
+   "icon_review": "2026-11-05 KST: layered 3D-shaded render, soft shadows + gloss, top-left key light (t911u bar)"
   },
   {
    "id": "spain-africa-cities:prop:raw_fence.jpg",
@@ -304,7 +340,9 @@
    "credit_required": false,
    "commercial_ok": true,
    "sha1": "83e6a0b0b2042562a1f11f49de0a5d27285b7ba7",
-   "style_family": "glossy3d-v1"
+   "style_family": "glossy3d-v1",
+   "icon_quality": "premium",
+   "icon_review": "2026-11-05 KST: layered 3D-shaded render, soft shadows + gloss, top-left key light (t911u bar)"
   },
   {
    "id": "spain-africa-cities:prop:raw_taxi.jpg",
@@ -316,7 +354,9 @@
    "credit_required": false,
    "commercial_ok": true,
    "sha1": "4eedd861094c5bf0430c7174685307f5529b0ec8",
-   "style_family": "glossy3d-v1"
+   "style_family": "glossy3d-v1",
+   "icon_quality": "premium",
+   "icon_review": "2026-11-05 KST: layered 3D-shaded render, soft shadows + gloss, top-left key light (t911u bar)"
   },
   {
    "id": "spain-africa-cities:flag:spain_flag.png",
@@ -329,7 +369,9 @@
    "credit_required": false,
    "commercial_ok": true,
    "notes": "official insignia: no implied endorsement by the state/organisation; replaced 2026-11-04 (old archival flags had unverified licence)",
-   "sha1": "181b0c95d5c86433aff70e96b82bcce8863adbca"
+   "sha1": "181b0c95d5c86433aff70e96b82bcce8863adbca",
+   "icon_quality": "premium_medallion",
+   "icon_review": "flat licence-clean flag source; only ever rendered through anim.premium_medallion (bevel rim, cloth shading, gloss, inner + drop shadow)"
   },
   {
    "id": "alaska-purchase:portrait:seward_src.jpg",
@@ -408,6 +450,20 @@
    "commercial_ok": true,
    "notes": "greyscale cut-out made by us (portraits/cutout.py)",
    "sha1": "9c513ea7d21ee9a56b1ee27bf2903e5bb6af8a2d"
+  },
+  {
+   "id": "prop_egypt_raw_ship",
+   "path": "/workspace/next6/eng_test/country/egypt-nile-ribbon/ggt/props/raw_ship.jpg",
+   "kind": "prop",
+   "source_url": "in-house",
+   "license": "Own generated asset (GlobeFlip)",
+   "attribution": "none",
+   "credit_required": false,
+   "commercial_ok": true,
+   "notes": "in-house: generated 2026-11-05 KST with Grok Bot GenerateImage on green screen (no reference assets), chroma-keyed by engine.py; replaces the primitive ship icon (t911u)",
+   "sha1": "5347dc3e1f6f77f4595593724929cd92b3a47f69",
+   "icon_quality": "premium",
+   "icon_review": "2026-11-05 KST: layered 3D-shaded render, soft shadows + gloss, top-left key light (t911u bar)"
   }
  ],
  "basemap_sources": {
@@ -444,7 +500,7 @@
    "code_url": "https://github.com/supertone-inc/supertonic",
    "code_license": "MIT",
    "model_url": "https://huggingface.co/Supertone/supertonic-3",
-   "model_license": "OpenRAIL-M (BigScience OpenRAIL-M style); outputs: licensor claims no rights (§6)",
+   "model_license": "OpenRAIL-M (BigScience OpenRAIL-M style); outputs: licensor claims no rights (\u00a76)",
    "commercial_ok": true,
    "credit_required": true,
    "credit_token": "AI voice",
@@ -475,5 +531,6 @@
    "commercial_ok": true,
    "credit_required": false
   }
- }
+ },
+ "icon_quality_rule": "t911u: ICON_QUALITY blocks any sprite not listed here with icon_quality premium|premium_medallion, any anim.icon_sprite primitive, any string route icon, and any emoji. See /workspace/research/ggt_refs/GGT_UNIFIED_SPEC.md section 6."
 }

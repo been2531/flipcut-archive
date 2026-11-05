@@ -48,6 +48,7 @@ Layers used: Egypt `ggt_bm_egypt` (bm), `egy9_s2`, `nile11_s2` (s2y16). Spain `g
 - **country/alaska-purchase/ggt/props/usa_flag.png** (flag) — sha1 `4b4b1d4e6426` — Source: https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States.svg — Licence: Public domain (Wikimedia Commons; restrictions: insignia) — Attribution: Courtesy: flags from Wikimedia Commons (public domain) — Commercial OK: yes — official insignia: no implied endorsement by the state/organisation; replaced 2026-11-04 (old archival flags had unverified licence)
 - **country/egypt-nile-ribbon/ggt/props/belgium_flag.png** (flag) — sha1 `4b1a86e4410c` — Source: https://commons.wikimedia.org/wiki/File:Flag_of_Belgium.svg — Licence: Public domain (Wikimedia Commons; restrictions: insignia) — Attribution: Courtesy: flags from Wikimedia Commons (public domain) — Commercial OK: yes — official insignia: no implied endorsement by the state/organisation; replaced 2026-11-04 (old archival flags had unverified licence)
 - **country/egypt-nile-ribbon/ggt/props/egypt_flag.png** (flag) — sha1 `659cd3fe4556` — Source: https://commons.wikimedia.org/wiki/File:Flag_of_Egypt.svg — Licence: Public domain (Wikimedia Commons; restrictions: insignia) — Attribution: Courtesy: flags from Wikimedia Commons (public domain) — Commercial OK: yes — official insignia: no implied endorsement by the state/organisation; replaced 2026-11-04 (old archival flags had unverified licence)
+- **country/egypt-nile-ribbon/ggt/props/raw_ship.jpg** (prop) — sha1 `5347dc3e1f6f` — Source: in-house: generated 2026-11-05 KST with Grok Bot GenerateImage on green screen (no reference assets), chroma-keyed by engine.py; replaces the primitive ship icon (t911u) — Licence: Own generated asset (GlobeFlip) — Attribution: none — Commercial OK: yes
 - **country/egypt-nile-ribbon/ggt/props/raw_pyr.jpg** (prop) — sha1 `7f0539ef6b47` — Source: in-house: regenerated 2026-11-04 KST (t884u icon audit) with Grok Bot GenerateImage on green screen, style refs = our own props only, chroma-keyed by engine.py — Licence: Own generated asset (GlobeFlip) — Attribution: none — Commercial OK: yes
 - **country/egypt-nile-ribbon/ggt/props/raw_sun.jpg** (prop, RETIRED t884u — not used) — sha1 `8e9d448e3e8a` — Source: in-house: generated 2026-11-04 KST with Grok Bot GenerateImage on green screen (no reference assets), chroma-keyed by engine.py — Licence: Own generated asset (GlobeFlip) — Attribution: none — Commercial OK: yes
 - **country/egypt-nile-ribbon/ggt/props/raw_wheat.jpg** (prop) — sha1 `a8bcf25ab30c` — Source: in-house: generated 2026-11-04 KST with Grok Bot GenerateImage on green screen (no reference assets), chroma-keyed by engine.py — Licence: Own generated asset (GlobeFlip) — Attribution: none — Commercial OK: yes
@@ -74,3 +75,17 @@ Layers used: Egypt `ggt_bm_egypt` (bm), `egy9_s2`, `nile11_s2` (s2y16). Spain `g
 
 
 Props carry `style_family` in ASSET_LICENSES.json (house style `glossy3d-v1`: glossy stylised 3D game-icon render, soft upper-left light, on green screen); the QC rubric icon_style score uses it (QC_RULES.md).
+
+## ICON_QUALITY (t911u, 2026-11-05 KST)
+
+Only premium assets may appear as icons. `ASSET_LICENSES.json` field `icon_quality`:
+- `premium`: the 13 `raw_*` props, which are layered and 3D-shaded with a soft contact shadow, subtle gloss and a top-left key light, plus a white die-cut keyline from `prop_sprite`.
+- `premium_medallion`: the 9 flag sources. They are flat by nature (licence-clean) and are only ever drawn through `anim.premium_medallion` (bevelled rim, cloth folds, edge vignette, inner shadow, gloss, 2-layer drop shadow).
+
+Blocking `ICON_QUALITY` (engine/Alaska check) rejects:
+- any sprite not on this whitelist
+- any `anim.icon_sprite` primitive
+- any string route icon (`PathProp('ship', ...)`)
+- any emoji
+
+The spec is at /workspace/research/ggt_refs/GGT_UNIFIED_SPEC.md, section 6.

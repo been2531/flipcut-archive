@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, ImageChops, 
 W,H=1080,1920
 FONT='/usr/share/fonts/truetype/sand-box/google/Archivo Black/ArchivoBlack-Regular.ttf'
 YEL=(255,214,0); RED=(225,35,40); WHITE=(255,255,255); INK=(18,18,24)
-CFG=dict(pop_dur=0.25,pop_peak=1.10,pop_from=0.0,out_dur=0.18,motion_blur=True,breathe=0.012,breathe_period=2.8,
+CFG=dict(pop_dur=0.16,pop_peak=1.10,pop_from=0.0,out_dur=0.18,motion_blur=True,breathe=0.012,breathe_period=2.8,
          parallax=0.06,beats=1.8,beat_gain=0.045,flash_dur=0.32,sfx=True,
          # COPY (MOTION.md): entrance floor = GGT median 2.5 / 10 s; keyword snap lead 40 ms (0-80 ms before word)
          entrance_per_10s=2.5, snap_lead=0.04, snap_tol=0.08)
@@ -65,8 +65,288 @@ def _find(txt,at=None):
     if at is None: return c[0]
     live=[e for e in c if e['a']-0.6<=at<=e['b']]
     return min(live or c,key=lambda e:abs(e['a']-at))
+# ---- round 2 (t907+): screen-safe pinning. Refs keep text inside the frame while the camera moves fast: a geo-anchored sprite
+# whose box would leave the safe zone (edge 40 px, top LAY.top, 77 px above the subtitle box, right action column) is pinned
+# to the zone edge instead of being cut / pushed over the subtitles. Same function for drawing and for every check bbox.
+PIN=dict(on=True,edge=44,cap_top=1365,capgap=80,ui_x=990,ui_y=880)
+_PB={}
+def _pin_box(spr):
+    k=id(spr)
+    if k not in _PB:
+        bb=spr.getchannel('A').point(lambda q:255 if q>90 else 0).getbbox() or (0,0,spr.width,spr.height)
+        _PB[k]=(bb, spr.width, spr.height)
+    return _PB[k]
+def pin_safe(x,y,e,sc=1.0):
+    """clamp the visible box of sprite element e (centre x,y, scale sc) into the safe zone; geo and on() anchors (screen anchors are placed by hand)"""
+    if not PIN['on'] or e.get('spr') is None or not isinstance(e.get('anchor'),(tuple,list)) or e['anchor'][0] not in ('geo','on'): return x,y
+    (b0,b1,b2,b3),sw,shh=_pin_box(e['spr']); sc=max(sc,1e-3)
+    l=x+(b0-sw/2)*sc; r=x+(b2-sw/2)*sc; tp=y+(b1-shh/2)*sc; bt=y+(b3-shh/2)*sc
+    dx=dy=0.0
+    if l<PIN['edge']: dx=PIN['edge']-l
+    elif r>W-PIN['edge']: dx=(W-PIN['edge'])-r
+    ymax=PIN['cap_top']-PIN['capgap']
+    if tp<LAY['top']: dy=LAY['top']-tp
+    elif bt>ymax: dy=ymax-bt
+    if r+dx>PIN['ui_x'] and bt+dy>PIN['ui_y']: dx=min(dx,PIN['ui_x']-r-2)
+    return x+dx,y+dy
+# ---- round 2: per-type reference thresholds + camera simulation that mirrors refmeasure's optical-flow numbers
+def ref_thresholds(ep_dir=None):
+    """refs_metrics.json thresholds; per-type (thresholds_by_type[episode.json type]) when the type has >= 3 refs."""
+    import json as _j, os as _o, sys as _s
+    try: D=_j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'refs_metrics.json')))
+    except Exception: return {}
+    th=dict(D.get('thresholds') or {}); th['type']='ggt'
+    ep_dir=ep_dir or _o.path.dirname(_o.path.abspath(_s.argv[0] or '.'))
+    try: ty=_j.load(open(_o.path.join(ep_dir,'episode.json'))).get('type')
+    except Exception: ty=None
+    if ty and ty in (D.get('thresholds_by_type') or {}): th=dict(D['thresholds_by_type'][ty]); th['type']=ty
+    return th
+def cam_sim(viewf,total,hz=6):
+    """per-sample camera speed exactly as refmeasure measures it on the video: zoom = log scale change (%/s);
+    pan = translation of the image origin (screen heights / s, includes the zoom-induced part, like estimateAffinePartial2D)."""
+    import numpy as _np
+    Z=[];P=[];M=[];T=[]; dt=1.0/hz; n=int(total*hz)
+    v0=viewf(0.0)
+    for i in range(1,n):
+        v1=viewf(i*dt)
+        X0=v0.Xc-W/2*v0.k; Y0=v0.Yc-H/2*v0.k
+        tx=(X0-v1.Xc)/v1.k+W/2; ty=(Y0-v1.Yc)/v1.k+H/2
+        z=math.log(max(1e-9,v0.k)/max(1e-9,v1.k))*hz*100; p=math.hypot(tx,ty)/H*hz
+        Z.append(abs(z)); P.append(p); M.append(abs(z)>1.0 or p>0.02); T.append(i*dt); v0=v1
+    best=0.0; st=None; at=0.0
+    for t_,m in zip(T,M):
+        if m: st=None
+        else:
+            st=t_ if st is None else st
+            if t_-st>best: best=t_-st; at=st
+    return dict(zoom_med=round(float(_np.median(Z)),2) if Z else 0, pan_med=round(float(_np.median(P)),4) if P else 0,
+                moving=round(float(_np.mean(M)),3) if M else 0, still=round(best,2), still_at=round(at,2), Z=Z, P=P, T=T)
+def glide_sim(viewf,total):
+    """unified spec: our camera measured exactly like refmeasure's GLIDE frames (zoom > 5 %/s or origin pan > 0.05 H/s, runs >= 0.3 s)."""
+    import numpy as _np
+    s=cam_sim(viewf,total); fast=[z>5.0 or p>0.05 for z,p in zip(s['Z'],s['P'])]; runs=[]; st=None
+    for t_,f in zip(s['T'],fast):
+        if f and st is None: st=t_
+        elif not f and st is not None: runs.append((st,t_)); st=None
+    if st is not None: runs.append((st,s['T'][-1]))
+    runs=[r for r in runs if r[1]-r[0]>=0.3]; ing=lambda t_:any(a<=t_<=b for a,b in runs)
+    GZ=[z for z,t_ in zip(s['Z'],s['T']) if ing(t_)]; GP=[p for p,t_ in zip(s['P'],s['T']) if ing(t_)]; HZ=[z for z,t_ in zip(s['Z'],s['T']) if not ing(t_)]
+    return dict(glide_zoom_med=round(float(_np.median(GZ)),2) if GZ else None,glide_pan_med=round(float(_np.median(GP)),4) if GP else None,
+                glide_n=len(runs),glide_dur_med=round(float(_np.median([b-a for a,b in runs])),2) if runs else None,
+                hold_zoom_med=round(float(_np.median(HZ)),2) if HZ else None,zoom_all=s['zoom_med'],pan_all=s['pan_med'],moving=s['moving'])
+def glide_speed_check(viewf,total,th):
+    """blocking SPEED (unified spec): GLIDE zoom / pan medians >= 0.6 x the per-type ref GLIDE medians. Holds are judged by HOLD_ZOOM, not speed."""
+    global SPEED_STATS
+    g=glide_sim(viewf,total); SPEED_STATS=g; bad=[]
+    if not g['glide_n']: return [(0.0,'SPEED','no glides at all','')]
+    if th.get('glide_zoom_min_pct_s') and g['glide_zoom_med']<th['glide_zoom_min_pct_s']: bad.append((0.0,'SPEED',f"glide zoom {g['glide_zoom_med']}%/s < {th['glide_zoom_min_pct_s']}",''))
+    if th.get('glide_pan_min_h_s') and g['glide_pan_med']<th['glide_pan_min_h_s']: bad.append((0.0,'SPEED',f"glide pan {g['glide_pan_med']} H/s < {th['glide_pan_min_h_s']}",''))
+    return bad
+def speed_check(viewf,total,th):
+    """blocking SPEED / STATIC_SIM (round 2): simulated zoom and pan medians >= 0.6 x per-type ref median; moving share >= gate"""
+    s=cam_sim(viewf,total); bad=[]
+    if th.get('zoom_min_pct_s') is not None and s['zoom_med']<th['zoom_min_pct_s']: bad.append((0.0,'SPEED',f"zoom median {s['zoom_med']}%/s < {th['zoom_min_pct_s']} ({th.get('type')})",''))
+    if th.get('pan_min_h_s') is not None and s['pan_med']<th['pan_min_h_s']: bad.append((0.0,'SPEED',f"pan median {s['pan_med']} H/s < {th['pan_min_h_s']} ({th.get('type')})",''))
+    if th.get('moving_frac_min') is not None and s['moving']<th['moving_frac_min']: bad.append((0.0,'SPEED',f"moving share {s['moving']} < {th['moving_frac_min']} ({th.get('type')})",''))
+    global SPEED_STATS
+    SPEED_STATS={k:s[k] for k in ('zoom_med','pan_med','moving','still','still_at')}
+    return bad
+# ---- round 2 camera: follow-pan on route / arrow heads (TYPES.md route "camera follows the head") + constant-speed hold drift
+def _geo_head(path,u):
+    """point at arc-length fraction u along a lon/lat polyline (cos-lat scaled)"""
+    if len(path)<2: return path[0]
+    P=[tuple(path[0])]   # unwrap longitudes (shortest way across the antimeridian -- Bering arrow 170.5E -> 162W)
+    for lo,la in path[1:]:
+        d=(lo-P[-1][0]+180)%360-180; P.append((P[-1][0]+d,la))
+    path=P; seg=[]; L=0.0
+    for (a0,b0),(a1,b1) in zip(path,path[1:]):
+        d=math.hypot((a1-a0)*math.cos(math.radians((b0+b1)/2)),b1-b0); seg.append(d); L+=d
+    want=max(0.0,min(1.0,u))*L; acc=0.0
+    for ((a0,b0),(a1,b1)),d in zip(zip(path,path[1:]),seg):
+        if acc+d>=want-1e-9 and d>0:
+            f=(want-acc)/d; return (a0+(a1-a0)*f,b0+(b1-b0)*f)
+        acc+=d
+    return path[-1]
+FOLLOW=dict(path_k=0.65,arrow_k=0.45,step=0.2,min_dur=0.55)
+def follow_heads(CAM,HOLD,cam_at,EL,A_,total,viewf=None):
+    """insert linear camera keys that track a drawing route / arrow head (camera centre moves k x the head displacement).
+    Skipped when the scene already has its own camera key inside the draw window (the scene directs that beat)."""
+    jobs=[]
+    for e in list(A_)+list(EL):
+        if e.get('kind')=='path' and e.get('path') and e.get('td',0)>=FOLLOW['min_dur'] and e.get('a',0)>0.05:
+            jobs.append((e['a'],e['a']+e['td'],[tuple(p) for p in e['path']],FOLLOW['path_k'],e.get('eased',True)))
+        elif e.get('kind')=='arrow' and e.get('dur',0)>=FOLLOW['min_dur'] and e.get('a',0)>0.05:
+            p0,p1=e.get('p0'),e.get('p1')
+            if p0 and p1 and p0[0]=='geo' and p1[0]=='geo': jobs.append((e['a'],e['a']+e['dur'],[(p0[1],p0[2]),(p1[1],p1[2])],FOLLOW['arrow_k'],True))
+    n=0
+    for t0,t1,path,k,eased in sorted(jobs):
+        if t1>total or any(t0+0.05<c[0]<t1-0.05 for c in CAM): continue
+        los=[p[0] for p in path]
+        if max(los)-min(los)>150: continue   # t916u: dateline-spanning arrows (Alaska fur route) — director frames the beat; don't micro-step across the wrap
+        lo0,la0,hd=cam_at(t0); h0=_geo_head(path,0.0); keys=[]
+        t=t0
+        while t<t1-1e-6:
+            u0=(t-t0)/(t1-t0); u=ease(u0) if eased else u0; h=_geo_head(path,u)
+            keys.append((round(t,4),lo0+k*(h[0]-h0[0]),la0+k*(h[1]-h0[1]),hd)); t+=FOLLOW['step']
+        h=_geo_head(path,1.0); keys.append((round(t1,4),lo0+k*(h[0]-h0[0]),la0+k*(h[1]-h0[1]),hd))
+        ok=False
+        for kf in (1.0,0.5,0.25):   # lesson ai: a follow-pan must never push a visible place out of the wide frame
+            ks=[(kk[0],lo0+kf*(kk[1]-lo0),la0+kf*(kk[2]-la0),kk[3]) for kk in keys]
+            CAM.extend(ks); CAM.sort(key=lambda c:c[0])
+            if viewf is None or _follow_frames_ok(viewf,EL,A_,t0,t1): ok=True; break
+            for kk in ks: CAM.remove(kk)
+        if not ok: continue
+        for kk in ks[:-1]: HOLD.add(round(kk[0],4))
+        n+=1
+    CAM.sort(key=lambda c:c[0]); return n
+def _follow_frames_ok(viewf,EL,A_,t0,t1):
+    tq=t0
+    while tq<=t1+0.5:
+        v=viewf(tq)
+        for e in list(EL)+list(A_):
+            anc=e.get('anchor')
+            if not (isinstance(anc,(tuple,list)) and anc and anc[0]=='geo') or not (e.get('a',0)<=tq<=e.get('b',1e9)): continue
+            if e.get('kind') not in ('loop','spr','dot','person','flagbadge','badge'): continue
+            x0,y0=viewf(max(e['a'],t0-0.01))(anc[1],anc[2])
+            if not (GRAM['wide_x'][0]<=x0<=GRAM['wide_x'][1] and GRAM['wide_y'][0]<=y0<=GRAM['wide_y'][1]): continue   # was not on screen
+            x,y=v(anc[1],anc[2])
+            if not (GRAM['wide_x'][0]<=x<=GRAM['wide_x'][1] and GRAM['wide_y'][0]<=y<=GRAM['wide_y'][1]): return False
+        tq+=0.2
+    return True
+# round 2 note: drift_legs / drift_rate_for (hold zoom legs) removed -- they broke lesson ah (meaningless hold zoom).
+# ---- round 2 living motion (lesson al; GGT: pulses travel along lines, rings rotate, icons float -- never a frozen sticker)
+LIVE=dict(ring_per=2.2,ring_frac=0.16,ring_pulse=0.055,pulse_per=2.3,pulse_r=10,float_px=6,float_per=2.7)   # t916u: 5.5 % pulse clears LIVING MAD on long rings
+def live_ring_r(t,a):
+    """ring radius gain after draw-in: +-3 % slow pulse."""
+    return 1+LIVE['ring_pulse']*math.sin(2*math.pi*(t-a)/1.9)
+def live_glint(d,pts,t,a,al,width=9,col=(255,255,255),closed=True,per=None):
+    """a bright segment travelling along a finished line / ring (GGT travelling pulse). pts = full polyline."""
+    if len(pts)<4 or al<=0: return
+    per=per or (LIVE['ring_per'] if closed else LIVE['pulse_per']); n=len(pts); m=max(3,int(n*(LIVE['ring_frac'] if closed else 0.28)))
+    i0=int(((t-a)/per%1.0)*(n if closed else n+m))-(0 if closed else m)
+    seg=[pts[(i0+j)%n] for j in range(m)] if closed else pts[max(0,i0):max(0,min(n,i0+m))]
+    if len(seg)>=2:
+        for wd,aa in ((width+6,0.18),(width,0.6)):   # round 2: subtle shimmer -- full-white fast pulses masked entrances in the video (Egypt 30-33 s p98~90)
+            d.line(seg,fill=tuple(col)+(int(255*al*aa),),width=wd,joint='curve')
+def gloss_sweep(spr,t,a,per=2.6):
+    """lesson al 'sweeping highlighter': a soft diagonal light band glides across a medallion/badge (continuous, wraps), clipped to its alpha."""
+    w,h=spr.size; u=((t-a)/per)%1.0; c=-0.35*w+u*(1.7*w)
+    band=Image.new('L',(w,h),0); dr=ImageDraw.Draw(band); bw=w*0.16
+    dr.polygon([(c-bw,0),(c+bw,0),(c+bw-h*0.6,h),(c-bw-h*0.6,h)],fill=125)
+    band=band.filter(ImageFilter.GaussianBlur(w*0.05)); al_=spr.getchannel('A').point(lambda q:255 if q>200 else 0)
+    band=ImageChops.multiply(band,al_); lay=Image.new('RGBA',(w,h),(255,255,255,0)); lay.putalpha(band)
+    o=spr.copy(); o.alpha_composite(lay); return o
+def live_float(t,a):
+    """icon stickers float gently (GGT icons never sit frozen): +-4 px."""
+    return LIVE['float_px']*math.sin(2*math.pi*(t-a)/LIVE['float_per']+0.7)+1.6*math.sin(2*math.pi*(t-a)/1.13)+3.0*math.sin(2*math.pi*(t-a)/7.3+1.9)   # three incommensurate tones: never the same pose twice
+# ---- t911u ICON_QUALITY (unified spec): only approved premium assets; plain primitives / emoji / clip-art are rejected
+def icon_whitelist(lic=None):
+    import json as _j
+    lic=lic or os.path.join(os.path.dirname(os.path.abspath(__file__)),'ASSET_LICENSES.json')
+    D=_j.load(open(lic)); return {os.path.basename(f['path']):f for f in D['files'] if f.get('icon_quality') in ('premium','premium_medallion') and f.get('commercial_ok')}
+def icon_quality_check(host,A_=None):
+    import re as _re
+    A_=A if A_ is None else A_; WL=icon_whitelist(); bad=[]; emo=_re.compile('[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B50\u2B55\uFE0F]')
+    for e in list(host)+list(A_):
+        tx=str(e.get('txt') or ''); spr=e.get('spr')
+        if isinstance(spr,Image.Image) and spr.info.get('icon_quality')=='primitive': bad.append((round(e.get('a',0),2),'ICON_QUALITY',f'plain primitive icon {tx[:30]}',''))
+        if any(isinstance(v_,str) and v_.startswith('cartoon:') for v_ in e.values()): bad.append((round(e.get('a',0),2),'ICON_QUALITY',f'flat cartoon_sprite clip-art {tx[:30]}',''))
+        if e.get('kind')=='path' and isinstance(e.get('icon'),str): bad.append((round(e.get('a',0),2),'ICON_QUALITY',f"primitive route icon '{e['icon']}' (use an approved premium prop)",''))
+        for s_ in (tx,str(e.get('text') or ''),str(e.get('name_txt') or '')):
+            if emo.search(s_): bad.append((round(e.get('a',0),2),'ICON_QUALITY',f'emoji in {s_[:30]!r}',''))
+        nm=None
+        if e.get('skind')=='badge' or tx.startswith('badge:'): nm=tx.split(':',1)[-1]
+        elif e.get('skind')=='prop' or _re.search(r'\.(jpg|png)$',tx): nm=tx.split(':',1)[-1]
+        if e.get('kind')=='path' and tx.startswith('path:') and _re.search(r'\.(jpg|png)$',tx): nm=tx[5:]
+        if e.get('flag_name'): 
+            fn=os.path.basename(str(e.get('flag_path') or e.get('flag_name')))
+            if fn.endswith(('.png','.jpg')) and fn not in WL: bad.append((round(e.get('a',0),2),'ICON_QUALITY',f'flag {fn} not on the premium whitelist',''))
+        if nm and os.path.basename(nm) not in WL: bad.append((round(e.get('a',0),2),'ICON_QUALITY',f'{nm} not on the premium whitelist (ASSET_LICENSES.json icon_quality)',''))
+    return bad
+# ---- round 2: GGT camera grammar + living motion gates, ported from geo_template/preflight.py (lessons ah / ai / ak / al)
+GRAM=dict(glide_pan=0.06,glide_zoom=6.0,merge=0.15,hold_ratio=1.22,hold_from=1.4,glide_min=0.55,
+          wide_x=(85,995),wide_y=(180,1360),live_min_dur=2.2,live_mad=0.05)
+def cam_segments(viewf,total,hz=10):
+    """split the camera into GLIDES (travel: centre pan > 0.06 H/s or zoom > 6 %/s, runs merged across <= 0.15 s gaps) and HOLDS."""
+    dt=1.0/hz; n=int(total*hz); vs=[viewf(i*dt) for i in range(n+1)]; fast=[]
+    for i in range(n):
+        a,b=vs[i],vs[i+1]; pan=math.hypot(b.Xc-a.Xc,b.Yc-a.Yc)/((a.k+b.k)/2)/H/dt; z=abs(math.log(a.k/b.k))/dt*100
+        fast.append(pan>GRAM['glide_pan'] or z>GRAM['glide_zoom'])
+    runs=[]; i=0
+    while i<n:
+        if fast[i]:
+            j=i
+            while j<n and (fast[j] or any(fast[j:j+int(GRAM['merge']*hz)+1])): j+=1
+            runs.append((round(i*dt,2),round(j*dt,2))); i=j
+        else: i+=1
+    holds=[]; prev=0.0
+    for a,b in runs:
+        if a-prev>0.05: holds.append((prev,a))
+        prev=b
+    if total-prev>0.05: holds.append((prev,total))
+    return runs,holds,vs,dt
+def camera_grammar_check(viewf,total,host,A_=None):
+    """[camera-hold-zoom] (ah): a hold after 1.4 s whose zoom changes > 22 % FAILS.  [glide-smoothness] (ak): a glide shorter than
+    0.55 s (2 s .. end-1.5 s) FAILS.  [wide-framing-clip] (ai): a geo marker (Loop / geo label / badge / prop anchor) must sit inside
+    x 85..995, y 180..1360 at its start+0.2 s, middle and end-0.15 s whenever that moment is inside a hold."""
+    A_=A if A_ is None else A_
+    runs,holds,vs,dt=cam_segments(viewf,total); bad=[]; st=dict(glides=len(runs),holds=len(holds))
+    for a,b in holds:
+        if a<GRAM['hold_from'] or b>total-0.5: continue
+        ks=[v.k for v in vs[int(a/dt):int(b/dt)+1]]
+        if ks and max(ks)/min(ks)>GRAM['hold_ratio']: bad.append((round(a,2),'HOLD_ZOOM',f'hold {a:.1f}-{b:.1f}s zoom x{max(ks)/min(ks):.2f} > {GRAM["hold_ratio"]}',''))
+    for a,b in runs:
+        if 2.0<=a<=total-1.5 and b-a<GRAM['glide_min']: bad.append((round(a,2),'GLIDE',f'glide {a:.2f}-{b:.2f}s = {b-a:.2f}s < {GRAM["glide_min"]}s',''))
+    inhold=lambda tt: any(a<=tt<=b for a,b in holds)
+    seen=set()
+    for e in list(host)+list(A_):
+        anc=e.get('anchor')
+        if not (isinstance(anc,(tuple,list)) and anc and anc[0]=='geo') or e.get('a',0)<=0.05: continue
+        if e.get('kind') not in ('loop','spr','dot','person','flagbadge','badge'): continue
+        t0,t1=e['a'],min(e.get('b',total),total)
+        if t1-t0<0.5: continue
+        for tq in (t0+0.2,(t0+t1)/2,max(t0+0.25,t1-0.15)):
+            if not inhold(tq): continue
+            x,y=viewf(tq)(anc[1],anc[2])
+            if not (GRAM['wide_x'][0]<=x<=GRAM['wide_x'][1] and GRAM['wide_y'][0]<=y<=GRAM['wide_y'][1]):
+                key=(str(e.get('txt') or e.get('kind')),round(t0,1))
+                if key not in seen: seen.add(key); bad.append((round(tq,2),'WIDE_CLIP',f"{key[0][:30]} anchor off the wide frame ({x:.0f},{y:.0f})",''))
+                break
+    global GRAM_STATS
+    GRAM_STATS=dict(glides=[(a,b) for a,b in runs],holds=[(round(a,2),round(b,2)) for a,b in holds])
+    return bad
+def _key_actor(e):
+    k=e.get('kind')
+    if k=='spr': return not e.get('label')   # props / badges / icons (labels are text, not actors)
+    return k in ('loop','arrow','path','person','dot','inset','flagbadge','shape','conn','darrow')
+def living_motion_check(viewf,host,draw_host,total,layers=('under','over','top')):
+    """[living-motion] (al): every key actor on screen >= 2.2 s must visibly change between start+0.45 s, middle and end-0.2 s
+    (actor drawn alone, camera fixed at the middle frame, 270x480 MAD >= 0.05). Frozen stickers FAIL."""
+    global A
+    import numpy as _np
+    bad=[]; keepA=A
+    try:
+        for src,e in [('host',x) for x in host]+[('anim',x) for x in keepA]:
+            if not _key_actor(e) or e.get('a',0)<=0.05: continue
+            t0,t1=e['a'],min(e.get('b',total),total)
+            if t1-t0<GRAM['live_min_dur']: continue
+            ta,tm,tb=t0+0.45,(t0+t1)/2,t1-0.20; vm=viewf(tm); ims=[]
+            for tt in (ta,tm,tb):
+                fr=Image.new('RGBA',(W,H),(0,0,0,0))
+                if src=='host': draw_host(fr,ImageDraw.Draw(fr,'RGBA'),vm,e,tt)
+                else:
+                    A=[e]
+                    for L in layers: draw(fr,vm,tt,L,vm)
+                    A=keepA
+                ims.append(_np.asarray(fr.resize((270,480),Image.BILINEAR),dtype=_np.float32))
+            d1=float(_np.abs(ims[1]-ims[0]).mean()); d2=float(_np.abs(ims[2]-ims[1]).mean())
+            if d1<GRAM['live_mad'] or d2<GRAM['live_mad']:
+                bad.append((round(t0,2),'LIVING',f"{str(e.get('txt') or e.get('kind'))[:28]} frozen (d1={d1:.3f}, d2={d2:.3f})",''))
+    finally: A=keepA
+    return bad
 def _tpos(v,tg):
     x,y=apos(v,tg['anchor'],tg.get('dx',0),tg.get('dy',0))
+    if tg.get('kind')=='spr': x,y=pin_safe(x,y,tg)
     if tg.get('kind')=='person' and tg.get('style')=='medallion':
         r=tg['d']/2+LAY['edge']; x=min(max(x,r),W-r); y=min(max(y,LAY['top']+r*0.6),LAY['bottom']-r)
     return x,y
@@ -136,11 +416,47 @@ def text_sprite(t,size=60,col=WHITE,stroke=None,rot=0):
     d.text((w//2+4,h//2+5),t,font=ft,fill=(0,0,0,140),anchor='mm',stroke_width=st+1,stroke_fill=(0,0,0,140)); im=im.filter(ImageFilter.GaussianBlur(3))
     d=ImageDraw.Draw(im); d.text((w//2,h//2),t,font=ft,fill=col,anchor='mm',stroke_width=st,stroke_fill=INK)
     return im.rotate(rot,expand=True,resample=Image.BICUBIC) if rot else im
+def premium_medallion(flag_rgb,d=96):
+    """t911u premium badge (unified spec ICON_QUALITY): layered, 3D-shaded medallion with one consistent key light (top-left):
+    bevelled silver rim (vertical gradient + dark keyline), flag disc with cloth folds + edge vignette, inner shadow, top-left gloss,
+    soft 2-layer drop shadow. Procedural (our own code) -- the flat flag source stays licence-clean."""
+    S=4; D=d*S; pad=26*S; C=D+2*pad; cx=cy=C/2
+    f=flag_rgb.convert('RGB'); s=min(f.size); f=f.crop(((f.width-s)//2,(f.height-s)//2,(f.width+s)//2,(f.height+s)//2))
+    rim=int(D*0.085); inner=D-2*rim
+    fl=np.asarray(f.resize((inner,inner),Image.LANCZOS)).astype(np.float32)/255
+    yy,xx=np.mgrid[0:inner,0:inner].astype(np.float32)/inner
+    folds=1+0.07*np.sin(xx*2*np.pi*1.6+yy*2.2)+0.03*np.sin(xx*2*np.pi*3.7-1.0)   # cloth folds
+    r=np.hypot(xx-0.5,yy-0.5)/0.5; vig=1-0.18*np.clip(r,0,1)**2.2                 # edge vignette
+    key=1+0.10*(0.5-xx)*1.0+0.12*(0.5-yy)                                          # key light top-left
+    fl=np.clip(fl*folds[...,None]*vig[...,None]*key[...,None],0,1)
+    disc=Image.fromarray((fl*255).astype('uint8')).convert('RGBA')
+    m=Image.new('L',(inner,inner),0); ImageDraw.Draw(m).ellipse([0,0,inner-1,inner-1],fill=255)
+    ish=Image.new('L',(inner,inner),0); ImageDraw.Draw(ish).ellipse([-inner*0.05,-inner*0.12,inner*1.05,inner*0.98],fill=0); ish=ImageChops.subtract(m,Image.new('L',(inner,inner),0))
+    ring_in=Image.new('L',(inner,inner),0); ImageDraw.Draw(ring_in).ellipse([0,inner*0.06,inner-1,inner*1.08],fill=255)
+    inner_sh=ImageChops.subtract(m,ring_in).filter(ImageFilter.GaussianBlur(inner*0.035))
+    dark=Image.new('RGBA',(inner,inner),(0,0,0,0)); dark.putalpha(inner_sh.point(lambda q:int(q*0.55))); disc.alpha_composite(dark)
+    gl=Image.new('L',(inner,inner),0); ImageDraw.Draw(gl).ellipse([inner*0.10,inner*0.04,inner*0.78,inner*0.46],fill=255)
+    gl=ImageChops.multiply(gl.filter(ImageFilter.GaussianBlur(inner*0.06)),m)
+    gloss=Image.new('RGBA',(inner,inner),(255,255,255,0)); gloss.putalpha(gl.point(lambda q:int(q*0.30))); disc.alpha_composite(gloss)
+    disc.putalpha(ImageChops.multiply(disc.getchannel('A'),m))
+    out=Image.new('RGBA',(C,C),(0,0,0,0))
+    for off,bl,op in ((5*S,5*S,120),(14*S,16*S,80)):   # contact + ambient shadow (same light as everywhere: from top-left)
+        sh=Image.new('L',(C,C),0); ImageDraw.Draw(sh).ellipse([pad+off*0.35,pad+off,pad+D+off*0.35,pad+D+off],fill=op)
+        sl=Image.new('RGBA',(C,C),(0,0,0,0)); sl.putalpha(sh.filter(ImageFilter.GaussianBlur(bl))); out.alpha_composite(sl)
+    gy=np.linspace(0,1,D)[:,None]*np.ones((1,D)); gx=np.ones((D,1))*np.linspace(0,1,D)[None,:]
+    shade=np.clip(1.0-0.30*gy-0.10*gx,0,1); rgb=np.stack([235*shade+20,238*shade+17,245*shade+10],-1)
+    rimimg=Image.fromarray(np.clip(rgb,0,255).astype('uint8')).convert('RGBA')
+    rm=Image.new('L',(D,D),0); ImageDraw.Draw(rm).ellipse([0,0,D-1,D-1],fill=255); rimimg.putalpha(rm)
+    kl=Image.new('L',(D,D),0); ImageDraw.Draw(kl).ellipse([0,0,D-1,D-1],outline=255,width=max(2,S*2)); kline=Image.new('RGBA',(D,D),(20,22,30,0)); kline.putalpha(kl.point(lambda q:int(q*0.55)))
+    bev=Image.new('L',(D,D),0); ImageDraw.Draw(bev).ellipse([rim*0.35,rim*0.25,D-rim*0.35,D-rim*0.45],outline=255,width=max(2,int(rim*0.25)))
+    bevl=Image.new('RGBA',(D,D),(255,255,255,0)); bevl.putalpha(bev.filter(ImageFilter.GaussianBlur(S*1.5)).point(lambda q:int(q*0.65)))
+    rimimg.alpha_composite(bevl); rimimg.alpha_composite(kline)
+    gr=Image.new('L',(D,D),0); ImageDraw.Draw(gr).ellipse([rim-S*2,rim-S*1,D-rim+S*2,D-rim+S*3],fill=255); grv=Image.new('RGBA',(D,D),(0,0,0,0)); grv.putalpha(gr.filter(ImageFilter.GaussianBlur(S*2)).point(lambda q:int(q*0.45)))
+    rimimg.alpha_composite(grv); rimimg.alpha_composite(disc,(rim,rim))
+    out.alpha_composite(rimimg,(pad,pad))
+    out=out.resize((C//S,C//S),Image.LANCZOS); out.info['icon_quality']='premium_medallion'; return out
 def flag_badge(path,d=90):
-    f=Image.open(path).convert('RGB'); s=min(f.size); f=f.crop(((f.width-s)//2,(f.height-s)//2,(f.width+s)//2,(f.height+s)//2)).resize((d*4,d*4),Image.LANCZOS)
-    m=Image.new('L',(d*4,d*4)); ImageDraw.Draw(m).ellipse([0,0,d*4-1,d*4-1],fill=255); f=f.convert('RGBA'); f.putalpha(m); f=f.resize((d,d),Image.LANCZOS)
-    o=Image.new('RGBA',(d+16,d+16)); ImageDraw.Draw(o).ellipse([0,0,d+15,d+15],fill=WHITE+(255,)); o.alpha_composite(f,(8,8))
-    return sticker(o,5,shadow=False)
+    return premium_medallion(Image.open(path),d)   # t911u: premium medallion (was flat flag in a white ring)
 _CACHE={}
 # ---- layout system (measured from refs, research/ggt_refs/LAYOUT.md) -------------------------------------------------------
 LAY=dict(margin=54,top=192,bottom=1500,grid=12,
@@ -327,7 +643,7 @@ def icon_sprite(kind,w=110):
         d.rounded_rectangle([L*.3,L*.3,L*.7,L*.92],radius=S*10,fill=(90,100,60)); d.ellipse([L*.36,L*.42,L*.64,L*.70],fill=(70,80,45)); d.rectangle([L*.47,L*.04,L*.53,L*.5],fill=(70,80,45))
     else:
         d.rounded_rectangle([L*.32,L*.1,L*.68,L*.92],radius=S*10,fill=WHITE)
-    im=im.resize((w,w),Image.LANCZOS); return sticker(im,4)
+    im=im.resize((w,w),Image.LANCZOS); im=sticker(im,4); im.info['icon_quality']='primitive'; return im   # t911u: rejected by ICON_QUALITY
 def PathProp(icon,path,a,b,td,col=WHITE,trail='dash',heading=None,counter=None,width=7,eased=True,txt=None,size=None):
     """COPY (refs: ships/planes on routes; type-5 'how far'): route line draws on along the map with an icon travelling at its head.
     counter=dict(v0,v1,fmt,anchor,size,col) -> distance/day counter tied to progress.
@@ -669,6 +985,9 @@ def auto_beats(events,word_times,total,every=None):
             if c: add.append(min(c,key=lambda w:abs(w-tgt)))
     BEATS.extend(sorted(set(add))); return BEATS
 def starts(): return [e['a'] for e in A if e['a']>0]+[e['t0'] for e in A if e['kind'] in ('flash','whip')]+list(BEATS)
+def real_starts():
+    """unified spec HOLD_EMPTY: real element entrances only (scheduler BEATS are 0.2 s emphasis bumps the video detector cannot see)"""
+    return [e['a'] for e in A if e['a']>0]+[e['t0'] for e in A if e['kind'] in ('flash','whip')]+[e['bubble'][1] for e in A if e.get('bubble')]   # speech bubbles are real entrances
 
 def snap_to_words(elements,word_times,lead=None,window=0.35):
     """t900u/t901u COPY: shift a graphic entrance to `lead` s before the nearest word when within `window`.
@@ -958,7 +1277,7 @@ def _draw(fr,v,e,t,vp):
         if vp is not None and e['anchor'][0]=='geo': px,py=apos(vp,e['anchor'],e['dx'],e['dy']); x+=(x-px)*e['par']*8; y+=(y-py)*e['par']*8
         s=e['spr']; r=e['d']/2+LAY['edge']; x=min(max(x,r),W-r); y=min(max(y,LAY['top']+r*0.6),LAY['bottom']-r)   # never touch the edges
         al,sc,dsc=env(t,e['a'],e['b'],dur=0.40)   # ref3: medallions pop in 0.4-0.6 s with overshoot
-        paste(fr,s,x,y,al,sc*breathe(t,e['a'],0.008,3.2)*beat_gain(t),0,dsc)
+        paste(fr,s,x,y+live_float(t,e['a']),al,sc*breathe(t,e['a'],0.008,3.2)*beat_gain(t),0,dsc)   # round 2: floats (lesson al)
         if 'bubble' in e:
             bsp,b0,b1=e['bubble']; al3,sc3,d3=env(t,b0,b1); paste(fr,bsp,x+e['d']*0.62,y-e['d']*0.62,al3,sc3,0,d3)
         return
