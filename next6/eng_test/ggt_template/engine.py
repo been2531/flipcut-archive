@@ -131,7 +131,11 @@ def prop_sprite(name,w,rot=0):
     p=p.crop(p.getbbox()); p=p.resize((w,int(p.height*w/p.width)),Image.LANCZOS)
     if rot: p=p.rotate(rot,expand=True,resample=Image.BICUBIC)
     pad=40; o=Image.new('RGBA',(p.width+2*pad,p.height+2*pad)); sh=Image.new('RGBA',p.size,(0,0,0,0)); sh.putalpha(p.getchannel('A').point(lambda v:int(v*0.5)))
-    o.paste(sh,(pad+14,pad+22),sh); o=o.filter(ImageFilter.GaussianBlur(10)); o.alpha_composite(p,(pad,pad)); return o
+    o.paste(sh,(pad+14,pad+22),sh); o=o.filter(ImageFilter.GaussianBlur(10))
+    # t902u COPY (GGT O96/mB1U stickers): white die-cut outline ~2.2 % of width around the prop, under the art, over the shadow
+    st=max(4,int(round(w*0.022))); A=Image.new('L',o.size,0); A.paste(p.getchannel('A'),(pad,pad)); ring=A.filter(ImageFilter.MaxFilter(2*st+1)).filter(ImageFilter.GaussianBlur(1.2))
+    wl=Image.new('RGBA',o.size,(255,255,255,0)); wl.putalpha(ring); o.alpha_composite(wl)
+    o.alpha_composite(p,(pad,pad)); return o
 def badge_sprite(name,d=96):
     f=Image.open(f"{G['PR']}/{name}").convert('RGB'); s=min(f.size); f=f.crop(((f.width-s)//2,(f.height-s)//2,(f.width+s)//2,(f.height+s)//2))
     o=Image.new('RGBA',(d+40,d+40)); sh=Image.new('L',(d+40,d+40)); ImageDraw.Draw(sh).ellipse([24,28,d+28,d+32],fill=140); o.putalpha(sh.filter(ImageFilter.GaussianBlur(6)))
@@ -141,14 +145,57 @@ def badge_sprite(name,d=96):
 # ------------------------------------------------------------------ camera
 def ease(u): u=min(1,max(0,u)); return u*u*u*(u*(6*u-15)+10)
 CAM=[]; HOLD=set()
-DRIFT=dict(rate=0.045,cap=0.14,min_dt=0.8,sign=-1)   # per-second zoom during holds, max per hold; sign=-1 pull-back (labels drift inward, never off-frame), +1 push-in
+# COPY (MOTION.md / GGT medians): holds must read as moving under the optical-flow bar (zoom>1%/s or pan>0.02 H/s).
+# rate 0.10 ≈ 10 %/s zoom on a hold (GGT zoom median 11.85 %/s); pan_frac adds a micro follow-pan so pan is not ~0.
+DRIFT=dict(rate=0.10,cap=0.30,min_dt=0.50,sign=-1,pan_frac=0.0)
+def _ref_th():
+    """thresholds written by refmeasure.py (medians of the GGT refs); fallback = MOTION.md 2026-11-05 values"""
+    try: return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'refs_metrics.json'))).get('thresholds') or {}
+    except Exception: return {}
+_TH=_ref_th()
+CAM_STILL_LIM=float(_TH.get('cam_still_max_s',3.5))   # GGT median longest_no_camera_s
+GFX_STILL_LIM=float(_TH.get('gfx_still_max_s',3.5))   # GGT median longest_no_graphic_s
+AN.CFG.update(entrance_per_10s=float(_TH.get('entrance_min_per_10s',2.5)),snap_tol=_TH.get('sync_tol_ms',80)/1000,snap_lead=_TH.get('snap_lead_ms',40)/1000)
 def apply_drift():
-    """turn every camera hold (two equal consecutive keys) into a slow linear zoom (default pull-back), so the frame never freezes"""
+    """turn every camera hold into a visible zoom + micro follow-pan (COPY of GGT hold-drift; never freeze the frame)"""
     CAM.sort(key=lambda k:k[0]); orig=[tuple(k) for k in CAM]
     for i in range(1,len(CAM)):
         a,b=orig[i-1],orig[i]; dt=b[0]-a[0]
         if dt>=DRIFT['min_dt'] and abs(a[1]-b[1])<1e-6 and abs(a[2]-b[2])<1e-6 and abs(a[3]-b[3])<1e-6:
-            CAM[i]=(b[0],CAM[i-1][1],CAM[i-1][2],CAM[i-1][3]*(1-DRIFT['sign']*min(DRIFT['cap'],DRIFT['rate']*dt))); HOLD.add(round(a[0],4))
+            rate=DRIFT['rate']*(0.35 if a[3]<2.0 else 1.0)  # close-ups: gentle so city labels don't CUT
+            z=1-DRIFT['sign']*min(DRIFT['cap'],rate*dt)
+            dlon=DRIFT['pan_frac']*a[3]*DRIFT['sign']*((-1)**i)
+            dlat=DRIFT['pan_frac']*a[3]*0.35*((-1)**(i+1))
+            CAM[i]=(b[0],a[1]+dlon,a[2]+dlat,a[3]*z); HOLD.add(round(a[0],4))
+def _of_moving(c0,c1,dt,margin=1.0):
+    """optical-flow-aligned moving test (MOTION.md): zoom >1 %/s or pan >0.02 screen-heights/s"""
+    if dt<=1e-9: return False
+    zoom=abs(math.log(max(1e-9,c1[2])/max(1e-9,c0[2])))/dt*100
+    pan=math.hypot((c1[0]-c0[0])*math.cos(math.radians((c0[1]+c1[1])/2)), c1[1]-c0[1])/max(c1[2],1e-9)/dt
+    return zoom>1.0*margin or pan>0.02*margin
+def ensure_cam_motion(total=None):
+    """COPY (t899u/t901u): no camera still longer than CAM_STILL_LIM (3.5 s). Insert eased push+micro-pan keys into long holds."""
+    CAM.sort(key=lambda k:k[0]); total=total or (CAM[-1][0] if CAM else 0)
+    if len(CAM)<2 or total<=0: return
+    # sample still runs
+    step=0.25; prev=cam_at(0); last_move=0.0; inserts=[]
+    t=step
+    while t<=total+1e-6:
+        c=cam_at(t)
+        if _of_moving(prev,c,step,margin=2.0): last_move=t   # 2x safety margin: eased drift tails read as still in the video OF
+        elif t-last_move>CAM_STILL_LIM*0.75:
+            mid=last_move+CAM_STILL_LIM*0.4; lo,la,hd=cam_at(mid)
+            if hd<5.0:
+                last_move=t  # close-up: do not insert (city labels CUT); graphic pops cover STATIC gfx
+            else:
+                inserts.append((mid, lo, la, hd*0.90)); last_move=mid
+        prev=c; t=round(t+step,4)
+    if not inserts: return
+    for k in inserts:
+        # avoid colliding with an existing key within 0.2 s (engine episodes: retargeting drift keys overshot the ref moving share 0.846 -> 0.891 and masked pops)
+        if any(abs(k[0]-c[0])<0.2 for c in CAM): continue
+        CAM.append(k)
+    CAM.sort(key=lambda k:k[0])
 def hook_flyin(hv,settle=1.0,k=1.7,cover_after=0.15):
     """first second: fly in from a wider view onto the hero framing; cover frame = hero once settled"""
     CAM[:]=[c for c in CAM if c[0]>0.001]; CAM.extend([(0,hv[0],hv[1],hv[2]*k),(settle,*hv)]); G['COVER_T']=round(settle+cover_after,2)
@@ -332,12 +379,15 @@ def check(ignore=()):
                 if (n1,n2) in ignore or n1.startswith('badge:') or n2.startswith('badge:'): continue
                 ix=max(0,min(b1[2],b2[2])-max(b1[0],b2[0])); iy=max(0,min(b1[3],b2[3])-max(b1[1],b2[1]))
                 if ix*iy>0.04*min((b1[2]-b1[0])*(b1[3]-b1[1]),(b2[2]-b2[0])*(b2[3]-b2[1])): bad.append((round(t,2),'OVERLAP',n1,n2))
-    # static spans: no camera change and no element popping in for > 3.0 s (refs: new visual every ~2-3 s)
-    pops=sorted([e['a'] for e in EL if e['a']>0]+AN.starts()); last=0.0; prev=cam_at(0)
+    # STATIC (MOTION.md / t899u): OF-aligned. Camera still >3.5 s, or no-graphic still >3.5 s = blocking.
+    pops=sorted([e['a'] for e in EL if e['a']>0]+AN.starts()); last_cam=0.0; last_gfx=0.0; prev=cam_at(0)
     for i in range(1,int(G['TOTAL']*4)):
-        t=i/4; c=cam_at(t); mv=abs(math.log(c[2]/prev[2]))*4>0.004 or math.hypot(c[0]-prev[0],c[1]-prev[1])/c[2]*4>0.002; prev=c
-        if mv or any(t-0.25<p<=t for p in pops): last=t
-        elif t-last>3.0: bad.append((round(last,2),'STATIC',f'{t-last:.1f}s','')); last=t
+        t=i/4; c=cam_at(t); mv=_of_moving(prev,(c[0],c[1],c[2]),0.25); prev=c
+        hit=any(t-0.25<p<=t for p in pops)
+        if mv: last_cam=t
+        if mv or hit: last_gfx=t
+        if t-last_cam>CAM_STILL_LIM: bad.append((round(last_cam,2),'STATIC',f'cam {t-last_cam:.1f}s','')); last_cam=t
+        if t-last_gfx>GFX_STILL_LIM: bad.append((round(last_gfx,2),'STATIC',f'gfx {t-last_gfx:.1f}s','')); last_gfx=t
     res=[]
     for b in bad:
         if b[1:] not in seen: seen.add(b[1:]); res.append(b)
@@ -347,6 +397,8 @@ def check(ignore=()):
             if x not in seen: seen.add(x); res.append((round(i/FPS,2),)+x)
     res+=AN.size_check(EL)+AN.rot_check()+AN.anchor_check(EL)
     res+=AN.text_rules_check(EL,G['TL'],G['TOTAL'],View)   # t892u LEADER/LDOT/LDIST, t893u DWELL/CHURN
+    res+=AN.region_mark_check(EL,G['TL'],G['LINES'],G['WORDS'],G.get('EP') or {})   # t899u REGION_MARK
+    res+=AN.beat_sync_check(EL,word_times(),G['TOTAL'])   # t900u BEAT_SYNC
     rb,rbad=AN.rubric(EL,G['TL'],_cam_moves,_prop_family); res+=rbad; print('RUBRIC '+json.dumps(rb))
     for w in dw: print('WARN',w)
     return res+dc
@@ -405,8 +457,10 @@ def schedule_beats():
     ev=[e['a'] for e in EL]+[e['a'] for e in AN.A]+[c[0] for a,c in zip(CAM,CAM[1:]) if round(a[0],4) not in HOLD and (abs(a[1]-c[1])+abs(a[2]-c[2])>1e-6 or abs(math.log(c[3]/a[3]))>0.02)]
     AN.auto_beats(ev,word_times(),G['TOTAL'])
 def main(named=None,check_ignore=()):
+    AN.snap_to_words(EL,word_times(),lead=0.04)   # t900u/t901u: snap first so dwell/declutter see final times
+    AN.snap_to_words(AN.A,word_times(),lead=0.04)
     G['DECLUTTER']=AN.auto_declutter(EL,G['TL'],G['TOTAL'])   # t875u: <=3 labels, <=1 big number, no stale/duplicate labels or badges
-    CAM.sort(key=lambda k:k[0]); apply_drift(); schedule_beats(); cmd=sys.argv[1] if len(sys.argv)>1 else 'info'
+    CAM.sort(key=lambda k:k[0]); apply_drift(); ensure_cam_motion(G['TOTAL']); schedule_beats(); cmd=sys.argv[1] if len(sys.argv)>1 else 'info'
     if cmd=='info': print('TOTAL',G['TOTAL'],'NF',G['NF']); print(json.dumps({k:[round(a,2),round(b,2)] for k,(a,b) in G['TL'].items()}))
     elif cmd=='check':
         for b in check(check_ignore): print(b)

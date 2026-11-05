@@ -1,0 +1,583 @@
+{
+ "file": "ours_spain_cur.mp4",
+ "duration": 70.47,
+ "camera": {
+  "moves_per_10s": 1.99,
+  "n_move_segments": 14,
+  "moving_frac": 0.796,
+  "zoom_pct_s_median": 1.46,
+  "pan_h_s_median": 0.009,
+  "longest_no_camera_s": 3.17,
+  "longest_no_camera_at": 7.83,
+  "move_segments": [
+   [
+    0.67,
+    1.17
+   ],
+   [
+    4.0,
+    7.83
+   ],
+   [
+    11.0,
+    11.33
+   ],
+   [
+    12.17,
+    17.67
+   ],
+   [
+    18.0,
+    18.17
+   ],
+   [
+    18.67,
+    25.0
+   ],
+   [
+    25.17,
+    25.33
+   ],
+   [
+    25.67,
+    35.5
+   ],
+   [
+    35.67,
+    35.83
+   ],
+   [
+    36.5,
+    40.0
+   ],
+   [
+    41.0,
+    51.5
+   ],
+   [
+    52.33,
+    57.5
+   ],
+   [
+    58.83,
+    67.0
+   ],
+   [
+    68.0,
+    69.83
+   ]
+  ]
+ },
+ "graphics": {
+  "entrances_per_10s": 4.55,
+  "n_entrances": 32,
+  "median_gap_s": 1.4,
+  "p90_gap_s": 5.5,
+  "max_gap_s": 8.7,
+  "style_counts": {
+   "draw_or_wipe": 16,
+   "flash_or_whip": 5,
+   "snap_pop": 7,
+   "soft": 4
+  },
+  "longest_no_graphic_s": 2.67,
+  "longest_no_graphic_at": 1.33,
+  "event_times": [
+   0.8,
+   5.3,
+   7.5,
+   10.9,
+   11.3,
+   11.9,
+   17.6,
+   18.6,
+   19.1,
+   22.5,
+   24.8,
+   25.3,
+   26.4,
+   29.8,
+   35.3,
+   36.0,
+   38.2,
+   40.1,
+   40.9,
+   49.6,
+   51.4,
+   52.1,
+   57.6,
+   58.1,
+   58.6,
+   61.4,
+   62.8,
+   64.6,
+   65.7,
+   66.2,
+   66.7,
+   67.1
+  ]
+ },
+ "region_marks": {
+  "narrated_places": [
+   {
+    "t": -0.2,
+    "name": "Spain"
+   },
+   {
+    "t": 0.68,
+    "name": "Spain"
+   },
+   {
+    "t": 1.82,
+    "name": "Africa"
+   },
+   {
+    "t": 2.36,
+    "name": "Africa"
+   },
+   {
+    "t": 3.12,
+    "name": "Morocco"
+   },
+   {
+    "t": 4.04,
+    "name": "Morocco"
+   },
+   {
+    "t": 5.69,
+    "name": "Ceuta"
+   },
+   {
+    "t": 6.4,
+    "name": "Ceuta"
+   },
+   {
+    "t": 6.4,
+    "name": "Melilla"
+   },
+   {
+    "t": 7.1,
+    "name": "Melilla"
+   },
+   {
+    "t": 9.93,
+    "name": "Melilla"
+   },
+   {
+    "t": 10.61,
+    "name": "Melilla"
+   },
+   {
+    "t": 11.55,
+    "name": "Spain"
+   },
+   {
+    "t": 12.05,
+    "name": "Spain"
+   },
+   {
+    "t": 15.11,
+    "name": "Spanish"
+   },
+   {
+    "t": 15.77,
+    "name": "Spain"
+   },
+   {
+    "t": 15.77,
+    "name": "Spanish"
+   },
+   {
+    "t": 16.35,
+    "name": "Ceuta"
+   },
+   {
+    "t": 17.29,
+    "name": "Ceuta"
+   },
+   {
+    "t": 18.43,
+    "name": "Portugal"
+   },
+   {
+    "t": 19.13,
+    "name": "Portugal"
+   },
+   {
+    "t": 21.77,
+    "name": "Spain"
+   },
+   {
+    "t": 22.41,
+    "name": "Spain"
+   },
+   {
+    "t": 23.13,
+    "name": "Morocco"
+   },
+   {
+    "t": 23.95,
+    "name": "Morocco"
+   },
+   {
+    "t": 24.57,
+    "name": "Morocco"
+   },
+   {
+    "t": 26.05,
+    "name": "Spain"
+   },
+   {
+    "t": 27.93,
+    "name": "Spain"
+   },
+   {
+    "t": 32.44,
+    "name": "Spain"
+   },
+   {
+    "t": 33.72,
+    "name": "European"
+   },
+   {
+    "t": 34.0,
+    "name": "Europe"
+   },
+   {
+    "t": 36.12,
+    "name": "Morocco"
+   },
+   {
+    "t": 36.58,
+    "name": "Morocco"
+   },
+   {
+    "t": 42.14,
+    "name": "Ceuta"
+   },
+   {
+    "t": 43.48,
+    "name": "Ceuta"
+   },
+   {
+    "t": 47.09,
+    "name": "New York"
+   },
+   {
+    "t": 49.53,
+    "name": "Manhattan"
+   },
+   {
+    "t": 49.87,
+    "name": "Melilla"
+   },
+   {
+    "t": 50.17,
+    "name": "Manhattan"
+   },
+   {
+    "t": 50.6,
+    "name": "Melilla"
+   },
+   {
+    "t": 56.68,
+    "name": "Morocco"
+   },
+   {
+    "t": 57.27,
+    "name": "Morocco"
+   },
+   {
+    "t": 59.21,
+    "name": "Morocco"
+   },
+   {
+    "t": 59.75,
+    "name": "Morocco"
+   },
+   {
+    "t": 61.77,
+    "name": "Spain"
+   },
+   {
+    "t": 62.23,
+    "name": "Spain"
+   },
+   {
+    "t": 63.65,
+    "name": "Spanish"
+   },
+   {
+    "t": 63.95,
+    "name": "Spain"
+   },
+   {
+    "t": 67.03,
+    "name": "Africa"
+   },
+   {
+    "t": 67.03,
+    "name": "Europe"
+   },
+   {
+    "t": 67.51,
+    "name": "Europe"
+   },
+   {
+    "t": 67.95,
+    "name": "Europe"
+   }
+  ],
+  "n_places": 52,
+  "n_marked_approx": 34,
+  "mark_share_approx": 0.65,
+  "note": "approx=local-event within 1.0s of place mention; ours also get scene-audit below"
+ },
+ "beat_sync": {
+  "n_place_mentions": 52,
+  "median_offset_ms": 79,
+  "share_within_m80_p350": 0.21,
+  "offsets": [
+   {
+    "place": "Spain",
+    "word_t": -0.2,
+    "event_t": 0.8,
+    "offset_ms": 1000
+   },
+   {
+    "place": "Spain",
+    "word_t": 0.68,
+    "event_t": 0.8,
+    "offset_ms": 120
+   },
+   {
+    "place": "Africa",
+    "word_t": 1.82,
+    "event_t": 0.8,
+    "offset_ms": -1020
+   },
+   {
+    "place": "Africa",
+    "word_t": 2.36,
+    "event_t": 0.8,
+    "offset_ms": -1560
+   },
+   {
+    "place": "Morocco",
+    "word_t": 3.12,
+    "event_t": 5.3,
+    "offset_ms": 2180
+   },
+   {
+    "place": "Morocco",
+    "word_t": 4.04,
+    "event_t": 5.3,
+    "offset_ms": 1260
+   },
+   {
+    "place": "Ceuta",
+    "word_t": 5.691,
+    "event_t": 5.3,
+    "offset_ms": -391
+   },
+   {
+    "place": "Ceuta",
+    "word_t": 6.397,
+    "event_t": 5.3,
+    "offset_ms": -1097
+   },
+   {
+    "place": "Melilla",
+    "word_t": 6.397,
+    "event_t": 5.3,
+    "offset_ms": -1097
+   },
+   {
+    "place": "Melilla",
+    "word_t": 7.103,
+    "event_t": 7.5,
+    "offset_ms": 397
+   },
+   {
+    "place": "Melilla",
+    "word_t": 9.928,
+    "event_t": 10.9,
+    "offset_ms": 972
+   },
+   {
+    "place": "Melilla",
+    "word_t": 10.614,
+    "event_t": 10.9,
+    "offset_ms": 286
+   },
+   {
+    "place": "Spain",
+    "word_t": 11.554,
+    "event_t": 11.3,
+    "offset_ms": -254
+   },
+   {
+    "place": "Spain",
+    "word_t": 12.054,
+    "event_t": 11.9,
+    "offset_ms": -154
+   },
+   {
+    "place": "Spanish",
+    "word_t": 15.114,
+    "event_t": 17.6,
+    "offset_ms": 2486
+   },
+   {
+    "place": "Spain",
+    "word_t": 15.774,
+    "event_t": 17.6,
+    "offset_ms": 1826
+   },
+   {
+    "place": "Spanish",
+    "word_t": 15.774,
+    "event_t": 17.6,
+    "offset_ms": 1826
+   },
+   {
+    "place": "Ceuta",
+    "word_t": 16.354,
+    "event_t": 17.6,
+    "offset_ms": 1246
+   },
+   {
+    "place": "Ceuta",
+    "word_t": 17.291,
+    "event_t": 17.6,
+    "offset_ms": 309
+   },
+   {
+    "place": "Portugal",
+    "word_t": 18.431,
+    "event_t": 18.6,
+    "offset_ms": 169
+   },
+   {
+    "place": "Portugal",
+    "word_t": 19.131,
+    "event_t": 19.1,
+    "offset_ms": -31
+   },
+   {
+    "place": "Spain",
+    "word_t": 21.771,
+    "event_t": 22.5,
+    "offset_ms": 729
+   },
+   {
+    "place": "Spain",
+    "word_t": 22.411,
+    "event_t": 22.5,
+    "offset_ms": 89
+   },
+   {
+    "place": "Morocco",
+    "word_t": 23.131,
+    "event_t": 22.5,
+    "offset_ms": -631
+   },
+   {
+    "place": "Morocco",
+    "word_t": 23.948,
+    "event_t": 24.8,
+    "offset_ms": 852
+   },
+   {
+    "place": "Morocco",
+    "word_t": 24.568,
+    "event_t": 24.8,
+    "offset_ms": 232
+   },
+   {
+    "place": "Spain",
+    "word_t": 26.048,
+    "event_t": 26.4,
+    "offset_ms": 352
+   },
+   {
+    "place": "Spain",
+    "word_t": 27.928,
+    "event_t": 26.4,
+    "offset_ms": -1528
+   },
+   {
+    "place": "Spain",
+    "word_t": 32.439,
+    "event_t": 29.8,
+    "offset_ms": -2639
+   },
+   {
+    "place": "European",
+    "word_t": 33.719,
+    "event_t": 35.3,
+    "offset_ms": 1581
+   },
+   {
+    "place": "Europe",
+    "word_t": 33.999,
+    "event_t": 35.3,
+    "offset_ms": 1301
+   },
+   {
+    "place": "Morocco",
+    "word_t": 36.115,
+    "event_t": 36.0,
+    "offset_ms": -115
+   },
+   {
+    "place": "Morocco",
+    "word_t": 36.575,
+    "event_t": 36.0,
+    "offset_ms": -575
+   },
+   {
+    "place": "Ceuta",
+    "word_t": 42.141,
+    "event_t": 40.9,
+    "offset_ms": -1241
+   },
+   {
+    "place": "Ceuta",
+    "word_t": 43.481,
+    "event_t": 40.9,
+    "offset_ms": -2581
+   },
+   {
+    "place": "New York",
+    "word_t": 47.093,
+    "event_t": 49.6,
+    "offset_ms": 2507
+   },
+   {
+    "place": "Manhattan",
+    "word_t": 49.533,
+    "event_t": 49.6,
+    "offset_ms": 67
+   },
+   {
+    "place": "Melilla",
+    "word_t": 49.873,
+    "event_t": 49.6,
+    "offset_ms": -273
+   },
+   {
+    "place": "Manhattan",
+    "word_t": 50.173,
+    "event_t": 49.6,
+    "offset_ms": -573
+   },
+   {
+    "place": "Melilla",
+    "word_t": 50.6,
+    "event_t": 51.4,
+    "offset_ms": 800
+   }
+  ]
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "file": "/workspace/research/ggt_refs/motion/ours_egypt_cur.mp4",
+ "duration": 62.81,
+ "cam_moves_per_10s": 1.91,
+ "moving_frac": 0.766,
+ "zoom_pct_s_median": 1.9,
+ "pan_h_s_median": 0.011,
+ "longest_no_camera_s": 5.33,
+ "longest_no_camera_at": 7.67,
+ "longest_no_graphic_s": 3.0,
+ "longest_no_graphic_at": 1.17,
+ "entrances_per_10s": 5.89,
+ "entrance_styles": {
+  "snap_pop": 17,
+  "soft": 5,
+  "draw_or_wipe": 13,
+  "flash_or_whip": 2
+ },
+ "transitions": {
+  "zoom_push_in": 2,
+  "zoom_pull_out": 3,
+  "pan_follow": 0,
+  "whip_blur": 0,
+  "dive_zoom_through": 3,
+  "hard_cut": 0
+ },
+ "n_places": 16,
+ "mark_share_approx": 0.69,
+ "median_offset_ms": 58,
+ "thresholds": {
+  "cam_still_max_s": 3.33,
+  "gfx_still_max_s": 2.33,
+  "entrance_min_per_10s": 2.83,
+  "moving_frac_min": 0.761,
+  "sync_tol_ms": 80,
+  "sync_share_min": 0.7,
+  "snap_lead_ms": 40,
+  "source": "medians of group ggt (5 GeoGlobeTales refs), recomputed by refmeasure.py; t901u copy-first bar"
+ },
+ "blocking": [
+  "STATIC_VIDEO cam still 5.33s at 7.67s > 3.33s",
+  "STATIC_VIDEO no-graphic 3.0s at 1.17s > 2.33s"
+ ]
+}

@@ -1,0 +1,298 @@
+{
+ "refs": {
+  "ref_O96MiXxXz6k": {
+   "file": "/workspace/research/ggt_refs/ref_O96MiXxXz6k.mp4",
+   "duration": 60.07,
+   "cam_moves_per_10s": 2.16,
+   "moving_frac": 0.947,
+   "zoom_pct_s_median": 14.71,
+   "pan_h_s_median": 0.143,
+   "longest_no_camera_s": 0.5,
+   "longest_no_camera_at": 45.83,
+   "longest_no_graphic_s": 0.5,
+   "longest_no_graphic_at": 45.83,
+   "entrances_per_10s": 2.83,
+   "entrance_styles": {
+    "draw_or_wipe": 4,
+    "snap_pop": 9,
+    "flash_or_whip": 4
+   },
+   "transitions": {
+    "zoom_push_in": 4,
+    "zoom_pull_out": 3,
+    "pan_follow": 2,
+    "whip_blur": 0,
+    "dive_zoom_through": 3,
+    "hard_cut": 2
+   },
+   "n_places": 4,
+   "mark_share_approx": 0.5,
+   "median_offset_ms": 99,
+   "group": "ggt",
+   "types": [
+    "borders",
+    "why"
+   ]
+  },
+  "ref_b-2lOYwi9q8": {
+   "file": "/workspace/research/ggt_refs/ref_b-2lOYwi9q8.mp4",
+   "duration": 88.1,
+   "cam_moves_per_10s": 0.57,
+   "moving_frac": 0.991,
+   "zoom_pct_s_median": 11.85,
+   "pan_h_s_median": 0.089,
+   "longest_no_camera_s": 0.0,
+   "longest_no_camera_at": 0.0,
+   "longest_no_graphic_s": 0.0,
+   "longest_no_graphic_at": 0.0,
+   "entrances_per_10s": 2.16,
+   "entrance_styles": {
+    "draw_or_wipe": 1,
+    "snap_pop": 18
+   },
+   "transitions": {
+    "zoom_push_in": 1,
+    "zoom_pull_out": 0,
+    "pan_follow": 3,
+    "whip_blur": 0,
+    "dive_zoom_through": 1,
+    "hard_cut": 0
+   },
+   "n_places": 13,
+   "mark_share_approx": 0.31,
+   "median_offset_ms": -20,
+   "group": "ggt",
+   "types": [
+    "borders",
+    "why"
+   ]
+  },
+  "ref_mB1U5W8nwTg": {
+   "file": "/workspace/research/ggt_refs/ref_mB1U5W8nwTg.mp4",
+   "duration": 80.6,
+   "cam_moves_per_10s": 2.36,
+   "moving_frac": 0.679,
+   "zoom_pct_s_median": 3.78,
+   "pan_h_s_median": 0.073,
+   "longest_no_camera_s": 4.67,
+   "longest_no_camera_at": 53.17,
+   "longest_no_graphic_s": 4.33,
+   "longest_no_graphic_at": 53.5,
+   "entrances_per_10s": 3.6,
+   "entrance_styles": {
+    "snap_pop": 8,
+    "flash_or_whip": 8,
+    "draw_or_wipe": 11,
+    "soft": 2
+   },
+   "transitions": {
+    "zoom_push_in": 3,
+    "zoom_pull_out": 3,
+    "pan_follow": 3,
+    "whip_blur": 0,
+    "dive_zoom_through": 7,
+    "hard_cut": 4
+   },
+   "n_places": 11,
+   "mark_share_approx": 0.18,
+   "median_offset_ms": -1060,
+   "group": "ggt",
+   "types": [
+    "why",
+    "size"
+   ]
+  },
+  "ref_v-LJaB8y438": {
+   "file": "/workspace/research/ggt_refs/ref_v-LJaB8y438.mp4",
+   "duration": 94.37,
+   "cam_moves_per_10s": 1.8,
+   "moving_frac": 0.846,
+   "zoom_pct_s_median": 8.69,
+   "pan_h_s_median": 0.086,
+   "longest_no_camera_s": 6.33,
+   "longest_no_camera_at": 32.83,
+   "longest_no_graphic_s": 2.33,
+   "longest_no_graphic_at": 49.33,
+   "entrances_per_10s": 2.01,
+   "entrance_styles": {
+    "draw_or_wipe": 7,
+    "flash_or_whip": 3,
+    "snap_pop": 9
+   },
+   "transitions": {
+    "zoom_push_in": 2,
+    "zoom_pull_out": 2,
+    "pan_follow": 7,
+    "whip_blur": 0,
+    "dive_zoom_through": 1,
+    "hard_cut": 2
+   },
+   "n_places": 2,
+   "mark_share_approx": 0.0,
+   "median_offset_ms": 3340,
+   "group": "ggt",
+   "types": [
+    "borders",
+    "why"
+   ]
+  },
+  "ref_yMplWGXdA3Q": {
+   "file": "/workspace/research/ggt_refs/ref_yMplWGXdA3Q.mp4",
+   "duration": 60.07,
+   "cam_moves_per_10s": 3.16,
+   "moving_frac": 0.838,
+   "zoom_pct_s_median": 14.75,
+   "pan_h_s_median": 0.15,
+   "longest_no_camera_s": 3.33,
+   "longest_no_camera_at": 42.33,
+   "longest_no_graphic_s": 3.33,
+   "longest_no_graphic_at": 42.33,
+   "entrances_per_10s": 3.5,
+   "entrance_styles": {
+    "draw_or_wipe": 8,
+    "flash_or_whip": 6,
+    "snap_pop": 7
+   },
+   "transitions": {
+    "zoom_push_in": 2,
+    "zoom_pull_out": 4,
+    "pan_follow": 3,
+    "whip_blur": 0,
+    "dive_zoom_through": 9,
+    "hard_cut": 2
+   },
+   "n_places": 6,
+   "mark_share_approx": 0.17,
+   "median_offset_ms": -1619,
+   "group": "ggt",
+   "types": [
+    "why"
+   ]
+  },
+  "ref2_sBbMTPhw91U": {
+   "file": "/workspace/research/ggt_refs/ref2_sBbMTPhw91U.mp4",
+   "duration": 35.55,
+   "cam_moves_per_10s": 2.81,
+   "moving_frac": 0.751,
+   "zoom_pct_s_median": 1.45,
+   "pan_h_s_median": 0.046,
+   "longest_no_camera_s": 2.72,
+   "longest_no_camera_at": 20.64,
+   "longest_no_graphic_s": 2.72,
+   "longest_no_graphic_at": 20.64,
+   "entrances_per_10s": 1.97,
+   "entrance_styles": {
+    "flash_or_whip": 5,
+    "draw_or_wipe": 2
+   },
+   "transitions": {
+    "zoom_push_in": 1,
+    "zoom_pull_out": 2,
+    "pan_follow": 3,
+    "whip_blur": 0,
+    "dive_zoom_through": 2,
+    "hard_cut": 2
+   },
+   "n_places": 9,
+   "mark_share_approx": 0.67,
+   "median_offset_ms": -119,
+   "group": "cog",
+   "types": [
+    "why"
+   ]
+  },
+  "ref3_Fbc6mTjcDqg": {
+   "file": "/workspace/research/ggt_refs/anim/ref3_h264.mp4",
+   "duration": 78.87,
+   "cam_moves_per_10s": 3.3,
+   "moving_frac": 0.827,
+   "zoom_pct_s_median": 1.42,
+   "pan_h_s_median": 0.028,
+   "longest_no_camera_s": 1.67,
+   "longest_no_camera_at": 65.67,
+   "longest_no_graphic_s": 1.33,
+   "longest_no_graphic_at": 31.83,
+   "entrances_per_10s": 2.28,
+   "entrance_styles": {
+    "flash_or_whip": 13,
+    "draw_or_wipe": 4,
+    "snap_pop": 1
+   },
+   "transitions": {
+    "zoom_push_in": 4,
+    "zoom_pull_out": 3,
+    "pan_follow": 9,
+    "whip_blur": 0,
+    "dive_zoom_through": 8,
+    "hard_cut": 6
+   },
+   "n_places": 8,
+   "mark_share_approx": 0.12,
+   "median_offset_ms": 480,
+   "group": "cog",
+   "types": [
+    "people"
+   ]
+  }
+ },
+ "medians": {
+  "ggt": {
+   "cam_moves_per_10s": 2.16,
+   "moving_frac": 0.846,
+   "zoom_pct_s_median": 11.85,
+   "pan_h_s_median": 0.089,
+   "longest_no_camera_s": 3.33,
+   "longest_no_graphic_s": 2.33,
+   "entrances_per_10s": 2.83,
+   "mark_share_approx": 0.18,
+   "median_offset_ms": -20.0,
+   "n": 5
+  },
+  "cog": {
+   "cam_moves_per_10s": 3.055,
+   "moving_frac": 0.789,
+   "zoom_pct_s_median": 1.435,
+   "pan_h_s_median": 0.037,
+   "longest_no_camera_s": 2.195,
+   "longest_no_graphic_s": 2.025,
+   "entrances_per_10s": 2.125,
+   "mark_share_approx": 0.395,
+   "median_offset_ms": 180.5,
+   "n": 2
+  },
+  "all": {
+   "cam_moves_per_10s": 2.36,
+   "moving_frac": 0.838,
+   "zoom_pct_s_median": 8.69,
+   "pan_h_s_median": 0.086,
+   "longest_no_camera_s": 2.72,
+   "longest_no_graphic_s": 2.33,
+   "entrances_per_10s": 2.28,
+   "mark_share_approx": 0.18,
+   "median_offset_ms": -20.0,
+   "n": 7
+  }
+ },
+ "thresholds": {
+  "cam_still_max_s": 3.33,
+  "gfx_still_max_s": 2.33,
+  "entrance_min_per_10s": 2.83,
+  "moving_frac_min": 0.761,
+  "sync_tol_ms": 80,
+  "sync_share_min": 0.7,
+  "snap_lead_ms": 40,
+  "source": "medians of group ggt (5 GeoGlobeTales refs), recomputed by refmeasure.py; t901u copy-first bar"
+ },
+ "type_coverage": {
+  "size": 1,
+  "people": 1,
+  "borders": 3,
+  "why": 6,
+  "route": 0
+ },
+ "types_under_2": [
+  "size",
+  "people",
+  "route"
+ ]
+}

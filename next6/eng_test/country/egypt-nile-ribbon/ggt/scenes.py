@@ -31,16 +31,17 @@ HV=(31,26.5,22)
 # ---- L01-L02 hero (frame 0 = cover; v9 egypt look)
 CAM.extend([(end('L02'),31.0,26.6,20.5)]); hook_flyin(HV); hb=end('L02')+0.1; HA=0.75   # hero labels pop once the fly-in lands
 Label('NILE',geo(31.2,29.8),HA,hb,120,YEL,dx=190,dy=-60)   # t892u: sits right against the river (no leader line)
-Label('EGYPT',geo(28.0,26.0),HA,hb,70); Badge('egypt_flag.png',geo(28.0,26.0),HA,hb,dy=-95)
+Label('EGYPT',geo(28.0,26.0),HA,min(hb,wi('L02','squeeze')-0.15),70); Badge('egypt_flag.png',geo(28.0,26.0),HA,min(hb,wi('L02','squeeze')-0.15),dy=-95)  # t899u: clear before WHY HERE? (ZONES)
 Prop('raw_pyr.jpg',scr(300,1200),HA+0.1,hb,360)
 CountUp(0,95,'{:.0f}% OF PEOPLE?',on('NILE',HA),max(HA+0.05,wi('L01','ninety')-0.1),wi('L02','hundred')-0.35,dur=0.8,size=62,col=YEL); AN.A[-1]['dy']=-100   # t892u: stacked on the NILE label
 CountUp(0,100,'{:.0f}M+ PEOPLE',on('NILE',HA),wi('L02','hundred')-0.1,hb,dur=0.7,size=62,col=YEL); AN.A[-1]['dy']=-100
 # t892u: the arrow whose tail sat under 'WHY HERE?' (a leader in disguise) is gone; the question sits on the valley itself
-TypeLabel('WHY HERE?',geo(32.9,25.6),wi('L02','squeeze')-0.1,hb,58,col=(255,255,255)); AN.A[-1]['dx']=175
+TypeLabel('WHY HERE?',geo(31.6,28.8),wi('L02','squeeze')-0.1,hb,58,col=(255,255,255)); AN.A[-1]['dx']=40  # same cluster as NILE
 # ---- L03-L04 desert & rain
 CAM+= [(beg('L03')-0.1,31.0,26.6,20.5),(beg('L03')+0.9,28.3,25.8,13)]
 a3=beg('L03')+0.6; e4=end('L04')+0.1; Flash(beg('L03')+0.05)
-Label('DESERT',geo(27.5,26.5),a3,e4,110,(255,200,120))
+Loop(geo(27.5,26.5),a3,e4,72)
+Label('DESERT',geo(27.5,26.5),a3,e4,110,(255,200,120))  # t899u region mark
 # t884u: amateur sun-on-tile icon retired; the clean DESERT label reads better
 CountUp(0,51,'{:.0f} mm / YEAR',on('DESERT',a3),wi('L04','fifty')-0.05,e4,dur=0.9,size=66,col=YEL); AN.A[-1]['dy']=95   # t892u: fused under the DESERT label
 Label('SOUTH: ~0',geo(28.3,23.9),wi('L04','zero')-0.15,e4,58,(160,220,255))   # t892u: on the southern desert itself
@@ -55,8 +56,11 @@ Label('NILE',geo(31.24,28.3),a5,e5,70,dx=-135)
 # ---- L06 Delta
 CAM+= [(end('L05')+0.05,31.2,26.3,15),(beg('L06')+1.0,31.05,30.5,3.4)]   # t892u: Cairo framed higher so its label clears the subtitles
 a6=beg('L06')+0.8; e6=end('L06')+0.1
-Label('CAIRO',geo(31.24,30.04),a6,e6,62,dx=-150)   # t892u: no marker dot, the label sits on the city
+Loop(geo(31.24,30.04),a6,e6,54)   # t899u region mark (Cairo)
+Label('CAIRO',geo(31.24,30.04),a6,e6,62,dx=-150)
+Loop(geo(30.45,31.33),wi('L06','rosetta')-0.1,e6,48)
 Label('ROSETTA',geo(30.45,31.33),wi('L06','rosetta')-0.1,e6,50,dx=70,dy=-80)
+Loop(geo(31.80,31.33),wi('L06','damietta')-0.1,e6,48)
 Label('DAMIETTA',geo(31.80,31.33),wi('L06','damietta')-0.1,e6,50,dx=-70,dy=-80)
 Label('DELTA',geo(31.05,30.85),wi('L06','delta')-0.1,e6,96,YEL)
 Arrow(geo(31.15,30.25),geo(30.55,31.15),wi('L06','two')-0.1,e6,col=(120,220,255),bend=0.15)
@@ -64,7 +68,7 @@ Arrow(geo(31.3,30.25),geo(31.75,31.15),wi('L06','two'),e6,col=(120,220,255),bend
 # ---- L07 ribbon of farms (valley close)
 CAM+= [(end('L06')+1.05,31.05,30.5,3.4),(beg('L07')+1.8,31.0,27.9,4.2)]   # t893u: hold on the Delta so DELTA can be read
 a7=beg('L07')+0.7; e7=end('L07')+0.1
-Prop('raw_wheat.jpg',scr(800,1176),wi('L07','farms')-0.1,e7,300)
+Prop('raw_wheat.jpg',scr(800,1164),wi('L07','farms')-0.1,e7,300)
 Label('FARMS',geo(30.85,28.4),wi('L07','farms')-0.05,e7,56,dx=-140); Label('TOWNS',geo(30.85,27.9),wi('L07','towns')-0.05,e7,56,dx=-140)
 Label('CITIES',geo(30.85,27.4),wi('L07','cities')-0.05,e7,56,dx=-140)
 # ---- L08-L09 33,000 km2 ~ Belgium
@@ -80,9 +84,9 @@ Label('≈ SAME AREA',geo(27.6,25.8),wi('L09','size')-0.1,e9,56,dy=80)
 CAM+= [(beg('L10')+0.3,30.3,26.8,15),(beg('L10')+1.2,30.5,26.6,21)]
 a10=beg('L10')+0.5; e11=end('L11')+0.1
 CountryFill(egy,beg('L10')+0.6,e11,line='L10',flag=HERE+'/props/egypt_flag.png',col=(255,170,60),dur=0.6,txt='egypt_area'); OutlineDraw(egy,beg('L10')+0.5,e11,(255,230,170),dur=1.0,width=5)
-Label('EGYPT',geo(27.5,27.5),a10,e11,80); Badge('egypt_flag.png',geo(27.5,27.5),a10+0.1,e11,dy=-100)
+Label('EGYPT',geo(27.5,27.5),a10,wi('L11','four')-0.25,80); Badge('egypt_flag.png',geo(27.5,27.5),a10+0.1,wi('L11','four')-0.25,dy=-100)  # clears before VALLEY < 4%
 CountUp(0,1000000,'~{:,.0f} km²',geo(27.5,27.5),wi('L10','million')-0.15,e11,dur=1.0,size=66,col=YEL); AN.A[-1]['dy']=85; AN.A[-1]['dx']=40
-Label('VALLEY < 4%',geo(31.0,27.6),wi('L11','four')-0.15,e11,62,(150,255,140),dx=150)
+Label('VALLEY < 4%',geo(31.0,28.2),wi('L11','four')-0.15,e11,62,(150,255,140),dx=180,dy=-40)  # clear UI band
 # ---- L12 95%
 CAM+= [(end('L11')+0.1,30.5,26.6,21),(beg('L12')+0.8,31.0,27.4,13)]; Flash(end('L11')+0.2)
 a12=beg('L12')+0.6; e12=end('L12')+0.1

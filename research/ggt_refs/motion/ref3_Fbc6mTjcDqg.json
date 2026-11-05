@@ -1,0 +1,398 @@
+{
+ "file": "ref3_h264.mp4",
+ "duration": 78.87,
+ "camera": {
+  "moves_per_10s": 3.3,
+  "n_move_segments": 26,
+  "moving_frac": 0.827,
+  "zoom_pct_s_median": 1.42,
+  "pan_h_s_median": 0.028,
+  "longest_no_camera_s": 1.83,
+  "longest_no_camera_at": 65.67,
+  "move_segments": [
+   [
+    0.17,
+    0.5
+   ],
+   [
+    0.67,
+    3.67
+   ],
+   [
+    4.5,
+    5.67
+   ],
+   [
+    6.0,
+    12.0
+   ],
+   [
+    12.17,
+    12.67
+   ],
+   [
+    13.33,
+    17.67
+   ],
+   [
+    18.17,
+    19.33
+   ],
+   [
+    20.0,
+    24.17
+   ],
+   [
+    25.17,
+    26.0
+   ],
+   [
+    26.33,
+    31.83
+   ],
+   [
+    33.33,
+    39.33
+   ],
+   [
+    39.67,
+    39.83
+   ],
+   [
+    40.0,
+    41.5
+   ],
+   [
+    41.67,
+    48.0
+   ],
+   [
+    48.17,
+    48.5
+   ],
+   [
+    49.83,
+    51.5
+   ],
+   [
+    51.67,
+    54.17
+   ],
+   [
+    54.33,
+    54.67
+   ],
+   [
+    54.83,
+    55.17
+   ],
+   [
+    55.33,
+    56.33
+   ],
+   [
+    58.0,
+    58.17
+   ],
+   [
+    58.33,
+    59.0
+   ],
+   [
+    59.17,
+    65.67
+   ],
+   [
+    67.5,
+    68.33
+   ],
+   [
+    68.67,
+    73.5
+   ],
+   [
+    73.83,
+    78.83
+   ]
+  ]
+ },
+ "graphics": {
+  "entrances_per_10s": 1.14,
+  "n_entrances": 9,
+  "median_gap_s": 2.05,
+  "p90_gap_s": 21.47,
+  "max_gap_s": 28.4,
+  "style_counts": {
+   "draw_or_wipe": 7,
+   "flash_or_whip": 2
+  },
+  "longest_no_graphic_s": 1.5,
+  "longest_no_graphic_at": 31.83,
+  "event_times": [
+   0.5,
+   2.2,
+   4.0,
+   5.5,
+   33.9,
+   36.2,
+   54.7,
+   56.3,
+   67.0
+  ]
+ },
+ "region_marks": {
+  "narrated_places": [
+   {
+    "t": 0.76,
+    "name": "Taliban"
+   },
+   {
+    "t": 1.24,
+    "name": "Taliban"
+   },
+   {
+    "t": 6.2,
+    "name": "Afghanistan"
+   },
+   {
+    "t": 7.12,
+    "name": "Afghanistan"
+   },
+   {
+    "t": 16.36,
+    "name": "American"
+   },
+   {
+    "t": 16.84,
+    "name": "American"
+   },
+   {
+    "t": 16.96,
+    "name": "USA"
+   },
+   {
+    "t": 26.56,
+    "name": "Pakistan"
+   },
+   {
+    "t": 27.2,
+    "name": "Pakistan"
+   },
+   {
+    "t": 38.8,
+    "name": "America"
+   },
+   {
+    "t": 39.4,
+    "name": "America"
+   },
+   {
+    "t": 46.28,
+    "name": "American"
+   },
+   {
+    "t": 46.8,
+    "name": "American"
+   },
+   {
+    "t": 46.8,
+    "name": "USA"
+   },
+   {
+    "t": 48.52,
+    "name": "Taliban"
+   },
+   {
+    "t": 48.96,
+    "name": "Taliban"
+   },
+   {
+    "t": 51.28,
+    "name": "Afghanistan"
+   },
+   {
+    "t": 52.0,
+    "name": "Afghanistan"
+   },
+   {
+    "t": 66.48,
+    "name": "America"
+   },
+   {
+    "t": 67.24,
+    "name": "America"
+   },
+   {
+    "t": 74.16,
+    "name": "Taliban"
+   },
+   {
+    "t": 75.4,
+    "name": "Afghanistan"
+   },
+   {
+    "t": 75.4,
+    "name": "Taliban"
+   },
+   {
+    "t": 76.2,
+    "name": "Afghanistan"
+   }
+  ],
+  "n_places": 24,
+  "n_marked_approx": 5,
+  "mark_share_approx": 0.21,
+  "note": "approx=local-event within 1.0s of place mention; ours also get scene-audit below"
+ },
+ "beat_sync": {
+  "n_place_mentions": 24,
+  "median_offset_ms": -480,
+  "share_within_m80_p350": 0.0,
+  "offsets": [
+   {
+    "place": "Taliban",
+    "word_t": 0.76,
+    "event_t": 0.5,
+    "offset_ms": -260
+   },
+   {
+    "place": "Taliban",
+    "word_t": 1.24,
+    "event_t": 0.5,
+    "offset_ms": -740
+   },
+   {
+    "place": "Afghanistan",
+    "word_t": 6.2,
+    "event_t": 5.5,
+    "offset_ms": -700
+   },
+   {
+    "place": "Afghanistan",
+    "word_t": 7.12,
+    "event_t": 5.5,
+    "offset_ms": -1620
+   },
+   {
+    "place": "American",
+    "word_t": 16.36,
+    "event_t": 5.5,
+    "offset_ms": -10860
+   },
+   {
+    "place": "American",
+    "word_t": 16.84,
+    "event_t": 5.5,
+    "offset_ms": -11340
+   },
+   {
+    "place": "USA",
+    "word_t": 16.96,
+    "event_t": 5.5,
+    "offset_ms": -11460
+   },
+   {
+    "place": "Pakistan",
+    "word_t": 26.56,
+    "event_t": 33.9,
+    "offset_ms": 7340
+   },
+   {
+    "place": "Pakistan",
+    "word_t": 27.2,
+    "event_t": 33.9,
+    "offset_ms": 6700
+   },
+   {
+    "place": "America",
+    "word_t": 38.8,
+    "event_t": 36.2,
+    "offset_ms": -2600
+   },
+   {
+    "place": "America",
+    "word_t": 39.4,
+    "event_t": 36.2,
+    "offset_ms": -3200
+   },
+   {
+    "place": "American",
+    "word_t": 46.28,
+    "event_t": 54.7,
+    "offset_ms": 8420
+   },
+   {
+    "place": "American",
+    "word_t": 46.8,
+    "event_t": 54.7,
+    "offset_ms": 7900
+   },
+   {
+    "place": "USA",
+    "word_t": 46.8,
+    "event_t": 54.7,
+    "offset_ms": 7900
+   },
+   {
+    "place": "Taliban",
+    "word_t": 48.52,
+    "event_t": 54.7,
+    "offset_ms": 6180
+   },
+   {
+    "place": "Taliban",
+    "word_t": 48.96,
+    "event_t": 54.7,
+    "offset_ms": 5740
+   },
+   {
+    "place": "Afghanistan",
+    "word_t": 51.28,
+    "event_t": 54.7,
+    "offset_ms": 3420
+   },
+   {
+    "place": "Afghanistan",
+    "word_t": 52.0,
+    "event_t": 54.7,
+    "offset_ms": 2700
+   },
+   {
+    "place": "America",
+    "word_t": 66.48,
+    "event_t": 67.0,
+    "offset_ms": 520
+   },
+   {
+    "place": "America",
+    "word_t": 67.24,
+    "event_t": 67.0,
+    "offset_ms": -240
+   },
+   {
+    "place": "Taliban",
+    "word_t": 74.16,
+    "event_t": 67.0,
+    "offset_ms": -7160
+   },
+   {
+    "place": "Afghanistan",
+    "word_t": 75.4,
+    "event_t": 67.0,
+    "offset_ms": -8400
+   },
+   {
+    "place": "Taliban",
+    "word_t": 75.4,
+    "event_t": 67.0,
+    "offset_ms": -8400
+   },
+   {
+    "place": "Afghanistan",
+    "word_t": 76.2,
+    "event_t": 67.0,
+    "offset_ms": -9200
+   }
+  ]
+ }
+}

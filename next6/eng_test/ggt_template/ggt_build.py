@@ -2,7 +2,7 @@
 """GlobeFlip GGT builder (non-interactive).   python3 ggt_build.py build <slug> [--workers N] [--force-tts]
 Inputs (AI-written, in country/<slug>/):  ggt/episode.json (with "variant"), ggt/lines.json, ggt/FACTCHECK.json, meta.json (24 localizations),
   ggt/props/ (props listed in episode.json "props"; every asset must be in ggt_template/ASSET_LICENSES.json), ggt/scenes.py (choreography spec; imports ggt_template/engine.py).
-Stages: validate -> tts -> layers+check -> render -> mix -> mux+cover -> sheet -> layout -> package -> cleanup.  Writes ggt/build_summary.json.
+Stages: validate -> tts -> layers+check -> render -> mix -> mux+cover -> refgate (refmeasure.py vs ref medians) -> sheet -> layout -> package -> cleanup.  Writes ggt/build_summary.json.
 Exit 0 only when every stage is ok. Never uploads; never calls thumbnails.set; no network except cached S2-2016 tile fetch (maps3/tiles)."""
 import os, sys, json, time, subprocess, hashlib, resource, shutil, glob, re
 ROOT="/workspace/next6/eng_test"; TPL=os.path.dirname(os.path.abspath(__file__))
@@ -132,7 +132,7 @@ def main(argv):
         lic=[f"(0.0, 'LICENCE', {x!r}, '')" for x in ae]+[f"(0.0, 'META_URL', {x!r}, '')" for x in mu]; issues+=lic; hard+=lic
         rub=[json.loads(l[7:]) for l in r.stdout.splitlines() if l.startswith("RUBRIC ")]
         quality=dict(rubric="amateur-look rubric per beat, 0-5 each, any score < 3 = blocking AMATEUR line (QC_RULES.md)",min_score=3,beats=rub[0] if rub else [])
-        json.dump(dict(command="python3 scenes.py check",rules_doc="research/ggt_refs/QC_RULES.md",quality=quality,pass_criteria="ALL issue lines are blocking (QC_RULES.md) except OVERLAP pairs listed in episode.json check_ignore. Rules: CUT, OVERLAP, UI, STATIC, CLUTTER, NUMBERS, WORDS, STALE, DUPBADGE, DUPLABEL, CHROME (series title <= 2.5 s), ROT (any non-subtitle text != 0 deg), CAPGAP (< 77 px to the subtitle box), SPACING (people < 120 px, other objects < 48 px), EDGE (< 40 px to frame edge), SIZE (props 9-21 % W, badges 6-11 %, icons 6-12 %, people 14-26 %, hero 30-40 %), NAMEDUP (label repeats an on-screen person tag), ANCHOR (label with a screen anchor or an absent on() target), ZONES (text in 3 vertical zones at once), LICENCE (asset not in ASSET_LICENSES.json / sha1 changed / not commercial), META_URL (http:// or https:// in a meta title/description, any language), AMATEUR (rubric score < 3), LEADER / LDOT / LLINE / LDIST (t892u: no leader line, no marker dot within 140 px of text, no arrow end within 30 px of text, label box <= 60 px from its anchor point / ring / on() element), DWELL (t893u: every non-subtitle text fully visible >= max(1.2 s, 0.25 s/word + 0.6 s), in-animation excluded), CHURN (t893u: an exit / ticker change < 0.8 s from another text change of the same beat cluster). Legacy summary:  0 CUT, 0 OVERLAP (>4% of smaller bbox) among labels/props/subtitles (badges exempt, episode.json check_ignore pairs allowed), 0 UI (label/prop bbox below y=1500 or in the right action-button column x>990,y>880), 0 STATIC (>3.0 s with no camera change and no new element), declutter (t875u): 0 CLUTTER (>3 text labels on screen), 0 NUMBERS (>1 big number), 0 WORDS (label >3 words), 0 STALE (label past the end of the next narration line), 0 DUPBADGE/DUPLABEL, 0 CHROME (series tag past 4 s)",issues=issues,blocking=hard),open(f"{WK}/check.json","w"),indent=1)
+        json.dump(dict(command="python3 scenes.py check",rules_doc="research/ggt_refs/QC_RULES.md",quality=quality,pass_criteria="ALL issue lines are blocking (QC_RULES.md) except OVERLAP pairs listed in episode.json check_ignore. Rules: CUT, OVERLAP, UI, STATIC, CLUTTER, NUMBERS, WORDS, STALE, DUPBADGE, DUPLABEL, CHROME (series title <= 2.5 s), ROT (any non-subtitle text != 0 deg), CAPGAP (< 77 px to the subtitle box), SPACING (people < 120 px, other objects < 48 px), EDGE (< 40 px to frame edge), SIZE (props 9-21 % W, badges 6-11 %, icons 6-12 %, people 14-26 %, hero 30-40 %), NAMEDUP (label repeats an on-screen person tag), ANCHOR (label with a screen anchor or an absent on() target), ZONES (text in 3 vertical zones at once), LICENCE (asset not in ASSET_LICENSES.json / sha1 changed / not commercial), META_URL (http:// or https:// in a meta title/description, any language), AMATEUR (rubric score < 3), LEADER / LDOT / LLINE / LDIST (t892u: no leader line, no marker dot within 140 px of text, no arrow end within 30 px of text, label box <= 60 px from its anchor point / ring / on() element), DWELL (t893u: every non-subtitle text fully visible >= max(1.2 s, 0.25 s/word + 0.6 s), in-animation excluded), CHURN (t893u: an exit / ticker change < 0.8 s from another text change of the same beat cluster). Legacy summary:  0 CUT, 0 OVERLAP (>4% of smaller bbox) among labels/props/subtitles (badges exempt, episode.json check_ignore pairs allowed), 0 UI (label/prop bbox below y=1500 or in the right action-button column x>990,y>880), 0 STATIC (cam or gfx still >3.5 s, OF thresholds; MOTION.md), 0 REGION_MARK, 0 BEAT_SYNC (rate>=2.5/10s, sync>=0.70), declutter (t875u): 0 CLUTTER (>3 text labels on screen), 0 NUMBERS (>1 big number), 0 WORDS (label >3 words), 0 STALE (label past the end of the next narration line), 0 DUPBADGE/DUPLABEL, 0 CHROME (series tag past 4 s)",issues=issues,blocking=hard),open(f"{WK}/check.json","w"),indent=1)
         return not hard,f"{len(issues)} issue(s), {len(hard)} blocking"+(f": {hard[:4]}" if hard else "")
     def v_render():
         if run(["nice","-n","10","python3","scenes.py","render",str(nw)],HERE,LOG): return False,"render failed"
@@ -150,6 +150,16 @@ def main(argv):
         E=json.load(open(f"{HERE}/episode.json")); lo,hi=E.get("length",{}).get("min",10),E.get("length",{}).get("max",180)
         kinds=[s["codec_type"] for s in p["streams"]]; ok=lo<=dur<=hi and "audio" in kinds and any(s.get("height")==1920 for s in p["streams"])
         return ok,f"{dur:.2f}s (range {lo}-{hi}) streams={kinds}"
+    def v_refgate():
+        """t904u: measure the built mp4 with refmeasure.py (same method as the refs) and block on the ref-median thresholds"""
+        r=subprocess.run(["nice","-n","10","python3",f"{TPL}/refmeasure.py","ours",slug,info["mp4"],"--out",f"{HERE}/refgate.json"],capture_output=True,text=True)
+        open(LOG,"a").write(r.stdout+r.stderr); blk=[l[6:] for l in r.stdout.splitlines() if l.startswith("BLOCK ")]
+        try:
+            C=json.load(open(f"{WK}/check.json")); C["refgate"]=json.load(open(f"{HERE}/refgate.json")); C["blocking"]=C.get("blocking",[])+[f"(0.0, 'REFGATE', {x!r}, '')" for x in blk]
+            json.dump(C,open(f"{WK}/check.json","w"),indent=1)
+        except Exception as ex: blk.append(f"refgate merge failed: {ex}")
+        m=[l for l in r.stdout.splitlines() if l.startswith("METRICS ")]
+        return r.returncode==0 and not blk,(m[0][8:] if m else "")[:300]+(f" BLOCK: {blk}" if blk else "")
     def v_sheet():
         d=info["duration"]; ts=[0.0]+[round(d*(i+0.5)/11,2) for i in range(11)]
         code=f"import sys;sys.path.insert(0,'{TPL}');import engine as E;E.G['WK']='{WK}';E.sheet('{EPD}/qc_sheet_{slug}.jpg',{ts},src='{info['mp4']}')"
@@ -167,7 +177,7 @@ def main(argv):
             else: fr+=os.path.getsize(p); os.remove(p)
         return True,f"freed {fr/1e6:.0f} MB"
     ok=True
-    for n,fn in [("validate",v_validate),("tts",v_tts),("check",v_check),("render",v_render),("mix",v_mix),("mux",v_mux),("sheet",v_sheet),("layout",v_layout),("package",v_package),("cleanup",v_cleanup)]:
+    for n,fn in [("validate",v_validate),("tts",v_tts),("check",v_check),("render",v_render),("mix",v_mix),("mux",v_mux),("refgate",v_refgate),("sheet",v_sheet),("layout",v_layout),("package",v_package),("cleanup",v_cleanup)]:
         if not stage(n,fn): ok=False; break
     ru=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss; rs=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     S.update(ok=ok,mp4=info.get("mp4"),duration=info.get("duration"),hero_cover_t=info.get("cover_t",0.0),cover=f"{EPD}/thumb/cover_{slug}.jpg" if ok else None,

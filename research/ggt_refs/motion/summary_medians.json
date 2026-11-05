@@ -1,0 +1,75 @@
+{
+ "ggt_medians": {
+  "cam10": 2.17,
+  "mov": 0.846,
+  "zoom": 11.85,
+  "pan": 0.089,
+  "still": 3.5,
+  "ent10": 2.5,
+  "ng": 3.5,
+  "mark": 0.25,
+  "off": 210.0,
+  "sync": 0.0
+ },
+ "ours_before": {
+  "ours_alaska_cur": {
+   "cam10": 1.43,
+   "mov": 0.708,
+   "zoom": 2.12,
+   "pan": 0.013,
+   "still": 8.83,
+   "ent10": 3.24,
+   "ng": 8.83,
+   "mark": 0.55,
+   "off": -199,
+   "sync": 0.23,
+   "styles": {
+    "draw_or_wipe": 7,
+    "flash_or_whip": 5,
+    "snap_pop": 13
+   },
+   "nplaces": 62,
+   "dur": 77.17
+  },
+  "ours_spain_cur": {
+   "cam10": 1.99,
+   "mov": 0.796,
+   "zoom": 1.46,
+   "pan": 0.009,
+   "still": 3.17,
+   "ent10": 4.55,
+   "ng": 2.67,
+   "mark": 0.65,
+   "off": 79,
+   "sync": 0.21,
+   "styles": {
+    "draw_or_wipe": 16,
+    "flash_or_whip": 5,
+    "snap_pop": 7,
+    "soft": 4
+   },
+   "nplaces": 52,
+   "dur": 70.47
+  },
+  "ours_egypt_cur": {
+   "cam10": 1.91,
+   "mov": 0.766,
+   "zoom": 1.9,
+   "pan": 0.011,
+   "still": 5.5,
+   "ent10": 4.15,
+   "ng": 4.67,
+   "mark": 0.48,
+   "off": 9,
+   "sync": 0.12,
+   "styles": {
+    "draw_or_wipe": 6,
+    "flash_or_whip": 2,
+    "snap_pop": 17,
+    "soft": 1
+   },
+   "nplaces": 33,
+   "dur": 62.81
+  }
+ }
+}

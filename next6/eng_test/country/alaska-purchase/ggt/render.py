@@ -46,7 +46,11 @@ def prop_sprite(name,w,rot=0):
     p=p.crop(p.getbbox()); p=p.resize((w,int(p.height*w/p.width)),Image.LANCZOS)
     if rot: p=p.rotate(rot,expand=True,resample=Image.BICUBIC)
     pad=40; o=Image.new('RGBA',(p.width+2*pad,p.height+2*pad)); sh=Image.new('RGBA',p.size,(0,0,0,0)); sh.putalpha(p.getchannel('A').point(lambda v:int(v*0.5)))
-    o.paste(sh,(pad+14,pad+22),sh); o=o.filter(ImageFilter.GaussianBlur(10)); o.alpha_composite(p,(pad,pad)); return o
+    o.paste(sh,(pad+14,pad+22),sh); o=o.filter(ImageFilter.GaussianBlur(10))
+    # t902u COPY (GGT O96/mB1U stickers): white die-cut outline ~2.2 % of width around the prop, under the art, over the shadow
+    st=max(4,int(round(w*0.022))); A=Image.new('L',o.size,0); A.paste(p.getchannel('A'),(pad,pad)); ring=A.filter(ImageFilter.MaxFilter(2*st+1)).filter(ImageFilter.GaussianBlur(1.2))
+    wl=Image.new('RGBA',o.size,(255,255,255,0)); wl.putalpha(ring); o.alpha_composite(wl)
+    o.alpha_composite(p,(pad,pad)); return o
 def badge_sprite(name,d=96):
     f=Image.open(f'{PR}/{name}').convert('RGB'); s=min(f.size); f=f.crop(((f.width-s)//2,(f.height-s)//2,(f.width+s)//2,(f.height+s)//2)).resize((d,d),Image.LANCZOS)
     m=Image.new('L',(d*4,d*4)); ImageDraw.Draw(m).ellipse([0,0,d*4-1,d*4-1],fill=255); m=m.resize((d,d),Image.LANCZOS)
@@ -58,13 +62,47 @@ def badge_sprite(name,d=96):
 def ease(u): u=min(1,max(0,u)); return u*u*u*(u*(6*u-15)+10)
 CAM=[]   # (t, lon, lat, hdeg)
 HOLD=set(); G={}
-def apply_drift(rate=0.045,cap=0.14,min_dt=0.8,sign=-1):
-    # same as ggt_template/engine.py: every hold becomes a slow linear push-in
+# COPY (MOTION.md): match ggt_template/engine.py drift + ensure_cam_motion
+DRIFT=dict(rate=0.10,cap=0.30,min_dt=0.50,sign=-1,pan_frac=0.0)
+import json as _j
+try: _TH=_j.load(open('/workspace/next6/eng_test/ggt_template/refs_metrics.json')).get('thresholds') or {}
+except Exception: _TH={}
+CAM_STILL_LIM=float(_TH.get('cam_still_max_s',3.5)); GFX_STILL_LIM=float(_TH.get('gfx_still_max_s',3.5))
+def apply_drift(rate=None,cap=None,min_dt=None,sign=None):
+    rate=DRIFT['rate'] if rate is None else rate; cap=DRIFT['cap'] if cap is None else cap
+    min_dt=DRIFT['min_dt'] if min_dt is None else min_dt; sign=DRIFT['sign'] if sign is None else sign
     CAM.sort(key=lambda k:k[0]); orig=[tuple(k) for k in CAM]
     for i in range(1,len(CAM)):
         a,b=orig[i-1],orig[i]; dt=b[0]-a[0]
         if dt>=min_dt and abs(a[1]-b[1])<1e-6 and abs(a[2]-b[2])<1e-6 and abs(a[3]-b[3])<1e-6:
-            CAM[i]=(b[0],CAM[i-1][1],CAM[i-1][2],CAM[i-1][3]*(1-sign*min(cap,rate*dt))); HOLD.add(round(a[0],4))
+            rate_eff=rate*(0.35 if a[3]<2.0 else 1.0)
+            z=1-sign*min(cap,rate_eff*dt)
+            dlon=DRIFT['pan_frac']*a[3]*sign*((-1)**i); dlat=DRIFT['pan_frac']*a[3]*0.35*((-1)**(i+1))
+            CAM[i]=(b[0],a[1]+dlon,a[2]+dlat,a[3]*z); HOLD.add(round(a[0],4))
+def _of_moving(c0,c1,dt,margin=1.0):
+    if dt<=1e-9: return False
+    zoom=abs(math.log(max(1e-9,c1[2])/max(1e-9,c0[2])))/dt*100
+    pan=math.hypot((c1[0]-c0[0])*math.cos(math.radians((c0[1]+c1[1])/2)), c1[1]-c0[1])/max(c1[2],1e-9)/dt
+    return zoom>1.0*margin or pan>0.02*margin
+def ensure_cam_motion(total=None):
+    CAM.sort(key=lambda k:k[0]); total=total or (CAM[-1][0] if CAM else 0)
+    if len(CAM)<2 or total<=0: return
+    step=0.25; prev=cam_at(0); last_move=0.0; inserts=[]; t=step
+    while t<=total+1e-6:
+        c=cam_at(t)
+        if _of_moving(prev,c,step,margin=2.0): last_move=t   # 2x safety margin: eased drift tails read as still in the video OF
+        elif t-last_move>CAM_STILL_LIM*0.75:
+            mid=last_move+CAM_STILL_LIM*0.4; lo,la,hd=cam_at(mid)
+            if hd<5.0: last_move=t
+            else:   # alternate push-in (x0.90) / base curve so consecutive inserts never sit at the same zoom (t902u)
+                inserts.append((mid, lo, la, hd*(0.90 if len(inserts)%2==0 else 1.0))); last_move=mid
+        prev=c; t=round(t+step,4)
+    for k in inserts:
+        near=[j for j,c in enumerate(CAM) if abs(k[0]-c[0])<0.2]
+        if near:   # retarget the nearby drift key instead of dropping the push (t902u: hook stayed still)
+            j=near[0]; c=CAM[j]; CAM[j]=(c[0],c[1],c[2],min(c[3],k[3])); continue
+        CAM.append(k)
+    CAM.sort(key=lambda k:k[0])
 def cam_at(t):
     if t<=CAM[0][0]: k=CAM[0]; return k[1],k[2],k[3]
     for a,b in zip(CAM,CAM[1:]):

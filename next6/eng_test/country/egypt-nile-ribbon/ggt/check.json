@@ -14,7 +14,7 @@
    },
    {
     "line": "L02",
-    "motion_continuity": 4.0,
+    "motion_continuity": 5.0,
     "anchored_text": 5.0,
     "icon_style": 5.0,
     "natural_highlights": 5.0
@@ -98,7 +98,48 @@
    }
   ]
  },
- "pass_criteria": "ALL issue lines are blocking (QC_RULES.md) except OVERLAP pairs listed in episode.json check_ignore. Rules: CUT, OVERLAP, UI, STATIC, CLUTTER, NUMBERS, WORDS, STALE, DUPBADGE, DUPLABEL, CHROME (series title <= 2.5 s), ROT (any non-subtitle text != 0 deg), CAPGAP (< 77 px to the subtitle box), SPACING (people < 120 px, other objects < 48 px), EDGE (< 40 px to frame edge), SIZE (props 9-21 % W, badges 6-11 %, icons 6-12 %, people 14-26 %, hero 30-40 %), NAMEDUP (label repeats an on-screen person tag), ANCHOR (label with a screen anchor or an absent on() target), ZONES (text in 3 vertical zones at once), LICENCE (asset not in ASSET_LICENSES.json / sha1 changed / not commercial), META_URL (http:// or https:// in a meta title/description, any language), AMATEUR (rubric score < 3), LEADER / LDOT / LLINE / LDIST (t892u: no leader line, no marker dot within 140 px of text, no arrow end within 30 px of text, label box <= 60 px from its anchor point / ring / on() element), DWELL (t893u: every non-subtitle text fully visible >= max(1.2 s, 0.25 s/word + 0.6 s), in-animation excluded), CHURN (t893u: an exit / ticker change < 0.8 s from another text change of the same beat cluster). Legacy summary:  0 CUT, 0 OVERLAP (>4% of smaller bbox) among labels/props/subtitles (badges exempt, episode.json check_ignore pairs allowed), 0 UI (label/prop bbox below y=1500 or in the right action-button column x>990,y>880), 0 STATIC (>3.0 s with no camera change and no new element), declutter (t875u): 0 CLUTTER (>3 text labels on screen), 0 NUMBERS (>1 big number), 0 WORDS (label >3 words), 0 STALE (label past the end of the next narration line), 0 DUPBADGE/DUPLABEL, 0 CHROME (series tag past 4 s)",
+ "pass_criteria": "ALL issue lines are blocking (QC_RULES.md) except OVERLAP pairs listed in episode.json check_ignore. Rules: CUT, OVERLAP, UI, STATIC, CLUTTER, NUMBERS, WORDS, STALE, DUPBADGE, DUPLABEL, CHROME (series title <= 2.5 s), ROT (any non-subtitle text != 0 deg), CAPGAP (< 77 px to the subtitle box), SPACING (people < 120 px, other objects < 48 px), EDGE (< 40 px to frame edge), SIZE (props 9-21 % W, badges 6-11 %, icons 6-12 %, people 14-26 %, hero 30-40 %), NAMEDUP (label repeats an on-screen person tag), ANCHOR (label with a screen anchor or an absent on() target), ZONES (text in 3 vertical zones at once), LICENCE (asset not in ASSET_LICENSES.json / sha1 changed / not commercial), META_URL (http:// or https:// in a meta title/description, any language), AMATEUR (rubric score < 3), LEADER / LDOT / LLINE / LDIST (t892u: no leader line, no marker dot within 140 px of text, no arrow end within 30 px of text, label box <= 60 px from its anchor point / ring / on() element), DWELL (t893u: every non-subtitle text fully visible >= max(1.2 s, 0.25 s/word + 0.6 s), in-animation excluded), CHURN (t893u: an exit / ticker change < 0.8 s from another text change of the same beat cluster). Legacy summary:  0 CUT, 0 OVERLAP (>4% of smaller bbox) among labels/props/subtitles (badges exempt, episode.json check_ignore pairs allowed), 0 UI (label/prop bbox below y=1500 or in the right action-button column x>990,y>880), 0 STATIC (cam or gfx still >3.5 s, OF thresholds; MOTION.md), 0 REGION_MARK, 0 BEAT_SYNC (rate>=2.5/10s, sync>=0.70), declutter (t875u): 0 CLUTTER (>3 text labels on screen), 0 NUMBERS (>1 big number), 0 WORDS (label >3 words), 0 STALE (label past the end of the next narration line), 0 DUPBADGE/DUPLABEL, 0 CHROME (series tag past 4 s)",
  "issues": [],
- "blocking": []
+ "blocking": [],
+ "refgate": {
+  "file": "/workspace/next6/eng_test/country/egypt-nile-ribbon/egypt-nile-ribbon.mp4",
+  "duration": 62.81,
+  "cam_moves_per_10s": 1.75,
+  "moving_frac": 0.824,
+  "zoom_pct_s_median": 3.73,
+  "pan_h_s_median": 0.022,
+  "longest_no_camera_s": 2.0,
+  "longest_no_camera_at": 2.33,
+  "longest_no_graphic_s": 2.0,
+  "longest_no_graphic_at": 2.33,
+  "entrances_per_10s": 3.5,
+  "entrance_styles": {
+   "draw_or_wipe": 9,
+   "snap_pop": 9,
+   "soft": 2,
+   "flash_or_whip": 2
+  },
+  "transitions": {
+   "zoom_push_in": 5,
+   "zoom_pull_out": 4,
+   "pan_follow": 0,
+   "whip_blur": 0,
+   "dive_zoom_through": 0,
+   "hard_cut": 1
+  },
+  "n_places": 16,
+  "mark_share_approx": 0.5,
+  "median_offset_ms": -102,
+  "thresholds": {
+   "cam_still_max_s": 3.33,
+   "gfx_still_max_s": 2.33,
+   "entrance_min_per_10s": 2.83,
+   "moving_frac_min": 0.761,
+   "sync_tol_ms": 80,
+   "sync_share_min": 0.7,
+   "snap_lead_ms": 40,
+   "source": "medians of group ggt (5 GeoGlobeTales refs), recomputed by refmeasure.py; t901u copy-first bar"
+  },
+  "blocking": []
+ }
 }

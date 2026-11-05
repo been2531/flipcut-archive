@@ -1,0 +1,41 @@
+{
+ "file": "/workspace/next6/eng_test/country/egypt-nile-ribbon/egypt-nile-ribbon.mp4",
+ "duration": 62.81,
+ "cam_moves_per_10s": 1.75,
+ "moving_frac": 0.824,
+ "zoom_pct_s_median": 3.73,
+ "pan_h_s_median": 0.022,
+ "longest_no_camera_s": 2.0,
+ "longest_no_camera_at": 2.33,
+ "longest_no_graphic_s": 2.0,
+ "longest_no_graphic_at": 2.33,
+ "entrances_per_10s": 3.5,
+ "entrance_styles": {
+  "draw_or_wipe": 9,
+  "snap_pop": 9,
+  "soft": 2,
+  "flash_or_whip": 2
+ },
+ "transitions": {
+  "zoom_push_in": 5,
+  "zoom_pull_out": 4,
+  "pan_follow": 0,
+  "whip_blur": 0,
+  "dive_zoom_through": 0,
+  "hard_cut": 1
+ },
+ "n_places": 16,
+ "mark_share_approx": 0.5,
+ "median_offset_ms": -102,
+ "thresholds": {
+  "cam_still_max_s": 3.33,
+  "gfx_still_max_s": 2.33,
+  "entrance_min_per_10s": 2.83,
+  "moving_frac_min": 0.761,
+  "sync_tol_ms": 80,
+  "sync_share_min": 0.7,
+  "snap_lead_ms": 40,
+  "source": "medians of group ggt (5 GeoGlobeTales refs), recomputed by refmeasure.py; t901u copy-first bar"
+ },
+ "blocking": []
+}

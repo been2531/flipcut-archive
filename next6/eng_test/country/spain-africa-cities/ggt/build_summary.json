@@ -1,6 +1,6 @@
 {
  "slug": "spain-africa-cities",
- "started": "2026-11-05 00:37:10 KST",
+ "started": "2026-11-05 10:30:16 KST",
  "stages": {
   "validate": {
    "ok": true,
@@ -19,27 +19,32 @@
   },
   "render": {
    "ok": true,
-   "seconds": 283.7,
+   "seconds": 250.5,
    "note": "video.mp4"
   },
   "mix": {
    "ok": true,
-   "seconds": 3.1,
+   "seconds": 2.7,
    "note": "I=-17.0 LUFS TP=-2.9"
   },
   "mux": {
    "ok": true,
-   "seconds": 4.0,
+   "seconds": 4.2,
    "note": "70.47s (range 60-80) streams=['video', 'audio']"
+  },
+  "refgate": {
+   "ok": true,
+   "seconds": 17.4,
+   "note": "{\"cam_moves_per_10s\": 3.12, \"moving_frac\": 0.822, \"zoom_pct_s_median\": 2.56, \"pan_h_s_median\": 0.015, \"longest_no_camera_s\": 0.83, \"longest_no_graphic_s\": 0.83, \"entrances_per_10s\": 3.97, \"mark_share_approx\": 0.65, \"median_offset_ms\": -131}"
   },
   "sheet": {
    "ok": true,
-   "seconds": 4.6,
+   "seconds": 4.4,
    "note": "qc_sheet_spain-africa-cities.jpg (12 frames)"
   },
   "layout": {
    "ok": true,
-   "seconds": 2.4,
+   "seconds": 2.3,
    "note": "ggt/layout.json"
   },
   "package": {
@@ -50,7 +55,7 @@
   "cleanup": {
    "ok": true,
    "seconds": 0.0,
-   "note": "freed 164 MB"
+   "note": "freed 173 MB"
   }
  },
  "gpu_required": false,
@@ -61,8 +66,8 @@
  "duration": 70.473,
  "hero_cover_t": 1.15,
  "cover": "/workspace/next6/eng_test/country/spain-africa-cities/thumb/cover_spain-africa-cities.jpg",
- "wall_s": 302.2,
+ "wall_s": 286.0,
  "peak_rss_mb": 657,
  "log": "/workspace/next6/eng_test/country/spain-africa-cities/ggt/work/build.log",
- "finished": "2026-11-05 00:42:12 KST"
+ "finished": "2026-11-05 10:35:02 KST"
 }

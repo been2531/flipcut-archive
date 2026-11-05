@@ -21,7 +21,8 @@ Label('WHY SELL?',scr(270,870),wi('L02','why'),hb,60,YEL)
 # ---- L03 explorers
 CAM+= [(beg('L03')-0.05,-163.5,62,38.5),(beg('L03')+0.9,-172,61,40)]
 a3=beg('L03')+0.6; e3=end('L03')+0.1
-Label('RUSSIA',geo(174,66.6),a3,e3,64); Label('ALASKA',geo(-158,63.8),a3,e3,56)
+Loop(geo(174,66.6),a3,e3,56); Label('RUSSIA',geo(174,66.6),a3,e3,64,dx=40)
+Loop(geo(-158,63.8),a3,e3,56); Label('ALASKA',geo(-158,63.8),a3,e3,56)
 Arrow(geo(170.5,57.5),geo(-162,59.8),wi('L03','reached')-0.1,e3,bend=-0.25,dur=0.9)
 Label('1700s',geo(-179,54.6),wi('L03','1700s'),e3,78,YEL,dy=-90)
 Label('FUR TRADERS',on('1700s'),wi('L03','fur'),e3,50,dy=75)   # t892u: stacked under 1700s
@@ -43,7 +44,7 @@ Label('CAPITAL',on('ST. PETERSBURG'),pe-0.1,end('L04')+0.95,44,YEL,dy=75)
 # ---- L05 Crimean War
 CAM+= [(beg('L05')+1.6,34.5,46.0,18)]
 a5=beg('L05')+1.3; e5=end('L05')+0.1
-Label('CRIMEAN WAR',geo(34.2,45.3),beg('L05')+1.4,e5,70,dy=-125)   # t893u: '1853-56' dropped (DEBT evicted the war label 1.1 s after it popped)   # on the Crimea loop
+Label('CRIMEAN WAR',geo(34.2,45.3),beg('L05')+1.4,e5,70,dy=-55)   # t893u: '1853-56' dropped (DEBT evicted the war label 1.1 s after it popped)   # on the Crimea loop
 Loop(geo(34.2,45.3),beg('L05')+1.3,end('L05')+1.25,80)   # t892u: the ring the war labels sit on
 Prop('raw_cannon.jpg',scr(250,1120),max(wi('L05','lost')-0.1,end('L04')+1.15),e5,340,4)   # after the capital labels have left
 Label('DEBT',on('person:alexander5'),wi('L05','debt')-0.05,end('L05')+1.2,100,(255,90,80),dy=-200)   # t893u: camera holds on the Tsar so DEBT is read before the pan   # hangs from the Tsar
@@ -52,7 +53,8 @@ a6=max(beg('L06')-0.4,end('L05')+1.2); ar6=wi('L06','britain')+0.35
 CAM+= [(a6,34.5,46.0,18),(ar6,-138,57,42)]
 e6=end('L06')+0.1; ca=wi('L06','britain')
 CANW.append((ca, end('L09')+0.2))
-Label('BRITAIN',geo(-125,60),ca+0.1,e6,80,dx=-50); Badge('uk_flag.png',geo(-125,60),ca+0.15,e6,dx=-50,dy=-100)
+Loop(geo(-125,60),ca+0.05,e6,64)  # t899u region mark (Britain/Canada)
+Label('BRITAIN',geo(-125,60),ca+0.1,e6,80,dx=-120); Badge('uk_flag.png',geo(-125,60),ca+0.15,e6,dx=-50,dy=-100)
 Label('(NOW CANADA)',geo(-125,60),wi('L06','canada'),e6,44,dx=-80,dy=82)
 Label('ALASKA',geo(-152,65.5),ar6-0.1,e6,70); Badge('russia_flag.png',geo(-152,65.5),ar6,e6,dy=-95)
 oa=wi('L06','offered')
@@ -71,39 +73,40 @@ Prop('raw_scroll.jpg',scr(235,1110),wi('L07','secretary')-0.2,e7,330,-5)
 Label('SOLD!',geo(-152,64.5),sg,e7,110,YEL,dy=-60)   # t892u: replaces ALASKA in place, clear of the deal arrow
 # ---- L08 folly
 CAM+= [(end('L07'),-152,62,32),(end('L08'),-152,62,29.5)]
-e8=end('L08')+0.1
+e8=end('L08')-0.5   # t902u: L08 cluster exits together >= 0.8 s before 1896 (no merge-exit cascade over the 1896 label)
 Prop('raw_icebox.jpg',scr(780,1050),wi('L08','called')-0.1,e8,300,5)
-Label("SEWARD'S FOLLY",on('raw_icebox.jpg'),wi('L08','folly')-0.2,e8,62,dx=110,dy=-160)
+Label("SEWARD'S FOLLY",on('raw_icebox.jpg'),wi('L08','folly')-0.2,e8,62,dx=110,dy=-190)   # t902u: sticker stroke enlarged the icebox bbox
 Label("SEWARD'S ICEBOX",on("SEWARD'S FOLLY"),min(wi('L08','icebox')-0.25,e8-1.6),e8,62,(160,220,255),dy=-75)   # t892u: stacked on FOLLY; t893u: early enough to be read before L08 ends (no hold into the L09 gold beat)
 # ---- L09 gold
 CAM+= [(beg('L09')-0.15,-152,62,29.5),(beg('L09')+0.7,-141,62.5,20)]
 a9=beg('L09')+0.5; e9=end('L09')+0.1
-Label('YUKON',geo(-133.6,61.0),a9+0.2,e9,50)   # t892u: clear of the gateway arrow (the Canadian flag fill already says Canada)   # t893u: one tag instead of ALASKA + YUKON + (CANADA), so 1896 / KLONDIKE are not evicted at once
+Loop(geo(-133.6,61.0),a9+0.15,end('L09')+0.05,50)
+Label('YUKON',geo(-133.6,61.0),a9+0.2,end('L09')+0.05,50)   # t892u: clear of the gateway arrow (the Canadian flag fill already says Canada)   # t893u: one tag instead of ALASKA + YUKON + (CANADA), so 1896 / KLONDIKE are not evicted at once
 Loop(geo(-139.43,64.06),wi('L09','1896')-0.05,e9+0.8,58)   # t892u: ring, no dot
-Label('1896',geo(-139.43,64.06),wi('L09','1896'),e9,76,YEL,dy=-110)
+Label('1896',geo(-139.43,64.06),wi('L09','1896'),end('L09')+0.05,76,YEL,dy=-110)
 # t892u: no marker dot at the gateway (the arrow is the graphic)
 Arrow(geo(-135.6,59.8),geo(-139.2,63.75),wi('L09','gateway'),e9,col=YEL,bend=-0.25,dur=0.7)
-Label('KLONDIKE',geo(-139.43,64.06),wi('L09','klondike')-0.15,e9,62,dx=-240)   # t892u: beside the ring, away from the gateway arrow head
+Label('KLONDIKE',geo(-139.43,64.06),wi('L09','klondike')-0.15,end('L09')+0.05,62,dx=-240)   # t892u: beside the ring, away from the gateway arrow head
 Prop('raw_goldpan.jpg',scr(300,1110),wi('L09','gold')+0.05,e9,300,0)
 # ---- L10 oil
 CAM+= [(beg('L10')+0.45,-141,62.5,20),(beg('L10')+1.2,-150,67.0,17)]   # t893u: hold so KLONDIKE can be read
 a10=beg('L10')+0.5; e10=end('L10')+0.1
 Loop(geo(-148.4,70.3),wi('L10','1968')+0.25,e10,58)   # t892u: ring, no dot
-Label('1968',geo(-148.4,70.3),wi('L10','1968')+0.3,e10,76,YEL,dy=-100)   # t893u: after the Klondike cluster has left
-Label('PRUDHOE BAY',geo(-148.4,70.3),wi('L10','prudhoe')-0.1,e10,58,dy=110)
+Label('1968',geo(-148.4,70.3),max(wi('L10','1968')+0.3,beg('L10')+1.0),e10,76,YEL,dy=-100)   # t893u: after the Klondike cluster has left
+Label('PRUDHOE BAY',geo(-148.4,70.3),wi('L10','prudhoe')-0.1,e10,58,dy=50)
 Prop('raw_oil.jpg',scr(780,1080),wi('L10','oil')+0.05,e10,300,0)
 # ---- L12 Bering Strait
 CAM+= [(beg('L12')-0.2,-150,67.0,17),(beg('L12')+0.9,-169,65.8,12)]
-a12=beg('L12')+0.6; e12=end('L12')+0.1
+a12=beg('L12')+0.6; e12=end('L12')-0.12   # t902u: L12 cluster exits together before the L13 pull-out (no merge-exit cascade onto ALASKA)
 Label('RUSSIA',geo(-173.4,67.4),a12,e12,58); Badge('russia_flag.png',geo(-173.4,67.4),a12+0.1,e12,dy=-90)
 Label('USA',geo(-163.6,67.3),a12,e12,62); Badge('usa_flag.png',geo(-163.6,67.3),a12+0.1,e12,dy=-90)
 Loop(geo(-169.0,65.77),wi('L12','bering')+0.05,e12,62)
-Label('< 4 KM',geo(-169.0,65.77),wi('L12','four')-0.1,e12,76,YEL,dy=135)
-Label('BERING STRAIT',geo(-169.0,65.77),wi('L12','bering')+0.1,e12,44,dy=-115)
+Label('< 4 KM',geo(-169.0,65.77),wi('L12','four')-0.1,e12,76,YEL,dy=55)
+Label('BERING STRAIT',geo(-169.0,65.77),wi('L12','bering')+0.1,e12,44,dy=-50)
 # ---- L13 loop back to hero
 CAM+= [(beg('L13')-0.25,-169,65.8,12),(beg('L13')+0.9,-162,62,40),(TOTAL,-163.5,62,38.5)]
 a13=beg('L13')+0.6
-Label('ALASKA',geo(-152,64),a13,TOTAL+1,80,dx=10,dy=-60); Label('RUSSIA',geo(-178,67.5),a13,TOTAL+1,70)
+Label('ALASKA',geo(-152,64),a13,TOTAL+1,80,dx=10,dy=-60); Label('RUSSIA',geo(-178,67.5),a13,TOTAL+1,70,dx=90)
 Badge('usa_flag.png',geo(-152,64),a13+0.1,TOTAL+1,dx=10,dy=-160)   # t880u: Russia = Alexander II inset + flag fill (no badge crowding the inset)
 Prop('raw_bag.jpg',scr(820,1090),wi('L13','russia')-0.1,TOTAL+1,300,-6); Label('$7.2M',on('raw_bag.jpg',wi('L13','seven')),wi('L13','seven')-0.05,TOTAL+1,100,YEL,dx=-70,dy=122)
 Label('MISTAKE OR STEAL?',geo(-152,64),max(wi('L13','mistake')-0.1,beg('L13')+0.95),TOTAL+1,56,(255,150,140),dx=-200,dy=40)
@@ -112,8 +115,9 @@ Label('10 BILLION+',on('raw_oil.jpg',wi('L13','ten')),wi('L13','ten')-0.05,TOTAL
 Label('BARRELS OF OIL',on('10 BILLION+',wi('L13','ten')),wi('L13','barrels')-0.05,TOTAL+1,40,dy=62)   # t892u: stacked under the number
 # ==== v3 PEOPLE layer (type=people) — PD portraits, see portraits/SOURCES.json
 exec(open(HERE+'/people.py').read()) if os.path.exists(HERE+'/people.py') else None
-AN.auto_declutter(EL,T,TOTAL)   # t875u declutter (template default)
-CAM.sort(key=lambda k:k[0]); R.apply_drift()
+AN.snap_to_words(EL,[wt(k,i) for k in LINES for i in range(len(LINES[k].split()))],lead=0.04); AN.snap_to_words(AN.A,[wt(k,i) for k in LINES for i in range(len(LINES[k].split()))],lead=0.04)  # t900u
+AN.auto_declutter(EL,T,TOTAL)
+CAM.sort(key=lambda k:k[0]); R.apply_drift(); R.ensure_cam_motion(TOTAL)
 build_caps()
 def _beats():
     ev=[e['a'] for e in EL]+[e['a'] for e in AN.A]+[c[0] for a,c in zip(CAM,CAM[1:]) if round(a[0],4) not in R.HOLD and (abs(a[1]-c[1])+abs(a[2]-c[2])>1e-6 or abs(math.log(c[3]/a[3]))>0.02)]
@@ -192,11 +196,14 @@ def check():
                 if n1.endswith('.png') and not n2.endswith('.png'): pass
                 ix=max(0,min(b1[2],b2[2])-max(b1[0],b2[0])); iy=max(0,min(b1[3],b2[3])-max(b1[1],b2[1]))
                 if ix*iy>0.04*min((b1[2]-b1[0])*(b1[3]-b1[1]),(b2[2]-b2[0])*(b2[3]-b2[1])): bad.append((round(t,2),'OVERLAP',n1,n2))
-    pops=sorted([e['a'] for e in EL if e['a']>0]+AN.starts()); last=0.0; prev=cam_at(0)
+    pops=sorted([e['a'] for e in EL if e['a']>0]+AN.starts()); last_cam=0.0; last_gfx=0.0; prev=cam_at(0)
     for i in range(1,int(TOTAL*4)):
-        t=i/4; c=cam_at(t); mv=abs(math.log(c[2]/prev[2]))*4>0.004 or math.hypot(c[0]-prev[0],c[1]-prev[1])/c[2]*4>0.002; prev=c
-        if mv or any(t-0.25<p<=t for p in pops): last=t
-        elif t-last>3.0: bad.append((round(last,2),'STATIC',f'{t-last:.1f}s','')); last=t
+        tt=i/4; c=cam_at(tt); mv=R._of_moving(prev,(c[0],c[1],c[2]),0.25); prev=c
+        hit=any(tt-0.25<p<=tt for p in pops)
+        if mv: last_cam=tt
+        if mv or hit: last_gfx=tt
+        if tt-last_cam>R.CAM_STILL_LIM: bad.append((round(last_cam,2),'STATIC',f'cam {tt-last_cam:.1f}s','')); last_cam=tt
+        if tt-last_gfx>R.GFX_STILL_LIM: bad.append((round(last_gfx,2),'STATIC',f'gfx {tt-last_gfx:.1f}s','')); last_gfx=tt
     seen=set(); res=[]
     for b in bad:
         k=b[1:3]+(b[3] if b[1]=='OVERLAP' else '',)
@@ -208,6 +215,8 @@ def check():
             if x not in seen2: seen2.add(x); res.append((round(i/FPS,2),)+x)
     res+=AN.size_check(EL)+AN.rot_check()+AN.anchor_check(EL)
     res+=AN.text_rules_check(EL,T,TOTAL,View)   # t892u LEADER/LDOT/LDIST, t893u DWELL/CHURN
+    res+=AN.region_mark_check(EL,T,LINES,WORDS,json.load(open(HERE+'/episode.json')) if __import__('os').path.exists(HERE+'/episode.json') else {})
+    res+=AN.beat_sync_check(EL,[wt(k,i) for k in LINES for i in range(len(LINES[k].split()))],TOTAL)
     rb,rbad=AN.rubric(EL,T,_cam_moves,_prop_family); res+=rbad; print('RUBRIC '+json.dumps(rb))
     for w in dw: print('WARN',w)
     return res+dc

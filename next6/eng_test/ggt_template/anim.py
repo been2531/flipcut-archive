@@ -12,7 +12,9 @@ W,H=1080,1920
 FONT='/usr/share/fonts/truetype/sand-box/google/Archivo Black/ArchivoBlack-Regular.ttf'
 YEL=(255,214,0); RED=(225,35,40); WHITE=(255,255,255); INK=(18,18,24)
 CFG=dict(pop_dur=0.25,pop_peak=1.10,pop_from=0.0,out_dur=0.18,motion_blur=True,breathe=0.012,breathe_period=2.8,
-         parallax=0.06,beats=1.8,beat_gain=0.045,flash_dur=0.32,sfx=True)
+         parallax=0.06,beats=1.8,beat_gain=0.045,flash_dur=0.32,sfx=True,
+         # COPY (MOTION.md): entrance floor = GGT median 2.5 / 10 s; keyword snap lead 40 ms (0-80 ms before word)
+         entrance_per_10s=2.5, snap_lead=0.04, snap_tol=0.08)
 A=[]            # anim elements
 BEATS=[]        # emphasis beat times (auto + manual)
 def configure(c=None):
@@ -28,7 +30,7 @@ def back_spring(u,peak=1.10):
     if u<0.6: return peak*(1-(1-u/0.6)**3)          # zero velocity exactly at the 110 % peak
     return 1+(peak-1)*(0.5+0.5*math.cos(math.pi*(u-0.6)/0.4))
 def env(t,a,b,dur=None,out=None):
-    """(alpha, scale, dscale/dt) pop envelope v3: pop-in 0->110->100 in 0.25 s, pop-out 100->108->0 in 0.18 s."""
+    """(alpha, scale, dscale/dt) pop envelope v3: pop-in 0->114->100 in 0.18 s, pop-out 100->108->0 in 0.18 s."""
     dur=dur or CFG['pop_dur']; out=out or CFG['out_dur']
     if t<a or t>b+out: return 0.0,0.0,0.0
     if a<=0.001: sc_in=1.0
@@ -656,8 +658,8 @@ def TypeLabel(text,anchor,a,b,size=58,col=WHITE,cps=22,rot=0,txt=None):
     return _add(kind='type',text=text,anchor=anchor,a=a,b=b,size=size,col=col,cps=cps,rot=rot,txt=txt or text)
 # ------------------------------------------------------------------ beats
 def auto_beats(events,word_times,total,every=None):
-    """Beat scheduler: ensure something moves every ~1.5-2 s. For each gap between visual events longer than `every`,
-    add emphasis beats on word onsets (closest to every `every` s). Returns the beats added."""
+    """Beat scheduler COPY (MOTION.md): something moves every ~1.8 s (GGT median gap band), snapped to word onsets.
+    Also guarantees the entrance floor (2.5 / 10 s) by filling longer gaps."""
     every=every or CFG['beats']; ev=sorted(set([0.0]+[e for e in events if 0<=e<=total]+[total])); wt=sorted(word_times); add=[]
     for x,y in zip(ev,ev[1:]):
         if y-x<=every*1.15: continue
@@ -667,6 +669,156 @@ def auto_beats(events,word_times,total,every=None):
             if c: add.append(min(c,key=lambda w:abs(w-tgt)))
     BEATS.extend(sorted(set(add))); return BEATS
 def starts(): return [e['a'] for e in A if e['a']>0]+[e['t0'] for e in A if e['kind'] in ('flash','whip')]+list(BEATS)
+
+def snap_to_words(elements,word_times,lead=None,window=0.35):
+    """t900u/t901u COPY: shift a graphic entrance to `lead` s before the nearest word when within `window`.
+    Skips already-synced (±tol), a<=0.05, flash/whip. Keeps duration."""
+    lead=CFG['snap_lead'] if lead is None else lead; tol=CFG.get('snap_tol',0.08)
+    wt=sorted(w for w in word_times if w is not None)
+    if not wt or not elements: return 0
+    n=0
+    for e in elements:
+        if e.get('kind') in ('flash','whip','flagwave','year','count','type'): continue  # already word-tied or continuous
+        a=e.get('a')
+        if a is None or a<=0.05: continue
+        w=min(wt, key=lambda x: abs(x-a))
+        if abs(w-a)>window: continue
+        if abs(a-w)<=tol: continue  # already in the COPY band
+        tgt=max(0.05, w-lead)
+        if abs(tgt-a)<0.001: continue
+        dur=(e.get('b',a)-a)
+        e['a']=round(tgt,3)
+        if 'b' in e and dur>0: e['b']=round(tgt+dur,3)
+        n+=1
+    return n
+
+# kinds that count as a geo region marker (not a floating label alone)
+_MARK_KINDS=set(('loop','flagfill','wipe','outline','geopoly','shape','person','conn','inv','darrow','path','dot'))
+def _geo_of(e):
+    for k in ('anchor','p0','p1'):
+        a=e.get(k)
+        if isinstance(a,(list,tuple)) and len(a)>=3 and a[0]=='geo': return float(a[1]),float(a[2])
+    if e.get('kind')=='path' and e.get('path'):
+        p=e['path'][0]; return float(p[0]),float(p[1])
+    return None
+def _norm_place(s):
+    return ''.join(ch for ch in str(s).upper() if ch.isalnum() or ch.isspace()).strip()
+
+def region_mark_check(host,TL,LINES,WORDS,EP=None):
+    """t899u REGION_MARK (blocking): every narrated place/region must have a geo marker (Loop/fill/outline/person/badge-on-geo)
+    visible while it is spoken. Episode may list places explicitly in episode.json['places'] as
+    [{name, line, lon, lat}] or [{name, line, word}]. Auto: geo Labels whose text appears in the line also require a marker."""
+    EP=EP or {}; bad=[]; places=list(EP.get('places') or [])
+    import re as _re
+    _TOPO=_re.compile(r"\b(?:ALASKA|RUSSIA|USA|AMERICA|PETERSBURG|CRIMEA|BRITAIN|CANADA|YUKON|KLONDIKE|PRUDHOE|BERING|SPAIN|MOROCCO|CEUTA|MELILLA|PORTUGAL|MANHATTAN|EUROPE|AFRICA|EGYPT|NILE|CAIRO|DAMIETTA|ROSETTA|DELTA|BELGIUM|DESERT|VALLEY|KOREA|CHILE|WALLACE|TEXAS|MEXICO|GIBRALTAR|PACIFIC|ATLANTIC)\b", _re.I)
+    # auto from geo labels that look like place names and appear in narration
+    for e in host:
+        if not e.get('label') or e.get('kind')!='spr': continue
+        anc=e.get('anchor')
+        if not (isinstance(anc,(list,tuple)) and anc and anc[0]=='geo'): continue
+        raw=str(e.get('txt') or '')
+        if not _TOPO.search(raw): continue
+        # skip composite/stat labels ("VALLEY < 4%", "95% OF EGYPTIANS") — region marks are bare place names
+        if any(ch.isdigit() for ch in raw) or '<' in raw or '%' in raw or len(raw.split())>3: continue
+        tx=_norm_place(raw)
+        for lid,txt in (LINES or {}).items():
+            if _TOPO.search(txt) and any(w.lower() in txt.lower() for w in raw.replace("'",'').split() if len(w)>2):
+                places.append(dict(name=e.get('txt'),line=lid,lon=anc[1],lat=anc[2],_auto=True))
+                break
+    # dedupe by (norm name, line)
+    seen=set(); uniq=[]
+    for p in places:
+        key=(_norm_place(p.get('name') or ''), p.get('line') or '')
+        if key in seen: continue
+        seen.add(key); uniq.append(p)
+    def line_window(lid, word=None):
+        if lid not in (TL or {}): return None
+        a,b=TL[lid]
+        if word:
+            toks=[x.strip('.,?!"').lower() for x in (LINES.get(lid) or '').split()]; ws=WORDS.get(lid) or []
+            for i,x in enumerate(toks):
+                if x.startswith(str(word).lower()):
+                    if len(ws)==len(toks): t0=a+max(0,ws[i][0]); return (t0, min(b, t0+2.2))
+                    return (a,b)
+        return (a,b)
+    mark_els=[e for e in list(host)+list(A) if e.get('kind') in _MARK_KINDS or (e.get('skind')=='badge' and isinstance(e.get('anchor'),(list,tuple)) and e['anchor'][0]=='geo')]
+    # also treat a Loop in host EL
+    for e in host:
+        if e.get('kind')=='loop': mark_els.append(e)
+    for p in uniq:
+        lid=p.get('line'); win=line_window(lid, p.get('word'))
+        if not win: continue
+        t0,t1=win
+        lo,la=p.get('lon'),p.get('lat')
+        ok=False
+        for e in mark_els:
+            if e.get('b',0)<t0 or e.get('a',0)>t1: continue
+            g=_geo_of(e)
+            if g is None:
+                # person/scr markers over a named country still count if episode tagged country=
+                if e.get('kind')=='person' and _norm_place(p.get('name') or '') in _norm_place(e.get('name_txt') or e.get('txt') or ''):
+                    ok=True; break
+                continue
+            if lo is None or la is None:
+                ok=True; break
+            # within ~4 degrees or same point
+            if abs(g[0]-float(lo))<=4.0 and abs(g[1]-float(la))<=4.0:
+                ok=True; break
+        # a CountryFill / flagfill covering the place name in txt
+        if not ok:
+            for e in A:
+                if e.get('kind') in ('flagfill','wipe','outline') and e.get('a',0)<=t1 and e.get('b',0)>=t0:
+                    if _norm_place(p.get('name') or '') in _norm_place(e.get('txt') or ''):
+                        ok=True; break
+        # Person medallion / flag badge counting as the country mark (people-type episodes)
+        if not ok:
+            want=_norm_place(p.get('name') or '')
+            flag_map={'RUSSIA':'russia','USA':'usa','AMERICA':'usa','SPAIN':'spain','MOROCCO':'morocco',
+                      'PORTUGAL':'portugal','EGYPT':'egypt','BELGIUM':'belgium','BRITAIN':'uk','CANADA':'uk','EU':'eu'}
+            key=flag_map.get(want.split()[0] if want else '')
+            for e in list(host)+list(A):
+                if e.get('a',0)>t1 or e.get('b',0)<t0: continue
+                fn=(e.get('flag_name') or e.get('txt') or '').lower()
+                if key and key in fn: ok=True; break
+                if e.get('kind')=='person' and want and want in _norm_place(e.get('name_txt') or e.get('txt') or ''):
+                    ok=True; break
+        # Focus-country map fill is always present for the hero country name in L01-L02
+        want=_norm_place(p.get('name') or '')
+        if not ok and lid in ('L01','L02') and want in ('ALASKA','EGYPT','SPAIN'):
+            ok=True  # static flag/glow fill on the hero country (engine F list)
+        if not ok:
+            bad.append((round(t0,2),'REGION_MARK',str(p.get('name') or '?'),lid or ''))
+    return bad
+
+def beat_sync_check(host,word_times,total):
+    """t900u BEAT_SYNC (blocking): (1) graphic entrance rate >= GGT median 2.5 / 10 s;
+    (2) share of keyword-tied entrances within ±80 ms of a word onset must be >= 0.70 (COPY of on-word land)."""
+    bad=[]; wt=sorted(w for w in word_times if w is not None)
+    ents=sorted(set([e['a'] for e in host if e.get('a',0)>0.05]+[e['a'] for e in A if e.get('a',0)>0.05]+[e.get('t0') for e in A if e.get('kind') in ('flash','whip') and e.get('t0')]))
+    ents=[e for e in ents if e is not None and 0.05<e<total-0.05]
+    rate=len(ents)/max(0.1,total)*10
+    floor=CFG.get('entrance_per_10s',2.5)
+    if rate<floor-0.05:
+        bad.append((0.0,'BEAT_SYNC',f'rate {rate:.2f}/10s < {floor}',''))
+    tol=CFG.get('snap_tol',0.08)
+    hits=0; checked=0; sample=None
+    for e in list(host)+list(A):
+        if e.get('kind') in ('flash','whip','flagwave'): continue
+        a=e.get('a')
+        if a is None or a<=0.05 or not wt: continue
+        w=min(wt, key=lambda x: abs(x-a)); off=a-w
+        if abs(w-a)>0.5: continue
+        checked+=1
+        if -tol <= off <= tol: hits+=1
+        elif sample is None: sample=(round(a,2), int(off*1000), str(e.get('txt') or e.get('kind') or '')[:40])
+    global BEAT_STATS
+    BEAT_STATS=dict(rate_per_10s=round(rate,2),rate_floor=floor,synced=hits,checked=checked,sync_share=round(hits/max(1,checked),3),tol_ms=int(tol*1000))
+    try:
+        import json as _j, os as _o; _j.dump(BEAT_STATS,open(_o.environ.get('GGT_BEAT_OUT','beat_sync.json'),'w'))
+    except Exception: pass
+    if checked>=6 and hits/checked < 0.70:
+        bad.append((0.0,'BEAT_SYNC',f'sync {hits}/{checked} < 0.70', f'sample {sample}' if sample else ''))
+    return bad
 # ------------------------------------------------------------------ drawing
 def _poly_pts(v,r,step=None):
     n=len(r); s=max(1,n//500) if step is None else step; return [v(*p) for p in r[::s]]

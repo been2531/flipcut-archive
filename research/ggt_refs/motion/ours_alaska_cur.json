@@ -1,0 +1,603 @@
+{
+ "file": "ours_alaska_cur.mp4",
+ "duration": 77.17,
+ "camera": {
+  "moves_per_10s": 1.43,
+  "n_move_segments": 11,
+  "moving_frac": 0.708,
+  "zoom_pct_s_median": 2.12,
+  "pan_h_s_median": 0.013,
+  "longest_no_camera_s": 8.83,
+  "longest_no_camera_at": 68.33,
+  "move_segments": [
+   [
+    0.17,
+    1.17
+   ],
+   [
+    4.83,
+    5.0
+   ],
+   [
+    11.83,
+    12.5
+   ],
+   [
+    12.67,
+    24.67
+   ],
+   [
+    25.33,
+    29.17
+   ],
+   [
+    29.67,
+    36.33
+   ],
+   [
+    36.5,
+    42.5
+   ],
+   [
+    43.0,
+    46.67
+   ],
+   [
+    47.33,
+    48.17
+   ],
+   [
+    48.33,
+    67.17
+   ],
+   [
+    67.5,
+    68.33
+   ]
+  ]
+ },
+ "graphics": {
+  "entrances_per_10s": 3.24,
+  "n_entrances": 25,
+  "median_gap_s": 1.1,
+  "p90_gap_s": 6.89,
+  "max_gap_s": 11.0,
+  "style_counts": {
+   "draw_or_wipe": 7,
+   "flash_or_whip": 5,
+   "snap_pop": 13
+  },
+  "longest_no_graphic_s": 8.83,
+  "longest_no_graphic_at": 68.33,
+  "event_times": [
+   0.6,
+   11.6,
+   12.0,
+   17.0,
+   17.5,
+   21.9,
+   22.7,
+   23.4,
+   24.6,
+   25.6,
+   28.7,
+   29.1,
+   30.1,
+   34.2,
+   36.8,
+   44.2,
+   44.8,
+   45.2,
+   45.8,
+   47.6,
+   55.3,
+   61.0,
+   61.4,
+   67.1,
+   67.9
+  ]
+ },
+ "region_marks": {
+  "narrated_places": [
+   {
+    "t": 0.63,
+    "name": "Usa"
+   },
+   {
+    "t": 1.3,
+    "name": "Alaska"
+   },
+   {
+    "t": 1.3,
+    "name": "USA"
+   },
+   {
+    "t": 1.3,
+    "name": "Usa"
+   },
+   {
+    "t": 1.97,
+    "name": "Alaska"
+   },
+   {
+    "t": 1.97,
+    "name": "Russia"
+   },
+   {
+    "t": 2.63,
+    "name": "Russia"
+   },
+   {
+    "t": 9.91,
+    "name": "Russia"
+   },
+   {
+    "t": 10.39,
+    "name": "Russia"
+   },
+   {
+    "t": 10.39,
+    "name": "Russian"
+   },
+   {
+    "t": 11.07,
+    "name": "Russian"
+   },
+   {
+    "t": 11.89,
+    "name": "Alaska"
+   },
+   {
+    "t": 12.49,
+    "name": "Alaska"
+   },
+   {
+    "t": 12.93,
+    "name": "Alaska"
+   },
+   {
+    "t": 16.01,
+    "name": "Russia"
+   },
+   {
+    "t": 17.21,
+    "name": "Russia"
+   },
+   {
+    "t": 23.36,
+    "name": "Russia"
+   },
+   {
+    "t": 24.12,
+    "name": "Russia"
+   },
+   {
+    "t": 24.42,
+    "name": "Crimean"
+   },
+   {
+    "t": 24.88,
+    "name": "Crimea"
+   },
+   {
+    "t": 24.88,
+    "name": "Crimean"
+   },
+   {
+    "t": 27.44,
+    "name": "Pacific"
+   },
+   {
+    "t": 28.5,
+    "name": "Britain"
+   },
+   {
+    "t": 28.5,
+    "name": "Pacific"
+   },
+   {
+    "t": 29.0,
+    "name": "Britain"
+   },
+   {
+    "t": 29.92,
+    "name": "Britain"
+   },
+   {
+    "t": 32.54,
+    "name": "Canada"
+   },
+   {
+    "t": 32.54,
+    "name": "Russia"
+   },
+   {
+    "t": 33.78,
+    "name": "Alaska"
+   },
+   {
+    "t": 33.78,
+    "name": "Russia"
+   },
+   {
+    "t": 34.58,
+    "name": "Alaska"
+   },
+   {
+    "t": 34.58,
+    "name": "America"
+   },
+   {
+    "t": 35.32,
+    "name": "America"
+   },
+   {
+    "t": 39.95,
+    "name": "Seward"
+   },
+   {
+    "t": 40.63,
+    "name": "Seward"
+   },
+   {
+    "t": 44.24,
+    "name": "Seward"
+   },
+   {
+    "t": 44.68,
+    "name": "Seward"
+   },
+   {
+    "t": 45.2,
+    "name": "Seward"
+   },
+   {
+    "t": 45.76,
+    "name": "Seward"
+   },
+   {
+    "t": 50.29,
+    "name": "Alaska"
+   },
+   {
+    "t": 50.29,
+    "name": "Yukon"
+   },
+   {
+    "t": 51.31,
+    "name": "Alaska"
+   },
+   {
+    "t": 52.83,
+    "name": "Klondike"
+   },
+   {
+    "t": 53.27,
+    "name": "Klondike"
+   },
+   {
+    "t": 56.47,
+    "name": "Prudhoe"
+   },
+   {
+    "t": 56.95,
+    "name": "Prudhoe"
+   },
+   {
+    "t": 57.31,
+    "name": "America"
+   },
+   {
+    "t": 58.35,
+    "name": "America"
+   },
+   {
+    "t": 61.03,
+    "name": "Bering"
+   },
+   {
+    "t": 61.35,
+    "name": "Strait"
+   },
+   {
+    "t": 61.59,
+    "name": "Bering"
+   },
+   {
+    "t": 61.59,
+    "name": "Russia"
+   },
+   {
+    "t": 61.91,
+    "name": "Strait"
+   },
+   {
+    "t": 62.83,
+    "name": "America"
+   },
+   {
+    "t": 62.83,
+    "name": "Russia"
+   },
+   {
+    "t": 63.43,
+    "name": "America"
+   },
+   {
+    "t": 68.41,
+    "name": "Russia"
+   },
+   {
+    "t": 68.82,
+    "name": "Russia"
+   },
+   {
+    "t": 69.22,
+    "name": "Russia"
+   },
+   {
+    "t": 71.26,
+    "name": "Prudhoe"
+   },
+   {
+    "t": 71.67,
+    "name": "Prudhoe"
+   },
+   {
+    "t": 72.08,
+    "name": "Prudhoe"
+   }
+  ],
+  "n_places": 62,
+  "n_marked_approx": 34,
+  "mark_share_approx": 0.55,
+  "note": "approx=local-event within 1.0s of place mention; ours also get scene-audit below"
+ },
+ "beat_sync": {
+  "n_place_mentions": 62,
+  "median_offset_ms": -199,
+  "share_within_m80_p350": 0.23,
+  "offsets": [
+   {
+    "place": "Usa",
+    "word_t": 0.634,
+    "event_t": 0.6,
+    "offset_ms": -34
+   },
+   {
+    "place": "Alaska",
+    "word_t": 1.301,
+    "event_t": 0.6,
+    "offset_ms": -701
+   },
+   {
+    "place": "USA",
+    "word_t": 1.301,
+    "event_t": 0.6,
+    "offset_ms": -701
+   },
+   {
+    "place": "Usa",
+    "word_t": 1.301,
+    "event_t": 0.6,
+    "offset_ms": -701
+   },
+   {
+    "place": "Alaska",
+    "word_t": 1.968,
+    "event_t": 0.6,
+    "offset_ms": -1368
+   },
+   {
+    "place": "Russia",
+    "word_t": 1.968,
+    "event_t": 0.6,
+    "offset_ms": -1368
+   },
+   {
+    "place": "Russia",
+    "word_t": 2.635,
+    "event_t": 0.6,
+    "offset_ms": -2035
+   },
+   {
+    "place": "Russia",
+    "word_t": 9.913,
+    "event_t": 11.6,
+    "offset_ms": 1687
+   },
+   {
+    "place": "Russia",
+    "word_t": 10.393,
+    "event_t": 11.6,
+    "offset_ms": 1207
+   },
+   {
+    "place": "Russian",
+    "word_t": 10.393,
+    "event_t": 11.6,
+    "offset_ms": 1207
+   },
+   {
+    "place": "Russian",
+    "word_t": 11.07,
+    "event_t": 11.6,
+    "offset_ms": 530
+   },
+   {
+    "place": "Alaska",
+    "word_t": 11.89,
+    "event_t": 12.0,
+    "offset_ms": 110
+   },
+   {
+    "place": "Alaska",
+    "word_t": 12.49,
+    "event_t": 12.0,
+    "offset_ms": -490
+   },
+   {
+    "place": "Alaska",
+    "word_t": 12.93,
+    "event_t": 12.0,
+    "offset_ms": -930
+   },
+   {
+    "place": "Russia",
+    "word_t": 16.01,
+    "event_t": 17.0,
+    "offset_ms": 990
+   },
+   {
+    "place": "Russia",
+    "word_t": 17.212,
+    "event_t": 17.0,
+    "offset_ms": -212
+   },
+   {
+    "place": "Russia",
+    "word_t": 23.359,
+    "event_t": 23.4,
+    "offset_ms": 41
+   },
+   {
+    "place": "Russia",
+    "word_t": 24.121,
+    "event_t": 24.6,
+    "offset_ms": 479
+   },
+   {
+    "place": "Crimean",
+    "word_t": 24.421,
+    "event_t": 24.6,
+    "offset_ms": 179
+   },
+   {
+    "place": "Crimea",
+    "word_t": 24.881,
+    "event_t": 24.6,
+    "offset_ms": -281
+   },
+   {
+    "place": "Crimean",
+    "word_t": 24.881,
+    "event_t": 24.6,
+    "offset_ms": -281
+   },
+   {
+    "place": "Pacific",
+    "word_t": 27.443,
+    "event_t": 28.7,
+    "offset_ms": 1257
+   },
+   {
+    "place": "Britain",
+    "word_t": 28.503,
+    "event_t": 28.7,
+    "offset_ms": 197
+   },
+   {
+    "place": "Pacific",
+    "word_t": 28.503,
+    "event_t": 28.7,
+    "offset_ms": 197
+   },
+   {
+    "place": "Britain",
+    "word_t": 29.003,
+    "event_t": 29.1,
+    "offset_ms": 97
+   },
+   {
+    "place": "Britain",
+    "word_t": 29.923,
+    "event_t": 30.1,
+    "offset_ms": 177
+   },
+   {
+    "place": "Canada",
+    "word_t": 32.543,
+    "event_t": 34.2,
+    "offset_ms": 1657
+   },
+   {
+    "place": "Russia",
+    "word_t": 32.543,
+    "event_t": 34.2,
+    "offset_ms": 1657
+   },
+   {
+    "place": "Alaska",
+    "word_t": 33.783,
+    "event_t": 34.2,
+    "offset_ms": 417
+   },
+   {
+    "place": "Russia",
+    "word_t": 33.783,
+    "event_t": 34.2,
+    "offset_ms": 417
+   },
+   {
+    "place": "Alaska",
+    "word_t": 34.583,
+    "event_t": 34.2,
+    "offset_ms": -383
+   },
+   {
+    "place": "America",
+    "word_t": 34.583,
+    "event_t": 34.2,
+    "offset_ms": -383
+   },
+   {
+    "place": "America",
+    "word_t": 35.323,
+    "event_t": 34.2,
+    "offset_ms": -1123
+   },
+   {
+    "place": "Seward",
+    "word_t": 39.946,
+    "event_t": 36.8,
+    "offset_ms": -3146
+   },
+   {
+    "place": "Seward",
+    "word_t": 40.626,
+    "event_t": 44.2,
+    "offset_ms": 3574
+   },
+   {
+    "place": "Seward",
+    "word_t": 44.239,
+    "event_t": 44.2,
+    "offset_ms": -39
+   },
+   {
+    "place": "Seward",
+    "word_t": 44.679,
+    "event_t": 44.8,
+    "offset_ms": 121
+   },
+   {
+    "place": "Seward",
+    "word_t": 45.199,
+    "event_t": 45.2,
+    "offset_ms": 1
+   },
+   {
+    "place": "Seward",
+    "word_t": 45.759,
+    "event_t": 45.8,
+    "offset_ms": 41
+   },
+   {
+    "place": "Alaska",
+    "word_t": 50.293,
+    "event_t": 47.6,
+    "offset_ms": -2693
+   }
+  ]
+ }
+}

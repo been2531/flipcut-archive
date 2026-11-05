@@ -1,0 +1,44 @@
+{
+ "file": "/workspace/research/ggt_refs/motion/ours_alaska_cur.mp4",
+ "duration": 77.17,
+ "cam_moves_per_10s": 1.43,
+ "moving_frac": 0.708,
+ "zoom_pct_s_median": 2.12,
+ "pan_h_s_median": 0.013,
+ "longest_no_camera_s": 8.67,
+ "longest_no_camera_at": 68.33,
+ "longest_no_graphic_s": 1.83,
+ "longest_no_graphic_at": 75.17,
+ "entrances_per_10s": 4.67,
+ "entrance_styles": {
+  "snap_pop": 17,
+  "soft": 2,
+  "draw_or_wipe": 10,
+  "flash_or_whip": 7
+ },
+ "transitions": {
+  "zoom_push_in": 1,
+  "zoom_pull_out": 5,
+  "pan_follow": 1,
+  "whip_blur": 0,
+  "dive_zoom_through": 3,
+  "hard_cut": 3
+ },
+ "n_places": 26,
+ "mark_share_approx": 0.65,
+ "median_offset_ms": -183,
+ "thresholds": {
+  "cam_still_max_s": 3.33,
+  "gfx_still_max_s": 2.33,
+  "entrance_min_per_10s": 2.83,
+  "moving_frac_min": 0.761,
+  "sync_tol_ms": 80,
+  "sync_share_min": 0.7,
+  "snap_lead_ms": 40,
+  "source": "medians of group ggt (5 GeoGlobeTales refs), recomputed by refmeasure.py; t901u copy-first bar"
+ },
+ "blocking": [
+  "STATIC_VIDEO cam still 8.67s at 68.33s > 3.33s",
+  "STATIC_VIDEO moving share 0.708 < 0.761"
+ ]
+}

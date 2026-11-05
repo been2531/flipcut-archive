@@ -11,7 +11,7 @@ This file is the single list. To add a rule: implement it in `ggt_template/anim.
 | CUT | a box touches the frame edge | < 8 px | v1 template |
 | OVERLAP | two labels/props/subtitles overlap | > 4 % of the smaller box | v1 template |
 | UI | a label/prop sits under the YouTube UI | y > 1500, or x > 990 & y > 880 | v1 template (Shorts UI) |
-| STATIC | no camera move and no new element | > 3.0 s | refs: new visual every 2–3 s (ANIMATION.md) |
+| STATIC | camera still (OF: zoom≤1%/s and pan≤0.02 H/s) **or** no camera+no graphic entrance | camera > **3.33 s**, no-graphic > **2.33 s** (read from `ggt_template/refs_metrics.json`) | t899u/t901u; GGT medians longest_no_camera_s / longest_no_graphic_s (refmeasure.py). Also blocking at the refgate stage (on the built mp4): moving_frac ≥ 0.761, entrances ≥ 2.83/10 s |
 | CLUTTER | text labels on screen | > 3 | t875u |
 | NUMBERS | big numbers on screen | > 1 | t875u |
 | WORDS | words in one label | > 3 | t875u |
@@ -35,6 +35,8 @@ This file is the single list. To add a rule: implement it in `ggt_template/anim.
 | DWELL | a non-subtitle text unit (label, big number, name tag, type label, each year-ticker / flip value, connector tag, route counter) is fully visible for less than max(1.2 s, 0.25 s × words + 0.6 s); pop / grow (0.35 s) / count-up (0.7 × dur) / typing time is excluded | – | t893u ("흐름이 갑자기 너무 빠른 경우 글자 표출했다가 바로 사라지는점") |
 | CHURN | in one beat cluster (narration line of the element's start), an exit or ticker change lands < 0.8 s from another text change (changes within 0.15 s count as one swap) | < 0.8 s | t893u |
 | META_URL | `http://` or `https://` in meta.json title / description, any localization (validate stage + check.json) | – | uploader gate 2026-11-04 (credits are URL-free; ASSET_LICENSES.json attribution) |
+| REGION_MARK | a narrated place/region (episode `places` or auto toponym geo-label) has no geo marker (Loop / CountryFill / FlagFill / OutlineDraw / FillWipe / geo Badge / Person) visible while spoken | missing | t899u ("지역 표시해주는게 없는 경우"); refs mark named places (MOTION.md) |
+| BEAT_SYNC | graphic entrance rate below the GGT median, or keyword-tied entrance sync share within ±80 ms of word onset below 0.70 | rate < **2.83 / 10 s** (refs_metrics.json; scheduler at check, video at refgate); sync share < 0.70 | t900u/t901u; GGT median entrances_per_10s = 2.5 (MOTION.md); target land 0–80 ms before the word |
 
 ## Amateur-look rubric (`check.json.quality.beats`, one row per narration line, 0–5)
 - **motion_continuity**: 5 × (0.5 × share of the beat's labels that grow out of a geo point or an `on()` element + 0.5 × camera-move factor). The camera factor is 1.0 if the camera moves during the beat, else 0.6. Origin: t885u ("애니메이션에서 흘러나오지 않고 그냥 뜨는 글자").
@@ -47,4 +49,8 @@ This file is the single list. To add a rule: implement it in `ggt_template/anim.
 - `ggt_build.v_check` (blocking, licence, quality)
 - The label anchor API is `on(txt, at)`. Labels grow out of their anchor over 0.35 s and then sit against it (≤ 60 px). Since t892u no leader line and no dot is ever drawn (`anim.lead` draws nothing; `OutlineDraw` has no pen-head dot; `Connector` has no node dots and its label is a tag on the line's midpoint). Route lines / arrows stay (they are graphics), but their ends must not touch text (LLINE).
 - `anim.leader_check`, `anim.dwell_check` (= `anim.text_rules_check`, called from `engine.check` and the Alaska checker), `ggt_build.meta_url_audit`.
+- `engine.apply_drift` / `ensure_cam_motion` (MOTION.md copy: hold zoom ~10 %/s + micro pan; break stills > threshold (refs_metrics.json)); STATIC uses OF thresholds.
+- `anim.snap_to_words`, `anim.region_mark_check`, `anim.beat_sync_check` (t899u/t900u/t901u).
 - Scheduler (t893u): `anim.auto_declutter` evicts already-read labels first, then `anim.enforce_dwell` holds a short text longer (up to the STALE limit, never into a CLUTTER / NUMBERS / duplicate slot or a frame where it would be cut — host sets `anim.VIEW[0]`), drops a plain label it still can't make readable, and merges a too-early exit into the cluster's next change. Text is never sped up. `scenes.py declutter` prints the hold / drop / merge-exit log.
+
+- `ggt_template/refmeasure.py`: measures refs (`ref`), recomputes medians and thresholds (`medians`), and gates our built mp4 (`ours`, run by the ggt_build `refgate` stage, blocking). Judgment-only review: `ggt_template/REF_REVIEW_CHECKLIST.md`.
