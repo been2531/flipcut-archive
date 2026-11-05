@@ -785,6 +785,115 @@ def icon_motion_meaning_check(host, A_=None):
     return bad
 
 
+
+# ---- models3d library (t947u): free CC0/CC-BY props rendered to house look ----
+_LIB_ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'assets','models3d','props')
+_LIB_ALIASES={
+    # keyword -> preferred prop stem (first hit wins)
+    'warship':['pp_warship','ship_large','ship_medium','pp_battleship'],
+    'battleship':['pp_battleship','pp_warship','ship_large'],
+    'ship':['pp_warship','ship_large','ship_cargo_a','pp_cargo_ship'],
+    'cargo':['pp_cargo_ship','ship_cargo_a','ship_cargo_b'],
+    'cargo_ship':['pp_cargo_ship','ship_cargo_a'],
+    'boat':['boat_speed','boat_tug','boat_sail','boat_row'],
+    'submarine':['pp_submarine'],
+    'airplane':['pp_airplane','pp_aeroplane','pp_jet','pp_airplane_small'],
+    'plane':['pp_airplane','pp_jet','pp_aeroplane'],  # 3D; silhouette still preferred for counts
+    'jet':['pp_jet','pp_airplane'],
+    'airliner':['pp_aeroplane','pp_airplane'],
+    'helicopter':['pp_helicopter','pp_helicopter_alt','nasa_helicopter_ingenuity'],
+    'rocket':['nasa_rocket_ares1','nasa_atlas_rocket','nasa_srb','pp_cooling_tower'],
+    'shuttle':['nasa_shuttle'],
+    'tank':['pp_tank','pp_tank_alt'],
+    'cannon':['pp_cannon','weapon_cannon'],
+    'soldier':['pp_soldier_alt','character','nasa_astronaut'],
+    'people':['character','pp_soldier_alt'],
+    'person':['character'],
+    'wtc':['skyscraper_b','skyscraper_c','skyscraper_a'],
+    'skyscraper':['skyscraper_b','skyscraper_a','skyscraper_c','skyscraper_d','skyscraper_e'],
+    'tower':['tower_sample_a','tower_sample_c','td_tower_round','skyscraper_b'],
+    'building':['building_commercial_a','skyscraper_a','house_a'],
+    'house':['house_a','house_c','house_f','house_sample_a'],
+    'castle':['pp_castle','siege_tower','castle_tower_base'],
+    'temple':['pp_temple'],
+    'pyramid':['pp_pyramid'],
+    'bridge':['pp_bridge','bridge_castle'],
+    'dam':['pp_dam'],
+    'factory':['pp_factory'],
+    'nuclear':['pp_nuclear_plant','pp_cooling_tower'],
+    'oil':['pp_oil_rig'],
+    'oil_rig':['pp_oil_rig'],
+    'train':['train_diesel','train_bullet','train_loco'],
+    'car':['car_sedan','car_suv','car_taxi'],
+    'truck':['pp_truck','car_truck'],
+    'tree':['tree_pine','tree_oak','tree_palm','tree_cone'],
+    'mountain':['rock_tall','rock_large','cliff_slope'],
+    'rock':['rock_large','rock_tall'],
+    'satellite':['nasa_satellite_acrim','pp_satellite','nasa_dish_70m'],
+    'flag':['flag_pole'],
+    'flag_pole':['flag_pole'],
+    'astronaut':['nasa_astronaut','astronaut_kenney'],
+    'pentagon':[],  # no library match yet — fall through to extrude/pentagon.png
+}
+
+def resolve_library_prop(keyword):
+    """Return absolute path to props/<stem>.png for keyword, or None."""
+    kw=str(keyword).lower().replace('-','_').replace(' ','_')
+    # direct stem
+    direct=os.path.join(_LIB_ROOT, f'{kw}.png')
+    if os.path.isfile(direct): return direct, kw
+    for stem in _LIB_ALIASES.get(kw, []):
+        p=os.path.join(_LIB_ROOT, f'{stem}.png')
+        if os.path.isfile(p): return p, stem
+    # fuzzy contains
+    if os.path.isdir(_LIB_ROOT):
+        for f in sorted(os.listdir(_LIB_ROOT)):
+            if f.endswith('.png') and '_shadow' not in f and '_y' not in f and kw in f:
+                return os.path.join(_LIB_ROOT,f), f[:-4]
+    return None, None
+
+def library_sprite(keyword, w=220, yaw=0, with_shadow=True):
+    """Load a rendered library prop by keyword. Composites soft cast shadow underneath."""
+    path, stem = resolve_library_prop(keyword)
+    if not path:
+        raise FileNotFoundError(f'library prop not found for {keyword!r}')
+    if yaw and abs(yaw)>1e-3:
+        ypath=os.path.join(_LIB_ROOT, f'{stem}_y{int(round(yaw)):03d}.png')
+        if os.path.isfile(ypath): path=ypath
+    main=Image.open(path).convert('RGBA')
+    canvas=Image.new('RGBA', main.size, (0,0,0,0))
+    if with_shadow:
+        sp=path.replace('.png','_shadow.png')
+        # yaw variants: stem_y045_shadow.png
+        if '_y' in os.path.basename(path):
+            sp=path[:-4]+'_shadow.png'
+        else:
+            sp=os.path.join(_LIB_ROOT, f'{stem}_shadow.png')
+        if os.path.isfile(sp):
+            sh=Image.open(sp).convert('RGBA')
+            a=sh.split()[-1]
+            shadow=Image.new('RGBA', sh.size, (0,0,0,0))
+            shadow.putalpha(a.point(lambda v: int(v*0.55)))
+            canvas.alpha_composite(shadow)
+    canvas.alpha_composite(main)
+    bbox=canvas.getbbox()
+    if bbox: canvas=canvas.crop(bbox)
+    th=max(80, min(420, int(w if w>40 else 220)))
+    sc=th/canvas.height
+    canvas=canvas.resize((max(1,int(canvas.width*sc)), th), Image.LANCZOS)
+    canvas.info.update(icon_quality='premium', icon_system='extrude_v1', icon_container='none',
+                       icon_source='models3d_library', library_stem=stem or keyword,
+                       motion_preset=icon_preset(keyword) or 'seal')
+    return canvas
+
+def LibraryProp(keyword, anchor, a, b, w=220, yaw=0, txt=None, wake=False):
+    """Episode-facing loader: place a library prop by keyword on the map."""
+    spr=library_sprite(keyword, w=w, yaw=yaw, with_shadow=True)
+    kind='ref4_ship' if wake or keyword in ('warship','ship','battleship','cargo','cargo_ship','boat','submarine') else 'ref4_prop'
+    return _add(kind=kind, spr=spr, anchor=anchor, a=a, b=b, dx=0, dy=0, layer='over',
+                wake=bool(wake), txt=txt or str(keyword), prop=f'lib:{keyword}',
+                motion_preset=spr.info.get('motion_preset') or 'seal', entrance='snap_pop')
+
 def icon_sprite(kind,w=96,tone='white',style=None):
     """t937u house style:
     - silhouette_v1: solid white/red flat glyphs + soft shadow, NO container (planes, people counts)
@@ -825,7 +934,12 @@ def icon_sprite(kind,w=96,tone='white',style=None):
                        motion_preset=icon_preset(kind) or icon_preset(slug))
         return im
     if style=='extrude':
-        name={'ship':'ship','rocket':'rocket','pyramid':'pyramid','wtc':'wtc','pentagon':'pentagon','castle':'pyramid','landmark':'pentagon','building':'wtc'}.get(kind,kind)
+        # Prefer models3d library (t947u); fall back to assets/icons/extrude/
+        try:
+            return library_sprite(kind, w=max(100,min(320,int(w if w>60 else 220))), with_shadow=True)
+        except FileNotFoundError:
+            pass
+        name={'ship':'ship','rocket':'rocket','pyramid':'pyramid','wtc':'wtc','pentagon':'pentagon','castle':'castle','landmark':'pentagon','building':'building','temple':'temple','tank':'tank','bridge':'bridge','train':'train','truck':'truck','oil':'oil_rig','oil_rig':'oil_rig','factory':'factory','dam':'dam','jet':'jet','helicopter':'helicopter','shuttle':'shuttle','submarine':'submarine','cargo':'cargo_ship','tree':'tree','astronaut':'astronaut','cannon':'cannon','flag_pole':'flag_pole','airplane':'airplane_3d'}.get(kind,kind)
         src=os.path.join(root,'assets','icons','extrude',f'{name}.png')
         if not os.path.isfile(src): raise FileNotFoundError(src)
         im=Image.open(src).convert('RGBA')
@@ -989,7 +1103,10 @@ def FlashBurn(t, dur=0.55, side='left', peak=0.85):
                 angle=90 if side=='left' else -90)
 
 def Warship(anchor, a, b, w=240, wake=True, txt=None):
-    spr=icon_sprite('ship', w=w, style='extrude')
+    try:
+        spr=library_sprite('warship', w=w, with_shadow=True)
+    except FileNotFoundError:
+        spr=icon_sprite('ship', w=w, style='extrude')
     return _add(kind='ref4_ship', spr=spr, anchor=anchor, a=a, b=b, dx=0, dy=0, layer='over', wake=wake,
                 txt=txt or 'warship', entrance='snap_pop', motion_preset='sail')
 

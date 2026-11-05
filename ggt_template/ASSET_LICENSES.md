@@ -97,3 +97,20 @@ The spec is at /workspace/research/ggt_refs/GGT_UNIFIED_SPEC.md, section 6.
 - Credit token (no URL): `Icons: Lucide (ISC)`.
 - Fluent Color assets kept on disk but `icon_quality: retired` — not the house style.
 - Known FAIL: egypt `raw_sun.jpg` (busy non-system prop).
+
+## models3d library (t947u, 2026-11-05 KST)
+
+In-house rendered prop library at `assets/models3d/props/` (92 usable PNGs + soft `_shadow` layers + yaw variants). Contact sheet: `assets/models3d/LIBRARY_sheet.jpg`. Side-by-side vs USER_MIN_BAR: `LIBRARY_vs_REF.jpg`. Machine index: `MANIFEST.json`.
+
+**House look:** matte white/light-grey solid, upper-left key light, soft cast shadow, 3/4 top-down ortho, transparent PNG. Renderer: Blender 4.2 Cycles (`scripts/render_prop.py`).
+
+**Sources (commercial OK only):**
+- Kenney kits (CC0 1.0) — watercraft, car, city suburban/commercial, nature, train, pirate, tower-defense, castle, modular, space, characters — https://kenney.nl / OpenGameArt mirrors
+- NASA 3D Resources (public domain U.S. Government work) — https://github.com/nasa/NASA-3D-Resources
+- Poly Pizza models (CC0 or CC-BY 3.0) — authors recorded per-file in MANIFEST.json (Quaternius, Poly by Google, and others). CC-BY requires attribution in credits when used.
+
+**Not committed:** raw meshes (`assets/models3d/raw/` gitignored). Re-fetch: `bash assets/models3d/scripts/download_models.sh` then `batch_render.sh`.
+
+**Wiring:** `anim.library_sprite` / `anim.LibraryProp` / `Warship` / `icon_sprite(..., style='extrude')` prefer the library. Plane/people *counts* stay flat silhouettes.
+
+**QC drop:** empty renders `pp_soldier`, `pp_tank_alt`; overly dark `td_tower_square`. Pentagon has no library match yet — keeps prior extrude/pentagon.png.
