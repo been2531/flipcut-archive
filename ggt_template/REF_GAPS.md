@@ -70,3 +70,8 @@ Method: ref4_OwwIxhPXheI (Coggnize Japan surrender) measured via refmeasure on H
 - SFX whoosh pack per icon pop — needs asset pack; snap_to_words exists
 - graded LUT warmer ocean — basemap licence risk; document only
 - octagon medallion as default person_style — **rule** — Person() stays circle (ref3); war/history beats call FactionMedallion explicitly
+
+## t938u-fix prop QC (2026-11-05)
+- warship extrude rebuilt (bow/island/turret/funnel/shadow/V-wake) — **implemented**
+- FactionMedallion default **circle** + red ring + PD Hirohito (`assets/portraits/hirohito_emperor_showa_1928.jpg`, Commons PD) — **implemented** (octagon optional)
+- WTC/Pentagon on satellite tile with long cast shadow, rings, labels, 2 planes — **implemented** (`wtc_pentagon_on_map.jpg`)

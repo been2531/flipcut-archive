@@ -1,6 +1,6 @@
 {
   "about": "GlobeFlip GGT asset licence manifest. ggt_build.py validate FAILS if any file the episode uses (props/, portraits/, absolute asset paths in scenes/render/canvas/engine/anim, maps3 layers) is missing here, has a different sha1, or is not commercial_ok; and if a credit_required attribution is missing from meta.json descriptions.",
-  "updated": "2026-11-05T15:00:00+09:00",
+  "updated": "2026-11-05T15:40:00+09:00",
   "files": [
     {
       "id": "basemap_bm12000",
@@ -1223,7 +1223,7 @@
       "credit_token": "Icons: Lucide (ISC)",
       "credit_required": true,
       "commercial_ok": true,
-      "sha1": "23833111155378dfb9a435cda98ffdcd484a3040",
+      "sha1": "9225ed183183a26a25bc08002e216147b6ecd2ba",
       "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
@@ -1470,7 +1470,7 @@
       "credit_token": null,
       "credit_required": false,
       "commercial_ok": true,
-      "sha1": "2d267c3815bea354fb79538175838e47b68d4112",
+      "sha1": "0c90f378bbee02a294ff4f70c974549a0bfe5480",
       "icon_quality": "premium",
       "style_family": "extrude_v1",
       "icon_container": "none"
@@ -1515,7 +1515,7 @@
       "credit_token": null,
       "credit_required": false,
       "commercial_ok": true,
-      "sha1": "59635da6cd4d2bb63ee480c79d44287180d5c5aa",
+      "sha1": "9225ed183183a26a25bc08002e216147b6ecd2ba",
       "icon_quality": "premium",
       "style_family": "extrude_v1",
       "icon_container": "none"
@@ -1530,7 +1530,7 @@
       "credit_token": null,
       "credit_required": false,
       "commercial_ok": true,
-      "sha1": "72d7805f085b1b198e30619c853b71554bcc3d3a",
+      "sha1": "0920bd277de1c963f687a112af77aa6380a0491c",
       "icon_quality": "premium",
       "style_family": "extrude_v1",
       "icon_container": "none"
@@ -2272,7 +2272,7 @@
       "attribution": "GlobeFlip procedural extrude",
       "credit_required": false,
       "commercial_ok": true,
-      "sha1": "2d267c3815bea354fb79538175838e47b68d4112",
+      "sha1": "0c90f378bbee02a294ff4f70c974549a0bfe5480",
       "icon_quality": "premium",
       "icon_system": "extrude_v1",
       "icon_container": "none"
@@ -2314,7 +2314,7 @@
       "attribution": "GlobeFlip procedural extrude",
       "credit_required": false,
       "commercial_ok": true,
-      "sha1": "e5085da18553ab0b2222d9676db1ef38c2443a49",
+      "sha1": "9225ed183183a26a25bc08002e216147b6ecd2ba",
       "icon_quality": "premium",
       "icon_system": "extrude_v1",
       "icon_container": "none"
@@ -2328,7 +2328,7 @@
       "attribution": "GlobeFlip procedural extrude",
       "credit_required": false,
       "commercial_ok": true,
-      "sha1": "72d7805f085b1b198e30619c853b71554bcc3d3a",
+      "sha1": "0920bd277de1c963f687a112af77aa6380a0491c",
       "icon_quality": "premium",
       "icon_system": "extrude_v1",
       "icon_container": "none"
@@ -2340,7 +2340,7 @@
       "license": "internal",
       "commercial_ok": true,
       "credit_required": false,
-      "sha1": "f6b32b619e36256272cca19b049793a9a81deea9",
+      "sha1": "d3ab20d76fe6f44507bb34d57d7066c9d145b26b",
       "icon_quality": "n/a"
     },
     {
@@ -2352,6 +2352,40 @@
       "credit_required": false,
       "sha1": "8a91ec5c08e72e7162a8ce129dd4094a315828b5",
       "icon_quality": "n/a"
+    },
+    {
+      "id": "portrait_hirohito_showa_1928",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/portraits/hirohito_emperor_showa_1928.jpg",
+      "kind": "portrait",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Emperor_Showa.jpg",
+      "license": "Public domain (Japan pre-1947 photograph; also PD-US)",
+      "attribution": "Imperial Household Agency / \u5bae\u5185\u7701; Wikimedia Commons File:Emperor_Showa.jpg",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "0e96a5d6b6db58c74a510df919d1feceea4bd52a",
+      "icon_quality": "premium_medallion"
+    },
+    {
+      "id": "portrait_hirohito_loc",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/portraits/hirohito_loc_cph3b43933.jpg",
+      "kind": "portrait",
+      "source_url": "https://www.loc.gov/resource/cph.3b43933/",
+      "license": "No known restrictions (Library of Congress)",
+      "attribution": "Library of Congress Prints & Photographs, LC-USZ62-97841",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "a7cd50db8ccd4d3c49c46c42ef8c8dc5d4afce16"
+    },
+    {
+      "id": "icon_wtc_pentagon_on_map.jpg",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/extrude/wtc_pentagon_on_map.jpg",
+      "kind": "icon",
+      "license": "procedural / basemap crop",
+      "commercial_ok": true,
+      "credit_required": false,
+      "sha1": "1672abc0ca317143772272c0f4b873b4f100c108",
+      "icon_quality": "premium",
+      "icon_system": "extrude_v1"
     }
   ],
   "basemap_sources": {

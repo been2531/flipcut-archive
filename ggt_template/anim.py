@@ -862,8 +862,8 @@ def _soft_shadow(spr, ox=6, oy=8, blur=6, alpha=110):
     canvas.alpha_composite(sh.filter(ImageFilter.GaussianBlur(blur)),(ox+blur,oy+blur))
     canvas.alpha_composite(spr,(blur,blur)); return canvas
 
-def faction_medallion_sprite(src, d=220, faction='japan', name=None, shape='octagon', tone='bw'):
-    """Portrait in coloured octagon/circle with black name pill (ref4 Stalin/Hirohito/Truman)."""
+def faction_medallion_sprite(src, d=220, faction='japan', name=None, shape='circle', tone='bw'):
+    """Portrait in coloured circle (ref4 default) / optional octagon with black name pill (ref4 Stalin/Hirohito/Truman)."""
     col=FACTION.get(faction, FACTION['neutral'])
     S=4; D=d*S; im=Image.new('RGBA',(D,D),(0,0,0,0)); dr=ImageDraw.Draw(im)
     # shape mask
@@ -891,7 +891,9 @@ def faction_medallion_sprite(src, d=220, faction='japan', name=None, shape='octa
         pts2=[(cx+r*math.cos(math.radians(-90+i*45+22.5)), cy+r*math.sin(math.radians(-90+i*45+22.5))) for i in range(8)]
         rd.line(pts2+[pts2[0]], fill=(20,20,24,255), width=max(8,D//28))
     else:
-        rd.ellipse([D*0.05,D*0.05,D*0.95,D*0.95], outline=(20,20,24,255), width=max(8,D//28))
+        rw=max(10, D//12)
+        rd.ellipse([D*0.04,D*0.04,D*0.96,D*0.96], outline=(20,20,24,255), width=max(4,D//40))
+        rd.ellipse([D*0.06,D*0.06,D*0.94,D*0.94], outline=col+(255,), width=rw)
     out=Image.new('RGBA',(D,D),(0,0,0,0)); out.alpha_composite(bg); out.alpha_composite(pl); out.alpha_composite(ring)
     out=out.resize((d,d), Image.LANCZOS)
     # name pill
@@ -997,7 +999,7 @@ def count_grid_sprite(kind='soldier', n=40, cols=10, tone='yellow', h=56, gap=6)
     return im
 
 # ---- element constructors (script beats call these) ----
-def FactionMedallion(src, anchor, a, b, faction='japan', name=None, d=220, shape='octagon', tone='bw', txt=None):
+def FactionMedallion(src, anchor, a, b, faction='japan', name=None, d=220, shape='circle', tone='bw', txt=None):
     spr=faction_medallion_sprite(src, d=d, faction=faction, name=name, shape=shape, tone=tone)
     return _add(kind='ref4_med', spr=spr, anchor=anchor, a=a, b=b, d=d, dx=0, dy=0, layer='over',
                 txt=txt or f'med:{name or faction}', faction=faction, style='faction_medallion')
