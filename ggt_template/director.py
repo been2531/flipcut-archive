@@ -7,7 +7,7 @@ Scenes declare BEATS (elements on spoken words) and ANCHORS only.  Every camera 
   2. hook: L01 flies in from a 1.7x wider view onto the hero framing (frame 0 == cover after COVER_T).
   3. auto-glide planner: every hold longer than the GGT bar (hold_no_entrance_max_s) gets a mid-glide on a spoken noun
      (words.json), aimed part-way toward the next destination (or a push/pull when there is none); glides 0.55-1.85 s.
-     Holds never zoom (lesson ah); HOLD_DRIFT micro pan + slow bearing rotation is applied afterwards by engine.apply_drift (measured GGT rates in hold_micromotion.json).
+     Holds never zoom (lesson ah); drift is applied afterwards by the engine.
   4. resolver: run the episode's own check(), nudge glide targets / zoom / glide length / label offsets for the
      camera-solvable rules (WIDE_CLIP, CUT, EDGE, UI, CAPGAP, ANCHOR, OVERLAP, SPACING, GLIDE, SPEED, HOLD_EMPTY) and
      re-check until 0 blocking; otherwise it fails loudly with a blocking SOLVER issue.
@@ -277,8 +277,60 @@ class Director:
             return (0 if noun else 1, abs(t-mid))
         return min(cand,key=score)[0]-0.05
     # ---- build + resolve
+
+    def react_entrances(s):
+        """CAM_REACT: after each graphic entrance, ease a small pan/bearing nudge toward it (no zoom), within 0.35 s.
+        Velocity capped (CAM_SMOOTH). Combines with HOLD_DRIFT; never meaningless hold zoom; never clips wide (uses ok())."""
+        K=list(s.cam); 
+        if len(K)<2: return
+        # entrances = spr/person/loop/path starts (non-label)
+        ents=[]
+        for e in list(s.EL)+list(s.A):
+            if e.get('label') or e.get('kind') in ('cap','flash'): continue
+            a=e.get('a'); 
+            if a is None or a<=0.05: continue
+            P=s.pts(e,ext=False) or s.pts(e,ext=True)
+            if not P: continue
+            ents.append((a, P[0], e))
+        ents.sort(key=lambda x:x[0])
+        # insert nudge keys
+        add=[]
+        for a,(lo,la),e in ents:
+            # camera state at pop
+            # find surrounding keys
+            prev=[k for k in K if k[0]<=a]; nxt=[k for k in K if k[0]>a]
+            if not prev: continue
+            cur=prev[-1]
+            # already moving fast toward it? skip tiny react
+            hd=cur[3]; 
+            # target: nudge lon/lat toward entrance by CAM_REACT_NUDGE * hd
+            clo,cla=cur[1],cur[2]
+            # shortest lon delta
+            dlo=((lo-clo+180)%360)-180; dla=la-cla
+            dist=math.hypot(dlo,dla) or 1e-9
+            step=min(hd*0.04, dist*0.35)  # small eased nudge
+            nlo=clo+(dlo/dist)*step; nla=cla+(dla/dist)*step
+            t0=a+0.04; t1=a+0.32  # within 0.35 s window, smooth ease via two keys
+            # duration >= 0.28 s so velocity stays under cap: pan_h ≈ (step/hd)/dt
+            dt=max(0.28, t1-t0); t1=t0+dt
+            pan_h=(step/max(hd,1e-9))/dt
+            if pan_h>0.35:  # stretch
+                dt=step/max(hd,1e-9)/0.30; t1=t0+dt
+            tg=s.cap((nlo,nla,hd))  # SAME zoom (lesson ah on holds; react is pan/bearing only)
+            # wide-safe: visible entrances stay in frame
+            vis=[p for ee in list(s.EL)+list(s.A) if ee.get('a') is not None and ee['a']<=t1 and ee.get('b',1e9)>=t0 for p in s.pts(ee,ext=False)]
+            x0,y0,x1,y1=CFG['safe']
+            if vis and not all(x0-40<=x<=x1+40 and y0-40<=y<=y1+40 for x,y in s.proj(tg,vis)):
+                continue  # would clip — skip react rather than violate WIDE_CLIP
+            add.append((t0,)+tuple(cur[1:])); add.append((t1,)+tg)
+        if not add: return
+        K=sorted(K+add, key=lambda k:k[0]); out=[]
+        for k in K:
+            if out and abs(out[-1][0]-k[0])<1e-3: out[-1]=k
+            else: out.append(k)
+        s.cam[:]=out
     def build(s):
-        s.cam[:]=s.keys(); s.hold.clear()
+        s.cam[:]=s.keys(); s.react_entrances(); s.hold.clear()
         with contextlib.redirect_stdout(io.StringIO()): s.finalize()
     def run_check(s):
         with contextlib.redirect_stdout(io.StringIO()): r=s.check()

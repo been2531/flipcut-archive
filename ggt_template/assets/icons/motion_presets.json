@@ -1,0 +1,310 @@
+{
+  "presets": {
+    "sail": {
+      "layers": [
+        "wake",
+        "hull"
+      ],
+      "desc": "ship sails along heading with wake trail",
+      "kinds": [
+        "ship",
+        "sailboat",
+        "ferry",
+        "passenger_ship"
+      ]
+    },
+    "fly": {
+      "layers": [
+        "trail"
+      ],
+      "desc": "plane flies its path with thin contrail",
+      "kinds": [
+        "plane",
+        "airplane",
+        "helicopter",
+        "heliport"
+      ]
+    },
+    "liftoff": {
+      "layers": [
+        "exhaust"
+      ],
+      "desc": "rocket lifts off with exhaust plume",
+      "kinds": [
+        "rocket"
+      ]
+    },
+    "drive": {
+      "layers": [
+        "dust"
+      ],
+      "desc": "vehicle rolls forward with light dust",
+      "kinds": [
+        "truck",
+        "car",
+        "taxi",
+        "bus",
+        "train",
+        "train_front",
+        "delivery_truck"
+      ]
+    },
+    "sun_rays": {
+      "layers": [
+        "rays"
+      ],
+      "desc": "sun casts rotating rays downward",
+      "kinds": [
+        "sun",
+        "desert",
+        "sunrise"
+      ]
+    },
+    "sway": {
+      "layers": [
+        "stem"
+      ],
+      "desc": "plant sways in wind",
+      "kinds": [
+        "tree_pine",
+        "tree_palm",
+        "palm",
+        "wheat",
+        "sheaf"
+      ]
+    },
+    "flow": {
+      "layers": [
+        "ripple"
+      ],
+      "desc": "water/oil flows with ripples",
+      "kinds": [
+        "waves",
+        "wave",
+        "droplet",
+        "drip",
+        "fuel"
+      ]
+    },
+    "rise": {
+      "layers": [
+        "haze"
+      ],
+      "desc": "mountain parallax / soft haze lift",
+      "kinds": [
+        "mountain",
+        "mountains"
+      ]
+    },
+    "board": {
+      "layers": [
+        "figure",
+        "boat"
+      ],
+      "desc": "people board/ride a boat silhouette",
+      "kinds": [
+        "person_standing",
+        "walker",
+        "person"
+      ]
+    },
+    "walk": {
+      "layers": [
+        "figure"
+      ],
+      "desc": "person walks / steps in place",
+      "kinds": [
+        "person_standing",
+        "walker"
+      ]
+    },
+    "point": {
+      "layers": [
+        "pulse"
+      ],
+      "desc": "pin drops then pulses",
+      "kinds": [
+        "map_pin",
+        "pin",
+        "compass",
+        "landmark"
+      ]
+    },
+    "wave_flag": {
+      "layers": [
+        "cloth"
+      ],
+      "desc": "flag cloth waves",
+      "kinds": [
+        "flag"
+      ]
+    },
+    "coin_stack": {
+      "layers": [
+        "coins"
+      ],
+      "desc": "coins drop and stack",
+      "kinds": [
+        "wallet",
+        "money",
+        "coin",
+        "currency"
+      ]
+    },
+    "build_up": {
+      "layers": [
+        "blocks"
+      ],
+      "desc": "structure builds up in stages",
+      "kinds": [
+        "castle",
+        "landmark",
+        "factory",
+        "building",
+        "building_2",
+        "pyramid"
+      ]
+    },
+    "unfurl": {
+      "layers": [
+        "page"
+      ],
+      "desc": "scroll/page unfurls",
+      "kinds": [
+        "scroll",
+        "book",
+        "book_open",
+        "newspaper",
+        "page"
+      ]
+    },
+    "ignite": {
+      "layers": [
+        "sparks"
+      ],
+      "desc": "flame/spark flickers upward",
+      "kinds": [
+        "flame",
+        "fire",
+        "zap",
+        "star"
+      ]
+    },
+    "tick": {
+      "layers": [
+        "hand"
+      ],
+      "desc": "clock hand advances",
+      "kinds": [
+        "clock",
+        "hourglass",
+        "alarm"
+      ]
+    },
+    "seal": {
+      "layers": [
+        "glow"
+      ],
+      "desc": "seal/tool settles with soft accent glow pulse",
+      "kinds": [
+        "key",
+        "lock",
+        "crown",
+        "scale",
+        "scales",
+        "package",
+        "container",
+        "ban",
+        "warning",
+        "alert_triangle",
+        "anchor",
+        "bridge",
+        "globe",
+        "arrow_right",
+        "move_right",
+        "pickaxe",
+        "pick"
+      ]
+    }
+  },
+  "kind_to_preset": {
+    "ship": "sail",
+    "sailboat": "sail",
+    "ferry": "sail",
+    "passenger_ship": "sail",
+    "plane": "fly",
+    "airplane": "fly",
+    "helicopter": "fly",
+    "heliport": "fly",
+    "rocket": "liftoff",
+    "truck": "drive",
+    "car": "drive",
+    "taxi": "drive",
+    "bus": "drive",
+    "train": "drive",
+    "train_front": "drive",
+    "delivery_truck": "drive",
+    "sun": "sun_rays",
+    "desert": "sun_rays",
+    "sunrise": "sun_rays",
+    "tree_pine": "sway",
+    "tree_palm": "sway",
+    "palm": "sway",
+    "wheat": "sway",
+    "sheaf": "sway",
+    "waves": "flow",
+    "wave": "flow",
+    "droplet": "flow",
+    "drip": "flow",
+    "fuel": "flow",
+    "mountain": "rise",
+    "mountains": "rise",
+    "person_standing": "walk",
+    "walker": "walk",
+    "person": "walk",
+    "map_pin": "point",
+    "pin": "point",
+    "compass": "point",
+    "landmark": "point",
+    "flag": "wave_flag",
+    "wallet": "coin_stack",
+    "money": "coin_stack",
+    "coin": "coin_stack",
+    "currency": "coin_stack",
+    "castle": "build_up",
+    "factory": "build_up",
+    "building": "build_up",
+    "building_2": "build_up",
+    "pyramid": "build_up",
+    "scroll": "unfurl",
+    "book": "unfurl",
+    "book_open": "unfurl",
+    "newspaper": "unfurl",
+    "page": "unfurl",
+    "flame": "ignite",
+    "fire": "ignite",
+    "zap": "ignite",
+    "star": "ignite",
+    "clock": "tick",
+    "hourglass": "tick",
+    "alarm": "tick",
+    "key": "seal",
+    "lock": "seal",
+    "crown": "seal",
+    "scale": "seal",
+    "scales": "seal",
+    "package": "seal",
+    "container": "seal",
+    "ban": "seal",
+    "warning": "seal",
+    "alert_triangle": "seal",
+    "anchor": "seal",
+    "bridge": "seal",
+    "globe": "seal",
+    "arrow_right": "seal",
+    "move_right": "seal",
+    "pickaxe": "seal",
+    "pick": "seal"
+  },
+  "rule": "ICON_MOTION_MEANING: every system icon must have a semantic preset; generic-idle-only is blocked"
+}

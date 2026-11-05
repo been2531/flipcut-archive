@@ -90,10 +90,10 @@ Blocking `ICON_QUALITY` (engine/Alaska check) rejects:
 
 The spec is at /workspace/research/ggt_refs/GGT_UNIFIED_SPEC.md, section 6.
 
-## Icons (Fluent Emoji Color — MIT)
+## Icons (icon_disc-v1 — Lucide ISC)
 
-- Source: Microsoft Fluent Emoji, **Color** style (2D SVG → 512 px PNG). Not the 3D style.
-- Licence: MIT, Copyright (c) Microsoft Corporation. Full text in `assets/icons/licences/fluent_MIT_LICENSE.txt`.
-- Restyle at draw time (`anim.icon_sprite`): GGT white die-cut outline (~2.2 % width) + soft two-layer drop shadow to match reference sticker look (MOTION.md). No reference pixels are copied.
-- House style_family: `fluent_color-v1`. Required credit token in meta descriptions (no URL): `Icons: Microsoft Fluent Emoji (Color), MIT`.
-- Known FAIL (must never ship): `country/egypt-nile-ribbon/ggt/props/raw_sun.jpg` (retired amateur sun-on-tile). ICON_QUALITY rejects it.
+- House system (t932u): **one** glyph set (Lucide, ISC), **one** container (white circle disc + red accent ring + soft shadow), template palette only (WHITE / CHAR / RED / ACC), size grid S/M/L = 65/86/108 px.
+- Measured from LAYOUT.md: GGT "white disc + red ring"; ref3 discs 4–6 % W, shadow offset ≈4 / blur ≈6; pop 0.4–0.6 s with overshoot; idle bob/breathe (MOTION.md / LIVING).
+- Credit token (no URL): `Icons: Lucide (ISC)`.
+- Fluent Color assets kept on disk but `icon_quality: retired` — not the house style.
+- Known FAIL: egypt `raw_sun.jpg` (busy non-system prop).

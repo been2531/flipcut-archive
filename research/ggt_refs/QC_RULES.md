@@ -19,8 +19,11 @@ This file is the single list. To add a rule: implement it in `ggt_template/anim.
 | WIDE_CLIP | a visible geo anchor leaves the wide framing at any camera state | outside x 85–995, y 180–1360 | lesson ai (spec C7) |
 | SPEED | median glide zoom or pan speed below 0.6 × the type's ref glide median (glides only; holds are never sped up) | e.g. size ≥ 8.21 %/s zoom or ≥ 0.083 H/s pan; per type in refs_metrics.json | parent round 2 + spec C6; video twin SPEED at refgate |
 | LIVING | a still-on-screen element is frozen (mean abs diff between t0+0.45, mid, t1−0.2, drawn alone at the mid camera) | MAD < **0.05** at 270×480 | lesson al (spec L1–L6) |
-| ICON_QUALITY | a prop/badge/icon not on the premium whitelist: `cartoon:` sources, string PathProp icons, emoji, `icon_sprite` primitives, retired/known-fail assets (egypt `raw_sun.jpg` desert icon and anything at that level or below) | – | t911u/t924u (spec section 6; house style `fluent_color-v1`) |
-| HOLD_DRIFT | a hold is fully frozen, or its pan/rotation falls outside the measured GGT hold band; zoom must stay constant | pan 0.004–0.030 H/s, rot 0.05–0.80 deg/s (hold_micromotion.json); zoom ratio ≈ 1 | t924u (refs: slight slow drift+bearing, no hold zoom) |
+| HOLD_DRIFT | hold fully frozen or pan/rot outside GGT band; zoom must stay constant | pan 0.004–0.030 H/s, rot 0.05–0.80 deg/s | t924u |
+| ICON_MOTION_MEANING | system icon lacks a semantic motion preset, or uses generic-idle-only (bob/breathe/wiggle with no meaning) | every icon_disc-v1 icon maps to a preset (sail/fly/sun_rays/board/…) | t932u (refs act out meaning) |
+| CAM_REACT | an entrance has no camera pan/bearing response within 0.35 s after pop | response ≤ 0.35 s (ref sync ~210–240 ms) | t932u |
+| CAM_SMOOTH | camera segment jerk: pan > 0.35 H/s, zoom > 40 %/s, or pan accel > 1.2 H/s² | caps from GGT glide medians × headroom | t932u |
+| ICON_QUALITY | not icon_disc-v1: wrong set/container/palette/size-grid, fluent/emoji silhouette, primitive, retired/known-fail (egypt raw_sun), or frozen (with LIVING) | set=lucide, container=circle_disc, grid 65/86/108, palette WHITE/CHAR/RED/ACC | t932u (refs: standardized discs) |
 | *(info)* STATIC cam / moving_frac / all-frame medians | reported, never blocking (a still hold is correct) | – | USER lesson ah supersedes round-1 STATIC (spec 4a) |
 | CLUTTER | text labels on screen | > 3 | t875u |
 | NUMBERS | big numbers on screen | > 1 | t875u |

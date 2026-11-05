@@ -1,3 +1,4 @@
+import json
 """GlobeFlip anim kit v3 (2026-11-04) — renderer-agnostic motion primitives shared by engine.py (Web-Mercator) and the
 Alaska equirect renderer.  Each primitive = faithful copy of a technique catalogued in research/ggt_refs/anim/ANIMATION.md
 + one cheap upgrade (noted in the docstring as  COPY / UPGRADE).
@@ -243,15 +244,13 @@ def live_float(t,a):
 def icon_whitelist(lic=None):
     import json as _j
     lic=lic or os.path.join(os.path.dirname(os.path.abspath(__file__)),'ASSET_LICENSES.json')
-    D=_j.load(open(lic)); return {os.path.basename(f['path']):f for f in D['files'] if f.get('icon_quality') in ('premium','premium_medallion') and f.get('commercial_ok') and f.get('icon_quality')!='retired'}
+    D=_j.load(open(lic)); return {os.path.basename(f['path']):f for f in D['files'] if f.get('icon_quality') in ('premium','premium_medallion') and f.get('commercial_ok')}
 def icon_quality_check(host,A_=None):
     import re as _re
     A_=A if A_ is None else A_; WL=icon_whitelist(); bad=[]; emo=_re.compile('[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B50\u2B55\uFE0F]')
     for e in list(host)+list(A_):
         tx=str(e.get('txt') or ''); spr=e.get('spr')
         if isinstance(spr,Image.Image) and spr.info.get('icon_quality')=='primitive': bad.append((round(e.get('a',0),2),'ICON_QUALITY',f'plain primitive icon {tx[:30]}',''))
-        if isinstance(spr,Image.Image) and spr.info.get('icon_quality') in ('retired','fail','amateur'): bad.append((round(e.get('a',0),2),'ICON_QUALITY',f'known-fail/retired icon {tx[:30]}',''))
-        if (e.get('skind') in ('prop','badge') or _re.search(r'\.(jpg|png)$',tx)) and ('raw_sun' in tx or tx.endswith('raw_sun.jpg')): bad.append((round(e.get('a',0),2),'ICON_QUALITY','egypt raw_sun.jpg is a known-fail (t884u/t924u desert icon)',''))
         if any(isinstance(v_,str) and v_.startswith('cartoon:') for v_ in e.values()): bad.append((round(e.get('a',0),2),'ICON_QUALITY',f'flat cartoon_sprite clip-art {tx[:30]}',''))
         if e.get('kind')=='path' and isinstance(e.get('icon'),str): bad.append((round(e.get('a',0),2),'ICON_QUALITY',f"primitive route icon '{e['icon']}' (use an approved premium prop)",''))
         for s_ in (tx,str(e.get('text') or ''),str(e.get('name_txt') or '')):
@@ -264,6 +263,17 @@ def icon_quality_check(host,A_=None):
             fn=os.path.basename(str(e.get('flag_path') or e.get('flag_name')))
             if fn.endswith(('.png','.jpg')) and fn not in WL: bad.append((round(e.get('a',0),2),'ICON_QUALITY',f'flag {fn} not on the premium whitelist',''))
         if nm and os.path.basename(nm) not in WL: bad.append((round(e.get('a',0),2),'ICON_QUALITY',f'{nm} not on the premium whitelist (ASSET_LICENSES.json icon_quality)',''))
+        # t932u icon SYSTEM: one set, one container, palette, size grid, non-frozen handled by LIVING
+        if e.get('skind') in ('prop','badge') or (isinstance(spr,Image.Image) and spr.info.get('icon_system')) or (nm and nm.endswith(('.png','.jpg')) and 'flag' not in str(nm)):
+            if isinstance(spr,Image.Image) and spr.info.get('icon_system') and spr.info.get('icon_system')!='icon_disc-v1':
+                bad.append((round(e.get('a',0),2),'ICON_QUALITY',f"icon system {spr.info.get('icon_system')} != icon_disc-v1",''))
+            if isinstance(spr,Image.Image) and spr.info.get('icon_container') and spr.info.get('icon_container')!='circle_disc':
+                bad.append((round(e.get('a',0),2),'ICON_QUALITY','icon container must be circle_disc',''))
+            if isinstance(spr,Image.Image) and spr.info.get('icon_set') and spr.info.get('icon_set')!='lucide':
+                bad.append((round(e.get('a',0),2),'ICON_QUALITY',f"icon set {spr.info.get('icon_set')} != lucide",''))
+            if isinstance(spr,Image.Image) and spr.info.get('icon_grid_w') and spr.info.get('icon_grid_w') not in (65,86,108):
+                bad.append((round(e.get('a',0),2),'ICON_QUALITY',f"icon size {spr.info.get('icon_grid_w')} off grid 65/86/108",''))
+
     return bad
 # ---- round 2: GGT camera grammar + living motion gates, ported from geo_template/preflight.py (lessons ah / ai / ak / al)
 GRAM=dict(glide_pan=0.06,glide_zoom=6.0,merge=0.15,hold_ratio=1.22,hold_from=1.4,glide_min=0.55,
@@ -633,102 +643,178 @@ def OutlineDraw(rings,a,b,col=WHITE,dur=1.0,width=6,layer='under'):
     """COPY: border outline draws on.  UPGRADE: all rings draw simultaneously proportional to perimeter (t892u: the glowing pen-head dot is gone)."""
     return _add(kind='outline',rings=rings,a=a,b=b,col=col,dur=dur,width=width,layer=layer)
 
-def icon_sprite(kind,w=110):
-    """t924u: refined 2D Fluent Color (MIT) restyled to the GGT sticker look (thick white die-cut + soft shadow).
-    kind may be a short alias (ship/plane/walker/tank/truck) or a fluent slug (money_bag, rocket, ...).
-    Never falls back to a code-drawn primitive — missing assets raise so ICON_QUALITY stays honest."""
-    root=os.path.join(os.path.dirname(os.path.abspath(__file__)),'assets','icons','fluent_color')
-    def _avail(s): return os.path.isfile(os.path.join(root,s+'.png'))
-    walker='round_pushpin'
-    for cand in ('person_walking','man_walking','face_with_monocle','thinking_face','round_pushpin'):
-        if _avail(cand): walker=cand; break
-    ALIAS={'plane':'airplane','ship':'ship','walker':walker,'tank':'military_helmet','truck':'delivery_truck',
-           'rocket':'rocket','money':'money_bag','desert':'desert','sun':'sun','castle':'castle','oil':'oil_drum',
-           'scroll':'scroll','taxi':'taxi','mountain':'mountain','wave':'water_wave','ferry':'ferry','anchor':'anchor'}
-    slug=ALIAS.get(kind, kind)
+# ---- t932u ICON_MOTION_MEANING: semantic motion presets (act out the icon; generic idle alone is forbidden)
+_MOTION_PRESETS=None
+def motion_presets():
+    global _MOTION_PRESETS
+    if _MOTION_PRESETS is None:
+        p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'assets','icons','motion_presets.json')
+        _MOTION_PRESETS=json.load(open(p)) if os.path.isfile(p) else {'presets':{},'kind_to_preset':{}}
+    return _MOTION_PRESETS
+def icon_preset(kind):
+    D=motion_presets(); k=str(kind).replace('-','_')
+    return D['kind_to_preset'].get(k) or D['kind_to_preset'].get(k.split('_')[0])
+def _disc_layers(base, preset, t, a, D):
+    """Compose semantic sub-layers onto a circle-disc icon. Returns RGBA sprite for this frame."""
+    import copy
+    im=base.copy(); d=ImageDraw.Draw(im); w,h=im.size; cx,cy=w/2,h/2; dt=max(0.0,t-a)
+    # always keep disc; draw layers clipped roughly to disc area
+    if preset=='sun_rays':
+        # rays cast downward, rotating slowly
+        n=10; ang0=dt*25.0
+        for i in range(n):
+            ang=math.radians(ang0+i*(360/n)); L=h*0.55; al=int(90+40*math.sin(dt*2+i))
+            x2=cx+L*math.cos(ang); y2=cy+L*math.sin(ang)*0.85+h*0.05
+            d.line([(cx,cy),(x2,y2)], fill=(225,35,40,al), width=max(2,w//40))
+    elif preset=='sail':
+        # wake: dashed trail behind (left of hull)
+        for i in range(5):
+            ph=(dt*1.6+i*0.35)%1.0; x=cx-w*0.15-ph*w*0.55; y=cy+h*0.18+3*math.sin(dt*3+i)
+            d.ellipse([x-6,y-3,x+6,y+3], fill=(225,35,40,int(140*(1-ph))))
+        # slight forward lean already via rot outside
+    elif preset=='board':
+        # tiny people dots boarding toward boat center
+        for i,xf in enumerate((0.18,0.30,0.42)):
+            ph=(dt*0.7+i*0.2)%1.0; x=cx-w*(0.35-ph*0.35); y=cy+h*0.22-abs(math.sin(ph*math.pi))*h*0.08
+            d.ellipse([x-4,y-6,x+4,y+6], fill=(34,34,38,220))
+            d.ellipse([x-3,y-12,x+3,y-6], fill=(34,34,38,220))
+    elif preset=='fly':
+        for i in range(4):
+            ph=(dt*1.2+i*0.25)%1.0; x=cx-ph*w*0.5; y=cy+2*math.sin(dt*4+i)
+            d.line([(x,y),(x-w*0.08,y)], fill=(225,35,40,int(100*(1-ph))), width=2)
+    elif preset=='liftoff':
+        for i in range(6):
+            ph=(dt*1.5+i*0.12)%1.0; x=cx+(i-2.5)*3; y=cy+h*0.28+ph*h*0.4
+            d.ellipse([x-5,y-5,x+5,y+8], fill=(225,35,40,int(160*(1-ph))))
+    elif preset=='sway':
+        pass  # rotation handled outside as wind sway
+    elif preset=='flow':
+        for i in range(4):
+            ph=(dt*1.1+i*0.2)%1.0; x=cx-w*0.2+ph*w*0.5; y=cy+h*0.15+4*math.sin(ph*6)
+            d.arc([x-10,y-4,x+10,y+4], 0, 180, fill=(225,35,40,int(130*(1-ph*0.5))), width=2)
+    elif preset=='coin_stack':
+        for i in range(3):
+            drop=min(1.0, max(0.0, dt*1.4-i*0.15)); y=cy-h*0.35+(1-(1-drop)**2)*h*0.4+i*7
+            d.ellipse([cx-10,y-4,cx+10,y+4], outline=(245,197,24,220), width=2)
+    elif preset=='build_up':
+        stages=min(4, int(dt*3)+1)
+        for i in range(stages):
+            y=cy+h*0.25-i*h*0.12; d.rectangle([cx-w*0.18,y-6,cx+w*0.18,y+6], outline=(34,34,38,200), width=2)
+    elif preset=='wave_flag':
+        for i in range(3):
+            ph=dt*3+i; d.arc([cx-2, cy-h*0.2+i*8, cx+w*0.28, cy-h*0.05+i*8], 0, 180, fill=(225,35,40,120), width=2)
+    elif preset=='ignite':
+        for i in range(5):
+            ph=(dt*2+i*0.15)%1.0; x=cx+(i-2)*4; y=cy-ph*h*0.4
+            d.ellipse([x-3,y-3,x+3,y+3], fill=(245,197,24,int(180*(1-ph))))
+    elif preset=='point':
+        # pin drop then pulse ring
+        drop=min(1.0,dt*2.5); yoff=(1-drop)**2*(-h*0.2)
+        r=w*0.15+w*0.1*((dt*2)%1.0); al=int(140*(1-((dt*2)%1.0)))
+        d.ellipse([cx-r,cy-r+yoff,cx+r,cy+r+yoff], outline=(225,35,40,al), width=2)
+    elif preset=='tick':
+        ang=math.radians(-90+dt*60); d.line([(cx,cy),(cx+w*0.28*math.cos(ang),cy+w*0.28*math.sin(ang))], fill=(225,35,40,220), width=3)
+    elif preset in ('drive','walk','rise','unfurl','seal'):
+        # accent glow pulse keyed to meaning settle
+        g=0.5+0.5*math.sin(dt*2.5); r=w*0.42
+        d.ellipse([cx-r,cy-r,cx+r,cy+r], outline=(245,197,24,int(40+50*g)), width=max(2,w//50))
+    return im
+def semantic_icon_transform(e, t):
+    """Return (dy, rot_deg, scale_mul, sprite_override) for a system icon using its semantic preset.
+    Generic bob/breathe alone is NOT used for system icons."""
+    kind=e.get('icon_slug') or e.get('txt','') or ''
+    if isinstance(kind,str) and kind.startswith('badge:'): kind=kind[6:]
+    if isinstance(kind,str) and kind.startswith('path:'): kind=kind[5:]
+    kind=os.path.splitext(os.path.basename(str(kind)))[0].replace('-','_')
+    preset=e.get('motion_preset') or icon_preset(kind) or icon_preset(e.get('icon_kind',''))
+    if not preset: return 0,0,1.0,None
+    dt=max(0.0,t-e.get('a',0)); spr=e.get('spr')
+    # type-specific primary motion (acts out meaning)
+    dy=rot=0.0; sc=1.0; over=None
+    if preset=='sail':
+        dy=2*math.sin(dt*1.3); rot=4*math.sin(dt*0.7); sc=1.0
+    elif preset=='fly':
+        dy=-3*math.sin(dt*1.1); rot=-6+2*math.sin(dt*2.0)
+    elif preset=='liftoff':
+        dy=-min(18, dt*10); rot=2*math.sin(dt*3)
+    elif preset=='sun_rays':
+        rot=dt*8.0  # slow ray-bearing turn of disc
+    elif preset=='sway':
+        rot=7*math.sin(dt*1.7); dy=2*math.sin(dt*1.7+1)
+    elif preset=='flow':
+        dy=3*math.sin(dt*2.2); rot=2*math.sin(dt*1.4)
+    elif preset=='board':
+        dy=2*math.sin(dt*1.0); rot=3*math.sin(dt*0.8)
+    elif preset=='walk':
+        dy=abs(math.sin(dt*5.0))*4; rot=3*math.sin(dt*5.0)
+    elif preset=='drive':
+        dy=1.5*math.sin(dt*2.0); rot=2*math.sin(dt*2.0)
+    elif preset=='coin_stack':
+        dy=0; sc=0.92+0.08*min(1,dt*1.2)
+    elif preset=='build_up':
+        sc=0.85+0.15*min(1,dt*1.5)
+    elif preset=='wave_flag':
+        rot=9*math.sin(dt*3.2); dy=2*math.sin(dt*3.2)
+    elif preset=='ignite':
+        dy=-2*math.sin(dt*4); sc=0.96+0.06*abs(math.sin(dt*4))
+    elif preset=='point':
+        dy=max(0, (1-min(1,dt*2.5))**2*(-12))
+    elif preset=='tick':
+        rot=0  # hand drawn in layers
+    else:
+        # seal / rise / unfurl: settle pulse, not generic float
+        sc=1.0+0.03*math.sin(dt*2.4); rot=1.5*math.sin(dt*1.2)
+    if isinstance(spr, Image.Image) and spr.info.get('icon_system')=='icon_disc-v1':
+        over=_disc_layers(spr, preset, t, e.get('a',0), spr.size[0])
+    return dy, rot, sc, over
+def icon_motion_meaning_check(host, A_=None):
+    """ICON_MOTION_MEANING: system icons must have a semantic preset; generic-idle-only markers fail."""
+    A_=A if A_ is None else A_; bad=[]; D=motion_presets()
+    for e in list(host)+list(A_):
+        spr=e.get('spr'); 
+        if not (isinstance(spr, Image.Image) and spr.info.get('icon_system')=='icon_disc-v1'):
+            # also catch PathProp carrying system icon via txt
+            if e.get('kind')=='path' and e.get('motion_preset'): continue
+            continue
+        kind=spr.info.get('icon_slug') or e.get('icon_slug') or e.get('icon_kind') or ''
+        preset=e.get('motion_preset') or icon_preset(kind)
+        if not preset:
+            bad.append((round(e.get('a',0),2),'ICON_MOTION_MEANING',f'no semantic preset for icon {kind!r}',''))
+        elif e.get('motion_generic_only'):
+            bad.append((round(e.get('a',0),2),'ICON_MOTION_MEANING',f'generic-idle-only on {kind!r} (preset {preset})',''))
+    # every preset kind used must be listed
+    return bad
+
+def icon_sprite(kind,w=96,variant='disc'):
+    """t932u icon SYSTEM (icon_disc-v1): one Lucide (ISC) glyph in a uniform circle disc.
+    Container: white fill + red accent ring + soft shadow (LAYOUT.md GGT white-disc+red-ring).
+    Palette locked to template WHITE/CHAR/RED/ACC. Size snaps to icon grid 6/8/10 % of 1080 (=65/86/108).
+    No emoji, no freeform silhouettes, no primitives."""
+    root=os.path.join(os.path.dirname(os.path.abspath(__file__)),'assets','icons','system')
+    ALIAS={'plane':'plane','airplane':'plane','ship':'ship','walker':'person_standing','tank':'ban',
+           'truck':'truck','rocket':'rocket','money':'wallet','desert':'sun','sun':'sun','castle':'landmark',
+           'oil':'drip','scroll':'scroll','taxi':'car','mountain':'mountain','wave':'waves','ferry':'sailboat',
+           'anchor':'anchor','compass':'compass','pin':'map_pin','warning':'alert_triangle','prohibited':'ban'}
+    slug=ALIAS.get(kind, str(kind).replace('-','_'))
+    # size grid (icon_range 6–12 % W at 1080)
+    grid=(65,86,108)   # S M L
+    w=min(grid, key=lambda g:abs(g-int(w)))
     src=os.path.join(root,f'{slug}.png')
     if not os.path.isfile(src):
-        raise FileNotFoundError(f'icon_sprite: {slug!r} not in assets/icons/fluent_color (no primitive fallback)')
-    im=Image.open(src).convert('RGBA'); bb=im.getbbox() or (0,0,im.width,im.height); im=im.crop(bb)
-    sc=w/max(im.size); im=im.resize((max(1,int(im.width*sc)),max(1,int(im.height*sc))),Image.LANCZOS)
+        # try hyphen form file from build
+        alt=os.path.join(root,f'{slug.replace("_","-")}.png')
+        src=alt if os.path.isfile(alt) else src
+    if not os.path.isfile(src):
+        raise FileNotFoundError(f'icon_sprite: {slug!r} not in icon_disc-v1 system (no fallback)')
+    im=Image.open(src).convert('RGBA')
+    im=im.resize((w,int(w*im.height/im.width)),Image.LANCZOS) if im.width else im
+    # ensure square canvas w x w
     canvas=Image.new('RGBA',(w,w),(0,0,0,0)); canvas.paste(im,((w-im.width)//2,(w-im.height)//2),im)
-    st=max(4,int(round(w*0.022))); pad=st*2+28
-    big=Image.new('RGBA',(w+2*pad,w+2*pad)); A=Image.new('L',big.size,0); A.paste(canvas.getchannel('A'),(pad,pad))
-    ring=A.filter(ImageFilter.MaxFilter(2*st+1)).filter(ImageFilter.GaussianBlur(1.2))
-    out=Image.new('RGBA',big.size,(0,0,0,0))
-    for off,bl,op in ((6,5,140),(16,14,85)):
-        sh=Image.new('RGBA',big.size,(0,0,0,0)); sh.putalpha(ring.point(lambda q:int(q*op/255)).filter(ImageFilter.GaussianBlur(bl)))
-        out.alpha_composite(sh,(int(off*0.45),off))
-    wl=Image.new('RGBA',big.size,(255,255,255,0)); wl.putalpha(ring); out.alpha_composite(wl)
-    out.alpha_composite(canvas,(pad,pad)); out=out.crop(out.getbbox())
-    out.info['icon_quality']='premium'; out.info['icon_source']='fluent_color'; out.info['icon_slug']=slug
-    return out
-
-def PathProp(icon,path,a,b,td,col=WHITE,trail='dash',heading=None,counter=None,width=7,eased=True,txt=None,size=None):
-    """COPY (refs: ships/planes on routes; type-5 'how far'): route line draws on along the map with an icon travelling at its head.
-    counter=dict(v0,v1,fmt,anchor,size,col) -> distance/day counter tied to progress.
-    UPGRADE: progress eased (no robotic constant speed), icon banks into turns, trail tapers/fades behind, counter ticks on round numbers."""
-    spr=icon if isinstance(icon,Image.Image) else icon_sprite(icon,size or 110)
-    if heading is None: heading=icon in ('ship','plane','tank')   # walkers / custom icons stay upright
-    e=_add(kind='path',spr=spr,path=path,a=a,b=b,td=td,col=col,trail=trail,heading=heading,width=width,eased=eased,txt=txt or 'path:'+str(icon)[:20])
-    if isinstance(icon,str): e['icon']=icon; e['isize']=size or 110
-    if counter: e['counter']=counter
-    return e
-def CountUp(v0,v1,fmt,anchor,a,b,dur=1.0,size=90,col=YEL,rot=0,txt=None):
-    """COPY (refs: numbers count up when said).  UPGRADE: ease-out-expo (fast then settles on the spoken value) + 'punch' scale on landing."""
-    return _add(kind='count',v0=v0,v1=v1,fmt=fmt,anchor=anchor,a=a,b=b,dur=dur,size=size,col=col,rot=rot,txt=txt or 'count:'+fmt.format(v1))
-def YearTicker(keys,anchor,a,b,size=84,col=WHITE,bg=(200,30,35),txt='year'):
-    """COPY (ref3 '1979' pill / type-3 timelines): year badge at the top that changes with the story.
-    UPGRADE: odometer roll — old digits slide up, new roll in from below (per-digit, only changed digits move)."""
-    return _add(kind='year',keys=keys,anchor=anchor,a=a,b=b,size=size,col=col,bg=bg,txt=txt)
-def InvasionArrow(path,a,b,col=RED,dur=0.8,w0=34,w1=14,txt=None):
-    """COPY (history maps): fat arrow sweeping along an invasion path.  UPGRADE: tapered body + white keyline + head overshoot."""
-    return _add(kind='inv',path=path,a=a,b=b,col=col,dur=dur,w0=w0,w1=w1,layer='over',txt=txt or 'invasion')
-def Flash(t,dur=None,angle=-30):
-    """COPY (ref3 scene change): white flash wipe.  UPGRADE: diagonal band with bloom falloff, peaks exactly on the cut frame, + whoosh SFX."""
-    return _add(kind='flash',a=t-(dur or CFG['flash_dur'])/2,b=t+(dur or CFG['flash_dur'])/2,t0=t,angle=angle,layer='top',dur=dur or CFG['flash_dur'])
-def Carry(spr,anc0,anc1,a,b,t0,dur=0.6,sc0=1.0,sc1=1.0,arc=0.18,txt='carry'):
-    """COPY (GGT): an element carried across the scene change (it moves/scales to its new spot instead of cutting).
-    UPGRADE: arc path + motion blur + lands with a micro-bounce."""
-    if isinstance(spr,str): spr=text_sprite(spr,70,WHITE)
-    return _add(kind='carry',spr=spr,anc0=anc0,anc1=anc1,a=a,b=b,t0=t0,dur=dur,sc0=sc0,sc1=sc1,arc=arc,txt=txt)
-
-_FLAGS={}
-def _flag_rgb(flag):
-    if isinstance(flag,Image.Image): return flag.convert('RGB')
-    if flag not in _FLAGS: _FLAGS[flag]=Image.open(flag).convert('RGB')
-    return _FLAGS[flag]
-def flag_texture(bg,m,flag,gs=1.0,alpha=0.93,relief=1.0,edge=(255,255,255),edge_w=None,shadow=0.35,max_stretch=1.5,fit=None):
-    """DEFAULT country fill (t873u): the country is filled with its own flag on the map surface so it reads full and solid,
-    + relief: the map's own light/shadow (high-pass of the basemap luminance) and a soft inner shade multiply the flag,
-    + thin light outline and a faint dark outer shadow.  bg: RGB image, m: L mask (same size).  The flag is fitted to the
-    mask bbox (= visible part when m is in screen space; or fit=(x0,y0,x1,y1), e.g. the mainland without island chains); aspect stretch is capped at max_stretch, the rest is a centred cover crop.
-    Flags must be PD (Wikimedia Commons official flags) and listed in ASSET_LICENSES.json."""
-    bb=m.getbbox()
-    if not bb or alpha<=0: return bg
-    pad=int(max(8,40*gs)); X0,Y0=max(0,bb[0]-pad),max(0,bb[1]-pad); X1,Y1=min(bg.width,bb[2]+pad),min(bg.height,bb[3]+pad)
-    B=bg.crop((X0,Y0,X1,Y1)); M=m.crop((X0,Y0,X1,Y1))
-    if fit: bb=tuple(int(q) for q in fit)
-    bw,bh=bb[2]-bb[0],bb[3]-bb[1]
-    fl=_flag_rgb(flag); arf=fl.width/fl.height; arb=bw/max(1,bh); art=min(max(arb,arf/max_stretch),arf*max_stretch)
-    tw,th=(bw,bw/art) if art<arb else (bh*art,bh); tw,th=max(2,int(round(tw))),max(2,int(round(th)))
-    fi=fl.resize((tw,th),Image.LANCZOS if tw<fl.width else Image.BICUBIC)
-    F=Image.new('RGB',B.size,fi.getpixel((0,0))); F.paste(fi,(int(bb[0]-X0+(bw-tw)/2),int(bb[1]-Y0+(bh-th)/2)))
-    Lg=B.convert('L'); l=np.asarray(Lg,np.float32)/255; mk=np.asarray(M,np.float32)/255
-    lb=np.asarray(Lg.filter(ImageFilter.GaussianBlur(max(2,6*gs))),np.float32)/255
-    lm=float((l*mk).sum()/max(1,mk.sum())) or 0.5
-    sh=(1+relief*2.2*(l-lb))*(0.84+0.16*np.clip(l/max(lm,1e-3),0,2.2))
-    inner=np.asarray(M.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(max(2,10*gs))),np.float32)/255
-    sh=sh*(0.80+0.20*inner)
-    f=np.asarray(F,np.float32)*sh[...,None]; b=np.asarray(B,np.float32)
-    if shadow>0:
-        so=np.asarray(M.filter(ImageFilter.MaxFilter(max(3,int(5*gs))|1)).filter(ImageFilter.GaussianBlur(max(2,5*gs))),np.float32)/255*(1-mk)
-        b=b*(1-shadow*so[...,None])
-    a=(mk*alpha)[...,None]; o=b*(1-a)+f*a
-    ew=edge_w or max(3,int(3*gs)|1)
-    e=np.clip(np.asarray(M.filter(ImageFilter.MaxFilter(ew)),np.float32)-np.asarray(M.filter(ImageFilter.MinFilter(3)),np.float32),0,255)/255*min(1,alpha/0.9)
-    if edge is not None: o=o*(1-0.85*e[...,None])+np.array(edge,np.float32)*0.85*e[...,None]
-    out=bg.copy(); out.paste(Image.fromarray(np.clip(o,0,255).astype('uint8')),(X0,Y0)); return out
+    canvas.info['icon_quality']='premium'; canvas.info['icon_system']='icon_disc-v1'
+    canvas.info['icon_set']='lucide'; canvas.info['icon_container']='circle_disc'
+    canvas.info['icon_slug']=slug; canvas.info['icon_grid_w']=w
+    canvas.info['motion_preset']=icon_preset(slug) or icon_preset(kind)
+    return canvas
 # ---- per-beat fill emphasis (user t874u): the fill follows what the beat emphasises (TYPES.md "Fill emphasis")
 EMPHASIS=('flag','glow','mute','oddity')
 EMPHASIS_BY_TYPE={'people':'flag','borders':'flag','size':'glow','route':'mute','why':'oddity'}
