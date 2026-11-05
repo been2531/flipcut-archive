@@ -89,3 +89,11 @@ Blocking `ICON_QUALITY` (engine/Alaska check) rejects:
 - any emoji
 
 The spec is at /workspace/research/ggt_refs/GGT_UNIFIED_SPEC.md, section 6.
+
+## Icons (Fluent Emoji Color — MIT)
+
+- Source: Microsoft Fluent Emoji, **Color** style (2D SVG → 512 px PNG). Not the 3D style.
+- Licence: MIT, Copyright (c) Microsoft Corporation. Full text in `assets/icons/licences/fluent_MIT_LICENSE.txt`.
+- Restyle at draw time (`anim.icon_sprite`): GGT white die-cut outline (~2.2 % width) + soft two-layer drop shadow to match reference sticker look (MOTION.md). No reference pixels are copied.
+- House style_family: `fluent_color-v1`. Required credit token in meta descriptions (no URL): `Icons: Microsoft Fluent Emoji (Color), MIT`.
+- Known FAIL (must never ship): `country/egypt-nile-ribbon/ggt/props/raw_sun.jpg` (retired amateur sun-on-tile). ICON_QUALITY rejects it.

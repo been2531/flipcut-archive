@@ -243,13 +243,15 @@ def live_float(t,a):
 def icon_whitelist(lic=None):
     import json as _j
     lic=lic or os.path.join(os.path.dirname(os.path.abspath(__file__)),'ASSET_LICENSES.json')
-    D=_j.load(open(lic)); return {os.path.basename(f['path']):f for f in D['files'] if f.get('icon_quality') in ('premium','premium_medallion') and f.get('commercial_ok')}
+    D=_j.load(open(lic)); return {os.path.basename(f['path']):f for f in D['files'] if f.get('icon_quality') in ('premium','premium_medallion') and f.get('commercial_ok') and f.get('icon_quality')!='retired'}
 def icon_quality_check(host,A_=None):
     import re as _re
     A_=A if A_ is None else A_; WL=icon_whitelist(); bad=[]; emo=_re.compile('[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B50\u2B55\uFE0F]')
     for e in list(host)+list(A_):
         tx=str(e.get('txt') or ''); spr=e.get('spr')
         if isinstance(spr,Image.Image) and spr.info.get('icon_quality')=='primitive': bad.append((round(e.get('a',0),2),'ICON_QUALITY',f'plain primitive icon {tx[:30]}',''))
+        if isinstance(spr,Image.Image) and spr.info.get('icon_quality') in ('retired','fail','amateur'): bad.append((round(e.get('a',0),2),'ICON_QUALITY',f'known-fail/retired icon {tx[:30]}',''))
+        if (e.get('skind') in ('prop','badge') or _re.search(r'\.(jpg|png)$',tx)) and ('raw_sun' in tx or tx.endswith('raw_sun.jpg')): bad.append((round(e.get('a',0),2),'ICON_QUALITY','egypt raw_sun.jpg is a known-fail (t884u/t924u desert icon)',''))
         if any(isinstance(v_,str) and v_.startswith('cartoon:') for v_ in e.values()): bad.append((round(e.get('a',0),2),'ICON_QUALITY',f'flat cartoon_sprite clip-art {tx[:30]}',''))
         if e.get('kind')=='path' and isinstance(e.get('icon'),str): bad.append((round(e.get('a',0),2),'ICON_QUALITY',f"primitive route icon '{e['icon']}' (use an approved premium prop)",''))
         for s_ in (tx,str(e.get('text') or ''),str(e.get('name_txt') or '')):
@@ -630,20 +632,38 @@ def FillWipe(rings,a,b,col=RED,alpha=170,dur=0.7,angle=0,layer='under',edge=True
 def OutlineDraw(rings,a,b,col=WHITE,dur=1.0,width=6,layer='under'):
     """COPY: border outline draws on.  UPGRADE: all rings draw simultaneously proportional to perimeter (t892u: the glowing pen-head dot is gone)."""
     return _add(kind='outline',rings=rings,a=a,b=b,col=col,dur=dur,width=width,layer=layer)
+
 def icon_sprite(kind,w=110):
-    """our own vector icons: ship / plane / walker / tank / truck."""
-    S=4; im=Image.new('RGBA',(w*S,w*S)); d=ImageDraw.Draw(im); L=w*S
-    if kind=='plane':
-        d.polygon([(L*.5,L*.04),(L*.56,L*.12),(L*.56,L*.40),(L*.95,L*.6),(L*.95,L*.68),(L*.56,L*.56),(L*.55,L*.82),(L*.68,L*.92),(L*.68,L*.97),(L*.5,L*.92),(L*.32,L*.97),(L*.32,L*.92),(L*.45,L*.82),(L*.44,L*.56),(L*.05,L*.68),(L*.05,L*.6),(L*.44,L*.40),(L*.44,L*.12)],fill=WHITE)
-    elif kind=='ship':
-        d.polygon([(L*.5,L*.04),(L*.68,L*.25),(L*.66,L*.92),(L*.34,L*.92),(L*.32,L*.25)],fill=(235,235,235)); d.rectangle([L*.4,L*.42,L*.6,L*.62],fill=(200,40,40)); d.rectangle([L*.42,L*.66,L*.58,L*.84],fill=(60,70,90))
-    elif kind=='walker':
-        d.ellipse([L*.4,L*.05,L*.6,L*.25],fill=WHITE); d.line([(L*.5,L*.28),(L*.5,L*.6)],fill=WHITE,width=S*12); d.line([(L*.5,L*.6),(L*.32,L*.92)],fill=WHITE,width=S*12); d.line([(L*.5,L*.6),(L*.66,L*.9)],fill=WHITE,width=S*12); d.line([(L*.3,L*.45),(L*.7,L*.38)],fill=WHITE,width=S*10)
-    elif kind=='tank':
-        d.rounded_rectangle([L*.3,L*.3,L*.7,L*.92],radius=S*10,fill=(90,100,60)); d.ellipse([L*.36,L*.42,L*.64,L*.70],fill=(70,80,45)); d.rectangle([L*.47,L*.04,L*.53,L*.5],fill=(70,80,45))
-    else:
-        d.rounded_rectangle([L*.32,L*.1,L*.68,L*.92],radius=S*10,fill=WHITE)
-    im=im.resize((w,w),Image.LANCZOS); im=sticker(im,4); im.info['icon_quality']='primitive'; return im   # t911u: rejected by ICON_QUALITY
+    """t924u: refined 2D Fluent Color (MIT) restyled to the GGT sticker look (thick white die-cut + soft shadow).
+    kind may be a short alias (ship/plane/walker/tank/truck) or a fluent slug (money_bag, rocket, ...).
+    Never falls back to a code-drawn primitive — missing assets raise so ICON_QUALITY stays honest."""
+    root=os.path.join(os.path.dirname(os.path.abspath(__file__)),'assets','icons','fluent_color')
+    def _avail(s): return os.path.isfile(os.path.join(root,s+'.png'))
+    walker='round_pushpin'
+    for cand in ('person_walking','man_walking','face_with_monocle','thinking_face','round_pushpin'):
+        if _avail(cand): walker=cand; break
+    ALIAS={'plane':'airplane','ship':'ship','walker':walker,'tank':'military_helmet','truck':'delivery_truck',
+           'rocket':'rocket','money':'money_bag','desert':'desert','sun':'sun','castle':'castle','oil':'oil_drum',
+           'scroll':'scroll','taxi':'taxi','mountain':'mountain','wave':'water_wave','ferry':'ferry','anchor':'anchor'}
+    slug=ALIAS.get(kind, kind)
+    src=os.path.join(root,f'{slug}.png')
+    if not os.path.isfile(src):
+        raise FileNotFoundError(f'icon_sprite: {slug!r} not in assets/icons/fluent_color (no primitive fallback)')
+    im=Image.open(src).convert('RGBA'); bb=im.getbbox() or (0,0,im.width,im.height); im=im.crop(bb)
+    sc=w/max(im.size); im=im.resize((max(1,int(im.width*sc)),max(1,int(im.height*sc))),Image.LANCZOS)
+    canvas=Image.new('RGBA',(w,w),(0,0,0,0)); canvas.paste(im,((w-im.width)//2,(w-im.height)//2),im)
+    st=max(4,int(round(w*0.022))); pad=st*2+28
+    big=Image.new('RGBA',(w+2*pad,w+2*pad)); A=Image.new('L',big.size,0); A.paste(canvas.getchannel('A'),(pad,pad))
+    ring=A.filter(ImageFilter.MaxFilter(2*st+1)).filter(ImageFilter.GaussianBlur(1.2))
+    out=Image.new('RGBA',big.size,(0,0,0,0))
+    for off,bl,op in ((6,5,140),(16,14,85)):
+        sh=Image.new('RGBA',big.size,(0,0,0,0)); sh.putalpha(ring.point(lambda q:int(q*op/255)).filter(ImageFilter.GaussianBlur(bl)))
+        out.alpha_composite(sh,(int(off*0.45),off))
+    wl=Image.new('RGBA',big.size,(255,255,255,0)); wl.putalpha(ring); out.alpha_composite(wl)
+    out.alpha_composite(canvas,(pad,pad)); out=out.crop(out.getbbox())
+    out.info['icon_quality']='premium'; out.info['icon_source']='fluent_color'; out.info['icon_slug']=slug
+    return out
+
 def PathProp(icon,path,a,b,td,col=WHITE,trail='dash',heading=None,counter=None,width=7,eased=True,txt=None,size=None):
     """COPY (refs: ships/planes on routes; type-5 'how far'): route line draws on along the map with an icon travelling at its head.
     counter=dict(v0,v1,fmt,anchor,size,col) -> distance/day counter tied to progress.

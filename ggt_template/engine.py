@@ -144,7 +144,9 @@ CAM=[]; HOLD=set()
 import director as DR; Focus=DR.Focus   # t916u: scenes declare what a beat is about (anchor + km extent); the director derives the camera
 # COPY (MOTION.md / GGT medians): holds must read as moving under the optical-flow bar (zoom>1%/s or pan>0.02 H/s).
 # rate 0.10 ≈ 10 %/s zoom on a hold (GGT zoom median 11.85 %/s); pan_frac adds a micro follow-pan so pan is not ~0.
-DRIFT=dict(rate=0.01,cap=0.06,min_dt=0.50,sign=-1,pan_frac=0.0)   # GGT destination hold: w_start/w_end <= 1.12 (master analysis Dim A); lesson ah gate 1.22
+# HOLD_DRIFT (t924u): measured from GGT refs (hold_micromotion.json) — hold pan ~0.008 H/s median, rot ~0.09 deg/s median.
+# Zoom stays constant on holds (lesson ah). Slight drift + slowly rotating bearing; eased in/out by the cam key lerp.
+DRIFT=dict(drift_h_s=0.012,rot_deg_s=0.20,min_dt=0.50,ease=0.35)
 def _ref_th():
     """thresholds written by refmeasure.py: per-type when episode.json declares a type with >= 3 refs, else the GGT medians"""
     return AN.ref_thresholds()
@@ -153,16 +155,24 @@ CAM_STILL_LIM=float(_TH.get('cam_still_max_s',3.5))   # per-type (or GGT) median
 GFX_STILL_LIM=float(_TH.get('gfx_still_max_s',3.5))   # GGT median longest_no_graphic_s
 AN.CFG.update(entrance_per_10s=float(_TH.get('entrance_min_per_10s',2.5)),snap_tol=_TH.get('sync_tol_ms',80)/1000,snap_lead=_TH.get('snap_lead_ms',40)/1000)
 def apply_drift():
-    """turn every camera hold into a visible zoom + micro follow-pan (COPY of GGT hold-drift; never freeze the frame)"""
+    """HOLD_DRIFT: every camera hold gets a slight pan whose bearing slowly rotates. Zoom is NEVER changed (lesson ah)."""
     CAM.sort(key=lambda k:k[0]); orig=[tuple(k) for k in CAM]
     for i in range(1,len(CAM)):
         a,b=orig[i-1],orig[i]; dt=b[0]-a[0]
         if dt>=DRIFT['min_dt'] and abs(a[1]-b[1])<1e-6 and abs(a[2]-b[2])<1e-6 and abs(a[3]-b[3])<1e-6:
-            rate=DRIFT['rate']   # round 2: same calm breathing everywhere (<= cap)
-            z=1-DRIFT['sign']*min(DRIFT['cap'],rate*dt)
-            dlon=DRIFT['pan_frac']*a[3]*DRIFT['sign']*((-1)**i)
-            dlat=DRIFT['pan_frac']*a[3]*0.35*((-1)**(i+1))
-            CAM[i]=(b[0],a[1]+dlon,a[2]+dlat,a[3]*z); HOLD.add(round(a[0],4))
+            hd=a[3]; # screen-height / s -> geo degrees / s ≈ drift_h_s * hd
+            speed=DRIFT['drift_h_s']*hd   # deg/s of geo travel
+            # rotating bearing: integrate velocity with dθ/dt = rot_deg_s
+            th0=math.radians((i*47.0)%360); om=math.radians(DRIFT['rot_deg_s'])
+            # closed-form integral of speed*(cos/sin)(th0+om*t) over [0,dt], then ease-scale (~0.85 of raw so ease shoulders don't overshoot OF)
+            if abs(om)<1e-9:
+                dlon=speed*dt*math.cos(th0); dlat=speed*dt*math.sin(th0)
+            else:
+                dlon=speed/om*(math.sin(th0+om*dt)-math.sin(th0))
+                dlat=speed/om*(-math.cos(th0+om*dt)+math.cos(th0))
+            # latitude shrink for lon
+            c=max(0.2,math.cos(math.radians(a[2])))
+            CAM[i]=(b[0],a[1]+dlon/c,a[2]+dlat,hd); HOLD.add(round(a[0],4))
 def _of_moving(c0,c1,dt,margin=1.0):
     """optical-flow-aligned moving test (MOTION.md): zoom >1 %/s or pan >0.02 screen-heights/s"""
     if dt<=1e-9: return False

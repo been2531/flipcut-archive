@@ -7,7 +7,7 @@ Scenes declare BEATS (elements on spoken words) and ANCHORS only.  Every camera 
   2. hook: L01 flies in from a 1.7x wider view onto the hero framing (frame 0 == cover after COVER_T).
   3. auto-glide planner: every hold longer than the GGT bar (hold_no_entrance_max_s) gets a mid-glide on a spoken noun
      (words.json), aimed part-way toward the next destination (or a push/pull when there is none); glides 0.55-1.85 s.
-     Holds never zoom (lesson ah); drift is applied afterwards by the engine.
+     Holds never zoom (lesson ah); HOLD_DRIFT micro pan + slow bearing rotation is applied afterwards by engine.apply_drift (measured GGT rates in hold_micromotion.json).
   4. resolver: run the episode's own check(), nudge glide targets / zoom / glide length / label offsets for the
      camera-solvable rules (WIDE_CLIP, CUT, EDGE, UI, CAPGAP, ANCHOR, OVERLAP, SPACING, GLIDE, SPEED, HOLD_EMPTY) and
      re-check until 0 blocking; otherwise it fails loudly with a blocking SOLVER issue.
