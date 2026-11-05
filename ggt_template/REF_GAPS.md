@@ -75,3 +75,8 @@ Method: ref4_OwwIxhPXheI (Coggnize Japan surrender) measured via refmeasure on H
 - warship extrude rebuilt (bow/island/turret/funnel/shadow/V-wake) — **implemented**
 - FactionMedallion default **circle** + red ring + PD Hirohito (`assets/portraits/hirohito_emperor_showa_1928.jpg`, Commons PD) — **implemented** (octagon optional)
 - WTC/Pentagon on satellite tile with long cast shadow, rings, labels, 2 planes — **implemented** (`wtc_pentagon_on_map.jpg`)
+
+## t944u prop QC (user: angular medallion + 3D + S2)
+- FactionMedallion: **octagon** + thin neutral grey border (no thick red / no red glow); head-biased large face; soft drop shadow; name pill — **implemented**
+- warship / WTC / Pentagon / planes: extruded side faces + soft gradient contact/cast shadows — **implemented**
+- test basemap: EOX S2 cloudless 2016 (`prop_japan_sea`, `prop_neus`) natural sea — **implemented** (credit required)

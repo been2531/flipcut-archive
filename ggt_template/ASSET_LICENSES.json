@@ -1,6 +1,6 @@
 {
   "about": "GlobeFlip GGT asset licence manifest. ggt_build.py validate FAILS if any file the episode uses (props/, portraits/, absolute asset paths in scenes/render/canvas/engine/anim, maps3 layers) is missing here, has a different sha1, or is not commercial_ok; and if a credit_required attribution is missing from meta.json descriptions.",
-  "updated": "2026-11-05T15:40:00+09:00",
+  "updated": "2026-11-05T15:50:00+09:00",
   "files": [
     {
       "id": "basemap_bm12000",
@@ -1223,7 +1223,7 @@
       "credit_token": "Icons: Lucide (ISC)",
       "credit_required": true,
       "commercial_ok": true,
-      "sha1": "9225ed183183a26a25bc08002e216147b6ecd2ba",
+      "sha1": "e8c599cdc1c41a357989b03bc0e337aa88458114",
       "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
@@ -1470,7 +1470,7 @@
       "credit_token": null,
       "credit_required": false,
       "commercial_ok": true,
-      "sha1": "0c90f378bbee02a294ff4f70c974549a0bfe5480",
+      "sha1": "00b1705e36dc71a67c80047b625d2eeb0fb2f503",
       "icon_quality": "premium",
       "style_family": "extrude_v1",
       "icon_container": "none"
@@ -1515,7 +1515,7 @@
       "credit_token": null,
       "credit_required": false,
       "commercial_ok": true,
-      "sha1": "9225ed183183a26a25bc08002e216147b6ecd2ba",
+      "sha1": "e8c599cdc1c41a357989b03bc0e337aa88458114",
       "icon_quality": "premium",
       "style_family": "extrude_v1",
       "icon_container": "none"
@@ -1530,7 +1530,7 @@
       "credit_token": null,
       "credit_required": false,
       "commercial_ok": true,
-      "sha1": "0920bd277de1c963f687a112af77aa6380a0491c",
+      "sha1": "5b30d251918dd4b7bd973ed5fd9ddaedb9993e94",
       "icon_quality": "premium",
       "style_family": "extrude_v1",
       "icon_container": "none"
@@ -2272,7 +2272,7 @@
       "attribution": "GlobeFlip procedural extrude",
       "credit_required": false,
       "commercial_ok": true,
-      "sha1": "0c90f378bbee02a294ff4f70c974549a0bfe5480",
+      "sha1": "00b1705e36dc71a67c80047b625d2eeb0fb2f503",
       "icon_quality": "premium",
       "icon_system": "extrude_v1",
       "icon_container": "none"
@@ -2314,7 +2314,7 @@
       "attribution": "GlobeFlip procedural extrude",
       "credit_required": false,
       "commercial_ok": true,
-      "sha1": "9225ed183183a26a25bc08002e216147b6ecd2ba",
+      "sha1": "e8c599cdc1c41a357989b03bc0e337aa88458114",
       "icon_quality": "premium",
       "icon_system": "extrude_v1",
       "icon_container": "none"
@@ -2328,7 +2328,7 @@
       "attribution": "GlobeFlip procedural extrude",
       "credit_required": false,
       "commercial_ok": true,
-      "sha1": "0920bd277de1c963f687a112af77aa6380a0491c",
+      "sha1": "5b30d251918dd4b7bd973ed5fd9ddaedb9993e94",
       "icon_quality": "premium",
       "icon_system": "extrude_v1",
       "icon_container": "none"
@@ -2340,7 +2340,7 @@
       "license": "internal",
       "commercial_ok": true,
       "credit_required": false,
-      "sha1": "d3ab20d76fe6f44507bb34d57d7066c9d145b26b",
+      "sha1": "00c9be1c20c69c9148c771eccd93c3c7da64c942",
       "icon_quality": "n/a"
     },
     {
@@ -2383,9 +2383,33 @@
       "license": "procedural / basemap crop",
       "commercial_ok": true,
       "credit_required": false,
-      "sha1": "1672abc0ca317143772272c0f4b873b4f100c108",
+      "sha1": "199f8613f20ad223be58a0644c501ff651098d45",
       "icon_quality": "premium",
       "icon_system": "extrude_v1"
+    },
+    {
+      "id": "s2_prop_japan_sea",
+      "path": "/workspace/next6/eng_test/maps3/prop_japan_sea.jpg",
+      "kind": "basemap",
+      "source_url": "https://s2maps.eu (EOX s2cloudless 2016, WMTS s2cloudless_3857)",
+      "license": "CC BY 4.0",
+      "attribution": "Satellite imagery: Sentinel-2 cloudless by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), licensed CC BY 4.0",
+      "credit_required": true,
+      "commercial_ok": true,
+      "sha1": "445e1f945fb0e1e0d1798e43f3eb054ef0e8e894",
+      "src": "s2y16"
+    },
+    {
+      "id": "s2_prop_neus",
+      "path": "/workspace/next6/eng_test/maps3/prop_neus.jpg",
+      "kind": "basemap",
+      "source_url": "https://s2maps.eu (EOX s2cloudless 2016, WMTS s2cloudless_3857)",
+      "license": "CC BY 4.0",
+      "attribution": "Satellite imagery: Sentinel-2 cloudless by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), licensed CC BY 4.0",
+      "credit_required": true,
+      "commercial_ok": true,
+      "sha1": "e227d2e0ba0adc30e4c1f82a83c1a8670a2d1c6e",
+      "src": "s2y16"
     }
   ],
   "basemap_sources": {
