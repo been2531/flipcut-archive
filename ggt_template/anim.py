@@ -976,7 +976,7 @@ def _soft_shadow(spr, ox=6, oy=8, blur=6, alpha=110):
     canvas.alpha_composite(sh.filter(ImageFilter.GaussianBlur(blur)),(ox+blur,oy+blur))
     canvas.alpha_composite(spr,(blur,blur)); return canvas
 
-def faction_medallion_sprite(src, d=220, faction='japan', name=None, shape='octagon', tone='bw'):
+def faction_medallion_sprite(src, d=270, faction='japan', name=None, shape='octagon', tone='bw'):
     """ref4 FactionMedallion: OCTAGON, thin neutral-grey border, faction-colour fill behind a bust cutout,
     head near top / shoulders cut by frame bottom, soft drop shadow, name pill overlapping the bottom edge."""
     col=FACTION.get(faction, FACTION['neutral'])
@@ -1003,10 +1003,11 @@ def faction_medallion_sprite(src, d=220, faction='japan', name=None, shape='octa
         md.polygon(pts, fill=255)
     else:
         r=D*0.485; md.ellipse([cx-r,cy-r,cx+r,cy+r], fill=255)
-    # faction fill behind portrait (ref4 red under Japan), NOT a thick ring / NOT a glow blob under the badge
+    # faction fill behind portrait (ref4: red flanks around bust — bust ~84% of frame)
     bg=Image.new('RGBA',(D,D), col+(255,)); bg.putalpha(m)
-    # soft alpha at shoulders: keep face opaque, slightly feather bottom so shoulders meet frame
-    pl=Image.new('RGBA',(D,D)); pl.paste(p,(0,0))
+    bust_d=int(D*0.84); p_bust=p.resize((bust_d,bust_d), Image.LANCZOS)
+    bx=(D-bust_d)//2; by=max(0, int(D*0.02))
+    pl=Image.new('RGBA',(D,D),(0,0,0,0)); pl.paste(p_bust,(bx,by))
     pl.putalpha(ImageChops.multiply(pl.getchannel('A'), m))
     # thin neutral grey border only
     ring=Image.new('RGBA',(D,D),(0,0,0,0)); rd=ImageDraw.Draw(ring)
@@ -1043,7 +1044,7 @@ def faction_medallion_sprite(src, d=220, faction='japan', name=None, shape='octa
     return out
 
 
-def FactionMedallion(src, anchor, a, b, faction='japan', name=None, d=220, shape='octagon', tone='bw', txt=None):
+def FactionMedallion(src, anchor, a, b, faction='japan', name=None, d=270, shape='octagon', tone='bw', txt=None):  # ~0.25–0.29 of 1080 frame W (ref4 t18)
     spr=faction_medallion_sprite(src, d=d, faction=faction, name=name, shape=shape, tone=tone)
     return _add(kind='ref4_med', spr=spr, anchor=anchor, a=a, b=b, d=d, dx=0, dy=0, layer='over',
                 txt=txt or f'med:{name or faction}', faction=faction, style='faction_medallion')
