@@ -80,3 +80,8 @@ Method: ref4_OwwIxhPXheI (Coggnize Japan surrender) measured via refmeasure on H
 - FactionMedallion: **octagon** + thin neutral grey border (no thick red / no red glow); head-biased large face; soft drop shadow; name pill — **implemented**
 - warship / WTC / Pentagon / planes: extruded side faces + soft gradient contact/cast shadows — **implemented**
 - test basemap: EOX S2 cloudless 2016 (`prop_japan_sea`, `prop_neus`) natural sea — **implemented** (credit required)
+
+## t945u / t947u REF_DIFF + medallion
+- REF_DIFF blocking rule — **implemented** (`ref_diff.py`, `QC_RULES.md`); run on every comparison sheet before send
+- FactionMedallion off-centre over country, bust crop, thin grey octagon, name pill overlap — **implemented**
+- warship/WTC hand geometry — **deferred** to free CC0 3D model library (t947u); do not hand-build further

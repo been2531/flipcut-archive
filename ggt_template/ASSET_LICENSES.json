@@ -2410,6 +2410,19 @@
       "commercial_ok": true,
       "sha1": "e227d2e0ba0adc30e4c1f82a83c1a8670a2d1c6e",
       "src": "s2y16"
+    },
+    {
+      "id": "portrait_hirohito_dress_uniform",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/portraits/hirohito_dress_uniform.jpg",
+      "kind": "portrait",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hirohito_in_dress_uniform.jpg",
+      "license": "Public domain (Japan pre-1947 photograph; also PD-US)",
+      "attribution": "Wikimedia Commons File:Hirohito_in_dress_uniform.jpg",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "9d3f674463e34210f2feca3f57595d1bd9e0e53e",
+      "icon_quality": "premium_medallion",
+      "notes": "Military/dress uniform bust for FactionMedallion"
     }
   ],
   "basemap_sources": {

@@ -863,147 +863,72 @@ def _soft_shadow(spr, ox=6, oy=8, blur=6, alpha=110):
     canvas.alpha_composite(spr,(blur,blur)); return canvas
 
 def faction_medallion_sprite(src, d=220, faction='japan', name=None, shape='octagon', tone='bw'):
-    """Portrait in octagon frame (ref4): thin neutral grey border, large face with black name pill (ref4 Stalin/Hirohito/Truman)."""
+    """ref4 FactionMedallion: OCTAGON, thin neutral-grey border, faction-colour fill behind a bust cutout,
+    head near top / shoulders cut by frame bottom, soft drop shadow, name pill overlapping the bottom edge."""
     col=FACTION.get(faction, FACTION['neutral'])
-    S=4; D=d*S; im=Image.new('RGBA',(D,D),(0,0,0,0)); dr=ImageDraw.Draw(im)
-    # shape mask
+    S=4; D=d*S
+    # --- bust crop: upper body only, face large ---
+    p=Image.open(src).convert('RGBA') if not isinstance(src, Image.Image) else src.convert('RGBA')
+    # Prefer head+shoulders: take upper 42–55% of tall portraits, then square on face
+    if p.height > p.width*1.1:
+        p=p.crop((0, 0, p.width, int(p.height*0.48)))
+    side=min(p.width, p.height)
+    # bias crop upward so crown sits near top of square
+    left=(p.width-side)//2; top=max(0, int((p.height-side)*0.02))
+    if top+side>p.height: top=p.height-side
+    p=p.crop((left, top, left+side, top+side)).resize((D, D), Image.LANCZOS)
+    if tone=='bw':
+        g=ImageOps.grayscale(p); p=Image.merge('RGBA',(g,g,g, Image.new('L',(D,D),255)))
+    p=ImageEnhance.Contrast(ImageEnhance.Brightness(p).enhance(1.08)).enhance(1.22)
+    # octagon / circle mask
     m=Image.new('L',(D,D),0); md=ImageDraw.Draw(m)
+    cx=cy=D/2
     if shape=='octagon':
-        r=D*0.48; cx=cy=D/2; pts=[]
-        for i in range(8):
-            ang=math.radians(-90+i*45+22.5); pts.append((cx+r*math.cos(ang), cy+r*math.sin(ang)))
+        r=D*0.485
+        pts=[(cx+r*math.cos(math.radians(-90+i*45+22.5)), cy+r*math.sin(math.radians(-90+i*45+22.5))) for i in range(8)]
         md.polygon(pts, fill=255)
     else:
-        md.ellipse([D*0.06,D*0.06,D*0.94,D*0.94], fill=255)
-    # bg fill
-    bg=Image.new('RGBA',(D,D), (40,42,48,255)); bg.putalpha(m)  # neutral under-fill; border is thin grey, not faction colour
-    # portrait — head-biased so face fills octagon at phone scale (ref4 proportions)
-    p=Image.open(src).convert('RGBA') if not isinstance(src, Image.Image) else src.convert('RGBA')
-    if p.height > p.width*1.15:
-        p=p.crop((0, 0, p.width, int(p.height*0.50)))  # drop lower body of full-length portraits
-    side=min(p.width, p.height); left=(p.width-side)//2; top=max(0, int((p.height-side)*0.05))
-    if top+side>p.height: top=p.height-side
-    p=p.crop((left, top, left+side, top+side)).resize((D,D), Image.LANCZOS)
-    if tone=='bw':
-        g=ImageOps.grayscale(p); p=Image.merge('RGBA',(g,g,g,p.getchannel('A') if p.mode=='RGBA' else Image.new('L',g.size,255)))
-    p=ImageEnhance.Contrast(ImageEnhance.Brightness(p).enhance(1.06)).enhance(1.18)
+        r=D*0.485; md.ellipse([cx-r,cy-r,cx+r,cy+r], fill=255)
+    # faction fill behind portrait (ref4 red under Japan), NOT a thick ring / NOT a glow blob under the badge
+    bg=Image.new('RGBA',(D,D), col+(255,)); bg.putalpha(m)
+    # soft alpha at shoulders: keep face opaque, slightly feather bottom so shoulders meet frame
     pl=Image.new('RGBA',(D,D)); pl.paste(p,(0,0))
     pl.putalpha(ImageChops.multiply(pl.getchannel('A'), m))
-    # thin neutral grey border only (ref4 / user t944u) — no thick coloured ring
+    # thin neutral grey border only
     ring=Image.new('RGBA',(D,D),(0,0,0,0)); rd=ImageDraw.Draw(ring)
-    grey=(140,145,155,255); lip=(55,58,64,200); tw=max(3, D//55)
+    grey=(145,150,158,255); lip=(50,52,58,210); tw=max(3, D//60)
     if shape=='octagon':
-        pts2=[(cx+r*0.99*math.cos(math.radians(-90+i*45+22.5)), cy+r*0.99*math.sin(math.radians(-90+i*45+22.5))) for i in range(8)]
-        rd.line(pts2+[pts2[0]], fill=lip, width=max(2,D//90))
+        pts2=[(cx+r*math.cos(math.radians(-90+i*45+22.5)), cy+r*math.sin(math.radians(-90+i*45+22.5))) for i in range(8)]
+        rd.line(pts2+[pts2[0]], fill=lip, width=max(2,S))
         rd.line(pts2+[pts2[0]], fill=grey, width=tw)
     else:
-        rd.ellipse([D*0.04,D*0.04,D*0.96,D*0.96], outline=lip, width=max(2,D//90))
-        rd.ellipse([D*0.05,D*0.05,D*0.95,D*0.95], outline=grey, width=tw)
-    out=Image.new('RGBA',(D,D),(0,0,0,0)); out.alpha_composite(bg); out.alpha_composite(pl); out.alpha_composite(ring)
+        rd.ellipse([cx-r,cy-r,cx+r,cy+r], outline=lip, width=max(2,S))
+        rd.ellipse([cx-r,cy-r,cx+r,cy+r], outline=grey, width=tw)
+    out=Image.new('RGBA',(D,D),(0,0,0,0))
+    out.alpha_composite(bg); out.alpha_composite(pl); out.alpha_composite(ring)
     out=out.resize((d,d), Image.LANCZOS)
-    # name pill
+    # soft drop shadow (no red glow)
+    mask=out.getchannel('A'); pad=18
+    canvas=Image.new('RGBA',(d+pad*2, d+pad*2+42),(0,0,0,0))
+    sh=Image.new('RGBA',(d,d),(0,0,0,0)); sh.putalpha(mask.point(lambda v:int(v*0.40)))
+    canvas.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)), (pad+4, pad+6))
+    canvas.alpha_composite(out, (pad, pad))
+    # name pill overlapping bottom edge of frame (ref4)
     if name:
-        ft=_font(max(18, d//10)); tw,th=ft.getbbox(name)[2:] if hasattr(ft,'getbbox') else ft.getsize(name)
-        pw,ph=tw+24, th+14; pill=Image.new('RGBA',(pw,ph),(0,0,0,0)); pd=ImageDraw.Draw(pill)
-        pd.rounded_rectangle([0,0,pw-1,ph-1], radius=ph//2, fill=(18,18,22,245))
-        pd.text((pw/2,ph/2), name, font=ft, fill=YEL, anchor='mm')
-        canvas=Image.new('RGBA',(max(d,pw)+8, d+ph+10),(0,0,0,0))
-        canvas.alpha_composite(_soft_shadow(out),(4,2)); canvas.alpha_composite(pill, ((canvas.width-pw)//2, d-6))
-        out=canvas
-    else:
-        out=_soft_shadow(out)
-    out.info.update(icon_quality='premium_medallion', icon_system='premium_medallion', icon_container='none', faction=faction, shape=shape)
+        ft=_font(max(18, d//11))
+        bb=ft.getbbox(name); tw_,th=bb[2]-bb[0], bb[3]-bb[1]
+        pw,ph=tw_+28, th+14
+        pill=Image.new('RGBA',(pw,ph),(0,0,0,0)); pd=ImageDraw.Draw(pill)
+        pd.rounded_rectangle([0,0,pw-1,ph-1], radius=ph//2, fill=(18,18,22,250))
+        pd.text((pw/2, ph/2), name, font=ft, fill=YEL, anchor='mm')
+        # overlap bottom of octagon
+        canvas.alpha_composite(pill, ((canvas.width-pw)//2, pad+d - ph//2 - 2))
+    out=canvas.crop(canvas.getbbox())
+    out.info.update(icon_quality='premium_medallion', icon_system='premium_medallion', icon_container='none',
+                    shape=shape, faction=faction)
     return out
 
-def road_sign_sprite(top='GOOD CHOICE', bottom='BAD CHOICE', w=280):
-    """Green highway signs on poles (ref4 Hirohito choice beat)."""
-    H=int(w*1.15); im=Image.new('RGBA',(w,H),(0,0,0,0)); d=ImageDraw.Draw(im)
-    # poles
-    pw=max(6,w//28); d.rectangle([w*0.28-pw/2, H*0.08, w*0.28+pw/2, H*0.92], fill=(180,185,190,255))
-    d.rectangle([w*0.72-pw/2, H*0.08, w*0.72+pw/2, H*0.92], fill=(180,185,190,255))
-    def board(y, text, arrow_dir):
-        bh=int(H*0.22); bw=int(w*0.92); x0=(w-bw)//2
-        d.rounded_rectangle([x0,y,x0+bw,y+bh], radius=10, fill=(34,140,60,255), outline=(245,245,245,255), width=4)
-        ft=_font(max(18, bh//3)); d.text((w/2 - (18 if arrow_dir else -18), y+bh/2), text, font=ft, fill=WHITE, anchor='mm')
-        # arrow
-        ax=x0+bw-28 if arrow_dir>0 else x0+28; ay=y+bh/2
-        if arrow_dir>0:
-            d.polygon([(ax-16,ay-10),(ax+4,ay),(ax-16,ay+10)], fill=WHITE)
-        else:
-            d.polygon([(ax+16,ay-10),(ax-4,ay),(ax+16,ay+10)], fill=WHITE)
-    board(int(H*0.12), top, +1); board(int(H*0.42), bottom, -1)
-    return _soft_shadow(im, ox=4, oy=6, blur=5)
 
-def prohibition_sprite(r=110):
-    S=4; D=r*2*S; im=Image.new('RGBA',(D,D),(0,0,0,0)); d=ImageDraw.Draw(im)
-    col=(210,32,40,255); width=max(14, D//12)
-    d.ellipse([width,width,D-width,D-width], outline=col, width=width)
-    ang=math.radians(40)
-    d.line([(D/2-D*0.32*math.cos(ang), D/2-D*0.32*math.sin(ang)),
-            (D/2+D*0.32*math.cos(ang), D/2+D*0.32*math.sin(ang))], fill=col, width=width)
-    im=im.resize((r*2,r*2), Image.LANCZOS); im.info.update(icon_quality='premium', icon_system='silhouette_v1', icon_container='none')
-    return im
-
-def explosion_sprite(r=200):
-    """Orange fire + dark smoke bloom for city hits (ref4 Nagasaki)."""
-    S=2; D=r*2*S; im=Image.new('RGBA',(D,D),(0,0,0,0)); d=ImageDraw.Draw(im); cx=cy=D/2
-    import random; rng=random.Random(7)
-    for _ in range(14):
-        ang=rng.random()*math.pi*2; rad=rng.uniform(0.15,0.55)*D
-        x=cx+math.cos(ang)*rad*0.7; y=cy+math.sin(ang)*rad*0.55 - D*0.05
-        rr=rng.uniform(0.12,0.28)*D; al=rng.randint(80,160)
-        d.ellipse([x-rr,y-rr,x+rr,y+rr], fill=(45,40,35,al))
-    for _ in range(10):
-        ang=rng.random()*math.pi*2; rad=rng.uniform(0.05,0.35)*D
-        x=cx+math.cos(ang)*rad*0.5; y=cy+math.sin(ang)*rad*0.4 - D*0.08
-        rr=rng.uniform(0.08,0.22)*D
-        col=rng.choice([(255,120,20,210),(255,160,40,220),(255,90,10,200)])
-        d.ellipse([x-rr,y-rr*1.1,x+rr,y+rr*0.9], fill=col)
-    d.ellipse([cx-D*0.12, cy-D*0.18, cx+D*0.12, cy+D*0.06], fill=(255,240,180,250))
-    d.ellipse([cx-D*0.06, cy-D*0.14, cx+D*0.06, cy+D*0.02], fill=(255,255,255,255))
-    im=im.filter(ImageFilter.GaussianBlur(2)).resize((r*2,r*2), Image.LANCZOS)
-    im.info.update(icon_quality='premium', icon_system='hero_prop_v1', icon_container='none')
-    return im
-
-
-def date_banner_sprite(text='August 9, 1945', size=44, rot=-6):
-    ft=_font(size); bb=ft.getbbox(text); tw,th=bb[2]-bb[0], bb[3]-bb[1]
-    pad=14; im=Image.new('RGBA',(tw+pad*2, th+pad*2),(0,0,0,0)); d=ImageDraw.Draw(im)
-    # subtle dark plate for contrast on map
-    d.rounded_rectangle([0,0,tw+pad*2-1,th+pad*2-1], radius=8, fill=(10,10,14,160))
-    d.text((pad+tw/2, pad+th/2), text, font=ft, fill=WHITE, anchor='mm',
-           stroke_width=max(2,size//16), stroke_fill=(0,0,0,220))
-    if rot: im=im.rotate(rot, expand=True, resample=Image.BICUBIC)
-    im.info.update(icon_quality='premium', icon_system='hero_prop_v1', icon_container='none')
-    return im
-
-def handshake_sprite(w=160):
-    im=Image.new('RGBA',(w,int(w*0.7)),(0,0,0,0)); d=ImageDraw.Draw(im)
-    # two sleeves + clasp (flat illustrative)
-    d.rectangle([w*0.05, w*0.22, w*0.42, w*0.48], fill=(40,90,180,255))
-    d.rectangle([w*0.58, w*0.22, w*0.95, w*0.48], fill=(210,32,40,255))
-    d.ellipse([w*0.28, w*0.18, w*0.72, w*0.55], fill=(230,190,150,255))
-    d.ellipse([w*0.34, w*0.24, w*0.66, w*0.48], fill=(210,170,130,255))
-    return _soft_shadow(im, ox=3, oy=4, blur=3)
-
-def count_grid_sprite(kind='soldier', n=40, cols=10, tone='yellow', h=56, gap=6):
-    """Rows of tiny silhouettes as a troop/count block (ref4 yellow soldiers)."""
-    one=icon_sprite(kind, w=h, tone=tone if tone in ('white','red','yellow') else 'yellow', style='silhouette')
-    # force yellow tint if requested and file was white
-    if tone=='yellow' and one.info.get('icon_tone')!='yellow':
-        arr=np.asarray(one).copy(); a=arr[...,3]
-        arr[...,0]=np.where(a>10, 245, arr[...,0]); arr[...,1]=np.where(a>10, 210, arr[...,1]); arr[...,2]=np.where(a>10, 40, arr[...,2])
-        one=Image.fromarray(arr)
-    rows=max(1, math.ceil(n/cols)); cw,ch=one.width, one.height
-    W=cols*cw+(cols-1)*gap; H=rows*ch+(rows-1)*gap
-    im=Image.new('RGBA',(W,H),(0,0,0,0))
-    for i in range(n):
-        r,c=divmod(i, cols) if False else (i//cols, i%cols)
-        im.alpha_composite(one, (c*(cw+gap), r*(ch+gap)))
-    im.info.update(icon_quality='premium', icon_system='silhouette_v1', icon_container='none', icon_tone=tone, count_n=n)
-    return im
-
-# ---- element constructors (script beats call these) ----
 def FactionMedallion(src, anchor, a, b, faction='japan', name=None, d=220, shape='octagon', tone='bw', txt=None):
     spr=faction_medallion_sprite(src, d=d, faction=faction, name=name, shape=shape, tone=tone)
     return _add(kind='ref4_med', spr=spr, anchor=anchor, a=a, b=b, d=d, dx=0, dy=0, layer='over',
