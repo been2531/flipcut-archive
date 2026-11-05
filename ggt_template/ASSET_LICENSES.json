@@ -1,6 +1,6 @@
 {
   "about": "GlobeFlip GGT asset licence manifest. ggt_build.py validate FAILS if any file the episode uses (props/, portraits/, absolute asset paths in scenes/render/canvas/engine/anim, maps3 layers) is missing here, has a different sha1, or is not commercial_ok; and if a credit_required attribution is missing from meta.json descriptions.",
-  "updated": "2026-11-05 KST t932u+",
+  "updated": "2026-11-05T15:00:00+09:00",
   "files": [
     {
       "id": "basemap_bm12000",
@@ -476,11 +476,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "ce0136b6ba2f0840477495a133f81bcf5821c770",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:anchor",
@@ -493,11 +493,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "97fd25feae2680b6c241638aaedf18af67c6a28c",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:arrow",
@@ -510,11 +510,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "c1ebbcf7c89ae8c70d7dda568cc7400c5b93f66b",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:arrow_right",
@@ -527,11 +527,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "c1ebbcf7c89ae8c70d7dda568cc7400c5b93f66b",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:ban",
@@ -544,11 +544,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "7d68e72b817bc8d4db926ac786d91583f066e5a2",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:book",
@@ -561,11 +561,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "fd27ae8fd20294318bd2e6c6e29ffc337d104583",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:book_open",
@@ -578,11 +578,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "fd27ae8fd20294318bd2e6c6e29ffc337d104583",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:bridge",
@@ -595,11 +595,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "63033deca1415795815a7a7bb98ee2d589c54149",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:bus",
@@ -612,11 +612,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "2f77dc1364d3daf062b2884ed3d8b575d303144a",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:car",
@@ -629,11 +629,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "16f78c73bab71744dee7d4253a0e2f7a2ba5aeb8",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:castle",
@@ -646,11 +646,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "efbe57df65348897f58a5f1dac5d9dfeddd39343",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:clock",
@@ -663,11 +663,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "8ebfc4b20c91cecb5a0b21cccd2d46e0f6909096",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:compass",
@@ -680,11 +680,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "0c939d0b01d87ff8c4f2a7318430c6f7ae415944",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:container",
@@ -697,11 +697,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "9cad0334a6dfa8224d76b2c84a69cb3ad2d4e154",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:crown",
@@ -714,11 +714,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "2a10bdab3f39a51320106c44e4bd7620452e847d",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:delivery_truck",
@@ -731,11 +731,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "a41759c5193685b3d51eca3ea8c871face63cab1",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:desert",
@@ -748,11 +748,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "da0deb2c527180e385c9efb7ea743c783acd35ac",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:factory",
@@ -765,11 +765,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "27b140e2f12bb3cfdd9058802af3ace55e053942",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:ferry",
@@ -782,11 +782,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "ecf6c28d6535825e7612d0e594b21071d1bc34c7",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:fire",
@@ -799,11 +799,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "d11f3a4814a3e27d4f055a613b03c5480968cb09",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:flag",
@@ -816,11 +816,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "f0a7339ab1d6b280a89483403f770565d524873c",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:flame",
@@ -833,11 +833,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "d11f3a4814a3e27d4f055a613b03c5480968cb09",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:fuel",
@@ -850,11 +850,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "767b9de65c8ac1fdfcc9fadb0c31b0582ef1d7ec",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:globe",
@@ -867,11 +867,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "c7ad46233a75a6c73a31a7a98d359ca9efe066f6",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:key",
@@ -884,11 +884,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "f1157149f6e7d831a6f6a6d23c3a50c87d9a4d67",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:lock",
@@ -901,11 +901,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "c035591b6981816566e0252b2e668fdb14e011b0",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:map_pin",
@@ -918,11 +918,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "811d97b806b665335763e78cf7bf463139a91282",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:money",
@@ -935,11 +935,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "591fbad447dfcdef9dedc1ed66f5606527868db6",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:money_bag",
@@ -952,11 +952,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "591fbad447dfcdef9dedc1ed66f5606527868db6",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:mountain",
@@ -969,11 +969,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "30213821e2a9174aef58520e6d981125594a3f86",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:package",
@@ -986,11 +986,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "a5ff0120d085ab47aa22f7902048f7c698e29a58",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:palm",
@@ -1003,11 +1003,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "e71193291d03609387d900caaf7c4ea449174387",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:passenger_ship",
@@ -1020,11 +1020,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "23833111155378dfb9a435cda98ffdcd484a3040",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:person_standing",
@@ -1037,11 +1037,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "c62b3c67c080dd8d7c7dfe1616f52953febcc406",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:pick",
@@ -1054,11 +1054,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "6f24b102a8d454d83c6430a506ba1ed06d8cebcb",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:pickaxe",
@@ -1071,11 +1071,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "6f24b102a8d454d83c6430a506ba1ed06d8cebcb",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:pin",
@@ -1088,11 +1088,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "811d97b806b665335763e78cf7bf463139a91282",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:plane",
@@ -1105,11 +1105,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "ce0136b6ba2f0840477495a133f81bcf5821c770",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:prohibited",
@@ -1122,11 +1122,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "7d68e72b817bc8d4db926ac786d91583f066e5a2",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:rocket",
@@ -1139,11 +1139,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "0e6a0bb1e6fa9b22b390c9244853282534bca3ed",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:sailboat",
@@ -1156,11 +1156,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "ecf6c28d6535825e7612d0e594b21071d1bc34c7",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:scale",
@@ -1173,11 +1173,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "8c49e1c0345e27c3b6a873c51145290bb4251d3a",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:scales",
@@ -1190,11 +1190,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "8c49e1c0345e27c3b6a873c51145290bb4251d3a",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:scroll",
@@ -1207,11 +1207,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "1447071c9dc99412979a3aad4a9ca8092084f812",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:ship",
@@ -1224,11 +1224,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "23833111155378dfb9a435cda98ffdcd484a3040",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:star",
@@ -1241,11 +1241,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "b9e31657b7c57d74a7c91247167b019dbae8a62d",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:sun",
@@ -1258,11 +1258,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "da0deb2c527180e385c9efb7ea743c783acd35ac",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:tank",
@@ -1275,11 +1275,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "7d68e72b817bc8d4db926ac786d91583f066e5a2",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:taxi",
@@ -1292,11 +1292,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "16f78c73bab71744dee7d4253a0e2f7a2ba5aeb8",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:train",
@@ -1309,11 +1309,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "3ba999ba9648605a6827beefd11046842c18754f",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:train_front",
@@ -1326,11 +1326,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "3ba999ba9648605a6827beefd11046842c18754f",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:tree",
@@ -1343,11 +1343,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "0104d75eca04372cf42e3626f1c5d9d2f673e62e",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:tree_palm",
@@ -1360,11 +1360,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "e71193291d03609387d900caaf7c4ea449174387",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:tree_pine",
@@ -1377,11 +1377,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "0104d75eca04372cf42e3626f1c5d9d2f673e62e",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:truck",
@@ -1394,11 +1394,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "a41759c5193685b3d51eca3ea8c871face63cab1",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:walker",
@@ -1411,11 +1411,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "c62b3c67c080dd8d7c7dfe1616f52953febcc406",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "icon_disc:wallet",
@@ -1428,11 +1428,11 @@
       "credit_required": true,
       "commercial_ok": true,
       "sha1": "591fbad447dfcdef9dedc1ed66f5606527868db6",
-      "icon_quality": "premium",
+      "icon_quality": "retired",
       "style_family": "icon_disc-v1",
       "icon_set": "lucide",
       "icon_container": "circle_disc",
-      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only."
+      "notes": "Uniform circle disc (white fill + red ring + soft shadow) + Lucide glyph; template palette only. | t937u retired (disc/badge system rejected)"
     },
     {
       "id": "lucide_ISC_LICENSE",
@@ -1444,6 +1444,914 @@
       "credit_required": false,
       "commercial_ok": true,
       "sha1": "eb1035d0523a761060d88dda0bdc65ca0d4b464b"
+    },
+    {
+      "id": "extrude_v1:document",
+      "path": "ggt_template/assets/icons/extrude/document.png",
+      "kind": "icon",
+      "source_url": "in-house procedural extrude",
+      "license": "Own procedural (GlobeFlip)",
+      "attribution": "none",
+      "credit_token": null,
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "e63f2039adfadd4418f78486d756beab6e136a8f",
+      "icon_quality": "premium",
+      "style_family": "extrude_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "extrude_v1:pentagon",
+      "path": "ggt_template/assets/icons/extrude/pentagon.png",
+      "kind": "icon",
+      "source_url": "in-house procedural extrude",
+      "license": "Own procedural (GlobeFlip)",
+      "attribution": "none",
+      "credit_token": null,
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "2d267c3815bea354fb79538175838e47b68d4112",
+      "icon_quality": "premium",
+      "style_family": "extrude_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "extrude_v1:pyramid",
+      "path": "ggt_template/assets/icons/extrude/pyramid.png",
+      "kind": "icon",
+      "source_url": "in-house procedural extrude",
+      "license": "Own procedural (GlobeFlip)",
+      "attribution": "none",
+      "credit_token": null,
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "c862a1b5f6ac3a8286d272258f2d58c0a91ba4d2",
+      "icon_quality": "premium",
+      "style_family": "extrude_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "extrude_v1:rocket",
+      "path": "ggt_template/assets/icons/extrude/rocket.png",
+      "kind": "icon",
+      "source_url": "in-house procedural extrude",
+      "license": "Own procedural (GlobeFlip)",
+      "attribution": "none",
+      "credit_token": null,
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "67e0473e6339949e4354f98f61f0a8b3269b444d",
+      "icon_quality": "premium",
+      "style_family": "extrude_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "extrude_v1:ship",
+      "path": "ggt_template/assets/icons/extrude/ship.png",
+      "kind": "icon",
+      "source_url": "in-house procedural extrude",
+      "license": "Own procedural (GlobeFlip)",
+      "attribution": "none",
+      "credit_token": null,
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "59635da6cd4d2bb63ee480c79d44287180d5c5aa",
+      "icon_quality": "premium",
+      "style_family": "extrude_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "extrude_v1:wtc",
+      "path": "ggt_template/assets/icons/extrude/wtc.png",
+      "kind": "icon",
+      "source_url": "in-house procedural extrude",
+      "license": "Own procedural (GlobeFlip)",
+      "attribution": "none",
+      "credit_token": null,
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "72d7805f085b1b198e30619c853b71554bcc3d3a",
+      "icon_quality": "premium",
+      "style_family": "extrude_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_airplane_red",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/airplane_red.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "75a69216738ac84188da3249c5158e986a5e66be",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_airplane_white",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/airplane_white.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "0f0dc3b475ac93e417ecb55cefc0b013962580cd",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_airplane_yellow",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/airplane_yellow.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "d0c01b116e8dbd54830ce487ac71dedcbce51b1d",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_ban_red",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/ban_red.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "5d6c245a79b46416c128080c9b0b036d4c6dba7d",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_ban_white",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/ban_white.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "1c752373e86efcf9772f560efc5be5352dc5f2cb",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_ban_yellow",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/ban_yellow.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "a4790a9e69ac80039521a8f5537f7b5f8d5d3687",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_castle_red",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/castle_red.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "b7551873322d0af0ddf911782d564b3e504c2842",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_castle_white",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/castle_white.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "8db4870b80342e2e682cd94f9469f152e5b6c1d6",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_castle_yellow",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/castle_yellow.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "690ad511f5f2befb6af9277c487af4de6d82b68c",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_document_red",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/document_red.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "460752f5b8445d57d4c4b0b9401242ee1906417b",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_document_white",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/document_white.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "172abbd3722681150beeaf7762e4224cdf19cde3",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_document_yellow",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/document_yellow.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "48ebf1e0b2e5e421b771b9a7664755b1fb7785e1",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_ferry_red",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/ferry_red.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "9a32556a5b113dbe5228fea387ea231aca448f08",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_ferry_white",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/ferry_white.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "ede6d1e583aaff7b45938ddd2e2a4906ca8af761",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_ferry_yellow",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/ferry_yellow.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "f04f12df894cf60d80dc4a90ea25d656baea81c9",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_landmark_red",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/landmark_red.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "a4f390331047a2942eb8801c3b0cad237dfb1830",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_landmark_white",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/landmark_white.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "810e839f6ef8439d0cb28a56955cc68d3bee5a1a",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_landmark_yellow",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/landmark_yellow.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "40a9000a12369906775738c43411015422b2a9b4",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_mountain_red",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/mountain_red.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "f2314d76d06ffb22426161c7cf5145b67a5aa642",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_mountain_white",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/mountain_white.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "d6d2847347b76e44c2922729a63f3bb77e8f149c",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_mountain_yellow",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/mountain_yellow.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "82ae872ef5189cae0e63dfdabcf6fe5eaf9018bf",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_person_red",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/person_red.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "4a1995c94e9021e82e472a9a6fae9bc53630dc79",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_person_white",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/person_white.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "580c540a8b6837034804221a80cc138fd93d6092",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_person_yellow",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/person_yellow.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "27f9610b33172ba35a04c6a254ea1d5a72295bb4",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_plane_red",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/plane_red.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "75a69216738ac84188da3249c5158e986a5e66be",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_plane_white",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/plane_white.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "0f0dc3b475ac93e417ecb55cefc0b013962580cd",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_plane_yellow",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/plane_yellow.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "d0c01b116e8dbd54830ce487ac71dedcbce51b1d",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_rocket_red",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/rocket_red.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "737b236c379a97f1c429663958af9a713d9229d9",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_rocket_white",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/rocket_white.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "c744fa0a5e3a624d69cd856d4b1ea43239091a8d",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_rocket_yellow",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/rocket_yellow.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "6c050c6d2128a7173be9ddceda676c18ee84670b",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_sailboat_red",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/sailboat_red.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "256eed2c1c2da35580351253245c00cdc1a42739",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_sailboat_white",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/sailboat_white.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "5e60c158a482593bcdf43495e90c162723556b9c",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_sailboat_yellow",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/sailboat_yellow.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "a335b184f5ef4804432144bb7c8e9e0a2b0c1b3f",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_ship_red",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/ship_red.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "9a32556a5b113dbe5228fea387ea231aca448f08",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_ship_white",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/ship_white.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "ede6d1e583aaff7b45938ddd2e2a4906ca8af761",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_ship_yellow",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/ship_yellow.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "f04f12df894cf60d80dc4a90ea25d656baea81c9",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_soldier_red",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/soldier_red.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "a6fe1d7c954d72d6ab656fe28eb383d9a2e9adeb",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_soldier_white",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/soldier_white.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "618ad1123ad8e3026f02d8d851493f73cf4f1134",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_soldier_yellow",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/soldier_yellow.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "4e028068657a2302f37acb6b31a9f60aab5f37e7",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_sun_red",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/sun_red.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "7dafb4b0f4b70f161fd501e0c22f36cd03b55b35",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_sun_white",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/sun_white.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "3a0cc2b0ef9f4298372c94e9c12a04d92c8b48ed",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_sun_yellow",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/sun_yellow.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "f60af78670e4ebb1ed9220478f7e1f1f993cffda",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_user_red",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/user_red.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "4a1995c94e9021e82e472a9a6fae9bc53630dc79",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_user_white",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/user_white.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "580c540a8b6837034804221a80cc138fd93d6092",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_user_yellow",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/user_yellow.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "27f9610b33172ba35a04c6a254ea1d5a72295bb4",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_walk_red",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/walk_red.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "d8ba66dc7ff013489bce9103004a4e8143babafe",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_walk_white",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/walk_white.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "0efdeaa80fcfc4af22fae6f2b4fd0a0cc41f0c32",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_walk_yellow",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/walk_yellow.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "8ebd8357def6c6635bdee7e0bf3e0218dc1b70d7",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_walker_red",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/walker_red.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "a6fe1d7c954d72d6ab656fe28eb383d9a2e9adeb",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_walker_white",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/walker_white.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "618ad1123ad8e3026f02d8d851493f73cf4f1134",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_silhouette_walker_yellow",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/silhouette/walker_yellow.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "Tabler Icons MIT",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "4e028068657a2302f37acb6b31a9f60aab5f37e7",
+      "icon_quality": "premium",
+      "icon_system": "silhouette_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_extrude_document",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/extrude/document.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "GlobeFlip procedural extrude",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "e63f2039adfadd4418f78486d756beab6e136a8f",
+      "icon_quality": "premium",
+      "icon_system": "extrude_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_extrude_pentagon",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/extrude/pentagon.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "GlobeFlip procedural extrude",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "2d267c3815bea354fb79538175838e47b68d4112",
+      "icon_quality": "premium",
+      "icon_system": "extrude_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_extrude_pyramid",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/extrude/pyramid.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "GlobeFlip procedural extrude",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "c862a1b5f6ac3a8286d272258f2d58c0a91ba4d2",
+      "icon_quality": "premium",
+      "icon_system": "extrude_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_extrude_rocket",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/extrude/rocket.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "GlobeFlip procedural extrude",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "67e0473e6339949e4354f98f61f0a8b3269b444d",
+      "icon_quality": "premium",
+      "icon_system": "extrude_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_extrude_ship",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/extrude/ship.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "GlobeFlip procedural extrude",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "e5085da18553ab0b2222d9676db1ef38c2443a49",
+      "icon_quality": "premium",
+      "icon_system": "extrude_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "icon_extrude_wtc",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/extrude/wtc.png",
+      "kind": "icon",
+      "source_url": "https://github.com/tabler/tabler-icons (outline, MIT) / procedural extrude",
+      "license": "MIT (Tabler) / original procedural extrude (GlobeFlip)",
+      "attribution": "GlobeFlip procedural extrude",
+      "credit_required": false,
+      "commercial_ok": true,
+      "sha1": "72d7805f085b1b198e30619c853b71554bcc3d3a",
+      "icon_quality": "premium",
+      "icon_system": "extrude_v1",
+      "icon_container": "none"
+    },
+    {
+      "id": "ICON_SYSTEM_sheet",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/ICON_SYSTEM_sheet.jpg",
+      "kind": "sheet",
+      "license": "internal",
+      "commercial_ok": true,
+      "credit_required": false,
+      "sha1": "f6b32b619e36256272cca19b049793a9a81deea9",
+      "icon_quality": "n/a"
+    },
+    {
+      "id": "ref4_props_preview",
+      "path": "/workspace/next6/eng_test/ggt_template/assets/icons/ref4_props_preview.png",
+      "kind": "sheet",
+      "license": "internal",
+      "commercial_ok": true,
+      "credit_required": false,
+      "sha1": "8a91ec5c08e72e7162a8ce129dd4094a315828b5",
+      "icon_quality": "n/a"
     }
   ],
   "basemap_sources": {
@@ -1512,5 +2420,5 @@
       "credit_required": false
     }
   },
-  "icon_quality_rule": "t932u: icon_disc-v1 (Lucide ISC, circle_disc, palette, grid) + ICON_MOTION_MEANING semantic presets; CAM_REACT/CAM_SMOOTH; HOLD_DRIFT; rejects fluent/primitives/raw_sun/generic-idle-only."
+  "icon_quality_rule": "t938u: silhouette_v1 / extrude_v1 / hero_prop_v1 / premium_medallion only; no disc/badge/Fluent; REF4 kit props OK"
 }

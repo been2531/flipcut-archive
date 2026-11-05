@@ -263,16 +263,15 @@ def icon_quality_check(host,A_=None):
             fn=os.path.basename(str(e.get('flag_path') or e.get('flag_name')))
             if fn.endswith(('.png','.jpg')) and fn not in WL: bad.append((round(e.get('a',0),2),'ICON_QUALITY',f'flag {fn} not on the premium whitelist',''))
         if nm and os.path.basename(nm) not in WL: bad.append((round(e.get('a',0),2),'ICON_QUALITY',f'{nm} not on the premium whitelist (ASSET_LICENSES.json icon_quality)',''))
-        # t932u icon SYSTEM: one set, one container, palette, size grid, non-frozen handled by LIVING
-        if e.get('skind') in ('prop','badge') or (isinstance(spr,Image.Image) and spr.info.get('icon_system')) or (nm and nm.endswith(('.png','.jpg')) and 'flag' not in str(nm)):
-            if isinstance(spr,Image.Image) and spr.info.get('icon_system') and spr.info.get('icon_system')!='icon_disc-v1':
-                bad.append((round(e.get('a',0),2),'ICON_QUALITY',f"icon system {spr.info.get('icon_system')} != icon_disc-v1",''))
-            if isinstance(spr,Image.Image) and spr.info.get('icon_container') and spr.info.get('icon_container')!='circle_disc':
-                bad.append((round(e.get('a',0),2),'ICON_QUALITY','icon container must be circle_disc',''))
-            if isinstance(spr,Image.Image) and spr.info.get('icon_set') and spr.info.get('icon_set')!='lucide':
-                bad.append((round(e.get('a',0),2),'ICON_QUALITY',f"icon set {spr.info.get('icon_set')} != lucide",''))
-            if isinstance(spr,Image.Image) and spr.info.get('icon_grid_w') and spr.info.get('icon_grid_w') not in (65,86,108):
-                bad.append((round(e.get('a',0),2),'ICON_QUALITY',f"icon size {spr.info.get('icon_grid_w')} off grid 65/86/108",''))
+        # t937u house style: silhouette_v1 | extrude_v1 | hero_prop_v1; NO container/disc/badge; no glossy emoji
+        if isinstance(spr,Image.Image) and spr.info.get('icon_system'):
+            sys=spr.info.get('icon_system')
+            if sys in ('icon_disc-v1','fluent_color','glossy3d-v1'):
+                bad.append((round(e.get('a',0),2),'ICON_QUALITY',f'retired icon system {sys}',''))
+            elif sys not in ('silhouette_v1','extrude_v1','hero_prop_v1','premium_medallion'):
+                bad.append((round(e.get('a',0),2),'ICON_QUALITY',f'unknown icon system {sys}',''))
+            if spr.info.get('icon_container') not in (None,'none',''):
+                bad.append((round(e.get('a',0),2),'ICON_QUALITY',f"icon must have no container (got {spr.info.get('icon_container')})",''))
 
     return bad
 # ---- round 2: GGT camera grammar + living motion gates, ported from geo_template/preflight.py (lessons ah / ai / ak / al)
@@ -764,7 +763,7 @@ def semantic_icon_transform(e, t):
     else:
         # seal / rise / unfurl: settle pulse, not generic float
         sc=1.0+0.03*math.sin(dt*2.4); rot=1.5*math.sin(dt*1.2)
-    if isinstance(spr, Image.Image) and spr.info.get('icon_system')=='icon_disc-v1':
+    if isinstance(spr, Image.Image) and spr.info.get('icon_system') in ('silhouette_v1','extrude_v1','hero_prop_v1'):
         over=_disc_layers(spr, preset, t, e.get('a',0), spr.size[0])
     return dy, rot, sc, over
 def icon_motion_meaning_check(host, A_=None):
@@ -772,7 +771,7 @@ def icon_motion_meaning_check(host, A_=None):
     A_=A if A_ is None else A_; bad=[]; D=motion_presets()
     for e in list(host)+list(A_):
         spr=e.get('spr'); 
-        if not (isinstance(spr, Image.Image) and spr.info.get('icon_system')=='icon_disc-v1'):
+        if not (isinstance(spr, Image.Image) and spr.info.get('icon_system') in ('silhouette_v1','extrude_v1','hero_prop_v1')):
             # also catch PathProp carrying system icon via txt
             if e.get('kind')=='path' and e.get('motion_preset'): continue
             continue
@@ -785,36 +784,348 @@ def icon_motion_meaning_check(host, A_=None):
     # every preset kind used must be listed
     return bad
 
-def icon_sprite(kind,w=96,variant='disc'):
-    """t932u icon SYSTEM (icon_disc-v1): one Lucide (ISC) glyph in a uniform circle disc.
-    Container: white fill + red accent ring + soft shadow (LAYOUT.md GGT white-disc+red-ring).
-    Palette locked to template WHITE/CHAR/RED/ACC. Size snaps to icon grid 6/8/10 % of 1080 (=65/86/108).
-    No emoji, no freeform silhouettes, no primitives."""
-    root=os.path.join(os.path.dirname(os.path.abspath(__file__)),'assets','icons','system')
-    ALIAS={'plane':'plane','airplane':'plane','ship':'ship','walker':'person_standing','tank':'ban',
-           'truck':'truck','rocket':'rocket','money':'wallet','desert':'sun','sun':'sun','castle':'landmark',
-           'oil':'drip','scroll':'scroll','taxi':'car','mountain':'mountain','wave':'waves','ferry':'sailboat',
-           'anchor':'anchor','compass':'compass','pin':'map_pin','warning':'alert_triangle','prohibited':'ban'}
-    slug=ALIAS.get(kind, str(kind).replace('-','_'))
-    # size grid (icon_range 6–12 % W at 1080)
-    grid=(65,86,108)   # S M L
-    w=min(grid, key=lambda g:abs(g-int(w)))
-    src=os.path.join(root,f'{slug}.png')
-    if not os.path.isfile(src):
-        # try hyphen form file from build
-        alt=os.path.join(root,f'{slug.replace("_","-")}.png')
-        src=alt if os.path.isfile(alt) else src
-    if not os.path.isfile(src):
-        raise FileNotFoundError(f'icon_sprite: {slug!r} not in icon_disc-v1 system (no fallback)')
+
+def icon_sprite(kind,w=96,tone='white',style=None):
+    """t937u house style:
+    - silhouette_v1: solid white/red flat glyphs + soft shadow, NO container (planes, people counts)
+    - extrude_v1 / hero_prop_v1: clean white/light-grey extruded models or illustrated hero props with cast shadow
+    Rejects discs/badges and glossy emoji."""
+    root=os.path.dirname(os.path.abspath(__file__))
+    kind=str(kind).replace('-','_')
+    # map kinds to style
+    EXTRUDE={'wtc','pentagon','pyramid','ship','rocket','castle','landmark','building'}
+    HERO={'document','scroll','bag'}
+    SILMAP={'person':'person','soldier':'soldier','troop':'soldier','walker':'walker','plane':'plane','airplane':'plane','rocket':'rocket_sil',
+            'ship_sil':'ship','sailboat':'sailboat','mountain':'mountain','sun':'sun','ban':'ban','walk':'walk','user':'user',
+            'ferry':'ship','people':'person'}
+    # size from refs: people ~7–8.5% H at 1080→ ~135–160px; planes smaller ~4–5% H
+    if style is None:
+        if kind in HERO or kind.startswith('document'): style='hero'
+        elif kind in EXTRUDE: style='extrude'
+        else: style='silhouette'
+    if style=='silhouette':
+        tone='red' if tone=='red' else ('yellow' if tone=='yellow' else 'white')
+        slug=SILMAP.get(kind, kind)
+        # rocket silhouette file
+        if kind=='rocket' and style=='silhouette':
+            pass
+        # files named kind_tone; rocket sil uses rocket from sil if present else plane
+        cand=[f'{slug}_{tone}.png', f'{kind}_{tone}.png', f'person_{tone}.png']
+        src=None
+        for c in cand:
+            p=os.path.join(root,'assets','icons','silhouette',c)
+            if os.path.isfile(p): src=p; break
+        if not src:
+            raise FileNotFoundError(f'icon_sprite silhouette missing for {kind}')
+        im=Image.open(src).convert('RGBA')
+        # snap height to ref band 70–160 px
+        th=max(70,min(160,int(w if w>40 else 120)))
+        sc=th/im.height; im=im.resize((max(1,int(im.width*sc)), th), Image.LANCZOS)
+        im.info.update(icon_quality='premium', icon_system='silhouette_v1', icon_container='none', icon_tone=tone,
+                       motion_preset=icon_preset(kind) or icon_preset(slug))
+        return im
+    if style=='extrude':
+        name={'ship':'ship','rocket':'rocket','pyramid':'pyramid','wtc':'wtc','pentagon':'pentagon','castle':'pyramid','landmark':'pentagon','building':'wtc'}.get(kind,kind)
+        src=os.path.join(root,'assets','icons','extrude',f'{name}.png')
+        if not os.path.isfile(src): raise FileNotFoundError(src)
+        im=Image.open(src).convert('RGBA')
+        th=max(100,min(320,int(w if w>60 else 220)))
+        sc=th/im.height; im=im.resize((max(1,int(im.width*sc)), th), Image.LANCZOS)
+        im.info.update(icon_quality='premium', icon_system='extrude_v1', icon_container='none',
+                       motion_preset=icon_preset(kind) or 'seal')
+        return im
+    # hero
+    name='document' if 'doc' in kind or kind=='scroll' else kind
+    src=os.path.join(root,'assets','icons','extrude',f'{name}.png')
+    if not os.path.isfile(src): src=os.path.join(root,'assets','icons','extrude','document.png')
     im=Image.open(src).convert('RGBA')
-    im=im.resize((w,int(w*im.height/im.width)),Image.LANCZOS) if im.width else im
-    # ensure square canvas w x w
-    canvas=Image.new('RGBA',(w,w),(0,0,0,0)); canvas.paste(im,((w-im.width)//2,(w-im.height)//2),im)
-    canvas.info['icon_quality']='premium'; canvas.info['icon_system']='icon_disc-v1'
-    canvas.info['icon_set']='lucide'; canvas.info['icon_container']='circle_disc'
-    canvas.info['icon_slug']=slug; canvas.info['icon_grid_w']=w
-    canvas.info['motion_preset']=icon_preset(slug) or icon_preset(kind)
-    return canvas
+    th=max(120,min(340,int(w if w>60 else 260)))
+    sc=th/im.height; im=im.resize((max(1,int(im.width*sc)), th), Image.LANCZOS)
+    im.info.update(icon_quality='premium', icon_system='hero_prop_v1', icon_container='none', motion_preset='unfurl')
+    return im
+
+
+# ---- REF4 Coggnize Japan 1945 kit (t938u) ----
+# Every distinct technique from ref4_OwwIxhPXheI as a reusable primitive (script beats call these; no per-episode tuning).
+FACTION=dict(japan=(210,32,40), ussr=(220,180,40), usa=(40,90,180), neutral=(90,90,100), manchuria=(230,200,50))
+REF4_TECHNIQUES=(
+    'extrude_warship','count_grid','faction_medallion_octagon','faction_medallion_circle',
+    'flag_pin','road_sign_choice','prohibition_stamp','curved_arrow','explosion_glow',
+    'handshake_prop','front_line_markers','conflict_splatter','date_banner','territory_tint',
+    'flash_burn','kinetic_caption_trail','dive_zoom','cam_tilt_rotate','pan_follow',
+    'zoom_push_pull','graphic_chain','settle_delay','high_moving_frac')
+
+def _soft_shadow(spr, ox=6, oy=8, blur=6, alpha=110):
+    a=spr.getchannel('A'); sh=Image.new('RGBA',spr.size,(0,0,0,0))
+    sh.putalpha(a.point(lambda v: int(v*alpha/255)))
+    canvas=Image.new('RGBA',(spr.width+ox*2+blur*2, spr.height+oy*2+blur*2),(0,0,0,0))
+    canvas.alpha_composite(sh.filter(ImageFilter.GaussianBlur(blur)),(ox+blur,oy+blur))
+    canvas.alpha_composite(spr,(blur,blur)); return canvas
+
+def faction_medallion_sprite(src, d=220, faction='japan', name=None, shape='octagon', tone='bw'):
+    """Portrait in coloured octagon/circle with black name pill (ref4 Stalin/Hirohito/Truman)."""
+    col=FACTION.get(faction, FACTION['neutral'])
+    S=4; D=d*S; im=Image.new('RGBA',(D,D),(0,0,0,0)); dr=ImageDraw.Draw(im)
+    # shape mask
+    m=Image.new('L',(D,D),0); md=ImageDraw.Draw(m)
+    if shape=='octagon':
+        r=D*0.46; cx=cy=D/2; pts=[]
+        for i in range(8):
+            ang=math.radians(-90+i*45+22.5); pts.append((cx+r*math.cos(ang), cy+r*math.sin(ang)))
+        md.polygon(pts, fill=255)
+    else:
+        md.ellipse([D*0.06,D*0.06,D*0.94,D*0.94], fill=255)
+    # bg fill
+    bg=Image.new('RGBA',(D,D), col+(255,)); bg.putalpha(m)
+    # portrait
+    p=Image.open(src).convert('RGBA') if not isinstance(src, Image.Image) else src.convert('RGBA')
+    if tone=='bw':
+        g=ImageOps.grayscale(p); p=Image.merge('RGBA',(g,g,g,p.getchannel('A') if p.mode=='RGBA' else Image.new('L',g.size,255)))
+    # cover-fit
+    sc=max(D*0.85/p.width, D*0.85/p.height); p=p.resize((int(p.width*sc), int(p.height*sc)), Image.LANCZOS)
+    pl=Image.new('RGBA',(D,D)); pl.paste(p, ((D-p.width)//2, (D-p.height)//2 - int(D*0.04)))
+    pl.putalpha(ImageChops.multiply(pl.getchannel('A'), m))
+    # ring
+    ring=Image.new('RGBA',(D,D),(0,0,0,0)); rd=ImageDraw.Draw(ring)
+    if shape=='octagon':
+        pts2=[(cx+r*math.cos(math.radians(-90+i*45+22.5)), cy+r*math.sin(math.radians(-90+i*45+22.5))) for i in range(8)]
+        rd.line(pts2+[pts2[0]], fill=(20,20,24,255), width=max(8,D//28))
+    else:
+        rd.ellipse([D*0.05,D*0.05,D*0.95,D*0.95], outline=(20,20,24,255), width=max(8,D//28))
+    out=Image.new('RGBA',(D,D),(0,0,0,0)); out.alpha_composite(bg); out.alpha_composite(pl); out.alpha_composite(ring)
+    out=out.resize((d,d), Image.LANCZOS)
+    # name pill
+    if name:
+        ft=_font(max(18, d//10)); tw,th=ft.getbbox(name)[2:] if hasattr(ft,'getbbox') else ft.getsize(name)
+        pw,ph=tw+24, th+14; pill=Image.new('RGBA',(pw,ph),(0,0,0,0)); pd=ImageDraw.Draw(pill)
+        pd.rounded_rectangle([0,0,pw-1,ph-1], radius=ph//2, fill=(18,18,22,245))
+        pd.text((pw/2,ph/2), name, font=ft, fill=YEL, anchor='mm')
+        canvas=Image.new('RGBA',(max(d,pw)+8, d+ph+10),(0,0,0,0))
+        canvas.alpha_composite(_soft_shadow(out),(4,2)); canvas.alpha_composite(pill, ((canvas.width-pw)//2, d-6))
+        out=canvas
+    else:
+        out=_soft_shadow(out)
+    out.info.update(icon_quality='premium_medallion', icon_system='premium_medallion', icon_container='none', faction=faction, shape=shape)
+    return out
+
+def road_sign_sprite(top='GOOD CHOICE', bottom='BAD CHOICE', w=280):
+    """Green highway signs on poles (ref4 Hirohito choice beat)."""
+    H=int(w*1.15); im=Image.new('RGBA',(w,H),(0,0,0,0)); d=ImageDraw.Draw(im)
+    # poles
+    pw=max(6,w//28); d.rectangle([w*0.28-pw/2, H*0.08, w*0.28+pw/2, H*0.92], fill=(180,185,190,255))
+    d.rectangle([w*0.72-pw/2, H*0.08, w*0.72+pw/2, H*0.92], fill=(180,185,190,255))
+    def board(y, text, arrow_dir):
+        bh=int(H*0.22); bw=int(w*0.92); x0=(w-bw)//2
+        d.rounded_rectangle([x0,y,x0+bw,y+bh], radius=10, fill=(34,140,60,255), outline=(245,245,245,255), width=4)
+        ft=_font(max(18, bh//3)); d.text((w/2 - (18 if arrow_dir else -18), y+bh/2), text, font=ft, fill=WHITE, anchor='mm')
+        # arrow
+        ax=x0+bw-28 if arrow_dir>0 else x0+28; ay=y+bh/2
+        if arrow_dir>0:
+            d.polygon([(ax-16,ay-10),(ax+4,ay),(ax-16,ay+10)], fill=WHITE)
+        else:
+            d.polygon([(ax+16,ay-10),(ax-4,ay),(ax+16,ay+10)], fill=WHITE)
+    board(int(H*0.12), top, +1); board(int(H*0.42), bottom, -1)
+    return _soft_shadow(im, ox=4, oy=6, blur=5)
+
+def prohibition_sprite(r=110):
+    S=4; D=r*2*S; im=Image.new('RGBA',(D,D),(0,0,0,0)); d=ImageDraw.Draw(im)
+    col=(210,32,40,255); width=max(14, D//12)
+    d.ellipse([width,width,D-width,D-width], outline=col, width=width)
+    ang=math.radians(40)
+    d.line([(D/2-D*0.32*math.cos(ang), D/2-D*0.32*math.sin(ang)),
+            (D/2+D*0.32*math.cos(ang), D/2+D*0.32*math.sin(ang))], fill=col, width=width)
+    im=im.resize((r*2,r*2), Image.LANCZOS); im.info.update(icon_quality='premium', icon_system='silhouette_v1', icon_container='none')
+    return im
+
+def explosion_sprite(r=200):
+    """Orange fire + dark smoke bloom for city hits (ref4 Nagasaki)."""
+    S=2; D=r*2*S; im=Image.new('RGBA',(D,D),(0,0,0,0)); d=ImageDraw.Draw(im); cx=cy=D/2
+    import random; rng=random.Random(7)
+    for _ in range(14):
+        ang=rng.random()*math.pi*2; rad=rng.uniform(0.15,0.55)*D
+        x=cx+math.cos(ang)*rad*0.7; y=cy+math.sin(ang)*rad*0.55 - D*0.05
+        rr=rng.uniform(0.12,0.28)*D; al=rng.randint(80,160)
+        d.ellipse([x-rr,y-rr,x+rr,y+rr], fill=(45,40,35,al))
+    for _ in range(10):
+        ang=rng.random()*math.pi*2; rad=rng.uniform(0.05,0.35)*D
+        x=cx+math.cos(ang)*rad*0.5; y=cy+math.sin(ang)*rad*0.4 - D*0.08
+        rr=rng.uniform(0.08,0.22)*D
+        col=rng.choice([(255,120,20,210),(255,160,40,220),(255,90,10,200)])
+        d.ellipse([x-rr,y-rr*1.1,x+rr,y+rr*0.9], fill=col)
+    d.ellipse([cx-D*0.12, cy-D*0.18, cx+D*0.12, cy+D*0.06], fill=(255,240,180,250))
+    d.ellipse([cx-D*0.06, cy-D*0.14, cx+D*0.06, cy+D*0.02], fill=(255,255,255,255))
+    im=im.filter(ImageFilter.GaussianBlur(2)).resize((r*2,r*2), Image.LANCZOS)
+    im.info.update(icon_quality='premium', icon_system='hero_prop_v1', icon_container='none')
+    return im
+
+
+def date_banner_sprite(text='August 9, 1945', size=44, rot=-6):
+    ft=_font(size); bb=ft.getbbox(text); tw,th=bb[2]-bb[0], bb[3]-bb[1]
+    pad=14; im=Image.new('RGBA',(tw+pad*2, th+pad*2),(0,0,0,0)); d=ImageDraw.Draw(im)
+    # subtle dark plate for contrast on map
+    d.rounded_rectangle([0,0,tw+pad*2-1,th+pad*2-1], radius=8, fill=(10,10,14,160))
+    d.text((pad+tw/2, pad+th/2), text, font=ft, fill=WHITE, anchor='mm',
+           stroke_width=max(2,size//16), stroke_fill=(0,0,0,220))
+    if rot: im=im.rotate(rot, expand=True, resample=Image.BICUBIC)
+    im.info.update(icon_quality='premium', icon_system='hero_prop_v1', icon_container='none')
+    return im
+
+def handshake_sprite(w=160):
+    im=Image.new('RGBA',(w,int(w*0.7)),(0,0,0,0)); d=ImageDraw.Draw(im)
+    # two sleeves + clasp (flat illustrative)
+    d.rectangle([w*0.05, w*0.22, w*0.42, w*0.48], fill=(40,90,180,255))
+    d.rectangle([w*0.58, w*0.22, w*0.95, w*0.48], fill=(210,32,40,255))
+    d.ellipse([w*0.28, w*0.18, w*0.72, w*0.55], fill=(230,190,150,255))
+    d.ellipse([w*0.34, w*0.24, w*0.66, w*0.48], fill=(210,170,130,255))
+    return _soft_shadow(im, ox=3, oy=4, blur=3)
+
+def count_grid_sprite(kind='soldier', n=40, cols=10, tone='yellow', h=56, gap=6):
+    """Rows of tiny silhouettes as a troop/count block (ref4 yellow soldiers)."""
+    one=icon_sprite(kind, w=h, tone=tone if tone in ('white','red','yellow') else 'yellow', style='silhouette')
+    # force yellow tint if requested and file was white
+    if tone=='yellow' and one.info.get('icon_tone')!='yellow':
+        arr=np.asarray(one).copy(); a=arr[...,3]
+        arr[...,0]=np.where(a>10, 245, arr[...,0]); arr[...,1]=np.where(a>10, 210, arr[...,1]); arr[...,2]=np.where(a>10, 40, arr[...,2])
+        one=Image.fromarray(arr)
+    rows=max(1, math.ceil(n/cols)); cw,ch=one.width, one.height
+    W=cols*cw+(cols-1)*gap; H=rows*ch+(rows-1)*gap
+    im=Image.new('RGBA',(W,H),(0,0,0,0))
+    for i in range(n):
+        r,c=divmod(i, cols) if False else (i//cols, i%cols)
+        im.alpha_composite(one, (c*(cw+gap), r*(ch+gap)))
+    im.info.update(icon_quality='premium', icon_system='silhouette_v1', icon_container='none', icon_tone=tone, count_n=n)
+    return im
+
+# ---- element constructors (script beats call these) ----
+def FactionMedallion(src, anchor, a, b, faction='japan', name=None, d=220, shape='octagon', tone='bw', txt=None):
+    spr=faction_medallion_sprite(src, d=d, faction=faction, name=name, shape=shape, tone=tone)
+    return _add(kind='ref4_med', spr=spr, anchor=anchor, a=a, b=b, d=d, dx=0, dy=0, layer='over',
+                txt=txt or f'med:{name or faction}', faction=faction, style='faction_medallion')
+
+def RoadSign(anchor, a, b, top='GOOD CHOICE', bottom='BAD CHOICE', w=280, txt=None):
+    spr=road_sign_sprite(top, bottom, w)
+    return _add(kind='ref4_prop', spr=spr, anchor=anchor, a=a, b=b, dx=0, dy=0, layer='over',
+                txt=txt or 'road_sign', prop='road_sign', entrance='snap_pop')
+
+def ProhibitionStamp(anchor, a, b, r=100, txt=None):
+    spr=prohibition_sprite(r)
+    return _add(kind='ref4_stamp', spr=spr, anchor=anchor, a=a, b=b, dx=0, dy=0, layer='top',
+                txt=txt or 'prohibition', entrance='stamp', dur=0.28)
+
+def CurvedArrow(p0, p1, a, b, col=None, bulge=0.35, width=16, txt=None):
+    col=col or YEL
+    return _add(kind='ref4_curve', p0=p0, p1=p1, a=a, b=b, col=col, bulge=bulge, width=width, dur=0.45, layer='over',
+                txt=txt or 'curved_arrow', entrance='draw_or_wipe')
+
+def ExplosionGlow(anchor, a, b, r=180, txt=None):
+    spr=explosion_sprite(r)
+    return _add(kind='ref4_boom', spr=spr, anchor=anchor, a=a, b=b, dx=0, dy=0, layer='over',
+                txt=txt or 'explosion', entrance='flash_or_whip', pulse=True)
+
+def DateBanner(text, anchor, a, b, size=44, rot=-6, txt=None):
+    spr=date_banner_sprite(text, size=size, rot=rot)
+    return _add(kind='ref4_prop', spr=spr, anchor=anchor, a=a, b=b, dx=0, dy=0, layer='top',
+                txt=txt or f'date:{text}', prop='date_banner', entrance='snap_pop')
+
+def TerritoryTint(rings, a, b, faction='japan', alpha=150, dur=0.7, angle=0, txt=None):
+    col=FACTION.get(faction, FACTION['japan'])
+    return FillWipe(rings, a, b, col=col, alpha=alpha, dur=dur, angle=angle, layer='under', edge=True,
+                    txt=txt or f'tint:{faction}')
+
+def FrontLine(path, a, b, col=None, spacing=32, marker_r=10, march=True, txt=None):
+    """Dotted/marker arc along a geo path (ref4 Soviet front). path=[(lon,lat),...]"""
+    col=col or FACTION['ussr']
+    return _add(kind='ref4_front', path=path, a=a, b=b, col=col, spacing=spacing, marker_r=marker_r,
+                march=march, dur=0.8, layer='over', txt=txt or 'front_line', entrance='draw_or_wipe')
+
+def CountGrid(anchor, a, b, kind='soldier', n=40, cols=10, tone='yellow', h=56, label=None, txt=None):
+    spr=count_grid_sprite(kind, n, cols, tone, h)
+    e=_add(kind='ref4_count', spr=spr, anchor=anchor, a=a, b=b, dx=0, dy=0, layer='over', n=n,
+           txt=txt or f'count:{n}', entrance='snap_pop', stagger=0.012)
+    if label:
+        TypeLabel(label, ('on', e['txt']), a+0.25, b, size=48, col=WHITE)
+    return e
+
+def Handshake(anchor, a, b, w=160, txt=None):
+    spr=handshake_sprite(w)
+    return _add(kind='ref4_prop', spr=spr, anchor=anchor, a=a, b=b, dx=0, dy=0, layer='over',
+                txt=txt or 'handshake', prop='handshake', entrance='snap_pop')
+
+def FlashBurn(t, dur=0.55, side='left', peak=0.85):
+    """Nuclear flash / film-burn light leak (ref4 'terrifying' beat). Extends flash language."""
+    return _add(kind='ref4_burn', a=t-dur/2, b=t+dur/2, t0=t, dur=dur, side=side, peak=peak, layer='top',
+                angle=90 if side=='left' else -90)
+
+def Warship(anchor, a, b, w=240, wake=True, txt=None):
+    spr=icon_sprite('ship', w=w, style='extrude')
+    return _add(kind='ref4_ship', spr=spr, anchor=anchor, a=a, b=b, dx=0, dy=0, layer='over', wake=wake,
+                txt=txt or 'warship', entrance='snap_pop', motion_preset='sail')
+
+def FlagPin(flag, anchor, a, b, h=100, txt=None):
+    """Fluttering flag pin on map (ref4 Rising Sun / US flag)."""
+    fl=Image.open(flag).convert('RGBA') if isinstance(flag,str) else flag.convert('RGBA')
+    sc=h/fl.height; fl=fl.resize((max(1,int(fl.width*sc)), h), Image.LANCZOS)
+    # pole
+    pole_h=int(h*1.35); canvas=Image.new('RGBA',(fl.width+20, pole_h+10),(0,0,0,0))
+    d=ImageDraw.Draw(canvas); d.rectangle([8,0,14,pole_h], fill=(200,200,205,255))
+    canvas.alpha_composite(fl,(16,4))
+    canvas=_soft_shadow(canvas, ox=3, oy=4, blur=3)
+    canvas.info.update(icon_quality='premium', icon_system='hero_prop_v1', icon_container='none', motion_preset='wave_flag')
+    return _add(kind='ref4_prop', spr=canvas, anchor=anchor, a=a, b=b, dx=0, dy=0, layer='over',
+                txt=txt or 'flag_pin', prop='flag_pin', motion_preset='wave_flag', entrance='snap_pop')
+
+def ConflictSplatter(rings, a, b, col=None, alpha=120, txt=None):
+    """Darker red smoke/splatter inside a territory (ref4 Manchuria fight)."""
+    col=col or (140,20,25)
+    return _add(kind='ref4_splat', rings=rings, a=a, b=b, col=col, alpha=alpha, dur=0.6, layer='under',
+                txt=txt or 'conflict_splatter')
+
+def KineticTrail(words, anchor, a, b, size=36, col=None, txt=None):
+    """Trailing yellow caption words behind the active white caption (ref4 kinetic type)."""
+    col=col or YEL
+    return _add(kind='ref4_trail', words=list(words), anchor=anchor, a=a, b=b, size=size, col=col, layer='top',
+                txt=txt or 'kinetic_trail')
+
+# keep helpers
+def prohibition_stamp(base, t=1.0, a=0.0):
+    """Red prohibition circle stamped over a prop (overlay helper)."""
+    im=base.copy().convert('RGBA'); w,h=im.size
+    d=ImageDraw.Draw(im)
+    u=min(1.0, max(0.0, (t-a)*4.0)); sc=0.6+0.4*u
+    cx,cy=w/2,h/2; r=min(w,h)*0.42*sc
+    width=max(6,int(min(w,h)*0.08)); col=(210,32,40,int(255*min(1,u*1.4)))
+    d.ellipse([cx-r,cy-r,cx+r,cy+r], outline=col, width=width)
+    ang=math.radians(40)
+    d.line([(cx-r*0.75*math.cos(ang),cy-r*0.75*math.sin(ang)),
+            (cx+r*0.75*math.cos(ang),cy+r*0.75*math.sin(ang))], fill=col, width=width)
+    return im
+
+def count_silhouettes(kind='person', n=6, tone='red', h=100, gap=18):
+    """Repeat a silhouette n times. Prefer CountGrid for ref4 troop blocks."""
+    one=icon_sprite(kind, w=h, tone=tone, style='silhouette')
+    return [one.copy() for _ in range(n)]
+
+def ref4_kit_check(host, A_=None):
+    """REF4_KIT QC: when a ref4 technique kind is used, required fields/entrance styles must be present."""
+    A_=A if A_ is None else A_; bad=[]
+    need_entrance={'ref4_prop','ref4_count','ref4_ship','ref4_boom','ref4_stamp','ref4_curve','ref4_front','ref4_med'}
+    for e in list(host)+list(A_):
+        k=e.get('kind')
+        if k in need_entrance and not e.get('entrance') and k not in ('ref4_med',):
+            # medallions use person-like pop via env
+            if k!='ref4_med':
+                bad.append((round(e.get('a',0),2),'REF4_KIT',f'{k} missing entrance style', e.get('txt','')))
+        if k=='ref4_count' and int(e.get('n') or 0)<6:
+            bad.append((round(e.get('a',0),2),'REF4_KIT','count grid n<6 (ref uses dense rows)',e.get('txt','')))
+        if k=='ref4_curve' and e.get('bulge',0)<0.15:
+            bad.append((round(e.get('a',0),2),'REF4_KIT','curved arrow bulge too flat',e.get('txt','')))
+        if k=='ref4_front' and len(e.get('path') or [])<2:
+            bad.append((round(e.get('a',0),2),'REF4_KIT','front_line needs >=2 path points',e.get('txt','')))
+        if k=='ref4_ship' and not e.get('wake', True):
+            bad.append((round(e.get('a',0),2),'REF4_KIT','warship should keep wake=True',e.get('txt','')))
+    return bad
+
+
 # ---- per-beat fill emphasis (user t874u): the fill follows what the beat emphasises (TYPES.md "Fill emphasis")
 EMPHASIS=('flag','glow','mute','oddity')
 EMPHASIS_BY_TYPE={'people':'flag','borders':'flag','size':'glow','route':'mute','why':'oddity'}
@@ -1500,6 +1811,129 @@ def _draw(fr,v,e,t,vp):
         land=(t-e['t0']-e['dur']); bounce=1+0.06*math.sin(math.pi*land/0.2) if 0<land<0.2 else 1
         dm=((e['sc1']-e['sc0'])*30/e['dur']) if 0<u<1 else 0
         paste(fr,e['spr'],x,y,al,sc*s_*bounce*beat_gain(t),0,dsc+dm*0 + (6 if 0.1<u<0.9 else 0)); return
+
+    if k=='ref4_med' or k=='ref4_prop' or k=='ref4_count' or k=='ref4_ship' or k=='ref4_boom':
+        x,y=apos(v,e['anchor'],e.get('dx',0),e.get('dy',0))
+        s=e['spr']; dt=max(0.0,t-e['a'])
+        # entrance
+        ent=e.get('entrance','snap_pop')
+        if ent=='snap_pop':
+            u=min(1.0, dt/0.35); sc2=back_spring(u); al2=al*min(1,u*1.5)
+        elif ent=='flash_or_whip':
+            u=min(1.0, dt/0.25); sc2=0.7+0.3*ease_out(u); al2=al*ease_out(u)
+        else:
+            u=min(1.0, dt/0.4); sc2=ease_out(u); al2=al*ease_out(u)
+        dy=0; rot=0
+        if k=='ref4_ship' and e.get('wake'):
+            # wake dashes behind
+            for i in range(5):
+                ph=(dt*1.4+i*0.3)%1.0; wx=x-40-ph*90; wy=y+18+3*math.sin(dt*3+i)
+                d.ellipse([wx-5,wy-3,wx+5,wy+3], fill=(225,35,40,int(130*(1-ph)*al2)))
+            dy=2*math.sin(dt*1.3); rot=4*math.sin(dt*0.7)
+        if k=='ref4_boom' and e.get('pulse'):
+            sc2*=1.0+0.08*math.sin(dt*5)
+        if k=='ref4_count':
+            # staggered reveal by columns
+            n=e.get('n',20); stagger=e.get('stagger',0.012)
+            # draw full sprite with alpha ramp (approx staggered)
+            reveal=min(1.0, dt/(max(0.2,n*stagger)))
+            al2=al*reveal; sc2=1.0
+            # march bob
+            dy=abs(math.sin(dt*5.0))*3
+        if e.get('motion_preset')=='wave_flag':
+            rot=9*math.sin(dt*3.2); dy=2*math.sin(dt*3.2)
+        paste(fr,s,x,y+dy,al2,sc*sc2*beat_gain(t),rot,dsc); return
+    if k=='ref4_stamp':
+        x,y=apos(v,e['anchor'],e.get('dx',0),e.get('dy',0))
+        u=min(1.0, max(0.0,(t-e['a'])/e.get('dur',0.28))); sc2=0.55+0.45*back_spring(u)
+        paste(fr,e['spr'],x,y,al*min(1,u*1.6),sc*sc2, -12+8*u, dsc); return
+    if k=='ref4_curve':
+        p0=apos(v,e['p0']); p1=apos(v,e['p1']); u=ease_out((t-e['a'])/e.get('dur',0.45))
+        mx,my=(p0[0]+p1[0])/2,(p0[1]+p1[1])/2
+        # perpendicular bulge
+        dx,dy=p1[0]-p0[0],p1[1]-p0[1]; L=math.hypot(dx,dy) or 1
+        nx,ny=-dy/L, dx/L; bulge=e.get('bulge',0.35)*L
+        c1=(mx+nx*bulge, my+ny*bulge)
+        # sample bezier
+        pts=[]; N=max(8,int(40*u))
+        for i in range(N+1):
+            tt=i/max(1,N); o=1-tt
+            pts.append((o*o*p0[0]+2*o*tt*c1[0]+tt*tt*p1[0], o*o*p0[1]+2*o*tt*c1[1]+tt*tt*p1[1]))
+        if len(pts)>1:
+            c=tuple(e['col'])+(int(255*al),); _thick(d,pts,c,e.get('width',16))
+            if u>0.85:
+                ang=math.atan2(pts[-1][1]-pts[-2][1], pts[-1][0]-pts[-2][0])
+                tip=pts[-1]
+                for ds in (2.5,-2.5):
+                    _thick(d,[tip,(tip[0]+28*math.cos(ang+ds), tip[1]+28*math.sin(ang+ds))],c,e.get('width',16))
+        return
+    if k=='ref4_front':
+        P=[apos(v,('geo',lo,la)) for lo,la in e['path']]
+        if len(P)<2: return
+        # resample
+        R=[P[0]]
+        for p,q in zip(P,P[1:]):
+            L=math.hypot(q[0]-p[0],q[1]-p[1]); n=max(1,int(L/8))
+            R+=[(p[0]+(q[0]-p[0])*i/n, p[1]+(q[1]-p[1])*i/n) for i in range(1,n+1)]
+        u=ease_out((t-e['a'])/e.get('dur',0.8)); nshow=max(1,int(len(R)*u))
+        sp=e.get('spacing',32); mr=e.get('marker_r',10); col=tuple(e['col'])+(int(230*al),)
+        acc=0.0; last=R[0]; marks=[]
+        for p in R[:nshow]:
+            acc+=math.hypot(p[0]-last[0], p[1]-last[1]); last=p
+            if acc>=sp: marks.append(p); acc=0.0
+        dt=max(0,t-e['a'])
+        for i,p in enumerate(marks):
+            ph=(dt*1.2+i*0.15)%1.0 if e.get('march') else 0
+            rr=mr*(1+0.08*math.sin(ph*math.pi*2))
+            d.ellipse([p[0]-rr,p[1]-rr,p[0]+rr,p[1]+rr], fill=col)
+        return
+    if k=='ref4_burn':
+        u=(t-e['a'])/max(1e-6,e['b']-e['a'])
+        if not 0<=u<=1: return
+        pk=math.sin(math.pi*u)**1.2 * e.get('peak',0.85)
+        # asymmetric burn from side
+        side=e.get('side','left'); yy,xx=np.mgrid[0:H//8,0:W//8]*8
+        if side=='left':
+            g=np.clip(1-(xx/(W*0.55)),0,1)**0.7
+        else:
+            g=np.clip((xx-W*0.45)/(W*0.55),0,1)**0.7
+        a=(g*pk*255).astype('uint8'); m=Image.fromarray(a).resize((W,H),Image.BILINEAR)
+        # warm white + red edge
+        fr.alpha_composite(Image.merge('RGBA',(Image.new('L',(W,H),255),Image.new('L',(W,H),240),Image.new('L',(W,H),200),m)))
+        edge=Image.fromarray((np.clip(g*(1-g)*4,0,1)*pk*200).astype('uint8')).resize((W,H),Image.BILINEAR)
+        fr.alpha_composite(Image.merge('RGBA',(Image.new('L',(W,H),255),Image.new('L',(W,H),80),Image.new('L',(W,H),40),edge)))
+        return
+    if k=='ref4_splat':
+        u=ease((t-e['a'])/e.get('dur',0.6)) if e['a']>0.001 else 1.0
+        P=[_poly_pts(v,r) for r in e['rings']]; 
+        if not any(len(r)>2 for r in P): return
+        m=Image.new('L',(W,H),0); md=ImageDraw.Draw(m)
+        for r in P:
+            if len(r)>2: md.polygon(r, fill=255)
+        # noisy blotches
+        blot=Image.new('L',(W,H),0); bd=ImageDraw.Draw(blot)
+        rnd=hash(e.get('txt','')) & 0xffffffff
+        import random as _r; rng=_r.Random(rnd)
+        xs=[p[0] for r in P for p in r]; ys=[p[1] for r in P for p in r]
+        if not xs: return
+        for _ in range(18):
+            cx=rng.uniform(min(xs),max(xs)); cy=rng.uniform(min(ys),max(ys)); rr=rng.uniform(30,90)*u
+            bd.ellipse([cx-rr,cy-rr,cx+rr,cy+rr], fill=rng.randint(140,220))
+        blot=blot.filter(ImageFilter.GaussianBlur(8))
+        mm=ImageChops.multiply(m, blot)
+        fill=Image.new('RGBA',(W,H),tuple(e['col'])+(0,)); fill.putalpha(mm.point(lambda q:int(q*e['alpha']/255*al*u)))
+        fr.alpha_composite(fill); return
+    if k=='ref4_trail':
+        x,y=apos(v,e['anchor'],e.get('dx',0),e.get('dy',0))
+        words=e.get('words') or []; n=len(words)
+        if not n: return
+        dt=max(0,t-e['a']); shown=min(n, int(dt*3)+1)
+        for i,w in enumerate(words[:shown]):
+            fade=0.35+0.65*((i+1)/shown); yy=y-(shown-i)* (e.get('size',36)*0.95)
+            sp=text_sprite(w, e.get('size',36), tuple(e.get('col',YEL)))
+            paste(fr,sp,x,yy,al*fade*0.85,1.0); 
+        return
+
 def draw(fr,v,t,layer,vp=None):
     for e in A:
         if e['layer']==layer: _draw(fr,v,e,t,vp)
