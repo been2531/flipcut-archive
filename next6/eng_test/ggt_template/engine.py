@@ -269,7 +269,7 @@ def draw_el(fr,d,v,e,t):
     if k=='spr':
         x,y=AN.lead(fr,v,e,t,al,e['spr'].height*0.3) if e.get('label') else apos(v,e['anchor'],e['dx'],e['dy']); rot=0
         x,y=AN.pin_safe(x,y,e,sc)   # round 2: screen-safe pin during fast moves
-        spr=e['spr']; sem=isinstance(spr,Image.Image) and spr.info.get('icon_system')=='icon_disc-v1'
+        spr=e['spr']; sem=isinstance(spr,Image.Image) and spr.info.get('icon_system') in ('silhouette_v1','extrude_v1','hero_prop_v1')
         if sem:
             dy,r,sm,over=AN.semantic_icon_transform(e,t); y+=dy; rot=r; sc*=sm; spr=over or spr
         elif e.get('bob'): y+=6*math.sin(2*math.pi*(t-e['a'])/2.4); rot=1.5*math.sin(2*math.pi*(t-e['a'])/3.1)
@@ -411,6 +411,7 @@ def check(ignore=()):
     res+=AN.beat_sync_check(EL,word_times(),G['TOTAL'])   # t900u BEAT_SYNC
     res+=AN.icon_quality_check(EL)   # t911u ICON_QUALITY
     res+=AN.icon_motion_meaning_check(EL)  # t932u ICON_MOTION_MEANING
+    res+=AN.ref4_kit_check(EL)  # t938u REF4_KIT
     res+=AN.glide_speed_check(View,G['TOTAL'],_TH)   # unified spec SPEED: glides only
     json.dump(dict(speed=AN.SPEED_STATS,grammar=getattr(AN,'GRAM_STATS',None),follow_n=getattr(AN,'FOLLOW_N',None)),open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])),'speed_sim.json'),'w'),indent=1)
     res+=AN.camera_grammar_check(View,G['TOTAL'],EL)   # ported lessons ah/ai/ak: HOLD_ZOOM, WIDE_CLIP, GLIDE

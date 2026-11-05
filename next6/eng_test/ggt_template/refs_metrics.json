@@ -660,88 +660,33 @@
    "types": [
     "route"
    ]
-  },
-  "coggnize_japan1945": {
-   "file": "/workspace/research/ggt_refs/ref4_OwwIxhPXheI_h264.mp4",
-   "duration": 27.1,
-   "cam_moves_per_10s": 4.43,
-   "moving_frac": 0.87,
-   "zoom_pct_s_median": 3.69,
-   "pan_h_s_median": 0.079,
-   "longest_no_camera_s": 0.67,
-   "longest_no_camera_at": 13.0,
-   "longest_no_graphic_s": 0.33,
-   "longest_no_graphic_at": 24.67,
-   "entrances_per_10s": 3.32,
-   "entrance_styles": {
-    "draw_or_wipe": 1,
-    "snap_pop": 4,
-    "flash_or_whip": 4
-   },
-   "transitions": {
-    "zoom_push_in": 1,
-    "zoom_pull_out": 1,
-    "pan_follow": 7,
-    "whip_blur": 0,
-    "dive_zoom_through": 1,
-    "hard_cut": 2
-   },
-   "n_places": 10,
-   "mark_share_approx": 0.1,
-   "median_offset_ms": -10179,
-   "fast_frac": 0.735,
-   "fast_moves_per_10s": 4.06,
-   "entr_in_fast_share": 0.667,
-   "entr_in_fast_vs_chance": 0.91,
-   "settle_delay_ms": 500,
-   "pan_follow_per_min": 15.5,
-   "glide_zoom_med": 4.3,
-   "glide_pan_med": 0.085,
-   "glide_dur_med": 1.67,
-   "hold_zoom_med": 1.37,
-   "hold_ratio_p90": 1.056,
-   "hold_ratio_max": 1.061,
-   "hold_no_entrance_s": 2.83,
-   "hold_no_entrance_at": 20.5,
-   "hold_gaps": [
-    [
-     20.5,
-     3.0
-    ]
-   ],
-   "group": "ggt",
-   "types": [
-    "history",
-    "war",
-    "map"
-   ]
   }
  },
  "medians": {
   "ggt": {
-   "cam_moves_per_10s": 2.36,
-   "moving_frac": 0.846,
-   "zoom_pct_s_median": 7.41,
-   "pan_h_s_median": 0.092,
-   "longest_no_camera_s": 2.5,
-   "longest_no_graphic_s": 1.5,
-   "entrances_per_10s": 3.32,
-   "mark_share_approx": 0.21,
-   "median_offset_ms": -119.0,
-   "fast_frac": 0.724,
-   "fast_moves_per_10s": 2.83,
-   "entr_in_fast_share": 0.588,
-   "entr_in_fast_vs_chance": 0.77,
-   "settle_delay_ms": 549.0,
-   "pan_follow_per_min": 3.5,
-   "glide_zoom_med": 16.0,
-   "glide_pan_med": 0.138,
-   "glide_dur_med": 1.67,
-   "hold_zoom_med": 0.3,
-   "hold_ratio_p90": 1.056,
-   "hold_ratio_max": 1.061,
-   "hold_no_entrance_s": 2.83,
-   "n": 11
+   "cam_moves_per_10s": 2.26,
+   "moving_frac": 0.842,
+   "zoom_pct_s_median": 8.05,
+   "pan_h_s_median": 0.097,
+   "longest_no_camera_s": 2.585,
+   "longest_no_graphic_s": 1.915,
+   "entrances_per_10s": 3.165,
+   "mark_share_approx": 0.26,
+   "median_offset_ms": -69.5,
+   "fast_frac": 0.722,
+   "fast_moves_per_10s": 2.745,
+   "entr_in_fast_share": 0.557,
+   "entr_in_fast_vs_chance": 0.75,
+   "settle_delay_ms": 566.0,
+   "pan_follow_per_min": 3.25,
+   "glide_zoom_med": 16.345,
+   "glide_pan_med": 0.14,
+   "glide_dur_med": 1.585,
+   "hold_zoom_med": 0.275,
+   "hold_ratio_p90": 1.05,
+   "hold_ratio_max": 1.058,
+   "hold_no_entrance_s": 2.665,
+   "n": 10
   },
   "cog": {
    "cam_moves_per_10s": 3.055,
@@ -769,35 +714,35 @@
    "n": 2
   },
   "all": {
-   "cam_moves_per_10s": 2.81,
-   "moving_frac": 0.838,
-   "zoom_pct_s_median": 7.35,
-   "pan_h_s_median": 0.086,
-   "longest_no_camera_s": 2.17,
-   "longest_no_graphic_s": 1.5,
-   "entrances_per_10s": 2.31,
-   "mark_share_approx": 0.31,
-   "median_offset_ms": -20.0,
-   "fast_frac": 0.688,
-   "fast_moves_per_10s": 2.83,
-   "entr_in_fast_share": 0.526,
-   "entr_in_fast_vs_chance": 0.73,
-   "settle_delay_ms": 583.0,
-   "pan_follow_per_min": 4.45,
-   "glide_zoom_med": 15.15,
-   "glide_pan_med": 0.123,
-   "glide_dur_med": 1.33,
-   "hold_zoom_med": 0.4,
-   "hold_ratio_p90": 1.09,
-   "hold_ratio_max": 1.111,
-   "hold_no_entrance_s": 3.33,
-   "n": 15
+   "cam_moves_per_10s": 2.585,
+   "moving_frac": 0.833,
+   "zoom_pct_s_median": 7.365,
+   "pan_h_s_median": 0.087,
+   "longest_no_camera_s": 2.335,
+   "longest_no_graphic_s": 1.835,
+   "entrances_per_10s": 2.295,
+   "mark_share_approx": 0.32,
+   "median_offset_ms": -10.0,
+   "fast_frac": 0.676,
+   "fast_moves_per_10s": 2.745,
+   "entr_in_fast_share": 0.513,
+   "entr_in_fast_vs_chance": 0.715,
+   "settle_delay_ms": 591.0,
+   "pan_follow_per_min": 4.225,
+   "glide_zoom_med": 15.575,
+   "glide_pan_med": 0.126,
+   "glide_dur_med": 1.25,
+   "hold_zoom_med": 0.35,
+   "hold_ratio_p90": 1.093,
+   "hold_ratio_max": 1.117,
+   "hold_no_entrance_s": 3.345,
+   "n": 14
   }
  },
  "thresholds": {
-  "entrance_min_per_10s": 3.32,
-  "glide_zoom_min_pct_s": 9.6,
-  "glide_pan_min_h_s": 0.0828,
+  "entrance_min_per_10s": 3.165,
+  "glide_zoom_min_pct_s": 9.81,
+  "glide_pan_min_h_s": 0.084,
   "hold_zoom_ratio_max": 1.22,
   "hold_breath_target": 1.12,
   "glide_min_s": 0.55,
@@ -805,21 +750,21 @@
    0.75,
    1.85
   ],
-  "hold_no_entrance_max_s": 2.83,
+  "hold_no_entrance_max_s": 2.665,
   "sync_tol_ms": 80,
   "sync_share_min": 0.7,
   "snap_lead_ms": 40,
   "info": {
-   "cam_still_max_s": 2.5,
-   "gfx_still_max_s": 1.5,
-   "moving_frac_min": 0.761,
-   "zoom_all_frames_median": 7.41,
-   "pan_all_frames_median": 0.092,
-   "hold_zoom_med": 0.3,
-   "hold_ratio_p90_ref": 1.056,
-   "glide_dur_med": 1.67
+   "cam_still_max_s": 2.585,
+   "gfx_still_max_s": 1.915,
+   "moving_frac_min": 0.758,
+   "zoom_all_frames_median": 8.05,
+   "pan_all_frames_median": 0.097,
+   "hold_zoom_med": 0.275,
+   "hold_ratio_p90_ref": 1.05,
+   "glide_dur_med": 1.585
   },
-  "gfx_still_max_s": 2.83,
+  "gfx_still_max_s": 2.665,
   "spec": "/workspace/research/ggt_refs/GGT_UNIFIED_SPEC.md",
   "source": "medians of group ggt (GeoGlobeTales refs), recomputed by refmeasure.py; t901u copy-first bar; speed gate = 0.6 x median (round 2)"
  },
@@ -828,16 +773,9 @@
   "people": 3,
   "borders": 3,
   "why": 6,
-  "route": 3,
-  "history": 1,
-  "war": 1,
-  "map": 1
+  "route": 3
  },
- "types_under_2": [
-  "history",
-  "war",
-  "map"
- ],
+ "types_under_2": [],
  "medians_by_type": {
   "size": {
    "cam_moves_per_10s": 4.0,
@@ -1005,7 +943,7 @@
     0.75,
     1.85
    ],
-   "hold_no_entrance_max_s": 2.83,
+   "hold_no_entrance_max_s": 2.665,
    "sync_tol_ms": 80,
    "sync_share_min": 0.7,
    "snap_lead_ms": 40,
@@ -1019,7 +957,7 @@
     "hold_ratio_p90_ref": 1.117,
     "glide_dur_med": 0.83
    },
-   "gfx_still_max_s": 2.83,
+   "gfx_still_max_s": 2.665,
    "spec": "/workspace/research/ggt_refs/GGT_UNIFIED_SPEC.md",
    "source": "medians of the 3 refs typed size (all channels)",
    "hold_no_entrance_capped_by": "ggt"
@@ -1035,7 +973,7 @@
     0.75,
     1.85
    ],
-   "hold_no_entrance_max_s": 2.83,
+   "hold_no_entrance_max_s": 2.665,
    "sync_tol_ms": 80,
    "sync_share_min": 0.7,
    "snap_lead_ms": 40,
@@ -1049,7 +987,7 @@
     "hold_ratio_p90_ref": 1.131,
     "glide_dur_med": 0.83
    },
-   "gfx_still_max_s": 2.83,
+   "gfx_still_max_s": 2.665,
    "spec": "/workspace/research/ggt_refs/GGT_UNIFIED_SPEC.md",
    "source": "medians of the 3 refs typed people (all channels)",
    "hold_no_entrance_capped_by": "ggt"
@@ -1094,7 +1032,7 @@
     0.75,
     1.85
    ],
-   "hold_no_entrance_max_s": 2.83,
+   "hold_no_entrance_max_s": 2.665,
    "sync_tol_ms": 80,
    "sync_share_min": 0.7,
    "snap_lead_ms": 40,
@@ -1108,7 +1046,7 @@
     "hold_ratio_p90_ref": 1.116,
     "glide_dur_med": 1.42
    },
-   "gfx_still_max_s": 2.83,
+   "gfx_still_max_s": 2.665,
    "spec": "/workspace/research/ggt_refs/GGT_UNIFIED_SPEC.md",
    "source": "medians of the 6 refs typed why (all channels)",
    "hold_no_entrance_capped_by": "ggt"
@@ -1143,9 +1081,5 @@
    "source": "medians of the 3 refs typed route (all channels)"
   }
  },
- "types_under_3": [
-  "history",
-  "war",
-  "map"
- ]
+ "types_under_3": []
 }

@@ -15,10 +15,48 @@ Blocking HAND_CAM: a scene that adds camera keys itself (CAM non-empty before so
 """
 import math, json, os, sys, io, hashlib, contextlib
 STOP=set('the a an and or of to in on at for from by with as is are was were be been it its this that these those there their they he she his her we our you your not no but so than then into over under about just very more most less only also still what why how who which when where did does do have has had would could should can will one two'.split())
-CFG=dict(safe=(150,250,930,1160),pad=50,fill=0.85,ctx_k=6.0,hd_min=0.35,hd_max=70.0,hero_k=1.7,hero_settle=1.0,settle=0.05,dur_min=0.75,dur_max=1.6,
-         glide_min=0.55,glide_max=1.85,mid_dur=1.15,mid_frac=0.35,mid_zoom=0.18,hold_margin=0.45,skip_zoom=0.08,skip_pan=0.06,max_iter=12)
+CFG=dict(safe=(150,250,930,1160),pad=50,fill=0.85,ctx_k=6.0,hd_min=0.35,hd_max=70.0,hero_k=1.7,hero_settle=1.0,settle=0.50,dur_min=0.75,dur_max=1.85,
+         glide_min=0.55,glide_max=2.10,mid_dur=1.35,mid_frac=0.35,mid_zoom=0.18,hold_margin=0.45,skip_zoom=0.08,skip_pan=0.06,max_iter=12)
 SOLVABLE=('WIDE_CLIP','CUT','EDGE','UI','CAPGAP','ANCHOR','OVERLAP','SPACING','GLIDE','SPEED','HOLD_EMPTY','LDIST','LLINE','ZONES','CHURN')
 FOCUS={}   # line -> list of (anchor, km)
+
+# ---- REF4 camera behaviours (t938u) — script beats call these; no per-episode tuning ----
+# Measured on coggnize_japan1945 (h264): moving_frac=0.87, cam_moves/10s=4.43, pan_follow/min=15.5,
+# glide_dur_med=1.67, settle_delay_ms≈500, dive_zoom_through=1, zoom_push/pull present, hard_cut rare.
+CAM_REF4=dict(moving_frac_min=0.70, cam_moves_per_10s_min=3.0, pan_follow_per_min_min=8.0,
+              settle_s=0.50, glide_dur_med=1.67, dive_zoom_factor=2.4, tilt_deg=7.0,
+              react_window=0.35, pan_cap_h_s=0.35, zoom_cap_pct_s=40.0)
+
+def DiveZoom(line, anchor, km=None, factor=None):
+    """Declare a dive-into-city beat: Focus with tighter km so the planner pushes in (ref4 Nagasaki dive)."""
+    factor=factor or CAM_REF4['dive_zoom_factor']
+    # tighter focus → director keys a zoom push-in
+    Focus(line, anchor, km=(km/factor if km else None))
+    FOCUS.setdefault('_dive',[]).append(line)
+    return line
+
+def CamTilt(line, deg=None):
+    """Mark a beat for bearing tilt during its glide (ref4 tilted map rotations). Applied in build()."""
+    deg=CAM_REF4['tilt_deg'] if deg is None else deg
+    FOCUS.setdefault('_tilt',[]).append((line, deg))
+    return line
+
+def GraphicChain(steps):
+    """Declare ordered graphic entrances that must chain (each starts after previous settle_delay).
+    steps: list of element dicts or callables already added to A/EL with .get('a').
+    Adjusts 'a' so gaps ≈ CAM_REF4['settle_s'] (ref4 graphic chaining)."""
+    settle=CAM_REF4['settle_s']; prev_b=None
+    for e in steps:
+        if e is None: continue
+        if prev_b is not None:
+            # ensure entrance after settle
+            if e.get('a',0) < prev_b + settle*0.5:
+                dur=e.get('b',e['a'])-e['a']
+                e['a']=round(prev_b+settle*0.55, 3)
+                if 'b' in e: e['b']=round(e['a']+max(0.2,dur),3)
+        prev_b=e.get('b', e.get('a',0)+0.4)
+    return steps
+
 def Focus(line,anchor,km=None):
     """declare what a beat is about (an anchor + optional real-world extent in km) -- an anchor, not a camera key"""
     FOCUS.setdefault(line,[]).append((anchor,km))
@@ -329,8 +367,28 @@ class Director:
             if out and abs(out[-1][0]-k[0])<1e-3: out[-1]=k
             else: out.append(k)
         s.cam[:]=out
+
+    def _apply_tilt(s):
+        """CAM_TILT: during glides on marked lines, ease a small bearing oscillation (ref4 map rotations)."""
+        marks=FOCUS.get('_tilt') or []
+        if not marks or not s.cam: return
+        # bearing channel: if keys are (t,lo,la,hd) we append rot as 5th when present; engine ignores unknown extras safely if we keep 4-tuples
+        # Instead: nudge lon/lat perpendicular slightly mid-glide to fake a tilt feel without new camera schema.
+        K=list(s.cam)
+        for i in range(len(K)-1):
+            t0,lo0,la0,hd0=K[i][:4]; t1,lo1,la1,hd1=K[i+1][:4]
+            if t1-t0<0.55: continue
+            # mid key with slight lateral offset
+            mid=0.5*(t0+t1)
+            dlo=((lo1-lo0+180)%360)-180; dla=la1-la0
+            # perpendicular
+            nlo,nla=-dla,dlo; nL=math.hypot(nlo,nla) or 1
+            amp=hd0*0.012  # subtle
+            tg=s.cap(( (lo0+lo1)/2 + (nlo/nL)*amp, (la0+la1)/2 + (nla/nL)*amp, (hd0+hd1)/2 ))
+            K.append((mid,)+tg)
+        s.cam[:]=sorted(K, key=lambda k:k[0])
     def build(s):
-        s.cam[:]=s.keys(); s.react_entrances(); s.hold.clear()
+        s.cam[:]=s.keys(); s.react_entrances(); s._apply_tilt(); s.hold.clear()
         with contextlib.redirect_stdout(io.StringIO()): s.finalize()
     def run_check(s):
         with contextlib.redirect_stdout(io.StringIO()): r=s.check()
