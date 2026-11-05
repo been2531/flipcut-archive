@@ -1,0 +1,27 @@
+{
+ "slug": "egypt-nile-ribbon",
+ "tts_speed": 0.93,
+ "length": {
+  "min": 60,
+  "max": 80
+ },
+ "variant": {
+  "id": "C",
+  "formula": "GGT",
+  "ending": "number: 95% of people on <4% of land",
+  "series": "none",
+  "size_compare": "Nile valley+delta (33,000 km²) vs Belgium true-scale",
+  "cover": "frame 0 of video"
+ },
+ "props": [
+  "raw_pyr.jpg",
+  "raw_sun.jpg",
+  "raw_wheat.jpg",
+  "egypt_flag.png",
+  "belgium_flag.png"
+ ],
+ "type": "size",
+ "anim": {
+  "beats": 1.8
+ }
+}

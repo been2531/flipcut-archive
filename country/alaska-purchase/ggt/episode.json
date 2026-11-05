@@ -1,0 +1,111 @@
+{
+ "slug": "alaska-purchase",
+ "tts_speed": 0.95,
+ "length": {
+  "min": 60,
+  "max": 80
+ },
+ "variant": {
+  "id": "A",
+  "formula": "GGT",
+  "ending": "number: 10 BILLION+ barrels of oil (Prudhoe Bay) vs $7.2M",
+  "series": "Why Is It Like That? \u00b7 Part 1",
+  "size_compare": "none",
+  "cover": "frame 0 of video (series tag small at top, t<3.6s)"
+ },
+ "props": [
+  "raw_bag.jpg",
+  "raw_scroll.jpg",
+  "raw_icebox.jpg",
+  "raw_goldpan.jpg",
+  "raw_oil.jpg",
+  "raw_cannon.jpg"
+ ],
+ "check_ignore": [
+  [
+   "raw_bag.jpg",
+   "$7.2M"
+  ],
+  [
+   "raw_bag.jpg",
+   "2 CENTS / ACRE"
+  ],
+  [
+   "BRITAIN",
+   "uk_flag.png"
+  ],
+  [
+   "ALASKA",
+   "russia_flag.png"
+  ],
+  [
+   "BRITAIN",
+   "(NOW CANADA)"
+  ],
+  [
+   "usa_flag.png",
+   "USA"
+  ],
+  [
+   "YUKON",
+   "(CANADA)"
+  ],
+  [
+   "RUSSIA",
+   "russia_flag.png"
+  ],
+  [
+   "USA",
+   "usa_flag.png"
+  ],
+  [
+   "ALASKA",
+   "usa_flag.png"
+  ],
+  [
+   "raw_oil.jpg",
+   "10 BILLION+"
+  ],
+  [
+   "YUKON",
+   "(CANADA)"
+  ],
+  [
+   "person:alexander",
+   "person:seward"
+  ],
+  [
+   "10 BILLION+",
+   "BARRELS OF OIL"
+  ],
+  [
+   "CRIMEAN WAR",
+   "raw_cannon.jpg"
+  ],
+  [
+   "USA",
+   "BERING STRAIT"
+  ]
+ ],
+ "type": "people",
+ "anim": {
+  "beats": 1.8
+ },
+ "people": [
+  {
+   "name": "William H. Seward",
+   "file": "portraits/seward_cut.png",
+   "source": "portraits/SOURCES.json#seward"
+  },
+  {
+   "name": "Alexander II",
+   "file": "portraits/alexander2_cut.png",
+   "source": "portraits/SOURCES.json#alexander2"
+  },
+  {
+   "name": "Eduard de Stoeckl",
+   "file": "portraits/stoeckl_cut.png",
+   "source": "portraits/SOURCES.json#stoeckl"
+  }
+ ]
+}

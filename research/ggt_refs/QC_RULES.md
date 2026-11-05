@@ -1,5 +1,7 @@
 # GGT QC rules (all blocking)
 
+> Source of truth: `GGT_UNIFIED_SPEC.md` (precedence user rulings > measured refs > old analysis). Thresholds are read from `ggt_template/refs_metrics.json`, measured **separately for glides and holds**.
+
 `scenes.py check` prints one line per issue. `ggt_build.py` writes them to `ggt/check.json`.
 **Every line is blocking.** The only exception: an OVERLAP between two elements listed together in `episode.json check_ignore`.
 The licence audit runs at validate time and again inside the check stage (LICENCE lines).
@@ -11,7 +13,14 @@ This file is the single list. To add a rule: implement it in `ggt_template/anim.
 | CUT | a box touches the frame edge | < 8 px | v1 template |
 | OVERLAP | two labels/props/subtitles overlap | > 4 % of the smaller box | v1 template |
 | UI | a label/prop sits under the YouTube UI | y > 1500, or x > 990 & y > 880 | v1 template (Shorts UI) |
-| STATIC | camera still (OF: zoom≤1%/s and pan≤0.02 H/s) **or** no camera+no graphic entrance | camera > **3.33 s**, no-graphic > **2.33 s** (read from `ggt_template/refs_metrics.json`) | t899u/t901u; GGT medians longest_no_camera_s / longest_no_graphic_s (refmeasure.py). Also blocking at the refgate stage (on the built mp4): moving_frac ≥ 0.761, entrances ≥ 2.83/10 s |
+| HOLD_EMPTY | a hold (not a glide) with no real graphic entrance (scene elements + speech bubbles; scheduler BEATS excluded) | > `hold_no_entrance_max_s` per type, capped at GGT **2.665 s** (borders 2.5, route 1.5) | replaces round-1 STATIC (spec C4/C9). Video twin HOLD_EMPTY_VIDEO at refgate |
+| HOLD_ZOOM | camera scale range inside one hold | max/min > **1.22** | USER lesson ah (spec C2); video twin HOLD_ZOOM_VIDEO on hold_ratio_p90 |
+| GLIDE | a camera move shorter than the minimum (a snap) | < **0.55 s** | lesson ak / GGT glide grammar (spec C5) |
+| WIDE_CLIP | a visible geo anchor leaves the wide framing at any camera state | outside x 85–995, y 180–1360 | lesson ai (spec C7) |
+| SPEED | median glide zoom or pan speed below 0.6 × the type's ref glide median (glides only; holds are never sped up) | e.g. size ≥ 8.21 %/s zoom or ≥ 0.083 H/s pan; per type in refs_metrics.json | parent round 2 + spec C6; video twin SPEED at refgate |
+| LIVING | a still-on-screen element is frozen (mean abs diff between t0+0.45, mid, t1−0.2, drawn alone at the mid camera) | MAD < **0.05** at 270×480 | lesson al (spec L1–L6) |
+| ICON_QUALITY | a prop/badge/icon not on the premium whitelist: `cartoon:` sources, string PathProp icons, emoji, `icon_sprite` primitives, retired assets | – | t911u (spec section 6, I1–I4) |
+| *(info)* STATIC cam / moving_frac / all-frame medians | reported, never blocking (a still hold is correct) | – | USER lesson ah supersedes round-1 STATIC (spec 4a) |
 | CLUTTER | text labels on screen | > 3 | t875u |
 | NUMBERS | big numbers on screen | > 1 | t875u |
 | WORDS | words in one label | > 3 | t875u |
@@ -36,7 +45,7 @@ This file is the single list. To add a rule: implement it in `ggt_template/anim.
 | CHURN | in one beat cluster (narration line of the element's start), an exit or ticker change lands < 0.8 s from another text change (changes within 0.15 s count as one swap) | < 0.8 s | t893u |
 | META_URL | `http://` or `https://` in meta.json title / description, any localization (validate stage + check.json) | – | uploader gate 2026-11-04 (credits are URL-free; ASSET_LICENSES.json attribution) |
 | REGION_MARK | a narrated place/region (episode `places` or auto toponym geo-label) has no geo marker (Loop / CountryFill / FlagFill / OutlineDraw / FillWipe / geo Badge / Person) visible while spoken | missing | t899u ("지역 표시해주는게 없는 경우"); refs mark named places (MOTION.md) |
-| BEAT_SYNC | graphic entrance rate below the GGT median, or keyword-tied entrance sync share within ±80 ms of word onset below 0.70 | rate < **2.83 / 10 s** (refs_metrics.json; scheduler at check, video at refgate); sync share < 0.70 | t900u/t901u; GGT median entrances_per_10s = 2.5 (MOTION.md); target land 0–80 ms before the word |
+| BEAT_SYNC | graphic entrance rate below the type median, or keyword-tied entrance sync share within ±80 ms of word onset below 0.70 | rate < per-type `entrances_per_10s` median (refs_metrics.json; scheduler at check, frame-diff at refgate = BEAT_SYNC_VIDEO); sync share < 0.70 | t900u/t901u; spec 3/4 |
 
 ## Amateur-look rubric (`check.json.quality.beats`, one row per narration line, 0–5)
 - **motion_continuity**: 5 × (0.5 × share of the beat's labels that grow out of a geo point or an `on()` element + 0.5 × camera-move factor). The camera factor is 1.0 if the camera moves during the beat, else 0.6. Origin: t885u ("애니메이션에서 흘러나오지 않고 그냥 뜨는 글자").

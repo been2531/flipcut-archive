@@ -1,0 +1,60 @@
+{
+ "qa_pass": true,
+ "kind": "episode_ready",
+ "reason": "QC PASS",
+ "mp4": "/workspace/next6/eng_test/country/spain-africa-cities/spain-africa-cities.mp4",
+ "video_sha256": "c8c9f0a3b6ff5b5687a5b01cdb969d4b8efe9826acbf216e01e8f25998310a62",
+ "video_bytes": 68453186,
+ "video_mtime": 1793807883,
+ "topic_id": "spain-africa-cities",
+ "family": "ggt",
+ "input_sha256": "7eda4c20aa4b706541baaaddc888bee9daa80ef63882d9edb12072909f94fe59",
+ "checks": {
+  "exit": 0,
+  "stages": {
+   "validate": "13 lines, 12 claims, variant=B, type=why, licences ok: 13 files/5 layers/2 credits",
+   "tts": "WER max 0.09",
+   "check": "0 issue(s), 0 blocking",
+   "render": "video.mp4",
+   "mix": "I=-17.0 LUFS TP=-2.9",
+   "mux": "70.47s (range 60-80) streams=['video', 'audio']",
+   "sheet": "qc_sheet_spain-africa-cities.jpg (12 frames)",
+   "layout": "ggt/layout.json",
+   "package": "package.json",
+   "cleanup": "freed 164 MB"
+  },
+  "build_ok": true,
+  "wall_s": 230.8,
+  "peak_rss_mb": 657,
+  "hero_cover_t": 1.15,
+  "check_json": {
+   "issues": 0,
+   "blocking": []
+  },
+  "duration_s": 70.47,
+  "streams": [
+   "video",
+   "audio"
+  ],
+  "cover": "/workspace/next6/eng_test/country/spain-africa-cities/thumb/cover_spain-africa-cities.jpg",
+  "layout": {
+   "frames": 159,
+   "out_of_frame": 0,
+   "text_overlaps": 0,
+   "text_overlaps_allowed_by_check_ignore": [],
+   "last_line_end_s": 69.873,
+   "audio_s": 70.473
+  },
+  "captions_srt": "/workspace/next6/eng_test/country/upload/spain-africa-cities.en.srt"
+ },
+ "template": {
+  "commit": "5d3b7aa8adbe1500add47815ffb65a693ad7ee3a",
+  "source": "local remote-tracking origin/box/ggt-template-v2 (/workspace/flipcut-archive)",
+  "branch": "box/ggt-template-v2"
+ },
+ "template_commit": "5d3b7aa8adbe1500add47815ffb65a693ad7ee3a",
+ "render_log": "/home/box/routinizer/logs/globeflip_render/spain-africa-cities_7eda4c20aa4b_20261105_0054.log",
+ "by": "routinizer globeflip_render_watch",
+ "at": "2026-11-05T00:58:10+09:00",
+ "at_ts": 1793807890.3450315
+}

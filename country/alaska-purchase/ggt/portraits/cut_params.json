@@ -1,0 +1,65 @@
+{
+ "seward": {
+  "crop": [
+   430,
+   380,
+   960,
+   1050
+  ],
+  "head": [
+   0.56,
+   0.33,
+   0.34,
+   0.3
+  ],
+  "shoulders": [
+   0.63,
+   0.3,
+   0.5,
+   0.55
+  ],
+  "method": "grabCut head + hand silhouette body, greyscale"
+ },
+ "alexander2": {
+  "crop": [
+   60,
+   90,
+   1150,
+   950
+  ],
+  "head": [
+   0.45,
+   0.33,
+   0.21,
+   0.32
+  ],
+  "shoulders": [
+   0.64,
+   0.3,
+   0.5,
+   0.48
+  ],
+  "method": "grabCut head + hand silhouette body, greyscale"
+ },
+ "stoeckl": {
+  "crop": [
+   300,
+   300,
+   1080,
+   1050
+  ],
+  "head": [
+   0.46,
+   0.31,
+   0.24,
+   0.31
+  ],
+  "shoulders": [
+   0.61,
+   0.3,
+   0.5,
+   0.48
+  ],
+  "method": "grabCut head + hand silhouette body, greyscale"
+ }
+}

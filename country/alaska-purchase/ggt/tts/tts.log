@@ -1,0 +1,20 @@
+L01 take 0 WER 0.17 | In 1867, Russia sold all of this to America for just $7.2 million.
+L01 take 1 WER 0.17 | In 1867, Russia sold all of this to America for just $7.2 million.
+L01 take 2 WER 0.17 | In 1867, Russia sold all of this to America for just $7.2 million.
+L01 take 3 WER 0.17 | In 1867, Russia sold all of this to America for just $7.2 million.
+L01 take 4 WER 0.17 | In 1867, Russia sold all of this to America for just $7.2 million.
+L02 take 0 WER 0.00 | That's about 2 cents an acre, so why sell?
+L03 take 0 WER 0.00 | Russian explorers reached Alaska in the 1700s, and fur traders followed.
+L04 take 0 WER 0.00 | But Russia never had more than about 400 permanent settlers there,  and the capital was half a world away.
+L05 take 0 WER 0.00 | Then Russia lost the Crimean War, and it was deep in debt.
+L06 take 0 WER 0.00 | Its biggest Pacific rival, Britain, was right next door, in what is now Canada, so Russia  offered Alaska to America.
+L07 take 0 WER 0.00 | On March 30, 1867, Secretary of State William Seward signed the deal.
+L08 take 0 WER 0.00 | Critics laughed. They called it Seward's Folly and Seward's Icebox.
+L09 take 0 WER 0.00 | But in 1896, gold was found in the Yukon and Alaska became the gateway to the Klondike.
+L10 take 0 WER 0.00 | Then, in 1968, oil was found at Prudhoe Bay, North America's largest oil field.
+L11 take 0 WER 0.00 | Today, Alaska is America's biggest state, more than twice the size of Texas.
+L12 take 0 WER 0.07 | And across the Bering Strait, Russia and America are still less than four kilometres apart.
+L12 take 1 WER 0.07 | And across the Bering Strait, Russia and America are still less than 4 km apart.
+L12 take 2 WER 0.00 | And across the Bering Strait, Russia and America are still less than 4 kilometers apart.
+L13 take 0 WER 0.00 | So, was it Russia's biggest mistake, or the smartest deal it could make?
+WER: {'L01': 0.17, 'L02': 0.0, 'L03': 0.0, 'L04': 0.0, 'L05': 0.0, 'L06': 0.0, 'L07': 0.0, 'L08': 0.0, 'L09': 0.0, 'L10': 0.0, 'L11': 0.0, 'L12': 0.0, 'L13': 0.0}

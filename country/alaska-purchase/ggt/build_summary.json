@@ -1,0 +1,53 @@
+{
+ "slug": "alaska-purchase",
+ "started": "2026-11-05 11:53:14 KST",
+ "stages": {
+  "validate": {
+   "ok": true,
+   "seconds": 0.1,
+   "note": "12 lines, 14 claims, variant=A, type=people, licences ok: 20 files/0 layers/1 credits"
+  },
+  "tts": {
+   "ok": true,
+   "seconds": 0.0,
+   "note": "WER max 0.17"
+  },
+  "check": {
+   "ok": true,
+   "seconds": 7.1,
+   "note": "3 issue(s), 0 blocking"
+  },
+  "render": {
+   "ok": true,
+   "seconds": 45.4,
+   "note": "video.mp4"
+  },
+  "mix": {
+   "ok": true,
+   "seconds": 2.5,
+   "note": "I=-17.0 LUFS TP=-2.9"
+  },
+  "mux": {
+   "ok": true,
+   "seconds": 3.6,
+   "note": "77.17s (range 60-80) streams=['video', 'audio']"
+  },
+  "refgate": {
+   "ok": false,
+   "seconds": 16.4,
+   "note": "{\"cam_moves_per_10s\": 4.15, \"moving_frac\": 0.327, \"zoom_pct_s_median\": 0.59, \"pan_h_s_median\": 0.005, \"longest_no_camera_s\": 8.67, \"longest_no_graphic_s\": 3.17, \"entrances_per_10s\": 6.09, \"mark_share_approx\": 0.77, \"median_offset_ms\": 63, \"fast_frac\": 0.169, \"fast_moves_per_10s\": 2.07, \"entr_in_fast BLOCK: ['HOLD_EMPTY_VIDEO hold with no entrance 3.17s at 30.67s > 2.665s']"
+  }
+ },
+ "gpu_required": false,
+ "webgl_required": false,
+ "builder": "/workspace/next6/eng_test/ggt_template/ggt_build.py",
+ "ok": false,
+ "mp4": "/workspace/next6/eng_test/country/alaska-purchase/alaska-purchase.mp4",
+ "duration": 77.166667,
+ "hero_cover_t": 1.15,
+ "cover": null,
+ "wall_s": 75.1,
+ "peak_rss_mb": 767,
+ "log": "/workspace/next6/eng_test/country/alaska-purchase/ggt/work/build.log",
+ "finished": "2026-11-05 11:54:29 KST"
+}

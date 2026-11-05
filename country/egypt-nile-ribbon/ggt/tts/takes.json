@@ -1,0 +1,80 @@
+{
+ "L01": {
+  "hash": "36d88717b5",
+  "wer": 0.15384615384615385,
+  "heard": "Why do 95% of Egyptians live on less than 4% of the land?",
+  "take": 1
+ },
+ "L02": {
+  "hash": "9a2529a77a",
+  "wer": 0.0,
+  "heard": "Over a hundred million people live in Egypt and almost all of them squeeze  along this thin green line, the Nile.",
+  "take": 0
+ },
+ "L03": {
+  "hash": "c40604a206",
+  "wer": 0.0,
+  "heard": "Because the rest of Egypt is desert.",
+  "take": 0
+ },
+ "L04": {
+  "hash": "b0cf2b6012",
+  "wer": 0.0,
+  "heard": "Average rainfall is just 51 millimeters a year and close to zero in the south.",
+  "take": 0
+ },
+ "L05": {
+  "hash": "0097e7bcf4",
+  "wer": 0.08333333333333333,
+  "heard": "The Nile is the only big river, flowing about 1,500 km through Egypt.",
+  "take": 1
+ },
+ "L06": {
+  "hash": "d2c76e4d7e",
+  "wer": 0.0,
+  "heard": "Just north of Cairo, it splits into two branches, the Damietta and the Rosetta, forming the  delta.",
+  "take": 0
+ },
+ "L07": {
+  "hash": "e1ca875fc0",
+  "wer": 0.0,
+  "heard": "For thousands of years, farms, towns, and cities have hugged this ribbon of water.",
+  "take": 0
+ },
+ "L08": {
+  "hash": "82355a5980",
+  "wer": 0.0,
+  "heard": "Put together, the Nile Valley and the Delta cover only about 33,000 square kilometers.",
+  "take": 0
+ },
+ "L09": {
+  "hash": "ee2498e5ad",
+  "wer": 0.0,
+  "heard": "That is roughly the size of Belgium.",
+  "take": 0
+ },
+ "L10": {
+  "hash": "5d36db889d",
+  "wer": 0.0,
+  "heard": "But Egypt itself is about 1 million square kilometers.",
+  "take": 0
+ },
+ "L11": {
+  "hash": "0cd2eb755a",
+  "wer": 0.0,
+  "heard": "So, the valley is less than 4 percent of the country.",
+  "take": 0
+ },
+ "L12": {
+  "hash": "4299f5e85d",
+  "wer": 0.1111111111111111,
+  "heard": "And yet, about 95% of Egyptians live on it.",
+  "take": 0
+ },
+ "L13": {
+  "hash": "735e1afe22",
+  "wer": 0.18181818181818182,
+  "heard": "95% of the people on less than 4% of the land.",
+  "take": 0
+ }
+}
