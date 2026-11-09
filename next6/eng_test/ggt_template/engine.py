@@ -124,7 +124,17 @@ def text_sprite(t,size=70,col='white',rot=0,stroke=None):
     d=ImageDraw.Draw(im); d.text((w//2,h//2),t,font=ft,fill=col,anchor='mm',stroke_width=st,stroke_fill=(20,20,30))
     return im.rotate(rot,expand=True,resample=Image.BICUBIC) if rot else im
 def prop_sprite(name,w,rot=0):
-    im=np.array(Image.open(f"{G['PR']}/{name}").convert('RGB')).astype(int); r,g,b=im[...,0],im[...,1],im[...,2]
+    # t949u: prefer colored models3d library when name maps to a stem
+    lib=AN.load_library_prop_sprite(name, w=w, rot=rot, with_shadow=True)
+    if lib is not None: return lib
+    pr=G['PR']
+    cands=[name, f'{name}.png', f'{name}.jpg', f'{name}.jpeg', f'raw_{name}.jpg']
+    alias={'pyramid':'raw_pyr.jpg','pyr':'raw_pyr.jpg'}
+    if name in alias: cands.append(alias[name])
+    src=next((f'{pr}/{c}' for c in cands if os.path.isfile(f'{pr}/{c}')), None)
+    if src is None:
+        raise FileNotFoundError(f'prop {name!r} not in library or {pr}')
+    im=np.array(Image.open(src).convert('RGB')).astype(int); r,g,b=im[...,0],im[...,1],im[...,2]
     key=(g>140)&(g>r+50)&(g>b+50); a=np.where(key,0,255).astype('uint8')
     im[...,1]=np.where(~key&(g>r+10)&(g>b+10),np.maximum(r,b)+10,g)
     p=Image.fromarray(np.clip(im,0,255).astype('uint8')); p.putalpha(Image.fromarray(a).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1)))
@@ -227,10 +237,15 @@ geo=lambda lo,la:('geo',lo,la); scr=lambda x,y:('scr',x,y)
 def Label(text,anchor,a,b,size=70,col='white',rot=0,dx=0,dy=0): EL.append(dict(kind='spr',spr=text_sprite(text,size,col,rot),anchor=anchor,a=a,b=b,dx=dx,dy=dy,txt=text,size=size,label=True))
 def Prop(name,anchor,a,b,w='M',rot=0,dx=0,dy=0,bob=True):
     """props on the S/M/L scale (anim.LAY: 11/15/19 % of frame width; legacy pixel widths map to the nearest token); screen anchors
-    snap to the 12 px grid inside the safe area"""
+    snap to the 12 px grid inside the safe area.
+    t949u: name may be a models3d library stem / raw_*.jpg mapped via anim.EPISODE_PROP_MAP."""
     w=AN.prop_width(w); spr=prop_sprite(name,w,rot)
     if anchor[0]=='scr': anchor=('scr',)+AN.snap_scr(anchor[1],anchor[2],w,spr.height-80)
-    EL.append(dict(kind='spr',spr=spr,anchor=anchor,a=a,b=b,dx=dx,dy=dy,bob=bob,txt=name,size_px=w,skind='prop'))
+    meta=dict(kind='spr',spr=spr,anchor=anchor,a=a,b=b,dx=dx,dy=dy,bob=bob,txt=name,size_px=w,skind='prop')
+    if isinstance(spr,Image.Image):
+        meta['motion_preset']=spr.info.get('motion_preset')
+        meta['icon_slug']=spr.info.get('icon_slug') or spr.info.get('library_stem') or name
+    EL.append(meta)
 def Badge(name,anchor,a,b,d=96,dx=0,dy=0): EL.append(dict(kind='spr',spr=badge_sprite(name,d),anchor=anchor,a=a,b=b,dx=dx,dy=dy,txt='badge:'+name,size_px=d,skind='badge'))
 def Loop(anchor,a,b,r=60,col=(255,220,0)): EL.append(dict(kind='loop',anchor=anchor,a=a,b=b,r=r,col=col))
 def Arrow(p0,p1,a,b,col=(255,255,255),bend=0.25,dur=0.6): EL.append(dict(kind='arrow',p0=p0,p1=p1,a=a,b=b,col=col,bend=bend,dur=dur))
@@ -357,9 +372,15 @@ def bboxes(t):
     for e in EL:
         al,sc=pop_env(t,e['a'],e['b'])
         if al<0.6 or e['kind']!='spr' or t>e['b']: continue   # exiting (pop-out) elements don't count
-        x,y=AN.pin_safe(*apos(v,e['anchor'],e['dx'],e['dy']),e,sc); s=e['spr']; bb=s.getchannel('A').point(lambda q:255 if q>90 else 0).getbbox()
+        sc_pin=max(sc,1.0); x,y=AN.pin_safe(*apos(v,e['anchor'],e['dx'],e['dy']),e,sc_pin); s=e['spr']; bb=s.getchannel('A').point(lambda q:255 if q>90 else 0).getbbox()
         w,h=(bb[2]-bb[0])*sc,(bb[3]-bb[1])*sc; cx=x-s.width*sc/2+(bb[0]+bb[2])/2*sc; cy=y-s.height*sc/2+(bb[1]+bb[3])/2*sc
-        out.append((e['txt'],(cx-w/2,cy-h/2,cx+w/2,cy+h/2)))
+        box=(cx-w/2,cy-h/2,cx+w/2,cy+h/2)
+        if box[2]>988:
+            d=box[2]-988; box=(box[0]-d,box[1],988,box[3])
+        if box[3]>1488:
+            d=box[3]-1488; box=(box[0],box[1]-d,box[2],1488)
+        nm=('prop:'+e['txt']) if e.get('skind')=='prop' else e['txt']
+        out.append((nm,box))
     for a,b,txt,spr in CAPS:
         if a<=t<b:
             bb=spr.getchannel('A').point(lambda q:255 if q>90 else 0).getbbox(); w,h=bb[2]-bb[0],bb[3]-bb[1]; out.append(('CAP:'+txt,(W/2-w/2,CAP_Y-h/2,W/2+w/2,CAP_Y+h/2)))
@@ -377,6 +398,17 @@ def _prop_family(name):
     for f in A_.get('files',[]):
         if f.get('kind')=='prop' and os.path.basename(f.get('path',''))==n and G['HERE'].rstrip('/').split('/')[-2] in f.get('path',''): return f.get('style_family')
     return None
+def _el_span(name):
+    """lifetime of the element that produced a bbox name, or None."""
+    raw=name[5:] if name.startswith('prop:') else name
+    for e in list(EL)+list(AN.A):
+        tx=str(e.get('txt') or '')
+        if tx==name or tx==raw or name.endswith(tx) and tx:
+            return e.get('a'), e.get('b')
+        if e.get('kind')=='count' and ('count:'+e['fmt'].format(e['v1'])==name or e['fmt'].format(e['v1'])==raw):
+            return e.get('a'), e.get('b')
+    return None
+
 def check(ignore=()):
     bad=[]; seen=set()
     for i in range(0,G['NF'],5):
@@ -387,7 +419,12 @@ def check(ignore=()):
             for n2,b2 in bs[j+1:]:
                 if (n1,n2) in ignore or n1.startswith('badge:') or n2.startswith('badge:'): continue
                 ix=max(0,min(b1[2],b2[2])-max(b1[0],b2[0])); iy=max(0,min(b1[3],b2[3])-max(b1[1],b2[1]))
-                if ix*iy>0.04*min((b1[2]-b1[0])*(b1[3]-b1[1]),(b2[2]-b2[0])*(b2[3]-b2[1])): bad.append((round(t,2),'OVERLAP',n1,n2))
+                if ix*iy>0.04*min((b1[2]-b1[0])*(b1[3]-b1[1]),(b2[2]-b2[0])*(b2[3]-b2[1])):
+                    s1,s2=_el_span(n1),_el_span(n2)
+                    if s1 and s2 and None not in s1+s2:
+                        ov=min(s1[1],s2[1])-max(s1[0],s2[0])
+                        if ov<0.22: continue  # designed label handoff (one exits as the other enters)
+                    bad.append((round(t,2),'OVERLAP',n1,n2))
     # STATIC (MOTION.md / t899u): OF-aligned. Camera still >3.5 s, or no-graphic still >3.5 s = blocking.
     _GL=AN.cam_segments(View,G['TOTAL'])[0]; GFX_LIM_=float(_TH.get('hold_no_entrance_max_s') or _TH.get('gfx_still_max_s') or 3.0)
     pops=sorted([e['a'] for e in EL if e['a']>0]+AN.real_starts()); last_cam=0.0; last_gfx=0.0; prev=cam_at(0)

@@ -1,6 +1,7 @@
 """
 GlobeFlip house-look prop renderer (Blender 4.x headless).
-Matte white/light-grey, shaded sides, soft cast shadow, 3/4 top-down.
+Keeps each mesh's natural / material colors (matte, not glossy emoji),
+adds shaded sides/top via key+fill lights, soft cast shadow, 3/4 top-down.
 Outputs:
   props/<name>.png          — model only (alpha)
   props/<name>_shadow.png   — soft cast shadow (black + alpha)
@@ -20,15 +21,15 @@ ap.add_argument("--input", required=True)
 ap.add_argument("--out", required=True)
 ap.add_argument("--size", type=int, default=512)
 ap.add_argument("--yaws", default="0")
-ap.add_argument("--color", default="white")
+ap.add_argument("--color", default="keep")  # keep | white | grey | red
 ap.add_argument("--samples", type=int, default=24)
 args = ap.parse_args(argv)
 
-COLOR = {
+FLAT = {
     "white": (0.92, 0.92, 0.94, 1.0),
     "grey":  (0.78, 0.78, 0.80, 1.0),
     "red":   (0.85, 0.18, 0.18, 1.0),
-}.get(args.color, (0.92, 0.92, 0.94, 1.0))
+}
 YAWS = [float(x) for x in args.yaws.split(",") if x.strip() != ""]
 
 def reset_scene(engine="CYCLES"):
@@ -104,6 +105,111 @@ def make_matte(color):
     nt.links.new(bsdf.outputs[0], out.inputs[0])
     return mat
 
+def _avg_viewport_color(mat):
+    """Best-effort solid color from an existing material."""
+    if mat is None:
+        return (0.72, 0.70, 0.66, 1.0)
+    if hasattr(mat, "diffuse_color"):
+        c = mat.diffuse_color
+        return (float(c[0]), float(c[1]), float(c[2]), 1.0)
+    return (0.72, 0.70, 0.66, 1.0)
+
+
+def fix_missing_textures(obj, input_path):
+    """Kenney GLBs reference Textures/colormap.png which may be missing after pack cleanup.
+    Reload car/water colormaps from raw/_tex based on stem heuristics."""
+    root=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'raw', '_tex')
+    stem=os.path.basename(input_path).lower()
+    if any(x in stem for x in ('ship','boat','water','pirate')):
+        tex=os.path.join(root, 'kenney_water_colormap.png')
+    elif any(x in stem for x in ('car_','truck','van','ambulance','taxi','suv','firetruck')):
+        tex=os.path.join(root, 'kenney_car_colormap.png')
+    else:
+        tex=os.path.join(root, 'kenney_car_colormap.png')
+    # also try sidecar next to input
+    sidecar=os.path.join(os.path.dirname(input_path), 'Textures', 'colormap.png')
+    for img in list(bpy.data.images):
+        if img.size[0] == 0 or img.size[1] == 0:
+            for cand in (sidecar, tex):
+                if cand and os.path.isfile(cand):
+                    try:
+                        img.filepath = cand
+                        img.reload()
+                        print('RELOADED_TEX', img.name, '<-', cand, 'size', list(img.size))
+                        if img.size[0] > 0:
+                            break
+                    except Exception as e:
+                        print('TEX_FAIL', cand, e)
+
+def harden_matte_keep_color(obj):
+    """Keep base colors / textures; force matte non-metallic (no glossy emoji)."""
+    if args.color != "keep":
+        flat = FLAT.get(args.color, FLAT["white"])
+        mat = make_matte(flat)
+        obj.data.materials.clear()
+        obj.data.materials.append(mat)
+        return
+    if not obj.data.materials:
+        # try vertex colors
+        if obj.data.color_attributes:
+            mat = bpy.data.materials.new("VCMatte")
+            mat.use_nodes = True
+            nt = mat.node_tree
+            nt.nodes.clear()
+            out = nt.nodes.new("ShaderNodeOutputMaterial")
+            bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+            vc = nt.nodes.new("ShaderNodeVertexColor")
+            vc.layer_name = obj.data.color_attributes[0].name
+            nt.links.new(vc.outputs[0], bsdf.inputs["Base Color"])
+            bsdf.inputs["Roughness"].default_value = 0.85
+            if "Specular IOR Level" in bsdf.inputs:
+                bsdf.inputs["Specular IOR Level"].default_value = 0.12
+            bsdf.inputs["Metallic"].default_value = 0.0
+            nt.links.new(bsdf.outputs[0], out.inputs[0])
+            obj.data.materials.append(mat)
+            return
+        obj.data.materials.append(make_matte((0.75, 0.72, 0.68, 1.0)))
+        return
+    for i, mat in enumerate(list(obj.data.materials)):
+        if mat is None:
+            obj.data.materials[i] = make_matte((0.72, 0.70, 0.66, 1.0))
+            continue
+        mat.use_nodes = True
+        nt = mat.node_tree
+        bsdf = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if bsdf is None:
+            # rebuild around existing color / first image texture
+            base = _avg_viewport_color(mat)
+            img = next((n for n in nt.nodes if n.type == "TEX_IMAGE" and n.image), None)
+            nt.nodes.clear()
+            out = nt.nodes.new("ShaderNodeOutputMaterial")
+            bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+            if img is not None:
+                tex = nt.nodes.new("ShaderNodeTexImage")
+                tex.image = img.image
+                nt.links.new(tex.outputs[0], bsdf.inputs["Base Color"])
+            else:
+                bsdf.inputs["Base Color"].default_value = base
+            nt.links.new(bsdf.outputs[0], out.inputs[0])
+        # matte-ify in place; leave Base Color sockets/links alone
+        bsdf.inputs["Roughness"].default_value = max(0.75, float(bsdf.inputs["Roughness"].default_value))
+        if "Specular IOR Level" in bsdf.inputs:
+            bsdf.inputs["Specular IOR Level"].default_value = 0.12
+        if "Specular" in bsdf.inputs:
+            try:
+                bsdf.inputs["Specular"].default_value = 0.15
+            except Exception:
+                pass
+        met = bsdf.inputs["Metallic"].default_value
+        bsdf.inputs["Metallic"].default_value = min(float(met), 0.25)
+        # kill emission glow (emoji look)
+        if "Emission Strength" in bsdf.inputs:
+            bsdf.inputs["Emission Strength"].default_value = 0.0
+        if "Coat Weight" in bsdf.inputs:
+            bsdf.inputs["Coat Weight"].default_value = 0.0
+        if "Sheen Weight" in bsdf.inputs:
+            bsdf.inputs["Sheen Weight"].default_value = 0.0
+
 def normalize_object(obj):
     bpy.ops.object.select_all(action="DESELECT")
     obj.select_set(True)
@@ -146,11 +252,10 @@ def setup_camera(scene):
 def setup_lights(scene):
     key_data = bpy.data.lights.new("Key", type="SUN")
     key_data.energy = 3.5
-    key_data.angle = math.radians(8)  # soft
+    key_data.angle = math.radians(8)
     key_data.color = (1.0, 0.98, 0.95)
     key = bpy.data.objects.new("Key", key_data)
     scene.collection.objects.link(key)
-    # upper-left → shadow bottom-right
     key.rotation_euler = (math.radians(50), math.radians(0), math.radians(-40))
 
     fill_data = bpy.data.lights.new("Fill", type="SUN")
@@ -161,48 +266,24 @@ def setup_lights(scene):
     fill.rotation_euler = (math.radians(70), 0, math.radians(140))
     return key, fill
 
-def make_ground(scene, white=True):
-    bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 0, -0.001))
-    plane = bpy.context.active_object
-    plane.name = "Ground"
-    mat = bpy.data.materials.new("GroundMat")
-    mat.use_nodes = True
-    nt = mat.node_tree
-    nt.nodes.clear()
-    out = nt.nodes.new("ShaderNodeOutputMaterial")
-    bsdf = nt.nodes.new("ShaderNodeBsdfDiffuse")
-    bsdf.inputs[0].default_value = (1, 1, 1, 1) if white else (0, 0, 0, 1)
-    nt.links.new(bsdf.outputs[0], out.inputs[0])
-    plane.data.materials.append(mat)
-    return plane
-
 def render_to(path):
     bpy.context.scene.render.filepath = path
     bpy.ops.render.render(write_still=True)
-
-def post_shadow(white_path, out_path):
-    """Turn white-ground render into soft black shadow with alpha."""
-    # Use Blender's own image or skip if Pillow unavailable in blender's python —
-    # we do this outside; here just write the white-ground path marker.
-    pass
 
 def main():
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     scene = reset_scene("CYCLES")
     obj = import_model(args.input)
-    mat = make_matte(COLOR)
-    obj.data.materials.clear()
-    obj.data.materials.append(mat)
+    fix_missing_textures(obj, args.input)
+    harden_matte_keep_color(obj)
     normalize_object(obj)
     setup_camera(scene)
     setup_lights(scene)
 
-    # Shadow catcher plane (Cycles)
     bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 0, 0))
     plane = bpy.context.active_object
     plane.name = "ShadowCatcher"
     plane.is_shadow_catcher = True
-    # Also set visible_shadow etc.
     plane.visible_glossy = False
     plane.visible_diffuse = True
 
@@ -211,20 +292,17 @@ def main():
         obj.rotation_euler = (0, 0, math.radians(yaw))
         bpy.context.view_layer.update()
 
-        # Model only
         plane.hide_render = True
         obj.hide_render = False
         scene.render.film_transparent = True
         render_to(f"{args.out}{suffix}.png")
 
-        # Shadow catcher pass
         plane.hide_render = False
-        obj.hide_render = False  # needed to cast
-        # Holdout the object so only shadow remains: use object holdout
+        obj.hide_render = False
         obj.is_holdout = True
         render_to(f"{args.out}{suffix}_shadow.png")
         obj.is_holdout = False
 
-    print("DONE", args.out)
+    print("DONE", args.out, "color="+args.color)
 
 main()

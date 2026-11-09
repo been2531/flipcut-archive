@@ -296,17 +296,7 @@ class Director:
             k=(t,lo,la,hd)
             if out and abs(out[-1][0]-k[0])<1e-4: out[-1]=k
             else: out.append(k)
-        # t916u: stretch any moving segment shorter than glide_min (ease shoulders / follow micro-steps)
-        i=0
-        while i<len(out)-1:
-            a,b=out[i],out[i+1]
-            if tuple(a[1:])!=tuple(b[1:]) and 0<b[0]-a[0]<CFG['glide_min']-1e-6:
-                need=CFG['glide_min']-(b[0]-a[0]); out[i+1]=(b[0]+need,)+tuple(b[1:])
-                for j in range(i+2,len(out)):
-                    if out[j][0]<out[i+1][0]+1e-6: out[j]=(out[i+1][0]+0.01*(j-i),)+tuple(out[j][1:])
-                    else: break
-            i+=1
-        out.sort(key=lambda k:k[0]); return out
+        return s._stretch_glides(out)
     def pick_word(s,lo,hi,mid):
         cand=[(t,w) for t,w in s.words if lo<=t<=hi]
         if not cand: return None
@@ -315,6 +305,37 @@ class Director:
             return (0 if noun else 1, abs(t-mid))
         return min(cand,key=score)[0]-0.05
     # ---- build + resolve
+
+    def _stretch_glides(s, keys=None):
+        """t950u: every moving keyframe gap >= glide_min+0.25 so MEASURED glide (ease shoulders) stays >= 0.55 s.
+        Call after keys(), react_entrances(), and _apply_tilt() — those can reintroduce short moves."""
+        out=list(keys if keys is not None else s.cam)
+        min_key=CFG['glide_min']+0.65  # 1.20 s keys → measured >= 0.55 s (ease shoulders eat ~half)
+        i=0
+        while i<len(out)-1:
+            a,b=out[i],out[i+1]
+            if tuple(a[1:])!=tuple(b[1:]) and 0<b[0]-a[0]<min_key-1e-6:
+                need=min_key-(b[0]-a[0]); out[i+1]=(round(b[0]+need,3),)+tuple(b[1:])
+                for j in range(i+2,len(out)):
+                    if out[j][0]<out[i+1][0]+1e-6: out[j]=(round(out[i+1][0]+0.01*(j-i),3),)+tuple(out[j][1:])
+                    else: break
+            i+=1
+        out.sort(key=lambda k:k[0])
+        # collapse near-duplicate times after cascading pushes
+        cleaned=[]
+        for k in out:
+            if cleaned and abs(cleaned[-1][0]-k[0])<1e-3: cleaned[-1]=k
+            else: cleaned.append(k)
+        if keys is None: s.cam[:]=cleaned
+        # Flatten leftover sub-0.35 s moves (too short to measure as a legal glide).
+        flat=[]
+        for k in (cleaned if keys is None else cleaned):
+            if flat and tuple(flat[-1][1:])!=tuple(k[1:]) and 0<k[0]-flat[-1][0]<0.35:
+                flat.append((k[0],)+tuple(flat[-1][1:]))
+            else:
+                flat.append(k)
+        if keys is None: s.cam[:]=flat
+        return flat if keys is None else cleaned
 
     def react_entrances(s):
         """CAM_REACT: after each graphic entrance, ease a small pan/bearing nudge toward it (no zoom), within 0.35 s.
@@ -377,7 +398,8 @@ class Director:
         K=list(s.cam)
         for i in range(len(K)-1):
             t0,lo0,la0,hd0=K[i][:4]; t1,lo1,la1,hd1=K[i+1][:4]
-            if t1-t0<0.55: continue
+            # A mid-key splits one glide into two. Only add it when each half can stay >= min_key (0.80 s).
+            if t1-t0 < 2*(CFG['glide_min']+0.65): continue
             # mid key with slight lateral offset
             mid=0.5*(t0+t1)
             dlo=((lo1-lo0+180)%360)-180; dla=la1-la0
@@ -388,7 +410,7 @@ class Director:
             K.append((mid,)+tg)
         s.cam[:]=sorted(K, key=lambda k:k[0])
     def build(s):
-        s.cam[:]=s.keys(); s.react_entrances(); s._apply_tilt(); s.hold.clear()
+        s.cam[:]=s.keys(); s.react_entrances(); s._apply_tilt(); s._stretch_glides(); s.hold.clear()
         with contextlib.redirect_stdout(io.StringIO()): s.finalize()
     def run_check(s):
         with contextlib.redirect_stdout(io.StringIO()): r=s.check()
@@ -471,7 +493,7 @@ class Director:
                 except Exception: B={}
             eg=[x for x in (s.elem(str(b[2]),t),s.elem(str(b[3]),t))]
             geo_=[bool(x is not None and s.pts(x)) for x in eg]
-            if kind=='OVERLAP' and B and geo_[0]!=geo_[1] and s.nudge.get(('pan',id(m)),0)<4:   # geo content vs a screen-fixed prop: pan the map away
+            if kind=='OVERLAP' and B and geo_[0]!=geo_[1] and s.nudge.get(('pan',id(m)),0)<8:   # geo content vs a screen-fixed prop: pan the map away
                 gname,sname=(b[2],b[3]) if geo_[0] else (b[3],b[2]); g,f=B.get(str(gname)),B.get(str(sname))
                 if g and f:
                     vx=(g[0]+g[2]-f[0]-f[2])/2; vy=(g[1]+g[3]-f[1]-f[3])/2; L_=math.hypot(vx,vy) or 1
@@ -483,12 +505,12 @@ class Director:
                     m['target']=(tg[0]+dl,tg[1]+da,tg[2]); s.nudge[('pan',id(m))]=s.nudge.get(('pan',id(m)),0)+1; return
             for nm2,other in ((b[2],b[3]),(b[3],b[2])):
                 e=s.label(str(nm2),t)
-                if e is None or abs(e.get('_ndx',0))+abs(e.get('_ndy',0))>=24: continue
+                if e is None or abs(e.get('_ndx',0))+abs(e.get('_ndy',0))>=40: continue
                 b1,b2=B.get(str(nm2)),B.get(str(other))
                 if b1 and b2:   # push away from the other box along the axis of least overlap (+12 px), net <= 44 px
                     ox=min(b1[2],b2[2])-max(b1[0],b2[0]); oy=min(b1[3],b2[3])-max(b1[1],b2[1])
-                    if ox<oy: d=(ox+12)*(1 if (b1[0]+b1[2])>(b2[0]+b2[2]) else -1); d=max(-24,min(24,d)); e['dx']=e.get('dx',0)+d; e['_ndx']=e.get('_ndx',0)+d
-                    else: d=(oy+12)*(1 if (b1[1]+b1[3])>(b2[1]+b2[3]) else -1); d=max(-24,min(24,d)); e['dy']=e.get('dy',0)+d; e['_ndy']=e.get('_ndy',0)+d
+                    if ox<oy: d=(ox+12)*(1 if (b1[0]+b1[2])>(b2[0]+b2[2]) else -1); d=max(-40,min(40,d)); e['dx']=e.get('dx',0)+d; e['_ndx']=e.get('_ndx',0)+d
+                    else: d=(oy+12)*(1 if (b1[1]+b1[3])>(b2[1]+b2[3]) else -1); d=max(-40,min(40,d)); e['dy']=e.get('dy',0)+d; e['_ndy']=e.get('_ndy',0)+d
                 else:
                     e['dy']=e.get('dy',0)-20; e['_ndy']=e.get('_ndy',0)-20
                 e['_nudged']=e.get('_nudged',0)+1; done=True; break

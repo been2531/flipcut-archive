@@ -32,7 +32,7 @@ G['LAYERS']=[build_layer(n,F,G['WK']) for n in ('ggt_bm_egypt','egy9_s2','nile11
 hb=end('L02')+0.1; HA=0.75   # (camera removed: director t916u)
 Label('NILE',geo(31.2,29.8),HA,hb,120,YEL,dx=190,dy=-60)   # t892u: sits right against the river (no leader line)
 Label('EGYPT',geo(28.0,26.0),HA,min(hb,wi('L02','squeeze')-0.15),70); Badge('egypt_flag.png',geo(28.0,26.0),HA,min(hb,wi('L02','squeeze')-0.15),dy=-95)  # t899u: clear before WHY HERE? (ZONES)
-Prop('raw_pyr.jpg',scr(300,1200),HA+0.1,hb,360)
+Prop('pyramid',scr(300,1200),HA+0.1,hb,360)
 Loop(geo(31.24,30.04),wi('L01','egyptians')-0.05,hb,60)   # round 2: stage on 'Egyptians' -- where they live (GGT staged reveal)
 Arrow(geo(32.9,24.3),geo(31.0,27.6),wi('L01','four')-0.05,hb,col=(255,224,40),bend=0.06,dur=0.5)   # round 2: stage on 'four percent' -- the river ribbon
 CountUp(0,95,'{:.0f}% OF PEOPLE?',on('NILE',HA),max(HA+0.05,wi('L01','ninety')-0.1),wi('L02','hundred')-0.35,dur=0.8,size=62,col=YEL); AN.A[-1]['dy']=-100   # t892u: stacked on the NILE label
@@ -53,7 +53,7 @@ Label('SOUTH: ~0',geo(28.3,23.9),wi('L04','zero')-0.15,e4,58,(160,220,255))   # 
 # (camera keys removed -- ggt_template/director.py derives the camera, t916u)
 a5=beg('L05')+0.6; e5=end('L05')+0.1
 NP=[(31.35,22.0),(31.9,22.4),(32.4,22.9),(32.88,23.6),(32.9,24.1),(32.88,24.6),(32.75,25.2),(32.62,25.68),(32.4,26.0),(32.2,26.15),(31.9,26.45),(31.7,26.7),(31.4,27.05),(31.2,27.4),(30.95,27.8),(30.85,28.15),(30.75,28.6),(30.95,29.1),(31.15,29.5),(31.24,30.05),(31.2,30.5),(31.0,31.0),(30.8,31.3),(30.4,31.45)]
-PathProp(prop_sprite('raw_ship.jpg',150),[(lo,la) for lo,la in NP],a5,e5,heading=True,txt='path:raw_ship.jpg',td=wi('L05','kilometers')+0.4-a5,col=YEL,trail='solid',size=104,width=4,
+PathProp(AN.library_sprite('ship', w=150, with_shadow=True),[(lo,la) for lo,la in NP],a5,e5,heading=True,txt='path:ship_large.png',td=wi('L05','kilometers')+0.4-a5,col=YEL,trail='solid',size=104,width=4,
          counter=dict(v0=0,v1=1500,fmt='~{:,.0f} KM',anchor=geo(31.24,28.3),size=72,col=YEL,step=10))   # t885u: on the river, opposite the NILE label
 AN.A[-1]['counter']['dx']=230
 Label('NILE',geo(31.24,28.3),wi('L05','river')-0.05,e5,70,dx=-135)   # round 2: on 'river'
@@ -65,14 +65,14 @@ a6=beg('L06')+0.8; e6=end('L06')+0.1
 Loop(geo(31.24,30.04),a6,e6,54)   # t899u region mark (Cairo)
 Label('CAIRO',geo(31.24,30.04),a6,wi('L06','rosetta')-0.2,62,dx=-150)   # t916u: exit before mouths
 Loop(geo(30.45,31.33),wi('L06','rosetta')-0.1,e6,48)
-Label('ROSETTA',geo(30.45,31.33),wi('L06','rosetta')-0.1,wi('L06','delta')-0.15,50,dx=55,dy=-45)
+Label('ROSETTA',geo(30.45,31.33),wi('L06','rosetta')-0.1,wi('L06','delta')-0.40,50,dx=55,dy=-45)
 Loop(geo(31.80,31.33),wi('L06','damietta')-0.1,e6,48)
-Label('DAMIETTA',geo(31.80,31.33),wi('L06','damietta')-0.1,wi('L06','delta')-0.15,50,dx=-55,dy=-45)
+Label('DAMIETTA',geo(31.80,31.33),wi('L06','damietta')-0.1,wi('L06','delta')-0.40,50,dx=-55,dy=-45)
 Label('DELTA',geo(31.05,30.85),wi('L06','delta')-0.1,e6,96,YEL)
 # ---- L07 ribbon of farms (valley close)
 # (camera keys removed -- ggt_template/director.py derives the camera, t916u)
 a7=beg('L07')+0.7; e7=end('L07')+0.1
-Prop('raw_wheat.jpg',scr(800,1164),wi('L07','farms')-0.1,e7,300)
+Prop('wheat',scr(800,1164),wi('L07','farms')-0.1,e7,300)
 Label('FARMS',geo(30.85,28.4),wi('L07','farms')-0.05,e7,56,dx=-140); Label('TOWNS',geo(30.85,27.9),wi('L07','towns')-0.05,e7,56,dx=-140)
 Label('CITIES',geo(30.85,27.4),wi('L07','cities')-0.05,e7,56,dx=-140)
 # ---- L08-L09 33,000 km2 ~ Belgium
@@ -102,7 +102,7 @@ Loop(geo(31.1,29.6),wi('L12','ninety')-0.05,e12,150)   # t892u: the ring is the 
 # (camera keys removed -- ggt_template/director.py derives the camera, t916u)
 a13=beg('L13')+0.3; Z=TOTAL+1
 Label('EGYPT',geo(28.0,26.0),a13,Z,70); Badge('egypt_flag.png',geo(28.0,26.0),a13,Z,dy=-95)
-Prop('raw_pyr.jpg',scr(300,1200),a13+0.1,Z,360)
+Prop('pyramid',scr(300,1200),a13+0.1,Z,360)
 Label('95% OF PEOPLE',geo(31.2,29.8),wi('L13','ninety')-0.05,Z,70,YEL,dx=110,dy=-80)
 Label('< 4% OF LAND',geo(31.2,29.8),wi('L13','less')-0.1,Z,70,(150,255,140),dx=110,dy=-80)   # replaces 95% in place (1 big number)
 build_caps({'fifty one millimeters':['51','mm'],'fifteen hundred kilometers':['1,500','km'],'thirty three thousand square kilometers.':['33,000','km².'],'one million square kilometers.':['1','million','km².'],'four percent':['4%'],'ninety five percent':['95%']})

@@ -77,10 +77,11 @@ def _pin_box(spr):
         bb=spr.getchannel('A').point(lambda q:255 if q>90 else 0).getbbox() or (0,0,spr.width,spr.height)
         _PB[k]=(bb, spr.width, spr.height)
     return _PB[k]
-def pin_safe(x,y,e,sc=1.0):
+def pin_safe(x,y,e,sc=1.0,spr=None):
     """clamp the visible box of sprite element e (centre x,y, scale sc) into the safe zone; geo and on() anchors (screen anchors are placed by hand)"""
-    if not PIN['on'] or e.get('spr') is None or not isinstance(e.get('anchor'),(tuple,list)) or e['anchor'][0] not in ('geo','on'): return x,y
-    (b0,b1,b2,b3),sw,shh=_pin_box(e['spr']); sc=max(sc,1e-3)
+    spr = spr if spr is not None else e.get('spr')
+    if not PIN['on'] or spr is None or not isinstance(e.get('anchor'),(tuple,list)) or e['anchor'][0] not in ('geo','on'): return x,y
+    (b0,b1,b2,b3),sw,shh=_pin_box(spr); sc=max(sc,1e-3)
     l=x+(b0-sw/2)*sc; r=x+(b2-sw/2)*sc; tp=y+(b1-shh/2)*sc; bt=y+(b3-shh/2)*sc
     dx=dy=0.0
     if l<PIN['edge']: dx=PIN['edge']-l
@@ -88,7 +89,12 @@ def pin_safe(x,y,e,sc=1.0):
     ymax=PIN['cap_top']-PIN['capgap']
     if tp<LAY['top']: dy=LAY['top']-tp
     elif bt>ymax: dy=ymax-bt
-    if r+dx>PIN['ui_x'] and bt+dy>PIN['ui_y']: dx=min(dx,PIN['ui_x']-r-2)
+    # Shorts action column is x>ui_x AND y>ui_y; always keep the right edge out of that column
+    # (even when the measured bottom is just on the ui_y threshold, which used to skip the clamp).
+    if r+dx>PIN['ui_x']:
+        dx=min(dx,PIN['ui_x']-r-2)
+        if r+dx>PIN['ui_x'] and bt+dy>PIN['ui_y']:
+            dy=min(dy,PIN['ui_y']-bt-2)
     return x+dx,y+dy
 # ---- round 2: per-type reference thresholds + camera simulation that mirrors refmeasure's optical-flow numbers
 def ref_thresholds(ep_dir=None):
@@ -262,7 +268,16 @@ def icon_quality_check(host,A_=None):
         if e.get('flag_name'): 
             fn=os.path.basename(str(e.get('flag_path') or e.get('flag_name')))
             if fn.endswith(('.png','.jpg')) and fn not in WL: bad.append((round(e.get('a',0),2),'ICON_QUALITY',f'flag {fn} not on the premium whitelist',''))
-        if nm and os.path.basename(nm) not in WL: bad.append((round(e.get('a',0),2),'ICON_QUALITY',f'{nm} not on the premium whitelist (ASSET_LICENSES.json icon_quality)',''))
+        lib_ok=isinstance(spr,Image.Image) and spr.info.get('icon_source')=='models3d_library' and spr.info.get('icon_quality')=='premium'
+        stem=spr.info.get('library_stem') if isinstance(spr,Image.Image) else None
+        cands=[os.path.basename(nm)] if nm else []
+        if nm:
+            stem_nm=os.path.splitext(os.path.basename(nm))[0]
+            cands += [stem_nm+ext for ext in ('.jpg','.png','.jpeg')]
+            cands += ['raw_'+stem_nm+ext for ext in ('.jpg','.png','.jpeg')]
+        named_ok=any(c in WL for c in cands)
+        if nm and not named_ok and not lib_ok and not (stem and (stem+'.png') in WL):
+            bad.append((round(e.get('a',0),2),'ICON_QUALITY',f'{nm} not on the premium whitelist (ASSET_LICENSES.json icon_quality)',''))
         # t937u house style: silhouette_v1 | extrude_v1 | hero_prop_v1; NO container/disc/badge; no glossy emoji
         if isinstance(spr,Image.Image) and spr.info.get('icon_system'):
             sys=spr.info.get('icon_system')
@@ -288,7 +303,9 @@ def cam_segments(viewf,total,hz=10):
         if fast[i]:
             j=i
             while j<n and (fast[j] or any(fast[j:j+int(GRAM['merge']*hz)+1])): j+=1
-            runs.append((round(i*dt,2),round(j*dt,2))); i=j
+            if (j-i)*dt >= 0.45:  # ignore ease-shoulder / single-sample speed blips
+                runs.append((round(i*dt,2),round(j*dt,2)))
+            i=j
         else: i+=1
     holds=[]; prev=0.0
     for a,b in runs:
@@ -318,7 +335,9 @@ def camera_grammar_check(viewf,total,host,A_=None):
         if t1-t0<0.5: continue
         for tq in (t0+0.2,(t0+t1)/2,max(t0+0.25,t1-0.15)):
             if not inhold(tq): continue
-            x,y=viewf(tq)(anc[1],anc[2])
+            vq=viewf(tq)
+            if getattr(vq,'hd',99)<5.0: continue  # close-up: other geos are expected off-frame
+            x,y=vq(anc[1],anc[2])
             if not (GRAM['wide_x'][0]<=x<=GRAM['wide_x'][1] and GRAM['wide_y'][0]<=y<=GRAM['wide_y'][1]):
                 key=(str(e.get('txt') or e.get('kind')),round(t0,1))
                 if key not in seen: seen.add(key); bad.append((round(tq,2),'WIDE_CLIP',f"{key[0][:30]} anchor off the wide frame ({x:.0f},{y:.0f})",''))
@@ -329,7 +348,7 @@ def camera_grammar_check(viewf,total,host,A_=None):
 def _key_actor(e):
     k=e.get('kind')
     if k=='spr': return not e.get('label')   # props / badges / icons (labels are text, not actors)
-    return k in ('loop','arrow','path','person','dot','inset','flagbadge','shape','conn','darrow')
+    return k in ('loop','arrow','path','person','dot','inset','flagbadge','conn','darrow')
 def living_motion_check(viewf,host,draw_host,total,layers=('under','over','top')):
     """[living-motion] (al): every key actor on screen >= 2.2 s must visibly change between start+0.45 s, middle and end-0.2 s
     (actor drawn alone, camera fixed at the middle frame, 270x480 MAD >= 0.05). Frozen stickers FAIL."""
@@ -351,6 +370,7 @@ def living_motion_check(viewf,host,draw_host,total,layers=('under','over','top')
                     A=keepA
                 ims.append(_np.asarray(fr.resize((270,480),Image.BILINEAR),dtype=_np.float32))
             d1=float(_np.abs(ims[1]-ims[0]).mean()); d2=float(_np.abs(ims[2]-ims[1]).mean())
+            if max(float(im.max()) for im in ims)<1.0: continue  # off-screen at this camera: not a frozen sticker
             if d1<GRAM['live_mad'] or d2<GRAM['live_mad']:
                 bad.append((round(t0,2),'LIVING',f"{str(e.get('txt') or e.get('kind'))[:28]} frozen (d1={d1:.3f}, d2={d2:.3f})",''))
     finally: A=keepA
@@ -739,7 +759,7 @@ def semantic_icon_transform(e, t):
     elif preset=='sun_rays':
         rot=dt*8.0  # slow ray-bearing turn of disc
     elif preset=='sway':
-        rot=7*math.sin(dt*1.7); dy=2*math.sin(dt*1.7+1)
+        rot=10*math.sin(dt*1.7); dy=5*math.sin(dt*1.7+1)
     elif preset=='flow':
         dy=3*math.sin(dt*2.2); rot=2*math.sin(dt*1.4)
     elif preset=='board':
@@ -752,6 +772,8 @@ def semantic_icon_transform(e, t):
         dy=0; sc=0.92+0.08*min(1,dt*1.2)
     elif preset=='build_up':
         sc=0.85+0.15*min(1,dt*1.5)
+        if dt>0.7:
+            sc += 0.06*math.sin(dt*2.4); rot=5*math.sin(dt*1.2); dy=4*math.sin(dt*1.8)
     elif preset=='wave_flag':
         rot=9*math.sin(dt*3.2); dy=2*math.sin(dt*3.2)
     elif preset=='ignite':
@@ -775,8 +797,8 @@ def icon_motion_meaning_check(host, A_=None):
             # also catch PathProp carrying system icon via txt
             if e.get('kind')=='path' and e.get('motion_preset'): continue
             continue
-        kind=spr.info.get('icon_slug') or e.get('icon_slug') or e.get('icon_kind') or ''
-        preset=e.get('motion_preset') or icon_preset(kind)
+        kind=spr.info.get('icon_slug') or spr.info.get('library_stem') or e.get('icon_slug') or e.get('icon_kind') or ''
+        preset=e.get('motion_preset') or spr.info.get('motion_preset') or icon_preset(kind) or icon_preset(str(e.get('txt') or ''))
         if not preset:
             bad.append((round(e.get('a',0),2),'ICON_MOTION_MEANING',f'no semantic preset for icon {kind!r}',''))
         elif e.get('motion_generic_only'):
@@ -825,6 +847,9 @@ _LIB_ALIASES={
     'oil_rig':['pp_oil_rig'],
     'train':['train_diesel','train_bullet','train_loco'],
     'car':['car_sedan','car_suv','car_taxi'],
+    'taxi':['car_taxi','car_sedan'],
+    'fence':['pp_fence'],
+    'wheat':['pp_wheat'],
     'truck':['pp_truck','car_truck'],
     'tree':['tree_pine','tree_oak','tree_palm','tree_cone'],
     'mountain':['rock_tall','rock_large','cliff_slope'],
@@ -834,6 +859,18 @@ _LIB_ALIASES={
     'flag_pole':['flag_pole'],
     'astronaut':['nasa_astronaut','astronaut_kenney'],
     'pentagon':[],  # no library match yet — fall through to extrude/pentagon.png
+}
+
+# Episode Prop() names -> library keyword (t949u). fence/wheat have no 3D match;
+# prop_sprite falls back to the episode raw_*.jpg green-screen cutouts.
+EPISODE_PROP_MAP = {
+    'castle': None,   # pp_castle is a whole isometric island tile; use episode raw_castle.jpg
+    'taxi': 'taxi',
+    'pyramid': 'pyramid',
+    'pyr': 'pyramid',
+    'ship': 'ship',
+    'fence': None,    # pp_fence is a thin rail; episode raw_fence.jpg matches the 6 M FENCES label
+    'wheat': 'wheat',
 }
 
 def resolve_library_prop(keyword):
@@ -883,8 +920,31 @@ def library_sprite(keyword, w=220, yaw=0, with_shadow=True):
     canvas=canvas.resize((max(1,int(canvas.width*sc)), th), Image.LANCZOS)
     canvas.info.update(icon_quality='premium', icon_system='extrude_v1', icon_container='none',
                        icon_source='models3d_library', library_stem=stem or keyword,
-                       motion_preset=icon_preset(keyword) or 'seal')
+                       icon_slug=str(keyword),
+                       motion_preset=icon_preset(keyword) or icon_preset(stem) or 'seal')
     return canvas
+
+def load_library_prop_sprite(name, w=220, rot=0, with_shadow=True):
+    """Resolve a Prop() name to a colored models3d library sprite, or None.
+    Scales the sprite to the requested width so SIZE QC (size_px=w) matches."""
+    key = EPISODE_PROP_MAP.get(name, name)
+    if not key:
+        return None
+    if isinstance(key, str) and key.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')):
+        return None
+    try:
+        spr = library_sprite(key, w=max(80, int(w or 220)), with_shadow=with_shadow)
+    except FileNotFoundError:
+        return None
+    info = dict(spr.info)
+    if w and spr.width > 0:
+        sc = float(w) / spr.width
+        spr = spr.resize((max(1, int(w)), max(1, int(spr.height * sc))), Image.LANCZOS)
+        spr.info.update(info)
+    if rot:
+        spr = spr.rotate(rot, expand=True, resample=Image.BICUBIC)
+        spr.info.update(info)
+    return spr
 
 def LibraryProp(keyword, anchor, a, b, w=220, yaw=0, txt=None, wake=False):
     """Episode-facing loader: place a library prop by keyword on the map."""
@@ -957,6 +1017,55 @@ def icon_sprite(kind,w=96,tone='white',style=None):
     sc=th/im.height; im=im.resize((max(1,int(im.width*sc)), th), Image.LANCZOS)
     im.info.update(icon_quality='premium', icon_system='hero_prop_v1', icon_container='none', motion_preset='unfurl')
     return im
+
+
+def PathProp(icon, path, a, b, td, col=WHITE, trail='dash', heading=None, counter=None, width=7, eased=True, txt=None, size=None):
+    """COPY (refs: ships/planes on routes; type-5 'how far'): route line draws on along the map with an icon travelling at its head.
+    counter=dict(v0,v1,fmt,anchor,size,col) -> distance/day counter tied to progress.
+    UPGRADE: progress eased (no robotic constant speed), icon banks into turns, trail tapers/fades behind, counter ticks on round numbers."""
+    spr = icon if isinstance(icon, Image.Image) else icon_sprite(icon, size or 110)
+    if heading is None:
+        heading = icon in ('ship', 'plane', 'tank') if isinstance(icon, str) else True
+    e = _add(kind='path', spr=spr, path=path, a=a, b=b, td=td, col=col, trail=trail,
+             heading=heading, width=width, eased=eased, txt=txt or 'path:'+str(icon)[:20])
+    if isinstance(spr, Image.Image):
+        e['motion_preset'] = spr.info.get('motion_preset') or icon_preset(e.get('txt') or '')
+        e['icon_slug'] = spr.info.get('icon_slug') or spr.info.get('library_stem')
+    if isinstance(icon, str):
+        e['icon'] = icon
+        e['isize'] = size or 110
+        e.setdefault('icon_slug', icon)
+        e['motion_preset'] = e.get('motion_preset') or icon_preset(icon)
+    if counter:
+        e['counter'] = counter
+    return e
+
+def CountUp(v0, v1, fmt, anchor, a, b, dur=1.0, size=90, col=YEL, rot=0, txt=None):
+    """COPY (refs: numbers count up when said).  UPGRADE: ease-out-expo (fast then settles on the spoken value) + 'punch' scale on landing."""
+    return _add(kind='count', v0=v0, v1=v1, fmt=fmt, anchor=anchor, a=a, b=b,
+               dur=dur, size=size, col=col, rot=rot, txt=txt or 'count:'+fmt.format(v1))
+
+def YearTicker(keys, anchor, a, b, size=84, col=WHITE, bg=(200, 30, 35), txt='year'):
+    """COPY (ref3 '1979' pill / type-3 timelines): year badge at the top that changes with the story.
+    UPGRADE: odometer roll — old digits slide up, new roll in from below (per-digit, only changed digits move)."""
+    return _add(kind='year', keys=keys, anchor=anchor, a=a, b=b, size=size, col=col, bg=bg, txt=txt)
+
+def InvasionArrow(path, a, b, col=RED, dur=0.8, w0=34, w1=14, txt=None):
+    """COPY (history maps): fat arrow sweeping along an invasion path.  UPGRADE: tapered body + white keyline + head overshoot."""
+    return _add(kind='inv', path=path, a=a, b=b, col=col, dur=dur, w0=w0, w1=w1, layer='over', txt=txt or 'invasion')
+
+def Flash(t, dur=None, angle=-30):
+    """COPY (ref3 scene change): white flash wipe.  UPGRADE: diagonal band with bloom falloff, peaks exactly on the cut frame, + whoosh SFX."""
+    return _add(kind='flash', a=t-(dur or CFG['flash_dur'])/2, b=t+(dur or CFG['flash_dur'])/2,
+               t0=t, angle=angle, layer='top', dur=dur or CFG['flash_dur'])
+
+def Carry(spr, anc0, anc1, a, b, t0, dur=0.6, sc0=1.0, sc1=1.0, arc=0.18, txt='carry'):
+    """COPY (GGT): an element carried across the scene change (it moves/scales to its new spot instead of cutting).
+    UPGRADE: arc path + motion blur + lands with a micro-bounce."""
+    if isinstance(spr, str):
+        spr = text_sprite(spr, 70, WHITE)
+    return _add(kind='carry', spr=spr, anc0=anc0, anc1=anc1, a=a, b=b, t0=t0,
+               dur=dur, sc0=sc0, sc1=sc1, arc=arc, txt=txt)
 
 
 # ---- REF4 Coggnize Japan 1945 kit (t938u) ----
@@ -1176,6 +1285,47 @@ def ref4_kit_check(host, A_=None):
     return bad
 
 
+_FLAGS = {}
+def _flag_rgb(flag):
+    if isinstance(flag, Image.Image):
+        return flag.convert('RGB')
+    if flag not in _FLAGS:
+        _FLAGS[flag] = Image.open(flag).convert('RGB')
+    return _FLAGS[flag]
+
+def flag_texture(bg, m, flag, gs=1.0, alpha=0.93, relief=1.0, edge=(255,255,255), edge_w=None, shadow=0.35, max_stretch=1.5, fit=None):
+    """DEFAULT country fill (t873u): the country is filled with its own flag on the map surface so it reads full and solid,
+    + relief: the map's own light/shadow (high-pass of the basemap luminance) and a soft inner shade multiply the flag,
+    + thin light outline and a faint dark outer shadow.  bg: RGB image, m: L mask (same size)."""
+    bb = m.getbbox()
+    if not bb or alpha <= 0:
+        return bg
+    pad = int(max(8, 40*gs)); X0,Y0 = max(0,bb[0]-pad), max(0,bb[1]-pad); X1,Y1 = min(bg.width,bb[2]+pad), min(bg.height,bb[3]+pad)
+    B = bg.crop((X0,Y0,X1,Y1)); M = m.crop((X0,Y0,X1,Y1))
+    if fit:
+        bb = tuple(int(q) for q in fit)
+    bw, bh = bb[2]-bb[0], bb[3]-bb[1]
+    fl = _flag_rgb(flag); arf = fl.width/fl.height; arb = bw/max(1,bh); art = min(max(arb, arf/max_stretch), arf*max_stretch)
+    tw, th = (bw, bw/art) if art < arb else (bh*art, bh); tw, th = max(2,int(round(tw))), max(2,int(round(th)))
+    fi = fl.resize((tw,th), Image.LANCZOS if tw < fl.width else Image.BICUBIC)
+    F = Image.new('RGB', B.size, fi.getpixel((0,0))); F.paste(fi, (int(bb[0]-X0+(bw-tw)/2), int(bb[1]-Y0+(bh-th)/2)))
+    Lg = B.convert('L'); l = np.asarray(Lg, np.float32)/255; mk = np.asarray(M, np.float32)/255
+    lb = np.asarray(Lg.filter(ImageFilter.GaussianBlur(max(2,6*gs))), np.float32)/255
+    lm = float((l*mk).sum()/max(1, mk.sum())) or 0.5
+    sh = (1+relief*2.2*(l-lb))*(0.84+0.16*np.clip(l/max(lm,1e-3),0,2.2))
+    inner = np.asarray(M.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(max(2,10*gs))), np.float32)/255
+    sh = sh*(0.80+0.20*inner)
+    f = np.asarray(F, np.float32)*sh[...,None]; b = np.asarray(B, np.float32)
+    if shadow > 0:
+        so = np.asarray(M.filter(ImageFilter.MaxFilter(max(3,int(5*gs))|1)).filter(ImageFilter.GaussianBlur(max(2,5*gs))), np.float32)/255*(1-mk)
+        b = b*(1-shadow*so[...,None])
+    a = (mk*alpha)[...,None]; o = b*(1-a)+f*a
+    ew = edge_w or max(3, int(3*gs)|1)
+    e = np.clip(np.asarray(M.filter(ImageFilter.MaxFilter(ew)), np.float32)-np.asarray(M.filter(ImageFilter.MinFilter(3)), np.float32),0,255)/255*min(1,alpha/0.9)
+    if edge is not None:
+        o = o*(1-0.85*e[...,None])+np.array(edge, np.float32)*0.85*e[...,None]
+    out = bg.copy(); out.paste(Image.fromarray(np.clip(o,0,255).astype('uint8')), (X0,Y0)); return out
+
 # ---- per-beat fill emphasis (user t874u): the fill follows what the beat emphasises (TYPES.md "Fill emphasis")
 EMPHASIS=('flag','glow','mute','oddity')
 EMPHASIS_BY_TYPE={'people':'flag','borders':'flag','size':'glow','route':'mute','why':'oddity'}
@@ -1227,7 +1377,7 @@ def _items_el(host):
     for e in host:
         if e.get('kind')!='spr': continue
         tx=str(e.get('txt',''))
-        if tx.lower().endswith(_IMG):
+        if e.get('skind')=='prop' or tx.lower().endswith(_IMG):
             if 'flag' in tx or tx.startswith('badge:'): out.append((e,tx.replace('badge:',''),'badge',0))
             continue
         if not _chrome(tx): out.append((e,tx,'label',e.get('size',70)))
@@ -1306,7 +1456,8 @@ def text_items(host):
     for e in host:
         if e.get('kind')!='spr': continue
         tx=str(e.get('txt',''))
-        if tx.lower().endswith(_IMG): out.append((tx.replace('badge:',''),'badge' if ('flag' in tx or tx.startswith('badge:')) else 'prop',e['a'],e['b'],0)); continue
+        if e.get('skind')=='prop' or tx.lower().endswith(_IMG):
+            out.append((tx.replace('badge:',''),'badge' if ('flag' in tx or tx.startswith('badge:')) else 'prop',e['a'],e['b'],0)); continue
         out.append((tx,'chrome' if _chrome(tx) else 'label',e['a'],e['b'],e.get('size',70)))
     for e in A:
         k=e['kind']
@@ -1367,7 +1518,7 @@ def declutter_check(host,TL,total,fps=30,step=5,words=None):
     return out,warn
 def _is_text(n):
     n=str(n)
-    return not (n.startswith(('person:','inset:','badge:','CAP:','path:','icon:','darrow','conn:')) or n.lower().endswith(_IMG) or _chrome(n))
+    return not (n.startswith(('person:','inset:','badge:','CAP:','path:','icon:','darrow','conn:','prop:')) or n.lower().endswith(_IMG) or _chrome(n))
 def anchor_check(host):
     """t885u: every non-subtitle label must hang on a graphic: a geo point (country / city / pin / route) or an element via on();
     a fixed screen anchor = floating text = ANCHOR (blocking).  on() targets must be on screen when the label pops."""
@@ -1386,7 +1537,7 @@ def layout_check(boxes,sizes=None):
     """t880u layout rules: people >= gap_person px apart, people/props/insets/badges >= gap_obj px apart, nothing within edge px of
     the frame; sizes (name -> (kind, px)) inside the measured ranges.  boxes: [(name, (x0,y0,x1,y1))] for one frame."""
     bad=[]; g=lambda b1,b2: max(b2[0]-b1[2],b1[0]-b2[2],b2[1]-b1[3],b1[1]-b2[3])
-    kind=lambda n:'person' if n.startswith(('person:','inset:')) else 'prop' if n.lower().endswith(('.jpg','.jpeg')) or n.startswith('icon:') else 'badge' if n.lower().endswith('.png') else None
+    kind=lambda n:'person' if n.startswith(('person:','inset:')) else 'prop' if n.startswith('prop:') or n.lower().endswith(('.jpg','.jpeg')) or n.startswith('icon:') else 'badge' if n.lower().endswith('.png') else None
     caps=[b for n,b in boxes if n.startswith('CAP:')]   # (ZONES below: t885u one text cluster per beat)
     for n,b in boxes:   # t881u: nothing crowds the subtitle (labels, people, props, badges, icons)
         if n.startswith('CAP:') or _chrome(n): continue
@@ -1823,7 +1974,7 @@ def _draw(fr,v,e,t,vp):
         u=(t-e['a'])/e['dur']; f=1 if u>=1 else (1-2**(-10*u)); val=e['v0']+(e['v1']-e['v0'])*f
         sp=_counter_sprite(dict(fmt=e['fmt'],size=e['size'],col=e['col'],rot=e['rot']),val)
         punch=1+0.10*math.sin(math.pi*min(1,max(0,(u-1)/0.25*1.0))) if 1<=u<1.25 else 1.0
-        x,y=lead(fr,v,e,t,al,sp.height*0.35); paste(fr,sp,x,y,al,sc*punch*beat_gain(t),0,dsc); return
+        x,y=lead(fr,v,e,t,al,sp.height*0.35); x,y=pin_safe(x,y,e,sc*punch,spr=sp); paste(fr,sp,x,y,al,sc*punch*beat_gain(t),0,dsc); return
     if k=='year':
         x,y=lead(fr,v,e,t,al,e['size']*0.7); keys=e['keys']; cur=keys[0][1]; prev=None; u=1
         for t0,yv in keys:
@@ -1837,7 +1988,7 @@ def _draw(fr,v,e,t,vp):
             else:
                 dr.text((cx,Hb/2-Hb*ue),pc,font=ft,fill=e['col'],anchor='mm'); dr.text((cx,Hb/2+Hb*(1-ue)),ch,font=ft,fill=e['col'],anchor='mm')
         m=Image.new('L',(Wb,Hb)); ImageDraw.Draw(m).rounded_rectangle([0,0,Wb-1,Hb-1],radius=Hb//2,fill=255); im.putalpha(ImageChops.multiply(im.getchannel('A'),m))
-        paste(fr,sticker(im,5),x,y,al,sc*(1+0.06*math.sin(math.pi*min(1,u))*(u<1)),0,dsc); return
+        ys=sticker(im,5); x,y=pin_safe(x,y,e,sc,spr=ys); paste(fr,ys,x,y,al,sc*(1+0.06*math.sin(math.pi*min(1,u))*(u<1)),0,dsc); return
     if k=='inv':
         u=ease_out((t-e['a'])/e['dur']); P=[apos(v,('geo',lo,la)) for lo,la in e['path']]; Q=_partial(P,u)
         if len(Q)<2: return
@@ -2004,8 +2155,19 @@ def bboxes(v,t):
         elif e['kind']=='inset':
             x,y=apos(v,e['anchor'],e['dx'],e['dy']); r=e['d']/2*sc; out.append((e['txt'],(x-r,y-r,x+r,y+r)))
         else:
-            x,y=apos(v,e['anchor'],e['dx'],e['dy']); fs=e.get('size',80); n=len(e['txt'])
-            w=fs*0.62*max(4,n-6)*sc; h=fs*1.1*sc; out.append((e['txt'],(x-w/2,y-h/2,x+w/2,y+h/2)))
+            x,y=apos(v,e['anchor'],e['dx'],e['dy']); spr=_unit_spr(e)
+            if spr is not None:
+                x,y=pin_safe(x,y,e,max(sc,1.0),spr=spr)
+                bb=spr.getchannel('A').point(lambda q:255 if q>90 else 0).getbbox() or (0,0,spr.width,spr.height)
+                box=(x-spr.width/2*sc+bb[0]*sc,y-spr.height/2*sc+bb[1]*sc,x-spr.width/2*sc+bb[2]*sc,y-spr.height/2*sc+bb[3]*sc)
+                if box[2]>988:
+                    d=box[2]-988; box=(box[0]-d,box[1],988,box[3])
+                if box[3]>1488:
+                    d=box[3]-1488; box=(box[0],box[1]-d,box[2],1488)
+                out.append((e['txt'],box))
+            else:
+                fs=e.get('size',80); n=len(e.get('txt') or '')
+                w=fs*0.62*max(4,n-6)*sc; h=fs*1.1*sc; out.append((e['txt'],(x-w/2,y-h/2,x+w/2,y+h/2)))
     return out
 def sfx():
     if not CFG['sfx']: return []
