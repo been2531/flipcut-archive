@@ -16,3 +16,27 @@ Measured (fractions of frame W/H):
 Tolerances live in `ref_diff.TOL`. Any breach → blocking `REF_DIFF` line; do not send the sheet.
 
 t947u note: hand-built warship/WTC geometry is frozen pending the free CC0 3D model library. REF_DIFF still measures those rows; medallion placement/crop is the active fix target.
+
+## Factory module QC (blocking) — factory modules pass
+
+Run `python3 -c "from modules.qc import run_demos; import json; print(json.dumps({k:v['blocking'] for k,v in run_demos().items()}, indent=2))"` from the factory root (or `modules.qc.check_clip` on a planned clip). Any finding that is not `INFO`/`WARN` is blocking.
+
+| Rule | What it catches |
+|---|---|
+| `CAM_SMOOTH` | Hook 1.7× and every glide: peak pan ≤ 0.35 H/s, peak log-zoom ≤ 40 %/s, pan accel ≤ 1.2 H/s². `plan_glides` sizes hook duration from `log(hook_k)` so the ease peak stays in cap. |
+| `PLAN_GLIDES` | Glide-start keys (`g0`) are **not** holds — `interpolate_cam` must ease the move (linear-hold was painting real pans as HOLD_ZOOM). |
+| `GLIDE` | Non-hold segments ≥ 0.55 s. |
+| `CAM_REACT` | Network cut and Timeline year change emit `cam_reacts`; camera pan/bearing must move within 0.35 s. |
+| `HOLD_DRIFT` | Configured pan in 0.004–0.030 H/s (0.021, above the 0.02 moving floor) and rot in 0.05–0.80 °/s. True holds keep zoom constant (`HOLD_ZOOM`). |
+| `DWELL` | Cut labels stay visible ≥ `max(1.2, 0.25·words+0.6)` s. |
+| `WORDS` / `NUMBERS` / `CLUTTER` | ≤ 3 words, ≤ 1 geo figure (year chrome excluded), ≤ 3 labels. Enforced by `modules.labels` (`squeeze`, flush caps) so drawers cannot exceed them. |
+| `SAFE_AREA` / `EDGE` / `CUT` / `UI` | Labels clamped to (54,192)–(1026,1480); nothing into y>1500 UI or frame edge. |
+| `OVERLAP` | Flush spatial-dedupes (80 px) and nudges; Cairo/Giza-style pairs cannot both paint. |
+| `SEA_ROUTE` | Flow paths come from `searoute.sea_chain` (ocean A* + Suez/Panama hops), not raw great-circles. `land_frac` ≤ 0.15. |
+| `FLOW_REDRAW` | One persistent `FlowRoutes` per story; year/highlight are keyed (`year_at` / `highlight_at`). Restarting a drawer at a year flip is a fail. |
+| `ICON_MOTION_MEANING` | A library cargo-ship prop (natural colour) rides the highlighted flow route. |
+| `HEATMAP_SEA` | Heat is clipped with `screen_ocean_mask`; mean ocean alpha must stay ~0. Ribbon kernel is land-only. |
+| `PILL_HEIGHT` | Timeline year pill ≈ 9 % of frame height and is geo-anchored (then safe-clamped). |
+| `STORY_MODULES` | `compile_story` instantiates `beat['modules']` into elements (Timeline + one Flow with year/highlight keys). |
+
+REF_DIFF / ICON_QUALITY stay N/A for these line / splat / pill modules.

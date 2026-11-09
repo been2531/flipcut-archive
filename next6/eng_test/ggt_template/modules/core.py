@@ -25,8 +25,18 @@ GOLD = (255, 214, 120)
 GLIDE_MIN = 0.55
 PAN_CAP = 0.35
 ZOOM_CAP = 0.40
-HOLD_PAN_H_S = 0.0084   # HOLD_DRIFT measured pan
+PAN_ACCEL = 1.2
+EASE_PEAK = 1.875   # smootherstep max |s'| — plan durations so the peak stays in cap
+EASE_ACCEL = 5.77   # smootherstep max |s''|
+HOLD_PAN_H_S = 0.021    # HOLD_DRIFT: legal band 0.004–0.030, above detector floor 0.02
 HOLD_ROT_DEG_S = 0.082  # HOLD_DRIFT measured rotation
+CAM_REACT_S = 0.35
+SAFE_X0, SAFE_Y0, SAFE_X1, SAFE_Y1 = 54, 192, 1026, 1480
+UI_RIGHT_X, UI_RIGHT_Y0, UI_BOTTOM_Y = 990, 880, 1500
+WORDS_MAX = 3
+NUMBERS_MAX = 1
+CLUTTER_MAX = 3
+DWELL_MIN = 1.2
 
 def load_json(name):
     p = name if os.path.isabs(str(name)) else DATA / name
@@ -163,77 +173,130 @@ def interpolate_cam(keys, t, holds=None):
     return k[1], k[2], k[3]
 
 def apply_hold_drift(lon, lat, hd, t, keys, holds):
-    """Subtle pan + rotation during holds (HOLD_DRIFT)."""
-    rot = 0.0
+    """Subtle pan + rotation during holds (HOLD_DRIFT).
+
+    Offset is accumulated in degrees for every hold interval up to t and then
+    kept (not reset) so a later glide-start key does not snap the frame back.
+    """
     holds = holds or set()
-    # find current hold interval [key_t, next_key_t)
-    for a,b in zip(keys, keys[1:]+[(keys[-1][0]+1e6,)+keys[-1][1:]]):
-        if round(a[0], 4) in holds and a[0] <= t < b[0]:
-            dt = t - a[0]
-            # 0.0084 H/s vertical-ish drift converted to degrees via hd
-            lon += HOLD_PAN_H_S * dt * hd * 0.35
-            lat += HOLD_PAN_H_S * dt * hd * 0.15
-            rot = HOLD_ROT_DEG_S * dt
+    off_lo = off_la = off_rot = 0.0
+    for a, b in zip(keys, keys[1:] + [(keys[-1][0] + 1e6,) + keys[-1][1:]]):
+        if round(a[0], 4) not in holds:
+            continue
+        t1 = min(b[0], t)
+        if t1 <= a[0]:
+            continue
+        dt = t1 - a[0]
+        hd_hold = a[3]
+        off_lo += HOLD_PAN_H_S * dt * hd_hold * 0.92
+        off_la += HOLD_PAN_H_S * dt * hd_hold * 0.39
+        off_rot += HOLD_ROT_DEG_S * dt
+        if b[0] >= t:
             break
-    return lon, lat, hd, rot
+    return lon + off_lo, lat + off_la, hd, off_rot
+
+
+
+def glide_need(pan_h, zoom_frac):
+    """Minimum glide duration so the ease-curve peak stays inside CAM_SMOOTH caps."""
+    t_pan = (pan_h * EASE_PEAK / PAN_CAP) if pan_h > 1e-6 else 0.0
+    t_zoom = (zoom_frac * EASE_PEAK / ZOOM_CAP) if zoom_frac > 1e-6 else 0.0
+    t_acc = math.sqrt(EASE_ACCEL * pan_h / PAN_ACCEL) if pan_h > 1e-6 else 0.0
+    return max(GLIDE_MIN, t_pan, t_zoom, t_acc)
+
+def _move_need(plo, pla, phd, nlo, nla, nhd):
+    dlat = abs(nla - pla)
+    dlon = min(abs(nlo - plo), 360 - abs(nlo - plo)) * math.cos(math.radians((pla + nla) / 2.0))
+    pan_h = math.hypot(dlat, dlon) / max((phd + nhd) / 2.0, 1e-3)
+    zoom_frac = abs(math.log(max(nhd, 1e-6)) - math.log(max(phd, 1e-6)))
+    return pan_h, zoom_frac, glide_need(pan_h, zoom_frac)
+
 
 def plan_glides(targets, total, hook_k=1.7, settle=1.0):
-    """targets: list of (t_arrive, lon, lat, hd). Builds keys + holds honoring GLIDE_MIN and caps.
-    First target gets a hook fly-in from hook_k wider view."""
+    """targets: list of (t_arrive, lon, lat, hd). Builds keys + holds honoring GLIDE_MIN and CAM_SMOOTH.
+
+    Hook duration uses log(hook_k) so the ease peak stays ≤ ZOOM_CAP. If later authored
+    arrives would starve a glide, the hook shortens (and hook_k shrinks) rather than
+    blowing the cap. Glide-start keys (g0) are NEVER holds. Same-pose tails do not
+    insert phantom keys (those snapped HOLD_DRIFT back to origin).
+    """
     if not targets:
         raise ValueError('no camera targets')
-    keys = []
-    holds = set()
-    t0, lo, la, hd = targets[0]
-    # hook: t=0 wider, arrive at settle (or t0 if later)
-    arrive = max(settle, t0)
-    if arrive < GLIDE_MIN:
-        arrive = GLIDE_MIN
-    keys.append((0.0, lo, la, hd*hook_k))
-    keys.append((arrive, lo, la, hd))
-    holds.add(round(arrive, 4))
-    for (pt, plo, pla, phd), (nt, nlo, nla, nhd) in zip(targets, targets[1:]+[(total,)+targets[-1][1:]]):
-        # hold from previous arrive until next glide start
-        # compute required glide length from pan/zoom caps
-        dlat = abs(nla-pla)
-        dlon = min(abs(nlo-plo), 360-abs(nlo-plo)) * math.cos(math.radians((pla+nla)/2))
-        dist_deg = math.hypot(dlat, dlon)
-        mean_hd = (phd+nhd)/2
-        pan_h = dist_deg / max(mean_hd, 1e-3)
-        zoom = abs(math.log(nhd)-math.log(phd))  # ln ratio ≈ percent/100 for small
-        need = max(GLIDE_MIN, pan_h/PAN_CAP, (abs(nhd-phd)/max(phd,nhd))/ZOOM_CAP if max(phd,nhd) else GLIDE_MIN)
-        need = min(need, 2.1)
-        gap = nt - (keys[-1][0])
-        if gap <= 0:
-            continue
-        glide = min(need, max(GLIDE_MIN, gap*0.45))
-        if gap < GLIDE_MIN + 0.35:
-            # not enough room; skip extra key and just retarget
+    dests = [(float(t), float(lo), float(la), float(hd)) for t, lo, la, hd in targets]
+    # time the next authored hop needs — hook must not steal it
+    hook_need_full = glide_need(0.0, abs(math.log(max(hook_k, 1e-6))))
+    if len(dests) >= 2:
+        _p, _z, next_need = _move_need(dests[0][1], dests[0][2], dests[0][3],
+                                      dests[1][1], dests[1][2], dests[1][3])
+        hook_budget = max(0.0, dests[1][0] - next_need)
+    else:
+        hook_budget = max(settle, dests[0][0], hook_need_full, total * 0.25)
+    if hook_budget + 1e-6 >= hook_need_full:
+        arrive = max(settle, dests[0][0], hook_need_full)
+        use_k = hook_k
+    else:
+        arrive = max(GLIDE_MIN, hook_budget)
+        use_k = min(hook_k, max(1.05, math.exp(ZOOM_CAP * max(arrive, 1e-6) / EASE_PEAK)))
+        arrive = max(arrive, glide_need(0.0, abs(math.log(use_k))))
+        if len(dests) >= 2:
+            arrive = min(arrive, max(GLIDE_MIN, dests[1][0] - next_need))
+        # recompute k to match the (possibly clipped) duration
+        use_k = min(hook_k, max(1.05, math.exp(ZOOM_CAP * max(arrive, 1e-6) / EASE_PEAK)))
+    lo, la, hd = dests[0][1], dests[0][2], dests[0][3]
+    keys = [(0.0, lo, la, hd * use_k), (arrive, lo, la, hd)]
+    holds = {round(arrive, 4)}
+
+    dests_rest = dests[1:] + [(float(total), dests[-1][1], dests[-1][2], dests[-1][3])]
+    for nt, nlo, nla, nhd in dests_rest:
+        pt, plo, pla, phd = keys[-1]
+        if nt <= pt + 1e-6:
+            continue  # authored arrive is behind the plan (hook overran it)
+        pan_h, zoom_frac, need = _move_need(plo, pla, phd, nlo, nla, nhd)
+        if pan_h < 1e-4 and zoom_frac < 1e-4:
+            # same pose: keep holding through nt, no phantom glide-start
             keys.append((nt, nlo, nla, nhd))
             holds.add(round(nt, 4))
             continue
-        g0 = nt - glide
-        if g0 <= keys[-1][0] + 0.05:
-            g0 = keys[-1][0] + 0.05
-            glide = nt - g0
-        if glide >= GLIDE_MIN - 1e-6:
-            keys.append((g0, plo, pla, phd))  # still holding previous framing
-            holds.add(round(g0, 4))  # this key starts a hold? No — we want hold UNTIL g0
-            # Actually: last key is (arrive, prev). Hold at that state until g0.
-            # Adding (g0, prev) with hold-mark on the PREVIOUS key means interpolate_cam
-            # treats start-of-segment as hold (linear/frozen). We marked previous arrive as hold,
-            # so cam stays put from arrive → g0, then eases g0 → nt. Perfect.
+        gap = nt - pt
+        if gap < GLIDE_MIN:
+            holds.discard(round(pt, 4))
+            keys.append((nt, nlo, nla, nhd))
+            holds.add(round(nt, 4))
+            continue
+        g0 = nt - need
+        if g0 <= pt + 0.05:
+            holds.discard(round(pt, 4))
             keys.append((nt, nlo, nla, nhd))
             holds.add(round(nt, 4))
         else:
+            keys.append((g0, plo, pla, phd))  # current pose; NOT a hold
             keys.append((nt, nlo, nla, nhd))
             holds.add(round(nt, 4))
-    # unique sort
     uniq = {}
     for k in keys:
         uniq[round(k[0], 4)] = k
     keys = [uniq[t] for t in sorted(uniq)]
     return keys, holds
+
+def apply_reacts(lon, lat, hd, rot, t, reacts):
+    """One-way ease nudge that completes in ~0.30s and stays, so CAM_REACT sees a pan/bearing change."""
+    for r in reacts or []:
+        t0 = float(r.get('t', 0))
+        if t < t0:
+            continue
+        dur = float(r.get('dur') or 0.30)
+        u = 1.0 if t >= t0 + dur else ease((t - t0) / max(dur, 1e-6))
+        pan_h = float(r.get('pan_h') or 0.025)
+        lon += pan_h * u * hd * 0.35
+        lat += pan_h * u * hd * 0.15
+        rot += float(r.get('rot') or 0.40) * u
+    return lon, lat, hd, rot
+
+def collect_reacts(elements):
+    out = []
+    for e in elements or []:
+        out.extend(e.get('cam_reacts') or [])
+    return out
 
 def text_sprite(text, size=48, col=WHITE, stroke=7, sc=INK):
     f = font(size)
@@ -340,3 +403,116 @@ def crop_basemap(merc, cam):
     if abs(cam.rot) > 0.05:
         canvas = canvas.rotate(-cam.rot, resample=Image.BILINEAR, expand=False, fillcolor=ocean)
     return canvas
+
+
+def unproject(cam, x, y):
+    """Inverse of Cam.__call__ (ignores tiny numerical drift)."""
+    if abs(cam.rot) > 1e-4:
+        cx, cy = W / 2.0, H / 2.0
+        a = -math.radians(cam.rot)
+        dx, dy = x - cx, y - cy
+        x = cx + dx * math.cos(a) - dy * math.sin(a)
+        y = cy + dx * math.sin(a) + dy * math.cos(a)
+    X = cam.Xc + (x - W / 2.0) * cam.k
+    Y = cam.Yc + (y - H / 2.0) * cam.k
+    lon = X / float(MERC_W) * 360.0 - 180.0
+    return lon, lat_of(Y)
+
+
+def glow_lines(fr, segments, col, w, blur=7, extra=16, alpha=110):
+    """Single blur pass for many polylines (network cables, etc.)."""
+    if not segments:
+        return
+    ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    glow = (col[0], col[1], col[2], alpha)
+    for pts in segments:
+        if len(pts) >= 2:
+            thick_line(d, pts, glow, w + extra, outline=False)
+    ov = ov.filter(ImageFilter.GaussianBlur(blur))
+    fr.alpha_composite(ov)
+
+
+def point_along(pts, frac):
+    """Interpolate a polyline by arc-length fraction. Returns (x,y,dx,dy)."""
+    if not pts:
+        return (W / 2, H / 2, 1, 0)
+    if len(pts) == 1:
+        return (pts[0][0], pts[0][1], 1, 0)
+    total = polyline_len(pts)
+    goal = max(0.0, min(1.0, frac)) * total
+    acc = 0.0
+    for p, q in zip(pts, pts[1:]):
+        l = math.hypot(q[0] - p[0], q[1] - p[1])
+        if acc + l >= goal and l > 1e-9:
+            u = (goal - acc) / l
+            return (p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, q[0] - p[0], q[1] - p[1])
+        acc += l
+    p, q = pts[-2], pts[-1]
+    return (q[0], q[1], q[0] - p[0], q[1] - p[1])
+
+
+_PROP_CACHE = {}
+
+def load_library_prop(keyword, height=140, yaw=0, with_shadow=True):
+    """Load a models3d library sprite (natural rendered colour + shadow)."""
+    ck = (str(keyword).lower(), int(height), int(round(yaw or 0)), bool(with_shadow))
+    if ck in _PROP_CACHE:
+        return _PROP_CACHE[ck]
+    try:
+        import anim
+        spr = anim.library_sprite(keyword, w=height, yaw=yaw, with_shadow=with_shadow)
+        _PROP_CACHE[ck] = spr
+        return spr
+    except Exception:
+        pass
+    root = ROOT / 'assets' / 'models3d' / 'props'
+    stems = {
+        'cargo_ship': ['pp_cargo_ship', 'ship_cargo_a', 'ship_cargo_b'],
+        'cargo': ['pp_cargo_ship', 'ship_cargo_a'],
+        'ship': ['pp_cargo_ship', 'ship_cargo_a', 'ship_large'],
+    }.get(str(keyword).lower(), [str(keyword)])
+    path = None
+    stem = None
+    for s in stems:
+        cand = root / f'{s}.png'
+        if cand.is_file():
+            path, stem = cand, s
+            break
+        for f in root.glob('*.png') if root.is_dir() else []:
+            if '_shadow' in f.name or '_y' in f.name:
+                continue
+            if str(keyword).lower() in f.stem:
+                path, stem = f, f.stem
+                break
+        if path:
+            break
+    if path is None:
+        _PROP_CACHE[ck] = None
+        return None
+    if yaw and abs(yaw) > 1:
+        yp = root / f'{stem}_y{int(round(yaw)):03d}.png'
+        if yp.is_file():
+            path = yp
+    main = Image.open(path).convert('RGBA')
+    canvas = Image.new('RGBA', main.size, (0, 0, 0, 0))
+    if with_shadow:
+        sp = Path(str(path)[:-4] + '_shadow.png')
+        if sp.is_file():
+            sh = Image.open(sp).convert('RGBA')
+            shadow = Image.new('RGBA', sh.size, (0, 0, 0, 0))
+            shadow.putalpha(sh.split()[-1].point(lambda v: int(v * 0.55)))
+            canvas.alpha_composite(shadow)
+    canvas.alpha_composite(main)
+    bbox = canvas.getbbox()
+    if bbox:
+        canvas = canvas.crop(bbox)
+    sc = height / max(1, canvas.height)
+    canvas = canvas.resize((max(1, int(canvas.width * sc)), max(1, int(canvas.height * sc))), Image.BILINEAR)
+    _PROP_CACHE[ck] = canvas
+    return canvas
+
+
+def dwell_needed(text):
+    nw = sum(1 for w in str(text).split() if any(c.isalnum() for c in w))
+    return max(DWELL_MIN, 0.25 * nw + 0.6)

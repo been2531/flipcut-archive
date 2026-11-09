@@ -10,7 +10,8 @@ import math
 from PIL import Image, ImageDraw, ImageFilter
 from .core import (CYAN, CYAN_DIM, RED, WHITE, INK, W, H, env, ease, ease_out,
                    great_circle, partial, project_path, thick_line, soft_disc,
-                   paste, text_sprite, load_json)
+                   paste, text_sprite, load_json, glow_lines, dwell_needed)
+from . import labels
 
 KIND = 'factory_network'
 
@@ -18,9 +19,12 @@ def Network(nodes, links, a, b, cut=None, labels=None, host=None, draw_dur=2.4, 
     """nodes: [{id,name,lon,lat}], links: [{id,a,b} or {a,b} id-or-coord].
     cut: {id, t} — at time t (absolute) the node is removed and incident links fail.
     """
+    cut = cut or {}
     e = dict(kind=KIND, nodes=list(nodes), links=list(links), a=a, b=b,
-             cut=cut or {}, labels=list(labels or []), draw_dur=draw_dur,
-             txt=txt, layer='over')
+             cut=cut, labels=list(labels or []), draw_dur=draw_dur,
+             txt=txt, layer='over',
+             cam_reacts=([{'t': float(cut['t']), 'pan_h': 0.025, 'rot': 0.45, 'dur': 0.30}]
+                         if cut.get('t') is not None else []))
     # director._pts walks 'pts'
     e['pts'] = [('geo', n['lon'], n['lat']) if not isinstance(n.get('lon'), tuple)
                 else n['lon'] for n in nodes]
@@ -66,6 +70,7 @@ def _link_ll(nodes_by_id, lk):
         n = nodes_by_id[b]; b_ll = (n['lon'], n['lat'])
     return a_ll, b_ll
 
+
 def draw(fr, view, e, t):
     al, sc = env(t, e['a'], e['b'], 0.35, 0.25)
     if al <= 0:
@@ -74,18 +79,18 @@ def draw(fr, view, e, t):
     nodes_by_id = {n.get('id') or n.get('name'): n for n in nodes}
     cut = e.get('cut') or {}
     cut_id = cut.get('id')
-    cut_t = cut.get('t', e['b']+99)
+    cut_t = cut.get('t', e['b'] + 99)
     cut_u = 0.0
     if t >= cut_t:
-        cut_u = ease_out(min(1.0, (t-cut_t)/0.55))
+        cut_u = ease_out(min(1.0, (t - cut_t) / 0.55))
 
     draw_dur = e.get('draw_dur', 2.4)
     d = ImageDraw.Draw(fr, 'RGBA')
     xy = _node_xy(view, nodes)
 
-    # links
     links = e['links']
     nL = max(1, len(links))
+    live_segs, dead_segs = [], []
     for i, lk in enumerate(links):
         try:
             a_ll, b_ll = _link_ll(nodes_by_id, lk)
@@ -93,74 +98,72 @@ def draw(fr, view, e, t):
             continue
         gc = great_circle(a_ll[0], a_ll[1], b_ll[0], b_ll[1], n=48)
         pts = project_path(view, gc)
-        # stagger draw
-        stagger = e['a'] + 0.15 + (i/nL)*1.1
-        u = ease((t-stagger)/draw_dur)
+        stagger = e['a'] + 0.15 + (i / nL) * 1.1
+        u = ease((t - stagger) / draw_dur)
         if u <= 0:
             continue
-        dead = (lk.get('a')==cut_id or lk.get('b')==cut_id) and cut_u > 0
+        dead = (lk.get('a') == cut_id or lk.get('b') == cut_id) and cut_u > 0
+        Q = partial(pts, u)
         if dead:
-            # shatter: shorten from both ends, go red, then vanish
-            vis = max(0.0, 1.0-cut_u)
+            vis = max(0.0, 1.0 - cut_u)
             if vis <= 0.02:
                 continue
-            col = (int(CYAN[0]+(RED[0]-CYAN[0])*cut_u),
-                   int(CYAN[1]+(RED[1]-CYAN[1])*cut_u),
-                   int(CYAN[2]+(RED[2]-CYAN[2])*cut_u),
-                   int(230*al*vis))
-            w = max(2, int(7*(1-0.6*cut_u)))
-            # dash remnants
-            Q = partial(pts, u)
-            _dashed(d, Q, col, w, t*90)
+            dead_segs.append((Q, vis))
         else:
-            Q = partial(pts, u)
-            col = CYAN+(int(220*al),)
-            thick_line(d, Q, col, 7, outline=True)
-            # travelling pulse near the head
+            live_segs.append(Q)
             if 0.08 < u < 0.995 and len(Q) >= 2:
                 hx, hy = Q[-1]
-                pr = 5+3*math.sin(t*8+i)
-                d.ellipse([hx-pr, hy-pr, hx+pr, hy+pr], fill=(255,255,255,int(200*al)))
-            # faint moving dashes on fully drawn links
-            if u > 0.98:
-                _flow_ticks(d, pts, CYAN+(int(180*al),), 3, (t*70 + i*13) % 80)
+                pr = 7 + 3 * math.sin(t * 8 + i)
+                d.ellipse([hx - pr, hy - pr, hx + pr, hy + pr], fill=(255, 255, 255, int(200 * al)))
 
-    # nodes
+    glow_lines(fr, live_segs, CYAN, 12, blur=7, extra=18, alpha=int(140 * al))
+    d = ImageDraw.Draw(fr, 'RGBA')
+    for Q in live_segs:
+        thick_line(d, Q, CYAN + (int(230 * al),), 12, outline=True)
+    for Q, vis in dead_segs:
+        col = (int(CYAN[0] + (RED[0] - CYAN[0]) * cut_u),
+               int(CYAN[1] + (RED[1] - CYAN[1]) * cut_u),
+               int(CYAN[2] + (RED[2] - CYAN[2]) * cut_u),
+               int(230 * al * vis))
+        _dashed(d, Q, col, max(3, int(12 * (1 - 0.5 * cut_u))), t * 90)
+
+    # rings (Loop-style, not leader-dots)
     label_set = set(e.get('labels') or [])
-    for nid,(p,n) in xy.items():
-        x,y = p
-        if not (-40 <= x <= W+40 and -40 <= y <= H+40):
+    candidates = []
+    for nid, (p, n) in xy.items():
+        x, y = p
+        if not (-40 <= x <= W + 40 and -40 <= y <= H + 40):
             continue
-        pop = 0.25
-        nal, nsc = env(t, e['a']+0.2, e['b'], pop, 0.2)
+        nal, nsc = env(t, e['a'] + 0.2, e['b'], 0.25, 0.2)
         if nal <= 0:
             continue
         is_cut = (nid == cut_id)
-        if is_cut and cut_u >= 1:
+        name = n.get('name') or nid.replace('_', ' ').title()
+        show = nid in label_set or (is_cut and t >= cut_t)
+        # unlabeled leftover cities become orphan dots — skip them
+        if not show:
             continue
-        r = 12 * nsc
-        if is_cut and cut_u > 0:
-            # flash then shrink
-            flash = math.sin(cut_u*math.pi)
-            r = 12*(1-0.85*cut_u) + 22*flash*(1-cut_u)
-            fill = (255, int(80+140*(1-cut_u)), int(80*(1-cut_u)))
+        cut_label = f"{name} cut" if (is_cut and t >= cut_t) else None
+        r = 26 * nsc
+        if is_cut and t >= cut_t and cut_u > 0:
+            flash = math.sin(min(1.0, cut_u) * math.pi)
+            r = 26 * (1 - 0.35 * cut_u) + 10 * flash * (1 - 0.5 * cut_u)
+            fill = (255, int(80 + 140 * (1 - cut_u)), int(80 * (1 - cut_u)))
             ring = RED
-            nal *= (1-0.3*cut_u)
+            nal *= (1 - 0.15 * cut_u)
         else:
-            fill = (236, 248, 250)
+            fill = (180, 236, 242)
             ring = CYAN
-        spr = soft_disc(r, fill, ring, ring_w=3)
-        paste(fr, spr, x, y, nal*al, 1.0)
-        if nid in label_set and (not is_cut or cut_u < 0.35):
-            # label sits under the node — no leader line
-            name = n.get('name') or nid.replace('_',' ').title()
-            if is_cut and t >= cut_t:
-                name = name + ' CUT'
-                col = RED
-            else:
-                col = WHITE
-            lab = text_sprite(name, 34, col, stroke=6)
-            paste(fr, lab, x, y+r+22, nal*al, 1.0)
+        spr = soft_disc(r, fill, ring, ring_w=5)
+        paste(fr, spr, x, y, nal * al, 1.0)
+        if show:
+            lab = cut_label if cut_label else name
+            pri = 500 if cut_label else int(400 - abs(x - W / 2) / 8 - abs(y - H / 2) / 8)
+            candidates.append((pri, lab, x, y + r + 28, RED if cut_label else WHITE))
+    for pri, lab, x, y, col in candidates:
+        labels.propose(lab, x, y, col=col, size=34, stroke=6, kind='node',
+                       priority=pri, ax=x, ay=y - 28)
+
 
 def _dashed(d, pts, col, w, phase, on=16, off=12):
     if len(pts) < 2:

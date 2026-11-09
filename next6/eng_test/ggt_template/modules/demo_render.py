@@ -16,13 +16,15 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / 'modules'))
 
 from modules.core import (W, H, Cam, interpolate_cam, apply_hold_drift, plan_glides,
-                          build_mercator, crop_basemap, text_sprite, paste, WHITE, INK)
+                          build_mercator, crop_basemap, text_sprite, paste, WHITE, INK,
+                          apply_reacts, collect_reacts)
 from modules import (network_from_data, flow_from_data, heatmap_from_ne_egypt,
                      timeline_from_events, compile_story, HANDLERS)
 from modules.flow import FlowRoutes, from_eia_data
 from modules.core import load_json
+from modules import labels as labmod
 
-FPS = 12
+FPS = int(os.environ.get('GGT_FPS', '30'))
 TOTAL = 10.0
 OUT = HERE / 'samples'
 SHEET = HERE / 'MODULES_sheet.jpg'
@@ -45,6 +47,7 @@ def render_clip(name, keys, holds, elements, total=TOTAL, fps=FPS, title=''):
         str(mp4)
     ]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    reacts = collect_reacts(elements)
     # keyframe times for the sheet: 1.5, 4.0, 6.8, 9.2
     shots = {}
     want = [1.5, 4.0, 6.8, 9.2]
@@ -52,13 +55,16 @@ def render_clip(name, keys, holds, elements, total=TOTAL, fps=FPS, title=''):
         t = i/fps
         lon,lat,hd = interpolate_cam(keys, t, holds)
         lon,lat,hd,rot = apply_hold_drift(lon, lat, hd, t, keys, holds)
+        lon,lat,hd,rot = apply_reacts(lon, lat, hd, rot, t, reacts)
         cam = Cam(lon, lat, hd, rot)
         rgb = crop_basemap(merc, cam)
         fr = rgb.convert('RGBA')
+        labmod.reset()
         for e in elements:
             fn = HANDLERS.get(e.get('kind'))
             if fn:
                 fn(fr, cam, e, t)
+        labmod.flush(fr)
         if title:
             _title(fr, title)
         proc.stdin.write(np.asarray(fr.convert('RGB')).tobytes())
@@ -115,18 +121,9 @@ def demo_timeline():
     # Story-compiled Suez vs Cape, with a year pill driving 2023→2024
     plan = compile_story('story_suez_cape.json')
     keys, holds = plan['cam_keys'], set(plan['holds'])
-    # overlay a 2023→2024 year clock matching the beats
-    el = []
-    from modules.timeline import Timeline
-    Timeline([
-        {'t': 0.25, 'year': 2023, 'label': 'Red Sea primary'},
-        {'t': 5.2, 'year': 2024, 'label': 'Cape reroute'},
-    ], a=0.0, b=TOTAL, host=el)
-    flow_from_data(0.2, 5.2, year=2023, highlight='suez_canal',
-                   route_ids=['gulf_to_suez','gulf_to_cape'], host=el)
-    flow_from_data(5.2, TOTAL, year=2024, highlight='cape_of_good_hope',
-                   route_ids=['gulf_to_suez','gulf_to_cape'], host=el)
-    print('story plan', json.dumps(plan['report'], default=str), 'errors', plan['errors'])
+    el = list(plan.get('elements') or [])
+    print('story plan', json.dumps(plan['report'], default=str), 'errors', plan['errors'],
+          'kinds', [e.get('kind') for e in el])
     return render_clip('sample_timeline', keys, holds, el, title='TIMELINE + STORY  ·  2023→2024 EIA')
 
 

@@ -7,7 +7,9 @@ and a 0–1 blend into the next key so other modules can retarget.
 """
 from __future__ import annotations
 from PIL import Image, ImageDraw
-from .core import (WHITE, INK, RED, W, H, env, ease, paste, text_sprite, font, load_json)
+from .core import (WHITE, INK, RED, W, H, env, ease, paste, text_sprite, font, load_json,
+                   SAFE_X0, SAFE_Y0, SAFE_X1, SAFE_Y1)
+from . import labels
 
 KIND = 'factory_timeline'
 
@@ -20,7 +22,10 @@ def Timeline(keys, anchor=('scr', W/2, 230), a=0, b=10, host=None, txt='year'):
         else:
             norm.append({'t': k[0], 'year': k[1]})
     norm = sorted(norm, key=lambda x: x['t'])
-    e = dict(kind=KIND, keys=norm, anchor=anchor, a=a, b=b, txt=txt, layer='top')
+    reacts = [{'t': float(k['t']), 'pan_h': 0.025, 'rot': 0.40, 'dur': 0.30}
+              for k in norm[1:]]
+    e = dict(kind=KIND, keys=norm, anchor=anchor, a=a, b=b, txt=txt, layer='top',
+             cam_reacts=reacts)
     return _emit(e, host)
 
 def from_events(a, b, times=None, host=None):
@@ -56,59 +61,86 @@ def _emit(e, host):
     except Exception:
         return e
 
+
 def _pill(year, sub=''):
+    """Year chrome ~9% of frame height, subtitle squeezed to <= 3 words."""
+    from .labels import squeeze
     ytxt = str(int(year))
-    tf = font(72)
-    sf = font(28) if sub else None
-    dummy = Image.new('RGBA',(8,8)); d=ImageDraw.Draw(dummy)
-    bx = d.textbbox((0,0), ytxt, font=tf)
-    tw = bx[2]-bx[0]
-    th = bx[3]-bx[1]
+    sub = squeeze(sub, 3) if sub else ''
+    target = int(round(0.09 * H))          # pill height
+    year_fs = max(72, int(target * 0.62))  # ~107 when target=173
+    sub_fs = 32 if sub else 0
+    tf = font(year_fs)
+    sf = font(sub_fs) if sub else None
+    dummy = Image.new('RGBA', (8, 8)); d = ImageDraw.Draw(dummy)
+    bx = d.textbbox((0, 0), ytxt, font=tf)
+    tw, th = bx[2] - bx[0], bx[3] - bx[1]
     sw = sh = 0
     if sub:
-        sb = d.textbbox((0,0), sub, font=sf)
-        sw, sh = sb[2]-sb[0], sb[3]-sb[1]
-    pad_x, pad_y = 28, 14
-    w = max(tw, sw) + pad_x*2
-    h = th + (sh+6 if sub else 0) + pad_y*2
-    im = Image.new('RGBA', (int(w), int(h)), (0,0,0,0))
+        sb = d.textbbox((0, 0), sub, font=sf)
+        sw, sh = sb[2] - sb[0], sb[3] - sb[1]
+    pad_x, pad_y = 28, 16
+    w = max(tw, sw) + pad_x * 2
+    h = th + (sh + 6 if sub else 0) + pad_y * 2
+    # pad extra so total height is ~9% H
+    if h < target:
+        extra = target - h
+        pad_y += extra // 2
+        h = th + (sh + 6 if sub else 0) + pad_y * 2
+    im = Image.new('RGBA', (int(w), int(h)), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle([0,0,w-1,h-1], radius=18, fill=RED+(235,), outline=(255,255,255,230), width=3)
-    d.text(((w-tw)/2, pad_y-bx[1]-2), ytxt, font=tf, fill=WHITE+(255,))
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=22, fill=RED + (235,), outline=(255, 255, 255, 230), width=3)
+    d.text(((w - tw) / 2, pad_y - bx[1] - 2), ytxt, font=tf, fill=WHITE + (255,))
     if sub:
-        d.text(((w-sw)/2, pad_y+th+2), sub, font=sf, fill=(255,230,230,255,))
+        d.text(((w - sw) / 2, pad_y + th + 2), sub, font=sf, fill=(255, 230, 230, 255))
     return im
+
 
 def draw(fr, view, e, t):
     al, sc = env(t, e['a'], e['b'], 0.25, 0.18)
     if al <= 0:
         return
     year, u, key, nxt = active(e, t)
-    # odometer: if we are within 0.35s after a key change, roll digits
     roll = 0.0
     prev_year = year
-    for k in e['keys']:
+    prev_sub = ''
+    for i, k in enumerate(e['keys']):
         if 0 <= t - k['t'] < 0.4:
-            # find previous
-            idx = e['keys'].index(k)
-            if idx > 0:
-                prev_year = e['keys'][idx-1]['year']
+            if i > 0:
+                prev_year = e['keys'][i - 1]['year']
+                prev_sub = e['keys'][i - 1].get('label', '')
                 year = k['year']
-                roll = 1 - (t-k['t'])/0.4
+                roll = 1 - (t - k['t']) / 0.4
             break
     sub = key.get('label') or ''
+    # geo-anchor on the active key (lon/lat) falling back to view of stored coords
+    def _pos(k, spr):
+        if k.get('lon') is not None and k.get('lat') is not None:
+            x, y = view(k['lon'], k['lat'])
+            y = y - spr.height / 2 - 48
+            return x, y
+        anc = e.get('anchor') or ('scr', W / 2, 230)
+        if anc[0] == 'geo':
+            return view(anc[1], anc[2])
+        return (anc[1] if anc[0] == 'scr' else W / 2,
+                anc[2] if anc[0] == 'scr' else 230)
+
+    def _clamp(spr, x, y):
+        hw, hh = spr.width / 2, spr.height / 2
+        return (min(max(x, SAFE_X0 + hw), SAFE_X1 - hw),
+                min(max(y, SAFE_Y0 + hh), SAFE_Y1 - hh))
+
     if roll > 0.02:
-        a = _pill(prev_year, e['keys'][max(0, e['keys'].index(key)-1)].get('label',''))
-        b = _pill(year, key.get('label',''))
-        # slide old up, new in from below
-        anc = e.get('anchor') or ('scr', W/2, 230)
-        x = anc[1] if anc[0]=='scr' else W/2
-        y = anc[2] if anc[0]=='scr' else 230
-        paste(fr, a, x, y - 40*(1-roll), al*(roll), 1.0)
-        paste(fr, b, x, y + 40*roll, al, 1.0)
+        a = _pill(prev_year, prev_sub)
+        b = _pill(year, key.get('label', ''))
+        x, y = _clamp(b, *_pos(key, b))
+        paste(fr, a, x, y - 40 * (1 - roll), al * roll, 1.0)
+        paste(fr, b, x, y + 40 * roll, al, 1.0)
+        spr = b
     else:
         spr = _pill(year, sub)
-        anc = e.get('anchor') or ('scr', W/2, 230)
-        x = anc[1] if anc[0]=='scr' else W/2
-        y = anc[2] if anc[0]=='scr' else 230
+        x, y = _clamp(spr, *_pos(key, spr))
         paste(fr, spr, x, y, al, sc)
+    # reserve chrome slot; the pill itself is already painted
+    labels.propose(str(int(year)), x, y, kind='year', priority=100,
+                   size=int(0.09 * H), figure=False, ax=x, ay=y, draw=False)

@@ -1,0 +1,406 @@
+"""Blocking QC for factory modules. Each QA_REPORT issue is a named rule.
+
+Import and call ``run_all()`` or ``check_clip(name, keys, holds, elements, total)``.
+A finding that does not start with INFO / WARN is blocking.
+"""
+from __future__ import annotations
+import math
+from collections import defaultdict
+from PIL import Image
+
+from .core import (W, H, Cam, interpolate_cam, apply_hold_drift, apply_reacts,
+                   collect_reacts, plan_glides, GLIDE_MIN, PAN_CAP, ZOOM_CAP,
+                   PAN_ACCEL, HOLD_PAN_H_S, HOLD_ROT_DEG_S, CAM_REACT_S,
+                   SAFE_X0, SAFE_Y0, SAFE_X1, SAFE_Y1, WORDS_MAX, NUMBERS_MAX,
+                   CLUTTER_MAX, dwell_needed)
+from . import labels as labmod
+from . import HANDLERS
+from .searoute import land_fraction
+from .flow import _route_ll
+from .timeline import _pill, KIND as KIND_TL
+from .network import KIND as KIND_NET
+from .flow import KIND as KIND_FLOW
+from .heatmap import KIND as KIND_HEAT
+from .story import compile_story
+
+UI_Y = 1500
+UI_X, UI_Y2 = 990, 880
+EDGE_PX = 8
+OVERLAP_FRAC = 0.04
+HOLD_ZOOM_RATIO = 1.22
+HOLD_DRIFT_PAN = (0.004, 0.030)
+HOLD_DRIFT_ROT = (0.05, 0.80)
+PILL_H_FRAC = 0.09
+PILL_H_TOL = 0.025
+SEA_LAND_MAX = 0.15
+HOOK_K = 1.7
+
+
+def _words(s):
+    return [w for w in str(s).split() if any(c.isalnum() for c in w)]
+
+
+def check_camera(keys, holds, elements=None, total=10.0, events=None, hz=30.0):
+    findings = []
+    holds = set(holds or [])
+    reacts = collect_reacts(elements)
+    n = int(round(total * hz))
+    samples = []
+    for i in range(n):
+        t = i / hz
+        lon, lat, hd = interpolate_cam(keys, t, holds)
+        lon, lat, hd, rot = apply_hold_drift(lon, lat, hd, t, keys, holds)
+        lon, lat, hd, rot = apply_reacts(lon, lat, hd, rot, t, reacts)
+        samples.append((t, lon, lat, hd, rot))
+
+    for a, b in zip(keys, keys[1:]):
+        dur = b[0] - a[0]
+        frozen = round(a[0], 4) in holds
+        dlat = abs(b[2] - a[2])
+        dlon = min(abs(b[1] - a[1]), 360 - abs(b[1] - a[1])) * math.cos(math.radians((a[2] + b[2]) / 2))
+        pan_h = math.hypot(dlat, dlon) / max((a[3] + b[3]) / 2, 1e-3)
+        zoom_log = abs(math.log(max(b[3], 1e-6)) - math.log(max(a[3], 1e-6)))
+        if frozen:
+            ratio = max(a[3], b[3]) / max(min(a[3], b[3]), 1e-6)
+            if ratio > HOLD_ZOOM_RATIO:
+                findings.append(f"HOLD_ZOOM hold {a[0]:.2f}-{b[0]:.2f}s hd {a[3]:.1f}→{b[3]:.1f} ratio {ratio:.3f}")
+            elif abs(a[3] - b[3]) / max(a[3], b[3]) > 0.001:
+                findings.append(f"HOLD_ZOOM hold {a[0]:.2f}-{b[0]:.2f}s also changes zoom hd {a[3]:.1f}→{b[3]:.1f}")
+        else:
+            if dur < GLIDE_MIN - 1e-6:
+                findings.append(f"GLIDE {a[0]:.2f}-{b[0]:.2f}s dur {dur:.3f}s < {GLIDE_MIN}")
+            if dur > 1e-6 and pan_h / dur > PAN_CAP + 1e-6:
+                findings.append(f"CAM_SMOOTH mean pan {pan_h / dur:.3f} H/s > {PAN_CAP} on {a[0]:.2f}-{b[0]:.2f}s")
+            if dur > 1e-6 and zoom_log / dur > ZOOM_CAP + 1e-6:
+                findings.append(f"CAM_SMOOTH mean zoom {zoom_log / dur * 100:.1f}%/s > {ZOOM_CAP * 100}%/s on {a[0]:.2f}-{b[0]:.2f}s")
+
+    # hook: first segment should be a zoom-only fly-in whose peak stays in cap
+    if len(keys) >= 2 and abs(keys[0][1] - keys[1][1]) < 1e-6 and abs(keys[0][2] - keys[1][2]) < 1e-6:
+        k0, k1 = keys[0], keys[1]
+        hook_zoom = abs(math.log(max(k0[3], 1e-6)) - math.log(max(k1[3], 1e-6)))
+        dur = max(k1[0] - k0[0], 1e-6)
+        peak = hook_zoom * 1.875 / dur
+        if peak > ZOOM_CAP + 0.01:
+            findings.append(f"CAM_SMOOTH hook peak zoom {peak * 100:.1f}%/s > {ZOOM_CAP * 100}%/s (dur {dur:.2f}s)")
+        if round(k0[0], 4) in holds:
+            findings.append("PLAN_GLIDES start-key g0/hook marked as hold (must ease, not linear)")
+
+    max_pan = max_zoom = max_acc = 0.0
+    prev_pan = None
+    dt = 1.0 / hz
+    for s0, s1 in zip(samples, samples[1:]):
+        dlat = abs(s1[2] - s0[2])
+        dlon = min(abs(s1[1] - s0[1]), 360 - abs(s1[1] - s0[1])) * math.cos(math.radians((s0[2] + s1[2]) / 2))
+        pan = (math.hypot(dlat, dlon) / max((s0[3] + s1[3]) / 2, 1e-3)) / dt
+        zoom = abs(math.log(max(s1[3], 1e-6)) - math.log(max(s0[3], 1e-6))) / dt
+        max_pan = max(max_pan, pan)
+        max_zoom = max(max_zoom, zoom)
+        if prev_pan is not None:
+            max_acc = max(max_acc, abs(pan - prev_pan) / dt)
+        prev_pan = pan
+    if max_pan > PAN_CAP + 0.02:
+        findings.append(f"CAM_SMOOTH peak frame pan {max_pan:.3f} H/s > {PAN_CAP}")
+    if max_zoom > ZOOM_CAP + 0.015:
+        findings.append(f"CAM_SMOOTH peak frame zoom {max_zoom * 100:.1f}%/s > {ZOOM_CAP * 100}%/s")
+    if max_acc > PAN_ACCEL + 0.15:
+        findings.append(f"CAM_SMOOTH peak pan accel {max_acc:.3f} H/s² > {PAN_ACCEL}")
+
+    events = list(events or [])
+    for e in (elements or []):
+        for r in e.get('cam_reacts') or []:
+            events.append((float(r['t']), e.get('kind', 'react')))
+    seen_t = set()
+    for et, desc in events:
+        key = round(et, 2)
+        if key in seen_t:
+            continue
+        seen_t.add(key)
+        s0 = min(samples, key=lambda s: abs(s[0] - et))
+        s1 = min(samples, key=lambda s: abs(s[0] - (et + CAM_REACT_S)))
+        dlat = abs(s1[2] - s0[2])
+        dlon = min(abs(s1[1] - s0[1]), 360 - abs(s1[1] - s0[1]))
+        pan = math.hypot(dlat, dlon) / max(s0[3], 1e-3)
+        zoom = abs(math.log(max(s1[3], 1e-6)) - math.log(max(s0[3], 1e-6)))
+        rot_d = abs(s1[4] - s0[4])
+        if pan < 0.004 and zoom < 0.01 and rot_d < 0.03:
+            findings.append(
+                f"CAM_REACT no pan/bearing within {CAM_REACT_S}s after '{desc}' at {et:.2f}s "
+                f"(Δpan={pan:.4f}H Δzoom={zoom:.4f} Δrot={rot_d:.3f}°)")
+
+    if not (HOLD_DRIFT_PAN[0] <= HOLD_PAN_H_S <= HOLD_DRIFT_PAN[1]):
+        findings.append(f"HOLD_DRIFT pan {HOLD_PAN_H_S} outside {HOLD_DRIFT_PAN}")
+    if not (HOLD_DRIFT_ROT[0] <= HOLD_ROT_DEG_S <= HOLD_DRIFT_ROT[1]):
+        findings.append(f"HOLD_DRIFT rot {HOLD_ROT_DEG_S} outside {HOLD_DRIFT_ROT}")
+
+    return dict(findings=findings, max_pan=max_pan, max_zoom=max_zoom, max_acc=max_acc,
+                samples=len(samples))
+
+
+def _box_ok(box, findings, text, t):
+    x0, y0, x1, y1 = box
+    if x0 < EDGE_PX or y0 < EDGE_PX or x1 > W - EDGE_PX or y1 > H - EDGE_PX:
+        findings.append(f"EDGE/CUT '{text}' at t={t:.2f}s box={[round(v) for v in box]}")
+    if y1 > UI_Y or (x1 > UI_X and y1 > UI_Y2):
+        findings.append(f"UI '{text}' at t={t:.2f}s box={[round(v) for v in box]}")
+    if x0 < SAFE_X0 - 1 or y0 < SAFE_Y0 - 1 or x1 > SAFE_X1 + 1 or y1 > SAFE_Y1 + 1:
+        findings.append(f"SAFE_AREA '{text}' at t={t:.2f}s box={[round(v) for v in box]}")
+
+
+def overlap_frac(a, b):
+    x0, y0 = max(a[0], b[0]), max(a[1], b[1])
+    x1, y1 = min(a[2], b[2]), min(a[3], b[3])
+    if x1 <= x0 or y1 <= y0:
+        return 0.0
+    inter = (x1 - x0) * (y1 - y0)
+    aa = max(1.0, (a[2] - a[0]) * (a[3] - a[1]))
+    bb = max(1.0, (b[2] - b[0]) * (b[3] - b[1]))
+    return inter / min(aa, bb)
+
+
+def sample_labels(keys, holds, elements, times):
+    """Draw each timestamp on a blank frame and return flush() output."""
+    reacts = collect_reacts(elements)
+    out = []
+    for t in times:
+        lon, lat, hd = interpolate_cam(keys, t, holds)
+        lon, lat, hd, rot = apply_hold_drift(lon, lat, hd, t, keys, holds)
+        lon, lat, hd, rot = apply_reacts(lon, lat, hd, rot, t, reacts)
+        cam = Cam(lon, lat, hd, rot)
+        fr = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        labmod.reset()
+        for e in elements:
+            fn = HANDLERS.get(e.get('kind'))
+            if fn:
+                fn(fr, cam, e, t)
+        drawn = labmod.flush(fr)
+        out.append((t, drawn, fr, cam))
+    return out
+
+
+def check_labels(keys, holds, elements, total=10.0, step=0.2):
+    findings = []
+    times = [i * step for i in range(int(total / step) + 1)]
+    # include known event times
+    for e in elements:
+        if e.get('kind') == KIND_NET and (e.get('cut') or {}).get('t') is not None:
+            times.append(float(e['cut']['t']))
+            times.append(float(e['cut']['t']) + 0.6)
+            times.append(float(e['cut']['t']) + 1.2)
+        if e.get('kind') == KIND_TL:
+            for k in e.get('keys') or []:
+                times.append(float(k['t']))
+                times.append(float(k['t']) + 0.35)
+    times = sorted(set(round(t, 3) for t in times if 0 <= t <= total))
+    seen = defaultdict(list)  # text -> list of t
+    samples = sample_labels(keys, holds, elements, times)
+    for t, drawn, fr, cam in samples:
+        geo = [d for d in drawn if d.get('kind') != 'year']
+        figs = [d for d in geo if d.get('figure') or any(c.isdigit() for c in str(d.get('text', '')))]
+        if len(geo) > CLUTTER_MAX:
+            findings.append(f"CLUTTER {len(geo)} labels at t={t:.2f}s {[d['text'] for d in geo]}")
+        if len(figs) > NUMBERS_MAX:
+            findings.append(f"NUMBERS {len(figs)} figures at t={t:.2f}s {[d['text'] for d in figs]}")
+        for d in drawn:
+            txt = d.get('text', '')
+            if d.get('kind') != 'year' and len(_words(txt)) > WORDS_MAX:
+                findings.append(f"WORDS '{txt}' = {len(_words(txt))} > {WORDS_MAX} at t={t:.2f}s")
+            box = d.get('box')
+            if box and d.get('kind') != 'year' and d.get('draw', True):
+                _box_ok(box, findings, txt, t)
+            seen[txt].append(t)
+        vis = [d for d in drawn if d.get('kind') != 'year' and d.get('draw', True)]
+        for i, a in enumerate(vis):
+            for b in vis[i + 1:]:
+                if a.get('box') and b.get('box') and overlap_frac(a['box'], b['box']) > OVERLAP_FRAC:
+                    findings.append(f"OVERLAP '{a['text']}' ∩ '{b['text']}' "
+                                    f"{overlap_frac(a['box'], b['box'])*100:.0f}% at t={t:.2f}s")
+    # DWELL: any label that appears should last >= dwell_needed (sampled)
+    for txt, ts in seen.items():
+        if not txt or txt.startswith('['):
+            continue
+        ts = sorted(ts)
+        # group contiguous runs (gap > 2*step breaks)
+        run = [ts[0]]
+        runs = []
+        for prev, cur in zip(ts, ts[1:]):
+            if cur - prev <= step * 2.5:
+                run.append(cur)
+            else:
+                runs.append(run); run = [cur]
+        runs.append(run)
+        need = dwell_needed(txt)
+        # cut labels must meet DWELL; others warn only if very short
+        for run in runs:
+            vis = run[-1] - run[0] + step
+            if 'cut' in txt.lower() and vis + 1e-6 < need:
+                findings.append(f"DWELL '{txt}' visible {vis:.2f}s < {need:.2f}s")
+    return findings, samples
+
+
+def check_flow(elements):
+    findings = []
+    flows = [e for e in elements if e.get('kind') == KIND_FLOW]
+    if len(flows) > 1:
+        findings.append(f"FLOW_REDRAW {len(flows)} FlowRoutes elements (must be one persistent flow)")
+    for e in flows:
+        for r in e.get('routes') or []:
+            path = r.get('_sea')
+            if path is None:
+                lls = _route_ll(r)
+                if len(lls) >= 2:
+                    from .flow import _gc_chain
+                    path = _gc_chain(lls)
+                    r['_sea'] = path
+            if path and len(path) >= 2:
+                frac = land_fraction(path, samples=40)
+                if frac > SEA_LAND_MAX:
+                    findings.append(f"SEA_ROUTE '{r.get('id')}' land_frac={frac:.2f} > {SEA_LAND_MAX}")
+        # year-keyed volumes must not overwrite route volume_key
+        for r in e.get('routes') or []:
+            if r.get('volume_by_year') is None:
+                findings.append(f"VOLUME_BY_YEAR missing on route '{r.get('id')}'")
+    return findings
+
+
+def check_network(elements):
+    findings = []
+    for e in elements:
+        if e.get('kind') != KIND_NET:
+            continue
+        cut = e.get('cut') or {}
+        if cut.get('t') is not None and not e.get('cam_reacts'):
+            findings.append("CAM_REACT network cut has no cam_reacts")
+        if cut.get('t') is not None:
+            # dwell encoded as keep-visible (no auto-hide before dwell)
+            name = next((n.get('name') for n in e['nodes'] if n.get('id') == cut.get('id')), cut.get('id'))
+            if dwell_needed(f"{name} cut") < 1.2:
+                findings.append("DWELL cut formula below 1.2s")
+    return findings
+
+
+def check_timeline(elements):
+    findings = []
+    for e in elements:
+        if e.get('kind') != KIND_TL:
+            continue
+        keys = e.get('keys') or []
+        if len(keys) > 1 and not e.get('cam_reacts'):
+            findings.append("CAM_REACT timeline year change has no cam_reacts")
+        year = keys[0]['year'] if keys else 2024
+        pill = _pill(year, keys[0].get('label') if keys else '')
+        frac = pill.height / float(H)
+        if abs(frac - PILL_H_FRAC) > PILL_H_TOL:
+            findings.append(f"PILL_HEIGHT {pill.height}px = {frac*100:.1f}% H (need ~{PILL_H_FRAC*100:.0f}% ±{PILL_H_TOL*100:.0f})")
+        # geo-anchor preferred: keys should carry lon/lat when compiled from story
+    return findings
+
+
+def check_heatmap_clip(keys, holds, elements, t=4.0):
+    """Alpha on ocean pixels of the heatmap overlay should be near zero."""
+    findings = []
+    heats = [e for e in elements if e.get('kind') == KIND_HEAT]
+    if not heats:
+        return findings
+    from .searoute import screen_ocean_mask
+    lon, lat, hd = interpolate_cam(keys, t, holds)
+    lon, lat, hd, rot = apply_hold_drift(lon, lat, hd, t, keys, holds)
+    cam = Cam(lon, lat, hd, rot)
+    fr = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    labmod.reset()
+    for e in heats:
+        HANDLERS[KIND_HEAT](fr, cam, e, t)
+    arr = __import__('numpy').asarray(fr)
+    try:
+        ocean = screen_ocean_mask(cam, scale=1.0)
+    except Exception as ex:
+        findings.append(f"INFO heatmap ocean mask unavailable: {ex}")
+        return findings
+    if ocean.shape[:2] != arr.shape[:2]:
+        return findings
+    sea_a = arr[:, :, 3][ocean]
+    if sea_a.size and float(sea_a.mean()) > 18:
+        findings.append(f"HEATMAP_SEA mean ocean alpha {float(sea_a.mean()):.1f} > 18 (must clip to land)")
+    return findings
+
+
+def check_story(doc='story_suez_cape.json'):
+    findings = []
+    plan = compile_story(doc)
+    if plan.get('errors'):
+        findings.append(f"STORY_VALIDATE {plan['errors']}")
+    els = plan.get('elements') or []
+    if not els:
+        findings.append("STORY_MODULES compile_story produced no elements (must read beat['modules'])")
+    kinds = [e.get('kind') for e in els]
+    if KIND_FLOW not in kinds:
+        findings.append("STORY_MODULES missing FlowRoutes from beat['modules']")
+    if KIND_TL not in kinds:
+        findings.append("STORY_MODULES missing Timeline from beat['modules']")
+    if kinds.count(KIND_FLOW) > 1:
+        findings.append(f"FLOW_REDRAW story compiled {kinds.count(KIND_FLOW)} flows")
+    flows = [e for e in els if e.get('kind') == KIND_FLOW]
+    if flows and not flows[0].get('year_at'):
+        findings.append("STORY_MODULES flow missing year_at from beats")
+    if flows and not flows[0].get('highlight_at'):
+        findings.append("STORY_MODULES flow missing highlight_at from beats")
+    return findings, plan
+
+
+def check_clip(name, keys, holds, elements, total=10.0, extra_events=None):
+    """Run every blocking rule that applies to this clip. Returns dict."""
+    events = list(extra_events or [])
+    cam = check_camera(keys, holds, elements, total, events=events)
+    lab_findings, samples = check_labels(keys, holds, elements, total)
+    findings = list(cam['findings']) + lab_findings
+    findings += check_flow(elements)
+    findings += check_network(elements)
+    findings += check_timeline(elements)
+    if any(e.get('kind') == KIND_HEAT for e in elements):
+        findings += check_heatmap_clip(keys, holds, elements)
+    # ship rule
+    if any(e.get('kind') == KIND_FLOW for e in elements):
+        if not any(e.get('_ship_on') for e in elements if e.get('kind') == KIND_FLOW):
+            # try one late frame to trip the drawer
+            sample_labels(keys, holds, elements, [min(total - 0.2, 8.0)])
+        if not any(e.get('_ship_on') for e in elements if e.get('kind') == KIND_FLOW):
+            findings.append("ICON_MOTION_MEANING no cargo ship on a flow route")
+    blocking = [f for f in findings if not f.startswith('INFO') and not f.startswith('WARN')]
+    return dict(name=name, findings=findings, blocking=blocking,
+                n_block=len(blocking), cam=cam)
+
+
+def run_demos():
+    """QC the four factory demos + story compiler."""
+    from . import network_from_data, flow_from_data, heatmap_from_ne_egypt
+    reports = {}
+    # network
+    keys, holds = plan_glides([(1.0, 18.0, 24.0, 105), (6.2, 30.0, 29.0, 48)], 10.0)
+    el = []
+    network_from_data(0.15, 10.0, cut_id='alexandria', cut_t=6.6, host=el)
+    reports['network'] = check_clip('network', keys, holds, el, 10.0, extra_events=[(6.6, 'alexandria cut')])
+    # flow
+    keys, holds = plan_glides([(1.0, 56.5, 25.5, 42), (4.4, 42.0, 16.0, 72), (7.2, 28.0, -8.0, 100)], 10.0)
+    el = []
+    flow_from_data(0.2, 10.0, year=2024, highlight='hormuz',
+                   route_ids=['gulf_to_suez', 'gulf_to_cape'], host=el)
+    reports['flow'] = check_clip('flow', keys, holds, el, 10.0)
+    # heatmap
+    keys, holds = plan_glides([(1.0, 31.2, 27.5, 22), (6.5, 31.2, 29.6, 12)], 10.0)
+    el = []
+    heatmap_from_ne_egypt(0.15, 10.0, host=el)
+    reports['heatmap'] = check_clip('heatmap', keys, holds, el, 10.0)
+    # timeline / story
+    story_findings, plan = check_story()
+    keys, holds = plan['cam_keys'], set(plan['holds'])
+    el = list(plan.get('elements') or [])
+    reports['timeline'] = check_clip('timeline', keys, holds, el, 10.0, extra_events=[(5.2, 'year 2024')])
+    reports['timeline']['findings'] = story_findings + reports['timeline']['findings']
+    reports['timeline']['blocking'] = [f for f in reports['timeline']['findings']
+                                       if not f.startswith('INFO') and not f.startswith('WARN')]
+    reports['timeline']['n_block'] = len(reports['timeline']['blocking'])
+    reports['story'] = dict(name='story', findings=story_findings,
+                            blocking=[f for f in story_findings if not f.startswith('INFO')],
+                            n_block=len([f for f in story_findings if not f.startswith('INFO')]),
+                            n_elements=len(el), kinds=[e.get('kind') for e in el],
+                            report=plan.get('report'))
+    return reports

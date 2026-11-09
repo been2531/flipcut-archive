@@ -1,0 +1,265 @@
+"""Sea-routing: keep Flow paths over water instead of raw great-circles over land.
+
+Ocean mask is sampled from the Natural Earth + GEBCO basemap already used
+by the factory (no new dataset). Short hops (< ~300 km) and painted canals
+(Suez, Panama) are allowed so lock-to-lock segments stay on the map.
+"""
+from __future__ import annotations
+import heapq, math, os
+import numpy as np
+from PIL import Image
+from .core import (MERC_CACHE, MERC_W, BM_EQ, build_mercator, wx, wy, lat_of,
+                   great_circle, polyline_len)
+
+STEP = 1.5  # degrees
+LAT_MIN, LAT_MAX = -70.0, 75.0
+CACHE = '/tmp/ggt_factory_ocean_1p5deg.npy'
+_GRID = None
+_PATH_MEMO = {}
+
+# Thin canals that a 1.5° ocean mask would miss
+WATERWAYS = [
+    # Suez Canal ~32.35E, 29.9N → 31.3N
+    *[(32.35, 29.7 + i * 0.25) for i in range(9)],
+    # Panama
+    *[(-79.7 + i * 0.15, 9.1) for i in range(6)],
+]
+
+
+def _ocean_from_rgb(r, g, b):
+    return (b > r + 8) & (b > g - 8) & (b > 35)
+
+
+def _grid():
+    global _GRID
+    if _GRID is not None:
+        return _GRID
+    lons = np.arange(-180.0, 180.0, STEP)
+    lats = np.arange(LAT_MIN, LAT_MAX + STEP * 0.5, STEP)
+    path = CACHE
+    if os.path.exists(path):
+        ocean = np.load(path)
+        if ocean.shape == (len(lats), len(lons)):
+            _GRID = dict(lons=lons, lats=lats, ocean=ocean)
+            return _GRID
+    merc = build_mercator()
+    arr = np.asarray(merc)
+    # sample grid centres
+    xx = np.clip(((lons + 180.0) / 360.0 * MERC_W).astype(np.int32), 0, MERC_W - 1)
+    yy = []
+    for la in lats:
+        yy.append(int(np.clip(wy(la), 0, MERC_W - 1)))
+    yy = np.array(yy, np.int32)
+    pix = arr[yy[:, None], xx[None, :]]
+    r = pix[:, :, 0].astype(np.int16)
+    g = pix[:, :, 1].astype(np.int16)
+    b = pix[:, :, 2].astype(np.int16)
+    ocean = _ocean_from_rgb(r, g, b)
+    for lo, la in WATERWAYS:
+        i, j = _idx(lo, la, lons, lats)
+        if i is not None:
+            ocean[j, i] = True
+            for dj in (-1, 0, 1):
+                for di in (-1, 0, 1):
+                    jj, ii = j + dj, i + di
+                    if 0 <= jj < ocean.shape[0] and 0 <= ii < ocean.shape[1]:
+                        ocean[jj, ii] = True
+    np.save(path, ocean)
+    _GRID = dict(lons=lons, lats=lats, ocean=ocean)
+    return _GRID
+
+
+def _idx(lon, lat, lons=None, lats=None):
+    g = _GRID or {}
+    lons = lons if lons is not None else g.get('lons')
+    lats = lats if lats is not None else g.get('lats')
+    if lons is None:
+        return None, None
+    i = int(round((lon + 180.0) / STEP))
+    j = int(round((lat - LAT_MIN) / STEP))
+    if not (0 <= i < len(lons) and 0 <= j < len(lats)):
+        return None, None
+    return i, j
+
+
+def is_ocean(lon, lat):
+    g = _grid()
+    i, j = _idx(lon, lat, g['lons'], g['lats'])
+    if i is None:
+        return False
+    return bool(g['ocean'][j, i])
+
+
+def land_fraction(lls, samples=24):
+    if len(lls) < 2:
+        return 0.0
+    # resample along path
+    pts = []
+    for a, b in zip(lls, lls[1:]):
+        pts.extend(great_circle(a[0], a[1], b[0], b[1], n=max(2, samples // max(1, len(lls) - 1)))[:-1])
+    pts.append(lls[-1])
+    n = max(1, len(pts))
+    wet = sum(1 for lo, la in pts if is_ocean(lo, la))
+    return 1.0 - wet / n
+
+
+def _snap_ocean(lon, lat, max_r=8):
+    g = _grid()
+    i0, j0 = _idx(lon, lat, g['lons'], g['lats'])
+    if i0 is None:
+        return lon, lat
+    ocean = g['ocean']
+    if ocean[j0, i0]:
+        return float(g['lons'][i0]), float(g['lats'][j0])
+    H, W = ocean.shape
+    best = None
+    for r in range(1, int(max_r / STEP) + 3):
+        for dj in range(-r, r + 1):
+            for di in range(-r, r + 1):
+                if abs(di) != r and abs(dj) != r:
+                    continue
+                jj, ii = j0 + dj, (i0 + di) % W
+                if not (0 <= jj < H):
+                    continue
+                if ocean[jj, ii]:
+                    d = dj * dj + di * di
+                    if best is None or d < best[0]:
+                        best = (d, float(g['lons'][ii]), float(g['lats'][jj]))
+        if best:
+            return best[1], best[2]
+    return lon, lat
+
+
+def _haversine(a, b):
+    lo1, la1 = math.radians(a[0]), math.radians(a[1])
+    lo2, la2 = math.radians(b[0]), math.radians(b[1])
+    dlo, dla = lo2 - lo1, la2 - la1
+    s = math.sin(dla / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin(dlo / 2) ** 2
+    return 2 * 6371.0 * math.asin(min(1.0, math.sqrt(s)))
+
+
+def sea_path(lon1, lat1, lon2, lat2, n_seg=20):
+    """Great-circle if it stays over water (or is a short canal hop); otherwise A* on the ocean grid."""
+    key = (round(lon1, 2), round(lat1, 2), round(lon2, 2), round(lat2, 2))
+    if key in _PATH_MEMO:
+        return list(_PATH_MEMO[key])
+    gc = great_circle(lon1, lat1, lon2, lat2, n=n_seg)
+    dist = _haversine((lon1, lat1), (lon2, lat2))
+    frac = land_fraction(gc, samples=28)
+    if frac <= 0.10 or dist < 320:
+        _PATH_MEMO[key] = gc
+        return gc
+    g = _grid()
+    ocean, lons, lats = g['ocean'], g['lons'], g['lats']
+    H, W = ocean.shape
+    s = _snap_ocean(lon1, lat1)
+    e = _snap_ocean(lon2, lat2)
+    si, sj = _idx(s[0], s[1], lons, lats)
+    ei, ej = _idx(e[0], e[1], lons, lats)
+    if si is None or ei is None:
+        _PATH_MEMO[key] = gc
+        return gc
+    # A*
+    start, goal = (si, sj), (ei, ej)
+    def heur(i, j):
+        return _haversine((lons[i], lats[j]), (lons[ei], lats[ej]))
+    frontier = [(heur(*start), 0.0, start, None)]
+    came = {}
+    cost = {start: 0.0}
+    found = False
+    neigh = [(-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (-1, 1), (1, -1), (1, 1)]
+    guard = 0
+    while frontier and guard < 40000:
+        guard += 1
+        _f, gcost, node, parent = heapq.heappop(frontier)
+        if node in came:
+            continue
+        came[node] = parent
+        if node == goal:
+            found = True
+            break
+        i, j = node
+        for di, dj in neigh:
+            ni, nj = (i + di) % W, j + dj
+            if not (0 <= nj < H) or not ocean[nj, ni]:
+                continue
+            step = _haversine((lons[i], lats[j]), (lons[ni], lats[nj]))
+            # diagonal slightly longer already via haversine
+            ng = gcost + step
+            nxt = (ni, nj)
+            if ng < cost.get(nxt, 1e18):
+                cost[nxt] = ng
+                heapq.heappush(frontier, (ng + heur(ni, nj), ng, nxt, node))
+    if not found:
+        _PATH_MEMO[key] = gc
+        return gc
+    chain = []
+    n = goal
+    while n is not None:
+        i, j = n
+        chain.append((float(lons[i]), float(lats[j])))
+        n = came.get(n)
+    chain.reverse()
+    # include true endpoints; only GC-fill hops that stay wet (avoid cape-cutting)
+    path = [(lon1, lat1)]
+    if chain:
+        path.append(chain[0])
+        for a, b in zip(chain, chain[1:]):
+            hop = great_circle(a[0], a[1], b[0], b[1], n=4)
+            if land_fraction(hop, samples=6) <= 0.20:
+                path.extend(hop[1:])
+            else:
+                path.append(b)
+    path.append((lon2, lat2))
+    _PATH_MEMO[key] = path
+    return path
+
+
+def sea_chain(lls, n_seg=20):
+    path = []
+    for a, b in zip(lls, lls[1:]):
+        seg = sea_path(a[0], a[1], b[0], b[1], n_seg=n_seg)
+        if path:
+            path.extend(seg[1:])
+        else:
+            path.extend(seg)
+    return path or list(lls)
+
+
+def is_ocean_arr(lons, lats):
+    """Vectorized ocean test. lons/lats are numpy arrays of the same shape."""
+    g = _grid()
+    i = np.round((np.asarray(lons) + 180.0) / STEP).astype(np.int32)
+    j = np.round((np.asarray(lats) - LAT_MIN) / STEP).astype(np.int32)
+    ii = np.clip(i, 0, len(g['lons']) - 1)
+    jj = np.clip(j, 0, len(g['lats']) - 1)
+    valid = (i >= 0) & (i < len(g['lons'])) & (j >= 0) & (j < len(g['lats']))
+    out = np.zeros(np.shape(lons), dtype=bool)
+    out[valid] = g['ocean'][jj[valid], ii[valid]]
+    return out
+
+
+def screen_ocean_mask(cam, scale=0.5):
+    """Boolean ocean mask at (H*scale) x (W*scale), sampled from the basemap
+    (not the 1.5° A* grid — that painted square clip edges on close-ups)."""
+    from .core import W, H, MERC_W, build_mercator
+    merc = np.asarray(build_mercator())
+    hw, hh = int(W * scale), int(H * scale)
+    xs = (np.arange(hw) + 0.5) / scale
+    ys = (np.arange(hh) + 0.5) / scale
+    XX, YY = np.meshgrid(xs, ys)
+    if abs(cam.rot) > 1e-4:
+        cx, cy = W / 2.0, H / 2.0
+        a = -np.radians(cam.rot)
+        dx, dy = XX - cx, YY - cy
+        XX = cx + dx * np.cos(a) - dy * np.sin(a)
+        YY = cy + dx * np.sin(a) + dy * np.cos(a)
+    X = cam.Xc + (XX - W / 2.0) * cam.k
+    Y = cam.Yc + (YY - H / 2.0) * cam.k
+    ix = np.clip(np.round(X).astype(np.int32), 0, merc.shape[1] - 1)
+    iy = np.clip(np.round(Y).astype(np.int32), 0, merc.shape[0] - 1)
+    pix = merc[iy, ix]
+    r = pix[:, :, 0].astype(np.int16)
+    g = pix[:, :, 1].astype(np.int16)
+    b = pix[:, :, 2].astype(np.int16)
+    return _ocean_from_rgb(r, g, b)
