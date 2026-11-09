@@ -1,0 +1,139 @@
+{
+  "source_name": "U.S. Energy Information Administration, World Oil Transit Chokepoints, Table 1",
+  "source_url": "https://www.eia.gov/international/content/analysis/special_topics/world_oil_transit_chokepoints/",
+  "license": "Public domain (U.S. government work)",
+  "attribution": "Courtesy: U.S. Energy Information Administration",
+  "unit": "million barrels per day of crude oil and petroleum liquids",
+  "notes": "Data source as stated by EIA: Short-Term Energy Outlook, February 2026, and EIA analysis based on Vortexa tanker tracking and Panama Canal Authority data, using EIA conversion factors and calculations. 1H25 = first half of 2025. Panama Canal figures are by fiscal year (October 1 to September 30). Danish Straits do not include the Kiel Canal.",
+  "retrieved": "2026-11-10",
+  "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    "1H25"
+  ],
+  "series": {
+    "malacca": {
+      "name": "Strait of Malacca",
+      "values": [
+        22.8,
+        22.1,
+        23.0,
+        24.0,
+        22.5,
+        23.2
+      ],
+      "place": "malacca"
+    },
+    "hormuz": {
+      "name": "Strait of Hormuz",
+      "values": [
+        19.2,
+        19.7,
+        21.9,
+        21.8,
+        20.7,
+        20.9
+      ],
+      "place": "hormuz"
+    },
+    "suez_sumed": {
+      "name": "Suez Canal and SUMED Pipeline",
+      "values": [
+        5.4,
+        5.2,
+        7.3,
+        8.8,
+        4.8,
+        4.9
+      ],
+      "place": "suez_canal"
+    },
+    "bab_el_mandeb": {
+      "name": "Bab el-Mandeb",
+      "values": [
+        5.7,
+        6.0,
+        8.0,
+        9.3,
+        4.1,
+        4.2
+      ],
+      "place": "bab_el_mandeb"
+    },
+    "danish_straits": {
+      "name": "Danish Straits",
+      "values": [
+        3.1,
+        3.1,
+        4.2,
+        5.0,
+        4.9,
+        4.9
+      ],
+      "place": null
+    },
+    "turkish_straits": {
+      "name": "Turkish Straits (Dardanelles)",
+      "values": [
+        3.2,
+        3.3,
+        3.2,
+        3.5,
+        3.6,
+        3.7
+      ],
+      "place": null
+    },
+    "panama": {
+      "name": "Panama Canal",
+      "values": [
+        1.7,
+        1.8,
+        2.2,
+        2.2,
+        2.0,
+        2.3
+      ],
+      "place": "panama_canal"
+    },
+    "cape_of_good_hope": {
+      "name": "Cape of Good Hope",
+      "values": [
+        7.9,
+        7.2,
+        6.1,
+        6.2,
+        9.3,
+        9.1
+      ],
+      "place": "cape_of_good_hope"
+    },
+    "world_maritime": {
+      "name": "World maritime oil trade",
+      "values": [
+        74.1,
+        75.9,
+        78.6,
+        80.2,
+        79.7,
+        79.8
+      ],
+      "place": null
+    },
+    "world_supply": {
+      "name": "World total oil supply",
+      "values": [
+        94.1,
+        95.8,
+        100.6,
+        102.6,
+        103.3,
+        104.4
+      ],
+      "place": null
+    }
+  }
+}

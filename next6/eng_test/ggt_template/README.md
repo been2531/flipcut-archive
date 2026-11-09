@@ -55,3 +55,6 @@ Country fills follow the beat: `flag` (identity/story/intro/who-vs-who), `glow` 
   - Series title only at the start (≤ 2.5 s; 2.4 s so its 7 words pass DWELL).
 - Natural river highlight: fill colour `'reveal'` (`engine.river_reveal`), with no painted band.
 - All rules are blocking, and `check.json.quality` holds the per-beat amateur-look rubric. Full list with origins: `research/ggt_refs/QC_RULES.md`.
+
+## Factory modules
+One map factory, many playlists: see `FACTORY.md` and `modules/`. A new episode is a data file plus a hook→build→twist→close beat file.

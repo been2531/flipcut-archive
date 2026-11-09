@@ -1,0 +1,68 @@
+{
+  "license": "Public domain (Natural Earth)",
+  "attribution": "Courtesy: Natural Earth",
+  "source_url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+  "places": {
+    "malacca": {
+      "name": "Strait of Malacca",
+      "lon": 99.4777,
+      "lat": 4.5152,
+      "source": "Natural Earth 10m geography marine polygon centroid"
+    },
+    "bab_el_mandeb": {
+      "name": "Bab el Mandeb",
+      "lon": 43.4674,
+      "lat": 12.7063,
+      "source": "Natural Earth 10m geography marine polygon centroid"
+    },
+    "gulf_of_suez": {
+      "name": "Gulf of Suez",
+      "lon": 33.2826,
+      "lat": 28.5981,
+      "source": "Natural Earth 10m geography marine polygon centroid"
+    },
+    "gibraltar": {
+      "name": "Strait of Gibraltar",
+      "lon": -5.6593,
+      "lat": 35.9842,
+      "source": "Natural Earth 10m geography marine polygon centroid"
+    },
+    "singapore_strait": {
+      "name": "Strait of Singapore",
+      "lon": 103.932,
+      "lat": 1.336,
+      "source": "Natural Earth 10m geography marine polygon centroid"
+    },
+    "cape_of_good_hope": {
+      "name": "Cape of Good Hope",
+      "lon": 18.441294792583733,
+      "lat": -34.30718352656842,
+      "source": "Natural Earth 10m geography regions points"
+    },
+    "hormuz": {
+      "name": "Strait of Hormuz (derived meeting point)",
+      "lon": 57.20357,
+      "lat": 26.10014,
+      "source": "Derived: midpoint of nearest vertices of Natural Earth 10m marine polygons 'Persian Gulf' and 'Gulf of Oman'. Natural Earth has no named Hormuz polygon.",
+      "gap_deg": 0.0
+    },
+    "panama_canal": {
+      "name": "Panama Canal (corridor midpoint)",
+      "lon": -79.70498,
+      "lat": 9.16749,
+      "source": "Midpoint of Natural Earth populated places Colon (PAN) and Panama City (PAN). Natural Earth has no named Panama Canal polygon."
+    },
+    "suez_canal": {
+      "name": "Suez Canal (southern portal, Suez)",
+      "lon": 32.549941,
+      "lat": 30.004976,
+      "source": "Natural Earth populated place Suez, Egypt (southern canal portal). Northern portal is NE place Bur Said (Port Said)."
+    },
+    "port_said": {
+      "name": "Port Said (Bur Said)",
+      "lon": 32.290008,
+      "lat": 31.25999,
+      "source": "Natural Earth populated place Bur Said, Egypt"
+    }
+  }
+}

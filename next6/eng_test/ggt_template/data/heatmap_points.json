@@ -1,0 +1,1803 @@
+{
+  "license": "Public domain (Natural Earth 10m populated places POP_MAX)",
+  "attribution": "Courtesy: Natural Earth",
+  "source_url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+  "value_field": "pop_max",
+  "note": "Demo uses point populations (POP_MAX), not a GHSL/WorldPop raster. The Heatmap engine also accepts gridded rasters; GHSL (CC BY 4.0, European Commission) and WorldPop (CC BY 4.0) can be dropped in without code changes. No numbers were invented.",
+  "egypt": [
+    {
+      "name": "Shibin el Kom",
+      "lon": 30.899998,
+      "lat": 30.591999,
+      "pop_max": 182900,
+      "adm0_a3": "EGY",
+      "scalerank": 10
+    },
+    {
+      "name": "Benha",
+      "lon": 31.183336,
+      "lat": 30.466665,
+      "pop_max": 167029,
+      "adm0_a3": "EGY",
+      "scalerank": 10
+    },
+    {
+      "name": "Zagazig",
+      "lon": 31.51666,
+      "lat": 30.583332,
+      "pop_max": 285097,
+      "adm0_a3": "EGY",
+      "scalerank": 10
+    },
+    {
+      "name": "Kafr el Sheikh",
+      "lon": 30.935998,
+      "lat": 31.109004,
+      "pop_max": 143970,
+      "adm0_a3": "EGY",
+      "scalerank": 10
+    },
+    {
+      "name": "Tanta",
+      "lon": 31.000009,
+      "lat": 30.790432,
+      "pop_max": 404901,
+      "adm0_a3": "EGY",
+      "scalerank": 7
+    },
+    {
+      "name": "Ismailia",
+      "lon": 32.259984,
+      "lat": 30.590341,
+      "pop_max": 656135,
+      "adm0_a3": "EGY",
+      "scalerank": 7
+    },
+    {
+      "name": "El Mansura",
+      "lon": 31.380038,
+      "lat": 31.050442,
+      "pop_max": 600000,
+      "adm0_a3": "EGY",
+      "scalerank": 7
+    },
+    {
+      "name": "Dumyat",
+      "lon": 31.820011,
+      "lat": 31.420394,
+      "pop_max": 299459,
+      "adm0_a3": "EGY",
+      "scalerank": 7
+    },
+    {
+      "name": "Matruh",
+      "lon": 27.230007,
+      "lat": 31.350424,
+      "pop_max": 103470,
+      "adm0_a3": "EGY",
+      "scalerank": 7
+    },
+    {
+      "name": "El Alamein",
+      "lon": 28.949954,
+      "lat": 30.817071,
+      "pop_max": 7400,
+      "adm0_a3": "EGY",
+      "scalerank": 7
+    },
+    {
+      "name": "El Daba",
+      "lon": 28.433293,
+      "lat": 31.033776,
+      "pop_max": 14212,
+      "adm0_a3": "EGY",
+      "scalerank": 7
+    },
+    {
+      "name": "Salum",
+      "lon": 25.150031,
+      "lat": 31.566974,
+      "pop_max": 7330,
+      "adm0_a3": "EGY",
+      "scalerank": 7
+    },
+    {
+      "name": "Damanhur",
+      "lon": 30.470016,
+      "lat": 31.050442,
+      "pop_max": 500000,
+      "adm0_a3": "EGY",
+      "scalerank": 7
+    },
+    {
+      "name": "Samalut",
+      "lon": 30.710001,
+      "lat": 28.300429,
+      "pop_max": 152097,
+      "adm0_a3": "EGY",
+      "scalerank": 7
+    },
+    {
+      "name": "Mallawi",
+      "lon": 30.839967,
+      "lat": 27.730412,
+      "pop_max": 217365,
+      "adm0_a3": "EGY",
+      "scalerank": 7
+    },
+    {
+      "name": "Beni Mazar",
+      "lon": 30.809995,
+      "lat": 28.490392,
+      "pop_max": 79553,
+      "adm0_a3": "EGY",
+      "scalerank": 7
+    },
+    {
+      "name": "Beni Suef",
+      "lon": 31.09003,
+      "lat": 29.080381,
+      "pop_max": 489450,
+      "adm0_a3": "EGY",
+      "scalerank": 7
+    },
+    {
+      "name": "Rashid",
+      "lon": 30.390021,
+      "lat": 31.460391,
+      "pop_max": 199509,
+      "adm0_a3": "EGY",
+      "scalerank": 7
+    },
+    {
+      "name": "Qasr Farafra",
+      "lon": 27.966551,
+      "lat": 27.067145,
+      "pop_max": 5000,
+      "adm0_a3": "EGY",
+      "scalerank": 7
+    },
+    {
+      "name": "El Qasr",
+      "lon": 28.883291,
+      "lat": 25.700433,
+      "pop_max": 1716,
+      "adm0_a3": "EGY",
+      "scalerank": 7
+    },
+    {
+      "name": "Isna",
+      "lon": 32.549941,
+      "lat": 25.290406,
+      "pop_max": 100000,
+      "adm0_a3": "EGY",
+      "scalerank": 7
+    },
+    {
+      "name": "Qena",
+      "lon": 32.720008,
+      "lat": 26.150457,
+      "pop_max": 302027,
+      "adm0_a3": "EGY",
+      "scalerank": 7
+    },
+    {
+      "name": "Girga",
+      "lon": 31.880007,
+      "lat": 26.330368,
+      "pop_max": 128250,
+      "adm0_a3": "EGY",
+      "scalerank": 7
+    },
+    {
+      "name": "Sohag",
+      "lon": 31.700018,
+      "lat": 26.550407,
+      "pop_max": 600000,
+      "adm0_a3": "EGY",
+      "scalerank": 7
+    },
+    {
+      "name": "Berenice",
+      "lon": 35.48418,
+      "lat": 23.945992,
+      "pop_max": 10,
+      "adm0_a3": "EGY",
+      "scalerank": 7
+    },
+    {
+      "name": "Bur Safaga",
+      "lon": 33.933319,
+      "lat": 26.733729,
+      "pop_max": 32944,
+      "adm0_a3": "EGY",
+      "scalerank": 7
+    },
+    {
+      "name": "El Tur",
+      "lon": 33.614797,
+      "lat": 28.239389,
+      "pop_max": 27628,
+      "adm0_a3": "EGY",
+      "scalerank": 7
+    },
+    {
+      "name": "El Arish",
+      "lon": 33.800562,
+      "lat": 31.124882,
+      "pop_max": 178651,
+      "adm0_a3": "EGY",
+      "scalerank": 7
+    },
+    {
+      "name": "El Giza",
+      "lon": 31.190024,
+      "lat": 30.009989,
+      "pop_max": 2681863,
+      "adm0_a3": "EGY",
+      "scalerank": 6
+    },
+    {
+      "name": "Siwa",
+      "lon": 25.516675,
+      "lat": 29.200012,
+      "pop_max": 23080,
+      "adm0_a3": "EGY",
+      "scalerank": 6
+    },
+    {
+      "name": "El Minya",
+      "lon": 30.749999,
+      "lat": 28.090003,
+      "pop_max": 500000,
+      "adm0_a3": "EGY",
+      "scalerank": 6
+    },
+    {
+      "name": "Kom Ombo",
+      "lon": 32.95002,
+      "lat": 24.469991,
+      "pop_max": 303962,
+      "adm0_a3": "EGY",
+      "scalerank": 6
+    },
+    {
+      "name": "El Kharga",
+      "lon": 30.550011,
+      "lat": 25.440009,
+      "pop_max": 49991,
+      "adm0_a3": "EGY",
+      "scalerank": 6
+    },
+    {
+      "name": "Hurghada",
+      "lon": 33.830018,
+      "lat": 27.230003,
+      "pop_max": 157204,
+      "adm0_a3": "EGY",
+      "scalerank": 6
+    },
+    {
+      "name": "Suez",
+      "lon": 32.549941,
+      "lat": 30.004976,
+      "pop_max": 508335,
+      "adm0_a3": "EGY",
+      "scalerank": 4
+    },
+    {
+      "name": "Bur Said",
+      "lon": 32.290008,
+      "lat": 31.25999,
+      "pop_max": 623864,
+      "adm0_a3": "EGY",
+      "scalerank": 4
+    },
+    {
+      "name": "El Faiyum",
+      "lon": 30.839967,
+      "lat": 29.310031,
+      "pop_max": 316772,
+      "adm0_a3": "EGY",
+      "scalerank": 4
+    },
+    {
+      "name": "Aswan",
+      "lon": 32.898912,
+      "lat": 24.087508,
+      "pop_max": 313442,
+      "adm0_a3": "EGY",
+      "scalerank": 4
+    },
+    {
+      "name": "Asyut",
+      "lon": 31.179947,
+      "lat": 27.18998,
+      "pop_max": 420585,
+      "adm0_a3": "EGY",
+      "scalerank": 4
+    },
+    {
+      "name": "Luxor",
+      "lon": 32.650038,
+      "lat": 25.700019,
+      "pop_max": 609248,
+      "adm0_a3": "EGY",
+      "scalerank": 3
+    },
+    {
+      "name": "Alexandria",
+      "lon": 29.94805,
+      "lat": 31.201965,
+      "pop_max": 4165000,
+      "adm0_a3": "EGY",
+      "scalerank": 2
+    },
+    {
+      "name": "Cairo",
+      "lon": 31.248022,
+      "lat": 30.051906,
+      "pop_max": 11893000,
+      "adm0_a3": "EGY",
+      "scalerank": 99
+    }
+  ],
+  "world_megacities": [
+    {
+      "name": "Belo Horizonte",
+      "lon": -43.91695,
+      "lat": -19.91308,
+      "pop_max": 5575000,
+      "adm0_a3": "BRA",
+      "scalerank": 4
+    },
+    {
+      "name": "Shenzhen",
+      "lon": 114.120177,
+      "lat": 22.554316,
+      "pop_max": 7581000,
+      "adm0_a3": "CHN",
+      "scalerank": 2
+    },
+    {
+      "name": "Zibo",
+      "lon": 118.048047,
+      "lat": 36.801934,
+      "pop_max": 3061000,
+      "adm0_a3": "CHN",
+      "scalerank": 2
+    },
+    {
+      "name": "Minneapolis",
+      "lon": -93.253732,
+      "lat": 44.981925,
+      "pop_max": 2616000,
+      "adm0_a3": "USA",
+      "scalerank": 2
+    },
+    {
+      "name": "Honolulu",
+      "lon": -157.859944,
+      "lat": 21.308822,
+      "pop_max": 786000,
+      "adm0_a3": "USA",
+      "scalerank": 2
+    },
+    {
+      "name": "Seattle",
+      "lon": -122.341931,
+      "lat": 47.571948,
+      "pop_max": 3074000,
+      "adm0_a3": "USA",
+      "scalerank": 2
+    },
+    {
+      "name": "Phoenix",
+      "lon": -112.071938,
+      "lat": 33.541926,
+      "pop_max": 3551000,
+      "adm0_a3": "USA",
+      "scalerank": 2
+    },
+    {
+      "name": "San Diego",
+      "lon": -117.181936,
+      "lat": 32.82197,
+      "pop_max": 2916000,
+      "adm0_a3": "USA",
+      "scalerank": 2
+    },
+    {
+      "name": "St. Louis",
+      "lon": -90.241926,
+      "lat": 38.636964,
+      "pop_max": 2199000,
+      "adm0_a3": "USA",
+      "scalerank": 2
+    },
+    {
+      "name": "New Orleans",
+      "lon": -90.041913,
+      "lat": 29.996948,
+      "pop_max": 785000,
+      "adm0_a3": "USA",
+      "scalerank": 2
+    },
+    {
+      "name": "Dallas",
+      "lon": -96.841963,
+      "lat": 32.82197,
+      "pop_max": 4798000,
+      "adm0_a3": "USA",
+      "scalerank": 2
+    },
+    {
+      "name": "Maracaibo",
+      "lon": -71.661924,
+      "lat": 10.731923,
+      "pop_max": 2072000,
+      "adm0_a3": "VEN",
+      "scalerank": 2
+    },
+    {
+      "name": "Boston",
+      "lon": -71.07196,
+      "lat": 42.331906,
+      "pop_max": 4467000,
+      "adm0_a3": "USA",
+      "scalerank": 2
+    },
+    {
+      "name": "Tampa",
+      "lon": -82.460567,
+      "lat": 27.948934,
+      "pop_max": 2314000,
+      "adm0_a3": "USA",
+      "scalerank": 2
+    },
+    {
+      "name": "Philadelphia",
+      "lon": -75.171942,
+      "lat": 40.001919,
+      "pop_max": 5492000,
+      "adm0_a3": "USA",
+      "scalerank": 2
+    },
+    {
+      "name": "Detroit",
+      "lon": -83.082002,
+      "lat": 42.331906,
+      "pop_max": 4101000,
+      "adm0_a3": "USA",
+      "scalerank": 2
+    },
+    {
+      "name": "Anchorage",
+      "lon": -149.900215,
+      "lat": 61.21997,
+      "pop_max": 260283,
+      "adm0_a3": "USA",
+      "scalerank": 2
+    },
+    {
+      "name": "Hanoi",
+      "lon": 105.848068,
+      "lat": 21.035273,
+      "pop_max": 4378000,
+      "adm0_a3": "VNM",
+      "scalerank": 2
+    },
+    {
+      "name": "Ho Chi Minh City",
+      "lon": 106.693081,
+      "lat": 10.781971,
+      "pop_max": 5314000,
+      "adm0_a3": "VNM",
+      "scalerank": 2
+    },
+    {
+      "name": "Ankara",
+      "lon": 32.862446,
+      "lat": 39.929184,
+      "pop_max": 3716000,
+      "adm0_a3": "TUR",
+      "scalerank": 2
+    },
+    {
+      "name": "Budapest",
+      "lon": 19.081375,
+      "lat": 47.501952,
+      "pop_max": 1679000,
+      "adm0_a3": "HUN",
+      "scalerank": 2
+    },
+    {
+      "name": "Sanaa",
+      "lon": 44.204648,
+      "lat": 15.356679,
+      "pop_max": 2008000,
+      "adm0_a3": "YEM",
+      "scalerank": 2
+    },
+    {
+      "name": "Barcelona",
+      "lon": 2.181425,
+      "lat": 41.385245,
+      "pop_max": 4920000,
+      "adm0_a3": "ESP",
+      "scalerank": 2
+    },
+    {
+      "name": "Bucharest",
+      "lon": 26.098001,
+      "lat": 44.435318,
+      "pop_max": 1942000,
+      "adm0_a3": "ROU",
+      "scalerank": 2
+    },
+    {
+      "name": "Aleppo",
+      "lon": 37.168074,
+      "lat": 36.231917,
+      "pop_max": 2738000,
+      "adm0_a3": "SYR",
+      "scalerank": 2
+    },
+    {
+      "name": "Damascus",
+      "lon": 36.29805,
+      "lat": 33.50198,
+      "pop_max": 2466000,
+      "adm0_a3": "SYR",
+      "scalerank": 2
+    },
+    {
+      "name": "Zurich",
+      "lon": 8.548064,
+      "lat": 47.381934,
+      "pop_max": 1108000,
+      "adm0_a3": "CHE",
+      "scalerank": 2
+    },
+    {
+      "name": "Lisbon",
+      "lon": -9.146812,
+      "lat": 38.724669,
+      "pop_max": 2812000,
+      "adm0_a3": "PRT",
+      "scalerank": 2
+    },
+    {
+      "name": "Khartoum",
+      "lon": 32.532233,
+      "lat": 15.590024,
+      "pop_max": 4754000,
+      "adm0_a3": "SDN",
+      "scalerank": 2
+    },
+    {
+      "name": "Jeddah",
+      "lon": 39.217252,
+      "lat": 21.518835,
+      "pop_max": 3012000,
+      "adm0_a3": "SAU",
+      "scalerank": 2
+    },
+    {
+      "name": "Makkah",
+      "lon": 39.818094,
+      "lat": 21.431967,
+      "pop_max": 1385000,
+      "adm0_a3": "SAU",
+      "scalerank": 2
+    },
+    {
+      "name": "Oslo",
+      "lon": 10.748033,
+      "lat": 59.918636,
+      "pop_max": 835000,
+      "adm0_a3": "NOR",
+      "scalerank": 2
+    },
+    {
+      "name": "Lahore",
+      "lon": 74.348079,
+      "lat": 31.561917,
+      "pop_max": 6577000,
+      "adm0_a3": "PAK",
+      "scalerank": 2
+    },
+    {
+      "name": "Karachi",
+      "lon": 66.988063,
+      "lat": 24.871938,
+      "pop_max": 12130000,
+      "adm0_a3": "PAK",
+      "scalerank": 2
+    },
+    {
+      "name": "Durban",
+      "lon": 30.978065,
+      "lat": -29.863067,
+      "pop_max": 2729000,
+      "adm0_a3": "ZAF",
+      "scalerank": 2
+    },
+    {
+      "name": "St. Petersburg",
+      "lon": 30.314074,
+      "lat": 59.94096,
+      "pop_max": 4553000,
+      "adm0_a3": "RUS",
+      "scalerank": 2
+    },
+    {
+      "name": "Guadalajara",
+      "lon": -103.33198,
+      "lat": 20.671962,
+      "pop_max": 4198000,
+      "adm0_a3": "MEX",
+      "scalerank": 2
+    },
+    {
+      "name": "Puebla",
+      "lon": -98.201983,
+      "lat": 19.051906,
+      "pop_max": 2195000,
+      "adm0_a3": "MEX",
+      "scalerank": 2
+    },
+    {
+      "name": "Kano",
+      "lon": 8.518092,
+      "lat": 12.001923,
+      "pop_max": 3140000,
+      "adm0_a3": "NGA",
+      "scalerank": 2
+    },
+    {
+      "name": "Warsaw",
+      "lon": 20.998054,
+      "lat": 52.251947,
+      "pop_max": 1707000,
+      "adm0_a3": "POL",
+      "scalerank": 2
+    },
+    {
+      "name": "Pyongyang",
+      "lon": 125.752745,
+      "lat": 39.021385,
+      "pop_max": 3300000,
+      "adm0_a3": "PRK",
+      "scalerank": 2
+    },
+    {
+      "name": "Dar es Salaam",
+      "lon": 39.266396,
+      "lat": -6.798067,
+      "pop_max": 2930000,
+      "adm0_a3": "TZA",
+      "scalerank": 2
+    },
+    {
+      "name": "Medan",
+      "lon": 98.648094,
+      "lat": 3.58192,
+      "pop_max": 2115000,
+      "adm0_a3": "IDN",
+      "scalerank": 2
+    },
+    {
+      "name": "Dublin",
+      "lon": -6.250852,
+      "lat": 53.335007,
+      "pop_max": 1059000,
+      "adm0_a3": "IRL",
+      "scalerank": 2
+    },
+    {
+      "name": "Monrovia",
+      "lon": -10.79966,
+      "lat": 6.314582,
+      "pop_max": 1041000,
+      "adm0_a3": "LBR",
+      "scalerank": 2
+    },
+    {
+      "name": "Naples",
+      "lon": 14.243066,
+      "lat": 40.841971,
+      "pop_max": 2250000,
+      "adm0_a3": "ITA",
+      "scalerank": 2
+    },
+    {
+      "name": "Milan",
+      "lon": 9.203063,
+      "lat": 45.471921,
+      "pop_max": 2945000,
+      "adm0_a3": "ITA",
+      "scalerank": 2
+    },
+    {
+      "name": "Kuala Lumpur",
+      "lon": 101.698037,
+      "lat": 3.168612,
+      "pop_max": 1448000,
+      "adm0_a3": "MYS",
+      "scalerank": 2
+    },
+    {
+      "name": "Lanzhou",
+      "lon": 103.790054,
+      "lat": 36.057974,
+      "pop_max": 2561000,
+      "adm0_a3": "CHN",
+      "scalerank": 2
+    },
+    {
+      "name": "Nanning",
+      "lon": 108.318099,
+      "lat": 22.821934,
+      "pop_max": 2167000,
+      "adm0_a3": "CHN",
+      "scalerank": 2
+    },
+    {
+      "name": "Guiyang",
+      "lon": 106.718093,
+      "lat": 26.581989,
+      "pop_max": 3662000,
+      "adm0_a3": "CHN",
+      "scalerank": 2
+    },
+    {
+      "name": "Chongqing",
+      "lon": 106.593036,
+      "lat": 29.566923,
+      "pop_max": 6461000,
+      "adm0_a3": "CHN",
+      "scalerank": 2
+    },
+    {
+      "name": "Fuzhou",
+      "lon": 119.2981,
+      "lat": 26.081942,
+      "pop_max": 2606000,
+      "adm0_a3": "CHN",
+      "scalerank": 2
+    },
+    {
+      "name": "Guangzhou",
+      "lon": 113.323064,
+      "lat": 23.146927,
+      "pop_max": 8829000,
+      "adm0_a3": "CHN",
+      "scalerank": 2
+    },
+    {
+      "name": "Dongguan",
+      "lon": 113.742776,
+      "lat": 23.050835,
+      "pop_max": 4528000,
+      "adm0_a3": "CHN",
+      "scalerank": 2
+    },
+    {
+      "name": "Bandung",
+      "lon": 107.568067,
+      "lat": -6.948083,
+      "pop_max": 2394000,
+      "adm0_a3": "IDN",
+      "scalerank": 2
+    },
+    {
+      "name": "Surabaya",
+      "lon": 112.748887,
+      "lat": -7.24729,
+      "pop_max": 2845000,
+      "adm0_a3": "IDN",
+      "scalerank": 2
+    },
+    {
+      "name": "Guayaquil",
+      "lon": -79.921988,
+      "lat": -2.218088,
+      "pop_max": 2514000,
+      "adm0_a3": "ECU",
+      "scalerank": 2
+    },
+    {
+      "name": "Medellin",
+      "lon": -75.576956,
+      "lat": 6.276949,
+      "pop_max": 3297000,
+      "adm0_a3": "COL",
+      "scalerank": 2
+    },
+    {
+      "name": "Cali",
+      "lon": -76.501912,
+      "lat": 3.401905,
+      "pop_max": 2254000,
+      "adm0_a3": "COL",
+      "scalerank": 2
+    },
+    {
+      "name": "Havana",
+      "lon": -82.366128,
+      "lat": 23.133905,
+      "pop_max": 2174000,
+      "adm0_a3": "CUB",
+      "scalerank": 2
+    },
+    {
+      "name": "Alexandria",
+      "lon": 29.94805,
+      "lat": 31.201965,
+      "pop_max": 4165000,
+      "adm0_a3": "EGY",
+      "scalerank": 2
+    },
+    {
+      "name": "Frankfurt",
+      "lon": 8.675015,
+      "lat": 50.099977,
+      "pop_max": 2895000,
+      "adm0_a3": "DEU",
+      "scalerank": 2
+    },
+    {
+      "name": "Hamburg",
+      "lon": 9.998053,
+      "lat": 53.551971,
+      "pop_max": 1757000,
+      "adm0_a3": "DEU",
+      "scalerank": 2
+    },
+    {
+      "name": "Munich",
+      "lon": 11.573048,
+      "lat": 48.131888,
+      "pop_max": 1275000,
+      "adm0_a3": "DEU",
+      "scalerank": 2
+    },
+    {
+      "name": "Prague",
+      "lon": 14.464034,
+      "lat": 50.085283,
+      "pop_max": 1162000,
+      "adm0_a3": "CZE",
+      "scalerank": 2
+    },
+    {
+      "name": "Kuwait City",
+      "lon": 47.976355,
+      "lat": 29.371664,
+      "pop_max": 2063000,
+      "adm0_a3": "KWT",
+      "scalerank": 2
+    },
+    {
+      "name": "Xian",
+      "lon": 108.89305,
+      "lat": 34.276971,
+      "pop_max": 4009000,
+      "adm0_a3": "CHN",
+      "scalerank": 2
+    },
+    {
+      "name": "Taiyuan",
+      "lon": 112.543112,
+      "lat": 37.876958,
+      "pop_max": 2913000,
+      "adm0_a3": "CHN",
+      "scalerank": 2
+    },
+    {
+      "name": "Wuhan",
+      "lon": 114.268071,
+      "lat": 30.581977,
+      "pop_max": 7243000,
+      "adm0_a3": "CHN",
+      "scalerank": 2
+    },
+    {
+      "name": "Changsha",
+      "lon": 112.968047,
+      "lat": 28.201916,
+      "pop_max": 2604000,
+      "adm0_a3": "CHN",
+      "scalerank": 2
+    },
+    {
+      "name": "Kunming",
+      "lon": 102.678029,
+      "lat": 25.071926,
+      "pop_max": 2931000,
+      "adm0_a3": "CHN",
+      "scalerank": 2
+    },
+    {
+      "name": "Zhengzhou",
+      "lon": 113.663147,
+      "lat": 34.756942,
+      "pop_max": 2636000,
+      "adm0_a3": "CHN",
+      "scalerank": 2
+    },
+    {
+      "name": "Shenyeng",
+      "lon": 123.448028,
+      "lat": 41.806925,
+      "pop_max": 4787000,
+      "adm0_a3": "CHN",
+      "scalerank": 2
+    },
+    {
+      "name": "Jinan",
+      "lon": 116.993073,
+      "lat": 36.676928,
+      "pop_max": 2798000,
+      "adm0_a3": "CHN",
+      "scalerank": 2
+    },
+    {
+      "name": "Tianjin",
+      "lon": 117.198073,
+      "lat": 39.131972,
+      "pop_max": 7180000,
+      "adm0_a3": "CHN",
+      "scalerank": 2
+    },
+    {
+      "name": "Nanchang",
+      "lon": 115.87805,
+      "lat": 28.681938,
+      "pop_max": 2350000,
+      "adm0_a3": "CHN",
+      "scalerank": 2
+    },
+    {
+      "name": "Nanjing",
+      "lon": 118.778029,
+      "lat": 32.051965,
+      "pop_max": 3679000,
+      "adm0_a3": "CHN",
+      "scalerank": 2
+    },
+    {
+      "name": "Hangzhou",
+      "lon": 120.168073,
+      "lat": 30.25192,
+      "pop_max": 3007000,
+      "adm0_a3": "CHN",
+      "scalerank": 2
+    },
+    {
+      "name": "Hiroshima",
+      "lon": 132.440967,
+      "lat": 34.389781,
+      "pop_max": 2045000,
+      "adm0_a3": "JPN",
+      "scalerank": 2
+    },
+    {
+      "name": "Changchun",
+      "lon": 125.338042,
+      "lat": 43.866954,
+      "pop_max": 3183000,
+      "adm0_a3": "CHN",
+      "scalerank": 2
+    },
+    {
+      "name": "Baotou",
+      "lon": 109.820074,
+      "lat": 40.654153,
+      "pop_max": 2036000,
+      "adm0_a3": "CHN",
+      "scalerank": 2
+    },
+    {
+      "name": "Harbin",
+      "lon": 126.648039,
+      "lat": 45.75193,
+      "pop_max": 3621000,
+      "adm0_a3": "CHN",
+      "scalerank": 2
+    },
+    {
+      "name": "Sapporo",
+      "lon": 141.338099,
+      "lat": 43.076925,
+      "pop_max": 2544000,
+      "adm0_a3": "JPN",
+      "scalerank": 2
+    },
+    {
+      "name": "Santo Domingo",
+      "lon": -69.902031,
+      "lat": 18.472019,
+      "pop_max": 2154000,
+      "adm0_a3": "DOM",
+      "scalerank": 2
+    },
+    {
+      "name": "Accra",
+      "lon": -0.218662,
+      "lat": 5.551981,
+      "pop_max": 2121000,
+      "adm0_a3": "GHA",
+      "scalerank": 2
+    },
+    {
+      "name": "Delhi",
+      "lon": 77.228058,
+      "lat": 28.671939,
+      "pop_max": 15926000,
+      "adm0_a3": "IND",
+      "scalerank": 2
+    },
+    {
+      "name": "Hyderabad",
+      "lon": 78.478008,
+      "lat": 17.401929,
+      "pop_max": 6376000,
+      "adm0_a3": "IND",
+      "scalerank": 2
+    },
+    {
+      "name": "Pune",
+      "lon": 73.848058,
+      "lat": 18.531963,
+      "pop_max": 4672000,
+      "adm0_a3": "IND",
+      "scalerank": 2
+    },
+    {
+      "name": "Nagpur",
+      "lon": 79.088048,
+      "lat": 21.171906,
+      "pop_max": 2454000,
+      "adm0_a3": "IND",
+      "scalerank": 2
+    },
+    {
+      "name": "Tripoli",
+      "lon": 13.180012,
+      "lat": 32.8925,
+      "pop_max": 2189000,
+      "adm0_a3": "LBY",
+      "scalerank": 2
+    },
+    {
+      "name": "Tel Aviv-Yafo",
+      "lon": 34.768066,
+      "lat": 32.081937,
+      "pop_max": 3112000,
+      "adm0_a3": "ISR",
+      "scalerank": 2
+    },
+    {
+      "name": "Helsinki",
+      "lon": 24.932181,
+      "lat": 60.177509,
+      "pop_max": 1115000,
+      "adm0_a3": "FIN",
+      "scalerank": 2
+    },
+    {
+      "name": "Mashhad",
+      "lon": 59.568051,
+      "lat": 36.271966,
+      "pop_max": 2469000,
+      "adm0_a3": "IRN",
+      "scalerank": 2
+    },
+    {
+      "name": "Jaipur",
+      "lon": 75.808042,
+      "lat": 26.923079,
+      "pop_max": 2917000,
+      "adm0_a3": "IND",
+      "scalerank": 2
+    },
+    {
+      "name": "Kanpur",
+      "lon": 80.31805,
+      "lat": 26.461945,
+      "pop_max": 3162000,
+      "adm0_a3": "IND",
+      "scalerank": 2
+    },
+    {
+      "name": "Patna",
+      "lon": 85.128093,
+      "lat": 25.626905,
+      "pop_max": 2158000,
+      "adm0_a3": "IND",
+      "scalerank": 2
+    },
+    {
+      "name": "Chennai",
+      "lon": 80.278053,
+      "lat": 13.091934,
+      "pop_max": 7163000,
+      "adm0_a3": "IND",
+      "scalerank": 2
+    },
+    {
+      "name": "Ahmedabad",
+      "lon": 72.578058,
+      "lat": 23.031999,
+      "pop_max": 5375000,
+      "adm0_a3": "IND",
+      "scalerank": 2
+    },
+    {
+      "name": "Surat",
+      "lon": 72.838094,
+      "lat": 21.20193,
+      "pop_max": 3842000,
+      "adm0_a3": "IND",
+      "scalerank": 2
+    },
+    {
+      "name": "Kobenhavn",
+      "lon": 12.56154,
+      "lat": 55.68051,
+      "pop_max": 1085000,
+      "adm0_a3": "DNK",
+      "scalerank": 2
+    },
+    {
+      "name": "Abidjan",
+      "lon": -4.041994,
+      "lat": 5.321943,
+      "pop_max": 3802000,
+      "adm0_a3": "CIV",
+      "scalerank": 2
+    },
+    {
+      "name": "Belem",
+      "lon": -48.481969,
+      "lat": -1.448057,
+      "pop_max": 2167000,
+      "adm0_a3": "BRA",
+      "scalerank": 2
+    },
+    {
+      "name": "Brasilia",
+      "lon": -47.917998,
+      "lat": -15.781394,
+      "pop_max": 3716996,
+      "adm0_a3": "BRA",
+      "scalerank": 2
+    },
+    {
+      "name": "Porto Alegre",
+      "lon": -51.201958,
+      "lat": -30.048069,
+      "pop_max": 3917000,
+      "adm0_a3": "BRA",
+      "scalerank": 2
+    },
+    {
+      "name": "Curitiba",
+      "lon": -49.321944,
+      "lat": -25.418067,
+      "pop_max": 3084000,
+      "adm0_a3": "BRA",
+      "scalerank": 2
+    },
+    {
+      "name": "Fortaleza",
+      "lon": -38.581927,
+      "lat": -3.748072,
+      "pop_max": 3602319,
+      "adm0_a3": "BRA",
+      "scalerank": 2
+    },
+    {
+      "name": "Salvador",
+      "lon": -38.481933,
+      "lat": -12.968026,
+      "pop_max": 3484000,
+      "adm0_a3": "BRA",
+      "scalerank": 2
+    },
+    {
+      "name": "Edmonton",
+      "lon": -113.501928,
+      "lat": 53.551971,
+      "pop_max": 1058000,
+      "adm0_a3": "CAN",
+      "scalerank": 2
+    },
+    {
+      "name": "Montreal",
+      "lon": -73.585243,
+      "lat": 45.501945,
+      "pop_max": 3678000,
+      "adm0_a3": "CAN",
+      "scalerank": 2
+    },
+    {
+      "name": "Goiania",
+      "lon": -49.301971,
+      "lat": -16.718081,
+      "pop_max": 2022000,
+      "adm0_a3": "BRA",
+      "scalerank": 2
+    },
+    {
+      "name": "Recife",
+      "lon": -34.917551,
+      "lat": -8.0737,
+      "pop_max": 3651000,
+      "adm0_a3": "BRA",
+      "scalerank": 2
+    },
+    {
+      "name": "Brussels",
+      "lon": 4.331371,
+      "lat": 50.835263,
+      "pop_max": 1743000,
+      "adm0_a3": "BEL",
+      "scalerank": 2
+    },
+    {
+      "name": "Dhaka",
+      "lon": 90.406634,
+      "lat": 23.725006,
+      "pop_max": 12797394,
+      "adm0_a3": "BGD",
+      "scalerank": 2
+    },
+    {
+      "name": "Luanda",
+      "lon": 13.232481,
+      "lat": -8.83634,
+      "pop_max": 5172900,
+      "adm0_a3": "AGO",
+      "scalerank": 2
+    },
+    {
+      "name": "Algiers",
+      "lon": 3.048607,
+      "lat": 36.765011,
+      "pop_max": 3354000,
+      "adm0_a3": "DZA",
+      "scalerank": 2
+    },
+    {
+      "name": "Chattogram",
+      "lon": 91.798022,
+      "lat": 22.331938,
+      "pop_max": 4529000,
+      "adm0_a3": "BGD",
+      "scalerank": 2
+    },
+    {
+      "name": "Perth",
+      "lon": 115.838053,
+      "lat": -31.953069,
+      "pop_max": 1532000,
+      "adm0_a3": "AUS",
+      "scalerank": 2
+    },
+    {
+      "name": "Rangoon",
+      "lon": 96.164732,
+      "lat": 16.7853,
+      "pop_max": 4088000,
+      "adm0_a3": "MMR",
+      "scalerank": 2
+    },
+    {
+      "name": "San Francisco",
+      "lon": -122.417169,
+      "lat": 37.769196,
+      "pop_max": 3450000,
+      "adm0_a3": "USA",
+      "scalerank": 1
+    },
+    {
+      "name": "Denver",
+      "lon": -104.985962,
+      "lat": 39.741134,
+      "pop_max": 2313000,
+      "adm0_a3": "USA",
+      "scalerank": 1
+    },
+    {
+      "name": "Houston",
+      "lon": -95.341925,
+      "lat": 29.82192,
+      "pop_max": 4459000,
+      "adm0_a3": "USA",
+      "scalerank": 1
+    },
+    {
+      "name": "Miami",
+      "lon": -80.226052,
+      "lat": 25.789557,
+      "pop_max": 5585000,
+      "adm0_a3": "USA",
+      "scalerank": 1
+    },
+    {
+      "name": "Atlanta",
+      "lon": -84.401895,
+      "lat": 33.83196,
+      "pop_max": 4506000,
+      "adm0_a3": "USA",
+      "scalerank": 1
+    },
+    {
+      "name": "Chicago",
+      "lon": -87.752001,
+      "lat": 41.831937,
+      "pop_max": 8990000,
+      "adm0_a3": "USA",
+      "scalerank": 1
+    },
+    {
+      "name": "Caracas",
+      "lon": -66.918983,
+      "lat": 10.502944,
+      "pop_max": 2985000,
+      "adm0_a3": "VEN",
+      "scalerank": 1
+    },
+    {
+      "name": "Kiev",
+      "lon": 30.514682,
+      "lat": 50.435313,
+      "pop_max": 2709000,
+      "adm0_a3": "UKR",
+      "scalerank": 1
+    },
+    {
+      "name": "Dubai",
+      "lon": 55.278029,
+      "lat": 25.231942,
+      "pop_max": 1379000,
+      "adm0_a3": "ARE",
+      "scalerank": 1
+    },
+    {
+      "name": "Tashkent",
+      "lon": 69.292987,
+      "lat": 41.313648,
+      "pop_max": 2184000,
+      "adm0_a3": "UZB",
+      "scalerank": 1
+    },
+    {
+      "name": "Madrid",
+      "lon": -3.685298,
+      "lat": 40.401972,
+      "pop_max": 5567000,
+      "adm0_a3": "ESP",
+      "scalerank": 1
+    },
+    {
+      "name": "Geneva",
+      "lon": 6.140028,
+      "lat": 46.210008,
+      "pop_max": 1240000,
+      "adm0_a3": "CHE",
+      "scalerank": 1
+    },
+    {
+      "name": "Stockholm",
+      "lon": 18.095389,
+      "lat": 59.352706,
+      "pop_max": 1264000,
+      "adm0_a3": "SWE",
+      "scalerank": 1
+    },
+    {
+      "name": "Bangkok",
+      "lon": 100.514699,
+      "lat": 13.751945,
+      "pop_max": 6704000,
+      "adm0_a3": "THA",
+      "scalerank": 1
+    },
+    {
+      "name": "Lima",
+      "lon": -77.052008,
+      "lat": -12.046067,
+      "pop_max": 8012000,
+      "adm0_a3": "PER",
+      "scalerank": 1
+    },
+    {
+      "name": "Dakar",
+      "lon": -17.475076,
+      "lat": 14.717778,
+      "pop_max": 2604000,
+      "adm0_a3": "SEN",
+      "scalerank": 1
+    },
+    {
+      "name": "Johannesburg",
+      "lon": 28.028064,
+      "lat": -26.168099,
+      "pop_max": 3435000,
+      "adm0_a3": "ZAF",
+      "scalerank": 1
+    },
+    {
+      "name": "Amsterdam",
+      "lon": 4.914694,
+      "lat": 52.351915,
+      "pop_max": 1031000,
+      "adm0_a3": "NLD",
+      "scalerank": 1
+    },
+    {
+      "name": "Casablanca",
+      "lon": -7.618313,
+      "lat": 33.601922,
+      "pop_max": 3181000,
+      "adm0_a3": "MAR",
+      "scalerank": 1
+    },
+    {
+      "name": "Seoul",
+      "lon": 126.997785,
+      "lat": 37.568295,
+      "pop_max": 9796000,
+      "adm0_a3": "KOR",
+      "scalerank": 1
+    },
+    {
+      "name": "Manila",
+      "lon": 120.980271,
+      "lat": 14.606105,
+      "pop_max": 11100000,
+      "adm0_a3": "PHL",
+      "scalerank": 1
+    },
+    {
+      "name": "Monterrey",
+      "lon": -100.331931,
+      "lat": 25.671941,
+      "pop_max": 3712000,
+      "adm0_a3": "MEX",
+      "scalerank": 1
+    },
+    {
+      "name": "Berlin",
+      "lon": 13.399603,
+      "lat": 52.523765,
+      "pop_max": 3406000,
+      "adm0_a3": "DEU",
+      "scalerank": 1
+    },
+    {
+      "name": "Urumqi",
+      "lon": 87.57306,
+      "lat": 43.806958,
+      "pop_max": 3575000,
+      "adm0_a3": "CHN",
+      "scalerank": 1
+    },
+    {
+      "name": "Chengdu",
+      "lon": 104.068074,
+      "lat": 30.671946,
+      "pop_max": 4123000,
+      "adm0_a3": "CHN",
+      "scalerank": 1
+    },
+    {
+      "name": "Osaka",
+      "lon": 135.458199,
+      "lat": 34.751981,
+      "pop_max": 11294000,
+      "adm0_a3": "JPN",
+      "scalerank": 1
+    },
+    {
+      "name": "Kinshasa",
+      "lon": 15.313026,
+      "lat": -4.327778,
+      "pop_max": 7843000,
+      "adm0_a3": "COD",
+      "scalerank": 1
+    },
+    {
+      "name": "New Delhi",
+      "lon": 77.19998,
+      "lat": 28.600023,
+      "pop_max": 317797,
+      "adm0_a3": "IND",
+      "scalerank": 1
+    },
+    {
+      "name": "Bengaluru",
+      "lon": 77.558064,
+      "lat": 12.971941,
+      "pop_max": 6787000,
+      "adm0_a3": "IND",
+      "scalerank": 1
+    },
+    {
+      "name": "Athens",
+      "lon": 23.731375,
+      "lat": 37.985272,
+      "pop_max": 3242000,
+      "adm0_a3": "GRC",
+      "scalerank": 1
+    },
+    {
+      "name": "Baghdad",
+      "lon": 44.391923,
+      "lat": 33.340594,
+      "pop_max": 5054000,
+      "adm0_a3": "IRQ",
+      "scalerank": 1
+    },
+    {
+      "name": "Addis Ababa",
+      "lon": 38.698059,
+      "lat": 9.035256,
+      "pop_max": 3100000,
+      "adm0_a3": "ETH",
+      "scalerank": 1
+    },
+    {
+      "name": "Tehran",
+      "lon": 51.422398,
+      "lat": 35.673889,
+      "pop_max": 7873000,
+      "adm0_a3": "IRN",
+      "scalerank": 1
+    },
+    {
+      "name": "Vancouver",
+      "lon": -123.12359,
+      "lat": 49.275362,
+      "pop_max": 2313328,
+      "adm0_a3": "CAN",
+      "scalerank": 1
+    },
+    {
+      "name": "Toronto",
+      "lon": -79.421967,
+      "lat": 43.701926,
+      "pop_max": 5213000,
+      "adm0_a3": "CAN",
+      "scalerank": 1
+    },
+    {
+      "name": "Buenos Aires",
+      "lon": -58.399477,
+      "lat": -34.600556,
+      "pop_max": 12795000,
+      "adm0_a3": "ARG",
+      "scalerank": 1
+    },
+    {
+      "name": "Kabul",
+      "lon": 69.181314,
+      "lat": 34.518636,
+      "pop_max": 3277000,
+      "adm0_a3": "AFG",
+      "scalerank": 1
+    },
+    {
+      "name": "Vienna",
+      "lon": 16.364693,
+      "lat": 48.201961,
+      "pop_max": 2400000,
+      "adm0_a3": "AUT",
+      "scalerank": 1
+    },
+    {
+      "name": "Melbourne",
+      "lon": 144.97307,
+      "lat": -37.818086,
+      "pop_max": 4170000,
+      "adm0_a3": "AUS",
+      "scalerank": 1
+    },
+    {
+      "name": "Taipei",
+      "lon": 121.568333,
+      "lat": 25.035833,
+      "pop_max": 6900273,
+      "adm0_a3": "TWN",
+      "scalerank": 1
+    },
+    {
+      "name": "Los Angeles",
+      "lon": -118.181926,
+      "lat": 33.991924,
+      "pop_max": 12500000,
+      "adm0_a3": "USA",
+      "scalerank": 99
+    },
+    {
+      "name": "New York",
+      "lon": -73.981963,
+      "lat": 40.751925,
+      "pop_max": 19040000,
+      "adm0_a3": "USA",
+      "scalerank": 99
+    },
+    {
+      "name": "London",
+      "lon": -0.118668,
+      "lat": 51.501941,
+      "pop_max": 8567000,
+      "adm0_a3": "GBR",
+      "scalerank": 99
+    },
+    {
+      "name": "Istanbul",
+      "lon": 29.008056,
+      "lat": 41.106942,
+      "pop_max": 10061000,
+      "adm0_a3": "TUR",
+      "scalerank": 99
+    },
+    {
+      "name": "Moscow",
+      "lon": 37.613577,
+      "lat": 55.75411,
+      "pop_max": 10452000,
+      "adm0_a3": "RUS",
+      "scalerank": 99
+    },
+    {
+      "name": "Mexico City",
+      "lon": -99.132934,
+      "lat": 19.444388,
+      "pop_max": 19028000,
+      "adm0_a3": "MEX",
+      "scalerank": 99
+    },
+    {
+      "name": "Lagos",
+      "lon": 3.389585,
+      "lat": 6.445208,
+      "pop_max": 9466000,
+      "adm0_a3": "NGA",
+      "scalerank": 99
+    },
+    {
+      "name": "Beijing",
+      "lon": 116.38634,
+      "lat": 39.930838,
+      "pop_max": 11106000,
+      "adm0_a3": "CHN",
+      "scalerank": 99
+    },
+    {
+      "name": "Jakarta",
+      "lon": 106.827492,
+      "lat": -6.172472,
+      "pop_max": 9125000,
+      "adm0_a3": "IDN",
+      "scalerank": 99
+    },
+    {
+      "name": "Bogota",
+      "lon": -74.08529,
+      "lat": 4.598369,
+      "pop_max": 7772000,
+      "adm0_a3": "COL",
+      "scalerank": 99
+    },
+    {
+      "name": "Cairo",
+      "lon": 31.248022,
+      "lat": 30.051906,
+      "pop_max": 11893000,
+      "adm0_a3": "EGY",
+      "scalerank": 99
+    },
+    {
+      "name": "Shanghai",
+      "lon": 121.434559,
+      "lat": 31.218398,
+      "pop_max": 14987000,
+      "adm0_a3": "CHN",
+      "scalerank": 99
+    },
+    {
+      "name": "Tokyo",
+      "lon": 139.749462,
+      "lat": 35.686963,
+      "pop_max": 35676000,
+      "adm0_a3": "JPN",
+      "scalerank": 99
+    },
+    {
+      "name": "Mumbai",
+      "lon": 72.855043,
+      "lat": 19.018936,
+      "pop_max": 18978000,
+      "adm0_a3": "IND",
+      "scalerank": 99
+    },
+    {
+      "name": "Paris",
+      "lon": 2.33139,
+      "lat": 48.868639,
+      "pop_max": 9904000,
+      "adm0_a3": "FRA",
+      "scalerank": 99
+    },
+    {
+      "name": "Santiago",
+      "lon": -70.668987,
+      "lat": -33.448068,
+      "pop_max": 5720000,
+      "adm0_a3": "CHL",
+      "scalerank": 99
+    },
+    {
+      "name": "Kolkata",
+      "lon": 88.32273,
+      "lat": 22.496915,
+      "pop_max": 14787000,
+      "adm0_a3": "IND",
+      "scalerank": 99
+    },
+    {
+      "name": "Rio de Janeiro",
+      "lon": -43.226967,
+      "lat": -22.923077,
+      "pop_max": 11748000,
+      "adm0_a3": "BRA",
+      "scalerank": 99
+    },
+    {
+      "name": "Sao Paulo",
+      "lon": -46.626966,
+      "lat": -23.556734,
+      "pop_max": 18845000,
+      "adm0_a3": "BRA",
+      "scalerank": 99
+    },
+    {
+      "name": "Singapore",
+      "lon": 103.853875,
+      "lat": 1.294979,
+      "pop_max": 5183700,
+      "adm0_a3": "SGP",
+      "scalerank": 99
+    },
+    {
+      "name": "Hong Kong",
+      "lon": 114.183064,
+      "lat": 22.306927,
+      "pop_max": 7206000,
+      "adm0_a3": "HKG",
+      "scalerank": 99
+    },
+    {
+      "name": "Auckland",
+      "lon": 174.763027,
+      "lat": -36.848055,
+      "pop_max": 1377200,
+      "adm0_a3": "NZL",
+      "scalerank": 1
+    },
+    {
+      "name": "Amaravati",
+      "lon": 80.52432,
+      "lat": 16.533658,
+      "pop_max": 5800000,
+      "adm0_a3": "IND",
+      "scalerank": 4
+    }
+  ]
+}

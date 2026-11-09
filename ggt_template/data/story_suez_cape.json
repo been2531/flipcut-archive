@@ -1,0 +1,124 @@
+{
+  "id": "demo-suez-cape",
+  "playlist": "GLOBAL FLOWS",
+  "title": "When Suez thins, the Cape swells",
+  "total": 10.0,
+  "data": {
+    "volumes": "data/eia_chokepoints.json",
+    "routes": "data/flow_routes.json",
+    "places": "data/marine_places.json",
+    "cities": "data/landing_cities.json"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "t0": 0.0,
+      "t1": 2.4,
+      "line": "Oil has a throat.",
+      "focus": {
+        "lon": 56.3,
+        "lat": 25.2,
+        "hd": 55
+      },
+      "modules": [
+        {
+          "engine": "timeline",
+          "action": "set_year",
+          "year": 2023
+        },
+        {
+          "engine": "flow",
+          "action": "show",
+          "routes": [
+            "gulf_to_suez"
+          ],
+          "highlight": "hormuz"
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "role": "build",
+      "t0": 2.4,
+      "t1": 5.2,
+      "line": "In 2023 most Gulf barrels still took Suez.",
+      "focus": {
+        "lon": 40.0,
+        "lat": 18.0,
+        "hd": 70
+      },
+      "modules": [
+        {
+          "engine": "timeline",
+          "action": "set_year",
+          "year": 2023
+        },
+        {
+          "engine": "flow",
+          "action": "show",
+          "routes": [
+            "gulf_to_suez",
+            "gulf_to_cape"
+          ],
+          "highlight": "suez_canal"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "role": "twist",
+      "t0": 5.2,
+      "t1": 8.0,
+      "line": "In 2024 the Cape carried more than Suez.",
+      "focus": {
+        "lon": 32.0,
+        "lat": -10.0,
+        "hd": 95
+      },
+      "modules": [
+        {
+          "engine": "timeline",
+          "action": "set_year",
+          "year": 2024
+        },
+        {
+          "engine": "flow",
+          "action": "show",
+          "routes": [
+            "gulf_to_suez",
+            "gulf_to_cape"
+          ],
+          "highlight": "cape_of_good_hope"
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "role": "close",
+      "t0": 8.0,
+      "t1": 10.0,
+      "line": "Same map. New weights.",
+      "focus": {
+        "lon": 40.0,
+        "lat": 5.0,
+        "hd": 110
+      },
+      "modules": [
+        {
+          "engine": "timeline",
+          "action": "set_year",
+          "year": 2024
+        },
+        {
+          "engine": "flow",
+          "action": "show",
+          "routes": [
+            "gulf_to_suez",
+            "gulf_to_cape"
+          ]
+        }
+      ]
+    }
+  ]
+}

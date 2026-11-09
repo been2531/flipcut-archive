@@ -114,3 +114,14 @@ In-house rendered prop library at `assets/models3d/props/` (92 usable PNGs + sof
 **Wiring:** `anim.library_sprite` / `anim.LibraryProp` / `Warship` / `icon_sprite(..., style='extrude')` prefer the library. Plane/people *counts* stay flat silhouettes.
 
 **QC drop:** empty renders `pp_soldier`, `pp_tank_alt`; overly dark `td_tower_square`. Pentagon has no library match yet — keeps prior extrude/pentagon.png.
+
+
+## Factory modules (2026-11-10 KST)
+
+Data-driven Network / Flow / Heatmap / Timeline / Story engines. Commercial-safe sources only.
+
+- Natural Earth 10m populated places and marine polygons — Public domain. Attribution: Courtesy: Natural Earth.
+- EIA World Oil Transit Chokepoints Table 1 — Public domain (U.S. government work). Attribution: Courtesy: U.S. Energy Information Administration. Retrieved 2026-11-10 from the EIA chokepoints analysis page (URL recorded in `data/eia_chokepoints.json` and ASSET_LICENSES.json; do not paste the URL into YouTube titles or descriptions — META_URL).
+- **Not used:** TeleGeography submarine cable map geometries (`cable-geo.json` / `landing-point-geo.json`). Those files are CC BY-NC-SA 3.0 (non-commercial). Network corridors are great-circles between Natural Earth landing cities, labelled as such.
+- Heatmap demo uses Natural Earth POP_MAX points. The engine accepts GHSL (CC BY 4.0, European Commission) or WorldPop (CC BY 4.0) grids; none are bundled in this commit.
+- Basemap for module demos: `/workspace/research/basemap/bm_land_ne_bathy_8192.jpg` (NASA Blue Marble + Natural Earth bathymetry; already listed above).

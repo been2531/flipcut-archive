@@ -1,0 +1,71 @@
+{
+  "license": "Waypoints are Natural Earth populated places (public domain). Volumes are EIA Table 1 (U.S. government work, public domain). Paths are great-circle segments between those waypoints, not surveyed TSS shipping lanes.",
+  "routes": [
+    {
+      "id": "gulf_to_suez",
+      "name": "Persian Gulf to Mediterranean via Suez",
+      "waypoints": [
+        "dammam",
+        "dubai",
+        "muscat",
+        "salalah",
+        "aden",
+        "djibouti",
+        "jeddah",
+        "suez",
+        "alexandria",
+        "marseille"
+      ],
+      "chokepoints": [
+        "hormuz",
+        "bab_el_mandeb",
+        "suez_canal"
+      ],
+      "volume_key": "suez_sumed",
+      "role": "primary_red_sea"
+    },
+    {
+      "id": "gulf_to_cape",
+      "name": "Persian Gulf to Europe via Cape of Good Hope",
+      "waypoints": [
+        "dammam",
+        "dubai",
+        "muscat",
+        "salalah",
+        "mombasa",
+        "durban",
+        "cape_town",
+        "dakar",
+        "lisbon",
+        "rotterdam"
+      ],
+      "chokepoints": [
+        "hormuz",
+        "cape_of_good_hope"
+      ],
+      "volume_key": "cape_of_good_hope",
+      "role": "alternate_cape"
+    },
+    {
+      "id": "gulf_to_east_asia",
+      "name": "Persian Gulf to East Asia via Malacca",
+      "waypoints": [
+        "dammam",
+        "dubai",
+        "muscat",
+        "mumbai",
+        "colombo",
+        "malacca",
+        "singapore",
+        "hong_kong",
+        "tokyo"
+      ],
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "volume_key": "malacca",
+      "role": "eastbound"
+    }
+  ]
+}

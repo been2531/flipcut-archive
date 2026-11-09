@@ -1,0 +1,214 @@
+{
+  "license": "Public domain city coordinates (Natural Earth). Corridor geometry is a great-circle between those cities, NOT a surveyed submarine-cable route. TeleGeography cable-geo.json is CC BY-NC-SA 3.0 and is NOT used.",
+  "attribution": "Courtesy: Natural Earth",
+  "links": [
+    {
+      "id": "nyc-london",
+      "a": "new_york",
+      "b": "london",
+      "via": [
+        "atlantic"
+      ]
+    },
+    {
+      "id": "london-lisbon",
+      "a": "london",
+      "b": "lisbon",
+      "via": [
+        "europe"
+      ]
+    },
+    {
+      "id": "lisbon-fortaleza",
+      "a": "lisbon",
+      "b": "fortaleza",
+      "via": [
+        "atlantic"
+      ]
+    },
+    {
+      "id": "london-marseille",
+      "a": "london",
+      "b": "marseille",
+      "via": [
+        "europe"
+      ]
+    },
+    {
+      "id": "marseille-alexandria",
+      "a": "marseille",
+      "b": "alexandria",
+      "via": [
+        "mediterranean"
+      ]
+    },
+    {
+      "id": "alexandria-suez",
+      "a": "alexandria",
+      "b": "suez",
+      "via": [
+        "egypt-land"
+      ]
+    },
+    {
+      "id": "suez-jeddah",
+      "a": "suez",
+      "b": "jeddah",
+      "via": [
+        "red-sea"
+      ]
+    },
+    {
+      "id": "jeddah-djibouti",
+      "a": "jeddah",
+      "b": "djibouti",
+      "via": [
+        "red-sea"
+      ]
+    },
+    {
+      "id": "djibouti-aden",
+      "a": "djibouti",
+      "b": "aden",
+      "via": [
+        "bab-el-mandeb"
+      ]
+    },
+    {
+      "id": "djibouti-mumbai",
+      "a": "djibouti",
+      "b": "mumbai",
+      "via": [
+        "arabian-sea"
+      ]
+    },
+    {
+      "id": "aden-mumbai",
+      "a": "aden",
+      "b": "mumbai",
+      "via": [
+        "arabian-sea"
+      ]
+    },
+    {
+      "id": "mumbai-colombo",
+      "a": "mumbai",
+      "b": "colombo",
+      "via": [
+        "indian"
+      ]
+    },
+    {
+      "id": "colombo-singapore",
+      "a": "colombo",
+      "b": "singapore",
+      "via": [
+        "indian"
+      ]
+    },
+    {
+      "id": "singapore-hongkong",
+      "a": "singapore",
+      "b": "hong_kong",
+      "via": [
+        "south-china"
+      ]
+    },
+    {
+      "id": "hongkong-tokyo",
+      "a": "hong_kong",
+      "b": "tokyo",
+      "via": [
+        "east-asia"
+      ]
+    },
+    {
+      "id": "tokyo-la",
+      "a": "tokyo",
+      "b": "los_angeles",
+      "via": [
+        "pacific"
+      ]
+    },
+    {
+      "id": "la-seattle",
+      "a": "los_angeles",
+      "b": "seattle",
+      "via": [
+        "pacific-coast"
+      ]
+    },
+    {
+      "id": "nyc-miami",
+      "a": "new_york",
+      "b": "miami",
+      "via": [
+        "us-east"
+      ]
+    },
+    {
+      "id": "miami-fortaleza",
+      "a": "miami",
+      "b": "fortaleza",
+      "via": [
+        "atlantic"
+      ]
+    },
+    {
+      "id": "djibouti-mombasa",
+      "a": "djibouti",
+      "b": "mombasa",
+      "via": [
+        "east-africa"
+      ]
+    },
+    {
+      "id": "mombasa-perth",
+      "a": "mombasa",
+      "b": "perth",
+      "via": [
+        "indian"
+      ]
+    },
+    {
+      "id": "singapore-perth",
+      "a": "singapore",
+      "b": "perth",
+      "via": [
+        "indian"
+      ]
+    },
+    {
+      "id": "london-rotterdam",
+      "a": "london",
+      "b": "rotterdam",
+      "via": [
+        "north-sea"
+      ]
+    },
+    {
+      "id": "karachi-mumbai",
+      "a": "karachi",
+      "b": "mumbai",
+      "via": [
+        "arabian-sea"
+      ]
+    },
+    {
+      "id": "mumbai-chennai",
+      "a": "mumbai",
+      "b": "chennai",
+      "via": [
+        "india"
+      ]
+    },
+    {
+      "id": "chennai-singapore",
+      "a": "chennai",
+      "b": "singapore",
+      "via": [
+        "bay-of-bengal"
+      ]
+    }
+  ]
+}
