@@ -1,9 +1,10 @@
-"""Street-level basemap: OSM buildings/roads/water over EOX Sentinel-2 2016.
+"""Street-level basemap: Japan GSI seamlessphoto (z17–18) for Nagasaki.
 
-Esri tiles are forbidden. Sentinel-2 cloudless 2016 by EOX is CC BY 4.0
-(Contains modified Copernicus Sentinel data 2016). OSM is ODbL; attribution
-is drawn on the plate. Used when the camera visible span is neighborhood
-scale (hd below STREET_HD_MAX degrees of latitude).
+Esri tiles are forbidden. The primary plate is 国土地理院 地理院タイル
+全国最新写真（シームレス） (`seamlessphoto`), category 2 — 出典のみ, 申請不要,
+PDL 1.0 commercial-OK. Quotes live in assets/gsi/LICENSES.md.
+EOX Sentinel-2 + OSM remain as a fallback if the GSI mosaic is missing.
+Used when the camera visible span is neighborhood scale (hd below STREET_HD_MAX).
 """
 from __future__ import annotations
 
@@ -21,12 +22,17 @@ ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / 'data' / 'street'
 STREET_HD_MAX = 0.20  # degrees of visible latitude (~22 km); city zooms only
 S2_Z = 14
-ATTR = "© OpenStreetMap contributors  ·  Sentinel-2 cloudless 2016 by EOX"
+GSI_Z = 18
+ATTR = "出典：国土地理院（地理院タイル 全国最新写真（シームレス）を加工して作成）"
+ATTR_FALLBACK = "© OpenStreetMap contributors  ·  Sentinel-2 cloudless 2016 by EOX"
 OVERPASS = 'https://overpass.openstreetmap.fr/api/interpreter'
 
 _S2 = None
 _S2_META = None
+_GSI = None
+_GSI_META = None
 _OSM = None
+_REF_STATS = None
 
 
 def street_needed(cam):
@@ -44,12 +50,18 @@ def maybe_street_crop(cam):
 
 
 def render_street(cam):
-    plate = _crop_s2(cam)
+    mosa, meta = _load_gsi()
+    if mosa is not None:
+        plate = _crop_mosaic(cam, mosa, meta)
+        _grade_to_ref(plate)
+        _attribute(plate, ATTR)
+        return plate.convert('RGB')
+    plate = _crop_mosaic(cam, *_load_s2())
     osm = _load_osm()
     if osm:
         _draw_osm(plate, cam, osm)
     _grade(plate)
-    _attribute(plate)
+    _attribute(plate, ATTR_FALLBACK)
     return plate.convert('RGB')
 
 
@@ -74,9 +86,29 @@ def _load_s2():
     return _S2, _S2_META
 
 
+def _gsi_paths():
+    return CACHE / 'gsi_urakami_z18.jpg', CACHE / 'gsi_urakami_z18.json'
+
+
+def _load_gsi():
+    global _GSI, _GSI_META
+    if _GSI is not None:
+        return _GSI, _GSI_META
+    jpg, js = _gsi_paths()
+    if not jpg.exists() or not js.exists():
+        return None, None
+    Image.MAX_IMAGE_PIXELS = None
+    _GSI = Image.open(jpg).convert('RGB')
+    _GSI_META = json.loads(js.read_text())
+    return _GSI, _GSI_META
+
+
 def _crop_s2(cam):
-    """Crop the S2 mercator mosaic with the same camera math as crop_basemap."""
-    mosa, meta = _load_s2()
+    return _crop_mosaic(cam, *_load_s2())
+
+
+def _crop_mosaic(cam, mosa, meta):
+    """Crop a mercator mosaic with the same camera math as crop_basemap."""
     z = int(meta.get('z') or S2_Z)
     tx0 = int(meta['tx0'])
     ty0 = int(meta['ty0'])
@@ -287,14 +319,43 @@ def _grade(im):
     im.paste(Image.fromarray(arr, 'RGB'))
 
 
-def _attribute(im):
-    """ODbL + EOX credit. Small, bottom-left, not a copied Esri/Coggnize mark."""
+def _grade_to_ref(im):
+    """Match GSI plate colour to ref4_dive_t8.50 (exclude captions / gold rings)."""
+    global _REF_STATS
+    if _REF_STATS is None:
+        ref_path = ROOT / 'QA' / 'refs' / 'ref4_dive_t8.50.jpg'
+        if not ref_path.is_file():
+            _REF_STATS = False
+        else:
+            ref = np.asarray(Image.open(ref_path).convert('RGB'), np.float32)
+            rr, gg, bb = ref[:,:,0], ref[:,:,1], ref[:,:,2]
+            lum = rr*0.299 + gg*0.587 + bb*0.114
+            sat = ref.max(2) - ref.min(2)
+            # drop white captions and yellow/orange ring ink
+            keep = (lum < 210) & ~((sat > 70) & (rr > gg + 10) & (rr > 140))
+            keep[0:90, :] = False
+            keep[-90:, :] = False
+            pix = ref[keep]
+            _REF_STATS = dict(mean=pix.mean(0), std=np.maximum(pix.std(0), 1.0))
+    if not _REF_STATS:
+        _grade(im)
+        return
+    arr = np.asarray(im).astype(np.float32)
+    mean, std = arr.reshape(-1, 3).mean(0), np.maximum(arr.reshape(-1, 3).std(0), 1.0)
+    tgt = _REF_STATS
+    arr = (arr - mean) / std * tgt['std'] + tgt['mean']
+    im.paste(Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), 'RGB'))
+
+
+def _attribute(im, text=None):
+    """GSI (or fallback) credit. Small, bottom-left — not a copied Esri/Coggnize mark."""
     d = ImageDraw.Draw(im)
     try:
         font = ImageFont.truetype(
             '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 13)
     except Exception:
         font = ImageFont.load_default()
+    text = text or ATTR
     x, y = 10, H - 22
-    d.text((x + 1, y + 1), ATTR, font=font, fill=(0, 0, 0, 180))
-    d.text((x, y), ATTR, font=font, fill=(230, 228, 220, 210))
+    d.text((x + 1, y + 1), text, font=font, fill=(0, 0, 0, 180))
+    d.text((x, y), text, font=font, fill=(230, 228, 220, 210))

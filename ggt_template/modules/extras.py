@@ -12,6 +12,7 @@ from .core import (W, H, WHITE, INK, RED, GOLD, AMBER, env, ease, ease_out, past
                    text_sprite, font, soft_disc, live_float, spring, ROOT)
 
 KIND_RINGS = 'factory_rings'
+KIND_PROP = 'factory_prop'
 KIND_STAMP = 'factory_stamp'
 KIND_COUNT = 'factory_count'
 KIND_MEDAL = 'factory_medallion'
@@ -63,12 +64,17 @@ def _emit(e, host):
 # sampled from ref4 t=9s rings / date: mean gold #CAA736 = (202, 167, 54)
 RING_GOLD = (202, 167, 54)
 
+RING_ORANGE = (232, 148, 36)  # thick gapped arcs on ref4 f_0055 / dive t8.50
+
 def TargetRings(lon, lat, a, b, n=3, outer_px=450, stroke=8, col=None,
-                spin_deg_s=20, expand=(20, 160), host=None, txt='rings'):
+                spin_deg_s=20, expand=(20, 160), host=None, txt='rings',
+                style='solid', dashes=8, gap_frac=0.30):
     e = dict(kind=KIND_RINGS, lon=float(lon), lat=float(lat), a=a, b=b,
              n=int(n), outer_px=int(outer_px), stroke=int(stroke),
              col=tuple(col or RING_GOLD), spin=float(spin_deg_s),
-             expand=tuple(expand), txt=txt, layer='over')
+             expand=tuple(expand), txt=txt, layer='over',
+             style=str(style or 'solid'), dashes=int(dashes),
+             gap_frac=float(gap_frac))
     return _emit(e, host)
 
 
@@ -96,17 +102,29 @@ def draw_rings(fr, view, e, t):
         frac = (i + 1) / n
         r = (exp0 + (outer / 2 - exp0) * grow) * frac
         r = max(8.0, r)
-        rgba = (int(col[0]), int(col[1]), int(col[2]), int((200 - 30 * i) * al))
-        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=rgba, width=stroke)
-        # reticle ticks on the outer ring
-        if i == n - 1:
-            for k in range(4):
-                ang = math.radians(spin + k * 90)
-                x0 = cx + (r - 14) * math.cos(ang)
-                y0 = cy + (r - 14) * math.sin(ang)
-                x1 = cx + (r + 10) * math.cos(ang)
-                y1 = cy + (r + 10) * math.sin(ang)
-                d.line([(x0, y0), (x1, y1)], fill=rgba, width=stroke)
+        rgba = (int(col[0]), int(col[1]), int(col[2]), int((220 - 28 * i) * al))
+        style = e.get('style') or 'solid'
+        if style == 'gapped':
+            dashes = max(5, int(e.get('dashes') or 8))
+            gap = float(e.get('gap_frac') or 0.30)
+            sweep = 360.0 / dashes
+            arc = sweep * (1.0 - gap)
+            phase = spin + i * 12.0
+            bbox = [cx - r, cy - r, cx + r, cy + r]
+            for k in range(dashes):
+                a0 = phase + k * sweep
+                d.arc(bbox, start=a0, end=a0 + arc, fill=rgba, width=stroke)
+        else:
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=rgba, width=stroke)
+            # reticle ticks on the outer ring (solid style only)
+            if i == n - 1:
+                for k in range(4):
+                    ang = math.radians(spin + k * 90)
+                    x0 = cx + (r - 14) * math.cos(ang)
+                    y0 = cy + (r - 14) * math.sin(ang)
+                    x1 = cx + (r + 10) * math.cos(ang)
+                    y1 = cy + (r + 10) * math.sin(ang)
+                    d.line([(x0, y0), (x1, y1)], fill=rgba, width=stroke)
     # inner glow disc
     glow = soft_disc(18 * grow, (255, 200, 80), col, ring_w=3)
     paste(fr, glow, cx, cy, al * 0.85, 1.0)
@@ -145,10 +163,11 @@ def draw_stamp(fr, view, e, t):
     paste(fr, im, x, y, al, sc)
 
 
-def CountGrid(a, b, n=24, cell=48, gap=10, col=None, origin=None, host=None, txt='count'):
+def CountGrid(a, b, n=24, cell=48, gap=10, col=None, origin=None, host=None, txt='count',
+              icon=None, rows=None, cols=None):
     e = dict(kind=KIND_COUNT, a=a, b=b, n=int(n), cell=int(cell), gap=int(gap),
              col=tuple(col or GOLD), origin=origin or (W * 0.22, H * 0.38),
-             txt=txt, layer='over')
+             txt=txt, layer='over', icon=icon, rows=rows, cols=cols)
     return _emit(e, host)
 
 
@@ -171,13 +190,29 @@ def draw_count(fr, view, e, t):
     if t < e['a']:
         return
     n = max(12, int(e.get('n') or 24))
-    cell = max(40, min(56, int(e.get('cell') or 48)))
+    cell = max(36, min(80, int(e.get('cell') or 48)))
     gap = int(e.get('gap') or 10)
-    cols = int(math.ceil(math.sqrt(n * 0.75)))
-    rows = int(math.ceil(n / cols))
+    if e.get('cols') and e.get('rows'):
+        cols, rows = int(e['cols']), int(e['rows'])
+        n = cols * rows
+    else:
+        cols = int(math.ceil(math.sqrt(n * 0.75)))
+        rows = int(math.ceil(n / cols))
     ox, oy = e.get('origin') or (W * 0.22, H * 0.38)
     stagger = 0.10
-    spr = _person(cell, e.get('col') or GOLD)
+    icon = e.get('icon')
+    spr = None
+    if icon:
+        ip = Path(icon)
+        if not ip.is_file():
+            ip = Path(ROOT) / icon
+        if ip.is_file():
+            raw = Image.open(ip).convert('RGBA')
+            h = cell
+            w = max(8, int(round(h * raw.size[0] / max(raw.size[1], 1))))
+            spr = raw.resize((w, h), Image.LANCZOS)
+    if spr is None:
+        spr = _person(cell, e.get('col') or GOLD)
     for i in range(n):
         t0 = e['a'] + (i // cols) * stagger
         if t < t0:
@@ -188,8 +223,9 @@ def draw_count(fr, view, e, t):
         c, r = i % cols, i // cols
         x = ox + c * (cell + gap)
         y = oy + r * (cell + gap)
-        if y + cell > 1500 or (x + cell > 990 and y > 880):
-            continue
+        if not (e.get('cols') and e.get('rows')):
+            if y + cell > 1500 or (x + cell > 990 and y > 880):
+                continue
         paste(fr, spr, x, y, al, sc)
 
 
@@ -357,11 +393,13 @@ def draw_medallion(fr, view, e, t):
 
 
 def KineticTrail(text, a, b, anchor=None, fs=40, col=None, host=None,
-                 font_path=None, stroke=6, weight=None, fit_box=None):
+                 font_path=None, stroke=6, weight=None, fit_box=None,
+                 lon=None, lat=None, dy=40):
     e = dict(kind=KIND_KINETIC, text=str(text), a=a, b=b,
              anchor=anchor or (W / 2, H * 0.58), fs=int(fs),
              col=tuple(col or GOLD), txt=text, layer='top', chrome=True,
-             font_path=font_path, stroke=int(stroke), weight=weight)
+             font_path=font_path, stroke=int(stroke), weight=weight,
+             lon=lon, lat=lat, dy=float(dy))
     if fit_box:
         e['fit_box'] = dict(fit_box)
     return _emit(e, host)
@@ -384,7 +422,11 @@ def draw_kinetic(fr, view, e, t):
     _st = e.get('stroke')
     stroke = 6 if _st is None else int(_st)
     spr = text_sprite(shown, size=fs, col=e.get('col') or GOLD, stroke=stroke, font_path=e.get('font_path'), weight=e.get('weight'))
-    ax, ay = e.get('anchor') or (W / 2, H * 0.58)
+    if e.get('lon') is not None and e.get('lat') is not None:
+        ax, ay = view(float(e['lon']), float(e['lat']))
+        ay = ay + float(e.get('dy') or 40)
+    else:
+        ax, ay = e.get('anchor') or (W / 2, H * 0.58)
     # ours-mode CAPGAP: keep above the lower UI band. Copy must sit on the ref y.
     from .style import is_copy
     if not is_copy():
@@ -563,6 +605,33 @@ def ExplosionGlow(lon, lat, a, b, r=160, host=None, txt='explosion'):
     e = dict(kind=KIND_EXPLOSION, lon=float(lon), lat=float(lat), a=a, b=b,
              r=int(r), txt=txt, layer='over')
     return _emit(e, host)
+
+
+def CutoutProp(name, a, b, x=None, y=None, w=480, host=None, txt='prop'):
+    """Paste a licensed transparent cut-out (e.g. the US Navy PD carrier)."""
+    e = dict(kind=KIND_PROP, name=str(name), a=a, b=b,
+             x=float(x if x is not None else W * 0.72),
+             y=float(y if y is not None else H * 0.58),
+             w=int(w), txt=txt, layer='over')
+    return _emit(e, host)
+
+
+def draw_prop(fr, view, e, t):
+    if t < e['a'] or t > e['b']:
+        return
+    u = min(1.0, max(0.0, (t - e['a']) / 0.40))
+    al = min(1.0, u * 2.0)
+    name = e.get('name') or ''
+    path = Path(name)
+    if not path.is_file():
+        path = Path(ROOT) / 'assets' / 'icons' / 'props' / name
+    if not path.is_file():
+        return
+    im = Image.open(path).convert('RGBA')
+    tw = max(40, int(e.get('w') or 480))
+    th = max(20, int(round(tw * im.size[1] / max(im.size[0], 1))))
+    im = im.resize((tw, th), Image.LANCZOS)
+    paste(fr, im, float(e.get('x') or W * 0.72), float(e.get('y') or H * 0.58), al, 1.0)
 
 
 _NOISE_CACHE = {}
@@ -1003,6 +1072,10 @@ GRADE_PRESETS = {
     'identity': dict(saturation=1.0, contrast=1.0, brightness=1.0,
                      land_tint=(0, 0, 0), land_mix=0.0,
                      sea_tint=(0, 0, 0), sea_mix=0.0),
+    # NASA BM greyscaled + hillshade (not the black ref4_mute crush)
+    'grey_hill': dict(saturation=0.0, contrast=1.22, brightness=1.30,
+                      land_tint=(190, 190, 192), land_mix=0.06,
+                      sea_tint=(96, 98, 102), sea_mix=0.16, hillshade=True),
 }
 
 CLOUD_PRESETS = {
@@ -1137,6 +1210,14 @@ def draw_grade(fr, view, e, t):
             rgb[ocean] = rgb[ocean] * (1.0 - sm) + st * sm
     rgb = (rgb - 127.5) * float(preset['contrast']) + 127.5
     rgb *= float(preset['brightness'])
+    if preset.get('hillshade'):
+        # shade from the satellite's own luminance gradients (BM-encoded relief)
+        gy, gx = np.gradient(lum.astype(np.float32))
+        shade = (-0.55 * gx + 0.80 * gy)
+        shade = shade - float(np.mean(shade))
+        sstd = float(np.std(shade)) or 1.0
+        shade = np.clip(0.62 + 0.48 * (shade / (2.4 * sstd)), 0.52, 1.22)
+        rgb = rgb * shade[:, :, None]
     rgb = np.clip(rgb, 0, 255)
     if al < 0.999:
         orig = arr[:, :, :3].astype(np.float32)
@@ -2213,6 +2294,7 @@ def draw_clouds(fr, view, e, t):
 
 DRAW = {
     KIND_RINGS: draw_rings,
+    KIND_PROP: draw_prop,
     KIND_STAMP: draw_stamp,
     KIND_COUNT: draw_count,
     KIND_MEDAL: draw_medallion,

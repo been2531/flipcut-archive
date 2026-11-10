@@ -113,7 +113,7 @@ def _is_full_date(val):
     return len(s) >= 10 and s[4] == '-' and s[7] == '-'
 
 
-DATE_GOLD_COPY = (211, 203, 51)  # measured mean of gold date pixels on rings_9.0
+DATE_GOLD_COPY = (235, 214, 42)  # bold yellow date on ref4 f_0055 (dark stroke via text_sprite)
 
 
 def _gold_title(text):
@@ -121,7 +121,7 @@ def _gold_title(text):
     from .style import is_copy
     fs = 80
     col = DATE_GOLD_COPY if is_copy() else RING_GOLD
-    return text_sprite(text, size=fs, col=col, stroke=8)
+    return text_sprite(text, size=fs, col=col, stroke=10)
 
 
 def draw(fr, view, e, t):
@@ -181,8 +181,8 @@ def draw(fr, view, e, t):
         if key.get('lon') is not None and key.get('lat') is not None:
             gx, gy = view(key['lon'], key['lat'])
             outer = float(key.get('outer_px') or 450)
-            x = gx
-            y = gy - outer / 2.0 - spr.height / 2.0 - 16
+            x = gx + float(key.get('dx') or 0)
+            y = gy - outer / 2.0 - spr.height / 2.0 - 16 + float(key.get('dy') or 0)
         else:
             x, y = _pos(key, spr)
         x, y = _clamp(spr, x, y)
