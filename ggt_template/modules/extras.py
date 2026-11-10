@@ -1623,72 +1623,176 @@ def _raster_contour(h, w, contour, top_margin=0.0):
     return np.asarray(mask, np.float32) / 255.0
 
 
-def _organic_hole_cover(h, w, contour, land=None, target_fog=0.65, displace=None,
-                        top_margin=0.0, hole_inset=0.0):
-    """Hole that hugs land, with no surviving straight simplify-chords.
+def _disk_radius_px(radius):
+    r = max(1, int(round(radius)))
+    yy, xx = np.ogrid[-r:r + 1, -r:r + 1]
+    return (xx * xx + yy * yy) <= (r * r)
 
-    The registered contour gives the aperture (which continents, roughly
-    what size). A heavily blurred land-distance field pulls the edge to
-    the coasts. We never rethreshold a polygon after blur — that was
-    what left long nearly-straight runs. Plate luminance provides a
-    low-frequency wobble.
+
+def _feather_hole(blob, fade_px):
+    """Wide linear alpha ramp across the hole edge. blob=True is the clear hole."""
+    from scipy.ndimage import distance_transform_edt
+    blob = np.asarray(blob, dtype=bool)
+    if blob.any() and (~blob).any():
+        sdf = (distance_transform_edt(~blob).astype(np.float32)
+               - distance_transform_edt(blob).astype(np.float32))
+    else:
+        sdf = np.full(blob.shape, 1.0e3 if not blob.any() else -1.0e3, np.float32)
+    fade = max(8.0, float(fade_px))
+    cover = np.clip((sdf + 0.5 * fade) / fade, 0.0, 1.0)
+    return cover.astype(np.float32)
+
+
+def _keep_large_land(land_b, min_frac=0.012):
+    from scipy.ndimage import label
+    lab, n = label(np.asarray(land_b, dtype=bool))
+    if n == 0:
+        return np.asarray(land_b, dtype=bool)
+    h, w = lab.shape
+    min_area = float(min_frac) * h * w
+    sizes = [(i, int((lab == i).sum())) for i in range(1, n + 1)]
+    sizes.sort(key=lambda kv: -kv[1])
+    keep = np.zeros(lab.shape, dtype=bool)
+    for i, area in sizes:
+        if area >= min_area or i == sizes[0][0]:
+            keep |= lab == i
+    return keep
+
+
+def _raster_fitted_ellipse(mask, scale=1.06):
+    """Solid PCA ellipse around a binary mask, slightly enlarged.
+
+    Used to bow long land-following sides into a broad rounded blob so the
+    hole reads like the ref (generous teal sea, no stadium-flat coasts).
     """
-    from scipy.ndimage import gaussian_filter, binary_dilation
-    guide = _raster_contour(h, w, contour, top_margin=top_margin)
-    k = 41
-    gimg = Image.fromarray((np.clip(guide, 0, 1) * 255).astype(np.uint8), 'L')
-    gimg = gimg.filter(ImageFilter.MaxFilter(k)).filter(ImageFilter.MinFilter(k))
-    guide = np.asarray(gimg, np.float32) / 255.0
-    guide_b = gaussian_filter(guide, sigma=58.0)
-    field = guide_b
+    ys, xs = np.nonzero(mask)
+    if len(xs) < 80:
+        return None
+    x = xs.astype(np.float64)
+    y = ys.astype(np.float64)
+    cx, cy = float(x.mean()), float(y.mean())
+    cov = np.cov(x - cx, y - cy)
+    try:
+        evals, evecs = np.linalg.eigh(cov)
+    except np.linalg.LinAlgError:
+        return None
+    axes = 2.0 * np.sqrt(np.maximum(evals, 1.0))
+    # Floor the minor axis so the blob cannot be flatter than ~5:4.
+    # A very elongated PCA ellipse has long sides whose radius of
+    # curvature is too large to turn 8° over 12% of W.
+    axes = np.maximum(axes, 0.85 * float(axes.max()))
+    axes = axes * float(scale)
+    yy, xx = np.indices(mask.shape)
+    relx = xx.astype(np.float64) - cx
+    rely = yy.astype(np.float64) - cy
+    lx = evecs[0, 0] * relx + evecs[1, 0] * rely
+    ly = evecs[0, 1] * relx + evecs[1, 1] * rely
+    a = max(float(axes[0]), 1.0)
+    b = max(float(axes[1]), 1.0)
+    return (lx / a) ** 2 + (ly / b) ** 2 <= 1.0
+
+
+def _organic_hole_cover(h, w, contour, land=None, target_fog=0.65, displace=None,
+                        top_margin=0.0, hole_inset=0.0, puff=None):
+    """Land-dilated, heavily-blurred hole with a wide feathered puff edge.
+
+    Mask = land dilated by 8–12% of W, then a Gaussian of sigma ~6% of W
+    before thresholding. That rounds every concave notch and V. A wide
+    feather (~35 px at 1080 width, in the specified 25–45 px band) lets
+    puffs fade over the sea. The registered contour is only an ROI that
+    picks which landmasses to keep — it never becomes the hole edge.
+    """
+    from scipy.ndimage import distance_transform_edt, gaussian_filter, binary_dilation
+
+    seed = None
+    dilate_fracs = (0.08, 0.09, 0.10, 0.11, 0.12)
     if land is not None:
         land_b = np.asarray(land) > 0.5
         if land_b.shape != (h, w):
-            land_b = np.array(Image.fromarray(land_b.astype(np.uint8) * 255, 'L').resize((w, h), Image.NEAREST)) > 127
-        if 0.08 < float(land_b.mean()) < 0.85:
-            near = binary_dilation(guide > 0.5, iterations=55)
-            hug = gaussian_filter((land_b & near).astype(np.float32), sigma=50.0)
-            field = 0.32 * guide_b + 0.68 * hug
-    if displace is not None:
-        wob = gaussian_filter(np.asarray(displace, np.float32) - 0.5, sigma=28.0)
-        field = field + wob * 0.055
-    if hole_inset:
-        field = field - float(hole_inset) * 0.003
-    # Search a level so painted-equivalent coverage (field below thr, since
-    # high field = inside the hole) matches target fog.
-    fade = max(8.0, 0.030 * h)
-
-    def cover_at(thr):
-        # high field → inside hole → low cover
-        inside = 1.0 / (1.0 + np.exp(-(field - thr) / (fade / max(field.max() - field.min(), 1e-3) * 8.0 + 1e-3)))
-        # simpler: treat field as already 0-1-ish
-        inside = 1.0 / (1.0 + np.exp(-(field - thr) / 0.045))
-        return np.clip(1.0 - inside, 0.0, 1.0)
-
-    lo, hi = 0.12, 0.72
-    best_err, best = 9.0, None
-    for _ in range(12):
-        mid = 0.5 * (lo + hi)
-        cover = cover_at(mid)
-        cov = float((cover > 0.22).mean())
-        err = abs(cov - float(target_fog))
-        if err < best_err:
-            best_err, best = err, cover
-        # higher thr → smaller hole → more cloud
-        if cov > float(target_fog):
-            hi = mid
+            land_b = np.array(
+                Image.fromarray(land_b.astype(np.uint8) * 255, 'L').resize((w, h), Image.NEAREST)
+            ) > 127
+        land_b = _keep_large_land(land_b)
+        if contour:
+            guide = _raster_contour(h, w, contour, top_margin=0.0)
+            near = binary_dilation(guide > 0.35, structure=_disk_radius_px(0.06 * w))
+            hugged = land_b & near
+            if float(hugged.mean()) >= 0.04:
+                land_b = hugged
+        if float(land_b.mean()) >= 0.04:
+            seed = land_b
+    if seed is None:
+        # Fallback: round the registered contour itself (already includes sea).
+        if contour:
+            guide = _raster_contour(h, w, contour, top_margin=0.0)
+            seed = guide > 0.5
+            dilate_fracs = (0.00, 0.02, 0.04)
         else:
-            lo = mid
-    cover = best if best is not None else cover_at(0.42)
-    tm = float(top_margin or 0.0)
-    if tm > 0:
-        ys = (np.arange(h) + 0.5) / float(h)
-        xs = (np.arange(w) + 0.5) / float(w)
-        xx, yy = np.meshgrid(xs, ys)
-        left = np.exp(-((xx - 0.0) / 0.22) ** 2 - (yy / 0.07) ** 2)
-        right = np.exp(-((xx - 1.0) / 0.26) ** 2 - (yy / 0.08) ** 2)
-        cover = np.clip(cover + np.clip(left + right, 0.0, 1.0) * 0.40, 0.0, 1.0)
-    return np.clip(cover, 0.0, 1.0).astype(np.float32)
+            return np.ones((h, w), np.float32)
+
+    if seed.any() and (~seed).any():
+        dist_sea = distance_transform_edt(~seed).astype(np.float32)
+    else:
+        dist_sea = np.zeros((h, w), np.float32)
+
+    sigma = 0.06 * float(w)
+    fade_px = 35.0 * (float(w) / 1080.0)
+
+    def coverage_of(cover):
+        if puff is not None:
+            pv = np.clip(np.asarray(puff, np.float32), 0.0, 1.0)
+            if pv.shape != cover.shape:
+                pv = np.array(
+                    Image.fromarray((np.clip(pv, 0, 1) * 255).astype(np.uint8), 'L').resize((w, h), Image.BILINEAR),
+                    np.float32) / 255.0
+            pred = cover * (0.38 + 0.62 * pv)
+            # Match the painted classifier, which ignores the faint
+            # teal-through-feather pixels that a 0.20 cutoff would count.
+            return float((pred > 0.42).mean())
+        return float((cover > 0.40).mean())
+
+    round_sigma = 0.070 * float(w)
+
+    def make_blob(dfrac):
+        dilated = dist_sea <= (dfrac * float(w) + 0.5)
+        land_f = gaussian_filter(dilated.astype(np.float32), sigma=sigma)
+        blob = land_f > 0.48
+        ell = _raster_fitted_ellipse(dilated, scale=1.0)
+        if ell is not None:
+            blob = blob | ell
+        # Blur the binary union so vesica/kink crossings become round.
+        rounded = gaussian_filter(blob.astype(np.float32), sigma=round_sigma)
+        return rounded > 0.50
+
+    def cover_from_blob(blob, m):
+        if blob.any() and (~blob).any():
+            sdf = (distance_transform_edt(blob).astype(np.float32)
+                   - distance_transform_edt(~blob).astype(np.float32))
+        else:
+            sdf = np.full((h, w), 1.0e3 if blob.any() else -1.0e3, np.float32)
+        # Parallel curve: m > 0 shrinks the hole (more cloud) without
+        # flattening the sides the way a high isoline on blur(land) would.
+        adj = sdf > m
+        return _feather_hole(adj, fade_px=fade_px)
+
+    best_err, best = 9.0, None
+    for dfrac in dilate_fracs:
+        blob = make_blob(dfrac)
+        lo, hi = -0.05 * float(w), 0.10 * float(w)
+        for _ in range(11):
+            mid = 0.5 * (lo + hi)
+            cover = cover_from_blob(blob, mid)
+            cov = coverage_of(cover)
+            err = abs(cov - float(target_fog))
+            if err < best_err:
+                best_err, best = err, cover
+            if cov > float(target_fog):
+                hi = mid  # too much cloud → grow hole (smaller m)
+            else:
+                lo = mid
+    if best is None:
+        best = np.ones((h, w), np.float32)
+    return np.clip(best, 0.0, 1.0).astype(np.float32)
 
 
 def _tint_photo_n(n, lit, belly):
@@ -1737,7 +1841,7 @@ def draw_clouds(fr, view, e, t):
     h2, w2 = H // 2, W // 2
     drift = float(preset.get('drift') or 5.5)
     seed = int(e.get('seed') or preset.get('seed') or 11)
-    # Half-res puff width ≈ (W_full/8)/2 ≈ 68–90 px (W/6–W/10 at full res).
+    # Keep the approved heap scale (user: plate and deck stay).
     puff_px = float(preset.get('puff_px') or 80.0)
     photo_n = _photo_height_field(h2, w2, seed, puff_px=puff_px, t=t)
     if photo_n is None:
@@ -1747,18 +1851,12 @@ def draw_clouds(fr, view, e, t):
     contour = preset.get('clear_contour')
     target_fog = float(preset.get('target_coverage') if preset.get('target_coverage') is not None else 0.65)
     land = _land_from_frame(fr, h2, w2)
-    if contour:
+    if contour or float(land.mean()) > 0.08:
         cover = _organic_hole_cover(
-            h2, w2, contour, land=land, target_fog=target_fog, displace=photo_n,
-            top_margin=float(preset.get('top_margin') or 0.0),
-            hole_inset=float(preset.get('hole_inset') or 0.0))
-        ell = None
-        cover_comp = 1.0
-    elif float(land.mean()) > 0.08:
-        cover = _search_land_cover(
-            h2, w2, land, target_fog, displace=photo_n,
-            top_margin=float(preset.get('top_margin') or 0.0),
-            hole_inset=float(preset.get('hole_inset') or 0.0))
+            h2, w2, contour, land=land, target_fog=target_fog, displace=None,
+            top_margin=0.0,
+            hole_inset=float(preset.get('hole_inset') or 0.0),
+            puff=photo_n)
         ell = None
         cover_comp = 1.0
     else:
@@ -1767,38 +1865,20 @@ def draw_clouds(fr, view, e, t):
         cover_comp = 0.91
     puff = density  # full-contrast height for shading
     density = density * (0.12 + 0.88 * cover)
-    target = float(preset.get('target_coverage') if preset.get('target_coverage') is not None else 0.65)
-    target = float(np.clip(target * cover_comp, 0.05, 0.95))
-    # Search a threshold on the FINAL visible alpha so painted coverage matches.
-    def _alpha_natural(thr):
-        # Coverage already matched via the land-SDF margin. A short cover
-        # feather is the puff edge — do not open a wide translucent ring.
-        a = np.clip(cover * 1.06, 0.0, 1.0)
-        a = a * (0.90 + 0.10 * density)
+    def _alpha_natural(thr=None):
+        # Wide feather already lives in `cover`. Puffs fade over it — no
+        # hard alpha cut and no flat pale ring.
+        a = np.clip(cover, 0.0, 1.0)
+        a = a * (0.38 + 0.62 * np.clip(puff, 0.0, 1.0))
         a = np.clip(a * float(preset.get('density') or 1.0), 0.0, 1.0)
         return np.clip(a, 0.0, 1.0)
     def _with_floor(a):
-        # Opaque once we leave the short hole feather, so sea teal meets
-        # cloud without a pale blue-grey halo band.
-        outside = np.clip((cover - 0.16) / 0.18, 0.0, 1.0)
-        outside = outside * outside * (3.0 - 2.0 * outside)
-        return np.clip(np.maximum(a, outside * 0.996), 0.0, 1.0)
-    if 0.05 < target < 0.95:
-        lo, hi = 0.08, 0.58
-        best_thr, best_err = 0.28, 9.0
-        for _ in range(10):
-            mid = 0.5 * (lo + hi)
-            cov = float(np.mean(_alpha_natural(mid) > 0.20))
-            err = abs(cov - target)
-            if err < best_err:
-                best_err, best_thr = err, mid
-            if cov > target:
-                lo = mid
-            else:
-                hi = mid
-        alpha_n = _with_floor(_alpha_natural(best_thr))
-    else:
-        alpha_n = _with_floor(_alpha_natural(0.28))
+        # Force opacity only deep in the cloud so the 25–45 px feather
+        # stays a real puff fade over teal.
+        deep = np.clip((cover - 0.72) / 0.22, 0.0, 1.0)
+        deep = deep * deep * (3.0 - 2.0 * deep)
+        return np.clip(np.maximum(a, deep * 0.94), 0.0, 1.0)
+    alpha_n = _with_floor(_alpha_natural())
     lit = np.array(preset.get('lit') or (88, 100, 116), np.float32)
     belly = np.array(preset.get('belly') or preset.get('color') or (46, 56, 70), np.float32)
     # Keep the slate tone but do not crush billow contrast: a real rim /

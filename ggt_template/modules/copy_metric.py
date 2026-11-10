@@ -11,7 +11,8 @@ Pass bar (all required; a bright diff is a fail):
   cloud coverage (if ref fog >= 20%) within +/- 5 pp
   cloud-region billow-band contrast (around the ref dominant puff scale) within +/- 20%
   cloud-region billow-band spectrum energy (same band) within +/- 20% of the ref
-  hole contour: no run longer than 6% of W stays within 2 px of a straight line
+  hole contour: over every 12% of W of arc length the tangent turns >= 8 deg;
+    no corner sharper than 120 deg interior
   cloud-mask luminance histogram correlation vs the ref >= 0.85
   darkest 2% of the cloud region no darker than the ref darkest 2% minus 10 L*
   99th-percentile gradient in the cloud region <= 1.3x the ref
@@ -47,8 +48,9 @@ CLOUD_HP_SIGMA = 14.0      # kept for debug; no longer a gate
 CLOUD_SPEC_TOL = 0.20      # |copy/ref - 1| of billow-band energy
 CLOUD_SPEC_CUTOFF_DIV = 12.0  # legacy; gates now use the ref dominant scale
 CLOUD_BAND_TOL = 0.20
-HOLE_STRAIGHT_MAX_FRAC = 0.06  # no straight run longer than 6% of W
-HOLE_STRAIGHT_DEV_PX = 2.0
+HOLE_TURN_ARC_FRAC = 0.12     # window length as a fraction of W
+HOLE_TURN_MIN_DEG = 8.0       # min tangent turn over that window
+HOLE_MIN_INTERIOR_DEG = 120.0 # no corner sharper than 120 deg interior
 CLOUD_HIST_CORR_PASS = 0.85  # luminance histogram correlation in the cloud mask
 CLOUD_DARK_P2_SLACK_L = 10.0  # copy p2 L* must be >= ref p2 L* - slack
 CLOUD_GRAD_P99_MULT = 1.30    # copy p99 |grad| <= mult * ref p99
@@ -323,69 +325,152 @@ def cloud_band_energy(rgb, mask, wavelength):
     return float(band / total)
 
 
-def hole_straight_metrics(cloud_mask, max_frac=HOLE_STRAIGHT_MAX_FRAC, max_dev=HOLE_STRAIGHT_DEV_PX):
-    """Longest near-straight contour run as a fraction of W, and a pass flag.
+def _resample_polyline(pts, step=1.0, closed=True):
+    pts = np.asarray(pts, np.float64)
+    if len(pts) < 8:
+        return None
+    if closed and np.linalg.norm(pts[0] - pts[-1]) < 1.5:
+        pts = pts[:-1]
+    pts_c = np.vstack([pts, pts[0]]) if closed else pts
+    d = np.sqrt(((pts_c[1:] - pts_c[:-1]) ** 2).sum(axis=1))
+    s = np.concatenate([[0.0], np.cumsum(d)])
+    total = float(s[-1])
+    if total < 24.0:
+        return None
+    n = max(24, int(round(total / max(step, 1e-3))))
+    tnew = np.linspace(0.0, total, n, endpoint=not closed)
+    x = np.interp(tnew, s, pts_c[:, 0])
+    y = np.interp(tnew, s, pts_c[:, 1])
+    return np.stack([x, y], axis=1)
 
-    Pass = no run longer than `max_frac` of W stays within `max_dev` px of a line.
-    Contour points within 4 px of the frame border are ignored (frame edges).
+
+def _smooth_closed(pts, win):
+    k = max(3, int(win) | 1)
+    ker = np.ones(k, dtype=np.float64) / k
+    pad = k // 2
+    xs = np.convolve(np.pad(pts[:, 0], pad, mode='wrap'), ker, mode='valid')
+    ys = np.convolve(np.pad(pts[:, 1], pad, mode='wrap'), ker, mode='valid')
+    return np.stack([xs, ys], axis=1)
+
+
+def hole_tangent_metrics(cloud_mask,
+                         arc_frac=HOLE_TURN_ARC_FRAC,
+                         min_turn_deg=HOLE_TURN_MIN_DEG,
+                         min_interior_deg=HOLE_MIN_INTERIOR_DEG):
+    """Tangent-turning test on the main hole contour.
+
+    Over every window of arc length ``arc_frac * W``, the tangent must
+    turn (accumulated |dθ|) at least ``min_turn_deg``. No corner may be
+    sharper than ``min_interior_deg`` interior. Frame-border segments,
+    open-contour endpoints and small puff-gap contours are ignored.
+
+    Returns (ok, min_window_turn_deg, sharpest_interior_deg) or (None, None, None).
     """
     m = np.asarray(cloud_mask, dtype=bool)
     h, w = m.shape
     try:
         from skimage.measure import find_contours
-        contours = find_contours((~m).astype(np.float32), 0.5)
+        from scipy.ndimage import label
+        clear = ~m
+        clear = clear.copy()
+        clear[:2, :] = False
+        clear[-2:, :] = False
+        clear[:, :2] = False
+        clear[:, -2:] = False
+        lab, nlab = label(clear)
+        if nlab == 0:
+            return None, None, None
+        sizes = [(i, int((lab == i).sum())) for i in range(1, nlab + 1)]
+        sizes.sort(key=lambda kv: -kv[1])
+        main = lab == sizes[0][0]
+        contours = find_contours(main.astype(np.float32), 0.5)
     except Exception:
-        return None, None
-    worst = 0.0
-    failed = False
-    min_len = float(max_frac) * float(w)
+        return None, None, None
+    if not contours:
+        return None, None, None
+    contours = sorted(contours, key=len, reverse=True)
+    min_keep = max(240, int(0.30 * len(contours[0])))
+    contours = [c for c in contours if len(c) >= min_keep]
+    if not contours:
+        return None, None, None
+
+    win_len = float(arc_frac) * float(w)
+    min_turn = 180.0
+    min_interior = 180.0
+    saw = False
+    border = 18.0
+
+    def is_interior(pt):
+        x, y = float(pt[0]), float(pt[1])
+        return (x > border) and (x < w - 1.0 - border) and (y > border) and (y < h - 1.0 - border)
+
     for c in contours:
-        if len(c) < 12:
+        if len(c) < 24:
             continue
-        # c is (row, col); drop border-hugging points
-        rr, cc = c[:, 0], c[:, 1]
-        keep = (rr > 4) & (rr < h - 5) & (cc > 4) & (cc < w - 5)
-        if int(keep.sum()) < 12:
+        pts = np.stack([c[:, 1], c[:, 0]], axis=1)
+        closed = float(np.linalg.norm(pts[0] - pts[-1])) < 2.5
+        res = _resample_polyline(pts, step=1.0, closed=closed)
+        if res is None or len(res) < 24:
             continue
-        pts = np.stack([cc[keep], rr[keep]], axis=1)
-        d = np.sqrt(((pts[1:] - pts[:-1]) ** 2).sum(axis=1))
-        s = np.concatenate([[0.0], np.cumsum(d)])
-        n = len(pts)
-        i = 0
-        while i < n - 2:
-            j = i + 1
-            while j < n and (s[j] - s[i]) < min_len:
-                j += 1
-            if j >= n:
-                break
-            seg = pts[i:j + 1]
-            cen = seg.mean(axis=0)
-            rel = seg - cen
-            try:
-                _, _, vh = np.linalg.svd(rel, full_matrices=False)
-                normal = vh[1] if len(vh) > 1 else np.array([0.0, 1.0])
-                resid = float(np.max(np.abs(rel @ normal)))
-            except Exception:
-                resid = 99.0
-            if resid <= float(max_dev):
-                failed = True
-                k = j
-                while k + 1 < n:
-                    seg2 = pts[i:k + 2]
-                    cen2 = seg2.mean(axis=0)
-                    rel2 = seg2 - cen2
-                    try:
-                        _, _, vh2 = np.linalg.svd(rel2, full_matrices=False)
-                        nrm = vh2[1] if len(vh2) > 1 else np.array([0.0, 1.0])
-                        if float(np.max(np.abs(rel2 @ nrm))) <= float(max_dev):
-                            k += 1
-                            continue
-                    except Exception:
-                        pass
-                    break
-                worst = max(worst, (s[k] - s[i]) / float(w))
-            i += max(1, (j - i) // 3)
-    return (not failed), float(worst)
+        is_closed = closed or float(np.linalg.norm(res[0] - res[-1])) < 2.5
+        k = max(15, int(0.040 * w)) | 1
+        ker = np.ones(k, dtype=np.float64) / k
+        pad = k // 2
+        if is_closed:
+            xs = np.convolve(np.pad(res[:, 0], pad, mode='wrap'), ker, mode='valid')
+            ys = np.convolve(np.pad(res[:, 1], pad, mode='wrap'), ker, mode='valid')
+        else:
+            xs = np.convolve(np.pad(res[:, 0], pad, mode='edge'), ker, mode='valid')
+            ys = np.convolve(np.pad(res[:, 1], pad, mode='edge'), ker, mode='valid')
+        sm = np.stack([xs, ys], axis=1)
+        n = len(sm)
+        if n < 24:
+            continue
+        ang = np.arctan2(np.gradient(sm[:, 1]), np.gradient(sm[:, 0]))
+        dang = (np.diff(ang) + np.pi) % (2.0 * np.pi) - np.pi
+        N = max(8, int(round(win_len)))
+        if N >= n:
+            continue
+        end_pad = 0 if is_closed else max(30, int(0.05 * n))
+        n_iter = n if is_closed else n - N
+        for i in range(end_pad, n_iter - end_pad):
+            j = (i + N) % n if is_closed else i + N
+            mid = (i + N // 2) % n if is_closed else i + N // 2
+            if not (is_interior(sm[i]) and is_interior(sm[j]) and is_interior(sm[mid])):
+                continue
+            if is_closed and j < i:
+                tot = float(np.sum(np.abs(dang[i:])) + np.sum(np.abs(dang[:j])))
+            else:
+                tot = float(np.sum(np.abs(dang[i:j])))
+            turn_deg = float(np.degrees(tot))
+            saw = True
+            if turn_deg < min_turn:
+                min_turn = turn_deg
+
+        ds = max(10, int(0.035 * w))
+        turns_signed = []
+        for i in range(n):
+            if (not is_closed) and (i < ds + end_pad or i + ds >= n - end_pad):
+                continue
+            if not is_interior(sm[i]):
+                continue
+            i0 = (i - ds) % n if is_closed else i - ds
+            i1 = (i + ds) % n if is_closed else i + ds
+            hin = np.arctan2(sm[i, 1] - sm[i0, 1], sm[i, 0] - sm[i0, 0])
+            hout = np.arctan2(sm[i1, 1] - sm[i, 1], sm[i1, 0] - sm[i, 0])
+            turns_signed.append((hout - hin + np.pi) % (2.0 * np.pi) - np.pi)
+        if turns_signed:
+            total = float(np.sum(turns_signed))
+            sgn = 1.0 if total >= 0.0 else -1.0
+            for tsgn in turns_signed:
+                interior = 180.0 - float(np.degrees(tsgn * sgn))
+                if 0.0 < interior < min_interior:
+                    min_interior = interior
+
+    if not saw:
+        return None, None, None
+    ok = (min_turn + 1e-6 >= float(min_turn_deg)) and (min_interior + 1e-6 >= float(min_interior_deg))
+    return bool(ok), float(min_turn), float(min_interior)
 
 
 def gate(met):
@@ -444,8 +529,8 @@ def gate(met):
         if gr is not None and gc is not None and float(gr) > 1e-6:
             if float(gc) > CLOUD_GRAD_P99_MULT * float(gr):
                 return False
-        hs = met.get('hole_straight_ok')
-        if hs is False:
+        ht = met.get('hole_turn_ok')
+        if ht is False:
             return False
     return True
 
