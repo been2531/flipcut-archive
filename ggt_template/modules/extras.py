@@ -757,6 +757,21 @@ def draw_roadsign(fr, view, e, t):
     paste(fr, spr, float(e.get('x') or W * 0.78), float(e.get('y') or 980), al, sc)
 
 
+
+def _white_flag_sprite(d=90):
+    """Plain white rectangular flag on a thin pole (ref4 Japan dive)."""
+    d = max(50, int(d))
+    w, h = int(d * 1.15), int(d * 1.45)
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    pole_x = max(3, w // 10)
+    dr.line([(pole_x, 2), (pole_x, h - 2)], fill=(230, 230, 228, 255), width=max(3, w // 18))
+    fx0, fy0 = pole_x + 1, 4
+    fx1, fy1 = w - 4, int(h * 0.52)
+    dr.rectangle([fx0, fy0, fx1, fy1], fill=(248, 248, 246, 255), outline=(226, 226, 224, 255))
+    return im
+
+
 def FlagPin(lon, lat, a, b, faction='japan', h=50, host=None, txt=None):
     """Map pin: rising-sun disc for japan, solid disc for other factions (ref4 ~50px)."""
     e = dict(kind=KIND_FLAGPIN, lon=float(lon), lat=float(lat), a=a, b=b,
@@ -775,7 +790,12 @@ def draw_flagpin(fr, view, e, t):
     y = y + live_float(t, amp=3.0, period=3.0, seed=5)
     d = max(40, min(70, int(e.get('h') or 50)))
     faction = (e.get('faction') or 'japan').lower()
-    spr = rising_sun_pin(d) if faction in ('japan', 'red') else solid_pin(d, FACTION.get(faction, (200, 30, 30)))
+    if faction in ('white', 'banner', 'blank'):
+        spr = _white_flag_sprite(d)
+    elif faction in ('japan', 'red'):
+        spr = rising_sun_pin(d)
+    else:
+        spr = solid_pin(d, FACTION.get(faction, (200, 30, 30)))
     paste(fr, spr, x, y, al, sc)
 
 

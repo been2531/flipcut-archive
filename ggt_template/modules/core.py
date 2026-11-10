@@ -469,7 +469,16 @@ def crop_basemap(merc, cam):
 
     When the camera is banked we sample a larger rectangle, rotate, then
     center-crop so the 1080×1920 frame never shows fillcolor corners.
+    Street-scale cameras (hd below ~0.2°) use OSM+Sentinel-2 instead of
+    the low-res world mercator.
     """
+    try:
+        from modules.street_stack import maybe_street_crop
+        street = maybe_street_crop(cam)
+        if street is not None:
+            return street
+    except Exception:
+        pass
     k, Xc, Yc = cam.k, cam.Xc, cam.Yc
     rot = float(getattr(cam, 'rot', 0) or 0)
     theta = math.radians(abs(rot)) if abs(rot) > 0.05 else 0.0

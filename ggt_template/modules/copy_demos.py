@@ -332,7 +332,7 @@ def plan_label():
 def plan_camera():
     """Hold Japan (ref4 t=1.0) through t=4, dive to Nagasaki, fade fill, rings+date."""
     c4 = _cam_key('camera', 4.0, (137.6, 37.4, 22.0), 1.0)
-    c92 = _rec('camera', 9.2).get('cam') or [NAG_LON - 1.15, NAG_LAT - 0.50, 5.4]
+    c92 = _rec('camera', 9.2).get('cam') or [NAG_LON, NAG_LAT, 0.013]
     keys, holds = plan_glides([
         {'t': 1.0, 'lon': c4[0], 'lat': c4[1], 'hd': c4[2]},
         {'t': 4.5, 'lon': c4[0], 'lat': c4[1], 'hd': c4[2]},
@@ -343,6 +343,7 @@ def plan_camera():
     rings = boundary.country_rings('Japan')
     boundary.FactionTint(rings, 0.40, 6.50, faction='japan', alpha=0.80, host=el,
                          border_pins=False)
+    extras.FlagPin(138.25, 36.15, 0.55, 6.40, faction='white', h=96, host=el)
     extras.KineticTrail('Japan', a=0.6, b=5.2, anchor=(W / 2, 980), fs=72,
                         col=WHITE, font_path=MONTSERRAT_BOLD, stroke=5, host=el)
     extras.TargetRings(NAG_LON, NAG_LAT, a=8.35, b=TOTAL, n=3, outer_px=450, stroke=8, host=el)

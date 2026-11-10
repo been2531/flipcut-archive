@@ -109,16 +109,21 @@ def _glow_outline(fr, view, rings, alpha=1.0, width=4):
     """White coast outline with a soft outer glow (ref4 mute_4.0 / f_0025)."""
     rim = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(rim)
-    w = max(3, min(6, int(width)))
     from .style import is_copy
     inner = (255, 255, 255) if is_copy() else OUTLINE_WHITE
+    w = max(3, min(22, int(width)))
+    if is_copy():
+        w = max(w, 14)
     for ring in rings:
         pts = project_ring(view, ring)
         if len(pts) < 2:
             continue
         closed = pts + [pts[0]]
-        d.line(closed, fill=inner + (int(80 * alpha),), width=w + 8, joint='curve')
-        d.line(closed, fill=inner + (int(240 * alpha),), width=w, joint='curve')
+        d.line(closed, fill=inner + (int(70 * alpha),), width=w + 16, joint='curve')
+        d.line(closed, fill=inner + (int(160 * alpha),), width=w + 8, joint='curve')
+        d.line(closed, fill=inner + (int(240 * alpha),), width=max(5, w // 2), joint='curve')
+    if is_copy():
+        rim = rim.filter(ImageFilter.GaussianBlur(radius=1.6))
     fr.alpha_composite(rim)
 
 
