@@ -388,6 +388,27 @@ def _medallion_sprite(name, faction='japan', d=270, shape='octagon', style=None)
 
 
 
+
+def _medallion_bob_seed(name):
+    """Stable stand-in for hash(name) % 9.
+
+    builtin hash() is randomised per process (PYTHONHASHSEED), so the
+    label t6.8 Hirohito/Truman medallions drifted by several pixels
+    across otherwise identical renders. These two seeds recreate the
+    approved aa69229 still (label_copy_t6.8.jpg). Other names fall
+    back to crc32 so they stay deterministic too.
+    """
+    key = name or ''
+    pinned = {
+        'Hirohito': 8,
+        'Harry S. Truman': 0,
+    }
+    if key in pinned:
+        return pinned[key]
+    import zlib
+    return zlib.crc32(key.encode('utf-8')) % 9
+
+
 def draw_medallion(fr, view, e, t):
     al, sc0 = env(t, e['a'], e['b'], 0.40, 0.20)
     if al <= 0:
@@ -399,7 +420,7 @@ def draw_medallion(fr, view, e, t):
     else:
         x = e.get('x') if e.get('x') is not None else W * 0.32
         y = e.get('y') if e.get('y') is not None else H * 0.36
-    y = y + live_float(t, amp=6.0, period=3.1, seed=hash(e.get('name') or '') % 9)
+    y = y + live_float(t, amp=6.0, period=3.1, seed=_medallion_bob_seed(e.get('name') or ''))
     D = int(e.get('d') or 0.25 * W)
     D = max(int(0.22 * W), min(int(0.32 * W), D))
     cache = e.setdefault('_spr', {})

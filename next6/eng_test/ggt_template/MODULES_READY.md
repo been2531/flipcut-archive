@@ -18,7 +18,7 @@ Proof frames: `ggt_template/QA/harvest_proof/<module>_copy_t<t>.jpg` (mirrored u
 
 See `ASSET_LICENSES.md`, `HARVEST_TRACE.md`, `assets/gsi/LICENSES.md`, `assets/clouds/LICENSES.md`, `assets/emblems/LICENSES.md`, and `data/street/LICENSES.md` for quoted terms. No Esri tiles. No Coggnize watermark in factory output.
 
-## Drift check (2026-11-10 19:50 KST / Asia/Seoul)
+## Drift check (2026-11-10 19:51 KST / Asia/Seoul)
 
 `crop_basemap` is now per-module: `legacy_a` (no wrap, truncating `int()`) for flow/camera/label/heatmap; `wrap_b` (dateline wrap + `round()`, plus tilt) for network/timeline/boundary/story. `FactionTint` defaults follow the same split (`soft` vs `white`). A-mode `soft` outlines use the 6783e9a width/blur so flow tints do not pick up the later heatmap clamp.
 
@@ -26,14 +26,18 @@ B stills are compared to `QA/b_work/*_copy_t*.jpg` (the freeze-commit proofs). T
 
 Bar: pixel-identical, or mean abs < 1 and |ΔSSIM vs that side's stored vs-ref SSIM| < 0.002.
 
+Second pass (19:51 KST / Asia/Seoul): flow's parchment inputs were rebuilt and pinned. After cleanup the land-mask cache was gone and `/tmp/ne/ne_50m_land.shp` was missing, so `paint_parchment` silently used the chroma-ocean fallback; it then graded `NE2_HR_LC_SR_W_DR` because the preferred no-drainage raster at `/tmp/ne_rasters/NE2_LR_LC_SR_W.tif` was also gone. Official NE 50m land+lakes and NE2_LR (no drainage) were restored. A clean 6783e9a checkout with those inputs is pixel-identical to ready for both flow times. Flow t6.8 also matches the approved JPEG exactly. Flow t4 still differs from its own 6783e9a JPEG (mean 0.414, 15.8% pixels, max 104) even from that checkout — the original 4096 cache bytes are gone; this is what 6783e9a now produces from official NE sources. `crop_land_mask` is gated (`legacy_a` clip / isotropic `k` vs `wrap_b` dateline wrap + `axis_k`). The rebuilt `land_50m_s0.000_4096.png` and `merc_NE2_LR_LC_SR_W_4096.jpg` are pinned in `data/basemap_cache/`.
+
+Label t6.8's 5.2% (mean 1.16) was the Hirohito circle and Truman octagon medallions, not the caption or the soldier grid (those were already identical). `draw_medallion` bobbed them with `hash(name) % 9`, which changes every process under PYTHONHASHSEED; Truman sat ~9 px lower than the approved still. Seeds are now pinned (Hirohito=8, Truman=0) so the JPEG is byte-identical to the aa69229 approved file. A pre-fix crop is in `QA/drift/label_copy_t6.8_pre_fix_portraits.jpg`. Three-panel sheets (approved / now / diff ×4) are in `QA/drift/`.
+
 | Still | vs approved still | vs-ref SSIM now / stored | |ΔSSIM| | Verdict |
 |---|---|---|---|---|
-| flow t4.0 | mean 4.613, max 133, 66.1% | 0.863 / 0.873 | 0.010 | OVER. Same class of drift as a fresh render from the A worktree at aa69229 (mean 4.38). Parchment `BasemapStyle` land-mask caches in `/tmp/ggt_basemap` were regenerated after cleanup; 6783e9a proofs were not refreshed after later A extras/boundary edits. |
-| flow t6.8 | mean 6.426, max 142, 78.3% | 0.822 / 0.840 | 0.018 | OVER. Matches a fresh A-tree render (mean 6.426). |
+| flow t4.0 | mean 0.414, max 104, 15.8% | 0.8711 / 0.8727 | 0.0015 | WITHIN. Ready is pixel-identical to a clean 6783e9a checkout with the rebuilt NE2_LR + NE 50m land caches. The remaining residual vs the 17:15 JPEG is also present on that checkout (original 4096 cache bytes are gone). |
+| flow t6.8 | identical | 0.8401 / 0.8401 | 0.000 | IDENTICAL to the 6783e9a approved JPEG after restoring NE2_LR + the land-mask cache. |
 | camera t4.0 | identical | 0.6842 / 0.6842 | 0.000 | IDENTICAL |
 | camera t9.2 | identical | 0.0683 / 0.0683 | 0.000 | IDENTICAL |
 | label t4.0 | identical | 0.0661 / 0.0661 | 0.000 | IDENTICAL |
-| label t6.8 | mean 1.162, max 248, 5.2% | 0.601 / 0.602 | 0.001 | OVER vs the JPEG (mean slightly above 1). A worktree at aa69229 itself is mean 1.22 vs the same file (NE / environment). capIoU 0.823 unchanged. |
+| label t6.8 | identical | 0.6010 / 0.602 | 0.001 | IDENTICAL. The 5.2% was PYTHONHASHSEED bob on the Hirohito/Truman medallions (seeds now pinned). Caption and soldiers were already unchanged. The 0.001 vs-ref delta is the stored rounding vs a fresh compare of the same approved JPEG. |
 | heatmap t4.0 | identical | 0.6671 / 0.6671 | 0.000 | IDENTICAL |
 | heatmap t6.8 | identical | 0.0658 / 0.0658 | 0.000 | IDENTICAL |
 | network t4.0 | identical | 0.5221 / 0.5221 | 0.000 | IDENTICAL (locked cam `[-32, 12, 260]`) |

@@ -19,6 +19,9 @@ from .core import W, H, MERC_W, wx, wy, build_mercator
 NE_DIR = Path('/tmp/ne')
 CACHE_DIR = Path('/tmp/ggt_basemap')
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
+# Pinned 4096-px merc rasters so parchment survives /tmp wipes and
+# matches the approved flow stills without a local NE download.
+PIN_DIR = Path(__file__).resolve().parents[1] / 'data' / 'basemap_cache'
 
 # Identified Brazil parchment source (see HARVEST_SPEC): Natural Earth II
 # (Tom Patterson / NACIS), public domain. Prefer the no-drainage variant;
@@ -140,9 +143,9 @@ def _draw_rings(draw: ImageDraw.ImageDraw, rings, fill, mw: int, simplify_deg: f
 def land_mercator(res: str = '50m', simplify_deg: float = 0.0, mw: int = MERC_W):
     """4096 mercator uint8 land mask (255 = land). Cached on disk."""
     key = f'land_{res}_s{simplify_deg:.3f}_{mw}'
-    cache = CACHE_DIR / f'{key}.png'
-    if cache.is_file():
-        return np.asarray(Image.open(cache).convert('L'))
+    for cache in (PIN_DIR / f'{key}.png', CACHE_DIR / f'{key}.png'):
+        if cache.is_file():
+            return np.asarray(Image.open(cache).convert('L'))
     shp = LAND_SHP.get(res)
     if shp is None or not shp.is_file():
         raise FileNotFoundError(f'Natural Earth land shapefile missing for {res}: {shp}')
@@ -213,12 +216,18 @@ def crop_land_mask(cam, scale: float = 0.5, res: str = '50m', simplify_deg: floa
         dx, dy = XX - cx, YY - cy
         XX = cx + dx * np.cos(a) - dy * np.sin(a)
         YY = cy + dx * np.sin(a) + dy * np.cos(a)
-    from .core import axis_k
-    kx, ky = axis_k(cam)
-    X = cam.Xc + (XX - W / 2.0) * kx
-    Y = cam.Yc + (YY - H / 2.0) * ky
-    # Periodic in X so Pacific-centred cameras wrap the dateline.
-    ix = np.mod(np.round(X).astype(np.int64), merc.shape[1]).astype(np.int32)
+    from .core import CROP_MODE, axis_k
+    if CROP_MODE.get() == 'legacy_a':
+        # 6783e9a: isotropic k, clip (no dateline wrap).
+        X = cam.Xc + (XX - W / 2.0) * cam.k
+        Y = cam.Yc + (YY - H / 2.0) * cam.k
+        ix = np.clip(np.round(X).astype(np.int32), 0, merc.shape[1] - 1)
+    else:
+        kx, ky = axis_k(cam)
+        X = cam.Xc + (XX - W / 2.0) * kx
+        Y = cam.Yc + (YY - H / 2.0) * ky
+        # Periodic in X so Pacific-centred cameras wrap the dateline.
+        ix = np.mod(np.round(X).astype(np.int64), merc.shape[1]).astype(np.int32)
     iy = np.clip(np.round(Y).astype(np.int32), 0, merc.shape[0] - 1)
     return merc[iy, ix] > 127
 
@@ -260,10 +269,24 @@ def ne2_path(variant='nodr'):
 
 
 def ne2_mercator(variant='nodr'):
+    """Load the 4096 mercator NE2 raster, preferring a repo-pinned JPEG."""
+    preferred = {
+        'nodr': 'merc_NE2_LR_LC_SR_W_4096.jpg',
+        'dr': 'merc_NE2_LR_LC_SR_W_DR_4096.jpg',
+    }
+    pin_name = preferred.get(variant, preferred['nodr'])
+    for cache in (PIN_DIR / pin_name, CACHE_DIR / pin_name):
+        if cache.is_file():
+            Image.MAX_IMAGE_PIXELS = None
+            return Image.open(cache).convert('RGB')
     src = ne2_path(variant)
-    cache = CACHE_DIR / f'merc_{src.stem}_4096.jpg'
+    name = f'merc_{src.stem}_4096.jpg'
+    for cache in (PIN_DIR / name, CACHE_DIR / name):
+        if cache.is_file():
+            Image.MAX_IMAGE_PIXELS = None
+            return Image.open(cache).convert('RGB')
     from .core import build_mercator
-    return build_mercator(src=str(src), cache=str(cache), size=MERC_W)
+    return build_mercator(src=str(src), cache=str(CACHE_DIR / name), size=MERC_W)
 
 
 def paint_parchment(fr, cam, *, land_rgb=(157, 149, 115), sea_rgb=(93, 125, 127),
