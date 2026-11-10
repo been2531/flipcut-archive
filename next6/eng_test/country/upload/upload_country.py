@@ -1,9 +1,16 @@
+import os as _rz_os, sys as _rz_sys  # routinizer unified-uploader guard (2026-11-04, 중현 님 pt19u)
+if _rz_os.environ.get("RZ_LEGACY_UPLOAD") != "1":
+    _rz_sys.exit("REFUSED: GlobeFlip uploads now go through /home/box/routinizer/rz_youtube_upload.py "
+                 "(per-episode: python3 <episode>/upload_scheduled.py <episode>/meta.json [--go]). Legacy path: RZ_LEGACY_UPLOAD=1.")
 """upload_country.py — user-approved upload (2026-10-22) of the three English country originals to FlipCut, order NL, Korea, Tokyo,
 one per day at 18:00 KST, first slot = first 18:00 KST >= (now + 3 h 15 min). Private + publishAt; category 27; not made for kids;
 containsSyntheticMedia true; English; captions via captions.insert. Never prints tokens."""
 import sys,json,os,urllib.request,urllib.error,datetime as dt,uuid
 sys.path.insert(0,'/workspace/next6')
 from yt_common import api,Y,AT
+import gf_ytupload as _gf
+_gf.ensure_channel(task=__file__, token_path=_gf.GLOBEFLIP_TOKEN, client_secret_path=_gf.GLOBEFLIP_CLIENT, expected_channel_id=_gf.GLOBEFLIP_CHANNEL_ID)
+sys.path.insert(0, "/home/box/routinizer/repos/flipcut-archive-routinizer/routinizer"); import fc_publish_queue as pq  # GlobeFlip publish gate: private until thumbnail confirmed
 C="/workspace/next6/eng_test/country"; KST=dt.timezone(dt.timedelta(hours=9))
 EPS=["netherlands-maeslant","korea-shelters","tokyo-gcans"]
 QF=f"{C}/UPLOAD_QUEUE.json"; Q=json.load(open(QF)) if os.path.exists(QF) else {"channel":"UCnHLNv3MZ3WuPRThbD5q8gA","items":[]}
@@ -23,12 +30,13 @@ for e in EPS:
               "status":{"privacyStatus":"private","publishAt":pub,"selfDeclaredMadeForKids":False,"containsSyntheticMedia":True,"embeddable":True,"publicStatsViewable":True,"license":"youtube"},
               "localizations":m["localizations"]}
         data=open(F,'rb').read()
-        r=urllib.request.Request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,localizations',data=json.dumps(body).encode(),method='POST',
+        r=urllib.request.Request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,localizations',data=json.dumps(pq.gate_body(body)).encode(),method='POST',
             headers={'Authorization':'Bearer '+AT,'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':'video/mp4','X-Upload-Content-Length':str(len(data))})
         try: loc=urllib.request.urlopen(r).headers['Location']
         except urllib.error.HTTPError as x: print(e,"INIT ERROR",x.code,x.read().decode()[:300]); break
         v=json.loads(urllib.request.urlopen(urllib.request.Request(loc,data=data,method='PUT',headers={'Content-Type':'video/mp4'}),timeout=1800).read())
-        u=dict(id=v["id"],url=f"https://youtube.com/shorts/{v['id']}",file=F,publishAt=pub,title=m["title"],uploaded=dt.datetime.now(KST).isoformat()); json.dump(u,open(out,"w"),indent=1); print(e,"uploaded",v["id"],flush=True)
+        pq.register_safe(v["id"], f"{D}/meta.json", m, uploaded_status=v.get("status", {}).get("privacyStatus"), publishAt=pub, thumb=None)
+        u=dict(publish_gate=pq.QUEUE,intended_publishAt=pub,privacyStatus="private",id=v["id"],url=f"https://youtube.com/shorts/{v['id']}",file=F,publishAt=pub,title=m["title"],uploaded=dt.datetime.now(KST).isoformat()); json.dump(u,open(out,"w"),indent=1); print(e,"uploaded",v["id"],flush=True)
     V=u["id"]
     if not u.get("caption"):
         srt=open(f"{C}/upload/{e}.en.srt","rb").read(); bd=uuid.uuid4().hex
@@ -43,7 +51,7 @@ for e in EPS:
         st=it[0]['status']; sn=it[0]['snippet']
         u["verify"]=dict(privacy=st.get('privacyStatus'),publishAt=st.get('publishAt'),madeForKids=st.get('madeForKids'),synthetic=st.get('containsSyntheticMedia'),
                          category=sn.get('categoryId'),lang=sn.get('defaultLanguage'),audio=sn.get('defaultAudioLanguage'),localizations=len(it[0].get('localizations',{})))
-        if not st.get('publishAt'):   # schedule dropped: try once to set it on the existing private video
+        if not st.get('publishAt') and not pq.in_queue(V):   # (gated videos have no publishAt on purpose) schedule dropped: try once to set it on the existing private video
             b={'privacyStatus':'private','publishAt':pub,'selfDeclaredMadeForKids':False,'containsSyntheticMedia':True,'embeddable':True,'publicStatsViewable':True,'license':'youtube'}
             rr=api('PUT',Y+'videos',{'part':'status'},{'id':V,'status':b}); u["reschedule"]=rr.get('status',{}).get('publishAt') or str(rr.get('msg',''))[:200]
     print(e,"verify",u.get("verify"),"reschedule" in u and u["reschedule"] or "",flush=True)

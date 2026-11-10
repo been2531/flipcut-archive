@@ -1,9 +1,16 @@
+import os as _rz_os, sys as _rz_sys  # routinizer unified-uploader guard (2026-11-04, 중현 님 pt19u)
+if _rz_os.environ.get("RZ_LEGACY_UPLOAD") != "1":
+    _rz_sys.exit("REFUSED: GlobeFlip uploads now go through /home/box/routinizer/rz_youtube_upload.py "
+                 "(per-episode: python3 <episode>/upload_scheduled.py <episode>/meta.json [--go]). Legacy path: RZ_LEGACY_UPLOAD=1.")
 """upload_saemangeum.py — user-approved upload (2026-10-22 13:28 KST) of saemangeum-seawall: private + publishAt 2026-10-25T09:00:00Z,
 category 27, not for kids, containsSyntheticMedia true, localizations, EN captions, custom thumbnail, playlist 'How Countries Survive
 Disasters' (full id resolved via playlists.list), first comment -> pending_comments.json (18:23 routine). Never prints tokens."""
 import sys,json,os,urllib.request,urllib.error,datetime as dt,uuid
 sys.path.insert(0,'/workspace/next6')
 from yt_common import api,Y,AT
+import gf_ytupload as _gf
+_gf.ensure_channel(task=__file__, token_path=_gf.GLOBEFLIP_TOKEN, client_secret_path=_gf.GLOBEFLIP_CLIENT, expected_channel_id=_gf.GLOBEFLIP_CHANNEL_ID)
+sys.path.insert(0, "/home/box/routinizer/repos/flipcut-archive-routinizer/routinizer"); import fc_publish_queue as pq  # GlobeFlip publish gate: private until thumbnail confirmed
 C="/workspace/next6/eng_test/country"; E="saemangeum-seawall"; D=f"{C}/{E}"; KST=dt.timezone(dt.timedelta(hours=9)); PUB="2026-10-25T09:00:00Z"
 out=f"{D}/upload.json"; u=json.load(open(out)); m=json.load(open(f"{D}/meta.json")); F=f"{D}/{E}.mp4"; TH=f"{D}/thumb/thumb_{E}.jpg"
 assert os.path.exists(F) and os.path.exists(TH) and len(m["localizations"])>=20
@@ -23,11 +30,13 @@ if not u.get("id"):
           "status":{"privacyStatus":"private","publishAt":PUB,"selfDeclaredMadeForKids":False,"containsSyntheticMedia":True,"embeddable":True,"publicStatsViewable":True,"license":"youtube"},
           "localizations":m["localizations"]}
     data=open(F,'rb').read()
-    r=urllib.request.Request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,localizations',data=json.dumps(body).encode(),method='POST',
+    r=urllib.request.Request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,localizations',data=json.dumps(pq.gate_body(body)).encode(),method='POST',
         headers={'Authorization':'Bearer '+AT,'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':'video/mp4','X-Upload-Content-Length':str(len(data))})
     try: loc=urllib.request.urlopen(r).headers['Location']
     except urllib.error.HTTPError as x: print("INIT ERROR",x.code,x.read().decode()[:300]); sys.exit(1)
     v=json.loads(urllib.request.urlopen(urllib.request.Request(loc,data=data,method='PUT',headers={'Content-Type':'video/mp4'}),timeout=1800).read())
+    pq.register_safe(v["id"], f"{D}/meta.json", m, uploaded_status=v.get("status", {}).get("privacyStatus"), publishAt=PUB, thumb=TH)
+    u.update(publish_gate=pq.QUEUE, intended_publishAt=PUB, privacyStatus="private")
     u.update(id=v["id"],url=f"https://youtube.com/shorts/{v['id']}",file=F,publishAt=PUB,title=m["title"],uploaded=dt.datetime.now(KST).isoformat(),status="uploaded_scheduled",doNotUpload=False)
     json.dump(u,open(out,"w"),ensure_ascii=False,indent=1); print("uploaded",v["id"],flush=True)
 V=u["id"]
@@ -39,7 +48,7 @@ if not u.get("caption"):
     r=urllib.request.Request('https://www.googleapis.com/upload/youtube/v3/captions?uploadType=multipart&part=snippet',data=payload,method='POST',headers={'Authorization':'Bearer '+AT,'Content-Type':f'multipart/related; boundary={bd}'})
     try: cr=json.loads(urllib.request.urlopen(r).read()); u["caption"]=cr.get("id","ok"); print("captions ok",flush=True)
     except urllib.error.HTTPError as x: u["caption_error"]=f"{x.code} {x.read().decode()[:200]}"; print("CAPTIONS FAILED",u["caption_error"][:160],flush=True)
-if not u.get("thumbnail",{}).get("set"):
+if False:  # publish gate: NEVER thumbnails.set; Shorts Studio uploads the thumb in Studio (/video/<id>/edit)
     r=urllib.request.Request(f'https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={V}&uploadType=media',data=open(TH,'rb').read(),method='POST',headers={'Authorization':'Bearer '+AT,'Content-Type':'image/jpeg'})
     try: urllib.request.urlopen(r).read(); u["thumbnail"]=dict(file=TH,set=dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")+" via thumbnails.set"); print("thumb set",flush=True)
     except urllib.error.HTTPError as x: u["thumbnail"]=dict(file=TH,error=f"{x.code} {x.read().decode()[:200]}"); print("THUMB FAILED",u["thumbnail"]["error"][:160])

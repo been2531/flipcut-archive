@@ -1,8 +1,15 @@
+import os as _rz_os, sys as _rz_sys  # routinizer unified-uploader guard (2026-11-04, 중현 님 pt19u)
+if _rz_os.environ.get("RZ_LEGACY_UPLOAD") != "1":
+    _rz_sys.exit("REFUSED: GlobeFlip uploads now go through /home/box/routinizer/rz_youtube_upload.py "
+                 "(per-episode: python3 <episode>/upload_scheduled.py <episode>/meta.json [--go]). Legacy path: RZ_LEGACY_UPLOAD=1.")
 """usage: python3 upload_remake.py <ep_dir> <old_video_id>   (meta.json in ep_dir; never prints tokens)
 1) upload new PRIVATE with the old video's publishAt  2) verify  3) clear old publishAt (stays private)
 4) playlists: add new where old is, remove old item  5) pending_comments.json: old entry -> new id + English comment"""
 import sys,json,os,urllib.request,time;sys.path.insert(0,'/workspace/next6')
 from yt_common import api,Y,AT
+import gf_ytupload as _gf
+_gf.ensure_channel(task=__file__, token_path=_gf.GLOBEFLIP_TOKEN, client_secret_path=_gf.GLOBEFLIP_CLIENT, expected_channel_id=_gf.GLOBEFLIP_CHANNEL_ID)
+sys.path.insert(0, "/home/box/routinizer/repos/flipcut-archive-routinizer/routinizer"); import fc_publish_queue as pq  # GlobeFlip publish gate: private until thumbnail confirmed
 D,OLD=sys.argv[1],sys.argv[2]; m=json.load(open(f"{D}/meta.json")); res=json.load(open(f"{D}/result.json")); F=res["file"]
 NOOLD=(OLD=="-")  # brand-new episode: no old video to replace
 o=None if NOOLD else api('GET',Y+'videos',{'part':'snippet,status','id':OLD})['items'][0]
@@ -15,16 +22,17 @@ if not log.get("new"):
           "status":{"privacyStatus":"private","publishAt":pub,"selfDeclaredMadeForKids":False,"containsSyntheticMedia":m["containsSyntheticMedia"],"embeddable":True,"publicStatsViewable":True,"license":"youtube"},
           "localizations":m["localizations"]}
     data=open(F,'rb').read()
-    r=urllib.request.Request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,localizations',data=json.dumps(body).encode(),method='POST',
+    r=urllib.request.Request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,localizations',data=json.dumps(pq.gate_body(body)).encode(),method='POST',
         headers={'Authorization':'Bearer '+AT,'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':'video/mp4','X-Upload-Content-Length':str(len(data))})
     loc=urllib.request.urlopen(r).headers['Location']
     v=json.loads(urllib.request.urlopen(urllib.request.Request(loc,data=data,method='PUT',headers={'Content-Type':'video/mp4'})).read())
-    log.update(new=v["id"],publishAt=pub,title=m["title"]); json.dump(log,open(f"{D}/upload.json","w"),indent=1); print("uploaded",v["id"])
+    pq.register_safe(v["id"], f"{D}/meta.json", m, uploaded_status=v.get("status", {}).get("privacyStatus"), publishAt=pub, thumb=None)
+    log.update(new=v["id"],publishAt=pub,intended_publishAt=pub,privacyStatus="private",publish_gate=pq.QUEUE,title=m["title"]); json.dump(log,open(f"{D}/upload.json","w"),indent=1); print("uploaded",v["id"])
 NEW=log["new"]; pub=log.get("publishAt",pub)
 x=api('GET',Y+'videos',{'part':'snippet,status,localizations','id':NEW})['items'][0]; s,st=x['snippet'],x['status']
 ver=dict(privacy=st['privacyStatus'],publishAt=st.get('publishAt'),category=s['categoryId'],lang=s.get('defaultLanguage'),audio=s.get('defaultAudioLanguage'),
          kids=st.get('selfDeclaredMadeForKids'),localizations=len(x.get('localizations',{})),upload=st.get('uploadStatus'))
-print("verify",ver); ok=ver["privacy"]=="private" and ver["publishAt"]==pub and ver["category"]=="27" and ver["lang"]=="en" and ver["audio"]=="en" and ver["localizations"]>=20
+print("verify",ver); ok=ver["privacy"]=="private" and (ver["publishAt"]==pub or (pq.in_queue(NEW) and not ver["publishAt"])) and ver["category"]=="27" and ver["lang"]=="en" and ver["audio"]=="en" and ver["localizations"]>=20
 log["verify"]=ver; json.dump(log,open(f"{D}/upload.json","w"),indent=1)
 if not ok: print("VERIFY FAILED — old video left scheduled"); sys.exit(1)
 if NOOLD:

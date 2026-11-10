@@ -1,3 +1,7 @@
+import os as _rz_os, sys as _rz_sys  # routinizer unified-uploader guard (2026-11-04, 중현 님 pt19u)
+if _rz_os.environ.get("RZ_LEGACY_UPLOAD") != "1":
+    _rz_sys.exit("REFUSED: GlobeFlip uploads now go through /home/box/routinizer/rz_youtube_upload.py "
+                 "(per-episode: python3 <episode>/upload_scheduled.py <episode>/meta.json [--go]). Legacy path: RZ_LEGACY_UPLOAD=1.")
 """replace_upload.py <ep> <old_id> <new mp4> <out json> <version> — user-approved REPLACEMENT (2026-10-22, opening redo per lesson q):
 new private video with the SAME live settings as the old one (title/description/tags/category/languages/localizations from videos.list; 24+ enforced),
 same publishAt, synthetic true, not for kids, EN captions (upload/<ep>.en.srt), thumbnail thumb/thumb_<ep>.jpg, same playlist at the old position,
@@ -6,6 +10,9 @@ Never prints tokens."""
 import sys,json,os,urllib.request,urllib.error,datetime as dt,uuid,time
 sys.path.insert(0,'/workspace/next6')
 from yt_common import api,Y,AT
+import gf_ytupload as _gf
+_gf.ensure_channel(task=__file__, token_path=_gf.GLOBEFLIP_TOKEN, client_secret_path=_gf.GLOBEFLIP_CLIENT, expected_channel_id=_gf.GLOBEFLIP_CHANNEL_ID)
+sys.path.insert(0, "/home/box/routinizer/repos/flipcut-archive-routinizer/routinizer"); import fc_publish_queue as pq  # GlobeFlip publish gate: private until thumbnail confirmed
 C="/workspace/next6/eng_test/country"; E,OLD,F,OUTN,VER=sys.argv[1:6]; D=f"{C}/{E}"; KST=dt.timezone(dt.timedelta(hours=9))
 out=f"{D}/{OUTN}"; u=json.load(open(out)) if os.path.exists(out) else {}; TH=f"{D}/thumb/thumb_{E}.jpg"; SRT=f"{C}/upload/{E}.en.srt"; PC="/workspace/next6/pending_comments.json"
 assert os.path.exists(F) and os.path.exists(TH) and os.path.exists(SRT)
@@ -30,11 +37,13 @@ if not u.get("id"):
           "status":{"privacyStatus":"private","publishAt":PUB,"selfDeclaredMadeForKids":False,"containsSyntheticMedia":True,"embeddable":True,"publicStatsViewable":True,"license":"youtube"},
           "localizations":LOC}
     data=open(F,'rb').read()
-    r=urllib.request.Request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,localizations',data=json.dumps(body).encode(),method='POST',
+    r=urllib.request.Request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,localizations',data=json.dumps(pq.gate_body(body)).encode(),method='POST',
         headers={'Authorization':'Bearer '+AT,'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':'video/mp4','X-Upload-Content-Length':str(len(data))})
     try: loc=urllib.request.urlopen(r).headers['Location']
     except urllib.error.HTTPError as x: print("INIT ERROR",x.code,x.read().decode()[:300]); sys.exit(1)
     v=json.loads(urllib.request.urlopen(urllib.request.Request(loc,data=data,method='PUT',headers={'Content-Type':'video/mp4'}),timeout=1800).read())
+    pq.register_safe(v["id"], f"{D}/meta.json", None, uploaded_status=v.get("status", {}).get("privacyStatus"), publishAt=PUB, thumb=TH)
+    u.update(publish_gate=pq.QUEUE, intended_publishAt=PUB, privacyStatus="private")
     u.update(id=v["id"],url=f"https://youtube.com/shorts/{v['id']}",file=F,publishAt=PUB,title=osn["title"],version=VER,replaces=OLD,playlistId=PL,uploaded=dt.datetime.now(KST).isoformat(),status="uploaded_scheduled")
     json.dump(u,open(out,"w"),ensure_ascii=False,indent=1); print("uploaded",v["id"],flush=True)
 V=u["id"]
@@ -45,7 +54,7 @@ if not u.get("caption"):
     r=urllib.request.Request('https://www.googleapis.com/upload/youtube/v3/captions?uploadType=multipart&part=snippet',data=payload,method='POST',headers={'Authorization':'Bearer '+AT,'Content-Type':f'multipart/related; boundary={bd}'})
     try: cr=json.loads(urllib.request.urlopen(r).read()); u["caption"]=cr.get("id","ok"); print("captions ok",flush=True)
     except urllib.error.HTTPError as x: u["caption_error"]=f"{x.code} {x.read().decode()[:200]}"; print("CAPTIONS FAILED",u["caption_error"][:160],flush=True)
-if not u.get("thumbnail",{}).get("set"):
+if False:  # publish gate: NEVER thumbnails.set; Shorts Studio uploads the thumb in Studio (/video/<id>/edit)
     r=urllib.request.Request(f'https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={V}&uploadType=media',data=open(TH,'rb').read(),method='POST',headers={'Authorization':'Bearer '+AT,'Content-Type':'image/jpeg'})
     try: urllib.request.urlopen(r).read(); u["thumbnail"]=dict(file=TH,set=dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")+" via thumbnails.set"); print("thumb set",flush=True)
     except urllib.error.HTTPError as x: u["thumbnail"]=dict(file=TH,error=f"{x.code} {x.read().decode()[:200]}"); print("THUMB FAILED",u["thumbnail"]["error"][:160])
@@ -54,7 +63,7 @@ if not u.get("playlistItem"):
     if POS is not None: sn['position']=POS
     r=api('POST',Y+'playlistItems',{'part':'snippet'},{'snippet':sn}); u["playlistItem"]=r.get('id') or ("ERROR "+str(r.get('msg',''))[:200]); print("playlist add:",u["playlistItem"][:60],flush=True)
 json.dump(u,open(out,"w"),ensure_ascii=False,indent=1)
-r=api('PUT',Y+'videos',{'part':'status'},{"id":V,"status":{"privacyStatus":"private","publishAt":PUB,"selfDeclaredMadeForKids":False,"containsSyntheticMedia":True,"embeddable":True,"publicStatsViewable":True,"license":"youtube"}})
+r=api('PUT',Y+'videos',{'part':'status'},{"id":V,"status":pq.post_upload_status({"privacyStatus":"private","publishAt":PUB,"selfDeclaredMadeForKids":False,"containsSyntheticMedia":True,"embeddable":True,"publicStatsViewable":True,"license":"youtube"},V)})
 syn=r.get('status',{}).get('containsSyntheticMedia')
 for k in range(6):
     pi=api('GET',Y+'playlistItems',{'part':'snippet','playlistId':PL,'videoId':V}).get('items',[])
@@ -65,7 +74,7 @@ u["verify"]=dict(privacy=st.get('privacyStatus'),publishAt=st.get('publishAt'),s
      category=sn.get('categoryId'),lang=sn.get('defaultLanguage'),audio=sn.get('defaultAudioLanguage'),localizations=len(it.get('localizations',{})),thumb_maxres=bool(sn.get('thumbnails',{}).get('maxres')),
      in_playlist=bool(pi),position=(pi[0]['snippet'].get('position') if pi else None),title_live=sn.get('title'),caption=bool(u.get("caption")))
 json.dump(u,open(out,"w"),ensure_ascii=False,indent=1); print("VERIFY",json.dumps(u["verify"],ensure_ascii=False),flush=True)
-ok=u["verify"]["privacy"]=="private" and u["verify"]["publishAt"]==PUB and u["verify"]["in_playlist"] and syn is True and u["verify"]["localizations"]>=24 and u["verify"]["caption"]
+ok=u["verify"]["privacy"]=="private" and (u["verify"]["publishAt"]==PUB or (pq.in_queue(V) and not u["verify"]["publishAt"])) and u["verify"]["in_playlist"] and syn is True and u["verify"]["localizations"]>=24 and u["verify"]["caption"]
 if not ok: print("NEW VIDEO NOT FULLY VERIFIED - old video left untouched"); sys.exit(2)
 pc=json.load(open(PC)); cm=None
 for x in pc:
