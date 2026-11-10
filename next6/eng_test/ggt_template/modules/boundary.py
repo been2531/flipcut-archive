@@ -5,6 +5,7 @@ demos can run without the live anim constructor table. Ocean is never painted.
 """
 from __future__ import annotations
 import math
+from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
 from .core import (W, H, RED, WHITE, GOLD, AMBER, env, ease, paste, load_json)
@@ -83,8 +84,54 @@ def mute_outside(fr, view, subject_rings, desat=0.90, dim=0.48, alpha=1.0, outli
         _glow_outline(fr, view, subject_rings, alpha=alpha, width=max(4, int(outline)))
 
 
+def _apply_lab_match(fr, mask, target_mean, target_std):
+    """Per-channel affine in OpenCV Lab: match mean and std of the fill
+    pixels to a ref-measured target, leaving local (terrain) variation."""
+    import cv2
+    m = np.asarray(mask).astype(bool)
+    if m.ndim == 3:
+        m = m[:, :, 0]
+    if int(m.sum()) < 80:
+        return
+    base = np.asarray(fr)
+    rgb = base[:, :, :3].copy()
+    lab = cv2.cvtColor(rgb, cv2.COLOR_RGB2LAB).astype(np.float32)
+    # Estimate mean/std on an eroded interior so edges don't flatten the match;
+    # apply the same affine to the full fill.
+    import cv2 as _cv
+    er = _cv.erode(m.astype(np.uint8),
+                   _cv.getStructuringElement(_cv.MORPH_ELLIPSE, (15, 15))).astype(bool)
+    sample = er if int(er.sum()) >= 80 else m
+    pix = lab[sample]
+    mu = pix.mean(axis=0)
+    sd = np.maximum(pix.std(axis=0), 1e-3)
+    tmu = np.asarray(target_mean, dtype=np.float32)
+    tsd = np.asarray(target_std, dtype=np.float32)
+    out = (lab - mu) * (tsd / sd) + tmu
+    out = np.clip(out, 0, 255).astype(np.uint8)
+    rgb2 = cv2.cvtColor(out, cv2.COLOR_LAB2RGB)
+    base = base.copy()
+    base[m, :3] = rgb2[m]
+    mode = 'RGBA' if base.shape[2] == 4 else 'RGB'
+    fr.paste(Image.fromarray(base, mode))
+
+
+# OpenCV Lab (L 0-255, a/b 0-255 with 128 = 0) measured 2026-11-10
+# from ref fill interiors (eroded, chrome/pins/blasts excluded).
+LAB_TARGET = {
+    # ref4 f_0169 / fill_28.0 Manchukuo+Korea+Japan crimson
+    'manchukuo': dict(mean=(79.97, 181.87, 168.42), std=(21.27, 9.81, 9.48)),
+    # ref3 t5.5 bright red USSR
+    'ussr': dict(mean=(100.91, 186.27, 177.26), std=(23.55, 13.92, 8.94)),
+    # ref3 t8 Afghanistan scarlet
+    'afg': dict(mean=(97.78, 189.20, 175.39), std=(12.77, 6.61, 9.43)),
+    # ref3 t8 orange-red Soviet surround
+    'ussr_orange': dict(mean=(135.14, 190.98, 186.73), std=(20.18, 12.20, 8.14)),
+}
+
+
 def fill_rings(fr, view, rings, col, alpha=0.70, outline=4, blend='alpha',
-               outline_style='white'):
+               outline_style='white', lab_target=None):
     """Saturated land fill (faction / heatmap region). Clipped to land.
 
     blend='color' keeps terrain luminosity and paints a single crimson
@@ -167,6 +214,27 @@ def fill_rings(fr, view, rings, col, alpha=0.70, outline=4, blend='alpha',
             fr.paste(Image.fromarray(np.clip(base[:, :, :3], 0, 255).astype(np.uint8), 'RGB'))
     else:
         fr.alpha_composite(ov)
+    if lab_target:
+        key = lab_target if isinstance(lab_target, str) else None
+        tgt = LAB_TARGET.get(key) if key else lab_target
+        if tgt:
+            # Re-project the fill mask (ocean-clipped) for the affine sample.
+            mk = Image.new('L', (W, H), 0)
+            md = ImageDraw.Draw(mk)
+            for ring in rings:
+                pts = project_ring(view, ring)
+                if len(pts) >= 3:
+                    md.polygon(pts, fill=255)
+            try:
+                ocean = screen_ocean_mask(view, scale=1.0)
+                arr = np.asarray(mk)
+                arr[ocean] = 0
+                mk = Image.fromarray(arr, 'L')
+            except Exception:
+                pass
+            _apply_lab_match(fr, np.asarray(mk) > 0,
+                             tgt.get('mean') or tgt['mean'],
+                             tgt.get('std') or tgt['std'])
     if outline:
         _glow_outline(fr, view, rings, alpha=1.0, width=max(4, int(outline)),
                       style=str(outline_style or 'white'))
@@ -214,14 +282,15 @@ def _glow_outline(fr, view, rings, alpha=1.0, width=4, style='white'):
 def FactionTint(rings, a, b, faction='japan', alpha=0.70, host=None, txt='tint',
                 border_pins=True, blend='alpha', col=None, outline=4,
                 pin_ll=None, marker_d=50, outline_style='white',
-                dot_ll=None, dot_d=20):
+                dot_ll=None, dot_d=20, lab_target=None, dot_style='solid'):
     col = col or FACTION.get(faction, FACTION['japan'])
     e = dict(kind=KIND, style='tint', rings=[list(r) for r in rings], a=a, b=b,
              faction=faction, col=col, alpha=float(alpha), txt=txt, layer='under',
              border_pins=bool(border_pins), marker_d=int(marker_d),
              blend=str(blend), outline=int(outline),
              outline_style=str(outline_style or 'white'),
-             dot_d=int(dot_d))
+             dot_d=int(dot_d), lab_target=lab_target,
+             dot_style=str(dot_style or 'solid'))
     if pin_ll:
         e['pin_ll'] = [tuple(p) for p in pin_ll]
     if dot_ll:
@@ -464,6 +533,39 @@ def rising_sun_pin(d=50):
     return im
 
 
+
+def hs_disc_pin(d=50):
+    """Red 50 px disc with the PD gold hammer-and-sickle (ref4 outer pins)."""
+    import cairosvg
+    from io import BytesIO
+    d = int(max(40, min(70, d)))
+    pad = 4
+    S = d + pad * 2
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    cx = cy = S / 2.0
+    r = d / 2.0
+    dr.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(200, 24, 24, 255))
+    svg = Path(__file__).resolve().parents[1] / 'assets' / 'emblems' / 'hammer_sickle.svg'
+    raw = svg.read_text().replace('fill:#cc0000', 'fill:#cc0000;fill-opacity:0')
+    glyph_d = int(d * 0.72)
+    png = cairosvg.svg2png(bytestring=raw.encode('utf-8'),
+                           output_width=glyph_d, output_height=glyph_d)
+    glyph = Image.open(BytesIO(png)).convert('RGBA')
+    arr = np.asarray(glyph).copy()
+    rr, gg, bb, aa = arr[:,:,0], arr[:,:,1], arr[:,:,2], arr[:,:,3]
+    arr[(rr > 140) & (gg < 80) & (bb < 80), 3] = 0
+    # force gold
+    gold = arr.copy()
+    vis = gold[:, :, 3] > 16
+    gold[vis, 0] = 255
+    gold[vis, 1] = 215
+    gold[vis, 2] = 0
+    glyph = Image.fromarray(gold, 'RGBA')
+    im.alpha_composite(glyph, ((S - glyph_d) // 2, (S - glyph_d) // 2))
+    return im
+
+
 def solid_pin(d=50, col=(200, 30, 30)):
     """Ref4 f_0169 opposing-faction pin: solid ~50 px disc (no copied emblem)."""
     d = int(max(40, min(70, d)))
@@ -580,7 +682,8 @@ def draw(fr, view, e, t):
                    alpha=float(e.get('alpha') or 0.70) * al,
                    outline=int(e.get('outline') or 4),
                    blend=e.get('blend') or 'alpha',
-                   outline_style=e.get('outline_style') or 'white')
+                   outline_style=e.get('outline_style') or 'white',
+                   lab_target=e.get('lab_target'))
         if e.get('pin_ll') or e.get('border_pins', True):
             from .core import paste as _paste
             md = int(e.get('marker_d') or 50)
@@ -592,8 +695,11 @@ def draw(fr, view, e, t):
                     _paste(fr, sun, x, y, al, 1.0)
             dots = e.get('dot_ll')
             if dots:
-                dd = int(e.get('dot_d') or 20)
-                disc = e.setdefault('_solid_pin', solid_pin(dd, (200, 24, 24)))
+                dd = int(e.get('dot_d') or 50)
+                if str(e.get('dot_style') or 'solid') == 'hammer_sickle':
+                    disc = e.setdefault('_hs_pin', hs_disc_pin(dd))
+                else:
+                    disc = e.setdefault('_solid_pin', solid_pin(dd, (200, 24, 24)))
                 for lo, la in dots:
                     x, y = view(lo, la)
                     _paste(fr, disc, x, y, al, 1.0)

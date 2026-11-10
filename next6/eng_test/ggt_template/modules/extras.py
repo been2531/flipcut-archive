@@ -359,12 +359,12 @@ def draw_medallion(fr, view, e, t):
 
 def KineticTrail(text, a, b, anchor=None, fs=40, col=None, host=None,
                  font_path=None, stroke=6, weight=None, fit_box=None,
-                 shadow=None, lon=None, lat=None, dxy=(0, 0)):
+                 shadow=None, lon=None, lat=None, dxy=(0, 0), opacity=1.0):
     e = dict(kind=KIND_KINETIC, text=str(text), a=a, b=b,
              anchor=anchor or (W / 2, H * 0.58), fs=int(fs),
              col=tuple(col or GOLD), txt=text, layer='top', chrome=True,
              font_path=font_path, stroke=int(stroke), weight=weight,
-             shadow=shadow)
+             shadow=shadow, opacity=float(opacity))
     if lon is not None and lat is not None:
         e['lon'] = float(lon)
         e['lat'] = float(lat)
@@ -393,6 +393,10 @@ def draw_kinetic(fr, view, e, t):
     spr = text_sprite(shown, size=fs, col=e.get('col') or GOLD, stroke=stroke,
                       font_path=e.get('font_path'), weight=e.get('weight'),
                       shadow=e.get('shadow'))
+    op = float(e.get('opacity') or 1.0)
+    if op < 0.999:
+        spr = spr.copy()
+        spr.putalpha(spr.getchannel('A').point(lambda v, o=op: int(v * o)))
     ax, ay = e.get('anchor') or (W / 2, H * 0.58)
     if e.get('lon') is not None and e.get('lat') is not None:
         px, py = view(e['lon'], e['lat'])
@@ -757,13 +761,13 @@ def hot_blast_sprite(r=70, seed=0):
     hit = _BLAST_CACHE.get(key)
     if hit is not None:
         return hit
-    ext = 2.4
+    ext = 2.8
     s = int(r * 2 * ext) | 1
     cx = cy = s // 2
     yy, xx = np.mgrid[0:s, 0:s]
     dist = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / float(max(r, 1))
-    # wide orange halo + crisp yellow-white core
-    halo = np.clip((1.55 - dist) / 1.55, 0, 1) ** 1.15
+    # Soft glow around a crisp yellow-white core (ref3 t8, ~5% W).
+    halo = np.clip((1.85 - dist) / 1.85, 0, 1) ** 1.35
     core = np.clip((0.78 - dist) / 0.78, 0, 1) ** 0.70
     white = np.clip((0.36 - dist) / 0.36, 0, 1) ** 0.55
     add = np.zeros((s, s, 4), np.float32)
@@ -1922,15 +1926,21 @@ def _hammer_sickle_sprite(d=200):
     canvas = Image.new('RGBA', (d, d + star_h // 2), (0, 0, 0, 0))
     canvas.alpha_composite(star, (0, 0))
     canvas.alpha_composite(glyph, (0, star_h // 3))
-    # glow
-    glow = canvas.filter(ImageFilter.GaussianBlur(radius=max(4, d // 28)))
-    garr = np.asarray(glow).copy()
-    garr[:, :, 0] = np.maximum(garr[:, :, 0], 255)
-    garr[:, :, 1] = np.maximum(garr[:, :, 1], 230)
-    garr[:, :, 2] = np.minimum(garr[:, :, 2] + 40, 120)
-    glow = Image.fromarray(garr, 'RGBA')
+    # Bright yellow bloom: a wide soft halo plus a tighter glow, as in the ref.
+    def _yellow_glow(src, radius, alpha=1.0):
+        g = src.filter(ImageFilter.GaussianBlur(radius=radius))
+        arr = np.asarray(g).copy().astype(np.float32)
+        # push the halo toward bright yellow
+        arr[:, :, 0] = np.clip(arr[:, :, 0] * 1.15 + 40, 0, 255)
+        arr[:, :, 1] = np.clip(arr[:, :, 1] * 1.10 + 30, 0, 255)
+        arr[:, :, 2] = np.clip(arr[:, :, 2] * 0.35, 0, 80)
+        arr[:, :, 3] = np.clip(arr[:, :, 3] * alpha * 1.35, 0, 255)
+        return Image.fromarray(arr.astype(np.uint8), 'RGBA')
+    bloom = _yellow_glow(canvas, max(14, d // 10), alpha=0.90)
+    tight = _yellow_glow(canvas, max(6, d // 22), alpha=1.0)
     out = Image.new('RGBA', canvas.size, (0, 0, 0, 0))
-    out.alpha_composite(glow)
+    out.alpha_composite(bloom)
+    out.alpha_composite(tight)
     out.alpha_composite(canvas)
     cache = getattr(_hammer_sickle_sprite, '_cache', {})
     cache[key] = out

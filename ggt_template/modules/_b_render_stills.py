@@ -63,7 +63,7 @@ def main():
                                    tilt=48.0, fov=28.0, azi=0.0,
                                    north_clip_lat=72.0),
             ('timeline', 4.0): dict(lon=56.3, lat=33.1, hd=180.0),
-            ('timeline', 6.8): dict(lon=66.5, lat=33.0, hd=32.0),
+            ('timeline', 6.8): dict(lon=66.3, lat=33.6, hd=20.0),
             ('boundary', 4.0): dict(lon=127.5, lat=45.0, hd=32.0),
             ('boundary', 6.8): dict(lon=127.5, lat=45.0, hd=32.0),
             ('story', 4.0): dict(lon=129.863, lat=32.773, hd=0.0116, rot=9.0),

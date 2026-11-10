@@ -290,8 +290,8 @@ def plan_heatmap():
 def plan_timeline():
     """ref3 year-counter: 1979 USSR fill, then Afghanistan zoom."""
     c4 = _cam_key('timeline', 4.0, (56.3, 33.1, 180.0), 1.0)
-    # Zoomed out ~1.6× so Afghanistan sits mid-frame with Pakistan/Iran around it.
-    c68 = _cam_key('timeline', 6.8, (66.5, 33.0, 32.0), 6.8)
+    # Zoomed back in ~1.5× (hd=20, around 871be76) so Afghanistan fills the width.
+    c68 = _cam_key('timeline', 6.8, (66.3, 33.6, 20.0), 6.8)
     keys, holds = plan_glides([
         (1.0, c4[0], c4[1], c4[2]),
         (4.4, c4[0], c4[1], c4[2]),
@@ -304,22 +304,27 @@ def plan_timeline():
     # Wide shot: full USSR wash. Close shot keeps USSR in the north + Afghanistan.
     # USSR wash stays lighter/orange-red; Afghanistan is a darker crimson multiply
     # so the terrain still reads and the two fills stay distinct at t8.
-    boundary.FactionTint(ussr, 0.35, TOTAL, faction='japan', alpha=0.58, host=el,
+    # t4: bright red Russia. t8: orange-red Soviet surround. Split so each
+    # still gets its own Lab target.
+    boundary.FactionTint(ussr, 0.35, 5.50, faction='japan', alpha=0.58, host=el,
                          border_pins=False, blend='alpha', outline=3,
-                         col=(230, 30, 28))
+                         col=(230, 30, 28), lab_target='ussr')
+    boundary.FactionTint(ussr, 5.50, TOTAL, faction='japan', alpha=0.58, host=el,
+                         border_pins=False, blend='alpha', outline=3,
+                         col=(230, 30, 28), lab_target='ussr_orange')
     # Darker, distinct Afghan country + thin dark outline (not the white glow).
     boundary.FactionTint(afg, 5.55, TOTAL, faction='japan', alpha=0.88, host=el,
                          border_pins=False, blend='color', outline=5,
-                         outline_style='dark', col=(148, 6, 10))
+                         outline_style='dark', col=(148, 6, 10), lab_target='afg')
     tlmod.Timeline([{'t': 0.6, 'year': '1979', 'cy': 240}], a=0.6, b=TOTAL,
                    chrome='year_flare', fs=110, host=el)
     # Two-line pale 'Soviet Union' at the measured ref position.
-    extras.KineticTrail('Soviet', a=5.55, b=TOTAL, anchor=(380, 500),
-                        fs=128, col=(236, 220, 214), font_path=MONTSERRAT_BOLD,
-                        stroke=0, weight=600, host=el)
-    extras.KineticTrail('Union', a=5.55, b=TOTAL, anchor=(350, 650),
-                        fs=128, col=(236, 220, 214), font_path=MONTSERRAT_BOLD,
-                        stroke=0, weight=600, host=el)
+    extras.KineticTrail('Soviet', a=5.55, b=TOTAL, anchor=(360, 400),
+                        fs=156, col=(255, 255, 255), font_path=MONTSERRAT_BOLD,
+                        stroke=0, weight=500, opacity=0.50, host=el)
+    extras.KineticTrail('Union', a=5.55, b=TOTAL, anchor=(340, 545),
+                        fs=156, col=(255, 255, 255), font_path=MONTSERRAT_BOLD,
+                        stroke=0, weight=500, opacity=0.50, host=el)
     # Thin open yellow curve through the cities (not a closed loop).
     extras.GoldPath([
         (62.20, 34.35),  # Herat
@@ -342,19 +347,22 @@ def plan_timeline():
         (70.46, 37.13, 'Faizabad', 0.18, (8, 16)),
     )
     for lon, lat, name, dt, dxy in cities:
-        extras.ExplosionGlow(lon, lat, a=5.55 + dt, b=TOTAL, r=32, look='hot', host=el)
+        extras.ExplosionGlow(lon, lat, a=5.55 + dt, b=TOTAL, r=54, look='hot', host=el)
         extras.KineticTrail(name, a=5.55 + dt, b=TOTAL, lon=lon, lat=lat, dxy=dxy,
                             fs=20, col=(255, 245, 235), font_path=MONTSERRAT_BOLD,
                             stroke=2, weight=600, host=el)
     extras.KineticTrail('Khost', a=5.55, b=TOTAL, lon=69.95, lat=33.34, dxy=(10, 12),
                         fs=18, col=(255, 245, 235), font_path=MONTSERRAT_BOLD,
                         stroke=2, weight=600, host=el)
+    extras.KineticTrail('Afghanistan', a=5.55, b=TOTAL, anchor=(420, 1120),
+                        fs=92, col=(235, 225, 220), font_path=MONTSERRAT_BOLD,
+                        stroke=0, weight=600, opacity=0.38, host=el)
     # Glowing PD hammer-and-sickle on western Russia; big bold 'and'.
     extras.HammerSickle(37.617, 55.756, a=0.6, b=5.4, d=140, host=el)
     extras.KineticTrail('and', a=0.8, b=5.4, anchor=(540, 1286),
                         fs=96, col=WHITE, font_path=MONTSERRAT_BOLD, stroke=7,
                         weight=900, shadow=dict(dx=4, dy=6, blur=4, alpha=220), host=el)
-    extras.KineticTrail('Washington', a=5.5, b=TOTAL, anchor=(540, 1300),
+    extras.KineticTrail('Washington', a=5.5, b=TOTAL, anchor=(540, 1430),
                         fs=110, col=(255, 255, 255), font_path=MONTSERRAT_BOLD,
                         stroke=10, weight=900,
                         shadow=dict(dx=5, dy=7, blur=5, alpha=220), host=el)
@@ -383,7 +391,8 @@ def _manchukuo_wn_pins(n=16):
     """Rising-sun pins just inside the 1945 Manchukuo western and northern border."""
     rings = boundary.country_rings('Manchukuo')
     ring = max(rings, key=len)
-    pts = [p for p in ring if (p[1] >= 43.8) or (p[0] <= 123.2 and p[1] >= 41.6)]
+    # West + north + the eastern hook; skip the Yellow Sea / Korea coast.
+    pts = [p for p in ring if (p[1] >= 42.0) or (p[0] <= 123.5 and p[1] >= 40.4)]
     if len(pts) < 4:
         pts = list(ring)
     # even arc-length sample
@@ -436,14 +445,14 @@ def plan_boundary():
                       saturation=1.14, land_tint=(147, 148, 39),
                       sea_tint=(32, 96, 128))
     fill = boundary.country_rings('ManchukuoKoreaJapan')
-    pins = _manchukuo_wn_pins(16)
-    dots = _manchukuo_border_dots(pins)
-    # Deep crimson multiply + 25% screen of plate luminosity (terrain relief).
-    # Two pin rings: rising-sun discs just inside, small solid red dots just outside.
+    pins = _manchukuo_wn_pins(11)
+    dots = _manchukuo_border_dots(pins, dist_deg=0.52)
+    # Lab-matched scarlet fill; 11 rising-sun pins inside, 11 HS discs outside.
     boundary.FactionTint(fill, 0.35, TOTAL, faction='japan', alpha=0.92, host=el,
                          border_pins=False, blend='multiply', outline=3,
-                         col=(176, 16, 26), pin_ll=pins, marker_d=44,
-                         outline_style='white_thin', dot_ll=dots, dot_d=20)
+                         col=(176, 16, 26), pin_ll=pins, marker_d=52,
+                         outline_style='white_thin', dot_ll=dots, dot_d=50,
+                         lab_target='manchukuo', dot_style='hammer_sickle')
     tlmod.Timeline([{'t': 0.7, 'year': '1945-08-09', 'cy': 340, 'chrome': 'white_title'}],
                    a=0.7, b=TOTAL, chrome='white_title', fs=82, host=el)
     # Slightly smaller 'Manchuria', centred in the mainland fill at this camera.
@@ -456,9 +465,9 @@ def plan_boundary():
                         weight=900, shadow=dict(dx=5, dy=7, blur=5, alpha=220),
                         host=el)
     extras.Medallion('Hirohito', faction='japan', a=1.0, b=TOTAL,
-                     x=1070, y=1500, d=0.26 * W, host=el)
-    extras.KineticTrail('Japan', a=1.1, b=TOTAL, anchor=(1080, 1660),
-                        fs=80, col=WHITE, font_path=MONTSERRAT_BOLD, stroke=0,
+                     x=968, y=1405, d=216, host=el)
+    extras.KineticTrail('Japan', a=1.1, b=TOTAL, anchor=(1000, 1608),
+                        fs=88, col=WHITE, font_path=MONTSERRAT_BOLD, stroke=0,
                         weight=900, shadow=dict(dx=5, dy=7, blur=5, alpha=220),
                         host=el)
     return keys, holds, el
@@ -545,12 +554,13 @@ def plan_story():
                       saturation=1.14, land_tint=(147, 148, 39),
                       sea_tint=(32, 96, 128))
     fill = boundary.country_rings('ManchukuoKoreaJapan')
-    pins = _manchukuo_wn_pins(16)
-    dots = _manchukuo_border_dots(pins)
+    pins = _manchukuo_wn_pins(11)
+    dots = _manchukuo_border_dots(pins, dist_deg=0.52)
     boundary.FactionTint(fill, 5.50, TOTAL, faction='japan', alpha=0.92, host=el,
                          border_pins=False, blend='multiply', outline=3,
-                         col=(176, 16, 26), pin_ll=pins, marker_d=44,
-                         outline_style='white_thin', dot_ll=dots, dot_d=20)
+                         col=(176, 16, 26), pin_ll=pins, marker_d=52,
+                         outline_style='white_thin', dot_ll=dots, dot_d=50,
+                         lab_target='manchukuo', dot_style='hammer_sickle')
     tlmod.Timeline([{'t': 5.55, 'year': '1945-08-09', 'cy': 340, 'chrome': 'white_title'}],
                    a=5.55, b=TOTAL, chrome='white_title', fs=82, host=el)
     extras.KineticTrail('Manchuria', a=5.55, b=TOTAL, anchor=(500, 900),
@@ -562,9 +572,9 @@ def plan_story():
                         weight=900, shadow=dict(dx=5, dy=7, blur=5, alpha=220),
                         host=el)
     extras.Medallion('Hirohito', faction='japan', a=5.55, b=TOTAL,
-                     x=1070, y=1500, d=0.26 * W, host=el)
-    extras.KineticTrail('Japan', a=5.55, b=TOTAL, anchor=(1080, 1660),
-                        fs=80, col=WHITE, font_path=MONTSERRAT_BOLD, stroke=0,
+                     x=968, y=1405, d=216, host=el)
+    extras.KineticTrail('Japan', a=5.55, b=TOTAL, anchor=(1000, 1608),
+                        fs=88, col=WHITE, font_path=MONTSERRAT_BOLD, stroke=0,
                         weight=900, shadow=dict(dx=5, dy=7, blur=5, alpha=220),
                         host=el)
     return keys, holds, el
