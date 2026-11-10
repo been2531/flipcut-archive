@@ -402,6 +402,12 @@ def draw_kinetic(fr, view, e, t):
         # Size to the measured box but keep AA so the glyph stays thin and
         # grey-white rather than a bold sticker. Ref ink is ~215–230, not 255.
         spr = spr.resize((tw, th), Image.Resampling.BICUBIC)
+        # Keep measured grey-white RGB but raise ink alpha so descenders and
+        # AA edges still clear the lum>205 detector after compositing on clouds.
+        arr = np.asarray(spr).copy()
+        a = arr[:, :, 3]
+        arr[:, :, 3] = np.where(a > 24, np.full_like(a, 255), a)
+        spr = Image.fromarray(arr, 'RGBA')
         ax = float(fit.get('cx') or ax)
         ay = float(fit.get('cy') or ay)
     paste(fr, spr, ax, ay, 1.0, 1.0)
@@ -979,14 +985,14 @@ GRADE_PRESETS = {
 
 CLOUD_PRESETS = {
     # Brazil: thick billowy cumulus around a clear oval (coverage ~60-70%)
-    'brazil_puff': dict(density=1.12, softness=0.38, color=(67, 79, 94),
+    'brazil_puff': dict(density=1.12, softness=0.24, color=(67, 79, 94),
                         window=(0.50, 0.40, 0.40, 0.24), drift=5.5, alpha=0.97,
                         target_coverage=0.65, lit=(76, 88, 103), belly=(58, 69, 85),
-                        puff_cells=4.2),
-    'brazil_edge': dict(density=1.12, softness=0.38, color=(67, 79, 94),
+                        puff_cells=4.0),
+    'brazil_edge': dict(density=1.12, softness=0.24, color=(67, 79, 94),
                         window=(0.50, 0.40, 0.40, 0.24), drift=5.5, alpha=0.97,
                         target_coverage=0.65, lit=(76, 88, 103), belly=(58, 69, 85),
-                        puff_cells=4.2),
+                        puff_cells=4.0),
     'light_edge': dict(density=0.55, softness=0.50, color=(48, 56, 68),
                        window=(0.50, 0.44, 0.52, 0.38), drift=4.0, alpha=0.50,
                        target_coverage=0.22, lit=(150, 156, 166), belly=(30, 36, 46)),
@@ -1157,24 +1163,39 @@ def _billow_field(h, w, seed, t, base_cells=4.5, octaves=6, drift=5.0):
 
 
 def _warp_billow(h, w, seed, t, base_cells=4.5, octaves=6, drift=5.0):
-    wx = _billow_field(h, w, seed + 41, t * 0.55, base_cells=3.0, octaves=3, drift=drift * 0.55)
-    wy = _billow_field(h, w, seed + 73, t * 0.55, base_cells=3.2, octaves=3, drift=drift * 0.70)
-    base = _billow_field(h, w, seed, t, base_cells=base_cells, octaves=octaves, drift=drift)
-    y = np.arange(h, dtype=np.float32)[:, None] + (wy - 0.5) * (0.16 * h)
-    x = np.arange(w, dtype=np.float32)[None, :] + (wx - 0.5) * (0.16 * w)
-    yi = np.clip(y.astype(np.int32), 0, h - 1)
-    xi = np.clip(x.astype(np.int32), 0, w - 1)
+    # Pad so domain-warp lookup never clips at the frame edge. Clipping
+    # flattened the top ~15% into a hard horizontal band (y≈150–350).
+    pad = max(12, int(round(0.18 * max(h, w))))
+    hp, wp = h + 2 * pad, w + 2 * pad
+    wx = _billow_field(hp, wp, seed + 41, t * 0.55, base_cells=3.0, octaves=3, drift=drift * 0.55)
+    wy = _billow_field(hp, wp, seed + 73, t * 0.55, base_cells=3.2, octaves=3, drift=drift * 0.70)
+    base = _billow_field(hp, wp, seed, t, base_cells=base_cells, octaves=octaves, drift=drift)
+    sl = (slice(pad, pad + h), slice(pad, pad + w))
+    y = np.arange(h, dtype=np.float32)[:, None] + pad + (wy[sl] - 0.5) * (0.10 * h)
+    x = np.arange(w, dtype=np.float32)[None, :] + pad + (wx[sl] - 0.5) * (0.10 * w)
+    yi = np.clip(np.rint(y).astype(np.int32), 0, hp - 1)
+    xi = np.clip(np.rint(x).astype(np.int32), 0, wp - 1)
     return base[yi, xi]
 
 
 def _shade_puffs(density, lit, belly):
-    """Soft self-shading: lit tops, darker bellies from a height-field normal."""
-    gy, gx = np.gradient(density)
-    inv = 1.0 / np.sqrt(gx * gx + gy * gy + 1.0)
-    # light from upper-left (y-down): facing-up slopes are brighter
-    ndotl = np.clip((-gx * 0.28 + gy * 0.72) * inv + 0.62 * inv, 0.0, 1.0)
-    shade = 0.22 + 0.78 * ndotl
+    """Lit rims / dark valleys from contrast-stretched puff height.
+
+    Pixel gradients of large billow cells are tiny, so a world-space normal
+    collapses to a constant. Stretch the height field to 0–1 and use it as
+    the main shade, with a scaled gradient for a rim highlight.
+    """
+    lo, hi = np.percentile(density, [10, 90])
+    n = np.clip((density - float(lo)) / max(float(hi - lo), 1e-3), 0.0, 1.0)
+    # Isolate mounds: only peaks go bright, valleys stay near belly.
+    # Soft rims — a large gy gain turned billows into plastic ridges.
+    peak = np.power(n, 1.28)
+    gy, gx = np.gradient(n)
+    rim = np.clip(gy * 4.0 - gx * 1.8, -0.18, 0.30)
+    shade = np.clip(0.04 + 0.86 * peak + rim, 0.0, 1.0)
     rgb = np.empty(density.shape + (3,), np.float32)
+    lit = np.asarray(lit, np.float32)
+    belly = np.asarray(belly, np.float32)
     for i in range(3):
         rgb[:, :, i] = belly[i] + (lit[i] - belly[i]) * shade
     return rgb
@@ -1252,13 +1273,21 @@ def draw_clouds(fr, view, e, t):
     h2, w2 = H // 2, W // 2
     drift = float(preset.get('drift') or 5.5)
     seed = int(e.get('seed') or preset.get('seed') or 11)
-    cells = float(preset.get('puff_cells') or 4.2)
-    far = _warp_billow(h2, w2, seed, t * 0.55, base_cells=max(2.4, cells * 0.72),
-                       octaves=5, drift=drift * 0.65)
-    near = _warp_billow(h2, w2, seed + 19, t * 0.95, base_cells=cells * 1.25,
-                        octaves=5, drift=drift)
-    density = np.clip(far * 0.62 + near * 0.50, 0.0, 1.0)
-    density = np.power(density, 0.78)
+    # rec puff_cells hit the old 8.0 cap and read as fine flat grain.
+    # Brazil refs are larger distinct puffs (~4–5 cells along the frame).
+    cells = float(np.clip(float(preset.get('puff_cells') or 4.0), 3.2, 4.4))
+    far = _warp_billow(h2, w2, seed, t * 0.55, base_cells=max(2.4, cells * 0.78),
+                       octaves=4, drift=drift * 0.65)
+    near = _warp_billow(h2, w2, seed + 19, t * 0.95, base_cells=cells * 1.05,
+                        octaves=4, drift=drift)
+    density = np.clip(far * 0.58 + near * 0.52, 0.0, 1.0)
+    # >1 isolates bright cores and deep valleys (뭉글뭉글) instead of flattening.
+    density = np.power(np.clip(density, 0.0, 1.0), 1.38)
+    # Stretch before the hole-cover multiply so exterior puffs keep full
+    # valley/rim contrast (otherwise the clear hole occupies p10 and the
+    # cloudy region collapses into a narrow band).
+    lo, hi = np.percentile(density, [8, 92])
+    density = np.clip((density - float(lo)) / max(float(hi - lo), 1e-3), 0.0, 1.0)
     window = preset.get('window') or (0.50, 0.40, 0.36, 0.22)
     contour = preset.get('clear_contour')
     if contour:
@@ -1269,25 +1298,39 @@ def draw_clouds(fr, view, e, t):
         # + blur reads ~6–8 pp lower. Aim high so the final frame lands inside ±5 pp.
         # Frame-term used to add extra edge cloud (and a hard box). After
         # removing it, aim a bit higher so coverage still lands inside ±5 pp.
-        cover_comp = 1.26
+        # Floor is applied AFTER the search, so do not overshoot: overshoot
+        # plus a search that saw the floor used to enlarge the visual hole
+        # (Caribbean/SA showing through t30).
+        cover_comp = 0.88
     else:
         cover, ell = _window_cover(h2, w2, window, softness=preset.get('softness') or 0.38,
                                   irreg=density)
         cover_comp = 0.91
+    puff = density  # full-contrast height for shading
     density = density * (0.12 + 0.88 * cover)
     target = float(preset.get('target_coverage') if preset.get('target_coverage') is not None else 0.65)
     target = float(np.clip(target * cover_comp, 0.05, 0.95))
     # Search a threshold on the FINAL visible alpha so painted coverage matches.
-    def _alpha_at(thr):
+    def _alpha_natural(thr):
         a = np.clip((density - thr * 0.42) / max(1.0 - thr * 0.42, 0.12), 0.0, 1.0)
         a = np.power(a, 0.55) * np.clip(cover * 1.48, 0.0, 1.0)
-        return np.clip(a * float(preset.get('density') or 1.12), 0.0, 1.0)
+        a = np.clip(a * float(preset.get('density') or 1.12), 0.0, 1.0)
+        return np.clip(a, 0.0, 1.0)
+    def _with_floor(a):
+        # Opaque outside the hole so parchment cannot read as tan blobs
+        # (t30 SA/Caribbean) or as a hard mercator seam (t25 top). Applied
+        # AFTER the coverage search so the floor cannot enlarge the hole.
+        # Start the floor past the hole rim so the ship/cape stay visible;
+        # reach full opacity by cover≈0.75 (Caribbean/SA, frame top).
+        outside = np.clip((cover - 0.50) / 0.25, 0.0, 1.0)
+        outside = outside * outside * (3.0 - 2.0 * outside)
+        return np.clip(np.maximum(a, outside * 0.992), 0.0, 1.0)
     if 0.05 < target < 0.95:
         lo, hi = 0.08, 0.58
         best_thr, best_err = 0.28, 9.0
         for _ in range(10):
             mid = 0.5 * (lo + hi)
-            cov = float(np.mean(_alpha_at(mid) > 0.20))
+            cov = float(np.mean(_alpha_natural(mid) > 0.20))
             err = abs(cov - target)
             if err < best_err:
                 best_err, best_thr = err, mid
@@ -1295,24 +1338,51 @@ def draw_clouds(fr, view, e, t):
                 lo = mid
             else:
                 hi = mid
-        alpha_n = _alpha_at(best_thr)
+        alpha_n = _with_floor(_alpha_natural(best_thr))
     else:
-        alpha_n = _alpha_at(0.28)
-    lit = preset.get('lit') or (76, 88, 103)
-    belly = preset.get('belly') or preset.get('color') or (58, 69, 85)
-    rgb = _shade_puffs(density, lit, belly)
+        alpha_n = _with_floor(_alpha_natural(0.28))
+    lit = np.array(preset.get('lit') or (88, 100, 116), np.float32)
+    belly = np.array(preset.get('belly') or preset.get('color') or (46, 56, 70), np.float32)
+    # Force a wide rim/valley gap even if measured rec colours collapsed.
+    mid = 0.5 * (lit + belly)
+    lit = np.clip(mid + np.maximum(lit - mid, 28), 50, 165)
+    belly = np.clip(mid - np.maximum(mid - belly, 32), 22, 100)
+    rgb = _shade_puffs(puff, lit, belly)
     match = preset.get('match_rgb') or preset.get('color')
     if match is not None:
-        w = alpha_n
-        ws = float(w.sum())
-        if ws > 50:
-            cur = (rgb * w[:, :, None]).sum(axis=(0, 1)) / ws
+        vis = alpha_n > 0.45
+        if int(vis.sum()) > 50:
+            # Median, not mean: isolation makes a dark-valley-skewed
+            # distribution whose mean-shift flattened 뭉글뭉글 contrast.
+            cur = np.median(rgb[vis], axis=0)
             rgb = rgb + (np.array(match, np.float32) - cur)
+    # Strip a slow vertical grade so the top ~15% cannot read as a lighter
+    # band (cloud-layer / mercator-fill leftover).
+    try:
+        from scipy.ndimage import gaussian_filter1d
+        lum = rgb.mean(axis=2)
+        wt = alpha_n
+        row = (lum * wt).sum(axis=1) / np.maximum(wt.sum(axis=1), 1e-3)
+        thick = wt.sum(axis=1) > (0.25 * rgb.shape[1])
+        if int(thick.sum()) > 12:
+            trend = gaussian_filter1d(row, sigma=48)
+            target = float(np.median(trend[thick]))
+            rgb = rgb + (target - trend)[:, None, None]
+    except Exception:
+        pass
+    # Local contrast restores 뭉글뭉글 rims/valleys after color matching.
+    try:
+        from scipy.ndimage import gaussian_filter
+        blur = gaussian_filter(rgb, sigma=(11, 11, 0))
+        rgb = np.clip(blur + 1.35 * (rgb - blur), 0, 255)
+    except Exception:
+        pass
     layer = np.zeros((h2, w2, 4), np.uint8)
     layer[:, :, :3] = np.clip(rgb, 0, 255).astype(np.uint8)
     layer[:, :, 3] = np.clip(alpha_n * 255.0 * float(preset.get('alpha') or 0.97) * al, 0, 255).astype(np.uint8)
     ov = Image.fromarray(layer, 'RGBA').resize((W, H), Image.BILINEAR)
-    ov = ov.filter(ImageFilter.GaussianBlur(radius=2.2))
+    # Light blur only — 2.2 px was dissolving puff rims into flat fog.
+    ov = ov.filter(ImageFilter.GaussianBlur(radius=0.9))
     fr.alpha_composite(ov)
 
 

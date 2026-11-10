@@ -5,5 +5,5 @@ A bright diff is a fail. Clouds must read as puffy cumulus, not flat fog.
 
 | module | t | SSIM | MAE | chamfer | edgeIoU | capIoU | fog ref/copy | cloudSSIM | gate |
 |---|---:|---:|---:|---:|---:|---:|---|---:|---|
-| flow | 4.0 | 0.898 | 0.044 | 13.14px | 0.308 | 0.718 | 70.7% / 71.3% | 0.954 | **FAIL** |
-| flow | 6.8 | 0.874 | 0.052 | 21.74px | 0.190 | 0.927 | 58.2% / 56.2% | 0.981 | **FAIL** |
+| flow | 4.0 | 0.894 | 0.048 | 13.35px | 0.299 | 0.945 | 70.7% / 72.9% | 0.951 | **FAIL** |
+| flow | 6.8 | 0.873 | 0.052 | 20.67px | 0.183 | 0.938 | 58.2% / 62.3% | 0.977 | **FAIL** |

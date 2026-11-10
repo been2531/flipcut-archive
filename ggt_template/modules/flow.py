@@ -18,12 +18,37 @@ from . import extras
 
 KIND = 'factory_flow'
 
+def _tint_galleon(spr):
+    """The library pirate sprite is an unpainted white clay render.
+    Recolor hull brown / sails cream so it reads like the ref galleon."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(spr).astype(np.float32)
+    rgb, al = a[:, :, :3], a[:, :, 3]
+    lum = 0.299 * rgb[:, :, 0] + 0.587 * rgb[:, :, 1] + 0.114 * rgb[:, :, 2]
+    # White clay sits at lum ~180–255, so a wide 70–200 ramp painted
+    # everything cream. Multiply into brown, then lift only true highlights.
+    brown = rgb * np.array([0.70, 0.44, 0.24], np.float32)
+    highlight = np.clip((lum - 200.0) / 40.0, 0.0, 1.0)
+    cream = np.array([248.0, 236.0, 214.0], np.float32)
+    col = brown * (1.0 - highlight[:, :, None]) + cream * highlight[:, :, None]
+    shade = np.clip(lum / 200.0, 0.45, 1.15)
+    a[:, :, :3] = np.clip(col * shade[:, :, None], 0, 255)
+    a[:, :, 3] = al
+    return Image.fromarray(a.astype(np.uint8), 'RGBA')
+
+
+
 def FlowRoutes(routes, a, b, year=2024, highlight=None, host=None, txt='flow'):
     """routes: [{id,name,waypoints:[(lon,lat)|id], volume, chokepoints:[{name,lon,lat}]}]
     year selects EIA column when volume_key is used via from_eia_data().
     """
+    from .style import is_copy
+    # Ref paints ships and dashes over the cloud plate (t30 Atlantic dashes
+    # stay visible). Copy follows that stack so the ship is not washed out
+    # by the hole-edge fade.
     e = dict(kind=KIND, routes=list(routes), a=a, b=b, year=year,
-             highlight=highlight, txt=txt, layer='over')
+             highlight=highlight, txt=txt, layer='top' if is_copy() else 'over')
     pts = []
     for r in routes:
         for wp in r.get('waypoints') or []:
@@ -253,11 +278,13 @@ def draw(fr, view, e, t):
                 from .style import is_copy
                 # Ref sailing ship is clearly visible (~76 px). cargo_ship at
                 # 42 px read as missing/tiny; use the library galleon instead.
-                h_ship = 76 if is_copy() else 86
+                h_ship = 96 if is_copy() else 86
                 ship_key = 'ship_pirate' if is_copy() else 'cargo_ship'
                 spr = load_library_prop(ship_key, height=h_ship, yaw=yaw, with_shadow=True)
                 if spr is None:
                     spr = load_library_prop('cargo_ship', height=h_ship, yaw=yaw, with_shadow=True)
+                if spr is not None and is_copy() and ship_key == 'ship_pirate':
+                    spr = _tint_galleon(spr)
                 if spr is not None:
                     spr = spr.rotate(hbin, expand=True, resample=__import__('PIL').Image.BILINEAR)
                 cache[(yaw, hbin)] = spr

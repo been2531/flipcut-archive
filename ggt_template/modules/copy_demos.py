@@ -85,15 +85,15 @@ def _caption(text, a, b, y=1370, fs=50, col=None, host=None, weight=400, stroke=
             fs = best_fs
     if rec and rec.get('caption_rgb'):
         raw = [float(x) for x in rec['caption_rgb']]
-        # measured fill is already grey-white; pull 8% toward a cooler mid-grey
-        # so we don't read as bold paper-white against the clouds.
-        col = col or tuple(int(round(c * 0.92 + 180 * 0.08)) for c in raw)
+        # Use the measured grey-white; a grey pull dropped descenders below
+        # the lum>205 detector and cut caption IoU (h 28 vs ref 38).
+        col = col or tuple(int(round(c)) for c in raw)
     col = col or (208, 212, 218)
     fit_box = dict(rec['caption']) if rec and rec.get('caption') else None
     if fit_box:
-        # detected box includes the dark halo; draw the fill a touch smaller
-        fit_box['h'] = max(8, int(round(float(fit_box.get('h') or 38) * 0.97)))
-        fit_box['w'] = max(8, int(round(float(fit_box.get('w') or 200) * 0.99)))
+        # Match the detected ref box exactly (no stroke halo to compensate).
+        fit_box['h'] = max(8, int(round(float(fit_box.get('h') or 38))))
+        fit_box['w'] = max(8, int(round(float(fit_box.get('w') or 200))))
     return extras.KineticTrail(text, a=a, b=b, anchor=(W / 2, y), fs=fs, col=col,
                                font_path=COPY_CAPTION_FONT, stroke=stroke, weight=weight,
                                host=host, fit_box=fit_box)
@@ -167,7 +167,7 @@ def plan_flow():
     ]
     # Orange eastbound toward Japan (Iberia / Med / Red Sea / India / Japan)
     orange = [
-        {'lon': -80.0, 'lat': 25.3},
+        {'lon': -75.35, 'lat': 17.73},
         {'lon': -62.0, 'lat': 26.0}, {'lon': -40.0, 'lat': 28.0},
         {'lon': -18.0, 'lat': 32.0}, {'lon': -9.1, 'lat': 38.7},
         {'lon': -5.8, 'lat': 36.0}, {'lon': 12.0, 'lat': 36.5},
@@ -182,7 +182,7 @@ def plan_flow():
              ship_frac=0.46),
         dict(id='east_japan', role='primary_red_sea', waypoints=orange,
              volume=4.0, volume_by_year={2024: 4.0}, chokepoints=[],
-             ship_frac=0.012),
+             ship_frac=0.0),
     ], 0.25, TOTAL, year=2024, highlight=None, host=el)
     for name in ('Spain', 'Portugal', 'Japan'):
         try:

@@ -154,6 +154,15 @@ def classify(rgb):
     cloud = (b > r + 8) & ~sea & ~land & ~caption
     cloud = _majority(cloud, 3)
     land = (land | ice) & ~cloud
+    # Overlay ink (orange dashes, green dots) is not shoreline. Dilate so
+    # anti-aliased rims don't remain as phantom coasts (t30 right-edge tail).
+    try:
+        from scipy.ndimage import binary_dilation
+        hot = (sat > 0.32) & (r > 140) & (lum > 110) & ~caption
+        green = (sat > 0.32) & (g > r + 12) & (g > 130) & ~caption
+        land = land & ~binary_dilation(hot | green, iterations=3)
+    except Exception:
+        pass
     cap_box = detect_caption_from_mask(caption)
     return dict(rgb=arr, land=land, sea=sea, cloud=cloud, caption=caption,
                 ice=ice, cap_box=cap_box, lum=lum, sat=sat)
@@ -490,7 +499,18 @@ def measure_ref(rgb, mod=None, tkey=None):
         window = list(WINDOW_OVERRIDE[mod][tkey])
     cap = cls['cap_box']
     crop = pick_cloud_crop(cls['cloud']) if fog > 0.12 else None
-    contour = fit_clear_contour(cls['cloud']) if fog > 0.12 else None
+    # Orange dash corridors (t30 Atlantic) must not pull the hole sideways —
+    # that left the Caribbean inside the polygon and parchment leaked through.
+    try:
+        from scipy.ndimage import binary_dilation
+        arr, sat, lum = cls['rgb'], cls['sat'], cls['lum']
+        r = arr[:, :, 0].astype(np.int16)
+        hot = (sat > 0.32) & (r > 140) & (lum > 110) & ~cls['caption']
+        blocked = binary_dilation(hot, iterations=6)
+        cloud_for_hole = cls['cloud'] | blocked
+    except Exception:
+        cloud_for_hole = cls['cloud']
+    contour = fit_clear_contour(cloud_for_hole) if fog > 0.12 else None
     out = dict(
         fog_frac=fog,
         window=window,
