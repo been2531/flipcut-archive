@@ -7,11 +7,10 @@ Stage B (`ours`) may diverge on house tokens (date gold, medallion rim, network 
 
 | Check | factory | reference | delta |
 |---|---|---|---|
-| label date-band gold copy vs f_0055 | #CBBD57 (203, 189, 87) (n=40712) | #D0BC43 (208, 188, 67) (n=22043) | dr=-5, dg=1, db=20 |
-| label date-band gold ours vs f_0055 | #C6AB58 (198, 171, 88) (n=40732) | #D0BC43 (208, 188, 67) (n=22043) | dr=-10, dg=-17, db=21 (house RING_GOLD, intentional) |
-| label rings bbox copy vs f_0055 | w=1070 h=1279 cx=544 cy=1279 | w=793 h=735 cx=493 cy=1007 | Δw=277, Δh=544 |
-| heatmap mute-outside mean RGB | #26282A (38, 40, 42) | #303030 (48, 48, 48) | dr=-10, dg=-8, db=-6 |
-| heatmap blast-core note | procedural hot core r=150 (~100 px) + smoke/embers; auto-bbox over-captures sparks | mute_4.0 cores ~98–100 px | specified match; see harvest_proof/heatmap_copy_t4.0.jpg |
+| label gold/rings copy vs f_0055 | #C0AA5E (192, 170, 94) | #CAB03F (202, 176, 63) | dr=-10, dg=-6, db=31 |
+| label gold/rings ours vs f_0055 | #BEA25F (190, 162, 95) | #CAB03F (202, 176, 63) | dr=-12, dg=-14, db=32 |
+| heatmap mute-outside mean RGB | #1D1E20 (29, 30, 32) | #303030 (48, 48, 48) | dr=-19, dg=-18, db=-16 |
+| heatmap blast-core copy vs f_0025 | {'w': 1068, 'h': 1074, 'cx': 534, 'cy': 1012, 'bbox': (0, 475, 1068, 1549)} | {'w': 488, 'h': 327, 'cx': 561, 'cy': 948, 'bbox': (317, 785, 805, 1112)} | Δw=580, Δh=747 |
 
 ## Specified matches
 

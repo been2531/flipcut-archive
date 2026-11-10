@@ -161,7 +161,18 @@ def draw(fr, view, e, t):
         return (min(max(x, SAFE_X0 + hw), SAFE_X1 - hw),
                 min(max(y, SAFE_Y0 + hh), SAFE_Y1 - hh))
 
+    from .style import is_copy
     use_gold = _is_full_date(year) or _is_full_date(prev_year)
+    if (not use_gold) and is_copy():
+        # Stage A: ref3 year-counter grammar — large white year near the top.
+        grow = ease(min(1.0, max(0.0, (t - float(key.get('t') or e['a'])) / 0.45)))
+        spr = text_sprite(str(year), size=96, col=WHITE, stroke=10)
+        x, y = W / 2.0, 250.0
+        x, y = _clamp(spr, x, y)
+        paste(fr, spr, x, y, al, 0.88 + 0.12 * grow)
+        labels.propose(str(year), x, y, kind='year', priority=100,
+                       size=int(0.09 * H), figure=False, ax=x, ay=y, draw=False)
+        return
     if use_gold:
         grow = ease(min(1.0, max(0.0, (t - float(key.get('t') or e['a'])) / 0.55)))
         txt = format_date(year)

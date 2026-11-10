@@ -73,9 +73,143 @@ def _link_ll(nodes_by_id, lk):
     return a_ll, b_ll
 
 
+def Corridor(a_id, b_id, a, b, host=None, distance_at=5.6):
+    """Straight corridor + red map pins + land-crossing X marks (GGT 6yqQ2N7Yy1Q)."""
+    cities = load_json('landing_cities.json')['cities']
+    if a_id not in cities or b_id not in cities:
+        raise KeyError(f'unknown landing city {a_id!r} / {b_id!r}')
+    na, nb = dict(cities[a_id]), dict(cities[b_id])
+    na['id'], nb['id'] = a_id, b_id
+    nodes = [na, nb]
+    links = [{'id': f'{a_id}_{b_id}', 'a': a_id, 'b': b_id}]
+    e = Network(nodes, links, a, b, cut=None, labels=[a_id, b_id], host=None)
+    e['grammar'] = 'straight_corridor'
+    e['mute'] = False
+    e['faction_fill'] = False
+    e['orthogonal'] = False
+    e['distance_at'] = distance_at
+    return _emit(e, host)
+
+
+def _teardrop_pin(h=88):
+    w = max(28, int(h * 0.62))
+    im = Image.new('RGBA', (w, h + 4), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    r = w // 2 - 2
+    cx, cy = w / 2, r + 3
+    red, dark = (220, 36, 36, 255), (170, 18, 18, 255)
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=red, outline=dark, width=3)
+    tip = (cx, h - 1)
+    d.polygon([(cx - r + 1, cy + r * 0.25), (cx + r - 1, cy + r * 0.25), tip], fill=red)
+    ir = max(5, int(r * 0.42))
+    d.ellipse([cx - ir, cy - ir, cx + ir, cy + ir], fill=(255, 255, 255, 255))
+    return im
+
+
+def _x_mark(size=56, col=(220, 28, 28, 255), w=10):
+    im = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    p = 6
+    d.line([(p, p), (size - p, size - p)], fill=col, width=w)
+    d.line([(size - p, p), (p, size - p)], fill=col, width=w)
+    return im
+
+
+def _haversine_km(a_ll, b_ll):
+    lon1, lat1, lon2, lat2 = map(math.radians, (a_ll[0], a_ll[1], b_ll[0], b_ll[1]))
+    dlon, dlat = lon2 - lon1, lat2 - lat1
+    h = math.sin(dlat / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon / 2) ** 2
+    return 6371.0 * 2 * math.asin(min(1.0, math.sqrt(h)))
+
+
+def _land_crossings(a_ll, b_ll, n=90):
+    """Midpoints of contiguous land runs along the interpolated corridor."""
+    from .searoute import is_ocean
+    samples = []
+    for i in range(n + 1):
+        u = i / n
+        lon = a_ll[0] + (b_ll[0] - a_ll[0]) * u
+        lat = a_ll[1] + (b_ll[1] - a_ll[1]) * u
+        try:
+            land = not is_ocean(lon, lat)
+        except Exception:
+            land = False
+        samples.append((u, lon, lat, land))
+    runs, i = [], 0
+    while i < len(samples):
+        if not samples[i][3]:
+            i += 1
+            continue
+        j = i
+        while j < len(samples) and samples[j][3]:
+            j += 1
+        # skip tiny coastal clips and the endpoint pins themselves
+        if j - i >= 3 and not (i == 0 or j == len(samples)):
+            mid = samples[(i + j - 1) // 2]
+            runs.append((mid[1], mid[2]))
+        i = j
+    return runs[:6]
+
+
+def _draw_straight_corridor(fr, view, e, t, al):
+    """GGT 6yqQ grammar: straight line, red teardrop pins, red X on land crossings."""
+    from .style import is_copy
+    nodes = e['nodes']
+    if len(nodes) < 2:
+        return
+    a_ll = (nodes[0]['lon'], nodes[0]['lat'])
+    b_ll = (nodes[1]['lon'], nodes[1]['lat'])
+    p0, p1 = view(*a_ll), view(*b_ll)
+    col = (255, 224, 17) if is_copy() else CYAN
+    d = ImageDraw.Draw(fr, 'RGBA')
+    d.line([p0, p1], fill=(30, 24, 8, int(180 * al)), width=16)
+    d.line([p0, p1], fill=col + (int(240 * al),), width=11)
+    for lon, lat in _land_crossings(a_ll, b_ll):
+        x, y = view(lon, lat)
+        paste(fr, _x_mark(), x, y, al, 1.0)
+    pin = _teardrop_pin(88)
+    for n in nodes:
+        x, y = view(n['lon'], n['lat'])
+        paste(fr, pin, x, y - pin.height * 0.42, al, 1.0)
+        name = n.get('name') or n.get('id', '')
+        labels.propose(name, x, y + 28, col=WHITE, size=34, stroke=6,
+                       kind='node', priority=700, ax=x, ay=y)
+    dist_at = e.get('distance_at')
+    if dist_at is not None and t >= float(dist_at):
+        km = _haversine_km(a_ll, b_ll)
+        txt = f"{km:,.0f} km"
+        spr = text_sprite(txt, size=40, col=WHITE, stroke=6)
+        mx, my = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
+        # offset perpendicular so the number sits off the line
+        dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+        L = math.hypot(dx, dy) or 1
+        paste(fr, spr, mx + (-dy / L) * 36, my + (dx / L) * 36, al, 1.0)
+    # house 3D plane travels the corridor (ours; copy may show it too, softer)
+    track = [p0, p1]
+    frac = min(1.0, max(0.0, (t - e['a']) * 0.10))
+    px = p0[0] + (p1[0] - p0[0]) * frac
+    py = p0[1] + (p1[1] - p0[1]) * frac
+    ang = math.degrees(math.atan2(p1[1] - p0[1], p1[0] - p0[0]))
+    if not is_copy():
+        cache = e.setdefault('_plane', {})
+        hbin = int(round(-ang / 8.0) * 8)
+        spr = cache.get(hbin)
+        if spr is None:
+            spr = load_library_prop('airplane', height=int(0.14 * W), yaw=0, with_shadow=True)
+            if spr is not None:
+                spr = spr.rotate(hbin, expand=True, resample=Image.BILINEAR)
+            cache[hbin] = spr
+        if spr is not None:
+            paste(fr, spr, px, py + live_float(t, amp=5.0, period=2.6, seed=4), al, 1.0)
+            e['_plane_on'] = True
+
+
 def draw(fr, view, e, t):
     al, sc = env(t, e['a'], e['b'], 0.35, 0.25)
     if al <= 0:
+        return
+    if e.get('grammar') == 'straight_corridor':
+        _draw_straight_corridor(fr, view, e, t, al)
         return
     nodes = e['nodes']
     nodes_by_id = {n.get('id') or n.get('name'): n for n in nodes}

@@ -518,75 +518,118 @@ def _fractal_noise(h, w, seed=1, octaves=4):
     return acc
 
 
+def _blast_plate(name):
+    """Load a vendored CC0 plate from assets/blasts (see LICENSES.md)."""
+    cache = _BLAST_CACHE.setdefault('_files', {})
+    if name in cache:
+        return cache[name]
+    path = Path(ROOT) / 'assets' / 'blasts' / name
+    if not path.is_file():
+        cache[name] = None
+        return None
+    im = Image.open(path).convert('RGBA')
+    arr = np.asarray(im).copy()
+    rgb = arr[:, :, :3].astype(np.float32)
+    lum = rgb.max(axis=2)
+    if float(arr[:, :, 3].mean()) > 250:
+        # Kenney particle-pack plates are white/colour on opaque black
+        arr[:, :, 3] = np.clip((lum - 14) * 1.65, 0, 255).astype(np.uint8)
+    arr[:, :, 3][lum < 12] = 0
+    cache[name] = Image.fromarray(arr, 'RGBA')
+    return cache[name]
+
+
+def _recolor_fire(im):
+    """Push a plate toward orange-red (kill white-hot cores that read as glow-balls)."""
+    arr = np.asarray(im, np.float32)
+    rgb, a = arr[:, :, :3], arr[:, :, 3]
+    # boost red, pull green/blue so yellow-white cores become orange-red
+    out = np.empty_like(arr)
+    out[:, :, 0] = np.clip(rgb[:, :, 0] * 1.08, 0, 255)
+    out[:, :, 1] = np.clip(rgb[:, :, 1] * 0.62, 0, 255)
+    out[:, :, 2] = np.clip(rgb[:, :, 2] * 0.22, 0, 255)
+    out[:, :, 3] = a
+    return Image.fromarray(out.astype(np.uint8), 'RGBA')
+
+
 def photo_blast_sprite(r=160, phase=0.0, seed=0):
-    """1:1 treatment of ref4 mute_4.0: ~100 px hot core, grey-white smoke plume, embers."""
-    r = max(80, min(240, int(r)))
-    ph = int((phase * 8.0) % 8)
-    key = (r, ph, seed)
+    """Ref4 mute_4.0 treatment: Kenney CC0 explosion + dark smoke + sparks,
+    composited with an additive orange-red core (not a white glow-ball)."""
+    r = max(48, min(240, int(r)))
+    ph = int((phase * 6.0) % 6)
+    key = ('plates', r, ph, seed)
     hit = _BLAST_CACHE.get(key)
     if hit is not None:
         return hit
-    ext = 2.25
+    expl_names = ['explosion00.png', 'explosion03.png', 'explosion06.png', 'explosion08.png']
+    smoke_names = ['blackSmoke00.png', 'blackSmoke05.png', 'blackSmoke10.png',
+                   'blackSmoke15.png', 'blackSmoke20.png']
+    spark_names = ['spark_01.png', 'spark_02.png', 'spark_03.png']
+    fire_names = ['fire_01.png', 'fire_02.png']
+    expl = _blast_plate(expl_names[(seed + ph) % len(expl_names)])
+    smoke = _blast_plate(smoke_names[(seed + 2) % len(smoke_names)])
+    smoke2 = _blast_plate(smoke_names[(seed + 4 + ph) % len(smoke_names)])
+    fire = _blast_plate(fire_names[seed % len(fire_names)])
+    spark = _blast_plate(spark_names[(seed + ph) % len(spark_names)])
+    ext = 2.05
     s = int(r * 2 * ext) | 1
     cx = cy = s // 2
+    canvas = Image.new('RGBA', (s, s), (0, 0, 0, 0))
+
+    def _paste_scaled(src, scale, ox=0, oy=0, opacity=1.0):
+        if src is None:
+            return
+        w = max(8, int(r * 2 * scale))
+        im = src.resize((w, w), Image.LANCZOS)
+        if opacity < 0.999:
+            a = im.getchannel('A').point(lambda v: int(v * opacity))
+            im.putalpha(a)
+        canvas.alpha_composite(im, (int(cx - w / 2 + ox), int(cy - w / 2 + oy)))
+
+    # 1. dark grey/black smoke plume (larger, lifted)
+    if smoke is not None:
+        _paste_scaled(smoke, 2.05, oy=-int(0.28 * r), opacity=0.82)
+    if smoke2 is not None:
+        _paste_scaled(smoke2, 1.55, ox=int(0.12 * r), oy=-int(0.42 * r), opacity=0.70)
+    # 2. explosion plate, graded orange-red
+    if expl is not None:
+        _paste_scaled(_recolor_fire(expl), 1.55, oy=-int(0.08 * r), opacity=0.95)
+    # 3. additive orange-red core (fire plate + procedural core, never white)
+    core = Image.new('RGBA', (s, s), (0, 0, 0, 0))
+    if fire is not None:
+        fw = max(8, int(r * 1.35))
+        fim = _recolor_fire(fire.resize((fw, fw), Image.LANCZOS))
+        core.alpha_composite(fim, (int(cx - fw / 2), int(cy - fw / 2 + 0.02 * r)))
     yy, xx = np.mgrid[0:s, 0:s]
-    noise = _fractal_noise(s, s, seed=seed + 3)
-    noise2 = _fractal_noise(s, s, seed=seed + 11)
-    noise3 = _fractal_noise(s, s, seed=seed + 29)
-    # warp the radius so the fire is an irregular cloud, not a disc
-    warp_x = (noise - 0.5) * 0.28 * r
-    warp_y = (noise2 - 0.5) * 0.34 * r - 0.22 * r  # lift the plume
-    dist0 = np.sqrt((xx - cx - warp_x * 0.35) ** 2 + (yy - cy - warp_y * 0.25) ** 2) / float(r)
-    dist = np.sqrt((xx - cx) ** 2 + (yy - cy + int(0.28 * r)) ** 2) / float(r)
-    core_r = 0.32 + 0.10 * noise
-    core = np.clip((core_r - dist0) / 0.24, 0, 1) ** 0.65
-    core = np.maximum(core, np.clip((0.26 - dist0) / 0.20, 0, 1) ** 0.75)
-    bloom = np.exp(-(dist0 ** 2) / 0.40) * (0.62 + 0.38 * noise)
-    # grey-white billow: thresholded fractal, stronger above the core
-    smoke_fall = np.clip(1.55 - dist, 0, 1) ** 1.15
-    up = np.clip((cy - yy) / float(r) + 0.55, 0, 1.8)
-    raw = np.clip((noise2 - 0.18) * 1.55, 0, 1) * np.clip((noise3 - 0.12) * 1.35, 0, 1)
-    smoke = raw * smoke_fall * (0.45 + 0.80 * up)
-    veil = np.clip(1.15 - dist0, 0, 1) ** 2.4 * (0.18 + 0.40 * noise3)
-    out = np.zeros((s, s, 4), np.float32)
-    # photographic grey-white smoke (not brown)
-    out[:, :, 0] += (smoke + veil) * 210
-    out[:, :, 1] += (smoke + veil) * 204
-    out[:, :, 2] += (smoke + veil) * 196
-    out[:, :, 3] += (smoke * 210 + veil * 140)
-    # orange fire bloom under the smoke
-    out[:, :, 0] += bloom * 235
-    out[:, :, 1] += bloom * 118
-    out[:, :, 2] += bloom * 38
-    out[:, :, 3] += bloom * 185
-    # hot white-yellow core ~100 px across at r=160
-    out[:, :, 0] += core * 255
-    out[:, :, 1] += core * 236
-    out[:, :, 2] += core * 175
-    out[:, :, 3] += core * 240
-    rng = np.random.RandomState(seed + ph)
-    for i in range(42):
-        ang = rng.rand() * 2 * np.pi
-        rad = (0.25 + 1.05 * rng.rand()) * r
-        flicker = 0.40 + 0.60 * (0.5 + 0.5 * math.sin(phase * 11.0 + i * 0.7))
-        if flicker < 0.32:
-            continue
-        ex = int(cx + math.cos(ang) * rad)
-        ey = int(cy + math.sin(ang) * rad - 0.22 * r)
-        er = max(1, int(1 + 3 * rng.rand()))
-        if not (0 <= ex < s and 0 <= ey < s):
-            continue
-        y0, y1 = max(0, ey - er), min(s, ey + er + 1)
-        x0, x1 = max(0, ex - er), min(s, ex + er + 1)
-        out[y0:y1, x0:x1, 0] = np.maximum(out[y0:y1, x0:x1, 0], 255 * flicker)
-        out[y0:y1, x0:x1, 1] = np.maximum(out[y0:y1, x0:x1, 1], 200 * flicker)
-        out[y0:y1, x0:x1, 2] = np.maximum(out[y0:y1, x0:x1, 2], 80 * flicker)
-        out[y0:y1, x0:x1, 3] = np.maximum(out[y0:y1, x0:x1, 3], 230 * flicker)
-    out[:, :, :3] = np.clip(out[:, :, :3], 0, 255)
-    out[:, :, 3] = np.clip(out[:, :, 3], 0, 255)
-    im = Image.fromarray(out.astype(np.uint8), 'RGBA').filter(ImageFilter.GaussianBlur(1.4))
-    _BLAST_CACHE[key] = im
-    return im
+    dist = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / float(max(r, 1))
+    blob = np.clip((0.38 - dist) / 0.38, 0, 1) ** 1.15
+    add = np.zeros((s, s, 4), np.float32)
+    add[:, :, 0] = blob * 255
+    add[:, :, 1] = blob * 78
+    add[:, :, 2] = blob * 18
+    add[:, :, 3] = blob * 200
+    core = Image.alpha_composite(core, Image.fromarray(add.astype(np.uint8), 'RGBA'))
+    canvas = Image.alpha_composite(canvas, core)
+    # 4. sparks
+    if spark is not None:
+        rng = np.random.RandomState(seed + ph * 3)
+        sw0 = max(10, int(r * 0.55))
+        sim = spark.resize((sw0, sw0), Image.LANCZOS)
+        sim = _recolor_fire(sim)
+        for i in range(5):
+            ang = rng.rand() * 2 * math.pi
+            rad = (0.35 + 0.85 * rng.rand()) * r
+            sw = max(8, int(sw0 * (0.45 + 0.7 * rng.rand())))
+            piece = sim.resize((sw, sw), Image.BILINEAR)
+            a = piece.getchannel('A').point(lambda v: int(v * (0.45 + 0.4 * rng.rand())))
+            piece.putalpha(a)
+            px = int(cx + math.cos(ang) * rad - sw / 2)
+            py = int(cy + math.sin(ang) * rad - sw / 2 - 0.15 * r)
+            canvas.alpha_composite(piece, (px, py))
+    canvas = canvas.filter(ImageFilter.GaussianBlur(0.6))
+    _BLAST_CACHE[key] = canvas
+    return canvas
+
 
 
 def draw_explosion(fr, view, e, t):

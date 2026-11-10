@@ -124,10 +124,25 @@ def draw(fr, view, e, t):
         return (abs(float(c.get('lon', 0)) - float(hero.get('lon') or 0)) < 1e-6
                 and abs(float(c.get('lat', 0)) - float(hero.get('lat') or 0)) < 1e-6) if hero else False
     ordered = [c for c in blasts if not _is_hero(c)] + [c for c in blasts if _is_hero(c)]
+    # Keep plates from overlapping at country scale: shrink r so 2.2*r <= 0.90*min neighbour distance.
+    xy = []
+    for city in ordered:
+        try:
+            xy.append(view(city['lon'], city['lat']))
+        except Exception:
+            xy.append((None, None))
     for i, city in enumerate(ordered):
+        x, y = xy[i]
+        r = 130
+        if x is not None:
+            dists = [math.hypot(x - ox, y - oy) for j, (ox, oy) in enumerate(xy)
+                     if j != i and ox is not None]
+            if dists:
+                gap = min(dists)
+                r = max(52, min(r, int(gap * 0.78 / 2.2)))
         extras.draw_explosion(fr, view, dict(
             kind=extras.KIND_EXPLOSION, lon=city['lon'], lat=city['lat'],
-            a=e['a'] + 0.35, b=e['b'], r=150, txt='blast'), t)
+            a=e['a'] + 0.35, b=e['b'], r=r, txt='blast'), t)
 
     if not rings and not e.get('mute') and not e.get('region_fill'):
         _draw_points(fr, view, e, t, al)

@@ -161,10 +161,19 @@ def draw(fr, view, e, t):
         vol = vols[i]
         w = int(6 + 24 * (vol / vmax) ** 0.7)
         hot = (r.get('role') == 'alternate_cape' and (year == 2024 or highlight == 'cape_of_good_hope'))
-        col = AMBER_HOT if hot else AMBER
-        rgba = col + (int(225 * al),)
-        thick_line(d, Q, rgba, w, outline=True)
-        _chevrons(d, Q, WHITE + (int(200 * al),), max(3, w // 3), t, i)
+        from .style import is_copy
+        if is_copy():
+            # Stage A: GGT Brazil `_t8ujQL3xnY` t=25 — dashed Cape (green) / Suez (orange)
+            cape = bool(hot) or 'cape' in str(r.get('id') or r.get('role') or '')
+            col = (46, 196, 72) if cape else (232, 140, 42)
+            rgba = col + (int(230 * al),)
+            from .network import _dashed
+            _dashed(d, Q, rgba, max(6, int(w * 0.85)), t * 55, on=18, off=14)
+        else:
+            col = AMBER_HOT if hot else AMBER
+            rgba = col + (int(225 * al),)
+            thick_line(d, Q, rgba, w, outline=True)
+            _chevrons(d, Q, WHITE + (int(200 * al),), max(3, w // 3), t, i)
         ids = {ch.get('id') for ch in (r.get('chokepoints') or [])}
         if highlight in ids or (ship_track is None and vol >= vmax):
             ship_track = (Q if u >= 0.99 else Q, u, t, e['a'])

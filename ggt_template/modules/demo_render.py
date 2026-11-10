@@ -87,20 +87,22 @@ def render_clip(name, keys, holds, elements, total=TOTAL, fps=FPS, title=''):
 
 
 def demo_network():
+    """Straight corridor + red pins + X marks (GGT 6yqQ2N7Yy1Q grammar)."""
+    from modules import network as netmod
     keys, holds = plan_glides([
-        (1.0, 18.0, 24.0, 105),
-        (6.2, 30.0, 29.0, 48),
+        (1.0, -25.0, 24.0, 205),
+        (5.4, -22.0, 22.0, 195),
     ], TOTAL)
     el = []
-    network_from_data(0.15, TOTAL, cut_id='alexandria', cut_t=6.6, host=el)
-    return render_clip(_clip_name('sample_network'), keys, holds, el, title='NETWORK  ·  landing-city corridors')
+    netmod.Corridor('miami', 'alexandria', 0.15, TOTAL, distance_at=5.6, host=el)
+    return render_clip(_clip_name('sample_network'), keys, holds, el, title='NETWORK  ·  straight corridor')
 
 
 def demo_flow():
     keys, holds = plan_glides([
-        (1.0, 56.5, 25.5, 42),
-        (4.4, 42.0, 16.0, 72),
-        (7.2, 28.0, -8.0, 100),
+        (1.0, 40.0, 8.0, 128),
+        (4.6, 40.0, 8.0, 128),
+        (7.4, 22.0, -12.0, 145),
     ], TOTAL)
     el = []
     # 2024 EIA volumes: Suez 4.8 vs Cape 9.3, Hormuz 20.7
@@ -112,8 +114,8 @@ def demo_flow():
 def demo_heatmap():
     from modules import extras, timeline as tlmod
     keys, holds = plan_glides([
-        (1.0, 31.0, 26.5, 22),
-        (4.6, 31.0, 26.5, 22),
+        (1.0, 31.0, 26.8, 16),
+        (4.6, 31.0, 26.8, 16),
         (6.3, 31.24, 30.04, 10),
     ], TOTAL)
     el = []
@@ -155,7 +157,7 @@ def demo_boundary():
     boundary.Steamroll(front, 3.2, 7.4)
     from modules import extras
     extras.HatchZone(rings, 5.6, TOTAL, spacing=22, width=4, host=el)
-    extras.ShapeDrop(rings, 2.0, TOTAL, dx=200, dy=-280, host=el)
+    extras.ShapeDrop(rings, 5.6, TOTAL, dx=200, dy=-280, host=el)
     return render_clip(_clip_name('sample_boundary'), keys, holds, el, title='BOUNDARY  ·  mute + faction + steamroll')
 
 
@@ -195,7 +197,8 @@ def demo_camera():
     from modules import extras, boundary
     rings = boundary.country_rings('Egypt')
     boundary.MuteOutside(rings, 0.35, TOTAL, host=el)
-    boundary.FactionTint(rings, 0.55, TOTAL, faction='japan', alpha=0.74, host=el)
+    boundary.FactionTint(rings, 0.55, TOTAL, faction='japan', alpha=0.74, host=el,
+                         border_pins=False)
     extras.TargetRings(31.25, 30.05, a=7.05, b=TOTAL, n=3, outer_px=450, stroke=8, host=el)
     from modules import timeline as tlmod
     tlmod.Timeline([{'t': 7.25, 'year': '1945-08-09', 'lon': 31.25, 'lat': 30.05, 'outer_px': 450}],
@@ -247,12 +250,12 @@ QA = HERE / 'QA'
 #  f_0121 medallions t≈20s, f_0169 crimson fill + rising-sun pins t≈28s)
 VS_PAIRS = {
     'network':  [(4.0, 'ggt_6yqQ_corridor_t5.jpg'), (6.8, 'ggt_6yqQ_corridor_t12.jpg')],
-    'flow':     [(4.0, 'f_0169.jpg'), (6.8, 'f_0169.jpg')],
+    'flow':     [(4.0, 'ggt_brazil_cape_t25.jpg'), (6.8, 'ggt_brazil_cape_t30.jpg')],
     'heatmap':  [(4.0, 'f_0025.jpg'), (6.8, 'f_0055.jpg')],
-    'timeline': [(4.0, 'f_0055.jpg'), (6.8, 'f_0169.jpg')],
+    'timeline': [(4.0, 'ref3_year_t5.5.jpg'), (6.8, 'ref3_year_t8.jpg')],
     'boundary': [(4.0, 'f_0169.jpg'), (6.8, 'f_0169.jpg')],
     'label':    [(4.0, 'f_0055.jpg'), (6.8, 'f_0121.jpg')],
-    'camera':   [(4.0, 'f_0025.jpg'), (9.2, 'f_0055.jpg')],
+    'camera':   [(4.0, 'ref4_dive_t1.0.jpg'), (9.2, 'ref4_dive_t8.50.jpg')],
 }
 
 REF_FULL = {
