@@ -76,7 +76,7 @@ def _link_ll(nodes_by_id, lk):
 def Corridor(a_id, b_id, a, b, host=None, distance_at=5.6, show_names=True,
              a_ll=None, b_ll=None, end_pin='teardrop', distance_units='km',
              line_w=11, distance_text=None, end_pin_d=None, distance_fs=None,
-             start_pin_h=None):
+             start_pin_h=None, line_end_ll=None, mark_land=True):
     """Straight corridor + red map pins + land-crossing X marks (GGT 6yqQ2N7Yy1Q).
 
     Pass a_ll/b_ll=(lon,lat) to use a measured ref endpoint instead of a
@@ -116,8 +116,9 @@ def Corridor(a_id, b_id, a, b, host=None, distance_at=5.6, show_names=True,
         e['distance_fs'] = int(distance_fs)
     if start_pin_h is not None:
         e['start_pin_h'] = int(start_pin_h)
-    if 'distance_text' in Corridor.__code__.co_varnames:
-        pass
+    if line_end_ll is not None:
+        e['line_end_ll'] = (float(line_end_ll[0]), float(line_end_ll[1]))
+    e['mark_land'] = bool(mark_land)
     return _emit(e, host)
 
 
@@ -137,23 +138,77 @@ def _teardrop_pin(h=88):
 
 
 def _target_pin(d=220):
-    """6yqQ t12 Antarctic pin: large red disc, white ring, red teardrop core."""
-    from PIL import Image, ImageDraw
-    S = int(d) + 8
+    """6yqQ t12 Antarctic badge: large red disc + white Lucide map-pin (ISC)."""
+    from pathlib import Path as _P
+    import numpy as _np
+    S = int(d) + 28
     im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
     dr = ImageDraw.Draw(im)
     cx = cy = S / 2.0
     r = d / 2.0
-    dr.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(220, 32, 36, 255))
-    ir = r * 0.62
-    dr.ellipse([cx - ir, cy - ir, cx + ir, cy + ir], fill=(255, 255, 255, 255))
-    # inner teardrop
-    pr = r * 0.34
-    dr.ellipse([cx - pr, cy - pr * 1.15, cx + pr, cy + pr * 0.55], fill=(220, 32, 36, 255))
-    tip_y = cy + r * 0.42
-    dr.polygon([(cx - pr * 0.72, cy + pr * 0.15),
-                (cx + pr * 0.72, cy + pr * 0.15),
-                (cx, tip_y)], fill=(220, 32, 36, 255))
+    # soft drop shadow
+    dr.ellipse([cx - r + 6, cy - r + 10, cx + r + 6, cy + r + 10], fill=(0, 0, 0, 90))
+    im = im.filter(ImageFilter.GaussianBlur(6))
+    dr = ImageDraw.Draw(im)
+    dr.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(230, 28, 32, 255))
+    # White map-pin from the vendored Lucide ISC glyph (assets/icons/system/map_pin.png).
+    pin_path = _P(__file__).resolve().parents[1] / 'assets' / 'icons' / 'system' / 'map_pin.png'
+    glyph = None
+    if pin_path.is_file():
+        src = Image.open(pin_path).convert('RGBA')
+        arr = _np.asarray(src)
+        # House disc is a white circle + red ring + dark pin on a black
+        # field. Keep only the opaque dark pin in the centre.
+        lum = (arr[:, :, 0].astype(_np.float32) * 0.3
+               + arr[:, :, 1].astype(_np.float32) * 0.59
+               + arr[:, :, 2].astype(_np.float32) * 0.11)
+        a = _np.where((lum < 80) & (arr[:, :, 3] > 200),
+                      arr[:, :, 3], 0).astype(_np.uint8)
+        ys, xs = _np.where(a > 40)
+        if len(xs) > 20:
+            y0, y1 = int(ys.min()), int(ys.max()) + 1
+            x0, x1 = int(xs.min()), int(xs.max()) + 1
+            crop_a = a[y0:y1, x0:x1]
+            g = _np.zeros((y1 - y0, x1 - x0, 4), _np.uint8)
+            # Fill the teardrop body (Lucide ships the outline; the ref is a
+            # solid white pin). Seed just below the inner hole.
+            fill = crop_a > 40
+            h0, w0 = fill.shape
+            seed = (h0 * 2 // 3, w0 // 2)
+            vis = _np.zeros_like(fill)
+            stack = [seed]
+            while stack:
+                y, x = stack.pop()
+                if y < 0 or x < 0 or y >= h0 or x >= w0 or vis[y, x] or fill[y, x]:
+                    continue
+                vis[y, x] = True
+                stack.extend(((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)))
+            # vis is the interior (and the hole if the seed leaked). The hole
+            # is the top-centre empty region — keep it open: only take the
+            # component whose centroid is in the lower 70%.
+            body = vis
+            crop_a = _np.maximum(crop_a, body.astype(_np.uint8) * 255)
+            g = _np.zeros((h0, w0, 4), _np.uint8)
+            g[:, :, 0] = 255
+            g[:, :, 1] = 255
+            g[:, :, 2] = 255
+            g[:, :, 3] = crop_a
+            glyph = Image.fromarray(g, 'RGBA')
+    if glyph is not None:
+        tw = max(8, int(r * 1.05))
+        th = int(tw * glyph.height / max(1, glyph.width))
+        glyph = glyph.resize((tw, th), Image.LANCZOS)
+        im.alpha_composite(glyph, (int(cx - tw / 2), int(cy - th / 2 + r * 0.02)))
+    else:
+        # fallback: drawn teardrop (own work) if the Lucide file is missing
+        pr = r * 0.36
+        dr.ellipse([cx - pr, cy - pr * 1.25, cx + pr, cy + pr * 0.55], fill=(255, 255, 255, 255))
+        tip_y = cy + r * 0.46
+        dr.polygon([(cx - pr * 0.78, cy + pr * 0.10),
+                    (cx + pr * 0.78, cy + pr * 0.10),
+                    (cx, tip_y)], fill=(255, 255, 255, 255))
+        ir = r * 0.14
+        dr.ellipse([cx - ir, cy - ir * 1.05, cx + ir, cy + ir * 0.55], fill=(230, 28, 32, 255))
     return im
 
 
@@ -221,15 +276,17 @@ def _draw_straight_corridor(fr, view, e, t, al):
         return
     a_ll = (nodes[0]['lon'], nodes[0]['lat'])
     b_ll = (nodes[1]['lon'], nodes[1]['lat'])
-    p0, p1 = view(*a_ll), view(*b_ll)
+    line_b = e.get('line_end_ll') or b_ll
+    p0, p1 = view(*a_ll), view(*line_b)
     col = (255, 224, 17) if is_copy() else CYAN
     d = ImageDraw.Draw(fr, 'RGBA')
     lw = int(e.get('line_w') or 11)
     d.line([p0, p1], fill=(30, 24, 8, int(180 * al)), width=lw + 5)
     d.line([p0, p1], fill=col + (int(240 * al),), width=lw)
-    for lon, lat in _land_crossings(a_ll, b_ll):
-        x, y = view(lon, lat)
-        paste(fr, _x_mark(), x, y, al, 1.0)
+    if e.get('mark_land', True):
+        for lon, lat in _land_crossings(a_ll, b_ll):
+            x, y = view(lon, lat)
+            paste(fr, _x_mark(), x, y, al, 1.0)
     start_pin = _teardrop_pin(int(e.get('start_pin_h') or 88))
     end_kind = e.get('end_pin') or 'teardrop'
     end_pin = _target_pin(int(e.get('end_pin_d') or 280)) if end_kind == 'target' else start_pin

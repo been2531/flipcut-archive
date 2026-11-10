@@ -358,11 +358,13 @@ def draw_medallion(fr, view, e, t):
 
 
 def KineticTrail(text, a, b, anchor=None, fs=40, col=None, host=None,
-                 font_path=None, stroke=6, weight=None, fit_box=None):
+                 font_path=None, stroke=6, weight=None, fit_box=None,
+                 shadow=None):
     e = dict(kind=KIND_KINETIC, text=str(text), a=a, b=b,
              anchor=anchor or (W / 2, H * 0.58), fs=int(fs),
              col=tuple(col or GOLD), txt=text, layer='top', chrome=True,
-             font_path=font_path, stroke=int(stroke), weight=weight)
+             font_path=font_path, stroke=int(stroke), weight=weight,
+             shadow=shadow)
     if fit_box:
         e['fit_box'] = dict(fit_box)
     return _emit(e, host)
@@ -384,7 +386,9 @@ def draw_kinetic(fr, view, e, t):
     fs = max(36, int(e.get('fs') or 40))
     _st = e.get('stroke')
     stroke = 6 if _st is None else int(_st)
-    spr = text_sprite(shown, size=fs, col=e.get('col') or GOLD, stroke=stroke, font_path=e.get('font_path'), weight=e.get('weight'))
+    spr = text_sprite(shown, size=fs, col=e.get('col') or GOLD, stroke=stroke,
+                      font_path=e.get('font_path'), weight=e.get('weight'),
+                      shadow=e.get('shadow'))
     ax, ay = e.get('anchor') or (W / 2, H * 0.58)
     # ours-mode CAPGAP: keep above the lower UI band. Copy must sit on the ref y.
     from .style import is_copy
@@ -559,10 +563,10 @@ def draw_arrow(fr, view, e, t):
 
 
 
-def ExplosionGlow(lon, lat, a, b, r=160, host=None, txt='explosion'):
-    """Photographic blast: layered bloom + smoke + ember flicker (ref4 mute_4.0)."""
+def ExplosionGlow(lon, lat, a, b, r=160, host=None, txt='explosion', look='photo'):
+    """Photographic blast (ref4) or a crisp yellow-white core + orange halo (ref3)."""
     e = dict(kind=KIND_EXPLOSION, lon=float(lon), lat=float(lat), a=a, b=b,
-             r=int(r), txt=txt, layer='over')
+             r=int(r), txt=txt, layer='over', look=str(look or 'photo'))
     return _emit(e, host)
 
 
@@ -706,6 +710,78 @@ def photo_blast_sprite(r=160, phase=0.0, seed=0):
 
 
 
+def _paste_additive(fr, spr, x, y, al=1.0):
+    """Screen-blend a glow sprite so yellow-white cores stay additive."""
+    if al <= 0 or spr is None:
+        return
+    s = spr
+    if al < 0.999:
+        s = s.copy()
+        s.putalpha(s.getchannel('A').point(lambda v: int(v * al)))
+    px, py = int(x - s.width / 2), int(y - s.height / 2)
+    if px >= W or py >= H or px + s.width <= 0 or py + s.height <= 0:
+        return
+    # crop to frame
+    sx0 = 0 if px >= 0 else -px
+    sy0 = 0 if py >= 0 else -py
+    dx0 = max(0, px)
+    dy0 = max(0, py)
+    sx1 = min(s.width, W - dx0 + sx0)
+    sy1 = min(s.height, H - dy0 + sy0)
+    if sx1 - sx0 < 2 or sy1 - sy0 < 2:
+        return
+    piece = np.asarray(s.crop((sx0, sy0, sx1, sy1))).astype(np.float32)
+    box = (dx0, dy0, dx0 + (sx1 - sx0), dy0 + (sy1 - sy0))
+    dst_im = fr.crop(box)
+    dst = np.asarray(dst_im.convert('RGBA')).astype(np.float32)
+    a = piece[:, :, 3:4] / 255.0
+    # screen blend on rgb, then re-apply
+    screen = 255.0 - (255.0 - dst[:, :, :3]) * (255.0 - piece[:, :, :3]) / 255.0
+    out = dst[:, :, :3] * (1.0 - a) + screen * a
+    dst[:, :, :3] = np.clip(out, 0, 255)
+    fr.paste(Image.fromarray(dst.astype(np.uint8), 'RGBA'), (dx0, dy0))
+
+
+def hot_blast_sprite(r=70, seed=0):
+    """Crisp additive yellow-white core + orange halo (ref3 year t8)."""
+    r = max(28, min(160, int(r)))
+    key = ('hot', r, int(seed))
+    hit = _BLAST_CACHE.get(key)
+    if hit is not None:
+        return hit
+    ext = 2.4
+    s = int(r * 2 * ext) | 1
+    cx = cy = s // 2
+    yy, xx = np.mgrid[0:s, 0:s]
+    dist = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / float(max(r, 1))
+    # wide orange halo + crisp yellow-white core
+    halo = np.clip((1.35 - dist) / 1.35, 0, 1) ** 1.25
+    core = np.clip((0.55 - dist) / 0.55, 0, 1) ** 0.80
+    white = np.clip((0.22 - dist) / 0.22, 0, 1) ** 0.65
+    add = np.zeros((s, s, 4), np.float32)
+    add[:, :, 0] = np.clip(halo * 255 + core * 60 + white * 30, 0, 255)
+    add[:, :, 1] = np.clip(halo * 120 + core * 220 + white * 50, 0, 255)
+    add[:, :, 2] = np.clip(halo * 18 + core * 50 + white * 210, 0, 255)
+    add[:, :, 3] = np.clip(halo * 180 + core * 110 + white * 60, 0, 255)
+    # additive core is applied at paste-time by drawing on black then
+    # compositing; keep a premultiplied-looking alpha so the core stays
+    # yellow-white, not muddy.
+    spr = Image.fromarray(add.astype(np.uint8), 'RGBA')
+    # slight sparkle
+    rng = np.random.RandomState(int(seed) + 7)
+    d = ImageDraw.Draw(spr)
+    for _ in range(8):
+        ang = rng.rand() * 2 * math.pi
+        rad = (0.25 + 0.7 * rng.rand()) * r
+        pr = max(2, int(2 + rng.rand() * 3))
+        px = int(cx + math.cos(ang) * rad)
+        py = int(cy + math.sin(ang) * rad)
+        d.ellipse([px - pr, py - pr, px + pr, py + pr],
+                  fill=(255, 230, 140, int(160 + 80 * rng.rand())))
+    _BLAST_CACHE[key] = spr
+    return spr
+
+
 def draw_explosion(fr, view, e, t):
     if t < e['a'] or t > e['b']:
         return
@@ -713,6 +789,14 @@ def draw_explosion(fr, view, e, t):
     if al <= 0:
         return
     x, y = view(e['lon'], e['lat'])
+    look = str(e.get('look') or 'photo')
+    if look == 'hot':
+        r = max(28, min(160, int(e.get('r') or 70)))
+        seed = int(abs(e.get('lon', 0) * 17 + e.get('lat', 0) * 31)) % 97
+        spr = hot_blast_sprite(r, seed=seed)
+        # additive-ish composite: screen-blend the core onto the frame
+        _paste_additive(fr, spr, x, y, al)
+        return
     r = max(80, min(240, int(e.get('r') or 160)))
     phase = t - e['a']
     seed = int(abs(e.get('lon', 0) * 17 + e.get('lat', 0) * 31)) % 97
@@ -1006,9 +1090,13 @@ GRADE_PRESETS = {
                      sea_tint=(0, 0, 0), sea_mix=0.0),
     # ref4 f_0169: Esri-like satellite with a chartreuse land/sea grade.
     # Legal stand-in is BM+NE bathy (PD) plus this grade — never Esri tiles.
-    'ref4_chartreuse': dict(saturation=0.95, contrast=1.08, brightness=1.06,
-                            land_tint=(160, 157, 42), land_mix=0.28,
-                            sea_tint=(70, 130, 70), sea_mix=0.22),
+    'ref4_chartreuse': dict(saturation=1.12, contrast=1.08, brightness=1.06,
+                            land_tint=(147, 148, 39), land_mix=0.78,
+                            sea_tint=(32, 96, 128), sea_mix=0.22),
+    # f_0055 street plate: slightly darker, closer to the ref's mean luma.
+    'ref4_street': dict(saturation=0.94, contrast=1.12, brightness=0.90,
+                        land_tint=(0, 0, 0), land_mix=0.0,
+                        sea_tint=(0, 0, 0), sea_mix=0.0),
     # ref3 1979 year-counter: vivid satellite, slightly teal sea (Esri look,
     # legal stand-in BM+NE bathy or NE2, never Esri).
     'ref3_vivid': dict(saturation=1.05, contrast=1.08, brightness=1.04,

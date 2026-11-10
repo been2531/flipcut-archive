@@ -13,7 +13,7 @@
       "focus": {
         "lon": 129.863,
         "lat": 32.773,
-        "hd": 0.013
+        "hd": 0.01
       },
       "modules": [
         {
@@ -39,7 +39,7 @@
       "focus": {
         "lon": 129.863,
         "lat": 32.773,
-        "hd": 0.013
+        "hd": 0.01
       },
       "modules": [
         {
@@ -63,9 +63,9 @@
       "t1": 8.2,
       "line": "Manchuria was invaded.",
       "focus": {
-        "lon": 127.0,
-        "lat": 46.226,
-        "hd": 29.74
+        "lon": 129.2,
+        "lat": 43.2,
+        "hd": 27.5
       },
       "modules": [
         {
@@ -104,9 +104,9 @@
       "t1": 10.0,
       "line": "History is never what they taught you",
       "focus": {
-        "lon": 127.0,
-        "lat": 42.0,
-        "hd": 55.0
+        "lon": 129.2,
+        "lat": 43.2,
+        "hd": 27.5
       },
       "modules": [
         {

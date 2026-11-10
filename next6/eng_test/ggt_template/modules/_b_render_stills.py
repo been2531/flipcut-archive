@@ -57,25 +57,17 @@ def main():
         except Exception:
             traceback.print_exc()
             continue
-        # prepend grade already in plans (story needs one)
-        if mod == 'story':
-            from modules import extras
-            # Chartreuse only on the Manchuria beat, not the street plate.
-            extras.ColorGrade('ref4_chartreuse', 5.0, 10, host=el,
-                              land_mix=0.58, sea_mix=0.22, brightness=1.12)
-            el[:] = [e for e in el if e.get('kind') == extras.KIND_GRADE] + [
-                e for e in el if e.get('kind') != extras.KIND_GRADE
-            ]
         locked = {
-            ('network', 4.0): dict(lon=-32.0, lat=12.0, hd=260.0),
-            ('network', 6.8): dict(lon=170.0, lat=-25.0, hd=200.0,
-                                   tilt=50.0, fov=40.0, azi=0.0,
-                                   north_clip_lat=70.0),
+            ('network', 4.0): dict(lon=-35.444, lat=15.532, hd=170.5,
+                                   kx=2.2436550812914806, ky=1.0488268297359347),
+            ('network', 6.8): dict(lon=164.0, lat=-8.0, hd=210.0,
+                                   tilt=48.0, fov=28.0, azi=0.0,
+                                   north_clip_lat=72.0),
             ('timeline', 4.0): dict(lon=70.0, lat=55.0, hd=95.0),
-            ('timeline', 6.8): dict(lon=65.565, lat=29.774, hd=12.05),
+            ('timeline', 6.8): dict(lon=66.5, lat=33.8, hd=20.0),
             ('boundary', 4.0): dict(lon=129.2, lat=43.2, hd=27.5),
             ('boundary', 6.8): dict(lon=129.2, lat=43.2, hd=27.5),
-            ('story', 4.0): dict(lon=129.862, lat=32.775, hd=0.016),
+            ('story', 4.0): dict(lon=129.863, lat=32.773, hd=0.012),
             ('story', 6.8): dict(lon=129.2, lat=43.2, hd=27.5),
         }
         pairs = VS_PAIRS[mod]

@@ -84,7 +84,13 @@ def forward(lon, lat, cam):
     """Project a lon/lat through the tilted camera to screen (x, y)."""
     eye, fwd, right, up, _alt = _basis(cam)
     th, tw, cx, cy = _fov_terms(cam)
-    P = np.array([wx(float(lon)), wy(float(lat)), 0.0], dtype=np.float64)
+    # Wrap mercator X to the camera's sheet so a Pacific meridian keeps
+    # Alaska to the right of Kamchatka instead of a 360° jump left.
+    mx = wx(float(lon))
+    mw = float(MERC_W)
+    x0 = float(eye[0])
+    dx = (mx - x0 + mw / 2.0) % mw - mw / 2.0
+    P = np.array([x0 + dx, wy(float(lat)), 0.0], dtype=np.float64)
     v = P - eye
     z = float(np.dot(v, fwd))
     if z <= 1e-8:
@@ -125,14 +131,35 @@ def render_plate(merc, cam, out_hw=None):
     xi = np.floor(np.mod(mx, float(mw))).astype(np.int32)
     yi = np.round(my).astype(np.int32)
     in_map = valid & (yi >= 0) & (yi < mh)
-    # optional northern clip (straight sheet edge). Default: no clip other than
-    # the plane / mercator bounds; callers can set cam.north_clip_lat.
+    # optional northern clip (straight sheet edge). Grid is ONLY used for
+    # the sky / north-of-sheet region (t12), never below Antarctica.
     nclip = getattr(cam, 'north_clip_lat', None)
+    north_grid = np.zeros(valid.shape, dtype=bool)
     if nclip is not None:
+        north_grid = valid & (lat > float(nclip))
         in_map = in_map & (lat <= float(nclip))
+    north_grid = north_grid | (valid & (yi < 0))
+    # invalid rays in the upper third are sky; lower misses stay on ice.
+    yy = (np.arange(hs) + 0.5) * (H / hs)
+    upper = yy[:, None] < (H * 0.42)
+    use_grid = north_grid | ((~valid) & upper)
     xi = np.clip(xi, 0, mw - 1)
     yi_c = np.clip(yi, 0, mh - 1)
     rgb = arr[yi_c, xi]
     grid = _blue_grid(hs, ws)
-    out = np.where(in_map[:, :, None], rgb, grid)
+    # South of the mercator sheet: a flat ice fill, never a smeared last row.
+    south = valid & (yi >= mh) & ~use_grid
+    # Prefer the bright ice pixels in the last rows; fall back to a pale ice.
+    tail = arr[max(0, mh - 40):]
+    lum = (tail[:, :, 0].astype(np.float32) * 0.3
+           + tail[:, :, 1].astype(np.float32) * 0.59
+           + tail[:, :, 2].astype(np.float32) * 0.11)
+    bright = lum > 180
+    ice = (tail[bright].mean(axis=0) if bright.any()
+           else np.array([216, 222, 226], np.float32))
+    out = np.where(in_map[:, :, None], rgb, np.where(use_grid[:, :, None], grid, rgb))
+    if south.any():
+        out = out.astype(np.float32)
+        out[south] = ice
+        out = np.clip(out, 0, 255)
     return Image.fromarray(out.astype(np.uint8), 'RGB')

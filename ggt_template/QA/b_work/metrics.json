@@ -1,45 +1,45 @@
 {
   "network_4.0": {
-    "ssim": 0.5204,
-    "mae": 0.2369,
-    "hist": 0.4805,
-    "floor_ssim": 0.5248,
-    "floor_mae": 0.2353,
-    "delta": -0.0044,
+    "ssim": 0.5026,
+    "mae": 0.2587,
+    "hist": 0.452,
+    "floor_ssim": 0.5059,
+    "floor_mae": 0.2574,
+    "delta": -0.0033,
     "floor_gate": true,
     "gate": false,
     "cam": [
-      -32.0,
-      12.0,
-      260.0
+      -35.444,
+      15.532,
+      170.5
     ],
     "tilt": 0.0,
     "ref": "ggt_6yqQ_corridor_t5.jpg"
   },
   "network_6.8": {
-    "ssim": 0.5133,
-    "mae": 0.2667,
-    "hist": 0.3586,
-    "floor_ssim": 0.5178,
-    "floor_mae": 0.2648,
-    "delta": -0.0045,
+    "ssim": 0.584,
+    "mae": 0.1917,
+    "hist": 0.3848,
+    "floor_ssim": 0.5957,
+    "floor_mae": 0.1853,
+    "delta": -0.0117,
     "floor_gate": true,
     "gate": false,
     "cam": [
-      170.0,
-      -25.0,
-      200.0
+      164.0,
+      -8.0,
+      210.0
     ],
-    "tilt": 50.0,
+    "tilt": 48.0,
     "ref": "ggt_6yqQ_corridor_t12.jpg"
   },
   "timeline_4.0": {
-    "ssim": 0.4737,
-    "mae": 0.2375,
-    "hist": 0.1651,
+    "ssim": 0.4714,
+    "mae": 0.2372,
+    "hist": 0.1843,
     "floor_ssim": 0.4782,
     "floor_mae": 0.2266,
-    "delta": -0.0046,
+    "delta": -0.0068,
     "floor_gate": true,
     "gate": false,
     "cam": [
@@ -51,29 +51,29 @@
     "ref": "ref3_year_t5.5.jpg"
   },
   "timeline_6.8": {
-    "ssim": 0.3992,
-    "mae": 0.2335,
-    "hist": 0.2049,
-    "floor_ssim": 0.3945,
-    "floor_mae": 0.2721,
-    "delta": 0.0048,
+    "ssim": 0.39,
+    "mae": 0.2111,
+    "hist": 0.3242,
+    "floor_ssim": 0.3585,
+    "floor_mae": 0.2638,
+    "delta": 0.0315,
     "floor_gate": true,
     "gate": false,
     "cam": [
-      65.565,
-      29.774,
-      12.05
+      66.5,
+      33.8,
+      20.0
     ],
     "tilt": 0.0,
     "ref": "ref3_year_t8.jpg"
   },
   "boundary_4.0": {
-    "ssim": 0.5601,
-    "mae": 0.2004,
-    "hist": 0.2047,
-    "floor_ssim": 0.6311,
-    "floor_mae": 0.1742,
-    "delta": -0.071,
+    "ssim": 0.5646,
+    "mae": 0.2123,
+    "hist": 0.1608,
+    "floor_ssim": 0.6424,
+    "floor_mae": 0.1779,
+    "delta": -0.0778,
     "floor_gate": false,
     "gate": false,
     "cam": [
@@ -85,12 +85,12 @@
     "ref": "f_0169.jpg"
   },
   "boundary_6.8": {
-    "ssim": 0.5601,
-    "mae": 0.2004,
-    "hist": 0.2047,
-    "floor_ssim": 0.6311,
-    "floor_mae": 0.1742,
-    "delta": -0.071,
+    "ssim": 0.5646,
+    "mae": 0.2124,
+    "hist": 0.1607,
+    "floor_ssim": 0.6424,
+    "floor_mae": 0.1779,
+    "delta": -0.0778,
     "floor_gate": false,
     "gate": false,
     "cam": [
@@ -102,29 +102,29 @@
     "ref": "f_0169.jpg"
   },
   "story_4.0": {
-    "ssim": 0.1035,
-    "mae": 0.2117,
-    "hist": 0.5834,
-    "floor_ssim": 0.1071,
-    "floor_mae": 0.2098,
-    "delta": -0.0036,
+    "ssim": 0.1087,
+    "mae": 0.2209,
+    "hist": 0.5713,
+    "floor_ssim": 0.1117,
+    "floor_mae": 0.2194,
+    "delta": -0.003,
     "floor_gate": true,
     "gate": false,
     "cam": [
-      129.862,
-      32.775,
-      0.016
+      129.863,
+      32.773,
+      0.012
     ],
     "tilt": 0.0,
     "ref": "f_0055.jpg"
   },
   "story_6.8": {
-    "ssim": 0.5802,
-    "mae": 0.2048,
-    "hist": 0.1312,
-    "floor_ssim": 0.6308,
-    "floor_mae": 0.1718,
-    "delta": -0.0505,
+    "ssim": 0.5646,
+    "mae": 0.2124,
+    "hist": 0.1607,
+    "floor_ssim": 0.6424,
+    "floor_mae": 0.1779,
+    "delta": -0.0778,
     "floor_gate": false,
     "gate": false,
     "cam": [

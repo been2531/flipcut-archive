@@ -95,6 +95,8 @@ The spec is at /workspace/research/ggt_refs/GGT_UNIFIED_SPEC.md, section 6.
 - House system (t932u): **one** glyph set (Lucide, ISC), **one** container (white circle disc + red accent ring + soft shadow), template palette only (WHITE / CHAR / RED / ACC), size grid S/M/L = 65/86/108 px.
 - Measured from LAYOUT.md: GGT "white disc + red ring"; ref3 discs 4–6 % W, shadow offset ≈4 / blur ≈6; pop 0.4–0.6 s with overshoot; idle bob/breathe (MOTION.md / LIVING).
 - Credit token (no URL): `Icons: Lucide (ISC)`.
+- Network t12 end badge: large red disc with the white Lucide map-pin glyph from `assets/icons/system/map_pin.png` (ISC). Credit token: `Icons: Lucide (ISC)`.
+
 - Fluent Color assets kept on disk but `icon_quality: retired` — not the house style.
 - Known FAIL: egypt `raw_sun.jpg` (busy non-system prop).
 

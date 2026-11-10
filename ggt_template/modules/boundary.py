@@ -83,11 +83,13 @@ def mute_outside(fr, view, subject_rings, desat=0.90, dim=0.48, alpha=1.0, outli
         _glow_outline(fr, view, subject_rings, alpha=alpha, width=max(4, int(outline)))
 
 
-def fill_rings(fr, view, rings, col, alpha=0.70, outline=4, blend='alpha'):
+def fill_rings(fr, view, rings, col, alpha=0.70, outline=4, blend='alpha',
+               outline_style='white'):
     """Saturated land fill (faction / heatmap region). Clipped to land.
 
-    blend='multiply' keeps satellite terrain visible through the wash
-    (ref4 f_0169 / ref3 1979 USSR).
+    blend='color' keeps terrain luminosity and paints a single crimson
+    (or other) hue, so Japan and the mainland read the same. 'multiply'
+    and 'overlay' are the darker alternatives.
     """
     if not rings or alpha <= 0:
         return
@@ -106,16 +108,41 @@ def fill_rings(fr, view, rings, col, alpha=0.70, outline=4, blend='alpha'):
         ov = Image.fromarray(arr, 'RGBA')
     except Exception:
         pass
-    if str(blend) == 'multiply':
+    mode = str(blend or 'alpha')
+    if mode in ('multiply', 'overlay', 'color'):
         base = np.asarray(fr).astype(np.float32)
         over = np.asarray(ov).astype(np.float32)
-        # alpha is already in the overlay; do not multiply it on again.
         a = over[:, :, 3:4] / 255.0
-        # Keep a red floor so the wash stays crimson, not muddy brown.
         tint = over[:, :, :3]
-        mul = base[:, :, :3] * (tint / 255.0)
-        mixed = mul * 0.55 + tint * 0.45
-        rgb = base[:, :, :3] * (1.0 - a) + mixed * a
+        src = base[:, :, :3]
+        if mode == 'color':
+            # Hue/sat from the fill, luminosity from the terrain, then shift
+            # the mean toward the target so Japan and the mainland match.
+            yb = src[:, :, 0] * 0.30 + src[:, :, 1] * 0.59 + src[:, :, 2] * 0.11
+            yt = tint[:, :, 0] * 0.30 + tint[:, :, 1] * 0.59 + tint[:, :, 2] * 0.11
+            yt = np.maximum(yt, 1.0)
+            colored = tint * (yb / yt)[:, :, None]
+            y_c = (colored[:, :, 0] * 0.30 + colored[:, :, 1] * 0.59
+                   + colored[:, :, 2] * 0.11)
+            mask = (a[:, :, 0] > 0.05)
+            if mask.any():
+                y_mean = float(yb[mask].mean())
+                y_new = yt + (yb - y_mean) * 0.55
+                y_new = np.maximum(y_new, yt * 0.58)
+                scale = (np.maximum(y_new, 1.0) / np.maximum(y_c, 1.0))[:, :, None]
+                mixed = np.clip(colored * scale, 0, 255)
+            else:
+                mixed = colored
+        elif mode == 'overlay':
+            unit = src / 255.0
+            tn = tint / 255.0
+            ovl = np.where(unit < 0.5, 2.0 * unit * tn,
+                           1.0 - 2.0 * (1.0 - unit) * (1.0 - tn))
+            mixed = np.clip(ovl * 255.0 * 0.55 + tint * 0.45, 0, 255)
+        else:
+            mul = src * (tint / 255.0)
+            mixed = mul * 0.40 + tint * 0.60
+        rgb = src * (1.0 - a) + mixed * a
         base[:, :, :3] = rgb
         if base.shape[2] == 4:
             fr.paste(Image.fromarray(np.clip(base, 0, 255).astype(np.uint8), 'RGBA'))
@@ -124,39 +151,51 @@ def fill_rings(fr, view, rings, col, alpha=0.70, outline=4, blend='alpha'):
     else:
         fr.alpha_composite(ov)
     if outline:
-        _glow_outline(fr, view, rings, alpha=1.0, width=max(4, int(outline)))
+        _glow_outline(fr, view, rings, alpha=1.0, width=max(4, int(outline)),
+                      style=str(outline_style or 'white'))
 
 
-def _glow_outline(fr, view, rings, alpha=1.0, width=4):
-    """White coast outline with a soft outer glow (ref4 mute_4.0 / f_0025)."""
+def _glow_outline(fr, view, rings, alpha=1.0, width=4, style='white'):
+    """Coast outline: white glow (ref4 fill) or a dark country rim (ref3 Afghan)."""
     rim = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(rim)
     from .style import is_copy
-    inner = (255, 255, 255) if is_copy() else OUTLINE_WHITE
+    dark = str(style or 'white') == 'dark'
+    if dark:
+        inner = (24, 10, 12)
+    else:
+        inner = (255, 255, 255) if is_copy() else OUTLINE_WHITE
     w = max(3, min(22, int(width)))
-    if is_copy():
+    if is_copy() and not dark:
         w = max(w, 14)
+    if dark:
+        w = max(3, min(8, w))
     for ring in rings:
         pts = project_ring(view, ring)
         if len(pts) < 2:
             continue
         closed = pts + [pts[0]]
-        d.line(closed, fill=inner + (int(70 * alpha),), width=w + 16, joint='curve')
-        d.line(closed, fill=inner + (int(160 * alpha),), width=w + 8, joint='curve')
-        d.line(closed, fill=inner + (int(240 * alpha),), width=max(5, w // 2), joint='curve')
-    if is_copy():
+        if dark:
+            d.line(closed, fill=inner + (int(220 * alpha),), width=w + 2, joint='curve')
+            d.line(closed, fill=inner + (int(255 * alpha),), width=max(3, w), joint='curve')
+        else:
+            d.line(closed, fill=inner + (int(70 * alpha),), width=w + 16, joint='curve')
+            d.line(closed, fill=inner + (int(160 * alpha),), width=w + 8, joint='curve')
+            d.line(closed, fill=inner + (int(240 * alpha),), width=max(5, w // 2), joint='curve')
+    if is_copy() and not dark:
         rim = rim.filter(ImageFilter.GaussianBlur(radius=1.6))
     fr.alpha_composite(rim)
 
 
 def FactionTint(rings, a, b, faction='japan', alpha=0.70, host=None, txt='tint',
                 border_pins=True, blend='alpha', col=None, outline=4,
-                pin_ll=None, marker_d=50):
+                pin_ll=None, marker_d=50, outline_style='white'):
     col = col or FACTION.get(faction, FACTION['japan'])
     e = dict(kind=KIND, style='tint', rings=[list(r) for r in rings], a=a, b=b,
              faction=faction, col=col, alpha=float(alpha), txt=txt, layer='under',
              border_pins=bool(border_pins), marker_d=int(marker_d),
-             blend=str(blend), outline=int(outline))
+             blend=str(blend), outline=int(outline),
+             outline_style=str(outline_style or 'white'))
     if pin_ll:
         e['pin_ll'] = [tuple(p) for p in pin_ll]
     return _emit(e, host)
@@ -506,7 +545,8 @@ def draw(fr, view, e, t):
         fill_rings(fr, view, rings, e.get('col') or FACTION['japan'],
                    alpha=float(e.get('alpha') or 0.70) * al,
                    outline=int(e.get('outline') or 4),
-                   blend=e.get('blend') or 'alpha')
+                   blend=e.get('blend') or 'alpha',
+                   outline_style=e.get('outline_style') or 'white')
         if e.get('pin_ll') or e.get('border_pins', True):
             from .core import paste as _paste
             md = int(e.get('marker_d') or 50)
