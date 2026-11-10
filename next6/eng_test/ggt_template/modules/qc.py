@@ -423,8 +423,8 @@ def check_harvest_extras(elements):
                 findings.append(f"MEDALLION_SIZE '{e.get('name')}' d={d:.0f} not 0.22–0.32 W")
         if e.get('kind') == KIND_RINGS:
             outer = float(e.get('outer_px') or 0)
-            if outer and not (240 <= outer <= 420):
-                findings.append(f"TARGET_RINGS outer_px={outer:.0f} outside 240–420")
+            if outer and not (240 <= outer <= 480):
+                findings.append(f"TARGET_RINGS outer_px={outer:.0f} outside 240–480")
             stroke = int(e.get('stroke') or 0)
             if stroke and stroke < 6:
                 findings.append(f"TARGET_RINGS stroke={stroke} < 6 (ref4 gold rings ~8px)")

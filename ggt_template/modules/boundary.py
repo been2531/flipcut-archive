@@ -78,14 +78,7 @@ def mute_outside(fr, view, subject_rings, desat=0.90, dim=0.48, alpha=1.0, outli
     out = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), 'RGBA')
     fr.paste(out)
     if outline:
-        rim = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-        d = ImageDraw.Draw(rim)
-        for ring in subject_rings:
-            pts = project_ring(view, ring)
-            if len(pts) >= 2:
-                d.line(pts + [pts[0]], fill=OUTLINE_WHITE + (int(230 * alpha),),
-                       width=max(3, min(5, int(outline))), joint='curve')
-        fr.alpha_composite(rim)
+        _glow_outline(fr, view, subject_rings, alpha=alpha, width=max(4, int(outline)))
 
 
 def fill_rings(fr, view, rings, col, alpha=0.70, outline=4):
@@ -94,7 +87,7 @@ def fill_rings(fr, view, rings, col, alpha=0.70, outline=4):
         return
     ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)
-    rgba = (int(col[0]), int(col[1]), int(col[2]), int(255 * min(0.85, max(0.55, alpha))))
+    rgba = (int(col[0]), int(col[1]), int(col[2]), int(255 * min(0.85, max(0.15, alpha))))
     for ring in rings:
         pts = project_ring(view, ring)
         if len(pts) >= 3:
@@ -109,21 +102,32 @@ def fill_rings(fr, view, rings, col, alpha=0.70, outline=4):
         pass
     fr.alpha_composite(ov)
     if outline:
-        rim = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-        rd = ImageDraw.Draw(rim)
-        for ring in rings:
-            pts = project_ring(view, ring)
-            if len(pts) >= 2:
-                rd.line(pts + [pts[0]], fill=OUTLINE_WHITE + (230,),
-                        width=max(3, min(5, int(outline))), joint='curve')
-        fr.alpha_composite(rim)
+        _glow_outline(fr, view, rings, alpha=1.0, width=max(4, int(outline)))
 
 
-def FactionTint(rings, a, b, faction='japan', alpha=0.70, host=None, txt='tint'):
+def _glow_outline(fr, view, rings, alpha=1.0, width=4):
+    """White coast outline with a soft outer glow (ref4 mute_4.0 / f_0025)."""
+    rim = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(rim)
+    w = max(3, min(6, int(width)))
+    from .style import is_copy
+    inner = (255, 255, 255) if is_copy() else OUTLINE_WHITE
+    for ring in rings:
+        pts = project_ring(view, ring)
+        if len(pts) < 2:
+            continue
+        closed = pts + [pts[0]]
+        d.line(closed, fill=inner + (int(80 * alpha),), width=w + 8, joint='curve')
+        d.line(closed, fill=inner + (int(240 * alpha),), width=w, joint='curve')
+    fr.alpha_composite(rim)
+
+
+def FactionTint(rings, a, b, faction='japan', alpha=0.70, host=None, txt='tint',
+                border_pins=True):
     col = FACTION.get(faction, FACTION['japan'])
     e = dict(kind=KIND, style='tint', rings=[list(r) for r in rings], a=a, b=b,
              faction=faction, col=col, alpha=float(alpha), txt=txt, layer='under',
-             border_pins=True, marker_d=50)
+             border_pins=bool(border_pins), marker_d=50)
     return _emit(e, host)
 
 

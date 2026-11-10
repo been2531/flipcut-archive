@@ -29,6 +29,10 @@ TOTAL = 10.0
 OUT = HERE / 'samples'
 SHEET = HERE / 'MODULES_sheet.jpg'
 
+def _clip_name(base):
+    from modules.style import current as style_now
+    return f'{base}_{style_now()}'
+
 
 def _title(fr, text, y=1860):
     lab = text_sprite(text, 28, WHITE, stroke=5)
@@ -63,12 +67,12 @@ def render_clip(name, keys, holds, elements, total=TOTAL, fps=FPS, title=''):
             if fn:
                 fn(fr, cam, e, t)
         labmod.flush(fr)
-        if title:
-            _title(fr, title)
-        proc.stdin.write(np.asarray(fr.convert('RGB')).tobytes())
         for w in want:
             if abs(t-w) < 0.5/fps and w not in shots:
                 shots[w] = fr.convert('RGB')
+        if title:
+            _title(fr, title)
+        proc.stdin.write(np.asarray(fr.convert('RGB')).tobytes())
     proc.stdin.close()
     rc = proc.wait()
     if rc != 0:
@@ -89,7 +93,7 @@ def demo_network():
     ], TOTAL)
     el = []
     network_from_data(0.15, TOTAL, cut_id='alexandria', cut_t=6.6, host=el)
-    return render_clip('sample_network', keys, holds, el, title='NETWORK  ·  landing-city corridors')
+    return render_clip(_clip_name('sample_network'), keys, holds, el, title='NETWORK  ·  landing-city corridors')
 
 
 def demo_flow():
@@ -102,19 +106,22 @@ def demo_flow():
     # 2024 EIA volumes: Suez 4.8 vs Cape 9.3, Hormuz 20.7
     flow_from_data(0.2, TOTAL, year=2024, highlight='hormuz',
                    route_ids=['gulf_to_suez','gulf_to_cape'], host=el)
-    return render_clip('sample_flow', keys, holds, el, title='FLOW  ·  EIA 2024 million b/d')
+    return render_clip(_clip_name('sample_flow'), keys, holds, el, title='FLOW  ·  EIA 2024 million b/d')
 
 
 def demo_heatmap():
+    from modules import extras, timeline as tlmod
     keys, holds = plan_glides([
-        (1.0, 31.2, 27.5, 22),
-        (6.5, 31.2, 29.6, 12),
+        (1.0, 31.0, 26.5, 22),
+        (4.6, 31.0, 26.5, 22),
+        (6.3, 31.24, 30.04, 10),
     ], TOTAL)
     el = []
     heatmap_from_ne_egypt(0.15, TOTAL, host=el)
-    from modules import extras
-    extras.ExplosionGlow(31.24, 30.04, a=1.8, b=TOTAL, r=180, host=el)
-    return render_clip('sample_heatmap', keys, holds, el, title='HEATMAP  ·  Natural Earth POP_MAX')
+    extras.TargetRings(31.24, 30.04, a=6.40, b=TOTAL, n=3, outer_px=450, stroke=8, host=el)
+    tlmod.Timeline([{'t': 6.50, 'year': '1945-08-09', 'lon': 31.24, 'lat': 30.04, 'outer_px': 450}],
+                   a=6.50, b=TOTAL, host=el)
+    return render_clip(_clip_name('sample_heatmap'), keys, holds, el, title='HEATMAP  ·  Natural Earth POP_MAX')
 
 
 def demo_timeline():
@@ -129,7 +136,7 @@ def demo_timeline():
                      a=5.50, b=TOTAL, xy=(90, 430), host=el)
     print('story plan', json.dumps(plan['report'], default=str), 'errors', plan['errors'],
           'kinds', [e.get('kind') for e in el])
-    return render_clip('sample_timeline', keys, holds, el, title='TIMELINE + STORY  ·  2023→2024 EIA')
+    return render_clip(_clip_name('sample_timeline'), keys, holds, el, title='TIMELINE + STORY  ·  2023→2024 EIA')
 
 
 
@@ -149,34 +156,34 @@ def demo_boundary():
     from modules import extras
     extras.HatchZone(rings, 5.6, TOTAL, spacing=22, width=4, host=el)
     extras.ShapeDrop(rings, 2.0, TOTAL, dx=200, dy=-280, host=el)
-    return render_clip('sample_boundary', keys, holds, el, title='BOUNDARY  ·  mute + faction + steamroll')
+    return render_clip(_clip_name('sample_boundary'), keys, holds, el, title='BOUNDARY  ·  mute + faction + steamroll')
 
 
 def demo_label():
+    """Sequenced like ref4: rings+gold date+one white word, THEN two large medallions."""
+    from modules import extras, timeline as tlmod, boundary
+    from modules.style import is_copy
     keys, holds = plan_glides([
-        (1.2, 31.25, 30.05, 14),
+        (1.2, 31.25, 30.05, 11),
+        (5.0, 31.25, 30.05, 11),
+        (6.4, 31.2, 27.2, 22),
     ], TOTAL)
     el = []
-    from modules import extras, heatmap as heatmod, timeline as tlmod, boundary
-    rings = boundary.nile_subject_rings()
-    boundary.MuteOutside(rings, 0.35, TOTAL, host=el)
-    boundary.FactionTint(rings, 0.50, TOTAL, faction='amber', alpha=0.70, host=el)
-    extras.TargetRings(31.25, 30.05, a=1.35, b=TOTAL, n=3, outer_px=360, stroke=8, host=el)
-    extras.FlagPin(31.25, 30.05, a=1.50, b=TOTAL, faction='japan', h=50, host=el)
-    extras.CurvedArrow((32.35, 31.05), (31.45, 30.18), a=1.80, b=TOTAL, host=el)
-    tlmod.Timeline([{'t': 1.70, 'year': '1945-08-09', 'lon': 31.25, 'lat': 30.05}],
-                   a=1.70, b=TOTAL, host=el)
-    extras.Stamp(a=2.20, b=TOTAL, lon=31.05, lat=29.7, d=180, host=el)
-    extras.CountGrid(2.40, TOTAL, n=24, cell=48, origin=(80, 1180), host=el)
-    extras.KineticTrail('History is never what they taught you',
-                        a=3.4, b=TOTAL, anchor=(W/2, 1180), fs=40, host=el)
-    extras.Medallion('Hirohito', faction='japan', a=2.00, b=TOTAL,
-                     x=W*0.28, y=H*0.34, host=el)
-    extras.Medallion('Truman', faction='usa', a=2.00, b=TOTAL,
-                     x=W*0.72, y=H*0.34, host=el)
-    extras.RoadSign(a=4.80, b=TOTAL, top='GOOD CHOICE', bottom='BAD CHOICE',
-                    w=280, x=W*0.78, y=980, host=el)
-    return render_clip('sample_label', keys, holds, el, title='LABEL  ·  date + stamp + kinetic + pair')
+    extras.TargetRings(31.25, 30.05, a=1.35, b=5.15, n=3, outer_px=450, stroke=8, host=el)
+    tlmod.Timeline([{'t': 1.70, 'year': '1945-08-09', 'lon': 31.25, 'lat': 30.05, 'outer_px': 450}],
+                   a=1.70, b=5.15, host=el)
+    word = '9th,' if is_copy() else 'Cairo'
+    extras.KineticTrail(word, a=2.10, b=5.15, anchor=(W / 2, 1240), fs=76, col=WHITE, host=el)
+    rings = boundary.country_rings('Egypt')
+    boundary.MuteOutside(rings, 5.50, TOTAL, host=el)
+    boundary.FactionTint(rings, 5.55, TOTAL, faction='japan', alpha=0.55, host=el,
+                         border_pins=False)
+    md = 0.28 * W
+    extras.Medallion('Hirohito', faction='japan', a=5.70, b=TOTAL,
+                     x=W * 0.28, y=H * 0.40, d=md, host=el)
+    extras.Medallion('Truman', faction='usa', a=5.70, b=TOTAL,
+                     x=W * 0.72, y=H * 0.40, d=md, host=el)
+    return render_clip(_clip_name('sample_label'), keys, holds, el, title='LABEL  ·  date then pair')
 
 
 def demo_camera():
@@ -185,15 +192,15 @@ def demo_camera():
         {'t': 6.8, 'lon': 31.25, 'lat': 30.05, 'hd': 9, 'dive_through': True},
     ], TOTAL)
     el = []
-    from modules import extras, boundary, heatmap as heatmod
-    rings = boundary.nile_subject_rings()
+    from modules import extras, boundary
+    rings = boundary.country_rings('Egypt')
     boundary.MuteOutside(rings, 0.35, TOTAL, host=el)
     boundary.FactionTint(rings, 0.55, TOTAL, faction='japan', alpha=0.74, host=el)
-    extras.TargetRings(31.25, 30.05, a=7.05, b=TOTAL, n=3, outer_px=360, stroke=8, host=el)
+    extras.TargetRings(31.25, 30.05, a=7.05, b=TOTAL, n=3, outer_px=450, stroke=8, host=el)
     from modules import timeline as tlmod
-    tlmod.Timeline([{'t': 7.25, 'year': '1945-08-09', 'lon': 31.25, 'lat': 30.05}],
+    tlmod.Timeline([{'t': 7.25, 'year': '1945-08-09', 'lon': 31.25, 'lat': 30.05, 'outer_px': 450}],
                    a=7.25, b=TOTAL, host=el)
-    return render_clip('sample_camera', keys, holds, el, title='CAMERA  ·  tilt roll + dive-through')
+    return render_clip(_clip_name('sample_camera'), keys, holds, el, title='CAMERA  ·  tilt roll + dive-through')
 
 
 def contact_sheet(all_shots):
@@ -239,7 +246,7 @@ QA = HERE / 'QA'
 # (ref4 timestamps: f_0025 mute t≈4s, f_0055 rings+gold date t≈9s,
 #  f_0121 medallions t≈20s, f_0169 crimson fill + rising-sun pins t≈28s)
 VS_PAIRS = {
-    'network':  [(4.0, 'f_0169.jpg'), (6.8, 'f_0169.jpg')],
+    'network':  [(4.0, 'ggt_6yqQ_corridor_t5.jpg'), (6.8, 'ggt_6yqQ_corridor_t12.jpg')],
     'flow':     [(4.0, 'f_0169.jpg'), (6.8, 'f_0169.jpg')],
     'heatmap':  [(4.0, 'f_0025.jpg'), (6.8, 'f_0055.jpg')],
     'timeline': [(4.0, 'f_0055.jpg'), (6.8, 'f_0169.jpg')],
@@ -248,24 +255,39 @@ VS_PAIRS = {
     'camera':   [(4.0, 'f_0025.jpg'), (9.2, 'f_0055.jpg')],
 }
 
+REF_FULL = {
+    'f_0025.jpg': Path('/tmp/ref4_full/mute_4.0.jpg'),
+    'f_0055.jpg': Path('/tmp/ref4_full/rings_9.0.jpg'),
+    'f_0121.jpg': Path('/tmp/ref4_full/meds_20.0.jpg'),
+    'f_0169.jpg': Path('/tmp/ref4_full/fill_28.0.jpg'),
+}
 
-def vs_ref_sheets(all_shots):
-    """Side-by-side factory frame | ref4 frame for visual scoring."""
+
+def _load_ref_frame(refn):
+    """Load a reference frame, preferring full-res (same 1080x1920 scale as factory)."""
+    candidates = [Path(refn), QA / 'refs' / refn, REF_FULL.get(refn), REF4 / refn]
+    for c in candidates:
+        if c and Path(c).is_file():
+            return Image.open(c).convert('RGB')
+    return None
+
+
+def vs_ref_sheets(all_shots, style='ours'):
+    """Side-by-side factory frame | matching ref frame at the same display scale."""
     QA.mkdir(exist_ok=True)
     paths = {}
     tw, th = 360, 640
     pad, top = 16, 70
     for key, pairs in VS_PAIRS.items():
-        shots = all_shots.get(f'sample_{key}') or {}
+        shots = all_shots.get(f'sample_{key}') or all_shots.get(f'sample_{key}_{style}') or {}
         sheet = Image.new('RGBA', (pad + 4*(tw+pad), top + (th+pad) + 20), (12,14,18,255))
-        title = text_sprite(f'{key.upper()}  ·  factory vs ref4', 32, WHITE, stroke=4)
+        title = text_sprite(f'{key.upper()}  ·  {style} vs ref', 32, WHITE, stroke=4)
         paste(sheet, title, sheet.width/2, 28, 1, 1)
         captions = []
         col = 0
         for t, refn in pairs:
             ours = shots.get(t)
-            refp = REF4 / refn
-            ref = Image.open(refp).convert('RGB') if refp.is_file() else None
+            ref = _load_ref_frame(refn)
             for im, cap in ((ours, f'factory t={t:.1f}s'), (ref, f'ref4 {refn}')):
                 x = pad + col*(tw+pad)
                 y = top
@@ -275,28 +297,37 @@ def vs_ref_sheets(all_shots):
                 paste(sheet, lab, x + tw/2, y + th + 14, 1, 1)
                 col += 1
         out = sheet.convert('RGB')
-        dest = QA / f'{key}_vs_ref.jpg'
+        dest = QA / f'{key}_{style}_vs_ref.jpg'
         out.save(dest, quality=92)
         print('wrote', dest, out.size)
         paths[key] = dest
+        if style == 'ours':
+            out.save(QA / f'{key}_vs_ref.jpg', quality=92)
     return paths
 
 
 def main():
-    shots = {}
-    for fn, key in (
-        (demo_network, 'sample_network'),
-        (demo_flow, 'sample_flow'),
-        (demo_heatmap, 'sample_heatmap'),
-        (demo_timeline, 'sample_timeline'),
-        (demo_boundary, 'sample_boundary'),
-        (demo_label, 'sample_label'),
-        (demo_camera, 'sample_camera'),
-    ):
-        _mp4, sh = fn()
-        shots[key] = sh
-    contact_sheet(shots)
-    vs_ref_sheets(shots)
+    all_for_contact = {}
+    for style in ('copy', 'ours'):
+        os.environ['GGT_STYLE'] = style
+        print('STYLE', style, flush=True)
+        shots = {}
+        for fn, key in (
+            (demo_network, 'sample_network'),
+            (demo_flow, 'sample_flow'),
+            (demo_heatmap, 'sample_heatmap'),
+            (demo_timeline, 'sample_timeline'),
+            (demo_boundary, 'sample_boundary'),
+            (demo_label, 'sample_label'),
+            (demo_camera, 'sample_camera'),
+        ):
+            _mp4, sh = fn()
+            shots[key] = sh
+            shots[f'{key}_{style}'] = sh
+        vs_ref_sheets(shots, style=style)
+        if style == 'ours':
+            all_for_contact = shots
+    contact_sheet(all_for_contact)
 
 
 if __name__ == '__main__':

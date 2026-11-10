@@ -38,23 +38,32 @@ def Heatmap(points=None, grid=None, a=0, b=10, value_key='value',
     return _emit(e, host)
 
 def from_ne_egypt(a, b, labels=None, host=None):
+    from .style import is_copy
     data = load_json('heatmap_points.json')
     pts = [{'lon':p['lon'], 'lat':p['lat'], 'value':p['pop_max'], 'name':p['name']}
            for p in data['egypt'] if p.get('pop_max',0) > 0]
-    labels = labels or ['Cairo']
+    labels = labels or ['Cairo', 'Alexandria']
     e = Heatmap(pts, a=a, b=b, labels=labels, host=host)
-    e['region_fill'] = True
-    e['rings'] = boundary.nile_subject_rings()
+    # Stage A: outline-only country (ref4 mute_4.0 does not fill Japan red).
+    # Stage B: light house crimson on the real Egypt admin-0 polygon.
+    e['rings'] = boundary.country_rings('Egypt')
     e['mute'] = True
-    e['fill_col'] = (163, 0, 2)   # #A30002 sampled from ref4 fill
-    e['fill_alpha'] = 0.72
-    # Cairo for rings + post-land label
-    cairo = next((p for p in pts if str(p.get('name','')).lower() == 'cairo'), pts[0] if pts else None)
+    e['region_fill'] = not is_copy()
+    e['fill_col'] = (163, 0, 2)
+    e['fill_alpha'] = 0.32
+    named = {str(p.get('name','')).lower(): p for p in pts}
+    cairo = named.get('cairo') or (pts[0] if pts else None)
+    alex = named.get('alexandria')
+    blasts = []
     if cairo:
         e['hero'] = {'lon': cairo['lon'], 'lat': cairo['lat'], 'name': cairo.get('name','Cairo'),
                      'value': cairo.get('value')}
-        extras.TargetRings(cairo['lon'], cairo['lat'], a=a + 1.15, b=b,
-                           n=3, outer_px=360, stroke=8, host=host)
+        blasts.append(e['hero'])
+    if alex:
+        blasts.append({'lon': alex['lon'], 'lat': alex['lat'], 'name': alex.get('name','Alexandria'),
+                       'value': alex.get('value')})
+    e['blasts'] = blasts
+    # TargetRings are staged by the demo AFTER the dive (f_0055 moment), not on the fire beat.
     return e
 
 def from_grid(grid, a, b, labels=None):
@@ -100,28 +109,48 @@ def draw(fr, view, e, t):
     if e.get('region_fill') and rings:
         col = e.get('fill_col') or (163, 0, 2)
         boundary.fill_rings(fr, view, rings, col,
-                            alpha=float(e.get('fill_alpha') or 0.72) * al, outline=4)
-        # fire-orange bloom at the hero city (ref4 f_0025 #E27B2B)
-        hero = e.get('hero')
-        if hero:
-            hx, hy = view(hero['lon'], hero['lat'])
-            bloom = soft_disc(70, (226, 123, 43), (255, 140, 40), ring_w=0)
-            paste(fr, bloom, hx, hy, al * 0.55, 1.0)
-    else:
+                            alpha=float(e.get('fill_alpha') or 0.32) * al, outline=5)
+    elif rings and e.get('mute'):
+        # copy stage: country reads from the glowing white outline alone (ref4 f_0025)
+        boundary._glow_outline(fr, view, rings, alpha=al, width=5)
+
+    # Photographic blast (layered bloom + smoke + embers). Measured mute_4.0 cores ~98-100 px.
+    # Draw the hero last so a neighbour's smoke veil cannot wash out its core.
+    blasts = list(e.get('blasts') or [])
+    if e.get('hero') and not blasts:
+        blasts = [e['hero']]
+    hero = e.get('hero') or {}
+    def _is_hero(c):
+        return (abs(float(c.get('lon', 0)) - float(hero.get('lon') or 0)) < 1e-6
+                and abs(float(c.get('lat', 0)) - float(hero.get('lat') or 0)) < 1e-6) if hero else False
+    ordered = [c for c in blasts if not _is_hero(c)] + [c for c in blasts if _is_hero(c)]
+    for i, city in enumerate(ordered):
+        extras.draw_explosion(fr, view, dict(
+            kind=extras.KIND_EXPLOSION, lon=city['lon'], lat=city['lat'],
+            a=e['a'] + 0.35, b=e['b'], r=150, txt='blast'), t)
+
+    if not rings and not e.get('mute') and not e.get('region_fill'):
         _draw_points(fr, view, e, t, al)
 
-    hero = e.get('hero')
+    from .style import is_copy
     want = {s.lower() for s in (e.get('labels') or [])}
-    label_at = float(e.get('label_at') or (e['a'] + 1.50))  # rings + 0.35 s
-    if t >= label_at and hero and (not want or str(hero.get('name','')).lower() in want
-                                   or 'cairo' in want):
-        x, y = view(hero['lon'], hero['lat'])
-        if 80 <= x <= W - 80 and 220 <= y <= 1480:
-            val = int(hero.get('value') or 0)
-            nm = hero.get('name') or 'Cairo'
-            tag = f"{nm}  {val/1_000_000:.1f}M" if val >= 1_000_000 else nm
-            labels.propose(tag, x, y + 36, col=WHITE, size=36, stroke=6,
-                           kind='city', priority=900, ax=x, ay=y, figure=val >= 1_000_000)
+    label_at = float(e.get('label_at') or (e['a'] + 0.80))
+    for i, city in enumerate(blasts):
+        nm = city.get('name') or ''
+        if want and nm.lower() not in want:
+            continue
+        if t < label_at:
+            continue
+        x, y = view(city['lon'], city['lat'])
+        if not (80 <= x <= W - 80 and 220 <= y <= 1480):
+            continue
+        val = int(city.get('value') or 0)
+        if is_copy() or i > 0 or val < 1_000_000:
+            tag, fig = nm, False
+        else:
+            tag, fig = f"{nm}  {val/1_000_000:.1f}M", True
+        labels.propose(tag, x, y + 52, col=WHITE, size=40, stroke=6,
+                       kind='city', priority=900 - i, ax=x, ay=y, figure=fig)
 
 
 def _draw_points(fr, view, e, t, al):

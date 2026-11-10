@@ -129,13 +129,22 @@ def draw(fr, view, e, t):
                 if sl >= 14:
                     (live_ns if ns else live_ew).append(Q)
 
-    glow_lines(fr, live_ew, CYAN, 12, blur=7, extra=18, alpha=int(140 * al))
-    glow_lines(fr, live_ns, AMBER, 12, blur=7, extra=18, alpha=int(140 * al))
-    d = ImageDraw.Draw(fr, 'RGBA')
-    for Q in live_ew:
-        thick_line(d, Q, CYAN + (int(230 * al),), 12, outline=True)
-    for Q in live_ns:
-        thick_line(d, Q, AMBER + (int(230 * al),), 12, outline=True)
+    from .style import is_copy
+    if is_copy():
+        # Stage A: single yellow corridor colour (GGT 6yqQ2N7Yy1Q t=5/12)
+        YEL = (255, 224, 17)
+        glow_lines(fr, live_ew + live_ns, YEL, 12, blur=7, extra=18, alpha=int(140 * al))
+        d = ImageDraw.Draw(fr, 'RGBA')
+        for Q in live_ew + live_ns:
+            thick_line(d, Q, YEL + (int(230 * al),), 12, outline=True)
+    else:
+        glow_lines(fr, live_ew, CYAN, 12, blur=7, extra=18, alpha=int(140 * al))
+        glow_lines(fr, live_ns, AMBER, 12, blur=7, extra=18, alpha=int(140 * al))
+        d = ImageDraw.Draw(fr, 'RGBA')
+        for Q in live_ew:
+            thick_line(d, Q, CYAN + (int(230 * al),), 12, outline=True)
+        for Q in live_ns:
+            thick_line(d, Q, AMBER + (int(230 * al),), 12, outline=True)
     for Q, vis in dead_segs:
         col = (int(CYAN[0] + (RED[0] - CYAN[0]) * cut_u),
                int(CYAN[1] + (RED[1] - CYAN[1]) * cut_u),

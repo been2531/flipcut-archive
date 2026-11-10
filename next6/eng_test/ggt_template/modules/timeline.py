@@ -113,10 +113,15 @@ def _is_full_date(val):
     return len(s) >= 10 and s[4] == '-' and s[7] == '-'
 
 
+DATE_GOLD_COPY = (211, 203, 51)  # measured mean of gold date pixels on rings_9.0
+
+
 def _gold_title(text):
-    """Ref4 f_0055 gold date beside the rings — no red pill."""
-    fs = 56
-    return text_sprite(text, size=fs, col=RING_GOLD, stroke=8)
+    """Ref4 f_0055: big gold date (measured body ~40-50 px / full bbox h=121, w~510)."""
+    from .style import is_copy
+    fs = 80
+    col = DATE_GOLD_COPY if is_copy() else RING_GOLD
+    return text_sprite(text, size=fs, col=col, stroke=8)
 
 
 def draw(fr, view, e, t):
@@ -161,9 +166,14 @@ def draw(fr, view, e, t):
         grow = ease(min(1.0, max(0.0, (t - float(key.get('t') or e['a'])) / 0.55)))
         txt = format_date(year)
         spr = _gold_title(txt)
-        x, y = _pos(key, spr)
-        # sit ABOVE the geo point (beside rings), not on the subject
-        y = y - spr.height / 2 - 24
+        # Centre the date over the rings (f_0055: date cy=680, rings cy=964, outer~450).
+        if key.get('lon') is not None and key.get('lat') is not None:
+            gx, gy = view(key['lon'], key['lat'])
+            outer = float(key.get('outer_px') or 450)
+            x = gx
+            y = gy - outer / 2.0 - spr.height / 2.0 - 16
+        else:
+            x, y = _pos(key, spr)
         x, y = _clamp(spr, x, y)
         paste(fr, spr, x, y, al, 0.86 + 0.14 * grow)
     elif roll > 0.02:

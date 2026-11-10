@@ -5,6 +5,7 @@ Also ports RoadSign / ExplosionGlow / FlagPin / hatch / shape-drop / inset / sta
 """
 from __future__ import annotations
 import math
+import numpy as np
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageOps, ImageChops, ImageEnhance
 from .core import (W, H, WHITE, INK, RED, GOLD, AMBER, env, ease, ease_out, paste,
@@ -58,7 +59,7 @@ def _emit(e, host):
 # sampled from ref4 t=9s rings / date: mean gold #CAA736 = (202, 167, 54)
 RING_GOLD = (202, 167, 54)
 
-def TargetRings(lon, lat, a, b, n=3, outer_px=360, stroke=8, col=None,
+def TargetRings(lon, lat, a, b, n=3, outer_px=450, stroke=8, col=None,
                 spin_deg_s=20, expand=(20, 160), host=None, txt='rings'):
     e = dict(kind=KIND_RINGS, lon=float(lon), lat=float(lat), a=a, b=b,
              n=int(n), outer_px=int(outer_px), stroke=int(stroke),
@@ -77,7 +78,7 @@ def draw_rings(fr, view, e, t):
     n = max(2, int(e.get('n') or 3))
     outer = float(e.get('outer_px') or 360)
     # measured outer width ~360–420 px on the 1080 frame (f_0055)
-    outer = max(240.0, min(420.0, outer))
+    outer = max(240.0, min(480.0, outer))
     stroke = max(6, min(10, int(e.get('stroke') or 8)))
     col = e.get('col') or RING_GOLD
     exp0, exp1 = e.get('expand') or (20, 160)
@@ -234,9 +235,11 @@ def _octagon_pts(cx, cy, r):
             for i in range(8)]
 
 
-def _medallion_sprite(name, faction='japan', d=270, shape='octagon'):
-    """Copy of anim.faction_medallion_sprite: angular octagon, thin grey border,
-    faction fill, greyscale portrait crop, gold name pill on the lower rim."""
+def _medallion_sprite(name, faction='japan', d=270, shape='octagon', style=None):
+    """Octagon medallion. style='copy' uses a thicker faction-colored rim (ref4 t=20s);
+    style='ours' uses a thin neutral grey border (house)."""
+    from .style import current as _style
+    style = style or _style()
     import math
     col = _FACTION_COL.get(faction, (161, 3, 18))
     src = _portrait_path(name)
@@ -279,9 +282,14 @@ def _medallion_sprite(name, faction='japan', d=270, shape='octagon'):
         pl.putalpha(ImageChops.multiply(pl.getchannel('A'), m))
     ring = Image.new('RGBA', (D, D), (0, 0, 0, 0))
     rd = ImageDraw.Draw(ring)
-    grey = (145, 150, 158, 255)
-    lip = (50, 52, 58, 210)
-    tw = max(3, D // 60)
+    if style == 'copy':
+        grey = col + (255,)
+        lip = (20, 20, 22, 210)
+        tw = max(10, D // 20)
+    else:
+        grey = (145, 150, 158, 255)
+        lip = (50, 52, 58, 210)
+        tw = max(3, D // 60)
     if shape == 'octagon':
         pts2 = _octagon_pts(cx, cy, r)
         rd.line(pts2 + [pts2[0]], fill=lip, width=max(2, S))
@@ -331,11 +339,13 @@ def draw_medallion(fr, view, e, t):
     D = int(e.get('d') or 0.25 * W)
     D = max(int(0.22 * W), min(int(0.32 * W), D))
     cache = e.setdefault('_spr', {})
-    key = (e.get('name'), e.get('faction'), D, e.get('shape') or 'octagon')
+    from .style import current as _style
+    st = e.get('style') or _style()
+    key = (e.get('name'), e.get('faction'), D, e.get('shape') or 'octagon', st)
     im = cache.get(key)
     if im is None:
         im = _medallion_sprite(e.get('name') or '', e.get('faction') or 'japan',
-                               d=D, shape=e.get('shape') or 'octagon')
+                               d=D, shape=e.get('shape') or 'octagon', style=st)
         cache[key] = im
     paste(fr, im, x, y, al, sc)
 
@@ -393,11 +403,19 @@ def draw_caliper(fr, view, e, t):
     d.line([(x1 - px, y1 - py), (x1 + px, y1 + py)], fill=col, width=5)
     fr.alpha_composite(ov)
     mx, my = (x0 + x1) / 2, (y0 + y1) / 2
-    # number sits 18 px off the line, rotation = 0
-    # keep the number clear of the stroke (measured gap vs flow line)
-    clear = 32
-    mx += 0 if abs(px) > abs(py) else clear
-    my += clear if abs(px) <= abs(py) else 0
+    # number sits well off the measuring line (rotation = 0) and away from any avoid-point
+    clear = 72
+    nx, ny = px / 14.0, py / 14.0  # unit perpendicular (px,py length is 14)
+    c1 = (mx + nx * clear, my + ny * clear)
+    c2 = (mx - nx * clear, my - ny * clear)
+    avoid = e.get('avoid')
+    if avoid:
+        ax, ay = avoid
+        d1 = (c1[0] - ax) ** 2 + (c1[1] - ay) ** 2
+        d2 = (c2[0] - ax) ** 2 + (c2[1] - ay) ** 2
+        mx, my = c1 if d1 >= d2 else c2
+    else:
+        mx, my = c1
     fs = max(42, int(e.get('fs') or 48))
     spr = text_sprite(str(e.get('text') or ''), size=fs, col=e.get('col') or WHITE, stroke=7)
     # clamp into safe area
@@ -467,29 +485,108 @@ def draw_arrow(fr, view, e, t):
 
 
 
-def ExplosionGlow(lon, lat, a, b, r=180, host=None, txt='explosion'):
-    """Soft orange city bloom copied from ref4 fire / mushroom glow (#E27B2B)."""
+def ExplosionGlow(lon, lat, a, b, r=160, host=None, txt='explosion'):
+    """Photographic blast: layered bloom + smoke + ember flicker (ref4 mute_4.0)."""
     e = dict(kind=KIND_EXPLOSION, lon=float(lon), lat=float(lat), a=a, b=b,
              r=int(r), txt=txt, layer='over')
     return _emit(e, host)
 
 
-def _explosion_sprite(r=180):
-    s = int(r * 2 + 24)
-    im = Image.new('RGBA', (s, s), (0, 0, 0, 0))
+_NOISE_CACHE = {}
+_BLAST_CACHE = {}
+
+
+def _fractal_noise(h, w, seed=1, octaves=4):
+    key = (h, w, seed, octaves)
+    hit = _NOISE_CACHE.get(key)
+    if hit is not None:
+        return hit
+    rng = np.random.RandomState(seed)
+    acc = np.zeros((h, w), np.float32)
+    amp = 1.0
+    tot = 0.0
+    for o in range(octaves):
+        step = 2 ** (octaves - 1 - o)
+        sh, sw = max(2, h // step), max(2, w // step)
+        base = rng.rand(sh, sw).astype(np.float32)
+        im = Image.fromarray((base * 255).astype(np.uint8), 'L').resize((w, h), Image.BILINEAR)
+        acc += np.asarray(im, np.float32) / 255.0 * amp
+        tot += amp
+        amp *= 0.55
+    acc /= max(tot, 1e-6)
+    _NOISE_CACHE[key] = acc
+    return acc
+
+
+def photo_blast_sprite(r=160, phase=0.0, seed=0):
+    """1:1 treatment of ref4 mute_4.0: ~100 px hot core, grey-white smoke plume, embers."""
+    r = max(80, min(240, int(r)))
+    ph = int((phase * 8.0) % 8)
+    key = (r, ph, seed)
+    hit = _BLAST_CACHE.get(key)
+    if hit is not None:
+        return hit
+    ext = 2.25
+    s = int(r * 2 * ext) | 1
     cx = cy = s // 2
-    d = ImageDraw.Draw(im)
-    for rad, col, a in (
-        (r, (226, 123, 43), 100),
-        (int(r * 0.68), (255, 186, 74), 170),
-        (int(r * 0.32), (255, 248, 230), 230),
-    ):
-        d.ellipse([cx - rad, cy - rad, cx + rad, cy + rad], fill=col + (a,))
-    for i in range(12):
-        ang = i * math.pi / 6.0
-        d.line([(cx, cy), (cx + math.cos(ang) * r, cy + math.sin(ang) * r)],
-               fill=(255, 230, 160, 130), width=max(4, r // 28))
-    return im.filter(ImageFilter.GaussianBlur(4))
+    yy, xx = np.mgrid[0:s, 0:s]
+    noise = _fractal_noise(s, s, seed=seed + 3)
+    noise2 = _fractal_noise(s, s, seed=seed + 11)
+    noise3 = _fractal_noise(s, s, seed=seed + 29)
+    # warp the radius so the fire is an irregular cloud, not a disc
+    warp_x = (noise - 0.5) * 0.28 * r
+    warp_y = (noise2 - 0.5) * 0.34 * r - 0.22 * r  # lift the plume
+    dist0 = np.sqrt((xx - cx - warp_x * 0.35) ** 2 + (yy - cy - warp_y * 0.25) ** 2) / float(r)
+    dist = np.sqrt((xx - cx) ** 2 + (yy - cy + int(0.28 * r)) ** 2) / float(r)
+    core_r = 0.32 + 0.10 * noise
+    core = np.clip((core_r - dist0) / 0.24, 0, 1) ** 0.65
+    core = np.maximum(core, np.clip((0.26 - dist0) / 0.20, 0, 1) ** 0.75)
+    bloom = np.exp(-(dist0 ** 2) / 0.40) * (0.62 + 0.38 * noise)
+    # grey-white billow: thresholded fractal, stronger above the core
+    smoke_fall = np.clip(1.55 - dist, 0, 1) ** 1.15
+    up = np.clip((cy - yy) / float(r) + 0.55, 0, 1.8)
+    raw = np.clip((noise2 - 0.18) * 1.55, 0, 1) * np.clip((noise3 - 0.12) * 1.35, 0, 1)
+    smoke = raw * smoke_fall * (0.45 + 0.80 * up)
+    veil = np.clip(1.15 - dist0, 0, 1) ** 2.4 * (0.18 + 0.40 * noise3)
+    out = np.zeros((s, s, 4), np.float32)
+    # photographic grey-white smoke (not brown)
+    out[:, :, 0] += (smoke + veil) * 210
+    out[:, :, 1] += (smoke + veil) * 204
+    out[:, :, 2] += (smoke + veil) * 196
+    out[:, :, 3] += (smoke * 210 + veil * 140)
+    # orange fire bloom under the smoke
+    out[:, :, 0] += bloom * 235
+    out[:, :, 1] += bloom * 118
+    out[:, :, 2] += bloom * 38
+    out[:, :, 3] += bloom * 185
+    # hot white-yellow core ~100 px across at r=160
+    out[:, :, 0] += core * 255
+    out[:, :, 1] += core * 236
+    out[:, :, 2] += core * 175
+    out[:, :, 3] += core * 240
+    rng = np.random.RandomState(seed + ph)
+    for i in range(42):
+        ang = rng.rand() * 2 * np.pi
+        rad = (0.25 + 1.05 * rng.rand()) * r
+        flicker = 0.40 + 0.60 * (0.5 + 0.5 * math.sin(phase * 11.0 + i * 0.7))
+        if flicker < 0.32:
+            continue
+        ex = int(cx + math.cos(ang) * rad)
+        ey = int(cy + math.sin(ang) * rad - 0.22 * r)
+        er = max(1, int(1 + 3 * rng.rand()))
+        if not (0 <= ex < s and 0 <= ey < s):
+            continue
+        y0, y1 = max(0, ey - er), min(s, ey + er + 1)
+        x0, x1 = max(0, ex - er), min(s, ex + er + 1)
+        out[y0:y1, x0:x1, 0] = np.maximum(out[y0:y1, x0:x1, 0], 255 * flicker)
+        out[y0:y1, x0:x1, 1] = np.maximum(out[y0:y1, x0:x1, 1], 200 * flicker)
+        out[y0:y1, x0:x1, 2] = np.maximum(out[y0:y1, x0:x1, 2], 80 * flicker)
+        out[y0:y1, x0:x1, 3] = np.maximum(out[y0:y1, x0:x1, 3], 230 * flicker)
+    out[:, :, :3] = np.clip(out[:, :, :3], 0, 255)
+    out[:, :, 3] = np.clip(out[:, :, 3], 0, 255)
+    im = Image.fromarray(out.astype(np.uint8), 'RGBA').filter(ImageFilter.GaussianBlur(1.4))
+    _BLAST_CACHE[key] = im
+    return im
 
 
 def draw_explosion(fr, view, e, t):
@@ -498,12 +595,12 @@ def draw_explosion(fr, view, e, t):
     al, sc = env(t, e['a'], e['b'], 0.22, 0.20)
     if al <= 0:
         return
-    pulse = 0.92 + 0.10 * math.sin((t - e['a']) * 5.5)
     x, y = view(e['lon'], e['lat'])
-    y = y + live_float(t, amp=4.0, period=3.2, seed=4)
-    r = max(80, min(240, int(e.get('r') or 180)))
-    spr = _explosion_sprite(r)
-    paste(fr, spr, x, y, al, sc * pulse)
+    r = max(80, min(240, int(e.get('r') or 160)))
+    phase = t - e['a']
+    seed = int(abs(e.get('lon', 0) * 17 + e.get('lat', 0) * 31)) % 97
+    spr = photo_blast_sprite(r, phase=phase, seed=seed)
+    paste(fr, spr, x, y, al, sc)
 
 
 def RoadSign(a, b, top='GOOD CHOICE', bottom='BAD CHOICE', w=280,

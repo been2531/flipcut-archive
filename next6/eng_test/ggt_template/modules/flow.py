@@ -333,7 +333,17 @@ def _maybe_caliper(fr, view, e, t, highlight):
     # both coasts must be on-frame (otherwise the number floats in empty space)
     if not (40 < x0 < W - 40 and 200 < y0 < 1480 and 40 < x1 < W - 40 and 200 < y1 < 1480):
         return
+    # keep "39 km" off the Hormuz (or other highlight) name
+    hx, hy = (x0 + x1) / 2.0, (y0 + y1) / 2.0
+    highlight = e.get('highlight') or highlight
+    for n in e.get('nodes') or []:
+        if str(n.get('id') or n.get('name') or '').lower() == str(highlight or '').lower():
+            try:
+                hx, hy = view(n['lon'], n['lat'])
+            except Exception:
+                pass
+            break
     fake = dict(kind=extras.KIND_CALIPER, a_ll=a_ll, b_ll=b_ll, text=text,
-                a=e['a'] + 1.2, b=e['b'], fs=48, col=WHITE)
+                a=e['a'] + 1.2, b=e['b'], fs=48, col=WHITE, avoid=(hx, hy))
     extras.draw_caliper(fr, view, fake, t)
     e['_caliper_on'] = True
