@@ -11,6 +11,9 @@ Pass bar (all required; a bright diff is a fail):
   cloud coverage (if ref fog >= 20%) within +/- 5 pp
   cloud-region local-contrast (std of a high-pass) within +/- 15% of the ref
   cloud-region radial power-spectrum (low/high band energy) within +/- 20% of the ref
+  cloud-mask luminance histogram correlation vs the ref >= 0.85
+  darkest 2% of the cloud region no darker than the ref darkest 2% minus 10 L*
+  99th-percentile gradient in the cloud region <= 1.3x the ref
 Edge-IoU @ 6 px is still reported but is no longer a gate: mercator,
 orthographic, nsper and tpers all topped out under ~0.31 (HARVEST_SPEC).
 A module passes Stage A only when every paired timestamp meets every gate.
@@ -42,6 +45,9 @@ CLOUD_CONTRAST_TOL = 0.15  # |copy/ref - 1| of high-pass std in the cloud region
 CLOUD_HP_SIGMA = 14.0      # puff-scale high-pass at full resolution
 CLOUD_SPEC_TOL = 0.20      # |copy/ref - 1| of low/high-band energy ratio
 CLOUD_SPEC_CUTOFF_DIV = 12.0  # low band = wavelengths longer than W/12
+CLOUD_HIST_CORR_PASS = 0.85  # luminance histogram correlation in the cloud mask
+CLOUD_DARK_P2_SLACK_L = 10.0  # copy p2 L* must be >= ref p2 L* - slack
+CLOUD_GRAD_P99_MULT = 1.30    # copy p99 |grad| <= mult * ref p99
 STREET_SSIM_SLACK = 0.02  # street: ours >= legal S2+OSM floor SSIM - slack
 EDGE_DILATE_PX = 6  # full-res coastline band; see copy_register.EDGE_DILATE_PX
 
@@ -165,6 +171,66 @@ def cloud_spectrum_ratio(rgb, mask, cutoff_div=CLOUD_SPEC_CUTOFF_DIV):
     return float(low / high)
 
 
+
+def _luma(rgb):
+    arr = np.asarray(rgb.convert('RGB') if hasattr(rgb, 'convert') else rgb, np.float32)
+    if arr.ndim != 3:
+        return None
+    return arr[:, :, 0] * 0.299 + arr[:, :, 1] * 0.587 + arr[:, :, 2] * 0.114
+
+
+def _luma_to_lstar(lum):
+    y = np.clip(np.asarray(lum, np.float64) / 255.0, 0.0, 1.0)
+    lin = np.where(y <= 0.04045, y / 12.92, ((y + 0.055) / 1.055) ** 2.4)
+    eps = 216.0 / 24389.0
+    f = np.where(lin > eps, np.cbrt(lin), (841.0 / 108.0) * lin + 4.0 / 29.0)
+    return 116.0 * f - 16.0
+
+
+def cloud_hist_corr(rgb_a, rgb_b, mask_a, mask_b, bins=32):
+    """Pearson correlation of luminance histograms in each cloud mask."""
+    la = _luma(rgb_a)
+    lb = _luma(rgb_b)
+    if la is None or lb is None:
+        return None
+    ma = np.asarray(mask_a, dtype=bool)
+    mb = np.asarray(mask_b, dtype=bool)
+    if ma.shape != la.shape or mb.shape != lb.shape:
+        return None
+    va, vb = la[ma], lb[mb]
+    if va.size < 400 or vb.size < 400:
+        return None
+    ha, _ = np.histogram(va, bins=int(bins), range=(0.0, 255.0), density=True)
+    hb, _ = np.histogram(vb, bins=int(bins), range=(0.0, 255.0), density=True)
+    if float(ha.std()) < 1e-12 or float(hb.std()) < 1e-12:
+        return None
+    return float(np.corrcoef(ha, hb)[0, 1])
+
+
+def cloud_darkest_p2_lstar(rgb, mask):
+    """2nd-percentile CIE L* of luminance in the cloud region."""
+    lum = _luma(rgb)
+    if lum is None:
+        return None
+    m = np.asarray(mask, dtype=bool)
+    if m.shape != lum.shape or int(m.sum()) < 400:
+        return None
+    return float(np.percentile(_luma_to_lstar(lum[m]), 2))
+
+
+def cloud_grad_p99(rgb, mask):
+    """99th-percentile luminance gradient magnitude in the cloud region."""
+    lum = _luma(rgb)
+    if lum is None:
+        return None
+    m = np.asarray(mask, dtype=bool)
+    if m.shape != lum.shape or int(m.sum()) < 400:
+        return None
+    gy, gx = np.gradient(lum)
+    mag = np.hypot(gx, gy)
+    return float(np.percentile(mag[m], 99))
+
+
 def gate(met):
     """Every numeric gate must hold. Missing extras default to pass (N/A)."""
     floor = met.get('street_floor_ssim')
@@ -207,6 +273,19 @@ def gate(met):
         sc = met.get('cloud_spec_copy')
         if sr is not None and sc is not None and float(sr) > 1e-6:
             if abs(float(sc) / float(sr) - 1.0) > CLOUD_SPEC_TOL:
+                return False
+        hc = met.get('cloud_hist_corr')
+        if hc is not None and float(hc) < CLOUD_HIST_CORR_PASS:
+            return False
+        dref = met.get('cloud_dark_p2_ref')
+        dcpy = met.get('cloud_dark_p2_copy')
+        if dref is not None and dcpy is not None:
+            if float(dcpy) < float(dref) - CLOUD_DARK_P2_SLACK_L:
+                return False
+        gr = met.get('cloud_grad_p99_ref')
+        gc = met.get('cloud_grad_p99_copy')
+        if gr is not None and gc is not None and float(gr) > 1e-6:
+            if float(gc) > CLOUD_GRAD_P99_MULT * float(gr):
                 return False
     return True
 

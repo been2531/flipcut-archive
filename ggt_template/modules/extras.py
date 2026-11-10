@@ -83,7 +83,7 @@ def draw_rings(fr, view, e, t):
     outer = float(e.get('outer_px') or 360)
     # measured outer width ~360–420 px on the 1080 frame (f_0055)
     outer = max(240.0, min(480.0, outer))
-    stroke = max(6, min(10, int(e.get('stroke') or 8)))
+    stroke = max(6, min(28, int(e.get('stroke') or 8)))
     col = e.get('col') or RING_GOLD
     exp0, exp1 = e.get('expand') or (20, 160)
     grow = ease(min(1.0, max(0.0, (t - e['a']) / 0.55)))
@@ -110,6 +110,8 @@ def draw_rings(fr, view, e, t):
     # inner glow disc
     glow = soft_disc(18 * grow, (255, 200, 80), col, ring_w=3)
     paste(fr, glow, cx, cy, al * 0.85, 1.0)
+    if stroke >= 12:
+        ov = ov.filter(ImageFilter.GaussianBlur(radius=1.8))
     fr.alpha_composite(ov)
 
 
@@ -1294,8 +1296,8 @@ def _contour_cover(h, w, contour, softness=0.35, irreg=None, hole_inset=0.0, top
         if inside.any() and (~inside).any():
             sdf = distance_transform_edt(inside) - distance_transform_edt(~inside)
             if irreg is not None:
-                wobble = gaussian_filter(np.asarray(irreg, np.float32) - 0.5, sigma=26.0)
-                sdf = sdf + wobble * 56.0
+                wobble = gaussian_filter(np.asarray(irreg, np.float32) - 0.5, sigma=36.0)
+                sdf = sdf + wobble * 22.0
             inset = float(hole_inset or 0.0)
             if inset:
                 sdf = sdf - inset
@@ -1321,20 +1323,6 @@ def _contour_cover(h, w, contour, softness=0.35, irreg=None, hole_inset=0.0, top
 
 
 _PHOTO_CACHE = {}
-
-
-def _cloud_photo_catalog():
-    """Vendored CC0 / public-domain cloud photos under assets/clouds/.
-
-    See assets/clouds/LICENSES.md. Never load QA/refs or extracted plates.
-    """
-    root = ROOT / 'assets' / 'clouds'
-    return [
-        # NOAA PD: overhead field of distinct lit cumulus — closest to the ref.
-        (root / 'noaa_cumulus_pd.jpg', (0.07, 0.02, 1.0, 1.0), 99.0),
-        # Pexels License (Pixabay origin): aerial cumulus, crop out empty sky.
-        (root / 'pexels_aerial_164172.jpg', (0.0, 0.40, 1.0, 1.0), 95.0),
-    ]
 
 
 def _load_cloud_photo(path, crop):
@@ -1405,95 +1393,112 @@ def _rotate_place(lum, h, w, rng):
     return ra[oy:oy + h, ox:ox + w]
 
 
-def _mild_warp_billow(h, w, seed, base_cells, octaves):
-    """Low-frequency billows with a light domain warp (breaks the bilinear grid
-    without turning into marble swirls)."""
-    pad = max(12, int(round(0.14 * max(h, w))))
-    hp, wp = h + 2 * pad, w + 2 * pad
-    wx = _billow_field(hp, wp, int(seed) + 41, 0.0, base_cells=2.4, octaves=2, drift=1.2)
-    wy = _billow_field(hp, wp, int(seed) + 73, 0.0, base_cells=2.6, octaves=2, drift=1.4)
-    base = _billow_field(hp, wp, int(seed), 0.0, base_cells=float(base_cells),
-                        octaves=int(octaves), drift=2.0)
-    sl = (slice(pad, pad + h), slice(pad, pad + w))
-    y = np.arange(h, dtype=np.float32)[:, None] + pad + (wy[sl] - 0.5) * (0.045 * h)
-    x = np.arange(w, dtype=np.float32)[None, :] + pad + (wx[sl] - 0.5) * (0.045 * w)
-    yi = np.clip(np.rint(y).astype(np.int32), 0, hp - 1)
-    xi = np.clip(np.rint(x).astype(np.int32), 0, wp - 1)
-    return base[yi, xi]
+def _cloud_video_catalog():
+    """Vendored commercial-OK video plates (extracted frames) under assets/clouds/.
 
-
-def _large_billow_masses(h, w, seed, puff_cells=6.0):
-    """Packed large soft overlapping billows (the ref's 뭉글뭉글, not popcorn).
-
-    `puff_cells` sets the dominant scale (higher = smaller / busier). Two
-    layers plus five octaves: big masses with wispy internal lobes, not a
-    field of crisp orbital cells. Mild warp breaks the bilinear grid.
+    CapCut/AE map edits typically overlay a stock 'sea of clouds' /
+    'aerial clouds from above' clip. We use a Pexels-licensed equivalent,
+    sampled across time so the deck slowly billows. See LICENSES.md.
+    Never load QA/refs or extracted ref plates.
     """
-    cells = float(np.clip(puff_cells, 3.4, 10.0))
-    far = _mild_warp_billow(h, w, int(seed) + 3, cells * 0.72, 5)
-    mid = _mild_warp_billow(h, w, int(seed) + 17, cells * 1.05, 4)
-    acc = 0.58 * far + 0.42 * mid
-    # Soften isolated peaks into packed overlapping mounds.
-    acc = np.power(np.clip(acc, 0.0, 1.0), 0.82)
-    lo, hi = np.percentile(acc, [4, 96])
-    return np.clip((acc - float(lo)) / max(float(hi - lo), 1e-3), 0.0, 1.0).astype(np.float32)
+    root = ROOT / 'assets' / 'clouds'
+    return [
+        # Pexels 3084580 — drone above a sea of large soft overlapping billows.
+        # Frames are already cropped to the cloud deck (no sky).
+        (root / 'pexels_3084580', (0.0, 0.0, 1.0, 1.0), 218.0, 1.0),
+    ]
 
 
-def _photo_height_field(h, w, seed, puff_px=220.0, puff_cells=6.0):
-    """Luminance height 0-1: large photo scale, fine detail suppressed, 2–3 billows.
+def _cloud_photo_catalog():
+    """Still-photo fallback if video frames are missing. No NOAA popcorn mix."""
+    root = ROOT / 'assets' / 'clouds'
+    return [
+        (root / 'pexels_aerial_164172.jpg', (0.0, 0.40, 1.0, 1.0), 95.0, 1.0),
+    ]
 
-    The NOAA overhead plate is a field of small cumulus cells (popcorn).
-    We scale it up, strip detail shorter than ~1/12 of the full frame
-    width, even out any left/right slab, then layer two or three big
-    overlapping billow masses so the deck reads as low-frequency 뭉글뭉글.
-    """
-    fields = []
-    rng = np.random.RandomState(int(seed) + 13)
-    for path, crop, native_puff in _cloud_photo_catalog():
+
+def _sample_plate_lum(path, crop, u):
+    """Luminance of a still, or a time-interpolated video-frame pair."""
+    frames = []
+    if path.is_dir():
+        frames = sorted(path.glob('f*.jpg')) + sorted(path.glob('f*.png'))
+    if frames:
+        n = len(frames)
+        x = (float(u) % 1.0) * max(n - 1, 0)
+        i0 = int(np.floor(x))
+        i1 = min(i0 + 1, n - 1)
+        frac = float(x - i0)
+        a = _load_cloud_photo(frames[i0], crop)
+        b = _load_cloud_photo(frames[i1], crop) if i1 != i0 else a
+        if a is None:
+            arr = b
+        elif b is None:
+            arr = a
+        else:
+            arr = a * (1.0 - frac) + b * frac
+    else:
         arr = _load_cloud_photo(path, crop)
-        if arr is None:
-            continue
-        lum = 0.299 * arr[:, :, 0] + 0.587 * arr[:, :, 1] + 0.114 * arr[:, :, 2]
-        scale = float(puff_px) / max(float(native_puff), 1.0)
-        nh = max(32, int(round(lum.shape[0] * scale)))
-        nw = max(32, int(round(lum.shape[1] * scale)))
-        small = np.asarray(
-            Image.fromarray(np.clip(lum, 0, 255).astype(np.uint8), 'L').resize((nw, nh), Image.BILINEAR),
-            np.float32)
-        fields.append(_rotate_place(small, h, w, rng))
+    if arr is None:
+        return None
+    return (0.299 * arr[:, :, 0] + 0.587 * arr[:, :, 1] + 0.114 * arr[:, :, 2]).astype(np.float32)
+
+
+def _place_plate(lum, h, w, puff_px, native_puff, rng):
+    scale = float(puff_px) / max(float(native_puff), 1.0)
+    nh = max(32, int(round(lum.shape[0] * scale)))
+    nw = max(32, int(round(lum.shape[1] * scale)))
+    small = np.asarray(
+        Image.fromarray(np.clip(lum, 0, 255).astype(np.uint8), 'L').resize((nw, nh), Image.BILINEAR),
+        np.float32)
+    return _rotate_place(small, h, w, rng)
+
+
+def _photo_height_field(h, w, seed, puff_px=200.0, t=0.0):
+    """Luminance height 0-1 from a video/photo plate (mirror mosaic, no noise).
+
+    No Voronoi, no value-noise, no procedural puff cells. The plate itself
+    carries the large soft billows; we only scale, rotate-place, and even a
+    slow left/right envelope so one side cannot read as a dark slab.
+    """
+    rng = np.random.RandomState(int(seed) + 13)
+    u = (0.085 * float(t) + 0.12 + 0.01 * (int(seed) % 7)) % 1.0
+    fields, weights = [], []
+    catalog = list(_cloud_video_catalog()) + list(_cloud_photo_catalog())
+    seen_video = False
+    for path, crop, native_puff, wt in catalog:
+        is_video = path.is_dir()
+        if is_video:
+            lum = _sample_plate_lum(path, crop, u)
+            if lum is None:
+                continue
+            seen_video = True
+        else:
+            # Still fallback only if no video plate loaded.
+            if seen_video:
+                continue
+            lum = _sample_plate_lum(path, crop, u)
+            if lum is None:
+                continue
+        fields.append(_place_plate(lum, h, w, puff_px, native_puff, rng))
+        weights.append(float(wt))
     if not fields:
         return None
-    acc = fields[0]
-    for extra in fields[1:]:
-        acc = 0.78 * acc + 0.22 * extra
+    wsum = sum(weights)
+    acc = fields[0] * (weights[0] / wsum)
+    for extra, wt in zip(fields[1:], weights[1:]):
+        acc = acc + extra * (wt / wsum)
     lo, hi = np.percentile(acc, [8, 92])
     n = np.clip((acc - float(lo)) / max(float(hi - lo), 1e-3), 0.0, 1.0)
-    # Flatten a slow left/right envelope (t25 right-third dark slab).
     try:
-        from scipy.ndimage import gaussian_filter1d, gaussian_filter
+        from scipy.ndimage import gaussian_filter1d
         col = n.mean(axis=0)
-        trend = gaussian_filter1d(col, sigma=max(18.0, w * 0.08))
+        trend = gaussian_filter1d(col, sigma=max(22.0, w * 0.10))
         n = np.clip(n - trend[None, :] + float(np.median(trend)), 0.0, 1.0)
-        # Half-res: 1/12 of the full frame is w/6 pixels. sigma ≈ length/2.8
-        # strips popcorn without turning the plate into haze.
-        fine = max(8.0, (w / 6.0) / 2.8)
-        n = gaussian_filter(n, sigma=fine)
     except Exception:
         pass
-    masses = _large_billow_masses(h, w, seed, puff_cells=puff_cells)
-    # Photo is only a whisper of organic break-up; the masses carry the form.
-    n = np.clip(0.10 * n + 0.90 * masses, 0.0, 1.0)
-    # Only even a left/right slab on the busier (t25-like) scale.
-    # t30's ref keeps large-scale low-band energy; flattening it drops L/H.
-    if float(puff_cells) >= 7.0:
-        try:
-            from scipy.ndimage import gaussian_filter1d
-            col = n.mean(axis=0)
-            trend = gaussian_filter1d(col, sigma=max(18.0, w * 0.10))
-            n = np.clip(n - trend[None, :] + float(np.median(trend)), 0.0, 1.0)
-        except Exception:
-            pass
-    n = np.clip(0.08 + 0.84 * n, 0.0, 1.0)
+    # Keep a lifted floor so valleys stay soft, but leave enough range
+    # for the plate's own rim/crevice (existing contrast / spectrum gates).
+    n = np.clip(0.12 + 0.76 * n, 0.0, 1.0)
     return n.astype(np.float32)
 
 
@@ -1507,10 +1512,11 @@ def _tint_photo_n(n, lit, belly):
 
 
 def draw_clouds(fr, view, e, t):
-    """Puffy cumulus from vendored CC0/PD photos (preferred) or billow fallback.
+    """Puffy cumulus from a vendored video/photo plate (550af7e compositor).
 
-    Photos live under assets/clouds/ and are listed in LICENSES.md. Never
-    sample QA/refs or extracted ref plates.
+    Video frames live under assets/clouds/ and are listed in LICENSES.md.
+    Composite: plate luminance, mirror mosaic, soft SDF hole. No procedural
+    cells, Voronoi or noise. Never sample QA/refs or extracted ref plates.
 
     Optional e['texture'] is allowed only for vendored CC0/public-domain files
     under assets/ (not QA/refs or extracted ref plates).
@@ -1542,31 +1548,24 @@ def draw_clouds(fr, view, e, t):
     h2, w2 = H // 2, W // 2
     drift = float(preset.get('drift') or 5.5)
     seed = int(e.get('seed') or preset.get('seed') or 11)
-    # Full-res ref puffs read ~180–220 px across (~1.8× the earlier carpet);
-    # working res is half, so default 133.
-    puff_px = float(preset.get('puff_px') or 220.0)
-    puff_cells = float(preset.get('puff_cells') or 6.0)
-    photo_n = _photo_height_field(h2, w2, seed + int(round(t * 2)),
-                                 puff_px=puff_px, puff_cells=puff_cells)
-    if photo_n is not None:
-        density = photo_n
-    else:
-        cells = float(np.clip(float(preset.get('puff_cells') or 4.0), 3.2, 4.4))
-        far = _warp_billow(h2, w2, seed, t * 0.55, base_cells=max(2.4, cells * 0.78),
-                           octaves=4, drift=drift * 0.65)
-        near = _warp_billow(h2, w2, seed + 19, t * 0.95, base_cells=cells * 1.05,
-                            octaves=4, drift=drift)
-        density = np.clip(far * 0.58 + near * 0.52, 0.0, 1.0)
-        density = np.power(np.clip(density, 0.0, 1.0), 1.38)
-        lo, hi = np.percentile(density, [8, 92])
-        density = np.clip((density - float(lo)) / max(float(hi - lo), 1e-3), 0.0, 1.0)
+    # Working res is half. ~155 px shows several overlapping billows from
+    # the 3084580 sea-of-clouds plate rather than one zoomed-in dome.
+    puff_px = float(preset.get('puff_px') or 155.0)
+    photo_n = _photo_height_field(h2, w2, seed, puff_px=puff_px, t=t)
+    if photo_n is None:
+        return
+    density = photo_n
     window = preset.get('window') or (0.50, 0.40, 0.36, 0.22)
     contour = preset.get('clear_contour')
     if contour:
         # Longer, softer hole fade (no bright teal ring). Flatten irreg so
         # high-contrast puffs do not scallop a sparkling rim.
         soft = max(float(preset.get('softness') or 0.42), 0.42)
-        irreg = 0.5 + (density - 0.5) * 0.35
+        try:
+            from scipy.ndimage import gaussian_filter
+            irreg = 0.5 + (gaussian_filter(density, sigma=24.0) - 0.5) * 0.16
+        except Exception:
+            irreg = 0.5 + (density - 0.5) * 0.16
         cover = _contour_cover(h2, w2, contour, softness=soft, irreg=irreg,
                               hole_inset=float(preset.get('hole_inset') or 0.0),
                               top_margin=float(preset.get('top_margin') or 0.0))
@@ -1620,19 +1619,14 @@ def draw_clouds(fr, view, e, t):
         alpha_n = _with_floor(_alpha_natural(0.28))
     lit = np.array(preset.get('lit') or (88, 100, 116), np.float32)
     belly = np.array(preset.get('belly') or preset.get('color') or (46, 56, 70), np.float32)
-    # Photos keep measured hues but need a real rim/crevice gap so the
-    # deck is opaque 뭉글뭉글, not a mid-grey haze.
+    # Photos keep measured hues. A wide lit/belly gap punches dark holes
+    # (the rejected procedural painter); stay close to the plate.
     mid = 0.5 * (lit + belly)
-    # Finer fields (higher puff_cells) already carry more rim contrast,
-    # so they need a smaller lit/belly gap to stay within the ±15% cCon gate.
-    gap = float(np.clip(58.0 - 8.0 * (puff_cells - 5.2), 34.0, 64.0))
-    gap_b = gap + 6.0
-    if preset.get('cloud_gap') is not None:
-        gap = float(preset['cloud_gap'])
-        gap_b = gap + 6.0
+    gap = 24.0
+    gap_b = 30.0
     lit = np.clip(mid + np.maximum(lit - mid, gap), 48, 170)
     belly = np.clip(mid - np.maximum(mid - belly, gap_b), 18, 95)
-    rgb = _shade_puffs(puff, lit, belly)
+    rgb = _tint_photo_n(photo_n, lit, belly)
     match = preset.get('match_rgb') or preset.get('color')
     if match is not None:
         vis = alpha_n > 0.45
@@ -1641,24 +1635,20 @@ def draw_clouds(fr, view, e, t):
             # distribution whose mean-shift flattened 뭉글뭉글 contrast.
             cur = np.median(rgb[vis], axis=0)
             rgb = rgb + (np.array(match, np.float32) - cur)
-    # Even a slow left/right luminance slab (t25 right-third) without
-    # flattening the billow mounds themselves (sigma is ~1/10 frame).
-    if puff_cells >= 7.0:
-        try:
-            lum = rgb.mean(axis=2)
-            wt = alpha_n
-            col = (lum * wt).sum(axis=0) / np.maximum(wt.sum(axis=0), 1e-3)
-            thick = wt.sum(axis=0) > (0.20 * rgb.shape[0])
-            xs = np.arange(rgb.shape[1], dtype=np.float32)
-            wsum = wt.sum(axis=0)
-            valid = wsum > (0.05 * rgb.shape[0])
-            if int(valid.sum()) > 12:
-                coef = np.polyfit(xs[valid], col[valid], deg=2, w=np.sqrt(wsum[valid]))
-                trend = np.polyval(coef, xs)
-                target = float(np.median(col[valid]))
-                rgb = rgb + (target - trend)[None, :, None]
-        except Exception:
-            pass
+    # Even a slow left/right luminance envelope (t25 right-third) without
+    # flattening the billow mounds (large-sigma column trend only).
+    try:
+        from scipy.ndimage import gaussian_filter1d
+        lum = rgb.mean(axis=2)
+        wt = alpha_n
+        col = (lum * wt).sum(axis=0) / np.maximum(wt.sum(axis=0), 1e-3)
+        valid = wt.sum(axis=0) > (0.05 * rgb.shape[0])
+        if int(valid.sum()) > 12:
+            trend = gaussian_filter1d(col, sigma=max(22.0, rgb.shape[1] * 0.10))
+            target = float(np.median(col[valid]))
+            rgb = rgb + (target - trend)[None, :, None]
+    except Exception:
+        pass
     # Only lift a leftover lighter strip in the top ~15% — a full-frame
     # row/column flatten was erasing the large billow mounds themselves.
     try:
@@ -1675,18 +1665,18 @@ def draw_clouds(fr, view, e, t):
             rgb = rgb + ((target - trend) * fade)[:, None, None]
     except Exception:
         pass
-    # Billow-scale clarity only — a tight unsharp brought back popcorn cells.
+    # Plate clarity (550af7e): restore lit rims and darker valleys from the
+    # video itself. Sigma stays large so this cannot re-carve hard cells.
     try:
         from scipy.ndimage import gaussian_filter
-        sig = 12.0
-        amt = float(preset.get('cloud_unsharp') if preset.get('cloud_unsharp') is not None else 1.15)
+        sig = 8.0
+        amt = 1.15
         blur = gaussian_filter(rgb, sigma=(sig, sig, 0))
         sharp = np.clip(blur + amt * (rgb - blur), 0, 255)
         w = np.clip((cover - 0.28) / 0.42, 0.0, 1.0)[:, :, None]
         rgb = rgb * (1.0 - w) + sharp * w
-        if photo_n is not None:
-            n3 = photo_n[:, :, None]
-            rgb = rgb * (0.92 + 0.08 * n3)
+        n3 = photo_n[:, :, None]
+        rgb = rgb * (0.78 + 0.22 * n3)
     except Exception:
         pass
     # Mild hole-rim soften only — the previous 0.28 slate mix flattened puffs

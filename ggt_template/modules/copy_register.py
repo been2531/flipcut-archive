@@ -1,7 +1,7 @@
 """Stage A registration: camera, cloud window, caption vs each paired ref.
 
-Clouds are ALWAYS our own CloudVignette (procedural billow). Ref pixels are
-never extracted or composited. Match by measurement: coverage, clear oval,
+Clouds are ALWAYS our own CloudVignette (vendored video/photo plate).
+Ref pixels are never extracted or composited. Match by measurement: coverage, clear oval,
 puff scale, luminance, lighting, edge softness.
 """
 from __future__ import annotations
@@ -18,8 +18,10 @@ from .copy_metric import (compare, gate, overlay_sheet, cloud_crop_sheet, SSIM_P
                           MAE_PASS, CHAMFER_PASS_PX, CHAMFER_PASS_FRAC,
                           CHAMFER_MED_PASS_PX, CHAMFER_P90_PASS_PX,
                           CHAMFER_P90_FLOOR_SLACK_PX, p90_pass_limit, med_pass_limit,
-                          CLOUD_CONTRAST_TOL, CLOUD_SPEC_TOL, cloud_local_contrast,
-                          cloud_spectrum_ratio)
+                          CLOUD_CONTRAST_TOL, CLOUD_SPEC_TOL,
+                          CLOUD_HIST_CORR_PASS, CLOUD_DARK_P2_SLACK_L, CLOUD_GRAD_P99_MULT,
+                          cloud_local_contrast, cloud_spectrum_ratio,
+                          cloud_hist_corr, cloud_darkest_p2_lstar, cloud_grad_p99)
 
 REG_PATH = ROOT / 'data' / 'copy_register.json'
 QA = ROOT / 'QA'
@@ -151,6 +153,10 @@ def classify(rgb):
     caption[: int(0.10 * H)] = False
     # land: warm parchment / vegetated / desert (R > B, R ~ G)
     land = (r > b + 16) & (r + 6 >= g) & (lum > 118) & (lum < 222) & ~caption
+    # Faction crimson (ref4 Japan fill) is land, not ink.
+    crimson = ((sat > 0.40) & (r > 110) & (r > g + 40) & (np.abs(g.astype(np.int16) - b.astype(np.int16)) < 40)
+               & (lum > 35) & (lum < 200) & ~caption)
+    land = land | crimson
     ice = (lum > 188) & (sat < 0.16) & ~caption
     # sea: teal/cyan — G well above R and close to B
     # cloud: slate blue — B above R, but not the green-heavy teal of open ocean
@@ -166,7 +172,8 @@ def classify(rgb):
     # redder than parchment (dash ~[221,139,35], r-g ~80, sat ~0.84).
     try:
         from scipy.ndimage import binary_dilation
-        hot = ((sat > 0.38) & (r > 150) & (r > g + 20) & (r > b + 40)
+        # Orange route ink only (g well above b). Pure crimson (g≈b) stays land.
+        hot = ((sat > 0.38) & (r > 150) & (r > g + 20) & (g > b + 25)
                & (lum > 110) & ~caption)
         green = (sat > 0.32) & (g > r + 12) & (g > 130) & ~caption
         land = land & ~binary_dilation(hot | green, iterations=3)
@@ -712,6 +719,21 @@ def extra_metrics(copy_im, ref_im, cam=None, rec=None):
             out['cloud_spec_ref'] = sr
         if sc is not None:
             out['cloud_spec_copy'] = sc
+        hc = cloud_hist_corr(copy_im, ref_im, ccls['cloud'], rcls['cloud'])
+        if hc is not None:
+            out['cloud_hist_corr'] = hc
+        dref = cloud_darkest_p2_lstar(ref_im, rcls['cloud'])
+        dcpy = cloud_darkest_p2_lstar(copy_im, ccls['cloud'])
+        if dref is not None:
+            out['cloud_dark_p2_ref'] = dref
+        if dcpy is not None:
+            out['cloud_dark_p2_copy'] = dcpy
+        gr = cloud_grad_p99(ref_im, rcls['cloud'])
+        gc = cloud_grad_p99(copy_im, ccls['cloud'])
+        if gr is not None:
+            out['cloud_grad_p99_ref'] = gr
+        if gc is not None:
+            out['cloud_grad_p99_copy'] = gc
     clear = ~rcls['cloud'] if float(rcls['cloud'].mean()) >= 0.12 else np.ones_like(rcls['land'])
     # Prefer visible (classified) coasts in the clear region — this is what
     # the overlay shows. Fall back to NE vector land vs ref if copy land is empty.
@@ -838,6 +860,8 @@ def render_overlays(data=None, modules=None):
                        if k in ('ssim', 'mae', 'hist', 'pass', 'edge_iou', 'land_iou',
                                 'caption_iou', 'fog_frac_ref', 'fog_frac_copy', 'cloud_ssim',
                                 'cloud_contrast_ref', 'cloud_contrast_copy', 'cloud_spec_ref', 'cloud_spec_copy',
+                                'cloud_hist_corr', 'cloud_dark_p2_ref', 'cloud_dark_p2_copy',
+                                'cloud_grad_p99_ref', 'cloud_grad_p99_copy',
                                 'coast_chamfer', 'coast_chamfer_med', 'coast_chamfer_p90',
                                 'coast_chamfer_worst', 'ne_floor_p90', 'ne_floor_med',
                                 'p90_limit', 'med_limit', 'street_floor_ssim')})
@@ -852,6 +876,9 @@ def render_overlays(data=None, modules=None):
                   f'cloudSSIM={met.get("cloud_ssim")} '
                   f'cCon={met.get("cloud_contrast_ref")}/{met.get("cloud_contrast_copy")} '
                   f'spec={met.get("cloud_spec_ref")}/{met.get("cloud_spec_copy")} '
+                  f'hist={met.get("cloud_hist_corr")} '
+                  f'darkP2={met.get("cloud_dark_p2_ref")}/{met.get("cloud_dark_p2_copy")} '
+                  f'gradP99={met.get("cloud_grad_p99_ref")}/{met.get("cloud_grad_p99_copy")} '
                   f'floor_p90={met.get("ne_floor_p90")} lim={met.get("p90_limit")} '
                   f'floorSSIM={met.get("street_floor_ssim")} '
                   f'{"PASS" if met["pass"] else "FAIL"}', flush=True)
@@ -911,7 +938,10 @@ def write_metric_files(report):
                              coast_chamfer_frac=CHAMFER_PASS_FRAC,
                              caption_iou=0.80, coverage_tol=0.05,
                              cloud_contrast_tol=CLOUD_CONTRAST_TOL,
-                             cloud_spec_tol=CLOUD_SPEC_TOL),
+                             cloud_spec_tol=CLOUD_SPEC_TOL,
+                             cloud_hist_corr=CLOUD_HIST_CORR_PASS,
+                             cloud_dark_p2_slack_L=CLOUD_DARK_P2_SLACK_L,
+                             cloud_grad_p99_mult=CLOUD_GRAD_P99_MULT),
                    modules=report)
     dest_json.write_text(json.dumps(payload, indent=2, default=str))
     lines = ['# Stage A copy metric', '',
@@ -921,7 +951,11 @@ def write_metric_files(report):
              f'{CHAMFER_P90_FLOOR_SLACK_PX:.0f}) '
              'AND caption IoU ≥ 0.80 AND (if ref clouds ≥ 20%) coverage within ±5 pp '
              'AND cloud-region local-contrast (high-pass std) within ±15% of the ref '
-             'AND cloud-region radial power-spectrum (low/high-band energy) within ±20% of the ref. '
+             'AND cloud-region radial power-spectrum (low/high-band energy) within ±20% of the ref '
+             'AND cloud-mask luminance histogram correlation ≥ 0.85 '
+             'AND darkest 2% of the cloud region no darker than the ref darkest 2% minus 10 L* '
+             'AND 99th-percentile gradient in the cloud region ≤ 1.3× the ref. '
+             'Clouds are a vendored video/photo plate (no procedural cells, Voronoi or noise). '
              'Street-level (hd ≤ 0.20°, legal S2+OSM vs an Esri-looking ref): '
              'SSIM ≥ street-floor SSIM − 0.02 instead of the absolute 0.80, and MAE is not gated. '
              'The street floor is the same camera rendered with our legal stack (Sentinel-2 cloudless + OSM). '
@@ -934,8 +968,8 @@ def write_metric_files(report):
              'Edge-IoU @ 6 px is reported but not a gate (see HARVEST_SPEC projection test).',
              'A bright diff is a fail. Clouds must read as puffy cumulus, not flat fog.',
              '']
-    lines.append('| module | t | SSIM | MAE | med | p90 | p90 lim | floor p90 | mean | edgeIoU | capIoU | fog ref/copy | cloudSSIM | cCon ref/copy | spec ref/copy | gate |')
-    lines.append('|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---|---:|---|---:|---|---:|---|')
+    lines.append('| module | t | SSIM | MAE | med | p90 | p90 lim | floor p90 | mean | edgeIoU | capIoU | fog ref/copy | cloudSSIM | cCon ref/copy | spec ref/copy | hist | darkP2 ref/copy | gradP99 ref/copy | gate |')
+    lines.append('|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---|---:|---|---:|---|---:|---|---:|---|---:|')
     for mod, rows in report.items():
         for r in rows:
             fog = ''
@@ -948,6 +982,13 @@ def write_metric_files(report):
             cspec = ''
             if r.get('cloud_spec_ref') is not None:
                 cspec = f"{r['cloud_spec_ref']:.2f}/{r.get('cloud_spec_copy', 0):.2f}"
+            hist = '' if r.get('cloud_hist_corr') is None else f"{r['cloud_hist_corr']:.3f}"
+            darkp = ''
+            if r.get('cloud_dark_p2_ref') is not None:
+                darkp = f"{r['cloud_dark_p2_ref']:.1f}/{r.get('cloud_dark_p2_copy', 0):.1f}"
+            gp = ''
+            if r.get('cloud_grad_p99_ref') is not None:
+                gp = f"{r['cloud_grad_p99_ref']:.2f}/{r.get('cloud_grad_p99_copy', 0):.2f}"
             ei = '' if r.get('edge_iou') is None else f"{r['edge_iou']:.3f}"
             ci = '' if r.get('caption_iou') is None else f"{r['caption_iou']:.3f}"
             med = '' if r.get('coast_chamfer_med') is None else f"{r['coast_chamfer_med']:.2f}px"
@@ -961,7 +1002,7 @@ def write_metric_files(report):
                 ssim_s += f" (fl {r['street_floor_ssim']:.3f})"
             lines.append(
                 f"| {mod} | {r['t']:.1f} | {ssim_s} | {r['mae']:.3f} | "
-                f"{med} | {p90} | {lim} | {flo} | {ch} | {ei} | {ci} | {fog} | {cs} | {ccon} | {cspec} | **{flag}** |")
+                f"{med} | {p90} | {lim} | {flo} | {ch} | {ei} | {ci} | {fog} | {cs} | {ccon} | {cspec} | {hist} | {darkp} | {gp} | **{flag}** |")
     dest_md.write_text('\n'.join(lines) + '\n')
     return dest_json, dest_md
 

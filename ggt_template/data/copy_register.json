@@ -417,7 +417,6 @@
       "lum_mean": 77.34,
       "lum_std": 12.1,
       "puff_char_px": 13.7,
-      "puff_cells": 9.0,
       "caption_rgb": [
         219.5,
         224.2,
@@ -480,8 +479,7 @@
       "coast_smooth_method": "offset",
       "coast_smooth_px": -1.0,
       "ne_floor_note": "offset -1 px (chamfer min vs listed smoothers; gauss/close/openclose all worse than raw)",
-      "hole_inset": 18.0,
-      "cloud_unsharp": 1.6
+      "hole_inset": 18.0
     },
     "6.8": {
       "fog_frac": 0.5821108217592592,
@@ -732,7 +730,6 @@
       "lum_mean": 77.0,
       "lum_std": 13.17,
       "puff_char_px": 22.5,
-      "puff_cells": 5.7,
       "caption_rgb": [
         230.8,
         235.1,
@@ -795,9 +792,7 @@
       "coast_smooth_method": "offset",
       "coast_smooth_px": -3.0,
       "ne_floor_note": "offset -3 px (chamfer min; gauss/close/openclose all worse than raw)",
-      "top_margin": 0.04,
-      "cloud_unsharp": 0.95,
-      "cloud_gap": 50.0
+      "top_margin": 0.04
     }
   },
   "network": {
