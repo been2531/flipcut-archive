@@ -11,9 +11,9 @@ from PIL import Image
 from .core import (MERC_CACHE, MERC_W, BM_EQ, build_mercator, wx, wy, lat_of,
                    great_circle, polyline_len)
 
-STEP = 1.5  # degrees
+STEP = 0.25  # degrees — coast-following routes (was 1.5, jagged)
 LAT_MIN, LAT_MAX = -70.0, 75.0
-CACHE = '/tmp/ggt_factory_ocean_1p5deg.npy'
+CACHE = '/tmp/ggt_factory_ocean_0p25deg.npy'
 _GRID = None
 _PATH_MEMO = {}
 _MERC_ARR = None

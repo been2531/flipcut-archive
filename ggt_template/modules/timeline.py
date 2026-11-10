@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw
 from .core import (WHITE, INK, RED, W, H, env, ease, paste, text_sprite, font, load_json,
                    SAFE_X0, SAFE_Y0, SAFE_X1, SAFE_Y1)
 from . import labels
-from .extras import format_date
+from .extras import format_date, RING_GOLD
 from .core import dive_react
 
 KIND = 'factory_timeline'
@@ -108,10 +108,24 @@ def _pill(year, sub=''):
     return im
 
 
+def _is_full_date(val):
+    s = str(val or '')
+    return len(s) >= 10 and s[4] == '-' and s[7] == '-'
+
+
+def _gold_title(text):
+    """Ref4 f_0055 gold date beside the rings — no red pill."""
+    fs = 56
+    return text_sprite(text, size=fs, col=RING_GOLD, stroke=8)
+
+
 def draw(fr, view, e, t):
     al, sc = env(t, e['a'], e['b'], 0.25, 0.18)
     if al <= 0:
         return
+    keys = e.get('keys') or []
+    if keys and t < float(keys[0]['t']) - 1e-6:
+        return  # DATE_CHROME must not appear during the glide
     year, u, key, nxt = active(e, t)
     roll = 0.0
     prev_year = year
@@ -142,7 +156,17 @@ def draw(fr, view, e, t):
         return (min(max(x, SAFE_X0 + hw), SAFE_X1 - hw),
                 min(max(y, SAFE_Y0 + hh), SAFE_Y1 - hh))
 
-    if roll > 0.02:
+    use_gold = _is_full_date(year) or _is_full_date(prev_year)
+    if use_gold:
+        grow = ease(min(1.0, max(0.0, (t - float(key.get('t') or e['a'])) / 0.55)))
+        txt = format_date(year)
+        spr = _gold_title(txt)
+        x, y = _pos(key, spr)
+        # sit ABOVE the geo point (beside rings), not on the subject
+        y = y - spr.height / 2 - 24
+        x, y = _clamp(spr, x, y)
+        paste(fr, spr, x, y, al, 0.86 + 0.14 * grow)
+    elif roll > 0.02:
         a = _pill(prev_year, prev_sub)
         b = _pill(year, key.get('label', ''))
         x, y = _clamp(b, *_pos(key, b))

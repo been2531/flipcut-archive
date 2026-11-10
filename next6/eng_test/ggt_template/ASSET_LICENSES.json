@@ -3830,6 +3830,28 @@
       "commercial_ok": true,
       "sha1": "f2dd23511ac012af6aa2302b3fd71b83908483a6",
       "notes": "Preview of factory module demos. Basemap: NASA Blue Marble + Natural Earth bathymetry composite bm_land_ne_bathy_8192.jpg"
+    },
+    {
+      "id": "portrait_truman_loc_1945",
+      "path": "/workspace/ggt_factory/assets/portraits/truman_loc_1945.jpg",
+      "kind": "portrait",
+      "sha1": "f4d784e8d8e96ebe29eb97a8138577e1f8d2ba3f",
+      "source": "https://commons.wikimedia.org/wiki/File:Harry_S_Truman,_bw_half-length_photo_portrait,_facing_front,_1945-crop.jpg",
+      "license": "Public domain (Library of Congress; artist Edmonston Studio; Wikimedia Commons)",
+      "attribution": "Portrait of Harry S. Truman: Edmonston Studio, 1945 (public domain, via Library of Congress / Wikimedia Commons)",
+      "commercial_ok": true,
+      "notes": "Unmodified Commons download used as FactionMedallion crop. Matches ref4 t=20s treatment (greyscale bust, not the footage)."
+    },
+    {
+      "id": "ne_rings_egypt",
+      "path": "data/ne_rings.json",
+      "kind": "vector",
+      "sha1": "4862fd5369c19ab8798f35077d877fe92f839412",
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+      "license": "Public domain (Natural Earth, https://www.naturalearthdata.com/about/terms-of-use/)",
+      "attribution": "Courtesy: Natural Earth",
+      "commercial_ok": true,
+      "notes": "Extracted Egypt admin-0 and Nile-adjacent admin-1 rings for factory fills/outlines. No kite hulls."
     }
   ],
   "basemap_sources": {

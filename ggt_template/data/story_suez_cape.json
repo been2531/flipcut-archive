@@ -34,6 +34,12 @@
             "gulf_to_suez"
           ],
           "highlight": "hormuz"
+        },
+        {
+          "engine": "rings",
+          "action": "rings",
+          "lon": 56.3,
+          "lat": 26.6
         }
       ]
     },
@@ -90,6 +96,12 @@
             "gulf_to_cape"
           ],
           "highlight": "cape_of_good_hope"
+        },
+        {
+          "engine": "stamp",
+          "action": "stamp",
+          "lon": 32.35,
+          "lat": 30.45
         }
       ]
     },
@@ -117,6 +129,20 @@
             "gulf_to_suez",
             "gulf_to_cape"
           ]
+        },
+        {
+          "engine": "medallion",
+          "name": "Hirohito",
+          "faction": "japan",
+          "x": 302,
+          "y": 653
+        },
+        {
+          "engine": "medallion",
+          "name": "Truman",
+          "faction": "usa",
+          "x": 778,
+          "y": 653
         }
       ]
     }

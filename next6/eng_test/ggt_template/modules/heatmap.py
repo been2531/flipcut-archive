@@ -46,15 +46,15 @@ def from_ne_egypt(a, b, labels=None, host=None):
     e['region_fill'] = True
     e['rings'] = boundary.nile_subject_rings()
     e['mute'] = True
-    e['fill_col'] = (230, 70, 30)
-    e['fill_alpha'] = 0.78
+    e['fill_col'] = (163, 0, 2)   # #A30002 sampled from ref4 fill
+    e['fill_alpha'] = 0.72
     # Cairo for rings + post-land label
     cairo = next((p for p in pts if str(p.get('name','')).lower() == 'cairo'), pts[0] if pts else None)
     if cairo:
         e['hero'] = {'lon': cairo['lon'], 'lat': cairo['lat'], 'name': cairo.get('name','Cairo'),
                      'value': cairo.get('value')}
         extras.TargetRings(cairo['lon'], cairo['lat'], a=a + 1.15, b=b,
-                           n=3, outer_px=280, stroke=5, host=host)
+                           n=3, outer_px=360, stroke=8, host=host)
     return e
 
 def from_grid(grid, a, b, labels=None):
@@ -96,16 +96,16 @@ def draw(fr, view, e, t):
         rings = boundary.nile_subject_rings()
         e['rings'] = rings
     if e.get('mute') and rings:
-        boundary.mute_outside(fr, view, rings, desat=e.get("desat", 0.82), dim=e.get("dim", 0.70), alpha=al, outline=4)
+        boundary.mute_outside(fr, view, rings, desat=e.get("desat", 0.90), dim=e.get("dim", 0.48), alpha=al, outline=4)
     if e.get('region_fill') and rings:
-        col = e.get('fill_col') or (230, 70, 30)
+        col = e.get('fill_col') or (163, 0, 2)
         boundary.fill_rings(fr, view, rings, col,
-                            alpha=float(e.get('fill_alpha') or 0.78) * al, outline=4)
-        # extra saturation bloom on the hero city (Cairo) so it reads like ref fire-orange
+                            alpha=float(e.get('fill_alpha') or 0.72) * al, outline=4)
+        # fire-orange bloom at the hero city (ref4 f_0025 #E27B2B)
         hero = e.get('hero')
         if hero:
             hx, hy = view(hero['lon'], hero['lat'])
-            bloom = soft_disc(70, (255, 90, 30), (255, 140, 40), ring_w=0)
+            bloom = soft_disc(70, (226, 123, 43), (255, 140, 40), ring_w=0)
             paste(fr, bloom, hx, hy, al * 0.55, 1.0)
     else:
         _draw_points(fr, view, e, t, al)

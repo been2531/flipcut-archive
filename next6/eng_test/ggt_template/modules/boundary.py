@@ -14,14 +14,18 @@ KIND = 'factory_boundary'
 KIND_FRONT = 'factory_front'
 _NILE_RINGS = None
 
+# Sampled from ref4 f_0169 fill #A30002 and f_0121 medallion fills.
+FILL_CRIMSON = (163, 0, 2)       # #A30002 Manchuria fill
+PIN_RED = (200, 30, 30)
+OUTLINE_WHITE = (242, 238, 234)  # #F2EEEA political outline
 FACTION = {
-    'japan': (200, 30, 30),
-    'red': (200, 30, 30),
-    'ussr': (196, 186, 70),
-    'yellow': (196, 186, 70),
-    'usa': (40, 80, 170),
-    'blue': (40, 80, 170),
-    'amber': (230, 90, 40),
+    'japan': FILL_CRIMSON,
+    'red': FILL_CRIMSON,
+    'ussr': (161, 162, 27),      # #A1A21B yellow-green faction land
+    'yellow': (161, 162, 27),
+    'usa': (9, 109, 185),        # #096DB9 Truman octagon
+    'blue': (9, 109, 185),
+    'amber': (226, 123, 43),     # #E27B2B fire-orange
 }
 
 
@@ -50,8 +54,8 @@ def ring_mask(view, rings, scale=1.0):
     return im
 
 
-def mute_outside(fr, view, subject_rings, desat=0.82, dim=0.70, alpha=1.0, outline=4):
-    """Grey the world outside subject_rings; keep subject colour + a light outline."""
+def mute_outside(fr, view, subject_rings, desat=0.90, dim=0.48, alpha=1.0, outline=4):
+    """Grey the world outside subject_rings (including ocean) to match ref4 ~#242424."""
     if not subject_rings or alpha <= 0:
         return
     mask = ring_mask(view, subject_rings, scale=1.0)
@@ -65,8 +69,9 @@ def mute_outside(fr, view, subject_rings, desat=0.82, dim=0.70, alpha=1.0, outli
     m = np.asarray(mask).astype(np.float32) / 255.0
     w = (1.0 - m) * float(alpha)
     try:
-        ocean = screen_ocean_mask(view, scale=1.0)
-        w = np.where(ocean, 0.0, w)
+        # Mute also desaturates ocean (ref4 f_0025 sea is #2E2E2E). We never
+        # *paint* ocean — fill_rings still clips to land.
+        screen_ocean_mask(view, scale=1.0)
     except Exception:
         pass
     arr[:, :, :3] = rgb * (1.0 - w[..., None]) + muted * w[..., None]
@@ -78,7 +83,7 @@ def mute_outside(fr, view, subject_rings, desat=0.82, dim=0.70, alpha=1.0, outli
         for ring in subject_rings:
             pts = project_ring(view, ring)
             if len(pts) >= 2:
-                d.line(pts + [pts[0]], fill=(255, 255, 255, int(230 * alpha)),
+                d.line(pts + [pts[0]], fill=OUTLINE_WHITE + (int(230 * alpha),),
                        width=max(3, min(5, int(outline))), joint='curve')
         fr.alpha_composite(rim)
 
@@ -109,7 +114,7 @@ def fill_rings(fr, view, rings, col, alpha=0.70, outline=4):
         for ring in rings:
             pts = project_ring(view, ring)
             if len(pts) >= 2:
-                rd.line(pts + [pts[0]], fill=(255, 255, 255, 230),
+                rd.line(pts + [pts[0]], fill=OUTLINE_WHITE + (230,),
                         width=max(3, min(5, int(outline))), joint='curve')
         fr.alpha_composite(rim)
 
@@ -117,18 +122,19 @@ def fill_rings(fr, view, rings, col, alpha=0.70, outline=4):
 def FactionTint(rings, a, b, faction='japan', alpha=0.70, host=None, txt='tint'):
     col = FACTION.get(faction, FACTION['japan'])
     e = dict(kind=KIND, style='tint', rings=[list(r) for r in rings], a=a, b=b,
-             faction=faction, col=col, alpha=float(alpha), txt=txt, layer='under')
+             faction=faction, col=col, alpha=float(alpha), txt=txt, layer='under',
+             border_pins=True, marker_d=50)
     return _emit(e, host)
 
 
-def MuteOutside(rings, a, b, desat=0.82, dim=0.70, host=None, txt='mute'):
+def MuteOutside(rings, a, b, desat=0.90, dim=0.48, host=None, txt='mute'):
     e = dict(kind=KIND, style='mute', rings=[list(r) for r in rings], a=a, b=b,
              desat=desat, dim=dim, txt=txt, layer='under')
     return _emit(e, host)
 
 
 def FrontLine(path, attackers=None, defenders=None, a=0, b=10,
-              marker_d=64, spacing=80, host=None, txt='front'):
+              marker_d=50, spacing=80, host=None, txt='front'):
     e = dict(kind=KIND_FRONT, path=list(path),
              attackers=list(attackers or []), defenders=list(defenders or []),
              a=a, b=b, marker_d=int(marker_d), spacing=int(spacing),
@@ -163,50 +169,99 @@ def corridor_poly(pts, half_w_deg=0.55):
     return left + list(reversed(right))
 
 
+def country_rings(name='Egypt'):
+    """Real Natural Earth admin-0 exterior rings (no kite hulls)."""
+    doc = load_json('ne_rings.json')
+    rings = doc['countries'][name]['admin0']
+    out = [[(float(x), float(y)) for x, y in ring] for ring in rings if len(ring) >= 3]
+    return out
+
+
 def nile_subject_rings():
-    """Single Nile-valley + delta polygon (NE populated-place coordinates)."""
+    """Nile valley + delta = union of NE 10m Egypt admin-1 governorates.
+
+    Source: Natural Earth 10m admin-1 (public domain), stored in data/ne_rings.json.
+    The Mediterranean coastline of the delta is the real coast, not a city-hull.
+    """
     global _NILE_RINGS
     if _NILE_RINGS is not None:
         return _NILE_RINGS
-    data = load_json('heatmap_points.json')
-    pts = [(p['lon'], p['lat'], float(p.get('pop_max') or 0), p.get('name', ''))
-           for p in data.get('egypt') or [] if p.get('pop_max', 0) > 0]
-    by = {p[3].lower(): (p[0], p[1]) for p in pts}
-    ordered = []
-    for name in ('aswan', 'luxor', 'qina', 'qena', 'sohag', 'asyut', 'asyūt',
-                 'minya', 'beni suef', 'el fayum', 'el giza', 'giza', 'cairo'):
-        if name in by and by[name] not in ordered:
-            ordered.append(by[name])
-    if len(ordered) < 4:
-        stem = [p for p in pts if 30.4 <= p[0] <= 33.2 and 23.8 <= p[1] <= 30.3]
-        stem.sort(key=lambda p: p[1])
-        ordered = [(p[0], p[1]) for p in stem]
-    stem_ll = _densify(ordered, step=0.30)
-    def _w(lo, la):
-        if la < 27.5:
-            return 0.30
-        if la < 29.6:
-            return 0.34
-        if la < 30.25:
-            return 0.42
-        return 0.55
-    body = _offset_var(stem_ll, _w) if len(stem_ll) >= 2 else list(stem_ll)
-    # delta fan merged as the northern cap (west Alexandria → east Port Said)
-    delta_pts = [(p[0], p[1]) for p in pts if p[1] >= 30.35 and 29.6 <= p[0] <= 32.4]
-    if delta_pts:
-        # include Cairo so the fan connects to the stem
-        if 'cairo' in by:
-            delta_pts.append(by['cairo'])
-        fan = _hull(delta_pts)
-        if fan and len(fan) >= 3:
-            # one ring: valley body ∪ delta fan (draw both; fill overlaps cleanly)
-            rings = [body, fan] if len(body) >= 3 else [fan]
-        else:
-            rings = [body] if len(body) >= 3 else []
-    else:
-        rings = [body] if len(body) >= 3 else []
-    _NILE_RINGS = rings
-    return rings
+    doc = load_json('ne_rings.json')
+    rings = doc['countries']['Egypt']['nile_admin1']
+    _NILE_RINGS = [[(float(x), float(y)) for x, y in ring] for ring in rings if len(ring) >= 3]
+    return _NILE_RINGS
+
+
+def rising_sun_pin(d=50):
+    """Ref4 f_0169 faction pin: ~50 px red disc, white radiating wedges."""
+    d = int(max(40, min(70, d)))
+    pad = 4
+    S = d + pad * 2
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    cx = cy = S / 2.0
+    r = d / 2.0
+    dr.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(200, 30, 30, 255))
+    n = 16
+    step = 360.0 / n
+    for i in range(0, n, 2):
+        a0 = math.radians(i * step - 90)
+        a1 = math.radians((i + 1) * step - 90)
+        pts = [(cx, cy),
+               (cx + r * math.cos(a0), cy + r * math.sin(a0)),
+               (cx + r * math.cos(a1), cy + r * math.sin(a1))]
+        dr.polygon(pts, fill=(255, 255, 255, 255))
+    return im
+
+
+def solid_pin(d=50, col=(200, 30, 30)):
+    """Ref4 f_0169 opposing-faction pin: solid ~50 px disc (no copied emblem)."""
+    d = int(max(40, min(70, d)))
+    pad = 4
+    S = d + pad * 2
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    cx = cy = S / 2.0
+    r = d / 2.0
+    dr.ellipse([cx - r, cy - r, cx + r, cy + r], fill=tuple(col) + (255,))
+    return im
+
+
+def pins_along_border(ring, n=8, side='in', offset_deg=0.28, lat_min=None):
+    """Place n pins just inside or outside a political ring, along its northern stretch."""
+    if not ring or len(ring) < 3:
+        return []
+    pts = list(ring)
+    if pts[0] != pts[-1]:
+        pts = pts + [pts[0]]
+    segs = []
+    total = 0.0
+    for a, b in zip(pts, pts[1:]):
+        # skip southern desert stretch if asked
+        mid_lat = (a[1] + b[1]) / 2.0
+        if lat_min is not None and mid_lat < lat_min:
+            continue
+        l = math.hypot(b[0] - a[0], b[1] - a[1])
+        segs.append((a, b, l, total))
+        total += l
+    if total < 1e-6 or not segs:
+        return []
+    out = []
+    for i in range(n):
+        goal = (i + 0.5) / n * total
+        for a, b, l, acc in segs:
+            if acc + l >= goal and l > 0:
+                u = (goal - acc) / l
+                lo = a[0] + (b[0] - a[0]) * u
+                la = a[1] + (b[1] - a[1]) * u
+                dlo, dla = b[0] - a[0], b[1] - a[1]
+                L = math.hypot(dlo, dla) or 1.0
+                # outward normal (approx, lon/lat)
+                nx, ny = dla / L, -dlo / L
+                sign = -1.0 if side == 'in' else 1.0
+                out.append((lo + sign * nx * offset_deg, la + sign * ny * offset_deg))
+                break
+    return out
 
 
 def _densify(pts, step=0.28):
@@ -268,11 +323,24 @@ def draw(fr, view, e, t):
     style = e.get('style') or 'tint'
     rings = e.get('rings') or []
     if style == 'mute':
-        mute_outside(fr, view, rings, desat=e.get('desat', 0.82),
-                     dim=e.get('dim', 0.70), alpha=al, outline=4)
+        mute_outside(fr, view, rings, desat=e.get('desat', 0.90),
+                     dim=e.get('dim', 0.48), alpha=al, outline=4)
     else:
         fill_rings(fr, view, rings, e.get('col') or FACTION['japan'],
                    alpha=float(e.get('alpha') or 0.70) * al, outline=4)
+        if e.get('border_pins', True):
+            from .core import paste as _paste
+            md = int(e.get('marker_d') or 50)
+            sun = e.setdefault('_sun_pin', rising_sun_pin(md))
+            disc = e.setdefault('_solid_pin', solid_pin(md, (200, 30, 30)))
+            for ring in rings:
+                for lo, la in pins_along_border(ring, n=8, side='in', lat_min=29.8):
+                    x, y = view(lo, la)
+                    _paste(fr, sun, x, y, al, 1.0)
+                for lo, la in pins_along_border(ring, n=8, side='out',
+                                                offset_deg=0.38, lat_min=30.0):
+                    x, y = view(lo, la)
+                    _paste(fr, disc, x, y, al, 1.0)
 
 
 def draw_front(fr, view, e, t):
@@ -322,24 +390,24 @@ def draw_front(fr, view, e, t):
                 return (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
             acc += l
         return pts[-1]
-    md = int(e.get('marker_d') or 64)
+    md = int(e.get('marker_d') or 50)
+    md = max(40, min(70, md))
     # defender row ahead of contact, attacker row on/behind
     n_atk = max(4, len(e.get('attackers') or []) or 6)
     n_def = max(4, len(e.get('defenders') or []) or 6)
     spacing = float(e.get('spacing') or 80)
-    # distribute along path in two camps split by contact
+    sun = e.setdefault('_sun_pin', rising_sun_pin(md))
+    disc = e.setdefault('_solid_pin', solid_pin(md, (200, 30, 30)))
     for i in range(n_atk):
         frac = max(0.0, min(0.98, (contact - (n_atk - i) * spacing) / max(total, 1)))
         if frac <= 0:
             continue
         x, y = _place(frac, None, None)
-        spr = soft_disc(md / 2, (220, 50, 40), (255, 230, 230), ring_w=3)
-        _paste(fr, spr, x, y, al, 1.0)
+        _paste(fr, sun, x, y, al, 1.0)
     for i in range(n_def):
         frac = max(0.02, min(0.99, (contact + 30 + i * spacing) / max(total, 1)))
         x, y = _place(frac, None, None)
-        spr = soft_disc(md / 2 * 0.9, (210, 200, 80), (255, 255, 230), ring_w=3)
-        _paste(fr, spr, x, y, al * (1.0 - 0.35 * advance), 1.0)
+        _paste(fr, disc, x, y, al * (1.0 - 0.35 * advance), 1.0)
 
 
 def egypt_front_path():

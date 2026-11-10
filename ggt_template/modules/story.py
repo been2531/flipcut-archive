@@ -143,7 +143,8 @@ def instantiate_modules(beats, total, data=None):
                 call_module('boundary', act, float(b['t0']) + 0.05, float(b.get('t1', total)),
                             focus=focus, host=dest, **kw)
             elif eng in ('label', 'extras', 'rings', 'stamp', 'kinetic', 'medallion',
-                         'count', 'caliper', 'arrow', 'date'):
+                         'count', 'caliper', 'arrow', 'date', 'explosion', 'road_sign',
+                         'flag_pin', 'hatch', 'shape_drop', 'inset', 'stat_pills', 'meridian'):
                 kw = {k: v for k, v in m.items() if k not in ('engine', 'action')}
                 call_module(eng, act, float(b['t0']) + 0.25, float(b.get('t1', total)),
                             focus=focus, host=over, **kw)
@@ -183,6 +184,8 @@ def subject_rings(spec='nile'):
     from . import boundary
     if spec in (None, True, 'nile', 'egypt'):
         return boundary.nile_subject_rings()
+    if spec in ('egypt_admin0', 'country', 'egypt-border'):
+        return boundary.country_rings('Egypt')
     if isinstance(spec, (list, tuple)) and spec and isinstance(spec[0], (list, tuple)):
         return list(spec)
     return boundary.nile_subject_rings()
@@ -199,6 +202,7 @@ def call_module(engine, action='show', t0=0.0, t1=10.0, focus=None, host=None, *
       timeline: set_year      (year= or date='1945-08-09')
       label / extras:
                 rings | stamp | kinetic | medallion | count | caliper | arrow
+                explosion | road_sign | flag_pin | hatch | shape_drop | inset | stat_pills
     Camera is not an element — put dive_through / hd on the beat focus;
     compile_story runs plan_glides (CLOSE_PULLOUT + DIVE_THROUGH).
     """
@@ -206,7 +210,8 @@ def call_module(engine, action='show', t0=0.0, t1=10.0, focus=None, host=None, *
     engine = str(engine or '').lower()
     action = str(action or 'show').lower()
     # allow engine='stamp' as shorthand for extras/stamp
-    if engine in ('rings', 'stamp', 'kinetic', 'medallion', 'count', 'caliper', 'arrow', 'date'):
+    if engine in ('rings', 'stamp', 'kinetic', 'medallion', 'count', 'caliper', 'arrow', 'date',
+                   'explosion', 'road_sign', 'flag_pin', 'hatch', 'shape_drop', 'inset', 'stat_pills', 'meridian'):
         action, engine = engine, 'label'
 
     if engine == 'boundary':
@@ -249,7 +254,7 @@ def call_module(engine, action='show', t0=0.0, t1=10.0, focus=None, host=None, *
         lon, lat = focus.get('lon'), focus.get('lat')
         key = {'t': t0, 'year': kw.get('year') or kw.get('date'),
                'label': kw.get('label') or '', 'lon': lon, 'lat': lat}
-        return Timeline([key], a=0.0, b=t1, host=host)
+        return Timeline([key], a=t0, b=t1, host=host)
 
     if engine in ('label', 'extras'):
         from . import extras
@@ -260,11 +265,11 @@ def call_module(engine, action='show', t0=0.0, t1=10.0, focus=None, host=None, *
                 action = 'kinetic'
             else:
                 return extras.TargetRings(float(lon or 0), float(lat or 0), t0, t1,
-                                          n=kw.get('n') or 3, outer_px=kw.get('outer_px') or 280,
+                                          n=kw.get('n') or 3, outer_px=kw.get('outer_px') or 360,
                                           host=host)
         if action in ('rings', 'target_rings'):
             return extras.TargetRings(float(lon or 0), float(lat or 0), t0, t1,
-                                      n=kw.get('n') or 3, outer_px=kw.get('outer_px') or 280,
+                                      n=kw.get('n') or 3, outer_px=kw.get('outer_px') or 360,
                                       host=host)
         if action == 'stamp':
             return extras.Stamp(t0, t1, lon=lon, lat=lat, d=kw.get('d') or 180, host=host)
@@ -274,8 +279,11 @@ def call_module(engine, action='show', t0=0.0, t1=10.0, focus=None, host=None, *
         if action in ('medallion', 'medal'):
             return extras.Medallion(kw.get('name') or kw.get('person') or '',
                                     faction=kw.get('faction') or 'japan',
-                                    a=t0, b=t1, lon=lon, lat=lat,
-                                    hero=bool(kw.get('hero')), host=host)
+                                    a=t0, b=t1, lon=lon if kw.get('x') is None else None,
+                                    lat=lat if kw.get('x') is None else None,
+                                    x=kw.get('x'), y=kw.get('y'),
+                                    hero=bool(kw.get('hero')),
+                                    shape=kw.get('shape') or 'octagon', host=host)
         if action in ('count', 'count_grid'):
             return extras.CountGrid(t0, t1, n=kw.get('n') or 24, cell=kw.get('cell') or 48, host=host)
         if action == 'caliper':
@@ -288,7 +296,35 @@ def call_module(engine, action='show', t0=0.0, t1=10.0, focus=None, host=None, *
         if action == 'date':
             from .timeline import Timeline
             return Timeline([{'t': t0, 'year': kw.get('date') or kw.get('year'),
-                              'lon': lon, 'lat': lat}], a=0.0, b=t1, host=host)
+                              'lon': lon, 'lat': lat}], a=t0, b=t1, host=host)
+        if action in ('explosion', 'glow', 'boom'):
+            return extras.ExplosionGlow(float(lon or 0), float(lat or 0), t0, t1,
+                                        r=kw.get('r') or 180, host=host)
+        if action in ('road_sign', 'roadsign', 'sign'):
+            return extras.RoadSign(t0, t1, top=kw.get('top') or 'GOOD CHOICE',
+                                   bottom=kw.get('bottom') or 'BAD CHOICE',
+                                   w=kw.get('w') or 280, x=kw.get('x'), y=kw.get('y'), host=host)
+        if action in ('flag_pin', 'flagpin', 'pin'):
+            return extras.FlagPin(float(lon or 0), float(lat or 0), t0, t1,
+                                  faction=kw.get('faction') or 'japan',
+                                  h=kw.get('h') or 50, host=host)
+        if action in ('hatch', 'hatch_zone'):
+            rings = subject_rings(kw.get('rings') or kw.get('subject'))
+            return extras.HatchZone(rings, t0, t1, spacing=kw.get('spacing') or 22, host=host)
+        if action in ('shape_drop', 'shapedrop'):
+            rings = subject_rings(kw.get('rings') or kw.get('subject'))
+            return extras.ShapeDrop(rings, t0, t1, dx=kw.get('dx') or 200,
+                                    dy=kw.get('dy') or -280, host=host)
+        if action in ('inset', 'inset_card'):
+            return extras.InsetCard(kw.get('title') or '', kw.get('rows') or [], t0, t1,
+                                    xy=kw.get('xy'), host=host)
+        if action in ('meridian', 'date_line'):
+            return extras.Meridian(float(kw.get('lon') or lon or 0), t0, t1,
+                                   stroke=kw.get('stroke') or 6,
+                                   dashed=bool(kw.get('dashed')), host=host)
+        if action in ('stat_pills', 'pills'):
+            return extras.StatPills(kw.get('items') or [], t0, t1,
+                                    x=kw.get('x') or 90, y0=kw.get('y0') or 240, host=host)
     raise ValueError(f'unknown engine/action {engine}/{action}')
 
 

@@ -112,6 +112,8 @@ def demo_heatmap():
     ], TOTAL)
     el = []
     heatmap_from_ne_egypt(0.15, TOTAL, host=el)
+    from modules import extras
+    extras.ExplosionGlow(31.24, 30.04, a=1.8, b=TOTAL, r=180, host=el)
     return render_clip('sample_heatmap', keys, holds, el, title='HEATMAP  ·  Natural Earth POP_MAX')
 
 
@@ -120,6 +122,11 @@ def demo_timeline():
     plan = compile_story('story_suez_cape.json')
     keys, holds = plan['cam_keys'], set(plan['holds'])
     el = list(plan.get('elements') or [])
+    from modules import extras
+    extras.StatPills([('Suez', '4.8'), ('Cape', '9.3'), ('Hormuz', '20.7')],
+                     a=5.50, b=TOTAL, x=90, y0=240, host=el)
+    extras.InsetCard('EIA 2024', [('Suez', '4.8'), ('Cape', '9.3')],
+                     a=5.50, b=TOTAL, xy=(90, 430), host=el)
     print('story plan', json.dumps(plan['report'], default=str), 'errors', plan['errors'],
           'kinds', [e.get('kind') for e in el])
     return render_clip('sample_timeline', keys, holds, el, title='TIMELINE + STORY  ·  2023→2024 EIA')
@@ -133,12 +140,15 @@ def demo_boundary():
     ], TOTAL)
     el = []
     from modules import boundary
-    rings = boundary.nile_subject_rings()
+    rings = boundary.country_rings('Egypt')
     boundary.MuteOutside(rings, 0.4, TOTAL, host=el)
     boundary.FactionTint(rings, 0.55, TOTAL, faction='japan', alpha=0.72, host=el)
     front = boundary.FrontLine(boundary.egypt_front_path(), a=1.4, b=TOTAL,
-                               marker_d=64, spacing=80, host=el)
+                               marker_d=50, spacing=80, host=el)
     boundary.Steamroll(front, 3.2, 7.4)
+    from modules import extras
+    extras.HatchZone(rings, 5.6, TOTAL, spacing=22, width=4, host=el)
+    extras.ShapeDrop(rings, 2.0, TOTAL, dx=200, dy=-280, host=el)
     return render_clip('sample_boundary', keys, holds, el, title='BOUNDARY  ·  mute + faction + steamroll')
 
 
@@ -151,16 +161,21 @@ def demo_label():
     rings = boundary.nile_subject_rings()
     boundary.MuteOutside(rings, 0.35, TOTAL, host=el)
     boundary.FactionTint(rings, 0.50, TOTAL, faction='amber', alpha=0.70, host=el)
-    extras.TargetRings(31.25, 30.05, a=1.35, b=TOTAL, n=3, outer_px=280, stroke=5, host=el)
+    extras.TargetRings(31.25, 30.05, a=1.35, b=TOTAL, n=3, outer_px=360, stroke=8, host=el)
+    extras.FlagPin(31.25, 30.05, a=1.50, b=TOTAL, faction='japan', h=50, host=el)
+    extras.CurvedArrow((32.35, 31.05), (31.45, 30.18), a=1.80, b=TOTAL, host=el)
     tlmod.Timeline([{'t': 1.70, 'year': '1945-08-09', 'lon': 31.25, 'lat': 30.05}],
-                   a=0.0, b=TOTAL, host=el)
+                   a=1.70, b=TOTAL, host=el)
     extras.Stamp(a=2.20, b=TOTAL, lon=31.05, lat=29.7, d=180, host=el)
+    extras.CountGrid(2.40, TOTAL, n=24, cell=48, origin=(80, 1180), host=el)
     extras.KineticTrail('History is never what they taught you',
                         a=3.4, b=TOTAL, anchor=(W/2, 1180), fs=40, host=el)
     extras.Medallion('Hirohito', faction='japan', a=2.00, b=TOTAL,
                      x=W*0.28, y=H*0.34, host=el)
     extras.Medallion('Truman', faction='usa', a=2.00, b=TOTAL,
                      x=W*0.72, y=H*0.34, host=el)
+    extras.RoadSign(a=4.80, b=TOTAL, top='GOOD CHOICE', bottom='BAD CHOICE',
+                    w=280, x=W*0.78, y=980, host=el)
     return render_clip('sample_label', keys, holds, el, title='LABEL  ·  date + stamp + kinetic + pair')
 
 
@@ -174,10 +189,10 @@ def demo_camera():
     rings = boundary.nile_subject_rings()
     boundary.MuteOutside(rings, 0.35, TOTAL, host=el)
     boundary.FactionTint(rings, 0.55, TOTAL, faction='japan', alpha=0.74, host=el)
-    extras.TargetRings(31.25, 30.05, a=7.05, b=TOTAL, n=3, outer_px=280, stroke=5, host=el)
+    extras.TargetRings(31.25, 30.05, a=7.05, b=TOTAL, n=3, outer_px=360, stroke=8, host=el)
     from modules import timeline as tlmod
     tlmod.Timeline([{'t': 7.25, 'year': '1945-08-09', 'lon': 31.25, 'lat': 30.05}],
-                   a=0, b=TOTAL, host=el)
+                   a=7.25, b=TOTAL, host=el)
     return render_clip('sample_camera', keys, holds, el, title='CAMERA  ·  tilt roll + dive-through')
 
 
@@ -220,13 +235,16 @@ def contact_sheet(all_shots):
 REF4 = Path('/workspace/research/ggt_refs/frames/ref4_6fps')
 QA = HERE / 'QA'
 # module → (our_t, ref4_frame) pairs chosen to match mute/rings/pins/date grammar
+# factory time → the ref4 frame that shows the SAME visual moment/technique
+# (ref4 timestamps: f_0025 mute t≈4s, f_0055 rings+gold date t≈9s,
+#  f_0121 medallions t≈20s, f_0169 crimson fill + rising-sun pins t≈28s)
 VS_PAIRS = {
     'network':  [(4.0, 'f_0169.jpg'), (6.8, 'f_0169.jpg')],
     'flow':     [(4.0, 'f_0169.jpg'), (6.8, 'f_0169.jpg')],
     'heatmap':  [(4.0, 'f_0025.jpg'), (6.8, 'f_0055.jpg')],
     'timeline': [(4.0, 'f_0055.jpg'), (6.8, 'f_0169.jpg')],
     'boundary': [(4.0, 'f_0169.jpg'), (6.8, 'f_0169.jpg')],
-    'label':    [(4.0, 'f_0055.jpg'), (6.8, 'f_0055.jpg')],
+    'label':    [(4.0, 'f_0055.jpg'), (6.8, 'f_0121.jpg')],
     'camera':   [(4.0, 'f_0025.jpg'), (9.2, 'f_0055.jpg')],
 }
 

@@ -8,7 +8,7 @@ TeleGeography data is CC BY-NC-SA 3.0 and is not used.
 from __future__ import annotations
 import math
 from PIL import Image, ImageDraw, ImageFilter
-from .core import (CYAN, CYAN_DIM, RED, WHITE, INK, W, H, env, ease, ease_out,
+from .core import (CYAN, CYAN_DIM, RED, WHITE, INK, W, H, AMBER, env, ease, ease_out,
                    great_circle, partial, project_path, thick_line, soft_disc,
                    paste, text_sprite, load_json, glow_lines, dwell_needed,
                    dive_react, load_library_prop, point_along, live_float)
@@ -87,12 +87,20 @@ def draw(fr, view, e, t):
         cut_u = ease_out(min(1.0, (t - cut_t) / 0.55))
 
     draw_dur = e.get('draw_dur', 2.4)
+    if e.get('mute', True):
+        from . import boundary
+        rings = e.get('rings') or boundary.country_rings('Egypt')
+        boundary.mute_outside(fr, view, rings, desat=0.90, dim=0.48, alpha=al, outline=4)
+        if e.get('faction_fill', True):
+            boundary.fill_rings(fr, view, rings, (163, 0, 2),
+                                alpha=0.62 * al, outline=4)
     d = ImageDraw.Draw(fr, 'RGBA')
     xy = _node_xy(view, nodes)
 
     links = e['links']
     nL = max(1, len(links))
-    live_segs, dead_segs = [], []
+    live_ew, live_ns, dead_segs = [], [], []
+    ortho = e.get('orthogonal', True)
     for i, lk in enumerate(links):
         try:
             a_ll, b_ll = _link_ll(nodes_by_id, lk)
@@ -101,6 +109,9 @@ def draw(fr, view, e, t):
         gc = great_circle(a_ll[0], a_ll[1], b_ll[0], b_ll[1], n=48)
         pts = project_path(view, gc)
         stagger = e['a'] + 0.15 + (i / nL) * 1.1
+        ns = bool(ortho) and abs(b_ll[1] - a_ll[1]) >= abs(b_ll[0] - a_ll[0])
+        if ns:
+            stagger = stagger + 0.80  # Bible M2: second group 0.80s later
         u = ease((t - stagger) / draw_dur)
         if u <= 0:
             continue
@@ -112,16 +123,19 @@ def draw(fr, view, e, t):
                 continue
             dead_segs.append((Q, vis))
         else:
-            live_segs.append(Q)
-            if 0.08 < u < 0.995 and len(Q) >= 2:
-                hx, hy = Q[-1]
-                pr = 7 + 3 * math.sin(t * 8 + i)
-                d.ellipse([hx - pr, hy - pr, hx + pr, hy + pr], fill=(255, 255, 255, int(200 * al)))
+            # skip very short traces so they don't read as cyan edge stubs
+            if len(Q) >= 2:
+                sl = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(Q, Q[1:]))
+                if sl >= 14:
+                    (live_ns if ns else live_ew).append(Q)
 
-    glow_lines(fr, live_segs, CYAN, 12, blur=7, extra=18, alpha=int(140 * al))
+    glow_lines(fr, live_ew, CYAN, 12, blur=7, extra=18, alpha=int(140 * al))
+    glow_lines(fr, live_ns, AMBER, 12, blur=7, extra=18, alpha=int(140 * al))
     d = ImageDraw.Draw(fr, 'RGBA')
-    for Q in live_segs:
+    for Q in live_ew:
         thick_line(d, Q, CYAN + (int(230 * al),), 12, outline=True)
+    for Q in live_ns:
+        thick_line(d, Q, AMBER + (int(230 * al),), 12, outline=True)
     for Q, vis in dead_segs:
         col = (int(CYAN[0] + (RED[0] - CYAN[0]) * cut_u),
                int(CYAN[1] + (RED[1] - CYAN[1]) * cut_u),
@@ -178,6 +192,7 @@ def draw(fr, view, e, t):
                        priority=pri, ax=x, ay=ay)
 
     # travelling plane on the longest live link (library prop)
+    live_segs = live_ew + live_ns
     if live_segs:
         track = max(live_segs, key=lambda Q: sum(
             math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(Q, Q[1:])) if len(Q) > 1 else 0)

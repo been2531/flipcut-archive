@@ -1,12 +1,14 @@
 """Harvest extras — rings, stamps, counts, medallions, kinetic, caliper, arrows.
 
 Drawn by factory HANDLERS so demos do not depend on live anim constructors.
+Also ports RoadSign / ExplosionGlow / FlagPin / hatch / shape-drop / inset / stat pills.
 """
 from __future__ import annotations
 import math
-from PIL import Image, ImageDraw, ImageFilter
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFilter, ImageOps, ImageChops, ImageEnhance
 from .core import (W, H, WHITE, INK, RED, GOLD, AMBER, env, ease, ease_out, paste,
-                   text_sprite, font, soft_disc, live_float, spring)
+                   text_sprite, font, soft_disc, live_float, spring, ROOT)
 
 KIND_RINGS = 'factory_rings'
 KIND_STAMP = 'factory_stamp'
@@ -15,6 +17,14 @@ KIND_MEDAL = 'factory_medallion'
 KIND_KINETIC = 'factory_kinetic'
 KIND_CALIPER = 'factory_caliper'
 KIND_ARROW = 'factory_arrow'
+KIND_EXPLOSION = 'factory_explosion'
+KIND_ROADSIGN = 'factory_roadsign'
+KIND_FLAGPIN = 'factory_flagpin'
+KIND_HATCH = 'factory_hatch'
+KIND_SHAPEDROP = 'factory_shapedrop'
+KIND_INSET = 'factory_inset'
+KIND_STATPILLS = 'factory_statpills'
+KIND_MERIDIAN = 'factory_meridian'
 
 MONTHS = ['January','February','March','April','May','June',
           'July','August','September','October','November','December']
@@ -28,7 +38,8 @@ def format_date(val):
     if len(s) >= 10 and s[4] == '-' and s[7] == '-':
         try:
             y, m, d = int(s[0:4]), int(s[5:7]), int(s[8:10])
-            return f"{MONTHS[m-1]} {d}, {y}"
+            suf = 'th' if 10 <= d % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(d % 10, 'th')
+            return f"{MONTHS[m-1]} {d}{suf}, {y}"
         except (ValueError, IndexError):
             return s
     return s
@@ -44,11 +55,14 @@ def _emit(e, host):
         return e
 
 
-def TargetRings(lon, lat, a, b, n=3, outer_px=280, stroke=5, col=None,
+# sampled from ref4 t=9s rings / date: mean gold #CAA736 = (202, 167, 54)
+RING_GOLD = (202, 167, 54)
+
+def TargetRings(lon, lat, a, b, n=3, outer_px=360, stroke=8, col=None,
                 spin_deg_s=20, expand=(20, 160), host=None, txt='rings'):
     e = dict(kind=KIND_RINGS, lon=float(lon), lat=float(lat), a=a, b=b,
              n=int(n), outer_px=int(outer_px), stroke=int(stroke),
-             col=tuple(col or AMBER), spin=float(spin_deg_s),
+             col=tuple(col or RING_GOLD), spin=float(spin_deg_s),
              expand=tuple(expand), txt=txt, layer='over')
     return _emit(e, host)
 
@@ -61,11 +75,11 @@ def draw_rings(fr, view, e, t):
     if not (-80 <= x <= W + 80 and -80 <= y <= H + 80):
         return
     n = max(2, int(e.get('n') or 3))
-    outer = float(e.get('outer_px') or 280)
-    # keep outer diameter in the 240–320 band
-    outer = max(240.0, min(320.0, outer))
-    stroke = max(4, min(6, int(e.get('stroke') or 5)))
-    col = e.get('col') or AMBER
+    outer = float(e.get('outer_px') or 360)
+    # measured outer width ~360–420 px on the 1080 frame (f_0055)
+    outer = max(240.0, min(420.0, outer))
+    stroke = max(6, min(10, int(e.get('stroke') or 8)))
+    col = e.get('col') or RING_GOLD
     exp0, exp1 = e.get('expand') or (20, 160)
     grow = ease(min(1.0, max(0.0, (t - e['a']) / 0.55)))
     spin = float(e.get('spin') or 20) * (t - e['a'])
@@ -173,19 +187,133 @@ def draw_count(fr, view, e, t):
 
 
 def Medallion(name, faction='japan', a=0, b=10, d=None, lon=None, lat=None,
-              x=None, y=None, host=None, hero=False):
-    dw = 0.34 * W if hero else 0.20 * W
+              x=None, y=None, host=None, hero=False, shape='octagon'):
+    dw = 0.25 * W if hero else 0.25 * W  # ref4 t=20s ~270 px (0.25 W)
     e = dict(kind=KIND_MEDAL, name=str(name), faction=faction, a=a, b=b,
              d=float(d or dw), lon=lon, lat=lat, x=x, y=y, hero=bool(hero),
-             txt=name, layer='top')
+             shape=shape or 'octagon', txt=name, layer='top')
     return _emit(e, host)
 
 
 _FACTION_COL = {
-    'japan': (200, 30, 30), 'red': (200, 30, 30),
-    'ussr': (196, 186, 70), 'yellow': (196, 186, 70),
-    'usa': (40, 80, 170), 'blue': (40, 80, 170),
+    'japan': (161, 3, 18), 'red': (161, 3, 18),      # #A10312
+    'ussr': (161, 162, 27), 'yellow': (161, 162, 27),
+    'usa': (9, 109, 185), 'blue': (9, 109, 185),      # #096DB9
 }
+
+_PORTRAITS = {
+    'hirohito': 'hirohito_dress_uniform.jpg',
+    'truman': 'truman_loc_1945.jpg',
+    'harry s. truman': 'truman_loc_1945.jpg',
+    'harry truman': 'truman_loc_1945.jpg',
+}
+
+
+def _portrait_path(name):
+    key = (name or '').lower().strip()
+    fn = _PORTRAITS.get(key)
+    if fn is None:
+        for k, v in _PORTRAITS.items():
+            if k in key or key in k:
+                fn = v
+                break
+    if not fn:
+        return None
+    for base in (ROOT / 'assets' / 'portraits',
+                 Path('/workspace/ggt_factory/assets/portraits'),
+                 Path('/workspace/wt-ggt-factory/ggt_template/assets/portraits')):
+        cand = base / fn
+        if cand.is_file():
+            return cand
+    return None
+
+
+def _octagon_pts(cx, cy, r):
+    return [(cx + r * __import__('math').cos(__import__('math').radians(-90 + i * 45 + 22.5)),
+             cy + r * __import__('math').sin(__import__('math').radians(-90 + i * 45 + 22.5)))
+            for i in range(8)]
+
+
+def _medallion_sprite(name, faction='japan', d=270, shape='octagon'):
+    """Copy of anim.faction_medallion_sprite: angular octagon, thin grey border,
+    faction fill, greyscale portrait crop, gold name pill on the lower rim."""
+    import math
+    col = _FACTION_COL.get(faction, (161, 3, 18))
+    src = _portrait_path(name)
+    S = 4
+    D = int(d * S)
+    m = Image.new('L', (D, D), 0)
+    md = ImageDraw.Draw(m)
+    cx = cy = D / 2
+    r = D * 0.485
+    if shape != 'octagon':
+        md.ellipse([cx - r, cy - r, cx + r, cy + r], fill=255)
+    else:
+        md.polygon(_octagon_pts(cx, cy, r), fill=255)
+    bg = Image.new('RGBA', (D, D), col + (255,))
+    bg.putalpha(m)
+    if src is not None:
+        p = Image.open(src).convert('RGBA')
+        if p.height > p.width * 1.1:
+            p = p.crop((0, 0, p.width, int(p.height * 0.48)))
+        side = min(p.width, p.height)
+        left = (p.width - side) // 2
+        top = max(0, int((p.height - side) * 0.02))
+        if top + side > p.height:
+            top = p.height - side
+        p = p.crop((left, top, left + side, top + side)).resize((D, D), Image.LANCZOS)
+        g = ImageOps.grayscale(p)
+        p = Image.merge('RGBA', (g, g, g, Image.new('L', (D, D), 255)))
+        p = ImageEnhance.Contrast(ImageEnhance.Brightness(p).enhance(1.08)).enhance(1.22)
+        pl = Image.new('RGBA', (D, D))
+        pl.paste(p, (0, 0))
+        pl.putalpha(ImageChops.multiply(pl.getchannel('A'), m))
+    else:
+        # flat greyscale bust fallback (no photo)
+        pl = Image.new('RGBA', (D, D), (0, 0, 0, 0))
+        pd = ImageDraw.Draw(pl)
+        br = int(D * 0.18)
+        pd.ellipse([D/2 - br, D*0.28 - br, D/2 + br, D*0.28 + br], fill=(230, 230, 230, 240))
+        pd.polygon([(D*0.22, D*0.82), (D*0.78, D*0.82), (D*0.68, D*0.48), (D*0.32, D*0.48)],
+                   fill=(210, 210, 210, 240))
+        pl.putalpha(ImageChops.multiply(pl.getchannel('A'), m))
+    ring = Image.new('RGBA', (D, D), (0, 0, 0, 0))
+    rd = ImageDraw.Draw(ring)
+    grey = (145, 150, 158, 255)
+    lip = (50, 52, 58, 210)
+    tw = max(3, D // 60)
+    if shape == 'octagon':
+        pts2 = _octagon_pts(cx, cy, r)
+        rd.line(pts2 + [pts2[0]], fill=lip, width=max(2, S))
+        rd.line(pts2 + [pts2[0]], fill=grey, width=tw)
+    else:
+        rd.ellipse([cx - r, cy - r, cx + r, cy + r], outline=lip, width=max(2, S))
+        rd.ellipse([cx - r, cy - r, cx + r, cy + r], outline=grey, width=tw)
+    out = Image.new('RGBA', (D, D), (0, 0, 0, 0))
+    out.alpha_composite(bg)
+    out.alpha_composite(pl)
+    out.alpha_composite(ring)
+    out = out.resize((int(d), int(d)), Image.LANCZOS)
+    mask = out.getchannel('A')
+    pad = 18
+    canvas = Image.new('RGBA', (int(d) + pad * 2, int(d) + pad * 2 + 42), (0, 0, 0, 0))
+    sh = Image.new('RGBA', (int(d), int(d)), (0, 0, 0, 0))
+    sh.putalpha(mask.point(lambda v: int(v * 0.40)))
+    canvas.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)), (pad + 4, pad + 6))
+    canvas.alpha_composite(out, (pad, pad))
+    if name:
+        ft = font(max(18, int(d) // 11))
+        bb = ft.getbbox(name)
+        tw_, th = bb[2] - bb[0], bb[3] - bb[1]
+        pw, ph = tw_ + 28, th + 14
+        pill = Image.new('RGBA', (pw, ph), (0, 0, 0, 0))
+        pd = ImageDraw.Draw(pill)
+        pd.rounded_rectangle([0, 0, pw - 1, ph - 1], radius=ph // 2, fill=(18, 18, 22, 250))
+        pd.text((pw / 2, ph / 2), name, font=ft, fill=(232, 200, 70, 255), anchor='mm')
+        canvas.alpha_composite(pill, ((canvas.width - pw) // 2, pad + int(d) - ph // 2 - 2))
+    box = canvas.getbbox()
+    return canvas.crop(box) if box else canvas
+
 
 
 def draw_medallion(fr, view, e, t):
@@ -200,22 +328,16 @@ def draw_medallion(fr, view, e, t):
         x = e.get('x') if e.get('x') is not None else W * 0.32
         y = e.get('y') if e.get('y') is not None else H * 0.36
     y = y + live_float(t, amp=6.0, period=3.1, seed=hash(e.get('name') or '') % 9)
-    D = int(e.get('d') or 0.20 * W)
-    D = max(int(0.14 * W), min(int(0.40 * W), D))
-    col = _FACTION_COL.get(e.get('faction') or 'japan', (200, 30, 30))
-    im = Image.new('RGBA', (D + 8, D + 8), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    m = 4
-    d.ellipse([m, m, D + m, D + m], fill=col + (230,), outline=(180, 180, 180, 230), width=5)
-    # greyscale bust placeholder (flat)
-    br = int(D * 0.18)
-    d.ellipse([m + D/2 - br, m + D*0.28 - br, m + D/2 + br, m + D*0.28 + br], fill=(230, 230, 230, 240))
-    d.polygon([(m + D*0.22, m + D*0.82), (m + D*0.78, m + D*0.82),
-               (m + D*0.68, m + D*0.48), (m + D*0.32, m + D*0.48)], fill=(210, 210, 210, 240))
+    D = int(e.get('d') or 0.25 * W)
+    D = max(int(0.22 * W), min(int(0.32 * W), D))
+    cache = e.setdefault('_spr', {})
+    key = (e.get('name'), e.get('faction'), D, e.get('shape') or 'octagon')
+    im = cache.get(key)
+    if im is None:
+        im = _medallion_sprite(e.get('name') or '', e.get('faction') or 'japan',
+                               d=D, shape=e.get('shape') or 'octagon')
+        cache[key] = im
     paste(fr, im, x, y, al, sc)
-    # name pill overlapping lower rim ~35%
-    pill = text_sprite(str(e.get('name') or ''), size=28, col=WHITE, stroke=5)
-    paste(fr, pill, x, y + D * 0.32, al, 1.0)
 
 
 def KineticTrail(text, a, b, anchor=None, fs=40, col=None, host=None):
@@ -272,8 +394,10 @@ def draw_caliper(fr, view, e, t):
     fr.alpha_composite(ov)
     mx, my = (x0 + x1) / 2, (y0 + y1) / 2
     # number sits 18 px off the line, rotation = 0
-    mx += 0 if abs(px) > abs(py) else 18
-    my += 18 if abs(px) <= abs(py) else 0
+    # keep the number clear of the stroke (measured gap vs flow line)
+    clear = 32
+    mx += 0 if abs(px) > abs(py) else clear
+    my += clear if abs(px) <= abs(py) else 0
     fs = max(42, int(e.get('fs') or 48))
     spr = text_sprite(str(e.get('text') or ''), size=fs, col=e.get('col') or WHITE, stroke=7)
     # clamp into safe area
@@ -342,6 +466,286 @@ def draw_arrow(fr, view, e, t):
     fr.alpha_composite(ov)
 
 
+
+def ExplosionGlow(lon, lat, a, b, r=180, host=None, txt='explosion'):
+    """Soft orange city bloom copied from ref4 fire / mushroom glow (#E27B2B)."""
+    e = dict(kind=KIND_EXPLOSION, lon=float(lon), lat=float(lat), a=a, b=b,
+             r=int(r), txt=txt, layer='over')
+    return _emit(e, host)
+
+
+def _explosion_sprite(r=180):
+    s = int(r * 2 + 24)
+    im = Image.new('RGBA', (s, s), (0, 0, 0, 0))
+    cx = cy = s // 2
+    d = ImageDraw.Draw(im)
+    for rad, col, a in (
+        (r, (226, 123, 43), 100),
+        (int(r * 0.68), (255, 186, 74), 170),
+        (int(r * 0.32), (255, 248, 230), 230),
+    ):
+        d.ellipse([cx - rad, cy - rad, cx + rad, cy + rad], fill=col + (a,))
+    for i in range(12):
+        ang = i * math.pi / 6.0
+        d.line([(cx, cy), (cx + math.cos(ang) * r, cy + math.sin(ang) * r)],
+               fill=(255, 230, 160, 130), width=max(4, r // 28))
+    return im.filter(ImageFilter.GaussianBlur(4))
+
+
+def draw_explosion(fr, view, e, t):
+    if t < e['a'] or t > e['b']:
+        return
+    al, sc = env(t, e['a'], e['b'], 0.22, 0.20)
+    if al <= 0:
+        return
+    pulse = 0.92 + 0.10 * math.sin((t - e['a']) * 5.5)
+    x, y = view(e['lon'], e['lat'])
+    y = y + live_float(t, amp=4.0, period=3.2, seed=4)
+    r = max(80, min(240, int(e.get('r') or 180)))
+    spr = _explosion_sprite(r)
+    paste(fr, spr, x, y, al, sc * pulse)
+
+
+def RoadSign(a, b, top='GOOD CHOICE', bottom='BAD CHOICE', w=280,
+             x=None, y=None, host=None, txt='road_sign'):
+    """Two-panel choice sign copied from ref4 ~48s (yellow over crimson)."""
+    e = dict(kind=KIND_ROADSIGN, a=a, b=b, top=str(top), bottom=str(bottom),
+             w=int(w), x=x if x is not None else W * 0.78,
+             y=y if y is not None else 980.0, txt=txt, layer='top', chrome=True)
+    return _emit(e, host)
+
+
+def _road_sign_sprite(top, bottom, w=280):
+    h = int(w * 0.78)
+    pole_h = int(h * 0.32)
+    canv = Image.new('RGBA', (w + 24, h + pole_h + 12), (0, 0, 0, 0))
+    d = ImageDraw.Draw(canv)
+    cx = (w + 24) // 2
+    d.rectangle([cx - 6, h - 10, cx + 6, h + pole_h], fill=(200, 200, 205, 255))
+    d.rounded_rectangle([10, 8, w + 12, h - 4], radius=16,
+                        fill=(24, 24, 26, 255), outline=(230, 230, 230, 255), width=4)
+    mid = 8 + (h - 12) // 2
+    d.rounded_rectangle([16, 14, w + 6, mid - 4], radius=10, fill=(234, 196, 42, 255))
+    d.rounded_rectangle([16, mid + 4, w + 6, h - 12], radius=10, fill=(163, 0, 2, 255))
+    ts = text_sprite((top or '').upper()[:18], size=max(20, w // 12), col=(20, 20, 22), stroke=2)
+    bs = text_sprite((bottom or '').upper()[:18], size=max(20, w // 12), col=WHITE, stroke=2)
+    paste(canv, ts, (w + 24) / 2, (14 + mid - 4) / 2, 1, 1)
+    paste(canv, bs, (w + 24) / 2, (mid + 4 + h - 12) / 2, 1, 1)
+    return canv
+
+
+def draw_roadsign(fr, view, e, t):
+    if t < e['a'] or t > e['b']:
+        return
+    al, sc = env(t, e['a'], e['b'], 0.18, 0.18)
+    if al <= 0:
+        return
+    spr = _road_sign_sprite(e.get('top') or 'GOOD CHOICE',
+                            e.get('bottom') or 'BAD CHOICE',
+                            int(e.get('w') or 280))
+    paste(fr, spr, float(e.get('x') or W * 0.78), float(e.get('y') or 980), al, sc)
+
+
+def FlagPin(lon, lat, a, b, faction='japan', h=50, host=None, txt=None):
+    """Map pin: rising-sun disc for japan, solid disc for other factions (ref4 ~50px)."""
+    e = dict(kind=KIND_FLAGPIN, lon=float(lon), lat=float(lat), a=a, b=b,
+             faction=faction, h=int(h), txt=txt or f'flag:{faction}', layer='over')
+    return _emit(e, host)
+
+
+def draw_flagpin(fr, view, e, t):
+    if t < e['a'] or t > e['b']:
+        return
+    from .boundary import rising_sun_pin, solid_pin, FACTION
+    al, sc = env(t, e['a'], e['b'], 0.18, 0.16)
+    if al <= 0:
+        return
+    x, y = view(e['lon'], e['lat'])
+    y = y + live_float(t, amp=3.0, period=3.0, seed=5)
+    d = max(40, min(70, int(e.get('h') or 50)))
+    faction = (e.get('faction') or 'japan').lower()
+    spr = rising_sun_pin(d) if faction in ('japan', 'red') else solid_pin(d, FACTION.get(faction, (200, 30, 30)))
+    paste(fr, spr, x, y, al, sc)
+
+
+def HatchZone(rings, a, b, col=None, spacing=22, width=4, host=None, txt='hatch'):
+    """Diagonal crimson hatch clipped to a political ring (forbidden-zone treatment)."""
+    e = dict(kind=KIND_HATCH, rings=rings, a=a, b=b,
+             col=tuple(col or (163, 0, 2)), spacing=int(spacing), width=int(width),
+             txt=txt, layer='under')
+    return _emit(e, host)
+
+
+def draw_hatch(fr, view, e, t):
+    if t < e['a'] or t > e['b']:
+        return
+    from .core import project_path
+    al, sc = env(t, e['a'], e['b'], 0.35, 0.25)
+    if al <= 0:
+        return
+    mask = Image.new('L', fr.size, 0)
+    md = ImageDraw.Draw(mask)
+    for ring in (e.get('rings') or []):
+        pts = project_path(view, ring)
+        if len(pts) >= 3:
+            md.polygon(pts, fill=255)
+    ov = Image.new('RGBA', fr.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    col = tuple(e.get('col') or (163, 0, 2))
+    sp = max(12, min(36, int(e.get('spacing') or 22)))
+    ww = max(2, min(8, int(e.get('width') or 4)))
+    fw, fh = fr.size
+    for i in range(-fh, fw + fh, sp):
+        d.line([(i, 0), (i + fh, fh)], fill=col + (170,), width=ww)
+    r, g, b, a = ov.split()
+    a = ImageChops.multiply(a, mask)
+    ov = Image.merge('RGBA', (r, g, b, a))
+    if al < 1:
+        ov.putalpha(a.point(lambda p: int(p * al)))
+    fr.alpha_composite(ov)
+
+
+def ShapeDrop(rings, a, b, dx=200, dy=-280, col=None, alpha=0.88, host=None, txt='shape_drop'):
+    """Detached filled country silhouette offset in screen space (ref shape-drop)."""
+    e = dict(kind=KIND_SHAPEDROP, rings=rings, a=a, b=b,
+             dx=int(dx), dy=int(dy), col=tuple(col or (163, 0, 2)),
+             fill_alpha=float(alpha), txt=txt, layer='over')
+    return _emit(e, host)
+
+
+def draw_shapedrop(fr, view, e, t):
+    if t < e['a'] or t > e['b']:
+        return
+    from .core import project_path
+    al, sc = env(t, e['a'], e['b'], 0.28, 0.20)
+    if al <= 0:
+        return
+    u = ease_out(min(1.0, max(0.0, (t - e['a']) / 0.55)))
+    dx = int(e.get('dx') or 200) * u
+    dy = int(e.get('dy') or -280) * u
+    ov = Image.new('RGBA', fr.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    col = tuple(e.get('col') or (163, 0, 2))
+    fa = float(e.get('fill_alpha') or 0.88)
+    for ring in (e.get('rings') or []):
+        pts = [(p[0] + dx, p[1] + dy) for p in project_path(view, ring)]
+        if len(pts) >= 3:
+            d.polygon(pts, fill=col + (int(230 * al * fa),))
+            d.line(pts + [pts[0]], fill=(242, 238, 234) + (int(240 * al),), width=4)
+    fr.alpha_composite(ov)
+
+
+def InsetCard(title, rows, a, b, xy=None, host=None, txt='inset'):
+    """Labeled inset card: title plus up to two name/figure rows (one figure each)."""
+    clean = []
+    for row in (rows or [])[:2]:
+        if isinstance(row, (list, tuple)) and len(row) >= 2:
+            clean.append((str(row[0]), str(row[1])))
+    e = dict(kind=KIND_INSET, title=str(title or ''), rows=clean, a=a, b=b,
+             xy=tuple(xy or (90, 240)), txt=txt, layer='top', chrome=True)
+    return _emit(e, host)
+
+
+def draw_inset(fr, view, e, t):
+    if t < e['a'] or t > e['b']:
+        return
+    al, sc = env(t, e['a'], e['b'], 0.22, 0.18)
+    if al <= 0:
+        return
+    rows = e.get('rows') or []
+    w, h = 360, 70 + 52 * max(1, len(rows))
+    card = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(card)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=18,
+                        fill=(18, 18, 20, 220), outline=(202, 167, 54, 230), width=3)
+    title = text_sprite(str(e.get('title') or '')[:18], size=28, col=(202, 167, 54), stroke=2)
+    paste(card, title, w / 2, 28, 1, 1)
+    for i, (name, fig) in enumerate(rows):
+        y = 70 + i * 52
+        ns = text_sprite(str(name)[:16], size=24, col=WHITE, stroke=2)
+        fs = text_sprite(str(fig)[:10], size=24, col=(202, 167, 54), stroke=2)
+        paste(card, ns, 110, y, 1, 1)
+        paste(card, fs, w - 90, y, 1, 1)
+    x, y = e.get('xy') or (90, 240)
+    paste(fr, card, x + w / 2, y + h / 2, al, sc)
+
+
+def StatPills(items, a, b, x=90, y0=240, host=None, txt='stat_pills'):
+    """Up to three chrome pills on the left margin (word + one figure each)."""
+    clean = []
+    for row in (items or [])[:3]:
+        if isinstance(row, (list, tuple)) and len(row) >= 2:
+            clean.append((str(row[0]), str(row[1])))
+    e = dict(kind=KIND_STATPILLS, items=clean, a=a, b=b, x=float(x), y0=float(y0),
+             txt=txt, layer='top', chrome=True)
+    return _emit(e, host)
+
+
+def draw_statpills(fr, view, e, t):
+    if t < e['a'] or t > e['b']:
+        return
+    al, sc = env(t, e['a'], e['b'], 0.22, 0.18)
+    if al <= 0:
+        return
+    x = float(e.get('x') or 90)
+    y0 = float(e.get('y0') or 240)
+    for i, (word, fig) in enumerate(e.get('items') or []):
+        label = f"{word}  {fig}"
+        spr = text_sprite(label[:22], size=28, col=WHITE, stroke=5)
+        # pill backdrop
+        pw, ph = spr.size[0] + 36, spr.size[1] + 18
+        pill = Image.new('RGBA', (pw, ph), (0, 0, 0, 0))
+        d = ImageDraw.Draw(pill)
+        d.rounded_rectangle([0, 0, pw - 1, ph - 1], radius=ph // 2,
+                            fill=(20, 20, 22, 210), outline=(202, 167, 54, 200), width=2)
+        paste(pill, spr, pw / 2, ph / 2, 1, 1)
+        paste(fr, pill, x + pw / 2, y0 + i * (ph + 16), al, sc)
+
+
+
+def Meridian(lon, a, b, col=None, stroke=6, dashed=False, host=None, txt='meridian'):
+    """Gold historic meridian or dashed date-line (GGT Brazil t=10s / Diomede t=20s)."""
+    e = dict(kind=KIND_MERIDIAN, lon=float(lon), a=a, b=b,
+             col=tuple(col or RING_GOLD), stroke=int(stroke), dashed=bool(dashed),
+             txt=txt, layer='over')
+    return _emit(e, host)
+
+
+def draw_meridian(fr, view, e, t):
+    if t < e['a'] or t > e['b']:
+        return
+    al, sc = env(t, e['a'], e['b'], 0.25, 0.20)
+    if al <= 0:
+        return
+    lon = float(e['lon'])
+    pts = []
+    lat = -80.0
+    while lat <= 80.0:
+        pts.append(view(lon, lat))
+        lat += 1.5
+    ov = Image.new('RGBA', fr.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    col = tuple(e.get('col') or RING_GOLD) + (int(230 * al),)
+    w = max(3, min(10, int(e.get('stroke') or 6)))
+    if e.get('dashed'):
+        # break into short dashes
+        on, off = 18, 12
+        acc = 0.0
+        draw = True
+        for a, b in zip(pts, pts[1:]):
+            seg = ((a[0]-b[0])**2 + (a[1]-b[1])**2) ** 0.5
+            if draw:
+                d.line([a, b], fill=col, width=w)
+            acc += seg
+            if draw and acc >= on:
+                acc = 0; draw = False
+            elif (not draw) and acc >= off:
+                acc = 0; draw = True
+    else:
+        d.line(pts, fill=col, width=w)
+    fr.alpha_composite(ov)
+
+
 DRAW = {
     KIND_RINGS: draw_rings,
     KIND_STAMP: draw_stamp,
@@ -350,4 +754,12 @@ DRAW = {
     KIND_KINETIC: draw_kinetic,
     KIND_CALIPER: draw_caliper,
     KIND_ARROW: draw_arrow,
+    KIND_EXPLOSION: draw_explosion,
+    KIND_ROADSIGN: draw_roadsign,
+    KIND_FLAGPIN: draw_flagpin,
+    KIND_HATCH: draw_hatch,
+    KIND_SHAPEDROP: draw_shapedrop,
+    KIND_INSET: draw_inset,
+    KIND_STATPILLS: draw_statpills,
+    KIND_MERIDIAN: draw_meridian,
 }

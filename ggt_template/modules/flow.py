@@ -305,6 +305,16 @@ def _seq_lightup(fr, view, e, t, al):
         inside = (min(xs) <= head[0] <= max(xs)) and (min(ys) <= head[1] <= max(ys))
         if inside and name not in crossed:
             crossed[name] = t
+    # paint NE country fills for regions we can resolve (no bbox rectangles)
+    _SEQ_NE = {'Red Sea': 'Egypt'}
+    if crossed:
+        from . import boundary
+        for name in crossed:
+            country = _SEQ_NE.get(name)
+            if not country:
+                continue
+            rings = boundary.country_rings(country)
+            boundary.fill_rings(fr, view, rings, (163, 0, 2), alpha=0.40 * al, outline=4)
 
 
 def _maybe_caliper(fr, view, e, t, highlight):

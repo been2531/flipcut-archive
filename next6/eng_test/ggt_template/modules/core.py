@@ -32,6 +32,7 @@ HOLD_PAN_H_S = 0.021    # HOLD_DRIFT: legal band 0.004–0.030, above detector f
 HOLD_ROT_DEG_S = 0.55   # CAM_TILT_ROLL hold rot (legal 0.05–0.80, was 0.082)
 GLIDE_ROLL_DEG_S = 4.5  # CAM_TILT_ROLL glide bank rate (2.5–8.0)
 GLIDE_ROLL_PEAK = 12.0  # max |d roll / dt| during a glide
+GLIDE_ROLL_MAX_DEG = 8.0  # cap absolute bank so mid-dive never blacks the corners
 REACT_ZOOM_PEAK = 0.32  # CAM_REACT_DIVE default peak log-zoom rate (under ZOOM_CAP)
 
 CAM_REACT_S = 0.35
@@ -333,7 +334,7 @@ def glide_roll(t, keys, holds):
         else:
             dur = max(1e-6, b[0] - a[0])
             # peak rate = GLIDE_ROLL_DEG_S * EASE_PEAK ≈ 8.4 °/s (cap 12)
-            bank = sign * GLIDE_ROLL_DEG_S * dur
+            bank = sign * min(GLIDE_ROLL_MAX_DEG, GLIDE_ROLL_DEG_S * dur)
             rot_at[b[0]] = bank
             sign *= -1.0
     if t <= keys[0][0]:
@@ -456,30 +457,39 @@ def build_mercator(src=BM_EQ, cache=MERC_CACHE, size=MERC_W):
     return im
 
 def crop_basemap(merc, cam):
-    """Crop the mercator world to the camera and resize to WxH."""
+    """Crop the mercator world to the camera and resize to WxH.
+
+    When the camera is banked we sample a larger rectangle, rotate, then
+    center-crop so the 1080×1920 frame never shows fillcolor corners.
+    """
     k, Xc, Yc = cam.k, cam.Xc, cam.Yc
-    x0, y0 = Xc - W/2*k, Yc - H/2*k
-    x1, y1 = Xc + W/2*k, Yc + H/2*k
-    # sample via resize of padded crop
+    rot = float(getattr(cam, 'rot', 0) or 0)
+    theta = math.radians(abs(rot)) if abs(rot) > 0.05 else 0.0
+    extra_w = (W * math.cos(theta) + H * math.sin(theta) - W)
+    extra_h = (W * math.sin(theta) + H * math.cos(theta) - H)
+    Wp = int(math.ceil(W + extra_w + 4)) if theta else W
+    Hp = int(math.ceil(H + extra_h + 4)) if theta else H
+    x0, y0 = Xc - Wp / 2 * k, Yc - Hp / 2 * k
+    x1, y1 = Xc + Wp / 2 * k, Yc + Hp / 2 * k
     ocean = (8, 28, 48)
-    canvas = Image.new('RGB', (W, H), ocean)
-    # map texture coords
+    canvas = Image.new('RGB', (Wp, Hp), ocean)
     mw, mh = merc.size
-    # If the requested rect is inside, crop+resize; else paste
     ix0, iy0, ix1, iy1 = int(math.floor(x0)), int(math.floor(y0)), int(math.ceil(x1)), int(math.ceil(y1))
     sx0, sy0 = max(0, ix0), max(0, iy0)
     sx1, sy1 = min(mw, ix1), min(mh, iy1)
-    if sx1-sx0 < 2 or sy1-sy0 < 2:
-        return canvas
+    if sx1 - sx0 < 2 or sy1 - sy0 < 2:
+        return canvas.crop((0, 0, W, H)) if (Wp, Hp) != (W, H) else canvas
     piece = merc.crop((sx0, sy0, sx1, sy1))
-    # where does this sit on screen?
-    dx0 = (sx0 - x0)/k; dy0 = (sy0 - y0)/k
-    dx1 = (sx1 - x0)/k; dy1 = (sy1 - y0)/k
-    tw, th = max(1, int(dx1-dx0)), max(1, int(dy1-dy0))
+    dx0 = (sx0 - x0) / k; dy0 = (sy0 - y0) / k
+    dx1 = (sx1 - x0) / k; dy1 = (sy1 - y0) / k
+    tw, th = max(1, int(dx1 - dx0)), max(1, int(dy1 - dy0))
     piece = piece.resize((tw, th), Image.BILINEAR)
     canvas.paste(piece, (int(dx0), int(dy0)))
-    if abs(cam.rot) > 0.05:
-        canvas = canvas.rotate(-cam.rot, resample=Image.BILINEAR, expand=False, fillcolor=ocean)
+    if abs(rot) > 0.05:
+        canvas = canvas.rotate(-rot, resample=Image.BILINEAR, expand=False, fillcolor=ocean)
+        left = max(0, (Wp - W) // 2)
+        top = max(0, (Hp - H) // 2)
+        canvas = canvas.crop((left, top, left + W, top + H))
     return canvas
 
 

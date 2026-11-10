@@ -1,0 +1,1036 @@
+{
+  "network": {
+    "cam_keys": [
+      [
+        0.0,
+        18.0,
+        24.0,
+        178.5
+      ],
+      [
+        1.0,
+        18.0,
+        24.0,
+        105
+      ],
+      [
+        4.842857142857143,
+        18.0,
+        24.0,
+        105
+      ],
+      [
+        6.2,
+        30.0,
+        29.0,
+        48
+      ],
+      [
+        9.45,
+        30.0,
+        29.0,
+        48
+      ],
+      [
+        10.0,
+        30.0,
+        29.0,
+        48
+      ]
+    ],
+    "holds": [
+      1.0,
+      4.8429,
+      6.2,
+      9.45,
+      10.0
+    ],
+    "glides": [
+      {
+        "t0": 0.0,
+        "t1": 1.0,
+        "dur": 1.0,
+        "pan_s": 0.0,
+        "zoom_s": 0.4117647058823529,
+        "hold": false
+      }
+    ],
+    "hold_segs": [
+      {
+        "t0": 1.0,
+        "t1": 4.842857142857143,
+        "dur": 3.8428571428571434,
+        "pan_s": 0.0,
+        "zoom_s": 0.0
+      },
+      {
+        "t0": 4.842857142857143,
+        "t1": 6.2,
+        "dur": 1.3571428571428568,
+        "pan_s": 0.11410096487998639,
+        "zoom_s": 0.4000000000000001
+      },
+      {
+        "t0": 6.2,
+        "t1": 9.45,
+        "dur": 3.249999999999999,
+        "pan_s": 0.0,
+        "zoom_s": 0.0
+      },
+      {
+        "t0": 9.45,
+        "t1": 10.0,
+        "dur": 0.5500000000000007,
+        "pan_s": 0.0,
+        "zoom_s": 0.0
+      }
+    ],
+    "peak_pan": 0.2801,
+    "peak_zoom_frac_s": 0.992,
+    "peak_acc": 8.3132,
+    "sample_texts": {
+      "0.0": [],
+      "4.0": [
+        "London",
+        "Marseille",
+        "Alexandria",
+        "Djibouti"
+      ]
+    },
+    "blocking_compact": {
+      "CAM_SMOOTH": {
+        "count": 3,
+        "examples": [
+          "CAM_SMOOTH zoom 41.2%/s > 40.0%/s on 0.00-1.00s",
+          "CAM_SMOOTH peak frame zoom 99.2%/s > 40.0%/s",
+          "CAM_SMOOTH peak pan accel 8.313 H/s\u00b2 > 1.2"
+        ]
+      },
+      "HOLD_ZOOM": {
+        "count": 1,
+        "examples": [
+          "HOLD_ZOOM hold 4.84-6.20s hd 105.0\u219248.0 ratio 2.188 > 1.22"
+        ]
+      },
+      "CAM_REACT": {
+        "count": 1,
+        "examples": [
+          "CAM_REACT no pan/bearing response within 0.35s after 'Alexandria cut' at 6.60s (\u0394pan=0.0011H \u0394zoom=0.0000 \u0394rot=0.027\u00b0)"
+        ]
+      },
+      "CLUTTER": {
+        "count": 26,
+        "examples": [
+          "CLUTTER t=0.40s 4 labels > 3: ['London', 'Marseille', 'Alexandria', 'Djibouti']",
+          "CLUTTER t=0.60s 4 labels > 3: ['London', 'Marseille', 'Alexandria', 'Djibouti']",
+          "CLUTTER t=0.80s 4 labels > 3: ['London', 'Marseille', 'Alexandria', 'Djibouti']",
+          "CLUTTER t=1.00s 4 labels > 3: ['London', 'Marseille', 'Alexandria', 'Djibouti']",
+          "CLUTTER t=1.20s 4 labels > 3: ['London', 'Marseille', 'Alexandria', 'Djibouti']",
+          "CLUTTER t=1.40s 4 labels > 3: ['London', 'Marseille', 'Alexandria', 'Djibouti']",
+          "CLUTTER t=1.60s 4 labels > 3: ['London', 'Marseille', 'Alexandria', 'Djibouti']",
+          "CLUTTER t=1.80s 4 labels > 3: ['London', 'Marseille', 'Alexandria', 'Djibouti']"
+        ]
+      },
+      "LDOT": {
+        "count": 134,
+        "examples": [
+          "LDOT t=0.40s node 'london' within 140px of label 'London' (network disc reads as a leader-dot)",
+          "LDOT t=0.40s node 'marseille' within 140px of label 'Marseille' (network disc reads as a leader-dot)",
+          "LDOT t=0.40s node 'alexandria' within 140px of label 'Alexandria' (network disc reads as a leader-dot)",
+          "LDOT t=0.40s node 'djibouti' within 140px of label 'Djibouti' (network disc reads as a leader-dot)",
+          "LDOT t=0.60s node 'london' within 140px of label 'London' (network disc reads as a leader-dot)",
+          "LDOT t=0.60s node 'marseille' within 140px of label 'Marseille' (network disc reads as a leader-dot)",
+          "LDOT t=0.60s node 'alexandria' within 140px of label 'Alexandria' (network disc reads as a leader-dot)",
+          "LDOT t=0.60s node 'djibouti' within 140px of label 'Djibouti' (network disc reads as a leader-dot)"
+        ]
+      },
+      "UI": {
+        "count": 47,
+        "examples": [
+          "UI t=0.80s 'Djibouti' under YouTube UI (y>1500 or right-rail)",
+          "UI t=1.00s 'Djibouti' under YouTube UI (y>1500 or right-rail)",
+          "UI t=1.20s 'Djibouti' under YouTube UI (y>1500 or right-rail)",
+          "UI t=1.40s 'Djibouti' under YouTube UI (y>1500 or right-rail)",
+          "UI t=1.60s 'Djibouti' under YouTube UI (y>1500 or right-rail)",
+          "UI t=1.80s 'Djibouti' under YouTube UI (y>1500 or right-rail)",
+          "UI t=2.00s 'Djibouti' under YouTube UI (y>1500 or right-rail)",
+          "UI t=2.20s 'Djibouti' under YouTube UI (y>1500 or right-rail)"
+        ]
+      },
+      "EDGE": {
+        "count": 37,
+        "examples": [
+          "EDGE t=1.00s 'Djibouti' < 40px from frame edge",
+          "EDGE t=1.20s 'Djibouti' < 40px from frame edge",
+          "EDGE t=1.40s 'Djibouti' < 40px from frame edge",
+          "EDGE t=1.60s 'Djibouti' < 40px from frame edge",
+          "EDGE t=1.80s 'Djibouti' < 40px from frame edge",
+          "EDGE t=2.00s 'Djibouti' < 40px from frame edge",
+          "EDGE t=2.20s 'Djibouti' < 40px from frame edge",
+          "EDGE t=5.00s 'Djibouti' < 40px from frame edge"
+        ]
+      },
+      "CUT": {
+        "count": 24,
+        "examples": [
+          "CUT t=5.20s 'Djibouti' box (896.5, 1258.1, 1072.5, 1321.1) touches frame",
+          "CUT t=5.40s 'London' box (-68.0, 213.3, 100.0, 269.3) touches frame",
+          "CUT t=5.40s 'Djibouti' box (906.8, 1311.2, 1082.8, 1374.2) touches frame",
+          "CUT t=5.60s 'Marseille' box (-52.6, 454.9, 150.4, 510.9) touches frame",
+          "CUT t=5.60s 'Djibouti' box (913.6, 1372.5, 1089.6, 1435.5) touches frame",
+          "CUT t=5.80s 'Djibouti' box (916.1, 1443.2, 1092.1, 1506.2) touches frame",
+          "CUT t=6.00s 'Djibouti' box (913.2, 1524.7, 1089.2, 1587.7) touches frame",
+          "CUT t=6.20s 'Djibouti' box (912.0, 1614.9, 1088.0, 1677.9) touches frame"
+        ]
+      },
+      "DWELL": {
+        "count": 1,
+        "examples": [
+          "DWELL 'Alexandria CUT' visible 0.20s < 1.20s (6.60-6.60)"
+        ]
+      },
+      "CHURN": {
+        "count": 3,
+        "examples": [
+          "CHURN text-set changes at 5.60s and 5.80s (\u0394=0.20s < 0.8)",
+          "CHURN text-set changes at 5.80s and 6.60s (\u0394=0.80s < 0.8)",
+          "CHURN text-set changes at 6.60s and 6.80s (\u0394=0.20s < 0.8)"
+        ]
+      },
+      "CHROME": {
+        "count": 1,
+        "examples": [
+          "CHROME demo title sprite stays visible for the full 10s (> 2.5s)"
+        ]
+      }
+    },
+    "n_blocking_raw": 278
+  },
+  "flow": {
+    "cam_keys": [
+      [
+        0.0,
+        56.5,
+        25.5,
+        71.39999999999999
+      ],
+      [
+        1.0,
+        56.5,
+        25.5,
+        42
+      ],
+      [
+        3.3583333333333334,
+        56.5,
+        25.5,
+        42
+      ],
+      [
+        4.4,
+        42.0,
+        16.0,
+        72
+      ],
+      [
+        6.2774843873333,
+        42.0,
+        16.0,
+        72
+      ],
+      [
+        7.2,
+        28.0,
+        -8.0,
+        100
+      ],
+      [
+        9.45,
+        28.0,
+        -8.0,
+        100
+      ],
+      [
+        10.0,
+        28.0,
+        -8.0,
+        100
+      ]
+    ],
+    "holds": [
+      1.0,
+      3.3583,
+      4.4,
+      6.2775,
+      7.2,
+      9.45,
+      10.0
+    ],
+    "glides": [
+      {
+        "t0": 0.0,
+        "t1": 1.0,
+        "dur": 1.0,
+        "pan_s": 0.0,
+        "zoom_s": 0.41176470588235287,
+        "hold": false
+      }
+    ],
+    "hold_segs": [
+      {
+        "t0": 1.0,
+        "t1": 3.3583333333333334,
+        "dur": 2.3583333333333334,
+        "pan_s": 0.0,
+        "zoom_s": 0.0
+      },
+      {
+        "t0": 3.3583333333333334,
+        "t1": 4.4,
+        "dur": 1.041666666666667,
+        "pan_s": 0.2788418794735403,
+        "zoom_s": 0.3999999999999999
+      },
+      {
+        "t0": 4.4,
+        "t1": 6.2774843873333,
+        "dur": 1.8774843873332996,
+        "pan_s": 0.0,
+        "zoom_s": 0.0
+      },
+      {
+        "t0": 6.2774843873333,
+        "t1": 7.2,
+        "dur": 0.9225156126667002,
+        "pan_s": 0.34999999999999987,
+        "zoom_s": 0.3035178984024008
+      },
+      {
+        "t0": 7.2,
+        "t1": 9.45,
+        "dur": 2.249999999999999,
+        "pan_s": 0.0,
+        "zoom_s": 0.0
+      },
+      {
+        "t0": 9.45,
+        "t1": 10.0,
+        "dur": 0.5500000000000007,
+        "pan_s": 0.0,
+        "zoom_s": 0.0
+      }
+    ],
+    "peak_pan": 0.4279,
+    "peak_zoom_frac_s": 0.992,
+    "peak_acc": 12.7448,
+    "sample_texts": {
+      "4.0": [
+        "4.8M b/d",
+        "9.3M b/d",
+        "Strait of Hormuz  20.7M b/d"
+      ],
+      "6.8": [
+        "4.8M b/d",
+        "9.3M b/d",
+        "Strait of Hormuz  20.7M b/d"
+      ],
+      "9.2": [
+        "4.8M b/d",
+        "9.3M b/d",
+        "Strait of Hormuz  20.7M b/d"
+      ]
+    },
+    "blocking_compact": {
+      "CAM_SMOOTH": {
+        "count": 4,
+        "examples": [
+          "CAM_SMOOTH zoom 41.2%/s > 40.0%/s on 0.00-1.00s",
+          "CAM_SMOOTH peak frame pan 0.428 H/s > 0.35",
+          "CAM_SMOOTH peak frame zoom 99.2%/s > 40.0%/s",
+          "CAM_SMOOTH peak pan accel 12.745 H/s\u00b2 > 1.2"
+        ]
+      },
+      "HOLD_ZOOM": {
+        "count": 2,
+        "examples": [
+          "HOLD_ZOOM hold 3.36-4.40s hd 42.0\u219272.0 ratio 1.714 > 1.22",
+          "HOLD_ZOOM hold 6.28-7.20s hd 72.0\u2192100.0 ratio 1.389 > 1.22"
+        ]
+      },
+      "WORDS": {
+        "count": 49,
+        "examples": [
+          "WORDS t=0.40s 'Strait of Hormuz  20.7M b/d' has 5 words > 3",
+          "WORDS t=0.60s 'Strait of Hormuz  20.7M b/d' has 5 words > 3",
+          "WORDS t=0.80s 'Strait of Hormuz  20.7M b/d' has 5 words > 3",
+          "WORDS t=1.00s 'Strait of Hormuz  20.7M b/d' has 5 words > 3",
+          "WORDS t=1.20s 'Strait of Hormuz  20.7M b/d' has 5 words > 3",
+          "WORDS t=1.40s 'Strait of Hormuz  20.7M b/d' has 5 words > 3",
+          "WORDS t=1.60s 'Strait of Hormuz  20.7M b/d' has 5 words > 3",
+          "WORDS t=1.80s 'Strait of Hormuz  20.7M b/d' has 5 words > 3"
+        ]
+      },
+      "NUMBERS": {
+        "count": 41,
+        "examples": [
+          "NUMBERS t=2.00s 2 number-labels > 1: ['4.8M b/d', 'Strait of Hormuz  20.7M b/d']",
+          "NUMBERS t=2.20s 2 number-labels > 1: ['4.8M b/d', 'Strait of Hormuz  20.7M b/d']",
+          "NUMBERS t=2.40s 3 number-labels > 1: ['4.8M b/d', '9.3M b/d', 'Strait of Hormuz  20.7M b/d']",
+          "NUMBERS t=2.60s 3 number-labels > 1: ['4.8M b/d', '9.3M b/d', 'Strait of Hormuz  20.7M b/d']",
+          "NUMBERS t=2.80s 3 number-labels > 1: ['4.8M b/d', '9.3M b/d', 'Strait of Hormuz  20.7M b/d']",
+          "NUMBERS t=3.00s 3 number-labels > 1: ['4.8M b/d', '9.3M b/d', 'Strait of Hormuz  20.7M b/d']",
+          "NUMBERS t=3.20s 3 number-labels > 1: ['4.8M b/d', '9.3M b/d', 'Strait of Hormuz  20.7M b/d']",
+          "NUMBERS t=3.40s 3 number-labels > 1: ['4.8M b/d', '9.3M b/d', 'Strait of Hormuz  20.7M b/d']"
+        ]
+      },
+      "EDGE": {
+        "count": 49,
+        "examples": [
+          "EDGE t=2.00s '4.8M b/d' < 40px from frame edge",
+          "EDGE t=2.20s '4.8M b/d' < 40px from frame edge",
+          "EDGE t=2.40s '4.8M b/d' < 40px from frame edge",
+          "EDGE t=2.40s '9.3M b/d' < 40px from frame edge",
+          "EDGE t=2.60s '4.8M b/d' < 40px from frame edge",
+          "EDGE t=2.60s '9.3M b/d' < 40px from frame edge",
+          "EDGE t=2.80s '4.8M b/d' < 40px from frame edge",
+          "EDGE t=2.80s '9.3M b/d' < 40px from frame edge"
+        ]
+      },
+      "OVERLAP": {
+        "count": 6,
+        "examples": [
+          "OVERLAP t=2.40s '4.8M b/d' \u2229 '9.3M b/d' = 1.00 of smaller",
+          "OVERLAP t=2.60s '4.8M b/d' \u2229 '9.3M b/d' = 1.00 of smaller",
+          "OVERLAP t=2.80s '4.8M b/d' \u2229 '9.3M b/d' = 1.00 of smaller",
+          "OVERLAP t=3.00s '4.8M b/d' \u2229 '9.3M b/d' = 1.00 of smaller",
+          "OVERLAP t=3.20s '4.8M b/d' \u2229 '9.3M b/d' = 1.00 of smaller",
+          "OVERLAP t=3.40s '4.8M b/d' \u2229 '9.3M b/d' = 1.00 of smaller"
+        ]
+      },
+      "CUT": {
+        "count": 31,
+        "examples": [
+          "CUT t=4.00s 'Strait of Hormuz  20.7M b/d' box (547.3, 761.5, 1121.3, 826.5) touches frame",
+          "CUT t=4.20s 'Strait of Hormuz  20.7M b/d' box (598.3, 728.5, 1172.3, 793.5) touches frame",
+          "CUT t=4.40s 'Strait of Hormuz  20.7M b/d' box (642.7, 700.3, 1216.7, 765.3) touches frame",
+          "CUT t=4.60s 'Strait of Hormuz  20.7M b/d' box (641.7, 700.4, 1215.7, 765.4) touches frame",
+          "CUT t=4.80s 'Strait of Hormuz  20.7M b/d' box (640.6, 699.8, 1214.6, 764.8) touches frame",
+          "CUT t=5.00s 'Strait of Hormuz  20.7M b/d' box (639.6, 698.7, 1213.6, 763.7) touches frame",
+          "CUT t=5.20s 'Strait of Hormuz  20.7M b/d' box (638.6, 698.0, 1212.6, 763.0) touches frame",
+          "CUT t=5.40s 'Strait of Hormuz  20.7M b/d' box (637.5, 698.1, 1211.5, 763.1) touches frame"
+        ]
+      },
+      "CHURN": {
+        "count": 1,
+        "examples": [
+          "CHURN text-set changes at 2.00s and 2.40s (\u0394=0.40s < 0.8)"
+        ]
+      },
+      "CHROME": {
+        "count": 1,
+        "examples": [
+          "CHROME demo title sprite stays visible for the full 10s (> 2.5s)"
+        ]
+      }
+    },
+    "n_blocking_raw": 184
+  },
+  "heatmap": {
+    "cam_keys": [
+      [
+        0.0,
+        31.2,
+        27.5,
+        37.4
+      ],
+      [
+        1.0,
+        31.2,
+        27.5,
+        22
+      ],
+      [
+        5.363636363636363,
+        31.2,
+        27.5,
+        22
+      ],
+      [
+        6.5,
+        31.2,
+        29.6,
+        12
+      ],
+      [
+        9.45,
+        31.2,
+        29.6,
+        12
+      ],
+      [
+        10.0,
+        31.2,
+        29.6,
+        12
+      ]
+    ],
+    "holds": [
+      1.0,
+      5.3636,
+      6.5,
+      9.45,
+      10.0
+    ],
+    "glides": [
+      {
+        "t0": 0.0,
+        "t1": 1.0,
+        "dur": 1.0,
+        "pan_s": 0.0,
+        "zoom_s": 0.4117647058823529,
+        "hold": false
+      }
+    ],
+    "hold_segs": [
+      {
+        "t0": 1.0,
+        "t1": 5.363636363636363,
+        "dur": 4.363636363636363,
+        "pan_s": 0.0,
+        "zoom_s": 0.0
+      },
+      {
+        "t0": 5.363636363636363,
+        "t1": 6.5,
+        "dur": 1.1363636363636367,
+        "pan_s": 0.10870588235294122,
+        "zoom_s": 0.39999999999999986
+      },
+      {
+        "t0": 6.5,
+        "t1": 9.45,
+        "dur": 2.9499999999999993,
+        "pan_s": 0.0,
+        "zoom_s": 0.0
+      },
+      {
+        "t0": 9.45,
+        "t1": 10.0,
+        "dur": 0.5500000000000007,
+        "pan_s": 0.0,
+        "zoom_s": 0.0
+      }
+    ],
+    "peak_pan": 0.3731,
+    "peak_zoom_frac_s": 0.992,
+    "peak_acc": 11.1067,
+    "sample_texts": {
+      "4.0": [
+        "El Giza  2.7M",
+        "Aswan  313,442",
+        "Luxor  609,248",
+        "Alexandria  4.2M",
+        "Cairo  11.9M"
+      ],
+      "6.8": [
+        "El Giza  2.7M",
+        "Alexandria  4.2M",
+        "Cairo  11.9M"
+      ],
+      "9.2": [
+        "El Giza  2.7M",
+        "Alexandria  4.2M",
+        "Cairo  11.9M"
+      ]
+    },
+    "blocking_compact": {
+      "CAM_SMOOTH": {
+        "count": 4,
+        "examples": [
+          "CAM_SMOOTH zoom 41.2%/s > 40.0%/s on 0.00-1.00s",
+          "CAM_SMOOTH peak frame pan 0.373 H/s > 0.35",
+          "CAM_SMOOTH peak frame zoom 99.2%/s > 40.0%/s",
+          "CAM_SMOOTH peak pan accel 11.107 H/s\u00b2 > 1.2"
+        ]
+      },
+      "HOLD_ZOOM": {
+        "count": 1,
+        "examples": [
+          "HOLD_ZOOM hold 5.36-6.50s hd 22.0\u219212.0 ratio 1.833 > 1.22"
+        ]
+      },
+      "CLUTTER": {
+        "count": 31,
+        "examples": [
+          "CLUTTER t=0.20s 5 labels > 3: ['El Giza  2.7M', 'Aswan  313,442', 'Luxor  609,248', 'Alexandria  4.2M', 'Cairo  11.9M']",
+          "CLUTTER t=0.40s 5 labels > 3: ['El Giza  2.7M', 'Aswan  313,442', 'Luxor  609,248', 'Alexandria  4.2M', 'Cairo  11.9M']",
+          "CLUTTER t=0.60s 5 labels > 3: ['El Giza  2.7M', 'Aswan  313,442', 'Luxor  609,248', 'Alexandria  4.2M', 'Cairo  11.9M']",
+          "CLUTTER t=0.80s 5 labels > 3: ['El Giza  2.7M', 'Aswan  313,442', 'Luxor  609,248', 'Alexandria  4.2M', 'Cairo  11.9M']",
+          "CLUTTER t=1.00s 5 labels > 3: ['El Giza  2.7M', 'Aswan  313,442', 'Luxor  609,248', 'Alexandria  4.2M', 'Cairo  11.9M']",
+          "CLUTTER t=1.20s 5 labels > 3: ['El Giza  2.7M', 'Aswan  313,442', 'Luxor  609,248', 'Alexandria  4.2M', 'Cairo  11.9M']",
+          "CLUTTER t=1.40s 5 labels > 3: ['El Giza  2.7M', 'Aswan  313,442', 'Luxor  609,248', 'Alexandria  4.2M', 'Cairo  11.9M']",
+          "CLUTTER t=1.60s 5 labels > 3: ['El Giza  2.7M', 'Aswan  313,442', 'Luxor  609,248', 'Alexandria  4.2M', 'Cairo  11.9M']"
+        ]
+      },
+      "NUMBERS": {
+        "count": 50,
+        "examples": [
+          "NUMBERS t=0.20s 5 number-labels > 1: ['El Giza  2.7M', 'Aswan  313,442', 'Luxor  609,248', 'Alexandria  4.2M', 'Cairo  11.9M']",
+          "NUMBERS t=0.40s 5 number-labels > 1: ['El Giza  2.7M', 'Aswan  313,442', 'Luxor  609,248', 'Alexandria  4.2M', 'Cairo  11.9M']",
+          "NUMBERS t=0.60s 5 number-labels > 1: ['El Giza  2.7M', 'Aswan  313,442', 'Luxor  609,248', 'Alexandria  4.2M', 'Cairo  11.9M']",
+          "NUMBERS t=0.80s 5 number-labels > 1: ['El Giza  2.7M', 'Aswan  313,442', 'Luxor  609,248', 'Alexandria  4.2M', 'Cairo  11.9M']",
+          "NUMBERS t=1.00s 5 number-labels > 1: ['El Giza  2.7M', 'Aswan  313,442', 'Luxor  609,248', 'Alexandria  4.2M', 'Cairo  11.9M']",
+          "NUMBERS t=1.20s 5 number-labels > 1: ['El Giza  2.7M', 'Aswan  313,442', 'Luxor  609,248', 'Alexandria  4.2M', 'Cairo  11.9M']",
+          "NUMBERS t=1.40s 5 number-labels > 1: ['El Giza  2.7M', 'Aswan  313,442', 'Luxor  609,248', 'Alexandria  4.2M', 'Cairo  11.9M']",
+          "NUMBERS t=1.60s 5 number-labels > 1: ['El Giza  2.7M', 'Aswan  313,442', 'Luxor  609,248', 'Alexandria  4.2M', 'Cairo  11.9M']"
+        ]
+      },
+      "OVERLAP": {
+        "count": 50,
+        "examples": [
+          "OVERLAP t=0.20s 'El Giza  2.7M' \u2229 'Cairo  11.9M' = 0.96 of smaller",
+          "OVERLAP t=0.40s 'El Giza  2.7M' \u2229 'Cairo  11.9M' = 0.95 of smaller",
+          "OVERLAP t=0.60s 'El Giza  2.7M' \u2229 'Cairo  11.9M' = 0.94 of smaller",
+          "OVERLAP t=0.80s 'El Giza  2.7M' \u2229 'Cairo  11.9M' = 0.93 of smaller",
+          "OVERLAP t=1.00s 'El Giza  2.7M' \u2229 'Cairo  11.9M' = 0.93 of smaller",
+          "OVERLAP t=1.20s 'El Giza  2.7M' \u2229 'Cairo  11.9M' = 0.93 of smaller",
+          "OVERLAP t=1.40s 'El Giza  2.7M' \u2229 'Cairo  11.9M' = 0.93 of smaller",
+          "OVERLAP t=1.60s 'El Giza  2.7M' \u2229 'Cairo  11.9M' = 0.93 of smaller"
+        ]
+      },
+      "CHURN": {
+        "count": 1,
+        "examples": [
+          "CHURN text-set changes at 6.00s and 6.40s (\u0394=0.40s < 0.8)"
+        ]
+      },
+      "CHROME": {
+        "count": 1,
+        "examples": [
+          "CHROME demo title sprite stays visible for the full 10s (> 2.5s)"
+        ]
+      }
+    },
+    "n_blocking_raw": 138
+  },
+  "timeline": {
+    "cam_keys": [
+      [
+        0.0,
+        56.3,
+        25.2,
+        93.5
+      ],
+      [
+        1.0,
+        56.3,
+        25.2,
+        55.0
+      ],
+      [
+        1.77,
+        56.3,
+        25.2,
+        55.0
+      ],
+      [
+        2.4,
+        40.0,
+        18.0,
+        70.0
+      ],
+      [
+        4.191685127901505,
+        40.0,
+        18.0,
+        70.0
+      ],
+      [
+        5.2,
+        32.0,
+        -10.0,
+        95.0
+      ],
+      [
+        7.45,
+        32.0,
+        -10.0,
+        95.0
+      ],
+      [
+        8.0,
+        40.0,
+        5.0,
+        110.0
+      ],
+      [
+        9.45,
+        40.0,
+        5.0,
+        110.0
+      ],
+      [
+        10.0,
+        40.0,
+        5.0,
+        110.0
+      ]
+    ],
+    "holds": [
+      1.0,
+      1.77,
+      2.4,
+      4.1917,
+      5.2,
+      7.45,
+      8.0,
+      9.45,
+      10.0
+    ],
+    "glides": [
+      {
+        "t0": 0.0,
+        "t1": 1.0,
+        "dur": 1.0,
+        "pan_s": 0.0,
+        "zoom_s": 0.4117647058823529,
+        "hold": false
+      }
+    ],
+    "hold_segs": [
+      {
+        "t0": 1.0,
+        "t1": 1.77,
+        "dur": 0.77,
+        "pan_s": 0.0,
+        "zoom_s": 0.0
+      },
+      {
+        "t0": 1.77,
+        "t1": 2.4,
+        "dur": 0.6299999999999999,
+        "pan_s": 0.42612576243428335,
+        "zoom_s": 0.34013605442176875
+      },
+      {
+        "t0": 2.4,
+        "t1": 4.191685127901505,
+        "dur": 1.7916851279015051,
+        "pan_s": 0.0,
+        "zoom_s": 0.0
+      },
+      {
+        "t0": 4.191685127901505,
+        "t1": 5.2,
+        "dur": 1.0083148720984951,
+        "pan_s": 0.35,
+        "zoom_s": 0.2609878144405035
+      },
+      {
+        "t0": 5.2,
+        "t1": 7.45,
+        "dur": 2.25,
+        "pan_s": 0.0,
+        "zoom_s": 0.0
+      },
+      {
+        "t0": 7.45,
+        "t1": 8.0,
+        "dur": 0.5499999999999998,
+        "pan_s": 0.3014885705018249,
+        "zoom_s": 0.24793388429752072
+      },
+      {
+        "t0": 8.0,
+        "t1": 9.45,
+        "dur": 1.4499999999999993,
+        "pan_s": 0.0,
+        "zoom_s": 0.0
+      },
+      {
+        "t0": 9.45,
+        "t1": 10.0,
+        "dur": 0.5500000000000007,
+        "pan_s": 0.0,
+        "zoom_s": 0.0
+      }
+    ],
+    "peak_pan": 0.489,
+    "peak_zoom_frac_s": 0.992,
+    "peak_acc": 14.5804,
+    "sample_texts": {
+      "4.0": [
+        "2023 Red Sea primary",
+        "8.8M b/d",
+        "6.2M b/d",
+        "Suez Canal  8.8M b/d"
+      ],
+      "6.8": [
+        "2024 Cape reroute",
+        "Cape of Good Hope  9.3M b/d"
+      ],
+      "9.2": [
+        "2024 Cape reroute",
+        "4.8M b/d",
+        "9.3M b/d"
+      ]
+    },
+    "blocking_compact": {
+      "CAM_SMOOTH": {
+        "count": 4,
+        "examples": [
+          "CAM_SMOOTH zoom 41.2%/s > 40.0%/s on 0.00-1.00s",
+          "CAM_SMOOTH peak frame pan 0.489 H/s > 0.35",
+          "CAM_SMOOTH peak frame zoom 99.2%/s > 40.0%/s",
+          "CAM_SMOOTH peak pan accel 14.580 H/s\u00b2 > 1.2"
+        ]
+      },
+      "HOLD_ZOOM": {
+        "count": 2,
+        "examples": [
+          "HOLD_ZOOM hold 1.77-2.40s hd 55.0\u219270.0 ratio 1.273 > 1.22",
+          "HOLD_ZOOM hold 4.19-5.20s hd 70.0\u219295.0 ratio 1.357 > 1.22"
+        ]
+      },
+      "HOLD_DRIFT": {
+        "count": 1,
+        "examples": [
+          "HOLD_DRIFT hold 7.45-8.00s also changes zoom hd 95.0\u2192110.0 (zoom must stay constant)"
+        ]
+      },
+      "CAM_REACT": {
+        "count": 1,
+        "examples": [
+          "CAM_REACT no pan/bearing response within 0.35s after 'year flip 2024 + flow restart' at 5.20s (\u0394pan=0.0011H \u0394zoom=0.0000 \u0394rot=0.027\u00b0)"
+        ]
+      },
+      "WORDS": {
+        "count": 54,
+        "examples": [
+          "WORDS t=0.20s '2023 Red Sea primary' has 4 words > 3",
+          "WORDS t=0.40s '2023 Red Sea primary' has 4 words > 3",
+          "WORDS t=0.40s 'Suez Canal  8.8M b/d' has 4 words > 3",
+          "WORDS t=0.60s '2023 Red Sea primary' has 4 words > 3",
+          "WORDS t=0.80s '2023 Red Sea primary' has 4 words > 3",
+          "WORDS t=1.00s '2023 Red Sea primary' has 4 words > 3",
+          "WORDS t=1.20s '2023 Red Sea primary' has 4 words > 3",
+          "WORDS t=1.40s '2023 Red Sea primary' has 4 words > 3"
+        ]
+      },
+      "ANCHOR": {
+        "count": 50,
+        "examples": [
+          "ANCHOR t=0.20s '2023 Red Sea primary' uses fixed screen anchor (year pill / chrome)",
+          "ANCHOR t=0.40s '2023 Red Sea primary' uses fixed screen anchor (year pill / chrome)",
+          "ANCHOR t=0.60s '2023 Red Sea primary' uses fixed screen anchor (year pill / chrome)",
+          "ANCHOR t=0.80s '2023 Red Sea primary' uses fixed screen anchor (year pill / chrome)",
+          "ANCHOR t=1.00s '2023 Red Sea primary' uses fixed screen anchor (year pill / chrome)",
+          "ANCHOR t=1.20s '2023 Red Sea primary' uses fixed screen anchor (year pill / chrome)",
+          "ANCHOR t=1.40s '2023 Red Sea primary' uses fixed screen anchor (year pill / chrome)",
+          "ANCHOR t=1.60s '2023 Red Sea primary' uses fixed screen anchor (year pill / chrome)"
+        ]
+      },
+      "NUMBERS": {
+        "count": 42,
+        "examples": [
+          "NUMBERS t=0.40s 2 number-labels > 1: ['2023 Red Sea primary', 'Suez Canal  8.8M b/d']",
+          "NUMBERS t=2.00s 3 number-labels > 1: ['2023 Red Sea primary', '8.8M b/d', 'Suez Canal  8.8M b/d']",
+          "NUMBERS t=2.20s 3 number-labels > 1: ['2023 Red Sea primary', '8.8M b/d', 'Suez Canal  8.8M b/d']",
+          "NUMBERS t=2.40s 4 number-labels > 1: ['2023 Red Sea primary', '8.8M b/d', '6.2M b/d', 'Suez Canal  8.8M b/d']",
+          "NUMBERS t=2.60s 4 number-labels > 1: ['2023 Red Sea primary', '8.8M b/d', '6.2M b/d', 'Suez Canal  8.8M b/d']",
+          "NUMBERS t=2.80s 4 number-labels > 1: ['2023 Red Sea primary', '8.8M b/d', '6.2M b/d', 'Suez Canal  8.8M b/d']",
+          "NUMBERS t=3.00s 4 number-labels > 1: ['2023 Red Sea primary', '8.8M b/d', '6.2M b/d', 'Suez Canal  8.8M b/d']",
+          "NUMBERS t=3.20s 4 number-labels > 1: ['2023 Red Sea primary', '8.8M b/d', '6.2M b/d', 'Suez Canal  8.8M b/d']"
+        ]
+      },
+      "CUT": {
+        "count": 15,
+        "examples": [
+          "CUT t=0.40s 'Suez Canal  8.8M b/d' box (-203.2, 858.7, 238.8, 923.7) touches frame",
+          "CUT t=2.00s 'Suez Canal  8.8M b/d' box (-207.5, 731.2, 234.5, 796.2) touches frame",
+          "CUT t=2.20s 'Suez Canal  8.8M b/d' box (-33.7, 679.5, 408.3, 744.5) touches frame",
+          "CUT t=5.20s 'Cape of Good Hope  9.3M b/d' box (-32.4, 1498.5, 572.6, 1568.5) touches frame",
+          "CUT t=5.40s 'Cape of Good Hope  9.3M b/d' box (-33.6, 1498.5, 571.4, 1568.5) touches frame",
+          "CUT t=5.60s 'Cape of Good Hope  9.3M b/d' box (-34.9, 1499.4, 570.1, 1569.4) touches frame",
+          "CUT t=5.80s 'Cape of Good Hope  9.3M b/d' box (-36.2, 1501.2, 568.8, 1571.2) touches frame",
+          "CUT t=6.00s 'Cape of Good Hope  9.3M b/d' box (-37.5, 1503.4, 567.5, 1573.4) touches frame"
+        ]
+      },
+      "EDGE": {
+        "count": 15,
+        "examples": [
+          "EDGE t=0.40s 'Suez Canal  8.8M b/d' < 40px from frame edge",
+          "EDGE t=2.00s 'Suez Canal  8.8M b/d' < 40px from frame edge",
+          "EDGE t=2.20s 'Suez Canal  8.8M b/d' < 40px from frame edge",
+          "EDGE t=5.20s 'Cape of Good Hope  9.3M b/d' < 40px from frame edge",
+          "EDGE t=5.40s 'Cape of Good Hope  9.3M b/d' < 40px from frame edge",
+          "EDGE t=5.60s 'Cape of Good Hope  9.3M b/d' < 40px from frame edge",
+          "EDGE t=5.80s 'Cape of Good Hope  9.3M b/d' < 40px from frame edge",
+          "EDGE t=6.00s 'Cape of Good Hope  9.3M b/d' < 40px from frame edge"
+        ]
+      },
+      "CLUTTER": {
+        "count": 15,
+        "examples": [
+          "CLUTTER t=2.40s 4 labels > 3: ['2023 Red Sea primary', '8.8M b/d', '6.2M b/d', 'Suez Canal  8.8M b/d']",
+          "CLUTTER t=2.60s 4 labels > 3: ['2023 Red Sea primary', '8.8M b/d', '6.2M b/d', 'Suez Canal  8.8M b/d']",
+          "CLUTTER t=2.80s 4 labels > 3: ['2023 Red Sea primary', '8.8M b/d', '6.2M b/d', 'Suez Canal  8.8M b/d']",
+          "CLUTTER t=3.00s 4 labels > 3: ['2023 Red Sea primary', '8.8M b/d', '6.2M b/d', 'Suez Canal  8.8M b/d']",
+          "CLUTTER t=3.20s 4 labels > 3: ['2023 Red Sea primary', '8.8M b/d', '6.2M b/d', 'Suez Canal  8.8M b/d']",
+          "CLUTTER t=3.40s 4 labels > 3: ['2023 Red Sea primary', '8.8M b/d', '6.2M b/d', 'Suez Canal  8.8M b/d']",
+          "CLUTTER t=3.60s 4 labels > 3: ['2023 Red Sea primary', '8.8M b/d', '6.2M b/d', 'Suez Canal  8.8M b/d']",
+          "CLUTTER t=3.80s 4 labels > 3: ['2023 Red Sea primary', '8.8M b/d', '6.2M b/d', 'Suez Canal  8.8M b/d']"
+        ]
+      },
+      "OVERLAP": {
+        "count": 1,
+        "examples": [
+          "OVERLAP t=5.00s '2023 Red Sea primary' \u2229 'Suez Canal  8.8M b/d' = 0.70 of smaller"
+        ]
+      },
+      "UI": {
+        "count": 12,
+        "examples": [
+          "UI t=5.20s 'Cape of Good Hope  9.3M b/d' under YouTube UI (y>1500 or right-rail)",
+          "UI t=5.40s 'Cape of Good Hope  9.3M b/d' under YouTube UI (y>1500 or right-rail)",
+          "UI t=5.60s 'Cape of Good Hope  9.3M b/d' under YouTube UI (y>1500 or right-rail)",
+          "UI t=5.80s 'Cape of Good Hope  9.3M b/d' under YouTube UI (y>1500 or right-rail)",
+          "UI t=6.00s 'Cape of Good Hope  9.3M b/d' under YouTube UI (y>1500 or right-rail)",
+          "UI t=6.20s 'Cape of Good Hope  9.3M b/d' under YouTube UI (y>1500 or right-rail)",
+          "UI t=6.40s 'Cape of Good Hope  9.3M b/d' under YouTube UI (y>1500 or right-rail)",
+          "UI t=6.60s 'Cape of Good Hope  9.3M b/d' under YouTube UI (y>1500 or right-rail)"
+        ]
+      },
+      "DWELL": {
+        "count": 1,
+        "examples": [
+          "DWELL 'Suez Canal  8.8M b/d' visible 0.20s < 1.60s (0.40-0.40)"
+        ]
+      },
+      "CHURN": {
+        "count": 5,
+        "examples": [
+          "CHURN text-set changes at 0.20s and 0.40s (\u0394=0.20s < 0.8)",
+          "CHURN text-set changes at 0.40s and 0.60s (\u0394=0.20s < 0.8)",
+          "CHURN text-set changes at 2.00s and 2.40s (\u0394=0.40s < 0.8)",
+          "CHURN text-set changes at 7.00s and 7.40s (\u0394=0.40s < 0.8)",
+          "CHURN text-set changes at 7.40s and 7.60s (\u0394=0.20s < 0.8)"
+        ]
+      },
+      "CHROME": {
+        "count": 1,
+        "examples": [
+          "CHROME demo title sprite stays visible for the full 10s (> 2.5s)"
+        ]
+      }
+    },
+    "n_blocking_raw": 219
+  },
+  "story": {
+    "notes": [
+      "compile_story plans camera keys + validates beats; it does NOT instantiate Network/Flow/Heatmap/Timeline from beat['modules'] \u2014 demo_timeline hand-wires Flow+Timeline",
+      "beat hook t=0.0-2.4 words=4 line='Oil has a throat.' modules=['timeline:set_year', 'flow:show']",
+      "beat build t=2.4-5.2 words=8 line='In 2023 most Gulf barrels still took Suez.' modules=['timeline:set_year', 'flow:show']",
+      "beat twist t=5.2-8.0 words=8 line='In 2024 the Cape carried more than Suez.' modules=['timeline:set_year', 'flow:show']",
+      "beat close t=8.0-10.0 words=4 line='Same map. New weights.' modules=['timeline:set_year', 'flow:show']",
+      "CONFIRMED: compile_story body never reads beat['modules']"
+    ],
+    "errors": [],
+    "report": {
+      "n_beats": 4,
+      "roles": [
+        "hook",
+        "build",
+        "twist",
+        "close"
+      ],
+      "n_cam_keys": 10,
+      "min_nonhold_dt": 1.0
+    },
+    "glide_ok": true,
+    "keys": [
+      [
+        0.0,
+        56.3,
+        25.2,
+        93.5
+      ],
+      [
+        1.0,
+        56.3,
+        25.2,
+        55.0
+      ],
+      [
+        1.77,
+        56.3,
+        25.2,
+        55.0
+      ],
+      [
+        2.4,
+        40.0,
+        18.0,
+        70.0
+      ],
+      [
+        4.191685127901505,
+        40.0,
+        18.0,
+        70.0
+      ],
+      [
+        5.2,
+        32.0,
+        -10.0,
+        95.0
+      ],
+      [
+        7.45,
+        32.0,
+        -10.0,
+        95.0
+      ],
+      [
+        8.0,
+        40.0,
+        5.0,
+        110.0
+      ],
+      [
+        9.45,
+        40.0,
+        5.0,
+        110.0
+      ],
+      [
+        10.0,
+        40.0,
+        5.0,
+        110.0
+      ]
+    ],
+    "holds": [
+      1.0,
+      1.77,
+      2.4,
+      4.1917,
+      5.2,
+      7.45,
+      8.0,
+      9.45,
+      10.0
+    ],
+    "cam_findings": [
+      "CAM_SMOOTH zoom 41.2%/s > 40.0%/s on 0.00-1.00s",
+      "HOLD_ZOOM hold 1.77-2.40s hd 55.0\u219270.0 ratio 1.273 > 1.22",
+      "HOLD_ZOOM hold 4.19-5.20s hd 70.0\u219295.0 ratio 1.357 > 1.22",
+      "HOLD_DRIFT hold 7.45-8.00s also changes zoom hd 95.0\u2192110.0 (zoom must stay constant)",
+      "CAM_SMOOTH peak frame pan 0.489 H/s > 0.35",
+      "CAM_SMOOTH peak frame zoom 99.2%/s > 40.0%/s",
+      "CAM_SMOOTH peak pan accel 14.580 H/s\u00b2 > 1.2",
+      "CAM_REACT no pan/bearing response within 0.35s after 'year flip 2024 + flow restart' at 5.20s (\u0394pan=0.0011H \u0394zoom=0.0000 \u0394rot=0.027\u00b0)",
+      "INFO HOLD_DRIFT constants pan=0.0084 H/s (band (0.004, 0.03)) rot=0.082 deg/s (band (0.05, 0.8))"
+    ]
+  }
+}

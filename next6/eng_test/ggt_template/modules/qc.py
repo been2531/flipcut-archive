@@ -12,7 +12,7 @@ from .core import (W, H, Cam, interpolate_cam, apply_hold_drift, apply_reacts,
                    collect_reacts, plan_glides, GLIDE_MIN, PAN_CAP, ZOOM_CAP,
                    PAN_ACCEL, HOLD_PAN_H_S, HOLD_ROT_DEG_S, CAM_REACT_S,
                    SAFE_X0, SAFE_Y0, SAFE_X1, SAFE_Y1, WORDS_MAX, NUMBERS_MAX,
-                   CLUTTER_MAX, dwell_needed, pose_at, glide_roll)
+                   CLUTTER_MAX, dwell_needed, pose_at, glide_roll, GLIDE_ROLL_MAX_DEG)
 from . import labels as labmod
 from . import HANDLERS
 from .searoute import land_fraction
@@ -145,6 +145,12 @@ def check_camera(keys, holds, elements=None, total=10.0, events=None, hz=30.0):
             if med < 1.5:
                 findings.append(
                     f"CAM_ROLL glide {a[0]:.2f}-{b[0]:.2f}s |rot|_median {med:.2f} °/s < 1.5")
+    # BANK_CAP: no sample may exceed the mid-dive bank that blacks corners
+    for s in samples:
+        if abs(s[4]) > GLIDE_ROLL_MAX_DEG + 1.5:  # hold/react slack
+            findings.append(
+                f"BANK_CAP |rot| {s[4]:.2f}° > {GLIDE_ROLL_MAX_DEG}+1.5 at t={s[0]:.2f}s")
+            break
 
     return dict(findings=findings, max_pan=max_pan, max_zoom=max_zoom, max_acc=max_acc,
                 samples=len(samples))
@@ -251,6 +257,9 @@ def check_labels(keys, holds, elements, total=10.0, step=0.2):
 
 def check_flow(elements):
     findings = []
+    from . import searoute as _sea
+    if getattr(_sea, 'STEP', 99) > 0.25 + 1e-9:
+        findings.append(f"SEA_GRID searoute.STEP={_sea.STEP} > 0.25°")
     flows = [e for e in elements if e.get('kind') == KIND_FLOW]
     if len(flows) > 1:
         findings.append(f"FLOW_REDRAW {len(flows)} FlowRoutes elements (must be one persistent flow)")
@@ -271,6 +280,11 @@ def check_flow(elements):
         for r in e.get('routes') or []:
             if r.get('volume_by_year') is None:
                 findings.append(f"VOLUME_BY_YEAR missing on route '{r.get('id')}'")
+        if len(e.get('routes') or []) < 2:
+            findings.append("CHOICE_FORK flow has fewer than 2 routes")
+    from . import flow as flowmod
+    if getattr(flowmod, '_SEQ_REGIONS', None) is None:
+        findings.append("SEQ_LIGHTUP flow._SEQ_REGIONS missing")
     return findings
 
 
@@ -282,6 +296,10 @@ def check_network(elements):
         nd = float(e.get('node_d') or 0)
         if nd < 80:
             findings.append(f"NODE_WEIGHT node_d {nd:.0f}px < 80")
+        if e.get('mute', True) is False:
+            findings.append("NETWORK_MUTE network has mute disabled")
+        if e.get('orthogonal', True) is False:
+            findings.append("ORTHOGONAL_NET network has orthogonal grouping disabled")
         cut = e.get('cut') or {}
         if cut.get('t') is not None and not e.get('cam_reacts'):
             findings.append("CAM_REACT network cut has no cam_reacts")
@@ -306,11 +324,15 @@ def check_timeline(elements):
         if len(keys) > 1 and not e.get('cam_reacts'):
             findings.append("CAM_REACT timeline year change has no cam_reacts")
         year = keys[0]['year'] if keys else 2024
-        pill = _pill(year, keys[0].get('label') if keys else '')
-        frac = pill.height / float(H)
-        if abs(frac - PILL_H_FRAC) > PILL_H_TOL:
-            findings.append(f"PILL_HEIGHT {pill.height}px = {frac*100:.1f}% H (need ~{PILL_H_FRAC*100:.0f}% ±{PILL_H_TOL*100:.0f})")
-        # geo-anchor preferred: keys should carry lon/lat when compiled from story
+        ys = str(year)
+        full = len(ys) >= 10 and ys[4] == '-' and ys[7] == '-'
+        if not full:
+            pill = _pill(year, keys[0].get('label') if keys else '')
+            frac = pill.height / float(H)
+            if abs(frac - PILL_H_FRAC) > PILL_H_TOL:
+                findings.append(f"PILL_HEIGHT {pill.height}px = {frac*100:.1f}% H (need ~{PILL_H_FRAC*100:.0f}% ±{PILL_H_TOL*100:.0f})")
+        if keys and float(e.get('a') or 0) > float(keys[0]['t']) + 0.05:
+            findings.append(f"DATE_CHROME element a={e.get('a')} after first key {keys[0]['t']}")
     return findings
 
 
@@ -318,6 +340,10 @@ def check_heatmap_clip(keys, holds, elements, t=4.0):
     """Alpha on ocean pixels of the heatmap overlay should be near zero."""
     findings = []
     heats = [e for e in elements if e.get('kind') == KIND_HEAT]
+    for e in heats:
+        rings = e.get('rings') or []
+        if rings and max((len(r) for r in rings), default=0) < 20:
+            findings.append(f"NE_RINGS heatmap ring has {max((len(r) for r in rings), default=0)} pts (kite/hull?)")
     if not heats:
         return findings
     from .searoute import screen_ocean_mask
@@ -355,6 +381,17 @@ def check_story(doc='story_suez_cape.json'):
         findings.append("STORY_MODULES missing FlowRoutes from beat['modules']")
     if KIND_TL not in kinds:
         findings.append("STORY_MODULES missing Timeline from beat['modules']")
+    from .extras import KIND_RINGS, KIND_STAMP, KIND_MEDAL
+    if KIND_RINGS not in kinds:
+        findings.append("STORY_EXTRAS beat JSON did not stage TargetRings")
+    if KIND_STAMP not in kinds:
+        findings.append("STORY_EXTRAS beat JSON did not stage Stamp")
+    if KIND_MEDAL not in kinds:
+        findings.append("STORY_EXTRAS beat JSON did not stage Medallion")
+    for e in els:
+        if e.get('kind') in (KIND_RINGS, KIND_STAMP, KIND_MEDAL):
+            if float(e.get('a') or 0) < 0.20:
+                findings.append(f"POST_LAND {e.get('kind')} starts at {e.get('a')} (< land+0.20s)")
     if kinds.count(KIND_FLOW) > 1:
         findings.append(f"FLOW_REDRAW story compiled {kinds.count(KIND_FLOW)} flows")
     flows = [e for e in els if e.get('kind') == KIND_FLOW]
@@ -372,6 +409,113 @@ def check_story(doc='story_suez_cape.json'):
     return findings, plan
 
 
+def check_harvest_extras(elements):
+    findings = []
+    from . import extras as extras_mod
+    from .extras import KIND_MEDAL, KIND_RINGS, KIND_CALIPER
+    from .boundary import KIND as KIND_BND, KIND_FRONT
+    for e in elements:
+        if e.get('kind') == KIND_MEDAL:
+            if (e.get('shape') or 'octagon') != 'octagon':
+                findings.append(f"MEDALLION_OCTAGON '{e.get('name')}' shape={e.get('shape')}")
+            d = float(e.get('d') or 0)
+            if d and not (0.22 * W - 1 <= d <= 0.32 * W + 1):
+                findings.append(f"MEDALLION_SIZE '{e.get('name')}' d={d:.0f} not 0.22–0.32 W")
+        if e.get('kind') == KIND_RINGS:
+            outer = float(e.get('outer_px') or 0)
+            if outer and not (240 <= outer <= 420):
+                findings.append(f"TARGET_RINGS outer_px={outer:.0f} outside 240–420")
+            stroke = int(e.get('stroke') or 0)
+            if stroke and stroke < 6:
+                findings.append(f"TARGET_RINGS stroke={stroke} < 6 (ref4 gold rings ~8px)")
+        if e.get('kind') == KIND_FRONT:
+            md = int(e.get('marker_d') or 0)
+            if md and not (40 <= md <= 70):
+                findings.append(f"PIN_SIZE marker_d={md} outside 40–70 (ref4 pins ~50px)")
+        if e.get('kind') == KIND_BND and e.get('style') == 'tint':
+            rings = e.get('rings') or []
+            if rings and max(len(r) for r in rings) < 20:
+                findings.append("NE_RINGS boundary tint uses a low-vertex ring (kite/hull?)")
+        if e.get('kind') == extras_mod.KIND_EXPLOSION:
+            r = int(e.get('r') or 0)
+            if r and not (80 <= r <= 240):
+                findings.append(f"EXPLOSION_GLOW r={r} outside 80–240")
+        if e.get('kind') == extras_mod.KIND_ROADSIGN:
+            w = int(e.get('w') or 0)
+            if w and not (200 <= w <= 360):
+                findings.append(f"ROAD_SIGN w={w} outside 200–360")
+        if e.get('kind') == extras_mod.KIND_FLAGPIN:
+            h = int(e.get('h') or 0)
+            if h and not (40 <= h <= 70):
+                findings.append(f"FLAG_PIN h={h} outside 40–70")
+        if e.get('kind') == extras_mod.KIND_HATCH:
+            sp = int(e.get('spacing') or 0)
+            if sp and not (12 <= sp <= 36):
+                findings.append(f"HATCH_ZONE spacing={sp} outside 12–36")
+        if e.get('kind') == extras_mod.KIND_SHAPEDROP:
+            rings = e.get('rings') or []
+            if rings and max(len(r) for r in rings) < 20:
+                findings.append("SHAPE_DROP uses a low-vertex ring (kite/hull?)")
+        if e.get('kind') == extras_mod.KIND_INSET:
+            if len(e.get('rows') or []) > 2:
+                findings.append("INSET_CARD more than two rows")
+        if e.get('kind') == extras_mod.KIND_STATPILLS:
+            if len(e.get('items') or []) > 3:
+                findings.append("STAT_PILLS more than three pills")
+    return findings
+
+
+def check_harvest_api():
+    """Every harvestable constructor named in HARVEST_TRACE must exist."""
+    findings = []
+    from . import extras, boundary, network, flow, heatmap, timeline, core
+    required = {
+        'extras': ['TargetRings', 'Stamp', 'CountGrid', 'Medallion', 'KineticTrail',
+                   'Caliper', 'CurvedArrow', 'ExplosionGlow', 'RoadSign', 'FlagPin',
+                   'HatchZone', 'ShapeDrop', 'InsetCard', 'StatPills', 'Meridian', 'format_date'],
+        'boundary': ['MuteOutside', 'FactionTint', 'FrontLine', 'Steamroll',
+                     'rising_sun_pin', 'solid_pin', 'country_rings', 'nile_subject_rings',
+                     'mute_outside', 'fill_rings'],
+        'network': ['Network', 'from_landing_data'],
+        'flow': ['FlowRoutes', 'from_eia_data', '_SEQ_REGIONS'],
+        'heatmap': ['Heatmap', 'from_ne_egypt'],
+        'timeline': ['Timeline', 'from_events'],
+        'core': ['plan_glides', 'pose_at', 'glide_roll', 'GLIDE_ROLL_MAX_DEG'],
+    }
+    mods = dict(extras=extras, boundary=boundary, network=network, flow=flow,
+                heatmap=heatmap, timeline=timeline, core=core)
+    for mod_name, names in required.items():
+        mod = mods[mod_name]
+        for name in names:
+            if not hasattr(mod, name):
+                findings.append(f"HARVEST_API missing {mod_name}.{name}")
+    return findings
+
+
+def check_do_not_harvest(elements):
+    """Observed-but-forbidden treatments must stay unimplemented."""
+    from . import extras as extras_mod
+    findings = []
+    for e in elements:
+        kind = str(e.get('kind') or '')
+        txt = str(e.get('txt') or e.get('text') or '')
+        if e.get('leader') or 'leader' in kind:
+            findings.append("NO_LEADER_LINES element requests a leader line")
+        if 'coggnize' in txt.lower() or 'coggnize' in kind.lower():
+            findings.append("NO_COGGNIZE_WM watermark text is present")
+        if e.get('whip_blur') or e.get('entrance') == 'whip' or 'whip' in kind:
+            findings.append("NO_WHIP_BLUR whip / motion-blur entrance is present")
+        if e.get('tilt_label') or e.get('rotate_label'):
+            findings.append("NO_TILTED_LABELS a label requests tilt/rotation")
+        if kind == extras_mod.KIND_COUNT and str(e.get('style') or '').lower() in ('3d', 'people3d'):
+            findings.append("NO_3D_PEOPLE count grid requested a 3D figure")
+        if e.get('symbol') in ('hammer_sickle', 'hammer-and-sickle'):
+            findings.append("NO_HAMMER_SICKLE copyrighted emblem requested")
+        if e.get('esri') or kind in ('esri_tile', 'ge_3d'):
+            findings.append("NO_ESRI_TILES copied basemap tiles requested")
+    return findings
+
+
 def check_clip(name, keys, holds, elements, total=10.0, extra_events=None):
     """Run every blocking rule that applies to this clip. Returns dict."""
     events = list(extra_events or [])
@@ -383,6 +527,9 @@ def check_clip(name, keys, holds, elements, total=10.0, extra_events=None):
     findings += check_timeline(elements)
     if any(e.get('kind') == KIND_HEAT for e in elements):
         findings += check_heatmap_clip(keys, holds, elements)
+    findings += check_harvest_extras(elements)
+    findings += check_do_not_harvest(elements)
+    findings += check_harvest_api()
     # ship rule
     if any(e.get('kind') == KIND_FLOW for e in elements):
         if not any(e.get('_ship_on') for e in elements if e.get('kind') == KIND_FLOW):
@@ -434,18 +581,18 @@ def run_demos():
     from .timeline import Timeline
     keys, holds = plan_glides([(1.0, 31.4, 28.2, 24), (6.4, 31.8, 29.4, 16)], 10.0)
     el = []
-    rings = boundary.nile_subject_rings()
+    rings = boundary.country_rings('Egypt')
     boundary.MuteOutside(rings, 0.4, 10.0, host=el)
     boundary.FactionTint(rings, 0.55, 10.0, faction='japan', alpha=0.72, host=el)
-    front = boundary.FrontLine(boundary.egypt_front_path(), a=1.4, b=10.0, host=el)
+    front = boundary.FrontLine(boundary.egypt_front_path(), a=1.4, b=10.0, marker_d=50, host=el)
     boundary.Steamroll(front, 3.2, 7.4)
     reports['boundary'] = check_clip('boundary', keys, holds, el, 10.0)
 
     keys, holds = plan_glides([(1.2, 31.25, 30.05, 14)], 10.0)
     el = []
     boundary.MuteOutside(rings, 0.35, 10.0, host=el)
-    extras.TargetRings(31.25, 30.05, a=1.35, b=10.0, host=el)
-    Timeline([{'t': 1.70, 'year': '1945-08-09', 'lon': 31.25, 'lat': 30.05}], a=0, b=10, host=el)
+    extras.TargetRings(31.25, 30.05, a=1.35, b=10.0, outer_px=360, stroke=8, host=el)
+    Timeline([{'t': 1.70, 'year': '1945-08-09', 'lon': 31.25, 'lat': 30.05}], a=1.70, b=10, host=el)
     extras.Stamp(a=2.20, b=10.0, lon=31.05, lat=29.7, d=180, host=el)
     extras.KineticTrail('History is never what they taught you', a=3.4, b=10.0, host=el)
     extras.Medallion('Hirohito', faction='japan', a=2.0, b=10.0, x=W*0.28, y=H*0.34, host=el)
@@ -459,6 +606,6 @@ def run_demos():
     el = []
     boundary.MuteOutside(rings, 0.35, 10.0, host=el)
     boundary.FactionTint(rings, 0.55, 10.0, faction='japan', alpha=0.74, host=el)
-    extras.TargetRings(31.25, 30.05, a=7.05, b=10.0, host=el)
+    extras.TargetRings(31.25, 30.05, a=7.05, b=10.0, outer_px=360, stroke=8, host=el)
     reports['camera'] = check_clip('camera', keys, holds, el, 10.0)
     return reports

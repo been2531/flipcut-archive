@@ -16,7 +16,9 @@ from .boundary import (FactionTint, MuteOutside, FrontLine, Steamroll,
                        draw as draw_boundary, draw_front,
                        KIND as KIND_BOUNDARY, KIND_FRONT)
 from .extras import (DRAW as EXTRA_DRAW, TargetRings, Stamp, CountGrid,
-                       Medallion, KineticTrail, Caliper, CurvedArrow, format_date)
+                       Medallion, KineticTrail, Caliper, CurvedArrow, format_date,
+                       ExplosionGlow, RoadSign, FlagPin, HatchZone, ShapeDrop,
+                       InsetCard, StatPills, Meridian)
 
 HANDLERS = {
     KIND_NETWORK: draw_network,
@@ -51,5 +53,6 @@ __all__ = [
     'compile_story','validate_story','beat_at','call_module','subject_rings',
     'FactionTint','MuteOutside','FrontLine','Steamroll',
     'TargetRings','Stamp','CountGrid','Medallion','KineticTrail','Caliper','CurvedArrow',
+    'ExplosionGlow','RoadSign','FlagPin','HatchZone','ShapeDrop','InsetCard','StatPills','Meridian',
     'format_date','plan_glides','pose_at','install','HANDLERS',
 ]

@@ -45,5 +45,29 @@ Run `python3 -c "from modules.qc import run_demos; import json; print(json.dumps
 | `DATE_FLIP` | Timeline accepts a year or `YYYY-MM-DD` → “August 9, 1945”; pill height 7–11 % H. |
 | `DIVE_THROUGH` | A beat with `dive_through: true` becomes one legal glide (≥ 0.75 s when scale > 4×). |
 
+| `BANK_CAP` | Mid-dive `\|rot\|` ≤ `GLIDE_ROLL_MAX_DEG` (8°) + 1.5° slack so `crop_basemap` never shows fillcolor corners. |
+| `SEA_GRID` | `searoute.STEP` ≤ 0.25°. |
+| `NETWORK_MUTE` | Network default mute stays on (surround desat/dim, including ocean). |
+| `NE_RINGS` | Boundary/heatmap/shape-drop rings have ≥ 20 vertices (real NE polygons, not kite hulls). |
+| `STORY_EXTRAS` | Story JSON stages TargetRings, Stamp, and Medallion. |
+| `POST_LAND` | Rings / stamp / medallion start ≥ land + 0.20 s. |
+| `CHOICE_FORK` | A Flow has ≥ 2 routes visible together. |
+| `SEQ_LIGHTUP` | `flow._SEQ_REGIONS` exists; crossed regions can FactionTint (Egypt NE fill on Red Sea cross). |
+| `ORTHOGONAL_NET` | Network keeps E–W / N–S two-colour grouping (0.80 s stagger). |
+| `MEDALLION_OCTAGON` / `MEDALLION_SIZE` | Medallions are octagons; diameter 0.22–0.32 W. |
+| `TARGET_RINGS` | Outer 240–420 px, stroke ≥ 6 (demo default 360 / 8, gold `#CAA736`). |
+| `PIN_SIZE` / `FLAG_PIN` | FrontLine / FlagPin markers 40–70 px (demo 50). |
+| `EXPLOSION_GLOW` | Explosion radius 80–240 px. |
+| `ROAD_SIGN` | Choice-sign width 200–360 px. |
+| `HATCH_ZONE` | Diagonal hatch spacing 12–36 px, clipped to NE rings. |
+| `SHAPE_DROP` | Detached silhouette uses a high-vertex ring. |
+| `INSET_CARD` | ≤ 2 name/figure rows. |
+| `STAT_PILLS` | ≤ 3 chrome pills. |
+| `HARVEST_API` | Every constructor named in `HARVEST_TRACE.md` exists. |
+| `NO_ESRI_TILES` / `NO_LEADER_LINES` / `NO_COGGNIZE_WM` / `NO_WHIP_BLUR` / `NO_TILTED_LABELS` / `NO_3D_PEOPLE` / `NO_HAMMER_SICKLE` | Observed-but-forbidden treatments stay unimplemented. |
+| `HOLD_ZOOM` | Hold zoom ratio ≤ 1.22. |
+
+See `HARVEST_TRACE.md` for the observation → function → QC → demo-frame lock.
+
 
 REF_DIFF / ICON_QUALITY stay N/A for these line / fill / pin / pill modules.
