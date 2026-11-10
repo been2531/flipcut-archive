@@ -139,3 +139,7 @@ Data-driven Network / Flow / Heatmap / Timeline / Story engines. Commercial-safe
 
 - **Natural Earth 10m admin-1 states/provinces** — Public domain. `/workspace/next6/eng_test/b1/data/ne10_adm1/ne_10m_admin_1_states_provinces.shp`. Used to build a 1945 Manchukuo polygon (Liaoning + Jilin + Heilongjiang, plus eastern Inner Mongolia clipped to the Xing'an / Hulunbuir arm and northern Hebei clipped to Rehe). We do not redistribute the full shapefile. Attribution: Courtesy: Natural Earth.
 - **1945 Manchukuo extent** — derived by us from the NE 10m admin-1 provinces above (public domain). Not a third-party historical GIS file. Recorded 2026-11-10.
+
+
+- **Hammer and sickle emblem** — Public domain official symbol, file from Wikimedia Commons (`File:Hammer and sickle.svg`). Vendored at `assets/emblems/hammer_sickle.svg`. Used (recolored gold, plus a constructed five-point star and glow) on the 1979 timeline t4 still, placed on western Russia. Attribution not required. Commercial OK: yes. Recorded 2026-11-10.
+- **1945 Manchukuo western extent** — checked against Wikimedia Commons `File:Manchukuo_map.png` (CC0, WikiEditor2004), a 1933–1945 outline that includes the Rehe (Chengde / Jehol) lobe and the Hulunbuir / Xing'an arm. We still derive the fill from Natural Earth 10m admin-1 (public domain); the CC0 map is a visual check only and is not bundled. Recorded 2026-11-10.

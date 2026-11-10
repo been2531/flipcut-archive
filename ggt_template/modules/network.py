@@ -286,8 +286,21 @@ def _draw_straight_corridor(fr, view, e, t, al):
     col = (255, 224, 17) if is_copy() else CYAN
     d = ImageDraw.Draw(fr, 'RGBA')
     lw = int(e.get('line_w') or 11)
-    d.line([p0, p1], fill=(30, 24, 8, int(180 * al)), width=lw + 5)
-    d.line([p0, p1], fill=col + (int(240 * al),), width=lw)
+    # Thin copy lines (t5) must stay a clean yellow stroke near the ref
+    # width; a lw+5 dark under-stroke made them look thick and beaded.
+    # Thicker lines (t12) keep the original under-stroke.
+    if lw <= 4:
+        # Supersampled yellow stroke with a soft halo, no dark under-stroke.
+        s = 2
+        ov = Image.new('RGBA', (W * s, H * s), (0, 0, 0, 0))
+        d2 = ImageDraw.Draw(ov)
+        q0, q1 = (p0[0] * s, p0[1] * s), (p1[0] * s, p1[1] * s)
+        d2.line([q0, q1], fill=(255, 230, 80, int(160 * al)), width=(lw + 2) * s)
+        d2.line([q0, q1], fill=col + (int(255 * al),), width=max(2, lw) * s)
+        fr.alpha_composite(ov.resize((W, H), Image.Resampling.LANCZOS))
+    else:
+        d.line([p0, p1], fill=(30, 24, 8, int(180 * al)), width=lw + 5)
+        d.line([p0, p1], fill=col + (int(240 * al),), width=lw)
     if e.get('mark_land', True):
         for lon, lat in _land_crossings(a_ll, b_ll):
             x, y = view(lon, lat)

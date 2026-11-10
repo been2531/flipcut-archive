@@ -359,12 +359,16 @@ def draw_medallion(fr, view, e, t):
 
 def KineticTrail(text, a, b, anchor=None, fs=40, col=None, host=None,
                  font_path=None, stroke=6, weight=None, fit_box=None,
-                 shadow=None):
+                 shadow=None, lon=None, lat=None, dxy=(0, 0)):
     e = dict(kind=KIND_KINETIC, text=str(text), a=a, b=b,
              anchor=anchor or (W / 2, H * 0.58), fs=int(fs),
              col=tuple(col or GOLD), txt=text, layer='top', chrome=True,
              font_path=font_path, stroke=int(stroke), weight=weight,
              shadow=shadow)
+    if lon is not None and lat is not None:
+        e['lon'] = float(lon)
+        e['lat'] = float(lat)
+        e['dxy'] = (float(dxy[0]), float(dxy[1]))
     if fit_box:
         e['fit_box'] = dict(fit_box)
     return _emit(e, host)
@@ -383,13 +387,17 @@ def draw_kinetic(fr, view, e, t):
     shown = text[:n]
     if not shown:
         return
-    fs = max(36, int(e.get('fs') or 40))
+    fs = max(14, int(e.get('fs') or 40))
     _st = e.get('stroke')
     stroke = 6 if _st is None else int(_st)
     spr = text_sprite(shown, size=fs, col=e.get('col') or GOLD, stroke=stroke,
                       font_path=e.get('font_path'), weight=e.get('weight'),
                       shadow=e.get('shadow'))
     ax, ay = e.get('anchor') or (W / 2, H * 0.58)
+    if e.get('lon') is not None and e.get('lat') is not None:
+        px, py = view(e['lon'], e['lat'])
+        dx, dy = e.get('dxy') or (0, 0)
+        ax, ay = px + dx, py + dy
     # ours-mode CAPGAP: keep above the lower UI band. Copy must sit on the ref y.
     from .style import is_copy
     if not is_copy():
@@ -744,7 +752,7 @@ def _paste_additive(fr, spr, x, y, al=1.0):
 
 def hot_blast_sprite(r=70, seed=0):
     """Crisp additive yellow-white core + orange halo (ref3 year t8)."""
-    r = max(36, min(220, int(r)))
+    r = max(16, min(220, int(r)))
     key = ('hot', r, int(seed))
     hit = _BLAST_CACHE.get(key)
     if hit is not None:
@@ -803,7 +811,7 @@ def draw_explosion(fr, view, e, t):
     x, y = view(e['lon'], e['lat'])
     look = str(e.get('look') or 'photo')
     if look == 'hot':
-        r = max(36, min(220, int(e.get('r') or 140)))
+        r = max(16, min(220, int(e.get('r') or 70)))
         seed = int(abs(e.get('lon', 0) * 17 + e.get('lat', 0) * 31)) % 97
         spr = hot_blast_sprite(r, seed=seed)
         # additive-ish composite: screen-blend the core onto the frame
@@ -1877,6 +1885,78 @@ def draw_path(fr, view, e, t):
     d.line(pts, fill=col + (int(240 * al),), width=w, joint='curve')
 
 
+def _hammer_sickle_sprite(d=200):
+    """PD hammer-and-sickle + five-point star, gold, with a soft glow."""
+    d = max(64, int(d))
+    key = ('_hs', d)
+    hit = getattr(_hammer_sickle_sprite, '_cache', {}).get(key)
+    if hit is not None:
+        return hit
+    import cairosvg
+    from io import BytesIO
+    svg = Path(__file__).resolve().parents[1] / 'assets' / 'emblems' / 'hammer_sickle.svg'
+    raw = svg.read_text()
+    # drop the red field so we get a transparent gold glyph
+    raw = raw.replace('fill:#cc0000', 'fill:#cc0000;fill-opacity:0')
+    png = cairosvg.svg2png(bytestring=raw.encode('utf-8'), output_width=d, output_height=d)
+    glyph = Image.open(BytesIO(png)).convert('RGBA')
+    arr = np.asarray(glyph).copy()
+    # keep yellow / gold; punch remaining red field
+    r, g, b, a = arr[:,:,0], arr[:,:,1], arr[:,:,2], arr[:,:,3]
+    red_field = (r > 140) & (g < 80) & (b < 80)
+    arr[red_field, 3] = 0
+    glyph = Image.fromarray(arr, 'RGBA')
+    # five-point star above the emblem, same gold
+    star_h = int(d * 0.28)
+    star = Image.new('RGBA', (d, star_h + 8), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(star)
+    cx, cy, rad = d / 2.0, star_h * 0.55, star_h * 0.42
+    pts = []
+    for i in range(5):
+        a0 = math.radians(-90 + i * 72)
+        a1 = math.radians(-90 + i * 72 + 36)
+        pts.append((cx + rad * math.cos(a0), cy + rad * math.sin(a0)))
+        pts.append((cx + rad * 0.40 * math.cos(a1), cy + rad * 0.40 * math.sin(a1)))
+    sd.polygon(pts, fill=(255, 215, 0, 255))
+    # stack star above glyph
+    canvas = Image.new('RGBA', (d, d + star_h // 2), (0, 0, 0, 0))
+    canvas.alpha_composite(star, (0, 0))
+    canvas.alpha_composite(glyph, (0, star_h // 3))
+    # glow
+    glow = canvas.filter(ImageFilter.GaussianBlur(radius=max(4, d // 28)))
+    garr = np.asarray(glow).copy()
+    garr[:, :, 0] = np.maximum(garr[:, :, 0], 255)
+    garr[:, :, 1] = np.maximum(garr[:, :, 1], 230)
+    garr[:, :, 2] = np.minimum(garr[:, :, 2] + 40, 120)
+    glow = Image.fromarray(garr, 'RGBA')
+    out = Image.new('RGBA', canvas.size, (0, 0, 0, 0))
+    out.alpha_composite(glow)
+    out.alpha_composite(canvas)
+    cache = getattr(_hammer_sickle_sprite, '_cache', {})
+    cache[key] = out
+    _hammer_sickle_sprite._cache = cache
+    return out
+
+
+def HammerSickle(lon, lat, a, b, d=200, host=None, txt='emblem'):
+    """Glowing gold hammer, sickle and star on western Russia (ref3 t4)."""
+    e = dict(kind='factory_emblem', lon=float(lon), lat=float(lat), a=a, b=b,
+             d=int(d), txt=txt, layer='top', chrome=True)
+    return _emit(e, host)
+
+
+def draw_emblem(fr, view, e, t):
+    if t < e['a'] or t > e['b']:
+        return
+    al, sc = env(t, e['a'], e['b'], 0.22, 0.18)
+    if al <= 0:
+        return
+    x, y = view(e['lon'], e['lat'])
+    spr = _hammer_sickle_sprite(int(e.get('d') or 200))
+    paste(fr, spr, x, y, al, sc)
+
+
+
 DRAW = {
     KIND_RINGS: draw_rings,
     KIND_STAMP: draw_stamp,
@@ -1894,6 +1974,7 @@ DRAW = {
     KIND_STATPILLS: draw_statpills,
     KIND_MERIDIAN: draw_meridian,
     KIND_PATH: draw_path,
+    'factory_emblem': draw_emblem,
     KIND_GRADE: draw_grade,
     KIND_CLOUDS: draw_clouds,
     KIND_PARCHMENT: draw_parchment,

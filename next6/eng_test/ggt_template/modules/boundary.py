@@ -141,8 +141,24 @@ def fill_rings(fr, view, rings, col, alpha=0.70, outline=4, blend='alpha',
                            1.0 - 2.0 * (1.0 - unit) * (1.0 - tn))
             mixed = np.clip(ovl * 255.0 * 0.55 + tint * 0.45, 0, 255)
         else:
-            mul = src * (tint / 255.0)
-            mixed = mul * 0.40 + tint * 0.60
+            # Deep crimson multiply of the plate luminosity (so the hue
+            # stays crimson, not a brown RGB product of green land × red)
+            # plus ~25% screen of that luminosity for highlight relief.
+            yb = src[:, :, 0] * 0.30 + src[:, :, 1] * 0.59 + src[:, :, 2] * 0.11
+            mask_px = (a[:, :, 0] > 0.05)
+            if mask_px.any():
+                p1, p99 = np.percentile(yb[mask_px], [5, 95])
+            else:
+                p1, p99 = 20.0, 220.0
+            yn = np.clip((yb - p1) / (p99 - p1 + 1e-6), 0.0, 1.0)
+            yn = np.clip(yn * 0.70 + 0.30, 0.0, 1.0)  # lift midtones
+            # Working crimson a little brighter than #B0101A so mid-tones
+            # still read as deep crimson after the multiply.
+            work = np.array([205.0, 22.0, 32.0], dtype=np.float32)
+            mul = yn[:, :, None] * work
+            lum = (yn * 255.0)[:, :, None]
+            scr = 255.0 - (255.0 - mul) * (255.0 - lum) / 255.0
+            mixed = np.clip(mul * 0.75 + scr * 0.25, 0, 255)
         rgb = src * (1.0 - a) + mixed * a
         base[:, :, :3] = rgb
         if base.shape[2] == 4:
@@ -353,10 +369,16 @@ def _manchukuo_geom():
     # Xing'an / Hulunbuir arm — east of ~116.2E, north of ~41.6N, cut off the
     # Gobi / Alxa west. Also keeps Tongliao/Chifeng slivers that were in Rehe.
     if 'CN-NM' in want:
-        parts.append(want['CN-NM'].intersection(box(116.15, 41.55, 126.8, 53.7)))
-    # Rehe: Chengde / northern Hebei, not Beijing or the North China Plain.
+        # Hulunbuir / north Xing'an: keep the modern Mongolia border (~115.5E).
+        # A clip at 116.15 was cutting the western arm.
+        parts.append(want['CN-NM'].intersection(box(114.90, 46.20, 126.8, 53.7)))
+        # Chifeng / Tongliao / Hinggan (eastern Inner Mongolia only).
+        parts.append(want['CN-NM'].intersection(box(116.50, 41.50, 126.8, 46.35)))
+    # Rehe (Jehol): Chengde lobe, not Beijing or the North China Plain.
     if 'CN-HE' in want:
-        parts.append(want['CN-HE'].intersection(box(115.45, 40.45, 119.85, 42.95)))
+        # Fengning / Chengde / Weichang only. 115.1E was pulling in
+        # Zhangjiakou (Chahar) and leaving a box corner at the frame edge.
+        parts.append(want['CN-HE'].intersection(box(116.20, 40.35, 119.85, 43.10)))
     return unary_union(parts)
 
 
