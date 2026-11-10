@@ -58,17 +58,16 @@ def main():
             traceback.print_exc()
             continue
         locked = {
-            ('network', 4.0): dict(lon=-35.444, lat=15.532, hd=170.5,
-                                   kx=2.2436550812914806, ky=1.0488268297359347),
+            ('network', 4.0): dict(lon=-32.0, lat=12.0, hd=260.0),
             ('network', 6.8): dict(lon=164.0, lat=-8.0, hd=210.0,
                                    tilt=48.0, fov=28.0, azi=0.0,
                                    north_clip_lat=72.0),
             ('timeline', 4.0): dict(lon=70.0, lat=55.0, hd=95.0),
             ('timeline', 6.8): dict(lon=66.5, lat=33.8, hd=20.0),
-            ('boundary', 4.0): dict(lon=129.2, lat=43.2, hd=27.5),
-            ('boundary', 6.8): dict(lon=129.2, lat=43.2, hd=27.5),
-            ('story', 4.0): dict(lon=129.863, lat=32.773, hd=0.012),
-            ('story', 6.8): dict(lon=129.2, lat=43.2, hd=27.5),
+            ('boundary', 4.0): dict(lon=130.0, lat=43.0, hd=44.0),
+            ('boundary', 6.8): dict(lon=130.0, lat=43.0, hd=44.0),
+            ('story', 4.0): dict(lon=129.863, lat=32.773, hd=0.0116, rot=9.0),
+            ('story', 6.8): dict(lon=130.0, lat=43.0, hd=44.0),
         }
         pairs = VS_PAIRS[mod]
         ims, labs = [], []

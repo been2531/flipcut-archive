@@ -127,8 +127,9 @@ def fill_rings(fr, view, rings, col, alpha=0.70, outline=4, blend='alpha',
             mask = (a[:, :, 0] > 0.05)
             if mask.any():
                 y_mean = float(yb[mask].mean())
-                y_new = yt + (yb - y_mean) * 0.55
-                y_new = np.maximum(y_new, yt * 0.58)
+                # Keep more terrain luminosity so the fill isn't a flat wash.
+                y_new = yt + (yb - y_mean) * 1.15
+                y_new = np.clip(y_new, yt * 0.35, 255.0)
                 scale = (np.maximum(y_new, 1.0) / np.maximum(y_c, 1.0))[:, :, None]
                 mixed = np.clip(colored * scale, 0, 255)
             else:
@@ -160,14 +161,18 @@ def _glow_outline(fr, view, rings, alpha=1.0, width=4, style='white'):
     rim = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(rim)
     from .style import is_copy
-    dark = str(style or 'white') == 'dark'
+    style = str(style or 'white')
+    dark = style == 'dark'
+    thin = style in ('white_thin', 'thin')
     if dark:
         inner = (24, 10, 12)
     else:
         inner = (255, 255, 255) if is_copy() else OUTLINE_WHITE
-    w = max(3, min(22, int(width)))
-    if is_copy() and not dark:
+    w = max(2, min(22, int(width)))
+    if is_copy() and not dark and not thin:
         w = max(w, 14)
+    if thin:
+        w = max(2, min(6, int(width) if width else 3))
     if dark:
         w = max(3, min(8, w))
     for ring in rings:
@@ -178,26 +183,33 @@ def _glow_outline(fr, view, rings, alpha=1.0, width=4, style='white'):
         if dark:
             d.line(closed, fill=inner + (int(220 * alpha),), width=w + 2, joint='curve')
             d.line(closed, fill=inner + (int(255 * alpha),), width=max(3, w), joint='curve')
+        elif thin:
+            d.line(closed, fill=inner + (int(90 * alpha),), width=w + 4, joint='curve')
+            d.line(closed, fill=inner + (int(230 * alpha),), width=max(2, w), joint='curve')
         else:
             d.line(closed, fill=inner + (int(70 * alpha),), width=w + 16, joint='curve')
             d.line(closed, fill=inner + (int(160 * alpha),), width=w + 8, joint='curve')
             d.line(closed, fill=inner + (int(240 * alpha),), width=max(5, w // 2), joint='curve')
-    if is_copy() and not dark:
+    if is_copy() and not dark and not thin:
         rim = rim.filter(ImageFilter.GaussianBlur(radius=1.6))
     fr.alpha_composite(rim)
 
 
 def FactionTint(rings, a, b, faction='japan', alpha=0.70, host=None, txt='tint',
                 border_pins=True, blend='alpha', col=None, outline=4,
-                pin_ll=None, marker_d=50, outline_style='white'):
+                pin_ll=None, marker_d=50, outline_style='white',
+                dot_ll=None, dot_d=20):
     col = col or FACTION.get(faction, FACTION['japan'])
     e = dict(kind=KIND, style='tint', rings=[list(r) for r in rings], a=a, b=b,
              faction=faction, col=col, alpha=float(alpha), txt=txt, layer='under',
              border_pins=bool(border_pins), marker_d=int(marker_d),
              blend=str(blend), outline=int(outline),
-             outline_style=str(outline_style or 'white'))
+             outline_style=str(outline_style or 'white'),
+             dot_d=int(dot_d))
     if pin_ll:
         e['pin_ll'] = [tuple(p) for p in pin_ll]
+    if dot_ll:
+        e['dot_ll'] = [tuple(p) for p in dot_ll]
     return _emit(e, host)
 
 
@@ -556,6 +568,13 @@ def draw(fr, view, e, t):
                 for lo, la in pins:
                     x, y = view(lo, la)
                     _paste(fr, sun, x, y, al, 1.0)
+            dots = e.get('dot_ll')
+            if dots:
+                dd = int(e.get('dot_d') or 20)
+                disc = e.setdefault('_solid_pin', solid_pin(dd, (200, 24, 24)))
+                for lo, la in dots:
+                    x, y = view(lo, la)
+                    _paste(fr, disc, x, y, al, 1.0)
             elif e.get('border_pins', True):
                 disc = e.setdefault('_solid_pin', solid_pin(md, (200, 30, 30)))
                 for ring in rings:

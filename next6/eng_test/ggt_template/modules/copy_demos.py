@@ -227,9 +227,9 @@ def plan_flow():
 
 def plan_network():
     """6yqQ corridor: Mexico–Black Sea yellow line + red pins/X + '?'; then Pacific to Antarctica."""
-    # t5: anisotropic mercator (kx/ky) fitted to the ref pin tips so the
-    # corridor has the ref's steeper angle. Locked camera is applied at render.
-    c4 = _cam_key('network', 4.0, (-35.444, 15.532, 170.5), 1.0)
+    # t5: uniform mercator (similarity-only; no kx/ky). Acapulco → Odessa
+    # (north Black Sea / Ukraine) so the corridor is steeper without distorting land.
+    c4 = _cam_key('network', 4.0, (-32.0, 12.0, 260.0), 1.0)
     # t12: tilted meridian shot, Kamchatka at the top, grid above the north edge.
     c68 = _cam_key('network', 6.8, (158.6, -38.0, 180.0), 6.8)
     keys, holds = plan_glides([
@@ -239,9 +239,10 @@ def plan_network():
     ], TOTAL)
     el = []
     extras.ColorGrade('ge_teal', 0, TOTAL, host=el)
-    # t5: Acapulco (Pacific Mexico) to Istanbul / southern Black Sea — diagonal up-right.
-    netmod.Corridor('acapulco', 'istanbul', 0.15, 5.35, distance_at=None, show_names=False,
-                    a_ll=(-99.88, 16.86), b_ll=(28.97, 41.01), host=el, line_w=12)
+    # t5: Acapulco (Pacific Mexico) to Odessa (north Black Sea / Ukraine coast).
+    # X marks then sit on Mexico, Iberia, Italy / the Balkans.
+    netmod.Corridor('acapulco', 'odessa', 0.15, 5.35, distance_at=None, show_names=False,
+                    a_ll=(-99.88, 16.86), b_ll=(30.7326, 46.4825), host=el, line_w=12)
     # Bold filled yellow '?' (Montserrat Black, dark shadow) at the measured
     # mid-Atlantic box (~73x77 px, centre 519,687).
     extras.KineticTrail('?', a=0.5, b=5.35, anchor=(519, 687),
@@ -250,16 +251,17 @@ def plan_network():
                         shadow=dict(dx=5, dy=8, blur=5, alpha=210), host=el)
     _caption('without touching land?', 0.5, 5.35, y=1380, fs=52, host=el,
              weight=500)
-    # t12: Kamchatka pin straight down the Pacific to the Antarctic coast.
-    # Vertical meridian: same longitude, pin on Kamchatka, badge on the ice.
+    # t12: slightly diagonal Pacific meridian (ref angle ~7.3° from vertical).
+    # Endpoints unprojected from the measured start pin and badge.
     netmod.Corridor('kamchatka', 'antarctica_pacific', 5.50, TOTAL,
                     distance_at=5.55, show_names=False,
-                    a_ll=(158.6, 70.0), b_ll=(158.6, -85.0),
-                    line_end_ll=(158.6, -70.0),
+                    a_ll=(157.6688, 69.8311), b_ll=(-179.0214, -84.7166),
+                    line_end_ll=(177.9147, -80.0846),
                     end_pin='target', distance_units='mi_km',
                     distance_text='10,931 mi (17,593 km)', host=el, line_w=6,
-                    end_pin_d=242, distance_fs=26, mark_land=False)
-    _caption('and Antarctica', 5.5, TOTAL, y=1320, fs=52, host=el, weight=500)
+                    end_pin_d=242, distance_fs=44, mark_land=False,
+                    distance_xy=(648, 976), distance_off=90)
+    _caption('and Antarctica', 5.5, TOTAL, y=1370, fs=52, host=el, weight=500)
     return keys, holds, el
 
 
@@ -317,21 +319,17 @@ def plan_timeline():
                         shadow=dict(dx=4, dy=5, blur=4, alpha=160), host=el)
     # Yellow city path (Herat — Kandahar — Ghazni — Kabul — Jalalabad), plus a
     # northern spur toward Kunduz / Faizabad, matching the ref3 t8 chrome.
+    # One smooth closed loop through the cities (Catmull-Rom).
     extras.GoldPath([
         (62.20, 34.35),  # Herat
-        (62.2, 31.6),
         (65.74, 31.63),  # Kandahar
         (68.42, 33.55),  # Ghazni
         (69.18, 34.53),  # Kabul
         (70.45, 34.43),  # Jalalabad
-    ], 5.55, TOTAL, width=9, host=el)
-    extras.GoldPath([
-        (69.18, 34.53),
+        (70.58, 37.12),  # Kunduz
         (67.00, 36.73),  # Mazar-i-Sharif
-        (69.5, 36.75),
-        (70.58, 37.12),  # Kunduz / Faizabad approach
-    ], 5.55, TOTAL, width=7, host=el)
-    # Photo-plate blasts (Kenney CC0) — larger so the bright cores read.
+    ], 5.55, TOTAL, width=9, smooth=True, closed=True, host=el)
+    # Bigger starburst cores with rays (Kenney CC0 / procedural hot look).
     for lon, lat, dt in (
         (69.18, 34.53, 0.00),   # Kabul
         (65.74, 31.63, 0.08),   # Kandahar
@@ -342,7 +340,7 @@ def plan_timeline():
         (64.36, 32.11, 0.10),   # Lashkargah / Helmand
         (70.58, 37.12, 0.18),   # Kunduz
     ):
-        extras.ExplosionGlow(lon, lat, a=5.55 + dt, b=TOTAL, r=100, look='hot', host=el)
+        extras.ExplosionGlow(lon, lat, a=5.55 + dt, b=TOTAL, r=150, look='hot', host=el)
     _caption('and', 0.8, 5.4, y=1288, fs=60, host=el, weight=700)
     extras.KineticTrail('Washington', a=5.5, b=TOTAL, anchor=(W * 0.50, 1480),
                         fs=112, col=(255, 255, 255), font_path=MONTSERRAT_BOLD,
@@ -351,8 +349,26 @@ def plan_timeline():
     return keys, holds, el
 
 
+def _manchukuo_border_dots(pins, dist_deg=0.48):
+    """Small solid-red dots just outside the border, paired with the sun pins."""
+    import math as _m
+    rings = boundary.country_rings('Manchukuo')
+    # fill centroid — offset away from it so dots sit outside
+    sx = sy = n = 0.0
+    for ring in rings:
+        for lo, la in ring:
+            sx += lo; sy += la; n += 1
+    cx, cy = sx / max(n, 1), sy / max(n, 1)
+    out = []
+    for lo, la in pins:
+        dx, dy = lo - cx, la - cy
+        L = _m.hypot(dx, dy) or 1.0
+        out.append((lo + dist_deg * dx / L, la + dist_deg * dy / L))
+    return out
+
+
 def _manchukuo_wn_pins(n=16):
-    """Rising-sun pins along the 1945 Manchukuo western and northern border."""
+    """Rising-sun pins just inside the 1945 Manchukuo western and northern border."""
     rings = boundary.country_rings('Manchukuo')
     ring = max(rings, key=len)
     pts = [p for p in ring if (p[1] >= 43.8) or (p[0] <= 123.2 and p[1] >= 41.6)]
@@ -375,13 +391,28 @@ def _manchukuo_wn_pins(n=16):
                 la = pts[j][1] + (pts[j + 1][1] - pts[j][1]) * u
                 out.append((lo, la))
                 break
-    return out
+    # pull just inside the border (toward the fill centroid)
+    import math as _m2
+    rings = boundary.country_rings('Manchukuo')
+    sx = sy = nn = 0.0
+    for ring in rings:
+        for a, b in ring:
+            sx += a; sy += b; nn += 1
+    cx, cy = sx / max(nn, 1), sy / max(nn, 1)
+    inset = 0.32
+    pulled = []
+    for lo, la in out:
+        dx, dy = cx - lo, cy - la
+        L = _m2.hypot(dx, dy) or 1.0
+        pulled.append((lo + inset * dx / L, la + inset * dy / L))
+    return pulled
 
 
 def plan_boundary():
     """ref4 f_0169: 1945 Manchukuo+Korea+Japan crimson multiply, W/N sun pins."""
-    # Framed so Korea and Japan sit in the lower right, like the ref.
-    c4 = _cam_key('boundary', 4.0, (129.2, 43.2, 27.5), 1.0)
+    # Zoomed out ~1.6× vs the previous tight crop so Manchuria sits mid-frame
+    # with chartreuse land around it; registered to the ref fill box / coasts.
+    c4 = _cam_key('boundary', 4.0, (130.0, 43.0, 44.0), 1.0)
     keys, holds = plan_glides([
         (1.0, c4[0], c4[1], c4[2]),
         (9.6, c4[0], c4[1], c4[2]),
@@ -394,15 +425,18 @@ def plan_boundary():
                       sea_tint=(32, 96, 128))
     fill = boundary.country_rings('ManchukuoKoreaJapan')
     pins = _manchukuo_wn_pins(16)
-    # Deep crimson #B0101A, color-blend so terrain shows and Japan == mainland.
+    dots = _manchukuo_border_dots(pins)
+    # Deep crimson #B0101A, color-blend (more terrain luminosity), thin white outline.
+    # Two pin rings: rising-sun discs just inside, small solid red dots just outside.
     boundary.FactionTint(fill, 0.35, TOTAL, faction='japan', alpha=0.90, host=el,
-                         border_pins=False, blend='color', outline=5,
-                         col=(176, 16, 26), pin_ll=pins, marker_d=48)
+                         border_pins=False, blend='color', outline=3,
+                         col=(176, 16, 26), pin_ll=pins, marker_d=44,
+                         outline_style='white_thin', dot_ll=dots, dot_d=20)
     tlmod.Timeline([{'t': 0.7, 'year': '1945-08-09', 'cy': 340, 'chrome': 'white_title'}],
                    a=0.7, b=TOTAL, chrome='white_title', fs=82, host=el)
-    # Measured on fill_28.0: Manchuria centre (515, 914), invaded (552, 1280).
-    extras.KineticTrail('Manchuria', a=0.8, b=TOTAL, anchor=(515, 800),
-                        fs=90, col=WHITE, font_path=MONTSERRAT_BOLD, stroke=0,
+    # Slightly smaller 'Manchuria', centred in the mainland fill at this camera.
+    extras.KineticTrail('Manchuria', a=0.8, b=TOTAL, anchor=(470, 860),
+                        fs=78, col=WHITE, font_path=MONTSERRAT_BOLD, stroke=0,
                         weight=900, shadow=dict(dx=5, dy=7, blur=5, alpha=220),
                         host=el)
     extras.KineticTrail('invaded', a=1.2, b=TOTAL, anchor=(552, 1260),
@@ -475,8 +509,8 @@ def plan_camera():
 def plan_story():
     """ref4 composed story: Nagasaki street rings at t4, then the boundary
     module's Manchuria beat at t8 (not the old compile-story chrome)."""
-    nag = (NAG_LON, NAG_LAT, 0.012)
-    c_b = (129.2, 43.2, 27.5)
+    nag = (NAG_LON, NAG_LAT, 0.0116)
+    c_b = (130.0, 43.0, 44.0)
     keys, holds = plan_glides([
         (1.0, nag[0], nag[1], nag[2]),
         (4.85, nag[0], nag[1], nag[2]),
@@ -500,13 +534,15 @@ def plan_story():
                       sea_tint=(32, 96, 128))
     fill = boundary.country_rings('ManchukuoKoreaJapan')
     pins = _manchukuo_wn_pins(16)
+    dots = _manchukuo_border_dots(pins)
     boundary.FactionTint(fill, 5.50, TOTAL, faction='japan', alpha=0.90, host=el,
-                         border_pins=False, blend='color', outline=5,
-                         col=(176, 16, 26), pin_ll=pins, marker_d=48)
+                         border_pins=False, blend='color', outline=3,
+                         col=(176, 16, 26), pin_ll=pins, marker_d=44,
+                         outline_style='white_thin', dot_ll=dots, dot_d=20)
     tlmod.Timeline([{'t': 5.55, 'year': '1945-08-09', 'cy': 340, 'chrome': 'white_title'}],
                    a=5.55, b=TOTAL, chrome='white_title', fs=82, host=el)
-    extras.KineticTrail('Manchuria', a=5.55, b=TOTAL, anchor=(515, 800),
-                        fs=90, col=WHITE, font_path=MONTSERRAT_BOLD, stroke=0,
+    extras.KineticTrail('Manchuria', a=5.55, b=TOTAL, anchor=(470, 860),
+                        fs=78, col=WHITE, font_path=MONTSERRAT_BOLD, stroke=0,
                         weight=900, shadow=dict(dx=5, dy=7, blur=5, alpha=220),
                         host=el)
     extras.KineticTrail('invaded', a=5.60, b=TOTAL, anchor=(552, 1260),

@@ -76,7 +76,8 @@ def _link_ll(nodes_by_id, lk):
 def Corridor(a_id, b_id, a, b, host=None, distance_at=5.6, show_names=True,
              a_ll=None, b_ll=None, end_pin='teardrop', distance_units='km',
              line_w=11, distance_text=None, end_pin_d=None, distance_fs=None,
-             start_pin_h=None, line_end_ll=None, mark_land=True):
+             start_pin_h=None, line_end_ll=None, mark_land=True,
+             distance_off=None, distance_xy=None):
     """Straight corridor + red map pins + land-crossing X marks (GGT 6yqQ2N7Yy1Q).
 
     Pass a_ll/b_ll=(lon,lat) to use a measured ref endpoint instead of a
@@ -119,6 +120,10 @@ def Corridor(a_id, b_id, a, b, host=None, distance_at=5.6, show_names=True,
     if line_end_ll is not None:
         e['line_end_ll'] = (float(line_end_ll[0]), float(line_end_ll[1]))
     e['mark_land'] = bool(mark_land)
+    if distance_off is not None:
+        e['distance_off'] = float(distance_off)
+    if distance_xy is not None:
+        e['distance_xy'] = (float(distance_xy[0]), float(distance_xy[1]))
     return _emit(e, host)
 
 
@@ -313,15 +318,38 @@ def _draw_straight_corridor(fr, view, e, t, al):
             txt = f"{miles:,.0f} mi"
         else:
             txt = f"{km:,.0f} km"
-        spr = text_sprite(txt, size=int(e.get("distance_fs") or 28), col=WHITE, stroke=4)
+        fs = int(e.get("distance_fs") or 28)
+        if e.get('distance_text') and '(' in txt and ')' in txt and '\n' not in txt:
+            head, rest = txt.split('(', 1)
+            lines = [head.strip(), '(' + rest.strip()]
+        else:
+            lines = [ln for ln in txt.split('\n') if ln] or [txt]
+        from modules.extras import MONTSERRAT_BOLD
+        sprites = [text_sprite(ln, size=fs if i == 0 else max(22, int(fs * 0.72)),
+                               col=WHITE, stroke=3, font_path=MONTSERRAT_BOLD, weight=700,
+                               shadow=dict(dx=2, dy=3, blur=3, alpha=180))
+                   for i, ln in enumerate(lines)]
+        gap = 6
+        tw = max(s.width for s in sprites)
+        th = sum(s.height for s in sprites) + gap * (len(sprites) - 1)
+        stacked = Image.new('RGBA', (tw, th), (0, 0, 0, 0))
+        yy = 0
+        for s in sprites:
+            stacked.alpha_composite(s, ((tw - s.width) // 2, yy))
+            yy += s.height + gap
+        spr = stacked
         mx, my = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
         dx, dy = p1[0] - p0[0], p1[1] - p0[1]
         L = math.hypot(dx, dy) or 1
         ang = math.degrees(math.atan2(dy, dx))
-        # keep text readable (not upside down)
         rot = ang if -90 <= ang <= 90 else ang + 180
-        spr_r = spr.rotate(-rot, expand=True, resample=__import__('PIL').Image.BILINEAR)
-        paste(fr, spr_r, mx + (-dy / L) * 48, my + (dx / L) * 48, al, 1.0)
+        off = float(e.get('distance_off') or 72)
+        ax = mx + (-dy / L) * off
+        ay = my + (dx / L) * off
+        if e.get('distance_xy'):
+            ax, ay = float(e['distance_xy'][0]), float(e['distance_xy'][1])
+        spr_r = spr.rotate(-rot, expand=True, resample=Image.BILINEAR)
+        paste(fr, spr_r, ax, ay, al, 1.0)
     # house 3D plane travels the corridor (ours; copy may show it too, softer)
     track = [p0, p1]
     frac = min(1.0, max(0.0, (t - e['a']) * 0.10))

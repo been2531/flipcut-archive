@@ -744,7 +744,7 @@ def _paste_additive(fr, spr, x, y, al=1.0):
 
 def hot_blast_sprite(r=70, seed=0):
     """Crisp additive yellow-white core + orange halo (ref3 year t8)."""
-    r = max(28, min(160, int(r)))
+    r = max(36, min(220, int(r)))
     key = ('hot', r, int(seed))
     hit = _BLAST_CACHE.get(key)
     if hit is not None:
@@ -755,9 +755,9 @@ def hot_blast_sprite(r=70, seed=0):
     yy, xx = np.mgrid[0:s, 0:s]
     dist = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / float(max(r, 1))
     # wide orange halo + crisp yellow-white core
-    halo = np.clip((1.35 - dist) / 1.35, 0, 1) ** 1.25
-    core = np.clip((0.55 - dist) / 0.55, 0, 1) ** 0.80
-    white = np.clip((0.22 - dist) / 0.22, 0, 1) ** 0.65
+    halo = np.clip((1.55 - dist) / 1.55, 0, 1) ** 1.15
+    core = np.clip((0.78 - dist) / 0.78, 0, 1) ** 0.70
+    white = np.clip((0.36 - dist) / 0.36, 0, 1) ** 0.55
     add = np.zeros((s, s, 4), np.float32)
     add[:, :, 0] = np.clip(halo * 255 + core * 60 + white * 30, 0, 255)
     add[:, :, 1] = np.clip(halo * 120 + core * 220 + white * 50, 0, 255)
@@ -767,9 +767,21 @@ def hot_blast_sprite(r=70, seed=0):
     # compositing; keep a premultiplied-looking alpha so the core stays
     # yellow-white, not muddy.
     spr = Image.fromarray(add.astype(np.uint8), 'RGBA')
-    # slight sparkle
+    # radial starburst rays (ref3 t8)
     rng = np.random.RandomState(int(seed) + 7)
     d = ImageDraw.Draw(spr)
+    for i in range(16):
+        ang = (i / 16.0) * 2 * math.pi + rng.rand() * 0.14
+        length = r * (1.15 + 0.70 * rng.rand())
+        half = max(2.0, r * 0.06)
+        x1 = cx + math.cos(ang) * r * 0.18
+        y1 = cy + math.sin(ang) * r * 0.18
+        x2 = cx + math.cos(ang) * length
+        y2 = cy + math.sin(ang) * length
+        px = math.cos(ang + math.pi / 2) * half
+        py = math.sin(ang + math.pi / 2) * half
+        d.polygon([(x1 - px, y1 - py), (x1 + px, y1 + py), (x2, y2)],
+                  fill=(255, 236, 170, int(200 + 40 * rng.rand())))
     for _ in range(8):
         ang = rng.rand() * 2 * math.pi
         rad = (0.25 + 0.7 * rng.rand()) * r
@@ -791,7 +803,7 @@ def draw_explosion(fr, view, e, t):
     x, y = view(e['lon'], e['lat'])
     look = str(e.get('look') or 'photo')
     if look == 'hot':
-        r = max(28, min(160, int(e.get('r') or 70)))
+        r = max(36, min(220, int(e.get('r') or 140)))
         seed = int(abs(e.get('lon', 0) * 17 + e.get('lat', 0) * 31)) % 97
         spr = hot_blast_sprite(r, seed=seed)
         # additive-ish composite: screen-blend the core onto the frame
@@ -1796,11 +1808,54 @@ def draw_clouds(fr, view, e, t):
 
 
 
-def GoldPath(ll, a, b, width=10, col=None, host=None, txt='path'):
+def _catmull_rom(pts, n=16, closed=False, alpha=0.5):
+    """Dense centripetal Catmull-Rom (alpha=0.5) — less overshoot than uniform."""
+    if len(pts) < 3:
+        return list(pts)
+    P = list(pts)
+    if closed:
+        P = [P[-1]] + P + [P[0], P[1]]
+    else:
+        P = [P[0]] + P + [P[-1]]
+
+    def _tj(ti, pa, pb):
+        dx, dy = pb[0] - pa[0], pb[1] - pa[1]
+        return ti + (dx * dx + dy * dy) ** (alpha * 0.5)
+
+    out = []
+    for i in range(1, len(P) - 2):
+        p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
+        t0 = 0.0
+        t1 = _tj(t0, p0, p1)
+        t2 = _tj(t1, p1, p2)
+        t3 = _tj(t2, p2, p3)
+        if t2 - t1 < 1e-9:
+            out.append(p1)
+            continue
+        steps = n if i < len(P) - 3 else n + 1
+        for j in range(steps):
+            t = t1 + (t2 - t1) * (j / float(n))
+            def _lerp(pa, pb, ta, tb, tt):
+                if abs(tb - ta) < 1e-9:
+                    return pa
+                u = (tt - ta) / (tb - ta)
+                return (pa[0] + (pb[0] - pa[0]) * u, pa[1] + (pb[1] - pa[1]) * u)
+            a1 = _lerp(p0, p1, t0, t1, t)
+            a2 = _lerp(p1, p2, t1, t2, t)
+            a3 = _lerp(p2, p3, t2, t3, t)
+            b1 = _lerp(a1, a2, t0, t2, t)
+            b2 = _lerp(a2, a3, t1, t3, t)
+            out.append(_lerp(b1, b2, t1, t2, t))
+    return out
+
+
+def GoldPath(ll, a, b, width=10, col=None, host=None, txt='path',
+             smooth=True, closed=False):
     """Screen polyline through (lon,lat) points — ref3 t8 yellow city path."""
     e = dict(kind=KIND_PATH, ll=[(float(p[0]), float(p[1])) for p in ll],
              a=a, b=b, width=int(width), col=tuple(col or (255, 220, 40)),
-             txt=txt, layer='top', chrome=True)
+             txt=txt, layer='top', chrome=True,
+             smooth=bool(smooth), closed=bool(closed))
     return _emit(e, host)
 
 
@@ -1812,6 +1867,8 @@ def draw_path(fr, view, e, t):
     pts = [view(lo, la) for lo, la in (e.get('ll') or [])]
     if len(pts) < 2:
         return
+    if e.get('smooth', True) and len(pts) >= 3:
+        pts = _catmull_rom(pts, n=18, closed=bool(e.get('closed')))
     from PIL import ImageDraw
     d = ImageDraw.Draw(fr, 'RGBA')
     w = max(4, int(e.get('width') or 10))

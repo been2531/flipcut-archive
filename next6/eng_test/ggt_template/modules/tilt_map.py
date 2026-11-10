@@ -147,19 +147,51 @@ def render_plate(merc, cam, out_hw=None):
     yi_c = np.clip(yi, 0, mh - 1)
     rgb = arr[yi_c, xi]
     grid = _blue_grid(hs, ws)
-    # South of the mercator sheet: a flat ice fill, never a smeared last row.
+    # South of the mercator sheet: continue Antarctica by reflecting the
+    # last ice rows so the texture runs to the frame edge with no seam.
     south = valid & (yi >= mh) & ~use_grid
-    # Prefer the bright ice pixels in the last rows; fall back to a pale ice.
-    tail = arr[max(0, mh - 40):]
-    lum = (tail[:, :, 0].astype(np.float32) * 0.3
-           + tail[:, :, 1].astype(np.float32) * 0.59
-           + tail[:, :, 2].astype(np.float32) * 0.11)
-    bright = lum > 180
-    ice = (tail[bright].mean(axis=0) if bright.any()
-           else np.array([216, 222, 226], np.float32))
     out = np.where(in_map[:, :, None], rgb, np.where(use_grid[:, :, None], grid, rgb))
     if south.any():
-        out = out.astype(np.float32)
-        out[south] = ice
-        out = np.clip(out, 0, 255)
+        # Continue Antarctica by resampling the visible ice band: each new
+        # row is a horizontally rolled ice row, then blurred more with
+        # distance. That keeps grain and colour without a mirrored coast
+        # or a flat grey bar.
+        from scipy.ndimage import gaussian_filter
+        hs, ws = south.shape
+        ys = np.where(in_map.any(axis=1))[0]
+        if len(ys):
+            y_last = int(ys.max())
+            y0 = max(0, y_last - 80)
+            band = out[y0:y_last + 1].astype(np.float32)
+            hband = band.shape[0]
+            ext = out.astype(np.float32).copy()
+            yy = np.arange(hs)
+            over = yy - y_last
+            south_rows = np.where(over > 0)[0]
+            if len(south_rows):
+                # vectorized row pick + roll
+                k = over[south_rows]
+                src_i = (hband - 1 - (k * 3) % max(hband - 1, 1)).astype(np.int32)
+                src_i = np.clip(src_i, 0, hband - 1)
+                # smooth-ish per-row x shift
+                shifts = np.mod((np.sin(k / 19.0) * 90 + k * 0.85).astype(np.int32), ws)
+                rows = band[src_i]  # (n, ws, 3)
+                # apply per-row roll
+                xidx = (np.arange(ws)[None, :] - shifts[:, None]) % ws
+                ext[south_rows] = np.take_along_axis(rows, xidx[:, :, None], axis=1)
+            # blur grows with distance from the edge
+            # apply two blurs and lerp by distance
+            mild = gaussian_filter(ext, sigma=(2.0, 3.0, 0.0))
+            heavy = gaussian_filter(ext, sigma=(7.0, 10.0, 0.0))
+            dist = np.clip(over.astype(np.float32) / 70.0, 0, 1)[:, None]
+            ext = mild * (1.0 - dist)[:, :, None] + heavy * dist[:, :, None]
+            # long dissolve from a little above the edge
+            fade_y = np.clip((yy.astype(np.float32) - (y_last - 12)) / 28.0, 0, 1)
+            fade_y = fade_y * fade_y * (3 - 2 * fade_y)
+            take = south | ((yy[:, None] >= max(0, y_last - 12)) & in_map)
+            mixed = (out.astype(np.float32) * (1.0 - fade_y)[:, None, None]
+                     + ext * fade_y[:, None, None])
+            out = out.astype(np.float32)
+            out[take] = mixed[take]
+            out = np.clip(out, 0, 255).astype(np.uint8)
     return Image.fromarray(out.astype(np.uint8), 'RGB')
