@@ -15,7 +15,7 @@ from .core import (W, H, Cam, interpolate_cam, apply_hold_drift, apply_reacts,
                    CLUTTER_MAX, dwell_needed, pose_at, glide_roll, GLIDE_ROLL_MAX_DEG)
 from . import labels as labmod
 from . import HANDLERS
-from .searoute import land_fraction, path_max_turn_per_km
+from .searoute import land_fraction, path_max_turn_per_km, is_ocean, _haversine
 from .flow import _route_ll
 from .timeline import _pill, KIND as KIND_TL
 from .network import KIND as KIND_NET
@@ -343,6 +343,54 @@ def check_network(elements):
             reacts = e.get('cam_reacts') or []
             if not any(r.get('dive') or r.get('zoom_log') for r in reacts):
                 findings.append("CAM_REACT_DIVE cut has no zoom_log/dive")
+        if e.get('sea_only'):
+            findings.extend(_check_cable_sea(e))
+    return findings
+
+
+CABLE_LAND_MAX = 0.02
+LANDING_EXEMPT_KM = 60.0
+
+
+def _check_cable_sea(e):
+    """Interior samples of sea-only cables must not sit on land.
+
+    Landing-city neighbourhoods (within LANDING_EXEMPT_KM) are exempt so a
+    cable may come ashore. Everything between landings must stay wet.
+    """
+    from .network import _link_ll
+    from .core import great_circle
+    findings = []
+    nodes = e.get('nodes') or []
+    nodes_by_id = {n.get('id') or n.get('name'): n for n in nodes}
+    landings = [(float(n['lon']), float(n['lat'])) for n in nodes
+                if n.get('lon') is not None and n.get('lat') is not None]
+    for lk in e.get('links') or []:
+        path = lk.get('path') or lk.get('_sea')
+        if not (path and len(path) >= 2):
+            try:
+                a_ll, b_ll = _link_ll(nodes_by_id, lk)
+            except Exception:
+                continue
+            path = great_circle(a_ll[0], a_ll[1], b_ll[0], b_ll[1], n=48)
+        samples = []
+        for a, b in zip(path, path[1:]):
+            samples.extend(great_circle(a[0], a[1], b[0], b[1], n=6)[:-1])
+        samples.append(path[-1])
+        interior = []
+        for p in samples:
+            if landings and min(_haversine(p, n) for n in landings) < LANDING_EXEMPT_KM:
+                continue
+            interior.append(p)
+        if len(interior) < 4:
+            continue
+        wet = sum(1 for p in interior if is_ocean(p[0], p[1]))
+        land = 1.0 - wet / float(len(interior))
+        if land > CABLE_LAND_MAX:
+            lid = lk.get('id') or f"{lk.get('a')}-{lk.get('b')}"
+            findings.append(
+                f"CABLE_SEA '{lid}' interior land_frac={land:.3f} > {CABLE_LAND_MAX} "
+                f"(landing points exempt {LANDING_EXEMPT_KM:.0f} km)")
     return findings
 
 

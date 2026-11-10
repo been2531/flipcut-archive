@@ -216,10 +216,12 @@ Recorded 2026-11-10 KST / Asia/Seoul. Built on the frozen ready-branch modules (
 | Builder | `pilots/red-sea-europe-asia-cables/scenes.py` | `compile_story` always loads the full landing-city graph, so the pilot instantiates `Network(nodes, links)` directly |
 | Basemap | `satellite` | Infrastructure story; parchment reserved for history / exploration (`HARVEST_SPEC` presets) |
 | Cut | `jeddah` at t=28.5 s | Fails `suez–jeddah` and `jeddah–djibouti`; `cape_town–lisbon–london` stays live |
-| Geometry | NE landing-city great-circles | Not TeleGeography cable shapefiles (CC BY-NC-SA, not harvested) |
+| Geometry | Sea-only polylines via `searoute` + NE marine/open-ocean vias (Red Sea, Suez Canal, Med, Atlantic Africa bypass) | Not TeleGeography cable shapefiles (CC BY-NC-SA, not harvested). QC `CABLE_SEA`: interior land_frac ≤ 0.02 after 60 km landing exemption. |
 | Mute | Egypt, Saudi Arabia, Yemen, Djibouti, Eritrea, Sudan | `faction_fill=False`, `mute=True`, `orthogonal=True` |
 | QC | `modules.qc.check_clip` | 0 blocking; max pan 0.352 H/s, max zoom 39.7 %/s |
 | Deliverable | `pilots/red-sea-europe-asia-cables/out/` | 1080×1920 mp4 @ 30 fps CRF 20, 6 stills at 3.75 / 11.25 / 18.75 / 26.25 / 33.75 / 41.25 s, plus `contact_sheet.jpg` |
+| Captions | KineticTrail white fs=80 at y=1288 | Approved label / ref4 caption spec (72–88 px, 67% H). Wording from `script.md`. Continuous windows cover every still. |
+| Traveler | glowing data pulse | `Network(traveler='pulse')` — no plane icon. Procedural soft_disc, no new sprite. |
 | New assets | none | No new third-party files. Claims recorded in `sources.json`; licences in `ASSET_LICENSES.md` § Pilot 1 |
 
 Fact sources (claims only, not geometries): TeleGeography Mauldin 2024-01-17 (90 % Europe–Asia capacity on Red Sea cables); BBC 2024-02-26 citing HGC (~25 % Asia–Europe traffic affected in Feb 2024 faults); TeleGeography follow-up on AAE-1 / EIG / SEACOM-TGN faults.

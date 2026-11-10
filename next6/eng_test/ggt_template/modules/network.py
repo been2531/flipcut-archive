@@ -383,6 +383,21 @@ def _draw_straight_corridor(fr, view, e, t, al):
             e['_plane_on'] = True
 
 
+
+def _draw_cable_pulses(fr, segs, t, al):
+    """Glowing data pulses along sea-routed cables (no vehicle icon)."""
+    for si, Q in enumerate(segs):
+        if len(Q) < 2:
+            continue
+        for k in range(2):
+            frac = ((t * 0.11) + si * 0.13 + k * 0.47) % 1.0
+            px, py, dx, dy = point_along(Q, frac)
+            glow = soft_disc(24, (255, 252, 230), (255, 214, 70), ring_w=3)
+            paste(fr, glow, px, py, al * 0.85, 1.0)
+            core = soft_disc(11, (255, 255, 255), (255, 236, 170), ring_w=2)
+            paste(fr, core, px, py, al, 1.0)
+
+
 def draw(fr, view, e, t):
     al, sc = env(t, e['a'], e['b'], 0.35, 0.25)
     if al <= 0:
@@ -419,7 +434,11 @@ def draw(fr, view, e, t):
             a_ll, b_ll = _link_ll(nodes_by_id, lk)
         except KeyError:
             continue
-        gc = great_circle(a_ll[0], a_ll[1], b_ll[0], b_ll[1], n=48)
+        raw = lk.get('path') or lk.get('_sea')
+        if raw and len(raw) >= 2:
+            gc = [(float(p[0]), float(p[1])) for p in raw]
+        else:
+            gc = great_circle(a_ll[0], a_ll[1], b_ll[0], b_ll[1], n=48)
         pts = project_path(view, gc)
         stagger = e['a'] + 0.15 + (i / nL) * 1.1
         ns = bool(ortho) and abs(b_ll[1] - a_ll[1]) >= abs(b_ll[0] - a_ll[0])
@@ -513,9 +532,13 @@ def draw(fr, view, e, t):
         labels.propose(lab, x, y, col=col, size=36, stroke=6, kind='node',
                        priority=pri, ax=x, ay=ay)
 
-    # travelling plane on the longest live link (library prop)
+    # Traveller on live links. Default remains the library plane so approved
+    # network stills do not change. Hidden-network cables set traveler='pulse'.
     live_segs = live_ew + live_ns
-    if live_segs:
+    traveler = str(e.get('traveler') or 'plane')
+    if traveler == 'pulse' and live_segs:
+        _draw_cable_pulses(fr, live_segs, t, al)
+    elif traveler == 'plane' and live_segs:
         track = max(live_segs, key=lambda Q: sum(
             math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(Q, Q[1:])) if len(Q) > 1 else 0)
         if len(track) >= 2:

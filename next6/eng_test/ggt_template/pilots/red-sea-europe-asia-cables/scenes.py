@@ -1,18 +1,19 @@
 """Hidden Networks pilot: Red Sea Europe–Asia cable corridor.
 
 Builds a factory plan (camera keys + elements) from Natural Earth landing
-cities and great-circle corridors. Not surveyed submarine-cable geometry.
-TeleGeography is cited for facts only (see sources.json); its cable shapefiles
-are CC BY-NC-SA and are not used.
+cities. Cables follow sea-only routes (Red Sea / Suez Canal / Mediterranean,
+or the Atlantic Africa bypass) built with modules.searoute plus public
+waterway vias. Not surveyed TeleGeography shapefiles (CC BY-NC-SA; cited
+for facts only in sources.json).
 
 Basemap: satellite (Hidden Networks = infrastructure, not history/exploration).
 """
 from __future__ import annotations
 
-from modules.core import plan_glides, load_json
+from modules.core import plan_glides, load_json, W, WHITE
 from modules.network import Network
 from modules.boundary import country_rings
-from modules.extras import BasemapStyle, KineticTrail, Stamp, ExplosionGlow, CurvedArrow
+from modules.extras import BasemapStyle, KineticTrail, Stamp, ExplosionGlow
 
 
 SLUG = 'red-sea-europe-asia-cables'
@@ -23,7 +24,8 @@ CUT_T = 28.5
 CUT_ID = 'jeddah'
 
 # Schematic highway + Africa bypass. City coords are Natural Earth populated
-# places (public domain). Links are great-circles, not cable surveys.
+# places (public domain). Link geometries are sea-only (searoute + public
+# waterway vias), not cable surveys.
 MAIN_LINKS = [
     ('mumbai', 'aden'),
     ('aden', 'djibouti'),
@@ -39,9 +41,64 @@ ALT_LINKS = [
     ('lisbon', 'london'),
 ]
 
+# Named vias: NE marine polygons / populated places, or open-ocean points
+# verified wet on the factory ocean grid. Not TeleGeography geometries.
+_WATER_VIAS = {
+    'med_off_said': (32.20, 31.80),
+    'med_off_alex': (30.40, 31.85),
+    'med_south_crete': (24.00, 33.50),
+    'med_ionian': (16.00, 35.50),
+    'atl_namibia': (8.00, -20.00),
+    'atl_angola': (5.00, -8.00),
+    'atl_guinea': (-15.00, 5.00),
+    'atl_canaries': (-18.00, 28.00),
+    'atl_off_lisbon': (-12.00, 38.00),
+    'bay_biscay': (-8.00, 45.00),
+    'channel': (-4.50, 49.50),
+    'red_sea_mid': (36.20, 24.80),
+}
+_LINK_VIAS = {
+    ('aden', 'djibouti'): ['bab_el_mandeb'],
+    ('jeddah', 'suez'): ['red_sea_mid', 'gulf_of_suez'],
+    ('suez', 'alexandria'): ['port_said', 'med_off_said', 'med_off_alex'],
+    ('alexandria', 'marseille'): ['med_south_crete', 'med_ionian'],
+    ('marseille', 'london'): ['gibraltar', 'channel'],
+    ('mumbai', 'cape_town'): ['mombasa'],
+    ('cape_town', 'lisbon'): ['cape_of_good_hope', 'atl_namibia', 'atl_angola',
+                             'atl_guinea', 'atl_canaries', 'atl_off_lisbon'],
+    ('lisbon', 'london'): ['atl_off_lisbon', 'bay_biscay', 'channel'],
+}
+
+# Ref4 / approved label caption: y ≈ 1288 (67% H), size 72–88 px.
+CAP_Y = 1288
+CAP_FS = 80
+CAPTIONS = [
+    (0.30, 7.10, 'It swims to Asia'),
+    (7.10, 14.30, 'Ninety percent rides it'),
+    (14.30, 20.50, 'Fiber hugs the coast'),
+    (20.50, 26.70, 'Then through Suez'),
+    (26.70, 33.10, 'Those cables failed'),
+    (33.10, 39.10, 'The longer detour'),
+    (39.10, 44.95, 'One narrow sea floor'),
+]
+
+
+def _ll(key, cities, marine):
+    if key in _WATER_VIAS:
+        return _WATER_VIAS[key]
+    if key in cities:
+        c = cities[key]
+        return (float(c['lon']), float(c['lat']))
+    if key in marine:
+        c = marine[key]
+        return (float(c['lon']), float(c['lat']))
+    raise KeyError(f'unknown sea via or city {key!r}')
+
 
 def _nodes_and_links():
+    from modules.searoute import sea_chain
     cities = load_json('landing_cities.json')['cities']
+    marine = load_json('marine_places.json')['places']
     ids = []
     for a, b in MAIN_LINKS + ALT_LINKS:
         if a not in ids:
@@ -53,7 +110,12 @@ def _nodes_and_links():
         c = cities[i]
         nodes.append({'id': i, 'name': c.get('name') or i.replace('_', ' ').title(),
                       'lon': float(c['lon']), 'lat': float(c['lat'])})
-    links = [{'id': f'{a}-{b}', 'a': a, 'b': b} for a, b in MAIN_LINKS + ALT_LINKS]
+    links = []
+    for a, b in MAIN_LINKS + ALT_LINKS:
+        vias = _LINK_VIAS.get((a, b), [])
+        pts = [_ll(a, cities, marine)] + [_ll(v, cities, marine) for v in vias] + [_ll(b, cities, marine)]
+        path = sea_chain(pts)
+        links.append({'id': f'{a}-{b}', 'a': a, 'b': b, 'path': path})
     return nodes, links
 
 
@@ -124,24 +186,18 @@ def build_plan():
     net['faction_fill'] = False
     net['mute'] = True
     net['orthogonal'] = True
+    net['sea_only'] = True
+    net['traveler'] = 'pulse'
 
-    # On-screen lines stay short (spoken narration lives in script.md).
-    KineticTrail('IT STILL SWIMS', 3.0, 6.4, fs=52, host=el)
-    KineticTrail('90% THE HIGHWAY', 8.0, 12.2, fs=52, host=el)
-    KineticTrail('RED SEA PINCH', 14.7, 18.2, fs=50, host=el)
-    KineticTrail('EGYPT LAND BRIDGE', 21.2, 24.6, fs=48, host=el)
-    KineticTrail('CABLES CUT HARD', 28.6, 33.2, fs=52, host=el)
-    KineticTrail('THE LONG DETOUR', 35.8, 39.4, fs=50, host=el)
-    KineticTrail('ONE NARROW SEA', 41.6, 44.8, fs=52, host=el)
+    # Captions: approved label / ref4 spec (white, fs 80, y = 1288). Wording
+    # from script.md narration; windows cover every contact-sheet still.
+    for a, b, text in CAPTIONS:
+        KineticTrail(text, a, b, anchor=(W / 2, CAP_Y), fs=CAP_FS, col=WHITE, host=el)
 
     cities = load_json('landing_cities.json')['cities']
     jlon, jlat = float(cities[CUT_ID]['lon']), float(cities[CUT_ID]['lat'])
-    mlon, mlat = float(cities['mumbai']['lon']), float(cities['mumbai']['lat'])
-    clon, clat = float(cities['cape_town']['lon']), float(cities['cape_town']['lat'])
     Stamp(CUT_T, min(CUT_T + 3.2, TOTAL), lon=jlon, lat=jlat, d=180, host=el)
     ExplosionGlow(jlon, jlat, CUT_T, min(CUT_T + 2.4, TOTAL), r=160, host=el)
-    # Alternate-path cue once the camera can see Africa.
-    CurvedArrow((mlon, mlat), (clon, clat), 34.3, 40.0, bulge=0.18, stroke=20, host=el)
 
     return dict(
         id=SLUG, playlist=PLAYLIST, title=TITLE, total=TOTAL,

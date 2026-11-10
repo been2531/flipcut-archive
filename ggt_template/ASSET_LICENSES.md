@@ -177,5 +177,7 @@ Built on `box/ggt-factory-modules-ready` factory modules via `pilots/red-sea-eur
 - **Not used:** TeleGeography `cable-geo.json` / `landing-point-geo.json` (CC BY-NC-SA 3.0, non-commercial). Those sources are cited only as fact claims in `pilots/red-sea-europe-asia-cables/sources.json`.
 - **Fact claims (not assets):** TeleGeography, Alan Mauldin, “The Red Sea: A Key Subsea Cable Crossroads Under Siege” (2024-01-17); TeleGeography, “What We Know (And Don't) About Multiple Cable Faults in the Red Sea”; BBC News (2024-02-26) citing HGC Global Communications. URLs live in `sources.json` only (do not paste into YouTube titles or descriptions — META_URL).
 - **Chrome / FX:** factory `KineticTrail`, `Stamp`, `ExplosionGlow` (Kenney CC0 plates already vendored at `assets/blasts/`), `CurvedArrow`. No new icons.
+- **Sea routes (2026-11-10 evening fix):** cables are routed with `modules.searoute` through water, using Natural Earth landing cities, Natural Earth marine places (`bab_el_mandeb`, `gulf_of_suez`, `gibraltar`, `cape_of_good_hope`, `port_said`; already licensed above), and open-ocean via-points verified wet on the factory ocean grid (Atlantic/Mediterranean mid-sea coordinates, not a third-party cable survey). Still not using TeleGeography shapefiles.
+- **Cable pulse:** procedural `soft_disc` glow (own work). No plane icon on this episode. No new sprite files.
 - Commercial OK: yes (all geometries and the basemap are public domain / already-cleared factory assets; third-party articles are cited, not copied).
 

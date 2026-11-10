@@ -1,10 +1,10 @@
 {
-  "elapsed_s": 134.2,
+  "elapsed_s": 145.9,
   "n_block": 0,
   "blocking": [],
   "findings": [],
   "max_pan": 0.351574187672537,
   "max_zoom": 0.39658995490056803,
   "name": "red-sea-europe-asia-cables",
-  "note": "standard check_clip; 0 blocking issues (2026-11-10 Asia/Seoul)"
+  "note": "standard check_clip + CABLE_SEA after by-eye fixes; 2026-11-11 Asia/Seoul"
 }
