@@ -9,8 +9,9 @@ Pass bar (all required; a bright diff is a fail):
   coastline p90 chamfer    <=  max(24 px, NE-structural-floor p90 + 6)
   caption bbox IoU         >=  0.80
   cloud coverage (if ref fog >= 20%) within +/- 5 pp
-  cloud-region local-contrast (std of a high-pass) within +/- 15% of the ref
-  cloud-region radial power-spectrum (low/high band energy) within +/- 20% of the ref
+  cloud-region billow-band contrast (around the ref dominant puff scale) within +/- 20%
+  cloud-region billow-band spectrum energy (same band) within +/- 20% of the ref
+  hole contour: no run longer than 6% of W stays within 2 px of a straight line
   cloud-mask luminance histogram correlation vs the ref >= 0.85
   darkest 2% of the cloud region no darker than the ref darkest 2% minus 10 L*
   99th-percentile gradient in the cloud region <= 1.3x the ref
@@ -41,10 +42,13 @@ CAPTION_IOU_PASS = 0.80
 COVERAGE_TOL = 0.05
 CLOUD_REF_MIN = 0.20  # only enforce coverage when the ref is actually cloudy
 CLOUD_SSIM_PASS = 0.60  # our own texture; 1.0 would mean we pasted the ref
-CLOUD_CONTRAST_TOL = 0.15  # |copy/ref - 1| of high-pass std in the cloud region
-CLOUD_HP_SIGMA = 14.0      # puff-scale high-pass at full resolution
-CLOUD_SPEC_TOL = 0.20      # |copy/ref - 1| of low/high-band energy ratio
-CLOUD_SPEC_CUTOFF_DIV = 12.0  # low band = wavelengths longer than W/12
+CLOUD_CONTRAST_TOL = 0.20  # |copy/ref - 1| of billow-band contrast
+CLOUD_HP_SIGMA = 14.0      # kept for debug; no longer a gate
+CLOUD_SPEC_TOL = 0.20      # |copy/ref - 1| of billow-band energy
+CLOUD_SPEC_CUTOFF_DIV = 12.0  # legacy; gates now use the ref dominant scale
+CLOUD_BAND_TOL = 0.20
+HOLE_STRAIGHT_MAX_FRAC = 0.06  # no straight run longer than 6% of W
+HOLE_STRAIGHT_DEV_PX = 2.0
 CLOUD_HIST_CORR_PASS = 0.85  # luminance histogram correlation in the cloud mask
 CLOUD_DARK_P2_SLACK_L = 10.0  # copy p2 L* must be >= ref p2 L* - slack
 CLOUD_GRAD_P99_MULT = 1.30    # copy p99 |grad| <= mult * ref p99
@@ -231,6 +235,159 @@ def cloud_grad_p99(rgb, mask):
     return float(np.percentile(mag[m], 99))
 
 
+
+def dominant_puff_scale(rgb, mask):
+    """Wavelength (px) of the peak radial power in the cloud region."""
+    lum = _luma(rgb)
+    if lum is None:
+        return None
+    m = np.asarray(mask, dtype=bool)
+    if m.shape != lum.shape or int(m.sum()) < 400:
+        return None
+    try:
+        from scipy.ndimage import distance_transform_edt
+        win = np.clip(distance_transform_edt(m) / 18.0, 0.0, 1.0)
+    except Exception:
+        win = m.astype(np.float32)
+    field = (lum - float(lum[m].mean())) * win
+    pwr = np.abs(np.fft.rfft2(field)) ** 2
+    h, w = lum.shape
+    fy = np.fft.fftfreq(h)
+    fx = np.fft.rfftfreq(w)
+    yy, xx = np.meshgrid(fy, fx, indexing='ij')
+    freq = np.hypot(xx, yy)
+    fmin, fmax = 1.0 / (w / 3.0), 1.0 / max(w / 20.0, 8.0)
+    valid = (freq > fmin) & (freq < fmax)
+    if not np.any(valid):
+        return float(w / 8.0)
+    f = freq[valid]
+    p = pwr[valid]
+    bins = np.logspace(np.log10(float(f.min()) + 1e-9), np.log10(float(f.max())), 24)
+    idx = np.digitize(f, bins)
+    scores = np.zeros(len(bins) + 1)
+    for i, pi in zip(idx, p):
+        scores[i] += float(pi)
+    inner = scores[1:-1]
+    k = int(np.argmax(inner)) + 1
+    fpeak = 0.5 * (bins[min(k - 1, len(bins) - 1)] + bins[min(k, len(bins) - 1)])
+    wl = 1.0 / max(float(fpeak), 1e-6)
+    return float(np.clip(wl, w / 20.0, w / 3.0))
+
+
+def _bandpass_lum(lum, wavelength):
+    from scipy.ndimage import gaussian_filter
+    sig_hi = max(2.0, (float(wavelength) / np.sqrt(2.0)) / 2.8)
+    sig_lo = max(sig_hi + 0.5, (float(wavelength) * np.sqrt(2.0)) / 2.8)
+    return gaussian_filter(lum, sig_hi) - gaussian_filter(lum, sig_lo)
+
+
+def cloud_band_contrast(rgb, mask, wavelength):
+    """Std of a band-pass around the dominant puff wavelength."""
+    lum = _luma(rgb)
+    if lum is None or wavelength is None:
+        return None
+    m = np.asarray(mask, dtype=bool)
+    if m.shape != lum.shape or int(m.sum()) < 400:
+        return None
+    bp = _bandpass_lum(lum, wavelength)
+    return float(bp[m].std())
+
+
+def cloud_band_energy(rgb, mask, wavelength):
+    """Fraction of FFT power in an annulus around 1/wavelength."""
+    lum = _luma(rgb)
+    if lum is None or wavelength is None:
+        return None
+    m = np.asarray(mask, dtype=bool)
+    if m.shape != lum.shape or int(m.sum()) < 400:
+        return None
+    try:
+        from scipy.ndimage import distance_transform_edt
+        win = np.clip(distance_transform_edt(m) / 18.0, 0.0, 1.0)
+    except Exception:
+        win = m.astype(np.float32)
+    field = (lum - float(lum[m].mean())) * win
+    pwr = np.abs(np.fft.rfft2(field)) ** 2
+    h, w = lum.shape
+    fy = np.fft.fftfreq(h)
+    fx = np.fft.rfftfreq(w)
+    yy, xx = np.meshgrid(fy, fx, indexing='ij')
+    freq = np.hypot(xx, yy)
+    wl = float(wavelength)
+    f_lo = 1.0 / (wl * np.sqrt(2.0))
+    f_hi = 1.0 / max(wl / np.sqrt(2.0), 1e-6)
+    band = float(pwr[(freq >= f_lo) & (freq <= f_hi)].sum())
+    total = float(pwr[freq > 1e-9].sum())
+    if total < 1e-12:
+        return None
+    return float(band / total)
+
+
+def hole_straight_metrics(cloud_mask, max_frac=HOLE_STRAIGHT_MAX_FRAC, max_dev=HOLE_STRAIGHT_DEV_PX):
+    """Longest near-straight contour run as a fraction of W, and a pass flag.
+
+    Pass = no run longer than `max_frac` of W stays within `max_dev` px of a line.
+    Contour points within 4 px of the frame border are ignored (frame edges).
+    """
+    m = np.asarray(cloud_mask, dtype=bool)
+    h, w = m.shape
+    try:
+        from skimage.measure import find_contours
+        contours = find_contours((~m).astype(np.float32), 0.5)
+    except Exception:
+        return None, None
+    worst = 0.0
+    failed = False
+    min_len = float(max_frac) * float(w)
+    for c in contours:
+        if len(c) < 12:
+            continue
+        # c is (row, col); drop border-hugging points
+        rr, cc = c[:, 0], c[:, 1]
+        keep = (rr > 4) & (rr < h - 5) & (cc > 4) & (cc < w - 5)
+        if int(keep.sum()) < 12:
+            continue
+        pts = np.stack([cc[keep], rr[keep]], axis=1)
+        d = np.sqrt(((pts[1:] - pts[:-1]) ** 2).sum(axis=1))
+        s = np.concatenate([[0.0], np.cumsum(d)])
+        n = len(pts)
+        i = 0
+        while i < n - 2:
+            j = i + 1
+            while j < n and (s[j] - s[i]) < min_len:
+                j += 1
+            if j >= n:
+                break
+            seg = pts[i:j + 1]
+            cen = seg.mean(axis=0)
+            rel = seg - cen
+            try:
+                _, _, vh = np.linalg.svd(rel, full_matrices=False)
+                normal = vh[1] if len(vh) > 1 else np.array([0.0, 1.0])
+                resid = float(np.max(np.abs(rel @ normal)))
+            except Exception:
+                resid = 99.0
+            if resid <= float(max_dev):
+                failed = True
+                k = j
+                while k + 1 < n:
+                    seg2 = pts[i:k + 2]
+                    cen2 = seg2.mean(axis=0)
+                    rel2 = seg2 - cen2
+                    try:
+                        _, _, vh2 = np.linalg.svd(rel2, full_matrices=False)
+                        nrm = vh2[1] if len(vh2) > 1 else np.array([0.0, 1.0])
+                        if float(np.max(np.abs(rel2 @ nrm))) <= float(max_dev):
+                            k += 1
+                            continue
+                    except Exception:
+                        pass
+                    break
+                worst = max(worst, (s[k] - s[i]) / float(w))
+            i += max(1, (j - i) // 3)
+    return (not failed), float(worst)
+
+
 def gate(met):
     """Every numeric gate must hold. Missing extras default to pass (N/A)."""
     floor = met.get('street_floor_ssim')
@@ -287,6 +444,9 @@ def gate(met):
         if gr is not None and gc is not None and float(gr) > 1e-6:
             if float(gc) > CLOUD_GRAD_P99_MULT * float(gr):
                 return False
+        hs = met.get('hole_straight_ok')
+        if hs is False:
+            return False
     return True
 
 

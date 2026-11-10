@@ -1369,16 +1369,22 @@ def _mirror_tile(arr, h, w, ox=0, oy=0):
 def _rotate_place(lum, h, w, rng):
     """Random rotation + offset crop without black wedges or a tiled grid.
 
-    A 3×3 mirror mosaic is rotated so vacated corners are filled by
-    neighbouring tiles; the crop stays in the centre third.
+    A mirror mosaic large enough to cover (h, w) after rotation; vacated
+    corners are filled by neighbouring tiles. The crop stays in the
+    centre third when the mosaic is big enough.
     """
     src = np.asarray(lum, np.float32)
     if src.ndim != 2:
         src = src[:, :, 0]
+    sh, sw = src.shape[:2]
+    # Enough tiles that a centre-third crop still covers the dest, even
+    # for a wide short plate (e.g. a sky-cropped 16:9 deck).
+    reps_y = max(3, int(np.ceil((3.0 * h) / max(sh, 1))) + 1)
+    reps_x = max(3, int(np.ceil((3.0 * w) / max(sw, 1))) + 1)
     rows = []
-    for i in range(3):
+    for i in range(reps_y):
         band = src if (i % 2 == 0) else src[::-1]
-        tiles = [band if (j % 2 == 0) else band[:, ::-1] for j in range(3)]
+        tiles = [band if (j % 2 == 0) else band[:, ::-1] for j in range(reps_x)]
         rows.append(np.concatenate(tiles, axis=1))
     mosaic = np.concatenate(rows, axis=0)
     im = Image.fromarray(np.clip(mosaic, 0, 255).astype(np.uint8), 'L')
@@ -1390,7 +1396,11 @@ def _rotate_place(lum, h, w, rng):
     x0_min, x0_max = mw // 3, max(mw // 3, 2 * mw // 3 - w)
     oy = int(rng.randint(y0_min, y0_max + 1)) if y0_max > y0_min else max(0, (mh - h) // 2)
     ox = int(rng.randint(x0_min, x0_max + 1)) if x0_max > x0_min else max(0, (mw - w) // 2)
-    return ra[oy:oy + h, ox:ox + w]
+    out = ra[oy:oy + h, ox:ox + w]
+    if out.shape != (h, w):
+        tiled = np.pad(out, ((0, max(0, h - out.shape[0])), (0, max(0, w - out.shape[1]))), mode='reflect')
+        out = tiled[:h, :w]
+    return out
 
 
 def _cloud_video_catalog():
@@ -1403,9 +1413,9 @@ def _cloud_video_catalog():
     """
     root = ROOT / 'assets' / 'clouds'
     return [
-        # Pexels 3084580 — drone above a sea of large soft overlapping billows.
-        # Frames are already cropped to the cloud deck (no sky).
-        (root / 'pexels_3084580', (0.0, 0.0, 1.0, 1.0), 218.0, 1.0),
+        # Pexels 38883211 — packed cauliflower cumulus (lit tops, dark crevices).
+        # Frames cropped to the densest heap band (y 0.40–0.74 of the clip).
+        (root / 'pexels_38883211', (0.0, 0.0, 1.0, 1.0), 240.0, 1.0),
     ]
 
 
@@ -1453,53 +1463,232 @@ def _place_plate(lum, h, w, puff_px, native_puff, rng):
     return _rotate_place(small, h, w, rng)
 
 
-def _photo_height_field(h, w, seed, puff_px=200.0, t=0.0):
-    """Luminance height 0-1 from a video/photo plate (mirror mosaic, no noise).
+def _billow_bandpass(n, w):
+    """Band-pass at the puff scale: wavelengths ~W/12 to W/6 (working-res w)."""
+    from scipy.ndimage import gaussian_filter
+    # working w is half of the full frame, so W_full/12 ≡ w/6, W_full/6 ≡ w/3.
+    sig_hi = max(4.0, (w / 6.0) / 2.8)
+    sig_lo = max(sig_hi + 1.0, (w / 3.0) / 2.8)
+    return gaussian_filter(n, sig_hi) - gaussian_filter(n, sig_lo)
 
-    No Voronoi, no value-noise, no procedural puff cells. The plate itself
-    carries the large soft billows; we only scale, rotate-place, and even a
-    slow left/right envelope so one side cannot read as a dark slab.
+
+def _dense_mosaic(lum, h, w, puff_px, native_puff, rng, n_patches=3):
+    """Several rotated placements, blended by local contrast so no patch stays flat."""
+    from scipy.ndimage import uniform_filter
+    patches, weights = [], []
+    for _ in range(int(n_patches)):
+        p = _place_plate(lum, h, w, puff_px, native_puff, rng)
+        mu = uniform_filter(p, 21)
+        var = np.maximum(uniform_filter(p * p, 21) - mu * mu, 0.0)
+        # Prefer lit heap fields over the plate's smooth dark undersides.
+        lo, hi = np.percentile(mu, [25, 88])
+        bias = np.clip((mu - float(lo)) / max(float(hi - lo), 1e-3), 0.0, 1.0)
+        patches.append(p)
+        weights.append(np.sqrt(var) * (0.35 + 0.65 * bias) + 0.08)
+    stack = np.stack(weights, 0)
+    wts = stack / np.maximum(stack.sum(axis=0, keepdims=True), 1e-3)
+    acc = sum(wts[i] * patches[i] for i in range(len(patches)))
+    return acc.astype(np.float32)
+
+
+def _photo_height_field(h, w, seed, puff_px=80.0, t=0.0):
+    """Luminance height 0-1 from the video plate (dense mosaic, no noise).
+
+    Frames are sampled by t so the deck slowly billows. Several contrast-
+    weighted placements fill any locally flat region with heaps from
+    another offset of the same plate. A W/6–W/12 band-pass plus a top-lit
+    hillshade restore puff tops vs crevices the slate tint would flatten.
     """
     rng = np.random.RandomState(int(seed) + 13)
     u = (0.085 * float(t) + 0.12 + 0.01 * (int(seed) % 7)) % 1.0
-    fields, weights = [], []
+    lum = None
+    native = 240.0
     catalog = list(_cloud_video_catalog()) + list(_cloud_photo_catalog())
     seen_video = False
     for path, crop, native_puff, wt in catalog:
         is_video = path.is_dir()
         if is_video:
-            lum = _sample_plate_lum(path, crop, u)
-            if lum is None:
+            cand = _sample_plate_lum(path, crop, u)
+            if cand is None:
                 continue
-            seen_video = True
-        else:
-            # Still fallback only if no video plate loaded.
-            if seen_video:
-                continue
-            lum = _sample_plate_lum(path, crop, u)
-            if lum is None:
-                continue
-        fields.append(_place_plate(lum, h, w, puff_px, native_puff, rng))
-        weights.append(float(wt))
-    if not fields:
+            lum, native, seen_video = cand, float(native_puff), True
+            break
+        if seen_video:
+            continue
+        cand = _sample_plate_lum(path, crop, u)
+        if cand is None:
+            continue
+        lum, native = cand, float(native_puff)
+        break
+    if lum is None:
         return None
-    wsum = sum(weights)
-    acc = fields[0] * (weights[0] / wsum)
-    for extra, wt in zip(fields[1:], weights[1:]):
-        acc = acc + extra * (wt / wsum)
-    lo, hi = np.percentile(acc, [8, 92])
+    acc = _dense_mosaic(lum, h, w, puff_px, native, rng, n_patches=3)
+    lo, hi = np.percentile(acc, [6, 94])
     n = np.clip((acc - float(lo)) / max(float(hi - lo), 1e-3), 0.0, 1.0)
     try:
-        from scipy.ndimage import gaussian_filter1d
-        col = n.mean(axis=0)
-        trend = gaussian_filter1d(col, sigma=max(22.0, w * 0.10))
-        n = np.clip(n - trend[None, :] + float(np.median(trend)), 0.0, 1.0)
+        from scipy.ndimage import gaussian_filter
+        bp = _billow_bandpass(n, w)
+        amp = float(bp.std()) + 1e-4
+        n = np.clip(n + 0.95 * (bp / amp) * 0.13, 0.0, 1.0)
+        # Top-lit / dark-underside at the same billow scale (y grows downward).
+        gy, gx = np.gradient(gaussian_filter(n, max(4.0, (w / 6.0) / 2.8)))
+        shade = 0.5 + 0.26 * np.tanh(gy / (float(np.std(gy)) * 0.85 + 1e-6))
+        n = np.clip(n * (0.70 + 0.60 * shade), 0.0, 1.0)
     except Exception:
         pass
-    # Keep a lifted floor so valleys stay soft, but leave enough range
-    # for the plate's own rim/crevice (existing contrast / spectrum gates).
-    n = np.clip(0.12 + 0.76 * n, 0.0, 1.0)
+    n = np.clip(0.10 + 0.82 * n, 0.0, 1.0)
     return n.astype(np.float32)
+
+
+def _land_from_frame(fr, h, w):
+    """Painted parchment land at working res (clouds not yet drawn)."""
+    small = np.asarray(fr.convert('RGB').resize((w, h), Image.BILINEAR), np.float32)
+    r, g, b = small[:, :, 0], small[:, :, 1], small[:, :, 2]
+    lum = 0.299 * r + 0.587 * g + 0.114 * b
+    land = (r > b + 16) & (r + 6 >= g) & (lum > 118) & (lum < 222)
+    return land.astype(np.float32)
+
+
+def _land_sdf_cover(h, w, land, margin=22.0, softness=0.35, displace=None, top_margin=0.0):
+    """Cloud cover = 1 outside a heavily blurred land-distance hole.
+
+    The hole hugs land and extends just past the coasts. A short feather
+    (not a wide halo) is the puff edge. Organic displacement comes from
+    the plate itself, so no straight simplify-chords survive.
+    """
+    from scipy.ndimage import distance_transform_edt, gaussian_filter
+    land_b = np.asarray(land, dtype=bool)
+    if land_b.shape != (h, w):
+        land_b = np.array(Image.fromarray(land_b.astype(np.uint8) * 255, 'L').resize((w, h), Image.NEAREST)) > 127
+    if land_b.any() and (~land_b).any():
+        sdf = distance_transform_edt(land_b).astype(np.float32) - distance_transform_edt(~land_b).astype(np.float32)
+    else:
+        sdf = np.zeros((h, w), np.float32)
+    sdf = gaussian_filter(sdf, sigma=38.0)
+    if displace is not None:
+        wob = gaussian_filter(np.asarray(displace, np.float32) - 0.5, sigma=30.0)
+        sdf = sdf + wob * 16.0
+    # sdf > 0 inside land. Hole = land plus a modest sea margin.
+    sdf_hole = sdf + float(margin)
+    fade = max(7.0, float(softness) * h * 0.028)
+    inside = 1.0 / (1.0 + np.exp(-sdf_hole / fade))
+    cover = 1.0 - inside
+    tm = float(top_margin or 0.0)
+    if tm > 0:
+        ys = (np.arange(h) + 0.5) / float(h)
+        xs = (np.arange(w) + 0.5) / float(w)
+        xx, yy = np.meshgrid(xs, ys)
+        left = np.exp(-((xx - 0.0) / 0.22) ** 2 - (yy / 0.07) ** 2)
+        right = np.exp(-((xx - 1.0) / 0.26) ** 2 - (yy / 0.08) ** 2)
+        cover = np.clip(cover + np.clip(left + right, 0.0, 1.0) * 0.40, 0.0, 1.0)
+    return np.clip(cover, 0.0, 1.0).astype(np.float32)
+
+
+def _search_land_cover(h, w, land, target_fog, displace=None, top_margin=0.0, hole_inset=0.0):
+    """Binary-search the sea margin so cloud coverage matches the ref fog."""
+    base = 20.0 - 0.35 * float(hole_inset or 0.0)
+    lo, hi = 6.0, 54.0
+    best_err, best = 9.0, None
+    for _ in range(11):
+        mid = 0.5 * (lo + hi)
+        cover = _land_sdf_cover(h, w, land, margin=mid + (base - 20.0),
+                                displace=displace, top_margin=top_margin)
+        cov = float((cover > 0.22).mean())
+        err = abs(cov - float(target_fog))
+        if err < best_err:
+            best_err, best = err, cover
+        if cov > float(target_fog):
+            lo = mid
+        else:
+            hi = mid
+    return best if best is not None else _land_sdf_cover(h, w, land, margin=22.0,
+                                                         displace=displace, top_margin=top_margin)
+
+
+def _raster_contour(h, w, contour, top_margin=0.0):
+    mask = Image.new('L', (w, h), 0)
+    pts = []
+    tm = float(top_margin or 0.0)
+    for p in contour:
+        if not p:
+            continue
+        px, py = float(p[0]), float(p[1])
+        if tm > 0:
+            edge = abs(px - 0.50) / 0.50
+            py = max(py, tm + 0.04 * edge * edge)
+        pts.append((px * w, py * h))
+    if len(pts) >= 3:
+        pts = _chaikin(pts, rounds=5)
+        ImageDraw.Draw(mask).polygon(pts, fill=255)
+    return np.asarray(mask, np.float32) / 255.0
+
+
+def _organic_hole_cover(h, w, contour, land=None, target_fog=0.65, displace=None,
+                        top_margin=0.0, hole_inset=0.0):
+    """Hole that hugs land, with no surviving straight simplify-chords.
+
+    The registered contour gives the aperture (which continents, roughly
+    what size). A heavily blurred land-distance field pulls the edge to
+    the coasts. We never rethreshold a polygon after blur — that was
+    what left long nearly-straight runs. Plate luminance provides a
+    low-frequency wobble.
+    """
+    from scipy.ndimage import gaussian_filter, binary_dilation
+    guide = _raster_contour(h, w, contour, top_margin=top_margin)
+    k = 41
+    gimg = Image.fromarray((np.clip(guide, 0, 1) * 255).astype(np.uint8), 'L')
+    gimg = gimg.filter(ImageFilter.MaxFilter(k)).filter(ImageFilter.MinFilter(k))
+    guide = np.asarray(gimg, np.float32) / 255.0
+    guide_b = gaussian_filter(guide, sigma=58.0)
+    field = guide_b
+    if land is not None:
+        land_b = np.asarray(land) > 0.5
+        if land_b.shape != (h, w):
+            land_b = np.array(Image.fromarray(land_b.astype(np.uint8) * 255, 'L').resize((w, h), Image.NEAREST)) > 127
+        if 0.08 < float(land_b.mean()) < 0.85:
+            near = binary_dilation(guide > 0.5, iterations=55)
+            hug = gaussian_filter((land_b & near).astype(np.float32), sigma=50.0)
+            field = 0.32 * guide_b + 0.68 * hug
+    if displace is not None:
+        wob = gaussian_filter(np.asarray(displace, np.float32) - 0.5, sigma=28.0)
+        field = field + wob * 0.055
+    if hole_inset:
+        field = field - float(hole_inset) * 0.003
+    # Search a level so painted-equivalent coverage (field below thr, since
+    # high field = inside the hole) matches target fog.
+    fade = max(8.0, 0.030 * h)
+
+    def cover_at(thr):
+        # high field → inside hole → low cover
+        inside = 1.0 / (1.0 + np.exp(-(field - thr) / (fade / max(field.max() - field.min(), 1e-3) * 8.0 + 1e-3)))
+        # simpler: treat field as already 0-1-ish
+        inside = 1.0 / (1.0 + np.exp(-(field - thr) / 0.045))
+        return np.clip(1.0 - inside, 0.0, 1.0)
+
+    lo, hi = 0.12, 0.72
+    best_err, best = 9.0, None
+    for _ in range(12):
+        mid = 0.5 * (lo + hi)
+        cover = cover_at(mid)
+        cov = float((cover > 0.22).mean())
+        err = abs(cov - float(target_fog))
+        if err < best_err:
+            best_err, best = err, cover
+        # higher thr → smaller hole → more cloud
+        if cov > float(target_fog):
+            hi = mid
+        else:
+            lo = mid
+    cover = best if best is not None else cover_at(0.42)
+    tm = float(top_margin or 0.0)
+    if tm > 0:
+        ys = (np.arange(h) + 0.5) / float(h)
+        xs = (np.arange(w) + 0.5) / float(w)
+        xx, yy = np.meshgrid(xs, ys)
+        left = np.exp(-((xx - 0.0) / 0.22) ** 2 - (yy / 0.07) ** 2)
+        right = np.exp(-((xx - 1.0) / 0.26) ** 2 - (yy / 0.08) ** 2)
+        cover = np.clip(cover + np.clip(left + right, 0.0, 1.0) * 0.40, 0.0, 1.0)
+    return np.clip(cover, 0.0, 1.0).astype(np.float32)
 
 
 def _tint_photo_n(n, lit, belly):
@@ -1548,36 +1737,30 @@ def draw_clouds(fr, view, e, t):
     h2, w2 = H // 2, W // 2
     drift = float(preset.get('drift') or 5.5)
     seed = int(e.get('seed') or preset.get('seed') or 11)
-    # Working res is half. ~155 px shows several overlapping billows from
-    # the 3084580 sea-of-clouds plate rather than one zoomed-in dome.
-    puff_px = float(preset.get('puff_px') or 155.0)
+    # Half-res puff width ≈ (W_full/8)/2 ≈ 68–90 px (W/6–W/10 at full res).
+    puff_px = float(preset.get('puff_px') or 80.0)
     photo_n = _photo_height_field(h2, w2, seed, puff_px=puff_px, t=t)
     if photo_n is None:
         return
     density = photo_n
     window = preset.get('window') or (0.50, 0.40, 0.36, 0.22)
     contour = preset.get('clear_contour')
+    target_fog = float(preset.get('target_coverage') if preset.get('target_coverage') is not None else 0.65)
+    land = _land_from_frame(fr, h2, w2)
     if contour:
-        # Longer, softer hole fade (no bright teal ring). Flatten irreg so
-        # high-contrast puffs do not scallop a sparkling rim.
-        soft = max(float(preset.get('softness') or 0.42), 0.42)
-        try:
-            from scipy.ndimage import gaussian_filter
-            irreg = 0.5 + (gaussian_filter(density, sigma=24.0) - 0.5) * 0.16
-        except Exception:
-            irreg = 0.5 + (density - 0.5) * 0.16
-        cover = _contour_cover(h2, w2, contour, softness=soft, irreg=irreg,
-                              hole_inset=float(preset.get('hole_inset') or 0.0),
-                              top_margin=float(preset.get('top_margin') or 0.0))
+        cover = _organic_hole_cover(
+            h2, w2, contour, land=land, target_fog=target_fog, displace=photo_n,
+            top_margin=float(preset.get('top_margin') or 0.0),
+            hole_inset=float(preset.get('hole_inset') or 0.0))
         ell = None
-        # Search coverage is low-res alpha>0.20; classify() after 0.97-alpha
-        # + blur reads ~6–8 pp lower. Aim high so the final frame lands inside ±5 pp.
-        # Frame-term used to add extra edge cloud (and a hard box). After
-        # removing it, aim a bit higher so coverage still lands inside ±5 pp.
-        # Floor is applied AFTER the search, so do not overshoot: overshoot
-        # plus a search that saw the floor used to enlarge the visual hole
-        # (Caribbean/SA showing through t30).
-        cover_comp = 1.42
+        cover_comp = 1.0
+    elif float(land.mean()) > 0.08:
+        cover = _search_land_cover(
+            h2, w2, land, target_fog, displace=photo_n,
+            top_margin=float(preset.get('top_margin') or 0.0),
+            hole_inset=float(preset.get('hole_inset') or 0.0))
+        ell = None
+        cover_comp = 1.0
     else:
         cover, ell = _window_cover(h2, w2, window, softness=preset.get('softness') or 0.38,
                                   irreg=density)
@@ -1588,19 +1771,18 @@ def draw_clouds(fr, view, e, t):
     target = float(np.clip(target * cover_comp, 0.05, 0.95))
     # Search a threshold on the FINAL visible alpha so painted coverage matches.
     def _alpha_natural(thr):
-        a = np.clip((density - thr * 0.42) / max(1.0 - thr * 0.42, 0.12), 0.0, 1.0)
-        a = np.power(a, 0.55) * np.clip(cover * 1.48, 0.0, 1.0)
-        a = np.clip(a * float(preset.get('density') or 1.12), 0.0, 1.0)
+        # Coverage already matched via the land-SDF margin. A short cover
+        # feather is the puff edge — do not open a wide translucent ring.
+        a = np.clip(cover * 1.06, 0.0, 1.0)
+        a = a * (0.90 + 0.10 * density)
+        a = np.clip(a * float(preset.get('density') or 1.0), 0.0, 1.0)
         return np.clip(a, 0.0, 1.0)
     def _with_floor(a):
-        # Opaque outside the hole so parchment cannot read as tan blobs
-        # (t30 SA/Caribbean) or as a hard mercator seam (t25 top). Applied
-        # AFTER the coverage search so the floor cannot enlarge the hole.
-        # Start the floor past the hole rim so the ship/cape stay visible;
-        # reach full opacity by cover≈0.75 (Caribbean/SA, frame top).
-        outside = np.clip((cover - 0.66) / 0.22, 0.0, 1.0)
+        # Opaque once we leave the short hole feather, so sea teal meets
+        # cloud without a pale blue-grey halo band.
+        outside = np.clip((cover - 0.16) / 0.18, 0.0, 1.0)
         outside = outside * outside * (3.0 - 2.0 * outside)
-        return np.clip(np.maximum(a, outside * 0.992), 0.0, 1.0)
+        return np.clip(np.maximum(a, outside * 0.996), 0.0, 1.0)
     if 0.05 < target < 0.95:
         lo, hi = 0.08, 0.58
         best_thr, best_err = 0.28, 9.0
@@ -1619,12 +1801,12 @@ def draw_clouds(fr, view, e, t):
         alpha_n = _with_floor(_alpha_natural(0.28))
     lit = np.array(preset.get('lit') or (88, 100, 116), np.float32)
     belly = np.array(preset.get('belly') or preset.get('color') or (46, 56, 70), np.float32)
-    # Photos keep measured hues. A wide lit/belly gap punches dark holes
-    # (the rejected procedural painter); stay close to the plate.
+    # Keep the slate tone but do not crush billow contrast: a real rim /
+    # crevice gap at the puff scale, from the plate (not a cell painter).
     mid = 0.5 * (lit + belly)
-    gap = 24.0
-    gap_b = 30.0
-    lit = np.clip(mid + np.maximum(lit - mid, gap), 48, 170)
+    gap = 28.0
+    gap_b = 34.0
+    lit = np.clip(mid + np.maximum(lit - mid, gap), 48, 175)
     belly = np.clip(mid - np.maximum(mid - belly, gap_b), 18, 95)
     rgb = _tint_photo_n(photo_n, lit, belly)
     match = preset.get('match_rgb') or preset.get('color')
@@ -1665,18 +1847,18 @@ def draw_clouds(fr, view, e, t):
             rgb = rgb + ((target - trend) * fade)[:, None, None]
     except Exception:
         pass
-    # Plate clarity (550af7e): restore lit rims and darker valleys from the
-    # video itself. Sigma stays large so this cannot re-carve hard cells.
+    # Billow-scale clarity only (around W/12 at working res), never a fine
+    # 14 px unsharp that carves cells.
     try:
         from scipy.ndimage import gaussian_filter
-        sig = 8.0
-        amt = 1.15
+        sig = max(6.0, (w2 / 6.0) / 2.8)
+        amt = 0.90
         blur = gaussian_filter(rgb, sigma=(sig, sig, 0))
         sharp = np.clip(blur + amt * (rgb - blur), 0, 255)
-        w = np.clip((cover - 0.28) / 0.42, 0.0, 1.0)[:, :, None]
-        rgb = rgb * (1.0 - w) + sharp * w
+        wgt = np.clip((cover - 0.20) / 0.28, 0.0, 1.0)[:, :, None]
+        rgb = rgb * (1.0 - wgt) + sharp * wgt
         n3 = photo_n[:, :, None]
-        rgb = rgb * (0.78 + 0.22 * n3)
+        rgb = rgb * (0.84 + 0.16 * n3)
     except Exception:
         pass
     # Mild hole-rim soften only — the previous 0.28 slate mix flattened puffs
@@ -1692,7 +1874,7 @@ def draw_clouds(fr, view, e, t):
     layer[:, :, :3] = np.clip(rgb, 0, 255).astype(np.uint8)
     layer[:, :, 3] = np.clip(alpha_n * 255.0 * float(preset.get('alpha') or 0.99) * al, 0, 255).astype(np.uint8)
     ov = Image.fromarray(layer, 'RGBA').resize((W, H), Image.BILINEAR)
-    ov = ov.filter(ImageFilter.GaussianBlur(radius=0.85 if photo_n is not None else 0.9))
+    ov = ov.filter(ImageFilter.GaussianBlur(radius=0.50 if photo_n is not None else 0.9))
     fr.alpha_composite(ov)
 
 

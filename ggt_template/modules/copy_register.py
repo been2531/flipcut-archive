@@ -20,8 +20,9 @@ from .copy_metric import (compare, gate, overlay_sheet, cloud_crop_sheet, SSIM_P
                           CHAMFER_P90_FLOOR_SLACK_PX, p90_pass_limit, med_pass_limit,
                           CLOUD_CONTRAST_TOL, CLOUD_SPEC_TOL,
                           CLOUD_HIST_CORR_PASS, CLOUD_DARK_P2_SLACK_L, CLOUD_GRAD_P99_MULT,
-                          cloud_local_contrast, cloud_spectrum_ratio,
-                          cloud_hist_corr, cloud_darkest_p2_lstar, cloud_grad_p99)
+                          cloud_hist_corr, cloud_darkest_p2_lstar, cloud_grad_p99,
+                          dominant_puff_scale, cloud_band_contrast, cloud_band_energy,
+                          hole_straight_metrics)
 
 REG_PATH = ROOT / 'data' / 'copy_register.json'
 QA = ROOT / 'QA'
@@ -707,18 +708,25 @@ def extra_metrics(copy_im, ref_im, cam=None, rec=None):
     if cloudy:
         out['fog_frac_ref'] = float(rcls['cloud'].mean())
         out['fog_frac_copy'] = float(ccls['cloud'].mean())
-        cr = cloud_local_contrast(ref_im, rcls['cloud'])
-        cc = cloud_local_contrast(copy_im, ccls['cloud'])
-        if cr is not None:
-            out['cloud_contrast_ref'] = cr
-        if cc is not None:
-            out['cloud_contrast_copy'] = cc
-        sr = cloud_spectrum_ratio(ref_im, rcls['cloud'])
-        sc = cloud_spectrum_ratio(copy_im, ccls['cloud'])
-        if sr is not None:
-            out['cloud_spec_ref'] = sr
-        if sc is not None:
-            out['cloud_spec_copy'] = sc
+        scale = dominant_puff_scale(ref_im, rcls['cloud'])
+        if scale is not None:
+            out['puff_scale_px'] = scale
+            cr = cloud_band_contrast(ref_im, rcls['cloud'], scale)
+            cc = cloud_band_contrast(copy_im, ccls['cloud'], scale)
+            if cr is not None:
+                out['cloud_contrast_ref'] = cr
+            if cc is not None:
+                out['cloud_contrast_copy'] = cc
+            sr = cloud_band_energy(ref_im, rcls['cloud'], scale)
+            sc = cloud_band_energy(copy_im, ccls['cloud'], scale)
+            if sr is not None:
+                out['cloud_spec_ref'] = sr
+            if sc is not None:
+                out['cloud_spec_copy'] = sc
+        ok, run = hole_straight_metrics(ccls['cloud'])
+        if ok is not None:
+            out['hole_straight_ok'] = bool(ok)
+            out['hole_max_straight_frac'] = run
         hc = cloud_hist_corr(copy_im, ref_im, ccls['cloud'], rcls['cloud'])
         if hc is not None:
             out['cloud_hist_corr'] = hc
@@ -862,6 +870,7 @@ def render_overlays(data=None, modules=None):
                                 'cloud_contrast_ref', 'cloud_contrast_copy', 'cloud_spec_ref', 'cloud_spec_copy',
                                 'cloud_hist_corr', 'cloud_dark_p2_ref', 'cloud_dark_p2_copy',
                                 'cloud_grad_p99_ref', 'cloud_grad_p99_copy',
+                                'puff_scale_px', 'hole_straight_ok', 'hole_max_straight_frac',
                                 'coast_chamfer', 'coast_chamfer_med', 'coast_chamfer_p90',
                                 'coast_chamfer_worst', 'ne_floor_p90', 'ne_floor_med',
                                 'p90_limit', 'med_limit', 'street_floor_ssim')})
@@ -879,6 +888,8 @@ def render_overlays(data=None, modules=None):
                   f'hist={met.get("cloud_hist_corr")} '
                   f'darkP2={met.get("cloud_dark_p2_ref")}/{met.get("cloud_dark_p2_copy")} '
                   f'gradP99={met.get("cloud_grad_p99_ref")}/{met.get("cloud_grad_p99_copy")} '
+                  f'scale={met.get("puff_scale_px")} '
+                  f'straight={met.get("hole_straight_ok")}/{met.get("hole_max_straight_frac")} '
                   f'floor_p90={met.get("ne_floor_p90")} lim={met.get("p90_limit")} '
                   f'floorSSIM={met.get("street_floor_ssim")} '
                   f'{"PASS" if met["pass"] else "FAIL"}', flush=True)
@@ -950,11 +961,12 @@ def write_metric_files(report):
              f'AND p90 ≤ max({CHAMFER_P90_PASS_PX:.0f}, NE-structural-floor p90 + '
              f'{CHAMFER_P90_FLOOR_SLACK_PX:.0f}) '
              'AND caption IoU ≥ 0.80 AND (if ref clouds ≥ 20%) coverage within ±5 pp '
-             'AND cloud-region local-contrast (high-pass std) within ±15% of the ref '
-             'AND cloud-region radial power-spectrum (low/high-band energy) within ±20% of the ref '
+             'AND billow-band contrast (around the ref dominant puff scale) within ±20% of the ref '
+             'AND billow-band spectrum energy (same band) within ±20% of the ref '
              'AND cloud-mask luminance histogram correlation ≥ 0.85 '
              'AND darkest 2% of the cloud region no darker than the ref darkest 2% minus 10 L* '
-             'AND 99th-percentile gradient in the cloud region ≤ 1.3× the ref. '
+             'AND 99th-percentile gradient in the cloud region ≤ 1.3× the ref '
+             'AND no hole-contour run longer than 6% of W stays within 2 px of a straight line. '
              'Clouds are a vendored video/photo plate (no procedural cells, Voronoi or noise). '
              'Street-level (hd ≤ 0.20°, legal S2+OSM vs an Esri-looking ref): '
              'SSIM ≥ street-floor SSIM − 0.02 instead of the absolute 0.80, and MAE is not gated. '
@@ -968,8 +980,8 @@ def write_metric_files(report):
              'Edge-IoU @ 6 px is reported but not a gate (see HARVEST_SPEC projection test).',
              'A bright diff is a fail. Clouds must read as puffy cumulus, not flat fog.',
              '']
-    lines.append('| module | t | SSIM | MAE | med | p90 | p90 lim | floor p90 | mean | edgeIoU | capIoU | fog ref/copy | cloudSSIM | cCon ref/copy | spec ref/copy | hist | darkP2 ref/copy | gradP99 ref/copy | gate |')
-    lines.append('|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---|---:|---|---:|---|---:|---|---:|---|---:|')
+    lines.append('| module | t | SSIM | MAE | med | p90 | p90 lim | floor p90 | mean | edgeIoU | capIoU | fog ref/copy | cloudSSIM | cCon ref/copy | spec ref/copy | hist | darkP2 ref/copy | gradP99 ref/copy | scale | straight | gate |')
+    lines.append('|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---|---:|---|---:|---|---:|---|---:|---|---:|---|')
     for mod, rows in report.items():
         for r in rows:
             fog = ''
@@ -989,6 +1001,12 @@ def write_metric_files(report):
             gp = ''
             if r.get('cloud_grad_p99_ref') is not None:
                 gp = f"{r['cloud_grad_p99_ref']:.2f}/{r.get('cloud_grad_p99_copy', 0):.2f}"
+            sca = '' if r.get('puff_scale_px') is None else f"{r['puff_scale_px']:.0f}px"
+            st = ''
+            if r.get('hole_straight_ok') is not None:
+                st = ('ok' if r['hole_straight_ok'] else 'FAIL')
+                if r.get('hole_max_straight_frac') is not None:
+                    st += f" {100*r['hole_max_straight_frac']:.1f}%"
             ei = '' if r.get('edge_iou') is None else f"{r['edge_iou']:.3f}"
             ci = '' if r.get('caption_iou') is None else f"{r['caption_iou']:.3f}"
             med = '' if r.get('coast_chamfer_med') is None else f"{r['coast_chamfer_med']:.2f}px"
@@ -1002,7 +1020,7 @@ def write_metric_files(report):
                 ssim_s += f" (fl {r['street_floor_ssim']:.3f})"
             lines.append(
                 f"| {mod} | {r['t']:.1f} | {ssim_s} | {r['mae']:.3f} | "
-                f"{med} | {p90} | {lim} | {flo} | {ch} | {ei} | {ci} | {fog} | {cs} | {ccon} | {cspec} | {hist} | {darkp} | {gp} | **{flag}** |")
+                f"{med} | {p90} | {lim} | {flo} | {ch} | {ei} | {ci} | {fog} | {cs} | {ccon} | {cspec} | {hist} | {darkp} | {gp} | {sca} | {st} | **{flag}** |")
     dest_md.write_text('\n'.join(lines) + '\n')
     return dest_json, dest_md
 
