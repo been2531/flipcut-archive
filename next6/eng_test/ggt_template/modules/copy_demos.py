@@ -520,15 +520,19 @@ def plan_story():
     # Ring centre unprojected from the ref ring at (492, 961) through the new cam
     # so the rings sit on the oval track as in f_0055.
     RING_LL = (129.86193, 32.77294)
-    # outer_px=390 → path r=195, matching f_0055 outer-arc peaks ~187–196 (p95).
-    # dy=-65 holds the gold date at its previous screen y after the radius shrink
-    # (was y = gy - 260 - h/2 - 16; 195 - 260 = -65).
-    extras.TargetRings(RING_LL[0], RING_LL[1], a=1.35, b=5.15, n=3, outer_px=390,
-                       stroke=34, col=extras.RING_ORANGE, style='gapped',
-                       dashes=6, gap_frac=0.20,
-                       col_inner=extras.RING_ORANGE_INNER, host=el)
+    # outer_px=480 → path span 0.444W, matching the ref's measured 0.43W
+    # outer-ring span on the 1080 frame (0.43*1080=464; 480 sits in the
+    # 480–500 range). Inner/mid strokes are thicker and more solid.
+    # Date: dx=+95 puts the gold body left edge at the ref's ~208 px margin
+    # so 'August 9th, 1945' stays fully on frame. dy=-20 holds the previous y
+    # (gy - 260 - h/2 - 16) after the radius change (240 - 260 = -20).
+    extras.TargetRings(RING_LL[0], RING_LL[1], a=1.35, b=5.15, n=3, outer_px=480,
+                       stroke=34, strokes=(52, 46, 34),
+                       col=extras.RING_ORANGE, style='gapped',
+                       dashes=6, gap_frac=0.20, gap_fracs=(0.08, 0.14, 0.20),
+                       col_inner=extras.RING_ORANGE_INNER, core_px=22, host=el)
     tlmod.Timeline([{'t': 1.70, 'year': '1945-08-09', 'lon': RING_LL[0], 'lat': RING_LL[1],
-                     'outer_px': 390, 'dx': -102, 'dy': -65}], a=1.70, b=5.15, host=el)
+                     'outer_px': 480, 'dx': 95, 'dy': -20}], a=1.70, b=5.15, host=el)
     extras.KineticTrail('9th,', a=2.10, b=5.15, anchor=(W / 2, 1280), fs=72,
                         col=WHITE, font_path=MONTSERRAT_BOLD, stroke=0, weight=900,
                         shadow=dict(dx=4, dy=6, blur=4, alpha=210), host=el)

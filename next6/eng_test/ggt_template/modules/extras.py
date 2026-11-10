@@ -71,14 +71,18 @@ RING_ORANGE_INNER = (242, 176, 22)
 
 def TargetRings(lon, lat, a, b, n=3, outer_px=450, stroke=8, col=None,
                 spin_deg_s=20, expand=(20, 160), host=None, txt='rings',
-                style='solid', dashes=8, gap_frac=0.30, col_inner=None):
+                style='solid', dashes=8, gap_frac=0.30, col_inner=None,
+                strokes=None, gap_fracs=None, core_px=None):
     e = dict(kind=KIND_RINGS, lon=float(lon), lat=float(lat), a=a, b=b,
              n=int(n), outer_px=int(outer_px), stroke=int(stroke),
              col=tuple(col or RING_GOLD), spin=float(spin_deg_s),
              expand=tuple(expand), txt=txt, layer='over',
              style=str(style or 'solid'), dashes=int(dashes),
              gap_frac=float(gap_frac),
-             col_inner=tuple(col_inner) if col_inner is not None else None)
+             col_inner=tuple(col_inner) if col_inner is not None else None,
+             strokes=tuple(int(s) for s in strokes) if strokes else None,
+             gap_fracs=tuple(float(g) for g in gap_fracs) if gap_fracs else None,
+             core_px=float(core_px) if core_px is not None else None)
     return _emit(e, host)
 
 
@@ -93,7 +97,7 @@ def draw_rings(fr, view, e, t):
     outer = float(e.get('outer_px') or 360)
     # measured outer width ~360–420 px on the 1080 frame (f_0055)
     outer = max(240.0, min(560.0, outer))
-    stroke = max(6, min(42, int(e.get('stroke') or 8)))
+    stroke = max(6, min(80, int(e.get('stroke') or 8)))
     col = e.get('col') or RING_GOLD
     exp0, exp1 = e.get('expand') or (20, 160)
     grow = ease(min(1.0, max(0.0, (t - e['a']) / 0.55)))
@@ -112,18 +116,22 @@ def draw_rings(fr, view, e, t):
             use = ci
         rgba = (int(use[0]), int(use[1]), int(use[2]), int((220 - 28 * i) * al))
         style = e.get('style') or 'solid'
+        strokes = e.get('strokes') or ()
+        ring_stroke = int(strokes[i]) if i < len(strokes) else stroke
+        ring_stroke = max(6, min(80, ring_stroke))
         if style == 'gapped':
             dashes = max(5, int(e.get('dashes') or 8))
-            gap = float(e.get('gap_frac') or 0.30)
+            gaps = e.get('gap_fracs') or ()
+            gap = float(gaps[i] if i < len(gaps) else (e.get('gap_frac') or 0.30))
             sweep = 360.0 / dashes
             arc = sweep * (1.0 - gap)
             phase = spin + i * 12.0
             bbox = [cx - r, cy - r, cx + r, cy + r]
             for k in range(dashes):
                 a0 = phase + k * sweep
-                d.arc(bbox, start=a0, end=a0 + arc, fill=rgba, width=stroke)
+                d.arc(bbox, start=a0, end=a0 + arc, fill=rgba, width=ring_stroke)
         else:
-            d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=rgba, width=stroke)
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=rgba, width=ring_stroke)
             # reticle ticks on the outer ring (solid style only)
             if i == n - 1:
                 for k in range(4):
@@ -133,10 +141,11 @@ def draw_rings(fr, view, e, t):
                     x1 = cx + (r + 10) * math.cos(ang)
                     y1 = cy + (r + 10) * math.sin(ang)
                     d.line([(x0, y0), (x1, y1)], fill=rgba, width=stroke)
-    # inner glow disc
-    glow = soft_disc(18 * grow, (255, 200, 80), col, ring_w=3)
+    # inner glow disc (core_px override for the solid centre of the street rings)
+    core = float(e.get('core_px') if e.get('core_px') is not None else 18)
+    glow = soft_disc(core * grow, (255, 200, 80), col, ring_w=3)
     paste(fr, glow, cx, cy, al * 0.85, 1.0)
-    if stroke >= 12:
+    if stroke >= 12 or any(int(s) >= 12 for s in (e.get('strokes') or ())):
         ov = ov.filter(ImageFilter.GaussianBlur(radius=1.8))
     fr.alpha_composite(ov)
 
