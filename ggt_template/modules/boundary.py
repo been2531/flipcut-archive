@@ -239,14 +239,30 @@ def _glow_outline(fr, view, rings, alpha=1.0, width=4, thick=False,
     """White coast outline.
 
     style='soft'  — wide layered glow (legacy)
-    style='thin'  — smooth single halo (camera / heatmap)
-    style='dashed'— thin dashed coast (label t6.8 / f_0121)
+    style='thin'  — smooth single halo (frozen camera)
+    style='glow'  — thin white core plus a modest halo (heatmap)
+    style='dashed'— thin dashed coast (label t6.8 / Ryukyu chain)
     """
     rim = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(rim)
     from .style import is_copy
     inner = (255, 255, 255) if is_copy() else OUTLINE_WHITE
     style = str(style or 'soft')
+    if style == 'glow':
+        w = max(3, min(8, int(width)))
+        halo = inner + (int(100 * alpha),)
+        core = inner + (int(240 * alpha),)
+        for ring in rings:
+            pts = project_ring(view, ring)
+            if len(pts) < 2:
+                continue
+            closed = pts + [pts[0]]
+            d.line(closed, fill=halo, width=w + 6, joint='curve')
+            d.line(closed, fill=core, width=w, joint='curve')
+        if is_copy():
+            rim = rim.filter(ImageFilter.GaussianBlur(radius=1.1))
+        fr.alpha_composite(rim)
+        return
     if style in ('thin', 'dashed'):
         w = max(2, min(7, int(width)))
         col = inner + (int(235 * alpha),)

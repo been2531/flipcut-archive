@@ -164,10 +164,11 @@ def draw_stamp(fr, view, e, t):
 
 
 def CountGrid(a, b, n=24, cell=48, gap=10, col=None, origin=None, host=None, txt='count',
-              icon=None, rows=None, cols=None):
+              icon=None, rows=None, cols=None, aspect=1.0):
     e = dict(kind=KIND_COUNT, a=a, b=b, n=int(n), cell=int(cell), gap=int(gap),
              col=tuple(col or GOLD), origin=origin or (W * 0.22, H * 0.38),
-             txt=txt, layer='over', icon=icon, rows=rows, cols=cols)
+             txt=txt, layer='over', icon=icon, rows=rows, cols=cols,
+             aspect=float(aspect or 1.0))
     return _emit(e, host)
 
 
@@ -191,7 +192,7 @@ def draw_count(fr, view, e, t):
         return
     n = max(12, int(e.get('n') or 24))
     cell = max(28, min(80, int(e.get('cell') or 48)))
-    gap = int(e.get('gap') or 10)
+    gap = int(e['gap']) if e.get('gap') is not None else 10
     if e.get('cols') and e.get('rows'):
         cols, rows = int(e['cols']), int(e['rows'])
         n = cols * rows
@@ -208,9 +209,10 @@ def draw_count(fr, view, e, t):
             ip = Path(ROOT) / icon
         if ip.is_file():
             raw = Image.open(ip).convert('RGBA')
-            h = cell
-            w = max(8, int(round(h * raw.size[0] / max(raw.size[1], 1))))
-            spr = raw.resize((w, h), Image.LANCZOS)
+            # Width fills the cell (packed, no dash-thin gap). Height follows
+            # aspect so figures stay standing rather than square-squashed.
+            fh = max(cell, int(round(cell * float(e.get('aspect') or 1.0))))
+            spr = raw.resize((cell, fh), Image.LANCZOS)
     if spr is None:
         spr = _person(cell, e.get('col') or GOLD)
     for i in range(n):
@@ -221,8 +223,9 @@ def draw_count(fr, view, e, t):
         sc = spring(u)
         al = min(1.0, u * 1.8)
         c, r = i % cols, i // cols
+        step_y = (spr.size[1] if spr is not None else cell) + gap
         x = ox + c * (cell + gap)
-        y = oy + r * (cell + gap)
+        y = oy + r * step_y
         if not (e.get('cols') and e.get('rows')):
             if y + cell > 1500 or (x + cell > 990 and y > 880):
                 continue
@@ -1103,7 +1106,7 @@ def ColorGrade(preset='brazil_warm', a=0, b=10, host=None, **override):
     e = dict(kind=KIND_GRADE, preset=str(preset), a=a, b=b, layer='grade',
              txt=f'grade:{preset}')
     for k in ('saturation', 'contrast', 'brightness', 'land_mix', 'sea_mix',
-              'land_tint', 'sea_tint'):
+              'land_tint', 'sea_tint', 'shade_floor'):
         if k in override:
             e[k] = override[k]
     return _emit(e, host)
@@ -1187,7 +1190,7 @@ def draw_grade(fr, view, e, t):
         return
     preset = dict(GRADE_PRESETS.get(e.get('preset') or 'identity') or GRADE_PRESETS['identity'])
     for k in ('saturation', 'contrast', 'brightness', 'land_mix', 'sea_mix',
-              'land_tint', 'sea_tint'):
+              'land_tint', 'sea_tint', 'shade_floor'):
         if e.get(k) is not None:
             preset[k] = e[k]
     arr = np.asarray(fr)

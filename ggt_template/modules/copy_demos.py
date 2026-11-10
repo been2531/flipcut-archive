@@ -289,10 +289,23 @@ def plan_heatmap():
         (7.2, c68[0], c68[1], c68[2]),
     ], TOTAL)
     el = []
-    extras.ColorGrade('grey_hill', 0, 6.35, host=el)
+    extras.ColorGrade('grey_hill', 0, 6.35, host=el,
+                      brightness=1.70, shade_floor=0.80)
     rings = boundary.country_rings('Japan')
-    boundary.CoastGlow(rings, 0.25, 6.35, width=3, outline_style='thin',
+    # Main islands: visible thin white glow (style 'glow', not frozen camera 'thin').
+    boundary.CoastGlow(rings, 0.25, 6.35, width=6, outline_style='glow',
                        min_pts=40, min_extent=0.50, host=el)
+    # Ryukyu chain south of Kyushu — dashed outlines, no speck-dots.
+    south = []
+    for r in rings:
+        xs = [p[0] for p in r]
+        ys = [p[1] for p in r]
+        ext = (max(xs) - min(xs)) * (max(ys) - min(ys))
+        if ext >= 0.06 and len(r) >= 7 and (sum(ys) / len(ys)) < 31.5:
+            south.append(r)
+    if south:
+        boundary.CoastGlow(south, 0.25, 6.35, width=4, outline_style='dashed',
+                           min_pts=1, min_extent=0.0, host=el)
     extras.ExplosionGlow(HIRO_LON, HIRO_LAT, a=0.4, b=6.35, r=78, host=el)
     extras.ExplosionGlow(NAG_LON, NAG_LAT, a=0.55, b=6.35, r=72, host=el)
     _bold_cap('Hiroshima', 0.85, 6.3, fs=42, lon=HIRO_LON, lat=HIRO_LAT, dy=58, host=el)
@@ -304,7 +317,7 @@ def plan_heatmap():
                      'outer_px': 520, 'dx': -90}],
                    a=6.6, b=TOTAL, host=el)
     _bold_cap('9th,', 6.15, TOTAL, y=1360, fs=88, host=el)
-    _bold_cap('but', 0.8, 6.3, y=1580, fs=104, host=el)
+    _bold_cap('but', 0.8, 6.3, y=1285, fs=104, host=el)
     return keys, holds, el
 
 
@@ -377,12 +390,12 @@ def plan_label():
     extras.Medallion('Harry S. Truman', faction='usa', a=5.70, b=TOTAL,
                      x=W * 0.76, y=H * 0.34, d=0.253 * W, host=el)
     _bold_cap('Japan', 5.75, TOTAL, fs=90, anchor=(W * 0.27, H * 0.50), host=el)
-    extras.CountGrid(5.80, TOTAL, n=56, rows=4, cols=14, cell=32, gap=16,
-                     col=(245, 196, 24), origin=(28, 1030),
+    extras.CountGrid(5.80, TOTAL, n=36, rows=4, cols=9, cell=64, gap=0,
+                     aspect=1.25, col=(245, 196, 24), origin=(32, 1048),
                      icon=SOLDIER_ICON, host=el)
     extras.CutoutProp(CARRIER_PROP, a=5.80, b=TOTAL,
                       x=W * 0.70, y=H * 0.56, w=520, rot=28, host=el)
-    _bold_cap('would', 5.80, TOTAL, y=1420, fs=90, host=el)
+    _bold_cap('would', 5.80, TOTAL, y=1375, fs=90, host=el)
     return keys, holds, el
 
 
