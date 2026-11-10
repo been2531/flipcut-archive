@@ -65,17 +65,20 @@ def _emit(e, host):
 RING_GOLD = (202, 167, 54)
 
 RING_ORANGE = (210, 168, 48)  # measured ref4 f_0055 / dive t8.50 ring RGB ~ (202, 160, 50)
+# Inner-arc median on f_0055 is ~(227, 177, 34); authored hotter so blur/composite lands there.
+RING_ORANGE_INNER = (242, 176, 22)
 
 
 def TargetRings(lon, lat, a, b, n=3, outer_px=450, stroke=8, col=None,
                 spin_deg_s=20, expand=(20, 160), host=None, txt='rings',
-                style='solid', dashes=8, gap_frac=0.30):
+                style='solid', dashes=8, gap_frac=0.30, col_inner=None):
     e = dict(kind=KIND_RINGS, lon=float(lon), lat=float(lat), a=a, b=b,
              n=int(n), outer_px=int(outer_px), stroke=int(stroke),
              col=tuple(col or RING_GOLD), spin=float(spin_deg_s),
              expand=tuple(expand), txt=txt, layer='over',
              style=str(style or 'solid'), dashes=int(dashes),
-             gap_frac=float(gap_frac))
+             gap_frac=float(gap_frac),
+             col_inner=tuple(col_inner) if col_inner is not None else None)
     return _emit(e, host)
 
 
@@ -103,7 +106,11 @@ def draw_rings(fr, view, e, t):
         frac = (i + 1) / n
         r = (exp0 + (outer / 2 - exp0) * grow) * frac
         r = max(8.0, r)
-        rgba = (int(col[0]), int(col[1]), int(col[2]), int((220 - 28 * i) * al))
+        use = col
+        ci = e.get('col_inner')
+        if ci and i < n - 1:
+            use = ci
+        rgba = (int(use[0]), int(use[1]), int(use[2]), int((220 - 28 * i) * al))
         style = e.get('style') or 'solid'
         if style == 'gapped':
             dashes = max(5, int(e.get('dashes') or 8))
