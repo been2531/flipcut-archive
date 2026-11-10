@@ -6,7 +6,7 @@
   "builder": "pilots/red-sea-europe-asia-cables/scenes.py",
   "basemap": "satellite",
   "basemap_reason": "Hidden Networks is modern infrastructure, not history/exploration (parchment reserved for those).",
-  "note": "scenes.py calls Network() directly with a Red Sea subset plus an Africa bypass. compile_story always instantiates the full landing-city graph, so it is not used here. Links are sea-only polylines (modules.searoute + public waterway vias: Red Sea, Suez Canal, Mediterranean, Atlantic Africa bypass). TeleGeography is cited for spoken/on-screen claims only (CC BY-NC-SA geometries are not used). Captions use the approved label/ref4 spec (white, fs=80, y=1288) as one or two lines of ~18 chars. Wording is a key phrase from the narration (not a 6,000 km claim; that figure is not in the sources). The Jeddah cut marker uses the approved place-label callout (white, 60 px, dark stroke 8). Traveler is a glowing data pulse, not a plane.",
+  "note": "scenes.py calls Network() directly with a Red Sea subset plus an Africa bypass. compile_story always instantiates the full landing-city graph, so it is not used here. Links are sea-only polylines (modules.searoute + public waterway vias: Red Sea, Suez Canal, Mediterranean, Atlantic Africa bypass). TeleGeography is cited for spoken/on-screen claims only (CC BY-NC-SA geometries are not used). Captions use the approved label/ref4 spec (white, fs=80, y=1288) as one or two lines of ~18 chars. Wording is a complete key phrase from the narration (90% line is “Over 90% of / Europe–Asia capacity”, matching the locked TeleGeography capacity claim, not “data”; no 6,000 km figure). The Jeddah cut marker uses the approved place-label callout (white, 60 px, dark stroke 8). Traveler is a glowing data pulse, not a plane.",
   "cut": {
     "id": "jeddah",
     "t": 28.5,
@@ -44,14 +44,14 @@
       "role": "build",
       "t0": 6.14,
       "t1": 11.36,
-      "line": "90% of Europe\u2013Asia",
+      "line": "Over 90% of Europe\u2013Asia capacity",
       "focus": {
         "lon": 48.0,
         "lat": 16.8,
         "hd": 78
       },
       "chrome": [
-        "90% of / Europe\u2013Asia 7.10\u201314.30"
+        "Over 90% of / Europe\u2013Asia capacity 7.10\u201314.30"
       ]
     },
     {

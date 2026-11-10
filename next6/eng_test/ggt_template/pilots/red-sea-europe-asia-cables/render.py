@@ -22,17 +22,54 @@ from PIL import Image, ImageDraw
 import numpy as np
 from modules.core import W, H, Cam, collect_reacts, pose_at, build_mercator, crop_basemap, text_sprite, paste, WHITE
 from modules.demo_render import _draw_stack
+from modules.caption_review import review_pilot, compose_sheet
 
 FPS = int(os.environ.get('GGT_FPS', '30'))
 STILL_TIMES = [3.75, 11.25, 18.75, 26.25, 33.75, 41.25]
 OUT = HERE / 'out'
 
 
-def load_plan():
+def load_scenes():
     spec = importlib.util.spec_from_file_location('redsea_scenes', HERE / 'scenes.py')
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    return mod.build_plan()
+    return mod
+
+
+def load_plan():
+    return load_scenes().build_plan()
+
+
+def draw_frame(merc, keys, holds, reacts, elements, t):
+    lon, lat, hd, rot = pose_at(t, keys, holds, reacts)
+    cam = Cam(lon, lat, hd, rot)
+    rgb = crop_basemap(merc, cam)
+    fr = rgb.convert('RGBA')
+    _draw_stack(fr, cam, elements, t)
+    return fr.convert('RGB')
+
+
+def pre_render_captions(mod, plan, merc, keys, holds, reacts, elements):
+    """Settle caption wording before the encode. Aborts if the review fails."""
+    captions = list(mod.CAPTIONS)
+    report = review_pilot(HERE, captions, STILL_TIMES, fs=int(mod.CAP_FS))
+    frames = {}
+    for row in report['rows']:
+        t_shot = float(row['t_shot'])
+        if t_shot not in frames:
+            frames[t_shot] = draw_frame(merc, keys, holds, reacts, elements, t_shot)
+    sheet = compose_sheet(report['rows'], frames, OUT / 'caption_sheet.jpg',
+                          title='Pre-render caption sheet  ·  Red Sea cables')
+    (OUT / 'caption_review.json').write_text(
+        json.dumps({k: report[k] for k in ('ok', 'findings', 'rows', 'still_times')},
+                   indent=2, ensure_ascii=False) + '\n')
+    print('caption review', 'OK' if report['ok'] else 'FAIL', flush=True)
+    for f in report['findings']:
+        print(' ', f, flush=True)
+    print('wrote', sheet, flush=True)
+    if not report['ok']:
+        raise SystemExit('caption review failed; settle wording before rendering')
+    return report
 
 
 def contact_sheet(shots, path):
@@ -57,10 +94,12 @@ def contact_sheet(shots, path):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    plan = load_plan()
+    mod = load_scenes()
+    plan = mod.build_plan()
     keys, holds, elements, total = plan['cam_keys'], plan['holds'], plan['elements'], plan['total']
     merc = build_mercator()
     reacts = collect_reacts(elements)
+    pre_render_captions(mod, plan, merc, keys, holds, reacts, elements)
     n = int(round(total * FPS))
     mp4 = OUT / 'red-sea-europe-asia-cables.mp4'
     cmd = [
@@ -118,6 +157,8 @@ def main():
         'frames': n,
         'stills': [str(OUT / f'still_t{w:.2f}.jpg') for w in STILL_TIMES],
         'contact_sheet': str(sheet),
+        'caption_sheet': str(OUT / 'caption_sheet.jpg'),
+        'caption_review': str(OUT / 'caption_review.json'),
         'still_times': STILL_TIMES,
         'elapsed_s': round(time.time() - t0, 1),
     }

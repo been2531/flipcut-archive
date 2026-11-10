@@ -1,0 +1,110 @@
+{
+  "ok": true,
+  "findings": [],
+  "rows": [
+    {
+      "a": 0.3,
+      "b": 7.1,
+      "text": "Europe to Asia",
+      "joined": "Europe to Asia",
+      "lines": [
+        "Europe to Asia"
+      ],
+      "ok": true,
+      "notes": [],
+      "narration": "Your message to Asia does not fly through space.",
+      "t_shot": 3.75
+    },
+    {
+      "a": 7.1,
+      "b": 14.3,
+      "text": "Over 90% of\nEurope–Asia capacity",
+      "joined": "Over 90% of Europe–Asia capacity",
+      "lines": [
+        "Over 90% of",
+        "Europe–Asia capacity"
+      ],
+      "ok": true,
+      "notes": [],
+      "narration": "Over ninety percent of Europe–Asia capacity still rides cables under the Red Sea.",
+      "t_shot": 11.25
+    },
+    {
+      "a": 14.3,
+      "b": 20.5,
+      "text": "Through the\nRed Sea",
+      "joined": "Through the Red Sea",
+      "lines": [
+        "Through the",
+        "Red Sea"
+      ],
+      "ok": true,
+      "notes": [],
+      "narration": "Over ninety percent of Europe–Asia capacity still rides cables under the Red Sea.",
+      "t_shot": 18.75
+    },
+    {
+      "a": 20.5,
+      "b": 26.7,
+      "text": "Via the\nSuez Canal",
+      "joined": "Via the Suez Canal",
+      "lines": [
+        "Via the",
+        "Suez Canal"
+      ],
+      "ok": true,
+      "notes": [],
+      "narration": "Fiber lines climb out of the Indian Ocean, hug Yemen’s coast, then cross Egyptian land to the Mediterranean.",
+      "t_shot": 26.25
+    },
+    {
+      "a": 26.7,
+      "b": 33.1,
+      "text": "Cables cut\nnear Jeddah",
+      "joined": "Cables cut near Jeddah",
+      "lines": [
+        "Cables cut",
+        "near Jeddah"
+      ],
+      "ok": true,
+      "notes": [],
+      "narration": "In February twenty twenty-four, several of those cables failed at once.",
+      "t_shot": 29.9
+    },
+    {
+      "a": 33.1,
+      "b": 39.1,
+      "text": "Detour around\nAfrica",
+      "joined": "Detour around Africa",
+      "lines": [
+        "Detour around",
+        "Africa"
+      ],
+      "ok": true,
+      "notes": [],
+      "narration": "Operators rushed traffic onto longer detours.",
+      "t_shot": 33.75
+    },
+    {
+      "a": 39.1,
+      "b": 44.95,
+      "text": "One narrow sea",
+      "joined": "One narrow sea",
+      "lines": [
+        "One narrow sea"
+      ],
+      "ok": true,
+      "notes": [],
+      "narration": "But the modern internet still depends on glass tubes on a single narrow sea floor.",
+      "t_shot": 41.25
+    }
+  ],
+  "still_times": [
+    3.75,
+    11.25,
+    18.75,
+    26.25,
+    33.75,
+    41.25
+  ]
+}

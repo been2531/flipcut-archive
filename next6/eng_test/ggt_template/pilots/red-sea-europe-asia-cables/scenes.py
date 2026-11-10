@@ -72,17 +72,25 @@ _LINK_VIAS = {
 # Ref4 / approved label caption: y ≈ 1288 (67% H), size 72–88 px.
 CAP_Y = 1288
 CAP_FS = 80
-# Two-line captions: max ~18 chars/line, ref4 white fs=80 at y=1288.
+# Two-line captions: ~16–18 chars/line (wider if the line still fits 1080-48px at fs=80).
 # Wording from script.md / sources.json. "A 6,000 km detour" is not used:
 # that figure is not in the narration or sources (our sea-path extra is ~8,700 km).
+# (start, end, caption, narration line from script.md)
 CAPTIONS = [
-    (0.30, 7.10, 'Europe to Asia'),
-    (7.10, 14.30, '90% of\nEurope–Asia'),
-    (14.30, 20.50, 'Through the\nRed Sea'),
-    (20.50, 26.70, 'Via the\nSuez Canal'),
-    (26.70, 33.10, 'Cables cut\nnear Jeddah'),
-    (33.10, 39.10, 'Detour around\nAfrica'),
-    (39.10, 44.95, 'One narrow sea'),
+    (0.30, 7.10, 'Europe to Asia',
+     'Your message to Asia does not fly through space.'),
+    (7.10, 14.30, 'Over 90% of\nEurope–Asia capacity',
+     'Over ninety percent of Europe–Asia capacity still rides cables under the Red Sea.'),
+    (14.30, 20.50, 'Through the\nRed Sea',
+     'Over ninety percent of Europe–Asia capacity still rides cables under the Red Sea.'),
+    (20.50, 26.70, 'Via the\nSuez Canal',
+     'Fiber lines climb out of the Indian Ocean, hug Yemen’s coast, then cross Egyptian land to the Mediterranean.'),
+    (26.70, 33.10, 'Cables cut\nnear Jeddah',
+     'In February twenty twenty-four, several of those cables failed at once.'),
+    (33.10, 39.10, 'Detour around\nAfrica',
+     'Operators rushed traffic onto longer detours.'),
+    (39.10, 44.95, 'One narrow sea',
+     'But the modern internet still depends on glass tubes on a single narrow sea floor.'),
 ]
 
 
@@ -197,7 +205,8 @@ def build_plan():
 
     # Captions: approved label / ref4 spec (white, fs 80, y = 1288). Wording
     # from script.md narration; windows cover every contact-sheet still.
-    for a, b, text in CAPTIONS:
+    for item in CAPTIONS:
+        a, b, text = item[0], item[1], item[2]
         KineticTrail(text, a, b, anchor=(W / 2, CAP_Y), fs=CAP_FS, col=WHITE, host=el)
 
     cities = load_json('landing_cities.json')['cities']

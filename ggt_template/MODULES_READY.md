@@ -51,3 +51,13 @@ Label t6.8's 5.2% (mean 1.16) was the Hirohito circle and Truman octagon medalli
 | story t6.8 | mean 0.899, max 255, 2.5% | 0.6085 / 0.6089 | 0.0004 | WITHIN (same residual as boundary t6.8; `b_work` files were byte-identical) |
 
 Approved snapshot copies also live under `ggt_template/QA/approved_snapshots/` (`from_harvest_proof/{A,B}`, `B_bwork`, `freeze_timeline_6038728`).
+
+## Pilot pre-render (permanent)
+
+Caption and marker wording is settled before the full encode. The factory step is documented in `pilots/CHECKLIST.md` and implemented by `modules.caption_review`:
+
+1. Review every Kinetic caption as a complete phrase, inside locked `sources.json` / `script.md` claims, matching its shot and narration line.
+2. Write `out/caption_sheet.jpg` (caption + shot frame + narration) and `out/caption_review.json`.
+3. Only then render the mp4 once.
+
+A percentage must name the locked measure (this pilot: *Over 90% of / Europe–Asia capacity*, from TeleGeography’s Europe–Asia **capacity** claim — not “90% of data”). Unverified figures (for example a kilometre detour that is not in the sources) are rejected. Pilot `render.py` aborts the encode if the review fails.
