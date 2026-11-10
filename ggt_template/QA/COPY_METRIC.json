@@ -1,156 +1,305 @@
 {
-  "threshold": {
-    "ssim": 0.5,
-    "hist": 0.45
+  "gate": {
+    "ssim": 0.8,
+    "mae": 0.08,
+    "edge_iou": 0.7,
+    "caption_iou": 0.8,
+    "coverage_tol": 0.05
   },
   "modules": {
-    "flow": {
-      "pass": true,
-      "frames": [
-        {
-          "t": 4.0,
-          "ref": "ggt_brazil_cape_t25.jpg",
-          "ssim": 0.7948852727461213,
-          "hist": 0.5931113748054603,
-          "mae": 0.0954088494181633,
-          "pass": true
-        },
-        {
-          "t": 6.8,
-          "ref": "ggt_brazil_cape_t30.jpg",
-          "ssim": 0.7655208304635466,
-          "hist": 0.49472029796394085,
-          "mae": 0.13083593547344208,
-          "pass": true
-        }
-      ]
-    },
-    "network": {
-      "pass": false,
-      "frames": [
-        {
-          "t": 4.0,
-          "ref": "ggt_6yqQ_corridor_t5.jpg",
-          "ssim": 0.5099816792863578,
-          "hist": 0.4476892461145366,
-          "mae": 0.22800536453723907,
-          "pass": false
-        },
-        {
-          "t": 6.8,
-          "ref": "ggt_6yqQ_corridor_t12.jpg",
-          "ssim": 0.4319326724348356,
-          "hist": 0.3763925377604513,
-          "mae": 0.3404797613620758,
-          "pass": false
-        }
-      ]
-    },
-    "heatmap": {
-      "pass": false,
-      "frames": [
-        {
-          "t": 4.0,
-          "ref": "f_0025.jpg",
-          "ssim": 0.3726737906046389,
-          "hist": -0.06364296024477906,
-          "mae": 0.17360036075115204,
-          "pass": false
-        },
-        {
-          "t": 6.8,
-          "ref": "f_0055.jpg",
-          "ssim": 0.1099550843838267,
-          "hist": 0.23372229806507613,
-          "mae": 0.3260069191455841,
-          "pass": false
-        }
-      ]
-    },
-    "timeline": {
-      "pass": false,
-      "frames": [
-        {
-          "t": 4.0,
-          "ref": "ref3_year_t5.5.jpg",
-          "ssim": 0.4951423177616398,
-          "hist": 0.24450246662434064,
-          "mae": 0.22020381689071655,
-          "pass": false
-        },
-        {
-          "t": 6.8,
-          "ref": "ref3_year_t8.jpg",
-          "ssim": 0.3286675758716373,
-          "hist": 0.24370821777310067,
-          "mae": 0.2695522606372833,
-          "pass": false
-        }
-      ]
-    },
-    "boundary": {
-      "pass": false,
-      "frames": [
-        {
-          "t": 4.0,
-          "ref": "f_0169.jpg",
-          "ssim": 0.37872788492926973,
-          "hist": 0.20064018942549186,
-          "mae": 0.28254857659339905,
-          "pass": false
-        },
-        {
-          "t": 6.8,
-          "ref": "f_0169.jpg",
-          "ssim": 0.3733697979528504,
-          "hist": 0.18531043932732225,
-          "mae": 0.2876507341861725,
-          "pass": false
-        }
-      ]
-    },
-    "label": {
-      "pass": false,
-      "frames": [
-        {
-          "t": 4.0,
-          "ref": "f_0055.jpg",
-          "ssim": 0.14431372836914516,
-          "hist": 0.3694107601086989,
-          "mae": 0.24763618409633636,
-          "pass": false
-        },
-        {
-          "t": 6.8,
-          "ref": "f_0121.jpg",
-          "ssim": 0.5232313004871677,
-          "hist": 0.03415050202308698,
-          "mae": 0.19592329859733582,
-          "pass": false
-        }
-      ]
-    },
-    "camera": {
-      "pass": false,
-      "frames": [
-        {
-          "t": 4.0,
-          "ref": "ref4_dive_t1.0.jpg",
-          "ssim": 0.687271320133098,
-          "hist": 0.5876326651483507,
-          "mae": 0.14184127748012543,
-          "pass": true
-        },
-        {
-          "t": 9.2,
-          "ref": "ref4_dive_t8.50.jpg",
-          "ssim": 0.16125111964182942,
-          "hist": 0.3500941732302993,
-          "mae": 0.24736692011356354,
-          "pass": false
-        }
-      ]
-    }
-  },
-  "all_pass": false
+    "network": [
+      {
+        "module": "network",
+        "t": 4.0,
+        "ref": "ggt_6yqQ_corridor_t5.jpg",
+        "ssim": 0.4996289878836818,
+        "hist": 0.4451732535279816,
+        "mae": 0.23418207466602325,
+        "pass": false,
+        "fog_frac_ref": null,
+        "fog_frac_copy": null,
+        "caption_iou": 0.0,
+        "edge_iou": 0.11888713872303015,
+        "land_iou": 0.09374606769850258,
+        "cloud_ssim": null,
+        "cam": [
+          -42.0,
+          8.0,
+          340.0
+        ]
+      },
+      {
+        "module": "network",
+        "t": 6.8,
+        "ref": "ggt_6yqQ_corridor_t12.jpg",
+        "ssim": 0.42293806507651327,
+        "hist": 0.3207547062970801,
+        "mae": 0.3372645974159241,
+        "pass": false,
+        "fog_frac_ref": null,
+        "fog_frac_copy": null,
+        "caption_iou": 0.054291287386215865,
+        "edge_iou": 0.07562266439064899,
+        "land_iou": 0.01967047311140118,
+        "cloud_ssim": null,
+        "cam": [
+          10.0,
+          -58.0,
+          280.0
+        ]
+      }
+    ],
+    "flow": [
+      {
+        "module": "flow",
+        "t": 4.0,
+        "ref": "ggt_brazil_cape_t25.jpg",
+        "ssim": 0.8946387931896457,
+        "hist": 0.9657494238595338,
+        "mae": 0.030632710084319115,
+        "pass": false,
+        "fog_frac_ref": 0.7071894290123457,
+        "fog_frac_copy": 0.6995056905864198,
+        "caption_iou": 0.639848418597872,
+        "edge_iou": 0.1946780383795309,
+        "land_iou": 0.6376790983752266,
+        "cloud_ssim": 1.0,
+        "cam": [
+          80.0,
+          38.0,
+          315.0
+        ]
+      },
+      {
+        "module": "flow",
+        "t": 6.8,
+        "ref": "ggt_brazil_cape_t30.jpg",
+        "ssim": 0.841891650165531,
+        "hist": 0.8949839433354446,
+        "mae": 0.044054027646780014,
+        "pass": false,
+        "fog_frac_ref": 0.5821108217592592,
+        "fog_frac_copy": 0.5773037229938272,
+        "caption_iou": 0.8210594315245479,
+        "edge_iou": 0.1507625873746685,
+        "land_iou": 0.4108327969580762,
+        "cloud_ssim": 1.0,
+        "cam": [
+          -100.0,
+          52.5,
+          72.0
+        ]
+      }
+    ],
+    "heatmap": [
+      {
+        "module": "heatmap",
+        "t": 4.0,
+        "ref": "f_0025.jpg",
+        "ssim": 0.37898880167718374,
+        "hist": -0.06040464544386278,
+        "mae": 0.17236678302288055,
+        "pass": false,
+        "fog_frac_ref": null,
+        "fog_frac_copy": null,
+        "caption_iou": 0.0,
+        "edge_iou": 0.058050949705263886,
+        "land_iou": 0.02483853396622831,
+        "cam": [
+          136.2,
+          36.2,
+          24.0
+        ],
+        "cloud_ssim": null
+      },
+      {
+        "module": "heatmap",
+        "t": 6.8,
+        "ref": "f_0055.jpg",
+        "ssim": 0.11291817929348891,
+        "hist": 0.25929669152876433,
+        "mae": 0.3194112479686737,
+        "pass": false,
+        "fog_frac_ref": null,
+        "fog_frac_copy": null,
+        "caption_iou": 1.0,
+        "edge_iou": 0.029894720301697045,
+        "land_iou": 0.10317291906320152,
+        "cam": [
+          129.863,
+          32.773,
+          7.0
+        ],
+        "cloud_ssim": null
+      }
+    ],
+    "timeline": [
+      {
+        "module": "timeline",
+        "t": 4.0,
+        "ref": "ref3_year_t5.5.jpg",
+        "ssim": 0.4873873862129693,
+        "hist": 0.23933733062953902,
+        "mae": 0.2177109271287918,
+        "pass": false,
+        "fog_frac_ref": null,
+        "fog_frac_copy": null,
+        "caption_iou": 0.2169785733658801,
+        "edge_iou": 0.07244425547996977,
+        "land_iou": 0.1558922263493642,
+        "cam": [
+          70.0,
+          55.0,
+          95.0
+        ],
+        "cloud_ssim": null
+      },
+      {
+        "module": "timeline",
+        "t": 6.8,
+        "ref": "ref3_year_t8.jpg",
+        "ssim": 0.3216528907407098,
+        "hist": 0.2315436000987596,
+        "mae": 0.27622097730636597,
+        "pass": false,
+        "fog_frac_ref": null,
+        "fog_frac_copy": null,
+        "caption_iou": 0.0,
+        "edge_iou": 0.02660562048517933,
+        "land_iou": 0.3919617861299469,
+        "cam": [
+          66.0,
+          36.0,
+          70.0
+        ],
+        "cloud_ssim": null
+      }
+    ],
+    "boundary": [
+      {
+        "module": "boundary",
+        "t": 4.0,
+        "ref": "f_0169.jpg",
+        "ssim": 0.38032301069815583,
+        "hist": 0.20720388403489817,
+        "mae": 0.2811310589313507,
+        "pass": false,
+        "fog_frac_ref": null,
+        "fog_frac_copy": null,
+        "caption_iou": 0.03172458385834604,
+        "edge_iou": 0.03460836562720392,
+        "land_iou": 0.4724809284736259,
+        "cam": [
+          128.0,
+          44.0,
+          32.0
+        ],
+        "cloud_ssim": null
+      },
+      {
+        "module": "boundary",
+        "t": 6.8,
+        "ref": "f_0169.jpg",
+        "ssim": 0.38032301069815583,
+        "hist": 0.20720388403489817,
+        "mae": 0.2811310589313507,
+        "pass": false,
+        "fog_frac_ref": null,
+        "fog_frac_copy": null,
+        "caption_iou": 0.03172458385834604,
+        "edge_iou": 0.03460836562720392,
+        "land_iou": 0.4724809284736259,
+        "cam": [
+          128.0,
+          44.0,
+          32.0
+        ],
+        "cloud_ssim": null
+      }
+    ],
+    "label": [
+      {
+        "module": "label",
+        "t": 4.0,
+        "ref": "f_0055.jpg",
+        "ssim": 0.1457633293252925,
+        "hist": 0.3643857754326852,
+        "mae": 0.2458788901567459,
+        "pass": false,
+        "fog_frac_ref": null,
+        "fog_frac_copy": null,
+        "caption_iou": 1.0,
+        "edge_iou": 0.030778860284112558,
+        "land_iou": 0.10312164801012129,
+        "cam": [
+          129.863,
+          32.773,
+          6.5
+        ],
+        "cloud_ssim": null
+      },
+      {
+        "module": "label",
+        "t": 6.8,
+        "ref": "f_0121.jpg",
+        "ssim": 0.5243513884832198,
+        "hist": 0.036461027402360964,
+        "mae": 0.19536621868610382,
+        "pass": false,
+        "fog_frac_ref": null,
+        "fog_frac_copy": null,
+        "caption_iou": 0.0,
+        "edge_iou": 0.15147054777560734,
+        "land_iou": 0.03508329974472659,
+        "cloud_ssim": null,
+        "cam": [
+          136.5,
+          36.5,
+          26.0
+        ]
+      }
+    ],
+    "camera": [
+      {
+        "module": "camera",
+        "t": 4.0,
+        "ref": "ref4_dive_t1.0.jpg",
+        "ssim": 0.6795755923236267,
+        "hist": 0.5717491829692213,
+        "mae": 0.14902842044830322,
+        "pass": false,
+        "fog_frac_ref": null,
+        "fog_frac_copy": null,
+        "caption_iou": 0.005962897526501767,
+        "edge_iou": 0.09945595593914766,
+        "land_iou": 0.010234803449128763,
+        "cloud_ssim": null,
+        "cam": [
+          137.6,
+          37.4,
+          22.0
+        ]
+      },
+      {
+        "module": "camera",
+        "t": 9.2,
+        "ref": "ref4_dive_t8.50.jpg",
+        "ssim": 0.16405543066896847,
+        "hist": 0.3232771530357022,
+        "mae": 0.24129779636859894,
+        "pass": false,
+        "fog_frac_ref": null,
+        "fog_frac_copy": null,
+        "caption_iou": 0.0,
+        "edge_iou": 0.017232485889104966,
+        "land_iou": 0.04751181806567012,
+        "cam": [
+          128.713,
+          32.273,
+          5.4
+        ],
+        "cloud_ssim": null
+      }
+    ]
+  }
 }

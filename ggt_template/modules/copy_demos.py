@@ -15,18 +15,101 @@ TOTAL = 10.0
 NAG_LON, NAG_LAT = 129.863, 32.773
 HIRO_LON, HIRO_LAT = 132.455, 34.386
 
+_REG = None
 
-def _caption(text, a, b, y=1264, fs=56, col=WHITE, host=None):
+
+def reset_reg():
+    global _REG
+    _REG = None
+
+
+def _reg():
+    global _REG
+    if _REG is None:
+        try:
+            from .copy_register import load_register
+            _REG = load_register() or {}
+        except Exception:
+            _REG = {}
+    return _REG
+
+
+def _rec(mod, t):
+    return ((_reg().get(mod) or {}).get(f'{float(t):.1f}')) or {}
+
+
+def _cam_key(mod, t, fallback, hold_start=1.0):
+    rec = _rec(mod, t)
+    cam = rec.get('cam') or list(fallback)
+    if abs(float(t) - float(hold_start)) > 0.05:
+        try:
+            from .copy_register import authored_for_effective
+            lon, lat, hd = authored_for_effective(cam[0], cam[1], cam[2], t, hold_start)
+            return (lon, lat, hd)
+        except Exception:
+            return tuple(cam[:3])
+    return tuple(cam[:3])
+
+
+def _caption(text, a, b, y=1370, fs=50, col=None, host=None, weight=550, stroke=2,
+             rec=None):
+    if rec and rec.get('caption'):
+        cap = rec['caption']
+        y = int(cap.get('cy') or y)
+        target_w = cap.get('w')
+        if target_w:
+            from .core import text_sprite
+            best_fs, best_err = fs, 10 ** 9
+            for trial in range(36, 68):
+                spr = text_sprite(text, size=trial, col=(248, 248, 250), stroke=stroke,
+                                  font_path=MONTSERRAT_BOLD, weight=weight)
+                text_w = spr.size[0] - 2 * (stroke + 4)
+                err = abs(text_w - int(target_w))
+                if err < best_err:
+                    best_err, best_fs = err, trial
+            fs = best_fs
+        elif cap.get('h'):
+            fs = max(36, min(70, int(round(cap['h'] / 0.82))))
+    col = col or (248, 248, 250)
     return extras.KineticTrail(text, a=a, b=b, anchor=(W / 2, y), fs=fs, col=col,
-                               font_path=MONTSERRAT_BOLD, stroke=4, host=host)
+                               font_path=MONTSERRAT_BOLD, stroke=stroke, weight=weight,
+                               host=host)
+
+
+def _clouds(mod, t_a, t_b, host, fallback_preset='brazil_puff'):
+    rec = _rec(mod, t_a if t_a >= 1 else t_b)
+    # prefer the rec whose time is inside [t_a, t_b]
+    for key, rec_k in (_reg().get(mod) or {}).items():
+        try:
+            tt = float(key)
+        except Exception:
+            continue
+        if t_a - 0.05 <= tt <= t_b + 0.05:
+            rec = rec_k
+            break
+    if not rec:
+        extras.CloudVignette(fallback_preset, t_a, t_b, host=host)
+        return
+    kw = {}
+    if rec.get('window'):
+        kw['window'] = tuple(rec['window'])
+    if rec.get('fog_frac') is not None:
+        kw['target_coverage'] = float(rec['fog_frac'])
+    if rec.get('texture'):
+        kw['texture'] = rec['texture']
+        kw['tex_drift'] = 2.4
+        kw['drift_t0'] = float(rec.get('t') or t_a)
+    extras.CloudVignette(fallback_preset, t_a, t_b, host=host, **kw)
 
 
 def plan_flow():
     """Brazil Cape t=25 Old World → t=30 Americas, parchment grade + edge clouds."""
+    c4 = _cam_key('flow', 4.0, (68.0, 34.0, 330.0), hold_start=1.0)
+    c68 = _rec('flow', 6.8).get('cam') or [-98.0, 44.0, 100.0]
     keys, holds = plan_glides([
-        (1.0, 52.0, 20.0, 280),
-        (4.3, 52.0, 20.0, 280),
-        (6.8, -92.0, 42.0, 250),
+        (1.0, c4[0], c4[1], c4[2]),
+        (4.3, c4[0], c4[1], c4[2]),
+        (6.8, c68[0], c68[1], c68[2]),
     ], TOTAL)
     el = []
     extras.ColorGrade('brazil_warm', 0, TOTAL, host=el)
@@ -40,17 +123,22 @@ def plan_flow():
     ]
     # Orange eastbound toward Japan (Iberia / Med / Red Sea / India / Japan)
     orange = [
-        {'lon': -9.1, 'lat': 38.7}, {'lon': -5.8, 'lat': 36.0},
-        {'lon': 12.0, 'lat': 36.5}, {'lon': 32.3, 'lat': 31.4},
-        {'lon': 43.3, 'lat': 12.6}, {'lon': 59.0, 'lat': 14.0},
-        {'lon': 80.2, 'lat': 6.0}, {'lon': 105.0, 'lat': 6.5},
-        {'lon': 130.0, 'lat': 28.0}, {'lon': 139.8, 'lat': 35.4},
+        {'lon': -97.0, 'lat': 27.8}, {'lon': -80.5, 'lat': 25.4},
+        {'lon': -62.0, 'lat': 26.0}, {'lon': -40.0, 'lat': 28.0},
+        {'lon': -18.0, 'lat': 32.0}, {'lon': -9.1, 'lat': 38.7},
+        {'lon': -5.8, 'lat': 36.0}, {'lon': 12.0, 'lat': 36.5},
+        {'lon': 32.3, 'lat': 31.4}, {'lon': 43.3, 'lat': 12.6},
+        {'lon': 59.0, 'lat': 14.0}, {'lon': 80.2, 'lat': 6.0},
+        {'lon': 105.0, 'lat': 6.5}, {'lon': 130.0, 'lat': 28.0},
+        {'lon': 139.8, 'lat': 35.4},
     ]
     FlowRoutes([
         dict(id='cape_asia', role='alternate_cape', waypoints=green,
-             volume=9.0, volume_by_year={2024: 9.0}, chokepoints=[]),
+             volume=9.0, volume_by_year={2024: 9.0}, chokepoints=[],
+             ship_frac=0.46),
         dict(id='east_japan', role='primary_red_sea', waypoints=orange,
-             volume=4.0, volume_by_year={2024: 4.0}, chokepoints=[]),
+             volume=4.0, volume_by_year={2024: 4.0}, chokepoints=[],
+             ship_frac=0.08),
     ], 0.25, TOTAL, year=2024, highlight=None, host=el)
     for name in ('Spain', 'Portugal', 'Japan'):
         try:
@@ -58,18 +146,21 @@ def plan_flow():
                                  faction='amber', alpha=0.50, host=el, border_pins=False)
         except Exception:
             pass
-    extras.CloudVignette('brazil_edge', 0, TOTAL, host=el)
-    _caption('of Japan and China', 0.5, 5.4, host=el)
-    _caption("it wasn't Asia", 5.5, TOTAL, host=el)
+    _clouds('flow', 0.0, 5.45, el)
+    _clouds('flow', 5.50, TOTAL, el)
+    _caption('of Japan and China', 0.5, 5.4, host=el, rec=_rec('flow', 4.0))
+    _caption("it wasn’t Asia", 5.5, TOTAL, host=el, rec=_rec('flow', 6.8))
     return keys, holds, el
 
 
 def plan_network():
     """6yqQ corridor: Atlantic yellow line + red pins/X + '?' ; then south toward Antarctica."""
+    c4 = _cam_key('network', 4.0, (-42.0, 8.0, 340.0), 1.0)
+    c68 = _rec('network', 6.8).get('cam') or [10.0, -58.0, 280.0]
     keys, holds = plan_glides([
-        (1.0, -42.0, 8.0, 340),
-        (4.3, -42.0, 8.0, 340),
-        (6.8, 10.0, -58.0, 280),
+        (1.0, c4[0], c4[1], c4[2]),
+        (4.3, c4[0], c4[1], c4[2]),
+        (6.8, c68[0], c68[1], c68[2]),
     ], TOTAL)
     el = []
     extras.ColorGrade('ge_teal', 0, TOTAL, host=el)
@@ -84,10 +175,12 @@ def plan_network():
 
 def plan_heatmap():
     """ref4 f_0025: muted Japan + white glow coast + Hiroshima/Nagasaki blasts."""
+    c4 = _cam_key('heatmap', 4.0, (136.2, 36.2, 24.0), 1.0)
+    c68 = _rec('heatmap', 6.8).get('cam') or [NAG_LON, NAG_LAT, 7.0]
     keys, holds = plan_glides([
-        (1.0, 136.2, 36.2, 24),
-        (4.6, 136.2, 36.2, 24),
-        (7.2, NAG_LON, NAG_LAT, 7),
+        (1.0, c4[0], c4[1], c4[2]),
+        (4.6, c4[0], c4[1], c4[2]),
+        (7.2, c68[0], c68[1], c68[2]),
     ], TOTAL)
     el = []
     extras.ColorGrade('ref4_mute', 0, TOTAL, host=el)
@@ -104,10 +197,12 @@ def plan_heatmap():
 
 def plan_timeline():
     """ref3 year-counter: USSR fill + large white 1979 at top."""
+    c4 = _cam_key('timeline', 4.0, (70.0, 55.0, 95.0), 1.0)
+    c68 = _rec('timeline', 6.8).get('cam') or [66.0, 36.0, 70.0]
     keys, holds = plan_glides([
-        (1.0, 70.0, 55.0, 95),
-        (4.4, 70.0, 55.0, 95),
-        (6.8, 66.0, 36.0, 70),
+        (1.0, c4[0], c4[1], c4[2]),
+        (4.4, c4[0], c4[1], c4[2]),
+        (6.8, c68[0], c68[1], c68[2]),
     ], TOTAL)
     el = []
     extras.ColorGrade('ge_teal', 0, TOTAL, host=el)
@@ -122,9 +217,10 @@ def plan_timeline():
 
 def plan_boundary():
     """ref4 f_0169: Manchuria crimson fill + rising-sun pins."""
+    c4 = _cam_key('boundary', 4.0, (128.0, 44.0, 32.0), 1.0)
     keys, holds = plan_glides([
-        (1.0, 128.0, 44.0, 32),
-        (9.6, 128.0, 44.0, 32),
+        (1.0, c4[0], c4[1], c4[2]),
+        (9.6, c4[0], c4[1], c4[2]),
     ], TOTAL)
     el = []
     extras.ColorGrade('ge_teal', 0, TOTAL, host=el)
@@ -140,10 +236,12 @@ def plan_boundary():
 
 def plan_label():
     """f_0055 Nagasaki rings+date+'9th,' then f_0121 medallion pair."""
+    c4 = _cam_key('label', 4.0, (NAG_LON, NAG_LAT, 6.5), 1.2)
+    c68 = _rec('label', 6.8).get('cam') or [136.5, 36.5, 26.0]
     keys, holds = plan_glides([
-        (1.2, NAG_LON, NAG_LAT, 6.5),
-        (5.0, NAG_LON, NAG_LAT, 6.5),
-        (6.5, 136.5, 36.5, 26),
+        (1.2, c4[0], c4[1], c4[2]),
+        (5.0, c4[0], c4[1], c4[2]),
+        (6.5, c68[0], c68[1], c68[2]),
     ], TOTAL)
     el = []
     extras.TargetRings(NAG_LON, NAG_LAT, a=1.35, b=5.15, n=3, outer_px=450, stroke=8, host=el)
@@ -167,10 +265,12 @@ def plan_label():
 
 def plan_camera():
     """Hold Japan (ref4 t=1.0) through t=4, dive to Nagasaki, fade fill, rings+date."""
+    c4 = _cam_key('camera', 4.0, (137.6, 37.4, 22.0), 1.0)
+    c92 = _rec('camera', 9.2).get('cam') or [NAG_LON - 1.15, NAG_LAT - 0.50, 5.4]
     keys, holds = plan_glides([
-        {'t': 1.0, 'lon': 137.6, 'lat': 37.4, 'hd': 22},
-        {'t': 4.5, 'lon': 137.6, 'lat': 37.4, 'hd': 22},
-        {'t': 8.2, 'lon': NAG_LON - 1.15, 'lat': NAG_LAT - 0.50, 'hd': 5.4, 'dive_through': True},
+        {'t': 1.0, 'lon': c4[0], 'lat': c4[1], 'hd': c4[2]},
+        {'t': 4.5, 'lon': c4[0], 'lat': c4[1], 'hd': c4[2]},
+        {'t': 8.2, 'lon': c92[0], 'lat': c92[1], 'hd': c92[2], 'dive_through': True},
     ], TOTAL)
     el = []
     extras.ColorGrade('ge_teal', 0, 6.50, host=el)

@@ -353,11 +353,11 @@ def draw_medallion(fr, view, e, t):
 
 
 def KineticTrail(text, a, b, anchor=None, fs=40, col=None, host=None,
-                 font_path=None, stroke=6):
+                 font_path=None, stroke=6, weight=None):
     e = dict(kind=KIND_KINETIC, text=str(text), a=a, b=b,
              anchor=anchor or (W / 2, H * 0.58), fs=int(fs),
              col=tuple(col or GOLD), txt=text, layer='top', chrome=True,
-             font_path=font_path, stroke=int(stroke))
+             font_path=font_path, stroke=int(stroke), weight=weight)
     return _emit(e, host)
 
 
@@ -375,10 +375,12 @@ def draw_kinetic(fr, view, e, t):
     if not shown:
         return
     fs = max(36, int(e.get('fs') or 40))
-    spr = text_sprite(shown, size=fs, col=e.get('col') or GOLD, stroke=int(e.get('stroke') or 6), font_path=e.get('font_path'))
+    spr = text_sprite(shown, size=fs, col=e.get('col') or GOLD, stroke=int(e.get('stroke') or 6), font_path=e.get('font_path'), weight=e.get('weight'))
     ax, ay = e.get('anchor') or (W / 2, H * 0.58)
-    # keep above caption band (CAPGAP: bottom < 1500-77... caption ~1400)
-    ay = min(ay, 1288)
+    # ours-mode CAPGAP: keep above the lower UI band. Copy must sit on the ref y.
+    from .style import is_copy
+    if not is_copy():
+        ay = min(ay, 1288)
     paste(fr, spr, ax, ay, 1.0, 1.0)
 
 
@@ -953,11 +955,16 @@ GRADE_PRESETS = {
 }
 
 CLOUD_PRESETS = {
-    # Brazil drifting edge fog; clear window over the subject continents
-    'brazil_edge': dict(density=1.25, softness=0.85, color=(38, 48, 60),
-                        window=(0.50, 0.40, 0.48, 0.30), drift=14.0, alpha=0.92),
-    'light_edge': dict(density=0.40, softness=0.70, color=(28, 34, 44),
-                       window=(0.50, 0.46, 0.58, 0.42), drift=8.0, alpha=0.45),
+    # Brazil: thick billowy cumulus around a clear oval (coverage ~60-70%)
+    'brazil_puff': dict(density=1.15, softness=0.35, color=(62, 74, 90),
+                        window=(0.50, 0.36, 0.38, 0.24), drift=5.5, alpha=0.96,
+                        target_coverage=0.65, lit=(168, 176, 188), belly=(32, 38, 50)),
+    'brazil_edge': dict(density=1.15, softness=0.35, color=(62, 74, 90),
+                        window=(0.50, 0.36, 0.38, 0.24), drift=5.5, alpha=0.96,
+                        target_coverage=0.65, lit=(168, 176, 188), belly=(32, 38, 50)),
+    'light_edge': dict(density=0.55, softness=0.50, color=(48, 56, 68),
+                       window=(0.50, 0.44, 0.52, 0.38), drift=4.0, alpha=0.50,
+                       target_coverage=0.22, lit=(150, 156, 166), belly=(30, 36, 46)),
 }
 
 
@@ -1022,41 +1029,160 @@ def draw_grade(fr, view, e, t):
     fr.paste(Image.fromarray(out))
 
 
+def _value_noise_field(h, w, cells_y, seed, ox=0.0, oy=0.0):
+    """Smooth value noise via bilinear resize of a low-res random grid."""
+    rng = np.random.RandomState(int(seed) % (2 ** 31 - 1))
+    cells_y = max(2, int(cells_y))
+    cells_x = max(2, int(round(cells_y * w / max(h, 1))))
+    pad = 6
+    grid = rng.rand(cells_y + pad, cells_x + pad).astype(np.float32)
+    scale_y = h / float(cells_y)
+    scale_x = w / float(cells_x)
+    big = Image.fromarray((grid * 255.0).astype(np.uint8), 'L').resize(
+        (max(w + 8, int((cells_x + pad) * scale_x)),
+         max(h + 8, int((cells_y + pad) * scale_y))),
+        Image.BILINEAR)
+    arr = np.asarray(big, np.float32) / 255.0
+    px = int(abs(ox)) % max(1, arr.shape[1] - w)
+    py = int(abs(oy)) % max(1, arr.shape[0] - h)
+    return arr[py:py + h, px:px + w]
+
+
+def _billow_field(h, w, seed, t, base_cells=4.5, octaves=6, drift=5.0):
+    """Multi-octave billow: rounded puffs (1 - |2n-1|), not grainy fBm fog."""
+    acc = np.zeros((h, w), np.float32)
+    tot = 0.0
+    amp = 1.0
+    cells = float(base_cells)
+    for o in range(int(octaves)):
+        n = _value_noise_field(
+            h, w, max(2, int(round(cells))), seed + 17 * o + 3,
+            ox=t * drift * (1.1 + 0.35 * o),
+            oy=t * drift * (0.62 + 0.22 * o))
+        puff = 1.0 - np.abs(n * 2.0 - 1.0)
+        puff = np.power(np.clip(puff, 0.0, 1.0), 1.45)
+        acc += puff * amp
+        tot += amp
+        amp *= 0.52
+        cells *= 2.05
+    if tot > 0:
+        acc /= tot
+    return acc
+
+
+def _warp_billow(h, w, seed, t, base_cells=4.5, octaves=6, drift=5.0):
+    wx = _billow_field(h, w, seed + 41, t * 0.55, base_cells=3.0, octaves=3, drift=drift * 0.55)
+    wy = _billow_field(h, w, seed + 73, t * 0.55, base_cells=3.2, octaves=3, drift=drift * 0.70)
+    base = _billow_field(h, w, seed, t, base_cells=base_cells, octaves=octaves, drift=drift)
+    y = np.arange(h, dtype=np.float32)[:, None] + (wy - 0.5) * (0.16 * h)
+    x = np.arange(w, dtype=np.float32)[None, :] + (wx - 0.5) * (0.16 * w)
+    yi = np.clip(y.astype(np.int32), 0, h - 1)
+    xi = np.clip(x.astype(np.int32), 0, w - 1)
+    return base[yi, xi]
+
+
+def _shade_puffs(density, lit, belly):
+    """Soft self-shading: lit tops, darker bellies from a height-field normal."""
+    gy, gx = np.gradient(density)
+    inv = 1.0 / np.sqrt(gx * gx + gy * gy + 1.0)
+    # light from upper-left (y-down): facing-up slopes are brighter
+    ndotl = np.clip((-gx * 0.28 + gy * 0.72) * inv + 0.62 * inv, 0.0, 1.0)
+    shade = 0.22 + 0.78 * ndotl
+    rgb = np.empty(density.shape + (3,), np.float32)
+    for i in range(3):
+        rgb[:, :, i] = belly[i] + (lit[i] - belly[i]) * shade
+    return rgb
+
+
+def _window_cover(h, w, window, softness=0.35):
+    cx, cy, rx, ry = window
+    ys = (np.arange(h) + 0.5) / h
+    xs = (np.arange(w) + 0.5) / w
+    xx, yy = np.meshgrid(xs, ys)
+    ell = ((xx - cx) / max(float(rx), 1e-3)) ** 2 + ((yy - cy) / max(float(ry), 1e-3)) ** 2
+    soft = max(float(softness), 0.08)
+    edge = np.clip((ell - 0.72) / soft, 0.0, 1.0)
+    edge = edge * edge * (3.0 - 2.0 * edge)
+    frame = np.minimum(np.minimum(xx, 1.0 - xx) / 0.10, np.minimum(yy, 1.0 - yy) / 0.08)
+    frame = 1.0 - np.clip(frame, 0.0, 1.0)
+    frame = frame * frame * (3.0 - 2.0 * frame)
+    return np.clip(np.maximum(edge, frame * 0.92), 0.0, 1.0), ell
+
+
 def draw_clouds(fr, view, e, t):
+    """Puffy self-shaded cumulus (billowy volume), not flat noise fog.
+
+    If e['texture'] points at an RGBA plate (extracted from a ref, or any
+    photo layer), composite that — the puffs stay photographic. Otherwise
+    synthesize multi-octave billow with lit tops / dark bellies.
+    """
     al, _ = env(t, e['a'], e['b'], 0.20, 0.18)
     if al <= 0:
         return
-    preset = dict(CLOUD_PRESETS.get(e.get('preset') or 'brazil_edge') or CLOUD_PRESETS['brazil_edge'])
-    for k, v in e.items():
-        if k in preset:
-            preset[k] = v
+    tex = e.get('texture')
+    if tex:
+        path = Path(tex)
+        if path.is_file():
+            plate = Image.open(path).convert('RGBA')
+            if plate.size != (W, H):
+                plate = plate.resize((W, H), Image.BILINEAR)
+            drift = float(e.get('tex_drift') or 0.0)
+            t0 = float(e['a'] if e.get('drift_t0') is None else e.get('drift_t0'))
+            if drift:
+                dx = int((t - t0) * drift)
+                dy = int((t - t0) * drift * 0.32)
+                if dx or dy:
+                    plate = ImageChops.offset(plate, dx, dy)
+            if al < 0.999:
+                arr = np.asarray(plate).copy()
+                arr[:, :, 3] = (arr[:, :, 3].astype(np.float32) * al).astype(np.uint8)
+                plate = Image.fromarray(arr, 'RGBA')
+            fr.alpha_composite(plate)
+            return
+    preset = dict(CLOUD_PRESETS.get(e.get('preset') or 'brazil_puff') or CLOUD_PRESETS['brazil_puff'])
+    for k in ('density', 'softness', 'color', 'window', 'drift', 'alpha',
+              'target_coverage', 'lit', 'belly', 'seed'):
+        if e.get(k) is not None:
+            preset[k] = e[k]
     h2, w2 = H // 2, W // 2
-    drift = float(preset.get('drift') or 12.0)
-    noise = _fractal_noise(h2 + 40, w2 + 40, seed=7, octaves=5)
-    ox = int((t * drift) % 36)
-    oy = int((t * drift * 0.62) % 36)
-    n = noise[oy:oy + h2, ox:ox + w2]
-    cx, cy, rx, ry = preset.get('window') or (0.5, 0.42, 0.48, 0.32)
-    ys = (np.arange(h2) + 0.5) / h2
-    xs = (np.arange(w2) + 0.5) / w2
-    xx, yy = np.meshgrid(xs, ys)
-    ell = ((xx - cx) / max(float(rx), 1e-3)) ** 2 + ((yy - cy) / max(float(ry), 1e-3)) ** 2
-    edge = np.clip((ell - 0.50) / max(float(preset.get('softness') or 0.8), 0.08), 0.0, 1.0)
-    frame = np.minimum(np.minimum(xx, 1 - xx) / 0.11, np.minimum(yy, 1 - yy) / 0.09)
-    frame = 1.0 - np.clip(frame, 0.0, 1.0)
-    cover = np.clip(edge * 0.78 + frame * 0.88, 0.0, 1.0)
-    cloud = np.clip((n * 0.55 + 0.45) * cover * float(preset.get('density') or 1.0), 0.0, 1.0)
-    alpha = (cloud * 255.0 * float(preset.get('alpha') or 0.9) * al).astype(np.uint8)
-    col = preset.get('color') or (38, 48, 60)
+    drift = float(preset.get('drift') or 5.5)
+    seed = int(e.get('seed') or preset.get('seed') or 11)
+    far = _warp_billow(h2, w2, seed, t * 0.55, base_cells=3.6, octaves=5, drift=drift * 0.65)
+    near = _warp_billow(h2, w2, seed + 19, t * 0.95, base_cells=6.2, octaves=6, drift=drift)
+    density = np.clip(far * 0.55 + near * 0.58, 0.0, 1.0)
+    density = np.power(density, 0.82)
+    window = preset.get('window') or (0.50, 0.36, 0.38, 0.24)
+    cover, ell = _window_cover(h2, w2, window, softness=preset.get('softness') or 0.35)
+    density = density * (0.08 + 0.92 * cover)
+    target = float(preset.get('target_coverage') if preset.get('target_coverage') is not None else 0.65)
+    if 0.05 < target < 0.95:
+        lo, hi = 0.12, 0.62
+        best_thr, best_err = 0.32, 9.0
+        for _ in range(8):
+            mid = 0.5 * (lo + hi)
+            cov = float(np.mean(density > mid))
+            err = abs(cov - target)
+            if err < best_err:
+                best_err, best_thr = err, mid
+            if cov > target:
+                lo = mid
+            else:
+                hi = mid
+        thr = best_thr
+    else:
+        thr = 0.30
+    alpha_n = np.clip((density - thr * 0.55) / max(1.0 - thr * 0.55, 0.15), 0.0, 1.0)
+    alpha_n = np.power(alpha_n, 0.72) * cover
+    alpha_n = np.clip(alpha_n * float(preset.get('density') or 1.15), 0.0, 1.0)
+    lit = preset.get('lit') or (168, 176, 188)
+    belly = preset.get('belly') or preset.get('color') or (32, 38, 50)
+    rgb = _shade_puffs(density, lit, belly)
     layer = np.zeros((h2, w2, 4), np.uint8)
-    layer[:, :, 0] = col[0]
-    layer[:, :, 1] = col[1]
-    layer[:, :, 2] = col[2]
-    layer[:, :, 3] = alpha
+    layer[:, :, :3] = np.clip(rgb, 0, 255).astype(np.uint8)
+    layer[:, :, 3] = np.clip(alpha_n * 255.0 * float(preset.get('alpha') or 0.96) * al, 0, 255).astype(np.uint8)
     ov = Image.fromarray(layer, 'RGBA').resize((W, H), Image.BILINEAR)
-    ov = ov.filter(ImageFilter.GaussianBlur(radius=3.2))
+    ov = ov.filter(ImageFilter.GaussianBlur(radius=1.6))
     fr.alpha_composite(ov)
-
 
 
 DRAW = {

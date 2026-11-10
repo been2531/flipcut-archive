@@ -1,10 +1,14 @@
 """Full-frame copy metric: SSIM + colour-histogram distance + overlay sheet.
 
 Sheet layout (one row per timestamp): ref | copy | 50/50 blend | abs-diff.
-Pass bar (documented, iterate until met):
-  SSIM (luminance, win=7)  >=  SSIM_PASS
-  histogram correlation    >=  HIST_PASS
-A module passes Stage A only when every paired timestamp meets both.
+Pass bar (all required; a bright diff is a fail):
+  SSIM (luminance, win=7)  >=  0.80
+  MAE                      <=  0.08
+  coastline edge-IoU       >=  0.70
+  caption bbox IoU         >=  0.80
+  cloud coverage (if ref fog >= 20%) within +/- 5 pp
+A module passes Stage A only when every paired timestamp meets every gate.
+Do not call pass if clouds are flat noise/streaks rather than puffy cumulus.
 """
 from __future__ import annotations
 import math
@@ -15,9 +19,13 @@ from skimage.metrics import structural_similarity as ssim
 
 from .core import W, H, WHITE, text_sprite, paste
 
-SSIM_PASS = 0.50
-MAE_PASS = 0.16
+SSIM_PASS = 0.80
+MAE_PASS = 0.08
 HIST_PASS = 0.45  # informational; cloud noise moves histograms
+EDGE_IOU_PASS = 0.70
+CAPTION_IOU_PASS = 0.80
+COVERAGE_TOL = 0.05
+CLOUD_REF_MIN = 0.20  # only enforce coverage when the ref is actually cloudy
 
 
 def _to_rgb(im, size=(W, H)):
@@ -60,6 +68,24 @@ def compare(copy_im, ref_im):
     }
 
 
+def gate(met):
+    """Every numeric gate must hold. Missing extras default to pass (N/A)."""
+    if float(met.get('ssim') or 0) < SSIM_PASS:
+        return False
+    if float(met.get('mae') or 1) > MAE_PASS:
+        return False
+    if float(met.get('edge_iou') if met.get('edge_iou') is not None else 1) < EDGE_IOU_PASS:
+        return False
+    if float(met.get('caption_iou') if met.get('caption_iou') is not None else 1) < CAPTION_IOU_PASS:
+        return False
+    fog_r = met.get('fog_frac_ref')
+    fog_c = met.get('fog_frac_copy')
+    if fog_r is not None and fog_c is not None and float(fog_r) >= CLOUD_REF_MIN:
+        if abs(float(fog_c) - float(fog_r)) > COVERAGE_TOL:
+            return False
+    return True
+
+
 def blend_and_diff(copy_im, ref_im):
     c = np.asarray(_to_rgb(copy_im), np.float32)
     r = np.asarray(_to_rgb(ref_im), np.float32)
@@ -86,8 +112,59 @@ def overlay_sheet(pairs, dest, title='copy overlay'):
             tag = f'{cap}' if r_i else cap
             paste(sheet, text_sprite(tag, 16, WHITE, stroke=3), x + tw / 2, y + th + 14, 1, 1)
         flag = 'PASS' if met.get('pass') else 'FAIL'
-        line = f"{lab}  SSIM {met['ssim']:.3f}  hist {met['hist']:.3f}  MAE {met['mae']:.3f}  {flag}"
+        extra = ''
+        if met.get('edge_iou') is not None:
+            extra += f"  edgeIoU {met['edge_iou']:.2f}"
+        if met.get('caption_iou') is not None:
+            extra += f"  capIoU {met['caption_iou']:.2f}"
+        if met.get('fog_frac_ref') is not None:
+            extra += (f"  fog {100*float(met['fog_frac_ref']):.0f}%/"
+                      f"{100*float(met.get('fog_frac_copy') or 0):.0f}%")
+        if met.get('cloud_ssim') is not None:
+            extra += f"  cloudSSIM {met['cloud_ssim']:.3f}"
+        line = (f"{lab}  SSIM {met['ssim']:.3f}  hist {met['hist']:.3f}  "
+                f"MAE {met['mae']:.3f}{extra}  {flag}")
         paste(sheet, text_sprite(line, 18, WHITE, stroke=3),
+              sheet.width / 2, top + r_i * (th + 56) + th + 36, 1, 1)
+    dest = Path(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    out = sheet.convert('RGB')
+    out.save(dest, quality=92)
+    return dest
+
+
+def cloud_crop_sheet(pairs, dest, title='cloud crop'):
+    """pairs: list of (label, ref_crop, copy_crop, metrics). Same 4-col layout."""
+    if not pairs:
+        return None
+    tw, th = 270, 200
+    # keep crop aspect
+    sample = pairs[0][1]
+    if sample is not None:
+        rw, rh = sample.size
+        th = max(120, int(tw * rh / max(rw, 1)))
+    pad, top = 14, 78
+    rows = max(1, len(pairs))
+    sheet = Image.new('RGBA', (pad + 4 * (tw + pad), top + rows * (th + 56) + 16), (12, 14, 18, 255))
+    paste(sheet, text_sprite(title, 28, WHITE, stroke=4), sheet.width / 2, 28, 1, 1)
+    caps = ['ref cloud crop', 'copy cloud crop', '50/50 blend', 'abs diff ×2.2']
+    for r_i, (lab, ref, copy, met) in enumerate(pairs):
+        blend, diff = blend_and_diff(copy, ref)
+        imgs = [_to_rgb(ref, ref.size), _to_rgb(copy, copy.size), blend, diff]
+        for c_i, (im, cap) in enumerate(zip(imgs, caps)):
+            x = pad + c_i * (tw + pad)
+            y = top + r_i * (th + 56)
+            sheet.paste(im.resize((tw, th), Image.BILINEAR).convert('RGBA'), (x, y))
+            paste(sheet, text_sprite(cap, 15, WHITE, stroke=3), x + tw / 2, y + th + 14, 1, 1)
+        fog_r = met.get('fog_frac_ref')
+        fog_c = met.get('fog_frac_copy')
+        cs = met.get('cloud_ssim')
+        line = lab
+        if cs is not None:
+            line += f"  cloudSSIM {cs:.3f}"
+        if fog_r is not None:
+            line += f"  coverage {100*float(fog_r):.1f}% → {100*float(fog_c or 0):.1f}%"
+        paste(sheet, text_sprite(line, 17, WHITE, stroke=3),
               sheet.width / 2, top + r_i * (th + 56) + th + 36, 1, 1)
     dest = Path(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)

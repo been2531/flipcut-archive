@@ -53,14 +53,21 @@ def _draw_stack(fr, cam, elements, t):
     labmod.flush(fr)
 
 
-def render_still(keys, holds, elements, t, merc=None):
-    """Single-frame draw (used by copy overlays — no ffmpeg)."""
+def render_still(keys, holds, elements, t, merc=None, cam=None):
+    """Single-frame draw (used by copy overlays — no ffmpeg).
+
+    Pass an explicit Cam (or (lon,lat,hd[,rot])) to skip HOLD_DRIFT so a
+    registered pose lands exactly on the ref geography.
+    """
     from modules.core import collect_reacts
     if merc is None:
         merc = build_mercator()
     reacts = collect_reacts(elements)
-    lon, lat, hd, rot = pose_at(t, keys, holds, reacts)
-    cam = Cam(lon, lat, hd, rot)
+    if cam is None:
+        lon, lat, hd, rot = pose_at(t, keys, holds, reacts)
+        cam = Cam(lon, lat, hd, rot)
+    elif not isinstance(cam, Cam):
+        cam = Cam(*cam)
     rgb = crop_basemap(merc, cam)
     fr = rgb.convert('RGBA')
     _draw_stack(fr, cam, elements, t)

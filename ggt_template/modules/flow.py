@@ -143,6 +143,7 @@ def draw(fr, view, e, t):
     d = ImageDraw.Draw(fr, 'RGBA')
     order = sorted(range(len(routes)), key=lambda i: vols[i])
     ship_track = None
+    ship_tracks = []
     for i in order:
         r = routes[i]
         lls = _route_ll(r)
@@ -169,15 +170,19 @@ def draw(fr, view, e, t):
             col = (46, 196, 72) if cape else (232, 140, 42)
             rgba = col + (int(230 * al),)
             from .network import _dashed
-            _dashed(d, Q, rgba, max(4, int(w * 0.28)), t * 40, on=11, off=13)
+            dw = 7 if cape else 6
+            _dashed(d, Q, rgba, dw, t * 40, on=10, off=12)
         else:
             col = AMBER_HOT if hot else AMBER
             rgba = col + (int(225 * al),)
             thick_line(d, Q, rgba, w, outline=True)
             _chevrons(d, Q, WHITE + (int(200 * al),), max(3, w // 3), t, i)
         ids = {ch.get('id') for ch in (r.get('chokepoints') or [])}
-        if highlight in ids or (ship_track is None and vol >= vmax):
-            ship_track = (Q if u >= 0.99 else Q, u, t, e['a'])
+        packed = (Q if u >= 0.99 else Q, u, t, e['a'], r.get('ship_frac'))
+        if is_copy():
+            ship_tracks.append(packed)
+        elif highlight in ids or (ship_track is None and vol >= vmax):
+            ship_track = packed
 
     # one figure: the highlighted chokepoint (word/number caps via labels.flush)
     seen = set()
@@ -219,14 +224,20 @@ def draw(fr, view, e, t):
     # after nodes so the number cannot paint under the disc
     _maybe_caliper(fr, view, e, t, highlight)
 
-    if ship_track:
-        Q, u, now, t0 = ship_track
+    tracks = ship_tracks if ship_tracks else ([ship_track] if ship_track else [])
+    for ship_track in tracks:
+        if not ship_track:
+            continue
+        Q, u, now, t0 = ship_track[:4]
+        pin = ship_track[4] if len(ship_track) > 4 else None
         if len(Q) >= 2:
             # ride the drawn head, then keep cruising along the full path
-            frac = u if u < 0.995 else ((now - t0) * 0.07) % 1.0
-            x, y, dx, dy = point_along(Q if u < 0.995 else Q, frac if u < 0.995 else ((now - t0) * 0.07) % 1.0)
-            # when fully drawn, Q is the partial (==full) path; cruise on it
-            if u >= 0.995:
+            if pin is not None:
+                frac = float(pin)
+            else:
+                frac = u if u < 0.995 else ((now - t0) * 0.07) % 1.0
+            x, y, dx, dy = point_along(Q, frac)
+            if pin is None and u >= 0.995:
                 x, y, dx, dy = point_along(Q, ((now - t0) * 0.07) % 1.0)
             ang = math.degrees(math.atan2(dy, dx))
             yaw = 0 if abs(ang) < 30 or abs(abs(ang) - 180) < 30 else (45 if abs(abs(ang) - 45) < 40 or abs(abs(ang) - 135) < 40 else 90)
@@ -236,7 +247,7 @@ def draw(fr, view, e, t):
             spr = cache.get((yaw, hbin))
             if spr is None:
                 from .style import is_copy
-                h_ship = 48 if is_copy() else 86
+                h_ship = 42 if is_copy() else 86
                 spr = load_library_prop('cargo_ship', height=h_ship, yaw=yaw, with_shadow=True)
                 if spr is not None:
                     spr = spr.rotate(hbin, expand=True, resample=__import__('PIL').Image.BILINEAR)

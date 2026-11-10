@@ -1,0 +1,511 @@
+{
+  "flow": {
+    "4.0": {
+      "fog_frac": 0.7071894290123457,
+      "window": [
+        0.42,
+        0.43999999999999995,
+        0.32,
+        0.16
+      ],
+      "window_score": 0.9262984919013328,
+      "caption": {
+        "x0": 317,
+        "y0": 1349,
+        "x1": 761,
+        "y1": 1386,
+        "cx": 539,
+        "cy": 1367,
+        "w": 444,
+        "h": 38
+      },
+      "crop": [
+        0,
+        1424,
+        1080,
+        1764
+      ],
+      "land_frac": 0.11772907021604938,
+      "cam": [
+        80.0,
+        38.0,
+        315.0
+      ],
+      "land_iou": 0.6377,
+      "edge_iou": 0.1947,
+      "evals": 0,
+      "locked": true,
+      "clouds": true,
+      "t": "4.0",
+      "module": "flow",
+      "texture": "/workspace/ggt_factory/QA/cloud_plates/flow_t4.0.png",
+      "ref": "ggt_brazil_cape_t25.jpg"
+    },
+    "6.8": {
+      "fog_frac": 0.5821108217592592,
+      "window": [
+        0.48,
+        0.26,
+        0.44,
+        0.22
+      ],
+      "window_score": 0.9275343237074638,
+      "caption": {
+        "x0": 389,
+        "y0": 1349,
+        "x1": 690,
+        "y1": 1385,
+        "cx": 539,
+        "cy": 1367,
+        "w": 301,
+        "h": 37
+      },
+      "crop": [
+        0,
+        1392,
+        1080,
+        1732
+      ],
+      "land_frac": 0.21717930169753086,
+      "cam": [
+        -100.0,
+        52.5,
+        72.0
+      ],
+      "land_iou": 0.4108,
+      "edge_iou": 0.1508,
+      "evals": 0,
+      "locked": true,
+      "clouds": true,
+      "t": "6.8",
+      "module": "flow",
+      "texture": "/workspace/ggt_factory/QA/cloud_plates/flow_t6.8.png",
+      "ref": "ggt_brazil_cape_t30.jpg"
+    }
+  },
+  "network": {
+    "4.0": {
+      "fog_frac": 0.12285108024691357,
+      "window": [
+        0.58,
+        0.26,
+        0.52,
+        0.16
+      ],
+      "window_score": 0.657947390491814,
+      "caption": {
+        "x0": 276,
+        "y0": 1347,
+        "x1": 802,
+        "y1": 1395,
+        "cx": 539,
+        "cy": 1371,
+        "w": 526,
+        "h": 49
+      },
+      "crop": [
+        0,
+        1264,
+        1080,
+        1604
+      ],
+      "land_frac": 0.06720968364197531,
+      "cam": [
+        -42.0,
+        8.0,
+        340.0
+      ],
+      "land_iou": 0.0937,
+      "edge_iou": 0.1189,
+      "evals": 0,
+      "locked": true,
+      "clouds": false,
+      "t": "4.0",
+      "module": "network",
+      "ref": "ggt_6yqQ_corridor_t5.jpg"
+    },
+    "6.8": {
+      "fog_frac": 0.23890721450617283,
+      "window": [
+        0.58,
+        0.26,
+        0.52,
+        0.16
+      ],
+      "window_score": 0.6704261735686966,
+      "caption": {
+        "x0": 372,
+        "y0": 1349,
+        "x1": 706,
+        "y1": 1385,
+        "cx": 539,
+        "cy": 1367,
+        "w": 334,
+        "h": 37
+      },
+      "crop": [
+        0,
+        0,
+        1080,
+        340
+      ],
+      "land_frac": 0.024654706790123458,
+      "cam": [
+        10.0,
+        -58.0,
+        280.0
+      ],
+      "land_iou": 0.0197,
+      "edge_iou": 0.0756,
+      "evals": 0,
+      "locked": true,
+      "clouds": false,
+      "t": "6.8",
+      "module": "network",
+      "ref": "ggt_6yqQ_corridor_t12.jpg"
+    }
+  },
+  "heatmap": {
+    "4.0": {
+      "fog_frac": 7.089120370370371e-05,
+      "window": [
+        0.5,
+        0.42,
+        0.55,
+        0.4
+      ],
+      "window_score": 0.0,
+      "caption": {
+        "x0": 179,
+        "y0": 1146,
+        "x1": 836,
+        "y1": 1226,
+        "cx": 507,
+        "cy": 1186,
+        "w": 657,
+        "h": 81
+      },
+      "crop": null,
+      "land_frac": 0.01292824074074074,
+      "cam": [
+        136.2,
+        36.2,
+        24.0
+      ],
+      "land_iou": 0.0248,
+      "edge_iou": 0.0581,
+      "evals": 0,
+      "locked": true,
+      "clouds": false,
+      "t": "4.0",
+      "module": "heatmap",
+      "ref": "f_0025.jpg"
+    },
+    "6.8": {
+      "fog_frac": 0.021794945987654323,
+      "window": [
+        0.5,
+        0.42,
+        0.55,
+        0.4
+      ],
+      "window_score": 0.0,
+      "caption": null,
+      "crop": null,
+      "land_frac": 0.13989101080246913,
+      "cam": [
+        129.863,
+        32.773,
+        7.0
+      ],
+      "land_iou": 0.104,
+      "edge_iou": 0.0376,
+      "evals": 0,
+      "locked": true,
+      "clouds": false,
+      "t": "6.8",
+      "module": "heatmap",
+      "ref": "f_0055.jpg"
+    }
+  },
+  "timeline": {
+    "4.0": {
+      "fog_frac": 0.10323061342592593,
+      "window": [
+        0.5,
+        0.42,
+        0.55,
+        0.4
+      ],
+      "window_score": 0.0,
+      "caption": {
+        "x0": 463,
+        "y0": 1265,
+        "x1": 613,
+        "y1": 1312,
+        "cx": 538,
+        "cy": 1288,
+        "w": 150,
+        "h": 48
+      },
+      "crop": null,
+      "land_frac": 0.10741560570987654,
+      "cam": [
+        70.0,
+        55.0,
+        95.0
+      ],
+      "land_iou": 0.1742,
+      "edge_iou": 0.07,
+      "evals": 0,
+      "locked": true,
+      "clouds": false,
+      "t": "4.0",
+      "module": "timeline",
+      "ref": "ref3_year_t5.5.jpg"
+    },
+    "6.8": {
+      "fog_frac": 0.0013363233024691358,
+      "window": [
+        0.5,
+        0.42,
+        0.55,
+        0.4
+      ],
+      "window_score": 0.0,
+      "caption": {
+        "x0": 171,
+        "y0": 1224,
+        "x1": 789,
+        "y1": 1361,
+        "cx": 480,
+        "cy": 1292,
+        "w": 618,
+        "h": 138
+      },
+      "crop": null,
+      "land_frac": 0.4584220679012346,
+      "cam": [
+        66.0,
+        36.0,
+        70.0
+      ],
+      "land_iou": 0.392,
+      "edge_iou": 0.0266,
+      "evals": 0,
+      "locked": true,
+      "clouds": false,
+      "t": "6.8",
+      "module": "timeline",
+      "ref": "ref3_year_t8.jpg"
+    }
+  },
+  "boundary": {
+    "4.0": {
+      "fog_frac": 0.0027256944444444446,
+      "window": [
+        0.5,
+        0.42,
+        0.55,
+        0.4
+      ],
+      "window_score": 0.0,
+      "caption": {
+        "x0": 192,
+        "y0": 1248,
+        "x1": 1079,
+        "y1": 1384,
+        "cx": 635,
+        "cy": 1316,
+        "w": 887,
+        "h": 137
+      },
+      "crop": null,
+      "land_frac": 0.4095987654320988,
+      "cam": [
+        128.0,
+        44.0,
+        32.0
+      ],
+      "land_iou": 0.4726,
+      "edge_iou": 0.0351,
+      "evals": 0,
+      "locked": true,
+      "clouds": false,
+      "t": "4.0",
+      "module": "boundary",
+      "ref": "f_0169.jpg"
+    },
+    "6.8": {
+      "fog_frac": 0.0027256944444444446,
+      "window": [
+        0.5,
+        0.42,
+        0.55,
+        0.4
+      ],
+      "window_score": 0.0,
+      "caption": {
+        "x0": 192,
+        "y0": 1248,
+        "x1": 1079,
+        "y1": 1384,
+        "cx": 635,
+        "cy": 1316,
+        "w": 887,
+        "h": 137
+      },
+      "crop": null,
+      "land_frac": 0.4095987654320988,
+      "cam": [
+        128.0,
+        44.0,
+        32.0
+      ],
+      "land_iou": 0.4726,
+      "edge_iou": 0.0351,
+      "evals": 0,
+      "locked": true,
+      "clouds": false,
+      "t": "6.8",
+      "module": "boundary",
+      "ref": "f_0169.jpg"
+    }
+  },
+  "label": {
+    "4.0": {
+      "fog_frac": 0.021794945987654323,
+      "window": [
+        0.5,
+        0.42,
+        0.55,
+        0.4
+      ],
+      "window_score": 0.0,
+      "caption": null,
+      "crop": null,
+      "land_frac": 0.13989101080246913,
+      "cam": [
+        129.863,
+        32.773,
+        6.5
+      ],
+      "land_iou": 0.1039,
+      "edge_iou": 0.0385,
+      "evals": 0,
+      "locked": true,
+      "clouds": false,
+      "t": "4.0",
+      "module": "label",
+      "ref": "f_0055.jpg"
+    },
+    "6.8": {
+      "fog_frac": 0.37421537422839507,
+      "window": [
+        0.42,
+        0.26,
+        0.26,
+        0.16
+      ],
+      "window_score": 0.7006935832795856,
+      "caption": {
+        "x0": 411,
+        "y0": 1248,
+        "x1": 663,
+        "y1": 1312,
+        "cx": 537,
+        "cy": 1280,
+        "w": 252,
+        "h": 65
+      },
+      "crop": [
+        0,
+        1328,
+        1080,
+        1668
+      ],
+      "land_frac": 0.02320891203703704,
+      "cam": [
+        136.5,
+        36.5,
+        26.0
+      ],
+      "land_iou": 0.0351,
+      "edge_iou": 0.1515,
+      "evals": 0,
+      "locked": true,
+      "clouds": false,
+      "t": "6.8",
+      "module": "label",
+      "ref": "f_0121.jpg"
+    }
+  },
+  "camera": {
+    "4.0": {
+      "fog_frac": 0.30574025848765435,
+      "window": [
+        0.42,
+        0.26,
+        0.44,
+        0.38
+      ],
+      "window_score": 0.7926903654604098,
+      "caption": {
+        "x0": 0,
+        "y0": 1352,
+        "x1": 676,
+        "y1": 1428,
+        "cx": 338,
+        "cy": 1390,
+        "w": 676,
+        "h": 77
+      },
+      "crop": [
+        0,
+        1536,
+        1080,
+        1876
+      ],
+      "land_frac": 0.010543981481481482,
+      "cam": [
+        137.6,
+        37.4,
+        22.0
+      ],
+      "land_iou": 0.0102,
+      "edge_iou": 0.0995,
+      "evals": 0,
+      "locked": true,
+      "clouds": false,
+      "t": "4.0",
+      "module": "camera",
+      "ref": "ref4_dive_t1.0.jpg"
+    },
+    "9.2": {
+      "fog_frac": 0.02765239197530864,
+      "window": [
+        0.5,
+        0.42,
+        0.55,
+        0.4
+      ],
+      "window_score": 0.0,
+      "caption": null,
+      "crop": null,
+      "land_frac": 0.14360677083333334,
+      "cam": [
+        128.713,
+        32.273,
+        5.4
+      ],
+      "land_iou": 0.048,
+      "edge_iou": 0.0229,
+      "evals": 0,
+      "locked": true,
+      "clouds": false,
+      "t": "9.2",
+      "module": "camera",
+      "ref": "ref4_dive_t8.50.jpg"
+    }
+  }
+}
