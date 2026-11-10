@@ -1,10 +1,10 @@
 {
-  "elapsed_s": 145.9,
+  "elapsed_s": 174.3,
   "n_block": 0,
   "blocking": [],
   "findings": [],
   "max_pan": 0.351574187672537,
   "max_zoom": 0.39658995490056803,
   "name": "red-sea-europe-asia-cables",
-  "note": "standard check_clip + CABLE_SEA after by-eye fixes; 2026-11-11 Asia/Seoul"
+  "note": "standard check_clip + CABLE_SEA after caption rewrite + Jeddah callout; 2026-11-11 Asia/Seoul"
 }

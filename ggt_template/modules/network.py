@@ -527,9 +527,18 @@ def draw(fr, view, e, t):
         if show and t >= label_at or cut_label:
             lab = cut_label if cut_label else name
             pri = 500 if cut_label else int(400 - abs(x - W / 2) / 8 - abs(y - H / 2) / 8)
-            candidates.append((pri, lab, x, yb + rr + 30, RED if cut_label else WHITE, yb))
-    for pri, lab, x, y, col, ay in candidates:
-        labels.propose(lab, x, y, col=col, size=36, stroke=6, kind='node',
+            if cut_label:
+                cut_fs = int(e.get('cut_label_size') or 36)
+                cut_col = tuple(e.get('cut_label_col') or RED)
+                y_lab = yb + rr + max(30, int(cut_fs * 0.55))
+                candidates.append((pri, lab, x, y_lab, cut_col, yb, cut_fs, int(e.get('cut_label_stroke') or 6)))
+            else:
+                candidates.append((pri, lab, x, yb + rr + 30, WHITE, yb, 36, 6))
+    for item in candidates:
+        pri, lab, x, y, col, ay = item[:6]
+        size = item[6] if len(item) > 6 else 36
+        stroke = item[7] if len(item) > 7 else 6
+        labels.propose(lab, x, y, col=col, size=size, stroke=stroke, kind='node',
                        priority=pri, ax=x, ay=ay)
 
     # Traveller on live links. Default remains the library plane so approved

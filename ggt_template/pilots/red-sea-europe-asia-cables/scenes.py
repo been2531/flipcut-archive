@@ -72,14 +72,17 @@ _LINK_VIAS = {
 # Ref4 / approved label caption: y ≈ 1288 (67% H), size 72–88 px.
 CAP_Y = 1288
 CAP_FS = 80
+# Two-line captions: max ~18 chars/line, ref4 white fs=80 at y=1288.
+# Wording from script.md / sources.json. "A 6,000 km detour" is not used:
+# that figure is not in the narration or sources (our sea-path extra is ~8,700 km).
 CAPTIONS = [
-    (0.30, 7.10, 'It swims to Asia'),
-    (7.10, 14.30, 'Ninety percent rides it'),
-    (14.30, 20.50, 'Fiber hugs the coast'),
-    (20.50, 26.70, 'Then through Suez'),
-    (26.70, 33.10, 'Those cables failed'),
-    (33.10, 39.10, 'The longer detour'),
-    (39.10, 44.95, 'One narrow sea floor'),
+    (0.30, 7.10, 'Europe to Asia'),
+    (7.10, 14.30, '90% of\nEurope–Asia'),
+    (14.30, 20.50, 'Through the\nRed Sea'),
+    (20.50, 26.70, 'Via the\nSuez Canal'),
+    (26.70, 33.10, 'Cables cut\nnear Jeddah'),
+    (33.10, 39.10, 'Detour around\nAfrica'),
+    (39.10, 44.95, 'One narrow sea'),
 ]
 
 
@@ -188,6 +191,9 @@ def build_plan():
     net['orthogonal'] = True
     net['sea_only'] = True
     net['traveler'] = 'pulse'
+    net['cut_label_size'] = 60
+    net['cut_label_col'] = WHITE
+    net['cut_label_stroke'] = 8
 
     # Captions: approved label / ref4 spec (white, fs 80, y = 1288). Wording
     # from script.md narration; windows cover every contact-sheet still.

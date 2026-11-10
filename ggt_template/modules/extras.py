@@ -458,11 +458,16 @@ def KineticTrail(text, a, b, anchor=None, fs=40, col=None, host=None,
 def draw_kinetic(fr, view, e, t):
     if t < e['a'] or t > e['b']:
         return
-    words = [w for w in str(e.get('text') or '').split() if w]
-    if not (3 <= len(words) <= 8):
-        # still draw; QC will flag if out of band
-        pass
-    text = ' '.join(words)
+    raw = str(e.get('text') or '')
+    multiline = '\n' in raw
+    if not multiline:
+        words = [w for w in raw.split() if w]
+        if not (3 <= len(words) <= 8):
+            # still draw; QC will flag if out of band
+            pass
+        text = ' '.join(words)
+    else:
+        text = '\n'.join(ln.strip() for ln in raw.split('\n'))
     u = ease(min(1.0, max(0.0, (t - e['a']) / 0.55)))
     n = max(1, int(len(text) * u))
     shown = text[:n]
@@ -471,13 +476,7 @@ def draw_kinetic(fr, view, e, t):
     fs = max(14, int(e.get('fs') or 40))
     _st = e.get('stroke')
     stroke = 6 if _st is None else int(_st)
-    spr = text_sprite(shown, size=fs, col=e.get('col') or GOLD, stroke=stroke,
-                      font_path=e.get('font_path'), weight=e.get('weight'),
-                      shadow=e.get('shadow'))
     op = float(e.get('opacity') or 1.0)
-    if op < 0.999:
-        spr = spr.copy()
-        spr.putalpha(spr.getchannel('A').point(lambda v, o=op: int(v * o)))
     ax, ay = e.get('anchor') or (W / 2, H * 0.58)
     if e.get('lon') is not None and e.get('lat') is not None:
         px, py = view(e['lon'], e['lat'])
@@ -487,6 +486,34 @@ def draw_kinetic(fr, view, e, t):
     from .style import is_copy
     if not is_copy():
         ay = min(ay, 1288)
+    if multiline and not (e.get('fit_box') and is_copy()):
+        lines = [ln for ln in shown.split('\n')]
+        sprites = []
+        for line in lines:
+            if line == '':
+                continue
+            spr = text_sprite(line, size=fs, col=e.get('col') or GOLD, stroke=stroke,
+                              font_path=e.get('font_path'), weight=e.get('weight'),
+                              shadow=e.get('shadow'))
+            if op < 0.999:
+                spr = spr.copy()
+                spr.putalpha(spr.getchannel('A').point(lambda v, o=op: int(v * o)))
+            sprites.append(spr)
+        if not sprites:
+            return
+        gap = max(4, int(round(fs * 0.10)))
+        total_h = sum(s.height for s in sprites) + gap * (len(sprites) - 1)
+        y = ay - total_h / 2.0
+        for spr in sprites:
+            paste(fr, spr, ax, y + spr.height / 2.0, 1.0, 1.0)
+            y += spr.height + gap
+        return
+    spr = text_sprite(shown.replace('\n', ' '), size=fs, col=e.get('col') or GOLD, stroke=stroke,
+                      font_path=e.get('font_path'), weight=e.get('weight'),
+                      shadow=e.get('shadow'))
+    if op < 0.999:
+        spr = spr.copy()
+        spr.putalpha(spr.getchannel('A').point(lambda v, o=op: int(v * o)))
     fit = e.get('fit_box')
     if fit and is_copy():
         arr = np.asarray(spr)

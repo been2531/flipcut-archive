@@ -6,7 +6,7 @@
   "builder": "pilots/red-sea-europe-asia-cables/scenes.py",
   "basemap": "satellite",
   "basemap_reason": "Hidden Networks is modern infrastructure, not history/exploration (parchment reserved for those).",
-  "note": "scenes.py calls Network() directly with a Red Sea subset plus an Africa bypass. compile_story always instantiates the full landing-city graph, so it is not used here. Links are sea-only polylines (modules.searoute + public waterway vias: Red Sea, Suez Canal, Mediterranean, Atlantic Africa bypass). TeleGeography is cited for spoken/on-screen claims only (CC BY-NC-SA geometries are not used). Captions use the approved label/ref4 spec (white, fs=80, y=1288). Traveler is a glowing data pulse, not a plane.",
+  "note": "scenes.py calls Network() directly with a Red Sea subset plus an Africa bypass. compile_story always instantiates the full landing-city graph, so it is not used here. Links are sea-only polylines (modules.searoute + public waterway vias: Red Sea, Suez Canal, Mediterranean, Atlantic Africa bypass). TeleGeography is cited for spoken/on-screen claims only (CC BY-NC-SA geometries are not used). Captions use the approved label/ref4 spec (white, fs=80, y=1288) as one or two lines of ~18 chars. Wording is a key phrase from the narration (not a 6,000 km claim; that figure is not in the sources). The Jeddah cut marker uses the approved place-label callout (white, 60 px, dark stroke 8). Traveler is a glowing data pulse, not a plane.",
   "cut": {
     "id": "jeddah",
     "t": 28.5,
@@ -29,14 +29,14 @@
       "role": "hook",
       "t0": 0.0,
       "t1": 6.14,
-      "line": "It swims to Asia",
+      "line": "Europe to Asia",
       "focus": {
         "lon": 40.0,
         "lat": 20.0,
         "hd": 55
       },
       "chrome": [
-        "It swims to Asia 0.30\u20137.10"
+        "Europe to Asia 0.30\u20137.10"
       ]
     },
     {
@@ -44,14 +44,14 @@
       "role": "build",
       "t0": 6.14,
       "t1": 11.36,
-      "line": "Ninety percent rides it",
+      "line": "90% of Europe\u2013Asia",
       "focus": {
         "lon": 48.0,
         "lat": 16.8,
         "hd": 78
       },
       "chrome": [
-        "Ninety percent rides it 7.10\u201314.30"
+        "90% of / Europe\u2013Asia 7.10\u201314.30"
       ]
     },
     {
@@ -59,14 +59,14 @@
       "role": "build",
       "t0": 11.36,
       "t1": 17.48,
-      "line": "Fiber hugs the coast",
+      "line": "Through the Red Sea",
       "focus": {
         "lon": 44.6,
         "lat": 13.6,
         "hd": 40
       },
       "chrome": [
-        "Fiber hugs the coast 14.30\u201320.50"
+        "Through the / Red Sea 14.30\u201320.50"
       ]
     },
     {
@@ -74,14 +74,14 @@
       "role": "build",
       "t0": 17.48,
       "t1": 23.2,
-      "line": "Then through Suez",
+      "line": "Via the Suez Canal",
       "focus": {
         "lon": 32.5,
         "lat": 28.5,
         "hd": 22
       },
       "chrome": [
-        "Then through Suez 20.50\u201326.70"
+        "Via the / Suez Canal 20.50\u201326.70"
       ]
     },
     {
@@ -89,14 +89,14 @@
       "role": "twist",
       "t0": 23.2,
       "t1": 31.03,
-      "line": "Those cables failed",
+      "line": "Cables cut near Jeddah",
       "focus": {
         "lon": 38.6,
         "lat": 18.0,
         "hd": 48
       },
       "chrome": [
-        "Those cables failed 26.70\u201333.10",
+        "Cables cut / near Jeddah 26.70\u201333.10",
         "Stamp+ExplosionGlow on Jeddah at 28.5"
       ]
     },
@@ -105,14 +105,14 @@
       "role": "twist",
       "t0": 31.03,
       "t1": 38.69,
-      "line": "The longer detour",
+      "line": "Detour around Africa",
       "focus": {
         "lon": 26.0,
         "lat": 3.0,
         "hd": 130
       },
       "chrome": [
-        "The longer detour 33.10\u201339.10"
+        "Detour around / Africa 33.10\u201339.10"
       ]
     },
     {
@@ -120,14 +120,14 @@
       "role": "close",
       "t0": 38.69,
       "t1": 45.0,
-      "line": "One narrow sea floor",
+      "line": "One narrow sea",
       "focus": {
         "lon": 40.0,
         "lat": 16.0,
         "hd": 235
       },
       "chrome": [
-        "One narrow sea floor 39.10\u201344.95"
+        "One narrow sea 39.10\u201344.95"
       ],
       "note": "hd 235 >= 1.8 x previous 130."
     }
