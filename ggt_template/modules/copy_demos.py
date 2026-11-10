@@ -281,7 +281,7 @@ def plan_network():
 def plan_heatmap():
     """ref4 f_0025: greyscale hillshaded BM + white coast + smaller labeled blasts;
     then the colour GSI street plate + gapped rings at t6.8."""
-    c4 = _cam_key('heatmap', 4.0, (133.6, 35.8, 24.0), 1.0)
+    c4 = _cam_key('heatmap', 4.0, (130.94, 33.56, 11.3), 1.0)
     c68 = _rec('heatmap', 6.8).get('cam') or [NAG_LON, NAG_LAT, STREET_HD]
     keys, holds = plan_glides([
         (1.0, c4[0], c4[1], c4[2]),
@@ -291,7 +291,8 @@ def plan_heatmap():
     el = []
     extras.ColorGrade('grey_hill', 0, 6.35, host=el)
     rings = boundary.country_rings('Japan')
-    boundary.CoastGlow(rings, 0.25, 6.35, width=16, host=el)
+    boundary.CoastGlow(rings, 0.25, 6.35, width=3, outline_style='thin',
+                       min_pts=40, min_extent=0.50, host=el)
     extras.ExplosionGlow(HIRO_LON, HIRO_LAT, a=0.4, b=6.35, r=78, host=el)
     extras.ExplosionGlow(NAG_LON, NAG_LAT, a=0.55, b=6.35, r=72, host=el)
     _bold_cap('Hiroshima', 0.85, 6.3, fs=42, lon=HIRO_LON, lat=HIRO_LAT, dy=58, host=el)
@@ -303,7 +304,7 @@ def plan_heatmap():
                      'outer_px': 520, 'dx': -90}],
                    a=6.6, b=TOTAL, host=el)
     _bold_cap('9th,', 6.15, TOTAL, y=1360, fs=88, host=el)
-    _bold_cap('but', 0.8, 6.3, y=1340, fs=104, host=el)
+    _bold_cap('but', 0.8, 6.3, y=1580, fs=104, host=el)
     return keys, holds, el
 
 
@@ -365,18 +366,19 @@ def plan_label():
     _bold_cap('9th,', 2.10, 5.15, y=1360, fs=88, host=el)
     extras.ColorGrade('ge_teal', 5.45, TOTAL, host=el)
     jp = boundary.country_rings('Japan')
-    kr = boundary.country_rings('South Korea') + boundary.country_rings('North Korea')
-    cn = boundary.country_rings('China')
-    boundary.FactionTint(jp + kr + cn, 5.55, TOTAL, faction='japan', alpha=0.72, host=el,
-                         border_pins=False, texture=True, outline_width=8,
-                         thick_outline=True, lab_target='japan_label')
+    # f_0121 red mask is Japan only; China/Korea stay satellite with just
+    # small edge slivers (not a full mainland fill).
+    boundary.FactionTint(jp, 5.55, TOTAL, faction='japan', alpha=0.78, host=el,
+                         border_pins=False, texture=True, outline_width=3,
+                         thick_outline=False, lab_target='japan_dive',
+                         outline_style='dashed')
     extras.Medallion('Hirohito', faction='japan', a=5.70, b=TOTAL, shape='circle',
-                     x=W * 0.27, y=H * 0.38, d=0.26 * W, host=el)
+                     x=W * 0.27, y=H * 0.38, d=0.299 * W, host=el)
     extras.Medallion('Harry S. Truman', faction='usa', a=5.70, b=TOTAL,
-                     x=W * 0.76, y=H * 0.34, d=0.22 * W, host=el)
+                     x=W * 0.76, y=H * 0.34, d=0.253 * W, host=el)
     _bold_cap('Japan', 5.75, TOTAL, fs=90, anchor=(W * 0.27, H * 0.50), host=el)
-    extras.CountGrid(5.80, TOTAL, n=50, rows=5, cols=10, cell=46, gap=3,
-                     col=(245, 196, 24), origin=(36, 1100),
+    extras.CountGrid(5.80, TOTAL, n=56, rows=4, cols=14, cell=32, gap=16,
+                     col=(245, 196, 24), origin=(28, 1030),
                      icon=SOLDIER_ICON, host=el)
     extras.CutoutProp(CARRIER_PROP, a=5.80, b=TOTAL,
                       x=W * 0.70, y=H * 0.56, w=520, rot=28, host=el)
@@ -386,7 +388,7 @@ def plan_label():
 
 def plan_camera():
     """Hold Japan (ref4 t=1.0) through t=4, dive to Nagasaki, fade fill, rings+date."""
-    c4 = _cam_key('camera', 4.0, (135.2, 35.2, 44.0), 1.0)
+    c4 = _cam_key('camera', 4.0, (135.2, 35.2, 31.4), 1.0)
     c92 = _rec('camera', 9.2).get('cam') or [NAG_LON, NAG_LAT, STREET_HD]
     keys, holds = plan_glides([
         {'t': 1.0, 'lon': c4[0], 'lat': c4[1], 'hd': c4[2]},
@@ -396,12 +398,13 @@ def plan_camera():
     el = []
     extras.ColorGrade('ge_teal', 0, 6.50, host=el)
     rings = boundary.country_rings('Japan')
-    boundary.FactionTint(rings, 0.40, 6.50, faction='japan', alpha=0.78, host=el,
-                         border_pins=False, texture=True, outline_width=16,
-                         thick_outline=True, lab_target='japan_dive')
+    boundary.FactionTint(rings, 0.40, 6.50, faction='japan', alpha=0.82, host=el,
+                         border_pins=False, texture=True, outline_width=4,
+                         thick_outline=False, lab_target='japan_dive',
+                         outline_style='thin')
     extras.FlagPin(138.25, 36.15, 0.55, 6.40, faction='white', h=96, host=el)
-    _bold_cap('Japan', 0.6, 5.2, fs=72, anchor=(W * 0.52, 900), host=el)
-    _bold_cap('Japan', 0.6, 5.2, y=1310, fs=90, host=el)
+    _bold_cap('Japan', 0.6, 5.2, fs=70, anchor=(W * 0.56, 880), host=el)
+    _bold_cap('Japan', 0.6, 5.2, y=1293, fs=90, host=el)
     extras.TargetRings(NAG_LON, NAG_LAT, a=8.35, b=TOTAL, n=3, outer_px=520,
                        stroke=36, col=extras.RING_ORANGE, style='gapped',
                        dashes=6, gap_frac=0.16, host=el)

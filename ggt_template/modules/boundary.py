@@ -124,7 +124,8 @@ LAB_TARGET = {
 
 
 def fill_rings(fr, view, rings, col, alpha=0.70, outline=4, texture=False,
-               outline_width=None, thick_outline=False, lab_target=None):
+               outline_width=None, thick_outline=False, lab_target=None,
+               outline_style='soft'):
     """Saturated land fill (faction / heatmap region). Clipped to land."""
     if not rings or alpha <= 0:
         return
@@ -177,15 +178,90 @@ def fill_rings(fr, view, rings, col, alpha=0.70, outline=4, texture=False,
                              tgt.get('mean'), tgt.get('std'))
     if outline:
         w = int(outline_width) if outline_width else max(4, int(outline))
-        _glow_outline(fr, view, rings, alpha=1.0, width=w, thick=thick_outline)
+        _glow_outline(fr, view, rings, alpha=1.0, width=w, thick=thick_outline,
+                      style=outline_style)
 
 
-def _glow_outline(fr, view, rings, alpha=1.0, width=4, thick=False):
-    """White coast outline with a soft outer glow (ref4 mute_4.0 / f_0025)."""
+def major_rings(rings, min_pts=12, min_extent=0.15):
+    """Drop tiny island specks that become blobby dots under a coast glow."""
+    out = []
+    for r in rings or []:
+        if len(r) < int(min_pts):
+            continue
+        xs = [float(p[0]) for p in r]
+        ys = [float(p[1]) for p in r]
+        if (max(xs) - min(xs)) * (max(ys) - min(ys)) < float(min_extent):
+            continue
+        out.append(r)
+    return out
+
+
+def _draw_dashed(d, pts, fill, width, dash=18, gap=14):
+    if len(pts) < 2:
+        return
+    closed = list(pts) + [pts[0]]
+    acc = 0.0
+    on = True
+    seg = [closed[0]]
+    for i in range(1, len(closed)):
+        x0, y0 = closed[i - 1]
+        x1, y1 = closed[i]
+        dx, dy = x1 - x0, y1 - y0
+        dist = math.hypot(dx, dy)
+        if dist < 1e-3:
+            continue
+        left = dist
+        ux, uy = dx / dist, dy / dist
+        cx, cy = x0, y0
+        while left > 1e-3:
+            need = (dash if on else gap) - acc
+            step = min(left, need)
+            cx += ux * step
+            cy += uy * step
+            acc += step
+            left -= step
+            if on:
+                seg.append((cx, cy))
+            if acc >= (dash if on else gap) - 1e-6:
+                if on and len(seg) >= 2:
+                    d.line(seg, fill=fill, width=width, joint='curve')
+                on = not on
+                acc = 0.0
+                seg = [(cx, cy)] if on else []
+        if on:
+            seg.append((x1, y1))
+    if on and len(seg) >= 2:
+        d.line(seg, fill=fill, width=width, joint='curve')
+
+
+def _glow_outline(fr, view, rings, alpha=1.0, width=4, thick=False,
+                  style='soft'):
+    """White coast outline.
+
+    style='soft'  — wide layered glow (legacy)
+    style='thin'  — smooth single halo (camera / heatmap)
+    style='dashed'— thin dashed coast (label t6.8 / f_0121)
+    """
     rim = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(rim)
     from .style import is_copy
     inner = (255, 255, 255) if is_copy() else OUTLINE_WHITE
+    style = str(style or 'soft')
+    if style in ('thin', 'dashed'):
+        w = max(2, min(7, int(width)))
+        col = inner + (int(235 * alpha),)
+        for ring in rings:
+            pts = project_ring(view, ring)
+            if len(pts) < 2:
+                continue
+            if style == 'dashed':
+                _draw_dashed(d, pts, col, w)
+            else:
+                d.line(pts + [pts[0]], fill=col, width=w, joint='curve')
+        if is_copy():
+            rim = rim.filter(ImageFilter.GaussianBlur(radius=0.8))
+        fr.alpha_composite(rim)
+        return
     w = max(3, min(28, int(width)))
     if thick:
         w = max(10, min(28, w))
@@ -206,20 +282,24 @@ def _glow_outline(fr, view, rings, alpha=1.0, width=4, thick=False):
 
 def FactionTint(rings, a, b, faction='japan', alpha=0.70, host=None, txt='tint',
                 border_pins=True, texture=False, outline_width=None,
-                thick_outline=False, lab_target=None):
+                thick_outline=False, lab_target=None, outline_style='soft'):
     col = FACTION.get(faction, FACTION['japan'])
     e = dict(kind=KIND, style='tint', rings=[list(r) for r in rings], a=a, b=b,
              faction=faction, col=col, alpha=float(alpha), txt=txt, layer='under',
              border_pins=bool(border_pins), marker_d=50,
              texture=bool(texture), outline_width=outline_width,
-             thick_outline=bool(thick_outline), lab_target=lab_target)
+             thick_outline=bool(thick_outline), lab_target=lab_target,
+             outline_style=str(outline_style or 'soft'))
     return _emit(e, host)
 
 
-def CoastGlow(rings, a, b, width=16, host=None, txt='coast'):
+def CoastGlow(rings, a, b, width=16, host=None, txt='coast',
+              outline_style='thin', min_pts=12, min_extent=0.15):
     """White glowing coastline only — no mute, no fill (heatmap t4.0)."""
-    e = dict(kind=KIND, style='outline', rings=[list(r) for r in rings], a=a, b=b,
-             outline_width=int(width), txt=txt, layer='under')
+    use = major_rings(rings, min_pts=min_pts, min_extent=min_extent)
+    e = dict(kind=KIND, style='outline', rings=[list(r) for r in use], a=a, b=b,
+             outline_width=int(width), outline_style=str(outline_style or 'thin'),
+             txt=txt, layer='under')
     return _emit(e, host)
 
 
@@ -494,14 +574,16 @@ def draw(fr, view, e, t):
                      dim=e.get('dim', 0.48), alpha=al, outline=4)
     elif style == 'outline':
         _glow_outline(fr, view, rings, alpha=al,
-                      width=int(e.get('outline_width') or 16), thick=True)
+                      width=int(e.get('outline_width') or 4), thick=False,
+                      style=e.get('outline_style') or 'thin')
     else:
         fill_rings(fr, view, rings, e.get('col') or FACTION['japan'],
                    alpha=float(e.get('alpha') or 0.70) * al, outline=4,
                    texture=bool(e.get('texture')),
                    outline_width=e.get('outline_width'),
                    thick_outline=bool(e.get('thick_outline')),
-                   lab_target=e.get('lab_target'))
+                   lab_target=e.get('lab_target'),
+                   outline_style=e.get('outline_style') or 'soft')
         if e.get('border_pins', True):
             from .core import paste as _paste
             md = int(e.get('marker_d') or 50)
