@@ -226,9 +226,10 @@ def plan_flow():
 
 
 def plan_network():
-    """6yqQ corridor: Atlantic yellow line + red pins/X + '?' ; then south toward Antarctica."""
+    """6yqQ corridor: Mexico–Levant yellow line + red pins/X + '?'; then Pacific to Antarctica."""
+    # Locked by eye against ggt_6yqQ_corridor_t5 / t12 (mercator + BM+bathy, PD).
     c4 = _cam_key('network', 4.0, (-42.0, 8.0, 340.0), 1.0)
-    c68 = _rec('network', 6.8).get('cam') or [10.0, -58.0, 280.0]
+    c68 = _cam_key('network', 6.8, (180.0, -30.0, 200.0), 6.8)
     keys, holds = plan_glides([
         (1.0, c4[0], c4[1], c4[2]),
         (4.3, c4[0], c4[1], c4[2]),
@@ -236,12 +237,21 @@ def plan_network():
     ], TOTAL)
     el = []
     extras.ColorGrade('ge_teal', 0, TOTAL, host=el)
-    netmod.Corridor('miami', 'alexandria', 0.15, TOTAL, distance_at=None, show_names=False, host=el)
-    extras.KineticTrail('?', a=0.5, b=5.35, anchor=(W * 0.48, H * 0.40),
-                        fs=120, col=(255, 220, 40), font_path=MONTSERRAT_BOLD,
-                        stroke=5, host=el)
-    _caption('without touching land?', 0.5, 5.35, y=1280, fs=52, host=el)
-    _caption('and Antarctica', 5.5, TOTAL, y=1280, fs=52, host=el)
+    # t5: Pacific coast of Mexico (Acapulco) to the eastern Mediterranean.
+    netmod.Corridor('acapulco', 'levant', 0.15, 5.35, distance_at=None, show_names=False,
+                    a_ll=(-99.88, 16.86), b_ll=(35.0, 32.8), host=el, line_w=10)
+    extras.KineticTrail('?', a=0.5, b=5.35, anchor=(W * 0.48, H * 0.32),
+                        fs=200, col=(255, 224, 17), font_path=MONTSERRAT_BOLD,
+                        stroke=4, host=el)
+    _caption('without touching land?', 0.5, 5.35, y=1380, fs=52, host=el,
+             weight=500)
+    # t12: Arctic/Bering approach down the Pacific to the Antarctic coast.
+    netmod.Corridor('arctic_pacific', 'antarctica_pacific', 5.50, TOTAL,
+                    distance_at=5.55, show_names=False,
+                    a_ll=(172.0, 62.0), b_ll=(-166.0, -75.0),
+                    end_pin='target', distance_units='mi_km',
+                    distance_text='10,931 mi (17,593 km)', host=el, line_w=8)
+    _caption('and Antarctica', 5.5, TOTAL, y=1280, fs=52, host=el, weight=500)
     return keys, holds, el
 
 
@@ -268,41 +278,72 @@ def plan_heatmap():
 
 
 def plan_timeline():
-    """ref3 year-counter: USSR fill + large white 1979 at top."""
+    """ref3 year-counter: 1979 USSR fill, then Afghanistan zoom. No emblem copy."""
     c4 = _cam_key('timeline', 4.0, (70.0, 55.0, 95.0), 1.0)
-    c68 = _rec('timeline', 6.8).get('cam') or [66.0, 36.0, 70.0]
+    c68 = _cam_key('timeline', 6.8, (65.565, 29.774, 12.05), 6.8)
     keys, holds = plan_glides([
         (1.0, c4[0], c4[1], c4[2]),
         (4.4, c4[0], c4[1], c4[2]),
         (6.8, c68[0], c68[1], c68[2]),
     ], TOTAL)
     el = []
-    extras.ColorGrade('ge_teal', 0, TOTAL, host=el)
-    rings = boundary.country_rings('Russia')
-    boundary.FactionTint(rings, 0.35, TOTAL, faction='japan', alpha=0.78, host=el,
-                         border_pins=False)
-    tlmod.Timeline([{'t': 0.6, 'year': '1979'}], a=0.6, b=TOTAL, host=el)
-    _caption('and', 0.8, 5.4, y=1288, fs=60, host=el)
-    _caption('Washington', 5.5, TOTAL, y=1288, fs=60, host=el)
+    extras.ColorGrade('ref3_vivid', 0, TOTAL, host=el)
+    ussr = boundary.country_rings('USSR')
+    afg = boundary.country_rings('Afghanistan')
+    # Wide shot: full USSR wash. Close shot keeps USSR in the north + Afghanistan.
+    boundary.FactionTint(ussr, 0.35, TOTAL, faction='japan', alpha=0.62, host=el,
+                         border_pins=False, blend='alpha', outline=3,
+                         col=(230, 30, 28))
+    boundary.FactionTint(afg, 5.55, TOTAL, faction='japan', alpha=0.70, host=el,
+                         border_pins=False, blend='alpha', outline=4,
+                         col=(200, 16, 16))
+    tlmod.Timeline([{'t': 0.6, 'year': '1979', 'cy': 240}], a=0.6, b=TOTAL,
+                   chrome='year_flare', fs=110, host=el)
+    extras.KineticTrail('Soviet Union', a=5.55, b=TOTAL, anchor=(W * 0.38, H * 0.28),
+                        fs=72, col=(255, 240, 230), font_path=MONTSERRAT_BOLD,
+                        stroke=2, host=el)
+    # Photo-plate blasts (Kenney CC0) at major 1979 invasion cities — no Esri tiles.
+    for lon, lat, dt in (
+        (69.18, 34.53, 0.00),   # Kabul
+        (65.74, 31.63, 0.08),   # Kandahar
+        (62.20, 34.35, 0.12),   # Herat
+        (70.45, 34.43, 0.16),   # Jalalabad
+        (67.00, 36.73, 0.20),   # Mazar-i-Sharif
+        (68.42, 33.55, 0.24),   # Ghazni
+    ):
+        extras.ExplosionGlow(lon, lat, a=5.55 + dt, b=TOTAL, r=90, host=el)
+    _caption('and', 0.8, 5.4, y=1288, fs=60, host=el, weight=700)
+    _caption('Washington', 5.5, TOTAL, y=1360, fs=72, host=el, weight=700)
     return keys, holds, el
 
 
 def plan_boundary():
-    """ref4 f_0169: Manchuria crimson fill + rising-sun pins."""
-    c4 = _cam_key('boundary', 4.0, (128.0, 44.0, 32.0), 1.0)
+    """ref4 f_0169: Manchuria+Korea crimson fill, Japan green, rising-sun pins."""
+    c4 = _cam_key('boundary', 4.0, (127.0, 46.226, 29.74), 1.0)
     keys, holds = plan_glides([
         (1.0, c4[0], c4[1], c4[2]),
         (9.6, c4[0], c4[1], c4[2]),
     ], TOTAL)
     el = []
-    extras.ColorGrade('ge_teal', 0, TOTAL, host=el)
-    manch = boundary.country_rings('Manchuria')
+    # Mild chartreuse over BM+NE bathy (PD). Never Esri tiles.
+    extras.ColorGrade('ref4_chartreuse', 0, TOTAL, host=el,
+                      land_mix=0.32, sea_mix=0.18, brightness=1.10)
+    manch = boundary.country_rings('ManchuriaKorea')
     jp = boundary.country_rings('Japan')
-    boundary.MuteOutside(manch + jp, 0.3, TOTAL, host=el)
-    boundary.FactionTint(manch, 0.4, TOTAL, faction='japan', alpha=0.78, host=el,
-                         border_pins=True)
-    _caption('Manchuria', 0.8, TOTAL, y=980, fs=56, host=el)
-    _caption('invaded', 1.2, TOTAL, y=1260, fs=56, host=el)
+    # No heavy mute — the ref keeps a graded satellite around the subject.
+    boundary.FactionTint(manch, 0.35, TOTAL, faction='japan', alpha=0.60, host=el,
+                         border_pins=True, blend='alpha', outline=4,
+                         col=(230, 28, 24))
+    boundary.FactionTint(jp, 0.40, TOTAL, faction='japan_green', alpha=0.45, host=el,
+                         border_pins=False, blend='alpha', outline=4)
+    tlmod.Timeline([{'t': 0.7, 'year': '1945-08-09', 'cy': 360, 'chrome': 'white_title'}],
+                   a=0.7, b=TOTAL, chrome='white_title', fs=78, host=el)
+    _caption('Manchuria', 0.8, TOTAL, y=980, fs=64, host=el, weight=700)
+    _caption('invaded', 1.2, TOTAL, y=1260, fs=64, host=el, weight=700)
+    extras.Medallion('Hirohito', faction='japan', a=1.0, b=TOTAL,
+                     x=W * 0.78, y=H * 0.78, d=0.22 * W, host=el)
+    extras.KineticTrail('Japan', a=1.1, b=TOTAL, anchor=(W * 0.78, H * 0.90),
+                        fs=56, col=WHITE, font_path=MONTSERRAT_BOLD, stroke=5, host=el)
     return keys, holds, el
 
 
@@ -360,6 +401,21 @@ def plan_camera():
     return keys, holds, el
 
 
+def plan_story():
+    """ref4 composed story: Nagasaki date+rings (build) then Manchuria invasion (twist)."""
+    from .story import compile_story
+    plan = compile_story('story_ref4_manchuria.json')
+    keys, holds, el = plan['cam_keys'], set(plan['holds']), plan['elements']
+    # Hold the Nagasaki pose through the measured t=4.0 still, then glide to Manchuria.
+    nag = (129.863, 32.773, 6.5)
+    keys = [k for k in keys if not (1.7 < k[0] < 5.0)]
+    keys.append((4.85, nag[0], nag[1], nag[2]))
+    keys.sort(key=lambda k: k[0])
+    holds.add(1.8)
+    holds.add(4.85)
+    return keys, holds, el
+
+
 PLANS = {
     'flow': plan_flow,
     'network': plan_network,
@@ -368,4 +424,5 @@ PLANS = {
     'boundary': plan_boundary,
     'label': plan_label,
     'camera': plan_camera,
+    'story': plan_story,
 }

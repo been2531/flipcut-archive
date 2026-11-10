@@ -326,6 +326,7 @@ VS_PAIRS = {
     'boundary': [(4.0, 'f_0169.jpg'), (6.8, 'f_0169.jpg')],
     'label':    [(4.0, 'f_0055.jpg'), (6.8, 'f_0121.jpg')],
     'camera':   [(4.0, 'ref4_dive_t1.0.jpg'), (9.2, 'ref4_dive_t8.50.jpg')],
+    'story':    [(4.0, 'f_0055.jpg'), (6.8, 'f_0169.jpg')],
 }
 
 REF_FULL = {

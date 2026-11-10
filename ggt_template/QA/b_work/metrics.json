@@ -1,0 +1,98 @@
+{
+  "network_4.0": {
+    "ssim": 0.5059,
+    "mae": 0.2316,
+    "hist": 0.4423,
+    "gate": false,
+    "cam": [
+      -42.0,
+      8.0,
+      340.0
+    ],
+    "ref": "ggt_6yqQ_corridor_t5.jpg"
+  },
+  "network_6.8": {
+    "ssim": 0.5825,
+    "mae": 0.194,
+    "hist": 0.3861,
+    "gate": false,
+    "cam": [
+      180.0,
+      -30.0,
+      200.0
+    ],
+    "ref": "ggt_6yqQ_corridor_t12.jpg"
+  },
+  "timeline_4.0": {
+    "ssim": 0.4737,
+    "mae": 0.2375,
+    "hist": 0.1651,
+    "gate": false,
+    "cam": [
+      70.0,
+      55.0,
+      95.0
+    ],
+    "ref": "ref3_year_t5.5.jpg"
+  },
+  "timeline_6.8": {
+    "ssim": 0.4271,
+    "mae": 0.2101,
+    "hist": 0.2027,
+    "gate": false,
+    "cam": [
+      65.565,
+      29.774,
+      12.05
+    ],
+    "ref": "ref3_year_t8.jpg"
+  },
+  "boundary_4.0": {
+    "ssim": 0.5523,
+    "mae": 0.2057,
+    "hist": 0.2355,
+    "gate": false,
+    "cam": [
+      127.0,
+      46.226,
+      29.74
+    ],
+    "ref": "f_0169.jpg"
+  },
+  "boundary_6.8": {
+    "ssim": 0.5524,
+    "mae": 0.2057,
+    "hist": 0.2355,
+    "gate": false,
+    "cam": [
+      127.0,
+      46.226,
+      29.74
+    ],
+    "ref": "f_0169.jpg"
+  },
+  "story_4.0": {
+    "ssim": 0.148,
+    "mae": 0.2398,
+    "hist": 0.3652,
+    "gate": false,
+    "cam": [
+      129.863,
+      32.773,
+      6.5
+    ],
+    "ref": "f_0055.jpg"
+  },
+  "story_6.8": {
+    "ssim": 0.5197,
+    "mae": 0.2263,
+    "hist": 0.2103,
+    "gate": false,
+    "cam": [
+      127.0,
+      46.226,
+      29.74
+    ],
+    "ref": "f_0169.jpg"
+  }
+}

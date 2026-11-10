@@ -869,7 +869,8 @@
       "clouds": false,
       "t": "4.0",
       "module": "network",
-      "ref": "ggt_6yqQ_corridor_t5.jpg"
+      "ref": "ggt_6yqQ_corridor_t5.jpg",
+      "note": "By-eye lock vs ggt_6yqQ_corridor_t5 (BM mercator). Residual: Med sits lower than the ref (projection is not a perfect match for the GGT world view)."
     },
     "6.8": {
       "fog_frac": 0.23890721450617283,
@@ -933,9 +934,9 @@
         231.1
       ],
       "cam": [
-        10.0,
-        -58.0,
-        280.0
+        180.0,
+        -30.0,
+        200.0
       ],
       "land_iou": 0.0197,
       "edge_iou": 0.0756,
@@ -944,7 +945,8 @@
       "clouds": false,
       "t": "6.8",
       "module": "network",
-      "ref": "ggt_6yqQ_corridor_t12.jpg"
+      "ref": "ggt_6yqQ_corridor_t12.jpg",
+      "note": "By-eye lock vs ggt_6yqQ_corridor_t12 (Pacific-centred mercator with dateline wrap). Ref is a tilted 3D plane with a blue grid at the top; mercator is the legal stand-in."
     }
   },
   "heatmap": {
@@ -1204,9 +1206,9 @@
         221.4
       ],
       "cam": [
-        66.0,
-        36.0,
-        70.0
+        65.565,
+        29.774,
+        12.05
       ],
       "land_iou": 0.392,
       "edge_iou": 0.0266,
@@ -1276,9 +1278,9 @@
         240.9
       ],
       "cam": [
-        128.0,
-        44.0,
-        32.0
+        127.0,
+        46.226,
+        29.74
       ],
       "land_iou": 0.4726,
       "edge_iou": 0.0351,
@@ -1346,9 +1348,9 @@
         240.9
       ],
       "cam": [
-        128.0,
-        44.0,
-        32.0
+        127.0,
+        46.226,
+        29.74
       ],
       "land_iou": 0.4726,
       "edge_iou": 0.0351,

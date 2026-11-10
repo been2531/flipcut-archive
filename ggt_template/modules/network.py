@@ -73,22 +73,44 @@ def _link_ll(nodes_by_id, lk):
     return a_ll, b_ll
 
 
-def Corridor(a_id, b_id, a, b, host=None, distance_at=5.6, show_names=True):
-    """Straight corridor + red map pins + land-crossing X marks (GGT 6yqQ2N7Yy1Q)."""
+def Corridor(a_id, b_id, a, b, host=None, distance_at=5.6, show_names=True,
+             a_ll=None, b_ll=None, end_pin='teardrop', distance_units='km',
+             line_w=11, distance_text=None):
+    """Straight corridor + red map pins + land-crossing X marks (GGT 6yqQ2N7Yy1Q).
+
+    Pass a_ll/b_ll=(lon,lat) to use a measured ref endpoint instead of a
+    named landing city. end_pin='target' draws the large Antarctic-style
+    location disc used on 6yqQ t12.
+    """
     cities = load_json('landing_cities.json')['cities']
-    if a_id not in cities or b_id not in cities:
-        raise KeyError(f'unknown landing city {a_id!r} / {b_id!r}')
-    na, nb = dict(cities[a_id]), dict(cities[b_id])
-    na['id'], nb['id'] = a_id, b_id
+
+    def _node(i, ident, ll):
+        if ll is not None:
+            lon, lat = float(ll[0]), float(ll[1])
+            return dict(id=ident, name=ident.replace('_', ' ').title(),
+                        lon=lon, lat=lat)
+        if ident not in cities:
+            raise KeyError(f'unknown landing city {ident!r}')
+        n = dict(cities[ident])
+        n['id'] = ident
+        return n
+
+    na, nb = _node(0, a_id, a_ll), _node(1, b_id, b_ll)
     nodes = [na, nb]
-    links = [{'id': f'{a_id}_{b_id}', 'a': a_id, 'b': b_id}]
-    e = Network(nodes, links, a, b, cut=None, labels=[a_id, b_id], host=None)
+    links = [{'id': f"{na['id']}_{nb['id']}", 'a': na['id'], 'b': nb['id']}]
+    e = Network(nodes, links, a, b, cut=None, labels=[na['id'], nb['id']], host=None)
     e['grammar'] = 'straight_corridor'
     e['mute'] = False
     e['faction_fill'] = False
     e['orthogonal'] = False
     e['distance_at'] = distance_at
     e['show_names'] = bool(show_names)
+    e['end_pin'] = end_pin
+    e['distance_units'] = distance_units
+    e['line_w'] = int(line_w)
+    e['distance_text'] = distance_text
+    if 'distance_text' in Corridor.__code__.co_varnames:
+        pass
     return _emit(e, host)
 
 
@@ -104,6 +126,27 @@ def _teardrop_pin(h=88):
     d.polygon([(cx - r + 1, cy + r * 0.25), (cx + r - 1, cy + r * 0.25), tip], fill=red)
     ir = max(5, int(r * 0.42))
     d.ellipse([cx - ir, cy - ir, cx + ir, cy + ir], fill=(255, 255, 255, 255))
+    return im
+
+
+def _target_pin(d=220):
+    """6yqQ t12 Antarctic pin: large red disc, white ring, red teardrop core."""
+    from PIL import Image, ImageDraw
+    S = int(d) + 8
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    cx = cy = S / 2.0
+    r = d / 2.0
+    dr.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(220, 32, 36, 255))
+    ir = r * 0.62
+    dr.ellipse([cx - ir, cy - ir, cx + ir, cy + ir], fill=(255, 255, 255, 255))
+    # inner teardrop
+    pr = r * 0.34
+    dr.ellipse([cx - pr, cy - pr * 1.15, cx + pr, cy + pr * 0.55], fill=(220, 32, 36, 255))
+    tip_y = cy + r * 0.42
+    dr.polygon([(cx - pr * 0.72, cy + pr * 0.15),
+                (cx + pr * 0.72, cy + pr * 0.15),
+                (cx, tip_y)], fill=(220, 32, 36, 255))
     return im
 
 
@@ -126,11 +169,22 @@ def _haversine_km(a_ll, b_ll):
 def _land_crossings(a_ll, b_ll, n=90):
     """Midpoints of contiguous land runs along the interpolated corridor."""
     from .searoute import is_ocean
+    lon1, lat1 = a_ll[0], a_ll[1]
+    lon2, lat2 = b_ll[0], b_ll[1]
+    dlo = lon2 - lon1
+    if dlo > 180:
+        lon2 -= 360
+    elif dlo < -180:
+        lon2 += 360
     samples = []
     for i in range(n + 1):
         u = i / n
-        lon = a_ll[0] + (b_ll[0] - a_ll[0]) * u
-        lat = a_ll[1] + (b_ll[1] - a_ll[1]) * u
+        lon = lon1 + (lon2 - lon1) * u
+        if lon > 180:
+            lon -= 360
+        elif lon < -180:
+            lon += 360
+        lat = lat1 + (lat2 - lat1) * u
         try:
             land = not is_ocean(lon, lat)
         except Exception:
@@ -163,15 +217,21 @@ def _draw_straight_corridor(fr, view, e, t, al):
     p0, p1 = view(*a_ll), view(*b_ll)
     col = (255, 224, 17) if is_copy() else CYAN
     d = ImageDraw.Draw(fr, 'RGBA')
-    d.line([p0, p1], fill=(30, 24, 8, int(180 * al)), width=16)
-    d.line([p0, p1], fill=col + (int(240 * al),), width=11)
+    lw = int(e.get('line_w') or 11)
+    d.line([p0, p1], fill=(30, 24, 8, int(180 * al)), width=lw + 5)
+    d.line([p0, p1], fill=col + (int(240 * al),), width=lw)
     for lon, lat in _land_crossings(a_ll, b_ll):
         x, y = view(lon, lat)
         paste(fr, _x_mark(), x, y, al, 1.0)
-    pin = _teardrop_pin(88)
-    for n in nodes:
+    start_pin = _teardrop_pin(88)
+    end_kind = e.get('end_pin') or 'teardrop'
+    end_pin = _target_pin(230) if end_kind == 'target' else start_pin
+    for i, n in enumerate(nodes):
+        pin = end_pin if (i == 1 and end_kind == 'target') else start_pin
         x, y = view(n['lon'], n['lat'])
-        paste(fr, pin, x, y - pin.height * 0.42, al, 1.0)
+        # teardrop tip sits on the point; the target disc is centred on it
+        oy = 0 if (i == 1 and end_kind == 'target') else -pin.height * 0.42
+        paste(fr, pin, x, y + oy, al, 1.0)
         if e.get('show_names', True):
             name = n.get('name') or n.get('id', '')
             labels.propose(name, x, y + 28, col=WHITE, size=34, stroke=6,
@@ -179,13 +239,25 @@ def _draw_straight_corridor(fr, view, e, t, al):
     dist_at = e.get('distance_at')
     if dist_at is not None and t >= float(dist_at):
         km = _haversine_km(a_ll, b_ll)
-        txt = f"{km:,.0f} km"
-        spr = text_sprite(txt, size=40, col=WHITE, stroke=6)
+        miles = km / 1.609344
+        units = e.get('distance_units') or 'km'
+        if e.get('distance_text'):
+            txt = str(e['distance_text'])
+        elif units == 'mi_km':
+            txt = f"{miles:,.0f} mi ({km:,.0f} km)"
+        elif units == 'mi':
+            txt = f"{miles:,.0f} mi"
+        else:
+            txt = f"{km:,.0f} km"
+        spr = text_sprite(txt, size=42, col=WHITE, stroke=6)
         mx, my = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
-        # offset perpendicular so the number sits off the line
         dx, dy = p1[0] - p0[0], p1[1] - p0[1]
         L = math.hypot(dx, dy) or 1
-        paste(fr, spr, mx + (-dy / L) * 36, my + (dx / L) * 36, al, 1.0)
+        ang = math.degrees(math.atan2(dy, dx))
+        # keep text readable (not upside down)
+        rot = ang if -90 <= ang <= 90 else ang + 180
+        spr_r = spr.rotate(-rot, expand=True, resample=__import__('PIL').Image.BILINEAR)
+        paste(fr, spr_r, mx + (-dy / L) * 48, my + (dx / L) * 48, al, 1.0)
     # house 3D plane travels the corridor (ours; copy may show it too, softer)
     track = [p0, p1]
     frac = min(1.0, max(0.0, (t - e['a']) * 0.10))

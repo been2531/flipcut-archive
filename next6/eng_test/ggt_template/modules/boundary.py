@@ -15,7 +15,7 @@ KIND_FRONT = 'factory_front'
 _NILE_RINGS = None
 
 # Sampled from ref4 f_0169 fill #A30002 and f_0121 medallion fills.
-FILL_CRIMSON = (163, 0, 2)       # #A30002 Manchuria fill
+FILL_CRIMSON = (210, 24, 24)      # brighter crimson so terrain still reads
 PIN_RED = (200, 30, 30)
 OUTLINE_WHITE = (242, 238, 234)  # #F2EEEA political outline
 FACTION = {
@@ -26,6 +26,8 @@ FACTION = {
     'usa': (9, 109, 185),        # #096DB9 Truman octagon
     'blue': (9, 109, 185),
     'amber': (226, 123, 43),     # #E27B2B fire-orange
+    'japan_green': (36, 140, 48),
+    'green': (42, 110, 48),
 }
 
 
@@ -81,13 +83,17 @@ def mute_outside(fr, view, subject_rings, desat=0.90, dim=0.48, alpha=1.0, outli
         _glow_outline(fr, view, subject_rings, alpha=alpha, width=max(4, int(outline)))
 
 
-def fill_rings(fr, view, rings, col, alpha=0.70, outline=4):
-    """Saturated land fill (faction / heatmap region). Clipped to land."""
+def fill_rings(fr, view, rings, col, alpha=0.70, outline=4, blend='alpha'):
+    """Saturated land fill (faction / heatmap region). Clipped to land.
+
+    blend='multiply' keeps satellite terrain visible through the wash
+    (ref4 f_0169 / ref3 1979 USSR).
+    """
     if not rings or alpha <= 0:
         return
     ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)
-    rgba = (int(col[0]), int(col[1]), int(col[2]), int(255 * min(0.85, max(0.15, alpha))))
+    rgba = (int(col[0]), int(col[1]), int(col[2]), int(255 * min(0.92, max(0.15, alpha))))
     for ring in rings:
         pts = project_ring(view, ring)
         if len(pts) >= 3:
@@ -100,7 +106,18 @@ def fill_rings(fr, view, rings, col, alpha=0.70, outline=4):
         ov = Image.fromarray(arr, 'RGBA')
     except Exception:
         pass
-    fr.alpha_composite(ov)
+    if str(blend) == 'multiply':
+        base = np.asarray(fr).astype(np.float32)
+        over = np.asarray(ov).astype(np.float32)
+        a = (over[:, :, 3:4] / 255.0) * float(alpha)
+        rgb = base[:, :, :3] * (1.0 - a + a * (over[:, :, :3] / 255.0))
+        base[:, :, :3] = rgb
+        if base.shape[2] == 4:
+            fr.paste(Image.fromarray(np.clip(base, 0, 255).astype(np.uint8), 'RGBA'))
+        else:
+            fr.paste(Image.fromarray(np.clip(base[:, :, :3], 0, 255).astype(np.uint8), 'RGB'))
+    else:
+        fr.alpha_composite(ov)
     if outline:
         _glow_outline(fr, view, rings, alpha=1.0, width=max(4, int(outline)))
 
@@ -109,25 +126,31 @@ def _glow_outline(fr, view, rings, alpha=1.0, width=4):
     """White coast outline with a soft outer glow (ref4 mute_4.0 / f_0025)."""
     rim = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(rim)
-    w = max(3, min(6, int(width)))
     from .style import is_copy
     inner = (255, 255, 255) if is_copy() else OUTLINE_WHITE
+    w = max(3, min(22, int(width)))
+    if is_copy():
+        w = max(w, 14)
     for ring in rings:
         pts = project_ring(view, ring)
         if len(pts) < 2:
             continue
         closed = pts + [pts[0]]
-        d.line(closed, fill=inner + (int(80 * alpha),), width=w + 8, joint='curve')
-        d.line(closed, fill=inner + (int(240 * alpha),), width=w, joint='curve')
+        d.line(closed, fill=inner + (int(70 * alpha),), width=w + 16, joint='curve')
+        d.line(closed, fill=inner + (int(160 * alpha),), width=w + 8, joint='curve')
+        d.line(closed, fill=inner + (int(240 * alpha),), width=max(5, w // 2), joint='curve')
+    if is_copy():
+        rim = rim.filter(ImageFilter.GaussianBlur(radius=1.6))
     fr.alpha_composite(rim)
 
 
 def FactionTint(rings, a, b, faction='japan', alpha=0.70, host=None, txt='tint',
-                border_pins=True):
-    col = FACTION.get(faction, FACTION['japan'])
+                border_pins=True, blend='alpha', col=None, outline=4):
+    col = col or FACTION.get(faction, FACTION['japan'])
     e = dict(kind=KIND, style='tint', rings=[list(r) for r in rings], a=a, b=b,
              faction=faction, col=col, alpha=float(alpha), txt=txt, layer='under',
-             border_pins=bool(border_pins), marker_d=50)
+             border_pins=bool(border_pins), marker_d=50, blend=str(blend),
+             outline=int(outline))
     return _emit(e, host)
 
 
@@ -173,12 +196,111 @@ def corridor_poly(pts, half_w_deg=0.55):
     return left + list(reversed(right))
 
 
-def country_rings(name='Egypt'):
-    """Real Natural Earth admin-0 exterior rings (no kite hulls)."""
-    doc = load_json('ne_rings.json')
-    rings = doc['countries'][name]['admin0']
-    out = [[(float(x), float(y)) for x, y in ring] for ring in rings if len(ring) >= 3]
+
+_USSR_ADMINS = (
+    'Russia', 'Ukraine', 'Belarus', 'Lithuania', 'Latvia', 'Estonia',
+    'Moldova', 'Georgia', 'Armenia', 'Azerbaijan', 'Kazakhstan',
+    'Uzbekistan', 'Turkmenistan', 'Kyrgyzstan', 'Tajikistan',
+)
+
+
+def _ne_geom(admin):
+    """Single NE 10m admin-0 geometry, exact ADMIN match (public domain)."""
+    import shapefile
+    from shapely.geometry import shape
+    r = shapefile.Reader(_NE_SHP)
+    fields = [f[0] for f in r.fields[1:]]
+    target = admin.strip().lower()
+    for rec, shp in zip(r.iterRecords(), r.iterShapes()):
+        d = dict(zip(fields, rec))
+        if str(d.get('ADMIN') or '').strip().lower() == target:
+            return shape(shp.__geo_interface__)
+    raise KeyError(f'NE admin-0 {admin!r} not found')
+
+
+_NE_CACHE = {}
+_NE_SHP = '/tmp/ne/ne_10m_admin_0_countries.shp'
+
+
+def _rings_from_geom(geom, simplify=0.03):
+    try:
+        geom = geom.simplify(simplify, preserve_topology=True)
+    except Exception:
+        pass
+    out = []
+    geoms = getattr(geom, 'geoms', None) or [geom]
+    for g in geoms:
+        try:
+            ext = list(g.exterior.coords)
+        except Exception:
+            continue
+        if len(ext) >= 3:
+            out.append([(float(x), float(y)) for x, y in ext])
     return out
+
+
+def _load_ne_admin0(name):
+    """Load a named admin-0 country from the Natural Earth 10m shapefile."""
+    if name in _NE_CACHE:
+        return _NE_CACHE[name]
+    import shapefile
+    from shapely.geometry import shape
+    r = shapefile.Reader(_NE_SHP)
+    fields = [f[0] for f in r.fields[1:]]
+    target = name.strip().lower()
+    found = None
+    for rec, shp in zip(r.iterRecords(), r.iterShapes()):
+        d = dict(zip(fields, rec))
+        aliases = {str(d.get(k) or '').strip().lower()
+                   for k in ('ADMIN', 'NAME', 'NAME_EN', 'NAME_LONG', 'GEOUNIT')}
+        if target in aliases:
+            found = shape(shp.__geo_interface__)
+            break
+    if found is None:
+        raise KeyError(f'country_rings: {name!r} not in ne_rings.json or {_NE_SHP}')
+    rings = _rings_from_geom(found)
+    if not rings:
+        raise KeyError(f'country_rings: {name!r} produced no rings')
+    _NE_CACHE[name] = rings
+    return rings
+
+
+def country_rings(name='Egypt'):
+    """Real Natural Earth admin-0 exterior rings (no kite hulls).
+
+    Egypt is vendored in data/ne_rings.json. Other names (Japan, Russia, …)
+    are loaded on demand from the public-domain NE 10m shapefile.
+    """
+    doc = load_json('ne_rings.json')
+    if name in doc.get('countries', {}):
+        rings = doc['countries'][name]['admin0']
+        return [[(float(x), float(y)) for x, y in ring] for ring in rings if len(ring) >= 3]
+    if name == 'Manchuria':
+        # Ref4 f_0169 fills northeast China, not all of China.
+        from shapely.geometry import box
+        china = _ne_geom('China')
+        geom = china.intersection(box(115.0, 38.0, 138.0, 55.5))
+        rings = _rings_from_geom(geom, simplify=0.04)
+        _NE_CACHE[name] = rings
+        return rings
+    if name in ('ManchuriaKorea', 'ManchukuoKorea'):
+        # f_0169 crimson region is Manchuria plus the Korean peninsula.
+        from shapely.geometry import box
+        from shapely.ops import unary_union
+        china = _ne_geom('China')
+        manch = china.intersection(box(115.0, 38.0, 138.0, 55.5))
+        geom = unary_union([manch, _ne_geom('North Korea'), _ne_geom('South Korea')])
+        rings = _rings_from_geom(geom, simplify=0.03)
+        _NE_CACHE[name] = rings
+        return rings
+    if name in ('USSR', 'Soviet Union', 'SovietUnion'):
+        # 1979 Soviet Union = NE 10m union of the 15 republics (public domain).
+        from shapely.ops import unary_union
+        geoms = [_ne_geom(n) for n in _USSR_ADMINS]
+        rings = _rings_from_geom(unary_union(geoms), simplify=0.04)
+        _NE_CACHE[name] = rings
+        return rings
+    return _load_ne_admin0(name)
 
 
 def nile_subject_rings():
@@ -331,7 +453,9 @@ def draw(fr, view, e, t):
                      dim=e.get('dim', 0.48), alpha=al, outline=4)
     else:
         fill_rings(fr, view, rings, e.get('col') or FACTION['japan'],
-                   alpha=float(e.get('alpha') or 0.70) * al, outline=4)
+                   alpha=float(e.get('alpha') or 0.70) * al,
+                   outline=int(e.get('outline') or 4),
+                   blend=e.get('blend') or 'alpha')
         if e.get('border_pins', True):
             from .core import paste as _paste
             md = int(e.get('marker_d') or 50)

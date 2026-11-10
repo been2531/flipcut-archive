@@ -145,14 +145,18 @@ class Cam:
         self.Xc, self.Yc = wx(lon), wy(lat)
 
     def __call__(self, lon, lat):
-        x = (wx(lon)-self.Xc)/self.k + W/2
-        y = (wy(lat)-self.Yc)/self.k + H/2
+        # Shortest mercator-X to the camera, so Pacific-centred views wrap the dateline.
+        dx = wx(lon) - self.Xc
+        mw = float(MERC_W)
+        dx = (dx + mw / 2.0) % mw - mw / 2.0
+        x = dx / self.k + W / 2
+        y = (wy(lat) - self.Yc) / self.k + H / 2
         if abs(self.rot) > 1e-4:
             cx, cy = W/2, H/2
             a = math.radians(self.rot)
-            dx, dy = x-cx, y-cy
-            x = cx + dx*math.cos(a) - dy*math.sin(a)
-            y = cy + dx*math.sin(a) + dy*math.cos(a)
+            ddx, ddy = x-cx, y-cy
+            x = cx + ddx*math.cos(a) - ddy*math.sin(a)
+            y = cy + ddx*math.sin(a) + ddy*math.cos(a)
         return x, y
 
 def interpolate_cam(keys, t, holds=None):
@@ -377,8 +381,16 @@ def collect_reacts(elements):
         out.extend(e.get('cam_reacts') or [])
     return out
 
-def text_sprite(text, size=48, col=WHITE, stroke=7, sc=INK):
-    f = font(size)
+def text_sprite(text, size=48, col=WHITE, stroke=7, sc=INK, font_path=None, weight=None):
+    f = ImageFont.truetype(font_path, size) if font_path else font(size)
+    if weight is not None:
+        for axes in ([int(weight)], [100, int(weight)], [14, int(weight)],
+                     [14, 100, int(weight)]):
+            try:
+                f.set_variation_by_axes(axes)
+                break
+            except Exception:
+                continue
     dummy = Image.new('RGBA', (8,8))
     d = ImageDraw.Draw(dummy)
     x0,y0,x1,y1 = d.textbbox((0,0), text, font=f, stroke_width=stroke)
@@ -461,7 +473,16 @@ def crop_basemap(merc, cam):
 
     When the camera is banked we sample a larger rectangle, rotate, then
     center-crop so the 1080×1920 frame never shows fillcolor corners.
+    Street-scale cameras (hd below ~0.2°) use OSM+Sentinel-2 instead of
+    the low-res world mercator.
     """
+    try:
+        from modules.street_stack import maybe_street_crop
+        street = maybe_street_crop(cam)
+        if street is not None:
+            return street
+    except Exception:
+        pass
     k, Xc, Yc = cam.k, cam.Xc, cam.Yc
     rot = float(getattr(cam, 'rot', 0) or 0)
     theta = math.radians(abs(rot)) if abs(rot) > 0.05 else 0.0
@@ -474,17 +495,31 @@ def crop_basemap(merc, cam):
     ocean = (8, 28, 48)
     canvas = Image.new('RGB', (Wp, Hp), ocean)
     mw, mh = merc.size
-    ix0, iy0, ix1, iy1 = int(math.floor(x0)), int(math.floor(y0)), int(math.ceil(x1)), int(math.ceil(y1))
-    sx0, sy0 = max(0, ix0), max(0, iy0)
-    sx1, sy1 = min(mw, ix1), min(mh, iy1)
-    if sx1 - sx0 < 2 or sy1 - sy0 < 2:
+    iy0, iy1 = int(math.floor(y0)), int(math.ceil(y1))
+    sy0, sy1 = max(0, iy0), min(mh, iy1)
+    if sy1 - sy0 < 2:
         return canvas.crop((0, 0, W, H)) if (Wp, Hp) != (W, H) else canvas
-    piece = merc.crop((sx0, sy0, sx1, sy1))
-    dx0 = (sx0 - x0) / k; dy0 = (sy0 - y0) / k
-    dx1 = (sx1 - x0) / k; dy1 = (sy1 - y0) / k
-    tw, th = max(1, int(dx1 - dx0)), max(1, int(dy1 - dy0))
-    piece = piece.resize((tw, th), Image.BILINEAR)
-    canvas.paste(piece, (int(dx0), int(dy0)))
+    # Horizontal wrap: the mercator is periodic in X (Pacific-centred cameras).
+    t0 = int(math.floor(x0 / mw))
+    t1 = int(math.floor((x1 - 1e-9) / mw))
+    pasted = False
+    for tile in range(t0, t1 + 1):
+        origin = tile * mw
+        sx0 = int(math.floor(max(0.0, x0 - origin)))
+        sx1 = int(math.ceil(min(float(mw), x1 - origin)))
+        if sx1 - sx0 < 2:
+            continue
+        piece = merc.crop((sx0, sy0, sx1, sy1))
+        dx0 = (origin + sx0 - x0) / k
+        dy0 = (sy0 - y0) / k
+        dx1 = (origin + sx1 - x0) / k
+        dy1 = (sy1 - y0) / k
+        tw, th = max(1, int(round(dx1 - dx0))), max(1, int(round(dy1 - dy0)))
+        piece = piece.resize((tw, th), Image.BILINEAR)
+        canvas.paste(piece, (int(round(dx0)), int(round(dy0))))
+        pasted = True
+    if not pasted:
+        return canvas.crop((0, 0, W, H)) if (Wp, Hp) != (W, H) else canvas
     if abs(rot) > 0.05:
         canvas = canvas.rotate(-rot, resample=Image.BILINEAR, expand=False, fillcolor=ocean)
         left = max(0, (Wp - W) // 2)
@@ -503,7 +538,7 @@ def unproject(cam, x, y):
         y = cy + dx * math.sin(a) + dy * math.cos(a)
     X = cam.Xc + (x - W / 2.0) * cam.k
     Y = cam.Yc + (y - H / 2.0) * cam.k
-    lon = X / float(MERC_W) * 360.0 - 180.0
+    lon = (X / float(MERC_W) * 360.0 - 180.0 + 180.0) % 360.0 - 180.0
     return lon, lat_of(Y)
 
 

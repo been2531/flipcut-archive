@@ -215,7 +215,8 @@ def crop_land_mask(cam, scale: float = 0.5, res: str = '50m', simplify_deg: floa
         YY = cy + dx * np.sin(a) + dy * np.cos(a)
     X = cam.Xc + (XX - W / 2.0) * cam.k
     Y = cam.Yc + (YY - H / 2.0) * cam.k
-    ix = np.clip(np.round(X).astype(np.int32), 0, merc.shape[1] - 1)
+    # Periodic in X so Pacific-centred cameras wrap the dateline.
+    ix = np.mod(np.round(X).astype(np.int64), merc.shape[1]).astype(np.int32)
     iy = np.clip(np.round(Y).astype(np.int32), 0, merc.shape[0] - 1)
     return merc[iy, ix] > 127
 

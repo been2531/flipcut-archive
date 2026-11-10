@@ -188,6 +188,11 @@ def subject_rings(spec='nile'):
         return boundary.country_rings('Egypt')
     if isinstance(spec, (list, tuple)) and spec and isinstance(spec[0], (list, tuple)):
         return list(spec)
+    if isinstance(spec, str) and spec.strip():
+        try:
+            return boundary.country_rings(spec.strip())
+        except Exception:
+            pass
     return boundary.nile_subject_rings()
 
 

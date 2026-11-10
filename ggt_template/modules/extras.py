@@ -1003,6 +1003,16 @@ GRADE_PRESETS = {
     'identity': dict(saturation=1.0, contrast=1.0, brightness=1.0,
                      land_tint=(0, 0, 0), land_mix=0.0,
                      sea_tint=(0, 0, 0), sea_mix=0.0),
+    # ref4 f_0169: Esri-like satellite with a chartreuse land/sea grade.
+    # Legal stand-in is BM+NE bathy (PD) plus this grade — never Esri tiles.
+    'ref4_chartreuse': dict(saturation=0.95, contrast=1.08, brightness=1.06,
+                            land_tint=(160, 157, 42), land_mix=0.28,
+                            sea_tint=(70, 130, 70), sea_mix=0.22),
+    # ref3 1979 year-counter: vivid satellite, slightly teal sea (Esri look,
+    # legal stand-in BM+NE bathy or NE2, never Esri).
+    'ref3_vivid': dict(saturation=1.05, contrast=1.08, brightness=1.04,
+                       land_tint=(196, 164, 121), land_mix=0.08,
+                       sea_tint=(34, 93, 102), sea_mix=0.16),
 }
 
 CLOUD_PRESETS = {
