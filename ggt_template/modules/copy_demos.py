@@ -295,7 +295,8 @@ def plan_heatmap():
                       sea_lab=dict(mean=(55.0, 128.0, 128.0), std=(10.0, 1.8, 1.5)))
     # Buffered NE Japan outline; southern islands merged with a larger buffer
     # into 4–6 sausages. Stroke is a soft 8–10 px grey-white line.
-    coast = boundary.japan_buffered_coast(buffer_km=10.0, south_buffer_km=34.0)
+    coast = boundary.japan_buffered_coast(buffer_km=35.0, south_buffer_km=38.0,
+                                          simplify_deg=0.035, inset_km=12.0)
     boundary.CoastGlow(coast, 0.25, 6.35, width=9, outline_style='thick',
                        min_pts=3, min_extent=0.0, host=el)
     extras.ExplosionGlow(HIRO_LON, HIRO_LAT, a=0.4, b=6.35, r=78, host=el)
@@ -355,9 +356,9 @@ def plan_boundary():
 def plan_label():
     """f_0055 Nagasaki rings+date+'9th,' then f_0121 medallion pair."""
     c4 = _cam_key('label', 4.0, (NAG_LON, NAG_LAT, STREET_HD), 1.2)
-    # Bypass locked register cam: zoom out 1.3x (hd 46→59.8) and pan south
-    # so the red Japan mask sits smaller, higher, and matches f_0121.
-    c68 = [137.0, 24.0, 59.8]
+    # Final framing: zoom out another 1.2x (hd 59.8→71.76) and pan so
+    # Hokkaido lands at ref x≈0.49W, y≈0.16H. Overlay chrome stays put.
+    c68 = [143.23, 21.58, 71.76]
     keys, holds = plan_glides([
         (1.2, c4[0], c4[1], c4[2]),
         (5.0, c4[0], c4[1], c4[2]),

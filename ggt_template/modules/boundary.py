@@ -330,18 +330,21 @@ def FactionTint(rings, a, b, faction='japan', alpha=0.70, host=None, txt='tint',
     return _emit(e, host)
 
 
-def japan_buffered_coast(buffer_km=10.0, south_buffer_km=16.0, simplify_deg=0.045):
+def japan_buffered_coast(buffer_km=10.0, south_buffer_km=16.0, simplify_deg=0.045,
+                         inset_km=0.0):
     """Buffered, simplified NE Japan land outlines (public-domain 10m admin-0).
 
     Main islands (Honshu, Kyushu, Shikoku) are buffered separately so the
-    Inland Sea channels stay open. Southern Ryukyu/Amami islands are buffered
-    a bit more and unioned into rounded group blobs. Hokkaido is omitted
-    (off-frame / no ring in the heatmap and label t6.8 refs).
+    Inland Sea channels stay open. A positive buffer followed by a smaller
+    negative buffer rounds them into coarse blobs (heatmap t4.0). Southern
+    Ryukyu/Amami islands are buffered more and unioned into rounded group
+    blobs. Hokkaido is omitted (off-frame / no ring in the heatmap and
+    label t6.8 refs).
     """
     import shapefile
     from shapely.geometry import shape
     from shapely.ops import unary_union
-    key = ('jp_buf', buffer_km, south_buffer_km, simplify_deg, 0.5)
+    key = ('jp_buf', buffer_km, south_buffer_km, simplify_deg, 0.5, inset_km)
     if key in _NE_CACHE:
         return _NE_CACHE[key]
     r = shapefile.Reader(_NE_SHP)
@@ -357,6 +360,7 @@ def japan_buffered_coast(buffer_km=10.0, south_buffer_km=16.0, simplify_deg=0.04
     geoms = list(getattr(found, 'geoms', None) or [found])
     buf = float(buffer_km) / 111.0
     sbuf = float(south_buffer_km) / 111.0
+    inset = float(inset_km or 0.0) / 111.0
     mains, south = [], []
     for g in geoms:
         if g.is_empty:
@@ -372,11 +376,27 @@ def japan_buffered_coast(buffer_km=10.0, south_buffer_km=16.0, simplify_deg=0.04
             south.append(g)
         # Skip other nearshore islets (Goto, Iki, etc.) — the ref only
         # thick-outlines the three mains plus the Ryukyu/Amami chain.
+    def _round_buf(g, pos, neg):
+        b = g.buffer(pos)
+        if neg > 0:
+            b2 = b.buffer(-neg)
+            if b2 is not None and not b2.is_empty:
+                b = b2
+        try:
+            b = b.simplify(simplify_deg, preserve_topology=True)
+        except Exception:
+            pass
+        return b
+
     blobs = []
     for g in mains:
-        blobs.append(g.buffer(buf).simplify(simplify_deg, preserve_topology=True))
+        blobs.append(_round_buf(g, buf, inset))
     if south:
         u = unary_union([g.buffer(sbuf) for g in south])
+        if inset > 0 and u is not None and not u.is_empty:
+            u2 = u.buffer(-inset)
+            if u2 is not None and not u2.is_empty:
+                u = u2
         south_blobs = list(getattr(u, 'geoms', None) or [u])
         # Drop leftover specks; keep the 4–6 large merged sausages.
         for g in south_blobs:
