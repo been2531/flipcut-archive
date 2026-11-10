@@ -1,5 +1,6 @@
 """Shared projection, camera, style and data helpers for GGT factory modules."""
 from __future__ import annotations
+import contextvars
 import json, math, os
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -11,6 +12,16 @@ FONT_PATH = '/usr/share/fonts/truetype/sand-box/google/Archivo Black/ArchivoBlac
 BM_EQ = '/workspace/research/basemap/bm_land_ne_bathy_8192.jpg'
 MERC_CACHE = '/tmp/ggt_factory_merc_4096.jpg'
 MERC_W = 4096
+
+# Per-module crop/project style. A's approved stills used a no-wrap, truncating
+# crop; B's used dateline wrap + round() (and optional tilt). Set this before
+# building a plan (FactionTint defaults) and before render_still.
+CROP_MODE = contextvars.ContextVar('ggt_crop_mode', default='wrap_b')
+A_STYLE_MODULES = frozenset({'flow', 'camera', 'label', 'heatmap'})
+
+
+def module_crop_mode(mod):
+    return 'legacy_a' if str(mod) in A_STYLE_MODULES else 'wrap_b'
 
 CYAN = (72, 214, 224)
 CYAN_DIM = (40, 120, 130)
@@ -166,9 +177,19 @@ class Cam:
         self.ky = None if ky is None else float(ky)
 
     def __call__(self, lon, lat):
-        if abs(getattr(self, 'tilt', 0.0) or 0.0) > 0.05:
+        if CROP_MODE.get() != 'legacy_a' and abs(getattr(self, 'tilt', 0.0) or 0.0) > 0.05:
             from .tilt_map import forward
             return forward(lon, lat, self)
+        if CROP_MODE.get() == 'legacy_a':
+            x = (wx(lon) - self.Xc) / self.k + W / 2
+            y = (wy(lat) - self.Yc) / self.k + H / 2
+            if abs(self.rot) > 1e-4:
+                cx, cy = W/2, H/2
+                a = math.radians(self.rot)
+                ddx, ddy = x-cx, y-cy
+                x = cx + ddx*math.cos(a) - ddy*math.sin(a)
+                y = cy + ddx*math.sin(a) + ddy*math.cos(a)
+            return x, y
         # Shortest mercator-X to the camera, so Pacific-centred views wrap the dateline.
         kx, ky = axis_k(self)
         dx = wx(lon) - self.Xc
@@ -514,7 +535,40 @@ def build_mercator(src=BM_EQ, cache=MERC_CACHE, size=MERC_W):
     im.save(cache, quality=92)
     return im
 
-def crop_basemap(merc, cam):
+def _crop_basemap_legacy_a(merc, cam):
+    """A's crop at aa69229: isotropic k, no dateline wrap, truncating int()."""
+    k, Xc, Yc = cam.k, cam.Xc, cam.Yc
+    rot = float(getattr(cam, 'rot', 0) or 0)
+    theta = math.radians(abs(rot)) if abs(rot) > 0.05 else 0.0
+    extra_w = (W * math.cos(theta) + H * math.sin(theta) - W)
+    extra_h = (W * math.sin(theta) + H * math.cos(theta) - H)
+    Wp = int(math.ceil(W + extra_w + 4)) if theta else W
+    Hp = int(math.ceil(H + extra_h + 4)) if theta else H
+    x0, y0 = Xc - Wp / 2 * k, Yc - Hp / 2 * k
+    x1, y1 = Xc + Wp / 2 * k, Yc + Hp / 2 * k
+    ocean = (8, 28, 48)
+    canvas = Image.new('RGB', (Wp, Hp), ocean)
+    mw, mh = merc.size
+    ix0, iy0, ix1, iy1 = int(math.floor(x0)), int(math.floor(y0)), int(math.ceil(x1)), int(math.ceil(y1))
+    sx0, sy0 = max(0, ix0), max(0, iy0)
+    sx1, sy1 = min(mw, ix1), min(mh, iy1)
+    if sx1 - sx0 < 2 or sy1 - sy0 < 2:
+        return canvas.crop((0, 0, W, H)) if (Wp, Hp) != (W, H) else canvas
+    piece = merc.crop((sx0, sy0, sx1, sy1))
+    dx0 = (sx0 - x0) / k; dy0 = (sy0 - y0) / k
+    dx1 = (sx1 - x0) / k; dy1 = (sy1 - y0) / k
+    tw, th = max(1, int(dx1 - dx0)), max(1, int(dy1 - dy0))
+    piece = piece.resize((tw, th), Image.BILINEAR)
+    canvas.paste(piece, (int(dx0), int(dy0)))
+    if abs(rot) > 0.05:
+        canvas = canvas.rotate(-rot, resample=Image.BILINEAR, expand=False, fillcolor=ocean)
+        left = max(0, (Wp - W) // 2)
+        top = max(0, (Hp - H) // 2)
+        canvas = canvas.crop((left, top, left + W, top + H))
+    return canvas
+
+
+def crop_basemap(merc, cam, mode=None):
     """Crop the mercator world to the camera and resize to WxH.
 
     When the camera is banked we sample a larger rectangle, rotate, then
@@ -522,6 +576,10 @@ def crop_basemap(merc, cam):
     Street-scale cameras (hd below ~0.2°) use OSM+Sentinel-2 instead of
     the low-res world mercator. A tilted camera (cam.tilt) uses the
     perspective map-plane sampler (tilt_map), not a sphere.
+
+    mode='legacy_a' reproduces flow/camera/label/heatmap at aa69229 (no wrap,
+    truncating resize/paste). mode='wrap_b' (default) is B's dateline-wrap +
+    round() path used by network/timeline/boundary/story.
     """
     try:
         from modules.street_stack import maybe_street_crop
@@ -530,6 +588,9 @@ def crop_basemap(merc, cam):
             return street
     except Exception:
         pass
+    mode = mode or CROP_MODE.get() or 'wrap_b'
+    if mode == 'legacy_a':
+        return _crop_basemap_legacy_a(merc, cam)
     if abs(float(getattr(cam, 'tilt', 0) or 0)) > 0.05:
         from modules.tilt_map import render_plate
         return render_plate(merc, cam)

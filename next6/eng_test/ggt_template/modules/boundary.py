@@ -391,7 +391,12 @@ def _glow_outline(fr, view, rings, alpha=1.0, width=4, thick=False,
     if thick:
         w = max(10, min(28, w))
     elif is_copy():
-        w = max(6, min(w, 10))
+        from .core import CROP_MODE
+        if CROP_MODE.get() == 'legacy_a':
+            # 6783e9a soft glow (flow Spain/Portugal/Japan tints)
+            w = max(w, 14)
+        else:
+            w = max(6, min(w, 10))
     for ring in rings:
         pts = project_ring(view, ring)
         if len(pts) < 2:
@@ -401,21 +406,26 @@ def _glow_outline(fr, view, rings, alpha=1.0, width=4, thick=False,
         d.line(closed, fill=inner + (int(160 * alpha),), width=w + 8, joint='curve')
         d.line(closed, fill=inner + (int(240 * alpha),), width=max(5, w // 2), joint='curve')
     if is_copy():
-        rim = rim.filter(ImageFilter.GaussianBlur(radius=3.2))
+        from .core import CROP_MODE
+        radius = 1.6 if CROP_MODE.get() == 'legacy_a' else 3.2
+        rim = rim.filter(ImageFilter.GaussianBlur(radius=radius))
     fr.alpha_composite(rim)
 def FactionTint(rings, a, b, faction='japan', alpha=0.70, host=None, txt='tint',
                 border_pins=True, texture=False, outline_width=None,
-                thick_outline=False, lab_target=None, outline_style='soft',
+                thick_outline=False, lab_target=None, outline_style=None,
                 outline_rings=None, blend='alpha', col=None, outline=4,
                 pin_ll=None, marker_d=50, dot_ll=None, dot_d=20,
                 dot_style='solid'):
     col = col or FACTION.get(faction, FACTION['japan'])
+    if outline_style is None:
+        from .core import CROP_MODE
+        outline_style = 'soft' if CROP_MODE.get() == 'legacy_a' else 'white'
     e = dict(kind=KIND, style='tint', rings=[list(r) for r in rings], a=a, b=b,
              faction=faction, col=col, alpha=float(alpha), txt=txt, layer='under',
              border_pins=bool(border_pins), marker_d=int(marker_d),
              texture=bool(texture), outline_width=outline_width,
              thick_outline=bool(thick_outline), lab_target=lab_target,
-             outline_style=str(outline_style or 'soft'),
+             outline_style=str(outline_style),
              blend=str(blend), outline=int(outline),
              dot_d=int(dot_d), dot_style=str(dot_style or 'solid'))
     if outline_rings is not None:

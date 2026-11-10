@@ -57,20 +57,21 @@ LOCKED_CAM = {
         '6.8': [-93.376, 19.680, 177.15],
     },
     'network': {
-        '4.0': [-42.0, 8.0, 340.0],
-        '6.8': [10.0, -58.0, 280.0],
+        '4.0': [-32.0, 12.0, 260.0],
+        '6.8': [164.0, -8.0, 210.0],
     },
     'heatmap': {
         '4.0': [136.2, 36.2, 24.0],
         '6.8': [129.863, 32.773, 0.013],
     },
     'timeline': {
-        '4.0': [70.0, 55.0, 95.0],
-        '6.8': [66.0, 36.0, 70.0],
+        '4.0': [56.3, 33.1, 180.0],
+        '6.8': [66.3, 35.0, 20.0],
+        '9.2': [66.3, 35.0, 20.0],
     },
     'boundary': {
-        '4.0': [128.0, 44.0, 32.0],
-        '6.8': [128.0, 44.0, 32.0],
+        '4.0': [127.5, 45.0, 32.0],
+        '6.8': [127.5, 45.0, 32.0],
     },
     'label': {
         '4.0': [129.863, 32.773, 0.013],
@@ -79,6 +80,10 @@ LOCKED_CAM = {
     'camera': {
         '4.0': [137.6, 37.4, 22.0],
         '9.2': [129.863, 32.773, 0.013],
+    },
+    'story': {
+        '4.0': [129.86245, 32.77295, 0.0175],
+        '6.8': [127.5, 45.0, 32.0],
     },
 }
 
@@ -829,13 +834,28 @@ def extra_metrics(copy_im, ref_im, cam=None, rec=None):
     return out
 
 
+CAM_EXTRA_KEYS = ('rot', 'tilt', 'fov', 'azi', 'alt', 'cx', 'cy',
+                  'north_clip_lat', 'kx', 'ky')
+
+
+def cam_from_record(rec):
+    """Build a Cam from a register row, including optional tilt/fov/clip."""
+    if not rec or not rec.get('cam'):
+        return None
+    raw = rec['cam']
+    if isinstance(raw, dict):
+        return Cam(**raw)
+    kw = {k: rec[k] for k in CAM_EXTRA_KEYS if rec.get(k) is not None}
+    return Cam(*raw, **kw)
+
+
 def render_overlays(data=None, modules=None):
     """Render each copy demo at registered cameras and write overlay + cloud crop."""
     os.environ['GGT_STYLE'] = 'copy'
     from .copy_demos import PLANS, reset_reg
     reset_reg()
     from .demo_render import VS_PAIRS, _load_ref_frame, render_still
-    from .core import build_mercator
+    from .core import build_mercator, CROP_MODE, module_crop_mode
     data = data or load_register()
     merc = build_mercator()
     report = {}
@@ -845,86 +865,91 @@ def render_overlays(data=None, modules=None):
     for mod in mods:
         if mod not in PLANS:
             continue
-        keys, holds, el = PLANS[mod]()
-        pairs = []
-        cloud_pairs = []
-        offset_pairs = []
-        rows = []
-        for t, refn in VS_PAIRS[mod]:
-            tkey = f'{float(t):.1f}'
-            rec = (data.get(mod) or {}).get(tkey) or {}
-            ref = _load_ref_frame(refn)
-            cam = None
-            if rec.get('cam'):
-                cam = Cam(*rec['cam'])
-            copy_im, used = render_still(keys, holds, el, float(t), merc=merc, cam=cam)
-            copy_im.save(proof / f'{mod}_copy_t{tkey}.jpg', quality=92)
-            met = compare(copy_im, ref)
-            extra = extra_metrics(copy_im, ref, cam=used if isinstance(used, Cam) else cam, rec=rec)
-            crop_ref = extra.pop('cloud_crop_ref', None)
-            crop_copy = extra.pop('cloud_crop_copy', None)
-            met.update({k: extra[k] for k in extra if k != 'cloud_crop'})
-            # don't store huge caption dicts in the sheet label path
-            met.pop('caption_ref', None)
-            met.pop('caption_copy', None)
-            met['pass'] = gate(met)
-            lab = f't={tkey}  {refn}'
-            pairs.append((lab, ref, copy_im, met))
-            if crop_ref is not None and crop_copy is not None:
-                cloud_pairs.append((lab, crop_ref, crop_copy, met))
-            try:
-                rcls_o = classify(ref)
-                ccls_o = classify(copy_im)
-                clear_o = ~rcls_o['cloud'] if float(rcls_o['cloud'].mean()) >= 0.12 else np.ones_like(rcls_o['land'])
-                info = {k: met[k] for k in ('coast_chamfer', 'coast_chamfer_worst', 'chamfer_worst_xy')
-                        if k in met}
-                off = chamfer_offset_image(copy_im, rcls_o['land'], ccls_o['land'], clear_o, info)
-                offset_pairs.append((lab, off, met))
-            except Exception:
-                pass
-            row = dict(module=mod, t=float(t), ref=refn, **{k: met[k] for k in met
-                       if k in ('ssim', 'mae', 'hist', 'pass', 'edge_iou', 'land_iou',
-                                'caption_iou', 'fog_frac_ref', 'fog_frac_copy', 'cloud_ssim',
-                                'cloud_contrast_ref', 'cloud_contrast_copy', 'cloud_spec_ref', 'cloud_spec_copy',
-                                'cloud_hist_corr', 'cloud_dark_p2_ref', 'cloud_dark_p2_copy',
-                                'cloud_grad_p99_ref', 'cloud_grad_p99_copy',
-                                'puff_scale_px', 'hole_turn_ok', 'hole_min_turn_deg', 'hole_min_interior_deg',
-                                'hole_ramp_ref', 'hole_ramp_copy', 'hole_min_radius_px', 'hole_min_radius_ok',
-                                'alpha_smooth_ok', 'alpha_grad_p999', 'alpha_grad_ramp_mean', 'alpha_isoline_ok',
-                                'coast_chamfer', 'coast_chamfer_med', 'coast_chamfer_p90',
-                                'coast_chamfer_worst', 'ne_floor_p90', 'ne_floor_med',
-                                'p90_limit', 'med_limit', 'street_floor_ssim')})
-            if rec.get('cam'):
-                row['cam'] = rec['cam']
-            rows.append(row)
-            print(f'{mod} t={tkey} SSIM={met["ssim"]:.3f} MAE={met["mae"]:.3f} '
-                  f'med={met.get("coast_chamfer_med")} '
-                  f'p90={met.get("coast_chamfer_p90")} '
-                  f'edgeIoU={met.get("edge_iou")} capIoU={met.get("caption_iou")} '
-                  f'fog={met.get("fog_frac_ref")}/{met.get("fog_frac_copy")} '
-                  f'cloudSSIM={met.get("cloud_ssim")} '
-                  f'cCon={met.get("cloud_contrast_ref")}/{met.get("cloud_contrast_copy")} '
-                  f'spec={met.get("cloud_spec_ref")}/{met.get("cloud_spec_copy")} '
-                  f'hist={met.get("cloud_hist_corr")} '
-                  f'darkP2={met.get("cloud_dark_p2_ref")}/{met.get("cloud_dark_p2_copy")} '
-                  f'gradP99={met.get("cloud_grad_p99_ref")}/{met.get("cloud_grad_p99_copy")} '
-                  f'scale={met.get("puff_scale_px")} '
-                  f'turn={met.get("hole_turn_ok")}/{met.get("hole_min_turn_deg")}/{met.get("hole_min_interior_deg")} '
-                  f'ramp={met.get("hole_ramp_ref")}/{met.get("hole_ramp_copy")} '
-                  f'Rmin={met.get("hole_min_radius_px")}/{met.get("hole_min_radius_ok")} '
-                  f'aSm={met.get("alpha_smooth_ok")}/{met.get("alpha_grad_p999")}/{met.get("alpha_grad_ramp_mean")}/{met.get("alpha_isoline_ok")} '
-                  f'floor_p90={met.get("ne_floor_p90")} lim={met.get("p90_limit")} '
-                  f'floorSSIM={met.get("street_floor_ssim")} '
-                  f'{"PASS" if met["pass"] else "FAIL"}', flush=True)
-        overlay_sheet(pairs, QA / f'{mod}_copy_overlay.jpg',
-                      title=f'{mod.upper()}  ·  copy overlay')
-        if cloud_pairs:
-            cloud_crop_sheet(cloud_pairs, QA / f'{mod}_cloud_crop.jpg',
-                             title=f'{mod.upper()}  ·  cloud crop')
-        if offset_pairs:
-            _write_chamfer_sheet(offset_pairs, QA / f'{mod}_chamfer_offset.jpg',
-                                 title=f'{mod.upper()}  ·  coastline chamfer (yellow = worst offset)')
-        report[mod] = rows
+        style_tok = CROP_MODE.set(module_crop_mode(mod))
+        try:
+            keys, holds, el = PLANS[mod]()
+            pairs = []
+            cloud_pairs = []
+            offset_pairs = []
+            rows = []
+            for t, refn in VS_PAIRS[mod]:
+                tkey = f'{float(t):.1f}'
+                rec = (data.get(mod) or {}).get(tkey) or {}
+                ref = _load_ref_frame(refn)
+                cam = cam_from_record(rec)
+                copy_im, used = render_still(keys, holds, el, float(t), merc=merc, cam=cam)
+                copy_im.save(proof / f'{mod}_copy_t{tkey}.jpg', quality=92)
+                met = compare(copy_im, ref)
+                extra = extra_metrics(copy_im, ref, cam=used if isinstance(used, Cam) else cam, rec=rec)
+                crop_ref = extra.pop('cloud_crop_ref', None)
+                crop_copy = extra.pop('cloud_crop_copy', None)
+                met.update({k: extra[k] for k in extra if k != 'cloud_crop'})
+                # don't store huge caption dicts in the sheet label path
+                met.pop('caption_ref', None)
+                met.pop('caption_copy', None)
+                met['pass'] = gate(met)
+                lab = f't={tkey}  {refn}'
+                pairs.append((lab, ref, copy_im, met))
+                if crop_ref is not None and crop_copy is not None:
+                    cloud_pairs.append((lab, crop_ref, crop_copy, met))
+                try:
+                    rcls_o = classify(ref)
+                    ccls_o = classify(copy_im)
+                    clear_o = ~rcls_o['cloud'] if float(rcls_o['cloud'].mean()) >= 0.12 else np.ones_like(rcls_o['land'])
+                    info = {k: met[k] for k in ('coast_chamfer', 'coast_chamfer_worst', 'chamfer_worst_xy')
+                            if k in met}
+                    off = chamfer_offset_image(copy_im, rcls_o['land'], ccls_o['land'], clear_o, info)
+                    offset_pairs.append((lab, off, met))
+                except Exception:
+                    pass
+                row = dict(module=mod, t=float(t), ref=refn, **{k: met[k] for k in met
+                           if k in ('ssim', 'mae', 'hist', 'pass', 'edge_iou', 'land_iou',
+                                    'caption_iou', 'fog_frac_ref', 'fog_frac_copy', 'cloud_ssim',
+                                    'cloud_contrast_ref', 'cloud_contrast_copy', 'cloud_spec_ref', 'cloud_spec_copy',
+                                    'cloud_hist_corr', 'cloud_dark_p2_ref', 'cloud_dark_p2_copy',
+                                    'cloud_grad_p99_ref', 'cloud_grad_p99_copy',
+                                    'puff_scale_px', 'hole_turn_ok', 'hole_min_turn_deg', 'hole_min_interior_deg',
+                                    'hole_ramp_ref', 'hole_ramp_copy', 'hole_min_radius_px', 'hole_min_radius_ok',
+                                    'alpha_smooth_ok', 'alpha_grad_p999', 'alpha_grad_ramp_mean', 'alpha_isoline_ok',
+                                    'coast_chamfer', 'coast_chamfer_med', 'coast_chamfer_p90',
+                                    'coast_chamfer_worst', 'ne_floor_p90', 'ne_floor_med',
+                                    'p90_limit', 'med_limit', 'street_floor_ssim')})
+                if rec.get('cam'):
+                    row['cam'] = rec['cam']
+                    for extra_k in ('tilt', 'fov', 'azi', 'north_clip_lat'):
+                        if rec.get(extra_k) is not None:
+                            row[extra_k] = rec[extra_k]
+                rows.append(row)
+                print(f'{mod} t={tkey} SSIM={met["ssim"]:.3f} MAE={met["mae"]:.3f} '
+                      f'med={met.get("coast_chamfer_med")} '
+                      f'p90={met.get("coast_chamfer_p90")} '
+                      f'edgeIoU={met.get("edge_iou")} capIoU={met.get("caption_iou")} '
+                      f'fog={met.get("fog_frac_ref")}/{met.get("fog_frac_copy")} '
+                      f'cloudSSIM={met.get("cloud_ssim")} '
+                      f'cCon={met.get("cloud_contrast_ref")}/{met.get("cloud_contrast_copy")} '
+                      f'spec={met.get("cloud_spec_ref")}/{met.get("cloud_spec_copy")} '
+                      f'hist={met.get("cloud_hist_corr")} '
+                      f'darkP2={met.get("cloud_dark_p2_ref")}/{met.get("cloud_dark_p2_copy")} '
+                      f'gradP99={met.get("cloud_grad_p99_ref")}/{met.get("cloud_grad_p99_copy")} '
+                      f'scale={met.get("puff_scale_px")} '
+                      f'turn={met.get("hole_turn_ok")}/{met.get("hole_min_turn_deg")}/{met.get("hole_min_interior_deg")} '
+                      f'ramp={met.get("hole_ramp_ref")}/{met.get("hole_ramp_copy")} '
+                      f'Rmin={met.get("hole_min_radius_px")}/{met.get("hole_min_radius_ok")} '
+                      f'aSm={met.get("alpha_smooth_ok")}/{met.get("alpha_grad_p999")}/{met.get("alpha_grad_ramp_mean")}/{met.get("alpha_isoline_ok")} '
+                      f'floor_p90={met.get("ne_floor_p90")} lim={met.get("p90_limit")} '
+                      f'floorSSIM={met.get("street_floor_ssim")} '
+                      f'{"PASS" if met["pass"] else "FAIL"}', flush=True)
+            overlay_sheet(pairs, QA / f'{mod}_copy_overlay.jpg',
+                          title=f'{mod.upper()}  ·  copy overlay')
+            if cloud_pairs:
+                cloud_crop_sheet(cloud_pairs, QA / f'{mod}_cloud_crop.jpg',
+                                 title=f'{mod.upper()}  ·  cloud crop')
+            if offset_pairs:
+                _write_chamfer_sheet(offset_pairs, QA / f'{mod}_chamfer_offset.jpg',
+                                     title=f'{mod.upper()}  ·  coastline chamfer (yellow = worst offset)')
+            report[mod] = rows
+        finally:
+            CROP_MODE.reset(style_tok)
     return report
 
 

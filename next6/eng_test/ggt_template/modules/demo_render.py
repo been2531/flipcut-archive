@@ -322,7 +322,7 @@ VS_PAIRS = {
     'network':  [(4.0, 'ggt_6yqQ_corridor_t5.jpg'), (6.8, 'ggt_6yqQ_corridor_t12.jpg')],
     'flow':     [(4.0, 'ggt_brazil_cape_t25.jpg'), (6.8, 'ggt_brazil_cape_t30.jpg')],
     'heatmap':  [(4.0, 'f_0025.jpg'), (6.8, 'f_0055.jpg')],
-    'timeline': [(4.0, 'ref3_year_t5.5.jpg'), (6.8, 'ref3_year_t8.jpg')],
+    'timeline': [(4.0, 'ref3_year_t5.5.jpg'), (6.8, 'ref3_year_t8.jpg'), (9.2, 'ref3_year_t8.jpg')],
     'boundary': [(4.0, 'f_0169.jpg'), (6.8, 'f_0169.jpg')],
     'label':    [(4.0, 'f_0055.jpg'), (6.8, 'f_0121.jpg')],
     'camera':   [(4.0, 'ref4_dive_t1.0.jpg'), (9.2, 'ref4_dive_t8.50.jpg')],

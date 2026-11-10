@@ -2434,9 +2434,9 @@
         234.9
       ],
       "cam": [
-        -42.0,
-        8.0,
-        340.0
+        -32.0,
+        12.0,
+        260.0
       ],
       "land_iou": 0.0937,
       "edge_iou": 0.1189,
@@ -2510,9 +2510,9 @@
         231.1
       ],
       "cam": [
-        180.0,
-        -30.0,
-        200.0
+        164.0,
+        -8.0,
+        210.0
       ],
       "land_iou": 0.0197,
       "edge_iou": 0.0756,
@@ -2522,7 +2522,11 @@
       "t": "6.8",
       "module": "network",
       "ref": "ggt_6yqQ_corridor_t12.jpg",
-      "note": "By-eye lock vs ggt_6yqQ_corridor_t12 (Pacific-centred mercator with dateline wrap). Ref is a tilted 3D plane with a blue grid at the top; mercator is the legal stand-in."
+      "note": "By-eye lock vs ggt_6yqQ_corridor_t12 (Pacific-centred mercator with dateline wrap). Ref is a tilted 3D plane with a blue grid at the top; mercator is the legal stand-in.",
+      "tilt": 48.0,
+      "fov": 28.0,
+      "azi": 0.0,
+      "north_clip_lat": 72.0
     }
   },
   "heatmap": {
@@ -2712,9 +2716,9 @@
         252.7
       ],
       "cam": [
-        70.0,
-        55.0,
-        95.0
+        56.3,
+        33.1,
+        180.0
       ],
       "land_iou": 0.1742,
       "edge_iou": 0.07,
@@ -2782,9 +2786,79 @@
         221.4
       ],
       "cam": [
-        65.565,
-        29.774,
-        12.05
+        66.3,
+        35.0,
+        20.0
+      ],
+      "land_iou": 0.392,
+      "edge_iou": 0.0266,
+      "evals": 0,
+      "locked": true,
+      "clouds": false,
+      "t": "6.8",
+      "module": "timeline",
+      "ref": "ref3_year_t8.jpg"
+    },
+    "9.2": {
+      "fog_frac": 0.0013363233024691358,
+      "window": [
+        0.5,
+        0.42,
+        0.55,
+        0.4
+      ],
+      "window_score": 0.0,
+      "caption": {
+        "x0": 171,
+        "y0": 1224,
+        "x1": 789,
+        "y1": 1361,
+        "cx": 480,
+        "cy": 1292,
+        "w": 618,
+        "h": 138
+      },
+      "crop": null,
+      "land_frac": 0.4584220679012346,
+      "edge_dilate_px": 6,
+      "cloud_rgb": [
+        33.46,
+        72.19,
+        88.39
+      ],
+      "lit": [
+        48.65,
+        87.89,
+        104.11
+      ],
+      "belly": [
+        16.66,
+        54.84,
+        71.0
+      ],
+      "land_rgb": [
+        205.86,
+        146.64,
+        107.42
+      ],
+      "sea_rgb": [
+        31.09,
+        75.94,
+        85.26
+      ],
+      "lum_mean": 62.46,
+      "lum_std": 37.57,
+      "puff_char_px": 3.4,
+      "puff_cells": 8.0,
+      "caption_rgb": [
+        244.6,
+        234.1,
+        221.4
+      ],
+      "cam": [
+        66.3,
+        35.0,
+        20.0
       ],
       "land_iou": 0.392,
       "edge_iou": 0.0266,
@@ -2854,9 +2928,9 @@
         240.9
       ],
       "cam": [
-        127.0,
-        46.226,
-        29.74
+        127.5,
+        45.0,
+        32.0
       ],
       "land_iou": 0.4726,
       "edge_iou": 0.0351,
@@ -2924,9 +2998,9 @@
         240.9
       ],
       "cam": [
-        127.0,
-        46.226,
-        29.74
+        127.5,
+        45.0,
+        32.0
       ],
       "land_iou": 0.4726,
       "edge_iou": 0.0351,
@@ -3204,6 +3278,22 @@
       "t": "9.2",
       "module": "camera",
       "ref": "ref4_dive_t8.50.jpg"
+    }
+  },
+  "story": {
+    "4.0": {
+      "cam": [
+        129.86245,
+        32.77295,
+        0.0175
+      ]
+    },
+    "6.8": {
+      "cam": [
+        127.5,
+        45.0,
+        32.0
+      ]
     }
   }
 }

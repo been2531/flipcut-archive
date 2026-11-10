@@ -12,40 +12,38 @@ Proof frames: `ggt_template/QA/harvest_proof/<module>_copy_t<t>.jpg` (mirrored u
 | label | `aa69229` | Same GSI street plate (t4.0). Japan fill from Natural Earth 10m admin-0 (PD). CC0 Openclipart/FreeSVG rifle silhouette `assets/icons/props/soldier_rifle_oc.png`. USS Reagan cutout. Montserrat Black 900 + COPY_SHADOW. | `label_copy_t4.0.jpg`, `label_copy_t6.8.jpg` |
 | heatmap | `aa69229` | BM + NE hillshade, `ColorGrade('grey_hill')` with land chroma≈0. Coast from buffered NE Japan (`japan_buffered_coast` 35 km / −12 km inset). Soft ~9 px grey-white `outline_style='thick'`. | `heatmap_copy_t4.0.jpg`, `heatmap_copy_t6.8.jpg` |
 | network | `17e2c50` (code as of B tip `7e3b17b`) | BM + NE bathymetry stand-in (PD). Pacific-centred mercator wrap in `core.crop_basemap`. Montserrat SIL OFL 1.1 titles. | `network_copy_t4.0.jpg`, `network_copy_t6.8.jpg` |
-| timeline | `6038728` (code as of B tip `7e3b17b`) | BM + NE stand-in (PD). Wikimedia Commons `File:Hammer_and_sickle.svg` (PD) at `assets/emblems/hammer_sickle.svg`. Kenney explosion/fire plates CC0 (`assets/blasts/LICENSES.md`). Montserrat SIL OFL 1.1 year flare. | `timeline_copy_t4.0.jpg`, `timeline_copy_t6.8.jpg` |
+| timeline | `6038728` (code as of B tip `7e3b17b`) | BM + NE stand-in (PD). Wikimedia Commons `File:Hammer_and_sickle.svg` (PD) at `assets/emblems/hammer_sickle.svg`. Kenney explosion/fire plates CC0 (`assets/blasts/LICENSES.md`). Montserrat SIL OFL 1.1 year flare. | `timeline_copy_t4.0.jpg`, `timeline_copy_t6.8.jpg`, `timeline_copy_t9.2.jpg` |
 | boundary | `6f108ba` (code as of B tip `7e3b17b`) | Natural Earth 10m admin-0 and admin-1 (PD) for USSR / 1945 Manchukuo (Liaoning+Jilin+Heilongjiang + Xing'an/Hulunbuir + Rehe). Same PD hammer-and-sickle disc pins. | `boundary_copy_t4.0.jpg`, `boundary_copy_t6.8.jpg` |
 | story | `7e3b17b` | GSI seamlessphoto PDL 1.0 for t4 (Nagasaki/Urakami). NE 10m admin-0/1 (PD) + BM stand-in for the t6.8 Manchukuo fill (`ref4_chartreuse` grade). Kenney CC0 blasts. Montserrat SIL OFL 1.1. | `story_copy_t4.0.jpg`, `story_copy_t6.8.jpg` |
 
 See `ASSET_LICENSES.md`, `HARVEST_TRACE.md`, `assets/gsi/LICENSES.md`, `assets/clouds/LICENSES.md`, `assets/emblems/LICENSES.md`, and `data/street/LICENSES.md` for quoted terms. No Esri tiles. No Coggnize watermark in factory output.
 
-## Post-merge harvest check (2026-11-10 19:20 KST / Asia/Seoul)
+## Drift check (2026-11-10 19:50 KST / Asia/Seoul)
 
-Re-rendered via `copy_register.render_overlays`. Compared to approved stills saved from `aa69229` (A) and `7e3b17b` (B).
+`crop_basemap` is now per-module: `legacy_a` (no wrap, truncating `int()`) for flow/camera/label/heatmap; `wrap_b` (dateline wrap + `round()`, plus tilt) for network/timeline/boundary/story. `FactionTint` defaults follow the same split (`soft` vs `white`). A-mode `soft` outlines use the 6783e9a width/blur so flow tints do not pick up the later heatmap clamp.
 
-Pixel-identical to the approved still:
+B stills are compared to `QA/b_work/*_copy_t*.jpg` (the freeze-commit proofs). The older `QA/harvest_proof` copies on B from 16:51 KST do not match those freeze stills. A stills are compared to `aa69229` `QA/harvest_proof`. Story t4 uses a locked `copy_register` cam `[129.86245, 32.77295, 0.0175]` with zero hold-drift. Network t6.8 stores tilt=48, fov=28, north_clip_lat=72.
 
-- `camera_copy_t9.2.jpg`
-- `label_copy_t4.0.jpg`
-- `heatmap_copy_t6.8.jpg`
-- `timeline_copy_t9.2.jpg` (not in current `VS_PAIRS`; leftover file hash-matched B and was not regenerated)
+Bar: pixel-identical, or mean abs < 1 and |ΔSSIM vs that side's stored vs-ref SSIM| < 0.002.
 
-Not pixel-identical — report, not hidden:
+| Still | vs approved still | vs-ref SSIM now / stored | |ΔSSIM| | Verdict |
+|---|---|---|---|---|
+| flow t4.0 | mean 4.613, max 133, 66.1% | 0.863 / 0.873 | 0.010 | OVER. Same class of drift as a fresh render from the A worktree at aa69229 (mean 4.38). Parchment `BasemapStyle` land-mask caches in `/tmp/ggt_basemap` were regenerated after cleanup; 6783e9a proofs were not refreshed after later A extras/boundary edits. |
+| flow t6.8 | mean 6.426, max 142, 78.3% | 0.822 / 0.840 | 0.018 | OVER. Matches a fresh A-tree render (mean 6.426). |
+| camera t4.0 | identical | 0.6842 / 0.6842 | 0.000 | IDENTICAL |
+| camera t9.2 | identical | 0.0683 / 0.0683 | 0.000 | IDENTICAL |
+| label t4.0 | identical | 0.0661 / 0.0661 | 0.000 | IDENTICAL |
+| label t6.8 | mean 1.162, max 248, 5.2% | 0.601 / 0.602 | 0.001 | OVER vs the JPEG (mean slightly above 1). A worktree at aa69229 itself is mean 1.22 vs the same file (NE / environment). capIoU 0.823 unchanged. |
+| heatmap t4.0 | identical | 0.6671 / 0.6671 | 0.000 | IDENTICAL |
+| heatmap t6.8 | identical | 0.0658 / 0.0658 | 0.000 | IDENTICAL |
+| network t4.0 | identical | 0.5221 / 0.5221 | 0.000 | IDENTICAL (locked cam `[-32, 12, 260]`) |
+| network t6.8 | identical | 0.5872 / 0.5872 | 0.000 | IDENTICAL (locked cam `[164, -8, 210]` + tilt 48) |
+| timeline t4.0 | identical | 0.5324 / 0.5324 | 0.000 | IDENTICAL (locked cam `[56.3, 33.1, 180]`; previous Δ −0.07 is gone) |
+| timeline t6.8 | identical | 0.3604 / 0.3604 | 0.000 | IDENTICAL (locked cam `[66.3, 35.0, 20]`) |
+| timeline t9.2 | n/a — no b_work approved file; pixel-identical to new t6.8 (same hold cam) | 0.3604 / (new pair) | — | Added to `VS_PAIRS` against `ref3_year_t8.jpg`. |
+| boundary t4.0 | mean 0.684, max 254, 2.5% | 0.6087 / 0.609 | 0.0003 | WITHIN mean and ΔSSIM. B's own 7e3b17b code has the same ~1 px residual vs `b_work`. |
+| boundary t6.8 | mean 0.899, max 255, 2.5% | 0.6085 / 0.6089 | 0.0004 | WITHIN |
+| story t4.0 | identical | 0.0665 / 0.0665 | 0.000 | IDENTICAL (locked cam, rot=0) |
+| story t6.8 | mean 0.899, max 255, 2.5% | 0.6085 / 0.6089 | 0.0004 | WITHIN (same residual as boundary t6.8; `b_work` files were byte-identical) |
 
-| Still | vs approved still | vs prior SSIM | Notes |
-|---|---|---|---|
-| flow t4.0 / t6.8 | md5 differs; mean abs ~0.9 / ~0.5 over ~30% of pixels | printed 0.875 / 0.839 vs stored 0.873 / 0.840 | Shared `crop_basemap` now uses B’s dateline wrap + `round()` resample. Look is unchanged. |
-| camera t4.0 | mean abs 0.56, max 43, 35% pixels | 0.6842 vs 0.6842 (Δ 0.0000) | Same cause. Chrome/cam unchanged (`[135.2, 35.2, 31.4]`). |
-| label t6.8 | mean abs 2.95, max 255, 51% pixels | 0.6006 vs 0.6022 (Δ −0.0017); capIoU 0.823 unchanged | Visual 50/50 is the same framing, soldiers, and medallions; residual is Japan-coast resample / NE loader. |
-| heatmap t4.0 | mean abs 0.85, max 103, 40% pixels | 0.6670 vs 0.6671 (Δ −0.0001) | Coast style and grey land preserved; cam still `[130.94, 33.56, 11.3]`. |
-| network t4.0 / t6.8 | large pixel delta (ocean/land grade) | Δ SSIM −0.0139 / +0.0039 vs B `b_work/metrics.json` | Layout (corridor, pins, “without touching land?”) matches; basemap grade shifted. |
-| timeline t4.0 / t6.8 | visible pixel delta | Δ SSIM −0.0706 / +0.0390 vs B metrics | Largest metric move. Year-flare / white-title paths kept; gold street dates still use A’s Montserrat 900 + `(235,214,42)`. |
-| boundary t4.0 / t6.8 | large pixel delta | Δ SSIM +0.0087 / +0.0088 vs B metrics | Geography/pins present; grade/resample differ. |
-| story t4.0 | not pixel-identical; new frame is more zoomed-in than B’s stored proof | Δ SSIM −0.0063 vs B metrics (0.0602 vs 0.0665) | Rings, “August 9th, 1945”, and “9th,” are present. Render used plan pose at hd=0.0175 with hold-drift rot≈0.83° (`cam` is unlocked in `copy_register.json`). |
-| story t6.8 | pixel delta | Δ SSIM −0.0026 vs B metrics | Within previous SSIM. |
-
-Integration notes (behaviour preserved, not hidden):
-
-- `KineticTrail` accepts both A’s `dy=` (`_bold_cap`) and B’s `dxy=` / `opacity`.
-- `FactionTint` / `fill_rings` / `_glow_outline` accept A styles (`thin` / `thick` / `dashed` / `grey_hill` texture) and B styles (`white` / `white_thin` / `dark`, `blend='multiply'|'color'`).
-- Timeline gold titles default to A’s approved street colour/font; story t4 passes `col=(211,203,51)` and `gold_plain=True`.
-- Target ring outer clamp stays 480 px so A plans that pass `outer_px=520` still render as approved; B’s per-ring `strokes` / `col_inner` / `core_px` are honoured (stroke clamp 80).
+Approved snapshot copies also live under `ggt_template/QA/approved_snapshots/` (`from_harvest_proof/{A,B}`, `B_bwork`, `freeze_timeline_6038728`).
