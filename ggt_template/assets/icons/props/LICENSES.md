@@ -1,5 +1,23 @@
 # Icon / cut-out props (camera, label, heatmap)
 
+
+## soldier_rifle_oc.png
+
+- Source: FreeSVG / Openclipart “Soldier silhouette” (black pictogram of a
+  standing soldier holding a rifle). Page:
+  https://freesvg.org/soldier-silhouette (SVG ID 62226; image
+  https://freesvg.org/img/1438847477.png). Published 2017-01-07,
+  credited to Openclipart.
+- Licence: Public Domain / CC0 (FreeSVG lists “Public Domain (CC0) · free
+  for commercial use, no attribution required”; Openclipart releases are
+  dedicated to the public domain).
+- Processing: silhouette extracted, tinted to the ref yellow
+  RGB (238, 225, 39), and given a thin dark edge so figures stay distinct
+  at grid size.
+- Commercial OK: yes (public domain / CC0).
+- Replaces `soldier_openmoji_1F9CD.png` for label t6.8 — OpenMoji standing
+  people packed into a solid yellow block and did not read as rifle-soldiers.
+
 ## soldier_openmoji_1F9CD.png
 
 - Source: OpenMoji `1F9CD` (person standing), black glyph, recolored solid yellow

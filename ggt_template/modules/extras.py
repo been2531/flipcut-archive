@@ -1107,7 +1107,8 @@ def ColorGrade(preset='brazil_warm', a=0, b=10, host=None, **override):
     e = dict(kind=KIND_GRADE, preset=str(preset), a=a, b=b, layer='grade',
              txt=f'grade:{preset}')
     for k in ('saturation', 'contrast', 'brightness', 'land_mix', 'sea_mix',
-              'land_tint', 'sea_tint', 'shade_floor', 'land_lab', 'sea_lab'):
+              'land_tint', 'sea_tint', 'shade_floor', 'land_lab', 'sea_lab',
+              'desaturate_land'):
         if k in override:
             e[k] = override[k]
     return _emit(e, host)
@@ -1244,6 +1245,15 @@ def draw_grade(fr, view, e, t):
             ocean = np.asarray(Image.fromarray(
                 (np.asarray(raw).astype(np.uint8) * 255), 'L'
             ).resize((W, H), Image.BILINEAR)) > 127
+            if e.get('desaturate_land'):
+                import cv2 as _cv2
+                arr = np.asarray(fr).copy()
+                lab = _cv2.cvtColor(arr[:, :, :3], _cv2.COLOR_RGB2LAB)
+                land = ~ocean
+                lab[land, 1] = 128
+                lab[land, 2] = 128
+                arr[:, :, :3] = _cv2.cvtColor(lab, _cv2.COLOR_LAB2RGB)
+                fr.paste(Image.fromarray(arr))
             if land_lab:
                 _apply_lab_match(fr, ~ocean, land_lab.get('mean'), land_lab.get('std'))
             if sea_lab:

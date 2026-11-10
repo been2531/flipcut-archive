@@ -18,7 +18,7 @@ TOTAL = 10.0
 # white hall south) so the camera matches ref4_dive_t8.50 / f_0055.
 NAG_LON, NAG_LAT = 129.8615, 32.7734
 HIRO_LON, HIRO_LAT = 132.455, 34.386
-SOLDIER_ICON = 'assets/icons/props/soldier_openmoji_1F9CD.png'
+SOLDIER_ICON = 'assets/icons/props/soldier_rifle_oc.png'
 CARRIER_PROP = 'uss_reagan_cvn76.png'
 STREET_HD = 0.01325  # 1.15× previous; stadium at ~27% from top
 
@@ -290,12 +290,13 @@ def plan_heatmap():
     ], TOTAL)
     el = []
     extras.ColorGrade('grey_hill', 0, 6.35, host=el, brightness=1.50,
-                      shade_floor=0.70,
-                      land_lab=dict(mean=(86.7, 133.2, 131.7), std=(18.0, 6.0, 5.5)),
-                      sea_lab=dict(mean=(66.4, 128.4, 127.9), std=(10.0, 1.8, 1.5)))
-    # Thick buffered NE Japan outline (Honshu/Kyushu/Shikoku + Ryukyu blobs).
-    coast = boundary.japan_buffered_coast(buffer_km=10.0, south_buffer_km=16.0)
-    boundary.CoastGlow(coast, 0.25, 6.35, width=18, outline_style='thick',
+                      shade_floor=0.70, desaturate_land=True,
+                      land_lab=dict(mean=(88.8, 128.0, 128.0), std=(18.0, 3.0, 3.0)),
+                      sea_lab=dict(mean=(55.0, 128.0, 128.0), std=(10.0, 1.8, 1.5)))
+    # Buffered NE Japan outline; southern islands merged with a larger buffer
+    # into 4–6 sausages. Stroke is a soft 8–10 px grey-white line.
+    coast = boundary.japan_buffered_coast(buffer_km=10.0, south_buffer_km=34.0)
+    boundary.CoastGlow(coast, 0.25, 6.35, width=9, outline_style='thick',
                        min_pts=3, min_extent=0.0, host=el)
     extras.ExplosionGlow(HIRO_LON, HIRO_LAT, a=0.4, b=6.35, r=78, host=el)
     extras.ExplosionGlow(NAG_LON, NAG_LAT, a=0.55, b=6.35, r=72, host=el)
@@ -354,7 +355,9 @@ def plan_boundary():
 def plan_label():
     """f_0055 Nagasaki rings+date+'9th,' then f_0121 medallion pair."""
     c4 = _cam_key('label', 4.0, (NAG_LON, NAG_LAT, STREET_HD), 1.2)
-    c68 = _rec('label', 6.8).get('cam') or [135.2, 28.0, 46.0]
+    # Bypass locked register cam: zoom out 1.3x (hd 46→59.8) and pan south
+    # so the red Japan mask sits smaller, higher, and matches f_0121.
+    c68 = [137.0, 24.0, 59.8]
     keys, holds = plan_glides([
         (1.2, c4[0], c4[1], c4[2]),
         (5.0, c4[0], c4[1], c4[2]),
@@ -377,16 +380,16 @@ def plan_label():
                          thick_outline=False, lab_target='japan_dive',
                          outline_style='dashed', outline_rings=jp_outline)
     extras.Medallion('Hirohito', faction='japan', a=5.70, b=TOTAL, shape='circle',
-                     x=W * 0.27, y=H * 0.38, d=0.299 * W, host=el)
+                     x=254, y=724, d=236, host=el)
     extras.Medallion('Harry S. Truman', faction='usa', a=5.70, b=TOTAL,
-                     x=W * 0.76, y=H * 0.34, d=0.253 * W, host=el)
-    _bold_cap('Japan', 5.75, TOTAL, fs=90, anchor=(W * 0.27, H * 0.50), host=el)
-    extras.CountGrid(5.80, TOTAL, n=78, rows=6, cols=13, cell=44, gap=0,
-                     aspect=1.15, overlap=8, col=(245, 196, 24),
-                     origin=(22, 1010), icon=SOLDIER_ICON, host=el)
+                     x=922, y=743, d=232, host=el)
+    _bold_cap('Japan', 5.75, TOTAL, fs=90, anchor=(243, 925), host=el)
+    extras.CountGrid(5.80, TOTAL, n=33, rows=3, cols=11, cell=46, gap=8,
+                     aspect=2.04, overlap=0, col=(238, 225, 39),
+                     origin=(33, 977), icon=SOLDIER_ICON, host=el)
     extras.CutoutProp(CARRIER_PROP, a=5.80, b=TOTAL,
-                      x=829, y=H * 0.56, w=520, rot=28, host=el)
-    _bold_cap('would', 5.80, TOTAL, fs=90, anchor=(585, 1300), host=el)
+                      x=853, y=1056, w=520, rot=28, host=el)
+    _bold_cap('would', 5.80, TOTAL, fs=90, anchor=(537, 1280), host=el)
     return keys, holds, el
 
 

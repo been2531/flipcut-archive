@@ -251,17 +251,19 @@ def _glow_outline(fr, view, rings, alpha=1.0, width=4, thick=False,
     inner = (255, 255, 255) if is_copy() else OUTLINE_WHITE
     style = str(style or 'soft')
     if style == 'thick':
-        w = max(14, min(22, int(width) or 18))
+        # Soft semi-transparent light-grey/white, ~8–10 px + faint halo.
+        # Lab target sampled from mute_4.0 outline ≈ (222, 128, 127).
+        w = max(6, min(12, int(width) or 9))
+        col = (232, 232, 230)
         for ring in rings:
             pts = project_ring(view, ring)
             if len(pts) < 2:
                 continue
             closed = pts + [pts[0]]
-            d.line(closed, fill=inner + (int(80 * alpha),), width=w + 16, joint='curve')
-            d.line(closed, fill=inner + (int(170 * alpha),), width=w + 8, joint='curve')
-            d.line(closed, fill=inner + (int(255 * alpha),), width=w, joint='curve')
+            d.line(closed, fill=col + (int(80 * alpha),), width=w + 6, joint='curve')
+            d.line(closed, fill=col + (int(220 * alpha),), width=w, joint='curve')
         if is_copy():
-            rim = rim.filter(ImageFilter.GaussianBlur(radius=2.2))
+            rim = rim.filter(ImageFilter.GaussianBlur(radius=1.3))
         fr.alpha_composite(rim)
         return
     if style == 'glow':
@@ -339,7 +341,7 @@ def japan_buffered_coast(buffer_km=10.0, south_buffer_km=16.0, simplify_deg=0.04
     import shapefile
     from shapely.geometry import shape
     from shapely.ops import unary_union
-    key = ('jp_buf', buffer_km, south_buffer_km, simplify_deg)
+    key = ('jp_buf', buffer_km, south_buffer_km, simplify_deg, 0.5)
     if key in _NE_CACHE:
         return _NE_CACHE[key]
     r = shapefile.Reader(_NE_SHP)
@@ -375,7 +377,15 @@ def japan_buffered_coast(buffer_km=10.0, south_buffer_km=16.0, simplify_deg=0.04
         blobs.append(g.buffer(buf).simplify(simplify_deg, preserve_topology=True))
     if south:
         u = unary_union([g.buffer(sbuf) for g in south])
-        blobs.extend(list(getattr(u, 'geoms', None) or [u]))
+        south_blobs = list(getattr(u, 'geoms', None) or [u])
+        # Drop leftover specks; keep the 4–6 large merged sausages.
+        for g in south_blobs:
+            if g is None or g.is_empty:
+                continue
+            minx, miny, maxx, maxy = g.bounds
+            if (maxx - minx) * (maxy - miny) < 0.5:
+                continue
+            blobs.append(g)
     rings = []
     for b in blobs:
         if b is None or b.is_empty:
