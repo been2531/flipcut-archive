@@ -125,7 +125,7 @@ LAB_TARGET = {
 
 def fill_rings(fr, view, rings, col, alpha=0.70, outline=4, texture=False,
                outline_width=None, thick_outline=False, lab_target=None,
-               outline_style='soft'):
+               outline_style='soft', outline_rings=None):
     """Saturated land fill (faction / heatmap region). Clipped to land."""
     if not rings or alpha <= 0:
         return
@@ -178,7 +178,8 @@ def fill_rings(fr, view, rings, col, alpha=0.70, outline=4, texture=False,
                              tgt.get('mean'), tgt.get('std'))
     if outline:
         w = int(outline_width) if outline_width else max(4, int(outline))
-        _glow_outline(fr, view, rings, alpha=1.0, width=w, thick=thick_outline,
+        _glow_outline(fr, view, outline_rings if outline_rings is not None else rings,
+                      alpha=1.0, width=w, thick=thick_outline,
                       style=outline_style)
 
 
@@ -241,6 +242,7 @@ def _glow_outline(fr, view, rings, alpha=1.0, width=4, thick=False,
     style='soft'  — wide layered glow (legacy)
     style='thin'  — smooth single halo (frozen camera)
     style='glow'  — thin white core plus a modest halo (heatmap)
+    style='thick' — 16–20 px bright-white rounded stroke plus a soft glow
     style='dashed'— thin dashed coast (label t6.8 / Ryukyu chain)
     """
     rim = Image.new('RGBA', (W, H), (0, 0, 0, 0))
@@ -248,6 +250,20 @@ def _glow_outline(fr, view, rings, alpha=1.0, width=4, thick=False,
     from .style import is_copy
     inner = (255, 255, 255) if is_copy() else OUTLINE_WHITE
     style = str(style or 'soft')
+    if style == 'thick':
+        w = max(14, min(22, int(width) or 18))
+        for ring in rings:
+            pts = project_ring(view, ring)
+            if len(pts) < 2:
+                continue
+            closed = pts + [pts[0]]
+            d.line(closed, fill=inner + (int(80 * alpha),), width=w + 16, joint='curve')
+            d.line(closed, fill=inner + (int(170 * alpha),), width=w + 8, joint='curve')
+            d.line(closed, fill=inner + (int(255 * alpha),), width=w, joint='curve')
+        if is_copy():
+            rim = rim.filter(ImageFilter.GaussianBlur(radius=2.2))
+        fr.alpha_composite(rim)
+        return
     if style == 'glow':
         w = max(3, min(8, int(width)))
         halo = inner + (int(100 * alpha),)
@@ -298,7 +314,8 @@ def _glow_outline(fr, view, rings, alpha=1.0, width=4, thick=False,
 
 def FactionTint(rings, a, b, faction='japan', alpha=0.70, host=None, txt='tint',
                 border_pins=True, texture=False, outline_width=None,
-                thick_outline=False, lab_target=None, outline_style='soft'):
+                thick_outline=False, lab_target=None, outline_style='soft',
+                outline_rings=None):
     col = FACTION.get(faction, FACTION['japan'])
     e = dict(kind=KIND, style='tint', rings=[list(r) for r in rings], a=a, b=b,
              faction=faction, col=col, alpha=float(alpha), txt=txt, layer='under',
@@ -306,7 +323,70 @@ def FactionTint(rings, a, b, faction='japan', alpha=0.70, host=None, txt='tint',
              texture=bool(texture), outline_width=outline_width,
              thick_outline=bool(thick_outline), lab_target=lab_target,
              outline_style=str(outline_style or 'soft'))
+    if outline_rings is not None:
+        e['outline_rings'] = [list(r) for r in outline_rings]
     return _emit(e, host)
+
+
+def japan_buffered_coast(buffer_km=10.0, south_buffer_km=16.0, simplify_deg=0.045):
+    """Buffered, simplified NE Japan land outlines (public-domain 10m admin-0).
+
+    Main islands (Honshu, Kyushu, Shikoku) are buffered separately so the
+    Inland Sea channels stay open. Southern Ryukyu/Amami islands are buffered
+    a bit more and unioned into rounded group blobs. Hokkaido is omitted
+    (off-frame / no ring in the heatmap and label t6.8 refs).
+    """
+    import shapefile
+    from shapely.geometry import shape
+    from shapely.ops import unary_union
+    key = ('jp_buf', buffer_km, south_buffer_km, simplify_deg)
+    if key in _NE_CACHE:
+        return _NE_CACHE[key]
+    r = shapefile.Reader(_NE_SHP)
+    fields = [f[0] for f in r.fields[1:]]
+    found = None
+    for rec, shp in zip(r.iterRecords(), r.iterShapes()):
+        d = dict(zip(fields, rec))
+        if str(d.get('ADMIN') or '').strip() == 'Japan':
+            found = shape(shp.__geo_interface__)
+            break
+    if found is None:
+        raise KeyError('Japan not in NE shapefile')
+    geoms = list(getattr(found, 'geoms', None) or [found])
+    buf = float(buffer_km) / 111.0
+    sbuf = float(south_buffer_km) / 111.0
+    mains, south = [], []
+    for g in geoms:
+        if g.is_empty:
+            continue
+        minx, miny, maxx, maxy = g.bounds
+        ext = (maxx - minx) * (maxy - miny)
+        cy = g.centroid.y
+        if ext >= 2.0 and cy > 41.0:
+            continue  # Hokkaido
+        if ext >= 2.0:
+            mains.append(g)
+        elif cy < 31.6 and minx < 132.5:
+            south.append(g)
+        # Skip other nearshore islets (Goto, Iki, etc.) — the ref only
+        # thick-outlines the three mains plus the Ryukyu/Amami chain.
+    blobs = []
+    for g in mains:
+        blobs.append(g.buffer(buf).simplify(simplify_deg, preserve_topology=True))
+    if south:
+        u = unary_union([g.buffer(sbuf) for g in south])
+        blobs.extend(list(getattr(u, 'geoms', None) or [u]))
+    rings = []
+    for b in blobs:
+        if b is None or b.is_empty:
+            continue
+        try:
+            b = b.simplify(simplify_deg, preserve_topology=True)
+        except Exception:
+            pass
+        rings.extend(_rings_from_geom(b, simplify=0.0))
+    _NE_CACHE[key] = rings
+    return rings
 
 
 def CoastGlow(rings, a, b, width=16, host=None, txt='coast',
@@ -599,7 +679,8 @@ def draw(fr, view, e, t):
                    outline_width=e.get('outline_width'),
                    thick_outline=bool(e.get('thick_outline')),
                    lab_target=e.get('lab_target'),
-                   outline_style=e.get('outline_style') or 'soft')
+                   outline_style=e.get('outline_style') or 'soft',
+                   outline_rings=e.get('outline_rings'))
         if e.get('border_pins', True):
             from .core import paste as _paste
             md = int(e.get('marker_d') or 50)

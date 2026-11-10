@@ -164,11 +164,11 @@ def draw_stamp(fr, view, e, t):
 
 
 def CountGrid(a, b, n=24, cell=48, gap=10, col=None, origin=None, host=None, txt='count',
-              icon=None, rows=None, cols=None, aspect=1.0):
+              icon=None, rows=None, cols=None, aspect=1.0, overlap=0):
     e = dict(kind=KIND_COUNT, a=a, b=b, n=int(n), cell=int(cell), gap=int(gap),
              col=tuple(col or GOLD), origin=origin or (W * 0.22, H * 0.38),
              txt=txt, layer='over', icon=icon, rows=rows, cols=cols,
-             aspect=float(aspect or 1.0))
+             aspect=float(aspect or 1.0), overlap=int(overlap or 0))
     return _emit(e, host)
 
 
@@ -223,7 +223,8 @@ def draw_count(fr, view, e, t):
         sc = spring(u)
         al = min(1.0, u * 1.8)
         c, r = i % cols, i // cols
-        step_y = (spr.size[1] if spr is not None else cell) + gap
+        step_y = (spr.size[1] if spr is not None else cell) + gap - int(e.get('overlap') or 0)
+        step_y = max(8, step_y)
         x = ox + c * (cell + gap)
         y = oy + r * step_y
         if not (e.get('cols') and e.get('rows')):
@@ -1106,7 +1107,7 @@ def ColorGrade(preset='brazil_warm', a=0, b=10, host=None, **override):
     e = dict(kind=KIND_GRADE, preset=str(preset), a=a, b=b, layer='grade',
              txt=f'grade:{preset}')
     for k in ('saturation', 'contrast', 'brightness', 'land_mix', 'sea_mix',
-              'land_tint', 'sea_tint', 'shade_floor'):
+              'land_tint', 'sea_tint', 'shade_floor', 'land_lab', 'sea_lab'):
         if k in override:
             e[k] = override[k]
     return _emit(e, host)
@@ -1233,6 +1234,22 @@ def draw_grade(fr, view, e, t):
     out = arr.copy()
     out[:, :, :3] = rgb.astype(np.uint8)
     fr.paste(Image.fromarray(out))
+    land_lab = e.get('land_lab')
+    sea_lab = e.get('sea_lab')
+    if land_lab or sea_lab:
+        try:
+            from .searoute import screen_ocean_mask
+            from .boundary import _apply_lab_match
+            raw = screen_ocean_mask(view, scale=0.5)
+            ocean = np.asarray(Image.fromarray(
+                (np.asarray(raw).astype(np.uint8) * 255), 'L'
+            ).resize((W, H), Image.BILINEAR)) > 127
+            if land_lab:
+                _apply_lab_match(fr, ~ocean, land_lab.get('mean'), land_lab.get('std'))
+            if sea_lab:
+                _apply_lab_match(fr, ocean, sea_lab.get('mean'), sea_lab.get('std'))
+        except Exception:
+            pass
 
 
 def _value_noise_field(h, w, cells_y, seed, ox=0.0, oy=0.0):

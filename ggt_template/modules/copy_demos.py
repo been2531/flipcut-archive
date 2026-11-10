@@ -289,23 +289,14 @@ def plan_heatmap():
         (7.2, c68[0], c68[1], c68[2]),
     ], TOTAL)
     el = []
-    extras.ColorGrade('grey_hill', 0, 6.35, host=el,
-                      brightness=1.70, shade_floor=0.80)
-    rings = boundary.country_rings('Japan')
-    # Main islands: visible thin white glow (style 'glow', not frozen camera 'thin').
-    boundary.CoastGlow(rings, 0.25, 6.35, width=6, outline_style='glow',
-                       min_pts=40, min_extent=0.50, host=el)
-    # Ryukyu chain south of Kyushu — dashed outlines, no speck-dots.
-    south = []
-    for r in rings:
-        xs = [p[0] for p in r]
-        ys = [p[1] for p in r]
-        ext = (max(xs) - min(xs)) * (max(ys) - min(ys))
-        if ext >= 0.06 and len(r) >= 7 and (sum(ys) / len(ys)) < 31.5:
-            south.append(r)
-    if south:
-        boundary.CoastGlow(south, 0.25, 6.35, width=4, outline_style='dashed',
-                           min_pts=1, min_extent=0.0, host=el)
+    extras.ColorGrade('grey_hill', 0, 6.35, host=el, brightness=1.50,
+                      shade_floor=0.70,
+                      land_lab=dict(mean=(86.7, 133.2, 131.7), std=(18.0, 6.0, 5.5)),
+                      sea_lab=dict(mean=(66.4, 128.4, 127.9), std=(10.0, 1.8, 1.5)))
+    # Thick buffered NE Japan outline (Honshu/Kyushu/Shikoku + Ryukyu blobs).
+    coast = boundary.japan_buffered_coast(buffer_km=10.0, south_buffer_km=16.0)
+    boundary.CoastGlow(coast, 0.25, 6.35, width=18, outline_style='thick',
+                       min_pts=3, min_extent=0.0, host=el)
     extras.ExplosionGlow(HIRO_LON, HIRO_LAT, a=0.4, b=6.35, r=78, host=el)
     extras.ExplosionGlow(NAG_LON, NAG_LAT, a=0.55, b=6.35, r=72, host=el)
     _bold_cap('Hiroshima', 0.85, 6.3, fs=42, lon=HIRO_LON, lat=HIRO_LAT, dy=58, host=el)
@@ -379,23 +370,23 @@ def plan_label():
     _bold_cap('9th,', 2.10, 5.15, y=1360, fs=88, host=el)
     extras.ColorGrade('ge_teal', 5.45, TOTAL, host=el)
     jp = boundary.country_rings('Japan')
-    # f_0121 red mask is Japan only; China/Korea stay satellite with just
-    # small edge slivers (not a full mainland fill).
+    # Fill all of Japan, but do not outline Hokkaido (no ring in f_0121).
+    jp_outline = [r for r in jp if (sum(p[1] for p in r) / len(r)) < 41.2]
     boundary.FactionTint(jp, 5.55, TOTAL, faction='japan', alpha=0.78, host=el,
                          border_pins=False, texture=True, outline_width=3,
                          thick_outline=False, lab_target='japan_dive',
-                         outline_style='dashed')
+                         outline_style='dashed', outline_rings=jp_outline)
     extras.Medallion('Hirohito', faction='japan', a=5.70, b=TOTAL, shape='circle',
                      x=W * 0.27, y=H * 0.38, d=0.299 * W, host=el)
     extras.Medallion('Harry S. Truman', faction='usa', a=5.70, b=TOTAL,
                      x=W * 0.76, y=H * 0.34, d=0.253 * W, host=el)
     _bold_cap('Japan', 5.75, TOTAL, fs=90, anchor=(W * 0.27, H * 0.50), host=el)
-    extras.CountGrid(5.80, TOTAL, n=36, rows=4, cols=9, cell=64, gap=0,
-                     aspect=1.25, col=(245, 196, 24), origin=(32, 1048),
-                     icon=SOLDIER_ICON, host=el)
+    extras.CountGrid(5.80, TOTAL, n=78, rows=6, cols=13, cell=44, gap=0,
+                     aspect=1.15, overlap=8, col=(245, 196, 24),
+                     origin=(22, 1010), icon=SOLDIER_ICON, host=el)
     extras.CutoutProp(CARRIER_PROP, a=5.80, b=TOTAL,
-                      x=W * 0.70, y=H * 0.56, w=520, rot=28, host=el)
-    _bold_cap('would', 5.80, TOTAL, y=1375, fs=90, host=el)
+                      x=829, y=H * 0.56, w=520, rot=28, host=el)
+    _bold_cap('would', 5.80, TOTAL, fs=90, anchor=(585, 1300), host=el)
     return keys, holds, el
 
 
