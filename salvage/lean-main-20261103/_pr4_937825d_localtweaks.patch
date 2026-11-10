@@ -1,0 +1,693 @@
+diff --git a/next6/eng_test/geo_template/PROD_TIME_LOG.json b/next6/eng_test/geo_template/PROD_TIME_LOG.json
+index 0d4bbd5..2057475 100644
+--- a/next6/eng_test/geo_template/PROD_TIME_LOG.json
++++ b/next6/eng_test/geo_template/PROD_TIME_LOG.json
+@@ -1,3 +1,50 @@
+ {
+-  "builds": []
+-}
++ "builds": [
++  {
++   "slug": "almost-touch-countdown-lean",
++   "total_s": 498.3,
++   "release": true,
++   "at": "2026-11-03 18:27:39 KST",
++   "stages": [
++    {
++     "stage": "render",
++     "s": 487.28,
++     "status": "ok"
++    },
++    {
++     "stage": "mix",
++     "s": 6.62,
++     "status": "ok"
++    },
++    {
++     "stage": "qc",
++     "s": 4.22,
++     "status": "ok"
++    },
++    {
++     "stage": "package",
++     "s": 0.13,
++     "status": "ok"
++    }
++   ]
++  },
++  {
++   "slug": "almost-touch-countdown-lean-tts",
++   "total_s": 349.7,
++   "release": true,
++   "at": "2026-11-03 18:34:10 KST",
++   "stages": [
++    {
++     "stage": "spec",
++     "s": 0.0,
++     "status": "ok"
++    },
++    {
++     "stage": "tts",
++     "s": 349.74,
++     "status": "ok"
++    }
++   ]
++  }
++ ]
++}
+\ No newline at end of file
+diff --git a/next6/eng_test/geo_template/assets/blender_src/bake_3d_vehicles.py b/next6/eng_test/geo_template/assets/blender_src/bake_3d_vehicles.py
+index 63e01cb..1d992a9 100644
+--- a/next6/eng_test/geo_template/assets/blender_src/bake_3d_vehicles.py
++++ b/next6/eng_test/geo_template/assets/blender_src/bake_3d_vehicles.py
+@@ -2,7 +2,7 @@
+ Native heading for every asset = +X (bow / nose points RIGHT in the PNG, 0 deg) so on-map rot_deg == heading."""
+ import bpy, bmesh, math, random, sys, os
+ from mathutils import Vector
+-OUT="/workspace/next6/eng_test/geo_template/assets/icons_hf"
++OUT="/workspace/lean_main/next6/eng_test/geo_template/assets/icons_hf"
+ def reset():
+     bpy.ops.wm.read_factory_settings(use_empty=True)
+     sc=bpy.context.scene; sc.render.engine="CYCLES"; sc.cycles.device="CPU"; sc.cycles.samples=64
+diff --git a/next6/eng_test/geo_template/fc_assets.py b/next6/eng_test/geo_template/fc_assets.py
+index 47f5f70..b207850 100644
+--- a/next6/eng_test/geo_template/fc_assets.py
++++ b/next6/eng_test/geo_template/fc_assets.py
+@@ -4,7 +4,7 @@ any render, and warms every per-process sprite/texture cache so fc_render's fork
+     check(spec)              -> dict(ok, missing[], used[])   (photos, logo cards, Blender-baked 3D vehicle sprites)
+     warm(ep)                 -> prebakes FBM/plume/wake textures + vehicle sprites used by the episode's actors"""
+ import os, glob
+-ASSETS = "/workspace/next6/eng_test/geo_template/assets"
++ASSETS = "/workspace/lean_main/next6/eng_test/geo_template/assets"
+ # Blender/Cycles-baked PBR sprites that fc_actors / ggt_cinema_skills draw for each actor family
+ VEHICLE_SPRITES = {
+     "ShipVoyageFX": ["icons_hf/cargo_ship_3d_topdown.png"],
+diff --git a/next6/eng_test/geo_template/fc_render.py b/next6/eng_test/geo_template/fc_render.py
+index 29c198b..3b82fa9 100644
+--- a/next6/eng_test/geo_template/fc_render.py
++++ b/next6/eng_test/geo_template/fc_render.py
+@@ -15,7 +15,7 @@ import os, sys, json, hashlib, time, math, subprocess, numpy as np
+ 
+ ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "15", "-pix_fmt", "yuv420p"]   # identical to epkit 'part'
+ TPL = os.path.dirname(os.path.abspath(__file__))
+-ROOT = "/workspace/next6/eng_test"
++ROOT = "/workspace/lean_main/next6/eng_test"
+ 
+ # ------------------------------------------------------------------ signatures
+ def _stable(o, depth=0):
+diff --git a/next6/eng_test/geo_template/fc_spec.py b/next6/eng_test/geo_template/fc_spec.py
+index 6da3b93..24f35f3 100644
+--- a/next6/eng_test/geo_template/fc_spec.py
++++ b/next6/eng_test/geo_template/fc_spec.py
+@@ -1,7 +1,7 @@
+ """fc_spec — declarative episode spec (JSON) -> GGT episode.  Stage 1 + 5 of flipcut.py (spec, timeline/actor build).
+ 
+ An episode folder needs only:  lines.json (script), ggt/episode.json (this spec), ggt/ep_ggt.py (3-line shim):
+-    import sys; sys.path.insert(0,"/workspace/next6/eng_test/geo_template")
++    import sys; sys.path.insert(0,"/workspace/lean_main/next6/eng_test/geo_template")
+     import fc_spec; globals().update(fc_spec.load(__file__))
+     if __name__=="__main__": fc_spec.run(globals())
+ Spec value mini-language (inside actor args / camera / extra_sfx):
+diff --git a/next6/eng_test/geo_template/flipcut.py b/next6/eng_test/geo_template/flipcut.py
+index c2caffe..de30258 100644
+--- a/next6/eng_test/geo_template/flipcut.py
++++ b/next6/eng_test/geo_template/flipcut.py
+@@ -349,7 +349,7 @@ def main(argv):
+         import fc_lines as _FL
+         _FL.dump_lines(f"{ggt}/lines.json", lines, locked=bool(_o("--lock")))
+         open(f"{ggt}/ep_ggt.py", "w").write(
+-            'import sys; sys.path.insert(0,"/workspace/next6/eng_test/geo_template")\n'
++            'import sys; sys.path.insert(0,"/workspace/lean_main/next6/eng_test/geo_template")\n'
+             'import fc_spec; globals().update(fc_spec.load(__file__))\n'
+             'if __name__=="__main__": fc_spec.run(globals())\n')
+         print(f"created {epd} from template {tmpl}"); return 0
+diff --git a/next6/eng_test/geo_template/ggt_cinema_skills.py b/next6/eng_test/geo_template/ggt_cinema_skills.py
+index 6dd9ff5..5efb475 100644
+--- a/next6/eng_test/geo_template/ggt_cinema_skills.py
++++ b/next6/eng_test/geo_template/ggt_cinema_skills.py
+@@ -18,7 +18,7 @@ _ARCH_CACHE = {}
+ def hf_img(name):
+     if name in _HF_CACHE:
+         return _HF_CACHE[name]
+-    p = f"/workspace/next6/eng_test/geo_template/assets/icons_hf/{name}.png"
++    p = f"/workspace/lean_main/next6/eng_test/geo_template/assets/icons_hf/{name}.png"
+     im = skia.Image.open(p) if os.path.exists(p) else None
+     _HF_CACHE[name] = im
+     return im
+@@ -29,7 +29,7 @@ def archival_sticker(filename, w, h, circle=False, rim_px=8, tint_sepia=False):
+     key = (filename, int(w), int(h), bool(circle), int(rim_px), bool(tint_sepia))
+     if key in _ARCH_CACHE:
+         return _ARCH_CACHE[key]
+-    p = f"/workspace/next6/eng_test/geo_template/assets/archival/{filename}"
++    p = f"/workspace/lean_main/next6/eng_test/geo_template/assets/archival/{filename}"
+     pil = Image.open(p).convert("RGB")
+     pil = ImageOps.fit(pil, (int(w), int(h)), Image.LANCZOS, centering=(0.5, 0.38))
+     arr = np.asarray(pil).astype(np.float32)
+@@ -293,7 +293,7 @@ def logo_card_sticker(fname, w=220, h=96, pad=14, rim_px=5, circle=False, bg_col
+     key = ("logo_card_v1", fname, int(w), int(h), int(pad), int(rim_px), bool(circle), tuple(bg_col))
+     if key in _ARCH_CACHE:
+         return _ARCH_CACHE[key]
+-    p = f"/workspace/next6/eng_test/geo_template/assets/archival/{fname}"
++    p = f"/workspace/lean_main/next6/eng_test/geo_template/assets/archival/{fname}"
+     im = Image.open(p).convert("RGBA")
+     avail_w = max(16, int(w - 2 * pad))
+     avail_h = max(16, int(h - 2 * pad))
+@@ -363,7 +363,7 @@ def _lib_sticker(rel_path, target_px=96, rim_px=4):
+     key = (rel_path, int(target_px), int(rim_px))
+     if key in _LIB_SPRITE_CACHE:
+         return _LIB_SPRITE_CACHE[key]
+-    p = f"/workspace/next6/eng_test/geo_template/assets/{rel_path}"
++    p = f"/workspace/lean_main/next6/eng_test/geo_template/assets/{rel_path}"
+     pil = Image.open(p).convert("RGBA")
+     sc = float(target_px) / max(1, max(pil.size))
+     nw, nh = max(1, int(round(pil.width * sc))), max(1, int(round(pil.height * sc)))
+@@ -522,7 +522,7 @@ def _asset_sprite(name, target_len_px):
+     key = (name, int(target_len_px))
+     if key in _ASSET_CACHE:
+         return _ASSET_CACHE[key]
+-    pil = Image.open(f"/workspace/next6/eng_test/geo_template/assets/icons_hf/{name}.png").convert("RGBA")
++    pil = Image.open(f"/workspace/lean_main/next6/eng_test/geo_template/assets/icons_hf/{name}.png").convert("RGBA")
+     a = np.asarray(pil)[..., 3]
+     ys, xs = np.where(a > 12)
+     pil = pil.crop((int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1))
+diff --git a/next6/eng_test/geo_template/gt.py b/next6/eng_test/geo_template/gt.py
+index 327f176..06e77a3 100644
+--- a/next6/eng_test/geo_template/gt.py
++++ b/next6/eng_test/geo_template/gt.py
+@@ -6,7 +6,7 @@ and calls run(Episode(...)).  Times can be numbers or anchors made with at("L03"
+ See README.md for the full spec."""
+ import os,sys,math,json,pickle,numpy as np,skia
+ HERE=os.path.dirname(os.path.abspath(__file__))
+-sys.path.insert(0,"/workspace/next6/eng_test/remake/geo3d"); sys.path.insert(0,HERE)
++sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake/geo3d"); sys.path.insert(0,HERE)
+ from epkit import Scene,Timeline,fade,seg,pop,M,W,H,FPS,clamp,ease,eio,eo,spring,SAMP
+ import fx, props as R
+ CY=M.CY
+diff --git a/next6/eng_test/geo_template/pronunciations.json b/next6/eng_test/geo_template/pronunciations.json
+index 8eaf02e..8f08fcf 100644
+--- a/next6/eng_test/geo_template/pronunciations.json
++++ b/next6/eng_test/geo_template/pronunciations.json
+@@ -471,5 +471,45 @@
+   "tested": "2026-10-29",
+   "bad": null,
+   "note": "hormuz-chokepoint TTS take 0 WER 0 (Whisper heard it verbatim)"
++ },
++ "Djibouti": {
++  "tts": "Djibouti",
++  "tested": true,
++  "note": "plain spelling; Whisper medium.en heard it verbatim in almost-touch-countdown takes 2026-11-03 (Supertonic M1, speed 1.0)"
++ },
++ "Venezuela": {
++  "tts": "Venezuela",
++  "tested": true,
++  "note": "plain spelling; Whisper medium.en heard it verbatim in almost-touch-countdown takes 2026-11-03 (Supertonic M1, speed 1.0)"
++ },
++ "Trinidad": {
++  "tts": "Trinidad",
++  "tested": true,
++  "note": "plain spelling; Whisper medium.en heard it verbatim in almost-touch-countdown takes 2026-11-03 (Supertonic M1, speed 1.0)"
++ },
++ "Denmark": {
++  "tts": "Denmark",
++  "tested": true,
++  "note": "plain spelling; Whisper medium.en heard it verbatim in almost-touch-countdown takes 2026-11-03 (Supertonic M1, speed 1.0)"
++ },
++ "Sweden": {
++  "tts": "Sweden",
++  "tested": true,
++  "note": "plain spelling; Whisper medium.en heard it verbatim in almost-touch-countdown takes 2026-11-03 (Supertonic M1, speed 1.0)"
++ },
++ "Australia": {
++  "tts": "Australia",
++  "tested": true,
++  "note": "plain spelling; Whisper medium.en heard it verbatim in almost-touch-countdown takes 2026-11-03 (Supertonic M1, speed 1.0)"
++ },
++ "Papua New Guinea": {
++  "tts": "Papua New Guinea",
++  "tested": true,
++  "note": "plain spelling; Whisper medium.en heard it verbatim in almost-touch-countdown takes 2026-11-03 (Supertonic M1, speed 1.0)"
++ },
++ "America": {
++  "tts": "America",
++  "tested": true,
++  "note": "plain spelling; Whisper medium.en heard it verbatim in almost-touch-countdown takes 2026-11-03 (Supertonic M1, speed 1.0)"
+  }
+ }
+\ No newline at end of file
+diff --git a/next6/eng_test/geo_template/qc_gt.py b/next6/eng_test/geo_template/qc_gt.py
+index bcdfd0d..05698e0 100644
+--- a/next6/eng_test/geo_template/qc_gt.py
++++ b/next6/eng_test/geo_template/qc_gt.py
+@@ -3,15 +3,15 @@ Template QC: motion/static %, visual-change interval, loudness, Hangul OCR, loop
+ (Laplacian variance on the full-res luma, caption band masked) vs references, contact sheet, side-by-side vs the
+ benchmark (GeoGlobeTales xAiHu447QUg) + B1v3 baseline.  Writes measure.json, sharpness.json, contact.jpg, compare_vs_refs.jpg."""
+ import sys,os,json,subprocess,numpy as np
+-sys.path.insert(0,"/workspace/next6/eng_test/remake/geo3d")
++sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake/geo3d")
+ from PIL import Image,ImageDraw,ImageFont
+ import importlib.util
+-spec=importlib.util.spec_from_file_location("qcm","/workspace/next6/eng_test/remake/geo3d/qc.py")
+-src=open("/workspace/next6/eng_test/remake/geo3d/qc.py").read().split("m=dict(file=vid")[0]
++spec=importlib.util.spec_from_file_location("qcm","/workspace/lean_main/next6/eng_test/remake/geo3d/qc.py")
++src=open("/workspace/lean_main/next6/eng_test/remake/geo3d/qc.py").read().split("m=dict(file=vid")[0]
+ src="\n".join(l for l in src.splitlines() if not l.startswith("vid,D="))
+ QC={}; exec(src+"\n",QC)        # reuse dur/motion/loud/grab only
+ vid,D=os.path.abspath(sys.argv[1]),os.path.abspath(sys.argv[2]); slug=os.path.basename(D.rstrip("/"))
+-BENCH="/workspace/next6/eng_test/research1021/benchmark/xAiHu447QUg.mp4"; B1="/workspace/next6/eng_test/remake/b1v3/b1v3.mp4"
++BENCH="/workspace/next6/eng_test/research1021/benchmark/xAiHu447QUg.mp4"; B1="/workspace/lean_main/next6/eng_test/remake/b1v3/b1v3.mp4"
+ SC=f"{D}/_qc_scratch"; os.makedirs(SC,exist_ok=True)
+ FONT=ImageFont.truetype("/usr/share/fonts/truetype/sand-box/google/Poppins/Poppins-SemiBold.ttf",22)
+ def frame_gray(f,t,w=1080,h=1920):
+@@ -26,7 +26,7 @@ def sharp_series(f,step=1.0):
+ m=dict(file=vid,dur=round(QC["dur"](vid),3),motion=QC["motion"](vid),loudness=QC["loud"](vid))
+ r=subprocess.run(["ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=width,height,bit_rate,r_frame_rate:format=bit_rate","-of","json",vid],capture_output=True,text=True)
+ pj=json.loads(r.stdout); m["video"]=dict(w=pj["streams"][0]["width"],h=pj["streams"][0]["height"],fps=pj["streams"][0]["r_frame_rate"],mbps=round(int(pj["format"]["bit_rate"])/1e6,2))
+-hs=subprocess.run(["/usr/bin/python3","/workspace/next6/eng_test/remake/hscan/scan.py",vid,slug+"_gt"],capture_output=True,text=True).stdout.strip()
++hs=subprocess.run(["/usr/bin/python3","/workspace/lean_main/next6/eng_test/remake/hscan/scan.py",vid,slug+"_gt"],capture_output=True,text=True).stdout.strip()
+ m["hangul_ocr"]=hs.splitlines()[0] if hs else "?"
+ # loop seam: first vs last frame difference relative to typical 1-frame motion
+ a=frame_gray(vid,0.0,270,480); b=frame_gray(vid,m["dur"]-0.04,270,480); c=frame_gray(vid,0.5,270,480)
+diff --git a/next6/eng_test/geo_template/stills.py b/next6/eng_test/geo_template/stills.py
+index d8e02eb..b59b680 100644
+--- a/next6/eng_test/geo_template/stills.py
++++ b/next6/eng_test/geo_template/stills.py
+@@ -1,7 +1,7 @@
+ """stills.py mp4 -> list time ranges where the frame is 'static' (qc.py metric: 6 fps, 45x80 luma mean abs diff < 0.8)"""
+ import sys,subprocess,numpy as np
+ f=sys.argv[1]; W,H,FPS=45,80,6
+-tmp=f"/workspace/next6/eng_test/geo_template/_scratch/st_{abs(hash(f))%9999}.mp4"
++tmp=f"/workspace/lean_main/next6/eng_test/geo_template/_scratch/st_{abs(hash(f))%9999}.mp4"
+ subprocess.run(["ffmpeg","-v","error","-y","-i",f,"-vf","scale=360:640","-c:v","libx264","-b:v","450k","-an",tmp],check=True)
+ raw=subprocess.run(['ffmpeg','-v','error','-i',tmp,'-vf',f'fps={FPS},scale={W}:{H},format=gray','-f','rawvideo','-'],capture_output=True).stdout
+ a=np.frombuffer(raw,np.uint8).reshape(-1,H,W).astype(float); d=np.abs(np.diff(a,axis=0)).mean(axis=(1,2))
+diff --git a/next6/eng_test/geo_template/thumbs/bgstill.py b/next6/eng_test/geo_template/thumbs/bgstill.py
+index a5b9ad4..092d96a 100644
+--- a/next6/eng_test/geo_template/thumbs/bgstill.py
++++ b/next6/eng_test/geo_template/thumbs/bgstill.py
+@@ -3,7 +3,7 @@ Used by thumb2 to get a clean background plate for the thumbnail (works for lega
+ import sys, os, re, importlib.util
+ slug, t, out = sys.argv[1], float(sys.argv[2]), sys.argv[3]
+ keep = sys.argv[4] if len(sys.argv) > 4 else "-"; hide = sys.argv[5] if len(sys.argv) > 5 else ""
+-HERE = f"/workspace/next6/eng_test/country/{slug}/ggt"; SRC = f"{HERE}/ep_ggt.py"
++HERE = f"/workspace/lean_main/next6/eng_test/country/{slug}/ggt"; SRC = f"{HERE}/ep_ggt.py"
+ os.chdir(HERE); sys.argv = [SRC]
+ spec = importlib.util.spec_from_file_location("ep_mod", SRC); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+ ep = m.ep
+diff --git a/next6/eng_test/remake/a1fb/build.py b/next6/eng_test/remake/a1fb/build.py
+index 95db0d8..f956576 100644
+--- a/next6/eng_test/remake/a1fb/build.py
++++ b/next6/eng_test/remake/a1fb/build.py
+@@ -1,7 +1,7 @@
+ import subprocess,json,re,sys
+-sys.path.insert(0,"/workspace/next6/eng_test/remake")
++sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake")
+ from ig import *
+-D="/workspace/next6/eng_test/remake/a1fb"; KIN="/workspace/wt-pair1/packages/kinetic"
++D="/workspace/lean_main/next6/eng_test/remake/a1fb"; KIN="/workspace/wt-pair1/packages/kinetic"
+ TL,MIX,SUBS,DUR,NAME=sys.argv[1],sys.argv[2],sys.argv[3],float(sys.argv[4]),sys.argv[5]
+ subprocess.run(f"cd {KIN} && npx remotion render src/index.ts HostShort {D}/{NAME}_video.mp4 --props='{{\"timeline\":\"{TL}\"}}' --muted --concurrency=4 --log=error",shell=True,check=True)
+ hdr=["[Script Info]","ScriptType: v4.00+","PlayResX: 1080","PlayResY: 1920","WrapStyle: 0","","[V4+ Styles]",
+diff --git a/next6/eng_test/remake/a1loop/mix.py b/next6/eng_test/remake/a1loop/mix.py
+index 3b8418d..bccbab9 100644
+--- a/next6/eng_test/remake/a1loop/mix.py
++++ b/next6/eng_test/remake/a1loop/mix.py
+@@ -5,8 +5,8 @@ def box(x,k):
+ PLACE=json.load(open(f"{D}/v3/place.json")); PLACE["N8"]=27.75
+ v=np.zeros(N)
+ for k,at in PLACE.items():
+-    x,_=sf.read(f"{D}/v2/tts/{k}_c.wav" if k!="N8" else "/workspace/next6/eng_test/remake/a1loop/tts/N8_c.wav"); s=int(at*SR); v[s:s+len(x)]+=x[:N-s]
+-sf.write("/workspace/next6/eng_test/remake/a1loop/voice.wav",v,SR,subtype="FLOAT")
++    x,_=sf.read(f"{D}/v2/tts/{k}_c.wav" if k!="N8" else "/workspace/lean_main/next6/eng_test/remake/a1loop/tts/N8_c.wav"); s=int(at*SR); v[s:s+len(x)]+=x[:N-s]
++sf.write("/workspace/lean_main/next6/eng_test/remake/a1loop/voice.wav",v,SR,subtype="FLOAT")
+ b,_=sf.read(f"{D}/build/bgm.wav"); b=np.pad(b,(0,N))[:N]
+ w=int(.05*SR);e=np.sqrt(box(v**2,w));act=e>0.01*e.max();rms=lambda x:np.sqrt(np.mean(x**2))+1e-12
+ sp=box(act.astype(float),int(.4*SR))>0;g=box(np.where(sp,10**(-2/20),1.),int(.25*SR))
+@@ -67,4 +67,4 @@ print("limiter max GR %.2f dB, samples touched %.3f%%"%(-20*np.log10(gl.min()),1
+ mix=mix*gl
+ for k in np.where(gl<0.85)[0][::2400]: print("GR@%.2fs %.1fdB"%(k/SR,-20*np.log10(gl[k])))
+ pk=np.abs(mix).max(); print("mix sample peak %.2f dBFS (gain %+.2f dB)"%(20*np.log10(pk),GDB))
+-sf.write("/workspace/next6/eng_test/remake/a1loop/mix.wav",np.stack([mix,mix],1),SR,subtype="FLOAT")
++sf.write("/workspace/lean_main/next6/eng_test/remake/a1loop/mix.wav",np.stack([mix,mix],1),SR,subtype="FLOAT")
+diff --git a/next6/eng_test/remake/ab/lb.py b/next6/eng_test/remake/ab/lb.py
+index c53fdcf..8503095 100644
+--- a/next6/eng_test/remake/ab/lb.py
++++ b/next6/eng_test/remake/ab/lb.py
+@@ -1,8 +1,8 @@
+ """letterbox re-render (no title, no source line): work mp4 (1080x1200 + final mix) -> 1080x1920 empty bars + own ASS captions in safe area"""
+ import sys,json,re,subprocess
+-sys.path.insert(0,"/workspace/next6/eng_test/remake")
++sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake")
+ name,work,subs,dur=sys.argv[1],sys.argv[2],sys.argv[3],float(sys.argv[4])
+-D=f"/workspace/next6/eng_test/remake/ab/{name}"; import os; os.makedirs(D,exist_ok=True)
++D=f"/workspace/lean_main/next6/eng_test/remake/ab/{name}"; import os; os.makedirs(D,exist_ok=True)
+ hdr=["[Script Info]","ScriptType: v4.00+","PlayResX: 1080","PlayResY: 1920","WrapStyle: 0","",
+  "[V4+ Styles]","Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+  "Style: Caption,Black Han Sans,64,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,-1,0,1,7,2,2,120,120,550,1","",
+diff --git a/next6/eng_test/remake/b1fb/build.py b/next6/eng_test/remake/b1fb/build.py
+index 45f09da..8e068cc 100644
+--- a/next6/eng_test/remake/b1fb/build.py
++++ b/next6/eng_test/remake/b1fb/build.py
+@@ -1,7 +1,7 @@
+ import subprocess,json,re,sys
+-sys.path.insert(0,"/workspace/next6/eng_test/remake")
++sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake")
+ from ig import *
+-D="/workspace/next6/eng_test/remake/b1fb"; SP=1.058; KIN="/workspace/wt-pair1/packages/kinetic"
++D="/workspace/lean_main/next6/eng_test/remake/b1fb"; SP=1.058; KIN="/workspace/wt-pair1/packages/kinetic"
+ TL,MIX,SUBS,DUR,NAME=sys.argv[1],sys.argv[2],sys.argv[3],float(sys.argv[4]),sys.argv[5]
+ subprocess.run(f"cd {KIN} && npx remotion render src/index.ts HostShort {D}/{NAME}_video.mp4 --props='{{\"timeline\":\"{TL}\"}}' --muted --concurrency=4 --log=error",shell=True,check=True)
+ hdr=["[Script Info]","ScriptType: v4.00+","PlayResX: 1080","PlayResY: 1920","WrapStyle: 0","","[V4+ Styles]",
+diff --git a/next6/eng_test/remake/b1fb/shots.py b/next6/eng_test/remake/b1fb/shots.py
+index 8495ab4..b7de22a 100644
+--- a/next6/eng_test/remake/b1fb/shots.py
++++ b/next6/eng_test/remake/b1fb/shots.py
+@@ -236,5 +236,5 @@ if "s10" in which:
+             surf=g if surf is None else mix(surf,g,(t-0.6)/0.25)
+         e.put(surf)
+     e.close()
+-json.dump(anchors,open(f"/workspace/next6/eng_test/remake/b1fb/build/anchors_{'_'.join(sorted(which))}.json","w"))
++json.dump(anchors,open(f"/workspace/lean_main/next6/eng_test/remake/b1fb/build/anchors_{'_'.join(sorted(which))}.json","w"))
+ print(anchors)
+diff --git a/next6/eng_test/remake/b1loop/mix.py b/next6/eng_test/remake/b1loop/mix.py
+index 01da7f4..a68cf07 100644
+--- a/next6/eng_test/remake/b1loop/mix.py
++++ b/next6/eng_test/remake/b1loop/mix.py
+@@ -5,8 +5,8 @@ def box(x,k):
+ PLACE=json.load(open(f"{D}/build/place.json")); PLACE["N11"]=35.0
+ v=np.zeros(N)
+ for k,at in PLACE.items():
+-    x,_=sf.read(f"{D}/tts/{k}_sq.wav" if k!="N11" else "/workspace/next6/eng_test/remake/b1loop/tts/N11_c.wav"); s=int(at*SR); v[s:s+len(x)]+=x[:N-s]
+-sf.write("/workspace/next6/eng_test/remake/b1loop/voice.wav",v,SR,subtype="FLOAT")
++    x,_=sf.read(f"{D}/tts/{k}_sq.wav" if k!="N11" else "/workspace/lean_main/next6/eng_test/remake/b1loop/tts/N11_c.wav"); s=int(at*SR); v[s:s+len(x)]+=x[:N-s]
++sf.write("/workspace/lean_main/next6/eng_test/remake/b1loop/voice.wav",v,SR,subtype="FLOAT")
+ b,_=sf.read(f"{D}/build/bgm.wav"); b=np.pad(b,(0,N))[:N]
+ w=int(.05*SR);e=np.sqrt(box(v**2,w));act=e>0.01*e.max();rms=lambda x:np.sqrt(np.mean(x**2))+1e-12
+ sp=box(act.astype(float),int(.4*SR))>0;g=box(np.where(sp,10**(-3/20),1.),int(.25*SR))
+@@ -63,4 +63,4 @@ rb=np.minimum(np.minimum(rb,np.r_[1,rb[:-1]]),np.r_[rb[1:],1]); gl=box(np.pad(np
+ print("limiter max GR %.2f dB, samples touched %.3f%%"%(-20*np.log10(gl.min()),100*np.mean(gl<0.999)))
+ mix=mix*gl
+ pk=np.abs(mix).max(); print("mix sample peak %.2f dBFS (gain %+.2f dB)"%(20*np.log10(pk),GDB))
+-sf.write("/workspace/next6/eng_test/remake/b1loop/mix.wav",np.stack([mix,mix],1),SR,subtype="FLOAT")
++sf.write("/workspace/lean_main/next6/eng_test/remake/b1loop/mix.wav",np.stack([mix,mix],1),SR,subtype="FLOAT")
+diff --git a/next6/eng_test/remake/b1v3/b1v3.py b/next6/eng_test/remake/b1v3/b1v3.py
+index ad6ab6b..2050799 100644
+--- a/next6/eng_test/remake/b1v3/b1v3.py
++++ b/next6/eng_test/remake/b1v3/b1v3.py
+@@ -1,12 +1,12 @@
+ """B1v3 — Korea 110V→220V, satellite map-zoom remake. Usage: b1v3.py <f0> <f1> <out.mp4> | still <t> <png>"""
+ import sys, math, json, re, subprocess, numpy as np, skia
+-sys.path.insert(0,"/workspace/next6/eng_test/remake/b1v3")
++sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake/b1v3")
+ from mapr3 import *
+ from shapely.geometry import Polygon, Point
+ from shapely.ops import unary_union
+ from shapely.prepared import prep
+ SP=1.058; TOT=36.57/SP; NF=int(round(TOT*FPS))
+-SUBS=chunk_captions(json.load(open("/workspace/next6/eng_test/remake/b1loop/subs.json")),SP,4)
++SUBS=chunk_captions(json.load(open("/workspace/lean_main/next6/eng_test/remake/b1loop/subs.json")),SP,4)
+ # ---------------- voltage classes (US DOC "Electric Current Abroad" 2002; US DOE)
+ volt=json.load(open(f"{D}/data/eca_volt.json"))
+ ALIAS={"China, Peoples Republic of":"China","Congo, Republic of":"Republic of the Congo","Czech Republic a.c.":"Czechia","Djibouti, Republic of":"Djibouti",
+diff --git a/next6/eng_test/remake/e1-octopus/ep.py b/next6/eng_test/remake/e1-octopus/ep.py
+index 8ea8320..22d85a1 100644
+--- a/next6/eng_test/remake/e1-octopus/ep.py
++++ b/next6/eng_test/remake/e1-octopus/ep.py
+@@ -1,4 +1,4 @@
+-import sys; sys.path.insert(0,"/workspace/next6/eng_test/remake")
++import sys; sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake")
+ from lib import Ep
+ L={"N1":"In Korea, this is called an [[octopus]].",
+    "N2":"One power strip, too many cords, and a [[heater]] on top.",
+diff --git a/next6/eng_test/remake/e1-octopus/ep2.py b/next6/eng_test/remake/e1-octopus/ep2.py
+index 332ee83..6e04fd3 100644
+--- a/next6/eng_test/remake/e1-octopus/ep2.py
++++ b/next6/eng_test/remake/e1-octopus/ep2.py
+@@ -1,4 +1,4 @@
+-import sys; sys.path.insert(0,"/workspace/next6/eng_test/remake")
++import sys; sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake")
+ from lib import Ep, KP
+ import ig
+ from ig import *
+diff --git a/next6/eng_test/remake/e2-flu/ep.py b/next6/eng_test/remake/e2-flu/ep.py
+index 9c10a33..bab597d 100644
+--- a/next6/eng_test/remake/e2-flu/ep.py
++++ b/next6/eng_test/remake/e2-flu/ep.py
+@@ -1,4 +1,4 @@
+-import sys; sys.path.insert(0,"/workspace/next6/eng_test/remake")
++import sys; sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake")
+ from lib import Ep
+ L={"N1":"In Korea, flu season was declared on [[September eleventh]].",
+    "N2":"And that switches on a [[special rule]].",
+diff --git a/next6/eng_test/remake/e2-flu/ep2.py b/next6/eng_test/remake/e2-flu/ep2.py
+index 1982eb9..04246a4 100644
+--- a/next6/eng_test/remake/e2-flu/ep2.py
++++ b/next6/eng_test/remake/e2-flu/ep2.py
+@@ -1,4 +1,4 @@
+-import sys; sys.path.insert(0,"/workspace/next6/eng_test/remake")
++import sys; sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake")
+ from lib2 import *
+ from ig import *
+ e,P,CH,LB=setup("e2-flu","ep.py"); T,Tw=e.T,e.Tw
+diff --git a/next6/eng_test/remake/e3-humid/ep.py b/next6/eng_test/remake/e3-humid/ep.py
+index f13ffb8..4e07bac 100644
+--- a/next6/eng_test/remake/e3-humid/ep.py
++++ b/next6/eng_test/remake/e3-humid/ep.py
+@@ -1,4 +1,4 @@
+-import sys; sys.path.insert(0,"/workspace/next6/eng_test/remake")
++import sys; sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake")
+ from lib import Ep
+ L={"N1":"In Korea, you never put [[disinfectant]] in a humidifier.",
+    "N2":"In twenty eleven, health officials told everyone to stop, while probing mysterious [[lung injuries]].",
+diff --git a/next6/eng_test/remake/e3-humid/ep2.py b/next6/eng_test/remake/e3-humid/ep2.py
+index 2b55daf..13808ab 100644
+--- a/next6/eng_test/remake/e3-humid/ep2.py
++++ b/next6/eng_test/remake/e3-humid/ep2.py
+@@ -1,4 +1,4 @@
+-import sys; sys.path.insert(0,"/workspace/next6/eng_test/remake")
++import sys; sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake")
+ from lib2 import *
+ from ig import *
+ e,P,CH,LB=setup("e3-humid","ep.py"); T,Tw=e.T,e.Tw
+diff --git a/next6/eng_test/remake/e4-bear/ep.py b/next6/eng_test/remake/e4-bear/ep.py
+index c4088ff..e5a7341 100644
+--- a/next6/eng_test/remake/e4-bear/ep.py
++++ b/next6/eng_test/remake/e4-bear/ep.py
+@@ -1,4 +1,4 @@
+-import sys; sys.path.insert(0,"/workspace/next6/eng_test/remake")
++import sys; sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake")
+ from lib import Ep, W, H
+ L={"N1":"This bear just fell asleep next to a [[fire risk]].",
+    "N2":"A heater, in a power strip, plugged into [[another power strip]].",
+diff --git a/next6/eng_test/remake/e4-bear/ep2.py b/next6/eng_test/remake/e4-bear/ep2.py
+index daaf7e7..827ac10 100644
+--- a/next6/eng_test/remake/e4-bear/ep2.py
++++ b/next6/eng_test/remake/e4-bear/ep2.py
+@@ -1,4 +1,4 @@
+-import sys; sys.path.insert(0,"/workspace/next6/eng_test/remake")
++import sys; sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake")
+ from lib2 import *
+ from ig import *
+ from lib import W as WW, H as HH
+diff --git a/next6/eng_test/remake/e5-oyster/ep.py b/next6/eng_test/remake/e5-oyster/ep.py
+index c386485..3699a06 100644
+--- a/next6/eng_test/remake/e5-oyster/ep.py
++++ b/next6/eng_test/remake/e5-oyster/ep.py
+@@ -1,4 +1,4 @@
+-import sys; sys.path.insert(0,"/workspace/next6/eng_test/remake")
++import sys; sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake")
+ from lib import Ep
+ L={"N1":"In Korea, some raw oysters say this on the pack: [[for cooking]].",
+    "N2":"That label means [[cook it]], because of norovirus.",
+diff --git a/next6/eng_test/remake/e5-oyster/ep2.py b/next6/eng_test/remake/e5-oyster/ep2.py
+index 10f7fe1..9594ab1 100644
+--- a/next6/eng_test/remake/e5-oyster/ep2.py
++++ b/next6/eng_test/remake/e5-oyster/ep2.py
+@@ -1,4 +1,4 @@
+-import sys; sys.path.insert(0,"/workspace/next6/eng_test/remake")
++import sys; sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake")
+ from lib2 import *
+ from ig import *
+ e,P,CH,LB=setup("e5-oyster","ep.py"); T,Tw=e.T,e.Tw
+diff --git a/next6/eng_test/remake/geo3d/epkit.py b/next6/eng_test/remake/geo3d/epkit.py
+index b6e6d47..2ee730d 100644
+--- a/next6/eng_test/remake/geo3d/epkit.py
++++ b/next6/eng_test/remake/geo3d/epkit.py
+@@ -1,7 +1,7 @@
+ """epkit — episode framework: TTS timeline, captions, 2D map / 3D (geo3d) cameras with matched transitions,
+ motion blur, parallel render, mix (mixkit.py), mux, measurements.  Scene scripts subclass Scene."""
+ import os,sys,json,math,subprocess,re,wave,numpy as np,skia
+-HERE=os.path.dirname(os.path.abspath(__file__)); B1V3="/workspace/next6/eng_test/remake/b1v3"
++HERE=os.path.dirname(os.path.abspath(__file__)); B1V3="/workspace/lean_main/next6/eng_test/remake/b1v3"
+ sys.path.insert(0,B1V3); sys.path.insert(0,HERE)
+ import mapr3 as M
+ from mapr3 import W,H,FPS,clamp,ease,eio,eo,spring,SAMP
+@@ -18,7 +18,7 @@ def lerp(a,b,k): return a+(b-a)*k
+ class Timeline:
+     def __init__(s,ep,gaps=None,default_gap=0.25,head=0.22,tail=0.35):
+         s.ep=ep
+-        sys.path.insert(0,"/workspace/next6/eng_test/geo_template")
++        sys.path.insert(0,"/workspace/lean_main/next6/eng_test/geo_template")
+         import fc_lines as _FL
+         _, s.lines = _FL.load_lines(f"{ep}/lines.json")
+         try:
+@@ -27,7 +27,7 @@ class Timeline:
+             s.words={}
+         if not s.words or not all(s.words.get(k) for k in s.lines):
+             try:
+-                sys.path.insert(0,"/workspace/next6/eng_test/geo_template")
++                sys.path.insert(0,"/workspace/lean_main/next6/eng_test/geo_template")
+                 import fc_wordalign as WA
+                 s.words=WA.merge_or_fallback(ep)
+             except Exception:
+diff --git a/next6/eng_test/remake/geo3d/fx.py b/next6/eng_test/remake/geo3d/fx.py
+index b74040c..083ffdc 100644
+--- a/next6/eng_test/remake/geo3d/fx.py
++++ b/next6/eng_test/remake/geo3d/fx.py
+@@ -1,6 +1,6 @@
+ """fx — screen-space infographic glyphs (no faces, no logos)."""
+ import math,numpy as np,skia,sys
+-sys.path.insert(0,"/workspace/next6/eng_test/remake/b1v3")
++sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake/b1v3")
+ import mapr3 as M
+ from mapr3 import W,H,clamp,ease,eo,spring
+ GOLD=(255,211,77); RED=(232,50,60); BLUE=(80,170,255); WHITE=(255,255,255)
+diff --git a/next6/eng_test/remake/geo3d/mkmeta.py b/next6/eng_test/remake/geo3d/mkmeta.py
+index c7bf64d..f61637c 100644
+--- a/next6/eng_test/remake/geo3d/mkmeta.py
++++ b/next6/eng_test/remake/geo3d/mkmeta.py
+@@ -1,7 +1,7 @@
+ # -*- coding: utf-8 -*-
+ """write meta.json / result.json / DESCRIPTION.md for the three country episodes (upload_remake.py format). Does NOT upload."""
+ import json,re,subprocess,os
+-C="/workspace/next6/eng_test/country"
++C="/workspace/lean_main/next6/eng_test/country"
+ S2="Satellite imagery: Sentinel-2 cloudless (https://s2maps.eu) by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0."
+ TER="Terrain: Terrain Tiles on AWS (Mapzen): SRTM, GMTED2010, ETOPO1."
+ NE="Borders and territory cut-outs: Natural Earth admin-0 / admin-1 (public domain). Ocean/globe: NASA Blue Marble."
+diff --git a/next6/eng_test/remake/geo3d/mkmeta_v1_geo3d.py b/next6/eng_test/remake/geo3d/mkmeta_v1_geo3d.py
+index 21d1fe2..174898b 100644
+--- a/next6/eng_test/remake/geo3d/mkmeta_v1_geo3d.py
++++ b/next6/eng_test/remake/geo3d/mkmeta_v1_geo3d.py
+@@ -1,7 +1,7 @@
+ # -*- coding: utf-8 -*-
+ """write meta.json / result.json / DESCRIPTION.md for the three country episodes (upload_remake.py format). Does NOT upload."""
+ import json,re,subprocess,os
+-C="/workspace/next6/eng_test/country"
++C="/workspace/lean_main/next6/eng_test/country"
+ S2="Satellite imagery: Sentinel-2 cloudless (https://s2maps.eu) by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0."
+ TER="Terrain: Terrain Tiles on AWS (Mapzen): SRTM, GMTED2010, ETOPO1."
+ NE="Borders: Natural Earth (public domain). Ocean/globe: NASA Blue Marble."
+diff --git a/next6/eng_test/remake/geo3d/mkmeta_v2_before60.py b/next6/eng_test/remake/geo3d/mkmeta_v2_before60.py
+index c83deda..a2a1bf6 100644
+--- a/next6/eng_test/remake/geo3d/mkmeta_v2_before60.py
++++ b/next6/eng_test/remake/geo3d/mkmeta_v2_before60.py
+@@ -1,7 +1,7 @@
+ # -*- coding: utf-8 -*-
+ """write meta.json / result.json / DESCRIPTION.md for the three country episodes (upload_remake.py format). Does NOT upload."""
+ import json,re,subprocess,os
+-C="/workspace/next6/eng_test/country"
++C="/workspace/lean_main/next6/eng_test/country"
+ S2="Satellite imagery: Sentinel-2 cloudless (https://s2maps.eu) by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0."
+ TER="Terrain: Terrain Tiles on AWS (Mapzen): SRTM, GMTED2010, ETOPO1."
+ NE="Borders and territory cut-outs: Natural Earth admin-0 / admin-1 (public domain). Ocean/globe: NASA Blue Marble."
+diff --git a/next6/eng_test/remake/geo3d/mkmeta_v3_before_korea_p.py b/next6/eng_test/remake/geo3d/mkmeta_v3_before_korea_p.py
+index 652f8e8..01823ba 100644
+--- a/next6/eng_test/remake/geo3d/mkmeta_v3_before_korea_p.py
++++ b/next6/eng_test/remake/geo3d/mkmeta_v3_before_korea_p.py
+@@ -1,7 +1,7 @@
+ # -*- coding: utf-8 -*-
+ """write meta.json / result.json / DESCRIPTION.md for the three country episodes (upload_remake.py format). Does NOT upload."""
+ import json,re,subprocess,os
+-C="/workspace/next6/eng_test/country"
++C="/workspace/lean_main/next6/eng_test/country"
+ S2="Satellite imagery: Sentinel-2 cloudless (https://s2maps.eu) by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0."
+ TER="Terrain: Terrain Tiles on AWS (Mapzen): SRTM, GMTED2010, ETOPO1."
+ NE="Borders and territory cut-outs: Natural Earth admin-0 / admin-1 (public domain). Ocean/globe: NASA Blue Marble."
+diff --git a/next6/eng_test/remake/geo3d/qc.py b/next6/eng_test/remake/geo3d/qc.py
+index 0c0119a..092910f 100644
+--- a/next6/eng_test/remake/geo3d/qc.py
++++ b/next6/eng_test/remake/geo3d/qc.py
+@@ -34,7 +34,7 @@ def grab(f,t,w=270):
+     im=Image.open(tmp).convert("RGB"); return im
+ m=dict(file=vid,motion=motion(vid),loudness=loud(vid),dur=round(dur(vid),3))
+ # hangul OCR
+-hs=subprocess.run([sys.executable if False else "/usr/bin/python3","/workspace/next6/eng_test/remake/hscan/scan.py",vid,slug],capture_output=True,text=True).stdout.strip()
++hs=subprocess.run([sys.executable if False else "/usr/bin/python3","/workspace/lean_main/next6/eng_test/remake/hscan/scan.py",vid,slug],capture_output=True,text=True).stdout.strip()
+ m["hangul_ocr"]=hs.splitlines()[0] if hs else "?"
+ for nm,f in REFS[:1]: m["ref_"+nm.split()[0]]=motion(f)
+ json.dump(m,open(f"{D}/measure.json","w"),indent=1); print(json.dumps(m,indent=1))
+diff --git a/next6/eng_test/remake/geo3d/tilt_samples.py b/next6/eng_test/remake/geo3d/tilt_samples.py
+index 086c344..68f0c4e 100644
+--- a/next6/eng_test/remake/geo3d/tilt_samples.py
++++ b/next6/eng_test/remake/geo3d/tilt_samples.py
+@@ -1,9 +1,9 @@
+ """Google-Earth-style tilted satellite terrain samples (real imagery on DEM, overlays only; no procedural objects)."""
+ import sys,math,json,numpy as np,skia
+-sys.path.insert(0,"/workspace/next6/eng_test/remake/geo3d")
++sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake/geo3d")
+ from epkit import *
+ import fx
+-OUT="/workspace/next6/eng_test/country/samples"
++OUT="/workspace/lean_main/next6/eng_test/country/samples"
+ def shoot(e,cam,over,name):
+     cam=cam[1] if isinstance(cam,tuple) else cam
+     eye,up=cam_eye(cam); a=e.render(eye,cam["tgt"],fov=cam["fov"],up=up)
+@@ -14,7 +14,7 @@ def haze_day(e,fogd):
+     e.sky_top=(0.32,0.52,0.86); e.sky_hor=(0.80,0.86,0.94); e.fogc=(0.78,0.84,0.92); e.fogd=fogd; e.night=0.0; e.bright=1.02
+     e.sun=np.array([0.45,-0.55,0.70]); e.sun/=np.linalg.norm(e.sun)
+ # ---------------- Netherlands: real PDOK aerial (gates visible) on DEM
+-A="/workspace/next6/eng_test/country/netherlands-maeslant/build/assets"
++A="/workspace/lean_main/next6/eng_test/country/netherlands-maeslant/build/assets"
+ GJ=json.load(open(f"{A}/gates.json")); FR=G.Frame(*GJ["origin"])
+ e=G.Engine(W,H,samples=4,shadow_res=2048)
+ e.add_terrain(FR,"ms_s2_13",demname="ms_dem12",grid=257,relief=0.5,priority=0)
+diff --git a/next6/eng_test/remake/lib.py b/next6/eng_test/remake/lib.py
+index 7673a6d..13ea28c 100644
+--- a/next6/eng_test/remake/lib.py
++++ b/next6/eng_test/remake/lib.py
+@@ -3,7 +3,7 @@ import json, os, re, subprocess, hashlib, copy, sys
+ import numpy as np, soundfile as sf
+ from PIL import Image
+ FPS=30; W,H=1080,1920; GAP=0.3; TAIL=0.55; END=2.0
+-ROOT="/workspace/next6/eng_test/remake"; KIN="/workspace/wt-pair1/packages/kinetic"; KP=KIN+"/public"; PR="/workspace/wt-pair1/video/projects"
++ROOT="/workspace/lean_main/next6/eng_test/remake"; KIN="/workspace/wt-pair1/packages/kinetic"; KP=KIN+"/public"; PR="/workspace/wt-pair1/video/projects"
+ fr=lambda s: round(s*FPS)
+ plain=lambda t: re.sub(r"\[\[|\]\]","",t)
+ STOP={"the","a","an","of","to","and","or","in","on","at","for","with","into","your","is","are","was","were","it","so","but","that","this","its"}
+diff --git a/next6/eng_test/remake/lib2.py b/next6/eng_test/remake/lib2.py
+index c1b4831..3b2a8c4 100644
+--- a/next6/eng_test/remake/lib2.py
++++ b/next6/eng_test/remake/lib2.py
+@@ -1,5 +1,5 @@
+ import re, json, os, sys
+-sys.path.insert(0,"/workspace/next6/eng_test/remake")
++sys.path.insert(0,"/workspace/lean_main/next6/eng_test/remake")
+ from lib import Ep, KP
+ import ig
+ def setup(slug,epfile):
+diff --git a/next6/eng_test/remake/queue_v1_stopped.py b/next6/eng_test/remake/queue_v1_stopped.py
+index 6d2b3bc..90b1958 100644
+--- a/next6/eng_test/remake/queue_v1_stopped.py
++++ b/next6/eng_test/remake/queue_v1_stopped.py
+@@ -1,7 +1,7 @@
+ """Retry runner for pre-approved replacement uploads (slot order). Blocks on uploadLimitExceeded and retries every 20 min.
+ Never uploads a replacement later than 1 h before its slot (then the old video stays scheduled). Never prints tokens."""
+ import json,os,subprocess,time,datetime as dt,sys
+-R="/workspace/next6/eng_test/remake"
++R="/workspace/lean_main/next6/eng_test/remake"
+ Q=[("e3-humid","8mRKSlImkhM","2026-10-22T03:00:00Z"),("e4-bear","8nT7tqiR0Jo","2026-10-22T09:00:00Z"),
+    ("e5-oyster","uzGtVmcaFvI","2026-10-23T03:00:00Z"),("ab/a1","jKAkOSv1DOw","2026-10-23T09:00:00Z"),("ab/b1","_AtwrqO6zo0","2026-10-24T09:00:00Z")]
+ def now(): return dt.datetime.now(dt.timezone.utc)
+diff --git a/next6/eng_test/remake/upload_queue.py b/next6/eng_test/remake/upload_queue.py
+index da5c277..dac8d90 100644
+--- a/next6/eng_test/remake/upload_queue.py
++++ b/next6/eng_test/remake/upload_queue.py
+@@ -3,7 +3,7 @@ Order = earliest slot first among ready eps. Cutoff: never upload later than slo
+ Guard: for every replaced slot, if old is still scheduled while new is scheduled, clear old again; within 20 min of slot, if still both, clear NEW (old stays) so two never go public.
+ Never prints tokens."""
+ import json,os,subprocess,time,datetime as dt,sys
+-sys.path.insert(0,'/workspace/next6'); R="/workspace/next6/eng_test/remake"
++sys.path.insert(0,'/workspace/next6'); R="/workspace/lean_main/next6/eng_test/remake"
+ Q=[("../rebuild/e3-humid/rb-e3","-","2026-10-22T09:00:00Z"),("../rebuild/e5-oyster/rb-e5","-","2026-10-23T03:00:00Z"),
+    ("ab/a1","jKAkOSv1DOw","2026-10-23T09:00:00Z"),("ab/b1","_AtwrqO6zo0","2026-10-24T09:00:00Z"),
+    ("../rebuild/e2-flu/rb-e2","-","2026-10-24T03:00:00Z"),("../rebuild/e1-octopus/rb-e1","-","2026-10-25T03:00:00Z"),("../rebuild/e4-heater/rb-e4","-","2026-10-26T03:00:00Z")]

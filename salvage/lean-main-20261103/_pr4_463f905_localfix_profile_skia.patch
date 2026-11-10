@@ -1,0 +1,13 @@
+diff --git a/next6/eng_test/geo_template/fc_render.py b/next6/eng_test/geo_template/fc_render.py
+index 1862a97..8561012 100644
+--- a/next6/eng_test/geo_template/fc_render.py
++++ b/next6/eng_test/geo_template/fc_render.py
+@@ -203,7 +203,7 @@ def render_video(ep, B, P=None, chunk=None, force=None):
+                 _map_t += _time.time() - t0
+                 t0 = _time.time()
+                 base = surf.makeImageSnapshot()
+-                cv = skia.Surface(_M.W, _M.H).getCanvas()
++                cv = _skia.Surface(_M.W, _M.H).getCanvas()
+                 cv.drawImage(base, 0, 0)
+                 view = ep.cam(t)[1]
+                 for a in ep.actors:

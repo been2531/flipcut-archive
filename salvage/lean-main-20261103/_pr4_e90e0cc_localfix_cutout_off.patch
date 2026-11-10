@@ -1,0 +1,13 @@
+diff --git a/next6/eng_test/geo_template/fc_layout.py b/next6/eng_test/geo_template/fc_layout.py
+index 24a4b3c..2c04f42 100644
+--- a/next6/eng_test/geo_template/fc_layout.py
++++ b/next6/eng_test/geo_template/fc_layout.py
+@@ -535,7 +535,7 @@ def solve(ep, caps=None, here=None, spec_path=None, W=W, H=H, log=None, force=Fa
+             layout["actors"].append(_layout_entry(a))
+         elif pri >= _PRI["cutout"]:
+             if _is_flag_cutout(a):
+-                placed.append(dict(actor=a, t0=t0, t1=t1, off=a.off))
++                placed.append(dict(actor=a, t0=t0, t1=t1, off=list(getattr(a, "off", (0, 0)) or (0, 0))))
+                 layout["actors"].append(_layout_entry(a))
+             else:
+                 a.t1 = a.t0
