@@ -1,0 +1,24 @@
+{
+  "slug": "bir-tawil-unclaimed",
+  "playlist": "Earth's Glitches",
+  "claims": [
+    {
+      "claim": "Bi\u02ber \u1e6caw\u012bl is about 2,072 km\u00b2 and labeled status undetermined on Britannica maps; Hala\u2019ib Triangle about 20,580 km\u00b2 claimed by Sudan under de facto Egyptian administration.",
+      "source": "Encyclopaedia Britannica Kids/Scholars \u2014 Egypt (\u1e24al\u0101\u02beib / Bi\u02ber \u1e6caw\u012bl cartographic note)",
+      "url": "https://kids.britannica.com/scholars/article/Egypt/106015",
+      "used_in": "HOOK/TWIST"
+    },
+    {
+      "claim": "1899 straight border vs 1902 administrative border; neither state claims Bir Tawil because doing so would undermine its Hala\u2019ib claim.",
+      "source": "Al Jazeera \u2014 Ever wonder why Africa\u2019s borders appear so strange? (2025-02-23)",
+      "url": "https://www.aljazeera.com/news/2025/2/23/ever-wonder-why-africas-borders-appear-so-strange",
+      "used_in": "BUILD/TWIST"
+    },
+    {
+      "claim": "Supporting long-form context on unclaimed status / colonial line history.",
+      "source": "The Guardian \u2014 Welcome to the land that no country wants (2016-03-03)",
+      "url": "https://www.theguardian.com/world/2016/mar/03/welcome-to-the-land-that-no-country-wants-bir-tawil",
+      "used_in": "supporting"
+    }
+  ]
+}

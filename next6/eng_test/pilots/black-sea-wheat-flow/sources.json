@@ -1,0 +1,24 @@
+{
+  "slug": "black-sea-wheat-flow",
+  "playlist": "Global Flows",
+  "claims": [
+    {
+      "claim": "In 2021, the Russian Federation and Ukraine accounted for about 30% of global wheat exports (Russia ~18%, Ukraine ~10%).",
+      "source": "FAO Information Note \u2014 The importance of Ukraine and the Russian Federation for global agricultural markets\u2026",
+      "url": "https://www.fao.org/fileadmin/user_upload/faoweb/2022/Info-Note-Ukraine-Russian-Federation.pdf",
+      "used_in": "HOOK/BUILD"
+    },
+    {
+      "claim": "Supporting FAO openKnowledge mirror of the same information-note family.",
+      "source": "FAO openKnowledge bitstream (Info Note mirror)",
+      "url": "https://openknowledge.fao.org/server/api/core/bitstreams/4fce6098-a3ba-4742-b8f4-685454a5d409/content",
+      "used_in": "BUILD (supporting)"
+    },
+    {
+      "claim": "Optional follow-up fact (NOT in v1 VO unless year-labeled): Russia wheat exports ~54.0 million tons in 2023/24.",
+      "source": "USDA FAS Grain: World Markets and Trade (Oct 2024 PDF family)",
+      "url": "https://www.fas.usda.gov/sites/default/files/2024-10/grain.pdf",
+      "used_in": "optional sequel"
+    }
+  ]
+}

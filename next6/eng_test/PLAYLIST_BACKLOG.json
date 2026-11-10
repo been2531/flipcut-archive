@@ -1,0 +1,878 @@
+{
+  "channel": "globeflipx",
+  "channel_id": "UCnHLNv3MZ3WuPRThbD5q8gA",
+  "updated": "2026-11-10T07:40:00+09:00",
+  "phase1_priority": [
+    "Hidden Networks",
+    "Global Flows",
+    "Earth's Glitches"
+  ],
+  "notes": "Every fact includes a source URL. Prefer topics that reuse World Map + Camera + Route/Boundary + existing models3d props. Numbers must not be invented.",
+  "playlists": {
+    "World on Edge": [
+      {
+        "topic": "If the Strait of Hormuz closed for 30 days",
+        "hook": "One fifth of the world's oil still has almost nowhere else to go.",
+        "fact": "In 2024, oil flows through Hormuz averaged ~20 million b/d (~20% of global petroleum liquids consumption); bypass pipeline spare capacity is limited (~2.6 million b/d EIA estimate).",
+        "source_url": "https://www.eia.gov/todayinenergy/detail.php?id=65504",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Boundary",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_oil_rig",
+          "pp_cargo_ship",
+          "pp_warship"
+        ]
+      },
+      {
+        "topic": "If Red Sea subsea cables went dark",
+        "hook": "Over 90% of Europe–Asia capacity still rides Red Sea cables.",
+        "fact": "TeleGeography estimates over 90% of all Europe–Asia capacity is carried by cables in the Red Sea.",
+        "source_url": "https://resources.telegeography.com/the-red-sea-a-key-subsea-cable-crossroads-under-siege",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Network",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "nasa_satellite_acrim",
+          "pp_satellite"
+        ]
+      },
+      {
+        "topic": "If the Suez Canal closed for 30 days",
+        "hook": "Asia–Europe shipping would add weeks around Africa again.",
+        "fact": "After Red Sea attacks, Cape of Good Hope detours added ~30% to voyage lengths and helped drive an estimated 11% rise in container TEU-mile demand (UNCTAD citing Clarksons).",
+        "source_url": "https://unctad.org/system/files/official-document/rmt2025ch1_en.pdf",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_cargo_ship",
+          "ship_cargo_a"
+        ]
+      },
+      {
+        "topic": "If Taiwan Strait commercial shipping froze",
+        "hook": "The busiest semiconductor island sits on a contested sea lane.",
+        "fact": "Use as scenario framing; pair with verified chip-export stats from a primary trade source before render (do not invent %).",
+        "source_url": "https://www.eia.gov/international/content/analysis/special_topics/world_oil_transit_chokepoints/",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Boundary",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_cargo_ship",
+          "pp_airplane"
+        ],
+        "needs_extra_factcheck": true
+      },
+      {
+        "topic": "If Bab el-Mandeb stayed blocked",
+        "hook": "Europe's short sea door to Asia is a single strait.",
+        "fact": "EIA: ~9.3 million b/d of crude oil and petroleum liquids transited Bab el-Mandeb in 2023.",
+        "source_url": "https://www.eia.gov/international/content/analysis/special_topics/world_oil_transit_chokepoints/",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_oil_rig",
+          "pp_cargo_ship",
+          "pp_warship"
+        ]
+      },
+      {
+        "topic": "If the Panama Canal drought cut locks again",
+        "hook": "Ships must climb 26 meters over land — only if there is water.",
+        "fact": "Reuse panama-drought episode framing; refresh numbers from ACP / EIA before re-upload.",
+        "source_url": "https://www.eia.gov/international/content/analysis/special_topics/world_oil_transit_chokepoints/",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_cargo_ship",
+          "pp_dam"
+        ]
+      }
+    ],
+    "Global Chokepoints": [
+      {
+        "topic": "Strait of Hormuz — 20 million barrels a day",
+        "hook": "Why one 39 km gap still moves about a fifth of world oil.",
+        "fact": "2024 average oil flow via Hormuz ≈ 20 million b/d (~20% of global petroleum liquids consumption).",
+        "source_url": "https://www.eia.gov/todayinenergy/detail.php?id=65504",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_oil_rig",
+          "pp_cargo_ship",
+          "pp_warship"
+        ]
+      },
+      {
+        "topic": "Strait of Malacca — the larger oil artery",
+        "hook": "Malacca moves even more oil than Hormuz.",
+        "fact": "EIA estimated ~23.7 million b/d of oil transit via Malacca in 2023.",
+        "source_url": "https://www.statista.com/chart/34642/world-maritime-chokepoints/",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_cargo_ship",
+          "ship_large"
+        ]
+      },
+      {
+        "topic": "Bab el-Mandeb — Red Sea door",
+        "hook": "Close this strait and Asia–Europe tankers detour a continent.",
+        "fact": "EIA: ~9.3 million b/d via Bab el-Mandeb in 2023.",
+        "source_url": "https://www.eia.gov/international/content/analysis/special_topics/world_oil_transit_chokepoints/",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_cargo_ship",
+          "pp_oil_rig"
+        ]
+      },
+      {
+        "topic": "Suez + SUMED as a paired chokepoint",
+        "hook": "Egypt's canal and pipeline are one system, not two escapes.",
+        "fact": "EIA treats Suez Canal, SUMED pipeline, and Bab el-Mandeb as linked routes for Persian Gulf oil to Europe/N. America.",
+        "source_url": "https://www.eia.gov/international/content/analysis/special_topics/world_oil_transit_chokepoints/",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_cargo_ship",
+          "pp_oil_rig"
+        ]
+      },
+      {
+        "topic": "Panama Canal drought physics",
+        "hook": "Why ships climb 26 m instead of sailing flat.",
+        "fact": "Existing episode panama-drought; refresh with ACP transit stats before new cut.",
+        "source_url": "https://www.eia.gov/international/content/analysis/special_topics/world_oil_transit_chokepoints/",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_cargo_ship",
+          "pp_dam",
+          "pp_bridge"
+        ]
+      },
+      {
+        "topic": "Turkish Straits — Black Sea grain door",
+        "hook": "Wheat and oil both squeeze through Istanbul's waterway.",
+        "fact": "Pair with FAO Black Sea wheat export dependence (Russia+Ukraine ~30% of world wheat exports in 2021).",
+        "source_url": "https://www.fao.org/fileadmin/user_upload/faoweb/2022/Info-Note-Ukraine-Russian-Federation.pdf",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_cargo_ship",
+          "ship_cargo_b"
+        ]
+      }
+    ],
+    "Earth's Glitches": [
+      {
+        "topic": "Bir Tawil — land nobody claims",
+        "hook": "Why neither Egypt nor Sudan wants 2,072 km² of desert.",
+        "fact": "Britannica: Biʾr Ṭawīl ~2,072 km², status undetermined; claiming it would undercut Hala'ib claims (1899 vs 1902 lines).",
+        "source_url": "https://kids.britannica.com/scholars/article/Egypt/106015",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Boundary",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_pyramid",
+          "flag_pole",
+          "tree_palm"
+        ],
+        "pilot": "bir-tawil-unclaimed"
+      },
+      {
+        "topic": "Baarle — border through the living room",
+        "hook": "One town, 30 enclaves, and houses with two house numbers.",
+        "fact": "Visit Baarle: 30 enclaves (22 Belgian in NL territory context / twin municipalities); border can cross houses; nationality follows front door.",
+        "source_url": "https://en.visitbaarle.com/locaties/enclaves-5e43f39e38374665355357fe",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Boundary",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "house_a",
+          "house_c",
+          "flag_pole"
+        ]
+      },
+      {
+        "topic": "Diomede — 3.8 km and a date line",
+        "hook": "US and Russia almost touch — and the calendar jumps.",
+        "fact": "Existing diomede-islands episode (reuse; International Date Line between islands).",
+        "source_url": "https://www.cia.gov/the-world-factbook/countries/russia/",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Boundary",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "ship_small",
+          "flag_pole"
+        ]
+      },
+      {
+        "topic": "Almost-touch neighbors countdown",
+        "hook": "Countries that come within kilometers but never share a border.",
+        "fact": "Existing almost-touch-countdown episode; verify each pair distance from primary cartographic source before rebuild.",
+        "source_url": "https://en.visitbaarle.com/informatie/overbaarle",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Boundary",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "flag_pole"
+        ]
+      },
+      {
+        "topic": "Spanish cities on Africa's coast",
+        "hook": "Ceuta and Melilla are still Spain.",
+        "fact": "Existing spain-africa-cities episode.",
+        "source_url": "https://kids.britannica.com/scholars/article/Egypt/106015",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Boundary",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "flag_pole",
+          "pp_castle",
+          "car_taxi"
+        ]
+      },
+      {
+        "topic": "Gibraltar gap with zero bridges",
+        "hook": "14 km from Europe to Africa — still no bridge.",
+        "fact": "Existing gibraltar-bridge episode.",
+        "source_url": "https://www.eia.gov/international/content/analysis/special_topics/world_oil_transit_chokepoints/",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_bridge",
+          "pp_cargo_ship",
+          "pp_warship"
+        ]
+      }
+    ],
+    "Map Paradox": [
+      {
+        "topic": "Greenland vs Africa true size",
+        "hook": "Mercator lies: Africa is ~14× Greenland.",
+        "fact": "Existing greenland-real-size episode.",
+        "source_url": "https://www.cia.gov/the-world-factbook/countries/greenland/",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Label",
+          "Story"
+        ],
+        "props": []
+      },
+      {
+        "topic": "Tibet no-fly hole",
+        "hook": "A 2.5 million km² blank on live flight maps.",
+        "fact": "Existing tibet-nofly episode; confirm elevation/ETOPS claims against airline ops docs before rebuild.",
+        "source_url": "https://www.cia.gov/the-world-factbook/countries/china/",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_airplane",
+          "pp_jet"
+        ]
+      },
+      {
+        "topic": "Closest cities that take forever to travel between",
+        "hook": "Straight-line near, journey far.",
+        "fact": "Pick a pair with official road/ferry times (e.g. Morocco–Spain cities via ferry vs air); verify before script lock.",
+        "source_url": "https://en.visitbaarle.com/informatie/overbaarle",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_airplane",
+          "car_sedan",
+          "pp_cargo_ship"
+        ],
+        "needs_extra_factcheck": true
+      },
+      {
+        "topic": "Same country, huge time-zone stretch",
+        "hook": "One passport, many clocks.",
+        "fact": "Use IANA / government time-zone maps (e.g. Russia/USA/France overseas) — verify span before render.",
+        "source_url": "https://www.cia.gov/the-world-factbook/countries/russia/",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Label",
+          "Story",
+          "Timeline"
+        ],
+        "props": [
+          "flag_pole"
+        ],
+        "needs_extra_factcheck": true
+      },
+      {
+        "topic": "Land-connected but unreachable without leaving the country",
+        "hook": "A exclave that forces an international detour.",
+        "fact": "Example candidates: Kaliningrad access, or US Point Roberts — verify with official border docs.",
+        "source_url": "https://www.cia.gov/the-world-factbook/countries/russia/",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Boundary",
+          "Route",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "flag_pole",
+          "car_sedan"
+        ],
+        "needs_extra_factcheck": true
+      },
+      {
+        "topic": "Gibraltar almost-Africa paradox",
+        "hook": "Closer than many domestic drives — still another continent.",
+        "fact": "Existing gibraltar-bridge framing.",
+        "source_url": "https://www.cia.gov/the-world-factbook/countries/gibraltar/",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_bridge",
+          "pp_airplane"
+        ]
+      }
+    ],
+    "Hidden Networks": [
+      {
+        "topic": "Red Sea cables carry >90% of Europe–Asia capacity",
+        "hook": "Your Asia–Europe video call probably swims past Yemen.",
+        "fact": "TeleGeography: over 90% of all Europe–Asia capacity is carried by Red Sea cables.",
+        "source_url": "https://resources.telegeography.com/the-red-sea-a-key-subsea-cable-crossroads-under-siege",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Network",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_submarine",
+          "pp_satellite",
+          "nasa_dish_70m"
+        ],
+        "pilot": "red-sea-europe-asia-cables"
+      },
+      {
+        "topic": "Subsea cables vs satellites — the 99% capacity story",
+        "hook": "Satellites are visible. Cables carry almost everything else.",
+        "fact": "TeleGeography mythbusting: submarine cables account for over 99% of intercontinental data traffic/capacity share vs satellite.",
+        "source_url": "https://resources.telegeography.com/2023-mythbusting-part-3?hs_amp=true",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_satellite",
+          "nasa_satellite_acrim",
+          "pp_submarine"
+        ]
+      },
+      {
+        "topic": "February 2024 Red Sea cable cuts",
+        "hook": "A few cut fibers forced Asia–Europe traffic onto detours.",
+        "fact": "HGC/BBC: multiple Red Sea cables cut; HGC estimated ~25% of Asia–Europe traffic impacted (later ISP estimates higher).",
+        "source_url": "https://www.bbc.com/news/world-middle-east-68478828",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Network",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_submarine",
+          "pp_cargo_ship"
+        ]
+      },
+      {
+        "topic": "Egypt as a terrestrial single point of failure",
+        "hook": "Cables leave the sea — and cross one desert corridor.",
+        "fact": "Industry analyses note Egypt terrestrial crossings as concentrated SPOFs for Europe–Asia systems (pair with TeleGeography Red Sea piece).",
+        "source_url": "https://resources.telegeography.com/the-red-sea-a-key-subsea-cable-crossroads-under-siege",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Boundary",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_pyramid",
+          "nasa_dish_70m"
+        ]
+      },
+      {
+        "topic": "Starlink as the visible exception",
+        "hook": "Thousands of sats still can't replace the seafloor.",
+        "fact": "Existing starlink-orbit episode; contrast with TeleGeography 99% cable share.",
+        "source_url": "https://resources.telegeography.com/2023-mythbusting-part-3?hs_amp=true",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_satellite",
+          "nasa_satellite_acrim",
+          "spacecraft_1"
+        ]
+      },
+      {
+        "topic": "GPS / GNSS as a silent network",
+        "hook": "If timing satellites blinked, finance and grids would wobble.",
+        "fact": "Needs primary GNSS/timing resilience source before script lock (do not invent outage %).",
+        "source_url": "https://www.gps.gov/systems/gps/",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Network",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_satellite",
+          "nasa_satellite_acrim"
+        ],
+        "needs_extra_factcheck": true
+      }
+    ],
+    "Global Flows": [
+      {
+        "topic": "Black Sea wheat — ~30% of world exports",
+        "hook": "Before the war, nearly a third of traded wheat left this sea.",
+        "fact": "FAO: in 2021 Russia (~18%) + Ukraine (~10%) ≈ ~30% of global wheat exports.",
+        "source_url": "https://www.fao.org/fileadmin/user_upload/faoweb/2022/Info-Note-Ukraine-Russian-Federation.pdf",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_cargo_ship",
+          "ship_cargo_a",
+          "pp_truck"
+        ],
+        "pilot": "black-sea-wheat-flow"
+      },
+      {
+        "topic": "Hormuz oil flow to Asia",
+        "hook": "Most Hormuz crude does not go west — it goes east.",
+        "fact": "EIA: ~84% of crude/condensate through Hormuz went to Asian markets in 2024.",
+        "source_url": "https://www.eia.gov/todayinenergy/detail.php?id=65504",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_oil_rig",
+          "pp_cargo_ship"
+        ]
+      },
+      {
+        "topic": "East–West container mainlanes",
+        "hook": "Over a third of box trade still rides a few ocean highways.",
+        "fact": "UNCTAD RMT: main East–West routes ~36% of global containerized trade volumes in 2023.",
+        "source_url": "https://unctad.org/system/files/official-document/rmt2024ch1_en.pdf",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_cargo_ship",
+          "ship_cargo_b",
+          "train_container"
+        ]
+      },
+      {
+        "topic": "Cape detour inflation after Red Sea attacks",
+        "hook": "Avoiding the Red Sea added ~30% to voyage length.",
+        "fact": "UNCTAD RMT 2025 ch.1 citing Clarksons: Cape detours ~+30% voyage length; ~11% boost to container TEU-mile demand.",
+        "source_url": "https://unctad.org/system/files/official-document/rmt2025ch1_en.pdf",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_cargo_ship",
+          "ship_ocean_liner"
+        ]
+      },
+      {
+        "topic": "Qatar LNG through Hormuz",
+        "hook": "About a fifth of world LNG trade also threads Hormuz.",
+        "fact": "EIA: ~one-fifth of global LNG trade transited Hormuz in 2024, primarily from Qatar.",
+        "source_url": "https://www.eia.gov/todayinenergy/detail.php?id=65504",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_oil_rig",
+          "pp_cargo_ship"
+        ]
+      },
+      {
+        "topic": "Russia record wheat exports 2023/24",
+        "hook": "One harvest season can redraw food dependence maps.",
+        "fact": "USDA FAS / reporting: Russia wheat exports ~54.0 million tons in 2023/24 (record).",
+        "source_url": "https://www.fas.usda.gov/sites/default/files/2024-10/grain.pdf",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_cargo_ship",
+          "pp_truck",
+          "train_container"
+        ]
+      }
+    ],
+    "Strategic Battlefield": [
+      {
+        "topic": "Why terrain owns a peninsula defense",
+        "hook": "Mountains and coasts decide where armies can even stand.",
+        "fact": "Needs country-specific primary military geography source before lock.",
+        "source_url": "https://www.cia.gov/the-world-factbook/",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Terrain",
+          "Route",
+          "Boundary",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_tank",
+          "pp_soldier_alt",
+          "pp_jet"
+        ],
+        "needs_extra_factcheck": true
+      },
+      {
+        "topic": "Carrier-unfriendly seas",
+        "hook": "Shallow, mined, or island-choked water changes naval math.",
+        "fact": "Needs bathymetry + doctrine sources per theater.",
+        "source_url": "https://www.eia.gov/international/content/analysis/special_topics/world_oil_transit_chokepoints/",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_warship",
+          "pp_battleship",
+          "pp_submarine"
+        ],
+        "needs_extra_factcheck": true
+      },
+      {
+        "topic": "Korea's shelter map",
+        "hook": "17,000 civilian shelters hide under everyday buildings.",
+        "fact": "Existing korea-shelters episode.",
+        "source_url": "https://www.cia.gov/the-world-factbook/countries/korea-south/",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "building_commercial_a",
+          "pp_soldier_alt"
+        ]
+      },
+      {
+        "topic": "Hormuz as a war-risk oil lane",
+        "hook": "The same strait is both a market and a battlespace.",
+        "fact": "EIA Hormuz criticality + limited bypass capacity.",
+        "source_url": "https://www.eia.gov/todayinenergy/detail.php?id=65504",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_warship",
+          "pp_oil_rig",
+          "pp_submarine"
+        ]
+      },
+      {
+        "topic": "Tibet plateau as an aviation constraint",
+        "hook": "Elevation alone can ban airliners.",
+        "fact": "Existing tibet-nofly episode.",
+        "source_url": "https://www.cia.gov/the-world-factbook/countries/china/",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_airplane",
+          "cliff_slope"
+        ]
+      },
+      {
+        "topic": "Island chain geography",
+        "hook": "Chains of islands turn oceans into corridors and traps.",
+        "fact": "Needs specific chain + primary naval geography source.",
+        "source_url": "https://www.cia.gov/the-world-factbook/",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Route",
+          "Boundary",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_warship",
+          "pp_submarine",
+          "pp_jet"
+        ],
+        "needs_extra_factcheck": true
+      }
+    ],
+    "Human Map": [
+      {
+        "topic": "Egypt's Nile ribbon",
+        "hook": "95% of people on ~4% of the land.",
+        "fact": "Existing egypt-nile-ribbon episode.",
+        "source_url": "https://kids.britannica.com/scholars/article/Egypt/106015",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Heatmap",
+          "Boundary",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "pp_pyramid",
+          "tree_palm"
+        ]
+      },
+      {
+        "topic": "World population half-map",
+        "hook": "Draw one region that holds half of humanity.",
+        "fact": "Must use latest UN World Population Prospects circle/region definition — verify before script.",
+        "source_url": "https://population.un.org/wpp/",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Heatmap",
+          "Label",
+          "Story"
+        ],
+        "props": [],
+        "needs_extra_factcheck": true
+      },
+      {
+        "topic": "Fastest-growing megacities",
+        "hook": "Where the next 10 million people appear on the map.",
+        "fact": "Use UN World Urbanization Prospects city growth rates.",
+        "source_url": "https://population.un.org/wup/",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Heatmap",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "skyscraper_a",
+          "building_commercial_d"
+        ],
+        "needs_extra_factcheck": true
+      },
+      {
+        "topic": "Empty-quarter countries",
+        "hook": "Huge land, almost no people.",
+        "fact": "Use World Bank / UN density rankings; pick one country with clear primary figure.",
+        "source_url": "https://data.worldbank.org/indicator/EN.POP.DNST",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Heatmap",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "rock_large",
+          "tree_pine"
+        ],
+        "needs_extra_factcheck": true
+      },
+      {
+        "topic": "Brasília inland capital bet",
+        "hook": "Moving a capital 930 km to empty land.",
+        "fact": "Existing brasilia-capital episode.",
+        "source_url": "https://www.cia.gov/the-world-factbook/countries/brazil/",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "skyscraper_b",
+          "building_commercial_a"
+        ]
+      },
+      {
+        "topic": "Shrinking-population nations",
+        "hook": "The map stays, the people leave.",
+        "fact": "UN WPP negative-growth list — verify top examples before script.",
+        "source_url": "https://population.un.org/wpp/",
+        "modules": [
+          "World Map",
+          "Camera",
+          "Heatmap",
+          "Timeline",
+          "Label",
+          "Story"
+        ],
+        "props": [
+          "house_a"
+        ],
+        "needs_extra_factcheck": true
+      }
+    ]
+  }
+}
