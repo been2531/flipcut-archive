@@ -42,11 +42,11 @@ LOCKED_CAM = {
     # Flow: visual locks. Automated land-IoU search wanders (wrong zoom).
     # Re-score against NE2 after the parchment grade; refine by overlay.
     'flow': {
-        # t25: Africa nudged left/down and slightly smaller vs the 84/36.2/367 lock.
-        '4.0': [86.0, 38.0, 375.0],
-        # t30: visual lock after ice-as-land. NA fills the width, Florida tip
-        # ~y=1054 (near the ship), Alaska on the left edge, ocean on the right.
-        '6.8': [-98.0, 32.0, 144.0],
+        # Solved by registering the ref tan/teal land mask into an 8192 NE2
+        # mercator world (scale + translation, rot ~ 0). Affine x/y scale
+        # ratio is ~1.00 — not a stretched 9:16 crop. Do not hand-search.
+        '4.0': [81.592, 36.296, 358.87],
+        '6.8': [-93.376, 19.680, 177.15],
     },
     'network': {
         '4.0': [-42.0, 8.0, 340.0],

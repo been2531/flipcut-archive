@@ -205,7 +205,23 @@ Do not invent a hand-built parchment fill. The Brazil refs (`ggt_brazil_cape_t25
   - Edge-IoU of NE2/NE1 coasts beat Blue Marble and Gray Earth at the same camera (0.241 vs 0.216 / 0.134).
   - The `_DR` (drainages) variant draws a river network (Mississippi, Ganges…) that the Brazil frames do not show, so the **no-drainage** `NE2_*_LC_SR_W` variant is the working copy.
 - **Confidence:** medium-high (~0.8). Same family as NE1 (Patterson) but NE1 keeps more satellite mottling; the refs look like idealized NE2 land-cover after a parchment grade. Not Stamen Watercolor/Toner (no blotchy wash, not monochrome). Not Esri/Google tiles (no street grain, illustrated coasts).
-- **How we use it:** `ParchmentBasemap` crops an NE2 mercator (same camera as the factory) and grades it; it does not stamp ref pixels.
+- **How we use it:** `BasemapStyle('parchment', ...)` (the `ParchmentBasemap` wrapper still works) crops an NE2 mercator (same camera as the factory) and grades it; it does not stamp ref pixels. Parchment is a selectable preset for history / exploration beats — not the factory default.
+
+### Basemap style presets (situational; default is satellite)
+
+`extras.BasemapStyle(style, a, b, host=..., **kw)` is the module API. Styles:
+
+| Style | Look | Default for playlist / story type |
+|---|---|---|
+| `parchment` | NE2 no-drainage + warm tan/teal grade | history; exploration routes; age of discovery; old empires |
+| `satellite` | factory mercator raster (satellite / Blue Marble grain); no parchment replacement | modern infrastructure; military; terrain |
+| `clean_vector` | flat Natural Earth land/ocean vector fill | borders; (clean data maps) |
+| `mute` | darkened, desaturated raster so overlays read clearly | data; people |
+
+`CloudVignette` and `ColorGrade` stay independent toggles — they are not baked into the basemap preset. An episode picks a style per story beat (`default_basemap_for(story_type)` in `modules/basemap_style.py` holds the aliases). If a beat does not name a style, the factory default is **`satellite`**, not parchment.
+
+Story-type aliases: `history` / `exploration` / `age_of_discovery` / `old_empires` → parchment; `infrastructure` / `military` / `terrain` → satellite; `borders` → clean_vector; `data` / `people` → mute.
+
 
 ### Caption typeface
 - **Source:** Roboto Medium (weight 500), SIL OFL, file `Roboto-VariableFont_wdth,wght.ttf`.
@@ -268,12 +284,25 @@ thumbs) and on `QA/*_chamfer_offset.jpg`.
 
 No non-rigid coast warp is applied.
 
-### Adopted cameras after the projection test
+### Adopted cameras (registration, not hand-search)
 
-No globe camera is used in `Cam` / the basemap crop. Flow locks (web mercator):
+No globe camera is used. Flow cameras are a similarity transform (scale +
+translation, rotation ≈ 0) that maps the ref clear-area tan/teal land mask
+into an 8192-wide NE2 web-mercator world land mask, then converted to
+`centre lon/lat + hd`.
 
-- t=25 / t=4.0: `(84.0, 36.2, 367.0)` — best true-coast chamfer on NE 50m vs classified ref (vector 9.18 px, land-IoU 0.733).
-- t=30 / t=6.8: `(-97.0, 24.0, 175.0)` — landmark fit so Florida sits at the bottom of the land (y ≈ 947, near mid-frame), Alaska on the left edge, Greenland off-frame (less Arctic than the old `(−99, 50, 70)` lock, which put Florida at y ≈ 1522).
+- t=25 / t=4.0: `(81.592, 36.296, 358.87)` — land-IoU 0.709, mask chamfer 13.13 px, edge-IoU 0.304.
+- t=30 / t=6.8: `(-93.376, 19.680, 177.15)` — land-IoU 0.629, mask chamfer 17.53 px, edge-IoU 0.220. Florida tip projects to ≈ (677, 900).
+
+ECC `MOTION_AFFINE` was also solved. The x/y scale ratio is **0.997–1.001**
+(no 9:16 stretch of the map). Affine’s extra freedom on t=30 was a ≈ −10°
+rotation plus shear 0.17 that raised land-IoU (0.63 → 0.84) but did **not**
+improve chamfer (17.5 → 17.6), so it is treated as overfitting and is not
+applied. A global affine is allowed; a non-rigid warp is not. We keep the
+similarity cameras.
+
+Matched clear-land RGB (eroded intersection, not a global mean):
+t=25 `(158.3, 149.1, 114.3)`, t=30 `(157.3, 147.7, 112.3)`.
 
 ### Current Flow overlay (2026-11-10 13:04 KST)
 

@@ -53,7 +53,7 @@ def _cam_key(mod, t, fallback, hold_start=1.0):
     return tuple(cam[:3])
 
 
-def _caption(text, a, b, y=1370, fs=50, col=None, host=None, weight=400, stroke=3,
+def _caption(text, a, b, y=1370, fs=50, col=None, host=None, weight=400, stroke=0,
              rec=None):
     if rec and rec.get('caption'):
         cap = rec['caption']
@@ -147,7 +147,7 @@ def plan_flow():
     pkw = dict(res=recg.get('basemap_res') or rec68.get('basemap_res') or '50m',
                simplify_deg=recg.get('simplify_deg') if recg.get('simplify_deg') is not None
                else rec68.get('simplify_deg') or 0.0,
-               relief=0.18, land_mix=0.74)
+               relief=0.16, land_mix=0.92, brightness=0.99)
     if recg.get('land_rgb'):
         pkw['land_rgb'] = tuple(int(x) for x in recg['land_rgb'])
     if recg.get('sea_rgb'):
@@ -156,7 +156,7 @@ def plan_flow():
         pkw['coast_rgb'] = tuple(int(x) for x in recg['coast_rgb'])
     if recg.get('coast_w') is not None:
         pkw['coast_w'] = int(recg['coast_w'])
-    extras.ParchmentBasemap(0, TOTAL, host=el, **pkw)
+    extras.BasemapStyle('parchment', 0, TOTAL, host=el, **pkw)
     # Green Cape route (Atlantic → around the Cape → India)
     green = [
         {'lon': -17.0, 'lat': 14.7}, {'lon': -14.0, 'lat': 4.0},

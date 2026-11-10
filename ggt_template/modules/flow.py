@@ -251,8 +251,13 @@ def draw(fr, view, e, t):
             spr = cache.get((yaw, hbin))
             if spr is None:
                 from .style import is_copy
-                h_ship = 42 if is_copy() else 86
-                spr = load_library_prop('cargo_ship', height=h_ship, yaw=yaw, with_shadow=True)
+                # Ref sailing ship is clearly visible (~76 px). cargo_ship at
+                # 42 px read as missing/tiny; use the library galleon instead.
+                h_ship = 76 if is_copy() else 86
+                ship_key = 'ship_pirate' if is_copy() else 'cargo_ship'
+                spr = load_library_prop(ship_key, height=h_ship, yaw=yaw, with_shadow=True)
+                if spr is None:
+                    spr = load_library_prop('cargo_ship', height=h_ship, yaw=yaw, with_shadow=True)
                 if spr is not None:
                     spr = spr.rotate(hbin, expand=True, resample=__import__('PIL').Image.BILINEAR)
                 cache[(yaw, hbin)] = spr

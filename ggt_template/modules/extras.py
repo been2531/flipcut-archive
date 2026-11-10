@@ -29,6 +29,7 @@ KIND_MERIDIAN = 'factory_meridian'
 KIND_GRADE = 'factory_grade'
 KIND_CLOUDS = 'factory_clouds'
 KIND_PARCHMENT = 'factory_parchment'
+KIND_BASEMAP = 'factory_basemap'
 
 MONTHS = ['January','February','March','April','May','June',
           'July','August','September','October','November','December']
@@ -378,7 +379,9 @@ def draw_kinetic(fr, view, e, t):
     if not shown:
         return
     fs = max(36, int(e.get('fs') or 40))
-    spr = text_sprite(shown, size=fs, col=e.get('col') or GOLD, stroke=int(e.get('stroke') or 6), font_path=e.get('font_path'), weight=e.get('weight'))
+    _st = e.get('stroke')
+    stroke = 6 if _st is None else int(_st)
+    spr = text_sprite(shown, size=fs, col=e.get('col') or GOLD, stroke=stroke, font_path=e.get('font_path'), weight=e.get('weight'))
     ax, ay = e.get('anchor') or (W / 2, H * 0.58)
     # ours-mode CAPGAP: keep above the lower UI band. Copy must sit on the ref y.
     from .style import is_copy
@@ -1009,11 +1012,24 @@ def CloudVignette(preset='brazil_edge', a=0, b=10, host=None, **override):
     return _emit(e, host)
 
 
-def ParchmentBasemap(a=0, b=10, host=None, **override):
-    """Replace the satellite crop with an NE parchment land/ocean + coast stroke."""
-    e = dict(kind=KIND_PARCHMENT, a=a, b=b, layer='grade', txt='parchment')
+def BasemapStyle(style='satellite', a=0, b=10, host=None, **override):
+    """Selectable basemap preset: parchment | satellite | clean_vector | mute.
+
+    Parchment is situational (history / exploration), not the default.
+    Clouds and ColorGrade stay independent — this only replaces the map body.
+    Episodes pick a style per story beat; unknown/omitted → satellite.
+    """
+    from .basemap_style import default_basemap_for
+    style = default_basemap_for(style, fallback='satellite')
+    e = dict(kind=KIND_BASEMAP, style=style, a=a, b=b, layer='grade',
+             txt=f'basemap:{style}')
     e.update({k: override[k] for k in override})
     return _emit(e, host)
+
+
+def ParchmentBasemap(a=0, b=10, host=None, **override):
+    """Back-compat wrapper. Prefer BasemapStyle('parchment', ...)."""
+    return BasemapStyle('parchment', a=a, b=b, host=host, **override)
 
 
 def draw_parchment(fr, view, e, t):
@@ -1021,8 +1037,7 @@ def draw_parchment(fr, view, e, t):
     if al <= 0:
         return
     from .basemap_style import paint_parchment
-    paint_parchment(
-        fr, view,
+    kw = dict(
         land_rgb=tuple(e.get('land_rgb') or (157, 149, 115)),
         sea_rgb=tuple(e.get('sea_rgb') or (93, 125, 127)),
         coast_rgb=tuple(e.get('coast_rgb') or (112, 108, 82)),
@@ -1031,6 +1046,31 @@ def draw_parchment(fr, view, e, t):
         simplify_deg=float(e.get('simplify_deg') or 0.0),
         relief=float(e.get('relief') if e.get('relief') is not None else 0.26),
     )
+    # These were previously dropped, so the NE2 crop stayed pale cream
+    # instead of reaching the measured warmer tan.
+    if e.get('land_mix') is not None:
+        kw['land_mix'] = float(e['land_mix'])
+    if e.get('sea_mix') is not None:
+        kw['sea_mix'] = float(e['sea_mix'])
+    if e.get('sat') is not None:
+        kw['sat'] = float(e['sat'])
+    if e.get('contrast') is not None:
+        kw['contrast'] = float(e['contrast'])
+    if e.get('brightness') is not None:
+        kw['brightness'] = float(e['brightness'])
+    paint_parchment(fr, view, **kw)
+
+
+def draw_basemap(fr, view, e, t):
+    al, _ = env(t, e['a'], e['b'], 0.05, 0.05)
+    if al <= 0:
+        return
+    from .basemap_style import paint_basemap
+    style = e.get('style') or 'satellite'
+    keys = ('land_rgb', 'sea_rgb', 'coast_rgb', 'coast_w', 'res', 'simplify_deg',
+            'relief', 'variant', 'sat', 'contrast', 'brightness', 'land_mix', 'sea_mix')
+    kw = {k: e[k] for k in keys if k in e and e[k] is not None}
+    paint_basemap(fr, view, style=style, **kw)
 
 
 def draw_grade(fr, view, e, t):
@@ -1152,10 +1192,7 @@ def _window_cover(h, w, window, softness=0.35, irreg=None):
     soft = max(float(softness), 0.08)
     edge = np.clip((ell - 0.62) / soft, 0.0, 1.0)
     edge = edge * edge * (3.0 - 2.0 * edge)
-    frame = np.minimum(np.minimum(xx, 1.0 - xx) / 0.09, np.minimum(yy, 1.0 - yy) / 0.07)
-    frame = 1.0 - np.clip(frame, 0.0, 1.0)
-    frame = frame * frame * (3.0 - 2.0 * frame)
-    return np.clip(np.maximum(edge, frame * 0.95), 0.0, 1.0), ell
+    return np.clip(edge, 0.0, 1.0), ell
 
 
 def _contour_cover(h, w, contour, softness=0.35, irreg=None):
@@ -1177,13 +1214,9 @@ def _contour_cover(h, w, contour, softness=0.35, irreg=None):
     if irreg is not None:
         clear = np.clip(clear + (irreg - 0.5) * 0.18, 0.0, 1.0)
     cover = 1.0 - clear
-    ys = (np.arange(h) + 0.5) / h
-    xs = (np.arange(w) + 0.5) / w
-    xx, yy = np.meshgrid(xs, ys)
-    frame = np.minimum(np.minimum(xx, 1.0 - xx) / 0.09, np.minimum(yy, 1.0 - yy) / 0.07)
-    frame = 1.0 - np.clip(frame, 0.0, 1.0)
-    frame = frame * frame * (3.0 - 2.0 * frame)
-    return np.clip(np.maximum(cover, frame * 0.88), 0.0, 1.0)
+    # No rectangular frame fade — that drew a hard left/top box around the
+    # lighter clear region. The blurred contour alone is the soft blob.
+    return np.clip(cover, 0.0, 1.0)
 
 
 def draw_clouds(fr, view, e, t):
@@ -1234,7 +1267,9 @@ def draw_clouds(fr, view, e, t):
         ell = None
         # Search coverage is low-res alpha>0.20; classify() after 0.97-alpha
         # + blur reads ~6–8 pp lower. Aim high so the final frame lands inside ±5 pp.
-        cover_comp = 1.18
+        # Frame-term used to add extra edge cloud (and a hard box). After
+        # removing it, aim a bit higher so coverage still lands inside ±5 pp.
+        cover_comp = 1.26
     else:
         cover, ell = _window_cover(h2, w2, window, softness=preset.get('softness') or 0.38,
                                   irreg=density)
@@ -1300,4 +1335,5 @@ DRAW = {
     KIND_GRADE: draw_grade,
     KIND_CLOUDS: draw_clouds,
     KIND_PARCHMENT: draw_parchment,
+    KIND_BASEMAP: draw_basemap,
 }

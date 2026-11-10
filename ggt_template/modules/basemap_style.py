@@ -38,6 +38,47 @@ LAKE_SHP = {
 }
 
 
+# Selectable basemap presets. Parchment is situational — never the implicit default.
+# Clouds (CloudVignette) and ColorGrade stay independent toggles.
+BASEMAP_STYLES = ('parchment', 'satellite', 'clean_vector', 'mute')
+
+# Playlist / story-type → default style. Episodes may override per beat.
+STORY_BASEMAP = {
+    'history': 'parchment',
+    'exploration': 'parchment',
+    'age_of_discovery': 'parchment',
+    'old_empires': 'parchment',
+    'infrastructure': 'satellite',
+    'military': 'satellite',
+    'terrain': 'satellite',
+    'data': 'mute',
+    'borders': 'clean_vector',
+    'people': 'mute',
+}
+
+
+def default_basemap_for(story_type, fallback='satellite'):
+    """Return the preset for a playlist/story type. Unknown types → satellite."""
+    key = str(story_type or '').strip().lower().replace(' ', '_').replace('-', '_')
+    aliases = {
+        'clean': 'clean_vector',
+        'vector': 'clean_vector',
+        'sat': 'satellite',
+        'discovery': 'parchment',
+        'empire': 'parchment',
+        'empires': 'parchment',
+        'old_empire': 'parchment',
+        'modern_infrastructure': 'satellite',
+        'border': 'clean_vector',
+    }
+    if key in BASEMAP_STYLES:
+        return key
+    if key in aliases:
+        mapped = aliases[key]
+        return mapped if mapped in STORY_BASEMAP.values() or mapped in BASEMAP_STYLES else fallback
+    return STORY_BASEMAP.get(key, aliases.get(key, fallback))
+
+
 def _read_rings(shp: Path):
     import shapefile
     if not Path(shp).is_file():
@@ -264,3 +305,84 @@ def pick_generalization(ref_land, clear, cam, edge_iou_fn, candidates=None):
             best = (res, simp, e)
     return {'res': best[0], 'simplify_deg': best[1], 'edge_iou': round(best[2], 4),
             'tried': [(round(e, 4), r, s) for e, r, s in scored]}
+
+
+
+def paint_clean_vector(fr, cam, *, land_rgb=(214, 210, 200), sea_rgb=(48, 74, 88),
+                       coast_rgb=(90, 96, 102), coast_w=1, res='50m',
+                       simplify_deg=0.0):
+    """Flat Natural Earth land/ocean fill — no raster relief. For data/borders."""
+    mask = crop_land_mask(cam, scale=1.0, res=res, simplify_deg=simplify_deg)
+    if mask.shape != (H, W):
+        mask = np.asarray(
+            Image.fromarray(mask.astype(np.uint8) * 255, 'L').resize((W, H), Image.NEAREST)
+        ) > 127
+    rgb = np.empty((H, W, 3), np.uint8)
+    rgb[:, :] = np.array(sea_rgb, np.uint8)
+    rgb[mask] = np.array(land_rgb, np.uint8)
+    cw = max(0, int(coast_w))
+    if cw > 0:
+        im = Image.fromarray(mask.astype(np.uint8) * 255, 'L')
+        k = cw * 2 + 1
+        dil = np.asarray(im.filter(ImageFilter.MaxFilter(k))) > 127
+        edge = dil & ~mask
+        rgb[edge] = np.array(coast_rgb, np.uint8)
+    out = np.asarray(fr).copy()
+    out[:, :, :3] = rgb
+    fr.paste(Image.fromarray(out))
+
+
+def paint_mute(fr, cam, *, land_rgb=(46, 48, 50), sea_rgb=(26, 32, 38),
+               sat=0.16, contrast=1.04, brightness=0.62,
+               land_mix=0.42, sea_mix=0.48, variant='nodr'):
+    """Dark desaturated raster so people, data and labels read clearly.
+
+    Recrops the factory satellite mercator (not parchment) and grades it.
+    ColorGrade may still be layered independently on top.
+    """
+    from .core import crop_basemap, build_mercator, BM_EQ, MERC_CACHE
+    try:
+        raw = crop_basemap(build_mercator(src=BM_EQ, cache=MERC_CACHE), cam)
+    except Exception:
+        raw = crop_basemap(ne2_mercator(variant), cam)
+    arr = np.asarray(raw).astype(np.float32)
+    lum = arr[:, :, 0] * 0.299 + arr[:, :, 1] * 0.587 + arr[:, :, 2] * 0.114
+    r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    ocean = ((b > r + 10) & (g > r + 2)) | ((lum < 78) & (b + 8 >= r))
+    rgb = lum[:, :, None] + (arr - lum[:, :, None]) * float(sat)
+    land = ~ocean
+    if land.any() and land_mix > 0:
+        rgb[land] = rgb[land] * (1.0 - float(land_mix)) + np.array(land_rgb, np.float32) * float(land_mix)
+    if ocean.any() and sea_mix > 0:
+        rgb[ocean] = rgb[ocean] * (1.0 - float(sea_mix)) + np.array(sea_rgb, np.float32) * float(sea_mix)
+    rgb = (rgb - 127.5) * float(contrast) + 127.5
+    rgb = np.clip(rgb * float(brightness), 0, 255)
+    out = np.asarray(fr).copy()
+    out[:, :, :3] = rgb.astype(np.uint8)
+    fr.paste(Image.fromarray(out))
+
+
+def paint_satellite(fr, cam):
+    """No replacement — the factory already composited the satellite mercator crop."""
+    return
+
+
+def paint_basemap(fr, cam, style='satellite', **kwargs):
+    """Dispatch a selectable basemap preset. Default is satellite, not parchment."""
+    style = default_basemap_for(style, fallback='satellite')
+    if style == 'parchment':
+        paint_parchment(fr, cam, **{k: v for k, v in kwargs.items()
+                                    if k in ('land_rgb', 'sea_rgb', 'coast_rgb', 'coast_w',
+                                             'res', 'simplify_deg', 'relief', 'variant',
+                                             'sat', 'contrast', 'brightness', 'land_mix',
+                                             'sea_mix')})
+    elif style == 'clean_vector':
+        paint_clean_vector(fr, cam, **{k: v for k, v in kwargs.items()
+                                       if k in ('land_rgb', 'sea_rgb', 'coast_rgb', 'coast_w',
+                                                'res', 'simplify_deg')})
+    elif style == 'mute':
+        paint_mute(fr, cam, **{k: v for k, v in kwargs.items()
+                               if k in ('land_rgb', 'sea_rgb', 'sat', 'contrast',
+                                        'brightness', 'land_mix', 'sea_mix', 'variant')})
+    else:
+        paint_satellite(fr, cam)
