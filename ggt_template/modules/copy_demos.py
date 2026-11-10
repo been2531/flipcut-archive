@@ -131,6 +131,12 @@ def _clouds(mod, t_a, t_b, host, fallback_preset='brazil_puff'):
         kw['clear_contour'] = rec['clear_contour']
     if rec.get('hole_inset') is not None:
         kw['hole_inset'] = float(rec['hole_inset'])
+    if rec.get('top_margin') is not None:
+        kw['top_margin'] = float(rec['top_margin'])
+    if rec.get('cloud_gap') is not None:
+        kw['cloud_gap'] = float(rec['cloud_gap'])
+    if rec.get('cloud_unsharp') is not None:
+        kw['cloud_unsharp'] = float(rec['cloud_unsharp'])
     extras.CloudVignette(fallback_preset, t_a, t_b, host=host, **kw)
 
 

@@ -1,9 +1,9 @@
 # Stage A copy metric
 
-Gate: SSIM ≥ 0.80 AND MAE ≤ 0.08 AND coastline **median** chamfer ≤ max(8.64 px, NE-structural-floor median) AND p90 ≤ max(24, NE-structural-floor p90 + 6) AND caption IoU ≥ 0.80 AND (if ref clouds ≥ 20%) coverage within ±5 pp AND cloud-region local-contrast (high-pass std) within ±15% of the ref. The NE-structural-floor is the chamfer of the style-smoothed NE land mask vs the classified ref at the locked camera (see HARVEST_SPEC). Mean chamfer is reported but not gated (long tails from islands / leftover ink). Edge-IoU @ 6 px is reported but not a gate (see HARVEST_SPEC projection test).
+Gate: SSIM ≥ 0.80 AND MAE ≤ 0.08 AND coastline **median** chamfer ≤ max(8.64 px, NE-structural-floor median) AND p90 ≤ max(24, NE-structural-floor p90 + 6) AND caption IoU ≥ 0.80 AND (if ref clouds ≥ 20%) coverage within ±5 pp AND cloud-region local-contrast (high-pass std) within ±15% of the ref AND cloud-region radial power-spectrum (low/high-band energy) within ±20% of the ref. Street-level (hd ≤ 0.20°, legal S2+OSM vs an Esri-looking ref): SSIM ≥ street-floor SSIM − 0.02 instead of the absolute 0.80, and MAE is not gated. The street floor is the same camera rendered with our legal stack (Sentinel-2 cloudless + OSM). Registration still uses the coast limits. Every chrome element (dates, rings, medallions, corridor, labels) must be present with matched position/size (IoU ≥ 0.8). Legal sources stay mandatory; Esri tiles stay forbidden. By-eye review is required. The NE-structural-floor is the chamfer of the style-smoothed NE land mask vs the classified ref at the locked camera (see HARVEST_SPEC). Mean chamfer is reported but not gated (long tails from islands / leftover ink). Edge-IoU @ 6 px is reported but not a gate (see HARVEST_SPEC projection test).
 A bright diff is a fail. Clouds must read as puffy cumulus, not flat fog.
 
-| module | t | SSIM | MAE | med | p90 | p90 lim | floor p90 | mean | edgeIoU | capIoU | fog ref/copy | cloudSSIM | cCon ref/copy | gate |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---|---:|---|---:|---|
-| flow | 4.0 | 0.851 | 0.063 | 5.70px | 21.11px | 27.12px | 21.12px | 9.05px | 0.310 | 0.945 | 70.7% / 67.1% | 0.910 | 6.07/5.68 | **PASS** |
-| flow | 6.8 | 0.829 | 0.063 | 9.45px | 33.92px | 39.62px | 33.62px | 13.95px | 0.237 | 0.938 | 58.2% / 58.6% | 0.869 | 5.27/5.56 | **PASS** |
+| module | t | SSIM | MAE | med | p90 | p90 lim | floor p90 | mean | edgeIoU | capIoU | fog ref/copy | cloudSSIM | cCon ref/copy | spec ref/copy | gate |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---|---:|---|---:|---|---:|---|
+| flow | 4.0 | 0.815 | 0.069 | 5.54px | 20.41px | 27.12px | 21.12px | 8.83px | 0.313 | 0.945 | 70.7% / 66.5% | 0.834 | 6.07/6.39 | 6.44/7.69 | **PASS** |
+| flow | 6.8 | 0.812 | 0.078 | 9.11px | 33.58px | 39.62px | 33.62px | 14.20px | 0.243 | 0.938 | 58.2% / 59.7% | 0.903 | 5.27/4.75 | 23.68/27.48 | **PASS** |

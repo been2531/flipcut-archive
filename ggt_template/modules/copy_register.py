@@ -18,7 +18,8 @@ from .copy_metric import (compare, gate, overlay_sheet, cloud_crop_sheet, SSIM_P
                           MAE_PASS, CHAMFER_PASS_PX, CHAMFER_PASS_FRAC,
                           CHAMFER_MED_PASS_PX, CHAMFER_P90_PASS_PX,
                           CHAMFER_P90_FLOOR_SLACK_PX, p90_pass_limit, med_pass_limit,
-                          CLOUD_CONTRAST_TOL, cloud_local_contrast)
+                          CLOUD_CONTRAST_TOL, CLOUD_SPEC_TOL, cloud_local_contrast,
+                          cloud_spectrum_ratio)
 
 REG_PATH = ROOT / 'data' / 'copy_register.json'
 QA = ROOT / 'QA'
@@ -705,6 +706,12 @@ def extra_metrics(copy_im, ref_im, cam=None, rec=None):
             out['cloud_contrast_ref'] = cr
         if cc is not None:
             out['cloud_contrast_copy'] = cc
+        sr = cloud_spectrum_ratio(ref_im, rcls['cloud'])
+        sc = cloud_spectrum_ratio(copy_im, ccls['cloud'])
+        if sr is not None:
+            out['cloud_spec_ref'] = sr
+        if sc is not None:
+            out['cloud_spec_copy'] = sc
     clear = ~rcls['cloud'] if float(rcls['cloud'].mean()) >= 0.12 else np.ones_like(rcls['land'])
     # Prefer visible (classified) coasts in the clear region — this is what
     # the overlay shows. Fall back to NE vector land vs ref if copy land is empty.
@@ -713,6 +720,18 @@ def extra_metrics(copy_im, ref_im, cam=None, rec=None):
     ch = coast_chamfer(rcls['land'], ccls['land'], clear, scale=1.0)
     if ch:
         out.update(ch)
+    if cam is not None:
+        try:
+            from .street_stack import maybe_street_crop, STREET_HD_MAX
+            from .core import Cam
+            hd = float(getattr(cam, 'hd', 99) if not isinstance(cam, (list, tuple)) else cam[2])
+            if hd <= STREET_HD_MAX:
+                plate = maybe_street_crop(cam if isinstance(cam, Cam) else Cam(*cam[:3]))
+                if plate is not None:
+                    from .copy_metric import compare as _cmp
+                    out['street_floor_ssim'] = float(_cmp(plate, ref_im)['ssim'])
+        except Exception:
+            pass
     if cam is not None:
         try:
             floor = ne_structural_floor(rcls['land'], clear, cam, rec)
@@ -818,10 +837,10 @@ def render_overlays(data=None, modules=None):
             row = dict(module=mod, t=float(t), ref=refn, **{k: met[k] for k in met
                        if k in ('ssim', 'mae', 'hist', 'pass', 'edge_iou', 'land_iou',
                                 'caption_iou', 'fog_frac_ref', 'fog_frac_copy', 'cloud_ssim',
-                                'cloud_contrast_ref', 'cloud_contrast_copy',
+                                'cloud_contrast_ref', 'cloud_contrast_copy', 'cloud_spec_ref', 'cloud_spec_copy',
                                 'coast_chamfer', 'coast_chamfer_med', 'coast_chamfer_p90',
                                 'coast_chamfer_worst', 'ne_floor_p90', 'ne_floor_med',
-                                'p90_limit', 'med_limit')})
+                                'p90_limit', 'med_limit', 'street_floor_ssim')})
             if rec.get('cam'):
                 row['cam'] = rec['cam']
             rows.append(row)
@@ -832,7 +851,9 @@ def render_overlays(data=None, modules=None):
                   f'fog={met.get("fog_frac_ref")}/{met.get("fog_frac_copy")} '
                   f'cloudSSIM={met.get("cloud_ssim")} '
                   f'cCon={met.get("cloud_contrast_ref")}/{met.get("cloud_contrast_copy")} '
+                  f'spec={met.get("cloud_spec_ref")}/{met.get("cloud_spec_copy")} '
                   f'floor_p90={met.get("ne_floor_p90")} lim={met.get("p90_limit")} '
+                  f'floorSSIM={met.get("street_floor_ssim")} '
                   f'{"PASS" if met["pass"] else "FAIL"}', flush=True)
         overlay_sheet(pairs, QA / f'{mod}_copy_overlay.jpg',
                       title=f'{mod.upper()}  ·  copy overlay')
@@ -889,7 +910,8 @@ def write_metric_files(report):
                              coast_chamfer_px=CHAMFER_PASS_PX,
                              coast_chamfer_frac=CHAMFER_PASS_FRAC,
                              caption_iou=0.80, coverage_tol=0.05,
-                             cloud_contrast_tol=CLOUD_CONTRAST_TOL),
+                             cloud_contrast_tol=CLOUD_CONTRAST_TOL,
+                             cloud_spec_tol=CLOUD_SPEC_TOL),
                    modules=report)
     dest_json.write_text(json.dumps(payload, indent=2, default=str))
     lines = ['# Stage A copy metric', '',
@@ -898,15 +920,22 @@ def write_metric_files(report):
              f'AND p90 ≤ max({CHAMFER_P90_PASS_PX:.0f}, NE-structural-floor p90 + '
              f'{CHAMFER_P90_FLOOR_SLACK_PX:.0f}) '
              'AND caption IoU ≥ 0.80 AND (if ref clouds ≥ 20%) coverage within ±5 pp '
-             'AND cloud-region local-contrast (high-pass std) within ±15% of the ref. '
+             'AND cloud-region local-contrast (high-pass std) within ±15% of the ref '
+             'AND cloud-region radial power-spectrum (low/high-band energy) within ±20% of the ref. '
+             'Street-level (hd ≤ 0.20°, legal S2+OSM vs an Esri-looking ref): '
+             'SSIM ≥ street-floor SSIM − 0.02 instead of the absolute 0.80, and MAE is not gated. '
+             'The street floor is the same camera rendered with our legal stack (Sentinel-2 cloudless + OSM). '
+             'Registration still uses the coast limits. Every chrome element (dates, rings, '
+             'medallions, corridor, labels) must be present with matched position/size (IoU ≥ 0.8). '
+             'Legal sources stay mandatory; Esri tiles stay forbidden. By-eye review is required. '
              'The NE-structural-floor is the chamfer of the style-smoothed NE land '
              'mask vs the classified ref at the locked camera (see HARVEST_SPEC). '
              'Mean chamfer is reported but not gated (long tails from islands / leftover ink). '
              'Edge-IoU @ 6 px is reported but not a gate (see HARVEST_SPEC projection test).',
              'A bright diff is a fail. Clouds must read as puffy cumulus, not flat fog.',
              '']
-    lines.append('| module | t | SSIM | MAE | med | p90 | p90 lim | floor p90 | mean | edgeIoU | capIoU | fog ref/copy | cloudSSIM | cCon ref/copy | gate |')
-    lines.append('|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---|---:|---|---:|---|')
+    lines.append('| module | t | SSIM | MAE | med | p90 | p90 lim | floor p90 | mean | edgeIoU | capIoU | fog ref/copy | cloudSSIM | cCon ref/copy | spec ref/copy | gate |')
+    lines.append('|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---|---:|---|---:|---|---:|---|')
     for mod, rows in report.items():
         for r in rows:
             fog = ''
@@ -916,6 +945,9 @@ def write_metric_files(report):
             ccon = ''
             if r.get('cloud_contrast_ref') is not None:
                 ccon = f"{r['cloud_contrast_ref']:.2f}/{r.get('cloud_contrast_copy', 0):.2f}"
+            cspec = ''
+            if r.get('cloud_spec_ref') is not None:
+                cspec = f"{r['cloud_spec_ref']:.2f}/{r.get('cloud_spec_copy', 0):.2f}"
             ei = '' if r.get('edge_iou') is None else f"{r['edge_iou']:.3f}"
             ci = '' if r.get('caption_iou') is None else f"{r['caption_iou']:.3f}"
             med = '' if r.get('coast_chamfer_med') is None else f"{r['coast_chamfer_med']:.2f}px"
@@ -924,9 +956,12 @@ def write_metric_files(report):
             flo = '' if r.get('ne_floor_p90') is None else f"{r['ne_floor_p90']:.2f}px"
             lim = '' if r.get('p90_limit') is None else f"{r['p90_limit']:.2f}px"
             flag = 'PASS' if r.get('pass') else 'FAIL'
+            ssim_s = f"{r['ssim']:.3f}"
+            if r.get('street_floor_ssim') is not None:
+                ssim_s += f" (fl {r['street_floor_ssim']:.3f})"
             lines.append(
-                f"| {mod} | {r['t']:.1f} | {r['ssim']:.3f} | {r['mae']:.3f} | "
-                f"{med} | {p90} | {lim} | {flo} | {ch} | {ei} | {ci} | {fog} | {cs} | {ccon} | **{flag}** |")
+                f"| {mod} | {r['t']:.1f} | {ssim_s} | {r['mae']:.3f} | "
+                f"{med} | {p90} | {lim} | {flo} | {ch} | {ei} | {ci} | {fog} | {cs} | {ccon} | {cspec} | **{flag}** |")
     dest_md.write_text('\n'.join(lines) + '\n')
     return dest_json, dest_md
 
