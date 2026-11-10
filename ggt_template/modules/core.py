@@ -380,10 +380,13 @@ def collect_reacts(elements):
 def text_sprite(text, size=48, col=WHITE, stroke=7, sc=INK, font_path=None, weight=None):
     f = ImageFont.truetype(font_path, size) if font_path else font(size)
     if weight is not None:
-        try:
-            f.set_variation_by_axes([int(weight)])
-        except Exception:
-            pass
+        for axes in ([int(weight)], [100, int(weight)], [14, int(weight)],
+                     [14, 100, int(weight)]):
+            try:
+                f.set_variation_by_axes(axes)
+                break
+            except Exception:
+                continue
     dummy = Image.new('RGBA', (8,8))
     d = ImageDraw.Draw(dummy)
     x0,y0,x1,y1 = d.textbbox((0,0), text, font=f, stroke_width=stroke)

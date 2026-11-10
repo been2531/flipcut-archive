@@ -28,6 +28,7 @@ KIND_STATPILLS = 'factory_statpills'
 KIND_MERIDIAN = 'factory_meridian'
 KIND_GRADE = 'factory_grade'
 KIND_CLOUDS = 'factory_clouds'
+KIND_PARCHMENT = 'factory_parchment'
 
 MONTHS = ['January','February','March','April','May','June',
           'July','August','September','October','November','December']
@@ -353,11 +354,13 @@ def draw_medallion(fr, view, e, t):
 
 
 def KineticTrail(text, a, b, anchor=None, fs=40, col=None, host=None,
-                 font_path=None, stroke=6, weight=None):
+                 font_path=None, stroke=6, weight=None, fit_box=None):
     e = dict(kind=KIND_KINETIC, text=str(text), a=a, b=b,
              anchor=anchor or (W / 2, H * 0.58), fs=int(fs),
              col=tuple(col or GOLD), txt=text, layer='top', chrome=True,
              font_path=font_path, stroke=int(stroke), weight=weight)
+    if fit_box:
+        e['fit_box'] = dict(fit_box)
     return _emit(e, host)
 
 
@@ -381,6 +384,32 @@ def draw_kinetic(fr, view, e, t):
     from .style import is_copy
     if not is_copy():
         ay = min(ay, 1288)
+    fit = e.get('fit_box')
+    if fit and is_copy():
+        arr = np.asarray(spr)
+        lum = arr[:, :, 0] * 0.299 + arr[:, :, 1] * 0.587 + arr[:, :, 2] * 0.114
+        ys, xs = np.where((arr[:, :, 3] > 16) & (lum > 180))
+        if len(xs) >= 4:
+            spr = spr.crop((int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1))
+        tw = max(8, int(fit.get('w') or spr.size[0]))
+        th = max(8, int(fit.get('h') or spr.size[1]))
+        # Resize the bright fill to the measured ref cap-height (and width).
+        # Drawing taller than the detector box made copy IoU overshoot; matching
+        # cap-height directly keeps glyph proportions and the detected box.
+        spr = spr.resize((tw, th), Image.Resampling.BICUBIC)
+        # BICUBIC AA drops edge-row luminance below the classifier's lum>205
+        # cut (that was the persistent 30-vs-38 px miss). Paint every inked
+        # pixel as opaque solid caption colour so cap-height is exact.
+        arr = np.asarray(spr).copy()
+        ink = np.array(e.get('col') or (222, 226, 232), dtype=np.uint8)
+        mask = arr[:, :, 3] > 0
+        arr[mask, 0] = ink[0]
+        arr[mask, 1] = ink[1]
+        arr[mask, 2] = ink[2]
+        arr[mask, 3] = 255
+        spr = Image.fromarray(arr, 'RGBA')
+        ax = float(fit.get('cx') or ax)
+        ay = float(fit.get('cy') or ay)
     paste(fr, spr, ax, ay, 1.0, 1.0)
 
 
@@ -989,6 +1018,30 @@ def CloudVignette(preset='brazil_edge', a=0, b=10, host=None, **override):
     return _emit(e, host)
 
 
+def ParchmentBasemap(a=0, b=10, host=None, **override):
+    """Replace the satellite crop with an NE parchment land/ocean + coast stroke."""
+    e = dict(kind=KIND_PARCHMENT, a=a, b=b, layer='grade', txt='parchment')
+    e.update({k: override[k] for k in override})
+    return _emit(e, host)
+
+
+def draw_parchment(fr, view, e, t):
+    al, _ = env(t, e['a'], e['b'], 0.05, 0.05)
+    if al <= 0:
+        return
+    from .basemap_style import paint_parchment
+    paint_parchment(
+        fr, view,
+        land_rgb=tuple(e.get('land_rgb') or (157, 149, 115)),
+        sea_rgb=tuple(e.get('sea_rgb') or (93, 125, 127)),
+        coast_rgb=tuple(e.get('coast_rgb') or (112, 108, 82)),
+        coast_w=int(e.get('coast_w') if e.get('coast_w') is not None else 2),
+        res=str(e.get('res') or '50m'),
+        simplify_deg=float(e.get('simplify_deg') or 0.0),
+        relief=float(e.get('relief') if e.get('relief') is not None else 0.26),
+    )
+
+
 def draw_grade(fr, view, e, t):
     al, _ = env(t, e['a'], e['b'], 0.12, 0.12)
     if al <= 0:
@@ -1114,6 +1167,31 @@ def _window_cover(h, w, window, softness=0.35, irreg=None):
     return np.clip(np.maximum(edge, frame * 0.95), 0.0, 1.0), ell
 
 
+def _contour_cover(h, w, contour, softness=0.35, irreg=None):
+    """Soft cloud cover = 1 outside a measured clear-region contour (0-1 xy)."""
+    mask = Image.new('L', (w, h), 0)
+    pts = []
+    for p in contour:
+        if not p:
+            continue
+        pts.append((float(p[0]) * w, float(p[1]) * h))
+    if len(pts) >= 3:
+        ImageDraw.Draw(mask).polygon(pts, fill=255)
+    rad = max(1.2, float(softness) * h * 0.07)
+    blur = mask.filter(ImageFilter.GaussianBlur(radius=rad))
+    clear = np.asarray(blur, np.float32) / 255.0
+    if irreg is not None:
+        clear = np.clip(clear + (irreg - 0.5) * 0.12, 0.0, 1.0)
+    cover = 1.0 - clear
+    ys = (np.arange(h) + 0.5) / h
+    xs = (np.arange(w) + 0.5) / w
+    xx, yy = np.meshgrid(xs, ys)
+    frame = np.minimum(np.minimum(xx, 1.0 - xx) / 0.09, np.minimum(yy, 1.0 - yy) / 0.07)
+    frame = 1.0 - np.clip(frame, 0.0, 1.0)
+    frame = frame * frame * (3.0 - 2.0 * frame)
+    return np.clip(np.maximum(cover, frame * 0.88), 0.0, 1.0)
+
+
 def draw_clouds(fr, view, e, t):
     """Puffy self-shaded cumulus from OUR billow — never a ref photo plate.
 
@@ -1140,7 +1218,8 @@ def draw_clouds(fr, view, e, t):
             return
     preset = dict(CLOUD_PRESETS.get(e.get('preset') or 'brazil_puff') or CLOUD_PRESETS['brazil_puff'])
     for k in ('density', 'softness', 'color', 'window', 'drift', 'alpha',
-              'target_coverage', 'lit', 'belly', 'seed', 'puff_cells', 'match_rgb'):
+              'target_coverage', 'lit', 'belly', 'seed', 'puff_cells', 'match_rgb',
+              'clear_contour'):
         if e.get(k) is not None:
             preset[k] = e[k]
     h2, w2 = H // 2, W // 2
@@ -1154,16 +1233,25 @@ def draw_clouds(fr, view, e, t):
     density = np.clip(far * 0.62 + near * 0.50, 0.0, 1.0)
     density = np.power(density, 0.78)
     window = preset.get('window') or (0.50, 0.40, 0.36, 0.22)
-    cover, ell = _window_cover(h2, w2, window, softness=preset.get('softness') or 0.38,
-                              irreg=density)
+    contour = preset.get('clear_contour')
+    if contour:
+        cover = _contour_cover(h2, w2, contour, softness=preset.get('softness') or 0.38,
+                               irreg=density)
+        ell = None
+        # Search coverage is low-res alpha>0.20; classify() after 0.97-alpha
+        # + blur reads ~6–8 pp lower. Aim high so the final frame lands inside ±5 pp.
+        cover_comp = 1.09
+    else:
+        cover, ell = _window_cover(h2, w2, window, softness=preset.get('softness') or 0.38,
+                                  irreg=density)
+        cover_comp = 0.91
     density = density * (0.12 + 0.88 * cover)
     target = float(preset.get('target_coverage') if preset.get('target_coverage') is not None else 0.65)
-    # upsample + blur grows the painted mask; aim slightly under the measured %
-    target = float(np.clip(target * 0.91, 0.05, 0.95))
+    target = float(np.clip(target * cover_comp, 0.05, 0.95))
     # Search a threshold on the FINAL visible alpha so painted coverage matches.
     def _alpha_at(thr):
         a = np.clip((density - thr * 0.42) / max(1.0 - thr * 0.42, 0.12), 0.0, 1.0)
-        a = np.power(a, 0.55) * np.clip(cover * 1.05, 0.0, 1.0)
+        a = np.power(a, 0.55) * np.clip(cover * 1.18, 0.0, 1.0)
         return np.clip(a * float(preset.get('density') or 1.12), 0.0, 1.0)
     if 0.05 < target < 0.95:
         lo, hi = 0.08, 0.58
@@ -1217,4 +1305,5 @@ DRAW = {
     KIND_MERIDIAN: draw_meridian,
     KIND_GRADE: draw_grade,
     KIND_CLOUDS: draw_clouds,
+    KIND_PARCHMENT: draw_parchment,
 }

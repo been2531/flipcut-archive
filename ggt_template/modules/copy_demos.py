@@ -6,6 +6,8 @@ from __future__ import annotations
 from .core import W, H, WHITE, plan_glides
 from . import extras, boundary
 from .extras import MONTSERRAT_BOLD
+ROBOTO_VAR = "/usr/share/fonts/truetype/sand-box/google/Roboto/Roboto-VariableFont_wdth,wght.ttf"
+COPY_CAPTION_FONT = ROBOTO_VAR  # glyph-matched to Brazil refs (Roboto 500)
 from .flow import FlowRoutes
 from . import timeline as tlmod
 from . import network as netmod
@@ -57,25 +59,37 @@ def _caption(text, a, b, y=1370, fs=50, col=None, host=None, weight=500, stroke=
         cap = rec['caption']
         y = int(cap.get('cy') or y)
         target_w = cap.get('w')
-        if target_w:
+        target_h = cap.get('h')
+        if target_h or target_w:
             from .core import text_sprite
+            import numpy as _np
             best_fs, best_err = fs, 10 ** 9
-            for trial in range(36, 68):
+            for trial in range(32, 84):
                 spr = text_sprite(text, size=trial, col=(222, 226, 232), stroke=stroke,
-                                  font_path=MONTSERRAT_BOLD, weight=weight)
-                text_w = spr.size[0] - 2 * (stroke + 4)
-                err = abs(text_w - int(target_w))
+                                  font_path=COPY_CAPTION_FONT, weight=weight)
+                arr = _np.asarray(spr)
+                lum = arr[:, :, 0] * 0.299 + arr[:, :, 1] * 0.587 + arr[:, :, 2] * 0.114
+                ys, xs = _np.where((arr[:, :, 3] > 16) & (lum > 180))
+                if len(xs) < 4:
+                    continue
+                fw = int(xs.max() - xs.min() + 1)
+                fh = int(ys.max() - ys.min() + 1)
+                # Prefer cap-height; width is a tie-breaker so tracking stays tight.
+                err = 0.0
+                if target_h:
+                    err += abs(fh - int(target_h)) * 2.0
+                if target_w:
+                    err += abs(fw - int(target_w)) * 0.35
                 if err < best_err:
                     best_err, best_fs = err, trial
             fs = best_fs
-        elif cap.get('h'):
-            fs = max(36, min(70, int(round(cap['h'] / 0.82))))
     if rec and rec.get('caption_rgb'):
         col = col or tuple(int(x) for x in rec['caption_rgb'])
     col = col or (222, 226, 232)
+    fit_box = rec.get('caption') if rec else None
     return extras.KineticTrail(text, a=a, b=b, anchor=(W / 2, y), fs=fs, col=col,
-                               font_path=MONTSERRAT_BOLD, stroke=stroke, weight=weight,
-                               host=host)
+                               font_path=COPY_CAPTION_FONT, stroke=stroke, weight=weight,
+                               host=host, fit_box=fit_box)
 
 
 def _clouds(mod, t_a, t_b, host, fallback_preset='brazil_puff'):
@@ -106,6 +120,8 @@ def _clouds(mod, t_a, t_b, host, fallback_preset='brazil_puff'):
         kw['color'] = tuple(rec['cloud_rgb'])
     if rec.get('puff_cells'):
         kw['puff_cells'] = float(rec['puff_cells'])
+    if rec.get('clear_contour'):
+        kw['clear_contour'] = rec['clear_contour']
     extras.CloudVignette(fallback_preset, t_a, t_b, host=host, **kw)
 
 
@@ -119,15 +135,21 @@ def plan_flow():
         (6.8, c68[0], c68[1], c68[2]),
     ], TOTAL)
     el = []
-    gkw = {}
     recg = _rec('flow', 4.0)
+    rec68 = _rec('flow', 6.8)
+    pkw = dict(res=recg.get('basemap_res') or rec68.get('basemap_res') or '50m',
+               simplify_deg=recg.get('simplify_deg') if recg.get('simplify_deg') is not None
+               else rec68.get('simplify_deg') or 0.0,
+               relief=0.26)
     if recg.get('land_rgb'):
-        gkw['land_tint'] = tuple(int(x) for x in recg['land_rgb'])
-        gkw['land_mix'] = 0.80
+        pkw['land_rgb'] = tuple(int(x) for x in recg['land_rgb'])
     if recg.get('sea_rgb'):
-        gkw['sea_tint'] = tuple(int(x) for x in recg['sea_rgb'])
-        gkw['sea_mix'] = 0.76
-    extras.ColorGrade('brazil_warm', 0, TOTAL, host=el, **gkw)
+        pkw['sea_rgb'] = tuple(int(x) for x in recg['sea_rgb'])
+    if recg.get('coast_rgb'):
+        pkw['coast_rgb'] = tuple(int(x) for x in recg['coast_rgb'])
+    if recg.get('coast_w') is not None:
+        pkw['coast_w'] = int(recg['coast_w'])
+    extras.ParchmentBasemap(0, TOTAL, host=el, **pkw)
     # Green Cape route (Atlantic → around the Cape → India)
     green = [
         {'lon': -17.0, 'lat': 14.7}, {'lon': -14.0, 'lat': 4.0},

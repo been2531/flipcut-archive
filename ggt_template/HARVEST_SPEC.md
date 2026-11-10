@@ -187,3 +187,100 @@ Nothing in the chain may start more than 40 ms *before* `t_land`. `CAM_REACT` di
 6. Heatmap / Label / Timeline: #4 rings, #13 count-grid, #14 stamp, #15 date flip, #16 medallion, #17 kinetic.
 
 Each item above already names its blocking QC rule. Add the new names to `QC_RULES.md` (factory section) when the code lands — do not silently skip a rule because a demo does not use that module.
+
+
+---
+
+## Identified ref sources (Stage A copy, 2026-11-10 KST)
+
+Do not invent a hand-built parchment fill. The Brazil refs (`ggt_brazil_cape_t25/t30`) use an **existing raster** plus a colour grade and a drifting cloud overlay.
+
+### Brazil parchment basemap
+- **Source:** Natural Earth II with Shaded Relief and Water (Tom Patterson / NACIS), public domain.
+- **File:** `NE2_LR_LC_SR_W.tif` (16 200 × 8 100, from https://naciscdn.org/naturalearth/10m/raster/NE2_LR_LC_SR_W.zip). We also keep the high-res `_DR` sibling already at `/workspace/research/basemap/NE2_HR_LC_SR_W_DR.tif`.
+- **Why this one (not Blue Marble, not a flat vector fill):**
+  - Painted idealized land-cover + shaded relief, not photographic satellite grain.
+  - Flat painted ocean (no bathymetry) matching the teal sea.
+  - After a saturation crush and a mix toward measured land RGB ≈ (157, 149, 115) and sea RGB ≈ (93, 125, 127), a clear-region SSIM vs the ref beat Blue Marble and sat near Gray Earth (Gray Earth failed the land/sea split because it is greyscale).
+  - Edge-IoU of NE2/NE1 coasts beat Blue Marble and Gray Earth at the same camera (0.241 vs 0.216 / 0.134).
+  - The `_DR` (drainages) variant draws a river network (Mississippi, Ganges…) that the Brazil frames do not show, so the **no-drainage** `NE2_*_LC_SR_W` variant is the working copy.
+- **Confidence:** medium-high (~0.8). Same family as NE1 (Patterson) but NE1 keeps more satellite mottling; the refs look like idealized NE2 land-cover after a parchment grade. Not Stamen Watercolor/Toner (no blotchy wash, not monochrome). Not Esri/Google tiles (no street grain, illustrated coasts).
+- **How we use it:** `ParchmentBasemap` crops an NE2 mercator (same camera as the factory) and grades it; it does not stamp ref pixels.
+
+### Caption typeface
+- **Source:** Roboto Medium (weight 500), SIL OFL, file `Roboto-VariableFont_wdth,wght.ttf`.
+- **Method:** crop the ref caption, threshold the bright ink, render the same string in 18 installed geometric sans at weights 400–700, score normalized cross-correlation of the glyph mask.
+- **Scores:** t=30 “it wasn’t Asia” Roboto 500 NCC **0.828** (next: Roboto 600 0.807, Manrope 700 0.773). t=25 is noisier (cloud behind the letters) but Roboto/Outfit/Figtree cluster at the top; Roboto 500 is the shared winner.
+- **Confidence:** high on t=30, medium on t=25. Montserrat (the previous copy font) did not make the top 12.
+
+### Satellite / street refs (camera t=9.2, label, heatmap close-ups)
+- Refs carry Esri attribution. Esri tiles remain forbidden.
+- Closest licence-OK stack (to apply next): OpenStreetMap building/street/water polygons (ODbL, attribution required) over EOX Sentinel-2 cloudless 2016 (CC BY 4.0) or NAIP (US public domain) where coverage exists. Not yet scored.
+
+---
+
+## Projection test (Stage A copy, 2026-11-10 KST)
+
+The 6 px coastline edge-IoU gate never cleared ~0.31 on web mercator, even at
+land-IoU ≈ 0.73 (systematic 10–30 px red/cyan rims). The hypothesis was a
+missing 3D-globe / satellite projection (GeoGlobe-style: Google Earth Studio,
+Mapbox globe, Cesium, Blender sphere). We solved centre lon/lat, scale
+(altitude / FOV proxy), heading, and (for tpers) tilt/azimuth against a
+coast-chamfer objective, sampling NE2 (no-drainage) on a sphere.
+
+Formulas: Snyder §23 / PROJ `PJ_nsper.c` (sphere, R = 6371 km), implemented
+in `modules/globe_proj.py` (`ortho`, vertical near-side perspective `nsper`,
+tilted perspective `tpers`). `pyproj` is not installed in this environment.
+
+### Best 6 px edge-IoU per projection (full-res equivalent via 0.32 scale search + Nelder-Mead)
+
+| frame | projection | edge-IoU @ 6 px | land-IoU | mean chamfer | notes |
+|---|---|---:|---:|---:|---|
+| t=25 (Old World) | orthographic | 0.196 | 0.521 | 16.72 px | lon 97.6, lat 36.5, scale 654 |
+| t=25 | nsper | 0.207 | 0.524 | 16.31 px | h ≈ 50 000 km (near-ortho); lon 97.3, lat 36.6 |
+| t=25 | tpers | 0.207 | 0.524 | 16.30 px | tilt collapsed to 0; same as high-h nsper |
+| t=25 | web mercator | 0.301 | 0.733 | 9.18 px (true coasts) | (84.0, 36.2, 367) — still the best projector |
+| t=30 (Americas) | orthographic | 0.178 | 0.215 | 21.74 px | unconstrained search drifted to lat 56 (too much Arctic) |
+| t=30 | nsper | 0.191 | 0.193 | 21.60 px | h ≈ 28 500 km; tilt 0 |
+| t=30 | tpers | 0.191 | 0.193 | 21.58 px | tilt collapsed to 0 |
+| t=30 | regional ortho (Gulf-centred, scale 620–1550) | — | 0.266 | 21.80 px | (-102, 33, scale 840); worse than mercator |
+| t=30 | regional nsper (h 3 500–20 000 km) | — | 0.363 | 25.26 px | no better than high-altitude / mercator |
+| t=30 | web mercator | ~0.18 | 0.570 | 16.57 px (true coasts) | landmark lock (-97, 24, 175): Florida at y≈947 (bottom of land), Alaska on left edge, Greenland off (less Arctic) |
+
+nsper/tpers never preferred a low-altitude satellite view: the optimiser
+raised `h` until the camera was indistinguishable from orthographic, and
+tpers tilt always collapsed to 0. The fitted globe cameras show a *whole
+Earth disc* in the 1080×1920 frame (Africa compressed toward the limb,
+Australia visible). The refs do not: Iberia-to-Japan plus the Cape sit at
+comparable visual scale with no limb fade, which is a flat (web-mercator)
+continental crop.
+
+**Decision:** no globe camera is adopted. Every projection topped out well
+under 0.40 edge-IoU (globe ≤ 0.207, mercator ≤ 0.31). Per the stated rule
+we replace the 6 px edge-IoU ≥ 0.70 gate with a **symmetric mean chamfer
+distance on true coastlines ≤ 0.8 % of frame width (8.64 px at 1080)**.
+
+True coasts = 1 px land/sea edges inside a 16 px erosion of the clear
+(non-cloud) region, so the cloud-hole boundary is not counted as shoreline.
+Edge-IoU @ 6 px remains in the overlay report as a diagnostic. The worst
+offset is circled in yellow on `QA/*_copy_overlay.jpg` (copy + abs-diff
+thumbs) and on `QA/*_chamfer_offset.jpg`.
+
+No non-rigid coast warp is applied.
+
+### Adopted cameras after the projection test
+
+No globe camera is used in `Cam` / the basemap crop. Flow locks (web mercator):
+
+- t=25 / t=4.0: `(84.0, 36.2, 367.0)` — best true-coast chamfer on NE 50m vs classified ref (vector 9.18 px, land-IoU 0.733).
+- t=30 / t=6.8: `(-97.0, 24.0, 175.0)` — landmark fit so Florida sits at the bottom of the land (y ≈ 947, near mid-frame), Alaska on the left edge, Greenland off-frame (less Arctic than the old `(−99, 50, 70)` lock, which put Florida at y ≈ 1522).
+
+### Current Flow overlay (2026-11-10 13:04 KST)
+
+| t | SSIM | MAE | visible chamfer | edge-IoU @ 6 px | capIoU | fog ref/copy | cloudSSIM |
+|---|---:|---:|---:|---:|---:|---|---:|
+| 4.0 | 0.846 | 0.060 | 11.47 px | 0.306 | 0.945 | 70.7% / 68.2% (−2.5 pp) | 0.899 |
+| 6.8 | 0.811 | 0.079 | 17.69 px | 0.216 | 0.938 | 58.2% / 55.2% (−3.0 pp) | 0.978 |
+
+SSIM, MAE, caption IoU and fog coverage now all pass. Visible chamfer (classified copy vs classified ref, true coasts inside a 16 px erosion of the clear hole) remains above the 8.64 px bar. Vector-only chamfer at the same cameras is 9.18 px (t=25) and 16.57 px (t=30). The mean is pulled by a long tail of unmatched features (islands, lake shores, Arctic archipelago detail, cloud-eaten coasts); t=25 median was ~5.4 px. Worst-offset regions are circled in yellow on `QA/flow_copy_overlay.jpg` and `QA/flow_chamfer_offset.jpg` (t=25: Japan / East China Sea; t=30: eastern interior / Great Lakes).
+

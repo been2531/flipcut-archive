@@ -15,14 +15,18 @@ from PIL import Image, ImageFilter
 
 from .core import W, H, Cam, HOLD_PAN_H_S, ROOT
 from .copy_metric import (compare, gate, overlay_sheet, cloud_crop_sheet, SSIM_PASS,
-                          MAE_PASS)
+                          MAE_PASS, CHAMFER_PASS_PX, CHAMFER_PASS_FRAC)
 
 REG_PATH = ROOT / 'data' / 'copy_register.json'
 QA = ROOT / 'QA'
 # Coastline edge-IoU dilation on the full 1080×1920 frame. Edges that fall
 # within this many pixels of each other count as overlapping.
 # 6 px ≈ 0.56 % of frame width (a few-pixel coast tolerance).
+# Edge-IoU @ this dilation is informational; the gate is now chamfer.
 EDGE_DILATE_PX = 6
+# Stay this many pixels inside the clear region so the cloud-hole boundary
+# is not treated as a coastline.
+CHAMFER_CLEAR_ERODE = 16
 
 # Visual clear-oval overrides (automated fit undershoots height on Brazil).
 WINDOW_OVERRIDE = {
@@ -35,9 +39,14 @@ WINDOW_OVERRIDE = {
 
 # Visually locked cameras (search would otherwise prefer a wrong zoom).
 LOCKED_CAM = {
+    # Flow: visual locks. Automated land-IoU search wanders (wrong zoom).
+    # Re-score against NE2 after the parchment grade; refine by overlay.
     'flow': {
-        '4.0': [80.0, 38.0, 315.0],
-        '6.8': [-100.0, 52.5, 72.0],
+        # t25: best true-coast chamfer on mercator (9.18 px, land-IoU 0.733)
+        '4.0': [84.0, 36.2, 367.0],
+        # t30: landmark fit so Florida sits at the bottom of the land (y≈947),
+        # Alaska on the left edge, Greenland off-frame (less Arctic).
+        '6.8': [-97.0, 24.0, 175.0],
     },
     'network': {
         '4.0': [-42.0, 8.0, 340.0],
@@ -67,8 +76,8 @@ LOCKED_CAM = {
 
 SEEDS = {
     'flow': {
-        '4.0': dict(cam=(80.0, 38.0, 315.0), dlon=6, dlat=5, dhd=20, clouds=True),
-        '6.8': dict(cam=(-100.0, 52.5, 72.0), dlon=6, dlat=5, dhd=16, clouds=True),
+        '4.0': dict(cam=(80.0, 38.0, 315.0), dlon=10, dlat=8, dhd=50, clouds=True),
+        '6.8': dict(cam=(-100.0, 48.0, 82.0), dlon=14, dlat=12, dhd=28, clouds=True),
     },
     'network': {
         '4.0': dict(cam=(-42.0, 8.0, 340.0), dlon=30, dlat=22, dhd=110, clouds=False),
@@ -184,9 +193,31 @@ def detect_caption_from_mask(white):
         xs = np.where(col > 0.06)[0]
         if len(xs) < 24:
             continue
-        x0, x1 = int(xs[0]), int(xs[-1])
+        # largest contiguous run (ignore nearby route dashes / sparkle)
+        best_a = best_b = int(xs[0])
+        a = prev = int(xs[0])
+        for x in xs[1:]:
+            x = int(x)
+            if x - prev > 36:
+                if prev - a > best_b - best_a:
+                    best_a, best_b = a, prev
+                a = x
+            prev = x
+        if prev - a > best_b - best_a:
+            best_a, best_b = a, prev
+        x0, x1 = best_a, best_b
         if (x1 - x0) < 80:
             continue
+        # Grow the band to include descenders / capital tops whose row-mean
+        # across the full 1080 px frame falls under 0.012 (a 12 px 'p' tail
+        # is only ~0.011 of the width). Require a handful of ink pixels.
+        gy0, gy1 = int(y0), int(y1)
+        while gy0 > 0 and int(white[gy0 - 1, x0:x1 + 1].sum()) >= 6:
+            gy0 -= 1
+        while gy1 < white.shape[0] - 1 and int(white[gy1 + 1, x0:x1 + 1].sum()) >= 6:
+            gy1 += 1
+        y0, y1, h = gy0, gy1, gy1 - gy0 + 1
+        sl = white[y0:y1 + 1]
         score = float(sl.sum())
         if score > best_score:
             best_score = score
@@ -239,6 +270,80 @@ def land_iou(a, b):
     return float(inter / union) if union else 0.0
 
 
+def true_coasts(land, clear, erode_px=CHAMFER_CLEAR_ERODE, scale=1.0):
+    """1 px land/sea edges inside the eroded clear hole (not the cloud rim)."""
+    from scipy.ndimage import binary_erosion
+    if clear is None:
+        safe = np.ones_like(land, dtype=bool)
+    else:
+        er = max(1, int(round(float(erode_px) * float(scale))))
+        safe = binary_erosion(clear.astype(bool), iterations=er)
+    return _edge(land, rad=1) & safe
+
+
+def coast_chamfer(ref_land, copy_land, clear, scale=1.0):
+    """Symmetric mean chamfer of true coastlines, in full-res pixels.
+
+    Returns a dict or None if either side has no coast pixels. Distances
+    computed on the (possibly downsampled) arrays are divided by `scale`.
+    """
+    from scipy.ndimage import distance_transform_edt
+    ea = true_coasts(ref_land, clear, scale=scale)
+    eb = true_coasts(copy_land, clear, scale=scale)
+    if not ea.any() or not eb.any():
+        return None
+    da = distance_transform_edt(~ea)
+    db = distance_transform_edt(~eb)
+    fwd = da[eb]
+    rev = db[ea]
+    inv = 1.0 / max(float(scale), 1e-6)
+    mean = 0.5 * (float(fwd.mean()) + float(rev.mean())) * inv
+    med = 0.5 * (float(np.median(fwd)) + float(np.median(rev))) * inv
+    p90 = 0.5 * (float(np.percentile(fwd, 90)) + float(np.percentile(rev, 90))) * inv
+    # worst pixel: the edge point farthest from the other coastline
+    if float(fwd.max()) >= float(rev.max()):
+        ys, xs = np.where(eb)
+        i = int(np.argmax(fwd))
+        worst = float(fwd[i]) * inv
+    else:
+        ys, xs = np.where(ea)
+        i = int(np.argmax(rev))
+        worst = float(rev[i]) * inv
+    xi, yi = float(xs[i]) / float(scale), float(ys[i]) / float(scale)
+    return {
+        'coast_chamfer': mean,
+        'coast_chamfer_med': med,
+        'coast_chamfer_p90': p90,
+        'coast_chamfer_worst': worst,
+        'chamfer_worst_xy': (xi, yi),
+    }
+
+
+def chamfer_offset_image(copy_im, ref_land, copy_land, clear, info):
+    """Copy frame with cyan=ref coasts, red=copy coasts, yellow ring at worst."""
+    from PIL import ImageDraw
+    base = copy_im.convert('RGB').resize((W, H), Image.BILINEAR) if copy_im.size != (W, H) else copy_im.convert('RGB')
+    arr = (np.asarray(base).astype(np.float32) * 0.55).clip(0, 255).astype(np.uint8)
+    ea = true_coasts(ref_land, clear)
+    eb = true_coasts(copy_land, clear)
+    arr[ea] = (80, 220, 255)
+    arr[eb] = (255, 72, 72)
+    both = ea & eb
+    arr[both] = (255, 255, 255)
+    im = Image.fromarray(arr, 'RGB').convert('RGBA')
+    d = ImageDraw.Draw(im)
+    if info and info.get('chamfer_worst_xy'):
+        x, y = info['chamfer_worst_xy']
+        r = 28
+        d.ellipse([x - r, y - r, x + r, y + r], outline=(255, 220, 40, 255), width=5)
+        d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(255, 220, 40, 255))
+        label = f"worst {info.get('coast_chamfer_worst', 0):.0f}px  mean {info.get('coast_chamfer', 0):.1f}px"
+        d.rectangle([x + 24, y - 36, x + 24 + 9 * len(label), y - 8], fill=(12, 14, 18, 200))
+        from .core import text_sprite, paste
+        paste(im, text_sprite(label, 22, (255, 220, 40), stroke=3), x + 24, y - 22, 0, 1)
+    return im
+
+
 def fit_window(cloud):
     """Ellipse (cx, cy, rx, ry) in 0-1 coords whose interior is the clear oval."""
     # downsample — shape of the oval is what matters, not pixel noise
@@ -266,6 +371,55 @@ def fit_window(cloud):
                         best_s = s
                         best = (float(cx), float(cy), float(rx), float(ry))
     return list(best), float(best_s)
+
+
+def fit_clear_contour(cloud, n_points=96):
+    """Simplify the largest clear (non-cloud) blob to a closed 0-1 contour."""
+    from skimage import measure
+    clear = (~cloud).astype(np.uint8)
+    im = Image.fromarray(clear * 255, 'L')
+    im = im.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.MinFilter(9))
+    # shrink the clear hole so billow can wrap the continents (coverage was ~10 pp low)
+    im = im.filter(ImageFilter.MinFilter(49))
+    small = im.resize((180, 320), Image.BILINEAR)
+    arr = np.asarray(small) > 127
+    padded = np.pad(arr.astype(np.float32), 3, mode='constant', constant_values=0.0)
+    cons = measure.find_contours(padded, 0.5)
+    if not cons:
+        return None
+    def _area(c):
+        # shoelace on (row, col)
+        x = c[:, 1]; y = c[:, 0]
+        return float(abs(np.dot(x, np.roll(y, 1)) - np.dot(y, np.roll(x, 1))) * 0.5)
+    cons = sorted(cons, key=_area, reverse=True)
+    c = cons[0]
+    # drop pad
+    c = c - 3.0
+    h, w = arr.shape
+    # subsample / shapely simplify
+    pts = [(float(col) / w, float(row) / h) for row, col in c]
+    try:
+        from shapely.geometry import Polygon
+        poly = Polygon(pts)
+        if poly.is_valid and not poly.is_empty:
+            poly = poly.simplify(0.012, preserve_topology=True)
+            if poly.geom_type == 'Polygon' and not poly.is_empty:
+                pts = list(poly.exterior.coords)
+    except Exception:
+        step = max(1, len(pts) // n_points)
+        pts = pts[::step]
+    # bound length
+    if len(pts) > n_points:
+        idx = np.linspace(0, len(pts) - 1, n_points).astype(int)
+        pts = [pts[i] for i in idx]
+    out = []
+    for p in pts:
+        x = float(min(1.0, max(0.0, p[0])))
+        y = float(min(1.0, max(0.0, p[1])))
+        out.append([round(x, 4), round(y, 4)])
+    if len(out) >= 5 and out[0] != out[-1]:
+        out.append(out[0])
+    return out if len(out) >= 6 else None
 
 
 def pick_cloud_crop(cloud, min_h=340):
@@ -332,12 +486,14 @@ def measure_ref(rgb, mod=None, tkey=None):
         window = list(WINDOW_OVERRIDE[mod][tkey])
     cap = cls['cap_box']
     crop = pick_cloud_crop(cls['cloud']) if fog > 0.12 else None
+    contour = fit_clear_contour(cls['cloud']) if fog > 0.12 else None
     out = dict(
         fog_frac=fog,
         window=window,
         window_score=wscore,
         caption=cap,
         crop=list(crop) if crop else None,
+        clear_contour=contour,
         land_frac=float(cls['land'].mean()),
         edge_dilate_px=EDGE_DILATE_PX,
     )
@@ -350,9 +506,10 @@ def _resize_mask(mask, tw, th):
     return np.asarray(im) > 127
 
 
-def search_camera(ref_land, ref_cloud, seed, dlon=30, dlat=22, dhd=80, scale=0.25):
-    """Coarse-to-fine lon/lat/hd search maximizing land IoU in the clear oval."""
-    from .searoute import screen_ocean_mask
+def search_camera(ref_land, ref_cloud, seed, dlon=30, dlat=22, dhd=80, scale=0.25,
+                  res='50m', simplify_deg=0.0):
+    """Coarse-to-fine lon/lat/hd search maximizing dilated coastline edge-IoU."""
+    from .basemap_style import crop_land_mask
     sh = int(H * scale)
     sw = int(W * scale)
     land = _resize_mask(ref_land, sw, sh)
@@ -364,17 +521,12 @@ def search_camera(ref_land, ref_cloud, seed, dlon=30, dlat=22, dhd=80, scale=0.2
         hd = max(3.0, float(hd))
         cam = Cam(float(lon), float(lat), hd, 0.0)
         try:
-            ocean = screen_ocean_mask(cam, scale=scale)
+            our = crop_land_mask(cam, scale=scale, res=res, simplify_deg=simplify_deg)
         except Exception:
             return -1.0
-        if ocean.shape != (sh, sw):
-            ocean = _resize_mask(ocean, sw, sh)
-        our = ~ocean
-        a = land & clear
-        b = our & clear
-        inter = np.logical_and(a, b).sum()
-        union = np.logical_or(a, b).sum()
-        return float(inter / union) if union else 0.0
+        if our.shape != (sh, sw):
+            our = _resize_mask(our, sw, sh)
+        return edge_iou(land & clear, our & clear, scale=scale)
 
     lon0, lat0, hd0 = [float(x) for x in seed]
     best = (lon0, lat0, hd0)
@@ -398,44 +550,68 @@ def search_camera(ref_land, ref_cloud, seed, dlon=30, dlat=22, dhd=80, scale=0.2
                         best_s = s
                         best = (float(lon), float(lat), float(hd))
     cam = Cam(*best)
-    ocean = screen_ocean_mask(cam, scale=0.5)
-    our = ~ocean
-    land_h = _resize_mask(ref_land, ocean.shape[1], ocean.shape[0])
+    from .basemap_style import crop_land_mask
+    our = crop_land_mask(cam, scale=0.5, res=res, simplify_deg=simplify_deg)
+    land_h = _resize_mask(ref_land, our.shape[1], our.shape[0])
     clear_h = _resize_mask(clear if clear.shape == land.shape else ~ref_cloud,
-                           ocean.shape[1], ocean.shape[0])
+                           our.shape[1], our.shape[0])
     e_iou = edge_iou(land_h & clear_h, our & clear_h, scale=0.5)
+    l_iou = land_iou(land_h & clear_h, our & clear_h)
     return dict(cam=[round(best[0], 3), round(best[1], 3), round(best[2], 3)],
-                land_iou=round(best_s, 4),
+                land_iou=round(l_iou, 4),
                 edge_iou=round(e_iou, 4),
-                evals=n_eval)
+                evals=n_eval,
+                search_score=round(best_s, 4),
+                basemap_res=res,
+                simplify_deg=simplify_deg)
 
 
 def register_pair(mod, tkey, ref_im, seed_info):
     measured, cls = measure_ref(ref_im, mod=mod, tkey=tkey)
+    from .basemap_style import crop_land_mask, measure_coast, pick_generalization
     locked = (LOCKED_CAM.get(mod) or {}).get(tkey)
+    seed_cam = list(locked or seed_info['cam'])
+    # pick NE generalisation at the seed camera (fast; search uses the winner)
+    clear = ~cls['cloud']
+    try:
+        picked = pick_generalization(cls['land'], clear, Cam(*seed_cam), edge_iou)
+    except Exception as ex:
+        print(f'  pick_generalization failed: {ex}', flush=True)
+        picked = {'res': '50m', 'simplify_deg': 0.0, 'edge_iou': None, 'tried': []}
+    res = picked.get('res') or '50m'
+    simp = float(picked.get('simplify_deg') or 0.0)
     if locked:
-        from .searoute import screen_ocean_mask
         cam = Cam(*locked)
-        ocean = screen_ocean_mask(cam, scale=0.5)
-        our = ~ocean
-        land_h = _resize_mask(cls['land'], ocean.shape[1], ocean.shape[0])
-        cloud_h = _resize_mask(cls['cloud'], ocean.shape[1], ocean.shape[0])
-        clear = ~cloud_h
+        our = crop_land_mask(cam, scale=0.5, res=res, simplify_deg=simp)
+        land_h = _resize_mask(cls['land'], our.shape[1], our.shape[0])
+        cloud_h = _resize_mask(cls['cloud'], our.shape[1], our.shape[0])
+        clr = ~cloud_h
         searched = dict(cam=[float(locked[0]), float(locked[1]), float(locked[2])],
-                        land_iou=round(land_iou(land_h & clear, our & clear), 4),
-                        edge_iou=round(edge_iou(land_h & clear, our & clear, scale=0.5), 4),
-                        evals=0, locked=True)
+                        land_iou=round(land_iou(land_h & clr, our & clr), 4),
+                        edge_iou=round(edge_iou(land_h & clr, our & clr, scale=0.5), 4),
+                        evals=0, locked=True,
+                        basemap_res=res, simplify_deg=simp,
+                        gen_tried=picked.get('tried'))
     else:
         searched = search_camera(cls['land'], cls['cloud'], seed_info['cam'],
                                  dlon=seed_info.get('dlon', 30),
                                  dlat=seed_info.get('dlat', 22),
-                                 dhd=seed_info.get('dhd', 80))
+                                 dhd=seed_info.get('dhd', 80),
+                                 res=res, simplify_deg=simp)
+        searched['gen_tried'] = picked.get('tried')
     rec = dict(measured)
     rec.update(searched)
     rec['clouds'] = bool(seed_info.get('clouds'))
     rec['t'] = tkey
     rec['module'] = mod
     rec.pop('texture', None)  # never ship or composite a ref photo plate
+    try:
+        coast_rgb, coast_w = measure_coast(ref_im, cls['land'])
+        rec['coast_rgb'] = list(coast_rgb)
+        rec['coast_w'] = int(coast_w)
+    except Exception:
+        rec.setdefault('coast_rgb', [112, 108, 82])
+        rec.setdefault('coast_w', 2)
     return rec, cls
 
 
@@ -476,19 +652,34 @@ def extra_metrics(copy_im, ref_im, cam=None, rec=None):
     if cloudy:
         out['fog_frac_ref'] = float(rcls['cloud'].mean())
         out['fog_frac_copy'] = float(ccls['cloud'].mean())
+    clear = ~rcls['cloud'] if float(rcls['cloud'].mean()) >= 0.12 else np.ones_like(rcls['land'])
+    # Prefer visible (classified) coasts in the clear region — this is what
+    # the overlay shows. Fall back to NE vector land vs ref if copy land is empty.
+    vis_iou = edge_iou(rcls['land'] & clear, ccls['land'] & clear)
+    vis_land = land_iou(rcls['land'] & clear, ccls['land'] & clear)
+    ch = coast_chamfer(rcls['land'], ccls['land'], clear, scale=1.0)
+    if ch:
+        out.update(ch)
     if cam is not None:
-        from .searoute import screen_ocean_mask
-        ocean = screen_ocean_mask(cam, scale=0.5)
-        our = ~ocean
-        land_h = _resize_mask(rcls['land'], ocean.shape[1], ocean.shape[0])
-        cloud_h = _resize_mask(rcls['cloud'], ocean.shape[1], ocean.shape[0])
-        clear = ~cloud_h if float(cloud_h.mean()) >= 0.12 else np.ones_like(land_h)
-        out['edge_iou'] = edge_iou(land_h & clear, our & clear, scale=0.5)
-        out['land_iou'] = land_iou(land_h & clear, our & clear)
+        from .basemap_style import crop_land_mask
+        res = (rec or {}).get('basemap_res') or '50m'
+        simp = float((rec or {}).get('simplify_deg') or 0.0)
+        try:
+            our = crop_land_mask(cam, scale=0.5, res=res, simplify_deg=simp)
+            land_h = _resize_mask(rcls['land'], our.shape[1], our.shape[0])
+            clear_h = _resize_mask(clear, our.shape[1], our.shape[0])
+            vec_iou = edge_iou(land_h & clear_h, our & clear_h, scale=0.5)
+            vec_land = land_iou(land_h & clear_h, our & clear_h)
+        except Exception:
+            vec_iou, vec_land = vis_iou, vis_land
+        # Report the visible-coast IoU (gate target). Keep vector as debug.
+        out['edge_iou'] = vis_iou
+        out['land_iou'] = vis_land
+        out['edge_iou_vec'] = vec_iou
+        out['land_iou_vec'] = vec_land
     else:
-        clear = ~rcls['cloud'] if float(rcls['cloud'].mean()) >= 0.12 else np.ones_like(rcls['land'])
-        out['edge_iou'] = edge_iou(rcls['land'] & clear, ccls['land'] & clear)
-        out['land_iou'] = land_iou(rcls['land'] & clear, ccls['land'] & clear)
+        out['edge_iou'] = vis_iou
+        out['land_iou'] = vis_land
     crop = None
     if cloudy and rec and rec.get('crop'):
         crop = rec['crop']
@@ -527,6 +718,7 @@ def render_overlays(data=None, modules=None):
         keys, holds, el = PLANS[mod]()
         pairs = []
         cloud_pairs = []
+        offset_pairs = []
         rows = []
         for t, refn in VS_PAIRS[mod]:
             tkey = f'{float(t):.1f}'
@@ -550,13 +742,25 @@ def render_overlays(data=None, modules=None):
             pairs.append((lab, ref, copy_im, met))
             if crop_ref is not None and crop_copy is not None:
                 cloud_pairs.append((lab, crop_ref, crop_copy, met))
+            try:
+                rcls_o = classify(ref)
+                ccls_o = classify(copy_im)
+                clear_o = ~rcls_o['cloud'] if float(rcls_o['cloud'].mean()) >= 0.12 else np.ones_like(rcls_o['land'])
+                info = {k: met[k] for k in ('coast_chamfer', 'coast_chamfer_worst', 'chamfer_worst_xy')
+                        if k in met}
+                off = chamfer_offset_image(copy_im, rcls_o['land'], ccls_o['land'], clear_o, info)
+                offset_pairs.append((lab, off, met))
+            except Exception:
+                pass
             row = dict(module=mod, t=float(t), ref=refn, **{k: met[k] for k in met
                        if k in ('ssim', 'mae', 'hist', 'pass', 'edge_iou', 'land_iou',
-                                'caption_iou', 'fog_frac_ref', 'fog_frac_copy', 'cloud_ssim')})
+                                'caption_iou', 'fog_frac_ref', 'fog_frac_copy', 'cloud_ssim',
+                                'coast_chamfer', 'coast_chamfer_med', 'coast_chamfer_worst')})
             if rec.get('cam'):
                 row['cam'] = rec['cam']
             rows.append(row)
             print(f'{mod} t={tkey} SSIM={met["ssim"]:.3f} MAE={met["mae"]:.3f} '
+                  f'chamfer={met.get("coast_chamfer")} '
                   f'edgeIoU={met.get("edge_iou")} capIoU={met.get("caption_iou")} '
                   f'fog={met.get("fog_frac_ref")}/{met.get("fog_frac_copy")} '
                   f'cloudSSIM={met.get("cloud_ssim")}  '
@@ -566,25 +770,62 @@ def render_overlays(data=None, modules=None):
         if cloud_pairs:
             cloud_crop_sheet(cloud_pairs, QA / f'{mod}_cloud_crop.jpg',
                              title=f'{mod.upper()}  ·  cloud crop')
+        if offset_pairs:
+            _write_chamfer_sheet(offset_pairs, QA / f'{mod}_chamfer_offset.jpg',
+                                 title=f'{mod.upper()}  ·  coastline chamfer (yellow = worst offset)')
         report[mod] = rows
     return report
+
+
+def _write_chamfer_sheet(pairs, dest, title='coastline chamfer'):
+    """One column per timestamp: copy frame with coasts + worst-offset ring."""
+    from PIL import ImageDraw
+    if not pairs:
+        return None
+    tw, th = 360, 640
+    pad, top = 16, 72
+    cols = max(1, len(pairs))
+    sheet = Image.new('RGBA', (pad + cols * (tw + pad), top + th + 70), (12, 14, 18, 255))
+    from .core import text_sprite, paste
+    paste(sheet, text_sprite(title, 26, (255, 255, 255), stroke=4), sheet.width / 2, 28, 1, 1)
+    for i, (lab, im, met) in enumerate(pairs):
+        x = pad + i * (tw + pad)
+        y = top
+        sheet.paste(im.resize((tw, th), Image.BILINEAR).convert('RGBA'), (x, y))
+        ch = met.get('coast_chamfer')
+        wrost = met.get('coast_chamfer_worst')
+        line = lab
+        if ch is not None:
+            line += f"  mean {ch:.1f}px"
+        if wrost is not None:
+            line += f"  worst {wrost:.0f}px"
+        paste(sheet, text_sprite(line, 16, (255, 255, 255), stroke=3),
+              x + tw / 2, y + th + 22, 1, 1)
+    dest = Path(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    sheet.convert('RGB').save(dest, quality=92)
+    return dest
 
 
 def write_metric_files(report):
     import datetime
     dest_json = QA / 'COPY_METRIC.json'
     dest_md = QA / 'COPY_METRIC.md'
-    payload = dict(gate=dict(ssim=SSIM_PASS, mae=MAE_PASS, edge_iou=0.70,
+    payload = dict(gate=dict(ssim=SSIM_PASS, mae=MAE_PASS,
+                             coast_chamfer_px=CHAMFER_PASS_PX,
+                             coast_chamfer_frac=CHAMFER_PASS_FRAC,
                              caption_iou=0.80, coverage_tol=0.05),
                    modules=report)
     dest_json.write_text(json.dumps(payload, indent=2, default=str))
     lines = ['# Stage A copy metric', '',
-             'Gate: SSIM ≥ 0.80 AND MAE ≤ 0.08 AND coastline edge-IoU ≥ 0.70 '
-             'AND caption IoU ≥ 0.80 AND (if ref clouds ≥ 20%) coverage within ±5 pp.',
+             f'Gate: SSIM ≥ 0.80 AND MAE ≤ 0.08 AND coastline chamfer ≤ {CHAMFER_PASS_FRAC*100:.1f}% '
+             f'of frame width ({CHAMFER_PASS_PX:.2f} px) '
+             'AND caption IoU ≥ 0.80 AND (if ref clouds ≥ 20%) coverage within ±5 pp. '
+             'Edge-IoU @ 6 px is reported but not a gate (see HARVEST_SPEC projection test).',
              'A bright diff is a fail. Clouds must read as puffy cumulus, not flat fog.',
              '']
-    lines.append('| module | t | SSIM | MAE | edgeIoU | capIoU | fog ref/copy | cloudSSIM | gate |')
-    lines.append('|---|---:|---:|---:|---:|---:|---|---:|---|')
+    lines.append('| module | t | SSIM | MAE | chamfer | edgeIoU | capIoU | fog ref/copy | cloudSSIM | gate |')
+    lines.append('|---|---:|---:|---:|---:|---:|---:|---|---:|---|')
     for mod, rows in report.items():
         for r in rows:
             fog = ''
@@ -593,10 +834,11 @@ def write_metric_files(report):
             cs = '' if r.get('cloud_ssim') is None else f"{r['cloud_ssim']:.3f}"
             ei = '' if r.get('edge_iou') is None else f"{r['edge_iou']:.3f}"
             ci = '' if r.get('caption_iou') is None else f"{r['caption_iou']:.3f}"
+            ch = '' if r.get('coast_chamfer') is None else f"{r['coast_chamfer']:.2f}px"
             flag = 'PASS' if r.get('pass') else 'FAIL'
             lines.append(
                 f"| {mod} | {r['t']:.1f} | {r['ssim']:.3f} | {r['mae']:.3f} | "
-                f"{ei} | {ci} | {fog} | {cs} | **{flag}** |")
+                f"{ch} | {ei} | {ci} | {fog} | {cs} | **{flag}** |")
     dest_md.write_text('\n'.join(lines) + '\n')
     return dest_json, dest_md
 

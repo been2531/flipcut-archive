@@ -4,9 +4,11 @@ Sheet layout (one row per timestamp): ref | copy | 50/50 blend | abs-diff.
 Pass bar (all required; a bright diff is a fail):
   SSIM (luminance, win=7)  >=  0.80
   MAE                      <=  0.08
-  coastline edge-IoU       >=  0.70
+  coastline chamfer        <=  0.8 % of frame width (8.64 px at 1080)
   caption bbox IoU         >=  0.80
   cloud coverage (if ref fog >= 20%) within +/- 5 pp
+Edge-IoU @ 6 px is still reported but is no longer a gate: mercator,
+orthographic, nsper and tpers all topped out under ~0.31 (HARVEST_SPEC).
 A module passes Stage A only when every paired timestamp meets every gate.
 Do not call pass if clouds are flat noise/streaks rather than puffy cumulus.
 """
@@ -22,7 +24,9 @@ from .core import W, H, WHITE, text_sprite, paste
 SSIM_PASS = 0.80
 MAE_PASS = 0.08
 HIST_PASS = 0.45  # informational; cloud noise moves histograms
-EDGE_IOU_PASS = 0.70
+EDGE_IOU_PASS = 0.70  # informational; not a gate (see HARVEST_SPEC projection test)
+CHAMFER_PASS_FRAC = 0.008  # 0.8 % of frame width
+CHAMFER_PASS_PX = CHAMFER_PASS_FRAC * W  # 8.64 px at 1080
 CAPTION_IOU_PASS = 0.80
 COVERAGE_TOL = 0.05
 CLOUD_REF_MIN = 0.20  # only enforce coverage when the ref is actually cloudy
@@ -76,7 +80,8 @@ def gate(met):
         return False
     if float(met.get('mae') or 1) > MAE_PASS:
         return False
-    if float(met.get('edge_iou') if met.get('edge_iou') is not None else 1) < EDGE_IOU_PASS:
+    ch = met.get('coast_chamfer')
+    if ch is not None and float(ch) > CHAMFER_PASS_PX:
         return False
     if float(met.get('caption_iou') if met.get('caption_iou') is not None else 1) < CAPTION_IOU_PASS:
         return False
@@ -113,11 +118,24 @@ def overlay_sheet(pairs, dest, title='copy overlay'):
         for c_i, (im, cap) in enumerate(zip(imgs, caps)):
             x = pad + c_i * (tw + pad)
             y = top + r_i * (th + 56)
-            sheet.paste(im.resize((tw, th), Image.BILINEAR).convert('RGBA'), (x, y))
+            thumb = im.resize((tw, th), Image.BILINEAR).convert('RGBA')
+            # mark the worst coastline offset on copy + abs-diff thumbs
+            if c_i in (1, 3) and met.get('chamfer_worst_xy'):
+                wx, wy = met['chamfer_worst_xy']
+                px = float(wx) * tw / float(W)
+                py = float(wy) * th / float(H)
+                d = ImageDraw.Draw(thumb)
+                rad = 16
+                d.ellipse([px - rad, py - rad, px + rad, py + rad],
+                          outline=(255, 220, 40, 255), width=3)
+                d.ellipse([px - 3, py - 3, px + 3, py + 3], fill=(255, 220, 40, 255))
+            sheet.paste(thumb, (x, y))
             tag = f'{cap}' if r_i else cap
             paste(sheet, text_sprite(tag, 16, WHITE, stroke=3), x + tw / 2, y + th + 14, 1, 1)
         flag = 'PASS' if met.get('pass') else 'FAIL'
         extra = ''
+        if met.get('coast_chamfer') is not None:
+            extra += f"  chamfer {met['coast_chamfer']:.1f}px"
         if met.get('edge_iou') is not None:
             extra += f"  edgeIoU {met['edge_iou']:.2f}"
         if met.get('caption_iou') is not None:

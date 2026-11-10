@@ -126,3 +126,7 @@ Data-driven Network / Flow / Heatmap / Timeline / Story engines. Commercial-safe
 - Heatmap demo uses Natural Earth POP_MAX points. The engine accepts GHSL (CC BY 4.0, European Commission) or WorldPop (CC BY 4.0) grids; none are bundled in this commit.
 - **Clouds** — original procedural billow (`modules/extras.py` `draw_clouds`); see `assets/clouds/LICENSES.md`. Not sampled from reference videos.
 - Basemap for module demos: `/workspace/research/basemap/bm_land_ne_bathy_8192.jpg` (NASA Blue Marble + Natural Earth bathymetry; already listed above).
+
+- **Natural Earth II** (Brazil parchment Stage A) — Public domain (Natural Earth / Tom Patterson). Source: https://naciscdn.org/naturalearth/10m/raster/NE2_LR_LC_SR_W.zip (and the HR `_DR` already stored at `/workspace/research/basemap/NE2_HR_LC_SR_W_DR.tif`). Attribution: Courtesy: Natural Earth. Commercial OK: yes. Used as the graded parchment basemap (`modules/basemap_style.py`); we do not redistribute a cropped ref frame.
+- **Natural Earth 50m / 110m land + lakes** — Public domain. `/tmp/ne/ne_50m_land.shp`, `ne_50m_lakes.shp`, `ne_110m_land.shp`, `ne_110m_lakes.shp` from https://naciscdn.org/naturalearth/. Used for coastline masks and edge-IoU (dilation documented as 6 full-res px ≈ 0.56 % of 1080).
+- **Roboto** (copy-mode captions) — SIL Open Font License 1.1. `/usr/share/fonts/truetype/sand-box/google/Roboto/Roboto-VariableFont_wdth,wght.ttf`. Attribution not required for rendered text. Identified by glyph matching against the Brazil captions (weight 500).
