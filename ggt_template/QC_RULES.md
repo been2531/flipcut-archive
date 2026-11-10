@@ -37,6 +37,13 @@ Run `python3 -c "from modules.qc import run_demos; import json; print(json.dumps
 | `ICON_MOTION_MEANING` | A library cargo-ship prop (natural colour) rides the highlighted flow route. |
 | `HEATMAP_SEA` | Heat is clipped with `screen_ocean_mask`; mean ocean alpha must stay ~0. Ribbon kernel is land-only. |
 | `PILL_HEIGHT` | Timeline year pill ≈ 9 % of frame height and is geo-anchored (then safe-clamped). |
-| `STORY_MODULES` | `compile_story` instantiates `beat['modules']` into elements (Timeline + one Flow with year/highlight keys). |
+| `STORY_MODULES` | `compile_story` instantiates `beat['modules']` into elements via `call_module` (Timeline + Flow + optional Network/Heatmap/Boundary/Label). |
+| `CAM_ROLL` | Every glide ≥ 0.55 s has median \|rot\| ≥ 1.5 °/s (glide bank 4.5 °/s, peak ≤ 12 °/s). Holds stay in 0.05–0.80 °/s (0.55). |
+| `CAM_REACT_DIVE` | Network cuts request `zoom_log`/`dive` (peak 8–16 %/s, never above 40 %/s). |
+| `NODE_WEIGHT` / `CUT_HOLD` | Node diameter 90–130 px (min 80). Cut links stay red-dashed ≥ 1.2 s; camera dives at `cut.t`. |
+| `CLOSE_PULLOUT` | Story `close` hd ≥ 1.8× the previous beat. |
+| `DATE_FLIP` | Timeline accepts a year or `YYYY-MM-DD` → “August 9, 1945”; pill height 7–11 % H. |
+| `DIVE_THROUGH` | A beat with `dive_through: true` becomes one legal glide (≥ 0.75 s when scale > 4×). |
 
-REF_DIFF / ICON_QUALITY stay N/A for these line / splat / pill modules.
+
+REF_DIFF / ICON_QUALITY stay N/A for these line / fill / pin / pill modules.

@@ -29,7 +29,11 @@ PAN_ACCEL = 1.2
 EASE_PEAK = 1.875   # smootherstep max |s'| — plan durations so the peak stays in cap
 EASE_ACCEL = 5.77   # smootherstep max |s''|
 HOLD_PAN_H_S = 0.021    # HOLD_DRIFT: legal band 0.004–0.030, above detector floor 0.02
-HOLD_ROT_DEG_S = 0.082  # HOLD_DRIFT measured rotation
+HOLD_ROT_DEG_S = 0.55   # CAM_TILT_ROLL hold rot (legal 0.05–0.80, was 0.082)
+GLIDE_ROLL_DEG_S = 4.5  # CAM_TILT_ROLL glide bank rate (2.5–8.0)
+GLIDE_ROLL_PEAK = 12.0  # max |d roll / dt| during a glide
+REACT_ZOOM_PEAK = 0.32  # CAM_REACT_DIVE default peak log-zoom rate (under ZOOM_CAP)
+
 CAM_REACT_S = 0.35
 SAFE_X0, SAFE_Y0, SAFE_X1, SAFE_Y1 = 54, 192, 1026, 1480
 UI_RIGHT_X, UI_RIGHT_Y0, UI_BOTTOM_Y = 990, 880, 1500
@@ -222,7 +226,15 @@ def plan_glides(targets, total, hook_k=1.7, settle=1.0):
     """
     if not targets:
         raise ValueError('no camera targets')
-    dests = [(float(t), float(lo), float(la), float(hd)) for t, lo, la, hd in targets]
+    def _as_dest(item):
+        if isinstance(item, dict):
+            return (float(item.get('t', item.get('t0', item.get('t_arrive', 0)))),
+                    float(item['lon']), float(item['lat']), float(item['hd']),
+                    bool(item.get('dive_through')))
+        return (float(item[0]), float(item[1]), float(item[2]), float(item[3]), False)
+    raw = [_as_dest(x) for x in targets]
+    dests = [(t, lo, la, hd) for t, lo, la, hd, _d in raw]
+    dive_at = {round(t, 4) for t, lo, la, hd, d in raw if d}
     # time the next authored hop needs — hook must not steal it
     hook_need_full = glide_need(0.0, abs(math.log(max(hook_k, 1e-6))))
     if len(dests) >= 2:
@@ -252,6 +264,9 @@ def plan_glides(targets, total, hook_k=1.7, settle=1.0):
         if nt <= pt + 1e-6:
             continue  # authored arrive is behind the plan (hook overran it)
         pan_h, zoom_frac, need = _move_need(plo, pla, phd, nlo, nla, nhd)
+        scale = max(phd, nhd, 1e-6) / max(min(phd, nhd), 1e-6)
+        if round(nt, 4) in dive_at:
+            need = max(need, 0.75 if scale > 4.0 else GLIDE_MIN)
         if pan_h < 1e-4 and zoom_frac < 1e-4:
             # same pose: keep holding through nt, no phantom glide-start
             keys.append((nt, nlo, nla, nhd))
@@ -279,18 +294,81 @@ def plan_glides(targets, total, hook_k=1.7, settle=1.0):
     return keys, holds
 
 def apply_reacts(lon, lat, hd, rot, t, reacts):
-    """One-way ease nudge that completes in ~0.30s and stays, so CAM_REACT sees a pan/bearing change."""
+    """One-way ease nudge that completes and stays.
+
+    Small events: pan/rot. Big events set zoom_log (total ln hd change) so the
+    ease peak is 8–16 %/s by default and never above ZOOM_CAP (CAM_REACT_DIVE).
+    """
     for r in reacts or []:
         t0 = float(r.get('t', 0))
         if t < t0:
             continue
-        dur = float(r.get('dur') or 0.30)
+        dur = float(r.get('dur') or 0.40)
         u = 1.0 if t >= t0 + dur else ease((t - t0) / max(dur, 1e-6))
         pan_h = float(r.get('pan_h') or 0.025)
         lon += pan_h * u * hd * 0.35
         lat += pan_h * u * hd * 0.15
         rot += float(r.get('rot') or 0.40) * u
+        z = r.get('zoom_log')
+        if z is None and r.get('dive'):
+            # request a visible dive whose ease peak is REACT_ZOOM_PEAK
+            z = REACT_ZOOM_PEAK * dur / EASE_PEAK
+        if z:
+            z = min(float(z), ZOOM_CAP * dur / EASE_PEAK)
+            hd = hd * math.exp(-abs(z) * u)
     return lon, lat, hd, rot
+
+
+def glide_roll(t, keys, holds):
+    """Signed bank angle during glides (alternating), easing back to ~0 on land."""
+    if not keys or len(keys) < 2:
+        return 0.0
+    holds = holds or set()
+    rot_at = {keys[0][0]: 0.0}
+    sign = 1.0
+    for a, b in zip(keys, keys[1:]):
+        frozen = round(a[0], 4) in holds
+        if frozen:
+            rot_at[b[0]] = 0.0
+        else:
+            dur = max(1e-6, b[0] - a[0])
+            # peak rate = GLIDE_ROLL_DEG_S * EASE_PEAK ≈ 8.4 °/s (cap 12)
+            bank = sign * GLIDE_ROLL_DEG_S * dur
+            rot_at[b[0]] = bank
+            sign *= -1.0
+    if t <= keys[0][0]:
+        return 0.0
+    if t >= keys[-1][0]:
+        return 0.0
+    for a, b in zip(keys, keys[1:]):
+        if a[0] <= t <= b[0]:
+            u0 = (t - a[0]) / max(1e-6, b[0] - a[0])
+            if round(a[0], 4) in holds:
+                uu = ease(min(1.0, (t - a[0]) / 0.50))
+                return rot_at[a[0]] * (1.0 - uu)
+            return rot_at[a[0]] + (rot_at[b[0]] - rot_at[a[0]]) * ease(u0)
+    return 0.0
+
+
+def dive_react(t, zoom_log=None, dur=0.45, pan_h=0.03, rot=0.6):
+    """Factory default CAM_REACT_DIVE payload."""
+    if zoom_log is None:
+        zoom_log = REACT_ZOOM_PEAK * dur / EASE_PEAK
+    return dict(t=float(t), pan_h=pan_h, rot=rot, dur=dur, zoom_log=zoom_log, dive=True)
+
+
+def live_float(t, amp=6.0, period=3.2, seed=0):
+    """Living bob in pixels (lesson al)."""
+    return amp * math.sin((t + seed * 0.37) * 2 * math.pi / period)
+
+def pose_at(t, keys, holds, reacts=None):
+    """Shared camera pose: ease + hold drift + glide roll + reacts."""
+    lon, lat, hd = interpolate_cam(keys, t, holds)
+    lon, lat, hd, rot = apply_hold_drift(lon, lat, hd, t, keys, holds)
+    rot = rot + glide_roll(t, keys, holds)
+    lon, lat, hd, rot = apply_reacts(lon, lat, hd, rot, t, reacts)
+    return lon, lat, hd, rot
+
 
 def collect_reacts(elements):
     out = []
@@ -471,7 +549,13 @@ def load_library_prop(keyword, height=140, yaw=0, with_shadow=True):
         'cargo_ship': ['pp_cargo_ship', 'ship_cargo_a', 'ship_cargo_b'],
         'cargo': ['pp_cargo_ship', 'ship_cargo_a'],
         'ship': ['pp_cargo_ship', 'ship_cargo_a', 'ship_large'],
-    }.get(str(keyword).lower(), [str(keyword)])
+        'airplane': ['pp_airplane', 'pp_aeroplane', 'pp_jet'],
+        'aeroplane': ['pp_aeroplane', 'pp_airplane'],
+        'plane': ['pp_airplane', 'pp_aeroplane'],
+        'jet': ['pp_jet', 'pp_airplane'],
+        'carrier': ['pp_warship', 'pp_battleship', 'ship_large'],
+        'warship': ['pp_warship', 'pp_battleship'],
+    }.get(str(keyword).lower(), [str(keyword), f'pp_{keyword}'])
     path = None
     stem = None
     for s in stems:

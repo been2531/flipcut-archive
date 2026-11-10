@@ -13,6 +13,8 @@ from .core import (WHITE, W, H, env, paste, text_sprite, load_json, soft_disc, A
                    great_circle)
 from .searoute import is_ocean, screen_ocean_mask
 from . import labels
+from . import boundary
+from . import extras
 
 KIND = 'factory_heatmap'
 
@@ -39,8 +41,21 @@ def from_ne_egypt(a, b, labels=None, host=None):
     data = load_json('heatmap_points.json')
     pts = [{'lon':p['lon'], 'lat':p['lat'], 'value':p['pop_max'], 'name':p['name']}
            for p in data['egypt'] if p.get('pop_max',0) > 0]
-    labels = labels or ['Cairo','Alexandria','Giza','Luxor','Aswan']
-    return Heatmap(pts, a=a, b=b, labels=labels, host=host)
+    labels = labels or ['Cairo']
+    e = Heatmap(pts, a=a, b=b, labels=labels, host=host)
+    e['region_fill'] = True
+    e['rings'] = boundary.nile_subject_rings()
+    e['mute'] = True
+    e['fill_col'] = (230, 70, 30)
+    e['fill_alpha'] = 0.78
+    # Cairo for rings + post-land label
+    cairo = next((p for p in pts if str(p.get('name','')).lower() == 'cairo'), pts[0] if pts else None)
+    if cairo:
+        e['hero'] = {'lon': cairo['lon'], 'lat': cairo['lat'], 'name': cairo.get('name','Cairo'),
+                     'value': cairo.get('value')}
+        extras.TargetRings(cairo['lon'], cairo['lat'], a=a + 1.15, b=b,
+                           n=3, outer_px=280, stroke=5, host=host)
+    return e
 
 def from_grid(grid, a, b, labels=None):
     """grid values must come from a licensed raster (GHSL / WorldPop)."""
@@ -73,104 +88,70 @@ def _colorize(acc):
 
 
 def draw(fr, view, e, t):
-    al, sc = env(t, e['a'], e['b'], 0.4, 0.25)
+    al, sc = env(t, e['a'], e['b'], 0.50, 0.25)
     if al <= 0:
         return
+    rings = e.get('rings')
+    if e.get('region_fill') and not rings:
+        rings = boundary.nile_subject_rings()
+        e['rings'] = rings
+    if e.get('mute') and rings:
+        boundary.mute_outside(fr, view, rings, desat=e.get("desat", 0.82), dim=e.get("dim", 0.70), alpha=al, outline=4)
+    if e.get('region_fill') and rings:
+        col = e.get('fill_col') or (230, 70, 30)
+        boundary.fill_rings(fr, view, rings, col,
+                            alpha=float(e.get('fill_alpha') or 0.78) * al, outline=4)
+        # extra saturation bloom on the hero city (Cairo) so it reads like ref fire-orange
+        hero = e.get('hero')
+        if hero:
+            hx, hy = view(hero['lon'], hero['lat'])
+            bloom = soft_disc(70, (255, 90, 30), (255, 140, 40), ring_w=0)
+            paste(fr, bloom, hx, hy, al * 0.55, 1.0)
+    else:
+        _draw_points(fr, view, e, t, al)
+
+    hero = e.get('hero')
+    want = {s.lower() for s in (e.get('labels') or [])}
+    label_at = float(e.get('label_at') or (e['a'] + 1.50))  # rings + 0.35 s
+    if t >= label_at and hero and (not want or str(hero.get('name','')).lower() in want
+                                   or 'cairo' in want):
+        x, y = view(hero['lon'], hero['lat'])
+        if 80 <= x <= W - 80 and 220 <= y <= 1480:
+            val = int(hero.get('value') or 0)
+            nm = hero.get('name') or 'Cairo'
+            tag = f"{nm}  {val/1_000_000:.1f}M" if val >= 1_000_000 else nm
+            labels.propose(tag, x, y + 36, col=WHITE, size=36, stroke=6,
+                           kind='city', priority=900, ax=x, ay=y, figure=val >= 1_000_000)
+
+
+def _draw_points(fr, view, e, t, al):
+    """Fallback point splat for generic (non-region) heatmaps."""
     grow = env(t, e['a'], e['b'], 1.6, 0.25)[0]
     scale = 0.5
     hw, hh = W // 2, H // 2
     acc = np.zeros((hh, hw), np.float32)
-
-    points = list(e.get('points') or [])
-    g = e.get('grid')
-    if g and g.get('values'):
-        west, south, east, north = g['bbox']
-        gw, gh = int(g['width']), int(g['height'])
-        vals = g['values']
-        for iy in range(gh):
-            lat = north - (iy + 0.5) * (north - south) / gh
-            for ix in range(gw):
-                v = vals[iy * gw + ix]
-                if not v:
-                    continue
-                lon = west + (ix + 0.5) * (east - west) / gw
-                points.append({'lon': lon, 'lat': lat, 'value': float(v)})
-
-    if not points:
-        return
-
-    for p in points:
+    for pt in e.get('points') or []:
         try:
-            x, y = view(p['lon'], p['lat'])
+            x, y = view(pt['lon'], pt['lat'])
         except Exception:
             continue
-        val = float(p.get(e.get('value_key') or 'value') or p.get('value') or 0)
+        val = float(pt.get(e.get('value_key') or 'value') or pt.get('value') or 0)
         if val <= 0:
             continue
-        if x < -80 or x > W + 80 or y < -80 or y > H + 80:
-            continue
-        r = 10.0 * math.sqrt(val / 1_000_000.0) * (1.6 * grow) * float(e.get('strength') or 1)
-        r = max(5.0, min(62.0, r))
+        r = max(5.0, min(62.0, 10.0 * math.sqrt(val / 1_000_000.0) * (1.6 * grow)))
         _splat(acc, x * scale, y * scale, r * scale, val)
-
-    # river-ribbon kernel: land-only tubes between nearby high-value points
-    nearby = [p for p in points if float(p.get('value') or 0) > 0]
-    for i, p in enumerate(nearby):
-        for q in nearby[i + 1:]:
-            dlo = min(abs(p['lon'] - q['lon']), 360 - abs(p['lon'] - q['lon']))
-            if math.hypot(dlo, p['lat'] - q['lat']) > 8.0:
-                continue
-            w = math.sqrt(float(p['value']) * float(q['value']))
-            gc = great_circle(p['lon'], p['lat'], q['lon'], q['lat'], n=18)
-            for lo, la in gc:
-                if is_ocean(lo, la):
-                    continue
-                try:
-                    x, y = view(lo, la)
-                except Exception:
-                    continue
-                _splat(acc, x * scale, y * scale, 12.0 * scale * grow, w * 0.55)
-
-    # clip heat to land
     try:
         ocean = screen_ocean_mask(view, scale=scale)
         if ocean.shape == acc.shape:
-            acc = acc.copy()
-            acc[ocean] = 0
+            acc = acc.copy(); acc[ocean] = 0
     except Exception:
         pass
-
+    from PIL import Image
     rgba = _colorize(acc)
     im = Image.fromarray(rgba, 'RGBA').resize((W, H), Image.BILINEAR)
     if al < 0.999:
         im.putalpha(im.getchannel('A').point(lambda v: int(v * al)))
     fr.alpha_composite(im)
-
-    want = {s.lower() for s in (e.get('labels') or [])}
-    aliases = {'giza': {'giza', 'el giza', 'al jizah'}, 'cairo': {'cairo'}}
-    scored = []
-    for p in e.get('points') or []:
-        nm = str(p.get('name') or '')
-        nl = nm.lower()
-        hit = nl in want or any(nl == w or nl.endswith(' ' + w) for w in want)
-        if not hit:
-            for w, als in aliases.items():
-                if w in want and nl in als:
-                    hit = True
-                    break
-        if not hit:
-            continue
-        x, y = view(p['lon'], p['lat'])
-        if not (80 <= x <= W - 80 and 220 <= y <= 1480):
-            continue
-        val = int(p.get('value') or 0)
-        scored.append((val, nm, x, y))
-    if scored:
-        scored.sort(reverse=True)
-        val, nm, x, y = scored[0]
-        tag = f"{nm}  {val/1_000_000:.1f}M" if val >= 1_000_000 else f"{nm}  {val:,}"
-        labels.propose(tag, x, y + 28, col=WHITE, size=34, stroke=6,
-                       kind='city', priority=int(val / 1000), ax=x, ay=y, figure=True)
 
 
 def _splat(acc, x, y, r, weight):

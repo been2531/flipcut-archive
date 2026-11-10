@@ -16,6 +16,8 @@ LAT_MIN, LAT_MAX = -70.0, 75.0
 CACHE = '/tmp/ggt_factory_ocean_1p5deg.npy'
 _GRID = None
 _PATH_MEMO = {}
+_MERC_ARR = None
+_MASK_CACHE = {}
 
 # Thin canals that a 1.5° ocean mask would miss
 WATERWAYS = [
@@ -243,7 +245,15 @@ def screen_ocean_mask(cam, scale=0.5):
     """Boolean ocean mask at (H*scale) x (W*scale), sampled from the basemap
     (not the 1.5° A* grid — that painted square clip edges on close-ups)."""
     from .core import W, H, MERC_W, build_mercator
-    merc = np.asarray(build_mercator())
+    global _MERC_ARR, _MASK_CACHE
+    key = (round(getattr(cam, 'Xc', 0), 1), round(getattr(cam, 'Yc', 0), 1),
+           round(getattr(cam, 'k', 0), 5), round(getattr(cam, 'rot', 0), 2), float(scale))
+    hit = _MASK_CACHE.get(key)
+    if hit is not None:
+        return hit
+    if _MERC_ARR is None:
+        _MERC_ARR = np.asarray(build_mercator())
+    merc = _MERC_ARR
     hw, hh = int(W * scale), int(H * scale)
     xs = (np.arange(hw) + 0.5) / scale
     ys = (np.arange(hh) + 0.5) / scale
@@ -262,4 +272,8 @@ def screen_ocean_mask(cam, scale=0.5):
     r = pix[:, :, 0].astype(np.int16)
     g = pix[:, :, 1].astype(np.int16)
     b = pix[:, :, 2].astype(np.int16)
-    return _ocean_from_rgb(r, g, b)
+    mask = _ocean_from_rgb(r, g, b)
+    if len(_MASK_CACHE) > 12:
+        _MASK_CACHE.clear()
+    _MASK_CACHE[key] = mask
+    return mask

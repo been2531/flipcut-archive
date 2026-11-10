@@ -10,7 +10,8 @@ import math
 from PIL import Image, ImageDraw, ImageFilter
 from .core import (CYAN, CYAN_DIM, RED, WHITE, INK, W, H, env, ease, ease_out,
                    great_circle, partial, project_path, thick_line, soft_disc,
-                   paste, text_sprite, load_json, glow_lines, dwell_needed)
+                   paste, text_sprite, load_json, glow_lines, dwell_needed,
+                   dive_react, load_library_prop, point_along, live_float)
 from . import labels
 
 KIND = 'factory_network'
@@ -23,8 +24,9 @@ def Network(nodes, links, a, b, cut=None, labels=None, host=None, draw_dur=2.4, 
     e = dict(kind=KIND, nodes=list(nodes), links=list(links), a=a, b=b,
              cut=cut, labels=list(labels or []), draw_dur=draw_dur,
              txt=txt, layer='over',
-             cam_reacts=([{'t': float(cut['t']), 'pan_h': 0.025, 'rot': 0.45, 'dur': 0.30}]
-                         if cut.get('t') is not None else []))
+             cam_reacts=([dive_react(float(cut['t']), dur=0.45, pan_h=0.03, rot=0.6)]
+                         if cut.get('t') is not None else []),
+             node_d=110)
     # director._pts walks 'pts'
     e['pts'] = [('geo', n['lon'], n['lat']) if not isinstance(n.get('lon'), tuple)
                 else n['lon'] for n in nodes]
@@ -125,44 +127,78 @@ def draw(fr, view, e, t):
                int(CYAN[1] + (RED[1] - CYAN[1]) * cut_u),
                int(CYAN[2] + (RED[2] - CYAN[2]) * cut_u),
                int(230 * al * vis))
-        _dashed(d, Q, col, max(3, int(12 * (1 - 0.5 * cut_u))), t * 90)
+        _dashed(d, Q, col, max(6, int(10 * (1 - 0.35 * cut_u))), t * 90, on=16, off=10)
 
-    # rings (Loop-style, not leader-dots)
+    # NODE_WEIGHT: big red ring pins, D 90–130 px (default 110)
+    node_d = float(e.get('node_d') or 110)
+    node_d = max(90.0, min(130.0, node_d))
+    r = node_d / 2.0
     label_set = set(e.get('labels') or [])
+    label_at = float(e.get('label_at') or (e['a'] + 1.25))  # after hook land + 0.25
     candidates = []
     for nid, (p, n) in xy.items():
         x, y = p
-        if not (-40 <= x <= W + 40 and -40 <= y <= H + 40):
-            continue
-        nal, nsc = env(t, e['a'] + 0.2, e['b'], 0.25, 0.2)
-        if nal <= 0:
+        if not (-80 <= x <= W + 80 and -80 <= y <= H + 80):
             continue
         is_cut = (nid == cut_id)
         name = n.get('name') or nid.replace('_', ' ').title()
         show = nid in label_set or (is_cut and t >= cut_t)
-        # unlabeled leftover cities become orphan dots — skip them
         if not show:
             continue
+        pin_t0 = e['a'] + 0.15
+        nal, nsc = env(t, pin_t0, e['b'], 0.25, 0.2)
+        if nal <= 0:
+            continue
+        yb = y + live_float(t, amp=3.0, period=2.9, seed=hash(nid) % 7)
         cut_label = f"{name} cut" if (is_cut and t >= cut_t) else None
-        r = 26 * nsc
+        rr = r * nsc
+        fill, ring, rw = (255, 236, 230), (200, 30, 30), 8
         if is_cut and t >= cut_t and cut_u > 0:
-            flash = math.sin(min(1.0, cut_u) * math.pi)
-            r = 26 * (1 - 0.35 * cut_u) + 10 * flash * (1 - 0.5 * cut_u)
+            # pop out over 0.25 s then hold the scar
+            pop = min(1.0, (t - cut_t) / 0.25)
+            flash = math.sin(min(1.0, pop) * math.pi)
+            rr = r * (1 - 0.25 * cut_u) + 14 * flash * (1 - 0.4 * cut_u)
             fill = (255, int(80 + 140 * (1 - cut_u)), int(80 * (1 - cut_u)))
             ring = RED
-            nal *= (1 - 0.15 * cut_u)
-        else:
-            fill = (180, 236, 242)
-            ring = CYAN
-        spr = soft_disc(r, fill, ring, ring_w=5)
-        paste(fr, spr, x, y, nal * al, 1.0)
-        if show:
+            nal *= (1 - 0.10 * cut_u)
+        # glow ≈ 1.4× D
+        glow = soft_disc(rr * 1.4, ring, ring, ring_w=2)
+        paste(fr, glow, x, yb, nal * al * 0.45, 1.0)
+        spr = soft_disc(rr, fill, ring, ring_w=rw)
+        paste(fr, spr, x, yb, nal * al, 1.0)
+        # inner rising-sun disc
+        inner = soft_disc(max(8, rr * 0.38), (200, 30, 30), (255, 220, 220), ring_w=2)
+        paste(fr, inner, x, yb, nal * al, 1.0)
+        if show and t >= label_at or cut_label:
             lab = cut_label if cut_label else name
             pri = 500 if cut_label else int(400 - abs(x - W / 2) / 8 - abs(y - H / 2) / 8)
-            candidates.append((pri, lab, x, y + r + 28, RED if cut_label else WHITE))
-    for pri, lab, x, y, col in candidates:
-        labels.propose(lab, x, y, col=col, size=34, stroke=6, kind='node',
-                       priority=pri, ax=x, ay=y - 28)
+            candidates.append((pri, lab, x, yb + rr + 30, RED if cut_label else WHITE, yb))
+    for pri, lab, x, y, col, ay in candidates:
+        labels.propose(lab, x, y, col=col, size=36, stroke=6, kind='node',
+                       priority=pri, ax=x, ay=ay)
+
+    # travelling plane on the longest live link (library prop)
+    if live_segs:
+        track = max(live_segs, key=lambda Q: sum(
+            math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(Q, Q[1:])) if len(Q) > 1 else 0)
+        if len(track) >= 2:
+            frac = ((t - e['a']) * 0.12) % 1.0
+            px, py, dx, dy = point_along(track, frac)
+            ang = math.degrees(math.atan2(dy, dx))
+            heading = -ang
+            hbin = int(round(heading / 8.0) * 8)
+            cache = e.setdefault('_plane', {})
+            spr = cache.get(hbin)
+            if spr is None:
+                hgt = int(0.16 * W)
+                spr = load_library_prop('airplane', height=hgt, yaw=0, with_shadow=True)
+                if spr is not None:
+                    spr = spr.rotate(hbin, expand=True, resample=__import__('PIL').Image.BILINEAR)
+                cache[hbin] = spr
+            if spr is not None:
+                bob = live_float(t, amp=6.0, period=2.6, seed=4)
+                paste(fr, spr, px, py + bob, al, 1.0)
+                e['_plane_on'] = True
 
 
 def _dashed(d, pts, col, w, phase, on=16, off=12):

@@ -12,7 +12,7 @@ from .core import (W, H, Cam, interpolate_cam, apply_hold_drift, apply_reacts,
                    collect_reacts, plan_glides, GLIDE_MIN, PAN_CAP, ZOOM_CAP,
                    PAN_ACCEL, HOLD_PAN_H_S, HOLD_ROT_DEG_S, CAM_REACT_S,
                    SAFE_X0, SAFE_Y0, SAFE_X1, SAFE_Y1, WORDS_MAX, NUMBERS_MAX,
-                   CLUTTER_MAX, dwell_needed)
+                   CLUTTER_MAX, dwell_needed, pose_at, glide_roll)
 from . import labels as labmod
 from . import HANDLERS
 from .searoute import land_fraction
@@ -48,9 +48,7 @@ def check_camera(keys, holds, elements=None, total=10.0, events=None, hz=30.0):
     samples = []
     for i in range(n):
         t = i / hz
-        lon, lat, hd = interpolate_cam(keys, t, holds)
-        lon, lat, hd, rot = apply_hold_drift(lon, lat, hd, t, keys, holds)
-        lon, lat, hd, rot = apply_reacts(lon, lat, hd, rot, t, reacts)
+        lon, lat, hd, rot = pose_at(t, keys, holds, reacts)
         samples.append((t, lon, lat, hd, rot))
 
     for a, b in zip(keys, keys[1:]):
@@ -132,6 +130,22 @@ def check_camera(keys, holds, elements=None, total=10.0, events=None, hz=30.0):
     if not (HOLD_DRIFT_ROT[0] <= HOLD_ROT_DEG_S <= HOLD_DRIFT_ROT[1]):
         findings.append(f"HOLD_DRIFT rot {HOLD_ROT_DEG_S} outside {HOLD_DRIFT_ROT}")
 
+    # CAM_ROLL: glides >= 0.55 s must bank at median |rot| >= 1.5 °/s
+    dt = 1.0 / hz
+    for a, b in zip(keys, keys[1:]):
+        if round(a[0], 4) in holds or (b[0] - a[0]) < GLIDE_MIN - 1e-6:
+            continue
+        rates = []
+        for s0, s1 in zip(samples, samples[1:]):
+            if a[0] - 1e-6 <= s0[0] <= b[0] + 1e-6:
+                rates.append(abs(s1[4] - s0[4]) / dt)
+        if rates:
+            rates.sort()
+            med = rates[len(rates) // 2]
+            if med < 1.5:
+                findings.append(
+                    f"CAM_ROLL glide {a[0]:.2f}-{b[0]:.2f}s |rot|_median {med:.2f} °/s < 1.5")
+
     return dict(findings=findings, max_pan=max_pan, max_zoom=max_zoom, max_acc=max_acc,
                 samples=len(samples))
 
@@ -162,9 +176,7 @@ def sample_labels(keys, holds, elements, times):
     reacts = collect_reacts(elements)
     out = []
     for t in times:
-        lon, lat, hd = interpolate_cam(keys, t, holds)
-        lon, lat, hd, rot = apply_hold_drift(lon, lat, hd, t, keys, holds)
-        lon, lat, hd, rot = apply_reacts(lon, lat, hd, rot, t, reacts)
+        lon, lat, hd, rot = pose_at(t, keys, holds, reacts)
         cam = Cam(lon, lat, hd, rot)
         fr = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         labmod.reset()
@@ -267,14 +279,21 @@ def check_network(elements):
     for e in elements:
         if e.get('kind') != KIND_NET:
             continue
+        nd = float(e.get('node_d') or 0)
+        if nd < 80:
+            findings.append(f"NODE_WEIGHT node_d {nd:.0f}px < 80")
         cut = e.get('cut') or {}
         if cut.get('t') is not None and not e.get('cam_reacts'):
             findings.append("CAM_REACT network cut has no cam_reacts")
         if cut.get('t') is not None:
-            # dwell encoded as keep-visible (no auto-hide before dwell)
             name = next((n.get('name') for n in e['nodes'] if n.get('id') == cut.get('id')), cut.get('id'))
             if dwell_needed(f"{name} cut") < 1.2:
                 findings.append("DWELL cut formula below 1.2s")
+            if float(e.get('b') or 0) + 1e-6 < float(cut['t']) + 1.2:
+                findings.append(f"CUT_HOLD element ends at {e.get('b')} before cut+1.2s")
+            reacts = e.get('cam_reacts') or []
+            if not any(r.get('dive') or r.get('zoom_log') for r in reacts):
+                findings.append("CAM_REACT_DIVE cut has no zoom_log/dive")
     return findings
 
 
@@ -343,6 +362,13 @@ def check_story(doc='story_suez_cape.json'):
         findings.append("STORY_MODULES flow missing year_at from beats")
     if flows and not flows[0].get('highlight_at'):
         findings.append("STORY_MODULES flow missing highlight_at from beats")
+    beats = plan.get('beats') or []
+    for i, b in enumerate(beats):
+        if b.get('role') == 'close' and i > 0:
+            prev = float(beats[i - 1]['focus']['hd'])
+            hd = float(b['focus']['hd'])
+            if hd + 1e-6 < prev * 1.8:
+                findings.append(f"CLOSE_PULLOUT close hd {hd:.1f} < 1.8× previous {prev:.1f}")
     return findings, plan
 
 
@@ -403,4 +429,36 @@ def run_demos():
                             n_block=len([f for f in story_findings if not f.startswith('INFO')]),
                             n_elements=len(el), kinds=[e.get('kind') for e in el],
                             report=plan.get('report'))
+    # boundary / label / camera director clips
+    from . import boundary, extras
+    from .timeline import Timeline
+    keys, holds = plan_glides([(1.0, 31.4, 28.2, 24), (6.4, 31.8, 29.4, 16)], 10.0)
+    el = []
+    rings = boundary.nile_subject_rings()
+    boundary.MuteOutside(rings, 0.4, 10.0, host=el)
+    boundary.FactionTint(rings, 0.55, 10.0, faction='japan', alpha=0.72, host=el)
+    front = boundary.FrontLine(boundary.egypt_front_path(), a=1.4, b=10.0, host=el)
+    boundary.Steamroll(front, 3.2, 7.4)
+    reports['boundary'] = check_clip('boundary', keys, holds, el, 10.0)
+
+    keys, holds = plan_glides([(1.2, 31.25, 30.05, 14)], 10.0)
+    el = []
+    boundary.MuteOutside(rings, 0.35, 10.0, host=el)
+    extras.TargetRings(31.25, 30.05, a=1.35, b=10.0, host=el)
+    Timeline([{'t': 1.70, 'year': '1945-08-09', 'lon': 31.25, 'lat': 30.05}], a=0, b=10, host=el)
+    extras.Stamp(a=2.20, b=10.0, lon=31.05, lat=29.7, d=180, host=el)
+    extras.KineticTrail('History is never what they taught you', a=3.4, b=10.0, host=el)
+    extras.Medallion('Hirohito', faction='japan', a=2.0, b=10.0, x=W*0.28, y=H*0.34, host=el)
+    extras.Medallion('Truman', faction='usa', a=2.0, b=10.0, x=W*0.72, y=H*0.34, host=el)
+    reports['label'] = check_clip('label', keys, holds, el, 10.0)
+
+    keys, holds = plan_glides([
+        {'t': 1.0, 'lon': 31.2, 'lat': 26.8, 'hd': 28},
+        {'t': 6.8, 'lon': 31.25, 'lat': 30.05, 'hd': 9, 'dive_through': True},
+    ], 10.0)
+    el = []
+    boundary.MuteOutside(rings, 0.35, 10.0, host=el)
+    boundary.FactionTint(rings, 0.55, 10.0, faction='japan', alpha=0.74, host=el)
+    extras.TargetRings(31.25, 30.05, a=7.05, b=10.0, host=el)
+    reports['camera'] = check_clip('camera', keys, holds, el, 10.0)
     return reports

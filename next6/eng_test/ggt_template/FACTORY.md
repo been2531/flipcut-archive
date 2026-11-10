@@ -28,11 +28,11 @@ plan = compile_story('data/story_suez_cape.json')
 
 ## Honour existing QC
 
-- Camera keys come from `core.plan_glides` (GLIDE ≥ 0.55s, pan ≤ 0.35 H/s, log-zoom ≤ 40%/s including the 1.7× hook ease-peak; glide-start keys are not holds). `CAM_REACT` nudges on network cuts and year flips.
-- Holds keep zoom fixed and pick up HOLD_DRIFT (pan 0.021 H/s, rotation 0.082°/s).
+- Camera keys come from `core.plan_glides` (GLIDE ≥ 0.55s, pan ≤ 0.35 H/s, log-zoom ≤ 40%/s including the 1.7× hook ease-peak; glide-start keys are not holds). `CAM_REACT` / `CAM_REACT_DIVE` on network cuts (zoom_log) and year flips (pan/rot).
+- Holds keep zoom fixed and pick up HOLD_DRIFT (pan 0.021 H/s, rotation 0.55°/s). Glides bank at 4.5 °/s (`CAM_TILT_ROLL`).
 - Labels go through `modules.labels` (≤ 3 words, 1 figure, ≤ 3 labels, safe-area clamp). No leader lines, no dots under type.
-- Flow paths are sea-routed (`modules.searoute`); a library cargo ship rides the highlighted route. Heatmaps clip to land.
-- `compile_story` reads `beat['modules']` and emits `plan['elements']` (one Timeline + one persistent Flow).
+- Flow paths are sea-routed (`modules.searoute`); a library cargo ship rides the highlighted route. Heatmaps use a land-clipped Nile-shaped fill + mute-outside + target rings (not faint splats). Network pins are 90–130 px red rings with a travelling library plane.
+- `compile_story` reads `beat['modules']` and emits `plan['elements']` via `call_module` (Timeline, Flow, Network, Heatmap, Boundary, Label extras). Close beats auto-pull-out to ≥ 1.8× previous hd; `dive_through` marks a legal dive glide.
 - Blocking checks live in `modules.qc` (QC_RULES.md factory section).
 - Counts stay as flat figures (not used here); props stay matte library models when an episode asks for them.
 - No TeleGeography geometries (CC BY-NC-SA, non-commercial).
@@ -46,3 +46,40 @@ plan = compile_story('data/story_suez_cape.json')
 
 
 Blocking module QC: `modules.qc` (see QC_RULES.md factory section). `compile_story` emits `plan['elements']` from `beat['modules']`. Flow paths use `modules.searoute`.
+
+
+## Episode API
+
+Episodes (Hidden Networks, Global Flows, Earth's Glitches, later spain-africa-cities / egypt-nile-ribbon) should call factory modules directly — either from a beat JSON or from `scenes.py`. Do not hand-tune per demo.
+
+```python
+from modules import (call_module, compile_story, plan_glides,
+                     Network, FlowRoutes, Heatmap, Timeline,
+                     FactionTint, MuteOutside, FrontLine, Steamroll,
+                     TargetRings, Stamp, CountGrid, Medallion,
+                     KineticTrail, Caliper, CurvedArrow)
+from modules.core import plan_glides, pose_at
+
+# A) story JSON — beat['modules']
+# {"engine": "boundary", "action": "mute", "rings": "nile"}
+# {"engine": "boundary", "action": "tint", "faction": "japan"}
+# {"engine": "boundary", "action": "steamroll"}
+# {"engine": "heatmap",  "action": "show"}
+# {"engine": "network",  "action": "show", "cut_id": "alexandria", "cut_t": 6.6}
+# {"engine": "flow",     "action": "show", "routes": ["gulf_to_suez","gulf_to_cape"], "highlight": "hormuz"}
+# {"engine": "timeline", "action": "set_year", "year": 2024}
+# {"engine": "timeline", "action": "set_year", "date": "1945-08-09"}
+# {"engine": "label",    "action": "rings"}          # uses beat focus lon/lat
+# {"engine": "label",    "action": "stamp"}
+# {"engine": "label",    "action": "kinetic", "text": "History is never what they taught you"}
+# {"engine": "label",    "action": "medallion", "name": "Hirohito", "faction": "japan"}
+# Camera: set beat.focus {lon,lat,hd} and optional dive_through: true
+plan = compile_story('episode.json')   # plan['cam_keys'], plan['holds'], plan['elements']
+
+# B) scenes.py constructors (same objects the JSON path emits)
+el = []
+call_module('boundary', 'mute', 0.4, 10, host=el, rings='nile')
+call_module('network', 'show', 0.15, 10, host=el, cut_id='alexandria', cut_t=6.6)
+```
+
+`install()` wraps live `anim._draw` so these kinds render inside the existing engine.

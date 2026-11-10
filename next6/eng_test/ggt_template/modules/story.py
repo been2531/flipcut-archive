@@ -43,9 +43,20 @@ def compile_story(doc):
     beats = list(doc['beats'])
     total = float(doc.get('total') or beats[-1]['t1'])
     targets = []
+    prev_hd = None
     for b in beats:
-        f = b['focus']
-        targets.append((float(b['t0']), float(f['lon']), float(f['lat']), float(f['hd'])))
+        f = dict(b['focus'])
+        hd = float(f['hd'])
+        if b.get('role') == 'close' and prev_hd:
+            # CLOSE_PULLOUT: close frame must be >= 1.8× previous hd
+            hd = max(hd, prev_hd * 1.8)
+            f['hd'] = hd
+            b['focus']['hd'] = hd
+        targets.append({
+            't': float(b['t0']), 'lon': float(f['lon']), 'lat': float(f['lat']),
+            'hd': hd, 'dive_through': bool(b.get('dive_through') or f.get('dive_through')),
+        })
+        prev_hd = hd
     keys, holds = plan_glides(targets, total)
     # sanity: every non-first segment that is not a hold-frozen copy should be >= GLIDE_MIN
     glide_ok = []
@@ -86,6 +97,8 @@ def instantiate_modules(beats, total, data=None):
     spanning the first-to-last beat (year/highlight keyed) so paths never redraw.
     """
     elements = []
+    under = []
+    over = []
     year_keys = []
     flow = dict(route_ids=[], year_at=[], highlight_at=[], a=None, b=None)
     heat = None
@@ -97,8 +110,9 @@ def instantiate_modules(beats, total, data=None):
             act = m.get('action') or 'show'
             if eng == 'timeline' and act in ('set_year', 'show', 'tick'):
                 year_keys.append({
-                    't': float(b['t0']),
-                    'year': m.get('year'),
+                    't': float(b['t0']) + 0.25,  # POST_LAND_CHAIN: date after land
+                    'year': m.get('year') or m.get('date'),
+                    'date': m.get('date'),
                     'label': m.get('label') or '',
                     'lon': focus.get('lon'),
                     'lat': focus.get('lat'),
@@ -123,6 +137,16 @@ def instantiate_modules(beats, total, data=None):
                 heat = dict(a=float(b['t0']), b=float(b.get('t1', total)), spec=m)
             elif eng == 'network' and net is None:
                 net = dict(a=float(b['t0']), b=float(b.get('t1', total)), spec=m)
+            elif eng == 'boundary':
+                kw = {k: v for k, v in m.items() if k not in ('engine', 'action')}
+                dest = under if act in ('mute', 'mute_outside', 'tint', 'faction', 'show') else over
+                call_module('boundary', act, float(b['t0']) + 0.05, float(b.get('t1', total)),
+                            focus=focus, host=dest, **kw)
+            elif eng in ('label', 'extras', 'rings', 'stamp', 'kinetic', 'medallion',
+                         'count', 'caliper', 'arrow', 'date'):
+                kw = {k: v for k, v in m.items() if k not in ('engine', 'action')}
+                call_module(eng, act, float(b['t0']) + 0.25, float(b.get('t1', total)),
+                            focus=focus, host=over, **kw)
     if year_keys:
         from .timeline import Timeline
         dedup = []
@@ -151,7 +175,121 @@ def instantiate_modules(beats, total, data=None):
                           cut_id=spec.get('cut_id', 'alexandria'),
                           cut_t=spec.get('cut_t', (net['a'] + net['b']) / 2),
                           host=elements)
-    return elements
+    return under + elements + over
+
+
+def subject_rings(spec='nile'):
+    """Resolve a story/scenes ring spec to lon/lat rings."""
+    from . import boundary
+    if spec in (None, True, 'nile', 'egypt'):
+        return boundary.nile_subject_rings()
+    if isinstance(spec, (list, tuple)) and spec and isinstance(spec[0], (list, tuple)):
+        return list(spec)
+    return boundary.nile_subject_rings()
+
+
+def call_module(engine, action='show', t0=0.0, t1=10.0, focus=None, host=None, **kw):
+    """Public dispatcher for scenes.py and story JSON.
+
+    engine/action pairs episodes can write directly:
+      boundary: mute | tint | front | steamroll
+      heatmap:  show          (NE Egypt / Nile fill + mute + target rings)
+      network:  show          (landing-city corridors + optional cut_id/cut_t)
+      flow:     show          (EIA routes= [...], highlight=, year=)
+      timeline: set_year      (year= or date='1945-08-09')
+      label / extras:
+                rings | stamp | kinetic | medallion | count | caliper | arrow
+    Camera is not an element — put dive_through / hd on the beat focus;
+    compile_story runs plan_glides (CLOSE_PULLOUT + DIVE_THROUGH).
+    """
+    focus = focus or {}
+    engine = str(engine or '').lower()
+    action = str(action or 'show').lower()
+    # allow engine='stamp' as shorthand for extras/stamp
+    if engine in ('rings', 'stamp', 'kinetic', 'medallion', 'count', 'caliper', 'arrow', 'date'):
+        action, engine = engine, 'label'
+
+    if engine == 'boundary':
+        from . import boundary
+        rings = subject_rings(kw.get('rings') or kw.get('subject'))
+        if action in ('mute', 'mute_outside'):
+            return boundary.MuteOutside(rings, t0, t1, host=host)
+        if action in ('front', 'steamroll'):
+            path = kw.get('path') or boundary.egypt_front_path()
+            front = boundary.FrontLine(path, a=t0, b=t1,
+                                       marker_d=kw.get('marker_d') or 64,
+                                       spacing=kw.get('spacing') or 80, host=host)
+            if action == 'steamroll' or kw.get('steamroll', True):
+                boundary.Steamroll(front, float(kw.get('steam_t0') or t0 + 0.2),
+                                   float(kw.get('steam_t1') or t1))
+            return front
+        return boundary.FactionTint(rings, t0, t1,
+                                    faction=kw.get('faction') or 'japan',
+                                    alpha=kw.get('alpha') or 0.70, host=host)
+
+    if engine == 'heatmap':
+        from .heatmap import from_ne_egypt
+        return from_ne_egypt(t0, t1, host=host)
+
+    if engine == 'network':
+        from .network import from_landing_data
+        return from_landing_data(t0, t1,
+                                 cut_id=kw.get('cut_id', 'alexandria'),
+                                 cut_t=kw.get('cut_t', (t0 + t1) / 2), host=host)
+
+    if engine == 'flow':
+        from .flow import from_eia_data
+        return from_eia_data(t0, t1, year=kw.get('year') or 2024,
+                             highlight=kw.get('highlight') or 'hormuz',
+                             route_ids=kw.get('routes') or kw.get('route_ids'),
+                             host=host)
+
+    if engine == 'timeline':
+        from .timeline import Timeline
+        lon, lat = focus.get('lon'), focus.get('lat')
+        key = {'t': t0, 'year': kw.get('year') or kw.get('date'),
+               'label': kw.get('label') or '', 'lon': lon, 'lat': lat}
+        return Timeline([key], a=0.0, b=t1, host=host)
+
+    if engine in ('label', 'extras'):
+        from . import extras
+        lon = kw.get('lon', focus.get('lon'))
+        lat = kw.get('lat', focus.get('lat'))
+        if action in ('rings', 'target_rings', 'show') and action != 'stamp':
+            if action == 'show' and kw.get('text'):
+                action = 'kinetic'
+            else:
+                return extras.TargetRings(float(lon or 0), float(lat or 0), t0, t1,
+                                          n=kw.get('n') or 3, outer_px=kw.get('outer_px') or 280,
+                                          host=host)
+        if action in ('rings', 'target_rings'):
+            return extras.TargetRings(float(lon or 0), float(lat or 0), t0, t1,
+                                      n=kw.get('n') or 3, outer_px=kw.get('outer_px') or 280,
+                                      host=host)
+        if action == 'stamp':
+            return extras.Stamp(t0, t1, lon=lon, lat=lat, d=kw.get('d') or 180, host=host)
+        if action in ('kinetic', 'sentence'):
+            return extras.KineticTrail(kw.get('text') or kw.get('line') or '',
+                                       t0, t1, fs=kw.get('fs') or 40, host=host)
+        if action in ('medallion', 'medal'):
+            return extras.Medallion(kw.get('name') or kw.get('person') or '',
+                                    faction=kw.get('faction') or 'japan',
+                                    a=t0, b=t1, lon=lon, lat=lat,
+                                    hero=bool(kw.get('hero')), host=host)
+        if action in ('count', 'count_grid'):
+            return extras.CountGrid(t0, t1, n=kw.get('n') or 24, cell=kw.get('cell') or 48, host=host)
+        if action == 'caliper':
+            return extras.Caliper(tuple(kw['a_ll']), tuple(kw['b_ll']),
+                                  kw.get('text') or '', t0, t1, host=host)
+        if action in ('arrow', 'curved', 'threat'):
+            return extras.CurvedArrow(tuple(kw['a_ll']), tuple(kw['b_ll']),
+                                      t0, t1, bulge=kw.get('bulge') or 0.22,
+                                      stroke=kw.get('stroke') or 22, host=host)
+        if action == 'date':
+            from .timeline import Timeline
+            return Timeline([{'t': t0, 'year': kw.get('date') or kw.get('year'),
+                              'lon': lon, 'lat': lat}], a=0.0, b=t1, host=host)
+    raise ValueError(f'unknown engine/action {engine}/{action}')
 
 
 def beat_at(plan, t):

@@ -10,6 +10,8 @@ from PIL import Image, ImageDraw
 from .core import (WHITE, INK, RED, W, H, env, ease, paste, text_sprite, font, load_json,
                    SAFE_X0, SAFE_Y0, SAFE_X1, SAFE_Y1)
 from . import labels
+from .extras import format_date
+from .core import dive_react
 
 KIND = 'factory_timeline'
 
@@ -22,7 +24,7 @@ def Timeline(keys, anchor=('scr', W/2, 230), a=0, b=10, host=None, txt='year'):
         else:
             norm.append({'t': k[0], 'year': k[1]})
     norm = sorted(norm, key=lambda x: x['t'])
-    reacts = [{'t': float(k['t']), 'pan_h': 0.025, 'rot': 0.40, 'dur': 0.30}
+    reacts = [{'t': float(k['t']), 'pan_h': 0.03, 'rot': 0.55, 'dur': 0.40}
               for k in norm[1:]]
     e = dict(kind=KIND, keys=norm, anchor=anchor, a=a, b=b, txt=txt, layer='top',
              cam_reacts=reacts)
@@ -63,9 +65,19 @@ def _emit(e, host):
 
 
 def _pill(year, sub=''):
-    """Year chrome ~9% of frame height, subtitle squeezed to <= 3 words."""
+    """Year or full-date chrome ~9% of frame height, subtitle squeezed to <= 3 words."""
     from .labels import squeeze
-    ytxt = str(int(year))
+    try:
+        from .extras import format_date
+        ytxt = format_date(year)
+        if ytxt == str(year) and str(year).isdigit():
+            ytxt = str(int(year))
+    except Exception:
+        ytxt = str(year)
+        try:
+            ytxt = str(int(year))
+        except (TypeError, ValueError):
+            pass
     sub = squeeze(sub, 3) if sub else ''
     target = int(round(0.09 * H))          # pill height
     year_fs = max(72, int(target * 0.62))  # ~107 when target=173
@@ -142,5 +154,5 @@ def draw(fr, view, e, t):
         x, y = _clamp(spr, *_pos(key, spr))
         paste(fr, spr, x, y, al, sc)
     # reserve chrome slot; the pill itself is already painted
-    labels.propose(str(int(year)), x, y, kind='year', priority=100,
+    labels.propose(format_date(year) or str(year), x, y, kind='year', priority=100,
                    size=int(0.09 * H), figure=False, ax=x, ay=y, draw=False)

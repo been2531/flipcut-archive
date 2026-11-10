@@ -10,14 +10,23 @@ from .network import Network, from_landing_data as network_from_data, draw as dr
 from .flow import FlowRoutes, from_eia_data as flow_from_data, draw as draw_flow, KIND as KIND_FLOW
 from .heatmap import Heatmap, from_ne_egypt as heatmap_from_ne_egypt, from_grid as heatmap_from_grid, draw as draw_heatmap, KIND as KIND_HEATMAP
 from .timeline import Timeline, from_events as timeline_from_events, draw as draw_timeline, active as timeline_active, KIND as KIND_TIMELINE
-from .story import compile_story, validate as validate_story, beat_at
+from .story import compile_story, validate as validate_story, beat_at, call_module, subject_rings
+from .core import plan_glides, pose_at
+from .boundary import (FactionTint, MuteOutside, FrontLine, Steamroll,
+                       draw as draw_boundary, draw_front,
+                       KIND as KIND_BOUNDARY, KIND_FRONT)
+from .extras import (DRAW as EXTRA_DRAW, TargetRings, Stamp, CountGrid,
+                       Medallion, KineticTrail, Caliper, CurvedArrow, format_date)
 
 HANDLERS = {
     KIND_NETWORK: draw_network,
     KIND_FLOW: draw_flow,
     KIND_HEATMAP: draw_heatmap,
     KIND_TIMELINE: draw_timeline,
+    KIND_BOUNDARY: draw_boundary,
+    KIND_FRONT: draw_front,
 }
+HANDLERS.update(EXTRA_DRAW)
 
 def install(anim_mod=None):
     """Wrap anim._draw so factory kinds render inside the live engine."""
@@ -39,6 +48,8 @@ __all__ = [
     'Network','FlowRoutes','Heatmap','Timeline',
     'network_from_data','flow_from_data','heatmap_from_ne_egypt','heatmap_from_grid',
     'timeline_from_events','timeline_active',
-    'compile_story','validate_story','beat_at',
-    'install','HANDLERS',
+    'compile_story','validate_story','beat_at','call_module','subject_rings',
+    'FactionTint','MuteOutside','FrontLine','Steamroll',
+    'TargetRings','Stamp','CountGrid','Medallion','KineticTrail','Caliper','CurvedArrow',
+    'format_date','plan_glides','pose_at','install','HANDLERS',
 ]

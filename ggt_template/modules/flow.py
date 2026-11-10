@@ -13,6 +13,8 @@ from .core import (AMBER, AMBER_HOT, WHITE, RED, CYAN, INK, W, H, env, ease,
                    paste, text_sprite, load_json, load_library_prop, point_along)
 from .searoute import sea_chain
 from . import labels
+from . import boundary
+from . import extras
 
 KIND = 'factory_flow'
 
@@ -134,6 +136,9 @@ def draw(fr, view, e, t):
     routes = e['routes']
     vols = [max(0.0, float(_vol_for(r, year) or 0)) for r in routes]
     vmax = max(vols) if vols else 1.0
+    # SEQUENTIAL_LIGHTUP: tint named sea regions as the leading head crosses
+    _seq_lightup(fr, view, e, t, al)
+    _maybe_caliper(fr, view, e, t, highlight)
     d = ImageDraw.Draw(fr, 'RGBA')
     order = sorted(range(len(routes)), key=lambda i: vols[i])
     ship_track = None
@@ -185,11 +190,21 @@ def draw(fr, view, e, t):
                 nm = ch.get('name') or cid
                 nm = nm.replace(' (derived meeting point)', '').replace(' (southern portal, Suez)', '')
                 nm = nm.replace(' (corridor midpoint)', '')
-                by = ch.get('volume_by_year') or {}
-                vol = by.get(year, by.get(int(year) if str(year).isdigit() else year, ch.get('volume')))
-                text = nm if vol is None else f"{nm}  {vol:g}M"
-                labels.propose(text, x, y + rad + 28, col=WHITE, size=36, stroke=7,
-                               kind='choke', priority=80, ax=x, ay=y, figure=vol is not None)
+                # short name only — the one allowed figure lives on the caliper
+                # keep a single toponym (Hormuz / Suez / Cape) — WORDS cap + clarity
+                toks = [w for w in nm.replace('Strait of ', '').replace('Cape of ', 'Cape ').split() if w]
+                short = {'good': 'Cape', 'hope': 'Cape'}.get((toks[-1].lower() if toks else ''), None)
+                if short is None:
+                    if 'hormuz' in nm.lower() or (cid or '').startswith('hormuz'):
+                        short = 'Hormuz'
+                    elif 'suez' in nm.lower() or (cid or '').startswith('suez'):
+                        short = 'Suez'
+                    elif 'mandeb' in nm.lower() or 'mandab' in nm.lower():
+                        short = 'Mandeb'
+                    else:
+                        short = toks[-1] if toks else str(cid)
+                labels.propose(short, x, y + rad + 28, col=WHITE, size=36, stroke=7,
+                               kind='choke', priority=80, ax=x, ay=y, figure=False)
 
     if ship_track:
         Q, u, now, t0 = ship_track
@@ -207,7 +222,7 @@ def draw(fr, view, e, t):
             cache = e.setdefault('_ship', {})
             spr = cache.get((yaw, hbin))
             if spr is None:
-                spr = load_library_prop('cargo_ship', height=100, yaw=yaw, with_shadow=True)
+                spr = load_library_prop('cargo_ship', height=int(0.17 * W), yaw=yaw, with_shadow=True)
                 if spr is not None:
                     spr = spr.rotate(hbin, expand=True, resample=__import__('PIL').Image.BILINEAR)
                 cache[(yaw, hbin)] = spr
@@ -242,3 +257,73 @@ def _chevrons(d, pts, col, w, t, seed, spacing=70):
                 break
             acc += l
         pos += spacing
+
+
+# named regions the Gulf–Suez–Cape routes cross (lon/lat boxes → simple rings)
+_SEQ_REGIONS = [
+    ('Gulf', [(48.0, 24.0), (56.5, 24.0), (56.5, 30.2), (48.0, 30.2)]),
+    ('Red Sea', [(32.4, 12.5), (44.0, 12.5), (44.0, 28.5), (32.4, 28.5)]),
+    ('Cape', [(14.0, -36.5), (28.0, -36.5), (28.0, -28.0), (14.0, -28.0)]),
+]
+
+
+def _head_ll(e, t):
+    """Lon/lat of the leading drawn head across routes."""
+    year = _keyed(e.get('year_at'), t, e.get('year'))
+    routes = e.get('routes') or []
+    best = None
+    for i, r in enumerate(routes):
+        lls = _route_ll(r)
+        if len(lls) < 2:
+            continue
+        path = r.get('_sea')
+        if path is None:
+            path = _gc_chain(lls)
+            r['_sea'] = path
+        stagger = e['a'] + 0.25 + i * 0.35
+        u = ease((t - stagger) / 2.8)
+        if u <= 0:
+            continue
+        idx = min(len(path) - 1, int(u * (len(path) - 1)))
+        best = path[idx]
+    return best
+
+
+def _seq_lightup(fr, view, e, t, al):
+    """Record region-cross times as the head advances.
+
+    We do not paint bbox rectangles (those read as square blobs against ref4's
+    organic fills). Callers that have real subject rings can FactionTint them
+    using e['_seq_crossed'].
+    """
+    head = _head_ll(e, t)
+    if not head:
+        return
+    crossed = e.setdefault('_seq_crossed', {})
+    for name, ring in _SEQ_REGIONS:
+        xs = [p[0] for p in ring]; ys = [p[1] for p in ring]
+        inside = (min(xs) <= head[0] <= max(xs)) and (min(ys) <= head[1] <= max(ys))
+        if inside and name not in crossed:
+            crossed[name] = t
+
+
+def _maybe_caliper(fr, view, e, t, highlight):
+    """CHOKE_CALIPER — opposite-coast ticks + one number on the highlighted strait."""
+    # published widths: Hormuz 39 km (21 nmi); Bab el-Mandeb ~29 km
+    specs = {
+        'hormuz': ((56.17, 27.05), (56.38, 26.17), '39 km'),
+        'suez_canal': ((32.35, 30.85), (32.58, 29.92), '193 km'),
+        'cape_of_good_hope': None,  # not a strait
+    }
+    spec = specs.get(highlight)
+    if not spec:
+        return
+    a_ll, b_ll, text = spec
+    x0, y0 = view(*a_ll); x1, y1 = view(*b_ll)
+    # both coasts must be on-frame (otherwise the number floats in empty space)
+    if not (40 < x0 < W - 40 and 200 < y0 < 1480 and 40 < x1 < W - 40 and 200 < y1 < 1480):
+        return
+    fake = dict(kind=extras.KIND_CALIPER, a_ll=a_ll, b_ll=b_ll, text=text,
+                a=e['a'] + 1.2, b=e['b'], fs=48, col=WHITE)
+    extras.draw_caliper(fr, view, fake, t)
+    e['_caliper_on'] = True
