@@ -290,8 +290,9 @@ def plan_heatmap():
 def plan_timeline():
     """ref3 year-counter: 1979 USSR fill, then Afghanistan zoom."""
     c4 = _cam_key('timeline', 4.0, (56.3, 33.1, 180.0), 1.0)
-    # Zoomed back in ~1.5× (hd=20, around 871be76) so Afghanistan fills the width.
-    c68 = _cam_key('timeline', 6.8, (66.3, 33.6, 20.0), 6.8)
+    # hd=20 kept (Afghanistan fills the width); pan north so the AFG top
+    # border sits ~38% from the top (N 37.4° → y≈726) and more USSR shows above.
+    c68 = _cam_key('timeline', 6.8, (66.3, 35.0, 20.0), 6.8)
     keys, holds = plan_glides([
         (1.0, c4[0], c4[1], c4[2]),
         (4.4, c4[0], c4[1], c4[2]),
@@ -335,7 +336,7 @@ def plan_timeline():
         (67.00, 36.73),  # Mazar-i-Sharif
         (70.46, 37.13),  # Faizabad
     ], 5.55, TOTAL, width=3, smooth=True, closed=False, host=el)
-    # Small yellow-white stars (~3% of frame width) at eight cities, plus labels.
+    # Small photographed yellow-white glows (~5% W) at eight cities, plus labels.
     cities = (
         (62.20, 34.35, 'Herat', 0.00, (8, 16)),
         (62.15, 33.30, 'Shindand', 0.06, (8, 16)),
@@ -347,14 +348,14 @@ def plan_timeline():
         (70.46, 37.13, 'Faizabad', 0.18, (8, 16)),
     )
     for lon, lat, name, dt, dxy in cities:
-        extras.ExplosionGlow(lon, lat, a=5.55 + dt, b=TOTAL, r=54, look='hot', host=el)
+        extras.ExplosionGlow(lon, lat, a=5.55 + dt, b=TOTAL, r=54, look='glow', host=el)
         extras.KineticTrail(name, a=5.55 + dt, b=TOTAL, lon=lon, lat=lat, dxy=dxy,
                             fs=20, col=(255, 245, 235), font_path=MONTSERRAT_BOLD,
                             stroke=2, weight=600, host=el)
     extras.KineticTrail('Khost', a=5.55, b=TOTAL, lon=69.95, lat=33.34, dxy=(10, 12),
                         fs=18, col=(255, 245, 235), font_path=MONTSERRAT_BOLD,
                         stroke=2, weight=600, host=el)
-    extras.KineticTrail('Afghanistan', a=5.55, b=TOTAL, anchor=(420, 1120),
+    extras.KineticTrail('Afghanistan', a=5.55, b=TOTAL, anchor=(420, 1250),
                         fs=92, col=(235, 225, 220), font_path=MONTSERRAT_BOLD,
                         stroke=0, weight=600, opacity=0.38, host=el)
     # Glowing PD hammer-and-sickle on western Russia; big bold 'and'.
@@ -362,71 +363,44 @@ def plan_timeline():
     extras.KineticTrail('and', a=0.8, b=5.4, anchor=(540, 1286),
                         fs=96, col=WHITE, font_path=MONTSERRAT_BOLD, stroke=7,
                         weight=900, shadow=dict(dx=4, dy=6, blur=4, alpha=220), host=el)
-    extras.KineticTrail('Washington', a=5.5, b=TOTAL, anchor=(540, 1430),
-                        fs=110, col=(255, 255, 255), font_path=MONTSERRAT_BOLD,
+    extras.KineticTrail('Washington', a=5.5, b=TOTAL, anchor=(540, 1550),
+                        fs=88, col=(255, 255, 255), font_path=MONTSERRAT_BOLD,
                         stroke=10, weight=900,
                         shadow=dict(dx=5, dy=7, blur=5, alpha=220), host=el)
     return keys, holds, el
 
 
-def _manchukuo_border_dots(pins, dist_deg=0.48):
-    """Small solid-red dots just outside the border, paired with the sun pins."""
-    import math as _m
-    rings = boundary.country_rings('Manchukuo')
-    # fill centroid — offset away from it so dots sit outside
-    sx = sy = n = 0.0
-    for ring in rings:
-        for lo, la in ring:
-            sx += lo; sy += la; n += 1
-    cx, cy = sx / max(n, 1), sy / max(n, 1)
-    out = []
-    for lo, la in pins:
-        dx, dy = lo - cx, la - cy
-        L = _m.hypot(dx, dy) or 1.0
-        out.append((lo + dist_deg * dx / L, la + dist_deg * dy / L))
-    return out
-
-
-def _manchukuo_wn_pins(n=16):
-    """Rising-sun pins just inside the 1945 Manchukuo western and northern border."""
-    rings = boundary.country_rings('Manchukuo')
-    ring = max(rings, key=len)
-    # West + north + the eastern hook; skip the Yellow Sea / Korea coast.
-    pts = [p for p in ring if (p[1] >= 42.0) or (p[0] <= 123.5 and p[1] >= 40.4)]
-    if len(pts) < 4:
-        pts = list(ring)
-    # even arc-length sample
-    import math as _m
-    acc = [0.0]
-    for a, b in zip(pts, pts[1:]):
-        acc.append(acc[-1] + _m.hypot(b[0] - a[0], b[1] - a[1]))
-    total = acc[-1] or 1.0
-    out = []
-    for i in range(n):
-        goal = (i + 0.5) / n * total
-        for j, s in enumerate(acc[:-1]):
-            if acc[j + 1] >= goal:
-                span = acc[j + 1] - s or 1e-6
-                u = (goal - s) / span
-                lo = pts[j][0] + (pts[j + 1][0] - pts[j][0]) * u
-                la = pts[j][1] + (pts[j + 1][1] - pts[j][1]) * u
-                out.append((lo, la))
-                break
-    # pull just inside the border (toward the fill centroid)
-    import math as _m2
-    rings = boundary.country_rings('Manchukuo')
-    sx = sy = nn = 0.0
-    for ring in rings:
-        for a, b in ring:
-            sx += a; sy += b; nn += 1
-    cx, cy = sx / max(nn, 1), sy / max(nn, 1)
-    inset = 0.32
-    pulled = []
-    for lo, la in out:
-        dx, dy = cx - lo, cy - la
-        L = _m2.hypot(dx, dy) or 1.0
-        pulled.append((lo + inset * dx / L, la + inset * dy / L))
-    return pulled
+# Pins measured on ref4 fill_28.0.jpg (1080×1920) and unprojected through
+# the locked Cam(127.5, 45.0, 32.0). Dense 2-row band on the NW/N/NE arc
+# and the eastern hook only; southern and lower-western borders have none.
+# Outer ring: 11 hammer-and-sickle discs (~50 px). Inner ring: 11 rising-sun
+# discs (~48–53 px).
+_MANCHUKUO_HS_LL = [
+    (125.52953, 52.52377),  # (456.4, 474.5)
+    (128.29667, 52.08708),  # (573.8, 504.8)
+    (122.48661, 51.58169),  # (327.3, 539.5)
+    (120.90269, 50.82261),  # (260.1, 590.9)
+    (130.20586, 50.77941),  # (654.8, 593.8)
+    (119.10429, 50.35724),  # (183.8, 622.0)
+    (130.93182, 49.21290),  # (685.6, 697.2)
+    (117.66650, 49.16360),  # (122.8, 700.4)
+    (132.14333, 47.75066),  # (737.0, 790.8)
+    (133.46562, 46.30317),  # (793.1, 880.9)
+    (135.08961, 45.91261),  # (862.0, 904.8)
+]
+_MANCHUKUO_SUN_LL = [
+    (125.35747, 51.36440),  # (449.1, 554.3)
+    (127.27844, 50.99650),  # (530.6, 579.2)
+    (123.63920, 50.38730),  # (376.2, 620.0)
+    (128.51823, 49.73211),  # (583.2, 663.3)
+    (122.39705, 49.44485),  # (323.5, 682.1)
+    (120.50907, 48.94271),  # (243.4, 714.7)
+    (129.01557, 48.29610),  # (604.3, 756.2)
+    (118.88273, 48.22863),  # (174.4, 760.5)
+    (129.97252, 47.20104),  # (644.9, 825.3)
+    (131.04025, 46.19886),  # (690.2, 887.3)
+    (133.83332, 44.94664),  # (808.7, 963.2)
+]
 
 
 def plan_boundary():
@@ -445,8 +419,8 @@ def plan_boundary():
                       saturation=1.14, land_tint=(147, 148, 39),
                       sea_tint=(32, 96, 128))
     fill = boundary.country_rings('ManchukuoKoreaJapan')
-    pins = _manchukuo_wn_pins(11)
-    dots = _manchukuo_border_dots(pins, dist_deg=0.52)
+    pins = list(_MANCHUKUO_SUN_LL)
+    dots = list(_MANCHUKUO_HS_LL)
     # Lab-matched scarlet fill; 11 rising-sun pins inside, 11 HS discs outside.
     boundary.FactionTint(fill, 0.35, TOTAL, faction='japan', alpha=0.92, host=el,
                          border_pins=False, blend='multiply', outline=3,
@@ -530,7 +504,8 @@ def plan_camera():
 def plan_story():
     """ref4 composed story: Nagasaki street rings at t4, then the boundary
     module's Manchuria beat at t8 (not the old compile-story chrome)."""
-    nag = (NAG_LON, NAG_LAT, 0.0116)
+    # Same Urakami camera as module A's locked camera t9.2.
+    nag = (129.8615, 32.7734, 0.0115)
     c_b = (127.5, 45.0, 32.0)
     keys, holds = plan_glides([
         (1.0, nag[0], nag[1], nag[2]),
@@ -540,8 +515,7 @@ def plan_story():
     holds.add(1.0)
     holds.add(4.85)
     el = []
-    # t4: tighter crop (f_0055 scale) and a darker street grade.
-    extras.ColorGrade('ref4_street', 0, 5.20, host=el)
+    # t4: GSI seamlessphoto plate, graded in street_stack to the dive ref.
     extras.TargetRings(NAG_LON, NAG_LAT, a=1.35, b=5.15, n=3, outer_px=360, stroke=8, host=el)
     tlmod.Timeline([{'t': 1.70, 'year': '1945-08-09', 'lon': NAG_LON, 'lat': NAG_LAT,
                      'outer_px': 360}], a=1.70, b=5.15, host=el)
@@ -554,8 +528,8 @@ def plan_story():
                       saturation=1.14, land_tint=(147, 148, 39),
                       sea_tint=(32, 96, 128))
     fill = boundary.country_rings('ManchukuoKoreaJapan')
-    pins = _manchukuo_wn_pins(11)
-    dots = _manchukuo_border_dots(pins, dist_deg=0.52)
+    pins = list(_MANCHUKUO_SUN_LL)
+    dots = list(_MANCHUKUO_HS_LL)
     boundary.FactionTint(fill, 5.50, TOTAL, faction='japan', alpha=0.92, host=el,
                          border_pins=False, blend='multiply', outline=3,
                          col=(176, 16, 26), pin_ll=pins, marker_d=52,

@@ -124,22 +124,28 @@ MONTSERRAT_VAR = '/usr/share/fonts/truetype/sand-box/google/Montserrat/Montserra
 
 
 def _year_counter_sprite(year, fs=110):
-    """ref3 1979 grammar: large white year with a horizontal light flare."""
+    """ref3 1979 grammar: large white year with a faint line under it."""
     from PIL import Image, ImageDraw, ImageFilter
     spr = text_sprite(str(year), size=int(fs), col=WHITE, stroke=8,
                       font_path=MONTSERRAT_VAR, weight=700)
-    # horizontal shine line through the mid-body (Coggnize year streak)
-    flare = Image.new('RGBA', (spr.width + 80, spr.height + 24), (0, 0, 0, 0))
+    # Full-width canvas so the under-line can span the ocean as in the ref.
+    cw = W
+    ch = spr.height + 56
+    canvas = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
+    year_cx = cw / 2.0
+    year_cy = spr.height / 2.0 + 10
+    # Faint bright horizontal line just under the baseline (ref3 t5.5).
+    flare = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
     d = ImageDraw.Draw(flare)
-    mid_y = flare.height // 2
-    d.rectangle([0, mid_y - 2, flare.width, mid_y + 2], fill=(255, 255, 255, 200))
-    d.rectangle([0, mid_y - 1, flare.width, mid_y + 1], fill=(255, 255, 255, 255))
+    line_y = int(year_cy + spr.height * 0.36)
+    d.rectangle([30, line_y - 5, cw - 30, line_y + 5], fill=(255, 255, 255, 45))
+    d.rectangle([70, line_y - 2, cw - 70, line_y + 2], fill=(255, 255, 255, 110))
+    d.rectangle([40, line_y, cw - 40, line_y + 1], fill=(255, 255, 255, 210))
     flare = flare.filter(ImageFilter.GaussianBlur(radius=3.2))
-    canvas = Image.new('RGBA', (max(spr.width, flare.width),
-                                max(spr.height, flare.height)), (0, 0, 0, 0))
-    cx, cy = canvas.width / 2, canvas.height / 2
-    paste(canvas, flare, cx, cy, 0.85, 1.0)
-    paste(canvas, spr, cx, cy, 1.0, 1.0)
+    d = ImageDraw.Draw(flare)
+    d.rectangle([50, line_y, cw - 50, line_y], fill=(255, 255, 255, 200))
+    canvas.alpha_composite(flare)
+    paste(canvas, spr, year_cx, year_cy, 1.0, 1.0)
     return canvas
 
 

@@ -143,3 +143,18 @@ Data-driven Network / Flow / Heatmap / Timeline / Story engines. Commercial-safe
 
 - **Hammer and sickle emblem** — Public domain official symbol, file from Wikimedia Commons (`File:Hammer and sickle.svg`). Vendored at `assets/emblems/hammer_sickle.svg`. Used (recolored gold, plus a constructed five-point star and glow) on the 1979 timeline t4 still, placed on western Russia. Attribution not required. Commercial OK: yes. Recorded 2026-11-10.
 - **1945 Manchukuo western extent** — checked against Wikimedia Commons `File:Manchukuo_map.png` (CC0, WikiEditor2004), a 1933–1945 outline that includes the Rehe (Chengde / Jehol) lobe and the Hulunbuir / Xing'an arm. We still derive the fill from Natural Earth 10m admin-1 (public domain); the CC0 map is a visual check only and is not bundled. Recorded 2026-11-10.
+
+- **Japan GSI 地理院タイル 全国最新写真（シームレス）** (`seamlessphoto` z18, Urakami / Nagasaki).
+  国土地理院コンテンツ利用規約 = 公共データ利用規約 PDL 1.0. Category 2 photo tiles:
+  出典の記載のみ、申請不要, commercial OK. On-frame credit:
+  出典：国土地理院（地理院タイル 全国最新写真（シームレス）を加工して作成）.
+  Full quoted terms in `assets/gsi/LICENSES.md`. Cached at
+  `data/street/gsi_urakami_z18.jpg`. Nagasaki is outside the GRUS / Axelspace
+  box, so no extra Axelspace credit. Primary street plate for story t4
+  (module A's camera t9.2). EOX Sentinel-2 2016 + OSM remain the fallback.
+  Recorded 2026-11-10.
+- **Kenney explosion / fire plates** (CC0 1.0) — already vendored at
+  `assets/blasts/` (`explosion03.png`, `fire_01.png`, and siblings; see
+  `assets/blasts/LICENSES.md`). Used as photographed yellow-white glow /
+  pinkish-halo sprites on timeline t8 in place of procedural spike stars.
+  Recorded 2026-11-10.
