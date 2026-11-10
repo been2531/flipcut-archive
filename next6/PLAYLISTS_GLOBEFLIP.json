@@ -1,0 +1,77 @@
+{
+  "channel_id": "UCnHLNv3MZ3WuPRThbD5q8gA",
+  "handle": "@globeflipx",
+  "updated": "2026-11-10T11:47:31.770580+09:00",
+  "timezone": "Asia/Seoul",
+  "privacy_requested": "private",
+  "playlists": {
+    "World on Edge": "PLNVrDu_Q8MQc",
+    "Global Chokepoints": "PLfe6ORD4snf4",
+    "Earth's Glitches": "PLB9ZRO8ZX4So",
+    "Map Paradox": "PLPBQnqMdt2HU",
+    "Hidden Networks": "PLLrRgMjhJTW0",
+    "Global Flows": "PLFC42Q-XI5tA",
+    "Strategic Battlefield": "PLIX03vbcIKaI",
+    "Human Map": "PLaWpcKzOMSXI"
+  },
+  "actions": {
+    "World on Edge": "created",
+    "Global Chokepoints": "created",
+    "Earth's Glitches": "created",
+    "Map Paradox": "created",
+    "Hidden Networks": "created",
+    "Global Flows": "created",
+    "Strategic Battlefield": "created",
+    "Human Map": "created"
+  },
+  "details": {
+    "World on Edge": {
+      "id": "PLNVrDu_Q8MQc",
+      "action": "created",
+      "privacy": "private",
+      "description": "What if a critical world connection snapped? Map Shorts that follow the shockwave across borders, routes, and supply lines."
+    },
+    "Global Chokepoints": {
+      "id": "PLfe6ORD4snf4",
+      "action": "created",
+      "privacy": "private",
+      "description": "Where can the world economy be choked? Tight straits, canals, and passages that can freeze global trade."
+    },
+    "Earth's Glitches": {
+      "id": "PLB9ZRO8ZX4So",
+      "action": "created",
+      "privacy": "private",
+      "description": "Why does this impossible place exist? Geographic oddities and territorial glitches that shouldn't be on the map — and are."
+    },
+    "Map Paradox": {
+      "id": "PLPBQnqMdt2HU",
+      "action": "created",
+      "privacy": "private",
+      "description": "Places that look close on a map but aren't. Distances, borders, and shapes that fool the eye until you measure them."
+    },
+    "Hidden Networks": {
+      "id": "PLLrRgMjhJTW0",
+      "action": "created",
+      "privacy": "private",
+      "description": "The invisible links that keep the modern world online. Cables, nodes, and routes you never see — until one of them fails."
+    },
+    "Global Flows": {
+      "id": "PLFC42Q-XI5tA",
+      "action": "created",
+      "privacy": "private",
+      "description": "How money, food, fuel, and chips actually move. Follow the routes, hubs, and dependencies that keep the world supplied."
+    },
+    "Strategic Battlefield": {
+      "id": "PLIX03vbcIKaI",
+      "action": "created",
+      "privacy": "private",
+      "description": "How does terrain rewrite a war? Geography, movement, and chokepoints that decide a fight before the first shot."
+    },
+    "Human Map": {
+      "id": "PLaWpcKzOMSXI",
+      "action": "created",
+      "privacy": "private",
+      "description": "Why humans pile into a few thin lines on the map. Population, cities, and the geography that forces people where they live."
+    }
+  }
+}
