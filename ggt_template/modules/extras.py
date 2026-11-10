@@ -1893,6 +1893,147 @@ def _organic_hole_cover(h, w, contour, land=None, target_fog=0.65, displace=None
     return np.clip(best, 0.0, 1.0).astype(np.float32)
 
 
+
+_TONE_TARGET_CACHE = None
+
+
+def _load_tone_target(preset=None):
+    """Lab CDFs for cloud-region histogram match (luminance + chroma).
+
+    Prefers CDFs passed on the extra/preset (per-timestamp register);
+    falls back to assets/clouds/tone_target.json baked from the flow refs.
+    """
+    global _TONE_TARGET_CACHE
+    import numpy as np
+    if preset:
+        l_cdf = preset.get('tone_l_cdf')
+        a_cdf = preset.get('tone_a_cdf')
+        b_cdf = preset.get('tone_b_cdf')
+        if l_cdf is not None and a_cdf is not None and b_cdf is not None:
+            l_range = preset.get('tone_l_range') or (0.0, 100.0)
+            ab_range = preset.get('tone_ab_range') or (-40.0, 40.0)
+            out = {
+                'l_cdf': np.asarray(l_cdf, np.float64),
+                'a_cdf': np.asarray(a_cdf, np.float64),
+                'b_cdf': np.asarray(b_cdf, np.float64),
+                'l_range': tuple(l_range),
+                'ab_range': tuple(ab_range),
+            }
+            for k in ('a_mean', 'a_std', 'b_mean', 'b_std'):
+                if preset.get(k) is not None or preset.get('tone_' + k) is not None:
+                    out[k] = float(preset.get('tone_' + k) if preset.get('tone_' + k) is not None else preset.get(k))
+            return out
+    if _TONE_TARGET_CACHE is not None:
+        return _TONE_TARGET_CACHE
+    try:
+        import json
+        path = Path(__file__).resolve().parent.parent / 'assets' / 'clouds' / 'tone_target.json'
+        data = json.loads(path.read_text())
+        _TONE_TARGET_CACHE = {
+            'l_cdf': np.asarray(data['l_cdf'], np.float64),
+            'a_cdf': np.asarray(data['a_cdf'], np.float64),
+            'b_cdf': np.asarray(data['b_cdf'], np.float64),
+            'l_range': tuple(data.get('l_range') or (0.0, 100.0)),
+            'ab_range': tuple(data.get('ab_range') or (-40.0, 40.0)),
+            'a_mean': data.get('a_mean'),
+            'a_std': data.get('a_std'),
+            'b_mean': data.get('b_mean'),
+            'b_std': data.get('b_std'),
+        }
+        return _TONE_TARGET_CACHE
+    except Exception:
+        return None
+
+
+def _channel_cdf(vals, lo, hi, bins=256):
+    import numpy as np
+    hist, _ = np.histogram(np.asarray(vals, np.float64), bins=int(bins), range=(float(lo), float(hi)))
+    cdf = np.cumsum(hist).astype(np.float64)
+    total = float(cdf[-1])
+    if total <= 0:
+        return np.linspace(0.0, 1.0, int(bins))
+    cdf = cdf / total
+    cdf = cdf * (1.0 - 1e-6) + np.linspace(0.0, 1e-6, int(bins))
+    cdf[-1] = 1.0
+    return cdf
+
+
+def _match_channel(field, mask, target_cdf, lo, hi):
+    """Histogram-match one Lab channel; curve from mask, applied everywhere."""
+    import numpy as np
+    tgt = np.asarray(target_cdf, np.float64)
+    bins = int(tgt.size)
+    src = field[mask]
+    src_cdf = _channel_cdf(src, lo, hi, bins=bins)
+    xs = np.linspace(float(lo), float(hi), bins)
+    p = np.interp(field, xs, src_cdf)
+    return np.interp(p, tgt, xs).astype(np.float32)
+
+
+def _match_chroma_moments(channel, mask, tgt_mean, tgt_std):
+    """Shift/scale one chroma channel so mask pixels match target mean/std."""
+    import numpy as np
+    src = channel[mask]
+    mu = float(src.mean())
+    sd = float(src.std())
+    if tgt_mean is None:
+        return channel
+    if tgt_std is None or tgt_std <= 1e-6 or sd <= 1e-6:
+        return (channel + (float(tgt_mean) - mu)).astype(np.float32)
+    scale = float(tgt_std) / sd
+    # Don't expand chroma — only compress toward the softer ref.
+    scale = min(scale, 1.0)
+    return ((channel - mu) * scale + float(tgt_mean)).astype(np.float32)
+
+
+def _match_cloud_tone(rgb, sample_mask, target, hf=0.0, puff=0.0, puff_px=90.0):
+    """Match cloud-layer luminance (histogram) and chroma (mean/std) to the ref.
+
+    Full independent CDF matching of a* and b* produced out-of-gamut purple
+    patches, so chroma uses moment matching only. Optional ``hf`` mildly
+    attenuates fine detail; ``puff`` reduces billow-band contrast (used when
+    that band's spectrum fraction is still high).
+    """
+    import numpy as np
+    if target is None:
+        return rgb
+    mask = np.asarray(sample_mask, dtype=bool)
+    if int(mask.sum()) < 200:
+        return rgb
+    try:
+        from skimage.color import rgb2lab, lab2rgb
+    except Exception:
+        return rgb
+    arr = np.clip(np.asarray(rgb, np.float32), 0.0, 255.0)
+    lab = rgb2lab(arr / 255.0).astype(np.float32)
+    l_lo, l_hi = target['l_range']
+    lab[:, :, 0] = _match_channel(lab[:, :, 0], mask, target['l_cdf'], l_lo, l_hi)
+    lab[:, :, 1] = _match_chroma_moments(
+        lab[:, :, 1], mask, target.get('a_mean'), target.get('a_std'))
+    lab[:, :, 2] = _match_chroma_moments(
+        lab[:, :, 2], mask, target.get('b_mean'), target.get('b_std'))
+    out = np.clip(lab2rgb(np.clip(lab, [-0, -80, -80], [100, 80, 80])) * 255.0,
+                  0.0, 255.0).astype(np.float32)
+    # Stay on the cloud side of classify's sea test (g < r+18) so the
+    # lighter matched fade does not get counted as open ocean.
+    out[:, :, 1] = np.minimum(out[:, :, 1], out[:, :, 0] + 15.0)
+    hf = float(hf or 0.0)
+    if hf > 1e-4:
+        from scipy.ndimage import gaussian_filter
+        blur = gaussian_filter(out, sigma=(2.2, 2.2, 0))
+        out = out * (1.0 - hf) + blur * hf
+    puff = float(puff or 0.0)
+    if puff > 1e-4:
+        from scipy.ndimage import gaussian_filter
+        wl = max(24.0, float(puff_px or 90.0))
+        sig_hi = max(2.0, (wl / np.sqrt(2.0)) / 2.8)
+        sig_lo = max(sig_hi + 0.5, (wl * np.sqrt(2.0)) / 2.8)
+        bp = gaussian_filter(out, sigma=(sig_hi, sig_hi, 0)) - gaussian_filter(
+            out, sigma=(sig_lo, sig_lo, 0))
+        out = out - puff * bp
+    return np.clip(out, 0.0, 255.0).astype(np.float32)
+
+
 def _tint_photo_n(n, lit, belly):
     rgb = np.empty(n.shape + (3,), np.float32)
     lit = np.asarray(lit, np.float32)
@@ -1933,7 +2074,9 @@ def draw_clouds(fr, view, e, t):
     preset = dict(CLOUD_PRESETS.get(e.get('preset') or 'brazil_puff') or CLOUD_PRESETS['brazil_puff'])
     for k in ('density', 'softness', 'color', 'window', 'drift', 'alpha',
               'target_coverage', 'lit', 'belly', 'seed', 'puff_cells', 'match_rgb',
-              'clear_contour', 'hole_inset', 'top_margin', 'cloud_gap', 'cloud_unsharp'):
+              'clear_contour', 'hole_inset', 'top_margin', 'cloud_gap', 'cloud_unsharp',
+              'tone_l_cdf', 'tone_a_cdf', 'tone_b_cdf', 'tone_l_range', 'tone_ab_range',
+              'tone_hf', 'tone_puff', 'tone_a_mean', 'tone_a_std', 'tone_b_mean', 'tone_b_std'):
         if e.get(k) is not None:
             preset[k] = e[k]
     h2, w2 = H // 2, W // 2
@@ -2036,6 +2179,19 @@ def draw_clouds(fr, view, e, t):
         rgb = rgb * (1.0 - wgt) + sharp * wgt
         n3 = photo_n[:, :, None]
         rgb = rgb * (0.84 + 0.16 * n3)
+    except Exception:
+        pass
+    # Tone match last, on the cloud layer only: lift shadows / compress
+    # contrast / shift chroma toward the ref cloud region. Hole alpha and
+    # the plate source stay untouched.
+    try:
+        target = _load_tone_target(preset)
+        vis = alpha_n > 0.45
+        rgb = _match_cloud_tone(
+            rgb, vis, target,
+            hf=float(preset.get('tone_hf') or 0.0),
+            puff=float(preset.get('tone_puff') or 0.0),
+            puff_px=float(preset.get('puff_px') or 80.0) * (float(rgb.shape[1]) / 540.0))
     except Exception:
         pass
     # Mild hole-rim soften only — the previous 0.28 slate mix flattened puffs

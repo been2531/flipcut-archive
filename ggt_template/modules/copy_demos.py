@@ -137,6 +137,21 @@ def _clouds(mod, t_a, t_b, host, fallback_preset='brazil_puff'):
         kw['cloud_gap'] = float(rec['cloud_gap'])
     if rec.get('cloud_unsharp') is not None:
         kw['cloud_unsharp'] = float(rec['cloud_unsharp'])
+    if rec.get('tone_l_cdf'):
+        kw['tone_l_cdf'] = rec['tone_l_cdf']
+        kw['tone_a_cdf'] = rec.get('tone_a_cdf')
+        kw['tone_b_cdf'] = rec.get('tone_b_cdf')
+        if rec.get('tone_l_range'):
+            kw['tone_l_range'] = rec['tone_l_range']
+        if rec.get('tone_ab_range'):
+            kw['tone_ab_range'] = rec['tone_ab_range']
+    if rec.get('tone_hf') is not None:
+        kw['tone_hf'] = float(rec['tone_hf'])
+    if rec.get('tone_puff') is not None:
+        kw['tone_puff'] = float(rec['tone_puff'])
+    for k in ('tone_a_mean', 'tone_a_std', 'tone_b_mean', 'tone_b_std'):
+        if rec.get(k) is not None:
+            kw[k] = float(rec[k])
     extras.CloudVignette(fallback_preset, t_a, t_b, host=host, **kw)
 
 
@@ -350,13 +365,13 @@ def plan_camera():
     boundary.FactionTint(rings, 0.40, 6.50, faction='japan', alpha=0.80, host=el,
                          border_pins=False)
     extras.FlagPin(138.25, 36.15, 0.55, 6.40, faction='white', h=96, host=el)
-    extras.KineticTrail('Japan', a=0.6, b=5.2, anchor=(W / 2, 980), fs=72,
-                        col=WHITE, font_path=MONTSERRAT_BOLD, stroke=5, host=el)
-    extras.TargetRings(NAG_LON, NAG_LAT, a=8.35, b=TOTAL, n=3, outer_px=450, stroke=8, host=el)
-    tlmod.Timeline([{'t': 8.45, 'year': '1945-08-09', 'lon': NAG_LON, 'lat': NAG_LAT, 'outer_px': 450}],
-                   a=8.45, b=TOTAL, host=el)
-    extras.KineticTrail('August', a=8.50, b=TOTAL, anchor=(W / 2, 1240), fs=72,
-                        col=WHITE, font_path=MONTSERRAT_BOLD, stroke=5, host=el)
+    extras.KineticTrail('Japan', a=0.6, b=5.2, anchor=(W / 2, 980), fs=48,
+                        col=WHITE, font_path=MONTSERRAT_BOLD, stroke=3, host=el)
+    extras.KineticTrail('Japan', a=0.6, b=5.2, anchor=(W / 2, 1320), fs=84,
+                        col=WHITE, font_path=MONTSERRAT_BOLD, stroke=8, host=el)
+    extras.TargetRings(NAG_LON, NAG_LAT, a=8.35, b=TOTAL, n=3, outer_px=420, stroke=22, host=el)
+    extras.KineticTrail('August', a=8.50, b=TOTAL, anchor=(W / 2, 1360), fs=88,
+                        col=WHITE, font_path=MONTSERRAT_BOLD, stroke=8, host=el)
     return keys, holds, el
 
 

@@ -27,3 +27,8 @@ drone clip. The primary plate below is a Pexels-licensed equivalent of that look
 NASA Visible Earth “Blue Marble: Clouds” (public domain) was considered as a
 large-scale weather mosaic; the Brazil refs match a sea-of-clouds overlay
 more closely than a planetary cloud map, so the NASA mosaic is not shipped.
+
+`tone_target.json` is not a pixel plate. It stores Lab luminance/chroma
+CDFs measured from the flow-ref cloud regions so `draw_clouds` can
+histogram-match the cloud layer's tone (lifted shadows, softer blue-grey)
+without sampling ref pixels at render time.
