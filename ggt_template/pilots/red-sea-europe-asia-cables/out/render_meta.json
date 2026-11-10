@@ -1,0 +1,24 @@
+{
+  "mp4": "ggt_template/pilots/red-sea-europe-asia-cables/out/red-sea-europe-asia-cables.mp4",
+  "total": 45.0,
+  "fps": 30,
+  "frames": 1350,
+  "stills": [
+    "ggt_template/pilots/red-sea-europe-asia-cables/out/still_t3.75.jpg",
+    "ggt_template/pilots/red-sea-europe-asia-cables/out/still_t11.25.jpg",
+    "ggt_template/pilots/red-sea-europe-asia-cables/out/still_t18.75.jpg",
+    "ggt_template/pilots/red-sea-europe-asia-cables/out/still_t26.25.jpg",
+    "ggt_template/pilots/red-sea-europe-asia-cables/out/still_t33.75.jpg",
+    "ggt_template/pilots/red-sea-europe-asia-cables/out/still_t41.25.jpg"
+  ],
+  "contact_sheet": "ggt_template/pilots/red-sea-europe-asia-cables/out/contact_sheet.jpg",
+  "still_times": [
+    3.75,
+    11.25,
+    18.75,
+    26.25,
+    33.75,
+    41.25
+  ],
+  "elapsed_s": 811.8
+}

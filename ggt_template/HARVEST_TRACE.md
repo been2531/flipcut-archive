@@ -205,3 +205,26 @@ Floors from `QA/b_work/metrics.json`:
 - Story t4: OSM+S2 street stack at hd=0.016, camera (129.862, 32.775).
 
 Sheets: `QA/{network,timeline,boundary,story}_copy_vs_ref.jpg`.
+
+## Pilot 1 — Red Sea Europe–Asia cables (Hidden Networks)
+
+Recorded 2026-11-10 KST / Asia/Seoul. Built on the frozen ready-branch modules (`scenes.py` → `Network` / `BasemapStyle` / `KineticTrail` / `Stamp` / `ExplosionGlow` / `CurvedArrow` / `plan_glides`). Stopped after this pilot; Black Sea wheat and Bir Tawil were not started.
+
+| Item | Choice | Notes |
+|---|---|---|
+| Playlist | Hidden Networks | Beat pattern: full corridor → pinch / land bridge → cut a node → Africa bypass → close pull-out |
+| Builder | `pilots/red-sea-europe-asia-cables/scenes.py` | `compile_story` always loads the full landing-city graph, so the pilot instantiates `Network(nodes, links)` directly |
+| Basemap | `satellite` | Infrastructure story; parchment reserved for history / exploration (`HARVEST_SPEC` presets) |
+| Cut | `jeddah` at t=28.5 s | Fails `suez–jeddah` and `jeddah–djibouti`; `cape_town–lisbon–london` stays live |
+| Geometry | NE landing-city great-circles | Not TeleGeography cable shapefiles (CC BY-NC-SA, not harvested) |
+| Mute | Egypt, Saudi Arabia, Yemen, Djibouti, Eritrea, Sudan | `faction_fill=False`, `mute=True`, `orthogonal=True` |
+| QC | `modules.qc.check_clip` | 0 blocking; max pan 0.352 H/s, max zoom 39.7 %/s |
+| Deliverable | `pilots/red-sea-europe-asia-cables/out/` | 1080×1920 mp4 @ 30 fps CRF 20, 6 stills at 3.75 / 11.25 / 18.75 / 26.25 / 33.75 / 41.25 s, plus `contact_sheet.jpg` |
+| New assets | none | No new third-party files. Claims recorded in `sources.json`; licences in `ASSET_LICENSES.md` § Pilot 1 |
+
+Fact sources (claims only, not geometries): TeleGeography Mauldin 2024-01-17 (90 % Europe–Asia capacity on Red Sea cables); BBC 2024-02-26 citing HGC (~25 % Asia–Europe traffic affected in Feb 2024 faults); TeleGeography follow-up on AAE-1 / EIG / SEACOM-TGN faults.
+
+### Dateline wrap in `legacy_a` (flow t4 seam)
+
+The approved flow t4 still had a horizontal smear at x ≈ 0.88–1.0 W, y ≈ 0.38 H: a near-360° FOV made `x1` exceed the mercator width, and the no-wrap `int()` crop repeated Kamchatka’s last column across the ocean. `_crop_basemap_legacy_a` now tiles in X (keeping isotropic `k` and truncating `int()` resize/paste) and `crop_land_mask` uses `np.mod` on X in the `legacy_a` path. Other module stills are unchanged; flow t4 is a deliberate improvement (`QA/drift/flow_t4_seam_before_after.jpg`).
+
