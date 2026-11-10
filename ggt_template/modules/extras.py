@@ -938,9 +938,9 @@ MONTSERRAT_BOLD = '/usr/share/fonts/truetype/sand-box/google/Montserrat/Montserr
 
 GRADE_PRESETS = {
     # GGT Brazil `_t8ujQL3xnY`: desaturated warm land, muted teal sea
-    'brazil_warm': dict(saturation=0.42, contrast=0.96, brightness=1.08,
-                        land_tint=(198, 176, 124), land_mix=0.62,
-                        sea_tint=(72, 128, 136), sea_mix=0.58),
+    'brazil_warm': dict(saturation=0.34, contrast=0.94, brightness=1.04,
+                        land_tint=(157, 149, 115), land_mix=0.78,
+                        sea_tint=(93, 125, 127), sea_mix=0.74),
     # ref4 f_0025 mute: near-greyscale, darkened land and sea
     'ref4_mute': dict(saturation=0.14, contrast=1.06, brightness=0.58,
                       land_tint=(46, 48, 50), land_mix=0.42,
@@ -956,12 +956,14 @@ GRADE_PRESETS = {
 
 CLOUD_PRESETS = {
     # Brazil: thick billowy cumulus around a clear oval (coverage ~60-70%)
-    'brazil_puff': dict(density=1.15, softness=0.35, color=(62, 74, 90),
-                        window=(0.50, 0.36, 0.38, 0.24), drift=5.5, alpha=0.96,
-                        target_coverage=0.65, lit=(168, 176, 188), belly=(32, 38, 50)),
-    'brazil_edge': dict(density=1.15, softness=0.35, color=(62, 74, 90),
-                        window=(0.50, 0.36, 0.38, 0.24), drift=5.5, alpha=0.96,
-                        target_coverage=0.65, lit=(168, 176, 188), belly=(32, 38, 50)),
+    'brazil_puff': dict(density=1.12, softness=0.38, color=(67, 79, 94),
+                        window=(0.50, 0.40, 0.40, 0.24), drift=5.5, alpha=0.97,
+                        target_coverage=0.65, lit=(76, 88, 103), belly=(58, 69, 85),
+                        puff_cells=4.2),
+    'brazil_edge': dict(density=1.12, softness=0.38, color=(67, 79, 94),
+                        window=(0.50, 0.40, 0.40, 0.24), drift=5.5, alpha=0.97,
+                        target_coverage=0.65, lit=(76, 88, 103), belly=(58, 69, 85),
+                        puff_cells=4.2),
     'light_edge': dict(density=0.55, softness=0.50, color=(48, 56, 68),
                        window=(0.50, 0.44, 0.52, 0.38), drift=4.0, alpha=0.50,
                        target_coverage=0.22, lit=(150, 156, 166), belly=(30, 36, 46)),
@@ -1094,27 +1096,29 @@ def _shade_puffs(density, lit, belly):
     return rgb
 
 
-def _window_cover(h, w, window, softness=0.35):
+def _window_cover(h, w, window, softness=0.35, irreg=None):
     cx, cy, rx, ry = window
     ys = (np.arange(h) + 0.5) / h
     xs = (np.arange(w) + 0.5) / w
     xx, yy = np.meshgrid(xs, ys)
     ell = ((xx - cx) / max(float(rx), 1e-3)) ** 2 + ((yy - cy) / max(float(ry), 1e-3)) ** 2
+    if irreg is not None:
+        # puff the clear-oval boundary so it is not a hard geometric ellipse
+        ell = ell / np.clip(0.62 + 0.78 * (irreg - 0.5), 0.38, 1.45)
     soft = max(float(softness), 0.08)
-    edge = np.clip((ell - 0.72) / soft, 0.0, 1.0)
+    edge = np.clip((ell - 0.62) / soft, 0.0, 1.0)
     edge = edge * edge * (3.0 - 2.0 * edge)
-    frame = np.minimum(np.minimum(xx, 1.0 - xx) / 0.10, np.minimum(yy, 1.0 - yy) / 0.08)
+    frame = np.minimum(np.minimum(xx, 1.0 - xx) / 0.09, np.minimum(yy, 1.0 - yy) / 0.07)
     frame = 1.0 - np.clip(frame, 0.0, 1.0)
     frame = frame * frame * (3.0 - 2.0 * frame)
-    return np.clip(np.maximum(edge, frame * 0.92), 0.0, 1.0), ell
+    return np.clip(np.maximum(edge, frame * 0.95), 0.0, 1.0), ell
 
 
 def draw_clouds(fr, view, e, t):
-    """Puffy self-shaded cumulus (billowy volume), not flat noise fog.
+    """Puffy self-shaded cumulus from OUR billow — never a ref photo plate.
 
-    If e['texture'] points at an RGBA plate (extracted from a ref, or any
-    photo layer), composite that — the puffs stay photographic. Otherwise
-    synthesize multi-octave billow with lit tops / dark bellies.
+    Optional e['texture'] is allowed only for vendored CC0/public-domain files
+    under assets/ (not QA/refs or extracted ref plates).
     """
     al, _ = env(t, e['a'], e['b'], 0.20, 0.18)
     if al <= 0:
@@ -1122,17 +1126,12 @@ def draw_clouds(fr, view, e, t):
     tex = e.get('texture')
     if tex:
         path = Path(tex)
-        if path.is_file():
+        ok = path.is_file() and ('/assets/' in str(path).replace('\\', '/'))
+        ok = ok and ('cloud_plates' not in str(path)) and ('/refs/' not in str(path))
+        if ok:
             plate = Image.open(path).convert('RGBA')
             if plate.size != (W, H):
                 plate = plate.resize((W, H), Image.BILINEAR)
-            drift = float(e.get('tex_drift') or 0.0)
-            t0 = float(e['a'] if e.get('drift_t0') is None else e.get('drift_t0'))
-            if drift:
-                dx = int((t - t0) * drift)
-                dy = int((t - t0) * drift * 0.32)
-                if dx or dy:
-                    plate = ImageChops.offset(plate, dx, dy)
             if al < 0.999:
                 arr = np.asarray(plate).copy()
                 arr[:, :, 3] = (arr[:, :, 3].astype(np.float32) * al).astype(np.uint8)
@@ -1141,26 +1140,37 @@ def draw_clouds(fr, view, e, t):
             return
     preset = dict(CLOUD_PRESETS.get(e.get('preset') or 'brazil_puff') or CLOUD_PRESETS['brazil_puff'])
     for k in ('density', 'softness', 'color', 'window', 'drift', 'alpha',
-              'target_coverage', 'lit', 'belly', 'seed'):
+              'target_coverage', 'lit', 'belly', 'seed', 'puff_cells', 'match_rgb'):
         if e.get(k) is not None:
             preset[k] = e[k]
     h2, w2 = H // 2, W // 2
     drift = float(preset.get('drift') or 5.5)
     seed = int(e.get('seed') or preset.get('seed') or 11)
-    far = _warp_billow(h2, w2, seed, t * 0.55, base_cells=3.6, octaves=5, drift=drift * 0.65)
-    near = _warp_billow(h2, w2, seed + 19, t * 0.95, base_cells=6.2, octaves=6, drift=drift)
-    density = np.clip(far * 0.55 + near * 0.58, 0.0, 1.0)
-    density = np.power(density, 0.82)
-    window = preset.get('window') or (0.50, 0.36, 0.38, 0.24)
-    cover, ell = _window_cover(h2, w2, window, softness=preset.get('softness') or 0.35)
-    density = density * (0.08 + 0.92 * cover)
+    cells = float(preset.get('puff_cells') or 4.2)
+    far = _warp_billow(h2, w2, seed, t * 0.55, base_cells=max(2.4, cells * 0.72),
+                       octaves=5, drift=drift * 0.65)
+    near = _warp_billow(h2, w2, seed + 19, t * 0.95, base_cells=cells * 1.25,
+                        octaves=5, drift=drift)
+    density = np.clip(far * 0.62 + near * 0.50, 0.0, 1.0)
+    density = np.power(density, 0.78)
+    window = preset.get('window') or (0.50, 0.40, 0.36, 0.22)
+    cover, ell = _window_cover(h2, w2, window, softness=preset.get('softness') or 0.38,
+                              irreg=density)
+    density = density * (0.12 + 0.88 * cover)
     target = float(preset.get('target_coverage') if preset.get('target_coverage') is not None else 0.65)
+    # upsample + blur grows the painted mask; aim slightly under the measured %
+    target = float(np.clip(target * 0.91, 0.05, 0.95))
+    # Search a threshold on the FINAL visible alpha so painted coverage matches.
+    def _alpha_at(thr):
+        a = np.clip((density - thr * 0.42) / max(1.0 - thr * 0.42, 0.12), 0.0, 1.0)
+        a = np.power(a, 0.55) * np.clip(cover * 1.05, 0.0, 1.0)
+        return np.clip(a * float(preset.get('density') or 1.12), 0.0, 1.0)
     if 0.05 < target < 0.95:
-        lo, hi = 0.12, 0.62
-        best_thr, best_err = 0.32, 9.0
-        for _ in range(8):
+        lo, hi = 0.08, 0.58
+        best_thr, best_err = 0.28, 9.0
+        for _ in range(10):
             mid = 0.5 * (lo + hi)
-            cov = float(np.mean(density > mid))
+            cov = float(np.mean(_alpha_at(mid) > 0.20))
             err = abs(cov - target)
             if err < best_err:
                 best_err, best_thr = err, mid
@@ -1168,20 +1178,24 @@ def draw_clouds(fr, view, e, t):
                 lo = mid
             else:
                 hi = mid
-        thr = best_thr
+        alpha_n = _alpha_at(best_thr)
     else:
-        thr = 0.30
-    alpha_n = np.clip((density - thr * 0.55) / max(1.0 - thr * 0.55, 0.15), 0.0, 1.0)
-    alpha_n = np.power(alpha_n, 0.72) * cover
-    alpha_n = np.clip(alpha_n * float(preset.get('density') or 1.15), 0.0, 1.0)
-    lit = preset.get('lit') or (168, 176, 188)
-    belly = preset.get('belly') or preset.get('color') or (32, 38, 50)
+        alpha_n = _alpha_at(0.28)
+    lit = preset.get('lit') or (76, 88, 103)
+    belly = preset.get('belly') or preset.get('color') or (58, 69, 85)
     rgb = _shade_puffs(density, lit, belly)
+    match = preset.get('match_rgb') or preset.get('color')
+    if match is not None:
+        w = alpha_n
+        ws = float(w.sum())
+        if ws > 50:
+            cur = (rgb * w[:, :, None]).sum(axis=(0, 1)) / ws
+            rgb = rgb + (np.array(match, np.float32) - cur)
     layer = np.zeros((h2, w2, 4), np.uint8)
     layer[:, :, :3] = np.clip(rgb, 0, 255).astype(np.uint8)
-    layer[:, :, 3] = np.clip(alpha_n * 255.0 * float(preset.get('alpha') or 0.96) * al, 0, 255).astype(np.uint8)
+    layer[:, :, 3] = np.clip(alpha_n * 255.0 * float(preset.get('alpha') or 0.97) * al, 0, 255).astype(np.uint8)
     ov = Image.fromarray(layer, 'RGBA').resize((W, H), Image.BILINEAR)
-    ov = ov.filter(ImageFilter.GaussianBlur(radius=1.6))
+    ov = ov.filter(ImageFilter.GaussianBlur(radius=2.2))
     fr.alpha_composite(ov)
 
 

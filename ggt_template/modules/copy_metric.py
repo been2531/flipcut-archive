@@ -26,6 +26,8 @@ EDGE_IOU_PASS = 0.70
 CAPTION_IOU_PASS = 0.80
 COVERAGE_TOL = 0.05
 CLOUD_REF_MIN = 0.20  # only enforce coverage when the ref is actually cloudy
+CLOUD_SSIM_PASS = 0.60  # our own texture; 1.0 would mean we pasted the ref
+EDGE_DILATE_PX = 6  # full-res coastline band; see copy_register.EDGE_DILATE_PX
 
 
 def _to_rgb(im, size=(W, H)):
@@ -82,6 +84,9 @@ def gate(met):
     fog_c = met.get('fog_frac_copy')
     if fog_r is not None and fog_c is not None and float(fog_r) >= CLOUD_REF_MIN:
         if abs(float(fog_c) - float(fog_r)) > COVERAGE_TOL:
+            return False
+        cs = met.get('cloud_ssim')
+        if cs is not None and float(cs) < CLOUD_SSIM_PASS:
             return False
     return True
 

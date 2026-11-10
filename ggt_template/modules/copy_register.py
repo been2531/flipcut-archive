@@ -1,8 +1,8 @@
-"""Stage A registration: camera, cloud window/plate, caption vs each paired ref.
+"""Stage A registration: camera, cloud window, caption vs each paired ref.
 
-Clouds for copy stills use a feathered photo plate extracted from the ref
-(real cumulus texture). CloudVignette falls back to lit multi-octave billow
-when no plate is given (ours / reusable).
+Clouds are ALWAYS our own CloudVignette (procedural billow). Ref pixels are
+never extracted or composited. Match by measurement: coverage, clear oval,
+puff scale, luminance, lighting, edge softness.
 """
 from __future__ import annotations
 import json
@@ -18,8 +18,19 @@ from .copy_metric import (compare, gate, overlay_sheet, cloud_crop_sheet, SSIM_P
                           MAE_PASS)
 
 REG_PATH = ROOT / 'data' / 'copy_register.json'
-PLATE_DIR = ROOT / 'QA' / 'cloud_plates'
 QA = ROOT / 'QA'
+# Coastline edge-IoU dilation on the full 1080×1920 frame. Edges that fall
+# within this many pixels of each other count as overlapping.
+# 6 px ≈ 0.56 % of frame width (a few-pixel coast tolerance).
+EDGE_DILATE_PX = 6
+
+# Visual clear-oval overrides (automated fit undershoots height on Brazil).
+WINDOW_OVERRIDE = {
+    'flow': {
+        '4.0': [0.50, 0.395, 0.40, 0.225],
+        '6.8': [0.50, 0.30, 0.48, 0.28],
+    },
+}
 
 
 # Visually locked cameras (search would otherwise prefer a wrong zoom).
@@ -200,15 +211,23 @@ def bbox_iou(a, b):
     return float(inter / union) if union > 0 else 0.0
 
 
-def _edge(mask, rad=3):
+def _edge(mask, rad=None):
+    if rad is None:
+        rad = EDGE_DILATE_PX
+    rad = max(1, int(round(rad)))
     im = Image.fromarray(mask.astype(np.uint8) * 255, 'L')
-    dil = np.asarray(im.filter(ImageFilter.MaxFilter(rad * 2 + 1))) > 127
-    ero = np.asarray(im.filter(ImageFilter.MinFilter(rad * 2 + 1))) > 127
+    k = rad * 2 + 1
+    dil = np.asarray(im.filter(ImageFilter.MaxFilter(k))) > 127
+    ero = np.asarray(im.filter(ImageFilter.MinFilter(k))) > 127
     return dil & ~ero
 
 
-def edge_iou(a, b):
-    ea, eb = _edge(a), _edge(b)
+def edge_iou(a, b, dilate_px=None, scale=1.0):
+    """IoU of dilated coastline bands. dilate_px is full-res pixels."""
+    if dilate_px is None:
+        dilate_px = EDGE_DILATE_PX
+    rad = max(1, int(round(float(dilate_px) * float(scale))))
+    ea, eb = _edge(a, rad=rad), _edge(b, rad=rad)
     inter = np.logical_and(ea, eb).sum()
     union = np.logical_or(ea, eb).sum()
     return float(inter / union) if union else 0.0
@@ -262,46 +281,68 @@ def pick_cloud_crop(cloud, min_h=340):
     return (0, int(best_y), int(w), int(best_y + min_h))
 
 
-def extract_cloud_plate(rgb, classified=None):
-    """RGBA plate: ref cloud pixels, feathered alpha, clear oval transparent."""
-    cls = classified or classify(rgb)
+def _mean_rgb(arr, mask):
+    if mask is None or not mask.any():
+        return None
+    return [round(float(x), 2) for x in arr[mask].mean(axis=0)]
+
+
+def cloud_structure(cls):
+    """Puff scale + lighting stats from OUR classifier (not exported pixels)."""
+    cloud = cls['cloud']
+    lum = cls['lum']
     arr = cls['rgb']
-    cloud = cls['cloud'].astype(np.float32)
-    # Feather so puff edges stay soft
-    raw = Image.fromarray((cloud * 255).astype(np.uint8), 'L')
-    soft = np.asarray(raw.filter(ImageFilter.GaussianBlur(radius=3.5)), np.float32) / 255.0
-    # Keep confident cloud cores fully opaque; fade uncertain edge
-    alpha = np.clip((soft - 0.18) / 0.50, 0.0, 1.0)
-    alpha = np.power(alpha, 0.75)
-    # Knock out only the caption glyphs (slightly dilated) so we don't
-    # stamp a ghost of the ref text — do NOT punch a rectangular window.
-    cap_mask = cls.get('caption')
-    if cap_mask is not None:
-        dil = np.asarray(
-            Image.fromarray(cap_mask.astype(np.uint8) * 255, 'L').filter(
-                ImageFilter.MaxFilter(5))
-        ) > 127
-        alpha[dil] = 0
-    plate = np.zeros((arr.shape[0], arr.shape[1], 4), np.uint8)
-    plate[:, :, :3] = arr
-    plate[:, :, 3] = (alpha * 255.0).astype(np.uint8)
-    return Image.fromarray(plate, 'RGBA')
+    if not cloud.any():
+        return {}
+    clum = lum[cloud]
+    hi = cloud & (lum >= np.median(clum))
+    lo = cloud & (lum < np.median(clum))
+    gy, gx = np.gradient(lum)
+    gmag = np.hypot(gx, gy)
+    char = float(clum.std() / (float(gmag[cloud].mean()) + 1e-6))
+    # map characteristic length (px) to billow cell count along height
+    puff_cells = float(np.clip(H / max(char * 3.2, 80.0), 3.0, 8.0))
+    cap_rgb = None
+    if cls.get('cap_box'):
+        b = cls['cap_box']
+        crop = arr[b['y0']:b['y1'], b['x0']:b['x1']]
+        lc = 0.299 * crop[:, :, 0] + 0.587 * crop[:, :, 1] + 0.114 * crop[:, :, 2]
+        ink = crop[lc > 200]
+        if len(ink):
+            cap_rgb = [round(float(x), 1) for x in ink.mean(axis=0)]
+    return dict(
+        cloud_rgb=_mean_rgb(arr, cloud),
+        lit=_mean_rgb(arr, hi),
+        belly=_mean_rgb(arr, lo),
+        land_rgb=_mean_rgb(arr, cls['land']),
+        sea_rgb=_mean_rgb(arr, cls['sea']),
+        lum_mean=round(float(clum.mean()), 2),
+        lum_std=round(float(clum.std()), 2),
+        puff_char_px=round(char, 1),
+        puff_cells=round(puff_cells, 2),
+        caption_rgb=cap_rgb,
+    )
 
 
-def measure_ref(rgb):
+def measure_ref(rgb, mod=None, tkey=None):
     cls = classify(rgb)
     fog = float(cls['cloud'].mean())
     window, wscore = fit_window(cls['cloud']) if fog > 0.12 else ([0.5, 0.42, 0.55, 0.40], 0.0)
+    if mod and tkey and WINDOW_OVERRIDE.get(mod, {}).get(tkey):
+        window = list(WINDOW_OVERRIDE[mod][tkey])
     cap = cls['cap_box']
     crop = pick_cloud_crop(cls['cloud']) if fog > 0.12 else None
-    return dict(
+    out = dict(
         fog_frac=fog,
         window=window,
         window_score=wscore,
         caption=cap,
         crop=list(crop) if crop else None,
         land_frac=float(cls['land'].mean()),
-    ), cls
+        edge_dilate_px=EDGE_DILATE_PX,
+    )
+    out.update(cloud_structure(cls))
+    return out, cls
 
 
 def _resize_mask(mask, tw, th):
@@ -362,7 +403,7 @@ def search_camera(ref_land, ref_cloud, seed, dlon=30, dlat=22, dhd=80, scale=0.2
     land_h = _resize_mask(ref_land, ocean.shape[1], ocean.shape[0])
     clear_h = _resize_mask(clear if clear.shape == land.shape else ~ref_cloud,
                            ocean.shape[1], ocean.shape[0])
-    e_iou = edge_iou(land_h & clear_h, our & clear_h)
+    e_iou = edge_iou(land_h & clear_h, our & clear_h, scale=0.5)
     return dict(cam=[round(best[0], 3), round(best[1], 3), round(best[2], 3)],
                 land_iou=round(best_s, 4),
                 edge_iou=round(e_iou, 4),
@@ -370,7 +411,7 @@ def search_camera(ref_land, ref_cloud, seed, dlon=30, dlat=22, dhd=80, scale=0.2
 
 
 def register_pair(mod, tkey, ref_im, seed_info):
-    measured, cls = measure_ref(ref_im)
+    measured, cls = measure_ref(ref_im, mod=mod, tkey=tkey)
     locked = (LOCKED_CAM.get(mod) or {}).get(tkey)
     if locked:
         from .searoute import screen_ocean_mask
@@ -382,7 +423,7 @@ def register_pair(mod, tkey, ref_im, seed_info):
         clear = ~cloud_h
         searched = dict(cam=[float(locked[0]), float(locked[1]), float(locked[2])],
                         land_iou=round(land_iou(land_h & clear, our & clear), 4),
-                        edge_iou=round(edge_iou(land_h & clear, our & clear), 4),
+                        edge_iou=round(edge_iou(land_h & clear, our & clear, scale=0.5), 4),
                         evals=0, locked=True)
     else:
         searched = search_camera(cls['land'], cls['cloud'], seed_info['cam'],
@@ -391,22 +432,10 @@ def register_pair(mod, tkey, ref_im, seed_info):
                                  dhd=seed_info.get('dhd', 80))
     rec = dict(measured)
     rec.update(searched)
-    rec['clouds'] = bool(seed_info.get('clouds'))  # never invent plates from satellite blues
+    rec['clouds'] = bool(seed_info.get('clouds'))
     rec['t'] = tkey
     rec['module'] = mod
-    if rec['clouds']:
-        PLATE_DIR.mkdir(parents=True, exist_ok=True)
-        plate = extract_cloud_plate(ref_im, classified=cls)
-        dest = PLATE_DIR / f'{mod}_t{tkey}.png'
-        plate.save(dest)
-        rec['texture'] = str(dest)
-        # debug mask
-        dbg = cls['rgb'].copy()
-        overlay = dbg.copy()
-        overlay[cls['cloud']] = (40, 80, 200)
-        overlay[cls['land']] = (200, 160, 80)
-        vis = (dbg * 0.45 + overlay * 0.55).astype(np.uint8)
-        Image.fromarray(vis).save(PLATE_DIR / f'{mod}_t{tkey}_mask.jpg', quality=86)
+    rec.pop('texture', None)  # never ship or composite a ref photo plate
     return rec, cls
 
 
@@ -454,10 +483,10 @@ def extra_metrics(copy_im, ref_im, cam=None, rec=None):
         land_h = _resize_mask(rcls['land'], ocean.shape[1], ocean.shape[0])
         cloud_h = _resize_mask(rcls['cloud'], ocean.shape[1], ocean.shape[0])
         clear = ~cloud_h if float(cloud_h.mean()) >= 0.12 else np.ones_like(land_h)
-        out['edge_iou'] = edge_iou(land_h & clear, our & clear)
+        out['edge_iou'] = edge_iou(land_h & clear, our & clear, scale=0.5)
         out['land_iou'] = land_iou(land_h & clear, our & clear)
     else:
-        clear = ~rcls['cloud'] if out['fog_frac_ref'] >= 0.12 else np.ones_like(rcls['land'])
+        clear = ~rcls['cloud'] if float(rcls['cloud'].mean()) >= 0.12 else np.ones_like(rcls['land'])
         out['edge_iou'] = edge_iou(rcls['land'] & clear, ccls['land'] & clear)
         out['land_iou'] = land_iou(rcls['land'] & clear, ccls['land'] & clear)
     crop = None
@@ -529,7 +558,7 @@ def render_overlays(data=None, modules=None):
             rows.append(row)
             print(f'{mod} t={tkey} SSIM={met["ssim"]:.3f} MAE={met["mae"]:.3f} '
                   f'edgeIoU={met.get("edge_iou")} capIoU={met.get("caption_iou")} '
-                  f'fog={met.get("fog_frac_ref"):.3f}/{met.get("fog_frac_copy"):.3f} '
+                  f'fog={met.get("fog_frac_ref")}/{met.get("fog_frac_copy")} '
                   f'cloudSSIM={met.get("cloud_ssim")}  '
                   f'{"PASS" if met["pass"] else "FAIL"}', flush=True)
         overlay_sheet(pairs, QA / f'{mod}_copy_overlay.jpg',

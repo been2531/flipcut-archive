@@ -51,7 +51,7 @@ def _cam_key(mod, t, fallback, hold_start=1.0):
     return tuple(cam[:3])
 
 
-def _caption(text, a, b, y=1370, fs=50, col=None, host=None, weight=550, stroke=2,
+def _caption(text, a, b, y=1370, fs=50, col=None, host=None, weight=500, stroke=2,
              rec=None):
     if rec and rec.get('caption'):
         cap = rec['caption']
@@ -61,7 +61,7 @@ def _caption(text, a, b, y=1370, fs=50, col=None, host=None, weight=550, stroke=
             from .core import text_sprite
             best_fs, best_err = fs, 10 ** 9
             for trial in range(36, 68):
-                spr = text_sprite(text, size=trial, col=(248, 248, 250), stroke=stroke,
+                spr = text_sprite(text, size=trial, col=(222, 226, 232), stroke=stroke,
                                   font_path=MONTSERRAT_BOLD, weight=weight)
                 text_w = spr.size[0] - 2 * (stroke + 4)
                 err = abs(text_w - int(target_w))
@@ -70,7 +70,9 @@ def _caption(text, a, b, y=1370, fs=50, col=None, host=None, weight=550, stroke=
             fs = best_fs
         elif cap.get('h'):
             fs = max(36, min(70, int(round(cap['h'] / 0.82))))
-    col = col or (248, 248, 250)
+    if rec and rec.get('caption_rgb'):
+        col = col or tuple(int(x) for x in rec['caption_rgb'])
+    col = col or (222, 226, 232)
     return extras.KineticTrail(text, a=a, b=b, anchor=(W / 2, y), fs=fs, col=col,
                                font_path=MONTSERRAT_BOLD, stroke=stroke, weight=weight,
                                host=host)
@@ -95,10 +97,15 @@ def _clouds(mod, t_a, t_b, host, fallback_preset='brazil_puff'):
         kw['window'] = tuple(rec['window'])
     if rec.get('fog_frac') is not None:
         kw['target_coverage'] = float(rec['fog_frac'])
-    if rec.get('texture'):
-        kw['texture'] = rec['texture']
-        kw['tex_drift'] = 2.4
-        kw['drift_t0'] = float(rec.get('t') or t_a)
+    if rec.get('lit'):
+        kw['lit'] = tuple(rec['lit'])
+    if rec.get('belly'):
+        kw['belly'] = tuple(rec['belly'])
+    if rec.get('cloud_rgb'):
+        kw['match_rgb'] = tuple(rec['cloud_rgb'])
+        kw['color'] = tuple(rec['cloud_rgb'])
+    if rec.get('puff_cells'):
+        kw['puff_cells'] = float(rec['puff_cells'])
     extras.CloudVignette(fallback_preset, t_a, t_b, host=host, **kw)
 
 
@@ -112,7 +119,15 @@ def plan_flow():
         (6.8, c68[0], c68[1], c68[2]),
     ], TOTAL)
     el = []
-    extras.ColorGrade('brazil_warm', 0, TOTAL, host=el)
+    gkw = {}
+    recg = _rec('flow', 4.0)
+    if recg.get('land_rgb'):
+        gkw['land_tint'] = tuple(int(x) for x in recg['land_rgb'])
+        gkw['land_mix'] = 0.80
+    if recg.get('sea_rgb'):
+        gkw['sea_tint'] = tuple(int(x) for x in recg['sea_rgb'])
+        gkw['sea_mix'] = 0.76
+    extras.ColorGrade('brazil_warm', 0, TOTAL, host=el, **gkw)
     # Green Cape route (Atlantic → around the Cape → India)
     green = [
         {'lon': -17.0, 'lat': 14.7}, {'lon': -14.0, 'lat': 4.0},
