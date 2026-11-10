@@ -377,7 +377,10 @@ def collect_reacts(elements):
         out.extend(e.get('cam_reacts') or [])
     return out
 
-def text_sprite(text, size=48, col=WHITE, stroke=7, sc=INK, font_path=None, weight=None):
+def text_sprite(text, size=48, col=WHITE, stroke=7, sc=INK, font_path=None,
+                weight=None, shadow=None):
+    """Optional `shadow` dict (dx, dy, blur, col, alpha) matches module B's
+    Montserrat Black captions ('invaded' / 'Manchuria')."""
     f = ImageFont.truetype(font_path, size) if font_path else font(size)
     if weight is not None:
         for axes in ([int(weight)], [100, int(weight)], [14, int(weight)],
@@ -387,13 +390,31 @@ def text_sprite(text, size=48, col=WHITE, stroke=7, sc=INK, font_path=None, weig
                 break
             except Exception:
                 continue
+    sh = None
+    if shadow:
+        if shadow is True:
+            shadow = {}
+        sh = dict(dx=int(shadow.get('dx', 5)), dy=int(shadow.get('dy', 7)),
+                  blur=int(shadow.get('blur', 5)),
+                  col=tuple(shadow.get('col', (0, 0, 0))),
+                  alpha=int(shadow.get('alpha', 200)))
     dummy = Image.new('RGBA', (8,8))
     d = ImageDraw.Draw(dummy)
-    x0,y0,x1,y1 = d.textbbox((0,0), text, font=f, stroke_width=stroke)
-    pad = stroke+4
+    sw = int(stroke or 0)
+    x0,y0,x1,y1 = d.textbbox((0,0), text, font=f, stroke_width=sw)
+    extra = (abs(sh['dx']) + abs(sh['dy']) + sh['blur'] * 2) if sh else 0
+    pad = sw + 4 + extra
     im = Image.new('RGBA', (x1-x0+pad*2, y1-y0+pad*2), (0,0,0,0))
     d = ImageDraw.Draw(im)
-    d.text((pad-x0, pad-y0), text, font=f, fill=col+(255,), stroke_width=stroke, stroke_fill=sc+(255,))
+    ox, oy = pad-x0, pad-y0
+    if sh:
+        scol = sh['col'] + (sh['alpha'],)
+        d.text((ox + sh['dx'], oy + sh['dy']), text, font=f, fill=scol,
+               stroke_width=max(sw, 2), stroke_fill=scol)
+        im = im.filter(ImageFilter.GaussianBlur(sh['blur']))
+        d = ImageDraw.Draw(im)
+    d.text((ox, oy), text, font=f, fill=col+(255,), stroke_width=sw,
+           stroke_fill=(sc+(255,) if sw else col+(255,)))
     return im
 
 def paste(fr, spr, x, y, al=1.0, sc=1.0):

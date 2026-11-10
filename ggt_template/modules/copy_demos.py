@@ -20,7 +20,7 @@ NAG_LON, NAG_LAT = 129.8615, 32.7734
 HIRO_LON, HIRO_LAT = 132.455, 34.386
 SOLDIER_ICON = 'assets/icons/props/soldier_openmoji_1F9CD.png'
 CARRIER_PROP = 'uss_reagan_cvn76.png'
-STREET_HD = 0.0115
+STREET_HD = 0.01325  # 1.15× previous; stadium at ~27% from top
 
 _REG = None
 
@@ -102,6 +102,19 @@ def _caption(text, a, b, y=1370, fs=50, col=None, host=None, weight=400, stroke=
     return extras.KineticTrail(text, a=a, b=b, anchor=(W / 2, y), fs=fs, col=col,
                                font_path=COPY_CAPTION_FONT, stroke=stroke, weight=weight,
                                host=host, fit_box=fit_box)
+
+
+# Module B caption look ('invaded' / 'Manchuria'): Montserrat Black 900,
+# solid white fill, no hard stroke, soft dark drop shadow.
+COPY_SHADOW = dict(dx=5, dy=7, blur=5, alpha=220)
+
+
+def _bold_cap(text, a, b, y=1370, fs=90, host=None, anchor=None,
+              lon=None, lat=None, dy=48):
+    return extras.KineticTrail(
+        text, a=a, b=b, anchor=anchor or (W / 2, y), fs=fs, col=WHITE,
+        font_path=MONTSERRAT_BOLD, stroke=0, weight=900, shadow=COPY_SHADOW,
+        lon=lon, lat=lat, dy=dy, host=host)
 
 
 def _clouds(mod, t_a, t_b, host, fallback_preset='brazil_puff'):
@@ -268,7 +281,7 @@ def plan_network():
 def plan_heatmap():
     """ref4 f_0025: greyscale hillshaded BM + white coast + smaller labeled blasts;
     then the colour GSI street plate + gapped rings at t6.8."""
-    c4 = _cam_key('heatmap', 4.0, (134.0, 34.2, 21.0), 1.0)
+    c4 = _cam_key('heatmap', 4.0, (133.6, 35.8, 24.0), 1.0)
     c68 = _rec('heatmap', 6.8).get('cam') or [NAG_LON, NAG_LAT, STREET_HD]
     keys, holds = plan_glides([
         (1.0, c4[0], c4[1], c4[2]),
@@ -281,21 +294,16 @@ def plan_heatmap():
     boundary.CoastGlow(rings, 0.25, 6.35, width=16, host=el)
     extras.ExplosionGlow(HIRO_LON, HIRO_LAT, a=0.4, b=6.35, r=78, host=el)
     extras.ExplosionGlow(NAG_LON, NAG_LAT, a=0.55, b=6.35, r=72, host=el)
-    extras.KineticTrail('Hiroshima', a=0.85, b=6.3, lon=HIRO_LON, lat=HIRO_LAT,
-                        dy=56, fs=36, col=WHITE, font_path=MONTSERRAT_BOLD,
-                        stroke=5, host=el)
-    extras.KineticTrail('Nagasaki', a=0.95, b=6.3, lon=NAG_LON, lat=NAG_LAT,
-                        dy=52, fs=36, col=WHITE, font_path=MONTSERRAT_BOLD,
-                        stroke=5, host=el)
-    extras.TargetRings(NAG_LON, NAG_LAT, a=6.5, b=TOTAL, n=3, outer_px=420,
-                       stroke=20, col=extras.RING_ORANGE, style='gapped',
-                       dashes=8, gap_frac=0.32, host=el)
+    _bold_cap('Hiroshima', 0.85, 6.3, fs=42, lon=HIRO_LON, lat=HIRO_LAT, dy=58, host=el)
+    _bold_cap('Nagasaki', 0.95, 6.3, fs=42, lon=NAG_LON, lat=NAG_LAT, dy=54, host=el)
+    extras.TargetRings(NAG_LON, NAG_LAT, a=6.5, b=TOTAL, n=3, outer_px=520,
+                       stroke=36, col=extras.RING_ORANGE, style='gapped',
+                       dashes=6, gap_frac=0.16, host=el)
     tlmod.Timeline([{'t': 6.6, 'year': '1945-08-09', 'lon': NAG_LON, 'lat': NAG_LAT,
-                     'outer_px': 420, 'dx': -150}],
+                     'outer_px': 520, 'dx': -90}],
                    a=6.6, b=TOTAL, host=el)
-    extras.KineticTrail('9th,', a=6.65, b=TOTAL, anchor=(W / 2, 1360), fs=76,
-                        col=WHITE, font_path=MONTSERRAT_BOLD, stroke=5, host=el)
-    _caption('but', 0.8, 6.3, y=1180, fs=64, host=el)
+    _bold_cap('9th,', 6.15, TOTAL, y=1360, fs=88, host=el)
+    _bold_cap('but', 0.8, 6.3, y=1340, fs=104, host=el)
     return keys, holds, el
 
 
@@ -341,45 +349,44 @@ def plan_boundary():
 def plan_label():
     """f_0055 Nagasaki rings+date+'9th,' then f_0121 medallion pair."""
     c4 = _cam_key('label', 4.0, (NAG_LON, NAG_LAT, STREET_HD), 1.2)
-    c68 = _rec('label', 6.8).get('cam') or [134.8, 36.2, 35.0]
+    c68 = _rec('label', 6.8).get('cam') or [135.2, 28.0, 46.0]
     keys, holds = plan_glides([
         (1.2, c4[0], c4[1], c4[2]),
         (5.0, c4[0], c4[1], c4[2]),
         (6.5, c68[0], c68[1], c68[2]),
     ], TOTAL)
     el = []
-    extras.TargetRings(NAG_LON, NAG_LAT, a=1.35, b=5.15, n=3, outer_px=450,
-                       stroke=20, col=extras.RING_ORANGE, style='gapped',
-                       dashes=8, gap_frac=0.32, host=el)
+    extras.TargetRings(NAG_LON, NAG_LAT, a=1.35, b=5.15, n=3, outer_px=520,
+                       stroke=36, col=extras.RING_ORANGE, style='gapped',
+                       dashes=6, gap_frac=0.16, host=el)
     tlmod.Timeline([{'t': 1.70, 'year': '1945-08-09', 'lon': NAG_LON, 'lat': NAG_LAT,
-                     'outer_px': 450, 'dx': -150}],
+                     'outer_px': 520, 'dx': -90}],
                    a=1.70, b=5.15, host=el)
-    extras.KineticTrail('9th,', a=2.10, b=5.15, anchor=(W / 2, 1360), fs=76,
-                        col=WHITE, font_path=MONTSERRAT_BOLD, stroke=5, host=el)
+    _bold_cap('9th,', 2.10, 5.15, y=1360, fs=88, host=el)
     extras.ColorGrade('ge_teal', 5.45, TOTAL, host=el)
     jp = boundary.country_rings('Japan')
     kr = boundary.country_rings('South Korea') + boundary.country_rings('North Korea')
-    boundary.FactionTint(jp + kr, 5.55, TOTAL, faction='japan', alpha=0.72, host=el,
+    cn = boundary.country_rings('China')
+    boundary.FactionTint(jp + kr + cn, 5.55, TOTAL, faction='japan', alpha=0.72, host=el,
                          border_pins=False, texture=True, outline_width=8,
-                         thick_outline=True)
+                         thick_outline=True, lab_target='japan_label')
     extras.Medallion('Hirohito', faction='japan', a=5.70, b=TOTAL, shape='circle',
                      x=W * 0.27, y=H * 0.38, d=0.26 * W, host=el)
     extras.Medallion('Harry S. Truman', faction='usa', a=5.70, b=TOTAL,
-                     x=W * 0.78, y=H * 0.35, d=0.24 * W, host=el)
-    extras.KineticTrail('Japan', a=5.75, b=TOTAL, anchor=(W * 0.27, H * 0.50),
-                        fs=64, col=WHITE, font_path=MONTSERRAT_BOLD, stroke=6, host=el)
-    extras.CountGrid(5.80, TOTAL, n=40, rows=5, cols=8, cell=68, gap=6,
-                     col=(245, 196, 24), origin=(56, 1120),
+                     x=W * 0.76, y=H * 0.34, d=0.22 * W, host=el)
+    _bold_cap('Japan', 5.75, TOTAL, fs=90, anchor=(W * 0.27, H * 0.50), host=el)
+    extras.CountGrid(5.80, TOTAL, n=50, rows=5, cols=10, cell=46, gap=3,
+                     col=(245, 196, 24), origin=(36, 1100),
                      icon=SOLDIER_ICON, host=el)
     extras.CutoutProp(CARRIER_PROP, a=5.80, b=TOTAL,
-                      x=W * 0.78, y=H * 0.60, w=540, host=el)
-    _caption('would', 5.80, TOTAL, y=1280, fs=56, host=el)
+                      x=W * 0.70, y=H * 0.56, w=520, rot=28, host=el)
+    _bold_cap('would', 5.80, TOTAL, y=1420, fs=90, host=el)
     return keys, holds, el
 
 
 def plan_camera():
     """Hold Japan (ref4 t=1.0) through t=4, dive to Nagasaki, fade fill, rings+date."""
-    c4 = _cam_key('camera', 4.0, (138.2, 32.8, 34.0), 1.0)
+    c4 = _cam_key('camera', 4.0, (135.2, 35.2, 44.0), 1.0)
     c92 = _rec('camera', 9.2).get('cam') or [NAG_LON, NAG_LAT, STREET_HD]
     keys, holds = plan_glides([
         {'t': 1.0, 'lon': c4[0], 'lat': c4[1], 'hd': c4[2]},
@@ -391,20 +398,17 @@ def plan_camera():
     rings = boundary.country_rings('Japan')
     boundary.FactionTint(rings, 0.40, 6.50, faction='japan', alpha=0.78, host=el,
                          border_pins=False, texture=True, outline_width=16,
-                         thick_outline=True)
+                         thick_outline=True, lab_target='japan_dive')
     extras.FlagPin(138.25, 36.15, 0.55, 6.40, faction='white', h=96, host=el)
-    extras.KineticTrail('Japan', a=0.6, b=5.2, anchor=(W * 0.50, 900), fs=56,
-                        col=WHITE, font_path=MONTSERRAT_BOLD, stroke=5, host=el)
-    extras.KineticTrail('Japan', a=0.6, b=5.2, anchor=(W / 2, 1320), fs=84,
-                        col=WHITE, font_path=MONTSERRAT_BOLD, stroke=8, host=el)
-    extras.TargetRings(NAG_LON, NAG_LAT, a=8.35, b=TOTAL, n=3, outer_px=420,
-                       stroke=22, col=extras.RING_ORANGE, style='gapped',
-                       dashes=8, gap_frac=0.32, host=el)
+    _bold_cap('Japan', 0.6, 5.2, fs=72, anchor=(W * 0.52, 900), host=el)
+    _bold_cap('Japan', 0.6, 5.2, y=1310, fs=90, host=el)
+    extras.TargetRings(NAG_LON, NAG_LAT, a=8.35, b=TOTAL, n=3, outer_px=520,
+                       stroke=36, col=extras.RING_ORANGE, style='gapped',
+                       dashes=6, gap_frac=0.16, host=el)
     tlmod.Timeline([{'t': 8.50, 'year': '1945-08-09', 'lon': NAG_LON, 'lat': NAG_LAT,
-                     'outer_px': 420, 'dx': -150}],
+                     'outer_px': 520, 'dx': -90}],
                    a=8.50, b=TOTAL, host=el)
-    extras.KineticTrail('August', a=8.50, b=TOTAL, anchor=(W / 2, 1360), fs=88,
-                        col=WHITE, font_path=MONTSERRAT_BOLD, stroke=8, host=el)
+    _bold_cap('August', 8.50, TOTAL, y=1340, fs=90, host=el)
     return keys, holds, el
 
 

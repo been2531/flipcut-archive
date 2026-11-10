@@ -64,7 +64,7 @@ def _emit(e, host):
 # sampled from ref4 t=9s rings / date: mean gold #CAA736 = (202, 167, 54)
 RING_GOLD = (202, 167, 54)
 
-RING_ORANGE = (232, 148, 36)  # thick gapped arcs on ref4 f_0055 / dive t8.50
+RING_ORANGE = (210, 168, 48)  # measured ref4 f_0055 / dive t8.50 ring RGB ~ (202, 160, 50)
 
 def TargetRings(lon, lat, a, b, n=3, outer_px=450, stroke=8, col=None,
                 spin_deg_s=20, expand=(20, 160), host=None, txt='rings',
@@ -89,7 +89,7 @@ def draw_rings(fr, view, e, t):
     outer = float(e.get('outer_px') or 360)
     # measured outer width ~360–420 px on the 1080 frame (f_0055)
     outer = max(240.0, min(480.0, outer))
-    stroke = max(6, min(28, int(e.get('stroke') or 8)))
+    stroke = max(6, min(42, int(e.get('stroke') or 8)))
     col = e.get('col') or RING_GOLD
     exp0, exp1 = e.get('expand') or (20, 160)
     grow = ease(min(1.0, max(0.0, (t - e['a']) / 0.55)))
@@ -190,7 +190,7 @@ def draw_count(fr, view, e, t):
     if t < e['a']:
         return
     n = max(12, int(e.get('n') or 24))
-    cell = max(36, min(80, int(e.get('cell') or 48)))
+    cell = max(28, min(80, int(e.get('cell') or 48)))
     gap = int(e.get('gap') or 10)
     if e.get('cols') and e.get('rows'):
         cols, rows = int(e['cols']), int(e['rows'])
@@ -394,12 +394,12 @@ def draw_medallion(fr, view, e, t):
 
 def KineticTrail(text, a, b, anchor=None, fs=40, col=None, host=None,
                  font_path=None, stroke=6, weight=None, fit_box=None,
-                 lon=None, lat=None, dy=40):
+                 lon=None, lat=None, dy=40, shadow=None):
     e = dict(kind=KIND_KINETIC, text=str(text), a=a, b=b,
              anchor=anchor or (W / 2, H * 0.58), fs=int(fs),
              col=tuple(col or GOLD), txt=text, layer='top', chrome=True,
              font_path=font_path, stroke=int(stroke), weight=weight,
-             lon=lon, lat=lat, dy=float(dy))
+             lon=lon, lat=lat, dy=float(dy), shadow=shadow)
     if fit_box:
         e['fit_box'] = dict(fit_box)
     return _emit(e, host)
@@ -421,7 +421,7 @@ def draw_kinetic(fr, view, e, t):
     fs = max(36, int(e.get('fs') or 40))
     _st = e.get('stroke')
     stroke = 6 if _st is None else int(_st)
-    spr = text_sprite(shown, size=fs, col=e.get('col') or GOLD, stroke=stroke, font_path=e.get('font_path'), weight=e.get('weight'))
+    spr = text_sprite(shown, size=fs, col=e.get('col') or GOLD, stroke=stroke, font_path=e.get('font_path'), weight=e.get('weight'), shadow=e.get('shadow'))
     if e.get('lon') is not None and e.get('lat') is not None:
         ax, ay = view(float(e['lon']), float(e['lat']))
         ay = ay + float(e.get('dy') or 40)
@@ -607,12 +607,12 @@ def ExplosionGlow(lon, lat, a, b, r=160, host=None, txt='explosion'):
     return _emit(e, host)
 
 
-def CutoutProp(name, a, b, x=None, y=None, w=480, host=None, txt='prop'):
+def CutoutProp(name, a, b, x=None, y=None, w=480, rot=0, host=None, txt='prop'):
     """Paste a licensed transparent cut-out (e.g. the US Navy PD carrier)."""
     e = dict(kind=KIND_PROP, name=str(name), a=a, b=b,
              x=float(x if x is not None else W * 0.72),
              y=float(y if y is not None else H * 0.58),
-             w=int(w), txt=txt, layer='over')
+             w=int(w), rot=float(rot or 0), txt=txt, layer='over')
     return _emit(e, host)
 
 
@@ -628,6 +628,9 @@ def draw_prop(fr, view, e, t):
     if not path.is_file():
         return
     im = Image.open(path).convert('RGBA')
+    rot = float(e.get('rot') or 0)
+    if abs(rot) > 0.05:
+        im = im.rotate(rot, expand=True, resample=Image.BICUBIC)
     tw = max(40, int(e.get('w') or 480))
     th = max(20, int(round(tw * im.size[1] / max(im.size[0], 1))))
     im = im.resize((tw, th), Image.LANCZOS)
@@ -1073,9 +1076,10 @@ GRADE_PRESETS = {
                      land_tint=(0, 0, 0), land_mix=0.0,
                      sea_tint=(0, 0, 0), sea_mix=0.0),
     # NASA BM greyscaled + hillshade (not the black ref4_mute crush)
-    'grey_hill': dict(saturation=0.0, contrast=1.22, brightness=1.30,
-                      land_tint=(190, 190, 192), land_mix=0.06,
-                      sea_tint=(96, 98, 102), sea_mix=0.16, hillshade=True),
+    'grey_hill': dict(saturation=0.0, contrast=1.08, brightness=1.55,
+                      land_tint=(168, 168, 170), land_mix=0.16,
+                      sea_tint=(88, 90, 94), sea_mix=0.14, hillshade=True,
+                      shade_floor=0.70),
 }
 
 CLOUD_PRESETS = {
@@ -1216,7 +1220,8 @@ def draw_grade(fr, view, e, t):
         shade = (-0.55 * gx + 0.80 * gy)
         shade = shade - float(np.mean(shade))
         sstd = float(np.std(shade)) or 1.0
-        shade = np.clip(0.62 + 0.48 * (shade / (2.4 * sstd)), 0.52, 1.22)
+        floor = float(preset.get('shade_floor') or 0.52)
+        shade = np.clip(0.62 + 0.48 * (shade / (2.4 * sstd)), floor, 1.22)
         rgb = rgb * shade[:, :, None]
     rgb = np.clip(rgb, 0, 255)
     if al < 0.999:

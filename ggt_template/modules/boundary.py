@@ -81,8 +81,50 @@ def mute_outside(fr, view, subject_rings, desat=0.90, dim=0.48, alpha=1.0, outli
         _glow_outline(fr, view, subject_rings, alpha=alpha, width=max(4, int(outline)))
 
 
+def _apply_lab_match(fr, mask, target_mean, target_std):
+    """Per-channel affine in OpenCV Lab: match mean and std of the fill
+    pixels to a ref-measured target, leaving local (terrain) variation.
+
+    Shared with module B (ggt_factory_b/modules/boundary.py).
+    """
+    import cv2
+    m = np.asarray(mask).astype(bool)
+    if m.ndim == 3:
+        m = m[:, :, 0]
+    if int(m.sum()) < 80:
+        return
+    base = np.asarray(fr)
+    rgb = base[:, :, :3].copy()
+    lab = cv2.cvtColor(rgb, cv2.COLOR_RGB2LAB).astype(np.float32)
+    er = cv2.erode(m.astype(np.uint8),
+                   cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))).astype(bool)
+    sample = er if int(er.sum()) >= 80 else m
+    pix = lab[sample]
+    mu = pix.mean(axis=0)
+    sd = np.maximum(pix.std(axis=0), 1e-3)
+    tmu = np.asarray(target_mean, dtype=np.float32)
+    tsd = np.asarray(target_std, dtype=np.float32)
+    out = (lab - mu) * (tsd / sd) + tmu
+    out = np.clip(out, 0, 255).astype(np.uint8)
+    rgb2 = cv2.cvtColor(out, cv2.COLOR_LAB2RGB)
+    base = base.copy()
+    base[m, :3] = rgb2[m]
+    mode = 'RGBA' if base.shape[2] == 4 else 'RGB'
+    fr.paste(Image.fromarray(base, mode))
+
+
+# OpenCV Lab (L 0-255, a/b 0-255 with 128 = 0) measured 2026-11-10
+# from eroded interiors of the red fill (chrome / white outlines excluded).
+LAB_TARGET = {
+    # ref4_dive_t1.0 Japan crimson (full-res 1080x1920)
+    'japan_dive': dict(mean=(88.03, 186.29, 174.67), std=(20.03, 8.84, 7.90)),
+    # f_0121 Japan+Korea+China crimson (same grade; slightly darker sample)
+    'japan_label': dict(mean=(77.90, 181.91, 166.88), std=(17.19, 7.81, 6.91)),
+}
+
+
 def fill_rings(fr, view, rings, col, alpha=0.70, outline=4, texture=False,
-               outline_width=None, thick_outline=False):
+               outline_width=None, thick_outline=False, lab_target=None):
     """Saturated land fill (faction / heatmap region). Clipped to land."""
     if not rings or alpha <= 0:
         return
@@ -114,6 +156,25 @@ def fill_rings(fr, view, rings, col, alpha=0.70, outline=4, texture=False,
         fr.paste(Image.fromarray(fr_arr, 'RGBA' if fr_arr.shape[2] == 4 else 'RGB'))
     else:
         fr.alpha_composite(ov)
+    if lab_target:
+        key = lab_target if isinstance(lab_target, str) else None
+        tgt = LAB_TARGET.get(key) if key else lab_target
+        if tgt:
+            mk = Image.new('L', (W, H), 0)
+            md = ImageDraw.Draw(mk)
+            for ring in rings:
+                pts = project_ring(view, ring)
+                if len(pts) >= 3:
+                    md.polygon(pts, fill=255)
+            try:
+                ocean = screen_ocean_mask(view, scale=1.0)
+                arr = np.asarray(mk)
+                arr[ocean] = 0
+                mk = Image.fromarray(arr, 'L')
+            except Exception:
+                pass
+            _apply_lab_match(fr, np.asarray(mk) > 0,
+                             tgt.get('mean'), tgt.get('std'))
     if outline:
         w = int(outline_width) if outline_width else max(4, int(outline))
         _glow_outline(fr, view, rings, alpha=1.0, width=w, thick=thick_outline)
@@ -145,13 +206,13 @@ def _glow_outline(fr, view, rings, alpha=1.0, width=4, thick=False):
 
 def FactionTint(rings, a, b, faction='japan', alpha=0.70, host=None, txt='tint',
                 border_pins=True, texture=False, outline_width=None,
-                thick_outline=False):
+                thick_outline=False, lab_target=None):
     col = FACTION.get(faction, FACTION['japan'])
     e = dict(kind=KIND, style='tint', rings=[list(r) for r in rings], a=a, b=b,
              faction=faction, col=col, alpha=float(alpha), txt=txt, layer='under',
              border_pins=bool(border_pins), marker_d=50,
              texture=bool(texture), outline_width=outline_width,
-             thick_outline=bool(thick_outline))
+             thick_outline=bool(thick_outline), lab_target=lab_target)
     return _emit(e, host)
 
 
@@ -439,7 +500,8 @@ def draw(fr, view, e, t):
                    alpha=float(e.get('alpha') or 0.70) * al, outline=4,
                    texture=bool(e.get('texture')),
                    outline_width=e.get('outline_width'),
-                   thick_outline=bool(e.get('thick_outline')))
+                   thick_outline=bool(e.get('thick_outline')),
+                   lab_target=e.get('lab_target'))
         if e.get('border_pins', True):
             from .core import paste as _paste
             md = int(e.get('marker_d') or 50)

@@ -121,6 +121,10 @@ def _gold_title(text):
     from .style import is_copy
     fs = 80
     col = DATE_GOLD_COPY if is_copy() else RING_GOLD
+    if is_copy():
+        from .extras import MONTSERRAT_BOLD
+        return text_sprite(text, size=fs, col=col, stroke=8,
+                           font_path=MONTSERRAT_BOLD, weight=900)
     return text_sprite(text, size=fs, col=col, stroke=10)
 
 
@@ -185,7 +189,10 @@ def draw(fr, view, e, t):
             y = gy - outer / 2.0 - spr.height / 2.0 - 16 + float(key.get('dy') or 0)
         else:
             x, y = _pos(key, spr)
-        x, y = _clamp(spr, x, y)
+        # Authored dx (street date) must be allowed past SAFE_X; the wide
+        # gold sprite was being recentred by _clamp and looked too centered.
+        if key.get('dx') is None:
+            x, y = _clamp(spr, x, y)
         paste(fr, spr, x, y, al, 0.86 + 0.14 * grow)
     elif roll > 0.02:
         a = _pill(prev_year, prev_sub)
