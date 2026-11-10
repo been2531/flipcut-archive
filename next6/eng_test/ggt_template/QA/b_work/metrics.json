@@ -34,12 +34,12 @@
     "ref": "ggt_6yqQ_corridor_t12.jpg"
   },
   "timeline_4.0": {
-    "ssim": 0.5329,
-    "mae": 0.1532,
-    "hist": 0.4936,
+    "ssim": 0.5324,
+    "mae": 0.1537,
+    "hist": 0.4957,
     "floor_ssim": 0.5633,
     "floor_mae": 0.1551,
-    "delta": -0.0304,
+    "delta": -0.0309,
     "floor_gate": false,
     "gate": false,
     "cam": [
@@ -51,12 +51,12 @@
     "ref": "ref3_year_t5.5.jpg"
   },
   "timeline_6.8": {
-    "ssim": 0.3597,
-    "mae": 0.2149,
-    "hist": 0.5661,
+    "ssim": 0.3604,
+    "mae": 0.2131,
+    "hist": 0.5603,
     "floor_ssim": 0.3479,
     "floor_mae": 0.2728,
-    "delta": 0.0118,
+    "delta": 0.0125,
     "floor_gate": true,
     "gate": false,
     "cam": [
@@ -102,18 +102,18 @@
     "ref": "f_0169.jpg"
   },
   "story_4.0": {
-    "ssim": 0.0664,
-    "mae": 0.2491,
-    "hist": 0.9171,
-    "floor_ssim": 0.0678,
-    "floor_mae": 0.2478,
-    "delta": -0.0013,
+    "ssim": 0.0662,
+    "mae": 0.2362,
+    "hist": 0.93,
+    "floor_ssim": 0.0668,
+    "floor_mae": 0.2335,
+    "delta": -0.0005,
     "floor_gate": true,
     "gate": false,
     "cam": [
-      129.8615,
-      32.7734,
-      0.0115
+      129.8624,
+      32.773,
+      0.0175
     ],
     "tilt": 0.0,
     "ref": "f_0055.jpg"

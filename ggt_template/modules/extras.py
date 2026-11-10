@@ -64,12 +64,18 @@ def _emit(e, host):
 # sampled from ref4 t=9s rings / date: mean gold #CAA736 = (202, 167, 54)
 RING_GOLD = (202, 167, 54)
 
+RING_ORANGE = (210, 168, 48)  # measured ref4 f_0055 / dive t8.50 ring RGB ~ (202, 160, 50)
+
+
 def TargetRings(lon, lat, a, b, n=3, outer_px=450, stroke=8, col=None,
-                spin_deg_s=20, expand=(20, 160), host=None, txt='rings'):
+                spin_deg_s=20, expand=(20, 160), host=None, txt='rings',
+                style='solid', dashes=8, gap_frac=0.30):
     e = dict(kind=KIND_RINGS, lon=float(lon), lat=float(lat), a=a, b=b,
              n=int(n), outer_px=int(outer_px), stroke=int(stroke),
              col=tuple(col or RING_GOLD), spin=float(spin_deg_s),
-             expand=tuple(expand), txt=txt, layer='over')
+             expand=tuple(expand), txt=txt, layer='over',
+             style=str(style or 'solid'), dashes=int(dashes),
+             gap_frac=float(gap_frac))
     return _emit(e, host)
 
 
@@ -83,8 +89,8 @@ def draw_rings(fr, view, e, t):
     n = max(2, int(e.get('n') or 3))
     outer = float(e.get('outer_px') or 360)
     # measured outer width ~360–420 px on the 1080 frame (f_0055)
-    outer = max(240.0, min(480.0, outer))
-    stroke = max(6, min(28, int(e.get('stroke') or 8)))
+    outer = max(240.0, min(560.0, outer))
+    stroke = max(6, min(42, int(e.get('stroke') or 8)))
     col = e.get('col') or RING_GOLD
     exp0, exp1 = e.get('expand') or (20, 160)
     grow = ease(min(1.0, max(0.0, (t - e['a']) / 0.55)))
@@ -97,17 +103,29 @@ def draw_rings(fr, view, e, t):
         frac = (i + 1) / n
         r = (exp0 + (outer / 2 - exp0) * grow) * frac
         r = max(8.0, r)
-        rgba = (int(col[0]), int(col[1]), int(col[2]), int((200 - 30 * i) * al))
-        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=rgba, width=stroke)
-        # reticle ticks on the outer ring
-        if i == n - 1:
-            for k in range(4):
-                ang = math.radians(spin + k * 90)
-                x0 = cx + (r - 14) * math.cos(ang)
-                y0 = cy + (r - 14) * math.sin(ang)
-                x1 = cx + (r + 10) * math.cos(ang)
-                y1 = cy + (r + 10) * math.sin(ang)
-                d.line([(x0, y0), (x1, y1)], fill=rgba, width=stroke)
+        rgba = (int(col[0]), int(col[1]), int(col[2]), int((220 - 28 * i) * al))
+        style = e.get('style') or 'solid'
+        if style == 'gapped':
+            dashes = max(5, int(e.get('dashes') or 8))
+            gap = float(e.get('gap_frac') or 0.30)
+            sweep = 360.0 / dashes
+            arc = sweep * (1.0 - gap)
+            phase = spin + i * 12.0
+            bbox = [cx - r, cy - r, cx + r, cy + r]
+            for k in range(dashes):
+                a0 = phase + k * sweep
+                d.arc(bbox, start=a0, end=a0 + arc, fill=rgba, width=stroke)
+        else:
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=rgba, width=stroke)
+            # reticle ticks on the outer ring (solid style only)
+            if i == n - 1:
+                for k in range(4):
+                    ang = math.radians(spin + k * 90)
+                    x0 = cx + (r - 14) * math.cos(ang)
+                    y0 = cy + (r - 14) * math.sin(ang)
+                    x1 = cx + (r + 10) * math.cos(ang)
+                    y1 = cy + (r + 10) * math.sin(ang)
+                    d.line([(x0, y0), (x1, y1)], fill=rgba, width=stroke)
     # inner glow disc
     glow = soft_disc(18 * grow, (255, 200, 80), col, ring_w=3)
     paste(fr, glow, cx, cy, al * 0.85, 1.0)
@@ -807,19 +825,19 @@ def hot_blast_sprite(r=70, seed=0):
 
 
 def _recolor_glow(im):
-    """Yellow-white core, pinkish halo (ref3 t8 glows — not orange fireballs)."""
+    """Punchy bright yellow core, warm (not pink) halo — ref3 t8 dots."""
     arr = np.asarray(im, np.float32)
     rgb, a = arr[:, :, :3], arr[:, :, 3]
     lum = rgb.max(axis=2)
     tt = np.clip(lum / 255.0, 0, 1)
-    core_w = np.clip((tt - 0.55) / 0.45, 0, 1)
-    mid_w = np.clip((tt - 0.22) / 0.40, 0, 1) * (1.0 - core_w)
-    rim_w = (np.clip((0.50 - tt) / 0.50, 0, 1) * (tt > 0.02).astype(np.float32))
+    core_w = np.clip((tt - 0.45) / 0.55, 0, 1)
+    mid_w = np.clip((tt - 0.18) / 0.40, 0, 1) * (1.0 - core_w)
+    rim_w = (np.clip((0.40 - tt) / 0.40, 0, 1) * (tt > 0.02).astype(np.float32))
     out = np.empty_like(arr)
     out[:, :, 0] = np.clip(core_w * 255 + mid_w * 255 + rim_w * 255, 0, 255)
-    out[:, :, 1] = np.clip(core_w * 248 + mid_w * 200 + rim_w * 130, 0, 255)
-    out[:, :, 2] = np.clip(core_w * 210 + mid_w * 150 + rim_w * 205, 0, 255)
-    out[:, :, 3] = a
+    out[:, :, 1] = np.clip(core_w * 250 + mid_w * 210 + rim_w * 170, 0, 255)
+    out[:, :, 2] = np.clip(core_w * 160 + mid_w * 80 + rim_w * 40, 0, 255)
+    out[:, :, 3] = np.clip(a * 1.15, 0, 255)
     return Image.fromarray(out.astype(np.uint8), 'RGBA')
 
 
@@ -853,14 +871,15 @@ def glow_blast_sprite(r=54, seed=0):
         _paste_scaled(_recolor_glow(expl), 1.05, opacity=0.95)
     yy, xx = np.mgrid[0:s, 0:s]
     dist = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / float(max(r, 1))
-    halo = np.clip((1.35 - dist) / 1.35, 0, 1) ** 1.55
-    core = np.clip((0.42 - dist) / 0.42, 0, 1) ** 0.70
-    white = np.clip((0.18 - dist) / 0.18, 0, 1) ** 0.55
+    # Hot yellow core ~4% W (diameter) with a warm halo. r is the core scale.
+    halo = np.clip((1.55 - dist) / 1.55, 0, 1) ** 1.45
+    core = np.clip((0.62 - dist) / 0.62, 0, 1) ** 0.60
+    white = np.clip((0.28 - dist) / 0.28, 0, 1) ** 0.50
     add = np.zeros((s, s, 4), np.float32)
     add[:, :, 0] = np.clip(halo * 255 + core * 40 + white * 20, 0, 255)
-    add[:, :, 1] = np.clip(halo * 140 + core * 230 + white * 40, 0, 255)
-    add[:, :, 2] = np.clip(halo * 190 + core * 80 + white * 200, 0, 255)
-    add[:, :, 3] = np.clip(halo * 150 + core * 90 + white * 50, 0, 255)
+    add[:, :, 1] = np.clip(halo * 190 + core * 240 + white * 40, 0, 255)
+    add[:, :, 2] = np.clip(halo * 40 + core * 80 + white * 160, 0, 255)
+    add[:, :, 3] = np.clip(halo * 170 + core * 120 + white * 70, 0, 255)
     canvas = Image.alpha_composite(canvas, Image.fromarray(add.astype(np.uint8), 'RGBA'))
     canvas = canvas.filter(ImageFilter.GaussianBlur(0.8))
     _BLAST_CACHE[key] = canvas
@@ -2000,17 +2019,17 @@ def _hammer_sickle_sprite(d=200):
     halo = np.clip((1.85 - dist) / 1.85, 0, 1) ** 1.45
     core = np.clip((0.85 - dist) / 0.85, 0, 1) ** 0.85
     radial = np.zeros((oh, ow, 4), np.float32)
-    radial[:, :, 0] = np.clip(halo * 255 + core * 40, 0, 255)
-    radial[:, :, 1] = np.clip(halo * 220 + core * 50, 0, 255)
-    radial[:, :, 2] = np.clip(halo * 40 + core * 20, 0, 90)
-    radial[:, :, 3] = np.clip(halo * 150 + core * 90, 0, 220)
+    radial[:, :, 0] = np.clip(halo * 255 + core * 50, 0, 255)
+    radial[:, :, 1] = np.clip(halo * 245 + core * 60, 0, 255)
+    radial[:, :, 2] = np.clip(halo * 30 + core * 10, 0, 90)
+    radial[:, :, 3] = np.clip(halo * 190 + core * 120, 0, 240)
     def _yellow_glow(src, radius, alpha=1.0):
         g = src.filter(ImageFilter.GaussianBlur(radius=radius))
         arr = np.asarray(g).copy().astype(np.float32)
-        arr[:, :, 0] = np.clip(arr[:, :, 0] * 1.20 + 50, 0, 255)
-        arr[:, :, 1] = np.clip(arr[:, :, 1] * 1.15 + 40, 0, 255)
-        arr[:, :, 2] = np.clip(arr[:, :, 2] * 0.30, 0, 80)
-        arr[:, :, 3] = np.clip(arr[:, :, 3] * alpha * 1.45, 0, 255)
+        arr[:, :, 0] = np.clip(arr[:, :, 0] * 1.25 + 60, 0, 255)
+        arr[:, :, 1] = np.clip(arr[:, :, 1] * 1.22 + 50, 0, 255)
+        arr[:, :, 2] = np.clip(arr[:, :, 2] * 0.22, 0, 60)
+        arr[:, :, 3] = np.clip(arr[:, :, 3] * alpha * 1.65, 0, 255)
         return Image.fromarray(arr.astype(np.uint8), 'RGBA')
     bloom = _yellow_glow(padded, max(28, d // 5), alpha=0.95)
     tight = _yellow_glow(padded, max(10, d // 12), alpha=1.0)

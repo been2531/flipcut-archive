@@ -66,7 +66,7 @@ def main():
             ('timeline', 6.8): dict(lon=66.3, lat=35.0, hd=20.0),
             ('boundary', 4.0): dict(lon=127.5, lat=45.0, hd=32.0),
             ('boundary', 6.8): dict(lon=127.5, lat=45.0, hd=32.0),
-            ('story', 4.0): dict(lon=129.8615, lat=32.7734, hd=0.0115),
+            ('story', 4.0): dict(lon=129.86245, lat=32.77295, hd=0.0175),
             ('story', 6.8): dict(lon=127.5, lat=45.0, hd=32.0),
         }
         pairs = VS_PAIRS[mod]

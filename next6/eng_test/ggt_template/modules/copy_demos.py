@@ -348,7 +348,7 @@ def plan_timeline():
         (70.46, 37.13, 'Faizabad', 0.18, (8, 16)),
     )
     for lon, lat, name, dt, dxy in cities:
-        extras.ExplosionGlow(lon, lat, a=5.55 + dt, b=TOTAL, r=54, look='glow', host=el)
+        extras.ExplosionGlow(lon, lat, a=5.55 + dt, b=TOTAL, r=58, look='glow', host=el)
         extras.KineticTrail(name, a=5.55 + dt, b=TOTAL, lon=lon, lat=lat, dxy=dxy,
                             fs=20, col=(255, 245, 235), font_path=MONTSERRAT_BOLD,
                             stroke=2, weight=600, host=el)
@@ -363,7 +363,7 @@ def plan_timeline():
     extras.KineticTrail('and', a=0.8, b=5.4, anchor=(540, 1286),
                         fs=96, col=WHITE, font_path=MONTSERRAT_BOLD, stroke=7,
                         weight=900, shadow=dict(dx=4, dy=6, blur=4, alpha=220), host=el)
-    extras.KineticTrail('Washington', a=5.5, b=TOTAL, anchor=(540, 1550),
+    extras.KineticTrail('Washington', a=5.5, b=TOTAL, anchor=(540, 1475),
                         fs=88, col=(255, 255, 255), font_path=MONTSERRAT_BOLD,
                         stroke=10, weight=900,
                         shadow=dict(dx=5, dy=7, blur=5, alpha=220), host=el)
@@ -504,8 +504,9 @@ def plan_camera():
 def plan_story():
     """ref4 composed story: Nagasaki street rings at t4, then the boundary
     module's Manchuria beat at t8 (not the old compile-story chrome)."""
-    # Same Urakami camera as module A's locked camera t9.2.
-    nag = (129.8615, 32.7734, 0.0115)
+    # Similarity fit of the GSI plate to f_0055 (stadium + oval track).
+    # Measured rotation is ~0° (previous +9° was the wrong direction).
+    nag = (129.86245, 32.77295, 0.0175)
     c_b = (127.5, 45.0, 32.0)
     keys, holds = plan_glides([
         (1.0, nag[0], nag[1], nag[2]),
@@ -516,9 +517,14 @@ def plan_story():
     holds.add(4.85)
     el = []
     # t4: GSI seamlessphoto plate, graded in street_stack to the dive ref.
-    extras.TargetRings(NAG_LON, NAG_LAT, a=1.35, b=5.15, n=3, outer_px=360, stroke=8, host=el)
-    tlmod.Timeline([{'t': 1.70, 'year': '1945-08-09', 'lon': NAG_LON, 'lat': NAG_LAT,
-                     'outer_px': 360}], a=1.70, b=5.15, host=el)
+    # Ring centre unprojected from the ref ring at (492, 961) through the new cam
+    # so the rings sit on the oval track as in f_0055.
+    RING_LL = (129.86193, 32.77294)
+    extras.TargetRings(RING_LL[0], RING_LL[1], a=1.35, b=5.15, n=3, outer_px=520,
+                       stroke=34, col=extras.RING_ORANGE, style='gapped',
+                       dashes=6, gap_frac=0.20, host=el)
+    tlmod.Timeline([{'t': 1.70, 'year': '1945-08-09', 'lon': RING_LL[0], 'lat': RING_LL[1],
+                     'outer_px': 520, 'dx': -102}], a=1.70, b=5.15, host=el)
     extras.KineticTrail('9th,', a=2.10, b=5.15, anchor=(W / 2, 1280), fs=72,
                         col=WHITE, font_path=MONTSERRAT_BOLD, stroke=0, weight=900,
                         shadow=dict(dx=4, dy=6, blur=4, alpha=210), host=el)

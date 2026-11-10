@@ -247,11 +247,14 @@ def draw(fr, view, e, t):
         if key.get('lon') is not None and key.get('lat') is not None:
             gx, gy = view(key['lon'], key['lat'])
             outer = float(key.get('outer_px') or 450)
-            x = gx
-            y = gy - outer / 2.0 - spr.height / 2.0 - 16
+            x = gx + float(key.get('dx') or 0)
+            y = gy - outer / 2.0 - spr.height / 2.0 - 16 + float(key.get('dy') or 0)
         else:
             x, y = _pos(key, spr)
-        x, y = _clamp(spr, x, y)
+        # Authored dx (street date) must be allowed past SAFE_X; the wide
+        # gold sprite was being recentred by _clamp and looked too centered.
+        if key.get('dx') is None:
+            x, y = _clamp(spr, x, y)
         paste(fr, spr, x, y, al, 0.86 + 0.14 * grow)
     elif roll > 0.02:
         a = _pill(prev_year, prev_sub)
