@@ -39,6 +39,42 @@ def _title(fr, text, y=1860):
     paste(fr, lab, W/2, y, 0.9, 1.0)
 
 
+LAYER_Z = {'grade': 0, 'under': 1, 'over': 2, 'clouds': 3, 'fx': 3, 'top': 4, 'caption': 5}
+
+
+def _draw_stack(fr, cam, elements, t):
+    """Grade → under → over → clouds → captions (labels.flush last)."""
+    ordered = sorted(elements or [], key=lambda e: LAYER_Z.get(e.get('layer'), 2))
+    labmod.reset()
+    for e in ordered:
+        fn = HANDLERS.get(e.get('kind'))
+        if fn:
+            fn(fr, cam, e, t)
+    labmod.flush(fr)
+
+
+def render_still(keys, holds, elements, t, merc=None, cam=None):
+    """Single-frame draw (used by copy overlays — no ffmpeg).
+
+    Pass an explicit Cam (or (lon,lat,hd[,rot])) to skip HOLD_DRIFT so a
+    registered pose lands exactly on the ref geography.
+    """
+    from modules.core import collect_reacts
+    if merc is None:
+        merc = build_mercator()
+    reacts = collect_reacts(elements)
+    if cam is None:
+        lon, lat, hd, rot = pose_at(t, keys, holds, reacts)
+        cam = Cam(lon, lat, hd, rot)
+    elif not isinstance(cam, Cam):
+        cam = Cam(*cam)
+    rgb = crop_basemap(merc, cam)
+    fr = rgb.convert('RGBA')
+    _draw_stack(fr, cam, elements, t)
+    return fr.convert('RGB'), cam
+
+
+
 def render_clip(name, keys, holds, elements, total=TOTAL, fps=FPS, title=''):
     OUT.mkdir(exist_ok=True)
     merc = build_mercator()
@@ -61,16 +97,11 @@ def render_clip(name, keys, holds, elements, total=TOTAL, fps=FPS, title=''):
         cam = Cam(lon, lat, hd, rot)
         rgb = crop_basemap(merc, cam)
         fr = rgb.convert('RGBA')
-        labmod.reset()
-        for e in elements:
-            fn = HANDLERS.get(e.get('kind'))
-            if fn:
-                fn(fr, cam, e, t)
-        labmod.flush(fr)
+        _draw_stack(fr, cam, elements, t)
         for w in want:
             if abs(t-w) < 0.5/fps and w not in shots:
                 shots[w] = fr.convert('RGB')
-        if title:
+        if title and os.environ.get("GGT_STYLE") != "copy":
             _title(fr, title)
         proc.stdin.write(np.asarray(fr.convert('RGB')).tobytes())
     proc.stdin.close()
@@ -88,6 +119,11 @@ def render_clip(name, keys, holds, elements, total=TOTAL, fps=FPS, title=''):
 
 def demo_network():
     """Straight corridor + red pins + X marks (GGT 6yqQ2N7Yy1Q grammar)."""
+    from modules.style import is_copy
+    if is_copy():
+        from modules.copy_demos import plan_network
+        keys, holds, el = plan_network()
+        return render_clip(_clip_name('sample_network'), keys, holds, el, title='')
     from modules import network as netmod
     keys, holds = plan_glides([
         (1.0, -25.0, 24.0, 205),
@@ -99,19 +135,32 @@ def demo_network():
 
 
 def demo_flow():
+    from modules.style import is_copy
+    if is_copy():
+        from modules.copy_demos import plan_flow
+        keys, holds, el = plan_flow()
+        return render_clip(_clip_name('sample_flow'), keys, holds, el, title='')
     keys, holds = plan_glides([
-        (1.0, 40.0, 8.0, 128),
-        (4.6, 40.0, 8.0, 128),
-        (7.4, 22.0, -12.0, 145),
+        (1.0, 27.0, -11.0, 138),
+        (9.6, 27.0, -11.0, 138),
     ], TOTAL)
     el = []
     # 2024 EIA volumes: Suez 4.8 vs Cape 9.3, Hormuz 20.7
+    # Frame the African choice fork (Suez vs Cape) — drop Europe tails so
+    # every live segment stays inside the safe frame with air around it.
     flow_from_data(0.2, TOTAL, year=2024, highlight='hormuz',
-                   route_ids=['gulf_to_suez','gulf_to_cape'], host=el)
+                   route_ids=['gulf_to_suez','gulf_to_cape'],
+                   route_stops={'gulf_to_suez': 'alexandria', 'gulf_to_cape': 'cape_town'},
+                   host=el)
     return render_clip(_clip_name('sample_flow'), keys, holds, el, title='FLOW  ·  EIA 2024 million b/d')
 
 
 def demo_heatmap():
+    from modules.style import is_copy
+    if is_copy():
+        from modules.copy_demos import plan_heatmap
+        keys, holds, el = plan_heatmap()
+        return render_clip(_clip_name('sample_heatmap'), keys, holds, el, title='')
     from modules import extras, timeline as tlmod
     keys, holds = plan_glides([
         (1.0, 31.0, 26.8, 16),
@@ -127,6 +176,11 @@ def demo_heatmap():
 
 
 def demo_timeline():
+    from modules.style import is_copy
+    if is_copy():
+        from modules.copy_demos import plan_timeline
+        keys, holds, el = plan_timeline()
+        return render_clip(_clip_name('sample_timeline'), keys, holds, el, title='')
     # Story-compiled Suez vs Cape, with a year pill driving 2023→2024
     plan = compile_story('story_suez_cape.json')
     keys, holds = plan['cam_keys'], set(plan['holds'])
@@ -143,6 +197,11 @@ def demo_timeline():
 
 
 def demo_boundary():
+    from modules.style import is_copy
+    if is_copy():
+        from modules.copy_demos import plan_boundary
+        keys, holds, el = plan_boundary()
+        return render_clip(_clip_name('sample_boundary'), keys, holds, el, title='')
     keys, holds = plan_glides([
         (1.0, 31.4, 28.2, 24),
         (6.4, 31.8, 29.4, 16),
@@ -165,6 +224,10 @@ def demo_label():
     """Sequenced like ref4: rings+gold date+one white word, THEN two large medallions."""
     from modules import extras, timeline as tlmod, boundary
     from modules.style import is_copy
+    if is_copy():
+        from modules.copy_demos import plan_label
+        keys, holds, el = plan_label()
+        return render_clip(_clip_name('sample_label'), keys, holds, el, title='')
     keys, holds = plan_glides([
         (1.2, 31.25, 30.05, 11),
         (5.0, 31.25, 30.05, 11),
@@ -189,6 +252,11 @@ def demo_label():
 
 
 def demo_camera():
+    from modules.style import is_copy
+    if is_copy():
+        from modules.copy_demos import plan_camera
+        keys, holds, el = plan_camera()
+        return render_clip(_clip_name('sample_camera'), keys, holds, el, title='')
     keys, holds = plan_glides([
         {'t': 1.0, 'lon': 31.2, 'lat': 26.8, 'hd': 28},
         {'t': 6.8, 'lon': 31.25, 'lat': 30.05, 'hd': 9, 'dive_through': True},
@@ -196,8 +264,10 @@ def demo_camera():
     el = []
     from modules import extras, boundary
     rings = boundary.country_rings('Egypt')
-    boundary.MuteOutside(rings, 0.35, TOTAL, host=el)
-    boundary.FactionTint(rings, 0.55, TOTAL, faction='japan', alpha=0.74, host=el,
+    # Fade mute + faction fill out as the dive lands so t=9.2 reads as
+    # bare satellite + rings (ref4 t=8.5), not a still-tinted country.
+    boundary.MuteOutside(rings, 0.35, 6.50, host=el)
+    boundary.FactionTint(rings, 0.55, 6.50, faction='japan', alpha=0.74, host=el,
                          border_pins=False)
     extras.TargetRings(31.25, 30.05, a=7.05, b=TOTAL, n=3, outer_px=450, stroke=8, host=el)
     from modules import timeline as tlmod
@@ -256,6 +326,7 @@ VS_PAIRS = {
     'boundary': [(4.0, 'f_0169.jpg'), (6.8, 'f_0169.jpg')],
     'label':    [(4.0, 'f_0055.jpg'), (6.8, 'f_0121.jpg')],
     'camera':   [(4.0, 'ref4_dive_t1.0.jpg'), (9.2, 'ref4_dive_t8.50.jpg')],
+    'story':    [(4.0, 'f_0055.jpg'), (6.8, 'f_0169.jpg')],
 }
 
 REF_FULL = {

@@ -12,6 +12,7 @@ from .core import (W, H, WHITE, INK, RED, GOLD, AMBER, env, ease, ease_out, past
                    text_sprite, font, soft_disc, live_float, spring, ROOT)
 
 KIND_RINGS = 'factory_rings'
+KIND_PROP = 'factory_prop'
 KIND_STAMP = 'factory_stamp'
 KIND_COUNT = 'factory_count'
 KIND_MEDAL = 'factory_medallion'
@@ -26,6 +27,11 @@ KIND_SHAPEDROP = 'factory_shapedrop'
 KIND_INSET = 'factory_inset'
 KIND_STATPILLS = 'factory_statpills'
 KIND_MERIDIAN = 'factory_meridian'
+KIND_GRADE = 'factory_grade'
+KIND_CLOUDS = 'factory_clouds'
+KIND_PARCHMENT = 'factory_parchment'
+KIND_BASEMAP = 'factory_basemap'
+KIND_PATH = 'factory_path'
 
 MONTHS = ['January','February','March','April','May','June',
           'July','August','September','October','November','December']
@@ -59,12 +65,25 @@ def _emit(e, host):
 # sampled from ref4 t=9s rings / date: mean gold #CAA736 = (202, 167, 54)
 RING_GOLD = (202, 167, 54)
 
+RING_ORANGE = (210, 168, 48)  # measured ref4 f_0055 / dive t8.50 ring RGB ~ (202, 160, 50)
+# Inner-arc median on f_0055 is ~(227, 177, 34); authored hotter so blur/composite lands there.
+RING_ORANGE_INNER = (242, 176, 22)
+
+
 def TargetRings(lon, lat, a, b, n=3, outer_px=450, stroke=8, col=None,
-                spin_deg_s=20, expand=(20, 160), host=None, txt='rings'):
+                spin_deg_s=20, expand=(20, 160), host=None, txt='rings',
+                style='solid', dashes=8, gap_frac=0.30, col_inner=None,
+                strokes=None, gap_fracs=None, core_px=None):
     e = dict(kind=KIND_RINGS, lon=float(lon), lat=float(lat), a=a, b=b,
              n=int(n), outer_px=int(outer_px), stroke=int(stroke),
              col=tuple(col or RING_GOLD), spin=float(spin_deg_s),
-             expand=tuple(expand), txt=txt, layer='over')
+             expand=tuple(expand), txt=txt, layer='over',
+             style=str(style or 'solid'), dashes=int(dashes),
+             gap_frac=float(gap_frac),
+             col_inner=tuple(col_inner) if col_inner is not None else None,
+             strokes=tuple(int(s) for s in strokes) if strokes else None,
+             gap_fracs=tuple(float(g) for g in gap_fracs) if gap_fracs else None,
+             core_px=float(core_px) if core_px is not None else None)
     return _emit(e, host)
 
 
@@ -79,7 +98,7 @@ def draw_rings(fr, view, e, t):
     outer = float(e.get('outer_px') or 360)
     # measured outer width ~360–420 px on the 1080 frame (f_0055)
     outer = max(240.0, min(480.0, outer))
-    stroke = max(6, min(10, int(e.get('stroke') or 8)))
+    stroke = max(6, min(80, int(e.get('stroke') or 8)))
     col = e.get('col') or RING_GOLD
     exp0, exp1 = e.get('expand') or (20, 160)
     grow = ease(min(1.0, max(0.0, (t - e['a']) / 0.55)))
@@ -92,20 +111,43 @@ def draw_rings(fr, view, e, t):
         frac = (i + 1) / n
         r = (exp0 + (outer / 2 - exp0) * grow) * frac
         r = max(8.0, r)
-        rgba = (int(col[0]), int(col[1]), int(col[2]), int((200 - 30 * i) * al))
-        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=rgba, width=stroke)
-        # reticle ticks on the outer ring
-        if i == n - 1:
-            for k in range(4):
-                ang = math.radians(spin + k * 90)
-                x0 = cx + (r - 14) * math.cos(ang)
-                y0 = cy + (r - 14) * math.sin(ang)
-                x1 = cx + (r + 10) * math.cos(ang)
-                y1 = cy + (r + 10) * math.sin(ang)
-                d.line([(x0, y0), (x1, y1)], fill=rgba, width=stroke)
-    # inner glow disc
-    glow = soft_disc(18 * grow, (255, 200, 80), col, ring_w=3)
+        use = col
+        ci = e.get('col_inner')
+        if ci and i < n - 1:
+            use = ci
+        rgba = (int(use[0]), int(use[1]), int(use[2]), int((220 - 28 * i) * al))
+        style = e.get('style') or 'solid'
+        strokes = e.get('strokes') or ()
+        ring_stroke = int(strokes[i]) if i < len(strokes) else stroke
+        ring_stroke = max(6, min(80, ring_stroke))
+        if style == 'gapped':
+            dashes = max(5, int(e.get('dashes') or 8))
+            gaps = e.get('gap_fracs') or ()
+            gap = float(gaps[i] if i < len(gaps) else (e.get('gap_frac') or 0.30))
+            sweep = 360.0 / dashes
+            arc = sweep * (1.0 - gap)
+            phase = spin + i * 12.0
+            bbox = [cx - r, cy - r, cx + r, cy + r]
+            for k in range(dashes):
+                a0 = phase + k * sweep
+                d.arc(bbox, start=a0, end=a0 + arc, fill=rgba, width=ring_stroke)
+        else:
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=rgba, width=ring_stroke)
+            # reticle ticks on the outer ring (solid style only)
+            if i == n - 1:
+                for k in range(4):
+                    ang = math.radians(spin + k * 90)
+                    x0 = cx + (r - 14) * math.cos(ang)
+                    y0 = cy + (r - 14) * math.sin(ang)
+                    x1 = cx + (r + 10) * math.cos(ang)
+                    y1 = cy + (r + 10) * math.sin(ang)
+                    d.line([(x0, y0), (x1, y1)], fill=rgba, width=stroke)
+    # inner glow disc (core_px override for the solid centre of the street rings)
+    core = float(e.get('core_px') if e.get('core_px') is not None else 18)
+    glow = soft_disc(core * grow, (255, 200, 80), col, ring_w=3)
     paste(fr, glow, cx, cy, al * 0.85, 1.0)
+    if stroke >= 12 or any(int(s) >= 12 for s in (e.get('strokes') or ())):
+        ov = ov.filter(ImageFilter.GaussianBlur(radius=1.8))
     fr.alpha_composite(ov)
 
 
@@ -139,10 +181,12 @@ def draw_stamp(fr, view, e, t):
     paste(fr, im, x, y, al, sc)
 
 
-def CountGrid(a, b, n=24, cell=48, gap=10, col=None, origin=None, host=None, txt='count'):
+def CountGrid(a, b, n=24, cell=48, gap=10, col=None, origin=None, host=None, txt='count',
+              icon=None, rows=None, cols=None, aspect=1.0, overlap=0):
     e = dict(kind=KIND_COUNT, a=a, b=b, n=int(n), cell=int(cell), gap=int(gap),
              col=tuple(col or GOLD), origin=origin or (W * 0.22, H * 0.38),
-             txt=txt, layer='over')
+             txt=txt, layer='over', icon=icon, rows=rows, cols=cols,
+             aspect=float(aspect or 1.0), overlap=int(overlap or 0))
     return _emit(e, host)
 
 
@@ -165,13 +209,30 @@ def draw_count(fr, view, e, t):
     if t < e['a']:
         return
     n = max(12, int(e.get('n') or 24))
-    cell = max(40, min(56, int(e.get('cell') or 48)))
-    gap = int(e.get('gap') or 10)
-    cols = int(math.ceil(math.sqrt(n * 0.75)))
-    rows = int(math.ceil(n / cols))
+    cell = max(28, min(80, int(e.get('cell') or 48)))
+    gap = int(e['gap']) if e.get('gap') is not None else 10
+    if e.get('cols') and e.get('rows'):
+        cols, rows = int(e['cols']), int(e['rows'])
+        n = cols * rows
+    else:
+        cols = int(math.ceil(math.sqrt(n * 0.75)))
+        rows = int(math.ceil(n / cols))
     ox, oy = e.get('origin') or (W * 0.22, H * 0.38)
     stagger = 0.10
-    spr = _person(cell, e.get('col') or GOLD)
+    icon = e.get('icon')
+    spr = None
+    if icon:
+        ip = Path(icon)
+        if not ip.is_file():
+            ip = Path(ROOT) / icon
+        if ip.is_file():
+            raw = Image.open(ip).convert('RGBA')
+            # Width fills the cell (packed, no dash-thin gap). Height follows
+            # aspect so figures stay standing rather than square-squashed.
+            fh = max(cell, int(round(cell * float(e.get('aspect') or 1.0))))
+            spr = raw.resize((cell, fh), Image.LANCZOS)
+    if spr is None:
+        spr = _person(cell, e.get('col') or GOLD)
     for i in range(n):
         t0 = e['a'] + (i // cols) * stagger
         if t < t0:
@@ -180,10 +241,13 @@ def draw_count(fr, view, e, t):
         sc = spring(u)
         al = min(1.0, u * 1.8)
         c, r = i % cols, i // cols
+        step_y = (spr.size[1] if spr is not None else cell) + gap - int(e.get('overlap') or 0)
+        step_y = max(8, step_y)
         x = ox + c * (cell + gap)
-        y = oy + r * (cell + gap)
-        if y + cell > 1500 or (x + cell > 990 and y > 880):
-            continue
+        y = oy + r * step_y
+        if not (e.get('cols') and e.get('rows')):
+            if y + cell > 1500 or (x + cell > 990 and y > 880):
+                continue
         paste(fr, spr, x, y, al, sc)
 
 
@@ -350,10 +414,23 @@ def draw_medallion(fr, view, e, t):
     paste(fr, im, x, y, al, sc)
 
 
-def KineticTrail(text, a, b, anchor=None, fs=40, col=None, host=None):
+def KineticTrail(text, a, b, anchor=None, fs=40, col=None, host=None,
+                 font_path=None, stroke=6, weight=None, fit_box=None,
+                 shadow=None, lon=None, lat=None, dy=40, dxy=(0, 0), opacity=1.0):
     e = dict(kind=KIND_KINETIC, text=str(text), a=a, b=b,
              anchor=anchor or (W / 2, H * 0.58), fs=int(fs),
-             col=tuple(col or GOLD), txt=text, layer='top', chrome=True)
+             col=tuple(col or GOLD), txt=text, layer='top', chrome=True,
+             font_path=font_path, stroke=int(stroke), weight=weight,
+             shadow=shadow, opacity=float(opacity))
+    if lon is not None and lat is not None:
+        e['lon'] = float(lon)
+        e['lat'] = float(lat)
+        if dxy and tuple(dxy) != (0, 0):
+            e['dxy'] = (float(dxy[0]), float(dxy[1]))
+        else:
+            e['dxy'] = (0.0, float(dy))
+    if fit_box:
+        e['fit_box'] = dict(fit_box)
     return _emit(e, host)
 
 
@@ -370,11 +447,48 @@ def draw_kinetic(fr, view, e, t):
     shown = text[:n]
     if not shown:
         return
-    fs = max(36, int(e.get('fs') or 40))
-    spr = text_sprite(shown, size=fs, col=e.get('col') or GOLD, stroke=6)
+    fs = max(14, int(e.get('fs') or 40))
+    _st = e.get('stroke')
+    stroke = 6 if _st is None else int(_st)
+    spr = text_sprite(shown, size=fs, col=e.get('col') or GOLD, stroke=stroke,
+                      font_path=e.get('font_path'), weight=e.get('weight'),
+                      shadow=e.get('shadow'))
+    op = float(e.get('opacity') or 1.0)
+    if op < 0.999:
+        spr = spr.copy()
+        spr.putalpha(spr.getchannel('A').point(lambda v, o=op: int(v * o)))
     ax, ay = e.get('anchor') or (W / 2, H * 0.58)
-    # keep above caption band (CAPGAP: bottom < 1500-77... caption ~1400)
-    ay = min(ay, 1288)
+    if e.get('lon') is not None and e.get('lat') is not None:
+        px, py = view(e['lon'], e['lat'])
+        dx, dy = e.get('dxy') or (0, 0)
+        ax, ay = px + dx, py + dy
+    # ours-mode CAPGAP: keep above the lower UI band. Copy must sit on the ref y.
+    from .style import is_copy
+    if not is_copy():
+        ay = min(ay, 1288)
+    fit = e.get('fit_box')
+    if fit and is_copy():
+        arr = np.asarray(spr)
+        lum = arr[:, :, 0] * 0.299 + arr[:, :, 1] * 0.587 + arr[:, :, 2] * 0.114
+        ys, xs = np.where((arr[:, :, 3] > 16) & (lum > 180))
+        if len(xs) >= 4:
+            spr = spr.crop((int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1))
+        tw = max(8, int(fit.get('w') or spr.size[0]))
+        th = max(8, int(fit.get('h') or spr.size[1]))
+        # Resize the bright fill to the measured ref cap-height (and width).
+        # Drawing taller than the detector box made copy IoU overshoot; matching
+        # cap-height directly keeps glyph proportions and the detected box.
+        # Size to the measured box but keep AA so the glyph stays thin and
+        # grey-white rather than a bold sticker. Ref ink is ~215–230, not 255.
+        spr = spr.resize((tw, th), Image.Resampling.BICUBIC)
+        # Keep measured grey-white RGB but raise ink alpha so descenders and
+        # AA edges still clear the lum>205 detector after compositing on clouds.
+        arr = np.asarray(spr).copy()
+        a = arr[:, :, 3]
+        arr[:, :, 3] = np.where(a > 24, np.full_like(a, 255), a)
+        spr = Image.fromarray(arr, 'RGBA')
+        ax = float(fit.get('cx') or ax)
+        ay = float(fit.get('cy') or ay)
     paste(fr, spr, ax, ay, 1.0, 1.0)
 
 
@@ -403,26 +517,62 @@ def draw_caliper(fr, view, e, t):
     d.line([(x1 - px, y1 - py), (x1 + px, y1 + py)], fill=col, width=5)
     fr.alpha_composite(ov)
     mx, my = (x0 + x1) / 2, (y0 + y1) / 2
-    # number sits well off the measuring line (rotation = 0) and away from any avoid-point
-    clear = 72
-    nx, ny = px / 14.0, py / 14.0  # unit perpendicular (px,py length is 14)
-    c1 = (mx + nx * clear, my + ny * clear)
-    c2 = (mx - nx * clear, my - ny * clear)
+    # label-collision solver: try both sides, several offsets and along-shifts
+    # so a wide "39 km" sprite cannot sit under the Hormuz node (half-width ~80 px)
+    nx, ny = px / 14.0, py / 14.0  # unit perpendicular
+    tx, ty = -ny, nx                 # unit tangent along the measuring line
+    fs = max(42, int(e.get('fs') or 48))
+    spr = text_sprite(str(e.get('text') or ''), size=fs, col=e.get('col') or WHITE, stroke=7)
+    from .core import SAFE_X0, SAFE_Y0, SAFE_X1, SAFE_Y1
+    from . import labels
+    avoids = [list(b) for b in (e.get('avoid_boxes') or [])]
     avoid = e.get('avoid')
     if avoid:
         ax, ay = avoid
-        d1 = (c1[0] - ax) ** 2 + (c1[1] - ay) ** 2
-        d2 = (c2[0] - ax) ** 2 + (c2[1] - ay) ** 2
-        mx, my = c1 if d1 >= d2 else c2
-    else:
-        mx, my = c1
-    fs = max(42, int(e.get('fs') or 48))
-    spr = text_sprite(str(e.get('text') or ''), size=fs, col=e.get('col') or WHITE, stroke=7)
-    # clamp into safe area
-    from .core import SAFE_X0, SAFE_Y0, SAFE_X1, SAFE_Y1
-    mx = min(max(mx, SAFE_X0 + spr.width / 2), SAFE_X1 - spr.width / 2)
-    my = min(max(my, SAFE_Y0 + spr.height / 2), SAFE_Y1 - spr.height / 2)
-    paste(fr, spr, mx, my, al, 1.0)
+        avoids.append([ax - 40, ay - 40, ax + 40, ay + 40])
+    min_off = int(spr.width / 2 + 48)
+    offsets = sorted(set([min_off, min_off + 28, min_off + 56, min_off + 88,
+                          min_off + 128, 110, 140, 180, 220]))
+    shifts = [0, 40, -40, 80, -80, 120, -120]
+
+    def _fits(box):
+        if box[0] < SAFE_X0 or box[1] < SAFE_Y0 or box[2] > SAFE_X1 or box[3] > SAFE_Y1:
+            return False
+        for ob in avoids:
+            if not (box[2] <= ob[0] or ob[2] <= box[0] or box[3] <= ob[1] or ob[3] <= box[1]):
+                return False
+        return True
+
+    best = None
+    best_key = None
+    for side in (1, -1):
+        for off in offsets:
+            for sh in shifts:
+                cx = mx + nx * off * side + tx * sh
+                cy = my + ny * off * side + ty * sh
+                box = [cx - spr.width / 2, cy - spr.height / 2,
+                       cx + spr.width / 2, cy + spr.height / 2]
+                if not _fits(box):
+                    continue
+                far = 0.0
+                if avoid:
+                    far = (cx - avoid[0]) ** 2 + (cy - avoid[1]) ** 2
+                key = (off, abs(sh), -far)
+                if best_key is None or key < best_key:
+                    best_key = key
+                    best = (cx, cy, box)
+    if best is None:
+        cx = min(max(mx, SAFE_X0 + spr.width / 2), SAFE_X1 - spr.width / 2)
+        cy = min(max(my - min_off, SAFE_Y0 + spr.height / 2), SAFE_Y1 - spr.height / 2)
+        box = [cx - spr.width / 2, cy - spr.height / 2,
+               cx + spr.width / 2, cy + spr.height / 2]
+        best = (cx, cy, box)
+    mx, my, box = best
+    labels.propose(str(e.get('text') or ''), mx, my, col=e.get('col') or WHITE,
+                   size=fs, stroke=7, kind='caliper', priority=96,
+                   ax=mx, ay=my, figure=True)
+    e['_caliper_box'] = box
+    e['_caliper_text'] = str(e.get('text') or '')
 
 
 def CurvedArrow(a_ll, b_ll, a, b, bulge=0.22, stroke=22, col=None, host=None, txt='arrow'):
@@ -485,11 +635,41 @@ def draw_arrow(fr, view, e, t):
 
 
 
-def ExplosionGlow(lon, lat, a, b, r=160, host=None, txt='explosion'):
-    """Photographic blast: layered bloom + smoke + ember flicker (ref4 mute_4.0)."""
+def ExplosionGlow(lon, lat, a, b, r=160, host=None, txt='explosion', look='photo'):
+    """Photographic blast (ref4) or a crisp yellow-white core + orange halo (ref3)."""
     e = dict(kind=KIND_EXPLOSION, lon=float(lon), lat=float(lat), a=a, b=b,
-             r=int(r), txt=txt, layer='over')
+             r=int(r), txt=txt, layer='over', look=str(look or 'photo'))
     return _emit(e, host)
+
+
+def CutoutProp(name, a, b, x=None, y=None, w=480, rot=0, host=None, txt='prop'):
+    """Paste a licensed transparent cut-out (e.g. the US Navy PD carrier)."""
+    e = dict(kind=KIND_PROP, name=str(name), a=a, b=b,
+             x=float(x if x is not None else W * 0.72),
+             y=float(y if y is not None else H * 0.58),
+             w=int(w), rot=float(rot or 0), txt=txt, layer='over')
+    return _emit(e, host)
+
+
+def draw_prop(fr, view, e, t):
+    if t < e['a'] or t > e['b']:
+        return
+    u = min(1.0, max(0.0, (t - e['a']) / 0.40))
+    al = min(1.0, u * 2.0)
+    name = e.get('name') or ''
+    path = Path(name)
+    if not path.is_file():
+        path = Path(ROOT) / 'assets' / 'icons' / 'props' / name
+    if not path.is_file():
+        return
+    im = Image.open(path).convert('RGBA')
+    rot = float(e.get('rot') or 0)
+    if abs(rot) > 0.05:
+        im = im.rotate(rot, expand=True, resample=Image.BICUBIC)
+    tw = max(40, int(e.get('w') or 480))
+    th = max(20, int(round(tw * im.size[1] / max(im.size[0], 1))))
+    im = im.resize((tw, th), Image.LANCZOS)
+    paste(fr, im, float(e.get('x') or W * 0.72), float(e.get('y') or H * 0.58), al, 1.0)
 
 
 _NOISE_CACHE = {}
@@ -632,6 +812,152 @@ def photo_blast_sprite(r=160, phase=0.0, seed=0):
 
 
 
+def _paste_additive(fr, spr, x, y, al=1.0):
+    """Screen-blend a glow sprite so yellow-white cores stay additive."""
+    if al <= 0 or spr is None:
+        return
+    s = spr
+    if al < 0.999:
+        s = s.copy()
+        s.putalpha(s.getchannel('A').point(lambda v: int(v * al)))
+    px, py = int(x - s.width / 2), int(y - s.height / 2)
+    if px >= W or py >= H or px + s.width <= 0 or py + s.height <= 0:
+        return
+    # crop to frame
+    sx0 = 0 if px >= 0 else -px
+    sy0 = 0 if py >= 0 else -py
+    dx0 = max(0, px)
+    dy0 = max(0, py)
+    sx1 = min(s.width, W - dx0 + sx0)
+    sy1 = min(s.height, H - dy0 + sy0)
+    if sx1 - sx0 < 2 or sy1 - sy0 < 2:
+        return
+    piece = np.asarray(s.crop((sx0, sy0, sx1, sy1))).astype(np.float32)
+    box = (dx0, dy0, dx0 + (sx1 - sx0), dy0 + (sy1 - sy0))
+    dst_im = fr.crop(box)
+    dst = np.asarray(dst_im.convert('RGBA')).astype(np.float32)
+    a = piece[:, :, 3:4] / 255.0
+    # screen blend on rgb, then re-apply
+    screen = 255.0 - (255.0 - dst[:, :, :3]) * (255.0 - piece[:, :, :3]) / 255.0
+    out = dst[:, :, :3] * (1.0 - a) + screen * a
+    dst[:, :, :3] = np.clip(out, 0, 255)
+    fr.paste(Image.fromarray(dst.astype(np.uint8), 'RGBA'), (dx0, dy0))
+
+
+def hot_blast_sprite(r=70, seed=0):
+    """Crisp additive yellow-white core + orange halo (ref3 year t8)."""
+    r = max(16, min(220, int(r)))
+    key = ('hot', r, int(seed))
+    hit = _BLAST_CACHE.get(key)
+    if hit is not None:
+        return hit
+    ext = 2.8
+    s = int(r * 2 * ext) | 1
+    cx = cy = s // 2
+    yy, xx = np.mgrid[0:s, 0:s]
+    dist = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / float(max(r, 1))
+    # Soft glow around a crisp yellow-white core (ref3 t8, ~5% W).
+    halo = np.clip((1.85 - dist) / 1.85, 0, 1) ** 1.35
+    core = np.clip((0.78 - dist) / 0.78, 0, 1) ** 0.70
+    white = np.clip((0.36 - dist) / 0.36, 0, 1) ** 0.55
+    add = np.zeros((s, s, 4), np.float32)
+    add[:, :, 0] = np.clip(halo * 255 + core * 60 + white * 30, 0, 255)
+    add[:, :, 1] = np.clip(halo * 120 + core * 220 + white * 50, 0, 255)
+    add[:, :, 2] = np.clip(halo * 18 + core * 50 + white * 210, 0, 255)
+    add[:, :, 3] = np.clip(halo * 180 + core * 110 + white * 60, 0, 255)
+    # additive core is applied at paste-time by drawing on black then
+    # compositing; keep a premultiplied-looking alpha so the core stays
+    # yellow-white, not muddy.
+    spr = Image.fromarray(add.astype(np.uint8), 'RGBA')
+    # radial starburst rays (ref3 t8)
+    rng = np.random.RandomState(int(seed) + 7)
+    d = ImageDraw.Draw(spr)
+    for i in range(16):
+        ang = (i / 16.0) * 2 * math.pi + rng.rand() * 0.14
+        length = r * (1.15 + 0.70 * rng.rand())
+        half = max(2.0, r * 0.06)
+        x1 = cx + math.cos(ang) * r * 0.18
+        y1 = cy + math.sin(ang) * r * 0.18
+        x2 = cx + math.cos(ang) * length
+        y2 = cy + math.sin(ang) * length
+        px = math.cos(ang + math.pi / 2) * half
+        py = math.sin(ang + math.pi / 2) * half
+        d.polygon([(x1 - px, y1 - py), (x1 + px, y1 + py), (x2, y2)],
+                  fill=(255, 236, 170, int(200 + 40 * rng.rand())))
+    for _ in range(8):
+        ang = rng.rand() * 2 * math.pi
+        rad = (0.25 + 0.7 * rng.rand()) * r
+        pr = max(2, int(2 + rng.rand() * 3))
+        px = int(cx + math.cos(ang) * rad)
+        py = int(cy + math.sin(ang) * rad)
+        d.ellipse([px - pr, py - pr, px + pr, py + pr],
+                  fill=(255, 230, 140, int(160 + 80 * rng.rand())))
+    _BLAST_CACHE[key] = spr
+    return spr
+
+
+def _recolor_glow(im):
+    """Punchy bright yellow core, warm (not pink) halo — ref3 t8 dots."""
+    arr = np.asarray(im, np.float32)
+    rgb, a = arr[:, :, :3], arr[:, :, 3]
+    lum = rgb.max(axis=2)
+    tt = np.clip(lum / 255.0, 0, 1)
+    core_w = np.clip((tt - 0.45) / 0.55, 0, 1)
+    mid_w = np.clip((tt - 0.18) / 0.40, 0, 1) * (1.0 - core_w)
+    rim_w = (np.clip((0.40 - tt) / 0.40, 0, 1) * (tt > 0.02).astype(np.float32))
+    out = np.empty_like(arr)
+    out[:, :, 0] = np.clip(core_w * 255 + mid_w * 255 + rim_w * 255, 0, 255)
+    out[:, :, 1] = np.clip(core_w * 250 + mid_w * 210 + rim_w * 170, 0, 255)
+    out[:, :, 2] = np.clip(core_w * 160 + mid_w * 80 + rim_w * 40, 0, 255)
+    out[:, :, 3] = np.clip(a * 1.15, 0, 255)
+    return Image.fromarray(out.astype(np.uint8), 'RGBA')
+
+
+def glow_blast_sprite(r=54, seed=0):
+    """Small photographed yellow-white glow + pinkish halo (Kenney CC0). No rays."""
+    r = max(16, min(160, int(r)))
+    key = ('glow', r, int(seed))
+    hit = _BLAST_CACHE.get(key)
+    if hit is not None:
+        return hit
+    fire = _blast_plate('fire_01.png')
+    expl = _blast_plate('explosion03.png')
+    ext = 2.15
+    s = int(r * 2 * ext) | 1
+    cx = cy = s // 2
+    canvas = Image.new('RGBA', (s, s), (0, 0, 0, 0))
+
+    def _paste_scaled(src, scale, opacity=1.0):
+        if src is None:
+            return
+        w = max(8, int(r * 2 * scale))
+        im = src.resize((w, w), Image.LANCZOS)
+        if opacity < 0.999:
+            a = im.getchannel('A').point(lambda v: int(v * opacity))
+            im.putalpha(a)
+        canvas.alpha_composite(im, (int(cx - w / 2), int(cy - w / 2)))
+
+    if fire is not None:
+        _paste_scaled(_recolor_glow(fire), 1.55, opacity=0.90)
+    if expl is not None:
+        _paste_scaled(_recolor_glow(expl), 1.05, opacity=0.95)
+    yy, xx = np.mgrid[0:s, 0:s]
+    dist = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / float(max(r, 1))
+    # Hot yellow core ~4% W (diameter) with a warm halo. r is the core scale.
+    halo = np.clip((1.55 - dist) / 1.55, 0, 1) ** 1.45
+    core = np.clip((0.62 - dist) / 0.62, 0, 1) ** 0.60
+    white = np.clip((0.28 - dist) / 0.28, 0, 1) ** 0.50
+    add = np.zeros((s, s, 4), np.float32)
+    add[:, :, 0] = np.clip(halo * 255 + core * 40 + white * 20, 0, 255)
+    add[:, :, 1] = np.clip(halo * 190 + core * 240 + white * 40, 0, 255)
+    add[:, :, 2] = np.clip(halo * 40 + core * 80 + white * 160, 0, 255)
+    add[:, :, 3] = np.clip(halo * 170 + core * 120 + white * 70, 0, 255)
+    canvas = Image.alpha_composite(canvas, Image.fromarray(add.astype(np.uint8), 'RGBA'))
+    canvas = canvas.filter(ImageFilter.GaussianBlur(0.8))
+    _BLAST_CACHE[key] = canvas
+    return canvas
+
+
 def draw_explosion(fr, view, e, t):
     if t < e['a'] or t > e['b']:
         return
@@ -639,6 +965,14 @@ def draw_explosion(fr, view, e, t):
     if al <= 0:
         return
     x, y = view(e['lon'], e['lat'])
+    look = str(e.get('look') or 'photo')
+    if look in ('hot', 'glow'):
+        r = max(16, min(220, int(e.get('r') or 70)))
+        seed = int(abs(e.get('lon', 0) * 17 + e.get('lat', 0) * 31)) % 97
+        spr = (glow_blast_sprite(r, seed=seed) if look == 'glow'
+               else hot_blast_sprite(r, seed=seed))
+        _paste_additive(fr, spr, x, y, al)
+        return
     r = max(80, min(240, int(e.get('r') or 160)))
     phase = t - e['a']
     seed = int(abs(e.get('lon', 0) * 17 + e.get('lat', 0) * 31)) % 97
@@ -686,6 +1020,21 @@ def draw_roadsign(fr, view, e, t):
     paste(fr, spr, float(e.get('x') or W * 0.78), float(e.get('y') or 980), al, sc)
 
 
+
+def _white_flag_sprite(d=90):
+    """Plain white rectangular flag on a thin pole (ref4 Japan dive)."""
+    d = max(50, int(d))
+    w, h = int(d * 1.15), int(d * 1.45)
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    pole_x = max(3, w // 10)
+    dr.line([(pole_x, 2), (pole_x, h - 2)], fill=(230, 230, 228, 255), width=max(3, w // 18))
+    fx0, fy0 = pole_x + 1, 4
+    fx1, fy1 = w - 4, int(h * 0.52)
+    dr.rectangle([fx0, fy0, fx1, fy1], fill=(248, 248, 246, 255), outline=(226, 226, 224, 255))
+    return im
+
+
 def FlagPin(lon, lat, a, b, faction='japan', h=50, host=None, txt=None):
     """Map pin: rising-sun disc for japan, solid disc for other factions (ref4 ~50px)."""
     e = dict(kind=KIND_FLAGPIN, lon=float(lon), lat=float(lat), a=a, b=b,
@@ -704,7 +1053,12 @@ def draw_flagpin(fr, view, e, t):
     y = y + live_float(t, amp=3.0, period=3.0, seed=5)
     d = max(40, min(70, int(e.get('h') or 50)))
     faction = (e.get('faction') or 'japan').lower()
-    spr = rising_sun_pin(d) if faction in ('japan', 'red') else solid_pin(d, FACTION.get(faction, (200, 30, 30)))
+    if faction in ('white', 'banner', 'blank'):
+        spr = _white_flag_sprite(d)
+    elif faction in ('japan', 'red'):
+        spr = rising_sun_pin(d)
+    else:
+        spr = solid_pin(d, FACTION.get(faction, (200, 30, 30)))
     paste(fr, spr, x, y, al, sc)
 
 
@@ -886,8 +1240,1460 @@ def draw_meridian(fr, view, e, t):
     fr.alpha_composite(ov)
 
 
+
+# ---------------------------------------------------------------------------
+# Layered look: ColorGrade + CloudVignette (toggleable; not a separate basemap)
+# Refs decompose as: normal mercator  +  grade  +  overlays  +  edge clouds.
+# ---------------------------------------------------------------------------
+
+MONTSERRAT_BOLD = '/usr/share/fonts/truetype/sand-box/google/Montserrat/Montserrat-VariableFont_wght.ttf'
+
+GRADE_PRESETS = {
+    # GGT Brazil `_t8ujQL3xnY`: desaturated warm land, muted teal sea
+    'brazil_warm': dict(saturation=0.34, contrast=0.94, brightness=1.04,
+                        land_tint=(157, 149, 115), land_mix=0.78,
+                        sea_tint=(93, 125, 127), sea_mix=0.74),
+    # ref4 f_0025 mute: near-greyscale, darkened land and sea
+    'ref4_mute': dict(saturation=0.14, contrast=1.06, brightness=0.58,
+                      land_tint=(46, 48, 50), land_mix=0.42,
+                      sea_tint=(26, 32, 38), sea_mix=0.48),
+    # 6yqQ / GE-like: slight teal sea, otherwise close to raw satellite
+    'ge_teal': dict(saturation=0.92, contrast=1.04, brightness=1.02,
+                    land_tint=(0, 0, 0), land_mix=0.0,
+                    sea_tint=(18, 70, 88), sea_mix=0.18),
+    'identity': dict(saturation=1.0, contrast=1.0, brightness=1.0,
+                     land_tint=(0, 0, 0), land_mix=0.0,
+                     sea_tint=(0, 0, 0), sea_mix=0.0),
+    # NASA BM greyscaled + hillshade (not the black ref4_mute crush)
+    'grey_hill': dict(saturation=0.0, contrast=1.08, brightness=1.55,
+                      land_tint=(168, 168, 170), land_mix=0.16,
+                      sea_tint=(88, 90, 94), sea_mix=0.14, hillshade=True,
+                      shade_floor=0.70),
+    # ref4 f_0169: Esri-like satellite with a chartreuse land/sea grade.
+    # Legal stand-in is BM+NE bathy (PD) plus this grade — never Esri tiles.
+    'ref4_chartreuse': dict(saturation=1.12, contrast=1.08, brightness=1.06,
+                            land_tint=(147, 148, 39), land_mix=0.78,
+                            sea_tint=(32, 96, 128), sea_mix=0.22),
+    # f_0055 street plate: slightly darker, closer to the ref's mean luma.
+    'ref4_street': dict(saturation=0.94, contrast=1.12, brightness=0.90,
+                        land_tint=(0, 0, 0), land_mix=0.0,
+                        sea_tint=(0, 0, 0), sea_mix=0.0),
+    # ref3 1979 year-counter: vivid satellite, slightly teal sea (Esri look,
+    # legal stand-in BM+NE bathy or NE2, never Esri).
+    'ref3_vivid': dict(saturation=1.05, contrast=1.08, brightness=1.04,
+                       land_tint=(196, 164, 121), land_mix=0.08,
+                       sea_tint=(34, 93, 102), sea_mix=0.16),
+}
+
+CLOUD_PRESETS = {
+    # Brazil: thick billowy cumulus around a clear oval (coverage ~60-70%)
+    'brazil_puff': dict(density=1.12, softness=0.42, color=(67, 79, 94),
+                        window=(0.50, 0.40, 0.40, 0.24), drift=5.5, alpha=0.97,
+                        target_coverage=0.65, lit=(76, 88, 103), belly=(58, 69, 85),
+                        puff_cells=4.0, puff_px=133.0),
+    'brazil_edge': dict(density=1.12, softness=0.42, color=(67, 79, 94),
+                        window=(0.50, 0.40, 0.40, 0.24), drift=5.5, alpha=0.97,
+                        target_coverage=0.65, lit=(76, 88, 103), belly=(58, 69, 85),
+                        puff_cells=4.0, puff_px=133.0),
+    'light_edge': dict(density=0.55, softness=0.50, color=(48, 56, 68),
+                       window=(0.50, 0.44, 0.52, 0.38), drift=4.0, alpha=0.50,
+                       target_coverage=0.22, lit=(150, 156, 166), belly=(30, 36, 46)),
+}
+
+
+def ColorGrade(preset='brazil_warm', a=0, b=10, host=None, **override):
+    """Recolor the current frame (land/sea separately). Apply FIRST, layer='grade'."""
+    e = dict(kind=KIND_GRADE, preset=str(preset), a=a, b=b, layer='grade',
+             txt=f'grade:{preset}')
+    for k in ('saturation', 'contrast', 'brightness', 'land_mix', 'sea_mix',
+              'land_tint', 'sea_tint', 'shade_floor', 'land_lab', 'sea_lab',
+              'desaturate_land'):
+        if k in override:
+            e[k] = override[k]
+    return _emit(e, host)
+
+
+def CloudVignette(preset='brazil_edge', a=0, b=10, host=None, **override):
+    """Drifting cloud/fog around the frame edge. Apply LAST among map layers."""
+    e = dict(kind=KIND_CLOUDS, preset=str(preset), a=a, b=b, layer='clouds',
+             txt=f'clouds:{preset}')
+    e.update({k: override[k] for k in override})
+    return _emit(e, host)
+
+
+def BasemapStyle(style='satellite', a=0, b=10, host=None, **override):
+    """Selectable basemap preset: parchment | satellite | clean_vector | mute.
+
+    Parchment is situational (history / exploration), not the default.
+    Clouds and ColorGrade stay independent — this only replaces the map body.
+    Episodes pick a style per story beat; unknown/omitted → satellite.
+    """
+    from .basemap_style import default_basemap_for
+    style = default_basemap_for(style, fallback='satellite')
+    e = dict(kind=KIND_BASEMAP, style=style, a=a, b=b, layer='grade',
+             txt=f'basemap:{style}')
+    e.update({k: override[k] for k in override})
+    return _emit(e, host)
+
+
+def ParchmentBasemap(a=0, b=10, host=None, **override):
+    """Back-compat wrapper. Prefer BasemapStyle('parchment', ...)."""
+    return BasemapStyle('parchment', a=a, b=b, host=host, **override)
+
+
+def draw_parchment(fr, view, e, t):
+    al, _ = env(t, e['a'], e['b'], 0.05, 0.05)
+    if al <= 0:
+        return
+    from .basemap_style import paint_parchment
+    kw = dict(
+        land_rgb=tuple(e.get('land_rgb') or (157, 149, 115)),
+        sea_rgb=tuple(e.get('sea_rgb') or (93, 125, 127)),
+        coast_rgb=tuple(e.get('coast_rgb') or (112, 108, 82)),
+        coast_w=int(e.get('coast_w') if e.get('coast_w') is not None else 2),
+        res=str(e.get('res') or '50m'),
+        simplify_deg=float(e.get('simplify_deg') or 0.0),
+        relief=float(e.get('relief') if e.get('relief') is not None else 0.26),
+        coast_smooth_px=float(e.get('coast_smooth_px') or 0.0),
+        coast_smooth_method=str(e.get('coast_smooth_method') or 'offset'),
+    )
+    # These were previously dropped, so the NE2 crop stayed pale cream
+    # instead of reaching the measured warmer tan.
+    if e.get('land_mix') is not None:
+        kw['land_mix'] = float(e['land_mix'])
+    if e.get('sea_mix') is not None:
+        kw['sea_mix'] = float(e['sea_mix'])
+    if e.get('sat') is not None:
+        kw['sat'] = float(e['sat'])
+    if e.get('contrast') is not None:
+        kw['contrast'] = float(e['contrast'])
+    if e.get('brightness') is not None:
+        kw['brightness'] = float(e['brightness'])
+    paint_parchment(fr, view, **kw)
+
+
+def draw_basemap(fr, view, e, t):
+    al, _ = env(t, e['a'], e['b'], 0.05, 0.05)
+    if al <= 0:
+        return
+    from .basemap_style import paint_basemap
+    style = e.get('style') or 'satellite'
+    keys = ('land_rgb', 'sea_rgb', 'coast_rgb', 'coast_w', 'res', 'simplify_deg',
+            'relief', 'variant', 'sat', 'contrast', 'brightness', 'land_mix', 'sea_mix',
+            'coast_smooth_px', 'coast_smooth_method')
+    kw = {k: e[k] for k in keys if k in e and e[k] is not None}
+    paint_basemap(fr, view, style=style, **kw)
+
+
+def draw_grade(fr, view, e, t):
+    al, _ = env(t, e['a'], e['b'], 0.12, 0.12)
+    if al <= 0:
+        return
+    preset = dict(GRADE_PRESETS.get(e.get('preset') or 'identity') or GRADE_PRESETS['identity'])
+    for k in ('saturation', 'contrast', 'brightness', 'land_mix', 'sea_mix',
+              'land_tint', 'sea_tint', 'shade_floor'):
+        if e.get(k) is not None:
+            preset[k] = e[k]
+    arr = np.asarray(fr)
+    rgb = arr[:, :, :3].astype(np.float32)
+    lum = rgb[:, :, 0] * 0.299 + rgb[:, :, 1] * 0.587 + rgb[:, :, 2] * 0.114
+    sat = float(preset['saturation'])
+    rgb = lum[:, :, None] + (rgb - lum[:, :, None]) * sat
+    ocean = None
+    try:
+        from .searoute import screen_ocean_mask
+        raw = screen_ocean_mask(view, scale=0.4)
+        ocean = np.asarray(Image.fromarray((np.asarray(raw).astype(np.uint8) * 255), 'L')
+                           .resize((W, H), Image.BILINEAR)) > 127
+    except Exception:
+        ocean = None
+    if ocean is not None:
+        lt = np.array(preset.get('land_tint') or (0, 0, 0), np.float32)
+        st = np.array(preset.get('sea_tint') or (0, 0, 0), np.float32)
+        lm, sm = float(preset.get('land_mix') or 0), float(preset.get('sea_mix') or 0)
+        land = ~ocean
+        if lm > 0:
+            rgb[land] = rgb[land] * (1.0 - lm) + lt * lm
+        if sm > 0:
+            rgb[ocean] = rgb[ocean] * (1.0 - sm) + st * sm
+    rgb = (rgb - 127.5) * float(preset['contrast']) + 127.5
+    rgb *= float(preset['brightness'])
+    if preset.get('hillshade'):
+        # shade from the satellite's own luminance gradients (BM-encoded relief)
+        gy, gx = np.gradient(lum.astype(np.float32))
+        shade = (-0.55 * gx + 0.80 * gy)
+        shade = shade - float(np.mean(shade))
+        sstd = float(np.std(shade)) or 1.0
+        floor = float(preset.get('shade_floor') or 0.52)
+        shade = np.clip(0.62 + 0.48 * (shade / (2.4 * sstd)), floor, 1.22)
+        rgb = rgb * shade[:, :, None]
+    rgb = np.clip(rgb, 0, 255)
+    if al < 0.999:
+        orig = arr[:, :, :3].astype(np.float32)
+        rgb = orig * (1.0 - al) + rgb * al
+    out = arr.copy()
+    out[:, :, :3] = rgb.astype(np.uint8)
+    fr.paste(Image.fromarray(out))
+    land_lab = e.get('land_lab')
+    sea_lab = e.get('sea_lab')
+    if land_lab or sea_lab:
+        try:
+            from .searoute import screen_ocean_mask
+            from .boundary import _apply_lab_match
+            raw = screen_ocean_mask(view, scale=0.5)
+            ocean = np.asarray(Image.fromarray(
+                (np.asarray(raw).astype(np.uint8) * 255), 'L'
+            ).resize((W, H), Image.BILINEAR)) > 127
+            if e.get('desaturate_land'):
+                import cv2 as _cv2
+                arr = np.asarray(fr).copy()
+                lab = _cv2.cvtColor(arr[:, :, :3], _cv2.COLOR_RGB2LAB)
+                land = ~ocean
+                lab[land, 1] = 128
+                lab[land, 2] = 128
+                arr[:, :, :3] = _cv2.cvtColor(lab, _cv2.COLOR_LAB2RGB)
+                fr.paste(Image.fromarray(arr))
+            if land_lab:
+                _apply_lab_match(fr, ~ocean, land_lab.get('mean'), land_lab.get('std'))
+            if sea_lab:
+                _apply_lab_match(fr, ocean, sea_lab.get('mean'), sea_lab.get('std'))
+        except Exception:
+            pass
+
+
+def _value_noise_field(h, w, cells_y, seed, ox=0.0, oy=0.0):
+    """Smooth value noise via bilinear resize of a low-res random grid."""
+    rng = np.random.RandomState(int(seed) % (2 ** 31 - 1))
+    cells_y = max(2, int(cells_y))
+    cells_x = max(2, int(round(cells_y * w / max(h, 1))))
+    pad = 6
+    grid = rng.rand(cells_y + pad, cells_x + pad).astype(np.float32)
+    scale_y = h / float(cells_y)
+    scale_x = w / float(cells_x)
+    big = Image.fromarray((grid * 255.0).astype(np.uint8), 'L').resize(
+        (max(w + 8, int((cells_x + pad) * scale_x)),
+         max(h + 8, int((cells_y + pad) * scale_y))),
+        Image.BILINEAR)
+    arr = np.asarray(big, np.float32) / 255.0
+    px = int(abs(ox)) % max(1, arr.shape[1] - w)
+    py = int(abs(oy)) % max(1, arr.shape[0] - h)
+    return arr[py:py + h, px:px + w]
+
+
+def _billow_field(h, w, seed, t, base_cells=4.5, octaves=6, drift=5.0):
+    """Multi-octave billow: rounded puffs (1 - |2n-1|), not grainy fBm fog."""
+    acc = np.zeros((h, w), np.float32)
+    tot = 0.0
+    amp = 1.0
+    cells = float(base_cells)
+    for o in range(int(octaves)):
+        n = _value_noise_field(
+            h, w, max(2, int(round(cells))), seed + 17 * o + 3,
+            ox=t * drift * (1.1 + 0.35 * o),
+            oy=t * drift * (0.62 + 0.22 * o))
+        puff = 1.0 - np.abs(n * 2.0 - 1.0)
+        puff = np.power(np.clip(puff, 0.0, 1.0), 1.45)
+        acc += puff * amp
+        tot += amp
+        amp *= 0.52
+        cells *= 2.05
+    if tot > 0:
+        acc /= tot
+    return acc
+
+
+def _warp_billow(h, w, seed, t, base_cells=4.5, octaves=6, drift=5.0):
+    # Pad so domain-warp lookup never clips at the frame edge. Clipping
+    # flattened the top ~15% into a hard horizontal band (y≈150–350).
+    pad = max(12, int(round(0.18 * max(h, w))))
+    hp, wp = h + 2 * pad, w + 2 * pad
+    wx = _billow_field(hp, wp, seed + 41, t * 0.55, base_cells=3.0, octaves=3, drift=drift * 0.55)
+    wy = _billow_field(hp, wp, seed + 73, t * 0.55, base_cells=3.2, octaves=3, drift=drift * 0.70)
+    base = _billow_field(hp, wp, seed, t, base_cells=base_cells, octaves=octaves, drift=drift)
+    sl = (slice(pad, pad + h), slice(pad, pad + w))
+    y = np.arange(h, dtype=np.float32)[:, None] + pad + (wy[sl] - 0.5) * (0.10 * h)
+    x = np.arange(w, dtype=np.float32)[None, :] + pad + (wx[sl] - 0.5) * (0.10 * w)
+    yi = np.clip(np.rint(y).astype(np.int32), 0, hp - 1)
+    xi = np.clip(np.rint(x).astype(np.int32), 0, wp - 1)
+    return base[yi, xi]
+
+
+def _shade_puffs(density, lit, belly):
+    """Lit rims / dark valleys from contrast-stretched puff height.
+
+    Pixel gradients of large billow cells are tiny, so a world-space normal
+    collapses to a constant. Stretch the height field to 0–1 and use it as
+    the main shade, with a scaled gradient for a rim highlight.
+    """
+    lo, hi = np.percentile(density, [10, 90])
+    n = np.clip((density - float(lo)) / max(float(hi - lo), 1e-3), 0.0, 1.0)
+    # Isolate mounds: only peaks go bright, valleys stay near belly.
+    # Soft rims — a large gy gain turned billows into plastic ridges.
+    peak = np.power(n, 1.15)
+    gy, gx = np.gradient(n)
+    rim = np.clip(gy * 3.2 - gx * 1.4, -0.14, 0.24)
+    shade = np.clip(0.08 + 0.84 * peak + rim, 0.0, 1.0)
+    rgb = np.empty(density.shape + (3,), np.float32)
+    lit = np.asarray(lit, np.float32)
+    belly = np.asarray(belly, np.float32)
+    for i in range(3):
+        rgb[:, :, i] = belly[i] + (lit[i] - belly[i]) * shade
+    return rgb
+
+
+def _window_cover(h, w, window, softness=0.35, irreg=None):
+    cx, cy, rx, ry = window
+    ys = (np.arange(h) + 0.5) / h
+    xs = (np.arange(w) + 0.5) / w
+    xx, yy = np.meshgrid(xs, ys)
+    ell = ((xx - cx) / max(float(rx), 1e-3)) ** 2 + ((yy - cy) / max(float(ry), 1e-3)) ** 2
+    if irreg is not None:
+        # puff the clear-oval boundary so it is not a hard geometric ellipse
+        ell = ell / np.clip(0.62 + 0.78 * (irreg - 0.5), 0.38, 1.45)
+    soft = max(float(softness), 0.08)
+    edge = np.clip((ell - 0.62) / soft, 0.0, 1.0)
+    edge = edge * edge * (3.0 - 2.0 * edge)
+    return np.clip(edge, 0.0, 1.0), ell
+
+
+def _chaikin(pts, rounds=5):
+    """Corner-cutting so long polygon chords become a smooth loop."""
+    pts = [(float(x), float(y)) for x, y in pts]
+    if len(pts) < 3:
+        return pts
+    for _ in range(int(rounds)):
+        out = []
+        n = len(pts)
+        for i in range(n):
+            p = pts[i]
+            q = pts[(i + 1) % n]
+            out.append((0.75 * p[0] + 0.25 * q[0], 0.75 * p[1] + 0.25 * q[1]))
+            out.append((0.25 * p[0] + 0.75 * q[0], 0.25 * p[1] + 0.75 * q[1]))
+        pts = out
+    return pts
+
+
+def _contour_cover(h, w, contour, softness=0.35, irreg=None, hole_inset=0.0, top_margin=0.0):
+    """Soft organic cloud cover = 1 outside a blob fitted to the contour.
+
+    Straight simplify-chords (t25 top-left diagonal, boxy hole band) are
+    rounded by Chaikin smoothing, a large open/close, and a noisy signed
+    distance so the hole reads as a puffy blob, not a polygon.
+    """
+    mask = Image.new('L', (w, h), 0)
+    pts = []
+    tm = float(top_margin or 0.0)
+    for p in contour:
+        if not p:
+            continue
+        px, py = float(p[0]), float(p[1])
+        if tm > 0:
+            # Rounded lid: a flat top-chord (t30 Alaska/Canada) is pushed
+            # down to an arch so cloud closes over the frame edge.
+            edge = abs(px - 0.50) / 0.50
+            y_floor = tm + 0.04 * edge * edge
+            py = max(py, y_floor)
+        pts.append((px * w, py * h))
+    if len(pts) >= 3:
+        pts = _chaikin(pts, rounds=5)
+        ImageDraw.Draw(mask).polygon(pts, fill=255)
+    # Large rounding, then a heavy blur+rethreshold so long simplify-chords
+    # (t25 top-left diagonal, boxy hole band) collapse into an oval blob.
+    k = 41
+    mask = mask.filter(ImageFilter.MaxFilter(k)).filter(ImageFilter.MinFilter(k))
+    mask = mask.filter(ImageFilter.MinFilter(k)).filter(ImageFilter.MaxFilter(k))
+    arr = np.asarray(mask, np.float32) / 255.0
+    try:
+        from scipy.ndimage import distance_transform_edt, gaussian_filter
+        arr = gaussian_filter(arr, sigma=52.0)
+        arr = (arr > 0.42).astype(np.float32)
+        inside = arr > 0.5
+        if inside.any() and (~inside).any():
+            sdf = distance_transform_edt(inside) - distance_transform_edt(~inside)
+            if irreg is not None:
+                wobble = gaussian_filter(np.asarray(irreg, np.float32) - 0.5, sigma=36.0)
+                sdf = sdf + wobble * 22.0
+            inset = float(hole_inset or 0.0)
+            if inset:
+                sdf = sdf - inset
+            fade = max(12.0, float(softness) * h * 0.10)
+            arr = 1.0 / (1.0 + np.exp(-sdf / fade))
+    except Exception:
+        rad = max(10.0, float(softness) * h * 0.16)
+        arr = np.asarray(mask.filter(ImageFilter.GaussianBlur(radius=rad)), np.float32) / 255.0
+        if irreg is not None:
+            arr = np.clip(arr + (irreg - 0.5) * 0.22, 0.0, 1.0)
+    cover = 1.0 - arr
+    if tm > 0:
+        # Opaque cloud caps in the top-left and top-right (ref t30 above
+        # Alaska/Canada) without pushing the hole centre down onto land.
+        ys = (np.arange(h) + 0.5) / float(h)
+        xs = (np.arange(w) + 0.5) / float(w)
+        xx, yy = np.meshgrid(xs, ys)
+        left = np.exp(-((xx - 0.0) / 0.22) ** 2 - (yy / 0.07) ** 2)
+        right = np.exp(-((xx - 1.0) / 0.26) ** 2 - (yy / 0.08) ** 2)
+        cover = np.clip(cover + np.clip(left + right, 0.0, 1.0) * 0.55, 0.0, 1.0)
+    return np.clip(cover, 0.0, 1.0)
+
+
+
+_PHOTO_CACHE = {}
+
+
+def _load_cloud_photo(path, crop):
+    key = (str(path), tuple(crop))
+    if key in _PHOTO_CACHE:
+        return _PHOTO_CACHE[key]
+    if not path.is_file():
+        return None
+    im = Image.open(path).convert('RGB')
+    w, h = im.size
+    x0, y0, x1, y1 = crop
+    box = (int(x0 * w), int(y0 * h), int(x1 * w), int(y1 * h))
+    if box[2] - box[0] < 32 or box[3] - box[1] < 32:
+        return None
+    arr = np.asarray(im.crop(box), np.float32)
+    _PHOTO_CACHE[key] = arr
+    return arr
+
+
+def _mirror_tile(arr, h, w, ox=0, oy=0):
+    """Fill (h, w) by mirroring `arr` so seams do not form a grid."""
+    src = arr
+    if src.ndim == 2:
+        src = src[:, :, None]
+    th, tw = src.shape[:2]
+    reps_y = int(np.ceil((h + th) / th)) + 1
+    reps_x = int(np.ceil((w + tw) / tw)) + 1
+    rows = []
+    for i in range(reps_y):
+        band = src if (i % 2 == 0) else src[::-1]
+        tiles = []
+        for j in range(reps_x):
+            tiles.append(band if (j % 2 == 0) else band[:, ::-1])
+        rows.append(np.concatenate(tiles, axis=1))
+    big = np.concatenate(rows, axis=0)
+    y0 = int(oy) % th
+    x0 = int(ox) % tw
+    out = big[y0:y0 + h, x0:x0 + w]
+    if arr.ndim == 2:
+        return out[:, :, 0]
+    return out
+
+
+def _rotate_place(lum, h, w, rng):
+    """Random rotation + offset crop without black wedges or a tiled grid.
+
+    A mirror mosaic large enough to cover (h, w) after rotation; vacated
+    corners are filled by neighbouring tiles. The crop stays in the
+    centre third when the mosaic is big enough.
+    """
+    src = np.asarray(lum, np.float32)
+    if src.ndim != 2:
+        src = src[:, :, 0]
+    sh, sw = src.shape[:2]
+    # Enough tiles that a centre-third crop still covers the dest, even
+    # for a wide short plate (e.g. a sky-cropped 16:9 deck).
+    reps_y = max(3, int(np.ceil((3.0 * h) / max(sh, 1))) + 1)
+    reps_x = max(3, int(np.ceil((3.0 * w) / max(sw, 1))) + 1)
+    rows = []
+    for i in range(reps_y):
+        band = src if (i % 2 == 0) else src[::-1]
+        tiles = [band if (j % 2 == 0) else band[:, ::-1] for j in range(reps_x)]
+        rows.append(np.concatenate(tiles, axis=1))
+    mosaic = np.concatenate(rows, axis=0)
+    im = Image.fromarray(np.clip(mosaic, 0, 255).astype(np.uint8), 'L')
+    ang = float(rng.uniform(0.0, 360.0))
+    rot = im.rotate(ang, resample=Image.BILINEAR, expand=False)
+    ra = np.asarray(rot, np.float32)
+    mh, mw = ra.shape[:2]
+    y0_min, y0_max = mh // 3, max(mh // 3, 2 * mh // 3 - h)
+    x0_min, x0_max = mw // 3, max(mw // 3, 2 * mw // 3 - w)
+    oy = int(rng.randint(y0_min, y0_max + 1)) if y0_max > y0_min else max(0, (mh - h) // 2)
+    ox = int(rng.randint(x0_min, x0_max + 1)) if x0_max > x0_min else max(0, (mw - w) // 2)
+    out = ra[oy:oy + h, ox:ox + w]
+    if out.shape != (h, w):
+        tiled = np.pad(out, ((0, max(0, h - out.shape[0])), (0, max(0, w - out.shape[1]))), mode='reflect')
+        out = tiled[:h, :w]
+    return out
+
+
+def _cloud_video_catalog():
+    """Vendored commercial-OK video plates (extracted frames) under assets/clouds/.
+
+    CapCut/AE map edits typically overlay a stock 'sea of clouds' /
+    'aerial clouds from above' clip. We use a Pexels-licensed equivalent,
+    sampled across time so the deck slowly billows. See LICENSES.md.
+    Never load QA/refs or extracted ref plates.
+    """
+    root = ROOT / 'assets' / 'clouds'
+    return [
+        # Pexels 38883211 — packed cauliflower cumulus (lit tops, dark crevices).
+        # Frames cropped to the densest heap band (y 0.40–0.74 of the clip).
+        (root / 'pexels_38883211', (0.0, 0.0, 1.0, 1.0), 240.0, 1.0),
+    ]
+
+
+def _cloud_photo_catalog():
+    """Still-photo fallback if video frames are missing. No NOAA popcorn mix."""
+    root = ROOT / 'assets' / 'clouds'
+    return [
+        (root / 'pexels_aerial_164172.jpg', (0.0, 0.40, 1.0, 1.0), 95.0, 1.0),
+    ]
+
+
+def _sample_plate_lum(path, crop, u):
+    """Luminance of a still, or a time-interpolated video-frame pair."""
+    frames = []
+    if path.is_dir():
+        frames = sorted(path.glob('f*.jpg')) + sorted(path.glob('f*.png'))
+    if frames:
+        n = len(frames)
+        x = (float(u) % 1.0) * max(n - 1, 0)
+        i0 = int(np.floor(x))
+        i1 = min(i0 + 1, n - 1)
+        frac = float(x - i0)
+        a = _load_cloud_photo(frames[i0], crop)
+        b = _load_cloud_photo(frames[i1], crop) if i1 != i0 else a
+        if a is None:
+            arr = b
+        elif b is None:
+            arr = a
+        else:
+            arr = a * (1.0 - frac) + b * frac
+    else:
+        arr = _load_cloud_photo(path, crop)
+    if arr is None:
+        return None
+    return (0.299 * arr[:, :, 0] + 0.587 * arr[:, :, 1] + 0.114 * arr[:, :, 2]).astype(np.float32)
+
+
+def _place_plate(lum, h, w, puff_px, native_puff, rng):
+    scale = float(puff_px) / max(float(native_puff), 1.0)
+    nh = max(32, int(round(lum.shape[0] * scale)))
+    nw = max(32, int(round(lum.shape[1] * scale)))
+    small = np.asarray(
+        Image.fromarray(np.clip(lum, 0, 255).astype(np.uint8), 'L').resize((nw, nh), Image.BILINEAR),
+        np.float32)
+    return _rotate_place(small, h, w, rng)
+
+
+def _billow_bandpass(n, w):
+    """Band-pass at the puff scale: wavelengths ~W/12 to W/6 (working-res w)."""
+    from scipy.ndimage import gaussian_filter
+    # working w is half of the full frame, so W_full/12 ≡ w/6, W_full/6 ≡ w/3.
+    sig_hi = max(4.0, (w / 6.0) / 2.8)
+    sig_lo = max(sig_hi + 1.0, (w / 3.0) / 2.8)
+    return gaussian_filter(n, sig_hi) - gaussian_filter(n, sig_lo)
+
+
+def _dense_mosaic(lum, h, w, puff_px, native_puff, rng, n_patches=3):
+    """Several rotated placements, blended by local contrast so no patch stays flat."""
+    from scipy.ndimage import uniform_filter
+    patches, weights = [], []
+    for _ in range(int(n_patches)):
+        p = _place_plate(lum, h, w, puff_px, native_puff, rng)
+        mu = uniform_filter(p, 21)
+        var = np.maximum(uniform_filter(p * p, 21) - mu * mu, 0.0)
+        # Prefer lit heap fields over the plate's smooth dark undersides.
+        lo, hi = np.percentile(mu, [25, 88])
+        bias = np.clip((mu - float(lo)) / max(float(hi - lo), 1e-3), 0.0, 1.0)
+        patches.append(p)
+        weights.append(np.sqrt(var) * (0.35 + 0.65 * bias) + 0.08)
+    stack = np.stack(weights, 0)
+    wts = stack / np.maximum(stack.sum(axis=0, keepdims=True), 1e-3)
+    acc = sum(wts[i] * patches[i] for i in range(len(patches)))
+    return acc.astype(np.float32)
+
+
+def _photo_height_field(h, w, seed, puff_px=80.0, t=0.0):
+    """Luminance height 0-1 from the video plate (dense mosaic, no noise).
+
+    Frames are sampled by t so the deck slowly billows. Several contrast-
+    weighted placements fill any locally flat region with heaps from
+    another offset of the same plate. A W/6–W/12 band-pass plus a top-lit
+    hillshade restore puff tops vs crevices the slate tint would flatten.
+    """
+    rng = np.random.RandomState(int(seed) + 13)
+    u = (0.085 * float(t) + 0.12 + 0.01 * (int(seed) % 7)) % 1.0
+    lum = None
+    native = 240.0
+    catalog = list(_cloud_video_catalog()) + list(_cloud_photo_catalog())
+    seen_video = False
+    for path, crop, native_puff, wt in catalog:
+        is_video = path.is_dir()
+        if is_video:
+            cand = _sample_plate_lum(path, crop, u)
+            if cand is None:
+                continue
+            lum, native, seen_video = cand, float(native_puff), True
+            break
+        if seen_video:
+            continue
+        cand = _sample_plate_lum(path, crop, u)
+        if cand is None:
+            continue
+        lum, native = cand, float(native_puff)
+        break
+    if lum is None:
+        return None
+    acc = _dense_mosaic(lum, h, w, puff_px, native, rng, n_patches=3)
+    lo, hi = np.percentile(acc, [6, 94])
+    n = np.clip((acc - float(lo)) / max(float(hi - lo), 1e-3), 0.0, 1.0)
+    try:
+        from scipy.ndimage import gaussian_filter
+        bp = _billow_bandpass(n, w)
+        amp = float(bp.std()) + 1e-4
+        n = np.clip(n + 0.95 * (bp / amp) * 0.13, 0.0, 1.0)
+        # Top-lit / dark-underside at the same billow scale (y grows downward).
+        gy, gx = np.gradient(gaussian_filter(n, max(4.0, (w / 6.0) / 2.8)))
+        shade = 0.5 + 0.26 * np.tanh(gy / (float(np.std(gy)) * 0.85 + 1e-6))
+        n = np.clip(n * (0.70 + 0.60 * shade), 0.0, 1.0)
+    except Exception:
+        pass
+    n = np.clip(0.10 + 0.82 * n, 0.0, 1.0)
+    return n.astype(np.float32)
+
+
+def _land_from_frame(fr, h, w):
+    """Painted parchment land at working res (clouds not yet drawn)."""
+    small = np.asarray(fr.convert('RGB').resize((w, h), Image.BILINEAR), np.float32)
+    r, g, b = small[:, :, 0], small[:, :, 1], small[:, :, 2]
+    lum = 0.299 * r + 0.587 * g + 0.114 * b
+    land = (r > b + 16) & (r + 6 >= g) & (lum > 118) & (lum < 222)
+    return land.astype(np.float32)
+
+
+def _land_sdf_cover(h, w, land, margin=22.0, softness=0.35, displace=None, top_margin=0.0):
+    """Cloud cover = 1 outside a heavily blurred land-distance hole.
+
+    The hole hugs land and extends just past the coasts. A short feather
+    (not a wide halo) is the puff edge. Organic displacement comes from
+    the plate itself, so no straight simplify-chords survive.
+    """
+    from scipy.ndimage import distance_transform_edt, gaussian_filter
+    land_b = np.asarray(land, dtype=bool)
+    if land_b.shape != (h, w):
+        land_b = np.array(Image.fromarray(land_b.astype(np.uint8) * 255, 'L').resize((w, h), Image.NEAREST)) > 127
+    if land_b.any() and (~land_b).any():
+        sdf = distance_transform_edt(land_b).astype(np.float32) - distance_transform_edt(~land_b).astype(np.float32)
+    else:
+        sdf = np.zeros((h, w), np.float32)
+    sdf = gaussian_filter(sdf, sigma=38.0)
+    if displace is not None:
+        wob = gaussian_filter(np.asarray(displace, np.float32) - 0.5, sigma=30.0)
+        sdf = sdf + wob * 16.0
+    # sdf > 0 inside land. Hole = land plus a modest sea margin.
+    sdf_hole = sdf + float(margin)
+    fade = max(7.0, float(softness) * h * 0.028)
+    inside = 1.0 / (1.0 + np.exp(-sdf_hole / fade))
+    cover = 1.0 - inside
+    tm = float(top_margin or 0.0)
+    if tm > 0:
+        ys = (np.arange(h) + 0.5) / float(h)
+        xs = (np.arange(w) + 0.5) / float(w)
+        xx, yy = np.meshgrid(xs, ys)
+        left = np.exp(-((xx - 0.0) / 0.22) ** 2 - (yy / 0.07) ** 2)
+        right = np.exp(-((xx - 1.0) / 0.26) ** 2 - (yy / 0.08) ** 2)
+        cover = np.clip(cover + np.clip(left + right, 0.0, 1.0) * 0.40, 0.0, 1.0)
+    return np.clip(cover, 0.0, 1.0).astype(np.float32)
+
+
+def _search_land_cover(h, w, land, target_fog, displace=None, top_margin=0.0, hole_inset=0.0):
+    """Binary-search the sea margin so cloud coverage matches the ref fog."""
+    base = 20.0 - 0.35 * float(hole_inset or 0.0)
+    lo, hi = 6.0, 54.0
+    best_err, best = 9.0, None
+    for _ in range(11):
+        mid = 0.5 * (lo + hi)
+        cover = _land_sdf_cover(h, w, land, margin=mid + (base - 20.0),
+                                displace=displace, top_margin=top_margin)
+        cov = float((cover > 0.22).mean())
+        err = abs(cov - float(target_fog))
+        if err < best_err:
+            best_err, best = err, cover
+        if cov > float(target_fog):
+            lo = mid
+        else:
+            hi = mid
+    return best if best is not None else _land_sdf_cover(h, w, land, margin=22.0,
+                                                         displace=displace, top_margin=top_margin)
+
+
+def _raster_contour(h, w, contour, top_margin=0.0):
+    mask = Image.new('L', (w, h), 0)
+    pts = []
+    tm = float(top_margin or 0.0)
+    for p in contour:
+        if not p:
+            continue
+        px, py = float(p[0]), float(p[1])
+        if tm > 0:
+            edge = abs(px - 0.50) / 0.50
+            py = max(py, tm + 0.04 * edge * edge)
+        pts.append((px * w, py * h))
+    if len(pts) >= 3:
+        pts = _chaikin(pts, rounds=5)
+        ImageDraw.Draw(mask).polygon(pts, fill=255)
+    return np.asarray(mask, np.float32) / 255.0
+
+
+def _disk_radius_px(radius):
+    r = max(1, int(round(radius)))
+    yy, xx = np.ogrid[-r:r + 1, -r:r + 1]
+    return (xx * xx + yy * yy) <= (r * r)
+
+
+def _feather_hole(blob, fade_px, puff=None):
+    """Wide alpha ramp whose local edge is displaced by plate luminance.
+
+    blob=True is the clear hole. High plate puffs poke into the hole as
+    wisps; dark crevices recede, so the edge breaks into puffs instead of
+    a smooth cut-out line. ``fade_px`` is the total 0–100% ramp width
+    (10–90% ≈ 0.8 × fade).
+    """
+    from scipy.ndimage import distance_transform_edt
+    blob = np.asarray(blob, dtype=bool)
+    if blob.any() and (~blob).any():
+        sdf = (distance_transform_edt(~blob).astype(np.float32)
+               - distance_transform_edt(blob).astype(np.float32))
+    else:
+        sdf = np.full(blob.shape, 1.0e3 if not blob.any() else -1.0e3, np.float32)
+    fade = max(8.0, float(fade_px))
+    if puff is not None:
+        pv = np.clip(np.asarray(puff, np.float32), 0.0, 1.0)
+        if pv.shape != blob.shape:
+            pv = np.array(
+                Image.fromarray((np.clip(pv, 0, 1) * 255).astype(np.uint8), 'L').resize(
+                    (blob.shape[1], blob.shape[0]), Image.BILINEAR),
+                np.float32) / 255.0
+        # High puffs extend into the hole; low puffs pull back.
+        poke = (pv - 0.38) * (0.62 * fade)
+        sdf = sdf + poke
+    cover = np.clip((sdf + 0.5 * fade) / fade, 0.0, 1.0)
+    return cover.astype(np.float32)
+
+
+def _open_min_radius(blob, radius_px):
+    """Morphological opening so every convex tip has radius >= radius_px."""
+    from scipy.ndimage import distance_transform_edt, gaussian_filter
+    blob = np.asarray(blob, dtype=bool)
+    r = max(2.0, float(radius_px))
+    if not blob.any():
+        return blob
+    dist_in = distance_transform_edt(blob).astype(np.float32)
+    eroded = dist_in > r
+    if not eroded.any():
+        return blob
+    opened = distance_transform_edt(~eroded) <= r
+    # Light blur kills opening faceting without shrinking the radius much.
+    sm = gaussian_filter(opened.astype(np.float32), sigma=max(1.5, 0.20 * r))
+    return sm > 0.50
+
+
+def _keep_large_land(land_b, min_frac=0.012):
+    from scipy.ndimage import label
+    lab, n = label(np.asarray(land_b, dtype=bool))
+    if n == 0:
+        return np.asarray(land_b, dtype=bool)
+    h, w = lab.shape
+    min_area = float(min_frac) * h * w
+    sizes = [(i, int((lab == i).sum())) for i in range(1, n + 1)]
+    sizes.sort(key=lambda kv: -kv[1])
+    keep = np.zeros(lab.shape, dtype=bool)
+    for i, area in sizes:
+        if area >= min_area or i == sizes[0][0]:
+            keep |= lab == i
+    return keep
+
+
+def _raster_fitted_ellipse(mask, scale=1.06):
+    """Solid PCA ellipse around a binary mask, slightly enlarged.
+
+    Used to bow long land-following sides into a broad rounded blob so the
+    hole reads like the ref (generous teal sea, no stadium-flat coasts).
+    """
+    ys, xs = np.nonzero(mask)
+    if len(xs) < 80:
+        return None
+    x = xs.astype(np.float64)
+    y = ys.astype(np.float64)
+    cx, cy = float(x.mean()), float(y.mean())
+    cov = np.cov(x - cx, y - cy)
+    try:
+        evals, evecs = np.linalg.eigh(cov)
+    except np.linalg.LinAlgError:
+        return None
+    axes = 2.0 * np.sqrt(np.maximum(evals, 1.0))
+    # Floor the minor axis so the blob cannot be flatter than ~5:4.
+    # A very elongated PCA ellipse has long sides whose radius of
+    # curvature is too large to turn 8° over 12% of W.
+    axes = np.maximum(axes, 0.85 * float(axes.max()))
+    axes = axes * float(scale)
+    yy, xx = np.indices(mask.shape)
+    relx = xx.astype(np.float64) - cx
+    rely = yy.astype(np.float64) - cy
+    lx = evecs[0, 0] * relx + evecs[1, 0] * rely
+    ly = evecs[0, 1] * relx + evecs[1, 1] * rely
+    a = max(float(axes[0]), 1.0)
+    b = max(float(axes[1]), 1.0)
+    return (lx / a) ** 2 + (ly / b) ** 2 <= 1.0
+
+
+
+_LAST_HOLE_ALPHA = None  # geometric cover (0=clear hole, 1=cloud); no puff poke
+
+
+def peek_last_hole_alpha(out_hw=None):
+    """Last unmodulated hole cover written by ``_organic_hole_cover``, or None."""
+    g = _LAST_HOLE_ALPHA
+    if g is None:
+        return None
+    arr = __import__('numpy').asarray(g, __import__('numpy').float32)
+    if out_hw is not None and arr.shape != tuple(out_hw):
+        from PIL import Image
+        import numpy as np
+        arr = np.array(
+            Image.fromarray((np.clip(arr, 0, 1) * 255).astype(np.uint8), 'L').resize(
+                (int(out_hw[1]), int(out_hw[0])), Image.BILINEAR),
+            np.float32) / 255.0
+    return arr
+
+
+def _smoothstep(x, e0, e1):
+    """Hermite smoothstep: C1, max|∇| / mean|∇| on the ramp = 1.5."""
+    import numpy as np
+    span = float(e1) - float(e0)
+    t = np.clip((np.asarray(x, np.float32) - float(e0)) / max(span, 1e-6), 0.0, 1.0)
+    return (t * t * (3.0 - 2.0 * t)).astype(np.float32)
+
+
+def _edt_sdf(inside):
+    """Signed distance of a set (positive inside). One field, not composited."""
+    import numpy as np
+    from scipy.ndimage import distance_transform_edt
+    inside = np.asarray(inside, dtype=bool)
+    if not inside.any():
+        return np.full(inside.shape, -1.0e3, np.float32)
+    if np.all(inside):
+        return np.full(inside.shape, 1.0e3, np.float32)
+    return (distance_transform_edt(inside).astype(np.float32)
+            - distance_transform_edt(~inside).astype(np.float32))
+
+
+def _sdf_curvature_limit(sdf, radius_px):
+    """Close then open the SDF so tips meet min-radius and lobe waists fill.
+
+    Applied to the continuous field; the result is still one SDF. A light
+    blur restores C1 after the EDT rebuilds.
+    """
+    import numpy as np
+    from scipy.ndimage import gaussian_filter
+    r = max(2.0, float(radius_px))
+    r_close = 0.80 * r
+    # Close (dilate then erode): fill the Florida/Gulf waist so the southern
+    # end is a smooth continuation, not a detachable lobe.
+    sdf = _edt_sdf(sdf > -r_close)
+    sdf = _edt_sdf(sdf > r_close)
+    # Open (erode then dilate): every remaining convex tip has radius >= r.
+    sdf = _edt_sdf(sdf > r)
+    sdf = _edt_sdf(sdf > -r)
+    sdf = gaussian_filter(sdf.astype(np.float32), sigma=max(2.0, 0.10 * r))
+    return sdf
+
+
+def _organic_hole_cover(h, w, contour, land=None, target_fog=0.65, displace=None,
+                        top_margin=0.0, hole_inset=0.0, puff=None):
+    """One smooth SDF hole, one hermite ramp, plate-modulated.
+
+    Dilate land by 8–12% of W and blur that signed distance (sigma ~7% of W)
+    so tips round and concavities fill in the SDF itself — no binary
+    ellipse union, no morphological opening of a thresholded mask, no
+    max/min of separately thresholded layers. Coverage is a parallel
+    offset of the same SDF. A single hermite smoothstep, whose argument
+    is displaced by plate luminance, is the only ramp.
+    """
+    global _LAST_HOLE_ALPHA
+    from scipy.ndimage import distance_transform_edt, gaussian_filter, binary_dilation
+    import numpy as np
+
+    seed = None
+    dilate_fracs = (0.08, 0.09, 0.10, 0.11, 0.12)
+    if land is not None:
+        land_b = np.asarray(land) > 0.5
+        if land_b.shape != (h, w):
+            land_b = np.array(
+                Image.fromarray(land_b.astype(np.uint8) * 255, 'L').resize((w, h), Image.NEAREST)
+            ) > 127
+        land_b = _keep_large_land(land_b)
+        if contour:
+            guide = _raster_contour(h, w, contour, top_margin=0.0)
+            near = binary_dilation(guide > 0.35, structure=_disk_radius_px(0.06 * w))
+            hugged = land_b & near
+            if float(hugged.mean()) >= 0.04:
+                land_b = hugged
+        if float(land_b.mean()) >= 0.04:
+            seed = land_b
+    if seed is None:
+        if contour:
+            guide = _raster_contour(h, w, contour, top_margin=0.0)
+            seed = guide > 0.5
+            dilate_fracs = (0.00, 0.02, 0.04)
+        else:
+            _LAST_HOLE_ALPHA = np.ones((h, w), np.float32)
+            return np.ones((h, w), np.float32)
+
+    if seed.any() and (~seed).any():
+        dist_sea = distance_transform_edt(~seed).astype(np.float32)
+    else:
+        dist_sea = np.zeros((h, w), np.float32)
+
+    # Working-res fade matching the approved 10–90% width of a 160 px
+    # linear ramp at 1080 (hermite 10–90 is ~0.608 of the 0–100 width).
+    fade = 160.0 * (float(w) / 1080.0)
+    sigma = 0.070 * float(w)
+    min_radius = 0.06 * float(w)
+
+    pv = None
+    if puff is not None:
+        pv = np.clip(np.asarray(puff, np.float32), 0.0, 1.0)
+        if pv.shape != (h, w):
+            pv = np.array(
+                Image.fromarray((np.clip(pv, 0, 1) * 255).astype(np.uint8), 'L').resize(
+                    (w, h), Image.BILINEAR),
+                np.float32) / 255.0
+
+    def coverage_of(cover):
+        if pv is not None:
+            puff_fn = 0.12 + 0.88 * np.power(pv, 0.75)
+            lift = cover * cover * (3.0 - 2.0 * cover)
+            pred = cover * (puff_fn * (1.0 - lift) + 0.94 * lift)
+            return float((pred > 0.42).mean())
+        return float((cover > 0.40).mean())
+
+    def build_sdf(dfrac):
+        # Smooth SDF of dilated land (positive inside the hole), then apply
+        # the curvature limit to that same field.
+        raw = (dfrac * float(w) + 0.5) - dist_sea
+        sdf = gaussian_filter(raw.astype(np.float32), sigma=sigma)
+        return _sdf_curvature_limit(sdf, min_radius)
+
+    def covers_from_sdf(sdf):
+        geom = _smoothstep(-sdf, -0.5 * fade, 0.5 * fade)
+        if pv is None:
+            return geom, geom
+        poke = (pv - 0.38) * (0.62 * fade)
+        vis = _smoothstep(-sdf + poke, -0.5 * fade, 0.5 * fade)
+        return vis, geom
+
+    best_err, best, best_geom = 9.0, None, None
+    for dfrac in dilate_fracs:
+        sdf_base = build_sdf(dfrac)
+        lo, hi = -0.06 * float(w), 0.16 * float(w)
+        for _ in range(11):
+            mid = 0.5 * (lo + hi)
+            vis, geom = covers_from_sdf(sdf_base - mid)
+            cov = coverage_of(vis)
+            err = abs(cov - float(target_fog))
+            if err < best_err:
+                best_err, best, best_geom = err, vis, geom
+            if cov > float(target_fog):
+                hi = mid  # too much cloud → grow hole (smaller m)
+            else:
+                lo = mid
+    if best is None:
+        best = np.ones((h, w), np.float32)
+        best_geom = best
+    _LAST_HOLE_ALPHA = np.clip(best_geom, 0.0, 1.0).astype(np.float32)
+    return np.clip(best, 0.0, 1.0).astype(np.float32)
+
+
+
+_TONE_TARGET_CACHE = None
+
+
+def _load_tone_target(preset=None):
+    """Lab CDFs for cloud-region histogram match (luminance + chroma).
+
+    Prefers CDFs passed on the extra/preset (per-timestamp register);
+    falls back to assets/clouds/tone_target.json baked from the flow refs.
+    """
+    global _TONE_TARGET_CACHE
+    import numpy as np
+    if preset:
+        l_cdf = preset.get('tone_l_cdf')
+        a_cdf = preset.get('tone_a_cdf')
+        b_cdf = preset.get('tone_b_cdf')
+        if l_cdf is not None and a_cdf is not None and b_cdf is not None:
+            l_range = preset.get('tone_l_range') or (0.0, 100.0)
+            ab_range = preset.get('tone_ab_range') or (-40.0, 40.0)
+            out = {
+                'l_cdf': np.asarray(l_cdf, np.float64),
+                'a_cdf': np.asarray(a_cdf, np.float64),
+                'b_cdf': np.asarray(b_cdf, np.float64),
+                'l_range': tuple(l_range),
+                'ab_range': tuple(ab_range),
+            }
+            for k in ('a_mean', 'a_std', 'b_mean', 'b_std'):
+                if preset.get(k) is not None or preset.get('tone_' + k) is not None:
+                    out[k] = float(preset.get('tone_' + k) if preset.get('tone_' + k) is not None else preset.get(k))
+            return out
+    if _TONE_TARGET_CACHE is not None:
+        return _TONE_TARGET_CACHE
+    try:
+        import json
+        path = Path(__file__).resolve().parent.parent / 'assets' / 'clouds' / 'tone_target.json'
+        data = json.loads(path.read_text())
+        _TONE_TARGET_CACHE = {
+            'l_cdf': np.asarray(data['l_cdf'], np.float64),
+            'a_cdf': np.asarray(data['a_cdf'], np.float64),
+            'b_cdf': np.asarray(data['b_cdf'], np.float64),
+            'l_range': tuple(data.get('l_range') or (0.0, 100.0)),
+            'ab_range': tuple(data.get('ab_range') or (-40.0, 40.0)),
+            'a_mean': data.get('a_mean'),
+            'a_std': data.get('a_std'),
+            'b_mean': data.get('b_mean'),
+            'b_std': data.get('b_std'),
+        }
+        return _TONE_TARGET_CACHE
+    except Exception:
+        return None
+
+
+def _channel_cdf(vals, lo, hi, bins=256):
+    import numpy as np
+    hist, _ = np.histogram(np.asarray(vals, np.float64), bins=int(bins), range=(float(lo), float(hi)))
+    cdf = np.cumsum(hist).astype(np.float64)
+    total = float(cdf[-1])
+    if total <= 0:
+        return np.linspace(0.0, 1.0, int(bins))
+    cdf = cdf / total
+    cdf = cdf * (1.0 - 1e-6) + np.linspace(0.0, 1e-6, int(bins))
+    cdf[-1] = 1.0
+    return cdf
+
+
+def _match_channel(field, mask, target_cdf, lo, hi):
+    """Histogram-match one Lab channel; curve from mask, applied everywhere."""
+    import numpy as np
+    tgt = np.asarray(target_cdf, np.float64)
+    bins = int(tgt.size)
+    src = field[mask]
+    src_cdf = _channel_cdf(src, lo, hi, bins=bins)
+    xs = np.linspace(float(lo), float(hi), bins)
+    p = np.interp(field, xs, src_cdf)
+    return np.interp(p, tgt, xs).astype(np.float32)
+
+
+def _match_chroma_moments(channel, mask, tgt_mean, tgt_std):
+    """Shift/scale one chroma channel so mask pixels match target mean/std."""
+    import numpy as np
+    src = channel[mask]
+    mu = float(src.mean())
+    sd = float(src.std())
+    if tgt_mean is None:
+        return channel
+    if tgt_std is None or tgt_std <= 1e-6 or sd <= 1e-6:
+        return (channel + (float(tgt_mean) - mu)).astype(np.float32)
+    scale = float(tgt_std) / sd
+    # Don't expand chroma — only compress toward the softer ref.
+    scale = min(scale, 1.0)
+    return ((channel - mu) * scale + float(tgt_mean)).astype(np.float32)
+
+
+def _match_cloud_tone(rgb, sample_mask, target, hf=0.0, puff=0.0, puff_px=90.0):
+    """Match cloud-layer luminance (histogram) and chroma (mean/std) to the ref.
+
+    Full independent CDF matching of a* and b* produced out-of-gamut purple
+    patches, so chroma uses moment matching only. Optional ``hf`` mildly
+    attenuates fine detail; ``puff`` reduces billow-band contrast (used when
+    that band's spectrum fraction is still high).
+    """
+    import numpy as np
+    if target is None:
+        return rgb
+    mask = np.asarray(sample_mask, dtype=bool)
+    if int(mask.sum()) < 200:
+        return rgb
+    try:
+        from skimage.color import rgb2lab, lab2rgb
+    except Exception:
+        return rgb
+    arr = np.clip(np.asarray(rgb, np.float32), 0.0, 255.0)
+    lab = rgb2lab(arr / 255.0).astype(np.float32)
+    l_lo, l_hi = target['l_range']
+    lab[:, :, 0] = _match_channel(lab[:, :, 0], mask, target['l_cdf'], l_lo, l_hi)
+    lab[:, :, 1] = _match_chroma_moments(
+        lab[:, :, 1], mask, target.get('a_mean'), target.get('a_std'))
+    lab[:, :, 2] = _match_chroma_moments(
+        lab[:, :, 2], mask, target.get('b_mean'), target.get('b_std'))
+    out = np.clip(lab2rgb(np.clip(lab, [-0, -80, -80], [100, 80, 80])) * 255.0,
+                  0.0, 255.0).astype(np.float32)
+    # Stay on the cloud side of classify's sea test (g < r+18) so the
+    # lighter matched fade does not get counted as open ocean.
+    out[:, :, 1] = np.minimum(out[:, :, 1], out[:, :, 0] + 15.0)
+    hf = float(hf or 0.0)
+    if hf > 1e-4:
+        from scipy.ndimage import gaussian_filter
+        blur = gaussian_filter(out, sigma=(2.2, 2.2, 0))
+        out = out * (1.0 - hf) + blur * hf
+    puff = float(puff or 0.0)
+    if puff > 1e-4:
+        from scipy.ndimage import gaussian_filter
+        wl = max(24.0, float(puff_px or 90.0))
+        sig_hi = max(2.0, (wl / np.sqrt(2.0)) / 2.8)
+        sig_lo = max(sig_hi + 0.5, (wl * np.sqrt(2.0)) / 2.8)
+        bp = gaussian_filter(out, sigma=(sig_hi, sig_hi, 0)) - gaussian_filter(
+            out, sigma=(sig_lo, sig_lo, 0))
+        out = out - puff * bp
+    return np.clip(out, 0.0, 255.0).astype(np.float32)
+
+
+def _tint_photo_n(n, lit, belly):
+    rgb = np.empty(n.shape + (3,), np.float32)
+    lit = np.asarray(lit, np.float32)
+    belly = np.asarray(belly, np.float32)
+    for i in range(3):
+        rgb[:, :, i] = belly[i] + (lit[i] - belly[i]) * n
+    return rgb
+
+
+def draw_clouds(fr, view, e, t):
+    """Puffy cumulus from a vendored video/photo plate (550af7e compositor).
+
+    Video frames live under assets/clouds/ and are listed in LICENSES.md.
+    Composite: plate luminance, mirror mosaic, soft SDF hole. No procedural
+    cells, Voronoi or noise. Never sample QA/refs or extracted ref plates.
+
+    Optional e['texture'] is allowed only for vendored CC0/public-domain files
+    under assets/ (not QA/refs or extracted ref plates).
+    """
+    al, _ = env(t, e['a'], e['b'], 0.20, 0.18)
+    if al <= 0:
+        return
+    tex = e.get('texture')
+    if tex:
+        path = Path(tex)
+        ok = path.is_file() and ('/assets/' in str(path).replace('\\', '/'))
+        ok = ok and ('cloud_plates' not in str(path)) and ('/refs/' not in str(path))
+        if ok:
+            plate = Image.open(path).convert('RGBA')
+            if plate.size != (W, H):
+                plate = plate.resize((W, H), Image.BILINEAR)
+            if al < 0.999:
+                arr = np.asarray(plate).copy()
+                arr[:, :, 3] = (arr[:, :, 3].astype(np.float32) * al).astype(np.uint8)
+                plate = Image.fromarray(arr, 'RGBA')
+            fr.alpha_composite(plate)
+            return
+    preset = dict(CLOUD_PRESETS.get(e.get('preset') or 'brazil_puff') or CLOUD_PRESETS['brazil_puff'])
+    for k in ('density', 'softness', 'color', 'window', 'drift', 'alpha',
+              'target_coverage', 'lit', 'belly', 'seed', 'puff_cells', 'match_rgb',
+              'clear_contour', 'hole_inset', 'top_margin', 'cloud_gap', 'cloud_unsharp',
+              'tone_l_cdf', 'tone_a_cdf', 'tone_b_cdf', 'tone_l_range', 'tone_ab_range',
+              'tone_hf', 'tone_puff', 'tone_a_mean', 'tone_a_std', 'tone_b_mean', 'tone_b_std'):
+        if e.get(k) is not None:
+            preset[k] = e[k]
+    h2, w2 = H // 2, W // 2
+    drift = float(preset.get('drift') or 5.5)
+    seed = int(e.get('seed') or preset.get('seed') or 11)
+    # Keep the approved heap scale (user: plate and deck stay).
+    puff_px = float(preset.get('puff_px') or 80.0)
+    photo_n = _photo_height_field(h2, w2, seed, puff_px=puff_px, t=t)
+    if photo_n is None:
+        return
+    density = photo_n
+    window = preset.get('window') or (0.50, 0.40, 0.36, 0.22)
+    contour = preset.get('clear_contour')
+    target_fog = float(preset.get('target_coverage') if preset.get('target_coverage') is not None else 0.65)
+    land = _land_from_frame(fr, h2, w2)
+    if contour or float(land.mean()) > 0.08:
+        cover = _organic_hole_cover(
+            h2, w2, contour, land=land, target_fog=target_fog, displace=None,
+            top_margin=0.0,
+            hole_inset=float(preset.get('hole_inset') or 0.0),
+            puff=photo_n)
+        ell = None
+        cover_comp = 1.0
+    else:
+        cover, ell = _window_cover(h2, w2, window, softness=preset.get('softness') or 0.38,
+                                  irreg=density)
+        cover_comp = 0.91
+    puff = density  # full-contrast height for shading
+    density = density * (0.12 + 0.88 * cover)
+    def _alpha_natural(thr=None):
+        # One field: puff-modulated at the hole edge (so the fade breaks
+        # into billows) and smoothly opaque in deep cloud. The lift is a
+        # hermite of the same cover — no max() with a second threshold.
+        a = np.clip(cover, 0.0, 1.0)
+        puff_fn = 0.12 + 0.88 * np.power(np.clip(puff, 0.0, 1.0), 0.75)
+        lift = a * a * (3.0 - 2.0 * a)
+        a = a * (puff_fn * (1.0 - lift) + 0.94 * lift)
+        a = np.clip(a * float(preset.get('density') or 1.0), 0.0, 1.0)
+        return np.clip(a, 0.0, 1.0)
+    # One alpha field: the SDF smoothstep (already puff-displaced) times
+    # plate luminance. No opacity-floor layer — that drew the ghost ring.
+    alpha_n = _alpha_natural()
+    lit = np.array(preset.get('lit') or (88, 100, 116), np.float32)
+    belly = np.array(preset.get('belly') or preset.get('color') or (46, 56, 70), np.float32)
+    # Keep the slate tone but do not crush billow contrast: a real rim /
+    # crevice gap at the puff scale, from the plate (not a cell painter).
+    mid = 0.5 * (lit + belly)
+    gap = 28.0
+    gap_b = 34.0
+    lit = np.clip(mid + np.maximum(lit - mid, gap), 48, 175)
+    belly = np.clip(mid - np.maximum(mid - belly, gap_b), 18, 95)
+    rgb = _tint_photo_n(photo_n, lit, belly)
+    match = preset.get('match_rgb') or preset.get('color')
+    if match is not None:
+        vis = alpha_n > 0.45
+        if int(vis.sum()) > 50:
+            # Median, not mean: isolation makes a dark-valley-skewed
+            # distribution whose mean-shift flattened 뭉글뭉글 contrast.
+            cur = np.median(rgb[vis], axis=0)
+            rgb = rgb + (np.array(match, np.float32) - cur)
+    # Even a slow left/right luminance envelope (t25 right-third) without
+    # flattening the billow mounds (large-sigma column trend only).
+    try:
+        from scipy.ndimage import gaussian_filter1d
+        lum = rgb.mean(axis=2)
+        wt = alpha_n
+        col = (lum * wt).sum(axis=0) / np.maximum(wt.sum(axis=0), 1e-3)
+        valid = wt.sum(axis=0) > (0.05 * rgb.shape[0])
+        if int(valid.sum()) > 12:
+            trend = gaussian_filter1d(col, sigma=max(22.0, rgb.shape[1] * 0.10))
+            target = float(np.median(col[valid]))
+            rgb = rgb + (target - trend)[None, :, None]
+    except Exception:
+        pass
+    # Only lift a leftover lighter strip in the top ~15% — a full-frame
+    # row/column flatten was erasing the large billow mounds themselves.
+    try:
+        from scipy.ndimage import gaussian_filter1d
+        lum = rgb.mean(axis=2)
+        wt = alpha_n
+        row = (lum * wt).sum(axis=1) / np.maximum(wt.sum(axis=1), 1e-3)
+        thick = wt.sum(axis=1) > (0.25 * rgb.shape[1])
+        top_n = max(8, int(0.16 * rgb.shape[0]))
+        if int(thick[:top_n].sum()) > 6:
+            trend = gaussian_filter1d(row, sigma=80)
+            target = float(np.median(trend[thick]))
+            fade = np.clip(1.0 - (np.arange(rgb.shape[0]) / float(top_n)), 0.0, 1.0)
+            rgb = rgb + ((target - trend) * fade)[:, None, None]
+    except Exception:
+        pass
+    # Billow-scale clarity only (around W/12 at working res), never a fine
+    # 14 px unsharp that carves cells.
+    try:
+        from scipy.ndimage import gaussian_filter
+        sig = max(6.0, (w2 / 6.0) / 2.8)
+        amt = 0.90
+        blur = gaussian_filter(rgb, sigma=(sig, sig, 0))
+        sharp = np.clip(blur + amt * (rgb - blur), 0, 255)
+        wgt = np.clip((cover - 0.20) / 0.28, 0.0, 1.0)[:, :, None]
+        rgb = rgb * (1.0 - wgt) + sharp * wgt
+        n3 = photo_n[:, :, None]
+        rgb = rgb * (0.84 + 0.16 * n3)
+    except Exception:
+        pass
+    # Tone match last, on the cloud layer only: lift shadows / compress
+    # contrast / shift chroma toward the ref cloud region. Hole alpha and
+    # the plate source stay untouched.
+    try:
+        target = _load_tone_target(preset)
+        vis = alpha_n > 0.45
+        rgb = _match_cloud_tone(
+            rgb, vis, target,
+            hf=float(preset.get('tone_hf') or 0.0),
+            puff=float(preset.get('tone_puff') or 0.0),
+            puff_px=float(preset.get('puff_px') or 80.0) * (float(rgb.shape[1]) / 540.0))
+    except Exception:
+        pass
+    # Mild hole-rim soften only — the previous 0.28 slate mix flattened puffs
+    # into a translucent band around the hole.
+    try:
+        from scipy.ndimage import gaussian_filter
+        rim = np.clip(1.0 - np.abs(cover - 0.42) / 0.34, 0.0, 1.0)
+        a_blur = gaussian_filter(alpha_n, sigma=3.0)
+        alpha_n = alpha_n * (1.0 - 0.35 * rim) + a_blur * (0.35 * rim)
+    except Exception:
+        pass
+    layer = np.zeros((h2, w2, 4), np.uint8)
+    layer[:, :, :3] = np.clip(rgb, 0, 255).astype(np.uint8)
+    layer[:, :, 3] = np.clip(alpha_n * 255.0 * float(preset.get('alpha') or 0.99) * al, 0, 255).astype(np.uint8)
+    ov = Image.fromarray(layer, 'RGBA').resize((W, H), Image.BILINEAR)
+    ov = ov.filter(ImageFilter.GaussianBlur(radius=0.50 if photo_n is not None else 0.9))
+    fr.alpha_composite(ov)
+
+
+
+def _catmull_rom(pts, n=16, closed=False, alpha=0.5):
+    """Dense centripetal Catmull-Rom (alpha=0.5) — less overshoot than uniform."""
+    if len(pts) < 3:
+        return list(pts)
+    P = list(pts)
+    if closed:
+        P = [P[-1]] + P + [P[0], P[1]]
+    else:
+        P = [P[0]] + P + [P[-1]]
+
+    def _tj(ti, pa, pb):
+        dx, dy = pb[0] - pa[0], pb[1] - pa[1]
+        return ti + (dx * dx + dy * dy) ** (alpha * 0.5)
+
+    out = []
+    for i in range(1, len(P) - 2):
+        p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
+        t0 = 0.0
+        t1 = _tj(t0, p0, p1)
+        t2 = _tj(t1, p1, p2)
+        t3 = _tj(t2, p2, p3)
+        if t2 - t1 < 1e-9:
+            out.append(p1)
+            continue
+        steps = n if i < len(P) - 3 else n + 1
+        for j in range(steps):
+            t = t1 + (t2 - t1) * (j / float(n))
+            def _lerp(pa, pb, ta, tb, tt):
+                if abs(tb - ta) < 1e-9:
+                    return pa
+                u = (tt - ta) / (tb - ta)
+                return (pa[0] + (pb[0] - pa[0]) * u, pa[1] + (pb[1] - pa[1]) * u)
+            a1 = _lerp(p0, p1, t0, t1, t)
+            a2 = _lerp(p1, p2, t1, t2, t)
+            a3 = _lerp(p2, p3, t2, t3, t)
+            b1 = _lerp(a1, a2, t0, t2, t)
+            b2 = _lerp(a2, a3, t1, t3, t)
+            out.append(_lerp(b1, b2, t1, t2, t))
+    return out
+
+
+def GoldPath(ll, a, b, width=10, col=None, host=None, txt='path',
+             smooth=True, closed=False):
+    """Screen polyline through (lon,lat) points — ref3 t8 yellow city path."""
+    e = dict(kind=KIND_PATH, ll=[(float(p[0]), float(p[1])) for p in ll],
+             a=a, b=b, width=int(width), col=tuple(col or (255, 220, 40)),
+             txt=txt, layer='top', chrome=True,
+             smooth=bool(smooth), closed=bool(closed))
+    return _emit(e, host)
+
+
+def draw_path(fr, view, e, t):
+    from .core import env as _env
+    al, _sc = _env(t, e['a'], e['b'], 0.30, 0.15)
+    if al <= 0:
+        return
+    pts = [view(lo, la) for lo, la in (e.get('ll') or [])]
+    if len(pts) < 2:
+        return
+    if e.get('smooth', True) and len(pts) >= 3:
+        pts = _catmull_rom(pts, n=18, closed=bool(e.get('closed')))
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(fr, 'RGBA')
+    w = max(4, int(e.get('width') or 10))
+    col = tuple(e.get('col') or (255, 220, 40))
+    d.line(pts, fill=(20, 16, 0, int(160 * al)), width=w + 6, joint='curve')
+    d.line(pts, fill=col + (int(240 * al),), width=w, joint='curve')
+
+
+def _hammer_sickle_sprite(d=200):
+    """PD hammer-and-sickle + five-point star, gold, with a soft glow."""
+    d = max(64, int(d))
+    key = ('_hs', d)
+    hit = getattr(_hammer_sickle_sprite, '_cache', {}).get(key)
+    if hit is not None:
+        return hit
+    import cairosvg
+    from io import BytesIO
+    svg = Path(__file__).resolve().parents[1] / 'assets' / 'emblems' / 'hammer_sickle.svg'
+    raw = svg.read_text()
+    # drop the red field so we get a transparent gold glyph
+    raw = raw.replace('fill:#cc0000', 'fill:#cc0000;fill-opacity:0')
+    png = cairosvg.svg2png(bytestring=raw.encode('utf-8'), output_width=d, output_height=d)
+    glyph = Image.open(BytesIO(png)).convert('RGBA')
+    arr = np.asarray(glyph).copy()
+    # keep yellow / gold; punch remaining red field
+    r, g, b, a = arr[:,:,0], arr[:,:,1], arr[:,:,2], arr[:,:,3]
+    red_field = (r > 140) & (g < 80) & (b < 80)
+    arr[red_field, 3] = 0
+    glyph = Image.fromarray(arr, 'RGBA')
+    # five-point star above the emblem, same gold
+    star_h = int(d * 0.28)
+    star = Image.new('RGBA', (d, star_h + 8), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(star)
+    cx, cy, rad = d / 2.0, star_h * 0.55, star_h * 0.42
+    pts = []
+    for i in range(5):
+        a0 = math.radians(-90 + i * 72)
+        a1 = math.radians(-90 + i * 72 + 36)
+        pts.append((cx + rad * math.cos(a0), cy + rad * math.sin(a0)))
+        pts.append((cx + rad * 0.40 * math.cos(a1), cy + rad * 0.40 * math.sin(a1)))
+    sd.polygon(pts, fill=(255, 215, 0, 255))
+    # stack star above glyph
+    canvas = Image.new('RGBA', (d, d + star_h // 2), (0, 0, 0, 0))
+    canvas.alpha_composite(star, (0, 0))
+    canvas.alpha_composite(glyph, (0, star_h // 3))
+    # Larger additive yellow bloom: pad the canvas, paint a wide radial
+    # halo, then a blurred glyph glow (ref3 t4 neon emblem).
+    pad = max(48, int(d * 0.95))
+    padded = Image.new('RGBA', (canvas.width + 2 * pad, canvas.height + 2 * pad),
+                       (0, 0, 0, 0))
+    padded.alpha_composite(canvas, (pad, pad))
+    ow, oh = padded.size
+    yy, xx = np.mgrid[0:oh, 0:ow]
+    cx, cy = ow / 2.0, oh / 2.0
+    dist = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / float(max(d, 1))
+    halo = np.clip((1.85 - dist) / 1.85, 0, 1) ** 1.45
+    core = np.clip((0.85 - dist) / 0.85, 0, 1) ** 0.85
+    radial = np.zeros((oh, ow, 4), np.float32)
+    radial[:, :, 0] = np.clip(halo * 255 + core * 50, 0, 255)
+    radial[:, :, 1] = np.clip(halo * 245 + core * 60, 0, 255)
+    radial[:, :, 2] = np.clip(halo * 30 + core * 10, 0, 90)
+    radial[:, :, 3] = np.clip(halo * 190 + core * 120, 0, 240)
+    def _yellow_glow(src, radius, alpha=1.0):
+        g = src.filter(ImageFilter.GaussianBlur(radius=radius))
+        arr = np.asarray(g).copy().astype(np.float32)
+        arr[:, :, 0] = np.clip(arr[:, :, 0] * 1.25 + 60, 0, 255)
+        arr[:, :, 1] = np.clip(arr[:, :, 1] * 1.22 + 50, 0, 255)
+        arr[:, :, 2] = np.clip(arr[:, :, 2] * 0.22, 0, 60)
+        arr[:, :, 3] = np.clip(arr[:, :, 3] * alpha * 1.65, 0, 255)
+        return Image.fromarray(arr.astype(np.uint8), 'RGBA')
+    bloom = _yellow_glow(padded, max(28, d // 5), alpha=0.95)
+    tight = _yellow_glow(padded, max(10, d // 12), alpha=1.0)
+    out = Image.new('RGBA', padded.size, (0, 0, 0, 0))
+    out.alpha_composite(Image.fromarray(radial.astype(np.uint8), 'RGBA'))
+    out.alpha_composite(bloom)
+    out.alpha_composite(tight)
+    out.alpha_composite(padded)
+    cache = getattr(_hammer_sickle_sprite, '_cache', {})
+    cache[key] = out
+    _hammer_sickle_sprite._cache = cache
+    return out
+
+
+def HammerSickle(lon, lat, a, b, d=200, host=None, txt='emblem'):
+    """Glowing gold hammer, sickle and star on western Russia (ref3 t4)."""
+    e = dict(kind='factory_emblem', lon=float(lon), lat=float(lat), a=a, b=b,
+             d=int(d), txt=txt, layer='top', chrome=True)
+    return _emit(e, host)
+
+
+def draw_emblem(fr, view, e, t):
+    if t < e['a'] or t > e['b']:
+        return
+    al, sc = env(t, e['a'], e['b'], 0.22, 0.18)
+    if al <= 0:
+        return
+    x, y = view(e['lon'], e['lat'])
+    spr = _hammer_sickle_sprite(int(e.get('d') or 200))
+    # Additive composite so the yellow bloom actually lights the land.
+    _paste_additive(fr, spr, x, y, al)
+
+
+
 DRAW = {
     KIND_RINGS: draw_rings,
+    KIND_PROP: draw_prop,
     KIND_STAMP: draw_stamp,
     KIND_COUNT: draw_count,
     KIND_MEDAL: draw_medallion,
@@ -902,4 +2708,10 @@ DRAW = {
     KIND_INSET: draw_inset,
     KIND_STATPILLS: draw_statpills,
     KIND_MERIDIAN: draw_meridian,
+    KIND_PATH: draw_path,
+    'factory_emblem': draw_emblem,
+    KIND_GRADE: draw_grade,
+    KIND_CLOUDS: draw_clouds,
+    KIND_PARCHMENT: draw_parchment,
+    KIND_BASEMAP: draw_basemap,
 }

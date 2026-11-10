@@ -1,0 +1,23 @@
+# Stage A copy metric
+
+Gate: SSIM ≥ 0.80 AND MAE ≤ 0.08 AND coastline **median** chamfer ≤ max(8.64 px, NE-structural-floor median) AND p90 ≤ max(24, NE-structural-floor p90 + 6) AND caption IoU ≥ 0.80 AND (if ref clouds ≥ 20%) coverage within ±5 pp AND billow-band contrast (around the ref dominant puff scale) within ±20% of the ref AND billow-band spectrum energy (same band) within ±20% of the ref AND cloud-mask luminance histogram correlation ≥ 0.85 AND darkest 2% of the cloud region no darker than the ref darkest 2% minus 10 L* AND 99th-percentile gradient in the cloud region ≤ 1.3× the ref AND over every 12% of W of hole-contour arc length the tangent turns ≥ 8° AND no hole-contour corner is sharper than 120° interior AND hole-edge 10–90% luminance ramp along normals within ±25% of the ref AND min hole-contour radius of curvature ≥ 6% of W AND cloud alpha is C1-smooth (99.9th-percentile |∇alpha| over the frame ≤ 1.5× the mean |∇alpha| inside the ramp band, and no closed iso-line of alpha outside the ramp band). Clouds are a vendored video/photo plate (no procedural cells, Voronoi or noise). Street-level (hd ≤ 0.20°, legal S2+OSM vs an Esri-looking ref): SSIM ≥ street-floor SSIM − 0.02 instead of the absolute 0.80, and MAE is not gated. The street floor is the same camera rendered with our legal stack (Sentinel-2 cloudless + OSM). Registration still uses the coast limits. Every chrome element (dates, rings, medallions, corridor, labels) must be present with matched position/size (IoU ≥ 0.8). Legal sources stay mandatory; Esri tiles stay forbidden. By-eye review is required. The NE-structural-floor is the chamfer of the style-smoothed NE land mask vs the classified ref at the locked camera (see HARVEST_SPEC). Mean chamfer is reported but not gated (long tails from islands / leftover ink). Edge-IoU @ 6 px is reported but not a gate (see HARVEST_SPEC projection test).
+A bright diff is a fail. Clouds must read as puffy cumulus, not flat fog.
+
+| module | t | SSIM | MAE | med | p90 | p90 lim | floor p90 | mean | edgeIoU | capIoU | fog ref/copy | cloudSSIM | cCon ref/copy | spec ref/copy | hist | darkP2 ref/copy | gradP99 ref/copy | scale | turn | gate |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---|---:|---|---:|---|---:|---|---:|---|---:|---|
+| flow | 4.0 | 0.873 | 0.056 | 6.27px | 24.95px | 27.12px | 21.12px | 10.78px | 0.296 | 0.945 | 70.7% / 69.1% | 0.946 | 3.66/4.18 | 0.34/0.23 | 0.996 | 24.1/24.9 | 3.61/3.00 | 193px | ok 17.6deg/146int ramp 102/90px R 103px ok | **FAIL** |
+| flow | 6.8 | 0.840 | 0.064 | 9.53px | 33.31px | 39.62px | 33.62px | 14.35px | 0.234 | 0.938 | 58.2% / 56.4% | 0.956 | 5.48/4.90 | 0.18/0.27 | 0.971 | 24.1/25.8 | 2.50/3.35 | 269px | ok 25.3deg/156int ramp 84/70px R 145px ok | **FAIL** |
+| heatmap | 4.0 | 0.667 | 0.095 | 17.36px | 260.96px | 221.42px | 215.42px | 66.76px | 0.134 | 0.000 |  |  |  |  |  |  |  |  |  | **FAIL** |
+| heatmap | 6.8 | 0.066 (fl 0.066) | 0.250 | 3.00px | 11.54px |  |  | 4.65px | 0.569 | 1.000 |  |  |  |  |  |  |  |  |  | **PASS** |
+| label | 4.0 | 0.066 (fl 0.066) | 0.251 | 3.08px | 12.02px |  |  | 4.80px | 0.561 | 1.000 |  |  |  |  |  |  |  |  |  | **PASS** |
+| label | 6.8 | 0.601 | 0.134 | 7.95px | 52.98px | 363.76px | 357.76px | 19.25px | 0.319 | 0.823 |  |  |  |  |  |  |  |  |  | **FAIL** |
+| camera | 4.0 | 0.684 | 0.130 | 20.78px | 124.24px | 135.00px | 129.00px | 44.31px | 0.148 | 0.000 |  |  |  |  |  |  |  |  |  | **FAIL** |
+| camera | 9.2 | 0.068 (fl 0.069) | 0.252 | 3.00px | 12.08px |  |  | 4.85px | 0.565 | 1.000 |  |  |  |  |  |  |  |  |  | **PASS** |
+| network | 4.0 | 0.508 | 0.231 | 41.33px | 124.69px | 86.02px | 80.02px | 53.50px | 0.099 | 0.710 |  |  |  |  |  |  |  |  |  | **FAIL** |
+| network | 6.8 | 0.591 | 0.188 | 92.89px | 230.30px | 116.80px | 110.80px | 110.53px | 0.036 | 0.847 |  |  |  |  |  |  |  |  |  | **FAIL** |
+| timeline | 4.0 | 0.462 | 0.230 | 8.14px | 60.52px | 137.80px | 131.80px | 21.78px | 0.269 | 0.000 |  |  |  |  |  |  |  |  |  | **FAIL** |
+| timeline | 6.8 | 0.399 | 0.223 | 9.20px | 57.70px | 652.65px | 646.65px | 20.62px | 0.230 | 0.000 |  |  |  |  |  |  |  |  |  | **FAIL** |
+| boundary | 4.0 | 0.618 | 0.156 | 8.68px | 70.85px | 194.23px | 188.23px | 25.64px | 0.295 | 0.000 |  |  |  |  |  |  |  |  |  | **FAIL** |
+| boundary | 6.8 | 0.618 | 0.156 | 8.68px | 70.85px | 194.23px | 188.23px | 25.64px | 0.295 | 0.000 |  |  |  |  |  |  |  |  |  | **FAIL** |
+| story | 4.0 | 0.060 (fl 0.058) | 0.244 | 2.58px | 10.70px |  |  | 4.35px | 0.600 | 1.000 |  |  |  |  |  |  |  |  |  | **PASS** |
+| story | 6.8 | 0.606 | 0.171 | 9.66px | 76.54px | 192.22px | 186.22px | 26.29px | 0.271 | 0.000 |  |  |  |  |  |  |  |  |  | **FAIL** |

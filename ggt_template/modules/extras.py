@@ -31,6 +31,7 @@ KIND_GRADE = 'factory_grade'
 KIND_CLOUDS = 'factory_clouds'
 KIND_PARCHMENT = 'factory_parchment'
 KIND_BASEMAP = 'factory_basemap'
+KIND_PATH = 'factory_path'
 
 MONTHS = ['January','February','March','April','May','June',
           'July','August','September','October','November','December']
@@ -65,16 +66,24 @@ def _emit(e, host):
 RING_GOLD = (202, 167, 54)
 
 RING_ORANGE = (210, 168, 48)  # measured ref4 f_0055 / dive t8.50 ring RGB ~ (202, 160, 50)
+# Inner-arc median on f_0055 is ~(227, 177, 34); authored hotter so blur/composite lands there.
+RING_ORANGE_INNER = (242, 176, 22)
+
 
 def TargetRings(lon, lat, a, b, n=3, outer_px=450, stroke=8, col=None,
                 spin_deg_s=20, expand=(20, 160), host=None, txt='rings',
-                style='solid', dashes=8, gap_frac=0.30):
+                style='solid', dashes=8, gap_frac=0.30, col_inner=None,
+                strokes=None, gap_fracs=None, core_px=None):
     e = dict(kind=KIND_RINGS, lon=float(lon), lat=float(lat), a=a, b=b,
              n=int(n), outer_px=int(outer_px), stroke=int(stroke),
              col=tuple(col or RING_GOLD), spin=float(spin_deg_s),
              expand=tuple(expand), txt=txt, layer='over',
              style=str(style or 'solid'), dashes=int(dashes),
-             gap_frac=float(gap_frac))
+             gap_frac=float(gap_frac),
+             col_inner=tuple(col_inner) if col_inner is not None else None,
+             strokes=tuple(int(s) for s in strokes) if strokes else None,
+             gap_fracs=tuple(float(g) for g in gap_fracs) if gap_fracs else None,
+             core_px=float(core_px) if core_px is not None else None)
     return _emit(e, host)
 
 
@@ -89,7 +98,7 @@ def draw_rings(fr, view, e, t):
     outer = float(e.get('outer_px') or 360)
     # measured outer width ~360–420 px on the 1080 frame (f_0055)
     outer = max(240.0, min(480.0, outer))
-    stroke = max(6, min(42, int(e.get('stroke') or 8)))
+    stroke = max(6, min(80, int(e.get('stroke') or 8)))
     col = e.get('col') or RING_GOLD
     exp0, exp1 = e.get('expand') or (20, 160)
     grow = ease(min(1.0, max(0.0, (t - e['a']) / 0.55)))
@@ -102,20 +111,28 @@ def draw_rings(fr, view, e, t):
         frac = (i + 1) / n
         r = (exp0 + (outer / 2 - exp0) * grow) * frac
         r = max(8.0, r)
-        rgba = (int(col[0]), int(col[1]), int(col[2]), int((220 - 28 * i) * al))
+        use = col
+        ci = e.get('col_inner')
+        if ci and i < n - 1:
+            use = ci
+        rgba = (int(use[0]), int(use[1]), int(use[2]), int((220 - 28 * i) * al))
         style = e.get('style') or 'solid'
+        strokes = e.get('strokes') or ()
+        ring_stroke = int(strokes[i]) if i < len(strokes) else stroke
+        ring_stroke = max(6, min(80, ring_stroke))
         if style == 'gapped':
             dashes = max(5, int(e.get('dashes') or 8))
-            gap = float(e.get('gap_frac') or 0.30)
+            gaps = e.get('gap_fracs') or ()
+            gap = float(gaps[i] if i < len(gaps) else (e.get('gap_frac') or 0.30))
             sweep = 360.0 / dashes
             arc = sweep * (1.0 - gap)
             phase = spin + i * 12.0
             bbox = [cx - r, cy - r, cx + r, cy + r]
             for k in range(dashes):
                 a0 = phase + k * sweep
-                d.arc(bbox, start=a0, end=a0 + arc, fill=rgba, width=stroke)
+                d.arc(bbox, start=a0, end=a0 + arc, fill=rgba, width=ring_stroke)
         else:
-            d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=rgba, width=stroke)
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=rgba, width=ring_stroke)
             # reticle ticks on the outer ring (solid style only)
             if i == n - 1:
                 for k in range(4):
@@ -125,10 +142,11 @@ def draw_rings(fr, view, e, t):
                     x1 = cx + (r + 10) * math.cos(ang)
                     y1 = cy + (r + 10) * math.sin(ang)
                     d.line([(x0, y0), (x1, y1)], fill=rgba, width=stroke)
-    # inner glow disc
-    glow = soft_disc(18 * grow, (255, 200, 80), col, ring_w=3)
+    # inner glow disc (core_px override for the solid centre of the street rings)
+    core = float(e.get('core_px') if e.get('core_px') is not None else 18)
+    glow = soft_disc(core * grow, (255, 200, 80), col, ring_w=3)
     paste(fr, glow, cx, cy, al * 0.85, 1.0)
-    if stroke >= 12:
+    if stroke >= 12 or any(int(s) >= 12 for s in (e.get('strokes') or ())):
         ov = ov.filter(ImageFilter.GaussianBlur(radius=1.8))
     fr.alpha_composite(ov)
 
@@ -398,12 +416,19 @@ def draw_medallion(fr, view, e, t):
 
 def KineticTrail(text, a, b, anchor=None, fs=40, col=None, host=None,
                  font_path=None, stroke=6, weight=None, fit_box=None,
-                 lon=None, lat=None, dy=40, shadow=None):
+                 shadow=None, lon=None, lat=None, dy=40, dxy=(0, 0), opacity=1.0):
     e = dict(kind=KIND_KINETIC, text=str(text), a=a, b=b,
              anchor=anchor or (W / 2, H * 0.58), fs=int(fs),
              col=tuple(col or GOLD), txt=text, layer='top', chrome=True,
              font_path=font_path, stroke=int(stroke), weight=weight,
-             lon=lon, lat=lat, dy=float(dy), shadow=shadow)
+             shadow=shadow, opacity=float(opacity))
+    if lon is not None and lat is not None:
+        e['lon'] = float(lon)
+        e['lat'] = float(lat)
+        if dxy and tuple(dxy) != (0, 0):
+            e['dxy'] = (float(dxy[0]), float(dxy[1]))
+        else:
+            e['dxy'] = (0.0, float(dy))
     if fit_box:
         e['fit_box'] = dict(fit_box)
     return _emit(e, host)
@@ -422,15 +447,21 @@ def draw_kinetic(fr, view, e, t):
     shown = text[:n]
     if not shown:
         return
-    fs = max(36, int(e.get('fs') or 40))
+    fs = max(14, int(e.get('fs') or 40))
     _st = e.get('stroke')
     stroke = 6 if _st is None else int(_st)
-    spr = text_sprite(shown, size=fs, col=e.get('col') or GOLD, stroke=stroke, font_path=e.get('font_path'), weight=e.get('weight'), shadow=e.get('shadow'))
+    spr = text_sprite(shown, size=fs, col=e.get('col') or GOLD, stroke=stroke,
+                      font_path=e.get('font_path'), weight=e.get('weight'),
+                      shadow=e.get('shadow'))
+    op = float(e.get('opacity') or 1.0)
+    if op < 0.999:
+        spr = spr.copy()
+        spr.putalpha(spr.getchannel('A').point(lambda v, o=op: int(v * o)))
+    ax, ay = e.get('anchor') or (W / 2, H * 0.58)
     if e.get('lon') is not None and e.get('lat') is not None:
-        ax, ay = view(float(e['lon']), float(e['lat']))
-        ay = ay + float(e.get('dy') or 40)
-    else:
-        ax, ay = e.get('anchor') or (W / 2, H * 0.58)
+        px, py = view(e['lon'], e['lat'])
+        dx, dy = e.get('dxy') or (0, 0)
+        ax, ay = px + dx, py + dy
     # ours-mode CAPGAP: keep above the lower UI band. Copy must sit on the ref y.
     from .style import is_copy
     if not is_copy():
@@ -604,10 +635,10 @@ def draw_arrow(fr, view, e, t):
 
 
 
-def ExplosionGlow(lon, lat, a, b, r=160, host=None, txt='explosion'):
-    """Photographic blast: layered bloom + smoke + ember flicker (ref4 mute_4.0)."""
+def ExplosionGlow(lon, lat, a, b, r=160, host=None, txt='explosion', look='photo'):
+    """Photographic blast (ref4) or a crisp yellow-white core + orange halo (ref3)."""
     e = dict(kind=KIND_EXPLOSION, lon=float(lon), lat=float(lat), a=a, b=b,
-             r=int(r), txt=txt, layer='over')
+             r=int(r), txt=txt, layer='over', look=str(look or 'photo'))
     return _emit(e, host)
 
 
@@ -781,6 +812,152 @@ def photo_blast_sprite(r=160, phase=0.0, seed=0):
 
 
 
+def _paste_additive(fr, spr, x, y, al=1.0):
+    """Screen-blend a glow sprite so yellow-white cores stay additive."""
+    if al <= 0 or spr is None:
+        return
+    s = spr
+    if al < 0.999:
+        s = s.copy()
+        s.putalpha(s.getchannel('A').point(lambda v: int(v * al)))
+    px, py = int(x - s.width / 2), int(y - s.height / 2)
+    if px >= W or py >= H or px + s.width <= 0 or py + s.height <= 0:
+        return
+    # crop to frame
+    sx0 = 0 if px >= 0 else -px
+    sy0 = 0 if py >= 0 else -py
+    dx0 = max(0, px)
+    dy0 = max(0, py)
+    sx1 = min(s.width, W - dx0 + sx0)
+    sy1 = min(s.height, H - dy0 + sy0)
+    if sx1 - sx0 < 2 or sy1 - sy0 < 2:
+        return
+    piece = np.asarray(s.crop((sx0, sy0, sx1, sy1))).astype(np.float32)
+    box = (dx0, dy0, dx0 + (sx1 - sx0), dy0 + (sy1 - sy0))
+    dst_im = fr.crop(box)
+    dst = np.asarray(dst_im.convert('RGBA')).astype(np.float32)
+    a = piece[:, :, 3:4] / 255.0
+    # screen blend on rgb, then re-apply
+    screen = 255.0 - (255.0 - dst[:, :, :3]) * (255.0 - piece[:, :, :3]) / 255.0
+    out = dst[:, :, :3] * (1.0 - a) + screen * a
+    dst[:, :, :3] = np.clip(out, 0, 255)
+    fr.paste(Image.fromarray(dst.astype(np.uint8), 'RGBA'), (dx0, dy0))
+
+
+def hot_blast_sprite(r=70, seed=0):
+    """Crisp additive yellow-white core + orange halo (ref3 year t8)."""
+    r = max(16, min(220, int(r)))
+    key = ('hot', r, int(seed))
+    hit = _BLAST_CACHE.get(key)
+    if hit is not None:
+        return hit
+    ext = 2.8
+    s = int(r * 2 * ext) | 1
+    cx = cy = s // 2
+    yy, xx = np.mgrid[0:s, 0:s]
+    dist = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / float(max(r, 1))
+    # Soft glow around a crisp yellow-white core (ref3 t8, ~5% W).
+    halo = np.clip((1.85 - dist) / 1.85, 0, 1) ** 1.35
+    core = np.clip((0.78 - dist) / 0.78, 0, 1) ** 0.70
+    white = np.clip((0.36 - dist) / 0.36, 0, 1) ** 0.55
+    add = np.zeros((s, s, 4), np.float32)
+    add[:, :, 0] = np.clip(halo * 255 + core * 60 + white * 30, 0, 255)
+    add[:, :, 1] = np.clip(halo * 120 + core * 220 + white * 50, 0, 255)
+    add[:, :, 2] = np.clip(halo * 18 + core * 50 + white * 210, 0, 255)
+    add[:, :, 3] = np.clip(halo * 180 + core * 110 + white * 60, 0, 255)
+    # additive core is applied at paste-time by drawing on black then
+    # compositing; keep a premultiplied-looking alpha so the core stays
+    # yellow-white, not muddy.
+    spr = Image.fromarray(add.astype(np.uint8), 'RGBA')
+    # radial starburst rays (ref3 t8)
+    rng = np.random.RandomState(int(seed) + 7)
+    d = ImageDraw.Draw(spr)
+    for i in range(16):
+        ang = (i / 16.0) * 2 * math.pi + rng.rand() * 0.14
+        length = r * (1.15 + 0.70 * rng.rand())
+        half = max(2.0, r * 0.06)
+        x1 = cx + math.cos(ang) * r * 0.18
+        y1 = cy + math.sin(ang) * r * 0.18
+        x2 = cx + math.cos(ang) * length
+        y2 = cy + math.sin(ang) * length
+        px = math.cos(ang + math.pi / 2) * half
+        py = math.sin(ang + math.pi / 2) * half
+        d.polygon([(x1 - px, y1 - py), (x1 + px, y1 + py), (x2, y2)],
+                  fill=(255, 236, 170, int(200 + 40 * rng.rand())))
+    for _ in range(8):
+        ang = rng.rand() * 2 * math.pi
+        rad = (0.25 + 0.7 * rng.rand()) * r
+        pr = max(2, int(2 + rng.rand() * 3))
+        px = int(cx + math.cos(ang) * rad)
+        py = int(cy + math.sin(ang) * rad)
+        d.ellipse([px - pr, py - pr, px + pr, py + pr],
+                  fill=(255, 230, 140, int(160 + 80 * rng.rand())))
+    _BLAST_CACHE[key] = spr
+    return spr
+
+
+def _recolor_glow(im):
+    """Punchy bright yellow core, warm (not pink) halo — ref3 t8 dots."""
+    arr = np.asarray(im, np.float32)
+    rgb, a = arr[:, :, :3], arr[:, :, 3]
+    lum = rgb.max(axis=2)
+    tt = np.clip(lum / 255.0, 0, 1)
+    core_w = np.clip((tt - 0.45) / 0.55, 0, 1)
+    mid_w = np.clip((tt - 0.18) / 0.40, 0, 1) * (1.0 - core_w)
+    rim_w = (np.clip((0.40 - tt) / 0.40, 0, 1) * (tt > 0.02).astype(np.float32))
+    out = np.empty_like(arr)
+    out[:, :, 0] = np.clip(core_w * 255 + mid_w * 255 + rim_w * 255, 0, 255)
+    out[:, :, 1] = np.clip(core_w * 250 + mid_w * 210 + rim_w * 170, 0, 255)
+    out[:, :, 2] = np.clip(core_w * 160 + mid_w * 80 + rim_w * 40, 0, 255)
+    out[:, :, 3] = np.clip(a * 1.15, 0, 255)
+    return Image.fromarray(out.astype(np.uint8), 'RGBA')
+
+
+def glow_blast_sprite(r=54, seed=0):
+    """Small photographed yellow-white glow + pinkish halo (Kenney CC0). No rays."""
+    r = max(16, min(160, int(r)))
+    key = ('glow', r, int(seed))
+    hit = _BLAST_CACHE.get(key)
+    if hit is not None:
+        return hit
+    fire = _blast_plate('fire_01.png')
+    expl = _blast_plate('explosion03.png')
+    ext = 2.15
+    s = int(r * 2 * ext) | 1
+    cx = cy = s // 2
+    canvas = Image.new('RGBA', (s, s), (0, 0, 0, 0))
+
+    def _paste_scaled(src, scale, opacity=1.0):
+        if src is None:
+            return
+        w = max(8, int(r * 2 * scale))
+        im = src.resize((w, w), Image.LANCZOS)
+        if opacity < 0.999:
+            a = im.getchannel('A').point(lambda v: int(v * opacity))
+            im.putalpha(a)
+        canvas.alpha_composite(im, (int(cx - w / 2), int(cy - w / 2)))
+
+    if fire is not None:
+        _paste_scaled(_recolor_glow(fire), 1.55, opacity=0.90)
+    if expl is not None:
+        _paste_scaled(_recolor_glow(expl), 1.05, opacity=0.95)
+    yy, xx = np.mgrid[0:s, 0:s]
+    dist = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / float(max(r, 1))
+    # Hot yellow core ~4% W (diameter) with a warm halo. r is the core scale.
+    halo = np.clip((1.55 - dist) / 1.55, 0, 1) ** 1.45
+    core = np.clip((0.62 - dist) / 0.62, 0, 1) ** 0.60
+    white = np.clip((0.28 - dist) / 0.28, 0, 1) ** 0.50
+    add = np.zeros((s, s, 4), np.float32)
+    add[:, :, 0] = np.clip(halo * 255 + core * 40 + white * 20, 0, 255)
+    add[:, :, 1] = np.clip(halo * 190 + core * 240 + white * 40, 0, 255)
+    add[:, :, 2] = np.clip(halo * 40 + core * 80 + white * 160, 0, 255)
+    add[:, :, 3] = np.clip(halo * 170 + core * 120 + white * 70, 0, 255)
+    canvas = Image.alpha_composite(canvas, Image.fromarray(add.astype(np.uint8), 'RGBA'))
+    canvas = canvas.filter(ImageFilter.GaussianBlur(0.8))
+    _BLAST_CACHE[key] = canvas
+    return canvas
+
+
 def draw_explosion(fr, view, e, t):
     if t < e['a'] or t > e['b']:
         return
@@ -788,6 +965,14 @@ def draw_explosion(fr, view, e, t):
     if al <= 0:
         return
     x, y = view(e['lon'], e['lat'])
+    look = str(e.get('look') or 'photo')
+    if look in ('hot', 'glow'):
+        r = max(16, min(220, int(e.get('r') or 70)))
+        seed = int(abs(e.get('lon', 0) * 17 + e.get('lat', 0) * 31)) % 97
+        spr = (glow_blast_sprite(r, seed=seed) if look == 'glow'
+               else hot_blast_sprite(r, seed=seed))
+        _paste_additive(fr, spr, x, y, al)
+        return
     r = max(80, min(240, int(e.get('r') or 160)))
     phase = t - e['a']
     seed = int(abs(e.get('lon', 0) * 17 + e.get('lat', 0) * 31)) % 97
@@ -1084,6 +1269,20 @@ GRADE_PRESETS = {
                       land_tint=(168, 168, 170), land_mix=0.16,
                       sea_tint=(88, 90, 94), sea_mix=0.14, hillshade=True,
                       shade_floor=0.70),
+    # ref4 f_0169: Esri-like satellite with a chartreuse land/sea grade.
+    # Legal stand-in is BM+NE bathy (PD) plus this grade — never Esri tiles.
+    'ref4_chartreuse': dict(saturation=1.12, contrast=1.08, brightness=1.06,
+                            land_tint=(147, 148, 39), land_mix=0.78,
+                            sea_tint=(32, 96, 128), sea_mix=0.22),
+    # f_0055 street plate: slightly darker, closer to the ref's mean luma.
+    'ref4_street': dict(saturation=0.94, contrast=1.12, brightness=0.90,
+                        land_tint=(0, 0, 0), land_mix=0.0,
+                        sea_tint=(0, 0, 0), sea_mix=0.0),
+    # ref3 1979 year-counter: vivid satellite, slightly teal sea (Esri look,
+    # legal stand-in BM+NE bathy or NE2, never Esri).
+    'ref3_vivid': dict(saturation=1.05, contrast=1.08, brightness=1.04,
+                       land_tint=(196, 164, 121), land_mix=0.08,
+                       sea_tint=(34, 93, 102), sea_mix=0.16),
 }
 
 CLOUD_PRESETS = {
@@ -2327,6 +2526,171 @@ def draw_clouds(fr, view, e, t):
     fr.alpha_composite(ov)
 
 
+
+def _catmull_rom(pts, n=16, closed=False, alpha=0.5):
+    """Dense centripetal Catmull-Rom (alpha=0.5) — less overshoot than uniform."""
+    if len(pts) < 3:
+        return list(pts)
+    P = list(pts)
+    if closed:
+        P = [P[-1]] + P + [P[0], P[1]]
+    else:
+        P = [P[0]] + P + [P[-1]]
+
+    def _tj(ti, pa, pb):
+        dx, dy = pb[0] - pa[0], pb[1] - pa[1]
+        return ti + (dx * dx + dy * dy) ** (alpha * 0.5)
+
+    out = []
+    for i in range(1, len(P) - 2):
+        p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
+        t0 = 0.0
+        t1 = _tj(t0, p0, p1)
+        t2 = _tj(t1, p1, p2)
+        t3 = _tj(t2, p2, p3)
+        if t2 - t1 < 1e-9:
+            out.append(p1)
+            continue
+        steps = n if i < len(P) - 3 else n + 1
+        for j in range(steps):
+            t = t1 + (t2 - t1) * (j / float(n))
+            def _lerp(pa, pb, ta, tb, tt):
+                if abs(tb - ta) < 1e-9:
+                    return pa
+                u = (tt - ta) / (tb - ta)
+                return (pa[0] + (pb[0] - pa[0]) * u, pa[1] + (pb[1] - pa[1]) * u)
+            a1 = _lerp(p0, p1, t0, t1, t)
+            a2 = _lerp(p1, p2, t1, t2, t)
+            a3 = _lerp(p2, p3, t2, t3, t)
+            b1 = _lerp(a1, a2, t0, t2, t)
+            b2 = _lerp(a2, a3, t1, t3, t)
+            out.append(_lerp(b1, b2, t1, t2, t))
+    return out
+
+
+def GoldPath(ll, a, b, width=10, col=None, host=None, txt='path',
+             smooth=True, closed=False):
+    """Screen polyline through (lon,lat) points — ref3 t8 yellow city path."""
+    e = dict(kind=KIND_PATH, ll=[(float(p[0]), float(p[1])) for p in ll],
+             a=a, b=b, width=int(width), col=tuple(col or (255, 220, 40)),
+             txt=txt, layer='top', chrome=True,
+             smooth=bool(smooth), closed=bool(closed))
+    return _emit(e, host)
+
+
+def draw_path(fr, view, e, t):
+    from .core import env as _env
+    al, _sc = _env(t, e['a'], e['b'], 0.30, 0.15)
+    if al <= 0:
+        return
+    pts = [view(lo, la) for lo, la in (e.get('ll') or [])]
+    if len(pts) < 2:
+        return
+    if e.get('smooth', True) and len(pts) >= 3:
+        pts = _catmull_rom(pts, n=18, closed=bool(e.get('closed')))
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(fr, 'RGBA')
+    w = max(4, int(e.get('width') or 10))
+    col = tuple(e.get('col') or (255, 220, 40))
+    d.line(pts, fill=(20, 16, 0, int(160 * al)), width=w + 6, joint='curve')
+    d.line(pts, fill=col + (int(240 * al),), width=w, joint='curve')
+
+
+def _hammer_sickle_sprite(d=200):
+    """PD hammer-and-sickle + five-point star, gold, with a soft glow."""
+    d = max(64, int(d))
+    key = ('_hs', d)
+    hit = getattr(_hammer_sickle_sprite, '_cache', {}).get(key)
+    if hit is not None:
+        return hit
+    import cairosvg
+    from io import BytesIO
+    svg = Path(__file__).resolve().parents[1] / 'assets' / 'emblems' / 'hammer_sickle.svg'
+    raw = svg.read_text()
+    # drop the red field so we get a transparent gold glyph
+    raw = raw.replace('fill:#cc0000', 'fill:#cc0000;fill-opacity:0')
+    png = cairosvg.svg2png(bytestring=raw.encode('utf-8'), output_width=d, output_height=d)
+    glyph = Image.open(BytesIO(png)).convert('RGBA')
+    arr = np.asarray(glyph).copy()
+    # keep yellow / gold; punch remaining red field
+    r, g, b, a = arr[:,:,0], arr[:,:,1], arr[:,:,2], arr[:,:,3]
+    red_field = (r > 140) & (g < 80) & (b < 80)
+    arr[red_field, 3] = 0
+    glyph = Image.fromarray(arr, 'RGBA')
+    # five-point star above the emblem, same gold
+    star_h = int(d * 0.28)
+    star = Image.new('RGBA', (d, star_h + 8), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(star)
+    cx, cy, rad = d / 2.0, star_h * 0.55, star_h * 0.42
+    pts = []
+    for i in range(5):
+        a0 = math.radians(-90 + i * 72)
+        a1 = math.radians(-90 + i * 72 + 36)
+        pts.append((cx + rad * math.cos(a0), cy + rad * math.sin(a0)))
+        pts.append((cx + rad * 0.40 * math.cos(a1), cy + rad * 0.40 * math.sin(a1)))
+    sd.polygon(pts, fill=(255, 215, 0, 255))
+    # stack star above glyph
+    canvas = Image.new('RGBA', (d, d + star_h // 2), (0, 0, 0, 0))
+    canvas.alpha_composite(star, (0, 0))
+    canvas.alpha_composite(glyph, (0, star_h // 3))
+    # Larger additive yellow bloom: pad the canvas, paint a wide radial
+    # halo, then a blurred glyph glow (ref3 t4 neon emblem).
+    pad = max(48, int(d * 0.95))
+    padded = Image.new('RGBA', (canvas.width + 2 * pad, canvas.height + 2 * pad),
+                       (0, 0, 0, 0))
+    padded.alpha_composite(canvas, (pad, pad))
+    ow, oh = padded.size
+    yy, xx = np.mgrid[0:oh, 0:ow]
+    cx, cy = ow / 2.0, oh / 2.0
+    dist = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / float(max(d, 1))
+    halo = np.clip((1.85 - dist) / 1.85, 0, 1) ** 1.45
+    core = np.clip((0.85 - dist) / 0.85, 0, 1) ** 0.85
+    radial = np.zeros((oh, ow, 4), np.float32)
+    radial[:, :, 0] = np.clip(halo * 255 + core * 50, 0, 255)
+    radial[:, :, 1] = np.clip(halo * 245 + core * 60, 0, 255)
+    radial[:, :, 2] = np.clip(halo * 30 + core * 10, 0, 90)
+    radial[:, :, 3] = np.clip(halo * 190 + core * 120, 0, 240)
+    def _yellow_glow(src, radius, alpha=1.0):
+        g = src.filter(ImageFilter.GaussianBlur(radius=radius))
+        arr = np.asarray(g).copy().astype(np.float32)
+        arr[:, :, 0] = np.clip(arr[:, :, 0] * 1.25 + 60, 0, 255)
+        arr[:, :, 1] = np.clip(arr[:, :, 1] * 1.22 + 50, 0, 255)
+        arr[:, :, 2] = np.clip(arr[:, :, 2] * 0.22, 0, 60)
+        arr[:, :, 3] = np.clip(arr[:, :, 3] * alpha * 1.65, 0, 255)
+        return Image.fromarray(arr.astype(np.uint8), 'RGBA')
+    bloom = _yellow_glow(padded, max(28, d // 5), alpha=0.95)
+    tight = _yellow_glow(padded, max(10, d // 12), alpha=1.0)
+    out = Image.new('RGBA', padded.size, (0, 0, 0, 0))
+    out.alpha_composite(Image.fromarray(radial.astype(np.uint8), 'RGBA'))
+    out.alpha_composite(bloom)
+    out.alpha_composite(tight)
+    out.alpha_composite(padded)
+    cache = getattr(_hammer_sickle_sprite, '_cache', {})
+    cache[key] = out
+    _hammer_sickle_sprite._cache = cache
+    return out
+
+
+def HammerSickle(lon, lat, a, b, d=200, host=None, txt='emblem'):
+    """Glowing gold hammer, sickle and star on western Russia (ref3 t4)."""
+    e = dict(kind='factory_emblem', lon=float(lon), lat=float(lat), a=a, b=b,
+             d=int(d), txt=txt, layer='top', chrome=True)
+    return _emit(e, host)
+
+
+def draw_emblem(fr, view, e, t):
+    if t < e['a'] or t > e['b']:
+        return
+    al, sc = env(t, e['a'], e['b'], 0.22, 0.18)
+    if al <= 0:
+        return
+    x, y = view(e['lon'], e['lat'])
+    spr = _hammer_sickle_sprite(int(e.get('d') or 200))
+    # Additive composite so the yellow bloom actually lights the land.
+    _paste_additive(fr, spr, x, y, al)
+
+
+
 DRAW = {
     KIND_RINGS: draw_rings,
     KIND_PROP: draw_prop,
@@ -2344,6 +2708,8 @@ DRAW = {
     KIND_INSET: draw_inset,
     KIND_STATPILLS: draw_statpills,
     KIND_MERIDIAN: draw_meridian,
+    KIND_PATH: draw_path,
+    'factory_emblem': draw_emblem,
     KIND_GRADE: draw_grade,
     KIND_CLOUDS: draw_clouds,
     KIND_PARCHMENT: draw_parchment,

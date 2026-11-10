@@ -33,6 +33,9 @@ Run `python3 -c "from modules.qc import run_demos; import json; print(json.dumps
 | `SAFE_AREA` / `EDGE` / `CUT` / `UI` | Labels clamped to (54,192)–(1026,1480); nothing into y>1500 UI or frame edge. |
 | `OVERLAP` | Flush spatial-dedupes (80 px) and nudges; Cairo/Giza-style pairs cannot both paint. |
 | `SEA_ROUTE` | Flow paths come from `searoute.sea_chain` (ocean A* + Suez/Panama hops), not raw great-circles. `land_frac` ≤ 0.15. |
+| `ROUTE_JAG` | After Chaikin smoothing + coast-buffer despike, max turn angle per km ≤ 6 °/km. |
+| `ROUTE_OFFFRAME` | At t=4.0 / 6.8 / 9.2, more than 2 % of a live route (or more than 2 points) outside the safe frame is a fail. |
+| `LABEL_OVERLAP` | The caliper figure (`39 km`) must not overlap any other visible label (Hormuz name, node caption). |
 | `FLOW_REDRAW` | One persistent `FlowRoutes` per story; year/highlight are keyed (`year_at` / `highlight_at`). Restarting a drawer at a year flip is a fail. |
 | `ICON_MOTION_MEANING` | A library cargo-ship prop (natural colour) rides the highlighted flow route. |
 | `HEATMAP_SEA` | Heat is clipped with `screen_ocean_mask`; mean ocean alpha must stay ~0. Ribbon kernel is land-only. |

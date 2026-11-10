@@ -95,6 +95,8 @@ The spec is at /workspace/research/ggt_refs/GGT_UNIFIED_SPEC.md, section 6.
 - House system (t932u): **one** glyph set (Lucide, ISC), **one** container (white circle disc + red accent ring + soft shadow), template palette only (WHITE / CHAR / RED / ACC), size grid S/M/L = 65/86/108 px.
 - Measured from LAYOUT.md: GGT "white disc + red ring"; ref3 discs 4–6 % W, shadow offset ≈4 / blur ≈6; pop 0.4–0.6 s with overshoot; idle bob/breathe (MOTION.md / LIVING).
 - Credit token (no URL): `Icons: Lucide (ISC)`.
+- Network t12 end badge: large red disc with the white Lucide map-pin glyph from `assets/icons/system/map_pin.png` (ISC). Credit token: `Icons: Lucide (ISC)`.
+
 - Fluent Color assets kept on disk but `icon_quality: retired` — not the house style.
 - Known FAIL: egypt `raw_sun.jpg` (busy non-system prop).
 
@@ -138,3 +140,29 @@ Data-driven Network / Flow / Heatmap / Timeline / Story engines. Commercial-safe
   and a processing credit. No Survey Act 申請. Full quotes:
   `assets/gsi/LICENSES.md`. Attribution: 出典：国土地理院（地理院タイル
   全国最新写真（シームレス） https://maps.gsi.go.jp/development/ichiran.html ）を加工して作成.
+
+- **Montserrat** (timeline year flare, boundary/network titles) — SIL Open Font License 1.1. `/usr/share/fonts/truetype/sand-box/google/Montserrat/Montserrat-VariableFont_wght.ttf`. Attribution not required for rendered text. Used at weight 700 for the ref3 "1979" counter and the ref4 f_0169 white date title.
+- **Natural Earth 10m admin-0 countries** — Public domain. `/tmp/ne/ne_10m_admin_0_countries.shp`. Used to union the 1979 Soviet Union (15 republics, exact ADMIN match) and to build the f_0169 Manchuria+Korea fill (China ∩ bbox ∪ North Korea ∪ South Korea) plus Japan. Attribution: Courtesy: Natural Earth.
+- Network t12 Pacific-centred crop wraps the mercator at the antimeridian; the raster itself is the already-licensed BM + NE bathymetry plate. No new imagery was downloaded.
+
+- **Natural Earth 10m admin-1 states/provinces** — Public domain. `/workspace/next6/eng_test/b1/data/ne10_adm1/ne_10m_admin_1_states_provinces.shp`. Used to build a 1945 Manchukuo polygon (Liaoning + Jilin + Heilongjiang, plus eastern Inner Mongolia clipped to the Xing'an / Hulunbuir arm and northern Hebei clipped to Rehe). We do not redistribute the full shapefile. Attribution: Courtesy: Natural Earth.
+- **1945 Manchukuo extent** — derived by us from the NE 10m admin-1 provinces above (public domain). Not a third-party historical GIS file. Recorded 2026-11-10.
+
+
+- **Hammer and sickle emblem** — Public domain official symbol, file from Wikimedia Commons (`File:Hammer and sickle.svg`). Vendored at `assets/emblems/hammer_sickle.svg`. Used (recolored gold, plus a constructed five-point star and glow) on the 1979 timeline t4 still, placed on western Russia. Attribution not required. Commercial OK: yes. Recorded 2026-11-10.
+- **1945 Manchukuo western extent** — checked against Wikimedia Commons `File:Manchukuo_map.png` (CC0, WikiEditor2004), a 1933–1945 outline that includes the Rehe (Chengde / Jehol) lobe and the Hulunbuir / Xing'an arm. We still derive the fill from Natural Earth 10m admin-1 (public domain); the CC0 map is a visual check only and is not bundled. Recorded 2026-11-10.
+
+- **Japan GSI 地理院タイル 全国最新写真（シームレス）** (`seamlessphoto` z18, Urakami / Nagasaki).
+  国土地理院コンテンツ利用規約 = 公共データ利用規約 PDL 1.0. Category 2 photo tiles:
+  出典の記載のみ、申請不要, commercial OK. On-frame credit:
+  出典：国土地理院（地理院タイル 全国最新写真（シームレス）を加工して作成）.
+  Full quoted terms in `assets/gsi/LICENSES.md`. Cached at
+  `data/street/gsi_urakami_z18.jpg`. Nagasaki is outside the GRUS / Axelspace
+  box, so no extra Axelspace credit. Primary street plate for story t4
+  (module A's camera t9.2). EOX Sentinel-2 2016 + OSM remain the fallback.
+  Recorded 2026-11-10.
+- **Kenney explosion / fire plates** (CC0 1.0) — already vendored at
+  `assets/blasts/` (`explosion03.png`, `fire_01.png`, and siblings; see
+  `assets/blasts/LICENSES.md`). Used as photographed yellow-white glow /
+  pinkish-halo sprites on timeline t8 in place of procedural spike stars.
+  Recorded 2026-11-10.

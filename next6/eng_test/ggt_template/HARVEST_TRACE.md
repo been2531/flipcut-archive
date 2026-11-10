@@ -39,7 +39,7 @@ Proof frames live under `QA/harvest_proof/`:
 | # | Technique | Ref + timestamp | Implementation | QC rule | Copy-proof | Ours-proof |
 |---|---|---|---|---|---|---|
 | 1 | CAM_TILT_ROLL — signed mid-glide bank, opposite next glide, cap so corners stay filled | ref4 hook 0.17–7.83 s median +4.09 °/s; city 8.50–14.33 s −6.94 °/s; Unified spec C-roll | `core.plan_glides` / `core.glide_roll` / `GLIDE_ROLL_MAX_DEG=8` / `core.crop_basemap` (oversample → rotate → center-crop) | `CAM_ROLL`, `BANK_CAP` | `QA/harvest_proof/camera_copy_t4.0.jpg` (banked dive, no black corners) | `QA/harvest_proof/camera_ours_t4.0.jpg` (banked dive, no black corners) |
-| 2 | DIVE_THROUGH — world/region → city-scale glide, no whip, settle before graphics | ref4 7.90–8.28 s Nagasaki street dive; master H3 crash-zoom; GGT Spain `f3DnZlduEoE` `dive_zoom_through=3` | `core.plan_glides` key `dive_through=True`; story beat focus; `demo_camera` second key | `DIVE_THROUGH`, `CAM_SMOOTH` | `QA/harvest_proof/camera_copy_t9.2.jpg` (landed city frame after the dive) | `QA/harvest_proof/camera_ours_t9.2.jpg` (landed city frame after the dive) |
+| 2 | DIVE_THROUGH — world/region → city-scale glide, no whip, settle before graphics | ref4 7.90–8.28 s Nagasaki street dive; master H3 crash-zoom; GGT Spain `f3DnZlduEoE` `dive_zoom_through=3` | `core.plan_glides` key `dive_through=True`; story beat focus; `demo_camera` second key. MuteOutside + FactionTint end at 6.50 s so the landed frame is bare satellite + rings (ref4 t=8.5), not a still-tinted country. | `DIVE_THROUGH`, `CAM_SMOOTH` | `QA/harvest_proof/camera_copy_t9.2.jpg` (bare satellite + rings after the dive) | `QA/harvest_proof/camera_ours_t9.2.jpg` (bare satellite + rings after the dive) |
 | 3 | MUTE_OUTSIDE — surround desaturated/dimmed, subject stays saturated, ocean also muted | ref4 2.2–5.1 s (`f_0025` ~t=4 s) outside `#242424`; LAYOUT river mute; GGT Diomede `kBR3Wi-fmns` `f_0020`; GGT Brazil cloud-mute `_t8ujQL3xnY` `f_0025` | `boundary.mute_outside` / `boundary.MuteOutside` (desat=0.90, dim=0.48, ocean included) | `MUTE` path via heatmap/network `NETWORK_MUTE`; outline 3–5 px in `mute_outside` | `QA/harvest_proof/heatmap_copy_t4.0.jpg` and `QA/harvest_proof/network_copy_t4.0.jpg` | `QA/harvest_proof/heatmap_ours_t4.0.jpg` and `QA/harvest_proof/network_ours_t4.0.jpg` |
 | 4 | TARGET_RINGS — 2–3 concentric gold rings, date grows beside them | ref4 8.0–11.0 s (`f_0055` ~t=9 s) gold `#CAA736`, outer ~360 px, stroke ~8 px | `extras.TargetRings` (`outer_px=450` default, clamp 240–480, `stroke=8`); copy date gold `#D3CB33` / ours `RING_GOLD=#CAA736`; `timeline.draw` centres the date over the rings (f_0055 cy relationship) | `TARGET_RINGS` | `QA/harvest_proof/label_copy_t4.0.jpg`, `QA/harvest_proof/camera_copy_t9.2.jpg` | `QA/harvest_proof/label_ours_t4.0.jpg`, `QA/harvest_proof/camera_ours_t9.2.jpg` |
 | 5 | FACTION_TINT — saturated political fill, white outline, terrain still reads, no ocean paint | ref4 t=28 s (`f_0169`) Manchuria `#A30002` / USSR `#A1A21B`; GGT Spain `f3DnZlduEoE` `f_0012` terracotta/blue; GGT Märket `o4-ZkUMD0eQ` `f_0035` red vs green; GGT US `p5DfhG_DKSk` `f_0008` real outline | `boundary.FactionTint` / `boundary.fill_rings` palette `FILL_CRIMSON=(163,0,2)`, `OUTLINE_WHITE=(242,238,234)`; rings from `data/ne_rings.json` | `FACTION_TINT` (clip/IoU via land-clip + `NE_RINGS`) | `QA/harvest_proof/boundary_copy_t4.0.jpg` | `QA/harvest_proof/boundary_ours_t4.0.jpg` |
@@ -50,13 +50,13 @@ Proof frames live under `QA/harvest_proof/`:
 | 10 | NODE_WEIGHT + CUT_HOLD — 90–130 px glow nodes; cut links go red-dashed and hold ≥ 1.2 s | Bible M2; parent Network QC; NEXT3 “4 Cables Cut” | `network.draw` `node_d` 90–130 (default 110); cut → red dashed `_dashed` on=16 off=10; `CUT_HOLD` duration | `NODE_WEIGHT`, `CUT_HOLD`, `DWELL` | `QA/harvest_proof/network_copy_t4.0.jpg` (nodes) and `QA/harvest_proof/network_copy_t6.8.jpg` (cut) | `QA/harvest_proof/network_ours_t4.0.jpg` (nodes) and `QA/harvest_proof/network_ours_t6.8.jpg` (cut) |
 | 11 | CHOICE_FORK — two branches visible together (Suez vs Cape / surrender vs occupation) | ref4 50–54 s dual white arrows; factory Flow already holds EIA Suez 4.8 vs Cape 9.3 | `flow.from_eia_data` `route_ids=['gulf_to_suez','gulf_to_cape']`; story twist | `CHOICE_FORK`, `SEA_ROUTE`, `VOLUME_BY_YEAR` | `QA/harvest_proof/flow_copy_t4.0.jpg` | `QA/harvest_proof/flow_ours_t4.0.jpg` |
 | 12 | CURVED_THREAT — thick gold quadratic arrow, bulge > 0.15, travelling pulse | ref4 42–46 s yellow pincers stroke 18–28 px | `extras.CurvedArrow` (`bulge=0.22`, `stroke=22`, pulse after draw-on) | `CURVED_ARROW` (constructor + harvest API) | `QA/harvest_proof/extras_curvedarrow_copy.jpg` | `QA/harvest_proof/extras_curvedarrow_ours.jpg` |
-| 13 | COUNT_GRID — flat silhouette grid, n ≥ 12, never 3D people | ref4 18–24 s ~40 yellow soldiers; GGT US pop `p5DfhG_DKSk` `f_0015` count silhouettes; Bible Part 4 unit grids | `extras.CountGrid` + `_person` flat head+body | `COUNT_GRID`, `NO_3D_PEOPLE` | `QA/harvest_proof/extras_countgrid_copy.jpg` | `QA/harvest_proof/extras_countgrid_ours.jpg` |
+| 13 | COUNT_GRID — flat silhouette grid, n ≥ 12, never 3D people | ref4 18–24 s ~40 yellow soldiers; GGT US pop `p5DfhG_DKSk` `f_0015` count silhouettes; Bible Part 4 unit grids | `extras.CountGrid` + Openclipart/FreeSVG CC0 rifle-soldier pictogram `assets/icons/props/soldier_rifle_oc.png` (tinted ref yellow, thin dark edge; 11×3, cell=46, gap=8, aspect≈2). Replaced OpenMoji 1F9CD people which packed into a yellow block. Licence: `assets/icons/props/LICENSES.md`. | `COUNT_GRID`, `NO_3D_PEOPLE` | `QA/harvest_proof/label_copy_t6.8.jpg` | `QA/harvest_proof/extras_countgrid_ours.jpg` |
 | 14 | PROHIBITION_STAMP — red circle-slash that stays for the hold | ref4 40.3 s ~180 px over handshake | `extras.Stamp` (`d=180`, spring pop) | `STAMP` | `QA/harvest_proof/extras_stamp_copy.jpg`; story twist also stages stamp in `QA/harvest_proof/timeline_copy_t4.0.jpg` | `QA/harvest_proof/extras_stamp_ours.jpg`; `QA/harvest_proof/timeline_ours_t4.0.jpg` |
 | 15 | DATE_FLIP — full ordinal title (`August 9th, 1945`) in gold beside the rings; year-only keeps the red pill; no date during the glide | ref4 8.4 s / 28 s `August 9, 1945`; 58 s `August 15, 1945`; LAYOUT: we geo-anchor (deviation from ref3 top-centre pill, t885u) | `extras.format_date`; `timeline.draw` skip-before-first-key; copy gold `#D3CB33` (211,203,51) fs=80 over the rings; ours `RING_GOLD`; grow 0.55 s | `DATE_FLIP` / timeline `PILL_HEIGHT` (year-only) + `DATE_CHROME` | `QA/harvest_proof/label_copy_t4.0.jpg` and `QA/harvest_proof/camera_copy_t9.2.jpg` | `QA/harvest_proof/label_ours_t4.0.jpg` and `QA/harvest_proof/camera_ours_t9.2.jpg` |
 | 16 | MEDALLION_PAIR — angular octagon, thin neutral grey border, greyscale PD bust, gold name pill, dual ~0.25 W | ref4 t=20 s (`f_0121`) Hirohito `#A10312` / Truman `#096DB9`; ref3 LAYOUT circle/octagon + charcoal tag overlapping the rim; ref2 photo card | `extras.Medallion` `shape='octagon'` d=0.28W; copy = thicker faction-colored rim (ref4 t=20s); ours = thin grey border + soft shadow; portraits `hirohito_dress_uniform.jpg`, `truman_loc_1945.jpg` (LoC PD) | `MEDALLION_OCTAGON`, `MEDALLION_SIZE` | `QA/harvest_proof/label_copy_t6.8.jpg` (also t=4.0); story close stages the pair in `QA/harvest_proof/timeline_copy_t9.2.jpg` | `QA/harvest_proof/label_ours_t6.8.jpg` (also t=4.0); story close stages the pair in `QA/harvest_proof/timeline_ours_t9.2.jpg` |
 | 17 | KINETIC_SENTENCE — yellow 3–8 word chrome line, mid-frame, above the caption band | ref4 hook ~6 s, twist 24–26 s, closer 72 s “History is never what they taught you” | `extras.KineticTrail` (`fs=40`, `RING_GOLD`/`GOLD`, `ay = min(ay, 1288)`) | `KINETIC`, `CAPGAP` | `QA/harvest_proof/label_copy_t4.0.jpg` (white `9th,` under the rings, matching f_0055) | `QA/harvest_proof/label_ours_t4.0.jpg` (house word `Cairo` under the rings) |
 | 18 | CLOSE_PULLOUT — last beat hd ≥ 1.8× previous, glide ≥ 0.75 s | ref4 70.50–73.00 s Asia+Australia pull-out; Dimension A end zoom-out | `story.compile_story` close focus; `plan_glides` | `CLOSE_PULLOUT` | `QA/harvest_proof/timeline_copy_t9.2.jpg` (story close) | `QA/harvest_proof/timeline_ours_t9.2.jpg` (story close) |
-| 19 | CHOKE_CALIPER — opposite-coast ticks + one big number off the line, rotation 0 | NEXT3_V12 / V13_8 / BATCH5 (`14 KM GAP`, `29 km`, `3.8 KM`); lesson an | `extras.Caliper` / `flow._maybe_caliper` (Hormuz `39 km`); number 72 px perpendicular, side farther from `avoid` (the Hormuz node) | `CALIPER` | `QA/harvest_proof/flow_copy_t4.0.jpg` | `QA/harvest_proof/flow_ours_t4.0.jpg` |
+| 19 | CHOKE_CALIPER — opposite-coast ticks + one big number off the line, rotation 0 | NEXT3_V12 / V13_8 / BATCH5 (`14 KM GAP`, `29 km`, `3.8 KM`); lesson an | `extras.Caliper` / `flow._maybe_caliper` (Hormuz `39 km`); label-collision solver tries both sides, several offsets and along-shifts, then `labels.propose` (kind=`caliper`) so flush + `LABEL_OVERLAP` keep “39 km” off the Hormuz node and name | `CALIPER`, `LABEL_OVERLAP` | `QA/harvest_proof/flow_copy_t4.0.jpg` | `QA/harvest_proof/flow_ours_t4.0.jpg` |
 | 20 | LIBRARY_PROP — natural-colour travelling ship on the highlighted sea route | ref4 16–26 s US carrier; GGT Brazil `_t8ujQL3xnY` `f_0025` travelling ship on dashed Cape route; user t947–t949 library sprites | `flow.draw` `_ship_on` cargo library sprite | `ICON_MOTION_MEANING` | `QA/harvest_proof/flow_copy_t4.0.jpg` | `QA/harvest_proof/flow_ours_t4.0.jpg` |
 | A | Orthogonal network layers — E–W colour 1, then N–S colour 2 delayed 0.80 s | Bible M2 | `network.Corridor` / `_draw_straight_corridor`: straight line + red teardrop pins + red X on land crossings (GGT `6yqQ2N7Yy1Q`). copy = yellow `(255,224,17)`; ours = cyan + 3D plane. Landing-city orthogonal net remains available via `from_landing_data`. | `ORTHOGONAL_NET` | `QA/harvest_proof/network_copy_t4.0.jpg` | `QA/harvest_proof/network_ours_t4.0.jpg` |
 | B | Shockwave / ExplosionGlow | ref4 ~62 s mushroom/starburst; heatmap Cairo fire `#E27B2B` at t=4 s (`f_0025`) | `extras.photo_blast_sprite` composites Kenney CC0 explosion + black-smoke + spark plates (`assets/blasts/`, see `LICENSES.md`) with an additive orange-red core; `heatmap.draw` scales r so plates do not overlap (min neighbour gap) | `EXPLOSION_GLOW` | `QA/harvest_proof/heatmap_copy_t4.0.jpg` | `QA/harvest_proof/heatmap_ours_t4.0.jpg` |
@@ -69,7 +69,9 @@ Proof frames live under `QA/harvest_proof/`:
 | I | Living motion (bob / pulse / ring spin) on factory drawables | lesson al / `LIVING`; ref4 rings and medallions breathe | `core.live_float` used by medallions, flag pins, explosion; rings/arrows pulse | harvest API requires the helpers; motion is in the draw path | `QA/harvest_proof/label_copy_t4.0.jpg` | `QA/harvest_proof/label_ours_t4.0.jpg` |
 | J | Caption band kept clear; kinetic chrome sits near 67 % H (1288) | ref4 median caption y ≈ 1288 (67 % H), size 72–88 px; engine `CAP_Y=1400` is not rewritten here | `extras.KineticTrail` clamps `ay ≤ 1288`; factory does not own karaoke captions | `CAPGAP` | `QA/harvest_proof/label_copy_t6.8.jpg` (kinetic above the caption band) | `QA/harvest_proof/label_ours_t6.8.jpg` (kinetic above the caption band) |
 | GGT-1 | Real political polygons (admin-0 / admin-1), not kite hulls | GGT Spain `f3DnZlduEoE` `f_0012`; US `p5DfhG_DKSk` `f_0008`; Märket `o4-ZkUMD0eQ` `f_0035`; ref4 t=28 s Manchuria/USSR | `boundary.country_rings` / `nile_subject_rings` load `data/ne_rings.json` (Egypt 464 pts, Nile 315 pts, NE 10m simplify 0.01°) | `NE_RINGS` | `QA/harvest_proof/boundary_copy_t4.0.jpg`, `QA/harvest_proof/heatmap_copy_t4.0.jpg` | `QA/harvest_proof/boundary_ours_t4.0.jpg`, `QA/harvest_proof/heatmap_ours_t4.0.jpg` |
-| GGT-2 | Fine sea grid + caliper-clear sea route (smooth Cape dashed path) | GGT Brazil `_t8ujQL3xnY` `f_0025` dashed green Cape route; factory SEA_ROUTE | `searoute.STEP=0.25` (cache `/tmp/ggt_factory_ocean_0p25deg.npy`); `flow` land_frac gate | `SEA_GRID`, `SEA_ROUTE` | `QA/harvest_proof/flow_copy_t4.0.jpg` | `QA/harvest_proof/flow_ours_t4.0.jpg` |
+| GGT-2 | Fine sea grid + caliper-clear sea route (smooth Cape dashed path) | GGT Brazil `_t8ujQL3xnY` `f_0025` dashed green Cape route; factory SEA_ROUTE | `searoute.STEP=0.25`; `searoute.smooth_sea_path` (Chaikin ×3 + coast-buffer despike + 10 km spacing) after the sea graph; `flow` `route_stops` keeps the African fork on-frame | `SEA_GRID`, `SEA_ROUTE`, `ROUTE_JAG`, `ROUTE_OFFFRAME` | `QA/harvest_proof/flow_copy_t4.0.jpg` | `QA/harvest_proof/flow_ours_t4.0.jpg` |
+| GGT-2b | Colour grade + drifting clouds layered on the *normal* mercator (Brazil parchment is not a second basemap) | GGT Brazil `_t8ujQL3xnY` t=25/30 parchment+clouds; ref4 f_0025 mute grade | `extras.ColorGrade` presets `brazil_warm` / `ref4_mute` / `ge_teal`; `extras.CloudVignette` presets `brazil_puff` / `brazil_edge` / `light_edge` | `HARVEST_API` | `QA/flow_copy_overlay.jpg` | house style leaves grade/clouds off |
+| GGT-2c | Puffy self-shaded cumulus (뭉글뭉글) from OUR billow; match ref by measurement (never ref pixels) | Brazil t=25/30 thick rounded puffs; coverage ±5 pp; puff scale / lum hist / lit-belly; cloud-region SSIM ≥ 0.6 with our texture | `extras.draw_clouds` domain-warped multi-octave billow + lighting; `copy_register` measures window/coverage/lit/belly/land/sea RGB (no plate extraction); coastline edge-IoU uses 6 px dilation (~0.56 % of 1080); `assets/clouds/LICENSES.md` | `HARVEST_API` | `QA/flow_cloud_crop.jpg`, `QA/flow_copy_overlay.jpg` | same generative billow |
 | GGT-3 | Gold historic meridian | GGT Brazil `_t8ujQL3xnY` `f_0010` gold Tordesillas line | `extras.Meridian(lon, dashed=False, col=RING_GOLD, stroke=6)` | `HARVEST_API` (`extras.Meridian`) | `QA/harvest_proof/meridian_solid.jpg` | `QA/harvest_proof/meridian_solid.jpg` |
 | GGT-4 | Dashed date-line / one-side political line | GGT Diomede `kBR3Wi-fmns` `f_0020` dashed date-line + one-side mute | `extras.Meridian(lon, dashed=True)` plus `boundary.MuteOutside` | `HARVEST_API` | `QA/harvest_proof/meridian_dashed.jpg` | `QA/harvest_proof/meridian_dashed.jpg` |
 | GGT-5 | Large Title-Case country / place labels, rotation 0 | GGT Spain `f3DnZlduEoE` `f_0012` huge white labels; ref3 ≈60 px Title Case, 0° tilt (LAYOUT) | `modules.labels.propose` + `flush`; WORDS ≤ 3, 1 figure, ROT = 0 | `WORDS`, `NUMBERS`, `CLUTTER`, `ANCHOR`, `ROT` (no `tilt_label`) | `QA/harvest_proof/network_copy_t6.8.jpg` (node name on the cut) | `QA/harvest_proof/network_ours_t6.8.jpg` (node name on the cut) |
@@ -121,3 +123,85 @@ Episodes call the same objects through `story.call_module` (`engine`/`action` pa
 ## QC status at trace time
 
 `python3 -c 'from modules.qc import run_demos; …'` reported `n_block=0` for network, flow, heatmap, timeline, story, boundary, label, camera.
+
+## box/ggt-factory-modules-b — network, timeline, boundary, story (2026-11-10)
+
+Source-first, look-first pass on the four modules this branch owns. Cameras are similarity (scale + translation, rotation 0). No Esri / Google / Mapbox imagery. Ref pixels were never composited.
+
+### Identified sources (what the refs most likely used → our legal stand-in)
+
+| Module | Ref | Likely original | Our source (licence) |
+|---|---|---|---|
+| Network | GGT `6yqQ2N7Yy1Q` t5 / t12 | Google Earth / cinematic satellite world view; t12 is a tilted 3D map plane with a blue grid beyond the north edge | NASA Blue Marble land + Natural Earth 10m bathymetry mercator (`bm_land_ne_bathy_8192.jpg`), public domain; `ge_teal` grade. Dateline wrap added so a Pacific-centred camera works. |
+| Timeline | Coggnize ref3 `Fbc6mTjcDqg` t5.5 / t8 | Esri World Imagery (attribution on the frame) + bright USSR wash + year chrome | Same BM+NE bathy (PD), never Esri. 1979 USSR = Natural Earth 10m union of the 15 republics (PD). Year typography is Montserrat (OFL 1.1) with a horizontal flare. Invasion bursts are Kenney CC0 photo plates. No hammer-and-sickle. |
+| Boundary | ref4 `OwwIxhPXheI` f_0169 / fill_28.0 | Esri World Imagery with a chartreuse grade; Manchuria+Korea crimson wash; rising-sun pins; white date title; Hirohito medallion | BM+NE bathy (PD) + `ref4_chartreuse` grade. Fill rings from NE 10m China∩bbox ∪ Korea (PD). Japan fill is a green faction wash on the same NE rings. Date: Montserrat OFL. Portrait: LoC PD Hirohito already licensed. |
+| Story | compiled ref4 hook→build→twist→close | Same ref4 chrome, composed | `data/story_ref4_manchuria.json` via `compile_story`. t=4.0 holds Nagasaki rings+date at hd=6.5 (regional, not the street-level f_0055 plate — street is the other worktree's OSM+S2 stack). t=6.8 holds the Manchuria lock. |
+
+### Locked cameras (by eye, then confirmed)
+
+- network t=4.0: lon=-42, lat=8, hd=340  (`ggt_6yqQ_corridor_t5.jpg`)
+- network t=6.8: lon=180, lat=-30, hd=200  (`ggt_6yqQ_corridor_t12.jpg`, Pacific-centred, wrap)
+- timeline t=4.0: lon=70, lat=55, hd=95  (`ref3_year_t5.5.jpg`)
+- timeline t=6.8: lon=65.565, lat=29.774, hd=12.05  (`ref3_year_t8.jpg`, land IoU 0.971)
+- boundary t=4.0 / 6.8: lon=127.0, lat=46.226, hd=29.74  (`f_0169.jpg`, land IoU 0.916)
+
+Corridor endpoints (Natural Earth / measured, PD): Acapulco (−99.88, 16.86) → eastern Med (35.0, 32.8); Pacific path (172, 62) → Antarctic coast (−166, −75) with the ref's distance label `10,931 mi (17,593 km)`.
+
+### Basemap variants (picked by eye, numbers last)
+
+A = BM + grade, B = Natural Earth II, C = BM raw. **A / C won on every module** (NE2 is too pale and flat against these satellite refs). Grade is a separate overlay, not baked into the raster.
+
+### Side-by-side sheets
+
+`QA/network_copy_vs_ref.jpg`, `QA/timeline_copy_vs_ref.jpg`, `QA/boundary_copy_vs_ref.jpg`, `QA/story_copy_vs_ref.jpg` (also under `QA/b_work/`). Stills: `QA/harvest_proof/{network,timeline,boundary,story}_copy_t{4.0,6.8}.jpg`.
+
+### Numeric gate (final confirmation only) — all FAIL the absolute 0.80 / 0.08 bar
+
+The refs are Esri or Google-Earth-like world/region plates. Our legal stack cannot hit SSIM 0.80 against those, same reason the street floor exists. Numbers from `QA/b_work/metrics.json`:
+
+| still | SSIM | MAE |
+|---|---:|---:|
+| network 4.0 | 0.506 | 0.232 |
+| network 6.8 | 0.583 | 0.194 |
+| timeline 4.0 | 0.474 | 0.237 |
+| timeline 6.8 | 0.427 | 0.210 |
+| boundary 4.0 | 0.552 | 0.206 |
+| story 4.0 vs f_0055 | 0.148 | 0.240 |
+| story 6.8 vs f_0169 | 0.520 | 0.226 |
+
+### Honest by-eye verdict (not a Telegram ✅)
+
+- **Network:** Same graphic as the 6yqQ false-route and Pacific-to-Antarctica shots (yellow corridor, red teardrop pins, land-crossing X's, distance, target pin, captions). Remaining misses: t5 Med pin sits lower than the ref (mercator residual vs the GGT world projection); the mid-Atlantic "?" is weaker than the ref's; t12 has no 3D tilt / blue grid above the north edge.
+- **Timeline:** t5.5 is a fair copy of the 1979 USSR year-counter (bright red union, flared "1979", "and") without the forbidden emblem. t8 camera is right, but the close-up still lacks the ref's darker Afghan fill, yellow city path, bold "Washington", and crisp blast cores.
+- **Boundary:** Recognisable Manchuria+Korea crimson, Japan green, white "August 9, 1945", labels, Hirohito medallion, white outline. Remaining misses: surroundings are not as chartreuse as the Esri-graded ref; rising-sun pins cluster on Korea instead of the numbered northern border; fill is flatter (less terrain) than the ref.
+- **Story:** `compile_story` now holds Nagasaki through t=4.0 then lands on the Manchuria lock at t=6.8, emitting timeline + rings + faction tints + medallion + kinetic. t=4.0 is a regional rings+date, not the street-level f_0055 plate. t=6.8 is the same Manchuria beat as Boundary, with some gold-date / label overlap still to tidy.
+
+## box/ggt-factory-modules-b review fixes (2026-11-10, not approved)
+
+Review of the first sheets. Concrete misses addressed; none of the four modules are approved yet.
+
+### Floor rule (satellite-style refs)
+
+Legal stack (BM+NE bathy + grade, no chrome — or S2+OSM at street scale) rendered at the locked camera is the floor SSIM. Ours must be ≥ floor − 0.02. MAE vs the Esri/Google-like ref is not the pass bar. Coast registration and chrome IoU ≥ 0.8 still apply; by-eye is required.
+
+Floors from `QA/b_work/metrics.json`:
+
+| still | ours SSIM | floor SSIM | delta | floor gate |
+|---|---:|---:|---:|---|
+| network 4.0 | 0.520 | 0.525 | −0.004 | PASS |
+| network 6.8 | 0.513 | 0.518 | −0.005 | PASS |
+| timeline 4.0 | 0.474 | 0.478 | −0.005 | PASS |
+| timeline 6.8 | 0.399 | 0.394 | +0.005 | PASS |
+| boundary 4.0 | 0.560 | 0.631 | −0.071 | FAIL |
+| story 4.0 | 0.104 | 0.107 | −0.004 | PASS |
+| story 6.8 | 0.580 | 0.631 | −0.051 | FAIL |
+
+### What changed
+
+- Network t5: camera (−32, 12, 260) so Greenland is closer to 30% of width; endpoints are Acapulco (−99.88, 16.86) → Istanbul (28.97, 41.01). Mercator cannot put both pin tips and Greenland on the ref pixels at once (kx/ky ≈ 2); pins stay on true geography.
+- Network t12: new `tilt_map.py` perspective camera on the mercator plane (not a sphere), blue grid beyond the sheet, Kamchatka → Antarctic coast. Look-at (170, −25, 200), tilt 50°, fov 40°.
+- Boundary: 1945 Manchukuo from NE 10m admin-1 (PD), union with Korea and Japan, all crimson; rising-sun pins on the western/northern Manchukuo border; camera (129.2, 43.2, 27.5) so Korea/Japan sit lower right.
+- Timeline t8: darker Afghan multiply, yellow city path, bolder Washington, larger blast plates.
+- Story t4: OSM+S2 street stack at hd=0.016, camera (129.862, 32.775).
+
+Sheets: `QA/{network,timeline,boundary,story}_copy_vs_ref.jpg`.

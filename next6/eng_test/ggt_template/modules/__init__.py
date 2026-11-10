@@ -18,7 +18,7 @@ from .boundary import (FactionTint, MuteOutside, FrontLine, Steamroll,
 from .extras import (DRAW as EXTRA_DRAW, TargetRings, Stamp, CountGrid,
                        Medallion, KineticTrail, Caliper, CurvedArrow, format_date,
                        ExplosionGlow, RoadSign, FlagPin, HatchZone, ShapeDrop,
-                       InsetCard, StatPills, Meridian)
+                       InsetCard, StatPills, Meridian, ColorGrade, CloudVignette)
 
 HANDLERS = {
     KIND_NETWORK: draw_network,
@@ -54,5 +54,5 @@ __all__ = [
     'FactionTint','MuteOutside','FrontLine','Steamroll',
     'TargetRings','Stamp','CountGrid','Medallion','KineticTrail','Caliper','CurvedArrow',
     'ExplosionGlow','RoadSign','FlagPin','HatchZone','ShapeDrop','InsetCard','StatPills','Meridian',
-    'format_date','plan_glides','pose_at','install','HANDLERS',
+    'format_date','ColorGrade','CloudVignette','plan_glides','pose_at','install','HANDLERS',
 ]

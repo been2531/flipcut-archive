@@ -338,8 +338,11 @@ def screen_ocean_mask(cam, scale=0.5):
     (not the 1.5° A* grid — that painted square clip edges on close-ups)."""
     from .core import W, H, MERC_W, build_mercator
     global _MERC_ARR, _MASK_CACHE
+    from .core import axis_k as _axis_k
+    _kx, _ky = _axis_k(cam)
     key = (round(getattr(cam, 'Xc', 0), 1), round(getattr(cam, 'Yc', 0), 1),
-           round(getattr(cam, 'k', 0), 5), round(getattr(cam, 'rot', 0), 2), float(scale))
+           round(getattr(cam, 'k', 0), 5), round(_kx, 5), round(_ky, 5),
+           round(getattr(cam, 'rot', 0), 2), float(scale))
     hit = _MASK_CACHE.get(key)
     if hit is not None:
         return hit
@@ -356,9 +359,9 @@ def screen_ocean_mask(cam, scale=0.5):
         dx, dy = XX - cx, YY - cy
         XX = cx + dx * np.cos(a) - dy * np.sin(a)
         YY = cy + dx * np.sin(a) + dy * np.cos(a)
-    X = cam.Xc + (XX - W / 2.0) * cam.k
-    Y = cam.Yc + (YY - H / 2.0) * cam.k
-    ix = np.clip(np.round(X).astype(np.int32), 0, merc.shape[1] - 1)
+    X = cam.Xc + (XX - W / 2.0) * _kx
+    Y = cam.Yc + (YY - H / 2.0) * _ky
+    ix = np.mod(np.round(X).astype(np.int64), merc.shape[1]).astype(np.int32)
     iy = np.clip(np.round(Y).astype(np.int32), 0, merc.shape[0] - 1)
     pix = merc[iy, ix]
     r = pix[:, :, 0].astype(np.int16)

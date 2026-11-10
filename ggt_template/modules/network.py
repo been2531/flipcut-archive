@@ -73,22 +73,57 @@ def _link_ll(nodes_by_id, lk):
     return a_ll, b_ll
 
 
-def Corridor(a_id, b_id, a, b, host=None, distance_at=5.6, show_names=True):
-    """Straight corridor + red map pins + land-crossing X marks (GGT 6yqQ2N7Yy1Q)."""
+def Corridor(a_id, b_id, a, b, host=None, distance_at=5.6, show_names=True,
+             a_ll=None, b_ll=None, end_pin='teardrop', distance_units='km',
+             line_w=11, distance_text=None, end_pin_d=None, distance_fs=None,
+             start_pin_h=None, line_end_ll=None, mark_land=True,
+             distance_off=None, distance_xy=None):
+    """Straight corridor + red map pins + land-crossing X marks (GGT 6yqQ2N7Yy1Q).
+
+    Pass a_ll/b_ll=(lon,lat) to use a measured ref endpoint instead of a
+    named landing city. end_pin='target' draws the large Antarctic-style
+    location disc used on 6yqQ t12.
+    """
     cities = load_json('landing_cities.json')['cities']
-    if a_id not in cities or b_id not in cities:
-        raise KeyError(f'unknown landing city {a_id!r} / {b_id!r}')
-    na, nb = dict(cities[a_id]), dict(cities[b_id])
-    na['id'], nb['id'] = a_id, b_id
+
+    def _node(i, ident, ll):
+        if ll is not None:
+            lon, lat = float(ll[0]), float(ll[1])
+            return dict(id=ident, name=ident.replace('_', ' ').title(),
+                        lon=lon, lat=lat)
+        if ident not in cities:
+            raise KeyError(f'unknown landing city {ident!r}')
+        n = dict(cities[ident])
+        n['id'] = ident
+        return n
+
+    na, nb = _node(0, a_id, a_ll), _node(1, b_id, b_ll)
     nodes = [na, nb]
-    links = [{'id': f'{a_id}_{b_id}', 'a': a_id, 'b': b_id}]
-    e = Network(nodes, links, a, b, cut=None, labels=[a_id, b_id], host=None)
+    links = [{'id': f"{na['id']}_{nb['id']}", 'a': na['id'], 'b': nb['id']}]
+    e = Network(nodes, links, a, b, cut=None, labels=[na['id'], nb['id']], host=None)
     e['grammar'] = 'straight_corridor'
     e['mute'] = False
     e['faction_fill'] = False
     e['orthogonal'] = False
     e['distance_at'] = distance_at
     e['show_names'] = bool(show_names)
+    e['end_pin'] = end_pin
+    e['distance_units'] = distance_units
+    e['line_w'] = int(line_w)
+    e['distance_text'] = distance_text
+    if end_pin_d is not None:
+        e['end_pin_d'] = int(end_pin_d)
+    if distance_fs is not None:
+        e['distance_fs'] = int(distance_fs)
+    if start_pin_h is not None:
+        e['start_pin_h'] = int(start_pin_h)
+    if line_end_ll is not None:
+        e['line_end_ll'] = (float(line_end_ll[0]), float(line_end_ll[1]))
+    e['mark_land'] = bool(mark_land)
+    if distance_off is not None:
+        e['distance_off'] = float(distance_off)
+    if distance_xy is not None:
+        e['distance_xy'] = (float(distance_xy[0]), float(distance_xy[1]))
     return _emit(e, host)
 
 
@@ -107,7 +142,82 @@ def _teardrop_pin(h=88):
     return im
 
 
-def _x_mark(size=56, col=(220, 28, 28, 255), w=10):
+def _target_pin(d=220):
+    """6yqQ t12 Antarctic badge: large red disc + white Lucide map-pin (ISC)."""
+    from pathlib import Path as _P
+    import numpy as _np
+    S = int(d) + 28
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    cx = cy = S / 2.0
+    r = d / 2.0
+    # soft drop shadow
+    dr.ellipse([cx - r + 6, cy - r + 10, cx + r + 6, cy + r + 10], fill=(0, 0, 0, 90))
+    im = im.filter(ImageFilter.GaussianBlur(6))
+    dr = ImageDraw.Draw(im)
+    dr.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(230, 28, 32, 255))
+    # White map-pin from the vendored Lucide ISC glyph (assets/icons/system/map_pin.png).
+    pin_path = _P(__file__).resolve().parents[1] / 'assets' / 'icons' / 'system' / 'map_pin.png'
+    glyph = None
+    if pin_path.is_file():
+        src = Image.open(pin_path).convert('RGBA')
+        arr = _np.asarray(src)
+        # House disc is a white circle + red ring + dark pin on a black
+        # field. Keep only the opaque dark pin in the centre.
+        lum = (arr[:, :, 0].astype(_np.float32) * 0.3
+               + arr[:, :, 1].astype(_np.float32) * 0.59
+               + arr[:, :, 2].astype(_np.float32) * 0.11)
+        a = _np.where((lum < 80) & (arr[:, :, 3] > 200),
+                      arr[:, :, 3], 0).astype(_np.uint8)
+        ys, xs = _np.where(a > 40)
+        if len(xs) > 20:
+            y0, y1 = int(ys.min()), int(ys.max()) + 1
+            x0, x1 = int(xs.min()), int(xs.max()) + 1
+            crop_a = a[y0:y1, x0:x1]
+            g = _np.zeros((y1 - y0, x1 - x0, 4), _np.uint8)
+            # Fill the teardrop body (Lucide ships the outline; the ref is a
+            # solid white pin). Seed just below the inner hole.
+            fill = crop_a > 40
+            h0, w0 = fill.shape
+            seed = (h0 * 2 // 3, w0 // 2)
+            vis = _np.zeros_like(fill)
+            stack = [seed]
+            while stack:
+                y, x = stack.pop()
+                if y < 0 or x < 0 or y >= h0 or x >= w0 or vis[y, x] or fill[y, x]:
+                    continue
+                vis[y, x] = True
+                stack.extend(((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)))
+            # vis is the interior (and the hole if the seed leaked). The hole
+            # is the top-centre empty region — keep it open: only take the
+            # component whose centroid is in the lower 70%.
+            body = vis
+            crop_a = _np.maximum(crop_a, body.astype(_np.uint8) * 255)
+            g = _np.zeros((h0, w0, 4), _np.uint8)
+            g[:, :, 0] = 255
+            g[:, :, 1] = 255
+            g[:, :, 2] = 255
+            g[:, :, 3] = crop_a
+            glyph = Image.fromarray(g, 'RGBA')
+    if glyph is not None:
+        tw = max(8, int(r * 1.05))
+        th = int(tw * glyph.height / max(1, glyph.width))
+        glyph = glyph.resize((tw, th), Image.LANCZOS)
+        im.alpha_composite(glyph, (int(cx - tw / 2), int(cy - th / 2 + r * 0.02)))
+    else:
+        # fallback: drawn teardrop (own work) if the Lucide file is missing
+        pr = r * 0.36
+        dr.ellipse([cx - pr, cy - pr * 1.25, cx + pr, cy + pr * 0.55], fill=(255, 255, 255, 255))
+        tip_y = cy + r * 0.46
+        dr.polygon([(cx - pr * 0.78, cy + pr * 0.10),
+                    (cx + pr * 0.78, cy + pr * 0.10),
+                    (cx, tip_y)], fill=(255, 255, 255, 255))
+        ir = r * 0.14
+        dr.ellipse([cx - ir, cy - ir * 1.05, cx + ir, cy + ir * 0.55], fill=(230, 28, 32, 255))
+    return im
+
+
+def _x_mark(size=78, col=(230, 18, 18, 255), w=18):
     im = Image.new('RGBA', (size, size), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     p = 6
@@ -126,11 +236,22 @@ def _haversine_km(a_ll, b_ll):
 def _land_crossings(a_ll, b_ll, n=90):
     """Midpoints of contiguous land runs along the interpolated corridor."""
     from .searoute import is_ocean
+    lon1, lat1 = a_ll[0], a_ll[1]
+    lon2, lat2 = b_ll[0], b_ll[1]
+    dlo = lon2 - lon1
+    if dlo > 180:
+        lon2 -= 360
+    elif dlo < -180:
+        lon2 += 360
     samples = []
     for i in range(n + 1):
         u = i / n
-        lon = a_ll[0] + (b_ll[0] - a_ll[0]) * u
-        lat = a_ll[1] + (b_ll[1] - a_ll[1]) * u
+        lon = lon1 + (lon2 - lon1) * u
+        if lon > 180:
+            lon -= 360
+        elif lon < -180:
+            lon += 360
+        lat = lat1 + (lat2 - lat1) * u
         try:
             land = not is_ocean(lon, lat)
         except Exception:
@@ -160,18 +281,39 @@ def _draw_straight_corridor(fr, view, e, t, al):
         return
     a_ll = (nodes[0]['lon'], nodes[0]['lat'])
     b_ll = (nodes[1]['lon'], nodes[1]['lat'])
-    p0, p1 = view(*a_ll), view(*b_ll)
+    line_b = e.get('line_end_ll') or b_ll
+    p0, p1 = view(*a_ll), view(*line_b)
     col = (255, 224, 17) if is_copy() else CYAN
     d = ImageDraw.Draw(fr, 'RGBA')
-    d.line([p0, p1], fill=(30, 24, 8, int(180 * al)), width=16)
-    d.line([p0, p1], fill=col + (int(240 * al),), width=11)
-    for lon, lat in _land_crossings(a_ll, b_ll):
-        x, y = view(lon, lat)
-        paste(fr, _x_mark(), x, y, al, 1.0)
-    pin = _teardrop_pin(88)
-    for n in nodes:
+    lw = int(e.get('line_w') or 11)
+    # Thin copy lines (t5) must stay a clean yellow stroke near the ref
+    # width; a lw+5 dark under-stroke made them look thick and beaded.
+    # Thicker lines (t12) keep the original under-stroke.
+    if lw <= 4:
+        # Supersampled yellow stroke with a soft halo, no dark under-stroke.
+        s = 2
+        ov = Image.new('RGBA', (W * s, H * s), (0, 0, 0, 0))
+        d2 = ImageDraw.Draw(ov)
+        q0, q1 = (p0[0] * s, p0[1] * s), (p1[0] * s, p1[1] * s)
+        d2.line([q0, q1], fill=(255, 230, 80, int(160 * al)), width=(lw + 2) * s)
+        d2.line([q0, q1], fill=col + (int(255 * al),), width=max(2, lw) * s)
+        fr.alpha_composite(ov.resize((W, H), Image.Resampling.LANCZOS))
+    else:
+        d.line([p0, p1], fill=(30, 24, 8, int(180 * al)), width=lw + 5)
+        d.line([p0, p1], fill=col + (int(240 * al),), width=lw)
+    if e.get('mark_land', True):
+        for lon, lat in _land_crossings(a_ll, b_ll):
+            x, y = view(lon, lat)
+            paste(fr, _x_mark(), x, y, al, 1.0)
+    start_pin = _teardrop_pin(int(e.get('start_pin_h') or 88))
+    end_kind = e.get('end_pin') or 'teardrop'
+    end_pin = _target_pin(int(e.get('end_pin_d') or 280)) if end_kind == 'target' else start_pin
+    for i, n in enumerate(nodes):
+        pin = end_pin if (i == 1 and end_kind == 'target') else start_pin
         x, y = view(n['lon'], n['lat'])
-        paste(fr, pin, x, y - pin.height * 0.42, al, 1.0)
+        # teardrop tip sits on the point; the target disc is centred on it
+        oy = 0 if (i == 1 and end_kind == 'target') else -pin.height * 0.42
+        paste(fr, pin, x, y + oy, al, 1.0)
         if e.get('show_names', True):
             name = n.get('name') or n.get('id', '')
             labels.propose(name, x, y + 28, col=WHITE, size=34, stroke=6,
@@ -179,13 +321,48 @@ def _draw_straight_corridor(fr, view, e, t, al):
     dist_at = e.get('distance_at')
     if dist_at is not None and t >= float(dist_at):
         km = _haversine_km(a_ll, b_ll)
-        txt = f"{km:,.0f} km"
-        spr = text_sprite(txt, size=40, col=WHITE, stroke=6)
+        miles = km / 1.609344
+        units = e.get('distance_units') or 'km'
+        if e.get('distance_text'):
+            txt = str(e['distance_text'])
+        elif units == 'mi_km':
+            txt = f"{miles:,.0f} mi ({km:,.0f} km)"
+        elif units == 'mi':
+            txt = f"{miles:,.0f} mi"
+        else:
+            txt = f"{km:,.0f} km"
+        fs = int(e.get("distance_fs") or 28)
+        if e.get('distance_text') and '(' in txt and ')' in txt and '\n' not in txt:
+            head, rest = txt.split('(', 1)
+            lines = [head.strip(), '(' + rest.strip()]
+        else:
+            lines = [ln for ln in txt.split('\n') if ln] or [txt]
+        from modules.extras import MONTSERRAT_BOLD
+        sprites = [text_sprite(ln, size=fs if i == 0 else max(22, int(fs * 0.72)),
+                               col=WHITE, stroke=3, font_path=MONTSERRAT_BOLD, weight=700,
+                               shadow=dict(dx=2, dy=3, blur=3, alpha=180))
+                   for i, ln in enumerate(lines)]
+        gap = 6
+        tw = max(s.width for s in sprites)
+        th = sum(s.height for s in sprites) + gap * (len(sprites) - 1)
+        stacked = Image.new('RGBA', (tw, th), (0, 0, 0, 0))
+        yy = 0
+        for s in sprites:
+            stacked.alpha_composite(s, ((tw - s.width) // 2, yy))
+            yy += s.height + gap
+        spr = stacked
         mx, my = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
-        # offset perpendicular so the number sits off the line
         dx, dy = p1[0] - p0[0], p1[1] - p0[1]
         L = math.hypot(dx, dy) or 1
-        paste(fr, spr, mx + (-dy / L) * 36, my + (dx / L) * 36, al, 1.0)
+        ang = math.degrees(math.atan2(dy, dx))
+        rot = ang if -90 <= ang <= 90 else ang + 180
+        off = float(e.get('distance_off') or 72)
+        ax = mx + (-dy / L) * off
+        ay = my + (dx / L) * off
+        if e.get('distance_xy'):
+            ax, ay = float(e['distance_xy'][0]), float(e['distance_xy'][1])
+        spr_r = spr.rotate(-rot, expand=True, resample=Image.BILINEAR)
+        paste(fr, spr_r, ax, ay, al, 1.0)
     # house 3D plane travels the corridor (ours; copy may show it too, softer)
     track = [p0, p1]
     frac = min(1.0, max(0.0, (t - e['a']) * 0.10))

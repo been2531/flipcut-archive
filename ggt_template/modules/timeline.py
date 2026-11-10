@@ -15,8 +15,13 @@ from .core import dive_react
 
 KIND = 'factory_timeline'
 
-def Timeline(keys, anchor=('scr', W/2, 230), a=0, b=10, host=None, txt='year'):
-    """keys: [(t, year), ...] or [{'t':, 'year':, ...extra}]."""
+def Timeline(keys, anchor=('scr', W/2, 230), a=0, b=10, host=None, txt='year',
+             chrome=None, fs=None):
+    """keys: [(t, year), ...] or [{'t':, 'year':, ...extra}].
+
+    chrome: 'year_flare' (ref3 1979), 'white_title' (ref4 f_0169),
+    'gold_title' (ref4 f_0055), or None (auto from the year string).
+    """
     norm = []
     for k in keys:
         if isinstance(k, dict):
@@ -27,7 +32,7 @@ def Timeline(keys, anchor=('scr', W/2, 230), a=0, b=10, host=None, txt='year'):
     reacts = [{'t': float(k['t']), 'pan_h': 0.03, 'rot': 0.55, 'dur': 0.40}
               for k in norm[1:]]
     e = dict(kind=KIND, keys=norm, anchor=anchor, a=a, b=b, txt=txt, layer='top',
-             cam_reacts=reacts)
+             cam_reacts=reacts, chrome=chrome, fs=fs)
     return _emit(e, host)
 
 def from_events(a, b, times=None, host=None):
@@ -113,19 +118,60 @@ def _is_full_date(val):
     return len(s) >= 10 and s[4] == '-' and s[7] == '-'
 
 
-DATE_GOLD_COPY = (235, 214, 42)  # bold yellow date on ref4 f_0055 (dark stroke via text_sprite)
+DATE_GOLD_COPY = (235, 214, 42)  # bold yellow date on ref4 f_0055 (A street)
+DATE_GOLD_STORY = (211, 203, 51)  # measured mean of gold date pixels on rings_9.0 (B story)
+ROBOTO_VAR = '/usr/share/fonts/truetype/sand-box/google/Roboto/Roboto-VariableFont_wdth,wght.ttf'
+MONTSERRAT_VAR = '/usr/share/fonts/truetype/sand-box/google/Montserrat/Montserrat-VariableFont_wght.ttf'
 
 
-def _gold_title(text):
-    """Ref4 f_0055: big gold date (measured body ~40-50 px / full bbox h=121, w~510)."""
+def _year_counter_sprite(year, fs=110):
+    """ref3 1979 grammar: large white year with a faint line under it."""
+    from PIL import Image, ImageDraw, ImageFilter
+    spr = text_sprite(str(year), size=int(fs), col=WHITE, stroke=8,
+                      font_path=MONTSERRAT_VAR, weight=700)
+    # Full-width canvas so the under-line can span the ocean as in the ref.
+    cw = W
+    ch = spr.height + 56
+    canvas = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
+    year_cx = cw / 2.0
+    year_cy = spr.height / 2.0 + 10
+    # Faint bright horizontal line just under the baseline (ref3 t5.5).
+    flare = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
+    d = ImageDraw.Draw(flare)
+    line_y = int(year_cy + spr.height * 0.36)
+    d.rectangle([30, line_y - 5, cw - 30, line_y + 5], fill=(255, 255, 255, 45))
+    d.rectangle([70, line_y - 2, cw - 70, line_y + 2], fill=(255, 255, 255, 110))
+    d.rectangle([40, line_y, cw - 40, line_y + 1], fill=(255, 255, 255, 210))
+    flare = flare.filter(ImageFilter.GaussianBlur(radius=3.2))
+    d = ImageDraw.Draw(flare)
+    d.rectangle([50, line_y, cw - 50, line_y], fill=(255, 255, 255, 200))
+    canvas.alpha_composite(flare)
+    paste(canvas, spr, year_cx, year_cy, 1.0, 1.0)
+    return canvas
+
+
+def _white_title(text, fs=80):
+    """ref4 f_0169 date title: large white Montserrat with a soft dark stroke."""
+    return text_sprite(text, size=int(fs), col=WHITE, stroke=8,
+                       font_path=MONTSERRAT_VAR, weight=700)
+
+
+def _gold_title(text, col=None, plain=False):
+    """Ref4 f_0055: big gold date (measured body ~40-50 px / full bbox h=121, w~510).
+
+    A street stills use Montserrat Black 900 and DATE_GOLD_COPY.
+    Story t4 passes col=DATE_GOLD_STORY and plain=True to keep its
+    approved default font + measured gold.
+    """
     from .style import is_copy
     fs = 80
-    col = DATE_GOLD_COPY if is_copy() else RING_GOLD
-    if is_copy():
+    if col is None:
+        col = DATE_GOLD_COPY if is_copy() else RING_GOLD
+    if is_copy() and not plain:
         from .extras import MONTSERRAT_BOLD
         return text_sprite(text, size=fs, col=col, stroke=8,
                            font_path=MONTSERRAT_BOLD, weight=900)
-    return text_sprite(text, size=fs, col=col, stroke=10)
+    return text_sprite(text, size=fs, col=col, stroke=8)
 
 
 def draw(fr, view, e, t):
@@ -166,21 +212,49 @@ def draw(fr, view, e, t):
                 min(max(y, SAFE_Y0 + hh), SAFE_Y1 - hh))
 
     from .style import is_copy
-    use_gold = _is_full_date(year) or _is_full_date(prev_year)
-    if (not use_gold) and is_copy():
-        # Stage A: ref3 year-counter grammar — large white year near the top.
+    chrome = (e.get('chrome') or key.get('chrome') or '')
+    if not chrome:
+        if _is_full_date(year) or _is_full_date(prev_year):
+            chrome = 'gold_title'
+        elif is_copy():
+            chrome = 'year_flare'
+    use_gold = chrome == 'gold_title'
+    if chrome == 'year_flare':
         grow = ease(min(1.0, max(0.0, (t - float(key.get('t') or e['a'])) / 0.45)))
-        spr = text_sprite(str(year), size=96, col=WHITE, stroke=10)
-        x, y = W / 2.0, 250.0
+        spr = _year_counter_sprite(year, fs=int(e.get('fs') or 110))
+        x, y = W / 2.0, float(key.get('cy') or 250.0)
         x, y = _clamp(spr, x, y)
         paste(fr, spr, x, y, al, 0.88 + 0.12 * grow)
         labels.propose(str(year), x, y, kind='year', priority=100,
                        size=int(0.09 * H), figure=False, ax=x, ay=y, draw=False)
         return
+    if chrome == 'white_title':
+        grow = ease(min(1.0, max(0.0, (t - float(key.get('t') or e['a'])) / 0.45)))
+        from .extras import format_date as _fd
+        import re
+        txt = _fd(year) if _is_full_date(year) else str(year)
+        # f_0169 writes "August 9, 1945" (no ordinal).
+        txt = re.sub(r'(\d+)(?:st|nd|rd|th)', r'\1', txt)
+        spr = _white_title(txt, fs=int(e.get('fs') or 80))
+        if key.get('lon') is not None and key.get('lat') is not None:
+            gx, gy = view(key['lon'], key['lat'])
+            x, y = gx, gy - float(key.get('outer_px') or 200) / 2.0 - spr.height / 2
+        else:
+            x, y = _pos(key, spr)
+        if key.get('cx') is not None:
+            x = float(key['cx'])
+        if key.get('cy') is not None:
+            y = float(key['cy'])
+        x, y = _clamp(spr, x, y)
+        paste(fr, spr, x, y, al, 0.88 + 0.12 * grow)
+        labels.propose(txt, x, y, kind='year', priority=100,
+                       size=int(e.get('fs') or 80), figure=False, ax=x, ay=y, draw=False)
+        return
     if use_gold:
         grow = ease(min(1.0, max(0.0, (t - float(key.get('t') or e['a'])) / 0.55)))
         txt = format_date(year)
-        spr = _gold_title(txt)
+        spr = _gold_title(txt, col=key.get('col'),
+                          plain=bool(key.get('gold_plain')))
         # Centre the date over the rings (f_0055: date cy=680, rings cy=964, outer~450).
         if key.get('lon') is not None and key.get('lat') is not None:
             gx, gy = view(key['lon'], key['lat'])

@@ -6,6 +6,7 @@ demos can run without the live anim constructor table. Ocean is never painted.
 from __future__ import annotations
 import math
 import numpy as np
+from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
 from .core import (W, H, RED, WHITE, GOLD, AMBER, env, ease, paste, load_json)
 from .searoute import screen_ocean_mask
@@ -120,23 +121,36 @@ LAB_TARGET = {
     'japan_dive': dict(mean=(88.03, 186.29, 174.67), std=(20.03, 8.84, 7.90)),
     # f_0121 Japan+Korea+China crimson (same grade; slightly darker sample)
     'japan_label': dict(mean=(77.90, 181.91, 166.88), std=(17.19, 7.81, 6.91)),
+    # ref4 f_0169 / fill_28.0 Manchukuo+Korea+Japan crimson
+    'manchukuo': dict(mean=(79.97, 181.87, 168.42), std=(21.27, 9.81, 9.48)),
+    # ref3 t5.5 bright red USSR
+    'ussr': dict(mean=(100.91, 186.27, 177.26), std=(23.55, 13.92, 8.94)),
+    # ref3 t8 Afghanistan scarlet
+    'afg': dict(mean=(97.78, 189.20, 175.39), std=(12.77, 6.61, 9.43)),
+    # ref3 t8 orange-red Soviet surround
+    'ussr_orange': dict(mean=(135.14, 190.98, 186.73), std=(20.18, 12.20, 8.14)),
 }
 
 
 def fill_rings(fr, view, rings, col, alpha=0.70, outline=4, texture=False,
                outline_width=None, thick_outline=False, lab_target=None,
-               outline_style='soft', outline_rings=None):
-    """Saturated land fill (faction / heatmap region). Clipped to land."""
+               outline_style='soft', outline_rings=None, blend='alpha'):
+    """Saturated land fill (faction / heatmap region). Clipped to land.
+
+    texture=True is module A's terrain-modulated crimson (camera/label).
+    blend='color'/'multiply'/'overlay' is module B's network/boundary/story path.
+    """
     if not rings or alpha <= 0:
         return
     ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)
-    rgba = (int(col[0]), int(col[1]), int(col[2]), int(255 * min(0.85, max(0.15, alpha))))
+    mode = str(blend or 'alpha')
+    cap = 0.92 if mode in ('multiply', 'overlay', 'color') else 0.85
+    rgba = (int(col[0]), int(col[1]), int(col[2]), int(255 * min(cap, max(0.15, alpha))))
     for ring in rings:
         pts = project_ring(view, ring)
         if len(pts) >= 3:
             d.polygon(pts, fill=rgba)
-    # clip ocean
     try:
         ocean = screen_ocean_mask(view, scale=1.0)
         arr = np.asarray(ov)
@@ -155,6 +169,54 @@ def fill_rings(fr, view, rings, col, alpha=0.70, outline=4, texture=False,
         fr_arr = np.asarray(fr).copy()
         fr_arr[:, :, :3] = np.clip(out, 0, 255).astype(np.uint8)
         fr.paste(Image.fromarray(fr_arr, 'RGBA' if fr_arr.shape[2] == 4 else 'RGB'))
+    elif mode in ('multiply', 'overlay', 'color'):
+        base = np.asarray(fr).astype(np.float32)
+        over = np.asarray(ov).astype(np.float32)
+        a = over[:, :, 3:4] / 255.0
+        tint = over[:, :, :3]
+        srcp = base[:, :, :3]
+        if mode == 'color':
+            yb = srcp[:, :, 0] * 0.30 + srcp[:, :, 1] * 0.59 + srcp[:, :, 2] * 0.11
+            yt = tint[:, :, 0] * 0.30 + tint[:, :, 1] * 0.59 + tint[:, :, 2] * 0.11
+            yt = np.maximum(yt, 1.0)
+            colored = tint * (yb / yt)[:, :, None]
+            y_c = (colored[:, :, 0] * 0.30 + colored[:, :, 1] * 0.59
+                   + colored[:, :, 2] * 0.11)
+            mask = (a[:, :, 0] > 0.05)
+            if mask.any():
+                y_mean = float(yb[mask].mean())
+                y_new = yt + (yb - y_mean) * 1.15
+                y_new = np.clip(y_new, yt * 0.35, 255.0)
+                scale = (np.maximum(y_new, 1.0) / np.maximum(y_c, 1.0))[:, :, None]
+                mixed = np.clip(colored * scale, 0, 255)
+            else:
+                mixed = colored
+        elif mode == 'overlay':
+            unit = srcp / 255.0
+            tn = tint / 255.0
+            ovl = np.where(unit < 0.5, 2.0 * unit * tn,
+                           1.0 - 2.0 * (1.0 - unit) * (1.0 - tn))
+            mixed = np.clip(ovl * 255.0 * 0.55 + tint * 0.45, 0, 255)
+        else:
+            yb = srcp[:, :, 0] * 0.30 + srcp[:, :, 1] * 0.59 + srcp[:, :, 2] * 0.11
+            mask_px = (a[:, :, 0] > 0.05)
+            if mask_px.any():
+                p1, p99 = np.percentile(yb[mask_px], [5, 95])
+            else:
+                p1, p99 = 20.0, 220.0
+            yn = np.clip((yb - p1) / (p99 - p1 + 1e-6), 0.0, 1.0)
+            yn = np.clip(yn * 0.70 + 0.30, 0.0, 1.0)
+            work = np.array([205.0, 22.0, 32.0], dtype=np.float32)
+            mul = yn[:, :, None] * work
+            lum = (yn * 255.0)[:, :, None]
+            scr = 255.0 - (255.0 - mul) * (255.0 - lum) / 255.0
+            mixed = np.clip(mul * 0.75 + scr * 0.25, 0, 255)
+        rgb = srcp * (1.0 - a) + mixed * a
+        base[:, :, :3] = rgb
+        if base.shape[2] == 4:
+            fr.paste(Image.fromarray(np.clip(base, 0, 255).astype(np.uint8), 'RGBA'))
+        else:
+            fr.paste(Image.fromarray(np.clip(base[:, :, :3], 0, 255).astype(np.uint8), 'RGB'))
     else:
         fr.alpha_composite(ov)
     if lab_target:
@@ -181,8 +243,6 @@ def fill_rings(fr, view, rings, col, alpha=0.70, outline=4, texture=False,
         _glow_outline(fr, view, outline_rings if outline_rings is not None else rings,
                       alpha=1.0, width=w, thick=thick_outline,
                       style=outline_style)
-
-
 def major_rings(rings, min_pts=12, min_extent=0.15):
     """Drop tiny island specks that become blobby dots under a coast glow."""
     out = []
@@ -237,22 +297,53 @@ def _draw_dashed(d, pts, fill, width, dash=18, gap=14):
 
 def _glow_outline(fr, view, rings, alpha=1.0, width=4, thick=False,
                   style='soft'):
-    """White coast outline.
+    """Coast outline.
 
-    style='soft'  — wide layered glow (legacy)
-    style='thin'  — smooth single halo (frozen camera)
-    style='glow'  — thin white core plus a modest halo (heatmap)
-    style='thick' — 16–20 px bright-white rounded stroke plus a soft glow
-    style='dashed'— thin dashed coast (label t6.8 / Ryukyu chain)
+    A styles: soft / thin / glow / thick / dashed (camera, label, heatmap).
+    B styles: white / dark / white_thin (network, boundary, story, timeline).
     """
+    style = str(style or 'soft')
+    if style in ('white', 'dark', 'white_thin'):
+        rim = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(rim)
+        from .style import is_copy
+        dark = style == 'dark'
+        thin = style == 'white_thin'
+        if dark:
+            inner = (24, 10, 12)
+        else:
+            inner = (255, 255, 255) if is_copy() else OUTLINE_WHITE
+        w = max(2, min(22, int(width)))
+        if is_copy() and not dark and not thin:
+            w = max(w, 14)
+        if thin:
+            w = max(2, min(6, int(width) if width else 3))
+        if dark:
+            w = max(3, min(8, w))
+        for ring in rings:
+            pts = project_ring(view, ring)
+            if len(pts) < 2:
+                continue
+            closed = pts + [pts[0]]
+            if dark:
+                d.line(closed, fill=inner + (int(220 * alpha),), width=w + 2, joint='curve')
+                d.line(closed, fill=inner + (int(255 * alpha),), width=max(3, w), joint='curve')
+            elif thin:
+                d.line(closed, fill=inner + (int(90 * alpha),), width=w + 4, joint='curve')
+                d.line(closed, fill=inner + (int(230 * alpha),), width=max(2, w), joint='curve')
+            else:
+                d.line(closed, fill=inner + (int(70 * alpha),), width=w + 16, joint='curve')
+                d.line(closed, fill=inner + (int(160 * alpha),), width=w + 8, joint='curve')
+                d.line(closed, fill=inner + (int(240 * alpha),), width=max(5, w // 2), joint='curve')
+        if is_copy() and not dark and not thin:
+            rim = rim.filter(ImageFilter.GaussianBlur(radius=1.6))
+        fr.alpha_composite(rim)
+        return
     rim = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(rim)
     from .style import is_copy
     inner = (255, 255, 255) if is_copy() else OUTLINE_WHITE
-    style = str(style or 'soft')
     if style == 'thick':
-        # Soft semi-transparent light-grey/white, ~8–10 px + faint halo.
-        # Lab target sampled from mute_4.0 outline ≈ (222, 128, 127).
         w = max(6, min(12, int(width) or 9))
         col = (232, 232, 230)
         for ring in rings:
@@ -312,24 +403,28 @@ def _glow_outline(fr, view, rings, alpha=1.0, width=4, thick=False,
     if is_copy():
         rim = rim.filter(ImageFilter.GaussianBlur(radius=3.2))
     fr.alpha_composite(rim)
-
-
 def FactionTint(rings, a, b, faction='japan', alpha=0.70, host=None, txt='tint',
                 border_pins=True, texture=False, outline_width=None,
                 thick_outline=False, lab_target=None, outline_style='soft',
-                outline_rings=None):
-    col = FACTION.get(faction, FACTION['japan'])
+                outline_rings=None, blend='alpha', col=None, outline=4,
+                pin_ll=None, marker_d=50, dot_ll=None, dot_d=20,
+                dot_style='solid'):
+    col = col or FACTION.get(faction, FACTION['japan'])
     e = dict(kind=KIND, style='tint', rings=[list(r) for r in rings], a=a, b=b,
              faction=faction, col=col, alpha=float(alpha), txt=txt, layer='under',
-             border_pins=bool(border_pins), marker_d=50,
+             border_pins=bool(border_pins), marker_d=int(marker_d),
              texture=bool(texture), outline_width=outline_width,
              thick_outline=bool(thick_outline), lab_target=lab_target,
-             outline_style=str(outline_style or 'soft'))
+             outline_style=str(outline_style or 'soft'),
+             blend=str(blend), outline=int(outline),
+             dot_d=int(dot_d), dot_style=str(dot_style or 'solid'))
     if outline_rings is not None:
         e['outline_rings'] = [list(r) for r in outline_rings]
+    if pin_ll:
+        e['pin_ll'] = [tuple(p) for p in pin_ll]
+    if dot_ll:
+        e['dot_ll'] = [tuple(p) for p in dot_ll]
     return _emit(e, host)
-
-
 def japan_buffered_coast(buffer_km=10.0, south_buffer_km=16.0, simplify_deg=0.045,
                          inset_km=0.0):
     """Buffered, simplified NE Japan land outlines (public-domain 10m admin-0).
@@ -471,8 +566,12 @@ def corridor_poly(pts, half_w_deg=0.55):
     return left + list(reversed(right))
 
 
-_NE_CACHE = {}
-_NE_SHP = '/tmp/ne/ne_10m_admin_0_countries.shp'
+
+_USSR_ADMINS = (
+    'Russia', 'Ukraine', 'Belarus', 'Lithuania', 'Latvia', 'Estonia',
+    'Moldova', 'Georgia', 'Armenia', 'Azerbaijan', 'Kazakhstan',
+    'Uzbekistan', 'Turkmenistan', 'Kyrgyzstan', 'Tajikistan',
+)
 
 
 def _rings_from_geom(geom, simplify=0.03):
@@ -518,7 +617,78 @@ def _load_ne_admin0(name):
     return rings
 
 
+
+_ADM1_SHP = '/workspace/next6/eng_test/b1/data/ne10_adm1/ne_10m_admin_1_states_provinces.shp'
+
+
+_USSR_ADMINS = (
+    'Russia', 'Ukraine', 'Belarus', 'Lithuania', 'Latvia', 'Estonia',
+    'Moldova', 'Georgia', 'Armenia', 'Azerbaijan', 'Kazakhstan',
+    'Uzbekistan', 'Turkmenistan', 'Kyrgyzstan', 'Tajikistan',
+)
+
+def _ne_geom(admin):
+    """Single NE 10m admin-0 geometry, exact ADMIN match (public domain)."""
+    import shapefile
+    from shapely.geometry import shape
+    r = shapefile.Reader(_NE_SHP)
+    fields = [f[0] for f in r.fields[1:]]
+    target = admin.strip().lower()
+    for rec, shp in zip(r.iterRecords(), r.iterShapes()):
+        d = dict(zip(fields, rec))
+        if str(d.get('ADMIN') or '').strip().lower() == target:
+            return shape(shp.__geo_interface__)
+    raise KeyError(f'NE admin-0 {admin!r} not found')
+
+
+_NE_CACHE = {}
+_NE_SHP = '/tmp/ne/ne_10m_admin_0_countries.shp'
+
+
+
+_ADM1_SHP = '/workspace/next6/eng_test/b1/data/ne10_adm1/ne_10m_admin_1_states_provinces.shp'
+
+
+def _manchukuo_geom():
+    """1945 Manchukuo extent from Natural Earth 10m admin-1 (public domain).
+
+    Core: Liaoning + Jilin + Heilongjiang. Plus the historical Xing'an /
+    Hulunbuir arm (eastern Inner Mongolia) and Rehe (northern Hebei).
+    Not modern 'all of northeast China' and not Russian territory north of
+    the Amur. Derived, not a third-party historical shapefile.
+    """
+    import shapefile
+    from shapely.geometry import shape, box
+    from shapely.ops import unary_union
+    r = shapefile.Reader(_ADM1_SHP)
+    fields = [f[0] for f in r.fields[1:]]
+    want = {}
+    for rec, shp in zip(r.iterRecords(), r.iterShapes()):
+        d = dict(zip(fields, rec))
+        if str(d.get('adm0_a3') or '') != 'CHN':
+            continue
+        iso = str(d.get('iso_3166_2') or '')
+        if iso in ('CN-HL', 'CN-JL', 'CN-LN', 'CN-NM', 'CN-HE'):
+            want[iso] = shape(shp.__geo_interface__)
+    parts = [want['CN-HL'], want['CN-JL'], want['CN-LN']]
+    # Xing'an / Hulunbuir arm — east of ~116.2E, north of ~41.6N, cut off the
+    # Gobi / Alxa west. Also keeps Tongliao/Chifeng slivers that were in Rehe.
+    if 'CN-NM' in want:
+        # Hulunbuir / north Xing'an: keep the modern Mongolia border (~115.5E).
+        # A clip at 116.15 was cutting the western arm.
+        parts.append(want['CN-NM'].intersection(box(114.90, 46.20, 126.8, 53.7)))
+        # Chifeng / Tongliao / Hinggan (eastern Inner Mongolia only).
+        parts.append(want['CN-NM'].intersection(box(116.50, 41.50, 126.8, 46.35)))
+    # Rehe (Jehol): Chengde lobe, not Beijing or the North China Plain.
+    if 'CN-HE' in want:
+        # Fengning / Chengde / Weichang only. 115.1E was pulling in
+        # Zhangjiakou (Chahar) and leaving a box corner at the frame edge.
+        parts.append(want['CN-HE'].intersection(box(116.20, 40.35, 119.85, 43.10)))
+    return unary_union(parts)
+
+
 def country_rings(name='Egypt'):
+
     """Real Natural Earth admin-0 exterior rings (no kite hulls).
 
     Egypt is vendored in data/ne_rings.json. Other names (Japan, Russia, …)
@@ -531,20 +701,32 @@ def country_rings(name='Egypt'):
     if name == 'Manchuria':
         # Ref4 f_0169 fills northeast China, not all of China.
         from shapely.geometry import box
-        import shapefile
-        from shapely.geometry import shape
-        r = shapefile.Reader(_NE_SHP)
-        fields = [f[0] for f in r.fields[1:]]
-        china = None
-        for rec, shp in zip(r.iterRecords(), r.iterShapes()):
-            d = dict(zip(fields, rec))
-            if str(d.get('ADMIN') or '').strip() == 'China':
-                china = shape(shp.__geo_interface__)
-                break
-        if china is None:
-            raise KeyError('China not in NE shapefile')
+        china = _ne_geom('China')
         geom = china.intersection(box(115.0, 38.0, 138.0, 55.5))
         rings = _rings_from_geom(geom, simplify=0.04)
+        _NE_CACHE[name] = rings
+        return rings
+    if name in ('Manchukuo', 'Manchuria1945'):
+        rings = _rings_from_geom(_manchukuo_geom(), simplify=0.02)
+        _NE_CACHE[name] = rings
+        return rings
+    if name in ('ManchuriaKorea', 'ManchukuoKorea', 'ManchukuoKoreaJapan'):
+        # f_0169 crimson region is 1945 Manchukuo + Korea + Japan (all crimson).
+        from shapely.ops import unary_union
+        geom = unary_union([
+            _manchukuo_geom(),
+            _ne_geom('North Korea'),
+            _ne_geom('South Korea'),
+            _ne_geom('Japan'),
+        ])
+        rings = _rings_from_geom(geom, simplify=0.02)
+        _NE_CACHE[name] = rings
+        return rings
+    if name in ('USSR', 'Soviet Union', 'SovietUnion'):
+        # 1979 Soviet Union = NE 10m union of the 15 republics (public domain).
+        from shapely.ops import unary_union
+        geoms = [_ne_geom(n) for n in _USSR_ADMINS]
+        rings = _rings_from_geom(unary_union(geoms), simplify=0.04)
         _NE_CACHE[name] = rings
         return rings
     return _load_ne_admin0(name)
@@ -584,6 +766,39 @@ def rising_sun_pin(d=50):
                (cx + r * math.cos(a0), cy + r * math.sin(a0)),
                (cx + r * math.cos(a1), cy + r * math.sin(a1))]
         dr.polygon(pts, fill=(255, 255, 255, 255))
+    return im
+
+
+
+def hs_disc_pin(d=50):
+    """Red 50 px disc with the PD gold hammer-and-sickle (ref4 outer pins)."""
+    import cairosvg
+    from io import BytesIO
+    d = int(max(40, min(70, d)))
+    pad = 4
+    S = d + pad * 2
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    cx = cy = S / 2.0
+    r = d / 2.0
+    dr.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(200, 24, 24, 255))
+    svg = Path(__file__).resolve().parents[1] / 'assets' / 'emblems' / 'hammer_sickle.svg'
+    raw = svg.read_text().replace('fill:#cc0000', 'fill:#cc0000;fill-opacity:0')
+    glyph_d = int(d * 0.72)
+    png = cairosvg.svg2png(bytestring=raw.encode('utf-8'),
+                           output_width=glyph_d, output_height=glyph_d)
+    glyph = Image.open(BytesIO(png)).convert('RGBA')
+    arr = np.asarray(glyph).copy()
+    rr, gg, bb, aa = arr[:,:,0], arr[:,:,1], arr[:,:,2], arr[:,:,3]
+    arr[(rr > 140) & (gg < 80) & (bb < 80), 3] = 0
+    # force gold
+    gold = arr.copy()
+    vis = gold[:, :, 3] > 16
+    gold[vis, 0] = 255
+    gold[vis, 1] = 215
+    gold[vis, 2] = 0
+    glyph = Image.fromarray(gold, 'RGBA')
+    im.alpha_composite(glyph, ((S - glyph_d) // 2, (S - glyph_d) // 2))
     return im
 
 
@@ -704,28 +919,44 @@ def draw(fr, view, e, t):
                       style=e.get('outline_style') or 'thin')
     else:
         fill_rings(fr, view, rings, e.get('col') or FACTION['japan'],
-                   alpha=float(e.get('alpha') or 0.70) * al, outline=4,
+                   alpha=float(e.get('alpha') or 0.70) * al,
+                   outline=int(e.get('outline') or 4),
                    texture=bool(e.get('texture')),
                    outline_width=e.get('outline_width'),
                    thick_outline=bool(e.get('thick_outline')),
                    lab_target=e.get('lab_target'),
                    outline_style=e.get('outline_style') or 'soft',
-                   outline_rings=e.get('outline_rings'))
-        if e.get('border_pins', True):
+                   outline_rings=e.get('outline_rings'),
+                   blend=e.get('blend') or 'alpha')
+        if e.get('pin_ll') or e.get('dot_ll') or e.get('border_pins', True):
             from .core import paste as _paste
             md = int(e.get('marker_d') or 50)
             sun = e.setdefault('_sun_pin', rising_sun_pin(md))
-            disc = e.setdefault('_solid_pin', solid_pin(md, (200, 30, 30)))
-            for ring in rings:
-                for lo, la in pins_along_border(ring, n=8, side='in', lat_min=29.8):
+            pins = e.get('pin_ll')
+            if pins:
+                for lo, la in pins:
                     x, y = view(lo, la)
                     _paste(fr, sun, x, y, al, 1.0)
-                for lo, la in pins_along_border(ring, n=8, side='out',
-                                                offset_deg=0.38, lat_min=30.0):
+            dots = e.get('dot_ll')
+            if dots:
+                dd = int(e.get('dot_d') or 50)
+                if str(e.get('dot_style') or 'solid') == 'hammer_sickle':
+                    disc = e.setdefault('_hs_pin', hs_disc_pin(dd))
+                else:
+                    disc = e.setdefault('_solid_pin', solid_pin(dd, (200, 24, 24)))
+                for lo, la in dots:
                     x, y = view(lo, la)
                     _paste(fr, disc, x, y, al, 1.0)
-
-
+            elif e.get('border_pins', True):
+                disc = e.setdefault('_solid_pin', solid_pin(md, (200, 30, 30)))
+                for ring in rings:
+                    for lo, la in pins_along_border(ring, n=8, side='in', lat_min=29.8):
+                        x, y = view(lo, la)
+                        _paste(fr, sun, x, y, al, 1.0)
+                    for lo, la in pins_along_border(ring, n=8, side='out',
+                                                    offset_deg=0.38, lat_min=30.0):
+                        x, y = view(lo, la)
+                        _paste(fr, disc, x, y, al, 1.0)
 def draw_front(fr, view, e, t):
     al, sc = env(t, e['a'], e['b'], 0.35, 0.20)
     if al <= 0:

@@ -31,6 +31,7 @@ _S2 = None
 _S2_META = None
 _GSI = None
 _GSI_META = None
+_REF_STATS = None
 _OSM = None
 _REF_STATS = None
 
@@ -108,7 +109,11 @@ def _crop_s2(cam):
 
 
 def _crop_mosaic(cam, mosa, meta):
-    """Crop a mercator mosaic with the same camera math as crop_basemap."""
+    """Crop a mercator mosaic with the same camera math as crop_basemap.
+
+    When the camera is rotated, crop a larger plate first so a subsequent
+    rotate+center-crop still has real imagery in the corners.
+    """
     z = int(meta.get('z') or S2_Z)
     tx0 = int(meta['tx0'])
     ty0 = int(meta['ty0'])
@@ -126,13 +131,30 @@ def _crop_mosaic(cam, mosa, meta):
     mx1, my1 = x1 - ox, y1 - oy
     ocean = (18, 42, 58)
     mw, mh = mosa.size
-    canvas = Image.new('RGB', (W, H), ocean)
+    rot = float(getattr(cam, 'rot', 0) or 0)
+    # When the camera is rotated, crop a larger plate so a subsequent
+    # rotate+center-crop still has real imagery in the corners.
+    if abs(rot) > 0.05:
+        rad = math.radians(abs(rot))
+        cth, sth = math.cos(rad), math.sin(rad)
+        Wp = int(math.ceil(W * cth + H * sth)) + 8
+        Hp = int(math.ceil(H * cth + W * sth)) + 8
+    else:
+        Wp, Hp = W, H
+    # Recompute the mercator window for the padded pixel canvas (same k).
+    x0 = Xc - Wp / 2.0 * k
+    y0 = Yc - Hp / 2.0 * k
+    x1 = Xc + Wp / 2.0 * k
+    y1 = Yc + Hp / 2.0 * k
+    mx0, my0 = x0 - ox, y0 - oy
+    mx1, my1 = x1 - ox, y1 - oy
+    canvas = Image.new('RGB', (Wp, Hp), ocean)
     ix0, iy0 = int(math.floor(mx0)), int(math.floor(my0))
     ix1, iy1 = int(math.ceil(mx1)), int(math.ceil(my1))
     sx0, sy0 = max(0, ix0), max(0, iy0)
     sx1, sy1 = min(mw, ix1), min(mh, iy1)
     if sx1 - sx0 < 2 or sy1 - sy0 < 2:
-        return canvas
+        return canvas.resize((W, H), Image.BILINEAR) if (Wp, Hp) != (W, H) else canvas
     piece = mosa.crop((sx0, sy0, sx1, sy1))
     dx0 = (sx0 - mx0) / k
     dy0 = (sy0 - my0) / k
@@ -141,9 +163,10 @@ def _crop_mosaic(cam, mosa, meta):
     tw, th = max(1, int(round(dx1 - dx0))), max(1, int(round(dy1 - dy0)))
     piece = piece.resize((tw, th), Image.BILINEAR)
     canvas.paste(piece, (int(round(dx0)), int(round(dy0))))
-    rot = float(getattr(cam, 'rot', 0) or 0)
     if abs(rot) > 0.05:
         canvas = canvas.rotate(-rot, resample=Image.BILINEAR, expand=False, fillcolor=ocean)
+        cx, cy = canvas.size[0] // 2, canvas.size[1] // 2
+        canvas = canvas.crop((cx - W // 2, cy - H // 2, cx - W // 2 + W, cy - H // 2 + H))
     return canvas
 
 
@@ -320,18 +343,21 @@ def _grade(im):
 
 
 def _grade_to_ref(im):
-    """Match GSI plate colour to ref4_dive_t8.50 (exclude captions / gold rings)."""
+    """Match GSI plate colour to the Nagasaki dive/rings ref (drop captions / rings)."""
     global _REF_STATS
     if _REF_STATS is None:
-        ref_path = ROOT / 'QA' / 'refs' / 'ref4_dive_t8.50.jpg'
-        if not ref_path.is_file():
+        candidates = [
+            ROOT / 'QA' / 'refs' / 'ref4_dive_t8.50.jpg',
+            Path('/tmp/ref4_full/rings_9.0.jpg'),
+        ]
+        ref_path = next((c for c in candidates if c.is_file()), None)
+        if ref_path is None:
             _REF_STATS = False
         else:
             ref = np.asarray(Image.open(ref_path).convert('RGB'), np.float32)
-            rr, gg, bb = ref[:,:,0], ref[:,:,1], ref[:,:,2]
-            lum = rr*0.299 + gg*0.587 + bb*0.114
+            rr, gg, bb = ref[:, :, 0], ref[:, :, 1], ref[:, :, 2]
+            lum = rr * 0.299 + gg * 0.587 + bb * 0.114
             sat = ref.max(2) - ref.min(2)
-            # drop white captions and yellow/orange ring ink
             keep = (lum < 210) & ~((sat > 70) & (rr > gg + 10) & (rr > 140))
             keep[0:90, :] = False
             keep[-90:, :] = False

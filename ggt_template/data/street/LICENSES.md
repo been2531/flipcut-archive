@@ -21,3 +21,4 @@ See `assets/gsi/LICENSES.md` for the full quoted terms.
   https://maps.gsi.go.jp/development/ichiran.html ）を加工して作成
 - GRUS / Axelspace extra credit does not apply (Nagasaki is outside the GRUS box).
 - Cached under `data/street/gsi_seamless/`.
+- Cached under `data/street/gsi_urakami_z18.jpg` (+ sidecar json).

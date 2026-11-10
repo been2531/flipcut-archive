@@ -138,21 +138,50 @@ def partial(pts, frac):
         out.append(q); acc += l
     return out
 
+def axis_k(cam):
+    """Per-axis mercator scale. Optional cam.kx / cam.ky let a still use a
+    non-uniform crop (ref corridor shots whose kx/ky ratio is not 1)."""
+    k = float(getattr(cam, 'k', 1.0) or 1.0)
+    kx = getattr(cam, 'kx', None)
+    ky = getattr(cam, 'ky', None)
+    return (float(kx) if kx is not None else k,
+            float(ky) if ky is not None else k)
+
+
 class Cam:
-    def __init__(self, lon, lat, hd, rot=0.0):
+    def __init__(self, lon, lat, hd, rot=0.0, tilt=0.0, fov=50.0, azi=0.0,
+                 alt=None, cx=None, cy=None, north_clip_lat=None,
+                 kx=None, ky=None):
         self.lon, self.lat, self.hd, self.rot = lon, lat, hd, rot
         self.k = hd * ppd_lat(lat) / H
         self.Xc, self.Yc = wx(lon), wy(lat)
+        self.tilt = float(tilt or 0.0)
+        self.fov = float(fov or 50.0)
+        self.azi = float(azi or 0.0)
+        self.alt = alt
+        self.cx = cx
+        self.cy = cy
+        self.north_clip_lat = north_clip_lat
+        self.kx = None if kx is None else float(kx)
+        self.ky = None if ky is None else float(ky)
 
     def __call__(self, lon, lat):
-        x = (wx(lon)-self.Xc)/self.k + W/2
-        y = (wy(lat)-self.Yc)/self.k + H/2
+        if abs(getattr(self, 'tilt', 0.0) or 0.0) > 0.05:
+            from .tilt_map import forward
+            return forward(lon, lat, self)
+        # Shortest mercator-X to the camera, so Pacific-centred views wrap the dateline.
+        kx, ky = axis_k(self)
+        dx = wx(lon) - self.Xc
+        mw = float(MERC_W)
+        dx = (dx + mw / 2.0) % mw - mw / 2.0
+        x = dx / kx + W / 2
+        y = (wy(lat) - self.Yc) / ky + H / 2
         if abs(self.rot) > 1e-4:
             cx, cy = W/2, H/2
             a = math.radians(self.rot)
-            dx, dy = x-cx, y-cy
-            x = cx + dx*math.cos(a) - dy*math.sin(a)
-            y = cy + dx*math.sin(a) + dy*math.cos(a)
+            ddx, ddy = x-cx, y-cy
+            x = cx + ddx*math.cos(a) - ddy*math.sin(a)
+            y = cy + ddx*math.sin(a) + ddy*math.cos(a)
         return x, y
 
 def interpolate_cam(keys, t, holds=None):
@@ -377,15 +406,44 @@ def collect_reacts(elements):
         out.extend(e.get('cam_reacts') or [])
     return out
 
-def text_sprite(text, size=48, col=WHITE, stroke=7, sc=INK):
-    f = font(size)
+def text_sprite(text, size=48, col=WHITE, stroke=7, sc=INK, font_path=None,
+                weight=None, shadow=None):
+    """Optional `shadow` dict (dx, dy, blur, col, alpha) matches module B's
+    Montserrat Black captions ('invaded' / 'Manchuria')."""
+    f = ImageFont.truetype(font_path, size) if font_path else font(size)
+    if weight is not None:
+        for axes in ([int(weight)], [100, int(weight)], [14, int(weight)],
+                     [14, 100, int(weight)]):
+            try:
+                f.set_variation_by_axes(axes)
+                break
+            except Exception:
+                continue
+    sh = None
+    if shadow:
+        if shadow is True:
+            shadow = {}
+        sh = dict(dx=int(shadow.get('dx', 5)), dy=int(shadow.get('dy', 7)),
+                  blur=int(shadow.get('blur', 5)),
+                  col=tuple(shadow.get('col', (0, 0, 0))),
+                  alpha=int(shadow.get('alpha', 200)))
     dummy = Image.new('RGBA', (8,8))
     d = ImageDraw.Draw(dummy)
-    x0,y0,x1,y1 = d.textbbox((0,0), text, font=f, stroke_width=stroke)
-    pad = stroke+4
+    sw = int(stroke or 0)
+    x0,y0,x1,y1 = d.textbbox((0,0), text, font=f, stroke_width=sw)
+    extra = (abs(sh['dx']) + abs(sh['dy']) + sh['blur'] * 2) if sh else 0
+    pad = sw + 4 + extra
     im = Image.new('RGBA', (x1-x0+pad*2, y1-y0+pad*2), (0,0,0,0))
     d = ImageDraw.Draw(im)
-    d.text((pad-x0, pad-y0), text, font=f, fill=col+(255,), stroke_width=stroke, stroke_fill=sc+(255,))
+    ox, oy = pad-x0, pad-y0
+    if sh:
+        scol = sh['col'] + (sh['alpha'],)
+        d.text((ox + sh['dx'], oy + sh['dy']), text, font=f, fill=scol,
+               stroke_width=max(sw, 2), stroke_fill=scol)
+        im = im.filter(ImageFilter.GaussianBlur(sh['blur']))
+        d = ImageDraw.Draw(im)
+    d.text((ox, oy), text, font=f, fill=col+(255,), stroke_width=sw,
+           stroke_fill=(sc+(255,) if sw else col+(255,)))
     return im
 
 def paste(fr, spr, x, y, al=1.0, sc=1.0):
@@ -461,30 +519,58 @@ def crop_basemap(merc, cam):
 
     When the camera is banked we sample a larger rectangle, rotate, then
     center-crop so the 1080×1920 frame never shows fillcolor corners.
+    Street-scale cameras (hd below ~0.2°) use OSM+Sentinel-2 instead of
+    the low-res world mercator. A tilted camera (cam.tilt) uses the
+    perspective map-plane sampler (tilt_map), not a sphere.
     """
-    k, Xc, Yc = cam.k, cam.Xc, cam.Yc
+    try:
+        from modules.street_stack import maybe_street_crop
+        street = maybe_street_crop(cam)
+        if street is not None:
+            return street
+    except Exception:
+        pass
+    if abs(float(getattr(cam, 'tilt', 0) or 0)) > 0.05:
+        from modules.tilt_map import render_plate
+        return render_plate(merc, cam)
+    kx, ky = axis_k(cam)
+    Xc, Yc = cam.Xc, cam.Yc
     rot = float(getattr(cam, 'rot', 0) or 0)
     theta = math.radians(abs(rot)) if abs(rot) > 0.05 else 0.0
     extra_w = (W * math.cos(theta) + H * math.sin(theta) - W)
     extra_h = (W * math.sin(theta) + H * math.cos(theta) - H)
     Wp = int(math.ceil(W + extra_w + 4)) if theta else W
     Hp = int(math.ceil(H + extra_h + 4)) if theta else H
-    x0, y0 = Xc - Wp / 2 * k, Yc - Hp / 2 * k
-    x1, y1 = Xc + Wp / 2 * k, Yc + Hp / 2 * k
+    x0, y0 = Xc - Wp / 2 * kx, Yc - Hp / 2 * ky
+    x1, y1 = Xc + Wp / 2 * kx, Yc + Hp / 2 * ky
     ocean = (8, 28, 48)
     canvas = Image.new('RGB', (Wp, Hp), ocean)
     mw, mh = merc.size
-    ix0, iy0, ix1, iy1 = int(math.floor(x0)), int(math.floor(y0)), int(math.ceil(x1)), int(math.ceil(y1))
-    sx0, sy0 = max(0, ix0), max(0, iy0)
-    sx1, sy1 = min(mw, ix1), min(mh, iy1)
-    if sx1 - sx0 < 2 or sy1 - sy0 < 2:
+    iy0, iy1 = int(math.floor(y0)), int(math.ceil(y1))
+    sy0, sy1 = max(0, iy0), min(mh, iy1)
+    if sy1 - sy0 < 2:
         return canvas.crop((0, 0, W, H)) if (Wp, Hp) != (W, H) else canvas
-    piece = merc.crop((sx0, sy0, sx1, sy1))
-    dx0 = (sx0 - x0) / k; dy0 = (sy0 - y0) / k
-    dx1 = (sx1 - x0) / k; dy1 = (sy1 - y0) / k
-    tw, th = max(1, int(dx1 - dx0)), max(1, int(dy1 - dy0))
-    piece = piece.resize((tw, th), Image.BILINEAR)
-    canvas.paste(piece, (int(dx0), int(dy0)))
+    # Horizontal wrap: the mercator is periodic in X (Pacific-centred cameras).
+    t0 = int(math.floor(x0 / mw))
+    t1 = int(math.floor((x1 - 1e-9) / mw))
+    pasted = False
+    for tile in range(t0, t1 + 1):
+        origin = tile * mw
+        sx0 = int(math.floor(max(0.0, x0 - origin)))
+        sx1 = int(math.ceil(min(float(mw), x1 - origin)))
+        if sx1 - sx0 < 2:
+            continue
+        piece = merc.crop((sx0, sy0, sx1, sy1))
+        dx0 = (origin + sx0 - x0) / kx
+        dy0 = (sy0 - y0) / ky
+        dx1 = (origin + sx1 - x0) / kx
+        dy1 = (sy1 - y0) / ky
+        tw, th = max(1, int(round(dx1 - dx0))), max(1, int(round(dy1 - dy0)))
+        piece = piece.resize((tw, th), Image.BILINEAR)
+        canvas.paste(piece, (int(round(dx0)), int(round(dy0))))
+        pasted = True
+    if not pasted:
+        return canvas.crop((0, 0, W, H)) if (Wp, Hp) != (W, H) else canvas
     if abs(rot) > 0.05:
         canvas = canvas.rotate(-rot, resample=Image.BILINEAR, expand=False, fillcolor=ocean)
         left = max(0, (Wp - W) // 2)
@@ -495,15 +581,39 @@ def crop_basemap(merc, cam):
 
 def unproject(cam, x, y):
     """Inverse of Cam.__call__ (ignores tiny numerical drift)."""
+    if abs(float(getattr(cam, 'tilt', 0) or 0)) > 0.05:
+        from modules.tilt_map import invert_grid
+        # invert a 1x1 grid at this pixel (full-res coords)
+        # Use a small helper: sample the full invert is wasteful; do a 1-pixel call
+        class _C:  # noqa: reuse cam
+            pass
+        lon, lat, valid, mx, my = invert_grid(1, 1, cam)
+        # invert_grid uses pixel centres of a 1x1 image = mid-frame. Do exact:
+        import numpy as np
+        # fall back: project-search is avoided; evaluate the same math at (x,y)
+        from modules.tilt_map import _basis, _fov_terms
+        eye, fwd, right, up, _alt = _basis(cam)
+        th, tw, cx, cy = _fov_terms(cam)
+        cam_x = (float(x) - cx) / (W / 2.0) * tw
+        cam_y = (float(y) - cy) / (H / 2.0) * th
+        d = fwd + right * cam_x + up * cam_y
+        if d[2] >= -1e-8:
+            return cam.lon, cam.lat
+        tpar = -eye[2] / d[2]
+        mx = eye[0] + tpar * d[0]
+        my = eye[1] + tpar * d[1]
+        lon = (mx / float(MERC_W) * 360.0 - 180.0 + 180.0) % 360.0 - 180.0
+        return lon, lat_of(my)
     if abs(cam.rot) > 1e-4:
         cx, cy = W / 2.0, H / 2.0
         a = -math.radians(cam.rot)
         dx, dy = x - cx, y - cy
         x = cx + dx * math.cos(a) - dy * math.sin(a)
         y = cy + dx * math.sin(a) + dy * math.cos(a)
-    X = cam.Xc + (x - W / 2.0) * cam.k
-    Y = cam.Yc + (y - H / 2.0) * cam.k
-    lon = X / float(MERC_W) * 360.0 - 180.0
+    kx, ky = axis_k(cam)
+    X = cam.Xc + (x - W / 2.0) * kx
+    Y = cam.Yc + (y - H / 2.0) * ky
+    lon = (X / float(MERC_W) * 360.0 - 180.0 + 180.0) % 360.0 - 180.0
     return lon, lat_of(Y)
 
 

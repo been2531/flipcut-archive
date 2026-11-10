@@ -18,12 +18,37 @@ from . import extras
 
 KIND = 'factory_flow'
 
+def _tint_galleon(spr):
+    """The library pirate sprite is an unpainted white clay render.
+    Recolor hull brown / sails cream so it reads like the ref galleon."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(spr).astype(np.float32)
+    rgb, al = a[:, :, :3], a[:, :, 3]
+    lum = 0.299 * rgb[:, :, 0] + 0.587 * rgb[:, :, 1] + 0.114 * rgb[:, :, 2]
+    # White clay sits at lum ~180–255, so a wide 70–200 ramp painted
+    # everything cream. Multiply into brown, then lift only true highlights.
+    brown = rgb * np.array([0.70, 0.44, 0.24], np.float32)
+    highlight = np.clip((lum - 200.0) / 40.0, 0.0, 1.0)
+    cream = np.array([248.0, 236.0, 214.0], np.float32)
+    col = brown * (1.0 - highlight[:, :, None]) + cream * highlight[:, :, None]
+    shade = np.clip(lum / 200.0, 0.45, 1.15)
+    a[:, :, :3] = np.clip(col * shade[:, :, None], 0, 255)
+    a[:, :, 3] = al
+    return Image.fromarray(a.astype(np.uint8), 'RGBA')
+
+
+
 def FlowRoutes(routes, a, b, year=2024, highlight=None, host=None, txt='flow'):
     """routes: [{id,name,waypoints:[(lon,lat)|id], volume, chokepoints:[{name,lon,lat}]}]
     year selects EIA column when volume_key is used via from_eia_data().
     """
+    from .style import is_copy
+    # Ref paints ships and dashes over the cloud plate (t30 Atlantic dashes
+    # stay visible). Copy follows that stack so the ship is not washed out
+    # by the hole-edge fade.
     e = dict(kind=KIND, routes=list(routes), a=a, b=b, year=year,
-             highlight=highlight, txt=txt, layer='over')
+             highlight=highlight, txt=txt, layer='top' if is_copy() else 'over')
     pts = []
     for r in routes:
         for wp in r.get('waypoints') or []:
@@ -34,7 +59,7 @@ def FlowRoutes(routes, a, b, year=2024, highlight=None, host=None, txt='flow'):
     e['pts'] = pts
     return _emit(e, host)
 
-def from_eia_data(a, b, year=2024, highlight='hormuz', route_ids=None, host=None):
+def from_eia_data(a, b, year=2024, highlight='hormuz', route_ids=None, host=None, route_stops=None):
     cities = load_json('cities_all_used.json')['cities']
     marine = load_json('marine_places.json')['places']
     eia = load_json('eia_chokepoints.json')
@@ -55,6 +80,8 @@ def from_eia_data(a, b, year=2024, highlight='hormuz', route_ids=None, host=None
             if not c:
                 continue
             wps.append({'id': cid, 'name': c['name'], 'lon': c['lon'], 'lat': c['lat']})
+            if route_stops and route_stops.get(r['id']) == cid:
+                break
         series = eia['series'][r['volume_key']]
         vol = series['values'][yi]
         volume_by_year = {}
@@ -138,19 +165,25 @@ def draw(fr, view, e, t):
     vmax = max(vols) if vols else 1.0
     # SEQUENTIAL_LIGHTUP: tint named sea regions as the leading head crosses
     _seq_lightup(fr, view, e, t, al)
-    _maybe_caliper(fr, view, e, t, highlight)
     d = ImageDraw.Draw(fr, 'RGBA')
     order = sorted(range(len(routes)), key=lambda i: vols[i])
     ship_track = None
+    ship_tracks = []
     for i in order:
         r = routes[i]
         lls = _route_ll(r)
         if len(lls) < 2:
             continue
-        path = r.get('_sea')
-        if path is None:
-            path = _gc_chain(lls)
-            r['_sea'] = path
+        from .style import is_copy
+        if is_copy():
+            # Stage A: draw the authored polyline. sea_chain invented extra
+            # Florida/Asia hops that read as a second dashed line.
+            path = lls
+        else:
+            path = r.get('_sea')
+            if path is None:
+                path = _gc_chain(lls)
+                r['_sea'] = path
         pts = project_path(view, path)
         # draw progress is always from the element's original start — never restart on a year change
         stagger = e['a'] + 0.25 + i * 0.35
@@ -167,16 +200,25 @@ def draw(fr, view, e, t):
             cape = bool(hot) or 'cape' in str(r.get('id') or r.get('role') or '')
             col = (46, 196, 72) if cape else (232, 140, 42)
             rgba = col + (int(230 * al),)
-            from .network import _dashed
-            _dashed(d, Q, rgba, max(6, int(w * 0.85)), t * 55, on=18, off=14)
+            from .network import _dashed, _dotted
+            if cape:
+                # Ref t=25: round green dots, ~11 px across, ending at India.
+                _dotted(d, Q, rgba, radius=5.5, phase=t * 40, spacing=22)
+            else:
+                # Ref t=30: longer orange dashes across the Atlantic.
+                _dashed(d, Q, rgba, 6, t * 40, on=18, off=14)
         else:
             col = AMBER_HOT if hot else AMBER
             rgba = col + (int(225 * al),)
             thick_line(d, Q, rgba, w, outline=True)
             _chevrons(d, Q, WHITE + (int(200 * al),), max(3, w // 3), t, i)
         ids = {ch.get('id') for ch in (r.get('chokepoints') or [])}
-        if highlight in ids or (ship_track is None and vol >= vmax):
-            ship_track = (Q if u >= 0.99 else Q, u, t, e['a'])
+        packed = (Q if u >= 0.99 else Q, u, t, e['a'], r.get('ship_frac'))
+        if is_copy():
+            if r.get('ship_frac') is not None:
+                ship_tracks.append(packed)
+        elif highlight in ids or (ship_track is None and vol >= vmax):
+            ship_track = packed
 
     # one figure: the highlighted chokepoint (word/number caps via labels.flush)
     seen = set()
@@ -215,14 +257,23 @@ def draw(fr, view, e, t):
                 labels.propose(short, x, y + rad + 28, col=WHITE, size=36, stroke=7,
                                kind='choke', priority=80, ax=x, ay=y, figure=False)
 
-    if ship_track:
-        Q, u, now, t0 = ship_track
+    # after nodes so the number cannot paint under the disc
+    _maybe_caliper(fr, view, e, t, highlight)
+
+    tracks = ship_tracks if ship_tracks else ([ship_track] if ship_track else [])
+    for ship_track in tracks:
+        if not ship_track:
+            continue
+        Q, u, now, t0 = ship_track[:4]
+        pin = ship_track[4] if len(ship_track) > 4 else None
         if len(Q) >= 2:
             # ride the drawn head, then keep cruising along the full path
-            frac = u if u < 0.995 else ((now - t0) * 0.07) % 1.0
-            x, y, dx, dy = point_along(Q if u < 0.995 else Q, frac if u < 0.995 else ((now - t0) * 0.07) % 1.0)
-            # when fully drawn, Q is the partial (==full) path; cruise on it
-            if u >= 0.995:
+            if pin is not None:
+                frac = float(pin)
+            else:
+                frac = u if u < 0.995 else ((now - t0) * 0.07) % 1.0
+            x, y, dx, dy = point_along(Q, frac)
+            if pin is None and u >= 0.995:
                 x, y, dx, dy = point_along(Q, ((now - t0) * 0.07) % 1.0)
             ang = math.degrees(math.atan2(dy, dx))
             yaw = 0 if abs(ang) < 30 or abs(abs(ang) - 180) < 30 else (45 if abs(abs(ang) - 45) < 40 or abs(abs(ang) - 135) < 40 else 90)
@@ -231,7 +282,16 @@ def draw(fr, view, e, t):
             cache = e.setdefault('_ship', {})
             spr = cache.get((yaw, hbin))
             if spr is None:
-                spr = load_library_prop('cargo_ship', height=int(0.17 * W), yaw=yaw, with_shadow=True)
+                from .style import is_copy
+                # Ref sailing ship is clearly visible (~76 px). cargo_ship at
+                # 42 px read as missing/tiny; use the library galleon instead.
+                h_ship = 96 if is_copy() else 86
+                ship_key = 'ship_pirate' if is_copy() else 'cargo_ship'
+                spr = load_library_prop(ship_key, height=h_ship, yaw=yaw, with_shadow=True)
+                if spr is None:
+                    spr = load_library_prop('cargo_ship', height=h_ship, yaw=yaw, with_shadow=True)
+                if spr is not None and is_copy() and ship_key == 'ship_pirate':
+                    spr = _tint_galleon(spr)
                 if spr is not None:
                     spr = spr.rotate(hbin, expand=True, resample=__import__('PIL').Image.BILINEAR)
                 cache[(yaw, hbin)] = spr
@@ -345,14 +405,33 @@ def _maybe_caliper(fr, view, e, t, highlight):
     # keep "39 km" off the Hormuz (or other highlight) name
     hx, hy = (x0 + x1) / 2.0, (y0 + y1) / 2.0
     highlight = e.get('highlight') or highlight
+    hl = str(highlight or '').lower()
     for n in e.get('nodes') or []:
-        if str(n.get('id') or n.get('name') or '').lower() == str(highlight or '').lower():
+        nid = str(n.get('id') or n.get('name') or '').lower()
+        if hl and (hl == nid or hl in nid or nid in hl):
             try:
                 hx, hy = view(n['lon'], n['lat'])
             except Exception:
                 pass
             break
+    for r in e.get('routes') or []:
+        for ch in r.get('chokepoints') or []:
+            cid = str(ch.get('id') or ch.get('name') or '').lower()
+            if hl and (hl == cid or hl in cid or cid in hl):
+                try:
+                    hx, hy = view(ch['lon'], ch['lat'])
+                except Exception:
+                    pass
+    node_rad = 40
+    avoids = [
+        [hx - node_rad, hy - node_rad, hx + node_rad, hy + node_rad],
+        [hx - 110, hy + 14, hx + 110, hy + 92],
+    ]
     fake = dict(kind=extras.KIND_CALIPER, a_ll=a_ll, b_ll=b_ll, text=text,
-                a=e['a'] + 1.2, b=e['b'], fs=48, col=WHITE, avoid=(hx, hy))
+                a=e['a'] + 1.2, b=e['b'], fs=48, col=WHITE, avoid=(hx, hy),
+                avoid_boxes=avoids)
     extras.draw_caliper(fr, view, fake, t)
     e['_caliper_on'] = True
+    if fake.get('_caliper_box'):
+        e['_caliper_box'] = fake['_caliper_box']
+        e['_caliper_text'] = fake.get('_caliper_text')
