@@ -22,7 +22,8 @@ from .copy_metric import (compare, gate, overlay_sheet, cloud_crop_sheet, SSIM_P
                           CLOUD_HIST_CORR_PASS, CLOUD_DARK_P2_SLACK_L, CLOUD_GRAD_P99_MULT,
                           cloud_hist_corr, cloud_darkest_p2_lstar, cloud_grad_p99,
                           dominant_puff_scale, cloud_band_contrast, cloud_band_energy,
-                          hole_tangent_metrics)
+                          hole_tangent_metrics, hole_edge_ramp_width,
+                          hole_min_curvature_radius)
 
 REG_PATH = ROOT / 'data' / 'copy_register.json'
 QA = ROOT / 'QA'
@@ -728,6 +729,16 @@ def extra_metrics(copy_im, ref_im, cam=None, rec=None):
             out['hole_turn_ok'] = bool(ok)
             out['hole_min_turn_deg'] = min_turn
             out['hole_min_interior_deg'] = min_int
+        r_ramp = hole_edge_ramp_width(ref_im, rcls['cloud'])
+        c_ramp = hole_edge_ramp_width(copy_im, ccls['cloud'])
+        if r_ramp is not None:
+            out['hole_ramp_ref'] = r_ramp
+        if c_ramp is not None:
+            out['hole_ramp_copy'] = c_ramp
+        min_r, r_ok = hole_min_curvature_radius(ccls['cloud'])
+        if min_r is not None:
+            out['hole_min_radius_px'] = min_r
+            out['hole_min_radius_ok'] = bool(r_ok)
         hc = cloud_hist_corr(copy_im, ref_im, ccls['cloud'], rcls['cloud'])
         if hc is not None:
             out['cloud_hist_corr'] = hc
@@ -872,6 +883,7 @@ def render_overlays(data=None, modules=None):
                                 'cloud_hist_corr', 'cloud_dark_p2_ref', 'cloud_dark_p2_copy',
                                 'cloud_grad_p99_ref', 'cloud_grad_p99_copy',
                                 'puff_scale_px', 'hole_turn_ok', 'hole_min_turn_deg', 'hole_min_interior_deg',
+                                'hole_ramp_ref', 'hole_ramp_copy', 'hole_min_radius_px', 'hole_min_radius_ok',
                                 'coast_chamfer', 'coast_chamfer_med', 'coast_chamfer_p90',
                                 'coast_chamfer_worst', 'ne_floor_p90', 'ne_floor_med',
                                 'p90_limit', 'med_limit', 'street_floor_ssim')})
@@ -891,6 +903,8 @@ def render_overlays(data=None, modules=None):
                   f'gradP99={met.get("cloud_grad_p99_ref")}/{met.get("cloud_grad_p99_copy")} '
                   f'scale={met.get("puff_scale_px")} '
                   f'turn={met.get("hole_turn_ok")}/{met.get("hole_min_turn_deg")}/{met.get("hole_min_interior_deg")} '
+                  f'ramp={met.get("hole_ramp_ref")}/{met.get("hole_ramp_copy")} '
+                  f'Rmin={met.get("hole_min_radius_px")}/{met.get("hole_min_radius_ok")} '
                   f'floor_p90={met.get("ne_floor_p90")} lim={met.get("p90_limit")} '
                   f'floorSSIM={met.get("street_floor_ssim")} '
                   f'{"PASS" if met["pass"] else "FAIL"}', flush=True)
@@ -967,7 +981,7 @@ def write_metric_files(report):
              'AND cloud-mask luminance histogram correlation ≥ 0.85 '
              'AND darkest 2% of the cloud region no darker than the ref darkest 2% minus 10 L* '
              'AND 99th-percentile gradient in the cloud region ≤ 1.3× the ref '
-             'AND over every 12% of W of hole-contour arc length the tangent turns ≥ 8° AND no hole-contour corner is sharper than 120° interior. '
+             'AND over every 12% of W of hole-contour arc length the tangent turns ≥ 8° AND no hole-contour corner is sharper than 120° interior AND hole-edge 10–90% luminance ramp along normals within ±25% of the ref AND min hole-contour radius of curvature ≥ 6% of W. '
              'Clouds are a vendored video/photo plate (no procedural cells, Voronoi or noise). '
              'Street-level (hd ≤ 0.20°, legal S2+OSM vs an Esri-looking ref): '
              'SSIM ≥ street-floor SSIM − 0.02 instead of the absolute 0.80, and MAE is not gated. '
@@ -1010,6 +1024,13 @@ def write_metric_files(report):
                     st += f" {r['hole_min_turn_deg']:.1f}deg"
                 if r.get('hole_min_interior_deg') is not None:
                     st += f"/{r['hole_min_interior_deg']:.0f}int"
+            if r.get('hole_ramp_ref') is not None:
+                st += f" ramp {r['hole_ramp_ref']:.0f}"
+                if r.get('hole_ramp_copy') is not None:
+                    st += f"/{r['hole_ramp_copy']:.0f}px"
+            if r.get('hole_min_radius_px') is not None:
+                rk = 'ok' if r.get('hole_min_radius_ok') else 'FAIL'
+                st += f" R {r['hole_min_radius_px']:.0f}px {rk}"
             ei = '' if r.get('edge_iou') is None else f"{r['edge_iou']:.3f}"
             ci = '' if r.get('caption_iou') is None else f"{r['caption_iou']:.3f}"
             med = '' if r.get('coast_chamfer_med') is None else f"{r['coast_chamfer_med']:.2f}px"

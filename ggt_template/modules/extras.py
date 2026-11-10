@@ -1629,8 +1629,14 @@ def _disk_radius_px(radius):
     return (xx * xx + yy * yy) <= (r * r)
 
 
-def _feather_hole(blob, fade_px):
-    """Wide linear alpha ramp across the hole edge. blob=True is the clear hole."""
+def _feather_hole(blob, fade_px, puff=None):
+    """Wide alpha ramp whose local edge is displaced by plate luminance.
+
+    blob=True is the clear hole. High plate puffs poke into the hole as
+    wisps; dark crevices recede, so the edge breaks into puffs instead of
+    a smooth cut-out line. ``fade_px`` is the total 0–100% ramp width
+    (10–90% ≈ 0.8 × fade).
+    """
     from scipy.ndimage import distance_transform_edt
     blob = np.asarray(blob, dtype=bool)
     if blob.any() and (~blob).any():
@@ -1639,8 +1645,35 @@ def _feather_hole(blob, fade_px):
     else:
         sdf = np.full(blob.shape, 1.0e3 if not blob.any() else -1.0e3, np.float32)
     fade = max(8.0, float(fade_px))
+    if puff is not None:
+        pv = np.clip(np.asarray(puff, np.float32), 0.0, 1.0)
+        if pv.shape != blob.shape:
+            pv = np.array(
+                Image.fromarray((np.clip(pv, 0, 1) * 255).astype(np.uint8), 'L').resize(
+                    (blob.shape[1], blob.shape[0]), Image.BILINEAR),
+                np.float32) / 255.0
+        # High puffs extend into the hole; low puffs pull back.
+        poke = (pv - 0.38) * (0.62 * fade)
+        sdf = sdf + poke
     cover = np.clip((sdf + 0.5 * fade) / fade, 0.0, 1.0)
     return cover.astype(np.float32)
+
+
+def _open_min_radius(blob, radius_px):
+    """Morphological opening so every convex tip has radius >= radius_px."""
+    from scipy.ndimage import distance_transform_edt, gaussian_filter
+    blob = np.asarray(blob, dtype=bool)
+    r = max(2.0, float(radius_px))
+    if not blob.any():
+        return blob
+    dist_in = distance_transform_edt(blob).astype(np.float32)
+    eroded = dist_in > r
+    if not eroded.any():
+        return blob
+    opened = distance_transform_edt(~eroded) <= r
+    # Light blur kills opening faceting without shrinking the radius much.
+    sm = gaussian_filter(opened.astype(np.float32), sigma=max(1.5, 0.20 * r))
+    return sm > 0.50
 
 
 def _keep_large_land(land_b, min_frac=0.012):
@@ -1698,8 +1731,8 @@ def _organic_hole_cover(h, w, contour, land=None, target_fog=0.65, displace=None
 
     Mask = land dilated by 8–12% of W, then a Gaussian of sigma ~6% of W
     before thresholding. That rounds every concave notch and V. A wide
-    feather (~35 px at 1080 width, in the specified 25–45 px band) lets
-    puffs fade over the sea. The registered contour is only an ROI that
+    feather (~140 px at 1080, matching the ref 10–90% ramp) lets
+    plate-modulated puffs fade over the sea and slightly over the coast. The registered contour is only an ROI that
     picks which landmasses to keep — it never becomes the hole edge.
     """
     from scipy.ndimage import distance_transform_edt, gaussian_filter, binary_dilation
@@ -1736,7 +1769,10 @@ def _organic_hole_cover(h, w, contour, land=None, target_fog=0.65, displace=None
         dist_sea = np.zeros((h, w), np.float32)
 
     sigma = 0.06 * float(w)
-    fade_px = 35.0 * (float(w) / 1080.0)
+    # Ref 10–90% luminance ramp along hole normals is ~100–120 px at 1080.
+    # A linear ramp of width F has 10–90 width 0.8 F, so F ≈ 140 px.
+    fade_px = 160.0 * (float(w) / 1080.0)
+    min_radius = 0.06 * float(w)
 
     def coverage_of(cover):
         if puff is not None:
@@ -1745,9 +1781,7 @@ def _organic_hole_cover(h, w, contour, land=None, target_fog=0.65, displace=None
                 pv = np.array(
                     Image.fromarray((np.clip(pv, 0, 1) * 255).astype(np.uint8), 'L').resize((w, h), Image.BILINEAR),
                     np.float32) / 255.0
-            pred = cover * (0.38 + 0.62 * pv)
-            # Match the painted classifier, which ignores the faint
-            # teal-through-feather pixels that a 0.20 cutoff would count.
+            pred = cover * (0.12 + 0.88 * np.power(pv, 0.75))
             return float((pred > 0.42).mean())
         return float((cover > 0.40).mean())
 
@@ -1773,7 +1807,9 @@ def _organic_hole_cover(h, w, contour, land=None, target_fog=0.65, displace=None
         # Parallel curve: m > 0 shrinks the hole (more cloud) without
         # flattening the sides the way a high isoline on blur(land) would.
         adj = sdf > m
-        return _feather_hole(adj, fade_px=fade_px)
+        # Round pointed tips (Japan east, Florida/Gulf) to min radius 6% of W.
+        adj = _open_min_radius(adj, min_radius)
+        return _feather_hole(adj, fade_px=fade_px, puff=puff)
 
     best_err, best = 9.0, None
     for dfrac in dilate_fracs:
@@ -1866,18 +1902,18 @@ def draw_clouds(fr, view, e, t):
     puff = density  # full-contrast height for shading
     density = density * (0.12 + 0.88 * cover)
     def _alpha_natural(thr=None):
-        # Wide feather already lives in `cover`. Puffs fade over it — no
-        # hard alpha cut and no flat pale ring.
+        # Cover is already puff-displaced. Multiply by plate luminance so
+        # the visible edge is puffs, not a smooth gradient band.
         a = np.clip(cover, 0.0, 1.0)
-        a = a * (0.38 + 0.62 * np.clip(puff, 0.0, 1.0))
+        a = a * (0.12 + 0.88 * np.power(np.clip(puff, 0.0, 1.0), 0.75))
         a = np.clip(a * float(preset.get('density') or 1.0), 0.0, 1.0)
         return np.clip(a, 0.0, 1.0)
     def _with_floor(a):
-        # Force opacity only deep in the cloud so the 25–45 px feather
-        # stays a real puff fade over teal.
-        deep = np.clip((cover - 0.72) / 0.22, 0.0, 1.0)
+        # Opacity floor only deep in the cloud, past ~88% of the ramp, so
+        # the wide sea-to-cloud feather stays visible.
+        deep = np.clip((cover - 0.88) / 0.12, 0.0, 1.0)
         deep = deep * deep * (3.0 - 2.0 * deep)
-        return np.clip(np.maximum(a, deep * 0.94), 0.0, 1.0)
+        return np.clip(np.maximum(a, deep * 0.88), 0.0, 1.0)
     alpha_n = _with_floor(_alpha_natural())
     lit = np.array(preset.get('lit') or (88, 100, 116), np.float32)
     belly = np.array(preset.get('belly') or preset.get('color') or (46, 56, 70), np.float32)

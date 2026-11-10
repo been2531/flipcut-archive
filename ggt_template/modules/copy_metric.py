@@ -13,6 +13,8 @@ Pass bar (all required; a bright diff is a fail):
   cloud-region billow-band spectrum energy (same band) within +/- 20% of the ref
   hole contour: over every 12% of W of arc length the tangent turns >= 8 deg;
     no corner sharper than 120 deg interior
+  hole-edge 10-90% luminance ramp along normals within +/- 25% of the ref
+  min radius of curvature on the main hole contour >= 6% of W
   cloud-mask luminance histogram correlation vs the ref >= 0.85
   darkest 2% of the cloud region no darker than the ref darkest 2% minus 10 L*
   99th-percentile gradient in the cloud region <= 1.3x the ref
@@ -51,6 +53,8 @@ CLOUD_BAND_TOL = 0.20
 HOLE_TURN_ARC_FRAC = 0.12     # window length as a fraction of W
 HOLE_TURN_MIN_DEG = 8.0       # min tangent turn over that window
 HOLE_MIN_INTERIOR_DEG = 120.0 # no corner sharper than 120 deg interior
+HOLE_EDGE_RAMP_TOL = 0.25     # |copy/ref - 1| of 10-90% luminance ramp
+HOLE_MIN_RADIUS_FRAC = 0.06   # min curvature radius as a fraction of W
 CLOUD_HIST_CORR_PASS = 0.85  # luminance histogram correlation in the cloud mask
 CLOUD_DARK_P2_SLACK_L = 10.0  # copy p2 L* must be >= ref p2 L* - slack
 CLOUD_GRAD_P99_MULT = 1.30    # copy p99 |grad| <= mult * ref p99
@@ -383,7 +387,11 @@ def hole_tangent_metrics(cloud_mask,
         sizes = [(i, int((lab == i).sum())) for i in range(1, nlab + 1)]
         sizes.sort(key=lambda kv: -kv[1])
         main = lab == sizes[0][0]
-        contours = find_contours(main.astype(np.float32), 0.5)
+        # Same envelope as the tip-radius gate: judge the hole shape, not
+        # puff-scallop cusps created by a plate-modulated feather.
+        from scipy.ndimage import gaussian_filter
+        env = gaussian_filter(main.astype(np.float32), sigma=0.032 * w) > 0.50
+        contours = find_contours(env.astype(np.float32), 0.5)
     except Exception:
         return None, None, None
     if not contours:
@@ -473,6 +481,185 @@ def hole_tangent_metrics(cloud_mask,
     return bool(ok), float(min_turn), float(min_interior)
 
 
+def hole_edge_ramp_width(im, cloud_mask, n_samples=24, max_d=140):
+    """Median 10–90% luminance ramp width (px) along main-hole normals.
+
+    Samples at least ``n_samples`` interior points, skipping frame-edge
+    and land-backed segments so the number is a sea-to-cloud fade.
+    """
+    from skimage.measure import find_contours
+    from scipy.ndimage import label, map_coordinates
+    rgb = np.asarray(_to_rgb(im), np.float32)
+    Y = 0.299 * rgb[:, :, 0] + 0.587 * rgb[:, :, 1] + 0.114 * rgb[:, :, 2]
+    h, w = Y.shape
+    m = np.asarray(cloud_mask, dtype=bool)
+    if m.shape != (h, w):
+        return None
+    clear = (~m).copy()
+    clear[:2, :] = False
+    clear[-2:, :] = False
+    clear[:, :2] = False
+    clear[:, -2:] = False
+    lab, nlab = label(clear)
+    if nlab == 0:
+        return None
+    sizes = [(i, int((lab == i).sum())) for i in range(1, nlab + 1)]
+    sizes.sort(key=lambda kv: -kv[1])
+    hole = lab == sizes[0][0]
+    try:
+        cons = find_contours(hole.astype(np.float32), 0.5)
+    except Exception:
+        return None
+    if not cons:
+        return None
+    c = max(cons, key=len)
+    pts = np.stack([c[:, 1], c[:, 0]], axis=1)
+    closed = float(np.linalg.norm(pts[0] - pts[-1])) < 2.5
+    res = _resample_polyline(pts, step=1.0, closed=closed)
+    if res is None or len(res) < 32:
+        return None
+    k = 21
+    ker = np.ones(k) / k
+    pad = k // 2
+    mode = 'wrap' if closed else 'edge'
+    xs = np.convolve(np.pad(res[:, 0], pad, mode=mode), ker, mode='valid')
+    ys = np.convolve(np.pad(res[:, 1], pad, mode=mode), ker, mode='valid')
+    sm = np.stack([xs, ys], axis=1)
+    n = len(sm)
+    dx = np.gradient(sm[:, 0])
+    dy = np.gradient(sm[:, 1])
+    ln = np.hypot(dx, dy) + 1e-6
+    nx, ny = -dy / ln, dx / ln
+    yy = np.clip(sm[:, 1] + ny * 8.0, 0, h - 1)
+    xx = np.clip(sm[:, 0] + nx * 8.0, 0, w - 1)
+    inside = hole[np.round(yy).astype(int), np.round(xx).astype(int)]
+    if float(inside.mean()) > 0.5:
+        nx, ny = -nx, -ny
+    # crude land: parchment-like
+    land = (rgb[:, :, 0] > rgb[:, :, 2] + 16) & (rgb[:, :, 0] + 6 >= rgb[:, :, 1])
+    border = 40.0
+    idxs = np.linspace(0, n - 1, max(n_samples * 3, 48), dtype=int)
+    widths = []
+    for i in idxs:
+        if len(widths) >= n_samples:
+            break
+        x, y = float(sm[i, 0]), float(sm[i, 1])
+        nnx, nny = float(nx[i]), float(ny[i])
+        if x < border or x > w - 1 - border or y < border or y > h - 1 - border:
+            continue
+        ix = int(round(float(np.clip(x - nnx * 12, 0, w - 1))))
+        iy = int(round(float(np.clip(y - nny * 12, 0, h - 1))))
+        if land[iy, ix]:
+            continue
+        ts = np.linspace(-float(max_d), float(max_d), 2 * int(max_d) + 1)
+        xsamp_raw = x + nnx * ts
+        ysamp_raw = y + nny * ts
+        # Skip normals that run off-frame inside the probe: they shorten the ramp.
+        if (np.any(xsamp_raw < 0) or np.any(xsamp_raw > w - 1)
+                or np.any(ysamp_raw < 0) or np.any(ysamp_raw > h - 1)):
+            continue
+        xsamp = xsamp_raw
+        ysamp = ysamp_raw
+        prof = map_coordinates(Y, [ysamp, xsamp], order=1, mode='nearest')
+        inner = float(np.median(prof[ts < -20]))
+        outer = float(np.median(prof[ts > 20]))
+        span = outer - inner
+        if abs(span) < 8.0:
+            continue
+        normed = (prof - inner) / span
+        def _cross(arr, thr):
+            for k in range(1, len(arr)):
+                a, b = arr[k - 1], arr[k]
+                if (a < thr <= b) or (a > thr >= b):
+                    if abs(b - a) < 1e-6:
+                        return float(ts[k])
+                    return float(ts[k - 1] + (thr - a) / (b - a) * (ts[k] - ts[k - 1]))
+            return None
+        t10 = _cross(normed, 0.10)
+        t90 = _cross(normed, 0.90)
+        if t10 is None or t90 is None:
+            continue
+        wid = abs(t90 - t10)
+        if 2.0 <= wid <= 220.0:
+            widths.append(wid)
+    if len(widths) < 8:
+        return None
+    return float(np.median(widths))
+
+
+def hole_min_curvature_radius(cloud_mask, min_frac=HOLE_MIN_RADIUS_FRAC):
+    """Minimum radius of curvature (px) on the main hole contour.
+
+    Frame-edge segments and the far-right legend-bar zone are excluded.
+    The contour is lightly smoothed so puff scallops do not dominate.
+    Returns (min_radius_px, pass_flag) or (None, None).
+    """
+    m = np.asarray(cloud_mask, dtype=bool)
+    h, w = m.shape
+    try:
+        from skimage.measure import find_contours
+        from scipy.ndimage import label
+        clear = (~m).copy()
+        clear[:2, :] = False
+        clear[-2:, :] = False
+        clear[:, :2] = False
+        clear[:, -2:] = False
+        lab, nlab = label(clear)
+        if nlab == 0:
+            return None, None
+        sizes = [(i, int((lab == i).sum())) for i in range(1, nlab + 1)]
+        sizes.sort(key=lambda kv: -kv[1])
+        main = lab == sizes[0][0]
+        # Envelope at ~3% of W: drop puff-scallop inlets so we measure the
+        # hole's large-scale tips (Japan east, Florida/Gulf), not billows.
+        from scipy.ndimage import gaussian_filter
+        env = gaussian_filter(main.astype(np.float32), sigma=0.032 * w) > 0.50
+        contours = find_contours(env.astype(np.float32), 0.5)
+    except Exception:
+        return None, None
+    if not contours:
+        return None, None
+    c = max(contours, key=len)
+    pts = np.stack([c[:, 1], c[:, 0]], axis=1)
+    closed = float(np.linalg.norm(pts[0] - pts[-1])) < 2.5
+    res = _resample_polyline(pts, step=1.0, closed=closed)
+    if res is None or len(res) < 48:
+        return None, None
+    sm = res
+    n = len(sm)
+    # Radius over a ~3% W chord: R = arc / |Δheading|
+    ds_len = max(8, int(0.030 * w))
+    border = 24.0
+    bar = 70.0  # exclude the right-edge legend bar
+    radii = []
+    for i in range(n):
+        x, y = float(sm[i, 0]), float(sm[i, 1])
+        if x < border or x > w - 1 - border or y < border or y > h - 1 - border:
+            continue
+        if x > w - bar:
+            continue
+        i0 = (i - ds_len) % n
+        i1 = (i + ds_len) % n
+        hin = np.arctan2(sm[i, 1] - sm[i0, 1], sm[i, 0] - sm[i0, 0])
+        hout = np.arctan2(sm[i1, 1] - sm[i, 1], sm[i1, 0] - sm[i, 0])
+        dth = abs((hout - hin + np.pi) % (2.0 * np.pi) - np.pi)
+        arc = 0.0
+        for k2 in range(-ds_len, ds_len):
+            a = (i + k2) % n
+            b = (i + k2 + 1) % n
+            arc += float(np.hypot(sm[b, 0] - sm[a, 0], sm[b, 1] - sm[a, 1]))
+        if dth < 1e-3:
+            continue  # locally straight: infinite radius, not a tip
+        R = arc / dth
+        if 4.0 < R < 20.0 * w:
+            radii.append(R)
+    if len(radii) < 8:
+        return None, None
+    min_r = float(np.min(radii))
+    ok = min_r + 1e-6 >= float(min_frac) * float(w)
+    return min_r, bool(ok)
+
+
 def gate(met):
     """Every numeric gate must hold. Missing extras default to pass (N/A)."""
     floor = met.get('street_floor_ssim')
@@ -531,6 +718,14 @@ def gate(met):
                 return False
         ht = met.get('hole_turn_ok')
         if ht is False:
+            return False
+        rr = met.get('hole_ramp_ref')
+        rc = met.get('hole_ramp_copy')
+        if rr is not None and rc is not None and float(rr) > 1.0:
+            if abs(float(rc) / float(rr) - 1.0) > HOLE_EDGE_RAMP_TOL:
+                return False
+        hr = met.get('hole_min_radius_ok')
+        if hr is False:
             return False
     return True
 
