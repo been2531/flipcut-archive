@@ -156,6 +156,50 @@ def land_mercator(res: str = '50m', simplify_deg: float = 0.0, mw: int = MERC_W)
     return np.asarray(im)
 
 
+def smooth_land_mask(mask, method: str = 'offset', d: float = 0.0):
+    """Soften a boolean land mask without warping camera or geography.
+
+    This is a style property (illustrated coasts are smoother than NE 50m),
+    not a registration warp. Methods:
+
+    - ``offset``: signed buffer in mask pixels (d > 0 dilates, d < 0 erodes).
+    - ``gauss``: Gaussian blur with sigma=|d|, re-threshold at 0.5.
+    - ``close``: buffer(+d).buffer(-d) (morphological close).
+    - ``open``: buffer(-d).buffer(+d).
+    - ``openclose``: open then close.
+
+    ``d`` is in mask pixels (screen pixels when the mask is a frame crop).
+    Pick ``d`` by minimising chamfer to the paired ref and record it.
+    """
+    import numpy as _np
+    from PIL import Image as _Im, ImageFilter as _IF
+    out = _np.asarray(mask, dtype=bool)
+    d = float(d)
+    method = (method or 'offset').lower()
+    if method in ('none', '') or (method != 'offset' and abs(d) < 1e-6) or (
+            method == 'offset' and int(round(abs(d))) <= 0):
+        return out
+    if method == 'offset':
+        from scipy.ndimage import binary_dilation, binary_erosion
+        k = int(round(abs(d)))
+        return binary_dilation(out, iterations=k) if d > 0 else binary_erosion(out, iterations=k)
+    if method == 'gauss':
+        from scipy.ndimage import gaussian_filter
+        return gaussian_filter(out.astype(_np.float32), sigma=abs(d)) >= 0.5
+    k = max(3, int(round(abs(d))) * 2 + 1)
+    im = _Im.fromarray(out.astype(_np.uint8) * 255, 'L')
+    if method == 'close':
+        im = im.filter(_IF.MaxFilter(k)).filter(_IF.MinFilter(k))
+    elif method == 'open':
+        im = im.filter(_IF.MinFilter(k)).filter(_IF.MaxFilter(k))
+    elif method == 'openclose':
+        im = (im.filter(_IF.MinFilter(k)).filter(_IF.MaxFilter(k))
+                .filter(_IF.MaxFilter(k)).filter(_IF.MinFilter(k)))
+    else:
+        raise ValueError(f'unknown land-smooth method: {method}')
+    return _np.asarray(im) > 127
+
+
 def crop_land_mask(cam, scale: float = 0.5, res: str = '50m', simplify_deg: float = 0.0):
     """Boolean land mask at (H*scale) x (W*scale), sampled like screen_ocean_mask."""
     merc = land_mercator(res, simplify_deg)
@@ -223,7 +267,8 @@ def paint_parchment(fr, cam, *, land_rgb=(157, 149, 115), sea_rgb=(93, 125, 127)
                     coast_rgb=(112, 108, 82), coast_w=0, res='50m',
                     simplify_deg=0.0, relief=0.38, variant='nodr',
                     sat=0.22, contrast=0.97, brightness=1.03,
-                    land_mix=0.62, sea_mix=0.80):
+                    land_mix=0.62, sea_mix=0.80,
+                    coast_smooth_px=0.0, coast_smooth_method='offset'):
     """Grade a Natural Earth II crop to measured parchment land/ocean colours.
 
     This is not a flat vector fill: NE2 keeps Patterson's painted land-cover
@@ -234,20 +279,36 @@ def paint_parchment(fr, cam, *, land_rgb=(157, 149, 115), sea_rgb=(93, 125, 127)
     arr = np.asarray(raw).astype(np.float32)
     lum = arr[:, :, 0] * 0.299 + arr[:, :, 1] * 0.587 + arr[:, :, 2] * 0.114
     r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
-    # NE2 ocean is painted blue; ice is near-white. Prefer that split (it
-    # matches NE2's own coasts, including the Great Lakes) over a chroma guess
-    # on an already-graded frame.
-    ocean = ((b > r + 10) & (g > r + 2)) | ((lum < 78) & (b + 8 >= r))
+    # NE2 ocean is painted blue; ice is near-white. Chroma is the fallback
+    # split; the painted land/sea edge prefers the smoothed NE polygon mask.
+    chroma_ocean = ((b > r + 10) & (g > r + 2)) | ((lum < 78) & (b + 8 >= r))
     ice = (lum > 205) & (np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b) < 18)
     # Refs paint land a uniform beige to the poles — no white Arctic ice.
     # Recolour glacier/ice-sheet pixels to the land tone (keep a little relief).
     if ice.any():
-        bare = ~ocean & ~ice
+        bare = ~chroma_ocean & ~ice
         land_lum = float(lum[bare].mean()) if bare.any() else 140.0
         lum = lum.copy()
         lum[ice] = np.clip(lum[ice] * 0.18 + land_lum * 0.82, land_lum - 12, land_lum + 18)
         arr = arr.copy()
         arr[ice] = arr[ice] * 0.15 + np.array(land_rgb, np.float32) * 0.85
+    # Land/sea split follows the (optionally smoothed) NE land polygons,
+    # not NE2's photographic chroma coasts (lakes, fjords). Texture still
+    # comes from the graded NE2 raster. Fallback to chroma if the shapefile
+    # is missing.
+    ocean = chroma_ocean
+    try:
+        vec = crop_land_mask(cam, scale=1.0, res=res, simplify_deg=simplify_deg)
+        if vec.shape != arr.shape[:2]:
+            vec = np.asarray(
+                Image.fromarray(vec.astype(np.uint8) * 255, 'L').resize(
+                    (arr.shape[1], arr.shape[0]), Image.NEAREST)
+            ) > 127
+        vec = smooth_land_mask(vec, method=coast_smooth_method or 'offset',
+                               d=float(coast_smooth_px or 0.0))
+        ocean = ~vec
+    except Exception:
+        pass
     land = ~ocean
     rgb = lum[:, :, None] + (arr - lum[:, :, None]) * float(sat)
     lt = np.array(land_rgb, np.float32)
@@ -375,7 +436,8 @@ def paint_basemap(fr, cam, style='satellite', **kwargs):
                                     if k in ('land_rgb', 'sea_rgb', 'coast_rgb', 'coast_w',
                                              'res', 'simplify_deg', 'relief', 'variant',
                                              'sat', 'contrast', 'brightness', 'land_mix',
-                                             'sea_mix')})
+                                             'sea_mix', 'coast_smooth_px',
+                                             'coast_smooth_method')})
     elif style == 'clean_vector':
         paint_clean_vector(fr, cam, **{k: v for k, v in kwargs.items()
                                        if k in ('land_rgb', 'sea_rgb', 'coast_rgb', 'coast_w',

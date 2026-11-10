@@ -985,14 +985,14 @@ GRADE_PRESETS = {
 
 CLOUD_PRESETS = {
     # Brazil: thick billowy cumulus around a clear oval (coverage ~60-70%)
-    'brazil_puff': dict(density=1.12, softness=0.24, color=(67, 79, 94),
+    'brazil_puff': dict(density=1.12, softness=0.42, color=(67, 79, 94),
                         window=(0.50, 0.40, 0.40, 0.24), drift=5.5, alpha=0.97,
                         target_coverage=0.65, lit=(76, 88, 103), belly=(58, 69, 85),
-                        puff_cells=4.0),
-    'brazil_edge': dict(density=1.12, softness=0.24, color=(67, 79, 94),
+                        puff_cells=4.0, puff_px=133.0),
+    'brazil_edge': dict(density=1.12, softness=0.42, color=(67, 79, 94),
                         window=(0.50, 0.40, 0.40, 0.24), drift=5.5, alpha=0.97,
                         target_coverage=0.65, lit=(76, 88, 103), belly=(58, 69, 85),
-                        puff_cells=4.0),
+                        puff_cells=4.0, puff_px=133.0),
     'light_edge': dict(density=0.55, softness=0.50, color=(48, 56, 68),
                        window=(0.50, 0.44, 0.52, 0.38), drift=4.0, alpha=0.50,
                        target_coverage=0.22, lit=(150, 156, 166), belly=(30, 36, 46)),
@@ -1051,6 +1051,8 @@ def draw_parchment(fr, view, e, t):
         res=str(e.get('res') or '50m'),
         simplify_deg=float(e.get('simplify_deg') or 0.0),
         relief=float(e.get('relief') if e.get('relief') is not None else 0.26),
+        coast_smooth_px=float(e.get('coast_smooth_px') or 0.0),
+        coast_smooth_method=str(e.get('coast_smooth_method') or 'offset'),
     )
     # These were previously dropped, so the NE2 crop stayed pale cream
     # instead of reaching the measured warmer tan.
@@ -1074,7 +1076,8 @@ def draw_basemap(fr, view, e, t):
     from .basemap_style import paint_basemap
     style = e.get('style') or 'satellite'
     keys = ('land_rgb', 'sea_rgb', 'coast_rgb', 'coast_w', 'res', 'simplify_deg',
-            'relief', 'variant', 'sat', 'contrast', 'brightness', 'land_mix', 'sea_mix')
+            'relief', 'variant', 'sat', 'contrast', 'brightness', 'land_mix', 'sea_mix',
+            'coast_smooth_px', 'coast_smooth_method')
     kw = {k: e[k] for k in keys if k in e and e[k] is not None}
     paint_basemap(fr, view, style=style, **kw)
 
@@ -1299,7 +1302,27 @@ def _mirror_tile(arr, h, w, ox=0, oy=0):
     return out
 
 
-def _photo_height_field(h, w, seed, puff_px=55.0):
+def _rotate_place(lum, h, w, rng):
+    """Random rotation + offset crop. Mirror-pad so rotation never forms a tiled grid."""
+    src = np.asarray(lum, np.float32)
+    if src.ndim != 2:
+        src = src[:, :, 0]
+    need = int(np.hypot(h, w)) + 16
+    padded = _mirror_tile(
+        src, max(need, src.shape[0]), max(need, src.shape[1]),
+        ox=int(rng.randint(0, max(1, src.shape[1]))),
+        oy=int(rng.randint(0, max(1, src.shape[0]))),
+    )
+    im = Image.fromarray(np.clip(padded, 0, 255).astype(np.uint8), 'L')
+    ang = float(rng.uniform(0.0, 360.0))
+    rot = im.rotate(ang, resample=Image.BILINEAR, expand=False)
+    ra = np.asarray(rot, np.float32)
+    oy = int(rng.randint(0, max(1, ra.shape[0] - h)))
+    ox = int(rng.randint(0, max(1, ra.shape[1] - w)))
+    return ra[oy:oy + h, ox:ox + w]
+
+
+def _photo_height_field(h, w, seed, puff_px=133.0):
     """Luminance height 0-1 from licensed photos, scaled to the ref puff size."""
     fields = []
     rng = np.random.RandomState(int(seed) + 13)
@@ -1314,20 +1337,18 @@ def _photo_height_field(h, w, seed, puff_px=55.0):
         small = np.asarray(
             Image.fromarray(np.clip(lum, 0, 255).astype(np.uint8), 'L').resize((nw, nh), Image.BILINEAR),
             np.float32)
-        ox = int(rng.randint(0, max(1, nw)))
-        oy = int(rng.randint(0, max(1, nh)))
-        fields.append(_mirror_tile(small, h, w, ox=ox, oy=oy))
+        fields.append(_rotate_place(small, h, w, rng))
     if not fields:
         return None
     acc = fields[0]
     # NOAA is the primary 뭉글뭉글 field; a little of the second photo
-    # breaks up tile repetition without flattening valleys.
+    # breaks up structure without flattening valleys.
     for extra in fields[1:]:
         acc = 0.78 * acc + 0.22 * extra
-    lo, hi = np.percentile(acc, [6, 94])
+    lo, hi = np.percentile(acc, [10, 90])
     n = np.clip((acc - float(lo)) / max(float(hi - lo), 1e-3), 0.0, 1.0)
-    # Dense deck with puffy relief (ref is not isolated cotton on navy).
-    n = np.clip(0.16 + 0.78 * n, 0.0, 1.0)
+    # Painterly deck: larger, softer, lower-contrast puffs (not a high-contrast carpet).
+    n = np.clip(0.30 + 0.54 * n, 0.0, 1.0)
     return n.astype(np.float32)
 
 
@@ -1376,8 +1397,9 @@ def draw_clouds(fr, view, e, t):
     h2, w2 = H // 2, W // 2
     drift = float(preset.get('drift') or 5.5)
     seed = int(e.get('seed') or preset.get('seed') or 11)
-    # Full-res ref puffs read ~100–120 px across; working res is half.
-    puff_px = float(preset.get('puff_px') or 74.0)
+    # Full-res ref puffs read ~180–220 px across (~1.8× the earlier carpet);
+    # working res is half, so default 133.
+    puff_px = float(preset.get('puff_px') or 133.0)
     photo_n = _photo_height_field(h2, w2, seed + int(round(t * 2)), puff_px=puff_px)
     if photo_n is not None:
         density = photo_n
@@ -1394,8 +1416,11 @@ def draw_clouds(fr, view, e, t):
     window = preset.get('window') or (0.50, 0.40, 0.36, 0.22)
     contour = preset.get('clear_contour')
     if contour:
-        cover = _contour_cover(h2, w2, contour, softness=preset.get('softness') or 0.38,
-                               irreg=density)
+        # Longer, softer hole fade (no bright teal ring). Flatten irreg so
+        # high-contrast puffs do not scallop a sparkling rim.
+        soft = max(float(preset.get('softness') or 0.42), 0.42)
+        irreg = 0.5 + (density - 0.5) * 0.35
+        cover = _contour_cover(h2, w2, contour, softness=soft, irreg=irreg)
         ell = None
         # Search coverage is low-res alpha>0.20; classify() after 0.97-alpha
         # + blur reads ~6–8 pp lower. Aim high so the final frame lands inside ±5 pp.
@@ -1404,7 +1429,7 @@ def draw_clouds(fr, view, e, t):
         # Floor is applied AFTER the search, so do not overshoot: overshoot
         # plus a search that saw the floor used to enlarge the visual hole
         # (Caribbean/SA showing through t30).
-        cover_comp = 1.00
+        cover_comp = 1.26
     else:
         cover, ell = _window_cover(h2, w2, window, softness=preset.get('softness') or 0.38,
                                   irreg=density)
@@ -1425,7 +1450,7 @@ def draw_clouds(fr, view, e, t):
         # AFTER the coverage search so the floor cannot enlarge the hole.
         # Start the floor past the hole rim so the ship/cape stay visible;
         # reach full opacity by cover≈0.75 (Caribbean/SA, frame top).
-        outside = np.clip((cover - 0.63) / 0.22, 0.0, 1.0)
+        outside = np.clip((cover - 0.70) / 0.22, 0.0, 1.0)
         outside = outside * outside * (3.0 - 2.0 * outside)
         return np.clip(np.maximum(a, outside * 0.992), 0.0, 1.0)
     if 0.05 < target < 0.95:
@@ -1446,10 +1471,13 @@ def draw_clouds(fr, view, e, t):
         alpha_n = _with_floor(_alpha_natural(0.28))
     lit = np.array(preset.get('lit') or (88, 100, 116), np.float32)
     belly = np.array(preset.get('belly') or preset.get('color') or (46, 56, 70), np.float32)
-    # Force a wide rim/valley gap even if measured rec colours collapsed.
+    # Keep measured lit/belly. Photos already have natural rim/valley relief;
+    # forcing a 28–32 gap made a high-contrast tiled carpet.
     mid = 0.5 * (lit + belly)
-    lit = np.clip(mid + np.maximum(lit - mid, 28), 50, 165)
-    belly = np.clip(mid - np.maximum(mid - belly, 32), 22, 100)
+    gap = 12.0 if photo_n is not None else 28.0
+    gap_b = 14.0 if photo_n is not None else 32.0
+    lit = np.clip(mid + np.maximum(lit - mid, gap), 50, 165)
+    belly = np.clip(mid - np.maximum(mid - belly, gap_b), 22, 100)
     if photo_n is not None:
         rgb = _tint_photo_n(photo_n, lit, belly)
     else:
@@ -1476,21 +1504,33 @@ def draw_clouds(fr, view, e, t):
             rgb = rgb + (target - trend)[:, None, None]
     except Exception:
         pass
-    # Local contrast restores 뭉글뭉글 rims/valleys after color matching.
+    # Photos already have natural rim relief; unsharp made a high-contrast carpet
+    # and rang a bright edge at the hole. Billow fallback still needs a lift.
+    if photo_n is None:
+        try:
+            from scipy.ndimage import gaussian_filter
+            blur = gaussian_filter(rgb, sigma=(11.0, 11.0, 0))
+            rgb = np.clip(blur + 1.35 * (rgb - blur), 0, 255)
+        except Exception:
+            pass
+    # Kill the teal halo at the clear-hole rim: the mid-alpha band used to
+    # composite slate over bright teal sea and read as a ring. Darken and
+    # soften alpha there so the map fades into the deck.
     try:
         from scipy.ndimage import gaussian_filter
-        sig = 6.0 if photo_n is not None else 11.0
-        amt = 1.15 if photo_n is not None else 1.35
-        blur = gaussian_filter(rgb, sigma=(sig, sig, 0))
-        rgb = np.clip(blur + amt * (rgb - blur), 0, 255)
+        rim = np.clip(1.0 - np.abs(cover - 0.42) / 0.34, 0.0, 1.0)
+        slate = np.array(preset.get('match_rgb') or preset.get('color') or (67, 79, 94), np.float32)
+        rgb = rgb * (1.0 - 0.28 * rim[:, :, None]) + slate[None, None, :] * (0.28 * rim[:, :, None])
+        a_blur = gaussian_filter(alpha_n, sigma=4.5)
+        alpha_n = alpha_n * (1.0 - 0.60 * rim) + a_blur * (0.60 * rim)
     except Exception:
         pass
     layer = np.zeros((h2, w2, 4), np.uint8)
     layer[:, :, :3] = np.clip(rgb, 0, 255).astype(np.uint8)
     layer[:, :, 3] = np.clip(alpha_n * 255.0 * float(preset.get('alpha') or 0.97) * al, 0, 255).astype(np.uint8)
     ov = Image.fromarray(layer, 'RGBA').resize((W, H), Image.BILINEAR)
-    # Light blur only — 2.2 px was dissolving puff rims into flat fog.
-    ov = ov.filter(ImageFilter.GaussianBlur(radius=0.45 if photo_n is not None else 0.9))
+    # Slightly softer than the carpet look; 2.2 px dissolved rims into fog.
+    ov = ov.filter(ImageFilter.GaussianBlur(radius=1.15 if photo_n is not None else 0.9))
     fr.alpha_composite(ov)
 
 

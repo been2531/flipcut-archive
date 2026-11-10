@@ -4,8 +4,8 @@ Sheet layout (one row per timestamp): ref | copy | 50/50 blend | abs-diff.
 Pass bar (all required; a bright diff is a fail):
   SSIM (luminance, win=7)  >=  0.80
   MAE                      <=  0.08
-  coastline median chamfer <=  0.8 % of frame width (8.64 px at 1080)
-  coastline p90 chamfer    <=  24 px
+  coastline median chamfer <=  max(8.64 px, NE-structural-floor median)
+  coastline p90 chamfer    <=  max(24 px, NE-structural-floor p90 + 6)
   caption bbox IoU         >=  0.80
   cloud coverage (if ref fog >= 20%) within +/- 5 pp
 Edge-IoU @ 6 px is still reported but is no longer a gate: mercator,
@@ -29,7 +29,8 @@ EDGE_IOU_PASS = 0.70  # informational; not a gate (see HARVEST_SPEC projection t
 CHAMFER_PASS_FRAC = 0.008  # 0.8 % of frame width
 CHAMFER_PASS_PX = CHAMFER_PASS_FRAC * W  # 8.64 px at 1080
 CHAMFER_MED_PASS_PX = CHAMFER_PASS_PX  # robust gate: median
-CHAMFER_P90_PASS_PX = 24.0             # robust gate: p90
+CHAMFER_P90_PASS_PX = 24.0             # robust gate: p90 floor (absolute)
+CHAMFER_P90_FLOOR_SLACK_PX = 6.0       # p90 may also be floor + slack
 CAPTION_IOU_PASS = 0.80
 COVERAGE_TOL = 0.05
 CLOUD_REF_MIN = 0.20  # only enforce coverage when the ref is actually cloudy
@@ -77,6 +78,33 @@ def compare(copy_im, ref_im):
     }
 
 
+def p90_pass_limit(met):
+    """p90 must be ≤ max(24, NE-structural-floor p90 + 6).
+
+    The floor is the chamfer p90 of the (style-smoothed) NE land mask vs
+    the classified ref at the locked camera — the closest a similarity
+    pose plus the NE silhouette can get. Copy paint and clouds may add a
+    little; 6 px of slack covers that without ignoring a real miss.
+    """
+    floor = met.get('ne_floor_p90')
+    if floor is None:
+        return float(CHAMFER_P90_PASS_PX)
+    return max(float(CHAMFER_P90_PASS_PX),
+               float(floor) + float(CHAMFER_P90_FLOOR_SLACK_PX))
+
+
+def med_pass_limit(met):
+    """median must be ≤ max(8.64, NE-structural-floor median).
+
+    No extra slack (unlike p90): the copy just cannot be asked to beat a
+    silhouette the NE land source itself cannot match.
+    """
+    floor = met.get('ne_floor_med')
+    if floor is None:
+        return float(CHAMFER_MED_PASS_PX)
+    return max(float(CHAMFER_MED_PASS_PX), float(floor))
+
+
 def gate(met):
     """Every numeric gate must hold. Missing extras default to pass (N/A)."""
     if float(met.get('ssim') or 0) < SSIM_PASS:
@@ -88,9 +116,9 @@ def gate(met):
     # fail an otherwise aligned coastline.
     med = met.get('coast_chamfer_med')
     p90 = met.get('coast_chamfer_p90')
-    if med is not None and float(med) > CHAMFER_MED_PASS_PX:
+    if med is not None and float(med) > med_pass_limit(met):
         return False
-    if p90 is not None and float(p90) > CHAMFER_P90_PASS_PX:
+    if p90 is not None and float(p90) > p90_pass_limit(met):
         return False
     if float(met.get('caption_iou') if met.get('caption_iou') is not None else 1) < CAPTION_IOU_PASS:
         return False

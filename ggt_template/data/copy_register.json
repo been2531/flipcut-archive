@@ -476,7 +476,10 @@
         158.26,
         149.14,
         114.34
-      ]
+      ],
+      "coast_smooth_method": "offset",
+      "coast_smooth_px": -1.0,
+      "ne_floor_note": "offset -1 px (chamfer min vs listed smoothers; gauss/close/openclose all worse than raw)"
     },
     "6.8": {
       "fog_frac": 0.5821108217592592,
@@ -786,7 +789,10 @@
         157.33,
         147.73,
         112.26
-      ]
+      ],
+      "coast_smooth_method": "offset",
+      "coast_smooth_px": -3.0,
+      "ne_floor_note": "offset -3 px (chamfer min; gauss/close/openclose all worse than raw)"
     }
   },
   "network": {

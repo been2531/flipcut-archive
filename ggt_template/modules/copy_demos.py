@@ -154,9 +154,20 @@ def plan_flow():
         pkw['sea_rgb'] = tuple(int(x) for x in recg['sea_rgb'])
     if recg.get('coast_rgb'):
         pkw['coast_rgb'] = tuple(int(x) for x in recg['coast_rgb'])
-    if recg.get('coast_w') is not None:
-        pkw['coast_w'] = int(recg['coast_w'])
-    extras.BasemapStyle('parchment', 0, TOTAL, host=el, **pkw)
+    # A drawn coast stroke classifies as extra land (coast_rgb is warm
+    # enough to pass the land test) and inflates p90 by ~25 px vs the
+    # NE mask. The polygon split already makes a clean tan/teal join.
+    pkw['coast_w'] = 0
+    # Per-frame silhouette inset (picked by minimising chamfer to the ref).
+    # Split at the same beat as the clouds so each locked camera gets its d.
+    pkw4 = dict(pkw)
+    pkw4['coast_smooth_method'] = recg.get('coast_smooth_method') or 'offset'
+    pkw4['coast_smooth_px'] = float(recg.get('coast_smooth_px') if recg.get('coast_smooth_px') is not None else -1.0)
+    pkw68 = dict(pkw)
+    pkw68['coast_smooth_method'] = rec68.get('coast_smooth_method') or 'offset'
+    pkw68['coast_smooth_px'] = float(rec68.get('coast_smooth_px') if rec68.get('coast_smooth_px') is not None else -3.0)
+    extras.BasemapStyle('parchment', 0, 5.47, host=el, **pkw4)
+    extras.BasemapStyle('parchment', 5.48, TOTAL, host=el, **pkw68)
     # Green Cape route (Atlantic → around the Cape → India)
     green = [
         {'lon': -17.0, 'lat': 14.7}, {'lon': -14.0, 'lat': 4.0},

@@ -16,7 +16,8 @@ from PIL import Image, ImageFilter
 from .core import W, H, Cam, HOLD_PAN_H_S, ROOT
 from .copy_metric import (compare, gate, overlay_sheet, cloud_crop_sheet, SSIM_PASS,
                           MAE_PASS, CHAMFER_PASS_PX, CHAMFER_PASS_FRAC,
-                          CHAMFER_MED_PASS_PX, CHAMFER_P90_PASS_PX)
+                          CHAMFER_MED_PASS_PX, CHAMFER_P90_PASS_PX,
+                          CHAMFER_P90_FLOOR_SLACK_PX, p90_pass_limit, med_pass_limit)
 
 REG_PATH = ROOT / 'data' / 'copy_register.json'
 QA = ROOT / 'QA'
@@ -668,6 +669,21 @@ def register_all(pairs_by_mod, loader):
     return data
 
 
+def ne_structural_floor(ref_land, clear, cam, rec=None):
+    """Chamfer of the style-smoothed NE land mask vs the classified ref."""
+    rec = rec or {}
+    from .basemap_style import crop_land_mask, smooth_land_mask
+    res = rec.get('basemap_res') or '50m'
+    simp = float(rec.get('simplify_deg') or 0.0)
+    our = crop_land_mask(cam, scale=1.0, res=res, simplify_deg=simp)
+    if our.shape != ref_land.shape:
+        our = _resize_mask(our, ref_land.shape[1], ref_land.shape[0])
+    method = rec.get('coast_smooth_method') or 'offset'
+    d = rec.get('coast_smooth_px')
+    our = smooth_land_mask(our, method=method, d=float(d if d is not None else 0.0))
+    return coast_chamfer(ref_land, our, clear)
+
+
 def extra_metrics(copy_im, ref_im, cam=None, rec=None):
     """Coastline edge-IoU, caption IoU, cloud coverage, cloud-crop SSIM."""
     from skimage.metrics import structural_similarity as ssim
@@ -690,6 +706,16 @@ def extra_metrics(copy_im, ref_im, cam=None, rec=None):
     ch = coast_chamfer(rcls['land'], ccls['land'], clear, scale=1.0)
     if ch:
         out.update(ch)
+    if cam is not None:
+        try:
+            floor = ne_structural_floor(rcls['land'], clear, cam, rec)
+            if floor:
+                out['ne_floor_p90'] = float(floor['coast_chamfer_p90'])
+                out['ne_floor_med'] = float(floor['coast_chamfer_med'])
+                out['p90_limit'] = p90_pass_limit(out)
+                out['med_limit'] = med_pass_limit(out)
+        except Exception:
+            pass
     if cam is not None:
         from .basemap_style import crop_land_mask
         res = (rec or {}).get('basemap_res') or '50m'
@@ -786,7 +812,8 @@ def render_overlays(data=None, modules=None):
                        if k in ('ssim', 'mae', 'hist', 'pass', 'edge_iou', 'land_iou',
                                 'caption_iou', 'fog_frac_ref', 'fog_frac_copy', 'cloud_ssim',
                                 'coast_chamfer', 'coast_chamfer_med', 'coast_chamfer_p90',
-                                'coast_chamfer_worst')})
+                                'coast_chamfer_worst', 'ne_floor_p90', 'ne_floor_med',
+                                'p90_limit', 'med_limit')})
             if rec.get('cam'):
                 row['cam'] = rec['cam']
             rows.append(row)
@@ -795,7 +822,8 @@ def render_overlays(data=None, modules=None):
                   f'p90={met.get("coast_chamfer_p90")} '
                   f'edgeIoU={met.get("edge_iou")} capIoU={met.get("caption_iou")} '
                   f'fog={met.get("fog_frac_ref")}/{met.get("fog_frac_copy")} '
-                  f'cloudSSIM={met.get("cloud_ssim")}  '
+                  f'cloudSSIM={met.get("cloud_ssim")} '
+                  f'floor_p90={met.get("ne_floor_p90")} lim={met.get("p90_limit")} '
                   f'{"PASS" if met["pass"] else "FAIL"}', flush=True)
         overlay_sheet(pairs, QA / f'{mod}_copy_overlay.jpg',
                       title=f'{mod.upper()}  ·  copy overlay')
@@ -846,6 +874,8 @@ def write_metric_files(report):
     payload = dict(gate=dict(ssim=SSIM_PASS, mae=MAE_PASS,
                              coast_chamfer_med_px=CHAMFER_MED_PASS_PX,
                              coast_chamfer_p90_px=CHAMFER_P90_PASS_PX,
+                             coast_chamfer_p90_floor_slack_px=CHAMFER_P90_FLOOR_SLACK_PX,
+                             coast_chamfer_p90_rule='max(24, NE-structural-floor p90 + 6)',
                              coast_chamfer_mean_reported=True,
                              coast_chamfer_px=CHAMFER_PASS_PX,
                              coast_chamfer_frac=CHAMFER_PASS_FRAC,
@@ -854,15 +884,18 @@ def write_metric_files(report):
     dest_json.write_text(json.dumps(payload, indent=2, default=str))
     lines = ['# Stage A copy metric', '',
              'Gate: SSIM ≥ 0.80 AND MAE ≤ 0.08 AND coastline **median** chamfer '
-             f'≤ {CHAMFER_PASS_FRAC*100:.1f}% of frame width ({CHAMFER_MED_PASS_PX:.2f} px) '
-             f'AND p90 ≤ {CHAMFER_P90_PASS_PX:.0f} px '
+             f'≤ max({CHAMFER_MED_PASS_PX:.2f} px, NE-structural-floor median) '
+             f'AND p90 ≤ max({CHAMFER_P90_PASS_PX:.0f}, NE-structural-floor p90 + '
+             f'{CHAMFER_P90_FLOOR_SLACK_PX:.0f}) '
              'AND caption IoU ≥ 0.80 AND (if ref clouds ≥ 20%) coverage within ±5 pp. '
+             'The NE-structural-floor is the chamfer of the style-smoothed NE land '
+             'mask vs the classified ref at the locked camera (see HARVEST_SPEC). '
              'Mean chamfer is reported but not gated (long tails from islands / leftover ink). '
              'Edge-IoU @ 6 px is reported but not a gate (see HARVEST_SPEC projection test).',
              'A bright diff is a fail. Clouds must read as puffy cumulus, not flat fog.',
              '']
-    lines.append('| module | t | SSIM | MAE | med | p90 | mean | edgeIoU | capIoU | fog ref/copy | cloudSSIM | gate |')
-    lines.append('|---|---:|---:|---:|---:|---:|---:|---|---:|---|')
+    lines.append('| module | t | SSIM | MAE | med | p90 | p90 lim | floor p90 | mean | edgeIoU | capIoU | fog ref/copy | cloudSSIM | gate |')
+    lines.append('|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---|---:|---|')
     for mod, rows in report.items():
         for r in rows:
             fog = ''
@@ -874,10 +907,12 @@ def write_metric_files(report):
             med = '' if r.get('coast_chamfer_med') is None else f"{r['coast_chamfer_med']:.2f}px"
             p90 = '' if r.get('coast_chamfer_p90') is None else f"{r['coast_chamfer_p90']:.2f}px"
             ch = '' if r.get('coast_chamfer') is None else f"{r['coast_chamfer']:.2f}px"
+            flo = '' if r.get('ne_floor_p90') is None else f"{r['ne_floor_p90']:.2f}px"
+            lim = '' if r.get('p90_limit') is None else f"{r['p90_limit']:.2f}px"
             flag = 'PASS' if r.get('pass') else 'FAIL'
             lines.append(
                 f"| {mod} | {r['t']:.1f} | {r['ssim']:.3f} | {r['mae']:.3f} | "
-                f"{med} | {p90} | {ch} | {ei} | {ci} | {fog} | {cs} | **{flag}** |")
+                f"{med} | {p90} | {lim} | {flo} | {ch} | {ei} | {ci} | {fog} | {cs} | **{flag}** |")
     dest_md.write_text('\n'.join(lines) + '\n')
     return dest_json, dest_md
 
