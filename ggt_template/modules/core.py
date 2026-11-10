@@ -536,7 +536,15 @@ def build_mercator(src=BM_EQ, cache=MERC_CACHE, size=MERC_W):
     return im
 
 def _crop_basemap_legacy_a(merc, cam):
-    """A's crop at aa69229: isotropic k, no dateline wrap, truncating int()."""
+    """A's crop: isotropic k, truncating int(), periodic in X.
+
+    The original no-wrap path clipped the mercator and repeated the last
+    column, which stretched the dateline (Kamchatka on flow t4) into a
+    horizontal stripe across the leftover ocean. Tile the world in X so
+    that sliver shows the far side of the dateline instead. Resize/paste
+    still use truncating int() so cameras that do not cross the seam
+    stay pixel-identical to the frozen A stills.
+    """
     k, Xc, Yc = cam.k, cam.Xc, cam.Yc
     rot = float(getattr(cam, 'rot', 0) or 0)
     theta = math.radians(abs(rot)) if abs(rot) > 0.05 else 0.0
@@ -549,17 +557,30 @@ def _crop_basemap_legacy_a(merc, cam):
     ocean = (8, 28, 48)
     canvas = Image.new('RGB', (Wp, Hp), ocean)
     mw, mh = merc.size
-    ix0, iy0, ix1, iy1 = int(math.floor(x0)), int(math.floor(y0)), int(math.ceil(x1)), int(math.ceil(y1))
-    sx0, sy0 = max(0, ix0), max(0, iy0)
-    sx1, sy1 = min(mw, ix1), min(mh, iy1)
-    if sx1 - sx0 < 2 or sy1 - sy0 < 2:
+    iy0, iy1 = int(math.floor(y0)), int(math.ceil(y1))
+    sy0, sy1 = max(0, iy0), min(mh, iy1)
+    if sy1 - sy0 < 2:
         return canvas.crop((0, 0, W, H)) if (Wp, Hp) != (W, H) else canvas
-    piece = merc.crop((sx0, sy0, sx1, sy1))
-    dx0 = (sx0 - x0) / k; dy0 = (sy0 - y0) / k
-    dx1 = (sx1 - x0) / k; dy1 = (sy1 - y0) / k
-    tw, th = max(1, int(dx1 - dx0)), max(1, int(dy1 - dy0))
-    piece = piece.resize((tw, th), Image.BILINEAR)
-    canvas.paste(piece, (int(dx0), int(dy0)))
+    t0 = int(math.floor(x0 / mw))
+    t1 = int(math.floor((x1 - 1e-9) / mw))
+    pasted = False
+    for tile in range(t0, t1 + 1):
+        origin = tile * mw
+        sx0 = int(math.floor(max(0.0, x0 - origin)))
+        sx1 = int(math.ceil(min(float(mw), x1 - origin)))
+        if sx1 - sx0 < 2:
+            continue
+        piece = merc.crop((sx0, sy0, sx1, sy1))
+        dx0 = (origin + sx0 - x0) / k
+        dy0 = (sy0 - y0) / k
+        dx1 = (origin + sx1 - x0) / k
+        dy1 = (sy1 - y0) / k
+        tw, th = max(1, int(dx1 - dx0)), max(1, int(dy1 - dy0))
+        piece = piece.resize((tw, th), Image.BILINEAR)
+        canvas.paste(piece, (int(dx0), int(dy0)))
+        pasted = True
+    if not pasted:
+        return canvas.crop((0, 0, W, H)) if (Wp, Hp) != (W, H) else canvas
     if abs(rot) > 0.05:
         canvas = canvas.rotate(-rot, resample=Image.BILINEAR, expand=False, fillcolor=ocean)
         left = max(0, (Wp - W) // 2)
@@ -577,8 +598,9 @@ def crop_basemap(merc, cam, mode=None):
     the low-res world mercator. A tilted camera (cam.tilt) uses the
     perspective map-plane sampler (tilt_map), not a sphere.
 
-    mode='legacy_a' reproduces flow/camera/label/heatmap at aa69229 (no wrap,
-    truncating resize/paste). mode='wrap_b' (default) is B's dateline-wrap +
+    mode='legacy_a' is A's isotropic-k + truncating resize/paste path
+    (flow/camera/label/heatmap), now periodic in X so a near-360° camera
+    does not stretch the dateline column. mode='wrap_b' (default) is B's dateline-wrap +
     round() path used by network/timeline/boundary/story.
     """
     try:

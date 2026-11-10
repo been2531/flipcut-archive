@@ -218,10 +218,11 @@ def crop_land_mask(cam, scale: float = 0.5, res: str = '50m', simplify_deg: floa
         YY = cy + dx * np.sin(a) + dy * np.cos(a)
     from .core import CROP_MODE, axis_k
     if CROP_MODE.get() == 'legacy_a':
-        # 6783e9a: isotropic k, clip (no dateline wrap).
+        # Isotropic k, but wrap X so the dateline column is not repeated
+        # as a smeared land stripe (flow t4 Kamchatka edge).
         X = cam.Xc + (XX - W / 2.0) * cam.k
         Y = cam.Yc + (YY - H / 2.0) * cam.k
-        ix = np.clip(np.round(X).astype(np.int32), 0, merc.shape[1] - 1)
+        ix = np.mod(np.round(X).astype(np.int64), merc.shape[1]).astype(np.int32)
     else:
         kx, ky = axis_k(cam)
         X = cam.Xc + (XX - W / 2.0) * kx
