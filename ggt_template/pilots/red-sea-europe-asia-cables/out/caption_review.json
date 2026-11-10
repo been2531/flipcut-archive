@@ -3,21 +3,8 @@
   "findings": [],
   "rows": [
     {
-      "a": 0.3,
-      "b": 7.1,
-      "text": "Europe to Asia",
-      "joined": "Europe to Asia",
-      "lines": [
-        "Europe to Asia"
-      ],
-      "ok": true,
-      "notes": [],
-      "narration": "Your message to Asia does not fly through space.",
-      "t_shot": 3.75
-    },
-    {
-      "a": 7.1,
-      "b": 14.3,
+      "a": 0.15,
+      "b": 5.074271,
       "text": "Over 90% of\nEurope–Asia capacity",
       "joined": "Over 90% of Europe–Asia capacity",
       "lines": [
@@ -26,85 +13,216 @@
       ],
       "ok": true,
       "notes": [],
-      "narration": "Over ninety percent of Europe–Asia capacity still rides cables under the Red Sea.",
-      "t_shot": 11.25
+      "narration": "Over ninety percent of Europe–Asia internet capacity runs through one sea.",
+      "t_shot": 2.61
     },
     {
-      "a": 14.3,
-      "b": 20.5,
-      "text": "Through the\nRed Sea",
-      "joined": "Through the Red Sea",
+      "a": 5.074271,
+      "b": 7.472646,
+      "text": "A key cable\ncrossroads",
+      "joined": "A key cable crossroads",
       "lines": [
-        "Through the",
-        "Red Sea"
+        "A key cable",
+        "crossroads"
       ],
       "ok": true,
       "notes": [],
-      "narration": "Over ninety percent of Europe–Asia capacity still rides cables under the Red Sea.",
-      "t_shot": 18.75
+      "narration": "The Red Sea is a key cable crossroads.",
+      "t_shot": 6.27
     },
     {
-      "a": 20.5,
-      "b": 26.7,
-      "text": "Via the\nSuez Canal",
-      "joined": "Via the Suez Canal",
+      "a": 7.472646,
+      "b": 8.670021,
+      "text": "Not a backup",
+      "joined": "Not a backup",
       "lines": [
-        "Via the",
-        "Suez Canal"
+        "Not a backup"
       ],
       "ok": true,
       "notes": [],
-      "narration": "Fiber lines climb out of the Indian Ocean, hug Yemen’s coast, then cross Egyptian land to the Mediterranean.",
-      "t_shot": 26.25
+      "narration": "Not a backup path.",
+      "t_shot": 8.07
     },
     {
-      "a": 26.7,
-      "b": 33.1,
-      "text": "Cables cut\nnear Jeddah",
-      "joined": "Cables cut near Jeddah",
+      "a": 8.670021,
+      "b": 9.492625,
+      "text": "The highway",
+      "joined": "The highway",
+      "lines": [
+        "The highway"
+      ],
+      "ok": true,
+      "notes": [],
+      "narration": "The highway.",
+      "t_shot": 9.08
+    },
+    {
+      "a": 9.492625,
+      "b": 11.613458000000001,
+      "text": "From the\nIndian Ocean",
+      "joined": "From the Indian Ocean",
+      "lines": [
+        "From the",
+        "Indian Ocean"
+      ],
+      "ok": true,
+      "notes": [],
+      "narration": "The lines come out of the Indian Ocean.",
+      "t_shot": 10.55
+    },
+    {
+      "a": 11.613458000000001,
+      "b": 13.070500000000001,
+      "text": "Along Yemen’s\ncoast",
+      "joined": "Along Yemen’s coast",
+      "lines": [
+        "Along Yemen’s",
+        "coast"
+      ],
+      "ok": true,
+      "notes": [],
+      "narration": "They hug the coast of Yemen.",
+      "t_shot": 12.34
+    },
+    {
+      "a": 13.070500000000001,
+      "b": 15.488625,
+      "text": "Across Egypt",
+      "joined": "Across Egypt",
+      "lines": [
+        "Across Egypt"
+      ],
+      "ok": true,
+      "notes": [],
+      "narration": "Then they cross Egypt to the Mediterranean.",
+      "t_shot": 14.28
+    },
+    {
+      "a": 15.488625,
+      "b": 19.751375,
+      "text": "Cables cut\nFebruary 2024",
+      "joined": "Cables cut February 2024",
       "lines": [
         "Cables cut",
-        "near Jeddah"
+        "February 2024"
       ],
       "ok": true,
       "notes": [],
-      "narration": "In February twenty twenty-four, several of those cables failed at once.",
-      "t_shot": 29.9
+      "narration": "In February twenty twenty-four, multiple Red Sea cables were cut.",
+      "t_shot": 17.62
     },
     {
-      "a": 33.1,
-      "b": 39.1,
-      "text": "Detour around\nAfrica",
-      "joined": "Detour around Africa",
+      "a": 19.751375,
+      "b": 24.138938,
+      "text": "Three systems\nfailed",
+      "joined": "Three systems failed",
       "lines": [
-        "Detour around",
-        "Africa"
+        "Three systems",
+        "failed"
+      ],
+      "ok": true,
+      "notes": [],
+      "narration": "Three systems failed: AAE-1, EIG, and SEACOM.",
+      "t_shot": 21.95
+    },
+    {
+      "a": 24.138938,
+      "b": 28.197021,
+      "text": "25% of\nAsia–Europe traffic",
+      "joined": "25% of Asia–Europe traffic",
+      "lines": [
+        "25% of",
+        "Asia–Europe traffic"
+      ],
+      "ok": true,
+      "notes": [],
+      "narration": "About twenty-five percent of Asia–Europe traffic was affected.",
+      "t_shot": 26.17
+    },
+    {
+      "a": 28.197021,
+      "b": 31.115625,
+      "text": "Longer detours",
+      "joined": "Longer detours",
+      "lines": [
+        "Longer detours"
       ],
       "ok": true,
       "notes": [],
       "narration": "Operators rushed traffic onto longer detours.",
-      "t_shot": 33.75
+      "t_shot": 29.66
     },
     {
-      "a": 39.1,
-      "b": 44.95,
-      "text": "One narrow sea",
-      "joined": "One narrow sea",
+      "a": 31.115625,
+      "b": 34.956104,
+      "text": "Cannot fully\nreroute",
+      "joined": "Cannot fully reroute",
       "lines": [
-        "One narrow sea"
+        "Cannot fully",
+        "reroute"
       ],
       "ok": true,
       "notes": [],
-      "narration": "But the modern internet still depends on glass tubes on a single narrow sea floor.",
-      "t_shot": 41.25
+      "narration": "You cannot quickly reroute all of that traffic onto other paths.",
+      "t_shot": 33.04
+    },
+    {
+      "a": 34.956104,
+      "b": 36.37056200000001,
+      "text": "Satellites\nlook modern",
+      "joined": "Satellites look modern",
+      "lines": [
+        "Satellites",
+        "look modern"
+      ],
+      "ok": true,
+      "notes": [],
+      "narration": "Satellites look modern.",
+      "t_shot": 35.66
+    },
+    {
+      "a": 36.37056200000001,
+      "b": 41.568937000000005,
+      "text": "Hair-thin\nglass fibers",
+      "joined": "Hair-thin glass fibers",
+      "lines": [
+        "Hair-thin",
+        "glass fibers"
+      ],
+      "ok": true,
+      "notes": [],
+      "narration": "The internet still depends on hair-thin glass fibers on one narrow sea floor.",
+      "t_shot": 38.97
+    },
+    {
+      "a": 41.568937000000005,
+      "b": 42.875750000000004,
+      "text": "Still this sea",
+      "joined": "Still this sea",
+      "lines": [
+        "Still this sea"
+      ],
+      "ok": true,
+      "notes": [],
+      "narration": "Still this sea.",
+      "t_shot": 42.22
     }
   ],
   "still_times": [
-    3.75,
-    11.25,
-    18.75,
-    26.25,
-    33.75,
-    41.25
+    2.61,
+    6.27,
+    8.07,
+    9.08,
+    10.55,
+    12.34,
+    14.28,
+    17.62,
+    21.95,
+    26.17,
+    29.66,
+    33.04,
+    35.66,
+    38.97,
+    42.22
   ]
 }

@@ -33,16 +33,158 @@ def Network(nodes, links, a, b, cut=None, labels=None, host=None, draw_dur=2.4, 
     e['pts'] = [(n['lon'], n['lat']) for n in nodes]
     return _emit(e, host)
 
-def from_landing_data(a, b, cut_id='alexandria', cut_t=6.5, labels=None, host=None):
+# Open-ocean / waterway vias (Natural Earth marine places or wet lon/lat).
+# Used when an episode asks for a sea-only subset instead of the full graph.
+WATER_VIAS = {
+    'med_off_said': (32.20, 31.80),
+    'med_off_alex': (30.40, 31.85),
+    'med_south_crete': (24.00, 33.50),
+    'med_ionian': (16.00, 35.50),
+    'atl_namibia': (8.00, -20.00),
+    'atl_angola': (5.00, -8.00),
+    'atl_guinea': (-15.00, 5.00),
+    'atl_canaries': (-18.00, 28.00),
+    'atl_off_lisbon': (-12.00, 38.00),
+    'bay_biscay': (-8.00, 45.00),
+    'channel': (-4.50, 49.50),
+    'red_sea_mid': (36.20, 24.80),
+}
+LINK_VIAS = {
+    ('aden', 'djibouti'): ['bab_el_mandeb'],
+    ('djibouti', 'aden'): ['bab_el_mandeb'],
+    ('jeddah', 'suez'): ['red_sea_mid', 'gulf_of_suez'],
+    ('suez', 'jeddah'): ['gulf_of_suez', 'red_sea_mid'],
+    ('suez', 'alexandria'): ['port_said', 'med_off_said', 'med_off_alex'],
+    ('alexandria', 'suez'): ['med_off_alex', 'med_off_said', 'port_said'],
+    ('alexandria', 'marseille'): ['med_south_crete', 'med_ionian'],
+    ('marseille', 'alexandria'): ['med_ionian', 'med_south_crete'],
+    ('marseille', 'london'): ['gibraltar', 'channel'],
+    ('london', 'marseille'): ['channel', 'gibraltar'],
+    ('mumbai', 'cape_town'): ['mombasa'],
+    ('cape_town', 'mumbai'): ['mombasa'],
+    ('cape_town', 'lisbon'): ['cape_of_good_hope', 'atl_namibia', 'atl_angola',
+                             'atl_guinea', 'atl_canaries', 'atl_off_lisbon'],
+    ('lisbon', 'cape_town'): ['atl_off_lisbon', 'atl_canaries', 'atl_guinea',
+                             'atl_angola', 'atl_namibia', 'cape_of_good_hope'],
+    ('lisbon', 'london'): ['atl_off_lisbon', 'bay_biscay', 'channel'],
+    ('london', 'lisbon'): ['channel', 'bay_biscay', 'atl_off_lisbon'],
+}
+
+
+def _ll(key, cities, marine, water_vias=None):
+    water_vias = water_vias or WATER_VIAS
+    if key in water_vias:
+        return tuple(water_vias[key])
+    if key in cities:
+        c = cities[key]
+        return (float(c['lon']), float(c['lat']))
+    if key in marine:
+        c = marine[key]
+        return (float(c['lon']), float(c['lat']))
+    raise KeyError(f'unknown sea via or city {key!r}')
+
+
+def _pair_vias(a, b, link_vias):
+    if (a, b) in link_vias:
+        return list(link_vias[(a, b)])
+    if (b, a) in link_vias:
+        return list(reversed(link_vias[(b, a)]))
+    return []
+
+
+def from_landing_data(a, b, cut_id='alexandria', cut_t=6.5, labels=None, host=None,
+                      links=None, sea_only=False, vias=None, water_vias=None,
+                      mute_countries=None, traveler=None, orthogonal=None,
+                      faction_fill=None, mute=None, cut_label_size=None,
+                      cut_label_col=None, cut_label_stroke=None, draw_dur=2.4):
+    """Landing-city network. Default (no links=) is the full corridors graph.
+
+    Pass links=[['mumbai','aden'], ...] for a subset. sea_only=True routes each
+    subset edge through searoute plus public waterway vias (not cable surveys).
+    """
     cities = load_json('landing_cities.json')['cities']
+    marine = load_json('marine_places.json')['places']
     corr = load_json('corridors.json')['links']
-    nodes = [{'id': i, **c} for i,c in cities.items()]
-    links = []
-    for lk in corr:
-        if lk['a'] in cities and lk['b'] in cities:
-            links.append(lk)
-    labels = labels or ['new_york','london','alexandria','mumbai','singapore','tokyo','marseille','djibouti']
-    return Network(nodes, links, a, b, cut={'id': cut_id, 't': cut_t}, labels=labels, host=host)
+    water_vias = dict(WATER_VIAS if water_vias is None else water_vias)
+    link_vias = dict(LINK_VIAS)
+    if vias:
+        for k, v in dict(vias).items():
+            if isinstance(k, str) and '-' in k:
+                aa, bb = k.split('-', 1)
+                link_vias[(aa, bb)] = list(v)
+            elif isinstance(k, (list, tuple)) and len(k) == 2:
+                link_vias[(k[0], k[1])] = list(v)
+
+    if links:
+        pairs = []
+        for item in links:
+            if isinstance(item, dict):
+                pairs.append((item['a'], item['b']))
+            else:
+                pairs.append((item[0], item[1]))
+        ids = []
+        for aa, bb in pairs:
+            if aa not in ids:
+                ids.append(aa)
+            if bb not in ids:
+                ids.append(bb)
+        missing = [i for i in ids if i not in cities]
+        if missing:
+            raise KeyError(f'unknown landing cities {missing}')
+        nodes = [{'id': i, 'name': cities[i].get('name') or i.replace('_', ' ').title(),
+                  'lon': float(cities[i]['lon']), 'lat': float(cities[i]['lat'])}
+                 for i in ids]
+        built = []
+        if sea_only:
+            from .searoute import sea_chain
+            for aa, bb in pairs:
+                via = _pair_vias(aa, bb, link_vias)
+                pts = [_ll(aa, cities, marine, water_vias)]
+                pts.extend(_ll(v, cities, marine, water_vias) for v in via)
+                pts.append(_ll(bb, cities, marine, water_vias))
+                built.append({'id': f'{aa}-{bb}', 'a': aa, 'b': bb, 'path': sea_chain(pts)})
+        else:
+            by = {(lk['a'], lk['b']): lk for lk in corr}
+            by.update({(lk['b'], lk['a']): lk for lk in corr})
+            for aa, bb in pairs:
+                lk = by.get((aa, bb))
+                if lk:
+                    built.append(dict(lk, a=aa, b=bb, id=lk.get('id') or f'{aa}-{bb}'))
+                else:
+                    built.append({'id': f'{aa}-{bb}', 'a': aa, 'b': bb})
+        use_labels = labels if labels is not None else []
+    else:
+        nodes = [{'id': i, **c} for i, c in cities.items()]
+        built = [lk for lk in corr if lk['a'] in cities and lk['b'] in cities]
+        use_labels = labels or ['new_york', 'london', 'alexandria', 'mumbai',
+                                'singapore', 'tokyo', 'marseille', 'djibouti']
+
+    e = Network(nodes, built, a, b, cut={'id': cut_id, 't': cut_t},
+                labels=use_labels, host=host, draw_dur=draw_dur)
+    if sea_only:
+        e['sea_only'] = True
+    if mute_countries:
+        from .boundary import country_rings
+        rings = []
+        for name in mute_countries:
+            rings.extend(country_rings(name))
+        e['rings'] = rings
+    if mute is not None:
+        e['mute'] = bool(mute)
+    if faction_fill is not None:
+        e['faction_fill'] = bool(faction_fill)
+    if orthogonal is not None:
+        e['orthogonal'] = bool(orthogonal)
+    if traveler is not None:
+        e['traveler'] = traveler
+    if cut_label_size is not None:
+        e['cut_label_size'] = int(cut_label_size)
+    if cut_label_col is not None:
+        e['cut_label_col'] = tuple(cut_label_col)
+    if cut_label_stroke is not None:
+        e['cut_label_stroke'] = int(cut_label_stroke)
+    return e
+
 
 def _emit(e, host):
     if host is not None:

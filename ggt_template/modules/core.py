@@ -12,6 +12,10 @@ FONT_PATH = '/usr/share/fonts/truetype/sand-box/google/Archivo Black/ArchivoBlac
 BM_EQ = '/workspace/research/basemap/bm_land_ne_bathy_8192.jpg'
 MERC_CACHE = '/tmp/ggt_factory_merc_4096.jpg'
 MERC_W = 4096
+# Render-time mercator width. Default matches frozen module proofs (4096).
+# Episodes may raise this (via MERC_SIZE.set) so a high-res Blue Marble
+# source is not downsampled below the output pixel rate.
+MERC_SIZE = contextvars.ContextVar('ggt_merc_size', default=MERC_W)
 
 # Per-module crop/project style. A's approved stills used a no-wrap, truncating
 # crop; B's used dateline wrap + round() (and optional tilt). Set this before
@@ -88,17 +92,21 @@ def env(t, a, b, din=0.25, dout=0.18):
         return ease_out(u), 1.0 + 0.08*(1-u)
     return 1.0, 1.0
 
-def wx(lon, wp=MERC_W):
+def wx(lon, wp=None):
+    wp = MERC_SIZE.get() if wp is None else wp
     return (lon+180.0)/360.0*wp
 
-def wy(lat, wp=MERC_W):
+def wy(lat, wp=None):
+    wp = MERC_SIZE.get() if wp is None else wp
     r = math.radians(max(-85.0, min(85.0, lat)))
     return (1-math.log(math.tan(r)+1/math.cos(r))/math.pi)/2*wp
 
-def lat_of(y, wp=MERC_W):
+def lat_of(y, wp=None):
+    wp = MERC_SIZE.get() if wp is None else wp
     return math.degrees(math.atan(math.sinh(math.pi*(1-2*y/wp))))
 
-def ppd_lat(lat, wp=MERC_W):
+def ppd_lat(lat, wp=None):
+    wp = MERC_SIZE.get() if wp is None else wp
     return wp/360.0/max(0.08, math.cos(math.radians(lat)))
 
 def great_circle(lon1, lat1, lon2, lat2, n=56):
@@ -248,6 +256,10 @@ def apply_hold_drift(lon, lat, hd, t, keys, holds):
         off_rot += HOLD_ROT_DEG_S * dt
         if b[0] >= t:
             break
+    # Single-direction drift (never reverses). Cap |rot| at the bank limit so a
+    # long episode hold does not trip BANK_CAP — refs dwell with this slow pan,
+    # they do not orbit. Demos are ≤10 s so the cap does not change them.
+    off_rot = math.copysign(min(abs(off_rot), GLIDE_ROLL_MAX_DEG), off_rot) if off_rot else 0.0
     return lon + off_lo, lat + off_la, hd, off_rot
 
 
@@ -286,12 +298,19 @@ def plan_glides(targets, total, hook_k=1.7, settle=1.0):
     raw = [_as_dest(x) for x in targets]
     dests = [(t, lo, la, hd) for t, lo, la, hd, _d in raw]
     dive_at = {round(t, 4) for t, lo, la, hd, d in raw if d}
-    # time the next authored hop needs — hook must not steal it
+    # time the next *moving* hop needs — same-pose lines are holds, not hops
     hook_need_full = glide_need(0.0, abs(math.log(max(hook_k, 1e-6))))
+    move_t, next_need = dests[-1][0], 0.0
+    for d in dests[1:]:
+        pan_h, zoom_frac, need = _move_need(dests[0][1], dests[0][2], dests[0][3],
+                                           d[1], d[2], d[3])
+        if pan_h >= 1e-4 or zoom_frac >= 1e-4:
+            move_t, next_need = d[0], need
+            break
+    else:
+        move_t, next_need = dests[-1][0], 0.0
     if len(dests) >= 2:
-        _p, _z, next_need = _move_need(dests[0][1], dests[0][2], dests[0][3],
-                                      dests[1][1], dests[1][2], dests[1][3])
-        hook_budget = max(0.0, dests[1][0] - next_need)
+        hook_budget = max(0.0, move_t - next_need)
     else:
         hook_budget = max(settle, dests[0][0], hook_need_full, total * 0.25)
     if hook_budget + 1e-6 >= hook_need_full:
@@ -301,8 +320,7 @@ def plan_glides(targets, total, hook_k=1.7, settle=1.0):
         arrive = max(GLIDE_MIN, hook_budget)
         use_k = min(hook_k, max(1.05, math.exp(ZOOM_CAP * max(arrive, 1e-6) / EASE_PEAK)))
         arrive = max(arrive, glide_need(0.0, abs(math.log(use_k))))
-        if len(dests) >= 2:
-            arrive = min(arrive, max(GLIDE_MIN, dests[1][0] - next_need))
+        arrive = min(arrive, max(GLIDE_MIN, move_t - next_need))
         # recompute k to match the (possibly clipped) duration
         use_k = min(hook_k, max(1.05, math.exp(ZOOM_CAP * max(arrive, 1e-6) / EASE_PEAK)))
     lo, la, hd = dests[0][1], dests[0][2], dests[0][3]
@@ -319,9 +337,9 @@ def plan_glides(targets, total, hook_k=1.7, settle=1.0):
         if round(nt, 4) in dive_at:
             need = max(need, 0.75 if scale > 4.0 else GLIDE_MIN)
         if pan_h < 1e-4 and zoom_frac < 1e-4:
-            # same pose: keep holding through nt, no phantom glide-start
-            keys.append((nt, nlo, nla, nhd))
-            holds.add(round(nt, 4))
+            # same pose: keep holding. Do not insert a key at nt — that would
+            # become the previous key for the next hop and starve its budget.
+            holds.add(round(pt, 4))
             continue
         gap = nt - pt
         if gap < GLIDE_MIN:
@@ -371,7 +389,15 @@ def apply_reacts(lon, lat, hd, rot, t, reacts):
 
 
 def glide_roll(t, keys, holds):
-    """Signed bank angle during glides (alternating), easing back to ~0 on land."""
+    """Signed bank angle during glides (alternating), easing back to ~0 on land.
+
+    Hold-drift rot is added on top in pose_at and the sum is capped at
+    GLIDE_ROLL_MAX_DEG. If a long hold has already used most of that budget,
+    a same-sign bank would clip flat (CAM_ROLL median |d rot/dt| ≈ 0). When
+    that clip would start before mid-glide, flip the bank so the hop still
+    travels a visible roll inside the ±8° envelope. Short demos (small
+    hold-rot) keep the original alternating signs.
+    """
     if not keys or len(keys) < 2:
         return 0.0
     holds = holds or set()
@@ -384,7 +410,13 @@ def glide_roll(t, keys, holds):
         else:
             dur = max(1e-6, b[0] - a[0])
             # peak rate = GLIDE_ROLL_DEG_S * EASE_PEAK ≈ 8.4 °/s (cap 12)
-            bank = sign * min(GLIDE_ROLL_MAX_DEG, GLIDE_ROLL_DEG_S * dur)
+            mag = min(GLIDE_ROLL_MAX_DEG, GLIDE_ROLL_DEG_S * dur)
+            bank = sign * mag
+            # hold-rot at this glide's start (drift does not accumulate mid-glide)
+            hrot = apply_hold_drift(0.0, 0.0, 1.0, a[0], keys, holds)[3]
+            if (hrot * bank > 0 and mag > 1e-6
+                    and (GLIDE_ROLL_MAX_DEG - abs(hrot)) / mag < 0.55):
+                bank = -bank
             rot_at[b[0]] = bank
             sign *= -1.0
     if t <= keys[0][0]:
@@ -417,6 +449,8 @@ def pose_at(t, keys, holds, reacts=None):
     lon, lat, hd = interpolate_cam(keys, t, holds)
     lon, lat, hd, rot = apply_hold_drift(lon, lat, hd, t, keys, holds)
     rot = rot + glide_roll(t, keys, holds)
+    if rot:
+        rot = math.copysign(min(abs(rot), GLIDE_ROLL_MAX_DEG), rot)
     lon, lat, hd, rot = apply_reacts(lon, lat, hd, rot, t, reacts)
     return lon, lat, hd, rot
 

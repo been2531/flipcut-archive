@@ -10,10 +10,14 @@ Basemap: satellite (Hidden Networks = infrastructure, not history/exploration).
 """
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 from modules.core import plan_glides, load_json, W, WHITE
 from modules.network import Network
 from modules.boundary import country_rings
 from modules.extras import BasemapStyle, KineticTrail, Stamp, ExplosionGlow
+from modules.narrate import find_word
 
 
 SLUG = 'red-sea-europe-asia-cables'
@@ -137,61 +141,108 @@ def _mute_rings():
     return rings
 
 
-def _chain_targets(waypoints, hook_t=2.6):
-    """Space arrives so plan_glides discards mid-beat holds (g0 ≈ previous t)."""
-    from modules.core import _move_need
-    first = waypoints[0]
-    targets = [dict(t=float(hook_t), lon=first[0], lat=first[1], hd=first[2],
-                    dive_through=False)]
-    for wp in waypoints[1:]:
-        lon, lat, hd = wp[0], wp[1], wp[2]
-        prev = targets[-1]
-        _p, _z, need = _move_need(prev['lon'], prev['lat'], prev['hd'], lon, lat, hd)
-        targets.append(dict(t=prev['t'] + need + 0.04, lon=lon, lat=lat, hd=hd,
-                            dive_through=False))
-    return targets
+def _load_timings():
+    p = Path(__file__).resolve().parent / 'out' / 'tts' / 'timings.json'
+    if p.is_file():
+        return json.loads(p.read_text(encoding='utf-8'))
+    return None
 
 
-def _orbit(lon, lat, hd, seconds):
-    """Tiny drifting poses so we linger without a true hold (no HOLD_DRIFT rot)."""
-    import math
-    n = max(2, int(round(float(seconds) / 0.72)))
-    steps = []
-    for i in range(1, n + 1):
-        u = i / n
-        steps.append((
-            lon + 0.20 * math.sin(u * math.pi * 2.0),
-            lat + 0.10 * math.cos(u * math.pi * 2.0),
-            hd + 0.22 * math.sin(u * math.pi),
-        ))
-    return steps
+def _spans(timings):
+    if not timings:
+        return []
+    if timings.get('spans'):
+        return timings['spans']
+    out = []
+    for s in timings.get('sentences') or []:
+        out.extend(s.get('spans') or [])
+    return out
 
 
-def build_plan():
-    """Return dict with cam_keys, holds, elements, total, title."""
-    # Geography hops, with orbital dwells so the 45s fill does not bank-cap.
-    waypoints = []
-    waypoints.append((40.0, 20.0, 55))                 # hook land
-    waypoints.extend(_orbit(40.0, 20.0, 55, 4.2))      # linger Red Sea (hook text)
-    waypoints.append((48.0, 16.8, 78))                 # corridor
-    waypoints.extend(_orbit(48.0, 16.8, 78, 4.6))
-    waypoints.append((44.6, 13.6, 40))                 # Bab-el-Mandeb
-    waypoints.extend(_orbit(44.6, 13.6, 40, 3.8))
-    waypoints.append((38.5, 21.0, 31))                 # north up the Red Sea (split the pan)
-    waypoints.append((32.5, 28.5, 22))                 # Egypt
-    waypoints.extend(_orbit(32.5, 28.5, 22, 3.2))
-    waypoints.append((38.6, 18.0, 48))                 # pull back for the cut
-    waypoints.extend(_orbit(38.6, 18.0, 48, 5.0))
-    waypoints.append((26.0, 3.0, 130))                 # Cape / Africa
-    waypoints.extend(_orbit(26.0, 3.0, 130, 3.6))
-    waypoints.append((40.0, 16.0, 235))                # close
-    targets = _chain_targets(waypoints)
-    keys, holds = plan_glides(targets, TOTAL)
+def _t_word(spans, *needles, after=0.0, default=None):
+    hit = find_word(spans, *needles, start_after=after) if spans else None
+    return float(hit['a']) if hit else default
+
+
+def _nar_at(timings, t):
+    if not timings:
+        return ''
+    for s in timings.get('sentences') or []:
+        if float(s['a']) - 0.08 <= t <= float(s['b']) + 0.20:
+            return s['text']
+    sents = timings.get('sentences') or []
+    return sents[-1]['text'] if sents else ''
+
+
+def build_captions(timings, total):
+    """Place the locked key phrases on TTS keyword times (BEAT_SYNC)."""
+    spans = _spans(timings)
+    if not spans:
+        return list(CAPTIONS)
+    t_asia = _t_word(spans, 'asia', default=0.30)
+    t_ninety = _t_word(spans, 'ninety', 'percent', after=t_asia, default=7.10)
+    t_red = _t_word(spans, 'red', after=t_ninety, default=14.30)
+    t_egypt = _t_word(spans, 'egyptian', 'mediterranean', after=t_red, default=20.50)
+    t_fail = _t_word(spans, 'failed', after=t_egypt, default=26.70)
+    t_detour = _t_word(spans, 'detours', 'detour', after=t_fail, default=33.10)
+    t_narrow = _t_word(spans, 'narrow', after=t_detour, default=39.10)
+    seq = [
+        (max(0.12, t_asia - 0.04), t_ninety, 'Europe to Asia', _nar_at(timings, t_asia)),
+        (t_ninety, t_red, 'Over 90% of\nEurope–Asia capacity', _nar_at(timings, t_ninety)),
+        (t_red, t_egypt, 'Through the\nRed Sea', _nar_at(timings, t_red)),
+        (t_egypt, t_fail, 'Via the\nSuez Canal', _nar_at(timings, t_egypt)),
+        (t_fail, t_detour, 'Cables cut\nnear Jeddah', _nar_at(timings, t_fail)),
+        (t_detour, t_narrow, 'Detour around\nAfrica', _nar_at(timings, t_detour)),
+        (t_narrow, max(total - 0.05, t_narrow + 1.2), 'One narrow sea', _nar_at(timings, t_narrow)),
+    ]
+    cleaned = []
+    for a, b, text, nar in seq:
+        a = max(float(a), cleaned[-1][1] if cleaned else 0.0)
+        b = float(b)
+        if b <= a + 0.40:
+            b = a + 0.50
+        cleaned.append((a, min(b, total - 0.02), text, nar))
+    return cleaned
+
+
+def build_plan(timings=None):
+    """Return dict with cam_keys, holds, elements, total, title.
+
+    Camera: hook fly-in, then one geographic hold per TTS keyword (HOLD_DRIFT
+    is the reference dwell — slow, single-direction, no orbit). Graphics pop
+    on those same keyword times (BEAT_SYNC).
+    """
+    timings = timings or _load_timings()
+    total = float(timings['total']) if timings else TOTAL
+    spans = _spans(timings)
+    t_asia = _t_word(spans, 'asia', default=2.60)
+    t_ninety = _t_word(spans, 'ninety', 'percent', after=t_asia, default=8.00)
+    t_fiber = _t_word(spans, 'fiber', 'yemen', after=t_ninety, default=14.00)
+    t_egypt = _t_word(spans, 'egyptian', after=t_fiber, default=20.00)
+    t_fail = _t_word(spans, 'failed', after=t_egypt, default=28.50)
+    t_detour = _t_word(spans, 'detours', after=t_fail, default=33.00)
+    t_close = _t_word(spans, 'satellites', 'narrow', after=t_detour, default=38.50)
+    cut_t = float(t_fail)
+
+    # Arrive on the keyword. plan_glides inserts a legal hook fly-in and
+    # glide; leftover time on each pose is a true hold (EXIST-3 HOLD_DRIFT).
+    shots = [
+        (max(2.20, t_asia), 40.0, 20.0, 55.0),     # Red Sea, hook land
+        (t_ninety, 48.0, 16.8, 78.0),              # corridor
+        (t_fiber, 44.6, 13.6, 40.0),               # Bab-el-Mandeb
+        (t_egypt, 32.5, 28.5, 22.0),               # Egypt / Suez
+        (t_fail, 38.6, 18.0, 48.0),                # pull back for the cut
+        (t_detour, 26.0, 3.0, 130.0),              # Africa bypass
+        (t_close, 40.0, 16.0, 235.0),              # close ≥ 1.8× previous hd
+    ]
+    targets = [dict(t=float(tt), lon=lo, lat=la, hd=hd, dive_through=False)
+               for tt, lo, la, hd in shots]
+    keys, holds = plan_glides(targets, total)
     nodes, links = _nodes_and_links()
     el = []
-    BasemapStyle('satellite', a=0.0, b=TOTAL, host=el)
-    net = Network(nodes, links, a=0.35, b=TOTAL,
-                  cut={'id': CUT_ID, 't': CUT_T},
+    BasemapStyle('satellite', a=0.0, b=total, host=el)
+    net = Network(nodes, links, a=0.35, b=total,
+                  cut={'id': CUT_ID, 't': cut_t},
                   labels=[], draw_dur=2.8, txt='red-sea-cables', host=el)
     net['rings'] = _mute_rings()
     net['faction_fill'] = False
@@ -203,21 +254,21 @@ def build_plan():
     net['cut_label_col'] = WHITE
     net['cut_label_stroke'] = 8
 
-    # Captions: approved label / ref4 spec (white, fs 80, y = 1288). Wording
-    # from script.md narration; windows cover every contact-sheet still.
-    for item in CAPTIONS:
+    captions = build_captions(timings, total)
+    for item in captions:
         a, b, text = item[0], item[1], item[2]
         KineticTrail(text, a, b, anchor=(W / 2, CAP_Y), fs=CAP_FS, col=WHITE, host=el)
 
     cities = load_json('landing_cities.json')['cities']
     jlon, jlat = float(cities[CUT_ID]['lon']), float(cities[CUT_ID]['lat'])
-    Stamp(CUT_T, min(CUT_T + 3.2, TOTAL), lon=jlon, lat=jlat, d=180, host=el)
-    ExplosionGlow(jlon, jlat, CUT_T, min(CUT_T + 2.4, TOTAL), r=160, host=el)
+    Stamp(cut_t, min(cut_t + 3.2, total), lon=jlon, lat=jlat, d=180, host=el)
+    ExplosionGlow(jlon, jlat, cut_t, min(cut_t + 2.4, total), r=160, host=el)
 
     return dict(
-        id=SLUG, playlist=PLAYLIST, title=TITLE, total=TOTAL,
+        id=SLUG, playlist=PLAYLIST, title=TITLE, total=total,
         cam_keys=keys, holds=holds, elements=el,
-        cut_t=CUT_T, cut_id=CUT_ID,
+        cut_t=cut_t, cut_id=CUT_ID, captions=captions,
+        timings=timings,
     )
 
 

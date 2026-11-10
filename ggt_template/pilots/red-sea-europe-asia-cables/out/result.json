@@ -1,0 +1,868 @@
+{
+  "ok": true,
+  "mode": "render",
+  "episode": "red-sea-europe-asia-cables",
+  "title": "Why Over 90% of Europe–Asia Internet Still Rides the Red Sea",
+  "duration": 42.875750000000004,
+  "voice": {
+    "name": "M1",
+    "speed": 0.9,
+    "engine": "supertonic-3"
+  },
+  "steps": [
+    {
+      "step": "loadgate",
+      "module": "rz_loadgate",
+      "ok": true,
+      "note": "already gated"
+    },
+    {
+      "step": "narrate",
+      "module": "modules.narrate",
+      "ok": true,
+      "note": "Supertonic M1 0.9x, 15 lines, 42.88s"
+    },
+    {
+      "step": "compile_story",
+      "module": "modules.story",
+      "ok": true,
+      "note": "15 beats, 20 elements, kinds=['factory_network', 'factory_stamp', 'factory_explosion', 'factory_basemap', 'factory_grade', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic']"
+    },
+    {
+      "step": "caption_review",
+      "module": "modules.caption_review",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "step": "shot_list",
+      "module": "make_episode",
+      "ok": true,
+      "note": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/shot_list.md"
+    },
+    {
+      "step": "REFERENCE_APPLIED",
+      "module": "modules.reference_applied",
+      "ok": true,
+      "note": "20/20 applied (100.0%), 40 not applicable"
+    },
+    {
+      "step": "QC",
+      "module": "modules.qc",
+      "ok": true,
+      "note": "n_block=0"
+    },
+    {
+      "step": "mix",
+      "module": "modules.narrate",
+      "ok": true,
+      "note": "LUFS -14.30 (loudnorm; pre-ln I=-18.7 peak-limited)"
+    },
+    {
+      "step": "render",
+      "module": "make_episode.encode_mp4",
+      "ok": true,
+      "note": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/red-sea-europe-asia-cables.mp4"
+    }
+  ],
+  "caption_sheet": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/caption_sheet.jpg",
+  "shot_list": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/shot_list.md",
+  "reference_applied": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/reference_applied.json",
+  "reference_sheet": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/reference_applied_sheet.jpg",
+  "applied": "20/20",
+  "camera_jitter": {
+    "dwell_reversals": 0,
+    "dwell_rev_lon": 0,
+    "dwell_rev_lat": 0,
+    "dwell_rev_hd": 0,
+    "n_dwell": 819
+  },
+  "basemap_grade": {
+    "ok": true,
+    "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/harvest_proof/network_ours_t4.0.jpg",
+    "ref_cite": "network_ours_t4.0.jpg (full-colour satellite corridor; no world mute)",
+    "corridor_emphasis": "none — same-kind ref network_ours_t4.0.jpg keeps full-colour satellite worldwide, so this episode does not mute surroundings",
+    "ref_stats": {
+      "ocean": {
+        "n": 1089934,
+        "L": 26.65,
+        "a": -0.55,
+        "b": -24.96,
+        "sat": 0.7635,
+        "contrast": 20.22,
+        "rgb": [
+          25.1,
+          65.8,
+          101.2
+        ]
+      },
+      "land": {
+        "n": 408534,
+        "L": 41.05,
+        "a": -10.48,
+        "b": 21.6,
+        "sat": 0.5448,
+        "contrast": 56.26,
+        "rgb": [
+          92.6,
+          102.7,
+          62.2
+        ]
+      },
+      "contrast": 60.49
+    },
+    "comparisons": [
+      {
+        "shot_type": "hook",
+        "beat": "hook_number",
+        "ok": true,
+        "ours": {
+          "ocean": {
+            "n": 484165,
+            "L": 28.12,
+            "a": -2.88,
+            "b": -23.13,
+            "sat": 0.7569,
+            "contrast": 19.94,
+            "rgb": [
+              26.1,
+              70.0,
+              101.9
+            ]
+          },
+          "land": {
+            "n": 994320,
+            "L": 60.68,
+            "a": -4.34,
+            "b": 24.94,
+            "sat": 0.4291,
+            "contrast": 65.93,
+            "rgb": [
+              156.6,
+              149.7,
+              104.6
+            ]
+          },
+          "contrast": 71.43
+        },
+        "ocean_note": "within tolerance",
+        "land_note": "within tolerance"
+      },
+      {
+        "shot_type": "corridor",
+        "beat": "crossroads",
+        "ok": true,
+        "ours": {
+          "ocean": {
+            "n": 474357,
+            "L": 27.58,
+            "a": -2.71,
+            "b": -23.02,
+            "sat": 0.7604,
+            "contrast": 20.02,
+            "rgb": [
+              25.4,
+              68.7,
+              100.4
+            ]
+          },
+          "land": {
+            "n": 964633,
+            "L": 59.67,
+            "a": -4.01,
+            "b": 23.61,
+            "sat": 0.4129,
+            "contrast": 60.63,
+            "rgb": [
+              153.3,
+              146.5,
+              104.1
+            ]
+          },
+          "contrast": 67.84
+        },
+        "ocean_note": "within tolerance",
+        "land_note": "within tolerance"
+      },
+      {
+        "shot_type": "cut",
+        "beat": "cut",
+        "ok": true,
+        "ours": {
+          "ocean": {
+            "n": 454777,
+            "L": 25.81,
+            "a": -2.03,
+            "b": -23.04,
+            "sat": 0.7761,
+            "contrast": 18.91,
+            "rgb": [
+              22.7,
+              64.4,
+              96.1
+            ]
+          },
+          "land": {
+            "n": 917822,
+            "L": 56.35,
+            "a": -0.98,
+            "b": 21.19,
+            "sat": 0.383,
+            "contrast": 53.6,
+            "rgb": [
+              147.5,
+              136.0,
+              99.8
+            ]
+          },
+          "contrast": 64.15
+        },
+        "ocean_note": "within tolerance",
+        "land_note": "within tolerance"
+      },
+      {
+        "shot_type": "detour",
+        "beat": "detour",
+        "ok": true,
+        "ours": {
+          "ocean": {
+            "n": 621994,
+            "L": 23.41,
+            "a": 0.12,
+            "b": -24.48,
+            "sat": 0.8004,
+            "contrast": 17.01,
+            "rgb": [
+              19.4,
+              58.1,
+              92.4
+            ]
+          },
+          "land": {
+            "n": 916558,
+            "L": 47.07,
+            "a": -9.8,
+            "b": 24.33,
+            "sat": 0.5185,
+            "contrast": 59.15,
+            "rgb": [
+              110.8,
+              117.2,
+              71.9
+            ]
+          },
+          "contrast": 61.8
+        },
+        "ocean_note": "within tolerance",
+        "land_note": "within tolerance"
+      },
+      {
+        "shot_type": "close",
+        "beat": "narrow_sea",
+        "ok": true,
+        "ours": {
+          "ocean": {
+            "n": 996050,
+            "L": 27.41,
+            "a": -2.26,
+            "b": -23.67,
+            "sat": 0.7692,
+            "contrast": 20.24,
+            "rgb": [
+              24.7,
+              68.2,
+              101.0
+            ]
+          },
+          "land": {
+            "n": 611093,
+            "L": 37.54,
+            "a": -10.39,
+            "b": 21.6,
+            "sat": 0.5412,
+            "contrast": 48.43,
+            "rgb": [
+              84.4,
+              93.7,
+              54.0
+            ]
+          },
+          "contrast": 49.46
+        },
+        "ocean_note": "within tolerance",
+        "land_note": "within tolerance"
+      }
+    ],
+    "findings": [],
+    "resolution": {
+      "source": "/workspace/research/basemap/bm_land_ne_bathy_24000.jpg",
+      "source_px": [
+        24000,
+        12000
+      ],
+      "merc_size": 19200,
+      "shots": [
+        {
+          "id": "hook_number",
+          "shot_type": "hook",
+          "hd": 55.0,
+          "lat": 20.0,
+          "source_px": [
+            2194.9,
+            3666.7
+          ],
+          "output_px": [
+            1080,
+            1920
+          ],
+          "source_per_output": {
+            "w": 2.032,
+            "h": 1.91,
+            "min": 1.91
+          },
+          "merc_sample_per_output_h": 1.626,
+          "limiting": 1.626
+        },
+        {
+          "id": "crossroads",
+          "shot_type": "corridor",
+          "hd": 55.0,
+          "lat": 20.0,
+          "source_px": [
+            2194.9,
+            3666.7
+          ],
+          "output_px": [
+            1080,
+            1920
+          ],
+          "source_per_output": {
+            "w": 2.032,
+            "h": 1.91,
+            "min": 1.91
+          },
+          "merc_sample_per_output_h": 1.626,
+          "limiting": 1.626
+        },
+        {
+          "id": "not_backup",
+          "shot_type": "corridor",
+          "hd": 55.0,
+          "lat": 20.0,
+          "source_px": [
+            2194.9,
+            3666.7
+          ],
+          "output_px": [
+            1080,
+            1920
+          ],
+          "source_per_output": {
+            "w": 2.032,
+            "h": 1.91,
+            "min": 1.91
+          },
+          "merc_sample_per_output_h": 1.626,
+          "limiting": 1.626
+        },
+        {
+          "id": "highway",
+          "shot_type": "corridor",
+          "hd": 55.0,
+          "lat": 20.0,
+          "source_px": [
+            2194.9,
+            3666.7
+          ],
+          "output_px": [
+            1080,
+            1920
+          ],
+          "source_per_output": {
+            "w": 2.032,
+            "h": 1.91,
+            "min": 1.91
+          },
+          "merc_sample_per_output_h": 1.626,
+          "limiting": 1.626
+        },
+        {
+          "id": "indian_ocean",
+          "shot_type": "corridor",
+          "hd": 52.0,
+          "lat": 14.0,
+          "source_px": [
+            2009.7,
+            3466.7
+          ],
+          "output_px": [
+            1080,
+            1920
+          ],
+          "source_per_output": {
+            "w": 1.861,
+            "h": 1.806,
+            "min": 1.806
+          },
+          "merc_sample_per_output_h": 1.489,
+          "limiting": 1.489
+        },
+        {
+          "id": "yemen",
+          "shot_type": "corridor",
+          "hd": 52.0,
+          "lat": 14.0,
+          "source_px": [
+            2009.7,
+            3466.7
+          ],
+          "output_px": [
+            1080,
+            1920
+          ],
+          "source_per_output": {
+            "w": 1.861,
+            "h": 1.806,
+            "min": 1.806
+          },
+          "merc_sample_per_output_h": 1.489,
+          "limiting": 1.489
+        },
+        {
+          "id": "egypt",
+          "shot_type": "corridor",
+          "hd": 32.0,
+          "lat": 28.5,
+          "source_px": [
+            1365.5,
+            2133.3
+          ],
+          "output_px": [
+            1080,
+            1920
+          ],
+          "source_per_output": {
+            "w": 1.264,
+            "h": 1.111,
+            "min": 1.111
+          },
+          "merc_sample_per_output_h": 1.011,
+          "limiting": 1.011
+        },
+        {
+          "id": "cut",
+          "shot_type": "cut",
+          "hd": 48.0,
+          "lat": 18.0,
+          "source_px": [
+            1892.6,
+            3200.0
+          ],
+          "output_px": [
+            1080,
+            1920
+          ],
+          "source_per_output": {
+            "w": 1.752,
+            "h": 1.667,
+            "min": 1.667
+          },
+          "merc_sample_per_output_h": 1.402,
+          "limiting": 1.402
+        },
+        {
+          "id": "three_systems",
+          "shot_type": "cut",
+          "hd": 48.0,
+          "lat": 18.0,
+          "source_px": [
+            1892.6,
+            3200.0
+          ],
+          "output_px": [
+            1080,
+            1920
+          ],
+          "source_per_output": {
+            "w": 1.752,
+            "h": 1.667,
+            "min": 1.667
+          },
+          "merc_sample_per_output_h": 1.402,
+          "limiting": 1.402
+        },
+        {
+          "id": "traffic_hit",
+          "shot_type": "cut",
+          "hd": 48.0,
+          "lat": 18.0,
+          "source_px": [
+            1892.6,
+            3200.0
+          ],
+          "output_px": [
+            1080,
+            1920
+          ],
+          "source_per_output": {
+            "w": 1.752,
+            "h": 1.667,
+            "min": 1.667
+          },
+          "merc_sample_per_output_h": 1.402,
+          "limiting": 1.402
+        },
+        {
+          "id": "detour",
+          "shot_type": "detour",
+          "hd": 130.0,
+          "lat": 3.0,
+          "source_px": [
+            4881.7,
+            8666.7
+          ],
+          "output_px": [
+            1080,
+            1920
+          ],
+          "source_per_output": {
+            "w": 4.52,
+            "h": 4.514,
+            "min": 4.514
+          },
+          "merc_sample_per_output_h": 3.616,
+          "limiting": 3.616
+        },
+        {
+          "id": "cannot_reroute",
+          "shot_type": "detour",
+          "hd": 130.0,
+          "lat": 3.0,
+          "source_px": [
+            4881.7,
+            8666.7
+          ],
+          "output_px": [
+            1080,
+            1920
+          ],
+          "source_per_output": {
+            "w": 4.52,
+            "h": 4.514,
+            "min": 4.514
+          },
+          "merc_sample_per_output_h": 3.616,
+          "limiting": 3.616
+        },
+        {
+          "id": "satellites",
+          "shot_type": "detour",
+          "hd": 130.0,
+          "lat": 3.0,
+          "source_px": [
+            4881.7,
+            8666.7
+          ],
+          "output_px": [
+            1080,
+            1920
+          ],
+          "source_per_output": {
+            "w": 4.52,
+            "h": 4.514,
+            "min": 4.514
+          },
+          "merc_sample_per_output_h": 3.616,
+          "limiting": 3.616
+        },
+        {
+          "id": "narrow_sea",
+          "shot_type": "close",
+          "hd": 235.0,
+          "lat": 16.0,
+          "source_px": [
+            9167.6,
+            15666.7
+          ],
+          "output_px": [
+            1080,
+            1920
+          ],
+          "source_per_output": {
+            "w": 8.489,
+            "h": 8.16,
+            "min": 8.16
+          },
+          "merc_sample_per_output_h": 6.791,
+          "limiting": 6.791
+        },
+        {
+          "id": "loop",
+          "shot_type": "close",
+          "hd": 235.0,
+          "lat": 16.0,
+          "source_px": [
+            9167.6,
+            15666.7
+          ],
+          "output_px": [
+            1080,
+            1920
+          ],
+          "source_per_output": {
+            "w": 8.489,
+            "h": 8.16,
+            "min": 8.16
+          },
+          "merc_sample_per_output_h": 6.791,
+          "limiting": 6.791
+        }
+      ]
+    }
+  },
+  "na_rows": [
+    {
+      "id": "2",
+      "title": "DIVE_THROUGH — world/region → city-scale glide, no whip, settle before graphics",
+      "reason": "Hook is a 1.7× regional fly-in to the Red Sea, not a street-scale city dive."
+    },
+    {
+      "id": "3",
+      "title": "MUTE_OUTSIDE — surround desaturated/dimmed, subject stays saturated, ocean also muted",
+      "reason": "Same-kind corridor ref (network_ours_t4.0.jpg) keeps full-colour satellite worldwide; it does not desaturate the globe around a corridor."
+    },
+    {
+      "id": "4",
+      "title": "TARGET_RINGS — 2–3 concentric gold rings, date grows beside them",
+      "reason": "No dated landing or target-ring moment; this is a cable corridor."
+    },
+    {
+      "id": "5",
+      "title": "FACTION_TINT — saturated political fill, white outline, terrain still reads, no ocean paint",
+      "reason": "Corridor countries keep natural satellite colour; they are not opposing faction fills."
+    },
+    {
+      "id": "6",
+      "title": "FRONT_STEAMROLL — opposing marker rows on a real border, attacker advances ≥ 2 s",
+      "reason": "No war front or opposing border pins."
+    },
+    {
+      "id": "9",
+      "title": "SEQUENTIAL_LIGHTUP — polygon lights at the frame the route crosses it",
+      "reason": "This is a cable network, not a flow that lights countries as a ship crosses them."
+    },
+    {
+      "id": "12",
+      "title": "CURVED_THREAT — thick gold quadratic arrow, bulge > 0.15, travelling pulse",
+      "reason": "The Africa bypass is an alternate network path, not a gold threat arrow."
+    },
+    {
+      "id": "13",
+      "title": "COUNT_GRID — flat silhouette grid, n ≥ 12, never 3D people",
+      "reason": "No people or unit-count grid."
+    },
+    {
+      "id": "15",
+      "title": "DATE_FLIP — full ordinal title (`August 9th, 1945`) in gold beside the rings; year-only keeps the red pill; no date during the glide",
+      "reason": "February 2024 is spoken in the narration, not a gold date title over rings."
+    },
+    {
+      "id": "16",
+      "title": "MEDALLION_PAIR — angular octagon, thin neutral grey border, greyscale PD bust, gold name pill, dual ~0.25 W",
+      "reason": "No historical figure, so no medallion."
+    },
+    {
+      "id": "17",
+      "title": "KINETIC_SENTENCE — yellow 3–8 word chrome line, mid-frame, above the caption band",
+      "reason": "Uses the caption-band KineticTrail (row J), not a separate yellow mid-frame sentence."
+    },
+    {
+      "id": "19",
+      "title": "CHOKE_CALIPER — opposite-coast ticks + one big number off the line, rotation 0",
+      "reason": "No measured gap figure; a kilometre detour is not in the sources."
+    },
+    {
+      "id": "20",
+      "title": "LIBRARY_PROP — natural-colour travelling ship on the highlighted sea route",
+      "reason": "The traveler is a data pulse on the cable, not a library ship."
+    },
+    {
+      "id": "C",
+      "title": "FlagPin — national / rising-sun pin on the map",
+      "reason": "No national flag pin; the cut uses a place-label callout."
+    },
+    {
+      "id": "D",
+      "title": "RoadSign GOOD CHOICE / BAD CHOICE",
+      "reason": "No good/bad choice sign."
+    },
+    {
+      "id": "E",
+      "title": "Detached floating polygon / shape-drop",
+      "reason": "No detached country polygon."
+    },
+    {
+      "id": "F",
+      "title": "Cross-section / inset comparison card",
+      "reason": "No inset comparison card."
+    },
+    {
+      "id": "G",
+      "title": "Stacked glass stat pills, left margin, ≤ 3",
+      "reason": "Figures live in captions, not stacked stat pills."
+    },
+    {
+      "id": "H",
+      "title": "Diagonal red hatch forbidden zone",
+      "reason": "No forbidden-zone hatch."
+    },
+    {
+      "id": "GGT-1",
+      "title": "Real political polygons (admin-0 / admin-1), not kite hulls",
+      "reason": "Country outline rings would paint political fills over the satellite plate; network_ours_t4.0.jpg shows natural land colour with no country rings."
+    },
+    {
+      "id": "GGT-2b",
+      "title": "Colour grade + drifting clouds layered on the *normal* mercator (Brazil parchment is not a second basemap)",
+      "reason": "Satellite infrastructure plate; Brazil parchment/cloud grade does not fit this corridor."
+    },
+    {
+      "id": "GGT-2c",
+      "title": "Puffy self-shaded cumulus (뭉글뭉글) from OUR billow; match ref by measurement (never ref pixels)",
+      "reason": "No cumulus overlay on this corridor."
+    },
+    {
+      "id": "GGT-3",
+      "title": "Gold historic meridian",
+      "reason": "No historic meridian."
+    },
+    {
+      "id": "GGT-4",
+      "title": "Dashed date-line / one-side political line",
+      "reason": "No date-line shot."
+    },
+    {
+      "id": "GGT-6",
+      "title": "Two-colour split / opposing faction fills",
+      "reason": "No two-colour political split."
+    },
+    {
+      "id": "EXIST-4",
+      "title": "One persistent Flow, year/highlight keys, no redraw",
+      "reason": "This episode is a Network graph, not an EIA Flow."
+    },
+    {
+      "id": "EXIST-5",
+      "title": "Heatmap clipped to land (never paint ocean)",
+      "reason": "No heatmap."
+    },
+    {
+      "id": "EXIST-9",
+      "title": "Network mute + faction backdrop, no cyan edge stubs",
+      "reason": "Network/corridor refs show a full-colour satellite plate without a muted surround or faction wash (network_ours_t4.0.jpg)."
+    },
+    {
+      "id": "REF3-1",
+      "title": "Charcoal name pill overlapping the lower medallion rim, gold Title Case",
+      "reason": "No medallion, so no charcoal name pill."
+    },
+    {
+      "id": "REF2-1",
+      "title": "People shown as a portrait badge, not a floating headshot",
+      "reason": "No people or portrait badge."
+    },
+    {
+      "id": "REF1-1",
+      "title": "Surroundings muted so a subject ribbon/river/country reads through real imagery",
+      "reason": "Surroundings mute is a heatmap/river treatment; network_ours_t4.0.jpg does not mute the world around the corridor."
+    }
+  ],
+  "forbidden_skipped": [
+    "X1",
+    "X2",
+    "X3",
+    "X4",
+    "X5",
+    "X6",
+    "X7",
+    "X8",
+    "X9"
+  ],
+  "mp4": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/red-sea-europe-asia-cables.mp4",
+  "lufs": -14.3,
+  "audio": {
+    "streams": [
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "profile": "LC",
+        "codec_type": "audio",
+        "codec_tag_string": "mp4a",
+        "codec_tag": "0x6134706d",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo",
+        "bits_per_sample": 0,
+        "initial_padding": 0,
+        "id": "0x2",
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "time_base": "1/48000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 2057184,
+        "duration": "42.858000",
+        "bit_rate": "191316",
+        "nb_frames": "2010",
+        "extradata_size": 5,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "SoundHandler",
+          "vendor_id": "[0][0][0][0]"
+        }
+      }
+    ],
+    "duration": 42.866667
+  },
+  "mix": {
+    "bed_vs_voice_db": -21.03,
+    "n_sfx": 18,
+    "I": -14.3,
+    "TP": -1.5,
+    "gain_db": "loudnorm",
+    "pre_ln_I": -18.7,
+    "pre_ln_TP": -0.4
+  },
+  "mp4_duration": 42.767,
+  "review_frames": [
+    "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/review_frames/01_hook.jpg",
+    "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/review_frames/02_yemen.jpg",
+    "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/review_frames/03_egypt.jpg",
+    "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/review_frames/04_cut.jpg",
+    "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/review_frames/05_detour.jpg",
+    "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/review_frames/06_close.jpg"
+  ]
+}

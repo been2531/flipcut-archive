@@ -14,3 +14,7 @@ Caption and marker wording is settled **before** the full encode. Do not render 
 5. Render once (1080×1920 mp4 + contact stills + QC).
 
 `render.py` for a pilot must call this review and write the caption sheet before ffmpeg starts. A failed review aborts the encode.
+
+## Headless builder
+
+Produce the episode with `python -m ggt_template.make_episode <episode_dir> --review` first. Approve the caption sheet, shot list and REFERENCE_APPLIED sheet (applied / applicable must be 100%, and read the not-applicable reasons). Then run the same command without `--review` to encode once.

@@ -1,0 +1,398 @@
+[
+  {
+    "i": 1,
+    "id": "hook_number",
+    "t0": 0.15,
+    "t1": 5.074271,
+    "role": "hook",
+    "shot_type": "hook",
+    "focus": {
+      "lon": 40.0,
+      "lat": 20.0,
+      "hd": 55.0
+    },
+    "caption": "Over 90% of\nEurope–Asia capacity",
+    "narration": "Over ninety percent of Europe–Asia internet capacity runs through one sea.",
+    "modules": [
+      {
+        "engine": "network",
+        "action": "show",
+        "cut_id": "jeddah",
+        "links": [
+          [
+            "mumbai",
+            "aden"
+          ],
+          [
+            "aden",
+            "djibouti"
+          ],
+          [
+            "djibouti",
+            "jeddah"
+          ],
+          [
+            "jeddah",
+            "suez"
+          ],
+          [
+            "suez",
+            "alexandria"
+          ],
+          [
+            "alexandria",
+            "marseille"
+          ],
+          [
+            "marseille",
+            "london"
+          ],
+          [
+            "mumbai",
+            "cape_town"
+          ],
+          [
+            "cape_town",
+            "lisbon"
+          ],
+          [
+            "lisbon",
+            "london"
+          ]
+        ],
+        "sea_only": true,
+        "traveler": "pulse",
+        "orthogonal": true,
+        "faction_fill": false,
+        "mute": false,
+        "cut_label_size": 60,
+        "cut_label_col": [
+          255,
+          255,
+          255
+        ],
+        "cut_label_stroke": 8,
+        "draw_dur": 2.8,
+        "labels": [],
+        "cut_t": 19.245936320754716
+      }
+    ],
+    "techniques": [
+      "EXIST-8",
+      "1",
+      "J",
+      "EXIST-7",
+      "EXIST-2",
+      "A",
+      "GGT-2",
+      "10",
+      "I"
+    ]
+  },
+  {
+    "i": 2,
+    "id": "crossroads",
+    "t0": 5.074271,
+    "t1": 7.472646,
+    "role": "hook",
+    "shot_type": "corridor",
+    "focus": {
+      "lon": 40.0,
+      "lat": 20.0,
+      "hd": 55.0
+    },
+    "caption": "A key cable\ncrossroads",
+    "narration": "The Red Sea is a key cable crossroads.",
+    "modules": [],
+    "techniques": [
+      "J",
+      "EXIST-3"
+    ]
+  },
+  {
+    "i": 3,
+    "id": "not_backup",
+    "t0": 7.472646,
+    "t1": 8.670021,
+    "role": "build",
+    "shot_type": "corridor",
+    "focus": {
+      "lon": 40.0,
+      "lat": 20.0,
+      "hd": 55.0
+    },
+    "caption": "Not a backup",
+    "narration": "Not a backup path.",
+    "modules": [],
+    "techniques": [
+      "J"
+    ]
+  },
+  {
+    "i": 4,
+    "id": "highway",
+    "t0": 8.670021,
+    "t1": 9.492625,
+    "role": "build",
+    "shot_type": "corridor",
+    "focus": {
+      "lon": 40.0,
+      "lat": 20.0,
+      "hd": 55.0
+    },
+    "caption": "The highway",
+    "narration": "The highway.",
+    "modules": [],
+    "techniques": [
+      "J",
+      "10",
+      "A"
+    ]
+  },
+  {
+    "i": 5,
+    "id": "indian_ocean",
+    "t0": 9.492625,
+    "t1": 11.613458000000001,
+    "role": "build",
+    "shot_type": "corridor",
+    "focus": {
+      "lon": 48.0,
+      "lat": 14.0,
+      "hd": 52.0
+    },
+    "caption": "From the\nIndian Ocean",
+    "narration": "The lines come out of the Indian Ocean.",
+    "modules": [],
+    "techniques": [
+      "J",
+      "GGT-2",
+      "EXIST-1",
+      "1"
+    ]
+  },
+  {
+    "i": 6,
+    "id": "yemen",
+    "t0": 11.613458000000001,
+    "t1": 13.070500000000001,
+    "role": "build",
+    "shot_type": "corridor",
+    "focus": {
+      "lon": 48.0,
+      "lat": 14.0,
+      "hd": 52.0
+    },
+    "caption": "Along Yemen’s\ncoast",
+    "narration": "They hug the coast of Yemen.",
+    "modules": [],
+    "techniques": [
+      "J"
+    ]
+  },
+  {
+    "i": 7,
+    "id": "egypt",
+    "t0": 13.070500000000001,
+    "t1": 15.488625,
+    "role": "build",
+    "shot_type": "corridor",
+    "focus": {
+      "lon": 32.5,
+      "lat": 28.5,
+      "hd": 32.0
+    },
+    "caption": "Across Egypt",
+    "narration": "Then they cross Egypt to the Mediterranean.",
+    "modules": [],
+    "techniques": [
+      "J"
+    ]
+  },
+  {
+    "i": 8,
+    "id": "cut",
+    "t0": 15.488625,
+    "t1": 19.751375,
+    "role": "twist",
+    "shot_type": "cut",
+    "focus": {
+      "lon": 38.6,
+      "lat": 18.0,
+      "hd": 48.0
+    },
+    "caption": "Cables cut\nFebruary 2024",
+    "narration": "In February twenty twenty-four, multiple Red Sea cables were cut.",
+    "modules": [
+      {
+        "engine": "stamp",
+        "action": "stamp",
+        "at": "jeddah",
+        "d": 180
+      },
+      {
+        "engine": "explosion",
+        "action": "explosion",
+        "at": "jeddah",
+        "r": 160
+      }
+    ],
+    "techniques": [
+      "J",
+      "8",
+      "10",
+      "14",
+      "B",
+      "7",
+      "GGT-5",
+      "REF1-2",
+      "EXIST-6"
+    ]
+  },
+  {
+    "i": 9,
+    "id": "three_systems",
+    "t0": 19.751375,
+    "t1": 24.138938,
+    "role": "twist",
+    "shot_type": "cut",
+    "focus": {
+      "lon": 38.6,
+      "lat": 18.0,
+      "hd": 48.0
+    },
+    "caption": "Three systems\nfailed",
+    "narration": "Three systems failed: AAE-1, EIG, and SEACOM.",
+    "modules": [],
+    "techniques": [
+      "J",
+      "10"
+    ]
+  },
+  {
+    "i": 10,
+    "id": "traffic_hit",
+    "t0": 24.138938,
+    "t1": 28.197021,
+    "role": "twist",
+    "shot_type": "cut",
+    "focus": {
+      "lon": 38.6,
+      "lat": 18.0,
+      "hd": 48.0
+    },
+    "caption": "25% of\nAsia–Europe traffic",
+    "narration": "About twenty-five percent of Asia–Europe traffic was affected.",
+    "modules": [],
+    "techniques": [
+      "J"
+    ]
+  },
+  {
+    "i": 11,
+    "id": "detour",
+    "t0": 28.197021,
+    "t1": 31.115625,
+    "role": "twist",
+    "shot_type": "detour",
+    "focus": {
+      "lon": 26.0,
+      "lat": 3.0,
+      "hd": 130.0
+    },
+    "caption": "Longer detours",
+    "narration": "Operators rushed traffic onto longer detours.",
+    "modules": [],
+    "techniques": [
+      "J",
+      "11",
+      "GGT-2",
+      "1",
+      "EXIST-1"
+    ]
+  },
+  {
+    "i": 12,
+    "id": "cannot_reroute",
+    "t0": 31.115625,
+    "t1": 34.956104,
+    "role": "twist",
+    "shot_type": "detour",
+    "focus": {
+      "lon": 26.0,
+      "lat": 3.0,
+      "hd": 130.0
+    },
+    "caption": "Cannot fully\nreroute",
+    "narration": "You cannot quickly reroute all of that traffic onto other paths.",
+    "modules": [],
+    "techniques": [
+      "J",
+      "11"
+    ]
+  },
+  {
+    "i": 13,
+    "id": "satellites",
+    "t0": 34.956104,
+    "t1": 36.37056200000001,
+    "role": "twist",
+    "shot_type": "detour",
+    "focus": {
+      "lon": 26.0,
+      "lat": 3.0,
+      "hd": 130.0
+    },
+    "caption": "Satellites\nlook modern",
+    "narration": "Satellites look modern.",
+    "modules": [],
+    "techniques": [
+      "J",
+      "EXIST-3"
+    ]
+  },
+  {
+    "i": 14,
+    "id": "narrow_sea",
+    "t0": 36.37056200000001,
+    "t1": 41.568937000000005,
+    "role": "close",
+    "shot_type": "close",
+    "focus": {
+      "lon": 40.0,
+      "lat": 16.0,
+      "hd": 235.0
+    },
+    "caption": "Hair-thin\nglass fibers",
+    "narration": "The internet still depends on hair-thin glass fibers on one narrow sea floor.",
+    "modules": [],
+    "techniques": [
+      "J",
+      "18",
+      "1",
+      "EXIST-2"
+    ]
+  },
+  {
+    "i": 15,
+    "id": "loop",
+    "t0": 41.568937000000005,
+    "t1": 42.875750000000004,
+    "role": "close",
+    "shot_type": "close",
+    "focus": {
+      "lon": 40.0,
+      "lat": 16.0,
+      "hd": 235.0
+    },
+    "caption": "Still this sea",
+    "narration": "Still this sea.",
+    "modules": [],
+    "techniques": [
+      "J",
+      "18",
+      "EXIST-3",
+      "I"
+    ]
+  }
+]

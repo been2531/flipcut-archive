@@ -42,6 +42,81 @@ def _words(s):
     return [w for w in str(s).split() if any(c.isalnum() for c in w)]
 
 
+
+def camera_jitter_metric(samples, hz=30.0, glide_pan_h=0.06, keys=None, holds=None):
+    """Signed-velocity reversals on dwell frames (pan below glide_pan_h H/s).
+
+    Major hops are ignored so a new shot may change direction. Oscillation
+    inside a dwell (the old _orbit sin/cos keys) is counted and should be 0
+    for a locked hold or one monotonic push. Planned-glide intervals (including
+    their ease tails) are not dwells.
+    """
+    import math
+    dt = 1.0 / max(hz, 1e-6)
+    holds = set(holds or [])
+    if len(samples) < 3:
+        return dict(dwell_reversals=0, dwell_rev_lon=0, dwell_rev_lat=0,
+                    dwell_rev_hd=0, n_dwell=0)
+
+    def rec_t(i, rec):
+        return rec[0] if len(rec) >= 5 else i / hz
+
+    def rec_llh(rec):
+        return (rec[1], rec[2], rec[3]) if len(rec) >= 5 else (rec[0], rec[1], rec[2])
+
+    def in_glide(t):
+        if not keys:
+            return False
+        for a, b in zip(keys, keys[1:]):
+            if a[0] - 1e-9 <= t <= b[0] + 1e-9:
+                return round(a[0], 4) not in holds
+        return False
+
+    def unwrap(pa, pb):
+        dlo = pb[0] - pa[0]
+        if dlo > 180:
+            dlo -= 360
+        if dlo < -180:
+            dlo += 360
+        return dlo, pb[1] - pa[1], math.log(max(pb[2], 1e-6)) - math.log(max(pa[2], 1e-6))
+
+    dwell_lon, dwell_lat, dwell_hd = [], [], []
+    for i, (a, b) in enumerate(zip(samples, samples[1:])):
+        t_mid = 0.5 * (rec_t(i, a) + rec_t(i + 1, b))
+        pa, pb = rec_llh(a), rec_llh(b)
+        dlo, dla, dhd = unwrap(pa, pb)
+        pan_h = math.hypot(dla, dlo * math.cos(math.radians((pa[1] + pb[1]) / 2))) / max((pa[2] + pb[2]) / 2, 1e-3) / dt
+        if in_glide(t_mid) or pan_h >= glide_pan_h:
+            dwell_lon.append(None)
+            dwell_lat.append(None)
+            dwell_hd.append(None)
+            continue
+        dwell_lon.append(dlo)
+        dwell_lat.append(dla)
+        dwell_hd.append(dhd)
+
+    def reversals(series, thresh):
+        nrev = 0
+        prev = 0
+        for v in series:
+            if v is None:
+                prev = 0
+                continue
+            if abs(v) < thresh:
+                continue
+            s = 1 if v > 0 else -1
+            if prev and s != prev:
+                nrev += 1
+            prev = s
+        return nrev
+
+    rl = reversals(dwell_lon, 0.002)
+    ra = reversals(dwell_lat, 0.001)
+    rh = reversals(dwell_hd, 0.0003)
+    return dict(dwell_reversals=rl + ra, dwell_rev_lon=rl, dwell_rev_lat=ra,
+                dwell_rev_hd=rh, n_dwell=sum(v is not None for v in dwell_lon))
+
+
 def check_camera(keys, holds, elements=None, total=10.0, events=None, hz=30.0):
     findings = []
     holds = set(holds or [])
@@ -154,8 +229,14 @@ def check_camera(keys, holds, elements=None, total=10.0, events=None, hz=30.0):
                 f"BANK_CAP |rot| {s[4]:.2f}° > {GLIDE_ROLL_MAX_DEG}+1.5 at t={s[0]:.2f}s")
             break
 
+    jitter = camera_jitter_metric(samples, hz=hz, keys=keys, holds=holds)
+    if jitter['dwell_reversals'] > 1:
+        findings.append(
+            f"CAM_JITTER dwell reversals {jitter['dwell_reversals']} "
+            f"(lon={jitter['dwell_rev_lon']} lat={jitter['dwell_rev_lat']}) — "
+            f"a shot must not oscillate or reverse direction")
     return dict(findings=findings, max_pan=max_pan, max_zoom=max_zoom, max_acc=max_acc,
-                samples=len(samples))
+                samples=len(samples), jitter=jitter)
 
 
 def _box_ok(box, findings, text, t):
@@ -327,8 +408,11 @@ def check_network(elements):
         nd = float(e.get('node_d') or 0)
         if nd < 80:
             findings.append(f"NODE_WEIGHT node_d {nd:.0f}px < 80")
-        if e.get('mute', True) is False:
-            findings.append("NETWORK_MUTE network has mute disabled")
+        # Mute is authored, not mandatory: full-colour satellite corridor
+        # refs (network_ours) keep the world unmuted. When mute is on,
+        # subject rings must exist so mute_outside has something to keep lit.
+        if e.get('mute', True) and not e.get('rings'):
+            findings.append("NETWORK_MUTE mute=True but no subject rings")
         if e.get('orthogonal', True) is False:
             findings.append("ORTHOGONAL_NET network has orthogonal grouping disabled")
         cut = e.get('cut') or {}

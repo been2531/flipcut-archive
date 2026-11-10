@@ -44,14 +44,16 @@ def compile_story(doc):
     total = float(doc.get('total') or beats[-1]['t1'])
     targets = []
     prev_hd = None
+    close_applied = False
     for b in beats:
         f = dict(b['focus'])
         hd = float(f['hd'])
-        if b.get('role') == 'close' and prev_hd:
-            # CLOSE_PULLOUT: close frame must be >= 1.8× previous hd
+        if b.get('role') == 'close' and prev_hd and not close_applied:
+            # CLOSE_PULLOUT: apply once to the first close shot, not stacked on holds
             hd = max(hd, prev_hd * 1.8)
             f['hd'] = hd
             b['focus']['hd'] = hd
+            close_applied = True
         targets.append({
             't': float(b['t0']), 'lon': float(f['lon']), 'lat': float(f['lat']),
             'hd': hd, 'dive_through': bool(b.get('dive_through') or f.get('dive_through')),
@@ -65,7 +67,14 @@ def compile_story(doc):
         frozen = round(a[0],4) in holds
         if not frozen:
             glide_ok.append(dur >= GLIDE_MIN - 1e-6)
-    elements = instantiate_modules(beats, total, doc.get('data') or {})
+    elements = instantiate_modules(beats, total, doc.get('data') or {}, doc=doc)
+    _apply_basemap(doc, total, elements)
+    captions = _apply_captions(beats, elements)
+    cut_t = None
+    for e in elements:
+        if e.get('cut') and e['cut'].get('t') is not None:
+            cut_t = float(e['cut']['t'])
+            break
     plan = {
         'id': doc.get('id'),
         'playlist': doc.get('playlist'),
@@ -75,7 +84,15 @@ def compile_story(doc):
         'holds': sorted(holds),
         'beats': beats,
         'elements': elements,
+        'captions': captions,
+        'cut_t': cut_t,
         'data': doc.get('data') or {},
+        'basemap': doc.get('basemap'),
+        'basemap_src': doc.get('basemap_src'),
+        'basemap_merc_size': doc.get('basemap_merc_size'),
+        'basemap_ref': ((doc.get('reference') or {}).get('basemap_ref')
+                        or doc.get('basemap_ref')),
+        'color_grade': doc.get('color_grade'),
         'errors': errs,
         'glide_ok': all(glide_ok) if glide_ok else True,
         'report': {
@@ -90,7 +107,7 @@ def compile_story(doc):
     return plan
 
 
-def instantiate_modules(beats, total, data=None):
+def instantiate_modules(beats, total, data=None, doc=None):
     """Turn beat['modules'] into renderable factory elements.
 
     Consecutive Flow `show` actions with the same route set become ONE FlowRoutes
@@ -135,8 +152,13 @@ def instantiate_modules(beats, total, data=None):
                     flow['year_at'].append((float(b['t0']), yr))
             elif eng == 'heatmap' and heat is None:
                 heat = dict(a=float(b['t0']), b=float(b.get('t1', total)), spec=m)
-            elif eng == 'network' and net is None:
-                net = dict(a=float(b['t0']), b=float(b.get('t1', total)), spec=m)
+            elif eng == 'network':
+                spec = {k: v for k, v in m.items() if k not in ('engine', 'action')}
+                if net is None:
+                    net = dict(a=0.0, b=float(total), spec=spec)
+                else:
+                    net['spec'].update(spec)
+                    net['b'] = float(total)
             elif eng == 'boundary':
                 kw = {k: v for k, v in m.items() if k not in ('engine', 'action')}
                 dest = under if act in ('mute', 'mute_outside', 'tint', 'faction', 'show') else over
@@ -172,10 +194,16 @@ def instantiate_modules(beats, total, data=None):
     if net:
         from .network import from_landing_data
         spec = net['spec']
+        kw = {k: spec[k] for k in (
+            'links', 'sea_only', 'vias', 'water_vias', 'mute_countries',
+            'traveler', 'orthogonal', 'faction_fill', 'mute',
+            'cut_label_size', 'cut_label_col', 'cut_label_stroke', 'draw_dur',
+            'labels',
+        ) if k in spec}
         from_landing_data(net['a'], net['b'],
                           cut_id=spec.get('cut_id', 'alexandria'),
                           cut_t=spec.get('cut_t', (net['a'] + net['b']) / 2),
-                          host=elements)
+                          host=elements, **kw)
     return under + elements + over
 
 
@@ -243,9 +271,15 @@ def call_module(engine, action='show', t0=0.0, t1=10.0, focus=None, host=None, *
 
     if engine == 'network':
         from .network import from_landing_data
+        nkw = {k: kw[k] for k in (
+            'links', 'sea_only', 'vias', 'water_vias', 'mute_countries',
+            'traveler', 'orthogonal', 'faction_fill', 'mute',
+            'cut_label_size', 'cut_label_col', 'cut_label_stroke', 'draw_dur',
+            'labels',
+        ) if k in kw}
         return from_landing_data(t0, t1,
                                  cut_id=kw.get('cut_id', 'alexandria'),
-                                 cut_t=kw.get('cut_t', (t0 + t1) / 2), host=host)
+                                 cut_t=kw.get('cut_t', (t0 + t1) / 2), host=host, **nkw)
 
     if engine == 'flow':
         from .flow import from_eia_data
@@ -277,10 +311,14 @@ def call_module(engine, action='show', t0=0.0, t1=10.0, focus=None, host=None, *
                                       n=kw.get('n') or 3, outer_px=kw.get('outer_px') or 360,
                                       host=host)
         if action == 'stamp':
+            lon, lat = _resolve_at(kw, focus, lon, lat)
             return extras.Stamp(t0, t1, lon=lon, lat=lat, d=kw.get('d') or 180, host=host)
         if action in ('kinetic', 'sentence'):
             return extras.KineticTrail(kw.get('text') or kw.get('line') or '',
-                                       t0, t1, fs=kw.get('fs') or 40, host=host)
+                                       t0, t1, fs=kw.get('fs') or 40,
+                                       col=kw.get('col'),
+                                       anchor=tuple(kw['anchor']) if kw.get('anchor') else None,
+                                       host=host)
         if action in ('medallion', 'medal'):
             return extras.Medallion(kw.get('name') or kw.get('person') or '',
                                     faction=kw.get('faction') or 'japan',
@@ -303,6 +341,7 @@ def call_module(engine, action='show', t0=0.0, t1=10.0, focus=None, host=None, *
             return Timeline([{'t': t0, 'year': kw.get('date') or kw.get('year'),
                               'lon': lon, 'lat': lat}], a=t0, b=t1, host=host)
         if action in ('explosion', 'glow', 'boom'):
+            lon, lat = _resolve_at(kw, focus, lon, lat)
             return extras.ExplosionGlow(float(lon or 0), float(lat or 0), t0, t1,
                                         r=kw.get('r') or 180, host=host)
         if action in ('road_sign', 'roadsign', 'sign'):
@@ -331,6 +370,46 @@ def call_module(engine, action='show', t0=0.0, t1=10.0, focus=None, host=None, *
             return extras.StatPills(kw.get('items') or [], t0, t1,
                                     x=kw.get('x') or 90, y0=kw.get('y0') or 240, host=host)
     raise ValueError(f'unknown engine/action {engine}/{action}')
+
+
+
+def _resolve_at(kw, focus, lon, lat):
+    """Resolve module at=/city= to landing-city coordinates."""
+    ident = kw.get('at') or kw.get('city')
+    if ident:
+        cities = load_json('landing_cities.json')['cities']
+        if ident not in cities:
+            raise KeyError(f'unknown landing city {ident!r}')
+        c = cities[ident]
+        return float(c['lon']), float(c['lat'])
+    return lon, lat
+
+
+def _apply_basemap(doc, total, elements):
+    style = (doc or {}).get('basemap')
+    if style:
+        from .extras import BasemapStyle
+        BasemapStyle(style, a=0.0, b=total, host=elements)
+    grade = (doc or {}).get('color_grade')
+    if grade:
+        from .extras import ColorGrade
+        ColorGrade(grade, a=0.0, b=float(total), host=elements)
+
+
+def _apply_captions(beats, elements):
+    """Ref4 caption band: white KineticTrail at y=1288, fs=80, timed to the beat."""
+    from .extras import KineticTrail
+    from .core import W, WHITE
+    caps = []
+    for b in beats:
+        text = b.get('caption') if b.get('caption') is not None else b.get('line')
+        if not text:
+            continue
+        text = str(text).replace('\\n', '\n')
+        a, bb = float(b['t0']), float(b['t1'])
+        KineticTrail(text, a, bb, anchor=(W / 2, 1288), fs=80, col=WHITE, host=elements)
+        caps.append((a, bb, text, str(b.get('narration') or '')))
+    return caps
 
 
 def beat_at(plan, t):

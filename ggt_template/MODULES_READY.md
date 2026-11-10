@@ -61,3 +61,48 @@ Caption and marker wording is settled before the full encode. The factory step i
 3. Only then render the mp4 once.
 
 A percentage must name the locked measure (this pilot: *Over 90% of / Europe–Asia capacity*, from TeleGeography’s Europe–Asia **capacity** claim — not “90% of data”). Unverified figures (for example a kilometre detour that is not in the sources) are rejected. Pilot `render.py` aborts the encode if the review fails.
+
+## Headless episode CLI (Routinizer)
+
+Episodes are data only. The folder contains `script.md`, `story.json` and `sources.json`. There is no per-episode camera/element Python. `story.json` lists shots (focus, caption, narration, modules) and, **per shot**, the HARVEST_TRACE techniques that fit that shot. Rows that do not fit are listed under `reference.not_applicable` with a one-line content reason.
+
+The only AI step is writing those three files (batched). After that, Routinizer (or any host) runs the builder with no model:
+
+```
+cd /path/to/wt-ggt-factory-ready
+python3 /home/box/routinizer/rz_loadgate.py run --timeout 7200 -- \
+  python -m ggt_template.make_episode ggt_template/pilots/<slug>
+```
+
+Equivalent wrapper: `python3 scripts/make_episode.py ggt_template/pilots/<slug>`.
+
+`--review` stops after the approval pack (no mp4 encode):
+
+```
+python3 /home/box/routinizer/rz_loadgate.py run --timeout 7200 -- \
+  python -m ggt_template.make_episode ggt_template/pilots/<slug> --review
+```
+
+### Pipeline (in order)
+
+| Step | Module | Output |
+|---|---|---|
+| Load-gate | `rz_loadgate` (yields to interactive bots; skip if `RZ_GATED=1`) | — |
+| Narrate | `modules.narrate` — Supertonic 3 **M1 at 0.90x**, word timings | `out/tts/voice.wav`, `out/tts/timings.json` |
+| Bind timings | `make_episode.bind_timings` — one story beat per narration line; cut on `cut.on_word` | retimed `story` beats |
+| Compile | `modules.story.compile_story` — `plan_glides` + approved modules (`Network` subset/`sea_only`, `BasemapStyle`, captions, stamp, explosion, …) | in-memory plan |
+| Caption review | `modules.caption_review` — complete phrases, locked claims, shot match; auto-attaches narration, otherwise aborts | `out/caption_sheet.jpg`, `out/caption_review.json` |
+| REFERENCE_APPLIED | `modules.reference_applied` — 100% of **declared** HARVEST_TRACE rows must measure in the plan and stills; every other harvestable row is `not_applicable` with a reason | `out/reference_applied.json`, `out/reference_applied_sheet.jpg` |
+| Shot list | `make_episode` | `out/shot_list.md`, `out/shot_list.json` |
+| *(full run only)* Mix | `modules.narrate.mix_voice` / `loudness_to` — BGM about −19 dB under voice, SFX, −14 LUFS | `out/tts/mixed.wav` |
+| *(full run only)* QC | `modules.qc.check_clip` | blocking findings abort |
+| *(full run only)* Render + mux | ffmpeg + `modules.narrate.mux` | `out/<slug>.mp4` |
+| Result | `make_episode` | `out/result.json` |
+
+The builder is deterministic and idempotent (TTS sentences are reused when the line text is unchanged). Failures exit non-zero and send a short Korean ❌ via `/home/box/routinizer/notify_telegram.py` (no file paths or technical detail). Do not encode an mp4 to iterate captions or technique choices — use `--review`.
+
+Network subset (links + `sea_only` searoute vias, mute countries, cut callout size/contrast, pulse traveler) lives in `modules.network.from_landing_data`, not in the episode folder. `compile_story` passes those kwargs through.
+
+### story.json technique declaration
+
+Each beat lists `techniques` (HARVEST_TRACE row ids that fit that shot). `reference.not_applicable` maps every unused harvestable row to a one-line reason tied to the content (for example, `16`: “No historical figure, so no medallion.”). The gate fails if a harvestable row is left undeclared, if a declared row does not measure within the module’s proof tolerance, or if the applied count is not 100% of the declared set.
