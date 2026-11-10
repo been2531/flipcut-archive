@@ -1,0 +1,138 @@
+"""Perspective camera looking at the mercator map plane (tilted 2.5D map).
+
+Used for the 6yqQ t12 Pacific-to-Antarctica shot: a receding map with a
+straight northern sheet edge and a blue grid beyond it — not a sphere.
+Legal imagery is the same NASA BM + Natural Earth bathymetry mercator.
+"""
+from __future__ import annotations
+
+import math
+import numpy as np
+from PIL import Image, ImageDraw
+
+from .core import W, H, MERC_W, wx, wy, lat_of
+
+
+def _basis(cam):
+    lon0, lat0 = float(cam.lon), float(cam.lat)
+    Xc, Yc = wx(lon0), wy(lat0)
+    tilt = math.radians(float(getattr(cam, 'tilt', 0) or 0))
+    azi = math.radians(float(getattr(cam, 'azi', 0) or 0))
+    alt = getattr(cam, 'alt', None)
+    if alt is None:
+        fov = math.radians(max(8.0, float(getattr(cam, 'fov', 50) or 50)))
+        # Nadir-equivalent altitude so the centre row spans ~hd degrees of lat.
+        alt = float(cam.k) * H / (2.0 * math.tan(fov / 2.0))
+    alt = float(alt)
+    ex = Xc + alt * math.sin(tilt) * math.sin(azi)
+    ey = Yc - alt * math.sin(tilt) * math.cos(azi)
+    ez = alt * math.cos(tilt)
+    eye = np.array([ex, ey, ez], dtype=np.float64)
+    look = np.array([Xc, Yc, 0.0], dtype=np.float64)
+    fwd = look - eye
+    n = np.linalg.norm(fwd)
+    fwd = fwd / max(n, 1e-9)
+    world_up = np.array([0.0, 0.0, 1.0])
+    right = np.cross(fwd, world_up)
+    rn = np.linalg.norm(right)
+    if rn < 1e-8:
+        right = np.array([1.0, 0.0, 0.0])
+    else:
+        right = right / rn
+    up = np.cross(right, fwd)
+    up = up / max(np.linalg.norm(up), 1e-9)
+    return eye, fwd, right, up, float(alt)
+
+
+def _fov_terms(cam):
+    fov = math.radians(max(8.0, float(getattr(cam, 'fov', 50) or 50)))
+    th = math.tan(fov / 2.0)
+    tw = th * (W / float(H))
+    cx = W / 2.0 if getattr(cam, 'cx', None) is None else float(cam.cx)
+    cy = H / 2.0 if getattr(cam, 'cy', None) is None else float(cam.cy)
+    return th, tw, cx, cy
+
+
+def invert_grid(h, w, cam):
+    """lon, lat, valid, mx, my for a (h,w) screen grid."""
+    eye, fwd, right, up, _alt = _basis(cam)
+    th, tw, cx, cy = _fov_terms(cam)
+    sx = (np.arange(w) + 0.5) * (W / w)
+    sy = (np.arange(h) + 0.5) * (H / h)
+    XX, YY = np.meshgrid(sx, sy)
+    cam_x = (XX - cx) / (W / 2.0) * tw
+    cam_y = (YY - cy) / (H / 2.0) * th
+    dirs = (fwd[None, None, :]
+            + right[None, None, :] * cam_x[:, :, None]
+            + up[None, None, :] * cam_y[:, :, None])
+    dz = dirs[:, :, 2]
+    valid = dz < -1e-8
+    t = np.where(valid, -eye[2] / dz, np.nan)
+    valid = valid & (t > 0)
+    mx = eye[0] + t * dirs[:, :, 0]
+    my = eye[1] + t * dirs[:, :, 1]
+    lon = np.where(valid, (mx / float(MERC_W) * 360.0 - 180.0 + 180.0) % 360.0 - 180.0, 0.0)
+    # lat_of on a clipped mercator y
+    yclip = np.clip(my, 1e-6, float(MERC_W) - 1e-6)
+    # vectorized mercator inverse
+    lat = np.degrees(np.arctan(np.sinh(np.pi * (1.0 - 2.0 * yclip / float(MERC_W)))))
+    lat = np.where(valid, lat, 0.0)
+    return lon, lat, valid, mx, my
+
+
+def forward(lon, lat, cam):
+    """Project a lon/lat through the tilted camera to screen (x, y)."""
+    eye, fwd, right, up, _alt = _basis(cam)
+    th, tw, cx, cy = _fov_terms(cam)
+    P = np.array([wx(float(lon)), wy(float(lat)), 0.0], dtype=np.float64)
+    v = P - eye
+    z = float(np.dot(v, fwd))
+    if z <= 1e-8:
+        return -1e6, -1e6
+    x_cam = float(np.dot(v, right)) / z
+    y_cam = float(np.dot(v, up)) / z
+    x = cx + (x_cam / tw) * (W / 2.0)
+    y = cy + (y_cam / th) * (H / 2.0)
+    return x, y
+
+
+def _blue_grid(h, w, step=70, col=(28, 92, 210)):
+    im = Image.new('RGB', (w, h), (14, 58, 168))
+    d = ImageDraw.Draw(im)
+    # scale grid to frame
+    sx = w / float(W)
+    sy = h / float(H)
+    st = max(12, int(round(step * min(sx, sy))))
+    c = tuple(col)
+    for x in range(0, w + 1, st):
+        d.line([(x, 0), (x, h)], fill=c, width=max(1, int(2 * sx)))
+    for y in range(0, h + 1, st):
+        d.line([(0, y), (w, y)], fill=c, width=max(1, int(2 * sy)))
+    return np.asarray(im)
+
+
+def render_plate(merc, cam, out_hw=None):
+    """RGB plate of the mercator sampled through the tilted camera.
+
+    Rays that miss the plane, leave the mercator, or pass a northern sheet
+    clip become the blue studio grid seen above the t12 map edge.
+    """
+    hs, ws = out_hw or (H, W)
+    lon, lat, valid, mx, my = invert_grid(hs, ws, cam)
+    mw, mh = merc.size
+    arr = np.asarray(merc)
+    # sample mercator (periodic in x)
+    xi = np.floor(np.mod(mx, float(mw))).astype(np.int32)
+    yi = np.round(my).astype(np.int32)
+    in_map = valid & (yi >= 0) & (yi < mh)
+    # optional northern clip (straight sheet edge). Default: no clip other than
+    # the plane / mercator bounds; callers can set cam.north_clip_lat.
+    nclip = getattr(cam, 'north_clip_lat', None)
+    if nclip is not None:
+        in_map = in_map & (lat <= float(nclip))
+    xi = np.clip(xi, 0, mw - 1)
+    yi_c = np.clip(yi, 0, mh - 1)
+    rgb = arr[yi_c, xi]
+    grid = _blue_grid(hs, ws)
+    out = np.where(in_map[:, :, None], rgb, grid)
+    return Image.fromarray(out.astype(np.uint8), 'RGB')

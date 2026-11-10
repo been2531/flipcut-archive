@@ -75,7 +75,8 @@ def _link_ll(nodes_by_id, lk):
 
 def Corridor(a_id, b_id, a, b, host=None, distance_at=5.6, show_names=True,
              a_ll=None, b_ll=None, end_pin='teardrop', distance_units='km',
-             line_w=11, distance_text=None):
+             line_w=11, distance_text=None, end_pin_d=None, distance_fs=None,
+             start_pin_h=None):
     """Straight corridor + red map pins + land-crossing X marks (GGT 6yqQ2N7Yy1Q).
 
     Pass a_ll/b_ll=(lon,lat) to use a measured ref endpoint instead of a
@@ -109,6 +110,12 @@ def Corridor(a_id, b_id, a, b, host=None, distance_at=5.6, show_names=True,
     e['distance_units'] = distance_units
     e['line_w'] = int(line_w)
     e['distance_text'] = distance_text
+    if end_pin_d is not None:
+        e['end_pin_d'] = int(end_pin_d)
+    if distance_fs is not None:
+        e['distance_fs'] = int(distance_fs)
+    if start_pin_h is not None:
+        e['start_pin_h'] = int(start_pin_h)
     if 'distance_text' in Corridor.__code__.co_varnames:
         pass
     return _emit(e, host)
@@ -150,7 +157,7 @@ def _target_pin(d=220):
     return im
 
 
-def _x_mark(size=56, col=(220, 28, 28, 255), w=10):
+def _x_mark(size=78, col=(230, 18, 18, 255), w=18):
     im = Image.new('RGBA', (size, size), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     p = 6
@@ -223,9 +230,9 @@ def _draw_straight_corridor(fr, view, e, t, al):
     for lon, lat in _land_crossings(a_ll, b_ll):
         x, y = view(lon, lat)
         paste(fr, _x_mark(), x, y, al, 1.0)
-    start_pin = _teardrop_pin(88)
+    start_pin = _teardrop_pin(int(e.get('start_pin_h') or 88))
     end_kind = e.get('end_pin') or 'teardrop'
-    end_pin = _target_pin(230) if end_kind == 'target' else start_pin
+    end_pin = _target_pin(int(e.get('end_pin_d') or 280)) if end_kind == 'target' else start_pin
     for i, n in enumerate(nodes):
         pin = end_pin if (i == 1 and end_kind == 'target') else start_pin
         x, y = view(n['lon'], n['lat'])
@@ -249,7 +256,7 @@ def _draw_straight_corridor(fr, view, e, t, al):
             txt = f"{miles:,.0f} mi"
         else:
             txt = f"{km:,.0f} km"
-        spr = text_sprite(txt, size=42, col=WHITE, stroke=6)
+        spr = text_sprite(txt, size=int(e.get("distance_fs") or 28), col=WHITE, stroke=4)
         mx, my = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
         dx, dy = p1[0] - p0[0], p1[1] - p0[1]
         L = math.hypot(dx, dy) or 1

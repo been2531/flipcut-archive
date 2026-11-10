@@ -175,3 +175,33 @@ The refs are Esri or Google-Earth-like world/region plates. Our legal stack cann
 - **Timeline:** t5.5 is a fair copy of the 1979 USSR year-counter (bright red union, flared "1979", "and") without the forbidden emblem. t8 camera is right, but the close-up still lacks the ref's darker Afghan fill, yellow city path, bold "Washington", and crisp blast cores.
 - **Boundary:** Recognisable Manchuria+Korea crimson, Japan green, white "August 9, 1945", labels, Hirohito medallion, white outline. Remaining misses: surroundings are not as chartreuse as the Esri-graded ref; rising-sun pins cluster on Korea instead of the numbered northern border; fill is flatter (less terrain) than the ref.
 - **Story:** `compile_story` now holds Nagasaki through t=4.0 then lands on the Manchuria lock at t=6.8, emitting timeline + rings + faction tints + medallion + kinetic. t=4.0 is a regional rings+date, not the street-level f_0055 plate. t=6.8 is the same Manchuria beat as Boundary, with some gold-date / label overlap still to tidy.
+
+## box/ggt-factory-modules-b review fixes (2026-11-10, not approved)
+
+Review of the first sheets. Concrete misses addressed; none of the four modules are approved yet.
+
+### Floor rule (satellite-style refs)
+
+Legal stack (BM+NE bathy + grade, no chrome — or S2+OSM at street scale) rendered at the locked camera is the floor SSIM. Ours must be ≥ floor − 0.02. MAE vs the Esri/Google-like ref is not the pass bar. Coast registration and chrome IoU ≥ 0.8 still apply; by-eye is required.
+
+Floors from `QA/b_work/metrics.json`:
+
+| still | ours SSIM | floor SSIM | delta | floor gate |
+|---|---:|---:|---:|---|
+| network 4.0 | 0.520 | 0.525 | −0.004 | PASS |
+| network 6.8 | 0.513 | 0.518 | −0.005 | PASS |
+| timeline 4.0 | 0.474 | 0.478 | −0.005 | PASS |
+| timeline 6.8 | 0.399 | 0.394 | +0.005 | PASS |
+| boundary 4.0 | 0.560 | 0.631 | −0.071 | FAIL |
+| story 4.0 | 0.104 | 0.107 | −0.004 | PASS |
+| story 6.8 | 0.580 | 0.631 | −0.051 | FAIL |
+
+### What changed
+
+- Network t5: camera (−32, 12, 260) so Greenland is closer to 30% of width; endpoints are Acapulco (−99.88, 16.86) → Istanbul (28.97, 41.01). Mercator cannot put both pin tips and Greenland on the ref pixels at once (kx/ky ≈ 2); pins stay on true geography.
+- Network t12: new `tilt_map.py` perspective camera on the mercator plane (not a sphere), blue grid beyond the sheet, Kamchatka → Antarctic coast. Look-at (170, −25, 200), tilt 50°, fov 40°.
+- Boundary: 1945 Manchukuo from NE 10m admin-1 (PD), union with Korea and Japan, all crimson; rising-sun pins on the western/northern Manchukuo border; camera (129.2, 43.2, 27.5) so Korea/Japan sit lower right.
+- Timeline t8: darker Afghan multiply, yellow city path, bolder Washington, larger blast plates.
+- Story t4: OSM+S2 street stack at hd=0.016, camera (129.862, 32.775).
+
+Sheets: `QA/{network,timeline,boundary,story}_copy_vs_ref.jpg`.

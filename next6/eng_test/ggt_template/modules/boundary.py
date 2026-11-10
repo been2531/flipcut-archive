@@ -109,8 +109,13 @@ def fill_rings(fr, view, rings, col, alpha=0.70, outline=4, blend='alpha'):
     if str(blend) == 'multiply':
         base = np.asarray(fr).astype(np.float32)
         over = np.asarray(ov).astype(np.float32)
-        a = (over[:, :, 3:4] / 255.0) * float(alpha)
-        rgb = base[:, :, :3] * (1.0 - a + a * (over[:, :, :3] / 255.0))
+        # alpha is already in the overlay; do not multiply it on again.
+        a = over[:, :, 3:4] / 255.0
+        # Keep a red floor so the wash stays crimson, not muddy brown.
+        tint = over[:, :, :3]
+        mul = base[:, :, :3] * (tint / 255.0)
+        mixed = mul * 0.55 + tint * 0.45
+        rgb = base[:, :, :3] * (1.0 - a) + mixed * a
         base[:, :, :3] = rgb
         if base.shape[2] == 4:
             fr.paste(Image.fromarray(np.clip(base, 0, 255).astype(np.uint8), 'RGBA'))
@@ -145,12 +150,15 @@ def _glow_outline(fr, view, rings, alpha=1.0, width=4):
 
 
 def FactionTint(rings, a, b, faction='japan', alpha=0.70, host=None, txt='tint',
-                border_pins=True, blend='alpha', col=None, outline=4):
+                border_pins=True, blend='alpha', col=None, outline=4,
+                pin_ll=None, marker_d=50):
     col = col or FACTION.get(faction, FACTION['japan'])
     e = dict(kind=KIND, style='tint', rings=[list(r) for r in rings], a=a, b=b,
              faction=faction, col=col, alpha=float(alpha), txt=txt, layer='under',
-             border_pins=bool(border_pins), marker_d=50, blend=str(blend),
-             outline=int(outline))
+             border_pins=bool(border_pins), marker_d=int(marker_d),
+             blend=str(blend), outline=int(outline))
+    if pin_ll:
+        e['pin_ll'] = [tuple(p) for p in pin_ll]
     return _emit(e, host)
 
 
@@ -265,7 +273,44 @@ def _load_ne_admin0(name):
     return rings
 
 
+
+_ADM1_SHP = '/workspace/next6/eng_test/b1/data/ne10_adm1/ne_10m_admin_1_states_provinces.shp'
+
+
+def _manchukuo_geom():
+    """1945 Manchukuo extent from Natural Earth 10m admin-1 (public domain).
+
+    Core: Liaoning + Jilin + Heilongjiang. Plus the historical Xing'an /
+    Hulunbuir arm (eastern Inner Mongolia) and Rehe (northern Hebei).
+    Not modern 'all of northeast China' and not Russian territory north of
+    the Amur. Derived, not a third-party historical shapefile.
+    """
+    import shapefile
+    from shapely.geometry import shape, box
+    from shapely.ops import unary_union
+    r = shapefile.Reader(_ADM1_SHP)
+    fields = [f[0] for f in r.fields[1:]]
+    want = {}
+    for rec, shp in zip(r.iterRecords(), r.iterShapes()):
+        d = dict(zip(fields, rec))
+        if str(d.get('adm0_a3') or '') != 'CHN':
+            continue
+        iso = str(d.get('iso_3166_2') or '')
+        if iso in ('CN-HL', 'CN-JL', 'CN-LN', 'CN-NM', 'CN-HE'):
+            want[iso] = shape(shp.__geo_interface__)
+    parts = [want['CN-HL'], want['CN-JL'], want['CN-LN']]
+    # Xing'an / Hulunbuir arm — east of ~116.2E, north of ~41.6N, cut off the
+    # Gobi / Alxa west. Also keeps Tongliao/Chifeng slivers that were in Rehe.
+    if 'CN-NM' in want:
+        parts.append(want['CN-NM'].intersection(box(116.15, 41.55, 126.8, 53.7)))
+    # Rehe: Chengde / northern Hebei, not Beijing or the North China Plain.
+    if 'CN-HE' in want:
+        parts.append(want['CN-HE'].intersection(box(115.45, 40.45, 119.85, 42.95)))
+    return unary_union(parts)
+
+
 def country_rings(name='Egypt'):
+
     """Real Natural Earth admin-0 exterior rings (no kite hulls).
 
     Egypt is vendored in data/ne_rings.json. Other names (Japan, Russia, …)
@@ -283,14 +328,20 @@ def country_rings(name='Egypt'):
         rings = _rings_from_geom(geom, simplify=0.04)
         _NE_CACHE[name] = rings
         return rings
-    if name in ('ManchuriaKorea', 'ManchukuoKorea'):
-        # f_0169 crimson region is Manchuria plus the Korean peninsula.
-        from shapely.geometry import box
+    if name in ('Manchukuo', 'Manchuria1945'):
+        rings = _rings_from_geom(_manchukuo_geom(), simplify=0.02)
+        _NE_CACHE[name] = rings
+        return rings
+    if name in ('ManchuriaKorea', 'ManchukuoKorea', 'ManchukuoKoreaJapan'):
+        # f_0169 crimson region is 1945 Manchukuo + Korea + Japan (all crimson).
         from shapely.ops import unary_union
-        china = _ne_geom('China')
-        manch = china.intersection(box(115.0, 38.0, 138.0, 55.5))
-        geom = unary_union([manch, _ne_geom('North Korea'), _ne_geom('South Korea')])
-        rings = _rings_from_geom(geom, simplify=0.03)
+        geom = unary_union([
+            _manchukuo_geom(),
+            _ne_geom('North Korea'),
+            _ne_geom('South Korea'),
+            _ne_geom('Japan'),
+        ])
+        rings = _rings_from_geom(geom, simplify=0.02)
         _NE_CACHE[name] = rings
         return rings
     if name in ('USSR', 'Soviet Union', 'SovietUnion'):
@@ -456,19 +507,25 @@ def draw(fr, view, e, t):
                    alpha=float(e.get('alpha') or 0.70) * al,
                    outline=int(e.get('outline') or 4),
                    blend=e.get('blend') or 'alpha')
-        if e.get('border_pins', True):
+        if e.get('pin_ll') or e.get('border_pins', True):
             from .core import paste as _paste
             md = int(e.get('marker_d') or 50)
             sun = e.setdefault('_sun_pin', rising_sun_pin(md))
-            disc = e.setdefault('_solid_pin', solid_pin(md, (200, 30, 30)))
-            for ring in rings:
-                for lo, la in pins_along_border(ring, n=8, side='in', lat_min=29.8):
+            pins = e.get('pin_ll')
+            if pins:
+                for lo, la in pins:
                     x, y = view(lo, la)
                     _paste(fr, sun, x, y, al, 1.0)
-                for lo, la in pins_along_border(ring, n=8, side='out',
-                                                offset_deg=0.38, lat_min=30.0):
-                    x, y = view(lo, la)
-                    _paste(fr, disc, x, y, al, 1.0)
+            elif e.get('border_pins', True):
+                disc = e.setdefault('_solid_pin', solid_pin(md, (200, 30, 30)))
+                for ring in rings:
+                    for lo, la in pins_along_border(ring, n=8, side='in', lat_min=29.8):
+                        x, y = view(lo, la)
+                        _paste(fr, sun, x, y, al, 1.0)
+                    for lo, la in pins_along_border(ring, n=8, side='out',
+                                                    offset_deg=0.38, lat_min=30.0):
+                        x, y = view(lo, la)
+                        _paste(fr, disc, x, y, al, 1.0)
 
 
 def draw_front(fr, view, e, t):

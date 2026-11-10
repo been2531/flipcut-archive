@@ -30,6 +30,7 @@ KIND_GRADE = 'factory_grade'
 KIND_CLOUDS = 'factory_clouds'
 KIND_PARCHMENT = 'factory_parchment'
 KIND_BASEMAP = 'factory_basemap'
+KIND_PATH = 'factory_path'
 
 MONTHS = ['January','February','March','April','May','June',
           'July','August','September','October','November','December']
@@ -1706,6 +1707,31 @@ def draw_clouds(fr, view, e, t):
     fr.alpha_composite(ov)
 
 
+
+def GoldPath(ll, a, b, width=10, col=None, host=None, txt='path'):
+    """Screen polyline through (lon,lat) points — ref3 t8 yellow city path."""
+    e = dict(kind=KIND_PATH, ll=[(float(p[0]), float(p[1])) for p in ll],
+             a=a, b=b, width=int(width), col=tuple(col or (255, 220, 40)),
+             txt=txt, layer='top', chrome=True)
+    return _emit(e, host)
+
+
+def draw_path(fr, view, e, t):
+    from .core import env as _env
+    al, _sc = _env(t, e['a'], e['b'], 0.30, 0.15)
+    if al <= 0:
+        return
+    pts = [view(lo, la) for lo, la in (e.get('ll') or [])]
+    if len(pts) < 2:
+        return
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(fr, 'RGBA')
+    w = max(4, int(e.get('width') or 10))
+    col = tuple(e.get('col') or (255, 220, 40))
+    d.line(pts, fill=(20, 16, 0, int(160 * al)), width=w + 6, joint='curve')
+    d.line(pts, fill=col + (int(240 * al),), width=w, joint='curve')
+
+
 DRAW = {
     KIND_RINGS: draw_rings,
     KIND_STAMP: draw_stamp,
@@ -1722,6 +1748,7 @@ DRAW = {
     KIND_INSET: draw_inset,
     KIND_STATPILLS: draw_statpills,
     KIND_MERIDIAN: draw_meridian,
+    KIND_PATH: draw_path,
     KIND_GRADE: draw_grade,
     KIND_CLOUDS: draw_clouds,
     KIND_PARCHMENT: draw_parchment,

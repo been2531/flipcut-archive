@@ -139,12 +139,23 @@ def partial(pts, frac):
     return out
 
 class Cam:
-    def __init__(self, lon, lat, hd, rot=0.0):
+    def __init__(self, lon, lat, hd, rot=0.0, tilt=0.0, fov=50.0, azi=0.0,
+                 alt=None, cx=None, cy=None, north_clip_lat=None):
         self.lon, self.lat, self.hd, self.rot = lon, lat, hd, rot
         self.k = hd * ppd_lat(lat) / H
         self.Xc, self.Yc = wx(lon), wy(lat)
+        self.tilt = float(tilt or 0.0)
+        self.fov = float(fov or 50.0)
+        self.azi = float(azi or 0.0)
+        self.alt = alt
+        self.cx = cx
+        self.cy = cy
+        self.north_clip_lat = north_clip_lat
 
     def __call__(self, lon, lat):
+        if abs(getattr(self, 'tilt', 0.0) or 0.0) > 0.05:
+            from .tilt_map import forward
+            return forward(lon, lat, self)
         # Shortest mercator-X to the camera, so Pacific-centred views wrap the dateline.
         dx = wx(lon) - self.Xc
         mw = float(MERC_W)
@@ -474,7 +485,8 @@ def crop_basemap(merc, cam):
     When the camera is banked we sample a larger rectangle, rotate, then
     center-crop so the 1080×1920 frame never shows fillcolor corners.
     Street-scale cameras (hd below ~0.2°) use OSM+Sentinel-2 instead of
-    the low-res world mercator.
+    the low-res world mercator. A tilted camera (cam.tilt) uses the
+    perspective map-plane sampler (tilt_map), not a sphere.
     """
     try:
         from modules.street_stack import maybe_street_crop
@@ -483,6 +495,9 @@ def crop_basemap(merc, cam):
             return street
     except Exception:
         pass
+    if abs(float(getattr(cam, 'tilt', 0) or 0)) > 0.05:
+        from modules.tilt_map import render_plate
+        return render_plate(merc, cam)
     k, Xc, Yc = cam.k, cam.Xc, cam.Yc
     rot = float(getattr(cam, 'rot', 0) or 0)
     theta = math.radians(abs(rot)) if abs(rot) > 0.05 else 0.0
@@ -530,6 +545,29 @@ def crop_basemap(merc, cam):
 
 def unproject(cam, x, y):
     """Inverse of Cam.__call__ (ignores tiny numerical drift)."""
+    if abs(float(getattr(cam, 'tilt', 0) or 0)) > 0.05:
+        from modules.tilt_map import invert_grid
+        # invert a 1x1 grid at this pixel (full-res coords)
+        # Use a small helper: sample the full invert is wasteful; do a 1-pixel call
+        class _C:  # noqa: reuse cam
+            pass
+        lon, lat, valid, mx, my = invert_grid(1, 1, cam)
+        # invert_grid uses pixel centres of a 1x1 image = mid-frame. Do exact:
+        import numpy as np
+        # fall back: project-search is avoided; evaluate the same math at (x,y)
+        from modules.tilt_map import _basis, _fov_terms
+        eye, fwd, right, up, _alt = _basis(cam)
+        th, tw, cx, cy = _fov_terms(cam)
+        cam_x = (float(x) - cx) / (W / 2.0) * tw
+        cam_y = (float(y) - cy) / (H / 2.0) * th
+        d = fwd + right * cam_x + up * cam_y
+        if d[2] >= -1e-8:
+            return cam.lon, cam.lat
+        tpar = -eye[2] / d[2]
+        mx = eye[0] + tpar * d[0]
+        my = eye[1] + tpar * d[1]
+        lon = (mx / float(MERC_W) * 360.0 - 180.0 + 180.0) % 360.0 - 180.0
+        return lon, lat_of(my)
     if abs(cam.rot) > 1e-4:
         cx, cy = W / 2.0, H / 2.0
         a = -math.radians(cam.rot)
