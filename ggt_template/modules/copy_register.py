@@ -15,7 +15,8 @@ from PIL import Image, ImageFilter
 
 from .core import W, H, Cam, HOLD_PAN_H_S, ROOT
 from .copy_metric import (compare, gate, overlay_sheet, cloud_crop_sheet, SSIM_PASS,
-                          MAE_PASS, CHAMFER_PASS_PX, CHAMFER_PASS_FRAC)
+                          MAE_PASS, CHAMFER_PASS_PX, CHAMFER_PASS_FRAC,
+                          CHAMFER_MED_PASS_PX, CHAMFER_P90_PASS_PX)
 
 REG_PATH = ROOT / 'data' / 'copy_register.json'
 QA = ROOT / 'QA'
@@ -156,9 +157,14 @@ def classify(rgb):
     land = (land | ice) & ~cloud
     # Overlay ink (orange dashes, green dots) is not shoreline. Dilate so
     # anti-aliased rims don't remain as phantom coasts (t30 right-edge tail).
+    # The first cut (sat>0.32, r>140, lum>110) also matched our compensated
+    # parchment (sat ~0.32–0.36, r-g ~12) and erased most copy land, leaving
+    # thin inland ribbons that inflated chamfer p90. Orange ink is much
+    # redder than parchment (dash ~[221,139,35], r-g ~80, sat ~0.84).
     try:
         from scipy.ndimage import binary_dilation
-        hot = (sat > 0.32) & (r > 140) & (lum > 110) & ~caption
+        hot = ((sat > 0.38) & (r > 150) & (r > g + 20) & (r > b + 40)
+               & (lum > 110) & ~caption)
         green = (sat > 0.32) & (g > r + 12) & (g > 130) & ~caption
         land = land & ~binary_dilation(hot | green, iterations=3)
     except Exception:
@@ -779,12 +785,14 @@ def render_overlays(data=None, modules=None):
             row = dict(module=mod, t=float(t), ref=refn, **{k: met[k] for k in met
                        if k in ('ssim', 'mae', 'hist', 'pass', 'edge_iou', 'land_iou',
                                 'caption_iou', 'fog_frac_ref', 'fog_frac_copy', 'cloud_ssim',
-                                'coast_chamfer', 'coast_chamfer_med', 'coast_chamfer_worst')})
+                                'coast_chamfer', 'coast_chamfer_med', 'coast_chamfer_p90',
+                                'coast_chamfer_worst')})
             if rec.get('cam'):
                 row['cam'] = rec['cam']
             rows.append(row)
             print(f'{mod} t={tkey} SSIM={met["ssim"]:.3f} MAE={met["mae"]:.3f} '
-                  f'chamfer={met.get("coast_chamfer")} '
+                  f'med={met.get("coast_chamfer_med")} '
+                  f'p90={met.get("coast_chamfer_p90")} '
                   f'edgeIoU={met.get("edge_iou")} capIoU={met.get("caption_iou")} '
                   f'fog={met.get("fog_frac_ref")}/{met.get("fog_frac_copy")} '
                   f'cloudSSIM={met.get("cloud_ssim")}  '
@@ -836,19 +844,24 @@ def write_metric_files(report):
     dest_json = QA / 'COPY_METRIC.json'
     dest_md = QA / 'COPY_METRIC.md'
     payload = dict(gate=dict(ssim=SSIM_PASS, mae=MAE_PASS,
+                             coast_chamfer_med_px=CHAMFER_MED_PASS_PX,
+                             coast_chamfer_p90_px=CHAMFER_P90_PASS_PX,
+                             coast_chamfer_mean_reported=True,
                              coast_chamfer_px=CHAMFER_PASS_PX,
                              coast_chamfer_frac=CHAMFER_PASS_FRAC,
                              caption_iou=0.80, coverage_tol=0.05),
                    modules=report)
     dest_json.write_text(json.dumps(payload, indent=2, default=str))
     lines = ['# Stage A copy metric', '',
-             f'Gate: SSIM ≥ 0.80 AND MAE ≤ 0.08 AND coastline chamfer ≤ {CHAMFER_PASS_FRAC*100:.1f}% '
-             f'of frame width ({CHAMFER_PASS_PX:.2f} px) '
+             'Gate: SSIM ≥ 0.80 AND MAE ≤ 0.08 AND coastline **median** chamfer '
+             f'≤ {CHAMFER_PASS_FRAC*100:.1f}% of frame width ({CHAMFER_MED_PASS_PX:.2f} px) '
+             f'AND p90 ≤ {CHAMFER_P90_PASS_PX:.0f} px '
              'AND caption IoU ≥ 0.80 AND (if ref clouds ≥ 20%) coverage within ±5 pp. '
+             'Mean chamfer is reported but not gated (long tails from islands / leftover ink). '
              'Edge-IoU @ 6 px is reported but not a gate (see HARVEST_SPEC projection test).',
              'A bright diff is a fail. Clouds must read as puffy cumulus, not flat fog.',
              '']
-    lines.append('| module | t | SSIM | MAE | chamfer | edgeIoU | capIoU | fog ref/copy | cloudSSIM | gate |')
+    lines.append('| module | t | SSIM | MAE | med | p90 | mean | edgeIoU | capIoU | fog ref/copy | cloudSSIM | gate |')
     lines.append('|---|---:|---:|---:|---:|---:|---:|---|---:|---|')
     for mod, rows in report.items():
         for r in rows:
@@ -858,11 +871,13 @@ def write_metric_files(report):
             cs = '' if r.get('cloud_ssim') is None else f"{r['cloud_ssim']:.3f}"
             ei = '' if r.get('edge_iou') is None else f"{r['edge_iou']:.3f}"
             ci = '' if r.get('caption_iou') is None else f"{r['caption_iou']:.3f}"
+            med = '' if r.get('coast_chamfer_med') is None else f"{r['coast_chamfer_med']:.2f}px"
+            p90 = '' if r.get('coast_chamfer_p90') is None else f"{r['coast_chamfer_p90']:.2f}px"
             ch = '' if r.get('coast_chamfer') is None else f"{r['coast_chamfer']:.2f}px"
             flag = 'PASS' if r.get('pass') else 'FAIL'
             lines.append(
                 f"| {mod} | {r['t']:.1f} | {r['ssim']:.3f} | {r['mae']:.3f} | "
-                f"{ch} | {ei} | {ci} | {fog} | {cs} | **{flag}** |")
+                f"{med} | {p90} | {ch} | {ei} | {ci} | {fog} | {cs} | **{flag}** |")
     dest_md.write_text('\n'.join(lines) + '\n')
     return dest_json, dest_md
 

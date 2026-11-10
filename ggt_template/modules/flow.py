@@ -174,10 +174,16 @@ def draw(fr, view, e, t):
         lls = _route_ll(r)
         if len(lls) < 2:
             continue
-        path = r.get('_sea')
-        if path is None:
-            path = _gc_chain(lls)
-            r['_sea'] = path
+        from .style import is_copy
+        if is_copy():
+            # Stage A: draw the authored polyline. sea_chain invented extra
+            # Florida/Asia hops that read as a second dashed line.
+            path = lls
+        else:
+            path = r.get('_sea')
+            if path is None:
+                path = _gc_chain(lls)
+                r['_sea'] = path
         pts = project_path(view, path)
         # draw progress is always from the element's original start — never restart on a year change
         stagger = e['a'] + 0.25 + i * 0.35
@@ -209,7 +215,8 @@ def draw(fr, view, e, t):
         ids = {ch.get('id') for ch in (r.get('chokepoints') or [])}
         packed = (Q if u >= 0.99 else Q, u, t, e['a'], r.get('ship_frac'))
         if is_copy():
-            ship_tracks.append(packed)
+            if r.get('ship_frac') is not None:
+                ship_tracks.append(packed)
         elif highlight in ids or (ship_track is None and vol >= vmax):
             ship_track = packed
 

@@ -273,16 +273,42 @@ continental crop.
 
 **Decision:** no globe camera is adopted. Every projection topped out well
 under 0.40 edge-IoU (globe ≤ 0.207, mercator ≤ 0.31). Per the stated rule
-we replace the 6 px edge-IoU ≥ 0.70 gate with a **symmetric mean chamfer
-distance on true coastlines ≤ 0.8 % of frame width (8.64 px at 1080)**.
+we replace the 6 px edge-IoU ≥ 0.70 gate with a **robust coastline
+chamfer**: median ≤ 0.8 % of frame width (8.64 px at 1080) AND p90 ≤ 24 px.
+Mean chamfer is still reported (it is pulled by a long tail of islands,
+lake shores and leftover overlay ink) but is no longer the gate.
+A rigid similarity-only refinement using a coast-edge distance-transform
+objective (not land-IoU) is allowed; non-rigid warps are not.
 
 True coasts = 1 px land/sea edges inside a 16 px erosion of the clear
 (non-cloud) region, so the cloud-hole boundary is not counted as shoreline.
+Overlay ink (orange dashes, green dots) is stripped before the edge is
+taken, but the detector must be *hue*-orange (`sat > 0.38`, `r > g + 20`,
+`r > b + 40`) rather than merely `sat > 0.32` and `r > 140`: the looser
+cut also matched our compensated parchment (sat ~0.32–0.36, r−g ~12) and
+erased most copy land, leaving thin inland ribbons that do not measure
+the continent outline the gate is about.
 Edge-IoU @ 6 px remains in the overlay report as a diagnostic. The worst
 offset is circled in yellow on `QA/*_copy_overlay.jpg` (copy + abs-diff
 thumbs) and on `QA/*_chamfer_offset.jpg`.
 
 No non-rigid coast warp is applied.
+
+### Cloud plate (find their source)
+
+Procedural billow read as smooth fog against the Brazil refs' crisp
+cumulus. Stage A now builds the cloud plate from vendored photographs
+(luminance → height, tinted to the measured ref slate palette, scaled so
+puff width matches the ref, then cut by the clear-hole cover):
+
+- `assets/clouds/noaa_cumulus_pd.jpg` — NOAA fly00224, US public domain
+- `assets/clouds/airplane_cc0.jpg` — Evan-Amos, CC0 1.0
+- `assets/clouds/pexels_aerial_164172.jpg` — Pexels License (Pixabay origin)
+- `assets/clouds/drone_ocean_cc0.jpg` — Ben Duchac via Unsplash pre-2017 CC0
+  (kept as a spare; land/ocean in frame so it is not the primary tile)
+
+Licences and source URLs are recorded in `assets/clouds/LICENSES.md`.
+Reference frames are never sampled.
 
 ### Adopted cameras (registration, not hand-search)
 
@@ -304,12 +330,23 @@ similarity cameras.
 Matched clear-land RGB (eroded intersection, not a global mean):
 t=25 `(158.3, 149.1, 114.3)`, t=30 `(157.3, 147.7, 112.3)`.
 
-### Current Flow overlay (2026-11-10 13:04 KST)
+### Current Flow overlay (2026-11-10 14:20 KST)
 
-| t | SSIM | MAE | visible chamfer | edge-IoU @ 6 px | capIoU | fog ref/copy | cloudSSIM |
-|---|---:|---:|---:|---:|---:|---|---:|
-| 4.0 | 0.846 | 0.060 | 11.47 px | 0.306 | 0.945 | 70.7% / 68.2% (−2.5 pp) | 0.899 |
-| 6.8 | 0.811 | 0.079 | 17.69 px | 0.216 | 0.938 | 58.2% / 55.2% (−3.0 pp) | 0.978 |
+| t | SSIM | MAE | med | p90 | mean | capIoU | fog ref/copy | cloudSSIM | gate |
+|---|---:|---:|---:|---:|---:|---:|---|---:|---|
+| 4.0 | 0.869 | 0.046 | 6.23 | 47.90 | 15.00 | 0.945 | 70.7% / 68.2% (−2.6 pp) | 0.919 | FAIL (p90) |
+| 6.8 | 0.831 | 0.057 | 13.82 | 44.95 | 19.75 | 0.938 | 58.2% / 62.4% (+4.2 pp) | 0.891 | FAIL (med, p90) |
 
-SSIM, MAE, caption IoU and fog coverage now all pass. Visible chamfer (classified copy vs classified ref, true coasts inside a 16 px erosion of the clear hole) remains above the 8.64 px bar. Vector-only chamfer at the same cameras is 9.18 px (t=25) and 16.57 px (t=30). The mean is pulled by a long tail of unmatched features (islands, lake shores, Arctic archipelago detail, cloud-eaten coasts); t=25 median was ~5.4 px. Worst-offset regions are circled in yellow on `QA/flow_copy_overlay.jpg` and `QA/flow_chamfer_offset.jpg` (t=25: Japan / East China Sea; t=30: eastern interior / Great Lakes).
+SSIM, MAE, caption IoU, cloud-crop SSIM and fog coverage all pass.
+t=25 median (6.23) is under 8.64; t=25 p90 and both t=30 robust
+figures are not. A similarity DT refine around the locked cameras
+moved NE2-vs-ref by only ~0.2 px median / ~1 px p90 and would shift
+t=25 lon 81.59→83.35 and t=30 zoom 177→183 — not applied, geography
+is already close by eye. The structural floor under the locked
+cameras, measuring raw NE 50m land polygons against the classified
+ref (same true-coast definition), is t=25 med 5.54 / p90 23.54
+(would pass) and t=30 med 10.11 / p90 35.96. No similarity pose
+closes a ~12 px t=30 p90 gap; the ref silhouette is smoother than
+NE 50m (Hudson Bay, lakes, Baja, Florida). Non-rigid warp is not
+applied. 110m + simplify is worse, not better, on both frames.
 

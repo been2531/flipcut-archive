@@ -1240,8 +1240,111 @@ def _contour_cover(h, w, contour, softness=0.35, irreg=None):
     return np.clip(cover, 0.0, 1.0)
 
 
+
+_PHOTO_CACHE = {}
+
+
+def _cloud_photo_catalog():
+    """Vendored CC0 / public-domain cloud photos under assets/clouds/.
+
+    See assets/clouds/LICENSES.md. Never load QA/refs or extracted plates.
+    """
+    root = ROOT / 'assets' / 'clouds'
+    return [
+        # NOAA PD: overhead field of distinct lit cumulus — closest to the ref.
+        (root / 'noaa_cumulus_pd.jpg', (0.07, 0.02, 1.0, 1.0), 99.0),
+        # Pexels License (Pixabay origin): aerial cumulus, crop out empty sky.
+        (root / 'pexels_aerial_164172.jpg', (0.0, 0.40, 1.0, 1.0), 95.0),
+    ]
+
+
+def _load_cloud_photo(path, crop):
+    key = (str(path), tuple(crop))
+    if key in _PHOTO_CACHE:
+        return _PHOTO_CACHE[key]
+    if not path.is_file():
+        return None
+    im = Image.open(path).convert('RGB')
+    w, h = im.size
+    x0, y0, x1, y1 = crop
+    box = (int(x0 * w), int(y0 * h), int(x1 * w), int(y1 * h))
+    if box[2] - box[0] < 32 or box[3] - box[1] < 32:
+        return None
+    arr = np.asarray(im.crop(box), np.float32)
+    _PHOTO_CACHE[key] = arr
+    return arr
+
+
+def _mirror_tile(arr, h, w, ox=0, oy=0):
+    """Fill (h, w) by mirroring `arr` so seams do not form a grid."""
+    src = arr
+    if src.ndim == 2:
+        src = src[:, :, None]
+    th, tw = src.shape[:2]
+    reps_y = int(np.ceil((h + th) / th)) + 1
+    reps_x = int(np.ceil((w + tw) / tw)) + 1
+    rows = []
+    for i in range(reps_y):
+        band = src if (i % 2 == 0) else src[::-1]
+        tiles = []
+        for j in range(reps_x):
+            tiles.append(band if (j % 2 == 0) else band[:, ::-1])
+        rows.append(np.concatenate(tiles, axis=1))
+    big = np.concatenate(rows, axis=0)
+    y0 = int(oy) % th
+    x0 = int(ox) % tw
+    out = big[y0:y0 + h, x0:x0 + w]
+    if arr.ndim == 2:
+        return out[:, :, 0]
+    return out
+
+
+def _photo_height_field(h, w, seed, puff_px=55.0):
+    """Luminance height 0-1 from licensed photos, scaled to the ref puff size."""
+    fields = []
+    rng = np.random.RandomState(int(seed) + 13)
+    for path, crop, native_puff in _cloud_photo_catalog():
+        arr = _load_cloud_photo(path, crop)
+        if arr is None:
+            continue
+        lum = 0.299 * arr[:, :, 0] + 0.587 * arr[:, :, 1] + 0.114 * arr[:, :, 2]
+        scale = float(puff_px) / max(float(native_puff), 1.0)
+        nh = max(32, int(round(lum.shape[0] * scale)))
+        nw = max(32, int(round(lum.shape[1] * scale)))
+        small = np.asarray(
+            Image.fromarray(np.clip(lum, 0, 255).astype(np.uint8), 'L').resize((nw, nh), Image.BILINEAR),
+            np.float32)
+        ox = int(rng.randint(0, max(1, nw)))
+        oy = int(rng.randint(0, max(1, nh)))
+        fields.append(_mirror_tile(small, h, w, ox=ox, oy=oy))
+    if not fields:
+        return None
+    acc = fields[0]
+    # NOAA is the primary 뭉글뭉글 field; a little of the second photo
+    # breaks up tile repetition without flattening valleys.
+    for extra in fields[1:]:
+        acc = 0.78 * acc + 0.22 * extra
+    lo, hi = np.percentile(acc, [6, 94])
+    n = np.clip((acc - float(lo)) / max(float(hi - lo), 1e-3), 0.0, 1.0)
+    # Dense deck with puffy relief (ref is not isolated cotton on navy).
+    n = np.clip(0.16 + 0.78 * n, 0.0, 1.0)
+    return n.astype(np.float32)
+
+
+def _tint_photo_n(n, lit, belly):
+    rgb = np.empty(n.shape + (3,), np.float32)
+    lit = np.asarray(lit, np.float32)
+    belly = np.asarray(belly, np.float32)
+    for i in range(3):
+        rgb[:, :, i] = belly[i] + (lit[i] - belly[i]) * n
+    return rgb
+
+
 def draw_clouds(fr, view, e, t):
-    """Puffy self-shaded cumulus from OUR billow — never a ref photo plate.
+    """Puffy cumulus from vendored CC0/PD photos (preferred) or billow fallback.
+
+    Photos live under assets/clouds/ and are listed in LICENSES.md. Never
+    sample QA/refs or extracted ref plates.
 
     Optional e['texture'] is allowed only for vendored CC0/public-domain files
     under assets/ (not QA/refs or extracted ref plates).
@@ -1273,21 +1376,21 @@ def draw_clouds(fr, view, e, t):
     h2, w2 = H // 2, W // 2
     drift = float(preset.get('drift') or 5.5)
     seed = int(e.get('seed') or preset.get('seed') or 11)
-    # rec puff_cells hit the old 8.0 cap and read as fine flat grain.
-    # Brazil refs are larger distinct puffs (~4–5 cells along the frame).
-    cells = float(np.clip(float(preset.get('puff_cells') or 4.0), 3.2, 4.4))
-    far = _warp_billow(h2, w2, seed, t * 0.55, base_cells=max(2.4, cells * 0.78),
-                       octaves=4, drift=drift * 0.65)
-    near = _warp_billow(h2, w2, seed + 19, t * 0.95, base_cells=cells * 1.05,
-                        octaves=4, drift=drift)
-    density = np.clip(far * 0.58 + near * 0.52, 0.0, 1.0)
-    # >1 isolates bright cores and deep valleys (뭉글뭉글) instead of flattening.
-    density = np.power(np.clip(density, 0.0, 1.0), 1.38)
-    # Stretch before the hole-cover multiply so exterior puffs keep full
-    # valley/rim contrast (otherwise the clear hole occupies p10 and the
-    # cloudy region collapses into a narrow band).
-    lo, hi = np.percentile(density, [8, 92])
-    density = np.clip((density - float(lo)) / max(float(hi - lo), 1e-3), 0.0, 1.0)
+    # Full-res ref puffs read ~100–120 px across; working res is half.
+    puff_px = float(preset.get('puff_px') or 74.0)
+    photo_n = _photo_height_field(h2, w2, seed + int(round(t * 2)), puff_px=puff_px)
+    if photo_n is not None:
+        density = photo_n
+    else:
+        cells = float(np.clip(float(preset.get('puff_cells') or 4.0), 3.2, 4.4))
+        far = _warp_billow(h2, w2, seed, t * 0.55, base_cells=max(2.4, cells * 0.78),
+                           octaves=4, drift=drift * 0.65)
+        near = _warp_billow(h2, w2, seed + 19, t * 0.95, base_cells=cells * 1.05,
+                            octaves=4, drift=drift)
+        density = np.clip(far * 0.58 + near * 0.52, 0.0, 1.0)
+        density = np.power(np.clip(density, 0.0, 1.0), 1.38)
+        lo, hi = np.percentile(density, [8, 92])
+        density = np.clip((density - float(lo)) / max(float(hi - lo), 1e-3), 0.0, 1.0)
     window = preset.get('window') or (0.50, 0.40, 0.36, 0.22)
     contour = preset.get('clear_contour')
     if contour:
@@ -1301,7 +1404,7 @@ def draw_clouds(fr, view, e, t):
         # Floor is applied AFTER the search, so do not overshoot: overshoot
         # plus a search that saw the floor used to enlarge the visual hole
         # (Caribbean/SA showing through t30).
-        cover_comp = 0.88
+        cover_comp = 1.00
     else:
         cover, ell = _window_cover(h2, w2, window, softness=preset.get('softness') or 0.38,
                                   irreg=density)
@@ -1322,7 +1425,7 @@ def draw_clouds(fr, view, e, t):
         # AFTER the coverage search so the floor cannot enlarge the hole.
         # Start the floor past the hole rim so the ship/cape stay visible;
         # reach full opacity by cover≈0.75 (Caribbean/SA, frame top).
-        outside = np.clip((cover - 0.50) / 0.25, 0.0, 1.0)
+        outside = np.clip((cover - 0.63) / 0.22, 0.0, 1.0)
         outside = outside * outside * (3.0 - 2.0 * outside)
         return np.clip(np.maximum(a, outside * 0.992), 0.0, 1.0)
     if 0.05 < target < 0.95:
@@ -1347,7 +1450,10 @@ def draw_clouds(fr, view, e, t):
     mid = 0.5 * (lit + belly)
     lit = np.clip(mid + np.maximum(lit - mid, 28), 50, 165)
     belly = np.clip(mid - np.maximum(mid - belly, 32), 22, 100)
-    rgb = _shade_puffs(puff, lit, belly)
+    if photo_n is not None:
+        rgb = _tint_photo_n(photo_n, lit, belly)
+    else:
+        rgb = _shade_puffs(puff, lit, belly)
     match = preset.get('match_rgb') or preset.get('color')
     if match is not None:
         vis = alpha_n > 0.45
@@ -1373,8 +1479,10 @@ def draw_clouds(fr, view, e, t):
     # Local contrast restores 뭉글뭉글 rims/valleys after color matching.
     try:
         from scipy.ndimage import gaussian_filter
-        blur = gaussian_filter(rgb, sigma=(11, 11, 0))
-        rgb = np.clip(blur + 1.35 * (rgb - blur), 0, 255)
+        sig = 6.0 if photo_n is not None else 11.0
+        amt = 1.15 if photo_n is not None else 1.35
+        blur = gaussian_filter(rgb, sigma=(sig, sig, 0))
+        rgb = np.clip(blur + amt * (rgb - blur), 0, 255)
     except Exception:
         pass
     layer = np.zeros((h2, w2, 4), np.uint8)
@@ -1382,7 +1490,7 @@ def draw_clouds(fr, view, e, t):
     layer[:, :, 3] = np.clip(alpha_n * 255.0 * float(preset.get('alpha') or 0.97) * al, 0, 255).astype(np.uint8)
     ov = Image.fromarray(layer, 'RGBA').resize((W, H), Image.BILINEAR)
     # Light blur only — 2.2 px was dissolving puff rims into flat fog.
-    ov = ov.filter(ImageFilter.GaussianBlur(radius=0.9))
+    ov = ov.filter(ImageFilter.GaussianBlur(radius=0.45 if photo_n is not None else 0.9))
     fr.alpha_composite(ov)
 
 

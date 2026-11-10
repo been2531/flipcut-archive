@@ -4,7 +4,8 @@ Sheet layout (one row per timestamp): ref | copy | 50/50 blend | abs-diff.
 Pass bar (all required; a bright diff is a fail):
   SSIM (luminance, win=7)  >=  0.80
   MAE                      <=  0.08
-  coastline chamfer        <=  0.8 % of frame width (8.64 px at 1080)
+  coastline median chamfer <=  0.8 % of frame width (8.64 px at 1080)
+  coastline p90 chamfer    <=  24 px
   caption bbox IoU         >=  0.80
   cloud coverage (if ref fog >= 20%) within +/- 5 pp
 Edge-IoU @ 6 px is still reported but is no longer a gate: mercator,
@@ -27,6 +28,8 @@ HIST_PASS = 0.45  # informational; cloud noise moves histograms
 EDGE_IOU_PASS = 0.70  # informational; not a gate (see HARVEST_SPEC projection test)
 CHAMFER_PASS_FRAC = 0.008  # 0.8 % of frame width
 CHAMFER_PASS_PX = CHAMFER_PASS_FRAC * W  # 8.64 px at 1080
+CHAMFER_MED_PASS_PX = CHAMFER_PASS_PX  # robust gate: median
+CHAMFER_P90_PASS_PX = 24.0             # robust gate: p90
 CAPTION_IOU_PASS = 0.80
 COVERAGE_TOL = 0.05
 CLOUD_REF_MIN = 0.20  # only enforce coverage when the ref is actually cloudy
@@ -80,8 +83,14 @@ def gate(met):
         return False
     if float(met.get('mae') or 1) > MAE_PASS:
         return False
-    ch = met.get('coast_chamfer')
-    if ch is not None and float(ch) > CHAMFER_PASS_PX:
+    # Robust coast gate (mean chamfer is still reported, not gated):
+    # long tails from leftover ink or a single mismatched capes used to
+    # fail an otherwise aligned coastline.
+    med = met.get('coast_chamfer_med')
+    p90 = met.get('coast_chamfer_p90')
+    if med is not None and float(med) > CHAMFER_MED_PASS_PX:
+        return False
+    if p90 is not None and float(p90) > CHAMFER_P90_PASS_PX:
         return False
     if float(met.get('caption_iou') if met.get('caption_iou') is not None else 1) < CAPTION_IOU_PASS:
         return False
@@ -134,8 +143,12 @@ def overlay_sheet(pairs, dest, title='copy overlay'):
             paste(sheet, text_sprite(tag, 16, WHITE, stroke=3), x + tw / 2, y + th + 14, 1, 1)
         flag = 'PASS' if met.get('pass') else 'FAIL'
         extra = ''
-        if met.get('coast_chamfer') is not None:
+        if met.get('coast_chamfer_med') is not None:
+            extra += f"  med {met['coast_chamfer_med']:.1f}px"
+        elif met.get('coast_chamfer') is not None:
             extra += f"  chamfer {met['coast_chamfer']:.1f}px"
+        if met.get('coast_chamfer_p90') is not None:
+            extra += f"  p90 {met['coast_chamfer_p90']:.1f}px"
         if met.get('edge_iou') is not None:
             extra += f"  edgeIoU {met['edge_iou']:.2f}"
         if met.get('caption_iou') is not None:

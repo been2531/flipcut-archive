@@ -165,24 +165,33 @@ def plan_flow():
         {'lon': 44.0, 'lat': -18.0}, {'lon': 55.0, 'lat': -4.0},
         {'lon': 72.8, 'lat': 13.0},
     ]
-    # Orange eastbound toward Japan (Iberia / Med / Red Sea / India / Japan)
-    orange = [
+    # Ref t=25: green Cape to India + a short orange stub at Iberia only.
+    # Do not draw a continuous orange path across south Asia to Japan.
+    iberia_stub = [
+        {'lon': -19.5, 'lat': 36.2},
+        {'lon': -9.3, 'lat': 38.6},
+    ]
+    # Ref t=30: ONE orange dash leaving the ship east across the Atlantic.
+    atlantic_dash = [
         {'lon': -75.35, 'lat': 17.73},
-        {'lon': -62.0, 'lat': 26.0}, {'lon': -40.0, 'lat': 28.0},
-        {'lon': -18.0, 'lat': 32.0}, {'lon': -9.1, 'lat': 38.7},
-        {'lon': -5.8, 'lat': 36.0}, {'lon': 12.0, 'lat': 36.5},
-        {'lon': 32.3, 'lat': 31.4}, {'lon': 43.3, 'lat': 12.6},
-        {'lon': 59.0, 'lat': 14.0}, {'lon': 80.2, 'lat': 6.0},
-        {'lon': 105.0, 'lat': 6.5}, {'lon': 130.0, 'lat': 28.0},
-        {'lon': 139.8, 'lat': 35.4},
+        {'lon': -52.0, 'lat': 20.8},
+    ]
+    # Short east-of-Japan stub visible in the t=25 ref (not a south-Asia path).
+    japan_stub = [
+        {'lon': 140.8, 'lat': 35.0},
+        {'lon': 152.5, 'lat': 34.2},
     ]
     FlowRoutes([
         dict(id='cape_asia', role='alternate_cape', waypoints=green,
              volume=9.0, volume_by_year={2024: 9.0}, chokepoints=[],
              ship_frac=0.46),
-        dict(id='east_japan', role='primary_red_sea', waypoints=orange,
+        dict(id='iberia_stub', role='primary_red_sea', waypoints=iberia_stub,
+             volume=4.0, volume_by_year={2024: 4.0}, chokepoints=[]),
+        dict(id='atlantic_dash', role='primary_red_sea', waypoints=atlantic_dash,
              volume=4.0, volume_by_year={2024: 4.0}, chokepoints=[],
              ship_frac=0.0),
+        dict(id='japan_stub', role='primary_red_sea', waypoints=japan_stub,
+             volume=4.0, volume_by_year={2024: 4.0}, chokepoints=[]),
     ], 0.25, TOTAL, year=2024, highlight=None, host=el)
     for name in ('Spain', 'Portugal', 'Japan'):
         try:
