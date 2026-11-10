@@ -169,9 +169,13 @@ def draw(fr, view, e, t):
             cape = bool(hot) or 'cape' in str(r.get('id') or r.get('role') or '')
             col = (46, 196, 72) if cape else (232, 140, 42)
             rgba = col + (int(230 * al),)
-            from .network import _dashed
-            dw = 7 if cape else 6
-            _dashed(d, Q, rgba, dw, t * 40, on=10, off=12)
+            from .network import _dashed, _dotted
+            if cape:
+                # Ref t=25: round green dots, ~11 px across, ending at India.
+                _dotted(d, Q, rgba, radius=5.5, phase=t * 40, spacing=22)
+            else:
+                # Ref t=30: longer orange dashes across the Atlantic.
+                _dashed(d, Q, rgba, 6, t * 40, on=18, off=14)
         else:
             col = AMBER_HOT if hot else AMBER
             rgba = col + (int(225 * al),)

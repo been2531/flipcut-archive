@@ -396,18 +396,9 @@ def draw_kinetic(fr, view, e, t):
         # Resize the bright fill to the measured ref cap-height (and width).
         # Drawing taller than the detector box made copy IoU overshoot; matching
         # cap-height directly keeps glyph proportions and the detected box.
+        # Size to the measured box but keep AA so the glyph stays thin and
+        # grey-white rather than a bold sticker. Ref ink is ~215–230, not 255.
         spr = spr.resize((tw, th), Image.Resampling.BICUBIC)
-        # BICUBIC AA drops edge-row luminance below the classifier's lum>205
-        # cut (that was the persistent 30-vs-38 px miss). Paint every inked
-        # pixel as opaque solid caption colour so cap-height is exact.
-        arr = np.asarray(spr).copy()
-        ink = np.array(e.get('col') or (222, 226, 232), dtype=np.uint8)
-        mask = arr[:, :, 3] > 0
-        arr[mask, 0] = ink[0]
-        arr[mask, 1] = ink[1]
-        arr[mask, 2] = ink[2]
-        arr[mask, 3] = 255
-        spr = Image.fromarray(arr, 'RGBA')
         ax = float(fit.get('cx') or ax)
         ay = float(fit.get('cy') or ay)
     paste(fr, spr, ax, ay, 1.0, 1.0)
@@ -1177,11 +1168,14 @@ def _contour_cover(h, w, contour, softness=0.35, irreg=None):
         pts.append((float(p[0]) * w, float(p[1]) * h))
     if len(pts) >= 3:
         ImageDraw.Draw(mask).polygon(pts, fill=255)
-    rad = max(1.2, float(softness) * h * 0.07)
+    # Round any leftover straight contour edges (frame-top clips, simplify
+    # chords) before blurring so the hole reads as a soft blob, not a box.
+    mask = mask.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.MinFilter(9))
+    rad = max(3.0, float(softness) * h * 0.14)
     blur = mask.filter(ImageFilter.GaussianBlur(radius=rad))
     clear = np.asarray(blur, np.float32) / 255.0
     if irreg is not None:
-        clear = np.clip(clear + (irreg - 0.5) * 0.12, 0.0, 1.0)
+        clear = np.clip(clear + (irreg - 0.5) * 0.18, 0.0, 1.0)
     cover = 1.0 - clear
     ys = (np.arange(h) + 0.5) / h
     xs = (np.arange(w) + 0.5) / w
@@ -1240,7 +1234,7 @@ def draw_clouds(fr, view, e, t):
         ell = None
         # Search coverage is low-res alpha>0.20; classify() after 0.97-alpha
         # + blur reads ~6–8 pp lower. Aim high so the final frame lands inside ±5 pp.
-        cover_comp = 1.09
+        cover_comp = 1.18
     else:
         cover, ell = _window_cover(h2, w2, window, softness=preset.get('softness') or 0.38,
                                   irreg=density)
@@ -1251,7 +1245,7 @@ def draw_clouds(fr, view, e, t):
     # Search a threshold on the FINAL visible alpha so painted coverage matches.
     def _alpha_at(thr):
         a = np.clip((density - thr * 0.42) / max(1.0 - thr * 0.42, 0.12), 0.0, 1.0)
-        a = np.power(a, 0.55) * np.clip(cover * 1.18, 0.0, 1.0)
+        a = np.power(a, 0.55) * np.clip(cover * 1.48, 0.0, 1.0)
         return np.clip(a * float(preset.get('density') or 1.12), 0.0, 1.0)
     if 0.05 < target < 0.95:
         lo, hi = 0.08, 0.58

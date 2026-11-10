@@ -42,11 +42,11 @@ LOCKED_CAM = {
     # Flow: visual locks. Automated land-IoU search wanders (wrong zoom).
     # Re-score against NE2 after the parchment grade; refine by overlay.
     'flow': {
-        # t25: best true-coast chamfer on mercator (9.18 px, land-IoU 0.733)
-        '4.0': [84.0, 36.2, 367.0],
-        # t30: landmark fit so Florida sits at the bottom of the land (y≈947),
-        # Alaska on the left edge, Greenland off-frame (less Arctic).
-        '6.8': [-97.0, 24.0, 175.0],
+        # t25: Africa nudged left/down and slightly smaller vs the 84/36.2/367 lock.
+        '4.0': [86.0, 38.0, 375.0],
+        # t30: visual lock after ice-as-land. NA fills the width, Florida tip
+        # ~y=1054 (near the ship), Alaska on the left edge, ocean on the right.
+        '6.8': [-98.0, 32.0, 144.0],
     },
     'network': {
         '4.0': [-42.0, 8.0, 340.0],
@@ -402,7 +402,7 @@ def fit_clear_contour(cloud, n_points=96):
         from shapely.geometry import Polygon
         poly = Polygon(pts)
         if poly.is_valid and not poly.is_empty:
-            poly = poly.simplify(0.012, preserve_topology=True)
+            poly = poly.simplify(0.004, preserve_topology=True)
             if poly.geom_type == 'Polygon' and not poly.is_empty:
                 pts = list(poly.exterior.coords)
     except Exception:
@@ -416,6 +416,10 @@ def fit_clear_contour(cloud, n_points=96):
     for p in pts:
         x = float(min(1.0, max(0.0, p[0])))
         y = float(min(1.0, max(0.0, p[1])))
+        # Do not let the hole clip to the frame — that draws a hard straight
+        # edge (the rectangular top we were seeing on t=25).
+        if x < 0.03 or x > 0.97 or y < 0.04 or y > 0.96:
+            continue
         out.append([round(x, 4), round(y, 4)])
     if len(out) >= 5 and out[0] != out[-1]:
         out.append(out[0])

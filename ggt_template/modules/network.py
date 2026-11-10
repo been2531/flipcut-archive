@@ -361,6 +361,31 @@ def draw(fr, view, e, t):
                 e['_plane_on'] = True
 
 
+def _dotted(d, pts, col, radius=5.5, phase=0.0, spacing=22):
+    """Round dots along a polyline (Brazil Cape green route)."""
+    if len(pts) < 2:
+        return
+    spacing = max(float(spacing), 1.0)
+    rad = float(radius)
+    acc = float(phase) % spacing
+    for p, q in zip(pts, pts[1:]):
+        dx, dy = q[0] - p[0], q[1] - p[1]
+        L = math.hypot(dx, dy)
+        if L < 1e-6:
+            continue
+        t0 = 0.0
+        while t0 < L:
+            need = spacing - acc
+            step = min(L - t0, need)
+            t0 += step
+            acc += step
+            if acc >= spacing - 1e-6:
+                u = t0 / L
+                x = p[0] + dx * u
+                y = p[1] + dy * u
+                d.ellipse([x - rad, y - rad, x + rad, y + rad], fill=col)
+                acc = 0.0
+
 def _dashed(d, pts, col, w, phase, on=16, off=12):
     if len(pts) < 2:
         return

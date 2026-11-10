@@ -198,7 +198,16 @@ def paint_parchment(fr, cam, *, land_rgb=(157, 149, 115), sea_rgb=(93, 125, 127)
     # on an already-graded frame.
     ocean = ((b > r + 10) & (g > r + 2)) | ((lum < 78) & (b + 8 >= r))
     ice = (lum > 205) & (np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b) < 18)
-    land = ~ocean & ~ice
+    # Refs paint land a uniform beige to the poles — no white Arctic ice.
+    # Recolour glacier/ice-sheet pixels to the land tone (keep a little relief).
+    if ice.any():
+        bare = ~ocean & ~ice
+        land_lum = float(lum[bare].mean()) if bare.any() else 140.0
+        lum = lum.copy()
+        lum[ice] = np.clip(lum[ice] * 0.18 + land_lum * 0.82, land_lum - 12, land_lum + 18)
+        arr = arr.copy()
+        arr[ice] = arr[ice] * 0.15 + np.array(land_rgb, np.float32) * 0.85
+    land = ~ocean
     rgb = lum[:, :, None] + (arr - lum[:, :, None]) * float(sat)
     lt = np.array(land_rgb, np.float32)
     st = np.array(sea_rgb, np.float32)
@@ -209,8 +218,6 @@ def paint_parchment(fr, cam, *, land_rgb=(157, 149, 115), sea_rgb=(93, 125, 127)
         rgb[land] = rgb[land] * (1.0 - float(land_mix)) + tinted[land] * float(land_mix)
     if ocean.any() and sea_mix > 0:
         rgb[ocean] = rgb[ocean] * (1.0 - float(sea_mix)) + st * float(sea_mix)
-    if ice.any():
-        rgb[ice] = rgb[ice] * 0.35 + np.array([214, 216, 214], np.float32) * 0.65
     rgb = (rgb - 127.5) * float(contrast) + 127.5
     rgb = np.clip(rgb * float(brightness), 0, 255)
     cw = max(0, int(coast_w))

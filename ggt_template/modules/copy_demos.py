@@ -53,7 +53,7 @@ def _cam_key(mod, t, fallback, hold_start=1.0):
     return tuple(cam[:3])
 
 
-def _caption(text, a, b, y=1370, fs=50, col=None, host=None, weight=500, stroke=2,
+def _caption(text, a, b, y=1370, fs=50, col=None, host=None, weight=400, stroke=3,
              rec=None):
     if rec and rec.get('caption'):
         cap = rec['caption']
@@ -84,9 +84,16 @@ def _caption(text, a, b, y=1370, fs=50, col=None, host=None, weight=500, stroke=
                     best_err, best_fs = err, trial
             fs = best_fs
     if rec and rec.get('caption_rgb'):
-        col = col or tuple(int(x) for x in rec['caption_rgb'])
-    col = col or (222, 226, 232)
-    fit_box = rec.get('caption') if rec else None
+        raw = [float(x) for x in rec['caption_rgb']]
+        # measured fill is already grey-white; pull 8% toward a cooler mid-grey
+        # so we don't read as bold paper-white against the clouds.
+        col = col or tuple(int(round(c * 0.92 + 180 * 0.08)) for c in raw)
+    col = col or (208, 212, 218)
+    fit_box = dict(rec['caption']) if rec and rec.get('caption') else None
+    if fit_box:
+        # detected box includes the dark halo; draw the fill a touch smaller
+        fit_box['h'] = max(8, int(round(float(fit_box.get('h') or 38) * 0.97)))
+        fit_box['w'] = max(8, int(round(float(fit_box.get('w') or 200) * 0.99)))
     return extras.KineticTrail(text, a=a, b=b, anchor=(W / 2, y), fs=fs, col=col,
                                font_path=COPY_CAPTION_FONT, stroke=stroke, weight=weight,
                                host=host, fit_box=fit_box)
@@ -140,7 +147,7 @@ def plan_flow():
     pkw = dict(res=recg.get('basemap_res') or rec68.get('basemap_res') or '50m',
                simplify_deg=recg.get('simplify_deg') if recg.get('simplify_deg') is not None
                else rec68.get('simplify_deg') or 0.0,
-               relief=0.26)
+               relief=0.18, land_mix=0.74)
     if recg.get('land_rgb'):
         pkw['land_rgb'] = tuple(int(x) for x in recg['land_rgb'])
     if recg.get('sea_rgb'):
@@ -160,7 +167,7 @@ def plan_flow():
     ]
     # Orange eastbound toward Japan (Iberia / Med / Red Sea / India / Japan)
     orange = [
-        {'lon': -97.0, 'lat': 27.8}, {'lon': -80.5, 'lat': 25.4},
+        {'lon': -80.0, 'lat': 25.3},
         {'lon': -62.0, 'lat': 26.0}, {'lon': -40.0, 'lat': 28.0},
         {'lon': -18.0, 'lat': 32.0}, {'lon': -9.1, 'lat': 38.7},
         {'lon': -5.8, 'lat': 36.0}, {'lon': 12.0, 'lat': 36.5},
@@ -175,7 +182,7 @@ def plan_flow():
              ship_frac=0.46),
         dict(id='east_japan', role='primary_red_sea', waypoints=orange,
              volume=4.0, volume_by_year={2024: 4.0}, chokepoints=[],
-             ship_frac=0.08),
+             ship_frac=0.012),
     ], 0.25, TOTAL, year=2024, highlight=None, host=el)
     for name in ('Spain', 'Portugal', 'Japan'):
         try:
