@@ -129,6 +129,8 @@ def _clouds(mod, t_a, t_b, host, fallback_preset='brazil_puff'):
         kw['puff_cells'] = float(rec['puff_cells'])
     if rec.get('clear_contour'):
         kw['clear_contour'] = rec['clear_contour']
+    if rec.get('hole_inset') is not None:
+        kw['hole_inset'] = float(rec['hole_inset'])
     extras.CloudVignette(fallback_preset, t_a, t_b, host=host, **kw)
 
 

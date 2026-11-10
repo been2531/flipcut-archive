@@ -479,7 +479,8 @@
       ],
       "coast_smooth_method": "offset",
       "coast_smooth_px": -1.0,
-      "ne_floor_note": "offset -1 px (chamfer min vs listed smoothers; gauss/close/openclose all worse than raw)"
+      "ne_floor_note": "offset -1 px (chamfer min vs listed smoothers; gauss/close/openclose all worse than raw)",
+      "hole_inset": 18.0
     },
     "6.8": {
       "fog_frac": 0.5821108217592592,

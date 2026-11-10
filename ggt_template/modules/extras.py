@@ -1219,8 +1219,30 @@ def _window_cover(h, w, window, softness=0.35, irreg=None):
     return np.clip(edge, 0.0, 1.0), ell
 
 
-def _contour_cover(h, w, contour, softness=0.35, irreg=None):
-    """Soft cloud cover = 1 outside a measured clear-region contour (0-1 xy)."""
+def _chaikin(pts, rounds=5):
+    """Corner-cutting so long polygon chords become a smooth loop."""
+    pts = [(float(x), float(y)) for x, y in pts]
+    if len(pts) < 3:
+        return pts
+    for _ in range(int(rounds)):
+        out = []
+        n = len(pts)
+        for i in range(n):
+            p = pts[i]
+            q = pts[(i + 1) % n]
+            out.append((0.75 * p[0] + 0.25 * q[0], 0.75 * p[1] + 0.25 * q[1]))
+            out.append((0.25 * p[0] + 0.75 * q[0], 0.25 * p[1] + 0.75 * q[1]))
+        pts = out
+    return pts
+
+
+def _contour_cover(h, w, contour, softness=0.35, irreg=None, hole_inset=0.0):
+    """Soft organic cloud cover = 1 outside a blob fitted to the contour.
+
+    Straight simplify-chords (t25 top-left diagonal, boxy hole band) are
+    rounded by Chaikin smoothing, a large open/close, and a noisy signed
+    distance so the hole reads as a puffy blob, not a polygon.
+    """
     mask = Image.new('L', (w, h), 0)
     pts = []
     for p in contour:
@@ -1228,18 +1250,35 @@ def _contour_cover(h, w, contour, softness=0.35, irreg=None):
             continue
         pts.append((float(p[0]) * w, float(p[1]) * h))
     if len(pts) >= 3:
+        pts = _chaikin(pts, rounds=5)
         ImageDraw.Draw(mask).polygon(pts, fill=255)
-    # Round any leftover straight contour edges (frame-top clips, simplify
-    # chords) before blurring so the hole reads as a soft blob, not a box.
-    mask = mask.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.MinFilter(9))
-    rad = max(3.0, float(softness) * h * 0.14)
-    blur = mask.filter(ImageFilter.GaussianBlur(radius=rad))
-    clear = np.asarray(blur, np.float32) / 255.0
-    if irreg is not None:
-        clear = np.clip(clear + (irreg - 0.5) * 0.18, 0.0, 1.0)
-    cover = 1.0 - clear
-    # No rectangular frame fade — that drew a hard left/top box around the
-    # lighter clear region. The blurred contour alone is the soft blob.
+    # Large rounding, then a heavy blur+rethreshold so long simplify-chords
+    # (t25 top-left diagonal, boxy hole band) collapse into an oval blob.
+    k = 41
+    mask = mask.filter(ImageFilter.MaxFilter(k)).filter(ImageFilter.MinFilter(k))
+    mask = mask.filter(ImageFilter.MinFilter(k)).filter(ImageFilter.MaxFilter(k))
+    arr = np.asarray(mask, np.float32) / 255.0
+    try:
+        from scipy.ndimage import distance_transform_edt, gaussian_filter
+        arr = gaussian_filter(arr, sigma=52.0)
+        arr = (arr > 0.42).astype(np.float32)
+        inside = arr > 0.5
+        if inside.any() and (~inside).any():
+            sdf = distance_transform_edt(inside) - distance_transform_edt(~inside)
+            if irreg is not None:
+                wobble = gaussian_filter(np.asarray(irreg, np.float32) - 0.5, sigma=26.0)
+                sdf = sdf + wobble * 56.0
+            inset = float(hole_inset or 0.0)
+            if inset:
+                sdf = sdf - inset
+            fade = max(12.0, float(softness) * h * 0.10)
+            arr = 1.0 / (1.0 + np.exp(-sdf / fade))
+    except Exception:
+        rad = max(10.0, float(softness) * h * 0.16)
+        arr = np.asarray(mask.filter(ImageFilter.GaussianBlur(radius=rad)), np.float32) / 255.0
+        if irreg is not None:
+            arr = np.clip(arr + (irreg - 0.5) * 0.22, 0.0, 1.0)
+    cover = 1.0 - arr
     return np.clip(cover, 0.0, 1.0)
 
 
@@ -1303,22 +1342,29 @@ def _mirror_tile(arr, h, w, ox=0, oy=0):
 
 
 def _rotate_place(lum, h, w, rng):
-    """Random rotation + offset crop. Mirror-pad so rotation never forms a tiled grid."""
+    """Random rotation + offset crop without black wedges or a tiled grid.
+
+    A 3×3 mirror mosaic is rotated so vacated corners are filled by
+    neighbouring tiles; the crop stays in the centre third.
+    """
     src = np.asarray(lum, np.float32)
     if src.ndim != 2:
         src = src[:, :, 0]
-    need = int(np.hypot(h, w)) + 16
-    padded = _mirror_tile(
-        src, max(need, src.shape[0]), max(need, src.shape[1]),
-        ox=int(rng.randint(0, max(1, src.shape[1]))),
-        oy=int(rng.randint(0, max(1, src.shape[0]))),
-    )
-    im = Image.fromarray(np.clip(padded, 0, 255).astype(np.uint8), 'L')
+    rows = []
+    for i in range(3):
+        band = src if (i % 2 == 0) else src[::-1]
+        tiles = [band if (j % 2 == 0) else band[:, ::-1] for j in range(3)]
+        rows.append(np.concatenate(tiles, axis=1))
+    mosaic = np.concatenate(rows, axis=0)
+    im = Image.fromarray(np.clip(mosaic, 0, 255).astype(np.uint8), 'L')
     ang = float(rng.uniform(0.0, 360.0))
     rot = im.rotate(ang, resample=Image.BILINEAR, expand=False)
     ra = np.asarray(rot, np.float32)
-    oy = int(rng.randint(0, max(1, ra.shape[0] - h)))
-    ox = int(rng.randint(0, max(1, ra.shape[1] - w)))
+    mh, mw = ra.shape[:2]
+    y0_min, y0_max = mh // 3, max(mh // 3, 2 * mh // 3 - h)
+    x0_min, x0_max = mw // 3, max(mw // 3, 2 * mw // 3 - w)
+    oy = int(rng.randint(y0_min, y0_max + 1)) if y0_max > y0_min else max(0, (mh - h) // 2)
+    ox = int(rng.randint(x0_min, x0_max + 1)) if x0_max > x0_min else max(0, (mw - w) // 2)
     return ra[oy:oy + h, ox:ox + w]
 
 
@@ -1345,10 +1391,11 @@ def _photo_height_field(h, w, seed, puff_px=133.0):
     # breaks up structure without flattening valleys.
     for extra in fields[1:]:
         acc = 0.78 * acc + 0.22 * extra
-    lo, hi = np.percentile(acc, [10, 90])
+    lo, hi = np.percentile(acc, [8, 92])
     n = np.clip((acc - float(lo)) / max(float(hi - lo), 1e-3), 0.0, 1.0)
-    # Painterly deck: larger, softer, lower-contrast puffs (not a high-contrast carpet).
-    n = np.clip(0.30 + 0.54 * n, 0.0, 1.0)
+    # Keep the 1.8× / rotated tiles, but restore 뭉글뭉글 range: bright rims
+    # and dark crevices. 0.30+0.54 collapsed this into a faint haze.
+    n = np.clip(0.12 + 0.76 * n, 0.0, 1.0)
     return n.astype(np.float32)
 
 
@@ -1391,7 +1438,7 @@ def draw_clouds(fr, view, e, t):
     preset = dict(CLOUD_PRESETS.get(e.get('preset') or 'brazil_puff') or CLOUD_PRESETS['brazil_puff'])
     for k in ('density', 'softness', 'color', 'window', 'drift', 'alpha',
               'target_coverage', 'lit', 'belly', 'seed', 'puff_cells', 'match_rgb',
-              'clear_contour'):
+              'clear_contour', 'hole_inset'):
         if e.get(k) is not None:
             preset[k] = e[k]
     h2, w2 = H // 2, W // 2
@@ -1420,7 +1467,8 @@ def draw_clouds(fr, view, e, t):
         # high-contrast puffs do not scallop a sparkling rim.
         soft = max(float(preset.get('softness') or 0.42), 0.42)
         irreg = 0.5 + (density - 0.5) * 0.35
-        cover = _contour_cover(h2, w2, contour, softness=soft, irreg=irreg)
+        cover = _contour_cover(h2, w2, contour, softness=soft, irreg=irreg,
+                              hole_inset=float(preset.get('hole_inset') or 0.0))
         ell = None
         # Search coverage is low-res alpha>0.20; classify() after 0.97-alpha
         # + blur reads ~6–8 pp lower. Aim high so the final frame lands inside ±5 pp.
@@ -1429,7 +1477,7 @@ def draw_clouds(fr, view, e, t):
         # Floor is applied AFTER the search, so do not overshoot: overshoot
         # plus a search that saw the floor used to enlarge the visual hole
         # (Caribbean/SA showing through t30).
-        cover_comp = 1.26
+        cover_comp = 1.42
     else:
         cover, ell = _window_cover(h2, w2, window, softness=preset.get('softness') or 0.38,
                                   irreg=density)
@@ -1450,7 +1498,7 @@ def draw_clouds(fr, view, e, t):
         # AFTER the coverage search so the floor cannot enlarge the hole.
         # Start the floor past the hole rim so the ship/cape stay visible;
         # reach full opacity by cover≈0.75 (Caribbean/SA, frame top).
-        outside = np.clip((cover - 0.70) / 0.22, 0.0, 1.0)
+        outside = np.clip((cover - 0.66) / 0.22, 0.0, 1.0)
         outside = outside * outside * (3.0 - 2.0 * outside)
         return np.clip(np.maximum(a, outside * 0.992), 0.0, 1.0)
     if 0.05 < target < 0.95:
@@ -1471,13 +1519,13 @@ def draw_clouds(fr, view, e, t):
         alpha_n = _with_floor(_alpha_natural(0.28))
     lit = np.array(preset.get('lit') or (88, 100, 116), np.float32)
     belly = np.array(preset.get('belly') or preset.get('color') or (46, 56, 70), np.float32)
-    # Keep measured lit/belly. Photos already have natural rim/valley relief;
-    # forcing a 28–32 gap made a high-contrast tiled carpet.
+    # Photos keep measured hues but need a real rim/crevice gap so the
+    # deck is opaque 뭉글뭉글, not a mid-grey haze.
     mid = 0.5 * (lit + belly)
-    gap = 12.0 if photo_n is not None else 28.0
-    gap_b = 14.0 if photo_n is not None else 32.0
-    lit = np.clip(mid + np.maximum(lit - mid, gap), 50, 165)
-    belly = np.clip(mid - np.maximum(mid - belly, gap_b), 22, 100)
+    gap = 24.0 if photo_n is not None else 28.0
+    gap_b = 30.0 if photo_n is not None else 32.0
+    lit = np.clip(mid + np.maximum(lit - mid, gap), 48, 170)
+    belly = np.clip(mid - np.maximum(mid - belly, gap_b), 18, 95)
     if photo_n is not None:
         rgb = _tint_photo_n(photo_n, lit, belly)
     else:
@@ -1504,33 +1552,36 @@ def draw_clouds(fr, view, e, t):
             rgb = rgb + (target - trend)[:, None, None]
     except Exception:
         pass
-    # Photos already have natural rim relief; unsharp made a high-contrast carpet
-    # and rang a bright edge at the hole. Billow fallback still needs a lift.
-    if photo_n is None:
-        try:
-            from scipy.ndimage import gaussian_filter
-            blur = gaussian_filter(rgb, sigma=(11.0, 11.0, 0))
-            rgb = np.clip(blur + 1.35 * (rgb - blur), 0, 255)
-        except Exception:
-            pass
-    # Kill the teal halo at the clear-hole rim: the mid-alpha band used to
-    # composite slate over bright teal sea and read as a ring. Darken and
-    # soften alpha there so the map fades into the deck.
+    # Clarity on the plate (unsharp) restores lit rims and dark crevices.
+    # Mask it toward the opaque exterior so it does not ring the hole edge.
+    try:
+        from scipy.ndimage import gaussian_filter
+        sig = 7.0 if photo_n is not None else 11.0
+        amt = 1.15 if photo_n is not None else 1.35
+        blur = gaussian_filter(rgb, sigma=(sig, sig, 0))
+        sharp = np.clip(blur + amt * (rgb - blur), 0, 255)
+        w = np.clip((cover - 0.28) / 0.42, 0.0, 1.0)[:, :, None]
+        rgb = rgb * (1.0 - w) + sharp * w
+        # Extra crevice darkening on low height so valleys read as gaps, not haze.
+        if photo_n is not None:
+            n3 = photo_n[:, :, None]
+            rgb = rgb * (0.76 + 0.24 * n3)
+    except Exception:
+        pass
+    # Mild hole-rim soften only — the previous 0.28 slate mix flattened puffs
+    # into a translucent band around the hole.
     try:
         from scipy.ndimage import gaussian_filter
         rim = np.clip(1.0 - np.abs(cover - 0.42) / 0.34, 0.0, 1.0)
-        slate = np.array(preset.get('match_rgb') or preset.get('color') or (67, 79, 94), np.float32)
-        rgb = rgb * (1.0 - 0.28 * rim[:, :, None]) + slate[None, None, :] * (0.28 * rim[:, :, None])
-        a_blur = gaussian_filter(alpha_n, sigma=4.5)
-        alpha_n = alpha_n * (1.0 - 0.60 * rim) + a_blur * (0.60 * rim)
+        a_blur = gaussian_filter(alpha_n, sigma=3.0)
+        alpha_n = alpha_n * (1.0 - 0.35 * rim) + a_blur * (0.35 * rim)
     except Exception:
         pass
     layer = np.zeros((h2, w2, 4), np.uint8)
     layer[:, :, :3] = np.clip(rgb, 0, 255).astype(np.uint8)
-    layer[:, :, 3] = np.clip(alpha_n * 255.0 * float(preset.get('alpha') or 0.97) * al, 0, 255).astype(np.uint8)
+    layer[:, :, 3] = np.clip(alpha_n * 255.0 * float(preset.get('alpha') or 0.99) * al, 0, 255).astype(np.uint8)
     ov = Image.fromarray(layer, 'RGBA').resize((W, H), Image.BILINEAR)
-    # Slightly softer than the carpet look; 2.2 px dissolved rims into fog.
-    ov = ov.filter(ImageFilter.GaussianBlur(radius=1.15 if photo_n is not None else 0.9))
+    ov = ov.filter(ImageFilter.GaussianBlur(radius=0.55 if photo_n is not None else 0.9))
     fr.alpha_composite(ov)
 
 

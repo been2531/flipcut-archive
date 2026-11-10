@@ -17,7 +17,8 @@ from .core import W, H, Cam, HOLD_PAN_H_S, ROOT
 from .copy_metric import (compare, gate, overlay_sheet, cloud_crop_sheet, SSIM_PASS,
                           MAE_PASS, CHAMFER_PASS_PX, CHAMFER_PASS_FRAC,
                           CHAMFER_MED_PASS_PX, CHAMFER_P90_PASS_PX,
-                          CHAMFER_P90_FLOOR_SLACK_PX, p90_pass_limit, med_pass_limit)
+                          CHAMFER_P90_FLOOR_SLACK_PX, p90_pass_limit, med_pass_limit,
+                          CLOUD_CONTRAST_TOL, cloud_local_contrast)
 
 REG_PATH = ROOT / 'data' / 'copy_register.json'
 QA = ROOT / 'QA'
@@ -698,6 +699,12 @@ def extra_metrics(copy_im, ref_im, cam=None, rec=None):
     if cloudy:
         out['fog_frac_ref'] = float(rcls['cloud'].mean())
         out['fog_frac_copy'] = float(ccls['cloud'].mean())
+        cr = cloud_local_contrast(ref_im, rcls['cloud'])
+        cc = cloud_local_contrast(copy_im, ccls['cloud'])
+        if cr is not None:
+            out['cloud_contrast_ref'] = cr
+        if cc is not None:
+            out['cloud_contrast_copy'] = cc
     clear = ~rcls['cloud'] if float(rcls['cloud'].mean()) >= 0.12 else np.ones_like(rcls['land'])
     # Prefer visible (classified) coasts in the clear region — this is what
     # the overlay shows. Fall back to NE vector land vs ref if copy land is empty.
@@ -811,6 +818,7 @@ def render_overlays(data=None, modules=None):
             row = dict(module=mod, t=float(t), ref=refn, **{k: met[k] for k in met
                        if k in ('ssim', 'mae', 'hist', 'pass', 'edge_iou', 'land_iou',
                                 'caption_iou', 'fog_frac_ref', 'fog_frac_copy', 'cloud_ssim',
+                                'cloud_contrast_ref', 'cloud_contrast_copy',
                                 'coast_chamfer', 'coast_chamfer_med', 'coast_chamfer_p90',
                                 'coast_chamfer_worst', 'ne_floor_p90', 'ne_floor_med',
                                 'p90_limit', 'med_limit')})
@@ -823,6 +831,7 @@ def render_overlays(data=None, modules=None):
                   f'edgeIoU={met.get("edge_iou")} capIoU={met.get("caption_iou")} '
                   f'fog={met.get("fog_frac_ref")}/{met.get("fog_frac_copy")} '
                   f'cloudSSIM={met.get("cloud_ssim")} '
+                  f'cCon={met.get("cloud_contrast_ref")}/{met.get("cloud_contrast_copy")} '
                   f'floor_p90={met.get("ne_floor_p90")} lim={met.get("p90_limit")} '
                   f'{"PASS" if met["pass"] else "FAIL"}', flush=True)
         overlay_sheet(pairs, QA / f'{mod}_copy_overlay.jpg',
@@ -879,7 +888,8 @@ def write_metric_files(report):
                              coast_chamfer_mean_reported=True,
                              coast_chamfer_px=CHAMFER_PASS_PX,
                              coast_chamfer_frac=CHAMFER_PASS_FRAC,
-                             caption_iou=0.80, coverage_tol=0.05),
+                             caption_iou=0.80, coverage_tol=0.05,
+                             cloud_contrast_tol=CLOUD_CONTRAST_TOL),
                    modules=report)
     dest_json.write_text(json.dumps(payload, indent=2, default=str))
     lines = ['# Stage A copy metric', '',
@@ -887,21 +897,25 @@ def write_metric_files(report):
              f'≤ max({CHAMFER_MED_PASS_PX:.2f} px, NE-structural-floor median) '
              f'AND p90 ≤ max({CHAMFER_P90_PASS_PX:.0f}, NE-structural-floor p90 + '
              f'{CHAMFER_P90_FLOOR_SLACK_PX:.0f}) '
-             'AND caption IoU ≥ 0.80 AND (if ref clouds ≥ 20%) coverage within ±5 pp. '
+             'AND caption IoU ≥ 0.80 AND (if ref clouds ≥ 20%) coverage within ±5 pp '
+             'AND cloud-region local-contrast (high-pass std) within ±15% of the ref. '
              'The NE-structural-floor is the chamfer of the style-smoothed NE land '
              'mask vs the classified ref at the locked camera (see HARVEST_SPEC). '
              'Mean chamfer is reported but not gated (long tails from islands / leftover ink). '
              'Edge-IoU @ 6 px is reported but not a gate (see HARVEST_SPEC projection test).',
              'A bright diff is a fail. Clouds must read as puffy cumulus, not flat fog.',
              '']
-    lines.append('| module | t | SSIM | MAE | med | p90 | p90 lim | floor p90 | mean | edgeIoU | capIoU | fog ref/copy | cloudSSIM | gate |')
-    lines.append('|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---|---:|---|')
+    lines.append('| module | t | SSIM | MAE | med | p90 | p90 lim | floor p90 | mean | edgeIoU | capIoU | fog ref/copy | cloudSSIM | cCon ref/copy | gate |')
+    lines.append('|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---|---:|---|---:|---|')
     for mod, rows in report.items():
         for r in rows:
             fog = ''
             if r.get('fog_frac_ref') is not None:
                 fog = f"{100*r['fog_frac_ref']:.1f}% / {100*r.get('fog_frac_copy', 0):.1f}%"
             cs = '' if r.get('cloud_ssim') is None else f"{r['cloud_ssim']:.3f}"
+            ccon = ''
+            if r.get('cloud_contrast_ref') is not None:
+                ccon = f"{r['cloud_contrast_ref']:.2f}/{r.get('cloud_contrast_copy', 0):.2f}"
             ei = '' if r.get('edge_iou') is None else f"{r['edge_iou']:.3f}"
             ci = '' if r.get('caption_iou') is None else f"{r['caption_iou']:.3f}"
             med = '' if r.get('coast_chamfer_med') is None else f"{r['coast_chamfer_med']:.2f}px"
@@ -912,7 +926,7 @@ def write_metric_files(report):
             flag = 'PASS' if r.get('pass') else 'FAIL'
             lines.append(
                 f"| {mod} | {r['t']:.1f} | {r['ssim']:.3f} | {r['mae']:.3f} | "
-                f"{med} | {p90} | {lim} | {flo} | {ch} | {ei} | {ci} | {fog} | {cs} | **{flag}** |")
+                f"{med} | {p90} | {lim} | {flo} | {ch} | {ei} | {ci} | {fog} | {cs} | {ccon} | **{flag}** |")
     dest_md.write_text('\n'.join(lines) + '\n')
     return dest_json, dest_md
 

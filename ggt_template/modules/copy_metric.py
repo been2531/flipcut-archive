@@ -8,6 +8,7 @@ Pass bar (all required; a bright diff is a fail):
   coastline p90 chamfer    <=  max(24 px, NE-structural-floor p90 + 6)
   caption bbox IoU         >=  0.80
   cloud coverage (if ref fog >= 20%) within +/- 5 pp
+  cloud-region local-contrast (std of a high-pass) within +/- 15% of the ref
 Edge-IoU @ 6 px is still reported but is no longer a gate: mercator,
 orthographic, nsper and tpers all topped out under ~0.31 (HARVEST_SPEC).
 A module passes Stage A only when every paired timestamp meets every gate.
@@ -35,6 +36,8 @@ CAPTION_IOU_PASS = 0.80
 COVERAGE_TOL = 0.05
 CLOUD_REF_MIN = 0.20  # only enforce coverage when the ref is actually cloudy
 CLOUD_SSIM_PASS = 0.60  # our own texture; 1.0 would mean we pasted the ref
+CLOUD_CONTRAST_TOL = 0.15  # |copy/ref - 1| of high-pass std in the cloud region
+CLOUD_HP_SIGMA = 14.0      # puff-scale high-pass at full resolution
 EDGE_DILATE_PX = 6  # full-res coastline band; see copy_register.EDGE_DILATE_PX
 
 
@@ -105,6 +108,21 @@ def med_pass_limit(met):
     return max(float(CHAMFER_MED_PASS_PX), float(floor))
 
 
+
+def cloud_local_contrast(rgb, mask, sigma=CLOUD_HP_SIGMA):
+    """Std of a puff-scale high-pass in `mask`. None if the region is too small."""
+    from scipy.ndimage import gaussian_filter
+    arr = np.asarray(rgb.convert('RGB') if hasattr(rgb, 'convert') else rgb, np.float32)
+    if arr.ndim != 3:
+        return None
+    lum = arr[:, :, 0] * 0.299 + arr[:, :, 1] * 0.587 + arr[:, :, 2] * 0.114
+    hp = lum - gaussian_filter(lum, sigma=float(sigma))
+    m = np.asarray(mask, dtype=bool)
+    if m.shape != hp.shape or int(m.sum()) < 400:
+        return None
+    return float(hp[m].std())
+
+
 def gate(met):
     """Every numeric gate must hold. Missing extras default to pass (N/A)."""
     if float(met.get('ssim') or 0) < SSIM_PASS:
@@ -130,6 +148,11 @@ def gate(met):
         cs = met.get('cloud_ssim')
         if cs is not None and float(cs) < CLOUD_SSIM_PASS:
             return False
+        cr = met.get('cloud_contrast_ref')
+        cc = met.get('cloud_contrast_copy')
+        if cr is not None and cc is not None and float(cr) > 1e-3:
+            if abs(float(cc) / float(cr) - 1.0) > CLOUD_CONTRAST_TOL:
+                return False
     return True
 
 
