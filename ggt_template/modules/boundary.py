@@ -173,12 +173,83 @@ def corridor_poly(pts, half_w_deg=0.55):
     return left + list(reversed(right))
 
 
-def country_rings(name='Egypt'):
-    """Real Natural Earth admin-0 exterior rings (no kite hulls)."""
-    doc = load_json('ne_rings.json')
-    rings = doc['countries'][name]['admin0']
-    out = [[(float(x), float(y)) for x, y in ring] for ring in rings if len(ring) >= 3]
+_NE_CACHE = {}
+_NE_SHP = '/tmp/ne/ne_10m_admin_0_countries.shp'
+
+
+def _rings_from_geom(geom, simplify=0.03):
+    try:
+        geom = geom.simplify(simplify, preserve_topology=True)
+    except Exception:
+        pass
+    out = []
+    geoms = getattr(geom, 'geoms', None) or [geom]
+    for g in geoms:
+        try:
+            ext = list(g.exterior.coords)
+        except Exception:
+            continue
+        if len(ext) >= 3:
+            out.append([(float(x), float(y)) for x, y in ext])
     return out
+
+
+def _load_ne_admin0(name):
+    """Load a named admin-0 country from the Natural Earth 10m shapefile."""
+    if name in _NE_CACHE:
+        return _NE_CACHE[name]
+    import shapefile
+    from shapely.geometry import shape
+    r = shapefile.Reader(_NE_SHP)
+    fields = [f[0] for f in r.fields[1:]]
+    target = name.strip().lower()
+    found = None
+    for rec, shp in zip(r.iterRecords(), r.iterShapes()):
+        d = dict(zip(fields, rec))
+        aliases = {str(d.get(k) or '').strip().lower()
+                   for k in ('ADMIN', 'NAME', 'NAME_EN', 'NAME_LONG', 'GEOUNIT')}
+        if target in aliases:
+            found = shape(shp.__geo_interface__)
+            break
+    if found is None:
+        raise KeyError(f'country_rings: {name!r} not in ne_rings.json or {_NE_SHP}')
+    rings = _rings_from_geom(found)
+    if not rings:
+        raise KeyError(f'country_rings: {name!r} produced no rings')
+    _NE_CACHE[name] = rings
+    return rings
+
+
+def country_rings(name='Egypt'):
+    """Real Natural Earth admin-0 exterior rings (no kite hulls).
+
+    Egypt is vendored in data/ne_rings.json. Other names (Japan, Russia, …)
+    are loaded on demand from the public-domain NE 10m shapefile.
+    """
+    doc = load_json('ne_rings.json')
+    if name in doc.get('countries', {}):
+        rings = doc['countries'][name]['admin0']
+        return [[(float(x), float(y)) for x, y in ring] for ring in rings if len(ring) >= 3]
+    if name == 'Manchuria':
+        # Ref4 f_0169 fills northeast China, not all of China.
+        from shapely.geometry import box
+        import shapefile
+        from shapely.geometry import shape
+        r = shapefile.Reader(_NE_SHP)
+        fields = [f[0] for f in r.fields[1:]]
+        china = None
+        for rec, shp in zip(r.iterRecords(), r.iterShapes()):
+            d = dict(zip(fields, rec))
+            if str(d.get('ADMIN') or '').strip() == 'China':
+                china = shape(shp.__geo_interface__)
+                break
+        if china is None:
+            raise KeyError('China not in NE shapefile')
+        geom = china.intersection(box(115.0, 38.0, 138.0, 55.5))
+        rings = _rings_from_geom(geom, simplify=0.04)
+        _NE_CACHE[name] = rings
+        return rings
+    return _load_ne_admin0(name)
 
 
 def nile_subject_rings():

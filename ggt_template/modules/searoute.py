@@ -217,6 +217,97 @@ def sea_path(lon1, lat1, lon2, lat2, n_seg=20):
     return path
 
 
+def _bearing(a, b):
+    lo1, la1 = math.radians(a[0]), math.radians(a[1])
+    lo2, la2 = math.radians(b[0]), math.radians(b[1])
+    dlo = lo2 - lo1
+    x = math.sin(dlo) * math.cos(la2)
+    y = math.cos(la1) * math.sin(la2) - math.sin(la1) * math.cos(la2) * math.cos(dlo)
+    return math.atan2(x, y)
+
+
+def _turn_deg(a, b, c):
+    d = abs(math.degrees(_bearing(b, c) - _bearing(a, b)))
+    return min(d, 360.0 - d)
+
+
+def path_max_turn_per_km(path):
+    """Worst vertex turn (degrees) / mean adjacent segment length (km)."""
+    worst = 0.0
+    for i in range(1, len(path) - 1):
+        turn = _turn_deg(path[i - 1], path[i], path[i + 1])
+        km = 0.5 * (_haversine(path[i - 1], path[i]) + _haversine(path[i], path[i + 1]))
+        worst = max(worst, turn / max(km, 1.0))
+    return worst
+
+
+def smooth_sea_path(path, iterations=3):
+    """Chaikin corner-cutting that refuses to cut inland (coast-buffer check)."""
+    if not path or len(path) < 3:
+        return list(path or [])
+    orig = [(float(a), float(b)) for a, b in path]
+    orig_land = land_fraction(orig, samples=min(80, max(20, len(orig))))
+    pts = orig
+    for _ in range(max(1, int(iterations))):
+        nxt = [pts[0]]
+        for a, b in zip(pts, pts[1:]):
+            nxt.append((0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1]))
+            nxt.append((0.25 * a[0] + 0.75 * b[0], 0.25 * a[1] + 0.75 * b[1]))
+        nxt.append(pts[-1])
+        pts = nxt
+    cleaned = [pts[0]]
+    for lo, la in pts[1:-1]:
+        if not is_ocean(lo, la):
+            slo, sla = _snap_ocean(lo, la, max_r=1.2)
+            if _haversine((lo, la), (slo, sla)) > 80:
+                continue
+            lo, la = slo, sla
+            if not is_ocean(lo, la):
+                continue
+        cleaned.append((float(lo), float(la)))
+    cleaned.append(pts[-1])
+    # min spacing ~10 km so residual stairs do not register as hairpins
+    spaced = [cleaned[0]]
+    for p in cleaned[1:]:
+        if _haversine(spaced[-1], p) < 10.0:
+            continue
+        spaced.append(p)
+    if _haversine(spaced[-1], cleaned[-1]) > 0.5:
+        spaced.append(cleaned[-1])
+    # despike: drop a vertex whose turn is sharp and whose legs are short,
+    # when the shortcut stays over water (coast-buffer preserving)
+    pts = spaced
+    changed = True
+    guard = 0
+    while changed and guard < 8:
+        changed = False
+        guard += 1
+        nxt = [pts[0]]
+        i = 1
+        while i < len(pts) - 1:
+            turn = _turn_deg(pts[i - 1], pts[i], pts[i + 1])
+            d_in = _haversine(pts[i - 1], pts[i])
+            d_out = _haversine(pts[i], pts[i + 1])
+            if turn > 40.0 and d_in < 40.0 and d_out < 40.0:
+                hop = [pts[i - 1], pts[i + 1]]
+                if land_fraction(hop, samples=5) <= 0.20:
+                    # skip this vertex
+                    i += 1
+                    changed = True
+                    continue
+            nxt.append(pts[i])
+            i += 1
+        nxt.append(pts[-1])
+        pts = nxt
+    out = pts
+    if len(out) < 3:
+        return orig
+    new_land = land_fraction(out, samples=min(80, max(20, len(out))))
+    if new_land > orig_land + 0.02:
+        return orig
+    return out
+
+
 def sea_chain(lls, n_seg=20):
     path = []
     for a, b in zip(lls, lls[1:]):
@@ -225,7 +316,8 @@ def sea_chain(lls, n_seg=20):
             path.extend(seg[1:])
         else:
             path.extend(seg)
-    return path or list(lls)
+    raw = path or list(lls)
+    return smooth_sea_path(raw)
 
 
 def is_ocean_arr(lons, lats):

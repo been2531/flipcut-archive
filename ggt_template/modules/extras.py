@@ -26,6 +26,8 @@ KIND_SHAPEDROP = 'factory_shapedrop'
 KIND_INSET = 'factory_inset'
 KIND_STATPILLS = 'factory_statpills'
 KIND_MERIDIAN = 'factory_meridian'
+KIND_GRADE = 'factory_grade'
+KIND_CLOUDS = 'factory_clouds'
 
 MONTHS = ['January','February','March','April','May','June',
           'July','August','September','October','November','December']
@@ -350,10 +352,12 @@ def draw_medallion(fr, view, e, t):
     paste(fr, im, x, y, al, sc)
 
 
-def KineticTrail(text, a, b, anchor=None, fs=40, col=None, host=None):
+def KineticTrail(text, a, b, anchor=None, fs=40, col=None, host=None,
+                 font_path=None, stroke=6):
     e = dict(kind=KIND_KINETIC, text=str(text), a=a, b=b,
              anchor=anchor or (W / 2, H * 0.58), fs=int(fs),
-             col=tuple(col or GOLD), txt=text, layer='top', chrome=True)
+             col=tuple(col or GOLD), txt=text, layer='top', chrome=True,
+             font_path=font_path, stroke=int(stroke))
     return _emit(e, host)
 
 
@@ -371,7 +375,7 @@ def draw_kinetic(fr, view, e, t):
     if not shown:
         return
     fs = max(36, int(e.get('fs') or 40))
-    spr = text_sprite(shown, size=fs, col=e.get('col') or GOLD, stroke=6)
+    spr = text_sprite(shown, size=fs, col=e.get('col') or GOLD, stroke=int(e.get('stroke') or 6), font_path=e.get('font_path'))
     ax, ay = e.get('anchor') or (W / 2, H * 0.58)
     # keep above caption band (CAPGAP: bottom < 1500-77... caption ~1400)
     ay = min(ay, 1288)
@@ -403,26 +407,62 @@ def draw_caliper(fr, view, e, t):
     d.line([(x1 - px, y1 - py), (x1 + px, y1 + py)], fill=col, width=5)
     fr.alpha_composite(ov)
     mx, my = (x0 + x1) / 2, (y0 + y1) / 2
-    # number sits well off the measuring line (rotation = 0) and away from any avoid-point
-    clear = 72
-    nx, ny = px / 14.0, py / 14.0  # unit perpendicular (px,py length is 14)
-    c1 = (mx + nx * clear, my + ny * clear)
-    c2 = (mx - nx * clear, my - ny * clear)
+    # label-collision solver: try both sides, several offsets and along-shifts
+    # so a wide "39 km" sprite cannot sit under the Hormuz node (half-width ~80 px)
+    nx, ny = px / 14.0, py / 14.0  # unit perpendicular
+    tx, ty = -ny, nx                 # unit tangent along the measuring line
+    fs = max(42, int(e.get('fs') or 48))
+    spr = text_sprite(str(e.get('text') or ''), size=fs, col=e.get('col') or WHITE, stroke=7)
+    from .core import SAFE_X0, SAFE_Y0, SAFE_X1, SAFE_Y1
+    from . import labels
+    avoids = [list(b) for b in (e.get('avoid_boxes') or [])]
     avoid = e.get('avoid')
     if avoid:
         ax, ay = avoid
-        d1 = (c1[0] - ax) ** 2 + (c1[1] - ay) ** 2
-        d2 = (c2[0] - ax) ** 2 + (c2[1] - ay) ** 2
-        mx, my = c1 if d1 >= d2 else c2
-    else:
-        mx, my = c1
-    fs = max(42, int(e.get('fs') or 48))
-    spr = text_sprite(str(e.get('text') or ''), size=fs, col=e.get('col') or WHITE, stroke=7)
-    # clamp into safe area
-    from .core import SAFE_X0, SAFE_Y0, SAFE_X1, SAFE_Y1
-    mx = min(max(mx, SAFE_X0 + spr.width / 2), SAFE_X1 - spr.width / 2)
-    my = min(max(my, SAFE_Y0 + spr.height / 2), SAFE_Y1 - spr.height / 2)
-    paste(fr, spr, mx, my, al, 1.0)
+        avoids.append([ax - 40, ay - 40, ax + 40, ay + 40])
+    min_off = int(spr.width / 2 + 48)
+    offsets = sorted(set([min_off, min_off + 28, min_off + 56, min_off + 88,
+                          min_off + 128, 110, 140, 180, 220]))
+    shifts = [0, 40, -40, 80, -80, 120, -120]
+
+    def _fits(box):
+        if box[0] < SAFE_X0 or box[1] < SAFE_Y0 or box[2] > SAFE_X1 or box[3] > SAFE_Y1:
+            return False
+        for ob in avoids:
+            if not (box[2] <= ob[0] or ob[2] <= box[0] or box[3] <= ob[1] or ob[3] <= box[1]):
+                return False
+        return True
+
+    best = None
+    best_key = None
+    for side in (1, -1):
+        for off in offsets:
+            for sh in shifts:
+                cx = mx + nx * off * side + tx * sh
+                cy = my + ny * off * side + ty * sh
+                box = [cx - spr.width / 2, cy - spr.height / 2,
+                       cx + spr.width / 2, cy + spr.height / 2]
+                if not _fits(box):
+                    continue
+                far = 0.0
+                if avoid:
+                    far = (cx - avoid[0]) ** 2 + (cy - avoid[1]) ** 2
+                key = (off, abs(sh), -far)
+                if best_key is None or key < best_key:
+                    best_key = key
+                    best = (cx, cy, box)
+    if best is None:
+        cx = min(max(mx, SAFE_X0 + spr.width / 2), SAFE_X1 - spr.width / 2)
+        cy = min(max(my - min_off, SAFE_Y0 + spr.height / 2), SAFE_Y1 - spr.height / 2)
+        box = [cx - spr.width / 2, cy - spr.height / 2,
+               cx + spr.width / 2, cy + spr.height / 2]
+        best = (cx, cy, box)
+    mx, my, box = best
+    labels.propose(str(e.get('text') or ''), mx, my, col=e.get('col') or WHITE,
+                   size=fs, stroke=7, kind='caliper', priority=96,
+                   ax=mx, ay=my, figure=True)
+    e['_caliper_box'] = box
+    e['_caliper_text'] = str(e.get('text') or '')
 
 
 def CurvedArrow(a_ll, b_ll, a, b, bulge=0.22, stroke=22, col=None, host=None, txt='arrow'):
@@ -886,6 +926,139 @@ def draw_meridian(fr, view, e, t):
     fr.alpha_composite(ov)
 
 
+
+# ---------------------------------------------------------------------------
+# Layered look: ColorGrade + CloudVignette (toggleable; not a separate basemap)
+# Refs decompose as: normal mercator  +  grade  +  overlays  +  edge clouds.
+# ---------------------------------------------------------------------------
+
+MONTSERRAT_BOLD = '/usr/share/fonts/truetype/sand-box/google/Montserrat/Montserrat-VariableFont_wght.ttf'
+
+GRADE_PRESETS = {
+    # GGT Brazil `_t8ujQL3xnY`: desaturated warm land, muted teal sea
+    'brazil_warm': dict(saturation=0.42, contrast=0.96, brightness=1.08,
+                        land_tint=(198, 176, 124), land_mix=0.62,
+                        sea_tint=(72, 128, 136), sea_mix=0.58),
+    # ref4 f_0025 mute: near-greyscale, darkened land and sea
+    'ref4_mute': dict(saturation=0.14, contrast=1.06, brightness=0.58,
+                      land_tint=(46, 48, 50), land_mix=0.42,
+                      sea_tint=(26, 32, 38), sea_mix=0.48),
+    # 6yqQ / GE-like: slight teal sea, otherwise close to raw satellite
+    'ge_teal': dict(saturation=0.92, contrast=1.04, brightness=1.02,
+                    land_tint=(0, 0, 0), land_mix=0.0,
+                    sea_tint=(18, 70, 88), sea_mix=0.18),
+    'identity': dict(saturation=1.0, contrast=1.0, brightness=1.0,
+                     land_tint=(0, 0, 0), land_mix=0.0,
+                     sea_tint=(0, 0, 0), sea_mix=0.0),
+}
+
+CLOUD_PRESETS = {
+    # Brazil drifting edge fog; clear window over the subject continents
+    'brazil_edge': dict(density=1.25, softness=0.85, color=(38, 48, 60),
+                        window=(0.50, 0.40, 0.48, 0.30), drift=14.0, alpha=0.92),
+    'light_edge': dict(density=0.40, softness=0.70, color=(28, 34, 44),
+                       window=(0.50, 0.46, 0.58, 0.42), drift=8.0, alpha=0.45),
+}
+
+
+def ColorGrade(preset='brazil_warm', a=0, b=10, host=None, **override):
+    """Recolor the current frame (land/sea separately). Apply FIRST, layer='grade'."""
+    e = dict(kind=KIND_GRADE, preset=str(preset), a=a, b=b, layer='grade',
+             txt=f'grade:{preset}')
+    for k in ('saturation', 'contrast', 'brightness', 'land_mix', 'sea_mix',
+              'land_tint', 'sea_tint'):
+        if k in override:
+            e[k] = override[k]
+    return _emit(e, host)
+
+
+def CloudVignette(preset='brazil_edge', a=0, b=10, host=None, **override):
+    """Drifting cloud/fog around the frame edge. Apply LAST among map layers."""
+    e = dict(kind=KIND_CLOUDS, preset=str(preset), a=a, b=b, layer='clouds',
+             txt=f'clouds:{preset}')
+    e.update({k: override[k] for k in override})
+    return _emit(e, host)
+
+
+def draw_grade(fr, view, e, t):
+    al, _ = env(t, e['a'], e['b'], 0.12, 0.12)
+    if al <= 0:
+        return
+    preset = dict(GRADE_PRESETS.get(e.get('preset') or 'identity') or GRADE_PRESETS['identity'])
+    for k in ('saturation', 'contrast', 'brightness', 'land_mix', 'sea_mix',
+              'land_tint', 'sea_tint'):
+        if e.get(k) is not None:
+            preset[k] = e[k]
+    arr = np.asarray(fr)
+    rgb = arr[:, :, :3].astype(np.float32)
+    lum = rgb[:, :, 0] * 0.299 + rgb[:, :, 1] * 0.587 + rgb[:, :, 2] * 0.114
+    sat = float(preset['saturation'])
+    rgb = lum[:, :, None] + (rgb - lum[:, :, None]) * sat
+    ocean = None
+    try:
+        from .searoute import screen_ocean_mask
+        raw = screen_ocean_mask(view, scale=0.4)
+        ocean = np.asarray(Image.fromarray((np.asarray(raw).astype(np.uint8) * 255), 'L')
+                           .resize((W, H), Image.BILINEAR)) > 127
+    except Exception:
+        ocean = None
+    if ocean is not None:
+        lt = np.array(preset.get('land_tint') or (0, 0, 0), np.float32)
+        st = np.array(preset.get('sea_tint') or (0, 0, 0), np.float32)
+        lm, sm = float(preset.get('land_mix') or 0), float(preset.get('sea_mix') or 0)
+        land = ~ocean
+        if lm > 0:
+            rgb[land] = rgb[land] * (1.0 - lm) + lt * lm
+        if sm > 0:
+            rgb[ocean] = rgb[ocean] * (1.0 - sm) + st * sm
+    rgb = (rgb - 127.5) * float(preset['contrast']) + 127.5
+    rgb *= float(preset['brightness'])
+    rgb = np.clip(rgb, 0, 255)
+    if al < 0.999:
+        orig = arr[:, :, :3].astype(np.float32)
+        rgb = orig * (1.0 - al) + rgb * al
+    out = arr.copy()
+    out[:, :, :3] = rgb.astype(np.uint8)
+    fr.paste(Image.fromarray(out))
+
+
+def draw_clouds(fr, view, e, t):
+    al, _ = env(t, e['a'], e['b'], 0.20, 0.18)
+    if al <= 0:
+        return
+    preset = dict(CLOUD_PRESETS.get(e.get('preset') or 'brazil_edge') or CLOUD_PRESETS['brazil_edge'])
+    for k, v in e.items():
+        if k in preset:
+            preset[k] = v
+    h2, w2 = H // 2, W // 2
+    drift = float(preset.get('drift') or 12.0)
+    noise = _fractal_noise(h2 + 40, w2 + 40, seed=7, octaves=5)
+    ox = int((t * drift) % 36)
+    oy = int((t * drift * 0.62) % 36)
+    n = noise[oy:oy + h2, ox:ox + w2]
+    cx, cy, rx, ry = preset.get('window') or (0.5, 0.42, 0.48, 0.32)
+    ys = (np.arange(h2) + 0.5) / h2
+    xs = (np.arange(w2) + 0.5) / w2
+    xx, yy = np.meshgrid(xs, ys)
+    ell = ((xx - cx) / max(float(rx), 1e-3)) ** 2 + ((yy - cy) / max(float(ry), 1e-3)) ** 2
+    edge = np.clip((ell - 0.50) / max(float(preset.get('softness') or 0.8), 0.08), 0.0, 1.0)
+    frame = np.minimum(np.minimum(xx, 1 - xx) / 0.11, np.minimum(yy, 1 - yy) / 0.09)
+    frame = 1.0 - np.clip(frame, 0.0, 1.0)
+    cover = np.clip(edge * 0.78 + frame * 0.88, 0.0, 1.0)
+    cloud = np.clip((n * 0.55 + 0.45) * cover * float(preset.get('density') or 1.0), 0.0, 1.0)
+    alpha = (cloud * 255.0 * float(preset.get('alpha') or 0.9) * al).astype(np.uint8)
+    col = preset.get('color') or (38, 48, 60)
+    layer = np.zeros((h2, w2, 4), np.uint8)
+    layer[:, :, 0] = col[0]
+    layer[:, :, 1] = col[1]
+    layer[:, :, 2] = col[2]
+    layer[:, :, 3] = alpha
+    ov = Image.fromarray(layer, 'RGBA').resize((W, H), Image.BILINEAR)
+    ov = ov.filter(ImageFilter.GaussianBlur(radius=3.2))
+    fr.alpha_composite(ov)
+
+
+
 DRAW = {
     KIND_RINGS: draw_rings,
     KIND_STAMP: draw_stamp,
@@ -902,4 +1075,6 @@ DRAW = {
     KIND_INSET: draw_inset,
     KIND_STATPILLS: draw_statpills,
     KIND_MERIDIAN: draw_meridian,
+    KIND_GRADE: draw_grade,
+    KIND_CLOUDS: draw_clouds,
 }

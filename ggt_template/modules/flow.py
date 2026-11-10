@@ -34,7 +34,7 @@ def FlowRoutes(routes, a, b, year=2024, highlight=None, host=None, txt='flow'):
     e['pts'] = pts
     return _emit(e, host)
 
-def from_eia_data(a, b, year=2024, highlight='hormuz', route_ids=None, host=None):
+def from_eia_data(a, b, year=2024, highlight='hormuz', route_ids=None, host=None, route_stops=None):
     cities = load_json('cities_all_used.json')['cities']
     marine = load_json('marine_places.json')['places']
     eia = load_json('eia_chokepoints.json')
@@ -55,6 +55,8 @@ def from_eia_data(a, b, year=2024, highlight='hormuz', route_ids=None, host=None
             if not c:
                 continue
             wps.append({'id': cid, 'name': c['name'], 'lon': c['lon'], 'lat': c['lat']})
+            if route_stops and route_stops.get(r['id']) == cid:
+                break
         series = eia['series'][r['volume_key']]
         vol = series['values'][yi]
         volume_by_year = {}
@@ -138,7 +140,6 @@ def draw(fr, view, e, t):
     vmax = max(vols) if vols else 1.0
     # SEQUENTIAL_LIGHTUP: tint named sea regions as the leading head crosses
     _seq_lightup(fr, view, e, t, al)
-    _maybe_caliper(fr, view, e, t, highlight)
     d = ImageDraw.Draw(fr, 'RGBA')
     order = sorted(range(len(routes)), key=lambda i: vols[i])
     ship_track = None
@@ -168,7 +169,7 @@ def draw(fr, view, e, t):
             col = (46, 196, 72) if cape else (232, 140, 42)
             rgba = col + (int(230 * al),)
             from .network import _dashed
-            _dashed(d, Q, rgba, max(6, int(w * 0.85)), t * 55, on=18, off=14)
+            _dashed(d, Q, rgba, max(4, int(w * 0.28)), t * 40, on=11, off=13)
         else:
             col = AMBER_HOT if hot else AMBER
             rgba = col + (int(225 * al),)
@@ -215,6 +216,9 @@ def draw(fr, view, e, t):
                 labels.propose(short, x, y + rad + 28, col=WHITE, size=36, stroke=7,
                                kind='choke', priority=80, ax=x, ay=y, figure=False)
 
+    # after nodes so the number cannot paint under the disc
+    _maybe_caliper(fr, view, e, t, highlight)
+
     if ship_track:
         Q, u, now, t0 = ship_track
         if len(Q) >= 2:
@@ -231,7 +235,9 @@ def draw(fr, view, e, t):
             cache = e.setdefault('_ship', {})
             spr = cache.get((yaw, hbin))
             if spr is None:
-                spr = load_library_prop('cargo_ship', height=int(0.17 * W), yaw=yaw, with_shadow=True)
+                from .style import is_copy
+                h_ship = 48 if is_copy() else 86
+                spr = load_library_prop('cargo_ship', height=h_ship, yaw=yaw, with_shadow=True)
                 if spr is not None:
                     spr = spr.rotate(hbin, expand=True, resample=__import__('PIL').Image.BILINEAR)
                 cache[(yaw, hbin)] = spr
@@ -345,14 +351,33 @@ def _maybe_caliper(fr, view, e, t, highlight):
     # keep "39 km" off the Hormuz (or other highlight) name
     hx, hy = (x0 + x1) / 2.0, (y0 + y1) / 2.0
     highlight = e.get('highlight') or highlight
+    hl = str(highlight or '').lower()
     for n in e.get('nodes') or []:
-        if str(n.get('id') or n.get('name') or '').lower() == str(highlight or '').lower():
+        nid = str(n.get('id') or n.get('name') or '').lower()
+        if hl and (hl == nid or hl in nid or nid in hl):
             try:
                 hx, hy = view(n['lon'], n['lat'])
             except Exception:
                 pass
             break
+    for r in e.get('routes') or []:
+        for ch in r.get('chokepoints') or []:
+            cid = str(ch.get('id') or ch.get('name') or '').lower()
+            if hl and (hl == cid or hl in cid or cid in hl):
+                try:
+                    hx, hy = view(ch['lon'], ch['lat'])
+                except Exception:
+                    pass
+    node_rad = 40
+    avoids = [
+        [hx - node_rad, hy - node_rad, hx + node_rad, hy + node_rad],
+        [hx - 110, hy + 14, hx + 110, hy + 92],
+    ]
     fake = dict(kind=extras.KIND_CALIPER, a_ll=a_ll, b_ll=b_ll, text=text,
-                a=e['a'] + 1.2, b=e['b'], fs=48, col=WHITE, avoid=(hx, hy))
+                a=e['a'] + 1.2, b=e['b'], fs=48, col=WHITE, avoid=(hx, hy),
+                avoid_boxes=avoids)
     extras.draw_caliper(fr, view, fake, t)
     e['_caliper_on'] = True
+    if fake.get('_caliper_box'):
+        e['_caliper_box'] = fake['_caliper_box']
+        e['_caliper_text'] = fake.get('_caliper_text')

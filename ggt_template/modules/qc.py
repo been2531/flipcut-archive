@@ -15,7 +15,7 @@ from .core import (W, H, Cam, interpolate_cam, apply_hold_drift, apply_reacts,
                    CLUTTER_MAX, dwell_needed, pose_at, glide_roll, GLIDE_ROLL_MAX_DEG)
 from . import labels as labmod
 from . import HANDLERS
-from .searoute import land_fraction
+from .searoute import land_fraction, path_max_turn_per_km
 from .flow import _route_ll
 from .timeline import _pill, KIND as KIND_TL
 from .network import KIND as KIND_NET
@@ -34,6 +34,8 @@ PILL_H_FRAC = 0.09
 PILL_H_TOL = 0.025
 SEA_LAND_MAX = 0.15
 HOOK_K = 1.7
+MAX_TURN_PER_KM = 6.0
+OFFFRAME_MAX_FRAC = 0.02
 
 
 def _words(s):
@@ -230,8 +232,15 @@ def check_labels(keys, holds, elements, total=10.0, step=0.2):
         for i, a in enumerate(vis):
             for b in vis[i + 1:]:
                 if a.get('box') and b.get('box') and overlap_frac(a['box'], b['box']) > OVERLAP_FRAC:
-                    findings.append(f"OVERLAP '{a['text']}' ∩ '{b['text']}' "
-                                    f"{overlap_frac(a['box'], b['box'])*100:.0f}% at t={t:.2f}s")
+                    kinds = {a.get('kind'), b.get('kind')}
+                    blob = f"{a.get('text', '')} {b.get('text', '')}".lower()
+                    frac = overlap_frac(a['box'], b['box'])
+                    if 'caliper' in kinds or ' km' in blob:
+                        findings.append(f"LABEL_OVERLAP caliper '{a['text']}' ∩ '{b['text']}' "
+                                        f"{frac*100:.0f}% at t={t:.2f}s")
+                    else:
+                        findings.append(f"OVERLAP '{a['text']}' ∩ '{b['text']}' "
+                                        f"{frac*100:.0f}% at t={t:.2f}s")
     # DWELL: any label that appears should last >= dwell_needed (sampled)
     for txt, ts in seen.items():
         if not txt or txt.startswith('['):
@@ -255,7 +264,7 @@ def check_labels(keys, holds, elements, total=10.0, step=0.2):
     return findings, samples
 
 
-def check_flow(elements):
+def check_flow(elements, keys=None, holds=None, total=10.0):
     findings = []
     from . import searoute as _sea
     if getattr(_sea, 'STEP', 99) > 0.25 + 1e-9:
@@ -276,12 +285,34 @@ def check_flow(elements):
                 frac = land_fraction(path, samples=40)
                 if frac > SEA_LAND_MAX:
                     findings.append(f"SEA_ROUTE '{r.get('id')}' land_frac={frac:.2f} > {SEA_LAND_MAX}")
+            if path and len(path) >= 3:
+                jag = path_max_turn_per_km(path)
+                if jag > MAX_TURN_PER_KM:
+                    findings.append(f"ROUTE_JAG '{r.get('id')}' {jag:.2f} °/km > {MAX_TURN_PER_KM}")
         # year-keyed volumes must not overwrite route volume_key
         for r in e.get('routes') or []:
             if r.get('volume_by_year') is None:
                 findings.append(f"VOLUME_BY_YEAR missing on route '{r.get('id')}'")
         if len(e.get('routes') or []) < 2:
             findings.append("CHOICE_FORK flow has fewer than 2 routes")
+        if keys:
+            reacts = collect_reacts(elements)
+            sample_ts = [t for t in (4.0, 6.8, min(float(total) - 0.2, 9.2)) if 0 <= t <= float(total)]
+            pad = 8
+            sx0, sy0, sx1, sy1 = SAFE_X0 + pad, SAFE_Y0 + pad, SAFE_X1 - pad, SAFE_Y1 - pad
+            for t in sample_ts:
+                lon, lat, hd, rot = pose_at(t, keys, holds or set(), reacts)
+                view = Cam(lon, lat, hd, rot)
+                for r in e.get('routes') or []:
+                    path = r.get('_sea') or []
+                    if len(path) < 2:
+                        continue
+                    pts = [view(p[0], p[1]) for p in path]
+                    n_out = sum(1 for x, y in pts if not (sx0 <= x <= sx1 and sy0 <= y <= sy1))
+                    if n_out > max(2, int(len(pts) * OFFFRAME_MAX_FRAC)):
+                        findings.append(
+                            f"ROUTE_OFFFRAME '{r.get('id')}' {n_out}/{len(pts)} pts "
+                            f"outside safe frame at t={t:.1f}s")
     from . import flow as flowmod
     if getattr(flowmod, '_SEQ_REGIONS', None) is None:
         findings.append("SEQ_LIGHTUP flow._SEQ_REGIONS missing")
@@ -472,7 +503,8 @@ def check_harvest_api():
     required = {
         'extras': ['TargetRings', 'Stamp', 'CountGrid', 'Medallion', 'KineticTrail',
                    'Caliper', 'CurvedArrow', 'ExplosionGlow', 'RoadSign', 'FlagPin',
-                   'HatchZone', 'ShapeDrop', 'InsetCard', 'StatPills', 'Meridian', 'format_date'],
+                   'HatchZone', 'ShapeDrop', 'InsetCard', 'StatPills', 'Meridian', 'format_date',
+                   'ColorGrade', 'CloudVignette'],
         'boundary': ['MuteOutside', 'FactionTint', 'FrontLine', 'Steamroll',
                      'rising_sun_pin', 'solid_pin', 'country_rings', 'nile_subject_rings',
                      'mute_outside', 'fill_rings'],
@@ -522,7 +554,7 @@ def check_clip(name, keys, holds, elements, total=10.0, extra_events=None):
     cam = check_camera(keys, holds, elements, total, events=events)
     lab_findings, samples = check_labels(keys, holds, elements, total)
     findings = list(cam['findings']) + lab_findings
-    findings += check_flow(elements)
+    findings += check_flow(elements, keys, holds, total)
     findings += check_network(elements)
     findings += check_timeline(elements)
     if any(e.get('kind') == KIND_HEAT for e in elements):
@@ -551,11 +583,16 @@ def run_demos():
     el = []
     network_from_data(0.15, 10.0, cut_id='alexandria', cut_t=6.6, host=el)
     reports['network'] = check_clip('network', keys, holds, el, 10.0, extra_events=[(6.6, 'alexandria cut')])
-    # flow
-    keys, holds = plan_glides([(1.0, 56.5, 25.5, 42), (4.4, 42.0, 16.0, 72), (7.2, 28.0, -8.0, 100)], 10.0)
+    # flow — same African-fork frame as demo_flow (keeps every live segment on-frame)
+    keys, holds = plan_glides([
+        (1.0, 27.0, -11.0, 138),
+        (9.6, 27.0, -11.0, 138),
+    ], 10.0)
     el = []
     flow_from_data(0.2, 10.0, year=2024, highlight='hormuz',
-                   route_ids=['gulf_to_suez', 'gulf_to_cape'], host=el)
+                   route_ids=['gulf_to_suez', 'gulf_to_cape'],
+                   route_stops={'gulf_to_suez': 'alexandria', 'gulf_to_cape': 'cape_town'},
+                   host=el)
     reports['flow'] = check_clip('flow', keys, holds, el, 10.0)
     # heatmap
     keys, holds = plan_glides([(1.0, 31.2, 27.5, 22), (6.5, 31.2, 29.6, 12)], 10.0)
@@ -604,8 +641,8 @@ def run_demos():
         {'t': 6.8, 'lon': 31.25, 'lat': 30.05, 'hd': 9, 'dive_through': True},
     ], 10.0)
     el = []
-    boundary.MuteOutside(rings, 0.35, 10.0, host=el)
-    boundary.FactionTint(rings, 0.55, 10.0, faction='japan', alpha=0.74, host=el)
+    boundary.MuteOutside(rings, 0.35, 6.50, host=el)
+    boundary.FactionTint(rings, 0.55, 6.50, faction='japan', alpha=0.74, host=el)
     extras.TargetRings(31.25, 30.05, a=7.05, b=10.0, outer_px=360, stroke=8, host=el)
     reports['camera'] = check_clip('camera', keys, holds, el, 10.0)
     return reports

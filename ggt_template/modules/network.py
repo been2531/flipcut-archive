@@ -73,7 +73,7 @@ def _link_ll(nodes_by_id, lk):
     return a_ll, b_ll
 
 
-def Corridor(a_id, b_id, a, b, host=None, distance_at=5.6):
+def Corridor(a_id, b_id, a, b, host=None, distance_at=5.6, show_names=True):
     """Straight corridor + red map pins + land-crossing X marks (GGT 6yqQ2N7Yy1Q)."""
     cities = load_json('landing_cities.json')['cities']
     if a_id not in cities or b_id not in cities:
@@ -88,6 +88,7 @@ def Corridor(a_id, b_id, a, b, host=None, distance_at=5.6):
     e['faction_fill'] = False
     e['orthogonal'] = False
     e['distance_at'] = distance_at
+    e['show_names'] = bool(show_names)
     return _emit(e, host)
 
 
@@ -171,9 +172,10 @@ def _draw_straight_corridor(fr, view, e, t, al):
     for n in nodes:
         x, y = view(n['lon'], n['lat'])
         paste(fr, pin, x, y - pin.height * 0.42, al, 1.0)
-        name = n.get('name') or n.get('id', '')
-        labels.propose(name, x, y + 28, col=WHITE, size=34, stroke=6,
-                       kind='node', priority=700, ax=x, ay=y)
+        if e.get('show_names', True):
+            name = n.get('name') or n.get('id', '')
+            labels.propose(name, x, y + 28, col=WHITE, size=34, stroke=6,
+                           kind='node', priority=700, ax=x, ay=y)
     dist_at = e.get('distance_at')
     if dist_at is not None and t >= float(dist_at):
         km = _haversine_km(a_ll, b_ll)

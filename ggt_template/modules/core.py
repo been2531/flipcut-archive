@@ -377,8 +377,8 @@ def collect_reacts(elements):
         out.extend(e.get('cam_reacts') or [])
     return out
 
-def text_sprite(text, size=48, col=WHITE, stroke=7, sc=INK):
-    f = font(size)
+def text_sprite(text, size=48, col=WHITE, stroke=7, sc=INK, font_path=None):
+    f = ImageFont.truetype(font_path, size) if font_path else font(size)
     dummy = Image.new('RGBA', (8,8))
     d = ImageDraw.Draw(dummy)
     x0,y0,x1,y1 = d.textbbox((0,0), text, font=f, stroke_width=stroke)
