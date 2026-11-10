@@ -23,7 +23,7 @@ from .copy_metric import (compare, gate, overlay_sheet, cloud_crop_sheet, SSIM_P
                           cloud_hist_corr, cloud_darkest_p2_lstar, cloud_grad_p99,
                           dominant_puff_scale, cloud_band_contrast, cloud_band_energy,
                           hole_tangent_metrics, hole_edge_ramp_width,
-                          hole_min_curvature_radius)
+                          hole_min_curvature_radius, alpha_smoothness_metrics)
 
 REG_PATH = ROOT / 'data' / 'copy_register.json'
 QA = ROOT / 'QA'
@@ -739,6 +739,12 @@ def extra_metrics(copy_im, ref_im, cam=None, rec=None):
         if min_r is not None:
             out['hole_min_radius_px'] = min_r
             out['hole_min_radius_ok'] = bool(r_ok)
+        a_ok, a_p999, a_mean, a_iso = alpha_smoothness_metrics(cloud_mask=ccls['cloud'])
+        if a_ok is not None:
+            out['alpha_smooth_ok'] = bool(a_ok)
+            out['alpha_grad_p999'] = a_p999
+            out['alpha_grad_ramp_mean'] = a_mean
+            out['alpha_isoline_ok'] = bool(a_iso)
         hc = cloud_hist_corr(copy_im, ref_im, ccls['cloud'], rcls['cloud'])
         if hc is not None:
             out['cloud_hist_corr'] = hc
@@ -884,6 +890,7 @@ def render_overlays(data=None, modules=None):
                                 'cloud_grad_p99_ref', 'cloud_grad_p99_copy',
                                 'puff_scale_px', 'hole_turn_ok', 'hole_min_turn_deg', 'hole_min_interior_deg',
                                 'hole_ramp_ref', 'hole_ramp_copy', 'hole_min_radius_px', 'hole_min_radius_ok',
+                                'alpha_smooth_ok', 'alpha_grad_p999', 'alpha_grad_ramp_mean', 'alpha_isoline_ok',
                                 'coast_chamfer', 'coast_chamfer_med', 'coast_chamfer_p90',
                                 'coast_chamfer_worst', 'ne_floor_p90', 'ne_floor_med',
                                 'p90_limit', 'med_limit', 'street_floor_ssim')})
@@ -905,6 +912,7 @@ def render_overlays(data=None, modules=None):
                   f'turn={met.get("hole_turn_ok")}/{met.get("hole_min_turn_deg")}/{met.get("hole_min_interior_deg")} '
                   f'ramp={met.get("hole_ramp_ref")}/{met.get("hole_ramp_copy")} '
                   f'Rmin={met.get("hole_min_radius_px")}/{met.get("hole_min_radius_ok")} '
+                  f'aSm={met.get("alpha_smooth_ok")}/{met.get("alpha_grad_p999")}/{met.get("alpha_grad_ramp_mean")}/{met.get("alpha_isoline_ok")} '
                   f'floor_p90={met.get("ne_floor_p90")} lim={met.get("p90_limit")} '
                   f'floorSSIM={met.get("street_floor_ssim")} '
                   f'{"PASS" if met["pass"] else "FAIL"}', flush=True)
@@ -981,7 +989,7 @@ def write_metric_files(report):
              'AND cloud-mask luminance histogram correlation ≥ 0.85 '
              'AND darkest 2% of the cloud region no darker than the ref darkest 2% minus 10 L* '
              'AND 99th-percentile gradient in the cloud region ≤ 1.3× the ref '
-             'AND over every 12% of W of hole-contour arc length the tangent turns ≥ 8° AND no hole-contour corner is sharper than 120° interior AND hole-edge 10–90% luminance ramp along normals within ±25% of the ref AND min hole-contour radius of curvature ≥ 6% of W. '
+             'AND over every 12% of W of hole-contour arc length the tangent turns ≥ 8° AND no hole-contour corner is sharper than 120° interior AND hole-edge 10–90% luminance ramp along normals within ±25% of the ref AND min hole-contour radius of curvature ≥ 6% of W AND cloud alpha is C1-smooth (99.9th-percentile |∇alpha| over the frame ≤ 1.5× the mean |∇alpha| inside the ramp band, and no closed iso-line of alpha outside the ramp band). '
              'Clouds are a vendored video/photo plate (no procedural cells, Voronoi or noise). '
              'Street-level (hd ≤ 0.20°, legal S2+OSM vs an Esri-looking ref): '
              'SSIM ≥ street-floor SSIM − 0.02 instead of the absolute 0.80, and MAE is not gated. '
@@ -1031,6 +1039,13 @@ def write_metric_files(report):
             if r.get('hole_min_radius_px') is not None:
                 rk = 'ok' if r.get('hole_min_radius_ok') else 'FAIL'
                 st += f" R {r['hole_min_radius_px']:.0f}px {rk}"
+            if r.get('alpha_smooth_ok') is not None:
+                ak = 'ok' if r['alpha_smooth_ok'] else 'FAIL'
+                st += f" aSm {ak}"
+                if r.get('alpha_grad_p999') is not None and r.get('alpha_grad_ramp_mean') is not None:
+                    st += f" {r['alpha_grad_p999']:.4f}/{r['alpha_grad_ramp_mean']:.4f}"
+                if r.get('alpha_isoline_ok') is False:
+                    st += " isoFAIL"
             ei = '' if r.get('edge_iou') is None else f"{r['edge_iou']:.3f}"
             ci = '' if r.get('caption_iou') is None else f"{r['caption_iou']:.3f}"
             med = '' if r.get('coast_chamfer_med') is None else f"{r['coast_chamfer_med']:.2f}px"

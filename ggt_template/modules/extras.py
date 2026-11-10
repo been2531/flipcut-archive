@@ -1725,17 +1725,82 @@ def _raster_fitted_ellipse(mask, scale=1.06):
     return (lx / a) ** 2 + (ly / b) ** 2 <= 1.0
 
 
+
+_LAST_HOLE_ALPHA = None  # geometric cover (0=clear hole, 1=cloud); no puff poke
+
+
+def peek_last_hole_alpha(out_hw=None):
+    """Last unmodulated hole cover written by ``_organic_hole_cover``, or None."""
+    g = _LAST_HOLE_ALPHA
+    if g is None:
+        return None
+    arr = __import__('numpy').asarray(g, __import__('numpy').float32)
+    if out_hw is not None and arr.shape != tuple(out_hw):
+        from PIL import Image
+        import numpy as np
+        arr = np.array(
+            Image.fromarray((np.clip(arr, 0, 1) * 255).astype(np.uint8), 'L').resize(
+                (int(out_hw[1]), int(out_hw[0])), Image.BILINEAR),
+            np.float32) / 255.0
+    return arr
+
+
+def _smoothstep(x, e0, e1):
+    """Hermite smoothstep: C1, max|∇| / mean|∇| on the ramp = 1.5."""
+    import numpy as np
+    span = float(e1) - float(e0)
+    t = np.clip((np.asarray(x, np.float32) - float(e0)) / max(span, 1e-6), 0.0, 1.0)
+    return (t * t * (3.0 - 2.0 * t)).astype(np.float32)
+
+
+def _edt_sdf(inside):
+    """Signed distance of a set (positive inside). One field, not composited."""
+    import numpy as np
+    from scipy.ndimage import distance_transform_edt
+    inside = np.asarray(inside, dtype=bool)
+    if not inside.any():
+        return np.full(inside.shape, -1.0e3, np.float32)
+    if np.all(inside):
+        return np.full(inside.shape, 1.0e3, np.float32)
+    return (distance_transform_edt(inside).astype(np.float32)
+            - distance_transform_edt(~inside).astype(np.float32))
+
+
+def _sdf_curvature_limit(sdf, radius_px):
+    """Close then open the SDF so tips meet min-radius and lobe waists fill.
+
+    Applied to the continuous field; the result is still one SDF. A light
+    blur restores C1 after the EDT rebuilds.
+    """
+    import numpy as np
+    from scipy.ndimage import gaussian_filter
+    r = max(2.0, float(radius_px))
+    r_close = 0.80 * r
+    # Close (dilate then erode): fill the Florida/Gulf waist so the southern
+    # end is a smooth continuation, not a detachable lobe.
+    sdf = _edt_sdf(sdf > -r_close)
+    sdf = _edt_sdf(sdf > r_close)
+    # Open (erode then dilate): every remaining convex tip has radius >= r.
+    sdf = _edt_sdf(sdf > r)
+    sdf = _edt_sdf(sdf > -r)
+    sdf = gaussian_filter(sdf.astype(np.float32), sigma=max(2.0, 0.10 * r))
+    return sdf
+
+
 def _organic_hole_cover(h, w, contour, land=None, target_fog=0.65, displace=None,
                         top_margin=0.0, hole_inset=0.0, puff=None):
-    """Land-dilated, heavily-blurred hole with a wide feathered puff edge.
+    """One smooth SDF hole, one hermite ramp, plate-modulated.
 
-    Mask = land dilated by 8–12% of W, then a Gaussian of sigma ~6% of W
-    before thresholding. That rounds every concave notch and V. A wide
-    feather (~140 px at 1080, matching the ref 10–90% ramp) lets
-    plate-modulated puffs fade over the sea and slightly over the coast. The registered contour is only an ROI that
-    picks which landmasses to keep — it never becomes the hole edge.
+    Dilate land by 8–12% of W and blur that signed distance (sigma ~7% of W)
+    so tips round and concavities fill in the SDF itself — no binary
+    ellipse union, no morphological opening of a thresholded mask, no
+    max/min of separately thresholded layers. Coverage is a parallel
+    offset of the same SDF. A single hermite smoothstep, whose argument
+    is displaced by plate luminance, is the only ramp.
     """
+    global _LAST_HOLE_ALPHA
     from scipy.ndimage import distance_transform_edt, gaussian_filter, binary_dilation
+    import numpy as np
 
     seed = None
     dilate_fracs = (0.08, 0.09, 0.10, 0.11, 0.12)
@@ -1755,12 +1820,12 @@ def _organic_hole_cover(h, w, contour, land=None, target_fog=0.65, displace=None
         if float(land_b.mean()) >= 0.04:
             seed = land_b
     if seed is None:
-        # Fallback: round the registered contour itself (already includes sea).
         if contour:
             guide = _raster_contour(h, w, contour, top_margin=0.0)
             seed = guide > 0.5
             dilate_fracs = (0.00, 0.02, 0.04)
         else:
+            _LAST_HOLE_ALPHA = np.ones((h, w), np.float32)
             return np.ones((h, w), np.float32)
 
     if seed.any() and (~seed).any():
@@ -1768,66 +1833,63 @@ def _organic_hole_cover(h, w, contour, land=None, target_fog=0.65, displace=None
     else:
         dist_sea = np.zeros((h, w), np.float32)
 
-    sigma = 0.06 * float(w)
-    # Ref 10–90% luminance ramp along hole normals is ~100–120 px at 1080.
-    # A linear ramp of width F has 10–90 width 0.8 F, so F ≈ 140 px.
-    fade_px = 160.0 * (float(w) / 1080.0)
+    # Working-res fade matching the approved 10–90% width of a 160 px
+    # linear ramp at 1080 (hermite 10–90 is ~0.608 of the 0–100 width).
+    fade = 160.0 * (float(w) / 1080.0)
+    sigma = 0.070 * float(w)
     min_radius = 0.06 * float(w)
 
+    pv = None
+    if puff is not None:
+        pv = np.clip(np.asarray(puff, np.float32), 0.0, 1.0)
+        if pv.shape != (h, w):
+            pv = np.array(
+                Image.fromarray((np.clip(pv, 0, 1) * 255).astype(np.uint8), 'L').resize(
+                    (w, h), Image.BILINEAR),
+                np.float32) / 255.0
+
     def coverage_of(cover):
-        if puff is not None:
-            pv = np.clip(np.asarray(puff, np.float32), 0.0, 1.0)
-            if pv.shape != cover.shape:
-                pv = np.array(
-                    Image.fromarray((np.clip(pv, 0, 1) * 255).astype(np.uint8), 'L').resize((w, h), Image.BILINEAR),
-                    np.float32) / 255.0
-            pred = cover * (0.12 + 0.88 * np.power(pv, 0.75))
+        if pv is not None:
+            puff_fn = 0.12 + 0.88 * np.power(pv, 0.75)
+            lift = cover * cover * (3.0 - 2.0 * cover)
+            pred = cover * (puff_fn * (1.0 - lift) + 0.94 * lift)
             return float((pred > 0.42).mean())
         return float((cover > 0.40).mean())
 
-    round_sigma = 0.070 * float(w)
+    def build_sdf(dfrac):
+        # Smooth SDF of dilated land (positive inside the hole), then apply
+        # the curvature limit to that same field.
+        raw = (dfrac * float(w) + 0.5) - dist_sea
+        sdf = gaussian_filter(raw.astype(np.float32), sigma=sigma)
+        return _sdf_curvature_limit(sdf, min_radius)
 
-    def make_blob(dfrac):
-        dilated = dist_sea <= (dfrac * float(w) + 0.5)
-        land_f = gaussian_filter(dilated.astype(np.float32), sigma=sigma)
-        blob = land_f > 0.48
-        ell = _raster_fitted_ellipse(dilated, scale=1.0)
-        if ell is not None:
-            blob = blob | ell
-        # Blur the binary union so vesica/kink crossings become round.
-        rounded = gaussian_filter(blob.astype(np.float32), sigma=round_sigma)
-        return rounded > 0.50
+    def covers_from_sdf(sdf):
+        geom = _smoothstep(-sdf, -0.5 * fade, 0.5 * fade)
+        if pv is None:
+            return geom, geom
+        poke = (pv - 0.38) * (0.62 * fade)
+        vis = _smoothstep(-sdf + poke, -0.5 * fade, 0.5 * fade)
+        return vis, geom
 
-    def cover_from_blob(blob, m):
-        if blob.any() and (~blob).any():
-            sdf = (distance_transform_edt(blob).astype(np.float32)
-                   - distance_transform_edt(~blob).astype(np.float32))
-        else:
-            sdf = np.full((h, w), 1.0e3 if blob.any() else -1.0e3, np.float32)
-        # Parallel curve: m > 0 shrinks the hole (more cloud) without
-        # flattening the sides the way a high isoline on blur(land) would.
-        adj = sdf > m
-        # Round pointed tips (Japan east, Florida/Gulf) to min radius 6% of W.
-        adj = _open_min_radius(adj, min_radius)
-        return _feather_hole(adj, fade_px=fade_px, puff=puff)
-
-    best_err, best = 9.0, None
+    best_err, best, best_geom = 9.0, None, None
     for dfrac in dilate_fracs:
-        blob = make_blob(dfrac)
-        lo, hi = -0.05 * float(w), 0.10 * float(w)
+        sdf_base = build_sdf(dfrac)
+        lo, hi = -0.06 * float(w), 0.16 * float(w)
         for _ in range(11):
             mid = 0.5 * (lo + hi)
-            cover = cover_from_blob(blob, mid)
-            cov = coverage_of(cover)
+            vis, geom = covers_from_sdf(sdf_base - mid)
+            cov = coverage_of(vis)
             err = abs(cov - float(target_fog))
             if err < best_err:
-                best_err, best = err, cover
+                best_err, best, best_geom = err, vis, geom
             if cov > float(target_fog):
                 hi = mid  # too much cloud → grow hole (smaller m)
             else:
                 lo = mid
     if best is None:
         best = np.ones((h, w), np.float32)
+        best_geom = best
+    _LAST_HOLE_ALPHA = np.clip(best_geom, 0.0, 1.0).astype(np.float32)
     return np.clip(best, 0.0, 1.0).astype(np.float32)
 
 
@@ -1902,19 +1964,18 @@ def draw_clouds(fr, view, e, t):
     puff = density  # full-contrast height for shading
     density = density * (0.12 + 0.88 * cover)
     def _alpha_natural(thr=None):
-        # Cover is already puff-displaced. Multiply by plate luminance so
-        # the visible edge is puffs, not a smooth gradient band.
+        # One field: puff-modulated at the hole edge (so the fade breaks
+        # into billows) and smoothly opaque in deep cloud. The lift is a
+        # hermite of the same cover — no max() with a second threshold.
         a = np.clip(cover, 0.0, 1.0)
-        a = a * (0.12 + 0.88 * np.power(np.clip(puff, 0.0, 1.0), 0.75))
+        puff_fn = 0.12 + 0.88 * np.power(np.clip(puff, 0.0, 1.0), 0.75)
+        lift = a * a * (3.0 - 2.0 * a)
+        a = a * (puff_fn * (1.0 - lift) + 0.94 * lift)
         a = np.clip(a * float(preset.get('density') or 1.0), 0.0, 1.0)
         return np.clip(a, 0.0, 1.0)
-    def _with_floor(a):
-        # Opacity floor only deep in the cloud, past ~88% of the ramp, so
-        # the wide sea-to-cloud feather stays visible.
-        deep = np.clip((cover - 0.88) / 0.12, 0.0, 1.0)
-        deep = deep * deep * (3.0 - 2.0 * deep)
-        return np.clip(np.maximum(a, deep * 0.88), 0.0, 1.0)
-    alpha_n = _with_floor(_alpha_natural())
+    # One alpha field: the SDF smoothstep (already puff-displaced) times
+    # plate luminance. No opacity-floor layer — that drew the ghost ring.
+    alpha_n = _alpha_natural()
     lit = np.array(preset.get('lit') or (88, 100, 116), np.float32)
     belly = np.array(preset.get('belly') or preset.get('color') or (46, 56, 70), np.float32)
     # Keep the slate tone but do not crush billow contrast: a real rim /

@@ -15,6 +15,9 @@ Pass bar (all required; a bright diff is a fail):
     no corner sharper than 120 deg interior
   hole-edge 10-90% luminance ramp along normals within +/- 25% of the ref
   min radius of curvature on the main hole contour >= 6% of W
+  cloud alpha C1-smooth: 99.9th-percentile |grad alpha| over the frame
+    <= 1.5x the mean |grad alpha| inside the ramp band, and no closed
+    iso-line of alpha outside the ramp band
   cloud-mask luminance histogram correlation vs the ref >= 0.85
   darkest 2% of the cloud region no darker than the ref darkest 2% minus 10 L*
   99th-percentile gradient in the cloud region <= 1.3x the ref
@@ -55,6 +58,7 @@ HOLE_TURN_MIN_DEG = 8.0       # min tangent turn over that window
 HOLE_MIN_INTERIOR_DEG = 120.0 # no corner sharper than 120 deg interior
 HOLE_EDGE_RAMP_TOL = 0.25     # |copy/ref - 1| of 10-90% luminance ramp
 HOLE_MIN_RADIUS_FRAC = 0.06   # min curvature radius as a fraction of W
+ALPHA_GRAD_P999_MULT = 1.50  # p99.9 |∇alpha| <= mult × mean |∇alpha| in ramp
 CLOUD_HIST_CORR_PASS = 0.85  # luminance histogram correlation in the cloud mask
 CLOUD_DARK_P2_SLACK_L = 10.0  # copy p2 L* must be >= ref p2 L* - slack
 CLOUD_GRAD_P99_MULT = 1.30    # copy p99 |grad| <= mult * ref p99
@@ -660,6 +664,97 @@ def hole_min_curvature_radius(cloud_mask, min_frac=HOLE_MIN_RADIUS_FRAC):
     return min_r, bool(ok)
 
 
+def alpha_smoothness_metrics(alpha=None, cloud_mask=None):
+    """C1-smoothness of the geometric hole alpha (0=clear, 1=cloud).
+
+    The 99.9th-percentile |∇alpha| over the frame must be ≤ 1.5× the mean
+    |∇alpha| inside the ramp band, and no closed iso-line of alpha may
+    lie outside the ramp band (that is the ghost-ring test).
+
+    ``alpha`` is the unmodulated geometric cover. If omitted, the last
+    field stored by ``extras.draw_clouds`` is used.
+    Returns (ok, p999, mean_ramp, isoline_ok) or (None, None, None, None).
+    """
+    if alpha is None:
+        try:
+            from .extras import peek_last_hole_alpha
+            hw = None
+            if cloud_mask is not None:
+                hw = np.asarray(cloud_mask).shape
+            alpha = peek_last_hole_alpha(hw)
+        except Exception:
+            alpha = None
+    if alpha is None:
+        return None, None, None, None
+    a = np.clip(np.asarray(alpha, np.float32), 0.0, 1.0)
+    if a.ndim != 2 or a.size < 64:
+        return None, None, None, None
+    h, w = a.shape
+    gy, gx = np.gradient(a.astype(np.float64))
+    g = np.hypot(gx, gy)
+    border = np.ones((h, w), dtype=bool)
+    border[:3, :] = False
+    border[-3:, :] = False
+    border[:, :3] = False
+    border[:, -3:] = False
+    if int(border.sum()) < 100:
+        return None, None, None, None
+    p999 = float(np.percentile(g[border], 99.9))
+    ramp = (a > 0.05) & (a < 0.95) & border
+    if int(ramp.sum()) < 80:
+        mean_ramp = float(np.mean(g[border]))
+    else:
+        mean_ramp = float(np.mean(g[ramp]))
+    grad_ok = p999 <= (ALPHA_GRAD_P999_MULT * mean_ramp + 1e-8)
+
+    try:
+        from scipy.ndimage import label, distance_transform_edt
+        from skimage.measure import find_contours
+    except Exception:
+        return bool(grad_ok), p999, mean_ramp, True
+
+    hole = a < 0.50
+    hole[:2, :] = False
+    hole[-2:, :] = False
+    hole[:, :2] = False
+    hole[:, -2:] = False
+    lab, nlab = label(hole)
+    if nlab == 0:
+        return bool(grad_ok), p999, mean_ramp, True
+    sizes = [(i, int((lab == i).sum())) for i in range(1, nlab + 1)]
+    sizes.sort(key=lambda kv: -kv[1])
+    main = lab == sizes[0][0]
+    d_out = distance_transform_edt(~main).astype(np.float32)
+    near = (a > 0.05) & (a < 0.95) & (~main)
+    if int(near.sum()) < 40:
+        fade_w = 0.12 * float(w)
+    else:
+        fade_w = float(np.percentile(d_out[near], 90))
+        fade_w = max(fade_w, 8.0)
+    isoline_ok = True
+    for level in (0.18, 0.32, 0.48, 0.62, 0.78, 0.88):
+        try:
+            cons = find_contours(a, float(level))
+        except Exception:
+            continue
+        for c in cons:
+            if len(c) < 80:
+                continue
+            if float(np.hypot(c[0, 0] - c[-1, 0], c[0, 1] - c[-1, 1])) > 4.0:
+                continue
+            rr = np.clip(c[:, 0], 0, h - 1)
+            cc = np.clip(c[:, 1], 0, w - 1)
+            de = d_out[np.rint(rr).astype(int), np.rint(cc).astype(int)]
+            if float((de > 1.25 * fade_w).mean()) > 0.70:
+                isoline_ok = False
+                break
+        if not isoline_ok:
+            break
+    ok = bool(grad_ok and isoline_ok)
+    return ok, p999, mean_ramp, isoline_ok
+
+
+
 def gate(met):
     """Every numeric gate must hold. Missing extras default to pass (N/A)."""
     floor = met.get('street_floor_ssim')
@@ -726,6 +821,9 @@ def gate(met):
                 return False
         hr = met.get('hole_min_radius_ok')
         if hr is False:
+            return False
+        aso = met.get('alpha_smooth_ok')
+        if aso is False:
             return False
     return True
 
