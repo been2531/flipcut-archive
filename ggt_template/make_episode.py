@@ -284,6 +284,28 @@ def encode_mp4(ep, plan, audio_path):
     return final
 
 
+def probe_video(path: Path):
+    """Duration, video bitrate (bps) and codec of the muxed mp4."""
+    out = subprocess.run([
+        'ffprobe', '-v', 'error', '-select_streams', 'v:0',
+        '-show_entries', 'stream=codec_name,bit_rate,width,height,r_frame_rate',
+        '-show_entries', 'format=bit_rate,duration',
+        '-of', 'json', str(path),
+    ], capture_output=True, text=True, check=True)
+    data = json.loads(out.stdout)
+    stream = (data.get('streams') or [{}])[0]
+    fmt = data.get('format') or {}
+    return {
+        'codec': stream.get('codec_name'),
+        'width': stream.get('width'),
+        'height': stream.get('height'),
+        'r_frame_rate': stream.get('r_frame_rate'),
+        'stream_bit_rate': int(stream['bit_rate']) if stream.get('bit_rate') else None,
+        'format_bit_rate': int(fmt['bit_rate']) if fmt.get('bit_rate') else None,
+        'duration': float(fmt['duration']) if fmt.get('duration') else None,
+    }
+
+
 def probe_audio(path: Path):
     out = subprocess.run([
         'ffprobe', '-v', 'error', '-show_streams', '-select_streams', 'a:0',
@@ -326,6 +348,10 @@ def run(ep: Path, review: bool = False, notify: bool = True) -> int:
     doc['_timings'] = timings
 
     plan = compile_plan(doc)
+    from modules.reference_applied import needed_merc_size
+    bumped = needed_merc_size(plan, min_ratio=1.15)
+    if bumped:
+        plan['basemap_merc_size'] = bumped
     steps.append({
         'step': 'compile_story', 'module': 'modules.story', 'ok': True,
         'note': f"{plan['report']['n_beats']} beats, {plan['report']['n_elements']} elements, "
@@ -335,7 +361,7 @@ def run(ep: Path, review: bool = False, notify: bool = True) -> int:
     caps = captions_of(plan, doc)
     from modules.caption_review import review_pilot, compose_sheet
     times = [round((float(a) + float(b)) / 2.0, 2) for a, b, *_ in caps]
-    report = review_pilot(ep, caps, times, fs=80)
+    report = review_pilot(ep, caps, times, fs=80, elements=plan.get('elements'))
     steps.append({
         'step': 'caption_review', 'module': 'modules.caption_review',
         'ok': report['ok'], 'note': '; '.join(report.get('findings') or []) or 'ok',
@@ -444,10 +470,11 @@ def run(ep: Path, review: bool = False, notify: bool = True) -> int:
                   'note': f'LUFS {lufs:.2f}'})
     mp4 = encode_mp4(ep, plan, audio_path)
     info = probe_audio(mp4)
+    vinfo = probe_video(mp4)
     steps.append({'step': 'render', 'module': 'make_episode.encode_mp4', 'ok': True,
                   'note': str(mp4)})
     payload.update(ok=True, steps=steps, mp4=str(mp4), lufs=lufs,
-                   audio=info, mix=mix_info, mode='render')
+                   audio=info, mix=mix_info, mode='render', video=vinfo)
     write_result(ep, payload)
     print(f"RENDER OK  {mp4}  {info.get('duration')}s  LUFS {lufs:.2f}")
     return 0

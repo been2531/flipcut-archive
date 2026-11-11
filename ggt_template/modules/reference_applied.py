@@ -15,7 +15,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from .core import ROOT, W, H, WHITE, text_sprite, paste, pose_at, GLIDE_ROLL_MAX_DEG
+from .core import (ROOT, W, H, WHITE, text_sprite, paste, pose_at,
+                   GLIDE_ROLL_MAX_DEG, collect_reacts)
 
 TRACE = ROOT / 'HARVEST_TRACE.md'
 PROOF = ROOT / 'QA' / 'harvest_proof'
@@ -415,12 +416,39 @@ def _stats_ok(ours, ref, tols, floor_L=None):
     return ok, ('; '.join(notes) if notes else 'within tolerance')
 
 
-def source_px_per_shot(story, plan):
-    """True source pixels from the equirectangular raster vs 1080×1920 output."""
+def _source_px_at(hd, lat, eq_w, eq_h, merc):
     import math
+    hd = float(hd)
+    lat = float(lat)
+    if hd <= 1e-6:
+        return {'limiting': 0.0}
+    cos = max(0.08, math.cos(math.radians(lat)))
+    lon_span = (W * hd / H) / cos
+    src_w = lon_span * (eq_w / 360.0)
+    src_h = hd * (eq_h / 180.0)
+    ratio_w = src_w / W
+    ratio_h = src_h / H
+    merc_h = hd * (merc / 360.0) / cos
+    merc_ratio_h = merc_h / H
+    return {
+        'hd': hd,
+        'lat': lat,
+        'source_px': [round(src_w, 1), round(src_h, 1)],
+        'output_px': [W, H],
+        'source_per_output': {
+            'w': round(ratio_w, 3),
+            'h': round(ratio_h, 3),
+            'min': round(min(ratio_w, ratio_h), 3),
+        },
+        'merc_sample_per_output_h': round(merc_ratio_h, 3),
+        'limiting': round(min(ratio_w, ratio_h, merc_ratio_h), 3),
+    }
+
+
+def source_px_per_shot(story, plan, sample_hz=30):
+    """True source pixels vs 1080×1920, at authored foci AND every frame."""
     src = plan.get('basemap_src') or ''
     merc = int(plan.get('basemap_merc_size') or 4096)
-    # NASA Blue Marble 24000×12000 (bm12000 / the 24000 composite)
     eq_w, eq_h = 24000, 12000
     try:
         from PIL import Image
@@ -430,7 +458,6 @@ def source_px_per_shot(story, plan):
                 eq_w, eq_h = im.size
     except Exception:
         pass
-    ppd = eq_h / 180.0
     rows = []
     seen = set()
     for b in story.get('beats') or []:
@@ -443,35 +470,87 @@ def source_px_per_shot(story, plan):
         lat = float(f.get('lat') or 0)
         if hd <= 0:
             continue
-        cos = max(0.08, math.cos(math.radians(lat)))
-        lon_span = (W * hd / H) / cos
-        src_w = lon_span * (eq_w / 360.0)
-        src_h = hd * ppd
-        ratio_w = src_w / W
-        ratio_h = src_h / H
-        merc_h = hd * (merc / 360.0) / cos
-        merc_ratio_h = merc_h / H
-        rows.append({
-            'id': b.get('id'),
-            'shot_type': b.get('shot_type'),
-            'hd': hd,
-            'lat': lat,
-            'source_px': [round(src_w, 1), round(src_h, 1)],
-            'output_px': [W, H],
-            'source_per_output': {
-                'w': round(ratio_w, 3),
-                'h': round(ratio_h, 3),
-                'min': round(min(ratio_w, ratio_h), 3),
-            },
-            'merc_sample_per_output_h': round(merc_ratio_h, 3),
-            'limiting': round(min(ratio_w, ratio_h, merc_ratio_h), 3),
-        })
+        rec = _source_px_at(hd, lat, eq_w, eq_h, merc)
+        rec.update({'id': b.get('id'), 'shot_type': b.get('shot_type')})
+        rows.append(rec)
+
+    frame_min = None
+    worst = None
+    keys = plan.get('cam_keys') or []
+    holds = plan.get('holds') or []
+    total = float(plan.get('total') or 0)
+    if keys and total > 0:
+        reacts = collect_reacts(plan.get('elements'))
+        n = int(round(total * sample_hz))
+        for i in range(n + 1):
+            t = i / float(sample_hz)
+            if t > total + 1e-9:
+                break
+            lon, lat, hd, rot = pose_at(t, keys, holds, reacts)
+            rec = _source_px_at(hd, lat, eq_w, eq_h, merc)
+            lim = rec['limiting']
+            if frame_min is None or lim < frame_min:
+                frame_min = lim
+                worst = {'t': round(t, 3), **rec}
+
+    ok = True if frame_min is None else frame_min >= 1.0 - 1e-6
     return {
         'source': src,
         'source_px': [eq_w, eq_h],
         'merc_size': merc,
         'shots': rows,
+        'frame_min': worst,
+        'frame_min_limiting': frame_min,
+        'ok': ok,
+        'sampled_hz': sample_hz,
     }
+
+
+def needed_merc_size(plan, min_ratio=1.15):
+    """Raise mercator width so every frame (incl. zooms) stays >= min_ratio.
+
+    Returns the new size, or None if the authored size already qualifies or
+    there is no high-res plate. Never exceeds the equirectangular source width.
+    """
+    import math
+    src = plan.get('basemap_src') or ''
+    current = int(plan.get('basemap_merc_size') or 4096)
+    if not src:
+        return None
+    eq_w = 24000
+    try:
+        from PIL import Image
+        Image.MAX_IMAGE_PIXELS = None
+        if Path(src).is_file():
+            with Image.open(src) as im:
+                eq_w = im.size[0]
+    except Exception:
+        pass
+    keys = plan.get('cam_keys') or []
+    holds = plan.get('holds') or []
+    total = float(plan.get('total') or 0)
+    if not keys or total <= 0:
+        return None
+    reacts = collect_reacts(plan.get('elements'))
+    need = float(current)
+    hz = 30
+    n = int(round(total * hz))
+    for i in range(n + 1):
+        t = i / float(hz)
+        if t > total + 1e-9:
+            break
+        lon, lat, hd, rot = pose_at(t, keys, holds, reacts)
+        if hd <= 1e-6:
+            continue
+        cos = max(0.08, math.cos(math.radians(lat)))
+        req = min_ratio * H * 360.0 * cos / hd
+        if req > need:
+            need = req
+    need_i = int(math.ceil(need / 256.0) * 256)
+    need_i = min(need_i, int(eq_w))
+    if need_i > current:
+        return need_i
+    return None
 
 
 def evaluate_basemap_grade(plan, story, stills):
@@ -529,6 +608,16 @@ def evaluate_basemap_grade(plan, story, stills):
             'ocean_note': ocean_note,
             'land_note': land_note,
         })
+    reso = source_px_per_shot(story, plan)
+    if not reso.get('ok', True):
+        all_ok = False
+        worst = reso.get('frame_min') or {}
+        findings.append(
+            f"BASEMAP_RES frame_min {reso.get('frame_min_limiting')} "
+            f"< 1.0 src-px/out-px at t={worst.get('t')}s "
+            f"hd={worst.get('hd')} lat={worst.get('lat')}"
+        )
+
     return {
         'ok': all_ok and bool(comparisons),
         'ref': str(ref_path),
@@ -540,7 +629,7 @@ def evaluate_basemap_grade(plan, story, stills):
         'ref_stats': ref_stats,
         'comparisons': comparisons,
         'findings': findings,
-        'resolution': source_px_per_shot(story, plan),
+        'resolution': reso,
     }
 
 

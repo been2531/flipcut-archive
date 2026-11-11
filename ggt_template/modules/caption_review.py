@@ -313,12 +313,55 @@ def compose_sheet(rows, frames: dict, path, *, title='Pre-render caption sheet')
     return dest
 
 
-def review_pilot(pilot_dir, captions, still_times=None, *, fs=80) -> dict:
+
+def check_reveal_timing(captions, elements=None, hz=50.0) -> list[str]:
+    """Fail if a shot caption would show a partial word for more than ~0.2 s."""
+    from .extras import (visible_caption_text, is_partial_word_shown,
+                         KIND_KINETIC, PARTIAL_WORD_MAX_S)
+    findings = []
+    kinetic = [e for e in (elements or []) if e.get('kind') == KIND_KINETIC]
+    for item in captions or []:
+        a, b, text = float(item[0]), float(item[1]), item[2]
+        reveal = 'phrase'
+        for e in kinetic:
+            if abs(float(e.get('a') or 0) - a) < 0.05 and str(e.get('text') or '') == str(text):
+                reveal = str(e.get('reveal') or 'phrase')
+                break
+        run = 0.0
+        max_run = 0.0
+        worst = ''
+        n = max(1, int(round((float(b) - a) * hz)))
+        for i in range(n + 1):
+            t = a + i / hz
+            if t > float(b) + 1e-9:
+                break
+            shown = visible_caption_text(text, t, a, reveal=reveal)
+            if is_partial_word_shown(shown, text):
+                run += 1.0 / hz
+                if run > max_run:
+                    max_run = run
+                    worst = shown.replace('\n', ' / ')
+            else:
+                run = 0.0
+        if max_run > PARTIAL_WORD_MAX_S + 1e-6:
+            findings.append(
+                f'CAPTION partial-word {a:.2f}s {worst!r} held '
+                f'{max_run:.2f}s > {PARTIAL_WORD_MAX_S:.2f}s'
+            )
+    return findings
+
+
+def review_pilot(pilot_dir, captions, still_times=None, *, fs=80, elements=None) -> dict:
     locked = load_locked_text(pilot_dir)
     report = check_captions(captions, locked, fs=fs)
+    reveal_findings = check_reveal_timing(captions, elements=elements)
+    if reveal_findings:
+        report['findings'] = list(report.get('findings') or []) + reveal_findings
+        report['ok'] = False
     for row in report['rows']:
         row['t_shot'] = pick_shot(row['a'], row['b'], still_times)
         if not row.get('narration'):
             row['narration'] = best_narration(row['joined'], locked, row['a'], row['b'])
     report['still_times'] = list(still_times or [])
+    report['reveal'] = 'checked'
     return report

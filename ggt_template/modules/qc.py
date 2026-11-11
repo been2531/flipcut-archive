@@ -12,7 +12,8 @@ from .core import (W, H, Cam, interpolate_cam, apply_hold_drift, apply_reacts,
                    collect_reacts, plan_glides, GLIDE_MIN, PAN_CAP, ZOOM_CAP,
                    PAN_ACCEL, HOLD_PAN_H_S, HOLD_ROT_DEG_S, CAM_REACT_S,
                    SAFE_X0, SAFE_Y0, SAFE_X1, SAFE_Y1, WORDS_MAX, NUMBERS_MAX,
-                   CLUTTER_MAX, dwell_needed, pose_at, glide_roll, GLIDE_ROLL_MAX_DEG)
+                   CLUTTER_MAX, dwell_needed, pose_at, glide_roll, GLIDE_ROLL_MAX_DEG,
+                   GLIDE_ROLL_PEAK)
 from . import labels as labmod
 from . import HANDLERS
 from .searoute import land_fraction, path_max_turn_per_km, is_ocean, _haversine
@@ -56,7 +57,9 @@ def camera_jitter_metric(samples, hz=30.0, glide_pan_h=0.06, keys=None, holds=No
     holds = set(holds or [])
     if len(samples) < 3:
         return dict(dwell_reversals=0, dwell_rev_lon=0, dwell_rev_lat=0,
-                    dwell_rev_hd=0, n_dwell=0)
+                    dwell_rev_hd=0, n_dwell=0,
+                    max_accel=0.0, max_jerk=0.0, max_rot_rate=0.0,
+                    n_vel_spikes=0, n_rot_spikes=0)
 
     def rec_t(i, rec):
         return rec[0] if len(rec) >= 5 else i / hz
@@ -113,8 +116,36 @@ def camera_jitter_metric(samples, hz=30.0, glide_pan_h=0.06, keys=None, holds=No
     rl = reversals(dwell_lon, 0.002)
     ra = reversals(dwell_lat, 0.001)
     rh = reversals(dwell_hd, 0.0003)
+
+    max_accel = max_jerk = max_rot_rate = 0.0
+    n_vel_spikes = n_rot_spikes = 0
+    prev_pan = prev_acc = None
+    for i, (a, b) in enumerate(zip(samples, samples[1:])):
+        pa, pb = rec_llh(a), rec_llh(b)
+        dlo, dla, dhd = unwrap(pa, pb)
+        pan_h = math.hypot(dla, dlo * math.cos(math.radians((pa[1] + pb[1]) / 2))) / max((pa[2] + pb[2]) / 2, 1e-3) / dt
+        rota = a[4] if len(a) >= 5 else 0.0
+        rotb = b[4] if len(b) >= 5 else 0.0
+        rot_rate = (rotb - rota) / dt
+        max_rot_rate = max(max_rot_rate, abs(rot_rate))
+        if abs(rot_rate) > GLIDE_ROLL_PEAK + 2.0:
+            n_rot_spikes += 1
+        if prev_pan is not None:
+            acc = (pan_h - prev_pan) / dt
+            max_accel = max(max_accel, abs(acc))
+            if abs(acc) > PAN_ACCEL + 0.15:
+                n_vel_spikes += 1
+            if prev_acc is not None:
+                jerk = (acc - prev_acc) / dt
+                max_jerk = max(max_jerk, abs(jerk))
+            prev_acc = acc
+        prev_pan = pan_h
+
     return dict(dwell_reversals=rl + ra, dwell_rev_lon=rl, dwell_rev_lat=ra,
-                dwell_rev_hd=rh, n_dwell=sum(v is not None for v in dwell_lon))
+                dwell_rev_hd=rh, n_dwell=sum(v is not None for v in dwell_lon),
+                max_accel=round(max_accel, 4), max_jerk=round(max_jerk, 3),
+                max_rot_rate=round(max_rot_rate, 3),
+                n_vel_spikes=n_vel_spikes, n_rot_spikes=n_rot_spikes)
 
 
 def check_camera(keys, holds, elements=None, total=10.0, events=None, hz=30.0):
@@ -235,6 +266,17 @@ def check_camera(keys, holds, elements=None, total=10.0, events=None, hz=30.0):
             f"CAM_JITTER dwell reversals {jitter['dwell_reversals']} "
             f"(lon={jitter['dwell_rev_lon']} lat={jitter['dwell_rev_lat']}) — "
             f"a shot must not oscillate or reverse direction")
+    if jitter.get('n_vel_spikes', 0) > 0:
+        findings.append(
+            f"CAM_JITTER velocity spikes {jitter['n_vel_spikes']} "
+            f"(max accel {jitter.get('max_accel', 0):.2f} H/s², "
+            f"max jerk {jitter.get('max_jerk', 0):.1f}) — "
+            f"in-shot snaps/jumps must ease")
+    if jitter.get('n_rot_spikes', 0) > 0:
+        findings.append(
+            f"CAM_JITTER rot spikes {jitter['n_rot_spikes']} "
+            f"(max {jitter.get('max_rot_rate', 0):.1f} °/s > {GLIDE_ROLL_PEAK}+2) — "
+            f"landing/hold bank must ease")
     return dict(findings=findings, max_pan=max_pan, max_zoom=max_zoom, max_acc=max_acc,
                 samples=len(samples), jitter=jitter)
 
@@ -322,6 +364,33 @@ def check_labels(keys, holds, elements, total=10.0, step=0.2):
                     else:
                         findings.append(f"OVERLAP '{a['text']}' ∩ '{b['text']}' "
                                         f"{frac*100:.0f}% at t={t:.2f}s")
+        # geo / cut labels must not sit on another node's pin (zoom-out overlap)
+        for e in elements:
+            if e.get('kind') != KIND_NET:
+                continue
+            node_d = float(e.get('node_d') or 110)
+            rr = max(90.0, min(130.0, node_d)) / 2.0
+            for d in vis:
+                box = d.get('box')
+                if not box:
+                    continue
+                txt = str(d.get('text') or '')
+                if 'cut' not in txt.lower():
+                    continue
+                for n in (e.get('nodes') or []):
+                    name = str(n.get('name') or n.get('id') or '')
+                    if name and name.lower() in txt.lower():
+                        continue
+                    try:
+                        nx, ny = cam(float(n['lon']), float(n['lat']))
+                    except Exception:
+                        continue
+                    pin = (nx - rr, ny - rr, nx + rr, ny + rr)
+                    frac = overlap_frac(box, pin)
+                    if frac > OVERLAP_FRAC:
+                        findings.append(
+                            f"LABEL_OVERLAP '{txt}' ∩ node '{name}' "
+                            f"{frac * 100:.0f}% at t={t:.2f}s")
     # DWELL: any label that appears should last >= dwell_needed (sampled)
     for txt, ts in seen.items():
         if not txt or txt.startswith('['):
@@ -680,6 +749,46 @@ def check_do_not_harvest(elements):
     return findings
 
 
+
+def check_caption_reveal(elements, hz=50.0):
+    """Fail shot-caption KineticTrails that hold a partial word longer than 0.2 s."""
+    from .extras import (KIND_KINETIC, visible_caption_text, is_partial_word_shown,
+                         PARTIAL_WORD_MAX_S)
+    findings = []
+    for e in elements or []:
+        if e.get('kind') != KIND_KINETIC:
+            continue
+        reveal = str(e.get('reveal') or 'typewriter').lower()
+        fs = int(e.get('fs') or 40)
+        ay = (e.get('anchor') or (0, 0))[1] if e.get('anchor') else 0
+        shot_cap = reveal in ('phrase', 'pop', 'full', 'words', 'word') or fs >= 70 or abs(ay - 1288) < 24
+        if not shot_cap:
+            continue
+        text = str(e.get('text') or '')
+        a, b = float(e.get('a') or 0), float(e.get('b') or 0)
+        run = 0.0
+        worst = ''
+        max_run = 0.0
+        n = max(1, int(round((b - a) * hz)))
+        for i in range(n + 1):
+            t = a + i / hz
+            if t > b + 1e-9:
+                break
+            shown = visible_caption_text(text, t, a, reveal=reveal)
+            if is_partial_word_shown(shown, text):
+                run += 1.0 / hz
+                if run > max_run:
+                    max_run = run
+                    worst = shown.replace('\n', ' / ')
+            else:
+                run = 0.0
+        if max_run > PARTIAL_WORD_MAX_S + 1e-6:
+            findings.append(
+                f"CAPTION_REVEAL {a:.2f}s partial-word {worst!r} held "
+                f"{max_run:.2f}s > {PARTIAL_WORD_MAX_S:.2f}s")
+    return findings
+
+
 def check_clip(name, keys, holds, elements, total=10.0, extra_events=None):
     """Run every blocking rule that applies to this clip. Returns dict."""
     events = list(extra_events or [])
@@ -694,6 +803,7 @@ def check_clip(name, keys, holds, elements, total=10.0, extra_events=None):
     findings += check_harvest_extras(elements)
     findings += check_do_not_harvest(elements)
     findings += check_harvest_api()
+    findings += check_caption_reveal(elements)
     # ship rule
     if any(e.get('kind') == KIND_FLOW for e in elements):
         if not any(e.get('_ship_on') for e in elements if e.get('kind') == KIND_FLOW):

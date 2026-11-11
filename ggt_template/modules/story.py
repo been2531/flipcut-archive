@@ -35,6 +35,27 @@ def validate(doc):
             bad.append(f'beat {i} line has {nw} words (>8); keep hook copy short')
     return bad
 
+
+def cut_label_until(beats, keys, holds, cut_t):
+    """End the cut callout when the cut shot sequence ends or the camera leaves."""
+    if cut_t is None:
+        return None
+    until = None
+    in_seq = False
+    for b in beats or []:
+        if str(b.get('shot_type') or '') == 'cut':
+            in_seq = True
+            until = float(b['t1'])
+        elif in_seq:
+            break
+    hold_set = {round(float(h), 4) for h in (holds or [])}
+    for a, b in zip(keys or [], (keys or [])[1:]):
+        if a[0] + 1e-9 >= float(cut_t) and round(a[0], 4) not in hold_set:
+            until = a[0] if until is None else min(float(until), float(a[0]))
+            break
+    return until
+
+
 def compile_story(doc):
     """Return a plan: {cam_keys, holds, total, beats, modules, report}."""
     if isinstance(doc, str):
@@ -75,6 +96,11 @@ def compile_story(doc):
         if e.get('cut') and e['cut'].get('t') is not None:
             cut_t = float(e['cut']['t'])
             break
+    until = cut_label_until(beats, keys, holds, cut_t)
+    if until is not None:
+        for e in elements:
+            if e.get('cut') and e['cut'].get('t') is not None and e['cut'].get('until') is None:
+                e['cut']['until'] = float(until)
     plan = {
         'id': doc.get('id'),
         'playlist': doc.get('playlist'),
@@ -198,7 +224,7 @@ def instantiate_modules(beats, total, data=None, doc=None):
             'links', 'sea_only', 'vias', 'water_vias', 'mute_countries',
             'traveler', 'orthogonal', 'faction_fill', 'mute',
             'cut_label_size', 'cut_label_col', 'cut_label_stroke', 'draw_dur',
-            'labels',
+            'labels', 'cut_until',
         ) if k in spec}
         from_landing_data(net['a'], net['b'],
                           cut_id=spec.get('cut_id', 'alexandria'),
@@ -275,7 +301,7 @@ def call_module(engine, action='show', t0=0.0, t1=10.0, focus=None, host=None, *
             'links', 'sea_only', 'vias', 'water_vias', 'mute_countries',
             'traveler', 'orthogonal', 'faction_fill', 'mute',
             'cut_label_size', 'cut_label_col', 'cut_label_stroke', 'draw_dur',
-            'labels',
+            'labels', 'cut_until',
         ) if k in kw}
         return from_landing_data(t0, t1,
                                  cut_id=kw.get('cut_id', 'alexandria'),
@@ -407,7 +433,8 @@ def _apply_captions(beats, elements):
             continue
         text = str(text).replace('\\n', '\n')
         a, bb = float(b['t0']), float(b['t1'])
-        KineticTrail(text, a, bb, anchor=(W / 2, 1288), fs=80, col=WHITE, host=elements)
+        KineticTrail(text, a, bb, anchor=(W / 2, 1288), fs=80, col=WHITE,
+                     reveal='phrase', host=elements)
         caps.append((a, bb, text, str(b.get('narration') or '')))
     return caps
 

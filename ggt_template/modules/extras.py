@@ -5,6 +5,7 @@ Also ports RoadSign / ExplosionGlow / FlagPin / hatch / shape-drop / inset / sta
 """
 from __future__ import annotations
 import math
+import re
 import numpy as np
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageOps, ImageChops, ImageEnhance
@@ -435,14 +436,78 @@ def draw_medallion(fr, view, e, t):
     paste(fr, im, x, y, al, sc)
 
 
+
+CAPTION_REVEAL_S = 0.25
+PARTIAL_WORD_MAX_S = 0.20
+
+
+def _word_reveal(raw, t, a, dur=CAPTION_REVEAL_S):
+    """Word-by-word pop; the full phrase is visible within `dur` seconds."""
+    parts = re.findall(r'\S+|\s+', str(raw or ''))
+    words = [p for p in parts if p.strip()]
+    n = len(words)
+    if n == 0:
+        return ''
+    elapsed = max(0.0, float(t) - float(a))
+    step = dur / max(n, 1)
+    if elapsed >= dur - 1e-9:
+        k = n
+    else:
+        k = min(n, 1 + int(elapsed / max(step, 1e-9)))
+    shown, seen = [], 0
+    for part in parts:
+        if part.strip():
+            seen += 1
+            if seen > k:
+                break
+        shown.append(part)
+    return ''.join(shown).rstrip()
+
+
+def visible_caption_text(text, t, a, reveal='typewriter', reveal_s=0.55):
+    """What KineticTrail would paint at time t. Never required to be a prefix
+    of `text` for phrase-pop (it is the whole string)."""
+    raw = str(text or '')
+    if t < a:
+        return ''
+    mode = str(reveal or 'typewriter').lower()
+    if mode in ('phrase', 'pop', 'full'):
+        return raw
+    if mode in ('words', 'word'):
+        return _word_reveal(raw, t, a, CAPTION_REVEAL_S)
+    u = ease(min(1.0, max(0.0, (t - a) / max(float(reveal_s), 1e-6))))
+    n = max(1, int(len(raw) * u))
+    return raw[:n]
+
+
+def is_partial_word_shown(shown, full):
+    """True when `shown` is a mid-word prefix of `full`."""
+    shown = str(shown or '')
+    full = str(full or '')
+    if not shown or shown == full:
+        return False
+    if not full.startswith(shown):
+        if full.startswith(shown.rstrip()):
+            shown = shown.rstrip()
+        else:
+            return False
+    if len(shown) >= len(full):
+        return False
+    prev, nxt = shown[-1], full[len(shown)]
+    wordish = lambda c: c.isalnum() or c in "%–—'’"
+    return wordish(prev) and wordish(nxt)
+
+
 def KineticTrail(text, a, b, anchor=None, fs=40, col=None, host=None,
                  font_path=None, stroke=6, weight=None, fit_box=None,
-                 shadow=None, lon=None, lat=None, dy=40, dxy=(0, 0), opacity=1.0):
+                 shadow=None, lon=None, lat=None, dy=40, dxy=(0, 0), opacity=1.0,
+                 reveal=None):
     e = dict(kind=KIND_KINETIC, text=str(text), a=a, b=b,
              anchor=anchor or (W / 2, H * 0.58), fs=int(fs),
              col=tuple(col or GOLD), txt=text, layer='top', chrome=True,
              font_path=font_path, stroke=int(stroke), weight=weight,
-             shadow=shadow, opacity=float(opacity))
+             shadow=shadow, opacity=float(opacity),
+             reveal=str(reveal or 'typewriter'))
     if lon is not None and lat is not None:
         e['lon'] = float(lon)
         e['lat'] = float(lat)
@@ -468,9 +533,7 @@ def draw_kinetic(fr, view, e, t):
         text = ' '.join(words)
     else:
         text = '\n'.join(ln.strip() for ln in raw.split('\n'))
-    u = ease(min(1.0, max(0.0, (t - e['a']) / 0.55)))
-    n = max(1, int(len(text) * u))
-    shown = text[:n]
+    shown = visible_caption_text(text, t, e['a'], reveal=e.get('reveal') or 'typewriter')
     if not shown:
         return
     fs = max(14, int(e.get('fs') or 40))

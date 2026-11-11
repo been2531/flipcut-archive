@@ -235,31 +235,80 @@ def interpolate_cam(keys, t, holds=None):
     k = keys[-1]
     return k[1], k[2], k[3]
 
+_HOLD_TAPER_S = 0.45
+
+
+def _tapered_pan_dt(elapsed, hold_len, taper=_HOLD_TAPER_S):
+    """Integral of a unit-rate that ramps to 0 over the last `taper` seconds."""
+    if hold_len <= 1e-9:
+        return 0.0
+    elapsed = max(0.0, min(float(elapsed), float(hold_len)))
+    if hold_len <= taper:
+        return elapsed - (elapsed * elapsed) / (2.0 * hold_len)
+    full = hold_len - taper
+    if elapsed <= full:
+        return elapsed
+    u = (elapsed - full) / taper
+    return full + taper * (u - 0.5 * u * u)
+
+
+def _hold_rot_offset(elapsed, hold_len, taper=_HOLD_TAPER_S):
+    """Live-hold bank that returns to 0 at the hold end (no landing snap)."""
+    if hold_len <= 1e-9:
+        return 0.0
+    elapsed = max(0.0, min(float(elapsed), float(hold_len)))
+    cap = GLIDE_ROLL_MAX_DEG
+    fade = taper
+    for _ in range(4):
+        peak = min(cap, HOLD_ROT_DEG_S * max(0.0, hold_len - fade))
+        need = (peak * EASE_PEAK / GLIDE_ROLL_PEAK) if peak > 1e-6 else taper
+        fade = max(taper, need)
+        if fade > hold_len:
+            fade = hold_len
+            break
+    if hold_len <= fade + 1e-9:
+        peak = min(cap, HOLD_ROT_DEG_S * hold_len * 0.5)
+        return peak * math.sin(math.pi * (elapsed / hold_len))
+    grow = hold_len - fade
+    if elapsed <= grow:
+        return min(cap, HOLD_ROT_DEG_S * elapsed)
+    peak = min(cap, HOLD_ROT_DEG_S * grow)
+    u = (elapsed - grow) / max(fade, 1e-6)
+    return peak * (1.0 - ease(u))
+
+
 def apply_hold_drift(lon, lat, hd, t, keys, holds):
     """Subtle pan + rotation during holds (HOLD_DRIFT).
 
-    Offset is accumulated in degrees for every hold interval up to t and then
-    kept (not reset) so a later glide-start key does not snap the frame back.
+    Pan offset is accumulated for every hold up to t and then kept (not reset)
+    so a later glide-start key does not snap the frame back. Pan *rate* eases
+    to 0 in the last ~0.45 s of each hold so the next glide does not reverse
+    a still-moving drift (in-shot jolt).
+
+    Rotation is live-hold only and returns to 0 at the hold end, so a glide
+    can bank inside ±8° without sitting on a leftover +8° that snaps back
+    on landing (in-shot wobble).
     """
     holds = holds or set()
     off_lo = off_la = off_rot = 0.0
     for a, b in zip(keys, keys[1:] + [(keys[-1][0] + 1e6,) + keys[-1][1:]]):
         if round(a[0], 4) not in holds:
             continue
-        t1 = min(b[0], t)
-        if t1 <= a[0]:
+        if t <= a[0]:
             continue
-        dt = t1 - a[0]
+        t1 = min(b[0], t)
+        elapsed = t1 - a[0]
+        hold_len = max(0.0, b[0] - a[0])
+        dt = _tapered_pan_dt(elapsed, hold_len)
         hd_hold = a[3]
         off_lo += HOLD_PAN_H_S * dt * hd_hold * 0.92
         off_la += HOLD_PAN_H_S * dt * hd_hold * 0.39
-        off_rot += HOLD_ROT_DEG_S * dt
+        if a[0] <= t <= b[0]:
+            off_rot = _hold_rot_offset(elapsed, hold_len)
         if b[0] >= t:
             break
-    # Single-direction drift (never reverses). Cap |rot| at the bank limit so a
-    # long episode hold does not trip BANK_CAP — refs dwell with this slow pan,
-    # they do not orbit. Demos are ≤10 s so the cap does not change them.
-    off_rot = math.copysign(min(abs(off_rot), GLIDE_ROLL_MAX_DEG), off_rot) if off_rot else 0.0
+    if off_rot:
+        off_rot = math.copysign(min(abs(off_rot), GLIDE_ROLL_MAX_DEG), off_rot)
     return lon + off_lo, lat + off_la, hd, off_rot
 
 
@@ -402,11 +451,19 @@ def glide_roll(t, keys, holds):
         return 0.0
     holds = holds or set()
     rot_at = {keys[0][0]: 0.0}
+    fade_at = {}
     sign = 1.0
     for a, b in zip(keys, keys[1:]):
         frozen = round(a[0], 4) in holds
         if frozen:
-            rot_at[b[0]] = 0.0
+            start = rot_at.get(a[0], 0.0)
+            fade = 0.50
+            if abs(start) > 1e-6:
+                fade = max(0.50, abs(start) * EASE_PEAK / max(GLIDE_ROLL_PEAK, 1e-6))
+            fade_at[a[0]] = fade
+            u_end = ease(min(1.0, (b[0] - a[0]) / max(fade, 1e-6)))
+            # carry leftover bank into the next key so a short hold does not snap
+            rot_at[b[0]] = start * (1.0 - u_end)
         else:
             dur = max(1e-6, b[0] - a[0])
             # peak rate = GLIDE_ROLL_DEG_S * EASE_PEAK ≈ 8.4 °/s (cap 12)
@@ -422,12 +479,19 @@ def glide_roll(t, keys, holds):
     if t <= keys[0][0]:
         return 0.0
     if t >= keys[-1][0]:
-        return 0.0
+        last = keys[-1][0]
+        start = rot_at.get(last, 0.0)
+        if round(last, 4) in holds and abs(start) > 1e-6:
+            fade = max(0.50, abs(start) * EASE_PEAK / max(GLIDE_ROLL_PEAK, 1e-6))
+            uu = ease(min(1.0, (t - last) / fade))
+            return start * (1.0 - uu)
+        return start
     for a, b in zip(keys, keys[1:]):
         if a[0] <= t <= b[0]:
             u0 = (t - a[0]) / max(1e-6, b[0] - a[0])
             if round(a[0], 4) in holds:
-                uu = ease(min(1.0, (t - a[0]) / 0.50))
+                fade = fade_at.get(a[0], 0.50)
+                uu = ease(min(1.0, (t - a[0]) / max(fade, 1e-6)))
                 return rot_at[a[0]] * (1.0 - uu)
             return rot_at[a[0]] + (rot_at[b[0]] - rot_at[a[0]]) * ease(u0)
     return 0.0

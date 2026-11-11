@@ -96,7 +96,8 @@ def from_landing_data(a, b, cut_id='alexandria', cut_t=6.5, labels=None, host=No
                       links=None, sea_only=False, vias=None, water_vias=None,
                       mute_countries=None, traveler=None, orthogonal=None,
                       faction_fill=None, mute=None, cut_label_size=None,
-                      cut_label_col=None, cut_label_stroke=None, draw_dur=2.4):
+                      cut_label_col=None, cut_label_stroke=None, draw_dur=2.4,
+                      cut_until=None):
     """Landing-city network. Default (no links=) is the full corridors graph.
 
     Pass links=[['mumbai','aden'], ...] for a subset. sea_only=True routes each
@@ -159,7 +160,10 @@ def from_landing_data(a, b, cut_id='alexandria', cut_t=6.5, labels=None, host=No
         use_labels = labels or ['new_york', 'london', 'alexandria', 'mumbai',
                                 'singapore', 'tokyo', 'marseille', 'djibouti']
 
-    e = Network(nodes, built, a, b, cut={'id': cut_id, 't': cut_t},
+    cut = {'id': cut_id, 't': cut_t}
+    if cut_until is not None:
+        cut['until'] = float(cut_until)
+    e = Network(nodes, built, a, b, cut=cut,
                 labels=use_labels, host=host, draw_dur=draw_dur)
     if sea_only:
         e['sea_only'] = True
@@ -552,9 +556,17 @@ def draw(fr, view, e, t):
     cut = e.get('cut') or {}
     cut_id = cut.get('id')
     cut_t = cut.get('t', e['b'] + 99)
+    cut_until = cut.get('until')
     cut_u = 0.0
     if t >= cut_t:
         cut_u = ease_out(min(1.0, (t - cut_t) / 0.55))
+    cut_lab_u = 0.0
+    if t >= cut_t:
+        fade_in = ease_out(min(1.0, (t - cut_t) / 0.55))
+        fade_out = 1.0
+        if cut_until is not None:
+            fade_out = 1.0 - ease(min(1.0, max(0.0, (t - float(cut_until)) / 0.45)))
+        cut_lab_u = fade_in * fade_out
 
     draw_dur = e.get('draw_dur', 2.4)
     if e.get('mute', True):
@@ -647,7 +659,7 @@ def draw(fr, view, e, t):
         if nal <= 0:
             continue
         yb = y + live_float(t, amp=3.0, period=2.9, seed=hash(nid) % 7)
-        cut_label = f"{name} cut" if (is_cut and t >= cut_t) else None
+        cut_label = f"{name} cut" if (is_cut and cut_lab_u > 0.05) else None
         rr = r * nsc
         fill, ring, rw = (255, 236, 230), (200, 30, 30), 8
         if is_cut and t >= cut_t and cut_u > 0:
@@ -666,7 +678,10 @@ def draw(fr, view, e, t):
         # inner rising-sun disc
         inner = soft_disc(max(8, rr * 0.38), (200, 30, 30), (255, 220, 220), ring_w=2)
         paste(fr, inner, x, yb, nal * al, 1.0)
-        if show and t >= label_at or cut_label:
+        # After the cut callout fades, do not fall back to the bare city name
+        # (that leftover "Jeddah" was still colliding with nodes when zoomed out).
+        want_label = bool(cut_label) or (nid in label_set and t >= label_at)
+        if want_label:
             lab = cut_label if cut_label else name
             pri = 500 if cut_label else int(400 - abs(x - W / 2) / 8 - abs(y - H / 2) / 8)
             if cut_label:
