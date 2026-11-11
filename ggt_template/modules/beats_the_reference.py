@@ -12,15 +12,34 @@ from .core import ROOT, W, H, text_sprite, paste, WHITE
 DEFAULT_MATCHED_REFS = {
     'hook': 'QA/refs/ggt_6yqQ_corridor_t5.jpg',
     'country': 'QA/refs/ggt_spain_hook_f3DnZlduEoE.jpg',
-    'cut': 'QA/refs/ggt_6yqQ_corridor_t12.jpg',
+    'cut': 'QA/refs/ref4_stamp_t40.3.jpg',
     'number': 'QA/refs/ref3_year_t8.jpg',
     'detour': 'QA/refs/ggt_brazil_cape_t25.jpg',
     'close': 'QA/refs/ref4_dive_t8.50.jpg',
     'corridor': 'QA/refs/ggt_6yqQ_corridor_t5.jpg',
-    'stamp': 'QA/refs/ggt_6yqQ_corridor_t12.jpg',
+    'stamp': 'QA/refs/ref4_stamp_t40.3.jpg',
     'caption': 'QA/refs/ggt_6yqQ_corridor_t5.jpg',
 }
 DEFAULT_SHOT_REFS = DEFAULT_MATCHED_REFS  # back-compat alias
+
+
+
+def _single_ref_frame(im):
+    """If the ref is a contact/filmstrip, crop one portrait tile (last full cell)."""
+    if im is None:
+        return im
+    w, h = im.size
+    if w > h * 2.2:
+        tile_w = max(8, int(round(h * 1080 / 1920.0)))
+        n = max(1, w // tile_w)
+        x0 = (n - 1) * tile_w
+        return im.crop((x0, 0, min(w, x0 + tile_w), h))
+    if h > w * 2.2:
+        tile_h = max(8, int(round(w * 1920 / 1080.0)))
+        n = max(1, h // tile_h)
+        y0 = (n - 1) * tile_h
+        return im.crop((0, y0, w, min(h, y0 + tile_h)))
+    return im
 
 
 def _genre(beat):
@@ -83,6 +102,11 @@ def _checklist(beat, plan):
         items.append(('stat_card', bool(kinds & {'factory_statpills', 'factory_countup'})))
     if 'aae-1' in blob or 'seacom' in blob or 'three systems' in blob:
         items.append(('system_type', 'factory_inset' in kinds or 'factory_maplabel' in kinds))
+    extra = (plan or {}).get('_chrome_checklist') or {}
+    row = extra.get(str(beat.get('id') or ''))
+    if row:
+        for c in row.get('checks') or []:
+            items.append((c['name'], bool(c['ok'])))
     return items
 
 
@@ -90,6 +114,13 @@ def write_beats_the_reference(story, plan, frames, out_dir):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     beats = list(story.get('beats') or plan.get('beats') or [])
+    try:
+        from .frame_qc import run_frame_qc
+        qc = run_frame_qc(plan, story, mp4=None, frames=None)
+        plan = dict(plan)
+        plan['_chrome_checklist'] = {r['id']: r for r in (qc.get('checklist') or [])}
+    except Exception:
+        pass
     rows = []
     findings = []
     pair_w = 360
@@ -107,7 +138,7 @@ def write_beats_the_reference(story, plan, frames, out_dir):
             findings.append(f"{b.get('id')} no mid-beat frame at {mid}s")
         ours_im = ours.convert('RGB') if ours is not None else Image.new('RGB', (W, H), (20, 20, 24))
         if ref_path is not None:
-            ref_im = Image.open(ref_path).convert('RGB')
+            ref_im = _single_ref_frame(Image.open(ref_path).convert('RGB'))
         else:
             ref_im = Image.new('RGB', (W, H), (12, 12, 16))
             findings.append(f"{b.get('id')} [{genre}] missing ref frame")

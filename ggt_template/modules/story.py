@@ -37,24 +37,64 @@ def validate(doc):
     return bad
 
 
-def cut_label_until(beats, keys, holds, cut_t):
-    """End the cut callout when the cut shot sequence ends or the camera leaves."""
+def _beat_extends_cut(b):
+    """Later beats keep the cut stamp/explosion only when the story asks."""
+    if not b:
+        return False
+    if b.get('extend_cut') or b.get('cut_hold'):
+        return True
+    for m in b.get('modules') or []:
+        engine = str(m.get('engine') or '').lower()
+        action = str(m.get('action') or '').lower()
+        kind = str(m.get('kind') or '').lower()
+        if engine in ('stamp', 'explosion') or action in ('stamp', 'explosion', 'glow', 'boom'):
+            return True
+        if kind in ('factory_stamp', 'factory_explosion'):
+            return True
+    return False
+
+
+def cut_event_until(beats, cut_t):
+    """Stamp / explosion / cut-label lifetime ends with the host cut beat.
+
+    Consecutive shot_type=='cut' beats do not inherit the blast unless the
+    story explicitly extends it (`extend_cut`, `cut_hold`, or its own stamp
+    / explosion module).
+    """
     if cut_t is None:
         return None
-    until = None
-    in_seq = False
+    host = None
+    ct = float(cut_t)
     for b in beats or []:
-        if str(b.get('shot_type') or '') == 'cut':
-            in_seq = True
-            until = float(b['t1'])
-        elif in_seq:
+        if float(b['t0']) - 1e-6 <= ct < float(b['t1']) - 1e-9:
+            host = b
             break
-    hold_set = {round(float(h), 4) for h in (holds or [])}
-    for a, b in zip(keys or [], (keys or [])[1:]):
-        if a[0] + 1e-9 >= float(cut_t) and round(a[0], 4) not in hold_set:
-            until = a[0] if until is None else min(float(until), float(a[0]))
+    if host is None:
+        for b in beats or []:
+            if (str(b.get('shot_type') or '') == 'cut'
+                    and float(b['t0']) - 1e-6 <= ct <= float(b['t1']) + 1e-6):
+                host = b
+                break
+    if host is None:
+        return None
+    until = float(host['t1'])
+    seen = False
+    for b in beats or []:
+        if b is host:
+            seen = True
+            continue
+        if not seen:
+            continue
+        if _beat_extends_cut(b):
+            until = float(b['t1'])
+        else:
             break
     return until
+
+
+def cut_label_until(beats, keys, holds, cut_t):
+    """Back-compat alias: cut chrome ends with the host cut beat."""
+    return cut_event_until(beats, cut_t)
 
 
 
@@ -253,50 +293,55 @@ def _beat_names_country(b):
     return countries_in_text(blob)
 
 
-def _pace_named_country_hops(beats):
-    """Hold a named country long enough to read it, then glide legally.
+HERO_HOLD_FRAC = 0.60
 
-    A tight country-center camera next to another far-away focus starves
-    CAM_SMOOTH (the hop needs more seconds than the beat). Widen both
-    named-country cameras just enough that the hop fits before the next
-    beat's midpoint, and delay that next arrival so this beat's midpoint
-    is still on the country.
+
+def _pace_named_country_hops(beats):
+    """Lock a named-country hero hold for ≥60% of the beat, then glide.
+
+    The camera must sit on the country (compile sets focus to its centroid)
+    from arrival through arrival + 0.6*(t1-t0) before the next hop starts.
+    If the next beat is also a named country, that hop must finish in time
+    for *its* 60% hold (arrive ≤ t1 - 0.6*dur). Widen both cameras just
+    enough that CAM_SMOOTH still fits.
     """
     for i, b in enumerate(beats or []):
-        if i + 1 >= len(beats):
-            continue
         if not _beat_names_country(b):
             continue
+        arrive = float(b.get('_arrive_t', b['t0']))
+        b['_arrive_t'] = arrive
+        dur = float(b['t1']) - float(b['t0'])
+        hold_end = min(float(b['t1']), arrive + HERO_HOLD_FRAC * max(dur, 0.0))
+        if i + 1 >= len(beats):
+            continue
         nxt = beats[i + 1]
-        nxt2 = beats[i + 2] if i + 2 < len(beats) else None
         fb = b.setdefault('focus', {})
         fn = nxt.setdefault('focus', {})
-        widen_next = bool(_beat_names_country(nxt))
-        mid_n = 0.5 * (float(nxt['t0']) + float(nxt['t1']))
-        max_arrive = mid_n - 0.12
+        nxt_dur = float(nxt['t1']) - float(nxt['t0'])
+        if _beat_names_country(nxt):
+            next_latest = float(nxt['t1']) - HERO_HOLD_FRAC * max(nxt_dur, 0.0)
+        else:
+            next_latest = float(nxt['t1'])
         fitted = False
-        for _ in range(48):
+        for _ in range(64):
             need = _move_need(float(fb['lon']), float(fb['lat']), float(fb['hd']),
                               float(fn['lon']), float(fn['lat']), float(fn['hd']))[2]
-            arrive = max(float(nxt['t0']), float(b['t0']) + need)
-            limit = max_arrive
-            if nxt2 is not None:
-                f2 = nxt2.get('focus') or {}
-                if f2.get('hd') is not None:
-                    need2 = _move_need(float(fn['lon']), float(fn['lat']), float(fn['hd']),
-                                       float(f2['lon']), float(f2['lat']), float(f2['hd']))[2]
-                    limit = min(limit, float(nxt2['t0']) - need2 - 0.05)
-            if arrive <= limit + 1e-6:
-                nxt['_arrive_t'] = float(arrive)
+            arrive_n = hold_end + need
+            if arrive_n <= next_latest + 1e-6:
+                nxt['_arrive_t'] = float(max(float(nxt['t0']), arrive_n))
                 fitted = True
                 break
-            fb['hd'] = min(90.0, float(fb['hd']) * 1.04)
-            if widen_next:
-                fn['hd'] = min(90.0, float(fn['hd']) * 1.03)
+            # Keep the two hds similar so zoom_frac stays cheap; cap at 90°.
+            fb['hd'] = min(90.0, float(fb['hd']) * 1.035)
+            if _beat_names_country(nxt):
+                fn['hd'] = min(90.0, float(fn['hd']) * 1.035)
+            else:
+                fn['hd'] = min(140.0, float(fn['hd']) * 1.03)
         if not fitted:
             need = _move_need(float(fb['lon']), float(fb['lat']), float(fb['hd']),
                               float(fn['lon']), float(fn['lat']), float(fn['hd']))[2]
-            nxt['_arrive_t'] = float(min(max_arrive, max(float(nxt['t0']), float(b['t0']) + need)))
+            nxt['_arrive_t'] = float(min(next_latest, max(float(nxt['t0']), hold_end + need)))
+
 
 
 def _rhyme_close_with_hook(beats):
@@ -328,7 +373,7 @@ def _rhyme_close_with_hook(beats):
 
 
 def _pace_rhyme_hop(beats, last, hook):
-    """Zooming back from a wide close to hook framing must still fit CAM_SMOOTH."""
+    """Start the close zoom-back early enough that loop hd matches hook within 5%."""
     try:
         idx = next(i for i, b in enumerate(beats) if b is last)
     except StopIteration:
@@ -341,31 +386,38 @@ def _pace_rhyme_hop(beats, last, hook):
     hf = hook.get('focus') or {}
     if pf.get('hd') is None or lf.get('hd') is None:
         return
+    hook_hd = float(hf.get('hd') or lf['hd'])
+    lf['hd'] = hook_hd
     end = float(last.get('t1') or last.get('t0'))
-    start = float(prev.get('t0') or 0)
-    max_dt = end - start
-    if max_dt < GLIDE_MIN:
-        return
+
     def _need():
         return _move_need(float(pf['lon']), float(pf['lat']), float(pf['hd']),
                           float(lf['lon']), float(lf['lat']), float(lf['hd']))[2]
-    if start + _need() <= end + 1e-6:
-        last['_arrive_t'] = max(float(last['t0']), start + _need())
+
+    start_t = float(prev.get('_arrive_t', prev.get('t0') or 0))
+    need = _need()
+    if start_t + need > end + 1e-6:
+        shortage = (start_t + need) - end
+        prev['_arrive_t'] = float(prev.get('_arrive_t', prev['t0'])) - shortage
+        start_t = float(prev['_arrive_t'])
+        need = _need()
+    if start_t + need <= end + 1e-6:
+        last['_arrive_t'] = max(float(last['t0']), start_t + need)
         return
-    hook_hd = float(hf.get('hd') or lf['hd'])
-    lo, hi = hook_hd * 0.75, hook_hd * 1.25
+    # Still short: allow loop hd within 5% of the hook (never the old 25% band).
+    lo, hi = hook_hd * 0.95, hook_hd * 1.05
     phd = float(pf['hd'])
+    max_dt = max(end - start_t, 1e-6)
     zf_cap = max_dt * ZOOM_CAP / EASE_PEAK
     if phd > 1e-6 and zf_cap > 1e-6:
         legal_lo = phd / math.exp(zf_cap)
         legal_hi = phd * math.exp(zf_cap)
-        a, b = max(lo, legal_lo), min(hi, legal_hi)
-        target = float(lf['hd'])
-        if a <= b:
-            lf['hd'] = min(max(target, a), b)
+        a, btm = max(lo, legal_lo), min(hi, legal_hi)
+        if a <= btm:
+            lf['hd'] = min(max(hook_hd, a), btm)
         else:
             lf['hd'] = min(max(legal_lo, lo), hi)
-    last['_arrive_t'] = min(end, max(float(last['t0']), start + _need()))
+    last['_arrive_t'] = min(end, max(float(last['t0']), start_t + _need()))
 
 
 def compile_story(doc):
@@ -413,10 +465,7 @@ def compile_story(doc):
         if e.get('cut') and e['cut'].get('t') is not None:
             cut_t = float(e['cut']['t'])
             break
-    until = cut_label_until(beats, keys, holds, cut_t)
-    last_cut = last_cut_t1(beats)
-    if until is None:
-        until = last_cut
+    until = cut_event_until(beats, cut_t)
     if until is not None:
         for e in elements:
             if e.get('cut') and e['cut'].get('t') is not None:
@@ -424,7 +473,30 @@ def compile_story(doc):
                 if cur is None or float(cur) > float(until) + 0.05:
                     e['cut']['until'] = float(until)
             if e.get('kind') in ('factory_stamp', 'factory_explosion'):
-                e['b'] = float(until)
+                # Clamp only the cut-tied effect, not a later beat's own stamp.
+                a = float(e.get('a') or 0)
+                if a < float(until) - 0.05 and float(e.get('b') or 0) > float(until) + 0.05:
+                    e['b'] = float(until)
+        # Cut label must dwell ≥1.2s and still end with the cut beat. Start it
+        # with the stamp/explosion (or 1.25s before until) rather than the
+        # spoken-word instant, which can sit at the tail of a long cut beat.
+        host_t0 = None
+        if cut_t is not None:
+            for b in beats:
+                if float(b['t0']) - 1e-6 <= float(cut_t) < float(b['t1']) - 1e-9:
+                    host_t0 = float(b['t0'])
+                    break
+        fx_as = [float(e.get('a') or 0) for e in elements
+                 if e.get('kind') in ('factory_stamp', 'factory_explosion')
+                 and float(e.get('a') or 0) < float(until) - 0.05]
+        earliest = float(until) - 1.25
+        if fx_as:
+            earliest = min(earliest, min(fx_as))
+        if host_t0 is not None:
+            earliest = max(host_t0 + 0.05, earliest)
+        for e in elements:
+            if e.get('cut') and e['cut'].get('t') is not None:
+                e['cut']['label_t'] = min(float(e['cut']['t']), earliest)
     _ensure_named_country_packs(beats, elements)
     _ensure_place_markers(beats, elements)
     plan = {
@@ -438,6 +510,7 @@ def compile_story(doc):
         'elements': elements,
         'captions': captions,
         'cut_t': cut_t,
+        'cut_until': until,
         'data': doc.get('data') or {},
         'basemap': doc.get('basemap'),
         'basemap_src': doc.get('basemap_src'),

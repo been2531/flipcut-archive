@@ -67,6 +67,38 @@ def notify_fail(title_ko: str, result_ko: str, notify: bool = True):
     ], check=False)
 
 
+def notify_human(title_ko: str, result_ko: str, notify: bool = True):
+    """🙋 ping for needs_human or an exhausted QC loop. No AI inside the loop."""
+    if not notify:
+        return
+    if not NOTIFY.is_file():
+        return
+    subprocess.run([
+        sys.executable, str(NOTIFY),
+        '--status', '🙋', '--title', title_ko, '--bot', 'GlobeFlip',
+        '--result', result_ko, '--immediate',
+    ], check=False)
+
+
+def maybe_upload(mp4, enabled=False):
+    """Upload stage. Off until the owner OKs the pilot by eye.
+
+    Never calls YouTube thumbnails.set.
+    """
+    rec = {
+        'ok': True,
+        'skipped': True,
+        'enabled': bool(enabled),
+        'mp4': str(mp4) if mp4 else None,
+        'thumbnails.set': False,
+    }
+    if not enabled:
+        rec['note'] = 'upload flag off — waiting for owner by-eye OK'
+        return rec
+    rec['note'] = 'upload enabled but not wired; thumbnails.set was not called'
+    return rec
+
+
 def load_inputs(ep: Path):
     script = ep / 'script.md'
     story_p = ep / 'story.json'
@@ -437,7 +469,8 @@ def extract_cover_from_mp4(mp4, cover_t, dest):
     return dest.is_file()
 
 
-def run(ep: Path, review: bool = False, notify: bool = True) -> int:
+def run(ep: Path, review: bool = False, notify: bool = True,
+        upload: bool = False, max_qc_iter: int = 3) -> int:
     steps = []
     text, doc = load_inputs(ep)
     title_ko = doc.get('title_ko') or '영상 1편'
@@ -622,6 +655,21 @@ def run(ep: Path, review: bool = False, notify: bool = True) -> int:
         notify_fail(f'{title_ko} 제작 실패', '품질 확인에서 막혀서 영상을 만들지 못했어요.', notify=notify)
         return 1
 
+    from modules.frame_qc import run_qc_loop, run_frame_qc
+    loop = run_qc_loop(plan, doc, out_dir=_out(ep), max_iter=max_qc_iter, pixel=False)
+    steps.append({'step': 'qc_loop', 'module': 'modules.frame_qc',
+                  'ok': bool(loop.get('ok')),
+                  'note': f"stop={loop.get('stop')} iters={len(loop.get('iterations') or [])} "
+                          f"needs_human={loop.get('needs_human')}"})
+    if not loop.get('ok'):
+        payload.update(ok=False, steps=steps, qc_loop=loop,
+                       qc_blocking=(loop.get('report') or {}).get('blocking'))
+        write_result(ep, payload)
+        notify_human(f'{title_ko} 확인 필요',
+                     '화면 검사를 고치다 사람이 봐야 할 문제가 남았어요.',
+                     notify=notify)
+        return 1
+
     audio_path, lufs_info, mix_info = mix_audio(ep, plan, timings)
     if isinstance(lufs_info, dict):
         lufs = float(lufs_info.get('I'))
@@ -646,9 +694,50 @@ def run(ep: Path, review: bool = False, notify: bool = True) -> int:
         cover_meta['from_mp4'] = True
         ct_path.write_text(json.dumps(cover_meta, indent=2, ensure_ascii=False) + '\n',
                            encoding='utf-8')
+    from modules.beats_the_reference import write_beats_the_reference
+    fqc = run_frame_qc(plan, doc, mp4=mp4, out_dir=_out(ep),
+                       strip_path=_out(ep) / 'beats_the_reference.jpg', pixel=True)
+    steps.append({'step': 'frame_qc', 'module': 'modules.frame_qc',
+                  'ok': fqc['n_block'] == 0,
+                  'note': f"n_block={fqc['n_block']}"})
+    # Refresh BTR from decoded mp4 frames + the chrome checklist.
+    try:
+        mids = [round((float(b['t0']) + float(b['t1'])) / 2.0, 2)
+                for b in (plan.get('beats') or [])]
+        decoded = {}
+        rf = _out(ep) / 'review_frames'
+        for t in mids:
+            fp = rf / f'frame_t{t:.2f}.jpg'
+            if fp.is_file():
+                from PIL import Image as _Im
+                decoded[t] = _Im.open(fp).convert('RGB')
+        if decoded:
+            btr = write_beats_the_reference(doc, plan, decoded, _out(ep))
+            steps.append({'step': 'beats_the_reference_mp4',
+                          'module': 'modules.beats_the_reference',
+                          'ok': btr.get('ok', True),
+                          'note': btr.get('note') or 'ok'})
+    except Exception as exc:
+        steps.append({'step': 'beats_the_reference_mp4',
+                      'module': 'modules.beats_the_reference',
+                      'ok': False, 'note': str(exc)})
+    if fqc['n_block']:
+        payload.update(ok=False, steps=steps, mp4=str(mp4), lufs=lufs,
+                       audio=info, mix=mix_info, mode='render', video=vinfo,
+                       cover=cover_meta, qc_blocking=fqc['blocking'],
+                       frame_qc=fqc)
+        write_result(ep, payload)
+        notify_human(f'{title_ko} 확인 필요',
+                     '최종 렌더 화면 검사에서 사람이 봐야 할 문제가 남았어요.',
+                     notify=notify)
+        return 1
+    uploaded = maybe_upload(mp4, enabled=upload)
+    steps.append({'step': 'upload', 'module': 'make_episode.maybe_upload',
+                  'ok': uploaded.get('ok', True),
+                  'note': uploaded.get('note')})
     payload.update(ok=True, steps=steps, mp4=str(mp4), lufs=lufs,
                    audio=info, mix=mix_info, mode='render', video=vinfo,
-                   cover=cover_meta)
+                   cover=cover_meta, frame_qc=fqc, upload=uploaded)
     write_result(ep, payload)
     print(f"RENDER OK  {mp4}  {info.get('duration')}s  LUFS {lufs:.2f}")
     return 0
@@ -663,6 +752,11 @@ def main(argv=None) -> int:
                     help='Print failures to stdout only; do not ping Telegram. '
                          'Routinizer does not pass this. Interactive --review '
                          'also skips Telegram even without the flag.')
+    ap.add_argument('--upload', action='store_true',
+                    help='Run the upload stage after a passing render. Off until '
+                         'the owner OKs the pilot by eye. Never calls thumbnails.set.')
+    ap.add_argument('--max-qc-iter', type=int, default=3,
+                    help='Max low-res self-correcting QC iterations before the full render.')
     args = ap.parse_args(argv)
     ep = Path(args.episode_dir).resolve()
     title_ko = '영상'
@@ -670,7 +764,8 @@ def main(argv=None) -> int:
     try:
         if (ep / 'story.json').is_file():
             title_ko = json.loads((ep / 'story.json').read_text(encoding='utf-8')).get('title_ko') or title_ko
-        return run(ep, review=args.review, notify=notify)
+        return run(ep, review=args.review, notify=notify,
+                   upload=args.upload, max_qc_iter=args.max_qc_iter)
     except SystemExit as e:
         code = e.code if isinstance(e.code, int) else 1
         if not isinstance(e.code, int):

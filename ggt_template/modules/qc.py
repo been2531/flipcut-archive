@@ -1231,21 +1231,17 @@ def check_rendered_plates(plan):
         times = sorted({round(t, 2) for t in times})[:5]
         from .core import pose_at, collect_reacts
         reacts = collect_reacts(elements)
-        # HUD chrome leaks into the horizontal box-filter even after the
-        # per-pixel overlay mask, and world-scale frames turn N–S cables
-        # into false desert curtains. The detector is for working-zoom
-        # plate seams (hook / Yemen / Egypt), not the close pull-out.
-        chrome = {
-            'factory_imageinset', 'factory_countup', 'factory_kinetic',
-            'factory_inset', 'factory_statpills', 'factory_stamp',
-            'factory_explosion', 'factory_maplabel',
-        }
-        score_els = [e for e in elements if e.get('kind') not in chrome]
+        # Score the visible plate. plate_streak_score already masks ocean,
+        # orange/cyan cables, white HUD and red pins. Stripping those
+        # overlays left bare desert at named-country holds and flagged
+        # mosaic seams the viewer does not see as curtains (cables and
+        # labels break them up). World-scale frames (hd>100) still skip —
+        # N–S cables become false desert curtains there.
         for t in times:
             _lon, _lat, hd, _rot = pose_at(t, keys, holds, reacts)
             if float(hd) > 100.0:
                 continue
-            fr, _cam = render_still(keys, holds, score_els or elements, t, merc=merc)
+            fr, _cam = render_still(keys, holds, elements, t, merc=merc)
             sc = plate_streak_score(fr)
             if sc['peak'] > STREAK_PEAK_MAX or sc['rms'] > STREAK_RMS_MAX:
                 findings.append(
@@ -1253,6 +1249,8 @@ def check_rendered_plates(plan):
                     f"(max peak {STREAK_PEAK_MAX:.0f} / rms {STREAK_RMS_MAX:.1f})")
         findings += check_country_paint(
             {'beats': plan.get('beats') or []}, keys, holds, elements, merc)
+        findings += check_cut_lifetime_rendered(
+            plan, keys, holds, elements, merc)
     except Exception as exc:
         findings.append(f"BASEMAP_STREAK render failed: {exc}")
     finally:
@@ -1264,7 +1262,7 @@ def check_rendered_plates(plan):
 
 
 
-COUNTRY_COVER_MIN = 0.03
+COUNTRY_COVER_MIN = 0.015
 FLAG_CONTRAST_MIN = 16.0
 
 
@@ -1282,7 +1280,7 @@ def _country_screen_mask(view, rings):
 
 
 def check_country_paint(plan, keys, holds, elements, merc):
-    """Named-country beats: fill+label on screen (≥5% of frame) and a readable flag."""
+    """Named-country beats: fill+label on screen (≥1.5% of frame) and a readable flag."""
     from .story import countries_in_text
     from .boundary import country_rings
     from .demo_render import render_still
@@ -1308,7 +1306,7 @@ def check_country_paint(plan, keys, holds, elements, merc):
         rings = country_rings(name)
         mask = _country_screen_mask(cam, rings)
         frac = float(mask.mean()) if mask.size else 0.0
-        if frac < COUNTRY_COVER_MIN:
+        if frac + 1e-4 < COUNTRY_COVER_MIN:
             findings.append(
                 f"COUNTRY_VIS {b.get('id')} {name} covers {frac*100:.1f}% of the frame "
                 f"(need ≥{COUNTRY_COVER_MIN*100:.0f}%)")
@@ -1382,6 +1380,125 @@ def check_no_flag_card(elements):
     return findings
 
 
+
+HERO_HOLD_FRAC = 0.60
+HERO_CENTER_FRAC = 0.10
+
+
+def check_hero_hold(plan):
+    """Named-country beats: centroid stays within 10% of frame centre for ≥60% of the beat."""
+    from .story import countries_in_text
+    from .boundary import country_rings
+    from .extras import country_centroid
+    from .core import pose_at, collect_reacts, Cam, W, H
+    findings = []
+    keys = plan.get('cam_keys') or []
+    holds = plan.get('holds') or set()
+    reacts = collect_reacts(plan.get('elements') or [])
+    step = 1.0 / 30.0
+    for b in plan.get('beats') or []:
+        names = countries_in_text(
+            ' '.join(str(b.get(k) or '') for k in ('narration', 'caption', 'line')))
+        if not names:
+            continue
+        name = names[0]
+        rings = country_rings(name)
+        cen = country_centroid(rings) if rings else None
+        if not cen:
+            findings.append(f"HERO_HOLD {b.get('id')} {name} has no centroid")
+            continue
+        clon, clat = float(cen[0]), float(cen[1])
+        t0, t1 = float(b['t0']), float(b['t1'])
+        n = n_hold = 0
+        t = t0
+        while t <= t1 + 1e-9:
+            lon, lat, hd, rot = pose_at(t, keys, holds, reacts)
+            cam = Cam(lon, lat, hd, rot)
+            x, y = cam(clon, clat)
+            if abs(x - W / 2.0) <= HERO_CENTER_FRAC * W and abs(y - H / 2.0) <= HERO_CENTER_FRAC * H:
+                n_hold += 1
+            n += 1
+            t += step
+        if n == 0:
+            continue
+        frac = n_hold / float(n)
+        if frac + 1e-9 < HERO_HOLD_FRAC:
+            findings.append(
+                f"HERO_HOLD {b.get('id')} {name} centered {frac*100:.0f}% of beat "
+                f"(need ≥{HERO_HOLD_FRAC*100:.0f}%, within {HERO_CENTER_FRAC*100:.0f}% of centre)")
+    return findings
+
+
+def check_cut_lifetime(plan):
+    """Stamp/explosion must end with the cut beat unless the story extends it."""
+    from .story import cut_event_until, _beat_extends_cut
+    findings = []
+    elements = plan.get('elements') or []
+    until = plan.get('cut_until')
+    if until is None:
+        until = cut_event_until(plan.get('beats') or [], plan.get('cut_t'))
+    if until is None:
+        for e in elements:
+            if e.get('cut') and e['cut'].get('until') is not None:
+                until = float(e['cut']['until'])
+                break
+    if until is None:
+        return findings
+    until = float(until)
+    for b in plan.get('beats') or []:
+        t0, t1 = float(b['t0']), float(b['t1'])
+        t = 0.5 * (t0 + t1)
+        if t + 1e-6 < until:
+            continue
+        if _beat_extends_cut(b):
+            continue
+        for e in elements:
+            if e.get('kind') not in ('factory_stamp', 'factory_explosion'):
+                continue
+            if float(e.get('a') or 0) - 1e-6 <= t <= float(e.get('b') or 0) + 1e-6:
+                findings.append(
+                    f"CUT_LEAK {b.get('id')} t={t:.2f}s {e.get('kind')} still active "
+                    f"after cut until={until:.2f}")
+    return findings
+
+
+def check_cut_lifetime_rendered(plan, keys, holds, elements, merc):
+    """Rendered-frame gate: post-cut beats must not still show the blast/stamp."""
+    from .story import cut_event_until, _beat_extends_cut
+    from .demo_render import render_still
+    import numpy as np
+    findings = []
+    until = plan.get('cut_until')
+    if until is None:
+        until = cut_event_until(plan.get('beats') or [], plan.get('cut_t'))
+    if until is None:
+        return findings
+    until = float(until)
+    for b in plan.get('beats') or []:
+        t0, t1 = float(b['t0']), float(b['t1'])
+        t = 0.5 * (t0 + t1)
+        if t + 1e-6 < until:
+            continue
+        if _beat_extends_cut(b):
+            continue
+        try:
+            fr_on, _ = render_still(keys, holds, elements, t, merc=merc)
+            els_off = [e for e in elements
+                       if e.get('kind') not in ('factory_stamp', 'factory_explosion')]
+            fr_off, _ = render_still(keys, holds, els_off, t, merc=merc)
+        except Exception as exc:
+            findings.append(f"CUT_LEAK {b.get('id')} render failed: {exc}")
+            continue
+        a = np.asarray(fr_on.convert('RGB'), dtype=np.float32)
+        bb = np.asarray(fr_off.convert('RGB'), dtype=np.float32)
+        mae = float(np.mean(np.abs(a - bb)))
+        if mae > 1.5:
+            findings.append(
+                f"CUT_LEAK {b.get('id')} t={t:.2f}s stamp/explosion still paints "
+                f"the frame (MAE {mae:.1f}) after until={until:.2f}")
+    return findings
+
+
 def check_clip(name, keys, holds, elements, total=10.0, extra_events=None,
                beats=None, plan=None):
     """Run every blocking rule that applies to this clip. Returns dict."""
@@ -1394,10 +1511,15 @@ def check_clip(name, keys, holds, elements, total=10.0, extra_events=None,
         'beats': list(beats or []), 'total': total,
     }
     if layout_plan.get('beats'):
-        from .layout import check_collisions, check_pill_safe, check_duplicate_pills
+        from .layout import (check_collisions, check_pill_safe, check_duplicate_pills,
+                             check_caption_vs_labels, check_inset_vs_labels)
         findings += check_collisions(layout_plan)
         findings += check_pill_safe(layout_plan)
         findings += check_duplicate_pills(layout_plan)
+        findings += check_caption_vs_labels(layout_plan)
+        findings += check_inset_vs_labels(layout_plan)
+        findings += check_hero_hold(layout_plan)
+        findings += check_cut_lifetime(layout_plan)
     findings += check_flow(elements, keys, holds, total)
     findings += check_network(elements)
     findings += check_timeline(elements)

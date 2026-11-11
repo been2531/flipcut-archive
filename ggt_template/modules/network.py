@@ -646,12 +646,17 @@ def draw(fr, view, e, t):
     cut_id = cut.get('id')
     cut_t = cut.get('t', e['b'] + 99)
     cut_until = cut.get('until')
+    cut_label_t = cut.get('label_t', cut_t)
+    try:
+        cut_label_t = float(cut_label_t)
+    except (TypeError, ValueError):
+        cut_label_t = cut_t
     cut_u = 0.0
     if t >= cut_t:
         cut_u = ease_out(min(1.0, (t - cut_t) / 0.55))
     cut_lab_u = 0.0
-    if t >= cut_t:
-        fade_in = ease_out(min(1.0, (t - cut_t) / 0.55))
+    if t >= cut_label_t:
+        fade_in = ease_out(min(1.0, (t - cut_label_t) / 0.55))
         fade_out = 1.0
         if cut_until is not None:
             fade_out = 1.0 - ease(min(1.0, max(0.0, (t - float(cut_until)) / 0.45)))
@@ -771,24 +776,30 @@ def draw(fr, view, e, t):
         # (that leftover "Jeddah" was still colliding with nodes when zoomed out).
         want_label = bool(cut_label) or (nid in label_set and t >= label_at)
         hide_spec = e.get('hide_labels') or []
+        ldx, ldy = 0.0, 0.0
         if want_label and hide_spec:
             nl = (name or nid).lower().replace('_', ' ')
+            hidden_now = False
             for h in hide_spec:
                 key = str(h.get('name') or h.get('id') or '').lower().replace('_', ' ')
                 if key and (key == nl or key == str(nid).lower() or key in nl or nl in key):
                     if float(h.get('a') or 0) - 1e-6 <= t <= float(h.get('b') or 0) + 1e-6:
-                        want_label = False
-                        break
+                        if h.get('dxy'):
+                            ldx, ldy = float(h['dxy'][0]), float(h['dxy'][1])
+                        else:
+                            hidden_now = True
+            if hidden_now:
+                want_label = False
         if want_label:
             lab = cut_label if cut_label else name
             pri = 500 if cut_label else int(400 - abs(x - W / 2) / 8 - abs(y - H / 2) / 8)
             if cut_label:
                 cut_fs = int(e.get('cut_label_size') or 36)
                 cut_col = tuple(e.get('cut_label_col') or RED)
-                y_lab = yb + rr + max(30, int(cut_fs * 0.55))
-                candidates.append((pri, lab, x, y_lab, cut_col, yb, cut_fs, int(e.get('cut_label_stroke') or 6)))
+                y_lab = yb + rr + max(30, int(cut_fs * 0.55)) + ldy
+                candidates.append((pri, lab, x + ldx, y_lab, cut_col, yb, cut_fs, int(e.get('cut_label_stroke') or 6)))
             else:
-                candidates.append((pri, lab, x, yb + rr + 30, WHITE, yb, 36, 6))
+                candidates.append((pri, lab, x + ldx, yb + rr + 30 + ldy, WHITE, yb, 36, 6))
     for item in candidates:
         pri, lab, x, y, col, ay = item[:6]
         size = item[6] if len(item) > 6 else 36

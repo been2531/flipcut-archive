@@ -858,13 +858,13 @@ def check_loop_rhyme(plan, story):
                 + (float(lf['lat']) - float(hf['lat'])) ** 2) ** 0.5
     except (KeyError, TypeError, ValueError):
         return {'ok': False, 'findings': ['LOOP_RHYME hook/close focus missing'], 'note': 'missing focus'}
-    ok = dhd <= 0.25 and dist <= 8.0
+    ok = dhd <= 0.05 and dist <= 8.0
     return {
         'ok': ok,
         'findings': [] if ok else [
             f"LOOP_RHYME last close hd={lf.get('hd')} @ "
             f"({lf.get('lon')},{lf.get('lat')}) vs hook hd={hf.get('hd')} @ "
-            f"({hf.get('lon')},{hf.get('lat')}) (need hd within 25% and ≤8°)"
+            f"({hf.get('lon')},{hf.get('lat')}) (need hd within 5% and ≤8°)"
         ],
         'note': 'ok' if ok else f'dhd={dhd:.2f} dist={dist:.1f}°',
     }

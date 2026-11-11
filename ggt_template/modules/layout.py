@@ -14,6 +14,7 @@ MONTSERRAT_BOLD = '/usr/share/fonts/truetype/sand-box/google/Montserrat/Montserr
 # Shorts *grid* plus a caption-band ceiling (captions sit near y=1288).
 PILL_X0, PILL_Y0, PILL_X1, PILL_Y1 = 90, 160, 990, 1180
 MARGIN = 12.0
+_CAPTION_GEOM = {}
 
 
 def _norm(text):
@@ -123,6 +124,20 @@ def event_box(e, cam, t):
     return (x - r, y - r, x + r, y + r)
 
 
+
+_LABEL_WH = {}
+
+
+def _net_label_wh(text, fs=36, stroke=6):
+    key = (str(text), int(fs), int(stroke))
+    hit = _LABEL_WH.get(key)
+    if hit is None:
+        spr = text_sprite(str(text), size=int(fs), col=WHITE, stroke=int(stroke))
+        hit = (float(spr.width), float(spr.height))
+        _LABEL_WH[key] = hit
+    return hit
+
+
 def _node_ll(n):
     if isinstance(n, dict):
         return n.get('id') or n.get('name'), float(n['lon']), float(n['lat']), n.get('name')
@@ -143,31 +158,53 @@ def network_label_boxes(e, cam, t):
         nid, lon, lat, name = _node_ll(n)
         if nid is None:
             continue
-        show = nid in label_set or (cut_id and nid == cut_id and cut_t is not None and t >= float(cut_t))
+        cut_until = cut.get('until')
+        cut_label_t = cut.get('label_t', cut_t)
+        cut_on = (cut_id and str(nid) == cut_id and cut_label_t is not None
+                  and t >= float(cut_label_t)
+                  and (cut_until is None or t <= float(cut_until) + 0.45))
+        show = nid in label_set or cut_on
         if not show:
             continue
         nm = name or str(nid).replace('_', ' ').title()
-        if _label_hidden(hidden, nid, nm, t):
+        adj, dxy = _label_adjust(hidden, nid, nm, t)
+        if adj == 'hide':
             continue
         x, y = cam(float(lon), float(lat))
         r = float(e.get('node_d') or 110) / 2.0
-        text = f'{nm} cut' if (nid == cut_id and cut_t is not None and t >= float(cut_t)) else nm
-        tw, th = max(48, 18 * max(1, len(text))), 40
+        text = f'{nm} cut' if cut_on else nm
+        tw, th = _net_label_wh(text)
         y_lab = y + r + 30
+        if dxy:
+            x += dxy[0]; y_lab += dxy[1]
         out.append((_norm(nm), _box_from_center(x, y_lab, tw, th)))
     return out
 
 
-def _label_hidden(hidden, nid, name, t):
+def _label_adjust(hidden, nid, name, t):
+    """('hide', None), ('nudge', (dx, dy)), or (None, None).
+
+    A hide window always wins (slam / unresolvable overlap). Otherwise the
+    last matching nudge applies, so later camera poses can restyle the label.
+    """
     nl = _norm(name)
     ni = _norm(nid)
+    kind, dxy = None, None
     for h in hidden or []:
         key = _norm(h.get('name') or h.get('id') or '')
         if key and key not in (nl, ni) and key not in nl and nl not in key:
             continue
         if float(h.get('a') or 0) - 1e-6 <= t <= float(h.get('b') or 0) + 1e-6:
-            return True
-    return False
+            if h.get('dxy'):
+                kind, dxy = 'nudge', (float(h['dxy'][0]), float(h['dxy'][1]))
+            else:
+                return 'hide', None
+    return kind, dxy
+
+
+def _label_hidden(hidden, nid, name, t):
+    kind, _ = _label_adjust(hidden, nid, name, t)
+    return kind == 'hide'
 
 
 def _dedupe_maplabels(beats, elements):
@@ -233,6 +270,101 @@ def _place_pill(cam, e, reserved, t):
     return tuple(base), None, True
 
 
+
+def caption_box(e, t):
+    """On-screen box for a caption-band / kinetic sentence (fixed anchor)."""
+    if e.get('kind') != 'factory_kinetic' or not _active(e, t):
+        return None
+    if e.get('lon') is not None:  # geo-anchored kinetic, not the caption band
+        return None
+    raw = str(e.get('text') or '')
+    if not raw:
+        return None
+    fs = int(e.get('fs') or 40)
+    ax, ay = e.get('anchor') or (W / 2.0, H * 0.58)
+    cache_key = (id(e), raw, fs, round(float(ax), 1), round(float(ay), 1),
+                 int(e.get('stroke') or 6))
+    cached = _CAPTION_GEOM.get(cache_key)
+    if cached is not None:
+        return cached
+    lines = [ln.strip() for ln in raw.replace('\\n', '\n').split('\n') if ln.strip()] or [raw]
+    widths, heights = [], []
+    for line in lines:
+        spr = text_sprite(line, size=fs, col=WHITE, stroke=int(e.get('stroke') or 6))
+        widths.append(spr.width)
+        heights.append(spr.height)
+    gap = max(4, int(round(fs * 0.10)))
+    total_h = sum(heights) + gap * max(0, len(heights) - 1)
+    max_w = max(widths) if widths else 0
+    pad = 10.0
+    box = (ax - max_w / 2.0 - pad, ay - total_h / 2.0 - pad,
+           ax + max_w / 2.0 + pad, ay + total_h / 2.0 + pad)
+    _CAPTION_GEOM[cache_key] = box
+    return box
+
+
+def inset_box(e, t):
+    if not _active(e, t):
+        return None
+    kind = e.get('kind') or ''
+    if kind == 'factory_inset':
+        rows = e.get('rows') or []
+        w, h = 360.0, 70.0 + 52.0 * max(1, len(rows))
+        x, y = e.get('xy') or (90, 240)
+        return (float(x), float(y), float(x) + w, float(y) + h)
+    if kind == 'factory_imageinset':
+        x, y = e.get('xy') or (540, 640)  # card centre
+        max_w = int(e.get('max_w') or 460)
+        title = str(e.get('title') or '')
+        tw, th = max_w, max_w
+        path = e.get('image')
+        if path:
+            from pathlib import Path as _P
+            from PIL import Image as _Im
+            pp = _P(path)
+            if not pp.is_file():
+                from .core import ROOT
+                pp = ROOT / path
+            if pp.is_file():
+                im = _Im.open(pp)
+                tw, th = im.size
+                if tw > max_w:
+                    th = max(1, int(th * max_w / tw))
+                    tw = max_w
+        pad = 18
+        card_w = tw + pad * 2
+        card_h = th + pad * 2 + (48 if title else 0)
+        return (float(x) - card_w / 2.0, float(y) - card_h / 2.0,
+                float(x) + card_w / 2.0, float(y) + card_h / 2.0)
+    return None
+
+
+def _collect_obstacles(elements, cam, t, include_events=True):
+    boxes = []
+    for e in elements:
+        kind = e.get('kind') or ''
+        if kind == 'factory_countup':
+            box = countup_box(e, cam, t)
+            if box:
+                boxes.append(box)
+        elif kind == 'factory_statpills' and _active(e, t):
+            items = e.get('items') or []
+            boxes.append((48, 200, 430, 200 + 72 * max(1, len(items))))
+        elif kind == 'factory_kinetic':
+            box = caption_box(e, t)
+            if box:
+                boxes.append(box)
+        elif kind in ('factory_inset', 'factory_imageinset'):
+            box = inset_box(e, t)
+            if box:
+                boxes.append(box)
+        elif include_events and kind in ('factory_explosion', 'factory_stamp'):
+            box = event_box(e, cam, t)
+            if box:
+                boxes.append(box)
+    return boxes
+
+
 def resolve_layout(plan):
     """Mutate maplabel layout windows and network hide_labels. Idempotent enough."""
     beats = list(plan.get('beats') or [])
@@ -251,6 +383,8 @@ def resolve_layout(plan):
             continue
         slams = []
         events = []
+        captions = []
+        insets = []
         for e in elements:
             kind = e.get('kind') or ''
             if kind == 'factory_countup':
@@ -264,7 +398,15 @@ def resolve_layout(plan):
             elif kind == 'factory_statpills' and _active(e, t):
                 items = e.get('items') or []
                 slams.append((48, 200, 430, 200 + 72 * max(1, len(items))))
-        reserved = slams + events
+            elif kind == 'factory_kinetic':
+                box = caption_box(e, t)
+                if box:
+                    captions.append(box)
+            elif kind in ('factory_inset', 'factory_imageinset'):
+                box = inset_box(e, t)
+                if box:
+                    insets.append(box)
+        reserved = slams + events + captions + insets
 
         placed = []
         for e in elements:
@@ -285,11 +427,129 @@ def resolve_layout(plan):
             if not (e.get('kind') == 'factory_network' or e.get('nodes')):
                 continue
             for name, box in network_label_boxes(e, cam, t):
-                # Hide under a slam / stat card only. Cut labels may sit near
-                # their stamp; colour-pills are the ones that must leave the blast.
+                # Hide under a slam / stat card only at beat mid; the dense
+                # pass below also yields to captions and insets.
                 if any(_overlap(box, r) for r in slams):
                     e.setdefault('hide_labels', []).append(
                         {'name': name, 'a': t0, 'b': t1})
+
+    # Dense pass: captions and insets persist for the beat, and camera motion
+    # can slide a node name into them on frames the mid-sample missed.
+    total = float(plan.get('total') or beats[-1]['t1'])
+    step = 1.0 / 30.0
+    t = 0.0
+    nudge_opts = [(0, -80), (0, 80), (-100, 0), (100, 0),
+                  (0, -140), (-90, -60), (90, -60), (0, 120), (-120, 40), (120, 40)]
+    while t <= total + 1e-9:
+        try:
+            cam = _cam_at(plan, t)
+        except Exception:
+            t += step
+            continue
+        obstacles = _collect_obstacles(elements, cam, t, include_events=False)
+        for e in elements:
+            if not (e.get('kind') == 'factory_network' or e.get('nodes')):
+                continue
+            # measure raw (un-hidden) boxes by temporarily ignoring our own windows
+            raw_hidden = list(e.get('hide_labels') or [])
+            for n in e.get('nodes') or []:
+                nid, lon, lat, name = _node_ll(n)
+                if nid is None:
+                    continue
+                nm = name or str(nid).replace('_', ' ').title()
+                label_set = set(str(x) for x in (e.get('labels') or []))
+                cut = e.get('cut') or {}
+                cut_until = cut.get('until')
+                cut_label_t = cut.get('label_t', cut.get('t'))
+                cut_on = (str(cut.get('id') or '') == str(nid)
+                          and cut_label_t is not None and t >= float(cut_label_t)
+                          and (cut_until is None or t <= float(cut_until) + 0.45))
+                show = nid in label_set or cut_on
+                if not show:
+                    continue
+                adj, dxy = _label_adjust(raw_hidden, nid, nm, t)
+                if adj == 'hide':
+                    continue
+                x, y = cam(float(lon), float(lat))
+                r = float(e.get('node_d') or 110) / 2.0
+                textn = f'{nm} cut' if cut_on else nm
+                tw, th = _net_label_wh(textn)
+                ox = dxy[0] if dxy else 0.0
+                oy = dxy[1] if dxy else 0.0
+                box0 = _box_from_center(x + ox, y + r + 30 + oy, tw, th)
+                if not any(_overlap(box0, rbox) for rbox in obstacles):
+                    continue
+                placed = False
+                for dx, dy in nudge_opts:
+                    box = _box_from_center(x + dx, y + r + 30 + dy, tw, th)
+                    if any(_overlap(box, rbox) for rbox in obstacles):
+                        continue
+                    e.setdefault('hide_labels', []).append(
+                        {'name': _norm(nm), 'a': t, 'b': t + step + 1e-3, 'dxy': (dx, dy)})
+                    placed = True
+                    break
+                if not placed:
+                    e.setdefault('hide_labels', []).append(
+                        {'name': _norm(nm), 'a': t, 'b': t + step + 1e-3})
+        t += step
+
+    t = 0.0
+    while t <= total + 1e-9:
+        try:
+            cam = _cam_at(plan, t)
+        except Exception:
+            t += step
+            continue
+        scored = []
+        for e in elements:
+            if not (e.get('kind') == 'factory_network' or e.get('nodes')):
+                continue
+            for name, box in network_label_boxes(e, cam, t):
+                cx = (box[0] + box[2]) / 2.0
+                cy = (box[1] + box[3]) / 2.0
+                pri = abs(cx - W / 2.0) + abs(cy - H / 2.0)
+                scored.append((pri, e, name, box))
+        scored.sort(key=lambda row: row[0])
+        kept = []
+        for pri, e, name, box in scored:
+            if any(_overlap(box, kb) for kb in kept):
+                e.setdefault('hide_labels', []).append(
+                    {'name': name, 'a': t, 'b': t + step + 1e-3})
+            else:
+                kept.append(box)
+        t += step
+
+    t = 0.0
+    while t <= total + 1e-9:
+        try:
+            cam = _cam_at(plan, t)
+        except Exception:
+            t += step
+            continue
+        obstacles = []
+        for e in elements:
+            kind = e.get('kind') or ''
+            if kind == 'factory_kinetic':
+                box = caption_box(e, t)
+                if box:
+                    obstacles.append(box)
+            elif kind in ('factory_inset', 'factory_imageinset'):
+                box = inset_box(e, t)
+                if box:
+                    obstacles.append(box)
+            elif kind == 'factory_countup':
+                box = countup_box(e, cam, t)
+                if box:
+                    obstacles.append(box)
+        if obstacles:
+            for e in elements:
+                if e.get('kind') != 'factory_maplabel' or not _active(e, t):
+                    continue
+                box = maplabel_box(e, cam, t)
+                if box and any(_overlap(box, rbox) for rbox in obstacles):
+                    e.setdefault('layout', []).append(
+                        {'a': t, 'b': t + step + 1e-3, 'hide': True})
+        t += step
     return plan
 
 
@@ -316,6 +576,14 @@ def collect_chrome(plan, t):
         elif kind == 'factory_network' or e.get('nodes'):
             for name, box in network_label_boxes(e, cam, t):
                 items.append(('net', name, box))
+        elif kind == 'factory_kinetic':
+            box = caption_box(e, t)
+            if box:
+                items.append(('caption', (e.get('text') or 'caption')[:24], box))
+        elif kind in ('factory_inset', 'factory_imageinset'):
+            box = inset_box(e, t)
+            if box:
+                items.append(('inset', e.get('title') or e.get('txt') or 'inset', box))
     return items
 
 
@@ -401,4 +669,56 @@ def check_duplicate_pills(plan):
                 if hk in ('explosion', 'stamp') and _overlap(box, hbox, MARGIN):
                     findings.append(
                         f"PILL_ON_EVENT {b.get('id')} {name!r} overlaps {hk}")
+    return findings
+
+
+def _iter_times(plan, step=1.0 / 30.0):
+    total = float(plan.get('total') or 0)
+    beats = plan.get('beats') or []
+    if not total and beats:
+        total = float(beats[-1]['t1'])
+    t = 0.0
+    while t <= total + 1e-9:
+        yield t
+        t += step
+
+
+def check_caption_vs_labels(plan):
+    """Zero caption-band / kinetic vs network or pill label overlap on every frame."""
+    findings = []
+    for t in _iter_times(plan):
+        try:
+            items = collect_chrome(plan, t)
+        except Exception as exc:
+            findings.append(f'CAPTION_LABEL t={t:.2f}s inspect failed: {exc}')
+            continue
+        caps = [it for it in items if it[0] == 'caption']
+        labs = [it for it in items if it[0] in ('net', 'pill')]
+        for ca, cn, cb in caps:
+            for la, ln, lb in labs:
+                if _overlap(cb, lb, MARGIN):
+                    findings.append(
+                        f"CAPTION_LABEL t={t:.2f}s caption {cn!r} overlaps {la}:{ln}")
+                    if len(findings) >= 12:
+                        return findings
+    return findings
+
+
+def check_inset_vs_labels(plan):
+    """Insets (fiber cards, system lists) must not cover labels."""
+    findings = []
+    for t in _iter_times(plan):
+        try:
+            items = collect_chrome(plan, t)
+        except Exception:
+            continue
+        insets = [it for it in items if it[0] == 'inset']
+        labs = [it for it in items if it[0] in ('net', 'pill')]
+        for ia, inm, ib in insets:
+            for la, ln, lb in labs:
+                if _overlap(ib, lb, MARGIN):
+                    findings.append(
+                        f"INSET_LABEL t={t:.2f}s inset {inm!r} overlaps {la}:{ln}")
+                    if len(findings) >= 12:
+                        return findings
     return findings
