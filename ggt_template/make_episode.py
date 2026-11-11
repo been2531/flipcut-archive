@@ -469,13 +469,31 @@ def extract_cover_from_mp4(mp4, cover_t, dest):
     return dest.is_file()
 
 
+def _sources(ep: Path):
+    p = ep / 'sources.json'
+    return json.loads(p.read_text(encoding='utf-8')) if p.is_file() else {'claims': []}
+
+
+def log_ledger(ep, doc, plan, passed, qc=None):
+    """Append this run's fingerprint scores to the ratchet ledger."""
+    try:
+        from modules.ledger import append
+        from modules.fingerprint import story_type
+        return append(doc.get('id') or ep.name, story_type(doc),
+                      plan.get('_fingerprint_metrics') or {}, passed, qc=qc)
+    except Exception as exc:  # ledger must never break a render
+        print(f'ledger: {exc}', file=sys.stderr)
+        return None
+
+
 def run(ep: Path, review: bool = False, notify: bool = True,
-        upload: bool = False, max_qc_iter: int = 3) -> int:
+        upload: bool = False, max_qc_iter: int = 3, loadgate: bool = True) -> int:
     steps = []
     text, doc = load_inputs(ep)
     title_ko = doc.get('title_ko') or '영상 1편'
+    sources = _sources(ep)
 
-    ok_gate, why = respect_loadgate()
+    ok_gate, why = respect_loadgate() if loadgate else (True, 'loadgate skipped (--no-loadgate)')
     steps.append({'step': 'loadgate', 'module': 'rz_loadgate', 'ok': ok_gate, 'note': why})
     if not ok_gate:
         write_result(ep, {'ok': False, 'mode': 'review' if review else 'render',
@@ -655,8 +673,14 @@ def run(ep: Path, review: bool = False, notify: bool = True,
         notify_fail(f'{title_ko} 제작 실패', '품질 확인에서 막혀서 영상을 만들지 못했어요.', notify=notify)
         return 1
 
-    from modules.frame_qc import run_qc_loop, run_frame_qc
-    loop = run_qc_loop(plan, doc, out_dir=_out(ep), max_iter=max_qc_iter, pixel=False)
+    from modules.frame_qc import run_qc_loop, run_frame_qc, replay_fixes, queue_fixes
+    replayed, _ = replay_fixes(plan, doc, _out(ep))
+    if replayed:
+        steps.append({'step': 'fingerprint_replay', 'module': 'modules.frame_qc',
+                      'ok': True, 'note': json.dumps(replayed, ensure_ascii=False, default=str)})
+    # check_labels already ran in QC above; the loop re-runs the cheaper gates.
+    loop = run_qc_loop(plan, doc, out_dir=_out(ep), max_iter=max_qc_iter, pixel=False,
+                       sources=sources, labels=False)
     steps.append({'step': 'qc_loop', 'module': 'modules.frame_qc',
                   'ok': bool(loop.get('ok')),
                   'note': f"stop={loop.get('stop')} iters={len(loop.get('iterations') or [])} "
@@ -665,6 +689,8 @@ def run(ep: Path, review: bool = False, notify: bool = True,
         payload.update(ok=False, steps=steps, qc_loop=loop,
                        qc_blocking=(loop.get('report') or {}).get('blocking'))
         write_result(ep, payload)
+        log_ledger(ep, doc, plan, False, qc={'stage': 'qc_loop', 'stop': loop.get('stop'),
+                                              'needs_human': loop.get('needs_human')})
         notify_human(f'{title_ko} 확인 필요',
                      '화면 검사를 고치다 사람이 봐야 할 문제가 남았어요.',
                      notify=notify)
@@ -696,10 +722,16 @@ def run(ep: Path, review: bool = False, notify: bool = True,
                            encoding='utf-8')
     from modules.beats_the_reference import write_beats_the_reference
     fqc = run_frame_qc(plan, doc, mp4=mp4, out_dir=_out(ep),
-                       strip_path=_out(ep) / 'beats_the_reference.jpg', pixel=True)
+                       strip_path=_out(ep) / 'beats_the_reference.jpg', pixel=True,
+                       sources=sources)
     steps.append({'step': 'frame_qc', 'module': 'modules.frame_qc',
                   'ok': fqc['n_block'] == 0,
-                  'note': f"n_block={fqc['n_block']}"})
+                  'note': f"n_block={fqc['n_block']} advisories={len(fqc.get('advisories') or [])}"})
+    queued, fp_human = queue_fixes(plan, doc, fqc, _out(ep))
+    steps.append({'step': 'fingerprint', 'module': 'modules.fingerprint',
+                  'ok': not fp_human,
+                  'note': f"queued={[q['rule'] + ':' + str(q['for']) for q in queued]} "
+                          f"needs_human={fp_human}"})
     # Refresh BTR from decoded mp4 frames + the chrome checklist.
     try:
         mids = [round((float(b['t0']) + float(b['t1'])) / 2.0, 2)
@@ -726,11 +758,24 @@ def run(ep: Path, review: bool = False, notify: bool = True,
                        audio=info, mix=mix_info, mode='render', video=vinfo,
                        cover=cover_meta, qc_blocking=fqc['blocking'],
                        frame_qc=fqc)
+        blockers = [c for c in fqc.get('checks') or [] if not c.get('pass') and not c.get('soft')]
+        only_ratchet = blockers and all(str(c.get('name', '')).startswith('ratchet_') for c in blockers)
+        retry = bool(only_ratchet and queued and not fp_human)
+        payload['retry_with_queued_fixes'] = retry
         write_result(ep, payload)
-        notify_human(f'{title_ko} 확인 필요',
-                     '최종 렌더 화면 검사에서 사람이 봐야 할 문제가 남았어요.',
-                     notify=notify)
+        log_ledger(ep, doc, plan, False, qc={'stage': 'frame_qc', 'n_block': fqc['n_block'],
+                                              'retry_with_queued_fixes': retry})
+        if not retry:  # ratchet regressions try their fix rules first
+            notify_human(f'{title_ko} 확인 필요',
+                         '최종 렌더 화면 검사에서 사람이 봐야 할 문제가 남았어요.',
+                         notify=notify)
         return 1
+    log_ledger(ep, doc, plan, True, qc={'stage': 'final', 'n_block': 0,
+                                        'advisories': fqc.get('advisories') or []})
+    if fp_human:
+        notify_human(f'{title_ko} 확인 필요',
+                     '참고 영상 기준이나 이전 최고 점수보다 떨어진 항목을 자동으로 고치지 못했어요.',
+                     notify=notify)
     uploaded = maybe_upload(mp4, enabled=upload)
     steps.append({'step': 'upload', 'module': 'make_episode.maybe_upload',
                   'ok': uploaded.get('ok', True),
@@ -755,6 +800,8 @@ def main(argv=None) -> int:
     ap.add_argument('--upload', action='store_true',
                     help='Run the upload stage after a passing render. Off until '
                          'the owner OKs the pilot by eye. Never calls thumbnails.set.')
+    ap.add_argument('--no-loadgate', action='store_true',
+                    help='Skip the rz_loadgate wait (interactive priority renders).')
     ap.add_argument('--max-qc-iter', type=int, default=3,
                     help='Max low-res self-correcting QC iterations before the full render.')
     args = ap.parse_args(argv)
@@ -765,7 +812,8 @@ def main(argv=None) -> int:
         if (ep / 'story.json').is_file():
             title_ko = json.loads((ep / 'story.json').read_text(encoding='utf-8')).get('title_ko') or title_ko
         return run(ep, review=args.review, notify=notify,
-                   upload=args.upload, max_qc_iter=args.max_qc_iter)
+                   upload=args.upload, max_qc_iter=args.max_qc_iter,
+                   loadgate=not args.no_loadgate)
     except SystemExit as e:
         code = e.code if isinstance(e.code, int) else 1
         if not isinstance(e.code, int):

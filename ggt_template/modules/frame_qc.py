@@ -188,7 +188,8 @@ def _from_strings(findings, name, fix, plan):
 
 
 def collect_checks(plan, story=None, mp4=None, frames=None, out_dir=None,
-                   strip_path=None, pixel=True, labels=True):
+                   strip_path=None, pixel=True, labels=True, sources=None,
+                   fingerprint=True, ledger=True):
     """Run every gate; return a list of structured checks."""
     from .layout import (
         check_caption_vs_labels, check_inset_vs_labels,
@@ -292,6 +293,24 @@ def collect_checks(plan, story=None, mp4=None, frames=None, out_dir=None,
 
     if pixel:
         checks += _pixel_checks(plan, mp4, frames, out_dir)
+
+    if sources is not None:
+        from .geo_verify import verify as geo_verify
+        checks += geo_verify(plan, story, sources)
+
+    metrics = None
+    if fingerprint and pixel and mp4 and Path(mp4).is_file():
+        from .fingerprint import episode_metrics, score, story_type
+        st = story_type(story)
+        metrics = episode_metrics(plan, mp4=mp4 if (pixel and mp4) else None)
+        fp = score(metrics, st, plan)
+        for c in fp:
+            c['soft'] = True  # queued fix rules for the next render; never blocks
+        checks += fp
+        plan['_fingerprint_metrics'] = metrics
+        if ledger:
+            from .ledger import ratchet_checks
+            checks += ratchet_checks(metrics, st, exclude=str((story or {}).get('id') or ''))
 
     # normalize pass key (some helpers used pass_=)
     for c in checks:
@@ -514,7 +533,84 @@ def _rule_cam_smooth(plan, story, params):
     return n - 1, n
 
 
+def _dir_for(params):
+    dirs = [c.get('direction') for c in params.get('_checks') or [] if c.get('direction')]
+    return dirs[0] if dirs else None
+
+
+def _rule_caption_scale(plan, story, params):
+    d = _dir_for(params)
+    old = float(params.get('caption_scale', 1.0))
+    step = 1.06 if d == 'up' else (1 / 1.06 if d == 'down' else 1.0)
+    new = min(1.20, max(0.85, old * step))
+    if abs(new - old) < 1e-6:
+        return old, old
+    k = new / old
+    for e in plan.get('elements') or []:
+        if e.get('kind') == 'factory_kinetic' and e.get('fs'):
+            e['fs'] = int(round(float(e['fs']) * k))
+    params['caption_scale'] = round(new, 4)
+    return round(old, 4), round(new, 4)
+
+
+def _rule_first_graphic(plan, story, params):
+    old = float(params.get('first_graphic_shift', 0.0))
+    if old >= 0.75 - 1e-6:
+        return old, old
+    skip = {'factory_basemap', 'factory_grade'}
+    els = [e for e in plan.get('elements') or []
+           if e.get('a') is not None and e.get('kind') not in skip]
+    if not els:
+        return old, old
+    first = min(float(e['a']) for e in els)
+    if first <= 0.0 + 1e-6:
+        return old, old
+    shift = min(0.25, first)
+    for e in els:
+        if float(e['a']) <= first + 0.05:
+            e['a'] = round(max(0.0, float(e['a']) - shift), 4)
+    new = round(old + shift, 4)
+    params['first_graphic_shift'] = new
+    return old, new
+
+
+def _rule_cam_speed(plan, story, params):
+    from .core import GLIDE_MIN
+    d = _dir_for(params)
+    old = float(params.get('cam_arrive_shift', 0.0))
+    step = -0.15 if d == 'up' else (0.15 if d == 'down' else 0.0)
+    new = max(-0.45, min(0.45, old + step))
+    if abs(new - old) < 1e-6:
+        return old, old
+    beats = plan.get('beats') or []
+    for i, b in enumerate(beats):
+        t0, t1 = float(b['t0']), float(b['t1'])
+        cur = float(b.get('_arrive_t', t0))
+        prev_t0 = float(beats[i - 1]['t0']) if i else 0.0
+        lo = prev_t0 + GLIDE_MIN
+        hi = t0 + 0.4 * (t1 - t0)  # keep the ≥60% hero hold
+        b['_arrive_t'] = max(lo, min(hi, cur + (new - old)))
+    _rebuild_cam(plan)
+    params['cam_arrive_shift'] = round(new, 4)
+    return round(old, 4), round(new, 4)
+
+
+def _rule_geo_snap(plan, story, params):
+    from .geo_verify import rule_snap_pins
+    return rule_snap_pins(plan, story, params)
+
+
+def _rule_geo_rings(plan, story, params):
+    from .geo_verify import rule_replace_rings
+    return rule_replace_rings(plan, story, params)
+
+
 RULES = {
+    'caption_scale': _rule_caption_scale,
+    'first_graphic_earlier': _rule_first_graphic,
+    'cam_speed_scale': _rule_cam_speed,
+    'geo_snap_pin': _rule_geo_snap,
+    'geo_replace_rings': _rule_geo_rings,
     'layout_nudge': _rule_layout_nudge,
     'label_dedupe': _rule_layout_nudge,
     'hero_hold_replan': _rule_hero_hold,
@@ -543,7 +639,10 @@ def apply_rules(plan, story, report, params=None):
         if rule in seen_rule or rule not in RULES:
             continue
         seen_rule.add(rule)
+        params['_checks'] = [x for x in report.get('checks') or []
+                             if not x.get('pass') and x.get('fix') == rule]
         old, new = RULES[rule](plan, story, params)
+        params.pop('_checks', None)
         if new == old:
             continue
         did.append({'rule': rule, 'old': old, 'new': new,
@@ -562,12 +661,16 @@ def _metrics_key(report):
 
 
 def run_frame_qc(plan, story=None, mp4=None, frames=None, out_dir=None,
-                 strip_path=None, pixel=True, labels=True):
+                 strip_path=None, pixel=True, labels=True, sources=None,
+                 fingerprint=True, ledger=True):
     story = story or plan
     checks = collect_checks(plan, story, mp4=mp4, frames=frames,
                             out_dir=out_dir, strip_path=strip_path, pixel=pixel,
-                            labels=labels)
-    blocking = [c for c in checks if not c.get('pass')]
+                            labels=labels, sources=sources,
+                            fingerprint=fingerprint, ledger=ledger)
+    blocking = [c for c in checks if not c.get('pass') and not c.get('soft')]
+    advisories = [c.get('detail') or c.get('name') for c in checks
+                  if not c.get('pass') and c.get('soft')]
     findings = [c.get('detail') or c.get('name') for c in blocking]
     auto_fixable = sorted({c['fix'] for c in blocking if c.get('fix')})
     needs_human = sorted({c['name'] for c in blocking if not c.get('fix')})
@@ -582,7 +685,9 @@ def run_frame_qc(plan, story=None, mp4=None, frames=None, out_dir=None,
         'auto_fixable': auto_fixable,
         'needs_human': needs_human,
         'checklist': checklist,
+        'advisories': advisories,
         'mp4': str(mp4) if mp4 else None,
+        'fingerprint_metrics': plan.get('_fingerprint_metrics'),
     }
     if out_dir:
         dest = Path(out_dir) / 'frame_qc.json'
@@ -613,7 +718,7 @@ def beat_chrome_checklist(plan, findings):
 
 
 def run_qc_loop(plan, story, out_dir=None, max_iter=3, mp4=None, pixel=False,
-                 labels=True):
+                 labels=True, sources=None, fingerprint=True, ledger=True):
     """Self-correcting loop: QC → apply_rules → low-res beat preview, ≤ max_iter.
 
     `pixel=False` for the cheap pre-encode loop (plan gates only). After the
@@ -627,29 +732,39 @@ def run_qc_loop(plan, story, out_dir=None, max_iter=3, mp4=None, pixel=False,
     last = None
     stop = None
     preview_frames = {}
+    dirty = False
+
+    def _qc():
+        return run_frame_qc(plan, story, mp4=mp4, frames=preview_frames or None,
+                            out_dir=out_dir, pixel=pixel, labels=labels,
+                            sources=sources, fingerprint=fingerprint, ledger=ledger)
+
     for it in range(max_iter):
-        report = run_frame_qc(plan, story, mp4=mp4, frames=preview_frames or None,
-                              out_dir=out_dir, pixel=pixel, labels=labels)
+        report = _qc()
+        dirty = False
         last = report
         metric = _metrics_key(report)
         entry = {'iter': it, 'n_block': report['n_block'],
                  'auto_fixable': report['auto_fixable'],
                  'needs_human': report['needs_human'],
+                 'advisories': report.get('advisories') or [],
                  'metric': metric}
-        if history and metric == history[-1].get('metric') and not report['ok']:
-            stop = 'unchanged_metric'
+        soft_fix = [c for c in report.get('checks') or []
+                    if not c.get('pass') and c.get('soft') and c.get('fix')]
+        if history and metric == history[-1].get('metric') and (report['n_block'] or soft_fix):
             history.append(entry)
+            stop = 'unchanged_metric'
             break
         history.append(entry)
-        if report['ok']:
-            return {'ok': True, 'needs_human': [], 'exhausted': False,
-                    'stop': None, 'iterations': history, 'report': report,
-                    'fixes': [f for h in history for f in (h.get('fixes') or [])]}
+        if report['ok'] and not soft_fix:
+            stop = None
+            break
         did, params = apply_rules(plan, story, report, params)
         history[-1]['fixes'] = did
         if not did:
             stop = 'no_applicable_rules'
             break
+        dirty = True
         sig = json.dumps([(d['rule'], str(d.get('new'))) for d in did], default=str)
         if sig in seen_sigs:
             stop = 'repeated_params'
@@ -666,14 +781,22 @@ def run_qc_loop(plan, story, out_dir=None, max_iter=3, mp4=None, pixel=False,
                 history[-1]['preview_error'] = str(exc)
     else:
         stop = 'max_iter'
+    if dirty:
+        report = _qc()
+        history.append({'iter': 'final', 'n_block': report['n_block'],
+                        'advisories': report.get('advisories') or []})
+    else:
         report = last
+    if not report.get('n_block') and stop in ('max_iter', 'unchanged_metric',
+                                              'repeated_params', 'no_applicable_rules'):
+        stop = f'ok_with_advisories:{stop}' if report.get('advisories') else None
 
     needs = list(report.get('needs_human') or [])
     if report.get('n_block'):
         # remaining auto-fixable issues after the loop also need a human
         if stop in ('repeated_params', 'unchanged_metric', 'max_iter', 'no_applicable_rules'):
             needs = sorted(set(needs) | {c['name'] for c in report.get('checks') or []
-                                         if not c.get('pass')})
+                                         if not c.get('pass') and not c.get('soft')})
     result = {
         'ok': not report.get('n_block'),
         'needs_human': needs,
@@ -688,6 +811,84 @@ def run_qc_loop(plan, story, out_dir=None, max_iter=3, mp4=None, pixel=False,
             json.dumps(result, indent=2, ensure_ascii=False, default=str) + '\n',
             encoding='utf-8')
     return result
+
+
+# ---------------------------------------------------------------------------
+# Fingerprint / ratchet fix queue (applied at the start of the next render)
+# ---------------------------------------------------------------------------
+
+FIX_QUEUE = 'fingerprint_fixes.json'
+
+
+def _queue_path(out_dir):
+    return Path(out_dir) / FIX_QUEUE
+
+
+def load_fix_queue(out_dir):
+    p = _queue_path(out_dir)
+    if not p.is_file():
+        return {'steps': [], 'params': {}}
+    return json.loads(p.read_text(encoding='utf-8'))
+
+
+def replay_fixes(plan, story, out_dir):
+    """Re-apply every queued step in order on a freshly compiled plan."""
+    q = load_fix_queue(out_dir)
+    params = {}
+    applied = []
+    for st in q.get('steps') or []:
+        rule = st.get('rule')
+        if rule not in RULES:
+            continue
+        params['_checks'] = [{'direction': st.get('direction')}]
+        old, new = RULES[rule](plan, story, params)
+        params.pop('_checks', None)
+        applied.append({'rule': rule, 'direction': st.get('direction'), 'old': old, 'new': new})
+    if applied:
+        from .layout import resolve_layout
+        resolve_layout(plan)
+    return applied, params
+
+
+def queue_fixes(plan, story, report, out_dir):
+    """Queue soft (fingerprint) and ratchet fix steps for the next render.
+
+    Returns (queued, needs_human): needs_human lists metrics whose rule is
+    missing or exhausted (the step no longer changes its bounded param).
+    """
+    import copy as _copy
+    q = load_fix_queue(out_dir)
+    steps = list(q.get('steps') or [])
+    fails = [c for c in report.get('checks') or []
+             if not c.get('pass') and (c.get('soft') or str(c.get('name', '')).startswith('ratchet_'))]
+    queued, needs = [], []
+    # Probe each step on a scratch plan replayed to the current queue state.
+    scratch = _copy.deepcopy(plan)
+    _, params = replay_fixes(scratch, story, out_dir)
+    seen = set()
+    for c in fails:
+        rule = c.get('fix')
+        key = c.get('metric_key') or c.get('name')
+        if not rule or rule not in RULES:
+            needs.append(key)
+            continue
+        if (rule, c.get('direction')) in seen:
+            continue
+        seen.add((rule, c.get('direction')))
+        params['_checks'] = [{'direction': c.get('direction')}]
+        old, new = RULES[rule](scratch, story, params)
+        params.pop('_checks', None)
+        if new == old:
+            needs.append(key)  # exhausted
+            continue
+        step = {'rule': rule, 'direction': c.get('direction'), 'for': key}
+        steps.append(step)
+        queued.append(step)
+    q['steps'] = steps
+    if out_dir:
+        _queue_path(out_dir).write_text(json.dumps(q, indent=2, ensure_ascii=False) + '\n',
+                                        encoding='utf-8')
+    return queued, sorted(set(needs))
 
 
 # Back-compat alias used by the previous single-retry hook.
