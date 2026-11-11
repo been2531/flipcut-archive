@@ -62,6 +62,11 @@ def render_still(keys, holds, elements, t, merc=None, cam=None):
     from modules.core import collect_reacts
     if merc is None:
         merc = build_mercator()
+    try:
+        from modules.searoute import set_ocean_merc
+        set_ocean_merc(merc)
+    except Exception:
+        pass
     reacts = collect_reacts(elements)
     if cam is None:
         lon, lat, hd, rot = pose_at(t, keys, holds, reacts)

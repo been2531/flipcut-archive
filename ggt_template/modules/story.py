@@ -223,7 +223,7 @@ def instantiate_modules(beats, total, data=None, doc=None):
         kw = {k: spec[k] for k in (
             'links', 'sea_only', 'vias', 'water_vias', 'mute_countries',
             'traveler', 'orthogonal', 'faction_fill', 'mute',
-            'cut_label_size', 'cut_label_col', 'cut_label_stroke', 'draw_dur',
+            'cut_label_size', 'cut_label_col', 'cut_label_stroke', 'draw_dur', 'draw_lead', 'terrestrial_crossings',
             'labels', 'cut_until',
         ) if k in spec}
         from_landing_data(net['a'], net['b'],
@@ -300,7 +300,7 @@ def call_module(engine, action='show', t0=0.0, t1=10.0, focus=None, host=None, *
         nkw = {k: kw[k] for k in (
             'links', 'sea_only', 'vias', 'water_vias', 'mute_countries',
             'traveler', 'orthogonal', 'faction_fill', 'mute',
-            'cut_label_size', 'cut_label_col', 'cut_label_stroke', 'draw_dur',
+            'cut_label_size', 'cut_label_col', 'cut_label_stroke', 'draw_dur', 'draw_lead', 'terrestrial_crossings',
             'labels', 'cut_until',
         ) if k in kw}
         return from_landing_data(t0, t1,

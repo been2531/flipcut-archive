@@ -333,21 +333,54 @@ def is_ocean_arr(lons, lats):
     return out
 
 
+def is_ocean_fine(lon, lat):
+    """Ocean test at live merc resolution (matches the rendered plate).
+
+    The 0.25° A* grid is too coarse for the Red Sea (~20–30 km wide) and
+    would flag a valid centreline as land. Sample the bound merc in *its*
+    native width so a leftover 4096 plate cannot be indexed with 21248
+    wx() coordinates (that scramble made sea look like land). If nothing
+    is bound, fall back to the coarse geographic grid.
+    """
+    if _MERC_ARR is None:
+        return is_ocean(lon, lat)
+    from .core import wx, wy
+    merc = _MERC_ARR
+    h, w = merc.shape[:2]
+    x = int(round(wx(float(lon), wp=w))) % w
+    y = int(np.clip(round(wy(float(lat), wp=w)), 0, h - 1))
+    pix = merc[y, x]
+    return bool(_ocean_from_rgb(int(pix[0]), int(pix[1]), int(pix[2])))
+
+
+def set_ocean_merc(merc):
+    """Bind the live episode merc so screen_ocean_mask indexes the same space as Cam."""
+    global _MERC_ARR, _MASK_CACHE
+    _MERC_ARR = np.asarray(merc)
+    _MASK_CACHE.clear()
+
+
 def screen_ocean_mask(cam, scale=0.5):
     """Boolean ocean mask at (H*scale) x (W*scale), sampled from the basemap
     (not the 1.5° A* grid — that painted square clip edges on close-ups)."""
-    from .core import W, H, MERC_W, build_mercator
+    from .core import W, H, MERC_W, MERC_SIZE, build_mercator
     global _MERC_ARR, _MASK_CACHE
     from .core import axis_k as _axis_k
     _kx, _ky = _axis_k(cam)
+    size = int(MERC_SIZE.get())
     key = (round(getattr(cam, 'Xc', 0), 1), round(getattr(cam, 'Yc', 0), 1),
            round(getattr(cam, 'k', 0), 5), round(_kx, 5), round(_ky, 5),
-           round(getattr(cam, 'rot', 0), 2), float(scale))
+           round(getattr(cam, 'rot', 0), 2), float(scale), size)
     hit = _MASK_CACHE.get(key)
     if hit is not None:
         return hit
-    if _MERC_ARR is None:
-        _MERC_ARR = np.asarray(build_mercator())
+    if _MERC_ARR is None or int(_MERC_ARR.shape[1]) != size:
+        # Must match live merc width: cam.Xc / axis_k live in MERC_SIZE space.
+        # Using the harvest 4096 merc here tiles false ocean columns onto land
+        # (pale vertical bands once ColorGrade applies sea_tint).
+        cache = f'/tmp/ggt_factory_merc_{size}_oceanmask.jpg'
+        _MERC_ARR = np.asarray(build_mercator(size=size, cache=cache))
+        _MASK_CACHE.clear()
     merc = _MERC_ARR
     hw, hh = int(W * scale), int(H * scale)
     xs = (np.arange(hw) + 0.5) / scale

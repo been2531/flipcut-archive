@@ -11,10 +11,10 @@
       "title": "CAM_TILT_ROLL — signed mid-glide bank, opposite next glide, cap so corners stay filled",
       "status": "applied",
       "ok": true,
-      "note": "max |roll| 7.72° (cap 8.0°); corner mean 111.3",
+      "note": "max |roll| 7.72° (cap 8.0°); corner mean 114.6",
       "measured": {
         "max_abs_roll_deg": 7.716049382716048,
-        "corner_mean": 111.28819444444444
+        "corner_mean": 114.58449074074073
       }
     },
     {
@@ -237,7 +237,7 @@
       "title": "Caption band kept clear; kinetic chrome sits near 67 % H (1288)",
       "status": "applied",
       "ok": true,
-      "note": "15 captions fs=[80] y=[1288.0] col=[(255, 255, 255)] still_y=1296",
+      "note": "15 captions fs=[80] y=[1288.0] col=[(255, 255, 255)] still_y=1300",
       "measured": {
         "caption_y": [
           1288.0,
@@ -273,11 +273,11 @@
           80,
           80
         ],
-        "still_caption_y": 1296,
+        "still_caption_y": 1300,
         "still_caption_span": [
-          1296,
+          1300,
           1180,
-          1518
+          1517
         ]
       }
     },
@@ -731,32 +731,32 @@
         "ok": true,
         "ours": {
           "ocean": {
-            "n": 488597,
-            "L": 27.61,
-            "a": -2.76,
-            "b": -23.05,
-            "sat": 0.7625,
-            "contrast": 20.05,
+            "n": 499748,
+            "L": 27.86,
+            "a": -3.48,
+            "b": -22.58,
+            "sat": 0.7639,
+            "contrast": 17.84,
             "rgb": [
-              25.2,
-              68.8,
-              100.5
+              24.8,
+              69.5,
+              100.4
             ]
           },
           "land": {
-            "n": 1014026,
-            "L": 58.44,
-            "a": -5.01,
-            "b": 22.08,
-            "sat": 0.3859,
-            "contrast": 61.6,
+            "n": 1013610,
+            "L": 63.1,
+            "a": -3.95,
+            "b": 26.34,
+            "sat": 0.4403,
+            "contrast": 68.75,
             "rgb": [
-              147.9,
-              144.0,
-              103.9
+              164.7,
+              155.9,
+              108.3
             ]
           },
-          "contrast": 68.73
+          "contrast": 73.95
         },
         "ocean_note": "within tolerance",
         "land_note": "within tolerance"
@@ -767,32 +767,32 @@
         "ok": true,
         "ours": {
           "ocean": {
-            "n": 468499,
-            "L": 27.17,
-            "a": -2.47,
-            "b": -23.16,
-            "sat": 0.7652,
-            "contrast": 19.91,
+            "n": 492183,
+            "L": 27.46,
+            "a": -3.27,
+            "b": -22.58,
+            "sat": 0.7669,
+            "contrast": 18.28,
             "rgb": [
-              24.7,
-              67.7,
-              99.6
+              24.3,
+              68.5,
+              99.4
             ]
           },
           "land": {
-            "n": 987541,
-            "L": 58.45,
-            "a": -4.35,
-            "b": 21.51,
-            "sat": 0.3791,
-            "contrast": 58.3,
+            "n": 1033907,
+            "L": 64.36,
+            "a": -2.89,
+            "b": 25.75,
+            "sat": 0.4233,
+            "contrast": 64.84,
             "rgb": [
-              148.4,
-              143.4,
-              104.7
+              169.4,
+              158.3,
+              112.3
             ]
           },
-          "contrast": 66.63
+          "contrast": 72.28
         },
         "ocean_note": "within tolerance",
         "land_note": "within tolerance"
@@ -803,32 +803,32 @@
         "ok": true,
         "ours": {
           "ocean": {
-            "n": 415072,
-            "L": 25.75,
-            "a": -1.5,
-            "b": -23.56,
-            "sat": 0.7768,
-            "contrast": 20.16,
+            "n": 440399,
+            "L": 25.92,
+            "a": -2.42,
+            "b": -22.87,
+            "sat": 0.7814,
+            "contrast": 18.17,
             "rgb": [
-              22.9,
-              64.1,
-              96.8
+              22.2,
+              64.7,
+              96.1
             ]
           },
           "land": {
-            "n": 990445,
-            "L": 56.92,
-            "a": -1.19,
-            "b": 20.78,
-            "sat": 0.3731,
-            "contrast": 57.2,
+            "n": 1024709,
+            "L": 62.15,
+            "a": -0.15,
+            "b": 24.21,
+            "sat": 0.4059,
+            "contrast": 62.63,
             "rgb": [
-              148.9,
-              137.8,
-              102.2
+              166.7,
+              151.0,
+              109.4
             ]
           },
-          "contrast": 65.8
+          "contrast": 70.3
         },
         "ocean_note": "within tolerance",
         "land_note": "within tolerance"
@@ -839,32 +839,32 @@
         "ok": true,
         "ours": {
           "ocean": {
-            "n": 614797,
-            "L": 23.26,
-            "a": 0.36,
-            "b": -24.65,
-            "sat": 0.8009,
-            "contrast": 17.11,
+            "n": 630701,
+            "L": 23.8,
+            "a": -1.01,
+            "b": -23.66,
+            "sat": 0.8032,
+            "contrast": 15.13,
             "rgb": [
-              19.3,
-              57.7,
-              92.3
+              18.9,
+              59.3,
+              92.1
             ]
           },
           "land": {
-            "n": 938814,
-            "L": 47.73,
-            "a": -9.17,
-            "b": 23.6,
-            "sat": 0.4963,
-            "contrast": 57.44,
+            "n": 956496,
+            "L": 50.08,
+            "a": -8.33,
+            "b": 26.33,
+            "sat": 0.5346,
+            "contrast": 62.1,
             "rgb": [
-              113.1,
-              118.4,
-              74.8
+              122.4,
+              124.1,
+              75.8
             ]
           },
-          "contrast": 60.73
+          "contrast": 62.57
         },
         "ocean_note": "within tolerance",
         "land_note": "within tolerance"
@@ -875,32 +875,32 @@
         "ok": true,
         "ours": {
           "ocean": {
-            "n": 1013661,
-            "L": 27.38,
-            "a": -2.14,
-            "b": -23.73,
-            "sat": 0.7686,
-            "contrast": 21.07,
+            "n": 1022563,
+            "L": 27.4,
+            "a": -3.05,
+            "b": -22.96,
+            "sat": 0.7729,
+            "contrast": 18.62,
             "rgb": [
-              24.9,
-              68.1,
-              101.0
+              23.9,
+              68.4,
+              99.8
             ]
           },
           "land": {
-            "n": 610079,
-            "L": 37.48,
-            "a": -10.54,
-            "b": 21.16,
-            "sat": 0.5342,
-            "contrast": 47.83,
+            "n": 614643,
+            "L": 37.87,
+            "a": -9.81,
+            "b": 24.09,
+            "sat": 0.5885,
+            "contrast": 49.38,
             "rgb": [
-              83.6,
-              93.6,
-              54.7
+              87.9,
+              94.1,
+              50.4
             ]
           },
-          "contrast": 47.71
+          "contrast": 47.1
         },
         "ocean_note": "within tolerance",
         "land_note": "within tolerance"

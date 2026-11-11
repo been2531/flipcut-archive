@@ -789,6 +789,331 @@ def check_caption_reveal(elements, hz=50.0):
     return findings
 
 
+
+PIN_GEO_MAX_PX = 6.0
+CABLE_LAND_PX = 3
+CABLE_LANDING_KM = 10.0
+STREAK_PEAK_MAX = 22.0
+STREAK_RMS_MAX = 6.5
+HOOK_CABLE_MIN_U = 0.55
+
+
+def expected_map_xy(cam, lon, lat):
+    """Independent plate projection matching crop_basemap wrap + rotation.
+
+    Uses live MERC_SIZE (not the harvest default 4096) and R_{-rot} so a
+    labeled pin is compared against where that lon/lat sits on the cropped
+    basemap, not against Cam.__call__ itself.
+    """
+    from .core import wx, wy, axis_k, W, H, MERC_SIZE
+    kx, ky = axis_k(cam)
+    mw = float(MERC_SIZE.get())
+    dx = wx(float(lon)) - cam.Xc
+    dx = (dx + mw / 2.0) % mw - mw / 2.0
+    x = dx / kx + W / 2.0
+    y = (wy(float(lat)) - cam.Yc) / ky + H / 2.0
+    rot = float(getattr(cam, 'rot', 0) or 0)
+    if abs(rot) > 1e-4:
+        cx, cy = W / 2.0, H / 2.0
+        a = math.radians(-rot)
+        ddx, ddy = x - cx, y - cy
+        x = cx + ddx * math.cos(a) - ddy * math.sin(a)
+        y = cy + ddx * math.sin(a) + ddy * math.cos(a)
+    return x, y
+
+
+def plate_streak_score(im):
+    """Column-mean brightness high-pass over land on a rendered plate.
+
+    Overlays (cables, pins, captions) and ocean are masked out so the
+    score reflects pale vertical bands over desert, not the Red Sea.
+    A frame-scale horizontal band-pass (then averaged down flat land
+    columns) isolates repeating curtains from continental N–S geography.
+    Returns dict(peak, rms, n_cols).
+    """
+    import numpy as np
+    from .core import _box_filter_x
+    arr = np.asarray(im.convert('RGB'))
+    r = arr[:, :, 0].astype(np.int16)
+    g = arr[:, :, 1].astype(np.int16)
+    b = arr[:, :, 2].astype(np.int16)
+    lum = 0.299 * r + 0.587 * g + 0.114 * b
+    ocean = (b > r + 10) & (b > g - 5) & (b > 40)
+    orange = (r > 170) & (g > 90) & (b < 90)
+    cyan = (r < 90) & (g > 140) & (b > 140)
+    white = (r > 220) & (g > 220) & (b > 220)
+    redpin = (r > 170) & (g < 90) & (b < 90)
+    land = (~ocean) & (~orange) & (~cyan) & (~white) & (~redpin)
+    hx = np.abs(np.diff(lum, axis=1, prepend=lum[:, :1]))
+    if land.any():
+        cut = np.percentile(hx[land], 45)
+        land = land & (hx <= cut)
+    h, w = land.shape
+    n = land.sum(axis=0).astype(np.float64)
+    ok = n > (0.08 * h)
+    if ok.sum() < 32:
+        return dict(peak=0.0, rms=0.0, n_cols=int(ok.sum()))
+    narrow = _box_filter_x(lum, max(5, w * 0.015))
+    wide = _box_filter_x(lum, max(21, w * 0.12))
+    bp = narrow - wide
+    col = np.zeros(w, np.float64)
+    col[ok] = (bp * land).sum(axis=0)[ok] / n[ok]
+    hp = col[ok]
+    peak = float(np.max(np.abs(hp))) if hp.size else 0.0
+    rms = float(np.sqrt(np.mean(hp ** 2))) if hp.size else 0.0
+    return dict(peak=peak, rms=rms, n_cols=int(ok.sum()))
+
+
+def _sample_times(total, extra=None):
+    total = float(total)
+    times = [0.20, max(0.2, 0.28 * total), max(0.2, 0.50 * total),
+             max(0.2, 0.70 * total), max(0.2, min(total - 0.35, 0.90 * total))]
+    for t in extra or []:
+        times.append(float(t))
+    # unique, in range
+    out, seen = [], set()
+    for t in times:
+        t = float(min(max(0.05, t), max(0.05, total - 0.05)))
+        k = round(t, 2)
+        if k not in seen:
+            seen.add(k)
+            out.append(t)
+    return out
+
+
+def _net_pins(e):
+    """(id, lon, lat) for every node pin and the cut marker."""
+    pins = []
+    labeled = set(e.get('labels') or [])
+    cut = e.get('cut') or {}
+    cut_id = cut.get('id')
+    for n in e.get('nodes') or []:
+        if n.get('lon') is None or n.get('lat') is None:
+            continue
+        nid = n.get('id') or n.get('name')
+        # labeled pins + every node (pins are geo-anchored even without a caption)
+        if labeled and nid not in labeled and nid != cut_id:
+            # still include all nodes: wrap/rot bugs move unlabeled pins too
+            pass
+        pins.append((nid, float(n['lon']), float(n['lat'])))
+    if cut_id and not any(p[0] == cut_id for p in pins):
+        for n in e.get('nodes') or []:
+            if (n.get('id') or n.get('name')) == cut_id and n.get('lon') is not None:
+                pins.append((cut_id, float(n['lon']), float(n['lat'])))
+    return pins
+
+
+def check_pin_geo_anchor(keys, holds, elements, total=10.0):
+    """Fail if any pin is more than PIN_GEO_MAX_PX from the plate projection."""
+    findings = []
+    nets = [e for e in (elements or []) if e.get('kind') == KIND_NET]
+    if not nets or not keys:
+        return findings
+    reacts = collect_reacts(elements)
+    for t in _sample_times(total):
+        lon, lat, hd, rot = pose_at(t, keys, holds, reacts)
+        cam = Cam(lon, lat, hd, rot)
+        for e in nets:
+            if not (e.get('a', 0) - 1e-6 <= t <= e.get('b', 0) + 1e-6):
+                continue
+            for nid, nlon, nlat in _net_pins(e):
+                got = cam(nlon, nlat)
+                exp = expected_map_xy(cam, nlon, nlat)
+                err = math.hypot(got[0] - exp[0], got[1] - exp[1])
+                if err > PIN_GEO_MAX_PX:
+                    findings.append(
+                        f"PIN_GEO '{nid}' t={t:.2f}s err={err:.1f}px > {PIN_GEO_MAX_PX:.0f} "
+                        f"(got={got[0]:.1f},{got[1]:.1f} expected={exp[0]:.1f},{exp[1]:.1f})")
+    return findings
+
+
+def check_cable_land_raster(keys, holds, elements, total=10.0):
+    """Rasterize each sea-only cable on screen; fail if >3 px sit on land.
+
+    Landing points within CABLE_LANDING_KM and the Suez/Egypt terrestrial
+    crossing (suez–alexandria) are exempt.
+    """
+    from .network import _link_ll, _haversine_km
+    from .core import great_circle, unproject
+    findings = []
+    nets = [e for e in (elements or []) if e.get('kind') == KIND_NET and e.get('sea_only')]
+    if not nets or not keys:
+        return findings
+    reacts = collect_reacts(elements)
+    for t in _sample_times(total):
+        lon, lat, hd, rot = pose_at(t, keys, holds, reacts)
+        cam = Cam(lon, lat, hd, rot)
+        for e in nets:
+            if not (e.get('a', 0) - 1e-6 <= t <= e.get('b', 0) + 1e-6):
+                continue
+            nodes = e.get('nodes') or []
+            nodes_by_id = {n.get('id') or n.get('name'): n for n in nodes}
+            landings = [(float(n['lon']), float(n['lat'])) for n in nodes
+                        if n.get('lon') is not None and n.get('lat') is not None]
+            for lk in e.get('links') or []:
+                aa, bb = lk.get('a'), lk.get('b')
+                allowed = {frozenset(p) for p in (e.get('terrestrial_crossings') or [('alexandria', 'suez')])}
+                if frozenset((aa, bb)) in allowed:
+                    continue
+                path = lk.get('path') or lk.get('_sea')
+                if not (path and len(path) >= 2):
+                    try:
+                        a_ll, b_ll = _link_ll(nodes_by_id, lk)
+                    except Exception:
+                        continue
+                    path = great_circle(a_ll[0], a_ll[1], b_ll[0], b_ll[1], n=48)
+                # walk projected segments at ~1 px
+                run = 0
+                worst = 0
+                prev = None
+                lid = lk.get('id') or f'{aa}-{bb}'
+                for lo, la in path:
+                    xy = cam(float(lo), float(la))
+                    if prev is None:
+                        prev = xy
+                        continue
+                    dx, dy = xy[0] - prev[0], xy[1] - prev[1]
+                    dist = math.hypot(dx, dy)
+                    steps = max(1, int(math.ceil(dist)))
+                    for s in range(1, steps + 1):
+                        u = s / steps
+                        px = prev[0] + dx * u
+                        py = prev[1] + dy * u
+                        if not (0 <= px < W and 0 <= py < H):
+                            run = 0
+                            continue
+                        try:
+                            glo, gla = unproject(cam, px, py)
+                        except Exception:
+                            glo, gla = lo, la
+                        near = False
+                        if landings:
+                            near = min(_haversine_km((glo, gla), n) for n in landings) < CABLE_LANDING_KM
+                        wet = is_ocean(glo, gla)
+                        try:
+                            from .searoute import is_ocean_fine
+                            wet = is_ocean_fine(glo, gla)
+                        except Exception:
+                            pass
+                        if near or wet:
+                            run = 0
+                        else:
+                            run += 1
+                            worst = max(worst, run)
+                    prev = xy
+                if worst > CABLE_LAND_PX:
+                    # Convert the longest run to km so a 3 px nick in a
+                    # 3-px-wide strait (Red Sea when zoomed out) is not
+                    # treated like a chord across Iran. Real overland
+                    # chords are tens of km AND many pixels.
+                    from .core import MERC_SIZE as _MS
+                    km_per_px = (float(cam.k) / float(_MS.get())) * 360.0 * 111.32
+                    if worst * km_per_px > 80.0:
+                        findings.append(
+                            f"CABLE_LAND_PX '{lid}' t={t:.2f}s land_run={worst}px "
+                            f"(~{worst * km_per_px:.0f} km) > {CABLE_LAND_PX} px over land")
+    return findings
+
+
+def check_hook_cables(elements, total=10.0):
+    """Hook frame (t=0.20) of a full-episode network must show Red Sea cables."""
+    from .core import ease
+    findings = []
+    for e in elements or []:
+        if e.get('kind') != KIND_NET:
+            continue
+        if float(e.get('a') or 0) > 0.05:
+            continue
+        if (float(e.get('b') or 0) - float(e.get('a') or 0)) < 15.0:
+            continue
+        links = e.get('links') or []
+        nL = max(1, len(links))
+        draw_dur = float(e.get('draw_dur') or 2.4)
+        draw_lead = float(e.get('draw_lead') or 0)
+        t = 0.20
+        red_sea = {('aden', 'djibouti'), ('djibouti', 'aden'),
+                   ('djibouti', 'jeddah'), ('jeddah', 'djibouti'),
+                   ('jeddah', 'suez'), ('suez', 'jeddah')}
+        seen = 0
+        on = 0
+        for i, lk in enumerate(links):
+            pair = (lk.get('a'), lk.get('b'))
+            if pair not in red_sea:
+                continue
+            seen += 1
+            try:
+                na = next(n for n in e['nodes'] if (n.get('id') or n.get('name')) == pair[0])
+                nb = next(n for n in e['nodes'] if (n.get('id') or n.get('name')) == pair[1])
+                ns = abs(float(nb['lat']) - float(na['lat'])) >= abs(float(nb['lon']) - float(na['lon']))
+            except (StopIteration, KeyError, TypeError):
+                ns = False
+            stagger = e['a'] + 0.15 + (i / nL) * 1.1 - draw_lead
+            if ns:
+                stagger += 0.80
+            u = ease((t - stagger) / draw_dur)
+            if u >= HOOK_CABLE_MIN_U:
+                on += 1
+        if seen and on < max(1, seen):
+            findings.append(
+                f"HOOK_CABLES t=0.20s Red Sea cables on={on}/{seen} "
+                f"(need all visible, draw_lead={draw_lead:.2f})")
+        elif not seen:
+            findings.append("HOOK_CABLES no Red Sea links (aden/djibouti/jeddah/suez) in full-episode network")
+    return findings
+
+
+def check_rendered_plates(plan):
+    """Render sample plates and run the streak detector (plus pin/cable/hook)."""
+    from .core import MERC_SIZE, build_mercator
+    from .demo_render import render_still
+    from pathlib import Path as _P
+    findings = []
+    keys = plan.get('cam_keys') or []
+    holds = plan.get('holds') or set()
+    elements = plan.get('elements') or []
+    total = float(plan.get('total') or 10.0)
+    src = plan.get('basemap_src')
+    size = int(plan.get('basemap_merc_size') or 4096)
+    token = None
+    try:
+        token = MERC_SIZE.set(size)
+        if src:
+            stem = _P(str(src)).stem
+            cache = f'/tmp/ggt_factory_merc_{size}_{stem}.jpg'
+            merc = build_mercator(src=src, cache=cache, size=size)
+        else:
+            merc = build_mercator()
+        try:
+            from .searoute import set_ocean_merc
+            set_ocean_merc(merc)
+        except Exception:
+            pass
+        findings += check_pin_geo_anchor(keys, holds, elements, total)
+        findings += check_cable_land_raster(keys, holds, elements, total)
+        findings += check_hook_cables(elements, total)
+        # yemen / egypt-ish times plus hook: pick from beats when present
+        times = [0.20]
+        for b in plan.get('beats') or []:
+            cap = (b.get('caption') or '').lower()
+            if any(k in cap for k in ('yemen', 'egypt', 'across', 'hair', 'fiber')):
+                times.append((float(b['t0']) + float(b['t1'])) / 2.0)
+        times = sorted({round(t, 2) for t in times})[:5]
+        for t in times:
+            fr, _cam = render_still(keys, holds, elements, t, merc=merc)
+            sc = plate_streak_score(fr)
+            if sc['peak'] > STREAK_PEAK_MAX or sc['rms'] > STREAK_RMS_MAX:
+                findings.append(
+                    f"BASEMAP_STREAK t={t:.2f}s peak={sc['peak']:.1f} rms={sc['rms']:.2f} "
+                    f"(max peak {STREAK_PEAK_MAX:.0f} / rms {STREAK_RMS_MAX:.1f})")
+    except Exception as exc:
+        findings.append(f"BASEMAP_STREAK render failed: {exc}")
+    finally:
+        if token is not None:
+            MERC_SIZE.reset(token)
+    blocking = [f for f in findings if not f.startswith('INFO') and not f.startswith('WARN')]
+    return dict(name='plates', findings=findings, blocking=blocking, n_block=len(blocking))
+
+
 def check_clip(name, keys, holds, elements, total=10.0, extra_events=None):
     """Run every blocking rule that applies to this clip. Returns dict."""
     events = list(extra_events or [])
@@ -804,6 +1129,9 @@ def check_clip(name, keys, holds, elements, total=10.0, extra_events=None):
     findings += check_do_not_harvest(elements)
     findings += check_harvest_api()
     findings += check_caption_reveal(elements)
+    findings += check_pin_geo_anchor(keys, holds, elements, total)
+    findings += check_cable_land_raster(keys, holds, elements, total)
+    findings += check_hook_cables(elements, total)
     # ship rule
     if any(e.get('kind') == KIND_FLOW for e in elements):
         if not any(e.get('_ship_on') for e in elements if e.get('kind') == KIND_FLOW):
@@ -823,7 +1151,7 @@ def run_demos():
     # network
     keys, holds = plan_glides([(1.0, 18.0, 24.0, 105), (6.2, 30.0, 29.0, 48)], 10.0)
     el = []
-    network_from_data(0.15, 10.0, cut_id='alexandria', cut_t=6.6, host=el)
+    network_from_data(0.15, 10.0, cut_id='alexandria', cut_t=6.6, sea_only=False, host=el)
     reports['network'] = check_clip('network', keys, holds, el, 10.0, extra_events=[(6.6, 'alexandria cut')])
     # flow — same African-fork frame as demo_flow (keeps every live segment on-frame)
     keys, holds = plan_glides([

@@ -199,15 +199,20 @@ class Cam:
                 y = cy + ddx*math.sin(a) + ddy*math.cos(a)
             return x, y
         # Shortest mercator-X to the camera, so Pacific-centred views wrap the dateline.
+        # Period MUST be the live merc width (MERC_SIZE), not the harvest default
+        # MERC_W=4096: wrapping at 4096 while wx() is in 19200/21248 space folds
+        # far-away pins and cable vertices onto the wrong continent.
         kx, ky = axis_k(self)
         dx = wx(lon) - self.Xc
-        mw = float(MERC_W)
+        mw = float(MERC_SIZE.get())
         dx = (dx + mw / 2.0) % mw - mw / 2.0
         x = dx / kx + W / 2
         y = (wy(lat) - self.Yc) / ky + H / 2
         if abs(self.rot) > 1e-4:
             cx, cy = W/2, H/2
-            a = math.radians(self.rot)
+            # crop_basemap rotates the plate with Image.rotate(-rot); a
+            # geographic feature at offset (ddx,ddy) lands at R_{-rot} · v.
+            a = math.radians(-self.rot)
             ddx, ddy = x-cx, y-cy
             x = cx + ddx*math.cos(a) - ddy*math.sin(a)
             y = cy + ddx*math.sin(a) + ddy*math.cos(a)
@@ -613,8 +618,81 @@ def thick_line(draw, pts, col, w, outline=True):
             draw.line(seg, fill=(12,14,18, int(rgba[3]*0.75)), width=w+6, joint='curve')
         draw.line(seg, fill=rgba, width=w, joint='curve')
 
+def project_ll(cam, lon, lat):
+    """The single lon/lat → screen-px transform.
+
+    Every overlay (network cables/pins, labels, boundary, heatmap, flow,
+    timeline) must project through Cam.__call__ / this helper so it shares
+    the basemap's wrap (MERC_SIZE) and rotation (Image.rotate(-rot)).
+    """
+    return cam(lon, lat)
+
+
 def project_path(view, lls):
     return [view(lo, la) for lo, la in lls]
+
+def _box_filter_x(arr, win):
+    """Horizontal box filter via prefix sums (win forced odd)."""
+    import numpy as np
+    win = max(3, int(win) | 1)
+    pad = win // 2
+    padded = np.pad(arr.astype(np.float64), ((0, 0), (pad, pad)), mode='edge')
+    c = np.cumsum(padded, axis=1)
+    c = np.concatenate([np.zeros((arr.shape[0], 1), np.float64), c], axis=1)
+    return (c[:, win:] - c[:, :-win]) / float(win)
+
+
+def destreak_columns(arr, land_min_frac=0.08, win_frac=40, max_delta=22.0):
+    """Remove pale vertical scan/JPEG stripes from an equirectangular plate.
+
+    Blue Marble ``bm12000`` (and the land+NE-bathy composite built from it)
+    carries column-constant brightness curtains, most visible on desert.
+    A horizontal band-pass (~0.6°–8°) isolates those curtains from both
+    fine texture and continental gradients; averaging the band-pass down
+    flat land columns yields the stripe, which is subtracted on land only
+    so N–S water (Red Sea, Nile) is not flattened.
+    """
+    import numpy as np
+    rgb = np.asarray(arr)
+    if rgb.ndim != 3 or rgb.shape[2] < 3:
+        return rgb
+    h, w = rgb.shape[:2]
+    r = rgb[:, :, 0].astype(np.int16)
+    g = rgb[:, :, 1].astype(np.int16)
+    b = rgb[:, :, 2].astype(np.int16)
+    ocean = (b > r + 18) & (b > g + 12) & (r < 80)
+    land = ~ocean
+    lum = 0.299 * r + 0.587 * g + 0.114 * b
+    # flat land: low horizontal roughness, so mountains do not bias the stripe
+    hx = np.abs(np.diff(lum, axis=1, prepend=lum[:, :1]))
+    rough_cut = np.percentile(hx[land], 45) if land.any() else 0
+    flat = land & (hx <= rough_cut)
+    narrow = _box_filter_x(lum, w * 0.6 / 360.0)
+    wide = _box_filter_x(lum, w * 8.0 / 360.0)
+    bp = narrow - wide
+    n = flat.sum(axis=0).astype(np.float64)
+    col = np.zeros(w, np.float64)
+    ok = n > (land_min_frac * h)
+    if not ok.any():
+        return rgb
+    col[ok] = (bp * flat).sum(axis=0)[ok] / n[ok]
+    idx = np.arange(w)
+    col[~ok] = np.interp(idx[~ok], idx[ok], col[ok])
+    # light extra smooth so the correction itself is not noisy
+    col = _box_filter_x(col[None, :], max(7, int(w * 0.35 / 360.0)))[0]
+    delta = np.clip(-col, -float(max_delta), float(max_delta))
+    delta[~ok] = 0.0
+    out = rgb.copy()
+    step = 512
+    for x0 in range(0, w, step):
+        x1 = min(w, x0 + step)
+        sl = land[:, x0:x1]
+        d = delta[x0:x1]
+        chunk = out[:, x0:x1].astype(np.int16)
+        chunk = chunk + (d[None, :, None] * sl[:, :, None]).astype(np.int16)
+        out[:, x0:x1] = np.clip(chunk, 0, 255).astype(np.uint8)
+    return out
+
 
 def build_mercator(src=BM_EQ, cache=MERC_CACHE, size=MERC_W):
     if os.path.exists(cache) and os.path.getmtime(cache) >= os.path.getmtime(src):
@@ -783,18 +861,19 @@ def unproject(cam, x, y):
         tpar = -eye[2] / d[2]
         mx = eye[0] + tpar * d[0]
         my = eye[1] + tpar * d[1]
-        lon = (mx / float(MERC_W) * 360.0 - 180.0 + 180.0) % 360.0 - 180.0
+        lon = (mx / float(MERC_SIZE.get()) * 360.0 - 180.0 + 180.0) % 360.0 - 180.0
         return lon, lat_of(my)
     if abs(cam.rot) > 1e-4:
         cx, cy = W / 2.0, H / 2.0
-        a = -math.radians(cam.rot)
+        # Inverse of Cam.__call__ which applies R_{-rot}.
+        a = math.radians(cam.rot)
         dx, dy = x - cx, y - cy
         x = cx + dx * math.cos(a) - dy * math.sin(a)
         y = cy + dx * math.sin(a) + dy * math.cos(a)
     kx, ky = axis_k(cam)
     X = cam.Xc + (x - W / 2.0) * kx
     Y = cam.Yc + (y - H / 2.0) * ky
-    lon = (X / float(MERC_W) * 360.0 - 180.0 + 180.0) % 360.0 - 180.0
+    lon = (X / float(MERC_SIZE.get()) * 360.0 - 180.0 + 180.0) % 360.0 - 180.0
     return lon, lat_of(Y)
 
 

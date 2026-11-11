@@ -253,6 +253,11 @@ def encode_mp4(ep, plan, audio_path):
     raw = _out(ep) / '_frames.raw'
     from modules.core import MERC_SIZE
     merc, token = episode_mercator(plan)
+    try:
+        from modules.searoute import set_ocean_merc
+        set_ocean_merc(merc)
+    except Exception:
+        pass
     reacts = collect_reacts(plan['elements'])
     keys, holds, el = plan['cam_keys'], plan['holds'], plan['elements']
     t0 = time.time()
@@ -448,13 +453,30 @@ def run(ep: Path, review: bool = False, notify: bool = True) -> int:
               f"{timings['total']:.2f}s  sheet={sheet}")
         return 0
 
+    from modules.core import MERC_SIZE, MERC_W
     from modules.qc import check_clip
+    _qc_size = int(plan.get('basemap_merc_size') or MERC_W)
+    _qc_tok = MERC_SIZE.set(_qc_size)
     qc = check_clip(doc.get('id') or ep.name, plan['cam_keys'], plan['holds'],
                     plan['elements'], plan['total'])
     steps.append({'step': 'QC', 'module': 'modules.qc', 'ok': qc['n_block'] == 0,
                   'note': f"n_block={qc['n_block']}"})
     if qc['n_block']:
+        MERC_SIZE.reset(_qc_tok)
         payload.update(ok=False, steps=steps, qc_blocking=qc['blocking'])
+        write_result(ep, payload)
+        notify_fail(f'{title_ko} 제작 실패', '품질 확인에서 막혀서 영상을 만들지 못했어요.', notify=notify)
+        return 1
+
+    from modules.qc import check_rendered_plates
+    plate_qc = check_rendered_plates(plan)
+    MERC_SIZE.reset(_qc_tok)
+    steps.append({'step': 'plate_qc', 'module': 'modules.qc',
+                  'ok': plate_qc['n_block'] == 0,
+                  'note': f"n_block={plate_qc['n_block']}"})
+    if plate_qc['n_block']:
+        payload.update(ok=False, steps=steps, qc_blocking=plate_qc['blocking'],
+                       plate_qc=plate_qc)
         write_result(ep, payload)
         notify_fail(f'{title_ko} 제작 실패', '품질 확인에서 막혀서 영상을 만들지 못했어요.', notify=notify)
         return 1

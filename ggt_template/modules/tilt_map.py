@@ -10,7 +10,7 @@ import math
 import numpy as np
 from PIL import Image, ImageDraw
 
-from .core import W, H, MERC_W, wx, wy, lat_of
+from .core import W, H, MERC_W, MERC_SIZE, wx, wy, lat_of
 
 
 def _basis(cam):
@@ -71,11 +71,11 @@ def invert_grid(h, w, cam):
     valid = valid & (t > 0)
     mx = eye[0] + t * dirs[:, :, 0]
     my = eye[1] + t * dirs[:, :, 1]
-    lon = np.where(valid, (mx / float(MERC_W) * 360.0 - 180.0 + 180.0) % 360.0 - 180.0, 0.0)
+    lon = np.where(valid, (mx / float(MERC_SIZE.get()) * 360.0 - 180.0 + 180.0) % 360.0 - 180.0, 0.0)
     # lat_of on a clipped mercator y
-    yclip = np.clip(my, 1e-6, float(MERC_W) - 1e-6)
+    yclip = np.clip(my, 1e-6, float(MERC_SIZE.get()) - 1e-6)
     # vectorized mercator inverse
-    lat = np.degrees(np.arctan(np.sinh(np.pi * (1.0 - 2.0 * yclip / float(MERC_W)))))
+    lat = np.degrees(np.arctan(np.sinh(np.pi * (1.0 - 2.0 * yclip / float(MERC_SIZE.get())))))
     lat = np.where(valid, lat, 0.0)
     return lon, lat, valid, mx, my
 
@@ -87,7 +87,7 @@ def forward(lon, lat, cam):
     # Wrap mercator X to the camera's sheet so a Pacific meridian keeps
     # Alaska to the right of Kamchatka instead of a 360° jump left.
     mx = wx(float(lon))
-    mw = float(MERC_W)
+    mw = float(MERC_SIZE.get())
     x0 = float(eye[0])
     dx = (mx - x0 + mw / 2.0) % mw - mw / 2.0
     P = np.array([x0 + dx, wy(float(lat)), 0.0], dtype=np.float64)

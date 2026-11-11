@@ -48,20 +48,35 @@ WATER_VIAS = {
     'bay_biscay': (-8.00, 45.00),
     'channel': (-4.50, 49.50),
     'red_sea_mid': (36.20, 24.80),
+    'bab_el_mandeb_mid': (43.35, 12.75),
+    'red_sea_south': (42.40, 16.20),
+    'red_sea_dahlak_west': (41.35, 16.85),
+    'red_sea_central': (40.10, 18.60),
+    'red_sea_jeddah_off': (38.55, 21.45),
+    'red_sea_north': (35.10, 26.60),
+    'gulf_of_suez_mid': (33.00, 28.50),
+    'gulf_of_aden': (48.00, 13.00),
+    'arabian_sea': (65.00, 15.00),
+    'e_africa_off': (42.40, -6.50),
+    'moz_channel': (41.20, -16.00),
 }
 LINK_VIAS = {
-    ('aden', 'djibouti'): ['bab_el_mandeb'],
-    ('djibouti', 'aden'): ['bab_el_mandeb'],
-    ('jeddah', 'suez'): ['red_sea_mid', 'gulf_of_suez'],
-    ('suez', 'jeddah'): ['gulf_of_suez', 'red_sea_mid'],
+    ('aden', 'djibouti'): ['bab_el_mandeb_mid'],
+    ('djibouti', 'aden'): ['bab_el_mandeb_mid'],
+    ('mumbai', 'aden'): ['arabian_sea', 'gulf_of_aden'],
+    ('aden', 'mumbai'): ['gulf_of_aden', 'arabian_sea'],
+    ('djibouti', 'jeddah'): ['bab_el_mandeb_mid', 'red_sea_south', 'red_sea_dahlak_west', 'red_sea_central', 'red_sea_jeddah_off'],
+    ('jeddah', 'djibouti'): ['red_sea_jeddah_off', 'red_sea_central', 'red_sea_dahlak_west', 'red_sea_south', 'bab_el_mandeb_mid'],
+    ('jeddah', 'suez'): ['red_sea_jeddah_off', 'red_sea_mid', 'red_sea_north', 'gulf_of_suez_mid'],
+    ('suez', 'jeddah'): ['gulf_of_suez_mid', 'red_sea_north', 'red_sea_mid', 'red_sea_jeddah_off'],
     ('suez', 'alexandria'): ['port_said', 'med_off_said', 'med_off_alex'],
     ('alexandria', 'suez'): ['med_off_alex', 'med_off_said', 'port_said'],
     ('alexandria', 'marseille'): ['med_south_crete', 'med_ionian'],
     ('marseille', 'alexandria'): ['med_ionian', 'med_south_crete'],
     ('marseille', 'london'): ['gibraltar', 'channel'],
     ('london', 'marseille'): ['channel', 'gibraltar'],
-    ('mumbai', 'cape_town'): ['mombasa'],
-    ('cape_town', 'mumbai'): ['mombasa'],
+    ('mumbai', 'cape_town'): ['mombasa', 'e_africa_off', 'moz_channel'],
+    ('cape_town', 'mumbai'): ['moz_channel', 'e_africa_off', 'mombasa'],
     ('cape_town', 'lisbon'): ['cape_of_good_hope', 'atl_namibia', 'atl_angola',
                              'atl_guinea', 'atl_canaries', 'atl_off_lisbon'],
     ('lisbon', 'cape_town'): ['atl_off_lisbon', 'atl_canaries', 'atl_guinea',
@@ -92,16 +107,38 @@ def _pair_vias(a, b, link_vias):
     return []
 
 
+# Named land crossings that may be drawn over land when an episode opts in.
+# The Suez/Egypt terrestrial hop is the factory default because narration
+# calls it out; anything else must be listed in terrestrial_crossings=.
+NAMED_TERRESTRIAL_CROSSINGS = (frozenset(('suez', 'alexandria')),)
+
+
+def _crossing_keys(extra=None):
+    out = {frozenset(p) for p in NAMED_TERRESTRIAL_CROSSINGS}
+    for item in extra or []:
+        if isinstance(item, str) and '-' in item:
+            aa, bb = item.split('-', 1)
+            out.add(frozenset((aa, bb)))
+        elif isinstance(item, (list, tuple)) and len(item) == 2:
+            out.add(frozenset((item[0], item[1])))
+    return out
+
+
+def is_terrestrial_crossing(aa, bb, extra=None):
+    return frozenset((aa, bb)) in _crossing_keys(extra)
+
+
 def from_landing_data(a, b, cut_id='alexandria', cut_t=6.5, labels=None, host=None,
-                      links=None, sea_only=False, vias=None, water_vias=None,
+                      links=None, sea_only=True, vias=None, water_vias=None,
                       mute_countries=None, traveler=None, orthogonal=None,
                       faction_fill=None, mute=None, cut_label_size=None,
                       cut_label_col=None, cut_label_stroke=None, draw_dur=2.4,
-                      cut_until=None):
-    """Landing-city network. Default (no links=) is the full corridors graph.
+                      cut_until=None, draw_lead=None, terrestrial_crossings=None):
+    """Landing-city network. Cables are sea-routed by default.
 
-    Pass links=[['mumbai','aden'], ...] for a subset. sea_only=True routes each
-    subset edge through searoute plus public waterway vias (not cable surveys).
+    Pass links=[['mumbai','aden'], ...] for a subset. sea_only=False restores
+    authored corridor chords (harvest freeze). terrestrial_crossings= lists
+    extra named land hops; Suez–Alexandria is already in the default set.
     """
     cities = load_json('landing_cities.json')['cities']
     marine = load_json('marine_places.json')['places']
@@ -136,6 +173,7 @@ def from_landing_data(a, b, cut_id='alexandria', cut_t=6.5, labels=None, host=No
                   'lon': float(cities[i]['lon']), 'lat': float(cities[i]['lat'])}
                  for i in ids]
         built = []
+        allowed_land = _crossing_keys(terrestrial_crossings)
         if sea_only:
             from .searoute import sea_chain
             for aa, bb in pairs:
@@ -143,7 +181,15 @@ def from_landing_data(a, b, cut_id='alexandria', cut_t=6.5, labels=None, host=No
                 pts = [_ll(aa, cities, marine, water_vias)]
                 pts.extend(_ll(v, cities, marine, water_vias) for v in via)
                 pts.append(_ll(bb, cities, marine, water_vias))
-                built.append({'id': f'{aa}-{bb}', 'a': aa, 'b': bb, 'path': sea_chain(pts)})
+                if frozenset((aa, bb)) in allowed_land:
+                    built.append({'id': f'{aa}-{bb}', 'a': aa, 'b': bb,
+                                  'path': pts, 'terrestrial': True})
+                    continue
+                path = sea_chain(pts)
+                if _interior_land_frac(path, pts[0], pts[-1]) > 0.03:
+                    # Cannot be drawn at sea — drop rather than chord over land.
+                    continue
+                built.append({'id': f'{aa}-{bb}', 'a': aa, 'b': bb, 'path': path})
         else:
             by = {(lk['a'], lk['b']): lk for lk in corr}
             by.update({(lk['b'], lk['a']): lk for lk in corr})
@@ -156,7 +202,28 @@ def from_landing_data(a, b, cut_id='alexandria', cut_t=6.5, labels=None, host=No
         use_labels = labels if labels is not None else []
     else:
         nodes = [{'id': i, **c} for i, c in cities.items()]
-        built = [lk for lk in corr if lk['a'] in cities and lk['b'] in cities]
+        allowed_land = _crossing_keys(terrestrial_crossings)
+        if sea_only:
+            from .searoute import sea_chain
+            built = []
+            for lk in corr:
+                aa, bb = lk['a'], lk['b']
+                if aa not in cities or bb not in cities:
+                    continue
+                if frozenset((aa, bb)) in allowed_land:
+                    built.append(dict(lk, terrestrial=True))
+                    continue
+                via = _pair_vias(aa, bb, link_vias)
+                pts = [_ll(aa, cities, marine, water_vias)]
+                pts.extend(_ll(v, cities, marine, water_vias) for v in via)
+                pts.append(_ll(bb, cities, marine, water_vias))
+                path = sea_chain(pts)
+                if _interior_land_frac(path, pts[0], pts[-1]) > 0.03:
+                    continue
+                built.append({'id': lk.get('id') or f'{aa}-{bb}', 'a': aa, 'b': bb,
+                              'path': path})
+        else:
+            built = [lk for lk in corr if lk['a'] in cities and lk['b'] in cities]
         use_labels = labels or ['new_york', 'london', 'alexandria', 'mumbai',
                                 'singapore', 'tokyo', 'marseille', 'djibouti']
 
@@ -165,8 +232,16 @@ def from_landing_data(a, b, cut_id='alexandria', cut_t=6.5, labels=None, host=No
         cut['until'] = float(cut_until)
     e = Network(nodes, built, a, b, cut=cut,
                 labels=use_labels, host=host, draw_dur=draw_dur)
+    if draw_lead is not None:
+        e['draw_lead'] = float(draw_lead)
+    elif float(a) <= 0.05 and (float(b) - float(a)) >= 15.0:
+        # Full-episode network: cables must already be on in the hook
+        # (stagger + draw_dur would otherwise hide the Red Sea until ~t=2s).
+        # Harvest demos stay at default lead=0 (a=0.15 or duration < 15s).
+        e['draw_lead'] = float(draw_dur) + 2.05
     if sea_only:
         e['sea_only'] = True
+    e['terrestrial_crossings'] = [tuple(sorted(p)) for p in _crossing_keys(terrestrial_crossings)]
     if mute_countries:
         from .boundary import country_rings
         rings = []
@@ -377,6 +452,20 @@ def _haversine_km(a_ll, b_ll):
     dlon, dlat = lon2 - lon1, lat2 - lat1
     h = math.sin(dlat / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon / 2) ** 2
     return 6371.0 * 2 * math.asin(min(1.0, math.sqrt(h)))
+
+
+def _interior_land_frac(path, start, end, exempt_km=10.0):
+    """Land fraction of a sea path, ignoring ~10 km coastal landings."""
+    from .searoute import is_ocean
+    interior = []
+    for p in path or []:
+        if _haversine_km(p, start) < exempt_km or _haversine_km(p, end) < exempt_km:
+            continue
+        interior.append(p)
+    if len(interior) < 4:
+        return 0.0
+    wet = sum(1 for p in interior if is_ocean(float(p[0]), float(p[1])))
+    return 1.0 - wet / float(len(interior))
 
 
 def _land_crossings(a_ll, b_ll, n=90):
@@ -594,7 +683,7 @@ def draw(fr, view, e, t):
         else:
             gc = great_circle(a_ll[0], a_ll[1], b_ll[0], b_ll[1], n=48)
         pts = project_path(view, gc)
-        stagger = e['a'] + 0.15 + (i / nL) * 1.1
+        stagger = e['a'] + 0.15 + (i / nL) * 1.1 - float(e.get('draw_lead') or 0)
         ns = bool(ortho) and abs(b_ll[1] - a_ll[1]) >= abs(b_ll[0] - a_ll[0])
         if ns:
             stagger = stagger + 0.80  # Bible M2: second group 0.80s later
