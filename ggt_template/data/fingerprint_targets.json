@@ -1,0 +1,520 @@
+{
+ "note": "Per-story-type target ranges (p20\u2013p80) from external high-performing refs only. Our own channel is never a target.",
+ "own_channel_excluded": [
+  "globeflip",
+  "flipcut",
+  "glob_flip",
+  "/pilots/",
+  "/out/",
+  "shorts_labs",
+  "ggt_template/"
+ ],
+ "sources": [
+  "refs_metrics.json",
+  "ref_fingerprints.json"
+ ],
+ "types": {
+  "borders": {
+   "refs": [
+    "coggnize_japan1945",
+    "ggt__t8ujQL3xnY",
+    "ggt_f3DnZlduEoE",
+    "ggt_iZS0b9U9UPs",
+    "ggt_kBR3Wi-fmns",
+    "ggt_o4-ZkUMD0eQ",
+    "ggt_ulmKClgP85g",
+    "ref_O96MiXxXz6k",
+    "ref_b-2lOYwi9q8",
+    "ref_v-LJaB8y438"
+   ],
+   "n": 10,
+   "ranges": {
+    "cut_rate_per_10s": {
+     "lo": 0.333,
+     "hi": 0.8664,
+     "median": 0.5835,
+     "n": 10
+    },
+    "text_h_frac": {
+     "lo": 0.0125,
+     "hi": 0.0216,
+     "median": 0.0177,
+     "n": 10
+    },
+    "labels_per_frame": {
+     "lo": 1.8,
+     "hi": 6.4,
+     "median": 3.5,
+     "n": 10
+    },
+    "first_text_t": {
+     "lo": 0.2,
+     "hi": 0.25,
+     "median": 0.25,
+     "n": 10
+    },
+    "first_graphic_t": {
+     "lo": 0.2,
+     "hi": 0.25,
+     "median": 0.25,
+     "n": 10
+    },
+    "hook_big_text_t": {
+     "lo": 2.85,
+     "hi": 26.0,
+     "median": 17.25,
+     "n": 10
+    },
+    "big_text_cards_per_min": {
+     "lo": 2.8,
+     "hi": 10.4,
+     "median": 4.5,
+     "n": 10
+    },
+    "pan_h_s_median": {
+     "lo": 0.0644,
+     "hi": 0.1462,
+     "median": 0.0875,
+     "n": 10
+    },
+    "zoom_pct_s_median": {
+     "lo": 3.536,
+     "hi": 19.514,
+     "median": 10.27,
+     "n": 10
+    },
+    "cam_moves_per_10s": {
+     "lo": 1.688,
+     "hi": 3.546,
+     "median": 2.5,
+     "n": 10
+    },
+    "entrances_per_10s": {
+     "lo": 2.13,
+     "hi": 3.404,
+     "median": 2.915,
+     "n": 10
+    }
+   }
+  },
+  "people": {
+   "refs": [
+    "coggnize_japan1945",
+    "ggt_p5DfhG_DKSk",
+    "ref3_Fbc6mTjcDqg",
+    "ref_KAN9tFDLiaM",
+    "ref_ZzJqfOPwxqQ"
+   ],
+   "n": 5,
+   "ranges": {
+    "cut_rate_per_10s": {
+     "lo": 0.2664,
+     "hi": 1.8204,
+     "median": 0.833,
+     "n": 5
+    },
+    "text_h_frac": {
+     "lo": 0.0283,
+     "hi": 0.09,
+     "median": 0.0333,
+     "n": 5
+    },
+    "labels_per_frame": {
+     "lo": 4.8,
+     "hi": 14.3,
+     "median": 8.0,
+     "n": 5
+    },
+    "first_text_t": {
+     "lo": 0.0,
+     "hi": 0.05,
+     "median": 0.0,
+     "n": 5
+    },
+    "first_graphic_t": {
+     "lo": 0.0,
+     "hi": 0.05,
+     "median": 0.0,
+     "n": 5
+    },
+    "hook_big_text_t": {
+     "lo": 0.75,
+     "hi": 6.6,
+     "median": 1.375,
+     "n": 4
+    },
+    "big_text_cards_per_min": {
+     "lo": 1.2384,
+     "hi": 6.0056,
+     "median": 3.0,
+     "n": 5
+    },
+    "pan_h_s_median": {
+     "lo": 0.0344,
+     "hi": 0.0634,
+     "median": 0.037,
+     "n": 5
+    },
+    "zoom_pct_s_median": {
+     "lo": 2.652,
+     "hi": 4.388,
+     "median": 3.45,
+     "n": 5
+    },
+    "cam_moves_per_10s": {
+     "lo": 2.134,
+     "hi": 3.668,
+     "median": 3.02,
+     "n": 5
+    },
+    "entrances_per_10s": {
+     "lo": 1.182,
+     "hi": 2.478,
+     "median": 2.28,
+     "n": 5
+    }
+   }
+  },
+  "route": {
+   "refs": [
+    "ggt_yCNSI_EUDow",
+    "ref_6yqQ2N7Yy1Q",
+    "ref_FmWxPKSGdms",
+    "ref_mtXDt-TJht4"
+   ],
+   "n": 4,
+   "ranges": {
+    "cut_rate_per_10s": {
+     "lo": 0.3668,
+     "hi": 1.0002,
+     "median": 0.5835,
+     "n": 4
+    },
+    "text_h_frac": {
+     "lo": 0.0179,
+     "hi": 0.0237,
+     "median": 0.0187,
+     "n": 4
+    },
+    "labels_per_frame": {
+     "lo": 3.6,
+     "hi": 5.4,
+     "median": 4.5,
+     "n": 4
+    },
+    "first_text_t": {
+     "lo": 0.25,
+     "hi": 0.25,
+     "median": 0.25,
+     "n": 4
+    },
+    "first_graphic_t": {
+     "lo": 0.25,
+     "hi": 0.25,
+     "median": 0.25,
+     "n": 4
+    },
+    "hook_big_text_t": {
+     "lo": 8.5,
+     "hi": 23.25,
+     "median": 15.375,
+     "n": 4
+    },
+    "big_text_cards_per_min": {
+     "lo": 2.6,
+     "hi": 7.8,
+     "median": 5.0,
+     "n": 4
+    },
+    "pan_h_s_median": {
+     "lo": 0.101,
+     "hi": 0.1416,
+     "median": 0.1095,
+     "n": 4
+    },
+    "zoom_pct_s_median": {
+     "lo": 7.386,
+     "hi": 15.502,
+     "median": 8.81,
+     "n": 4
+    },
+    "cam_moves_per_10s": {
+     "lo": 1.284,
+     "hi": 2.986,
+     "median": 2.115,
+     "n": 4
+    },
+    "entrances_per_10s": {
+     "lo": 1.084,
+     "hi": 3.0,
+     "median": 1.68,
+     "n": 4
+    }
+   }
+  },
+  "size": {
+   "refs": [
+    "ggt_fkAESEp1ZiA",
+    "ggt_p5DfhG_DKSk",
+    "ref_DjhZuN0woDY",
+    "ref_mB1U5W8nwTg",
+    "ref_odfKkOyob24"
+   ],
+   "n": 5,
+   "ranges": {
+    "cut_rate_per_10s": {
+     "lo": 0.4,
+     "hi": 1.267,
+     "median": 0.667,
+     "n": 5
+    },
+    "text_h_frac": {
+     "lo": 0.0183,
+     "hi": 0.0237,
+     "median": 0.0187,
+     "n": 5
+    },
+    "labels_per_frame": {
+     "lo": 0.8,
+     "hi": 6.4,
+     "median": 4.0,
+     "n": 5
+    },
+    "first_text_t": {
+     "lo": 0.25,
+     "hi": 0.3,
+     "median": 0.25,
+     "n": 5
+    },
+    "first_graphic_t": {
+     "lo": 0.25,
+     "hi": 0.3,
+     "median": 0.25,
+     "n": 5
+    },
+    "hook_big_text_t": {
+     "lo": 1.35,
+     "hi": 15.6,
+     "median": 1.5,
+     "n": 3
+    },
+    "big_text_cards_per_min": {
+     "lo": 0.0,
+     "hi": 7.6,
+     "median": 1.0,
+     "n": 5
+    },
+    "pan_h_s_median": {
+     "lo": 0.0548,
+     "hi": 0.0788,
+     "median": 0.071,
+     "n": 5
+    },
+    "zoom_pct_s_median": {
+     "lo": 2.79,
+     "hi": 7.492,
+     "median": 3.78,
+     "n": 5
+    },
+    "cam_moves_per_10s": {
+     "lo": 2.222,
+     "hi": 4.132,
+     "median": 3.37,
+     "n": 5
+    },
+    "entrances_per_10s": {
+     "lo": 0.95,
+     "hi": 3.96,
+     "median": 3.6,
+     "n": 5
+    }
+   }
+  },
+  "why": {
+   "refs": [
+    "coggnize_japan1945",
+    "ggt_ZwZo-3ZLbA4",
+    "ggt_fkAESEp1ZiA",
+    "ggt_iaeYlPNeZio",
+    "ggt_ulmKClgP85g",
+    "ggt_v2SCcxmWckI",
+    "ggt_yCNSI_EUDow",
+    "ref2_sBbMTPhw91U",
+    "ref_O96MiXxXz6k",
+    "ref_b-2lOYwi9q8",
+    "ref_mB1U5W8nwTg",
+    "ref_v-LJaB8y438",
+    "ref_yMplWGXdA3Q"
+   ],
+   "n": 13,
+   "ranges": {
+    "cut_rate_per_10s": {
+     "lo": 0.3998,
+     "hi": 1.0094,
+     "median": 0.667,
+     "n": 13
+    },
+    "text_h_frac": {
+     "lo": 0.0142,
+     "hi": 0.0346,
+     "median": 0.0187,
+     "n": 13
+    },
+    "labels_per_frame": {
+     "lo": 2.0,
+     "hi": 11.6,
+     "median": 4.0,
+     "n": 13
+    },
+    "first_text_t": {
+     "lo": 0.0,
+     "hi": 0.25,
+     "median": 0.25,
+     "n": 13
+    },
+    "first_graphic_t": {
+     "lo": 0.0,
+     "hi": 0.25,
+     "median": 0.25,
+     "n": 13
+    },
+    "hook_big_text_t": {
+     "lo": 1.35,
+     "hi": 17.4,
+     "median": 4.25,
+     "n": 13
+    },
+    "big_text_cards_per_min": {
+     "lo": 3.0,
+     "hi": 11.0986,
+     "median": 5.0,
+     "n": 13
+    },
+    "pan_h_s_median": {
+     "lo": 0.067,
+     "hi": 0.1256,
+     "median": 0.073,
+     "n": 13
+    },
+    "zoom_pct_s_median": {
+     "lo": 3.06,
+     "hi": 13.566,
+     "median": 6.8,
+     "n": 13
+    },
+    "cam_moves_per_10s": {
+     "lo": 2.164,
+     "hi": 3.394,
+     "median": 3.02,
+     "n": 13
+    },
+    "entrances_per_10s": {
+     "lo": 1.4,
+     "hi": 3.36,
+     "median": 2.37,
+     "n": 13
+    }
+   }
+  },
+  "all": {
+   "refs": [
+    "coggnize_japan1945",
+    "ggt_ZwZo-3ZLbA4",
+    "ggt__t8ujQL3xnY",
+    "ggt_f3DnZlduEoE",
+    "ggt_fkAESEp1ZiA",
+    "ggt_iZS0b9U9UPs",
+    "ggt_iaeYlPNeZio",
+    "ggt_kBR3Wi-fmns",
+    "ggt_o4-ZkUMD0eQ",
+    "ggt_p5DfhG_DKSk",
+    "ggt_ulmKClgP85g",
+    "ggt_v2SCcxmWckI",
+    "ggt_yCNSI_EUDow",
+    "ref2_sBbMTPhw91U",
+    "ref3_Fbc6mTjcDqg",
+    "ref_6yqQ2N7Yy1Q",
+    "ref_DjhZuN0woDY",
+    "ref_FmWxPKSGdms",
+    "ref_KAN9tFDLiaM",
+    "ref_O96MiXxXz6k",
+    "ref_ZzJqfOPwxqQ",
+    "ref_b-2lOYwi9q8",
+    "ref_mB1U5W8nwTg",
+    "ref_mtXDt-TJht4",
+    "ref_odfKkOyob24",
+    "ref_v-LJaB8y438",
+    "ref_yMplWGXdA3Q"
+   ],
+   "n": 27,
+   "ranges": {
+    "cut_rate_per_10s": {
+     "lo": 0.333,
+     "hi": 1.2998,
+     "median": 0.667,
+     "n": 27
+    },
+    "text_h_frac": {
+     "lo": 0.0167,
+     "hi": 0.0312,
+     "median": 0.0187,
+     "n": 27
+    },
+    "labels_per_frame": {
+     "lo": 2.0,
+     "hi": 8.4,
+     "median": 4.0,
+     "n": 27
+    },
+    "first_text_t": {
+     "lo": 0.0,
+     "hi": 0.25,
+     "median": 0.25,
+     "n": 27
+    },
+    "first_graphic_t": {
+     "lo": 0.0,
+     "hi": 0.25,
+     "median": 0.25,
+     "n": 27
+    },
+    "hook_big_text_t": {
+     "lo": 1.5,
+     "hi": 22.6,
+     "median": 11.25,
+     "n": 25
+    },
+    "big_text_cards_per_min": {
+     "lo": 2.0,
+     "hi": 9.8,
+     "median": 4.0,
+     "n": 27
+    },
+    "pan_h_s_median": {
+     "lo": 0.0466,
+     "hi": 0.1328,
+     "median": 0.073,
+     "n": 27
+    },
+    "zoom_pct_s_median": {
+     "lo": 3.01,
+     "hi": 14.138,
+     "median": 7.22,
+     "n": 27
+    },
+    "cam_moves_per_10s": {
+     "lo": 1.872,
+     "hi": 3.824,
+     "median": 3.02,
+     "n": 27
+    },
+    "entrances_per_10s": {
+     "lo": 1.32,
+     "hi": 3.5,
+     "median": 2.37,
+     "n": 27
+    }
+   }
+  }
+ }
+}
