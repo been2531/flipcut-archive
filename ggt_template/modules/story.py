@@ -6,7 +6,8 @@ or a scenes.py file can execute. It does not invent facts; every module call
 points at licensed data already on disk.
 """
 from __future__ import annotations
-from .core import plan_glides, GLIDE_MIN, load_json
+from .core import plan_glides, GLIDE_MIN, load_json, _move_need, ZOOM_CAP, EASE_PEAK
+import math
 
 ROLES = ('hook', 'build', 'twist', 'close')
 
@@ -190,6 +191,183 @@ def _ensure_place_markers(beats, elements):
                 extras.MapLabel(name, lon, lat, a, bb, host=elements)
 
 
+
+def _suggested_country_focus(name):
+    """Pick lon/lat/hd so the named country covers a readable share of the frame."""
+    from .boundary import country_rings
+    from .extras import country_centroid
+    from .core import W, H
+    import math
+    rings = country_rings(name)
+    if not rings:
+        return None
+    xs, ys = [], []
+    for ring in rings:
+        for pt in ring:
+            xs.append(float(pt[0])); ys.append(float(pt[1]))
+    if not xs:
+        return None
+    cen = country_centroid(rings)
+    clon = float(cen[0]) if cen else (min(xs) + max(xs)) / 2.0
+    clat = float(cen[1]) if cen else (min(ys) + max(ys)) / 2.0
+    lon_span = max(3.0, max(xs) - min(xs))
+    lat_span = max(3.0, max(ys) - min(ys))
+    target = 0.055  # bbox fraction: readable subject without over-tight zooms
+    hd = math.sqrt(lon_span * lat_span / (target * (H / float(W))))
+    hd = max(22.0, min(90.0, hd * 1.15))
+    return {'lon': clon, 'lat': clat, 'hd': hd,
+            'lon_span': lon_span, 'lat_span': lat_span}
+
+
+def _bbox_frac(focus, lon_span, lat_span):
+    from .core import W, H
+    hd = max(float((focus or {}).get('hd') or 1.0), 1.0)
+    return (lon_span / hd) * (lat_span / (hd * (H / float(W))))
+
+
+def _frame_named_country_beats(beats):
+    """A beat that names a country must actually show that country.
+
+    Only rewrite the authored focus when the current camera would leave the
+    country as a sliver (keeps already-good Egypt-scale frames, and avoids
+    a tight zoom that later CAM_SMOOTH / BASEMAP_RES cannot survive).
+    """
+    for b in beats or []:
+        blob = ' '.join(str(b.get(k) or '') for k in ('narration', 'caption', 'line'))
+        names = countries_in_text(blob)
+        if not names:
+            continue
+        sug = _suggested_country_focus(names[0])
+        if not sug:
+            continue
+        f = b.setdefault('focus', {})
+        if _bbox_frac(f, sug['lon_span'], sug['lat_span']) >= 0.05:
+            continue
+        f['lon'] = sug['lon']
+        f['lat'] = sug['lat']
+        f['hd'] = sug['hd']
+
+
+def _beat_names_country(b):
+    blob = ' '.join(str(b.get(k) or '') for k in ('narration', 'caption', 'line'))
+    return countries_in_text(blob)
+
+
+def _pace_named_country_hops(beats):
+    """Hold a named country long enough to read it, then glide legally.
+
+    A tight country-center camera next to another far-away focus starves
+    CAM_SMOOTH (the hop needs more seconds than the beat). Widen both
+    named-country cameras just enough that the hop fits before the next
+    beat's midpoint, and delay that next arrival so this beat's midpoint
+    is still on the country.
+    """
+    for i, b in enumerate(beats or []):
+        if i + 1 >= len(beats):
+            continue
+        if not _beat_names_country(b):
+            continue
+        nxt = beats[i + 1]
+        nxt2 = beats[i + 2] if i + 2 < len(beats) else None
+        fb = b.setdefault('focus', {})
+        fn = nxt.setdefault('focus', {})
+        widen_next = bool(_beat_names_country(nxt))
+        mid_n = 0.5 * (float(nxt['t0']) + float(nxt['t1']))
+        max_arrive = mid_n - 0.12
+        fitted = False
+        for _ in range(48):
+            need = _move_need(float(fb['lon']), float(fb['lat']), float(fb['hd']),
+                              float(fn['lon']), float(fn['lat']), float(fn['hd']))[2]
+            arrive = max(float(nxt['t0']), float(b['t0']) + need)
+            limit = max_arrive
+            if nxt2 is not None:
+                f2 = nxt2.get('focus') or {}
+                if f2.get('hd') is not None:
+                    need2 = _move_need(float(fn['lon']), float(fn['lat']), float(fn['hd']),
+                                       float(f2['lon']), float(f2['lat']), float(f2['hd']))[2]
+                    limit = min(limit, float(nxt2['t0']) - need2 - 0.05)
+            if arrive <= limit + 1e-6:
+                nxt['_arrive_t'] = float(arrive)
+                fitted = True
+                break
+            fb['hd'] = min(90.0, float(fb['hd']) * 1.04)
+            if widen_next:
+                fn['hd'] = min(90.0, float(fn['hd']) * 1.03)
+        if not fitted:
+            need = _move_need(float(fb['lon']), float(fb['lat']), float(fb['hd']),
+                              float(fn['lon']), float(fn['lat']), float(fn['hd']))[2]
+            nxt['_arrive_t'] = float(min(max_arrive, max(float(nxt['t0']), float(b['t0']) + need)))
+
+
+def _rhyme_close_with_hook(beats):
+    """Last close beat returns to hook framing so a replay / payoff visually loops."""
+    if not beats:
+        return
+    hook = next((b for b in beats
+                 if b.get('role') == 'hook' or b.get('shot_type') == 'hook'), beats[0])
+    closes = [b for b in beats
+              if b.get('role') == 'close' or b.get('shot_type') == 'close']
+    if not closes:
+        return
+    last = closes[-1]
+    if last is closes[0]:
+        mods = last.get('modules') or []
+        has_cu = any((m.get('engine') == 'countup' or m.get('action') == 'countup')
+                     for m in mods)
+        if not has_cu:
+            return
+    hf = hook.get('focus') or {}
+    lf = last.setdefault('focus', {})
+    if hf.get('lon') is not None:
+        lf['lon'] = float(hf['lon'])
+    if hf.get('lat') is not None:
+        lf['lat'] = float(hf['lat'])
+    if hf.get('hd') is not None:
+        lf['hd'] = float(hf['hd'])
+    _pace_rhyme_hop(beats, last, hook)
+
+
+def _pace_rhyme_hop(beats, last, hook):
+    """Zooming back from a wide close to hook framing must still fit CAM_SMOOTH."""
+    try:
+        idx = next(i for i, b in enumerate(beats) if b is last)
+    except StopIteration:
+        return
+    if idx == 0:
+        return
+    prev = beats[idx - 1]
+    pf = prev.get('focus') or {}
+    lf = last.setdefault('focus', {})
+    hf = hook.get('focus') or {}
+    if pf.get('hd') is None or lf.get('hd') is None:
+        return
+    end = float(last.get('t1') or last.get('t0'))
+    start = float(prev.get('t0') or 0)
+    max_dt = end - start
+    if max_dt < GLIDE_MIN:
+        return
+    def _need():
+        return _move_need(float(pf['lon']), float(pf['lat']), float(pf['hd']),
+                          float(lf['lon']), float(lf['lat']), float(lf['hd']))[2]
+    if start + _need() <= end + 1e-6:
+        last['_arrive_t'] = max(float(last['t0']), start + _need())
+        return
+    hook_hd = float(hf.get('hd') or lf['hd'])
+    lo, hi = hook_hd * 0.75, hook_hd * 1.25
+    phd = float(pf['hd'])
+    zf_cap = max_dt * ZOOM_CAP / EASE_PEAK
+    if phd > 1e-6 and zf_cap > 1e-6:
+        legal_lo = phd / math.exp(zf_cap)
+        legal_hi = phd * math.exp(zf_cap)
+        a, b = max(lo, legal_lo), min(hi, legal_hi)
+        target = float(lf['hd'])
+        if a <= b:
+            lf['hd'] = min(max(target, a), b)
+        else:
+            lf['hd'] = min(max(legal_lo, lo), hi)
+    last['_arrive_t'] = min(end, max(float(last['t0']), start + _need()))
+
+
 def compile_story(doc):
     """Return a plan: {cam_keys, holds, total, beats, modules, report}."""
     if isinstance(doc, str):
@@ -197,23 +375,28 @@ def compile_story(doc):
     errs = validate(doc)
     beats = list(doc['beats'])
     total = float(doc.get('total') or beats[-1]['t1'])
-    targets = []
+    _frame_named_country_beats(beats)
     prev_hd = None
     close_applied = False
     for b in beats:
-        f = dict(b['focus'])
+        f = b.setdefault('focus', {})
         hd = float(f['hd'])
         if b.get('role') == 'close' and prev_hd and not close_applied:
             # CLOSE_PULLOUT: apply once to the first close shot, not stacked on holds
             hd = max(hd, prev_hd * 1.8)
             f['hd'] = hd
-            b['focus']['hd'] = hd
             close_applied = True
+        prev_hd = float(f['hd'])
+    _rhyme_close_with_hook(beats)
+    _pace_named_country_hops(beats)
+    targets = []
+    for b in beats:
+        f = b['focus']
         targets.append({
-            't': float(b['t0']), 'lon': float(f['lon']), 'lat': float(f['lat']),
-            'hd': hd, 'dive_through': bool(b.get('dive_through') or f.get('dive_through')),
+            't': float(b.get('_arrive_t', b['t0'])), 'lon': float(f['lon']), 'lat': float(f['lat']),
+            'hd': float(f['hd']),
+            'dive_through': bool(b.get('dive_through') or f.get('dive_through')),
         })
-        prev_hd = hd
     keys, holds = plan_glides(targets, total)
     # sanity: every non-first segment that is not a hold-frozen copy should be >= GLIDE_MIN
     glide_ok = []
@@ -273,6 +456,8 @@ def compile_story(doc):
             'min_nonhold_dt': min((c[0]-a[0] for a,c in zip(keys,keys[1:]) if round(a[0],4) not in holds), default=None),
         }
     }
+    from .layout import resolve_layout
+    resolve_layout(plan)
     return plan
 
 

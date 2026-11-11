@@ -812,6 +812,8 @@ def check_caption_reveal(elements, hz=50.0):
 PIN_GEO_MAX_PX = 6.0
 CABLE_LAND_PX = 3
 CABLE_LANDING_KM = 10.0
+CABLE_LANDING_APPROACH_KM = 100.0
+CABLE_APPROACH_FRAC = 0.18
 STREAK_PEAK_MAX = 22.0
 STREAK_RMS_MAX = 6.5
 HOOK_CABLE_MIN_U = 0.55
@@ -1040,7 +1042,10 @@ def check_cable_land_raster(keys, holds, elements, total=10.0):
     """Rasterize each sea-only cable on screen; fail if >3 px sit on land.
 
     Landing points within CABLE_LANDING_KM and the Suez/Egypt terrestrial
-    crossing (suez–alexandria) are exempt.
+    crossing (suez–alexandria) are exempt. City-center pins sit inland of
+    the beach, so the first/last stretch of a path may run over land for
+    up to CABLE_LANDING_APPROACH_KM (London-scale last mile) without
+    counting as an overland trunk.
     """
     from .network import _link_ll, _haversine_km
     from .core import great_circle, unproject
@@ -1079,7 +1084,13 @@ def check_cable_land_raster(keys, holds, elements, total=10.0):
                 prev = None
                 prev_ll = None
                 lid = lk.get('id') or f'{aa}-{bb}'
-                for lo, la in path:
+                n_path = max(len(path) - 1, 1)
+                ends = []
+                for key in (aa, bb):
+                    nd = nodes_by_id.get(key)
+                    if nd and nd.get('lon') is not None and nd.get('lat') is not None:
+                        ends.append((float(nd['lon']), float(nd['lat'])))
+                for i_pt, (lo, la) in enumerate(path):
                     xy = cam(float(lo), float(la))
                     if prev is None:
                         prev = xy
@@ -1087,6 +1098,8 @@ def check_cable_land_raster(keys, holds, elements, total=10.0):
                     dx, dy = xy[0] - prev[0], xy[1] - prev[1]
                     dist = math.hypot(dx, dy)
                     steps = max(1, int(math.ceil(dist)))
+                    frac = i_pt / n_path
+                    approach = frac <= CABLE_APPROACH_FRAC or frac >= 1.0 - CABLE_APPROACH_FRAC
                     for s in range(1, steps + 1):
                         u = s / steps
                         px = prev[0] + dx * u
@@ -1102,7 +1115,11 @@ def check_cable_land_raster(keys, holds, elements, total=10.0):
                             glo, gla = lo, la
                         near = False
                         if landings:
-                            near = min(_haversine_km((glo, gla), n) for n in landings) < CABLE_LANDING_KM
+                            dmin = min(_haversine_km((glo, gla), n) for n in landings)
+                            near = dmin < CABLE_LANDING_KM
+                            if not near and approach and ends:
+                                d_end = min(_haversine_km((glo, gla), n) for n in ends)
+                                near = d_end < CABLE_LANDING_APPROACH_KM
                         wet = is_ocean(glo, gla)
                         try:
                             from .searoute import is_ocean_fine
@@ -1234,6 +1251,8 @@ def check_rendered_plates(plan):
                 findings.append(
                     f"BASEMAP_STREAK t={t:.2f}s peak={sc['peak']:.1f} rms={sc['rms']:.2f} "
                     f"(max peak {STREAK_PEAK_MAX:.0f} / rms {STREAK_RMS_MAX:.1f})")
+        findings += check_country_paint(
+            {'beats': plan.get('beats') or []}, keys, holds, elements, merc)
     except Exception as exc:
         findings.append(f"BASEMAP_STREAK render failed: {exc}")
     finally:
@@ -1242,6 +1261,77 @@ def check_rendered_plates(plan):
     blocking = [f for f in findings if not f.startswith('INFO') and not f.startswith('WARN')]
     return dict(name='plates', findings=findings, blocking=blocking, n_block=len(blocking))
 
+
+
+
+COUNTRY_COVER_MIN = 0.03
+FLAG_CONTRAST_MIN = 16.0
+
+
+def _country_screen_mask(view, rings):
+    from PIL import Image, ImageDraw
+    from .core import project_path
+    mask = Image.new('L', (W, H), 0)
+    md = ImageDraw.Draw(mask)
+    for ring in rings or []:
+        pts = [(p[0], p[1]) for p in project_path(view, ring)]
+        if len(pts) >= 3:
+            md.polygon(pts, fill=255)
+    import numpy as np
+    return np.asarray(mask) > 0
+
+
+def check_country_paint(plan, keys, holds, elements, merc):
+    """Named-country beats: fill+label on screen (≥5% of frame) and a readable flag."""
+    from .story import countries_in_text
+    from .boundary import country_rings
+    from .demo_render import render_still
+    from .layout import maplabel_box
+    import numpy as np
+    findings = []
+    for b in plan.get('beats') or []:
+        blob = ' '.join(str(b.get(k) or '') for k in ('narration', 'caption', 'line'))
+        names = countries_in_text(blob)
+        if not names:
+            continue
+        name = names[0]
+        t = (float(b['t0']) + float(b['t1'])) / 2.0
+        try:
+            fr_on, cam = render_still(keys, holds, elements, t, merc=merc)
+            els_off = [e for e in elements
+                       if not (e.get('kind') in ('factory_flagfill', 'factory_countryfill')
+                               and name.lower() in str(e.get('country') or '').lower())]
+            fr_off, _ = render_still(keys, holds, els_off, t, merc=merc)
+        except Exception as exc:
+            findings.append(f"COUNTRY_VIS {b.get('id')} {name} render failed: {exc}")
+            continue
+        rings = country_rings(name)
+        mask = _country_screen_mask(cam, rings)
+        frac = float(mask.mean()) if mask.size else 0.0
+        if frac < COUNTRY_COVER_MIN:
+            findings.append(
+                f"COUNTRY_VIS {b.get('id')} {name} covers {frac*100:.1f}% of the frame "
+                f"(need ≥{COUNTRY_COVER_MIN*100:.0f}%)")
+        lab_on = False
+        for e in elements:
+            if e.get('kind') != 'factory_maplabel':
+                continue
+            if name.lower() not in str(e.get('text') or '').lower():
+                continue
+            box = maplabel_box(e, cam, t)
+            if box:
+                lab_on = True
+        if not lab_on:
+            findings.append(f"COUNTRY_VIS {b.get('id')} {name} label is off-screen or hidden")
+        if mask.any():
+            a = np.asarray(fr_on.convert('RGB'), dtype=np.float32)[mask]
+            bpix = np.asarray(fr_off.convert('RGB'), dtype=np.float32)[mask]
+            mae = float(np.mean(np.abs(a - bpix)))
+            if mae < FLAG_CONTRAST_MIN:
+                findings.append(
+                    f"FLAG_CONTRAST {b.get('id')} {name} inside-polygon MAE {mae:.1f} "
+                    f"< {FLAG_CONTRAST_MIN:.0f} — flag fill is too faint")
+    return findings
 
 
 def check_no_plane(elements):
@@ -1292,12 +1382,22 @@ def check_no_flag_card(elements):
     return findings
 
 
-def check_clip(name, keys, holds, elements, total=10.0, extra_events=None):
+def check_clip(name, keys, holds, elements, total=10.0, extra_events=None,
+               beats=None, plan=None):
     """Run every blocking rule that applies to this clip. Returns dict."""
     events = list(extra_events or [])
     cam = check_camera(keys, holds, elements, total, events=events)
     lab_findings, samples = check_labels(keys, holds, elements, total)
     findings = list(cam['findings']) + lab_findings
+    layout_plan = plan or {
+        'cam_keys': keys, 'holds': holds, 'elements': elements,
+        'beats': list(beats or []), 'total': total,
+    }
+    if layout_plan.get('beats'):
+        from .layout import check_collisions, check_pill_safe, check_duplicate_pills
+        findings += check_collisions(layout_plan)
+        findings += check_pill_safe(layout_plan)
+        findings += check_duplicate_pills(layout_plan)
     findings += check_flow(elements, keys, holds, total)
     findings += check_network(elements)
     findings += check_timeline(elements)

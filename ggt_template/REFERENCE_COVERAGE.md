@@ -6,6 +6,7 @@ Read-only audit of whether GlobeFlip reference-analysis findings actually live i
 - Worktree: `ggt_template/` on `box/ggt-factory-modules-ready`
 - Audit written this morning; first-pass P0 and second-pass P0/P1/P2-cheap module/story fixes implemented the same day (Asia/Seoul). Approved VO/caption/title were not rewritten.
 - 17 harvest proofs re-run after those fixes: 4/17 absolute pass, SSIM Δ = 0 vs `43588fc` (within the frozen drift bar).
+- Same day, later (Asia/Seoul): layout solver (pill safe-area + slam clearance + per-toponym dedupe), named-country framing with on-frame cover/flag-contrast gates, loop-rhyme camera (last close returns near hook), CLOSE_PULLOUT scores the largest zoom-out so a hook-rhyme zoom-in is allowed, BTR pairs by beat genre (2-col, ≥360 px tiles). 17 proofs via `render_overlays(load_register())`: 4/17 absolute, SSIM identical to `252b32d`. Approved VO/caption/title unchanged.
 - Own-channel uploads were **not** used as a quality bar (owner correction t1046u). Comparisons are against high-performing **reference** videos.
 
 ## How to read the status

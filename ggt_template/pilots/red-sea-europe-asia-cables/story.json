@@ -91,12 +91,14 @@
     },
     "shot_type_refs": {
       "hook": "QA/refs/ggt_6yqQ_corridor_t5.jpg",
-      "corridor": "QA/refs/ggt_spain_hook_f3DnZlduEoE.jpg",
-      "cut": "QA/refs/ggt_6yqQ_corridor_t5.jpg",
-      "stamp": "QA/refs/ggt_6yqQ_corridor_t5.jpg",
+      "country": "QA/refs/ggt_spain_hook_f3DnZlduEoE.jpg",
+      "cut": "QA/refs/ggt_6yqQ_corridor_t12.jpg",
+      "number": "QA/refs/ref3_year_t8.jpg",
       "detour": "QA/refs/ggt_brazil_cape_t25.jpg",
-      "close": "QA/refs/ggt_brazil_cape_t25.jpg",
-      "caption": "QA/refs/ggt_spain_hook_f3DnZlduEoE.jpg"
+      "close": "QA/refs/ref4_dive_t8.50.jpg",
+      "corridor": "QA/refs/ggt_6yqQ_corridor_t5.jpg",
+      "stamp": "QA/refs/ggt_6yqQ_corridor_t12.jpg",
+      "caption": "QA/refs/ggt_6yqQ_corridor_t5.jpg"
     },
     "basemap_ref": "QA/harvest_proof/network_ours_t4.0.jpg"
   },
@@ -597,8 +599,8 @@
       "caption": "Still this sea",
       "focus": {
         "lon": 40.0,
-        "lat": 16.0,
-        "hd": 235.0
+        "lat": 20.0,
+        "hd": 55.0
       },
       "techniques": [
         "J",

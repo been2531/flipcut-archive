@@ -210,9 +210,9 @@
     "role": "build",
     "shot_type": "corridor",
     "focus": {
-      "lon": 48.0,
-      "lat": 14.0,
-      "hd": 52.0
+      "lon": 47.539269769971156,
+      "lat": 15.93115305469318,
+      "hd": 45.71136063474818
     },
     "caption": "Along Yemen’s\ncoast",
     "narration": "They hug the coast of Yemen.",
@@ -239,7 +239,7 @@
     "focus": {
       "lon": 32.5,
       "lat": 28.5,
-      "hd": 32.0
+      "hd": 40.536642604403724
     },
     "caption": "Across Egypt",
     "narration": "Then they cross Egypt to the Mediterranean.",
@@ -496,8 +496,8 @@
     "shot_type": "close",
     "focus": {
       "lon": 40.0,
-      "lat": 16.0,
-      "hd": 235.0
+      "lat": 20.0,
+      "hd": 58.66316834705555
     },
     "caption": "Still this sea",
     "narration": "Still this sea.",

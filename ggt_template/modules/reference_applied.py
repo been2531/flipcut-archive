@@ -189,8 +189,10 @@ def check_row(rid, ctx):
         for k in keys:
             if not geos or abs(k[3] - geos[-1]) > 1.0:
                 geos.append(float(k[3]))
-        pull = (geos[-1] / geos[-2]) if len(geos) >= 2 else 0.0
-        # close glide duration
+        # First close may pull out ≥ 1.8×; a later loop-payoff may zoom back
+        # to the hook. Score the largest zoom-out, not the last hop.
+        pulls = [(geos[i + 1] / geos[i]) for i in range(len(geos) - 1) if geos[i] > 1]
+        pull = max(pulls) if pulls else 0.0
         last = keys[-1][0] if keys else 0
         prev = keys[-2][0] if len(keys) >= 2 else 0
         dur = last - prev
@@ -830,6 +832,44 @@ def check_loop_payoff(plan, story):
     }
 
 
+
+def check_loop_rhyme(plan, story):
+    """Last close beat returns near the hook camera (hd and lon/lat)."""
+    beats = list(story.get('beats') or plan.get('beats') or [])
+    if not beats:
+        return {'ok': True, 'note': 'no beats', 'findings': []}
+    hook = next((b for b in beats
+                 if b.get('role') == 'hook' or b.get('shot_type') == 'hook'), beats[0])
+    closes = [b for b in beats
+              if b.get('role') == 'close' or b.get('shot_type') == 'close']
+    if not closes:
+        return {'ok': True, 'note': 'no close beat', 'findings': []}
+    last = closes[-1]
+    if last is closes[0]:
+        mods = last.get('modules') or []
+        has_cu = any((m.get('engine') == 'countup' or m.get('action') == 'countup')
+                     for m in mods)
+        if not has_cu:
+            return {'ok': True, 'note': 'single close without payoff slam', 'findings': []}
+    hf, lf = hook.get('focus') or {}, last.get('focus') or {}
+    try:
+        dhd = abs(float(lf['hd']) - float(hf['hd'])) / max(float(hf['hd']), 1.0)
+        dist = ((float(lf['lon']) - float(hf['lon'])) ** 2
+                + (float(lf['lat']) - float(hf['lat'])) ** 2) ** 0.5
+    except (KeyError, TypeError, ValueError):
+        return {'ok': False, 'findings': ['LOOP_RHYME hook/close focus missing'], 'note': 'missing focus'}
+    ok = dhd <= 0.25 and dist <= 8.0
+    return {
+        'ok': ok,
+        'findings': [] if ok else [
+            f"LOOP_RHYME last close hd={lf.get('hd')} @ "
+            f"({lf.get('lon')},{lf.get('lat')}) vs hook hd={hf.get('hd')} @ "
+            f"({hf.get('lon')},{hf.get('lat')}) (need hd within 25% and ≤8°)"
+        ],
+        'note': 'ok' if ok else f'dhd={dhd:.2f} dist={dist:.1f}°',
+    }
+
+
 def check_first_word(timings):
     """First spoken word by 0.20 s (playbook R1)."""
     timings = timings or {}
@@ -963,6 +1003,9 @@ def evaluate(plan, story, timings=None, stills=None, cam=None):
     loop = check_loop_payoff(plan, story)
     if not loop.get('ok'):
         findings.extend(loop.get('findings') or [loop.get('note') or 'loop payoff missing'])
+    rhyme = check_loop_rhyme(plan, story)
+    if not rhyme.get('ok'):
+        findings.extend(rhyme.get('findings') or [rhyme.get('note') or 'loop rhyme missing'])
     fw = check_first_word(timings)
     if not fw.get('ok'):
         findings.extend(fw.get('findings') or [fw.get('note')])
@@ -995,6 +1038,7 @@ def evaluate(plan, story, timings=None, stills=None, cam=None):
         'named_country_pack': report_pack,
         'toponyms': topo,
         'loop_payoff': loop,
+        'loop_rhyme': rhyme,
         'first_word': fw,
         'title_keywords': tk,
     }

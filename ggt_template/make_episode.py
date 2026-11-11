@@ -598,7 +598,8 @@ def run(ep: Path, review: bool = False, notify: bool = True) -> int:
     _qc_size = int(plan.get('basemap_merc_size') or MERC_W)
     _qc_tok = MERC_SIZE.set(_qc_size)
     qc = check_clip(doc.get('id') or ep.name, plan['cam_keys'], plan['holds'],
-                    plan['elements'], plan['total'])
+                    plan['elements'], plan['total'], beats=plan.get('beats'),
+                    plan=plan)
     steps.append({'step': 'QC', 'module': 'modules.qc', 'ok': qc['n_block'] == 0,
                   'note': f"n_block={qc['n_block']}"})
     if qc['n_block']:

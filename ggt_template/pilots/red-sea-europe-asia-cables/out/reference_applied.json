@@ -142,10 +142,10 @@
       "title": "CLOSE_PULLOUT — last beat hd ≥ 1.8× previous, glide ≥ 0.75 s",
       "status": "applied",
       "ok": true,
-      "note": "close hd ratio 1.81 (need ≥ 1.8), last hop 2.78s",
+      "note": "close hd ratio 2.71 (need ≥ 1.8), last hop 6.51s",
       "measured": {
-        "pull_ratio": 1.8076923076923077,
-        "last_hop_s": 2.7752393610402066
+        "pull_ratio": 2.7083333333333335,
+        "last_hop_s": 6.505187999999997
       }
     },
     {
@@ -167,7 +167,7 @@
       "title": "Orthogonal network layers — E–W colour 1, then N–S colour 2 delayed 0.80 s",
       "status": "applied",
       "ok": true,
-      "note": "orthogonal=True; orange_frac=0.0183 teal_frac=0.3705",
+      "note": "orthogonal=True; orange_frac=0.0183 teal_frac=0.3627",
       "measured": {}
     },
     {
@@ -745,32 +745,32 @@
         "ok": true,
         "ours": {
           "ocean": {
-            "n": 428325,
-            "L": 28.17,
-            "a": -3.71,
-            "b": -22.4,
-            "sat": 0.76,
+            "n": 429106,
+            "L": 28.19,
+            "a": -3.72,
+            "b": -22.37,
+            "sat": 0.7594,
             "contrast": 18.26,
             "rgb": [
-              25.3,
+              25.4,
               70.4,
-              100.9
+              100.8
             ]
           },
           "land": {
-            "n": 1033401,
-            "L": 62.32,
-            "a": -3.88,
-            "b": 26.11,
-            "sat": 0.4466,
-            "contrast": 70.62,
+            "n": 1036087,
+            "L": 62.04,
+            "a": -3.77,
+            "b": 25.98,
+            "sat": 0.4465,
+            "contrast": 70.02,
             "rgb": [
-              162.9,
-              154.0,
-              106.9
+              162.2,
+              153.1,
+              106.4
             ]
           },
-          "contrast": 74.53
+          "contrast": 74.01
         },
         "ocean_note": "within tolerance",
         "land_note": "within tolerance"
@@ -781,12 +781,12 @@
         "ok": true,
         "ours": {
           "ocean": {
-            "n": 442215,
+            "n": 441922,
             "L": 28.57,
             "a": -3.83,
-            "b": -22.29,
-            "sat": 0.7536,
-            "contrast": 18.81,
+            "b": -22.28,
+            "sat": 0.7534,
+            "contrast": 18.83,
             "rgb": [
               26.3,
               71.3,
@@ -794,12 +794,12 @@
             ]
           },
           "land": {
-            "n": 1045118,
+            "n": 1045490,
             "L": 62.95,
-            "a": -3.79,
+            "a": -3.8,
             "b": 26.27,
             "sat": 0.4449,
-            "contrast": 70.43,
+            "contrast": 70.45,
             "rgb": [
               164.8,
               155.6,
@@ -817,32 +817,32 @@
         "ok": true,
         "ours": {
           "ocean": {
-            "n": 338555,
-            "L": 27.94,
-            "a": -3.59,
-            "b": -22.15,
-            "sat": 0.755,
-            "contrast": 18.43,
+            "n": 326787,
+            "L": 27.58,
+            "a": -3.49,
+            "b": -22.38,
+            "sat": 0.7647,
+            "contrast": 18.12,
             "rgb": [
-              25.6,
-              69.8,
-              99.9
+              24.4,
+              68.9,
+              99.4
             ]
           },
           "land": {
-            "n": 1119897,
-            "L": 61.04,
-            "a": -2.5,
-            "b": 25.37,
-            "sat": 0.4318,
-            "contrast": 70.17,
+            "n": 1123206,
+            "L": 60.98,
+            "a": -2.39,
+            "b": 25.45,
+            "sat": 0.4336,
+            "contrast": 70.15,
             "rgb": [
               161.0,
-              150.0,
-              105.0
+              149.7,
+              104.7
             ]
           },
-          "contrast": 72.89
+          "contrast": 72.58
         },
         "ocean_note": "within tolerance",
         "land_note": "within tolerance"
@@ -853,32 +853,32 @@
         "ok": true,
         "ours": {
           "ocean": {
-            "n": 679698,
-            "L": 22.78,
+            "n": 681656,
+            "L": 22.77,
             "a": -0.45,
             "b": -23.74,
             "sat": 0.8108,
-            "contrast": 14.54,
+            "contrast": 14.51,
             "rgb": [
               17.7,
-              56.8,
+              56.7,
               89.7
             ]
           },
           "land": {
-            "n": 847588,
-            "L": 52.32,
-            "a": -8.3,
-            "b": 26.99,
-            "sat": 0.5289,
-            "contrast": 67.24,
+            "n": 843739,
+            "L": 52.62,
+            "a": -8.2,
+            "b": 27.01,
+            "sat": 0.5266,
+            "contrast": 67.01,
             "rgb": [
-              128.8,
-              130.1,
-              80.2
+              129.7,
+              130.8,
+              80.9
             ]
           },
-          "contrast": 67.77
+          "contrast": 67.85
         },
         "ocean_note": "within tolerance",
         "land_note": "within tolerance"
@@ -889,32 +889,32 @@
         "ok": true,
         "ours": {
           "ocean": {
-            "n": 881366,
-            "L": 25.97,
-            "a": -2.25,
-            "b": -23.18,
-            "sat": 0.7842,
-            "contrast": 18.24,
+            "n": 579438,
+            "L": 23.8,
+            "a": -1.01,
+            "b": -23.6,
+            "sat": 0.8028,
+            "contrast": 16.09,
             "rgb": [
-              22.0,
-              64.8,
-              96.7
+              19.0,
+              59.3,
+              92.0
             ]
           },
           "land": {
-            "n": 546870,
-            "L": 40.81,
-            "a": -7.62,
-            "b": 20.64,
-            "sat": 0.4996,
-            "contrast": 52.95,
+            "n": 839905,
+            "L": 41.46,
+            "a": -9.25,
+            "b": 23.32,
+            "sat": 0.5625,
+            "contrast": 59.97,
             "rgb": [
-              96.7,
-              100.8,
-              63.0
+              97.7,
+              103.4,
+              60.3
             ]
           },
-          "contrast": 53.24
+          "contrast": 59.43
         },
         "ocean_note": "within tolerance",
         "land_note": "within tolerance"
@@ -927,7 +927,7 @@
         24000,
         12000
       ],
-      "merc_size": 22016,
+      "merc_size": 19200,
       "shots": [
         {
           "hd": 55.0,
@@ -945,8 +945,8 @@
             "h": 1.91,
             "min": 1.91
           },
-          "merc_sample_per_output_h": 1.864,
-          "limiting": 1.864,
+          "merc_sample_per_output_h": 1.626,
+          "limiting": 1.626,
           "id": "hook_number",
           "shot_type": "hook"
         },
@@ -966,8 +966,8 @@
             "h": 1.91,
             "min": 1.91
           },
-          "merc_sample_per_output_h": 1.864,
-          "limiting": 1.864,
+          "merc_sample_per_output_h": 1.626,
+          "limiting": 1.626,
           "id": "crossroads",
           "shot_type": "corridor"
         },
@@ -987,8 +987,8 @@
             "h": 1.91,
             "min": 1.91
           },
-          "merc_sample_per_output_h": 1.864,
-          "limiting": 1.864,
+          "merc_sample_per_output_h": 1.626,
+          "limiting": 1.626,
           "id": "not_backup",
           "shot_type": "corridor"
         },
@@ -1008,8 +1008,8 @@
             "h": 1.91,
             "min": 1.91
           },
-          "merc_sample_per_output_h": 1.864,
-          "limiting": 1.864,
+          "merc_sample_per_output_h": 1.626,
+          "limiting": 1.626,
           "id": "highway",
           "shot_type": "corridor"
         },
@@ -1029,50 +1029,50 @@
             "h": 1.806,
             "min": 1.806
           },
-          "merc_sample_per_output_h": 1.707,
-          "limiting": 1.707,
+          "merc_sample_per_output_h": 1.489,
+          "limiting": 1.489,
           "id": "indian_ocean",
           "shot_type": "corridor"
         },
         {
-          "hd": 52.0,
-          "lat": 14.0,
+          "hd": 45.71136063474818,
+          "lat": 15.93115305469318,
           "source_px": [
-            2009.7,
-            3466.7
+            1782.6,
+            3047.4
           ],
           "output_px": [
             1080,
             1920
           ],
           "source_per_output": {
-            "w": 1.861,
-            "h": 1.806,
-            "min": 1.806
+            "w": 1.651,
+            "h": 1.587,
+            "min": 1.587
           },
-          "merc_sample_per_output_h": 1.707,
-          "limiting": 1.707,
+          "merc_sample_per_output_h": 1.32,
+          "limiting": 1.32,
           "id": "yemen",
           "shot_type": "corridor"
         },
         {
-          "hd": 32.0,
+          "hd": 40.536642604403724,
           "lat": 28.5,
           "source_px": [
-            1365.5,
-            2133.3
+            1729.7,
+            2702.4
           ],
           "output_px": [
             1080,
             1920
           ],
           "source_per_output": {
-            "w": 1.264,
-            "h": 1.111,
-            "min": 1.111
+            "w": 1.602,
+            "h": 1.408,
+            "min": 1.408
           },
-          "merc_sample_per_output_h": 1.16,
-          "limiting": 1.111,
+          "merc_sample_per_output_h": 1.281,
+          "limiting": 1.281,
           "id": "egypt",
           "shot_type": "corridor"
         },
@@ -1092,8 +1092,8 @@
             "h": 1.667,
             "min": 1.667
           },
-          "merc_sample_per_output_h": 1.608,
-          "limiting": 1.608,
+          "merc_sample_per_output_h": 1.402,
+          "limiting": 1.402,
           "id": "cut",
           "shot_type": "cut"
         },
@@ -1113,8 +1113,8 @@
             "h": 1.667,
             "min": 1.667
           },
-          "merc_sample_per_output_h": 1.608,
-          "limiting": 1.608,
+          "merc_sample_per_output_h": 1.402,
+          "limiting": 1.402,
           "id": "three_systems",
           "shot_type": "cut"
         },
@@ -1134,8 +1134,8 @@
             "h": 1.667,
             "min": 1.667
           },
-          "merc_sample_per_output_h": 1.608,
-          "limiting": 1.608,
+          "merc_sample_per_output_h": 1.402,
+          "limiting": 1.402,
           "id": "traffic_hit",
           "shot_type": "cut"
         },
@@ -1155,8 +1155,8 @@
             "h": 4.514,
             "min": 4.514
           },
-          "merc_sample_per_output_h": 4.146,
-          "limiting": 4.146,
+          "merc_sample_per_output_h": 3.616,
+          "limiting": 3.616,
           "id": "detour",
           "shot_type": "detour"
         },
@@ -1176,8 +1176,8 @@
             "h": 4.514,
             "min": 4.514
           },
-          "merc_sample_per_output_h": 4.146,
-          "limiting": 4.146,
+          "merc_sample_per_output_h": 3.616,
+          "limiting": 3.616,
           "id": "cannot_reroute",
           "shot_type": "detour"
         },
@@ -1197,8 +1197,8 @@
             "h": 4.514,
             "min": 4.514
           },
-          "merc_sample_per_output_h": 4.146,
-          "limiting": 4.146,
+          "merc_sample_per_output_h": 3.616,
+          "limiting": 3.616,
           "id": "satellites",
           "shot_type": "detour"
         },
@@ -1218,54 +1218,54 @@
             "h": 8.16,
             "min": 8.16
           },
-          "merc_sample_per_output_h": 7.787,
-          "limiting": 7.787,
+          "merc_sample_per_output_h": 6.791,
+          "limiting": 6.791,
           "id": "narrow_sea",
           "shot_type": "close"
         },
         {
-          "hd": 235.0,
-          "lat": 16.0,
+          "hd": 58.66316834705555,
+          "lat": 20.0,
           "source_px": [
-            9167.6,
-            15666.7
+            2341.1,
+            3910.9
           ],
           "output_px": [
             1080,
             1920
           ],
           "source_per_output": {
-            "w": 8.489,
-            "h": 8.16,
-            "min": 8.16
+            "w": 2.168,
+            "h": 2.037,
+            "min": 2.037
           },
-          "merc_sample_per_output_h": 7.787,
-          "limiting": 7.787,
+          "merc_sample_per_output_h": 1.734,
+          "limiting": 1.734,
           "id": "loop",
           "shot_type": "close"
         }
       ],
       "frame_min": {
-        "t": 12.967,
-        "hd": 32.00920158786284,
-        "lat": 28.491413381999124,
+        "t": 13.5,
+        "hd": 40.78472852776228,
+        "lat": 27.861685604413008,
         "source_px": [
-          1365.8,
-          2133.9
+          1730.0,
+          2719.0
         ],
         "output_px": [
           1080,
           1920
         ],
         "source_per_output": {
-          "w": 1.265,
-          "h": 1.111,
-          "min": 1.111
+          "w": 1.602,
+          "h": 1.416,
+          "min": 1.416
         },
-        "merc_sample_per_output_h": 1.16,
-        "limiting": 1.111
+        "merc_sample_per_output_h": 1.281,
+        "limiting": 1.281
       },
-      "frame_min_limiting": 1.111,
+      "frame_min_limiting": 1.281,
       "ok": true,
       "sampled_hz": 30
     }
@@ -1306,6 +1306,11 @@
     "note": "ok"
   },
   "loop_payoff": {
+    "ok": true,
+    "findings": [],
+    "note": "ok"
+  },
+  "loop_rhyme": {
     "ok": true,
     "findings": [],
     "note": "ok"

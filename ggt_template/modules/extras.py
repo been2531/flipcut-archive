@@ -2927,7 +2927,7 @@ def country_centroid(rings):
     return best
 
 
-def FlagFill(country, a, b, mode='flag', alpha=0.48, outline=5, host=None, txt=None):
+def FlagFill(country, a, b, mode='flag', alpha=0.78, outline=5, host=None, txt=None):
     """Flag texture (or sea tint) clipped to NE admin-0 rings, plus a thin outline."""
     from .boundary import country_rings
     name = str(country or '').strip()
@@ -3077,11 +3077,18 @@ LABEL_PILL = {
 def draw_maplabel(fr, view, e, t):
     if t < e['a'] or t > e['b']:
         return
+    from .layout import layout_at, PILL_X0, PILL_X1, PILL_Y0, PILL_Y1
+    win = layout_at(e, t)
+    if win and win.get('hide'):
+        return
     al, sc = env(t, e['a'], e['b'], 0.18, 0.16)
     if al <= 0:
         return
     x, y = view(e['lon'], e['lat'])
-    dx, dy = e.get('dxy') or (0, -42)
+    if win and win.get('dxy') is not None:
+        dx, dy = win['dxy']
+    else:
+        dx, dy = e.get('dxy') or (0, -42)
     text = str(e.get('text') or '')
     spr = text_sprite(text, size=int(e.get('fs') or 44),
                       col=tuple(e.get('col') or WHITE), stroke=int(e.get('stroke') or 0),
@@ -3090,12 +3097,16 @@ def draw_maplabel(fr, view, e, t):
     pill_col = e.get('pill') or LABEL_PILL.get(text.lower()) or (48, 72, 96)
     pad_x, pad_y = 22, 12
     pw, ph = spr.width + pad_x * 2, spr.height + pad_y * 2
+    cx, cy = x + dx, y + dy
+    hw, hh = pw / 2.0, ph / 2.0
+    cx = min(max(cx, PILL_X0 + hw), PILL_X1 - hw)
+    cy = min(max(cy, PILL_Y0 + hh), PILL_Y1 - hh)
     card = Image.new('RGBA', (pw, ph), (0, 0, 0, 0))
     d = ImageDraw.Draw(card)
     d.rounded_rectangle([0, 0, pw - 1, ph - 1], radius=18,
                         fill=tuple(pill_col) + (int(220 * al),))
     card.alpha_composite(spr, (pad_x, pad_y))
-    paste(fr, card, x + dx, y + dy, 1.0, sc)
+    paste(fr, card, cx, cy, 1.0, sc)
 
 
 
@@ -3140,10 +3151,12 @@ def draw_countup(fr, view, e, t):
         slam = 0.55 + 0.63 * ease(age / 0.22)
     else:
         slam = 1.18 - 0.18 * ease(min(1.0, (age - 0.22) / 0.20))
-    if e.get('lon') is not None and e.get('lat') is not None:
+    if e.get('xy'):
+        x, y = e.get('xy')
+    elif e.get('lon') is not None and e.get('lat') is not None:
         x, y = view(e['lon'], e['lat'])
     else:
-        x, y = e.get('xy') or (W / 2, 520)
+        x, y = (W / 2, 520)
     spr = text_sprite(text, size=int(e.get('fs') or 160),
                       col=tuple(e.get('col') or HOOK_RED), stroke=0,
                       font_path=MONTSERRAT_BOLD, weight=900,

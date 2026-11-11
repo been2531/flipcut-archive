@@ -770,6 +770,15 @@ def draw(fr, view, e, t):
         # After the cut callout fades, do not fall back to the bare city name
         # (that leftover "Jeddah" was still colliding with nodes when zoomed out).
         want_label = bool(cut_label) or (nid in label_set and t >= label_at)
+        hide_spec = e.get('hide_labels') or []
+        if want_label and hide_spec:
+            nl = (name or nid).lower().replace('_', ' ')
+            for h in hide_spec:
+                key = str(h.get('name') or h.get('id') or '').lower().replace('_', ' ')
+                if key and (key == nl or key == str(nid).lower() or key in nl or nl in key):
+                    if float(h.get('a') or 0) - 1e-6 <= t <= float(h.get('b') or 0) + 1e-6:
+                        want_label = False
+                        break
         if want_label:
             lab = cut_label if cut_label else name
             pri = 500 if cut_label else int(400 - abs(x - W / 2) / 8 - abs(y - H / 2) / 8)
