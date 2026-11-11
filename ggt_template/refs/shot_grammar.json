@@ -1,0 +1,1044 @@
+{
+ "version": 1,
+ "updated": "2026-11-11",
+ "sources": {
+  "ref4": "Coggnize OwwIxhPXheI",
+  "cog": "Coggnize shorts (@Coggnize)",
+  "ggt": "GeoGlobeTales shorts (@GeoGlobeTales)"
+ },
+ "note": "Visual grammar only; never reuse footage or watermarks. style numbers are on 1080x1920; 'measured' where noted, else read off 2 fps frames.",
+ "shots": [
+  {
+   "id": "country_lightup_greyout",
+   "name": "Country light-up + greyed surroundings",
+   "new": false,
+   "dur": [
+    1.5,
+    3.5
+   ],
+   "examples": [
+    [
+     "ref4",
+     "OwwIxhPXheI",
+     3.5,
+     "grey map, white glow outline, subject lit"
+    ],
+    [
+     "cog",
+     "dVH_1ke1D1g",
+     0,
+     "neon-lime Taiwan on dark sat"
+    ],
+    [
+     "cog",
+     "mzgh3y1UpKE",
+     29,
+     "cyan glowing coastline only"
+    ]
+   ],
+   "style": {
+    "outline_px": "4-6 (white) + 10-16 px soft glow",
+    "fill": "opaque neon/crimson, alpha>=0.9, textured",
+    "sat_contrast": "subject S / outside S >= 3 (grey-out S<=0.1)",
+    "text_px": "label 52-64"
+   },
+   "camera": "slow push or dive in; settle 0.5 s",
+   "entrance": "pre-lit at t=0 or flash-on <=4 frames",
+   "module": "boundary.CountryPack + MUTE_OUTSIDE",
+   "status": "upgrade",
+   "why": "ours is 40-60% alpha flat fill, outline 2-3 px, no glow, outside not muted",
+   "measured": {
+    "frame_mean_S": [
+     0.01,
+     0.67,
+     0.64
+    ],
+    "sat_p90_over_p50": [
+     0.0,
+     1.2,
+     1.4
+    ]
+   },
+   "sheet": "/workspace/review/shot_grammar/01_country_lightup_greyout.jpg"
+  },
+  {
+   "id": "front_advance",
+   "name": "Front advance / steamroll / seesaw",
+   "new": false,
+   "dur": [
+    2.0,
+    5.0
+   ],
+   "examples": [
+    [
+     "ref4",
+     "OwwIxhPXheI",
+     36.0,
+     "olive wash eats red, follow pan"
+    ],
+    [
+     "ggt",
+     "b-2lOYwi9q8",
+     61,
+     "NK red pours south over peninsula"
+    ],
+    [
+     "ggt",
+     "b-2lOYwi9q8",
+     72,
+     "China red floods back south (seesaw)"
+    ]
+   ],
+   "style": {
+    "edge": "glow edge 8-14 px, or emblem discs 45-55 px riding the edge",
+    "fill": "opaque faction colour",
+    "sat_contrast": ">=3",
+    "text_px": "date 64-80"
+   },
+   "camera": "follow pan tracking the leading edge, roll 2-4 deg/s",
+   "entrance": "wash grows 1.5-3 s ease-in-out; discs pop with ticks",
+   "module": "FrontSteamroll (new) + FrontLine (template-only)",
+   "status": "build",
+   "why": "factory has no animated territory wash; template FrontLine is 20 px dots",
+   "measured": {
+    "frame_mean_S": [
+     0.72,
+     0.78,
+     0.81
+    ],
+    "sat_p90_over_p50": [
+     1.3,
+     1.2,
+     1.1
+    ]
+   },
+   "sheet": "/workspace/review/shot_grammar/02_front_advance.jpg"
+  },
+  {
+   "id": "invasion_arrows",
+   "name": "Invasion / pincer arrows",
+   "new": false,
+   "dur": [
+    1.5,
+    4.0
+   ],
+   "examples": [
+    [
+     "ref4",
+     "OwwIxhPXheI",
+     42.5,
+     "yellow pincer 26-30 px measured"
+    ],
+    [
+     "cog",
+     "zWrGloNe7LI",
+     45,
+     "red thick sea arc to Malaya/Indies"
+    ],
+    [
+     "cog",
+     "mzgh3y1UpKE",
+     15,
+     "dark-red historical invasion lines across plain"
+    ]
+   ],
+   "style": {
+    "stroke_px": "26-30 hero (measured ref4); 12-16 secondary",
+    "glow": "dark drop shadow 4-6 px, no thin neon",
+    "color": "saturated yellow (251,215,2) or red",
+    "head": "2-2.5x stroke"
+   },
+   "camera": "hold or slow pull-out while arrows draw",
+   "entrance": "draw-on 0.6-1.0 s, ease-out, staggered 0.3 s",
+   "module": "extras.CurvedArrow -> PincerArrow",
+   "status": "upgrade",
+   "why": "ours 10-14 px, 1/6 the area",
+   "measured": {
+    "frame_mean_S": [
+     0.73,
+     0.61,
+     0.61
+    ],
+    "sat_p90_over_p50": [
+     1.1,
+     1.5,
+     1.6
+    ]
+   },
+   "sheet": "/workspace/review/shot_grammar/03_invasion_arrows.jpg"
+  },
+  {
+   "id": "unit_prop_moves",
+   "name": "Unit / fleet / prop moves",
+   "new": false,
+   "dur": [
+    2.0,
+    5.0
+   ],
+   "examples": [
+    [
+     "ref4",
+     "OwwIxhPXheI",
+     16.0,
+     "3D carrier 18-22% W"
+    ],
+    [
+     "cog",
+     "WrGEtN6Szm0",
+     22,
+     "white warship flotilla (~15 silhouettes) in a strait"
+    ],
+    [
+     "ggt",
+     "RFJhzBwVFSs",
+     27,
+     "ships + blasts diorama (Midway)"
+    ]
+   ],
+   "style": {
+    "prop_scale": "hero 18-22% W; swarm icons 4-6% W each",
+    "shadow": "soft cast shadow",
+    "motion": "slide 1-2 s along path, slight bob"
+   },
+   "camera": "pan with the prop",
+   "entrance": "slide-in or pop+settle",
+   "module": "LibraryProp (models3d pp_warship/pp_battleship/pp_jet/pp_tank, staging woe_carrier)",
+   "status": "upgrade",
+   "why": "props exist on disk, never wired into factory renders",
+   "measured": {
+    "frame_mean_S": [
+     0.72,
+     0.67,
+     0.22
+    ],
+    "sat_p90_over_p50": [
+     1.2,
+     1.4,
+     1.3
+    ]
+   },
+   "sheet": "/workspace/review/shot_grammar/04_unit_prop_moves.jpg"
+  },
+  {
+   "id": "army_count_grid",
+   "name": "Army / resource count grid",
+   "new": false,
+   "dur": [
+    2.0,
+    4.0
+   ],
+   "examples": [
+    [
+     "ref4",
+     "OwwIxhPXheI",
+     17.5,
+     "~40 yellow soldiers 40-56 px"
+    ],
+    [
+     "cog",
+     "wKEVolwFSI0",
+     13,
+     "row of oil barrels"
+    ],
+    [
+     "cog",
+     "WrGEtN6Szm0",
+     23,
+     "warship grid as fleet size"
+    ]
+   ],
+   "style": {
+    "icon_px": "40-56",
+    "color": "single saturated colour",
+    "layout": "rows, pop row by row 0.08 s/icon"
+   },
+   "camera": "hold with 1.8 deg/s drift",
+   "entrance": "row-by-row pop",
+   "module": "extras.CountGrid",
+   "status": "upgrade",
+   "why": "ours ~18 px, faint",
+   "measured": {
+    "frame_mean_S": [
+     0.76,
+     0.47,
+     0.67
+    ],
+    "sat_p90_over_p50": [
+     1.2,
+     1.6,
+     1.4
+    ]
+   },
+   "sheet": "/workspace/review/shot_grammar/05_army_count_grid.jpg"
+  },
+  {
+   "id": "leader_medallion",
+   "name": "Leader medallion / faction badge",
+   "new": false,
+   "dur": [
+    2.0,
+    4.0
+   ],
+   "examples": [
+    [
+     "ref4",
+     "OwwIxhPXheI",
+     17.5,
+     "octagon greyscale bust + red disc + name pill"
+    ],
+    [
+     "cog",
+     "dVH_1ke1D1g",
+     1,
+     "flag disc with gold ring 'CHINA'"
+    ],
+    [
+     "ggt",
+     "-VWk5IDn3CA",
+     11,
+     "3D figurine leader on map"
+    ]
+   ],
+   "style": {
+    "size_px": "220-300 hero, 70-90 pins",
+    "ring": "3-6 px coloured ring",
+    "pill": "yellow name pill 32-40 px text"
+   },
+   "camera": "react-dive on reveal",
+   "entrance": "pop with overshoot spring",
+   "module": "FactionMedallion (template-only) + flag disc",
+   "status": "upgrade",
+   "why": "not ported to factory call_module",
+   "measured": {
+    "frame_mean_S": [
+     0.76,
+     0.66,
+     0.69
+    ],
+    "sat_p90_over_p50": [
+     1.2,
+     1.3,
+     1.6
+    ]
+   },
+   "sheet": "/workspace/review/shot_grammar/06_leader_medallion.jpg"
+  },
+  {
+   "id": "date_banner_flip",
+   "name": "Date banner / year flip / year counter",
+   "new": false,
+   "dur": [
+    1.0,
+    2.5
+   ],
+   "examples": [
+    [
+     "ref4",
+     "OwwIxhPXheI",
+     28.5,
+     "'August 9, 1945' 80 px top"
+    ],
+    [
+     "cog",
+     "zWrGloNe7LI",
+     11,
+     "giant '1931' fill-in"
+    ],
+    [
+     "ggt",
+     "RFJhzBwVFSs",
+     58,
+     "serif 'September 2, 1945'"
+    ]
+   ],
+   "style": {
+    "text_px": "64-80 banner; 140-200 giant year",
+    "font": "heavy sans white + shadow (cog) / serif (ggt WWII)",
+    "motion": "flip or count 0.4-0.8 s"
+   },
+   "camera": "hold",
+   "entrance": "pop / fill-in / digit flip",
+   "module": "DateBanner + YearTicker (template-only)",
+   "status": "build",
+   "why": "factory has only a year badge",
+   "measured": {
+    "frame_mean_S": [
+     0.7,
+     0.53,
+     0.27
+    ],
+    "sat_p90_over_p50": [
+     1.2,
+     1.9,
+     2.3
+    ]
+   },
+   "sheet": "/workspace/review/shot_grammar/07_date_banner_flip.jpg"
+  },
+  {
+   "id": "satellite_dive_hardcut",
+   "name": "Satellite dive + hard cut",
+   "new": false,
+   "dur": [
+    1.5,
+    3.0
+   ],
+   "examples": [
+    [
+     "ref4",
+     "OwwIxhPXheI",
+     9.0,
+     "street satellite, yellow rings, date grows"
+    ],
+    [
+     "cog",
+     "WrGEtN6Szm0",
+     6,
+     "dive to strait satellite, green glow line"
+    ],
+    [
+     "cog",
+     "8fhTMC5ORcI",
+     43,
+     "cut to close satellite of the rock"
+    ]
+   ],
+   "style": {
+    "rings": "2-3 rings 4-6 px yellow",
+    "text_px": "date 64-80"
+   },
+   "camera": "dive-through then 1 hard cut, slow push after",
+   "entrance": "rings expand 0.5 s",
+   "module": "SatDive (new) + heatmap TARGET_RINGS",
+   "status": "build",
+   "why": "rings exist; street-sat hard cut missing",
+   "measured": {
+    "frame_mean_S": [
+     0.15,
+     0.6,
+     0.19
+    ],
+    "sat_p90_over_p50": [
+     3.8,
+     1.5,
+     1.2
+    ]
+   },
+   "sheet": "/workspace/review/shot_grammar/08_satellite_dive_hardcut.jpg"
+  },
+  {
+   "id": "terrain_reveal",
+   "name": "Terrain reveal (plain / mountains / strait slab)",
+   "new": false,
+   "dur": [
+    2.0,
+    5.0
+   ],
+   "examples": [
+    [
+     "cog",
+     "mzgh3y1UpKE",
+     7,
+     "North European Plain as neon-green flat fill"
+    ],
+    [
+     "ggt",
+     "xTbZNJCLHQw",
+     17,
+     "illustrated 3D Alps relief"
+    ],
+    [
+     "cog",
+     "wKEVolwFSI0",
+     5,
+     "strait lifted as cyan 3D slab"
+    ]
+   ],
+   "style": {
+    "fill": "flat neon landform fill (not hillshade) alpha 0.85-1.0",
+    "relief": "illustrated relief card or tilted slab",
+    "sat_contrast": ">=3"
+   },
+   "camera": "tilt or pull-out to show the whole landform",
+   "entrance": "fill sweeps 1 s",
+   "module": "Terrain (new): landform polygon fill + relief card + slab lift",
+   "status": "build",
+   "why": "no terrain module; key for this playlist",
+   "measured": {
+    "frame_mean_S": [
+     0.59,
+     0.1,
+     0.47
+    ],
+    "sat_p90_over_p50": [
+     1.6,
+     4.4,
+     2.2
+    ]
+   },
+   "sheet": "/workspace/review/shot_grammar/09_terrain_reveal.jpg"
+  },
+  {
+   "id": "chokepoint_hold",
+   "name": "Chokepoint hold",
+   "new": false,
+   "dur": [
+    3.0,
+    6.5
+   ],
+   "examples": [
+    [
+     "cog",
+     "wKEVolwFSI0",
+     25,
+     "cyan strait + neon country fills + drone/missile props"
+    ],
+    [
+     "cog",
+     "mzgh3y1UpKE",
+     43,
+     "glowing cyan path through Bosporus + controller flag"
+    ],
+    [
+     "cog",
+     "WrGEtN6Szm0",
+     17,
+     "glowing island chain = gate"
+    ]
+   ],
+   "style": {
+    "path_px": "14-20 cyan/lime with 10 px glow",
+    "fill": "neon flat country fills",
+    "props": "1-3 props 8-15% W"
+   },
+   "camera": "near-static hold, slight roll, graphics staged every 0.5-1.2 s",
+   "entrance": "sequential light-up",
+   "module": "flow.Chokepoint + CHOKE_CALIPER + LibraryProp",
+   "status": "upgrade",
+   "why": "ours: thin lines + pills on static map",
+   "measured": {
+    "frame_mean_S": [
+     0.62,
+     0.57,
+     0.64
+    ],
+    "sat_p90_over_p50": [
+     1.4,
+     1.3,
+     1.3
+    ]
+   },
+   "sheet": "/workspace/review/shot_grammar/10_chokepoint_hold.jpg"
+  },
+  {
+   "id": "closer_pullout",
+   "name": "Closer pull-out",
+   "new": false,
+   "dur": [
+    2.0,
+    3.5
+   ],
+   "examples": [
+    [
+     "ref4",
+     "OwwIxhPXheI",
+     72.0,
+     "pull-out to Asia + yellow kinetic line"
+    ],
+    [
+     "ggt",
+     "b-2lOYwi9q8",
+     86,
+     "peninsula split final"
+    ],
+    [
+     "ggt",
+     "-VWk5IDn3CA",
+     96,
+     "flag-pin summary + title"
+    ]
+   ],
+   "style": {
+    "text_px": "kinetic 64-80 yellow arc",
+    "tail_s": "0.6"
+   },
+   "camera": "big pull-out",
+   "entrance": "kinetic draw-on",
+   "module": "camera pull-out + KineticTrail (template-only)",
+   "status": "upgrade",
+   "why": "kinetic line not in factory",
+   "measured": {
+    "frame_mean_S": [
+     0.7,
+     0.78,
+     0.55
+    ],
+    "sat_p90_over_p50": [
+     1.2,
+     1.1,
+     1.4
+    ]
+   },
+   "sheet": "/workspace/review/shot_grammar/11_closer_pullout.jpg"
+  },
+  {
+   "id": "blockade_arc",
+   "name": "Blockade / defence-line arc",
+   "new": true,
+   "dur": [
+    2.0,
+    4.0
+   ],
+   "examples": [
+    [
+     "cog",
+     "dVH_1ke1D1g",
+     30,
+     "white glowing arc in front of island chain"
+    ],
+    [
+     "cog",
+     "WrGEtN6Szm0",
+     18,
+     "lime glowing island chain"
+    ],
+    [
+     "ggt",
+     "b-2lOYwi9q8",
+     35,
+     "38th parallel drawn as glowing line"
+    ]
+   ],
+   "style": {
+    "stroke_px": "10-16 white + 12 px glow",
+    "length": ">=40% frame H"
+   },
+   "camera": "hold / slow push",
+   "entrance": "draw-on 0.8 s",
+   "module": "Boundary line (new: DefenceLine)",
+   "status": "build",
+   "why": "lines exist only as routes/borders, no glow arc preset",
+   "measured": {
+    "frame_mean_S": [
+     0.73,
+     0.66,
+     0.79
+    ],
+    "sat_p90_over_p50": [
+     1.1,
+     1.3,
+     1.1
+    ]
+   },
+   "sheet": "/workspace/review/shot_grammar/12_blockade_arc.jpg"
+  },
+  {
+   "id": "influence_aura",
+   "name": "Sphere-of-influence aura discs",
+   "new": true,
+   "dur": [
+    2.0,
+    4.0
+   ],
+   "examples": [
+    [
+     "ggt",
+     "b-2lOYwi9q8",
+     43,
+     "red hammer-sickle aura vs blue US aura"
+    ],
+    [
+     "ggt",
+     "b-2lOYwi9q8",
+     48,
+     "pulsing aura over north"
+    ],
+    [
+     "cog",
+     "zWrGloNe7LI",
+     28,
+     "red rings strike/pulse on target"
+    ]
+   ],
+   "style": {
+    "size_px": "160-260 aura, emblem 60-80",
+    "glow": "radial 40-80 px",
+    "motion": "pulse 1 Hz"
+   },
+   "camera": "hold",
+   "entrance": "bloom 0.4 s",
+   "module": "AuraDisc (new)",
+   "status": "build",
+   "why": "missing",
+   "measured": {
+    "frame_mean_S": [
+     0.76,
+     0.76,
+     0.5
+    ],
+    "sat_p90_over_p50": [
+     1.2,
+     1.2,
+     1.7
+    ]
+   },
+   "sheet": "/workspace/review/shot_grammar/13_influence_aura.jpg"
+  },
+  {
+   "id": "flag_texture_fill",
+   "name": "Country filled with its flag",
+   "new": true,
+   "dur": [
+    1.0,
+    2.5
+   ],
+   "examples": [
+    [
+     "cog",
+     "zWrGloNe7LI",
+     30,
+     "US silhouette in flag texture"
+    ],
+    [
+     "cog",
+     "mzgh3y1UpKE",
+     44,
+     "Turkey filled with flag"
+    ],
+    [
+     "ggt",
+     "DOYcuJz1DJ4",
+     17,
+     "flag cards on map"
+    ]
+   ],
+   "style": {
+    "fill": "flag texture clipped, drop shadow, slight lift"
+   },
+   "camera": "react pop",
+   "entrance": "pop+lift",
+   "module": "extras.FlagPin -> FlagFill (upgrade)",
+   "status": "upgrade",
+   "why": "flag_fill gate exists; no lifted flag-texture shape",
+   "measured": {
+    "frame_mean_S": [
+     0.56,
+     0.6,
+     0.51
+    ],
+    "sat_p90_over_p50": [
+     1.5,
+     1.6,
+     1.1
+    ]
+   },
+   "sheet": "/workspace/review/shot_grammar/14_flag_texture_fill.jpg"
+  },
+  {
+   "id": "diorama_cutaway",
+   "name": "3D battle diorama / figurine cutaway",
+   "new": true,
+   "dur": [
+    2.0,
+    4.0
+   ],
+   "examples": [
+    [
+     "ggt",
+     "-VWk5IDn3CA",
+     25,
+     "3D soldiers charge on a field"
+    ],
+    [
+     "ggt",
+     "-VWk5IDn3CA",
+     51,
+     "figurine scene"
+    ],
+    [
+     "ggt",
+     "RFJhzBwVFSs",
+     26,
+     "ships + explosions on sea diorama"
+    ]
+   ],
+   "style": {
+    "prop_scale": "figures 10-20% H",
+    "light": "soft key + shadow"
+   },
+   "camera": "hard cut in and out",
+   "entrance": "cut",
+   "module": "Diorama (new; three.js/Blender scene from models3d raw GLB)",
+   "status": "build",
+   "why": "needs real 3D; best Remotion/three.js candidate",
+   "measured": {
+    "frame_mean_S": [
+     0.32,
+     0.43,
+     0.22
+    ],
+    "sat_p90_over_p50": [
+     3.7,
+     1.4,
+     1.3
+    ]
+   },
+   "sheet": "/workspace/review/shot_grammar/15_diorama_cutaway.jpg"
+  },
+  {
+   "id": "sea_lane_flow",
+   "name": "Sea-lane flow converging on a gate",
+   "new": true,
+   "dur": [
+    2.0,
+    4.0
+   ],
+   "examples": [
+    [
+     "cog",
+     "WrGEtN6Szm0",
+     10,
+     "many glowing streaks funnel into Malacca"
+    ],
+    [
+     "cog",
+     "wKEVolwFSI0",
+     9,
+     "yellow glowing pipeline/lanes"
+    ],
+    [
+     "ggt",
+     "50Hvy-PZMaM",
+     25,
+     "reroute arc around Africa"
+    ]
+   ],
+   "style": {
+    "stroke_px": "6-10 each, 8-14 streaks, additive glow",
+    "motion": "streak particles 1-2 s loop"
+   },
+   "camera": "slow push to the gate",
+   "entrance": "streaks flow in",
+   "module": "flow.Flow (upgrade: multi-streak glow)",
+   "status": "upgrade",
+   "why": "ours single dotted line",
+   "measured": {
+    "frame_mean_S": [
+     0.73,
+     0.49,
+     0.58
+    ],
+    "sat_p90_over_p50": [
+     1.4,
+     1.6,
+     1.5
+    ]
+   },
+   "sheet": "/workspace/review/shot_grammar/16_sea_lane_flow.jpg"
+  },
+  {
+   "id": "hatched_zone",
+   "name": "Hatched occupation / danger zone",
+   "new": true,
+   "dur": [
+    1.5,
+    3.0
+   ],
+   "examples": [
+    [
+     "ggt",
+     "xTbZNJCLHQw",
+     41,
+     "red hatched occupied area"
+    ],
+    [
+     "ggt",
+     "50Hvy-PZMaM",
+     10,
+     "red cross-hatch danger zone on white map"
+    ],
+    [
+     "ggt",
+     "RFJhzBwVFSs",
+     21,
+     "pale occupied extent"
+    ]
+   ],
+   "style": {
+    "hatch": "diagonal 8-12 px stripes, 45 deg",
+    "alpha": "0.7-0.9"
+   },
+   "camera": "hold",
+   "entrance": "wipe 0.6 s",
+   "module": "boundary hatch fill (exists in template boundary demo)",
+   "status": "upgrade",
+   "why": "hatch exists, too faint",
+   "measured": {
+    "frame_mean_S": [
+     0.48,
+     0.05,
+     0.32
+    ],
+    "sat_p90_over_p50": [
+     1.4,
+     9.0,
+     2.2
+    ]
+   },
+   "sheet": "/workspace/review/shot_grammar/17_hatched_zone.jpg"
+  },
+  {
+   "id": "magnifier_bubble",
+   "name": "Magnifier bubble / inset zoom disc",
+   "new": true,
+   "dur": [
+    1.5,
+    3.0
+   ],
+   "examples": [
+    [
+     "cog",
+     "8fhTMC5ORcI",
+     21,
+     "orange disc magnifier with object"
+    ],
+    [
+     "cog",
+     "8fhTMC5ORcI",
+     36,
+     "red disc icons radiating"
+    ],
+    [
+     "cog",
+     "C6tsba9x3uw",
+     12,
+     "portrait circle inset"
+    ]
+   ],
+   "style": {
+    "size_px": "380-520 disc",
+    "ring": "8-12 px"
+   },
+   "camera": "hold",
+   "entrance": "pop spring",
+   "module": "InsetDisc (new)",
+   "status": "build",
+   "why": "missing",
+   "measured": {
+    "frame_mean_S": [
+     0.68,
+     0.88,
+     0.8
+    ],
+    "sat_p90_over_p50": [
+     1.5,
+     1.1,
+     1.0
+    ]
+   },
+   "sheet": "/workspace/review/shot_grammar/18_magnifier_bubble.jpg"
+  },
+  {
+   "id": "map_style_flip",
+   "name": "Map style flip (parchment / archival)",
+   "new": true,
+   "dur": [
+    0.5,
+    1.5
+   ],
+   "examples": [
+    [
+     "cog",
+     "WrGEtN6Szm0",
+     24,
+     "flash to parchment map"
+    ],
+    [
+     "ggt",
+     "xTbZNJCLHQw",
+     17,
+     "old map card"
+    ],
+    [
+     "ggt",
+     "DOYcuJz1DJ4",
+     12,
+     "film-strip archival flash"
+    ]
+   ],
+   "style": {
+    "transition": "flash white 2-4 frames"
+   },
+   "camera": "cut",
+   "entrance": "flash",
+   "module": "basemap_style presets (parchment exists)",
+   "status": "upgrade",
+   "why": "preset exists; no in-episode flip transition",
+   "measured": {
+    "frame_mean_S": [
+     0.44,
+     0.1,
+     0.33
+    ],
+    "sat_p90_over_p50": [
+     1.7,
+     4.4,
+     3.9
+    ]
+   },
+   "sheet": "/workspace/review/shot_grammar/19_map_style_flip.jpg"
+  },
+  {
+   "id": "impact_strike",
+   "name": "Impact / strike burst",
+   "new": false,
+   "dur": [
+    0.8,
+    2.0
+   ],
+   "examples": [
+    [
+     "ref4",
+     "OwwIxhPXheI",
+     3.5,
+     "photoreal fire core + white smoke ring"
+    ],
+    [
+     "ggt",
+     "RFJhzBwVFSs",
+     55,
+     "atomic glow bloom"
+    ],
+    [
+     "cog",
+     "zWrGloNe7LI",
+     28,
+     "red concentric strike rings"
+    ]
+   ],
+   "style": {
+    "scale": ">=15% W",
+    "layers": "flash + fire core + smoke ring",
+    "timing": "on the verb +-3 frames"
+   },
+   "camera": "punch-in 3-5% on hit",
+   "entrance": "flash 2 frames",
+   "module": "ImpactFX (upgrade of ExplosionGlow / blasts)",
+   "status": "upgrade",
+   "why": "static sprite = Red Sea cheap look",
+   "measured": {
+    "frame_mean_S": [
+     0.01,
+     0.26,
+     0.5
+    ],
+    "sat_p90_over_p50": [
+     0.0,
+     2.2,
+     1.7
+    ]
+   },
+   "sheet": "/workspace/review/shot_grammar/20_impact_strike.jpg"
+  }
+ ]
+}

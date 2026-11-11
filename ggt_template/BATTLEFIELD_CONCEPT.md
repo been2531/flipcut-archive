@@ -206,3 +206,33 @@ Each beat is paired with its ref shot (the table in §3). At the beat's settle f
 - left: the matching ref frame (OwwIxhPXheI);
 - right: our current proof frame or prop, or a **MISSING** tile;
 - a state tag: REUSE / UPGRADE / BUILD.
+
+---
+
+## 9. Update after the wider sample (2026-11-11 22:10 KST; see SHOT_GRAMMAR.md)
+
+Sampled 17 more shorts (10 Coggnize, 7 GeoGlobeTales) at 2 fps. The library now has 20 shot types; 8 are new to us: blockade arc, influence aura, flag-texture fill, diorama cutaway, sea-lane flow, hatched zone, magnifier bubble, map-style flip.
+
+**Differentiation risk.** GeoGlobeTales `b-2lOYwi9q8` ("Why North and South Korea are still at war", 27M views) already tells the 1950 war as red/blue fill seesaws. Our episode has to lead with the **tide/terrain angle**, not the timeline. The hook stays the 32-ft tide.
+
+**Inchon beat plan changes:**
+- **B2:** the 38th parallel draws on first as a **blockade/defence arc**: a white 12 px line with a 12 px glow (Coggnize Taiwan-arc grammar). The FrontLine discs follow.
+- **B3/B10:** the steamroll becomes an explicit **seesaw**. Red pours south in B3; the UN blue wash pushes back north in B10. A follow pan rides the leading edge both times.
+- **B5 Terrain:** v1 is a **flat neon landform fill** (Coggnize "European Plain" grammar) for the Naktong valley and a glowing river moat, not hillshade. The illustrated relief card is an optional v2. This is a smaller build.
+- **B6:** "261 ships" becomes a **white warship-silhouette swarm** (~15 icons, 4–6 % W each, as in Coggnize Malacca) plus one 3D hero carrier. This replaces a soldier CountGrid for ships.
+- **B8:** the TideGauge goes inside a **magnifier bubble**: a 420–520 px inset disc over Wolmido in which water rises over the mudflat. It reuses one InsetDisc module instead of a full-screen custom gauge.
+- **B9:** the Wolmido impact adds **red concentric strike rings** before the photoreal ImpactFX.
+- **B11:** Seoul retaken uses a **flag-texture fill pop** (ROK flag clipped to the Seoul area, lifted with a shadow), then the date flip.
+- Optional 1.5 s **diorama cutaway** (Marines' landing craft on the sea wall) between B7 and B8 if the Remotion/three.js prototype passes; otherwise skip it.
+
+**Module list changes:**
+- **Build:**
+  - DefenceLine (glowing arc);
+  - InsetDisc (magnifier bubble);
+  - AuraDisc (optional, for faction influence).
+- **Terrain v1 scope reduced to landform fill + river moat.**
+- **Upgrade:**
+  - FlagPin → FlagFill (lifted flag-texture shape);
+  - Flow → multi-streak glowing sea lanes;
+  - hatch fill made opaque (for the paused Red Sea pilot: GeoGlobeTales `50Hvy-PZMaM` shows the danger zone as a red cross-hatch on a whitened map, with a rerouted arc around Africa).
+- **Remotion prototype target:** the **diorama / hero 3D prop shot**, not the arrows. Arrows, fills and lines are reachable in the Python renderer once the stroke/glow presets are fixed. Lit 3D scenes are the one thing PIL cannot do.
