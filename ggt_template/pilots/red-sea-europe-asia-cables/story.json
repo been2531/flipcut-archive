@@ -74,8 +74,6 @@
       "C": "No national flag pin; the cut uses a place-label callout.",
       "D": "No good/bad choice sign.",
       "E": "No detached country polygon.",
-      "F": "No inset comparison card.",
-      "G": "Figures live in captions, not stacked stat pills.",
       "H": "No forbidden-zone hatch.",
       "GGT-2b": "Satellite infrastructure plate; Brazil parchment/cloud grade does not fit this corridor.",
       "GGT-2c": "No cumulus overlay on this corridor.",
@@ -83,22 +81,22 @@
       "GGT-4": "No date-line shot.",
       "GGT-6": "No two-colour political split.",
       "EXIST-4": "This episode is a Network graph, not an EIA Flow.",
-      "EXIST-5": "No heatmap.",
+      "EXIST-5": "No heatmap; this episode is a cable-network corridor, not a density plate.",
       "REF3-1": "No medallion, so no charcoal name pill.",
       "REF2-1": "No people or portrait badge.",
       "3": "Same-kind corridor ref (network_ours_t4.0.jpg) keeps full-colour satellite worldwide; it does not desaturate the globe around a corridor.",
       "EXIST-9": "Network/corridor refs show a full-colour satellite plate without a muted surround or faction wash (network_ours_t4.0.jpg).",
       "REF1-1": "Surroundings mute is a heatmap/river treatment; network_ours_t4.0.jpg does not mute the world around the corridor.",
-      "GGT-1": "Country outline rings would paint political fills over the satellite plate; network_ours_t4.0.jpg shows natural land colour with no country rings."
+      "1": "Dwell and corridor shots use the locked-camera house default; tilt-roll is opt-in and this episode does not request it."
     },
     "shot_type_refs": {
-      "hook": "QA/harvest_proof/network_ours_t4.0.jpg",
-      "corridor": "QA/harvest_proof/network_ours_t4.0.jpg",
-      "cut": "QA/harvest_proof/network_ours_t6.8.jpg",
-      "stamp": "QA/harvest_proof/extras_stamp_ours.jpg",
-      "detour": "QA/harvest_proof/network_ours_t4.0.jpg",
-      "close": "QA/harvest_proof/network_ours_t4.0.jpg",
-      "caption": "QA/harvest_proof/label_ours_t6.8.jpg"
+      "hook": "QA/refs/ggt_6yqQ_corridor_t5.jpg",
+      "corridor": "QA/refs/ggt_spain_hook_f3DnZlduEoE.jpg",
+      "cut": "QA/refs/ggt_6yqQ_corridor_t5.jpg",
+      "stamp": "QA/refs/ggt_6yqQ_corridor_t5.jpg",
+      "detour": "QA/refs/ggt_brazil_cape_t25.jpg",
+      "close": "QA/refs/ggt_brazil_cape_t25.jpg",
+      "caption": "QA/refs/ggt_spain_hook_f3DnZlduEoE.jpg"
     },
     "basemap_ref": "QA/harvest_proof/network_ours_t4.0.jpg"
   },
@@ -117,14 +115,14 @@
       },
       "techniques": [
         "EXIST-8",
-        "1",
         "J",
         "EXIST-7",
         "EXIST-2",
         "A",
         "GGT-2",
         "10",
-        "I"
+        "I",
+        "G"
       ],
       "modules": [
         {
@@ -186,7 +184,23 @@
           ],
           "cut_label_stroke": 8,
           "draw_dur": 2.8,
-          "labels": []
+          "labels": [
+            "jeddah",
+            "aden",
+            "suez"
+          ]
+        },
+        {
+          "engine": "countup",
+          "action": "countup",
+          "value": 90,
+          "suffix": "%",
+          "label": "Europe–Asia capacity",
+          "fs": 168,
+          "xy": [
+            540,
+            520
+          ]
         }
       ],
       "t0": 0.0,
@@ -210,7 +224,15 @@
       ],
       "t0": 2.0,
       "t1": 3.0,
-      "modules": []
+      "modules": [
+        {
+          "engine": "extras",
+          "action": "maplabel",
+          "text": "Red Sea",
+          "lon": 38.6,
+          "lat": 20.0
+        }
+      ]
     },
     {
       "id": "not_backup",
@@ -267,12 +289,19 @@
       "techniques": [
         "J",
         "GGT-2",
-        "EXIST-1",
-        "1"
+        "EXIST-1"
       ],
       "t0": 5.0,
       "t1": 6.0,
-      "modules": []
+      "modules": [
+        {
+          "engine": "extras",
+          "action": "maplabel",
+          "text": "Indian Ocean",
+          "lon": 62.0,
+          "lat": 8.0
+        }
+      ]
     },
     {
       "id": "yemen",
@@ -287,11 +316,19 @@
         "hd": 52.0
       },
       "techniques": [
-        "J"
+        "J",
+        "GGT-1",
+        "GGT-5"
       ],
       "t0": 6.0,
       "t1": 7.0,
-      "modules": []
+      "modules": [
+        {
+          "engine": "extras",
+          "action": "country_pack",
+          "country": "Yemen"
+        }
+      ]
     },
     {
       "id": "egypt",
@@ -306,11 +343,26 @@
         "hd": 32.0
       },
       "techniques": [
-        "J"
+        "J",
+        "GGT-1",
+        "GGT-5"
       ],
       "t0": 7.0,
       "t1": 8.0,
-      "modules": []
+      "modules": [
+        {
+          "engine": "extras",
+          "action": "country_pack",
+          "country": "Egypt"
+        },
+        {
+          "engine": "extras",
+          "action": "maplabel",
+          "text": "Mediterranean",
+          "lon": 28.0,
+          "lat": 33.5
+        }
+      ]
     },
     {
       "id": "cut",
@@ -347,6 +399,13 @@
           "action": "explosion",
           "at": "jeddah",
           "r": 160
+        },
+        {
+          "engine": "extras",
+          "action": "maplabel",
+          "text": "Jeddah",
+          "lon": 39.217252,
+          "lat": 21.518835
         }
       ],
       "t0": 8.0,
@@ -366,11 +425,32 @@
       },
       "techniques": [
         "J",
-        "10"
+        "10",
+        "F"
       ],
       "t0": 9.0,
       "t1": 10.0,
-      "modules": []
+      "modules": [
+        {
+          "engine": "inset",
+          "action": "inset",
+          "title": "Three systems",
+          "rows": [
+            [
+              "AAE-1",
+              "cut"
+            ],
+            [
+              "EIG",
+              "cut"
+            ],
+            [
+              "SEACOM",
+              "cut"
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "traffic_hit",
@@ -385,11 +465,25 @@
         "hd": 48.0
       },
       "techniques": [
-        "J"
+        "J",
+        "G"
       ],
       "t0": 10.0,
       "t1": 11.0,
-      "modules": []
+      "modules": [
+        {
+          "engine": "countup",
+          "action": "countup",
+          "value": 25,
+          "suffix": "%",
+          "label": "Asia–Europe traffic",
+          "fs": 168,
+          "xy": [
+            540,
+            520
+          ]
+        }
+      ]
     },
     {
       "id": "detour",
@@ -407,12 +501,19 @@
         "J",
         "11",
         "GGT-2",
-        "1",
         "EXIST-1"
       ],
       "t0": 11.0,
       "t1": 12.0,
-      "modules": []
+      "modules": [
+        {
+          "engine": "extras",
+          "action": "maplabel",
+          "text": "Cape",
+          "lon": 18.433042,
+          "lat": -33.918065
+        }
+      ]
     },
     {
       "id": "cannot_reroute",
@@ -469,12 +570,23 @@
       "techniques": [
         "J",
         "18",
-        "1",
         "EXIST-2"
       ],
       "t0": 14.0,
       "t1": 15.0,
-      "modules": []
+      "modules": [
+        {
+          "engine": "extras",
+          "action": "image_inset",
+          "title": "Glass fiber",
+          "image": "assets/graphics/fiber_cross_section.png",
+          "xy": [
+            540,
+            640
+          ],
+          "max_w": 460
+        }
+      ]
     },
     {
       "id": "loop",
@@ -496,7 +608,20 @@
       ],
       "t0": 15.0,
       "t1": 16.0,
-      "modules": []
+      "modules": [
+        {
+          "engine": "countup",
+          "action": "countup",
+          "value": 90,
+          "suffix": "%",
+          "label": "Europe–Asia capacity",
+          "fs": 168,
+          "xy": [
+            540,
+            520
+          ]
+        }
+      ]
     }
   ],
   "basemap_src": "/workspace/research/basemap/bm_land_ne_bathy_24000.jpg",

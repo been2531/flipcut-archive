@@ -1,0 +1,243 @@
+{
+  "ok": true,
+  "findings": [],
+  "rows": [
+    {
+      "id": "hook_number",
+      "shot_type": "hook",
+      "t": 2.61,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_6yqQ_corridor_t5.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        },
+        {
+          "name": "stat_card",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "crossroads",
+      "shot_type": "corridor",
+      "t": 6.27,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_spain_hook_f3DnZlduEoE.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "not_backup",
+      "shot_type": "corridor",
+      "t": 8.07,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_spain_hook_f3DnZlduEoE.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "highway",
+      "shot_type": "corridor",
+      "t": 9.08,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_spain_hook_f3DnZlduEoE.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "indian_ocean",
+      "shot_type": "corridor",
+      "t": 10.55,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_spain_hook_f3DnZlduEoE.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "yemen",
+      "shot_type": "corridor",
+      "t": 12.34,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_spain_hook_f3DnZlduEoE.jpg",
+      "checks": [
+        {
+          "name": "country_fill",
+          "ok": true
+        },
+        {
+          "name": "country_label",
+          "ok": true
+        },
+        {
+          "name": "network",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "egypt",
+      "shot_type": "corridor",
+      "t": 14.28,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_spain_hook_f3DnZlduEoE.jpg",
+      "checks": [
+        {
+          "name": "country_fill",
+          "ok": true
+        },
+        {
+          "name": "country_label",
+          "ok": true
+        },
+        {
+          "name": "network",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "cut",
+      "shot_type": "cut",
+      "t": 17.62,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_6yqQ_corridor_t5.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        },
+        {
+          "name": "cut_chrome",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "three_systems",
+      "shot_type": "cut",
+      "t": 21.95,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_6yqQ_corridor_t5.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        },
+        {
+          "name": "cut_chrome",
+          "ok": true
+        },
+        {
+          "name": "system_type",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "traffic_hit",
+      "shot_type": "cut",
+      "t": 26.17,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_6yqQ_corridor_t5.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        },
+        {
+          "name": "cut_chrome",
+          "ok": true
+        },
+        {
+          "name": "stat_card",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "detour",
+      "shot_type": "detour",
+      "t": 29.66,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_brazil_cape_t25.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "cannot_reroute",
+      "shot_type": "detour",
+      "t": 33.04,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_brazil_cape_t25.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "satellites",
+      "shot_type": "detour",
+      "t": 35.66,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_brazil_cape_t25.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "narrow_sea",
+      "shot_type": "close",
+      "t": 38.97,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_brazil_cape_t25.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "loop",
+      "shot_type": "close",
+      "t": 42.22,
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_brazil_cape_t25.jpg",
+      "checks": [
+        {
+          "name": "network",
+          "ok": true
+        }
+      ],
+      "ok": true
+    }
+  ],
+  "strip": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/beats_the_reference.jpg",
+  "note": "ok"
+}

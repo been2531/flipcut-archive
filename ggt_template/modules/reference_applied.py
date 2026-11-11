@@ -200,15 +200,28 @@ def check_row(rid, ctx):
 
     if rid == 'A':
         ok = bool(net and net.get('orthogonal'))
-        return _ok(ok, f'orthogonal={bool(net and net.get("orthogonal"))}')
+        note = f'orthogonal={bool(net and net.get("orthogonal"))}'
+        if stills and net:
+            import numpy as np
+            im = mid_still
+            if im is not None:
+                arr = np.asarray(im.convert('RGB'))
+                # orange vs teal corridor ink (two-colour draw)
+                orange = ((arr[:, :, 0] > 160) & (arr[:, :, 1] > 80) & (arr[:, :, 2] < 90)).mean()
+                teal = ((arr[:, :, 2] > arr[:, :, 0] + 15) & (arr[:, :, 1] > 60)).mean()
+                note += f'; orange_frac={orange:.4f} teal_frac={teal:.4f}'
+                ok = ok and (orange > 0.0004 or teal > 0.0004)
+        return _ok(ok, note)
 
     if rid == 'B':
         ok = bool(blasts)
         return _ok(ok, f'explosion elements={len(blasts)}')
 
     if rid == 'I':
-        ok = bool(net and net.get('traveler') == 'pulse')
-        return _ok(ok, f"traveler={(net or {}).get('traveler')}")
+        trav = (net or {}).get('traveler')
+        draw = float((net or {}).get('draw_dur') or 0)
+        ok = bool(net and trav == 'pulse' and draw > 0)
+        return _ok(ok, f"traveler={trav} draw_dur={draw}")
 
     if rid == 'J':
         ys = [float((e.get('anchor') or (0, 0))[1]) for e in caps]
@@ -237,8 +250,14 @@ def check_row(rid, ctx):
                     'still_caption_span': list(measured) if measured else None})
 
     if rid == 'GGT-1':
+        from .story import named_countries
+        fills = _of(plan, 'factory_flagfill') + _of(plan, 'factory_countryfill')
+        countries = named_countries(plan.get('beats') or [])
+        blob = ' '.join(str(e.get('country') or '') for e in fills).lower()
+        missing = [c for c in countries if c.lower() not in blob]
         n = len((net or {}).get('rings') or [])
-        return _ok(n > 0, f'country rings on network: {n}')
+        ok = (not missing and (fills or not countries)) or (not countries and n > 0)
+        return _ok(ok, f'flag/country fills={len(fills)} named={countries} missing={missing} net_rings={n}')
 
     if rid == 'GGT-2':
         links = list((net or {}).get('links') or [])
@@ -247,14 +266,19 @@ def check_row(rid, ctx):
         return _ok(ok, f'sea_only={bool(net and net.get("sea_only"))} paths={with_path}/{len(links)}')
 
     if rid == 'GGT-5':
-        if not net:
-            return _ok(False, 'no network')
-        fs = int(net.get('cut_label_size') or 0)
-        col = tuple(net.get('cut_label_col') or ())
-        stroke = int(net.get('cut_label_stroke') or 0)
-        ok = fs >= CUT_FS_MIN and col == WHITE_RGB and stroke >= 6
-        return _ok(ok, f'cut label fs={fs} col={col} stroke={stroke}',
-                   {'cut_label_size': fs, 'cut_label_col': col, 'cut_label_stroke': stroke})
+        from .story import named_countries
+        fs = int((net or {}).get('cut_label_size') or 0)
+        col = tuple((net or {}).get('cut_label_col') or ())
+        stroke = int((net or {}).get('cut_label_stroke') or 0)
+        cut_ok = (not net) or (fs >= CUT_FS_MIN and col == WHITE_RGB and stroke >= 6)
+        labs = _of(plan, 'factory_maplabel')
+        blob = ' '.join(str(e.get('text') or '') for e in labs).lower()
+        countries = named_countries(plan.get('beats') or [])
+        missing = [c for c in countries if c.lower() not in blob]
+        ok = cut_ok and not missing
+        return _ok(ok, f'cut label fs={fs} col={col} stroke={stroke}; maplabels={ [e.get("text") for e in labs] } missing={missing}',
+                   {'cut_label_size': fs, 'cut_label_col': col, 'cut_label_stroke': stroke,
+                    'maplabels': [e.get('text') for e in labs]})
 
     if rid == 'EXIST-1':
         cam = ctx.get('cam') or {}
@@ -274,8 +298,8 @@ def check_row(rid, ctx):
 
     if rid == 'EXIST-6':
         labs = list((net or {}).get('labels') or [])
-        ok = len(labs) <= 3
-        return _ok(ok, f'authored map labels={len(labs)} (cap 3); cut uses callout')
+        ok = 0 < len(labs) <= 3
+        return _ok(ok, f'authored map labels={labs} (need 1–3 on-screen names)')
 
     if rid == 'EXIST-7':
         roles = {b.get('role') for b in plan.get('beats') or []}
@@ -309,6 +333,120 @@ def check_row(rid, ctx):
         if net and (net.get('cut') or {}).get('id'):
             geo = True
         return _ok(geo, 'cut/stamp geo-anchored at Jeddah' if geo else 'no geo-anchored cut label')
+
+    if rid == '2':
+        ok = any(bool(b.get('dive_through') or (b.get('focus') or {}).get('dive_through'))
+                 for b in plan.get('beats') or [])
+        return _ok(ok, f'dive_through on a beat/focus={ok}')
+
+    if rid == '4':
+        rings = _of(plan, 'factory_rings')
+        return _ok(bool(rings), f'target rings={len(rings)}')
+
+    if rid == '5':
+        tints = [e for e in _els(plan) if e.get('style') == 'tint' or e.get('kind') in
+                 ('factory_flagfill', 'factory_countryfill')]
+        return _ok(bool(tints), f'tints/fills={len(tints)}')
+
+    if rid == '6':
+        ok = any(e.get('style') in ('front', 'steamroll') or 'steam' in str(e.get('kind') or '')
+                 for e in _els(plan))
+        return _ok(ok, f'front/steamroll present={ok}')
+
+    if rid == '9':
+        flows = [e for e in _els(plan) if 'flow' in str(e.get('kind') or '')]
+        ok = any(e.get('highlight_at') or e.get('year_at') for e in flows)
+        return _ok(ok, f'sequential flow keys on {len(flows)} flow element(s)')
+
+    if rid == '12':
+        arrows = _of(plan, 'factory_arrow')
+        return _ok(bool(arrows), f'curved arrows={len(arrows)}')
+
+    if rid == '13':
+        grids = _of(plan, 'factory_count')
+        ok = any(int(e.get('n') or 0) >= 12 for e in grids)
+        return _ok(ok, f'count grids={len(grids)} n={[e.get("n") for e in grids]}')
+
+    if rid == '15':
+        tls = [e for e in _els(plan) if 'timeline' in str(e.get('kind') or '')]
+        return _ok(bool(tls), f'timeline elements={len(tls)}')
+
+    if rid == '16':
+        medals = _of(plan, 'factory_medallion')
+        return _ok(len(medals) >= 1, f'medallions={len(medals)}')
+
+    if rid == '17':
+        mids = [e for e in _of(plan, 'factory_kinetic')
+                if float((e.get('anchor') or (0, 1288))[1]) < 1100]
+        return _ok(bool(mids), f'mid-frame kinetics={len(mids)}')
+
+    if rid == '19':
+        cals = _of(plan, 'factory_caliper')
+        return _ok(bool(cals), f'calipers={len(cals)}')
+
+    if rid == '20':
+        ok = any(e.get('_ship_on') or e.get('kind') == 'factory_prop' for e in _els(plan))
+        return _ok(ok, f'library prop/ship present={ok}')
+
+    if rid == 'C':
+        pins = _of(plan, 'factory_flagpin')
+        return _ok(bool(pins), f'flag pins={len(pins)}')
+
+    if rid == 'D':
+        signs = _of(plan, 'factory_roadsign')
+        return _ok(bool(signs), f'road signs={len(signs)}')
+
+    if rid == 'E':
+        drops = _of(plan, 'factory_shapedrop')
+        return _ok(bool(drops), f'shape drops={len(drops)}')
+
+    if rid == 'F':
+        insets = _of(plan, 'factory_inset')
+        return _ok(bool(insets), f'insets={len(insets)} titles={[e.get("title") for e in insets]}')
+
+    if rid == 'G':
+        from .story import spoken_figures
+        pills = _of(plan, 'factory_statpills')
+        slams = _of(plan, 'factory_countup')
+        figs = spoken_figures(plan.get('beats') or [])
+        blob = ' '.join(str(it) for e in pills for it in (e.get('items') or []))
+        for e in slams:
+            blob += f" {int(e.get('value') or 0)}{e.get('suffix') or ''}"
+        missing = [f for f in figs if f not in blob.replace(' ', '')]
+        ok = bool(pills or slams) and not missing
+        return _ok(ok, f'stat pills={len(pills)} countups={len(slams)} figures={figs} missing={missing} items={blob}')
+
+    if rid == 'H':
+        hatches = _of(plan, 'factory_hatch')
+        return _ok(bool(hatches), f'hatch zones={len(hatches)}')
+
+    if rid == 'GGT-2b':
+        grades = _of(plan, 'factory_grade')
+        return _ok(bool(grades), f'color grades={len(grades)}')
+
+    if rid == 'GGT-2c':
+        clouds = _of(plan, 'factory_clouds')
+        return _ok(bool(clouds), f'cloud vignettes={len(clouds)}')
+
+    if rid in ('GGT-3', 'GGT-4'):
+        mers = _of(plan, 'factory_meridian')
+        return _ok(bool(mers), f'meridians={len(mers)}')
+
+    if rid == 'GGT-6':
+        tints = [e for e in _els(plan) if e.get('style') == 'tint']
+        return _ok(len(tints) >= 2, f'faction tints={len(tints)}')
+
+    if rid == 'EXIST-4':
+        flows = [e for e in _els(plan) if 'flow' in str(e.get('kind') or '')]
+        return _ok(bool(flows), f'flow elements={len(flows)}')
+
+    if rid == 'EXIST-5':
+        heats = [e for e in _els(plan) if 'heat' in str(e.get('kind') or '')]
+        return _ok(bool(heats), f'heatmap elements={len(heats)}')
+
+    if rid in ('REF3-1', 'REF2-1'):
+        medals = _of(plan, 'factory_medallion')
+        return _ok(bool(medals), f'medallions={len(medals)}')
 
     return _ok(False, f'no checker for declared technique {rid}')
 
@@ -633,6 +771,129 @@ def evaluate_basemap_grade(plan, story, stills):
     }
 
 
+def check_toponyms(plan, story):
+    """Every narrated place (country, sea, city) has an on-map marker or label."""
+    from .story import narrated_places
+    beats = story.get('beats') or plan.get('beats') or []
+    places = narrated_places(beats)
+    labs = _of(plan, 'factory_maplabel')
+    fills = _of(plan, 'factory_flagfill') + _of(plan, 'factory_countryfill')
+    net = _net(plan)
+    net_labs = [str(x).lower().replace('_', ' ') for x in list((net or {}).get('labels') or [])]
+    cut_id = str(((net or {}).get('cut') or {}).get('id') or '').lower().replace('_', ' ')
+    blob = ' '.join(str(e.get('text') or e.get('country') or '') for e in labs + fills).lower()
+    missing = []
+    for p in places:
+        name = p['name']
+        nl = name.lower()
+        if nl in blob or nl in net_labs or nl == cut_id:
+            continue
+        # 'Cape' matches a 'Cape Town' label
+        if any(nl in str(e.get('text') or '').lower() for e in labs):
+            continue
+        missing.append(name)
+    return {
+        'ok': not missing,
+        'places': [p['name'] for p in places],
+        'findings': [f'PLACE_MARK {m} is spoken but has no on-map marker/label' for m in missing],
+        'note': 'ok' if not missing else 'missing ' + ', '.join(missing),
+    }
+
+
+def check_loop_payoff(plan, story):
+    """Opening number (first spoken figure) returns as a graphic on a close beat."""
+    from .story import spoken_figures
+    figs = spoken_figures(story.get('beats') or plan.get('beats') or [])
+    if not figs:
+        return {'ok': True, 'note': 'no spoken figures', 'findings': []}
+    lead = figs[0]
+    total = float(plan.get('total') or 0)
+    close_t = None
+    for b in plan.get('beats') or []:
+        if b.get('role') == 'close' or b.get('shot_type') == 'close':
+            close_t = float(b.get('t0') or 0) if close_t is None else close_t
+    if close_t is None:
+        close_t = max(0.0, total * 0.8)
+    slams = _of(plan, 'factory_countup') + _of(plan, 'factory_statpills')
+    found = False
+    for e in slams:
+        if float(e.get('b') or 0) < close_t:
+            continue
+        blob = f"{int(e.get('value') or 0)}{e.get('suffix') or ''}"
+        blob += ' '.join(str(it) for it in (e.get('items') or []))
+        if lead.replace(' ', '') in blob.replace(' ', ''):
+            found = True
+    return {
+        'ok': found,
+        'findings': [] if found else [f'LOOP_PAYOFF opening figure {lead} does not return on the close'],
+        'note': 'ok' if found else f'{lead} missing on close',
+    }
+
+
+def check_first_word(timings):
+    """First spoken word by 0.20 s (playbook R1)."""
+    timings = timings or {}
+    spans = list(timings.get('spans') or timings.get('sentences') or [])
+    if not spans:
+        return {'ok': True, 'note': 'no timings to check', 'findings': []}
+    t0 = float(spans[0].get('a') or spans[0].get('t0') or spans[0].get('start') or 0)
+    ok = t0 <= 0.20 + 1e-6
+    return {
+        'ok': ok,
+        'findings': [] if ok else [f'FIRST_WORD_FAST first word at {t0:.2f}s > 0.20s'],
+        'note': f'first word at {t0:.2f}s',
+    }
+
+
+def check_title_keywords(story):
+    """Title carries the searchable place and key number. Does not rewrite the title."""
+    title = str((story or {}).get('title') or '').lower()
+    if not title:
+        return {'ok': True, 'note': 'no title', 'findings': []}
+    need = []
+    blob = ' '.join(
+        ' '.join(str(b.get(k) or '') for k in ('narration', 'caption', 'line'))
+        for b in (story or {}).get('beats') or []
+    ).lower()
+    if 'red sea' in blob:
+        need.append('red sea')
+    if '90' in blob or 'ninety' in blob:
+        need.append('90')
+    missing = [k for k in need if k not in title]
+    return {
+        'ok': not missing,
+        'findings': [] if not missing else [f'TITLE_KEYWORDS missing {missing} from title'],
+        'note': 'ok' if not missing else f'missing {missing}',
+    }
+
+
+def check_named_country_pack(plan, story):
+    """FAIL if a named country lacks outline + flag-or-tint + on-map label."""
+    from .story import named_countries
+    beats = story.get('beats') or plan.get('beats') or []
+    countries = named_countries(beats)
+    fills = _of(plan, 'factory_flagfill') + _of(plan, 'factory_countryfill')
+    labs = _of(plan, 'factory_maplabel')
+    fill_blob = ' '.join(str(e.get('country') or '') for e in fills).lower()
+    lab_blob = ' '.join(str(e.get('text') or '') for e in labs).lower()
+    missing = []
+    for c in countries:
+        cl = c.lower()
+        if cl not in fill_blob:
+            missing.append(f'{c}: no flag/tint fill')
+        if cl not in lab_blob:
+            missing.append(f'{c}: no on-map label')
+    ok = not missing
+    return {
+        'ok': ok,
+        'countries': countries,
+        'fills': [e.get('country') for e in fills],
+        'labels': [e.get('text') for e in labs],
+        'findings': [f'NAMED_COUNTRY_PACK {m}' for m in missing],
+        'note': 'ok' if ok else '; '.join(missing),
+    }
+
+
 def evaluate(plan, story, timings=None, stills=None, cam=None):
     harvestable, forbidden = parse_harvest_trace()
     declared = []
@@ -648,6 +909,15 @@ def evaluate(plan, story, timings=None, stills=None, cam=None):
     ctx = dict(plan=plan, timings=timings, stills=stills or {}, cam=cam or {})
     rows = []
     findings = []
+    from .story import named_countries, spoken_figures
+    countries = named_countries(story.get('beats') or plan.get('beats') or [])
+    figures = spoken_figures(story.get('beats') or plan.get('beats') or [])
+    blocked_na = {}
+    if countries:
+        blocked_na['GGT-1'] = f'named country {countries} requires outline + flag-or-tint (cannot N/A GGT-1)'
+        blocked_na['GGT-5'] = f'named country {countries} requires on-map labels (cannot N/A GGT-5)'
+    if figures:
+        blocked_na['G'] = f'spoken figures {figures} require stat cards (cannot N/A G)'
 
     h_ids = {r['id'] for r in harvestable}
     for rec in harvestable:
@@ -662,8 +932,18 @@ def evaluate(plan, story, timings=None, stills=None, cam=None):
                 findings.append(f'{rid} {rec["title"].split("—")[0].strip()}: {chk["note"]}')
             rows.append(row)
         elif rid in na_map:
-            rows.append(dict(id=rid, title=rec['title'], status='not_applicable',
-                             ok=True, reason=str(na_map[rid])))
+            reason = str(na_map[rid] or '').strip()
+            if rid in blocked_na:
+                findings.append(blocked_na[rid])
+                rows.append(dict(id=rid, title=rec['title'], status='not_applicable',
+                                 ok=False, reason=reason, note=blocked_na[rid]))
+            elif not reason:
+                findings.append(f'{rid} N/A needs a content justification (got {reason!r})')
+                rows.append(dict(id=rid, title=rec['title'], status='not_applicable',
+                                 ok=False, reason=reason, note='N/A justification too short'))
+            else:
+                rows.append(dict(id=rid, title=rec['title'], status='not_applicable',
+                                 ok=True, reason=reason))
         else:
             findings.append(f'{rid} ({rec["title"].split("—")[0].strip()}) is not declared applied or not_applicable')
             rows.append(dict(id=rid, title=rec['title'], status='undeclared', ok=False,
@@ -672,6 +952,23 @@ def evaluate(plan, story, timings=None, stills=None, cam=None):
     extra = [d for d in declared if d not in h_ids]
     for d in extra:
         findings.append(f'{d} is declared on a shot but is not a HARVEST_TRACE harvestable row')
+
+    pack = check_named_country_pack(plan, story)
+    if not pack.get('ok'):
+        findings.extend(pack.get('findings') or [pack.get('note') or 'named-country pack failed'])
+    report_pack = pack
+    topo = check_toponyms(plan, story)
+    if not topo.get('ok'):
+        findings.extend(topo.get('findings') or [topo.get('note') or 'toponym markers missing'])
+    loop = check_loop_payoff(plan, story)
+    if not loop.get('ok'):
+        findings.extend(loop.get('findings') or [loop.get('note') or 'loop payoff missing'])
+    fw = check_first_word(timings)
+    if not fw.get('ok'):
+        findings.extend(fw.get('findings') or [fw.get('note')])
+    tk = check_title_keywords(story)
+    if not tk.get('ok'):
+        findings.extend(tk.get('findings') or [tk.get('note')])
 
     for rec in forbidden:
         rows.append(dict(id=rec['id'], title=rec['title'], status='not_applicable',
@@ -695,6 +992,11 @@ def evaluate(plan, story, timings=None, stills=None, cam=None):
         'per_shot': per_shot,
         'declared': declared,
         'basemap_grade': grade,
+        'named_country_pack': report_pack,
+        'toponyms': topo,
+        'loop_payoff': loop,
+        'first_word': fw,
+        'title_keywords': tk,
     }
     return report
 

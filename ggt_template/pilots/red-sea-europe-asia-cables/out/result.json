@@ -26,7 +26,7 @@
       "step": "compile_story",
       "module": "modules.story",
       "ok": true,
-      "note": "15 beats, 20 elements, kinds=['factory_network', 'factory_stamp', 'factory_explosion', 'factory_basemap', 'factory_grade', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic']"
+      "note": "15 beats, 35 elements, kinds=['factory_network', 'factory_countup', 'factory_maplabel', 'factory_maplabel', 'factory_flagfill', 'factory_maplabel', 'factory_flagfill', 'factory_maplabel', 'factory_maplabel', 'factory_stamp', 'factory_explosion', 'factory_maplabel', 'factory_inset', 'factory_countup', 'factory_maplabel', 'factory_imageinset', 'factory_countup', 'factory_basemap', 'factory_grade', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_kinetic', 'factory_maplabel']"
     },
     {
       "step": "caption_review",
@@ -41,10 +41,22 @@
       "note": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/shot_list.md"
     },
     {
+      "step": "beats_the_reference",
+      "module": "modules.beats_the_reference",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "step": "cover_frame",
+      "module": "make_episode.export_cover_frame",
+      "ok": true,
+      "note": "cover_t=2.61 /workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/cover.jpg"
+    },
+    {
       "step": "REFERENCE_APPLIED",
       "module": "modules.reference_applied",
       "ok": true,
-      "note": "20/20 applied (100.0%), 40 not applicable"
+      "note": "22/22 applied (100.0%), 38 not applicable"
     },
     {
       "step": "QC",
@@ -75,16 +87,16 @@
   "shot_list": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/shot_list.md",
   "reference_applied": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/reference_applied.json",
   "reference_sheet": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/reference_applied_sheet.jpg",
-  "applied": "20/20",
+  "applied": "22/22",
   "camera_jitter": {
     "dwell_reversals": 0,
     "dwell_rev_lon": 0,
     "dwell_rev_lat": 0,
     "dwell_rev_hd": 0,
-    "n_dwell": 819,
-    "max_accel": 1.1189,
-    "max_jerk": 18.623,
-    "max_rot_rate": 13.079,
+    "n_dwell": 823,
+    "max_accel": 1.1282,
+    "max_jerk": 9.178,
+    "max_rot_rate": 2.476,
     "n_vel_spikes": 0,
     "n_rot_spikes": 0
   },
@@ -129,32 +141,32 @@
         "ok": true,
         "ours": {
           "ocean": {
-            "n": 499748,
-            "L": 27.86,
-            "a": -3.48,
-            "b": -22.58,
-            "sat": 0.7639,
-            "contrast": 17.84,
+            "n": 428325,
+            "L": 28.17,
+            "a": -3.71,
+            "b": -22.4,
+            "sat": 0.76,
+            "contrast": 18.26,
             "rgb": [
-              24.8,
-              69.5,
-              100.4
+              25.3,
+              70.4,
+              100.9
             ]
           },
           "land": {
-            "n": 1013610,
-            "L": 63.1,
-            "a": -3.95,
-            "b": 26.34,
-            "sat": 0.4403,
-            "contrast": 68.75,
+            "n": 1033401,
+            "L": 62.32,
+            "a": -3.88,
+            "b": 26.11,
+            "sat": 0.4466,
+            "contrast": 70.62,
             "rgb": [
-              164.7,
-              155.9,
-              108.3
+              162.9,
+              154.0,
+              106.9
             ]
           },
-          "contrast": 73.95
+          "contrast": 74.53
         },
         "ocean_note": "within tolerance",
         "land_note": "within tolerance"
@@ -165,32 +177,32 @@
         "ok": true,
         "ours": {
           "ocean": {
-            "n": 492183,
-            "L": 27.46,
-            "a": -3.27,
-            "b": -22.58,
-            "sat": 0.7669,
-            "contrast": 18.28,
+            "n": 442215,
+            "L": 28.57,
+            "a": -3.83,
+            "b": -22.29,
+            "sat": 0.7536,
+            "contrast": 18.81,
             "rgb": [
-              24.3,
-              68.5,
-              99.4
+              26.3,
+              71.3,
+              101.7
             ]
           },
           "land": {
-            "n": 1033907,
-            "L": 64.36,
-            "a": -2.89,
-            "b": 25.75,
-            "sat": 0.4233,
-            "contrast": 64.84,
+            "n": 1045118,
+            "L": 62.95,
+            "a": -3.79,
+            "b": 26.27,
+            "sat": 0.4449,
+            "contrast": 70.43,
             "rgb": [
-              169.4,
-              158.3,
-              112.3
+              164.8,
+              155.6,
+              108.2
             ]
           },
-          "contrast": 72.28
+          "contrast": 74.26
         },
         "ocean_note": "within tolerance",
         "land_note": "within tolerance"
@@ -201,32 +213,32 @@
         "ok": true,
         "ours": {
           "ocean": {
-            "n": 440399,
-            "L": 25.92,
-            "a": -2.42,
-            "b": -22.87,
-            "sat": 0.7814,
-            "contrast": 18.17,
+            "n": 338555,
+            "L": 27.94,
+            "a": -3.59,
+            "b": -22.15,
+            "sat": 0.755,
+            "contrast": 18.43,
             "rgb": [
-              22.2,
-              64.7,
-              96.1
+              25.6,
+              69.8,
+              99.9
             ]
           },
           "land": {
-            "n": 1024709,
-            "L": 62.15,
-            "a": -0.15,
-            "b": 24.21,
-            "sat": 0.4059,
-            "contrast": 62.63,
+            "n": 1119897,
+            "L": 61.04,
+            "a": -2.5,
+            "b": 25.37,
+            "sat": 0.4318,
+            "contrast": 70.17,
             "rgb": [
-              166.7,
-              151.0,
-              109.4
+              161.0,
+              150.0,
+              105.0
             ]
           },
-          "contrast": 70.3
+          "contrast": 72.89
         },
         "ocean_note": "within tolerance",
         "land_note": "within tolerance"
@@ -237,32 +249,32 @@
         "ok": true,
         "ours": {
           "ocean": {
-            "n": 630701,
-            "L": 23.8,
-            "a": -1.01,
-            "b": -23.66,
-            "sat": 0.8032,
-            "contrast": 15.13,
+            "n": 679698,
+            "L": 22.78,
+            "a": -0.45,
+            "b": -23.74,
+            "sat": 0.8108,
+            "contrast": 14.54,
             "rgb": [
-              18.9,
-              59.3,
-              92.1
+              17.7,
+              56.8,
+              89.7
             ]
           },
           "land": {
-            "n": 956496,
-            "L": 50.08,
-            "a": -8.33,
-            "b": 26.33,
-            "sat": 0.5346,
-            "contrast": 62.1,
+            "n": 847588,
+            "L": 52.32,
+            "a": -8.3,
+            "b": 26.99,
+            "sat": 0.5289,
+            "contrast": 67.24,
             "rgb": [
-              122.4,
-              124.1,
-              75.8
+              128.8,
+              130.1,
+              80.2
             ]
           },
-          "contrast": 62.57
+          "contrast": 67.77
         },
         "ocean_note": "within tolerance",
         "land_note": "within tolerance"
@@ -273,32 +285,32 @@
         "ok": true,
         "ours": {
           "ocean": {
-            "n": 1022563,
-            "L": 27.4,
-            "a": -3.05,
-            "b": -22.96,
-            "sat": 0.7729,
-            "contrast": 18.62,
+            "n": 881366,
+            "L": 25.97,
+            "a": -2.25,
+            "b": -23.18,
+            "sat": 0.7842,
+            "contrast": 18.24,
             "rgb": [
-              23.9,
-              68.4,
-              99.8
+              22.0,
+              64.8,
+              96.7
             ]
           },
           "land": {
-            "n": 614643,
-            "L": 37.87,
-            "a": -9.81,
-            "b": 24.09,
-            "sat": 0.5885,
-            "contrast": 49.38,
+            "n": 546870,
+            "L": 40.81,
+            "a": -7.62,
+            "b": 20.64,
+            "sat": 0.4996,
+            "contrast": 52.95,
             "rgb": [
-              87.9,
-              94.1,
-              50.4
+              96.7,
+              100.8,
+              63.0
             ]
           },
-          "contrast": 47.1
+          "contrast": 53.24
         },
         "ocean_note": "within tolerance",
         "land_note": "within tolerance"
@@ -311,7 +323,7 @@
         24000,
         12000
       ],
-      "merc_size": 21248,
+      "merc_size": 22016,
       "shots": [
         {
           "hd": 55.0,
@@ -329,8 +341,8 @@
             "h": 1.91,
             "min": 1.91
           },
-          "merc_sample_per_output_h": 1.799,
-          "limiting": 1.799,
+          "merc_sample_per_output_h": 1.864,
+          "limiting": 1.864,
           "id": "hook_number",
           "shot_type": "hook"
         },
@@ -350,8 +362,8 @@
             "h": 1.91,
             "min": 1.91
           },
-          "merc_sample_per_output_h": 1.799,
-          "limiting": 1.799,
+          "merc_sample_per_output_h": 1.864,
+          "limiting": 1.864,
           "id": "crossroads",
           "shot_type": "corridor"
         },
@@ -371,8 +383,8 @@
             "h": 1.91,
             "min": 1.91
           },
-          "merc_sample_per_output_h": 1.799,
-          "limiting": 1.799,
+          "merc_sample_per_output_h": 1.864,
+          "limiting": 1.864,
           "id": "not_backup",
           "shot_type": "corridor"
         },
@@ -392,8 +404,8 @@
             "h": 1.91,
             "min": 1.91
           },
-          "merc_sample_per_output_h": 1.799,
-          "limiting": 1.799,
+          "merc_sample_per_output_h": 1.864,
+          "limiting": 1.864,
           "id": "highway",
           "shot_type": "corridor"
         },
@@ -413,8 +425,8 @@
             "h": 1.806,
             "min": 1.806
           },
-          "merc_sample_per_output_h": 1.647,
-          "limiting": 1.647,
+          "merc_sample_per_output_h": 1.707,
+          "limiting": 1.707,
           "id": "indian_ocean",
           "shot_type": "corridor"
         },
@@ -434,8 +446,8 @@
             "h": 1.806,
             "min": 1.806
           },
-          "merc_sample_per_output_h": 1.647,
-          "limiting": 1.647,
+          "merc_sample_per_output_h": 1.707,
+          "limiting": 1.707,
           "id": "yemen",
           "shot_type": "corridor"
         },
@@ -455,7 +467,7 @@
             "h": 1.111,
             "min": 1.111
           },
-          "merc_sample_per_output_h": 1.119,
+          "merc_sample_per_output_h": 1.16,
           "limiting": 1.111,
           "id": "egypt",
           "shot_type": "corridor"
@@ -476,8 +488,8 @@
             "h": 1.667,
             "min": 1.667
           },
-          "merc_sample_per_output_h": 1.551,
-          "limiting": 1.551,
+          "merc_sample_per_output_h": 1.608,
+          "limiting": 1.608,
           "id": "cut",
           "shot_type": "cut"
         },
@@ -497,8 +509,8 @@
             "h": 1.667,
             "min": 1.667
           },
-          "merc_sample_per_output_h": 1.551,
-          "limiting": 1.551,
+          "merc_sample_per_output_h": 1.608,
+          "limiting": 1.608,
           "id": "three_systems",
           "shot_type": "cut"
         },
@@ -518,8 +530,8 @@
             "h": 1.667,
             "min": 1.667
           },
-          "merc_sample_per_output_h": 1.551,
-          "limiting": 1.551,
+          "merc_sample_per_output_h": 1.608,
+          "limiting": 1.608,
           "id": "traffic_hit",
           "shot_type": "cut"
         },
@@ -539,8 +551,8 @@
             "h": 4.514,
             "min": 4.514
           },
-          "merc_sample_per_output_h": 4.002,
-          "limiting": 4.002,
+          "merc_sample_per_output_h": 4.146,
+          "limiting": 4.146,
           "id": "detour",
           "shot_type": "detour"
         },
@@ -560,8 +572,8 @@
             "h": 4.514,
             "min": 4.514
           },
-          "merc_sample_per_output_h": 4.002,
-          "limiting": 4.002,
+          "merc_sample_per_output_h": 4.146,
+          "limiting": 4.146,
           "id": "cannot_reroute",
           "shot_type": "detour"
         },
@@ -581,8 +593,8 @@
             "h": 4.514,
             "min": 4.514
           },
-          "merc_sample_per_output_h": 4.002,
-          "limiting": 4.002,
+          "merc_sample_per_output_h": 4.146,
+          "limiting": 4.146,
           "id": "satellites",
           "shot_type": "detour"
         },
@@ -602,8 +614,8 @@
             "h": 8.16,
             "min": 8.16
           },
-          "merc_sample_per_output_h": 7.515,
-          "limiting": 7.515,
+          "merc_sample_per_output_h": 7.787,
+          "limiting": 7.787,
           "id": "narrow_sea",
           "shot_type": "close"
         },
@@ -623,8 +635,8 @@
             "h": 8.16,
             "min": 8.16
           },
-          "merc_sample_per_output_h": 7.515,
-          "limiting": 7.515,
+          "merc_sample_per_output_h": 7.787,
+          "limiting": 7.787,
           "id": "loop",
           "shot_type": "close"
         }
@@ -632,9 +644,9 @@
       "frame_min": {
         "t": 12.967,
         "hd": 32.00920158786284,
-        "lat": 31.423131508573448,
+        "lat": 28.491413381999124,
         "source_px": [
-          1406.6,
+          1365.8,
           2133.9
         ],
         "output_px": [
@@ -642,11 +654,11 @@
           1920
         ],
         "source_per_output": {
-          "w": 1.302,
+          "w": 1.265,
           "h": 1.111,
           "min": 1.111
         },
-        "merc_sample_per_output_h": 1.153,
+        "merc_sample_per_output_h": 1.16,
         "limiting": 1.111
       },
       "frame_min_limiting": 1.111,
@@ -655,6 +667,11 @@
     }
   },
   "na_rows": [
+    {
+      "id": "1",
+      "title": "CAM_TILT_ROLL — signed mid-glide bank, opposite next glide, cap so corners stay filled",
+      "reason": "Dwell and corridor shots use the locked-camera house default; tilt-roll is opt-in and this episode does not request it."
+    },
     {
       "id": "2",
       "title": "DIVE_THROUGH — world/region → city-scale glide, no whip, settle before graphics",
@@ -736,24 +753,9 @@
       "reason": "No detached country polygon."
     },
     {
-      "id": "F",
-      "title": "Cross-section / inset comparison card",
-      "reason": "No inset comparison card."
-    },
-    {
-      "id": "G",
-      "title": "Stacked glass stat pills, left margin, ≤ 3",
-      "reason": "Figures live in captions, not stacked stat pills."
-    },
-    {
       "id": "H",
       "title": "Diagonal red hatch forbidden zone",
       "reason": "No forbidden-zone hatch."
-    },
-    {
-      "id": "GGT-1",
-      "title": "Real political polygons (admin-0 / admin-1), not kite hulls",
-      "reason": "Country outline rings would paint political fills over the satellite plate; network_ours_t4.0.jpg shows natural land colour with no country rings."
     },
     {
       "id": "GGT-2b",
@@ -788,7 +790,7 @@
     {
       "id": "EXIST-5",
       "title": "Heatmap clipped to land (never paint ocean)",
-      "reason": "No heatmap."
+      "reason": "No heatmap; this episode is a cable-network corridor, not a density plate."
     },
     {
       "id": "EXIST-9",
@@ -848,7 +850,7 @@
         "start_time": "0.000000",
         "duration_ts": 2057184,
         "duration": "42.858000",
-        "bit_rate": "191425",
+        "bit_rate": "191194",
         "nb_frames": "2010",
         "extradata_size": 5,
         "disposition": {
@@ -882,8 +884,8 @@
     "duration": 42.866667
   },
   "mix": {
-    "bed_vs_voice_db": -21.03,
-    "n_sfx": 18,
+    "bed_vs_voice_db": -19.03,
+    "n_sfx": 34,
     "I": -14.3,
     "TP": -0.4,
     "gain_db": "loudnorm",
@@ -895,8 +897,15 @@
     "width": 1080,
     "height": 1920,
     "r_frame_rate": "30/1",
-    "stream_bit_rate": 8039573,
-    "format_bit_rate": 8240127,
+    "stream_bit_rate": 5116263,
+    "format_bit_rate": 5316542,
     "duration": 42.866667
+  },
+  "cover": {
+    "cover_t": 2.61,
+    "path": "/workspace/wt-ggt-factory-ready/ggt_template/pilots/red-sea-europe-asia-cables/out/cover.jpg",
+    "ok": true,
+    "findings": [],
+    "from_mp4": true
   }
 }

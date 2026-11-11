@@ -56,6 +56,140 @@ def cut_label_until(beats, keys, holds, cut_t):
     return until
 
 
+
+KNOWN_COUNTRIES = (
+    ('saudi arabia', 'Saudi Arabia'),
+    ('yemen', 'Yemen'),
+    ('egypt', 'Egypt'),
+)
+
+
+def last_cut_t1(beats):
+    ts = [float(b['t1']) for b in beats or [] if str(b.get('shot_type') or '') == 'cut']
+    return max(ts) if ts else None
+
+
+def countries_in_text(text):
+    blob = str(text or '').lower().replace('’', "'")
+    out = []
+    for key, canon in KNOWN_COUNTRIES:
+        if key in blob and canon not in out:
+            out.append(canon)
+    return out
+
+
+def named_countries(beats):
+    names = []
+    for b in beats or []:
+        blob = ' '.join(str(b.get(k) or '') for k in ('narration', 'caption', 'line'))
+        for c in countries_in_text(blob):
+            if c not in names:
+                names.append(c)
+    return names
+
+
+
+TOPONYMS = (
+    # longer phrases first
+    ('indian ocean', 'Indian Ocean', 62.0, 8.0, 'sea'),
+    ('mediterranean', 'Mediterranean', 28.0, 33.5, 'sea'),
+    ('red sea', 'Red Sea', 38.6, 20.0, 'sea'),
+    ('cape town', 'Cape Town', 18.433042, -33.918065, 'city'),
+    ('jeddah', 'Jeddah', 39.217252, 21.518835, 'city'),
+    ('cape', 'Cape', 18.433042, -33.918065, 'city'),
+)
+
+
+def narrated_places(beats):
+    """Admin-0 countries + seas + landing cities named in VO/caption."""
+    places = []
+    seen = set()
+    for c in named_countries(beats):
+        places.append({'name': c, 'kind': 'country'})
+        seen.add(c.lower())
+    blob = ' '.join(
+        ' '.join(str(b.get(k) or '') for k in ('narration', 'caption', 'line'))
+        for b in beats or []
+    ).lower().replace('’', "'")
+    for key, name, lon, lat, kind in TOPONYMS:
+        if name.lower() in seen:
+            continue
+        if key in blob:
+            places.append({'name': name, 'kind': kind, 'lon': lon, 'lat': lat})
+            seen.add(name.lower())
+            seen.add(key)
+    return places
+
+
+def spoken_figures(beats):
+    """Spoken percents / digits that require a stat card (not caption-only)."""
+    import re
+    figs = []
+    for b in beats or []:
+        blob = ' '.join(str(b.get(k) or '') for k in ('narration', 'caption', 'line'))
+        for m in re.findall(r'(\d+)\s*%', blob):
+            token = f'{m}%'
+            if token not in figs:
+                figs.append(token)
+        low = blob.lower()
+        words = {'ninety': '90%', 'twenty-five': '25%', 'twenty five': '25%'}
+        for w, token in words.items():
+            if w in low and token not in figs:
+                figs.append(token)
+    return figs
+
+
+def _ensure_named_country_packs(beats, elements):
+    from . import extras
+    for b in beats or []:
+        blob = ' '.join(str(b.get(k) or '') for k in ('narration', 'caption', 'line'))
+        for country in countries_in_text(blob):
+            a, bb = float(b['t0']) + 0.08, float(b['t1'])
+            has_fill = any(
+                e.get('kind') in (extras.KIND_FLAGFILL, extras.KIND_COUNTRYFILL)
+                and country.lower() in str(e.get('country') or '').lower()
+                and float(e.get('a') or 0) < bb and float(e.get('b') or 0) > float(b['t0'])
+                for e in elements
+            )
+            has_lab = any(
+                e.get('kind') == extras.KIND_MAPLABEL
+                and country.lower() in str(e.get('text') or '').lower()
+                and float(e.get('a') or 0) < bb and float(e.get('b') or 0) > float(b['t0'])
+                for e in elements
+            )
+            if not has_fill:
+                extras.CountryPack(country, a, bb, host=elements)
+            elif not has_lab:
+                efill = next(
+                    (e for e in elements
+                     if e.get('kind') in (extras.KIND_FLAGFILL, extras.KIND_COUNTRYFILL)
+                     and country.lower() in str(e.get('country') or '').lower()),
+                    None)
+                lon = (efill or {}).get('lon')
+                lat = (efill or {}).get('lat')
+                if lon is not None and lat is not None:
+                    extras.MapLabel(country, lon, lat, a, bb, host=elements)
+
+
+def _ensure_place_markers(beats, elements):
+    """Seas and cities named in VO get an on-map label (countries use CountryPack)."""
+    from . import extras
+    for b in beats or []:
+        blob = ' '.join(str(b.get(k) or '') for k in ('narration', 'caption', 'line')).lower()
+        a, bb = float(b['t0']) + 0.08, float(b['t1'])
+        for key, name, lon, lat, kind in TOPONYMS:
+            if kind == 'country' or key not in blob:
+                continue
+            has_lab = any(
+                e.get('kind') == extras.KIND_MAPLABEL
+                and name.lower() in str(e.get('text') or '').lower()
+                and float(e.get('a') or 0) < bb and float(e.get('b') or 0) > float(b['t0'])
+                for e in elements
+            )
+            if not has_lab:
+                extras.MapLabel(name, lon, lat, a, bb, host=elements)
+
+
 def compile_story(doc):
     """Return a plan: {cam_keys, holds, total, beats, modules, report}."""
     if isinstance(doc, str):
@@ -97,10 +231,19 @@ def compile_story(doc):
             cut_t = float(e['cut']['t'])
             break
     until = cut_label_until(beats, keys, holds, cut_t)
+    last_cut = last_cut_t1(beats)
+    if until is None:
+        until = last_cut
     if until is not None:
         for e in elements:
-            if e.get('cut') and e['cut'].get('t') is not None and e['cut'].get('until') is None:
-                e['cut']['until'] = float(until)
+            if e.get('cut') and e['cut'].get('t') is not None:
+                cur = e['cut'].get('until')
+                if cur is None or float(cur) > float(until) + 0.05:
+                    e['cut']['until'] = float(until)
+            if e.get('kind') in ('factory_stamp', 'factory_explosion'):
+                e['b'] = float(until)
+    _ensure_named_country_packs(beats, elements)
+    _ensure_place_markers(beats, elements)
     plan = {
         'id': doc.get('id'),
         'playlist': doc.get('playlist'),
@@ -192,7 +335,8 @@ def instantiate_modules(beats, total, data=None, doc=None):
                             focus=focus, host=dest, **kw)
             elif eng in ('label', 'extras', 'rings', 'stamp', 'kinetic', 'medallion',
                          'count', 'caliper', 'arrow', 'date', 'explosion', 'road_sign',
-                         'flag_pin', 'hatch', 'shape_drop', 'inset', 'stat_pills', 'meridian'):
+                         'flag_pin', 'hatch', 'shape_drop', 'inset', 'stat_pills', 'meridian',
+                         'flagfill', 'flag_fill', 'countryfill', 'country_pack', 'maplabel', 'countup', 'image_inset', 'imageinset'):
                 kw = {k: v for k, v in m.items() if k not in ('engine', 'action')}
                 call_module(eng, act, float(b['t0']) + 0.25, float(b.get('t1', total)),
                             focus=focus, host=over, **kw)
@@ -226,6 +370,8 @@ def instantiate_modules(beats, total, data=None, doc=None):
             'cut_label_size', 'cut_label_col', 'cut_label_stroke', 'draw_dur', 'draw_lead', 'terrestrial_crossings',
             'labels', 'cut_until',
         ) if k in spec}
+        if 'traveler' not in kw:
+            kw['traveler'] = 'pulse'
         from_landing_data(net['a'], net['b'],
                           cut_id=spec.get('cut_id', 'alexandria'),
                           cut_t=spec.get('cut_t', (net['a'] + net['b']) / 2),
@@ -270,7 +416,8 @@ def call_module(engine, action='show', t0=0.0, t1=10.0, focus=None, host=None, *
     action = str(action or 'show').lower()
     # allow engine='stamp' as shorthand for extras/stamp
     if engine in ('rings', 'stamp', 'kinetic', 'medallion', 'count', 'caliper', 'arrow', 'date',
-                   'explosion', 'road_sign', 'flag_pin', 'hatch', 'shape_drop', 'inset', 'stat_pills', 'meridian'):
+                   'explosion', 'road_sign', 'flag_pin', 'hatch', 'shape_drop', 'inset', 'stat_pills', 'meridian',
+                   'flagfill', 'flag_fill', 'countryfill', 'country_pack', 'maplabel', 'countup', 'image_inset', 'imageinset'):
         action, engine = engine, 'label'
 
     if engine == 'boundary':
@@ -287,8 +434,14 @@ def call_module(engine, action='show', t0=0.0, t1=10.0, focus=None, host=None, *
                 boundary.Steamroll(front, float(kw.get('steam_t0') or t0 + 0.2),
                                    float(kw.get('steam_t1') or t1))
             return front
+        if action in ('flag', 'flagfill', 'flag_fill'):
+            from . import extras
+            return extras.FlagFill(kw.get('country') or kw.get('name') or kw.get('subject') or 'Egypt',
+                                   t0, t1, mode='flag', alpha=kw.get('alpha') or 0.48,
+                                   outline=kw.get('outline') or 5, host=host)
         return boundary.FactionTint(rings, t0, t1,
-                                    faction=kw.get('faction') or 'japan',
+                                    faction=kw.get('faction'),
+                                    col=kw.get('col'),
                                     alpha=kw.get('alpha') or 0.70, host=host)
 
     if engine == 'heatmap':
@@ -395,6 +548,34 @@ def call_module(engine, action='show', t0=0.0, t1=10.0, focus=None, host=None, *
         if action in ('stat_pills', 'pills'):
             return extras.StatPills(kw.get('items') or [], t0, t1,
                                     x=kw.get('x') or 90, y0=kw.get('y0') or 240, host=host)
+        if action in ('flagfill', 'flag_fill', 'flag'):
+            return extras.FlagFill(kw.get('country') or kw.get('name') or kw.get('subject') or '',
+                                   t0, t1, mode=kw.get('mode') or 'flag',
+                                   alpha=kw.get('alpha') or 0.48,
+                                   outline=kw.get('outline') or 5, host=host)
+        if action in ('countryfill', 'country_fill', 'tint_country'):
+            return extras.CountryFill(kw.get('country') or kw.get('name') or '',
+                                      t0, t1, mode=kw.get('mode') or 'tint',
+                                      alpha=kw.get('alpha') or 0.32, col=kw.get('col'), host=host)
+        if action in ('maplabel', 'name', 'country_label'):
+            return extras.MapLabel(kw.get('text') or kw.get('name') or kw.get('country') or '',
+                                   float(lon or 0), float(lat or 0), t0, t1,
+                                   fs=kw.get('fs') or 44, host=host)
+        if action in ('country_pack', 'named_country', 'country'):
+            return extras.CountryPack(kw.get('country') or kw.get('name') or '',
+                                      t0, t1, host=host, mode=kw.get('mode') or 'flag')
+        if action in ('countup', 'count_up', 'slam'):
+            return extras.CountUp(kw.get('value') or kw.get('n') or kw.get('number') or 0,
+                                  t0, t1, suffix=kw.get('suffix') if kw.get('suffix') is not None else '%',
+                                  prefix=kw.get('prefix') or '',
+                                  label=kw.get('label') or '',
+                                  fs=kw.get('fs') or 160,
+                                  xy=tuple(kw['xy']) if kw.get('xy') else None,
+                                  lon=kw.get('lon', lon), lat=kw.get('lat', lat),
+                                  col=kw.get('col'), host=host)
+        if action in ('image_inset', 'imageinset', 'photo_inset'):
+            return extras.ImageInset(kw.get('title') or '', kw.get('image') or kw.get('src') or '',
+                                     t0, t1, xy=kw.get('xy'), max_w=kw.get('max_w') or 460, host=host)
     raise ValueError(f'unknown engine/action {engine}/{action}')
 
 
@@ -433,8 +614,12 @@ def _apply_captions(beats, elements):
             continue
         text = str(text).replace('\\n', '\n')
         a, bb = float(b['t0']), float(b['t1'])
+        highlights = None
+        if str(b.get('shot_type') or '') == 'hook' or '90%' in text:
+            if '90%' in text:
+                highlights = [('90%', (255, 56, 56))]
         KineticTrail(text, a, bb, anchor=(W / 2, 1288), fs=80, col=WHITE,
-                     reveal='phrase', host=elements)
+                     reveal='phrase', host=elements, highlights=highlights)
         caps.append((a, bb, text, str(b.get('narration') or '')))
     return caps
 

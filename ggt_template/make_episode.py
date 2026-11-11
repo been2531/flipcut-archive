@@ -216,6 +216,46 @@ def write_shot_list(doc, plan, dest):
     return dest, rows
 
 
+def graphic_sfx_events(plan):
+    """SFX on graphic entrances, distinct per type — not only caption onsets."""
+    events = [(0.05, 'whoosh', -16)]
+    seen = set()
+    kind_sfx = {
+        'factory_stamp': ('stamp', -12),
+        'factory_explosion': ('boom', -16),
+        'factory_network': ('whoosh', -18),
+        'factory_flagfill': ('fill', -22),
+        'factory_countryfill': ('fill', -22),
+        'factory_maplabel': ('label', -20),
+        'factory_statpills': ('popb', -18),
+        'factory_countup': ('popb', -16),
+        'factory_inset': ('popb', -18),
+        'factory_imageinset': ('fill', -20),
+        'factory_rings': ('fill', -22),
+    }
+    for e in plan.get('elements') or []:
+        kind = e.get('kind') or ''
+        spec = kind_sfx.get(kind)
+        if not spec:
+            continue
+        a = float(e.get('a') or 0)
+        if kind == 'factory_network':
+            a = a + 0.12
+        key = (kind, round(a, 2))
+        if key in seen:
+            continue
+        seen.add(key)
+        events.append((a, spec[0], spec[1]))
+    if plan.get('cut_t') is not None and not any(k == 'factory_stamp' for k, _ in ((e.get('kind'), e) for e in plan.get('elements') or [])):
+        events.append((float(plan['cut_t']), 'stamp', -12))
+    for cap in plan.get('captions') or []:
+        events.append((float(cap[0]) + 0.02, 'popb', -24))
+    caps = list(plan.get('captions') or [])
+    if caps:
+        events.append((float(caps[-1][0]), 'whooshL', -18))
+    return events
+
+
 def mix_audio(ep, plan, timings):
     from modules.narrate import mix_voice, loudness_to, write_mix
     import numpy as np
@@ -224,14 +264,7 @@ def mix_audio(ep, plan, timings):
     voice, sr = sf.read(str(voice_path))
     if voice.ndim > 1:
         voice = voice.mean(1)
-    events = [(0.05, 'whoosh', -16)]
-    if plan.get('cut_t') is not None:
-        events.append((float(plan['cut_t']), 'stamp', -12))
-    for cap in plan.get('captions') or []:
-        events.append((float(cap[0]) + 0.02, 'popb', -20))
-    caps = list(plan.get('captions') or [])
-    if caps:
-        events.append((float(caps[-1][0]), 'whooshL', -18))
+    events = graphic_sfx_events(plan)
     mixed = mix_voice(np.asarray(voice, dtype=np.float64), events)
     if isinstance(mixed, tuple):
         mix, mix_info = mixed
@@ -330,6 +363,80 @@ def write_result(ep, payload):
     return path
 
 
+
+def pick_cover_t(doc, plan):
+    """Timestamp of the designed opening frame (after the hook fly-in settles)."""
+    if doc.get('cover_t') is not None:
+        return float(doc['cover_t'])
+    ref = doc.get('reference') or {}
+    if ref.get('cover_t') is not None:
+        return float(ref['cover_t'])
+    beats = plan.get('beats') or doc.get('beats') or []
+    first = beats[0]
+    holds = list(plan.get('holds') or [])
+    arrive = min(holds) if holds else float(first['t0']) + 1.0
+    mid = (float(first['t0']) + float(first['t1'])) / 2.0
+    t = max(float(arrive) + 0.10, mid)
+    t = min(t, float(first['t1']) - 0.08)
+    return round(max(0.20, t), 2)
+
+
+def preflight_cover(plan, t):
+    """Shorts *grid* crop: title-like chrome must sit in y >= 160, x 90–990."""
+    from modules.core import pose_at, Cam, collect_reacts
+    findings = []
+    keys, holds = plan['cam_keys'], set(plan['holds'] or [])
+    lon, lat, hd, rot = pose_at(t, keys, holds, collect_reacts(plan.get('elements')))
+    cam = Cam(lon, lat, hd, rot)
+    for e in plan.get('elements') or []:
+        if not (float(e.get('a') or 0) - 1e-6 <= t <= float(e.get('b') or 0) + 1e-6):
+            continue
+        kind = e.get('kind') or ''
+        pts = []
+        if kind == 'factory_countup':
+            pts.append(tuple(e.get('xy') or (540, 520)))
+        if kind == 'factory_kinetic' and e.get('anchor'):
+            pts.append((float(e['anchor'][0]), float(e['anchor'][1])))
+        if e.get('lon') is not None and e.get('lat') is not None and kind in (
+                'factory_maplabel', 'factory_countup', 'factory_flagfill'):
+            pts.append(cam(float(e['lon']), float(e['lat'])))
+        for x, y in pts:
+            if y < 160 or x < 90 or x > 990:
+                findings.append(
+                    f"COVER_SAFE_CROP {kind} {e.get('text') or e.get('txt') or ''} "
+                    f"at ({x:.0f},{y:.0f}) outside x 90–990 / y≥160 (cover_t={t:.2f}s)"
+                )
+    return findings
+
+
+def export_cover_frame(ep, plan, doc, frames):
+    """Write out/cover.jpg and cover_t.json. Never calls YouTube thumbnails.set."""
+    t = pick_cover_t(doc, plan)
+    im = frames.get(t) or frames.get(round(t, 2))
+    if im is None:
+        extra = render_stills(plan, [t])
+        frames.update(extra)
+        im = extra.get(t)
+    dest = _out(ep) / 'cover.jpg'
+    if im is not None:
+        im.convert('RGB').save(dest, quality=92)
+    findings = preflight_cover(plan, t)
+    rec = {'cover_t': t, 'path': str(dest), 'ok': not findings and im is not None,
+           'findings': findings}
+    (_out(ep) / 'cover_t.json').write_text(
+        json.dumps(rec, indent=2, ensure_ascii=False) + "\n", encoding='utf-8')
+    return rec
+
+
+def extract_cover_from_mp4(mp4, cover_t, dest):
+    """Replace cover.jpg with a real decoded video frame. File only — no upload."""
+    dest = Path(dest)
+    cmd = ['ffmpeg', '-y', '-ss', f'{float(cover_t):.3f}', '-i', str(mp4),
+           '-frames:v', '1', '-q:v', '2', str(dest)]
+    subprocess.run(cmd, check=False, capture_output=True)
+    return dest.is_file()
+
+
 def run(ep: Path, review: bool = False, notify: bool = True) -> int:
     steps = []
     text, doc = load_inputs(ep)
@@ -407,6 +514,39 @@ def run(ep: Path, review: bool = False, notify: bool = True) -> int:
     if times:
         our_by_type.setdefault('caption', frames.get(times[0]))
     ref_sheet = compose_proof_sheet(ref, our_by_type, doc, _out(ep) / 'reference_applied_sheet.jpg')
+    from modules.beats_the_reference import write_beats_the_reference
+    btr = write_beats_the_reference(doc, plan, frames, _out(ep))
+    steps.append({
+        'step': 'beats_the_reference', 'module': 'modules.beats_the_reference',
+        'ok': bool(btr.get('ok', True)),
+        'note': btr.get('note') or str(btr.get('strip')),
+    })
+    if not btr.get('ok', True):
+        write_result(ep, {
+            'ok': False, 'mode': 'review' if review else 'render', 'steps': steps,
+            'caption_sheet': str(sheet), 'shot_list': str(shot_path),
+            'reference_applied': str(ref_path), 'reference_sheet': str(ref_sheet),
+            'beats_the_reference': btr,
+            'findings': list(ref.get('findings') or []) + list(btr.get('findings') or []),
+        })
+        notify_fail(f'{title_ko} 제작 실패', '참고 컷과 나란히 맞춰야 할 표현이 빠졌어요.', notify=notify)
+        return 1
+    cover = export_cover_frame(ep, plan, doc, frames)
+    steps.append({
+        'step': 'cover_frame', 'module': 'make_episode.export_cover_frame',
+        'ok': bool(cover.get('ok')),
+        'note': f"cover_t={cover.get('cover_t')} {cover.get('path')}",
+    })
+    if not cover.get('ok'):
+        write_result(ep, {
+            'ok': False, 'mode': 'review' if review else 'render', 'steps': steps,
+            'caption_sheet': str(sheet), 'shot_list': str(shot_path),
+            'reference_applied': str(ref_path), 'reference_sheet': str(ref_sheet),
+            'cover': cover,
+            'findings': list(ref.get('findings') or []) + list(cover.get('findings') or []),
+        })
+        notify_fail(f'{title_ko} 제작 실패', '커버 프레임이 쇼츠 그리드 안전 영역을 벗어났어요.', notify=notify)
+        return 1
     steps.append({
         'step': 'REFERENCE_APPLIED', 'module': 'modules.reference_applied',
         'ok': ref['ok'],
@@ -495,8 +635,19 @@ def run(ep: Path, review: bool = False, notify: bool = True) -> int:
     vinfo = probe_video(mp4)
     steps.append({'step': 'render', 'module': 'make_episode.encode_mp4', 'ok': True,
                   'note': str(mp4)})
+    cover_meta = {}
+    ct_path = _out(ep) / 'cover_t.json'
+    if ct_path.is_file():
+        cover_meta = json.loads(ct_path.read_text(encoding='utf-8'))
+        extract_cover_from_mp4(mp4, cover_meta.get('cover_t') or pick_cover_t(doc, plan),
+                               _out(ep) / 'cover.jpg')
+        cover_meta['path'] = str(_out(ep) / 'cover.jpg')
+        cover_meta['from_mp4'] = True
+        ct_path.write_text(json.dumps(cover_meta, indent=2, ensure_ascii=False) + '\n',
+                           encoding='utf-8')
     payload.update(ok=True, steps=steps, mp4=str(mp4), lufs=lufs,
-                   audio=info, mix=mix_info, mode='render', video=vinfo)
+                   audio=info, mix=mix_info, mode='render', video=vinfo,
+                   cover=cover_meta)
     write_result(ep, payload)
     print(f"RENDER OK  {mp4}  {info.get('duration')}s  LUFS {lufs:.2f}")
     return 0

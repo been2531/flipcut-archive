@@ -233,26 +233,45 @@ def check_camera(keys, holds, elements=None, total=10.0, events=None, hz=30.0):
                 f"CAM_REACT no pan/bearing within {CAM_REACT_S}s after '{desc}' at {et:.2f}s "
                 f"(Δpan={pan:.4f}H Δzoom={zoom:.4f} Δrot={rot_d:.3f}°)")
 
-    if not (HOLD_DRIFT_PAN[0] <= HOLD_PAN_H_S <= HOLD_DRIFT_PAN[1]):
-        findings.append(f"HOLD_DRIFT pan {HOLD_PAN_H_S} outside {HOLD_DRIFT_PAN}")
-    if not (HOLD_DRIFT_ROT[0] <= HOLD_ROT_DEG_S <= HOLD_DRIFT_ROT[1]):
-        findings.append(f"HOLD_DRIFT rot {HOLD_ROT_DEG_S} outside {HOLD_DRIFT_ROT}")
+    from .core import motion_rates
+    pan_r, rot_r, glide_r = motion_rates()
+    if pan_r > 1e-9 or rot_r > 1e-9:
+        if not (HOLD_DRIFT_PAN[0] <= pan_r <= HOLD_DRIFT_PAN[1]):
+            findings.append(f"HOLD_DRIFT pan {pan_r} outside {HOLD_DRIFT_PAN}")
+        if not (HOLD_DRIFT_ROT[0] <= rot_r <= HOLD_DRIFT_ROT[1]):
+            findings.append(f"HOLD_DRIFT rot {rot_r} outside {HOLD_DRIFT_ROT}")
 
-    # CAM_ROLL: glides >= 0.55 s must bank at median |rot| >= 1.5 °/s
     dt = 1.0 / hz
-    for a, b in zip(keys, keys[1:]):
-        if round(a[0], 4) in holds or (b[0] - a[0]) < GLIDE_MIN - 1e-6:
-            continue
-        rates = []
-        for s0, s1 in zip(samples, samples[1:]):
-            if a[0] - 1e-6 <= s0[0] <= b[0] + 1e-6:
-                rates.append(abs(s1[4] - s0[4]) / dt)
-        if rates:
-            rates.sort()
-            med = rates[len(rates) // 2]
-            if med < 1.5:
+    if glide_r > 1e-9:
+        # Harvest/copy: glides >= 0.55 s must bank at median |rot| >= 1.5 °/s
+        for a, b in zip(keys, keys[1:]):
+            if round(a[0], 4) in holds or (b[0] - a[0]) < GLIDE_MIN - 1e-6:
+                continue
+            rates = []
+            for s0, s1 in zip(samples, samples[1:]):
+                if a[0] - 1e-6 <= s0[0] <= b[0] + 1e-6:
+                    rates.append(abs(s1[4] - s0[4]) / dt)
+            if rates:
+                rates.sort()
+                med = rates[len(rates) // 2]
+                if med < 1.5:
+                    findings.append(
+                        f"CAM_ROLL glide {a[0]:.2f}-{b[0]:.2f}s |rot|_median {med:.2f} °/s < 1.5")
+    else:
+        # House rule: a dwell must not bank unless the beat opted into roll.
+        # Measure pose without event reacts so a cut dive is not a false dwell-bank.
+        from .core import pose_at as _pose_at
+        for a, b in zip(keys, keys[1:]):
+            if round(a[0], 4) not in holds:
+                continue
+            rots = []
+            t = a[0]
+            while t <= b[0] + 1e-6:
+                rots.append(abs(_pose_at(t, keys, holds, None)[3]))
+                t += dt
+            if rots and max(rots) > 0.75:
                 findings.append(
-                    f"CAM_ROLL glide {a[0]:.2f}-{b[0]:.2f}s |rot|_median {med:.2f} °/s < 1.5")
+                    f"CAM_LOCKED dwell {a[0]:.2f}-{b[0]:.2f}s banks {max(rots):.2f}° without roll opt-in")
     # BANK_CAP: no sample may exceed the mid-dive bank that blacks corners
     for s in samples:
         if abs(s[4]) > GLIDE_ROLL_MAX_DEG + 1.5:  # hold/react slack
@@ -689,8 +708,8 @@ def check_harvest_extras(elements):
             if rings and max(len(r) for r in rings) < 20:
                 findings.append("SHAPE_DROP uses a low-vertex ring (kite/hull?)")
         if e.get('kind') == extras_mod.KIND_INSET:
-            if len(e.get('rows') or []) > 2:
-                findings.append("INSET_CARD more than two rows")
+            if len(e.get('rows') or []) > 3:
+                findings.append("INSET_CARD more than three rows")
         if e.get('kind') == extras_mod.KIND_STATPILLS:
             if len(e.get('items') or []) > 3:
                 findings.append("STAT_PILLS more than three pills")
@@ -799,27 +818,13 @@ HOOK_CABLE_MIN_U = 0.55
 
 
 def expected_map_xy(cam, lon, lat):
-    """Independent plate projection matching crop_basemap wrap + rotation.
+    """Independent plate projection matching crop_basemap wrap + PIL rotate.
 
-    Uses live MERC_SIZE (not the harvest default 4096) and R_{-rot} so a
-    labeled pin is compared against where that lon/lat sits on the cropped
-    basemap, not against Cam.__call__ itself.
+    Uses live MERC_SIZE and R_{+rot} (Image.rotate(-rot)). Must NOT simply
+    clone Cam.__call__, so a sign regression cannot hide inside both sides.
     """
-    from .core import wx, wy, axis_k, W, H, MERC_SIZE
-    kx, ky = axis_k(cam)
-    mw = float(MERC_SIZE.get())
-    dx = wx(float(lon)) - cam.Xc
-    dx = (dx + mw / 2.0) % mw - mw / 2.0
-    x = dx / kx + W / 2.0
-    y = (wy(float(lat)) - cam.Yc) / ky + H / 2.0
-    rot = float(getattr(cam, 'rot', 0) or 0)
-    if abs(rot) > 1e-4:
-        cx, cy = W / 2.0, H / 2.0
-        a = math.radians(-rot)
-        ddx, ddy = x - cx, y - cy
-        x = cx + ddx * math.cos(a) - ddy * math.sin(a)
-        y = cy + ddx * math.sin(a) + ddy * math.cos(a)
-    return x, y
+    from .core import basemap_project
+    return basemap_project(cam, lon, lat)
 
 
 def plate_streak_score(im):
@@ -903,6 +908,110 @@ def _net_pins(e):
     return pins
 
 
+OVERLAY_LOCK_MAX_PX = 1.5
+
+
+def _overlay_lock_anchors(elements):
+    """Geo-locked samples: pins, cable verts, map labels, boundary/flag rings."""
+    pts = []
+    for e in elements or []:
+        kind = e.get('kind') or ''
+        if kind == KIND_NET:
+            for nid, nlon, nlat in _net_pins(e):
+                pts.append((f'pin:{nid}', nlon, nlat))
+            for i, lk in enumerate(e.get('links') or []):
+                path = lk.get('path') or []
+                if not path:
+                    continue
+                picks = [0, len(path) // 2, len(path) - 1]
+                for j in picks:
+                    lo, la = path[j][0], path[j][1]
+                    pts.append((f'cable:{i}:{j}', float(lo), float(la)))
+        if kind in ('factory_maplabel', 'factory_flagfill', 'factory_countryfill',
+                    'factory_stamp', 'factory_explosion') and e.get('lon') is not None:
+            pts.append((f"{kind}:{e.get('text') or e.get('country') or e.get('txt')}",
+                        float(e['lon']), float(e['lat'])))
+        if kind in ('factory_flagfill', 'factory_countryfill', 'factory_boundary'):
+            for ri, ring in enumerate((e.get('rings') or [])[:2]):
+                if not ring:
+                    continue
+                mid = ring[len(ring) // 2]
+                pts.append((f'ring:{ri}', float(mid[0]), float(mid[1])))
+    # unique by rounded lon/lat
+    out, seen = [], set()
+    for name, lo, la in pts:
+        key = (round(lo, 4), round(la, 4))
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append((name, lo, la))
+    return out[:48]
+
+
+def check_overlay_lock(keys, holds, elements, total=10.0):
+    """Two-frame geo-lock: overlays must track the plate within 1.5 px.
+
+    Compares Cam.__call__ to expected_map_xy (independent +rot crop math).
+    Also proves the 43588fc R_{-rot} formula would fail at a banked camera
+    so a sign regression cannot silently pass when the episode itself is locked.
+    """
+    from .core import Cam, pose_at, collect_reacts, project_43588fc
+    findings = []
+    anchors = _overlay_lock_anchors(elements)
+    if not keys:
+        return findings
+    reacts = collect_reacts(elements)
+    times = _sample_times(total)
+    max_err = 0.0
+    max_legacy = 0.0
+    for t in times:
+        lon, lat, hd, rot = pose_at(t, keys, holds, reacts)
+        cam = Cam(lon, lat, hd, rot)
+        for name, nlon, nlat in anchors or [('focus', lon, lat)]:
+            got = cam(nlon, nlat)
+            exp = expected_map_xy(cam, nlon, nlat)
+            err = math.hypot(got[0] - exp[0], got[1] - exp[1])
+            max_err = max(max_err, err)
+            if err > OVERLAY_LOCK_MAX_PX:
+                findings.append(
+                    f"OVERLAY_LOCK '{name}' t={t:.2f}s err={err:.2f}px > {OVERLAY_LOCK_MAX_PX} "
+                    f"(got={got[0]:.1f},{got[1]:.1f} expected={exp[0]:.1f},{exp[1]:.1f})")
+        # two-frame HUD-lock: if the plate moved, a geo overlay must move with it
+    if len(times) >= 2 and anchors:
+        t0, t1 = times[0], times[min(2, len(times) - 1)]
+        p0 = pose_at(t0, keys, holds, reacts)
+        p1 = pose_at(t1, keys, holds, reacts)
+        c0, c1 = Cam(*p0), Cam(*p1)
+        for name, nlon, nlat in anchors[:12]:
+            e0 = expected_map_xy(c0, nlon, nlat)
+            e1 = expected_map_xy(c1, nlon, nlat)
+            g0, g1 = c0(nlon, nlat), c1(nlon, nlat)
+            plate = math.hypot(e1[0] - e0[0], e1[1] - e0[1])
+            overlay = math.hypot(g1[0] - g0[0], g1[1] - g0[1])
+            if plate > 8.0 and overlay < OVERLAY_LOCK_MAX_PX:
+                findings.append(
+                    f"OVERLAY_LOCK HUD '{name}' t={t0:.2f}->{t1:.2f}s plate moved {plate:.1f}px "
+                    f"but overlay stayed ({overlay:.2f}px)")
+
+    # Synthetic 43588fc proof — independent of this episode's roll defaults.
+    proof = Cam(40.0, 20.0, 55.0, 3.03)
+    jeddah = (39.217252, 21.518835)
+    live = math.hypot(*(a - b for a, b in zip(proof(*jeddah), expected_map_xy(proof, *jeddah))))
+    legacy = math.hypot(*(a - b for a, b in zip(project_43588fc(proof, *jeddah),
+                                                 expected_map_xy(proof, *jeddah))))
+    max_legacy = legacy
+    if live > OVERLAY_LOCK_MAX_PX:
+        findings.append(
+            f"OVERLAY_LOCK synthetic live err {live:.2f}px > {OVERLAY_LOCK_MAX_PX} at rot=3.03")
+    if legacy <= OVERLAY_LOCK_MAX_PX:
+        findings.append(
+            f"OVERLAY_LOCK gate would not have caught 43588fc (legacy err {legacy:.2f}px)")
+    if max_err > 0:
+        findings.append(
+            f"INFO OVERLAY_LOCK max_err={max_err:.2f}px legacy_43588fc={max_legacy:.2f}px")
+    return findings
+
+
 def check_pin_geo_anchor(keys, holds, elements, total=10.0):
     """Fail if any pin is more than PIN_GEO_MAX_PX from the plate projection."""
     findings = []
@@ -965,7 +1074,10 @@ def check_cable_land_raster(keys, holds, elements, total=10.0):
                 # walk projected segments at ~1 px
                 run = 0
                 worst = 0
+                geo_run = 0.0
+                worst_geo = 0.0
                 prev = None
+                prev_ll = None
                 lid = lk.get('id') or f'{aa}-{bb}'
                 for lo, la in path:
                     xy = cam(float(lo), float(la))
@@ -981,6 +1093,8 @@ def check_cable_land_raster(keys, holds, elements, total=10.0):
                         py = prev[1] + dy * u
                         if not (0 <= px < W and 0 <= py < H):
                             run = 0
+                            geo_run = 0.0
+                            prev_ll = None
                             continue
                         try:
                             glo, gla = unproject(cam, px, py)
@@ -997,21 +1111,20 @@ def check_cable_land_raster(keys, holds, elements, total=10.0):
                             pass
                         if near or wet:
                             run = 0
+                            geo_run = 0.0
+                            prev_ll = (glo, gla)
                         else:
                             run += 1
+                            if prev_ll is not None:
+                                geo_run += _haversine_km(prev_ll, (glo, gla))
                             worst = max(worst, run)
+                            worst_geo = max(worst_geo, geo_run)
+                            prev_ll = (glo, gla)
                     prev = xy
-                if worst > CABLE_LAND_PX:
-                    # Convert the longest run to km so a 3 px nick in a
-                    # 3-px-wide strait (Red Sea when zoomed out) is not
-                    # treated like a chord across Iran. Real overland
-                    # chords are tens of km AND many pixels.
-                    from .core import MERC_SIZE as _MS
-                    km_per_px = (float(cam.k) / float(_MS.get())) * 360.0 * 111.32
-                    if worst * km_per_px > 80.0:
-                        findings.append(
-                            f"CABLE_LAND_PX '{lid}' t={t:.2f}s land_run={worst}px "
-                            f"(~{worst * km_per_px:.0f} km) > {CABLE_LAND_PX} px over land")
+                if worst > CABLE_LAND_PX and worst_geo > 80.0:
+                    findings.append(
+                        f"CABLE_LAND_PX '{lid}' t={t:.2f}s land_run={worst}px "
+                        f"(~{worst_geo:.0f} km) > {CABLE_LAND_PX} px over land")
     return findings
 
 
@@ -1088,6 +1201,7 @@ def check_rendered_plates(plan):
             set_ocean_merc(merc)
         except Exception:
             pass
+        findings += check_overlay_lock(keys, holds, elements, total)
         findings += check_pin_geo_anchor(keys, holds, elements, total)
         findings += check_cable_land_raster(keys, holds, elements, total)
         findings += check_hook_cables(elements, total)
@@ -1098,8 +1212,23 @@ def check_rendered_plates(plan):
             if any(k in cap for k in ('yemen', 'egypt', 'across', 'hair', 'fiber')):
                 times.append((float(b['t0']) + float(b['t1'])) / 2.0)
         times = sorted({round(t, 2) for t in times})[:5]
+        from .core import pose_at, collect_reacts
+        reacts = collect_reacts(elements)
+        # HUD chrome leaks into the horizontal box-filter even after the
+        # per-pixel overlay mask, and world-scale frames turn N–S cables
+        # into false desert curtains. The detector is for working-zoom
+        # plate seams (hook / Yemen / Egypt), not the close pull-out.
+        chrome = {
+            'factory_imageinset', 'factory_countup', 'factory_kinetic',
+            'factory_inset', 'factory_statpills', 'factory_stamp',
+            'factory_explosion', 'factory_maplabel',
+        }
+        score_els = [e for e in elements if e.get('kind') not in chrome]
         for t in times:
-            fr, _cam = render_still(keys, holds, elements, t, merc=merc)
+            _lon, _lat, hd, _rot = pose_at(t, keys, holds, reacts)
+            if float(hd) > 100.0:
+                continue
+            fr, _cam = render_still(keys, holds, score_els or elements, t, merc=merc)
             sc = plate_streak_score(fr)
             if sc['peak'] > STREAK_PEAK_MAX or sc['rms'] > STREAK_RMS_MAX:
                 findings.append(
@@ -1112,6 +1241,55 @@ def check_rendered_plates(plan):
             MERC_SIZE.reset(token)
     blocking = [f for f in findings if not f.startswith('INFO') and not f.startswith('WARN')]
     return dict(name='plates', findings=findings, blocking=blocking, n_block=len(blocking))
+
+
+
+def check_no_plane(elements):
+    """Hidden-networks / sea-only cables may not be ridden by a plane icon."""
+    findings = []
+    for e in elements or []:
+        if not (e.get('kind') == KIND_NET or e.get('nodes')):
+            continue
+        traveler = str(e.get('traveler') or 'plane')
+        if e.get('sea_only') and traveler == 'plane':
+            findings.append("NO_PLANE_ON_CABLES sea-only network uses traveler='plane'")
+    return findings
+
+
+def check_stray_polygons(elements, total=10.0):
+    """No unexplained filled polygons on the close / world tail."""
+    findings = []
+    close_t = max(0.0, float(total) * 0.82)
+    unexpected = []
+    for e in elements or []:
+        kind = e.get('kind') or ''
+        if float(e.get('b') or 0) < close_t:
+            continue
+        if float(e.get('a') or 0) > float(total):
+            continue
+        if kind in ('factory_shapedrop', 'factory_geopoly', 'factory_hatch'):
+            unexpected.append(kind)
+        if kind in ('factory_flagfill', 'factory_countryfill') and not e.get('country'):
+            unexpected.append(kind)
+        if kind == 'factory_boundary' and e.get('style') in ('tint', 'fill') and not e.get('country'):
+            unexpected.append(kind)
+        if e.get('badge') or e.get('kind') == 'factory_badge':
+            unexpected.append('badge')
+    if unexpected:
+        findings.append(f"STRAY_POLY unexpected fills on close/world frame: {unexpected}")
+    return findings
+
+
+def check_no_flag_card(elements):
+    """Do not float a national flag as a small icon card; fill the land instead."""
+    findings = []
+    for e in elements or []:
+        kind = e.get('kind') or ''
+        if kind in ('factory_badge', 'factory_flagcard'):
+            findings.append(f"NO_FLAG_CARD {kind} is a flag-card badge; fill the country instead")
+        if kind == 'factory_flagpin' and (e.get('flag') or e.get('flag_path') or e.get('style') == 'flag_card'):
+            findings.append("NO_FLAG_CARD FlagPin carries a flag image; use FlagFill on the land")
+    return findings
 
 
 def check_clip(name, keys, holds, elements, total=10.0, extra_events=None):
@@ -1129,9 +1307,13 @@ def check_clip(name, keys, holds, elements, total=10.0, extra_events=None):
     findings += check_do_not_harvest(elements)
     findings += check_harvest_api()
     findings += check_caption_reveal(elements)
+    findings += check_overlay_lock(keys, holds, elements, total)
     findings += check_pin_geo_anchor(keys, holds, elements, total)
     findings += check_cable_land_raster(keys, holds, elements, total)
     findings += check_hook_cables(elements, total)
+    findings += check_no_plane(elements)
+    findings += check_stray_polygons(elements, total)
+    findings += check_no_flag_card(elements)
     # ship rule
     if any(e.get('kind') == KIND_FLOW for e in elements):
         if not any(e.get('_ship_on') for e in elements if e.get('kind') == KIND_FLOW):

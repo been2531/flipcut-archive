@@ -33,6 +33,11 @@ KIND_CLOUDS = 'factory_clouds'
 KIND_PARCHMENT = 'factory_parchment'
 KIND_BASEMAP = 'factory_basemap'
 KIND_PATH = 'factory_path'
+KIND_FLAGFILL = 'factory_flagfill'
+KIND_COUNTRYFILL = 'factory_countryfill'
+KIND_MAPLABEL = 'factory_maplabel'
+KIND_COUNTUP = 'factory_countup'
+KIND_IMAGEINSET = 'factory_imageinset'
 
 MONTHS = ['January','February','March','April','May','June',
           'July','August','September','October','November','December']
@@ -501,13 +506,15 @@ def is_partial_word_shown(shown, full):
 def KineticTrail(text, a, b, anchor=None, fs=40, col=None, host=None,
                  font_path=None, stroke=6, weight=None, fit_box=None,
                  shadow=None, lon=None, lat=None, dy=40, dxy=(0, 0), opacity=1.0,
-                 reveal=None):
+                 reveal=None, highlights=None):
     e = dict(kind=KIND_KINETIC, text=str(text), a=a, b=b,
              anchor=anchor or (W / 2, H * 0.58), fs=int(fs),
              col=tuple(col or GOLD), txt=text, layer='top', chrome=True,
              font_path=font_path, stroke=int(stroke), weight=weight,
              shadow=shadow, opacity=float(opacity),
              reveal=str(reveal or 'typewriter'))
+    if highlights:
+        e['highlights'] = [(str(h[0]), tuple(h[1])) for h in highlights if h]
     if lon is not None and lat is not None:
         e['lon'] = float(lon)
         e['lat'] = float(lat)
@@ -518,6 +525,54 @@ def KineticTrail(text, a, b, anchor=None, fs=40, col=None, host=None,
     if fit_box:
         e['fit_box'] = dict(fit_box)
     return _emit(e, host)
+
+
+
+HOOK_RED = (255, 56, 56)
+
+
+def _text_sprite_highlights(line, size=48, col=None, stroke=7, font_path=None,
+                            weight=None, shadow=None, highlights=None):
+    """Render a line, painting highlight substrings (e.g. hook '90%') in red."""
+    col = tuple(col or GOLD)
+    if not highlights:
+        return text_sprite(line, size=size, col=col, stroke=stroke,
+                           font_path=font_path, weight=weight, shadow=shadow)
+    parts = [line]
+    tags = [None]
+    for token, hcol in highlights:
+        nxt_p, nxt_t = [], []
+        for part, tag in zip(parts, tags):
+            if tag is not None or not token or token not in part:
+                nxt_p.append(part); nxt_t.append(tag)
+                continue
+            left, right = part.split(token, 1)
+            if left:
+                nxt_p.append(left); nxt_t.append(None)
+            nxt_p.append(token); nxt_t.append(tuple(hcol))
+            if right:
+                nxt_p.append(right); nxt_t.append(None)
+        parts, tags = nxt_p, nxt_t
+    sprites = []
+    for part, tag in zip(parts, tags):
+        if part == '':
+            continue
+        sprites.append(text_sprite(part, size=size, col=tag or col, stroke=stroke,
+                                   font_path=font_path, weight=weight, shadow=shadow))
+    if not sprites:
+        return text_sprite(line, size=size, col=col, stroke=stroke,
+                           font_path=font_path, weight=weight, shadow=shadow)
+    if len(sprites) == 1:
+        return sprites[0]
+    gap = max(2, int(round(size * 0.04)))
+    w = sum(sp.width for sp in sprites) + gap * (len(sprites) - 1)
+    h = max(sp.height for sp in sprites)
+    out = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    x = 0
+    for sp in sprites:
+        out.alpha_composite(sp, (x, (h - sp.height) // 2))
+        x += sp.width + gap
+    return out
 
 
 def draw_kinetic(fr, view, e, t):
@@ -555,9 +610,9 @@ def draw_kinetic(fr, view, e, t):
         for line in lines:
             if line == '':
                 continue
-            spr = text_sprite(line, size=fs, col=e.get('col') or GOLD, stroke=stroke,
-                              font_path=e.get('font_path'), weight=e.get('weight'),
-                              shadow=e.get('shadow'))
+            spr = _text_sprite_highlights(line, size=fs, col=e.get('col') or GOLD, stroke=stroke,
+                                          font_path=e.get('font_path'), weight=e.get('weight'),
+                                          shadow=e.get('shadow'), highlights=e.get('highlights'))
             if op < 0.999:
                 spr = spr.copy()
                 spr.putalpha(spr.getchannel('A').point(lambda v, o=op: int(v * o)))
@@ -1241,9 +1296,9 @@ def draw_shapedrop(fr, view, e, t):
 
 
 def InsetCard(title, rows, a, b, xy=None, host=None, txt='inset'):
-    """Labeled inset card: title plus up to two name/figure rows (one figure each)."""
+    """Labeled inset card: title plus up to three name/figure rows (one figure each)."""
     clean = []
-    for row in (rows or [])[:2]:
+    for row in (rows or [])[:3]:
         if isinstance(row, (list, tuple)) and len(row) >= 2:
             clean.append((str(row[0]), str(row[1])))
     e = dict(kind=KIND_INSET, title=str(title or ''), rows=clean, a=a, b=b,
@@ -1279,7 +1334,10 @@ def StatPills(items, a, b, x=90, y0=240, host=None, txt='stat_pills'):
     """Up to three chrome pills on the left margin (word + one figure each)."""
     clean = []
     for row in (items or [])[:3]:
-        if isinstance(row, (list, tuple)) and len(row) >= 2:
+        if isinstance(row, dict):
+            clean.append((str(row.get('label') or row.get('name') or ''),
+                          str(row.get('value') or row.get('fig') or row.get('figure') or '')))
+        elif isinstance(row, (list, tuple)) and len(row) >= 2:
             clean.append((str(row[0]), str(row[1])))
     e = dict(kind=KIND_STATPILLS, items=clean, a=a, b=b, x=float(x), y0=float(y0),
              txt=txt, layer='top', chrome=True)
@@ -2802,6 +2860,347 @@ def draw_emblem(fr, view, e, t):
 
 
 
+
+# ---------------------------------------------------------------------------
+# Named-country pack: flag (or tint) clipped to NE admin-0 + on-map label
+# ---------------------------------------------------------------------------
+FLAG_DIR = ROOT / 'assets' / 'flags'
+FLAG_ISO = {
+    'yemen': 'YE', 'egypt': 'EG', 'saudi arabia': 'SA', 'saudi': 'SA',
+    'japan': 'JP', 'china': 'CN', 'india': 'IN', 'france': 'FR',
+    'united kingdom': 'GB', 'uk': 'GB', 'spain': 'ES', 'italy': 'IT',
+    'germany': 'DE', 'brazil': 'BR', 'united states': 'US', 'usa': 'US',
+}
+# Wikimedia Commons SVG → PNG thumbs (public domain / commercial-OK national flags)
+FLAG_URLS = {
+    'YE': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Flag_of_Yemen.svg/1280px-Flag_of_Yemen.svg.png',
+    'EG': 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Flag_of_Egypt.svg/1280px-Flag_of_Egypt.svg.png',
+    'SA': 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Flag_of_Saudi_Arabia.svg/1280px-Flag_of_Saudi_Arabia.svg.png',
+}
+MAPLABEL_SHADOW = dict(dx=2, dy=3, blur=3, col=(0, 0, 0), alpha=200)
+SEA_TINT = (32, 92, 118)
+
+
+def _flag_iso(name):
+    return FLAG_ISO.get(str(name or '').strip().lower())
+
+
+def load_flag(name):
+    """Load a cached national flag PNG, downloading from Wikimedia if needed."""
+    iso = _flag_iso(name) or str(name or '').strip().upper()
+    if not iso:
+        return None
+    FLAG_DIR.mkdir(parents=True, exist_ok=True)
+    path = FLAG_DIR / f'{iso}.png'
+    if not path.is_file():
+        url = FLAG_URLS.get(iso)
+        if not url:
+            return None
+        import urllib.request
+        req = urllib.request.Request(url, headers={'User-Agent': 'GGTFactory/1.0 (flag cache; educational)'})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            path.write_bytes(r.read())
+    try:
+        return Image.open(path).convert('RGBA')
+    except Exception:
+        return None
+
+
+def country_centroid(rings):
+    best, best_a = None, -1.0
+    for ring in rings or []:
+        if len(ring) < 3:
+            continue
+        a = cx = cy = 0.0
+        for (x1, y1), (x2, y2) in zip(ring, ring[1:] + ring[:1]):
+            c = x1 * y2 - x2 * y1
+            a += c
+            cx += (x1 + x2) * c
+            cy += (y1 + y2) * c
+        a *= 0.5
+        if abs(a) > best_a:
+            best_a = abs(a)
+            if abs(a) > 1e-12:
+                best = (cx / (6.0 * a), cy / (6.0 * a))
+            else:
+                best = (float(ring[0][0]), float(ring[0][1]))
+    return best
+
+
+def FlagFill(country, a, b, mode='flag', alpha=0.48, outline=5, host=None, txt=None):
+    """Flag texture (or sea tint) clipped to NE admin-0 rings, plus a thin outline."""
+    from .boundary import country_rings
+    name = str(country or '').strip()
+    rings = country_rings(name)
+    e = dict(kind=KIND_FLAGFILL, country=name, rings=[list(r) for r in rings],
+             a=float(a), b=float(b), mode=str(mode or 'flag'),
+             alpha=float(alpha), outline=int(outline),
+             txt=txt or f'flag:{name}', layer='under', chrome=False,
+             border_pins=False)
+    cen = country_centroid(rings)
+    if cen:
+        e['lon'], e['lat'] = float(cen[0]), float(cen[1])
+    return _emit(e, host)
+
+
+def CountryFill(country, a, b, mode='tint', alpha=0.32, outline=4, col=None, host=None, txt=None):
+    """Light colour fill fallback (seas / when a flag does not fit)."""
+    from .boundary import country_rings
+    name = str(country or '').strip()
+    rings = country_rings(name)
+    e = dict(kind=KIND_COUNTRYFILL, country=name, rings=[list(r) for r in rings],
+             a=float(a), b=float(b), mode=str(mode or 'tint'),
+             alpha=float(alpha), outline=int(outline),
+             col=tuple(col or SEA_TINT),
+             txt=txt or f'tint:{name}', layer='under', chrome=False,
+             border_pins=False)
+    cen = country_centroid(rings)
+    if cen:
+        e['lon'], e['lat'] = float(cen[0]), float(cen[1])
+    return _emit(e, host)
+
+
+def MapLabel(text, lon, lat, a, b, fs=44, col=None, dxy=None, host=None, txt=None):
+    """On-map country/place name, geo-locked through the shared camera."""
+    e = dict(kind=KIND_MAPLABEL, text=str(text or ''), lon=float(lon), lat=float(lat),
+             a=float(a), b=float(b), fs=int(fs), col=tuple(col or WHITE),
+             dxy=tuple(dxy or (0, -42)),
+             font_path=MONTSERRAT_BOLD, weight=900, stroke=0,
+             shadow=dict(MAPLABEL_SHADOW),
+             txt=txt or str(text or 'maplabel'), layer='top', chrome=True)
+    return _emit(e, host)
+
+
+def CountryPack(country, a, b, host=None, mode='flag'):
+    """Outline + flag-or-tint + on-map label for a named country."""
+    dest = host if host is not None else []
+    name = str(country or '').strip()
+    use = str(mode or 'flag')
+    if use == 'tint':
+        CountryFill(name, a, b, mode='tint', host=dest)
+    else:
+        FlagFill(name, a, b, mode='flag', host=dest)
+    e = dest[-1] if dest else {}
+    lon, lat = e.get('lon'), e.get('lat')
+    if lon is None or lat is None:
+        cen = country_centroid(e.get('rings') or [])
+        if cen:
+            lon, lat = cen
+    if lon is not None and lat is not None:
+        MapLabel(name, lon, lat, a, b, host=dest)
+    return dest[-1] if dest else e
+
+
+def _draw_country_poly(fr, view, e, t, flag_im=None, tint=None):
+    if t < e['a'] or t > e['b']:
+        return
+    al, _sc = env(t, e['a'], e['b'], 0.22, 0.18)
+    if al <= 0:
+        return
+    rings = e.get('rings') or []
+    if not rings:
+        return
+    mask = Image.new('L', (W, H), 0)
+    md = ImageDraw.Draw(mask)
+    xs, ys = [], []
+    for ring in rings:
+        from .core import project_path as _pp
+        pts = [(p[0], p[1]) for p in _pp(view, ring)]
+        if len(pts) < 3:
+            continue
+        md.polygon(pts, fill=255)
+        for p in pts:
+            xs.append(p[0]); ys.append(p[1])
+    if not xs:
+        return
+    try:
+        from .searoute import screen_ocean_mask
+        ocean = screen_ocean_mask(view, scale=1.0)
+        marr = np.asarray(mask)
+        marr[ocean] = 0
+        mask = Image.fromarray(marr)
+    except Exception:
+        pass
+    x0 = max(0, int(math.floor(min(xs))) - 2)
+    y0 = max(0, int(math.floor(min(ys))) - 2)
+    x1 = min(W, int(math.ceil(max(xs))) + 2)
+    y1 = min(H, int(math.ceil(max(ys))) + 2)
+    if x1 <= x0 or y1 <= y0:
+        return
+    clip = mask.crop((x0, y0, x1, y1))
+    ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    alpha = float(e.get('alpha') or 0.45) * al
+    if flag_im is not None:
+        tex = flag_im.resize((max(1, x1 - x0), max(1, y1 - y0)), Image.BILINEAR).convert('RGBA')
+        ta = tex.split()[-1]
+        ta = ImageChops.multiply(ta, clip.point(lambda v: int(v * alpha)))
+        tex.putalpha(ta)
+        ov.paste(tex, (x0, y0), tex)
+    else:
+        col = tuple(tint or e.get('col') or SEA_TINT)
+        fill = Image.new('RGBA', (x1 - x0, y1 - y0), col + (int(255 * alpha),))
+        fill.putalpha(clip.point(lambda v: int(v * alpha)))
+        ov.paste(fill, (x0, y0), fill)
+    fr.alpha_composite(ov)
+    try:
+        from .boundary import _glow_outline
+        _glow_outline(fr, view, rings, alpha=al, width=int(e.get('outline') or 5))
+    except Exception:
+        from .core import project_path as _pp
+        d = ImageDraw.Draw(fr)
+        for ring in rings:
+            pts = [(p[0], p[1]) for p in _pp(view, ring)]
+            if len(pts) >= 2:
+                d.line(pts + [pts[0]], fill=(242, 238, 234, int(230 * al)), width=int(e.get('outline') or 5))
+
+
+def draw_flagfill(fr, view, e, t):
+    flag = None
+    if str(e.get('mode') or 'flag') == 'flag':
+        flag = load_flag(e.get('country'))
+    _draw_country_poly(fr, view, e, t, flag_im=flag,
+                       tint=None if flag is not None else SEA_TINT)
+
+
+def draw_countryfill(fr, view, e, t):
+    _draw_country_poly(fr, view, e, t, flag_im=None, tint=e.get('col') or SEA_TINT)
+
+
+LABEL_PILL = {
+    'yemen': (176, 72, 72), 'egypt': (196, 164, 86), 'saudi arabia': (56, 118, 78),
+    'red sea': (36, 96, 128), 'indian ocean': (40, 108, 138),
+    'mediterranean': (48, 112, 146), 'jeddah': (196, 148, 78),
+    'cape': (176, 136, 72), 'cape town': (176, 136, 72),
+}
+
+
+def draw_maplabel(fr, view, e, t):
+    if t < e['a'] or t > e['b']:
+        return
+    al, sc = env(t, e['a'], e['b'], 0.18, 0.16)
+    if al <= 0:
+        return
+    x, y = view(e['lon'], e['lat'])
+    dx, dy = e.get('dxy') or (0, -42)
+    text = str(e.get('text') or '')
+    spr = text_sprite(text, size=int(e.get('fs') or 44),
+                      col=tuple(e.get('col') or WHITE), stroke=int(e.get('stroke') or 0),
+                      font_path=e.get('font_path') or MONTSERRAT_BOLD,
+                      weight=e.get('weight') or 900, shadow=None)
+    pill_col = e.get('pill') or LABEL_PILL.get(text.lower()) or (48, 72, 96)
+    pad_x, pad_y = 22, 12
+    pw, ph = spr.width + pad_x * 2, spr.height + pad_y * 2
+    card = Image.new('RGBA', (pw, ph), (0, 0, 0, 0))
+    d = ImageDraw.Draw(card)
+    d.rounded_rectangle([0, 0, pw - 1, ph - 1], radius=18,
+                        fill=tuple(pill_col) + (int(220 * al),))
+    card.alpha_composite(spr, (pad_x, pad_y))
+    paste(fr, card, x + dx, y + dy, 1.0, sc)
+
+
+
+
+def CountUp(value, a, b, suffix='%', prefix='', label='', fs=160, xy=None,
+            lon=None, lat=None, col=None, host=None, tick=0.45, txt=None):
+    """Big on-map number slam (120–200 px) with a scale overshoot and a tick-up."""
+    try:
+        num = float(str(value).replace('%', '').replace(',', '').strip())
+        if suffix == '' and str(value).strip().endswith('%'):
+            suffix = '%'
+    except ValueError:
+        num = 0.0
+        prefix = str(value)
+        suffix = ''
+    fs = int(fs)
+    fs = max(120, min(200, fs))
+    e = dict(kind=KIND_COUNTUP, value=num, suffix=str(suffix or ''),
+             prefix=str(prefix or ''), label=str(label or ''),
+             fs=fs, xy=tuple(xy or (W / 2, 520)),
+             a=float(a), b=float(b), col=tuple(col or HOOK_RED),
+             tick=float(tick), txt=txt or f'{int(num)}{suffix}',
+             layer='top', chrome=True)
+    if lon is not None and lat is not None:
+        e['lon'] = float(lon)
+        e['lat'] = float(lat)
+    return _emit(e, host)
+
+
+def draw_countup(fr, view, e, t):
+    if t < e['a'] or t > e['b']:
+        return
+    al, sc = env(t, e['a'], e['b'], 0.10, 0.16)
+    if al <= 0:
+        return
+    dur = max(float(e.get('tick') or 0.45), 1e-6)
+    u = ease(min(1.0, (t - e['a']) / dur))
+    shown = int(round(float(e.get('value') or 0) * u))
+    text = f"{e.get('prefix') or ''}{shown}{e.get('suffix') or ''}"
+    age = t - e['a']
+    if age < 0.22:
+        slam = 0.55 + 0.63 * ease(age / 0.22)
+    else:
+        slam = 1.18 - 0.18 * ease(min(1.0, (age - 0.22) / 0.20))
+    if e.get('lon') is not None and e.get('lat') is not None:
+        x, y = view(e['lon'], e['lat'])
+    else:
+        x, y = e.get('xy') or (W / 2, 520)
+    spr = text_sprite(text, size=int(e.get('fs') or 160),
+                      col=tuple(e.get('col') or HOOK_RED), stroke=0,
+                      font_path=MONTSERRAT_BOLD, weight=900,
+                      shadow=dict(dx=3, dy=4, blur=6, col=(0, 0, 0), alpha=210))
+    paste(fr, spr, x, y, al, slam * sc)
+    label = str(e.get('label') or '')
+    if label:
+        lab = text_sprite(label, size=max(28, int((e.get('fs') or 160) * 0.22)),
+                          col=WHITE, stroke=2, font_path=MONTSERRAT_BOLD, weight=700)
+        paste(fr, lab, x, y + spr.height * 0.42, al, sc)
+
+
+def ImageInset(title, image, a, b, xy=None, max_w=460, host=None, txt=None):
+    """Photo / diagram inset (licensed or original plate, never an unchecked archival file)."""
+    e = dict(kind=KIND_IMAGEINSET, title=str(title or ''), image=str(image or ''),
+             a=float(a), b=float(b), xy=tuple(xy or (540, 640)),
+             max_w=int(max_w), txt=txt or str(title or 'inset'),
+             layer='top', chrome=True)
+    return _emit(e, host)
+
+
+def draw_imageinset(fr, view, e, t):
+    if t < e['a'] or t > e['b']:
+        return
+    al, sc = env(t, e['a'], e['b'], 0.20, 0.16)
+    if al <= 0:
+        return
+    path = Path(e.get('image') or '')
+    if not path.is_file():
+        path = ROOT / e.get('image')
+    if not path.is_file():
+        return
+    im = Image.open(path).convert('RGBA')
+    max_w = int(e.get('max_w') or 460)
+    if im.width > max_w:
+        nh = max(1, int(im.height * max_w / im.width))
+        im = im.resize((max_w, nh), Image.BILINEAR)
+    title = str(e.get('title') or '')
+    pad = 18
+    tw, th = im.size
+    card_h = th + pad * 2 + (48 if title else 0)
+    card_w = tw + pad * 2
+    card = Image.new('RGBA', (card_w, card_h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(card)
+    d.rounded_rectangle([0, 0, card_w - 1, card_h - 1], radius=20,
+                        fill=(16, 18, 22, 230), outline=(202, 167, 54, 230), width=3)
+    y0 = pad
+    if title:
+        ts = text_sprite(title[:22], size=28, col=(202, 167, 54), stroke=2)
+        paste(card, ts, card_w / 2, 28, 1, 1)
+        y0 = 52
+    card.alpha_composite(im, (pad, y0))
+    x, y = e.get('xy') or (540, 640)
+    paste(fr, card, x, y, al, sc)
+
+
+
 DRAW = {
     KIND_RINGS: draw_rings,
     KIND_PROP: draw_prop,
@@ -2825,4 +3224,9 @@ DRAW = {
     KIND_CLOUDS: draw_clouds,
     KIND_PARCHMENT: draw_parchment,
     KIND_BASEMAP: draw_basemap,
+    KIND_FLAGFILL: draw_flagfill,
+    KIND_COUNTRYFILL: draw_countryfill,
+    KIND_MAPLABEL: draw_maplabel,
+    KIND_COUNTUP: draw_countup,
+    KIND_IMAGEINSET: draw_imageinset,
 }

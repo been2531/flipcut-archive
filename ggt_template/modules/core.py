@@ -43,12 +43,27 @@ ZOOM_CAP = 0.40
 PAN_ACCEL = 1.2
 EASE_PEAK = 1.875   # smootherstep max |s'| — plan durations so the peak stays in cap
 EASE_ACCEL = 5.77   # smootherstep max |s''|
-HOLD_PAN_H_S = 0.021    # HOLD_DRIFT: legal band 0.004–0.030, above detector floor 0.02
-HOLD_ROT_DEG_S = 0.55   # CAM_TILT_ROLL hold rot (legal 0.05–0.80, was 0.082)
-GLIDE_ROLL_DEG_S = 4.5  # CAM_TILT_ROLL glide bank rate (2.5–8.0)
+HOLD_PAN_H_S = 0.0      # house default: locked dwell (opt-in via harvest-copy)
+HOLD_ROT_DEG_S = 0.0    # house default: no hold bank
+GLIDE_ROLL_DEG_S = 0.0  # house default: no glide roll; opt-in per beat / harvest
+HARVEST_HOLD_PAN_H_S = 0.021
+HARVEST_HOLD_ROT_DEG_S = 0.55
+HARVEST_GLIDE_ROLL_DEG_S = 4.5
 GLIDE_ROLL_PEAK = 12.0  # max |d roll / dt| during a glide
 GLIDE_ROLL_MAX_DEG = 8.0  # cap absolute bank so mid-dive never blacks the corners
 REACT_ZOOM_PEAK = 0.32  # CAM_REACT_DIVE default peak log-zoom rate (under ZOOM_CAP)
+
+
+def motion_rates():
+    """Hold-pan, hold-rot and glide-roll rates. Harvest/copy keeps the frozen look."""
+    try:
+        from .style import is_copy
+        if is_copy():
+            return (HARVEST_HOLD_PAN_H_S, HARVEST_HOLD_ROT_DEG_S, HARVEST_GLIDE_ROLL_DEG_S)
+    except Exception:
+        pass
+    return (HOLD_PAN_H_S, HOLD_ROT_DEG_S, GLIDE_ROLL_DEG_S)
+
 
 CAM_REACT_S = 0.35
 SAFE_X0, SAFE_Y0, SAFE_X1, SAFE_Y1 = 54, 192, 1026, 1480
@@ -208,11 +223,12 @@ class Cam:
         dx = (dx + mw / 2.0) % mw - mw / 2.0
         x = dx / kx + W / 2
         y = (wy(lat) - self.Yc) / ky + H / 2
-        if abs(self.rot) > 1e-4:
+        if abs(self.rot) > 0.05:
             cx, cy = W/2, H/2
-            # crop_basemap rotates the plate with Image.rotate(-rot); a
-            # geographic feature at offset (ddx,ddy) lands at R_{-rot} · v.
-            a = math.radians(-self.rot)
+            # PIL Image.rotate(-rot) matches the standard R_{+rot} matrix in
+            # image coordinates (y-down). The 43588fc a=-rot sign was opposite
+            # the cropped plate and made overlays slide ~2 r sin(rot).
+            a = math.radians(self.rot)
             ddx, ddy = x-cx, y-cy
             x = cx + ddx*math.cos(a) - ddy*math.sin(a)
             y = cy + ddx*math.sin(a) + ddy*math.cos(a)
@@ -264,20 +280,21 @@ def _hold_rot_offset(elapsed, hold_len, taper=_HOLD_TAPER_S):
     elapsed = max(0.0, min(float(elapsed), float(hold_len)))
     cap = GLIDE_ROLL_MAX_DEG
     fade = taper
+    _hold_rot = motion_rates()[1]
     for _ in range(4):
-        peak = min(cap, HOLD_ROT_DEG_S * max(0.0, hold_len - fade))
+        peak = min(cap, _hold_rot * max(0.0, hold_len - fade))
         need = (peak * EASE_PEAK / GLIDE_ROLL_PEAK) if peak > 1e-6 else taper
         fade = max(taper, need)
         if fade > hold_len:
             fade = hold_len
             break
     if hold_len <= fade + 1e-9:
-        peak = min(cap, HOLD_ROT_DEG_S * hold_len * 0.5)
+        peak = min(cap, _hold_rot * hold_len * 0.5)
         return peak * math.sin(math.pi * (elapsed / hold_len))
     grow = hold_len - fade
     if elapsed <= grow:
-        return min(cap, HOLD_ROT_DEG_S * elapsed)
-    peak = min(cap, HOLD_ROT_DEG_S * grow)
+        return min(cap, _hold_rot * elapsed)
+    peak = min(cap, _hold_rot * grow)
     u = (elapsed - grow) / max(fade, 1e-6)
     return peak * (1.0 - ease(u))
 
@@ -306,8 +323,9 @@ def apply_hold_drift(lon, lat, hd, t, keys, holds):
         hold_len = max(0.0, b[0] - a[0])
         dt = _tapered_pan_dt(elapsed, hold_len)
         hd_hold = a[3]
-        off_lo += HOLD_PAN_H_S * dt * hd_hold * 0.92
-        off_la += HOLD_PAN_H_S * dt * hd_hold * 0.39
+        _pan = motion_rates()[0]
+        off_lo += _pan * dt * hd_hold * 0.92
+        off_la += _pan * dt * hd_hold * 0.39
         if a[0] <= t <= b[0]:
             off_rot = _hold_rot_offset(elapsed, hold_len)
         if b[0] >= t:
@@ -471,8 +489,8 @@ def glide_roll(t, keys, holds):
             rot_at[b[0]] = start * (1.0 - u_end)
         else:
             dur = max(1e-6, b[0] - a[0])
-            # peak rate = GLIDE_ROLL_DEG_S * EASE_PEAK ≈ 8.4 °/s (cap 12)
-            mag = min(GLIDE_ROLL_MAX_DEG, GLIDE_ROLL_DEG_S * dur)
+            # peak rate = glide_roll_rate * EASE_PEAK; house default is 0
+            mag = min(GLIDE_ROLL_MAX_DEG, motion_rates()[2] * dur)
             bank = sign * mag
             # hold-rot at this glide's start (drift does not accumulate mid-glide)
             hrot = apply_hold_drift(0.0, 0.0, 1.0, a[0], keys, holds)[3]
@@ -623,9 +641,50 @@ def project_ll(cam, lon, lat):
 
     Every overlay (network cables/pins, labels, boundary, heatmap, flow,
     timeline) must project through Cam.__call__ / this helper so it shares
-    the basemap's wrap (MERC_SIZE) and rotation (Image.rotate(-rot)).
+    the basemap's wrap (MERC_SIZE) and rotation (Image.rotate(-rot) == R_{+rot}).
     """
     return cam(lon, lat)
+
+
+def basemap_project(cam, lon, lat):
+    """Independent plate projection matching crop_basemap wrap + PIL rotate.
+
+    Same math as wrap_b Cam.__call__ after the +rot fix. Kept separate so
+    overlay_lock compares the live camera against this function rather than
+    against a clone of whatever Cam currently does.
+    """
+    kx, ky = axis_k(cam)
+    mw = float(MERC_SIZE.get())
+    dx = wx(float(lon)) - cam.Xc
+    dx = (dx + mw / 2.0) % mw - mw / 2.0
+    x = dx / kx + W / 2.0
+    y = (wy(float(lat)) - cam.Yc) / ky + H / 2.0
+    rot = float(getattr(cam, 'rot', 0) or 0)
+    if abs(rot) > 0.05:
+        cx, cy = W / 2.0, H / 2.0
+        a = math.radians(rot)
+        ddx, ddy = x - cx, y - cy
+        x = cx + ddx * math.cos(a) - ddy * math.sin(a)
+        y = cy + ddx * math.sin(a) + ddy * math.cos(a)
+    return x, y
+
+
+def project_43588fc(cam, lon, lat):
+    """wrap_b formula from commit 43588fc (R_{-rot}). Must disagree when |rot|>0."""
+    kx, ky = axis_k(cam)
+    mw = float(MERC_SIZE.get())
+    dx = wx(float(lon)) - cam.Xc
+    dx = (dx + mw / 2.0) % mw - mw / 2.0
+    x = dx / kx + W / 2.0
+    y = (wy(float(lat)) - cam.Yc) / ky + H / 2.0
+    rot = float(getattr(cam, 'rot', 0) or 0)
+    if abs(rot) > 1e-4:
+        cx, cy = W / 2.0, H / 2.0
+        a = math.radians(-rot)
+        ddx, ddy = x - cx, y - cy
+        x = cx + ddx * math.cos(a) - ddy * math.sin(a)
+        y = cy + ddx * math.sin(a) + ddy * math.cos(a)
+    return x, y
 
 
 def project_path(view, lls):
@@ -863,10 +922,10 @@ def unproject(cam, x, y):
         my = eye[1] + tpar * d[1]
         lon = (mx / float(MERC_SIZE.get()) * 360.0 - 180.0 + 180.0) % 360.0 - 180.0
         return lon, lat_of(my)
-    if abs(cam.rot) > 1e-4:
+    if abs(cam.rot) > 0.05:
         cx, cy = W / 2.0, H / 2.0
-        # Inverse of Cam.__call__ which applies R_{-rot}.
-        a = math.radians(cam.rot)
+        # Inverse of Cam.__call__ which applies R_{+rot}.
+        a = math.radians(-cam.rot)
         dx, dy = x - cx, y - cy
         x = cx + dx * math.cos(a) - dy * math.sin(a)
         y = cy + dx * math.sin(a) + dy * math.cos(a)

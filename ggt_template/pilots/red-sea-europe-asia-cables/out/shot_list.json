@@ -73,20 +73,36 @@
         ],
         "cut_label_stroke": 8,
         "draw_dur": 2.8,
-        "labels": [],
+        "labels": [
+          "jeddah",
+          "aden",
+          "suez"
+        ],
         "cut_t": 19.245936320754716
+      },
+      {
+        "engine": "countup",
+        "action": "countup",
+        "value": 90,
+        "suffix": "%",
+        "label": "Europe–Asia capacity",
+        "fs": 168,
+        "xy": [
+          540,
+          520
+        ]
       }
     ],
     "techniques": [
       "EXIST-8",
-      "1",
       "J",
       "EXIST-7",
       "EXIST-2",
       "A",
       "GGT-2",
       "10",
-      "I"
+      "I",
+      "G"
     ]
   },
   {
@@ -103,7 +119,15 @@
     },
     "caption": "A key cable\ncrossroads",
     "narration": "The Red Sea is a key cable crossroads.",
-    "modules": [],
+    "modules": [
+      {
+        "engine": "extras",
+        "action": "maplabel",
+        "text": "Red Sea",
+        "lon": 38.6,
+        "lat": 20.0
+      }
+    ],
     "techniques": [
       "J",
       "EXIST-3"
@@ -163,12 +187,19 @@
     },
     "caption": "From the\nIndian Ocean",
     "narration": "The lines come out of the Indian Ocean.",
-    "modules": [],
+    "modules": [
+      {
+        "engine": "extras",
+        "action": "maplabel",
+        "text": "Indian Ocean",
+        "lon": 62.0,
+        "lat": 8.0
+      }
+    ],
     "techniques": [
       "J",
       "GGT-2",
-      "EXIST-1",
-      "1"
+      "EXIST-1"
     ]
   },
   {
@@ -185,9 +216,17 @@
     },
     "caption": "Along Yemen’s\ncoast",
     "narration": "They hug the coast of Yemen.",
-    "modules": [],
+    "modules": [
+      {
+        "engine": "extras",
+        "action": "country_pack",
+        "country": "Yemen"
+      }
+    ],
     "techniques": [
-      "J"
+      "J",
+      "GGT-1",
+      "GGT-5"
     ]
   },
   {
@@ -204,9 +243,24 @@
     },
     "caption": "Across Egypt",
     "narration": "Then they cross Egypt to the Mediterranean.",
-    "modules": [],
+    "modules": [
+      {
+        "engine": "extras",
+        "action": "country_pack",
+        "country": "Egypt"
+      },
+      {
+        "engine": "extras",
+        "action": "maplabel",
+        "text": "Mediterranean",
+        "lon": 28.0,
+        "lat": 33.5
+      }
+    ],
     "techniques": [
-      "J"
+      "J",
+      "GGT-1",
+      "GGT-5"
     ]
   },
   {
@@ -235,6 +289,13 @@
         "action": "explosion",
         "at": "jeddah",
         "r": 160
+      },
+      {
+        "engine": "extras",
+        "action": "maplabel",
+        "text": "Jeddah",
+        "lon": 39.217252,
+        "lat": 21.518835
       }
     ],
     "techniques": [
@@ -263,10 +324,31 @@
     },
     "caption": "Three systems\nfailed",
     "narration": "Three systems failed: AAE-1, EIG, and SEACOM.",
-    "modules": [],
+    "modules": [
+      {
+        "engine": "inset",
+        "action": "inset",
+        "title": "Three systems",
+        "rows": [
+          [
+            "AAE-1",
+            "cut"
+          ],
+          [
+            "EIG",
+            "cut"
+          ],
+          [
+            "SEACOM",
+            "cut"
+          ]
+        ]
+      }
+    ],
     "techniques": [
       "J",
-      "10"
+      "10",
+      "F"
     ]
   },
   {
@@ -283,9 +365,23 @@
     },
     "caption": "25% of\nAsia–Europe traffic",
     "narration": "About twenty-five percent of Asia–Europe traffic was affected.",
-    "modules": [],
+    "modules": [
+      {
+        "engine": "countup",
+        "action": "countup",
+        "value": 25,
+        "suffix": "%",
+        "label": "Asia–Europe traffic",
+        "fs": 168,
+        "xy": [
+          540,
+          520
+        ]
+      }
+    ],
     "techniques": [
-      "J"
+      "J",
+      "G"
     ]
   },
   {
@@ -302,12 +398,19 @@
     },
     "caption": "Longer detours",
     "narration": "Operators rushed traffic onto longer detours.",
-    "modules": [],
+    "modules": [
+      {
+        "engine": "extras",
+        "action": "maplabel",
+        "text": "Cape",
+        "lon": 18.433042,
+        "lat": -33.918065
+      }
+    ],
     "techniques": [
       "J",
       "11",
       "GGT-2",
-      "1",
       "EXIST-1"
     ]
   },
@@ -365,11 +468,22 @@
     },
     "caption": "Hair-thin\nglass fibers",
     "narration": "The internet still depends on hair-thin glass fibers on one narrow sea floor.",
-    "modules": [],
+    "modules": [
+      {
+        "engine": "extras",
+        "action": "image_inset",
+        "title": "Glass fiber",
+        "image": "assets/graphics/fiber_cross_section.png",
+        "xy": [
+          540,
+          640
+        ],
+        "max_w": 460
+      }
+    ],
     "techniques": [
       "J",
       "18",
-      "1",
       "EXIST-2"
     ]
   },
@@ -387,7 +501,20 @@
     },
     "caption": "Still this sea",
     "narration": "Still this sea.",
-    "modules": [],
+    "modules": [
+      {
+        "engine": "countup",
+        "action": "countup",
+        "value": 90,
+        "suffix": "%",
+        "label": "Europe–Asia capacity",
+        "fs": 168,
+        "xy": [
+          540,
+          520
+        ]
+      }
+    ],
     "techniques": [
       "J",
       "18",

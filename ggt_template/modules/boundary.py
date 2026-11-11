@@ -21,6 +21,7 @@ PIN_RED = (200, 30, 30)
 OUTLINE_WHITE = (242, 238, 234)  # #F2EEEA political outline
 FACTION = {
     'japan': FILL_CRIMSON,
+    'neutral': (180, 140, 70),
     'red': FILL_CRIMSON,
     'ussr': (161, 162, 27),      # #A1A21B yellow-green faction land
     'yellow': (161, 162, 27),
@@ -410,13 +411,17 @@ def _glow_outline(fr, view, rings, alpha=1.0, width=4, thick=False,
         radius = 1.6 if CROP_MODE.get() == 'legacy_a' else 3.2
         rim = rim.filter(ImageFilter.GaussianBlur(radius=radius))
     fr.alpha_composite(rim)
-def FactionTint(rings, a, b, faction='japan', alpha=0.70, host=None, txt='tint',
+def FactionTint(rings, a, b, faction=None, alpha=0.70, host=None, txt='tint',
                 border_pins=True, texture=False, outline_width=None,
                 thick_outline=False, lab_target=None, outline_style=None,
                 outline_rings=None, blend='alpha', col=None, outline=4,
                 pin_ll=None, marker_d=50, dot_ll=None, dot_d=20,
                 dot_style='solid'):
-    col = col or FACTION.get(faction, FACTION['japan'])
+    if col is None:
+        faction = faction or 'neutral'
+        col = FACTION.get(faction) or FACTION['neutral']
+    else:
+        faction = faction or 'custom'
     if outline_style is None:
         from .core import CROP_MODE
         outline_style = 'soft' if CROP_MODE.get() == 'legacy_a' else 'white'

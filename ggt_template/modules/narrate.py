@@ -23,7 +23,7 @@ SR = 48000
 BGM_PATH = '/workspace/next6/bgm/loop75-a.wav'
 GAP_S = 0.28
 BED_REL_DB = -19.0
-DUCK_DB = 2.0
+DUCK_DB = 0.0  # BED_REL_DB already is the under-voice target (-19)
 TARGET_LUFS = -14.0
 
 
@@ -187,6 +187,10 @@ def _sfx_bank(n, rng):
     n2 = noise(0.7)
     n2 = n2 - np.convolve(n2, np.ones(60) / 60, 'same')
     S['whooshL'] = box(n2, 8) * np.sin(np.pi * t(0.7) / 0.7) ** 2
+    # Distinct graphic-entrance colours (same family, different spectrum)
+    S['boom'] = S['stamp'] * 0.85 + 0.15 * box(noise(0.6), 8) * np.exp(-ts * 12)
+    S['fill'] = box(noise(0.28), 10) * np.sin(np.pi * t(0.28) / 0.28) ** 2
+    S['label'] = np.sin(2 * np.pi * (660 + 220 * t(0.05)) * t(0.05)) * env(0.05, 0.001, 70)
     return S
 
 
