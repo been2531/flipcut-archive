@@ -405,3 +405,205 @@ def screen_ocean_mask(cam, scale=0.5):
         _MASK_CACHE.clear()
     _MASK_CACHE[key] = mask
     return mask
+
+
+# ---------------------------------------------------------------------------
+# Offshore clearance: a thick (12 px + glow) cable drawn on a coast-hugging
+# centreline reads as "on land" at continental zoom (1536 t=29.7 Cape detour).
+# Push interior vertices out to a clearance, ramped down near the landings.
+# ---------------------------------------------------------------------------
+
+_EDT = None
+
+
+def _edt():
+    """Nearest-land index for every 0.25° ocean cell (same basemap mask as A*)."""
+    global _EDT
+    if _EDT is None:
+        from scipy.ndimage import distance_transform_edt
+        g = _grid()
+        _, idx = distance_transform_edt(g['ocean'], return_indices=True)
+        _EDT = idx
+    return _EDT
+
+
+def land_dist_km(lon, lat):
+    """(km to nearest basemap land, nearest land (lon, lat)). 0 on land."""
+    g = _grid()
+    i, j = _idx(float(lon), float(lat), g['lons'], g['lats'])
+    if i is None:
+        return float('inf'), None
+    if not g['ocean'][j, i]:
+        return 0.0, (float(lon), float(lat))
+    idx = _edt()
+    jj, ii = int(idx[0, j, i]), int(idx[1, j, i])
+    q = (float(g['lons'][ii]), float(g['lats'][jj]))
+    # cell centre → coast is ~half a cell closer than the land cell centre
+    return max(0.0, _haversine((float(lon), float(lat)), q) - 0.5 * STEP * 111.0), q
+
+
+def push_offshore(path, clear_km=110.0, ramp=0.5):
+    """Move interior vertices away from the nearest coast until clear_km.
+
+    Clearance ramps to 0 at the landings (lim = ramp × distance to the nearer
+    endpoint) so cables still come ashore at their cities. A vertex only moves
+    if the move strictly increases its coast distance, so narrow seas (Red Sea,
+    Bab-el-Mandeb) centre instead of jumping onto the opposite shore.
+    """
+    if not path or len(path) < 3:
+        return list(path or [])
+    a, b = tuple(path[0]), tuple(path[-1])
+    out = [a]
+    for p in path[1:-1]:
+        p = (float(p[0]), float(p[1]))
+        lim = min(float(clear_km), ramp * min(_haversine(p, a), _haversine(p, b)))
+        if lim < 8.0:
+            out.append(p)
+            continue
+        d, q = land_dist_km(*p)
+        if d >= lim or q is None:
+            out.append(p)
+            continue
+        kx = 111.32 * max(0.2, math.cos(math.radians(p[1])))
+        vx, vy = (p[0] - q[0]) * kx, (p[1] - q[1]) * 111.32
+        n = math.hypot(vx, vy)
+        if n < 1e-6:
+            out.append(p)
+            continue
+        ux, uy = vx / n, vy / n
+        best, bestd = p, d
+        need = lim - d
+        for k in range(1, 13):
+            s = need * k / 8.0
+            c = (p[0] + ux * s / kx, p[1] + uy * s / 111.32)
+            dc, _ = land_dist_km(*c)
+            if dc > bestd + 1e-6:
+                best, bestd = c, dc
+            if dc >= lim:
+                break
+        out.append(best)
+    out.append(b)
+    # resample to ~15 km spacing, then low-pass so pushed vertices on the
+    # 0.25° grid do not zig-zag or hook (Gulf of Suez mouth); never onto land
+    dense = [out[0]]
+    for p, q in zip(out, out[1:]):
+        n = max(1, int(_haversine(p, q) / 15.0))
+        for k in range(1, n + 1):
+            dense.append((p[0] + (q[0] - p[0]) * k / n, p[1] + (q[1] - p[1]) * k / n))
+    for _ in range(6):
+        nxt = [dense[0]]
+        for i in range(1, len(dense) - 1):
+            c = (0.25 * dense[i - 1][0] + 0.5 * dense[i][0] + 0.25 * dense[i + 1][0],
+                 0.25 * dense[i - 1][1] + 0.5 * dense[i][1] + 0.25 * dense[i + 1][1])
+            nxt.append(c if is_ocean(*c) or not is_ocean(*dense[i]) else dense[i])
+        nxt.append(dense[-1])
+        dense = nxt
+    out = dense
+    # light Chaikin pass so the pushed vertices do not zig-zag; keep endpoints
+    sm = [out[0]]
+    for p, q in zip(out, out[1:]):
+        sm.append((0.75 * p[0] + 0.25 * q[0], 0.75 * p[1] + 0.25 * q[1]))
+        sm.append((0.25 * p[0] + 0.75 * q[0], 0.25 * p[1] + 0.75 * q[1]))
+    sm.append(out[-1])
+    keep = [sm[0]]
+    for p in sm[1:-1]:
+        if land_dist_km(*p)[0] <= 0.0:
+            continue
+        if _haversine(keep[-1], p) < 10.0:
+            continue
+        keep.append(p)
+    keep.append(sm[-1])
+    return keep
+
+
+_DIST_KM = None
+
+
+def _dist_km_grid():
+    """Approx km from each ocean cell to the nearest basemap land cell."""
+    global _DIST_KM
+    if _DIST_KM is None:
+        from scipy.ndimage import distance_transform_edt
+        g = _grid()
+        coslat = np.cos(np.radians(g['lats']))[:, None]
+        # anisotropic cells: lon step shrinks with latitude; use the mean row scale
+        d = distance_transform_edt(g['ocean'], sampling=(1.0, float(np.mean(coslat))))
+        _DIST_KM = d * STEP * 111.0
+    return _DIST_KM
+
+
+def sea_path_clear(lon1, lat1, lon2, lat2, clear_km=110.0):
+    """A* over the 0.25° ocean grid with a coast-clearance cost.
+
+    Each step costs km × (1 + 4·max(0, 1 − d/clear)), so the route keeps
+    ≥ clear_km offshore where the sea allows and centres in narrow seas
+    (Red Sea, Gibraltar) instead of hugging one coast. Smoothed afterwards
+    with the land-safe Chaikin pass.
+    """
+    key = ('clear', round(lon1, 2), round(lat1, 2), round(lon2, 2), round(lat2, 2), round(clear_km))
+    if key in _PATH_MEMO:
+        return list(_PATH_MEMO[key])
+    g = _grid()
+    ocean, lons, lats = g['ocean'], g['lons'], g['lats']
+    dist = _dist_km_grid()
+    Hh, Ww = ocean.shape
+    s = _snap_ocean(lon1, lat1)
+    e = _snap_ocean(lon2, lat2)
+    si, sj = _idx(s[0], s[1], lons, lats)
+    ei, ej = _idx(e[0], e[1], lons, lats)
+    if si is None or ei is None:
+        return sea_path(lon1, lat1, lon2, lat2)
+    start, goal = (si, sj), (ei, ej)
+
+    def heur(i, j):
+        return _haversine((lons[i], lats[j]), (lons[ei], lats[ej]))
+
+    frontier = [(heur(*start), 0.0, start, None)]
+    came, cost = {}, {start: 0.0}
+    neigh = [(-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (-1, 1), (1, -1), (1, 1)]
+    found, guard = False, 0
+    cl = max(1.0, float(clear_km))
+    while frontier and guard < 600000:
+        guard += 1
+        _f, gc_, node, parent = heapq.heappop(frontier)
+        if node in came:
+            continue
+        came[node] = parent
+        if node == goal:
+            found = True
+            break
+        i, j = node
+        for di, dj in neigh:
+            ni, nj = (i + di) % Ww, j + dj
+            if not (0 <= nj < Hh) or not ocean[nj, ni]:
+                continue
+            step = _haversine((lons[i], lats[j]), (lons[ni], lats[nj]))
+            pen = 1.0 + 4.0 * max(0.0, 1.0 - float(dist[nj, ni]) / cl)
+            ng = gc_ + step * pen
+            nxt = (ni, nj)
+            if ng < cost.get(nxt, 1e18):
+                cost[nxt] = ng
+                heapq.heappush(frontier, (ng + heur(ni, nj), ng, nxt, node))
+    if not found:
+        return sea_path(lon1, lat1, lon2, lat2)
+    chain, n = [], goal
+    while n is not None:
+        chain.append((float(lons[n[0]]), float(lats[n[1]])))
+        n = came.get(n)
+    chain.reverse()
+    # thin the staircase: keep every 3rd cell, then land-safe smoothing
+    thin = chain[::3]
+    if thin[-1] != chain[-1]:
+        thin.append(chain[-1])
+    path = [(float(lon1), float(lat1))] + thin + [(float(lon2), float(lat2))]
+    path = smooth_sea_path(path, iterations=3)
+    _PATH_MEMO[key] = path
+    return path
+
+
+def sea_chain_clear(lls, clear_km=110.0):
+    path = []
+    for a, b in zip(lls, lls[1:]):
+        seg = sea_path_clear(a[0], a[1], b[0], b[1], clear_km=clear_km)
+        path.extend(seg[1:] if path else seg)
+    return path or list(lls)

@@ -70,13 +70,21 @@ FIX_RULES = {
     'first_graphic_t': 'first_graphic_earlier',
     'first_text_t': 'first_graphic_earlier',
     'hook_big_text_t': 'first_graphic_earlier',
-    'pan_h_s_median': 'cam_speed_scale',
-    'zoom_pct_s_median': 'cam_speed_scale',
+    # Owner rule: camera stays locked or one slow single-direction move —
+    # pan/zoom fingerprint deltas are advisory only, never auto-fixed.
+    'pan_h_s_median': None,
+    'zoom_pct_s_median': None,
     'cam_moves_per_10s': None,         # shot structure — human
     'cut_rate_per_10s': None,          # script structure — human
     'big_text_cards_per_min': None,    # needs a number card in the story
     'entrances_per_10s': None,
 }
+
+# Reported, never queued, never ratcheted, never escalated (owner rule /
+# script structure). labels_per_frame is NOT here: it is a blocking gate
+# (render_gates.check_label_density).
+ADVISORY_ONLY = {'pan_h_s_median', 'zoom_pct_s_median', 'cam_moves_per_10s',
+                 'cut_rate_per_10s', 'entrances_per_10s'}
 
 # Only score metrics both sides measure the same way.
 SCORED = ('cut_rate_per_10s', 'text_h_frac', 'labels_per_frame', 'first_text_t',

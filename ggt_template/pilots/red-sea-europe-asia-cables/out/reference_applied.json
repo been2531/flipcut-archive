@@ -142,10 +142,10 @@
       "title": "CLOSE_PULLOUT — last beat hd ≥ 1.8× previous, glide ≥ 0.75 s",
       "status": "applied",
       "ok": true,
-      "note": "close hd ratio 2.71 (need ≥ 1.8), last hop 6.51s",
+      "note": "close hd ratio 2.71 (need ≥ 1.8), last hop 6.81s",
       "measured": {
         "pull_ratio": 2.7083333333333335,
-        "last_hop_s": 6.505187999999997
+        "last_hop_s": 6.807432791773536
       }
     },
     {
@@ -167,7 +167,7 @@
       "title": "Orthogonal network layers — E–W colour 1, then N–S colour 2 delayed 0.80 s",
       "status": "applied",
       "ok": true,
-      "note": "orthogonal=True; orange_frac=0.0183 teal_frac=0.3627",
+      "note": "orthogonal=True; orange_frac=0.0171 teal_frac=0.1460",
       "measured": {}
     },
     {
@@ -235,7 +235,7 @@
       "title": "Caption band kept clear; kinetic chrome sits near 67 % H (1288)",
       "status": "applied",
       "ok": true,
-      "note": "15 captions fs=[80] y=[1288.0] col=[(255, 255, 255)] still_y=1304",
+      "note": "15 captions fs=[80] y=[1288.0] col=[(255, 255, 255)] still_y=1301",
       "measured": {
         "caption_y": [
           1288.0,
@@ -271,9 +271,9 @@
           80,
           80
         ],
-        "still_caption_y": 1304,
+        "still_caption_y": 1301,
         "still_caption_span": [
-          1304,
+          1301,
           1180,
           1519
         ]
@@ -377,7 +377,7 @@
       "title": "HOLD_DRIFT small pan, no hold zoom",
       "status": "applied",
       "ok": true,
-      "note": "6 true hold(s) (HOLD_DRIFT, no orbit)",
+      "note": "7 true hold(s) (HOLD_DRIFT, no orbit)",
       "measured": {}
     },
     {
@@ -745,32 +745,32 @@
         "ok": true,
         "ours": {
           "ocean": {
-            "n": 429106,
-            "L": 28.19,
-            "a": -3.72,
-            "b": -22.37,
-            "sat": 0.7594,
-            "contrast": 18.26,
+            "n": 401861,
+            "L": 28.31,
+            "a": -3.94,
+            "b": -22.03,
+            "sat": 0.7553,
+            "contrast": 19.1,
             "rgb": [
-              25.4,
-              70.4,
-              100.8
+              25.8,
+              70.8,
+              100.6
             ]
           },
           "land": {
-            "n": 1036087,
-            "L": 62.04,
-            "a": -3.77,
-            "b": 25.98,
-            "sat": 0.4465,
-            "contrast": 70.02,
+            "n": 1076130,
+            "L": 57.61,
+            "a": -3.15,
+            "b": 24.6,
+            "sat": 0.4503,
+            "contrast": 54.57,
             "rgb": [
-              162.2,
-              153.1,
-              106.4
+              149.6,
+              140.4,
+              97.0
             ]
           },
-          "contrast": 74.01
+          "contrast": 62.48
         },
         "ocean_note": "within tolerance",
         "land_note": "within tolerance"
@@ -781,32 +781,32 @@
         "ok": true,
         "ours": {
           "ocean": {
-            "n": 441922,
-            "L": 28.57,
-            "a": -3.83,
-            "b": -22.28,
-            "sat": 0.7534,
-            "contrast": 18.83,
+            "n": 447102,
+            "L": 28.78,
+            "a": -4.05,
+            "b": -22.13,
+            "sat": 0.7518,
+            "contrast": 18.88,
             "rgb": [
-              26.3,
-              71.3,
-              101.7
+              26.5,
+              71.9,
+              101.9
             ]
           },
           "land": {
-            "n": 1045490,
-            "L": 62.95,
-            "a": -3.8,
-            "b": 26.27,
-            "sat": 0.4449,
-            "contrast": 70.45,
+            "n": 1068614,
+            "L": 58.0,
+            "a": -3.24,
+            "b": 24.92,
+            "sat": 0.4505,
+            "contrast": 54.21,
             "rgb": [
-              164.8,
-              155.6,
-              108.2
+              150.6,
+              141.4,
+              97.4
             ]
           },
-          "contrast": 74.26
+          "contrast": 61.12
         },
         "ocean_note": "within tolerance",
         "land_note": "within tolerance"
@@ -817,32 +817,32 @@
         "ok": true,
         "ours": {
           "ocean": {
-            "n": 326787,
-            "L": 27.58,
-            "a": -3.49,
-            "b": -22.38,
-            "sat": 0.7647,
-            "contrast": 18.12,
+            "n": 329510,
+            "L": 27.73,
+            "a": -3.61,
+            "b": -22.3,
+            "sat": 0.7631,
+            "contrast": 18.25,
             "rgb": [
-              24.4,
-              68.9,
-              99.4
+              24.7,
+              69.3,
+              99.6
             ]
           },
           "land": {
-            "n": 1123206,
-            "L": 60.98,
-            "a": -2.39,
-            "b": 25.45,
-            "sat": 0.4336,
-            "contrast": 70.15,
+            "n": 1133218,
+            "L": 56.17,
+            "a": -1.9,
+            "b": 24.19,
+            "sat": 0.4408,
+            "contrast": 54.09,
             "rgb": [
-              161.0,
-              149.7,
-              104.7
+              147.2,
+              136.0,
+              94.2
             ]
           },
-          "contrast": 72.58
+          "contrast": 60.15
         },
         "ocean_note": "within tolerance",
         "land_note": "within tolerance"
@@ -853,32 +853,32 @@
         "ok": true,
         "ours": {
           "ocean": {
-            "n": 681656,
-            "L": 22.77,
-            "a": -0.45,
-            "b": -23.74,
-            "sat": 0.8108,
-            "contrast": 14.51,
+            "n": 693879,
+            "L": 23.16,
+            "a": -0.73,
+            "b": -23.57,
+            "sat": 0.8067,
+            "contrast": 15.33,
             "rgb": [
-              17.7,
-              56.7,
-              89.7
+              18.3,
+              57.7,
+              90.4
             ]
           },
           "land": {
-            "n": 843739,
-            "L": 52.62,
-            "a": -8.2,
-            "b": 27.01,
-            "sat": 0.5266,
-            "contrast": 67.01,
+            "n": 880600,
+            "L": 50.1,
+            "a": -7.96,
+            "b": 25.92,
+            "sat": 0.5256,
+            "contrast": 54.01,
             "rgb": [
-              129.7,
-              130.8,
-              80.9
+              122.0,
+              123.5,
+              76.1
             ]
           },
-          "contrast": 67.85
+          "contrast": 57.74
         },
         "ocean_note": "within tolerance",
         "land_note": "within tolerance"
@@ -889,32 +889,32 @@
         "ok": true,
         "ours": {
           "ocean": {
-            "n": 579438,
-            "L": 23.8,
-            "a": -1.01,
-            "b": -23.6,
-            "sat": 0.8028,
-            "contrast": 16.09,
+            "n": 532471,
+            "L": 24.1,
+            "a": -1.29,
+            "b": -23.39,
+            "sat": 0.799,
+            "contrast": 16.64,
             "rgb": [
-              19.0,
-              59.3,
-              92.0
+              19.5,
+              60.1,
+              92.4
             ]
           },
           "land": {
-            "n": 839905,
-            "L": 41.46,
-            "a": -9.25,
-            "b": 23.32,
-            "sat": 0.5625,
-            "contrast": 59.97,
+            "n": 903412,
+            "L": 41.99,
+            "a": -9.06,
+            "b": 23.03,
+            "sat": 0.556,
+            "contrast": 52.34,
             "rgb": [
-              97.7,
-              103.4,
-              60.3
+              98.3,
+              104.1,
+              61.7
             ]
           },
-          "contrast": 59.43
+          "contrast": 54.58
         },
         "ocean_note": "within tolerance",
         "land_note": "within tolerance"
@@ -1035,44 +1035,44 @@
           "shot_type": "corridor"
         },
         {
-          "hd": 45.71136063474818,
+          "hd": 66.46062637318745,
           "lat": 15.93115305469318,
           "source_px": [
-            1782.6,
-            3047.4
+            2591.8,
+            4430.7
           ],
           "output_px": [
             1080,
             1920
           ],
           "source_per_output": {
-            "w": 1.651,
-            "h": 1.587,
-            "min": 1.587
+            "w": 2.4,
+            "h": 2.308,
+            "min": 2.308
           },
-          "merc_sample_per_output_h": 1.32,
-          "limiting": 1.32,
+          "merc_sample_per_output_h": 1.92,
+          "limiting": 1.92,
           "id": "yemen",
           "shot_type": "corridor"
         },
         {
-          "hd": 40.536642604403724,
+          "hd": 63.67324363090696,
           "lat": 28.5,
           "source_px": [
-            1729.7,
-            2702.4
+            2717.0,
+            4244.9
           ],
           "output_px": [
             1080,
             1920
           ],
           "source_per_output": {
-            "w": 1.602,
-            "h": 1.408,
-            "min": 1.408
+            "w": 2.516,
+            "h": 2.211,
+            "min": 2.211
           },
-          "merc_sample_per_output_h": 1.281,
-          "limiting": 1.281,
+          "merc_sample_per_output_h": 2.013,
+          "limiting": 2.013,
           "id": "egypt",
           "shot_type": "corridor"
         },
@@ -1224,48 +1224,48 @@
           "shot_type": "close"
         },
         {
-          "hd": 58.66316834705555,
+          "hd": 55.0,
           "lat": 20.0,
           "source_px": [
-            2341.1,
-            3910.9
+            2194.9,
+            3666.7
           ],
           "output_px": [
             1080,
             1920
           ],
           "source_per_output": {
-            "w": 2.168,
-            "h": 2.037,
-            "min": 2.037
+            "w": 2.032,
+            "h": 1.91,
+            "min": 1.91
           },
-          "merc_sample_per_output_h": 1.734,
-          "limiting": 1.734,
+          "merc_sample_per_output_h": 1.626,
+          "limiting": 1.626,
           "id": "loop",
           "shot_type": "close"
         }
       ],
       "frame_min": {
-        "t": 13.5,
-        "hd": 40.78472852776228,
-        "lat": 27.861685604413008,
+        "t": 19.667,
+        "hd": 44.46010479364473,
+        "lat": 18.215462096275985,
         "source_px": [
-          1730.0,
-          2719.0
+          1755.2,
+          2964.0
         ],
         "output_px": [
           1080,
           1920
         ],
         "source_per_output": {
-          "w": 1.602,
-          "h": 1.416,
-          "min": 1.416
+          "w": 1.625,
+          "h": 1.544,
+          "min": 1.544
         },
-        "merc_sample_per_output_h": 1.281,
-        "limiting": 1.281
+        "merc_sample_per_output_h": 1.3,
+        "limiting": 1.3
       },
-      "frame_min_limiting": 1.281,
+      "frame_min_limiting": 1.3,
       "ok": true,
       "sampled_hz": 30
     }

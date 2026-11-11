@@ -1476,7 +1476,7 @@ def ColorGrade(preset='brazil_warm', a=0, b=10, host=None, **override):
              txt=f'grade:{preset}')
     for k in ('saturation', 'contrast', 'brightness', 'land_mix', 'sea_mix',
               'land_tint', 'sea_tint', 'shade_floor', 'land_lab', 'sea_lab',
-              'desaturate_land'):
+              'desaturate_land', 'land_shoulder'):
         if k in override:
             e[k] = override[k]
     return _emit(e, host)
@@ -1596,6 +1596,16 @@ def draw_grade(fr, view, e, t):
         floor = float(preset.get('shade_floor') or 0.52)
         shade = np.clip(0.62 + 0.48 * (shade / (2.4 * sstd)), floor, 1.22)
         rgb = rgb * shade[:, :, None]
+    knee = e.get('land_shoulder')
+    if knee and ocean is not None:
+        # Highlight shoulder on land: bright desert (>200) next to dark lakes
+        # reads as stray white text and fights the white labels/captions.
+        k = float(knee)
+        l2 = rgb[:, :, 0] * 0.299 + rgb[:, :, 1] * 0.587 + rgb[:, :, 2] * 0.114
+        hi = (~ocean) & (l2 > k)
+        if hi.any():
+            tgt = k + (l2[hi] - k) * 0.35
+            rgb[hi] = rgb[hi] * (tgt / np.maximum(l2[hi], 1e-3))[:, None]
     rgb = np.clip(rgb, 0, 255)
     if al < 0.999:
         orig = arr[:, :, :3].astype(np.float32)
@@ -2971,13 +2981,31 @@ def MapLabel(text, lon, lat, a, b, fs=44, col=None, dxy=None, host=None, txt=Non
     return _emit(e, host)
 
 
-def CountryPack(country, a, b, host=None, mode='flag'):
-    """Outline + flag-or-tint + on-map label for a named country."""
+# Light country tints (flag-derived). A flag texture on a near-rectangular
+# country (Egypt) read as a small floating card in the 1536 render.
+COUNTRY_TINT = {
+    'egypt': (232, 70, 80), 'yemen': (232, 70, 80), 'saudi arabia': (70, 170, 110),
+    'eritrea': (90, 160, 230), 'djibouti': (110, 180, 235), 'somalia': (90, 160, 230),
+    'sudan': (232, 70, 80),
+}
+
+
+def country_tint(name):
+    return COUNTRY_TINT.get(str(name or '').strip().lower(), (236, 96, 96))
+
+
+def CountryPack(country, a, b, host=None, mode='tint'):
+    """Outline + flag-or-tint + on-map label for a named country.
+
+    Default is a light tint over the full land polygon with a draw-on
+    outline; mode='flag' keeps the old flag texture (harvest/demo use).
+    """
     dest = host if host is not None else []
     name = str(country or '').strip()
-    use = str(mode or 'flag')
+    use = str(mode or 'tint')
     if use == 'tint':
-        CountryFill(name, a, b, mode='tint', host=dest)
+        CountryFill(name, a, b, mode='tint', alpha=0.42, col=country_tint(name), host=dest)
+        dest[-1]['outline_anim'] = 0.8
     else:
         FlagFill(name, a, b, mode='flag', host=dest)
     e = dest[-1] if dest else {}
@@ -3040,8 +3068,14 @@ def _draw_country_poly(fr, view, e, t, flag_im=None, tint=None):
         col = tuple(tint or e.get('col') or SEA_TINT)
         fill = Image.new('RGBA', (x1 - x0, y1 - y0), col + (int(255 * alpha),))
         fill.putalpha(clip.point(lambda v: int(v * alpha)))
-        ov.paste(fill, (x0, y0), fill)
+        if e.get('outline_anim'):
+            ov.paste(fill, (x0, y0))      # true alpha (mask-paste squared it: ~0.18)
+        else:
+            ov.paste(fill, (x0, y0), fill)  # legacy look (approved stills)
     fr.alpha_composite(ov)
+    if e.get('outline_anim'):
+        _draw_outline_on(fr, view, e, t, rings, al)
+        return
     try:
         from .boundary import _glow_outline
         _glow_outline(fr, view, rings, alpha=al, width=int(e.get('outline') or 5))
@@ -3052,6 +3086,30 @@ def _draw_country_poly(fr, view, e, t, flag_im=None, tint=None):
             pts = [(p[0], p[1]) for p in _pp(view, ring)]
             if len(pts) >= 2:
                 d.line(pts + [pts[0]], fill=(242, 238, 234, int(230 * al)), width=int(e.get('outline') or 5))
+
+
+def _draw_outline_on(fr, view, e, t, rings, al):
+    """Country outline that draws itself on over e['outline_anim'] seconds."""
+    from .core import project_path as _pp, partial as _partial
+    dur = max(0.1, float(e.get('outline_anim') or 0.8))
+    u = ease(min(1.0, max(0.0, (t - float(e['a'])) / dur)))
+    if u <= 0:
+        return
+    w = int(e.get('outline') or 5)
+    d = ImageDraw.Draw(fr, 'RGBA')
+    big = sorted(rings, key=lambda r: -len(r))
+    for ring in big:
+        pts = [(p[0], p[1]) for p in _pp(view, ring)]
+        if len(pts) < 3:
+            continue
+        xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
+        if max(xs) - min(xs) < 6 and max(ys) - min(ys) < 6:
+            continue
+        Q = _partial(pts + [pts[0]], u)
+        if len(Q) < 2:
+            continue
+        d.line(Q, fill=(20, 12, 10, int(150 * al)), width=w + 4, joint='curve')
+        d.line(Q, fill=(255, 255, 255, int(235 * al)), width=w, joint='curve')
 
 
 def draw_flagfill(fr, view, e, t):
@@ -3129,11 +3187,22 @@ def CountUp(value, a, b, suffix='%', prefix='', label='', fs=160, xy=None,
              fs=fs, xy=tuple(xy or (W / 2, 520)),
              a=float(a), b=float(b), col=tuple(col or HOOK_RED),
              tick=float(tick), txt=txt or f'{int(num)}{suffix}',
-             layer='top', chrome=True)
+             layer='top', chrome=True,
+             sub_fs=max(CARD_SUB_MIN_FS, int(fs * 0.27)))
     if lon is not None and lat is not None:
         e['lon'] = float(lon)
         e['lat'] = float(lat)
     return _emit(e, host)
+
+
+CARD_SUB_MIN_FS = 44  # stat-card subtitle floor (1536: 37 px read as unreadable)
+
+
+def countup_sub_fs(e):
+    """Subtitle px. Cards built before the floor (no 'sub_fs') keep the legacy size."""
+    if e.get('sub_fs') is not None:
+        return int(e['sub_fs'])
+    return max(28, int((e.get('fs') or 160) * 0.22))
 
 
 def draw_countup(fr, view, e, t):
@@ -3164,9 +3233,10 @@ def draw_countup(fr, view, e, t):
     paste(fr, spr, x, y, al, slam * sc)
     label = str(e.get('label') or '')
     if label:
-        lab = text_sprite(label, size=max(28, int((e.get('fs') or 160) * 0.22)),
-                          col=WHITE, stroke=2, font_path=MONTSERRAT_BOLD, weight=700)
-        paste(fr, lab, x, y + spr.height * 0.42, al, sc)
+        lab = text_sprite(label, size=countup_sub_fs(e),
+                          col=WHITE, stroke=5, font_path=MONTSERRAT_BOLD, weight=800,
+                          shadow=dict(dx=2, dy=3, blur=4, col=(0, 0, 0), alpha=200))
+        paste(fr, lab, x, y + spr.height * 0.42 + lab.height * 0.15, al, sc)
 
 
 def ImageInset(title, image, a, b, xy=None, max_w=460, host=None, txt=None):

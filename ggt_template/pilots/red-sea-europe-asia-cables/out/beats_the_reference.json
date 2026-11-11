@@ -16,6 +16,30 @@
         {
           "name": "stat_card",
           "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
         }
       ],
       "ok": true
@@ -29,6 +53,30 @@
       "checks": [
         {
           "name": "network",
+          "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
           "ok": true
         }
       ],
@@ -44,6 +92,30 @@
         {
           "name": "network",
           "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
         }
       ],
       "ok": true
@@ -58,6 +130,30 @@
         {
           "name": "network",
           "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
         }
       ],
       "ok": true
@@ -71,6 +167,30 @@
       "checks": [
         {
           "name": "network",
+          "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
           "ok": true
         }
       ],
@@ -94,6 +214,30 @@
         {
           "name": "network",
           "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
         }
       ],
       "ok": true
@@ -116,6 +260,30 @@
         {
           "name": "network",
           "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
         }
       ],
       "ok": true
@@ -125,7 +293,7 @@
       "shot_type": "cut",
       "genre": "cut",
       "t": 17.62,
-      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_6yqQ_corridor_t12.jpg",
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ref4_stamp_t40.3.jpg",
       "checks": [
         {
           "name": "network",
@@ -133,6 +301,30 @@
         },
         {
           "name": "cut_chrome",
+          "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
           "ok": true
         }
       ],
@@ -143,7 +335,7 @@
       "shot_type": "cut",
       "genre": "cut",
       "t": 21.95,
-      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ggt_6yqQ_corridor_t12.jpg",
+      "ref": "/workspace/wt-ggt-factory-ready/ggt_template/QA/refs/ref4_stamp_t40.3.jpg",
       "checks": [
         {
           "name": "network",
@@ -155,6 +347,30 @@
         },
         {
           "name": "system_type",
+          "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
           "ok": true
         }
       ],
@@ -178,6 +394,30 @@
         {
           "name": "stat_card",
           "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
         }
       ],
       "ok": true
@@ -191,6 +431,30 @@
       "checks": [
         {
           "name": "network",
+          "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
           "ok": true
         }
       ],
@@ -206,6 +470,30 @@
         {
           "name": "network",
           "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
         }
       ],
       "ok": true
@@ -219,6 +507,30 @@
       "checks": [
         {
           "name": "network",
+          "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
           "ok": true
         }
       ],
@@ -234,6 +546,30 @@
         {
           "name": "network",
           "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
+          "ok": true
         }
       ],
       "ok": true
@@ -247,6 +583,30 @@
       "checks": [
         {
           "name": "network",
+          "ok": true
+        },
+        {
+          "name": "caption_clear",
+          "ok": true
+        },
+        {
+          "name": "inset_clear",
+          "ok": true
+        },
+        {
+          "name": "no_overlap",
+          "ok": true
+        },
+        {
+          "name": "no_clip",
+          "ok": true
+        },
+        {
+          "name": "hero_ok",
+          "ok": true
+        },
+        {
+          "name": "stamp_ok",
           "ok": true
         }
       ],

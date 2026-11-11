@@ -86,7 +86,10 @@ def ratchet_checks(metrics, st, exclude=None, path=LEDGER):
     fl = floors(st, exclude=exclude, path=path)
     tg = (load_targets(st) or {}).get('ranges') or {}
     out = []
+    from .fingerprint import ADVISORY_ONLY
     for m, (floor, ep) in fl.items():
+        if m in ADVISORY_ONLY:
+            continue
         s = scores.get(m)
         if s is None:
             continue

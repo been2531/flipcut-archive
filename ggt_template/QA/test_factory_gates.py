@@ -96,9 +96,15 @@ def test_fingerprint(mp4=None):
         for _ in range(6):
             q, h = queue_fixes(copy.deepcopy(plan), doc, rep, d)
         ok('bounded rule exhausts → needs_human (🙋)', 'text_h_frac' in h, f'needs_human={h}')
-        rep2 = {'checks': [dict(c, soft=True) for c in F.score({'cut_rate_per_10s': 0.0}, 'route')]}
+        rep2 = {'checks': [dict(c, soft=True) for c in F.score({'big_text_cards_per_min': 0.0}, 'route')]}
         _, h2 = queue_fixes(copy.deepcopy(plan), doc, rep2, d)
-        ok('metric without a rule → needs_human', 'cut_rate_per_10s' in h2)
+        ok('metric without a rule → needs_human', 'big_text_cards_per_min' in h2, f'needs_human={h2}')
+        rep3 = {'checks': [dict(c, soft=True) for c in F.score(
+            {'cut_rate_per_10s': 0.0, 'pan_h_s_median': 9.9}, 'route')]}
+        q3, h3 = queue_fixes(copy.deepcopy(plan), doc, rep3, d)
+        ok('owner-rule metrics (cut rate, camera pan) stay advisory: no queue, no 🙋',
+           not h3 and not [x for x in q3 if x['for'] in ('cut_rate_per_10s', 'pan_h_s_median')],
+           f'queued={q3} needs={h3}')
 
 
 def test_geo():
@@ -212,9 +218,14 @@ def test_ledger():
            reg[0]['detail'] if reg else '')
         ok('regression carries the fingerprint fix rule first', reg and reg[0]['fix'] == 'caption_scale')
         worse2 = dict(m_ok)
-        worse2['cut_rate_per_10s'] = rt['cut_rate_per_10s']['hi'] * 3 + 1
+        worse2['big_text_cards_per_min'] = rt['big_text_cards_per_min']['hi'] * 3 + 1
         reg2 = [x for x in L.ratchet_checks(worse2, 'route', path=path) if not x['pass']]
-        ok('regression without a rule → needs_human (🙋)', reg2 and reg2[0]['fix'] is None)
+        ok('regression without a rule → needs_human (🙋)', reg2 and reg2[0]['fix'] is None,
+           str([x['name'] for x in reg2]))
+        worse3 = dict(m_ok)
+        worse3['cut_rate_per_10s'] = rt['cut_rate_per_10s']['hi'] * 3 + 1
+        reg3 = [x for x in L.ratchet_checks(worse3, 'route', path=path) if not x['pass']]
+        ok('cut-rate regression stays advisory (no ratchet block)', not reg3, str(reg3))
         L.append('ep_fail', 'route', worse, False, path=path)
         ok('failed episode does not move the floor', L.floors('route', path=path) == fl)
         ok('targets stay the references (floor never sets ranges)',

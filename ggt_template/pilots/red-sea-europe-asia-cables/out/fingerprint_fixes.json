@@ -1,0 +1,16 @@
+{
+  "steps": [
+    {
+      "rule": "caption_scale",
+      "direction": "down",
+      "for": "text_h_frac",
+      "metric": 0.0333,
+      "limit": [
+        0.0179,
+        0.0237
+      ],
+      "source": "1536 render fingerprint"
+    }
+  ],
+  "params": {}
+}

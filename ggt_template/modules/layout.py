@@ -14,6 +14,7 @@ MONTSERRAT_BOLD = '/usr/share/fonts/truetype/sand-box/google/Montserrat/Montserr
 # Shorts *grid* plus a caption-band ceiling (captions sit near y=1288).
 PILL_X0, PILL_Y0, PILL_X1, PILL_Y1 = 90, 160, 990, 1180
 MARGIN = 12.0
+PILL_MAX_DETACH = 240.0
 _CAPTION_GEOM = {}
 
 
@@ -57,8 +58,14 @@ def countup_size(e):
     slam = 1.18
     w, h = spr.width * slam, spr.height * slam
     if e.get('label'):
-        h += max(36, fs * 0.28)
-    return w, h
+        from .extras import countup_sub_fs
+        lab = text_sprite(str(e['label']), size=countup_sub_fs(e), col=WHITE, stroke=5,
+                          font_path=MONTSERRAT_BOLD, weight=800)
+        # label centre sits at y + 0.42·num_h (+0.15·lab_h); box grows downward
+        h = spr.height * slam / 2.0 + spr.height * 0.42 + lab.height * 0.65
+        w = max(w, float(lab.width))
+        return w, h, spr.height * slam / 2.0
+    return w, h, h / 2.0
 
 
 def _cam_at(plan, t):
@@ -104,8 +111,8 @@ def countup_box(e, cam, t):
         x, y = cam(float(e['lon']), float(e['lat']))
     else:
         x, y = (W / 2, 520)
-    w, h = countup_size(e)
-    return _box_from_center(float(x), float(y), w, h)
+    w, h, top = countup_size(e)
+    return (float(x) - w / 2.0, float(y) - top, float(x) + w / 2.0, float(y) - top + h)
 
 
 def event_box(e, cam, t):
@@ -163,7 +170,11 @@ def network_label_boxes(e, cam, t):
         cut_on = (cut_id and str(nid) == cut_id and cut_label_t is not None
                   and t >= float(cut_label_t)
                   and (cut_until is None or t <= float(cut_until) + 0.45))
-        show = nid in label_set or cut_on
+        if e.get('node_windows') is not None:
+            from .network import node_visible
+            show = node_visible(e, nid, t) and (cut_on or str(nid) != cut_id)
+        else:
+            show = nid in label_set or cut_on
         if not show:
             continue
         nm = name or str(nid).replace('_', ' ').title()
@@ -178,6 +189,24 @@ def network_label_boxes(e, cam, t):
         if dxy:
             x += dxy[0]; y_lab += dxy[1]
         out.append((_norm(nm), _box_from_center(x, y_lab, tw, th)))
+    return out
+
+
+def network_pin_boxes(e, cam, t):
+    """Boxes of visible node pins (disc + 1.4× glow) — stat cards must clear them."""
+    if not _active(e, t) or not e.get('nodes'):
+        return []
+    from .network import node_visible
+    r = max(90.0, min(130.0, float(e.get('node_d') or 110))) / 2.0 * 1.4
+    out = []
+    for n in e.get('nodes') or []:
+        nid, lon, lat, name = _node_ll(n)
+        if nid is None or not node_visible(e, nid, t):
+            continue
+        x, y = cam(lon, lat)
+        if not (-80 <= x <= W + 80 and -80 <= y <= H + 80):
+            continue
+        out.append((_norm(name or nid), (x - r, y - r, x + r, y + r)))
     return out
 
 
@@ -258,6 +287,8 @@ def _place_pill(cam, e, reserved, t):
                   (140, 80), (0, -220), (-200, 0), (200, 0)]
     for dx, dy in candidates:
         cx, cy = _clamp_center(x + dx, y + dy, pw, ph)
+        if math.hypot(cx - x, cy - y) > PILL_MAX_DETACH:
+            continue  # a pill 400 px from its place (1536 'Cape') names the wrong spot
         box = _box_from_center(cx, cy, pw, ph)
         if any(_overlap(box, r) for r in reserved):
             continue
@@ -365,12 +396,117 @@ def _collect_obstacles(elements, cam, t, include_events=True):
     return boxes
 
 
+CARD_Y0, CARD_Y1 = 230, 1150   # stat cards: below the top safe line, above captions
+
+
+def _line_mask(plan, cam, t, scale=0.25):
+    """Low-res mask of drawn network polylines (shared link_geometry)."""
+    from PIL import Image, ImageDraw
+    import numpy as np
+    m = Image.new('L', (int(W * scale), int(H * scale)), 0)
+    d = ImageDraw.Draw(m)
+    from .network import link_geometry
+    for e in plan.get('elements') or []:
+        if not e.get('nodes') or not _active(e, t):
+            continue
+        g = link_geometry(e, cam, t)
+        for _, Q in g['ew'] + g['ns']:
+            d.line([(x * scale, y * scale) for x, y in Q], fill=255, width=max(2, int(18 * scale)))
+    return np.asarray(m) > 0
+
+
+def card_obstacles(plan, cam, t, skip=None):
+    """Every on-screen box a stat card must not touch at t (pins included)."""
+    obs = []
+    for e in plan.get('elements') or []:
+        if e is skip:
+            continue
+        kind = e.get('kind') or ''
+        if kind == 'factory_countup':
+            b = countup_box(e, cam, t)
+            if b:
+                obs.append(('countup', b))
+        elif kind == 'factory_maplabel':
+            b = maplabel_box(e, cam, t)
+            if b:
+                obs.append(('pill', b))
+        elif kind in ('factory_explosion', 'factory_stamp'):
+            b = event_box(e, cam, t)
+            if b:
+                obs.append(('event', b))
+        elif kind == 'factory_kinetic':
+            b = caption_box(e, t)
+            if b:
+                obs.append(('caption', b))
+        elif kind in ('factory_inset', 'factory_imageinset'):
+            b = inset_box(e, t)
+            if b:
+                obs.append(('inset', b))
+        elif e.get('nodes'):
+            obs += [('net', b) for _, b in network_label_boxes(e, cam, t)]
+            obs += [('pin', b) for _, b in network_pin_boxes(e, cam, t)]
+    return obs
+
+
+def place_stat_cards(plan):
+    """Put each CountUp card in clear sea / empty space for its whole window.
+
+    Hard: no overlap (≥MARGIN) with pins, node labels, pills, events, insets
+    or captions at the card's start, middle and end. Soft score: ocean under
+    the card, minus cable lines under it, minus distance from the default.
+    """
+    import numpy as np
+    from .searoute import screen_ocean_mask
+    for e in plan.get('elements') or []:
+        if e.get('kind') != 'factory_countup' or e.get('xy_locked'):
+            continue
+        a, b = float(e['a']), float(e['b'])
+        ts = sorted({round(a + min(0.35, (b - a) / 3), 3), round((a + b) / 2, 3),
+                     round(max(a, b - 0.25), 3)})
+        cams = []
+        for t in ts:
+            try:
+                cams.append((t, _cam_at(plan, t)))
+            except Exception:
+                pass
+        if not cams:
+            continue
+        w, h, top = countup_size(e)
+        tm, cm = cams[len(cams) // 2]
+        try:
+            ocean = screen_ocean_mask(cm, 0.25)
+        except Exception:
+            ocean = None
+        lines = _line_mask(plan, cm, tm)
+        obs = [(t, cam, card_obstacles(plan, cam, t, skip=e)) for t, cam in cams]
+        best, best_s = None, -1e9
+        x0, x1 = 40 + w / 2.0, W - 40 - w / 2.0
+        for cy in range(int(CARD_Y0 + top), int(CARD_Y1 - (h - top)) + 1, 30):
+            for cx in np.linspace(x0, max(x0, x1), 9):
+                box = (cx - w / 2.0, cy - top, cx + w / 2.0, cy - top + h)
+                if any(_overlap(box, ob, 24.0) for _, _, lst in obs for _, ob in lst):
+                    continue
+                sx0, sy0 = int(box[0] * 0.25), int(box[1] * 0.25)
+                sx1, sy1 = int(box[2] * 0.25), int(box[3] * 0.25)
+                sea = float(ocean[sy0:sy1, sx0:sx1].mean()) if ocean is not None else 0.5
+                cab = float(lines[sy0:sy1, sx0:sx1].mean())
+                dist = math.hypot(cx - W / 2.0, cy - 520) / 1000.0
+                s = sea - 6.0 * cab - 0.25 * dist
+                if s > best_s:
+                    best, best_s = (float(cx), float(cy)), s
+        if best:
+            e['xy'] = best
+            e['card_score'] = round(best_s, 3)
+
+
 def resolve_layout(plan):
     """Mutate maplabel layout windows and network hide_labels. Idempotent enough."""
     beats = list(plan.get('beats') or [])
     elements = list(plan.get('elements') or [])
     if not beats or not elements:
         return plan
+    if plan.get('place_cards', True):
+        place_stat_cards(plan)
     _dedupe_maplabels(beats, elements)
     _hide_maplabel_if_network_dup(beats, elements)
 
@@ -406,7 +542,11 @@ def resolve_layout(plan):
                 box = inset_box(e, t)
                 if box:
                     insets.append(box)
-        reserved = slams + events + captions + insets
+        pins = []
+        for e in elements:
+            if e.get('nodes'):
+                pins += [bx for _, bx in network_pin_boxes(e, cam, t)]
+        reserved = slams + events + captions + insets + pins
 
         placed = []
         for e in elements:

@@ -212,7 +212,7 @@
     "focus": {
       "lon": 47.539269769971156,
       "lat": 15.93115305469318,
-      "hd": 45.71136063474818
+      "hd": 66.46062637318745
     },
     "caption": "Along Yemen’s\ncoast",
     "narration": "They hug the coast of Yemen.",
@@ -239,7 +239,7 @@
     "focus": {
       "lon": 32.5,
       "lat": 28.5,
-      "hd": 40.536642604403724
+      "hd": 63.67324363090696
     },
     "caption": "Across Egypt",
     "narration": "Then they cross Egypt to the Mediterranean.",
@@ -497,7 +497,7 @@
     "focus": {
       "lon": 40.0,
       "lat": 20.0,
-      "hd": 58.66316834705555
+      "hd": 55.0
     },
     "caption": "Still this sea",
     "narration": "Still this sea.",

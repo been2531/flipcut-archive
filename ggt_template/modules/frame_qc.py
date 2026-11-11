@@ -189,7 +189,7 @@ def _from_strings(findings, name, fix, plan):
 
 def collect_checks(plan, story=None, mp4=None, frames=None, out_dir=None,
                    strip_path=None, pixel=True, labels=True, sources=None,
-                   fingerprint=True, ledger=True):
+                   fingerprint=True, ledger=True, render_gates=True):
     """Run every gate; return a list of structured checks."""
     from .layout import (
         check_caption_vs_labels, check_inset_vs_labels,
@@ -299,11 +299,20 @@ def collect_checks(plan, story=None, mp4=None, frames=None, out_dir=None,
         checks += geo_verify(plan, story, sources)
 
     metrics = None
-    if fingerprint and pixel and mp4 and Path(mp4).is_file():
-        from .fingerprint import episode_metrics, score, story_type
+    have_mp4 = bool(pixel and mp4 and Path(mp4).is_file())
+    if fingerprint and have_mp4:
+        from .fingerprint import episode_metrics, story_type
+        metrics = episode_metrics(plan, mp4=mp4)
+
+    if render_gates:
+        checks += _render_gate_checks(plan, story, mp4 if have_mp4 else None, metrics)
+
+    if fingerprint and have_mp4:
+        from .fingerprint import score, story_type
         st = story_type(story)
-        metrics = episode_metrics(plan, mp4=mp4 if (pixel and mp4) else None)
         fp = score(metrics, st, plan)
+        # labels_per_frame is the blocking label_density gate (render_gates)
+        fp = [c for c in fp if c.get('metric_key') != 'labels_per_frame']
         for c in fp:
             c['soft'] = True  # queued fix rules for the next render; never blocks
         checks += fp
@@ -317,6 +326,32 @@ def collect_checks(plan, story=None, mp4=None, frames=None, out_dir=None,
         if 'pass_' in c:
             c['pass'] = bool(c.pop('pass_'))
     return checks
+
+
+def _render_gate_checks(plan, story, mp4, metrics):
+    """The five 1536 gates. Post-render: mp4 frames. Pre-encode: plan + stills."""
+    from . import render_gates as G
+    from .fingerprint import story_type
+    st = story_type(story)
+    try:
+        if mp4:
+            return G.run_render_gates(
+                plan, mp4=mp4, story_type=st,
+                density_measured=(metrics or {}).get('labels_per_frame'))
+        out = []
+        out += G.check_dup_numbers(plan)
+        out += G.check_label_overlap(plan)
+        out += G.check_route_on_land(plan, None, size_cap=4096)
+        out += G.check_flag_fill(plan, None, size_cap=4096)
+        stills = G.render_frames(plan, beat_times(plan), size_cap=4096)
+        out += G.check_label_density(plan, stills, st)
+        return out
+    except Exception as exc:
+        import traceback
+        c = _check(name='render_gates', pass_=False, detail=f'render gates crashed: {exc}\n'
+                   + traceback.format_exc()[-800:], fix=None)
+        c['pass'] = False
+        return [c]
 
 
 def _pixel_checks(plan, mp4, frames, out_dir):
@@ -538,11 +573,29 @@ def _dir_for(params):
     return dirs[0] if dirs else None
 
 
+CAPTION_SCALE_FLOOR = 0.80   # fs 80 → 64 px: still a bold, readable mobile caption
+
+
 def _rule_caption_scale(plan, story, params):
+    """Scale captions toward the ref band edge, clamped at the readability floor.
+
+    With a measured metric + [lo, hi] band the step is proportional
+    (hi / metric, i.e. straight to the band edge); otherwise ±6 %.
+    """
     d = _dir_for(params)
     old = float(params.get('caption_scale', 1.0))
-    step = 1.06 if d == 'up' else (1 / 1.06 if d == 'down' else 1.0)
-    new = min(1.20, max(0.85, old * step))
+    ratio = None
+    for c in params.get('_checks') or []:
+        m, lim = c.get('metric'), c.get('limit')
+        if isinstance(lim, (list, tuple)) and len(lim) == 2 and m:
+            lo, hi = float(lim[0]), float(lim[1])
+            if d == 'down' and float(m) > hi:
+                ratio = hi * 0.98 / float(m)
+            elif d == 'up' and float(m) < lo:
+                ratio = lo * 1.02 / float(m)
+            break
+    step = ratio if ratio else (1.06 if d == 'up' else (1 / 1.06 if d == 'down' else 1.0))
+    new = min(1.20, max(CAPTION_SCALE_FLOOR, old * step))
     if abs(new - old) < 1e-6:
         return old, old
     k = new / old
@@ -605,14 +658,136 @@ def _rule_geo_rings(plan, story, params):
     return rule_replace_rings(plan, story, params)
 
 
+def _rule_number_dedupe(plan, story, params):
+    """Stat card wins: drop the duplicate red caption highlight (text unchanged)."""
+    from .story import _dedupe_number_emphasis
+    els = plan.get('elements') or []
+    before = sum(len(e.get('highlights') or []) for e in els if e.get('kind') == 'factory_kinetic')
+    _dedupe_number_emphasis(els)
+    after = sum(len(e.get('highlights') or []) for e in els if e.get('kind') == 'factory_kinetic')
+    return before, after
+
+
+def _rule_flag_tint(plan, story, params):
+    """Flag texture → light tint over the full land polygon + draw-on outline;
+    already tinted → +0.06 alpha (≤0.55) so the fill reads under chrome."""
+    from .extras import country_tint, KIND_COUNTRYFILL
+    old = params.get('flag_tint_steps', 0)
+    changed = False
+    for e in plan.get('elements') or []:
+        if e.get('kind') not in ('factory_flagfill', 'factory_countryfill'):
+            continue
+        if e.get('kind') == 'factory_flagfill' or str(e.get('mode')) == 'flag':
+            e['kind'] = KIND_COUNTRYFILL
+            e['mode'] = 'tint'
+            e['col'] = country_tint(e.get('country'))
+            e['alpha'] = 0.42
+            e['outline_anim'] = 0.8
+            changed = True
+        elif float(e.get('alpha') or 0) < 0.55 - 1e-6:
+            e['alpha'] = round(min(0.55, float(e.get('alpha') or 0.42) + 0.06), 3)
+            changed = True
+    if not changed:
+        return old, old
+    params['flag_tint_steps'] = old + 1
+    return old, old + 1
+
+
+def _rule_label_dedupe(plan, story, params):
+    """Real label reduction, one step per call:
+    1 beat-scoped node pins/labels · 2 one pulse per link, ≤4 · 3 drop pills
+    whose name is already in the caption · 4 pulses ≤2 · 5 no pulses."""
+    from .story import _scope_network_nodes
+    from .layout import resolve_layout
+    step = int(params.get('label_dedupe_step', 0)) + 1
+    els = plan.get('elements') or []
+    nets = [e for e in els if e.get('nodes')]
+    if step == 1:
+        for e in nets:
+            e.pop('node_windows', None)
+        _scope_network_nodes(plan.get('beats') or [], els)
+    elif step == 2:
+        for e in nets:
+            e['pulses_per_link'] = 1
+            e['pulse_max'] = 4
+    elif step == 3:
+        caps = [e for e in els if e.get('kind') == 'factory_kinetic']
+        for e in els:
+            if e.get('kind') != 'factory_maplabel':
+                continue
+            name = str(e.get('text') or '').lower()
+            for c in caps:
+                if name and name in str(c.get('text') or '').lower().replace('\n', ' '):
+                    a = max(float(e['a']), float(c['a']))
+                    b = min(float(e['b']), float(c['b']))
+                    if b > a:
+                        e.setdefault('layout', []).append({'a': a, 'b': b, 'hide': True})
+    elif step == 4:
+        for e in nets:
+            e['pulse_max'] = 2
+    elif step == 5:
+        for e in nets:
+            e['pulse_max'] = 0
+    else:
+        return params.get('label_dedupe_step'), params.get('label_dedupe_step')
+    resolve_layout(plan)
+    params['label_dedupe_step'] = step
+    return step - 1, step
+
+
+def _rule_offshore(plan, story, params):
+    """Re-route sea links with a larger coast clearance (+40 km, ≤230 km)."""
+    from .searoute import sea_chain_clear
+    old = float(params.get('offshore_km') or 0)
+    changed = False
+    for e in plan.get('elements') or []:
+        if not e.get('nodes'):
+            continue
+        km = float(e.get('offshore_km') or 70.0) + 40.0
+        if km > 230.0:
+            continue
+        for lk in e['links']:
+            if lk.get('terrestrial') or not lk.get('path'):
+                continue
+            P = [tuple(p) for p in lk['path']]
+            # keep the authored landings + every ~25th vertex as vias
+            vias = [P[0]] + P[25:-1:25] + [P[-1]]
+            lk['path'] = sea_chain_clear(vias, clear_km=km)
+        e['offshore_km'] = km
+        params['offshore_km'] = km
+        changed = True
+    new = float(params.get('offshore_km') or 0)
+    return (old, new) if changed else (old, old)
+
+
+def _rule_card_replace(plan, story, params):
+    """Stat cards: subtitle floor + re-place in clear space (pins/labels reserved)."""
+    from .layout import place_stat_cards
+    from .extras import CARD_SUB_MIN_FS
+    before = [(tuple(e.get('xy') or ()), e.get('sub_fs')) for e in plan.get('elements') or []
+              if e.get('kind') == 'factory_countup']
+    for e in plan.get('elements') or []:
+        if e.get('kind') == 'factory_countup':
+            e['sub_fs'] = max(int(e.get('sub_fs') or 0), CARD_SUB_MIN_FS,
+                              int(float(e.get('fs') or 160) * 0.27))
+    place_stat_cards(plan)
+    after = [(tuple(e.get('xy') or ()), e.get('sub_fs')) for e in plan.get('elements') or []
+             if e.get('kind') == 'factory_countup']
+    return str(before), str(after)
+
+
 RULES = {
     'caption_scale': _rule_caption_scale,
     'first_graphic_earlier': _rule_first_graphic,
-    'cam_speed_scale': _rule_cam_speed,
+    # cam_speed_scale intentionally absent: owner rule (locked / one slow move)
+    'number_dedupe': _rule_number_dedupe,
+    'flag_tint': _rule_flag_tint,
+    'offshore_reroute': _rule_offshore,
+    'card_replace': _rule_card_replace,
     'geo_snap_pin': _rule_geo_snap,
     'geo_replace_rings': _rule_geo_rings,
     'layout_nudge': _rule_layout_nudge,
-    'label_dedupe': _rule_layout_nudge,
+    'label_dedupe': _rule_label_dedupe,
     'hero_hold_replan': _rule_hero_hold,
     'cut_lifetime_clamp': _rule_cut_lifetime,
     'loop_rhyme_replan': _rule_loop_rhyme,
@@ -836,11 +1011,13 @@ def replay_fixes(plan, story, out_dir):
     q = load_fix_queue(out_dir)
     params = {}
     applied = []
+    from .fingerprint import ADVISORY_ONLY
     for st in q.get('steps') or []:
         rule = st.get('rule')
-        if rule not in RULES:
+        if rule not in RULES or st.get('for') in ADVISORY_ONLY:
             continue
-        params['_checks'] = [{'direction': st.get('direction')}]
+        params['_checks'] = [{'direction': st.get('direction'),
+                              'metric': st.get('metric'), 'limit': st.get('limit')}]
         old, new = RULES[rule](plan, story, params)
         params.pop('_checks', None)
         applied.append({'rule': rule, 'direction': st.get('direction'), 'old': old, 'new': new})
@@ -866,22 +1043,27 @@ def queue_fixes(plan, story, report, out_dir):
     scratch = _copy.deepcopy(plan)
     _, params = replay_fixes(scratch, story, out_dir)
     seen = set()
+    from .fingerprint import ADVISORY_ONLY
     for c in fails:
         rule = c.get('fix')
         key = c.get('metric_key') or c.get('name')
+        if key in ADVISORY_ONLY:
+            continue  # owner rule / script structure: report only
         if not rule or rule not in RULES:
             needs.append(key)
             continue
         if (rule, c.get('direction')) in seen:
             continue
         seen.add((rule, c.get('direction')))
-        params['_checks'] = [{'direction': c.get('direction')}]
+        params['_checks'] = [{'direction': c.get('direction'), 'metric': c.get('metric'),
+                              'limit': c.get('limit')}]
         old, new = RULES[rule](scratch, story, params)
         params.pop('_checks', None)
         if new == old:
             needs.append(key)  # exhausted
             continue
-        step = {'rule': rule, 'direction': c.get('direction'), 'for': key}
+        step = {'rule': rule, 'direction': c.get('direction'), 'for': key,
+                'metric': c.get('metric'), 'limit': c.get('limit')}
         steps.append(step)
         queued.append(step)
     q['steps'] = steps

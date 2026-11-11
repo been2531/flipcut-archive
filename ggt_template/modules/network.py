@@ -133,7 +133,9 @@ def from_landing_data(a, b, cut_id='alexandria', cut_t=6.5, labels=None, host=No
                       mute_countries=None, traveler=None, orthogonal=None,
                       faction_fill=None, mute=None, cut_label_size=None,
                       cut_label_col=None, cut_label_stroke=None, draw_dur=2.4,
-                      cut_until=None, draw_lead=None, terrestrial_crossings=None):
+                      cut_until=None, draw_lead=None, terrestrial_crossings=None,
+                      offshore_km=None, node_windows=None, pulses_per_link=None,
+                      pulse_max=None):
     """Landing-city network. Cables are sea-routed by default.
 
     Pass links=[['mumbai','aden'], ...] for a subset. sea_only=False restores
@@ -185,7 +187,11 @@ def from_landing_data(a, b, cut_id='alexandria', cut_t=6.5, labels=None, host=No
                     built.append({'id': f'{aa}-{bb}', 'a': aa, 'b': bb,
                                   'path': pts, 'terrestrial': True})
                     continue
-                path = sea_chain(pts)
+                if offshore_km:
+                    from .searoute import sea_chain_clear
+                    path = sea_chain_clear(pts, clear_km=float(offshore_km))
+                else:
+                    path = sea_chain(pts)
                 if _interior_land_frac(path, pts[0], pts[-1]) > 0.03:
                     # Cannot be drawn at sea — drop rather than chord over land.
                     continue
@@ -262,7 +268,91 @@ def from_landing_data(a, b, cut_id='alexandria', cut_t=6.5, labels=None, host=No
         e['cut_label_col'] = tuple(cut_label_col)
     if cut_label_stroke is not None:
         e['cut_label_stroke'] = int(cut_label_stroke)
+    if offshore_km:
+        e['offshore_km'] = float(offshore_km)
+    if node_windows is not None:
+        e['node_windows'] = {str(k): [[float(w[0]), float(w[1])] for w in v]
+                             for k, v in dict(node_windows).items()}
+    if pulses_per_link is not None:
+        e['pulses_per_link'] = int(pulses_per_link)
+    if pulse_max is not None:
+        e['pulse_max'] = int(pulse_max)
     return e
+
+
+def node_visible(e, nid, t):
+    """Pin/label lifetime for a network node — shared by draw, layout and QC.
+
+    With e['node_windows'] (beat-scoped, set by the story compiler) a node is
+    only on screen inside its windows, plus the cut node from the cut-label
+    time until the cut callout fades. Without windows: legacy whole-video
+    pins for label_set nodes (approved harvest stills unchanged).
+    """
+    cut = e.get('cut') or {}
+    cut_id = cut.get('id')
+    wins = e.get('node_windows')
+    if wins is None:
+        if nid in set(e.get('labels') or []):
+            return True
+        return nid == cut_id and t >= float(cut.get('t', e['b'] + 99))
+    for a, b in wins.get(str(nid)) or []:
+        if a - 1e-6 <= t <= b + 1e-6:
+            return True
+    if nid == cut_id:
+        t0 = float(cut.get('label_t', cut.get('t', e['b'] + 99)))
+        t1 = float(cut.get('until') if cut.get('until') is not None else e['b']) + 0.45
+        return t0 - 1e-6 <= t <= t1
+    return False
+
+
+def link_geometry(e, view, t):
+    """Visible link polylines at t, exactly as draw() strokes them.
+
+    Returns dict(ew=[(id, Q)], ns=[(id, Q)], dead=[(id, Q, vis)], cut_u).
+    Shared with the route-on-land gate so QC checks the drawn pixels.
+    """
+    nodes_by_id = {n.get('id') or n.get('name'): n for n in e['nodes']}
+    cut = e.get('cut') or {}
+    cut_id = cut.get('id')
+    cut_t = cut.get('t', e['b'] + 99)
+    cut_u = ease_out(min(1.0, (t - cut_t) / 0.55)) if t >= cut_t else 0.0
+    draw_dur = e.get('draw_dur', 2.4)
+    links = e['links']
+    nL = max(1, len(links))
+    ortho = e.get('orthogonal', True)
+    out = {'ew': [], 'ns': [], 'dead': [], 'cut_u': cut_u}
+    for i, lk in enumerate(links):
+        try:
+            a_ll, b_ll = _link_ll(nodes_by_id, lk)
+        except KeyError:
+            continue
+        raw = lk.get('path') or lk.get('_sea')
+        if raw and len(raw) >= 2:
+            gc = [(float(p[0]), float(p[1])) for p in raw]
+        else:
+            gc = great_circle(a_ll[0], a_ll[1], b_ll[0], b_ll[1], n=48)
+        pts = project_path(view, gc)
+        stagger = e['a'] + 0.15 + (i / nL) * 1.1 - float(e.get('draw_lead') or 0)
+        ns = bool(ortho) and abs(b_ll[1] - a_ll[1]) >= abs(b_ll[0] - a_ll[0])
+        if ns:
+            stagger = stagger + 0.80  # Bible M2: second group 0.80s later
+        u = ease((t - stagger) / draw_dur)
+        if u <= 0:
+            continue
+        lid = lk.get('id') or f"{lk.get('a')}-{lk.get('b')}"
+        dead = (lk.get('a') == cut_id or lk.get('b') == cut_id) and cut_u > 0
+        Q = partial(pts, u)
+        if dead:
+            vis = max(0.0, 1.0 - cut_u)
+            if vis <= 0.02:
+                continue
+            out['dead'].append((lid, Q, vis))
+        elif len(Q) >= 2:
+            # skip very short traces so they don't read as cyan edge stubs
+            sl = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(Q, Q[1:]))
+            if sl >= 14:
+                out['ns' if ns else 'ew'].append((lid, Q))
+    return out
 
 
 def _emit(e, host):
@@ -619,13 +709,20 @@ def _draw_straight_corridor(fr, view, e, t, al):
 
 
 
-def _draw_cable_pulses(fr, segs, t, al):
-    """Glowing data pulses along sea-routed cables (no vehicle icon)."""
+def _draw_cable_pulses(fr, segs, t, al, per_link=2, cap=None):
+    """Glowing data pulses along sea-routed cables (no vehicle icon).
+
+    per_link / cap thin the cream dots (they read as extra labels at 270p).
+    """
+    if cap is not None:
+        segs = sorted(segs, key=lambda Q: -sum(
+            math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(Q, Q[1:])))
+        segs = segs[:max(0, int(cap) // max(1, int(per_link)))]
     for si, Q in enumerate(segs):
         if len(Q) < 2:
             continue
-        for k in range(2):
-            frac = ((t * 0.11) + si * 0.13 + k * 0.47) % 1.0
+        for k in range(max(0, int(per_link))):
+            frac = ((t * 0.11) + si * 0.13 + k * (0.94 / max(1, int(per_link)))) % 1.0
             px, py, dx, dy = point_along(Q, frac)
             glow = soft_disc(24, (255, 252, 230), (255, 214, 70), ring_w=3)
             paste(fr, glow, px, py, al * 0.85, 1.0)
@@ -673,41 +770,10 @@ def draw(fr, view, e, t):
     d = ImageDraw.Draw(fr, 'RGBA')
     xy = _node_xy(view, nodes)
 
-    links = e['links']
-    nL = max(1, len(links))
-    live_ew, live_ns, dead_segs = [], [], []
-    ortho = e.get('orthogonal', True)
-    for i, lk in enumerate(links):
-        try:
-            a_ll, b_ll = _link_ll(nodes_by_id, lk)
-        except KeyError:
-            continue
-        raw = lk.get('path') or lk.get('_sea')
-        if raw and len(raw) >= 2:
-            gc = [(float(p[0]), float(p[1])) for p in raw]
-        else:
-            gc = great_circle(a_ll[0], a_ll[1], b_ll[0], b_ll[1], n=48)
-        pts = project_path(view, gc)
-        stagger = e['a'] + 0.15 + (i / nL) * 1.1 - float(e.get('draw_lead') or 0)
-        ns = bool(ortho) and abs(b_ll[1] - a_ll[1]) >= abs(b_ll[0] - a_ll[0])
-        if ns:
-            stagger = stagger + 0.80  # Bible M2: second group 0.80s later
-        u = ease((t - stagger) / draw_dur)
-        if u <= 0:
-            continue
-        dead = (lk.get('a') == cut_id or lk.get('b') == cut_id) and cut_u > 0
-        Q = partial(pts, u)
-        if dead:
-            vis = max(0.0, 1.0 - cut_u)
-            if vis <= 0.02:
-                continue
-            dead_segs.append((Q, vis))
-        else:
-            # skip very short traces so they don't read as cyan edge stubs
-            if len(Q) >= 2:
-                sl = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(Q, Q[1:]))
-                if sl >= 14:
-                    (live_ns if ns else live_ew).append(Q)
+    geo = link_geometry(e, view, t)
+    live_ew = [Q for _, Q in geo['ew']]
+    live_ns = [Q for _, Q in geo['ns']]
+    dead_segs = [(Q, vis) for _, Q, vis in geo['dead']]
 
     from .style import is_copy
     if is_copy():
@@ -745,8 +811,7 @@ def draw(fr, view, e, t):
             continue
         is_cut = (nid == cut_id)
         name = n.get('name') or nid.replace('_', ' ').title()
-        show = nid in label_set or (is_cut and t >= cut_t)
-        if not show:
+        if not node_visible(e, nid, t):
             continue
         pin_t0 = e['a'] + 0.15
         nal, nsc = env(t, pin_t0, e['b'], 0.25, 0.2)
@@ -774,7 +839,10 @@ def draw(fr, view, e, t):
         paste(fr, inner, x, yb, nal * al, 1.0)
         # After the cut callout fades, do not fall back to the bare city name
         # (that leftover "Jeddah" was still colliding with nodes when zoomed out).
-        want_label = bool(cut_label) or (nid in label_set and t >= label_at)
+        if e.get('node_windows') is not None:
+            want_label = bool(cut_label) or not is_cut
+        else:
+            want_label = bool(cut_label) or (nid in label_set and t >= label_at)
         hide_spec = e.get('hide_labels') or []
         ldx, ldy = 0.0, 0.0
         if want_label and hide_spec:
@@ -812,7 +880,9 @@ def draw(fr, view, e, t):
     live_segs = live_ew + live_ns
     traveler = str(e.get('traveler') or 'plane')
     if traveler == 'pulse' and live_segs:
-        _draw_cable_pulses(fr, live_segs, t, al)
+        _draw_cable_pulses(fr, live_segs, t, al,
+                           per_link=int(e.get('pulses_per_link') or 2),
+                           cap=e.get('pulse_max'))
     elif traveler == 'plane' and live_segs:
         track = max(live_segs, key=lambda Q: sum(
             math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(Q, Q[1:])) if len(Q) > 1 else 0)

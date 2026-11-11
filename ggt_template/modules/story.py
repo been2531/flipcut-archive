@@ -8,6 +8,7 @@ points at licensed data already on disk.
 from __future__ import annotations
 from .core import plan_glides, GLIDE_MIN, load_json, _move_need, ZOOM_CAP, EASE_PEAK
 import math
+import re
 
 ROLES = ('hook', 'build', 'twist', 'close')
 
@@ -460,6 +461,8 @@ def compile_story(doc):
     elements = instantiate_modules(beats, total, doc.get('data') or {}, doc=doc)
     _apply_basemap(doc, total, elements)
     captions = _apply_captions(beats, elements)
+    _scope_network_nodes(beats, elements)
+    _dedupe_number_emphasis(elements)
     cut_t = None
     for e in elements:
         if e.get('cut') and e['cut'].get('t') is not None:
@@ -630,6 +633,13 @@ def instantiate_modules(beats, total, data=None, doc=None):
         ) if k in spec}
         if 'traveler' not in kw:
             kw['traveler'] = 'pulse'
+        for k in ('offshore_km', 'node_windows', 'pulses_per_link', 'pulse_max'):
+            if k in spec:
+                kw[k] = spec[k]
+        if kw.get('sea_only', True) and 'offshore_km' not in kw:
+            kw['offshore_km'] = 110.0   # 12 px cable + glow must not sit on the coast
+        kw.setdefault('pulses_per_link', 1)
+        kw.setdefault('pulse_max', 4)
         from_landing_data(net['a'], net['b'],
                           cut_id=spec.get('cut_id', 'alexandria'),
                           cut_t=spec.get('cut_t', (net['a'] + net['b']) / 2),
@@ -821,7 +831,7 @@ def call_module(engine, action='show', t0=0.0, t1=10.0, focus=None, host=None, *
                                    fs=kw.get('fs') or 44, host=host)
         if action in ('country_pack', 'named_country', 'country'):
             return extras.CountryPack(kw.get('country') or kw.get('name') or '',
-                                      t0, t1, host=host, mode=kw.get('mode') or 'flag')
+                                      t0, t1, host=host, mode=kw.get('mode') or 'tint')
         if action in ('countup', 'count_up', 'slam'):
             return extras.CountUp(kw.get('value') or kw.get('n') or kw.get('number') or 0,
                                   t0, t1, suffix=kw.get('suffix') if kw.get('suffix') is not None else '%',
@@ -858,7 +868,74 @@ def _apply_basemap(doc, total, elements):
     grade = (doc or {}).get('color_grade')
     if grade:
         from .extras import ColorGrade
-        ColorGrade(grade, a=0.0, b=float(total), host=elements)
+        kw = {}
+        if (doc or {}).get('land_shoulder', 175) is not None:
+            kw['land_shoulder'] = float((doc or {}).get('land_shoulder', 175))
+        ColorGrade(grade, a=0.0, b=float(total), host=elements, **kw)
+
+
+def _beat_text(b):
+    return ' '.join(str(b.get(k) or '') for k in ('narration', 'caption', 'line')).lower()
+
+
+def _scope_network_nodes(beats, elements):
+    """Beat-scoped node pins/labels (1536: 14 labels/frame vs ref 3.6–5.4).
+
+    A landing node is only on screen during beats whose narration / caption /
+    line names it; the cut node also shows through its cut callout window
+    (network.node_visible). An explicit spec 'node_windows' wins.
+    """
+    for e in elements:
+        if not e.get('nodes') or e.get('node_windows') is not None:
+            continue
+        wins = {}
+        for n in e['nodes']:
+            nid = str(n.get('id') or n.get('name'))
+            names = {nid.replace('_', ' ').lower(), str(n.get('name') or '').lower()}
+            names.discard('')
+            for b in beats:
+                txt = _beat_text(b)
+                if any(re.search(r'\b' + re.escape(nm) + r'\b', txt) for nm in names):
+                    wins.setdefault(nid, []).append([float(b['t0']), float(b['t1'])])
+        e['node_windows'] = wins
+
+
+_NUM_RE = None
+
+
+def number_tokens(text):
+    """Spoken-number tokens ('90%', '25%', '2024') normalised for comparison."""
+    global _NUM_RE
+    if _NUM_RE is None:
+        _NUM_RE = re.compile(r'\d+(?:[.,]\d+)?\s*%?')
+    return {m.group(0).replace(' ', '').replace(',', '') for m in _NUM_RE.finditer(str(text or ''))}
+
+
+def countup_token(e):
+    v = float(e.get('value') or 0)
+    num = str(int(round(v))) if abs(v - round(v)) < 1e-6 else str(v)
+    return f"{e.get('prefix') or ''}{num}{e.get('suffix') or ''}".strip()
+
+
+def _dedupe_number_emphasis(elements):
+    """One emphasis per number: a stat card wins over a red caption highlight.
+
+    Caption *text* is never changed (approved); only the duplicate highlight
+    colour on the same number while its card is on screen is dropped.
+    """
+    cards = [e for e in elements if e.get('kind') == 'factory_countup']
+    for k in elements:
+        if k.get('kind') != 'factory_kinetic' or not k.get('highlights'):
+            continue
+        keep = []
+        for tok, col in k['highlights']:
+            norm = str(tok).replace(' ', '')
+            dup = any(countup_token(c) == norm
+                      and min(float(c['b']), float(k['b'])) - max(float(c['a']), float(k['a'])) > 0.05
+                      for c in cards)
+            if not dup:
+                keep.append((tok, col))
+        k['highlights'] = keep or None
 
 
 def _apply_captions(beats, elements):
