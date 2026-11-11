@@ -1,0 +1,174 @@
+{
+  "id": "red-sea-europe-asia-cables",
+  "playlist": "Hidden Networks",
+  "title": "Why Over 90% of Europe–Asia Internet Still Rides the Red Sea",
+  "title_ko": "홍해 케이블 1편",
+  "hub": {
+    "name": "Red Sea",
+    "label_lon": 38.6,
+    "label_lat": 20.0,
+    "focus": {
+      "lon": 40.0,
+      "lat": 20.0,
+      "hd": 55.0
+    }
+  },
+  "network": {
+    "links": [
+      [
+        "mumbai",
+        "aden"
+      ],
+      [
+        "aden",
+        "djibouti"
+      ],
+      [
+        "djibouti",
+        "jeddah"
+      ],
+      [
+        "jeddah",
+        "suez"
+      ],
+      [
+        "suez",
+        "alexandria"
+      ],
+      [
+        "alexandria",
+        "marseille"
+      ],
+      [
+        "marseille",
+        "london"
+      ],
+      [
+        "mumbai",
+        "cape_town"
+      ],
+      [
+        "cape_town",
+        "lisbon"
+      ],
+      [
+        "lisbon",
+        "london"
+      ]
+    ],
+    "labels": [
+      "jeddah",
+      "aden",
+      "suez"
+    ],
+    "cut_id": "jeddah"
+  },
+  "approach": {
+    "name": "Indian Ocean",
+    "label_lon": 62.0,
+    "label_lat": 8.0,
+    "focus": {
+      "lon": 48.0,
+      "lat": 14.0,
+      "hd": 52.0
+    }
+  },
+  "country_a": {
+    "name": "Yemen",
+    "focus": {
+      "lon": 48.0,
+      "lat": 14.0,
+      "hd": 52.0
+    }
+  },
+  "country_b": {
+    "name": "Egypt",
+    "focus": {
+      "lon": 32.5,
+      "lat": 28.5,
+      "hd": 32.0
+    },
+    "exit_sea": {
+      "name": "Mediterranean",
+      "label_lon": 28.0,
+      "label_lat": 33.5
+    }
+  },
+  "cut": {
+    "site": "jeddah",
+    "site_name": "Jeddah",
+    "focus": {
+      "lon": 38.6,
+      "lat": 18.0,
+      "hd": 48.0
+    },
+    "on_word": "cut",
+    "note": "Word-synced to TTS “cut”; fails suez–jeddah and jeddah–djibouti; cape_town–lisbon–london stays live."
+  },
+  "systems": {
+    "title": "Three systems",
+    "names": [
+      "AAE-1",
+      "EIG",
+      "SEACOM"
+    ]
+  },
+  "numbers": {
+    "hook": {
+      "value": 90,
+      "suffix": "%",
+      "label": "Europe–Asia capacity",
+      "claim": 0
+    },
+    "impact": {
+      "value": 25,
+      "suffix": "%",
+      "label": "Asia–Europe traffic",
+      "claim": 1
+    }
+  },
+  "detour": {
+    "label": "Cape",
+    "label_city": "cape_town",
+    "focus": {
+      "lon": 26.0,
+      "lat": 3.0,
+      "hd": 130.0
+    }
+  },
+  "close": {
+    "focus": {
+      "lon": 40.0,
+      "lat": 16.0,
+      "hd": 235.0
+    },
+    "inset_title": "Glass fiber",
+    "inset_image": "assets/graphics/fiber_cross_section.png"
+  },
+  "sources": [
+    {
+      "claim": "Over 90% of all Europe–Asia capacity is carried by cables in the Red Sea.",
+      "source": "TeleGeography — Alan Mauldin, The Red Sea: A Key Subsea Cable Crossroads Under Siege (2024-01-17)",
+      "url": "https://resources.telegeography.com/the-red-sea-a-key-subsea-cable-crossroads-under-siege",
+      "used_in": "HOOK"
+    },
+    {
+      "claim": "February 2024: multiple Red Sea submarine cables cut; HGC estimated ~25% of Asia–Europe traffic affected.",
+      "source": "BBC News (2024-02-26) citing HGC Global Communications",
+      "url": "https://www.bbc.com/news/world-middle-east-68478828",
+      "used_in": "TWIST"
+    },
+    {
+      "claim": "Three systems reported faulted (AAE-1, EIG, SEACOM/Tata TGN-Eurasia); TeleGeography context on Red Sea importance.",
+      "source": "TeleGeography — What We Know (And Don't) About Multiple Cable Faults in the Red Sea",
+      "url": "https://resources.telegeography.com/what-we-know-and-dont-about-multiple-cable-faults-in-the-red-sea",
+      "used_in": "TWIST (supporting)"
+    },
+    {
+      "claim": "You cannot quickly and completely reroute all existing traffic along other paths.",
+      "source": "TeleGeography Red Sea article (reroute section)",
+      "url": "https://resources.telegeography.com/the-red-sea-a-key-subsea-cable-crossroads-under-siege",
+      "used_in": "TWIST/CLOSE"
+    }
+  ]
+}

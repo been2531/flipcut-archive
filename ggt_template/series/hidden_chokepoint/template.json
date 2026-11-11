@@ -1,0 +1,404 @@
+{
+  "series": "hidden_chokepoint",
+  "note": "Red Sea pilot structure as a reusable chokepoint template. A data table fills every {{placeholder}}; narration/line/caption come from batched script writing (scripts/<id>.json). No AI inside the pipeline.",
+  "defaults": {
+    "builder": "compile_story",
+    "basemap": "satellite",
+    "basemap_reason": "Hidden Networks is modern infrastructure; parchment is reserved for history/exploration. Plate is NASA Blue Marble (Wikimedia Whole world - land and oceans, 24000×12000, public domain) composited with Natural Earth 10m bathymetry (public domain) — the same recipe as the network_ours corridor refs — then graded with ge_teal to match that proof look.",
+    "basemap_src": "/workspace/research/basemap/bm_land_ne_bathy_24000.jpg",
+    "basemap_merc_size": 19200,
+    "color_grade": "ge_teal",
+    "total": 45.0
+  },
+  "reference": {
+    "not_applicable": {
+      "2": "Hook is a 1.7× regional fly-in to the Red Sea, not a street-scale city dive.",
+      "4": "No dated landing or target-ring moment; this is a cable corridor.",
+      "5": "Corridor countries keep natural satellite colour; they are not opposing faction fills.",
+      "6": "No war front or opposing border pins.",
+      "9": "This is a cable network, not a flow that lights countries as a ship crosses them.",
+      "12": "The Africa bypass is an alternate network path, not a gold threat arrow.",
+      "13": "No people or unit-count grid.",
+      "15": "February 2024 is spoken in the narration, not a gold date title over rings.",
+      "16": "No historical figure, so no medallion.",
+      "17": "Uses the caption-band KineticTrail (row J), not a separate yellow mid-frame sentence.",
+      "19": "No measured gap figure; a kilometre detour is not in the sources.",
+      "20": "The traveler is a data pulse on the cable, not a library ship.",
+      "C": "No national flag pin; the cut uses a place-label callout.",
+      "D": "No good/bad choice sign.",
+      "E": "No detached country polygon.",
+      "H": "No forbidden-zone hatch.",
+      "GGT-2b": "Satellite infrastructure plate; Brazil parchment/cloud grade does not fit this corridor.",
+      "GGT-2c": "No cumulus overlay on this corridor.",
+      "GGT-3": "No historic meridian.",
+      "GGT-4": "No date-line shot.",
+      "GGT-6": "No two-colour political split.",
+      "EXIST-4": "This episode is a Network graph, not an EIA Flow.",
+      "EXIST-5": "No heatmap; this episode is a cable-network corridor, not a density plate.",
+      "REF3-1": "No medallion, so no charcoal name pill.",
+      "REF2-1": "No people or portrait badge.",
+      "3": "Same-kind corridor ref (network_ours_t4.0.jpg) keeps full-colour satellite worldwide; it does not desaturate the globe around a corridor.",
+      "EXIST-9": "Network/corridor refs show a full-colour satellite plate without a muted surround or faction wash (network_ours_t4.0.jpg).",
+      "REF1-1": "Surroundings mute is a heatmap/river treatment; network_ours_t4.0.jpg does not mute the world around the corridor.",
+      "1": "Dwell and corridor shots use the locked-camera house default; tilt-roll is opt-in and this episode does not request it."
+    },
+    "shot_type_refs": {
+      "hook": "QA/refs/ggt_6yqQ_corridor_t5.jpg",
+      "country": "QA/refs/ggt_spain_hook_f3DnZlduEoE.jpg",
+      "cut": "QA/refs/ref4_stamp_t40.3.jpg",
+      "number": "QA/refs/ref3_year_t8.jpg",
+      "detour": "QA/refs/ggt_brazil_cape_t25.jpg",
+      "close": "QA/refs/ref4_dive_t8.50.jpg",
+      "corridor": "QA/refs/ggt_6yqQ_corridor_t5.jpg",
+      "stamp": "QA/refs/ref4_stamp_t40.3.jpg",
+      "caption": "QA/refs/ggt_6yqQ_corridor_t5.jpg"
+    },
+    "basemap_ref": "QA/harvest_proof/network_ours_t4.0.jpg"
+  },
+  "data": {
+    "cities": "landing_cities.json",
+    "network_links": "{{network.links}}"
+  },
+  "cut": {
+    "id": "{{cut.site}}",
+    "on_word": "{{cut.on_word}}",
+    "note": "{{cut.note}}"
+  },
+  "script_rules": {
+    "n_lines": 15,
+    "max_caption_words": 4,
+    "numbers_must_be_sourced": true,
+    "loop_line_returns_to_hook": true
+  },
+  "slots": [
+    {
+      "slot": "hook_number",
+      "role": "hook",
+      "shot_type": "hook",
+      "focus": "{{hub.focus}}",
+      "techniques": [
+        "EXIST-8",
+        "J",
+        "EXIST-7",
+        "EXIST-2",
+        "A",
+        "GGT-2",
+        "10",
+        "I",
+        "G"
+      ],
+      "modules": [
+        {
+          "engine": "network",
+          "action": "show",
+          "cut_id": "{{network.cut_id}}",
+          "links": "{{network.links}}",
+          "sea_only": true,
+          "traveler": "pulse",
+          "orthogonal": true,
+          "faction_fill": false,
+          "mute": false,
+          "cut_label_size": 60,
+          "cut_label_col": [
+            255,
+            255,
+            255
+          ],
+          "cut_label_stroke": 8,
+          "draw_dur": 2.8,
+          "labels": "{{network.labels}}"
+        },
+        {
+          "engine": "countup",
+          "action": "countup",
+          "value": "{{numbers.hook.value}}",
+          "suffix": "{{numbers.hook.suffix}}",
+          "label": "{{numbers.hook.label}}",
+          "fs": 168,
+          "xy": [
+            540,
+            520
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "crossroads",
+      "role": "hook",
+      "shot_type": "corridor",
+      "focus": "{{hub.focus}}",
+      "techniques": [
+        "J",
+        "EXIST-3"
+      ],
+      "modules": [
+        {
+          "engine": "extras",
+          "action": "maplabel",
+          "text": "{{hub.name}}",
+          "lon": "{{hub.label_lon}}",
+          "lat": "{{hub.label_lat}}"
+        }
+      ]
+    },
+    {
+      "slot": "not_backup",
+      "role": "build",
+      "shot_type": "corridor",
+      "focus": "{{hub.focus}}",
+      "techniques": [
+        "J"
+      ],
+      "modules": []
+    },
+    {
+      "slot": "highway",
+      "role": "build",
+      "shot_type": "corridor",
+      "focus": "{{hub.focus}}",
+      "techniques": [
+        "J",
+        "10",
+        "A"
+      ],
+      "modules": []
+    },
+    {
+      "slot": "indian_ocean",
+      "role": "build",
+      "shot_type": "corridor",
+      "focus": "{{approach.focus}}",
+      "techniques": [
+        "J",
+        "GGT-2",
+        "EXIST-1"
+      ],
+      "modules": [
+        {
+          "engine": "extras",
+          "action": "maplabel",
+          "text": "{{approach.name}}",
+          "lon": "{{approach.label_lon}}",
+          "lat": "{{approach.label_lat}}"
+        }
+      ]
+    },
+    {
+      "slot": "yemen",
+      "role": "build",
+      "shot_type": "corridor",
+      "focus": "{{approach.focus}}",
+      "techniques": [
+        "J",
+        "GGT-1",
+        "GGT-5"
+      ],
+      "modules": [
+        {
+          "engine": "extras",
+          "action": "country_pack",
+          "country": "{{country_a.name}}"
+        }
+      ]
+    },
+    {
+      "slot": "egypt",
+      "role": "build",
+      "shot_type": "corridor",
+      "focus": "{{country_b.focus}}",
+      "techniques": [
+        "J",
+        "GGT-1",
+        "GGT-5"
+      ],
+      "modules": [
+        {
+          "engine": "extras",
+          "action": "country_pack",
+          "country": "{{country_b.name}}"
+        },
+        {
+          "engine": "extras",
+          "action": "maplabel",
+          "text": "{{country_b.exit_sea.name}}",
+          "lon": "{{country_b.exit_sea.label_lon}}",
+          "lat": "{{country_b.exit_sea.label_lat}}"
+        }
+      ]
+    },
+    {
+      "slot": "cut",
+      "role": "twist",
+      "shot_type": "cut",
+      "focus": "{{cut.focus}}",
+      "techniques": [
+        "J",
+        "8",
+        "10",
+        "14",
+        "B",
+        "7",
+        "GGT-5",
+        "REF1-2",
+        "EXIST-6"
+      ],
+      "modules": [
+        {
+          "engine": "stamp",
+          "action": "stamp",
+          "at": "{{cut.site}}",
+          "d": 180
+        },
+        {
+          "engine": "explosion",
+          "action": "explosion",
+          "at": "{{cut.site}}",
+          "r": 160
+        },
+        {
+          "engine": "extras",
+          "action": "maplabel",
+          "text": "{{cut.site_name}}",
+          "lon": "{{@city:cut.site.lon}}",
+          "lat": "{{@city:cut.site.lat}}"
+        }
+      ]
+    },
+    {
+      "slot": "three_systems",
+      "role": "twist",
+      "shot_type": "cut",
+      "focus": "{{cut.focus}}",
+      "techniques": [
+        "J",
+        "10",
+        "F"
+      ],
+      "modules": [
+        {
+          "engine": "inset",
+          "action": "inset",
+          "title": "{{systems.title}}",
+          "rows": "{{@rows:systems.names}}"
+        }
+      ]
+    },
+    {
+      "slot": "traffic_hit",
+      "role": "twist",
+      "shot_type": "cut",
+      "focus": "{{cut.focus}}",
+      "techniques": [
+        "J",
+        "G"
+      ],
+      "modules": [
+        {
+          "engine": "countup",
+          "action": "countup",
+          "value": "{{numbers.impact.value}}",
+          "suffix": "{{numbers.impact.suffix}}",
+          "label": "{{numbers.impact.label}}",
+          "fs": 168,
+          "xy": [
+            540,
+            520
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "detour",
+      "role": "twist",
+      "shot_type": "detour",
+      "focus": "{{detour.focus}}",
+      "techniques": [
+        "J",
+        "11",
+        "GGT-2",
+        "EXIST-1"
+      ],
+      "modules": [
+        {
+          "engine": "extras",
+          "action": "maplabel",
+          "text": "{{detour.label}}",
+          "lon": "{{@city:detour.label_city.lon}}",
+          "lat": "{{@city:detour.label_city.lat}}"
+        }
+      ]
+    },
+    {
+      "slot": "cannot_reroute",
+      "role": "twist",
+      "shot_type": "detour",
+      "focus": "{{detour.focus}}",
+      "techniques": [
+        "J",
+        "11"
+      ],
+      "modules": []
+    },
+    {
+      "slot": "satellites",
+      "role": "twist",
+      "shot_type": "detour",
+      "focus": "{{detour.focus}}",
+      "techniques": [
+        "J",
+        "EXIST-3"
+      ],
+      "modules": []
+    },
+    {
+      "slot": "narrow_sea",
+      "role": "close",
+      "shot_type": "close",
+      "focus": "{{close.focus}}",
+      "techniques": [
+        "J",
+        "18",
+        "EXIST-2"
+      ],
+      "modules": [
+        {
+          "engine": "extras",
+          "action": "image_inset",
+          "title": "{{close.inset_title}}",
+          "image": "{{close.inset_image}}",
+          "xy": [
+            540,
+            640
+          ],
+          "max_w": 460
+        }
+      ]
+    },
+    {
+      "slot": "loop",
+      "role": "close",
+      "shot_type": "close",
+      "focus": "{{hub.focus}}",
+      "techniques": [
+        "J",
+        "18",
+        "EXIST-3",
+        "I"
+      ],
+      "modules": [
+        {
+          "engine": "countup",
+          "action": "countup",
+          "value": "{{numbers.hook.value}}",
+          "suffix": "{{numbers.hook.suffix}}",
+          "label": "{{numbers.hook.label}}",
+          "fs": 168,
+          "xy": [
+            540,
+            520
+          ]
+        }
+      ]
+    }
+  ]
+}
