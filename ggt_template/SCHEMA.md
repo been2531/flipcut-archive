@@ -82,6 +82,8 @@
   (마지막 4개는 v1 판 룩을 그대로 쓴다. 알 수 없는 값은 기본 그레이드로 렌더되고 경고만 낸다.)
 * `fills[]`: `region`은 Natural Earth 이름(국가) 또는 `"Country|Province"`(admin-1).
   `a`/`b`는 비트 시작 기준 초. **a<0이면 앞 비트에서 승계**하는 채색이다.
+  오버레이 `a`도 같다. 앞 비트에서 이미 그려진 선·프롭을 이어 가려면 `a`를
+  그 장치의 출생 시각(절대)까지 되돌린다. 허용 범위는 −180…600 초.
   `why`가 없어도 되지만, 주체/발화/타깃/승계 중 어느 것도 해당하지 않으면 `FILL_CONTEXT`가 막는다.
 
 ## 4. overlay 종류
@@ -346,4 +348,75 @@ Drawn devices, not a second stage.
 `qc_stage.py`: OCCLUSION, PROP_REASON, PROP_CAP, STATIC_ON_ROUTE, INFRA_BUILD, EMPTY_FRAME, VO_MATCH, SEA_MASK, TRAVEL_HEADING.
 
 `stage_qc.py` adds only the checks qc_stage does not cover: HATCH_FILL, BAN_MARK, TIMER_CHIP, FLAG_RING, BALLOT, CALIPER, GLOBE, INSERTS, FRAMING_MATCH, FRAME_MATCH.
+### Props
+- `prop.id`: identity across beats, so there is no re-pop after a cut.
+- `prop.along`: a route id the prop rides. `prop.path` gives an explicit lon/lat path instead. Error `E_OV_PATH`.
+- `prop.span`: `[f0, f1]`, the part of the path covered over the prop's life.
+- `prop.travel`: `[t0, t1]`, beat-relative. Default: the prop's whole life.
+- `prop.reverse`: ride the path backwards.
+- `prop.span_fixed`: keep the authored span. Without it, the framing pass may slide or trim the span and shrink the hull, to stay out of the caption band, in frame, on water and apart from other travellers.
+- `prop.why`: the beat reason. Without it, the icon's noun must appear in the beat's words (gate `PROP_REASON`).
+- `prop.static`: never auto-attached to a line.
+- `prop.land_ok`: a ship that is meant to be on a beach or mud flat. `landing_craft` is always exempt from the sea push.
+- `prop.land_only`: nudges keep the prop on land.
+- `prop.exit`: `pop` (default, 0.22 s).
+- Auto-attach: a ship or vehicle within 120 px of a visible line rides it, but only when its `why` or its beat says it moves.
+- `PROP_MAX = 3` props are on screen at once. The oldest authored static prop ends when a newcomer arrives.
+- Compiler-added props with no clean spot are culled.
+- `galleon` is maritime, so a period hull takes the same sea push and heading rig as a tanker.
+
+### Numbers
+- `number.count_from`: counts up or down from this value.
+- `number.count_dur`: count length in seconds. Default 0.8.
+- `number.count`: `[from, to]` still counts through `linework.count_text` when `count_from` is absent.
+- A changed figure without a count fails `VO_MATCH`.
+
+### Layout
+- Z-order:
+  - danger 0
+  - route/pipeline 1
+  - measure 2
+  - split 3
+  - pulse 3
+  - crowd/eyes 4
+  - prop 5
+  - blast 6
+  - gauge 7
+  - media/flags 8
+  - pathtext/label/capital 9
+  - number/display 10
+  - chip/quote/wordmark 11
+  - loupe 12
+  - world_card 13
+  - flash 20
+- Obstacles: lines, the caption band, and screen-placed gauges, chips, numbers and insets all count as obstacles.
+- Capitals and nudged props ride their own dot at a screen offset.
+
+### Gates
+`v2core/qc_stage.py` runs these gates. They are listed in qc_v2.json. There is one `OCCLUSION` gate, this one.
+- `OCCLUSION`
+- `PROP_REASON`
+- `PROP_CAP`
+- `STATIC_ON_ROUTE`
+- `INFRA_BUILD` (includes the redraw check)
+- `EMPTY_FRAME`
+- `VO_MATCH`
+- `SEA_MASK`
+- `TRAVEL_HEADING`
+
+Only `PROP_REASON`, `INFRA_BUILD` and `VO_MATCH` also run in produce pre-QC.
+
+### Craft devices (not a second stage)
+
+These sit on top of stage. They do not ride paths, seat hulls, or solve occlusion.
+
+`pathtext` sets `text` along `pts`. The tangent is smoothed and clamped (`PATH_TURN`: upright, steps ≤ 40°). `PATH_TYPE` checks that a bend is followed.
+`loupe` looks at `geo` through a tighter plate (`zoom`, `r`, `hd`, `pos`). `line` is drawn inside the glass with a dark bed and a white core (`LOUPE_GLASS`).
+`split` covers `side` from `seam` with camera `right` (`TWIN_SCREEN`).
+`world_card` is the tilted opener: a plate crop on a paper card, `tilt` degrees, at `pos` (`WORLD_CARD`).
+`archive` is the insert card (`INSERT_CARD`).
+`linework.transplant_rings` lays one coast onto another pair of control points (`TRANSPLANT`).
+`framing` is `{ref, ours, min_iou}` relative to the episode. `LAND_FRAME` compares land bounding boxes.
+`fills[].ease` selects the cubic ramp (`FILL_RAMP`).
+
 

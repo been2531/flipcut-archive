@@ -23,9 +23,10 @@ KINDS = TEXT_KINDS | {
     "card", "pipeline", "game_ui",
     "border", "split", "rider", "beacon", "magnifier", "thumb", "emblem",
     "pin", "timer", "ban", "ring", "flag_ring", "ballot", "elev",
+    "pathtext", "loupe", "world_card", "zoomblur",
 }
 PLATE_STATES = {"sat", "night", "pastel", "flash", "inverse", "satellite",
-                "blueprint", "sepia", "dark", "photo", "parchment"}
+                "blueprint", "sepia", "dark", "photo", "parchment", "grid", "sand"}
 CUT_EASES = {"cut", "hard"}
 MAX_CAPTION_WORDS = 6
 MAX_CLAUSE_S = 3.5
@@ -146,7 +147,11 @@ def validate(story: dict, total: float | None = None) -> dict:
                 err("E_OV_ROUTE", op, "route needs pts [[lon,lat], ...] (>=2)")
             if k == "border" and not (isinstance(ov.get("pts"), list) and len(ov["pts"]) >= 2):
                 err("E_OV_BORDER", op, "border needs pts [[lon,lat], ...] (>=2)")
-            if k == "split" and not (ov.get("region") and isinstance(ov.get("line") or ov.get("pts"), list)
+            # two split families: border (region + line) and the dingo twin
+            # screen (seam / side / right camera); comp._twin_split decides
+            twin = k == "split" and ("seam" in ov or isinstance(ov.get("right"), dict)) \
+                and not ov.get("line")
+            if k == "split" and not twin and not (ov.get("region") and isinstance(ov.get("line") or ov.get("pts"), list)
                                      and len(ov.get("line") or ov.get("pts") or []) >= 2):
                 err("E_OV_SPLIT", op, "split needs region and line [[lon,lat], ...] (>=2)")
             if k == "rider" and not (isinstance(ov.get("pts"), list) and len(ov["pts"]) >= 2 and ov.get("icon")):
@@ -220,12 +225,53 @@ def validate(story: dict, total: float | None = None) -> dict:
             if k == "ballot" and not ov.get("rows"):
                 err("E_OV_BALLOT", op, "ballot needs rows [{text, check}]")
             a, b = ov.get("a", 0), ov.get("b")
-            if _num(a, -15, 600) is None:
+            # a negative `a` continues a device born in an earlier beat (a persisted
+            # fence, a fill already at full). A minute-long episode needs room
+            # to point back at that birth.
+            if _num(a, -180, 600) is None:
                 err("E_OV_A", op, "a must be seconds from the beat start")
             if b is not None and _num(a) is not None and _num(b) is not None and float(b) <= float(a):
                 err("E_OV_WINDOW", op, "b must be after a")
             if k == "hex_badge" and not _num(ov.get("size_w"), 0.05, 0.6):
                 err("E_OV_SIZE", op, "hex_badge needs size_w 0.05..0.6")
+            if k == "route" and ov.get("rider") is not None:
+                rd = ov["rider"]
+                if not isinstance(rd, dict) or not str(rd.get("icon") or "").strip():
+                    err("E_OV_RIDER", op, "route.rider needs {icon} (a props3d name)")
+            if k == "route" and ov.get("stations") is not None:
+                sts = ov["stations"]
+                if not isinstance(sts, list) or not sts:
+                    err("E_OV_STATIONS", op, "route.stations must be a non-empty list")
+                else:
+                    for si, st in enumerate(sts):
+                        g = (st or {}).get("geo") if isinstance(st, dict) else None
+                        if not (isinstance(g, (list, tuple)) and len(g) >= 2):
+                            err("E_OV_STATIONS", f"{op}.stations[{si}]",
+                                "station needs geo [lon, lat]")
+            if k == "route" and isinstance(ov.get("ends"), list):
+                for ei, en in enumerate(ov["ends"]):
+                    g = (en or {}).get("geo") if isinstance(en, dict) else None
+                    if g is not None and not (isinstance(g, (list, tuple)) and len(g) >= 2):
+                        err("E_OV_ENDS", f"{op}.ends[{ei}]", "end geo must be [lon, lat]")
+            if k == "prop" and ov.get("stage") not in (None, "enter", "hold", "exit"):
+                err("E_OV_STAGE", op, "prop.stage must be enter|hold|exit")
+            if k == "pathtext" and not (ov.get("text") and isinstance(ov.get("pts"), list) and len(ov["pts"]) >= 2):
+                err("E_OV_PATHTEXT", op, "pathtext needs text and pts [[lon,lat],...]")
+            if k == "loupe" and not (ov.get("geo") or ov.get("pos")):
+                err("E_OV_LOUPE", op, "loupe needs geo [lon,lat] (what the glass looks at)")
+            if k == "world_card" and not (ov.get("pos") or ov.get("geo")):
+                err("E_OV_WORLDCARD", op, "world_card needs pos [x,y] or geo [lon,lat]")
+            if k == "world_card" and ov.get("tilt") is not None and _num(ov.get("tilt"), -40, 40) is None:
+                err("E_OV_WORLDCARD", op, "world_card.tilt must be degrees, -40..40")
+            if k == "split" and twin:
+                right = ov.get("right")
+                if not (isinstance(right, dict) and _num(right.get("lon"), -180, 180) is not None
+                        and _num(right.get("lat"), -85, 85) is not None
+                        and _num(right.get("hd"), 0.2, 180) is not None):
+                    err("E_OV_SPLIT", op, "split needs right {lon, lat, hd}")
+        for fi, f in enumerate((beat.get("plate") or {}).get("fills") or []):
+            if f.get("ease") is not None and _num(f.get("ease"), 0, 12) is None:
+                err("E_FILL_EASE", f"{bp}.plate.fills[{fi}].ease", "ease must be seconds 0..12")
 
     if total is not None and total <= 0:
         err("E_TOTAL", "$.total", "timeline total must be > 0")

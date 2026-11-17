@@ -3425,6 +3425,115 @@
    "commercial_ok": true,
    "credit_required": false,
    "note": "Illustrated character. The bake is not used while this PNG is present."
+  },
+  "dingo": {
+   "category": "animal",
+   "files": [
+    "assets/props3d/dingo.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_fauna.py mesh, bake_pbr.py Cycles AgX, key upper-left, contact shadow. standing dingo, long snout, pointed ears, bushy tail"
+  },
+  "dingo_run": {
+   "category": "animal",
+   "files": [
+    "assets/props3d/dingo_run.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_fauna.py mesh, bake_pbr.py Cycles AgX. the same dingo reaching forward"
+  },
+  "sheep": {
+   "category": "animal",
+   "files": [
+    "assets/props3d/sheep.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_fauna.py mesh, bake_pbr.py Cycles AgX, key upper-left, contact shadow"
+  },
+  "kangaroo": {
+   "category": "animal",
+   "files": [
+    "assets/props3d/kangaroo.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_fauna.py mesh, bake_pbr.py Cycles AgX, key upper-left, contact shadow"
+  },
+  "galleon": {
+   "category": "ship",
+   "files": [
+    "assets/props3d/galleon.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_fauna.py mesh, bake_pbr.py Cycles AgX, key upper-left, contact shadow"
+  },
+  "hand": {
+   "category": "person",
+   "files": [
+    "assets/props3d/hand_loupe.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_fauna.py mesh, bake_pbr.py Cycles AgX, key upper-left, contact shadow. right hand for the loupe handle",
+   "note": "Dingo-fence loupe hand (build_fauna.py writes hand.png; renamed on merge because the flight branch's marks.hand_sprite owns assets/props3d/hand.png)."
+  },
+  "treadmill": {
+   "category": "object",
+   "files": [
+    "assets/props3d/treadmill.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_fauna.py mesh, bake_pbr.py Cycles AgX, key upper-left, contact shadow. running deck"
+  },
+  "settler": {
+   "category": "person",
+   "files": [
+    "assets/props3d/settler.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_fauna.py mesh, bake_pbr.py Cycles AgX, key upper-left, contact shadow. tricorn and coat"
+  },
+  "trap": {
+   "category": "object",
+   "files": [
+    "assets/props3d/trap.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_fauna.py mesh, bake_pbr.py Cycles AgX, key upper-left, contact shadow. jaw trap"
   }
  }
 }

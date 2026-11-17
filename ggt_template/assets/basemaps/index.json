@@ -848,6 +848,79 @@
    "endpoint": "https://tiles.maps.eox.at/wmts/1.0.0/",
    "licence": "Sentinel-2 cloudless by EOX (CC BY 4.0)",
    "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "chile_waist",
+   "z": 8,
+   "bbox": [
+    -75.2,
+    -36.2,
+    -68.8,
+    -28.2
+   ],
+   "src": "eox",
+   "layer": "s2cloudless-2020_3857",
+   "fill_from": "world_z4",
+   "file": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/chile_waist.jpg",
+   "land_mask": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/chile_waist_land.png",
+   "wp": 65536,
+   "ox": 19078,
+   "oy": 38122,
+   "w": 1165,
+   "h": 1724,
+   "ppd_lat": 215.13343729486132,
+   "source": "eox",
+   "endpoint": "https://tiles.maps.eox.at/wmts/1.0.0/",
+   "licence": "Sentinel-2 cloudless by EOX (CC BY 4.0)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "australia_z6",
+   "z": 6,
+   "bbox": [
+    110.0,
+    -44.0,
+    154.0,
+    -10.0
+   ],
+   "file": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/australia_z6.jpg",
+   "land_mask": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/australia_z6_land.png",
+   "wp": 16384,
+   "ox": 13198,
+   "oy": 8649,
+   "w": 2003,
+   "h": 1777,
+   "ppd_lat": 51.07831410389269,
+   "layer": "BlueMarble_ShadedRelief_Bathymetry",
+   "source": "gibs",
+   "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/",
+   "licence": "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "australia_fence",
+   "z": 9,
+   "bbox": [
+    145.2,
+    -27.6,
+    152.2,
+    -25.4
+   ],
+   "src": "eox",
+   "layer": "s2cloudless-2020_3857",
+   "fill_from": "australia_z6",
+   "file": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/australia_fence.jpg",
+   "land_mask": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/australia_fence_land.png",
+   "wp": 131072,
+   "ox": 118402,
+   "oy": 75103,
+   "w": 2548,
+   "h": 895,
+   "ppd_lat": 406.8330645357411,
+   "source": "eox",
+   "endpoint": "https://tiles.maps.eox.at/wmts/1.0.0/",
+   "licence": "Sentinel-2 cloudless by EOX (CC BY 4.0)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
   }
  ]
 }

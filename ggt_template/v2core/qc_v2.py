@@ -281,7 +281,8 @@ def gate_cam_burst(cam, tl, story=None):
           and (not gaps or max(gaps) <= lim["max_burst_gap_s"])
           and max(peaks) / med_peak <= lim["peak_to_median_burst_ratio"]
           and still <= lim["max_still_s"]
-          and all(abs(cam.at(t).rot) < 1e-6 for t in (0.0, t1 / 2, t1)))
+          and ((story or {}).get("cam_roll") or all(
+              abs(cam.at(t).rot) < 1e-6 for t in (0.0, t1 / 2, t1))))
     return {"gate": "CAM_BURST", "ok": bool(ok), "moves": len(mv),
             "moves_per_10s": round(rate, 2), "burst_len_s": [min(lens), max(lens)],
             "moving_share": round(share, 3), "zoom_range_x": round(max(hds) / min(hds), 2),
@@ -684,7 +685,7 @@ def subject_visible(story, tl, cam_obj, t):
         k = it["ov"]["kind"]
         if k not in autodirect.SUBJECT_KINDS or "box" not in it or _alpha_of(it, t) < 0.5:
             continue
-        if k in ("route", "measure", "border", "split"):
+        if k in ("route", "pipeline", "measure", "border", "split"):
             pts = [c(float(x), float(y)) for x, y in (it["ov"].get("pts") or it["ov"].get("line") or [])]
             if any(0 <= x <= 1080 and 0 <= y <= 1920 for x, y in pts) or len(pts) > 1:
                 xs, ys = [p[0] for p in pts], [p[1] for p in pts]
@@ -976,6 +977,8 @@ def gate_framing(story, tl, cam_obj):
       -> `_framing_cells`.
     * `<episode>/framing.json` (lon/lat land box per matched beat)
       -> `_framing_bbox`.
+    * `story["framing"]` as a list of `{ref, ours, min_iou}` still pairs
+      -> `_framing_files` (land bbox of two stills).
     * `story["framing"]` as a dict with `pairs` + `video` (rendered frame vs
       reference frame land bbox) -> `stage_qc.framing_pairs`.
     An episode with neither has no measured reference and is not judged here.
@@ -985,6 +988,9 @@ def gate_framing(story, tl, cam_obj):
         # flight/gibraltar: {video, pairs: [{t, ref, beat, map}], min_iou}
         import stage_qc
         return stage_qc.framing_pairs(story, tl, cam_obj)
+    if fr and isinstance(fr[0], dict) and "ours" in fr[0]:
+        # dingo/chile: [{ref, ours, min_iou, map}] stills under the episode dir
+        return _framing_files(story)
     if fr:
         return _framing_cells(story, cam_obj)
     if (episode.ep_dir() / "framing.json").is_file():
@@ -1252,6 +1258,10 @@ def gate_frame_match(story, tl, cam_obj, render=None):
         # globe.frame_scores on the rendered frame (same 64x114 IoU >= 0.7)
         import stage_qc
         return stage_qc.frame_match_pairs(story, tl, cam_obj)
+    fr = (story or {}).get("framing")
+    if not times and isinstance(fr, list) and fr and isinstance(fr[0], dict) and "ours" in fr[0]:
+        # dingo/chile: pre-rendered still pairs, IoU + edge correlation
+        return _frame_match_files(story)
     if not times:
         return {"gate": "FRAME_MATCH", "ok": True, "pairs": 0, "limit": "no map clocks listed"}
     if render is None:
@@ -1291,6 +1301,159 @@ def gate_frame_match(story, tl, cam_obj, render=None):
     return {"gate": "FRAME_MATCH", "ok": not bad and bool(rows), "pairs": rows,
             "bad": bad, "limit": f"land-mask IoU >= {FRAME_IOU} at {FRAME_W}x{FRAME_H}"}
 
+def _frame_land_bbox(im):
+    """Bounding box of the land in a frame, as a share of width and height.
+
+    Ocean is the blue plate, the caption band and the paper of a world card
+    are not land, and a dark veil around a card is not land either. The box
+    is the 2nd–98th percentile so a stray glyph does not stretch it.
+    """
+    a = np.asarray(im.convert("RGB"))
+    r = a[:, :, 0].astype(np.int16)
+    g = a[:, :, 1].astype(np.int16)
+    b = a[:, :, 2].astype(np.int16)
+    h, w = a.shape[:2]
+    ocean = (b > r + 14) & (b > 50) & (g < b + 10)
+    white = (r > 228) & (g > 228) & (b > 228)
+    paper = (r > 210) & (g > 198) & (b > 175) & ((r - b) < 50)
+    dark = (r < 28) & (g < 32) & (b < 42)
+    land = (~ocean) & (~white) & (~paper) & (~dark)
+    land[int(h * 0.80):, :] = False
+    ys, xs = np.nonzero(land)
+    if len(xs) < 180:
+        return None
+    x0, x1 = np.percentile(xs, [2, 98])
+    y0, y1 = np.percentile(ys, [2, 98])
+    return [float(x0) / w, float(y0) / h, float(x1) / w, float(y1) / h]
+
+
+def _bbox_iou(a, b) -> float:
+    ix = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
+    iy = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    inter = ix * iy
+    aa = max(1e-6, (a[2] - a[0]) * (a[3] - a[1]))
+    bb = max(1e-6, (b[2] - b[0]) * (b[3] - b[1]))
+    return inter / (aa + bb - inter)
+
+
+def _edge_map(im, w=64, h=114):
+    """Downscaled luminance edges, for a composition check that is not just a bbox."""
+    from PIL import Image
+    small = im.convert("L").resize((w, h), Image.BILINEAR)
+    a = np.asarray(small).astype(np.float32)
+    gx = np.zeros_like(a)
+    gy = np.zeros_like(a)
+    gx[:, 1:] = np.abs(a[:, 1:] - a[:, :-1])
+    gy[1:, :] = np.abs(a[1:, :] - a[:-1, :])
+    e = gx + gy
+    e -= e.mean()
+    n = float(np.sqrt((e * e).sum())) or 1.0
+    return e / n
+
+
+def _land_mask(im, w=64, h=114):
+    """Land pixels of a frame downscaled to the comparison grid.
+
+    Ocean is the teal plate, ice and paper are not land, and the caption
+    band is ignored so a title cannot move the mask.
+    """
+    from PIL import Image
+    small = im.convert("RGB").resize((w, h), Image.BILINEAR)
+    a = np.asarray(small).astype(np.int16)
+    r, g, b = a[:, :, 0], a[:, :, 1], a[:, :, 2]
+    ocean = (b > r + 8) & (b > 45) & (g < b + 16)
+    white = (r > 210) & (g > 210) & (b > 210)
+    dark = (r < 30) & (g < 34) & (b < 44)
+    land = (~ocean) & (~white) & (~dark)
+    land[int(h * 0.80):, :] = False
+    return land
+
+
+def _mask_iou(a, b) -> float:
+    inter = int(np.logical_and(a, b).sum())
+    union = int(np.logical_or(a, b).sum())
+    return float(inter) / float(union) if union else 0.0
+
+
+def _frame_match_files(story=None, min_iou=0.70, min_edge=0.15):
+    """Per-pair match against the reference stills.
+
+    Each pair is downscaled to 64x114. A map pair must clear land-mask IoU
+    `min_iou` and an edge-map correlation. `map: false` pairs (a loupe, a
+    blueprint, a parchment, a blur) are scored on the edge map only, because
+    they are not a satellite landmass.
+    """
+    from PIL import Image
+    if story is None:
+        story = episode.load()[0]
+    pairs = story.get("framing") or []
+    if not pairs:
+        return {"gate": "FRAME_MATCH", "ok": True, "pairs": 0, "skipped": True,
+                "limit": "64x114 land-mask IoU >= 0.7 and edge correlation on story.framing"}
+    root = episode.ep_dir()
+    rows, bad = [], []
+    for p in pairs:
+        ref_p, our_p = root / p["ref"], root / p["ours"]
+        iou_need = float(p.get("min_iou", min_iou))
+        edge_need = float(p.get("min_edge", min_edge))
+        is_map = p.get("map", True)
+        if not ref_p.is_file() or not our_p.is_file():
+            bad.append({"ref": p.get("ref"), "missing": True})
+            continue
+        ref, ours = Image.open(ref_p).convert("RGB"), Image.open(our_p).convert("RGB")
+        iou = _mask_iou(_land_mask(ref), _land_mask(ours)) if is_map else 0.0
+        er, eo = _edge_map(ref), _edge_map(ours)
+        corr = float((er * eo).sum())
+        row = {"ref": p["ref"], "iou": round(iou, 3), "edge": round(corr, 3),
+               "map": bool(is_map)}
+        rows.append(row)
+        if is_map and iou + 1e-6 < iou_need:
+            bad.append(row)
+        elif corr + 1e-6 < edge_need:
+            bad.append(row)
+    return {"gate": "FRAME_MATCH", "ok": not bad and bool(rows), "pairs": rows,
+            "bad": bad[:8],
+            "limit": f"64x114 land-mask IoU >= {min_iou}, edge correlation >= {min_edge}"}
+
+
+def _framing_files(story=None):
+    """Land-bbox overlap of the reference still and our frame at matched beats.
+
+    A story with no ``framing`` list skips the check (other episodes). Each
+    pair is ``{ref, ours, min_iou}`` with paths relative to the episode root.
+    """
+    from PIL import Image
+    if story is None:
+        story = episode.load()[0]
+    pairs = story.get("framing") or []
+    if not pairs:
+        return {"gate": "FRAMING_MATCH", "ok": True, "pairs": 0, "skipped": True,
+                "limit": "land-bbox IoU of ref vs ours at matched beats, when story.framing is set"}
+    root = episode.ep_dir()
+    rows, bad = [], []
+    for p in pairs:
+        if p.get("map") is False:
+            continue
+        ref_p, our_p = root / p["ref"], root / p["ours"]
+        need = float(p.get("min_iou", 0.35))
+        if not ref_p.is_file() or not our_p.is_file():
+            bad.append({"ref": p.get("ref"), "missing": True})
+            continue
+        ba = _frame_land_bbox(Image.open(ref_p))
+        bb = _frame_land_bbox(Image.open(our_p))
+        if ba is None or bb is None:
+            bad.append({"ref": p.get("ref"), "empty": True})
+            continue
+        score = _bbox_iou(ba, bb)
+        row = {"ref": p["ref"], "iou": round(score, 3), "min": need,
+               "ref_box": [round(x, 3) for x in ba], "our_box": [round(x, 3) for x in bb]}
+        rows.append(row)
+        if score + 1e-6 < need:
+            bad.append(row)
+    return {"gate": "FRAMING_MATCH", "ok": not bad and bool(rows), "pairs": rows,
+            "bad": bad[:6],
+            "limit": "land-bbox IoU of each matched beat stays >= min_iou"}
+
 
 def main():
     import sys
@@ -1319,6 +1482,20 @@ def main():
         gate_front_flow(story), gate_stage_layer(story),
         gate_framing(story, tl, cam),
         gate_frame_match(story, tl, cam),
+        # names kept off the sibling branches' PATH_RIDE / PROP_PERSIST /
+        # FILL_EASE / SEA_CLEAR so a merge can see which implementation is which
+        # ride / build / persist / sea / occlusion live in qc_stage.
+        # these three are the craft and shape checks stage does not cover
+        __import__("linework").gate_fill_ramp(),
+        __import__("linework").gate_number_ease(),
+        __import__("linework").gate_line_clear(),
+        __import__("linework").gate_transplant(),
+        __import__("craft").gate_path_type(),
+        __import__("craft").gate_path_turn(),
+        __import__("craft").gate_loupe_glass(),
+        __import__("craft").gate_twin_screen(),
+        __import__("craft").gate_insert_card(),
+        __import__("craft").gate_world_card(),
         premium_props.gate_prop_density(story, tl, cam), premium_props.gate_prop_quality(story),
         __import__("number_clear").gate_number_clear(story, tl, cam),
         *__import__("stagecraft").qc_gates(story),

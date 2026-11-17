@@ -111,6 +111,10 @@ class Camera(camera_burst.Camera):
         self._tl = tl
         super().__init__(camera_burst.comps_from_story(story, tl, story.get("cam_range")),
                          Cam, total=tl["total"], policy=story.get("cam_policy"))
+        # A frame-matched episode turns the operator drift off. A few degrees
+        # of wander at a wide field moves a continent off the reference still.
+        if story.get("cam_drift") is False:
+            self.DRIFT = ()
 
     def _axes(self, t):
         """Per-beat horizontal scale, vertical scale and screen-y shift."""

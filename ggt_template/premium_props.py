@@ -8,7 +8,7 @@ placeholders rather than silently blessing them.
 from functools import lru_cache
 import json, math, re
 from pathlib import Path
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 ROOT = Path(__file__).resolve().parent
 CATALOG = json.loads((ROOT / 'assets/props3d/CATALOG.json').read_text())['props']
 ALIASES = {
@@ -182,17 +182,69 @@ def matches(text,limit=2,scene_only=False):
 def meaningful(name):
     return path(name) is not None
 
+def illustrated_file(name):
+    """A cutout in assets/illustrated wins over a mesh bake of the same noun."""
+    n=str(name or "").split(":")[-1].strip()
+    if not n: return None
+    import assets_bridge
+    return assets_bridge.illustrated_path(f'{n}.png')
+
+
+@lru_cache(maxsize=64)
+def illustrated_sprite(name, h_px=180, shadow=True, sticker=False):
+    """Cropped cutout at `h_px`, with an optional white rim and a soft ground shadow."""
+    p=illustrated_file(name)
+    if p is None: return None
+    im=Image.open(p).convert('RGBA')
+    bb=im.getchannel('A').getbbox()
+    if bb: im=im.crop(bb)
+    if sticker:
+        pad=max(6, im.height//28)
+        canvas=Image.new('RGBA',(im.width+2*pad, im.height+2*pad),(0,0,0,0))
+        canvas.paste(im,(pad,pad),im)
+        ink=canvas.getchannel('A')
+        for _ in range(3):
+            ink=ink.filter(ImageFilter.MaxFilter(5))
+        white=Image.new('RGBA', canvas.size,(255,255,255,255))
+        white.putalpha(ink)
+        white.alpha_composite(canvas)
+        im=white
+    if shadow:
+        pad=max(10, im.height//8)
+        canvas=Image.new('RGBA',(im.width+2*pad, im.height+pad+pad//2),(0,0,0,0))
+        sh=Image.new('L', canvas.size, 0)
+        cx, cy=canvas.width//2, im.height+pad//2
+        rw, rh=max(8, int(im.width*0.28)), max(4, int(pad*0.42))
+        ImageDraw.Draw(sh).ellipse((cx-rw, cy-rh, cx+rw, cy+rh), fill=140)
+        sh=sh.filter(ImageFilter.GaussianBlur(max(2, pad//3)))
+        shade=Image.new('RGBA', canvas.size, (0,0,0,255))
+        shade.putalpha(sh)
+        canvas.alpha_composite(shade)
+        canvas.alpha_composite(im, (pad, pad//3))
+        im=canvas
+    s=max(8, int(h_px))
+    w=max(1, round(s*im.width/im.height))
+    return im.resize((w, s), Image.Resampling.LANCZOS)
+
+
 def quality(name):
-    p=path(name)
+    p=illustrated_file(name) or path(name)
     if p is None: return {'ok':False,'reason':'not in curated catalogue'}
     im=Image.open(p).convert('RGBA')
     import numpy as np
     a=np.asarray(im);ink=a[:,:,3]>160;rgb=a[:,:,:3][ink]
     if not len(rgb):return {'ok':False,'reason':'empty sprite'}
     spread=float(np.mean(rgb.std(axis=0)))
-    # A plain disc has essentially one colour: no symbol, bevel or material detail.
-    ok=spread>=9 and max(im.size)>=180
-    return {'ok':ok,'detail_std':round(spread,2),'source_px':list(im.size),'path':str(p.relative_to(ROOT)),
+    # A plain disc has essentially one colour. A silhouette is flat ink whose
+    # detail is the outline, so a busy alpha edge still counts.
+    ok=max(im.size)>=180 and spread>=9
+    if not ok and max(im.size)>=180 and spread<9:
+        from scipy import ndimage
+        er=ndimage.binary_erosion(ink)
+        edge=float((ink & ~er).sum())/max(1, int(ink.sum()))
+        ok=edge>=0.015
+    rel=str(p.relative_to(ROOT)) if str(p).startswith(str(ROOT)) else str(p)
+    return {'ok':ok,'detail_std':round(spread,2),'source_px':list(im.size),'path':rel,
             'reason':None if ok else 'plain-disc/low-detail or undersized source'}
 
 def entrance(t,a,phase=0):

@@ -856,7 +856,8 @@ def pass_infra(story, tl, log):
     for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
         add = []
         for ov in b.get("overlays") or []:
-            if ov.get("kind") != "pipeline" or ov.get("_expanded"):
+            # A continued line already named its ends on the beat that built it.
+            if ov.get("kind") != "pipeline" or ov.get("_expanded") or ov.get("_continued"):
                 continue
             ov["_expanded"] = True
             a = float(ov.get("a", 0))
@@ -901,9 +902,11 @@ def pass_country_labels(story, tl, log):
     """Every country a clause names gets an on-map label while it is said
     (reviewer: Oman named, never labelled).
 
-    A shot-matched remake (`caption_fixed`) already places the names it wants.
+    A shot-matched remake (`caption_fixed`) already places the names it
+    wants. A story sets ``country_labels`` false when the reference names the
+    place in the caption and does not print it on the map.
     """
-    if story.get("caption_fixed"):
+    if story.get("caption_fixed") or story.get("country_labels") is False:
         return
     import autodirect
     voc = autodirect.vocab(story)

@@ -73,6 +73,9 @@ def frame(story, tl, cam_obj, t):
     cam = globe.resolve(story, tl, cam, t)
     # Occlusion runs before the plate so a reframe (the subject was sitting in
     # the caption band) is the camera the plate is cropped with.
+    # earliest start of each `persist` id (linework), before items are collected
+    import linework
+    linework.bind_persist(story, tl)
     import occlusion
     items = comp.collect(story, tl, cam, t)
     comp.layout(items, cam, t)

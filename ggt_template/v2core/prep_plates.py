@@ -126,6 +126,13 @@ SPECS = [
          layer="s2cloudless-2020_3857", fill_from="gib_strait"),
     dict(name="orkney_hop", z=12, bbox=(-3.18, 59.16, -2.68, 59.52), src="eox",
          layer="s2cloudless-2020_3857", fill_from="uk_close"),
+    # Chile's narrow waist and the Australian continent were being served by
+    # world_z4 (11 px/deg). These sit under the camera when it is inside them.
+    dict(name="chile_waist", z=8, bbox=(-75.2, -36.2, -68.8, -28.2), src="eox",
+         layer="s2cloudless-2020_3857", fill_from="world_z4"),
+    dict(name="australia_z6", z=6, bbox=(110.0, -44.0, 154.0, -10.0)),
+    dict(name="australia_fence", z=9, bbox=(145.2, -27.6, 152.2, -25.4), src="eox",
+         layer="s2cloudless-2020_3857", fill_from="australia_z6"),
 ]
 
 

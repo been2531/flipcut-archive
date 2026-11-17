@@ -1,0 +1,6 @@
+t=0 IoU 0.65 coast 1.0px rim-only
+t=3 IoU 0.67 coast 1.0px rim-only
+t=14 IoU 0.53 coast 1.0px rim-only
+t=16 IoU 0.27 coast 3.0px framing
+t=22 IoU 0.54 coast 3.0px framing
+t=60 IoU 0.57 coast 1.4px rim-only
