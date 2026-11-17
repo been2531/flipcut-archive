@@ -54,6 +54,11 @@ def cut(lon, lat, hd):
     return [0.06, lon, lat, hd, "cut"]
 
 
+def cruise(lon, lat, hd, t=1.15):
+    """Arrive by one eased pan and zoom across the whole gap from the last frame."""
+    return [round(t, 2), lon, lat, hd, "cruise"]
+
+
 def beat(i, t0, t1, say, clauses, moves, fills, overlays, state="sat", role="setup"):
     return {
         "id": i, "role": role, "say": say, "t": [round(t0, 2), round(t1, 2)],
@@ -152,7 +157,7 @@ def louisiana():
          ship("envoy", COAST, 0.3, 2.1, dur=1.8)])
     add("b02_arrive", "The ship comes ashore to meet with Napoleon.",
         [cl("The ship comes ashore to meet with Napoleon.", "to meet Napoleon")],
-        [cut(2.2, 46.6, 16)],
+        [cruise(2.2, 46.6, 16)],
         [fill("France", FR, 0.05, 12.0, "France, where the offer is made", ease=0.55)],
         [ship("envoy2", OCEAN, 0.05, 2.1, dur=1.6),
          {"kind": "medallion", "src": NAP, "name": "NAPOLEON", "size": 0.22, "crop": CROP_N,
@@ -185,17 +190,17 @@ def louisiana():
           "col": "#FFFFFF", "head": True, "reveal": 0.8, "a": 0.2, "b": 1.8}])
     add("b07_britain", "Britain is the red land they would rather not fight.",
         [cl("Britain is the red land they would rather not fight.", "rather not fight")],
-        [cut(-2.0, 54.0, 14)],
+        [cruise(-2.0, 54.0, 14)],
         [fill("United Kingdom", BR, 0.1, 2.4, "Britain, the rival across the channel", ease=0.5)],
         [{"kind": "label", "text": "Britain", "region": "United Kingdom", "a": 0.35, "b": 2.3}])
     add("b08_empire", "France itself is the wide blue empire behind the offer.",
         [cl("France itself is the wide blue empire behind the offer.", "the wide empire")],
-        [cut(2.5, 46.5, 18)],
+        [cruise(2.5, 46.5, 18)],
         [fill("France", FR, 0.05, 2.4, "the empire, pulled wide", ease=0.45)],
         [{"kind": "label", "text": "France", "region": "France", "a": 0.3, "b": 2.2}])
     add("b09_colors", "Back across the ocean the four colours fill the continent.",
         [cl("Back across the ocean the four colours fill the continent.", "four colours")],
-        [cut(-98, 40, 48)],
+        [cruise(-98, 40, 48, 1.4)],
         [fill("Canada", BR, 0.05, hold, "British North America", ease=0.6),
          fill(EAST, US, 0.1, hold, "the United States in 1803", name="United States 1803", ease=0.6),
          fill("Mexico", SP, 0.15, hold, "Spanish land to the south", ease=0.6),
@@ -226,7 +231,7 @@ def louisiana():
         [{"kind": "label", "text": "Saint-Domingue", "geo": [-72.3, 19.0], "a": 0.4, "b": 2.8}])
     add("b14_sugar", "They grew sugar on massive plantations across the island.",
         [cl("They grew sugar on massive plantations across the island.", "massive plantations")],
-        [cut(-71.6, 18.7, 7.4)],
+        [cruise(-71.6, 18.7, 7.4, 1.3)],
         [],
         [{"kind": "prop", "icon": "palm_a", "h": 0.1, "geo": [-73.4, 19.6], "a": 0.2, "b": 2.4},
          {"kind": "prop", "icon": "barrel_wood", "h": 0.08, "geo": [-72.2, 19.0], "a": 0.4, "b": 2.4},
@@ -240,7 +245,7 @@ def louisiana():
         state="photo")
     add("b16_field", "The picture leaves the map for the people in the field.",
         [cl("The picture leaves the map for the people in the field.", "people in the field")],
-        [cut(-72.3, 18.9, 2.0)], [],
+        [cut(-72.3, 18.9, 2.0), g(1.5, -72.1, 18.85, 2.3)], [],
         [{"kind": "card", "face": "insert", "scene": "field", "a": 0.05, "b": 5.5}])
     add("b17_field2", "They were the ones who rose, and the colony slipped.",
         [cl("They were the ones who rose, and the colony slipped.", "the colony slipped")],
@@ -252,10 +257,10 @@ def louisiana():
         [{"kind": "label", "text": "Saint-Domingue", "geo": [-72.3, 19], "a": 0.3, "b": 2.2}])
     add("b19_ocean", "Napoleon looked at an ocean he could not easily cross.",
         [cl("Napoleon looked at an ocean he could not easily cross.", "an ocean between")],
-        [g(0.2, -60, 28, 30), g(1.2, -45, 32, 36)], [], [])
+        [cruise(-45, 32, 36, 1.4)], [], [])
     add("b20_fleet", "A fleet of sailing ships left France for the island.",
         [cl("A fleet of sailing ships left France for the island.", "a fleet left France")],
-        [cut(-6, 46, 16)],
+        [cruise(-6, 46, 16)],
         [fill("France", FR, 0.05, 2.8, "the coast the fleet leaves", ease=0.4)],
         [ship("f1", FLEET, 0.15, 2.8, h=0.14, dur=2.2),
          ship("f2", FLEET, 0.15, 2.8, h=0.12, delay=0.35, dur=2.2),
@@ -266,23 +271,23 @@ def louisiana():
         [{"kind": "card", "face": "insert", "scene": "camp", "a": 0.05, "b": 3.0}])
     add("b22_dark", "The map goes dark while that failure sinks in.",
         [cl("The map goes dark while that failure sinks in.", "the map goes dark")],
-        [cut(-72, 19, 8)], [], [], state="night")
+        [cut(-72, 19, 8), g(1.3, -72.4, 19.2, 9)], [], [], state="night")
     add("b23_portrait", "A portrait of Napoleon, and the island is suddenly lost.",
         [cl("A portrait of Napoleon, and the island is suddenly lost.", "suddenly lost")],
-        [cut(-72.2, 19.0, 7)],
+        [cruise(-72.2, 19.0, 7)],
         [fill("Haiti", "#3CAA6A", 0.15, 2.8, "Haiti, no longer a French hold", ease=0.5)],
         [{"kind": "medallion", "src": NAP, "name": "NAPOLEON", "size": 0.28, "crop": CROP_N,
           "pos": [0.32, 0.4], "a": 0.25, "b": 2.8}])
     add("b24_arrow", "The four colours return, and an arrow runs the river.",
         [cl("The four colours return, and an arrow runs the river.", "along the river")],
-        [cut(-91, 35, 22)], [],
+        [cruise(-91, 35, 22, 1.3)], [],
         [{"kind": "route", "pts": RIVER[:4], "head": True, "col": "#FFFFFF",
           "reveal": 1.0, "a": 0.2, "b": 5.8},
          {"kind": "label", "text": "Louisiana", "geo": [-98, 36], "a": 0.4, "b": 2.8},
          {"kind": "label", "text": "USA", "geo": [-82, 34], "a": 0.5, "b": 2.8}])
     add("b25_arrow2", "That water was the western border of the republic.",
         [cl("That water was the western border of the republic.", "the western border")],
-        [g(0.3, -90.5, 34, 20), g(1.5, -90.2, 32.5, 18)], [], [])
+        [cruise(-90.2, 31.5, 12, 1.2)], [], [])
     add("b26_bolt", "A lightning stroke runs the river down to the gulf.",
         [cl("A lightning stroke runs the river down to the gulf.", "down to the gulf")],
         [g(0.2, -90.6, 34, 18), g(1.6, -90.3, 31, 14)], [],
@@ -310,12 +315,12 @@ def louisiana():
          {"kind": "prop", "icon": "cash_stack", "h": 0.11, "geo": [-88, 30], "a": 0.4, "b": 2.4}])
     add("b30_world", "On the world map the territory is far from Paris.",
         [cl("On the world map the territory is far from Paris.", "far from Paris")],
-        [cut(-40, 28, 70)],
+        [cruise(-40, 28, 70, 1.2)],
         [fill("France", FR, 0.1, 2.3, "France, small, on the world shot", ease=0.4)],
         [{"kind": "label", "text": "France", "region": "France", "a": 0.4, "b": 2.2}])
     add("b31_far", "It was too far away to defend, and everyone saw it.",
         [cl("It was too far away to defend, and everyone saw it.", "too far away")],
-        [cut(-96, 38, 42)], [],
+        [cruise(-96, 38, 42)], [],
         [{"kind": "route", "pts": [[-90, 40], [-70, 42], [-40, 45], [2, 47]],
           "head": True, "col": "#F2C14E", "reveal": 1.1, "a": 0.15, "b": 2.4}])
     add("b32_whole", "So he offered the entire territory, not the one city.",
@@ -324,7 +329,7 @@ def louisiana():
         [{"kind": "label", "text": "Louisiana", "geo": [-100, 37], "a": 0.3, "b": 2.4}])
     add("b33_meet", "The envoys are back in the room, staring at the shape.",
         [cl("The envoys are back in the room, staring at the shape.", "back in the room")],
-        [cut(3.0, 46.5, 15)],
+        [cruise(3.0, 46.5, 15)],
         [fill("France", FR, 0.05, 5.8, "Paris, for the second offer", ease=0.4)],
         [{"kind": "compare", "src": LA, "onto": BESIDE, "col": FR, "fit": 0.26,
           "detach": 0.1, "slide": 0.7, "a": 0.2, "b": 2.8},
@@ -339,7 +344,7 @@ def louisiana():
           "size_h": 0.05, "pos": [0.5, 0.18], "a": 0.15, "b": 2.8}])
     add("b35_sold", "Louisiana stays blue, and a sold card is planted on it.",
         [cl("Louisiana stays blue, and a sold card is planted on it.", "a sold card")],
-        [cut(-98, 39, 46)], [],
+        [cruise(-98, 39, 46)], [],
         [{"kind": "card", "face": "sold", "text": "SOLD", "geo": [-98, 36], "a": 0.25, "b": 2.6},
          {"kind": "label", "text": "Louisiana", "geo": [-104, 40], "a": 0.3, "b": 2.6},
          {"kind": "label", "text": "USA", "geo": [-80, 36], "a": 0.4, "b": 2.6}])
@@ -412,12 +417,12 @@ def greenland():
         [g(0.15, -30, 48, 74), g(1.3, -26, 44, 70)], [], [])
     add("b02_denmark", "Denmark is only a small patch on the edge of Europe.",
         [cl("Denmark is only a small patch on the edge of Europe.", "a small patch")],
-        [cut(10.5, 56.2, 7)],
+        [cruise(10.5, 56.2, 7, 1.3)],
         [fill("Denmark", PINK, 0.15, 4.4, "the small kingdom named first", ease=0.55)],
         [{"kind": "label", "text": "Denmark", "region": "Denmark", "a": 0.35, "b": 2.0}])
     add("b03_island", "It holds the largest island, and a line points home.",
         [cl("It holds the largest island, and a line points home.", "the largest island")],
-        [g(0.2, -40, 68, 24), g(1.3, -30, 62, 30)],
+        [cruise(-30, 62, 30, 1.5)],
         [fill("Greenland", RED, 0.15, 4.4, "the island lights as the claim is made", ease=0.8)],
         [{"kind": "label", "text": "Greenland", "geo": [-44, 72], "a": 0.35, "b": 2.2},
          {"kind": "label", "text": "Denmark", "leader": [10.2, 56.2], "pos": [0.72, 0.72],
@@ -456,7 +461,7 @@ def greenland():
          ship("norse", GL_COAST, 0.25, 2.4, h=0.15, dur=2.0)])
     add("b10_snow", "On the snow they argued over what to call the place.",
         [cl("On the snow they argued over what to call the place.", "what to call it")],
-        [cut(-48, 63, 8)], [],
+        [cut(-48, 63, 8), g(1.6, -44, 66, 14)], [],
         [{"kind": "card", "face": "insert", "scene": "snow", "a": 0.05, "b": 4.8}])
     add("b11_snow2", "The name they picked was meant to bring more people.",
         [cl("The name they picked was meant to bring more people.", "bring more people")],
@@ -491,7 +496,7 @@ def greenland():
         [fill("Norway", BLUE, -0.1, 2.4, "carried", ease=0.3)], [])
     add("b17_three", "Norway, Sweden and Denmark then shared one map.",
         [cl("Norway, Sweden and Denmark then shared one map.", "three kingdoms")],
-        [cut(15, 63, 16)],
+        [cruise(15, 63, 16)],
         [fill("Norway", BLUE, 0.05, 9.0, "Norway in the union", ease=0.45),
          fill("Sweden", YELLOW, 0.2, 9.0, "Sweden beside it", ease=0.5),
          fill("Denmark", RED, 0.35, 9.0, "Denmark, the small red kingdom", ease=0.5)],
@@ -528,7 +533,7 @@ def greenland():
           "geo": [15, 60], "a": 0.55, "b": 2.6}])
     add("b23_kept", "When it split, Denmark kept Greenland.",
         [cl("When it split, Denmark kept Greenland.", "kept Greenland")],
-        [cut(-42, 72, 18)],
+        [cruise(-42, 72, 18)],
         [fill("Greenland", RED, 0.2, 2.4, "the island stays with Denmark",
               **{"from": "#E6D7B0", "transfer": {"dur": 1.0, "dir": "radial"}})],
         [{"kind": "label", "text": "Greenland", "region": "Greenland", "a": 0.6, "b": 2.4}])
@@ -549,7 +554,7 @@ def greenland():
          {"kind": "label", "text": "Faroe Islands", "region": "Faroe Islands", "a": 0.45, "b": 2.2}])
     add("b26_2009", "Greenland's own self-rule arrived only in 2009.",
         [cl("Greenland's own self-rule arrived only in 2009.", "self-rule in 2009")],
-        [cut(-42, 73, 16)],
+        [cruise(-42, 73, 16)],
         [fill("Greenland", RED, 0.05, 2.4, "the island, under its own rule", ease=0.4)],
         [{"kind": "number", "text": "2009", "sub": "SELF-RULE",
           "count": {"from": 1944, "to": 2009, "dur": 0.8, "fmt": "year"},

@@ -3195,12 +3195,13 @@
     "assets/props3d/sailing_ship_y045.png",
     "assets/props3d/sailing_ship_y090.png"
    ],
-   "source": "original",
-   "author": "GlobeFlip",
+   "source": "kenney",
+   "source_url": "https://kenney.nl/assets/pirate-kit",
+   "author": "Kenney",
    "license": "CC0 1.0",
    "commercial_ok": true,
    "credit_required": false,
-   "bake": "lit side-3/4 galleon in the tank rig's key (upper-left), contact shadow; stands in for an 1803 sailer / Norse ship"
+   "bake": "ship-large.glb via bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
   }
  }
 }

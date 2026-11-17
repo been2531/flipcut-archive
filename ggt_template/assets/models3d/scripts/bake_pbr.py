@@ -32,7 +32,14 @@ sc = bpy.context.scene
 sc.render.engine = "CYCLES"
 sc.cycles.device = "CPU"
 sc.cycles.samples = a.samples
-sc.cycles.use_denoising = True
+# Official Blender ships OpenImageDenoise. The apt build often does not, and
+# asking it to denoise aborts the render. The light rig is unchanged.
+denoisers = []
+try:
+    denoisers = [i.identifier for i in sc.cycles.bl_rna.properties["denoiser"].enum_items]
+except Exception:
+    denoisers = []
+sc.cycles.use_denoising = "OPENIMAGEDENOISE" in denoisers
 sc.cycles.max_bounces = 6
 sc.render.film_transparent = True
 sc.render.resolution_x = sc.render.resolution_y = a.size

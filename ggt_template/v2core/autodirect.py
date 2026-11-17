@@ -457,5 +457,8 @@ def compile_story(story, tl):
     if cfg.get("stage", True):
         import stagecraft
         stagecraft.pass_persist(s, tl, log)
+    if cfg.get("occlusion", True):
+        import stagecraft
+        stagecraft.pass_occlusion(s, tl, log)
     s["_autodirect"] = log
     return s

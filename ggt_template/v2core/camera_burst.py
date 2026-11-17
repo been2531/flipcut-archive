@@ -274,7 +274,7 @@ def size_segment(a, b, T, pol=None):
 
 class Composition:
     __slots__ = ("t", "lon", "lat", "hd", "mode", "ease", "dist", "burst",
-                 "creep", "ev", "pan_win", "zoom_win", "_d")
+                 "creep", "ev", "pan_win", "zoom_win", "_d", "wide")
 
     def __init__(self, t, lon, lat, hd, mode="reframe", ease="burst"):
         self.t = float(t)
@@ -288,6 +288,7 @@ class Composition:
         self.pan_win = (0.0, 1.0)
         self.zoom_win = (0.0, 1.0)
         self._d = (0.0, 0.0, 0.0)
+        self.wide = 0.0
 
     def as_key(self):
         return {"t": self.t, "lon": self.lon, "lat": self.lat, "hd": self.hd,
@@ -371,6 +372,24 @@ class Camera:
                 b.pan_win = b.zoom_win = (0.0, 1.0)
                 b.ev = [(b.t, 0.0)]
                 continue
+            if b.ease == "cruise":
+                # One eased glide into the arrival. Capped so a jump does not
+                # turn the whole episode into one long move, and started soon
+                # enough that the hold before it stays inside the burst gap.
+                L = min(1.45, max(self.pol["burst_min"], T - 0.12))
+                dlon = (b.lon - a.lon) * math.cos(math.radians(0.5 * (a.lat + b.lat)))
+                span = math.hypot(b.lat - a.lat, dlon)
+                b.wide = max(a.hd, b.hd)
+                if span > 4.0:
+                    b.wide = min(80.0, max(b.wide, span * 1.15))
+                b.pan_win = (0.0, 1.0)
+                b.zoom_win = (0.0, 1.0)
+                b.ev = [(b.t - L, L)]
+                b.burst = L
+                b._d = (b.lon - a.lon, b.lat - a.lat,
+                        math.log(max(1e-6, b.hd) / max(1e-6, a.hd)))
+                b.creep = 0.0
+                continue
             k, L, b.pan_win, b.zoom_win = size_segment(a, b, T, self.pol)
             slot = T / k
             plan = []
@@ -429,6 +448,23 @@ class Camera:
         a, b = cs[i], cs[i + 1]
         if b.ease == "hard":
             return a.lon, a.lat, a.hd
+        if b.ease == "cruise" and b.ev:
+            ts, L = b.ev[0]
+            u = _clamp((t - ts) / max(1e-6, L), 0.0, 1.0)
+            wide = b.wide or max(a.hd, b.hd)
+            # Zoom out quickly, pan across the whole glide (fastest while wide),
+            # then settle. Smootherstep ends at zero speed so the hold is smooth.
+            if u < 0.22:
+                z = smootherstep(u / 0.22)
+                hd = a.hd * (wide / max(1e-6, a.hd)) ** z
+            elif u < 0.72:
+                hd = wide
+            else:
+                z = smootherstep((u - 0.72) / 0.28)
+                hd = wide * (b.hd / max(1e-6, wide)) ** z
+            pp = smootherstep(u)
+            dlon, dlat, _dlog = b._d
+            return a.lon + dlon * pp, a.lat + dlat * pp, hd
         pp = self._progress(b, t, b.pan_win)
         pz = self._progress(b, t, b.zoom_win)
         dlon, dlat, dlog = b._d
@@ -464,7 +500,8 @@ class Camera:
             if c.t < t0 or c.t > t1 or c.dist < min_dist or c.ease == "hard":
                 continue
             out.append({"t": round(c.t, 3), "mode": c.mode, "dist": round(c.dist, 3),
-                        "burst": round(c.burst, 2), "pass": 0.0, "hd": round(c.hd, 2)})
+                        "burst": round(c.burst, 2), "pass": 0.0, "hd": round(c.hd, 2),
+                        "ease": c.ease})
         return out
 
     def mode_mix(self, t0=0.0, t1=None):
@@ -568,9 +605,10 @@ def comps_from_story(story, tl, hd_range=None, lead=LEAD):
     for t, lon, lat, hd, ease in raw:
         hd2 = C(hd)
         cut = ease in CUT_EASES
+        kind = "hard" if cut else ("cruise" if ease == "cruise" else "burst")
         if not comps:
             comps.append(Composition(max(0.0, t - (0.08 if t >= 0.08 else t)), lon, lat, hd2,
-                                     "open", "hard" if cut else "burst"))
+                                     "open", kind))
             continue
         prev = comps[-1]
         cand = Composition(t, lon, lat, hd2)
@@ -580,7 +618,8 @@ def comps_from_story(story, tl, hd_range=None, lead=LEAD):
                         (t - prev.t < MIN_SPACING and d < BIG_MOVE)
             if too_close or d < ACCEPT_M:
                 prev.lon, prev.lat, prev.hd = lon, lat, hd2
+                if kind == "cruise":
+                    prev.ease = "cruise"
                 continue
-        comps.append(Composition(t, lon, lat, hd2, "reframe",
-                                 "hard" if cut else "burst"))
+        comps.append(Composition(t, lon, lat, hd2, "reframe", kind))
     return comps

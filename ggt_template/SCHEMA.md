@@ -217,7 +217,8 @@ Opt-in. Stories that omit these fields render as before. Each one has a QC gate
 | `route.flow` | true | Chevrons march along the revealed stroke. |
 | `route.stations` | `[{geo, label}]` | Discs light when the draw head reaches them. `caps: true` adds the two endpoints. |
 | `route.reveal` | seconds | Draw-on time. Stations follow this head. |
-| `route.look` | `"bolt"` | A jagged animated stroke instead of the flat hero line. HERO_LINE does not measure it. |
+| `route.look` | `"bolt"` | A branching lightning stroke with a glow and a draw-on. HERO_LINE does not measure it. |
+| `cam` ease `cruise` | | One smootherstep across the whole gap. A long jump widens, pans, then settles. |
 | `card` | `face` | `insert` (full-frame illustrated cutaway; `scene` is `field`, `camp` or `snow`), `board` (easel map), `title` (`text`/`sub`), `sold` (placard), `compass`. |
 | `number.bleed` / `display.bleed` | true | The glyph is drawn at the authored size even when it is wider than the frame. SAFE_MARGIN skips it. |
 | `plate.state` `photo` | | The satellite plate with contrast only. No land tint, so a close-up keeps its photo. |

@@ -770,51 +770,93 @@ def silent_timeline(story, wps=2.55, gap=0.30, clause_gap=0.28, first=0.08):
 
 
 # --------------------------------------------------------------------- bolt
-def draw_bolt(fr, ov, cam, t, a, al):
-    """A stylised lightning stroke along a route, not a flat highway.
-
-    The core is a jagged white bolt with a blue glow. It draws on over
-    `reveal` seconds and keeps a small flicker after that. It is not a hero
-    road: HERO_LINE skips `look: "bolt"`.
-    """
-    raw = [cam(float(p[0]), float(p[1])) for p in ov.get("pts") or []]
+def _resample(raw, step=26.0):
     if len(raw) < 2:
-        return 0
-    # resample every ~28 px so the jag is even
+        return list(raw)
     pts = [raw[0]]
     for p, q in zip(raw, raw[1:]):
         L = math.hypot(q[0] - p[0], q[1] - p[1])
-        n = max(1, int(L / 28))
+        n = max(1, int(L / step))
         for i in range(1, n + 1):
             u = i / n
             pts.append((p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u))
-    reveal = float(ov.get("reveal", 0.9))
-    u = min(1.0, max(0.0, (t - a) / max(0.05, reveal)))
-    u = 1 - (1 - u) ** 2
-    n = max(2, int(len(pts) * u))
-    pts = pts[:n]
-    amp = float(ov.get("amp", 16))
-    jagged = []
+    return pts
+
+
+def _jagged(pts, t, amp, phase=0.0):
+    out = []
     for i, (x, y) in enumerate(pts):
         if i == 0 or i == len(pts) - 1:
-            jagged.append((x, y))
+            out.append((x, y))
             continue
         p, q = pts[i - 1], pts[min(i + 1, len(pts) - 1)]
         dx, dy = q[0] - p[0], q[1] - p[1]
         L = math.hypot(dx, dy) or 1.0
         nx, ny = -dy / L, dx / L
-        s = math.sin(i * 1.9 + t * 11.0) * amp * (0.65 + 0.35 * math.sin(i * 0.7))
+        s = math.sin(i * 1.7 + phase + t * 22.0) * amp
         if i % 2 == 0:
             s *= -1
-        jagged.append((x + nx * s, y + ny * s))
+        out.append((x + nx * s, y + ny * s))
+    return out
+
+
+def bolt_polylines(raw, t, u=1.0, amp=16.0):
+    """Main lightning stroke plus side branches, drawn on up to fraction `u`.
+
+    Branches leave the trunk and die out. The trunk flickers with `t`.
+    """
+    pts = _resample(raw)
+    if len(pts) < 2:
+        return []
+    u = min(1.0, max(0.0, u))
+    n = max(2, int(round((len(pts) - 1) * u)) + 1)
+    trunk = _jagged(pts[:n], t, amp)
+    branches = []
+    for i in range(2, len(trunk) - 1, 3):
+        x, y = trunk[i]
+        p, q = trunk[i - 1], trunk[min(i + 1, len(trunk) - 1)]
+        dx, dy = q[0] - p[0], q[1] - p[1]
+        L = math.hypot(dx, dy) or 1.0
+        nx, ny = -dy / L, dx / L
+        sign = 1.0 if (i // 3) % 2 == 0 else -1.0
+        reach = amp * (1.6 + 0.6 * math.sin(i + t))
+        fork = [(x, y)]
+        for k in range(1, 4):
+            fork.append((x + nx * sign * reach * k / 3.0 + dx / L * k * 4,
+                         y + ny * sign * reach * k / 3.0 + dy / L * k * 4))
+        branches.append(_jagged(fork, t, amp * 0.35, phase=i))
+    return [trunk, *branches]
+
+
+def draw_bolt(fr, ov, cam, t, a, al):
+    """A branching lightning stroke along a route, with a glow and a draw-on.
+
+    Not a hero road: HERO_LINE skips `look: "bolt"`.
+    """
+    raw = [cam(float(p[0]), float(p[1])) for p in ov.get("pts") or []]
+    if len(raw) < 2:
+        return 0
+    reveal = float(ov.get("reveal", 0.9))
+    u = min(1.0, max(0.0, (t - a) / max(0.05, reveal)))
+    u = 1 - (1 - u) ** 2
+    lines = bolt_polylines(raw, t, u, amp=float(ov.get("amp", 18)))
+    if not lines:
+        return 0
     W, H = fr.size
-    col = (236, 244, 255)
     glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     dg = ImageDraw.Draw(glow)
-    dg.line(jagged, fill=(120, 180, 255, int(160 * al)), width=16, joint="curve")
-    fr.alpha_composite(glow.filter(ImageFilter.GaussianBlur(7)))
+    for i, ln in enumerate(lines):
+        if len(ln) < 2:
+            continue
+        w = 18 if i == 0 else 8
+        dg.line(ln, fill=(150, 196, 255, int((150 if i == 0 else 110) * al)), width=w, joint="curve")
+    fr.alpha_composite(glow.filter(ImageFilter.GaussianBlur(8)))
     core = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(core).line(jagged, fill=col + (int(245 * al),), width=5, joint="curve")
+    dc = ImageDraw.Draw(core)
+    for i, ln in enumerate(lines):
+        if len(ln) < 2:
+            continue
+        dc.line(ln, fill=(244, 248, 255, int(245 * al)), width=(5 if i == 0 else 2), joint="curve")
     fr.alpha_composite(core)
     return 1
 
@@ -828,7 +870,6 @@ def bolt_is_jagged(pts):
     L = math.hypot(x1 - x0, y1 - y0) or 1.0
     off = 0.0
     for x, y in pts[1:-1]:
-        # distance from the chord
         off = max(off, abs((y1 - y0) * x - (x1 - x0) * y + x1 * y0 - y1 * x0) / L)
     return off > 6
 
@@ -1121,18 +1162,22 @@ def gate_stage_exit(story):
 
 
 def gate_bolt():
-    """A bolt is jagged, and the jag moves as time moves."""
-    raw = [(0, 0), (80, 10), (160, 0), (240, 20)]
-    a = []
-    b = []
-    for i, (x, y) in enumerate(raw):
-        s1 = math.sin(i * 1.9 + 0.2 * 11) * 16
-        s2 = math.sin(i * 1.9 + 0.8 * 11) * 16
-        a.append((x, y + s1))
-        b.append((x, y + s2))
-    moved = any(abs(p[1] - q[1]) > 4 for p, q in zip(a, b))
-    return _ok("BOLT_STROKE", bolt_is_jagged(a) and moved,
-               limit="a lightning stroke is jagged and flickers as time advances")
+    """A bolt branches, glows as more than one stroke, and draws on."""
+    raw = [(0, 0), (40, 80), (20, 180), (60, 280)]
+    early = bolt_polylines(raw, 0.2, u=0.45)
+    full = bolt_polylines(raw, 0.2, u=1.0)
+    later = bolt_polylines(raw, 0.9, u=1.0)
+    grew = len(full[0]) > len(early[0]) + 2
+    branched = len(full) >= 3
+    # a branch tip leaves the trunk
+    tip = full[1][-1]
+    trunk = full[0]
+    off = min(math.hypot(tip[0] - p[0], tip[1] - p[1]) for p in trunk)
+    flickers = any(abs(p[0] - q[0]) + abs(p[1] - q[1]) > 4
+                   for p, q in zip(full[0], later[0]))
+    return _ok("BOLT_STROKE", grew and branched and off > 8 and flickers and bolt_is_jagged(full[0]),
+               strokes=len(full), branch_off=round(off, 1),
+               limit="a bolt draws on, branches away from the trunk, and flickers")
 
 
 def gate_card_faces():
@@ -1157,6 +1202,67 @@ def gate_bleed_type():
     spr = gv2.text_sprite("1261", 780, (255, 255, 255), "playfair_black", 0, None, 0.0)
     return _ok("BLEED_TYPE", spr.width > 1080, width=spr.width,
                limit="an oversized numeral at display size is wider than the frame")
+
+
+_TEXT = {"label", "number", "display", "wordmark", "capital"}
+
+
+def _hit(a, b):
+    ix = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
+    iy = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    if ix <= 0 or iy <= 0:
+        return 0.0
+    small = min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1]))
+    return ix * iy / max(1.0, small)
+
+
+def pass_occlusion(story, tl, log):
+    """Slide screen-anchored type off other elements and off the caption band.
+
+    Geo labels are left to the layout planner. A number or a title that was
+    given a fixed `pos` is the one that used to sit on a portrait or a caption.
+    """
+    import gv2
+    import comp
+    cam_obj = gv2.build_camera(story, tl)
+    band = (0, gv2.CAPTION_Y - 0.02 * gv2.H, gv2.W, gv2.H)
+    cands = [(x, y) for y in (0.12, 0.16, 0.22, 0.30, 0.38, 0.46)
+             for x in (0.50, 0.32, 0.68)]
+    comp.ensure_plan(story, tl, cam_obj)
+    for b, tb in zip(story.get("beats") or [], tl.get("beats") or []):
+        t = (tb["t0"] + tb["t1"]) / 2
+        cam = cam_obj.at(t)
+        items = comp.collect(story, tl, cam, t)
+        comp.layout(items, cam, t)
+        boxes = []
+        for it in items:
+            if not it.get("box") or it["box"][0] < -1e5:
+                continue
+            if it["ov"].get("kind") == "card" and it["ov"].get("face") == "insert":
+                continue
+            boxes.append(it)
+        for it in list(boxes):
+            ov = it["ov"]
+            if ov.get("kind") not in _TEXT or ov.get("bleed") or not ov.get("pos"):
+                continue
+            others = [o["box"] for o in boxes if o is not it]
+
+            def bad(box, others=others):
+                return _hit(box, band) > 0.02 or any(_hit(box, o) > 0.08 for o in others)
+
+            if not bad(it["box"]):
+                continue
+            w = it["box"][2] - it["box"][0]
+            h = it["box"][3] - it["box"][1]
+            for x, y in cands:
+                cx, cy = x * gv2.W, y * gv2.H
+                nb = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+                if not bad(nb):
+                    ov["pos"] = [x, y]
+                    it["box"] = nb
+                    log.append({"rule": "occlusion", "text": ov.get("text"), "pos": [x, y]})
+                    break
+    comp._PLAN_FOR = None
 
 
 def qc_gates(story=None):

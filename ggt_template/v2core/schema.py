@@ -104,8 +104,8 @@ def validate(story: dict, total: float | None = None) -> dict:
                     for j, (lo, hi) in ((1, (-180, 180)), (2, (-85, 85)), (3, (0.2, 180))):
                         if _num(m[j], lo, hi) is None:
                             err("E_MOVE_GEO", mp, f"component {j} must be {lo}..{hi}")
-                    if len(m) > 4 and m[4] not in ("glide", "cut", "hard", "hold"):
-                        err("E_MOVE_EASE", mp, "ease must be glide|hold|cut|hard")
+                    if len(m) > 4 and m[4] not in ("glide", "cut", "hard", "hold", "cruise"):
+                        err("E_MOVE_EASE", mp, "ease must be glide|hold|cut|hard|cruise")
         plate = beat.get("plate") or {}
         if plate.get("state") and plate["state"] not in PLATE_STATES:
             # an unknown state renders as the base grade (the fills or the beat

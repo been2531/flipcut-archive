@@ -219,7 +219,9 @@ def gate_cam_burst(cam, tl, story=None):
     t1 = tl["total"]
     mv = cam.moves(0.0, t1)
     rate = len(mv) / max(1e-6, t1) * 10.0
-    lens = [m["burst"] for m in mv]
+    # a cruise is one eased glide across a geography jump; its window is the
+    # gap it has to cross, which is longer than a 1.25 s burst on purpose
+    lens = [m["burst"] for m in mv if m.get("ease") != "cruise"] or [0.6]
     ev = cam.burst_events(0.0, t1) if hasattr(cam, "burst_events") else \
         [{"t0": m["t"] - m["burst"], "t1": m["t"], "L": m["burst"]} for m in mv]
     hds = [cam.at(t).hd for t in np.arange(0, t1, 0.25)]
@@ -344,9 +346,13 @@ def gate_cam_flow(cam, tl):
             land = min(0.30, max(0.10, 0.30 * T))
             ramp.append(b.t - b.burst - land)
 
+    cruise_iv = [(c.ev[0][0], c.ev[0][0] + c.ev[0][1])
+                 for c in cam.comps if getattr(c, "ease", "") == "cruise" and c.ev]
+
     def near_hard(t):
         return (t < 0.90 or any(abs(t - h) < 0.14 for h in hard)
-                or any(-0.05 <= t - r <= 0.18 for r in ramp))
+                or any(-0.05 <= t - r <= 0.18 for r in ramp)
+                or any(a - 0.04 <= t <= b + 0.04 for a, b in cruise_iv))
 
     dv = [abs(disp[i] - disp[i - 1]) for i in range(1, len(disp)) if not near_hard(ts[i + 1])]
     dz = [abs(zoom[i] - zoom[i - 1]) for i in range(1, len(zoom)) if not near_hard(ts[i + 1])]
@@ -369,7 +375,7 @@ def gate_cam_flow(cam, tl):
     snaps.sort(reverse=True)
     rev = 0
     for k0, k1 in zip(cam.keys, cam.keys[1:]):
-        if k1.get("ease") == "hard" or k1["t"] - k0["t"] < 0.5:
+        if k1.get("ease") in ("hard", "cruise") or k1["t"] - k0["t"] < 0.5:
             continue
         m = max(6, int((k1["t"] - k0["t"]) * 30))
         hds = [cam.core(k0["t"] + (k1["t"] - k0["t"]) * j / (m - 1))[2] for j in range(m)]
@@ -860,6 +866,155 @@ def gate_number_context(story):
             "limit": "every number device carries a unit, a sub line or a counter"}
 
 
+def _box_hit(a, b):
+    ix = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
+    iy = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    if ix <= 0 or iy <= 0:
+        return 0.0
+    small = min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1]))
+    return ix * iy / max(1.0, small)
+
+
+def gate_occlusion(story, tl, cam_obj, step=0.5):
+    """No text, number or arrow sits on another element or on the caption band.
+
+    Replayed through the real layout. A full-frame insert is the picture, so
+    it is not an element something can collide with. `bleed` type is authored
+    to leave the frame and is not scored.
+    """
+    import comp
+    import gv2
+    text_kinds = {"label", "number", "display", "wordmark", "capital"}
+    band = (0.0, gv2.CAPTION_Y - 12.0, float(comp.W), float(comp.H))
+    bad = []
+    n = int(tl["total"] / step) + 1
+    for i in range(n):
+        t = i * step
+        cam = cam_obj.at(t)
+        items = comp.collect(story, tl, cam, t)
+        comp.layout(items, cam, t)
+        texts, others, arrows = [], [], []
+        for it in items:
+            ov, box = it["ov"], it.get("box")
+            kind = ov.get("kind")
+            if kind == "route" and ov.get("head"):
+                pts = ov.get("pts") or []
+                if len(pts) >= 2:
+                    tip = cam(float(pts[-1][0]), float(pts[-1][1]))
+                    arrows.append(tip)
+                    if band[1] <= tip[1] <= band[3] and 0 <= tip[0] <= comp.W:
+                        bad.append((round(t, 2), "arrow", "head", "caption"))
+            if kind in text_kinds and box and box[0] > -1e5 and not ov.get("bleed"):
+                texts.append((kind, str(ov.get("text") or "")[:18], box))
+            elif box and box[0] > -1e5 and kind not in ("flash", "route", "measure"):
+                if kind == "card" and ov.get("face") == "insert":
+                    continue
+                others.append(box)
+        for j, (kind, lab, box) in enumerate(texts):
+            if _box_hit(box, band) > 0.02:
+                bad.append((round(t, 2), kind, lab, "caption"))
+            for ob in others:
+                if _box_hit(box, ob) > 0.08:
+                    bad.append((round(t, 2), kind, lab, "element"))
+                    break
+            for tip in arrows:
+                if box[0] <= tip[0] <= box[2] and box[1] <= tip[1] <= box[3]:
+                    bad.append((round(t, 2), kind, lab, "arrow"))
+            for kind2, lab2, box2 in texts[j + 1:]:
+                if _box_hit(box, box2) > 0.08:
+                    bad.append((round(t, 2), kind, lab, kind2))
+    # one report per offending pair, not every sample
+    seen, uniq = set(), []
+    for row in bad:
+        key = row[1:]
+        if key in seen:
+            continue
+        seen.add(key)
+        uniq.append(row)
+    return {"gate": "OCCLUSION", "ok": not uniq, "hits": len(bad), "worst": uniq[:8],
+            "limit": "text, numbers and arrow heads clear other elements and the caption band"}
+
+
+def _land_bbox(mask):
+    ys, xs = np.nonzero(mask)
+    if len(xs) < 80:
+        return None
+    h, w = mask.shape
+    return (float(xs.min()) / w, float(ys.min()) / h,
+            float(xs.max() + 1) / w, float(ys.max() + 1) / h)
+
+
+def _box_iou(a, b):
+    if not a or not b:
+        return 0.0
+    ix = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
+    iy = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    inter = ix * iy
+    if inter <= 0:
+        return 0.0
+    area = ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter)
+    return inter / max(1e-9, area)
+
+
+def _land_cells(mask, rows=4, cols=3, thr=0.28):
+    """Cells of a 4×3 grid whose land fraction clears `thr`, and their bbox.
+
+    The bottom row sits in the caption band and is cleared by the caller, so a
+    frame that is land edge-to-edge still has an interior footprint that can
+    miss. The bbox is the rectangle of those cells, in 0..1 frame coordinates.
+    """
+    h, w = mask.shape
+    cells = []
+    for i in range(rows):
+        for j in range(cols):
+            sl = mask[i * h // rows:(i + 1) * h // rows, j * w // cols:(j + 1) * w // cols]
+            if sl.size and float(sl.mean()) > thr:
+                cells.append((i, j))
+    if not cells:
+        return cells, None
+    rs = [i for i, _ in cells]
+    cs = [j for _, j in cells]
+    box = (min(cs) / cols, min(rs) / rows, (max(cs) + 1) / cols, (max(rs) + 1) / rows)
+    return cells, box
+
+
+def gate_framing(story, cam_obj):
+    """Land-footprint overlap against the reference at matched beats.
+
+    `story["framing"]` stores, for each matched time, the reference land cells
+    and the bounding box of those cells (normalised). Our land mask is read
+    from the plate at the same time. A beat passes when the cell sets overlap
+    (Jaccard) and the two bounding boxes overlap (IoU).
+    """
+    import plate
+    rows = story.get("framing") or []
+    if not rows:
+        return {"gate": "FRAMING_MATCH", "ok": True, "n": 0,
+                "limit": "median land-bbox IoU >= 0.45 and cell Jaccard >= 0.50"}
+    ious, jacs, bad = [], [], []
+    for row in rows:
+        cam = cam_obj.at(float(row["t"]))
+        mask = plate.land(cam)
+        mask = mask.copy()
+        mask[int(mask.shape[0] * 0.78):] = False
+        cells, box = _land_cells(mask)
+        ref_cells = {tuple(c) for c in row.get("cells") or []}
+        union = ref_cells | set(cells)
+        jac = (len(ref_cells & set(cells)) / len(union)) if union else 0.0
+        iou = _box_iou(box, tuple(row["box"])) if row.get("box") else jac
+        ious.append(iou)
+        jacs.append(jac)
+        if jac < 0.45 or iou < 0.35:
+            bad.append((row.get("id"), round(jac, 2), round(iou, 2)))
+    med_i = float(np.median(ious)) if ious else 0.0
+    med_j = float(np.median(jacs)) if jacs else 0.0
+    ok = med_i >= 0.45 and med_j >= 0.50 and len(bad) <= max(2, len(rows) // 5)
+    return {"gate": "FRAMING_MATCH", "ok": bool(ok), "n": len(rows),
+            "median_iou": round(med_i, 3), "median_jaccard": round(med_j, 3),
+            "low": bad[:8],
+            "limit": "median land-bbox IoU >= 0.45, cell Jaccard >= 0.50"}
+
+
 def main():
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # ggt_template
@@ -884,6 +1039,8 @@ def main():
         gate_number_context(story),
         premium_props.gate_prop_density(story, tl, cam), premium_props.gate_prop_quality(story),
         __import__("number_clear").gate_number_clear(story, tl, cam),
+        gate_occlusion(story, tl, cam),
+        gate_framing(story, cam),
         *__import__("stagecraft").qc_gates(story),
     ]
     ok = sum(1 for g in gates if g["ok"])
