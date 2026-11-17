@@ -76,10 +76,16 @@ def seg_dir()              -> Path:
     return d
 
 
+def timeline_path() -> Path:
+    """Authored timeline beside the story, else the generated out/ copy."""
+    side = ep_dir() / "timeline.json"
+    return side if side.is_file() else out_dir() / "master_timeline.json"
+
+
 def load():
     """(story, master timeline) for the current episode."""
     story = json.loads(story_path().read_text())
-    tl = json.loads((out_dir() / "master_timeline.json").read_text())
+    tl = json.loads(timeline_path().read_text())
     # the story compiler (subject cover, gap carry, number context) runs on the
     # timed story, so render, mix, QC and the sheet all see the same devices
     import autodirect
@@ -89,7 +95,7 @@ def load():
 def load_raw():
     """(authored story, master timeline) with no compiler pass."""
     story = json.loads(story_path().read_text())
-    tl = json.loads((out_dir() / "master_timeline.json").read_text())
+    tl = json.loads(timeline_path().read_text())
     return story, tl
 
 

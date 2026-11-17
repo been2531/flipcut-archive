@@ -2596,13 +2596,81 @@ def _ui_fit(text, fs, max_w, col, font="montserrat_bold", tracking=0.01):
     return spr
 
 
-def draw_game_ui(fr, ov, al):
-    """A strategy-game frame whose map is the hero.
-
-    The resource bar and the tabs are thin strips. The dispatch and notice
-    columns are narrow, pinned to the edges, and semi-transparent, so the
-    territory stays visible through the centre and through the chrome.
+def _draw_strategy_frame(fr, ov, al):
+    """Full strategy-game frame: top resources, lower-left chat, lower-right
+    notices with a minimap, bottom tabs. The coloured map stays in the middle.
+    The type is ours. The arrangement follows the reference shot.
     """
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    ink = (28, 22, 16, int(210 * al))
+    panel = (32, 26, 20, int(225 * al))
+    line = (186, 148, 72, int(230 * al))
+    top, bot = int(H * 0.072), int(H * 0.905)
+    d.rectangle([0, 0, W, top], fill=ink)
+    d.rectangle([0, bot, W, H], fill=ink)
+    d.line([(0, top), (W, top)], fill=line, width=3)
+    d.line([(0, bot), (W, bot)], fill=line, width=3)
+    chips = ov.get("resources") or [["gold", "750"], ["grain", "3.1k"], ["wood", "751"], ["stone", "282"]]
+    gap = W / (len(chips) + 0.4)
+    for i, pair in enumerate(chips):
+        label, val = str(pair[0]), str(pair[1])
+        cx = int(gap * (i + 0.55))
+        spr = _ui_fit(f"{val}", 26, int(gap * 0.7), (236, 214, 140), "montserrat_black", 0.02)
+        chip_w = max(spr.width + 36, int(gap * 0.72))
+        d.rounded_rectangle([cx - chip_w / 2, 14, cx + chip_w / 2, top - 14], radius=8,
+                            fill=(54, 40, 22, int(230 * al)), outline=line, width=2)
+        lay.alpha_composite(spr, (cx - spr.width // 2, (top - spr.height) // 2))
+    # lower-left chat
+    x0, y0, x1, y1 = int(W * 0.02), int(H * 0.55), int(W * 0.40), bot - 10
+    d.rounded_rectangle([x0, y0, x1, y1], radius=12, fill=panel, outline=line, width=2)
+    spr = _ui_fit(str(ov.get("title") or "DISPATCH"), 22, x1 - x0 - 24, (212, 176, 96), "montserrat_black", 0.04)
+    lay.alpha_composite(spr, (x0 + 14, y0 + 10))
+    y = y0 + 10 + spr.height + 8
+    for row in ov.get("log") or []:
+        who, msg = (row[0], row[1]) if isinstance(row, (list, tuple)) else ("", str(row))
+        col = (196, 72, 64) if "eng" in str(who).lower() else (90, 150, 220)
+        s1 = _ui_fit(f"{who}: {msg}", 18, x1 - x0 - 28, col)
+        if y + s1.height > y1 - 8:
+            break
+        lay.alpha_composite(s1, (x0 + 14, y))
+        y += s1.height + 6
+    # lower-right notices + minimap
+    rx0, ry0, rx1 = int(W * 0.60), int(H * 0.50), int(W * 0.98)
+    d.rounded_rectangle([rx0, ry0, rx1, y1], radius=12, fill=panel, outline=line, width=2)
+    spr = _ui_fit("NOTICES", 22, rx1 - rx0 - 24, (212, 176, 96), "montserrat_black", 0.04)
+    lay.alpha_composite(spr, (rx0 + 14, ry0 + 10))
+    y = ry0 + 10 + spr.height + 8
+    for note in ov.get("notes") or []:
+        s = _ui_fit(str(note), 18, rx1 - rx0 - 28, (230, 224, 210))
+        if y + s.height > y1 - int(H * 0.16):
+            break
+        lay.alpha_composite(s, (rx0 + 14, y))
+        y += s.height + 6
+    # minimap
+    mx0, my0, mx1, my1 = rx0 + 14, y1 - int(H * 0.13), rx1 - 14, y1 - 12
+    d.rounded_rectangle([mx0, my0, mx1, my1], radius=6, fill=(48, 72, 48, int(230 * al)), outline=line, width=2)
+    d.polygon([(mx0 + 20, my1 - 16), (mx0 + 48, my0 + 18), (mx0 + 70, my1 - 28)], fill=(180, 48, 48, 220))
+    d.polygon([(mx0 + 70, my0 + 30), (mx1 - 24, my0 + 20), (mx1 - 18, my1 - 20), (mx0 + 80, my1 - 14)],
+              fill=(48, 90, 190, 220))
+    tabs = ov.get("tabs") or ["Talk", "Army", "Coin", "Faith", "Map"]
+    tw = W / max(1, len(tabs))
+    for i, tab in enumerate(tabs):
+        s = _ui_fit(str(tab), 20, int(tw * 0.9), (236, 220, 180), tracking=0.02)
+        lay.alpha_composite(s, (int(i * tw + (tw - s.width) / 2), bot + (H - bot - s.height) // 2))
+    fr.alpha_composite(lay)
+    return 1
+
+
+def draw_game_ui(fr, ov, al):
+    """A strategy-game frame.
+
+    `layout: "full"` is the reference arrangement: a resource bar, a chat box,
+    notices with a minimap, and bottom tabs, with the coloured map in the
+    middle. The default is the narrow edge chrome.
+    """
+    if ov.get("layout") == "full":
+        return _draw_strategy_frame(fr, ov, al)
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
     ink = (22, 18, 14, int(GAME_UI_ALPHA * al))

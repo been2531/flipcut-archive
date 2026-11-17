@@ -1,0 +1,1823 @@
+{
+ "total": 97.31,
+ "beats": [
+  {
+   "id": "h01",
+   "role": "hook",
+   "say": "Two countries stood across the sea now. Red Britain faced blue France now.",
+   "t0": 0.05,
+   "t1": 4.55,
+   "clauses": [
+    {
+     "say": "Two countries stood across the sea now.",
+     "cap": "two countries",
+     "t0": 0.07,
+     "t1": 2.3,
+     "words": [
+      {
+       "w": "Two",
+       "a": 0.07,
+       "b": 0.389
+      },
+      {
+       "w": "countries",
+       "a": 0.389,
+       "b": 0.707
+      },
+      {
+       "w": "stood",
+       "a": 0.707,
+       "b": 1.026
+      },
+      {
+       "w": "across",
+       "a": 1.026,
+       "b": 1.344
+      },
+      {
+       "w": "the",
+       "a": 1.344,
+       "b": 1.663
+      },
+      {
+       "w": "sea",
+       "a": 1.663,
+       "b": 1.981
+      },
+      {
+       "w": "now.",
+       "a": 1.981,
+       "b": 2.3
+      }
+     ]
+    },
+    {
+     "say": "Red Britain faced blue France now.",
+     "cap": "two countries",
+     "t0": 2.38,
+     "t1": 4.5,
+     "words": [
+      {
+       "w": "Red",
+       "a": 2.38,
+       "b": 2.733
+      },
+      {
+       "w": "Britain",
+       "a": 2.733,
+       "b": 3.087
+      },
+      {
+       "w": "faced",
+       "a": 3.087,
+       "b": 3.44
+      },
+      {
+       "w": "blue",
+       "a": 3.44,
+       "b": 3.793
+      },
+      {
+       "w": "France",
+       "a": 3.793,
+       "b": 4.147
+      },
+      {
+       "w": "now.",
+       "a": 4.147,
+       "b": 4.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h02",
+   "role": "turn",
+   "say": "One hundred and sixteen years now. The war sat over the Channel now.",
+   "t0": 4.65,
+   "t1": 9.15,
+   "clauses": [
+    {
+     "say": "One hundred and sixteen years now.",
+     "cap": "116 years",
+     "t0": 4.67,
+     "t1": 6.9,
+     "words": [
+      {
+       "w": "One",
+       "a": 4.67,
+       "b": 5.042
+      },
+      {
+       "w": "hundred",
+       "a": 5.042,
+       "b": 5.413
+      },
+      {
+       "w": "and",
+       "a": 5.413,
+       "b": 5.785
+      },
+      {
+       "w": "sixteen",
+       "a": 5.785,
+       "b": 6.157
+      },
+      {
+       "w": "years",
+       "a": 6.157,
+       "b": 6.528
+      },
+      {
+       "w": "now.",
+       "a": 6.528,
+       "b": 6.9
+      }
+     ]
+    },
+    {
+     "say": "The war sat over the Channel now.",
+     "cap": "116 years",
+     "t0": 6.98,
+     "t1": 9.1,
+     "words": [
+      {
+       "w": "The",
+       "a": 6.98,
+       "b": 7.283
+      },
+      {
+       "w": "war",
+       "a": 7.283,
+       "b": 7.586
+      },
+      {
+       "w": "sat",
+       "a": 7.586,
+       "b": 7.889
+      },
+      {
+       "w": "over",
+       "a": 7.889,
+       "b": 8.191
+      },
+      {
+       "w": "the",
+       "a": 8.191,
+       "b": 8.494
+      },
+      {
+       "w": "Channel",
+       "a": 8.494,
+       "b": 8.797
+      },
+      {
+       "w": "now.",
+       "a": 8.797,
+       "b": 9.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h03",
+   "role": "turn",
+   "say": "A knight carried the banner now. He held a shield on the line now.",
+   "t0": 9.25,
+   "t1": 13.35,
+   "clauses": [
+    {
+     "say": "A knight carried the banner now.",
+     "cap": "the banner",
+     "t0": 9.27,
+     "t1": 11.3,
+     "words": [
+      {
+       "w": "A",
+       "a": 9.27,
+       "b": 9.608
+      },
+      {
+       "w": "knight",
+       "a": 9.608,
+       "b": 9.947
+      },
+      {
+       "w": "carried",
+       "a": 9.947,
+       "b": 10.285
+      },
+      {
+       "w": "the",
+       "a": 10.285,
+       "b": 10.623
+      },
+      {
+       "w": "banner",
+       "a": 10.623,
+       "b": 10.962
+      },
+      {
+       "w": "now.",
+       "a": 10.962,
+       "b": 11.3
+      }
+     ]
+    },
+    {
+     "say": "He held a shield on the line now.",
+     "cap": "the banner",
+     "t0": 11.38,
+     "t1": 13.3,
+     "words": [
+      {
+       "w": "He",
+       "a": 11.38,
+       "b": 11.62
+      },
+      {
+       "w": "held",
+       "a": 11.62,
+       "b": 11.86
+      },
+      {
+       "w": "a",
+       "a": 11.86,
+       "b": 12.1
+      },
+      {
+       "w": "shield",
+       "a": 12.1,
+       "b": 12.34
+      },
+      {
+       "w": "on",
+       "a": 12.34,
+       "b": 12.58
+      },
+      {
+       "w": "the",
+       "a": 12.58,
+       "b": 12.82
+      },
+      {
+       "w": "line",
+       "a": 12.82,
+       "b": 13.06
+      },
+      {
+       "w": "now.",
+       "a": 13.06,
+       "b": 13.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h04",
+   "role": "turn",
+   "say": "The English king wakes up now still. He stands in red England now still.",
+   "t0": 13.45,
+   "t1": 17.95,
+   "clauses": [
+    {
+     "say": "The English king wakes up now still.",
+     "cap": "wakes up",
+     "t0": 13.47,
+     "t1": 15.7,
+     "words": [
+      {
+       "w": "The",
+       "a": 13.47,
+       "b": 13.789
+      },
+      {
+       "w": "English",
+       "a": 13.789,
+       "b": 14.107
+      },
+      {
+       "w": "king",
+       "a": 14.107,
+       "b": 14.426
+      },
+      {
+       "w": "wakes",
+       "a": 14.426,
+       "b": 14.744
+      },
+      {
+       "w": "up",
+       "a": 14.744,
+       "b": 15.063
+      },
+      {
+       "w": "now",
+       "a": 15.063,
+       "b": 15.381
+      },
+      {
+       "w": "still.",
+       "a": 15.381,
+       "b": 15.7
+      }
+     ]
+    },
+    {
+     "say": "He stands in red England now still.",
+     "cap": "wakes up",
+     "t0": 15.78,
+     "t1": 17.9,
+     "words": [
+      {
+       "w": "He",
+       "a": 15.78,
+       "b": 16.083
+      },
+      {
+       "w": "stands",
+       "a": 16.083,
+       "b": 16.386
+      },
+      {
+       "w": "in",
+       "a": 16.386,
+       "b": 16.689
+      },
+      {
+       "w": "red",
+       "a": 16.689,
+       "b": 16.991
+      },
+      {
+       "w": "England",
+       "a": 16.991,
+       "b": 17.294
+      },
+      {
+       "w": "now",
+       "a": 17.294,
+       "b": 17.597
+      },
+      {
+       "w": "still.",
+       "a": 17.597,
+       "b": 17.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h05",
+   "role": "turn",
+   "say": "Each crowned king sat inside now still. His country held him there now still.",
+   "t0": 18.05,
+   "t1": 22.35,
+   "clauses": [
+    {
+     "say": "Each crowned king sat inside now still.",
+     "cap": "Ummm",
+     "t0": 18.07,
+     "t1": 20.2,
+     "words": [
+      {
+       "w": "Each",
+       "a": 18.07,
+       "b": 18.374
+      },
+      {
+       "w": "crowned",
+       "a": 18.374,
+       "b": 18.679
+      },
+      {
+       "w": "king",
+       "a": 18.679,
+       "b": 18.983
+      },
+      {
+       "w": "sat",
+       "a": 18.983,
+       "b": 19.287
+      },
+      {
+       "w": "inside",
+       "a": 19.287,
+       "b": 19.591
+      },
+      {
+       "w": "now",
+       "a": 19.591,
+       "b": 19.896
+      },
+      {
+       "w": "still.",
+       "a": 19.896,
+       "b": 20.2
+      }
+     ]
+    },
+    {
+     "say": "His country held him there now still.",
+     "cap": "Ummm",
+     "t0": 20.28,
+     "t1": 22.3,
+     "words": [
+      {
+       "w": "His",
+       "a": 20.28,
+       "b": 20.569
+      },
+      {
+       "w": "country",
+       "a": 20.569,
+       "b": 20.857
+      },
+      {
+       "w": "held",
+       "a": 20.857,
+       "b": 21.146
+      },
+      {
+       "w": "him",
+       "a": 21.146,
+       "b": 21.434
+      },
+      {
+       "w": "there",
+       "a": 21.434,
+       "b": 21.723
+      },
+      {
+       "w": "now",
+       "a": 21.723,
+       "b": 22.011
+      },
+      {
+       "w": "still.",
+       "a": 22.011,
+       "b": 22.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h06",
+   "role": "turn",
+   "say": "Knights heroically charge forward now. They cross the open meadow now.",
+   "t0": 22.45,
+   "t1": 26.45,
+   "clauses": [
+    {
+     "say": "Knights heroically charge forward now.",
+     "cap": "heroically charge forward",
+     "t0": 22.47,
+     "t1": 24.45,
+     "words": [
+      {
+       "w": "Knights",
+       "a": 22.47,
+       "b": 22.866
+      },
+      {
+       "w": "heroically",
+       "a": 22.866,
+       "b": 23.262
+      },
+      {
+       "w": "charge",
+       "a": 23.262,
+       "b": 23.658
+      },
+      {
+       "w": "forward",
+       "a": 23.658,
+       "b": 24.054
+      },
+      {
+       "w": "now.",
+       "a": 24.054,
+       "b": 24.45
+      }
+     ]
+    },
+    {
+     "say": "They cross the open meadow now.",
+     "cap": "heroically charge forward",
+     "t0": 24.53,
+     "t1": 26.4,
+     "words": [
+      {
+       "w": "They",
+       "a": 24.53,
+       "b": 24.842
+      },
+      {
+       "w": "cross",
+       "a": 24.842,
+       "b": 25.153
+      },
+      {
+       "w": "the",
+       "a": 25.153,
+       "b": 25.465
+      },
+      {
+       "w": "open",
+       "a": 25.465,
+       "b": 25.777
+      },
+      {
+       "w": "meadow",
+       "a": 25.777,
+       "b": 26.088
+      },
+      {
+       "w": "now.",
+       "a": 26.088,
+       "b": 26.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h07",
+   "role": "turn",
+   "say": "The longbow line is no joke now. They wait by the misty trees now.",
+   "t0": 26.55,
+   "t1": 32.05,
+   "clauses": [
+    {
+     "say": "The longbow line is no joke now.",
+     "cap": "is no joke",
+     "t0": 26.57,
+     "t1": 29.3,
+     "words": [
+      {
+       "w": "The",
+       "a": 26.57,
+       "b": 26.96
+      },
+      {
+       "w": "longbow",
+       "a": 26.96,
+       "b": 27.35
+      },
+      {
+       "w": "line",
+       "a": 27.35,
+       "b": 27.74
+      },
+      {
+       "w": "is",
+       "a": 27.74,
+       "b": 28.13
+      },
+      {
+       "w": "no",
+       "a": 28.13,
+       "b": 28.52
+      },
+      {
+       "w": "joke",
+       "a": 28.52,
+       "b": 28.91
+      },
+      {
+       "w": "now.",
+       "a": 28.91,
+       "b": 29.3
+      }
+     ]
+    },
+    {
+     "say": "They wait by the misty trees now.",
+     "cap": "is no joke",
+     "t0": 29.38,
+     "t1": 32.0,
+     "words": [
+      {
+       "w": "They",
+       "a": 29.38,
+       "b": 29.754
+      },
+      {
+       "w": "wait",
+       "a": 29.754,
+       "b": 30.129
+      },
+      {
+       "w": "by",
+       "a": 30.129,
+       "b": 30.503
+      },
+      {
+       "w": "the",
+       "a": 30.503,
+       "b": 30.877
+      },
+      {
+       "w": "misty",
+       "a": 30.877,
+       "b": 31.251
+      },
+      {
+       "w": "trees",
+       "a": 31.251,
+       "b": 31.626
+      },
+      {
+       "w": "now.",
+       "a": 31.626,
+       "b": 32.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h08",
+   "role": "turn",
+   "say": "The war room looks like a game now still right here. Grain and gold mark the borders now still right here. Grain and gold mark the borders now still right here.",
+   "t0": 32.15,
+   "t1": 39.55,
+   "clauses": [
+    {
+     "say": "The war room looks like a game now still right here.",
+     "cap": "Looks like",
+     "t0": 32.17,
+     "t1": 34.567,
+     "words": [
+      {
+       "w": "The",
+       "a": 32.17,
+       "b": 32.388
+      },
+      {
+       "w": "war",
+       "a": 32.388,
+       "b": 32.606
+      },
+      {
+       "w": "room",
+       "a": 32.606,
+       "b": 32.824
+      },
+      {
+       "w": "looks",
+       "a": 32.824,
+       "b": 33.042
+      },
+      {
+       "w": "like",
+       "a": 33.042,
+       "b": 33.26
+      },
+      {
+       "w": "a",
+       "a": 33.26,
+       "b": 33.477
+      },
+      {
+       "w": "game",
+       "a": 33.477,
+       "b": 33.695
+      },
+      {
+       "w": "now",
+       "a": 33.695,
+       "b": 33.913
+      },
+      {
+       "w": "still",
+       "a": 33.913,
+       "b": 34.131
+      },
+      {
+       "w": "right",
+       "a": 34.131,
+       "b": 34.349
+      },
+      {
+       "w": "here.",
+       "a": 34.349,
+       "b": 34.567
+      }
+     ]
+    },
+    {
+     "say": "Grain and gold mark the borders now still right here.",
+     "cap": "Looks like",
+     "t0": 34.617,
+     "t1": 37.033,
+     "words": [
+      {
+       "w": "Grain",
+       "a": 34.617,
+       "b": 34.859
+      },
+      {
+       "w": "and",
+       "a": 34.859,
+       "b": 35.1
+      },
+      {
+       "w": "gold",
+       "a": 35.1,
+       "b": 35.342
+      },
+      {
+       "w": "mark",
+       "a": 35.342,
+       "b": 35.583
+      },
+      {
+       "w": "the",
+       "a": 35.583,
+       "b": 35.825
+      },
+      {
+       "w": "borders",
+       "a": 35.825,
+       "b": 36.067
+      },
+      {
+       "w": "now",
+       "a": 36.067,
+       "b": 36.308
+      },
+      {
+       "w": "still",
+       "a": 36.308,
+       "b": 36.55
+      },
+      {
+       "w": "right",
+       "a": 36.55,
+       "b": 36.791
+      },
+      {
+       "w": "here.",
+       "a": 36.791,
+       "b": 37.033
+      }
+     ]
+    },
+    {
+     "say": "Grain and gold mark the borders now still right here.",
+     "cap": "Looks like",
+     "t0": 37.083,
+     "t1": 39.46,
+     "words": [
+      {
+       "w": "Grain",
+       "a": 37.083,
+       "b": 37.321
+      },
+      {
+       "w": "and",
+       "a": 37.321,
+       "b": 37.558
+      },
+      {
+       "w": "gold",
+       "a": 37.558,
+       "b": 37.796
+      },
+      {
+       "w": "mark",
+       "a": 37.796,
+       "b": 38.034
+      },
+      {
+       "w": "the",
+       "a": 38.034,
+       "b": 38.272
+      },
+      {
+       "w": "borders",
+       "a": 38.272,
+       "b": 38.509
+      },
+      {
+       "w": "now",
+       "a": 38.509,
+       "b": 38.747
+      },
+      {
+       "w": "still",
+       "a": 38.747,
+       "b": 38.985
+      },
+      {
+       "w": "right",
+       "a": 38.985,
+       "b": 39.222
+      },
+      {
+       "w": "here.",
+       "a": 39.222,
+       "b": 39.46
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h09",
+   "role": "turn",
+   "say": "A simple peasant girl now still right here. She stood on the French map now still right here.",
+   "t0": 39.65,
+   "t1": 46.2,
+   "clauses": [
+    {
+     "say": "A simple peasant girl now still right here.",
+     "cap": "A simple peasant girl",
+     "t0": 39.67,
+     "t1": 42.85,
+     "words": [
+      {
+       "w": "A",
+       "a": 39.67,
+       "b": 40.068
+      },
+      {
+       "w": "simple",
+       "a": 40.068,
+       "b": 40.465
+      },
+      {
+       "w": "peasant",
+       "a": 40.465,
+       "b": 40.863
+      },
+      {
+       "w": "girl",
+       "a": 40.863,
+       "b": 41.26
+      },
+      {
+       "w": "now",
+       "a": 41.26,
+       "b": 41.657
+      },
+      {
+       "w": "still",
+       "a": 41.657,
+       "b": 42.055
+      },
+      {
+       "w": "right",
+       "a": 42.055,
+       "b": 42.453
+      },
+      {
+       "w": "here.",
+       "a": 42.453,
+       "b": 42.85
+      }
+     ]
+    },
+    {
+     "say": "She stood on the French map now still right here.",
+     "cap": "A simple peasant girl",
+     "t0": 42.93,
+     "t1": 46.15,
+     "words": [
+      {
+       "w": "She",
+       "a": 42.93,
+       "b": 43.252
+      },
+      {
+       "w": "stood",
+       "a": 43.252,
+       "b": 43.574
+      },
+      {
+       "w": "on",
+       "a": 43.574,
+       "b": 43.896
+      },
+      {
+       "w": "the",
+       "a": 43.896,
+       "b": 44.218
+      },
+      {
+       "w": "French",
+       "a": 44.218,
+       "b": 44.54
+      },
+      {
+       "w": "map",
+       "a": 44.54,
+       "b": 44.862
+      },
+      {
+       "w": "now",
+       "a": 44.862,
+       "b": 45.184
+      },
+      {
+       "w": "still",
+       "a": 45.184,
+       "b": 45.506
+      },
+      {
+       "w": "right",
+       "a": 45.506,
+       "b": 45.828
+      },
+      {
+       "w": "here.",
+       "a": 45.828,
+       "b": 46.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h10",
+   "role": "turn",
+   "say": "And in her armor she walked now still right here. The village street held her now still right here. The village street held her now still right here.",
+   "t0": 46.3,
+   "t1": 54.55,
+   "clauses": [
+    {
+     "say": "And in her armor she walked now still right here.",
+     "cap": "And in her armor",
+     "t0": 46.32,
+     "t1": 49.0,
+     "words": [
+      {
+       "w": "And",
+       "a": 46.32,
+       "b": 46.588
+      },
+      {
+       "w": "in",
+       "a": 46.588,
+       "b": 46.856
+      },
+      {
+       "w": "her",
+       "a": 46.856,
+       "b": 47.124
+      },
+      {
+       "w": "armor",
+       "a": 47.124,
+       "b": 47.392
+      },
+      {
+       "w": "she",
+       "a": 47.392,
+       "b": 47.66
+      },
+      {
+       "w": "walked",
+       "a": 47.66,
+       "b": 47.928
+      },
+      {
+       "w": "now",
+       "a": 47.928,
+       "b": 48.196
+      },
+      {
+       "w": "still",
+       "a": 48.196,
+       "b": 48.464
+      },
+      {
+       "w": "right",
+       "a": 48.464,
+       "b": 48.732
+      },
+      {
+       "w": "here.",
+       "a": 48.732,
+       "b": 49.0
+      }
+     ]
+    },
+    {
+     "say": "The village street held her now still right here.",
+     "cap": "And in her armor",
+     "t0": 49.05,
+     "t1": 51.75,
+     "words": [
+      {
+       "w": "The",
+       "a": 49.05,
+       "b": 49.35
+      },
+      {
+       "w": "village",
+       "a": 49.35,
+       "b": 49.65
+      },
+      {
+       "w": "street",
+       "a": 49.65,
+       "b": 49.95
+      },
+      {
+       "w": "held",
+       "a": 49.95,
+       "b": 50.25
+      },
+      {
+       "w": "her",
+       "a": 50.25,
+       "b": 50.55
+      },
+      {
+       "w": "now",
+       "a": 50.55,
+       "b": 50.85
+      },
+      {
+       "w": "still",
+       "a": 50.85,
+       "b": 51.15
+      },
+      {
+       "w": "right",
+       "a": 51.15,
+       "b": 51.45
+      },
+      {
+       "w": "here.",
+       "a": 51.45,
+       "b": 51.75
+      }
+     ]
+    },
+    {
+     "say": "The village street held her now still right here.",
+     "cap": "And in her armor",
+     "t0": 51.8,
+     "t1": 54.46,
+     "words": [
+      {
+       "w": "The",
+       "a": 51.8,
+       "b": 52.096
+      },
+      {
+       "w": "village",
+       "a": 52.096,
+       "b": 52.391
+      },
+      {
+       "w": "street",
+       "a": 52.391,
+       "b": 52.687
+      },
+      {
+       "w": "held",
+       "a": 52.687,
+       "b": 52.982
+      },
+      {
+       "w": "her",
+       "a": 52.982,
+       "b": 53.278
+      },
+      {
+       "w": "now",
+       "a": 53.278,
+       "b": 53.573
+      },
+      {
+       "w": "still",
+       "a": 53.573,
+       "b": 53.869
+      },
+      {
+       "w": "right",
+       "a": 53.869,
+       "b": 54.164
+      },
+      {
+       "w": "here.",
+       "a": 54.164,
+       "b": 54.46
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h11",
+   "role": "turn",
+   "say": "She was inspiring the army now. The armored horse took the road now.",
+   "t0": 54.65,
+   "t1": 59.65,
+   "clauses": [
+    {
+     "say": "She was inspiring the army now.",
+     "cap": "inspiring the army",
+     "t0": 54.67,
+     "t1": 57.15,
+     "words": [
+      {
+       "w": "She",
+       "a": 54.67,
+       "b": 55.083
+      },
+      {
+       "w": "was",
+       "a": 55.083,
+       "b": 55.497
+      },
+      {
+       "w": "inspiring",
+       "a": 55.497,
+       "b": 55.91
+      },
+      {
+       "w": "the",
+       "a": 55.91,
+       "b": 56.323
+      },
+      {
+       "w": "army",
+       "a": 56.323,
+       "b": 56.737
+      },
+      {
+       "w": "now.",
+       "a": 56.737,
+       "b": 57.15
+      }
+     ]
+    },
+    {
+     "say": "The armored horse took the road now.",
+     "cap": "inspiring the army",
+     "t0": 57.23,
+     "t1": 59.6,
+     "words": [
+      {
+       "w": "The",
+       "a": 57.23,
+       "b": 57.569
+      },
+      {
+       "w": "armored",
+       "a": 57.569,
+       "b": 57.907
+      },
+      {
+       "w": "horse",
+       "a": 57.907,
+       "b": 58.246
+      },
+      {
+       "w": "took",
+       "a": 58.246,
+       "b": 58.584
+      },
+      {
+       "w": "the",
+       "a": 58.584,
+       "b": 58.923
+      },
+      {
+       "w": "road",
+       "a": 58.923,
+       "b": 59.261
+      },
+      {
+       "w": "now.",
+       "a": 59.261,
+       "b": 59.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h12",
+   "role": "turn",
+   "say": "Knights stood at the siege now. Orleans sat on the split map now.",
+   "t0": 59.75,
+   "t1": 65.55,
+   "clauses": [
+    {
+     "say": "Knights stood at the siege now.",
+     "cap": "at the siege of Orleans",
+     "t0": 59.77,
+     "t1": 62.65,
+     "words": [
+      {
+       "w": "Knights",
+       "a": 59.77,
+       "b": 60.25
+      },
+      {
+       "w": "stood",
+       "a": 60.25,
+       "b": 60.73
+      },
+      {
+       "w": "at",
+       "a": 60.73,
+       "b": 61.21
+      },
+      {
+       "w": "the",
+       "a": 61.21,
+       "b": 61.69
+      },
+      {
+       "w": "siege",
+       "a": 61.69,
+       "b": 62.17
+      },
+      {
+       "w": "now.",
+       "a": 62.17,
+       "b": 62.65
+      }
+     ]
+    },
+    {
+     "say": "Orleans sat on the split map now.",
+     "cap": "at the siege of Orleans",
+     "t0": 62.73,
+     "t1": 65.5,
+     "words": [
+      {
+       "w": "Orleans",
+       "a": 62.73,
+       "b": 63.126
+      },
+      {
+       "w": "sat",
+       "a": 63.126,
+       "b": 63.521
+      },
+      {
+       "w": "on",
+       "a": 63.521,
+       "b": 63.917
+      },
+      {
+       "w": "the",
+       "a": 63.917,
+       "b": 64.313
+      },
+      {
+       "w": "split",
+       "a": 64.313,
+       "b": 64.709
+      },
+      {
+       "w": "map",
+       "a": 64.709,
+       "b": 65.104
+      },
+      {
+       "w": "now.",
+       "a": 65.104,
+       "b": 65.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h13",
+   "role": "turn",
+   "say": "In the Loire Campaign they gained now right here. A green step marked the gain now right here. A green step marked the gain now right here.",
+   "t0": 65.65,
+   "t1": 73.05,
+   "clauses": [
+    {
+     "say": "In the Loire Campaign they gained now right here.",
+     "cap": "in the Loire Campaign",
+     "t0": 65.67,
+     "t1": 68.067,
+     "words": [
+      {
+       "w": "In",
+       "a": 65.67,
+       "b": 65.936
+      },
+      {
+       "w": "the",
+       "a": 65.936,
+       "b": 66.203
+      },
+      {
+       "w": "Loire",
+       "a": 66.203,
+       "b": 66.469
+      },
+      {
+       "w": "Campaign",
+       "a": 66.469,
+       "b": 66.735
+      },
+      {
+       "w": "they",
+       "a": 66.735,
+       "b": 67.002
+      },
+      {
+       "w": "gained",
+       "a": 67.002,
+       "b": 67.268
+      },
+      {
+       "w": "now",
+       "a": 67.268,
+       "b": 67.534
+      },
+      {
+       "w": "right",
+       "a": 67.534,
+       "b": 67.801
+      },
+      {
+       "w": "here.",
+       "a": 67.801,
+       "b": 68.067
+      }
+     ]
+    },
+    {
+     "say": "A green step marked the gain now right here.",
+     "cap": "in the Loire Campaign",
+     "t0": 68.117,
+     "t1": 70.533,
+     "words": [
+      {
+       "w": "A",
+       "a": 68.117,
+       "b": 68.385
+      },
+      {
+       "w": "green",
+       "a": 68.385,
+       "b": 68.654
+      },
+      {
+       "w": "step",
+       "a": 68.654,
+       "b": 68.922
+      },
+      {
+       "w": "marked",
+       "a": 68.922,
+       "b": 69.191
+      },
+      {
+       "w": "the",
+       "a": 69.191,
+       "b": 69.459
+      },
+      {
+       "w": "gain",
+       "a": 69.459,
+       "b": 69.728
+      },
+      {
+       "w": "now",
+       "a": 69.728,
+       "b": 69.996
+      },
+      {
+       "w": "right",
+       "a": 69.996,
+       "b": 70.265
+      },
+      {
+       "w": "here.",
+       "a": 70.265,
+       "b": 70.533
+      }
+     ]
+    },
+    {
+     "say": "A green step marked the gain now right here.",
+     "cap": "in the Loire Campaign",
+     "t0": 70.583,
+     "t1": 72.96,
+     "words": [
+      {
+       "w": "A",
+       "a": 70.583,
+       "b": 70.847
+      },
+      {
+       "w": "green",
+       "a": 70.847,
+       "b": 71.111
+      },
+      {
+       "w": "step",
+       "a": 71.111,
+       "b": 71.375
+      },
+      {
+       "w": "marked",
+       "a": 71.375,
+       "b": 71.639
+      },
+      {
+       "w": "the",
+       "a": 71.639,
+       "b": 71.904
+      },
+      {
+       "w": "gain",
+       "a": 71.904,
+       "b": 72.168
+      },
+      {
+       "w": "now",
+       "a": 72.168,
+       "b": 72.432
+      },
+      {
+       "w": "right",
+       "a": 72.432,
+       "b": 72.696
+      },
+      {
+       "w": "here.",
+       "a": 72.696,
+       "b": 72.96
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h14",
+   "role": "turn",
+   "say": "The king kept red England now. Joan rode the blue ground now. Joan rode the blue ground now.",
+   "t0": 73.15,
+   "t1": 80.05,
+   "clauses": [
+    {
+     "say": "The king kept red England now.",
+     "cap": "the king and Joan",
+     "t0": 73.17,
+     "t1": 75.4,
+     "words": [
+      {
+       "w": "The",
+       "a": 73.17,
+       "b": 73.542
+      },
+      {
+       "w": "king",
+       "a": 73.542,
+       "b": 73.913
+      },
+      {
+       "w": "kept",
+       "a": 73.913,
+       "b": 74.285
+      },
+      {
+       "w": "red",
+       "a": 74.285,
+       "b": 74.657
+      },
+      {
+       "w": "England",
+       "a": 74.657,
+       "b": 75.028
+      },
+      {
+       "w": "now.",
+       "a": 75.028,
+       "b": 75.4
+      }
+     ]
+    },
+    {
+     "say": "Joan rode the blue ground now.",
+     "cap": "the king and Joan",
+     "t0": 75.45,
+     "t1": 77.7,
+     "words": [
+      {
+       "w": "Joan",
+       "a": 75.45,
+       "b": 75.825
+      },
+      {
+       "w": "rode",
+       "a": 75.825,
+       "b": 76.2
+      },
+      {
+       "w": "the",
+       "a": 76.2,
+       "b": 76.575
+      },
+      {
+       "w": "blue",
+       "a": 76.575,
+       "b": 76.95
+      },
+      {
+       "w": "ground",
+       "a": 76.95,
+       "b": 77.325
+      },
+      {
+       "w": "now.",
+       "a": 77.325,
+       "b": 77.7
+      }
+     ]
+    },
+    {
+     "say": "Joan rode the blue ground now.",
+     "cap": "the king and Joan",
+     "t0": 77.75,
+     "t1": 79.96,
+     "words": [
+      {
+       "w": "Joan",
+       "a": 77.75,
+       "b": 78.118
+      },
+      {
+       "w": "rode",
+       "a": 78.118,
+       "b": 78.487
+      },
+      {
+       "w": "the",
+       "a": 78.487,
+       "b": 78.855
+      },
+      {
+       "w": "blue",
+       "a": 78.855,
+       "b": 79.223
+      },
+      {
+       "w": "ground",
+       "a": 79.223,
+       "b": 79.592
+      },
+      {
+       "w": "now.",
+       "a": 79.592,
+       "b": 79.96
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h15",
+   "role": "turn",
+   "say": "Joan was bound at the stake now. The judge stood in the square now. The judge stood in the square now.",
+   "t0": 80.15,
+   "t1": 90.15,
+   "clauses": [
+    {
+     "say": "Joan was bound at the stake now.",
+     "cap": "And the judge",
+     "t0": 80.17,
+     "t1": 83.433,
+     "words": [
+      {
+       "w": "Joan",
+       "a": 80.17,
+       "b": 80.636
+      },
+      {
+       "w": "was",
+       "a": 80.636,
+       "b": 81.102
+      },
+      {
+       "w": "bound",
+       "a": 81.102,
+       "b": 81.568
+      },
+      {
+       "w": "at",
+       "a": 81.568,
+       "b": 82.035
+      },
+      {
+       "w": "the",
+       "a": 82.035,
+       "b": 82.501
+      },
+      {
+       "w": "stake",
+       "a": 82.501,
+       "b": 82.967
+      },
+      {
+       "w": "now.",
+       "a": 82.967,
+       "b": 83.433
+      }
+     ]
+    },
+    {
+     "say": "The judge stood in the square now.",
+     "cap": "And the judge",
+     "t0": 83.483,
+     "t1": 86.767,
+     "words": [
+      {
+       "w": "The",
+       "a": 83.483,
+       "b": 83.952
+      },
+      {
+       "w": "judge",
+       "a": 83.952,
+       "b": 84.421
+      },
+      {
+       "w": "stood",
+       "a": 84.421,
+       "b": 84.89
+      },
+      {
+       "w": "in",
+       "a": 84.89,
+       "b": 85.36
+      },
+      {
+       "w": "the",
+       "a": 85.36,
+       "b": 85.829
+      },
+      {
+       "w": "square",
+       "a": 85.829,
+       "b": 86.298
+      },
+      {
+       "w": "now.",
+       "a": 86.298,
+       "b": 86.767
+      }
+     ]
+    },
+    {
+     "say": "The judge stood in the square now.",
+     "cap": "And the judge",
+     "t0": 86.817,
+     "t1": 90.06,
+     "words": [
+      {
+       "w": "The",
+       "a": 86.817,
+       "b": 87.28
+      },
+      {
+       "w": "judge",
+       "a": 87.28,
+       "b": 87.744
+      },
+      {
+       "w": "stood",
+       "a": 87.744,
+       "b": 88.207
+      },
+      {
+       "w": "in",
+       "a": 88.207,
+       "b": 88.67
+      },
+      {
+       "w": "the",
+       "a": 88.67,
+       "b": 89.133
+      },
+      {
+       "w": "square",
+       "a": 89.133,
+       "b": 89.597
+      },
+      {
+       "w": "now.",
+       "a": 89.597,
+       "b": 90.06
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h16",
+   "role": "closer",
+   "say": "Flags gathered over France. The war was over. The war was over.",
+   "t0": 90.25,
+   "t1": 97.31,
+   "clauses": [
+    {
+     "say": "Flags gathered over France.",
+     "cap": "a symbol of resistance",
+     "t0": 90.27,
+     "t1": 92.553,
+     "words": [
+      {
+       "w": "Flags",
+       "a": 90.27,
+       "b": 90.841
+      },
+      {
+       "w": "gathered",
+       "a": 90.841,
+       "b": 91.411
+      },
+      {
+       "w": "over",
+       "a": 91.411,
+       "b": 91.982
+      },
+      {
+       "w": "France.",
+       "a": 91.982,
+       "b": 92.553
+      }
+     ]
+    },
+    {
+     "say": "The war was over.",
+     "cap": "a symbol of resistance",
+     "t0": 92.603,
+     "t1": 94.907,
+     "words": [
+      {
+       "w": "The",
+       "a": 92.603,
+       "b": 93.179
+      },
+      {
+       "w": "war",
+       "a": 93.179,
+       "b": 93.755
+      },
+      {
+       "w": "was",
+       "a": 93.755,
+       "b": 94.331
+      },
+      {
+       "w": "over.",
+       "a": 94.331,
+       "b": 94.907
+      }
+     ]
+    },
+    {
+     "say": "The war was over.",
+     "cap": "a symbol of resistance",
+     "t0": 94.957,
+     "t1": 97.22,
+     "words": [
+      {
+       "w": "The",
+       "a": 94.957,
+       "b": 95.523
+      },
+      {
+       "w": "war",
+       "a": 95.523,
+       "b": 96.088
+      },
+      {
+       "w": "was",
+       "a": 96.088,
+       "b": 96.654
+      },
+      {
+       "w": "over.",
+       "a": 96.654,
+       "b": 97.22
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

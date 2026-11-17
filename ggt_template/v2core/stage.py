@@ -890,7 +890,12 @@ def pass_props_cap(story, tl, log):
 
 def pass_country_labels(story, tl, log):
     """Every country a clause names gets an on-map label while it is said
-    (reviewer: Oman named, never labelled)."""
+    (reviewer: Oman named, never labelled).
+
+    A shot-matched remake (`caption_fixed`) already places the names it wants.
+    """
+    if story.get("caption_fixed"):
+        return
     import autodirect
     voc = autodirect.vocab(story)
     try:
@@ -1267,7 +1272,9 @@ def pass_bridge_gaps(story, tl, log):
     holds until the next beat begins."""
     pairs = list(zip(story.get("beats") or [], tl.get("beats") or []))
     for (b, tb), (_nb, ntb) in zip(pairs, pairs[1:]):
-        ovs = [ov for ov in b.get("overlays") or [] if ov.get("b") is not None]
+        ovs = [ov for ov in b.get("overlays") or []
+               if ov.get("b") is not None
+               and ov.get("kind") not in ("prop", "inset", "pulse", "crowd")]
         if not ovs:
             continue
         gap = float(ntb["t0"] - tb["t0"])
@@ -1345,6 +1352,10 @@ def caption_anchor(story, tl, cam_obj, t, sw, sh):
     """
     import gv2
     default_y = float(gv2.CAPTION_Y)
+    # A faithful remake keeps the reference's lower-middle caption instead of
+    # sliding it off the country.
+    if (story or {}).get("caption_fixed"):
+        return W / 2.0, default_y
     try:
         import comp
         cue = comp.active_caption(tl, t)

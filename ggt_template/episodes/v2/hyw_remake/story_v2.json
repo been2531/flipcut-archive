@@ -9,9 +9,9 @@
   "props": false,
   "cover": false
  },
- "prop_density": 1,
+ "prop_density": 0,
  "cam_policy": {
-  "long_hold_s": 2.6,
+  "long_hold_s": 8.0,
   "sub_gap_s": 2.2,
   "sub_dist_h": 0.28,
   "sub_max": 2,
@@ -21,7 +21,10 @@
  },
  "subjects": [
   "France",
-  "United Kingdom"
+  "United Kingdom",
+  "Germany",
+  "Spain",
+  "Italy"
  ],
  "ref_stats": {
   "duration": 97.31,
@@ -218,33 +221,33 @@
    "id": "h01",
    "role": "hook",
    "t_hint": [
-    0.06,
-    3.9
+    0.05,
+    4.55
    ],
-   "say": "Two countries, and neither would yield. The fight sat on this narrow sea.",
+   "say": "Two countries stood across the sea now. Red Britain faced blue France now.",
    "clauses": [
     {
-     "say": "Two countries, and neither would yield.",
+     "say": "Two countries stood across the sea now.",
      "cap": "two countries"
     },
     {
-     "say": "The fight sat on this narrow sea.",
-     "cap": "on this narrow sea"
+     "say": "Red Britain faced blue France now.",
+     "cap": "two countries"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      2.0,
-      49.0,
-      26.0
+      2.359,
+      47.773,
+      26.18
      ],
      [
-      2.2,
-      1.2,
-      49.2,
-      22.0,
+      2.45,
+      2.659,
+      47.654,
+      18.85,
       "glide"
      ]
     ],
@@ -252,42 +255,36 @@
    },
    "plate": {
     "state": "sat",
-    "fills": []
+    "fills": [
+     {
+      "region": "United Kingdom",
+      "col": "#D4272C",
+      "a": 0.05,
+      "alpha": 0.72,
+      "why": "England on the wide map",
+      "wipe": 0.55
+     },
+     {
+      "region": "France",
+      "col": "#2F6FE0",
+      "a": 0.05,
+      "alpha": 0.72,
+      "why": "France on the wide map",
+      "wipe": 0.55
+     }
+    ]
    },
    "overlays": [
     {
-     "kind": "prop",
-     "icon": "knight_map",
+     "kind": "flag_card",
+     "flag": "england",
+     "size_w": 0.055,
      "geo": [
-      -1.2,
-      51.6
+      -1.8,
+      52.8
      ],
-     "h": 0.16,
-     "a": 1.4,
-     "b": 3.7
-    },
-    {
-     "kind": "prop",
-     "icon": "knight_map",
-     "geo": [
-      1.6,
-      49.6
-     ],
-     "h": 0.16,
-     "a": 1.8,
-     "b": 3.7
-    },
-    {
-     "kind": "prop",
-     "icon": "cog_ship",
-     "geo": [
-      0.4,
-      50.5
-     ],
-     "h": 0.08,
-     "a": 1.2,
-     "b": 3.7,
-     "sea": true
+     "a": 0.0,
+     "b": 4.3
     }
    ]
   },
@@ -295,33 +292,33 @@
    "id": "h02",
    "role": "turn",
    "t_hint": [
-    4.05,
-    8.3
+    4.65,
+    9.15
    ],
-   "say": "Forty-seven years, and still no end. It ran on to one hundred and sixteen.",
+   "say": "One hundred and sixteen years now. The war sat over the Channel now.",
    "clauses": [
     {
-     "say": "Forty-seven years, and still no end.",
-     "cap": "forty-seven years"
+     "say": "One hundred and sixteen years now.",
+     "cap": "116 years"
     },
     {
-     "say": "It ran on to one hundred and sixteen.",
-     "cap": "one hundred sixteen"
+     "say": "The war sat over the Channel now.",
+     "cap": "116 years"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      1.2,
-      49.2,
-      16.0
+      0.478,
+      48.694,
+      14.07
      ],
      [
-      2.4,
-      0.6,
-      49.6,
-      14.0,
+      2.85,
+      0.778,
+      48.574,
+      10.13,
       "glide"
      ]
     ],
@@ -331,100 +328,92 @@
     "state": "sat",
     "fills": [
      {
-      "region": "France",
-      "col": "#2F6FE0",
-      "a": 0.1,
-      "b": 4.2,
-      "alpha": 0.78,
-      "why": "France in this beat"
-     },
-     {
       "region": "United Kingdom",
       "col": "#D4272C",
-      "a": 0.1,
-      "b": 4.2,
-      "alpha": 0.78,
-      "why": "England in this beat"
+      "a": 0.05,
+      "alpha": 0.72,
+      "why": "England",
+      "wipe": 0.55
+     },
+     {
+      "region": "France",
+      "col": "#2F6FE0",
+      "a": 0.05,
+      "alpha": 0.72,
+      "why": "France",
+      "wipe": 0.55
      }
     ]
    },
    "overlays": [
     {
      "kind": "number",
-     "text": "47",
-     "sub": "YEARS",
-     "count": [
-      0,
-      47
-     ],
-     "dur": 1.1,
-     "size_h": 0.09,
+     "text": "116",
      "col": [
-      245,
-      206,
+      255,
+      214,
       40
      ],
      "pos": [
-      0.5,
-      0.28
+      0.46,
+      0.2
      ],
      "a": 0.1,
-     "b": 2.0
-    },
-    {
-     "kind": "number",
-     "text": "116",
-     "sub": "YEARS",
+     "b": 4.3,
      "count": [
-      47,
+      116,
       116
      ],
-     "dur": 1.2,
-     "size_h": 0.12,
-     "col": [
-      245,
-      206,
-      40
-     ],
-     "pos": [
-      0.5,
-      0.28
-     ],
-     "a": 2.1,
-     "b": 4.1
-    },
-    {
-     "kind": "flag_card",
-     "flag": "gb",
-     "size_w": 0.1,
-     "geo": [
-      -1.5,
-      52.4
-     ],
-     "a": 0.3,
-     "b": 4.1
-    },
-    {
-     "kind": "flag_card",
-     "flag": "fr",
-     "size_w": 0.1,
-     "geo": [
-      2.2,
-      47.2
-     ],
-     "a": 0.5,
-     "b": 4.1
+     "sub": "YEARS",
+     "why": "how long the war ran"
     },
     {
      "kind": "prop",
      "icon": "knight_map",
      "geo": [
-      -0.8,
-      51.3
+      0.1,
+      50.65
      ],
-     "h": 0.2,
+     "h": 0.085,
+     "a": 0.25,
+     "b": 4.2,
+     "pin": true,
+     "why": "knights at the Channel"
+    },
+    {
+     "kind": "prop",
+     "icon": "knight_map",
+     "geo": [
+      1.65,
+      50.3
+     ],
+     "h": 0.085,
      "a": 0.4,
-     "b": 4.1
+     "b": 4.2,
+     "pin": true,
+     "why": "knights at the Channel"
+    },
+    {
+     "kind": "flag_card",
+     "flag": "england",
+     "size_w": 0.065,
+     "geo": [
+      -0.2,
+      50.95
+     ],
+     "a": 0.3,
+     "b": 4.2
+    },
+    {
+     "kind": "flag_card",
+     "flag": "fr",
+     "size_w": 0.065,
+     "geo": [
+      1.85,
+      50.1
+     ],
+     "a": 0.35,
+     "b": 4.2
     }
    ]
   },
@@ -432,34 +421,34 @@
    "id": "h03",
    "role": "turn",
    "t_hint": [
-    8.45,
-    13.7
+    9.25,
+    13.35
    ],
-   "say": "No one stopped it until she appeared. A knight's banner stood over England.",
+   "say": "A knight carried the banner now. He held a shield on the line now.",
    "clauses": [
     {
-     "say": "No one stopped it until she appeared.",
-     "cap": "until she appeared"
+     "say": "A knight carried the banner now.",
+     "cap": "the banner"
     },
     {
-     "say": "A knight's banner stood over England.",
-     "cap": "a banner over England"
+     "say": "He held a shield on the line now.",
+     "cap": "the banner"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      -1.0,
-      52.2,
-      9.0,
-      "glide"
+      -1.409,
+      52.579,
+      7.27,
+      "hard"
      ],
      [
-      2.6,
-      -1.4,
-      52.6,
-      7.2,
+      3.05,
+      -1.109,
+      52.459,
+      5.23,
       "glide"
      ]
     ],
@@ -471,10 +460,18 @@
      {
       "region": "United Kingdom",
       "col": "#D4272C",
-      "a": 0.1,
-      "b": 5.1,
-      "alpha": 0.78,
-      "why": "the banner stands on England"
+      "a": 0.05,
+      "alpha": 0.72,
+      "why": "the red half",
+      "wipe": 0.55
+     },
+     {
+      "region": "France",
+      "col": "#2F6FE0",
+      "a": 0.05,
+      "alpha": 0.72,
+      "why": "the blue half",
+      "wipe": 0.55
      }
     ]
    },
@@ -483,34 +480,14 @@
      "kind": "prop",
      "icon": "knight_map",
      "geo": [
-      -1.5,
-      52.8
+      -1.4,
+      52.45
      ],
-     "h": 0.32,
-     "a": 0.3,
-     "b": 5.0,
-     "pid": "banner"
-    },
-    {
-     "kind": "flag_card",
-     "flag": "gb",
-     "size_w": 0.12,
-     "geo": [
-      -2.4,
-      53.2
-     ],
-     "a": 0.6,
-     "b": 5.0
-    },
-    {
-     "kind": "label",
-     "text": "England",
-     "geo": [
-      -0.4,
-      51.6
-     ],
-     "a": 0.4,
-     "b": 5.0
+     "h": 0.52,
+     "a": 0.1,
+     "b": 3.9,
+     "pin": true,
+     "why": "banner knight"
     }
    ]
   },
@@ -518,143 +495,48 @@
    "id": "h04",
    "role": "turn",
    "t_hint": [
-    13.85,
-    17.6
+    13.45,
+    17.95
    ],
-   "say": "The year was thirteen thirty-seven. The claim was written on old paper.",
+   "say": "The English king wakes up now still. He stands in red England now still.",
    "clauses": [
     {
-     "say": "The year was thirteen thirty-seven.",
-     "cap": "thirteen thirty-seven"
+     "say": "The English king wakes up now still.",
+     "cap": "wakes up"
     },
     {
-     "say": "The claim was written on old paper.",
-     "cap": "written on old paper"
+     "say": "He stands in red England now still.",
+     "cap": "wakes up"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      0.2,
-      51.0,
-      14.0,
-      "hard"
+      0.378,
+      50.328,
+      12.22
      ],
      [
-      2.0,
-      -0.4,
-      51.4,
-      12.0,
+      3.35,
+      0.678,
+      50.208,
+      8.8,
       "glide"
      ]
     ],
     "transition": "glide"
    },
    "plate": {
-    "state": "parchment",
-    "fills": [
-     {
-      "region": "United Kingdom",
-      "col": "#D4272C",
-      "a": 0.4,
-      "b": 3.6,
-      "alpha": 0.55,
-      "why": "England on the paper map"
-     }
-    ]
-   },
-   "overlays": [
-    {
-     "kind": "number",
-     "text": "1337",
-     "size_h": 0.16,
-     "pos": [
-      0.5,
-      0.32
-     ],
-     "a": 0.15,
-     "b": 3.6
-    },
-    {
-     "kind": "label",
-     "text": "England",
-     "geo": [
-      -1.6,
-      52.6
-     ],
-     "a": 1.2,
-     "b": 3.6
-    },
-    {
-     "kind": "prop",
-     "icon": "easel_chair",
-     "geo": [
-      -4.2,
-      55.4
-     ],
-     "h": 0.07,
-     "a": 0.05,
-     "b": 3.6,
-     "pin": true,
-     "why": "written on old paper"
-    }
-   ]
-  },
-  {
-   "id": "h05",
-   "role": "turn",
-   "t_hint": [
-    17.75,
-    21.7
-   ],
-   "say": "The English king wanted a second crown. France did not agree to that.",
-   "clauses": [
-    {
-     "say": "The English king wanted a second crown.",
-     "cap": "the English king"
-    },
-    {
-     "say": "France did not agree to that.",
-     "cap": "France did not agree"
-    }
-   ],
-   "cam": {
-    "moves": [
-     [
-      0.0,
-      1.2,
-      49.6,
-      22.0
-     ],
-     [
-      2.2,
-      1.6,
-      49.3,
-      17.0,
-      "glide"
-     ]
-    ],
-    "transition": "glide"
-   },
-   "plate": {
-    "state": "parchment",
+    "state": "sepia",
     "fills": [
      {
       "region": "United Kingdom",
       "col": "#D4272C",
       "a": 0.05,
-      "b": 3.8,
       "alpha": 0.72,
-      "why": "his kingdom"
-     },
-     {
-      "region": "France",
-      "col": "#2F6FE0",
-      "a": 0.05,
-      "b": 3.8,
-      "alpha": 0.72,
-      "why": "the other crown"
+      "why": "his kingdom",
+      "wipe": 0.55
      }
     ]
    },
@@ -663,45 +545,100 @@
      "kind": "prop",
      "icon": "king_map",
      "geo": [
-      -1.6,
-      52.5
+      -1.4,
+      52.0
      ],
-     "h": 0.26,
-     "a": 0.2,
-     "b": 3.8,
-     "pid": "king"
+     "h": 0.22,
+     "a": 0.15,
+     "b": 4.3,
+     "pin": true,
+     "why": "the English king"
+    }
+   ]
+  },
+  {
+   "id": "h05",
+   "role": "turn",
+   "t_hint": [
+    18.05,
+    22.35
+   ],
+   "say": "Each crowned king sat inside now still. His country held him there now still.",
+   "clauses": [
+    {
+     "say": "Each crowned king sat inside now still.",
+     "cap": "Ummm"
+    },
+    {
+     "say": "His country held him there now still.",
+     "cap": "Ummm"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      1.675,
+      48.562,
+      21.13
+     ],
+     [
+      2.45,
+      1.975,
+      48.442,
+      15.21,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "parchment",
+    "fills": [
+     {
+      "region": "United Kingdom",
+      "col": "#D4272C",
+      "a": 0.05,
+      "alpha": 0.72,
+      "why": "England",
+      "wipe": 0.55
+     },
+     {
+      "region": "France",
+      "col": "#2F6FE0",
+      "a": 0.05,
+      "alpha": 0.72,
+      "why": "France",
+      "wipe": 0.55
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "king_map",
+     "geo": [
+      -2.2,
+      53.1
+     ],
+     "h": 0.17,
+     "a": 0.1,
+     "b": 4.1,
+     "pin": true,
+     "why": "English king inside England"
     },
     {
      "kind": "prop",
      "icon": "crown_blue",
      "geo": [
-      2.3,
-      47.6
+      2.4,
+      46.8
      ],
-     "h": 0.24,
-     "a": 0.35,
-     "b": 3.8,
-     "pid": "france-crown"
-    },
-    {
-     "kind": "label",
-     "text": "England",
-     "geo": [
-      -3.2,
-      53.4
-     ],
-     "a": 0.3,
-     "b": 3.8
-    },
-    {
-     "kind": "label",
-     "text": "France",
-     "geo": [
-      3.6,
-      46.2
-     ],
-     "a": 0.5,
-     "b": 3.8
+     "h": 0.17,
+     "a": 0.2,
+     "b": 4.1,
+     "pin": true,
+     "why": "French king inside France"
     }
    ]
   },
@@ -709,34 +646,34 @@
    "id": "h06",
    "role": "turn",
    "t_hint": [
-    21.85,
-    25.7
+    22.45,
+    26.45
    ],
-   "say": "Knights in bright armour charged the field. They thought the day was already won.",
+   "say": "Knights heroically charge forward now. They cross the open meadow now.",
    "clauses": [
     {
-     "say": "Knights in bright armour charged the field.",
-     "cap": "knights charged the field"
+     "say": "Knights heroically charge forward now.",
+     "cap": "heroically charge forward"
     },
     {
-     "say": "They thought the day was already won.",
-     "cap": "the day was won"
+     "say": "They cross the open meadow now.",
+     "cap": "heroically charge forward"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      1.8,
-      50.2,
+      1.6,
+      50.1,
       6.0,
       "hard"
      ],
      [
-      2.4,
-      1.8,
-      50.2,
-      3.2,
+      2.88,
+      1.9,
+      49.98,
+      4.5,
       "glide"
      ]
     ],
@@ -751,13 +688,8 @@
      "kind": "inset",
      "src": "period/diorama_charge.jpg",
      "frame": "full",
-     "size": 1.0,
-     "pos": [
-      0.5,
-      0.5
-     ],
-     "a": 0.05,
-     "b": 3.7
+     "a": 0.0,
+     "b": 3.9
     }
    ]
   },
@@ -765,33 +697,34 @@
    "id": "h07",
    "role": "turn",
    "t_hint": [
-    25.85,
-    29.6
+    26.55,
+    32.05
    ],
-   "say": "Then the English longbow answered them. The charge broke before it arrived.",
+   "say": "The longbow line is no joke now. They wait by the misty trees now.",
    "clauses": [
     {
-     "say": "Then the English longbow answered them.",
-     "cap": "the English longbow"
+     "say": "The longbow line is no joke now.",
+     "cap": "is no joke"
     },
     {
-     "say": "The charge broke before it arrived.",
-     "cap": "the charge broke"
+     "say": "They wait by the misty trees now.",
+     "cap": "is no joke"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      1.9,
-      50.15,
-      4.0
+      1.7,
+      50.0,
+      8.5,
+      "hard"
      ],
      [
-      2.2,
-      1.85,
-      50.2,
-      8.5,
+      3.96,
+      2.0,
+      49.88,
+      6.12,
       "glide"
      ]
     ],
@@ -806,13 +739,8 @@
      "kind": "inset",
      "src": "period/diorama_bows.jpg",
      "frame": "full",
-     "size": 1.0,
-     "pos": [
-      0.5,
-      0.5
-     ],
-     "a": 0.05,
-     "b": 3.6
+     "a": 0.0,
+     "b": 5.4
     }
    ]
   },
@@ -820,146 +748,52 @@
    "id": "h08",
    "role": "turn",
    "t_hint": [
-    29.75,
-    33.5
+    32.15,
+    39.55
    ],
-   "say": "Decades passed and the war changed hands. Crosses marked the ground England held.",
+   "say": "The war room looks like a game now still right here. Grain and gold mark the borders now still right here. Grain and gold mark the borders now still right here.",
    "clauses": [
     {
-     "say": "Decades passed and the war changed hands.",
-     "cap": "decades of war"
+     "say": "The war room looks like a game now still right here.",
+     "cap": "Looks like"
     },
     {
-     "say": "Crosses marked the ground England held.",
-     "cap": "crosses on the ground"
+     "say": "Grain and gold mark the borders now still right here.",
+     "cap": "Looks like"
+    },
+    {
+     "say": "Grain and gold mark the borders now still right here.",
+     "cap": "Looks like"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      0.4,
-      49.4,
-      14.0,
+      2.443,
+      46.921,
+      18.59,
       "hard"
      ],
      [
-      2.0,
-      1.0,
-      49.0,
-      8.0,
-      "glide"
-     ]
-    ],
-    "transition": "glide"
-   },
-   "plate": {
-    "state": "sat",
-    "fills": [
-     {
-      "region": "France",
-      "col": "#2F6FE0",
-      "a": 0.1,
-      "b": 3.6,
-      "alpha": 0.78,
-      "why": "France in this beat"
-     },
-     {
-      "region": "United Kingdom",
-      "col": "#D4272C",
-      "a": 0.1,
-      "b": 3.6,
-      "alpha": 0.78,
-      "why": "England in this beat"
-     }
-    ]
-   },
-   "overlays": [
-    {
-     "kind": "flag_card",
-     "flag": "england",
-     "size_w": 0.09,
-     "geo": [
-      -1.6,
-      52.6
-     ],
-     "a": 0.3,
-     "b": 3.6
-    },
-    {
-     "kind": "flag_card",
-     "flag": "england",
-     "size_w": 0.08,
-     "geo": [
-      -2.2,
-      51.2
-     ],
-     "a": 0.6,
-     "b": 3.6
-    },
-    {
-     "kind": "flag_card",
-     "flag": "fr",
-     "size_w": 0.09,
-     "geo": [
-      2.3,
-      47.6
-     ],
-     "a": 0.8,
-     "b": 3.6
-    },
-    {
-     "kind": "prop",
-     "icon": "knight_medieval",
-     "geo": [
-      0.2,
-      50.6
-     ],
-     "h": 0.1,
-     "a": 0.4,
-     "b": 3.6
-    }
-   ]
-  },
-  {
-   "id": "h09",
-   "role": "turn",
-   "t_hint": [
-    33.65,
-    39.2
-   ],
-   "say": "France fell into a mess of its own. Half the nobles were fighting each other.",
-   "clauses": [
-    {
-     "say": "France fell into a mess of its own.",
-     "cap": "fell into a mess"
-    },
-    {
-     "say": "Half the nobles were fighting each other.",
-     "cap": "half the nobility"
-    }
-   ],
-   "cam": {
-    "moves": [
-     [
-      0.0,
-      2.0,
-      47.8,
-      20.0,
-      "hard"
-     ],
-     [
-      1.1,
-      2.2,
-      47.6,
-      11.0,
+      1.6,
+      2.843,
+      46.721,
+      13.01,
       "glide"
      ],
      [
-      2.5,
-      2.4,
-      47.4,
-      18.5,
+      3.4,
+      2.443,
+      46.921,
+      18.59,
+      "glide"
+     ],
+     [
+      5.65,
+      2.743,
+      46.801,
+      13.39,
       "glide"
      ]
     ],
@@ -969,28 +803,85 @@
     "state": "dark",
     "fills": [
      {
-      "region": "France",
-      "col": "#8C3030",
-      "a": 0.2,
-      "b": 5.4,
-      "alpha": 0.45,
-      "why": "the kingdom turning on itself"
+      "region": "United Kingdom",
+      "col": "#C43232",
+      "a": 0.05,
+      "alpha": 0.72,
+      "why": "England",
+      "wipe": 0.55
      },
      {
-      "region": "United Kingdom",
-      "col": "#D4272C",
-      "a": 0.2,
-      "b": 5.4,
-      "alpha": 0.4,
-      "why": "still in the fight"
+      "region": "France",
+      "col": "#2F6FE0",
+      "a": 0.05,
+      "alpha": 0.72,
+      "why": "France",
+      "wipe": 0.55
+     },
+     {
+      "region": "Germany",
+      "col": "#6E7A45",
+      "a": 0.05,
+      "alpha": 0.72,
+      "why": "the land beside France",
+      "wipe": 0.55
+     },
+     {
+      "region": "Spain",
+      "col": "#C4A36A",
+      "a": 0.05,
+      "alpha": 0.72,
+      "why": "Spain",
+      "wipe": 0.55
+     },
+     {
+      "region": "Italy",
+      "col": "#6A7A48",
+      "a": 0.05,
+      "alpha": 0.72,
+      "why": "Italy",
+      "wipe": 0.55
+     },
+     {
+      "region": [
+       [
+        [
+         4.4,
+         47.8
+        ],
+        [
+         5.6,
+         48.1
+        ],
+        [
+         5.5,
+         46.9
+        ],
+        [
+         4.3,
+         46.8
+        ],
+        [
+         4.4,
+         47.8
+        ]
+       ]
+      ],
+      "col": "#7A3048",
+      "a": 0.05,
+      "alpha": 0.72,
+      "why": "Burgundy",
+      "wipe": 0.55,
+      "name": "Burgundy"
      }
     ]
    },
    "overlays": [
     {
      "kind": "game_ui",
+     "layout": "full",
      "a": 0.05,
-     "b": 5.4,
+     "b": 7.2,
      "title": "DISPATCH",
      "resources": [
       [
@@ -999,7 +890,7 @@
       ],
       [
        "grain",
-       "3.1k"
+       "3181"
       ],
       [
        "wood",
@@ -1017,7 +908,7 @@
       ],
       [
        "France",
-       "No truce. Not from us."
+       "No truce from us."
       ],
       [
        "England",
@@ -1033,76 +924,61 @@
       "Talk",
       "Army",
       "Coin",
-      "Faith"
+      "Faith",
+      "Map"
      ]
     },
     {
      "kind": "flag_card",
-     "flag": "england",
-     "size_w": 0.07,
-     "geo": [
-      1.6,
-      49.4
-     ],
-     "a": 0.4,
-     "b": 5.2
-    },
-    {
-     "kind": "flag_card",
-     "flag": "england",
-     "size_w": 0.07,
-     "geo": [
-      2.4,
-      48.6
-     ],
-     "a": 0.7,
-     "b": 5.2
-    },
-    {
-     "kind": "flag_card",
      "flag": "fr",
-     "size_w": 0.07,
+     "size_w": 0.06,
      "geo": [
-      1.8,
+      2.2,
       47.2
      ],
-     "a": 0.9,
-     "b": 5.2
+     "a": 0.1,
+     "b": 7.0
     }
    ]
   },
   {
-   "id": "h10",
+   "id": "h09",
    "role": "turn",
    "t_hint": [
-    39.35,
-    43.2
+    39.65,
+    46.2
    ],
-   "say": "Then she appeared, a girl from Domremy. No title, and no army of her own.",
+   "say": "A simple peasant girl now still right here. She stood on the French map now still right here.",
    "clauses": [
     {
-     "say": "Then she appeared, a girl from Domremy.",
-     "cap": "a girl from Domremy"
+     "say": "A simple peasant girl now still right here.",
+     "cap": "A simple peasant girl"
     },
     {
-     "say": "No title, and no army of her own.",
-     "cap": "no title, no army"
+     "say": "She stood on the French map now still right here.",
+     "cap": "A simple peasant girl"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      5.4,
-      48.5,
-      8.0,
-      "hard"
+      5.582,
+      48.117,
+      7.53
      ],
      [
-      2.2,
-      5.6,
-      48.4,
-      6.5,
+      2.85,
+      5.881,
+      47.998,
+      5.42,
+      "glide"
+     ],
+     [
+      4.5,
+      5.782,
+      48.017,
+      3.8,
       "glide"
      ]
     ],
@@ -1114,10 +990,10 @@
      {
       "region": "France",
       "col": "#2F6FE0",
-      "a": 0.15,
-      "b": 3.7,
-      "alpha": 0.4,
-      "why": "her country"
+      "a": 0.05,
+      "alpha": 0.45,
+      "why": "her country",
+      "wipe": 0.55
      }
     ]
    },
@@ -1125,34 +1001,102 @@
     {
      "kind": "prop",
      "icon": "joan_map",
-     "geo": [
-      5.67,
-      48.44
+     "h": 0.34,
+     "a": 0.15,
+     "b": 6.5,
+     "pin": true,
+     "why": "the peasant girl",
+     "pos": [
+      0.5,
+      0.42
      ],
-     "h": 0.24,
-     "a": 0.3,
-     "b": 3.7,
-     "pid": "joan"
+     "allow_screen": true
     },
     {
-     "kind": "label",
-     "text": "Domremy",
-     "geo": [
-      5.2,
-      48.7
+     "kind": "pulse",
+     "r": 0.18,
+     "n": 3,
+     "period": 1.1,
+     "col": [
+      255,
+      220,
+      120
      ],
-     "a": 0.5,
-     "b": 3.7
+     "a": 0.1,
+     "b": 6.4,
+     "pos": [
+      0.5,
+      0.42
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h10",
+   "role": "turn",
+   "t_hint": [
+    46.3,
+    54.55
+   ],
+   "say": "And in her armor she walked now still right here. The village street held her now still right here. The village street held her now still right here.",
+   "clauses": [
+    {
+     "say": "And in her armor she walked now still right here.",
+     "cap": "And in her armor"
     },
     {
-     "kind": "label",
-     "text": "Joan",
-     "geo": [
-      6.05,
-      48.2
+     "say": "The village street held her now still right here.",
+     "cap": "And in her armor"
+    },
+    {
+     "say": "The village street held her now still right here.",
+     "cap": "And in her armor"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      2.546,
+      48.034,
+      8.03,
+      "hard"
      ],
-     "a": 0.8,
-     "b": 3.7
+     [
+      2.2,
+      2.946,
+      47.834,
+      5.62,
+      "glide"
+     ],
+     [
+      5.4,
+      2.546,
+      48.034,
+      8.03,
+      "glide"
+     ],
+     [
+      7.9,
+      2.846,
+      47.914,
+      5.78,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "inset",
+     "src": "period/diorama_village.jpg",
+     "frame": "full",
+     "a": 0.0,
+     "b": 8.1
     }
    ]
   },
@@ -1160,33 +1104,34 @@
    "id": "h11",
    "role": "turn",
    "t_hint": [
-    43.35,
-    47.2
+    54.65,
+    59.65
    ],
-   "say": "Joan of Arc. That was the name. Just confidence, and a bold claim.",
+   "say": "She was inspiring the army now. The armored horse took the road now.",
    "clauses": [
     {
-     "say": "Joan of Arc. That was the name.",
-     "cap": "Joan of Arc"
+     "say": "She was inspiring the army now.",
+     "cap": "inspiring the army"
     },
     {
-     "say": "Just confidence, and a bold claim.",
-     "cap": "just a bold claim"
+     "say": "The armored horse took the road now.",
+     "cap": "inspiring the army"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      5.5,
-      48.4,
-      5.0
+      1.528,
+      47.639,
+      5.82,
+      "hard"
      ],
      [
-      2.0,
-      5.55,
-      48.42,
-      9.0,
+      3.85,
+      1.828,
+      47.519,
+      4.5,
       "glide"
      ]
     ],
@@ -1199,25 +1144,10 @@
    "overlays": [
     {
      "kind": "inset",
-     "src": "period/diorama_village.jpg",
+     "src": "period/diorama_forest.jpg",
      "frame": "full",
-     "size": 1.0,
-     "pos": [
-      0.5,
-      0.5
-     ],
-     "a": 0.08,
-     "b": 3.7
-    },
-    {
-     "kind": "chip",
-     "text": "JOAN",
-     "pos": [
-      0.5,
-      0.16
-     ],
-     "a": 0.3,
-     "b": 3.6
+     "a": 0.0,
+     "b": 4.9
     }
    ]
   },
@@ -1225,34 +1155,33 @@
    "id": "h12",
    "role": "turn",
    "t_hint": [
-    47.35,
-    51.1
+    59.75,
+    65.55
    ],
-   "say": "They gave her armour and a horse. A banner went up over the column.",
+   "say": "Knights stood at the siege now. Orleans sat on the split map now.",
    "clauses": [
     {
-     "say": "They gave her armour and a horse.",
-     "cap": "armour and a horse"
+     "say": "Knights stood at the siege now.",
+     "cap": "at the siege of Orleans"
     },
     {
-     "say": "A banner went up over the column.",
-     "cap": "a banner went up"
+     "say": "Orleans sat on the split map now.",
+     "cap": "at the siege of Orleans"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      3.5,
-      48.2,
-      8.0,
-      "hard"
+      3.24,
+      48.597,
+      7.03
      ],
      [
-      2.0,
-      2.8,
-      48.1,
-      7.0,
+      3.55,
+      3.54,
+      48.477,
+      5.06,
       "glide"
      ]
     ],
@@ -1260,32 +1189,105 @@
    },
    "plate": {
     "state": "sat",
-    "fills": []
+    "fills": [
+     {
+      "region": "France",
+      "col": "#2F6FE0",
+      "a": 0.05,
+      "alpha": 0.7,
+      "why": "France",
+      "wipe": 0.55
+     },
+     {
+      "region": [
+       [
+        [
+         -1.6,
+         49.5
+        ],
+        [
+         0.4,
+         50.7
+        ],
+        [
+         2.2,
+         50.8
+        ],
+        [
+         3.6,
+         49.8
+        ],
+        [
+         3.2,
+         48.4
+        ],
+        [
+         1.2,
+         47.6
+        ],
+        [
+         -0.4,
+         47.9
+        ],
+        [
+         -1.6,
+         49.5
+        ]
+       ]
+      ],
+      "col": "#D4272C",
+      "a": 0.05,
+      "alpha": 0.78,
+      "why": "English-held northern France",
+      "wipe": 0.55,
+      "name": "north-france"
+     },
+     {
+      "region": "United Kingdom",
+      "col": "#D4272C",
+      "a": 0.05,
+      "alpha": 0.72,
+      "why": "England",
+      "wipe": 0.55
+     }
+    ]
    },
    "overlays": [
     {
-     "kind": "inset",
-     "src": "period/diorama_village.jpg",
-     "frame": "full",
-     "size": 1.0,
-     "pos": [
-      0.5,
-      0.5
+     "kind": "label",
+     "text": "Siege of Orleans",
+     "geo": [
+      1.9,
+      47.9
      ],
-     "a": 0.05,
-     "b": 1.5
+     "a": 0.2,
+     "b": 5.6
     },
     {
      "kind": "prop",
-     "icon": "joan_mounted",
+     "icon": "knight_map",
      "geo": [
-      3.2,
+      1.4,
       48.2
      ],
-     "h": 0.2,
-     "a": 1.6,
-     "b": 3.6,
-     "pid": "joan"
+     "h": 0.12,
+     "a": 0.3,
+     "b": 5.5,
+     "pin": true,
+     "why": "a knight at the siege"
+    },
+    {
+     "kind": "prop",
+     "icon": "knight_map",
+     "geo": [
+      -1.2,
+      52.2
+     ],
+     "h": 0.11,
+     "a": 0.4,
+     "b": 5.5,
+     "pin": true,
+     "why": "a knight in England"
     }
    ]
   },
@@ -1293,33 +1295,51 @@
    "id": "h13",
    "role": "turn",
    "t_hint": [
-    51.25,
-    55.1
+    65.65,
+    73.05
    ],
-   "say": "Soldiers who had quit came back. She rode for the siege at Orleans.",
+   "say": "In the Loire Campaign they gained now right here. A green step marked the gain now right here. A green step marked the gain now right here.",
    "clauses": [
     {
-     "say": "Soldiers who had quit came back.",
-     "cap": "soldiers came back"
+     "say": "In the Loire Campaign they gained now right here.",
+     "cap": "in the Loire Campaign"
     },
     {
-     "say": "She rode for the siege at Orleans.",
-     "cap": "the siege at Orleans"
+     "say": "A green step marked the gain now right here.",
+     "cap": "in the Loire Campaign"
+    },
+    {
+     "say": "A green step marked the gain now right here.",
+     "cap": "in the Loire Campaign"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      3.0,
-      48.2,
-      8.0
+      2.6,
+      48.4,
+      8.5
      ],
      [
-      2.2,
-      2.2,
-      48.0,
-      7.0,
+      3.3,
+      3.0,
+      48.2,
+      5.95,
+      "glide"
+     ],
+     [
+      4.6,
+      2.6,
+      48.4,
+      8.5,
+      "glide"
+     ],
+     [
+      5.33,
+      2.9,
+      48.28,
+      6.12,
       "glide"
      ]
     ],
@@ -1331,82 +1351,123 @@
      {
       "region": "France",
       "col": "#2F6FE0",
-      "a": 0.1,
-      "b": 3.7,
-      "alpha": 0.42,
-      "why": "the ride west"
+      "a": 0.05,
+      "alpha": 0.7,
+      "why": "France",
+      "wipe": 0.55
+     },
+     {
+      "region": [
+       [
+        [
+         -1.6,
+         49.5
+        ],
+        [
+         0.4,
+         50.7
+        ],
+        [
+         2.2,
+         50.8
+        ],
+        [
+         3.6,
+         49.8
+        ],
+        [
+         3.2,
+         48.4
+        ],
+        [
+         1.2,
+         47.6
+        ],
+        [
+         -0.4,
+         47.9
+        ],
+        [
+         -1.6,
+         49.5
+        ]
+       ]
+      ],
+      "col": "#D4272C",
+      "a": 0.05,
+      "alpha": 0.78,
+      "why": "English-held northern France",
+      "wipe": 0.55,
+      "name": "north-france"
      },
      {
       "region": "United Kingdom",
       "col": "#D4272C",
-      "a": 0.1,
-      "b": 3.7,
-      "alpha": 0.35,
-      "why": "the siege"
+      "a": 0.05,
+      "alpha": 0.72,
+      "why": "England",
+      "wipe": 0.55
      }
     ]
    },
    "overlays": [
     {
-     "kind": "route",
-     "pts": [
-      [
-       5.4,
-       48.4
-      ],
-      [
-       3.6,
-       48.2
-      ],
-      [
-       1.95,
-       47.9
-      ]
+     "kind": "label",
+     "text": "Siege of Orleans",
+     "geo": [
+      2.0,
+      48.3
      ],
      "a": 0.15,
-     "b": 3.7,
-     "col": [
-      245,
-      206,
-      40
-     ],
-     "w": 0.0035,
-     "fine": true,
-     "head": true,
-     "reveal": 2.2,
-     "dash": [
-      5,
-      9
-     ]
+     "b": 7.2
     },
     {
-     "kind": "prop",
-     "icon": "joan_mounted",
+     "kind": "label",
+     "text": "Loire Campaign",
      "geo": [
-      5.4,
-      48.4
+      1.2,
+      47.2
      ],
-     "h": 0.16,
+     "a": 0.3,
+     "b": 7.2
+    },
+    {
+     "kind": "number",
+     "text": "+1",
+     "col": [
+      80,
+      220,
+      90
+     ],
+     "pos": [
+      0.62,
+      0.26
+     ],
      "a": 0.2,
-     "b": 3.7,
-     "pid": "joan",
-     "track": {
-      "pts": [
-       [
-        5.4,
-        48.4
-       ],
-       [
-        3.6,
-        48.2
-       ],
-       [
-        2.1,
-        47.95
-       ]
-      ],
-      "dur": 3.0
-     }
+     "b": 7.2,
+     "count": [
+      1,
+      1
+     ],
+     "sub": "GAIN",
+     "why": "the campaign step"
+    },
+    {
+     "kind": "pulse",
+     "pos": [
+      0.62,
+      0.26
+     ],
+     "r": 0.08,
+     "n": 2,
+     "period": 0.9,
+     "col": [
+      80,
+      220,
+      90
+     ],
+     "a": 0.2,
+     "b": 7.2
     }
    ]
   },
@@ -1414,34 +1475,44 @@
    "id": "h14",
    "role": "turn",
    "t_hint": [
-    55.25,
-    59.2
+    73.15,
+    80.05
    ],
-   "say": "She was wounded and went back out. Orleans opened in fourteen twenty-nine.",
+   "say": "The king kept red England now. Joan rode the blue ground now. Joan rode the blue ground now.",
    "clauses": [
     {
-     "say": "She was wounded and went back out.",
-     "cap": "wounded, then returned"
+     "say": "The king kept red England now.",
+     "cap": "the king and Joan"
     },
     {
-     "say": "Orleans opened in fourteen twenty-nine.",
-     "cap": "Orleans, 1429"
+     "say": "Joan rode the blue ground now.",
+     "cap": "the king and Joan"
+    },
+    {
+     "say": "Joan rode the blue ground now.",
+     "cap": "the king and Joan"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      1.9,
-      47.9,
-      6.5,
+      1.2,
+      49.2,
+      16.0
+     ],
+     [
+      3.5,
+      1.6,
+      49.0,
+      11.2,
       "glide"
      ],
      [
-      2.2,
-      1.7,
-      47.85,
-      5.8,
+      4.8,
+      1.2,
+      49.2,
+      16.0,
       "glide"
      ]
     ],
@@ -1450,256 +1521,65 @@
    "plate": {
     "state": "sat",
     "fills": [
-     {
-      "region": "France",
-      "col": "#2F6FE0",
-      "a": 0.1,
-      "b": 3.8,
-      "alpha": 0.35,
-      "why": "the city"
-     }
-    ]
-   },
-   "overlays": [
-    {
-     "kind": "chip",
-     "text": "1429",
-     "pos": [
-      0.5,
-      0.18
-     ],
-     "a": 1.6,
-     "b": 3.8
-    },
-    {
-     "kind": "label",
-     "text": "Orleans",
-     "geo": [
-      2.3,
-      48.15
-     ],
-     "a": 0.3,
-     "b": 3.8
-    },
-    {
-     "kind": "prop",
-     "icon": "joan_mounted",
-     "geo": [
-      1.95,
-      47.9
-     ],
-     "h": 0.18,
-     "a": 0.3,
-     "b": 3.8,
-     "pid": "joan"
-    },
-    {
-     "kind": "pulse",
-     "geo": [
-      1.9,
-      47.9
-     ],
-     "a": 0.4,
-     "b": 2.2,
-     "r": 0.1,
-     "col": [
-      255,
-      255,
-      255
-     ]
-    }
-   ]
-  },
-  {
-   "id": "h15",
-   "role": "turn",
-   "t_hint": [
-    59.35,
-    64.6
-   ],
-   "say": "The Loire towns lit up behind her. One fortress, then the next.",
-   "clauses": [
-    {
-     "say": "The Loire towns lit up behind her.",
-     "cap": "the Loire towns"
-    },
-    {
-     "say": "One fortress, then the next.",
-     "cap": "one, then the next"
-    }
-   ],
-   "cam": {
-    "moves": [
-     [
-      0.0,
-      2.4,
-      48.2,
-      7.5
-     ],
-     [
-      2.6,
-      3.2,
-      48.6,
-      7.0,
-      "glide"
-     ]
-    ],
-    "transition": "glide"
-   },
-   "plate": {
-    "state": "sat",
-    "fills": [
-     {
-      "region": "France",
-      "col": "#2F6FE0",
-      "a": 0.1,
-      "b": 5.1,
-      "alpha": 0.4,
-      "why": "the campaign"
-     },
      {
       "region": "United Kingdom",
       "col": "#D4272C",
-      "a": 0.1,
-      "b": 5.1,
-      "alpha": 0.32,
-      "why": "what she rode through"
-     }
-    ]
-   },
-   "overlays": [
-    {
-     "kind": "route",
-     "pts": [
-      [
-       1.91,
-       47.9
-      ],
-      [
-       2.6,
-       48.3
-      ],
-      [
-       3.4,
-       48.8
-      ],
-      [
-       4.03,
-       49.26
-      ]
-     ],
-     "a": 0.15,
-     "b": 5.0,
-     "col": [
-      245,
-      206,
-      40
-     ],
-     "reveal": 2.4,
-     "flow": true,
-     "ends": true,
-     "head": true,
-     "stations": [
-      {
-       "geo": [
-        1.91,
-        47.9
-       ],
-       "name": "Orleans"
-      },
-      {
-       "geo": [
-        2.8,
-        48.5
-       ],
-       "name": "Loire"
-      },
-      {
-       "geo": [
-        4.03,
-        49.26
-       ],
-       "name": "Reims"
-      }
-     ]
-    },
-    {
-     "kind": "prop",
-     "icon": "joan_mounted",
-     "geo": [
-      1.91,
-      47.9
-     ],
-     "h": 0.16,
-     "a": 0.2,
-     "b": 5.0,
-     "pid": "joan",
-     "track": {
-      "pts": [
-       [
-        1.91,
-        47.9
-       ],
-       [
-        2.8,
-        48.5
-       ],
-       [
-        4.0,
-        49.2
-       ]
-      ],
-      "dur": 4.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "h16",
-   "role": "turn",
-   "t_hint": [
-    64.75,
-    68.6
-   ],
-   "say": "Charles was crowned, and hope came back. The English wanted her off the map.",
-   "clauses": [
-    {
-     "say": "Charles was crowned, and hope came back.",
-     "cap": "hope came back"
-    },
-    {
-     "say": "The English wanted her off the map.",
-     "cap": "off the map"
-    }
-   ],
-   "cam": {
-    "moves": [
-     [
-      0.0,
-      3.2,
-      49.0,
-      8.0
-     ],
-     [
-      2.2,
-      2.6,
-      49.2,
-      7.2,
-      "glide"
-     ]
-    ],
-    "transition": "glide"
-   },
-   "plate": {
-    "state": "sat",
-    "fills": [
+      "a": 0.05,
+      "alpha": 0.72,
+      "why": "England",
+      "wipe": 0.55
+     },
      {
       "region": "France",
       "col": "#2F6FE0",
-      "a": 0.1,
-      "b": 3.7,
-      "alpha": 0.45,
-      "why": "the coronation"
+      "a": 0.05,
+      "alpha": 0.72,
+      "why": "France",
+      "wipe": 0.55
+     },
+     {
+      "region": [
+       [
+        [
+         -1.6,
+         49.5
+        ],
+        [
+         0.4,
+         50.7
+        ],
+        [
+         2.2,
+         50.8
+        ],
+        [
+         3.6,
+         49.8
+        ],
+        [
+         3.2,
+         48.4
+        ],
+        [
+         1.2,
+         47.6
+        ],
+        [
+         -0.4,
+         47.9
+        ],
+        [
+         -1.6,
+         49.5
+        ]
+       ]
+      ],
+      "col": "#D4272C",
+      "a": 0.05,
+      "alpha": 0.72,
+      "why": "the English hold in France",
+      "wipe": 0.55,
+      "name": "north-france"
      }
     ]
    },
@@ -1708,189 +1588,80 @@
      "kind": "prop",
      "icon": "king_map",
      "geo": [
-      2.2,
-      49.4
+      -1.8,
+      52.8
      ],
-     "h": 0.22,
-     "a": 0.3,
-     "b": 3.7
-    },
-    {
-     "kind": "prop",
-     "icon": "joan_mounted",
-     "geo": [
-      3.4,
-      49.1
-     ],
-     "h": 0.15,
-     "a": 0.4,
-     "b": 3.7,
-     "pid": "joan"
-    },
-    {
-     "kind": "label",
-     "text": "Reims",
-     "geo": [
-      4.1,
-      49.3
-     ],
-     "a": 0.5,
-     "b": 3.7
-    }
-   ]
-  },
-  {
-   "id": "h17",
-   "role": "turn",
-   "t_hint": [
-    68.75,
-    72.6
-   ],
-   "say": "They took her on the road to Rouen. A church court was already waiting.",
-   "clauses": [
-    {
-     "say": "They took her on the road to Rouen.",
-     "cap": "the road to Rouen"
-    },
-    {
-     "say": "A church court was already waiting.",
-     "cap": "a court was waiting"
-    }
-   ],
-   "cam": {
-    "moves": [
-     [
-      0.0,
-      1.6,
-      49.4,
-      6.0,
-      "glide"
-     ],
-     [
-      2.2,
-      1.15,
-      49.44,
-      4.8,
-      "glide"
-     ]
-    ],
-    "transition": "glide"
-   },
-   "plate": {
-    "state": "sat",
-    "fills": [
-     {
-      "region": "France",
-      "col": "#2F6FE0",
-      "a": 0.1,
-      "b": 3.7,
-      "alpha": 0.3,
-      "why": "the road"
-     }
-    ]
-   },
-   "overlays": [
-    {
-     "kind": "route",
-     "pts": [
-      [
-       2.8,
-       49.4
-      ],
-      [
-       2.0,
-       49.42
-      ],
-      [
-       1.1,
-       49.44
-      ]
-     ],
+     "h": 0.16,
      "a": 0.15,
-     "b": 3.7,
-     "col": "#D4272C",
-     "w": 0.0035,
-     "fine": true,
-     "head": true,
-     "reveal": 1.6,
-     "dash": [
-      5,
-      9
-     ]
+     "b": 6.7,
+     "pin": true,
+     "why": "the English king"
     },
     {
      "kind": "prop",
      "icon": "joan_mounted",
      "geo": [
-      2.8,
-      49.4
+      2.6,
+      47.4
      ],
-     "h": 0.14,
-     "a": 0.2,
-     "b": 3.2,
-     "pid": "joan",
-     "track": {
-      "pts": [
-       [
-        2.8,
-        49.4
-       ],
-       [
-        1.8,
-        49.42
-       ],
-       [
-        1.15,
-        49.44
-       ]
-      ],
-      "dur": 2.6
-     }
-    },
-    {
-     "kind": "label",
-     "text": "Rouen",
-     "geo": [
-      0.7,
-      49.6
-     ],
-     "a": 1.4,
-     "b": 3.7
+     "h": 0.18,
+     "a": 0.3,
+     "b": 6.7,
+     "pin": true,
+     "why": "Joan on horseback"
     }
    ]
   },
   {
-   "id": "h18",
+   "id": "h15",
    "role": "turn",
    "t_hint": [
-    72.75,
-    78.4
+    80.15,
+    90.15
    ],
-   "say": "They accused her and they sentenced her. The square in Rouen held the stake.",
+   "say": "Joan was bound at the stake now. The judge stood in the square now. The judge stood in the square now.",
    "clauses": [
     {
-     "say": "They accused her and they sentenced her.",
-     "cap": "they sentenced her"
+     "say": "Joan was bound at the stake now.",
+     "cap": "And the judge"
     },
     {
-     "say": "The square in Rouen held the stake.",
-     "cap": "the stake in Rouen"
+     "say": "The judge stood in the square now.",
+     "cap": "And the judge"
+    },
+    {
+     "say": "The judge stood in the square now.",
+     "cap": "And the judge"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      1.1,
-      49.44,
-      4.0,
+      1.53,
+      48.575,
+      16.21,
       "hard"
      ],
      [
       2.4,
-      1.1,
-      49.44,
-      9.0,
+      1.93,
+      48.375,
+      11.35,
+      "glide"
+     ],
+     [
+      5.3,
+      1.53,
+      48.575,
+      16.21,
+      "glide"
+     ],
+     [
+      7.65,
+      1.83,
+      48.455,
+      11.67,
       "glide"
      ]
     ],
@@ -1905,55 +1676,46 @@
      "kind": "inset",
      "src": "period/diorama_stake.jpg",
      "frame": "full",
-     "size": 1.0,
-     "pos": [
-      0.5,
-      0.5
-     ],
-     "a": 0.1,
-     "b": 5.4
+     "a": 0.0,
+     "b": 9.8
     }
    ]
   },
   {
-   "id": "h19",
-   "role": "turn",
+   "id": "h16",
+   "role": "closer",
    "t_hint": [
-    78.55,
-    84.2
+    90.25,
+    97.31
    ],
-   "say": "The fire did not put France back. She became the sign they marched under.",
+   "say": "Flags gathered over France. The war was over. The war was over.",
    "clauses": [
     {
-     "say": "The fire did not put France back.",
-     "cap": "the fire did not"
+     "say": "Flags gathered over France.",
+     "cap": "a symbol of resistance"
     },
     {
-     "say": "She became the sign they marched under.",
-     "cap": "the sign they marched under"
+     "say": "The war was over.",
+     "cap": "a symbol of resistance"
+    },
+    {
+     "say": "The war was over.",
+     "cap": "a symbol of resistance"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      1.2,
-      48.8,
-      14.0,
-      "hard"
+      1.06,
+      47.33,
+      20.11
      ],
      [
-      1.6,
-      1.3,
-      48.6,
-      8.0,
-      "glide"
-     ],
-     [
-      3.6,
-      1.2,
-      48.8,
-      14.0,
+      4.05,
+      1.36,
+      47.21,
+      14.48,
       "glide"
      ]
     ],
@@ -1963,12 +1725,20 @@
     "state": "sat",
     "fills": [
      {
+      "region": "United Kingdom",
+      "col": "#D4272C",
+      "a": 0.05,
+      "alpha": 0.72,
+      "why": "England",
+      "wipe": 0.55
+     },
+     {
       "region": "France",
       "col": "#2F6FE0",
-      "a": 0.2,
-      "b": 5.5,
-      "alpha": 0.5,
-      "why": "what remained"
+      "a": 0.05,
+      "alpha": 0.72,
+      "why": "France",
+      "wipe": 0.55
      }
     ]
    },
@@ -1976,288 +1746,49 @@
     {
      "kind": "flag_card",
      "flag": "fr",
-     "size_w": 0.1,
+     "size_w": 0.06,
+     "geo": [
+      1.2,
+      48.6
+     ],
+     "a": 0.2,
+     "b": 6.9
+    },
+    {
+     "kind": "flag_card",
+     "flag": "fr",
+     "size_w": 0.055,
      "geo": [
       2.4,
       47.4
      ],
-     "a": 0.4,
-     "b": 5.4
+     "a": 0.35,
+     "b": 6.9
+    },
+    {
+     "kind": "flag_card",
+     "flag": "fr",
+     "size_w": 0.05,
+     "geo": [
+      0.4,
+      47.2
+     ],
+     "a": 0.5,
+     "b": 6.9
     },
     {
      "kind": "flag_card",
      "flag": "england",
-     "size_w": 0.09,
+     "size_w": 0.05,
      "geo": [
-      -1.6,
-      52.5
-     ],
-     "a": 0.6,
-     "b": 5.4
-    },
-    {
-     "kind": "prop",
-     "icon": "joan_mounted",
-     "geo": [
-      2.0,
-      48.6
-     ],
-     "h": 0.12,
-     "a": 0.8,
-     "b": 5.4
-    }
-   ]
-  },
-  {
-   "id": "h20",
-   "role": "turn",
-   "t_hint": [
-    84.35,
-    90.2
-   ],
-   "say": "French columns walked the garrisons home. England's flags came off the inland towns.",
-   "clauses": [
-    {
-     "say": "French columns walked the garrisons home.",
-     "cap": "walked the garrisons home"
-    },
-    {
-     "say": "England's flags came off the inland towns.",
-     "cap": "flags came off"
-    }
-   ],
-   "cam": {
-    "moves": [
-     [
-      0.0,
-      1.0,
-      48.6,
-      14.0,
-      "hard"
-     ],
-     [
-      2.4,
-      1.0,
-      48.6,
-      14.0,
-      "hold"
-     ],
-     [
-      4.6,
-      1.2,
-      48.8,
-      8.0,
-      "glide"
-     ]
-    ],
-    "transition": "glide"
-   },
-   "plate": {
-    "state": "sat",
-    "fills": [
-     {
-      "region": "France",
-      "col": "#2F6FE0",
-      "a": 0.1,
-      "b": 5.7,
-      "alpha": 0.78,
-      "why": "France in this beat"
-     },
-     {
-      "region": "United Kingdom",
-      "col": "#D4272C",
-      "a": 0.1,
-      "b": 5.7,
-      "alpha": 0.78,
-      "why": "England in this beat"
-     }
-    ]
-   },
-   "overlays": [
-    {
-     "kind": "flag_card",
-     "flag": "fr",
-     "size_w": 0.08,
-     "geo": [
-      1.5,
-      47.8
-     ],
-     "a": 0.3,
-     "b": 5.6
-    },
-    {
-     "kind": "flag_card",
-     "flag": "fr",
-     "size_w": 0.08,
-     "geo": [
-      3.2,
-      48.8
-     ],
-     "a": 0.7,
-     "b": 5.6
-    },
-    {
-     "kind": "flag_card",
-     "flag": "fr",
-     "size_w": 0.08,
-     "geo": [
-      0.2,
-      46.4
-     ],
-     "a": 1.1,
-     "b": 5.6
-    },
-    {
-     "kind": "flag_card",
-     "flag": "england",
-     "size_w": 0.08,
-     "geo": [
-      -1.8,
+      -1.5,
       52.4
      ],
      "a": 0.4,
-     "b": 5.6
-    },
-    {
-     "kind": "route",
-     "pts": [
-      [
-       0.3,
-       46.5
-      ],
-      [
-       1.4,
-       48.4
-      ],
-      [
-       1.85,
-       50.8
-      ]
-     ],
-     "a": 0.2,
-     "b": 5.6,
-     "col": "#2F6FE0",
-     "w": 0.0035,
-     "fine": true,
-     "head": true,
-     "reveal": 2.4,
-     "dash": [
-      5,
-      9
-     ]
-    }
-   ]
-  },
-  {
-   "id": "h21",
-   "role": "payoff",
-   "t_hint": [
-    90.35,
-    97.11
-   ],
-   "say": "The Hundred Years' War, thirteen thirty-seven. To fourteen fifty-three. France held.",
-   "clauses": [
-    {
-     "say": "The Hundred Years' War, thirteen thirty-seven.",
-     "cap": "the Hundred Years' War"
-    },
-    {
-     "say": "To fourteen fifty-three. France held.",
-     "cap": "to fourteen fifty-three"
-    }
-   ],
-   "cam": {
-    "moves": [
-     [
-      0.0,
-      1.2,
-      48.2,
-      18.0,
-      "glide"
-     ],
-     [
-      2.3,
-      0.8,
-      48.6,
-      22.0,
-      "glide"
-     ],
-     [
-      5.0,
-      1.0,
-      48.8,
-      12.0,
-      "glide"
-     ]
-    ],
-    "transition": "glide"
-   },
-   "plate": {
-    "state": "sat",
-    "fills": [
-     {
-      "region": "France",
-      "col": "#2F6FE0",
-      "a": 0.15,
-      "b": 6.7,
-      "alpha": 0.78,
-      "why": "France in this beat"
-     },
-     {
-      "region": "United Kingdom",
-      "col": "#D4272C",
-      "a": 0.15,
-      "b": 6.7,
-      "alpha": 0.78,
-      "why": "England in this beat"
-     }
-    ]
-   },
-   "overlays": [
-    {
-     "kind": "display",
-     "text": "Hundred Years' War",
-     "size_h": 0.055,
-     "pos": [
-      0.5,
-      0.22
-     ],
-     "a": 0.2,
-     "b": 6.6
-    },
-    {
-     "kind": "chip",
-     "text": "1337–1453",
-     "pos": [
-      0.5,
-      0.3
-     ],
-     "a": 0.6,
-     "b": 6.6
-    },
-    {
-     "kind": "flag_card",
-     "flag": "fr",
-     "size_w": 0.09,
-     "geo": [
-      2.2,
-      47.2
-     ],
-     "a": 0.8,
-     "b": 6.6
-    },
-    {
-     "kind": "flag_card",
-     "flag": "england",
-     "size_w": 0.09,
-     "geo": [
-      -1.5,
-      52.6
-     ],
-     "a": 1.0,
-     "b": 6.6
+     "b": 6.9
     }
    ]
   }
- ]
+ ],
+ "caption_fixed": true
 }
