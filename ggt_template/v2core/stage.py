@@ -55,6 +55,13 @@ HEADINGS = {
     "land": {0: 40.0, 45: 6.0, 90: -24.0},
 }
 
+ATTACH_PX = 120.0              # a mover this close to a line on screen rides it
+BEACHABLE = {"landing_craft"}  # authored on a beach / mud flat on purpose
+BEACH_WORDS = re.compile(r"\b(strand\w*|mud|beach\w*|aground|land(?:ed|ing)|ashore|dock\w*|port)\b", re.I)
+# a traveller is auto-attached only when its reason (or beat) says it moves
+MOTION_WORDS = re.compile(r"\b(sail\w*|steam\w*|mov(?:e|es|ed|ing)|head\w*|driv\w*|"
+                          r"retreat\w*|advanc\w*|transit\w*|pass\w*|cross\w*|"
+                          r"rout\w*|flow\w*|through|toward\w*|fle(?:e|d)\w*|pull\w*)\b", re.I)
 FLOW_WORDS = re.compile(r"\b(sail\w*|flow\w*|ship\w*|carr(?:y|ies|ied)|pump\w*|"
                         r"route|lanes?|through|transit\w*|exports?|tankers?|"
                         r"barrels?|crude|oil)\b", re.I)
@@ -140,18 +147,46 @@ def _land_index():
     return _LAND
 
 
-@lru_cache(maxsize=200000)
-def is_land(lon, lat):
-    from shapely.geometry import Point
+LAND_RES = 0.02                # land raster cell, deg (~2 km)
+_TILES: dict = {}
+
+
+def _tile(tx, ty):
+    """5 x 5 deg land raster (bool, LAND_RES cells), built once per tile with
+    shapely's vectorised contains_xy: an array lookup per query afterwards."""
+    key = (tx, ty)
+    if key in _TILES:
+        return _TILES[key]
+    import numpy as np
+    n = int(round(5.0 / LAND_RES))
+    arr = np.zeros((n, n), dtype=bool)
     tree, geoms = _land_index()
-    if tree is None:
-        return False
-    p = Point(float(lon), float(lat))
-    for i in tree.query(p):
-        g = geoms[int(i)] if not hasattr(i, "geom_type") else i
-        if g.contains(p):
-            return True
-    return False
+    if tree is not None:
+        import shapely
+        from shapely.geometry import box
+        x0, y0 = tx * 5.0, ty * 5.0
+        bb = box(x0, y0, x0 + 5.0, y0 + 5.0)
+        hits = [geoms[int(i)] if not hasattr(i, "geom_type") else i for i in tree.query(bb)]
+        hits = [g for g in hits if g.intersects(bb)]
+        if hits:
+            g = shapely.union_all(hits).intersection(bb)
+            shapely.prepare(g)
+            xs = x0 + (np.arange(n) + 0.5) * LAND_RES
+            ys = y0 + (np.arange(n) + 0.5) * LAND_RES
+            X, Y = np.meshgrid(xs, ys)
+            arr = shapely.contains_xy(g, X.ravel(), Y.ravel()).reshape(n, n)
+    _TILES[key] = arr
+    return arr
+
+
+def is_land(lon, lat):
+    lon, lat = float(lon), float(lat)
+    tx, ty = math.floor(lon / 5.0), math.floor(lat / 5.0)
+    arr = _tile(tx, ty)
+    n = arr.shape[0]
+    i = min(n - 1, int((lat - ty * 5.0) / LAND_RES))
+    j = min(n - 1, int((lon - tx * 5.0) / LAND_RES))
+    return bool(arr[i, j])
 
 
 def land_share_geo(lon, lat, r_lon, r_lat, n=5):
@@ -162,7 +197,7 @@ def land_share_geo(lon, lat, r_lon, r_lat, n=5):
             x = lon - r_lon + 2 * r_lon * i / (n - 1)
             y = lat - r_lat + 2 * r_lat * j / (n - 1)
             tot += 1
-            hit += is_land(round(x, 3), round(y, 3))
+            hit += is_land(x, y)
     return hit / max(1, tot)
 
 
@@ -610,8 +645,11 @@ def pass_travel(story, tl, log):
                 if ov.get("reverse"):
                     pts = pts[::-1]
                 ov["path"] = pts
-            if not ov.get("path") and icon in MOVERS and ov.get("geo") and not ov.get("static"):
+            motive = ov.get("why") or _beat_text(b)
+            if not ov.get("path") and icon in MOVERS and ov.get("geo") and not ov.get("static") \
+                    and MOTION_WORDS.search(motive or ""):
                 a, z = _abs(ov, tb)
+                cam = cam_obj.at(0.5 * (a + z))
                 best = None
                 for lov, (la, lz) in lines:
                     if lov.get("kind") == "pipeline" and icon in MARITIME:
@@ -620,13 +658,14 @@ def pass_travel(story, tl, log):
                         continue
                     rs = resample_geo([tuple(p) for p in lov["pts"]], 0.05)
                     i, dist = nearest_index(rs, ov["geo"])
-                    if dist < 0.9 and (best is None or dist < best[0]):
+                    # "near the line" is a screen distance at the zoom it is seen at
+                    px = math.hypot(*[u - v for u, v in zip(cam(*rs[i]), cam(*ov["geo"]))])
+                    if px < ATTACH_PX and (best is None or dist < best[0]):
                         best = (dist, rs, i)
                 if best is not None:
                     _, rs, i = best
                     if ov.get("reverse"):
                         rs, i = rs[::-1], len(rs) - 1 - i
-                    cam = cam_obj.at(0.5 * (a + z))
                     need = MOVER_PX_S * max(1.0, z - a)
                     j, acc = i, 0.0
                     while j + 1 < len(rs) and acc < need:
@@ -642,17 +681,22 @@ def pass_travel(story, tl, log):
                         ov["path"] = seg
                         log.append({"rule": "stage:attach", "icon": icon, "beat": b["id"],
                                     "px": round(acc)})
-            if icon in MARITIME and (ov.get("path") or ov.get("geo")):
+            beached = icon in BEACHABLE or ov.get("land_ok") or BEACH_WORDS.search(ov.get("why") or "")
+            if icon in MARITIME and (ov.get("path") or ov.get("geo")) and not (beached and not ov.get("path")):
                 # the hull footprint (not the anchor point) must sit on water at the
                 # zoom it is seen at (reviewer: tankers clipped into land 0:38/0:57)
                 a, z = _abs(ov, tb)
                 cam = cam_obj.at(0.5 * (a + z))
                 ll = ov["path"][0] if ov.get("path") else ov["geo"]
                 rl, rt = _hull_radius(icon, ov, cam, ll)
+                # never push further than ~one hull on screen: a far jump lands the
+                # ship under a caption / gauge (Inchon 28 s); the QC SEA_MASK gate
+                # catches what one hull cannot fix
+                cap = max(rl, rt) * 2.0
                 if ov.get("path"):
-                    ov["path"] = [to_sea(lo, la, rl, rt, 0.8) for lo, la in resample_geo(ov["path"], 0.06)]
+                    ov["path"] = [to_sea(lo, la, rl, rt, cap) for lo, la in resample_geo(ov["path"], 0.06)]
                 else:
-                    g2 = to_sea(float(ov["geo"][0]), float(ov["geo"][1]), rl, rt, 1.0)
+                    g2 = to_sea(float(ov["geo"][0]), float(ov["geo"][1]), rl, rt, cap)
                     if tuple(g2) != tuple(ov["geo"]):
                         log.append({"rule": "stage:sea", "icon": icon, "from": ov["geo"], "to": list(g2)})
                         ov["geo"] = list(g2)
@@ -703,7 +747,7 @@ def pass_infra(story, tl, log):
                 if e.get("icon"):
                     add.append({"kind": "prop", "icon": e["icon"], "geo": e["geo"],
                                 "h": float(e.get("h", 0.075)), "a": round(t_in + 0.15, 3),
-                                "b": ov.get("b"), "static": True, "near": True,
+                                "b": ov.get("b"), "static": True, "near": True, "land_only": True,
                                 "auto": "stage:infra_end", "why": "pipeline endpoint"})
             log.append({"rule": "stage:infra", "beat": b["id"], "ends": len(ends),
                         "stations": len(ov.get("stations") or [])})
