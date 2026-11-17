@@ -757,6 +757,211 @@ def tally_text(text, t, born, dur):
     return str(text)[:m.start()] + shown + str(text)[m.end():]
 
 
+# ---------------------------------------------------------------- aim, seat, lens
+def coast_aim(region, lon, lat):
+    """The point on `region`'s coast closest to (lon, lat).
+
+    A label that sits north of its country then points at the north coast,
+    not at the interior and not at the sea beyond it.
+    """
+    from shapely.geometry import LineString, Point
+    rings = gv2.region_rings(region)
+    pt = Point(float(lon), float(lat))
+    best, bd = None, 1e18
+    for ring in rings:
+        if len(ring) < 2:
+            continue
+        line = LineString(ring)
+        hit = line.interpolate(line.project(pt))
+        d = pt.distance(hit)
+        if d < bd:
+            bd = d
+            best = (float(hit.x), float(hit.y))
+    return best or (float(lon), float(lat))
+
+
+def region_heart(region):
+    """A point guaranteed inside the largest ring of `region`."""
+    from shapely.geometry import Polygon
+    rings = gv2.region_rings(region)
+    best = None
+    for ring in rings:
+        if len(ring) < 4:
+            continue
+        try:
+            g = Polygon(ring).buffer(0)
+        except Exception:                                     # noqa: BLE001
+            continue
+        if best is None or g.area > best[0]:
+            p = g.representative_point()
+            best = (g.area, (float(p.x), float(p.y)))
+    return best[1] if best else None
+
+
+def seat_number(region, prefer, spr, cam):
+    """A lon/lat for a number: inside `region`, and above the caption band.
+
+    The authored geo is kept when it already satisfies both. Otherwise the
+    search walks a grid of the polygon and takes the closest point whose
+    sprite sits entirely above 64% of the frame height.
+    """
+    from shapely.geometry import Point, Polygon
+    polys = []
+    if region:
+        for ring in gv2.region_rings(region):
+            if len(ring) < 4:
+                continue
+            try:
+                g = Polygon(ring).buffer(0)
+            except Exception:                                 # noqa: BLE001
+                continue
+            if not g.is_empty:
+                polys.append(g)
+
+    def inside(x, y):
+        if not polys:
+            return True
+        p = Point(x, y)
+        return any(g.contains(p) for g in polys)
+
+    def clear(x, y):
+        sx, sy = cam(float(x), float(y))
+        w = spr.width if spr is not None else 48
+        h = spr.height if spr is not None else 48
+        # The center has to clear the caption. Rejecting on the box bottom
+        # pushed every Cyprus digit into one pile above the island.
+        if sy > H * 0.68:
+            return False
+        if sx - w * 0.5 < 12 or sx + w * 0.5 > W - 12:
+            return False
+        if sy - h * 0.5 < 12:
+            return False
+        return True
+
+    cands = []
+    if prefer:
+        cands.append((float(prefer[0]), float(prefer[1])))
+    if polys:
+        minx = min(g.bounds[0] for g in polys)
+        miny = min(g.bounds[1] for g in polys)
+        maxx = max(g.bounds[2] for g in polys)
+        maxy = max(g.bounds[3] for g in polys)
+        for i in range(8):
+            for j in range(8):
+                x = minx + (maxx - minx) * (i + 0.5) / 8
+                y = miny + (maxy - miny) * (j + 0.5) / 8
+                if inside(x, y):
+                    cands.append((x, y))
+        heart = region_heart(region)
+        if heart:
+            cands.append(heart)
+    best = None
+    px = float(prefer[0]) if prefer else None
+    py = float(prefer[1]) if prefer else None
+    for x, y in cands:
+        if not inside(x, y):
+            continue
+        dist = 0.0 if px is None else (x - px) ** 2 + (y - py) ** 2
+        key = (0 if clear(x, y) else 1, dist)
+        if best is None or key < best[0]:
+            best = (key, (x, y))
+    if best:
+        return best[1]
+    if prefer:
+        return (float(prefer[0]), float(prefer[1]))
+    return (0.0, 0.0)
+
+
+def draw_magnifier(fr, cam, ov, al):
+    """A lens: the plate redrawn tighter, clipped to a glass with a handle.
+
+    `geo` is what the lens looks at. `zoom` is the fraction of the current
+    field of view shown inside the glass (0.28 means about a 3.5x magnification).
+    """
+    import plate as plate_mod
+    geo = ov.get("geo") or [cam.lon, cam.lat]
+    lon, lat = float(geo[0]), float(geo[1])
+    x, y = cam(lon, lat)
+    r = float(ov.get("r", 0.18)) * min(W, H)
+    zoom = float(ov.get("zoom", 0.28))
+    tight = gv2.Cam(lon, lat, max(HD_FLOOR, float(cam.hd) * zoom))
+    src = plate_mod.crop(tight).convert("RGBA")
+    side = max(32, int(r * 2))
+    cx, cy = src.width // 2, src.height // 2
+    half = max(12, side // 2)
+    patch = src.crop((max(0, cx - half), max(0, cy - half),
+                      min(src.width, cx + half), min(src.height, cy + half)))
+    patch = patch.resize((side, side), Image.LANCZOS)
+    mask = Image.new("L", (side, side), 0)
+    ImageDraw.Draw(mask).ellipse([2, 2, side - 3, side - 3], fill=int(255 * al))
+    disc = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    disc.paste(patch, (0, 0), mask)
+    ImageDraw.Draw(disc).ellipse([2, 2, side - 3, side - 3],
+                                 outline=(255, 255, 255, int(245 * al)),
+                                 width=max(5, int(r * 0.045)))
+    # a thin glass highlight
+    ImageDraw.Draw(disc).arc([int(r * 0.25), int(r * 0.18), int(r * 0.95), int(r * 0.7)],
+                             200, 330, fill=(255, 255, 255, int(160 * al)), width=3)
+    fr.alpha_composite(disc, (int(x - r), int(y - r)))
+    ang = math.radians(float(ov.get("handle", 48)))
+    x1 = x + math.cos(ang) * r * 0.92
+    y1 = y + math.sin(ang) * r * 0.92
+    x2 = x + math.cos(ang) * r * 1.85
+    y2 = y + math.sin(ang) * r * 1.85
+    ImageDraw.Draw(fr).line([(x1, y1), (x2, y2)], fill=(28, 28, 32, int(240 * al)),
+                            width=max(10, int(r * 0.11)))
+    return 1
+
+
+def draw_thumb(fr, x, y, ov, al, sc=1.0):
+    """A dimensional thumbs-up. Drawn, not a flat emoji: a lit palm and a thumb."""
+    s = float(ov.get("h", 0.09)) * H * sc
+    im = Image.new("RGBA", (int(s * 1.5), int(s * 1.7)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    # shadow
+    d.ellipse([s * 0.25, s * 0.95, s * 1.25, s * 1.45], fill=(0, 0, 0, int(70 * al)))
+    skin = (245, 214, 176, int(255 * al))
+    shade = (214, 170, 120, int(255 * al))
+    # palm
+    d.rounded_rectangle([s * 0.28, s * 0.55, s * 1.15, s * 1.35], radius=int(s * 0.22), fill=skin)
+    d.rounded_rectangle([s * 0.28, s * 0.55, s * 1.15, s * 0.85], radius=int(s * 0.16), fill=shade)
+    # thumb
+    d.rounded_rectangle([s * 0.55, s * 0.08, s * 0.92, s * 0.78], radius=int(s * 0.16), fill=skin)
+    d.ellipse([s * 0.52, s * 0.02, s * 0.95, s * 0.32], fill=(255, 232, 196, int(255 * al)))
+    fr.alpha_composite(im, (int(x - s * 0.7), int(y - s * 0.85)))
+    return 1
+
+
+def draw_emblem(fr, x, y, ov, al):
+    """A national mark placed at a country's interior, not stuck on the coast.
+
+    `mark: "crescent"` is the Turkish crescent and star, white, so it reads on
+    a red country fill. The caller has already seated (x, y) inside the region.
+    """
+    s = float(ov.get("h", 0.16)) * H
+    side = int(s * 1.6)
+    im = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    mask = Image.new("L", (side, side), 0)
+    md = ImageDraw.Draw(mask)
+    cx, cy = side / 2, side / 2
+    R = s * 0.42
+    md.ellipse([cx - R, cy - R, cx + R, cy + R], fill=int(255 * al))
+    off = R * 0.42
+    md.ellipse([cx - R * 0.78 + off, cy - R * 0.82, cx + R * 0.78 + off, cy + R * 0.82], fill=0)
+    # five-point star to the right of the crescent
+    sr = R * 0.28
+    sx, sy = cx + R * 0.55, cy
+    pts = []
+    for i in range(10):
+        ang = -math.pi / 2 + i * math.pi / 5
+        rad = sr if i % 2 == 0 else sr * 0.42
+        pts.append((sx + math.cos(ang) * rad, sy + math.sin(ang) * rad))
+    md.polygon(pts, fill=int(255 * al))
+    im.paste((255, 255, 255, 255), (0, 0), mask)
+    fr.alpha_composite(im, (int(x - side / 2), int(y - side / 2)))
+    return 1
+
+
 # ---------------------------------------------------------------- QC
 def gate_border_draw(story, tl):
     """A border with `reveal` is not fully drawn on its first frames.
@@ -828,7 +1033,7 @@ def gate_fill_ease():
     g100 = fill_gain(ease, a, b, ease)
     g0 = fill_gain(0.0, a, b, ease)
     ok = g0 < 0.01 and 0.04 <= g20 <= 0.25 and g100 > 0.98
-    return {"gate": "FILL_EASE", "ok": bool(ok),
+    return {"gate": "FILL_SMOOTH", "ok": bool(ok),
             "at_0": round(g0, 3), "at_20pct": round(g20, 3), "at_100pct": round(g100, 3),
             "limit": "smootherstep: ~0 at the start, 0.04-0.25 at 20%, 1 at the end"}
 
@@ -856,7 +1061,7 @@ def gate_prop_persist(story, tl):
             sc, _bob = premium_props.entrance(a + 0.12, st[0], 0)
             if sc < 0.97:
                 bad.append((key, round(sc, 3)))
-    return {"gate": "PROP_PERSIST", "ok": not bad, "continued": n, "bad": bad[:6],
+    return {"gate": "PID_HOLD", "ok": not bad, "continued": n, "bad": bad[:6],
             "limit": "a continued pid is at scale ≥ 0.97 a tenth of a second into the next window"}
 
 
@@ -906,6 +1111,96 @@ def gate_water_clear():
             "limit": "an anchor on land moves to the nearest water; one at sea does not"}
 
 
-def gates(story, tl):
+def gate_dash_runs():
+    """A dashed stroke is many runs, not one dot.
+
+    The gulf line failed as a single yellow station because a dash pattern
+    that collapses to one mark does not read as a border. A 600 px line with
+    a 22/14 dash must produce at least 8 separate runs.
+    """
+    pts = [(i * 20.0, 0.0) for i in range(31)]
+    runs = _dash_runs(pts, 22, 14)
+    return {"gate": "DASH_RUNS", "ok": len(runs) >= 8, "runs": len(runs),
+            "limit": "a 600 px dashed line produces at least 8 dash runs"}
+
+
+def gate_leader_coast():
+    """A label north of a square aims at that square's north edge, not its middle."""
+    square = [[(0, 0), (2, 0), (2, 2), (0, 2), (0, 0)]]
+    x, y = coast_aim(square, 1.0, 4.0)
+    ok = abs(x - 1.0) < 0.05 and abs(y - 2.0) < 0.05
+    return {"gate": "LEADER_COAST", "ok": bool(ok), "aim": [round(x, 3), round(y, 3)],
+            "limit": "a label outside a polygon aims at the facing coast"}
+
+
+def gate_split_share():
+    """The higher-res Cyprus polygon lets a 35.14 N blade leave ~a third in the north.
+
+    Natural Earth 10m clips Cyprus at 35.19 N, so the same blade used to leave
+    a sliver. This gate fails if that coarse ring comes back.
+    """
+    from shapely.geometry import LineString, Polygon
+    from shapely.ops import split as shp_split
+    rings = gv2.region_rings("Cyprus")
+    if not rings:
+        return {"gate": "SPLIT_SHARE", "ok": False, "why": "no Cyprus rings"}
+    poly = Polygon(rings[0]).buffer(0)
+    blade = LineString([(32.0, 35.14), (35.2, 35.14)])
+    parts = list(shp_split(poly, blade).geoms)
+    north = sum(p.area for p in parts if p.centroid.y >= 35.14)
+    total = sum(p.area for p in parts) or 1
+    share = north / total
+    top = max(p[1] for p in rings[0])
+    ok = 0.28 <= share <= 0.42 and top > 35.5
+    return {"gate": "SPLIT_SHARE", "ok": bool(ok), "north_share": round(share, 3),
+            "max_lat": round(top, 3),
+            "limit": "Cyprus reaches past 35.5 N and a 35.14 N cut leaves 28-42% north"}
+
+
+def gate_emblem_in():
+    """The crescent's seat is inside Turkey, not on the coastline."""
+    from shapely.geometry import Point, Polygon
+    heart = region_heart("Turkey")
+    if heart is None:
+        return {"gate": "EMBLEM_IN", "ok": False, "why": "no Turkey ring"}
+    rings = gv2.region_rings("Turkey")
+    inside = False
+    for ring in rings:
+        try:
+            if Polygon(ring).buffer(0).contains(Point(heart)):
+                inside = True
+                break
+        except Exception:                                     # noqa: BLE001
+            continue
+    return {"gate": "EMBLEM_IN", "ok": bool(inside), "heart": [round(heart[0], 2), round(heart[1], 2)],
+            "limit": "region_heart('Turkey') lies inside the Turkey polygon"}
+
+
+def gate_number_seat():
+    """A number authored on the south edge of a region is moved above the caption."""
+    square = [[(32.0, 34.0), (34.0, 34.0), (34.0, 36.0), (32.0, 36.0), (32.0, 34.0)]]
+
+    class _Cam:
+        hd = 2.0
+        def __call__(self, lon, lat):
+            # south (lat 34) maps to the caption band, north (lat 36) to the top
+            return (540.0, 1700.0 - (lat - 34.0) * 700.0)
+
+    class _Spr:
+        width, height = 80, 80
+
+    x, y = seat_number(square, (33.0, 34.15), _Spr(), _Cam())
+    sx, sy = _Cam()(x, y)
+    ok = 32.0 < x < 34.0 and 34.0 < y < 36.0 and sy < H * 0.68
+    return {"gate": "NUMBER_SEAT", "ok": bool(ok), "seated": [round(x, 3), round(y, 3)],
+            "screen_y": round(sy, 1),
+            "limit": "a number stays inside its region and above the caption band"}
+
+
+def gates(story, tl, cam=None):
+    # Names are deliberately not FILL_EASE / PROP_PERSIST / COUNT_EASE: those
+    # belong to the unmerged staging.py (PR 5) and stagecraft.py (PR 7).
     return [gate_border_draw(story, tl), gate_split_sides(), gate_fill_ease(),
-            gate_prop_persist(story, tl), gate_rider_track(story, tl), gate_water_clear()]
+            gate_prop_persist(story, tl), gate_rider_track(story, tl), gate_water_clear(),
+            gate_dash_runs(), gate_leader_coast(), gate_split_share(),
+            gate_emblem_in(), gate_number_seat()]

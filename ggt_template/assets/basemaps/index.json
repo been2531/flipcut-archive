@@ -585,6 +585,31 @@
    "endpoint": "https://tiles.maps.eox.at/wmts/1.0.0/",
    "licence": "Sentinel-2 cloudless by EOX (CC BY 4.0)",
    "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "market_z15",
+   "z": 15,
+   "bbox": [
+    19.108,
+    60.286,
+    19.162,
+    60.318
+   ],
+   "src": "eox",
+   "layer": "s2cloudless-2020_3857",
+   "grade": "photo",
+   "file": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/market_z15.jpg",
+   "land_mask": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/market_z15_land.png",
+   "wp": 8388608,
+   "ox": 4639553,
+   "oy": 2421157,
+   "w": 1258,
+   "h": 1505,
+   "ppd_lat": 47033.41870112772,
+   "source": "eox",
+   "endpoint": "https://tiles.maps.eox.at/wmts/1.0.0/",
+   "licence": "Sentinel-2 cloudless by EOX (CC BY 4.0)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
   }
  ]
 }

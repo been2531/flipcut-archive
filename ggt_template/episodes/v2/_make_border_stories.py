@@ -15,18 +15,17 @@ EP = ROOT / "episodes" / "v2"
 # Märket, 60.30 N 19.13 E. A skerry ~350 m long. The 1809 line ran straight;
 # the 1985 line steps around the lighthouse so the lamp sits on the Finnish side.
 ISLAND = [[
-    [19.1290, 60.3023], [19.1312, 60.3029], [19.1336, 60.3024],
-    [19.1344, 60.3013], [19.1338, 60.3003], [19.1346, 60.2995],
-    [19.1332, 60.2987], [19.1312, 60.2983], [19.1294, 60.2988],
-    [19.1284, 60.2998], [19.1282, 60.3009], [19.1288, 60.3017],
-    [19.1290, 60.3023],
+    [19.1235, 60.3016], [19.1265, 60.3024], [19.1310, 60.3020],
+    [19.1345, 60.3010], [19.1360, 60.2998], [19.1355, 60.2984],
+    [19.1325, 60.2976], [19.1285, 60.2972], [19.1250, 60.2978],
+    [19.1228, 60.2990], [19.1226, 60.3004], [19.1235, 60.3016],
 ]]
 # eastward-ish blade: left/north of the first legs is not the point —
 # the zigzag itself is the blade. West lobe ends up one colour, east the other.
 ZIG = [
-    [19.1324, 60.3032], [19.1324, 60.30155], [19.1302, 60.30155],
-    [19.1302, 60.30055], [19.1330, 60.30055], [19.1330, 60.29955],
-    [19.1310, 60.29955], [19.1310, 60.2982],
+    [19.1320, 60.3026], [19.1320, 60.3006], [19.1287, 60.3006],
+    [19.1287, 60.2992], [19.1343, 60.2992], [19.1343, 60.2978],
+    [19.1310, 60.2978], [19.1310, 60.2966],
 ]
 # the sea line the early beats draw, ending in the same zigzag
 # The gulf line the wide shot draws: down the Åland sea, then the kink,
@@ -37,7 +36,8 @@ SEA_LINE = [
     [19.14, 60.10], [19.10, 59.55], [19.05, 59.05],
 ]
 STRAIGHT = [[19.1322, 60.3034], [19.1322, 60.2980]]
-LIGHT = [19.1317, 60.30055]
+# Centroid of the bright rock on market_z15 (the skerry, not the NE point).
+LIGHT = [19.1310, 60.2992]
 # water just west of the skerry, inside a 0.05° frame
 SHIPS = [
     [19.118, 60.3036], [19.122, 60.3016], [19.120, 60.2994], [19.116, 60.2978],
@@ -49,9 +49,10 @@ GULF = [[20.2, 62.8], [19.7, 61.6], [19.35, 60.7], [19.20, 60.15]]
 # NE 10m Cyprus only reaches 35.19 N, so a line at 35.2 sits on the
 # north coast and paints the whole island one colour. This blade crosses
 # the polygon and leaves the north the smaller share.
+# 35.14 N leaves about a third of the geoBoundaries Cyprus polygon to the north.
 CY_LINE = [
-    [32.28, 34.98], [32.60, 34.95], [32.95, 35.04], [33.25, 35.07],
-    [33.42, 35.02], [33.70, 34.98], [34.08, 35.04],
+    [32.22, 35.08], [32.55, 35.12], [32.95, 35.16], [33.36, 35.18],
+    [33.75, 35.15], [34.15, 35.18], [34.58, 35.28],
 ]
 # UK sovereign bases, rough outlines (Akrotiri, Dhekelia)
 AKROTIRI = [[
@@ -186,14 +187,17 @@ def market():
              "ease": 0.45, "why": "Sweden is the subject, now in the flat political green"},
             {"region": "Finland", "col": "#2F6FE0", "a": -0.45, "b": 4.2, "alpha": 0.62,
              "ease": 0.45, "why": "Finland is the subject, flat political blue"}]},
-        [{"kind": "label", "text": "SWEDEN", "geo": [15.2, 67.4], "leader": [17.2, 63.2],
-          "a": 0.05, "b": 4.0, "fs": 1.05, "pid": "lab-se"},
-         {"kind": "label", "text": "FINLAND", "geo": [27.8, 67.2], "leader": [26.0, 64.2],
-          "a": 0.1, "b": 4.0, "fs": 1.05, "pid": "lab-fi"},
-         {"kind": "border", "pts": SEA_LINE, "col": "#F5D90A", "w": 0.007, "dash": [28, 16],
-          "reveal": 2.8, "flow": True, "head": True, "ends": True,
-          "stations": [[20.0, 62.2], [19.6, 61.0]],
-          "a": 0.15, "b": 8.0, "pid": "sea-line"}],
+        [{"kind": "label", "text": "SWEDEN", "geo": [16.0, 68.6], "region": "Sweden",
+          "aim": "coast", "a": 0.05, "b": 4.0, "fs": 1.15, "pid": "lab-se"},
+         {"kind": "label", "text": "FINLAND", "geo": [27.2, 68.4], "region": "Finland",
+          "aim": "coast", "a": 0.1, "b": 4.0, "fs": 1.15, "pid": "lab-fi"},
+         {"kind": "border", "pts": [[21.4, 65.4], [20.8, 63.8], [20.15, 62.4],
+                                    [19.7, 61.15], [19.45, 60.2]],
+          "col": "#F5D90A", "w": 0.012, "dash": [22, 14],
+          "reveal": 0.9, "head": True, "ends": False,
+          "a": 0.05, "b": 4.2, "pid": "gulf-dash"},
+         {"kind": "magnifier", "geo": [19.85, 60.85], "r": 0.18, "zoom": 0.22,
+          "a": 1.8, "b": 5.4, "handle": 55}],
         5.5, 9.6))
     beats.append(beat(
         "b04_closer", "turn", "Look closer, and closer again. The line starts to kink.",
@@ -211,10 +215,8 @@ def market():
         "b05_zigzag", "turn", "On a rock smaller than a car park, the border turns into steps.",
         [clause("On a rock smaller than a car park,", "smaller than a car park"),
          clause("the border turns into steps.", "the border turns to steps")],
-        {"moves": [[0.35, 19.137, 60.301, 0.016], [2.4, 19.136, 60.3008, 0.013]]},
-        {"state": "sat", "fills": [
-            {"region": ISLAND, "name": "Märket", "col": "#8C7A5C", "a": 0.05, "b": 4.6,
-             "alpha": 0.55, "ease": 0.45, "why": "the skerry itself, which is smaller than the basemap"}]},
+        {"moves": [[0.3, 19.1310, 60.2992, 0.016], [2.2, 19.1308, 60.2990, 0.013]]},
+        {"state": "sat"},
         [{"kind": "border", "pts": ZIG, "col": "#F7F4EE", "w": 0.016, "reveal": 1.3,
           "ends": True, "a": 0.15, "b": 4.6, "pid": "zig-white"},
          {"kind": "border", "pts": [[19.14, 60.10], [19.12, 59.7], [19.08, 59.3]],
@@ -327,7 +329,9 @@ def market():
          {"kind": "rider", "icon": "container_ship", "pts": SHIPS, "h": 0.07,
           "travel": 5.5, "lag": 0.0, "water": True, "a": 0.4, "b": 6.2, "pid": "ship-a"},
          {"kind": "rider", "icon": "cruise_ship", "pts": SHIPS, "h": 0.06,
-          "travel": 5.5, "lag": 1.4, "water": True, "a": 0.4, "b": 6.2, "pid": "ship-b"}],
+          "travel": 5.5, "lag": 1.4, "water": True, "a": 0.4, "b": 6.2, "pid": "ship-b"},
+         {"kind": "thumb", "geo": [19.145, 60.304], "h": 0.07, "a": 1.6, "b": 5.8},
+         {"kind": "thumb", "geo": [19.118, 60.298], "h": 0.055, "a": 2.0, "b": 5.8}],
         55.2, 61.6))
     beats.append(beat(
         "b13_liked", "setup", "Sweden liked the light. So did every ship that passed it.",
@@ -384,17 +388,11 @@ def market():
     beats.append(beat(
         "b16_polite", "payoff", "The most polite border change in Europe.",
         [clause("The most polite border change in Europe.", "The most polite change")],
-        {"moves": [[1.6, 19.136, 60.3008, 0.020]]},
+        {"moves": [[0.4, 19.1308, 60.2990, 0.013]]},
         {"state": "sat"},
-        [{"kind": "split", "region": ISLAND, "line": ZIG,
-          "a_col": "#2F6FE0", "b_col": "#3BB54A", "alpha": 0.82, "ease": 0.3,
-          "reveal": 0.0, "line_col": "#F7F4EE", "line_w": 0.018,
-          "a": -0.2, "b": 6.5, "pid": "split-island"},
-         {"kind": "beacon", "geo": LIGHT, "h": 0.18, "a": -0.2, "b": 6.2, "pid": "light"},
-         {"kind": "flag_card", "flag": "SE", "geo": [19.127, 60.3019], "size_w": 0.08,
-          "a": -0.2, "b": 6.0, "pid": "flag-se"},
-         {"kind": "flag_card", "flag": "FI", "geo": [19.149, 60.3006], "size_w": 0.08,
-          "a": -0.2, "b": 6.0, "pid": "flag-fi"}],
+        [{"kind": "border", "pts": ZIG, "col": "#F7F4EE", "w": 0.02, "reveal": 1.2,
+          "ends": True, "a": 0.3, "b": 11.0},
+         {"kind": "beacon", "geo": LIGHT, "h": 0.10, "a": 0.4, "b": 11.0, "pid": "light"}],
         87.0, 98.2))
 
     story = {
@@ -451,7 +449,7 @@ def cyprus():
         "c03_four", "turn", "Look again. It is not two pieces. It is four.",
         [clause("Look again. It is not two pieces.", "Not two pieces"),
          clause("It is four.", "It is four")],
-        {"moves": [[0.4, 33.2, 35.45, 3.1], [2.2, 33.35, 35.25, 2.6]]},
+        {"moves": [[0.5, 33.25, 35.35, 2.8], [2.4, 33.30, 35.10, 2.15]]},
         {"state": "sat", "fills": [
             {"region": AKROTIRI, "name": "Akrotiri", "col": "#F5C518", "a": 0.8, "b": 6.5,
              "alpha": 0.85, "ease": 0.45, "why": "one of the two British sovereign bases"},
@@ -462,14 +460,14 @@ def cyprus():
           "hatch": "both", "hatch_col": "#5C1018", "reveal": 0.0,
           "line_col": "#3DDC6A", "line_w": 0.014,
           "a": -0.1, "b": 6.2, "pid": "cy-split"},
-         {"kind": "number", "text": "1", "sub": "REPUBLIC", "geo": [32.85, 34.85],
-          "a": 0.35, "b": 5.8, "size_h": 0.07},
-         {"kind": "number", "text": "2", "sub": "NORTH", "geo": [33.55, 35.30],
-          "a": 0.55, "b": 5.8, "size_h": 0.07},
-         {"kind": "number", "text": "3", "sub": "BUFFER", "geo": [33.36, 35.18],
-          "a": 0.75, "b": 5.8, "size_h": 0.06},
-         {"kind": "number", "text": "4", "sub": "BASES", "geo": [33.00, 34.60],
-          "a": 0.95, "b": 5.8, "size_h": 0.06},
+         {"kind": "number", "text": "1", "region": "Cyprus", "geo": [33.0, 34.92],
+          "a": 0.35, "b": 6.2, "size_h": 0.08},
+         {"kind": "number", "text": "2", "region": "Cyprus", "geo": [33.7, 35.40],
+          "a": 0.55, "b": 6.2, "size_h": 0.08},
+         {"kind": "number", "text": "3", "region": "Cyprus", "geo": [33.3, 35.15],
+          "a": 0.75, "b": 6.2, "size_h": 0.055},
+         {"kind": "number", "text": "4", "region": "Cyprus", "geo": [33.0, 34.70],
+          "a": 0.95, "b": 6.2, "size_h": 0.055},
          {"kind": "label", "text": "CYPRUS", "geo": [33.1, 34.70], "a": 0.2, "b": 5.6, "fs": 1.05},
          {"kind": "display", "text": "?", "pos": [0.22, 0.20], "a": 1.3, "b": 5.4, "size_h": 0.06},
          {"kind": "display", "text": "??", "pos": [0.50, 0.14], "a": 1.5, "b": 5.4, "size_h": 0.07},
@@ -546,7 +544,7 @@ def cyprus():
         "c08_thirty6", "payoff", "The north, about thirty six percent, is held by a state only Turkey recognises.",
         [clause("The north, about thirty six percent,", "About thirty six percent"),
          clause("is held by a state only Turkey recognises.", "only Turkey recognises")],
-        {"moves": [[1.4, 33.45, 35.15, 1.9]]},
+        {"moves": [[1.8, 28.0, 36.8, 14.0], [5.2, 33.2, 35.3, 4.0]]},
         {"state": "sat"},
         [{"kind": "split", "region": "Cyprus", "line": CY_LINE,
           "a_col": "#C4453C", "b_col": "#2F6FED", "alpha": 0.7, "ease": 0.6,
@@ -556,7 +554,11 @@ def cyprus():
          {"kind": "number", "text": "36%", "tally": 1.0, "sub": "THE NORTH",
           "geo": [33.6, 35.32], "a": 0.5, "b": 6.4, "size_h": 0.07},
          {"kind": "flag_card", "flag": "TR", "geo": [33.9, 35.40], "size_w": 0.10, "a": 0.8, "b": 6.2},
-         {"kind": "label", "text": "NORTH", "geo": [33.7, 35.42], "a": 0.6, "b": 6.0}],
+         {"kind": "label", "text": "NORTH", "geo": [33.7, 35.42], "a": 0.6, "b": 6.0},
+         {"kind": "measure", "pts": [[23.8, 38.4], [32.2, 35.2]], "text": "ENOSIS",
+          "col": [70, 140, 255], "w": 0.006, "a": 0.4, "b": 6.0},
+         {"kind": "measure", "pts": [[33.2, 37.4], [33.5, 35.45]], "text": "TAKSIM",
+          "col": [220, 60, 50], "w": 0.006, "a": 0.7, "b": 6.0}],
         41.5, 48.0))
     beats.append(beat(
         "c09_green", "payoff", "The UN drew a buffer between them. People call it the Green Line.",
@@ -586,6 +588,8 @@ def cyprus():
         [{"kind": "flag_card", "flag": "TR", "geo": [32.2, 36.15], "size_w": 0.07, "a": 0.6, "b": 8.0},
          {"kind": "flag_card", "flag": "TR", "geo": [33.0, 36.05], "size_w": 0.07, "a": 0.8, "b": 8.0},
          {"kind": "flag_card", "flag": "TR", "geo": [33.9, 36.15], "size_w": 0.07, "a": 1.0, "b": 8.0},
+         {"kind": "emblem", "mark": "crescent", "region": "Turkey", "h": 0.14,
+          "a": 0.4, "b": 10.0},
          {"kind": "split", "region": "Cyprus", "line": CY_LINE,
           "a_col": "#C4453C", "b_col": "#2F6FED", "alpha": 0.45, "ease": 0.4,
           "reveal": 0.0, "line_col": "#7DFF9A", "line_w": 0.01,
@@ -606,10 +610,10 @@ def cyprus():
           "hatch": "a", "hatch_col": "#6E1218", "reveal": 0.8,
           "line_col": "#D8F5D0", "line_w": 0.011,
           "a": 0.15, "b": 17.0, "pid": "cy-split"},
-         {"kind": "number", "text": "1", "geo": [32.85, 34.82], "a": 0.4, "b": 16.5, "size_h": 0.06, "pid": "n1"},
-         {"kind": "number", "text": "2", "geo": [33.60, 35.32], "a": 0.6, "b": 16.5, "size_h": 0.06, "pid": "n2"},
-         {"kind": "number", "text": "3", "geo": [33.36, 35.19], "a": 0.8, "b": 16.5, "size_h": 0.055, "pid": "n3"},
-         {"kind": "number", "text": "4", "geo": [33.02, 34.58], "a": 1.0, "b": 16.5, "size_h": 0.055, "pid": "n4"},
+         {"kind": "number", "text": "1", "region": "Cyprus", "geo": [33.0, 34.92], "a": 0.4, "b": 16.5, "size_h": 0.06, "pid": "n1"},
+         {"kind": "number", "text": "2", "region": "Cyprus", "geo": [33.8, 35.42], "a": 0.6, "b": 16.5, "size_h": 0.06, "pid": "n2"},
+         {"kind": "number", "text": "3", "region": "Cyprus", "geo": [33.3, 35.16], "a": 0.8, "b": 16.5, "size_h": 0.05, "pid": "n3"},
+         {"kind": "number", "text": "4", "region": "Cyprus", "geo": [33.0, 34.72], "a": 1.0, "b": 16.5, "size_h": 0.05, "pid": "n4"},
          {"kind": "label", "text": "CYPRUS", "geo": [33.15, 34.68], "a": 0.3, "b": 16.2, "fs": 1.1},
          {"kind": "flag_card", "flag": "CY", "geo": [32.70, 34.78], "size_w": 0.09, "a": 1.2, "b": 16.0},
          {"kind": "flag_card", "flag": "TR", "geo": [33.85, 35.38], "size_w": 0.09, "a": 1.4, "b": 16.0},

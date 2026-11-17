@@ -179,6 +179,31 @@ def _fill_polygon(fr, pts, col, alpha, stroke=(255, 255, 255), stroke_w=2):
 
 def frame_plate(cam, state="sat", fills=(), t=0.0):
     base = plate_mod.crop(cam)
+    # A close satellite plate (market_z15) is the picture. Grading it as sea
+    # would paint the rock teal, which is how a 300 m skerry disappeared.
+    if plate_mod.source(cam).get("grade") == "photo" and state == "sat":
+        fr = base.convert("RGBA")
+        layers = ["photo"]
+        import border as _border
+        for f in fills:
+            if t < float(f.get("a", 0)) or t > float(f.get("b", 1e9)):
+                continue
+            alpha = float(f.get("alpha", 0.78))
+            a0 = float(f.get("a", 0))
+            b0 = float(f.get("b", 1e9))
+            alpha *= _border.fill_gain(t, a0, b0, float(f.get("ease", 0.48)))
+            col = _hex(f.get("col") or "#888888")
+            for ring in region_rings(f["region"]):
+                pts = [cam(x, y) for x, y in ring]
+                if max(p[0] for p in pts) < -50 or min(p[0] for p in pts) > W + 50:
+                    continue
+                if f.get("flag"):
+                    _border.paint_flag_fill(fr, pts, f["flag"], alpha)
+                else:
+                    _fill_polygon(fr, pts, col, alpha)
+            layers.append("fill")
+        fr.alpha_composite(vignette())
+        return fr, layers + ["vignette"]
     land = plate_mod.land(cam)
     if state == "inverse":
         fr, layers = grade(base, land, "sat")
@@ -323,7 +348,8 @@ PRIO = {"hex_badge": 62, "flag_card": 60, "quote": 58, "inset": 57, "blast": 56,
         # map line-work sits under every piece of type: it is the subject, the
         # words are the reading of it
         "route": 18, "measure": 36, "pulse": 48, "gauge": 52,
-        "border": 17, "split": 16, "rider": 49, "beacon": 51}
+        "border": 17, "split": 16, "rider": 49, "beacon": 51,
+        "magnifier": 64, "thumb": 53, "emblem": 47}
 TEXT_KINDS = {"wordmark", "label", "display", "number", "chip", "capital"}
 # quote is drawn as a card of its own (its sprites are built in draw_overlays),
 # so it is a text element for collision purposes but not for the sprite pass.
@@ -1106,9 +1132,12 @@ def _plan_box(ov, spr, x, y):
         ps = premium_props.sprite(str(ov.get("icon")), int(float(ov.get("h", 0.09)) * H),
                                   int(ov.get("yaw", 0) or 0))
         return (x - ps.width / 2, y - ps.height / 2, x + ps.width / 2, y + ps.height / 2)
-    if kind in ("prop", "blast", "eyes", "beacon"):
+    if kind in ("prop", "blast", "eyes", "beacon", "thumb", "emblem"):
         h = float(ov.get("h", ov.get("size", 0.08))) * H
         return (x - h, y - h, x + h, y + h)
+    if kind == "magnifier":
+        r = float(ov.get("r", 0.18)) * min(W, H)
+        return (x - r, y - r, x + r * 1.8, y + r * 1.8)
     if spr is None:
         return (x - 10, y - 10, x + 10, y + 10)
     p = _ink_pad(spr)
@@ -1244,6 +1273,31 @@ def build_plan(story, tl, cam):
         pl = {"ov": ov, "win": win, "spr": spr, "leader": False, "scale": scale,
               "kind": kind}
 
+        if kind == "label" and ov.get("aim") == "coast" and ov.get("geo") and ov.get("region"):
+            # The label stays where it was authored (above the country). The
+            # leader hits the facing coast, not an interior point and not the sea.
+            import border as _border
+            lon, lat = float(ov["geo"][0]), float(ov["geo"][1])
+            pl.update(mode="geo", lon=lon, lat=lat, leader=True,
+                      aim=_border.coast_aim(ov["region"], lon, lat))
+            _PLAN[it["key"]] = pl
+            planned.append(pl)
+            continue
+        if kind == "number" and ov.get("region"):
+            import border as _border
+            lon, lat = _border.seat_number(ov["region"], ov.get("geo"), spr, mid)
+            pl.update(mode="geo", lon=float(lon), lat=float(lat))
+            _PLAN[it["key"]] = pl
+            planned.append(pl)
+            continue
+        if kind == "emblem" and ov.get("region") and not ov.get("geo"):
+            import border as _border
+            heart = _border.region_heart(ov["region"])
+            if heart:
+                pl.update(mode="geo", lon=heart[0], lat=heart[1])
+                _PLAN[it["key"]] = pl
+                planned.append(pl)
+                continue
         if kind in ("label", "number") and ov.get("region"):
             # A region label has three rules, in this order:
             #   1. its type is sized to the country, not to the frame — `Wales` at
@@ -1558,7 +1612,8 @@ def layout(items, cam, t):
                 box = cb
                 x, y = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
                 anchor = (x, y)
-        it.update(box=box, anchor=anchor, spr=spr, need_leader=need_leader)
+        it.update(box=box, anchor=anchor, spr=spr, need_leader=need_leader,
+                  aim=pl.get("aim"))
         claimed.append(box)
         placed.append(it)
         boxes.append(box)
@@ -2201,6 +2256,16 @@ def draw_overlays(items, fr, cam, t):
             scb = 1.0 if _held else (0.7 + 0.3 * _settle((t - born) / 0.4, 0.06))
             drawn += _border.draw_beacon(fr, x, y, ov, t, born, al, sc=scb) or 0
             continue
+        if kind == "magnifier":
+            drawn += _border.draw_magnifier(fr, cam, ov, al) or 0
+            continue
+        if kind == "thumb":
+            scb = 1.0 if _held else (0.75 + 0.25 * _settle((t - born) / 0.35, 0.08))
+            drawn += _border.draw_thumb(fr, x, y, ov, al, sc=scb) or 0
+            continue
+        if kind == "emblem":
+            drawn += _border.draw_emblem(fr, x, y, ov, al) or 0
+            continue
         if kind == "danger":
             drawn += draw_danger(fr, ov, cam, t, a, b, al) or 0
             continue
@@ -2248,16 +2313,19 @@ def draw_overlays(items, fr, cam, t):
             if kind in ("label", "capital"):
                 text_boxes.append(it["box"])
             target = None
-            if kind in ("label", "number"):
-                if ov.get("region"):
+            if it.get("aim"):
+                target = cam(float(it["aim"][0]), float(it["aim"][1]))
+            elif kind in ("label", "number"):
+                if ov.get("region") and ov.get("aim") != "coast":
                     g = labels_v2.main_mass(ov["region"])
                     if g is not None:
                         p0 = g.representative_point()
                         target = cam(p0.x, p0.y)
                 elif ov.get("leader"):
                     target = cam(float(ov["leader"][0]), float(ov["leader"][1]))
-            # a region name is never pointed at (REF t=09.00s: no dot, no arrow)
-            if ov.get("region"):
+            # a region name is never pointed at, unless it explicitly aims at
+            # its own coast (the Sweden / Finland leaders)
+            if ov.get("region") and ov.get("aim") != "coast":
                 target = None
             if target is not None and (it.get("need_leader") or ov.get("leader")):
                 # a callout that lands on a badge or another label points at the

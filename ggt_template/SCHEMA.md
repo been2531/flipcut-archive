@@ -218,6 +218,18 @@ Also on existing kinds:
 - `cam_range: "authored"` keeps hd down to **0.008°** (a few hundred metres). The old floor was 0.4°.
 - `prop.water: true`: the anchor is moved to the nearest water pixel so a hull does not clip the coast.
 
+Also, still generic:
+
+- `magnifier` — a glass (`geo`, `r`, `zoom`) that redraws the plate tighter inside the lens, plus a handle.
+- `thumb` — a drawn dimensional thumbs-up (`geo`, `h`). Not a flat emoji.
+- `emblem` — `mark: "crescent"` seated at `region`'s interior (`region_heart`), so the crescent sits inside the country.
+- `label.aim: "coast"` with `region` — the label keeps its authored geo and the leader hits the facing coast (`coast_aim`), not the sea and not the polygon's middle.
+- `number` with `region` — `seat_number` keeps the glyph inside the polygon and above the caption band.
+- `data/hi_rings.json` — a higher-res ring (Cyprus, geoBoundaries) that `region_rings` prefers over the Natural Earth 10m cache.
+- Plate `grade: "photo"` — a close satellite plate is not recolored as sea. `market_z15` is the 300 m skerry.
+
+QC names are `FILL_SMOOTH`, `PID_HOLD`, `DASH_RUNS`, `LEADER_COAST`, `SPLIT_SHARE`, `EMBLEM_IN`, `NUMBER_SEAT`, plus `BORDER_DRAW`, `SPLIT_SIDES`, `RIDER_TRACK`, `WATER_CLEAR`. They are not `FILL_EASE` or `PROP_PERSIST`; those names belong to the unmerged staging and stagecraft modules.
+
 Silent timings, when Supertonic is not on the machine:
 
 ```bash

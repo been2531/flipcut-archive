@@ -86,6 +86,10 @@ SPECS = [
     dict(name="cyprus_z8", z=8, bbox=(31.6, 34.2, 35.0, 36.0)),
     dict(name="cyprus_z10", z=10, bbox=(32.4, 34.5, 34.4, 35.7), src="eox",
          layer="s2cloudless-2020_3857", fill_from="cyprus_z8"),
+    # Märket is a 300 m skerry. z8 is a smear; Sentinel-2 z15 resolves the rock.
+    # grade "photo" tells the compositor not to repaint it as teal sea.
+    dict(name="market_z15", z=15, bbox=(19.108, 60.286, 19.162, 60.318), src="eox",
+         layer="s2cloudless-2020_3857", grade="photo"),
 ]
 
 

@@ -58,6 +58,9 @@ KIND_SFX = {
     "split": ("fill", -20.0),
     "rider": ("popb", -24.0),
     "beacon": ("popb", -21.0),
+    "magnifier": ("whoosh", -18.0),
+    "thumb": ("popb", -20.0),
+    "emblem": ("stamp", -18.0),
 }
 
 

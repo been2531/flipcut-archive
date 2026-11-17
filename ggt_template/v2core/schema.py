@@ -20,7 +20,7 @@ TEXT_KINDS = {"wordmark", "label", "display", "chip", "number", "capital", "quot
 KINDS = TEXT_KINDS | {
     "flag_card", "hex_badge", "prop", "blast", "eyes", "crowd", "route", "measure",
     "danger", "flash", "inset", "archive", "pulse", "gauge",
-    "border", "split", "rider", "beacon",
+    "border", "split", "rider", "beacon", "magnifier", "thumb", "emblem",
 }
 PLATE_STATES = {"sat", "night", "pastel", "flash", "inverse", "satellite",
                 "blueprint", "sepia", "dark"}
@@ -151,6 +151,12 @@ def validate(story: dict, total: float | None = None) -> dict:
                 err("E_OV_RIDER", op, "rider needs pts [[lon,lat], ...] and icon")
             if k == "beacon" and not (ov.get("geo") or ov.get("pos")):
                 err("E_OV_BEACON", op, "beacon needs geo [lon,lat] or pos")
+            if k == "magnifier" and not (ov.get("geo") or ov.get("pos")):
+                err("E_OV_LENS", op, "magnifier needs geo [lon,lat] or pos")
+            if k == "thumb" and not (ov.get("geo") or ov.get("pos")):
+                err("E_OV_THUMB", op, "thumb needs geo [lon,lat] or pos")
+            if k == "emblem" and not (ov.get("region") or ov.get("geo") or ov.get("pos")):
+                err("E_OV_EMBLEM", op, "emblem needs a region or a geo")
             if k == "measure" and not (isinstance(ov.get("pts"), list) and len(ov["pts"]) >= 2):
                 err("E_OV_MEASURE", op, "measure needs pts [[lon,lat],[lon,lat]]")
             if k in ("inset", "archive") and not ov.get("src"):

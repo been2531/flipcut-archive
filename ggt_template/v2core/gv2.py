@@ -224,11 +224,33 @@ def _adm1_rings(country, prov, tol=0.02):
     return out
 
 
+def _hi_rings(name):
+    """A committed higher-res ring, when Natural Earth 10m clips the country.
+
+    `data/hi_rings.json` is checked before the on-disk cache, because that
+    cache was written from the coarse shapefile and would otherwise win.
+    """
+    p = Path(__file__).resolve().parents[1] / "data" / "hi_rings.json"
+    if not p.is_file():
+        return None
+    try:
+        doc = json.loads(p.read_text())
+    except Exception:                                          # noqa: BLE001
+        return None
+    raw = doc.get(name)
+    if not raw:
+        return None
+    return [[(float(x), float(y)) for x, y in ring] for ring in raw]
+
+
 def region_rings(name):
     # An inline ring set is allowed (a hand-authored corridor the atlas has no
     # polygon for); it is used as-is and never cached.
     if isinstance(name, (list, tuple)):
         return [[(float(x), float(y)) for x, y in ring] for ring in name]
+    hi = _hi_rings(name)
+    if hi:
+        return hi
     if name in _REG_CACHE:
         return _REG_CACHE[name]
     cache = CACHE / "regions.json"
