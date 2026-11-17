@@ -340,13 +340,67 @@ def _in_ring(lon, lat, ring):
     return inside
 
 
+_LAKE_BOXES = None
+
+
+def _lake_boxes():
+    """Per-ring bounding box, so a point is only ray-cast against the rings it
+    can possibly be inside. The Chile remake asks the mask ~10k times per beat
+    and the rings are 176 polygons spread over five continents: without this
+    every query walked all 5,898 vertices."""
+    global _LAKE_BOXES
+    rings = _lake_rings()
+    if _LAKE_BOXES is None or len(_LAKE_BOXES) != len(rings):
+        boxes = []
+        for ring in rings:
+            xs = [p[0] for p in ring]
+            ys = [p[1] for p in ring]
+            boxes.append((min(xs), min(ys), max(xs), max(ys)))
+        _LAKE_BOXES = boxes
+    return _LAKE_BOXES
+
+
 def in_lake(lon, lat):
     """True when the point sits in a major lake. Those polygons are water even
     though admin-0 paints them as land."""
-    for ring in _lake_rings():
-        if _in_ring(lon, lat, ring):
+    x, y = float(lon), float(lat)
+    for ring, (x0, y0, x1, y1) in zip(_lake_rings(), _lake_boxes()):
+        if x < x0 or x > x1 or y < y0 or y > y1:
+            continue
+        if _in_ring(x, y, ring):
             return True
     return False
+
+
+def in_lake_many(lons, lats):
+    """`in_lake` over arrays (the vectorised land mask of `stage.is_land_many`).
+
+    Same even-odd rule and the same bbox prefilter as the scalar path, so both
+    answer identically; only the loop order changes (ring outer, points inner).
+    """
+    import numpy as np
+    xs = np.asarray(lons, dtype=float).ravel()
+    ys = np.asarray(lats, dtype=float).ravel()
+    out = np.zeros(xs.shape, dtype=bool)
+    if not len(xs):
+        return out
+    for ring, (x0, y0, x1, y1) in zip(_lake_rings(), _lake_boxes()):
+        sel = (xs >= x0) & (xs <= x1) & (ys >= y0) & (ys <= y1) & ~out
+        k = int(sel.sum())
+        if not k:
+            continue
+        px, py = xs[sel], ys[sel]
+        inside = np.zeros(k, dtype=bool)
+        j = len(ring) - 1
+        for i in range(len(ring)):
+            xi, yi = ring[i]
+            xj, yj = ring[j]
+            if yi != yj:
+                cross = (yi > py) != (yj > py)
+                inside ^= cross & (px < (xj - xi) * (py - yi) / (yj - yi) + xi)
+            j = i
+        out[sel] |= inside
+    return out
 
 
 def world_is_land(lon, lat):

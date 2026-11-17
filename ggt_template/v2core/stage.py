@@ -180,51 +180,109 @@ def _tile(tx, ty):
     return arr
 
 
+def _land_tiles(lons, lats):
+    """Tile lookup for arrays of lon/lat (True = admin-0 land, lakes still land).
+
+    One numpy gather per 5 deg tile instead of one python call per point: the
+    tile is already a bool raster, so a query is an index, not a geometry test.
+    """
+    import numpy as np
+    xs = np.asarray(lons, dtype=float)
+    ys = np.asarray(lats, dtype=float)
+    out = np.zeros(xs.shape, dtype=bool)
+    if not xs.size:
+        return out
+    tx = np.floor(xs / 5.0).astype(int)
+    ty = np.floor(ys / 5.0).astype(int)
+    for ax, ay in {(int(a), int(b)) for a, b in
+                   zip(tx.ravel().tolist(), ty.ravel().tolist())}:
+        arr = _tile(ax, ay)
+        n = arr.shape[0]
+        m = (tx == ax) & (ty == ay)
+        i = np.clip(((ys[m] - ay * 5.0) / LAND_RES).astype(int), 0, n - 1)
+        j = np.clip(((xs[m] - ax * 5.0) / LAND_RES).astype(int), 0, n - 1)
+        out[m] = arr[i, j]
+    return out
+
+
+def is_land_many(lons, lats):
+    """`is_land` for arrays, with the same lake rule as the scalar path."""
+    land = _land_tiles(lons, lats)
+    if land.any():
+        try:
+            import staging
+            land = land & ~staging.in_lake_many(lons, lats)
+        except Exception:                                         # noqa: BLE001
+            pass
+    return land
+
+
+@lru_cache(maxsize=1 << 17)
+def _is_land_at(lon, lat):
+    return bool(is_land_many([lon], [lat])[0])
+
+
 def is_land(lon, lat):
     """Admin-0 land, with major lakes forced to water (the Great Lakes are
     painted as land by that mask, and a hull there is not ashore)."""
-    lon, lat = float(lon), float(lat)
-    try:
-        import staging
-        if staging.in_lake(lon, lat):
-            return False
-    except Exception:                                             # noqa: BLE001
-        pass
-    tx, ty = math.floor(lon / 5.0), math.floor(lat / 5.0)
-    arr = _tile(tx, ty)
-    n = arr.shape[0]
-    i = min(n - 1, int((lat - ty * 5.0) / LAND_RES))
-    j = min(n - 1, int((lon - tx * 5.0) / LAND_RES))
-    return bool(arr[i, j])
+    return _is_land_at(float(lon), float(lat))
+
+
+def _land_grid(lons, lats, r_lon, r_lat, n=5):
+    """Land share of the same n x n lattice `land_share_geo` walks, vectorised.
+
+    `lons`/`lats` are the grid centres; the return is one share per centre.
+    """
+    import numpy as np
+    xs = np.asarray(lons, dtype=float).ravel()
+    ys = np.asarray(lats, dtype=float).ravel()
+    if n < 2:
+        return is_land_many(xs, ys).astype(float)
+    step = 2.0 / (n - 1)
+    ox = (np.arange(n) * step - 1.0) * r_lon
+    oy = (np.arange(n) * step - 1.0) * r_lat
+    gx = (xs[:, None, None] + ox[None, :, None]).repeat(n, axis=2)
+    gy = (ys[:, None, None] + oy[None, None, :]).repeat(n, axis=1)
+    hit = is_land_many(gx.ravel(), gy.ravel()).reshape(len(xs), n, n).sum(axis=(1, 2))
+    return hit / float(n * n)
 
 
 def land_share_geo(lon, lat, r_lon, r_lat, n=5):
     """Share of an n x n grid over a lon/lat box that is land."""
-    hit = tot = 0
-    for i in range(n):
-        for j in range(n):
-            x = lon - r_lon + 2 * r_lon * i / (n - 1)
-            y = lat - r_lat + 2 * r_lat * j / (n - 1)
-            tot += 1
-            hit += is_land(x, y)
-    return hit / max(1, tot)
+    return float(_land_grid([lon], [lat], r_lon, r_lat, n)[0])
+
+
+_RING_ANGLES = None
 
 
 def to_sea(lon, lat, r_lon=0.0, r_lat=0.0, max_deg=1.2):
-    """Nearest point whose footprint is (almost) all sea: a ship never sits on land."""
+    """Nearest point whose footprint is (almost) all sea: a ship never sits on land.
+
+    The 24 rings x 16 headings are evaluated a ring at a time in one numpy pass
+    (16 x 25 samples), not one `land_share_geo` call per heading: a Chile coastal
+    point used to cost 384 python x 25 queries, ~3 s, per point of a 1,099-point
+    path.
+    """
+    import numpy as np
+    global _RING_ANGLES
     if land_share_geo(lon, lat, r_lon, r_lat) <= 0.08:
         return lon, lat
+    if _RING_ANGLES is None:
+        _RING_ANGLES = np.arange(16) * (2 * math.pi / 16)
+    ca, sa = np.cos(_RING_ANGLES), np.sin(_RING_ANGLES)
     best = None
     for ring in range(1, 25):
         d = max_deg * ring / 24
-        for k in range(16):
-            a = 2 * math.pi * k / 16
-            x, y = lon + d * math.cos(a), lat + d * math.sin(a)
-            s = land_share_geo(x, y, r_lon, r_lat)
-            if s <= 0.08:
-                return round(x, 4), round(y, 4)
-            if best is None or s < best[0]:
-                best = (s, x, y)
+        xs = lon + d * ca
+        ys = lat + d * sa
+        s = _land_grid(xs, ys, r_lon, r_lat)
+        wet = np.nonzero(s <= 0.08)[0]
+        if wet.size:
+            k = int(wet[0])
+            return round(float(xs[k]), 4), round(float(ys[k]), 4)
+        k = int(np.argmin(s))
+        if best is None or float(s[k]) < best[0]:
+            best = (float(s[k]), float(xs[k]), float(ys[k]))
     return (round(best[1], 4), round(best[2], 4)) if best else (lon, lat)
 
 
@@ -929,25 +987,43 @@ def pass_country_labels(story, tl, log):
                 log.append({"rule": "stage:country_label", "region": reg, "beat": b["id"]})
 
 
+def _subject_region(b, story_fills=True):
+    """The region this beat is about, for a label that can sit on the map.
+
+    Read from an anchored label/capital first, then the plate's own fill. A
+    region name is the only text a map can carry without repeating the caption.
+    """
+    for ov in b.get("overlays") or []:
+        if ov.get("kind") in ("label", "capital", "number") and ov.get("region"):
+            reg = ov["region"]
+            return reg.split("|")[-1] if isinstance(reg, str) else None
+    for f in (b.get("plate") or {}).get("fills") or []:
+        reg = f.get("region")
+        if isinstance(reg, str) and reg:
+            return reg.split("|")[-1]
+    return None
+
+
 def pass_presence(story, tl, log):
     """A beat whose devices are all glued to the map goes blank during a glide.
 
-    A short screen label, taken from the beat's own caption, stays in frame so
-    the picture is never plate-and-caption only.
+    A short label on the beat's own region stays in frame so the picture is
+    never plate-and-caption only. A label on a beat with no region is skipped:
+    the old version printed the caption a second time at a fixed screen spot,
+    which is the duplicate the greenland opener showed at 5.0 s.
     """
     for b, tb in zip(story.get("beats") or [], tl.get("beats") or []):
         ovs = b.setdefault("overlays", [])
         if ovs:
             continue
-        cap = ""
-        for c in b.get("clauses") or []:
-            if c.get("cap"):
-                cap = c["cap"]
-        if not cap:
+        reg = _subject_region(b)
+        if not reg:
+            log.append({"rule": "stage:presence:skip", "beat": b.get("id"),
+                        "why": "no region; the caption already carries the words"})
             continue
-        ovs.append({"kind": "label", "text": cap, "pos": [0.78, 0.62],
+        ovs.append({"kind": "label", "text": reg, "region": reg,
                     "a": 0.0, "b": round(float(tb["t1"]) - float(tb["t0"]), 2)})
-        log.append({"rule": "stage:presence", "beat": b["id"], "text": cap})
+        log.append({"rule": "stage:presence", "beat": b["id"], "text": reg})
 
 
 def compile_stage_pre(story, tl, log):
@@ -1058,7 +1134,12 @@ def pass_travel_frame(story, tl, log):
 
 
 def pass_cruise_label(story, tl, log):
-    """A cruise leaves every geo label behind. Keep the beat's caption on screen."""
+    """A cruise leaves every geo label behind. Keep a name in frame.
+
+    The label says the beat's *region*, anchored to it, not the caption: printing
+    the caption here put "a small patch" on the Baltic while the caption under it
+    said the same words (greenland 5.0 s).
+    """
     for b, tb in zip(story.get("beats") or [], tl.get("beats") or []):
         moves = (b.get("cam") or {}).get("moves") or []
         if not any(len(m) > 4 and m[4] == "cruise" for m in moves):
@@ -1068,12 +1149,15 @@ def pass_cruise_label(story, tl, log):
             continue
         if any(o.get("pos") and o.get("kind") in ("label", "display") for o in ovs):
             continue
-        cap = next((c.get("cap") for c in b.get("clauses") or [] if c.get("cap")), "")
-        if not cap:
+        reg = _subject_region(b)
+        if not reg:
             continue
-        ovs.append({"kind": "label", "text": cap, "pos": [0.78, 0.58],
+        if any(str(o.get("text") or "").strip().lower() == str(reg).strip().lower()
+               for o in ovs if o.get("kind") in ("label", "capital")):
+            continue                      # the beat already names it on the map
+        ovs.append({"kind": "label", "text": reg, "region": reg,
                     "a": 0.0, "b": round(float(tb["t1"]) - float(tb["t0"]), 2)})
-        log.append({"rule": "stage:cruise_label", "beat": b["id"], "text": cap})
+        log.append({"rule": "stage:cruise_label", "beat": b["id"], "text": reg})
 # A standing figure occupies about a third of its country on screen.
 REGION_FRAC = 1.0 / 3.0
 POLE_MAX_H = 0.34

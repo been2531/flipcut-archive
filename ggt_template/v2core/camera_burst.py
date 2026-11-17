@@ -79,6 +79,11 @@ MIN_SPACING = 1.05        # s: no two moves this close, unless the move is big
 BIG_MOVE = 0.45           # a move this large may come sooner
 ZOOM_W = 0.9              # H per log(hd): weight of a zoom in the distance metric
 DRIFT = ((0.024, 8.60, 0.0), (0.007, 4.30, 1.7))   # ambient operator drift, H/s
+# A frame-matched episode turns the wander off so its stills sit on the
+# reference, but a hold that is *frozen* is its own defect (HOLD_ALIVE: the
+# reference drifts ~0.02 H/s even inside a hold). This is the smallest drift
+# that still reads as breathing: ~0.008-0.03 H/s, i.e. 15-55 px/s at 1080x1920.
+DRIFT_MICRO = ((0.0200, 6.00, 0.0), (0.0080, 3.10, 1.3))
 
 # ---------------------------------------------------------------- policy
 # Every number above that a *different episode* may need to set differently lives
