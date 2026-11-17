@@ -264,12 +264,30 @@ SCENE_FALLBACK = {
 }
 
 
+def illustrated_path(name: str) -> Path | None:
+    """The one lookup for a supplied drawing in assets/illustrated/.
+
+    `name` may be bare (`joan_peasant`), carry a prefix (`fl:joan_peasant`),
+    a folder (`illustrated/scene_forest.png`) or an extension. Used by
+    premium_props.path (prop sprites), resolve_image (inline/scene images)
+    and marks._illustrated (flight cards).
+    """
+    if not name:
+        return None
+    stem = Path(str(name).split(":")[-1]).name
+    for cand in (stem, f"{stem}.png"):
+        p = ASSETS / "illustrated" / cand
+        if p.is_file():
+            return p
+    return None
+
+
 def resolve_image(src: str) -> Path | None:
     """A real photo / archive still: workspace path, or relative to assets/."""
     if not src:
         return None
-    ill = ASSETS / "illustrated" / Path(src).name
-    if src.startswith("illustrated/") and ill.is_file():
+    ill = illustrated_path(src) if src.startswith("illustrated/") else None
+    if ill is not None:
         return ill
     if src in SCENE_FALLBACK:
         src = SCENE_FALLBACK[src]

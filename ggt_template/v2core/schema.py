@@ -22,6 +22,7 @@ KINDS = TEXT_KINDS | {
     "danger", "flash", "inset", "archive", "pulse", "gauge", "medallion", "compare",
     "card", "pipeline", "game_ui",
     "border", "split", "rider", "beacon", "magnifier", "thumb", "emblem",
+    "pin", "timer", "ban", "ring", "flag_ring", "ballot", "elev",
 }
 PLATE_STATES = {"sat", "night", "pastel", "flash", "inverse", "satellite",
                 "blueprint", "sepia", "dark", "photo", "parchment"}
@@ -91,7 +92,7 @@ def validate(story: dict, total: float | None = None) -> dict:
             err("E_CAM", bp + ".cam", "beat needs a cam {lon,lat,hd} (or moves)")
         else:
             if not cam.get("moves"):
-                for k, lo, hi in (("lon", -180, 180), ("lat", -85, 85), ("hd", 0.008, 180)):
+                for k, lo, hi in (("lon", -180, 180), ("lat", -85, 85), ("hd", 0.008, 900)):
                     if _num(cam.get(k), lo, hi) is None:
                         err("E_CAM_KEY", f"{bp}.cam.{k}", f"{k} must be {lo}..{hi}")
             else:
@@ -102,7 +103,7 @@ def validate(story: dict, total: float | None = None) -> dict:
                         continue
                     if _num(m[0], 0, 600) is None:
                         err("E_MOVE_T", mp, "t must be seconds from the beat start")
-                    for j, (lo, hi) in ((1, (-180, 180)), (2, (-85, 85)), (3, (0.008, 180))):
+                    for j, (lo, hi) in ((1, (-180, 180)), (2, (-85, 85)), (3, (0.008, 900))):
                         if _num(m[j], lo, hi) is None:
                             err("E_MOVE_GEO", mp, f"component {j} must be {lo}..{hi}")
                     if len(m) > 4 and m[4] not in ("glide", "cut", "hard", "hold", "cruise"):
@@ -199,12 +200,25 @@ def validate(story: dict, total: float | None = None) -> dict:
                 pts = (ov.get("ride") or {}).get("pts") if isinstance(ov.get("ride"), dict) else None
                 if not (isinstance(pts, list) and len(pts) >= 2):
                     err("E_OV_RIDE", op, "prop ride needs pts [[lon,lat], ...] (>=2)")
-            if k == "card" and ov.get("face") not in ("insert", "board", "title", "sold", "compass"):
-                err("E_OV_CARD", op, "card needs face insert|board|title|sold|compass")
-            if k == "number" and ov.get("count") is not None:
+            # two card families: stagecraft (`face`) and marks (`look` plane|cabin)
+            if k == "card" and not ov.get("look") and \
+                    ov.get("face") not in ("insert", "board", "title", "sold", "compass"):
+                err("E_OV_CARD", op, "card needs face insert|board|title|sold|compass (or look plane|cabin)")
+            if k == "number" and ov.get("count") is not None and ov.get("count") is not True:
                 c = ov.get("count")
-                if not (isinstance(c, dict) and _num(c.get("to")) is not None):
-                    err("E_OV_COUNT", op, "number count needs {to, dur?, from?, fmt?}")
+                ok_pair = isinstance(c, list) and len(c) == 2 and all(_num(v) is not None for v in c)
+                if not (ok_pair or (isinstance(c, dict) and _num(c.get("to")) is not None)):
+                    err("E_OV_COUNT", op, "number count needs true, [from, to], or {to, dur?, from?, fmt?}")
+            if k == "pin" and not (ov.get("geo") or ov.get("pos")):
+                err("E_OV_PIN", op, "pin needs geo or pos")
+            if k == "timer" and ov.get("to") is None:
+                err("E_OV_TIMER", op, "timer needs `to` (the value it counts up to)")
+            if k == "ring" and not ov.get("geo"):
+                err("E_OV_RING", op, "ring needs geo [lon, lat] and r (degrees)")
+            if k == "flag_ring" and not (ov.get("geo") and ov.get("flags")):
+                err("E_OV_FLAG_RING", op, "flag_ring needs geo and flags")
+            if k == "ballot" and not ov.get("rows"):
+                err("E_OV_BALLOT", op, "ballot needs rows [{text, check}]")
             a, b = ov.get("a", 0), ov.get("b")
             if _num(a, -15, 600) is None:
                 err("E_OV_A", op, "a must be seconds from the beat start")

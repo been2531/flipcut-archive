@@ -34,6 +34,11 @@ NAMES = ["photo", "sea", "land", "pastel", "flash", "vignette", "caption"]
 
 def frame(story, tl, cam_obj, t):
     comp.set_grade(story)
+    cap = story.get("caption") or {}
+    if cap.get("y"):
+        gv2.CAPTION_Y = float(cap["y"]) * gv2.H
+    if cap.get("fs"):
+        gv2.CAPTION_FS = int(cap["fs"])
     comp.ensure_plan(story, tl, cam_obj)
     cam = cam_obj.at(t)
     # plate state comes from the beat that owns t (a take ends where the next
@@ -64,12 +69,17 @@ def frame(story, tl, cam_obj, t):
     # collected on its own absolute window, and `frame_plate` fades it out over
     # the last 0.18 s of that window.
     fills = fills_at(story, tl, t)
+    import globe
+    cam = globe.resolve(story, tl, cam, t)
     # Occlusion runs before the plate so a reframe (the subject was sitting in
     # the caption band) is the camera the plate is cropped with.
     import occlusion
     items = comp.collect(story, tl, cam, t)
     comp.layout(items, cam, t)
-    cam2, cap_y, again = occlusion.apply(items, cam, story, tl, t, allow_reframe=True)
+    # a globe (Ortho) beat is framed by globe.resolve; occlusion may move
+    # text and the caption there but does not reframe the camera
+    cam2, cap_y, again = occlusion.apply(items, cam, story, tl, t,
+                                         allow_reframe=getattr(cam, "proj", None) != "globe")
     if again:
         cam = cam2
         items = comp.collect(story, tl, cam, t)

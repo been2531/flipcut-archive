@@ -117,6 +117,15 @@ SPECS = [
     # regional plates used to fall back to mush. These two cover the opener.
     dict(name="eu_wide", z=6, bbox=(-28.0, 30.0, 30.0, 66.0)),
     dict(name="na_continent", z=6, bbox=(-135.0, 12.0, -55.0, 72.0)),
+    # Strait and Orkney close-ups. uk_wide / uk_close leave Gibraltar and the
+    # Westray hop as a handful of pixels, so a ship or a 3 km flight has nothing
+    # to sit on. GIBS Blue Marble stops at z8; the tighter plates are Sentinel-2
+    # with sea filled from the GIBS plate underneath.
+    dict(name="gib_strait", z=8, bbox=(-8.4, 34.6, -3.6, 37.8)),
+    dict(name="gib_rock", z=12, bbox=(-5.72, 35.94, -5.02, 36.36), src="eox",
+         layer="s2cloudless-2020_3857", fill_from="gib_strait"),
+    dict(name="orkney_hop", z=12, bbox=(-3.18, 59.16, -2.68, 59.52), src="eox",
+         layer="s2cloudless-2020_3857", fill_from="uk_close"),
 ]
 
 
@@ -248,7 +257,12 @@ def fill_blank(spec, plate, ox, oy, wp):
     import numpy as np
     idx = {p["name"]: p for p in json.loads((OUT / "index.json").read_text())["plates"]}
     src = idx[spec["fill_from"]]
-    ref = Image.open(src["file"]).convert("RGB")
+    # index entries still carry the machine path they were baked on; the file
+    # next to index.json is the one this checkout can open
+    src_file = Path(src["file"])
+    if not src_file.is_file():
+        src_file = OUT / f"{src['name']}.jpg"
+    ref = Image.open(src_file).convert("RGB")
     arr = np.asarray(plate).copy()
     a = np.asarray(ref)
     blank = (np.abs(arr[:, :, 0].astype(int) - 19) < 7) & \

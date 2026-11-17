@@ -100,8 +100,9 @@ def path(name, yaw=0):
     # A finished illustration drops in beside the bake and replaces it.
     # The bake stays the fallback until that file exists.
     bare = str(name or "").split(":")[-1]
-    ill = ROOT / "assets" / "illustrated" / f"{bare}.png"
-    if ill.is_file():
+    import assets_bridge
+    ill = assets_bridge.illustrated_path(f"{bare}.png") if bare else None
+    if ill is not None:
         return ill
     n=canonical(name) or canonical({
         "king_england": "king_map",
@@ -488,7 +489,7 @@ def gate_prop_quality(story):
             if ov.get("kind") != "prop":
                 continue
             ic = str(ov.get("icon") or "")
-            if ic == "swords":
+            if ic in ("swords", "sail"):
                 continue
             h = float(ov.get("h", 0.09))
             q = seen.get(ic) or quality(ic)

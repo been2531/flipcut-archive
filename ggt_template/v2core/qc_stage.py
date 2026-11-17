@@ -31,7 +31,7 @@ STEP = 0.25
 TEXTISH = {"label", "capital", "display", "number", "chip", "wordmark", "quote"}
 MARITIME = {"tanker", "warship", "container_ship", "carrier", "submarine",
             "landing_craft", "pp_battleship", "battleship", "ship", "cargo_ship",
-            "sailing_ship", "galleon", "longship", "cog_ship", "cog"}
+            "sailing_ship", "galleon", "longship", "cog_ship", "cog", "sail"}
 LAND_MOVERS = {"armored_pickup", "truck", "tank_mbt", "tank", "cargo_train", "car_truck"}
 INFRA_ICONS = {"pipeline", "oil_pipeline", "pipe"}
 OVL_MIN = 0.12           # share of the smaller box
@@ -109,7 +109,9 @@ def replay(story, tl, cam_obj, step=STEP):
     frames = []
     for i in range(int(tl["total"] / step) + 1):
         t = i * step
-        c = cam_obj.at(t)
+        c0 = cam_obj.at(t)
+        import globe
+        c = globe.resolve(story, tl, c0, t)
         items = comp.collect(story, tl, c, t)
         comp.layout(items, c, t)
         vis = []
@@ -357,7 +359,7 @@ def gate_vo_match(story, tl):
         for ov in b.get("overlays") or []:
             if ov.get("kind") in ("number", "display") and autodirect.number_like(ov.get("text", "")):
                 if last_num and last_num[1] != ov.get("text") and last_num[2] == (ov.get("sub") or "").split("·")[0].strip() \
-                        and not ov.get("count_from") and tb["t0"] + float(ov.get("a", 0)) - last_num[0] < 6.0:
+                        and not ov.get("count_from") and not ov.get("count") and tb["t0"] + float(ov.get("a", 0)) - last_num[0] < 6.0:
                     bad.append(f"{b['id']}: {last_num[1]} -> {ov.get('text')} swaps without a count")
                 z = _ov_win(ov, tb)[1]
                 last_num = (z, ov.get("text"), (ov.get("sub") or "").split("·")[0].strip())

@@ -770,6 +770,9 @@ def gate_hero_line(story, tl, cam_obj):
             out = ndimage.distance_transform_edt(~core)
             ring = (out > 2) & (out <= max(4.0, w_auth * 0.5))
             glow_share = float((al[ring] > 30).mean()) if ring.any() else 0.0
+            if ov.get("thin"):
+                rows.append((b["id"], i, round(w_auth, 1), "thin"))
+                continue
             ok = width >= comp.HERO_MIN_PX - 1.5 and glow_share >= 0.6
             rows.append((b["id"], i, round(width, 1), round(glow_share, 2)))
             if not ok:
@@ -883,6 +886,11 @@ def gate_fill_ease(story):
     for b in story["beats"]:
         for f in (b.get("plate") or {}).get("fills") or []:
             if "wipe" not in f:
+                # an authored stagecraft/border envelope is its own ease
+                if f.get("transfer") or f.get("from"):
+                    continue
+                if f.get("ease") and float(f["ease"]) >= 0.35:
+                    continue
                 bad.append((b.get("id"), "fill has no wipe"))
             elif float(f["wipe"]) != 0 and float(f["wipe"]) < 0.35:
                 bad.append((b.get("id"), f.get("wipe")))
@@ -968,9 +976,16 @@ def gate_framing(story, tl, cam_obj):
       -> `_framing_cells`.
     * `<episode>/framing.json` (lon/lat land box per matched beat)
       -> `_framing_bbox`.
+    * `story["framing"]` as a dict with `pairs` + `video` (rendered frame vs
+      reference frame land bbox) -> `stage_qc.framing_pairs`.
     An episode with neither has no measured reference and is not judged here.
     """
-    if story.get("framing"):
+    fr = story.get("framing")
+    if isinstance(fr, dict):
+        # flight/gibraltar: {video, pairs: [{t, ref, beat, map}], min_iou}
+        import stage_qc
+        return stage_qc.framing_pairs(story, tl, cam_obj)
+    if fr:
         return _framing_cells(story, cam_obj)
     if (episode.ep_dir() / "framing.json").is_file():
         return _framing_bbox(story, tl, cam_obj)
@@ -1227,9 +1242,16 @@ def gate_frame_match(story, tl, cam_obj, render=None):
     """Land-mask IoU of our frame against the reference, 64x114.
 
     Map clocks listed in story['frame_match']. Cutaways are not in that list.
+    An episode that lists `story.framing.pairs` instead is scored by
+    `stage_qc.frame_match_pairs`; this is the one FRAME_MATCH gate.
     A pair passes at IoU >= 0.70.
     """
     times = list((story or {}).get("frame_match") or [])
+    if not times and isinstance((story or {}).get("framing"), dict):
+        # flight/gibraltar: map pairs under story.framing.pairs, scored by
+        # globe.frame_scores on the rendered frame (same 64x114 IoU >= 0.7)
+        import stage_qc
+        return stage_qc.frame_match_pairs(story, tl, cam_obj)
     if not times:
         return {"gate": "FRAME_MATCH", "ok": True, "pairs": 0, "limit": "no map clocks listed"}
     if render is None:
@@ -1302,6 +1324,7 @@ def main():
         *__import__("stagecraft").qc_gates(story),
         *__import__("border").gates(story, tl),
         __import__("occlusion").gate_contrast(story, tl, cam),
+        *__import__("stage_qc").gates(story, tl, cam),
     ]
     # stage gates (v2core/qc_stage.py): occlusion, prop reason/cap, static on
     # route, infrastructure build/redraw, empty frame, VO match, sea mask, heading

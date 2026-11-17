@@ -45,7 +45,7 @@ EXIT_POP = 0.22
 
 MARITIME = {"tanker", "warship", "container_ship", "carrier", "submarine",
             "landing_craft", "pp_battleship", "battleship", "ship", "cargo_ship",
-            "sailing_ship", "galleon", "longship", "cog_ship", "cog"}
+            "sailing_ship", "galleon", "longship", "cog_ship", "cog", "sail"}
 LAND_MOVERS = {"armored_pickup", "truck", "tank_mbt", "tank", "cargo_train", "car_truck"}
 MOVERS = MARITIME | LAND_MOVERS
 

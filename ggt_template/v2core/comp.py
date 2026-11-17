@@ -167,7 +167,7 @@ def _wipe_layer(lay, cover, angle):
 
 
 def _fill_polygon(fr, pts, col, alpha, stroke=(255, 255, 255), stroke_w=2,
-                  cover=1.0, wipe_angle=210.0):
+                  cover=1.0, wipe_angle=210.0, hatch=None, rim=None):
     if len(pts) < 3:
         return
     xs = [p[0] for p in pts]
@@ -190,6 +190,10 @@ def _fill_polygon(fr, pts, col, alpha, stroke=(255, 255, 255), stroke_w=2,
     if cover < 0.999:
         lay2 = _wipe_layer(lay2, cover, wipe_angle)
     fr.alpha_composite(lay2, (x0, y0))
+    if hatch:
+        import marks
+        stripes = marks.hatch_overlay((w, h), loc, hatch, alpha)
+        fr.alpha_composite(stripes, (x0, y0))
     d3 = ImageDraw.Draw(fr)
     abs_pts = [(x + x0, y + y0) for x, y in loc]
     # boundary: REF t=09.00s has a single thin white coast line and no black
@@ -211,10 +215,23 @@ def _fill_polygon(fr, pts, col, alpha, stroke=(255, 255, 255), stroke_w=2,
                               width=w_px + 1, joint="curve")
     fr.alpha_composite(halo.filter(ImageFilter.GaussianBlur(0.9)), (hx0, hy0))
     d3 = ImageDraw.Draw(fr)
+    if rim:
+        glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(glow).line(abs_pts + [abs_pts[0]], fill=tuple(rim) + (int(180 * min(1.0, alpha * 1.4)),),
+                                  width=max(6, w_px + 5), joint="curve")
+        fr.alpha_composite(glow.filter(ImageFilter.GaussianBlur(3.5)))
     d3.line(abs_pts + [abs_pts[0]], fill=stroke + (a_line,), width=w_px, joint="curve")
 
 
 def frame_plate(cam, state="sat", fills=(), t=0.0):
+    if getattr(cam, "proj", None) == "globe":
+        import globe
+        fr = globe.render(cam)
+        layers = ["globe"]
+        _paint_fills(fr, cam, fills, t, layers)
+        fr.alpha_composite(vignette())
+        layers.append("vignette")
+        return fr, layers
     base = plate_mod.crop(cam)
     # A close satellite plate (market_z15) is the picture. Grading it as sea
     # would paint the rock teal, which is how a 300 m skerry disappeared.
@@ -271,6 +288,127 @@ def frame_plate(cam, state="sat", fills=(), t=0.0):
         layers = [f"look:{state}"]
     else:
         fr, layers = grade(base, land, state)
+    if getattr(cam, "keep_ice", False):
+        fr = _keep_ice(fr, base)
+        fr = _south_cap(fr, cam)
+        layers.append("ice")
+    if getattr(cam, "oblique", None):
+        fr = _oblique_view(fr, cam.oblique)
+        layers.append("oblique")
+    _paint_fills(fr, cam, fills, t, layers)
+    if float(getattr(cam, "blur", 0) or 0) > 0.4:
+        fr = fr.filter(ImageFilter.GaussianBlur(float(cam.blur)))
+    if getattr(cam, "tint", None):
+        fr = _flat_tint(fr, cam.tint)
+    if float(getattr(cam, "clouds", 0) or 0) > 0:
+        fr = _cloud_layer(fr, float(cam.clouds))
+    if float(getattr(cam, "warm", 0) or 0) > 0:
+        fr = _warm_light(fr, float(cam.warm))
+    fr.alpha_composite(vignette())
+    layers.append("vignette")
+    return fr, layers
+
+
+def _keep_ice(fr, base):
+    """Bright, nearly grey land stays white. The olive grade was painting Greenland brown."""
+    src = np.asarray(base.convert("RGB"))
+    mx = src.max(axis=2)
+    mn = src.min(axis=2)
+    ice = (mx > 205) & ((mx.astype(np.int16) - mn.astype(np.int16)) < 34)
+    arr = np.array(fr.convert("RGBA"))
+    arr[ice, 0] = src[ice, 0]
+    arr[ice, 1] = src[ice, 1]
+    arr[ice, 2] = src[ice, 2]
+    return Image.fromarray(arr)
+
+
+def _south_cap(fr, cam):
+    """The world plate ends near lat -78. Paint the frame below that edge white."""
+    import plate as plate_mod
+    p = plate_mod.source(cam)
+    if not str(p.get("name", "")).startswith("world"):
+        return fr
+    _x0, y0, _x1, y1, _s = plate_mod.rect(cam, p)
+    if y1 <= p["h"] + 1:
+        return fr
+    span = y1 - y0
+    if span < 1:
+        return fr
+    yb = int(round((p["h"] - y0) / span * fr.height))
+    yb = max(0, min(fr.height, yb))
+    if yb >= fr.height:
+        return fr
+    arr = np.array(fr.convert("RGBA"), copy=True)
+    yb = int(yb)
+    arr[yb:, :, 0] = 236
+    arr[yb:, :, 1] = 242
+    arr[yb:, :, 2] = 248
+    arr[yb:, :, 3] = 255
+    out = Image.fromarray(np.ascontiguousarray(arr), "RGBA")
+    return out
+
+
+def _flat_tint(fr, tint):
+    """Flatten the plate toward a pale land / dark sea, for a silhouette beat."""
+    import plate as plate_mod
+    land = np.asarray(plate_mod.land(fr) if False else None)
+    # land mask is not on the image; use the blue-vs-not test on the graded plate
+    a = np.asarray(fr.convert("RGB")).astype(np.float32)
+    r, g, b = a[:, :, 0], a[:, :, 1], a[:, :, 2]
+    sea = (b > r + 8) & (b > 40)
+    lc = np.array(tint.get("land", [210, 198, 160]), np.float32)
+    sc = np.array(tint.get("sea", [10, 32, 48]), np.float32)
+    out = np.where(sea[:, :, None], sc, lc)
+    return Image.fromarray(out.astype(np.uint8)).convert("RGBA")
+
+
+def _warm_light(fr, amount):
+    """A warm sun on the right of a blurred plate. `amount` is 0..1."""
+    a = np.asarray(fr).astype(np.float32)
+    a[:, :, 0] = np.clip(a[:, :, 0] * (1.0 + 0.28 * amount) + 22 * amount, 0, 255)
+    a[:, :, 1] = np.clip(a[:, :, 1] * (1.0 + 0.06 * amount) + 6 * amount, 0, 255)
+    a[:, :, 2] = np.clip(a[:, :, 2] * (1.0 - 0.22 * amount), 0, 255)
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+    nx = (xx - a.shape[1] * 0.72) / (a.shape[1] * 0.45)
+    ny = (yy - a.shape[0] * 0.42) / (a.shape[0] * 0.45)
+    glow = np.clip(1.0 - np.sqrt(nx * nx + ny * ny), 0, 1) ** 1.6
+    a[:, :, :3] = np.clip(a[:, :, :3] + glow[:, :, None] * np.array([255, 210, 150]) * (0.45 * amount), 0, 255)
+    return Image.fromarray(a.astype(np.uint8))
+
+
+def _cloud_layer(fr, amount):
+    """Soft white banks over a blurred plate. `amount` is 0..1."""
+    lay = Image.new("RGBA", fr.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    rng = np.random.RandomState(7)
+    n = 18
+    for i in range(n):
+        x = int(rng.randint(-120, fr.size[0]))
+        y = int(rng.randint(-60, fr.size[1]))
+        w = int(rng.randint(360, 780))
+        h = int(rng.randint(120, 280))
+        a = int(90 * amount + rng.randint(0, 50))
+        d.ellipse([x, y, x + w, y + h], fill=(255, 255, 255, min(210, a)))
+    return Image.alpha_composite(fr, lay.filter(ImageFilter.GaussianBlur(32)))
+
+
+def _oblique_view(fr, spec):
+    """Pitch a nadir plate so a small territory reads as an aerial, not a map.
+
+    `pitch` is degrees off vertical. The far edge of the frame narrows, which
+    is the same cue as looking along the ground. The near edge stays wide, so
+    a runway in the foreground stays readable.
+    """
+    pitch = max(20.0, min(70.0, float(spec.get("pitch", 48))))
+    w, h = fr.size
+    inset = int(w * 0.22 * (pitch / 70.0))
+    # source corners for the output quad: upper-left, lower-left, lower-right, upper-right
+    quad = (inset, int(h * 0.08), 0, h - 1, w - 1, h - 1, w - 1 - inset, int(h * 0.08))
+    out = fr.transform((w, h), Image.QUAD, quad, Image.BICUBIC)
+    return out
+
+
+def _paint_fills(fr, cam, fills, t, layers):
     for f in fills:
         if t < float(f.get("a", 0)) or t > float(f.get("b", 1e9)):
             continue
@@ -310,18 +448,84 @@ def frame_plate(cam, state="sat", fills=(), t=0.0):
             pts = [cam(x, y) for x, y in ring]
             if max(p[0] for p in pts) < -50 or min(p[0] for p in pts) > W + 50:
                 continue
-            if f.get("flag"):
+            rim = f.get("rim")
+            if isinstance(rim, str):
+                rim = _hex(rim)
+            hatch = f.get("hatch")
+            # `hatch` as a dict {gap, ang, w, col} is the marks stripe overlay
+            # drawn inside _fill_polygon; a plain truthy `hatch` (+ hatch_col,
+            # hatch_angle, hatch_spacing) is border.paint_hatch.
+            if f.get("photo"):
+                _photo_fill(fr, cam, pts, str(f["photo"]), alpha * cover, col)
+            elif f.get("flag"):
                 _border.paint_flag_fill(fr, pts, f["flag"], alpha * cover)
             else:
-                _fill_polygon(fr, pts, col, alpha, cover=cover, wipe_angle=ang)
-            if f.get("hatch"):
+                _fill_polygon(fr, pts, col, alpha, cover=cover, wipe_angle=ang,
+                              hatch=hatch if isinstance(hatch, dict) else None, rim=rim)
+            if hatch and not isinstance(hatch, dict):
                 _border.paint_hatch(fr, pts, f.get("hatch_col") or col, alpha * cover,
                                     angle=float(f.get("hatch_angle", 46)),
                                     spacing=float(f.get("hatch_spacing", 18)))
         layers.append("fill:" + (f["region"] if isinstance(f["region"], str) else str(f.get("name") or "inline")))
-    fr.alpha_composite(vignette())
-    layers.append("vignette")
-    return fr, layers
+
+
+def _photo_fill(fr, cam, pts, plate_name, alpha, tint):
+    """Paste high-res satellite into the polygon instead of a flat flood.
+
+    `plate` is a basemap name (`gib_rock`). Each screen pixel inside the
+    polygon is unprojected and sampled from that plate, then tinted.
+    """
+    import plate as plate_mod
+    import numpy as np
+    p = next((q for q in plate_mod.plates() if q["name"] == plate_name), None)
+    if p is None or getattr(cam, "proj", None) == "globe":
+        _fill_polygon(fr, pts, tint, alpha * 0.5)
+        return
+    xs = [q[0] for q in pts]
+    ys = [q[1] for q in pts]
+    x0, y0 = int(max(0, min(xs))), int(max(0, min(ys)))
+    x1, y1 = int(min(W, max(xs))), int(min(H, max(ys)))
+    if x1 - x0 < 4 or y1 - y0 < 4:
+        return
+    mask = Image.new("L", (x1 - x0, y1 - y0), 0)
+    ImageDraw.Draw(mask).polygon([(q[0] - x0, q[1] - y0) for q in pts], fill=255)
+    m = np.asarray(mask) > 128
+    if not m.any():
+        return
+    yy, xx = np.mgrid[y0:y1, x0:x1]
+    kx = float(getattr(cam, "kx", None) or cam.k)
+    ky = float(getattr(cam, "ky", None) or cam.k)
+    mx = cam.Xc + (xx - W / 2.0) * kx
+    my = cam.Yc + (yy - H / 2.0) * ky
+    wp = float(__import__("modules.core", fromlist=["MERC_SIZE"]).MERC_SIZE.get())
+    lon = mx / wp * 360.0 - 180.0
+    # lat_of is scalar; vectorise the inverse mercator
+    lat = np.degrees(np.arctan(np.sinh(np.pi * (1 - 2 * my / wp))))
+    src = np.asarray(plate_mod._img(p))
+    px = (lon + 180.0) / 360.0 * p["wp"] - p["ox"]
+    rlat = np.radians(np.clip(lat, -85, 85))
+    fy = (1 - np.log(np.tan(rlat) + 1 / np.cos(rlat)) / np.pi) / 2
+    py = fy * p["wp"] - p["oy"]
+    x_i = np.clip(px.astype(np.int32), 0, src.shape[1] - 1)
+    y_i = np.clip(py.astype(np.int32), 0, src.shape[0] - 1)
+    samp = src[y_i, x_i].astype(np.float32)
+    tint_a = np.array(tint, np.float32)
+    samp = samp * 0.72 + tint_a * 0.28
+    base = np.asarray(fr.crop((x0, y0, x1, y1)).convert("RGBA")).astype(np.float32)
+    a = (m.astype(np.float32) * alpha)[..., None]
+    rgb = base[:, :, :3] * (1 - a) + samp * a
+    out = np.concatenate([rgb, np.full((*m.shape, 1), 255.0)], axis=2)
+    fr.paste(Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)), (x0, y0))
+
+
+def _paint_fills_unused():
+    return
+
+
+def stage_mod():
+    """Lazy import: stage pulls plates and props, comp is imported first."""
+    import stage
+    return stage
 
 
 def _hex(s):
@@ -566,7 +770,9 @@ def _center(spr, x, y):
 def _anchor(ov, cam):
     if ov.get("pos"):
         return W * ov["pos"][0], H * ov["pos"][1]
-    return cam(*(ov.get("geo") or ov.get("anchor")))
+    if ov.get("geo") or ov.get("anchor"):
+        return cam(*(ov.get("geo") or ov.get("anchor")))
+    return W / 2.0, H / 2.0
 
 
 _CUES = {}
@@ -798,20 +1004,23 @@ def _text_for_main(ov, cam, scale=1.0):
         # A numeral here is a cartouche mark on the map, not a UI badge: serif,
         # tracked open, white with a hairline, no colour plate behind it.
         # The cartouche is fitted to the same 0.88 W cap as display type: a
-        # counted `$15,000,000` used to run off the left edge.
-        fs = ov.get("size_h", 0.08) * H * scale * NUMBER_SCALE
+        # counted `$15,000,000` used to run off the left edge. An authored
+        # `face` keeps its own size (no NUMBER_SCALE).
+        face = ov.get("face") or NUMBER_FACE
+        scale_n = 1.0 if ov.get("face") else NUMBER_SCALE
+        fs = ov.get("size_h", 0.08) * H * scale * scale_n
         col = tuple(ov.get("col") or (255, 255, 255))
         grad = ((255, 255, 255), (222, 230, 240)) if col == (255, 255, 255) else None
         # the inverse plate is cream: a white numeral on it needs the hairline, and
         # a dark ink numeral needs the light halo instead
-        def _build(size, _col=col, _grad=grad):
+        def _build(size, _col=col, _grad=grad, _face=face):
             stroke = max(1, int(round(size * (0.016 if _col == (255, 255, 255) else 0.012))))
-            return _sprite(ov["text"], size, _col, NUMBER_FACE, stroke, TWO_TIER,
+            return _sprite(ov["text"], size, _col, _face, stroke, TWO_TIER,
                            tracking=0.02, grad=_grad)
         # bleed: the reference lets a year run off the frame on purpose
         if ov.get("bleed"):
             return _build(fs)
-        return _fit_sprite(ov["text"], fs, TEXT_MAX_W * W, _build, NUMBER_FACE, 0.02)
+        return _fit_sprite(ov["text"], fs, TEXT_MAX_W * W, _build, face, 0.02)
     if kind == "capital":
         fs = CAPITAL_FS * scale
         return _sprite(ov["text"], fs, (252, 250, 246), CAPITAL_FACE,
@@ -2423,13 +2632,18 @@ def _thick_line(d, run, fill, width):
 def route_px(ov):
     """(stroke px, glow k) a route is actually drawn with.
 
-    `fine: true` is a march of dots or a supply trace, not the hero stroke.
-    It keeps the authored width (floor 4 px) so an army path is not forced
-    up to the 22 px highway.
+    `thin` is a dashed great-circle, a few pixels wide (floor 2 px, no glow
+    unless authored). `fine: true` is a march of dots or a supply trace, not
+    the hero stroke: it keeps the authored width (floor 4 px) so an army path
+    is not forced up to the 22 px highway. The hero floor is for a road that
+    is the subject of the shot.
     """
     authored = float(ov.get("w", 0.006)) * W
+    if ov.get("thin"):
+        return max(2.0, authored), float(ov.get("glow", 0) or 0)
     if ov.get("fine"):
         return max(4.0, authored), float(ov.get("glow", 0.35))
+    authored = max(2.0, authored)
     w = max(authored, HERO_MIN_PX * W / 1080.0)
     glow_k = max(float(ov.get("glow", 1.0)), HERO_MIN_GLOW)
     return w, glow_k
@@ -2440,22 +2654,31 @@ def draw_route(fr, ov, cam, t, a, b, al):
     if ov.get("look") == "bolt":
         return stagecraft.draw_bolt(fr, ov, cam, t, a, al)
     pts = [cam(float(x), float(y)) for x, y in ov["pts"]]
+    if getattr(cam, "proj", None) == "globe":
+        # a vertex on the far side is parked off-canvas; dropping it stops the
+        # stroke from shooting across space to that point
+        pts = [p for p in pts if p[0] > -2000 and p[1] > -2000]
     if len(pts) < 2:
         return 0
     w_auth = max(2.0, float(ov.get("w", 0.006)) * W)
     w, glow_k = route_px(ov)
     col = _hex(ov.get("col", [250, 214, 16]))
-    rec = _resample(_chaikin(pts, 2), 3.0)
-    reveal = float(ov.get("reveal", 0.0))
-    if reveal > 0:
-        f = min(1.0, max(0.0, (t - a) / reveal))
-        f = 1.0 - (1.0 - f) ** 2
-        n = max(2, int(len(rec) * f))
-        rec = rec[:n]
+    full = _resample(_chaikin(pts, 2), 3.0)
+    dur = float(ov.get("reveal") or 0)
+    f = 1.0 if dur <= 0 or ov.get("_continued") else min(1.0, max(0.0, (t - a) / dur))
+    rec = full
+    if float(ov.get("reveal") or 0) > 0 and f < 0.999:
+        n = max(2, int(len(full) * f))
+        rec = full[:n]
     dash = ov.get("dash")
     k_dash = max(1.0, w / w_auth)         # a dash pattern authored for a hairline
     runs = (_dash_runs(rec, float(dash[0]) * k_dash, float(dash[1]) * k_dash)
             if dash else [rec])
+    if str(ov.get("style") or "") == "barber" and len(rec) > 1:
+        # white ribbon under the coloured dashes (the long-haul route)
+        rib = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        _thick_line(ImageDraw.Draw(rib), rec, (255, 255, 255, int(235 * al)), max(4.0, w * 0.85))
+        fr.alpha_composite(rib)
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
     # dark outline: the hero line has to hold on bright land as well as on sea
@@ -2479,6 +2702,15 @@ def draw_route(fr, ov, cam, t, a, b, al):
     if al < 0.999:
         core.putalpha(core.getchannel("A").point(lambda v: int(v * al)))
     fr.alpha_composite(core)
+    if str(ov.get("style") or "") == "pipe" and len(rec) > 1:
+        # a pipeline is a casing plus a bright bore, not one flat ribbon
+        bore = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        db = ImageDraw.Draw(bore)
+        light = tuple(min(255, c + 70) for c in col)
+        for run in runs:
+            if len(run) > 1:
+                _thick_line(db, run, light + (int(235 * al),), max(4.0, w * 0.38))
+        fr.alpha_composite(bore)
     if ov.get("head") and len(rec) > 3:
         # arrowhead on the drawn tip (a front advancing / a counter-stroke)
         tip = rec[-1]
@@ -2507,6 +2739,7 @@ def draw_route(fr, ov, cam, t, a, b, al):
         g = gap.get("lonlat") or gap
         x, y = cam(float(g[0]), float(g[1]))
         r = float(gap.get("size", 0.075)) * W * min(1.0, 0.35 + 0.65 * al)
+        reveal = float(ov.get("reveal") or 0)
         if reveal > 0:
             r *= min(1.0, max(0.0, (t - a) / max(0.12, reveal * 0.7)))
         if r > 2:
@@ -2701,14 +2934,35 @@ def draw_measure(fr, ov, cam, t, a, b, al, screen=None, label_at=None):
     d2.line(shown, fill=col + (int(255 * al),), width=int(w))
     head = max(9.0, w * 3.4)
     for (ax, ay), sgn, tip in ((p0, +1, shown[0]), (p1, -1, shown[-1])):
-        if sgn > 0 and grow < 0.98:
+        if ov.get("caliper"):
+            pass
+        elif sgn > 0 and grow < 0.98:
             continue
-        bx, by = tip[0] + sgn * math.cos(ang) * head, tip[1] + sgn * math.sin(ang) * head
-        nx, ny = -math.sin(ang) * head * 0.45, math.cos(ang) * head * 0.45
-        d2.polygon([(tip[0], tip[1]), (bx + nx, by + ny), (bx - nx, by - ny)],
-                   fill=col + (int(255 * al),))
+        else:
+            bx, by = tip[0] + sgn * math.cos(ang) * head, tip[1] + sgn * math.sin(ang) * head
+            nx, ny = -math.sin(ang) * head * 0.45, math.cos(ang) * head * 0.45
+            d2.polygon([(tip[0], tip[1]), (bx + nx, by + ny), (bx - nx, by - ny)],
+                       fill=col + (int(255 * al),))
+        if ov.get("caliper"):
+            # a channel bracket: the tick stands off the span, not a tiny cross
+            nx_, ny_ = -math.sin(ang), math.cos(ang)
+            tick = max(28.0, w * 7.0)
+            d2.line([(tip[0] - nx_ * tick, tip[1] - ny_ * tick),
+                     (tip[0] + nx_ * tick, tip[1] + ny_ * tick)],
+                    fill=col + (int(255 * al),), width=max(4, int(w * 1.4)))
     txt = ov.get("text")
-    if txt and grow > 0.55:
+    if ov.get("caliper") and txt and grow > 0.55:
+        # miles over kilometres, stacked above the bracket, not rotated into it
+        fs = int(float(ov.get("fs", 48)))
+        spr1 = _sprite(str(txt), fs, _hex(ov.get("col", (255, 214, 40))), "montserrat_black", 0, TWO_TIER, 0.01)
+        sub = str(ov.get("sub") or "")
+        spr2 = _sprite(sub, int(fs * 0.82), (255, 255, 255), "montserrat_bold", 0, TWO_TIER, 0.01) if sub else None
+        cx, cy = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
+        lift = (spr1.height + (spr2.height if spr2 else 0)) * 0.7 + 18
+        paste(fr, spr1, cx, cy - lift, al=min(1.0, (grow - 0.55) / 0.45))
+        if spr2 is not None:
+            paste(fr, spr2, cx, cy - lift + spr1.height * 0.85, al=min(1.0, (grow - 0.55) / 0.45))
+    elif txt and grow > 0.55:
         spr = _sprite(str(txt), int(float(ov.get("fs", 54))), col, "montserrat_bold", 0, TWO_TIER, 0.02)
         rot = spr.rotate(-math.degrees(ang), expand=True, resample=Image.BICUBIC)
         if label_at:
@@ -2744,8 +2998,10 @@ GAME_UI_SIDE = 0.145
 GAME_UI_ALPHA = 118
 Z_ORDER = {"danger": 0, "route": 1, "pipeline": 1, "border": 2, "split": 2, "measure": 3,
            "pulse": 4, "eyes": 5, "crowd": 5, "rider": 6, "prop": 6, "beacon": 6,
-           "thumb": 6, "emblem": 6, "blast": 7, "gauge": 8, "magnifier": 8, "inset": 9,
-           "archive": 9, "flag_card": 9, "hex_badge": 9, "capital": 10, "label": 10,
+           "thumb": 6, "emblem": 6, "blast": 7, "card": 7, "gauge": 8, "magnifier": 8,
+           "inset": 9, "archive": 9, "flag_card": 9, "hex_badge": 9,
+           "pin": 9, "timer": 9, "ban": 9, "ring": 9, "flag_ring": 9, "ballot": 9, "elev": 10,
+           "capital": 10, "label": 10,
            "number": 11, "display": 11, "chip": 12, "quote": 12, "wordmark": 12,
            "game_ui": 18, "flash": 20}
 
@@ -2756,15 +3012,15 @@ def _count_text(ov, t, a):
     import re as _re
     txt = str(ov.get("text", ""))
     m = _re.search(r"\d+(?:[.,]\d+)?", txt)
-    if m is None or ov.get("count_from") is None:
+    if m is None:
+        return txt
+    if ov.get("count_from") is None and not ov.get("count"):
         return txt
     dur = float(ov.get("count_dur", 0.8))
     u = min(1.0, max(0.0, (t - a - 0.05) / dur))
-    if u >= 1.0:
-        return txt
-    u = 1 - (1 - u) ** 3
+    u = u * u * (3 - 2 * u)
     v1 = float(m.group(0).replace(",", ""))
-    v0 = float(ov["count_from"])
+    v0 = float(ov["count_from"]) if ov.get("count_from") is not None else 0.0
     dec = len(m.group(0).split(".")[1]) if "." in m.group(0) else 0
     v = v0 + (v1 - v0) * u
     return txt[:m.start()] + (f"{v:.{dec}f}") + txt[m.end():]
@@ -3018,7 +3274,9 @@ def draw_overlays(items, fr, cam, t):
         if kind == "compare":
             drawn += stagecraft.draw_compare(fr, ov, cam, t, a, al) or 0
             continue
-        if kind == "card":
+        if kind == "card" and ov.get("face"):
+            # stagecraft card (`face` insert|board|title|sold|compass); a card
+            # with `look` (plane|cabin) is a marks card, drawn below
             drawn += stagecraft.draw_card(fr, ov, cam, t, a, al) or 0
             continue
         if kind == "border":
@@ -3055,6 +3313,10 @@ def draw_overlays(items, fr, cam, t):
         if kind == "measure":
             drawn += draw_measure(fr, ov, cam, t, a, b, al,
                                   screen=it.get("screen_pts"), label_at=it.get("label_at")) or 0
+            continue
+        if kind in ("pin", "timer", "ban", "ring", "flag_ring", "ballot", "card", "elev"):
+            import marks
+            drawn += marks.draw_mark(fr, ov, cam, t, a, b, al) or 0
             continue
         if kind in ("wordmark", "label", "display", "chip", "number", "capital"):
             if kind == "number" and ov.get("count"):
@@ -3192,8 +3454,17 @@ def draw_overlays(items, fr, cam, t):
                 yaw = stagecraft.yaw_bin(heading)
                 if ov.get("sea"):
                     x, y = stagecraft.berth(x, y, stagecraft.land_mask(cam))
-            if ic == "swords":
+            if ic == "islander":
+                import marks
+                hd_ = heading if heading is not None else it.get("heading")
+                if hd_ is None:
+                    hd_ = float(ov.get("rot") or 0)
+                spr = marks.islander(int(h_px), hd_)
+            elif ic == "swords":
                 spr = glyph_swords(int(h_px))
+            elif ic == "sail":
+                import marks
+                spr = marks.sail_bake(int(h_px))
             elif premium_props.path(ic, yaw):
                 # curated PBR bake / Fluent 3D: natural colour, contact shadow
                 spr = premium_props.sprite(ic, int(h_px), yaw)
@@ -3623,7 +3894,8 @@ CAP_SHADOW = [{"dx": 0, "dy": 1, "blur": 1.8, "col": (0, 0, 0), "alpha": 190},
 def _live_count(ov, t, a):
     """Text of a counting number at t.
 
-    Two authoring forms: stagecraft's dict `{from, to, dur, fmt}` and the
+    Three authoring forms: `count: true` (climb to the figure in `text`),
+    stagecraft's dict `{from, to, dur, fmt}` and the
     staging compiler's `[from, to]` pair (set by autodirect.pass_stage on a bare
     magnitude). The pair keeps the authored prefix/suffix (`$30`, `116 km`) and
     lands on the authored text on its last frame.
@@ -3631,6 +3903,10 @@ def _live_count(ov, t, a):
     spec = ov.get("count")
     if isinstance(spec, dict):
         return stagecraft.count_text(ov, t, a)
+    if spec is True:
+        # `count: true` (flight/gibraltar): the figure in `text` climbs from 0
+        # (or `count_from`) over `count_dur`
+        return _count_text(ov, t, a)
     txt = str(ov.get("text") or "")
     if txt and t - a >= float(ov.get("dur", 0.8)):
         return txt

@@ -317,77 +317,33 @@ Schema: `E_OV_TRACK` (track pts), `E_OV_ENTER` (enter not pop/hold/ride).
 Map props stay 3D bakes (`assets/props3d`). `flag_card` resolves `assets/flags3d/<CC>.png` when `assets/flags/` has no file. `england` is drawn (St George's cross) when no bake exists.
 
 ## Stage (v2core/stage.py, 2026-11-17 Hormuz)
+## Stage (v2core/stage.py)
 
-The story says *what*. The stage compiler decides *how*, so a fresh story is right before QC runs.
+The story says what. `stage.compile_stage_pre` / `compile_stage_post` decide how, before QC. Remakes use this module only.
 
-### Lines
-- `route.id`: the route's identity. The same id in a later beat continues the first line. Inside 0.9 s it merges. After a gap the line is shown whole (`_continued`) and is never drawn on again.
-- `route.flow`: marching flow comets. It is turned on automatically when the beat's words say something sails, flows, pumps or exports along the line.
+- `route.id` continues the same line in a later beat. `route.flow` marches comets. `route.reveal` is the draw-on time. `route.style: "barber"` is a white ribbon under coloured dashes.
+- `pipeline`: `pts`, `build`, `stations`, `ends`, `measure`, `flow`. Infrastructure is built, never a sticker.
+- `prop.id` is identity across beats. `prop.along` or `prop.path` rides a line. `prop.span`, `prop.travel`, `prop.exit` (`pop` / `fade` / `sail`), `prop.why`.
+- At most 3 map props. Ships are walked onto water. Paint order is `comp.Z_ORDER`.
 
-### `pipeline` (new kind)
-Infrastructure is *built*. It is never a sticker prop.
-- `pts`: `[[lon,lat],...]`, ≥2 points. Error `E_OV_PIPELINE`.
-- `build`: draw-on time in seconds. Default 2.4.
-- `stations`: `[[lon,lat],...]`. Pump markers that pop as the build head passes.
-- `ends`: `[{name, geo, icon?, region?}]`. Each end becomes a capital timed to the head. When `icon` is set, it also gets a land-only 3D prop.
-- `measure`: dimension text, e.g. `"~1,200 km"`. Drawn after the build, between 16 % and 84 % of the line.
-- `measure_side`: which side of the line the measure sits on.
-- `w_px`: line width.
-- `flow`: oil-flow comets. Default on.
+### Marks (`v2core/marks.py`)
 
-### Props
-- `prop.id`: identity across beats, so there is no re-pop after a cut.
-- `prop.along`: a route id the prop rides. `prop.path` gives an explicit lon/lat path instead. Error `E_OV_PATH`.
-- `prop.span`: `[f0, f1]`, the part of the path covered over the prop's life.
-- `prop.travel`: `[t0, t1]`, beat-relative. Default: the prop's whole life.
-- `prop.reverse`: ride the path backwards.
-- `prop.span_fixed`: keep the authored span. Without it, the framing pass may slide or trim the span and shrink the hull, to stay out of the caption band, in frame, on water and apart from other travellers.
-- `prop.why`: the beat reason. Without it, the icon's noun must appear in the beat's words (gate `PROP_REASON`).
-- `prop.static`: never auto-attached to a line.
-- `prop.land_ok`: a ship that is meant to be on a beach or mud flat. `landing_craft` is always exempt from the sea push.
-- `prop.land_only`: nudges keep the prop on land.
-- `prop.exit`: `pop` (default, 0.22 s).
-- Auto-attach: a ship or vehicle within 120 px of a visible line rides it, but only when its `why` or its beat says it moves.
-- `PROP_MAX = 3` props are on screen at once. The oldest authored static prop ends when a newcomer arrives.
-- Compiler-added props with no clean spot are culled.
+Drawn devices, not a second stage.
 
-### Numbers
-- `number.count_from`: counts up or down from this value.
-- `number.count_dur`: count length in seconds. Default 0.8.
-- A changed figure without a count fails `VO_MATCH`.
-
-### Layout
-- Z-order:
-  - danger 0
-  - route/pipeline 1
-  - measure 2
-  - pulse 3
-  - crowd/eyes 4
-  - prop 5
-  - blast 6
-  - gauge 7
-  - media/flags 8
-  - label/capital 9
-  - number/display 10
-  - chip/quote/wordmark 11
-  - flash 20
-- Obstacles: lines, the caption band, and screen-placed gauges, chips, numbers and insets all count as obstacles.
-- Capitals and nudged props ride their own dot at a screen offset.
+- `fills[].hatch` and `rim`. `fills[].photo` samples a named satellite plate inside the polygon.
+- `timer`, `pin`, `ban`, `ring`, `flag_ring`, `ballot` (`hand` is the lit 3D hand bake), `card` (`look: plane` is the lit top-down airliner with NONSTOP on the fuselage; `look: cabin` is the lit cabin bake).
+- `prop` icon `sail` is `assets/props3d/sail_ship.png`, a lit 3D bake.
+- `plate.proj: "globe"` with `disk`, `span` (above 92 is equidistant), `shift` and `roll`. `plate.xs` widens longitude and `plate.ys` (0.6–1.4) squeezes latitude. `plate.blur` softens an opening. `plate.clouds` and `plate.warm` lay clouds and a warm sun over a plate. `plate.tint` flattens land and sea for a silhouette. `plate.ice` keeps near-white ice white and paints the frame south of the world plate as the Antarctic cap.
+- `FRAME_MATCH` treats near-white ice as land. A blue channel a few points above red is still ice, not sea. Red pins, the dashed route, yellow type, the green 19H and isolated white marks are masked out of both frames before the score.
+- `story.framing` feeds `FRAMING_MATCH`. `FRAME_MATCH` rescales each pair to 64×114 and requires land/sea IoU ≥ `frame_iou` (0.7) on every pair marked `map`, and records the edge-map correlation. `ggt.py frame-solve` searches lon, lat and zoom so the Mercator basemap matches one reference frame.
 
 
 ### Region figures
 `stage.pass_region_seat` (from `compile_stage_post`) seats a lone prop that stands inside one filled region on that region's pole of inaccessibility, and caps its width at a third of the region on screen. Labels and the caption then move off that mask. `qc_stage.gate_occlusion` rasterises the same masks and fails when text shares cells with a graphic for >= 0.5 s. There is one occlusion gate, in `qc_stage.py`.
 
 ### Gates
-`v2core/qc_stage.py` runs these gates. They are listed in qc_v2.json.
-- `OCCLUSION`
-- `PROP_REASON`
-- `PROP_CAP`
-- `STATIC_ON_ROUTE`
-- `INFRA_BUILD` (includes the redraw check)
-- `EMPTY_FRAME`
-- `VO_MATCH`
-- `SEA_MASK`
-- `TRAVEL_HEADING`
 
-Only `PROP_REASON`, `INFRA_BUILD` and `VO_MATCH` also run in produce pre-QC.
+`qc_stage.py`: OCCLUSION, PROP_REASON, PROP_CAP, STATIC_ON_ROUTE, INFRA_BUILD, EMPTY_FRAME, VO_MATCH, SEA_MASK, TRAVEL_HEADING.
+
+`stage_qc.py` adds only the checks qc_stage does not cover: HATCH_FILL, BAN_MARK, TIMER_CHIP, FLAG_RING, BALLOT, CALIPER, GLOBE, INSERTS, FRAMING_MATCH, FRAME_MATCH.
+

@@ -99,6 +99,7 @@ POLICY = {
     "pan_win_out": (0.42, 1.00),
     "pan_flat": (0.00, 1.00),        # no zoom change
     "creep_h": 0.0,                  # core creep (hold drift comes from DRIFT)
+    "drift": True,                   # ambient wobble; a frame-matched story turns it off
     # comfort targets the move window is sized against (see `size_segment`):
     # per-frame change of the screen speed (px/f^2) and of the zoom rate (%/f).
     "target_dv": 2.4,
@@ -343,6 +344,7 @@ class Camera:
         self.cam = cam_factory
         self.comps = sorted(comps, key=lambda c: c.t)
         self.pol = policy_of(policy)
+        self.DRIFT = DRIFT if self.pol.get("drift", True) else ()
         self._prepare()
         self.total = total if total is not None else self.comps[-1].t
 
