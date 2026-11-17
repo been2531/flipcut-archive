@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parent
 # devices that show *what the line is about*. `display` (WHY?), `quote` and
 # `flash` are type or exposure, not a subject on the map.
 SUBJECT_KINDS = {"route", "measure", "danger", "label", "capital", "number", "chip",
-                 "prop", "crowd", "blast", "hex_badge", "flag_card", "inset",
+                 "prop", "crowd", "blast", "hex_badge", "flag_card", "inset", "game_ui",
                  "archive", "wordmark", "eyes", "pulse", "gauge", "medallion",
                  "compare", "card", "pipeline",
                  "border", "split", "rider", "beacon", "magnifier", "thumb", "emblem"}
@@ -479,6 +479,71 @@ def pass_crowd_handoff(story, tl, log):
             log.append({"rule": "crowd:handoff", "b_from": old, "b_to": o0["b"]})
 
 
+def pass_stage(story, tl, log):
+    """Generic staging the author does not have to repeat on every beat.
+
+    * a fill with no `wipe` eases in over 0.55 s (set `wipe: 0` to pop)
+    * a bare magnitude number counts up (`count`); a 4-digit year does not
+    * a route that is a front, a flow or a station list draws on (`reveal`)
+    * the second copy of a prop `pid` holds instead of popping again
+    """
+    import staging
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for f in (b.get("plate") or {}).get("fills") or []:
+            # an authored envelope (stagecraft `ease` / `transfer` / `from`)
+            # keeps its own reveal
+            if "wipe" not in f and not (f.get("ease") or f.get("transfer") or f.get("from")):
+                f["wipe"] = 0.55
+                log.append({"rule": "stage:wipe", "beat": b.get("id"),
+                            "region": f.get("region") if isinstance(f.get("region"), str)
+                            else f.get("name")})
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") == "number" and "count" not in ov:
+                n = staging.parse_count(ov.get("text"))
+                if n is not None:
+                    ov["count"] = [0, n]
+                    ov.setdefault("dur", 0.75)
+                    log.append({"rule": "stage:count", "beat": b.get("id"), "text": ov.get("text")})
+            if ov.get("kind") == "route" and (
+                    ov.get("flow") or ov.get("front") or ov.get("stations")
+                    or ov.get("style") in ("front", "flow")) and not ov.get("reveal"):
+                ov["reveal"] = 1.15
+                log.append({"rule": "stage:reveal", "beat": b.get("id")})
+            if ov.get("kind") == "route" and ov.get("stations") and not ov.get("station_labels"):
+                # Station names are real labels, so the text planner keeps them
+                # off the stroke, the caption and each other. The disc stays
+                # on the route; the word is planned with everything else.
+                reveal = float(ov.get("reveal") or 1.15)
+                a0 = float(ov.get("a", 0))
+                for s in ov["stations"]:
+                    # border/stagecraft stations ([lon, lat] or {geo, label})
+                    # carry no `name` and draw their own discs
+                    if not isinstance(s, dict) or not s.get("name") or not s.get("geo"):
+                        continue
+                    frac = staging.project_frac(ov.get("pts") or [s["geo"]], s["geo"])
+                    b.setdefault("overlays", []).append({
+                        "kind": "label", "text": str(s["name"]), "geo": list(s["geo"]),
+                        "a": round(a0 + reveal * frac * 0.85, 3),
+                        "b": ov.get("b"), "fs": 0.85, "auto": "stage:station",
+                    })
+                ov["station_labels"] = True
+                log.append({"rule": "stage:station", "beat": b.get("id"),
+                            "n": len(ov["stations"])})
+    seen = {}
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") != "prop" or not ov.get("pid"):
+                continue
+            a, z = __import__("comp")._frames_of(ov, tb)
+            z = z if z is not None else a + 8.0
+            prev = seen.get(ov["pid"])
+            if prev is not None and a <= prev + 0.5 and ov.get("enter") != "pop":
+                ov["enter"] = "hold"
+                ov["fade_in"] = 0
+                log.append({"rule": "stage:persist", "pid": ov["pid"], "beat": b.get("id")})
+            seen[ov["pid"]] = z
+
+
 def compile_story(story, tl):
     cfg = story.get("autodirect", True)
     if cfg is False:
@@ -510,6 +575,9 @@ def compile_story(story, tl):
         import number_clear
         number_clear.pass_number_clear(s, tl, log)
     if cfg.get("stage", True):
+        # staging defaults (wipe / count / reveal / station labels / pid hold)
+        # first, so the stagecraft persist + occlusion passes see the result
+        pass_stage(s, tl, log)
         import stagecraft
         stagecraft.pass_persist(s, tl, log)
     if cfg.get("occlusion", True):

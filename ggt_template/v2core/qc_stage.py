@@ -31,7 +31,7 @@ STEP = 0.25
 TEXTISH = {"label", "capital", "display", "number", "chip", "wordmark", "quote"}
 MARITIME = {"tanker", "warship", "container_ship", "carrier", "submarine",
             "landing_craft", "pp_battleship", "battleship", "ship", "cargo_ship",
-            "sailing_ship", "galleon", "longship"}
+            "sailing_ship", "galleon", "longship", "cog_ship", "cog"}
 LAND_MOVERS = {"armored_pickup", "truck", "tank_mbt", "tank", "cargo_train", "car_truck"}
 INFRA_ICONS = {"pipeline", "oil_pipeline", "pipe"}
 OVL_MIN = 0.12           # share of the smaller box
@@ -149,11 +149,44 @@ def _runs(flags, step):
 
 
 # ------------------------------------------------------------------ gates
-def gate_occlusion(story, tl, cam_obj, min_s=0.5):
+def _raster_hit(a, b, gw=180, gh=320):
+    """True when two screen boxes share raster cells.
+
+    A graze under three cells is ignored so a shadow pad does not fail a
+    frame the eye still reads as clear. Text against a graphic uses this,
+    not the 12 % box share, so a king sitting on its country name fails.
+    """
+    from PIL import Image, ImageDraw
+    import numpy as np
+    sx, sy = gw / float(W), gh / float(H)
+    ia = Image.new("L", (gw, gh), 0)
+    ib = Image.new("L", (gw, gh), 0)
+    ImageDraw.Draw(ia).rectangle([a[0] * sx, a[1] * sy, a[2] * sx, a[3] * sy], fill=255)
+    ImageDraw.Draw(ib).rectangle([b[0] * sx, b[1] * sy, b[2] * sx, b[3] * sy], fill=255)
+    return int(((np.asarray(ia) > 0) & (np.asarray(ib) > 0)).sum()) >= 3
+
+
+def _caption_box(story, tl, cam_obj, t):
+    """The caption band actually drawn at t (stage.caption_anchor)."""
     import gv2
-    cap = (W * 0.10, gv2.CAPTION_Y - 0.035 * H, W * 0.90, gv2.CAPTION_Y + 0.035 * H)
+    import stage
+    wide = (W * 0.10, gv2.CAPTION_Y - 0.035 * H, W * 0.90, gv2.CAPTION_Y + 0.035 * H)
+    try:
+        import comp
+        cue = comp.active_caption(tl, t)
+        if not cue or not (cue.get("cap") or "").strip():
+            return wide
+        spr = comp.caption_spr(cue["cap"].strip(), gv2.CAPTION_FS)
+        x, y = stage.caption_anchor(story, tl, cam_obj, t, spr.width, spr.height)
+        return (x - spr.width / 2, y - spr.height / 2, x + spr.width / 2, y + spr.height / 2)
+    except Exception:                                             # noqa: BLE001
+        return wide
+
+
+def gate_occlusion(story, tl, cam_obj, min_s=0.5):
     flags = []
     for t, c, vis, lv in replay(story, tl, cam_obj):
+        cap = _caption_box(story, tl, cam_obj, t)
         fl = {}
         for x in range(len(vis)):
             kx, kindx, ovx, bx, _ = vis[x]
@@ -161,16 +194,20 @@ def gate_occlusion(story, tl, cam_obj, min_s=0.5):
             if not solid_x:
                 continue
             bxs = _shrink(bx, 0.12) if kindx == "prop" else bx
-            if kindx == "prop" and _ovl(bxs, cap) > OVL_MIN:
+            if kindx == "prop" and (_raster_hit(bx, cap) or _ovl(bxs, cap) > OVL_MIN):
                 fl[(kx, "caption")] = 1
             for y in range(x + 1, len(vis)):
                 ky, kindy, ovy, by, _ = vis[y]
                 if not (kindy in TEXTISH or kindy == "prop"):
                     continue
                 bys = _shrink(by, 0.12) if kindy == "prop" else by
-                if _ovl(bxs, bys) > OVL_MIN:
+                text_graphic = (kindx in TEXTISH and kindy == "prop") or (kindy in TEXTISH and kindx == "prop")
+                if text_graphic and _raster_hit(bx, by):
                     fl[tuple(sorted((kx, ky)))] = 1
-            moving = ovx.get("path") or ovx.get("on_line") or (kindx == "prop" and _canon(ovx.get("icon")) in MARITIME | LAND_MOVERS and ovx.get("along"))
+                elif _ovl(bxs, bys) > OVL_MIN:
+                    fl[tuple(sorted((kx, ky)))] = 1
+            moving = ovx.get("path") or ovx.get("track") or ovx.get("on_line") or (
+                kindx == "prop" and _canon(ovx.get("icon")) in MARITIME | LAND_MOVERS and ovx.get("along"))
             if moving:
                 continue
             for lov, run in lv:
@@ -297,7 +334,7 @@ VO_RULES = [
     ("pipeline", re.compile(r"\bpipelines?\b", re.I),
      lambda ovs: any(o.get("kind") == "pipeline" for o in ovs)),
     ("retreat", re.compile(r"\b(retreat\w*|pulled back|pull back|withdr\w*|fled)\b", re.I),
-     lambda ovs: any(o.get("kind") == "prop" and o.get("path") for o in ovs)),
+     lambda ovs: any(o.get("kind") == "prop" and (o.get("path") or o.get("track")) for o in ovs)),
 ]
 
 

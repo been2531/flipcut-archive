@@ -8,7 +8,7 @@
  → python3 ggt.py validate <ep>      # 형식 오류(코드) 반환, 통과해야 다음
  → python3 ggt.py narrate <ep>       # Supertonic M1 비트별 합성 + Whisper 정렬 → out/master_timeline.json
  → python3 ggt.py mix <ep>           # 보이스 + 이벤트 SFX, -14 LUFS
- → python3 ggt.py qc <ep>            # 24개 실측 게이트 (story 컴파일러 autodirect 적용 후)
+ → python3 ggt.py qc <ep>            # 실측 게이트 (story 컴파일러 autodirect 적용 후). Staging 7종은 qc_v2.gate_path_ride 외.
  → python3 ggt.py render <ep> --start 0 --end 450   # 프레임(+ --join 시 mp4)
  → python3 ggt.py sheet <ep>         # REF|OURS 비교 시트 (GGT_OUT 폴더, 기본 /workspace/downloads)
 ```
@@ -77,7 +77,8 @@
           "fills": [{"region": "North America", "col": "#5EC8F6", "a": 2.95, "b": 5.9,
                      "alpha": 0.62, "why": "REF t=03.40 s floods the north"}]}
 ```
-* `state`: `sat` · `night` · `pastel` · `flash` · `inverse` · `blueprint` · `sepia` · `dark`
+* `state`: `sat` · `night` · `pastel` · `flash` · `inverse` · `blueprint` · `sepia` · `dark` · `parchment`
+  (`parchment` is an aged-paper grade: warm sheet over a little of the satellite relief, heavier fibre than sepia.)
   (마지막 4개는 v1 판 룩을 그대로 쓴다. 알 수 없는 값은 기본 그레이드로 렌더되고 경고만 낸다.)
 * `fills[]`: `region`은 Natural Earth 이름(국가) 또는 `"Country|Province"`(admin-1).
   `a`/`b`는 비트 시작 기준 초. **a<0이면 앞 비트에서 승계**하는 채색이다.
@@ -142,7 +143,7 @@
 `E_PLATE_STATE`(→경고로 완화) `E_GRADE` `E_PROJECTION` `E_CAM_RANGE` `E_TOTAL`
 경고: `W_PLATE_STATE` (알 수 없는 판 상태 — 기본 그레이드로 렌더됨)
 
-## 6. QC 게이트 24종 (모두 실측, `qc_v2.py`)
+## 6. QC 게이트 (모두 실측, `qc_v2.py`)
 
 | 게이트 | 무엇을 재나 | 한계 |
 |---|---|---|
@@ -268,6 +269,52 @@ python3 ggt.py render <slug> --start 0 --end 90 --join
 `silent_tl` writes `out/master_timeline.json` from the clauses at 176 wpm. It is not a voice.
 
 `border.gates` does not register `OCCLUSION`. That name belongs to `qc_stage`.
+## Staging (path riders, fronts, eased fills) — 2026-11-17
+
+Generic, in `v2core/staging.py`. The story compiler (`autodirect.pass_stage`, on unless
+`"autodirect": {"stage": false}`) fills in the defaults. `wipe: 0` opts out of the fill ease.
+
+| field | where | meaning |
+|---|---|---|
+| `prop.track` | `{pts, dur, ease, loop, sea}` | the prop rides `pts` over `dur` seconds from its `a`. `ease` is `out` (default) or `linear`. `loop` patrols. Heading picks the baked yaw (0/45/90). |
+| `prop.enter` | `pop` \| `ride` \| `hold` | first entrance pops; a rider settles once; `hold` is already on screen (no second pop). |
+| `prop.pid` | str | the same id continued within 0.5 s is forced to `enter: hold`. |
+| `prop.sea` | bool | lon/lat is nudged onto water before draw (also `track.sea`). |
+| `prop.lock` | bool | do not nudge this prop off nearby type. |
+| `route.style` | `front` \| `flow` | `front` = perpendicular ticks; `flow` = chevrons that keep moving. |
+| `route.flow` / `route.front` | bool | same as style, so a route can be both a front and a flow. |
+| `route.reveal` | seconds | the stroke draws on. The compiler sets 1.15 s when style/flow/stations are set and reveal is missing. |
+| `route.stations` | `[{geo, name}]` | discs light in arc order as the pen passes. |
+| `route.ends` | bool | discs on the first and last drawn vertex. |
+| `route.head` | bool | arrowhead on the tip (already). |
+| `route.fine` | bool | a march or supply trace. Skips the 22 px hero minimum and uses the authored width (floor 4 px). |
+| `inset.frame` | `"full"` | the picture replaces the map for its window (a cutaway), instead of sitting in the hex mount. |
+| `game_ui` | overlay | a strategy-game frame: `resources`, `log`, `notes`, `tabs`. Panels are narrow (`GAME_UI_SIDE` 0.145), pinned to the edges, and semi-transparent (`GAME_UI_ALPHA` 118). The map is the hero. |
+| `framing.json` | episode file | land bounding box of the reference at each matched map beat. `FRAMING_MATCH` (`qc_v2.gate_framing`) fails when our camera's land box overlaps that box under 0.45. |
+| lakes | `data/lakes_major.json` | major Natural Earth lakes count as water in `snap_to_sea`, even though admin-0 paints them as land. |
+| station names | auto | `pass_stage` turns `route.stations[].name` into `label` overlays so the text planner places them. |
+| `plate.fills[].wipe` | seconds | directional ease-out. Compiler writes 0.55 when the key is absent. |
+| `plate.fills[].wipe_angle` | degrees | wipe direction, default 210. |
+| `number.count` | `[from, to]` | the glyph eases. Compiler sets it for a bare magnitude. A 4-digit year is left alone. |
+| `number.dur` | seconds | count duration, default 0.75. |
+
+Painter's order (`staging.paint_order`): routes and measures, then crowds, then type and props. A line cannot cover a word. A prop whose box overlaps type is nudged (`separate_box`) unless `lock` is set.
+
+QC gates (fixture + this story), all in `qc_v2.py`:
+
+| gate | function | fails when |
+|---|---|---|
+| `PATH_RIDE` | `gate_path_ride` | `ride_pose` does not move, or a story track is static |
+| `FILL_EASE` | `gate_fill_ease` | the wipe curve pops, or a fill's `wipe` is missing or under 0.35 s (except 0) |
+| `COUNT_EASE` | `gate_count_ease` | `count_value` jumps, or a year is parsed as a counter |
+| `SEA_CLEAR` | `gate_sea_clear` | `snap_to_sea` leaves a point on land |
+| `PROP_PERSIST` | `gate_prop_persist` | `enter: hold` still scales, or a continued `pid` is not `hold` |
+| `FRONT_FLOW` | `gate_front_flow` | stations light out of order, or a styled route has no `reveal` |
+| `STAGE_LAYER` | `gate_stage_layer` | a route paints over type, or a prop box stays on a label |
+
+Schema: `E_OV_TRACK` (track pts), `E_OV_ENTER` (enter not pop/hold/ride).
+
+Map props stay 3D bakes (`assets/props3d`). `flag_card` resolves `assets/flags3d/<CC>.png` when `assets/flags/` has no file. `england` is drawn (St George's cross) when no bake exists.
 
 ## Stage (v2core/stage.py, 2026-11-17 Hormuz)
 
@@ -326,6 +373,10 @@ Infrastructure is *built*. It is never a sticker prop.
   - flash 20
 - Obstacles: lines, the caption band, and screen-placed gauges, chips, numbers and insets all count as obstacles.
 - Capitals and nudged props ride their own dot at a screen offset.
+
+
+### Region figures
+`stage.pass_region_seat` (from `compile_stage_post`) seats a lone prop that stands inside one filled region on that region's pole of inaccessibility, and caps its width at a third of the region on screen. Labels and the caption then move off that mask. `qc_stage.gate_occlusion` rasterises the same masks and fails when text shares cells with a graphic for >= 0.5 s. There is one occlusion gate, in `qc_stage.py`.
 
 ### Gates
 `v2core/qc_stage.py` runs these gates. They are listed in qc_v2.json.

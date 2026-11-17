@@ -88,7 +88,7 @@ def frame(story, tl, cam_obj, t):
         layers = layers + ["plate:blend"]
     n, text_boxes = comp.draw_overlays(items, fr, cam, t)
     layers = layers + ["overlay"] * n
-    fr, caption_box = _caption(fr, tl, t, y=cap_y)
+    fr, caption_box = _caption(fr, tl, t, y=cap_y, story=story, cam_obj=cam_obj)
     if caption_box:
         layers.append("caption")
     LAST_BOXES.clear()
@@ -125,9 +125,9 @@ LAST_NAMES: list = []
 LAST_BOXES: list = []
 
 
-def _caption(fr, tl, t, y=None):
+def _caption(fr, tl, t, y=None, story=None, cam_obj=None):
     """Caption + its box, so the frame's text boxes can be QC'd for overlap."""
-    n, box = comp.draw_caption(fr, tl, t, y=y)
+    n, box = comp.draw_caption(fr, tl, t, y=y, story=story, cam_obj=cam_obj)
     return fr, box
 
 

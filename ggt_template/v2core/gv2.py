@@ -64,6 +64,10 @@ def merc():
 # ground). `XS` is that ratio for the current episode; 1.0 is a plain mercator,
 # which is what the UK episode was built on.
 XS = 1.0
+# Independent vertical scale and a screen-y shift. 1.0 / 0 is a plain mercator.
+# A shot-matched episode sets these per beat (see Camera.at).
+YS = 1.0
+Y_OFF = 0.0
 
 
 def Cam(lon, lat, hd, rot=0.0):
@@ -72,8 +76,10 @@ def Cam(lon, lat, hd, rot=0.0):
     # metres across (Märket). The UK episode never authors an hd under 6°,
     # so the lower floor does not move any of its frames.
     c = core.Cam(lon, lat, max(0.008, float(hd)), rot=rot)
-    if XS != 1.0:
-        c.kx = c.k * XS
+    c.kx = c.k * XS
+    c.ky = c.k * YS
+    if Y_OFF:
+        c.Yc += float(Y_OFF) * c.ky
     return c
 
 
@@ -101,8 +107,30 @@ class Camera(camera_burst.Camera):
         # `story["cam_range"]` (a pair of degrees, or "authored") lets an episode
         # carry the reference's own zoom regime; without it the UK 6.5-26° rule
         # still applies, so the 83 s episode is unchanged.
+        self._story = story
+        self._tl = tl
         super().__init__(camera_burst.comps_from_story(story, tl, story.get("cam_range")),
                          Cam, total=tl["total"], policy=story.get("cam_policy"))
+
+    def _axes(self, t):
+        """Per-beat horizontal scale, vertical scale and screen-y shift."""
+        ys, yoff, xs = 1.0, 0.0, XS
+        beats = (self._story or {}).get("beats") or []
+        tlbeats = (self._tl or {}).get("beats") or []
+        for sb, tb in zip(beats, tlbeats):
+            if tb["t0"] - 0.02 <= t <= tb["t1"] + 0.02:
+                cam = sb.get("cam") or {}
+                ys = float(cam.get("ys") or 1.0)
+                yoff = float(cam.get("y_off") or 0.0)
+                if cam.get("xs") is not None:
+                    xs = float(cam["xs"])
+                break
+        return ys, yoff, xs
+
+    def at(self, t):
+        global YS, Y_OFF, XS
+        YS, Y_OFF, XS = self._axes(t)
+        return super().at(t)
 
 
 def build_camera(story, tl):
@@ -241,6 +269,70 @@ def _hi_rings(name):
     if not raw:
         return None
     return [[(float(x), float(y)) for x, y in ring] for ring in raw]
+# Hundred Years' War, about 1429. English-held France was the north coast
+# (Normandy, Picardy, Calais), the Paris basin, Maine, and Guyenne on the
+# Atlantic. These are Natural Earth 10m admin-1 departments, unioned. The
+# complement is the rest of metropolitan France. No hand-drawn rings.
+ENGLISH_FRANCE_1429 = (
+    "Manche", "Calvados", "Orne", "Eure", "Seine-Maritime",
+    "Nord", "Pas-de-Calais", "Somme", "Oise", "Aisne",
+    "Paris", "Hauts-de-Seine", "Seine-Saint-Denis", "Val-de-Marne",
+    "Val-d'Oise", "Yvelines", "Essonne", "Seine-et-Marne", "Seien-et-Marne",
+    "Eure-et-Loir",
+    "Sarthe", "Mayenne", "Maine-et-Loire",
+    "Vienne", "Deux-Sèvres", "Charente", "Charente-Maritime", "Vendée",
+    "Gironde", "Dordogne", "Lot-et-Garonne", "Landes", "Pyrénées-Atlantiques",
+    "Gers", "Lot",
+)
+BURGUNDY_DEPTS = ("Côte-d'Or", "Saône-et-Loire", "Yonne", "Nièvre")
+PROVINCE_UNIONS = {
+    "English France 1429": ("France", ENGLISH_FRANCE_1429, False),
+    "French France 1429": ("France", ENGLISH_FRANCE_1429, True),
+    "Burgundy": ("France", BURGUNDY_DEPTS, False),
+}
+
+
+def _adm1_union(country, names, exclude=False, tol=0.018):
+    """Union of Natural Earth 10m admin-1 departments in one country.
+
+    `exclude` keeps every metropolitan department that is not in `names`.
+    Overseas departments are left out. The rings are the real coastlines.
+    """
+    import shapefile
+    from shapely.geometry import shape
+    from shapely.ops import unary_union
+    want = {n.strip().lower() for n in names}
+    r = shapefile.Reader(NE_ADM1)
+    fields = [f[0] for f in r.fields[1:]]
+    geoms = []
+    for rec, shp in zip(r.iterRecords(), r.iterShapes()):
+        d = {k.lower(): v for k, v in zip(fields, rec)}
+        if str(d.get("admin") or "").strip().lower() != country.strip().lower():
+            continue
+        if "overseas" in str(d.get("type_en") or "").lower():
+            continue
+        nm = str(d.get("name") or "").strip().lower()
+        hit = nm in want
+        if exclude and hit:
+            continue
+        if not exclude and not hit:
+            continue
+        geoms.append(shape(shp.__geo_interface__))
+    if not geoms:
+        return []
+    g = unary_union(geoms).buffer(0.004).buffer(-0.004)
+    g = g.simplify(tol, preserve_topology=True)
+    out = []
+    for gg in getattr(g, "geoms", [g]):
+        if gg.is_empty or gg.area < 0.02:
+            continue
+        try:
+            ring = [(float(x), float(y)) for x, y in gg.exterior.coords]
+        except Exception:                                         # noqa: BLE001
+            continue
+        if len(ring) >= 8:
+            out.append(ring)
+    return out
 
 
 def region_rings(name):
@@ -259,7 +351,10 @@ def region_rings(name):
         rings = [[(float(x), float(y)) for x, y in ring] for ring in doc[name]]
         _REG_CACHE[name] = rings
         return rings
-    if "|" in name:
+    if name in PROVINCE_UNIONS:
+        country, names, exclude = PROVINCE_UNIONS[name]
+        rings = _adm1_union(country, names, exclude)
+    elif "|" in name:
         country, prov = name.split("|", 1)
         rings = _adm1_rings(country, prov)
     elif name in REGION_ADM1:
@@ -676,6 +771,17 @@ def flag_image(name, w_px):
         # shaded flag renders (SE, FI, CY, TR, GR, ...) — not flat emoji
         p = ROOT.parent / "assets" / "flags3d" / f"{str(name).upper()}.png"
     h = int(w_px * 0.6)
+    if name == "red_ensign":
+        im = Image.new("RGB", (int(w_px), h), (186, 22, 40))
+        jack = _union_jack(max(8, int(w_px * 0.46)), max(6, int(h * 0.54)))
+        im.paste(jack, (0, 0))
+        return im
+    if name in ("england", "eng") and not p.is_file():
+        im = Image.new("RGB", (int(w_px), h), (255, 255, 255))
+        d = ImageDraw.Draw(im)
+        d.rectangle([0, h * 0.38, w_px, h * 0.62], fill=(200, 16, 46))
+        d.rectangle([w_px * 0.38, 0, w_px * 0.62, h], fill=(200, 16, 46))
+        return im
     if name == "uk":
         return _union_jack(w_px, h)
     if name == "ireland" and not p.is_file():

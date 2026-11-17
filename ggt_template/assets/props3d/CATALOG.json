@@ -3202,6 +3202,229 @@
    "commercial_ok": true,
    "credit_required": false,
    "bake": "ship-large.glb via bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
+  },
+  "knight_medieval": {
+   "category": "period",
+   "files": [
+    "assets/props3d/knight_medieval.png"
+   ],
+   "source": "original",
+   "source_url": "",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Low-poly plate knight, original bake in the house lit style (2026-11-17)."
+  },
+  "king_medieval": {
+   "category": "period",
+   "files": [
+    "assets/props3d/king_medieval.png"
+   ],
+   "source": "original",
+   "source_url": "",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Low-poly crowned king, original bake in the house lit style."
+  },
+  "longbowman": {
+   "category": "period",
+   "files": [
+    "assets/props3d/longbowman.png"
+   ],
+   "source": "original",
+   "source_url": "",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Low-poly longbowman, original bake in the house lit style."
+  },
+  "joan_peasant": {
+   "category": "period",
+   "files": [
+    "assets/illustrated/joan_peasant.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Illustrated character. The bake is not used while this PNG is present."
+  },
+  "joan_mounted": {
+   "category": "period",
+   "files": [
+    "assets/illustrated/joan_mounted.png"
+   ],
+   "source": "original",
+   "source_url": "",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Illustrated character. The bake is not used while this PNG is present."
+  },
+  "cog_ship": {
+   "category": "period",
+   "files": [
+    "assets/props3d/cog_ship.png"
+   ],
+   "source": "original",
+   "source_url": "",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Low-poly medieval cog, original bake in the house lit style."
+  },
+  "whitehouse_simple": {
+   "category": "period",
+   "files": [
+    "assets/props3d/whitehouse_simple.png"
+   ],
+   "source": "original",
+   "source_url": "",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Low-poly portico house, original bake in the house lit style."
+  },
+  "easel_chair": {
+   "category": "period",
+   "files": [
+    "assets/props3d/easel_chair.png"
+   ],
+   "source": "original",
+   "source_url": "",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Low-poly easel and chair, original bake, no person."
+  },
+  "king_map": {
+   "category": "period",
+   "files": [
+    "assets/props3d/king_map.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Big-head map king, original low-poly, lit like the house figures."
+  },
+  "crown_blue": {
+   "category": "period",
+   "files": [
+    "assets/props3d/crown_blue.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Big-head crowned figure in blue, original low-poly."
+  },
+  "knight_map": {
+   "category": "period",
+   "files": [
+    "assets/props3d/knight_map.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Chunky map knight, original low-poly."
+  },
+  "joan_map": {
+   "category": "period",
+   "files": [
+    "assets/props3d/joan_map.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Big-head map figure in a plain dress, original, not a portrait."
+  },
+  "king_england": {
+   "category": "period",
+   "files": [
+    "assets/illustrated/king_england.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Illustrated character. The bake is not used while this PNG is present."
+  },
+  "king_france": {
+   "category": "period",
+   "files": [
+    "assets/illustrated/king_france.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Illustrated character. The bake is not used while this PNG is present."
+  },
+  "knight_banner": {
+   "category": "period",
+   "files": [
+    "assets/illustrated/knight_banner.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Illustrated character. The bake is not used while this PNG is present."
+  },
+  "joan_armor": {
+   "category": "period",
+   "files": [
+    "assets/illustrated/joan_armor.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Illustrated character. The bake is not used while this PNG is present."
+  },
+  "archer": {
+   "category": "period",
+   "files": [
+    "assets/illustrated/archer.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Illustrated character. The bake is not used while this PNG is present."
+  },
+  "judge": {
+   "category": "period",
+   "files": [
+    "assets/illustrated/judge.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Illustrated character. The bake is not used while this PNG is present."
   }
  }
 }

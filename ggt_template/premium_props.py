@@ -97,7 +97,21 @@ def canonical(name):
 
 
 def path(name, yaw=0):
-    n=canonical(name)
+    # A finished illustration drops in beside the bake and replaces it.
+    # The bake stays the fallback until that file exists.
+    bare = str(name or "").split(":")[-1]
+    ill = ROOT / "assets" / "illustrated" / f"{bare}.png"
+    if ill.is_file():
+        return ill
+    n=canonical(name) or canonical({
+        "king_england": "king_map",
+        "king_france": "crown_blue",
+        "knight_banner": "knight_map",
+        "joan_peasant": "joan_map",
+        "joan_armor": "knight_map",
+        "archer": "knight_map",
+        "judge": "king_map",
+    }.get(bare, ""))
     if not n: return None
     if n.startswith('flag:'):
         p=ROOT/'assets/flags3d'/f'{n[5:].upper()}.png'
@@ -487,7 +501,7 @@ def gate_prop_quality(story):
                     bad.append((b["id"], ic, "Fluent emoji on the map (use a 3D bake or skip)"))
                 continue
             if not (ov.get("geo") or ov.get("lonlat") or ov.get("anchor") or ov.get("region")
-                      or ov.get("path") or ov.get("along") or ov.get("allow_screen")):
+                      or ov.get("track") or ov.get("path") or ov.get("along") or ov.get("allow_screen")):
                 bad.append((b["id"], ic, "no map anchor (floating screen icon)"))
             elif not q["ok"]:
                 bad.append((b["id"], ic, q["reason"]))

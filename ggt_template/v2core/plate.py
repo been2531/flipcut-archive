@@ -99,8 +99,9 @@ def rect(cam, p):
     cx = (cam.lon + 180.0) / 360.0 * p["wp"] - p["ox"]
     cy = _f(cam.lat) * p["wp"] - p["oy"]
     kx = float(getattr(cam, "kx", None) or cam.k)
+    ky = float(getattr(cam, "ky", None) or cam.k)
     hw = 0.5 * 1080 * kx * s
-    hh = 0.5 * 1920 * cam.k * s
+    hh = 0.5 * 1920 * ky * s
     return cx - hw, cy - hh, cx + hw, cy + hh, s
 
 

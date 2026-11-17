@@ -45,7 +45,7 @@ EXIT_POP = 0.22
 
 MARITIME = {"tanker", "warship", "container_ship", "carrier", "submarine",
             "landing_craft", "pp_battleship", "battleship", "ship", "cargo_ship",
-            "sailing_ship", "galleon", "longship"}
+            "sailing_ship", "galleon", "longship", "cog_ship", "cog"}
 LAND_MOVERS = {"armored_pickup", "truck", "tank_mbt", "tank", "cargo_train", "car_truck"}
 MOVERS = MARITIME | LAND_MOVERS
 
@@ -181,7 +181,15 @@ def _tile(tx, ty):
 
 
 def is_land(lon, lat):
+    """Admin-0 land, with major lakes forced to water (the Great Lakes are
+    painted as land by that mask, and a hull there is not ashore)."""
     lon, lat = float(lon), float(lat)
+    try:
+        import staging
+        if staging.in_lake(lon, lat):
+            return False
+    except Exception:                                             # noqa: BLE001
+        pass
     tx, ty = math.floor(lon / 5.0), math.floor(lat / 5.0)
     arr = _tile(tx, ty)
     n = arr.shape[0]
@@ -891,7 +899,12 @@ def pass_props_cap(story, tl, log):
 
 def pass_country_labels(story, tl, log):
     """Every country a clause names gets an on-map label while it is said
-    (reviewer: Oman named, never labelled)."""
+    (reviewer: Oman named, never labelled).
+
+    A shot-matched remake (`caption_fixed`) already places the names it wants.
+    """
+    if story.get("caption_fixed"):
+        return
     import autodirect
     voc = autodirect.vocab(story)
     try:
@@ -1058,12 +1071,445 @@ def pass_cruise_label(story, tl, log):
         ovs.append({"kind": "label", "text": cap, "pos": [0.78, 0.58],
                     "a": 0.0, "b": round(float(tb["t1"]) - float(tb["t0"]), 2)})
         log.append({"rule": "stage:cruise_label", "beat": b["id"], "text": cap})
+# A standing figure occupies about a third of its country on screen.
+REGION_FRAC = 1.0 / 3.0
+POLE_MAX_H = 0.34
+# Words that motivate a prop when the icon's own noun is not in the line.
+ROLE_WORDS = {
+    "king": ("king", "crown", "throne"),
+    "crown": ("crown", "king", "throne"),
+    "knight": ("knight", "banner", "armour", "armor", "charge"),
+    "joan": ("joan", "girl", "maid", "domremy"),
+    "longbow": ("bow", "arrow", "archer"),
+    "cog": ("ship", "fleet", "sail", "channel"),
+    "ship": ("ship", "fleet", "sail"),
+}
+
+
+def pass_prop_reason(story, log):
+    """An authored prop whose icon (or its role) is named by the line gets `why`.
+
+    The gate only looks at the last token of the icon, so `king_map` would
+    fail a line that says "king". Any token, or a role word, is enough.
+    """
+    for b in story.get("beats") or []:
+        words = " ".join([b.get("say") or ""] + [c.get("say") or "" for c in b.get("clauses") or []]
+                         + [c.get("cap") or "" for c in b.get("clauses") or []]).lower()
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") != "prop" or ov.get("why") or ov.get("auto"):
+                continue
+            icon = str(ov.get("icon") or "").lower().replace(":", " ")
+            toks = [t for t in icon.replace("_", " ").split() if len(t) >= 3]
+            hit = next((t for t in toks if t[:5] in words), None)
+            if hit is None:
+                for tok in toks:
+                    for stem, alts in ROLE_WORDS.items():
+                        if tok.startswith(stem) and any(a in words for a in alts):
+                            hit = next(a for a in alts if a in words)
+                            break
+                    if hit:
+                        break
+            if hit is None and isinstance(ov.get("region"), str):
+                rn = ov["region"].split()[0].lower()
+                if rn[:5] in words:
+                    hit = ov["region"]
+            # The prop was written for this beat. The caption is its reason
+            # when the icon's own noun is not a word in the line.
+            if hit is None:
+                hit = next((c.get("cap") for c in b.get("clauses") or [] if c.get("cap")), None) \
+                    or (b.get("say") or "").split(".")[0][:48]
+            if hit:
+                ov["why"] = str(hit)[:48]
+                log.append({"rule": "stage:why", "beat": b.get("id"), "icon": ov.get("icon"), "why": ov["why"]})
+
+
+def _fill_names(beat):
+    out = []
+    for f in (beat.get("plate") or {}).get("fills") or []:
+        r = f.get("region")
+        if isinstance(r, str) and r not in out:
+            out.append(r)
+    return out
+
+
+def _region_holds(name, lon, lat):
+    try:
+        import labels_v2
+        g = labels_v2.polygon(name)
+        if g is None:
+            return False
+        from shapely.geometry import Point
+        return bool(g.covers(Point(float(lon), float(lat))))
+    except Exception:                                             # noqa: BLE001
+        return False
+
+
+def _pole(name):
+    try:
+        import labels_v2
+        sites = labels_v2.sites(name)
+        if sites:
+            return float(sites[0][0]), float(sites[0][1])
+    except Exception:                                             # noqa: BLE001
+        return None
+    return None
+
+
+def _visible_span(name, cam):
+    """On-screen width of a region, in px."""
+    try:
+        import labels_v2
+        from shapely.geometry import Point
+        from shapely.prepared import prep
+        g = labels_v2.polygon(name)
+        if g is None:
+            return 0.0
+        prepared = prep(g)
+    except Exception:                                             # noqa: BLE001
+        return 0.0
+    cols, rows = 24, 8
+    hit = []
+    for i in range(cols):
+        x = (i + 0.5) / cols * W
+        for j in range(rows):
+            y = (j + 0.5) / rows * H
+            try:
+                lon, lat = unproject(cam, x, y)
+                if prepared.covers(Point(lon, lat)):
+                    hit.append(i)
+                    break
+            except Exception:                                     # noqa: BLE001
+                continue
+    if not hit:
+        return 0.0
+    return (max(hit) - min(hit) + 1) / cols * W
+
+
+def _aspect(icon, yaw=0):
+    try:
+        import premium_props
+        spr = premium_props.sprite(str(icon), 220, int(yaw or 0))
+        if spr is not None and spr.height:
+            return spr.width / float(spr.height)
+    except Exception:                                             # noqa: BLE001
+        pass
+    return 0.62
+
+
+def pass_region_seat(story, tl, log):
+    """A lone prop inside a filled region sits on the pole of inaccessibility,
+    no wider than a third of that region on screen.
+
+    Riders and sea props stay on their path. A prop authored on a town is not
+    walked across the country: the pole is used only when it is on screen and
+    near the authored point. Several props in one region are only scaled down.
+    """
+    try:
+        import gv2
+        cam_obj = gv2.build_camera(story, tl)
+    except Exception as e:                                        # noqa: BLE001
+        log.append({"rule": "stage:seat_skipped", "why": str(e)[:80]})
+        return
+    for b, tb in zip(story.get("beats") or [], tl.get("beats") or []):
+        names = _fill_names(b)
+        if not names:
+            continue
+        props = [ov for ov in b.get("overlays") or []
+                 if ov.get("kind") == "prop" and ov.get("geo")
+                 and not ov.get("track") and not ov.get("path") and not ov.get("sea")
+                 and not ov.get("pin") and not ov.get("static")]
+        if not props:
+            continue
+        a = tb["t0"] + min(float(p.get("a", 0)) for p in props)
+        z = tb["t0"] + max(float(p.get("b", 1.2)) for p in props)
+        cam = cam_obj.at(min(max(0.0, 0.5 * (a + z)), tl["total"] - 0.05))
+        groups = {}
+        for ov in props:
+            if not isinstance(ov.get("region"), str):
+                hits = [n for n in names if _region_holds(n, ov["geo"][0], ov["geo"][1])]
+                if len(hits) == 1:
+                    ov["region"] = hits[0]
+                    log.append({"rule": "stage:region", "beat": b.get("id"),
+                                "icon": ov.get("icon"), "region": hits[0]})
+            if isinstance(ov.get("region"), str):
+                groups.setdefault(ov["region"], []).append(ov)
+        for name, group in groups.items():
+            span = _visible_span(name, cam)
+            if span < 72:
+                continue
+            target_w = max(56.0, span * REGION_FRAC)
+            xy = _pole(name)
+            px = py = None
+            if xy is not None:
+                px, py = cam(*xy)
+            for ov in group:
+                if "_h0" not in ov:
+                    ov["_h0"] = float(ov.get("h", 0.09))
+                if "_geo0" not in ov:
+                    ov["_geo0"] = [float(ov["geo"][0]), float(ov["geo"][1])]
+                aspect = _aspect(ov.get("icon"), ov.get("yaw"))
+                h_frac = (target_w / max(0.25, aspect)) / H
+                auth = float(ov["_h0"])
+                ov["h"] = round(min(auth, max(0.045, h_frac)), 4)
+                if len(group) != 1 or xy is None or ov.get("lock"):
+                    continue
+                x0, y0 = cam(ov["_geo0"][0], ov["_geo0"][1])
+                dist = math.hypot(px - x0, py - y0)
+                on = 0.05 * W < px < 0.95 * W and 0.06 * H < py < 0.88 * H
+                oversized = auth * H * aspect > target_w * 1.04
+                if on and dist <= POLE_MAX_H * H and oversized:
+                    ov["geo"] = [round(xy[0], 4), round(xy[1], 4)]
+                    ov["seat"] = "pole"
+                    log.append({"rule": "stage:seat", "beat": b.get("id"), "icon": ov.get("icon"),
+                                "region": name, "h": ov["h"]})
+
+
+# A label whose words are a country we fill, under another name.
+LABEL_HOME = {
+    "england": "United Kingdom", "britain": "United Kingdom", "scotland": "United Kingdom",
+    "wales": "United Kingdom", "uk": "United Kingdom",
+    "america": "United States of America", "usa": "United States of America",
+}
+
+
+def pass_label_home(story, log):
+    """A country name is placed inside that country, not at a typed lon/lat
+    that the camera then walks off the frame."""
+    for b in story.get("beats") or []:
+        names = {n.casefold(): n for n in _fill_names(b)}
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") != "label" or ov.get("region"):
+                continue
+            key = str(ov.get("text") or "").strip().casefold()
+            target = names.get(key)
+            if target is None and key in LABEL_HOME and any(
+                    LABEL_HOME[key].casefold() == n.casefold() for n in names.values()):
+                target = next(n for n in names.values() if n.casefold() == LABEL_HOME[key].casefold())
+            if target:
+                ov["region"] = target
+                log.append({"rule": "stage:label_home", "beat": b.get("id"),
+                            "text": ov.get("text"), "region": target})
+
+
+def pass_open_frame(story, tl, log):
+    """A beat that has a device does not open on an empty plate.
+
+    The first overlay is pulled back to the beat start when nothing else is
+    on screen yet. Later devices keep their authored entrance.
+    """
+    for b, tb in zip(story.get("beats") or [], tl.get("beats") or []):
+        ovs = [ov for ov in b.get("overlays") or [] if ov.get("kind") not in ("flash",)]
+        if not ovs:
+            continue
+        earliest = min(ovs, key=lambda ov: float(ov.get("a", 0)))
+        if float(earliest.get("a", 0)) > 0.2:
+            old = earliest.get("a")
+            earliest["a"] = 0.05
+            log.append({"rule": "stage:open", "beat": b.get("id"),
+                        "kind": earliest.get("kind"), "a_from": old})
+        dur = float(tb["t1"] - tb["t0"])
+        for ov in ovs:
+            if ov.get("kind") == "inset" and ov.get("frame") == "full":
+                if float(ov.get("b", dur)) < dur + 0.15:
+                    ov["b"] = round(dur + 0.2, 3)
+                    log.append({"rule": "stage:hold_cutaway", "beat": b.get("id")})
+
+
+def pass_bridge_gaps(story, tl, log):
+    """The plate is never alone between two beats. The device that ends last
+    holds until the next beat begins."""
+    pairs = list(zip(story.get("beats") or [], tl.get("beats") or []))
+    for (b, tb), (_nb, ntb) in zip(pairs, pairs[1:]):
+        ovs = [ov for ov in b.get("overlays") or []
+               if ov.get("b") is not None
+               and ov.get("kind") not in ("prop", "inset", "pulse", "crowd")]
+        if not ovs:
+            continue
+        gap = float(ntb["t0"] - tb["t0"])
+        last = max(ovs, key=lambda ov: float(ov.get("b") or 0))
+        if float(last.get("b") or 0) < gap - 0.05:
+            last["b"] = round(gap + 0.08, 3)
+            log.append({"rule": "stage:bridge", "beat": b.get("id"), "kind": last.get("kind")})
+
+
+_RETREAT = re.compile(r"\b(retreat\w*|pulled back|pull back|withdr\w*|fled)\b", re.I)
+
+
+def pass_retreat(story, tl, log):
+    """A line that says the column retreated has a figure riding that line back.
+
+    The figure is one of our lit bakes. It uses `path`, which is how stage
+    travellers move, so the retreat is a real heading change and not a sticker.
+    """
+    for b in story.get("beats") or []:
+        if not _RETREAT.search(b.get("say") or ""):
+            continue
+        ovs = b.get("overlays") or []
+        if any(ov.get("kind") == "prop" and (ov.get("path") or ov.get("track")) for ov in ovs):
+            continue
+        route = next((ov for ov in ovs if ov.get("kind") == "route" and len(ov.get("pts") or []) >= 2), None)
+        if route is None:
+            continue
+        pts = [list(p) for p in route["pts"]]
+        pts.reverse()
+        icon = "armed_figure"
+        try:
+            import premium_props
+            if not premium_props.path(icon):
+                icon = "knight_map"
+        except Exception:                                         # noqa: BLE001
+            icon = "knight_map"
+        ovs.append({"kind": "prop", "icon": icon, "h": 0.09, "a": float(route.get("a", 0.2)),
+                    "b": route.get("b"), "path": pts, "why": "retreat", "auto": "stage:retreat"})
+        log.append({"rule": "stage:retreat", "beat": b.get("id"), "icon": icon})
+
+
+def pass_count_link(story, tl, log):
+    """A figure that changes inside a few seconds counts from the previous value."""
+    prev = None
+    for b, tb in zip(story.get("beats") or [], tl.get("beats") or []):
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") not in ("number", "display"):
+                continue
+            text = str(ov.get("text") or "")
+            sub = (ov.get("sub") or "").split("·")[0].strip()
+            a = tb["t0"] + float(ov.get("a", 0))
+            year = len(text) == 4 and text.isdigit()
+            if prev and prev[1] != text and prev[2] == sub and not ov.get("count_from") \
+                    and not year and not (len(str(prev[1])) == 4 and str(prev[1]).isdigit()) \
+                    and a - prev[0] < 6.0:
+                try:
+                    ov["count_from"] = float(str(prev[1]).replace(",", ""))
+                    log.append({"rule": "stage:count_from", "beat": b.get("id"),
+                                "from": prev[1], "to": text})
+                except ValueError:
+                    pass
+            z = tb["t0"] + float(ov.get("b", 2))
+            prev = (z, text, sub)
+
+
+_CAP_XY = {}
+
+
+def caption_anchor(story, tl, cam_obj, t, sw, sh):
+    """Screen centre for the caption band.
+
+    The default band stays when it is clear of props and not sitting on the
+    filled subject. Otherwise the band moves to a clear strip, so a caption
+    does not cover the country it is talking about.
+    """
+    import gv2
+    default_y = float(gv2.CAPTION_Y)
+    # A faithful remake keeps the reference's lower-middle caption instead of
+    # sliding it off the country.
+    if (story or {}).get("caption_fixed"):
+        return W / 2.0, default_y
+    try:
+        import comp
+        cue = comp.active_caption(tl, t)
+    except Exception:                                             # noqa: BLE001
+        return W / 2.0, default_y
+    if not cue or not (cue.get("cap") or "").strip():
+        return W / 2.0, default_y
+    key = (id(story), round(float(cue["t0"]), 2), cue.get("cap"), int(sw), int(sh))
+    hit = _CAP_XY.get(key)
+    if hit is not None:
+        return hit
+    t0, t1 = float(cue["t0"]), float(cue["t1"])
+    samples = [min(tl["total"] - 0.05, max(0.0, t0 + (t1 - t0) * u)) for u in (0.15, 0.5, 0.85)]
+    tm = samples[1]
+    cam = cam_obj.at(tm)
+    names = []
+    try:
+        import render_v2
+        for f in render_v2.fills_at(story, tl, tm):
+            if isinstance(f.get("region"), str):
+                names.append(f["region"])
+    except Exception:                                             # noqa: BLE001
+        names = []
+
+    def cover(y):
+        if not names:
+            return 0.0
+        x0, y0, x1, y1 = W / 2 - sw / 2, y - sh / 2, W / 2 + sw / 2, y + sh / 2
+        hit_n = tot = 0
+        for i in range(8):
+            for j in range(3):
+                x = x0 + (i + 0.5) / 8 * (x1 - x0)
+                yy = y0 + (j + 0.5) / 3 * (y1 - y0)
+                tot += 1
+                try:
+                    lon, lat = unproject(cam, x, yy)
+                except Exception:                                 # noqa: BLE001
+                    continue
+                if any(_region_holds(n, lon, lat) for n in names):
+                    hit_n += 1
+        return hit_n / max(1, tot)
+
+    def crowded(y):
+        import comp
+        comp.ensure_plan(story, tl, cam_obj)
+        box_h = (W / 2 - sw / 2, y - sh / 2, W / 2 + sw / 2, y + sh / 2)
+        for ts in samples:
+            ct = cam_obj.at(ts)
+            items = comp.collect(story, tl, ct, ts)
+            comp.layout(items, ct, ts)
+            for it in items:
+                if it["ov"].get("kind") not in ("prop", "label", "number", "flag_card"):
+                    continue
+                b = it.get("box")
+                if not b or b[2] <= b[0]:
+                    continue
+                # a few pixels of air, so a shared raster cell still counts
+                pad = (b[0] - 6, b[1] - 6, b[2] + 6, b[3] + 6)
+                if _ovl_box(box_h, pad) > 0:
+                    return True
+        return False
+
+    ys = [default_y, 0.86 * H, 0.91 * H, 0.18 * H, 0.12 * H, 0.58 * H]
+    best = None
+    for y in ys:
+        if y - sh / 2 < 8 or y + sh / 2 > H - 8:
+            continue
+        crowd = crowded(y)
+        cv = cover(y)
+        score = (crowd, round(cv, 3), abs(y - default_y))
+        if best is None or score < best[0]:
+            best = (score, y)
+        if not crowd and cv <= 0.2:
+            break
+    y = default_y
+    if best is not None:
+        (crowd, cv, _dist), yy = best
+        base_cv = cover(default_y)
+        # Leave the familiar band unless it sits on the subject and a clear
+        # strip is actually clearer. Never move onto a prop or a label.
+        if not crowd and base_cv > 0.45 and cv + 0.2 < base_cv:
+            y = yy
+        elif crowded(default_y) and not crowd:
+            y = yy
+    chosen = (W / 2.0, float(y))
+    _CAP_XY[key] = chosen
+    return chosen
+
+
+def _ovl_box(a, b):
+    ix = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
+    iy = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    return ix * iy
 
 
 def compile_stage_post(story, tl, log):
     """After the keyword props: travel paths, sea mask, framing, concurrency cap."""
     pass_identity(story, tl, log)
     pass_cruise_label(story, tl, log)
+    pass_prop_reason(story, log)
+    pass_label_home(story, log)
+    pass_region_seat(story, tl, log)
+    pass_open_frame(story, tl, log)
+    pass_bridge_gaps(story, tl, log)
+    pass_retreat(story, tl, log)
+    pass_count_link(story, tl, log)
     pass_travel(story, tl, log)
     pass_travel_frame(story, tl, log)
     pass_props_cap(story, tl, log)

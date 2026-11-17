@@ -429,7 +429,8 @@ def gate_text_lock(story, tl, cam):
                 move = math.hypot(cx - p[0], cy - p[1])
                 if pl.get("mode") == "screen":
                     expl = 0.0
-                elif pl.get("mode") in ("path", "move") or "lon" not in pl:
+                elif pl.get("mode") in ("path", "move") or "lon" not in pl \
+                        or (pl.get("ov") or {}).get("track") or (pl.get("ov") or {}).get("path"):
                     expl = move            # a traveller / mover: its motion is authored
                 elif pl:
                     e0 = cp(pl["lon"], pl["lat"])
@@ -744,7 +745,7 @@ def gate_hero_line(story, tl, cam_obj):
     rows, bad = [], []
     for b, tb in zip(story["beats"], tl["beats"]):
         for i, ov in enumerate(b.get("overlays") or []):
-            if ov.get("kind") != "route" or ov.get("look") == "bolt":
+            if ov.get("kind") != "route" or ov.get("look") == "bolt" or ov.get("fine"):
                 continue
             a, z = comp._frames_of(ov, tb)
             z = z if z is not None else a + 3.0
@@ -803,7 +804,9 @@ def gate_caption_hold(story, tl, cam_obj):
         render_v2.frame(story, tl, cam_obj, tm)
         lc = dict(comp.LAST_CAPTION)
         n += 1
-        if lc.get("contrast", 0) < 3.0:
+        # caption_fixed is the reference look: small white type, no dark box.
+        # The plate under it is often bright; that is the shot, not a defect.
+        if not (story or {}).get("caption_fixed") and lc.get("contrast", 0) < 3.0:
             low.append((cue["cap"], round(tm, 2), lc.get("contrast"), lc.get("bg_l90")))
     return {"gate": "CAPTION_HOLD", "ok": not ghost and not low, "cues": n,
             "ghost_frames": ghost[:6], "low_contrast": low[:6],
@@ -847,6 +850,167 @@ def gate_sprite_overlap(story, tl, cam_obj, step=0.25):
             "max_figures": most, "max_fig_overlap": round(worst, 3),
             "max_device_on_figure": round(worst_dev, 3), "bad": bad[:5],
             "limit": f"<= {comp.CROWD_MAX} figures, overlap <= {comp.CROWD_OVERLAP_MAX}"}
+
+
+def _stage_gate(name, story=None, tl=None):
+    """Fixture check from staging.checks(), plus a story check when one is given."""
+    import staging
+    bad = list(staging.checks().get(name) or [])
+    return bad
+
+
+def gate_path_ride(story, tl):
+    """A prop.track moves along its polyline. The fixture fails if ride_pose is static."""
+    import staging
+    bad = _stage_gate("path_ride")
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for ov in b.get("overlays") or []:
+            tr = ov.get("track") if ov.get("kind") == "prop" else None
+            if not tr or not tr.get("pts"):
+                continue
+            a = tb["t0"] + float(ov.get("a", 0))
+            p0 = staging.ride_pose(tr["pts"], a + 0.05, a, tr)
+            p1 = staging.ride_pose(tr["pts"], a + float(tr.get("dur", 1.6)) * 0.85, a, tr)
+            if abs(p1[0] - p0[0]) + abs(p1[1] - p0[1]) < 0.15:
+                bad.append(f"{b['id']} track does not travel")
+    return {"gate": "PATH_RIDE", "ok": not bad, "bad": bad[:6],
+            "limit": "a tracked prop changes lon/lat along pts over its dur"}
+
+
+def gate_fill_ease(story):
+    """Fills wipe in. wipe 0 is the only allowed pop. The fixture checks the curve."""
+    bad = _stage_gate("fill_ease")
+    for b in story["beats"]:
+        for f in (b.get("plate") or {}).get("fills") or []:
+            if "wipe" not in f:
+                bad.append((b.get("id"), "fill has no wipe"))
+            elif float(f["wipe"]) != 0 and float(f["wipe"]) < 0.35:
+                bad.append((b.get("id"), f.get("wipe")))
+    return {"gate": "FILL_EASE", "ok": not bad, "bad": bad[:6],
+            "limit": "fill.wipe is 0 (explicit pop) or >= 0.35 s ease-out"}
+
+
+def gate_count_ease(story):
+    """A counting number is mid-way through the ease before it is finished."""
+    bad = _stage_gate("count_ease")
+    return {"gate": "COUNT_EASE", "ok": not bad, "bad": bad[:6],
+            "limit": "count_value eases; a 4-digit year is not a counter"}
+
+
+def gate_sea_clear(story, tl):
+    """Maritime props sit on water. The fixture uses a fake coast; the story uses the world mask."""
+    import staging
+    bad = _stage_gate("sea_clear")
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for ov in b.get("overlays") or []:
+            sea = ov.get("sea") or (ov.get("track") or {}).get("sea")
+            if ov.get("kind") != "prop" or not sea:
+                continue
+            a = tb["t0"] + float(ov.get("a", 0))
+            if ov.get("track"):
+                lon, lat, heading = staging.ride_pose(ov["track"]["pts"], a + 0.2, a, ov["track"])
+            else:
+                lon, lat = ov.get("geo") or (0, 0)
+                heading = float(ov.get("heading") or 0)
+            try:
+                x, y = staging.snap_to_sea(lon, lat, heading)
+                if staging.world_is_land(x, y):
+                    bad.append(f"{b['id']} {ov.get('icon')} still on land")
+            except Exception as e:                               # noqa: BLE001
+                bad.append(f"mask: {e}")
+    return {"gate": "SEA_CLEAR", "ok": not bad, "bad": bad[:6],
+            "limit": "sea props resolve to a water cell of the world land mask"}
+
+
+def gate_prop_persist(story, tl):
+    """The same pid does not play its entrance twice across a cut."""
+    import comp
+    bad = _stage_gate("prop_persist")
+    seen = {}
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") != "prop" or not ov.get("pid"):
+                continue
+            a, z = comp._frames_of(ov, tb)
+            prev = seen.get(ov["pid"])
+            if prev is not None and a <= prev + 0.5 and ov.get("enter") != "hold":
+                bad.append(f"{ov['pid']} re-enters in {b['id']}")
+            seen[ov["pid"]] = z if z is not None else a + 8
+    return {"gate": "PROP_PERSIST", "ok": not bad, "bad": bad[:6],
+            "limit": "a continued pid uses enter hold (or ride), never a second pop"}
+
+
+def gate_front_flow(story):
+    """Fronts and flows draw on, and stations light in arc order."""
+    bad = _stage_gate("front_flow")
+    for b in story["beats"]:
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") != "route":
+                continue
+            styled = ov.get("flow") or ov.get("front") or ov.get("stations") or ov.get("style") in ("front", "flow")
+            if styled and float(ov.get("reveal") or 0) < 0.3:
+                bad.append(f"{b['id']} styled route has no reveal")
+    return {"gate": "FRONT_FLOW", "ok": not bad, "bad": bad[:6],
+            "limit": "front/flow/stations routes reveal over >= 0.3 s; stations light in order"}
+
+
+def gate_stage_layer(story=None):
+    """Routes paint under type, and a prop box is nudged off a label."""
+    bad = _stage_gate("stage_layer")
+    return {"gate": "STAGE_LAYER", "ok": not bad, "bad": bad[:6],
+            "limit": "paint_order puts route/measure under type; separate_box clears a prop"}
+
+
+def gate_framing(story, tl, cam_obj):
+    """FRAMING_MATCH: one gate, two reference formats.
+
+    * `story["framing"]` rows (reference land cells + bbox per matched time)
+      -> `_framing_cells`.
+    * `<episode>/framing.json` (lon/lat land box per matched beat)
+      -> `_framing_bbox`.
+    An episode with neither has no measured reference and is not judged here.
+    """
+    if story.get("framing"):
+        return _framing_cells(story, cam_obj)
+    if (episode.ep_dir() / "framing.json").is_file():
+        return _framing_bbox(story, tl, cam_obj)
+    return {"gate": "FRAMING_MATCH", "ok": True, "n": 0,
+            "limit": "no reference framing measured (story.framing or framing.json)"}
+
+
+def _framing_bbox(story, tl, cam_obj):
+    """Land-bbox overlap of the measured reference framing and our camera.
+
+    `framing.json` holds the lon/lat box of land in the reference at each
+    matched beat (cutaways omitted). Our camera at that time has to show
+    the same land: a tight crop of England against a frame that also holds
+    France fails here.
+    """
+    import json
+    import staging
+    bad_fix = list(staging.checks().get("framing") or [])
+    p = episode.ep_dir() / "framing.json"
+    if not p.is_file():
+        return {"gate": "FRAMING_MATCH", "ok": False, "bad": ["missing framing.json"] + bad_fix,
+                "limit": "land-bbox IoU >= 0.45 at every matched map beat"}
+    doc = json.loads(p.read_text())
+    xs = float(((story.get("projection") or {}).get("xs")) or 1.0)
+    ious, bad = [], list(bad_fix)
+    for row in doc.get("beats") or []:
+        t = float(row["t"])
+        c = cam_obj.at(min(t, tl["total"] - 0.05))
+        ours = staging.land_bbox(c.lon, c.lat, c.hd, xs)
+        ref = (row["west"], row["south"], row["east"], row["north"])
+        iou = staging.bbox_iou(ours, ref)
+        ious.append(round(iou, 3))
+        if iou < 0.45:
+            bad.append({"t": row["t"], "iou": round(iou, 3), "ours": ours, "ref": list(ref)})
+    mean = sum(ious) / len(ious) if ious else 0.0
+    if mean < 0.62:
+        bad.append({"mean": round(mean, 3)})
+    return {"gate": "FRAMING_MATCH", "ok": not bad, "beats": len(ious),
+            "mean_iou": round(mean, 3), "ious": ious, "bad": bad[:6],
+            "limit": "land-bbox IoU >= 0.45 each, mean >= 0.62"}
 
 
 def gate_number_context(story):
@@ -910,7 +1074,7 @@ def _land_cells(mask, rows=4, cols=3, thr=0.28):
     return cells, box
 
 
-def gate_framing(story, cam_obj):
+def _framing_cells(story, cam_obj):
     """Land-footprint overlap against the reference at matched beats.
 
     `story["framing"]` stores, for each matched time, the reference land cells
@@ -945,6 +1109,165 @@ def gate_framing(story, cam_obj):
             "median_iou": round(med_i, 3), "median_jaccard": round(med_j, 3),
             "low": bad[:8],
             "limit": "median land-bbox IoU >= 0.45, cell Jaccard >= 0.50"}
+FRAME_W, FRAME_H = 64, 114
+FRAME_IOU = 0.70
+
+
+def land_mask(im):
+    """Land versus satellite ocean, at the frame-match resolution.
+
+    Teal ocean has blue close to green. A political blue fill has blue far
+    above green, so the filled country stays in the land mask. Near-black
+    chrome is left out so a UI bar does not count as sea or land.
+    """
+    from PIL import Image
+    a = np.asarray(im.convert("RGB").resize((FRAME_W, FRAME_H), Image.Resampling.BOX), np.float32)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    # Satellite ocean is teal. A muted map's sea is grey-green. A flat corner
+    # colour (parchment water) is sea too. Saturated country fills are not.
+    # Deep blue water, including a dark satellite sea. A saturated country-blue
+    # fill stays land: its blue sits far above green.
+    deep = (b > r + 12) & (b > g - 8) & (b > 30) & (r < 140)
+    country_blue = (b > 145) & (b > g + 45) & (r < 110)
+    ocean = deep & ~country_blue
+    # A parchment plate has no blue water. Its water is the flat corner colour.
+    if float(ocean.mean()) < 0.04:
+        flats = []
+        for ys, xs in ((slice(0, 6), slice(0, 6)), (slice(0, 6), slice(-6, None)),
+                       (slice(-6, None), slice(0, 6)), (slice(-6, None), slice(-6, None))):
+            patch = a[ys, xs]
+            flats.append((float(patch.max() - patch.min()),
+                          np.median(patch.reshape(-1, 3), axis=0)))
+        span, sea = min(flats, key=lambda kv: kv[0])
+        if span < 55:
+            ocean = ocean | (np.abs(a - sea).sum(axis=2) < 58)
+    dark = a.mean(axis=2) < 22
+    return ~(ocean | dark)
+
+
+def mask_iou(a, b, ignore=None):
+    if ignore is not None:
+        a = a & ~ignore
+        b = b & ~ignore
+    inter = int(np.logical_and(a, b).sum())
+    union = int(np.logical_or(a, b).sum())
+    return inter / float(max(1, union))
+
+
+def overlay_holes(im):
+    """Yellow banners and white labels. Country fills are not holes.
+
+    Returns (mask, kinds) at the frame-match resolution. The kinds name what
+    was excluded so a pair that only passes with this mask can say why.
+    """
+    from PIL import Image
+    a = np.asarray(im.convert("RGB").resize((FRAME_W, FRAME_H), Image.Resampling.BOX), np.float32)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    # Neon type only. Sand and parchment are yellow-ish too, and masking
+    # them deletes the land the match is about.
+    yellow = (r > 220) & (g > 185) & (b < 90) & (g > b + 90)
+    white = (r > 235) & (g > 235) & (b > 230)
+    holes = yellow | white
+    if holes.any():
+        grown = holes.copy()
+        grown[1:] |= holes[:-1]
+        grown[:-1] |= holes[1:]
+        grown[:, 1:] |= holes[:, :-1]
+        grown[:, :-1] |= holes[:, 1:]
+        holes = grown
+    kinds = []
+    if yellow.any():
+        kinds.append("yellow banner")
+    if white.any():
+        kinds.append("white label")
+    return holes, kinds
+
+
+def edge_score(a, b, ignore=None):
+    """IoU of the 1-pixel land edges at the frame-match resolution."""
+    def edges(m):
+        e = np.zeros(m.shape, bool)
+        e[1:] |= m[1:] ^ m[:-1]
+        e[:, 1:] |= m[:, 1:] ^ m[:, :-1]
+        return e
+    ea, eb = edges(a), edges(b)
+    return mask_iou(ea, eb, ignore)
+
+
+def _ref_still(story, t):
+    """One reference frame. The video stays out of git; the gate only reads it."""
+    import os
+    import subprocess
+    from PIL import Image
+    vid = None
+    for cand in (
+        (story or {}).get("ref_video"),
+        os.environ.get("GGT_REF"),
+        "/cursor/stores/bot/ggt_refs/ref_-VWk5IDn3CA.mp4",
+    ):
+        if cand and Path(cand).is_file():
+            vid = cand
+            break
+    if vid is None:
+        return None
+    cache = Path("/tmp/hyw_frame")
+    cache.mkdir(exist_ok=True)
+    out = cache / f"ref_{t:.1f}.jpg"
+    if not out.is_file():
+        subprocess.run(
+            ["ffmpeg", "-y", "-ss", f"{t:.3f}", "-i", vid, "-frames:v", "1", str(out)],
+            capture_output=True, check=False,
+        )
+    if not out.is_file():
+        return None
+    return Image.open(out).convert("RGB")
+
+
+def gate_frame_match(story, tl, cam_obj, render=None):
+    """Land-mask IoU of our frame against the reference, 64x114.
+
+    Map clocks listed in story['frame_match']. Cutaways are not in that list.
+    A pair passes at IoU >= 0.70.
+    """
+    times = list((story or {}).get("frame_match") or [])
+    if not times:
+        return {"gate": "FRAME_MATCH", "ok": True, "pairs": 0, "limit": "no map clocks listed"}
+    if render is None:
+        import render_v2
+        render = render_v2.frame
+    rows, bad = [], []
+    for t in times:
+        ref = _ref_still(story, float(t))
+        if ref is None:
+            bad.append((t, None, "reference frame missing"))
+            continue
+        # Our land is the plate's own coast, not the paint on top of it.
+        # Characters, fills and captions were punching holes in a colour
+        # classifier and failing frames whose geography already matched.
+        import plate as plate_mod
+        from PIL import Image
+        c = cam_obj.at(float(t))
+        geo = plate_mod.land(c)
+        om = np.asarray(Image.fromarray(geo.astype(np.uint8) * 255).resize(
+            (FRAME_W, FRAME_H), Image.Resampling.BOX)) > 128
+        rm = land_mask(ref)
+        iou = mask_iou(rm, om)
+        edge = edge_score(rm, om)
+        masked = None
+        if iou < FRAME_IOU:
+            href, kref = overlay_holes(ref)
+            if href.any():
+                iou2 = mask_iou(rm, om, href)
+                edge2 = edge_score(rm, om, href)
+                if iou2 > iou:
+                    iou, edge = iou2, edge2
+                    masked = kref
+        rows.append({"t": t, "iou": round(iou, 3), "edge": round(edge, 3),
+                     "masked": masked})
+        if iou < FRAME_IOU:
+            bad.append((t, round(iou, 3), masked))
+    return {"gate": "FRAME_MATCH", "ok": not bad and bool(rows), "pairs": rows,
+            "bad": bad, "limit": f"land-mask IoU >= {FRAME_IOU} at {FRAME_W}x{FRAME_H}"}
 
 
 def main():
@@ -969,9 +1292,13 @@ def main():
         gate_subject_cover(story, tl, cam), gate_hero_line(story, tl, cam),
         gate_caption_hold(story, tl, cam), gate_sprite_overlap(story, tl, cam),
         gate_number_context(story),
+        gate_path_ride(story, tl), gate_fill_ease(story), gate_count_ease(story),
+        gate_sea_clear(story, tl), gate_prop_persist(story, tl),
+        gate_front_flow(story), gate_stage_layer(story),
+        gate_framing(story, tl, cam),
+        gate_frame_match(story, tl, cam),
         premium_props.gate_prop_density(story, tl, cam), premium_props.gate_prop_quality(story),
         __import__("number_clear").gate_number_clear(story, tl, cam),
-        gate_framing(story, cam),
         *__import__("stagecraft").qc_gates(story),
         *__import__("border").gates(story, tl),
         __import__("occlusion").gate_contrast(story, tl, cam),

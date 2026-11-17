@@ -683,6 +683,98 @@
    "licence": "Esri World Imagery (daylight aerial)",
    "endpoint": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/",
    "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "na_east_wide",
+   "z": 6,
+   "bbox": [
+    -102.0,
+    28.0,
+    -60.0,
+    54.0
+   ],
+   "file": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/na_east_wide.jpg",
+   "land_mask": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/na_east_wide_land.png",
+   "wp": 16384,
+   "ox": 3550,
+   "oy": 5261,
+   "w": 1911,
+   "h": 1603,
+   "ppd_lat": 60.30281356396368,
+   "layer": "BlueMarble_ShadedRelief_Bathymetry",
+   "source": "gibs",
+   "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/",
+   "licence": "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "na_east",
+   "z": 7,
+   "bbox": [
+    -90.0,
+    38.0,
+    -68.0,
+    49.0
+   ],
+   "file": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/na_east.jpg",
+   "land_mask": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/na_east_land.png",
+   "wp": 32768,
+   "ox": 8192,
+   "oy": 11253,
+   "w": 2002,
+   "h": 1387,
+   "ppd_lat": 125.4830965356513,
+   "layer": "BlueMarble_ShadedRelief_Bathymetry",
+   "source": "gibs",
+   "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/",
+   "licence": "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "eu_wide",
+   "z": 6,
+   "bbox": [
+    -28.0,
+    30.0,
+    30.0,
+    66.0
+   ],
+   "file": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/eu_wide.jpg",
+   "land_mask": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/eu_wide_land.png",
+   "wp": 16384,
+   "ox": 6918,
+   "oy": 4154,
+   "w": 2639,
+   "h": 2606,
+   "ppd_lat": 68.01528831383818,
+   "layer": "BlueMarble_ShadedRelief_Bathymetry",
+   "source": "gibs",
+   "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/",
+   "licence": "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "na_continent",
+   "z": 6,
+   "bbox": [
+    -135.0,
+    12.0,
+    -55.0,
+    72.0
+   ],
+   "file": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/na_continent.jpg",
+   "land_mask": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/na_continent_land.png",
+   "wp": 16384,
+   "ox": 2048,
+   "oy": 3387,
+   "w": 3641,
+   "h": 4255,
+   "ppd_lat": 61.241240671863515,
+   "layer": "BlueMarble_ShadedRelief_Bathymetry",
+   "source": "gibs",
+   "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/",
+   "licence": "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
   }
  ]
 }

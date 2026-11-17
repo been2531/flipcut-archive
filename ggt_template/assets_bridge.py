@@ -70,6 +70,13 @@ PLATE_LOOKS = {
               "coast": (108, 96, 74), "paper": (232, 219, 192),
               "grain": 0.035, "vignette": 0.24, "relief": 0.45,
               "source": "paint_sepia"},
+    # Aged paper map: the satellite relief is kept only as a stain under a
+    # warm sheet, with a heavier fibre grain than sepia. Any story can ask
+    # for plate.state "parchment".
+    "parchment": {"land": (214, 186, 138), "sea": (168, 176, 154),
+                  "coast": (92, 70, 46), "paper": (236, 214, 170),
+                  "grain": 0.055, "vignette": 0.28, "relief": 0.22,
+                  "source": "parchment preset"},
     "dark": {"land": (20, 23, 28), "sea": (6, 9, 14),
              "coast": (120, 132, 146), "relief": 0.85, "grain": 0.015,
              "vignette": 0.35, "source": "paint_dark"},
@@ -217,6 +224,9 @@ def plate_look(style: str, base: Image.Image, land: np.ndarray | None = None) ->
     if style == "sepia":
         paper = np.array(spec.get("paper"), np.float32)[None, None, :] / 255.0
         out = out * (0.82 + 0.18 * paper)
+    elif style == "parchment":
+        paper = np.array(spec.get("paper"), np.float32)[None, None, :]
+        out = out * 0.28 + paper * 0.72
     grid = spec.get("grid")
     if grid:
         g = max(8, int(spec.get("grid_px") or 96))
@@ -243,10 +253,26 @@ def plate_look(style: str, base: Image.Image, land: np.ndarray | None = None) ->
 IMAGE_ROOTS = ("graphics", "portraits", "portraits/cut", "QA", "emblems", "clouds")
 
 
+# Illustrated plates the owner supplies. Until the PNG is there, the period
+# bake of the same shot is the fallback.
+SCENE_FALLBACK = {
+    "illustrated/scene_charge.png": "period/diorama_charge.jpg",
+    "illustrated/scene_archers.png": "period/diorama_bows.jpg",
+    "illustrated/scene_village.png": "period/diorama_village.jpg",
+    "illustrated/scene_forest.png": "period/diorama_forest.jpg",
+    "illustrated/scene_stake.png": "period/diorama_stake.jpg",
+}
+
+
 def resolve_image(src: str) -> Path | None:
     """A real photo / archive still: workspace path, or relative to assets/."""
     if not src:
         return None
+    ill = ASSETS / "illustrated" / Path(src).name
+    if src.startswith("illustrated/") and ill.is_file():
+        return ill
+    if src in SCENE_FALLBACK:
+        src = SCENE_FALLBACK[src]
     p = Path(src)
     if p.is_absolute() and p.is_file():
         return p
