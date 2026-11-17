@@ -28,6 +28,7 @@ import premium_props
 import gv2
 import labels_v2
 import plate as plate_mod
+import stagecraft
 from gv2 import (H, W, WHITE, badge_sprite, caption_sprite, draw_leader, face,
                  flag_card, glyph_crown, glyph_guard, glyph_passport,
                  glyph_swords, paste, prop_white, region_rings, text_sprite,
@@ -201,16 +202,15 @@ def frame_plate(cam, state="sat", fills=(), t=0.0):
         if t < float(f.get("a", 0)) or t > float(f.get("b", 1e9)):
             continue
         alpha = float(f.get("alpha", 0.78))
-        a0 = float(f.get("a", 0))
-        b0 = float(f.get("b", 1e9))
-        if t - a0 < 0.18:
-            alpha *= max(0.0, (t - a0) / 0.18)
-        # ... and out again: a region that pops off on a single frame is the same
-        # jolt as one that pops on. (Darien 5.12 s: the blue North America fill
-        # was dropped by the beat change and the frame difference jumped 2.6 ->
-        # 10.8 -> 1.8.)
-        if b0 - t < 0.18:
-            alpha *= max(0.0, (b0 - t) / 0.18)
+        # A fill with `transfer` (or `from`) sweeps the new colour on instead of
+        # popping. `ease` lengthens the ordinary fade with smootherstep. The
+        # 0.18 s linear ramp stays for every fill that sets neither.
+        if f.get("transfer") or f.get("from"):
+            stagecraft.paint_transfer(fr, cam, f, t, _fill_polygon, _hex, region_rings)
+            layers.append("transfer:" + (f["region"] if isinstance(f["region"], str)
+                                         else str(f.get("name") or "inline")))
+            continue
+        alpha *= stagecraft.fill_fade(f, t)
         rings = region_rings(f["region"])
         col = _hex(f["col"])
         for ring in rings:
@@ -307,13 +307,13 @@ def check_fills(story):
 
 
 # ------------------------------------------------------------------ layout
-PRIO = {"hex_badge": 62, "flag_card": 60, "quote": 58, "inset": 57, "blast": 56,
+PRIO = {"medallion": 64, "hex_badge": 62, "flag_card": 60, "quote": 58, "inset": 57, "blast": 56,
         "eyes": 55, "archive": 54,
         "prop": 50, "crowd": 30, "chip": 46, "display": 44, "wordmark": 42,
         "number": 40, "label": 34, "capital": 26, "flash": 70,
         # map line-work sits under every piece of type: it is the subject, the
         # words are the reading of it
-        "route": 18, "measure": 36, "pulse": 48, "gauge": 52}
+        "route": 18, "measure": 36, "pulse": 48, "gauge": 52, "compare": 22}
 TEXT_KINDS = {"wordmark", "label", "display", "number", "chip", "capital"}
 # quote is drawn as a card of its own (its sprites are built in draw_overlays),
 # so it is a text element for collision purposes but not for the sprite pass.
@@ -538,9 +538,12 @@ def collect(story, tl, cam, t):
             if w is None:
                 continue
             out.append(dict(ov=ov, win=w, prio=PRIO.get(ov["kind"], 30),
-                            key=f"{b['id']}#{i:02d}"))
+                            key=f"{b['id']}#{i:02d}",
+                            hold=ov.get("enter") == "hold" or stagecraft.continuing(story, tl, ov)))
     out.sort(key=lambda o: (-o["prio"], o["win"][0]))
-    return out
+    # a pid that is already on screen from the previous beat must not be drawn
+    # twice across the join, and must not play its entrance again
+    return stagecraft.drop_superseded(out)
 
 
 def _label_sprite(text, fs, col, face_name):
@@ -683,14 +686,18 @@ def _text_for_main(ov, cam, scale=1.0):
     if kind == "number":
         # A numeral here is a cartouche mark on the map, not a UI badge: serif,
         # tracked open, white with a hairline, no colour plate behind it.
+        # The cartouche is fitted to the same 0.88 W cap as display type: a
+        # counted `$15,000,000` used to run off the left edge.
         fs = ov.get("size_h", 0.08) * H * scale * NUMBER_SCALE
         col = tuple(ov.get("col") or (255, 255, 255))
         grad = ((255, 255, 255), (222, 230, 240)) if col == (255, 255, 255) else None
         # the inverse plate is cream: a white numeral on it needs the hairline, and
         # a dark ink numeral needs the light halo instead
-        stroke = max(1, int(round(fs * (0.016 if col == (255, 255, 255) else 0.012))))
-        return _sprite(ov["text"], fs, col, NUMBER_FACE, stroke, TWO_TIER,
-                       tracking=0.02, grad=grad)
+        def _build(size, _col=col, _grad=grad):
+            stroke = max(1, int(round(size * (0.016 if _col == (255, 255, 255) else 0.012))))
+            return _sprite(ov["text"], size, _col, NUMBER_FACE, stroke, TWO_TIER,
+                           tracking=0.02, grad=_grad)
+        return _fit_sprite(ov["text"], fs, TEXT_MAX_W * W, _build, NUMBER_FACE, 0.02)
     if kind == "capital":
         fs = CAPITAL_FS * scale
         return _sprite(ov["text"], fs, (252, 250, 246), CAPITAL_FACE,
@@ -1191,7 +1198,7 @@ def build_plan(story, tl, cam):
     insts = []
     for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
         for i, ov in enumerate(b.get("overlays") or []):
-            if ov["kind"] in ("flash", "route", "measure"):
+            if ov["kind"] in ("flash", "route", "measure", "compare"):
                 continue
             a, b2 = _frames_of(ov, tb)
             if b2 is None:
@@ -1365,6 +1372,18 @@ def build_plan(story, tl, cam):
             else:
                 pl.update(mode="screen", x=c[1], y=c[2])
 
+        elif kind == "medallion":
+            spr = stagecraft.medallion_from(ov)
+            if spr is None:
+                continue
+            pl["spr"] = spr
+            base = _anchor(ov, mid)
+            cands = [("screen", base[0], base[1])] + \
+                [("screen", a, b_) for _, a, b_ in _nudge_cands(ov, spr, base, win, cam)]
+            c, _wv = _best_candidate(ov, spr, cands, win, planned, cam)
+            if c is None:
+                c = cands[0]
+            pl.update(mode="screen", x=c[1], y=c[2], spr=spr)
         else:
             # devices: their authored geo (or position) is the design; they keep it
             if kind == "prop" and ov.get("place") == "auto":
@@ -1449,7 +1468,7 @@ def layout(items, cam, t):
     for it in items:
         ov = it["ov"]
         kind = ov["kind"]
-        if kind in ("route", "measure"):
+        if kind in ("route", "measure", "compare"):
             # Geo line-work is projected at draw time and claims no text pixels:
             # a full-frame box here would make the overlap audit report every
             # caption as colliding with the highway.
@@ -1477,8 +1496,11 @@ def layout(items, cam, t):
             if spr is None:
                 it["drop_reason"] = "nosprite"
                 continue
-        elif kind in ("inset", "archive"):
-            spr = (pl or {}).get("spr") or _media_sprite(ov)
+        elif kind in ("inset", "archive", "medallion"):
+            if kind == "medallion":
+                spr = (pl or {}).get("spr") or stagecraft.medallion_from(ov)
+            else:
+                spr = (pl or {}).get("spr") or _media_sprite(ov)
             if spr is None:
                 it["drop_reason"] = "nosprite"
                 continue
@@ -1989,6 +2011,9 @@ def draw_route(fr, ov, cam, t, a, b, al):
                         fill=(255, 255, 255, int(252 * al)),
                         width=max(3, int(r * 0.17 * float(ov.get("x_w", 1.0)))))
             n_drawn += 1
+    if ov.get("flow") or ov.get("stations") or ov.get("caps"):
+        n_drawn += stagecraft.dress_route(fr, ov, cam, t, a, rec, col, w, al,
+                                           f if reveal > 0 else 1.0)
     return n_drawn
 
 
@@ -2124,7 +2149,11 @@ def draw_overlays(items, fr, cam, t):
         # danger bloom) cannot materialise in 0.15 s: the frame difference jumps
         # from 0.3 to 13 in one frame and the eye reads a flash-cut. Those two
         # carry a longer authored fade.
-        al = _fade_in(t, a, float(ov.get("fade_in", 0.15)))
+        if it.get("hold"):
+            # carried across a cut: already on screen, so no entrance fade
+            al = 1.0
+        else:
+            al = _fade_in(t, a, float(ov.get("fade_in", 0.15)))
         if b is not None:
             al *= _fade_out(t, b, 0.18)
         if al <= 0.02:
@@ -2134,6 +2163,9 @@ def draw_overlays(items, fr, cam, t):
         if kind == "route":
             drawn += draw_route(fr, ov, cam, t, a, b, al) or 0
             continue
+        if kind == "compare":
+            drawn += stagecraft.draw_compare(fr, ov, cam, t, a, al) or 0
+            continue
         if kind == "danger":
             drawn += draw_danger(fr, ov, cam, t, a, b, al) or 0
             continue
@@ -2141,7 +2173,11 @@ def draw_overlays(items, fr, cam, t):
             drawn += draw_measure(fr, ov, cam, t, a, b, al) or 0
             continue
         if kind in ("wordmark", "label", "display", "chip", "number", "capital"):
-            p = _settle((t - a) / 0.34, 0.10)
+            if kind == "number" and ov.get("count"):
+                live = dict(ov)
+                live["text"] = stagecraft.count_text(ov, t, a)
+                spr = _text_for(live, cam) or spr
+            p = _settle((t - a) / 0.34, 0.10) if not it.get("hold") else 1.0
             if kind == "capital" and it.get("dot"):
                 dx_, dy_ = it["dot"]
                 d0 = ImageDraw.Draw(fr)
@@ -2219,10 +2255,26 @@ def draw_overlays(items, fr, cam, t):
             paste(fr, spr, x, y, al=al, sc=sc)
             drawn += 1
             continue
+        if kind == "medallion":
+            spr = it.get("spr") or stagecraft.medallion_from(ov)
+            if spr is None:
+                continue
+            p = 1.0 if it.get("hold") else _settle((t - a) / 0.42, 0.08)
+            sc = 0.86 + 0.14 * p
+            x, y = _clamp_pt(x, y, spr.width * sc, spr.height * sc, margin=8.0)
+            paste(fr, spr, x, y, al=al, sc=sc)
+            drawn += 1
+            continue
         if kind == "prop":
             h_px = ov.get("h", 0.09) * H
             ic = str(ov.get("icon") or "")
             yaw = int(ov.get("yaw", 0) or 0)
+            heading = None
+            if ov.get("ride"):
+                x, y, heading = stagecraft.ride_screen(ov["ride"], cam, t, a)
+                yaw = stagecraft.yaw_bin(heading)
+                if ov.get("sea"):
+                    x, y = stagecraft.berth(x, y, stagecraft.land_mask(cam))
             if ic == "swords":
                 spr = glyph_swords(int(h_px))
             elif premium_props.path(ic, yaw):
@@ -2245,9 +2297,18 @@ def draw_overlays(items, fr, cam, t):
                                                     tuple(ov.get("col", WHITE)), yaw))
             if spr is None:
                 continue
-            # pop with bounce on the `popb` SFX onset, then a slight idle bob
-            sc_, bob = premium_props.entrance(t, a, sum(map(ord, ic)) % 7)
-            x, y = _clamp_pt(x, y, spr.width, spr.height)
+            # pop with bounce on the `popb` SFX onset, then a slight idle bob.
+            # A continued pid (`enter: hold`) is already in the shot: no re-pop.
+            # `rise` eases up from below instead of scaling in from nothing.
+            if it.get("hold") or ov.get("enter") == "hold":
+                sc_, bob = 1.0, 0.0
+            elif ov.get("enter") == "rise":
+                u = stagecraft.smoother((t - a) / 0.36)
+                sc_, bob = 1.0, (1.0 - u) * 42.0
+            else:
+                sc_, bob = premium_props.entrance(t, a, sum(map(ord, ic)) % 7)
+            if not ov.get("ride"):
+                x, y = _clamp_pt(x, y, spr.width, spr.height)
             paste(fr, spr, x, y + bob, al=al, sc=sc_)
             drawn += 1
             continue

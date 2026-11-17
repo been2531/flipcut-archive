@@ -197,3 +197,27 @@
 - beat `tts` — pronunciation respelling with the same words as `say` (`Seoul` -> `Soul`); captions/alignment keep `say`.
 - Alignment: Whisper digits the script spells out (`230` vs `two hundred and thirty`) are expanded before matching,
   and when the long-form pass matches < 90 % of words, takes are transcribed one by one and the better alignment wins.
+
+## Stagecraft (`v2core/stagecraft.py`)
+
+Opt-in. Stories that omit these fields render as before. Each one has a QC gate
+(`TRANSFER_EASE`, `COUNT_EASE`, `MEDALLION_RING`, `COMPARE_SLIDE`, `RIDE_ALONG`,
+`SEA_BERTH`, `PROP_PERSIST`, `ROUTE_STATIONS`, `STAGE_EXIT`).
+
+| Field | Where | What it does |
+|---|---|---|
+| `plate.fills[].transfer` | `{dur, dir}` `dir` = east/west/north/south/radial | The new `col` sweeps on over `ease` seconds. `from` is the colour already there (a territory changing hands). |
+| `plate.fills[].ease` | seconds | Smootherstep fade in and out, instead of the 0.18 s linear ramp. |
+| `number.count` | `{from, to, dur, fmt}` | Digits climb. `fmt`: `money`, `cents`, `year`, `compact`, `tenth`, `group`. The last frame shows `text`. |
+| `medallion` | `src`, `name`, `size` (share of W), optional `crop` [x,y,w,h] | Circular portrait, white ring, shadow, name pill. `src` is under `assets/`. |
+| `compare` | `src`, `onto`, `col`, `slide`, `detach`, `fit`, `area` | Lifts `src` (region, `Africa`, or inline rings) and slides it onto `onto`. Default keeps screen scale. `area` divides out Mercator stretch (`cos lat`) so the shape shows its true size. `fit` (share of frame height) is a symbolic cutout. |
+| `prop.ride` | `{pts, dur, delay}` | The prop travels the polyline. `enter`: `pop` (default), `rise`, or `hold`. |
+| `prop.sea` | true | A maritime prop is stepped off land (`berth`) before it is drawn. |
+| `prop.pid` | string | The same id across abutting windows does not re-pop (`enter` becomes `hold`). `STAGE_EXIT` requires `b`. |
+| `route.flow` | true | Chevrons march along the revealed stroke. |
+| `route.stations` | `[{geo, label}]` | Discs light when the draw head reaches them. `caps: true` adds the two endpoints. |
+| `route.reveal` | seconds | Draw-on time. Stations follow this head. |
+
+Silent clock, when `ggt.py narrate` cannot run: `stagecraft.silent_timeline(story)` writes `out/master_timeline.json` from the clauses (no TTS). Then `ggt.py render <ep> --start --end --join`.
+
+New schema codes: `E_OV_COMPARE`, `E_OV_RIDE`, `E_OV_COUNT`. A medallion with no `src` reuses `E_OV_SRC`.

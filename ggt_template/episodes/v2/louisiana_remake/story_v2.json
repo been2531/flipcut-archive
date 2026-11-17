@@ -1,0 +1,2288 @@
+{
+ "id": "louisiana_1803_remake",
+ "title": "How the republic bought Louisiana",
+ "format": "60s",
+ "cam_range": "authored",
+ "prop_density": 0,
+ "projection": {
+  "xs": 1.35
+ },
+ "grade": {
+  "land": [
+   188,
+   164,
+   114
+  ],
+  "sea": [
+   72,
+   142,
+   150
+  ]
+ },
+ "cam_policy": {
+  "long_hold_s": 8.0,
+  "sub_gap_s": 4.5,
+  "sub_max": 1,
+  "burst_max": 1.2,
+  "burst_min": 0.4,
+  "target_dv": 2.2,
+  "target_zj": 1.0,
+  "size": true
+ },
+ "subjects": [
+  "France",
+  "Canada",
+  "Mexico",
+  "Haiti"
+ ],
+ "ref_stats": {
+  "duration": 101.0,
+  "hard_cuts": 8,
+  "zoom_range_x": 8.0,
+  "wpm_windows": [
+   [
+    0,
+    160
+   ],
+   [
+    10,
+    158
+   ],
+   [
+    20,
+    162
+   ],
+   [
+    30,
+    155
+   ],
+   [
+    40,
+    160
+   ],
+   [
+    50,
+    158
+   ]
+  ],
+  "note": "BmNSUb8HxCA contact sheet at 2.5s. Narration rewritten. yt-dlp blocked; clock is silent_timeline."
+ },
+ "sources": [
+  "NARA, Louisiana Purchase Treaty, 30 April 1803: 828,000 square miles, $15 million, about 4 cents an acre",
+  "Office of the Historian, Louisiana Purchase: Monroe and Livingston were sent for New Orleans, offered the whole",
+  "Portrait: Jacques-Louis David, Napoleon in his study, 1812, public domain",
+  "Portrait: Rembrandt Peale, Thomas Jefferson, 1800, public domain"
+ ],
+ "basemap": {
+  "plates": [
+   "world_z4"
+  ]
+ },
+ "autodirect": {
+  "props": false
+ },
+ "beats": [
+  {
+   "id": "b01_envoys",
+   "role": "hook",
+   "say": "Jefferson sent two envoys out across the Atlantic.",
+   "clauses": [
+    {
+     "say": "Jefferson sent two envoys",
+     "cap": "two envoys sail"
+    },
+    {
+     "say": "out across the Atlantic.",
+     "cap": "across the Atlantic"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.05,
+      -79.5,
+      36.5,
+      26,
+      "glide"
+     ],
+     [
+      1.45,
+      -74.0,
+      38.2,
+      22,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": [
+       [
+        [
+         -81.6,
+         30.8
+        ],
+        [
+         -80.6,
+         32.2
+        ],
+        [
+         -79.2,
+         33.4
+        ],
+        [
+         -77.8,
+         34.4
+        ],
+        [
+         -75.6,
+         35.6
+        ],
+        [
+         -75.4,
+         37.6
+        ],
+        [
+         -74.8,
+         39.2
+        ],
+        [
+         -73.6,
+         40.8
+        ],
+        [
+         -70.8,
+         42.2
+        ],
+        [
+         -69.8,
+         43.8
+        ],
+        [
+         -67.0,
+         45.2
+        ],
+        [
+         -67.6,
+         47.3
+        ],
+        [
+         -70.2,
+         47.2
+        ],
+        [
+         -72.4,
+         45.0
+        ],
+        [
+         -75.2,
+         44.2
+        ],
+        [
+         -78.4,
+         43.6
+        ],
+        [
+         -82.2,
+         45.6
+        ],
+        [
+         -84.8,
+         46.5
+        ],
+        [
+         -89.2,
+         48.0
+        ],
+        [
+         -90.2,
+         46.8
+        ],
+        [
+         -89.6,
+         43.2
+        ],
+        [
+         -91.0,
+         40.2
+        ],
+        [
+         -90.1,
+         37.6
+        ],
+        [
+         -89.3,
+         35.2
+        ],
+        [
+         -89.1,
+         32.6
+        ],
+        [
+         -88.3,
+         30.4
+        ],
+        [
+         -85.4,
+         30.2
+        ],
+        [
+         -83.2,
+         30.4
+        ],
+        [
+         -81.6,
+         30.8
+        ]
+       ]
+      ],
+      "col": "#3EC8D8",
+      "a": 0.15,
+      "b": 8.4,
+      "alpha": 0.62,
+      "why": "the republic they sailed from",
+      "name": "United States 1803",
+      "ease": 0.7
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "USA",
+     "geo": [
+      -80.2,
+      37.5
+     ],
+     "a": 0.35,
+     "b": 3.2
+    },
+    {
+     "kind": "medallion",
+     "src": "portraits/jefferson_peale_1800.jpg",
+     "name": "JEFFERSON",
+     "size": 0.22,
+     "crop": [
+      0.08,
+      0.0,
+      0.84,
+      0.7
+     ],
+     "pos": [
+      0.28,
+      0.42
+     ],
+     "a": 0.4,
+     "b": 2.7
+    },
+    {
+     "kind": "prop",
+     "icon": "warship",
+     "h": 0.15,
+     "pid": "envoy",
+     "sea": true,
+     "enter": "rise",
+     "geo": [
+      -75.2,
+      36.6
+     ],
+     "ride": {
+      "pts": [
+       [
+        -75.2,
+        36.6
+       ],
+       [
+        -73.2,
+        37.4
+       ],
+       [
+        -70.8,
+        38.6
+       ]
+      ],
+      "dur": 2.8
+     },
+     "a": 0.35,
+     "b": 3.4
+    }
+   ],
+   "t_hint": [
+    0.08,
+    3.497
+   ]
+  },
+  {
+   "id": "b02_crossing",
+   "role": "setup",
+   "say": "The ship kept west-to-east, and the coast fell behind.",
+   "clauses": [
+    {
+     "say": "The ship kept west to east,",
+     "cap": "the ship keeps on"
+    },
+    {
+     "say": "and the coast fell behind.",
+     "cap": "the coast falls behind"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.35,
+      -60.0,
+      40.2,
+      18,
+      "glide"
+     ],
+     [
+      2.1,
+      -30.0,
+      45.5,
+      20,
+      "glide"
+     ],
+     [
+      3.6,
+      -10.0,
+      46.0,
+      16,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "warship",
+     "h": 0.15,
+     "pid": "envoy",
+     "sea": true,
+     "enter": "hold",
+     "geo": [
+      -70.8,
+      38.6
+     ],
+     "ride": {
+      "pts": [
+       [
+        -70.8,
+        38.6
+       ],
+       [
+        -60.0,
+        40.2
+       ],
+       [
+        -46.0,
+        43.2
+       ],
+       [
+        -30.0,
+        46.0
+       ],
+       [
+        -16.0,
+        47.2
+       ],
+       [
+        -7.5,
+        46.0
+       ],
+       [
+        -4.6,
+        45.0
+       ]
+      ],
+      "dur": 4.0
+     },
+     "a": 0.05,
+     "b": 4.5
+    }
+   ],
+   "t_hint": [
+    3.797,
+    8.391
+   ]
+  },
+  {
+   "id": "b03_paris",
+   "role": "setup",
+   "say": "They came ashore to bargain with Napoleon.",
+   "clauses": [
+    {
+     "say": "They came ashore to bargain",
+     "cap": "ashore to bargain"
+    },
+    {
+     "say": "with Napoleon.",
+     "cap": "with Napoleon"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.08,
+      2.4,
+      46.4,
+      16,
+      "cut"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "France",
+      "col": "#2E5FD6",
+      "a": 0.05,
+      "b": 9.5,
+      "alpha": 0.62,
+      "why": "the court that owned the river",
+      "ease": 0.6
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "France",
+     "region": "France",
+     "a": 0.3,
+     "b": 3.0
+    },
+    {
+     "kind": "medallion",
+     "src": "portraits/napoleon_david_tuileries.jpg",
+     "name": "NAPOLEON",
+     "size": 0.24,
+     "crop": [
+      0.33,
+      0.0,
+      0.34,
+      0.2
+     ],
+     "pos": [
+      0.74,
+      0.4
+     ],
+     "a": 0.4,
+     "b": 9.2,
+     "pid": "napoleon"
+    },
+    {
+     "kind": "medallion",
+     "src": "portraits/jefferson_peale_1800.jpg",
+     "name": "JEFFERSON",
+     "size": 0.2,
+     "crop": [
+      0.08,
+      0.0,
+      0.84,
+      0.7
+     ],
+     "pos": [
+      0.24,
+      0.46
+     ],
+     "a": 0.55,
+     "b": 6.4,
+     "pid": "jefferson"
+    }
+   ],
+   "t_hint": [
+    8.691,
+    11.832
+   ]
+  },
+  {
+   "id": "b04_harbour",
+   "role": "setup",
+   "say": "The brief was one harbour, and ten million dollars.",
+   "clauses": [
+    {
+     "say": "The brief was one harbour,",
+     "cap": "one harbour"
+    },
+    {
+     "say": "and ten million dollars.",
+     "cap": "ten million dollars"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.25,
+      3.2,
+      46.8,
+      13,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "$10,000,000",
+     "sub": "FOR ONE PORT",
+     "count": {
+      "from": 0,
+      "to": 10000000,
+      "dur": 1.15,
+      "fmt": "money"
+     },
+     "size_h": 0.07,
+     "pos": [
+      0.5,
+      0.2
+     ],
+     "a": 0.25,
+     "b": 3.0
+    }
+   ],
+   "t_hint": [
+    12.132,
+    15.941
+   ]
+  },
+  {
+   "id": "b05_offer",
+   "role": "turn",
+   "say": "He set the whole territory down beside the offer.",
+   "clauses": [
+    {
+     "say": "He set the whole territory",
+     "cap": "the whole territory"
+    },
+    {
+     "say": "down beside the offer.",
+     "cap": "beside the offer"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.3,
+      4.0,
+      46.2,
+      15,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "compare",
+     "src": [
+      [
+       [
+        -89.4,
+        29.1
+       ],
+       [
+        -89.2,
+        31.2
+       ],
+       [
+        -90.6,
+        33.4
+       ],
+       [
+        -91.3,
+        35.4
+       ],
+       [
+        -90.1,
+        38.2
+       ],
+       [
+        -89.8,
+        42.4
+       ],
+       [
+        -89.4,
+        47.2
+       ],
+       [
+        -97.0,
+        49.0
+       ],
+       [
+        -106.0,
+        49.0
+       ],
+       [
+        -114.0,
+        49.0
+       ],
+       [
+        -111.5,
+        42.5
+       ],
+       [
+        -108.5,
+        37.2
+       ],
+       [
+        -105.5,
+        32.2
+       ],
+       [
+        -102.8,
+        29.2
+       ],
+       [
+        -97.2,
+        25.9
+       ],
+       [
+        -93.6,
+        29.2
+       ],
+       [
+        -91.0,
+        29.0
+       ],
+       [
+        -89.4,
+        29.1
+       ]
+      ]
+     ],
+     "onto": [
+      [
+       [
+        7.2,
+        46.2
+       ],
+       [
+        10.4,
+        46.2
+       ],
+       [
+        8.8,
+        48.6
+       ]
+      ]
+     ],
+     "col": "#2E5FD6",
+     "fit": 0.3,
+     "detach": 0.2,
+     "slide": 1.0,
+     "a": 0.2,
+     "b": 3.2
+    },
+    {
+     "kind": "label",
+     "text": "LOUISIANA",
+     "geo": [
+      8.6,
+      44.8
+     ],
+     "a": 0.9,
+     "b": 3.0
+    }
+   ],
+   "t_hint": [
+    16.241,
+    20.05
+   ]
+  },
+  {
+   "id": "b06_continent",
+   "role": "turn",
+   "say": "Back home it was a continent sitting on the young republic.",
+   "clauses": [
+    {
+     "say": "Back home it was a continent",
+     "cap": "a whole continent"
+    },
+    {
+     "say": "sitting on the young republic.",
+     "cap": "on the republic"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.08,
+      -98.0,
+      40.0,
+      50,
+      "cut"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#D23C3C",
+      "a": 0.1,
+      "b": 6.6,
+      "alpha": 0.62,
+      "why": "British North America, labelled on the wide map",
+      "ease": 0.8
+     },
+     {
+      "region": [
+       [
+        [
+         -81.6,
+         30.8
+        ],
+        [
+         -80.6,
+         32.2
+        ],
+        [
+         -79.2,
+         33.4
+        ],
+        [
+         -77.8,
+         34.4
+        ],
+        [
+         -75.6,
+         35.6
+        ],
+        [
+         -75.4,
+         37.6
+        ],
+        [
+         -74.8,
+         39.2
+        ],
+        [
+         -73.6,
+         40.8
+        ],
+        [
+         -70.8,
+         42.2
+        ],
+        [
+         -69.8,
+         43.8
+        ],
+        [
+         -67.0,
+         45.2
+        ],
+        [
+         -67.6,
+         47.3
+        ],
+        [
+         -70.2,
+         47.2
+        ],
+        [
+         -72.4,
+         45.0
+        ],
+        [
+         -75.2,
+         44.2
+        ],
+        [
+         -78.4,
+         43.6
+        ],
+        [
+         -82.2,
+         45.6
+        ],
+        [
+         -84.8,
+         46.5
+        ],
+        [
+         -89.2,
+         48.0
+        ],
+        [
+         -90.2,
+         46.8
+        ],
+        [
+         -89.6,
+         43.2
+        ],
+        [
+         -91.0,
+         40.2
+        ],
+        [
+         -90.1,
+         37.6
+        ],
+        [
+         -89.3,
+         35.2
+        ],
+        [
+         -89.1,
+         32.6
+        ],
+        [
+         -88.3,
+         30.4
+        ],
+        [
+         -85.4,
+         30.2
+        ],
+        [
+         -83.2,
+         30.4
+        ],
+        [
+         -81.6,
+         30.8
+        ]
+       ]
+      ],
+      "col": "#3EC8D8",
+      "a": 0.15,
+      "b": 6.6,
+      "alpha": 0.62,
+      "why": "the United States as it stood in 1803",
+      "name": "United States 1803",
+      "ease": 0.8
+     },
+     {
+      "region": "Mexico",
+      "col": "#E08A32",
+      "a": 0.2,
+      "b": 6.6,
+      "alpha": 0.62,
+      "why": "Spanish land on the southern flank",
+      "ease": 0.8
+     },
+     {
+      "region": [
+       [
+        [
+         -89.4,
+         29.1
+        ],
+        [
+         -89.2,
+         31.2
+        ],
+        [
+         -90.6,
+         33.4
+        ],
+        [
+         -91.3,
+         35.4
+        ],
+        [
+         -90.1,
+         38.2
+        ],
+        [
+         -89.8,
+         42.4
+        ],
+        [
+         -89.4,
+         47.2
+        ],
+        [
+         -97.0,
+         49.0
+        ],
+        [
+         -106.0,
+         49.0
+        ],
+        [
+         -114.0,
+         49.0
+        ],
+        [
+         -111.5,
+         42.5
+        ],
+        [
+         -108.5,
+         37.2
+        ],
+        [
+         -105.5,
+         32.2
+        ],
+        [
+         -102.8,
+         29.2
+        ],
+        [
+         -97.2,
+         25.9
+        ],
+        [
+         -93.6,
+         29.2
+        ],
+        [
+         -91.0,
+         29.0
+        ],
+        [
+         -89.4,
+         29.1
+        ]
+       ]
+      ],
+      "col": "#2E5FD6",
+      "a": 0.35,
+      "b": 6.4,
+      "alpha": 0.62,
+      "why": "French Louisiana before the sale",
+      "name": "Louisiana",
+      "ease": 0.9
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Britain",
+     "region": "Canada",
+     "a": 0.45,
+     "b": 3.1
+    },
+    {
+     "kind": "label",
+     "text": "USA",
+     "geo": [
+      -80.5,
+      37.2
+     ],
+     "a": 0.55,
+     "b": 3.1
+    },
+    {
+     "kind": "label",
+     "text": "Spain",
+     "geo": [
+      -102.5,
+      24.5
+     ],
+     "a": 0.65,
+     "b": 3.1
+    },
+    {
+     "kind": "label",
+     "text": "Louisiana",
+     "geo": [
+      -100,
+      38
+     ],
+     "a": 0.8,
+     "b": 3.1
+    }
+   ],
+   "t_hint": [
+    20.35,
+    24.944
+   ]
+  },
+  {
+   "id": "b07_huge",
+   "role": "turn",
+   "say": "Larger than the country that had hoped to buy a city.",
+   "clauses": [
+    {
+     "say": "Larger than the country",
+     "cap": "larger than the country"
+    },
+    {
+     "say": "that had hoped to buy a city.",
+     "cap": "that wanted a city"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.3,
+      -99.0,
+      40.5,
+      48,
+      "glide"
+     ],
+     [
+      1.6,
+      -96.0,
+      38.5,
+      44,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "display",
+     "text": "HUGE",
+     "sub": "THE TERRITORY",
+     "size_h": 0.08,
+     "pos": [
+      0.5,
+      0.18
+     ],
+     "a": 0.3,
+     "b": 2.8
+    }
+   ],
+   "t_hint": [
+    25.244,
+    29.838
+   ]
+  },
+  {
+   "id": "b08_haiti",
+   "role": "setup",
+   "say": "The wealth that paid for it sat on Saint-Domingue.",
+   "clauses": [
+    {
+     "say": "The wealth that paid for it",
+     "cap": "the wealth"
+    },
+    {
+     "say": "sat on Saint-Domingue.",
+     "cap": "on Saint-Domingue"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.08,
+      -72.3,
+      19.0,
+      14,
+      "cut"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Haiti",
+      "col": "#2E5FD6",
+      "a": 0.1,
+      "b": 6.2,
+      "alpha": 0.62,
+      "why": "Saint-Domingue, the island the fleet was sent to hold",
+      "ease": 0.6
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Saint-Domingue",
+     "geo": [
+      -72.3,
+      19.0
+     ],
+     "a": 0.35,
+     "b": 3.0
+    },
+    {
+     "kind": "prop",
+     "icon": "palm_a",
+     "h": 0.11,
+     "geo": [
+      -73.4,
+      18.6
+     ],
+     "enter": "rise",
+     "a": 0.4,
+     "b": 6.0,
+     "pid": "palm"
+    },
+    {
+     "kind": "prop",
+     "icon": "palm_b",
+     "h": 0.1,
+     "geo": [
+      -71.2,
+      19.4
+     ],
+     "enter": "rise",
+     "a": 0.7,
+     "b": 6.0
+    }
+   ],
+   "t_hint": [
+    30.138,
+    33.947
+   ]
+  },
+  {
+   "id": "b09_barrels",
+   "role": "setup",
+   "say": "Sugar and barrels, and an army that never held.",
+   "clauses": [
+    {
+     "say": "Sugar and barrels,",
+     "cap": "sugar and barrels"
+    },
+    {
+     "say": "and an army that never held.",
+     "cap": "an army that failed"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.3,
+      -72.6,
+      18.7,
+      12,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "barrel_wood",
+     "h": 0.09,
+     "geo": [
+      -72.9,
+      18.9
+     ],
+     "enter": "rise",
+     "a": 0.25,
+     "b": 2.8
+    },
+    {
+     "kind": "prop",
+     "icon": "barrel_wood_b",
+     "h": 0.08,
+     "geo": [
+      -71.8,
+      19.1
+     ],
+     "enter": "rise",
+     "a": 0.55,
+     "b": 2.8
+    }
+   ],
+   "t_hint": [
+    34.247,
+    38.056
+   ]
+  },
+  {
+   "id": "b10_fleet",
+   "role": "turn",
+   "say": "A fleet left France to take the island back.",
+   "clauses": [
+    {
+     "say": "A fleet left France",
+     "cap": "a fleet left France"
+    },
+    {
+     "say": "to take the island back.",
+     "cap": "to take it back"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.08,
+      -4.0,
+      46.0,
+      18,
+      "cut"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "France",
+      "col": "#2E5FD6",
+      "a": -0.2,
+      "b": 3.2,
+      "alpha": 0.62,
+      "why": "carried: the fleet sails from this coast",
+      "ease": 0.4
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "warship",
+     "h": 0.13,
+     "sea": true,
+     "enter": "rise",
+     "pid": "fleet1",
+     "geo": [
+      -5.2,
+      45.6
+     ],
+     "ride": {
+      "pts": [
+       [
+        -5.2,
+        45.6
+       ],
+       [
+        -10.5,
+        43.6
+       ],
+       [
+        -16.5,
+        40.2
+       ],
+       [
+        -24.0,
+        35.5
+       ]
+      ],
+      "dur": 2.4
+     },
+     "a": 0.2,
+     "b": 3.0
+    },
+    {
+     "kind": "prop",
+     "icon": "warship",
+     "h": 0.11,
+     "sea": true,
+     "enter": "rise",
+     "pid": "fleet2",
+     "geo": [
+      -5.2,
+      45.6
+     ],
+     "ride": {
+      "pts": [
+       [
+        -5.2,
+        45.6
+       ],
+       [
+        -10.5,
+        43.6
+       ],
+       [
+        -16.5,
+        40.2
+       ],
+       [
+        -24.0,
+        35.5
+       ]
+      ],
+      "dur": 2.4,
+      "delay": 0.28
+     },
+     "a": 0.2,
+     "b": 3.0
+    },
+    {
+     "kind": "prop",
+     "icon": "warship",
+     "h": 0.1,
+     "sea": true,
+     "enter": "rise",
+     "pid": "fleet3",
+     "geo": [
+      -5.2,
+      45.6
+     ],
+     "ride": {
+      "pts": [
+       [
+        -5.2,
+        45.6
+       ],
+       [
+        -10.5,
+        43.6
+       ],
+       [
+        -16.5,
+        40.2
+       ],
+       [
+        -24.0,
+        35.5
+       ]
+      ],
+      "dur": 2.4,
+      "delay": 0.5
+     },
+     "a": 0.2,
+     "b": 3.0
+    }
+   ],
+   "t_hint": [
+    38.356,
+    42.165
+   ]
+  },
+  {
+   "id": "b11_river",
+   "role": "turn",
+   "say": "Without the island, the river was the prize.",
+   "clauses": [
+    {
+     "say": "Without the island,",
+     "cap": "without the island"
+    },
+    {
+     "say": "the river was the prize.",
+     "cap": "the river was the prize"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.08,
+      -91.5,
+      34.5,
+      22,
+      "cut"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": [
+       [
+        [
+         -89.4,
+         29.1
+        ],
+        [
+         -89.2,
+         31.2
+        ],
+        [
+         -90.6,
+         33.4
+        ],
+        [
+         -91.3,
+         35.4
+        ],
+        [
+         -90.1,
+         38.2
+        ],
+        [
+         -89.8,
+         42.4
+        ],
+        [
+         -89.4,
+         47.2
+        ],
+        [
+         -97.0,
+         49.0
+        ],
+        [
+         -106.0,
+         49.0
+        ],
+        [
+         -114.0,
+         49.0
+        ],
+        [
+         -111.5,
+         42.5
+        ],
+        [
+         -108.5,
+         37.2
+        ],
+        [
+         -105.5,
+         32.2
+        ],
+        [
+         -102.8,
+         29.2
+        ],
+        [
+         -97.2,
+         25.9
+        ],
+        [
+         -93.6,
+         29.2
+        ],
+        [
+         -91.0,
+         29.0
+        ],
+        [
+         -89.4,
+         29.1
+        ]
+       ]
+      ],
+      "col": "#2E5FD6",
+      "a": 0.05,
+      "b": 6.4,
+      "alpha": 0.62,
+      "why": "Louisiana still French while the river is drawn",
+      "name": "Louisiana",
+      "ease": 0.5
+     },
+     {
+      "region": [
+       [
+        [
+         -81.6,
+         30.8
+        ],
+        [
+         -80.6,
+         32.2
+        ],
+        [
+         -79.2,
+         33.4
+        ],
+        [
+         -77.8,
+         34.4
+        ],
+        [
+         -75.6,
+         35.6
+        ],
+        [
+         -75.4,
+         37.6
+        ],
+        [
+         -74.8,
+         39.2
+        ],
+        [
+         -73.6,
+         40.8
+        ],
+        [
+         -70.8,
+         42.2
+        ],
+        [
+         -69.8,
+         43.8
+        ],
+        [
+         -67.0,
+         45.2
+        ],
+        [
+         -67.6,
+         47.3
+        ],
+        [
+         -70.2,
+         47.2
+        ],
+        [
+         -72.4,
+         45.0
+        ],
+        [
+         -75.2,
+         44.2
+        ],
+        [
+         -78.4,
+         43.6
+        ],
+        [
+         -82.2,
+         45.6
+        ],
+        [
+         -84.8,
+         46.5
+        ],
+        [
+         -89.2,
+         48.0
+        ],
+        [
+         -90.2,
+         46.8
+        ],
+        [
+         -89.6,
+         43.2
+        ],
+        [
+         -91.0,
+         40.2
+        ],
+        [
+         -90.1,
+         37.6
+        ],
+        [
+         -89.3,
+         35.2
+        ],
+        [
+         -89.1,
+         32.6
+        ],
+        [
+         -88.3,
+         30.4
+        ],
+        [
+         -85.4,
+         30.2
+        ],
+        [
+         -83.2,
+         30.4
+        ],
+        [
+         -81.6,
+         30.8
+        ]
+       ]
+      ],
+      "col": "#3EC8D8",
+      "a": 0.1,
+      "b": 6.4,
+      "alpha": 0.62,
+      "why": "the republic pressed against that river",
+      "name": "United States 1803",
+      "ease": 0.5
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -90.18,
+       38.63
+      ],
+      [
+       -90.1,
+       36.4
+      ],
+      [
+       -90.5,
+       34.2
+      ],
+      [
+       -91.15,
+       32.4
+      ],
+      [
+       -90.85,
+       30.5
+      ],
+      [
+       -90.07,
+       29.95
+      ]
+     ],
+     "col": "#F2C14E",
+     "w": 0.008,
+     "reveal": 1.5,
+     "flow": true,
+     "stations": [
+      {
+       "geo": [
+        -90.18,
+        38.63
+       ],
+       "label": "ST. LOUIS"
+      },
+      {
+       "geo": [
+        -90.07,
+        29.95
+       ],
+       "label": "NEW ORLEANS"
+      }
+     ],
+     "a": 0.25,
+     "b": 6.6
+    },
+    {
+     "kind": "prop",
+     "icon": "warship",
+     "h": 0.14,
+     "sea": true,
+     "enter": "rise",
+     "pid": "gulf",
+     "geo": [
+      -87.2,
+      26.6
+     ],
+     "ride": {
+      "pts": [
+       [
+        -87.2,
+        26.6
+       ],
+       [
+        -88.4,
+        27.4
+       ],
+       [
+        -89.2,
+        28.3
+       ]
+      ],
+      "dur": 2.6
+     },
+     "a": 0.4,
+     "b": 3.2
+    },
+    {
+     "kind": "label",
+     "text": "Louisiana",
+     "geo": [
+      -98,
+      36
+     ],
+     "a": 0.5,
+     "b": 3.0
+    }
+   ],
+   "t_hint": [
+    42.465,
+    45.882
+   ]
+  },
+  {
+   "id": "b12_border",
+   "role": "turn",
+   "say": "The western border of the republic was that water.",
+   "clauses": [
+    {
+     "say": "The western border",
+     "cap": "the western border"
+    },
+    {
+     "say": "of the republic was that water.",
+     "cap": "was that water"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.35,
+      -90.4,
+      33.0,
+      20,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "USA",
+     "geo": [
+      -84,
+      34.5
+     ],
+     "a": 0.3,
+     "b": 2.8
+    }
+   ],
+   "t_hint": [
+    46.182,
+    49.991
+   ]
+  },
+  {
+   "id": "b13_cash",
+   "role": "turn",
+   "say": "Napoleon needed cash more than a distant river.",
+   "clauses": [
+    {
+     "say": "Napoleon needed cash",
+     "cap": "needed cash"
+    },
+    {
+     "say": "more than a distant river.",
+     "cap": "more than the river"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.3,
+      -82.0,
+      36.0,
+      34,
+      "glide"
+     ],
+     [
+      1.55,
+      -70.0,
+      32.0,
+      42,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "France",
+      "col": "#2E5FD6",
+      "a": 0.1,
+      "b": 3.2,
+      "alpha": 0.62,
+      "why": "France, small, on the wide shot as the seller",
+      "ease": 0.6
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "cash_stack",
+     "h": 0.1,
+     "geo": [
+      -55,
+      32
+     ],
+     "enter": "rise",
+     "a": 0.35,
+     "b": 3.0
+    },
+    {
+     "kind": "prop",
+     "icon": "gold_ingots",
+     "h": 0.08,
+     "geo": [
+      -48,
+      28
+     ],
+     "enter": "rise",
+     "a": 0.6,
+     "b": 3.0
+    }
+   ],
+   "t_hint": [
+    50.291,
+    53.708
+   ]
+  },
+  {
+   "id": "b14_price",
+   "role": "payoff",
+   "say": "He offered all of it for fifteen million dollars.",
+   "clauses": [
+    {
+     "say": "He offered all of it",
+     "cap": "all of it"
+    },
+    {
+     "say": "for fifteen million dollars.",
+     "cap": "fifteen million dollars"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.08,
+      2.8,
+      46.6,
+      15,
+      "cut"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "France",
+      "col": "#2E5FD6",
+      "a": 0.05,
+      "b": 3.3,
+      "alpha": 0.62,
+      "why": "the price is named in Paris",
+      "ease": 0.45
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "$15,000,000",
+     "sub": "THE WHOLE TERRITORY",
+     "count": {
+      "from": 0,
+      "to": 15000000,
+      "dur": 1.2,
+      "fmt": "money"
+     },
+     "size_h": 0.075,
+     "pos": [
+      0.5,
+      0.18
+     ],
+     "a": 0.2,
+     "b": 3.2
+    },
+    {
+     "kind": "medallion",
+     "src": "portraits/napoleon_david_tuileries.jpg",
+     "name": "NAPOLEON",
+     "size": 0.22,
+     "crop": [
+      0.33,
+      0.0,
+      0.34,
+      0.2
+     ],
+     "pos": [
+      0.76,
+      0.42
+     ],
+     "a": 0.35,
+     "b": 3.1,
+     "pid": "napoleon",
+     "enter": "hold"
+    },
+    {
+     "kind": "prop",
+     "icon": "gold_ingots",
+     "h": 0.09,
+     "geo": [
+      2.2,
+      47.8
+     ],
+     "enter": "rise",
+     "a": 0.5,
+     "b": 3.0
+    }
+   ],
+   "t_hint": [
+    54.008,
+    57.817
+   ]
+  },
+  {
+   "id": "b15_transfer",
+   "role": "payoff",
+   "say": "On the map, the territory changed hands.",
+   "clauses": [
+    {
+     "say": "On the map,",
+     "cap": "on the map"
+    },
+    {
+     "say": "the territory changed hands.",
+     "cap": "changed hands"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.08,
+      -98.0,
+      39.0,
+      46,
+      "cut"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#D23C3C",
+      "a": 0.0,
+      "b": 6.5,
+      "alpha": 0.62,
+      "why": "carried wide context",
+      "ease": 0.3
+     },
+     {
+      "region": [
+       [
+        [
+         -81.6,
+         30.8
+        ],
+        [
+         -80.6,
+         32.2
+        ],
+        [
+         -79.2,
+         33.4
+        ],
+        [
+         -77.8,
+         34.4
+        ],
+        [
+         -75.6,
+         35.6
+        ],
+        [
+         -75.4,
+         37.6
+        ],
+        [
+         -74.8,
+         39.2
+        ],
+        [
+         -73.6,
+         40.8
+        ],
+        [
+         -70.8,
+         42.2
+        ],
+        [
+         -69.8,
+         43.8
+        ],
+        [
+         -67.0,
+         45.2
+        ],
+        [
+         -67.6,
+         47.3
+        ],
+        [
+         -70.2,
+         47.2
+        ],
+        [
+         -72.4,
+         45.0
+        ],
+        [
+         -75.2,
+         44.2
+        ],
+        [
+         -78.4,
+         43.6
+        ],
+        [
+         -82.2,
+         45.6
+        ],
+        [
+         -84.8,
+         46.5
+        ],
+        [
+         -89.2,
+         48.0
+        ],
+        [
+         -90.2,
+         46.8
+        ],
+        [
+         -89.6,
+         43.2
+        ],
+        [
+         -91.0,
+         40.2
+        ],
+        [
+         -90.1,
+         37.6
+        ],
+        [
+         -89.3,
+         35.2
+        ],
+        [
+         -89.1,
+         32.6
+        ],
+        [
+         -88.3,
+         30.4
+        ],
+        [
+         -85.4,
+         30.2
+        ],
+        [
+         -83.2,
+         30.4
+        ],
+        [
+         -81.6,
+         30.8
+        ]
+       ]
+      ],
+      "col": "#3EC8D8",
+      "a": 0.0,
+      "b": 6.5,
+      "alpha": 0.62,
+      "why": "the buyer",
+      "name": "United States 1803"
+     },
+     {
+      "region": "Mexico",
+      "col": "#E08A32",
+      "a": 0.0,
+      "b": 6.5,
+      "alpha": 0.62,
+      "why": "Spanish flank, unchanged"
+     },
+     {
+      "region": [
+       [
+        [
+         -89.4,
+         29.1
+        ],
+        [
+         -89.2,
+         31.2
+        ],
+        [
+         -90.6,
+         33.4
+        ],
+        [
+         -91.3,
+         35.4
+        ],
+        [
+         -90.1,
+         38.2
+        ],
+        [
+         -89.8,
+         42.4
+        ],
+        [
+         -89.4,
+         47.2
+        ],
+        [
+         -97.0,
+         49.0
+        ],
+        [
+         -106.0,
+         49.0
+        ],
+        [
+         -114.0,
+         49.0
+        ],
+        [
+         -111.5,
+         42.5
+        ],
+        [
+         -108.5,
+         37.2
+        ],
+        [
+         -105.5,
+         32.2
+        ],
+        [
+         -102.8,
+         29.2
+        ],
+        [
+         -97.2,
+         25.9
+        ],
+        [
+         -93.6,
+         29.2
+        ],
+        [
+         -91.0,
+         29.0
+        ],
+        [
+         -89.4,
+         29.1
+        ]
+       ]
+      ],
+      "col": "#3EC8D8",
+      "a": 0.35,
+      "b": 6.4,
+      "alpha": 0.62,
+      "why": "Louisiana passes from France to the United States",
+      "name": "Louisiana",
+      "from": "#2E5FD6",
+      "transfer": {
+       "dur": 1.5,
+       "dir": "east"
+      }
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Louisiana",
+     "geo": [
+      -100,
+      37.5
+     ],
+     "a": 0.4,
+     "b": 3.2
+    },
+    {
+     "kind": "label",
+     "text": "USA",
+     "geo": [
+      -80,
+      37
+     ],
+     "a": 0.5,
+     "b": 3.2
+    }
+   ],
+   "t_hint": [
+    58.117,
+    61.142
+   ]
+  },
+  {
+   "id": "b16_cents",
+   "role": "payoff",
+   "say": "About four cents an acre. The country had doubled.",
+   "clauses": [
+    {
+     "say": "About four cents an acre.",
+     "cap": "four cents an acre"
+    },
+    {
+     "say": "The country had doubled.",
+     "cap": "the country doubled"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.25,
+      -99.0,
+      39.5,
+      46,
+      "glide"
+     ],
+     [
+      1.55,
+      -95.0,
+      37.5,
+      40,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "4¢",
+     "sub": "AN ACRE",
+     "count": {
+      "from": 0,
+      "to": 4,
+      "dur": 0.9,
+      "fmt": "cents"
+     },
+     "size_h": 0.09,
+     "pos": [
+      0.5,
+      0.18
+     ],
+     "a": 0.15,
+     "b": 1.7
+    },
+    {
+     "kind": "display",
+     "text": "DOUBLED",
+     "sub": "THE COUNTRY",
+     "size_h": 0.07,
+     "pos": [
+      0.5,
+      0.34
+     ],
+     "a": 1.7,
+     "b": 3.3
+    }
+   ],
+   "t_hint": [
+    61.442,
+    65.251
+   ]
+  }
+ ]
+}

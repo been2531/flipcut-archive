@@ -1,0 +1,1175 @@
+{
+ "total": 65.601,
+ "beats": [
+  {
+   "id": "b01_envoys",
+   "role": "hook",
+   "say": "Jefferson sent two envoys out across the Atlantic.",
+   "t0": 0.08,
+   "t1": 3.497,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Jefferson sent two envoys",
+     "cap": "two envoys sail",
+     "t0": 0.08,
+     "t1": 1.649,
+     "words": [
+      {
+       "w": "Jefferson",
+       "a": 0.08,
+       "b": 0.472
+      },
+      {
+       "w": "sent",
+       "a": 0.472,
+       "b": 0.864
+      },
+      {
+       "w": "two",
+       "a": 0.864,
+       "b": 1.256
+      },
+      {
+       "w": "envoys",
+       "a": 1.256,
+       "b": 1.649
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "say": "out across the Atlantic.",
+     "cap": "across the Atlantic",
+     "t0": 1.929,
+     "t1": 3.497,
+     "words": [
+      {
+       "w": "out",
+       "a": 1.929,
+       "b": 2.321
+      },
+      {
+       "w": "across",
+       "a": 2.321,
+       "b": 2.713
+      },
+      {
+       "w": "the",
+       "a": 2.713,
+       "b": 3.105
+      },
+      {
+       "w": "Atlantic.",
+       "a": 3.105,
+       "b": 3.497
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b02_crossing",
+   "role": "setup",
+   "say": "The ship kept west-to-east, and the coast fell behind.",
+   "t0": 3.797,
+   "t1": 8.391,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "The ship kept west to east,",
+     "cap": "the ship keeps on",
+     "t0": 3.797,
+     "t1": 6.15,
+     "words": [
+      {
+       "w": "The",
+       "a": 3.797,
+       "b": 4.189
+      },
+      {
+       "w": "ship",
+       "a": 4.189,
+       "b": 4.581
+      },
+      {
+       "w": "kept",
+       "a": 4.581,
+       "b": 4.973
+      },
+      {
+       "w": "west",
+       "a": 4.973,
+       "b": 5.366
+      },
+      {
+       "w": "to",
+       "a": 5.366,
+       "b": 5.758
+      },
+      {
+       "w": "east,",
+       "a": 5.758,
+       "b": 6.15
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "say": "and the coast fell behind.",
+     "cap": "the coast falls behind",
+     "t0": 6.43,
+     "t1": 8.391,
+     "words": [
+      {
+       "w": "and",
+       "a": 6.43,
+       "b": 6.822
+      },
+      {
+       "w": "the",
+       "a": 6.822,
+       "b": 7.214
+      },
+      {
+       "w": "coast",
+       "a": 7.214,
+       "b": 7.606
+      },
+      {
+       "w": "fell",
+       "a": 7.606,
+       "b": 7.999
+      },
+      {
+       "w": "behind.",
+       "a": 7.999,
+       "b": 8.391
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b03_paris",
+   "role": "setup",
+   "say": "They came ashore to bargain with Napoleon.",
+   "t0": 8.691,
+   "t1": 11.832,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "They came ashore to bargain",
+     "cap": "ashore to bargain",
+     "t0": 8.691,
+     "t1": 10.652,
+     "words": [
+      {
+       "w": "They",
+       "a": 8.691,
+       "b": 9.083
+      },
+      {
+       "w": "came",
+       "a": 9.083,
+       "b": 9.475
+      },
+      {
+       "w": "ashore",
+       "a": 9.475,
+       "b": 9.867
+      },
+      {
+       "w": "to",
+       "a": 9.867,
+       "b": 10.26
+      },
+      {
+       "w": "bargain",
+       "a": 10.26,
+       "b": 10.652
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "say": "with Napoleon.",
+     "cap": "with Napoleon",
+     "t0": 10.932,
+     "t1": 11.832,
+     "words": [
+      {
+       "w": "with",
+       "a": 10.932,
+       "b": 11.382
+      },
+      {
+       "w": "Napoleon.",
+       "a": 11.382,
+       "b": 11.832
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b04_harbour",
+   "role": "setup",
+   "say": "The brief was one harbour, and ten million dollars.",
+   "t0": 12.132,
+   "t1": 15.941,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "The brief was one harbour,",
+     "cap": "one harbour",
+     "t0": 12.132,
+     "t1": 14.093,
+     "words": [
+      {
+       "w": "The",
+       "a": 12.132,
+       "b": 12.524
+      },
+      {
+       "w": "brief",
+       "a": 12.524,
+       "b": 12.916
+      },
+      {
+       "w": "was",
+       "a": 12.916,
+       "b": 13.308
+      },
+      {
+       "w": "one",
+       "a": 13.308,
+       "b": 13.701
+      },
+      {
+       "w": "harbour,",
+       "a": 13.701,
+       "b": 14.093
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "say": "and ten million dollars.",
+     "cap": "ten million dollars",
+     "t0": 14.373,
+     "t1": 15.941,
+     "words": [
+      {
+       "w": "and",
+       "a": 14.373,
+       "b": 14.765
+      },
+      {
+       "w": "ten",
+       "a": 14.765,
+       "b": 15.157
+      },
+      {
+       "w": "million",
+       "a": 15.157,
+       "b": 15.549
+      },
+      {
+       "w": "dollars.",
+       "a": 15.549,
+       "b": 15.941
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b05_offer",
+   "role": "turn",
+   "say": "He set the whole territory down beside the offer.",
+   "t0": 16.241,
+   "t1": 20.05,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "He set the whole territory",
+     "cap": "the whole territory",
+     "t0": 16.241,
+     "t1": 18.202,
+     "words": [
+      {
+       "w": "He",
+       "a": 16.241,
+       "b": 16.633
+      },
+      {
+       "w": "set",
+       "a": 16.633,
+       "b": 17.025
+      },
+      {
+       "w": "the",
+       "a": 17.025,
+       "b": 17.417
+      },
+      {
+       "w": "whole",
+       "a": 17.417,
+       "b": 17.81
+      },
+      {
+       "w": "territory",
+       "a": 17.81,
+       "b": 18.202
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "say": "down beside the offer.",
+     "cap": "beside the offer",
+     "t0": 18.482,
+     "t1": 20.05,
+     "words": [
+      {
+       "w": "down",
+       "a": 18.482,
+       "b": 18.874
+      },
+      {
+       "w": "beside",
+       "a": 18.874,
+       "b": 19.266
+      },
+      {
+       "w": "the",
+       "a": 19.266,
+       "b": 19.658
+      },
+      {
+       "w": "offer.",
+       "a": 19.658,
+       "b": 20.05
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b06_continent",
+   "role": "turn",
+   "say": "Back home it was a continent sitting on the young republic.",
+   "t0": 20.35,
+   "t1": 24.944,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Back home it was a continent",
+     "cap": "a whole continent",
+     "t0": 20.35,
+     "t1": 22.703,
+     "words": [
+      {
+       "w": "Back",
+       "a": 20.35,
+       "b": 20.742
+      },
+      {
+       "w": "home",
+       "a": 20.742,
+       "b": 21.134
+      },
+      {
+       "w": "it",
+       "a": 21.134,
+       "b": 21.526
+      },
+      {
+       "w": "was",
+       "a": 21.526,
+       "b": 21.919
+      },
+      {
+       "w": "a",
+       "a": 21.919,
+       "b": 22.311
+      },
+      {
+       "w": "continent",
+       "a": 22.311,
+       "b": 22.703
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "say": "sitting on the young republic.",
+     "cap": "on the republic",
+     "t0": 22.983,
+     "t1": 24.944,
+     "words": [
+      {
+       "w": "sitting",
+       "a": 22.983,
+       "b": 23.375
+      },
+      {
+       "w": "on",
+       "a": 23.375,
+       "b": 23.767
+      },
+      {
+       "w": "the",
+       "a": 23.767,
+       "b": 24.159
+      },
+      {
+       "w": "young",
+       "a": 24.159,
+       "b": 24.552
+      },
+      {
+       "w": "republic.",
+       "a": 24.552,
+       "b": 24.944
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b07_huge",
+   "role": "turn",
+   "say": "Larger than the country that had hoped to buy a city.",
+   "t0": 25.244,
+   "t1": 29.838,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Larger than the country",
+     "cap": "larger than the country",
+     "t0": 25.244,
+     "t1": 26.813,
+     "words": [
+      {
+       "w": "Larger",
+       "a": 25.244,
+       "b": 25.636
+      },
+      {
+       "w": "than",
+       "a": 25.636,
+       "b": 26.028
+      },
+      {
+       "w": "the",
+       "a": 26.028,
+       "b": 26.42
+      },
+      {
+       "w": "country",
+       "a": 26.42,
+       "b": 26.813
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "say": "that had hoped to buy a city.",
+     "cap": "that wanted a city",
+     "t0": 27.093,
+     "t1": 29.838,
+     "words": [
+      {
+       "w": "that",
+       "a": 27.093,
+       "b": 27.485
+      },
+      {
+       "w": "had",
+       "a": 27.485,
+       "b": 27.877
+      },
+      {
+       "w": "hoped",
+       "a": 27.877,
+       "b": 28.269
+      },
+      {
+       "w": "to",
+       "a": 28.269,
+       "b": 28.661
+      },
+      {
+       "w": "buy",
+       "a": 28.661,
+       "b": 29.053
+      },
+      {
+       "w": "a",
+       "a": 29.053,
+       "b": 29.446
+      },
+      {
+       "w": "city.",
+       "a": 29.446,
+       "b": 29.838
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b08_haiti",
+   "role": "setup",
+   "say": "The wealth that paid for it sat on Saint-Domingue.",
+   "t0": 30.138,
+   "t1": 33.947,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "The wealth that paid for it",
+     "cap": "the wealth",
+     "t0": 30.138,
+     "t1": 32.491,
+     "words": [
+      {
+       "w": "The",
+       "a": 30.138,
+       "b": 30.53
+      },
+      {
+       "w": "wealth",
+       "a": 30.53,
+       "b": 30.922
+      },
+      {
+       "w": "that",
+       "a": 30.922,
+       "b": 31.314
+      },
+      {
+       "w": "paid",
+       "a": 31.314,
+       "b": 31.707
+      },
+      {
+       "w": "for",
+       "a": 31.707,
+       "b": 32.099
+      },
+      {
+       "w": "it",
+       "a": 32.099,
+       "b": 32.491
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "say": "sat on Saint-Domingue.",
+     "cap": "on Saint-Domingue",
+     "t0": 32.771,
+     "t1": 33.947,
+     "words": [
+      {
+       "w": "sat",
+       "a": 32.771,
+       "b": 33.163
+      },
+      {
+       "w": "on",
+       "a": 33.163,
+       "b": 33.555
+      },
+      {
+       "w": "Saint-Domingue.",
+       "a": 33.555,
+       "b": 33.947
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b09_barrels",
+   "role": "setup",
+   "say": "Sugar and barrels, and an army that never held.",
+   "t0": 34.247,
+   "t1": 38.056,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Sugar and barrels,",
+     "cap": "sugar and barrels",
+     "t0": 34.247,
+     "t1": 35.423,
+     "words": [
+      {
+       "w": "Sugar",
+       "a": 34.247,
+       "b": 34.639
+      },
+      {
+       "w": "and",
+       "a": 34.639,
+       "b": 35.031
+      },
+      {
+       "w": "barrels,",
+       "a": 35.031,
+       "b": 35.423
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "say": "and an army that never held.",
+     "cap": "an army that failed",
+     "t0": 35.703,
+     "t1": 38.056,
+     "words": [
+      {
+       "w": "and",
+       "a": 35.703,
+       "b": 36.096
+      },
+      {
+       "w": "an",
+       "a": 36.096,
+       "b": 36.488
+      },
+      {
+       "w": "army",
+       "a": 36.488,
+       "b": 36.88
+      },
+      {
+       "w": "that",
+       "a": 36.88,
+       "b": 37.272
+      },
+      {
+       "w": "never",
+       "a": 37.272,
+       "b": 37.664
+      },
+      {
+       "w": "held.",
+       "a": 37.664,
+       "b": 38.056
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b10_fleet",
+   "role": "turn",
+   "say": "A fleet left France to take the island back.",
+   "t0": 38.356,
+   "t1": 42.165,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "A fleet left France",
+     "cap": "a fleet left France",
+     "t0": 38.356,
+     "t1": 39.925,
+     "words": [
+      {
+       "w": "A",
+       "a": 38.356,
+       "b": 38.748
+      },
+      {
+       "w": "fleet",
+       "a": 38.748,
+       "b": 39.14
+      },
+      {
+       "w": "left",
+       "a": 39.14,
+       "b": 39.532
+      },
+      {
+       "w": "France",
+       "a": 39.532,
+       "b": 39.925
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "say": "to take the island back.",
+     "cap": "to take it back",
+     "t0": 40.205,
+     "t1": 42.165,
+     "words": [
+      {
+       "w": "to",
+       "a": 40.205,
+       "b": 40.597
+      },
+      {
+       "w": "take",
+       "a": 40.597,
+       "b": 40.989
+      },
+      {
+       "w": "the",
+       "a": 40.989,
+       "b": 41.381
+      },
+      {
+       "w": "island",
+       "a": 41.381,
+       "b": 41.773
+      },
+      {
+       "w": "back.",
+       "a": 41.773,
+       "b": 42.165
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b11_river",
+   "role": "turn",
+   "say": "Without the island, the river was the prize.",
+   "t0": 42.465,
+   "t1": 45.882,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Without the island,",
+     "cap": "without the island",
+     "t0": 42.465,
+     "t1": 43.641,
+     "words": [
+      {
+       "w": "Without",
+       "a": 42.465,
+       "b": 42.857
+      },
+      {
+       "w": "the",
+       "a": 42.857,
+       "b": 43.249
+      },
+      {
+       "w": "island,",
+       "a": 43.249,
+       "b": 43.641
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "say": "the river was the prize.",
+     "cap": "the river was the prize",
+     "t0": 43.921,
+     "t1": 45.882,
+     "words": [
+      {
+       "w": "the",
+       "a": 43.921,
+       "b": 44.314
+      },
+      {
+       "w": "river",
+       "a": 44.314,
+       "b": 44.706
+      },
+      {
+       "w": "was",
+       "a": 44.706,
+       "b": 45.098
+      },
+      {
+       "w": "the",
+       "a": 45.098,
+       "b": 45.49
+      },
+      {
+       "w": "prize.",
+       "a": 45.49,
+       "b": 45.882
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b12_border",
+   "role": "turn",
+   "say": "The western border of the republic was that water.",
+   "t0": 46.182,
+   "t1": 49.991,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "The western border",
+     "cap": "the western border",
+     "t0": 46.182,
+     "t1": 47.358,
+     "words": [
+      {
+       "w": "The",
+       "a": 46.182,
+       "b": 46.574
+      },
+      {
+       "w": "western",
+       "a": 46.574,
+       "b": 46.966
+      },
+      {
+       "w": "border",
+       "a": 46.966,
+       "b": 47.358
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "say": "of the republic was that water.",
+     "cap": "was that water",
+     "t0": 47.638,
+     "t1": 49.991,
+     "words": [
+      {
+       "w": "of",
+       "a": 47.638,
+       "b": 48.031
+      },
+      {
+       "w": "the",
+       "a": 48.031,
+       "b": 48.423
+      },
+      {
+       "w": "republic",
+       "a": 48.423,
+       "b": 48.815
+      },
+      {
+       "w": "was",
+       "a": 48.815,
+       "b": 49.207
+      },
+      {
+       "w": "that",
+       "a": 49.207,
+       "b": 49.599
+      },
+      {
+       "w": "water.",
+       "a": 49.599,
+       "b": 49.991
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b13_cash",
+   "role": "turn",
+   "say": "Napoleon needed cash more than a distant river.",
+   "t0": 50.291,
+   "t1": 53.708,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Napoleon needed cash",
+     "cap": "needed cash",
+     "t0": 50.291,
+     "t1": 51.467,
+     "words": [
+      {
+       "w": "Napoleon",
+       "a": 50.291,
+       "b": 50.683
+      },
+      {
+       "w": "needed",
+       "a": 50.683,
+       "b": 51.075
+      },
+      {
+       "w": "cash",
+       "a": 51.075,
+       "b": 51.467
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "say": "more than a distant river.",
+     "cap": "more than the river",
+     "t0": 51.747,
+     "t1": 53.708,
+     "words": [
+      {
+       "w": "more",
+       "a": 51.747,
+       "b": 52.14
+      },
+      {
+       "w": "than",
+       "a": 52.14,
+       "b": 52.532
+      },
+      {
+       "w": "a",
+       "a": 52.532,
+       "b": 52.924
+      },
+      {
+       "w": "distant",
+       "a": 52.924,
+       "b": 53.316
+      },
+      {
+       "w": "river.",
+       "a": 53.316,
+       "b": 53.708
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b14_price",
+   "role": "payoff",
+   "say": "He offered all of it for fifteen million dollars.",
+   "t0": 54.008,
+   "t1": 57.817,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "He offered all of it",
+     "cap": "all of it",
+     "t0": 54.008,
+     "t1": 55.969,
+     "words": [
+      {
+       "w": "He",
+       "a": 54.008,
+       "b": 54.4
+      },
+      {
+       "w": "offered",
+       "a": 54.4,
+       "b": 54.792
+      },
+      {
+       "w": "all",
+       "a": 54.792,
+       "b": 55.184
+      },
+      {
+       "w": "of",
+       "a": 55.184,
+       "b": 55.577
+      },
+      {
+       "w": "it",
+       "a": 55.577,
+       "b": 55.969
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "say": "for fifteen million dollars.",
+     "cap": "fifteen million dollars",
+     "t0": 56.249,
+     "t1": 57.817,
+     "words": [
+      {
+       "w": "for",
+       "a": 56.249,
+       "b": 56.641
+      },
+      {
+       "w": "fifteen",
+       "a": 56.641,
+       "b": 57.033
+      },
+      {
+       "w": "million",
+       "a": 57.033,
+       "b": 57.425
+      },
+      {
+       "w": "dollars.",
+       "a": 57.425,
+       "b": 57.817
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b15_transfer",
+   "role": "payoff",
+   "say": "On the map, the territory changed hands.",
+   "t0": 58.117,
+   "t1": 61.142,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "On the map,",
+     "cap": "on the map",
+     "t0": 58.117,
+     "t1": 59.293,
+     "words": [
+      {
+       "w": "On",
+       "a": 58.117,
+       "b": 58.509
+      },
+      {
+       "w": "the",
+       "a": 58.509,
+       "b": 58.901
+      },
+      {
+       "w": "map,",
+       "a": 58.901,
+       "b": 59.293
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "say": "the territory changed hands.",
+     "cap": "changed hands",
+     "t0": 59.573,
+     "t1": 61.142,
+     "words": [
+      {
+       "w": "the",
+       "a": 59.573,
+       "b": 59.966
+      },
+      {
+       "w": "territory",
+       "a": 59.966,
+       "b": 60.358
+      },
+      {
+       "w": "changed",
+       "a": 60.358,
+       "b": 60.75
+      },
+      {
+       "w": "hands.",
+       "a": 60.75,
+       "b": 61.142
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b16_cents",
+   "role": "payoff",
+   "say": "About four cents an acre. The country had doubled.",
+   "t0": 61.442,
+   "t1": 65.251,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "About four cents an acre.",
+     "cap": "four cents an acre",
+     "t0": 61.442,
+     "t1": 63.403,
+     "words": [
+      {
+       "w": "About",
+       "a": 61.442,
+       "b": 61.834
+      },
+      {
+       "w": "four",
+       "a": 61.834,
+       "b": 62.226
+      },
+      {
+       "w": "cents",
+       "a": 62.226,
+       "b": 62.618
+      },
+      {
+       "w": "an",
+       "a": 62.618,
+       "b": 63.011
+      },
+      {
+       "w": "acre.",
+       "a": 63.011,
+       "b": 63.403
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "say": "The country had doubled.",
+     "cap": "the country doubled",
+     "t0": 63.683,
+     "t1": 65.251,
+     "words": [
+      {
+       "w": "The",
+       "a": 63.683,
+       "b": 64.075
+      },
+      {
+       "w": "country",
+       "a": 64.075,
+       "b": 64.467
+      },
+      {
+       "w": "had",
+       "a": 64.467,
+       "b": 64.859
+      },
+      {
+       "w": "doubled.",
+       "a": 64.859,
+       "b": 65.251
+      }
+     ]
+    }
+   ],
+   "words": []
+  }
+ ],
+ "alignment": {
+  "method": "silent_timeline",
+  "note": "authored, no TTS"
+ },
+ "wpm": 130.8,
+ "spoken_wpm": 130.8,
+ "first_word_s": 0.08
+}

@@ -19,7 +19,7 @@ from pathlib import Path
 TEXT_KINDS = {"wordmark", "label", "display", "chip", "number", "capital", "quote"}
 KINDS = TEXT_KINDS | {
     "flag_card", "hex_badge", "prop", "blast", "eyes", "crowd", "route", "measure",
-    "danger", "flash", "inset", "archive", "pulse", "gauge",
+    "danger", "flash", "inset", "archive", "pulse", "gauge", "medallion", "compare",
 }
 PLATE_STATES = {"sat", "night", "pastel", "flash", "inverse", "satellite",
                 "blueprint", "sepia", "dark"}
@@ -153,6 +153,18 @@ def validate(story: dict, total: float | None = None) -> dict:
                 err("E_OV_PULSE", op, "pulse needs geo [lon,lat] or pos")
             if k == "flag_card" and not ov.get("flag"):
                 err("E_OV_FLAG", op, "flag_card needs `flag`")
+            if k == "medallion" and not ov.get("src"):
+                err("E_OV_SRC", op, "medallion needs `src` (a portrait under assets/)")
+            if k == "compare" and not (ov.get("src") and ov.get("onto")):
+                err("E_OV_COMPARE", op, "compare needs `src` and `onto` (region, Africa, or inline rings)")
+            if k == "prop" and ov.get("ride") is not None:
+                pts = (ov.get("ride") or {}).get("pts") if isinstance(ov.get("ride"), dict) else None
+                if not (isinstance(pts, list) and len(pts) >= 2):
+                    err("E_OV_RIDE", op, "prop ride needs pts [[lon,lat], ...] (>=2)")
+            if k == "number" and ov.get("count") is not None:
+                c = ov.get("count")
+                if not (isinstance(c, dict) and _num(c.get("to")) is not None):
+                    err("E_OV_COUNT", op, "number count needs {to, dur?, from?, fmt?}")
             a, b = ov.get("a", 0), ov.get("b")
             if _num(a, -15, 600) is None:
                 err("E_OV_A", op, "a must be seconds from the beat start")

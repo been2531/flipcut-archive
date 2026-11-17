@@ -884,6 +884,7 @@ def main():
         gate_number_context(story),
         premium_props.gate_prop_density(story, tl, cam), premium_props.gate_prop_quality(story),
         __import__("number_clear").gate_number_clear(story, tl, cam),
+        *__import__("stagecraft").qc_gates(story),
     ]
     ok = sum(1 for g in gates if g["ok"])
     diag = {}

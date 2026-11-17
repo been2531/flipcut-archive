@@ -1,0 +1,808 @@
+{
+ "id": "greenland_denmark_remake",
+ "title": "Why the Danish crown holds Greenland",
+ "format": "80s",
+ "cam_range": "authored",
+ "prop_density": 0,
+ "projection": {
+  "xs": 1.25
+ },
+ "grade": {
+  "land": [
+   168,
+   158,
+   132
+  ],
+  "sea": [
+   46,
+   110,
+   128
+  ]
+ },
+ "cam_policy": {
+  "long_hold_s": 8.0,
+  "sub_gap_s": 4.5,
+  "sub_max": 1,
+  "burst_max": 1.2,
+  "burst_min": 0.4,
+  "target_dv": 2.2,
+  "target_zj": 1.0,
+  "size": true
+ },
+ "subjects": [
+  "Greenland",
+  "Denmark",
+  "Norway",
+  "Sweden"
+ ],
+ "ref_stats": {
+  "duration": 80.8,
+  "hard_cuts": 4,
+  "zoom_range_x": 8.0,
+  "wpm_windows": [
+   [
+    0,
+    155
+   ],
+   [
+    10,
+    160
+   ],
+   [
+    20,
+    158
+   ],
+   [
+    30,
+    162
+   ],
+   [
+    40,
+    156
+   ]
+  ],
+  "note": "Shot list from ffmpeg frames of ref_oTTBp0g4eXw.mp4 every 2s. See SHOTS.md."
+ },
+ "sources": [
+  "Greenland entered the Norwegian realm in 1261",
+  "Kalmar Union, then the Napoleonic settlement: Denmark kept Greenland",
+  "Self-rule, 2009",
+  "The island is about 2.16 million km²"
+ ],
+ "basemap": {
+  "plates": [
+   "world_z4"
+  ]
+ },
+ "autodirect": {
+  "props": false
+ },
+ "beats": [
+  {
+   "id": "b01_why",
+   "role": "hook",
+   "say": "Why does one of the smallest kingdoms hold so much ice?",
+   "clauses": [
+    {
+     "say": "Why does one of the smallest",
+     "cap": "one of the smallest"
+    },
+    {
+     "say": "kingdoms hold so much ice?",
+     "cap": "hold so much ice"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.1,
+      -18,
+      42,
+      62,
+      "glide"
+     ],
+     [
+      1.5,
+      -12,
+      38,
+      54,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [],
+   "t_hint": [
+    0.08,
+    4.674
+   ]
+  },
+  {
+   "id": "b02_denmark",
+   "role": "hook",
+   "say": "Denmark is a small patch on the edge of Europe.",
+   "clauses": [
+    {
+     "say": "Denmark is a small patch",
+     "cap": "a small patch"
+    },
+    {
+     "say": "on the edge of Europe.",
+     "cap": "on the edge of Europe"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.2,
+      10.5,
+      56.2,
+      8,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Denmark",
+      "col": "#E25B7A",
+      "a": 0.2,
+      "b": 6.5,
+      "alpha": 0.62,
+      "why": "the small kingdom the film names first",
+      "ease": 0.6
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Denmark",
+     "region": "Denmark",
+     "a": 0.45,
+     "b": 3.2
+    }
+   ],
+   "t_hint": [
+    4.974,
+    9.176
+   ]
+  },
+  {
+   "id": "b03_largest",
+   "role": "hook",
+   "say": "And it holds the largest island on earth.",
+   "clauses": [
+    {
+     "say": "And it holds the largest",
+     "cap": "the largest island"
+    },
+    {
+     "say": "island on earth.",
+     "cap": "on earth"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.3,
+      -42,
+      70,
+      22,
+      "glide"
+     ],
+     [
+      1.5,
+      -28,
+      62,
+      32,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Greenland",
+      "col": "#E24B4B",
+      "a": 0.15,
+      "b": 5.5,
+      "alpha": 0.62,
+      "why": "the island, lit as the claim is made",
+      "ease": 0.7
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Greenland",
+     "geo": [
+      -42,
+      72
+     ],
+     "a": 0.4,
+     "b": 3.2
+    },
+    {
+     "kind": "label",
+     "text": "Denmark",
+     "leader": [
+      10.2,
+      56.2
+     ],
+     "pos": [
+      0.7,
+      0.7
+     ],
+     "a": 0.7,
+     "b": 3.0
+    }
+   ],
+   "t_hint": [
+    9.476,
+    12.893
+   ]
+  },
+  {
+   "id": "b04_985",
+   "role": "setup",
+   "say": "In 985 a ship reached the southwest coast.",
+   "clauses": [
+    {
+     "say": "In 985 a ship reached",
+     "cap": "in 985 a ship"
+    },
+    {
+     "say": "the southwest coast.",
+     "cap": "the southwest coast"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.3,
+      -50,
+      62.5,
+      14,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Greenland",
+      "col": "#E24B4B",
+      "a": -0.1,
+      "b": 3.4,
+      "alpha": 0.62,
+      "why": "carried under the arrival",
+      "ease": 0.3
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "985",
+     "sub": "A LANDING",
+     "count": {
+      "from": 900,
+      "to": 985,
+      "dur": 0.8,
+      "fmt": "year"
+     },
+     "size_h": 0.08,
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "a": 0.2,
+     "b": 2.8
+    },
+    {
+     "kind": "prop",
+     "icon": "warship",
+     "h": 0.14,
+     "sea": true,
+     "enter": "rise",
+     "geo": [
+      -56.5,
+      60.2
+     ],
+     "ride": {
+      "pts": [
+       [
+        -56.5,
+        60.2
+       ],
+       [
+        -52.0,
+        61.4
+       ],
+       [
+        -48.5,
+        63.2
+       ],
+       [
+        -46.2,
+        64.8
+       ]
+      ],
+      "dur": 2.4
+     },
+     "a": 0.35,
+     "b": 3.1
+    }
+   ],
+   "t_hint": [
+    13.193,
+    16.61
+   ]
+  },
+  {
+   "id": "b05_1261",
+   "role": "turn",
+   "say": "In 1261 the island was written into Norway.",
+   "clauses": [
+    {
+     "say": "In 1261 the island",
+     "cap": "in 1261"
+    },
+    {
+     "say": "was written into Norway.",
+     "cap": "written into Norway"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.35,
+      -5,
+      67,
+      30,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Norway",
+      "col": "#2E6FD6",
+      "a": 0.25,
+      "b": 6.2,
+      "alpha": 0.62,
+      "why": "Norway, the crown Greenland joined",
+      "ease": 0.7
+     },
+     {
+      "region": "Greenland",
+      "col": "#E7E0CC",
+      "a": 0.1,
+      "b": 3.2,
+      "alpha": 0.62,
+      "why": "the island still pale while the year counts",
+      "ease": 0.4
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "1261",
+     "sub": "WITH NORWAY",
+     "count": {
+      "from": 1200,
+      "to": 1261,
+      "dur": 0.9,
+      "fmt": "year"
+     },
+     "size_h": 0.09,
+     "pos": [
+      0.28,
+      0.22
+     ],
+     "a": 0.25,
+     "b": 3.0
+    },
+    {
+     "kind": "label",
+     "text": "Norway",
+     "region": "Norway",
+     "a": 0.6,
+     "b": 3.0
+    }
+   ],
+   "t_hint": [
+    16.91,
+    20.327
+   ]
+  },
+  {
+   "id": "b06_union",
+   "role": "turn",
+   "say": "Norway, Sweden and Denmark later shared one crown.",
+   "clauses": [
+    {
+     "say": "Norway, Sweden and Denmark",
+     "cap": "three kingdoms"
+    },
+    {
+     "say": "later shared one crown.",
+     "cap": "one crown"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.3,
+      15,
+      63,
+      18,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Norway",
+      "col": "#2E6FD6",
+      "a": 0.05,
+      "b": 3.4,
+      "alpha": 0.62,
+      "why": "Norway in the union",
+      "ease": 0.5
+     },
+     {
+      "region": "Sweden",
+      "col": "#F0C43A",
+      "a": 0.25,
+      "b": 3.4,
+      "alpha": 0.62,
+      "why": "Sweden beside it",
+      "ease": 0.55
+     },
+     {
+      "region": "Denmark",
+      "col": "#E24B4B",
+      "a": 0.45,
+      "b": 3.4,
+      "alpha": 0.62,
+      "why": "Denmark, the small red kingdom",
+      "ease": 0.55
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Norway",
+     "region": "Norway",
+     "a": 0.35,
+     "b": 3.0
+    },
+    {
+     "kind": "label",
+     "text": "Sweden",
+     "region": "Sweden",
+     "a": 0.55,
+     "b": 3.0
+    },
+    {
+     "kind": "label",
+     "text": "Denmark",
+     "region": "Denmark",
+     "a": 0.75,
+     "b": 3.0
+    }
+   ],
+   "t_hint": [
+    20.627,
+    24.044
+   ]
+  },
+  {
+   "id": "b07_wars",
+   "role": "turn",
+   "say": "The Napoleonic wars broke that union apart.",
+   "clauses": [
+    {
+     "say": "The Napoleonic wars broke",
+     "cap": "the wars broke"
+    },
+    {
+     "say": "that union apart.",
+     "cap": "the union apart"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.3,
+      14,
+      62,
+      16,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Norway",
+      "col": "#2E6FD6",
+      "a": -0.1,
+      "b": 3.2,
+      "alpha": 0.62,
+      "why": "carried"
+     },
+     {
+      "region": "Sweden",
+      "col": "#F0C43A",
+      "a": -0.1,
+      "b": 3.2,
+      "alpha": 0.62,
+      "why": "carried"
+     },
+     {
+      "region": "Denmark",
+      "col": "#E24B4B",
+      "a": 0.2,
+      "b": 3.3,
+      "alpha": 0.62,
+      "why": "Denmark holds on",
+      "from": "#E25B7A",
+      "transfer": {
+       "dur": 1.1,
+       "dir": "south"
+      }
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "1814",
+     "sub": "THE BREAK",
+     "count": {
+      "from": 1803,
+      "to": 1814,
+      "dur": 0.7,
+      "fmt": "year"
+     },
+     "size_h": 0.08,
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "a": 0.3,
+     "b": 2.8
+    }
+   ],
+   "t_hint": [
+    24.344,
+    27.369
+   ]
+  },
+  {
+   "id": "b08_kept",
+   "role": "payoff",
+   "say": "When the union split, Denmark kept Greenland.",
+   "clauses": [
+    {
+     "say": "When the union split,",
+     "cap": "the union split"
+    },
+    {
+     "say": "Denmark kept Greenland.",
+     "cap": "Denmark kept Greenland"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.35,
+      -40,
+      72,
+      20,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Greenland",
+      "col": "#E24B4B",
+      "a": 0.3,
+      "b": 3.4,
+      "alpha": 0.62,
+      "why": "the island stays with Denmark",
+      "from": "#E7E0CC",
+      "transfer": {
+       "dur": 1.2,
+       "dir": "radial"
+      }
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Greenland",
+     "region": "Greenland",
+     "a": 0.7,
+     "b": 3.0
+    }
+   ],
+   "t_hint": [
+    27.669,
+    30.694
+   ]
+  },
+  {
+   "id": "b09_2009",
+   "role": "payoff",
+   "say": "Self-rule arrived only in 2009.",
+   "clauses": [
+    {
+     "say": "Self-rule arrived",
+     "cap": "self-rule arrived"
+    },
+    {
+     "say": "only in 2009.",
+     "cap": "only in 2009"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.3,
+      -42,
+      73,
+      16,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Greenland",
+      "col": "#E24B4B",
+      "a": -0.1,
+      "b": 3.3,
+      "alpha": 0.62,
+      "why": "carried",
+      "ease": 0.3
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "2009",
+     "sub": "SELF-RULE",
+     "count": {
+      "from": 1944,
+      "to": 2009,
+      "dur": 0.85,
+      "fmt": "year"
+     },
+     "size_h": 0.09,
+     "pos": [
+      0.5,
+      0.18
+     ],
+     "a": 0.25,
+     "b": 3.0
+    }
+   ],
+   "t_hint": [
+    30.994,
+    33.35
+   ]
+  },
+  {
+   "id": "b10_wide",
+   "role": "payoff",
+   "say": "The island still looms over the little kingdom.",
+   "clauses": [
+    {
+     "say": "The island still looms",
+     "cap": "still looms"
+    },
+    {
+     "say": "over the little kingdom.",
+     "cap": "over the little kingdom"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.4,
+      -20,
+      48,
+      58,
+      "glide"
+     ],
+     [
+      1.6,
+      -15,
+      40,
+      52,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Denmark",
+      "col": "#E25B7A",
+      "a": 0.15,
+      "b": 3.3,
+      "alpha": 0.62,
+      "why": "the kingdom, small, under the island",
+      "ease": 0.5
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "compare",
+     "src": "Greenland",
+     "onto": [
+      [
+       [
+        -42,
+        50
+       ],
+       [
+        -22,
+        50
+       ],
+       [
+        -32,
+        62
+       ]
+      ]
+     ],
+     "col": "#E24B4B",
+     "fit": 0.46,
+     "detach": 0.15,
+     "slide": 1.1,
+     "a": 0.2,
+     "b": 3.4
+    },
+    {
+     "kind": "label",
+     "text": "Denmark",
+     "region": "Denmark",
+     "a": 0.8,
+     "b": 3.2
+    }
+   ],
+   "t_hint": [
+    33.65,
+    37.067
+   ]
+  }
+ ]
+}

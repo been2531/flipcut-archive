@@ -38,7 +38,8 @@ ROOT = Path(__file__).resolve().parent
 # `flash` are type or exposure, not a subject on the map.
 SUBJECT_KINDS = {"route", "measure", "danger", "label", "capital", "number", "chip",
                  "prop", "crowd", "blast", "hex_badge", "flag_card", "inset",
-                 "archive", "wordmark", "eyes", "pulse", "gauge"}
+                 "archive", "wordmark", "eyes", "pulse", "gauge", "medallion",
+                 "compare"}
 CARRY_KINDS = ("route", "measure", "danger", "prop", "crowd", "pulse")
 LINE_WORDS = {"highway", "highways", "road", "roads", "route", "routes", "cable",
               "cables", "pipeline", "pipelines", "railway", "railways", "rail",
@@ -453,5 +454,8 @@ def compile_story(story, tl):
     if cfg.get("number_clear", True):
         import number_clear
         number_clear.pass_number_clear(s, tl, log)
+    if cfg.get("stage", True):
+        import stagecraft
+        stagecraft.pass_persist(s, tl, log)
     s["_autodirect"] = log
     return s
