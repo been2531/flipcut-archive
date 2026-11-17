@@ -91,12 +91,19 @@ def resolve(story, tl, base, t):
             span = float(pl.get("span", 90.0))
             shift = float(pl.get("shift", 0.0))
             oblique = pl.get("oblique")
+            clouds = float(pl.get("clouds", 0) or 0)
+            xs = pl.get("xs")
+            tint = pl.get("tint")
             break
     if proj == "globe":
         return Ortho(base.lon, base.lat, base.hd, disk, blur, span, shift)
     try:
         base.blur = blur
         base.oblique = oblique
+        base.clouds = clouds
+        base.tint = tint
+        if xs:
+            base.kx = float(base.k) * float(xs)
     except Exception:
         pass
     return base
@@ -166,11 +173,15 @@ def render(cam: Ortho):
     limb = (rho2 > 0.90) & front
     out[limb] = out[limb] * 0.65 + np.array([140, 180, 210]) * 0.35
     if cam.disk < 0.22:
-        # a sun off the right limb, for the small-Earth shot
-        sx, sy = int(W / 2 + r * 1.15), int(H / 2 - r * 0.15)
+        dim = np.zeros_like(out)
+        yy_n = np.linspace(0, 1, H)[:, None]
+        col = np.array([10, 36, 28]) * (0.45 + yy_n)
+        dim[:] = col[:, None, :]
+        out = np.where(front[..., None], out * 0.5, dim)
+        sx, sy = int(W / 2 + r * 1.45), int(cy - r * 0.1)
         yy2 = (yy - sy) ** 2 + (xx - sx) ** 2
-        flare = np.clip(1.0 - np.sqrt(yy2) / (r * 1.6), 0, 1) ** 2
-        out = out + flare[..., None] * np.array([255, 244, 210])
+        flare = np.clip(1.0 - np.sqrt(yy2) / (r * 4.0), 0, 1) ** 2
+        out = out + flare[..., None] * np.array([200, 220, 190]) * 0.4
     fr = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).convert("RGBA")
     if cam.blur:
         fr = fr.filter(ImageFilter.GaussianBlur(cam.blur))

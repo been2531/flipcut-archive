@@ -109,7 +109,9 @@ def replay(story, tl, cam_obj, step=STEP):
     frames = []
     for i in range(int(tl["total"] / step) + 1):
         t = i * step
-        c = cam_obj.at(t)
+        c0 = cam_obj.at(t)
+        import globe
+        c = globe.resolve(story, tl, c0, t)
         items = comp.collect(story, tl, c, t)
         comp.layout(items, c, t)
         vis = []

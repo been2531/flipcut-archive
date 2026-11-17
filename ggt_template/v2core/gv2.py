@@ -68,7 +68,7 @@ XS = 1.0
 
 def Cam(lon, lat, hd, rot=0.0):
     core.MERC_SIZE.set(MERC_PX)
-    c = core.Cam(lon, lat, max(0.4, float(hd)), rot=rot)
+    c = core.Cam(lon, lat, max(0.04, float(hd)), rot=rot)
     if XS != 1.0:
         c.kx = c.k * XS
     return c

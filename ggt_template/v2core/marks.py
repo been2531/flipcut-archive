@@ -245,8 +245,12 @@ def _timer(fr, ov, cam, t, a, al):
     d = ImageDraw.Draw(lay)
     box = [x - spr.width / 2 - pad_x, y - spr.height / 2 - pad_y,
            x + spr.width / 2 + pad_x, y + spr.height / 2 + pad_y]
-    d.rounded_rectangle(box, radius=int(fs * 0.2), fill=col + (int(70 * al),))
-    if ov.get("geo"):
+    if ov.get("chip", True):
+        d.rounded_rectangle(box, radius=int(fs * 0.2), fill=col + (int(90 * al),))
+    if ov.get("to_pos"):
+        gx, gy = comp.W * float(ov["to_pos"][0]), comp.H * float(ov["to_pos"][1])
+        d.line([(x, y + spr.height * 0.45), (gx, gy)], fill=col + (int(255 * al),), width=max(4, fs // 10))
+    elif ov.get("geo"):
         gx, gy = cam(float(ov["geo"][0]), float(ov["geo"][1]))
         d.line([(x, box[3]), (gx, gy)], fill=col + (int(230 * al),), width=max(3, fs // 14))
     fr.alpha_composite(lay.filter(__import__("PIL").ImageFilter.GaussianBlur(1.2)))
@@ -442,24 +446,25 @@ def sail_bake(h):
     return src.resize((w, h), Image.LANCZOS)
 
 
-def plane_top(h):
-    """Lit top-down airliner bake, NONSTOP set in type on the fuselage."""
+def plane_top(h, mark=None):
+    """Oblique 3/4 airliner bake. `mark` is a small word angled on the fuselage."""
     global _PLANE
     from PIL import Image, ImageDraw, ImageFont
     from pathlib import Path
     h = max(200, int(h))
-    key = ("top", h)
+    key = ("obl", h, mark or "")
     if _PLANE is not None and _PLANE[0] == key:
         return _PLANE[1]
-    src = Image.open(Path(__file__).resolve().parents[1] / "assets" / "props3d" / "airliner_top.png").convert("RGBA")
-    im = src.rotate(109, expand=True, resample=Image.BICUBIC)
-    font_path = Path(__file__).resolve().parents[1] / "assets" / "fonts" / "ArchivoBlack-Regular.ttf"
-    font = ImageFont.truetype(str(font_path), max(28, im.width // 14))
-    d = ImageDraw.Draw(im)
-    word = "NONSTOP"
-    bb = d.textbbox((0, 0), word, font=font)
-    tw, th = bb[2] - bb[0], bb[3] - bb[1]
-    d.text(((im.width - tw) / 2, im.height * 0.46), word, font=font, fill=(196, 28, 32, 255))
+    src = Image.open(Path(__file__).resolve().parents[1] / "assets" / "props3d" / "airliner_obl.png").convert("RGBA")
+    im = src.copy()
+    if mark:
+        font_path = Path(__file__).resolve().parents[1] / "assets" / "fonts" / "ArchivoBlack-Regular.ttf"
+        font = ImageFont.truetype(str(font_path), max(18, im.width // 18))
+        word = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(word)
+        d.text((im.width * 0.42, im.height * 0.48), str(mark), font=font, fill=(220, 32, 36, 255))
+        word = word.rotate(18, resample=Image.BICUBIC, center=(im.width * 0.55, im.height * 0.55))
+        im = Image.alpha_composite(im, word)
     s = h / im.height
     im = im.resize((max(1, int(im.width * s)), h), Image.LANCZOS)
     _PLANE = (key, im)
@@ -507,8 +512,8 @@ def _card(fr, ov, t, a, al):
         _paste(fr, spr, comp.W / 2, comp.H / 2, al)
         return 1
     h = int(float(ov.get("h", 0.92)) * comp.H)
-    spr = plane_top(h)
-    y = comp.H * 0.46 + (1 - u) * 30
+    spr = plane_top(h, ov.get("mark"))
+    y = comp.H * float(ov.get("cy", 0.50))
     _paste(fr, spr, comp.W / 2, y, al)
     return 1
 

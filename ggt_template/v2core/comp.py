@@ -221,9 +221,43 @@ def frame_plate(cam, state="sat", fills=(), t=0.0):
     _paint_fills(fr, cam, fills, t, layers)
     if float(getattr(cam, "blur", 0) or 0) > 0.4:
         fr = fr.filter(ImageFilter.GaussianBlur(float(cam.blur)))
+    if getattr(cam, "tint", None):
+        fr = _flat_tint(fr, cam.tint)
+    if float(getattr(cam, "clouds", 0) or 0) > 0:
+        fr = _cloud_layer(fr, float(cam.clouds))
     fr.alpha_composite(vignette())
     layers.append("vignette")
     return fr, layers
+
+
+def _flat_tint(fr, tint):
+    """Flatten the plate toward a pale land / dark sea, for a silhouette beat."""
+    import plate as plate_mod
+    land = np.asarray(plate_mod.land(fr) if False else None)
+    # land mask is not on the image; use the blue-vs-not test on the graded plate
+    a = np.asarray(fr.convert("RGB")).astype(np.float32)
+    r, g, b = a[:, :, 0], a[:, :, 1], a[:, :, 2]
+    sea = (b > r + 8) & (b > 40)
+    lc = np.array(tint.get("land", [210, 198, 160]), np.float32)
+    sc = np.array(tint.get("sea", [10, 32, 48]), np.float32)
+    out = np.where(sea[:, :, None], sc, lc)
+    return Image.fromarray(out.astype(np.uint8)).convert("RGBA")
+
+
+def _cloud_layer(fr, amount):
+    """Soft white banks over a blurred plate. `amount` is 0..1."""
+    lay = Image.new("RGBA", fr.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    rng = np.random.RandomState(7)
+    n = 14
+    for i in range(n):
+        x = int(rng.randint(-80, fr.size[0]))
+        y = int(rng.randint(-40, fr.size[1]))
+        w = int(rng.randint(280, 620))
+        h = int(rng.randint(80, 220))
+        a = int(70 * amount + rng.randint(0, 40))
+        d.ellipse([x, y, x + w, y + h], fill=(255, 255, 255, a))
+    return Image.alpha_composite(fr, lay.filter(ImageFilter.GaussianBlur(18)))
 
 
 def _oblique_view(fr, spec):

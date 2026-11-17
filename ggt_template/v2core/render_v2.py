@@ -34,6 +34,11 @@ NAMES = ["photo", "sea", "land", "pastel", "flash", "vignette", "caption"]
 
 def frame(story, tl, cam_obj, t):
     comp.set_grade(story)
+    cap = story.get("caption") or {}
+    if cap.get("y"):
+        gv2.CAPTION_Y = float(cap["y"]) * gv2.H
+    if cap.get("fs"):
+        gv2.CAPTION_FS = int(cap["fs"])
     comp.ensure_plan(story, tl, cam_obj)
     cam = cam_obj.at(t)
     # plate state comes from the beat that owns t (a take ends where the next
