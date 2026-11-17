@@ -217,6 +217,10 @@ Opt-in. Stories that omit these fields render as before. Each one has a QC gate
 | `route.flow` | true | Chevrons march along the revealed stroke. |
 | `route.stations` | `[{geo, label}]` | Discs light when the draw head reaches them. `caps: true` adds the two endpoints. |
 | `route.reveal` | seconds | Draw-on time. Stations follow this head. |
+| `route.look` | `"bolt"` | A jagged animated stroke instead of the flat hero line. HERO_LINE does not measure it. |
+| `card` | `face` | `insert` (full-frame illustrated cutaway; `scene` is `field`, `camp` or `snow`), `board` (easel map), `title` (`text`/`sub`), `sold` (placard), `compass`. |
+| `number.bleed` / `display.bleed` | true | The glyph is drawn at the authored size even when it is wider than the frame. SAFE_MARGIN skips it. |
+| `plate.state` `photo` | | The satellite plate with contrast only. No land tint, so a close-up keeps its photo. |
 
 Silent clock, when `ggt.py narrate` cannot run: `stagecraft.silent_timeline(story)` writes `out/master_timeline.json` from the clauses (no TTS). Then `ggt.py render <ep> --start --end --join`.
 

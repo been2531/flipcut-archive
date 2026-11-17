@@ -24,6 +24,7 @@ ALIASES = {
  'cargo_ship':'container_ship','pp_cargo_ship':'container_ship','ship_cargo_a':'container_ship',
  'ship_cargo_b':'container_ship','ship':'container_ship','ship_large':'container_ship',
  'battleship':'warship','pp_battleship':'warship','pp_warship':'warship',
+ 'sailing_ship':'sailing_ship','galleon':'sailing_ship','longship':'sailing_ship','ship_sail':'sailing_ship',
  'pp_submarine':'submarine','pp_tank':'tank_mbt','tank':'tank_mbt','soldier':'armed_figure',
  'pp_soldier_alt':'armed_figure','soldier_openmoji_1F9CD':'armed_figure','uss_reagan_cvn76':'carrier','soldier_rifle_oc':'armed_figure','military_helmet':'fl:military_helmet',
  'pp_jet':'fighter_jet','jet':'fighter_jet','fighter':'fighter_jet','airplane':'airliner','pp_airplane':'airliner',

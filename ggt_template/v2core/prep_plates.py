@@ -73,6 +73,16 @@ SPECS = [
          layer="s2cloudless-2020_3857", fill_from="darien_close"),
     dict(name="darien_s2_mid", z=9, bbox=(-85.0, 4.0, -73.0, 13.0), src="eox",
          layer="s2cloudless-2020_3857"),
+    # Hispaniola close-up (Louisiana 34–38 s). z4 world is ~11 px/deg and turns
+    # the island to mush; z8 is ~180 px/deg, enough for a 6° frame.
+    # Wide enough that a frame of the whole island (hd ~8) still sits inside
+    # the plate, so the sugar beat is satellite rather than the world mosaic.
+    dict(name="hispaniola", z=8, bbox=(-78.0, 14.0, -64.0, 24.0)),
+    # Sentinel-2 land over the same island. Blue Marble stops at z8 (~190 px/deg);
+    # this is the close satellite the sugar-plantation beat sits on. Sea is filled
+    # from the Blue Marble plate (EOX has no ocean).
+    dict(name="hispaniola_s2", z=11, bbox=(-73.2, 18.0, -71.4, 19.9), src="eox",
+         layer="s2cloudless-2020_3857", fill_from="hispaniola"),
 ]
 
 

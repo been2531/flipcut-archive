@@ -177,6 +177,14 @@ def _fill_polygon(fr, pts, col, alpha, stroke=(255, 255, 255), stroke_w=2):
 def frame_plate(cam, state="sat", fills=(), t=0.0):
     base = plate_mod.crop(cam)
     land = plate_mod.land(cam)
+    if state == "photo":
+        # The satellite plate, barely touched: contrast only, no land tint.
+        # A close-up (Hispaniola) needs the photo, not the parchment grade.
+        arr = np.asarray(base.convert("RGB")).astype(np.float32)
+        m = float(np.median(arr)) or 1.0
+        out = np.clip(m + (arr - m) * 1.08, 0, 255).astype(np.uint8)
+        fr = Image.fromarray(out, "RGB").convert("RGBA")
+        return fr, ["photo"]
     if state == "inverse":
         fr, layers = grade(base, land, "sat")
         # keep the satellite plate; only the UK polygon turns cream
@@ -313,7 +321,8 @@ PRIO = {"medallion": 64, "hex_badge": 62, "flag_card": 60, "quote": 58, "inset":
         "number": 40, "label": 34, "capital": 26, "flash": 70,
         # map line-work sits under every piece of type: it is the subject, the
         # words are the reading of it
-        "route": 18, "measure": 36, "pulse": 48, "gauge": 52, "compare": 22}
+        "route": 18, "measure": 36, "pulse": 48, "gauge": 52, "compare": 22,
+        "card": 24}
 TEXT_KINDS = {"wordmark", "label", "display", "number", "chip", "capital"}
 # quote is drawn as a card of its own (its sprites are built in draw_overlays),
 # so it is a text element for collision purposes but not for the sprite pass.
@@ -697,6 +706,9 @@ def _text_for_main(ov, cam, scale=1.0):
             stroke = max(1, int(round(size * (0.016 if _col == (255, 255, 255) else 0.012))))
             return _sprite(ov["text"], size, _col, NUMBER_FACE, stroke, TWO_TIER,
                            tracking=0.02, grad=_grad)
+        # bleed: the reference lets a year run off the frame on purpose
+        if ov.get("bleed"):
+            return _build(fs)
         return _fit_sprite(ov["text"], fs, TEXT_MAX_W * W, _build, NUMBER_FACE, 0.02)
     if kind == "capital":
         fs = CAPITAL_FS * scale
@@ -1198,7 +1210,8 @@ def build_plan(story, tl, cam):
     insts = []
     for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
         for i, ov in enumerate(b.get("overlays") or []):
-            if ov["kind"] in ("flash", "route", "measure", "compare"):
+            if ov["kind"] in ("flash", "route", "measure", "compare") or (
+                    ov["kind"] == "card" and ov.get("face") == "insert"):
                 continue
             a, b2 = _frames_of(ov, tb)
             if b2 is None:
@@ -1474,6 +1487,10 @@ def layout(items, cam, t):
             # caption as colliding with the highway.
             it["anchor"] = (W / 2.0, H / 2.0)
             it["box"] = (-1e6, -1e6, -1e6, -1e6)
+            placed.append(it)
+            continue
+        if kind == "card" and ov.get("face") == "insert":
+            it.update(box=(0.0, 0.0, float(W), float(H)), anchor=(W / 2.0, H / 2.0))
             placed.append(it)
             continue
         if kind == "flash":
@@ -1916,6 +1933,8 @@ def route_px(ov):
 
 def draw_route(fr, ov, cam, t, a, b, al):
     """Route polyline: halo, glowing stroke, dash pattern, gap mark, waypoints."""
+    if ov.get("look") == "bolt":
+        return stagecraft.draw_bolt(fr, ov, cam, t, a, al)
     pts = [cam(float(x), float(y)) for x, y in ov["pts"]]
     if len(pts) < 2:
         return 0
@@ -2165,6 +2184,9 @@ def draw_overlays(items, fr, cam, t):
             continue
         if kind == "compare":
             drawn += stagecraft.draw_compare(fr, ov, cam, t, a, al) or 0
+            continue
+        if kind == "card":
+            drawn += stagecraft.draw_card(fr, ov, cam, t, a, al) or 0
             continue
         if kind == "danger":
             drawn += draw_danger(fr, ov, cam, t, a, b, al) or 0
@@ -2759,6 +2781,9 @@ def painted_bounds(items, cam=None, t=None):
     for it in items or ():
         ov = it["ov"]
         kind = ov["kind"]
+        # `bleed` type is authored to run off the frame (the reference's 1261).
+        if ov.get("bleed"):
+            continue
         if kind == "route":
             gap = ov.get("gap")
             if gap:

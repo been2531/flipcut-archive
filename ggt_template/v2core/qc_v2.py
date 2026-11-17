@@ -737,7 +737,7 @@ def gate_hero_line(story, tl, cam_obj):
     rows, bad = [], []
     for b, tb in zip(story["beats"], tl["beats"]):
         for i, ov in enumerate(b.get("overlays") or []):
-            if ov.get("kind") != "route":
+            if ov.get("kind") != "route" or ov.get("look") == "bolt":
                 continue
             a, z = comp._frames_of(ov, tb)
             z = z if z is not None else a + 3.0

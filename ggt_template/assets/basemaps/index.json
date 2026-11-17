@@ -443,6 +443,54 @@
    "endpoint": "https://tiles.maps.eox.at/wmts/1.0.0/",
    "licence": "Sentinel-2 cloudless by EOX (CC BY 4.0)",
    "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "hispaniola_s2",
+   "z": 11,
+   "bbox": [
+    -73.2,
+    18.0,
+    -71.4,
+    19.9
+   ],
+   "src": "eox",
+   "layer": "s2cloudless-2020_3857",
+   "fill_from": "hispaniola",
+   "file": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/hispaniola_s2.jpg",
+   "land_mask": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/hispaniola_s2_land.png",
+   "wp": 524288,
+   "ox": 155539,
+   "oy": 232562,
+   "w": 2621,
+   "h": 2925,
+   "ppd_lat": 1539.8096551937685,
+   "source": "eox",
+   "endpoint": "https://tiles.maps.eox.at/wmts/1.0.0/",
+   "licence": "Sentinel-2 cloudless by EOX (CC BY 4.0)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "hispaniola",
+   "z": 8,
+   "bbox": [
+    -78.0,
+    14.0,
+    -64.0,
+    24.0
+   ],
+   "file": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/hispaniola.jpg",
+   "land_mask": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/hispaniola_land.png",
+   "wp": 65536,
+   "ox": 18569,
+   "oy": 28265,
+   "w": 2548,
+   "h": 1929,
+   "ppd_lat": 192.53396933958234,
+   "layer": "BlueMarble_ShadedRelief_Bathymetry",
+   "source": "gibs",
+   "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/",
+   "licence": "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
   }
  ]
 }

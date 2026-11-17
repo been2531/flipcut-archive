@@ -1,83 +1,79 @@
 {
- "total": 37.417,
+ "total": 80.78,
  "beats": [
   {
    "id": "b01_why",
-   "role": "hook",
-   "say": "Why does one of the smallest kingdoms hold so much ice?",
-   "t0": 0.08,
-   "t1": 4.674,
+   "role": "setup",
+   "say": "Why does such a small kingdom hold so much of the north?",
+   "t0": 0.0,
+   "t1": 3.2,
    "clauses": [
     {
      "i": 0,
-     "say": "Why does one of the smallest",
-     "cap": "one of the smallest",
+     "say": "Why does such a small kingdom hold so much of the north?",
+     "cap": "why does",
      "t0": 0.08,
-     "t1": 2.433,
+     "t1": 2.92,
      "words": [
       {
        "w": "Why",
        "a": 0.08,
-       "b": 0.472
+       "b": 0.317
       },
       {
        "w": "does",
-       "a": 0.472,
-       "b": 0.864
+       "a": 0.317,
+       "b": 0.553
       },
       {
-       "w": "one",
-       "a": 0.864,
-       "b": 1.256
+       "w": "such",
+       "a": 0.553,
+       "b": 0.79
       },
       {
-       "w": "of",
-       "a": 1.256,
-       "b": 1.649
+       "w": "a",
+       "a": 0.79,
+       "b": 1.027
       },
       {
-       "w": "the",
-       "a": 1.649,
-       "b": 2.041
+       "w": "small",
+       "a": 1.027,
+       "b": 1.263
       },
       {
-       "w": "smallest",
-       "a": 2.041,
-       "b": 2.433
-      }
-     ]
-    },
-    {
-     "i": 1,
-     "say": "kingdoms hold so much ice?",
-     "cap": "hold so much ice",
-     "t0": 2.713,
-     "t1": 4.674,
-     "words": [
-      {
-       "w": "kingdoms",
-       "a": 2.713,
-       "b": 3.105
+       "w": "kingdom",
+       "a": 1.263,
+       "b": 1.5
       },
       {
        "w": "hold",
-       "a": 3.105,
-       "b": 3.497
+       "a": 1.5,
+       "b": 1.737
       },
       {
        "w": "so",
-       "a": 3.497,
-       "b": 3.889
+       "a": 1.737,
+       "b": 1.973
       },
       {
        "w": "much",
-       "a": 3.889,
-       "b": 4.282
+       "a": 1.973,
+       "b": 2.21
       },
       {
-       "w": "ice?",
-       "a": 4.282,
-       "b": 4.674
+       "w": "of",
+       "a": 2.21,
+       "b": 2.447
+      },
+      {
+       "w": "the",
+       "a": 2.447,
+       "b": 2.683
+      },
+      {
+       "w": "north?",
+       "a": 2.683,
+       "b": 2.92
       }
      ]
     }
@@ -86,76 +82,72 @@
   },
   {
    "id": "b02_denmark",
-   "role": "hook",
-   "say": "Denmark is a small patch on the edge of Europe.",
-   "t0": 4.974,
-   "t1": 9.176,
+   "role": "setup",
+   "say": "Denmark is only a small patch on the edge of Europe.",
+   "t0": 3.2,
+   "t1": 5.4,
    "clauses": [
     {
      "i": 0,
-     "say": "Denmark is a small patch",
+     "say": "Denmark is only a small patch on the edge of Europe.",
      "cap": "a small patch",
-     "t0": 4.974,
-     "t1": 6.935,
+     "t0": 3.2,
+     "t1": 5.12,
      "words": [
       {
        "w": "Denmark",
-       "a": 4.974,
-       "b": 5.366
+       "a": 3.2,
+       "b": 3.375
       },
       {
        "w": "is",
-       "a": 5.366,
-       "b": 5.758
+       "a": 3.375,
+       "b": 3.549
+      },
+      {
+       "w": "only",
+       "a": 3.549,
+       "b": 3.724
       },
       {
        "w": "a",
-       "a": 5.758,
-       "b": 6.15
+       "a": 3.724,
+       "b": 3.898
       },
       {
        "w": "small",
-       "a": 6.15,
-       "b": 6.543
+       "a": 3.898,
+       "b": 4.073
       },
       {
        "w": "patch",
-       "a": 6.543,
-       "b": 6.935
-      }
-     ]
-    },
-    {
-     "i": 1,
-     "say": "on the edge of Europe.",
-     "cap": "on the edge of Europe",
-     "t0": 7.215,
-     "t1": 9.176,
-     "words": [
+       "a": 4.073,
+       "b": 4.247
+      },
       {
        "w": "on",
-       "a": 7.215,
-       "b": 7.607
+       "a": 4.247,
+       "b": 4.422
       },
       {
        "w": "the",
-       "a": 7.607,
-       "b": 7.999
+       "a": 4.422,
+       "b": 4.596
       },
       {
        "w": "edge",
-       "a": 7.999,
-       "b": 8.391
+       "a": 4.596,
+       "b": 4.771
       },
       {
        "w": "of",
-       "a": 8.391,
-       "b": 8.783
+       "a": 4.771,
+       "b": 4.945
       },
       {
        "w": "Europe.",
-       "a": 8.783,
-       "b": 9.176
+       "a": 4.945,
+       "b": 5.12
       }
      ]
     }
@@ -163,271 +155,68 @@
    "words": []
   },
   {
-   "id": "b03_largest",
-   "role": "hook",
-   "say": "And it holds the largest island on earth.",
-   "t0": 9.476,
-   "t1": 12.893,
+   "id": "b03_island",
+   "role": "setup",
+   "say": "It holds the largest island, and a line points home.",
+   "t0": 5.4,
+   "t1": 7.8,
    "clauses": [
     {
      "i": 0,
-     "say": "And it holds the largest",
+     "say": "It holds the largest island, and a line points home.",
      "cap": "the largest island",
-     "t0": 9.476,
-     "t1": 11.437,
+     "t0": 5.4,
+     "t1": 7.52,
      "words": [
       {
-       "w": "And",
-       "a": 9.476,
-       "b": 9.868
-      },
-      {
-       "w": "it",
-       "a": 9.868,
-       "b": 10.26
+       "w": "It",
+       "a": 5.4,
+       "b": 5.612
       },
       {
        "w": "holds",
-       "a": 10.26,
-       "b": 10.652
+       "a": 5.612,
+       "b": 5.824
       },
       {
        "w": "the",
-       "a": 10.652,
-       "b": 11.045
+       "a": 5.824,
+       "b": 6.036
       },
       {
        "w": "largest",
-       "a": 11.045,
-       "b": 11.437
-      }
-     ]
-    },
-    {
-     "i": 1,
-     "say": "island on earth.",
-     "cap": "on earth",
-     "t0": 11.717,
-     "t1": 12.893,
-     "words": [
-      {
-       "w": "island",
-       "a": 11.717,
-       "b": 12.109
+       "a": 6.036,
+       "b": 6.248
       },
       {
-       "w": "on",
-       "a": 12.109,
-       "b": 12.501
-      },
-      {
-       "w": "earth.",
-       "a": 12.501,
-       "b": 12.893
-      }
-     ]
-    }
-   ],
-   "words": []
-  },
-  {
-   "id": "b04_985",
-   "role": "setup",
-   "say": "In 985 a ship reached the southwest coast.",
-   "t0": 13.193,
-   "t1": 16.61,
-   "clauses": [
-    {
-     "i": 0,
-     "say": "In 985 a ship reached",
-     "cap": "in 985 a ship",
-     "t0": 13.193,
-     "t1": 15.154,
-     "words": [
-      {
-       "w": "In",
-       "a": 13.193,
-       "b": 13.585
-      },
-      {
-       "w": "985",
-       "a": 13.585,
-       "b": 13.977
-      },
-      {
-       "w": "a",
-       "a": 13.977,
-       "b": 14.369
-      },
-      {
-       "w": "ship",
-       "a": 14.369,
-       "b": 14.762
-      },
-      {
-       "w": "reached",
-       "a": 14.762,
-       "b": 15.154
-      }
-     ]
-    },
-    {
-     "i": 1,
-     "say": "the southwest coast.",
-     "cap": "the southwest coast",
-     "t0": 15.434,
-     "t1": 16.61,
-     "words": [
-      {
-       "w": "the",
-       "a": 15.434,
-       "b": 15.826
-      },
-      {
-       "w": "southwest",
-       "a": 15.826,
-       "b": 16.218
-      },
-      {
-       "w": "coast.",
-       "a": 16.218,
-       "b": 16.61
-      }
-     ]
-    }
-   ],
-   "words": []
-  },
-  {
-   "id": "b05_1261",
-   "role": "turn",
-   "say": "In 1261 the island was written into Norway.",
-   "t0": 16.91,
-   "t1": 20.327,
-   "clauses": [
-    {
-     "i": 0,
-     "say": "In 1261 the island",
-     "cap": "in 1261",
-     "t0": 16.91,
-     "t1": 18.479,
-     "words": [
-      {
-       "w": "In",
-       "a": 16.91,
-       "b": 17.302
-      },
-      {
-       "w": "1261",
-       "a": 17.302,
-       "b": 17.694
-      },
-      {
-       "w": "the",
-       "a": 17.694,
-       "b": 18.086
-      },
-      {
-       "w": "island",
-       "a": 18.086,
-       "b": 18.479
-      }
-     ]
-    },
-    {
-     "i": 1,
-     "say": "was written into Norway.",
-     "cap": "written into Norway",
-     "t0": 18.759,
-     "t1": 20.327,
-     "words": [
-      {
-       "w": "was",
-       "a": 18.759,
-       "b": 19.151
-      },
-      {
-       "w": "written",
-       "a": 19.151,
-       "b": 19.543
-      },
-      {
-       "w": "into",
-       "a": 19.543,
-       "b": 19.935
-      },
-      {
-       "w": "Norway.",
-       "a": 19.935,
-       "b": 20.327
-      }
-     ]
-    }
-   ],
-   "words": []
-  },
-  {
-   "id": "b06_union",
-   "role": "turn",
-   "say": "Norway, Sweden and Denmark later shared one crown.",
-   "t0": 20.627,
-   "t1": 24.044,
-   "clauses": [
-    {
-     "i": 0,
-     "say": "Norway, Sweden and Denmark",
-     "cap": "three kingdoms",
-     "t0": 20.627,
-     "t1": 22.196,
-     "words": [
-      {
-       "w": "Norway,",
-       "a": 20.627,
-       "b": 21.019
-      },
-      {
-       "w": "Sweden",
-       "a": 21.019,
-       "b": 21.411
+       "w": "island,",
+       "a": 6.248,
+       "b": 6.46
       },
       {
        "w": "and",
-       "a": 21.411,
-       "b": 21.803
+       "a": 6.46,
+       "b": 6.672
       },
       {
-       "w": "Denmark",
-       "a": 21.803,
-       "b": 22.196
-      }
-     ]
-    },
-    {
-     "i": 1,
-     "say": "later shared one crown.",
-     "cap": "one crown",
-     "t0": 22.476,
-     "t1": 24.044,
-     "words": [
-      {
-       "w": "later",
-       "a": 22.476,
-       "b": 22.868
+       "w": "a",
+       "a": 6.672,
+       "b": 6.884
       },
       {
-       "w": "shared",
-       "a": 22.868,
-       "b": 23.26
+       "w": "line",
+       "a": 6.884,
+       "b": 7.096
       },
       {
-       "w": "one",
-       "a": 23.26,
-       "b": 23.652
+       "w": "points",
+       "a": 7.096,
+       "b": 7.308
       },
       {
-       "w": "crown.",
-       "a": 23.652,
-       "b": 24.044
+       "w": "home.",
+       "a": 7.308,
+       "b": 7.52
       }
      ]
     }
@@ -435,246 +224,1704 @@
    "words": []
   },
   {
-   "id": "b07_wars",
-   "role": "turn",
-   "say": "The Napoleonic wars broke that union apart.",
-   "t0": 24.344,
-   "t1": 27.369,
+   "id": "b04_hold",
+   "role": "setup",
+   "say": "The red island holds while the line to Denmark stays.",
+   "t0": 7.8,
+   "t1": 11.0,
    "clauses": [
     {
      "i": 0,
-     "say": "The Napoleonic wars broke",
-     "cap": "the wars broke",
-     "t0": 24.344,
-     "t1": 25.913,
+     "say": "The red island holds while the line to Denmark stays.",
+     "cap": "the red island holds",
+     "t0": 7.8,
+     "t1": 10.72,
      "words": [
       {
        "w": "The",
-       "a": 24.344,
-       "b": 24.736
+       "a": 7.8,
+       "b": 8.092
       },
       {
-       "w": "Napoleonic",
-       "a": 24.736,
-       "b": 25.128
-      },
-      {
-       "w": "wars",
-       "a": 25.128,
-       "b": 25.52
-      },
-      {
-       "w": "broke",
-       "a": 25.52,
-       "b": 25.913
-      }
-     ]
-    },
-    {
-     "i": 1,
-     "say": "that union apart.",
-     "cap": "the union apart",
-     "t0": 26.193,
-     "t1": 27.369,
-     "words": [
-      {
-       "w": "that",
-       "a": 26.193,
-       "b": 26.585
-      },
-      {
-       "w": "union",
-       "a": 26.585,
-       "b": 26.977
-      },
-      {
-       "w": "apart.",
-       "a": 26.977,
-       "b": 27.369
-      }
-     ]
-    }
-   ],
-   "words": []
-  },
-  {
-   "id": "b08_kept",
-   "role": "payoff",
-   "say": "When the union split, Denmark kept Greenland.",
-   "t0": 27.669,
-   "t1": 30.694,
-   "clauses": [
-    {
-     "i": 0,
-     "say": "When the union split,",
-     "cap": "the union split",
-     "t0": 27.669,
-     "t1": 29.238,
-     "words": [
-      {
-       "w": "When",
-       "a": 27.669,
-       "b": 28.061
-      },
-      {
-       "w": "the",
-       "a": 28.061,
-       "b": 28.453
-      },
-      {
-       "w": "union",
-       "a": 28.453,
-       "b": 28.845
-      },
-      {
-       "w": "split,",
-       "a": 28.845,
-       "b": 29.238
-      }
-     ]
-    },
-    {
-     "i": 1,
-     "say": "Denmark kept Greenland.",
-     "cap": "Denmark kept Greenland",
-     "t0": 29.518,
-     "t1": 30.694,
-     "words": [
-      {
-       "w": "Denmark",
-       "a": 29.518,
-       "b": 29.91
-      },
-      {
-       "w": "kept",
-       "a": 29.91,
-       "b": 30.302
-      },
-      {
-       "w": "Greenland.",
-       "a": 30.302,
-       "b": 30.694
-      }
-     ]
-    }
-   ],
-   "words": []
-  },
-  {
-   "id": "b09_2009",
-   "role": "payoff",
-   "say": "Self-rule arrived only in 2009.",
-   "t0": 30.994,
-   "t1": 33.35,
-   "clauses": [
-    {
-     "i": 0,
-     "say": "Self-rule arrived",
-     "cap": "self-rule arrived",
-     "t0": 30.994,
-     "t1": 31.894,
-     "words": [
-      {
-       "w": "Self-rule",
-       "a": 30.994,
-       "b": 31.444
-      },
-      {
-       "w": "arrived",
-       "a": 31.444,
-       "b": 31.894
-      }
-     ]
-    },
-    {
-     "i": 1,
-     "say": "only in 2009.",
-     "cap": "only in 2009",
-     "t0": 32.174,
-     "t1": 33.35,
-     "words": [
-      {
-       "w": "only",
-       "a": 32.174,
-       "b": 32.566
-      },
-      {
-       "w": "in",
-       "a": 32.566,
-       "b": 32.958
-      },
-      {
-       "w": "2009.",
-       "a": 32.958,
-       "b": 33.35
-      }
-     ]
-    }
-   ],
-   "words": []
-  },
-  {
-   "id": "b10_wide",
-   "role": "payoff",
-   "say": "The island still looms over the little kingdom.",
-   "t0": 33.65,
-   "t1": 37.067,
-   "clauses": [
-    {
-     "i": 0,
-     "say": "The island still looms",
-     "cap": "still looms",
-     "t0": 33.65,
-     "t1": 35.219,
-     "words": [
-      {
-       "w": "The",
-       "a": 33.65,
-       "b": 34.042
+       "w": "red",
+       "a": 8.092,
+       "b": 8.384
       },
       {
        "w": "island",
-       "a": 34.042,
-       "b": 34.434
+       "a": 8.384,
+       "b": 8.676
       },
       {
-       "w": "still",
-       "a": 34.434,
-       "b": 34.826
+       "w": "holds",
+       "a": 8.676,
+       "b": 8.968
       },
       {
-       "w": "looms",
-       "a": 34.826,
-       "b": 35.219
+       "w": "while",
+       "a": 8.968,
+       "b": 9.26
+      },
+      {
+       "w": "the",
+       "a": 9.26,
+       "b": 9.552
+      },
+      {
+       "w": "line",
+       "a": 9.552,
+       "b": 9.844
+      },
+      {
+       "w": "to",
+       "a": 9.844,
+       "b": 10.136
+      },
+      {
+       "w": "Denmark",
+       "a": 10.136,
+       "b": 10.428
+      },
+      {
+       "w": "stays.",
+       "a": 10.428,
+       "b": 10.72
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b05_vikings",
+   "role": "setup",
+   "say": "With the Vikings, people were already living on this coast.",
+   "t0": 11.0,
+   "t1": 13.6,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "With the Vikings, people were already living on this coast.",
+     "cap": "with the Vikings",
+     "t0": 11.0,
+     "t1": 13.32,
+     "words": [
+      {
+       "w": "With",
+       "a": 11.0,
+       "b": 11.232
+      },
+      {
+       "w": "the",
+       "a": 11.232,
+       "b": 11.464
+      },
+      {
+       "w": "Vikings,",
+       "a": 11.464,
+       "b": 11.696
+      },
+      {
+       "w": "people",
+       "a": 11.696,
+       "b": 11.928
+      },
+      {
+       "w": "were",
+       "a": 11.928,
+       "b": 12.16
+      },
+      {
+       "w": "already",
+       "a": 12.16,
+       "b": 12.392
+      },
+      {
+       "w": "living",
+       "a": 12.392,
+       "b": 12.624
+      },
+      {
+       "w": "on",
+       "a": 12.624,
+       "b": 12.856
+      },
+      {
+       "w": "this",
+       "a": 12.856,
+       "b": 13.088
+      },
+      {
+       "w": "coast.",
+       "a": 13.088,
+       "b": 13.32
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b06_already",
+   "role": "setup",
+   "say": "There were already people here, long before any ship.",
+   "t0": 13.6,
+   "t1": 16.0,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "There were already people here, long before any ship.",
+     "cap": "already people",
+     "t0": 13.6,
+     "t1": 15.72,
+     "words": [
+      {
+       "w": "There",
+       "a": 13.6,
+       "b": 13.836
+      },
+      {
+       "w": "were",
+       "a": 13.836,
+       "b": 14.071
+      },
+      {
+       "w": "already",
+       "a": 14.071,
+       "b": 14.307
+      },
+      {
+       "w": "people",
+       "a": 14.307,
+       "b": 14.542
+      },
+      {
+       "w": "here,",
+       "a": 14.542,
+       "b": 14.778
+      },
+      {
+       "w": "long",
+       "a": 14.778,
+       "b": 15.013
+      },
+      {
+       "w": "before",
+       "a": 15.013,
+       "b": 15.249
+      },
+      {
+       "w": "any",
+       "a": 15.249,
+       "b": 15.484
+      },
+      {
+       "w": "ship.",
+       "a": 15.484,
+       "b": 15.72
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b07_canada",
+   "role": "setup",
+   "say": "They had come across from what is now Canada.",
+   "t0": 16.0,
+   "t1": 18.4,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "They had come across from what is now Canada.",
+     "cap": "from Canada",
+     "t0": 16.0,
+     "t1": 18.12,
+     "words": [
+      {
+       "w": "They",
+       "a": 16.0,
+       "b": 16.236
+      },
+      {
+       "w": "had",
+       "a": 16.236,
+       "b": 16.471
+      },
+      {
+       "w": "come",
+       "a": 16.471,
+       "b": 16.707
+      },
+      {
+       "w": "across",
+       "a": 16.707,
+       "b": 16.942
+      },
+      {
+       "w": "from",
+       "a": 16.942,
+       "b": 17.178
+      },
+      {
+       "w": "what",
+       "a": 17.178,
+       "b": 17.413
+      },
+      {
+       "w": "is",
+       "a": 17.413,
+       "b": 17.649
+      },
+      {
+       "w": "now",
+       "a": 17.649,
+       "b": 17.884
+      },
+      {
+       "w": "Canada.",
+       "a": 17.884,
+       "b": 18.12
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b08_north",
+   "role": "setup",
+   "say": "More of them walked north along the ice.",
+   "t0": 18.4,
+   "t1": 20.8,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "More of them walked north along the ice.",
+     "cap": "walked north",
+     "t0": 18.4,
+     "t1": 20.52,
+     "words": [
+      {
+       "w": "More",
+       "a": 18.4,
+       "b": 18.665
+      },
+      {
+       "w": "of",
+       "a": 18.665,
+       "b": 18.93
+      },
+      {
+       "w": "them",
+       "a": 18.93,
+       "b": 19.195
+      },
+      {
+       "w": "walked",
+       "a": 19.195,
+       "b": 19.46
+      },
+      {
+       "w": "north",
+       "a": 19.46,
+       "b": 19.725
+      },
+      {
+       "w": "along",
+       "a": 19.725,
+       "b": 19.99
+      },
+      {
+       "w": "the",
+       "a": 19.99,
+       "b": 20.255
+      },
+      {
+       "w": "ice.",
+       "a": 20.255,
+       "b": 20.52
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b09_985",
+   "role": "setup",
+   "say": "In 985 a sailing ship reached the southwest coast.",
+   "t0": 20.8,
+   "t1": 23.4,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "In 985 a sailing ship reached the southwest coast.",
+     "cap": "in 985",
+     "t0": 20.8,
+     "t1": 23.12,
+     "words": [
+      {
+       "w": "In",
+       "a": 20.8,
+       "b": 21.058
+      },
+      {
+       "w": "985",
+       "a": 21.058,
+       "b": 21.316
+      },
+      {
+       "w": "a",
+       "a": 21.316,
+       "b": 21.573
+      },
+      {
+       "w": "sailing",
+       "a": 21.573,
+       "b": 21.831
+      },
+      {
+       "w": "ship",
+       "a": 21.831,
+       "b": 22.089
+      },
+      {
+       "w": "reached",
+       "a": 22.089,
+       "b": 22.347
+      },
+      {
+       "w": "the",
+       "a": 22.347,
+       "b": 22.604
+      },
+      {
+       "w": "southwest",
+       "a": 22.604,
+       "b": 22.862
+      },
+      {
+       "w": "coast.",
+       "a": 22.862,
+       "b": 23.12
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b10_snow",
+   "role": "setup",
+   "say": "On the snow they argued over what to call the place.",
+   "t0": 23.4,
+   "t1": 27.0,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "On the snow they argued",
+     "cap": "what to call it",
+     "t0": 23.4,
+     "t1": 24.92,
+     "words": [
+      {
+       "w": "On",
+       "a": 23.4,
+       "b": 23.704
+      },
+      {
+       "w": "the",
+       "a": 23.704,
+       "b": 24.008
+      },
+      {
+       "w": "snow",
+       "a": 24.008,
+       "b": 24.312
+      },
+      {
+       "w": "they",
+       "a": 24.312,
+       "b": 24.616
+      },
+      {
+       "w": "argued",
+       "a": 24.616,
+       "b": 24.92
       }
      ]
     },
     {
      "i": 1,
-     "say": "over the little kingdom.",
-     "cap": "over the little kingdom",
-     "t0": 35.499,
-     "t1": 37.067,
+     "say": "over what to call the",
+     "cap": "",
+     "t0": 25.2,
+     "t1": 26.72,
      "words": [
       {
        "w": "over",
-       "a": 35.499,
-       "b": 35.891
+       "a": 25.2,
+       "b": 25.504
+      },
+      {
+       "w": "what",
+       "a": 25.504,
+       "b": 25.808
+      },
+      {
+       "w": "to",
+       "a": 25.808,
+       "b": 26.112
+      },
+      {
+       "w": "call",
+       "a": 26.112,
+       "b": 26.416
       },
       {
        "w": "the",
-       "a": 35.891,
-       "b": 36.283
+       "a": 26.416,
+       "b": 26.72
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b11_snow2",
+   "role": "setup",
+   "say": "The name they picked was meant to bring more people.",
+   "t0": 27.0,
+   "t1": 29.4,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "The name they picked was meant to bring more people.",
+     "cap": "bring more people",
+     "t0": 27.0,
+     "t1": 29.12,
+     "words": [
+      {
+       "w": "The",
+       "a": 27.0,
+       "b": 27.212
+      },
+      {
+       "w": "name",
+       "a": 27.212,
+       "b": 27.424
+      },
+      {
+       "w": "they",
+       "a": 27.424,
+       "b": 27.636
+      },
+      {
+       "w": "picked",
+       "a": 27.636,
+       "b": 27.848
+      },
+      {
+       "w": "was",
+       "a": 27.848,
+       "b": 28.06
+      },
+      {
+       "w": "meant",
+       "a": 28.06,
+       "b": 28.272
+      },
+      {
+       "w": "to",
+       "a": 28.272,
+       "b": 28.484
+      },
+      {
+       "w": "bring",
+       "a": 28.484,
+       "b": 28.696
+      },
+      {
+       "w": "more",
+       "a": 28.696,
+       "b": 28.908
+      },
+      {
+       "w": "people.",
+       "a": 28.908,
+       "b": 29.12
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b12_sign",
+   "role": "setup",
+   "say": "New settlers came, and a sign named the island.",
+   "t0": 29.4,
+   "t1": 32.0,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "New settlers came, and a sign named the island.",
+     "cap": "a sign on the island",
+     "t0": 29.4,
+     "t1": 31.72,
+     "words": [
+      {
+       "w": "New",
+       "a": 29.4,
+       "b": 29.658
+      },
+      {
+       "w": "settlers",
+       "a": 29.658,
+       "b": 29.916
+      },
+      {
+       "w": "came,",
+       "a": 29.916,
+       "b": 30.173
+      },
+      {
+       "w": "and",
+       "a": 30.173,
+       "b": 30.431
+      },
+      {
+       "w": "a",
+       "a": 30.431,
+       "b": 30.689
+      },
+      {
+       "w": "sign",
+       "a": 30.689,
+       "b": 30.947
+      },
+      {
+       "w": "named",
+       "a": 30.947,
+       "b": 31.204
+      },
+      {
+       "w": "the",
+       "a": 31.204,
+       "b": 31.462
+      },
+      {
+       "w": "island.",
+       "a": 31.462,
+       "b": 31.72
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b13_settlers",
+   "role": "setup",
+   "say": "The new settlers spread along the southern shore.",
+   "t0": 32.0,
+   "t1": 34.4,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "The new settlers spread along the southern shore.",
+     "cap": "new settlers",
+     "t0": 32.0,
+     "t1": 34.12,
+     "words": [
+      {
+       "w": "The",
+       "a": 32.0,
+       "b": 32.265
+      },
+      {
+       "w": "new",
+       "a": 32.265,
+       "b": 32.53
+      },
+      {
+       "w": "settlers",
+       "a": 32.53,
+       "b": 32.795
+      },
+      {
+       "w": "spread",
+       "a": 32.795,
+       "b": 33.06
+      },
+      {
+       "w": "along",
+       "a": 33.06,
+       "b": 33.325
+      },
+      {
+       "w": "the",
+       "a": 33.325,
+       "b": 33.59
+      },
+      {
+       "w": "southern",
+       "a": 33.59,
+       "b": 33.855
+      },
+      {
+       "w": "shore.",
+       "a": 33.855,
+       "b": 34.12
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b14_norse",
+   "role": "setup",
+   "say": "Norse settlements took the south, and a worry set in.",
+   "t0": 34.4,
+   "t1": 37.0,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Norse settlements took the south, and a worry set in.",
+     "cap": "Norse settlements",
+     "t0": 34.4,
+     "t1": 36.72,
+     "words": [
+      {
+       "w": "Norse",
+       "a": 34.4,
+       "b": 34.632
+      },
+      {
+       "w": "settlements",
+       "a": 34.632,
+       "b": 34.864
+      },
+      {
+       "w": "took",
+       "a": 34.864,
+       "b": 35.096
+      },
+      {
+       "w": "the",
+       "a": 35.096,
+       "b": 35.328
+      },
+      {
+       "w": "south,",
+       "a": 35.328,
+       "b": 35.56
+      },
+      {
+       "w": "and",
+       "a": 35.56,
+       "b": 35.792
+      },
+      {
+       "w": "a",
+       "a": 35.792,
+       "b": 36.024
+      },
+      {
+       "w": "worry",
+       "a": 36.024,
+       "b": 36.256
+      },
+      {
+       "w": "set",
+       "a": 36.256,
+       "b": 36.488
+      },
+      {
+       "w": "in.",
+       "a": 36.488,
+       "b": 36.72
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b15_1261",
+   "role": "setup",
+   "say": "In 1261 the island was written into Norway.",
+   "t0": 37.0,
+   "t1": 40.0,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "In 1261 the island was written into Norway.",
+     "cap": "in 1261",
+     "t0": 37.0,
+     "t1": 39.72,
+     "words": [
+      {
+       "w": "In",
+       "a": 37.0,
+       "b": 37.34
+      },
+      {
+       "w": "1261",
+       "a": 37.34,
+       "b": 37.68
+      },
+      {
+       "w": "the",
+       "a": 37.68,
+       "b": 38.02
+      },
+      {
+       "w": "island",
+       "a": 38.02,
+       "b": 38.36
+      },
+      {
+       "w": "was",
+       "a": 38.36,
+       "b": 38.7
+      },
+      {
+       "w": "written",
+       "a": 38.7,
+       "b": 39.04
+      },
+      {
+       "w": "into",
+       "a": 39.04,
+       "b": 39.38
+      },
+      {
+       "w": "Norway.",
+       "a": 39.38,
+       "b": 39.72
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b16_spread",
+   "role": "setup",
+   "say": "By the late fourteenth century that blue had spread.",
+   "t0": 40.0,
+   "t1": 42.6,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "By the late fourteenth century that blue had spread.",
+     "cap": "the blue had spread",
+     "t0": 40.0,
+     "t1": 42.32,
+     "words": [
+      {
+       "w": "By",
+       "a": 40.0,
+       "b": 40.258
+      },
+      {
+       "w": "the",
+       "a": 40.258,
+       "b": 40.516
+      },
+      {
+       "w": "late",
+       "a": 40.516,
+       "b": 40.773
+      },
+      {
+       "w": "fourteenth",
+       "a": 40.773,
+       "b": 41.031
+      },
+      {
+       "w": "century",
+       "a": 41.031,
+       "b": 41.289
+      },
+      {
+       "w": "that",
+       "a": 41.289,
+       "b": 41.547
+      },
+      {
+       "w": "blue",
+       "a": 41.547,
+       "b": 41.804
+      },
+      {
+       "w": "had",
+       "a": 41.804,
+       "b": 42.062
+      },
+      {
+       "w": "spread.",
+       "a": 42.062,
+       "b": 42.32
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b17_three",
+   "role": "setup",
+   "say": "Norway, Sweden and Denmark then shared one map.",
+   "t0": 42.6,
+   "t1": 45.8,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Norway, Sweden and Denmark then shared one map.",
+     "cap": "three kingdoms",
+     "t0": 42.6,
+     "t1": 45.52,
+     "words": [
+      {
+       "w": "Norway,",
+       "a": 42.6,
+       "b": 42.965
+      },
+      {
+       "w": "Sweden",
+       "a": 42.965,
+       "b": 43.33
+      },
+      {
+       "w": "and",
+       "a": 43.33,
+       "b": 43.695
+      },
+      {
+       "w": "Denmark",
+       "a": 43.695,
+       "b": 44.06
+      },
+      {
+       "w": "then",
+       "a": 44.06,
+       "b": 44.425
+      },
+      {
+       "w": "shared",
+       "a": 44.425,
+       "b": 44.79
+      },
+      {
+       "w": "one",
+       "a": 44.79,
+       "b": 45.155
+      },
+      {
+       "w": "map.",
+       "a": 45.155,
+       "b": 45.52
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b18_crown",
+   "role": "setup",
+   "say": "One crown sat on Denmark, the small partner that led.",
+   "t0": 45.8,
+   "t1": 50.2,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "One crown sat on Denmark,",
+     "cap": "one crown",
+     "t0": 45.8,
+     "t1": 47.72,
+     "words": [
+      {
+       "w": "One",
+       "a": 45.8,
+       "b": 46.184
+      },
+      {
+       "w": "crown",
+       "a": 46.184,
+       "b": 46.568
+      },
+      {
+       "w": "sat",
+       "a": 46.568,
+       "b": 46.952
+      },
+      {
+       "w": "on",
+       "a": 46.952,
+       "b": 47.336
+      },
+      {
+       "w": "Denmark,",
+       "a": 47.336,
+       "b": 47.72
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "say": "the small partner that led.",
+     "cap": "",
+     "t0": 48.0,
+     "t1": 49.92,
+     "words": [
+      {
+       "w": "the",
+       "a": 48.0,
+       "b": 48.384
+      },
+      {
+       "w": "small",
+       "a": 48.384,
+       "b": 48.768
+      },
+      {
+       "w": "partner",
+       "a": 48.768,
+       "b": 49.152
+      },
+      {
+       "w": "that",
+       "a": 49.152,
+       "b": 49.536
+      },
+      {
+       "w": "led.",
+       "a": 49.536,
+       "b": 49.92
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b19_crown2",
+   "role": "setup",
+   "say": "A second crown marked the dominant partner in the union.",
+   "t0": 50.2,
+   "t1": 52.8,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "A second crown marked the dominant partner in the union.",
+     "cap": "the dominant partner",
+     "t0": 50.2,
+     "t1": 52.52,
+     "words": [
+      {
+       "w": "A",
+       "a": 50.2,
+       "b": 50.432
+      },
+      {
+       "w": "second",
+       "a": 50.432,
+       "b": 50.664
+      },
+      {
+       "w": "crown",
+       "a": 50.664,
+       "b": 50.896
+      },
+      {
+       "w": "marked",
+       "a": 50.896,
+       "b": 51.128
+      },
+      {
+       "w": "the",
+       "a": 51.128,
+       "b": 51.36
+      },
+      {
+       "w": "dominant",
+       "a": 51.36,
+       "b": 51.592
+      },
+      {
+       "w": "partner",
+       "a": 51.592,
+       "b": 51.824
+      },
+      {
+       "w": "in",
+       "a": 51.824,
+       "b": 52.056
+      },
+      {
+       "w": "the",
+       "a": 52.056,
+       "b": 52.288
+      },
+      {
+       "w": "union.",
+       "a": 52.288,
+       "b": 52.52
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b20_title",
+   "role": "setup",
+   "say": "Then the Napoleonic wars tore the union open.",
+   "t0": 52.8,
+   "t1": 55.2,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Then the Napoleonic wars tore the union open.",
+     "cap": "Napoleonic wars",
+     "t0": 52.8,
+     "t1": 54.92,
+     "words": [
+      {
+       "w": "Then",
+       "a": 52.8,
+       "b": 53.065
+      },
+      {
+       "w": "the",
+       "a": 53.065,
+       "b": 53.33
+      },
+      {
+       "w": "Napoleonic",
+       "a": 53.33,
+       "b": 53.595
+      },
+      {
+       "w": "wars",
+       "a": 53.595,
+       "b": 53.86
+      },
+      {
+       "w": "tore",
+       "a": 53.86,
+       "b": 54.125
+      },
+      {
+       "w": "the",
+       "a": 54.125,
+       "b": 54.39
+      },
+      {
+       "w": "union",
+       "a": 54.39,
+       "b": 54.655
+      },
+      {
+       "w": "open.",
+       "a": 54.655,
+       "b": 54.92
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b21_break",
+   "role": "setup",
+   "say": "The colours cracked, and a small ship slipped the border.",
+   "t0": 55.2,
+   "t1": 59.4,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "The colours cracked, and a",
+     "cap": "the colours cracked",
+     "t0": 55.2,
+     "t1": 57.02,
+     "words": [
+      {
+       "w": "The",
+       "a": 55.2,
+       "b": 55.564
+      },
+      {
+       "w": "colours",
+       "a": 55.564,
+       "b": 55.928
+      },
+      {
+       "w": "cracked,",
+       "a": 55.928,
+       "b": 56.292
+      },
+      {
+       "w": "and",
+       "a": 56.292,
+       "b": 56.656
+      },
+      {
+       "w": "a",
+       "a": 56.656,
+       "b": 57.02
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "say": "small ship slipped the border.",
+     "cap": "",
+     "t0": 57.3,
+     "t1": 59.12,
+     "words": [
+      {
+       "w": "small",
+       "a": 57.3,
+       "b": 57.664
+      },
+      {
+       "w": "ship",
+       "a": 57.664,
+       "b": 58.028
+      },
+      {
+       "w": "slipped",
+       "a": 58.028,
+       "b": 58.392
+      },
+      {
+       "w": "the",
+       "a": 58.392,
+       "b": 58.756
+      },
+      {
+       "w": "border.",
+       "a": 58.756,
+       "b": 59.12
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b22_break2",
+   "role": "setup",
+   "say": "Two crowns remained, and the old union did not.",
+   "t0": 59.4,
+   "t1": 62.2,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Two crowns remained, and the old union did not.",
+     "cap": "two crowns remained",
+     "t0": 59.4,
+     "t1": 61.92,
+     "words": [
+      {
+       "w": "Two",
+       "a": 59.4,
+       "b": 59.68
+      },
+      {
+       "w": "crowns",
+       "a": 59.68,
+       "b": 59.96
+      },
+      {
+       "w": "remained,",
+       "a": 59.96,
+       "b": 60.24
+      },
+      {
+       "w": "and",
+       "a": 60.24,
+       "b": 60.52
+      },
+      {
+       "w": "the",
+       "a": 60.52,
+       "b": 60.8
+      },
+      {
+       "w": "old",
+       "a": 60.8,
+       "b": 61.08
+      },
+      {
+       "w": "union",
+       "a": 61.08,
+       "b": 61.36
+      },
+      {
+       "w": "did",
+       "a": 61.36,
+       "b": 61.64
+      },
+      {
+       "w": "not.",
+       "a": 61.64,
+       "b": 61.92
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b23_kept",
+   "role": "setup",
+   "say": "When it split, Denmark kept Greenland.",
+   "t0": 62.2,
+   "t1": 64.8,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "When it split, Denmark kept Greenland.",
+     "cap": "kept Greenland",
+     "t0": 62.2,
+     "t1": 64.52,
+     "words": [
+      {
+       "w": "When",
+       "a": 62.2,
+       "b": 62.587
+      },
+      {
+       "w": "it",
+       "a": 62.587,
+       "b": 62.973
+      },
+      {
+       "w": "split,",
+       "a": 62.973,
+       "b": 63.36
+      },
+      {
+       "w": "Denmark",
+       "a": 63.36,
+       "b": 63.747
+      },
+      {
+       "w": "kept",
+       "a": 63.747,
+       "b": 64.133
+      },
+      {
+       "w": "Greenland.",
+       "a": 64.133,
+       "b": 64.52
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b24_1944",
+   "role": "setup",
+   "say": "Iceland took independence in 1944, out of the same crown.",
+   "t0": 64.8,
+   "t1": 67.4,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Iceland took independence in 1944, out of the same crown.",
+     "cap": "1944 independent",
+     "t0": 64.8,
+     "t1": 67.12,
+     "words": [
+      {
+       "w": "Iceland",
+       "a": 64.8,
+       "b": 65.032
+      },
+      {
+       "w": "took",
+       "a": 65.032,
+       "b": 65.264
+      },
+      {
+       "w": "independence",
+       "a": 65.264,
+       "b": 65.496
+      },
+      {
+       "w": "in",
+       "a": 65.496,
+       "b": 65.728
+      },
+      {
+       "w": "1944,",
+       "a": 65.728,
+       "b": 65.96
+      },
+      {
+       "w": "out",
+       "a": 65.96,
+       "b": 66.192
+      },
+      {
+       "w": "of",
+       "a": 66.192,
+       "b": 66.424
+      },
+      {
+       "w": "the",
+       "a": 66.424,
+       "b": 66.656
+      },
+      {
+       "w": "same",
+       "a": 66.656,
+       "b": 66.888
+      },
+      {
+       "w": "crown.",
+       "a": 66.888,
+       "b": 67.12
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b25_faroe",
+   "role": "setup",
+   "say": "The Faroe Islands stayed, a small note beside Iceland.",
+   "t0": 67.4,
+   "t1": 69.8,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "The Faroe Islands stayed, a small note beside Iceland.",
+     "cap": "the Faroe Islands",
+     "t0": 67.4,
+     "t1": 69.52,
+     "words": [
+      {
+       "w": "The",
+       "a": 67.4,
+       "b": 67.636
+      },
+      {
+       "w": "Faroe",
+       "a": 67.636,
+       "b": 67.871
+      },
+      {
+       "w": "Islands",
+       "a": 67.871,
+       "b": 68.107
+      },
+      {
+       "w": "stayed,",
+       "a": 68.107,
+       "b": 68.342
+      },
+      {
+       "w": "a",
+       "a": 68.342,
+       "b": 68.578
+      },
+      {
+       "w": "small",
+       "a": 68.578,
+       "b": 68.813
+      },
+      {
+       "w": "note",
+       "a": 68.813,
+       "b": 69.049
+      },
+      {
+       "w": "beside",
+       "a": 69.049,
+       "b": 69.284
+      },
+      {
+       "w": "Iceland.",
+       "a": 69.284,
+       "b": 69.52
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b26_2009",
+   "role": "setup",
+   "say": "Greenland's own self-rule arrived only in 2009.",
+   "t0": 69.8,
+   "t1": 72.4,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Greenland's own self-rule arrived only in 2009.",
+     "cap": "self-rule in 2009",
+     "t0": 69.8,
+     "t1": 72.12,
+     "words": [
+      {
+       "w": "Greenland's",
+       "a": 69.8,
+       "b": 70.131
+      },
+      {
+       "w": "own",
+       "a": 70.131,
+       "b": 70.463
+      },
+      {
+       "w": "self-rule",
+       "a": 70.463,
+       "b": 70.794
+      },
+      {
+       "w": "arrived",
+       "a": 70.794,
+       "b": 71.126
+      },
+      {
+       "w": "only",
+       "a": 71.126,
+       "b": 71.457
+      },
+      {
+       "w": "in",
+       "a": 71.457,
+       "b": 71.789
+      },
+      {
+       "w": "2009.",
+       "a": 71.789,
+       "b": 72.12
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b27_face",
+   "role": "setup",
+   "say": "The island tightens in the frame, still unmistakably red.",
+   "t0": 72.4,
+   "t1": 74.8,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "The island tightens in the frame, still unmistakably red.",
+     "cap": "still red",
+     "t0": 72.4,
+     "t1": 74.52,
+     "words": [
+      {
+       "w": "The",
+       "a": 72.4,
+       "b": 72.636
+      },
+      {
+       "w": "island",
+       "a": 72.636,
+       "b": 72.871
+      },
+      {
+       "w": "tightens",
+       "a": 72.871,
+       "b": 73.107
+      },
+      {
+       "w": "in",
+       "a": 73.107,
+       "b": 73.342
+      },
+      {
+       "w": "the",
+       "a": 73.342,
+       "b": 73.578
+      },
+      {
+       "w": "frame,",
+       "a": 73.578,
+       "b": 73.813
+      },
+      {
+       "w": "still",
+       "a": 73.813,
+       "b": 74.049
+      },
+      {
+       "w": "unmistakably",
+       "a": 74.049,
+       "b": 74.284
+      },
+      {
+       "w": "red.",
+       "a": 74.284,
+       "b": 74.52
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b28_left",
+   "role": "setup",
+   "say": "Everyone else had left the story. The island had not.",
+   "t0": 74.8,
+   "t1": 77.2,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "Everyone else had left the story. The island had not.",
+     "cap": "everyone else left",
+     "t0": 74.8,
+     "t1": 76.92,
+     "words": [
+      {
+       "w": "Everyone",
+       "a": 74.8,
+       "b": 75.012
+      },
+      {
+       "w": "else",
+       "a": 75.012,
+       "b": 75.224
+      },
+      {
+       "w": "had",
+       "a": 75.224,
+       "b": 75.436
+      },
+      {
+       "w": "left",
+       "a": 75.436,
+       "b": 75.648
+      },
+      {
+       "w": "the",
+       "a": 75.648,
+       "b": 75.86
+      },
+      {
+       "w": "story.",
+       "a": 75.86,
+       "b": 76.072
+      },
+      {
+       "w": "The",
+       "a": 76.072,
+       "b": 76.284
+      },
+      {
+       "w": "island",
+       "a": 76.284,
+       "b": 76.496
+      },
+      {
+       "w": "had",
+       "a": 76.496,
+       "b": 76.708
+      },
+      {
+       "w": "not.",
+       "a": 76.708,
+       "b": 76.92
+      }
+     ]
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "b29_wide",
+   "role": "setup",
+   "say": "It still looms over Europe, and over that little kingdom.",
+   "t0": 77.2,
+   "t1": 80.78,
+   "clauses": [
+    {
+     "i": 0,
+     "say": "It still looms over Europe,",
+     "cap": "over the little kingdom",
+     "t0": 77.2,
+     "t1": 78.71,
+     "words": [
+      {
+       "w": "It",
+       "a": 77.2,
+       "b": 77.502
+      },
+      {
+       "w": "still",
+       "a": 77.502,
+       "b": 77.804
+      },
+      {
+       "w": "looms",
+       "a": 77.804,
+       "b": 78.106
+      },
+      {
+       "w": "over",
+       "a": 78.106,
+       "b": 78.408
+      },
+      {
+       "w": "Europe,",
+       "a": 78.408,
+       "b": 78.71
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "say": "and over that little kingdom.",
+     "cap": "",
+     "t0": 78.99,
+     "t1": 80.5,
+     "words": [
+      {
+       "w": "and",
+       "a": 78.99,
+       "b": 79.292
+      },
+      {
+       "w": "over",
+       "a": 79.292,
+       "b": 79.594
+      },
+      {
+       "w": "that",
+       "a": 79.594,
+       "b": 79.896
       },
       {
        "w": "little",
-       "a": 36.283,
-       "b": 36.675
+       "a": 79.896,
+       "b": 80.198
       },
       {
        "w": "kingdom.",
-       "a": 36.675,
-       "b": 37.067
+       "a": 80.198,
+       "b": 80.5
       }
      ]
     }
@@ -683,10 +1930,10 @@
   }
  ],
  "alignment": {
-  "method": "silent_timeline",
-  "note": "authored, no TTS"
+  "method": "pinned_shots",
+  "note": "windows taken from the reference shot list"
  },
- "wpm": 128.3,
- "spoken_wpm": 128.3,
+ "wpm": 199.1,
+ "spoken_wpm": 199.1,
  "first_word_s": 0.08
 }

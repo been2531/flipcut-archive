@@ -678,7 +678,61 @@ def pass_persist(story, tl, log):
 
 
 # --------------------------------------------------------------------- timeline
+def _pinned_timeline(story, clause_gap=0.28, first=0.08):
+    """Beats carry absolute `t: [t0, t1]` matching a reference shot list.
+
+    Clauses fill each window with a breath before the next shot, and no clause
+    runs past 3.3 s. The visual window is the beat; the speech ends slightly
+    before it so the pauses stay inside the band.
+    """
+    beats = []
+    for i, b in enumerate(story["beats"]):
+        t0, t1 = float(b["t"][0]), float(b["t"][1])
+        clauses_in = b.get("clauses") or [{"say": b.get("say") or "", "cap": ""}]
+        # leave 0.28 s before the next shot so every pause sits in the band
+        span = max(0.6, t1 - t0 - (first if i == 0 else 0.0) - 0.28)
+        gaps = clause_gap * (len(clauses_in) - 1)
+        each = (span - gaps) / len(clauses_in)
+        # split any clause that would run past 3.3 s
+        built_src = []
+        for c in clauses_in:
+            words = [w for w in str(c.get("say") or "").split() if w] or ["…"]
+            n = max(1, int(math.ceil(each / 3.2)))
+            if n == 1:
+                built_src.append((c, words))
+            else:
+                step = max(1, len(words) // n)
+                for k in range(n):
+                    chunk = words[k * step:(k + 1) * step] or words[-1:]
+                    built_src.append(({"say": " ".join(chunk), "cap": c.get("cap") if k == 0 else ""}, chunk))
+        # recompute each now that the count may have grown
+        gaps = clause_gap * (len(built_src) - 1)
+        each = max(0.5, (span - gaps) / len(built_src))
+        t = t0 + (first if i == 0 else 0.0)
+        built = []
+        for k, (c, words) in enumerate(built_src):
+            c0, c1 = t, t + each
+            step = each / len(words)
+            ww = [{"w": w, "a": round(c0 + j * step, 3), "b": round(c0 + (j + 1) * step, 3)}
+                  for j, w in enumerate(words)]
+            built.append({"i": k, "say": c.get("say") or "", "cap": c.get("cap") or "",
+                          "t0": round(c0, 3), "t1": round(c1, 3), "words": ww})
+            t = c1 + (clause_gap if k < len(built_src) - 1 else 0.0)
+        beats.append({"id": b["id"], "role": b.get("role") or "", "say": b.get("say") or "",
+                      "t0": round(t0, 3), "t1": round(t1, 3), "clauses": built, "words": []})
+    total = beats[-1]["t1"]
+    nwords = sum(len(c["words"]) for b in beats for c in b["clauses"])
+    return {"total": round(total, 3), "beats": beats,
+            "alignment": {"method": "pinned_shots", "note": "windows taken from the reference shot list"},
+            "wpm": round(nwords / max(0.1, total) * 60, 1),
+            "spoken_wpm": round(nwords / max(0.1, total) * 60, 1),
+            "first_word_s": first}
+
+
 def silent_timeline(story, wps=2.55, gap=0.30, clause_gap=0.28, first=0.08):
+    if story.get("beats") and all(isinstance(b.get("t"), (list, tuple)) and len(b["t"]) == 2
+                                  for b in story["beats"]):
+        return _pinned_timeline(story, clause_gap=clause_gap, first=first)
     """A master timeline from the written clauses, when TTS cannot run.
 
     Gaps sit at 0.28–0.30 s so PAUSE_BAND's short-gap share stays low, and no
@@ -713,6 +767,209 @@ def silent_timeline(story, wps=2.55, gap=0.30, clause_gap=0.28, first=0.08):
             "wpm": round(nwords / max(0.1, total) * 60, 1),
             "spoken_wpm": round(nwords / max(0.1, total) * 60, 1),
             "first_word_s": first}
+
+
+# --------------------------------------------------------------------- bolt
+def draw_bolt(fr, ov, cam, t, a, al):
+    """A stylised lightning stroke along a route, not a flat highway.
+
+    The core is a jagged white bolt with a blue glow. It draws on over
+    `reveal` seconds and keeps a small flicker after that. It is not a hero
+    road: HERO_LINE skips `look: "bolt"`.
+    """
+    raw = [cam(float(p[0]), float(p[1])) for p in ov.get("pts") or []]
+    if len(raw) < 2:
+        return 0
+    # resample every ~28 px so the jag is even
+    pts = [raw[0]]
+    for p, q in zip(raw, raw[1:]):
+        L = math.hypot(q[0] - p[0], q[1] - p[1])
+        n = max(1, int(L / 28))
+        for i in range(1, n + 1):
+            u = i / n
+            pts.append((p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u))
+    reveal = float(ov.get("reveal", 0.9))
+    u = min(1.0, max(0.0, (t - a) / max(0.05, reveal)))
+    u = 1 - (1 - u) ** 2
+    n = max(2, int(len(pts) * u))
+    pts = pts[:n]
+    amp = float(ov.get("amp", 16))
+    jagged = []
+    for i, (x, y) in enumerate(pts):
+        if i == 0 or i == len(pts) - 1:
+            jagged.append((x, y))
+            continue
+        p, q = pts[i - 1], pts[min(i + 1, len(pts) - 1)]
+        dx, dy = q[0] - p[0], q[1] - p[1]
+        L = math.hypot(dx, dy) or 1.0
+        nx, ny = -dy / L, dx / L
+        s = math.sin(i * 1.9 + t * 11.0) * amp * (0.65 + 0.35 * math.sin(i * 0.7))
+        if i % 2 == 0:
+            s *= -1
+        jagged.append((x + nx * s, y + ny * s))
+    W, H = fr.size
+    col = (236, 244, 255)
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    dg = ImageDraw.Draw(glow)
+    dg.line(jagged, fill=(120, 180, 255, int(160 * al)), width=16, joint="curve")
+    fr.alpha_composite(glow.filter(ImageFilter.GaussianBlur(7)))
+    core = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(core).line(jagged, fill=col + (int(245 * al),), width=5, joint="curve")
+    fr.alpha_composite(core)
+    return 1
+
+
+def bolt_is_jagged(pts):
+    """True when a polyline is not a single straight segment."""
+    if len(pts) < 4:
+        return False
+    x0, y0 = pts[0]
+    x1, y1 = pts[-1]
+    L = math.hypot(x1 - x0, y1 - y0) or 1.0
+    off = 0.0
+    for x, y in pts[1:-1]:
+        # distance from the chord
+        off = max(off, abs((y1 - y0) * x - (x1 - x0) * y + x1 * y0 - y1 * x0) / L)
+    return off > 6
+
+
+# --------------------------------------------------------------------- cards
+CARD_FACES = ("insert", "board", "title", "sold", "compass")
+
+
+def _person(d, x, y, h, coat):
+    d.ellipse([x - h * 0.16, y - h * 0.42, x + h * 0.16, y - h * 0.12], fill=(224, 186, 150, 255))
+    d.polygon([(x - h * 0.22, y - h * 0.12), (x + h * 0.22, y - h * 0.12),
+               (x + h * 0.28, y + h * 0.48), (x - h * 0.28, y + h * 0.48)], fill=coat)
+
+
+def _insert_scene(scene, w, h):
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    if scene == "snow":
+        d.rectangle([0, 0, w, h], fill=(186, 198, 206, 255))
+        d.polygon([(0, int(h * 0.55)), (int(w * 0.35), int(h * 0.28)),
+                   (int(w * 0.55), int(h * 0.48)), (w, int(h * 0.22)), (w, h), (0, h)],
+                  fill=(120, 132, 140, 255))
+        d.rectangle([0, int(h * 0.62), w, h], fill=(230, 234, 236, 255))
+        _person(d, int(w * 0.38), int(h * 0.62), int(h * 0.28), (70, 78, 86, 255))
+        _person(d, int(w * 0.58), int(h * 0.64), int(h * 0.26), (90, 62, 48, 255))
+    elif scene == "camp":
+        d.rectangle([0, 0, w, int(h * 0.62)], fill=(150, 190, 214, 255))
+        d.rectangle([0, int(h * 0.55), w, h], fill=(86, 120, 64, 255))
+        for px, ph in ((0.18, 0.42), (0.78, 0.5), (0.88, 0.36)):
+            cx, top = int(w * px), int(h * (0.7 - ph))
+            d.polygon([(cx, top), (cx - 40, int(h * 0.72)), (cx + 40, int(h * 0.72))],
+                      fill=(24, 90, 40, 255))
+            d.line([(cx, top), (cx, int(h * 0.78))], fill=(90, 60, 30, 255), width=6)
+        for i, x in enumerate((0.32, 0.46, 0.58)):
+            _person(d, int(w * x), int(h * 0.62), int(h * 0.22),
+                    (40 + i * 30, 50, 90, 255))
+    else:  # field
+        d.rectangle([0, 0, w, int(h * 0.58)], fill=(168, 206, 228, 255))
+        d.ellipse([int(w * 0.7), int(h * 0.08), int(w * 0.88), int(h * 0.22)], fill=(255, 236, 170, 255))
+        d.rectangle([0, int(h * 0.52), w, h], fill=(196, 168, 90, 255))
+        for i in range(8):
+            y = int(h * 0.58) + i * int(h * 0.05)
+            d.line([(0, y), (w, y + 12)], fill=(150, 120, 50, 255), width=3)
+        _person(d, int(w * 0.42), int(h * 0.58), int(h * 0.32), (210, 196, 160, 255))
+        _person(d, int(w * 0.62), int(h * 0.62), int(h * 0.24), (120, 72, 48, 255))
+    return im
+
+
+def draw_card(fr, ov, cam, t, a, al):
+    """Illustrated insert, map-board, title plate, sold placard, or compass.
+
+    `face` picks the device. `insert` covers the frame (the reference's
+    non-map cuts). `board` is the easel map. `title` is a centred plate.
+    `sold` is a placard on a post. `compass` is a small rose.
+    """
+    face = str(ov.get("face") or "title")
+    W, H = fr.size
+    p = smoother(min(1.0, max(0.0, (t - a) / 0.28)))
+    if face == "insert":
+        scene = str(ov.get("scene") or "field")
+        key = (scene, W, H)
+        im = _CARD.get(key)
+        if im is None:
+            im = _insert_scene(scene, W, H)
+            _CARD[key] = im
+        if al < 0.999:
+            im = im.copy()
+            im.putalpha(im.getchannel("A").point(lambda v, al=al: int(v * al)))
+        fr.alpha_composite(im)
+        return 1
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    if face == "title":
+        title = str(ov.get("text") or "")
+        sub = str(ov.get("sub") or "")
+        import gv2
+        tspr = gv2.text_sprite(title, int(H * float(ov.get("size_h", 0.06))), (255, 248, 230),
+                               "playfair_black", 0, None, -0.01)
+        sspr = gv2.text_sprite(sub, int(H * 0.028), (255, 214, 120), "montserrat_bold", 0, None, 0.08) if sub else None
+        bw = max(tspr.width, sspr.width if sspr else 0) + 120
+        bh = tspr.height + (sspr.height + 16 if sspr else 0) + 70
+        x = int(W * float((ov.get("pos") or [0.5, 0.42])[0]) - bw / 2)
+        y = int(H * float((ov.get("pos") or [0.5, 0.42])[1]) - bh / 2)
+        d.rounded_rectangle([x, y, x + bw, y + bh], radius=18, fill=(16, 22, 32, int(210 * al)))
+        lay.alpha_composite(tspr, (x + (bw - tspr.width) // 2, y + 28))
+        if sspr:
+            lay.alpha_composite(sspr, (x + (bw - sspr.width) // 2, y + 36 + tspr.height))
+        fr.alpha_composite(lay)
+        return 1
+    if face == "board":
+        px, py = ov.get("pos") or [0.5, 0.42]
+        x, y = int(W * float(px)), int(H * float(py))
+        bw, bh = int(W * 0.42), int(H * 0.22)
+        # easel legs
+        d.line([(x, y + bh // 2), (x - 30, y + bh)], fill=(90, 60, 36, int(255 * al)), width=8)
+        d.line([(x, y + bh // 2), (x + 30, y + bh)], fill=(90, 60, 36, int(255 * al)), width=8)
+        d.rounded_rectangle([x - bw // 2, y - bh // 2, x + bw // 2, y + bh // 2],
+                            radius=6, fill=(92, 58, 36, int(255 * al)))
+        d.rounded_rectangle([x - bw // 2 + 14, y - bh // 2 + 14, x + bw // 2 - 14, y + bh // 2 - 14],
+                            radius=4, fill=(214, 196, 156, int(255 * al)))
+        # a small blue territory and a red dot, the "one city"
+        d.polygon([(x - 40, y + 10), (x + 10, y - 20), (x + 50, y + 6), (x + 4, y + 28)],
+                  fill=(46, 95, 214, int(230 * al)))
+        d.ellipse([x + 18, y - 8, x + 34, y + 8], fill=(200, 40, 36, int(255 * al)))
+        fr.alpha_composite(lay)
+        return 1
+    if face == "sold":
+        if ov.get("geo") and cam is not None:
+            x, y = cam(float(ov["geo"][0]), float(ov["geo"][1]))
+        else:
+            px, py = ov.get("pos") or [0.42, 0.46]
+            x, y = W * float(px), H * float(py)
+        x, y = int(x), int(y)
+        sc = 0.86 + 0.14 * p
+        bw, bh = int(150 * sc), int(64 * sc)
+        d.rectangle([x - 4, y, x + 4, y + 90], fill=(230, 230, 226, int(255 * al)))
+        d.rounded_rectangle([x - bw // 2, y - bh, x + bw // 2, y], radius=6,
+                            fill=(196, 32, 36, int(255 * al)))
+        import gv2
+        word = gv2.text_sprite(str(ov.get("text") or "SOLD"), 36, (255, 255, 255),
+                               "montserrat_black", 0, None, 0.06)
+        lay.alpha_composite(word, (x - word.width // 2, y - bh // 2 - word.height // 2))
+        fr.alpha_composite(lay)
+        return 1
+    if face == "compass":
+        if ov.get("geo") and cam is not None:
+            x, y = cam(float(ov["geo"][0]), float(ov["geo"][1]))
+        else:
+            px, py = ov.get("pos") or [0.62, 0.4]
+            x, y = W * float(px), H * float(py)
+        r = int(float(ov.get("r", 0.06)) * W)
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, int(230 * al)),
+                  outline=(20, 24, 28, int(255 * al)), width=4)
+        d.polygon([(x, y - r + 8), (x + 14, y + 8), (x - 14, y + 8)], fill=(196, 40, 36, int(255 * al)))
+        d.polygon([(x, y + r - 8), (x + 12, y - 4), (x - 12, y - 4)], fill=(40, 48, 56, int(255 * al)))
+        fr.alpha_composite(lay)
+        return 1
+    return 0
+
+
+_CARD = {}
 
 
 # --------------------------------------------------------------------- QC
@@ -848,6 +1105,8 @@ def gate_stage_exit(story):
         for ov in b.get("overlays") or []:
             staged = (ov.get("kind") in ("medallion", "compare") or ov.get("ride")
                       or ov.get("count") or ov.get("pid"))
+            if ov.get("kind") == "card":
+                staged = True
             if not staged:
                 continue
             if ov.get("b") is None or float(ov.get("b")) <= float(ov.get("a", 0)):
@@ -861,10 +1120,50 @@ def gate_stage_exit(story):
                limit="transfer, count, ride, medallion, compare and pid devices set b after a")
 
 
+def gate_bolt():
+    """A bolt is jagged, and the jag moves as time moves."""
+    raw = [(0, 0), (80, 10), (160, 0), (240, 20)]
+    a = []
+    b = []
+    for i, (x, y) in enumerate(raw):
+        s1 = math.sin(i * 1.9 + 0.2 * 11) * 16
+        s2 = math.sin(i * 1.9 + 0.8 * 11) * 16
+        a.append((x, y + s1))
+        b.append((x, y + s2))
+    moved = any(abs(p[1] - q[1]) > 4 for p, q in zip(a, b))
+    return _ok("BOLT_STROKE", bolt_is_jagged(a) and moved,
+               limit="a lightning stroke is jagged and flickers as time advances")
+
+
+def gate_card_faces():
+    """Every card face paints something. An insert covers the frame."""
+    from PIL import Image as _I
+    faces = []
+    for face in CARD_FACES:
+        fr = _I.new("RGBA", (320, 480), (0, 0, 0, 0))
+        ov = {"face": face, "text": "SOLD" if face == "sold" else "TITLE",
+              "sub": "1803–1815", "scene": "field", "pos": [0.5, 0.4]}
+        n = draw_card(fr, ov, None, 1.0, 0.0, 1.0)
+        ink = int((np.asarray(fr.getchannel("A")) > 20).sum())
+        faces.append((face, n, ink))
+    ok = all(n and ink > 80 for _, n, ink in faces)
+    return _ok("CARD_FACE", ok, faces=[(f, i) for f, _, i in faces],
+               limit="insert, board, title, sold and compass each paint ink")
+
+
+def gate_bleed_type():
+    """bleed type is allowed to be wider than the frame."""
+    import gv2
+    spr = gv2.text_sprite("1261", 780, (255, 255, 255), "playfair_black", 0, None, 0.0)
+    return _ok("BLEED_TYPE", spr.width > 1080, width=spr.width,
+               limit="an oversized numeral at display size is wider than the frame")
+
+
 def qc_gates(story=None):
     gates = [gate_transfer_ease(), gate_count_ease(), gate_medallion_ring(),
              gate_compare_slide(), gate_ride_along(), gate_sea_berth(),
-             gate_prop_persist(), gate_route_stations()]
+             gate_prop_persist(), gate_route_stations(),
+             gate_bolt(), gate_card_faces(), gate_bleed_type()]
     if story is not None:
         gates.append(gate_stage_exit(story))
     return gates

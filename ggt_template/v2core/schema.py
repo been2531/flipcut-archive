@@ -20,9 +20,10 @@ TEXT_KINDS = {"wordmark", "label", "display", "chip", "number", "capital", "quot
 KINDS = TEXT_KINDS | {
     "flag_card", "hex_badge", "prop", "blast", "eyes", "crowd", "route", "measure",
     "danger", "flash", "inset", "archive", "pulse", "gauge", "medallion", "compare",
+    "card",
 }
 PLATE_STATES = {"sat", "night", "pastel", "flash", "inverse", "satellite",
-                "blueprint", "sepia", "dark"}
+                "blueprint", "sepia", "dark", "photo"}
 CUT_EASES = {"cut", "hard"}
 MAX_CAPTION_WORDS = 6
 MAX_CLAUSE_S = 3.5
@@ -161,6 +162,8 @@ def validate(story: dict, total: float | None = None) -> dict:
                 pts = (ov.get("ride") or {}).get("pts") if isinstance(ov.get("ride"), dict) else None
                 if not (isinstance(pts, list) and len(pts) >= 2):
                     err("E_OV_RIDE", op, "prop ride needs pts [[lon,lat], ...] (>=2)")
+            if k == "card" and ov.get("face") not in ("insert", "board", "title", "sold", "compass"):
+                err("E_OV_CARD", op, "card needs face insert|board|title|sold|compass")
             if k == "number" and ov.get("count") is not None:
                 c = ov.get("count")
                 if not (isinstance(c, dict) and _num(c.get("to")) is not None):

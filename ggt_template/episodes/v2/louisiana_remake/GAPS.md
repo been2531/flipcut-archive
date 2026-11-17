@@ -1,33 +1,24 @@
-# Gaps — Louisiana remake vs BmNSUb8HxCA
+# Gaps — Louisiana remake
 
-Compare sheet: `ggt_template/episodes/v2/louisiana_remake/compare.jpg`
-(12 pairs, left side is an ffmpeg frame of the reference).
+The cut is now the reference length: 37 beats, 100.92 s, windows taken from
+`SHOTS.md`. `compare.jpg` is 15 pairs, reference frame on the left.
 
-Shot list: `SHOTS.md`. Our cut is 65.6 s against their 100.9 s, so pairs are
-matched by beat, not by the clock.
+What the shared modules now do, and where this cut still falls short.
 
-## Close
-
-- 20 s four-colour map (Britain red, USA cyan, Louisiana blue, Spain orange) and the labels.
-- France blue with two portrait medallions.
-- The symbolic Louisiana shape set down beside France.
-- A ship that actually moves, and stays in the water.
-- The Mississippi drawn on, with St. Louis lit and a ship in the gulf.
-- `$15,000,000` counting up, and `4¢` at the end.
-
-## Still open
-
-- Their characters are flat cartoons that emote (shock, a pointing stick, a map
-  board). We use medallions and 3D bakes. The warship bake is a modern gunboat,
-  not an 1803 sailer. There is no period hull in `assets/props3d`.
-- 40–44 s and 54–56 s leave the map for illustrated people. We stay on the map.
-- 66–72 s is a lightning stroke down the river, then a New Orleans label. Our
-  route is a thick gold highway with chevrons. `route` cannot be thinner than
-  the 22 px hero minimum, so it cannot be their hairline bolt.
-- They keep Louisiana blue and plant a “sold” card (94 s). We wipe it to the
-  US cyan. The wipe is the generic transfer; the card does not exist as a device.
-- 96 s is a full-frame white flash. We have no flash on that beat.
-- `world_z4` is about 11 px per degree, so Hispaniola is soft. Their 34–38 s
-  is a sharp satellite.
-- No narration audio. `python3 episodes/v2/build_remakes.py` writes the silent
-  timeline. Supertonic was not available, so WPM / mix / SFX gates were not run.
+- The insert, the map-board, the title plate, the sold placard and the compass
+  are one `card` device. The field and the camp are drawn figures, not the
+  reference's illustrated characters.
+- Louisiana stays French blue. A `sold` card is planted on it. It does not
+  wipe over to the United States colour.
+- The river is a `route` with `look: "bolt"`: a jagged stroke that draws on
+  and flickers. It is one line, not a branching lightning bolt, and it is not
+  as bright as theirs.
+- Hispaniola is a z8 satellite plate (`hispaniola`, plus a tighter Sentinel-2
+  `hispaniola_s2`) shown with `plate.state: "photo"` so the land tint does not
+  wash it out. The sugar beat uses barrels and a palm, not coffee-bean icons.
+- The sailing ship is an original lit sprite in the tank's upper-left key,
+  registered as `sailing_ship`. Blender was not on this machine, so it is not
+  a mesh bake. It reads as a period ship and it is not their cartoon.
+- Big geography jumps are cuts. Theirs are glides. The clock still matches.
+- Captions are our own short lines on the silent timeline. Narration is not
+  mixed here.

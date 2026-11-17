@@ -476,8 +476,9 @@ def emit(story, folder):
 
 
 def main():
-    emit(louisiana(), "louisiana_remake")
-    emit(greenland(), "greenland_remake")
+    import full_shots
+    emit(full_shots.louisiana(), "louisiana_remake")
+    emit(full_shots.greenland(), "greenland_remake")
 
 
 if __name__ == "__main__":

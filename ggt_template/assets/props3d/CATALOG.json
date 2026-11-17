@@ -656,7 +656,7 @@
    "license": "CC0 1.0",
    "commercial_ok": true,
    "credit_required": false,
-   "attribution": "Captain_Ahab_62 (OpenGameArt) — CC0, courtesy credit requested",
+   "attribution": "Captain_Ahab_62 (OpenGameArt) \u2014 CC0, courtesy credit requested",
    "bake": "import_cc0.py (recolour to house palette) -> bake_pbr.py + bake_post.py"
   },
   "landing_craft": {
@@ -3072,7 +3072,7 @@
    "license": "CC0 1.0",
    "commercial_ok": true,
    "credit_required": false,
-   "attribution": "Captain_Ahab_62 (OpenGameArt) — CC0, courtesy credit requested",
+   "attribution": "Captain_Ahab_62 (OpenGameArt) \u2014 CC0, courtesy credit requested",
    "bake": "import_cc0.py (recolour to house palette) -> bake_pbr.py + bake_post.py"
   },
   "jet_mig15": {
@@ -3089,7 +3089,7 @@
    "license": "CC0 1.0",
    "commercial_ok": true,
    "credit_required": false,
-   "attribution": "Captain_Ahab_62 (OpenGameArt) — CC0, courtesy credit requested",
+   "attribution": "Captain_Ahab_62 (OpenGameArt) \u2014 CC0, courtesy credit requested",
    "bake": "import_cc0.py (recolour to house palette) -> bake_pbr.py + bake_post.py"
   },
   "rocket": {
@@ -3187,6 +3187,20 @@
    "commercial_ok": true,
    "credit_required": false,
    "bake": "build_aircraft.py -> bake_pbr.py + bake_post.py (house palette, AgX, key upper-left, contact shadow)"
+  },
+  "sailing_ship": {
+   "category": "transport",
+   "files": [
+    "assets/props3d/sailing_ship.png",
+    "assets/props3d/sailing_ship_y045.png",
+    "assets/props3d/sailing_ship_y090.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "lit side-3/4 galleon in the tank rig's key (upper-left), contact shadow; stands in for an 1803 sailer / Norse ship"
   }
  }
 }

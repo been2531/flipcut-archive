@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parent
 SUBJECT_KINDS = {"route", "measure", "danger", "label", "capital", "number", "chip",
                  "prop", "crowd", "blast", "hex_badge", "flag_card", "inset",
                  "archive", "wordmark", "eyes", "pulse", "gauge", "medallion",
-                 "compare"}
+                 "compare", "card"}
 CARRY_KINDS = ("route", "measure", "danger", "prop", "crowd", "pulse")
 LINE_WORDS = {"highway", "highways", "road", "roads", "route", "routes", "cable",
               "cables", "pipeline", "pipelines", "railway", "railways", "rail",
