@@ -8,7 +8,7 @@
  → python3 ggt.py validate <ep>      # 형식 오류(코드) 반환, 통과해야 다음
  → python3 ggt.py narrate <ep>       # Supertonic M1 비트별 합성 + Whisper 정렬 → out/master_timeline.json
  → python3 ggt.py mix <ep>           # 보이스 + 이벤트 SFX, -14 LUFS
- → python3 ggt.py qc <ep>            # 19개 실측 게이트
+ → python3 ggt.py qc <ep>            # 24개 실측 게이트 (story 컴파일러 autodirect 적용 후)
  → python3 ggt.py render <ep> --start 0 --end 450   # 프레임(+ --join 시 mp4)
  → python3 ggt.py sheet <ep>         # REF|OURS 비교 시트 (GGT_OUT 폴더, 기본 /workspace/downloads)
 ```
@@ -90,9 +90,9 @@
 
 | kind | 필수 필드 | 선택 | 설명 |
 |---|---|---|---|
-| `wordmark` | `text` | `size_h`, `col`, `bleed`, `glow` | 초대형 세리프. 폭은 항상 0.88W 이하로 클램프 |
-| `display` | `text` | `size_h`, `col` | 중간 크기 세리프 문구 |
-| `number` | `text` | `size_h`, `chip` | 숫자 카르투슈 |
+| `wordmark` | `text` | `size_h`, `col`, `bleed`, `glow`, `sub` | 초대형 세리프. 폭은 항상 0.88W 이하로 클램프 |
+| `display` | `text` | `size_h`, `col`, `sub` | 중간 크기 세리프 문구 |
+| `number` | `text` | `size_h`, `chip`, `sub` | 숫자 카르투슈 |
 | `label` | `text` (+`region` 권장) | `fs`, `leader` | 지역명. 폴리곤 안 배치 시도 → 밀리면 리더선 |
 | `capital` | `text`, `geo` | `region` | 수도 점 + 이름 |
 | `chip` | `text` | `pos` | 그라데이션 알약 라벨 |
@@ -102,8 +102,8 @@
 | `prop` | `icon` | `h`, `col`, `yaw` | 3D 프롭. `icon`은 `tank` / `model:car_sedan` / `extrude:ship` / `art:<fluent이름>` |
 | `blast` | – | `look`(`explosion`/`smoke`/`fire`/`spark`), `size` | 폭발·연기·불꽃·스파크 아님: 시퀀스 애니메이션 |
 | `eyes` | – | `size` | 만화 눈 장치 |
-| `crowd` | – | `n`, `h` | 인파 클러스터 |
-| `route` | `pts` (≥2) | `w`, `col`, `dash`, `glow`, `reveal`, `gap{lonlat,size}`, `dots` | 경로선. `gap`은 끊긴 지점의 X 표시 |
+| `crowd` | – (`region` 권장) | `n`, `red`, `col`, `fig_h` | 인파. 최대 12명, 겹침 ≤0.12, 따뜻한 흰색+`red` 비율만큼 빨강, 개별 그림자·테두리. `region`이 있으면 그 지역 위 빈 자리에 선다 |
+| `route` | `pts` (≥2) | `w`, `col`, `dash`, `glow`, `reveal`, `gap{lonlat,size}`, `dots` | 경로선(히어로 라인). `w`와 무관하게 1080폭 기준 **최소 22 px + 글로우 + 어두운 외곽선**(`comp.HERO_MIN_PX`). `gap`은 끊긴 지점의 X 표시 |
 | `measure` | `pts`(2점) | `text`, `w` | 거리 화살표 + 회전 라벨 |
 | `danger` | – | `geo`, `r`, `skull_h`, `col` | 붉은 위험지대 + 해골 |
 | `flash` | – | `a`/`b` (짧게) | 판 전환 섬광 |
@@ -119,6 +119,21 @@
 {"kind": "blast",   "look": "explosion", "size": 0.22, "pos": [0.5, 0.72], "a": 1.2, "b": 2.0}
 ```
 
+### story 컴파일러 (`v2core/autodirect.py`, `episode.load()`에서 자동)
+
+타임라인이 붙은 story에 렌더·믹스·QC 전에 한 번 돈다. 추가/변경한 것은 `"auto": "<규칙>"` 표시와
+`story["_autodirect"]` 로그로 남는다. 끄기: 최상위 `"autodirect": false` 또는 `{"cover": false, "gaps": false, "numbers": false, "crowds": false}`.
+
+* **cover** — 캡션 창의 75% 이상에 주제 장치(경로·채색·라벨·프롭·인파 등; `display`/`quote`/`flash` 제외)가 보여야 한다.
+  모자라면 ① 같은 비트에서 늦게 시작하는 장치를 캡션 시작으로 당기고 ② 캡션이 선(highway/road/cable/pipeline/front…)을
+  말하면 가장 가까운 route를 복사하고 ③ 캡션이 지역 이름을 말하면 그 지역을 채색하고 ④ 아니면 에피소드 주제 지역을 채색한다.
+* **gaps** — 비트 사이 숨 구간에 맨 지도가 되지 않게 직전 채색/장치를 다음 장치까지 늘린다(LAYER_MIN).
+* **numbers** — 숫자·크기 단어(`BILLIONS`, `30,000`) 장치에 단위가 없으면 문장에서 통화/단위와 주어를 뽑아
+  `text`(`$ BILLIONS`)와 `sub`(`THE COST`)를 채운다. 직접 `sub`를 쓰면 그대로 쓴다. 4자리 연도는 예외.
+* **crowds** — 같은 지역의 인파 두 개가 겹치면 앞의 것이 다음 것 등장 시점에 끝난다.
+
+캡션은 창 전체에서 불투명도 1.0(페이드 프레임 없음), 밝은 판 위에서는 자동 스크림.
+
 ## 5. 검사기가 돌려주는 오류 코드 (`validate`)
 
 `E_ROOT` `E_BEATS` `E_BEAT` `E_BEAT_ID` `E_BEAT_DUP` `E_CAM` `E_CAM_KEY` `E_MOVE` `E_MOVE_T`
@@ -127,7 +142,7 @@
 `E_PLATE_STATE`(→경고로 완화) `E_GRADE` `E_PROJECTION` `E_CAM_RANGE` `E_TOTAL`
 경고: `W_PLATE_STATE` (알 수 없는 판 상태 — 기본 그레이드로 렌더됨)
 
-## 6. QC 게이트 19종 (모두 실측, `qc_v2.py`)
+## 6. QC 게이트 24종 (모두 실측, `qc_v2.py`)
 
 | 게이트 | 무엇을 재나 | 한계 |
 |---|---|---|
@@ -150,6 +165,13 @@
 | `PLATE_PAD` | 판이 못 덮는 프레임(단색 채움) | 0 (안티메리디안 래핑 포함) |
 | `SAFE_MARGIN` | 프레임 밖으로 잘린 글리프 | 0 |
 | `SFX_LAYER` | 이벤트 SFX 밀도 | 4–20개/10s, −14 LUFS |
+| `SUBJECT_COVER` | 캡션 창마다 화면에 실제로 보이는 주제 장치/채색 비율(10 Hz, collect+layout) | 각 창 ≥ 0.75 |
+| `HERO_LINE` | route를 빈 프레임에 그려 잰 코어 굵기(거리변환 능선 중앙값)·글로우 링 | ≥ 22 px @1080w, 글로우 ≥ 60 % |
+| `CAPTION_HOLD` | 캡션 30fps 불투명도 + 캡션 밑 판 밝기 p90 → 흰 글자 WCAG 대비 | alpha 1.0 전 프레임, 대비 ≥ 3.0 |
+| `SPRITE_OVERLAP` | 인파 인물 박스 쌍별 겹침·인원 | ≤ 12명, 겹침 ≤ 0.12 |
+| `NUMBER_CONTEXT` | 숫자 장치의 단위/`sub`/카운터 | 맨숫자 0 |
+
+`LAYER_MIN`은 렌더 산출물(`layer_counts_15s.json`)을 `layer_counts_meta.json`의 story+엔진 코드 해시가 지금과 같을 때만 쓴다.
 
 ## 7. 작성 규칙 (게이트가 직접 재는 것들)
 

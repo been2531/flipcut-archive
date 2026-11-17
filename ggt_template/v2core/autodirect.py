@@ -1,0 +1,449 @@
+"""autodirect — the story compiler pass between `story_v2.json` and the renderer.
+
+The bot writes beats, captions and devices. Four things kept slipping through
+by hand and every episode paid for them again (Darién Gap full render,
+2026-11-17), so they are fixed here, generically, on the timed story:
+
+  SUBJECT_COVER  every caption window has a subject device on screen. A cue
+                 the eye reads over a bare map (`Pan-American Highway` at
+                 12.4-13.1 s: the route only started at 13.1 s) is repaired
+                 by, in order: pulling a later device of the same beat forward
+                 to the cue, copying the episode's nearest route when the cue
+                 names a line (highway / road / cable / pipeline / front ...),
+                 filling a region the cue names, or carrying the episode's
+                 subject fill.
+  GAP_CARRY      the breath between two beats keeps the last highlight
+                 instead of dropping to a bare plate (the LAYER_MIN fails at
+                 17.0 s and 30.0 s were exactly that).
+  NUMBER_CONTEXT a number / magnitude device (`BILLIONS`) carries a unit and
+                 a subject line derived from its own sentence.
+  (line width, caption opacity and crowd spacing are enforced in comp itself,
+  so an uncompiled story obeys them too.)
+
+Everything added is marked `"auto": "<rule>"` and listed in
+`story["_autodirect"]`, so the QC report says what the compiler did. A story can
+opt out with `"autodirect": false` (or per rule: `"autodirect": {"cover": false}`).
+"""
+from __future__ import annotations
+
+import copy
+import json
+import re
+import unicodedata
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+# devices that show *what the line is about*. `display` (WHY?), `quote` and
+# `flash` are type or exposure, not a subject on the map.
+SUBJECT_KINDS = {"route", "measure", "danger", "label", "capital", "number", "chip",
+                 "prop", "crowd", "blast", "hex_badge", "flag_card", "inset",
+                 "archive", "wordmark", "eyes"}
+CARRY_KINDS = ("route", "measure", "danger", "prop", "crowd")
+LINE_WORDS = {"highway", "highways", "road", "roads", "route", "routes", "cable",
+              "cables", "pipeline", "pipelines", "railway", "railways", "rail",
+              "canal", "front", "frontline", "trail", "corridor", "lane", "lanes",
+              "path", "border", "line"}
+COVER_MIN = 0.75          # share of a caption window that must show a subject
+STEP = 0.1                # compile-time sampling (s)
+AUTO_FILL_COL = "#F5B83D"
+AUTO_FILL_ALPHA = 0.50
+
+MAGNITUDE = {"hundred", "hundreds", "thousand", "thousands", "million", "millions",
+             "billion", "billions", "trillion", "trillions", "dozens", "half"}
+CURRENCY = {"dollar": "$", "dollars": "$", "usd": "$", "euro": "€", "euros": "€",
+            "pound": "£", "pounds": "£", "yen": "¥", "yuan": "¥"}
+UNIT_WORDS = {"km", "kilometres", "kilometers", "kilometre", "kilometer", "miles", "mile",
+              "m", "metres", "meters", "kg", "tons", "tonnes", "barrels", "people",
+              "migrants", "years", "year", "days", "hours", "ships", "soldiers",
+              "troops", "deaths", "dead", "km²", "%", "percent"}
+SUBJECT_VERB = re.compile(r"\b(runs?|ran|is|are|was|were|costs?|cost|reach(?:ed|es)?|hits?|"
+                          r"tops?|totals?|came|comes|adds?|exceeds?|grew|grows)\b", re.I)
+
+
+def _norm(s):
+    s = unicodedata.normalize("NFKD", str(s))
+    return "".join(c for c in s if not unicodedata.combining(c)).lower()
+
+
+def _words(s):
+    return re.findall(r"[a-z0-9$€£%²,.]+", _norm(s))
+
+
+def number_like(text):
+    toks = [w.strip(",.") for w in _words(text)]
+    return any(re.fullmatch(r"[$€£]?\d[\d,.]*[%kmb]?", w) for w in toks) or \
+        any(w in MAGNITUDE for w in toks) or "%" in str(text)
+
+
+def has_unit(text):
+    """A number device names what it counts (`30,000 km`, `$ BILLIONS`, `40%`)."""
+    s = str(text)
+    if any(c in s for c in "$€£¥%"):
+        return True
+    toks = [w.strip(",.") for w in _words(s)]
+    rest = [w for w in toks if not re.fullmatch(r"\d[\d,.]*", w) and w not in MAGNITUDE]
+    return bool(rest)
+
+
+def is_year(text):
+    return bool(re.fullmatch(r"\s*(1[0-9]|20)\d\d\s*", str(text)))
+
+
+def number_ok(ov):
+    if ov.get("kind") not in ("display", "wordmark", "number", "chip"):
+        return True
+    t = ov.get("text") or ""
+    if not number_like(t) or is_year(t):
+        # a bare year is a date, which is its own unit
+        return True
+    return bool(ov.get("sub") or ov.get("count") or has_unit(t))
+
+
+# ----------------------------------------------------------------- windows
+def _fill_window(f, tb):
+    f0 = tb["t0"] + float(f.get("a", 0))
+    f1 = tb["t0"] + float(f.get("b", (tb["t1"] - tb["t0"]) + 0.6)) \
+        if f.get("b") is not None else tb["t0"] + (tb["t1"] - tb["t0"]) + 0.6
+    return f0, f1
+
+
+def windows(story, tl):
+    """Absolute (a, b) of every subject device and fill, as the renderer times them."""
+    import comp
+    out = []
+    for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") not in SUBJECT_KINDS:
+                continue
+            a, z = comp._frames_of(ov, tb)
+            if z is None:
+                z = a + 8.0
+            out.append({"a": a, "b": z, "kind": ov["kind"], "obj": ov, "beat": bi})
+        for f in (b.get("plate") or {}).get("fills") or []:
+            a, z = _fill_window(f, tb)
+            out.append({"a": a, "b": z, "kind": "fill", "obj": f, "beat": bi})
+    return out
+
+
+def _visible(w, t):
+    return w["a"] + 0.08 <= t <= w["b"] - 0.09
+
+
+def coverage(story, tl, t0, t1, wins=None):
+    wins = windows(story, tl) if wins is None else wins
+    n = max(1, int(round((t1 - t0) / STEP)))
+    hit = 0
+    for i in range(n):
+        t = t0 + (i + 0.5) * (t1 - t0) / n
+        if any(_visible(w, t) for w in wins):
+            hit += 1
+    return hit / n
+
+
+# ----------------------------------------------------------------- vocab
+_NE_NAMES = None
+
+
+def _ne_names():
+    global _NE_NAMES
+    if _NE_NAMES is not None:
+        return _NE_NAMES
+    cache = ROOT / "cache" / "ne_admin_names.json"
+    try:
+        _NE_NAMES = json.loads(cache.read_text())
+        return _NE_NAMES
+    except Exception:                                             # noqa: BLE001
+        pass
+    names = []
+    try:
+        import shapefile
+        import gv2
+        r = shapefile.Reader(gv2.NE_ADM0)
+        fields = [f[0] for f in r.fields[1:]]
+        for rec in r.iterRecords():
+            d = dict(zip(fields, rec))
+            n = str(d.get("ADMIN") or "").strip()
+            if n:
+                names.append(n)
+    except Exception:                                             # noqa: BLE001
+        names = []
+    _NE_NAMES = sorted(set(names))
+    try:
+        cache.parent.mkdir(exist_ok=True)
+        cache.write_text(json.dumps(_NE_NAMES))
+    except Exception:                                             # noqa: BLE001
+        pass
+    return _NE_NAMES
+
+
+def vocab(story):
+    """alias (normalised) -> region key, longest alias first."""
+    regs = set(story.get("subjects") or [])
+    for b in story["beats"]:
+        for f in (b.get("plate") or {}).get("fills") or []:
+            if isinstance(f.get("region"), str):
+                regs.add(f["region"])
+        for ov in b.get("overlays") or []:
+            if isinstance(ov.get("region"), str):
+                regs.add(ov["region"])
+    al = {}
+    for r in regs:
+        al[_norm(r)] = r
+        if "|" in r:
+            al.setdefault(_norm(r.split("|", 1)[1]), r)
+    for n in _ne_names():
+        al.setdefault(_norm(n), n)
+    for k in list(al):                 # "darien gap" -> "darien" (keep both)
+        if k.endswith(" gap"):
+            al.setdefault(k[:-4], al[k])
+    return sorted(al.items(), key=lambda kv: -len(kv[0]))
+
+
+def named_regions(text, voc):
+    s = " " + re.sub(r"[^a-z0-9 ]", " ", _norm(text)) + " "
+    found = []
+    for alias, reg in voc:
+        if len(alias) < 4:
+            continue
+        if f" {alias} " in s:
+            if reg not in found:
+                found.append(reg)
+            s = s.replace(f" {alias} ", " # ")
+    return found
+
+
+def names_line(text):
+    return any(w.strip(",.") in LINE_WORDS for w in _words(text))
+
+
+# ----------------------------------------------------------------- helpers
+def _beat_of(tl, t):
+    bi = 0
+    for i, tb in enumerate(tl["beats"]):
+        if tb["t0"] - 1e-6 <= t:
+            bi = i
+    return bi
+
+
+def _fill_col(story, region):
+    for b in story["beats"]:
+        for f in (b.get("plate") or {}).get("fills") or []:
+            if f.get("region") == region and f.get("col"):
+                return f["col"], float(f.get("alpha", AUTO_FILL_ALPHA))
+    return AUTO_FILL_COL, AUTO_FILL_ALPHA
+
+
+def _add_fill(story, tl, region, a_abs, b_abs, why, rule):
+    bi = _beat_of(tl, a_abs)
+    tb = tl["beats"][bi]
+    col, al = _fill_col(story, region)
+    f = {"region": region, "col": col, "alpha": min(al, 0.62),
+         "a": round(a_abs - tb["t0"], 3), "b": round(b_abs - tb["t0"], 3),
+         "why": why, "auto": rule}
+    story["beats"][bi].setdefault("plate", {}).setdefault("fills", []).append(f)
+    return f
+
+
+def _primary_subject(story):
+    subs = story.get("subjects") or []
+    for s in subs:
+        if "|" in s:
+            return s
+    return subs[0] if subs else None
+
+
+def _nearest_route(story, tl, t):
+    best, bd = None, 1e9
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") != "route" or ov.get("auto"):
+                continue
+            d = abs(tb["t0"] + float(ov.get("a", 0)) - t)
+            if d < bd:
+                best, bd = ov, d
+    return best
+
+
+# ----------------------------------------------------------------- passes
+def pass_cover(story, tl, log):
+    import comp
+    voc = vocab(story)
+    for c in comp.caption_cues(tl):
+        t0, t1 = c["t0"], c["t1"]
+        if t1 - t0 < 0.2:
+            continue
+        wins = windows(story, tl)
+        cov = coverage(story, tl, t0, t1, wins)
+        if cov >= COVER_MIN:
+            continue
+        clause = tl["beats"][c["beat"]]["clauses"]
+        say = " ".join(cl.get("say", "") for cl in clause
+                       if min(cl["t1"], t1) - max(cl["t0"], t0) > 0.15) or c["cap"]
+        text = c["cap"] + " " + say
+        # 1. the first device of this cue's own beat that only starts after the
+        #    cue does: pull it in to the cue (line-work and map devices first)
+        bi = c["beat"]
+        tb = tl["beats"][bi]
+        late = [w for w in wins if w["beat"] == bi and w["a"] > t0 + 0.05
+                and w["a"] < tb["t1"] + 0.3]
+        late.sort(key=lambda w: (w["kind"] in ("label", "capital", "number", "chip",
+                                               "wordmark"), w["a"]))
+        if late:
+            w = late[0]
+            obj = w["obj"]
+            old = obj.get("a", 0)
+            obj["a"] = round(max(t0 - tb["t0"] - 0.08, -0.4), 3)
+            log.append({"rule": "cover:pull", "cue": c["cap"], "kind": w["kind"],
+                        "a_from": old, "a_to": obj["a"]})
+            if coverage(story, tl, t0, t1) >= COVER_MIN:
+                continue
+        # 2. the cue names a line: the episode's nearest route, shown for the cue
+        if names_line(text):
+            src = _nearest_route(story, tl, t0)
+            if src is not None:
+                ov = copy.deepcopy(src)
+                ov.update(a=round(t0 - tb["t0"] - 0.08, 3), b=round(t1 - tb["t0"] + 0.30, 3),
+                          reveal=min(0.5, float(src.get("reveal", 0.5)) or 0.5),
+                          auto="cover:route")
+                story["beats"][bi].setdefault("overlays", []).append(ov)
+                log.append({"rule": "cover:route", "cue": c["cap"]})
+                if coverage(story, tl, t0, t1) >= COVER_MIN:
+                    continue
+        # 3. the cue names a region; 4. else the episode's own subject
+        regs = named_regions(text, voc)[:2]
+        why = "named in the caption" if regs else "episode subject carried under the line"
+        if not regs:
+            p = _primary_subject(story)
+            regs = [p] if p else []
+        for r in regs:
+            _add_fill(story, tl, r, t0 - 0.12, t1 + 0.25, why, "cover:fill")
+            log.append({"rule": "cover:fill", "cue": c["cap"], "region": r})
+
+
+def pass_gap_carry(story, tl, log, skip_s=1.25):
+    total = float(tl["total"])
+    wins = windows(story, tl)
+    t = skip_s
+    runs, cur = [], None
+    while t < total - 0.05:
+        bare = not any(_visible(w, t) for w in wins)
+        if bare and cur is None:
+            cur = [t, t]
+        elif bare:
+            cur[1] = t
+        elif cur is not None:
+            runs.append(cur)
+            cur = None
+        t += STEP / 2
+    if cur is not None:
+        runs.append(cur)
+    for r0, r1 in runs:
+        cands = [w for w in wins if r0 - 0.6 <= w["b"] <= r0 + 0.1
+                 and (w["kind"] == "fill" or w["kind"] in CARRY_KINDS)]
+        end = r1 + 0.2
+        if cands:
+            w = max(cands, key=lambda w: (w["kind"] == "fill", w["b"]))
+            tb = tl["beats"][w["beat"]]
+            old = w["obj"].get("b")
+            w["obj"]["b"] = round(end - tb["t0"], 3)
+            log.append({"rule": "gap:carry", "at": [round(r0, 2), round(r1, 2)],
+                        "kind": w["kind"], "b_from": old, "b_to": w["obj"]["b"]})
+        else:
+            p = _primary_subject(story)
+            if p:
+                _add_fill(story, tl, p, r0 - 0.1, end, "carried through the breath", "gap:fill")
+                log.append({"rule": "gap:fill", "at": [round(r0, 2), round(r1, 2)], "region": p})
+        wins = windows(story, tl)
+
+
+STOP = {"the", "a", "an", "in", "on", "of", "and", "but", "so", "then", "its", "their"}
+
+
+def _subject_phrase(sentence, num_word):
+    s = sentence.strip()
+    i = _norm(s).find(_norm(num_word).strip())
+    head = s[:i] if i > 0 else s
+    for m in SUBJECT_VERB.finditer(head):
+        np_ = head[:m.start()].strip(" ,.;:")
+        np_ = re.sub(r"^(and|but|so|then)\s+", "", np_, flags=re.I)
+        content = [w for w in np_.split() if _norm(w) not in STOP]
+        if content and len(np_.split()) <= 4:
+            return np_
+    return None
+
+
+def pass_number_context(story, tl, log):
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for ov in b.get("overlays") or []:
+            if number_ok(ov):
+                continue
+            text = str(ov.get("text") or "")
+            a = tb["t0"] + float(ov.get("a", 0))
+            clauses = sorted(tb["clauses"], key=lambda cl: abs(cl["t0"] - a))
+            cl = clauses[0] if clauses else {"say": b.get("say", ""), "cap": ""}
+            say, cap = cl.get("say", ""), cl.get("cap", "")
+            words = [w.strip(",.") for w in _words(say + " " + cap)]
+            sym = next((CURRENCY[w] for w in words if w in CURRENCY), None)
+            unit = None
+            if not sym:
+                unit = next((w for w in words if w in UNIT_WORDS), None)
+            key = next((w for w in _words(text) if w.strip(",.") in MAGNITUDE
+                        or re.fullmatch(r"\d[\d,.]*", w.strip(",."))), text)
+            subj = _subject_phrase(say, key) or _subject_phrase(b.get("say", ""), key)
+            if not subj:
+                tw = {_norm(x).strip(",.:;") for x in text.split()}
+                rest = " ".join(w for w in cap.split() if _norm(w).strip(",.:;") not in tw)
+                rest = rest.strip(" ,.:;")
+                subj = rest or None
+            if sym and not any(c in text for c in "$€£¥"):
+                ov["text"] = f"{sym}{text}" if re.match(r"\d", text) else f"{sym} {text}"
+            elif unit and not has_unit(text):
+                ov["text"] = f"{text} {unit}"
+            if subj and not ov.get("sub"):
+                ov["sub"] = subj.upper() if ov.get("kind") in ("display", "wordmark") else subj
+            if not number_ok(ov):
+                ov["sub"] = cap or say
+            ov["auto"] = "number_context"
+            log.append({"rule": "number_context", "text_from": text, "text_to": ov["text"],
+                        "sub": ov.get("sub")})
+
+
+def pass_crowd_handoff(story, tl, log):
+    """Two crowds on one region never share the screen: the earlier one hands
+    over when the next one enters (b10/b11 drew 22 + 26 figures on one spot)."""
+    import comp
+    crowds = []
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") == "crowd":
+                a, z = comp._frames_of(ov, tb)
+                crowds.append((a, z if z is not None else a + 8.0, ov, tb))
+    crowds.sort(key=lambda c: c[0])
+    for (a0, z0, o0, tb0), (a1, z1, o1, tb1) in zip(crowds, crowds[1:]):
+        same = (o0.get("region") or o0.get("geo")) == (o1.get("region") or o1.get("geo"))
+        if same and z0 > a1:
+            old = o0.get("b")
+            o0["b"] = round(max(a1, a0 + 0.5) - tb0["t0"], 3)
+            log.append({"rule": "crowd:handoff", "b_from": old, "b_to": o0["b"]})
+
+
+def compile_story(story, tl):
+    cfg = story.get("autodirect", True)
+    if cfg is False:
+        return story
+    cfg = cfg if isinstance(cfg, dict) else {}
+    s = copy.deepcopy(story)
+    if len(s.get("beats") or []) != len(tl.get("beats") or []):
+        return s
+    log = []
+    if cfg.get("numbers", True):
+        pass_number_context(s, tl, log)
+    if cfg.get("crowds", True):
+        pass_crowd_handoff(s, tl, log)
+    if cfg.get("cover", True):
+        pass_cover(s, tl, log)
+    if cfg.get("gaps", True):
+        pass_gap_carry(s, tl, log)
+    s["_autodirect"] = log
+    return s

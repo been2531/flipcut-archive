@@ -620,7 +620,7 @@ def _fit_sprite(text, fs, max_w, build, face_name=None, tracking=0.0,
     return spr
 
 
-def _text_for(ov, cam, scale=1.0):
+def _text_for_main(ov, cam, scale=1.0):
     kind = ov["kind"]
     if kind == "wordmark":
         # The wordmark is set against the map's own zoom (the reference dives out
@@ -701,6 +701,52 @@ def _text_for(ov, cam, scale=1.0):
                        TWO_TIER,
                        tracking=0.024)
     return None
+
+
+# A number on its own (`BILLIONS` at 30.3 s) tells the viewer nothing: what is
+# counted, and in what? Display, wordmark and number devices draw their `sub`
+# line (unit / subject — the compiler derives it, see autodirect.NUMBER_CONTEXT)
+# under the main type, as one sprite so layout and QC see one box.
+SUB_FACE = "montserrat_bold"
+SUB_COL = (255, 228, 160)
+_SUB_CACHE = OrderedDict()
+
+
+def _with_sub(spr, ov):
+    sub = str(ov.get("sub") or "").strip()
+    if spr is None or not sub:
+        return spr
+    key = (id(spr), spr.width, spr.height, sub)
+    hit = _SUB_CACHE.get(key)
+    if hit is not None:
+        return hit
+    p1 = _ink_pad(spr)
+    ink_h = max(1, spr.height - 2 * p1)
+    fs = min(64.0, max(34.0, ink_h * 0.30))
+    s2 = _sprite(sub, fs, SUB_COL, SUB_FACE, 0, TWO_TIER, tracking=0.06)
+    p2 = _ink_pad(s2)
+    while s2.width - 2 * p2 > TEXT_MAX_W * W and fs > 24:
+        fs *= 0.9
+        s2 = _sprite(sub, fs, SUB_COL, SUB_FACE, 0, TWO_TIER, tracking=0.06)
+        p2 = _ink_pad(s2)
+    gap = max(6, int(fs * 0.25))
+    w = max(spr.width, s2.width)
+    h = spr.height - p1 + gap + s2.height - p2
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    im.alpha_composite(spr, ((w - spr.width) // 2, 0))
+    im.alpha_composite(s2, ((w - s2.width) // 2, spr.height - p1 + gap - p2))
+    im._pad = min(p1, p2)
+    _SUB_CACHE[key] = im
+    while len(_SUB_CACHE) > 48:
+        _SUB_CACHE.popitem(last=False)
+    return im
+
+
+def _text_for(ov, cam, scale=1.0):
+    spr = _text_for_main(ov, cam, scale)
+    if ov.get("kind") in ("display", "wordmark", "number") and ov.get("sub"):
+        return _with_sub(spr, ov)
+    return spr
 
 
 SCALES = (1.0, 0.88, 0.76, 0.65, 0.55)
@@ -1032,7 +1078,9 @@ def _plan_box(ov, spr, x, y):
     if kind == "flag_card":
         w = float(ov.get("size_w", 0.2)) * W / 2.0
         return (x - w, y - w * 1.5, x + w, y + w * 1.5)
-    if kind in ("prop", "blast", "eyes", "crowd"):
+    if kind == "crowd":
+        return crowd_box(ov, x, y)
+    if kind in ("prop", "blast", "eyes"):
         h = float(ov.get("h", ov.get("size", 0.08))) * H
         return (x - h, y - h, x + h, y + h)
     if spr is None:
@@ -1306,6 +1354,28 @@ def build_plan(story, tl, cam):
 
         else:
             # devices: their authored geo (or position) is the design; they keep it
+            if kind == "crowd" and ov.get("region") and not (ov.get("geo") or ov.get("anchor")):
+                # a crowd stands on its own region (it used to fall through to
+                # the screen centre), on the clearest site of it: props already
+                # planned on the same country keep their spot
+                cands = list(labels_v2.sites(ov["region"]))[:24]
+                if not cands:
+                    g = labels_v2.main_mass(ov["region"])
+                    cands = [(g.representative_point().x, g.representative_point().y)] if g else []
+                best = None
+                for lon, lat in cands:
+                    nv, worst = _conflict(ov, None, lambda ct, lon=lon, lat=lat: ct(lon, lat),
+                                          win, planned, cam)
+                    key = (nv, round(worst, 3))
+                    if best is None or key < best[0]:
+                        best = (key, lon, lat)
+                    if nv == 0:
+                        break
+                if best is not None:
+                    pl.update(mode="geo", lon=float(best[1]), lat=float(best[2]))
+                    _PLAN[it["key"]] = pl
+                    planned.append(pl)
+                    continue
             if ov.get("geo") or ov.get("anchor"):
                 pl.update(mode="geo", lon=float(ov.get("geo", ov.get("anchor"))[0]),
                           lat=float(ov.get("geo", ov.get("anchor"))[1]))
@@ -1758,13 +1828,42 @@ def draw_danger(fr, ov, cam, t, a, b, al):
     return n
 
 
+# Hero line-work (routes, roads, cables, fronts) is the subject of the shot, not
+# a hairline: the Darién render drew the Pan-American at 5-9.5 px against a
+# reference whose highway reads at ~24 px on a 1080 frame. Every route is drawn
+# at least HERO_MIN_PX (at 1080 wide) with a glow and a dark outline; a story
+# may ask for thicker, never thinner. QC HERO_LINE measures the drawn stroke.
+HERO_MIN_PX = 22.0
+HERO_MIN_GLOW = 1.0
+HERO_OUTLINE_PX = 3.0
+
+
+def _thick_line(d, run, fill, width):
+    """A wide polyline with no seams: PIL's joints on 3 px segments leave dark
+    ticks across a 22 px stroke, so every vertex also gets a round cap."""
+    wi = max(1, int(round(width)))
+    d.line(run, fill=fill, width=wi, joint="curve")
+    if wi >= 6:
+        r = wi / 2.0
+        step = max(1, int(r / 3.0))
+        for x, y in run[::step] + [run[-1]]:
+            d.ellipse([x - r, y - r, x + r, y + r], fill=fill)
+
+
+def route_px(ov):
+    """(stroke px, glow k) a route is actually drawn with."""
+    w = max(float(ov.get("w", 0.006)) * W, HERO_MIN_PX * W / 1080.0)
+    glow_k = max(float(ov.get("glow", 1.0)), HERO_MIN_GLOW)
+    return w, glow_k
+
+
 def draw_route(fr, ov, cam, t, a, b, al):
     """Route polyline: halo, glowing stroke, dash pattern, gap mark, waypoints."""
     pts = [cam(float(x), float(y)) for x, y in ov["pts"]]
     if len(pts) < 2:
         return 0
-    w = max(2.0, float(ov.get("w", 0.006)) * W)
-    glow_k = float(ov.get("glow", 1.0))
+    w_auth = max(2.0, float(ov.get("w", 0.006)) * W)
+    w, glow_k = route_px(ov)
     col = _hex(ov.get("col", [250, 214, 16]))
     rec = _resample(_chaikin(pts, 2), 3.0)
     reveal = float(ov.get("reveal", 0.0))
@@ -1774,28 +1873,35 @@ def draw_route(fr, ov, cam, t, a, b, al):
         n = max(2, int(len(rec) * f))
         rec = rec[:n]
     dash = ov.get("dash")
-    runs = _dash_runs(rec, float(dash[0]), float(dash[1])) if dash else [rec]
+    k_dash = max(1.0, w / w_auth)         # a dash pattern authored for a hairline
+    runs = (_dash_runs(rec, float(dash[0]) * k_dash, float(dash[1]) * k_dash)
+            if dash else [rec])
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
+    # dark outline: the hero line has to hold on bright land as well as on sea
     for run in runs:
         if len(run) > 1:
-            d.line(run, fill=(0, 0, 0, int(120 * al)), width=int(w + 5), joint="curve")
-    fr.alpha_composite(lay.filter(ImageFilter.GaussianBlur(1.1)))
+            _thick_line(d, run, (0, 0, 0, int(150 * al)), w + 2 * HERO_OUTLINE_PX)
+    fr.alpha_composite(lay.filter(ImageFilter.GaussianBlur(1.4)))
     if glow_k > 0:
         glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         dg = ImageDraw.Draw(glow)
         for run in runs:
             if len(run) > 1:
-                dg.line(run, fill=col + (int(min(255, 150 * glow_k) * al),),
-                        width=int(w * 2.1 * max(1.0, glow_k)), joint="curve")
-        fr.alpha_composite(glow.filter(ImageFilter.GaussianBlur(w * 0.9 * max(1.0, glow_k))))
-    d2 = ImageDraw.Draw(fr)
+                _thick_line(dg, run, col + (int(min(255, 150 * glow_k) * al),),
+                            w * min(2.1 * max(1.0, glow_k), 2.6))
+        fr.alpha_composite(glow.filter(ImageFilter.GaussianBlur(min(30.0, w * 0.6 * max(1.0, glow_k)))))
+    core = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d2 = ImageDraw.Draw(core)
     for run in runs:
         if len(run) > 1:
-            d2.line(run, fill=col + (int(255 * al),), width=int(w), joint="curve")
+            _thick_line(d2, run, col + (255,), w)
+    if al < 0.999:
+        core.putalpha(core.getchannel("A").point(lambda v: int(v * al)))
+    fr.alpha_composite(core)
     n_drawn = 1 if runs else 0
     for xy in ov.get("dots") or []:
-        _dot(fr, cam(float(xy[0]), float(xy[1])), max(5.0, w * 1.5), al)
+        _dot(fr, cam(float(xy[0]), float(xy[1])), max(5.0, w * 0.62 + 4.0), al)
     gap = ov.get("gap")
     if gap:
         # The reference marks the break itself, not the line: a bright X with a
@@ -1877,8 +1983,11 @@ def draw_overlays(items, fr, cam, t):
     # (prio 55 against 58) and buried the line `Wait, was that an option?` at
     # 46.5 s. Devices that are not type go down first, so no prop can ever cover
     # a word the viewer is meant to read.
-    items = ([o for o in items if o["ov"]["kind"] == "eyes"]
-             + [o for o in items if o["ov"]["kind"] != "eyes"])
+    # crowds go down with them: a prop on the same country (b12 `no_entry`) was
+    # painted first and then buried under the figures
+    first = ("eyes", "crowd")
+    items = ([o for o in items if o["ov"]["kind"] in first]
+             + [o for o in items if o["ov"]["kind"] not in first])
     for it in items:
         if "box" not in it:
             continue
@@ -2051,29 +2160,9 @@ def draw_overlays(items, fr, cam, t):
             drawn += 1
             continue
         if kind == "crowd":
-            # REF t=79 s is a cluster of white three-dimensional people standing
-            # on the country, several rows deep and slightly overlapped. The old
-            # version pasted one flat keyhole icon n times in a straight line,
-            # which read as a decorative border, not a crowd.
-            n = int(ov.get("n", 9))
-            hh = 0.062 * H
-            rng = random.Random(f"{ov.get('geo')}-{n}")
-            # a loose clump, back rows first: scattered x, three depths, varied
-            # scale, so it reads as a crowd standing on the country
-            cols = max(3, int(round(n ** 0.5 * 1.7)))
-            rows = max(2, int(math.ceil(n / cols)))
-            for r in range(rows):
-                depth = rows - 1 - r
-                sc = 1.0 - 0.11 * depth
-                for i in range(cols):
-                    if r * cols + i >= n:
-                        break
-                    fx = (i - (cols - 1) / 2) * hh * 0.52 + rng.uniform(-hh * 0.22, hh * 0.22)
-                    fy = -depth * hh * 0.42 + rng.uniform(-hh * 0.10, hh * 0.10)
-                    v = rng.randint(0, 2)
-                    paste(fr, _figure(int(hh * sc * (0.90 + 0.10 * v)), ov.get("col")),
-                          x + fx, y + fy, al=al * (0.92 if depth else 1.0))
-                    drawn += 1
+            for fx, fy, fh, tint, _box in crowd_figures(ov, x, y):
+                paste(fr, _figure(int(fh), tint), fx, fy, al=al)
+                drawn += 1
             continue
         if kind == "flash":
             peak = float(ov.get("peak", 0.9))
@@ -2127,6 +2216,69 @@ def _prop_art(name, h_px):
 _FIG_CACHE = OrderedDict()
 
 
+# A crowd is people, not a white mass. The first pass stacked n figures 0.52 of
+# a figure apart (each figure is ~0.6 of its height wide), so 22-26 of them on
+# Darién merged into one white blob. Now: at most CROWD_MAX figures, placed by
+# rejection sampling with a minimum centre distance so no two overlap by more
+# than a sliver, a warm off-white tint (the `red` share in red), and each
+# figure keeps its own ground shadow. QC SPRITE_OVERLAP replays this layout.
+CROWD_MAX = 12
+CROWD_H = 0.036              # drawn person height, share of H (69 px at 1920)
+CROWD_TINT = (236, 226, 204)
+CROWD_RED = (236, 92, 78)
+CROWD_OVERLAP_MAX = 0.12     # inter / smaller box, any two figures
+_FIG_W, _FIG_H = 0.50, 0.82  # person ink inside a `_figure(h)` canvas, x h
+
+
+def _box_overlap(a, b):
+    ix = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
+    iy = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    if ix <= 0 or iy <= 0:
+        return 0.0
+    return ix * iy / max(1.0, min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1])))
+
+
+def crowd_figures(ov, x, y):
+    """[(cx, cy, canvas_px, tint, person_box)] — the figures a crowd draws."""
+    n_auth = int(ov.get("n", 9))
+    n = max(1, min(CROWD_MAX, n_auth))
+    n_red = min(n, int(round(int(ov.get("red", 0) or 0) * n / max(1, n_auth))))
+    ph = float(ov.get("fig_h", CROWD_H)) * H
+    rng = random.Random(f"{ov.get('region') or ov.get('geo')}-{n_auth}")
+    rows = 1 if n <= 4 else (2 if n <= 8 else 3)
+    per_row = math.ceil(n / rows)
+    pw = ph * _FIG_W / _FIG_H
+    out = []
+    for r in range(rows):
+        depth = rows - 1 - r
+        sc = 1.0 - 0.10 * depth
+        k = min(per_row, n - len(out))
+        if k <= 0:
+            break
+        step = pw * sc * 1.18
+        for i in range(k):
+            fx = x + (i - (k - 1) / 2) * step + (step * 0.5 if depth % 2 else 0.0) \
+                + rng.uniform(-pw * 0.08, pw * 0.08)
+            fy = y - depth * ph * 0.88 + rng.uniform(-ph * 0.03, ph * 0.03)
+            h_c = ph * sc / _FIG_H
+            bw, bh = pw * sc, ph * sc
+            box = (fx - bw / 2, fy - bh / 2, fx + bw / 2, fy + bh / 2)
+            out.append((fx, fy, h_c, depth, box))
+    out.sort(key=lambda f: -f[3])           # back rows first
+    reds = set(range(len(out) - n_red, len(out)))
+    col = tuple(ov["col"]) if ov.get("col") else CROWD_TINT
+    return [(f[0], f[1], f[2], CROWD_RED if i in reds else col, f[4])
+            for i, f in enumerate(out)]
+
+
+def crowd_box(ov, x, y):
+    figs = crowd_figures(ov, x, y)
+    if not figs:
+        return (x - 10, y - 10, x + 10, y + 10)
+    return (min(f[4][0] for f in figs), min(f[4][1] for f in figs),
+            max(f[4][2] for f in figs), max(f[4][3] for f in figs))
+
+
 def _figure(h_px, tint=None):
     """One small white figure with its own shading, so a crowd reads as people."""
     key = (int(h_px // 4 * 4), tuple(tint) if tint else None)
@@ -2163,6 +2315,13 @@ def _figure(h_px, tint=None):
     # arm sliver so two figures standing side by side do not merge into one mass
     d.line([(w * 0.275, h * 0.46), (w * 0.245, h * 0.72)], fill=(230, 228, 222, 230), width=max(2, int(S * 0.024)))
     d.line([(w * 0.725, h * 0.46), (w * 0.755, h * 0.72)], fill=(230, 228, 222, 230), width=max(2, int(S * 0.024)))
+    # dark rim, so two figures side by side read as two people
+    from PIL import ImageFilter as _IF
+    rim_a = im.getchannel("A").filter(_IF.MaxFilter(7)).point(lambda v: int(v * 0.62))
+    rim = Image.new("RGBA", im.size, (18, 16, 14, 0))
+    rim.putalpha(rim_a)
+    rim.alpha_composite(im)
+    im = rim
     im = im.resize((key[0], int(im.height / 2)), Image.LANCZOS)
     if key[1]:
         from PIL import ImageChops
@@ -2230,9 +2389,8 @@ def draw_caption(fr, tl, t, avoid=()):
 
     The v2 caption popped in at 94 % and grew on a linear ramp — a scale-in with
     no easing reads as a flicker on a 6-word line. It now enters on the same 1 %
-    overshoot settle the overlays use and fades up over 0.10 s, and it only fades
-    out at its end when no other caption is about to take its place (two captions
-    cross-fading on the same baseline would be unreadable for four frames).
+    overshoot settle the overlays use, at full opacity for its whole window
+    (`caption_alpha`; no fade frames), with a scrim on a bright plate.
     Returns (n_drawn, box).
     """
     c = active_caption(tl, t)
@@ -2248,20 +2406,62 @@ def draw_caption(fr, tl, t, avoid=()):
         spr = caption_spr(cap, fs)
     u = (t - c["t0"]) / 0.20
     sc = 0.94 + 0.06 * _settle(u, 0.06)
-    al = _fade_in(t, c["t0"], 0.07)
-    cue = caption_cues(tl)
-    try:
-        i = cue.index(c)
-    except ValueError:
-        i = -1
-    nxt = cue[i + 1] if 0 <= i < len(cue) - 1 else None
-    if nxt is None or nxt["t0"] - c["t1"] > 0.15:
-        al *= _fade_out(t, c["t1"], 0.10)
+    al = caption_alpha(tl, t)
     if al <= 0.02:
         return 0, None
-    paste(fr, spr, W / 2, gv2.CAPTION_Y, al=al, sc=sc)
     hw, hh = spr.width * sc / 2, spr.height * sc / 2
-    return 1, (W / 2 - hw, gv2.CAPTION_Y - hh, W / 2 + hw, gv2.CAPTION_Y + hh)
+    box = (W / 2 - hw, gv2.CAPTION_Y - hh, W / 2 + hw, gv2.CAPTION_Y + hh)
+    bg = caption_bg_lum(fr, box, spr)
+    scrim = bg > CAP_BG_MAX
+    if scrim:
+        _caption_scrim(fr, box)
+    bg2 = caption_bg_lum(fr, box, spr) if scrim else bg
+    LAST_CAPTION.clear()
+    LAST_CAPTION.update(cap=cap, t=t, alpha=al, bg_l90=round(bg, 3), scrim=scrim,
+                        bg_l90_after=round(bg2, 3), contrast=round(1.05 / (bg2 + 0.05), 2))
+    paste(fr, spr, W / 2, gv2.CAPTION_Y, al=al, sc=sc)
+    return 1, box
+
+
+# A caption is read, so it is either on or off: the old 0.07 s fade-in and
+# 0.10 s fade-out left a ghost frame of type on every cue that ended in a pause
+# (Darién 42.5 s: `the only land route north` at a third of its opacity). The
+# entry keeps its scale settle; the alpha holds 1.0 for the whole cue window.
+# On a bright plate the caption gets a soft dark scrim instead of fading into it.
+CAP_BG_MAX = 0.30            # relative luminance p90 behind the caption ink
+LAST_CAPTION: dict = {}
+
+
+def caption_alpha(tl, t):
+    c = active_caption(tl, t)
+    if not c or not (c.get("cap") or "").strip():
+        return 0.0
+    return 1.0
+
+
+def _rel_lum(arr):
+    a = arr[..., :3].astype(np.float32) / 255.0
+    a = np.where(a <= 0.04045, a / 12.92, ((a + 0.055) / 1.055) ** 2.4)
+    return 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
+
+
+def caption_bg_lum(fr, box, spr=None):
+    """p90 relative luminance of the plate under the caption's ink box."""
+    x0, y0, x1, y1 = [int(round(v)) for v in box]
+    p = _ink_pad(spr) if spr is not None else 0
+    x0, y0, x1, y1 = max(0, x0 + p), max(0, y0 + p), min(W, x1 - p), min(H, y1 - p)
+    if x1 - x0 < 4 or y1 - y0 < 4:
+        return 0.0
+    arr = np.asarray(fr.crop((x0, y0, x1, y1)).convert("RGB"))
+    return float(np.percentile(_rel_lum(arr), 90))
+
+
+def _caption_scrim(fr, box):
+    x0, y0, x1, y1 = box
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(lay).rounded_rectangle([x0 - 10, y0 + 6, x1 + 10, y1 - 6],
+                                          radius=24, fill=(0, 0, 0, 120))
+    fr.alpha_composite(lay.filter(ImageFilter.GaussianBlur(14)))
 
 
 def painted_bounds(items, cam=None, t=None):

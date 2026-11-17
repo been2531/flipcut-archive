@@ -80,6 +80,16 @@ def load():
     """(story, master timeline) for the current episode."""
     story = json.loads(story_path().read_text())
     tl = json.loads((out_dir() / "master_timeline.json").read_text())
+    # the story compiler (subject cover, gap carry, number context) runs on the
+    # timed story, so render, mix, QC and the sheet all see the same devices
+    import autodirect
+    return autodirect.compile_story(story, tl), tl
+
+
+def load_raw():
+    """(authored story, master timeline) with no compiler pass."""
+    story = json.loads(story_path().read_text())
+    tl = json.loads((out_dir() / "master_timeline.json").read_text())
     return story, tl
 
 

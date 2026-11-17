@@ -54,6 +54,9 @@ def merge():
         counts[a:b] = d["counts"]
         overlap[a:b] = d["overlap"]
     (OUT / "layer_counts_15s.json").write_text(json.dumps(counts))
+    story, _tl = render_v2.load()
+    (OUT / "layer_counts_meta.json").write_text(json.dumps(
+        {"story_hash": render_v2.story_hash(story), "frames": n}))
     (OUT / "text_overlap_15s.json").write_text(json.dumps(overlap))
     dur = n / FPS                     # was a fixed 15 s (name and -t) whatever --end said
     out = episode.out_root() / f"{render_v2.episode.ep_dir().name}_v2_{dur:g}s_test.mp4"

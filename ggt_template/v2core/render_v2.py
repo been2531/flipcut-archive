@@ -63,14 +63,7 @@ def frame(story, tl, cam_obj, t):
     # 2.6 -> 10.8 -> 1.8, the loudest pop in the 15 s). Every beat's fill is now
     # collected on its own absolute window, and `frame_plate` fades it out over
     # the last 0.18 s of that window.
-    for b, tb in beats:
-        for f in ((b.get("plate") or {}).get("fills") or []):
-            f0 = tb["t0"] + float(f.get("a", 0))
-            f1 = tb["t0"] + float(f.get("b", (tb["t1"] - tb["t0"]) + 0.6))
-            if f0 - 1e-6 <= t <= f1:
-                if not any(g.get("region") == f.get("region") and abs(g["a"] - f0) < 1e-6
-                           for g in fills):
-                    fills.append(dict(f, a=f0, b=f1))
+    fills = fills_at(story, tl, t)
     fr, layers = comp.frame_plate(cam, state, fills, t)
     # A whole-frame change of the plate (the pastel wash at 77.9 s, the red
     # take at 63.3 s) used to land on a single frame — the loudest snap in the
@@ -92,6 +85,31 @@ def frame(story, tl, cam_obj, t):
     LAST_BOXES.clear()
     LAST_BOXES.extend(text_boxes + ([caption_box] if caption_box else []))
     return fr.convert("RGB"), len(layers)
+
+
+def fills_at(story, tl, t):
+    """Every region fill live at t, on its own absolute window (see frame)."""
+    fills = []
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for f in ((b.get("plate") or {}).get("fills") or []):
+            f0 = tb["t0"] + float(f.get("a", 0))
+            f1 = tb["t0"] + float(f.get("b", (tb["t1"] - tb["t0"]) + 0.6)) \
+                if f.get("b") is not None else tb["t0"] + (tb["t1"] - tb["t0"]) + 0.6
+            if f0 - 1e-6 <= t <= f1:
+                if not any(g.get("region") == f.get("region") and abs(g["a"] - f0) < 1e-6
+                           for g in fills):
+                    fills.append(dict(f, a=f0, b=f1))
+    return fills
+
+
+def story_hash(story):
+    """Compiled story + engine code: a render's layer counts only stand for
+    this exact pair (QC used a stale render's counts after a code change)."""
+    import hashlib
+    h = hashlib.sha1(json.dumps(story, sort_keys=True, ensure_ascii=False).encode())
+    for p in sorted(ROOT.glob("*.py")):
+        h.update(p.read_bytes())
+    return h.hexdigest()[:16]
 
 
 LAST_NAMES: list = []

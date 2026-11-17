@@ -117,6 +117,14 @@ def gate_layers(path, skip_s=1.25, story=None, tl=None, cam_obj=None):
     fps, source = 30, "render"
     tlp = OUT / "master_timeline.json"
     fresh = Path(path).is_file() and (not tlp.is_file() or Path(path).stat().st_mtime >= tlp.stat().st_mtime)
+    meta = OUT / "layer_counts_meta.json"
+    if fresh and story is not None:
+        # a render only stands for the compiled story + engine code it was made from
+        import render_v2
+        try:
+            fresh = json.loads(meta.read_text()).get("story_hash") == render_v2.story_hash(story)
+        except Exception:                                         # noqa: BLE001
+            fresh = False
     if fresh:                      # a render made after the current timeline
         counts = json.loads(Path(path).read_text())
     else:
@@ -615,6 +623,223 @@ def gate_mix(path):
             "longest_silence_s": rep.get("longest_silence_s")}
 
 
+# ------------------------------------------------------------ quality gates
+# 2026-11-17 Darién full render, by eye: a caption over a bare map, hairline
+# routes, a ghost caption frame, a white crowd blob, `BILLIONS` with no unit.
+# Each one is now measured on the real compositor, not on the story file.
+
+def _alpha_of(it, t):
+    import comp
+    ov, (a, b) = it["ov"], it["win"]
+    al = comp._fade_in(t, a, float(ov.get("fade_in", 0.15)))
+    if b is not None:
+        al *= comp._fade_out(t, b, 0.18)
+    return al
+
+
+def _on_screen_box(b, W=1080, H=1920):
+    return b[2] > 0 and b[0] < W and b[3] > 0 and b[1] < H
+
+
+def subject_visible(story, tl, cam_obj, t):
+    """Kinds of subject devices / fills actually visible at t."""
+    import autodirect
+    import comp
+    import gv2
+    import render_v2
+    comp.ensure_plan(story, tl, cam_obj)
+    c = cam_obj.at(t)
+    items = comp.collect(story, tl, c, t)
+    comp.layout(items, c, t)
+    vis = []
+    for it in items:
+        k = it["ov"]["kind"]
+        if k not in autodirect.SUBJECT_KINDS or "box" not in it or _alpha_of(it, t) < 0.5:
+            continue
+        if k in ("route", "measure"):
+            pts = [c(float(x), float(y)) for x, y in it["ov"]["pts"]]
+            if any(0 <= x <= 1080 and 0 <= y <= 1920 for x, y in pts) or len(pts) > 1:
+                xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+                if _on_screen_box((min(xs), min(ys), max(xs), max(ys))):
+                    vis.append(k)
+            continue
+        if _on_screen_box(it["box"]):
+            vis.append(k)
+    for f in render_v2.fills_at(story, tl, t):
+        if t - f["a"] < 0.09 or f["b"] - t < 0.09:
+            continue
+        for ring in gv2.region_rings(f["region"]):
+            pts = [c(x, y) for x, y in ring]
+            xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+            if _on_screen_box((min(xs), min(ys), max(xs), max(ys))):
+                vis.append("fill")
+                break
+    return vis
+
+
+def gate_subject_cover(story, tl, cam_obj, step=0.1):
+    """Every caption window shows its subject: a route, fill, label, prop ...
+
+    The `Pan-American Highway` cue (12.4-13.5 s) played over a bare map. Each cue
+    is replayed at 10 Hz through collect + layout + the fill windows; a cue with
+    less than autodirect.COVER_MIN of its window covered fails.
+    """
+    import autodirect
+    import comp
+    worst, bad, n_cues = 1.0, [], 0
+    for cue in comp.caption_cues(tl):
+        t0, t1 = cue["t0"], cue["t1"]
+        n = max(1, int(round((t1 - t0) / step)))
+        hit = sum(1 for i in range(n)
+                  if subject_visible(story, tl, cam_obj, t0 + (i + 0.5) * (t1 - t0) / n))
+        cov = hit / n
+        n_cues += 1
+        worst = min(worst, cov)
+        if cov < autodirect.COVER_MIN:
+            bad.append((cue["cap"], round(t0, 2), round(cov, 2)))
+    auto = [d for d in story.get("_autodirect", []) if d["rule"].startswith(("cover", "gap"))]
+    return {"gate": "SUBJECT_COVER", "ok": not bad, "cues": n_cues,
+            "worst_cover": round(worst, 3), "uncovered": bad[:8],
+            "auto_fixes": len(auto), "limit": f">= {autodirect.COVER_MIN} of each caption window"}
+
+
+def gate_hero_line(story, tl, cam_obj):
+    """Every route is drawn >= HERO_MIN_PX at 1080 wide, with a glow.
+
+    Measured on pixels: the route is drawn alone onto an empty frame at its
+    mid-window with the real camera; the opaque core's width is twice the
+    median distance-transform value on its ridge, the glow is the share of the
+    ring just outside the core that carries colour.
+    """
+    import comp
+    from PIL import Image
+    from scipy import ndimage
+    rows, bad = [], []
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for i, ov in enumerate(b.get("overlays") or []):
+            if ov.get("kind") != "route":
+                continue
+            a, z = comp._frames_of(ov, tb)
+            z = z if z is not None else a + 3.0
+            t = max(a, z - 0.25)
+            c = cam_obj.at(t)
+            fr = Image.new("RGBA", (comp.W, comp.H), (0, 0, 0, 0))
+            o2 = dict(ov)
+            o2.pop("gap", None)
+            o2["dots"] = []
+            comp.draw_route(fr, o2, c, t, a, z, 1.0)
+            al = np.asarray(fr.getchannel("A"))
+            core = al >= 254
+            w_auth, glow = comp.route_px(ov)
+            if core.sum() < 50:
+                rows.append((b["id"], i, None, "off-frame"))
+                continue
+            # stroke width = 2 x the median of the local maxima of the distance
+            # transform (the centre line), seams included: a cracked core reads thin
+            edt = ndimage.distance_transform_edt(core)
+            ridge = core & (edt >= ndimage.maximum_filter(edt, size=5) - 1e-6) & (edt > 1)
+            width = 2.0 * float(np.median(edt[ridge])) if ridge.any() else 0.0
+            out = ndimage.distance_transform_edt(~core)
+            ring = (out > 2) & (out <= max(4.0, w_auth * 0.5))
+            glow_share = float((al[ring] > 30).mean()) if ring.any() else 0.0
+            ok = width >= comp.HERO_MIN_PX - 1.5 and glow_share >= 0.6
+            rows.append((b["id"], i, round(width, 1), round(glow_share, 2)))
+            if not ok:
+                bad.append(rows[-1])
+    return {"gate": "HERO_LINE", "ok": not bad and bool(rows) or (not rows),
+            "routes": len(rows), "measured": rows[:12], "bad": bad[:6],
+            "limit": f"core >= {comp.HERO_MIN_PX:g} px at 1080 w, glow ring >= 60 %"}
+
+
+def gate_caption_hold(story, tl, cam_obj):
+    """Captions hold full opacity for their window and read against the plate.
+
+    alpha: every 30 fps frame of every cue (comp.caption_alpha) must be 1.0 —
+    a fade frame is a ghost caption. contrast: each cue's midpoint is rendered
+    and the plate under the caption ink (after any scrim) must give white text a
+    WCAG ratio >= 3.
+    """
+    import comp
+    import render_v2
+    ghost, low, n = [], [], 0
+    for cue in comp.caption_cues(tl):
+        k = max(1, int((cue["t1"] - cue["t0"]) * 30))
+        for i in range(k):
+            t = cue["t0"] + (i + 0.5) / 30.0
+            if t > cue["t1"]:
+                break
+            al = comp.caption_alpha(tl, t)
+            if al < 0.999:
+                ghost.append((cue["cap"], round(t, 2), round(al, 2)))
+                break
+        tm = 0.5 * (cue["t0"] + cue["t1"])
+        render_v2.frame(story, tl, cam_obj, tm)
+        lc = dict(comp.LAST_CAPTION)
+        n += 1
+        if lc.get("contrast", 0) < 3.0:
+            low.append((cue["cap"], round(tm, 2), lc.get("contrast"), lc.get("bg_l90")))
+    return {"gate": "CAPTION_HOLD", "ok": not ghost and not low, "cues": n,
+            "ghost_frames": ghost[:6], "low_contrast": low[:6],
+            "limit": "alpha 1.0 for every frame of the cue; white-on-plate WCAG >= 3.0"}
+
+
+def gate_sprite_overlap(story, tl, cam_obj, step=0.25):
+    """Crowd figures never merge: count cap and pairwise overlap, replayed."""
+    import comp
+    comp.ensure_plan(story, tl, cam_obj)
+    worst, worst_dev, most, bad, frames = 0.0, 0.0, 0, [], 0
+    for i in range(int(tl["total"] / step) + 1):
+        t = i * step
+        c = cam_obj.at(t)
+        items = comp.collect(story, tl, c, t)
+        crowds = [it for it in items if it["ov"]["kind"] == "crowd" and _alpha_of(it, t) >= 0.3]
+        if not crowds:
+            continue
+        comp.layout(items, c, t)
+        frames += 1
+        figs = []
+        fw = 0.0
+        for it in crowds:
+            if "anchor" not in it:
+                continue
+            f = comp.crowd_figures(it["ov"], *it["anchor"])
+            most = max(most, len(f))
+            figs += [g[4] for g in f]
+        for x in range(len(figs)):
+            for y in range(x + 1, len(figs)):
+                fw = max(fw, comp._box_overlap(figs[x], figs[y]))
+        worst = max(worst, fw)
+        devs = [it["box"] for it in items if it["ov"]["kind"] in ("prop", "blast")
+                and "box" in it]
+        for d in devs:
+            for g in figs:
+                worst_dev = max(worst_dev, comp._box_overlap(d, g))
+        if fw > comp.CROWD_OVERLAP_MAX or len(figs) > comp.CROWD_MAX:
+            bad.append((round(t, 2), round(fw, 2), len(figs)))
+    return {"gate": "SPRITE_OVERLAP", "ok": not bad, "frames": frames,
+            "max_figures": most, "max_fig_overlap": round(worst, 3),
+            "max_device_on_figure": round(worst_dev, 3), "bad": bad[:5],
+            "limit": f"<= {comp.CROWD_MAX} figures, overlap <= {comp.CROWD_OVERLAP_MAX}"}
+
+
+def gate_number_context(story):
+    """A number / magnitude device names what it counts (unit, sub line or counter)."""
+    import autodirect
+    bad, n = [], 0
+    for b in story["beats"]:
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") in ("display", "wordmark", "number", "chip") and \
+                    autodirect.number_like(ov.get("text", "")):
+                n += 1
+                if not autodirect.number_ok(ov):
+                    bad.append((b["id"], ov.get("text")))
+    auto = [(d["text_to"], d.get("sub")) for d in story.get("_autodirect", [])
+            if d["rule"] == "number_context"]
+    return {"gate": "NUMBER_CONTEXT", "ok": not bad, "number_devices": n,
+            "bare": bad[:6], "auto": auto[:6],
+            "limit": "every number device carries a unit, a sub line or a counter"}
+
+
 def main():
     import gv2
     import render_v2
@@ -631,6 +856,9 @@ def main():
         gate_fill_context(story, tl),
         gate_plate_pad(story, tl, cam), gate_safe_margin(story, tl, cam),
         gate_sfx(OUT / "mix_report.json"),
+        gate_subject_cover(story, tl, cam), gate_hero_line(story, tl, cam),
+        gate_caption_hold(story, tl, cam), gate_sprite_overlap(story, tl, cam),
+        gate_number_context(story),
     ]
     ok = sum(1 for g in gates if g["ok"])
     diag = {}
