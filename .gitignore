@@ -1,37 +1,27 @@
-# media lives in GitHub Releases (see VIDEOS_MANIFEST.json), not in git
-*.mp4
-*.mov
-*.mkv
-*.webm
-*.npy
-*.pkl
-*.zip
-*.tar.gz
-*.shp
-*.dbf
-*.osm
-# intermediates / caches
+# --- build / render artifacts (never commit) ---
+ggt_template/episodes/**/out/
+ggt_template/episodes/**/seg_v2/
+ggt_template/episodes/**/audio/
+ggt_template/episodes/**/*.wav
+ggt_template/**/*.mp4
+ggt_template/**/*.mov
+ggt_template/**/seg/
+
+# --- debug / temp scratch ---
+ggt_template/**/dbg_*
+ggt_template/**/_chk_*
+ggt_template/**/*.log
+
+# --- python ---
 __pycache__/
-node_modules/
-frames/
-frames_*/
-tts/*
-!**/ggt/tts/*.json
-!**/ggt/tts/L*_c.wav
-.fc_cache/
-_lcache/
-parts/
-_scratch/
-tiles/
-venv*/
-.cache/
-# secrets: never commit
-*token*
-*cookie*
-*oauth*
-*credential*
-*secret*
-*.pem
-*.key
-.env*
-id_rsa*
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# --- binary/tool caches ---
+ggt_template/v2core/bin/
+ggt_template/v2core/cache/
+
+# --- os noise ---
+.DS_Store
