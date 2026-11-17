@@ -78,23 +78,26 @@ def grade(base, land, state="sat"):
         fr = Image.new("RGBA", (W, H), (250, 249, 246, 255))
         return fr, ["flash"]
 
-    # pass 2 — sea
+    # pass 2 — sea. A frame that is entirely inland (the dingo-fence close-up)
+    # has no sea pixels; percentile on an empty sample used to throw.
     sea_l = lum[~land]
-    slo, shi = np.percentile(sea_l, 4), np.percentile(sea_l, 96)
-    s = _stretch(lum, slo, shi)
-    # floor raised / range narrowed from the first pass: the Atlantic trench
-    # was crushing to (32,77,85) against the reference's (36,98,111)
-    sea_rgb = _TINT["sea"][None, None, :] * (0.80 + 0.40 * s)[:, :, None]
-    out[~land] = sea_rgb[~land]
+    if sea_l.size:
+        slo, shi = np.percentile(sea_l, 4), np.percentile(sea_l, 96)
+        s = _stretch(lum, slo, shi)
+        # floor raised / range narrowed from the first pass: the Atlantic trench
+        # was crushing to (32,77,85) against the reference's (36,98,111)
+        sea_rgb = _TINT["sea"][None, None, :] * (0.80 + 0.40 * s)[:, :, None]
+        out[~land] = sea_rgb[~land]
     layers.append("sea")
 
     # pass 3 — land (olive modulated by the photo's own relief)
-    ll = lum[land]
-    lmed = float(np.median(ll)) or 1.0
-    ratio = np.clip(ll / lmed, 0.55, 1.45)[:, None]
-    land_rgb = _TINT["land"][None, :] * ratio
-    photo = out[land]
-    out[land] = photo * 0.30 + land_rgb * 0.70
+    if land.any():
+        ll = lum[land]
+        lmed = float(np.median(ll)) or 1.0
+        ratio = np.clip(ll / lmed, 0.55, 1.45)[:, None]
+        land_rgb = _TINT["land"][None, :] * ratio
+        photo = out[land]
+        out[land] = photo * 0.30 + land_rgb * 0.70
     layers.append("land")
 
     if state == "night":
@@ -200,17 +203,10 @@ def frame_plate(cam, state="sat", fills=(), t=0.0):
     for f in fills:
         if t < float(f.get("a", 0)) or t > float(f.get("b", 1e9)):
             continue
-        alpha = float(f.get("alpha", 0.78))
-        a0 = float(f.get("a", 0))
-        b0 = float(f.get("b", 1e9))
-        if t - a0 < 0.18:
-            alpha *= max(0.0, (t - a0) / 0.18)
-        # ... and out again: a region that pops off on a single frame is the same
-        # jolt as one that pops on. (Darien 5.12 s: the blue North America fill
-        # was dropped by the beat change and the frame difference jumped 2.6 ->
-        # 10.8 -> 1.8.)
-        if b0 - t < 0.18:
-            alpha *= max(0.0, (b0 - t) / 0.18)
+        # ease (linework.fill_alpha): a story that sets `ease` ramps with a cubic
+        # instead of the 0.18 s linear fade. The fade-out stays inside fill_alpha.
+        import linework
+        alpha = linework.fill_alpha(f, t)
         rings = region_rings(f["region"])
         col = _hex(f["col"])
         for ring in rings:
@@ -1386,6 +1382,7 @@ def build_plan(story, tl, cam):
                     c = best[1]
                     lon, lat = (c[1], c[2]) if c[0] == "geo" else labels_v2.unproject(mid, c[1], c[2])
                     pl.update(mode="geo", lon=float(lon), lat=float(lat))
+                    _seat_prop(ov, pl)
                     _PLAN[it["key"]] = pl
                     planned.append(pl)
                     continue
@@ -1418,8 +1415,20 @@ def build_plan(story, tl, cam):
                 px, py = ov.get("pos", (0.5, 0.5))
                 pl.update(mode="screen", x=W * float(px), y=H * float(py))
 
+        _seat_prop(ov, pl)
         _PLAN[it["key"]] = pl
         planned.append(pl)
+
+
+def _seat_prop(ov, pl):
+    """Maritime props are seated in water, not on the beach they were typed onto."""
+    if ov.get("kind") != "prop" or pl.get("mode") != "geo":
+        return
+    import linework
+    if not linework.wants_sea(ov):
+        return
+    lon, lat = linework.nudge_sea(pl["lon"], pl["lat"])
+    pl["lon"], pl["lat"] = float(lon), float(lat)
 
     _PLAN_FOR = story
     return _PLAN
@@ -1871,6 +1880,8 @@ def draw_danger(fr, ov, cam, t, a, b, al):
 HERO_MIN_PX = 22.0
 HERO_MIN_GLOW = 1.0
 HERO_OUTLINE_PX = 3.0
+# Boxes already claimed by type, so a station or measure label can step aside.
+AVOID_BOXES: list = []
 
 
 def _thick_line(d, run, fill, width):
@@ -1900,13 +1911,14 @@ def draw_route(fr, ov, cam, t, a, b, al):
     w_auth = max(2.0, float(ov.get("w", 0.006)) * W)
     w, glow_k = route_px(ov)
     col = _hex(ov.get("col", [250, 214, 16]))
-    rec = _resample(_chaikin(pts, 2), 3.0)
+    full = _resample(_chaikin(pts, 2), 3.0)
+    rec = full
     reveal = float(ov.get("reveal", 0.0))
     if reveal > 0:
         f = min(1.0, max(0.0, (t - a) / reveal))
         f = 1.0 - (1.0 - f) ** 2
-        n = max(2, int(len(rec) * f))
-        rec = rec[:n]
+        n = max(2, int(len(full) * f))
+        rec = full[:n]
     dash = ov.get("dash")
     k_dash = max(1.0, w / w_auth)         # a dash pattern authored for a hairline
     runs = (_dash_runs(rec, float(dash[0]) * k_dash, float(dash[1]) * k_dash)
@@ -1971,7 +1983,7 @@ def draw_route(fr, ov, cam, t, a, b, al):
             # of px away and a mark pinned to the edge would announce a place
             # that is not in the shot.
             if not (-r <= x <= W + r and -r <= y <= H + r):
-                return n_drawn
+                return n_drawn + _dress_route(fr, ov, cam, full, rec, t, a, al, w, col)
             x, y = _clamp_pt(x, y, r * 1.3, r * 1.3, margin=6.0)
             xk = float(ov.get("x_glow", 1.0))
             bloom = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -1989,7 +2001,15 @@ def draw_route(fr, ov, cam, t, a, b, al):
                         fill=(255, 255, 255, int(252 * al)),
                         width=max(3, int(r * 0.17 * float(ov.get("x_w", 1.0)))))
             n_drawn += 1
-    return n_drawn
+    return n_drawn + _dress_route(fr, ov, cam, full, rec, t, a, al, w, col)
+
+
+def _dress_route(fr, ov, cam, full, rec, t, a, al, w, col):
+    """Stations, endpoint caps, flow ticks and a path rider (linework.dress)."""
+    import linework
+    if not any(ov.get(k) for k in ("flow", "stations", "ends", "rider")):
+        return 0
+    return linework.dress(fr, ov, cam, full, rec, t, a, al, w, col, avoid=AVOID_BOXES) or 0
 
 
 def draw_pulse(fr, ov, x, y, t, a, al):
@@ -2096,8 +2116,16 @@ def draw_measure(fr, ov, cam, t, a, b, al):
         off = spr.height * 0.86
         cx += -math.sin(ang) * off
         cy += math.cos(ang) * off
+        # step the length off any type already on the frame (and off the stroke)
+        nx, ny = -math.sin(ang), math.cos(ang)
+        cx, cy = linework_place(cx, cy, nx, ny, rot.width, rot.height)
         paste(fr, rot, cx, cy, al=min(1.0, (grow - 0.55) / 0.45))
     return 2
+
+
+def linework_place(x, y, nx, ny, tw, th):
+    import linework
+    return linework.place_off_line(x, y, nx, ny, tw, th, AVOID_BOXES)
 
 
 def draw_overlays(items, fr, cam, t):
@@ -2110,9 +2138,18 @@ def draw_overlays(items, fr, cam, t):
     # a word the viewer is meant to read.
     # crowds go down with them: a prop on the same country (b12 `no_entry`) was
     # painted first and then buried under the figures
+    # Line-work goes under type. It used to paint last (prio 18) and strike
+    # through labels. Eyes and crowds still go down first; the route and the
+    # measure follow, then everything the viewer has to read.
+    global AVOID_BOXES
+    AVOID_BOXES = [it["box"] for it in items
+                   if it.get("box") and it["box"][0] > -1e5
+                   and it["ov"]["kind"] not in ("route", "measure", "flash")]
     first = ("eyes", "crowd")
+    under = ("route", "measure")
     items = ([o for o in items if o["ov"]["kind"] in first]
-             + [o for o in items if o["ov"]["kind"] not in first])
+             + [o for o in items if o["ov"]["kind"] in under]
+             + [o for o in items if o["ov"]["kind"] not in first and o["ov"]["kind"] not in under])
     for it in items:
         if "box" not in it:
             continue
@@ -2151,6 +2188,18 @@ def draw_overlays(items, fr, cam, t):
                 d0.ellipse([dx_ - r0, dy_ - r0, dx_ + r0, dy_ + r0],
                            fill=(255, 255, 255, int(250 * al)))
             sc = 1.0 if kind in ("wordmark", "chip", "number", "capital") else 0.86 + 0.14 * p
+            if kind == "number" and (ov.get("count") or ov.get("ease")):
+                import linework
+                dur = float(ov.get("dur") or ov.get("ease") or 0.7)
+                sc = 0.86 + 0.14 * linework.ease_out((t - a) / max(0.05, dur))
+                if ov.get("count"):
+                    alt = dict(ov)
+                    alt["text"] = linework.count_text(ov, t, a)
+                    # `_text_for` already stacks `sub`. Wrapping it again painted
+                    # the unit line twice (the 6.5 s length).
+                    counted = _text_for(alt, cam, 1.0)
+                    if counted is not None:
+                        spr = counted
             if kind == "number" and ov.get("chip"):
                 d = ImageDraw.Draw(fr)
                 cw, chh = spr.width * 0.92, spr.height * 0.86
@@ -2245,9 +2294,22 @@ def draw_overlays(items, fr, cam, t):
                                                     tuple(ov.get("col", WHITE)), yaw))
             if spr is None:
                 continue
-            # pop with bounce on the `popb` SFX onset, then a slight idle bob
-            sc_, bob = premium_props.entrance(t, a, sum(map(ord, ic)) % 7)
-            x, y = _clamp_pt(x, y, spr.width, spr.height)
+            # One birth per `persist` id: a later beat holds the prop instead of
+            # replaying the pop. `stage: exit` eases it out over the last 0.4 s.
+            import linework
+            sc_, bob = linework.prop_pose(t, a, ov.get("persist"), ov.get("stage"),
+                                          sum(map(ord, ic)) % 7)
+            if ov.get("stage") == "exit" and b is not None:
+                u = min(1.0, max(0.0, (b - t) / 0.40))
+                sc_ *= 0.72 + 0.28 * u
+                al *= u
+            # A geo prop that has left the shot must not be pinned to the frame
+            # edge: that dropped the Chile figures onto the Brazilian coast while
+            # the camera was over the Atlantic.
+            sw, sh = spr.width * sc_, spr.height * sc_
+            if x < -sw or x > W + sw or y < -sh or y > H + sh:
+                continue
+            x, y = _clamp_pt(x, y, sw, sh)
             paste(fr, spr, x, y + bob, al=al, sc=sc_)
             drawn += 1
             continue

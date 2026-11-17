@@ -428,6 +428,48 @@ def pass_crowd_handoff(story, tl, log):
             log.append({"rule": "crowd:handoff", "b_from": old, "b_to": o0["b"]})
 
 
+def pass_linework(story, tl, log):
+    """Defaults for a route that already opted into draw-on.
+
+    A rider, a station list or flow with no ``reveal`` would sit on a finished
+    stroke, which is the mesh the stories were trying to leave. ``ends: true``
+    becomes a cap on the first and last vertex. Routes that use none of these
+    fields are left alone.
+    """
+    for b in story["beats"]:
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") != "route":
+                continue
+            if (ov.get("rider") or ov.get("stations") or ov.get("flow")) and not ov.get("reveal"):
+                ov["reveal"] = 2.6
+                ov["auto"] = "linework"
+                log.append({"rule": "linework", "beat": b["id"], "reveal": 2.6})
+            if ov.get("ends") is True and isinstance(ov.get("pts"), list) and len(ov["pts"]) >= 2:
+                ov["ends"] = [{"geo": list(ov["pts"][0]), "label": "START"},
+                              {"geo": list(ov["pts"][-1]), "label": "END"}]
+                ov["auto"] = "linework"
+                log.append({"rule": "linework", "beat": b["id"], "ends": True})
+
+
+def pass_ease(story, tl, log):
+    """Fills that the story asked to ease (``autodirect.ease``) ramp instead of popping.
+
+    Off unless the story sets ``"autodirect": {"ease": true}``, so episodes that
+    were timed against the 0.18 s fade stay on it.
+    """
+    for b in story["beats"]:
+        for f in (b.get("plate") or {}).get("fills") or []:
+            if f.get("ease") is None:
+                f["ease"] = 0.62
+                log.append({"rule": "fill_ease", "beat": b["id"],
+                            "region": f.get("region") if isinstance(f.get("region"), str) else "inline"})
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") == "number" and ov.get("count") and not ov.get("dur"):
+                ov["dur"] = 1.4
+                ov["auto"] = "number_ease"
+                log.append({"rule": "number_ease", "beat": b["id"], "text": ov.get("text")})
+
+
 def compile_story(story, tl):
     cfg = story.get("autodirect", True)
     if cfg is False:
@@ -453,5 +495,9 @@ def compile_story(story, tl):
     if cfg.get("number_clear", True):
         import number_clear
         number_clear.pass_number_clear(s, tl, log)
+    if cfg.get("linework", True):
+        pass_linework(s, tl, log)
+    if cfg.get("ease"):
+        pass_ease(s, tl, log)
     s["_autodirect"] = log
     return s

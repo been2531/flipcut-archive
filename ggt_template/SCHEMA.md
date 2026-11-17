@@ -81,6 +81,8 @@
   (마지막 4개는 v1 판 룩을 그대로 쓴다. 알 수 없는 값은 기본 그레이드로 렌더되고 경고만 낸다.)
 * `fills[]`: `region`은 Natural Earth 이름(국가) 또는 `"Country|Province"`(admin-1).
   `a`/`b`는 비트 시작 기준 초. **a<0이면 앞 비트에서 승계**하는 채색이다.
+  오버레이 `a`도 같다. 앞 비트에서 이미 그려진 선·프롭을 이어 가려면 `a`를
+  그 장치의 출생 시각(절대)까지 되돌린다. 허용 범위는 −180…600 초.
   `why`가 없어도 되지만, 주체/발화/타깃/승계 중 어느 것도 해당하지 않으면 `FILL_CONTEXT`가 막는다.
 
 ## 4. overlay 종류
@@ -197,3 +199,60 @@
 - beat `tts` — pronunciation respelling with the same words as `say` (`Seoul` -> `Soul`); captions/alignment keep `say`.
 - Alignment: Whisper digits the script spells out (`230` vs `two hundred and thirty`) are expanded before matching,
   and when the long-form pass matches < 90 % of words, takes are transcribed one by one and the better alignment wins.
+
+## Staged linework (Chile / Dingo Fence, 2026-11-17)
+
+A fence, pipeline, railway or sea lane is drawn, not dropped as one mesh. These
+fields are optional. Routes that omit them render exactly as before. The
+behaviours are the v2 port of factory `modules/flow.py` (`_ship_on`, chevrons,
+sequential light-up) and `anim.py` `ICON_MOTION` (the prop acts out the path).
+
+### route
+
+| field | format | meaning |
+|---|---|---|
+| `reveal` | seconds | draw-on. The head eases across the polyline. `0` draws it complete |
+| `flow` | bool | white chevrons march along the revealed stroke |
+| `stations` | `[{geo, label, fs}]` | a dot and a label that light only once the head reaches that point |
+| `ends` | `[{geo, label}]` or `true` | caps. The start cap shows as soon as the line begins; the end cap shows when the head arrives. `true` is compiled into the first and last vertex (`autodirect` rule `linework`) |
+| `rider` | `{icon, h, cruise, sea}` | a `props3d` vehicle on the drawn head, then looping the finished path (`cruise` is laps per second, default 0.12). `sea: false` keeps a land vehicle (a truck on a fence) from being walked onto water |
+
+Station and endpoint labels step off the stroke and off any type already on the frame (`LINE_CLEAR`).
+
+### prop
+
+| field | format | meaning |
+|---|---|---|
+| `persist` | str | shared id. The pop plays at the first window only; a later beat holds full size |
+| `stage` | `enter` / `hold` / `exit` | `hold` skips the pop. `exit` scales and fades over the last 0.4 s |
+| `sea` | bool | `true` forces a water seat. Hulls (`container_ship`, `cruise_ship`, `tanker`, `warship`, `carrier`, `submarine`, `dinghy`) are seated in water unless `sea` is `false` |
+
+### fill and number
+
+| field | format | meaning |
+|---|---|---|
+| `fills[].ease` | seconds | cubic ramp of the fill alpha. Omit it and the old 0.18 s linear fade is used |
+| `number.count` | `[from, to]` | the glyph runs from `from` to `to` over `dur` seconds (default 1.2). `text` stays the final reading so layout and `NUMBER_CONTEXT` see the full string |
+| `number.count_ease` | `"linear"` | omit it for a cubic ease-out. `linear` stays in step with a line that is still drawing |
+| `number.unit` / `fmt` | str | appended unit, Python format for the live value |
+
+`"autodirect": {"ease": true}` writes `ease: 0.62` onto fills that omitted it, and a `dur` onto counted numbers. It is off unless a story asks, so older episodes keep the 0.18 s fade.
+
+### QC gates (`v2core/linework.py`, called from `qc_v2.main`)
+
+| gate | function | fails when |
+|---|---|---|
+| `PATH_RIDER` | `gate_path_rider` | `draw_route` does not paint a rider on the head, or the rider has not advanced |
+| `BUILT_LINE` | `gate_built_line` | stations do not light in order, an end cap shows early, or flow ticks are missing |
+| `PROP_PERSIST` | `gate_prop_persist` | a persisted prop replays its pop, or an `exit` does not shrink |
+| `FILL_EASE` | `gate_fill_ease` | the cubic ramp is gone, or `frame_plate` no longer calls `fill_alpha` |
+| `NUMBER_EASE` | `gate_number_ease` | the count jumps, or `draw_overlays` no longer calls `count_text` |
+| `SEA_CLEAR` | `gate_sea_clear` | an inland hull is left on land, or an ocean point is moved |
+| `LINE_CLEAR` | `gate_line_clear` | a line label is left on top of a box that already owns that spot |
+| `TRANSPLANT` | `gate_transplant` | `transplant_rings` misses either control point |
+
+`linework.transplant_rings(rings, src_a, dst_a, src_b, dst_b)` returns a new ring
+list that can go straight into `fills[].region`. `src_a` lands on `dst_a` and
+`src_b` on `dst_b`. Simplify the coast before calling it.
+
+Each gate renders through the production function (or checks that function's call), so deleting the hook fails the gate on every episode.

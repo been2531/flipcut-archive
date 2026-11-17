@@ -154,12 +154,44 @@ def validate(story: dict, total: float | None = None) -> dict:
             if k == "flag_card" and not ov.get("flag"):
                 err("E_OV_FLAG", op, "flag_card needs `flag`")
             a, b = ov.get("a", 0), ov.get("b")
-            if _num(a, -15, 600) is None:
+            # a negative `a` continues a device born in an earlier beat (a persisted
+            # fence, a fill already at full). A minute-long episode needs room
+            # to point back at that birth.
+            if _num(a, -180, 600) is None:
                 err("E_OV_A", op, "a must be seconds from the beat start")
             if b is not None and _num(a) is not None and _num(b) is not None and float(b) <= float(a):
                 err("E_OV_WINDOW", op, "b must be after a")
             if k == "hex_badge" and not _num(ov.get("size_w"), 0.05, 0.6):
                 err("E_OV_SIZE", op, "hex_badge needs size_w 0.05..0.6")
+            if k == "route" and ov.get("rider") is not None:
+                rd = ov["rider"]
+                if not isinstance(rd, dict) or not str(rd.get("icon") or "").strip():
+                    err("E_OV_RIDER", op, "route.rider needs {icon} (a props3d name)")
+            if k == "route" and ov.get("stations") is not None:
+                sts = ov["stations"]
+                if not isinstance(sts, list) or not sts:
+                    err("E_OV_STATIONS", op, "route.stations must be a non-empty list")
+                else:
+                    for si, st in enumerate(sts):
+                        g = (st or {}).get("geo") if isinstance(st, dict) else None
+                        if not (isinstance(g, (list, tuple)) and len(g) >= 2):
+                            err("E_OV_STATIONS", f"{op}.stations[{si}]",
+                                "station needs geo [lon, lat]")
+            if k == "route" and isinstance(ov.get("ends"), list):
+                for ei, en in enumerate(ov["ends"]):
+                    g = (en or {}).get("geo") if isinstance(en, dict) else None
+                    if g is not None and not (isinstance(g, (list, tuple)) and len(g) >= 2):
+                        err("E_OV_ENDS", f"{op}.ends[{ei}]", "end geo must be [lon, lat]")
+            if k == "prop" and ov.get("stage") not in (None, "enter", "hold", "exit"):
+                err("E_OV_STAGE", op, "prop.stage must be enter|hold|exit")
+            if k == "number" and ov.get("count") is not None:
+                cc = ov["count"]
+                if not (isinstance(cc, (list, tuple)) and len(cc) == 2
+                        and _num(cc[0]) is not None and _num(cc[1]) is not None):
+                    err("E_OV_COUNT", op, "number.count must be [from, to]")
+        for fi, f in enumerate((beat.get("plate") or {}).get("fills") or []):
+            if f.get("ease") is not None and _num(f.get("ease"), 0, 12) is None:
+                err("E_FILL_EASE", f"{bp}.plate.fills[{fi}].ease", "ease must be seconds 0..12")
 
     if total is not None and total <= 0:
         err("E_TOTAL", "$.total", "timeline total must be > 0")

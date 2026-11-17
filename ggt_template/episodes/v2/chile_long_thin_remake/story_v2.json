@@ -1,0 +1,2367 @@
+{
+ "id": "chile_long_thin_remake",
+ "title": "Why Chile is so long and so thin",
+ "format": "80s",
+ "total_hint": 80.6,
+ "cam_range": "authored",
+ "time_aligned": true,
+ "autodirect": {
+  "ease": true,
+  "props": false
+ },
+ "subjects": [
+  "Chile",
+  "South America",
+  "Argentina",
+  "Brazil",
+  "Peru",
+  "Bolivia",
+  "Spain",
+  "Portugal",
+  "United Kingdom",
+  "Iraq",
+  "Colombia"
+ ],
+ "ref_stats": {
+  "video": "mB1U5W8nwTg",
+  "duration": 80.6,
+  "words": 231,
+  "wpm": 172,
+  "hard_cuts": 4,
+  "zoom_range_x": 12,
+  "moves_per_10s": 2.7,
+  "cut_times": [
+   18.2,
+   24.4
+  ]
+ },
+ "audio_first": {
+  "wpm_target": 172,
+  "clause_max_s": 3.4,
+  "pause_s": [
+   0.12,
+   0.22
+  ],
+  "first_word_s": 0.08,
+  "mix": {
+   "bed": null,
+   "sfx": "entrance_only",
+   "lufs": -14
+  }
+ },
+ "projection": {
+  "xs": 1.2
+ },
+ "grade": {
+  "land": [
+   126,
+   118,
+   78
+  ],
+  "sea": [
+   30,
+   96,
+   118
+  ]
+ },
+ "basemap": {
+  "plates": [
+   "world_z4"
+  ]
+ },
+ "beats": [
+  {
+   "id": "b01_hook",
+   "role": "hook",
+   "say": "Look at this country. Not the pepper. The long one.",
+   "t_hint": [
+    0.0,
+    4.8
+   ],
+   "clauses": [
+    {
+     "say": "Look at this country.",
+     "cap": "Look at this country"
+    },
+    {
+     "say": "Not the pepper.",
+     "cap": "Not the pepper"
+    },
+    {
+     "say": "The long one.",
+     "cap": "The long one"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -40.0,
+      8.0,
+      120.0
+     ],
+     [
+      1.8,
+      -70.0,
+      -28.0,
+      42.0
+     ],
+     [
+      3.6,
+      -71.0,
+      -35.0,
+      24.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Chile",
+      "col": "#E23B3B",
+      "a": 0.35,
+      "b": 4.8,
+      "alpha": 0.58,
+      "ease": 0.9,
+      "why": "the country the hook names"
+     },
+     {
+      "region": "South America",
+      "col": "#C4A574",
+      "a": 0.15,
+      "b": 4.6,
+      "alpha": 0.18,
+      "ease": 0.8,
+      "why": "the continent under the hook"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "CHILE",
+     "region": "Chile",
+     "a": 0.7,
+     "b": 4.6,
+     "fs": 1.35
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -70.2,
+       -18.4
+      ],
+      [
+       -70.0,
+       -23.5
+      ],
+      [
+       -70.6,
+       -27.5
+      ],
+      [
+       -71.3,
+       -33.0
+      ],
+      [
+       -72.5,
+       -37.5
+      ],
+      [
+       -73.2,
+       -42.0
+      ],
+      [
+       -73.6,
+       -46.5
+      ],
+      [
+       -72.8,
+       -51.5
+      ],
+      [
+       -70.9,
+       -53.2
+      ],
+      [
+       -67.5,
+       -55.6
+      ]
+     ],
+     "col": [
+      255,
+      60,
+      48
+     ],
+     "w": 0.008,
+     "reveal": 3.2,
+     "a": 0.5,
+     "b": 4.7
+    }
+   ]
+  },
+  {
+   "id": "b02_length",
+   "role": "setup",
+   "say": "Four thousand two hundred seventy kilometres. From the top to the bottom.",
+   "t_hint": [
+    4.8,
+    8.4
+   ],
+   "clauses": [
+    {
+     "say": "Four thousand two hundred seventy kilometres.",
+     "cap": "Four thousand two hundred seventy kilometres"
+    },
+    {
+     "say": "From the top to the bottom.",
+     "cap": "From the top to the bottom"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -71.0,
+      -36.0,
+      42.0
+     ],
+     [
+      2.2,
+      -70.5,
+      -40.0,
+      50.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Chile",
+      "col": "#E23B3B",
+      "a": -0.8,
+      "b": 3.6,
+      "alpha": 0.58,
+      "ease": 0.7,
+      "why": "Chile stays lit under the length"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "measure",
+     "pts": [
+      [
+       -78.0,
+       -18.4
+      ],
+      [
+       -78.0,
+       -55.0
+      ]
+     ],
+     "text": "4,270 km",
+     "col": [
+      255,
+      244,
+      220
+     ],
+     "a": 0.25,
+     "b": 3.4
+    },
+    {
+     "kind": "number",
+     "text": "4,270 km",
+     "count": [
+      0,
+      4270
+     ],
+     "unit": "km",
+     "dur": 1.8,
+     "sub": "NORTH TO SOUTH",
+     "size_h": 0.055,
+     "pos": [
+      0.5,
+      0.22
+     ],
+     "a": 0.35,
+     "b": 3.45
+    }
+   ]
+  },
+  {
+   "id": "b03_europe",
+   "role": "turn",
+   "say": "Lay that length across Europe. It reaches from London. All the way to Baghdad.",
+   "t_hint": [
+    8.4,
+    14.2
+   ],
+   "clauses": [
+    {
+     "say": "Lay that length across Europe.",
+     "cap": "Lay that length across Europe"
+    },
+    {
+     "say": "It reaches from London.",
+     "cap": "It reaches from London"
+    },
+    {
+     "say": "All the way to Baghdad.",
+     "cap": "All the way to Baghdad"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      16.0,
+      42.0,
+      36.0,
+      "hard"
+     ],
+     [
+      2.4,
+      20.0,
+      40.0,
+      30.0
+     ],
+     [
+      4.8,
+      22.0,
+      38.0,
+      26.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": [
+       [
+        [
+         -0.713,
+         52.573
+        ],
+        [
+         0.66,
+         52.39
+        ],
+        [
+         2.296,
+         51.944
+        ],
+        [
+         3.186,
+         51.533
+        ],
+        [
+         5.583,
+         51.134
+        ],
+        [
+         7.907,
+         49.571
+        ],
+        [
+         8.867,
+         48.909
+        ],
+        [
+         10.859,
+         48.233
+        ],
+        [
+         11.199,
+         47.335
+        ],
+        [
+         12.228,
+         46.127
+        ],
+        [
+         13.348,
+         45.471
+        ],
+        [
+         13.807,
+         44.966
+        ],
+        [
+         15.189,
+         44.065
+        ],
+        [
+         16.095,
+         43.934
+        ],
+        [
+         17.11,
+         43.6
+        ],
+        [
+         17.98,
+         43.339
+        ],
+        [
+         18.818,
+         42.448
+        ],
+        [
+         19.831,
+         41.9
+        ],
+        [
+         20.294,
+         41.385
+        ],
+        [
+         20.63,
+         40.78
+        ],
+        [
+         21.357,
+         40.461
+        ],
+        [
+         22.843,
+         39.949
+        ],
+        [
+         23.518,
+         39.076
+        ],
+        [
+         23.911,
+         38.582
+        ],
+        [
+         24.86,
+         38.093
+        ],
+        [
+         25.741,
+         37.657
+        ],
+        [
+         26.252,
+         37.152
+        ],
+        [
+         27.499,
+         36.945
+        ],
+        [
+         28.146,
+         36.584
+        ],
+        [
+         29.054,
+         36.507
+        ],
+        [
+         29.281,
+         36.078
+        ],
+        [
+         30.151,
+         36.11
+        ],
+        [
+         30.628,
+         35.533
+        ],
+        [
+         31.682,
+         34.731
+        ],
+        [
+         32.044,
+         34.172
+        ],
+        [
+         33.065,
+         33.676
+        ],
+        [
+         33.723,
+         32.645
+        ],
+        [
+         34.151,
+         32.01
+        ],
+        [
+         35.424,
+         31.795
+        ],
+        [
+         36.182,
+         32.271
+        ],
+        [
+         37.286,
+         32.053
+        ],
+        [
+         39.492,
+         34.051
+        ],
+        [
+         39.177,
+         32.907
+        ],
+        [
+         39.043,
+         32.596
+        ],
+        [
+         39.165,
+         32.317
+        ],
+        [
+         39.737,
+         31.22
+        ],
+        [
+         38.724,
+         31.072
+        ],
+        [
+         38.865,
+         31.303
+        ],
+        [
+         39.032,
+         31.934
+        ],
+        [
+         38.663,
+         31.473
+        ],
+        [
+         38.648,
+         31.163
+        ],
+        [
+         38.679,
+         30.931
+        ],
+        [
+         38.782,
+         30.674
+        ],
+        [
+         38.456,
+         30.729
+        ],
+        [
+         38.298,
+         30.76
+        ],
+        [
+         37.876,
+         30.806
+        ],
+        [
+         38.2,
+         31.174
+        ],
+        [
+         38.433,
+         31.992
+        ],
+        [
+         37.806,
+         31.307
+        ],
+        [
+         37.679,
+         31.039
+        ],
+        [
+         38.01,
+         30.546
+        ],
+        [
+         37.829,
+         30.53
+        ],
+        [
+         37.575,
+         30.505
+        ],
+        [
+         37.546,
+         30.919
+        ],
+        [
+         37.468,
+         30.803
+        ],
+        [
+         37.411,
+         30.485
+        ],
+        [
+         37.184,
+         30.607
+        ],
+        [
+         36.705,
+         30.651
+        ],
+        [
+         36.994,
+         30.967
+        ],
+        [
+         37.107,
+         31.374
+        ],
+        [
+         37.139,
+         31.41
+        ],
+        [
+         37.675,
+         31.35
+        ],
+        [
+         37.107,
+         31.672
+        ],
+        [
+         36.161,
+         31.325
+        ],
+        [
+         36.858,
+         31.696
+        ],
+        [
+         36.305,
+         31.237
+        ],
+        [
+         36.72,
+         31.24
+        ],
+        [
+         36.439,
+         31.113
+        ],
+        [
+         36.618,
+         30.906
+        ],
+        [
+         36.267,
+         30.947
+        ],
+        [
+         35.711,
+         30.873
+        ],
+        [
+         35.86,
+         31.041
+        ],
+        [
+         35.479,
+         31.146
+        ],
+        [
+         35.132,
+         30.854
+        ],
+        [
+         35.153,
+         31.329
+        ],
+        [
+         34.85,
+         31.588
+        ],
+        [
+         34.794,
+         31.127
+        ],
+        [
+         34.593,
+         31.215
+        ],
+        [
+         34.412,
+         31.2
+        ],
+        [
+         34.094,
+         31.101
+        ],
+        [
+         33.934,
+         31.199
+        ],
+        [
+         34.301,
+         31.453
+        ],
+        [
+         34.012,
+         31.505
+        ],
+        [
+         33.992,
+         31.678
+        ],
+        [
+         33.689,
+         31.672
+        ],
+        [
+         33.893,
+         31.914
+        ],
+        [
+         33.324,
+         31.98
+        ],
+        [
+         33.073,
+         32.028
+        ],
+        [
+         32.863,
+         31.757
+        ],
+        [
+         32.402,
+         32.015
+        ],
+        [
+         32.253,
+         32.066
+        ],
+        [
+         32.096,
+         32.445
+        ],
+        [
+         31.444,
+         32.22
+        ],
+        [
+         31.802,
+         32.635
+        ],
+        [
+         32.305,
+         32.867
+        ],
+        [
+         32.023,
+         32.976
+        ],
+        [
+         31.904,
+         33.096
+        ],
+        [
+         31.464,
+         33.151
+        ],
+        [
+         31.356,
+         32.592
+        ],
+        [
+         31.105,
+         32.415
+        ],
+        [
+         31.107,
+         32.631
+        ],
+        [
+         31.219,
+         32.694
+        ],
+        [
+         30.931,
+         32.692
+        ],
+        [
+         30.732,
+         32.913
+        ],
+        [
+         30.783,
+         33.096
+        ],
+        [
+         30.179,
+         33.116
+        ],
+        [
+         30.13,
+         32.79
+        ],
+        [
+         29.555,
+         32.549
+        ],
+        [
+         29.626,
+         32.332
+        ],
+        [
+         29.459,
+         32.095
+        ],
+        [
+         29.285,
+         32.657
+        ],
+        [
+         29.165,
+         33.023
+        ],
+        [
+         29.027,
+         33.268
+        ],
+        [
+         29.07,
+         33.538
+        ],
+        [
+         29.404,
+         33.643
+        ],
+        [
+         29.41,
+         33.322
+        ],
+        [
+         29.823,
+         33.663
+        ],
+        [
+         30.174,
+         33.652
+        ],
+        [
+         29.876,
+         34.231
+        ],
+        [
+         29.583,
+         34.132
+        ],
+        [
+         29.119,
+         34.492
+        ],
+        [
+         29.399,
+         34.923
+        ],
+        [
+         28.65,
+         34.811
+        ],
+        [
+         28.355,
+         35.7
+        ],
+        [
+         27.864,
+         35.358
+        ],
+        [
+         27.554,
+         35.709
+        ],
+        [
+         27.316,
+         35.872
+        ],
+        [
+         26.631,
+         36.366
+        ],
+        [
+         26.292,
+         36.713
+        ],
+        [
+         26.252,
+         36.834
+        ],
+        [
+         25.657,
+         37.056
+        ],
+        [
+         25.285,
+         37.445
+        ],
+        [
+         24.962,
+         37.065
+        ],
+        [
+         24.993,
+         36.536
+        ],
+        [
+         24.158,
+         36.447
+        ],
+        [
+         23.218,
+         36.966
+        ],
+        [
+         22.715,
+         37.582
+        ],
+        [
+         22.132,
+         38.013
+        ],
+        [
+         20.189,
+         38.522
+        ],
+        [
+         19.714,
+         39.235
+        ],
+        [
+         19.376,
+         39.585
+        ],
+        [
+         18.582,
+         40.275
+        ],
+        [
+         17.552,
+         41.366
+        ],
+        [
+         15.95,
+         42.491
+        ],
+        [
+         15.207,
+         43.065
+        ],
+        [
+         13.106,
+         43.821
+        ],
+        [
+         12.551,
+         44.436
+        ],
+        [
+         11.291,
+         44.874
+        ],
+        [
+         10.779,
+         45.463
+        ],
+        [
+         9.559,
+         46.253
+        ],
+        [
+         9.157,
+         46.646
+        ],
+        [
+         8.111,
+         47.199
+        ],
+        [
+         7.229,
+         47.795
+        ],
+        [
+         5.869,
+         48.541
+        ],
+        [
+         5.077,
+         48.779
+        ],
+        [
+         3.997,
+         49.678
+        ],
+        [
+         2.774,
+         50.278
+        ],
+        [
+         1.582,
+         50.84
+        ],
+        [
+         -0.07,
+         51.483
+        ],
+        [
+         -0.713,
+         52.573
+        ]
+       ]
+      ],
+      "col": "#E23B3B",
+      "a": 0.15,
+      "b": 5.7,
+      "alpha": 0.72,
+      "ease": 0.7,
+      "why": "Chile's own outline, set between London and Baghdad"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "measure",
+     "pts": [
+      [
+       -0.12,
+       51.51
+      ],
+      [
+       44.37,
+       33.31
+      ]
+     ],
+     "text": "4,105 km",
+     "col": [
+      255,
+      230,
+      90
+     ],
+     "a": 0.4,
+     "b": 5.6
+    },
+    {
+     "kind": "capital",
+     "text": "LONDON",
+     "geo": [
+      -0.12,
+      51.51
+     ],
+     "a": 0.3,
+     "b": 5.6
+    },
+    {
+     "kind": "capital",
+     "text": "BAGHDAD",
+     "geo": [
+      44.37,
+      33.31
+     ],
+     "a": 0.6,
+     "b": 5.6
+    },
+    {
+     "kind": "number",
+     "text": "4,105 km",
+     "sub": "2,551 mi",
+     "size_h": 0.048,
+     "pos": [
+      0.72,
+      0.16
+     ],
+     "a": 0.45,
+     "b": 5.6
+    }
+   ]
+  },
+  {
+   "id": "b04_width",
+   "role": "turn",
+   "say": "In places it is narrow. Barely ninety kilometres wide.",
+   "t_hint": [
+    14.2,
+    18.2
+   ],
+   "clauses": [
+    {
+     "say": "In places it is narrow.",
+     "cap": "In places it is narrow"
+    },
+    {
+     "say": "Barely ninety kilometres wide.",
+     "cap": "Barely ninety kilometres wide"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -30.0,
+      5.0,
+      70.0
+     ],
+     [
+      1.5,
+      -71.2,
+      -32.0,
+      14.0
+     ],
+     [
+      3.1,
+      -71.3,
+      -31.6,
+      8.5
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Chile",
+      "col": "#E23B3B",
+      "a": 0.4,
+      "b": 3.9,
+      "alpha": 0.5,
+      "ease": 0.6,
+      "why": "back on Chile for the width"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "measure",
+     "pts": [
+      [
+       -71.65,
+       -31.6
+      ],
+      [
+       -70.55,
+       -31.6
+      ]
+     ],
+     "text": "90 km",
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "a": 1.5,
+     "b": 3.85
+    },
+    {
+     "kind": "number",
+     "text": "90 km",
+     "count": [
+      0,
+      90
+     ],
+     "unit": "km",
+     "dur": 1.1,
+     "sub": "AT THE WAIST",
+     "size_h": 0.06,
+     "pos": [
+      0.5,
+      0.24
+     ],
+     "a": 1.55,
+     "b": 3.85
+    }
+   ]
+  },
+  {
+   "id": "b05_before",
+   "role": "setup",
+   "say": "Before the fifteen hundreds, many nations lived here. The land was not empty.",
+   "t_hint": [
+    18.2,
+    24.4
+   ],
+   "clauses": [
+    {
+     "say": "Before the fifteen hundreds,",
+     "cap": "Before the fifteen hundreds"
+    },
+    {
+     "say": "many nations lived here.",
+     "cap": "many nations lived here"
+    },
+    {
+     "say": "The land was not empty.",
+     "cap": "The land was not empty"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -64.0,
+      -28.0,
+      38.0,
+      "hard"
+     ],
+     [
+      2.6,
+      -71.0,
+      -35.0,
+      18.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sepia",
+    "fills": [
+     {
+      "region": "Chile",
+      "col": "#C4553A",
+      "a": 0.4,
+      "b": 6.1,
+      "alpha": 0.4,
+      "ease": 0.8,
+      "why": "the land the people already lived on"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "display",
+     "text": "15th CENTURY",
+     "size_h": 0.045,
+     "pos": [
+      0.5,
+      0.18
+     ],
+     "a": 0.3,
+     "b": 3.4
+    },
+    {
+     "kind": "prop",
+     "icon": "person_hiker_a",
+     "h": 0.09,
+     "persist": "locals_a",
+     "stage": "enter",
+     "geo": [
+      -70.9,
+      -34.2
+     ],
+     "a": 0.8,
+     "b": 6.1
+    },
+    {
+     "kind": "prop",
+     "icon": "person_woman",
+     "h": 0.085,
+     "persist": "locals_b",
+     "stage": "enter",
+     "geo": [
+      -71.5,
+      -36.2
+     ],
+     "a": 1.4,
+     "b": 6.1
+    }
+   ]
+  },
+  {
+   "id": "b06_ships",
+   "role": "turn",
+   "say": "Then ships crossed the ocean. People were already there. The coast was not empty.",
+   "t_hint": [
+    24.4,
+    33.0
+   ],
+   "clauses": [
+    {
+     "say": "Then ships crossed the ocean.",
+     "cap": "Then ships crossed the ocean"
+    },
+    {
+     "say": "People were already there.",
+     "cap": "People were already there"
+    },
+    {
+     "say": "The coast was not empty.",
+     "cap": "The coast was not empty"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -36.0,
+      -14.0,
+      32.0,
+      "hard"
+     ],
+     [
+      2.8,
+      -46.0,
+      -30.0,
+      30.0
+     ],
+     [
+      5.6,
+      -68.0,
+      -36.0,
+      22.0
+     ],
+     [
+      7.6,
+      -73.6,
+      -33.8,
+      14.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Chile",
+      "col": "#E23B3B",
+      "a": 4.8,
+      "b": 8.5,
+      "alpha": 0.45,
+      "ease": 0.7,
+      "why": "the coast the ship is sailing toward"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -30.0,
+       -6.0
+      ],
+      [
+       -34.0,
+       -18.0
+      ],
+      [
+       -42.0,
+       -32.0
+      ],
+      [
+       -58.0,
+       -46.0
+      ],
+      [
+       -76.2,
+       -40.0
+      ],
+      [
+       -76.0,
+       -33.4
+      ]
+     ],
+     "col": [
+      255,
+      214,
+      80
+     ],
+     "w": 0.006,
+     "reveal": 6.6,
+     "flow": true,
+     "ends": [
+      {
+       "geo": [
+        -30.0,
+        -6.0
+       ],
+       "label": "IBERIA"
+      },
+      {
+       "geo": [
+        -76.0,
+        -33.4
+       ],
+       "label": "OFF CHILE"
+      }
+     ],
+     "rider": {
+      "icon": "warship",
+      "h": 0.08,
+      "sea": true,
+      "cruise": 0.0
+     },
+     "a": 0.2,
+     "b": 8.4
+    },
+    {
+     "kind": "prop",
+     "icon": "person_hiker_a",
+     "h": 0.09,
+     "persist": "locals_a",
+     "stage": "exit",
+     "geo": [
+      -70.9,
+      -34.2
+     ],
+     "a": -5.4,
+     "b": 6.2
+    },
+    {
+     "kind": "prop",
+     "icon": "person_woman",
+     "h": 0.085,
+     "persist": "locals_b",
+     "stage": "exit",
+     "geo": [
+      -71.5,
+      -36.2
+     ],
+     "a": -4.8,
+     "b": 6.6
+    }
+   ]
+  },
+  {
+   "id": "b07_empires",
+   "role": "turn",
+   "say": "Spain held the west. Portugal held the east. Nearly the whole continent.",
+   "t_hint": [
+    33.0,
+    39.2
+   ],
+   "clauses": [
+    {
+     "say": "Spain held the west.",
+     "cap": "Spain held the west"
+    },
+    {
+     "say": "Portugal held the east.",
+     "cap": "Portugal held the east"
+    },
+    {
+     "say": "Nearly the whole continent.",
+     "cap": "Nearly the whole continent"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -62.0,
+      -18.0,
+      46.0
+     ],
+     [
+      2.8,
+      -58.0,
+      -16.0,
+      40.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Spain",
+      "col": "#D23A2F",
+      "a": 0.3,
+      "b": 6.0,
+      "alpha": 0.0,
+      "ease": 0.2,
+      "why": "Spain's claim, named in the line"
+     },
+     {
+      "region": "Argentina",
+      "col": "#D23A2F",
+      "a": 0.5,
+      "b": 6.0,
+      "alpha": 0.55,
+      "ease": 0.9,
+      "why": "Spanish America, the west of the continent"
+     },
+     {
+      "region": "Peru",
+      "col": "#D23A2F",
+      "a": 0.7,
+      "b": 6.0,
+      "alpha": 0.55,
+      "ease": 0.9,
+      "why": "Spanish America"
+     },
+     {
+      "region": "Bolivia",
+      "col": "#D23A2F",
+      "a": 0.9,
+      "b": 6.0,
+      "alpha": 0.55,
+      "ease": 0.9,
+      "why": "Spanish America"
+     },
+     {
+      "region": "Chile",
+      "col": "#D23A2F",
+      "a": 1.0,
+      "b": 6.0,
+      "alpha": 0.55,
+      "ease": 0.9,
+      "why": "Spanish America"
+     },
+     {
+      "region": "Colombia",
+      "col": "#D23A2F",
+      "a": 1.1,
+      "b": 6.0,
+      "alpha": 0.5,
+      "ease": 0.9,
+      "why": "Spanish America"
+     },
+     {
+      "region": "Brazil",
+      "col": "#2E7D4F",
+      "a": 1.6,
+      "b": 6.1,
+      "alpha": 0.55,
+      "ease": 0.9,
+      "why": "Portugal held Brazil"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "SPAIN",
+     "region": "Argentina",
+     "a": 0.8,
+     "b": 5.8
+    },
+    {
+     "kind": "label",
+     "text": "PORTUGAL",
+     "region": "Brazil",
+     "a": 1.8,
+     "b": 5.9
+    }
+   ]
+  },
+  {
+   "id": "b08_shape",
+   "role": "turn",
+   "say": "Chile sat in the middle. East was already closed. So the country grew south.",
+   "t_hint": [
+    39.2,
+    46.0
+   ],
+   "clauses": [
+    {
+     "say": "Chile sat in the middle.",
+     "cap": "Chile sat in the middle"
+    },
+    {
+     "say": "East was already closed.",
+     "cap": "East was already closed"
+    },
+    {
+     "say": "So the country grew south.",
+     "cap": "So the country grew south"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -71.2,
+      -35.0,
+      16.0
+     ],
+     [
+      2.4,
+      -71.5,
+      -38.0,
+      20.0
+     ],
+     [
+      4.6,
+      -72.0,
+      -42.0,
+      22.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": [
+       [
+        [
+         -71.7,
+         -32.6
+        ],
+        [
+         -70.5,
+         -32.8
+        ],
+        [
+         -70.7,
+         -34.5
+        ],
+        [
+         -71.2,
+         -36.8
+        ],
+        [
+         -73.0,
+         -37.0
+        ],
+        [
+         -72.4,
+         -34.8
+        ],
+        [
+         -71.7,
+         -32.6
+        ]
+       ]
+      ],
+      "col": "#F2C14E",
+      "a": 0.2,
+      "b": 3.2,
+      "alpha": 0.62,
+      "ease": 0.7,
+      "why": "Chile's first short outline, before it grew south"
+     },
+     {
+      "region": "Chile",
+      "col": "#E23B3B",
+      "a": 3.0,
+      "b": 6.7,
+      "alpha": 0.5,
+      "ease": 0.9,
+      "why": "the country as it lengthens south"
+     },
+     {
+      "region": "Argentina",
+      "col": "#8FB7D6",
+      "a": 0.4,
+      "b": 6.6,
+      "alpha": 0.35,
+      "ease": 0.6,
+      "why": "the neighbour that closed the east"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -71.2,
+       -34.6
+      ],
+      [
+       -68.4,
+       -34.2
+      ]
+     ],
+     "head": true,
+     "col": [
+      255,
+      210,
+      60
+     ],
+     "w": 0.006,
+     "reveal": 1.3,
+     "a": 1.6,
+     "b": 3.4
+    },
+    {
+     "kind": "label",
+     "text": "CLOSED",
+     "geo": [
+      -69.2,
+      -33.4
+     ],
+     "a": 2.0,
+     "b": 3.5
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -71.3,
+       -33.0
+      ],
+      [
+       -72.5,
+       -37.5
+      ],
+      [
+       -73.2,
+       -42.0
+      ],
+      [
+       -73.6,
+       -46.5
+      ],
+      [
+       -72.8,
+       -51.5
+      ],
+      [
+       -70.9,
+       -53.2
+      ],
+      [
+       -67.5,
+       -55.6
+      ]
+     ],
+     "col": [
+      255,
+      70,
+      55
+     ],
+     "w": 0.007,
+     "reveal": 2.8,
+     "flow": true,
+     "head": true,
+     "a": 3.2,
+     "b": 6.7,
+     "stations": [
+      {
+       "geo": [
+        -73.0,
+        -36.8
+       ],
+       "label": "CONCEPCION"
+      },
+      {
+       "geo": [
+        -72.9,
+        -41.5
+       ],
+       "label": "PUERTO MONTT"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b09_andes",
+   "role": "payoff",
+   "say": "The Andes block the east. The longest mountains on earth. Pinned against the ocean.",
+   "t_hint": [
+    46.0,
+    54.5
+   ],
+   "clauses": [
+    {
+     "say": "The Andes block the east.",
+     "cap": "The Andes block the east"
+    },
+    {
+     "say": "The longest mountains on earth.",
+     "cap": "The longest mountains on earth"
+    },
+    {
+     "say": "Pinned against the ocean.",
+     "cap": "Pinned against the ocean"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -71.4,
+      -33.5,
+      12.0
+     ],
+     [
+      2.8,
+      -72.0,
+      -38.0,
+      16.0
+     ],
+     [
+      5.6,
+      -71.2,
+      -36.0,
+      20.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Chile",
+      "col": "#E23B3B",
+      "a": -0.6,
+      "b": 8.4,
+      "alpha": 0.42,
+      "ease": 0.5,
+      "why": "Chile stays under the mountain line"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -69.4,
+       -18.0
+      ],
+      [
+       -68.8,
+       -23.0
+      ],
+      [
+       -68.6,
+       -28.0
+      ],
+      [
+       -69.8,
+       -33.0
+      ],
+      [
+       -71.2,
+       -38.5
+      ],
+      [
+       -72.0,
+       -43.0
+      ],
+      [
+       -72.6,
+       -48.0
+      ],
+      [
+       -71.5,
+       -52.0
+      ]
+     ],
+     "col": [
+      255,
+      140,
+      40
+     ],
+     "w": 0.007,
+     "reveal": 4.2,
+     "flow": true,
+     "ends": [
+      {
+       "geo": [
+        -69.4,
+        -18.0
+       ],
+       "label": "NORTH"
+      },
+      {
+       "geo": [
+        -71.5,
+        -52.0
+       ],
+       "label": "SOUTH"
+      }
+     ],
+     "stations": [
+      {
+       "geo": [
+        -69.8,
+        -33.0
+       ],
+       "label": "THE ANDES"
+      }
+     ],
+     "a": 0.3,
+     "b": 8.3
+    },
+    {
+     "kind": "label",
+     "text": "PACIFIC",
+     "geo": [
+      -75.5,
+      -33.5
+     ],
+     "a": 3.4,
+     "b": 8.2
+    }
+   ]
+  },
+  {
+   "id": "b10_south",
+   "role": "payoff",
+   "say": "It could not grow wider. So it grew longer. All the way to the tip.",
+   "t_hint": [
+    54.5,
+    63.0
+   ],
+   "clauses": [
+    {
+     "say": "It could not grow wider.",
+     "cap": "It could not grow wider"
+    },
+    {
+     "say": "So it grew longer.",
+     "cap": "So it grew longer"
+    },
+    {
+     "say": "All the way to the tip.",
+     "cap": "All the way to the tip"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -72.0,
+      -42.0,
+      24.0
+     ],
+     [
+      3.0,
+      -72.0,
+      -48.0,
+      22.0
+     ],
+     [
+      6.0,
+      -70.0,
+      -52.0,
+      26.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Chile",
+      "col": "#E23B3B",
+      "a": 0.2,
+      "b": 8.4,
+      "alpha": 0.55,
+      "ease": 1.2,
+      "why": "the southward growth"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -70.2,
+       -18.4
+      ],
+      [
+       -70.0,
+       -23.5
+      ],
+      [
+       -70.6,
+       -27.5
+      ],
+      [
+       -71.3,
+       -33.0
+      ],
+      [
+       -72.5,
+       -37.5
+      ],
+      [
+       -73.2,
+       -42.0
+      ],
+      [
+       -73.6,
+       -46.5
+      ],
+      [
+       -72.8,
+       -51.5
+      ],
+      [
+       -70.9,
+       -53.2
+      ],
+      [
+       -67.5,
+       -55.6
+      ]
+     ],
+     "col": [
+      255,
+      64,
+      48
+     ],
+     "w": 0.007,
+     "reveal": 5.5,
+     "flow": true,
+     "head": true,
+     "stations": [
+      {
+       "geo": [
+        -70.7,
+        -33.45
+       ],
+       "label": "SANTIAGO"
+      },
+      {
+       "geo": [
+        -73.0,
+        -36.8
+       ],
+       "label": "CONCEPCION"
+      },
+      {
+       "geo": [
+        -72.9,
+        -41.5
+       ],
+       "label": "PUERTO MONTT"
+      },
+      {
+       "geo": [
+        -70.9,
+        -53.2
+       ],
+       "label": "PUNTA ARENAS"
+      }
+     ],
+     "ends": [
+      {
+       "geo": [
+        -70.2,
+        -18.4
+       ],
+       "label": "ARICA"
+      },
+      {
+       "geo": [
+        -67.5,
+        -55.6
+       ],
+       "label": "CAPE HORN"
+      }
+     ],
+     "a": 0.2,
+     "b": 8.3
+    }
+   ]
+  },
+  {
+   "id": "b11_war",
+   "role": "turn",
+   "say": "A war in the north. Peru and Bolivia fought. Chile took the desert coast.",
+   "t_hint": [
+    63.0,
+    71.0
+   ],
+   "clauses": [
+    {
+     "say": "A war in the north.",
+     "cap": "A war in the north"
+    },
+    {
+     "say": "Peru and Bolivia fought.",
+     "cap": "Peru and Bolivia fought"
+    },
+    {
+     "say": "Chile took the desert coast.",
+     "cap": "Chile took the desert coast"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -70.5,
+      -28.0,
+      26.0
+     ],
+     [
+      2.8,
+      -70.2,
+      -22.0,
+      20.0
+     ],
+     [
+      5.6,
+      -70.3,
+      -19.5,
+      14.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Peru",
+      "col": "#3D7EDB",
+      "a": 0.4,
+      "b": 7.8,
+      "alpha": 0.55,
+      "ease": 0.8,
+      "why": "Peru, named in the war"
+     },
+     {
+      "region": "Bolivia",
+      "col": "#F2C14E",
+      "a": 0.8,
+      "b": 7.9,
+      "alpha": 0.55,
+      "ease": 0.8,
+      "why": "Bolivia, named in the war"
+     },
+     {
+      "region": "Chile",
+      "col": "#E23B3B",
+      "a": 1.4,
+      "b": 7.9,
+      "alpha": 0.58,
+      "ease": 0.9,
+      "why": "Chile annexes the desert coast"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -70.4,
+       -18.3
+      ],
+      [
+       -70.5,
+       -24.5
+      ]
+     ],
+     "head": true,
+     "col": [
+      255,
+      70,
+      60
+     ],
+     "w": 0.007,
+     "reveal": 2.4,
+     "flow": true,
+     "ends": [
+      {
+       "geo": [
+        -70.4,
+        -18.3
+       ],
+       "label": "ARICA"
+      },
+      {
+       "geo": [
+        -70.5,
+        -24.5
+       ],
+       "label": "ANTOFAGASTA"
+      }
+     ],
+     "a": 2.2,
+     "b": 7.8
+    },
+    {
+     "kind": "label",
+     "text": "PERU",
+     "region": "Peru",
+     "a": 0.5,
+     "b": 7.6
+    },
+    {
+     "kind": "label",
+     "text": "BOLIVIA",
+     "region": "Bolivia",
+     "a": 0.9,
+     "b": 7.7
+    }
+   ]
+  },
+  {
+   "id": "b12_inland",
+   "role": "payoff",
+   "say": "Bolivia lost its ocean. It has been inland since. This long thin country.",
+   "t_hint": [
+    71.0,
+    80.6
+   ],
+   "clauses": [
+    {
+     "say": "Bolivia lost its ocean.",
+     "cap": "Bolivia lost its ocean"
+    },
+    {
+     "say": "It has been inland since.",
+     "cap": "It has been inland since"
+    },
+    {
+     "say": "This long thin country.",
+     "cap": "This long thin country"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -68.0,
+      -20.0,
+      22.0
+     ],
+     [
+      3.2,
+      -67.0,
+      -17.5,
+      16.0
+     ],
+     [
+      6.6,
+      -70.5,
+      -35.0,
+      42.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Bolivia",
+      "col": "#3D7EDB",
+      "a": 0.2,
+      "b": 6.4,
+      "alpha": 0.55,
+      "ease": 0.7,
+      "why": "Bolivia, now inland"
+     },
+     {
+      "region": "Chile",
+      "col": "#E23B3B",
+      "a": 0.3,
+      "b": 9.5,
+      "alpha": 0.58,
+      "ease": 0.6,
+      "why": "the long thin country at the close"
+     },
+     {
+      "region": "Peru",
+      "col": "#7EB6E8",
+      "a": 0.3,
+      "b": 6.2,
+      "alpha": 0.4,
+      "ease": 0.6,
+      "why": "Peru stays on the coast Bolivia lost"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "eyes",
+     "geo": [
+      -65.5,
+      -17.0
+     ],
+     "size": 0.045,
+     "a": 0.8,
+     "b": 6.0
+    },
+    {
+     "kind": "label",
+     "text": "NO COAST",
+     "geo": [
+      -63.2,
+      -17.8
+     ],
+     "a": 1.2,
+     "b": 6.2
+    },
+    {
+     "kind": "number",
+     "text": "4,270 km",
+     "sub": "STILL THIS LONG",
+     "size_h": 0.05,
+     "pos": [
+      0.5,
+      0.2
+     ],
+     "a": 6.4,
+     "b": 9.4
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -70.2,
+       -18.4
+      ],
+      [
+       -70.0,
+       -23.5
+      ],
+      [
+       -70.6,
+       -27.5
+      ],
+      [
+       -71.3,
+       -33.0
+      ],
+      [
+       -72.5,
+       -37.5
+      ],
+      [
+       -73.2,
+       -42.0
+      ],
+      [
+       -73.6,
+       -46.5
+      ],
+      [
+       -72.8,
+       -51.5
+      ],
+      [
+       -70.9,
+       -53.2
+      ],
+      [
+       -67.5,
+       -55.6
+      ]
+     ],
+     "col": [
+      255,
+      64,
+      48
+     ],
+     "w": 0.006,
+     "a": 6.2,
+     "b": 9.45
+    }
+   ]
+  }
+ ]
+}

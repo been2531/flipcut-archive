@@ -75,6 +75,8 @@ def frame(story, tl, cam_obj, t):
         old, _ = comp.frame_plate(cam, prev_state, prev_fills, t)
         fr = Image.blend(old.convert("RGB"), fr.convert("RGB"), u).convert("RGBA")
         layers = layers + ["plate:blend"]
+    import linework
+    linework.bind_persist(story, tl)
     items = comp.collect(story, tl, cam, t)
     comp.layout(items, cam, t)
     n, text_boxes = comp.draw_overlays(items, fr, cam, t)

@@ -1,0 +1,1380 @@
+{
+ "id": "dingo_fence_remake",
+ "title": "The world's longest fence",
+ "format": "60s",
+ "total_hint": 62.12,
+ "cam_range": "authored",
+ "time_aligned": true,
+ "autodirect": {
+  "ease": true,
+  "props": false
+ },
+ "subjects": [
+  "Australia",
+  "United Kingdom",
+  "United States of America"
+ ],
+ "ref_stats": {
+  "video": "iZS0b9U9UPs",
+  "duration": 62.12,
+  "words": 160,
+  "wpm": 155,
+  "hard_cuts": 5,
+  "zoom_range_x": 10,
+  "moves_per_10s": 2.4,
+  "cut_times": [
+   26.0,
+   36.2,
+   46.4
+  ]
+ },
+ "audio_first": {
+  "wpm_target": 155,
+  "clause_max_s": 3.4,
+  "pause_s": [
+   0.12,
+   0.22
+  ],
+  "first_word_s": 0.08,
+  "mix": {
+   "bed": null,
+   "sfx": "entrance_only",
+   "lufs": -14
+  }
+ },
+ "projection": {
+  "xs": 1.2
+ },
+ "grade": {
+  "land": [
+   168,
+   112,
+   74
+  ],
+  "sea": [
+   26,
+   88,
+   112
+  ]
+ },
+ "basemap": {
+  "plates": [
+   "world_z4"
+  ]
+ },
+ "beats": [
+  {
+   "id": "b01_hook",
+   "role": "hook",
+   "say": "Look at Australia. Most of it is outback.",
+   "t_hint": [
+    0.0,
+    4.2
+   ],
+   "clauses": [
+    {
+     "say": "Look at Australia.",
+     "cap": "Look at Australia"
+    },
+    {
+     "say": "Most of it is outback.",
+     "cap": "Most of it is outback"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      134.0,
+      -25.0,
+      42.0
+     ],
+     [
+      2.2,
+      136.0,
+      -25.5,
+      30.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Australia",
+      "col": "#E8873A",
+      "a": 0.15,
+      "b": 4.1,
+      "alpha": 0.4,
+      "ease": 0.85,
+      "why": "the country the hook names"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "AUSTRALIA",
+     "region": "Australia",
+     "a": 0.45,
+     "b": 4.0,
+     "fs": 1.2
+    }
+   ]
+  },
+  {
+   "id": "b02_find",
+   "role": "setup",
+   "say": "Somewhere in that red dirt is a fence. You can see it from above.",
+   "t_hint": [
+    4.2,
+    9.4
+   ],
+   "clauses": [
+    {
+     "say": "Somewhere in that red dirt",
+     "cap": "Somewhere in that red dirt"
+    },
+    {
+     "say": "is a fence.",
+     "cap": "is a fence"
+    },
+    {
+     "say": "You can see it from above.",
+     "cap": "You can see it from above"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      147.0,
+      -26.8,
+      16.0
+     ],
+     [
+      2.2,
+      148.6,
+      -26.6,
+      11.0
+     ],
+     [
+      4.2,
+      148.8,
+      -26.65,
+      9.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Australia",
+      "col": "#E8873A",
+      "a": -0.5,
+      "b": 5.1,
+      "alpha": 0.28,
+      "ease": 0.4,
+      "why": "Australia stays under the search"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       148.79,
+       -26.57
+      ],
+      [
+       150.18,
+       -26.66
+      ],
+      [
+       151.22,
+       -26.96
+      ]
+     ],
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "w": 0.008,
+     "reveal": 2.2,
+     "a": 1.6,
+     "b": 5.0
+    },
+    {
+     "kind": "label",
+     "text": "FENCE",
+     "geo": [
+      148.6,
+      -26.2
+     ],
+     "a": 2.4,
+     "b": 5.05
+    }
+   ]
+  },
+  {
+   "id": "b03_draw",
+   "role": "turn",
+   "say": "It crosses three states. Five thousand six hundred fourteen kilometres. The longest fence on earth.",
+   "t_hint": [
+    9.4,
+    18.2
+   ],
+   "clauses": [
+    {
+     "say": "It crosses three states.",
+     "cap": "It crosses three states"
+    },
+    {
+     "say": "Five thousand six hundred fourteen kilometres.",
+     "cap": "Five thousand six hundred fourteen kilometres"
+    },
+    {
+     "say": "The longest fence on earth.",
+     "cap": "The longest fence on earth"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      140.0,
+      -24.0,
+      28.0
+     ],
+     [
+      2.4,
+      134.0,
+      -16.0,
+      58.0
+     ],
+     [
+      5.4,
+      133.0,
+      -14.0,
+      64.0
+     ],
+     [
+      7.8,
+      134.0,
+      -22.0,
+      42.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Australia",
+      "col": "#E8873A",
+      "a": -0.4,
+      "b": 8.7,
+      "alpha": 0.32,
+      "ease": 0.5,
+      "why": "the land the fence is drawn on"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       132.4,
+       -31.7
+      ],
+      [
+       134.2,
+       -31.3
+      ],
+      [
+       136.2,
+       -30.6
+      ],
+      [
+       138.6,
+       -29.7
+      ],
+      [
+       141.0,
+       -29.0
+      ],
+      [
+       143.82,
+       -27.99
+      ],
+      [
+       144.27,
+       -26.61
+      ],
+      [
+       146.24,
+       -26.4
+      ],
+      [
+       148.79,
+       -26.57
+      ],
+      [
+       150.18,
+       -26.66
+      ],
+      [
+       151.22,
+       -26.96
+      ]
+     ],
+     "col": [
+      64,
+      168,
+      255
+     ],
+     "w": 0.007,
+     "reveal": 4.0,
+     "flow": true,
+     "stations": [
+      {
+       "geo": [
+        146.24,
+        -26.4
+       ],
+       "label": "CHARLEVILLE"
+      },
+      {
+       "geo": [
+        141.0,
+        -29.0
+       ],
+       "label": "CAMERON CORNER"
+      }
+     ],
+     "ends": [
+      {
+       "geo": [
+        132.4,
+        -31.7
+       ],
+       "label": "THE BIGHT"
+      },
+      {
+       "geo": [
+        151.22,
+        -26.96
+       ],
+       "label": "DARLING DOWNS"
+      }
+     ],
+     "rider": {
+      "icon": "truck",
+      "h": 0.055,
+      "sea": false,
+      "cruise": 0.0,
+      "persist": "fence_truck"
+     },
+     "a": 2.6,
+     "b": 8.6
+    },
+    {
+     "kind": "number",
+     "text": "5,614 km",
+     "count": [
+      0,
+      5614
+     ],
+     "unit": "km",
+     "count_ease": "linear",
+     "dur": 4.0,
+     "sub": "FENCE",
+     "size_h": 0.05,
+     "pos": [
+      0.5,
+      0.22
+     ],
+     "a": 2.6,
+     "b": 8.5
+    }
+   ]
+  },
+  {
+   "id": "b04_scale",
+   "role": "turn",
+   "say": "Stretch that fence out. It matches London to New York. One wire, one ocean.",
+   "t_hint": [
+    18.2,
+    26.0
+   ],
+   "clauses": [
+    {
+     "say": "Stretch that fence out.",
+     "cap": "Stretch that fence out"
+    },
+    {
+     "say": "It matches London to New York.",
+     "cap": "It matches London to New York"
+    },
+    {
+     "say": "One wire, one ocean.",
+     "cap": "One wire, one ocean"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      50.0,
+      30.0,
+      80.0
+     ],
+     [
+      1.1,
+      -37.0,
+      46.0,
+      38.0
+     ],
+     [
+      2.4,
+      20.0,
+      20.0,
+      70.0
+     ],
+     [
+      3.8,
+      134.0,
+      -25.0,
+      36.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "United Kingdom",
+      "col": "#F0C24A",
+      "a": 0.3,
+      "b": 3.2,
+      "alpha": 0.45,
+      "ease": 0.5,
+      "why": "London, one end of the comparison"
+     },
+     {
+      "region": "United States of America",
+      "col": "#7EB6E8",
+      "a": 0.5,
+      "b": 3.2,
+      "alpha": 0.4,
+      "ease": 0.5,
+      "why": "New York, the other end"
+     },
+     {
+      "region": "Australia",
+      "col": "#E8873A",
+      "a": 3.4,
+      "b": 7.7,
+      "alpha": 0.35,
+      "ease": 0.5,
+      "why": "back on Australia with the fence still drawn"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       132.4,
+       -31.7
+      ],
+      [
+       134.2,
+       -31.3
+      ],
+      [
+       136.2,
+       -30.6
+      ],
+      [
+       138.6,
+       -29.7
+      ],
+      [
+       141.0,
+       -29.0
+      ],
+      [
+       143.82,
+       -27.99
+      ],
+      [
+       144.27,
+       -26.61
+      ],
+      [
+       146.24,
+       -26.4
+      ],
+      [
+       148.79,
+       -26.57
+      ],
+      [
+       150.18,
+       -26.66
+      ],
+      [
+       151.22,
+       -26.96
+      ]
+     ],
+     "col": [
+      64,
+      168,
+      255
+     ],
+     "w": 0.007,
+     "reveal": 4.0,
+     "flow": true,
+     "stations": [
+      {
+       "geo": [
+        146.24,
+        -26.4
+       ],
+       "label": "CHARLEVILLE"
+      },
+      {
+       "geo": [
+        141.0,
+        -29.0
+       ],
+       "label": "CAMERON CORNER"
+      }
+     ],
+     "ends": [
+      {
+       "geo": [
+        132.4,
+        -31.7
+       ],
+       "label": "THE BIGHT"
+      },
+      {
+       "geo": [
+        151.22,
+        -26.96
+       ],
+       "label": "DARLING DOWNS"
+      }
+     ],
+     "rider": {
+      "icon": "truck",
+      "h": 0.055,
+      "sea": false,
+      "cruise": 0.0,
+      "persist": "fence_truck"
+     },
+     "a": -6.199999999999999,
+     "b": 7.7
+    },
+    {
+     "kind": "measure",
+     "pts": [
+      [
+       -0.12,
+       51.51
+      ],
+      [
+       -74.01,
+       40.71
+      ]
+     ],
+     "text": "5,585 km",
+     "col": [
+      255,
+      220,
+      80
+     ],
+     "a": 0.4,
+     "b": 3.3
+    },
+    {
+     "kind": "capital",
+     "text": "LONDON",
+     "geo": [
+      -0.12,
+      51.51
+     ],
+     "a": 0.5,
+     "b": 3.3
+    },
+    {
+     "kind": "capital",
+     "text": "NEW YORK",
+     "geo": [
+      -74.01,
+      40.71
+     ],
+     "a": 0.7,
+     "b": 3.3
+    },
+    {
+     "kind": "number",
+     "text": "5,614 km",
+     "sub": "3,488 mi",
+     "size_h": 0.048,
+     "pos": [
+      0.5,
+      0.2
+     ],
+     "a": 3.6,
+     "b": 7.6
+    }
+   ]
+  },
+  {
+   "id": "b05_speed",
+   "role": "turn",
+   "say": "The fence keeps dingoes out. A dingo can run sixty. Kilometres an hour.",
+   "t_hint": [
+    26.0,
+    36.2
+   ],
+   "clauses": [
+    {
+     "say": "The fence keeps dingoes out.",
+     "cap": "The fence keeps dingoes out"
+    },
+    {
+     "say": "A dingo can run sixty.",
+     "cap": "A dingo can run sixty"
+    },
+    {
+     "say": "Kilometres an hour.",
+     "cap": "Kilometres an hour"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      136.0,
+      -26.0,
+      32.0,
+      "hard"
+     ],
+     [
+      3.4,
+      138.0,
+      -27.0,
+      26.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "blueprint",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       132.4,
+       -31.7
+      ],
+      [
+       134.2,
+       -31.3
+      ],
+      [
+       136.2,
+       -30.6
+      ],
+      [
+       138.6,
+       -29.7
+      ],
+      [
+       141.0,
+       -29.0
+      ],
+      [
+       143.82,
+       -27.99
+      ],
+      [
+       144.27,
+       -26.61
+      ],
+      [
+       146.24,
+       -26.4
+      ],
+      [
+       148.79,
+       -26.57
+      ],
+      [
+       150.18,
+       -26.66
+      ],
+      [
+       151.22,
+       -26.96
+      ]
+     ],
+     "col": [
+      64,
+      168,
+      255
+     ],
+     "w": 0.007,
+     "reveal": 4.0,
+     "flow": true,
+     "stations": [
+      {
+       "geo": [
+        146.24,
+        -26.4
+       ],
+       "label": "CHARLEVILLE"
+      },
+      {
+       "geo": [
+        141.0,
+        -29.0
+       ],
+       "label": "CAMERON CORNER"
+      }
+     ],
+     "ends": [
+      {
+       "geo": [
+        132.4,
+        -31.7
+       ],
+       "label": "THE BIGHT"
+      },
+      {
+       "geo": [
+        151.22,
+        -26.96
+       ],
+       "label": "DARLING DOWNS"
+      }
+     ],
+     "rider": {
+      "icon": "truck",
+      "h": 0.055,
+      "sea": false,
+      "cruise": 0.0,
+      "persist": "fence_truck"
+     },
+     "a": -14.0,
+     "b": 10.0
+    },
+    {
+     "kind": "number",
+     "text": "60 km/h",
+     "count": [
+      0,
+      60
+     ],
+     "unit": "km/h",
+     "dur": 2.4,
+     "sub": "A DINGO",
+     "size_h": 0.07,
+     "pos": [
+      0.5,
+      0.22
+     ],
+     "a": 2.2,
+     "b": 8.4
+    },
+    {
+     "kind": "label",
+     "text": "DINGOES",
+     "pos": [
+      0.28,
+      0.4
+     ],
+     "a": 0.4,
+     "b": 9.8
+    },
+    {
+     "kind": "label",
+     "text": "STOCK",
+     "pos": [
+      0.72,
+      0.4
+     ],
+     "a": 0.8,
+     "b": 9.8
+    }
+   ]
+  },
+  {
+   "id": "b06_built",
+   "role": "setup",
+   "say": "Crews built it by hand. Stations still stand on it. The wire did not arrive finished.",
+   "t_hint": [
+    36.2,
+    46.4
+   ],
+   "clauses": [
+    {
+     "say": "Crews built it by hand.",
+     "cap": "Crews built it by hand"
+    },
+    {
+     "say": "Stations still stand on it.",
+     "cap": "Stations still stand on it"
+    },
+    {
+     "say": "The wire did not arrive finished.",
+     "cap": "The wire did not arrive finished"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      141.0,
+      -28.0,
+      18.0,
+      "hard"
+     ],
+     [
+      3.6,
+      146.4,
+      -26.6,
+      8.0
+     ],
+     [
+      7.2,
+      144.0,
+      -27.5,
+      12.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sepia",
+    "fills": [
+     {
+      "region": "Australia",
+      "col": "#C4A574",
+      "a": 0.2,
+      "b": 10.0,
+      "alpha": 0.28,
+      "ease": 0.7,
+      "why": "the outback the crews worked"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       132.4,
+       -31.7
+      ],
+      [
+       134.2,
+       -31.3
+      ],
+      [
+       136.2,
+       -30.6
+      ],
+      [
+       138.6,
+       -29.7
+      ],
+      [
+       141.0,
+       -29.0
+      ],
+      [
+       143.82,
+       -27.99
+      ],
+      [
+       144.27,
+       -26.61
+      ],
+      [
+       146.24,
+       -26.4
+      ],
+      [
+       148.79,
+       -26.57
+      ],
+      [
+       150.18,
+       -26.66
+      ],
+      [
+       151.22,
+       -26.96
+      ]
+     ],
+     "col": [
+      64,
+      168,
+      255
+     ],
+     "w": 0.007,
+     "reveal": 4.0,
+     "flow": true,
+     "stations": [
+      {
+       "geo": [
+        146.24,
+        -26.4
+       ],
+       "label": "CHARLEVILLE"
+      },
+      {
+       "geo": [
+        141.0,
+        -29.0
+       ],
+       "label": "CAMERON CORNER"
+      }
+     ],
+     "ends": [
+      {
+       "geo": [
+        132.4,
+        -31.7
+       ],
+       "label": "THE BIGHT"
+      },
+      {
+       "geo": [
+        151.22,
+        -26.96
+       ],
+       "label": "DARLING DOWNS"
+      }
+     ],
+     "rider": {
+      "icon": "truck",
+      "h": 0.055,
+      "sea": false,
+      "cruise": 0.0,
+      "persist": "fence_truck"
+     },
+     "a": -24.200000000000003,
+     "b": 10.05
+    },
+    {
+     "kind": "prop",
+     "icon": "person_worker",
+     "h": 0.09,
+     "persist": "crew_a",
+     "stage": "enter",
+     "geo": [
+      146.4,
+      -26.55
+     ],
+     "a": 0.6,
+     "b": 9.9
+    },
+    {
+     "kind": "prop",
+     "icon": "person_man",
+     "h": 0.085,
+     "persist": "crew_b",
+     "stage": "enter",
+     "geo": [
+      144.4,
+      -26.75
+     ],
+     "a": 1.3,
+     "b": 9.9
+    }
+   ]
+  },
+  {
+   "id": "b07_heat",
+   "role": "payoff",
+   "say": "North of the wire, the dingoes stayed. The fence was already there.",
+   "t_hint": [
+    46.4,
+    54.2
+   ],
+   "clauses": [
+    {
+     "say": "North of the wire,",
+     "cap": "North of the wire"
+    },
+    {
+     "say": "the dingoes stayed.",
+     "cap": "the dingoes stayed"
+    },
+    {
+     "say": "The fence was already there.",
+     "cap": "The fence was already there"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      134.0,
+      -25.0,
+      34.0,
+      "hard"
+     ],
+     [
+      3.2,
+      136.0,
+      -25.5,
+      28.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Australia",
+      "col": "#E8873A",
+      "a": 0.2,
+      "b": 7.7,
+      "alpha": 0.3,
+      "ease": 0.6,
+      "why": "Australia under the heat"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       132.4,
+       -31.7
+      ],
+      [
+       134.2,
+       -31.3
+      ],
+      [
+       136.2,
+       -30.6
+      ],
+      [
+       138.6,
+       -29.7
+      ],
+      [
+       141.0,
+       -29.0
+      ],
+      [
+       143.82,
+       -27.99
+      ],
+      [
+       144.27,
+       -26.61
+      ],
+      [
+       146.24,
+       -26.4
+      ],
+      [
+       148.79,
+       -26.57
+      ],
+      [
+       150.18,
+       -26.66
+      ],
+      [
+       151.22,
+       -26.96
+      ]
+     ],
+     "col": [
+      64,
+      168,
+      255
+     ],
+     "w": 0.007,
+     "reveal": 4.0,
+     "flow": true,
+     "stations": [
+      {
+       "geo": [
+        146.24,
+        -26.4
+       ],
+       "label": "CHARLEVILLE"
+      },
+      {
+       "geo": [
+        141.0,
+        -29.0
+       ],
+       "label": "CAMERON CORNER"
+      }
+     ],
+     "ends": [
+      {
+       "geo": [
+        132.4,
+        -31.7
+       ],
+       "label": "THE BIGHT"
+      },
+      {
+       "geo": [
+        151.22,
+        -26.96
+       ],
+       "label": "DARLING DOWNS"
+      }
+     ],
+     "rider": {
+      "icon": "truck",
+      "h": 0.055,
+      "sea": false,
+      "cruise": 0.0,
+      "persist": "fence_truck"
+     },
+     "a": -34.4,
+     "b": 7.7
+    },
+    {
+     "kind": "danger",
+     "geo": [
+      133.5,
+      -23.5
+     ],
+     "r": 0.22,
+     "skull": false,
+     "col": [
+      210,
+      40,
+      30
+     ],
+     "a": 0.5,
+     "b": 7.5,
+     "grow": 1.1
+    },
+    {
+     "kind": "prop",
+     "icon": "person_worker",
+     "h": 0.08,
+     "persist": "crew_a",
+     "stage": "hold",
+     "geo": [
+      146.4,
+      -26.55
+     ],
+     "a": -9.6,
+     "b": 5.5
+    }
+   ]
+  },
+  {
+   "id": "b08_close",
+   "role": "payoff",
+   "say": "The line is still there. Five thousand six hundred kilometres. Of wire across the outback.",
+   "t_hint": [
+    54.2,
+    62.12
+   ],
+   "clauses": [
+    {
+     "say": "The line is still there.",
+     "cap": "The line is still there"
+    },
+    {
+     "say": "Five thousand six hundred kilometres.",
+     "cap": "Five thousand six hundred kilometres"
+    },
+    {
+     "say": "Of wire across the outback.",
+     "cap": "Of wire across the outback"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      140.0,
+      -28.5,
+      18.0
+     ],
+     [
+      3.4,
+      142.0,
+      -28.0,
+      22.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Australia",
+      "col": "#E8873A",
+      "a": -0.4,
+      "b": 7.8,
+      "alpha": 0.38,
+      "ease": 0.5,
+      "why": "Australia at the close"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       132.4,
+       -31.7
+      ],
+      [
+       134.2,
+       -31.3
+      ],
+      [
+       136.2,
+       -30.6
+      ],
+      [
+       138.6,
+       -29.7
+      ],
+      [
+       141.0,
+       -29.0
+      ],
+      [
+       143.82,
+       -27.99
+      ],
+      [
+       144.27,
+       -26.61
+      ],
+      [
+       146.24,
+       -26.4
+      ],
+      [
+       148.79,
+       -26.57
+      ],
+      [
+       150.18,
+       -26.66
+      ],
+      [
+       151.22,
+       -26.96
+      ]
+     ],
+     "col": [
+      64,
+      168,
+      255
+     ],
+     "w": 0.007,
+     "reveal": 4.0,
+     "flow": true,
+     "stations": [
+      {
+       "geo": [
+        146.24,
+        -26.4
+       ],
+       "label": "CHARLEVILLE"
+      },
+      {
+       "geo": [
+        141.0,
+        -29.0
+       ],
+       "label": "CAMERON CORNER"
+      }
+     ],
+     "ends": [
+      {
+       "geo": [
+        132.4,
+        -31.7
+       ],
+       "label": "THE BIGHT"
+      },
+      {
+       "geo": [
+        151.22,
+        -26.96
+       ],
+       "label": "DARLING DOWNS"
+      }
+     ],
+     "rider": {
+      "icon": "truck",
+      "h": 0.055,
+      "sea": false,
+      "cruise": 0.0,
+      "persist": "fence_truck"
+     },
+     "a": -42.2,
+     "b": 7.8
+    },
+    {
+     "kind": "number",
+     "text": "5,614 km",
+     "sub": "STILL STANDING",
+     "size_h": 0.055,
+     "pos": [
+      0.5,
+      0.18
+     ],
+     "a": 0.4,
+     "b": 7.7
+    },
+    {
+     "kind": "label",
+     "text": "STOCK",
+     "geo": [
+      145.5,
+      -30.5
+     ],
+     "a": 1.2,
+     "b": 7.5
+    },
+    {
+     "kind": "label",
+     "text": "DINGOES",
+     "geo": [
+      138.0,
+      -24.5
+     ],
+     "a": 1.6,
+     "b": 7.5
+    }
+   ]
+  }
+ ]
+}
