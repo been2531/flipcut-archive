@@ -20,10 +20,15 @@ here, with no model in the loop and no tokens spent:
     python3 ggt.py demo                          # build/refresh episodes/v2/bridge_demo
     python3 ggt.py union-sheet                   # downloads/unified_v1_v2_check_sheet.png
     python3 ggt.py v1-qa                         # archive run_demos() (v1 gates)
+    python3 ggt.py produce darien_gap            # preflight → narrate → mix → qc → render → sheet
+    scripts/produce.sh darien_gap                # same, for cron / Routinizer
 
 `<episode>` is a folder name under `episodes/v2/`; `--story PATH` points at any
 story file outside that tree (it must have `out/master_timeline.json` beside it).
-Full-episode MP4 rendering is intentionally opt-in through explicit --end.
+`produce` is the one-shot headless path (deterministic mp4 under
+`/workspace/review/<ep>/`, Telegram 검수 ping, no upload). A short
+`--end` is the way to trial a range; a full episode still needs an explicit
+produce run (or `render --end` + `--join`).
 """
 from __future__ import annotations
 
@@ -121,10 +126,20 @@ def cmd_frames(a):
 def cmd_render(a):
     _set_ep(a.episode, a.story)
     import render_frames
-    render_frames.main(a.start, a.end)
+    render_frames.main(a.start, a.end, resume=getattr(a, "resume", False))
     if a.join:
-        render_frames.merge()
+        render_frames.merge(dest=getattr(a, "out", None))
     return 0
+
+
+def cmd_produce(a):
+    os.environ.setdefault("GGT_WHISPER_MODEL", "small.en")
+    if not a.episode and not a.story:
+        print("produce: pass an episode name (or --story PATH)", file=sys.stderr)
+        return 2
+    ep = _set_ep(a.episode, a.story)
+    import produce
+    return produce.run(ep, a)
 
 
 def cmd_sheet(a):
@@ -204,8 +219,11 @@ def main(argv=None):
         p = ep_parser(name, helptext)
         p.add_argument("--start", type=int, default=0)
         p.add_argument("--end", type=int, default=90)
+        p.add_argument("--resume", action="store_true",
+                       help="keep existing frames and paint only the missing ones")
         if name == "render":
             p.add_argument("--join", action="store_true", help="encode the mp4 after the frames")
+            p.add_argument("--out", help="mp4 path when used with --join (default: downloads/)")
         p.set_defaults(func=fn)
     ep_parser("sheet", "REF|OURS comparison sheet").set_defaults(func=cmd_sheet)
     ep_parser("strip", "0.25 s flow strip").set_defaults(func=cmd_strip)
@@ -218,6 +236,16 @@ def main(argv=None):
     p = sub.add_parser("v1-qa", help="archive run_demos()")
     p.add_argument("--only", help="comma-separated module names")
     p.set_defaults(func=cmd_v1_qa)
+    p = ep_parser("produce", "preflight → narrate → mix → qc → chunked render → sheet (no upload)")
+    p.add_argument("--chunks", type=int, default=int(os.environ.get("GGT_PRODUCE_CHUNKS") or 6),
+                   help="parallel render chunks (default 6)")
+    p.add_argument("--start", type=int, default=0)
+    p.add_argument("--end", type=int, help="last frame (exclusive). default: full timeline")
+    p.add_argument("--nice", type=int, default=19, help="nice value for render workers")
+    p.add_argument("--force", action="store_true", help="ignore freshness hashes and redo every stage")
+    p.add_argument("--no-notify", action="store_true", help="do not send Telegram when finished")
+    p.add_argument("--preflight", action="store_true", help="run checks only, then exit")
+    p.set_defaults(func=cmd_produce)
 
     a = ap.parse_args(argv)
     return a.func(a)

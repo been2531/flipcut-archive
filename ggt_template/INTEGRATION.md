@@ -97,3 +97,26 @@ B.load_image("graphics/fundy_minas_nasa.jpg")   # inset/archive 소스
 3. **v1 장치 핸들러 8종은 여전히 v1 element 모델 전용** — 대응표만 있고 코드 공유는 없다.
 4. `world_z4`는 z4(≈11.4 px/deg)라 넓은 프레임의 해상도 상한은 그대로다(빈 화면 제거가 목적).
 5. `bridge_demo` 에피소드는 오디오가 없어 `mix`/`qc` 대상이 아니다(장치 확인용 스틸 전용).
+
+## 7. `ggt.py produce` — 한 번에 끝까지
+
+봇은 `story_v2.json`만 쓰고, 나머지는 헤드리스 스크립트가 돈다. 업로드와 `thumbnails.set`은 하지 않는다.
+
+```
+python3 ggt.py produce darien_gap
+scripts/produce.sh darien_gap                          # cron / Routinizer
+python3 ggt.py produce darien_gap --end 90 --chunks 2 --no-notify
+python3 ggt.py produce darien_gap --preflight --no-notify
+```
+
+`GGT_WHISPER_MODEL=small.en`을 기본으로 켠다(`base.en`은 단어를 자주 잘못 듣는다).
+
+단계:
+
+1. **preflight** — 스토리 스키마, 필요한 판·모형·사진·국기, Supertonic/Whisper venv, ffmpeg, 디스크 여유(기본 8 GB), 같은 편을 이미 렌더 중인 프로세스. 하나라도 없으면 이유와 함께 즉시 중단.
+2. **narrate → mix → 렌더 전 QC** — 내레이션(`small.en`)과 믹스, 그다음 스토리·오디오 게이트(WPM, 캡션, 믹스 헤드룸 등). 프레임을 많이 그리는 게이트는 렌더 후로 미룬다. 스토리+입력 해시가 같고 산출물이 있으면 해당 단계는 건너뛴다(`--force`로 무시).
+3. **청크 병렬 렌더** — `nice 19`(기본 6청크, `--chunks` / `GGT_PRODUCE_CHUNKS`로 조절), 빠진 프레임만 재개(`--resume`). 붙인 영상은 항상 `/workspace/review/<ep>/<ep>_final.mp4`, 콘택트 시트는 `/workspace/review/<ep>/<ep>_sheet.jpg`.
+4. **렌더 후 QC** — 기존 전체 게이트. 엔진이 고칠 수 있는 것(믹스 재생성, 빠진·오래된 프레임 재렌더)은 **한 번만** 재시도한다. 스토리 자체의 실패는 사람 검수.
+5. **상태 기록** — `/workspace/review/<ep>/produce_status.json`과 `produce.log`. 실패는 텔레그램 ❌ `--immediate`, 성공은 🙋 결정 필요(「영상 검수 부탁」— 업로드 가능하다고 알리지 않음). 시험할 때는 `--no-notify`.
+
+`master_timeline.json`이 없으면 produce가 narrate부터 돌리므로, 예전에 렌더 스크립트가 그 파일 없이 바로 멈추던 일은 없다. `--join` 경로도 위 최종 경로로 고정된다.
