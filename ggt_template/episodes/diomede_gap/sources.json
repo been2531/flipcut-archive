@@ -1,0 +1,72 @@
+{
+  "episode": "diomede_gap",
+  "checked": "2026-11-15",
+  "claims": [
+    {
+      "claim": "Big Diomede (Russia) and Little Diomede (USA) are about 3.8 km / 2.4 mi apart at their closest points",
+      "used_in": "hook caption, gap_measure arrow label, close narration",
+      "sources": [
+        "USGS Landsat 'The Diomede Islands' (https://www.usgs.gov/media/images/diomede-islands) — no stated figure, confirms the ice bridge + date line framing",
+        "Wikipedia 'Little Diomede Island': 'about 2.4 miles (3.9 km) from the Russian island of Big Diomede'",
+        "Wikipedia 'Diomede Islands' / Britannica: 3.8 km (2.4 mi)"
+      ],
+      "caveat": "The published 3.8 km is a closest-point figure. Measured from the sources we can actually project — Natural Earth 10m admin-0 (4-vertex island rings) and the NASA Blue Marble plate — the facing coasts come out at 2.3-7 km depending on which vertices are taken. The arrow is drawn between two facing coastal points chosen on the plate (big island east coast -168.9990/65.7765, little island south-west shore -168.9505/65.7485), which the module computes as 3.82 km; the label is therefore the published figure within 0.5 %, but it is NOT a survey measurement."
+    },
+    {
+      "claim": "The clocks are 21 hours apart",
+      "used_in": "clock_21 stat, close narration ('almost a day')",
+      "sources": [
+        "USGS: 'Big Diomede, nicknamed Tomorrow Island, is 21 hours ahead of Little Diomede'",
+        "Wikipedia 'Diomede Islands': 21 hours in winter, 20 hours in northern summer (Alaska observes DST, Chukotka does not)"
+      ],
+      "caveat": "The 21 h figure holds in (northern) winter. In summer Alaska is UTC-8 and Chukotka UTC+12, so the gap is 20 h. The episode says 21 and the narration says 'almost a day', which is true in both seasons."
+    },
+    {
+      "claim": "The International Date Line runs between the two islands (~168°58'37\"W, about 2 km from each)",
+      "used_in": "date_line beat (neon line at -168.977), blueprint beat",
+      "sources": [
+        "Wikipedia 'Little Diomede Island': 'only 0.4 miles (0.6 km) from the International Date Line'",
+        "Wikipedia 'Diomede Islands' / specialty digest: IDL near 168°58'37\"W"
+      ],
+      "caveat": "The line is drawn as a straight meridian at -168.977°; the real IDL is a charted polyline that jogs around Chukotka, and the two islands' own distance to it is quoted differently by different sources (0.6-2 km)."
+    },
+    {
+      "claim": "Little Diomede has ~77 residents (Iñupiat village of Diomede); Big Diomede has no civilian population, only a Russian military post",
+      "used_in": "population beat (77 pictogram, 0 count badge)",
+      "sources": [
+        "Wikipedia 'Little Diomede Island' (2023: 77; 2021 estimate 82)",
+        "USGS: Big Diomede population 0, Little Diomede 82 (2021)",
+        "Wikipedia 'Big Diomede': residents moved to the mainland after the 1948 military base"
+      ],
+      "caveat": "The count is a small-village estimate and has been quoted as 77 (2023), 82 (2021) and 115 (2010 census); the episode uses 77 as the most recent."
+    },
+    {
+      "claim": "In winter an ice bridge can form and crossing is forbidden",
+      "used_in": "ice_curtain beat (CLOSED, 'ice bridge' strike)",
+      "sources": [
+        "USGS: 'In the right wintry conditions, an ice bridge forms… travel between one Diomede to the other is strictly forbidden'"
+      ]
+    },
+    {
+      "claim": "Vitus Bering charted the strait in 1728 and it carries his name",
+      "used_in": "bering beat (hex portrait, 'named in 1728')",
+      "sources": [
+        "Wikipedia 'Diomede Islands': named for Saint Diomedes, 1728 (Bering's First Kamchatka expedition)",
+        "Wikipedia 'Bering Strait'"
+      ],
+      "caveat": "Semyon Dezhnev reached the strait in 1648, 80 years before Bering; the name on the chart is Bering's. The caption says 'named in 1728', not 'discovered'."
+    },
+    {
+      "claim": "Ocean-going ships use the strait as a route between the Pacific and Arctic oceans",
+      "used_in": "ships beat (cargo_ship prop, 'the northern route')",
+      "sources": [
+        "Northern Sea Route / Bering Strait transit traffic — the strait is the only connection between the Pacific and the Arctic Ocean"
+      ],
+      "caveat": "The caption avoids a volume claim ('every ship' was rejected); the narration only says cargo ships take this route."
+    }
+  ],
+  "asset_notes": [
+    "assets/portraits/vitus_bering_engraving.jpg — Wikimedia Commons File:Vitus_Bering.jpg (public domain, 18th c.), registered as portrait_vitus_bering_engraving",
+    "data/basemap_cache/regions/bering_bm8.jpg — NASA Blue Marble Next Generation z8 via GIBS (public domain), coastline from Natural Earth 10m admin-0 (public domain)"
+  ]
+}

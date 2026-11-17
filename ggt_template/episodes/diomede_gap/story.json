@@ -1,0 +1,521 @@
+{
+ "id": "diomede_gap",
+ "title": "Diomede · 3.8 km apart, a day apart",
+ "title_ko": "다이오미드 해협 · 3.8km, 하루 차이 (80초 포맷)",
+ "playlist": "geoglobetales",
+ "story_type": "terrain",
+ "format": "80s",
+ "total": 82.0,
+ "basemap_ref": "ref4",
+ "camera": {
+  "preset": "living",
+  "breath": 0.0
+ },
+ "story": "Two rocks in the Bering Strait: America's Little Diomede and Russia's Big Diomede, 3.8 km apart, split by the date line, 21 hours apart on the clock, and closed to each other since 1948.",
+ "opening_hook": {
+  "kind": "question_zoomout",
+  "lon": -168.98,
+  "lat": 65.74,
+  "hd": 2.2,
+  "device": "leader",
+  "label": "Bering Strait",
+  "label_lon": -168.975,
+  "label_lat": 65.755,
+  "label_fs": 80,
+  "label_dy": 160
+ },
+ "reference": {
+  "ref_shot": "ref4 f_0055/f_0121 grammar (hook dive, target rings, hero arrow, count grid) | 2026-11-15 Difference grammar: MeasureArrow between the two coasts (27 Years mtXDt-TJht4 55.1 s, two islands and a figure), CountUpPictogram for the residents (80% Line p5DfhG_DKSk), RankBadge for the empty island (Brazil _t8ujQL3xnY), StrikethroughLabel on the ice bridge (Caspian xGmyqt_Ild0), HatchedFill on the Russian side (Spain f3DnZlduEoE 0.84), serif WordmarkHook at the hook and the loop (UK X4xOSvcREyI), hexagon archive portrait for Bering (27 Years 0.2 s), KineticEmphasis in the role red for the closed border (Spain 1.65 s), plate swaps dark→blueprint→sepia as chapter signals (Spain 10.0).",
+  "not_applicable": [
+   "network: this is a two-point strait, not a node/link system — the relationship is one measure arrow and one border line",
+   "heatmap: no density or flow volume is claimed here, so a heat raster would invent data"
+  ]
+ },
+ "color_grade": "ref4_natural",
+ "beats": [
+  {
+   "id": "hook_strait",
+   "role": "hook",
+   "shot_type": "hook",
+   "t0": 0.0,
+   "t1": 6.4,
+   "focus": {
+    "lon": -168.98,
+    "lat": 65.74,
+    "hd": 2.2
+   },
+   "line": "two islands, one strait",
+   "caption": "3.8 km apart",
+   "narration": "Two islands sit in the Bering Strait, three point eight kilometres apart.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "wordmark",
+     "text": "Diomede",
+     "fs": 150,
+     "lon": -168.99,
+     "lat": 65.92,
+     "hd_ref": 2.2,
+     "font": "playfair_black",
+     "glow": 14,
+     "dur": 5.4,
+     "layer": "top"
+    },
+    {
+     "engine": "bloom",
+     "radius": 16,
+     "strength": 0.55,
+     "threshold": 0.6,
+     "dur": 5.0
+    }
+   ]
+  },
+  {
+   "id": "two_flags",
+   "role": "build",
+   "shot_type": "front",
+   "t0": 6.4,
+   "t1": 13.2,
+   "focus": {
+    "lon": -169.05,
+    "lat": 65.58,
+    "hd": 3.0
+   },
+   "line": "one Russian, one American",
+   "caption": "one Russian, one American",
+   "narration": "The bigger island is Russian. The smaller one is American.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "hatched_fill",
+     "country": "Russia",
+     "col": [
+      214,
+      118,
+      42
+     ],
+     "spacing": 20,
+     "width": 3,
+     "angle": 45,
+     "alpha": 0.55,
+     "outline_w": 5
+    },
+    {
+     "engine": "countryfill",
+     "action": "show",
+     "country": "United States of America",
+     "mode": "tint",
+     "alpha": 0.42,
+     "col": [
+      64,
+      120,
+      186
+     ]
+    },
+    {
+     "engine": "maplabel",
+     "action": "show",
+     "text": "Russia",
+     "lon": -170.15,
+     "lat": 65.72,
+     "fs": 44
+    },
+    {
+     "engine": "maplabel",
+     "action": "show",
+     "text": "USA",
+     "lon": -168.02,
+     "lat": 65.63,
+     "fs": 44
+    }
+   ]
+  },
+  {
+   "id": "date_line",
+   "role": "build",
+   "shot_type": "measure",
+   "t0": 13.2,
+   "t1": 19.6,
+   "focus": {
+    "lon": -168.977,
+    "lat": 65.74,
+    "hd": 1.5
+   },
+   "line": "the date line runs between",
+   "caption": "the date line runs between",
+   "narration": "The date line passes between the two islands.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "neon",
+     "pts": [
+      [
+       -168.977,
+       65.6
+      ],
+      [
+       -168.977,
+       65.92
+      ]
+     ],
+     "col": [
+      0,
+      226,
+      255
+     ],
+     "w": 6,
+     "glow": 24
+    },
+    {
+     "engine": "maplabel",
+     "action": "show",
+     "text": "date line",
+     "lon": -168.977,
+     "lat": 65.9,
+     "fs": 40
+    }
+   ]
+  },
+  {
+   "id": "gap_measure",
+   "role": "twist",
+   "shot_type": "measure",
+   "t0": 19.6,
+   "t1": 26.8,
+   "focus": {
+    "lon": -168.9747,
+    "lat": 65.7625,
+    "hd": 0.62
+   },
+   "line": "3.8 km of water",
+   "caption": "3.8 km of water",
+   "narration": "Three point eight kilometres of water is all that separates them.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "measure_arrow",
+     "p0": [
+      -168.999,
+      65.7765
+     ],
+     "p1": [
+      -168.9505,
+      65.7485
+     ],
+     "text": "3.8 km",
+     "w": 7,
+     "label_fs": 56,
+     "label_off": -52
+    }
+   ]
+  },
+  {
+   "id": "clock_21",
+   "role": "build",
+   "shot_type": "count",
+   "t0": 26.8,
+   "t1": 33.4,
+   "focus": {
+    "lon": -168.99,
+    "lat": 65.76,
+    "hd": 1.2
+   },
+   "line": "21 hours apart",
+   "caption": "21 hours apart",
+   "narration": "Their clocks are twenty-one hours apart.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "countup",
+     "action": "show",
+     "value": 21,
+     "suffix": "",
+     "label": "hours apart",
+     "fs": 168,
+     "xy": [
+      540,
+      560
+     ],
+     "col": [
+      202,
+      167,
+      54
+     ]
+    },
+    {
+     "engine": "leader_label",
+     "text": "Tomorrow Island",
+     "lon": -169.02,
+     "lat": 65.8,
+     "fs": 72,
+     "dy": -150
+    }
+   ]
+  },
+  {
+   "id": "population",
+   "role": "twist",
+   "shot_type": "count",
+   "t0": 33.4,
+   "t1": 40.8,
+   "focus": {
+    "lon": -169.0,
+    "lat": 65.76,
+    "hd": 0.95
+   },
+   "line": "77 people, one island",
+   "caption": "77 people, one island",
+   "narration": "Seventy-seven people live on Little Diomede. Big Diomede has none.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "countup_pictogram",
+     "value": 77,
+     "unit": "",
+     "label": "residents",
+     "icon": "person",
+     "n": 10,
+     "fs": 150,
+     "xy": [
+      540,
+      420
+     ],
+     "tick": 1.4
+    },
+    {
+     "engine": "rank_badge",
+     "rank": 0,
+     "prefix": "",
+     "lon": -169.03,
+     "lat": 65.795,
+     "fs": 78,
+     "leader_px": 150
+    }
+   ]
+  },
+  {
+   "id": "ice_curtain",
+   "role": "twist",
+   "shot_type": "cut",
+   "t0": 40.8,
+   "t1": 47.8,
+   "focus": {
+    "lon": -168.975,
+    "lat": 65.74,
+    "hd": 0.75
+   },
+   "line": "crossing is forbidden",
+   "caption": "crossing is forbidden",
+   "narration": "In winter the strait can freeze. Crossing is still forbidden.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "emphasis",
+     "text": "CLOSED",
+     "fs": 200,
+     "role": "no",
+     "xy": [
+      540,
+      540
+     ],
+     "rotate": -7,
+     "stroke": 10,
+     "lon": null,
+     "lat": null
+    },
+    {
+     "engine": "strike_label",
+     "text": "ice bridge",
+     "strike_word": "ice",
+     "fs": 86,
+     "lon": -168.975,
+     "lat": 65.685,
+     "strike_w": 12
+    }
+   ]
+  },
+  {
+   "id": "bering",
+   "role": "build",
+   "shot_type": "inset",
+   "t0": 47.8,
+   "t1": 55.0,
+   "focus": {
+    "lon": -169.55,
+    "lat": 65.82,
+    "hd": 3.6
+   },
+   "line": "named in 1728",
+   "caption": "named in 1728",
+   "narration": "Vitus Bering charted this strait in 1728.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "hex_inset",
+     "src": "vitus_bering_engraving.jpg",
+     "w": 430,
+     "xy": [
+      742,
+      560
+     ],
+     "frame": 20,
+     "tilt": -3.0
+    },
+    {
+     "engine": "leader_label",
+     "text": "Cape Dezhnev",
+     "lon": -169.66,
+     "lat": 66.05,
+     "fs": 72,
+     "dy": -150
+    }
+   ]
+  },
+  {
+   "id": "blueprint",
+   "role": "twist",
+   "shot_type": "boundary",
+   "t0": 55.0,
+   "t1": 62.8,
+   "focus": {
+    "lon": -169.1,
+    "lat": 65.66,
+    "hd": 2.4
+   },
+   "line": "one line, two countries",
+   "caption": "one line, two countries",
+   "narration": "Here the border and the date line almost touch.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "plate",
+     "style": "blueprint",
+     "t1": 63.6,
+     "grid_px": 96
+    },
+    {
+     "engine": "neon",
+     "pts": [
+      [
+       -168.977,
+       65.45
+      ],
+      [
+       -168.977,
+       65.95
+      ]
+     ],
+     "col": [
+      168,
+      232,
+      255
+     ],
+     "w": 6,
+     "glow": 22
+    },
+    {
+     "engine": "maplabel",
+     "action": "show",
+     "text": "Russia",
+     "lon": -169.9,
+     "lat": 65.72,
+     "fs": 42
+    },
+    {
+     "engine": "maplabel",
+     "action": "show",
+     "text": "USA",
+     "lon": -168.25,
+     "lat": 65.42,
+     "fs": 42
+    }
+   ]
+  },
+  {
+   "id": "ships",
+   "role": "build",
+   "shot_type": "prop",
+   "t0": 62.8,
+   "t1": 71.2,
+   "focus": {
+    "lon": -169.2,
+    "lat": 65.5,
+    "hd": 4.2
+   },
+   "line": "the northern route",
+   "caption": "the northern route",
+   "narration": "Cargo ships take this route between the two oceans.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "plate",
+     "style": "dark",
+     "t1": 71.6
+    },
+    {
+     "engine": "prop",
+     "action": "show",
+     "name": "cargo_ship",
+     "lon": -169.5,
+     "lat": 65.42,
+     "w": 200,
+     "yaw": 42
+    },
+    {
+     "engine": "leader_label",
+     "text": "Bering Strait",
+     "lon": -169.2,
+     "lat": 65.62,
+     "fs": 72,
+     "dy": -150
+    }
+   ]
+  },
+  {
+   "id": "close_gap",
+   "role": "close",
+   "shot_type": "hook",
+   "t0": 71.2,
+   "t1": 82.0,
+   "focus": {
+    "lon": -168.98,
+    "lat": 65.7,
+    "hd": 4.8
+   },
+   "line": "two islands, two days",
+   "caption": "two islands, two days",
+   "narration": "Two islands, a few kilometres apart, and almost a day apart.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "plate",
+     "style": "sepia",
+     "relief": 0.32
+    },
+    {
+     "engine": "wordmark",
+     "text": "Tomorrow\nYesterday",
+     "fs": 124,
+     "lon": -169.05,
+     "lat": 65.5,
+     "hd_ref": 4.8,
+     "font": "playfair_black",
+     "glow": 10,
+     "dur": 10.4,
+     "layer": "top",
+     "shadow": {
+      "dx": 4,
+      "dy": 7,
+      "blur": 12,
+      "col": [
+       38,
+       24,
+       10
+      ],
+      "alpha": 225
+     }
+    }
+   ]
+  }
+ ]
+}

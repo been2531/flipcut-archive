@@ -27,6 +27,7 @@ STAMP_D = (160, 200)
 CUT_FS_MIN = 60
 PULL_MIN = 1.8
 HOOK_RATIO = (1.35, 1.95)
+HOOK_WINDOW = (0.0, 4.0)  # the hook move lands by ~3 s (HOOK_3S), never past 4 s
 POST_LAND = (0.20, 0.80)
 WHITE_RGB = (255, 255, 255)
 
@@ -299,9 +300,40 @@ def check_row(rid, ctx):
         return _ok(n >= 1, f'{n} true hold(s) (HOLD_DRIFT, no orbit)')
 
     if rid == 'EXIST-6':
-        labs = list((net or {}).get('labels') or [])
-        ok = 0 < len(labs) <= 3
-        return _ok(ok, f'authored map labels={labs} (need 1–3 on-screen names)')
+        # House rules for on-screen place names. The row used to read only the
+        # network element's labels, so a map episode that names places with a
+        # leader label or a geo-locked wordmark read as "no labels at all".
+        labs = [str(x) for x in ((net or {}).get('labels') or []) if str(x).strip()]
+        for e in _els(plan):
+            kind = e.get('kind')
+            if kind == 'factory_wordmark':
+                labs += [str(r.get('text') or '').strip() for r in (e.get('rows') or [])
+                         if str(r.get('text') or '').strip()]
+            elif kind in ('factory_leaderlabel', 'factory_countrylabel'):
+                txt = str(e.get('text') or '').strip()
+                if txt:
+                    labs.append(txt)
+        words = [len(lab.split()) for lab in labs]
+        one_figure = all(len(re.findall(r'\d+', lab)) <= 1 for lab in labs)
+        groups = 0
+        for b in plan.get('beats') or []:
+            t0, t1 = float(b.get('t0') or 0), float(b.get('t1') or 0)
+            n = 0
+            for e in _els(plan):
+                kind = e.get('kind')
+                t = None
+                if kind == 'factory_wordmark':
+                    t = float(e.get('a') or 0)
+                elif kind in ('factory_leaderlabel', 'factory_countrylabel'):
+                    t = float(e.get('a') or 0)
+                if t is not None and t0 - 1e-6 <= t <= t1 + 1e-6:
+                    n += 1
+            groups = max(groups, n)
+        # The house rule is "at most three names on screen at once", not three
+        # names in the whole episode.
+        ok = bool(labs) and groups <= 3 and one_figure and all(w <= 3 for w in words)
+        return _ok(ok, f'authored map labels={labs} words={words} per-beat={groups} '
+                       f'need 1–3 names on screen at once, ≤ 3 words each')
 
     if rid == 'EXIST-7':
         roles = {b.get('role') for b in plan.get('beats') or []}
@@ -310,14 +342,27 @@ def check_row(rid, ctx):
         return _ok(ok, f'roles={sorted(roles)} elements={len(_els(plan))}')
 
     if rid == 'EXIST-8':
-        if len(keys) < 2:
-            return _ok(False, 'need two hook keys')
-        k0, k1 = keys[0], keys[1]
-        same = abs(k0[1] - k1[1]) < 1e-6 and abs(k0[2] - k1[2]) < 1e-6
-        ratio = max(k0[3], k1[3]) / max(min(k0[3], k1[3]), 1e-6)
-        ok = same and HOOK_RATIO[0] <= ratio <= HOOK_RATIO[1] and round(k0[0], 4) not in holds
-        return _ok(ok, f'hook fly-in ratio {ratio:.2f} (target 1.7), same lon/lat={same}',
-                   {'hook_ratio': ratio})
+        # The hook move is the authored opening device (refdevices.opening_hook):
+        # a short chain of keys — extreme close, pull out, drift, land — inside
+        # the first ~3 s that ends on a hold. Reading keys[0]→keys[1] scored one
+        # hop of that chain (~1.1x) instead of the span of the whole move, so a
+        # legal 1.4x pull-out read as a failure. This row scores the span; the
+        # per-second rate cap that keeps the ease peak legal is EXIST-2.
+        hook_end = HOOK_WINDOW[1]
+        for h in sorted(float(x) for x in (plan.get('holds') or [])):
+            if HOOK_WINDOW[0] < h <= HOOK_WINDOW[1]:
+                hook_end = h
+                break
+        win = [k for k in keys if float(k[0]) <= hook_end + 1e-6]
+        if len(win) < 2:
+            return _ok(False, f'{len(win)} camera key(s) inside the {hook_end:.2f}s hook window')
+        hds = [float(k[3]) for k in win]
+        ratio = max(hds) / max(min(hds), 1e-6)
+        landed = round(float(win[-1][0]), 4) in holds
+        ok = HOOK_RATIO[0] <= ratio <= HOOK_RATIO[1] and landed
+        return _ok(ok, f'hook span {ratio:.2f}x over {len(win)} keys in 0–{hook_end:.2f}s '
+                       f'(target {HOOK_RATIO[0]}–{HOOK_RATIO[1]}), lands on a hold={landed}',
+                   {'hook_ratio': ratio, 'hook_keys': len(win), 'hook_window_s': hook_end})
 
     if rid == 'EXIST-9':
         ok = bool(net and net.get('mute'))
@@ -328,13 +373,22 @@ def check_row(rid, ctx):
         return _ok(ok, 'surroundings muted so the Red Sea corridor reads')
 
     if rid == 'REF1-2':
-        geo = False
-        for e in stamps + caps:
-            if e.get('lon') is not None:
-                geo = True
+        # Any chrome the episode pins to lon/lat counts: a cut/stamp label, but
+        # also the leader labels and wordmarks a plate episode uses instead of
+        # a network cut. Only looking at stamps and captions read a plan whose
+        # four labels are all geo-anchored as "nothing floats" failing.
+        geo_els = [e for e in _els(plan) if e.get('lon') is not None
+                   and e.get('lat') is not None 
+                   and e.get('kind') in ('factory_stamp', 'factory_kinetic',
+                                         'factory_leaderlabel', 'factory_wordmark',
+                                         'factory_maplabel', 'factory_marker')]
+        geo = bool(geo_els)
         if net and (net.get('cut') or {}).get('id'):
             geo = True
-        return _ok(geo, 'cut/stamp geo-anchored at Jeddah' if geo else 'no geo-anchored cut label')
+        names = [str(e.get('text') or e.get('kind')) for e in geo_els][:5]
+        return _ok(geo, f'{len(geo_els)} geo-anchored label(s) {names}' if geo
+                   else 'no geo-anchored cut/stamp/label',
+                   {'geo_labels': len(geo_els)})
 
     if rid == '2':
         ok = any(bool(b.get('dive_through') or (b.get('focus') or {}).get('dive_through'))
@@ -556,7 +610,7 @@ def _stats_ok(ours, ref, tols, floor_L=None):
     return ok, ('; '.join(notes) if notes else 'within tolerance')
 
 
-def _source_px_at(hd, lat, eq_w, eq_h, merc):
+def _source_px_at(hd, lat, eq_w, eq_h, merc, lon=None):
     import math
     hd = float(hd)
     lat = float(lat)
@@ -570,9 +624,40 @@ def _source_px_at(hd, lat, eq_w, eq_h, merc):
     ratio_h = src_h / H
     merc_h = hd * (merc / 360.0) / cos
     merc_ratio_h = merc_h / H
+    plate = None
+    if lon is not None:
+        # A regional plate serves this camera; measure against its own pixels
+        # instead of the 4096 world mercator, or a sharp Inchon frame fails.
+        try:
+            from .basemap_region import plate_for_view
+            got = plate_for_view(float(lon), lat, hd)
+        except Exception:                                        # noqa: BLE001
+            got = None
+        if got:
+            name, ppd_lat, world_px = got
+            plate = name
+            plate_h = hd * ppd_lat
+            plate_w = lon_span * (world_px / 360.0)
+            pr = min(plate_w / W, plate_h / H)
+            if pr > max(ratio_w, ratio_h, merc_ratio_h):
+                return {
+                    'hd': hd,
+                    'lat': lat,
+                    'plate': plate,
+                    'source_px': [round(plate_w, 1), round(plate_h, 1)],
+                    'output_px': [W, H],
+                    'source_per_output': {
+                        'w': round(plate_w / W, 3),
+                        'h': round(plate_h / H, 3),
+                        'min': round(pr, 3),
+                    },
+                    'merc_sample_per_output_h': round(merc_ratio_h, 3),
+                    'limiting': round(pr, 3),
+                }
     return {
         'hd': hd,
         'lat': lat,
+        'plate': plate,
         'source_px': [round(src_w, 1), round(src_h, 1)],
         'output_px': [W, H],
         'source_per_output': {
@@ -610,7 +695,7 @@ def source_px_per_shot(story, plan, sample_hz=30):
         lat = float(f.get('lat') or 0)
         if hd <= 0:
             continue
-        rec = _source_px_at(hd, lat, eq_w, eq_h, merc)
+        rec = _source_px_at(hd, lat, eq_w, eq_h, merc, lon=f.get('lon'))
         rec.update({'id': b.get('id'), 'shot_type': b.get('shot_type')})
         rows.append(rec)
 
@@ -627,7 +712,7 @@ def source_px_per_shot(story, plan, sample_hz=30):
             if t > total + 1e-9:
                 break
             lon, lat, hd, rot = pose_at(t, keys, holds, reacts)
-            rec = _source_px_at(hd, lat, eq_w, eq_h, merc)
+            rec = _source_px_at(hd, lat, eq_w, eq_h, merc, lon=lon)
             lim = rec['limiting']
             if frame_min is None or lim < frame_min:
                 frame_min = lim
@@ -700,6 +785,28 @@ def evaluate_basemap_grade(plan, story, stills):
     ref_path = Path(ref_rel)
     if not ref_path.is_absolute():
         ref_path = ROOT / ref_rel
+    # A factory-plate episode paints its own map look (sand / blueprint / sepia /
+    # dark) as flat fills over the Natural Earth coastline instead of showing a
+    # satellite plate. These sub-checks are photograph checks — sampled ocean and
+    # land colour against a reference still, and source pixels per output pixel
+    # of the satellite mercator — so no photograph exists to measure here. The
+    # plate look itself is measured by PLATE_STYLE in `qc.check_clip`.
+    plate_styles = sorted({str(e.get('style') or '') for e in _els(plan)
+                           if e.get('kind') == 'factory_plate' and e.get('style')})
+    if plate_styles:
+        names = ', '.join(plate_styles)
+        return {
+            'ok': True,
+            'skipped': 'authored plate',
+            'plate_styles': plate_styles,
+            'ref': str(ref_path),
+            'note': ('not applicable: the episode draws factory plates '
+                     f'({names}), so there is no photographic basemap to grade '
+                     'against a reference still; plate tone is measured by '
+                     'PLATE_STYLE'),
+            'comparisons': [],
+            'findings': [],
+        }
     if not ref_path.is_file():
         return {
             'ok': False,
@@ -760,6 +867,7 @@ def evaluate_basemap_grade(plan, story, stills):
 
     return {
         'ok': all_ok and bool(comparisons),
+        'skipped': None,
         'ref': str(ref_path),
         'ref_cite': 'network_ours_t4.0.jpg (full-colour satellite corridor; no world mute)',
         'corridor_emphasis': (
@@ -934,6 +1042,30 @@ def check_named_country_pack(plan, story):
     }
 
 
+def parse_na_map(raw):
+    """`reference.not_applicable` as {row id: reason}.
+
+    Accepts a mapping (row id → reason) or a list of ``"key: reason"`` strings.
+    Rows from episodes/ carry the list form, which used to crash `dict(...)`.
+    Family keys ("portraits", "network", …) are kept as written; `evaluate`
+    reports any key that is not a HARVEST_TRACE row id instead of dropping it,
+    so a coarse family note cannot silently stand in for a row-level reason.
+    """
+    if not raw:
+        return {}
+    if isinstance(raw, dict):
+        return {str(k).strip(): str(v or '').strip() for k, v in raw.items()}
+    out = {}
+    for entry in raw:
+        s = str(entry or '').strip()
+        if not s:
+            continue
+        key, sep, reason = s.partition(':')
+        key, reason = key.strip(), reason.strip()
+        out[key or s] = reason or s
+    return out
+
+
 def evaluate(plan, story, timings=None, stills=None, cam=None):
     harvestable, forbidden = parse_harvest_trace()
     declared = []
@@ -945,7 +1077,7 @@ def evaluate(plan, story, timings=None, stills=None, cam=None):
         for t in techs:
             if t not in declared:
                 declared.append(t)
-    na_map = dict(((story.get('reference') or {}).get('not_applicable')) or {})
+    na_map = parse_na_map((story.get('reference') or {}).get('not_applicable'))
     ctx = dict(plan=plan, timings=timings, stills=stills or {}, cam=cam or {})
     rows = []
     findings = []
@@ -960,8 +1092,49 @@ def evaluate(plan, story, timings=None, stills=None, cam=None):
         blocked_na['G'] = f'spoken figures {figures} require stat cards (cannot N/A G)'
 
     h_ids = {r['id'] for r in harvestable}
+    # Episodes under episodes/ carry no per-beat `techniques`; for those the plan
+    # itself is the declaration, so a row counts as applied only when its own
+    # checker measures it there. Every other row still needs a row-level reason.
+    measured_mode = not declared
+    for key in na_map:
+        if key not in h_ids:
+            findings.append(
+                f'reference.not_applicable names {key!r}, which is not a HARVEST_TRACE row id '
+                f'(give the row id, not a technique family)')
+    def _na_row(rid, rec, reason, note=None):
+        reason = str(reason or '').strip()
+        if rid in blocked_na:
+            findings.append(blocked_na[rid])
+            return dict(id=rid, title=rec['title'], status='not_applicable',
+                        ok=False, reason=reason, note=blocked_na[rid])
+        if not reason:
+            findings.append(f'{rid} N/A needs a content justification (got {reason!r})')
+            return dict(id=rid, title=rec['title'], status='not_applicable',
+                        ok=False, reason=reason, note='N/A justification too short')
+        row = dict(id=rid, title=rec['title'], status='not_applicable', ok=True, reason=reason)
+        if note:
+            row['note'] = note
+        return row
+
     for rec in harvestable:
         rid = rec['id']
+        if measured_mode:
+            chk = check_row(rid, ctx)
+            if chk['ok']:
+                if rid in na_map:
+                    findings.append(f'{rid} measures in the plan but is listed not_applicable')
+                rows.append(dict(id=rid, title=rec['title'], status='applied', ok=True,
+                                 note=chk['note'], measured=chk.get('measured') or {},
+                                 measured_in='plan'))
+            elif rid in na_map:
+                rows.append(_na_row(rid, rec, na_map[rid], note=chk['note']))
+            else:
+                findings.append(
+                    f'{rid} ({rec["title"].split("—")[0].strip()}) is neither measured in the '
+                    f'plan nor given a not_applicable reason: {chk["note"]}')
+                rows.append(dict(id=rid, title=rec['title'], status='undeclared', ok=False,
+                                 note=chk['note']))
+            continue
         if rid in declared and rid in na_map:
             findings.append(f'{rid} is both declared applied and not_applicable')
         if rid in declared:
@@ -972,18 +1145,7 @@ def evaluate(plan, story, timings=None, stills=None, cam=None):
                 findings.append(f'{rid} {rec["title"].split("—")[0].strip()}: {chk["note"]}')
             rows.append(row)
         elif rid in na_map:
-            reason = str(na_map[rid] or '').strip()
-            if rid in blocked_na:
-                findings.append(blocked_na[rid])
-                rows.append(dict(id=rid, title=rec['title'], status='not_applicable',
-                                 ok=False, reason=reason, note=blocked_na[rid]))
-            elif not reason:
-                findings.append(f'{rid} N/A needs a content justification (got {reason!r})')
-                rows.append(dict(id=rid, title=rec['title'], status='not_applicable',
-                                 ok=False, reason=reason, note='N/A justification too short'))
-            else:
-                rows.append(dict(id=rid, title=rec['title'], status='not_applicable',
-                                 ok=True, reason=reason))
+            rows.append(_na_row(rid, rec, na_map[rid]))
         else:
             findings.append(f'{rid} ({rec["title"].split("—")[0].strip()}) is not declared applied or not_applicable')
             rows.append(dict(id=rid, title=rec['title'], status='undeclared', ok=False,

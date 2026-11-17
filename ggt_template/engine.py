@@ -9,7 +9,11 @@ import anim as AN
 from anim import Person,Hero,Inset,FlipLabel,Connector,DoubleArrow,FacingPair,FillWipe,OutlineDraw,PathProp,CountUp,YearTicker,InvasionArrow,Flash,Carry,FlagFill,CountryFill,Whip,TypeLabel,icon_sprite,text_sprite as anim_text,flag_texture
 Image.MAX_IMAGE_PIXELS=None
 W,H,FPS=1080,1920,30; ZW=8; WPX=256*2**ZW
-FONT='/usr/share/fonts/truetype/sand-box/google/Archivo Black/ArchivoBlack-Regular.ttf'
+try:  # host-resolved display face
+    from paths import font_file as _font_file
+except Exception:
+    _font_file = lambda: None
+FONT = _font_file() or '/usr/share/fonts/truetype/sand-box/google/Archivo Black/ArchivoBlack-Regular.ttf'
 M3="/workspace/next6/eng_test/maps3"; NE0='/tmp/ne/ne_10m_admin_0_countries'
 def wx(lon): return (lon+180)/360*WPX
 def wy(lat): r=math.radians(lat); return (1-math.log(math.tan(r)+1/math.cos(r))/math.pi)/2*WPX

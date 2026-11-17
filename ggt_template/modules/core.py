@@ -8,9 +8,18 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 W, H = 1080, 1920
-FONT_PATH = '/usr/share/fonts/truetype/sand-box/google/Archivo Black/ArchivoBlack-Regular.ttf'
-BM_EQ = '/workspace/research/basemap/bm_land_ne_bathy_8192.jpg'
-MERC_CACHE = '/tmp/ggt_factory_merc_4096.jpg'
+
+try:  # machine-resolved inputs (font / basemap plate / caches)
+    from .. import paths as _paths
+    from ..paths import (FONT_PATH, BM_EQ, MERC_CACHE, PINNED_MERC,  # noqa: F401
+                         NE_DIR, ne_shp, font_file)
+except Exception:  # imported as top-level `modules` (demo/sample scripts)
+    import sys as _sys
+    _sys.path.insert(0, str(ROOT))
+    from paths import (FONT_PATH, BM_EQ, MERC_CACHE, PINNED_MERC,  # noqa: F401
+                       NE_DIR, ne_shp, font_file)
+BM_EQ = str(BM_EQ) if BM_EQ else ''
+MERC_CACHE = str(MERC_CACHE)
 MERC_W = 4096
 # Render-time mercator width. Default matches frozen module proofs (4096).
 # Episodes may raise this (via MERC_SIZE.set) so a high-res Blue Marble
@@ -40,6 +49,17 @@ GOLD = (255, 214, 120)
 GLIDE_MIN = 0.55
 PAN_CAP = 0.35
 ZOOM_CAP = 0.40
+# 2026-11-16 — hook / cut-transition zoom allowance (owner: "카메라도 답답합니다").
+# The 40 %/s cap is the *hold* rule: it keeps a long drift from reading as a
+# lurch. It was also being applied to the opening 1.7x hook and to the whip into
+# a beat cut, which is exactly where the reference channel moves 2.5–3x in under
+# a second (Darien 2.7 s / ~8x). Inside those windows the cap is 1.40/s
+# (= 140 %/s, 3.5x the steady cap) and the steady gate is untouched everywhere
+# else. `ZOOM_CAP` stays the one number a still cannot exceed outside them.
+ZOOM_CAP_HOOK = 1.40
+HOOK_ZOOM_WINDOW = 3.0     # the first seconds of the cut (HOOK_3S)
+TRANS_ZOOM_LEAD = 0.45     # a fast move is allowed this long before a beat cut
+TRANS_ZOOM_TAIL = 0.35     # ... and this long after it
 PAN_ACCEL = 1.2
 EASE_PEAK = 1.875   # smootherstep max |s'| — plan durations so the peak stays in cap
 EASE_ACCEL = 5.77   # smootherstep max |s''|
@@ -53,16 +73,86 @@ GLIDE_ROLL_PEAK = 12.0  # max |d roll / dt| during a glide
 GLIDE_ROLL_MAX_DEG = 8.0  # cap absolute bank so mid-dive never blacks the corners
 REACT_ZOOM_PEAK = 0.32  # CAM_REACT_DIVE default peak log-zoom rate (under ZOOM_CAP)
 
+# Opt-in camera presets (story.json `camera.preset`). Every triple sits inside
+# the QC bands: pan 0.004–0.030 H/s, rot 0.05–0.80 °/s, glide roll whose median
+# |d rot/dt| is ≥1.5 °/s and whose peak (rate × 1.875) stays ≤12 °/s.
+MOTION_PRESETS = {
+    'locked': dict(pan=0.0, rot=0.0, roll=0.0, breath=0.0),
+    'drift': dict(pan=0.008, rot=0.14, roll=1.8, breath=0.004),   # near-still, alive
+    'cinematic': dict(pan=0.012, rot=0.30, roll=3.4, breath=0.008),
+    'punchy': dict(pan=0.020, rot=0.55, roll=5.0, breath=0.010),  # action / military
+    # 80-second format default: a hold is never a dead freeze — the frame keeps
+    # a monotone micro push (never a breathing in-and-out, which reads as jitter)
+    'living': dict(pan=0.012, rot=0.34, roll=3.2, breath=0.013),
+}
+MOTION = contextvars.ContextVar('ggt_motion_rates', default=None)
+# Living hold: log-zoom rate (per second) of the monotone push inside a hold.
+# 0 keeps the frozen locked look; the 80 s format presets put 0.004–0.013 here.
+HOLD_BREATH_LOG_S = 0.0
+# A hold may drift at most this share of a frame in total. The rate is capped by
+# HOLD_DRIFT (0.004–0.030 H/s), but a 19 s hold at 0.015 H/s walks the subject
+# 0.29 H off its geography and then releases that offset in one short glide —
+# measured as a 1.4 H/s pan spike on the 82 s demo. The integral is clamped, so
+# a long hold still breathes but cannot leave the frame.
+HOLD_DRIFT_MAX_H = 0.02
+HOLD_BREATH = contextvars.ContextVar('ggt_hold_breath', default=None)
+# A junction between two back-to-back glides keeps this share of the ease curve,
+# so a 3-move hook does not stop dead at every key (see `chain_ease`).
+CHAIN_KEEP = 0.62
+
+
+def hold_breath():
+    """Log-zoom rate of the living-hold push (0 = locked frame)."""
+    v = HOLD_BREATH.get()
+    return HOLD_BREATH_LOG_S if v is None else float(v)
+
 
 def motion_rates():
-    """Hold-pan, hold-rot and glide-roll rates. Harvest/copy keeps the frozen look."""
+    """Hold-pan, hold-rot and glide-roll rates. Harvest/copy keeps the frozen look.
+
+    A story may opt in to a *camera preset* (`story.json` `camera.preset`, set by
+    `compile_story` into `MOTION`): the house default is a locked frame, which
+    reads as a slideshow on a 58 s cut; the presets below put a measured amount
+    of life back inside the QC bands (`HOLD_DRIFT` pan 0.004–0.030 H/s, rot
+    0.05–0.80 °/s, `CAM_ROLL` median ≥1.5 °/s, peak ≤12 °/s, bank ≤8°).
+    """
     try:
         from .style import is_copy
         if is_copy():
             return (HARVEST_HOLD_PAN_H_S, HARVEST_HOLD_ROT_DEG_S, HARVEST_GLIDE_ROLL_DEG_S)
     except Exception:
         pass
+    preset = MOTION.get()
+    if preset:
+        return preset
     return (HOLD_PAN_H_S, HOLD_ROT_DEG_S, GLIDE_ROLL_DEG_S)
+
+
+def set_motion_preset(name=None, **override):
+    """Activate a camera preset for the plan being compiled. None → house locked."""
+    if name is None and not override:
+        MOTION.set(None)
+        HOLD_BREATH.set(None)
+        return None
+    if isinstance(name, (tuple, list)) and len(name) == 3:
+        rates = tuple(float(v) for v in name)
+        MOTION.set(rates)
+        HOLD_BREATH.set(0.0)
+        return rates
+    spec = dict(MOTION_PRESETS.get(str(name or 'cinematic'), MOTION_PRESETS['cinematic']))
+    for k, v in override.items():
+        if k in ('pan', 'hold_pan'):
+            spec['pan'] = float(v)
+        elif k in ('rot', 'hold_rot'):
+            spec['rot'] = float(v)
+        elif k in ('roll', 'glide_roll'):
+            spec['roll'] = float(v)
+        elif k in ('breath', 'hold_zoom', 'living'):
+            spec['breath'] = float(v)
+    HOLD_BREATH.set(float(spec.get('breath') or 0.0))
+    rates = (float(spec['pan']), float(spec['rot']), float(spec['roll']))
+    MOTION.set(rates)
+    return rates
 
 
 CAM_REACT_S = 0.35
@@ -79,7 +169,7 @@ def load_json(name):
         return json.load(f)
 
 def font(sz):
-    return ImageFont.truetype(FONT_PATH, sz)
+    return ImageFont.truetype(font_file(), sz)
 
 def ease(u):
     u = min(1.0, max(0.0, u))
@@ -234,6 +324,47 @@ class Cam:
             y = cy + ddx*math.sin(a) + ddy*math.cos(a)
         return x, y
 
+def chain_ease(u, keep=None):
+    """Ease that does not come to a full stop at a key between two glides.
+
+    `plan_glides` gives every arrival its own smootherstep, so a 3-move hook used
+    to hit zero velocity at each key and restart — the reference reads as one
+    continuous move. Keeping `CHAIN_KEEP` of the linear ramp leaves that share of
+    the velocity in the junction while the ease tail still settles (monotone, so
+    the jitter metric stays at 0).
+    """
+    k = CHAIN_KEEP if keep is None else float(keep)
+    u = min(1.0, max(0.0, float(u)))
+    return (1.0 - k) * u + k * ease(u)
+
+
+def segment_ease(keys, i, u0, holds):
+    """Ease for segment i (keys[i] → keys[i+1]) at local progress `u0`.
+
+    A key *between two moves* is a junction: velocity must not fall to zero
+    there, or a 3-move hook reads as three stop-start hops. `chain_ease` is used
+    on both sides of the junction so the incoming and outgoing segments leave the
+    same share of velocity at the key (a one-sided chain still stepped 0 → 0.38
+    of peak, measured as a 1.7 H/s² accel spike on the 82 s demo).
+    """
+    holds = holds or set()
+    a = keys[i]
+    if round(a[0], 4) in holds:
+        return u0                                  # inside a hold: linear drift only
+    if float(a[0]) >= HOOK_CHAIN_WINDOW:
+        # outside the opening the house ease stays exactly as frozen: the chain
+        # carry is an opening device, and applying it to every hop raised the
+        # incheon 1950 peak pan accel from 1.18 to 1.44 H/s² (CAM_SMOOTH).
+        return ease(u0)
+    junction_in = i >= 1 and round(keys[i - 1][0], 4) not in holds
+    junction_out = (i + 2 < len(keys)
+                    and round(keys[i + 1][0], 4) not in holds
+                    and round(keys[i + 1][0], 4) != round(a[0], 4))
+    if junction_in or junction_out:
+        return chain_ease(u0)
+    return ease(u0)
+
+
 def interpolate_cam(keys, t, holds=None):
     """keys: [(t,lon,lat,hd), ...] sorted. Ease between keys unless the start time is a hold."""
     holds = holds or set()
@@ -241,10 +372,10 @@ def interpolate_cam(keys, t, holds=None):
         k = keys[0]; return k[1], k[2], k[3]
     if t >= keys[-1][0]:
         k = keys[-1]; return k[1], k[2], k[3]
-    for a,b in zip(keys, keys[1:]):
+    for i, (a, b) in enumerate(zip(keys, keys[1:])):
         if a[0] <= t <= b[0]:
             u0 = (t-a[0])/max(1e-6, b[0]-a[0])
-            u = u0 if (round(a[0], 4) in holds) else ease(u0)
+            u = segment_ease(keys, i, u0, holds)
             lon = a[1] + (b[1]-a[1])*u
             # unwrap lon for short path
             dlo = b[1]-a[1]
@@ -300,78 +431,162 @@ def _hold_rot_offset(elapsed, hold_len, taper=_HOLD_TAPER_S):
 
 
 def apply_hold_drift(lon, lat, hd, t, keys, holds):
-    """Subtle pan + rotation during holds (HOLD_DRIFT).
+    """Subtle pan + rotation during holds (HOLD_DRIFT), released in the next glide.
 
-    Pan offset is accumulated for every hold up to t and then kept (not reset)
-    so a later glide-start key does not snap the frame back. Pan *rate* eases
-    to 0 in the last ~0.45 s of each hold so the next glide does not reverse
-    a still-moving drift (in-shot jolt).
+    Pan offset is *local to its hold*: it ramps in, eases out over the last
+    ~0.45 s and is then blended back to the authored pose across the following
+    glide, so the frame never snaps at the landing and the offset can never
+    accumulate. The old version summed every earlier hold and kept the total
+    (`so a later glide-start key does not snap the frame back`), which is fine
+    at the house rate of 0 — but once a story opts in to a drift preset the sum
+    walks the subject off its geography (measured on the Inchon pass: 0.6° of
+    accumulated drift by t=25 s, i.e. the "261 ships" frame was pointed at the
+    coast instead of the fleet).
 
-    Rotation is live-hold only and returns to 0 at the hold end, so a glide
-    can bank inside ±8° without sitting on a leftover +8° that snaps back
-    on landing (in-shot wobble).
+    Rotation is live-hold only and returns to 0 at the hold end, so a glide can
+    bank inside ±8° without sitting on a leftover +8° that snaps back on landing.
     """
     holds = holds or set()
+    pan = motion_rates()[0]
+    if (pan <= 1e-9 and motion_rates()[1] <= 1e-9) or not keys or len(keys) < 2:
+        return lon, lat, hd, 0.0
     off_lo = off_la = off_rot = 0.0
-    for a, b in zip(keys, keys[1:] + [(keys[-1][0] + 1e6,) + keys[-1][1:]]):
-        if round(a[0], 4) not in holds:
-            continue
-        if t <= a[0]:
-            continue
-        t1 = min(b[0], t)
-        elapsed = t1 - a[0]
-        hold_len = max(0.0, b[0] - a[0])
-        dt = _tapered_pan_dt(elapsed, hold_len)
-        hd_hold = a[3]
-        _pan = motion_rates()[0]
-        off_lo += _pan * dt * hd_hold * 0.92
-        off_la += _pan * dt * hd_hold * 0.39
+    off_log = 0.0
+    breath = hold_breath()
+    seg = None
+    for i, (a, b) in enumerate(zip(keys, keys[1:])):
         if a[0] <= t <= b[0]:
-            off_rot = _hold_rot_offset(elapsed, hold_len)
-        if b[0] >= t:
+            seg = (i, a, b)
             break
+    if seg is None or t <= keys[0][0]:
+        return lon, lat, hd, 0.0
+    i, a, b = seg
+    # A hold that is followed by a short move (a snap / cut, < 0.8 s) stays
+    # still: its drift offset would have to be released inside that move, and a
+    # 0.02 H offset released in 0.55 s costs 1.8 H/s² of accel — over
+    # PAN_ACCEL. Long holds keep the living drift.
+    nxt_glide = (keys[i + 2][0] - keys[i + 1][0]) if (i + 2 < len(keys)) else 1e9
+    if round(a[0], 4) in holds and nxt_glide < 0.8:
+        return lon, lat, hd, 0.0
+    if round(a[0], 4) in holds:
+        # inside (or at the end of) a hold: local ramp
+        el = max(0.0, t - a[0])
+        hl = max(1e-6, b[0] - a[0])
+        dt = min(_tapered_pan_dt(el, hl), HOLD_DRIFT_MAX_H / max(pan, 1e-9))
+        off_lo = pan * dt * a[3] * 0.92
+        off_la = pan * dt * a[3] * 0.39
+        off_rot = _hold_rot_offset(el, hl)
+        if breath > 1e-9:
+            off_log = -breath * dt          # monotone push in, stops at the hold end
+    else:
+        # a glide: release the offset the previous hold ended with
+        prev = keys[i - 1] if i >= 1 else None
+        if (b[0] - a[0]) < 0.8:
+            # short move: its hold was frozen (see above), so there is no offset
+            # to release — releasing one anyway appeared from nowhere at the
+            # glide start (measured 17.9 H/s² on the 82 s demo).
+            return lon, lat, hd, 0.0
+        if prev is not None and round(prev[0], 4) in holds:
+            hl = max(1e-6, a[0] - prev[0])
+            dt = min(_tapered_pan_dt(hl, hl), HOLD_DRIFT_MAX_H / max(pan, 1e-9))
+            # Release the offset on its own clock, rate-limited: fading it over
+            # the whole glide put a 0.02 H offset into a 0.55 s snap and measured
+            # 0.31 H/s + 1.7 H/s² (over PAN_CAP / PAN_ACCEL). The offset is gone in
+            # |offset| / (0.30 * PAN_CAP) seconds whatever the next move is.
+            lo_off = pan * dt * prev[3] * 0.92
+            la_off = pan * dt * prev[3] * 0.39
+            ro_off = _hold_rot_offset(hl, hl)
+            el2 = max(0.0, t - a[0])
+            # half-cosine release: zero slope at both ends, peak rate
+            # |offset_H| * π / (2 * t_rel) inside a third of the pan cap.
+            # The offset is in DEGREES (rate × seconds × hd), so divide by hd to
+            # get frame heights — using it raw made t_rel 2.2 s on a 0.55 s snap
+            # and the offset stepped 0.018 H at the beat cut.
+            hd_here = max(1e-6, float(a[3]))
+            off_h = abs(pan * dt * 0.92)
+            seg = max(1e-6, b[0] - a[0])
+            t_rel = max(0.50, off_h * math.pi / max(0.60 * PAN_CAP, 1e-9))
+            t_rel = min(t_rel, max(0.50, 0.6 * seg))
+            t_rel_rot = max(0.50, abs(ro_off) * math.pi / max(1.0 * GLIDE_ROLL_PEAK, 1e-9))
+            t_rel_rot = min(t_rel_rot, max(0.50, 0.6 * seg))
+            dec = 0.5 * (1.0 + math.cos(math.pi * min(1.0, el2 / t_rel)))
+            dec_rot = 0.5 * (1.0 + math.cos(math.pi * min(1.0, el2 / t_rel_rot)))
+            off_lo = lo_off * dec
+            off_la = la_off * dec
+            off_rot = ro_off * dec_rot
+            if breath > 1e-9:
+                off_log = -breath * dt * dec
     if off_rot:
         off_rot = math.copysign(min(abs(off_rot), GLIDE_ROLL_MAX_DEG), off_rot)
+    if abs(off_log) > 1e-9:
+        hd = hd * math.exp(off_log)
     return lon + off_lo, lat + off_la, hd, off_rot
 
 
-
-def glide_need(pan_h, zoom_frac):
+def glide_need(pan_h, zoom_frac, zoom_cap=ZOOM_CAP):
     """Minimum glide duration so the ease-curve peak stays inside CAM_SMOOTH caps."""
     t_pan = (pan_h * EASE_PEAK / PAN_CAP) if pan_h > 1e-6 else 0.0
-    t_zoom = (zoom_frac * EASE_PEAK / ZOOM_CAP) if zoom_frac > 1e-6 else 0.0
+    t_zoom = (zoom_frac * EASE_PEAK / zoom_cap) if zoom_frac > 1e-6 else 0.0
     t_acc = math.sqrt(EASE_ACCEL * pan_h / PAN_ACCEL) if pan_h > 1e-6 else 0.0
     return max(GLIDE_MIN, t_pan, t_zoom, t_acc)
 
-def _move_need(plo, pla, phd, nlo, nla, nhd):
+
+def zoom_bands(cuts=(), hook_window=HOOK_ZOOM_WINDOW):
+    """Intervals where ZOOM_CAP_HOOK applies: the hook, then each beat cut."""
+    out = [(0.0, float(hook_window), ZOOM_CAP_HOOK)]
+    for c in cuts or ():
+        c = float(c)
+        if c <= float(hook_window) + 1e-9:
+            continue                       # inside the hook band already
+        out.append((max(0.0, c - TRANS_ZOOM_LEAD), c + TRANS_ZOOM_TAIL, ZOOM_CAP_HOOK))
+    return out
+
+
+def zoom_cap_at(t, cuts=(), hook_window=HOOK_ZOOM_WINDOW):
+    """Zoom-rate cap at time `t` (per second, log-zoom).
+
+    1.40/s inside the hook window and the ±(0.45/0.35) s band of a beat cut,
+    the steady 0.40/s everywhere else.
+    """
+    t = float(t)
+    if t <= float(hook_window) + 1e-9:
+        return ZOOM_CAP_HOOK
+    for c in cuts or ():
+        c = float(c)
+        if c - TRANS_ZOOM_LEAD - 1e-9 <= t <= c + TRANS_ZOOM_TAIL + 1e-9:
+            return ZOOM_CAP_HOOK
+    return ZOOM_CAP
+
+
+def is_fast_zoom(t, cuts=(), hook_window=HOOK_ZOOM_WINDOW):
+    return zoom_cap_at(t, cuts, hook_window) > ZOOM_CAP + 1e-9
+
+
+def _move_need(plo, pla, phd, nlo, nla, nhd, zoom_cap=ZOOM_CAP):
     dlat = abs(nla - pla)
     dlon = min(abs(nlo - plo), 360 - abs(nlo - plo)) * math.cos(math.radians((pla + nla) / 2.0))
-    pan_h = math.hypot(dlat, dlon) / max((phd + nhd) / 2.0, 1e-3)
+    # Normalise the pan at the *tightest* frame of the move, not the mean: the
+    # cap is H/s of the frame on screen, and on a zoom-in glide the same ground
+    # speed is fastest at the end (measured: 0.35 planned → 0.376 actual, over
+    # the Pusan→Incheon hop). Planning on the mean under-books exactly the hops
+    # that dive while they travel.
+    pan_h = math.hypot(dlat, dlon) / max(min(phd, nhd), 1e-3)
     zoom_frac = abs(math.log(max(nhd, 1e-6)) - math.log(max(phd, 1e-6)))
-    return pan_h, zoom_frac, glide_need(pan_h, zoom_frac)
+    return pan_h, zoom_frac, glide_need(pan_h, zoom_frac, zoom_cap=zoom_cap)
 
 
-def plan_glides(targets, total, hook_k=1.7, settle=1.0):
-    """targets: list of (t_arrive, lon, lat, hd). Builds keys + holds honoring GLIDE_MIN and CAM_SMOOTH.
+HOOK_CHAIN_WINDOW = 3.05       # shooting window the multi-shot opening covers
 
-    Hook duration uses log(hook_k) so the ease peak stays ≤ ZOOM_CAP. If later authored
-    arrives would starve a glide, the hook shortens (and hook_k shrinks) rather than
-    blowing the cap. Glide-start keys (g0) are NEVER holds. Same-pose tails do not
-    insert phantom keys (those snapped HOLD_DRIFT back to origin).
+
+def _plan_hook(dests, total, hook_k=1.7, settle=1.0, snap_at=(), hook_cap=ZOOM_CAP):
+    """The synthetic 1.7x opening zoom + the glide plan that follows it.
+
+    `hook_cap` is the zoom-rate allowance for the opening move only
+    (`ZOOM_CAP_HOOK` inside the 0–3 s hook window); the rest of the cut keeps
+    the steady cap.
     """
-    if not targets:
-        raise ValueError('no camera targets')
-    def _as_dest(item):
-        if isinstance(item, dict):
-            return (float(item.get('t', item.get('t0', item.get('t_arrive', 0)))),
-                    float(item['lon']), float(item['lat']), float(item['hd']),
-                    bool(item.get('dive_through')))
-        return (float(item[0]), float(item[1]), float(item[2]), float(item[3]), False)
-    raw = [_as_dest(x) for x in targets]
-    dests = [(t, lo, la, hd) for t, lo, la, hd, _d in raw]
-    dive_at = {round(t, 4) for t, lo, la, hd, d in raw if d}
     # time the next *moving* hop needs — same-pose lines are holds, not hops
-    hook_need_full = glide_need(0.0, abs(math.log(max(hook_k, 1e-6))))
+    hook_need_full = glide_need(0.0, abs(math.log(max(hook_k, 1e-6))), zoom_cap=hook_cap)
     move_t, next_need = dests[-1][0], 0.0
     for d in dests[1:]:
         pan_h, zoom_frac, need = _move_need(dests[0][1], dests[0][2], dests[0][3],
@@ -390,22 +605,84 @@ def plan_glides(targets, total, hook_k=1.7, settle=1.0):
         use_k = hook_k
     else:
         arrive = max(GLIDE_MIN, hook_budget)
-        use_k = min(hook_k, max(1.05, math.exp(ZOOM_CAP * max(arrive, 1e-6) / EASE_PEAK)))
-        arrive = max(arrive, glide_need(0.0, abs(math.log(use_k))))
+        use_k = min(hook_k, max(1.05, math.exp(hook_cap * max(arrive, 1e-6) / EASE_PEAK)))
+        arrive = max(arrive, glide_need(0.0, abs(math.log(use_k)), zoom_cap=hook_cap))
         arrive = min(arrive, max(GLIDE_MIN, move_t - next_need))
         # recompute k to match the (possibly clipped) duration
-        use_k = min(hook_k, max(1.05, math.exp(ZOOM_CAP * max(arrive, 1e-6) / EASE_PEAK)))
+        use_k = min(hook_k, max(1.05, math.exp(hook_cap * max(arrive, 1e-6) / EASE_PEAK)))
     lo, la, hd = dests[0][1], dests[0][2], dests[0][3]
     keys = [(0.0, lo, la, hd * use_k), (arrive, lo, la, hd)]
     holds = {round(arrive, 4)}
+    dests_rest = dests[1:] + [(float(total), dests[-1][1], dests[-1][2],
+                              dests[-1][3])]
+    return keys, holds, dests_rest
 
-    dests_rest = dests[1:] + [(float(total), dests[-1][1], dests[-1][2], dests[-1][3])]
+
+def plan_glides(targets, total, hook_k=1.7, settle=1.0, hook_cap=ZOOM_CAP,
+                fast_cuts=()):
+    """targets: list of (t_arrive, lon, lat, hd). Builds keys + holds honoring GLIDE_MIN and CAM_SMOOTH.
+
+    Hook duration uses log(hook_k) so the ease peak stays ≤ ZOOM_CAP. If later authored
+    arrives would starve a glide, the hook shortens (and hook_k shrinks) rather than
+    blowing the cap. Glide-start keys (g0) are NEVER holds. Same-pose tails do not
+    insert phantom keys (those snapped HOLD_DRIFT back to origin).
+    """
+    if not targets:
+        raise ValueError('no camera targets')
+    def _as_dest(item):
+        if isinstance(item, dict):
+            return (float(item.get('t', item.get('t0', item.get('t_arrive', 0)))),
+                    float(item['lon']), float(item['lat']), float(item['hd']),
+                    bool(item.get('dive_through')), bool(item.get('snap')))
+        return (float(item[0]), float(item[1]), float(item[2]), float(item[3]), False, False)
+    raw = [_as_dest(x) for x in targets]
+    dests = [(t, lo, la, hd) for t, lo, la, hd, _d, _s in raw]
+    dive_at = {round(t, 4) for t, lo, la, hd, d, _s in raw if d}
+    # `snap`: a declared hard transition (turn / contrast). It still costs at
+    # least GLIDE_MIN because a camera cannot teleport, but it takes the whole
+    # budget in one go instead of easing in over a long glide.
+    snap_at = {round(t, 4) for t, lo, la, hd, _d, sn in raw if sn}
+    if hook_k <= 1.0:
+        # The story supplies its own opening shots (a multi-shot hook beat):
+        # start on the first shot's pose instead of synthesising the 1.7x hook
+        # zoom, so the reference's 0.21/0.84/1.66/2.61 s rhythm survives. Each
+        # shot is one eased move over its whole gap — no freeze between them,
+        # and `chain_ease` carries the velocity through the junction keys.
+        keys = [(0.0, dests[0][1], dests[0][2], dests[0][3])]
+        holds = set()
+        consumed = 1
+        while consumed < len(dests) and dests[consumed][0] <= HOOK_CHAIN_WINDOW + 0.05:
+            d = dests[consumed]
+            keys.append((d[0], d[1], d[2], d[3]))
+            consumed += 1
+        holds.add(round(keys[-1][0], 4))
+        dests_rest = dests[consumed:] + [(float(total), dests[-1][1], dests[-1][2],
+                                          dests[-1][3])]
+    else:
+        _hook = _plan_hook(dests, total, hook_k, settle, snap_at, hook_cap=hook_cap)
+        if _hook is None:
+            return [], set()
+        keys, holds, dests_rest = _hook
+    fast_cuts = {round(float(c), 4) for c in (fast_cuts or ())}
     for nt, nlo, nla, nhd in dests_rest:
         pt, plo, pla, phd = keys[-1]
         if nt <= pt + 1e-6:
             continue  # authored arrive is behind the plan (hook overran it)
-        pan_h, zoom_frac, need = _move_need(plo, pla, phd, nlo, nla, nhd)
+        # a hop that lands on a declared cut may whip: the zoom allowance is the
+        # transition cap, so a 2–3x punch fits in the 0.45 s before the cut
+        cap_here = ZOOM_CAP_HOOK if round(nt, 4) in fast_cuts else ZOOM_CAP
+        pan_h, zoom_frac, need = _move_need(plo, pla, phd, nlo, nla, nhd, zoom_cap=cap_here)
         scale = max(phd, nhd, 1e-6) / max(min(phd, nhd), 1e-6)
+        if round(nt, 4) in snap_at and nt - pt > GLIDE_MIN + 0.05:
+            if need <= GLIDE_MIN + 0.05:
+                # a snap keeps the frame alive up to its fast move: the previous
+                # pose stays a hold (living drift), then the move takes GLIDE_MIN
+                keys.append((nt - GLIDE_MIN, plo, pla, phd))
+                keys.append((nt, nlo, nla, nhd))
+                holds.add(round(nt, 4))
+                continue
+            # the move is bigger than a snap can carry without breaking the rate
+            # caps (TRANSITION reports it) — fall through to a normal glide
         if round(nt, 4) in dive_at:
             need = max(need, 0.75 if scale > 4.0 else GLIDE_MIN)
         if pan_h < 1e-4 and zoom_frac < 1e-4:
@@ -433,6 +710,7 @@ def plan_glides(targets, total, hook_k=1.7, settle=1.0):
         uniq[round(k[0], 4)] = k
     keys = [uniq[t] for t in sorted(uniq)]
     return keys, holds
+
 
 def apply_reacts(lon, lat, hd, rot, t, reacts):
     """One-way ease nudge that completes and stays.
@@ -753,10 +1031,26 @@ def destreak_columns(arr, land_min_frac=0.08, win_frac=40, max_delta=22.0):
     return out
 
 
-def build_mercator(src=BM_EQ, cache=MERC_CACHE, size=MERC_W):
-    if os.path.exists(cache) and os.path.getmtime(cache) >= os.path.getmtime(src):
+def build_mercator(src=None, cache=None, size=MERC_W):
+    """Mercator plate at `size` px wide.
+
+    Order: cached mercator → requested/source equirectangular plate → the
+    pinned mercator shipped in `data/basemap_cache/` → cached → pinned.
+    A missing source is no longer fatal: the factory ships a pinned mercator
+    so stills render on a host without the 8k Blue Marble plate.
+    """
+    src = src or BM_EQ
+    cache = cache or MERC_CACHE
+    src_ok = bool(src) and os.path.exists(src)
+    if os.path.exists(cache) and (not src_ok or os.path.getmtime(cache) >= os.path.getmtime(src)):
         Image.MAX_IMAGE_PIXELS = None
         return Image.open(cache).convert('RGB')
+    if not src_ok:
+        if os.path.exists(cache):
+            return Image.open(cache).convert('RGB')
+        if PINNED_MERC and str(PINNED_MERC) != str(cache) and os.path.exists(PINNED_MERC):
+            Image.MAX_IMAGE_PIXELS = None
+            return Image.open(PINNED_MERC).convert('RGB')
     import numpy as np
     Image.MAX_IMAGE_PIXELS = None
     eq = Image.open(src).convert('RGB')
@@ -838,6 +1132,7 @@ def crop_basemap(merc, cam, mode=None):
     does not stretch the dateline column. mode='wrap_b' (default) is B's dateline-wrap +
     round() path used by network/timeline/boundary/story.
     """
+    mode = mode or CROP_MODE.get() or 'wrap_b'
     try:
         from modules.street_stack import maybe_street_crop
         street = maybe_street_crop(cam)
@@ -845,7 +1140,17 @@ def crop_basemap(merc, cam, mode=None):
             return street
     except Exception:
         pass
-    mode = mode or CROP_MODE.get() or 'wrap_b'
+    # Regional plate stack (NASA GIBS, public domain): a city-scale camera is
+    # served by the finest regional plate that fully covers the frame instead
+    # of the 4096 px world plate, which upsampled 65–135× and turned the coast
+    # into stair blocks. `GGT_NO_REGION=1` restores the world plate.
+    try:
+        from modules.basemap_region import maybe_region_crop
+        region = maybe_region_crop(cam, mode=mode)
+        if region is not None:
+            return region
+    except Exception:
+        pass
     if mode == 'legacy_a':
         return _crop_basemap_legacy_a(merc, cam)
     if abs(float(getattr(cam, 'tilt', 0) or 0)) > 0.05:
@@ -971,14 +1276,69 @@ def point_along(pts, frac):
 
 _PROP_CACHE = {}
 
-def load_library_prop(keyword, height=140, yaw=0, with_shadow=True):
-    """Load a models3d library sprite (natural rendered colour + shadow)."""
-    ck = (str(keyword).lower(), int(height), int(round(yaw or 0)), bool(with_shadow))
+
+def tint_prop(img, tint, spec=0.55):
+    """Restrained painted-metal tint that keeps the 3D render's shading.
+
+    The models3d library is baked with Cycles lighting: bright lit faces, soft
+    ambient occlusion, painted specular. Multiplying in *luminance* (not a flat
+    colour fill) keeps that read — the mid-tone lands on the material colour,
+    shadows stay dark, and the brightest faces drift back toward white so a
+    highlight is still a highlight. Only chroma is ours; the volume stays the
+    renderer's.
+    """
+    import numpy as np
+    arr = np.asarray(img.convert('RGBA')).astype(np.float32)
+    rgb, al = arr[:, :, :3], arr[:, :, 3]
+    lum = 0.299 * rgb[:, :, 0] + 0.587 * rgb[:, :, 1] + 0.114 * rgb[:, :, 2]
+    body = lum[al > 40]
+    mid = float(np.percentile(body, 62)) if body.size else 200.0
+    gain = lum / max(mid, 1.0)
+    t = np.array(tint, np.float32)
+    col = t[None, None, :] * gain[:, :, None]
+    hi = np.clip((lum - 200.0) / 55.0, 0.0, 1.0)[:, :, None] ** 1.25
+    col = col * (1.0 - hi * float(spec)) + 255.0 * (hi * float(spec))
+    out = np.dstack([np.clip(col, 0, 255), al])
+    return Image.fromarray(out.astype(np.uint8), 'RGBA')
+
+
+def trim_to_body(img, th=140, pad=0.22):
+    """Crop a render to its opaque body so `w` means the prop's width.
+
+    The models3d plates are 512² with the model ~40 % of the frame and a wide,
+    faint baked shadow: `getbbox()` (alpha > 0) kept that margin, so a prop
+    declared 20 %W drew a model at 9 %W (measured on the stage-2 carrier).
+    """
+    import numpy as np
+    a = np.asarray(img.convert('RGBA').split()[-1])
+    ys, xs = np.where(a > th)
+    if not len(xs):
+        return img
+    x0, x1, y0, y1 = int(xs.min()), int(xs.max()) + 1, int(ys.min()), int(ys.max()) + 1
+    p = int(round(max(x1 - x0, y1 - y0) * float(pad)))
+    return img.crop((max(0, x0 - p), max(0, y0 - p),
+                     min(img.width, x1 + p), min(img.height, y1 + p)))
+
+
+def load_library_prop(keyword, height=140, yaw=0, with_shadow=True, tint=True):
+    """Load a models3d library sprite: rendered shading + material tint + shadow."""
+    ck = (str(keyword).lower(), int(height), int(round(yaw or 0)), bool(with_shadow),
+          bool(tint))
     if ck in _PROP_CACHE:
         return _PROP_CACHE[ck]
+    material = None
+    if tint:
+        try:
+            from .asset_registry import prop_material
+            material = prop_material(keyword)
+        except Exception:
+            material = None
     try:
         import anim
         spr = anim.library_sprite(keyword, w=height, yaw=yaw, with_shadow=with_shadow)
+        if material:
+            spr = tint_prop(spr, material[1], material[2])
+        spr = trim_to_body(spr)
         _PROP_CACHE[ck] = spr
         return spr
     except Exception:
@@ -1032,6 +1392,9 @@ def load_library_prop(keyword, height=140, yaw=0, with_shadow=True):
         canvas = canvas.crop(bbox)
     sc = height / max(1, canvas.height)
     canvas = canvas.resize((max(1, int(canvas.width * sc)), max(1, int(canvas.height * sc))), Image.BILINEAR)
+    if material:
+        canvas = tint_prop(canvas, material[1], material[2])
+    canvas = trim_to_body(canvas)
     _PROP_CACHE[ck] = canvas
     return canvas
 

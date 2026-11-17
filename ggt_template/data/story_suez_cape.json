@@ -33,7 +33,11 @@
           "routes": [
             "gulf_to_suez"
           ],
-          "highlight": "hormuz"
+          "highlight": "hormuz",
+          "stops": {
+            "gulf_to_suez": "alexandria",
+            "gulf_to_cape": "cape_town"
+          }
         },
         {
           "engine": "rings",
@@ -67,7 +71,11 @@
             "gulf_to_suez",
             "gulf_to_cape"
           ],
-          "highlight": "suez_canal"
+          "highlight": "suez_canal",
+          "stops": {
+            "gulf_to_suez": "alexandria",
+            "gulf_to_cape": "cape_town"
+          }
         }
       ]
     },
@@ -95,7 +103,11 @@
             "gulf_to_suez",
             "gulf_to_cape"
           ],
-          "highlight": "cape_of_good_hope"
+          "highlight": "cape_of_good_hope",
+          "stops": {
+            "gulf_to_suez": "alexandria",
+            "gulf_to_cape": "cape_town"
+          }
         },
         {
           "engine": "stamp",
@@ -128,7 +140,11 @@
           "routes": [
             "gulf_to_suez",
             "gulf_to_cape"
-          ]
+          ],
+          "stops": {
+            "gulf_to_suez": "alexandria",
+            "gulf_to_cape": "cape_town"
+          }
         },
         {
           "engine": "medallion",

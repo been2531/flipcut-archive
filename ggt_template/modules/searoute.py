@@ -374,6 +374,22 @@ def screen_ocean_mask(cam, scale=0.5):
     hit = _MASK_CACHE.get(key)
     if hit is not None:
         return hit
+    hw, hh = int(W * scale), int(H * scale)
+    # A regional plate carries the real coastline (NE 10m) at this scale; the
+    # 4096 px world plate classified Wolmido as open sea. Prefer the plate.
+    try:
+        from .basemap_region import maybe_region_crop
+        _plat = maybe_region_crop(cam)
+    except Exception:                                            # noqa: BLE001
+        _plat = None
+    if _plat is not None:
+        small = _plat if _plat.size == (hw, hh) else _plat.resize((hw, hh), Image.BILINEAR)
+        px = np.asarray(small).astype(np.int16)
+        mask = _ocean_from_rgb(px[:, :, 0], px[:, :, 1], px[:, :, 2])
+        if len(_MASK_CACHE) > 12:
+            _MASK_CACHE.clear()
+        _MASK_CACHE[key] = mask
+        return mask
     if _MERC_ARR is None or int(_MERC_ARR.shape[1]) != size:
         # Must match live merc width: cam.Xc / axis_k live in MERC_SIZE space.
         # Using the harvest 4096 merc here tiles false ocean columns onto land
@@ -382,7 +398,6 @@ def screen_ocean_mask(cam, scale=0.5):
         _MERC_ARR = np.asarray(build_mercator(size=size, cache=cache))
         _MASK_CACHE.clear()
     merc = _MERC_ARR
-    hw, hh = int(W * scale), int(H * scale)
     xs = (np.arange(hw) + 0.5) / scale
     ys = (np.arange(hh) + 0.5) / scale
     XX, YY = np.meshgrid(xs, ys)

@@ -1,0 +1,148 @@
+# SCHEMA.md — `story_v2.json` 작성 규격 (Grok 봇 → v2core CLI)
+
+이 문서는 **작성자(봇)와 검사기(`v2core/schema.py`) 사이의 계약**입니다. 봇은 주제만 받아
+아래 형식의 `story_v2.json` 한 개를 쓰고, 그 뒤는 파이썬이 0토큰으로 검증·QC·렌더합니다.
+
+```
+봇: story_v2.json 작성
+ → python3 ggt.py validate <ep>      # 형식 오류(코드) 반환, 통과해야 다음
+ → python3 ggt.py mix <ep>           # 보이스 + 이벤트 SFX, -14 LUFS
+ → python3 ggt.py qc <ep>            # 19개 실측 게이트
+ → python3 ggt.py render <ep> --start 0 --end 450   # 프레임(+ --join 시 mp4)
+```
+
+## 1. 최상위
+
+| 키 | 필수 | 형식 | 의미 |
+|---|---|---|---|
+| `id` | 권장 | str | 에피소드 식별자 |
+| `title` | 권장 | str | 내부 제목 |
+| `format` | – | `"60s"` / `"80s"` | 목표 길이 표기(게이트는 `ref_stats`를 우선) |
+| `total_hint` | – | float | 예상 총 길이(초) |
+| `cam_range` | – | `"authored"` \| `[lo, hi]` | 카메라 hd 압축 범위. 원본과 다른 스케일이면 `"authored"` |
+| `projection.xs` | – | 0.4–3.0 | 수평 배율(원본이 세로 화각 같은데 론을 더 담는 경우 1.4~1.5) |
+| `grade.land` / `grade.sea` | – | `[r,g,b]` 0–255 | 판 색조. 지역에 맞게(정글=녹색, 사막=황갈) |
+| `cam_policy` | – | dict | 카메라 리듬 상수(`long_hold_s`, `sub_gap_s`, `sub_dist_max_h`, `burst_max`, `target_dv`) |
+| `subjects` | – | [str] | 이 에피소드의 주체 지역. `FILL_CONTEXT`가 채색을 허용하는 근거 |
+| `ref_stats` | – | dict | 레퍼런스 실측값. 있으면 QC가 이 값을 기준으로 판정 |
+| `time_aligned` | – | bool | true면 비교 시트가 같은 시각을 본다 |
+| `basemap.plates` | – | [str] | 사용할 판 이름(현재 `darien_*`, `uk_*`, `world_z4`) |
+| `beats` | **필수** | [beat] | 아래 |
+
+`ref_stats` 예: `{"duration":60.0,"words":184,"wpm":183,"hard_cuts":5,"zoom_range_x":210,
+"moves_per_10s":2.7,"cut_times":[22.93,...],"wpm_windows":[[0,204],...]}` — 없으면 UK 기준값이 쓰인다.
+
+## 2. beat
+
+| 키 | 필수 | 형식 | 의미 |
+|---|---|---|---|
+| `id` | **필수** | str (유일) | 비트 식별자 |
+| `role` | – | `hook`/`setup`/`turn`/`payoff`/… | 연출상 역할 |
+| `say` | – | str | 내레이션 전체 문장(합성용) |
+| `clauses[]` | **필수** | `{say, cap}` | 한 clause ≤ 3.5초, `cap` ≤ 6단어 |
+| `cam` | **필수** | 아래 | 구도 |
+| `plate` | – | `{state, fills[]}` | 판 상태/지역 채색 |
+| `overlays[]` | – | [overlay] | 장치들 |
+
+### cam
+
+```json
+"cam": {"lon": -79.5, "lat": 8.6, "hd": 4.6, "transition": "glide"}
+"cam": {"moves": [[0.0, -148.0, 62.0, 11.0], [1.05, -144.0, 58.0, 40.0],
+                  [2.45, -126.0, 40.0, 84.0], [4.0, -100.0, 16.0, 118.0]]}
+```
+* `moves[i] = [t, lon, lat, hd(, ease)]`, `t`는 **비트 시작 기준 초**, 그 시각이 "도착"이다.
+* `ease`: `glide`(기본) · `hold`(그 자리 유지) · `cut`/`hard`(하드 컷; `ref_stats.hard_cuts` 예산 안에서만).
+* `hd` = 세로 화각(도). 작을수록 확대. 원본의 줌 범위(예: 210배)를 그대로 쓰려면 `cam_range: "authored"`.
+
+## 3. plate
+
+```json
+"plate": {"state": "sat",
+          "fills": [{"region": "North America", "col": "#5EC8F6", "a": 2.95, "b": 5.9,
+                     "alpha": 0.62, "why": "REF t=03.40 s floods the north"}]}
+```
+* `state`: `sat` · `night` · `pastel` · `flash` · `inverse` · `blueprint` · `sepia` · `dark`
+  (마지막 4개는 v1 판 룩을 그대로 쓴다. 알 수 없는 값은 기본 그레이드로 렌더되고 경고만 낸다.)
+* `fills[]`: `region`은 Natural Earth 이름(국가) 또는 `"Country|Province"`(admin-1).
+  `a`/`b`는 비트 시작 기준 초. **a<0이면 앞 비트에서 승계**하는 채색이다.
+  `why`가 없어도 되지만, 주체/발화/타깃/승계 중 어느 것도 해당하지 않으면 `FILL_CONTEXT`가 막는다.
+
+## 4. overlay 종류
+
+모든 overlay: `kind`(필수), `a`(비트 시작 기준 초, 기본 0), `b`(종료 초; 없으면 에피소드 끝까지 유지 → **꼭 지정**),
+`pos: [x,y]`(화면 비율) 또는 `geo: [lon,lat]` 중 하나.
+
+| kind | 필수 필드 | 선택 | 설명 |
+|---|---|---|---|
+| `wordmark` | `text` | `size_h`, `col`, `bleed`, `glow` | 초대형 세리프. 폭은 항상 0.88W 이하로 클램프 |
+| `display` | `text` | `size_h`, `col` | 중간 크기 세리프 문구 |
+| `number` | `text` | `size_h`, `chip` | 숫자 카르투슈 |
+| `label` | `text` (+`region` 권장) | `fs`, `leader` | 지역명. 폴리곤 안 배치 시도 → 밀리면 리더선 |
+| `capital` | `text`, `geo` | `region` | 수도 점 + 이름 |
+| `chip` | `text` | `pos` | 그라데이션 알약 라벨 |
+| `quote` | `text` | `pos` | 인용(지도 위 타이포) |
+| `flag_card` | `flag` | `size_w`, `crown` | 국기 카드 (`flags/<name>.png`) |
+| `hex_badge` | `size_w` (0.05–0.6) | `col`, `icon`(`crown`/`passport`/`guard`) | 육각 메달리온 |
+| `prop` | `icon` | `h`, `col`, `yaw` | 3D 프롭. `icon`은 `tank` / `model:car_sedan` / `extrude:ship` / `art:<fluent이름>` |
+| `blast` | – | `look`(`explosion`/`smoke`/`fire`/`spark`), `size` | 폭발·연기·불꽃·스파크 아님: 시퀀스 애니메이션 |
+| `eyes` | – | `size` | 만화 눈 장치 |
+| `crowd` | – | `n`, `h` | 인파 클러스터 |
+| `route` | `pts` (≥2) | `w`, `col`, `dash`, `glow`, `reveal`, `gap{lonlat,size}`, `dots` | 경로선. `gap`은 끊긴 지점의 X 표시 |
+| `measure` | `pts`(2점) | `text`, `w` | 거리 화살표 + 회전 라벨 |
+| `danger` | – | `geo`, `r`, `skull_h`, `col` | 붉은 위험지대 + 해골 |
+| `flash` | – | `a`/`b` (짧게) | 판 전환 섬광 |
+| `inset` | `src` | `size`, `aspect`, `pos`/`geo` | **실사·자료 인서트**(육각 프레임). `src`는 `assets/` 기준 경로(예: `graphics/fundy_minas_nasa.jpg`) |
+| `archive` | `src` | `size`, `aspect`, `tilt` | **사료 사진 카드**(흰 프레임, 기울기, 그림자) |
+
+### 예시 (인서트 + 3D 프롭 + 사료 카드)
+
+```json
+{"kind": "inset",   "src": "graphics/fundy_minas_nasa.jpg", "size": 0.62, "aspect": 112, "pos": [0.5, 0.47], "a": 0.2, "b": 1.9}
+{"kind": "archive", "src": "portraits/cut/macarthur_nara_6233761_cut.png", "size": 0.46, "tilt": -4.5, "pos": [0.5, 0.40], "a": 0.3, "b": 2.0}
+{"kind": "prop",    "icon": "model:car_sedan", "h": 0.115, "pos": [0.34, 0.46], "a": 0.1, "b": 1.9}
+{"kind": "blast",   "look": "explosion", "size": 0.22, "pos": [0.5, 0.72], "a": 1.2, "b": 2.0}
+```
+
+## 5. 검사기가 돌려주는 오류 코드 (`validate`)
+
+`E_ROOT` `E_BEATS` `E_BEAT` `E_BEAT_ID` `E_BEAT_DUP` `E_CAM` `E_CAM_KEY` `E_MOVE` `E_MOVE_T`
+`E_MOVE_GEO` `E_MOVE_EASE` `E_CLAUSES` `E_CLAUSE_SAY` `E_CAPTION_WORDS` `E_OV_KIND` `E_OV_TEXT`
+`E_OV_ROUTE` `E_OV_MEASURE` `E_OV_SRC` `E_OV_ICON` `E_OV_FLAG` `E_OV_A` `E_OV_WINDOW` `E_OV_SIZE`
+`E_PLATE_STATE`(→경고로 완화) `E_GRADE` `E_PROJECTION` `E_CAM_RANGE` `E_TOTAL`
+경고: `W_PLATE_STATE` (알 수 없는 판 상태 — 기본 그레이드로 렌더됨)
+
+## 6. QC 게이트 19종 (모두 실측, `qc_v2.py`)
+
+| 게이트 | 무엇을 재나 | 한계 |
+|---|---|---|
+| `WPM_BAND` | 10초 창 발화 속도 vs 레퍼런스 창 | ±30 WPM, 90% 이상 창 |
+| `CLAUSE_MAX` | 가장 긴 clause | ≤ 3.5 s |
+| `EVENT_GAP` | 시각적 이벤트 사이 간격 | ≤ 3.2 s |
+| `LAYER_MIN` | 렌더 프레임의 레이어 수 | ≥ 5 (첫 1.25 s 제외) |
+| `HOLD_ALIVE` | 정지 구간 카메라 크리프 | 0.008–0.10 H/s, 정지샘플 <5% |
+| `CAM_BURST` | 무브 밀도·버스트 길이·이동비중·줌범위·롤 | 2.0–5.5/10s, 0.35–1.25s, 14–36%, ≤4.5x(UK) |
+| `ZOOM_BAND` | 줌률 | steady ≤90 %/s, whip ≤600 %/s |
+| `CAM_FLOW` | 프레임간 겉보기 이동/줌 점프/키 스냅 | 3.0 px/f², 1.5 %/f, 3.0 px |
+| `TEXT_LOCK` | 글자 텔레포트 | 0 px(6 px 이하) |
+| `CAPTION_BOX` | 캡션 위치·크기·길이 | y 71.4 %H, cap 2.42 %H, ≤6단어 |
+| `SILENCE_ZERO` | 첫 단어/캡션 지연 | ≤0.15 s / ≤0.1 s |
+| `PAUSE_BAND` | 최대 침묵 | ≤0.9 s(0.25s 미만 비중 ≤0.4) |
+| `PLATE_TURN` | 판 전환 수 vs 하드컷 예산 | 하드컷 ≤ `ref_stats.hard_cuts` |
+| `TEXT_DWELL` | 요소별 실제 노출 초(30fps 리플레이) | 라벨 1.30 s 등, 캡션 0.70 s |
+| `MIX_HEADROOM` | 피크/LUFS | peak ≤0.97, −14±0.5 LUFS |
+| `FILL_CONTEXT` | 채색 근거 | 위반 0 |
+| `PLATE_PAD` | 판이 못 덮는 프레임(단색 채움) | 0 (안티메리디안 래핑 포함) |
+| `SAFE_MARGIN` | 프레임 밖으로 잘린 글리프 | 0 |
+| `SFX_LAYER` | 이벤트 SFX 밀도 | 4–20개/10s, −14 LUFS |
+
+## 7. 작성 규칙 (게이트가 직접 재는 것들)
+
+1. **비트당 카메라 키 1~4개**, 키 간격 ≥ 0.6 s, 이동은 "정지 → 0.6~0.9 s 버스트" 문법.
+   긴 홀드는 2.4 s마다 서브버스트로 나뉜다(`cam_policy`로 조정).
+2. **캡션은 6단어 이하**, 비트 시작과 함께(≤0.1 s). 침묵 0.9 s 초과 금지.
+3. **판 전환은 예산 안에서**: `ref_stats.hard_cuts`(원본 실측) ≤ 기본 2회.
+4. **채색은 근거가 있을 때만**: 주체 지역 / 그 비트에서 말한 이름 / 오버레이 타깃 / 앞 비트 승계(a<0) / `why`.
+5. **워드마크·디스플레이는 0.88 W를 넘지 않는다**(자동 클램프). 의도적으로 화면을 넘기려 해도 잘리지 않는다.
+6. **모든 오버레이는 `b`를 준다.** 없으면 에피소드 끝까지 남는다.
+7. **인서트 사진은 `assets/` 안의 파일**이어야 한다(라이선스가 기록된 자산만).

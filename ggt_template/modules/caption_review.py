@@ -21,6 +21,7 @@ STOP = {
 }
 DANGLING_END = {'of', 'the', 'a', 'an', 'and', 'or'}
 MEASURES = {'capacity', 'traffic', 'data', 'cables', 'internet'}
+CAPTION_STROKE = 2  # modules.story._apply_captions draws the band at stroke=2
 NUM_RE = re.compile(r'(\d+(?:,\d{3})*(?:\.\d+)?)')
 WORD_RE = re.compile(r"[A-Za-z0-9%]+")
 
@@ -124,10 +125,10 @@ def load_locked_text(pilot_dir: Path) -> dict:
     }
 
 
-def best_narration(joined: str, locked: dict, a: float, b: float) -> str:
+def best_narration(joined: str, locked: dict, a: float, b: float, beats=None) -> str:
     mid = (float(a) + float(b)) / 2.0
     beat_line = ''
-    for beat in locked.get('beats') or []:
+    for beat in list(beats if beats is not None else (locked.get('beats') or [])):
         t0, t1 = float(beat.get('t0') or 0), float(beat.get('t1') or 0)
         if t0 - 0.35 <= mid <= t1 + 0.35 or not (b < t0 or a > t1):
             beat_line = str(beat.get('line') or '')
@@ -152,9 +153,28 @@ def _number_supported(num: str, locked: dict) -> bool:
     return num in blob
 
 
-def check_captions(captions, locked: dict, *, fs: int = 80, max_px: int | None = None) -> dict:
-    """Return {ok, findings, rows}. findings are blocking strings."""
-    max_px = W - 48 if max_px is None else int(max_px)
+def check_captions(captions, locked: dict, *, fs: int = 80, max_px: int | None = None,
+                   beats=None) -> dict:
+    """Return {ok, findings, rows}. findings are blocking strings.
+
+    Width is measured the way `extras.draw_kinetic` paints the band: the caption
+    is wrapped by `extras.caption_lines` inside the safe area (at most two
+    lines), so an authored one-liner that the renderer breaks in two is not an
+    overflow. `beats` overrides the beat timeline used to tie a caption to its
+    shot; `make_episode` passes the narration-retimed beats, because the times
+    stored in `story.json` are the pre-narration design and no longer line up
+    with the captions the plan actually carries.
+    """
+    from .extras import caption_lines
+    from .core import SAFE_X0, SAFE_X1
+    if max_px is None:
+        # The hard limit is the safe band itself. draw_kinetic wraps at 16 px
+        # inside it as a comfort margin and then draws the one-line sprite when
+        # the wrap yields nothing (e.g. 960 px on a 972 px band), which stays
+        # inside the safe area — so review measures the band, not the shave.
+        max_px = (SAFE_X1 - SAFE_X0)
+    max_px = int(max_px)
+    beat_list = list(beats if beats is not None else (locked.get('beats') or []))
     findings = []
     rows = []
     claim_blob = ' '.join(locked.get('claims_norm') or [])
@@ -166,6 +186,10 @@ def check_captions(captions, locked: dict, *, fs: int = 80, max_px: int | None =
         explicit_nar = str(item[3]).strip() if len(item) > 3 and item[3] else ''
         joined = join_caption(text)
         lns = lines_of(text)
+        if len(lns) <= 1 and joined:
+            # draw_kinetic wraps a long one-liner inside the safe area, so review
+            # the lines the band will actually paint, not the authored string.
+            lns = caption_lines(joined, int(fs), max_px)
         row = {
             'a': a, 'b': b, 'text': text, 'joined': joined, 'lines': lns,
             'ok': True, 'notes': [],
@@ -183,8 +207,11 @@ def check_captions(captions, locked: dict, *, fs: int = 80, max_px: int | None =
             row['notes'].append(f'incomplete phrase ends with {last!r}')
             findings.append(f'CAPTION incomplete {a:.2f}-{b:.2f}: {joined!r} ends with {last!r}')
 
-        for ln in lns:
-            spr = text_sprite(ln, size=int(fs), col=WHITE, stroke=6)
+        for ln in (lns or [joined]):
+            # Measured with the band's own stroke (story._apply_captions draws
+            # the caption at stroke=2). A thicker probe stroke reported lines the
+            # renderer paints inside the safe area as overflow.
+            spr = text_sprite(ln, size=int(fs), col=WHITE, stroke=CAPTION_STROKE)
             if spr.size[0] > max_px:
                 row['ok'] = False
                 row['notes'].append(f'line too wide ({spr.size[0]}px > {max_px}px): {ln!r}')
@@ -234,12 +261,12 @@ def check_captions(captions, locked: dict, *, fs: int = 80, max_px: int | None =
                     f'CAPTION narration {a:.2f}-{b:.2f}: {explicit_nar!r} is not in the locked script'
                 )
         else:
-            narration = best_narration(joined, locked, a, b)
+            narration = best_narration(joined, locked, a, b, beats=beat_list)
         row['narration'] = narration
         overlap = content_words(joined) & content_words(narration)
         beat_hit = False
         mid = (a + b) / 2.0
-        for beat in locked.get('beats') or []:
+        for beat in beat_list:
             t0, t1 = float(beat.get('t0') or 0), float(beat.get('t1') or 0)
             if b < t0 or a > t1:
                 continue
@@ -351,9 +378,10 @@ def check_reveal_timing(captions, elements=None, hz=50.0) -> list[str]:
     return findings
 
 
-def review_pilot(pilot_dir, captions, still_times=None, *, fs=80, elements=None) -> dict:
+def review_pilot(pilot_dir, captions, still_times=None, *, fs=80, elements=None,
+                 beats=None) -> dict:
     locked = load_locked_text(pilot_dir)
-    report = check_captions(captions, locked, fs=fs)
+    report = check_captions(captions, locked, fs=fs, beats=beats)
     reveal_findings = check_reveal_timing(captions, elements=elements)
     if reveal_findings:
         report['findings'] = list(report.get('findings') or []) + reveal_findings
@@ -361,7 +389,8 @@ def review_pilot(pilot_dir, captions, still_times=None, *, fs=80, elements=None)
     for row in report['rows']:
         row['t_shot'] = pick_shot(row['a'], row['b'], still_times)
         if not row.get('narration'):
-            row['narration'] = best_narration(row['joined'], locked, row['a'], row['b'])
+            row['narration'] = best_narration(row['joined'], locked, row['a'], row['b'],
+                                              beats=beats)
     report['still_times'] = list(still_times or [])
     report['reveal'] = 'checked'
     return report

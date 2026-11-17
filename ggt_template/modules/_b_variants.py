@@ -137,7 +137,11 @@ def sheet_row(images, labels, dest, title=''):
     sheet = Image.new('RGB', (pad + n * (tw + pad), top + th + 36), (12, 14, 18))
     d = ImageDraw.Draw(sheet)
     try:
-        f = ImageFont.truetype('/usr/share/fonts/truetype/sand-box/google/Roboto/Roboto-VariableFont_wdth,wght.ttf', 28)
+        try:
+            from ..paths import roboto as _roboto
+        except Exception:
+            from paths import roboto as _roboto
+        f = ImageFont.truetype(_roboto('regular'), 28)
     except Exception:
         f = ImageFont.load_default()
     d.text((sheet.width // 2, 16), title, fill=(240, 240, 240), font=f, anchor='mt')

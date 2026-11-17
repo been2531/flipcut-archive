@@ -99,8 +99,8 @@ These rows are filled on purpose: the implementation is `NOT HARVESTED`, and the
 | X1 | Esri / Google Earth 3D tiled basemap, copied satellite grain | ref4 attribution; GGT Tibet `yCNSI_EUDow`, Darien `ulmKClgP85g`, Dingo `iZS0b9U9UPs` often live-action or GE 3D | **NOT HARVESTED** — stay on EOX S2-2016 / Blue Marble / Natural Earth via `core.build_mercator` / `crop_basemap` | `NO_ESRI_TILES` | `QA/harvest_proof/camera_copy_t4.0.jpg` (factory mercator, not GE tiles) | `QA/harvest_proof/camera_ours_t4.0.jpg` (factory mercator, not GE tiles) |
 | X2 | Raise `ZOOM_CAP` above 40 %/s or `PAN_CAP` above 0.35 H/s to match ref4 peaks | ref4 published peaks exceed factory caps | **NOT HARVESTED** — copy dive *shape*, stretch duration | `CAM_SMOOTH` (`ZOOM_CAP`, `PAN_CAP`) | any demo (QC `n_block=0`) | any demo (QC `n_block=0`) |
 | X3 | Hold-zoom ratio > 1.22 | lesson ah; some GGT holds (Märket `hold_ratio_max=1.674` is ref behaviour we do not copy) | **NOT HARVESTED** | `HOLD_ZOOM` (ratio ≤ 1.22) | `QA/harvest_proof/label_copy_t4.0.jpg` | `QA/harvest_proof/label_ours_t4.0.jpg` |
-| X4 | Tilted country ribbons / along-the-line slanted labels (4–6°) | ref1 GGT pack LAYOUT (O96 etc. Title Case ribbon tilted 4–6° or italic −25…−35°) | **NOT HARVESTED** — user ROT / t881u; labels stay 0° | `NO_TILTED_LABELS`, `ROT` | `QA/harvest_proof/network_copy_t6.8.jpg` (upright type) | `QA/harvest_proof/network_ours_t6.8.jpg` (upright type) |
-| X5 | Leader lines / anchor dots | seen on some master-sheet callouts; user t892u forbids | **NOT HARVESTED** | `NO_LEADER_LINES` | factory labels have no leaders (any label proof frame) | factory labels have no leaders (any label proof frame) |
+| X4 | Tilted country ribbons / along-the-line slanted labels (4–6°) | ref1 GGT pack LAYOUT (O96 etc. Title Case ribbon tilted 4–6° or italic −25…−35°); recent UK t≈49 "Ireland" | **BOUNDED, 2026-11-15** — ribbons still forbidden; a *place name* may be set as rotated serif type (`MapLabel(angle_deg, style='text')`, row R2) | `TILT_LABEL` (8–42°, place names only, ≤1 per clip); `NO_TILTED_LABELS` still blocks `tilt_label`/`rotate_label` ribbons | `QA/hook_proof/tilt_label.jpg` | `QA/harvest_proof/network_ours_t6.8.jpg` (upright pill labels unchanged) |
+| X5 | Leader lines / anchor dots | seen on some master-sheet callouts; user t892u forbids; recent UK t≈34 icon badges on stands | **BOUNDED, 2026-11-15** — only an `IconBubble` stand may carry one (row R4) | `ICON_BUBBLE` (2–5 px stroke, 40–420 px, ≤3); `NO_LEADER_LINES` still blocks any other element | `QA/hook_proof/icon_bubble.jpg` | factory labels have no leaders (any label proof frame) |
 | X6 | Coggnize watermark | ref2 / ref3 / ref4 channel bug | **NOT HARVESTED** | `NO_COGGNIZE_WM` | all factory frames (no watermark) | all factory frames (no watermark) |
 | X7 | Whip-blur transitions | published `whip_blur=0` on ref4; some GGT entrance_styles count `flash_or_whip` | **NOT HARVESTED** | `NO_WHIP_BLUR` | `QA/harvest_proof/camera_copy_t4.0.jpg` (legal glide, no whip) | `QA/harvest_proof/camera_ours_t4.0.jpg` (legal glide, no whip) |
 | X8 | 3D people counts | Bible count grids in other channels use 3D figures; house rule = flat silhouettes | **NOT HARVESTED** as 3D — `extras._person` is a flat head+body | `NO_3D_PEOPLE`, `COUNT_GRID` | `QA/harvest_proof/label_copy_t4.0.jpg` | `QA/harvest_proof/label_ours_t4.0.jpg` |
@@ -205,6 +205,48 @@ Floors from `QA/b_work/metrics.json`:
 - Story t4: OSM+S2 street stack at hd=0.016, camera (129.862, 32.775).
 
 Sheets: `QA/{network,timeline,boundary,story}_copy_vs_ref.jpg`.
+
+## 2026-11-15 — recent Shorts devices (R1–R8, `modules/refdevices.py`)
+
+Recorded 2026-11-15 KST. Source: the last eight uploads of `@GeoGlobeTales`
+(`work/ggt_recent_shorts_analysis.md`, 28 captured frames). The 51-row sheet above
+describes one map grammar; these eight devices live *outside* it and are what the
+last month of reference Shorts added. Every row is implemented in a factory
+module, wired through `story.call_module`, and bounded by a measured QC gate.
+
+Proof frames: `QA/hook_proof/<slug>.jpg` (1080×1920 stills from
+`modules.demo_render.render_still`), sheet `QA/hook_proof/_sheet.jpg`,
+regenerable with `python3 QA/hook_upgrade_proof.py`.
+
+| # | Technique | Ref + timestamp | Implementation | QC rule | Proof |
+|---|---|---|---|---|---|
+| R1 | Oversized serif country wordmark as the hook, letters locked in the map plane so the camera dives *between* them | UK `X4xOSvcREyI` t≈0–8 | `refdevices.WordmarkHook` (Playfair Display Black, cream, soft glow, per-line dx/dy, `reline` redraws the coastline over the letters, k = hd_ref/hd) | `WORDMARK_SERIF`, `WORDMARK_SIZE` (≥42 % W), `WORDMARK_WORDS`, `WORDMARK_CAPTION`, `WORDMARK_EDGE`, `FONT_LICENSE` | `hook_proof/wordmark_wide.jpg`, `wordmark_dive.jpg` |
+| R2 | Serif place name rotated along the landform (not a 0° pill) | UK t≈49 "Ireland"; Congress `ZwZo-3ZLbA4` "Congressmen" | `extras.MapLabel(angle_deg=…, style='text', font='playfair_…')` | `TILT_LABEL` (8–42°, place name only, `style='text'`, ≤1 per clip) | `hook_proof/tilt_label.jpg` |
+| R3 | Hand-drawn yellow marker ellipse around a word | Congress ≈0:07 | `refdevices.MarkerOval` (jittered two-pass stroke + optional `Caveat` label) | `TILT_LABEL` sibling: drawn box recorded, marker window bounded to its beat | `hook_proof/marker_oval.jpg` |
+| R4 | Circular icon badge on a thin leader stand | UK t≈34 | `refdevices.IconBubble` (field disc + white glyph from `assets/icons`, ring, 3 px stand + dot) | `ICON_BUBBLE` (d 90–150, stroke 2–5, stand 40–420, ≤3, icon must be a library file) | `hook_proof/icon_bubble.jpg` |
+| R5 | Small clean flag card beside the filled country | UK t≈16 | `refdevices.FlagCard` (white border, tilt, shadow; `load_flag` + KR/KP added) | `FLAG_CARD` (w 108–195, needs a visible fill of the same country) — relaxes `NO_FLAG_CARD` for this case only | `hook_proof/flag_card.jpg` |
+| R6 | White-framed archive photo card: tilt, slide, motion-blur ghosts, shadow, optional marker oval | Congress ≈0:07–0:12 | `refdevices.ArchivePhotoCard` | `ARCHIVE_CARD` (W 28–58 %, |tilt| ≤16°, library image, ≥30 px entry travel) | `hook_proof/archive_card.jpg` |
+| R7 | Bloom post pass (neon outline / route glow) | Dingo `iZS0b9U9UPs` t≈0:06–0:12; time-zone band outlines `v2SCcxmWckI` | `refdevices.Bloom` (highlight threshold → downsampled blur → additive) + `NeonLine` for a glowing route/fence | `BLOOM` (bright-band lift 1.5–30 %, dark-half haze ≤6 %) | `hook_proof/bloom_on.jpg` vs `bloom_off.jpg` |
+| R8 | Plate swap: flat sand / sepia archive map / blueprint grid | Dingo t≈0:22; New Orleans `iaeYlPNeZio` t≈0:28; Congress t≈0:21 | `basemap_style.paint_sand/paint_sepia/paint_blueprint` + `refdevices.PlateStyle` (per-beat cross-fade); smooth vector-sampled coast (`crop_land_mask_smooth`) | `PLATE_STYLE` (mean Δ ≥ 8 vs un-plated; `WARN` below hd 6°) | `hook_proof/plate_sand.jpg`, `plate_sepia.jpg`, `plate_blueprint.jpg` |
+
+The R rows are deliberately outside the declared-technique contract
+(`reference_applied.parse_harvest_trace` still reads 51 harvestable + 9 forbidden
+rows): they are a *device library*, and what keeps them honest is the measured QC
+gate per row plus `QA/hook_gates_proof.py` (20/20 gates fire on a defect case),
+not a per-shot declaration. `story.json` still marks them by module, and
+`QC_RULES.md` carries the numbers.
+
+Careful notes recorded from the work:
+
+- The plates are *illustrations*: `crop_land_mask` point-samples a 4096-px world
+  raster, so at a 6° camera the coast arrives as 15-px stair steps. `paint_sand`
+  and `paint_blueprint` therefore use `crop_land_mask_smooth` (blur-then-threshold,
+  radius follows `cam.k`), and `PLATE_STYLE` warns below hd 6°.
+- `paint_sepia` is its own painter for the same reason; it does not touch
+  `paint_parchment`, which is frozen against the flow proofs.
+- `ArchivePhotoCard` is licensed by what `assets/portraits` holds (Hirohito,
+  Truman). A Korean War photograph needs its own PD/LOC row in
+  `ASSET_LICENSES.json` before an episode can card it.
 
 ## Pilot 1 — Red Sea Europe–Asia cables (Hidden Networks)
 

@@ -15,6 +15,8 @@ Rules: commercial-safe only. Allowed imagery: NASA Blue Marble, Natural Earth, G
 
 ## Basemap sources (maps3 layers, by `src`)
 
+- **gibs_bmng8** — Public domain. Source: NASA EOSDIS GIBS WMTS EPSG:3857, layer `BlueMarble_NextGeneration`, GoogleMapsCompatible_Level8 (https://gibs.earthdata.nasa.gov). Attribution: Courtesy NASA. Regional plate `data/basemap_cache/regions/korea_bm8.jpg`; coastline from Natural Earth 10m admin-0 (PD). Built by `tools/prep_region_plates.py`.
+- **gibs_landsat_weld** — Public domain (NASA/USGS Landsat). Source: NASA EOSDIS GIBS WMTS EPSG:3857, layer `Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual`, time 1999-12-01, GoogleMapsCompatible_Level12. Regional plate `data/basemap_cache/regions/incheon_ls12.jpg`. The 2000-12-01 annual composite carries scan-gap dashes over Korea (measured 7.95 % of pixels) — do not switch the date without re-measuring. 2002+ has no tiles (the WELD annual Time range ends 2000-12-01).
 - **bm** — Public domain. Source: https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg + https://naciscdn.org/naturalearth/10m/physical/ne_10m_bathymetry_all.zip. Attribution: Courtesy: NASA Blue Marble, Natural Earth.
 - **s2y16** — CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: https://s2maps.eu (EOX s2cloudless 2016, WMTS layer s2cloudless_3857, https://tiles.maps.eox.at). Attribution: Satellite imagery: Sentinel-2 cloudless by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), licensed CC BY 4.0 (REQUIRED; no URL in descriptions). 2016 vintage only; EOX 2018+ is CC BY-NC-SA (forbidden)
 - **usgs+s2y16** — CC BY 4.0 (EOX s2cloudless 2016); USGS part public domain (skipped outside US). Source: https://s2maps.eu. Attribution: Satellite imagery: Sentinel-2 cloudless by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), licensed CC BY 4.0 (REQUIRED; no URL in descriptions).
@@ -181,3 +183,60 @@ Built on `box/ggt-factory-modules-ready` factory modules via `pilots/red-sea-eur
 - **Cable pulse:** procedural `soft_disc` glow (own work). No plane icon on this episode. No new sprite files.
 - Commercial OK: yes (all geometries and the basemap are public domain / already-cleared factory assets; third-party articles are cited, not copied).
 
+## Type & flag additions (2026-11-15) — serif/script family, KR/KP flags
+
+The 2026-11-12 GeoGlobeTales hook (`X4xOSvcREyI`) is an oversized **serif** country
+wordmark; the factory only carried sans faces (Archivo Black, Montserrat, Roboto,
+Noto Sans KR). Seven static instances were built from the Google Fonts
+repositories (SIL OFL 1.1) by `tools/prep_fonts.py` and are pinned in
+`assets/fonts/index.json` (sha256, source URL, axes, licence text path).
+
+| file | family | use |
+|---|---|---|
+| `PlayfairDisplay-Black.ttf` | Playfair Display Black | the wordmark face (didone-style high-contrast serif) |
+| `PlayfairDisplay-Bold.ttf` | Playfair Display Bold | serif map labels |
+| `PlayfairDisplay-Italic-Black.ttf` | Playfair Display Italic Black | slanted wordmark |
+| `Cinzel-Bold.ttf` | Cinzel Bold | roman-capital country names |
+| `CormorantGaramond-SemiBold.ttf` | Cormorant Garamond SemiBold | small-caps historical labels |
+| `NotoSerif-Bold.ttf` | Noto Serif Bold | wide-coverage serif fallback |
+| `Caveat-Bold.ttf` | Caveat Bold | handwriting / marker annotations |
+
+OFL 1.1: commercial video use allowed, no attribution required for rendered text,
+the font files themselves may not be resold. Full licence text per family is in
+`assets/fonts/licenses/`. Raw variable fonts are kept in `assets/fonts/src/`
+(not used at render time).
+
+`assets/flags/KR.png` and `assets/flags/KP.png` — national flags of the Republic
+of Korea and the DPRK from Wikimedia Commons (public domain), added so a Korean
+episode can show the small flag card beside the filled country (UK t≈16 grammar).
+`modules/qc.check_font_license` blocks a render that names a font file the
+manifest does not cover.
+
+## Incheon 1950 — MacArthur portrait (2026-11-15)
+
+Added for the `HexInset` device on `episodes/incheon_1950` (27 Years 0.2 s grammar).
+Both files are registered in `ASSET_LICENSES.json` (`portrait_macarthur_nara_6233761`,
+`portrait_macarthur_cut`).
+
+| file | kind | source | licence | commercial |
+|---|---|---|---|---|
+| `assets/portraits/macarthur_nara_6233761.jpg` | portrait_source | Wikimedia Commons `File:General_of_the_Army_Douglas_MacArthur.jpg` (1280 px thumb), NARA 6233761 | Public domain (U.S. federal government work, NARA) | yes |
+| `assets/portraits/cut/macarthur_nara_6233761_cut.png` | portrait (greyscale bust cut-out, made by us) | same | same | yes |
+
+Attribution (credit not required — PD federal work, but kept for the record):
+General of the Army Douglas MacArthur, Commander in Chief, Far East, ca. 1945 —
+U.S. National Archives and Records Administration (public domain, via Wikimedia Commons).
+Cut-out recipe: `tools/cutout_portrait.py`, bust/head box and wall clip in
+`data/medallion_crops.json` (`box`, `wall`, `wall_sd`, `wall_grow_sd`, `trim`).
+
+`assets/portraits/vitus_bering_engraving.jpg` — mid-18th-century portrait of Vitus Bering
+(Wikimedia Commons `File:Vitus_Bering.jpg`, public domain by age). Registered as
+`portrait_vitus_bering_engraving`; used full-frame as the `HexInset` painting on
+`episodes/diomede_gap` (a period portrait is already its own plate, so it is not cut out).
+
+## 2026-11-15 · `assets/graphics/fundy_minas_nasa.jpg`
+
+Public domain (no credit required). Crop of `data/basemap_cache/regions/fundy_bm8.jpg`,
+which `tools/prep_region_plates.py` builds from NASA GIBS `BlueMarble_NextGeneration`
+(EPSG:3857, GoogleMapsCompatible_Level8, default time) with the coastline from Natural
+Earth 10m admin-0 (PD). Used as the `ArchivePhotoCard` plate in `episodes/fundy_tide`.

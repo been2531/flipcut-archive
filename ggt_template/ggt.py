@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""ggt.py — one entry point for the whole factory (v1 archive + v2 engine).
+
+The Grok bot only has to write a `story_v2.json`. Everything after that runs
+here, with no model in the loop and no tokens spent:
+
+    python3 ggt.py episodes                      # what exists
+    python3 ggt.py validate darien_gap           # schema contract (exit 1 = fix the story)
+    python3 ggt.py qc darien_gap                 # 19 measured gates
+    python3 ggt.py still darien_gap 2.0 out.png  # one frame
+    python3 ggt.py stills darien_gap 0.2,2.0,9.9 --out /workspace/downloads/x.png
+    python3 ggt.py mix darien_gap                # voice + event SFX -> -14 LUFS
+    python3 ggt.py frames darien_gap --start 0 --end 90   # PNG frames only
+    python3 ggt.py render darien_gap --start 0 --end 90   # frames + mp4
+    python3 ggt.py sheet darien_gap              # REF|OURS sheet
+    python3 ggt.py strip darien_gap              # 0.25 s tile strip
+    python3 ggt.py assets                        # asset bridge inventory
+    python3 ggt.py bridge-check                  # every bridge path exercised once
+    python3 ggt.py demo                          # build/refresh episodes/v2/bridge_demo
+    python3 ggt.py union-sheet                   # downloads/unified_v1_v2_check_sheet.png
+    python3 ggt.py v1-qa                         # archive run_demos() (v1 gates)
+
+`<episode>` is a folder name under `episodes/v2/`; `--story PATH` points at any
+story file outside that tree (it must have `out/master_timeline.json` beside it).
+Full-episode MP4 rendering is intentionally opt-in through explicit --end.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent          # ggt_template/
+sys.path.insert(0, str(HERE / "v2core"))
+sys.path.insert(0, str(HERE))
+
+import episode                                    # noqa: E402  (also fixes PATH for ffmpeg)
+
+
+def _set_ep(name: str | None, story: str | None):
+    if story:
+        os.environ["GGT_EP"] = str(Path(story).resolve().parent)
+    elif name:
+        os.environ["GGT_EP"] = str(episode.EPISODES / name)
+    import importlib
+    importlib.reload(episode)                     # ROOT/EPISODES are module constants
+    return episode.ep_dir()
+
+
+def _episodes():
+    if not episode.EPISODES.is_dir():
+        return []
+    return sorted(p.name for p in episode.EPISODES.iterdir() if (p / "story_v2.json").is_file())
+
+
+def cmd_episodes(_a):
+    for name in _episodes():
+        st = json.loads((episode.EPISODES / name / "story_v2.json").read_text())
+        tl = episode.EPISODES / name / "out" / "master_timeline.json"
+        dur = json.loads(tl.read_text())["total"] if tl.is_file() else None
+        print(f"{name:16s} beats={len(st.get('beats') or []):3d} "
+              f"total={dur if dur is None else round(dur, 2)}s  {st.get('title', '')[:60]}")
+    return 0
+
+
+def cmd_validate(a):
+    import schema
+    ep = _set_ep(a.episode, a.story)
+    rep = schema.validate_file(ep / "story_v2.json")
+    print(json.dumps(rep, ensure_ascii=False, indent=1))
+    return 0 if rep["ok"] else 1
+
+
+def cmd_qc(a):
+    _set_ep(a.episode, a.story)
+    import qc_v2
+    qc_v2.main()
+    doc = json.loads((episode.out_dir() / "qc_v2.json").read_text())
+    return 0 if doc["passed"] == doc["total"] else 1
+
+
+def cmd_still(a):
+    ep = _set_ep(a.episode, a.story)
+    import render_v2
+    story, tl = render_v2.load()
+    cam = render_v2.build_camera(story, tl)
+    fr, layers = render_v2.frame(story, tl, cam, a.t)
+    p = Path(a.out) if a.out else (episode.out_dir() / f"still_{a.t:05.2f}.png")
+    fr.convert("RGB").save(p)
+    print(json.dumps({"still": str(p), "t": a.t, "layers": layers}, ensure_ascii=False))
+    return 0
+
+
+def cmd_mix(a):
+    _set_ep(a.episode, a.story)
+    import render_v2
+    _story, tl = render_v2.load()
+    out = episode.out_dir() / "mix_83s.wav"
+    render_v2.make_mix(tl, out)
+    return 0
+
+
+def cmd_frames(a):
+    _set_ep(a.episode, a.story)
+    import render_frames
+    render_frames.main(a.start, a.end)
+    return 0
+
+
+def cmd_render(a):
+    _set_ep(a.episode, a.story)
+    import render_frames
+    render_frames.main(a.start, a.end)
+    if a.join:
+        render_frames.merge()
+    return 0
+
+
+def cmd_sheet(a):
+    _set_ep(a.episode, a.story)
+    import make_sheet
+    make_sheet.main() if callable(getattr(make_sheet, "main", None)) else None
+    return 0
+
+
+def cmd_strip(a):
+    _set_ep(a.episode, a.story)
+    import make_strip
+    make_strip.main() if callable(getattr(make_strip, "main", None)) else None
+    return 0
+
+
+def cmd_assets(_a):
+    import assets_bridge
+    print(json.dumps(assets_bridge.inventory(), ensure_ascii=False, indent=1))
+    return 0
+
+
+def cmd_bridge_check(_a):
+    import assets_bridge
+    rep = assets_bridge.selfcheck()
+    print(json.dumps(rep, ensure_ascii=False, indent=1))
+    return 0 if not rep["errors"] else 1
+
+
+def cmd_demo(_a):
+    import bridge_demo
+    print(bridge_demo.build())
+    return 0
+
+
+def cmd_union_sheet(a):
+    import make_union_sheet
+    p = make_union_sheet.build(Path(a.out) if a.out else None)
+    print(p)
+    return 0
+
+
+def cmd_v1_qa(a):
+    os.chdir(HERE)
+    from modules.qc import run_demos
+    res = run_demos(a.only.split(",") if a.only else None)
+    print(json.dumps(res, ensure_ascii=False, indent=1) if isinstance(res, (dict, list)) else res)
+    return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="ggt.py", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    def ep_parser(name, helptext, with_story=True):
+        p = sub.add_parser(name, help=helptext)
+        p.add_argument("episode", nargs="?", help="folder name under episodes/v2/")
+        if with_story:
+            p.add_argument("--story", help="path to a story_v2.json outside episodes/v2")
+        return p
+
+    sub.add_parser("episodes", help="list v2 episodes").set_defaults(func=cmd_episodes)
+    ep_parser("validate", "schema-check a story (exit 1 on errors)").set_defaults(func=cmd_validate)
+    ep_parser("qc", "run every measured QC gate").set_defaults(func=cmd_qc)
+    p = ep_parser("still", "render one still")
+    p.add_argument("t", type=float)
+    p.add_argument("out", nargs="?")
+    p.set_defaults(func=cmd_still)
+    ep_parser("mix", "rebuild voice + SFX mix at -14 LUFS").set_defaults(func=cmd_mix)
+    for name, helptext, fn in (("frames", "render PNG frames only", cmd_frames),
+                               ("render", "render PNG frames (+ optional mp4 join)", cmd_render)):
+        p = ep_parser(name, helptext)
+        p.add_argument("--start", type=int, default=0)
+        p.add_argument("--end", type=int, default=90)
+        if name == "render":
+            p.add_argument("--join", action="store_true", help="encode the mp4 after the frames")
+        p.set_defaults(func=fn)
+    ep_parser("sheet", "REF|OURS comparison sheet").set_defaults(func=cmd_sheet)
+    ep_parser("strip", "0.25 s flow strip").set_defaults(func=cmd_strip)
+    sub.add_parser("assets", help="asset bridge inventory").set_defaults(func=cmd_assets)
+    sub.add_parser("bridge-check", help="exercise every bridge path").set_defaults(func=cmd_bridge_check)
+    sub.add_parser("demo", help="build the bridge demo episode").set_defaults(func=cmd_demo)
+    p = sub.add_parser("union-sheet", help="v1+v2 unified check sheet")
+    p.add_argument("--out")
+    p.set_defaults(func=cmd_union_sheet)
+    p = sub.add_parser("v1-qa", help="archive run_demos()")
+    p.add_argument("--only", help="comma-separated module names")
+    p.set_defaults(func=cmd_v1_qa)
+
+    a = ap.parse_args(argv)
+    return a.func(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

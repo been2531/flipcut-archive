@@ -39,12 +39,31 @@ def _title(fr, text, y=1860):
     paste(fr, lab, W/2, y, 0.9, 1.0)
 
 
-LAYER_Z = {'grade': 0, 'under': 1, 'over': 2, 'clouds': 3, 'fx': 3, 'top': 4, 'caption': 5}
+# 'plate' sits between the base grade and the map overlays: a plate replaces the
+# map body, so it must paint *after* the colour grade and *before* every overlay
+# (the Inchon sepia plate was painted first and the grade then re-greened it).
+LAYER_Z = {'grade': 0, 'plate': 0.5, 'under': 1, 'over': 2, 'clouds': 3, 'fx': 3,
+           'top': 4, 'caption': 5}
 
 
 def _draw_stack(fr, cam, elements, t):
     """Grade → under → over → clouds → captions (labels.flush last)."""
     ordered = sorted(elements or [], key=lambda e: LAYER_Z.get(e.get('layer'), 2))
+    # Reference finish on the photo plate (10m coast ink + shelf + land clean)
+    # before any element draws. Skipped in copy mode, where the frozen proofs
+    # must keep their pixels, and at world scale, where the mask is already finer
+    # than the frame.
+    try:
+        from .style import is_copy
+        from .basemap_style import satellite_finish, LAND_ZOOM_K
+        from .refdevices import plate_covers
+        k = abs(float(getattr(cam, 'k', 1.0) or 1.0))
+        # A full-alpha plate paints the whole frame a moment later, so the photo
+        # finish under it is discarded — skipping it is pixel-identical.
+        if not is_copy() and k < LAND_ZOOM_K and not plate_covers(elements, t):
+            satellite_finish(fr, cam)
+    except Exception:
+        pass
     labmod.reset()
     for e in ordered:
         fn = HANDLERS.get(e.get('kind'))
@@ -190,11 +209,8 @@ def demo_timeline():
     plan = compile_story('story_suez_cape.json')
     keys, holds = plan['cam_keys'], set(plan['holds'])
     el = list(plan.get('elements') or [])
-    from modules import extras
-    extras.StatPills([('Suez', '4.8'), ('Cape', '9.3'), ('Hormuz', '20.7')],
-                     a=5.50, b=TOTAL, x=90, y0=240, host=el)
-    extras.InsetCard('EIA 2024', [('Suez', '4.8'), ('Cape', '9.3')],
-                     a=5.50, b=TOTAL, xy=(90, 430), host=el)
+    # No stat pills / inset card: a dashboard card is not GGT grammar. The
+    # numbers live in the year pill and the flow widths.
     print('story plan', json.dumps(plan['report'], default=str), 'errors', plan['errors'],
           'kinds', [e.get('kind') for e in el])
     return render_clip(_clip_name('sample_timeline'), keys, holds, el, title='TIMELINE + STORY  ·  2023→2024 EIA')

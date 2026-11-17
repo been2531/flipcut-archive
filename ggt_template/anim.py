@@ -10,7 +10,11 @@ All imagery is ours: PD portraits (pre-1929, sources in SOURCES/FACTCHECK), vect
 import math, os, numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, ImageChops, ImageEnhance
 W,H=1080,1920
-FONT='/usr/share/fonts/truetype/sand-box/google/Archivo Black/ArchivoBlack-Regular.ttf'
+try:  # host-resolved display face
+    from paths import font_file as _font_file
+except Exception:
+    _font_file = lambda: None
+FONT = _font_file() or '/usr/share/fonts/truetype/sand-box/google/Archivo Black/ArchivoBlack-Regular.ttf'
 YEL=(255,214,0); RED=(225,35,40); WHITE=(255,255,255); INK=(18,18,24)
 CFG=dict(pop_dur=0.16,pop_peak=1.10,pop_from=0.0,out_dur=0.18,motion_blur=True,breathe=0.012,breathe_period=2.8,
          parallax=0.06,beats=1.8,beat_gain=0.045,flash_dur=0.32,sfx=True,

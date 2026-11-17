@@ -1,0 +1,308 @@
+{
+ "id": "bridge_demo",
+ "title": "Bridge demo · v1 assets inside the v2 engine",
+ "format": "8s",
+ "total_hint": 8.0,
+ "cam_range": [
+  3.0,
+  12.0
+ ],
+ "subjects": [
+  "Panama"
+ ],
+ "projection": {
+  "xs": 1.0
+ },
+ "grade": {
+  "land": [
+   96,
+   108,
+   74
+  ],
+  "sea": [
+   38,
+   96,
+   108
+  ]
+ },
+ "beats": [
+  {
+   "id": "b01_inset",
+   "role": "b01",
+   "say": "A real photograph, inside the map.",
+   "t_hint": [
+    0.05,
+    2.05
+   ],
+   "clauses": [
+    {
+     "say": "A real photograph, inside the map.",
+     "cap": "a real photograph"
+    }
+   ],
+   "cam": {
+    "lon": -66.0,
+    "lat": 44.6,
+    "hd": 9.0,
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "blueprint"
+   },
+   "overlays": [
+    {
+     "kind": "wordmark",
+     "text": "REAL PLACE",
+     "size_h": 0.2,
+     "col": [
+      248,
+      240,
+      222
+     ],
+     "pos": [
+      0.5,
+      0.14
+     ],
+     "a": 0.1,
+     "b": 1.9
+    },
+    {
+     "kind": "inset",
+     "src": "graphics/fundy_minas_nasa.jpg",
+     "size": 0.62,
+     "aspect": 112,
+     "pos": [
+      0.5,
+      0.47
+     ],
+     "note": "v1 HexInset grammar over a NASA photograph",
+     "a": 0.1,
+     "b": 1.9
+    }
+   ]
+  },
+  {
+   "id": "b02_props",
+   "role": "b02",
+   "say": "And the archive's 3D props stand on the plate.",
+   "t_hint": [
+    2.05,
+    4.05
+   ],
+   "clauses": [
+    {
+     "say": "And the archive's 3D props stand on the plate.",
+     "cap": "3D props, with shadow"
+    }
+   ],
+   "cam": {
+    "lon": -79.6,
+    "lat": 8.9,
+    "hd": 5.0,
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sepia"
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "model:car_sedan",
+     "h": 0.115,
+     "pos": [
+      0.34,
+      0.46
+     ],
+     "a": 0.1,
+     "b": 1.9
+    },
+    {
+     "kind": "prop",
+     "icon": "extrude:tank",
+     "h": 0.13,
+     "pos": [
+      0.62,
+      0.44
+     ],
+     "a": 0.1,
+     "b": 1.9
+    },
+    {
+     "kind": "prop",
+     "icon": "model:boat_sail",
+     "h": 0.1,
+     "pos": [
+      0.5,
+      0.62
+     ],
+     "a": 0.1,
+     "b": 1.9
+    },
+    {
+     "kind": "chip",
+     "text": "3D props · yaw + cast shadow",
+     "pos": [
+      0.5,
+      0.8
+     ],
+     "a": 0.1,
+     "b": 1.9
+    }
+   ]
+  },
+  {
+   "id": "b03_archive",
+   "role": "b03",
+   "say": "An archive portrait, a blast and a badge.",
+   "t_hint": [
+    4.05,
+    6.05
+   ],
+   "clauses": [
+    {
+     "say": "An archive portrait, a blast and a badge.",
+     "cap": "archive card"
+    }
+   ],
+   "cam": {
+    "lon": -77.9,
+    "lat": 8.5,
+    "hd": 3.2,
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "dark"
+   },
+   "overlays": [
+    {
+     "kind": "archive",
+     "src": "portraits/cut/macarthur_nara_6233761_cut.png",
+     "size": 0.46,
+     "aspect": 128,
+     "tilt": -4.5,
+     "pos": [
+      0.5,
+      0.4
+     ],
+     "note": "v1 ArchivePhotoCard grammar",
+     "a": 0.1,
+     "b": 1.9
+    },
+    {
+     "kind": "blast",
+     "look": "explosion",
+     "size": 0.3,
+     "pos": [
+      0.5,
+      0.66
+     ],
+     "a": 0.1,
+     "b": 1.9
+    },
+    {
+     "kind": "hex_badge",
+     "size_w": 0.2,
+     "col": [
+      236,
+      231,
+      214
+     ],
+     "pos": [
+      0.8,
+      0.16
+     ],
+     "a": 0.1,
+     "b": 1.9
+    }
+   ]
+  },
+  {
+   "id": "b04_marker",
+   "role": "b04",
+   "say": "The route ends at the coast and the mark is whole.",
+   "t_hint": [
+    6.05,
+    8.05
+   ],
+   "clauses": [
+    {
+     "say": "The route ends at the coast and the mark is whole.",
+     "cap": "the mark is whole"
+    }
+   ],
+   "cam": {
+    "lon": -79.0,
+    "lat": 8.0,
+    "hd": 4.2,
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -83.0,
+       11.0
+      ],
+      [
+       -81.0,
+       9.4
+      ],
+      [
+       -79.4,
+       8.6
+      ],
+      [
+       -78.0,
+       8.0
+      ]
+     ],
+     "w": 0.0075,
+     "dash": [
+      0.022,
+      0.014
+     ],
+     "gap": {
+      "lonlat": [
+       -77.55,
+       8.35
+      ],
+      "size": 0.085
+     },
+     "a": 0.1,
+     "b": 1.9
+    },
+    {
+     "kind": "measure",
+     "pts": [
+      [
+       -80.6,
+       7.6
+      ],
+      [
+       -77.2,
+       7.6
+      ]
+     ],
+     "text": "160 km",
+     "w": 0.0032,
+     "a": 0.1,
+     "b": 1.9
+    },
+    {
+     "kind": "label",
+     "text": "Panama",
+     "pos": [
+      0.34,
+      0.3
+     ],
+     "a": 0.1,
+     "b": 1.9
+    }
+   ]
+  }
+ ]
+}

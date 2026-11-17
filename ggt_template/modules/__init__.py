@@ -12,13 +12,16 @@ from .heatmap import Heatmap, from_ne_egypt as heatmap_from_ne_egypt, from_grid 
 from .timeline import Timeline, from_events as timeline_from_events, draw as draw_timeline, active as timeline_active, KIND as KIND_TIMELINE
 from .story import compile_story, validate as validate_story, beat_at, call_module, subject_rings
 from .core import plan_glides, pose_at
-from .boundary import (FactionTint, MuteOutside, FrontLine, Steamroll,
+from .boundary import (FactionTint, MuteOutside, FrontLine, Steamroll, FrontSteamroll,
                        draw as draw_boundary, draw_front,
                        KIND as KIND_BOUNDARY, KIND_FRONT)
 from .extras import (DRAW as EXTRA_DRAW, TargetRings, Stamp, CountGrid,
                        Medallion, KineticTrail, Caliper, CurvedArrow, format_date,
                        ExplosionGlow, RoadSign, FlagPin, HatchZone, ShapeDrop,
                        InsetCard, StatPills, Meridian, ColorGrade, CloudVignette)
+from .refdevices import (DRAW as REF_DRAW, WordmarkHook, MarkerOval, IconBubble,
+                         FlagCard, ArchivePhotoCard, Bloom, NeonLine, PlateStyle,
+                         icon_path)
 
 HANDLERS = {
     KIND_NETWORK: draw_network,
@@ -29,6 +32,7 @@ HANDLERS = {
     KIND_FRONT: draw_front,
 }
 HANDLERS.update(EXTRA_DRAW)
+HANDLERS.update(REF_DRAW)
 
 def install(anim_mod=None):
     """Wrap anim._draw so factory kinds render inside the live engine."""
@@ -55,4 +59,6 @@ __all__ = [
     'TargetRings','Stamp','CountGrid','Medallion','KineticTrail','Caliper','CurvedArrow',
     'ExplosionGlow','RoadSign','FlagPin','HatchZone','ShapeDrop','InsetCard','StatPills','Meridian',
     'format_date','ColorGrade','CloudVignette','plan_glides','pose_at','install','HANDLERS',
+    'WordmarkHook','MarkerOval','IconBubble','FlagCard','ArchivePhotoCard','Bloom',
+    'NeonLine','PlateStyle','icon_path',
 ]

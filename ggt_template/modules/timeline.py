@@ -16,11 +16,15 @@ from .core import dive_react
 KIND = 'factory_timeline'
 
 def Timeline(keys, anchor=('scr', W/2, 230), a=0, b=10, host=None, txt='year',
-             chrome=None, fs=None):
+             chrome=None, fs=None, nudge_first=False, nudge_at=None):
     """keys: [(t, year), ...] or [{'t':, 'year':, ...extra}].
 
     chrome: 'year_flare' (ref3 1979), 'white_title' (ref4 f_0169),
     'gold_title' (ref4 f_0055), or None (auto from the year string).
+    nudge_first: the *first* key is a state change (a beat-level Timeline whose
+    year differs from the previous beat's), so the camera reacts once then
+    holds — the old reacts-only-tail rule left CAM_REACT firing on story compiles
+    where every beat owns a single-key Timeline.
     """
     norm = []
     for k in keys:
@@ -31,6 +35,9 @@ def Timeline(keys, anchor=('scr', W/2, 230), a=0, b=10, host=None, txt='year',
     norm = sorted(norm, key=lambda x: x['t'])
     reacts = [{'t': float(k['t']), 'pan_h': 0.03, 'rot': 0.55, 'dur': 0.40}
               for k in norm[1:]]
+    if nudge_first and norm:
+        reacts.insert(0, {'t': float(nudge_at if nudge_at is not None else norm[0]['t']),
+                          'pan_h': 0.03, 'rot': 0.55, 'dur': 0.40})
     e = dict(kind=KIND, keys=norm, anchor=anchor, a=a, b=b, txt=txt, layer='top',
              cam_reacts=reacts, chrome=chrome, fs=fs)
     return _emit(e, host)
@@ -120,8 +127,12 @@ def _is_full_date(val):
 
 DATE_GOLD_COPY = (235, 214, 42)  # bold yellow date on ref4 f_0055 (A street)
 DATE_GOLD_STORY = (211, 203, 51)  # measured mean of gold date pixels on rings_9.0 (B story)
-ROBOTO_VAR = '/usr/share/fonts/truetype/sand-box/google/Roboto/Roboto-VariableFont_wdth,wght.ttf'
-MONTSERRAT_VAR = '/usr/share/fonts/truetype/sand-box/google/Montserrat/Montserrat-VariableFont_wght.ttf'
+try:  # host-resolved faces (frozen host paths first)
+    from ..paths import roboto as _roboto, montserrat as _montserrat
+except Exception:
+    from paths import roboto as _roboto, montserrat as _montserrat
+ROBOTO_VAR = _roboto('regular')
+MONTSERRAT_VAR = _montserrat('bold')
 
 
 def _year_counter_sprite(year, fs=110):
@@ -277,8 +288,20 @@ def draw(fr, view, e, t):
         spr = b
     else:
         spr = _pill(year, sub)
-        x, y = _clamp(spr, *_pos(key, spr))
+        x, y = _pos(key, spr)
+        if (key.get('lon') is not None and key.get('lat') is not None
+                and key.get('outer_px')):
+            # The date sits *above* the target rings and never on them (ref4
+            # f_0055: date cy 680, rings centre 964, outer 450).
+            outer = float(key.get('outer_px') or 450)
+            gx, gy = view(key['lon'], key['lat'])
+            x = gx + float(key.get('dx') or 0)
+            y = gy - outer / 2.0 - spr.height / 2.0 - 16 + float(key.get('dy') or 0)
+        x, y = _clamp(spr, x, y)
         paste(fr, spr, x, y, al, sc)
+        e['_date_box'] = (x - spr.width / 2.0, y - spr.height / 2.0,
+                          x + spr.width / 2.0, y + spr.height / 2.0)
+        e['_date_h_pct'] = round(spr.height / float(H), 4)
     # reserve chrome slot; the pill itself is already painted
     labels.propose(format_date(year) or str(year), x, y, kind='year', priority=100,
                    size=int(0.09 * H), figure=False, ax=x, ay=y, draw=False)

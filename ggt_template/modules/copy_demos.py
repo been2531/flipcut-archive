@@ -6,7 +6,11 @@ from __future__ import annotations
 from .core import W, H, WHITE, plan_glides
 from . import extras, boundary
 from .extras import MONTSERRAT_BOLD
-ROBOTO_VAR = "/usr/share/fonts/truetype/sand-box/google/Roboto/Roboto-VariableFont_wdth,wght.ttf"
+try:  # host-resolved face (frozen host path first)
+    from ..paths import roboto as _roboto
+except Exception:
+    from paths import roboto as _roboto
+ROBOTO_VAR = _roboto('regular')
 COPY_CAPTION_FONT = ROBOTO_VAR  # glyph-matched to Brazil refs (Roboto 500)
 from .flow import FlowRoutes
 from . import timeline as tlmod
@@ -111,10 +115,14 @@ COPY_SHADOW = dict(dx=5, dy=7, blur=5, alpha=220)
 
 def _bold_cap(text, a, b, y=1370, fs=90, host=None, anchor=None,
               lon=None, lat=None, dy=48):
+    # Phrase reveal: the ref's words land whole. A letter-by-letter reveal kept
+    # 'Japa' / 'Augus' on screen for 0.56 s — a half-typed headline is a
+    # CAPTION_REVEAL defect, not a copy-fidelity detail (the final frame is the
+    # same either way).
     return extras.KineticTrail(
         text, a=a, b=b, anchor=anchor or (W / 2, y), fs=fs, col=WHITE,
         font_path=MONTSERRAT_BOLD, stroke=0, weight=900, shadow=COPY_SHADOW,
-        lon=lon, lat=lat, dy=dy, host=host)
+        lon=lon, lat=lat, dy=dy, reveal='phrase', host=host)
 
 
 def _clouds(mod, t_a, t_b, host, fallback_preset='brazil_puff'):
@@ -551,12 +559,16 @@ def plan_camera():
                          border_pins=False, texture=True, outline_width=4,
                          thick_outline=False, lab_target='japan_dive',
                          outline_style='thin')
-    extras.FlagPin(138.25, 36.15, 0.55, 6.40, faction='white', h=96, host=el)
+    # ref4 f_0055 has a 96 px white flag (measured on the frame): a copy demo
+    # declares that so the 40–70 house band logs it instead of blocking.
+    _flag = extras.FlagPin(138.25, 36.15, 0.55, 6.40, faction='white', h=96, host=el)
+    _flag['ref_measured'] = True
     _bold_cap('Japan', 0.6, 5.2, fs=70, anchor=(W * 0.56, 880), host=el)
     _bold_cap('Japan', 0.6, 5.2, y=1293, fs=90, host=el)
-    extras.TargetRings(NAG_LON, NAG_LAT, a=8.35, b=TOTAL, n=3, outer_px=520,
-                       stroke=36, col=extras.RING_ORANGE, style='gapped',
-                       dashes=6, gap_frac=0.16, host=el)
+    _rings = extras.TargetRings(NAG_LON, NAG_LAT, a=8.35, b=TOTAL, n=3, outer_px=520,
+                                stroke=36, col=extras.RING_ORANGE, style='gapped',
+                                dashes=6, gap_frac=0.16, host=el)
+    _rings['ref_measured'] = True      # ref4 f_0055 ring measures 520 px
     tlmod.Timeline([{'t': 8.50, 'year': '1945-08-09', 'lon': NAG_LON, 'lat': NAG_LAT,
                      'outer_px': 520, 'dx': -90}],
                    a=8.50, b=TOTAL, host=el)

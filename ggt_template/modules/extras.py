@@ -8,7 +8,7 @@ import math
 import re
 import numpy as np
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFilter, ImageOps, ImageChops, ImageEnhance
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, ImageChops, ImageEnhance
 from .core import (W, H, WHITE, INK, RED, GOLD, AMBER, env, ease, ease_out, paste,
                    text_sprite, font, soft_disc, live_float, spring, ROOT)
 
@@ -27,6 +27,7 @@ KIND_HATCH = 'factory_hatch'
 KIND_SHAPEDROP = 'factory_shapedrop'
 KIND_INSET = 'factory_inset'
 KIND_STATPILLS = 'factory_statpills'
+KIND_INSET_DISC = 'factory_insetdisc'
 KIND_MERIDIAN = 'factory_meridian'
 KIND_GRADE = 'factory_grade'
 KIND_CLOUDS = 'factory_clouds'
@@ -38,6 +39,7 @@ KIND_COUNTRYFILL = 'factory_countryfill'
 KIND_MAPLABEL = 'factory_maplabel'
 KIND_COUNTUP = 'factory_countup'
 KIND_IMAGEINSET = 'factory_imageinset'
+KIND_FLASHBURN = 'factory_flashburn'
 
 MONTHS = ['January','February','March','April','May','June',
           'July','August','September','October','November','December']
@@ -104,6 +106,9 @@ def draw_rings(fr, view, e, t):
     outer = float(e.get('outer_px') or 360)
     # measured outer width ~360–420 px on the 1080 frame (f_0055)
     outer = max(240.0, min(480.0, outer))
+    # recorded so the QC date-vs-ring gate measures the ring the renderer drew
+    e['_ring_box'] = (x - outer / 2.0 - 4, y - outer / 2.0 - 4,
+                      x + outer / 2.0 + 4, y + outer / 2.0 + 4)
     stroke = max(6, min(80, int(e.get('stroke') or 8)))
     col = e.get('col') or RING_GOLD
     exp0, exp1 = e.get('expand') or (20, 160)
@@ -171,6 +176,8 @@ def draw_stamp(fr, view, e, t):
     al = min(1.0, u * 2)
     if e.get('lon') is not None:
         x, y = view(e['lon'], e['lat'])
+        ddx, ddy = e.get('_chrome_dxy') or (0.0, 0.0)
+        x, y = x + ddx, y + ddy
     else:
         x = e.get('x') if e.get('x') is not None else W / 2
         y = e.get('y') if e.get('y') is not None else H * 0.42
@@ -212,7 +219,10 @@ def _person(cell, col):
 
 
 def draw_count(fr, view, e, t):
-    if t < e['a']:
+    # The element has a lifetime: a count grid that only checked its start kept
+    # painting over every later beat (measured on the Inchon stills — the
+    # 75,000-troop grid was still on screen during the tide beat at t=34.5 s).
+    if t < e['a'] or t > float(e.get('b') if e.get('b') is not None else 1e9):
         return
     n = max(12, int(e.get('n') or 24))
     cell = max(28, min(80, int(e.get('cell') or 48)))
@@ -395,6 +405,266 @@ def _medallion_sprite(name, faction='japan', d=270, shape='octagon', style=None)
 
 
 
+# --- v10 medallion -----------------------------------------------------------
+# 10/10 spec (2026-11-14 audit, see work/module_scorecard.md group 2):
+#   octagon, rim 3% of D (thin), 1 px dark hairline outside and inside,
+#   grayscale bust filling the disc (head at 8.5% D, shoulders cut by the
+#   bottom edge), bottom name pill overlapping the frame, soft drop shadow.
+MEDAL_V10_RIM = 0.030        # hairline inset as a fraction of D (ref4 reads ~3%)
+MEDAL_V10_HAIRLINE = 1.0     # px at render size
+MEDAL_V10_PILL_H = 0.150     # pill height / D
+MEDAL_V10_PILL_Y = 0.470     # pill centre below the medallion centre / D
+MEDAL_V10_PILL_W = 0.940     # pill width / D
+MEDAL_V10_VIGNETTE = 0.16    # corner darkening
+MEDAL_V10_BUST_CLIP = 0.545  # bust cut-off below the centre / D (hidden by the pill)
+MEDAL_V10_BUST_HALF = 0.460  # bust side cut-off either side of the centre / D
+_CROP_DOC = None
+_CUT_CACHE = {}
+
+
+def _cut_index():
+    try:
+        import json
+        return json.loads((ROOT / 'assets' / 'portraits' / 'cut' / 'index.json').read_text())
+    except Exception:
+        return {}
+
+
+def _portrait_cut(src_path):
+    """Bust cut-out PNG for a portrait source, or None.
+
+    `tools/cutout_portrait.py` writes `assets/portraits/cut/<stem>_cut.png` plus
+    the head box as fractions of the cut image. Without that file the medallion
+    falls back to the framed crop (visible photo rectangle — the stage-1 defect).
+    """
+    src_path = Path(src_path)
+    key = src_path.name
+    if key in _CUT_CACHE:
+        return _CUT_CACHE[key]
+    cut = src_path.parent / 'cut' / f'{src_path.stem}_cut.png'
+    head = ((_cut_index().get('portraits') or {}).get(key) or {}).get('head')
+    out = None
+    if cut.is_file() and head:
+        out = (Image.open(cut).convert('RGBA'), [float(v) for v in head])
+    _CUT_CACHE[key] = out
+    return out
+
+
+def _bust_sprite(src_path, D, head_frac=None, head_top=None, head_cx=None):
+    """Cut-out bust scaled so the head height / top clearance hit the v10 spec."""
+    doc = _crop_doc()
+    tgt = doc.get('targets') or {}
+    head_frac = float(head_frac if head_frac is not None else tgt.get('head_frac', 0.55))
+    head_top = float(head_top if head_top is not None else tgt.get('head_top', 0.13))
+    head_cx = float(head_cx if head_cx is not None else tgt.get('head_cx', 0.50))
+    got = _portrait_cut(src_path)
+    if got is None:
+        return None
+    img, (hx0, hy0, hx1, hy1) = got
+    hh = max(1.0, (hy1 - hy0) * img.height)
+    sc = (head_frac * D) / hh
+    w2 = max(2, int(round(img.width * sc)))
+    h2 = max(2, int(round(img.height * sc)))
+    im = img.resize((w2, h2), Image.LANCZOS)
+    x = int(round(D * head_cx - (hx0 + hx1) / 2.0 * w2))
+    y = int(round(head_top * D - hy0 * h2))
+    canvas = Image.new('RGBA', (D, D), (0, 0, 0, 0))
+    canvas.alpha_composite(im, (x, y))
+    return canvas
+
+
+def _bust_clip(D, shape='octagon'):
+    """Mask for the bust: the octagon plus a small overflow below its bottom
+    edge (ref4 lets the shoulders run past the field and the name pill covers
+    the cut), so the silhouette — not a photo rectangle — meets the field."""
+    S = 4
+    m = Image.new('L', (D * S, D * S), 0)
+    md = ImageDraw.Draw(m)
+    cx = cy = D * S / 2.0
+    r = D * S * 0.5 - S * 1.5
+    if shape == 'circle':
+        md.ellipse([cx - r, cy - r, cx + r, cy + r], fill=255)
+    else:
+        md.polygon(_octagon_pts(cx, cy, r), fill=255)
+    hw = MEDAL_V10_BUST_HALF * D * S
+    yb = cy + MEDAL_V10_BUST_CLIP * D * S
+    md.rectangle([cx - hw, cy, cx + hw, yb], fill=255)
+    return m.resize((D, D), Image.LANCZOS)
+
+
+def _medallion_sprite_v10(name, faction='japan', d=270, shape='octagon', style='v10'):
+    """10/10 octagon medallion: crimson field, cut-out bust, thin rim, name pill.
+
+    ref4 f_0121 construction: the faction colour is the **field** (not a rim
+    band), the bust is a cut-out silhouette over it, a hairline traces the
+    octagon, and the gold name pill overlaps the bottom edge.
+    """
+    d = int(d)
+    S = 4
+    D = d * S
+    col = _FACTION_COL.get(faction, (161, 3, 18))
+    cx = cy = D / 2.0
+    r = D * 0.5 - S * 1.5
+    shape = 'octagon' if shape not in ('circle',) else 'circle'
+
+    def _sh(rr):
+        m = Image.new('L', (D, D), 0)
+        if shape == 'circle':
+            ImageDraw.Draw(m).ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=255)
+        else:
+            ImageDraw.Draw(m).polygon(_octagon_pts(cx, cy, rr), fill=255)
+        return m
+
+    mask_out = _sh(r)
+    canvas = Image.new('RGBA', (D, D), (0, 0, 0, 0))
+
+    # 1. crimson field — a slight radial fall-off keeps it from reading flat
+    field = Image.new('RGBA', (D, D), col + (255,))
+    yy, xx = __import__('numpy').mgrid[0:D, 0:D]
+    rad = __import__('numpy').sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / (D * 0.5)
+    shade = (0.86 + 0.14 * (1.0 - __import__('numpy').clip(rad, 0, 1))).astype('float32')
+    arr = __import__('numpy').asarray(field).astype('float32')
+    arr[:, :, :3] *= shade[:, :, None]
+    field = Image.fromarray(arr.astype('uint8'), 'RGBA')
+    field.putalpha(mask_out)
+    canvas.alpha_composite(field)
+
+    # 2. octagon hairline — under the bust so the shoulders cover the bottom
+    # edge (ref4 f_0121). No inset line: it would cross the face as a scratch.
+    hd = ImageDraw.Draw(canvas)
+    hw = max(1, int(S))
+    if shape == 'circle':
+        hd.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(10, 10, 12, 230), width=hw)
+    else:
+        pts = _octagon_pts(cx, cy, r)
+        hd.line(pts + [pts[0]], fill=(10, 10, 12, 230), width=hw)
+
+    # 3. bust: cut-out silhouette (falls back to the framed crop if missing)
+    src = _portrait_path(name)
+    plate = None
+    if src is not None:
+        plate = _bust_sprite(src, D)
+    if plate is None and src is not None:
+        plate = _portrait_plate(src, D, mask_out)
+    if plate is None:
+        plate = Image.new('RGBA', (D, D), (0, 0, 0, 0))
+        pd = ImageDraw.Draw(plate)
+        br = int(D * 0.17)
+        pd.ellipse([cx - br, D * 0.27 - br, cx + br, D * 0.27 + br], fill=(232, 232, 232, 255))
+        pd.polygon([(D * 0.20, D * 0.95), (D * 0.80, D * 0.95), (D * 0.70, D * 0.46),
+                    (D * 0.30, D * 0.46)], fill=(214, 214, 214, 255))
+        plate.putalpha(ImageChops.multiply(plate.getchannel('A'), mask_out))
+    else:
+        plate.putalpha(ImageChops.multiply(plate.getchannel('A'), _bust_clip(D, shape)))
+    canvas.alpha_composite(plate)
+
+    out = canvas.resize((d, d), Image.LANCZOS)
+
+    # name pill, overlapping the bottom edge
+    pill_w = int(d * MEDAL_V10_PILL_W)
+    pill_h = int(d * MEDAL_V10_PILL_H)
+    fs = max(14, int(pill_h * 0.66))
+    ft = ImageFont.truetype(font_file(), fs)
+    bb = ft.getbbox(name or '')
+    tw_, th = bb[2] - bb[0], bb[3] - bb[1]
+    # never let a long name stretch the pill past the disc: shrink the type
+    while fs > 12 and tw_ > pill_w - int(pill_h * 0.55):
+        fs -= 1
+        ft = ImageFont.truetype(font_file(), fs)
+        bb = ft.getbbox(name or '')
+        tw_, th = bb[2] - bb[0], bb[3] - bb[1]
+    pill = Image.new('RGBA', (pill_w, pill_h), (0, 0, 0, 0))
+    pdw = ImageDraw.Draw(pill)
+    pdw.rounded_rectangle([0, 0, pill_w - 1, pill_h - 1], radius=max(3, pill_h // 3),
+                          fill=(12, 12, 16, 236), outline=(238, 204, 74, 190), width=max(1, pill_h // 26))
+    pdw.text((pill_w / 2, pill_h / 2 + 1), name, font=ft, fill=(238, 204, 74, 255), anchor='mm')
+
+    pad = max(10, int(d * 0.10))
+    framed = Image.new('RGBA', (d + pad * 2, d + pad * 2), (0, 0, 0, 0))
+    sh = Image.new('RGBA', (d, d), (0, 0, 0, 0))
+    sh.putalpha(out.getchannel('A').point(lambda v: int(v * 0.45)))
+    framed.alpha_composite(sh.filter(ImageFilter.GaussianBlur(max(3, int(d * 0.03)))),
+                           (pad + int(d * 0.015), pad + int(d * 0.025)))
+    framed.alpha_composite(out, (pad, pad))
+    pill_y = int(pad + d / 2 + int(MEDAL_V10_PILL_Y * d) - pill_h // 2)
+    framed.alpha_composite(pill, (pad + (d - pill_w) // 2, pill_y))
+    box = framed.getbbox()
+    return framed.crop(box) if box else framed
+
+
+def _crop_doc():
+    global _CROP_DOC
+    if _CROP_DOC is None:
+        try:
+            import json
+            _CROP_DOC = json.loads((ROOT / 'data' / 'medallion_crops.json').read_text())
+        except Exception:
+            _CROP_DOC = {'targets': {}, 'portraits': {}, 'fallback': {'band': [0.0, 0.42]}}
+    return _CROP_DOC
+
+
+def _bust_box(src, d, src_name=None):
+    """Square source box whose content puts the head at the v10 framing."""
+    doc = _crop_doc()
+    tgt = doc.get('targets') or {}
+    head_frac = float(tgt.get('head_frac', 0.50))
+    head_top = float(tgt.get('head_top', 0.085))
+    head_cx = float(tgt.get('head_cx', 0.50))
+    spec = (doc.get('portraits') or {}).get(src_name or '')
+    W_, H_ = src.size
+    if spec and spec.get('head'):
+        hx0, hy0, hx1, hy1 = [float(v) for v in spec['head']]
+        head_h = max(1.0, (hy1 - hy0) * H_)
+        scale = (head_frac * d) / head_h          # output px per source px
+        side = d / scale                          # source px per side
+        cx = (hx0 + hx1) / 2.0 * W_
+        top = hy0 * H_ - (head_top * d) / scale
+        left = cx - (head_cx * d) / scale
+    else:
+        fb = doc.get('fallback') or {}
+        b0, b1 = fb.get('band', [0.0, 0.42])
+        band_h = max(1.0, (b1 - b0) * H_)
+        side = min(W_, band_h)
+        left = (W_ - side) / 2.0
+        top = b0 * H_
+    left = max(0.0, min(left, W_ - side))
+    top = max(0.0, min(top, H_ - side))
+    return left, top, side
+
+
+def _portrait_plate(src_path, d, shape_mask):
+    """Grayscale bust, disc-masked, with a bottom scrim and edge vignette."""
+    d = int(d)
+    src = Image.open(src_path).convert('RGB')
+    bx, by, side = _bust_box(src, d, Path(src_path).name)
+    crop = src.crop((int(bx), int(by), int(bx + side), int(by + side))).resize((d, d), Image.LANCZOS)
+    g = ImageOps.grayscale(crop)
+    g = ImageEnhance.Contrast(ImageEnhance.Brightness(g).enhance(1.04)).enhance(1.16)
+    plate = Image.merge('RGBA', (g, g, g, Image.new('L', (d, d), 255)))
+    # bottom scrim so the name pill never sits on busy detail
+    scrim = Image.new('L', (d, d), 0)
+    sd = ImageDraw.Draw(scrim)
+    for i in range(int(d * 0.34)):
+        y = d - 1 - i
+        sd.line([(0, y), (d, y)], fill=int(150 * (1 - i / max(1.0, d * 0.34)) ** 1.6))
+    plate = Image.composite(Image.merge('RGBA', [Image.new('L', (d, d), 0)] * 3 +
+                                        [scrim]), plate, scrim)
+    # vignette: darken toward the framed edge
+    vig = Image.new('L', (d, d), 0)
+    vd = ImageDraw.Draw(vig)
+    vd.rectangle([0, 0, d, d], fill=0)
+    vd.ellipse([-d * 0.10, -d * 0.10, d * 1.10, d * 1.10], fill=255)
+    vig = vig.filter(ImageFilter.GaussianBlur(int(d * 0.08))).point(
+        lambda v: int(v * MEDAL_V10_VIGNETTE))
+    dark = Image.new('RGBA', (d, d), (0, 0, 0, 255))
+    plate = Image.composite(Image.blend(plate, dark, 0.55), plate, vig)
+    plate.putalpha(ImageChops.multiply(plate.getchannel('A'), shape_mask))
+    return plate
+
+
+
+
+
 def _medallion_bob_seed(name):
     """Stable stand-in for hash(name) % 9.
 
@@ -435,8 +705,17 @@ def draw_medallion(fr, view, e, t):
     key = (e.get('name'), e.get('faction'), D, e.get('shape') or 'octagon', st)
     im = cache.get(key)
     if im is None:
-        im = _medallion_sprite(e.get('name') or '', e.get('faction') or 'japan',
-                               d=D, shape=e.get('shape') or 'octagon', style=st)
+        if st in ('v10', 'ours'):
+            # The house look *is* the ref4 medallion now: crimson field, cut-out
+            # bust, thin rim. Leaving 'ours' on the old photo-crop sprite kept a
+            # grey studio rectangle inside the octagon in every demo/story render
+            # (measured on the Suez/Cape close shot). 'copy' stays frozen for
+            # reference overlays.
+            im = _medallion_sprite_v10(e.get('name') or '', e.get('faction') or 'japan',
+                                       d=D, shape=e.get('shape') or 'octagon', style=st)
+        else:
+            im = _medallion_sprite(e.get('name') or '', e.get('faction') or 'japan',
+                                   d=D, shape=e.get('shape') or 'octagon', style=st)
         cache[key] = im
     paste(fr, im, x, y, al, sc)
 
@@ -575,6 +854,50 @@ def _text_sprite_highlights(line, size=48, col=None, stroke=7, font_path=None,
     return out
 
 
+def caption_lines(text, fs, max_w, font_path=None, weight=None, max_lines=2):
+    """Wrap a caption to the safe width at a fixed size (ref4 keeps one/two lines).
+
+    An eight-word story line at 80 px is ~1 500 px wide, so the frame cut it on
+    both sides (measured on the Suez/Cape twist). Wrapping at word boundaries
+    keeps the authored 72–88 px size and the safe area instead of shrinking the
+    type into a caption nobody can read. A single word wider than the safe area
+    is left alone (the caller then shrinks it).
+    """
+    words = [w for w in str(text or '').split() if w]
+    if not words:
+        return ['']
+    def _w(s):
+        spr = text_sprite(s, size=fs, col=WHITE, stroke=0,
+                          font_path=font_path, weight=weight)
+        return spr.width
+    lines, cur = [], ''
+    for w in words:
+        trial = (cur + ' ' + w).strip()
+        if cur and _w(trial) > max_w:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = trial
+    if cur:
+        lines.append(cur)
+    if len(lines) > max_lines:
+        # keep two lines: join the tail back on and let the caller shrink
+        head = lines[:max_lines - 1]
+        return head + [' '.join(lines[max_lines - 1:])]
+    if len(lines) == 2 and len(lines[1].split()) == 1 and len(words) >= 3:
+        # balance: a lone last word reads as a mistake ("Same map. New" /
+        # "weights."), so split where the two lines come out closest.
+        best = None
+        for i in range(1, len(words)):
+            l1, l2 = ' '.join(words[:i]), ' '.join(words[i:])
+            wm = max(_w(l1), _w(l2))
+            if wm <= max_w and (best is None or wm < best[0]):
+                best = (wm, l1, l2)
+        if best:
+            lines = [best[1], best[2]]
+    return lines
+
+
 def draw_kinetic(fr, view, e, t):
     if t < e['a'] or t > e['b']:
         return
@@ -629,6 +952,37 @@ def draw_kinetic(fr, view, e, t):
     spr = text_sprite(shown.replace('\n', ' '), size=fs, col=e.get('col') or GOLD, stroke=stroke,
                       font_path=e.get('font_path'), weight=e.get('weight'),
                       shadow=e.get('shadow'))
+    # wrap inside the safe area (a long line used to run off both frame edges)
+    if not multiline and not e.get('fit_box'):
+        from .core import SAFE_X0, SAFE_X1
+        max_w = (SAFE_X1 - SAFE_X0) - 16
+        if spr.width > max_w:
+            lines = caption_lines(text, fs, max_w, font_path=e.get('font_path'),
+                                  weight=e.get('weight'))
+            if len(lines) > 1:
+                joined = ' '.join(lines)
+                L = len(shown.replace('\n', ' '))
+                sprites, pos = [], 0
+                for ln in lines:
+                    take = ln[:max(0, min(len(ln), L - pos))]
+                    pos += len(ln) + 1
+                    if not take.strip():
+                        continue
+                    sprites.append(text_sprite(take, size=fs, col=e.get('col') or GOLD,
+                                               stroke=stroke, font_path=e.get('font_path'),
+                                               weight=e.get('weight'), shadow=e.get('shadow')))
+                if sprites:
+                    if op < 0.999:
+                        sprites = [s.copy() for s in sprites]
+                        for s in sprites:
+                            s.putalpha(s.getchannel('A').point(lambda v, o=op: int(v * o)))
+                    gap = max(4, int(round(fs * 0.14)))
+                    total_h = sum(s.height for s in sprites) + gap * (len(sprites) - 1)
+                    y = ay - total_h / 2.0
+                    for s in sprites:
+                        paste(fr, s, ax, y + s.height / 2.0, 1.0, 1.0)
+                        y += s.height + gap
+                    return
     if op < 0.999:
         spr = spr.copy()
         spr.putalpha(spr.getchannel('A').point(lambda v, o=op: int(v * o)))
@@ -735,17 +1089,61 @@ def draw_caliper(fr, view, e, t):
         best = (cx, cy, box)
     mx, my, box = best
     labels.propose(str(e.get('text') or ''), mx, my, col=e.get('col') or WHITE,
-                   size=fs, stroke=7, kind='caliper', priority=96,
+                   size=fs, stroke=2, kind='caliper', priority=96,
                    ax=mx, ay=my, figure=True)
     e['_caliper_box'] = box
     e['_caliper_text'] = str(e.get('text') or '')
 
 
-def CurvedArrow(a_ll, b_ll, a, b, bulge=0.22, stroke=22, col=None, host=None, txt='arrow'):
+HERO_ARROW = (251, 215, 2)      # ref4 hero yellow, measured on f_0121 arrows
+HERO_STROKE = 28                # px — QC band 26-30 (`HERO_STROKE`)
+HERO_ARROW_SHADOW = dict(dx=6, dy=6, alpha=190, blur=1.2)   # 6 px offset, α≥180
+HERO_HEAD_MULT = 2.2            # arrow head = 2.2× stroke
+HERO_DRAW_S = 0.65              # draw-on spring, ≥0.6 s
+
+
+def CurvedArrow(a_ll, b_ll, a, b, bulge=0.22, stroke=HERO_STROKE, col=None, host=None,
+                txt='arrow', hero=True, shadow=None):
+    """Hero tactical arrow (ref4 f_0121 / BATTLEFIELD_CONCEPT §B3).
+
+    28 px saturated yellow stroke, 6 px α190 cast shadow, head at 2.2× the
+    stroke, spring draw-on over 0.65 s. `hero=False` keeps the old thin
+    secondary line for a two-arrow composition.
+    """
     e = dict(kind=KIND_ARROW, a_ll=tuple(a_ll), b_ll=tuple(b_ll), a=a, b=b,
-             bulge=float(bulge), stroke=int(stroke), col=tuple(col or GOLD),
-             txt=txt, layer='over')
+             bulge=float(bulge), stroke=int(stroke), col=tuple(col or (HERO_ARROW if hero else GOLD)),
+             txt=txt, layer='over', hero=bool(hero),
+             shadow=dict(shadow if shadow is not None else HERO_ARROW_SHADOW))
     return _emit(e, host)
+
+
+def arrow_length_est(e):
+    """Great-circle-ish length in px for the frame, from the projected ends."""
+    return None
+
+
+def arrow_area_px(e, view=None, pts=None):
+    """Rasterised-ish area of the arrow glyph (stroke × length + head triangle).
+
+    Used by QC (`FORCE_AREA`, ≥10 000 px²) and reported on the sheet. A
+    view function may be passed; without one the geographic length is scaled
+    by the mercator pixel size at the arrow's mid latitude.
+    """
+    if pts is None:
+        if view is not None:
+            pts = [view(*e['a_ll']), view(*e['b_ll'])]
+        else:
+            from .core import Cam, ppd_lat
+            lat = (e['a_ll'][1] + e['b_ll'][1]) / 2.0
+            k = 34.19 * ppd_lat(lat) / H
+            dx = (e['b_ll'][0] - e['a_ll'][0]) * abs(__import__('math').cos(__import__('math').radians(lat)))
+            dy = e['b_ll'][1] - e['a_ll'][1]
+            pts = [(0, 0), (dx * 111.32 * 360 / 40075 * 4096 / 360 / k * 360 / 360,
+                            -dy * 111.32 * 360 / 40075 * 4096 / 360 / k)] if False else [(0, 0), (0, 0)]
+    L = math.hypot(pts[-1][0] - pts[0][0], pts[-1][1] - pts[0][1]) * max(1.0, float(e.get('bulge') or 0.22) * 3.0)
+    stroke = float(e.get('stroke') or HERO_STROKE)
+    head = stroke * HERO_HEAD_MULT
+    return int(round(stroke * L + 0.5 * head * head * 1.05))
 
 
 def _bezier(p0, p1, p2, n=32):
@@ -770,35 +1168,57 @@ def draw_arrow(fr, view, e, t):
     bulge = max(0.15, float(e.get('bulge') or 0.22))
     ctrl = (p0[0] + dx / 2 - dy / L * bulge * L,
             p0[1] + dy / 2 + dx / L * bulge * L)
-    pts = _bezier(p0, ctrl, p2, n=36)
-    draw_u = ease(min(1.0, max(0.0, (t - e['a']) / 0.55)))
+    pts = _bezier(p0, ctrl, p2, n=40)
+    # spring draw-on (≥0.6 s): overshoot-free ease-out cubic, then settle
+    dur = max(HERO_DRAW_S, 0.6)
+    u = min(1.0, max(0.0, (t - e['a']) / dur))
+    draw_u = 1.0 - (1.0 - u) ** 3
     k = max(2, int(len(pts) * draw_u))
     Q = pts[:k]
-    stroke = max(14, int(e.get('stroke') or 22))
-    col = e.get('col') or GOLD
+    stroke = max(14, int(e.get('stroke') or HERO_STROKE))
+    col = e.get('col') or HERO_ARROW
+    sh = e.get('shadow') or {}
     ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)
+
+    def _head(Qpts, width, fill):
+        if len(Qpts) < 2:
+            return
+        hx, hy = Qpts[-1]
+        tx, ty = Qpts[-2]
+        vx, vy = hx - tx, hy - ty
+        vL = math.hypot(vx, vy) or 1
+        vx, vy = vx / vL, vy / vL
+        hs = width * HERO_HEAD_MULT
+        nxp, nyp = -vy, vx
+        left = (hx - vx * hs + nxp * hs * 0.62, hy - vy * hs + nyp * hs * 0.62)
+        right = (hx - vx * hs - nxp * hs * 0.62, hy - vy * hs - nyp * hs * 0.62)
+        d.polygon([(hx + vx * hs * 0.25, hy + vy * hs * 0.25), left, right], fill=fill)
+
     if len(Q) >= 2:
-        d.line(Q, fill=col + (int(230 * al),), width=stroke, joint='curve')
-        # arrow head
-        hx, hy = Q[-1]
-        if len(Q) >= 2:
-            tx, ty = Q[-2]
-            vx, vy = hx - tx, hy - ty
-            vL = math.hypot(vx, vy) or 1
-            vx, vy = vx / vL, vy / vL
-            hs = stroke * 1.6
-            left = (hx - vx * hs + (-vy) * hs * 0.65, hy - vy * hs + vx * hs * 0.65)
-            right = (hx - vx * hs - (-vy) * hs * 0.65, hy - vy * hs - vx * hs * 0.65)
-            d.polygon([ (hx, hy), left, right ], fill=col + (int(240 * al),))
-        # travelling pulse after draw-on
+        # 1. cast shadow: same path, 6 px offset, α≥180 (ref4 arrow has a hard
+        #    drop shadow so yellow reads on both the teal sea and the red fill)
+        if sh:
+            off = [(x + float(sh.get('dx', 6)), y + float(sh.get('dy', 6))) for x, y in Q]
+            shadow = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+            sd = ImageDraw.Draw(shadow)
+            sd.line(off, fill=(0, 0, 0, int(min(255, max(180, float(sh.get('alpha', 190)))) * al)),
+                    width=stroke + 2, joint='curve')
+            _head(off, stroke, (0, 0, 0, int(min(255, max(180, float(sh.get('alpha', 190)))) * al)))
+            if float(sh.get('blur', 0) or 0) > 0:
+                shadow = shadow.filter(ImageFilter.GaussianBlur(float(sh.get('blur', 1.2))))
+            fr.alpha_composite(shadow)
+        # 2. body
+        d.line(Q, fill=col + (int(240 * al),), width=stroke, joint='curve')
+        _head(Q, stroke, col + (int(255 * al),))
+        # 3. travelling pulse after draw-on
         if draw_u > 0.98:
             ph = ((t - e['a']) * 0.55) % 1.0
             ix = min(len(pts) - 1, int(ph * (len(pts) - 1)))
             px, py = pts[ix]
-            d.ellipse([px - 10, py - 10, px + 10, py + 10], fill=WHITE + (int(200 * al),))
+            d.ellipse([px - 9, py - 9, px + 9, py + 9], fill=WHITE + (int(190 * al),))
     fr.alpha_composite(ov)
-
+    e['_area_px'] = arrow_area_px(e, pts=pts)
 
 
 def ExplosionGlow(lon, lat, a, b, r=160, host=None, txt='explosion', look='photo'):
@@ -808,13 +1228,155 @@ def ExplosionGlow(lon, lat, a, b, r=160, host=None, txt='explosion', look='photo
     return _emit(e, host)
 
 
-def CutoutProp(name, a, b, x=None, y=None, w=480, rot=0, host=None, txt='prop'):
-    """Paste a licensed transparent cut-out (e.g. the US Navy PD carrier)."""
+HERO_PROP_W = (0.18, 0.22)     # hero prop width band, fraction of W (QC `PROP_SIZE`)
+HERO_PROP_DEF = 0.20
+BLAST_PLATES = ['explosion00.png', 'explosion03.png', 'explosion06.png', 'explosion08.png',
+                'blackSmoke00.png', 'blackSmoke05.png', 'blackSmoke10.png',
+                'blackSmoke15.png', 'blackSmoke20.png',
+                'spark_01.png', 'spark_02.png', 'spark_03.png', 'fire_01.png', 'fire_02.png']
+
+
+def CutoutProp(name, a, b, x=None, y=None, w=None, rot=0, host=None, txt='prop',
+               yaw=0, hero=True, src=None, lon=None, lat=None):
+    """A prop from the frozen library (`extrude` / `models3d` / photo cut-out).
+
+    `name` is a keyword ('warship', 'carrier', 'tank', …) or an explicit file.
+    The resolved file is recorded on the element so `ASSET_REUSE` and
+    `qc.check_clip` can prove the beat used a library asset, never a hand-drawn
+    placeholder. Hero props are 18–22 %W including their cast shadow
+    (`CutoutProp w=520` was 48 %W — the stage-2 defect).
+    """
+    ww = float(w) if w else (HERO_PROP_DEF * W if hero else 0.12 * W)
+    if hero:
+        lo, hi = HERO_PROP_W[0] * W, HERO_PROP_W[1] * W
+        ww = max(lo, min(hi, ww))
     e = dict(kind=KIND_PROP, name=str(name), a=a, b=b,
-             x=float(x if x is not None else W * 0.72),
-             y=float(y if y is not None else H * 0.58),
-             w=int(w), rot=float(rot or 0), txt=txt, layer='over')
+             lon=None if lon is None else float(lon),
+             lat=None if lat is None else float(lat),
+             x=None if x is None else float(x),
+             y=None if y is None else float(y),
+             w=int(round(ww)), rot=float(rot or 0), yaw=float(yaw or 0),
+             hero=bool(hero), src=src, txt=txt, layer='over')
     return _emit(e, host)
+
+
+def _resolve_prop(e):
+    """(PIL image, info) for a prop element, from the frozen library."""
+    name = e.get('name') or ''
+    if e.get('src'):
+        p = Path(str(e['src']))
+        if not p.is_file():
+            p = ROOT / str(e['src'])
+        if p.is_file():
+            return Image.open(p).convert('RGBA'), dict(path=str(p), family='explicit')
+    try:
+        from .asset_registry import resolve_prop
+    except Exception:
+        resolve_prop = None
+    if resolve_prop is not None:
+        hit = resolve_prop(name, yaw=e.get('yaw') or 0)
+        if hit:
+            if hit.get('family') == 'models3d':
+                from .core import load_library_prop
+                h = int(round(float(e.get('w') or 216) * 0.9))
+                spr = load_library_prop(name, height=max(40, h), yaw=e.get('yaw') or 0)
+                if spr is not None:
+                    return spr, hit
+            p = Path(hit['path'])
+            if p.is_file():
+                return Image.open(p).convert('RGBA'), hit
+    # last resort: a file path as given
+    p = Path(name)
+    if not p.is_file():
+        p = ROOT / 'assets' / 'icons' / 'props' / name
+    if p.is_file():
+        return Image.open(p).convert('RGBA'), dict(path=str(p), family='icons/props')
+    return None, None
+
+
+SKY_LIGHT = (-0.45, -1.0)      # unit vector toward the light (top-left)
+
+
+def _ground_lum(fr, cx, cy, w, h):
+    """Mean luminance of the map under a prop (before it is pasted)."""
+    x0, y0 = int(max(0, cx - w * 0.6)), int(max(0, cy - h * 0.6))
+    x1, y1 = int(min(fr.width, cx + w * 0.6)), int(min(fr.height, cy + h * 0.6))
+    if x1 <= x0 or y1 <= y0:
+        return 128.0
+    arr = np.asarray(fr.convert('RGB').crop((x0, y0, x1, y1)), np.float32)
+    return float(arr[:, :, 0].mean() * 0.299 + arr[:, :, 1].mean() * 0.587 +
+                 arr[:, :, 2].mean() * 0.114)
+
+
+def _project_silhouette(im, squash=0.46, shear=0.58, grow=1.06):
+    """Body silhouette projected onto the ground plane (light from top-left).
+
+    The earlier attempt squashed the whole sprite vertically, which on a 45°
+    yaw prop smeared a horizontal blob that no longer followed the hull. An
+    affine projection (shear down-right + vertical squash) keeps the shadow
+    aligned with the body at any rotation.
+    """
+    w, h = im.size
+    body = im.split()[-1].point(lambda v: 255 if v > 150 else 0)
+    pad = int(w * 0.35)
+    out_w, out_h = int(w * grow) + pad * 2, int(h * squash) + pad * 2
+    # AFFINE maps output→input: x_in = (x_out - pad - shear*y_out) / grow,
+    # y_in = (y_out - pad) / squash
+    a = 1.0 / grow
+    b = shear / grow
+    d = 1.0 / squash
+    data = (a, b, -pad / grow, 0.0, d, -pad / squash)
+    return body.transform((out_w, out_h), Image.AFFINE, data,
+                          resample=Image.BICUBIC, fillcolor=0), (pad, pad)
+
+
+def _ground_shadow(im, dom='sea', strength=1.0, dark=True):
+    """Cast + contact shadow for a prop (or a soft light pool on a dark plate)."""
+    w, h = im.size
+    body = im.split()[-1].point(lambda v: 255 if v > 150 else 0)
+    if not dark:
+        # On a night/blueprint plate a cast shadow is invisible; the reference
+        # instead lifts the water right under the hull, so the prop sits in a
+        # faint pool of light. Centred on the hull, no directional offset.
+        pool = body.resize((max(2, int(w * 1.10)), max(4, int(h * 0.52))), Image.LANCZOS)
+        pool = pool.filter(ImageFilter.GaussianBlur(max(4.0, w * 0.05)))
+        lay = Image.new('RGBA', pool.size, (150, 172, 196, 255))
+        lay.putalpha(pool.point(lambda v: int(v * 0.20 * strength)))
+        return lay, (0, 0), None
+    sil, (pad_x, pad_y) = _project_silhouette(im, squash=0.44 if dom == 'sea' else 0.55)
+    sil = sil.filter(ImageFilter.GaussianBlur(max(3.0, w * 0.030)))
+    lay = Image.new('RGBA', sil.size, (6, 8, 10, 255))
+    lay.putalpha(sil.point(lambda v: int(v * 0.50 * strength)))
+    # tight contact shadow: darker and right under the hull
+    tight = body.resize((max(2, int(w * 0.76)), max(4, int(h * 0.16))), Image.LANCZOS)
+    tight = tight.filter(ImageFilter.GaussianBlur(max(2.0, w * 0.016)))
+    tlay = Image.new('RGBA', tight.size, (4, 5, 7, 255))
+    tlay.putalpha(tight.point(lambda v: int(v * 0.62 * strength)))
+    return lay, (pad_x, pad_y), tlay
+
+
+def _rim_light(im, amount=0.30):
+    """Thin top-left edge highlight so the cut-out reads as a lit 3D object."""
+    a = im.split()[-1]
+    er = a.filter(ImageFilter.MinFilter(5))
+    edge = ImageChops.subtract(a, er)
+    rim = ImageChops.offset(edge, 1, 1)
+    out = im.copy()
+    light = Image.new('RGBA', im.size, (255, 246, 226, 255))
+    light.putalpha(rim.point(lambda v: int(v * amount)))
+    out.alpha_composite(light)
+    return out
+
+
+def _water_reflection(im, strength=0.22):
+    """A faint mirrored copy under the hull: the visual cue that it is *in* the sea."""
+    w, h = im.size
+    flip = im.transpose(Image.FLIP_TOP_BOTTOM)
+    flip = flip.resize((max(2, w), max(2, int(h * 0.55))), Image.LANCZOS)
+    flip = flip.filter(ImageFilter.GaussianBlur(max(2.0, w * 0.02)))
+    a = flip.split()[-1].point(lambda v: int(v * strength))
+    flip.putalpha(a)
+    return flip
 
 
 def draw_prop(fr, view, e, t):
@@ -822,20 +1384,98 @@ def draw_prop(fr, view, e, t):
         return
     u = min(1.0, max(0.0, (t - e['a']) / 0.40))
     al = min(1.0, u * 2.0)
-    name = e.get('name') or ''
-    path = Path(name)
-    if not path.is_file():
-        path = Path(ROOT) / 'assets' / 'icons' / 'props' / name
-    if not path.is_file():
+    im, info = _resolve_prop(e)
+    if im is None:
         return
-    im = Image.open(path).convert('RGBA')
+    e['_prop'] = info
+    # terrain domain: a warship on land / a tank in the sea is an error the eye
+    # catches immediately (stage-2: carrir hugged Honshu, tank on the SW coast)
+    dom = e.get('_domain')
+    if dom is None:
+        try:
+            from .asset_registry import prop_domain
+            dom = prop_domain(e.get('name') or '', (info or {}).get('path'))
+        except Exception:
+            dom = None
+        e['_domain'] = dom
+    if e.get('lon') is not None and e.get('lat') is not None:
+        # a prop bound to a place on the map (spec: lon/lat), not a frame anchor;
+        # a layout nudge arrives as a pixel delta so it survives the projection
+        lon, lat = float(e['lon']), float(e['lat'])
+        if dom in ('sea', 'land') and not e.get('_terrain_fixed'):
+            try:
+                from .asset_registry import snap_terrain
+                slon, slat, moved = snap_terrain(lon, lat, dom)
+                if moved and moved > 0:
+                    lon, lat = slon, slat
+                    e['lon'], e['lat'] = slon, slat
+                    e['_terrain_snap_deg'] = round(float(moved), 3)
+            except Exception:
+                pass
+        px, py = view(lon, lat)
+        ddx, ddy = e.get('_chrome_dxy') or (0.0, 0.0)
+        e['x'], e['y'] = float(px + ddx), float(py + ddy)
+    else:
+        e.setdefault('x', W * 0.72)
+        e.setdefault('y', H * 0.58)
     rot = float(e.get('rot') or 0)
     if abs(rot) > 0.05:
         im = im.rotate(rot, expand=True, resample=Image.BICUBIC)
-    tw = max(40, int(e.get('w') or 480))
+    # `w` must mean the prop's *body*, not its transparent plate: the models3d
+    # renders are 512² with the model ~40 % of the frame, so a bank of 20 %W
+    # drew a 9 %W ship (measured on pp_warship: ink 217/512 of the pasted box).
+    body = im.split()[-1].point(lambda v: 255 if v > 18 else 0).getbbox()
+    if body and (body[2] - body[0]) >= 8:
+        im = im.crop(body)
+    tw = max(40, int(e.get('w') or HERO_PROP_DEF * W))
     th = max(20, int(round(tw * im.size[1] / max(im.size[0], 1))))
     im = im.resize((tw, th), Image.LANCZOS)
-    paste(fr, im, float(e.get('x') or W * 0.72), float(e.get('y') or H * 0.58), al, 1.0)
+    cx = float(e.get('x') or W * 0.72)
+    cy = float(e.get('y') or H * 0.58)
+    # ground the prop on the map: cast + contact shadow, a water reflection for
+    # sea/air props, and a cool ambient tint sampled from the ground underneath.
+    # (Was: no shadow at all for models3d props — the Diomede cargo ship read as
+    # a sticker on the dark plate; photo cut-outs got one flat offset copy.)
+    try:
+        ground = _ground_lum(fr, cx, cy, tw, th)
+        dark_ground = ground > 46.0
+        sh_layer, (pad_x, pad_y), tight = _ground_shadow(
+            im, dom=str(dom or 'sea'), dark=dark_ground)
+        if dark_ground:
+            paste(fr, sh_layer, cx + pad_x * 0.55, cy + th * 0.30 + pad_y * 0.2, al, 1.0)
+            if tight is not None:
+                paste(fr, tight, cx + tw * 0.06, cy + th * 0.40, al, 1.0)
+        else:
+            paste(fr, sh_layer, cx + pad_x, cy + th * 0.16 + pad_y, al, 1.0)
+        if dom == 'sea':
+            refl = _water_reflection(im, strength=0.12 if not dark_ground else 0.10)
+            paste(fr, refl, cx, cy + th * 0.44, al, 1.0)
+        im = _rim_light(im, amount=0.40 if not dark_ground else 0.24)
+    except Exception:
+        pass
+    paste(fr, im, cx, cy, al, 1.0)
+    e['_prop_box'] = (im.width, im.height)
+
+
+# --------------------------------------------------------------------- ImpactFX
+BLAST_MIN_D = 0.15          # impact diameter / W (QC `FORCE_BLAST`)
+
+
+def ImpactFX(lon, lat, a, b, r=110, look='photo', host=None, txt='impact',
+             flash=True, punch=1.0):
+    """Photographic strike: assets/blasts multi-frame core + smoke, flash on the
+    hit frame, shock ring. Fires **at** the verb (t0 = a), never after it.
+
+    `r` is the fire-core radius; the core diameter is 2.4 r and must be ≥15 %W
+    (r ≥ 68). A flat dot or a still sprite is blocked by `ASSET_REUSE`.
+    """
+    d_px = 2.4 * float(r)
+    r = int(max(BLAST_MIN_D * W / 2.4, min(240, float(r))))
+    e = dict(kind=KIND_EXPLOSION, lon=float(lon), lat=float(lat), a=a, b=b,
+             r=int(r), d_px=int(round(2.4 * r)), txt=txt, layer='over',
+             look=str(look or 'photo'), impact=True, flash=bool(flash),
+             punch=float(punch), plates=list(BLAST_PLATES))
+    return _emit(e, host)
 
 
 _NOISE_CACHE = {}
@@ -1142,6 +1782,25 @@ def draw_explosion(fr, view, e, t):
     r = max(80, min(240, int(e.get('r') or 160)))
     phase = t - e['a']
     seed = int(abs(e.get('lon', 0) * 17 + e.get('lat', 0) * 31)) % 97
+    if e.get('impact'):
+        # hit frame: white-hot flash (0–3 frames) + expanding shock ring, so the
+        # blast lands on the verb instead of fading in
+        fu = min(1.0, max(0.0, (t - e['a']) / 0.16))
+        if e.get('flash', True) and fu < 1.0:
+            fl = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+            fd = ImageDraw.Draw(fl)
+            fr_r = r * (1.6 + 1.4 * fu)
+            fd.ellipse([x - fr_r, y - fr_r, x + fr_r, y + fr_r],
+                       fill=(255, 236, 190, int(210 * (1 - fu))))
+            fr.alpha_composite(fl)
+        ru = min(1.0, max(0.0, (t - e['a']) / 0.55))
+        if ru < 1.0:
+            rr = r * (0.9 + 2.4 * ru)
+            ring = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+            rd = ImageDraw.Draw(ring)
+            rd.ellipse([x - rr, y - rr, x + rr, y + rr],
+                       outline=(255, 210, 150, int(190 * (1 - ru))), width=max(2, int(10 * (1 - ru)) + 2))
+            fr.alpha_composite(ring)
     spr = photo_blast_sprite(r, phase=phase, seed=seed)
     paste(fr, spr, x, y, al, sc)
 
@@ -1153,6 +1812,22 @@ def RoadSign(a, b, top='GOOD CHOICE', bottom='BAD CHOICE', w=280,
              w=int(w), x=x if x is not None else W * 0.78,
              y=y if y is not None else 980.0, txt=txt, layer='top', chrome=True)
     return _emit(e, host)
+
+
+def _sign_text(text, max_w, fs, col):
+    """Panel caption that actually fits: shrink until it clears `max_w`.
+
+    Stroke 0 is deliberate — a 2 px INK stroke on the heavy display face fills
+    the counters of O/D/C and the words read as one black blob on the yellow
+    panel (stage-2 still defect). Contrast comes from the panel colour instead.
+    """
+    text = ' '.join(str(text or '').upper().split())[:18]
+    fs = max(16, int(fs))
+    spr = text_sprite(text, size=fs, col=col, stroke=0)
+    while spr.width > max_w and fs > 15:
+        fs -= 1
+        spr = text_sprite(text, size=fs, col=col, stroke=0)
+    return spr
 
 
 def _road_sign_sprite(top, bottom, w=280):
@@ -1167,8 +1842,10 @@ def _road_sign_sprite(top, bottom, w=280):
     mid = 8 + (h - 12) // 2
     d.rounded_rectangle([16, 14, w + 6, mid - 4], radius=10, fill=(234, 196, 42, 255))
     d.rounded_rectangle([16, mid + 4, w + 6, h - 12], radius=10, fill=(163, 0, 2, 255))
-    ts = text_sprite((top or '').upper()[:18], size=max(20, w // 12), col=(20, 20, 22), stroke=2)
-    bs = text_sprite((bottom or '').upper()[:18], size=max(20, w // 12), col=WHITE, stroke=2)
+    panel_w = (w + 6) - 16 - 34          # inner panel minus a 17 px side margin each
+    fs = int(w * 0.115)
+    ts = _sign_text(top, panel_w, fs, (18, 18, 20))
+    bs = _sign_text(bottom, panel_w, fs, (255, 255, 255))
     paste(canv, ts, (w + 24) / 2, (14 + mid - 4) / 2, 1, 1)
     paste(canv, bs, (w + 24) / 2, (mid + 4 + h - 12) / 2, 1, 1)
     return canv
@@ -1183,6 +1860,17 @@ def draw_roadsign(fr, view, e, t):
     spr = _road_sign_sprite(e.get('top') or 'GOOD CHOICE',
                             e.get('bottom') or 'BAD CHOICE',
                             int(e.get('w') or 280))
+    # a sign posted on the ground has a cast shadow and a couple of degrees of
+    # tilt; pasted flat with a grey pole it read as a sticker on the sand plate
+    tilt = float(e.get('rot') if e.get('rot') is not None else -3.0)
+    if abs(tilt) > 0.1:
+        spr = spr.rotate(tilt, expand=True, resample=Image.BICUBIC)
+    sh = Image.new('RGBA', spr.size, (0, 0, 0, 0))
+    sh.alpha_composite(spr)
+    sh = sh.filter(ImageFilter.GaussianBlur(12))
+    sh.putalpha(sh.getchannel('A').point(lambda v: int(v * 0.45)))
+    paste(fr, sh, float(e.get('x') or W * 0.78) + 10,
+          float(e.get('y') or 980) + 16, al, sc)
     paste(fr, spr, float(e.get('x') or W * 0.78), float(e.get('y') or 980), al, sc)
 
 
@@ -1228,11 +1916,12 @@ def draw_flagpin(fr, view, e, t):
     paste(fr, spr, x, y, al, sc)
 
 
-def HatchZone(rings, a, b, col=None, spacing=22, width=4, host=None, txt='hatch'):
-    """Diagonal crimson hatch clipped to a political ring (forbidden-zone treatment)."""
+def HatchZone(rings, a, b, col=None, spacing=22, width=4, host=None, txt='hatch',
+              alpha=0.52):
+    """Diagonal hatch clipped to a political ring (a printed fill, not a flag)."""
     e = dict(kind=KIND_HATCH, rings=rings, a=a, b=b,
              col=tuple(col or (163, 0, 2)), spacing=int(spacing), width=int(width),
-             txt=txt, layer='under')
+             alpha=float(alpha), txt=txt, layer='under')
     return _emit(e, host)
 
 
@@ -1256,7 +1945,7 @@ def draw_hatch(fr, view, e, t):
     ww = max(2, min(8, int(e.get('width') or 4)))
     fw, fh = fr.size
     for i in range(-fh, fw + fh, sp):
-        d.line([(i, 0), (i + fh, fh)], fill=col + (170,), width=ww)
+        d.line([(i, 0), (i + fh, fh)], fill=col + (int(255 * float(e.get('alpha') or 0.52)),), width=ww)
     r, g, b, a = ov.split()
     a = ImageChops.multiply(a, mask)
     ov = Image.merge('RGBA', (r, g, b, a))
@@ -1366,6 +2055,185 @@ def draw_statpills(fr, view, e, t):
 
 
 
+# --------------------------------------------------------------------------- #
+# InsetDisc / TideGauge  (SHOT_GRAMMAR 18 — magnifier bubble; BATTLEFIELD §B8)
+# --------------------------------------------------------------------------- #
+INSET_D_BAND = (420, 520)      # px — QC `TIDE_GAUGE`
+INSET_RING = (8, 12)           # px ring width
+
+
+def InsetDisc(lon, lat, a, b, d=470, zoom=2.2, host=None, txt='inset_disc',
+              ring=None, label=None, style='inset'):
+    """Circular magnifier bubble over a point of the map.
+
+    Copies the frame under the bubble at `zoom`, so it always matches the
+    current grade/camera (no second basemap path). Ring 8–12 px, gold.
+    """
+    d = int(max(INSET_D_BAND[0], min(INSET_D_BAND[1], float(d))))
+    e = dict(kind=KIND_INSET_DISC, lon=float(lon), lat=float(lat), a=a, b=b,
+             d=int(d), zoom=float(zoom), ring=int(ring or 10), label=label,
+             style=str(style), txt=txt, layer='top', chrome=True)
+    return _emit(e, host)
+
+
+def _disc_ring_sprite(d, ring=10):
+    """The gold glass ring of a magnifier disc, as its own sprite.
+
+    A 10 px gold line on dark sea reads as a hairline, so the ring is built
+    from three contrast steps — a soft gold glow outside, a near-black
+    hairline, the gold itself, then a bright inner lip — and it is pasted
+    **after** content that fills the disc (the tide sheet) so nothing tints it.
+    """
+    S = 4
+    D = int(d * S)
+    ring_px = max(2, int(ring) * S)
+    glow = Image.new('RGBA', (D, D), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse([2, 2, D - 3, D - 3], outline=(238, 204, 74, 120), width=ring_px + 10)
+    glow = glow.filter(ImageFilter.GaussianBlur(ring_px * 0.9))
+    im = Image.new('RGBA', (D, D), (0, 0, 0, 0))
+    im.alpha_composite(glow)
+    dd = ImageDraw.Draw(im)
+    dd.ellipse([1, 1, D - 2, D - 2], outline=(8, 10, 12, 215), width=max(3, ring_px // 2))
+    dd.ellipse([ring_px // 2, ring_px // 2, D - 1 - ring_px // 2, D - 1 - ring_px // 2],
+               outline=(240, 202, 62, 250), width=ring_px)
+    dd.ellipse([ring_px, ring_px, D - 1 - ring_px, D - 1 - ring_px],
+               outline=(255, 248, 220, 190), width=max(2, ring_px // 5))
+    return im.resize((d, d), Image.LANCZOS)
+
+
+def draw_inset_disc(fr, view, e, t):
+    if t < e['a'] or t > e['b']:
+        return
+    # Fade over the element's own window. `env(t, a, a+0.30, ...)` treated the
+    # 0.30 s fade-in as the element's lifetime, so every sample past a+0.30 s
+    # returned alpha 0 and the disc (and its gold ring) was never painted —
+    # the tide gauge showed only its water sheet + ticks on a bare sea.
+    al, sc = env(t, e['a'], e['b'], 0.30, 0.25)
+    if al <= 0:
+        return
+    d = int(e.get('d') or 470)
+    D = int(d * 4)
+    x, y = view(e['lon'], e['lat'])
+    z = max(1.2, float(e.get('zoom') or 2.2))
+    half = d / 2.0 / z
+    box = (int(x - half), int(y - half), int(x + half), int(y + half))
+    src = fr.crop(box).resize((D, D), Image.LANCZOS)
+    src = ImageEnhance.Brightness(src).enhance(float(e.get('lift', 1.22)))
+    src = ImageEnhance.Contrast(src).enhance(1.06)
+    disc = Image.new('RGBA', (D, D), (0, 0, 0, 0))
+    m = Image.new('L', (D, D), 0)
+    ImageDraw.Draw(m).ellipse([0, 0, D - 1, D - 1], fill=255)
+    disc.paste(src, (0, 0))
+    disc.putalpha(m)
+    # glass edge: inner shadow + ring
+    disc = disc.resize((d, d), Image.LANCZOS)
+    disc = Image.alpha_composite(disc, _disc_ring_sprite(d, int(e.get('ring') or 10)))
+    paste(fr, disc, x, y, al, sc)
+    lab = e.get('label')
+    if lab:
+        spr = text_sprite(str(lab), size=30, col=WHITE, stroke=5)
+        paste(fr, spr, x, y + d / 2 - 26, al, 1.0)
+    e['_box'] = (int(x - d / 2), int(y - d / 2), int(x + d / 2), int(y + d / 2))
+
+
+def TideGauge(lon, lat, a, b, d=470, level=0.62, label='32 ft', host=None,
+              txt='tide_gauge', col=None, zoom=2.4, lift=1.22, ring=10, rise=None):
+    """Water-level gauge inside an InsetDisc (Wolmido mudflat, BATTLEFIELD §B8).
+
+    Reuses one InsetDisc instead of a full-screen gauge: the disc is the
+    magnifier, the tide is a rising semi-transparent sheet with a bright
+    waterline and a graduated scale on the left of the disc.
+    """
+    d = int(max(INSET_D_BAND[0], min(INSET_D_BAND[1], float(d))))
+    e = dict(kind='tide_gauge', lon=float(lon), lat=float(lat), a=a, b=b,
+             d=int(d), zoom=float(zoom), ring=int(ring), label=str(label),
+             lift=float(lift), style='tide', txt=txt, layer='top', chrome=True)
+    e['level'] = float(level)
+    e['water'] = tuple(col or (36, 120, 150))
+    if rise is not None:      # seconds to reach `level`, then hold (still QA)
+        e['rise'] = max(0.3, float(rise))
+    return _emit(e, host)
+
+
+def InsentDiscBase(lon, lat, a, b, d=470, zoom=2.2, host=None, txt='inset',
+                   ring=None, label=None, style='inset'):
+    d = int(max(INSET_D_BAND[0], min(INSET_D_BAND[1], float(d))))
+    e = dict(kind=KIND_INSET_DISC, lon=float(lon), lat=float(lat), a=a, b=b,
+             d=int(d), zoom=float(zoom), ring=int(ring or 10), label=label,
+             style=str(style), txt=txt, layer='top', chrome=True)
+    return _emit(e, host)
+
+
+def draw_tide(fr, view, e, t):
+    """InsetDisc + rising water sheet (the ref's "~3 hr window" beat)."""
+    if t < e['a'] or t > e['b']:
+        return
+    # draw the disc first (same geometry as InsetDisc)
+    draw_inset_disc(fr, view, dict(e, label=None), t)
+    d = int(e.get('d') or 470)
+    x, y = view(e['lon'], e['lat'])
+    D = int(d * 4)
+    u = min(1.0, max(0.0, (t - e['a']) / max(0.8, float(e.get('rise') or
+                                                       (e['b'] - e['a']) * 0.75))))
+    lvl = float(e.get('level') or 0.62) * u
+    if lvl <= 0.01:
+        return
+    water = Image.new('RGBA', (D, D), (0, 0, 0, 0))
+    wd = ImageDraw.Draw(water)
+    ytop = int(D * (1.0 - lvl))
+    # a flat sheet read as a coloured filter over the magnified map; the water
+    # now deepens toward the bottom (depth) and keeps a bright meniscus line
+    wcol = tuple(e.get('water') or (36, 120, 150))
+    for i in range(D - ytop):
+        uu = i / max(1, D - ytop)
+        a = int(120 + 55 * uu)
+        c = (int(wcol[0] * (1.0 - 0.25 * uu)), int(wcol[1] * (1.0 - 0.18 * uu)),
+             int(min(255, wcol[2] * (1.0 + 0.10 * uu))))
+        wd.line([(0, ytop + i), (D, ytop + i)], fill=c + (a,))
+    wd.line([(0, ytop), (D, ytop)], fill=(206, 244, 255, 240), width=5)
+    cut = Image.new('L', (D, D), 0)
+    ImageDraw.Draw(cut).ellipse([0, 0, D - 1, D - 1], fill=255)
+    water.putalpha(ImageChops.multiply(water.getchannel('A'), cut))
+    water = water.resize((d, d), Image.LANCZOS)
+    paste(fr, water, x, y, 1.0, 1.0)
+    # graduated scale
+    ticks = Image.new('RGBA', (d, d), (0, 0, 0, 0))
+    td = ImageDraw.Draw(ticks)
+    rr = d / 2 - 16
+    for i in range(11):
+        a0 = math.radians(150 + 240 * i / 10.0)
+        x0 = d / 2 + math.cos(a0) * (rr - (18 if i % 5 == 0 else 11))
+        y0 = d / 2 + math.sin(a0) * (rr - (18 if i % 5 == 0 else 11))
+        x1 = d / 2 + math.cos(a0) * rr
+        y1 = d / 2 + math.sin(a0) * rr
+        td.line([(x0, y0), (x1, y1)], fill=(240, 230, 200, 220),
+                width=4 if i % 5 == 0 else 2)
+    paste(fr, ticks, x, y, 1.0, 1.0)
+    # ring after the sheet: the tide tint otherwise washes the gold to olive
+    paste(fr, _disc_ring_sprite(d, int(e.get('ring') or 10)), x, y, 1.0, 1.0)
+    if e.get('label'):
+        # the figure sat inside the disc in a heavy stroked sans and read as a
+        # UI badge; it is now serif type above the dial with a soft shadow
+        from paths import face_path as _fp
+        face_path = _fp('playfair_black') or None
+        spr = text_sprite(str(e['label']), size=max(44, int(d * 0.13)),
+                          col=(255, 252, 242), stroke=0, font_path=face_path,
+                          shadow=dict(dx=0, dy=4, blur=8, col=(0, 0, 0), alpha=200))
+        paste(fr, spr, x, y - d * 0.30, 1.0, 1.0)
+    e['_level_drawn'] = round(lvl, 3)
+    e['_box'] = (int(x - d / 2), int(y - d / 2), int(x + d / 2), int(y + d / 2))
+
+
+def ProhibitionStamp(a, b, x=None, y=None, d=200, host=None, txt='prohibition',
+                     ring_px=18, label='PROHIBITED'):
+    """ref4 f_0044 stamp: 180–220 px disc, 18 px red ring, gold caps label."""
+    e = dict(kind=KIND_STAMP, a=a, b=b, x=x, y=y, d=int(d), ring_px=int(ring_px),
+             label=str(label or 'PROHIBITED'), style='prohibition',
+             txt=txt, layer='top')
+    return _emit(e, host)
+
+
 def Meridian(lon, a, b, col=None, stroke=6, dashed=False, host=None, txt='meridian'):
     """Gold historic meridian or dashed date-line (GGT Brazil t=10s / Diomede t=20s)."""
     e = dict(kind=KIND_MERIDIAN, lon=float(lon), a=a, b=b,
@@ -1415,7 +2283,11 @@ def draw_meridian(fr, view, e, t):
 # Refs decompose as: normal mercator  +  grade  +  overlays  +  edge clouds.
 # ---------------------------------------------------------------------------
 
-MONTSERRAT_BOLD = '/usr/share/fonts/truetype/sand-box/google/Montserrat/Montserrat-VariableFont_wght.ttf'
+try:  # host-resolved display faces (frozen host path first)
+    from ..paths import montserrat as _montserrat, font_file
+except Exception:
+    from paths import montserrat as _montserrat, font_file
+MONTSERRAT_BOLD = _montserrat('bold')
 
 GRADE_PRESETS = {
     # GGT Brazil `_t8ujQL3xnY`: desaturated warm land, muted teal sea
@@ -1452,6 +2324,14 @@ GRADE_PRESETS = {
     'ref3_vivid': dict(saturation=1.05, contrast=1.08, brightness=1.04,
                        land_tint=(196, 164, 121), land_mix=0.08,
                        sea_tint=(34, 93, 102), sea_mix=0.16),
+    # ---- v10 (2026-11-14 audit) -------------------------------------------
+    # Measured ref4_dive_t1.0: sea #062C3F (6,44,63), land patch (63,86,39),
+    # frame mean S 0.635 / V 0.384, p5 V 0.239 (never crushed to black).
+    # The BM+NE-bathy plate already ships a deep-teal sea with bathymetry,
+    # so this preset only has to protect that hue and lift land chroma.
+    'ref4_natural': dict(saturation=1.05, contrast=1.06, brightness=0.95,
+                         land_tint=(45, 68, 28), land_mix=0.62, land_colorize=True,
+                         sea_tint=(22, 58, 76), sea_mix=0.28),
 }
 
 CLOUD_PRESETS = {
@@ -1476,7 +2356,7 @@ def ColorGrade(preset='brazil_warm', a=0, b=10, host=None, **override):
              txt=f'grade:{preset}')
     for k in ('saturation', 'contrast', 'brightness', 'land_mix', 'sea_mix',
               'land_tint', 'sea_tint', 'shade_floor', 'land_lab', 'sea_lab',
-              'desaturate_land', 'land_shoulder'):
+              'desaturate_land', 'land_shoulder', 'land_colorize'):
         if k in override:
             e[k] = override[k]
     return _emit(e, host)
@@ -1560,7 +2440,7 @@ def draw_grade(fr, view, e, t):
         return
     preset = dict(GRADE_PRESETS.get(e.get('preset') or 'identity') or GRADE_PRESETS['identity'])
     for k in ('saturation', 'contrast', 'brightness', 'land_mix', 'sea_mix',
-              'land_tint', 'sea_tint', 'shade_floor'):
+              'land_tint', 'sea_tint', 'shade_floor', 'land_colorize'):
         if e.get(k) is not None:
             preset[k] = e[k]
     arr = np.asarray(fr)
@@ -1582,7 +2462,16 @@ def draw_grade(fr, view, e, t):
         lm, sm = float(preset.get('land_mix') or 0), float(preset.get('sea_mix') or 0)
         land = ~ocean
         if lm > 0:
-            rgb[land] = rgb[land] * (1.0 - lm) + lt * lm
+            if preset.get('land_colorize'):
+                # Tint with the terrain's own luminance so relief survives
+                # (a flat linear mix turned Asia into one lime field).
+                ll = lum[land]
+                ref_l = float(np.mean(ll)) or 1.0
+                ratio = np.clip(ll / ref_l, 0.35, 1.9)[:, None]
+                tinted = lt[None, :] * ratio
+                rgb[land] = rgb[land] * (1.0 - lm) + tinted * lm
+            else:
+                rgb[land] = rgb[land] * (1.0 - lm) + lt * lm
         if sm > 0:
             rgb[ocean] = rgb[ocean] * (1.0 - sm) + st * sm
     rgb = (rgb - 127.5) * float(preset['contrast']) + 127.5
@@ -2887,7 +3776,11 @@ FLAG_URLS = {
     'EG': 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Flag_of_Egypt.svg/1280px-Flag_of_Egypt.svg.png',
     'SA': 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Flag_of_Saudi_Arabia.svg/1280px-Flag_of_Saudi_Arabia.svg.png',
 }
-MAPLABEL_SHADOW = dict(dx=2, dy=3, blur=3, col=(0, 0, 0), alpha=200)
+MAPLABEL_SHADOW = dict(dx=0, dy=4, blur=7, col=(0, 0, 0), alpha=195)
+MAPLABEL_HALO = dict(dx=0, dy=1, blur=5, col=(255, 255, 255), alpha=120)
+MAPLABEL_CREAM = (246, 239, 223)
+MAPLABEL_INK = (26, 22, 18)
+MAPLABEL_FACE = 'playfair_bold'
 SEA_TINT = (32, 92, 118)
 
 
@@ -2970,13 +3863,57 @@ def CountryFill(country, a, b, mode='tint', alpha=0.32, outline=4, col=None, hos
     return _emit(e, host)
 
 
-def MapLabel(text, lon, lat, a, b, fs=44, col=None, dxy=None, host=None, txt=None):
-    """On-map country/place name, geo-locked through the shared camera."""
+def MapLabel(text, lon, lat, a, b, fs=44, col=None, dxy=None, host=None, txt=None,
+             angle_deg=0.0, font=None, style=None, stroke=1, shadow=None,
+             strike=False, strike_word=None, strike_col=None, strike_w=None,
+             strike_angle=-7.0, auto_col=True):
+    """On-map country/place name, geo-locked through the shared camera.
+
+    Default look is the reference's: a serif name set straight on the map with a
+    soft dark shadow and no card. It was a grey rounded pill with a 0-px stroke;
+    at 1080 every country name read as a UI chip (measured on the Diomede
+    "Russia"/"USA" pair and the Incheon frame), which no reference frame does —
+    GeoGlobeTales sets serif type on the land or water instead.
+
+    `auto_col` picks cream on a dark ground and ink on a light plate by sampling
+    the frame under the label, so the same story beat reads on satellite, sand,
+    sepia, blueprint and dark plates without authoring a colour per plate.
+
+    `angle_deg` (counter-clockwise) and `style='text'` are the 2026-11-15 X4
+    relaxation: the reference rotates a country name along its island (UK t≈49
+    "Ireland") instead of pinning it upright in a pill. Bounded by TILT_LABEL
+    (8–42°, place names only, one tilted label on screen at a time).
+
+    `font`: 'playfair_bold' (default), 'cinzel_bold', 'montserrat' or a script
+    face from assets/fonts.
+    """
+    from paths import face as _face_path
+    use_style = str(style or 'text').strip().lower()
+    use_font = str(font or '').strip()
+    if not use_font:
+        use_font = MAPLABEL_FACE if use_style in ('text', 'bare', 'serif') else 'montserrat'
+    font_path = None
+    weight = 900
+    if use_font and use_font not in ('sans', 'montserrat'):
+        font_path = _face_path(use_font, fallback=False) or MONTSERRAT_BOLD
+        weight = None                       # a static OFL face, no variable axis
+    if shadow is True:
+        shadow = dict(MAPLABEL_SHADOW)
+    elif shadow is None and use_style in ('text', 'bare', 'serif'):
+        shadow = dict(MAPLABEL_SHADOW)
+    auto = bool(auto_col) and col is None
     e = dict(kind=KIND_MAPLABEL, text=str(text or ''), lon=float(lon), lat=float(lat),
-             a=float(a), b=float(b), fs=int(fs), col=tuple(col or WHITE),
+             a=float(a), b=float(b), fs=int(fs),
+             col=(tuple(col) if col else MAPLABEL_CREAM),
              dxy=tuple(dxy or (0, -42)),
-             font_path=MONTSERRAT_BOLD, weight=900, stroke=0,
-             shadow=dict(MAPLABEL_SHADOW),
+             font_path=font_path or MONTSERRAT_BOLD, weight=weight, stroke=int(stroke or 0),
+             shadow=(dict(shadow) if isinstance(shadow, dict) else None),
+             angle_deg=float(angle_deg or 0.0), style=use_style,
+             font_name=use_font or 'montserrat', auto_col=auto,
+             strike=bool(strike), strike_word=strike_word,
+             strike_col=(tuple(strike_col) if strike_col else None),
+             strike_w=(int(strike_w) if strike_w else None),
+             strike_angle=float(strike_angle if strike_angle is not None else -7.0),
              txt=txt or str(text or 'maplabel'), layer='top', chrome=True)
     return _emit(e, host)
 
@@ -3095,7 +4032,11 @@ def _draw_outline_on(fr, view, e, t, rings, al):
     u = ease(min(1.0, max(0.0, (t - float(e['a'])) / dur)))
     if u <= 0:
         return
-    w = int(e.get('outline') or 5)
+    # a coast outline is a printed line, not a sticker border: 5 px white over a
+    # 9 px near-black underlay was the heaviest edge in every frame (Diomede
+    # "one Russian, one American"), so the line is thinner and the underlay is
+    # half the weight it was.
+    w = max(2, min(4, int(e.get('outline') or 4)))
     d = ImageDraw.Draw(fr, 'RGBA')
     big = sorted(rings, key=lambda r: -len(r))
     for ring in big:
@@ -3108,8 +4049,8 @@ def _draw_outline_on(fr, view, e, t, rings, al):
         Q = _partial(pts + [pts[0]], u)
         if len(Q) < 2:
             continue
-        d.line(Q, fill=(20, 12, 10, int(150 * al)), width=w + 4, joint='curve')
-        d.line(Q, fill=(255, 255, 255, int(235 * al)), width=w, joint='curve')
+        d.line(Q, fill=(20, 12, 10, int(95 * al)), width=w + 2, joint='curve')
+        d.line(Q, fill=(255, 253, 246, int(225 * al)), width=w, joint='curve')
 
 
 def draw_flagfill(fr, view, e, t):
@@ -3132,6 +4073,18 @@ LABEL_PILL = {
 }
 
 
+def _frame_lum(fr, box):
+    """Mean luminance of a frame region (used for automatic label contrast)."""
+    x0, y0, x1, y1 = [int(round(v)) for v in box]
+    x0, y0 = max(0, x0), max(0, y0)
+    x1, y1 = min(fr.width, max(x0 + 1, x1)), min(fr.height, max(y0 + 1, y1))
+    if x1 <= x0 or y1 <= y0:
+        return 128.0
+    arr = np.asarray(fr.convert('RGB').crop((x0, y0, x1, y1)), np.float32)
+    return float(arr[:, :, 0].mean() * 0.299 + arr[:, :, 1].mean() * 0.587 +
+                 arr[:, :, 2].mean() * 0.114)
+
+
 def draw_maplabel(fr, view, e, t):
     if t < e['a'] or t > e['b']:
         return
@@ -3148,10 +4101,49 @@ def draw_maplabel(fr, view, e, t):
     else:
         dx, dy = e.get('dxy') or (0, -42)
     text = str(e.get('text') or '')
+    col = e.get('col') or WHITE
+    shadow = e.get('shadow')
+    if e.get('auto_col'):
+        # contrast is a property of the ground, not of the label: sample it
+        fs0 = int(e.get('fs') or 44)
+        probe = text_sprite(text, size=fs0, col=WHITE, stroke=0,
+                            font_path=e.get('font_path') or MONTSERRAT_BOLD,
+                            weight=e.get('weight'))
+        lum = _frame_lum(fr, (x + dx - probe.width / 2, y + dy - probe.height / 2,
+                              x + dx + probe.width / 2, y + dy + probe.height / 2))
+        if lum > 150:
+            col = MAPLABEL_INK
+            shadow = dict(MAPLABEL_HALO)
+        else:
+            col = MAPLABEL_CREAM
+            shadow = dict(MAPLABEL_SHADOW)
     spr = text_sprite(text, size=int(e.get('fs') or 44),
-                      col=tuple(e.get('col') or WHITE), stroke=int(e.get('stroke') or 0),
+                      col=tuple(col), stroke=int(e.get('stroke') or 0),
                       font_path=e.get('font_path') or MONTSERRAT_BOLD,
-                      weight=e.get('weight') or 900, shadow=None)
+                      weight=e.get('weight'), shadow=shadow)
+    if e.get('strike'):
+        # correction gesture on an existing geo-locked label (Caspian 2.75 s):
+        # the stroke is painted into the sprite so a tilt rotates it with the type
+        from .refdevices import _strike_sprite, ACCENT_RED_BRIGHT
+        fs = int(e.get('fs') or 44)
+        spr = _strike_sprite(spr, tuple(e.get('strike_col') or ACCENT_RED_BRIGHT),
+                             int(e.get('strike_w') or max(6, int(fs * 0.10))),
+                             float(e.get('strike_angle') or -7.0))
+        e['_strike_frac'] = 1.0 if not e.get('strike_word') else (
+            len(str(e['strike_word'])) / max(1, len(text)))
+        e['_strike_span'] = (0.0, float(spr.width))
+        e['_strike_w'] = int(e.get('strike_w') or max(6, int(fs * 0.10)))
+    if e.get('angle_deg'):
+        spr = spr.rotate(float(e['angle_deg']), expand=True, resample=Image.BICUBIC)
+    if str(e.get('style') or 'pill') in ('text', 'bare', 'serif'):
+        # tilted / serif place name: no pill card, drop it on the map
+        cx, cy = x + dx, y + dy
+        cx = min(max(cx, PILL_X0 + spr.width / 2.0), PILL_X1 - spr.width / 2.0)
+        cy = min(max(cy, PILL_Y0 + spr.height / 2.0), PILL_Y1 - spr.height / 2.0)
+        paste(fr, spr, cx, cy, al, sc)
+        e['_label_box'] = (cx - spr.width / 2, cy - spr.height / 2,
+                           cx + spr.width / 2, cy + spr.height / 2)
+        return
     pill_col = e.get('pill') or LABEL_PILL.get(text.lower()) or (48, 72, 96)
     pad_x, pad_y = 22, 12
     pw, ph = spr.width + pad_x * 2, spr.height + pad_y * 2
@@ -3214,7 +4206,10 @@ def draw_countup(fr, view, e, t):
     dur = max(float(e.get('tick') or 0.45), 1e-6)
     u = ease(min(1.0, (t - e['a']) / dur))
     shown = int(round(float(e.get('value') or 0) * u))
-    text = f"{e.get('prefix') or ''}{shown}{e.get('suffix') or ''}"
+    # thousands separator on a spoken figure (ref4 / GGT read "75,000", not
+    # "75000"; every 5-digit slam looked like a serial number without it)
+    num_txt = f'{shown:,}' if abs(shown) >= 10000 else str(shown)
+    text = f"{e.get('prefix') or ''}{num_txt}{e.get('suffix') or ''}"
     age = t - e['a']
     if age < 0.22:
         slam = 0.55 + 0.63 * ease(age / 0.22)
@@ -3284,6 +4279,51 @@ def draw_imageinset(fr, view, e, t):
 
 
 
+def FlashBurn(t, dur=0.55, side='left', peak=0.82, host=None, txt='flashburn'):
+    """Asymmetric film-burn / flash cut (ref4 'terrifying' beat) as a factory element.
+
+    Ported from `anim.FlashBurn` so a story.json module list can stage the same
+    transition between a dive-through and the beat after the hit: the burn is a
+    *transition*, timed on the cut instant, not a map graphic.
+    """
+    dur = max(0.20, float(dur))
+    e = dict(kind=KIND_FLASHBURN, a=float(t) - dur / 2.0, b=float(t) + dur / 2.0,
+             t0=float(t), dur=dur, side=str(side or 'left'), peak=float(peak),
+             txt=txt, layer='top')
+    return _emit(e, host)
+
+
+def draw_flashburn(fr, view, e, t):
+    if t < e['a'] or t > e['b']:
+        return
+    u = (t - e['a']) / max(1e-6, e['b'] - e['a'])
+    pk = math.sin(math.pi * u) ** 1.2 * float(e.get('peak') or 0.82)
+    if pk <= 0.01:
+        return
+    side = str(e.get('side') or 'left')
+    yy, xx = np.mgrid[0:H // 8, 0:W // 8]
+    xx = xx * 8.0
+    if side == 'left':
+        g = np.clip(1 - (xx / (W * 0.55)), 0, 1) ** 0.7
+    elif side == 'right':
+        g = np.clip((xx - W * 0.45) / (W * 0.55), 0, 1) ** 0.7
+    else:  # centre bloom
+        yy8 = yy * 8.0
+        r = np.hypot((xx - W * 0.5) / (W * 0.55), (yy8 - H * 0.5) / (H * 0.55))
+        g = np.clip(1 - r, 0, 1) ** 0.7
+    a = (g * pk * 255).astype('uint8')
+    m = Image.fromarray(a).resize((W, H), Image.BILINEAR)
+    fr.alpha_composite(Image.merge('RGBA', (Image.new('L', (W, H), 255),
+                                           Image.new('L', (W, H), 240),
+                                           Image.new('L', (W, H), 200), m)))
+    edge = Image.fromarray((np.clip(g * (1 - g) * 4, 0, 1) * pk * 200).astype('uint8'))
+    edge = edge.resize((W, H), Image.BILINEAR)
+    fr.alpha_composite(Image.merge('RGBA', (Image.new('L', (W, H), 255),
+                                           Image.new('L', (W, H), 80),
+                                           Image.new('L', (W, H), 40), edge)))
+    e['_burn'] = round(pk, 3)
+
+
 DRAW = {
     KIND_RINGS: draw_rings,
     KIND_PROP: draw_prop,
@@ -3312,4 +4352,7 @@ DRAW = {
     KIND_MAPLABEL: draw_maplabel,
     KIND_COUNTUP: draw_countup,
     KIND_IMAGEINSET: draw_imageinset,
+    KIND_INSET_DISC: draw_inset_disc,
+    'tide_gauge': draw_tide,
+    KIND_FLASHBURN: draw_flashburn,
 }

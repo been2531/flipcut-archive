@@ -1,0 +1,236 @@
+"""Render driver for the v2 UK replication test: stills, comparison sheet, mp4."""
+from __future__ import annotations
+
+import json
+import math
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+import comp
+import episode
+import gv2
+from gv2 import H, W, build_camera
+
+from modules.narrate import _sfx_bank, audio_report, loudness_to, mux, write_mix  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent
+OUT = episode.out_dir()          # GGT_EP decides the episode folder
+FPS = 30
+FFMPEG = episode.ffmpeg()
+os.environ["PATH"] = str(ROOT / "bin") + os.pathsep + os.environ.get("PATH", "")
+
+
+def load():
+    return episode.load()
+
+
+NAMES = ["photo", "sea", "land", "pastel", "flash", "vignette", "caption"]
+
+
+def frame(story, tl, cam_obj, t):
+    comp.set_grade(story)
+    comp.ensure_plan(story, tl, cam_obj)
+    cam = cam_obj.at(t)
+    # plate state comes from the beat that owns t (a take ends where the next
+    # one starts, so the inter-beat gap keeps the previous plate)
+    state = "sat"
+    fills = []
+    prev_state, prev_fills, own_t0 = None, [], 0.0
+    beats = list(zip(story["beats"], tl["beats"]))
+    for i, (b, tb) in enumerate(beats):
+        end = beats[i + 1][1]["t0"] if i + 1 < len(beats) else tb["t1"] + 2.0
+        if tb["t0"] - 1e-6 <= t <= end:
+            pl = b.get("plate") or {}
+            state = pl.get("state", "sat")
+            own_t0 = tb["t0"]
+            if i > 0:
+                ppl = beats[i - 1][0].get("plate") or {}
+                prev_state = ppl.get("state", "sat")
+                ptb = beats[i - 1][1]
+                prev_fills = [dict(f, a=ptb["t0"] + float(f.get("a", 0)),
+                                   b=ptb["t0"] + float(f.get("b", 1e6)))
+                              for f in (ppl.get("fills") or [])]
+            break
+    # Fills are not owned by one beat: the green Darién flood (6.4 s) and the red
+    # danger zone (9.7 s) are authored to run across a line boundary, and the
+    # per-beat list dropped them the moment the next beat started — the blue
+    # North America fill vanished on a single frame at 5.12 s (mean |delta|
+    # 2.6 -> 10.8 -> 1.8, the loudest pop in the 15 s). Every beat's fill is now
+    # collected on its own absolute window, and `frame_plate` fades it out over
+    # the last 0.18 s of that window.
+    for b, tb in beats:
+        for f in ((b.get("plate") or {}).get("fills") or []):
+            f0 = tb["t0"] + float(f.get("a", 0))
+            f1 = tb["t0"] + float(f.get("b", (tb["t1"] - tb["t0"]) + 0.6))
+            if f0 - 1e-6 <= t <= f1:
+                if not any(g.get("region") == f.get("region") and abs(g["a"] - f0) < 1e-6
+                           for g in fills):
+                    fills.append(dict(f, a=f0, b=f1))
+    fr, layers = comp.frame_plate(cam, state, fills, t)
+    # A whole-frame change of the plate (the pastel wash at 77.9 s, the red
+    # take at 63.3 s) used to land on a single frame — the loudest snap in the
+    # cut. It now dissolves over 0.40 s. The inverse plate (14.75 s) is a
+    # deliberate card, so it keeps its cut.
+    if prev_state and prev_state != state and "inverse" not in (state, prev_state) \
+            and t < own_t0 + 0.40:
+        u = max(0.0, (t - own_t0) / 0.40)
+        old, _ = comp.frame_plate(cam, prev_state, prev_fills, t)
+        fr = Image.blend(old.convert("RGB"), fr.convert("RGB"), u).convert("RGBA")
+        layers = layers + ["plate:blend"]
+    items = comp.collect(story, tl, cam, t)
+    comp.layout(items, cam, t)
+    n, text_boxes = comp.draw_overlays(items, fr, cam, t)
+    layers = layers + ["overlay"] * n
+    fr, caption_box = _caption(fr, tl, t)
+    if caption_box:
+        layers.append("caption")
+    LAST_BOXES.clear()
+    LAST_BOXES.extend(text_boxes + ([caption_box] if caption_box else []))
+    return fr.convert("RGB"), len(layers)
+
+
+LAST_NAMES: list = []
+LAST_BOXES: list = []
+
+
+def _caption(fr, tl, t):
+    """Caption + its box, so the frame's text boxes can be QC'd for overlap."""
+    n, box = comp.draw_caption(fr, tl, t)
+    return fr, box
+
+
+def map_ref_time(story, tl, tr):
+    """Map a reference timestamp onto our (audio-derived) timeline beat by beat.
+
+    `story["time_aligned"]` means the episode's beats were re-timed onto the
+    reference's own word timestamps (Darien Gap, 2026-11-17), so a reference
+    still's timestamp *is* our timestamp — the proportional remap below would add
+    the residual beat offset (up to 1.1 s at 13.6 s) and compare two different
+    moments.
+
+    Otherwise: inside a beat, proportional. Between two beats (the reference gaps
+    at 12.4-13.0 s, 19.3-19.9 s, ...): proportional across our own inter-beat
+    gap, so a still taken in the reference's silence lands in ours, not off the
+    end.
+    """
+    if story.get("time_aligned"):
+        return max(0.0, min(float(tr), tl["total"] - 0.05))
+    pairs = list(zip(story["beats"], tl["beats"]))
+    for b, tb in pairs:
+        a, z = b["t_hint"]
+        if a <= tr <= z:
+            f = (tr - a) / max(1e-6, z - a)
+            return tb["t0"] + f * (tb["t1"] - tb["t0"])
+    for (b0, t0_), (b1, t1_) in zip(pairs, pairs[1:]):
+        if b0["t_hint"][1] < tr < b1["t_hint"][0]:
+            # Land inside the reference's silence on the *next* beat's opening
+            # frame: a still taken there is showing that beat, not a blank.
+            return t1_["t0"] + 0.15
+    if tr < pairs[0][0]["t_hint"][0]:
+        return 0.0
+    return tl["total"]
+
+
+def render_still(t, path=None):
+    story, tl = load()
+    cam = build_camera(story, tl)
+    fr, layers = frame(story, tl, cam, t)
+    if path:
+        fr.save(path)
+    return fr, layers
+
+
+def render_mp4(t0, t1, voice, out_path, sr_audio=None):
+    story, tl = load()
+    cam = build_camera(story, tl)
+    n = int(round((t1 - t0) * FPS))
+    seg = episode.seg_dir()
+    for f in seg.glob("f_*.png"):
+        f.unlink()
+    layer_counts = []
+    overlap = []
+    for i in range(n):
+        t = t0 + i / FPS
+        fr, layers = frame(story, tl, cam, t)
+        layer_counts.append(layers)
+        worst = 0.0
+        for a in range(len(LAST_BOXES)):
+            for b in range(a + 1, len(LAST_BOXES)):
+                worst = max(worst, _ov(LAST_BOXES[a], LAST_BOXES[b]))
+        overlap.append(round(worst, 3))
+        fr.save(seg / f"f_{i:05d}.png", compress_level=1)
+        if i % 60 == 0:
+            print("frame", i, "/", n, flush=True)
+    (OUT / "layer_counts_15s.json").write_text(json.dumps(layer_counts))
+    (OUT / "text_overlap_15s.json").write_text(json.dumps(overlap))
+    subprocess.run([FFMPEG, "-y", "-v", "error", "-framerate", str(FPS),
+                    "-i", str(seg / "f_%05d.png"),
+                    "-ss", f"{t0:.3f}", "-t", f"{t1 - t0:.3f}", "-i", str(voice),
+                    "-map", "0:v:0", "-map", "1:a:0",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
+                    "-pix_fmt", "yuv420p", "-r", str(FPS),
+                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+                    "-shortest", "-movflags", "+faststart", str(out_path)], check=True)
+    return out_path, layer_counts
+
+
+def _ov(a, b):
+    ax0, ay0, ax1, ay1 = a
+    bx0, by0, bx1, by1 = b
+    ix = max(0.0, min(ax1, bx1) - max(ax0, bx0))
+    iy = max(0.0, min(ay1, by1) - max(ay0, by0))
+    if ix <= 0 or iy <= 0:
+        return 0.0
+    inter = ix * iy
+    aa = max(1.0, (ax1 - ax0) * (ay1 - ay0))
+    bb = max(1.0, (bx1 - bx0) * (by1 - by0))
+    return inter / min(aa, bb)
+
+
+def make_mix(tl, out_wav):
+    """Voice + event-driven SFX (audio: sfx.py), no bed, normalised to -14 LUFS."""
+    import soundfile as sf
+    import sfx as sfx_mod
+    story = episode.load()[0]
+    cam = build_camera(story, tl)
+    x, sr = sf.read(tl["voice"])
+    if x.ndim > 1:
+        x = x.mean(1)
+    x = np.asarray(x, np.float32)
+    buf, evs = sfx_mod.track(story, tl, cam, len(x), voice=x)
+    mix = x + buf
+    mix, info = loudness_to(mix, -14.0)
+    write_mix(mix, Path(out_wav))
+    rep = audio_report(mix, x, words=tl["words"])
+    rep.update({"lufs": info, "sfx_events": len(evs), "bed": None,
+                "sfx": sfx_mod.report(evs, tl["total"])})
+    (OUT / "mix_report.json").write_text(json.dumps(rep, indent=1))
+    print(json.dumps(rep, ensure_ascii=False))
+    return Path(out_wav), rep
+
+
+def t0_ok(t, tl):
+    return 0.0 <= t <= tl["total"]
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "still"
+    if cmd == "still":
+        t = float(sys.argv[2]) if len(sys.argv) > 2 else 1.2
+        p = sys.argv[3] if len(sys.argv) > 3 else str(OUT / f"still_{t:05.2f}.png")
+        import time
+        s = time.time()
+        fr, layers = render_still(t, p)
+        print("rendered", p, "layers", layers, "in", round(time.time() - s, 2), "s")
+    elif cmd == "mix":
+        story, tl = load()
+        make_mix(tl, OUT / "mix_83s.wav")
+    elif cmd == "mp4":
+        a, b = float(sys.argv[2]), float(sys.argv[3])
+        p = sys.argv[4] if len(sys.argv) > 4 else str(OUT / "v2_15s_test.mp4")
+        print(render_mp4(a, b, OUT / "mix_83s.wav", p))

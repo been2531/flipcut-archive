@@ -837,6 +837,10 @@ def draw(fr, view, e, t):
         # inner rising-sun disc
         inner = soft_disc(max(8, rr * 0.38), (200, 30, 30), (255, 220, 220), ring_w=2)
         paste(fr, inner, x, yb, nal * al, 1.0)
+        # every pin is a keep-out for labels: a cut callout must not print over
+        # the next city's disc (the zoomed Suez / Port Said overlap)
+        labels.reserve((x - rr * 1.15, yb - rr * 1.15, x + rr * 1.15, yb + rr * 1.15),
+                       margin=6.0, owner=nid)
         # After the cut callout fades, do not fall back to the bare city name
         # (that leftover "Jeddah" was still colliding with nodes when zoomed out).
         if e.get('node_windows') is not None:
@@ -865,15 +869,16 @@ def draw(fr, view, e, t):
                 cut_fs = int(e.get('cut_label_size') or 36)
                 cut_col = tuple(e.get('cut_label_col') or RED)
                 y_lab = yb + rr + max(30, int(cut_fs * 0.55)) + ldy
-                candidates.append((pri, lab, x + ldx, y_lab, cut_col, yb, cut_fs, int(e.get('cut_label_stroke') or 6)))
+                candidates.append((pri, lab, x + ldx, y_lab, cut_col, yb, cut_fs,
+                                   int(e.get('cut_label_stroke') or 2), nid))
             else:
-                candidates.append((pri, lab, x + ldx, yb + rr + 30 + ldy, WHITE, yb, 36, 6))
+                candidates.append((pri, lab, x + ldx, yb + rr + 30 + ldy, WHITE, yb, 36, 2, nid))
     for item in candidates:
         pri, lab, x, y, col, ay = item[:6]
         size = item[6] if len(item) > 6 else 36
-        stroke = item[7] if len(item) > 7 else 6
+        stroke = item[7] if len(item) > 7 else 2
         labels.propose(lab, x, y, col=col, size=size, stroke=stroke, kind='node',
-                       priority=pri, ax=x, ay=ay)
+                       priority=pri, ax=x, ay=ay, owner=item[8] if len(item) > 8 else None)
 
     # Traveller on live links. Default remains the library plane so approved
     # network stills do not change. Hidden-network cables set traveler='pulse'.

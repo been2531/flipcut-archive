@@ -1,0 +1,515 @@
+{
+ "id": "fundy_tide",
+ "title": "Fundy · the ocean climbs a house",
+ "title_ko": "펀디 만 · 바다가 집 높이까지 (3번째 80초 에피소드 / 모듈 스트레스 테스트)",
+ "playlist": "geoglobetales",
+ "story_type": "terrain",
+ "format": "80s",
+ "total": 82.0,
+ "basemap_ref": "ref4",
+ "camera": {
+  "preset": "living",
+  "breath": 0.0
+ },
+ "story": "Twice a day the Bay of Fundy lifts the Atlantic 16 metres, drains 100 billion tonnes in and out, and leaves the sea floor open to walk on.",
+ "reference": {
+  "ref_shot": "ref4 f_0055/f_0121 hook grammar + dingo `iZS0b9U9UPs` sand plate + New Orleans `iaeYlPNeZio` sepia plate + Congress `ZwZo-3ZLbA4` blueprint plate; UK `X4xOSvcREyI` serif wordmark; Diomede `kBR3Wi-fmns` leader label",
+  "not_applicable": [
+   "2: one bay at one scale: every beat is a 1.2–6° window on a plate, so there is no world→city dive to make; the camera steps between plates instead",
+   "3: the plates are flat fills with no photographic imagery around the subject, so there is no surrounding tone to mute — the sand itself is the mute",
+   "5: no political sides: the tide is physics, not a border dispute, so nothing gets a faction fill or white outline",
+   "6: no opposing marker rows advance here; the front beats track water climbing a shore, not two armies on a border",
+   "7: there is no network cut to land from — the archive beat is a montage on the sand plate, so nothing is chained after a cut landing",
+   "8: the camera reacts to plates and holds, not to a cut event; this episode has no node cut to zoom at",
+   "9: no route crosses polygons — the water fills one bay, so no polygon can light up at a crossing frame",
+   "10: no glow-node network in a plate episode: the bay is one shape, so there are no 90–130 px nodes or red-dashed cut links",
+   "11: no two-branch choice to show — the same water goes in and comes out of the same bay",
+   "13: nobody is counted in this script; the volume beat counts water with a tide pictogram, not a silhouette grid of people",
+   "14: nothing is prohibited in the story — the tide is not banned, so no red circle-slash stamp",
+   "16: no licensed portrait and no person to pair: a bay has no bust, so no octagon medallion, no grey border, no name pill",
+   "17: the kinetic lines sit in the caption band at y=1288 (row J), and a mid-frame sentence would collide with the caption",
+   "19: there is no choke width between two coasts to measure; the measure device spans tide height on one shore",
+   "20: no ship travels a route in this script — the boat is hypothetical, so no library prop on the water",
+   "A: no network layers at all: this episode draws plates, not a node/link system",
+   "B: nothing explodes — the story is a slow rise and fall of water",
+   "C: no national pin: the episode names no country, and the bay sits between New Brunswick and Nova Scotia",
+   "E: no shape is lifted off the map; everything drawn on a plate stays on it",
+   "F: the four-storey comparison is a measure arrow on the plate, not an inset comparison card",
+   "G: no stat pills or countup cards — the only figure cards here are the caption's 16 metres and the tide pictogram, which is a plate device",
+   "H: no forbidden zone in this geography, so no red hatch",
+   "I: no network traveler to pulse: living motion here is the plate's own breathing label and the camera hold",
+   "GGT-2: no sea route path — the bay is a destination, not a corridor between two ports",
+   "GGT-2b: the satellite mercator is never shown; the look comes from four plates (sand/blueprint/sepia/dark), so there is no grade or cloud layer to drift",
+   "GGT-2c: no clouds are drawn — a cumulus vignette would cover the coastline the story measures",
+   "GGT-6: no two-sided split: the bay has one owner and one tide",
+   "EXIST-4: no flow device — the timeline and the tide gauge carry the sequence instead",
+   "EXIST-5: no heatmap; tide height is drawn as a gauge and a measure arrow, never as colour on land",
+   "EXIST-9: no network element, so there is no mute state or cyan edge stub to control",
+   "REF3-1: no medallion to caption (see 16) — the name pill only exists on a portrait medallion",
+   "REF2-1: no people in this episode, so no portrait badge — a bay has no face",
+   "REF1-1: the sand plate flattens the whole world to one tone, so there is no photographic imagery left to mute around a ribbon"
+  ],
+  "shot_type_refs": {
+   "plate_sand": "QA/refs/fundy/plate_sand_dingo.jpg",
+   "plate_blueprint": "QA/refs/fundy/plate_blueprint_congress.jpg",
+   "plate_sepia": "QA/refs/fundy/plate_sepia_nola.jpg",
+   "plate_dark": "QA/refs/fundy/plate_dark_uk.jpg"
+  }
+ },
+ "beats": [
+  {
+   "id": "hook_fundy",
+   "role": "hook",
+   "shot_type": "hook",
+   "t0": 0.0,
+   "t1": 7.5,
+   "focus": {
+    "lon": -64.55,
+    "lat": 45.3,
+    "hd": 3.4
+   },
+   "line": "16 metres, twice a day",
+   "caption": "16 metres, twice a day",
+   "narration": "Twice a day, this bay lifts the Atlantic sixteen metres.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "plate",
+     "action": "show",
+     "style": "sand",
+     "blend": 0.18
+    },
+    {
+     "engine": "wordmark",
+     "text": "Fundy",
+     "fs": 150,
+     "lon": -64.62,
+     "lat": 46.02,
+     "hd_ref": 3.4,
+     "font": "playfair_black",
+     "glow": 16,
+     "dur": 6.6,
+     "layer": "top"
+    },
+    {
+     "engine": "marker",
+     "lon": -64.42,
+     "lat": 45.22,
+     "w": 520,
+     "h": 260,
+     "rot": -9,
+     "width": 9,
+     "label": null,
+     "label_fs": 70
+    }
+   ]
+  },
+  {
+   "id": "build_tides",
+   "role": "build",
+   "shot_type": "front",
+   "t0": 7.5,
+   "t1": 14.5,
+   "focus": {
+    "lon": -64.45,
+    "lat": 45.32,
+    "hd": 2.6
+   },
+   "line": "two high tides a day",
+   "caption": "two high tides a day",
+   "narration": "The moon pulls two high tides through here every day.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "plate",
+     "action": "show",
+     "style": "sand",
+     "blend": 0.18
+    },
+    {
+     "engine": "icon_bubble",
+     "icon": "glowing_star",
+     "lon": -64.95,
+     "lat": 45.62,
+     "d": 132,
+     "ring": "law",
+     "stand": 150,
+     "label": "moon"
+    },
+    {
+     "engine": "icon_bubble",
+     "icon": "water_wave",
+     "lon": -64.02,
+     "lat": 45.14,
+     "d": 132,
+     "ring": "default",
+     "stand": 150,
+     "label": "tide"
+    },
+    {
+     "engine": "icon_bubble",
+     "icon": "alarm_clock",
+     "lon": -64.3,
+     "lat": 45.02,
+     "d": 126,
+     "ring": "church",
+     "stand": 140,
+     "label": "every 12 h"
+    }
+   ]
+  },
+  {
+   "id": "build_gauge",
+   "role": "build",
+   "shot_type": "rings",
+   "t0": 14.5,
+   "t1": 23.0,
+   "focus": {
+    "lon": -64.2,
+    "lat": 45.34,
+    "hd": 1.5
+   },
+   "line": "the sea climbs a house",
+   "caption": "the sea climbs a house",
+   "narration": "At Burntcoat Head the water rises the height of a four storey house.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "plate",
+     "action": "show",
+     "style": "sand",
+     "blend": 0.18
+    },
+    {
+     "engine": "tide",
+     "lon": -64.2,
+     "lat": 45.34,
+     "d": 480,
+     "level": 0.78,
+     "label": "16 m",
+     "zoom": 2.2
+    },
+    {
+     "engine": "rings",
+     "action": "show",
+     "lon": -64.2,
+     "lat": 45.34,
+     "outer_px": 420,
+     "n": 3
+    }
+   ]
+  },
+  {
+   "id": "build_volume",
+   "role": "build",
+   "shot_type": "count",
+   "t0": 23.0,
+   "t1": 31.0,
+   "focus": {
+    "lon": -64.3,
+    "lat": 45.28,
+    "hd": 2.4
+   },
+   "line": "100 billion tonnes, twice",
+   "caption": "100 billion tonnes, twice",
+   "narration": "One hundred billion tonnes of water moves in and out, twice a day.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "plate",
+     "action": "show",
+     "style": "sand",
+     "blend": 0.18
+    },
+    {
+     "engine": "countup_pictogram",
+     "value": 100,
+     "label": "",
+     "lon": -64.3,
+     "lat": 45.3,
+     "unit": "",
+     "icon": "ship",
+     "n": 10,
+     "fs": 180,
+     "icon_px": 96,
+     "gap": 14,
+     "icon_col": [
+      244,
+      240,
+      228
+     ],
+     "xy": [
+      540,
+      700
+     ]
+    }
+   ]
+  },
+  {
+   "id": "build_archive",
+   "role": "build",
+   "shot_type": "cut",
+   "t0": 31.0,
+   "t1": 39.0,
+   "focus": {
+    "lon": -64.62,
+    "lat": 45.9,
+    "hd": 3.6
+   },
+   "line": "one bay holds the record",
+   "caption": "one bay holds the record",
+   "narration": "The Minas Basin holds the highest tide ever recorded.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "plate",
+     "action": "show",
+     "style": "sand",
+     "blend": 0.18
+    },
+    {
+     "engine": "archive",
+     "src": "fundy_minas_nasa.jpg",
+     "w": 470,
+     "tilt": -6,
+     "xy": [
+      300,
+      560
+     ],
+     "slide": [
+      0,
+      210
+     ],
+     "label": "MINAS BASIN · NASA 1999",
+     "label_fs": 30,
+     "label_font": "montserrat"
+    },
+    {
+     "engine": "leader_label",
+     "text": "Minas Basin",
+     "lon": -64.2,
+     "lat": 45.22,
+     "fs": 64,
+     "dy": -300
+    }
+   ]
+  },
+  {
+   "id": "twist_walk",
+   "role": "twist",
+   "shot_type": "front",
+   "t0": 39.0,
+   "t1": 47.0,
+   "focus": {
+    "lon": -64.58,
+    "lat": 45.82,
+    "hd": 1.3
+   },
+   "line": "the sea floor opens twice",
+   "caption": "the sea floor opens twice",
+   "narration": "At Hopewell Rocks you can walk the sea floor, until the water comes back.",
+   "transition": "cut",
+   "modules": [
+    {
+     "engine": "plate",
+     "action": "show",
+     "style": "sand",
+     "blend": 0.18
+    },
+    {
+     "engine": "road_sign",
+     "top": "WALK AT LOW",
+     "bottom": "GONE AT HIGH",
+     "w": 320
+    },
+    {
+     "engine": "rings",
+     "action": "show",
+     "lon": -64.57,
+     "lat": 45.8,
+     "outer_px": 380,
+     "n": 2
+    }
+   ]
+  },
+  {
+   "id": "twist_bore",
+   "role": "twist",
+   "shot_type": "front",
+   "t0": 47.0,
+   "t1": 49.8,
+   "focus": {
+    "lon": -64.78,
+    "lat": 46.02,
+    "hd": 2.2
+   },
+   "line": "a bore pushes upstream",
+   "caption": "a bore pushes upstream",
+   "narration": "The incoming tide runs upriver as a standing wave.",
+   "transition": "cut",
+   "modules": [
+    {
+     "engine": "plate",
+     "action": "show",
+     "style": "sand",
+     "blend": 0.18
+    },
+    {
+     "engine": "arrow",
+     "a_ll": [
+      -65.25,
+      45.58
+     ],
+     "b_ll": [
+      -64.28,
+      46.1
+     ],
+     "bulge": 0.04,
+     "stroke": 28
+    },
+    {
+     "engine": "arrow",
+     "a_ll": [
+      -65.35,
+      45.46
+     ],
+     "b_ll": [
+      -64.38,
+      45.98
+     ],
+     "bulge": 0.04,
+     "stroke": 28
+    }
+   ]
+  },
+  {
+   "id": "build_chart",
+   "role": "build",
+   "shot_type": "hook",
+   "t0": 49.8,
+   "t1": 61.0,
+   "focus": {
+    "lon": -65.9,
+    "lat": 45.1,
+    "hd": 4.5
+   },
+   "line": "Champlain charted this coast",
+   "caption": "Champlain charted this coast",
+   "narration": "Champlain charted this coast in sixteen oh four.",
+   "transition": "cut",
+   "modules": [
+    {
+     "engine": "plate",
+     "action": "show",
+     "style": "blueprint",
+     "blend": 0.18
+    },
+    {
+     "engine": "timeline",
+     "action": "set_year",
+     "date": "1604"
+    },
+    {
+     "engine": "leader_label",
+     "text": "Port Royal",
+     "lon": -65.52,
+     "lat": 44.72,
+     "fs": 60,
+     "dy": -110
+    }
+   ]
+  },
+  {
+   "id": "twist_funnel",
+   "role": "twist",
+   "shot_type": "front",
+   "t0": 61.0,
+   "t1": 70.0,
+   "focus": {
+    "lon": -65.6,
+    "lat": 45.3,
+    "hd": 6.0
+   },
+   "line": "the funnel does the work",
+   "caption": "the funnel does the work",
+   "narration": "The bay gets narrower and shallower, and the tide piles up.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "plate",
+     "action": "show",
+     "style": "sepia",
+     "blend": 0.18,
+     "paper": 1.3
+    },
+    {
+     "engine": "measure_arrow",
+     "text": "auto",
+     "p0": [
+      -66.6,
+      44.85
+     ],
+     "p1": [
+      -64.1,
+      45.2
+     ]
+    },
+    {
+     "engine": "meridian",
+     "action": "show",
+     "lon": -180,
+     "dashed": true,
+     "stroke": 5
+    }
+   ]
+  },
+  {
+   "id": "close_tide",
+   "role": "close",
+   "shot_type": "hook",
+   "t0": 70.0,
+   "t1": 82.0,
+   "focus": {
+    "lon": -65.2,
+    "lat": 45.2,
+    "hd": 5.0
+   },
+   "line": "the ocean keeps time",
+   "caption": "the ocean keeps time",
+   "narration": "Six hours later it is gone, and six hours after that it is back.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "plate",
+     "action": "show",
+     "style": "dark",
+     "blend": 0.18
+    },
+    {
+     "engine": "wordmark",
+     "text": "Twice a day",
+     "fs": 210,
+     "lon": -65.2,
+     "lat": 45.2,
+     "hd_ref": 5.0,
+     "font": "playfair_black",
+     "glow": 26,
+     "dur": 9.0,
+     "layer": "top"
+    }
+   ]
+  }
+ ],
+ "opening_hook": {
+  "kind": "question_zoomout",
+  "lon": -64.55,
+  "lat": 45.3,
+  "hd": 6.2,
+  "device": "leader",
+  "label": "Bay of Fundy",
+  "label_lon": -64.55,
+  "label_lat": 45.3,
+  "label_fs": 76,
+  "label_dy": 150
+ }
+}

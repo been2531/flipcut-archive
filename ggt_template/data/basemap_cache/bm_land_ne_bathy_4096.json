@@ -1,0 +1,25 @@
+{
+  "source_blue_marble": "/workspace/research/basemap/2_no_clouds_4k.jpg",
+  "source_ne2_relief": "/workspace/flipcut-archive/ggt_template/data/basemap_cache/merc_NE2_LR_LC_SR_W_4096.jpg",
+  "out": "/workspace/flipcut-archive/ggt_template/data/basemap_cache/bm_land_ne_bathy_4096.jpg",
+  "size": 4096,
+  "sources": [
+    {
+      "what": "land / ice / colour photograph",
+      "asset": "/workspace/research/basemap/2_no_clouds_4k.jpg",
+      "licence": "Public domain (NASA Blue Marble)"
+    },
+    {
+      "what": "ocean bathymetry shading",
+      "asset": "/workspace/flipcut-archive/ggt_template/data/basemap_cache/merc_NE2_LR_LC_SR_W_4096.jpg",
+      "licence": "Public domain (Natural Earth II, shaded relief + water)"
+    }
+  ],
+  "sea_base_rgb": [
+    8,
+    48,
+    66
+  ],
+  "sea_detail": 0.85,
+  "sha256_16": "1acef54b13073e8f"
+}

@@ -1,0 +1,220 @@
+{
+  "passed": 27,
+  "total": 27,
+  "rows": [
+    {
+      "case": "hatch angle 0 (stripe, not a hatch)",
+      "ok": true,
+      "gate": "HATCH_FILL",
+      "fired": [
+        "HATCH_FILL 'hatchfill:Panama' angle 0° (18–72° is a diagonal hatch; 0/90 reads as a stripe)"
+      ]
+    },
+    {
+      "case": "hatch spacing 4 px",
+      "ok": true,
+      "gate": "HATCH_FILL",
+      "fired": [
+        "HATCH_FILL 'hatchfill:Panama' spacing 4 px outside 10–40"
+      ]
+    },
+    {
+      "case": "hatch line 9 px",
+      "ok": true,
+      "gate": "HATCH_FILL",
+      "fired": [
+        "HATCH_FILL 'hatchfill:Panama' line width 9 px outside 2–7"
+      ]
+    },
+    {
+      "case": "two countries, same colour",
+      "ok": true,
+      "gate": "HATCH_FILL",
+      "fired": [
+        "HATCH_FILL 'hatchfill:Panama' and 'hatchfill:Colombia' use the same fill colour (ΔRGB 7 < 60 — two countries never share a colour)"
+      ]
+    },
+    {
+      "case": "pictogram row of 5",
+      "ok": true,
+      "gate": "COUNTUP_PICTO",
+      "fired": [
+        "COUNTUP_PICTO 'countup:27%' row of 5 figures outside 8–12 (the reference uses ten)"
+      ]
+    },
+    {
+      "case": "icon that is not in the library",
+      "ok": true,
+      "gate": "COUNTUP_PICTO",
+      "fired": [
+        "COUNTUP_PICTO 'countup:27%' icon 'unicorn' is not in assets/icons/silhouette"
+      ]
+    },
+    {
+      "case": "count-up that never counts",
+      "ok": true,
+      "gate": "never counts",
+      "fired": [
+        "COUNTUP_PICTO 'countup:27%' never counts (0.0 → 0.0) — a static figure is a label, not the count-up device"
+      ]
+    },
+    {
+      "case": "strike on a word that is not on screen",
+      "ok": true,
+      "gate": "STRIKE_LABEL",
+      "fired": [
+        "STRIKE_LABEL 'strike:Caspian Sea' strikes 'Ocean' which is not on screen — the stroke must cross the word the caption says"
+      ]
+    },
+    {
+      "case": "strike in yellow (not the role red)",
+      "ok": true,
+      "gate": "STRIKE_LABEL",
+      "fired": [
+        "STRIKE_LABEL 'strike:Caspian Sea' stroke colour (255, 196, 0) is not the correction red (#C11C12, ΔRGB 166 > 55)"
+      ]
+    },
+    {
+      "case": "measure label that disagrees with the coordinates",
+      "ok": true,
+      "gate": "MEASURE_ARROW",
+      "fired": [
+        "MEASURE_ARROW 'measure:89km' p0 projects off-frame (-13924,-11734) — a measure is between two visible points"
+      ]
+    },
+    {
+      "case": "rank 0",
+      "ok": true,
+      "gate": "RANK_BADGE",
+      "fired": [
+        "RANK_BADGE 'rank:0' rank 0 is not a rank (1–100)"
+      ]
+    },
+    {
+      "case": "swaps 0.05 s apart",
+      "ok": true,
+      "gate": "RANK_BADGE",
+      "fired": [
+        "RANK_BADGE 'rank:1' swaps at 3.05s, too close to the previous figure (3.00s) — a swap needs its own beat"
+      ]
+    },
+    {
+      "case": "emphasis at caption size",
+      "ok": true,
+      "gate": "EMPHASIS",
+      "fired": [
+        "EMPHASIS 'emphasis:NOT' font 120 px (< 140 — an emphasis word is display type, not a caption)"
+      ]
+    },
+    {
+      "case": "emphasis in yellow on a prohibition beat",
+      "ok": true,
+      "gate": "EMPHASIS",
+      "fired": [
+        "EMPHASIS 'emphasis:NOT' colour (255, 196, 0) is not the role colour (193, 28, 18) for role 'no' (red = prohibition/correction, yellow = rank/route, cyan = data)"
+      ]
+    },
+    {
+      "case": "emphasis on the caption band",
+      "ok": true,
+      "gate": "EMPHASIS",
+      "fired": [
+        "EMPHASIS 'emphasis:NOT' overlaps the caption band (1210–1370 px)"
+      ]
+    },
+    {
+      "case": "hex border 4 px",
+      "ok": true,
+      "gate": "HEX_INSET",
+      "fired": [
+        "HEX_INSET 'hexinset:truman_loc_1945.jpg' border 4 px outside 10–36"
+      ]
+    },
+    {
+      "case": "hex inset with a missing image",
+      "ok": true,
+      "gate": "HEX_INSET",
+      "fired": [
+        "HEX_INSET 'no_such_photo.jpg' is not a library image"
+      ]
+    },
+    {
+      "case": "leader label sitting in the caption band",
+      "ok": true,
+      "gate": "LEADER_LABEL",
+      "fired": [
+        "LEADER_LABEL 'Diomede' leader 13 px outside 40–260"
+      ]
+    },
+    {
+      "case": "80 s cut with no caption at 0.0 s",
+      "ok": true,
+      "gate": "HOOK_3S",
+      "fired": [
+        "HOOK_3S no caption on screen at 0.0 s (the reference starts with type, never an intro or a blank frame)"
+      ]
+    },
+    {
+      "case": "80 s cut with one camera move in 0–3 s",
+      "ok": true,
+      "gate": "HOOK_3S",
+      "fired": [
+        "HOOK_3S only 1 camera move(s) in 0–3 s (the reference makes 2–4; a static open is the reason a hook reads flat)"
+      ]
+    },
+    {
+      "case": "80 s cut with no off-map visual in 0–3 s",
+      "ok": true,
+      "gate": "HOOK_3S",
+      "fired": [
+        "HOOK_3S no off-map visual in 0–3 s (hex inset, rank badge, count-up row, strike, flag card or wordmark: one is required)"
+      ]
+    },
+    {
+      "case": "120 s cut (over the 114 s ceiling)",
+      "ok": true,
+      "gate": "DURATION",
+      "fired": [
+        "DURATION 120.0s is past the 114s ceiling (Shorts stops paying attention and the cut needs a second story)"
+      ]
+    },
+    {
+      "case": "65 s cut declared as the 80 s format",
+      "ok": true,
+      "gate": "DURATION",
+      "fired": [
+        "DURATION 65.0s is below the 75s band (the 2025-10+ channel format is 75–95 s, median 82)"
+      ]
+    },
+    {
+      "case": "46 s legacy cut (must NOT block)",
+      "ok": true,
+      "gate": "(legacy cut stays legal)",
+      "fired": []
+    },
+    {
+      "case": "82 s cut with one plate",
+      "ok": true,
+      "gate": "PLATE_SWAPS",
+      "fired": [
+        "PLATE_SWAPS 1 plate(s) ['sepia'] in a 82s cut (needs ≥2: a plate change is the chapter signal)"
+      ]
+    },
+    {
+      "case": "82 s cut whose last 10 s is somewhere else",
+      "ok": true,
+      "gate": "LOOP_RETURN",
+      "fired": [
+        "LOOP_RETURN the last 10s neither returns to the opening frame nor lands a punchline device (bible §4-4: the closing 10 s is a re-arrangement of what was seen, not new info)"
+      ]
+    },
+    {
+      "case": "twist arriving on a long smooth glide (WARN by design)",
+      "ok": true,
+      "gate": "TRANSITION",
+      "fired": [
+        "WARN TRANSITION beat 'c' (glide, twist): a 0.94H / 1.12× move lands on a smooth 5.03s glide — a turn reads as a turn on transition='snap'"
+      ]
+    }
+  ]
+}

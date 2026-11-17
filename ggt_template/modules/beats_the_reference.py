@@ -42,8 +42,22 @@ def _single_ref_frame(im):
     return im
 
 
+def _plate_style(beat):
+    """The plate look a beat draws, when it draws one (`sand`/`blueprint`/…)."""
+    for m in beat.get('modules') or []:
+        if m.get('engine') in ('plate', 'plate_style') and m.get('style'):
+            return str(m['style'])
+    return None
+
+
 def _genre(beat):
     """Story-move key from REFERENCE_COVERAGE, not the raw shot_type string."""
+    style = _plate_style(beat)
+    if style:
+        # A plate episode's matched ref is the plate look it draws, so the genre
+        # is the look (`plate_sand`) and `reference.shot_type_refs` of the
+        # episode names a real frame of that look.
+        return 'plate_' + style
     blob = ' '.join(str(beat.get(k) or '') for k in ('narration', 'caption', 'line', 'id')).lower()
     mods = beat.get('modules') or []
     has_cu = any((m.get('engine') == 'countup' or m.get('action') == 'countup') for m in mods)
@@ -87,14 +101,25 @@ def _checklist(beat, plan):
     kinds = {e.get('kind') for e in els}
     items = []
     blob = ' '.join(str(beat.get(k) or '') for k in ('narration', 'caption', 'line')).lower()
-    if any(c in blob for c in ('yemen', 'egypt', 'saudi')):
+    style = _plate_style(beat)
+    if style:
+        # The chrome a plate beat's matched ref shows: the look itself, and a
+        # device drawn on it so the plate is not an empty background. The
+        # network-family items below belong to corridor episodes and would fail
+        # every plate beat for missing a graph this episode never draws.
+        plate_ok = any(e.get('kind') == 'factory_plate'
+                       and str(e.get('style') or '') == style for e in els)
+        device_ok = any(e.get('kind') != 'factory_plate' for e in els)
+        items.append(('plate_look', plate_ok))
+        items.append(('beat_device', device_ok))
+    if not style and any(c in blob for c in ('yemen', 'egypt', 'saudi')):
         items.append(('country_fill',
                       bool(kinds & {'factory_flagfill', 'factory_countryfill'})))
         items.append(('country_label', 'factory_maplabel' in kinds))
-    if st in ('hook', 'corridor', 'cut', 'detour', 'close'):
+    if not style and st in ('hook', 'corridor', 'cut', 'detour', 'close'):
         items.append(('network', 'factory_network' in kinds or any(
             e.get('kind') == 'factory_network' for e in plan.get('elements') or [])))
-    if st == 'cut' or 'cut' in blob:
+    if not style and (st == 'cut' or 'cut' in blob):
         items.append(('cut_chrome', bool(kinds & {'factory_stamp', 'factory_explosion'})
                       or any((e.get('cut') or {}).get('t') is not None
                              for e in plan.get('elements') or [])))

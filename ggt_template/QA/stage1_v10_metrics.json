@@ -1,0 +1,393 @@
+{
+  "f0121": {
+    "frame": {
+      "mean_s": 0.7442,
+      "mean_v": 0.3656,
+      "p95_s": 1.0,
+      "p5_v": 0.1804,
+      "red_frac": 0.0923
+    },
+    "subject": {
+      "subject_s": 0.9725,
+      "outside_s": 0.721,
+      "contrast": 1.349,
+      "fill_hex": "#880105",
+      "fill_value": 0.5584
+    },
+    "sea": {
+      "rgb": [
+        6,
+        48,
+        64
+      ],
+      "hex": "#063040"
+    },
+    "land_out": {
+      "rgb": [
+        51,
+        86,
+        53
+      ],
+      "hex": "#335635"
+    }
+  },
+  "ref": {
+    "frame": {
+      "mean_s": 0.6384,
+      "mean_v": 0.3842,
+      "p95_s": 0.9474,
+      "p5_v": 0.2392,
+      "red_frac": 0.0329
+    },
+    "subject": {
+      "subject_s": 0.9305,
+      "outside_s": 0.6285,
+      "contrast": 1.481,
+      "fill_hex": "#AD0006",
+      "fill_value": 0.6791
+    },
+    "sea": {
+      "rgb": [
+        8,
+        48,
+        66
+      ],
+      "hex": "#083042"
+    },
+    "land_out": {
+      "rgb": [
+        62,
+        93,
+        50
+      ],
+      "hex": "#3E5D32"
+    },
+    "medallion": {
+      "kind": "medallion",
+      "cx": 0.3778,
+      "cy": 0.7963,
+      "size_w": 0.5064,
+      "size_h": 0.4051,
+      "face_top": 0.0616,
+      "face_bot": 0.9008,
+      "face_cy": 0.5356,
+      "pill_cx": 0.3242,
+      "pill_cy": 0.9654,
+      "pill_dy": 0.1691,
+      "label_cx": 0.3242,
+      "label_cy": 1.0354,
+      "label_dy": 0.2391,
+      "country_cx": 0.5168,
+      "country_cy": 0.6259,
+      "offset_from_country_x": -0.139,
+      "offset_from_country_y": 0.1704,
+      "screen_center_dist": 0.3205,
+      "border_w": 0.0304
+    }
+  },
+  "base": {
+    "frame": {
+      "mean_s": 0.7448,
+      "mean_v": 0.3752,
+      "p95_s": 0.8947,
+      "p5_v": 0.2275,
+      "red_frac": 0.0154
+    },
+    "subject": {
+      "subject_s": 0.9401,
+      "outside_s": 0.7417,
+      "contrast": 1.267,
+      "fill_hex": "#9F060C",
+      "fill_value": 0.6421
+    },
+    "sea": {
+      "rgb": [
+        21,
+        64,
+        98
+      ],
+      "hex": "#154062"
+    },
+    "land_out": {
+      "rgb": [
+        50,
+        72,
+        24
+      ],
+      "hex": "#324818"
+    },
+    "medallion": {
+      "kind": "medallion",
+      "cx": 0.7617,
+      "cy": 0.9356,
+      "size_w": 0.2239,
+      "size_h": 0.2244,
+      "face_top": 0.2195,
+      "face_bot": 0.7843,
+      "face_cy": 0.473,
+      "pill_cx": 0.9847,
+      "pill_cy": 0.9706,
+      "pill_dy": 0.035,
+      "label_cx": 0.7655,
+      "label_cy": 0.9792,
+      "label_dy": 0.0436,
+      "country_cx": 0.6633,
+      "country_cy": 0.2434,
+      "offset_from_country_x": 0.0984,
+      "offset_from_country_y": 0.6922,
+      "screen_center_dist": 0.5082,
+      "border_w": 0.0034
+    }
+  },
+  "new": {
+    "frame": {
+      "mean_s": 0.9031,
+      "mean_v": 0.3309,
+      "p95_s": 1.0,
+      "p5_v": 0.2431,
+      "red_frac": 0.1194
+    },
+    "subject": {
+      "subject_s": 0.9649,
+      "outside_s": 0.8947,
+      "contrast": 1.079,
+      "fill_hex": "#99070D",
+      "fill_value": 0.601
+    },
+    "sea": {
+      "rgb": [
+        0,
+        42,
+        64
+      ],
+      "hex": "#002A40"
+    },
+    "land_out": {
+      "rgb": [
+        51,
+        79,
+        45
+      ],
+      "hex": "#334F2D"
+    },
+    "outline_px": 4.0,
+    "medallion": {
+      "kind": "medallion",
+      "cx": 0.8233,
+      "cy": 0.1115,
+      "size_w": 0.4094,
+      "size_h": 0.4094,
+      "face_top": 0.2868,
+      "face_bot": 0.9049,
+      "face_cy": 0.5175,
+      "pill_cx": 0.9587,
+      "pill_cy": 0.1929,
+      "pill_dy": 0.0814,
+      "label_cx": 0.7438,
+      "label_cy": 0.2808,
+      "label_dy": 0.1693,
+      "country_cx": 0.4662,
+      "country_cy": 0.5087,
+      "offset_from_country_x": 0.3571,
+      "offset_from_country_y": -0.3972,
+      "screen_center_dist": 0.5055,
+      "border_w": 0.0061
+    }
+  },
+  "stack": {
+    "grid": [
+      195.5,
+      997.9,
+      863.5,
+      1225.9
+    ],
+    "label": [
+      383.5,
+      860.9,
+      701.5,
+      979.9
+    ],
+    "label_grid_gap": 18.0,
+    "grid_caption_gap": 16.4,
+    "grid_bottom_vs_capgap": 62.1,
+    "medal_bottoms": {
+      "hirohito": 862.0,
+      "harry s. truman": 595.2
+    }
+  },
+  "v10_spec": {
+    "d_px": 239,
+    "field_frac": 0.4718,
+    "head_top": 0.13,
+    "head_bottom": 0.736,
+    "pill_top": 0.741,
+    "pill_overlap": 0.259
+  },
+  "ref_diff": {
+    "bad": [
+      [
+        "cx",
+        0.3778,
+        0.8233,
+        0.4455,
+        0.07
+      ],
+      [
+        "cy",
+        0.7963,
+        0.1115,
+        0.6848,
+        0.07
+      ],
+      [
+        "face_top",
+        0.0616,
+        0.2868,
+        0.2252,
+        0.14
+      ],
+      [
+        "pill_dy",
+        0.1691,
+        0.0814,
+        0.0877,
+        0.06
+      ],
+      [
+        "border_w",
+        0.0304,
+        0.0061,
+        0.0243,
+        0.02
+      ],
+      [
+        "offset_from_country_x",
+        -0.139,
+        0.3571,
+        0.4961,
+        0.12
+      ],
+      [
+        "offset_from_country_y",
+        0.1704,
+        -0.3972,
+        0.5676,
+        0.12
+      ],
+      [
+        "screen_center_dist_match",
+        0.3205,
+        0.5055,
+        0.185,
+        0.18
+      ]
+    ],
+    "blocking_shape": [
+      [
+        "face_top",
+        0.0616,
+        0.2868,
+        0.2252,
+        0.14
+      ],
+      [
+        "pill_dy",
+        0.1691,
+        0.0814,
+        0.0877,
+        0.06
+      ],
+      [
+        "border_w",
+        0.0304,
+        0.0061,
+        0.0243,
+        0.02
+      ]
+    ],
+    "compare": {
+      "cx": {
+        "ref": 0.3778,
+        "ours": 0.8233,
+        "diff": 0.4455,
+        "tol": 0.07
+      },
+      "cy": {
+        "ref": 0.7963,
+        "ours": 0.1115,
+        "diff": 0.6848,
+        "tol": 0.07
+      },
+      "size_w": {
+        "ref": 0.5064,
+        "ours": 0.4094,
+        "diff": 0.097,
+        "tol": 0.1
+      },
+      "face_top": {
+        "ref": 0.0616,
+        "ours": 0.2868,
+        "diff": 0.2252,
+        "tol": 0.14
+      },
+      "face_bot": {
+        "ref": 0.9008,
+        "ours": 0.9049,
+        "diff": 0.0041,
+        "tol": 0.16
+      },
+      "face_cy": {
+        "ref": 0.5356,
+        "ours": 0.5175,
+        "diff": 0.0181,
+        "tol": 0.12
+      },
+      "pill_dy": {
+        "ref": 0.1691,
+        "ours": 0.0814,
+        "diff": 0.0877,
+        "tol": 0.06
+      },
+      "label_dy": {
+        "ref": 0.2391,
+        "ours": 0.1693,
+        "diff": 0.0698,
+        "tol": 0.1
+      },
+      "border_w": {
+        "ref": 0.0304,
+        "ours": 0.0061,
+        "diff": 0.0243,
+        "tol": 0.02
+      },
+      "offset_from_country_x": {
+        "ref": -0.139,
+        "ours": 0.3571,
+        "diff": 0.4961,
+        "tol": 0.12
+      },
+      "offset_from_country_y": {
+        "ref": 0.1704,
+        "ours": -0.3972,
+        "diff": 0.5676,
+        "tol": 0.12
+      },
+      "screen_center_dist": {
+        "ref": 0.3205,
+        "ours": 0.5055,
+        "diff": 0.185,
+        "tol": 0.05
+      }
+    },
+    "position": {
+      "ref": [
+        0.487,
+        0.548
+      ],
+      "ours": [
+        0.556,
+        0.3646
+      ]
+    }
+  }
+}

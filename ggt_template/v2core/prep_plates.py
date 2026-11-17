@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""Bake high-resolution regional base-map plates for the UK v2 test.
+
+The first pass had one 4096 px world equirect plate, upscaled to 8192 and
+unsharpened per frame. A 1080x1920 frame at hd=13° needs ~250 merc-px/deg, which
+that plate delivered at 11 px/deg — a 20x upsample, and the reason every still
+read as mush next to the reference (1080p satellite).
+
+This bakes three nested plates from NASA GIBS WMTS (EPSG:3857), public domain:
+
+  uk_close  z8  lon -15..5  lat 46..62   ~300 px/deg-lat at 54°N
+  uk_mid    z7  lon -24..10 lat 38..66
+  uk_wide   z6  lon -40..20 lat 25..75   (covers the hd 46° hook)
+
+`plate.py` picks the finest plate that fully covers the camera rect, so the
+frame is served at (or near) its native pixel rate instead of interpolating one
+world plate. A land/sea mask is baked beside each plate from the same Natural
+Earth 10m admin-0 polygons the overlays use, so the grade's coast and the drawn
+coastline agree.
+
+Usage:  python3 prep_plates.py [--force] [name ...]
+"""
+from __future__ import annotations
+
+import io
+import json
+import math
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFilter
+
+ROOT = Path(__file__).resolve().parent
+ARCH = ROOT.parent                     # ggt_template/
+OUT = ARCH / "assets" / "basemaps"
+TILES = ROOT / "cache" / "gibs"
+GIBS = ("https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/{layer}/default/"
+        "{time}/{tms}/{z}/{row}/{col}.jpeg")
+# Sentinel-2 cloudless (EOX) is ~10 m/px over land and resolves the jungle, river
+# and ridge texture the NASA Blue Marble mosaic smears at hd < 10 deg. Same
+# EPSG:3857 matrix, so it drops into the same georeference.
+EOX = "https://tiles.maps.eox.at/wmts/1.0.0/{layer}/default/g/{z}/{row}/{col}.jpg"
+LAYER = "BlueMarble_ShadedRelief_Bathymetry"
+NE_ADM0 = "/workspace/research/ne/admin0/ne_10m_admin_0_countries.shp"
+
+SPECS = [
+    dict(name="uk_close", z=8, bbox=(-15.0, 46.0, 5.0, 62.0)),
+    dict(name="uk_mid", z=7, bbox=(-24.0, 38.0, 10.0, 66.0)),
+    dict(name="uk_wide", z=6, bbox=(-40.0, 25.0, 20.0, 75.0)),
+    # 2026-11-17: the Darien Gap reference is a different scale regime from the
+    # UK episode — it opens on the whole 126-degree Americas and dives to a
+    # 0.5-degree jungle frame, so the plate stack has to reach both ends.
+    dict(name="darien_close", z=8, bbox=(-87.0, 3.0, -73.0, 14.0)),
+    dict(name="darien_mid", z=7, bbox=(-100.0, -10.0, -55.0, 28.0)),
+    dict(name="darien_wide", z=5, bbox=(-170.0, -60.0, -20.0, 75.0)),
+    # the widest frame of this episode holds ~116 deg of longitude at the
+    # reference's x-scale, so z5 cannot cover it from any centre: z4 (11.4
+    # px/deg, which is all a 116 deg frame needs) over the whole hemisphere
+    dict(name="darien_globe", z=4, bbox=(-179.0, -62.0, -10.0, 78.0)),
+    # 2026-11-17 (13차): a full-world z4 plate. `darien_globe` is a *crop* of the
+    # z4 world (-179..-10), so any frame whose west edge passes the antimeridian
+    # (Darien 1.5-2.0 s, 3.1-3.3 s: the Alaska->Panama pull-out) had no data at
+    # all and `_carrier` filled it with flat (8,48,66) — a 4-12 % blank band on
+    # the left edge that reads as "the map is empty". With the whole world in one
+    # plate (bbox -180..180) the sampler can wrap x by wp and every frame has
+    # ground truth, including +174..180.
+    dict(name="world_z4", z=4, bbox=(-180.0, -80.0, 180.0, 80.0), wrap=True),
+    dict(name="darien_s2_hi", z=10, bbox=(-80.4, 6.4, -75.6, 10.2), src="eox",
+         layer="s2cloudless-2020_3857", fill_from="darien_close"),
+    dict(name="darien_s2_mid", z=9, bbox=(-85.0, 4.0, -73.0, 13.0), src="eox",
+         layer="s2cloudless-2020_3857"),
+]
+
+
+def _f(lat):
+    r = math.radians(max(-85.0, min(85.0, lat)))
+    return (1 - math.log(math.tan(r) + 1 / math.cos(r)) / math.pi) / 2
+
+
+def fetch(z, row, col, tries=4, layer=None, src="gibs"):
+    layer = layer or LAYER
+    p = TILES / f"{layer}_{z}_{row}_{col}.jpg"
+    if p.is_file() and p.stat().st_size > 1200:
+        return Image.open(p).convert("RGB")
+    if src == "eox":
+        url = EOX.format(layer=layer, z=z, row=row, col=col)
+    else:
+        url = GIBS.format(layer=layer, time="default",
+                      # the layer's matrix set is always Level8; asking for
+                      # LevelZ on a z<8 tile is a 400 even though the tile exists
+                      tms="GoogleMapsCompatible_Level8", z=z, row=row, col=col)
+    last = None
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(url, timeout=30) as r:
+                b = r.read()
+            if len(b) < 300:
+                raise RuntimeError(f"short tile {len(b)}")
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(b)
+            return Image.open(io.BytesIO(b)).convert("RGB")
+        except Exception as e:                                    # noqa: BLE001
+            last = e
+            time.sleep(0.6 * (i + 1))
+    raise RuntimeError(f"tile {z}/{row}/{col} failed: {last}")
+
+
+def bake(spec):
+    z, (lon0, lat0, lon1, lat1) = spec["z"], spec["bbox"]
+    wp = 256 * (2 ** z)
+    x0, x1 = (lon0 + 180) / 360 * wp, (lon1 + 180) / 360 * wp
+    y0, y1 = _f(lat1) * wp, _f(lat0) * wp            # y down: north first
+    c0, c1 = int(x0 // 256), int((x1 - 1) // 256)
+    r0, r1 = int(y0 // 256), int((y1 - 1) // 256)
+    W = (c1 - c0 + 1) * 256
+    H = (r1 - r0 + 1) * 256
+    canvas = Image.new("RGB", (W, H), (8, 48, 66))
+    n = 0
+    t0 = time.time()
+    for row in range(r0, r1 + 1):
+        for col in range(c0, c1 + 1):
+            canvas.paste(fetch(z, row, col, layer=spec.get("layer"),
+                               src=spec.get("src", "gibs")),
+                         ((col - c0) * 256, (row - r0) * 256))
+            n += 1
+            if n % 40 == 0:
+                print(f"  {spec['name']} {n} tiles {time.time() - t0:.0f}s", flush=True)
+    bx0 = int(round(x0 - c0 * 256))
+    by0 = int(round(y0 - r0 * 256))
+    bx1 = int(round(x1 - c0 * 256))
+    by1 = int(round(y1 - r0 * 256))
+    plate = canvas.crop((bx0, by0, bx1, by1))
+    # exact georeference of the cropped plate, in world px at this zoom
+    ox, oy = c0 * 256 + bx0, r0 * 256 + by0
+    if spec.get("fill_from"):
+        plate = fill_blank(spec, plate, ox, oy, wp)
+    OUT.mkdir(parents=True, exist_ok=True)
+    plate.save(OUT / f"{spec['name']}.jpg", quality=93)
+    mask = land_mask(spec, plate.size, ox, oy, wp)
+    mask.save(OUT / f"{spec['name']}_land.png")
+    doc = dict(spec, file=str(OUT / f"{spec['name']}.jpg"),
+               land_mask=str(OUT / f"{spec['name']}_land.png"),
+               wp=wp, ox=ox, oy=oy, w=plate.width, h=plate.height,
+               ppd_lat=wp / 360.0 / max(0.08, math.cos(math.radians((lat0 + lat1) / 2))),
+               layer=spec.get("layer") or LAYER,
+               source=spec.get("src", "gibs"),
+               endpoint=("https://tiles.maps.eox.at/wmts/1.0.0/" if spec.get("src") == "eox"
+                         else "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/"),
+               licence=("Sentinel-2 cloudless by EOX (CC BY 4.0)" if spec.get("src") == "eox"
+                        else "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)"),
+               coast="Natural Earth 10m admin-0 (public domain)")
+    print(f"  {spec['name']}: {plate.size} {n} tiles -> {doc['file']}")
+    return doc
+
+
+def land_mask(spec, size, ox, oy, wp):
+    """Land/sea mask rasterised from NE 10m admin-0 in this plate's own px."""
+    import shapefile
+    from shapely.geometry import shape
+    lon0, lat0, lon1, lat1 = spec["bbox"]
+    im = Image.new("L", size, 0)
+    d = ImageDraw.Draw(im)
+    r = shapefile.Reader(NE_ADM0)
+    for shp in r.iterShapes():
+        s = shp.__geo_interface__
+        xs = [p[0] for p in s["coordinates"][0]] if s["type"] == "Polygon" else None
+        if xs is not None and (max(xs) < lon0 - 2 or min(xs) > lon1 + 2):
+            continue
+        g = shape(s)
+        polys = [g] if g.geom_type == "Polygon" else list(getattr(g, "geoms", []))
+        for p in polys:
+            if p.geom_type != "Polygon":
+                continue
+            minx, miny, maxx, maxy = p.bounds
+            if maxx < lon0 - 1 or minx > lon1 + 1 or maxy < lat0 - 1 or miny > lat1 + 1:
+                continue
+            ext = [((x + 180) / 360 * wp - ox, _f(y) * wp - oy) for x, y in p.exterior.coords]
+            d.polygon(ext, fill=255)
+            for ring in p.interiors:
+                d.polygon([((x + 180) / 360 * wp - ox, _f(y) * wp - oy) for x, y in ring.coords], fill=0)
+    return im
+
+
+def fill_blank(spec, plate, ox, oy, wp):
+    """Replace the EOX "no data" colour with the matching pixels of another plate.
+
+    Sentinel-2 cloudless has no ocean: it returns one flat navy (19,33,59) tile.
+    Left as is, every sea area in a close frame becomes a dead plane and the
+    bathymetry that carries the reference's Caribbean disappears. The fill plate
+    is the same mercator matrix, so its pixel for a given world pixel is an exact
+    map — no resampling of geometry, only of the source raster.
+    """
+    import numpy as np
+    idx = {p["name"]: p for p in json.loads((OUT / "index.json").read_text())["plates"]}
+    src = idx[spec["fill_from"]]
+    ref = Image.open(src["file"]).convert("RGB")
+    arr = np.asarray(plate).copy()
+    a = np.asarray(ref)
+    blank = (np.abs(arr[:, :, 0].astype(int) - 19) < 7) & \
+            (np.abs(arr[:, :, 1].astype(int) - 33) < 7) & \
+            (np.abs(arr[:, :, 2].astype(int) - 59) < 7)
+    if not blank.any():
+        return plate
+    ys, xs = np.nonzero(blank)
+    # world px (at this zoom) -> source plate px
+    wx_ = xs + ox
+    wy_ = ys + oy
+    sx = np.clip((wx_ * (src["wp"] / float(wp)) - src["ox"]).astype(int), 0, a.shape[1] - 1)
+    sy = np.clip((wy_ * (src["wp"] / float(wp)) - src["oy"]).astype(int), 0, a.shape[0] - 1)
+    arr[ys, xs] = a[sy, sx]
+    # the fill source is a coarser zoom, so patched sea shows its tile grid;
+    # a soft blur over exactly the patched pixels reads as depth, not as blocks
+    soft = np.asarray(Image.fromarray(arr).filter(ImageFilter.GaussianBlur(3.2)))
+    m = blank[:, :, None]
+    arr = np.where(m, soft, arr)
+    print(f"  {spec['name']}: {len(xs)} blank px filled from {src['name']}")
+    return Image.fromarray(arr)
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("-")]
+    force = "--force" in sys.argv
+    index_p = OUT / "index.json"
+    doc = json.loads(index_p.read_text()) if index_p.is_file() and not force else {"plates": []}
+    have = {p["name"] for p in doc["plates"]} if not force else set()
+    for spec in SPECS:
+        if args and spec["name"] not in args:
+            continue
+        if spec["name"] in have:
+            print("skip", spec["name"])
+            continue
+        d = bake(spec)
+        doc["plates"] = [p for p in doc["plates"] if p["name"] != d["name"]] + [d]
+        index_p.write_text(json.dumps(doc, indent=1))
+    print("index", index_p)
+
+
+if __name__ == "__main__":
+    main()

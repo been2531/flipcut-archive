@@ -106,3 +106,142 @@ Network subset (links + `sea_only` searoute vias, mute countries, cut callout si
 ### story.json technique declaration
 
 Each beat lists `techniques` (HARVEST_TRACE row ids that fit that shot). `reference.not_applicable` maps every unused harvestable row to a one-line reason tied to the content (for example, `16`: “No historical figure, so no medallion.”). The gate fails if a harvestable row is left undeclared, if a declared row does not measure within the module’s proof tolerance, or if the applied count is not 100% of the declared set.
+
+## Regional base-map stack + front emblem + CountGrid clearance (2026-11-15)
+
+Local worktree only (`box/ggt-factory-modules-ready`); no commit, no push, no MP4.
+
+| Item | Before | After | Evidence |
+|---|---|---|---|
+| City-scale basemap | one 4096 px world mercator; `BASEMAP_RES` measured 20× (hd 8.4°) to **135×** (hd 1.25°) | `modules/basemap_region.py` regional stack: `korea_bm8` (NASA BlueMarble NextGeneration z8, PD) and `incheon_ls12` (NASA/USGS Landsat WELD 1999 z12, PD), built by `tools/prep_region_plates.py` | `BASEMAP_RES` now: 12 beats, worst `troops` hd 3.80° → **3×**, no WARN. Coastline from NE 10m admin-0 so it agrees with the overlays; `screen_ocean_mask` samples the plate (Wolmido is land, was sea) |
+| `FrontLine.emblem` | accepted and ignored — `draw_front` always drew the ref4 rising sun (S09) | `emblem=rising_sun\|hammer_sickle\|star\|disc\|custom:<png>` (+`def_emblem`, `att_col`, `def_col`); a static front now shows the attacker mark on row 1, the defender on row 2 | `QA/front_emblem_proof.jpg` (8 renders), new `FRONT_EMBLEM` gate measures the drawn pixels against a plain disc |
+| `CountGrid` vs stat card | the `261` landed on the ship grid's right column (grid was not an obstacle anywhere) | `layout.countgrid_box` + grid entries in `collect_chrome` / `card_obstacles` (48 px solver margin, 32 px `CHROME_OVERLAP`) | `downloads/incheon_stills/still_25.80.png`; `CHROME_OVERLAP … hits grid:` would fire on a regression |
+| `FactionTint` border pins | always rising sun | `pin_emblem=` passthrough (same fix as the front line) | `story.call_module` → `boundary.FactionTint` |
+
+Re-run:
+
+```
+python3 tools/prep_region_plates.py --check          # plate geometry
+python3 make_episode.py episodes/incheon_1950 --stills-only --no-notify \
+  --stills-at 2.7,6.4,11.2,15.0,19.8,25.8,30.0,34.0,38.0,42.4,46.8,54.5 \
+  --stills-out /workspace/downloads/incheon_stills
+python3 tools/stills_sheet.py episodes/incheon_1950 \
+  --out /workspace/downloads/incheon_pipeline_stills_sheet.png
+python3 QA/front_emblem_proof.py
+python3 QA/demos_v10.py --json QA/run_demos_v10.json    # 8 clips, blocking 0
+```
+
+## Recent-Shorts hook / stage devices (2026-11-15)
+
+Local worktree only. No commit, no push, no MP4 (`--stills-only` + module stills).
+
+New module `modules/refdevices.py` — the eight devices the last month of
+GeoGlobeTales uploads added outside the harvest sheet
+(`work/ggt_recent_shorts_analysis.md`, rows R1–R8 in `HARVEST_TRACE.md`):
+
+| device | constructor | wired action (`story.call_module`) | gate |
+|---|---|---|---|
+| oversized serif wordmark hook | `WordmarkHook` | `engine: "wordmark"` (`dur`/`t1` optional) | `WORDMARK_*`, `FONT_LICENSE` |
+| tilted serif place name | `extras.MapLabel(angle_deg=, style='text', font=)` | `engine: "maplabel"` + `angle_deg` | `TILT_LABEL` |
+| hand-drawn marker ellipse | `MarkerOval` | `engine: "marker"` | (box recorded) |
+| icon badge + leader stand | `IconBubble` | `engine: "icon_bubble"` | `ICON_BUBBLE` |
+| small flag card | `FlagCard` | `engine: "flag_card"` | `FLAG_CARD` |
+| archive photo card | `ArchivePhotoCard` | `engine: "archive"` | `ARCHIVE_CARD` |
+| bloom post pass / neon line | `Bloom`, `NeonLine` | `engine: "bloom"` / `"neon"` | `BLOOM` |
+| plate presets (sand / sepia / blueprint) | `PlateStyle` + `basemap_style.paint_sand/paint_sepia/paint_blueprint` | `engine: "plate"` | `PLATE_STYLE` |
+
+Type: `tools/prep_fonts.py` instances seven SIL OFL faces (Playfair Display
+Black/Bold/Italic-Black, Cinzel Bold, Cormorant Garamond SemiBold, Noto Serif
+Bold, Caveat Bold) from the Google Fonts variable fonts into `assets/fonts/`
+(`index.json`: sha256, source URL, axes, OFL text). `tools/register_fonts.py`
+writes their licence rows (plus the pre-existing Montserrat / Roboto /
+Noto Sans KR / Archivo Black faces and the KR/KP flags) into
+`ASSET_LICENSES.json` and the `## Type & flag additions` section of
+`ASSET_LICENSES.md`.
+
+Fixes that came with it:
+
+- `basemap_style` built `Path(None)` when imported as `modules.basemap_style`
+  (`make_episode.py`'s sys.path style), so **no plate preset was reachable** from
+  an episode; the scratch-dir resolver now falls back to `data/basemap_cache`.
+- Flat plates sampled the 4096-px land raster point-wise and rendered 15-px stair
+  steps at a 6° camera. `crop_land_mask_smooth` samples a blurred field with a
+  camera-dependent radius; `paint_sand` / `paint_blueprint` / `paint_sepia` use it.
+  `paint_sepia` is its own painter (parchment stays frozen for the flow proofs).
+- `MapLabel` keeps its previous pixels by default (no shadow unless asked,
+  `pill` style unchanged) and only gains `angle_deg` / `font` / `style='text'`.
+- `story.instantiate_modules` routes the new engines (`under` for the wordmark and
+  the plate, `over` for the rest) and honours a per-module `dur` / `t1`.
+
+Verification (2026-11-15, this worktree):
+
+```
+python3 -c "from modules.qc import run_demos; import json; print({k:v['n_block'] for k,v in run_demos().items()})"
+# {'network': 0, 'flow': 0, 'heatmap': 0, 'timeline': 0, 'story': 0,
+#  'boundary': 0, 'label': 0, 'camera': 0}          # the eight frozen clips
+python3 -c "from modules.qc import run_demos; print({k:v['n_block'] for k,v in run_demos(only=['wordmark','devices']).items()})"
+# {'wordmark': 0, 'devices': 0}
+python3 make_episode.py episodes/incheon_1950 --stills-only --no-notify \
+  --stills-at 1.2,2.6,3.4,7.0,15.0,25.8,30.4,47.6,52.0 \
+  --stills-out /workspace/downloads/incheon_hook_stills
+# ok true, blocking 0 (INFO WORDMARK 51 % W, INFO BLOOM bright lift 5.4 %)
+python3 QA/hook_upgrade_proof.py     # downloads/ggt_hook_upgrade_sheet.png + QA/hook_proof/
+```
+
+Incheon pilot (`episodes/incheon_1950/story.json`) now uses the devices where
+they are natural: `WordmarkHook("Korea / Divided")` + `Bloom` + `FlagCard(North
+Korea)` on the hook (labels moved to the `parallel` beat), and the tilted serif
+`Wolmido` name on the island beat (UK t≈49 "Ireland" grammar). Nothing else in
+the story changed.
+
+Limits (recorded, not hidden):
+
+- `ArchivePhotoCard` can only card what `assets/portraits` holds (Hirohito,
+  Truman). A Korean War photograph needs its own PD/LOC row first, so the
+  incheon pilot does not use it — the module is proven in `QA/hook_proof/`.
+- Plates are illustrations by design: usable from hd ≈ 6° out, QC warns below.
+- `FlagCard` needs a flag PNG in `assets/flags`; KR/KP were added (Wikimedia PD),
+  other countries need a row + file.
+
+## Inchon defects + the first 80 s story built with the tier-1 devices (2026-11-15)
+
+Local worktree only (`box/ggt-factory-modules-ready`); no commit, no push, no MP4.
+
+| Item | Before | After | Evidence |
+|---|---|---|---|
+| `WordmarkHook` layer | always `under`; a hatch / country tint / coastline drawn later painted over the letters | `layer='top'` is the default, `"layer"` is honoured from `story.json`, and `compile_story` has a `top` host | Inchon `hook_split` + `loop_close`; `WORDMARK_OCCLUDED` measures the ink share of the letters' box (39.9 / 58.0 % on top, 38.7 / 53.3 % under) |
+| `PlateStyle('sepia')` | mixed land tone into a barely desaturated photo → a fog over the satellite (measured warmth 25, range 60, tooth 3.3) | duotone ramp (ink → paper) over smoothed relief, printed double coast (ink line + paper halo), paper mottle + fibres, aged edge | `SEPIA_TONE` now reads warmth 57–69, range 92–134, tooth 2.7–3.7 (gate: 40 / 80 / 2.0); `downloads/incheon_80s_fixed_sheet.png` panel 3 |
+| `MeasureArrow` vs subtitle | the Inchon flank arrow's Pusan head + dot sat on the `y=1288` caption | the ink is cut at the band line, the label flips/clamps, the cut is recorded and gated; the story camera also moved (lat 36.5 → 36.08) | `MEASURE_BAND … cut 41 px (5 %) at the band line 1209` |
+| `PlateStyle` draw order | plate on the `grade` layer, so `ColorGrade` repainted it (sepia came back green) | `LAYER_Z['plate'] = 0.5`; `sample_labels` skips it | Inchon close before/after |
+| MacArthur portrait | none (`reference.not_applicable` said so) | NARA 6233761 (PD) 1280 px + house cut-out, registered in `ASSET_LICENSES.json/.md`, placed as `HexInset` on the hook | `assets/portraits/cut/macarthur_nara_6233761_cut.png`; hook still |
+| `tools/cutout_portrait.py` | head-derived crop only; studio-wall clip with fixed tolerances | `box` (explicit bust box), `trim` (straighten a busy backdrop edge), `wall_sd` / `wall_grow_sd` / `wall_depth` per portrait | `data/medallion_crops.json` entry for the NARA print |
+| `asset_registry` portraits | non-recursive glob, so a `HexInset` cut-out counted as "portraits unused" | inventories `cut/` too | the `WARN ASSET_REUSE … portraits` line is gone from the Inchon run |
+| Regional plate over the date line | a plate could not cross ±180°, so the Bering Strait fell back to the 4096 px world plate at 35–50× | `tools/prep_region_plates.py` takes a **continuous** bbox (`168.5..196`), wraps tile columns, shifts NE rings one turn, and blends the 180° tile seam; `basemap_region` measures coverage from the plate's own left edge | `bering_bm8` 4290×4286, 423 px/deg; all 11 Diomede beats served by it (`BASEMAP_RES … worst gap_measure 17×`) |
+| `basemap_region` coverage | `wd = hd·(W/H)` ignored the Mercator stretch | `wd = hd·(W/H)/cos(lat)`; wrap-paste only for a ~360° plate | the Siberia-into-Alaska seam is gone from `two_flags` |
+| `QC` camera dive | the float wobble at an ease landing (±1e-5/s) counted as a zoom reversal | rates below `DIVE_RATE_EPS` (0.2 %/s) have no direction | `CAM_DIVE` no longer fires on a clean 0.75→3.6° zoom-out |
+| `QC` rank badge | `rank=0` → `#1` (`x or default`); a count badge could not be 0 | `prefix: ""` is a count badge and may read 0; rank badges keep 1–100 | Diomede `0 residents` badge |
+| `refdevices.opening_hook` | the leader device always sat on the beat's focus | `label_lon` / `label_lat` / `label_fs` / `label_dy` | Diomede hook labels the strait while the camera holds the islands |
+
+`episodes/diomede_gap` is the first story written to exercise the whole tier-1 set in one
+80 s cut: `opening_hook` (question_zoomout, 4 shots), `WordmarkHook`, `HatchedFill` (Russia),
+`countryfill`, `NeonLine` (date line), `MeasureArrow` (3.8 km), `CountUpPictogram` (77
+residents), `RankBadge` (0), `KineticEmphasis` (CLOSED), `StrikethroughLabel` (ice bridge),
+`HexInset` (Vitus Bering), `PlateStyle` blueprint → dark → sepia, a `models3d` prop
+(`cargo_ship`), `LOOP_RETURN` to the hook frame. `--stills-only` → `ok true`, `blocking 0`;
+`run_demos()` 8/8 and the three device demos `blocking 0`.
+
+## Residual detail pass (2026-11-16) — IconBubble/RoadSign staging, sand & sepia ground, photo coast ink, card caption
+
+Local worktree only; no commit, no push, no MP4. Verified: `incheon_1950`, `diomede_gap`,
+`fundy_tide`, `hormuz_chokepoint` `--stills-only` → `ok true`, `blocking 0`, ASSET_REUSE 0;
+`run_demos()` 8/8 `blocking 0`; `tier1` / `devices` / `wordmark` `blocking 0`.
+Sheets: `downloads/detail_polish_compare_sheet.png`, `downloads/fundy_tide_polished_sheet.png`.
+
+| Item | Before | After | Evidence |
+|---|---|---|---|
+| `IconBubble` vs subtitle band | badge placed on its map point; the caption under the disc and the leader dot printed through the caption (fundy 11.00 s: `EVERY 12 H` / `TIDE` over `two high tides a day`) | `refdevices.bubble_extent` is the badge's real box (disc + caption); `layout.keep_chrome_above_band()` lifts it, the renderer repeats the solve and cuts the leader at `caption_band_top()`; the boxes feed `collect_chrome` so two adjacent badges also separate | `CAPTION_CLEAR` fires on the old staging (`y=1237`, `y=1323` vs band top 1209) and is clean now; still 11.00 s |
+| `RoadSign` vs ring/gauge | the solver only knew props/stamps/gauges, and `_move_off` stepped a whole box per axis, so the sign either stayed on the ring or flew 495 px up | `factory_rings` registered as chrome (static, priority 60), `_move_off` searches a 16-px grid nearest-first and also refuses to park under the caption band; overlap avoidance now ignores pieces that are not on screen with the mover | `ROAD_SIGN_CLEAR` clean; the sign moved 352 px up, 11 px clear of the ring; still 43.00 s |
+| `paint_sand` ground | two flat fills + grain + a 6-px-blurred NE2 wash: at 1–3° the land was one khaki sheet with a cloudy patch | hillshade from the **regional** plate (fixed upper-left light, ±4–8 %; blur 5–30 px tied to the zoom, because a hillshade of a *photo* prints the forest mosaic as veins at close range), a 10 m-coast bank (2.5-px rim + a drop 7 px inside), fine 1–4 px paper tooth (`_paper_field` cache); `relief` / `dune` / `tooth` / `hillshade` are story-overridable | paper tooth **0.9 → 4.7** (mean \|Δ\| vs a 5-px blur), land std **8.2 → 10.6** at 43.00 s / **11.0 → 13.1** at 3.75 s; compare sheet row 3 |
+| `satellite_finish` coast ink | a 1.25-px, 42 %-white stroke printed a second coastline 1–3 px off the photo's own edge | 1.7-px line, softened alpha edge, colour mixed 66 % toward the ink from a 2-px local tone (blend, not paste). A ridge-correlation registration was tried and dropped: it is degenerate on a thin edge and the offset is not constant | compare sheet row 4 (4× crop); `PLATE_STYLE`/`SATELLITE` unchanged |
+| `paint_sepia` near relief | relief came from NE2, i.e. a ~40× upsampled world raster at `hd ≤ 3` → soft cloud, not hills | relief read from the regional plate when one covers the camera; `SEPIA_TONE` margins hold | hd 2.5: tooth 4.70 → 4.88, range 95 → 109, warmth 68 (measure was already ≥ 2.0, so the gate was **not** loosened) |
+| `ArchivePhotoCard` caption | `text_sprite` house default `stroke=7` at 30 px: 55 % ink, glyphs merged into one run (`MINASBASIN·NASA1999`) | `_card_caption`: tracked caps (0.06 em), no outline, shrunk to the border; `ARCHIVE_LABEL_TYPO` reads ink % and glyph runs back | 55 % / 1 run → 19 % / 19 runs; `episodes/fundy_tide/out/stills/still_35.00.png` |

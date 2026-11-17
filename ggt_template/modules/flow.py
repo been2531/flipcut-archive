@@ -186,7 +186,7 @@ def draw(fr, view, e, t):
                 r['_sea'] = path
         pts = project_path(view, path)
         # draw progress is always from the element's original start — never restart on a year change
-        stagger = e['a'] + 0.25 + i * 0.35
+        stagger = _stagger(e, i)
         u = ease((t - stagger) / 2.8)
         if u <= 0:
             continue
@@ -254,7 +254,7 @@ def draw(fr, view, e, t):
                         short = 'Mandeb'
                     else:
                         short = toks[-1] if toks else str(cid)
-                labels.propose(short, x, y + rad + 28, col=WHITE, size=36, stroke=7,
+                labels.propose(short, x, y + rad + 28, col=WHITE, size=36, stroke=2,
                                kind='choke', priority=80, ax=x, ay=y, figure=False)
 
     # after nodes so the number cannot paint under the disc
@@ -336,6 +336,26 @@ _SEQ_REGIONS = [
 ]
 
 
+def _stagger(e, i):
+    """Draw start of route i.
+
+    `e['route_start']` (route id -> t) delays a route to the beat that stages
+    it: the Cape branch must not be half drawn while the camera still sits on
+    Hormuz (measured: ROUTE_OFFFRAME on a route the story had not introduced).
+    """
+    routes = e.get('routes') or []
+    rid = routes[i].get('id') if i < len(routes) else None
+    start = float((e.get('route_start') or {}).get(rid, e['a']))
+    return max(e['a'], start) + 0.25 + i * 0.35
+
+
+def route_draw_u(e, t, i):
+    """0–1 share of route i that has been drawn by time t (same easing as the
+    head). Used by the ROUTE_OFFFRAME gate: an undrawn tail cannot be off-frame."""
+    stagger = _stagger(e, i)
+    return ease((t - stagger) / 2.8)
+
+
 def _head_ll(e, t):
     """Lon/lat of the leading drawn head across routes."""
     year = _keyed(e.get('year_at'), t, e.get('year'))
@@ -349,7 +369,7 @@ def _head_ll(e, t):
         if path is None:
             path = _gc_chain(lls)
             r['_sea'] = path
-        stagger = e['a'] + 0.25 + i * 0.35
+        stagger = _stagger(e, i)
         u = ease((t - stagger) / 2.8)
         if u <= 0:
             continue

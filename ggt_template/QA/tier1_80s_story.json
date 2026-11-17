@@ -1,0 +1,261 @@
+{
+  "id": "tier1_80s_demo",
+  "title": "Tier-1 device harness — 82 s format (schematic)",
+  "playlist": "borders",
+  "format": "80s",
+  "total": 82.0,
+  "opening_hook": {
+    "kind": "question_zoomout",
+    "device": "hex",
+    "src": "truman_loc_1945.jpg",
+    "w": 470,
+    "caption": "the road stops here",
+    "xy": [
+      734,
+      520
+    ]
+  },
+  "reference": {
+    "note": "Device harness for the 2025-10+ 80 s format. Figures that change (27%, #1/#5) are schematic; every distance is computed from the coordinates it is drawn between.",
+    "devices": [
+      "opening_hook",
+      "hatched_fill",
+      "countup_pictogram",
+      "strike_label",
+      "measure_arrow",
+      "rank_badge",
+      "emphasis",
+      "hex_inset",
+      "leader_label",
+      "plate:sepia",
+      "plate:dark",
+      "plate:blueprint",
+      "loop_return"
+    ]
+  },
+  "beats": [
+    {
+      "id": "hook_road_stops",
+      "role": "hook",
+      "shot_type": "hook",
+      "t0": 0.0,
+      "t1": 6.0,
+      "focus": {
+        "lon": -77.6,
+        "lat": 8.3,
+        "hd": 13.0
+      },
+      "line": "the road stops here",
+      "caption": "the road stops here",
+      "narration": "The Pan-American Highway drives to this point and stops.",
+      "transition": "glide",
+      "modules": [
+        {
+          "engine": "hatched_fill",
+          "country": "Panama",
+          "col": [
+            214,
+            118,
+            42
+          ],
+          "spacing": 20,
+          "width": 3,
+          "angle": 45,
+          "alpha": 0.58,
+          "outline_w": 6
+        }
+      ]
+    },
+    {
+      "id": "build_gap",
+      "role": "build",
+      "shot_type": "measure",
+      "t0": 6.0,
+      "t1": 26.0,
+      "focus": {
+        "lon": -77.4,
+        "lat": 8.6,
+        "hd": 7.5
+      },
+      "line": "no road for 106 km",
+      "caption": "no road for 106 km",
+      "narration": "Between Yaviza and Turbo there is no road at all.",
+      "transition": "glide",
+      "modules": [
+        {
+          "engine": "countup_pictogram",
+          "value": 27,
+          "unit": "%",
+          "label": "unpaved",
+          "icon": "person",
+          "n": 10,
+          "fs": 150,
+          "xy": [
+            330,
+            520
+          ],
+          "tick": 1.6
+        },
+        {
+          "engine": "leader_label",
+          "text": "Darien",
+          "lon": -77.8,
+          "lat": 8.2,
+          "fs": 84,
+          "dy": -170
+        }
+      ]
+    },
+    {
+      "id": "turn_measure",
+      "role": "twist",
+      "shot_type": "measure",
+      "t0": 26.0,
+      "t1": 46.0,
+      "focus": {
+        "lon": -77.2,
+        "lat": 8.8,
+        "hd": 8.2
+      },
+      "line": "and the gap is not flat",
+      "caption": "and the gap is {num:106 km} wide",
+      "narration": "The missing stretch is mountain and swamp.",
+      "transition": "snap",
+      "modules": [
+        {
+          "engine": "plate",
+          "style": "sepia",
+          "t1": 46.6
+        },
+        {
+          "engine": "measure_arrow",
+          "p0": [
+            -77.75,
+            8.15
+          ],
+          "p1": [
+            -77.35,
+            8.95
+          ],
+          "text": "auto",
+          "w": 6
+        },
+        {
+          "engine": "strike_label",
+          "text": "Panama Canal",
+          "strike_word": "Canal",
+          "lon": -77.9,
+          "lat": 9.3,
+          "fs": 76
+        }
+      ]
+    },
+    {
+      "id": "contrast_rank",
+      "role": "build",
+      "shot_type": "land",
+      "t0": 46.0,
+      "t1": 64.0,
+      "focus": {
+        "lon": -77.35,
+        "lat": 8.6,
+        "hd": 7.6
+      },
+      "line": "one border, two speeds",
+      "caption": "one border, two speeds",
+      "narration": "Colombia and Panama share the same wall of jungle.",
+      "transition": "cut",
+      "modules": [
+        {
+          "engine": "plate",
+          "style": "dark",
+          "t1": 64.6
+        },
+        {
+          "engine": "hatched_fill",
+          "country": "Colombia",
+          "col": [
+            56,
+            118,
+            176
+          ],
+          "spacing": 24,
+          "width": 3,
+          "angle": 45,
+          "alpha": 0.5,
+          "outline_w": 5
+        },
+        {
+          "engine": "rank_badge",
+          "rank": 1,
+          "lon": -77.1,
+          "lat": 8.0,
+          "fs": 64,
+          "leader_px": 80,
+          "swaps": [
+            {
+              "t": 56.0,
+              "rank": 5
+            }
+          ]
+        },
+        {
+          "engine": "emphasis",
+          "text": "NO ROAD",
+          "fs": 170,
+          "role": "no",
+          "xy": [
+            540,
+            700
+          ],
+          "rotate": -7
+        }
+      ]
+    },
+    {
+      "id": "close_same_point",
+      "role": "close",
+      "shot_type": "hook",
+      "t0": 64.0,
+      "t1": 82.0,
+      "focus": {
+        "lon": -77.6,
+        "lat": 8.3,
+        "hd": 12.0
+      },
+      "line": "that is the border",
+      "caption": "that is the border",
+      "narration": "Two countries, one wall of jungle, no road.",
+      "transition": "glide",
+      "modules": [
+        {
+          "engine": "plate",
+          "style": "blueprint",
+          "t1": 82.0
+        },
+        {
+          "engine": "leader_label",
+          "text": "Darien",
+          "lon": -77.8,
+          "lat": 8.2,
+          "fs": 84,
+          "dy": -170
+        },
+        {
+          "engine": "measure_arrow",
+          "p0": [
+            -77.75,
+            8.15
+          ],
+          "p1": [
+            -77.35,
+            8.95
+          ],
+          "text": "auto",
+          "w": 5,
+          "label_fs": 46
+        }
+      ]
+    }
+  ]
+}

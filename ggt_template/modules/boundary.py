@@ -56,7 +56,8 @@ def ring_mask(view, rings, scale=1.0):
     return im
 
 
-def mute_outside(fr, view, subject_rings, desat=0.90, dim=0.48, alpha=1.0, outline=4):
+def mute_outside(fr, view, subject_rings, desat=0.90, dim=0.48, alpha=1.0, outline=4,
+                 gain=1.0, floor=0.0):
     """Grey the world outside subject_rings (including ocean) to match ref4 ~#242424."""
     if not subject_rings or alpha <= 0:
         return
@@ -68,6 +69,10 @@ def mute_outside(fr, view, subject_rings, desat=0.90, dim=0.48, alpha=1.0, outli
     gray = rgb.mean(axis=2, keepdims=True)
     muted = gray + (rgb - gray) * (1.0 - desat)
     muted *= dim
+    # v10: the ref4 mute field is #303030, not a charcoal crush. `gain`/`floor`
+    # lift the muted plate without touching the subject (defaults = frozen).
+    if gain != 1.0 or floor:
+        muted = muted * float(gain) + float(floor) * 255.0
     m = np.asarray(mask).astype(np.float32) / 255.0
     w = (1.0 - m) * float(alpha)
     try:
@@ -398,14 +403,23 @@ def _glow_outline(fr, view, rings, alpha=1.0, width=4, thick=False,
             w = max(w, 14)
         else:
             w = max(6, min(w, 10))
+    # ours: a printed coast, not a neon rim. The old soft outline painted 21 px
+    # and 13 px white bands under a 5 px core, which on the Diomede "one Russian"
+    # frame read as a glowing sticker border around both countries. The halo is
+    # now half as wide and a third as strong, and the core stays 3–4 px.
     for ring in rings:
         pts = project_ring(view, ring)
         if len(pts) < 2:
             continue
         closed = pts + [pts[0]]
-        d.line(closed, fill=inner + (int(70 * alpha),), width=w + 16, joint='curve')
-        d.line(closed, fill=inner + (int(160 * alpha),), width=w + 8, joint='curve')
-        d.line(closed, fill=inner + (int(240 * alpha),), width=max(5, w // 2), joint='curve')
+        if is_copy():
+            d.line(closed, fill=inner + (int(70 * alpha),), width=w + 16, joint='curve')
+            d.line(closed, fill=inner + (int(160 * alpha),), width=w + 8, joint='curve')
+            d.line(closed, fill=inner + (int(240 * alpha),), width=max(5, w // 2), joint='curve')
+        else:
+            d.line(closed, fill=inner + (int(34 * alpha),), width=w + 7, joint='curve')
+            d.line(closed, fill=inner + (int(105 * alpha),), width=w + 3, joint='curve')
+            d.line(closed, fill=inner + (int(232 * alpha),), width=max(3, min(4, w // 2 + 1)), joint='curve')
     if is_copy():
         from .core import CROP_MODE
         radius = 1.6 if CROP_MODE.get() == 'legacy_a' else 3.2
@@ -416,7 +430,7 @@ def FactionTint(rings, a, b, faction=None, alpha=0.70, host=None, txt='tint',
                 thick_outline=False, lab_target=None, outline_style=None,
                 outline_rings=None, blend='alpha', col=None, outline=4,
                 pin_ll=None, marker_d=50, dot_ll=None, dot_d=20,
-                dot_style='solid'):
+                dot_style='solid', country=None, pin_emblem=None):
     if col is None:
         faction = faction or 'neutral'
         col = FACTION.get(faction) or FACTION['neutral']
@@ -427,12 +441,18 @@ def FactionTint(rings, a, b, faction=None, alpha=0.70, host=None, txt='tint',
         outline_style = 'soft' if CROP_MODE.get() == 'legacy_a' else 'white'
     e = dict(kind=KIND, style='tint', rings=[list(r) for r in rings], a=a, b=b,
              faction=faction, col=col, alpha=float(alpha), txt=txt, layer='under',
+             country=country,
              border_pins=bool(border_pins), marker_d=int(marker_d),
              texture=bool(texture), outline_width=outline_width,
              thick_outline=bool(thick_outline), lab_target=lab_target,
              outline_style=str(outline_style),
              blend=str(blend), outline=int(outline),
              dot_d=int(dot_d), dot_style=str(dot_style or 'solid'))
+    if pin_emblem:
+        # the border pins used to be rising suns for every country; a story may
+        # name its own mark so Japanese iconography does not leak onto a Korean
+        # or American border (same fix as FrontLine.emblem)
+        e['pin_emblem'] = str(pin_emblem)
     if outline_rings is not None:
         e['outline_rings'] = [list(r) for r in outline_rings]
     if pin_ll:
@@ -539,19 +559,59 @@ def CoastGlow(rings, a, b, width=16, host=None, txt='coast',
     return _emit(e, host)
 
 
-def MuteOutside(rings, a, b, desat=0.90, dim=0.48, host=None, txt='mute'):
+def MuteOutside(rings, a, b, desat=0.90, dim=0.48, host=None, txt='mute',
+                gain=1.0, floor=0.0, outline=4):
     e = dict(kind=KIND, style='mute', rings=[list(r) for r in rings], a=a, b=b,
-             desat=desat, dim=dim, txt=txt, layer='under')
+             desat=desat, dim=dim, txt=txt, layer='under',
+             gain=float(gain), floor=float(floor), outline=int(outline))
     return _emit(e, host)
+
+
+FRONT_ROWS = 2          # two rows of emblem discs (SHOT_GRAMMAR 02)
+FRONT_EDGE_GLOW = (8, 14)   # leading-edge glow width band, px
 
 
 def FrontLine(path, attackers=None, defenders=None, a=0, b=10,
-              marker_d=50, spacing=80, host=None, txt='front'):
+              marker_d=50, spacing=80, host=None, txt='front', rows=FRONT_ROWS,
+              emblem='rising_sun', def_emblem=None, att_col=None, def_col=None):
+    """Front line as two rows of 50 px emblem discs (ref4 / SHOT_GRAMMAR 02).
+
+    The discs ride the edge: attackers in the front row, the second row
+    staggered behind so the line reads as a column of units instead of a
+    dotted rule. `emblem` picks the attacker mark (`rising_sun` for a Japanese
+    front, `star`/`hammer_sickle`/`disc`/`custom:<png>` otherwise); the
+    defender row defaults to a plain disc so no second faction is implied.
+    """
     e = dict(kind=KIND_FRONT, path=list(path),
              attackers=list(attackers or []), defenders=list(defenders or []),
              a=a, b=b, marker_d=int(marker_d), spacing=int(spacing),
+             rows=int(max(1, min(2, rows))), emblem=str(emblem),
+             def_emblem=None if def_emblem is None else str(def_emblem),
+             att_col=None if att_col is None else tuple(att_col),
+             def_col=None if def_col is None else tuple(def_col),
              steamroll=None, txt=txt, layer='over')
     return _emit(e, host)
+
+
+def FrontSteamroll(path, a, b, t0=None, t1=None, marker_d=50, spacing=72,
+                   host=None, txt='steamroll', followers=(), rows=FRONT_ROWS,
+                   emblem='rising_sun', def_emblem=None, att_col=None, def_col=None):
+    """Advancing front with a glowing leading edge (≥2 s), BATTLEFIELD §B3.
+
+    `t0..t1` is the advance (forced to ≥2 s); the line is drawn over `a..b`.
+    `followers` is a list of geo points that flip to the attacker emblem as the
+    edge passes them (the 'Seoul pin flips' beat).
+    """
+    e = FrontLine(path, a=a, b=b, marker_d=marker_d, spacing=spacing, host=host,
+                  txt=txt, rows=rows, emblem=emblem, def_emblem=def_emblem,
+                  att_col=att_col, def_col=def_col)
+    t0 = float(a if t0 is None else t0)
+    t1 = float(max(t0 + 2.0, t1 if t1 is not None else (b - 0.2)))
+    e['steamroll'] = (t0, t1)
+    e['followers'] = [(float(lo), float(la)) for lo, la in followers]
+    # no camera react: a 0.4 s dive react spiked the zoom check to 70 %/s
+    # (CAM_SMOOTH > 40 %/s). The follow-pan belongs to the beat, not the line.
+    return e
 
 
 def Steamroll(elem, t0, t1):
@@ -633,7 +693,11 @@ def _load_ne_admin0(name):
 
 
 
-_ADM1_SHP = '/workspace/next6/eng_test/b1/data/ne10_adm1/ne_10m_admin_1_states_provinces.shp'
+try:  # NE admin-1 resolved per host (GGT_NE_ADM1, data/ne_adm1, research/ne/admin1)
+    from ..paths import ne_adm1_shp as _ne_adm1_shp
+except Exception:
+    from paths import ne_adm1_shp as _ne_adm1_shp
+_ADM1_SHP = str(_ne_adm1_shp('ne_10m_admin_1_states_provinces.shp'))
 
 
 _USSR_ADMINS = (
@@ -657,11 +721,14 @@ def _ne_geom(admin):
 
 
 _NE_CACHE = {}
-_NE_SHP = '/tmp/ne/ne_10m_admin_0_countries.shp'
+try:  # Natural Earth admin-0 resolved per host (GGT_NE_DIR, /tmp/ne, data/ne)
+    from ..paths import ne_shp as _ne_shp
+except Exception:
+    from paths import ne_shp as _ne_shp
+_NE_SHP = str(_ne_shp('ne_10m_admin_0_countries.shp'))
 
 
 
-_ADM1_SHP = '/workspace/next6/eng_test/b1/data/ne10_adm1/ne_10m_admin_1_states_provinces.shp'
 
 
 def _manchukuo_geom():
@@ -830,6 +897,96 @@ def solid_pin(d=50, col=(200, 30, 30)):
     return im
 
 
+def star_pin(d=50, col=(200, 30, 30), star_col=(255, 255, 255), points=5):
+    """Disc with a plain five-point star (no national flag copied).
+
+    The neutral attacker mark for fronts that are not Japan: the old front line
+    always painted a rising sun, so a Korean or American front carried Japanese
+    iconography. A drawn star is geometric, uncopyrighted, and reads at 50 px.
+    """
+    d = int(max(40, min(70, d)))
+    pad = 4
+    S = d + pad * 2
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    cx = cy = S / 2.0
+    r = d / 2.0
+    dr.ellipse([cx - r, cy - r, cx + r, cy + r], fill=tuple(col) + (255,))
+    ro = r * 0.62
+    ri = ro * 0.42
+    pts = []
+    for i in range(points * 2):
+        ang = -math.pi / 2 + i * math.pi / points
+        rr = ro if i % 2 == 0 else ri
+        pts.append((cx + rr * math.cos(ang), cy + rr * math.sin(ang)))
+    dr.polygon(pts, fill=tuple(star_col) + (255,))
+    return im
+
+
+def custom_emblem_pin(spec, d=50, col=(200, 30, 30)):
+    """PNG emblem (alpha) centred on the disc; `spec` is a path or asset name."""
+    d = int(max(40, min(70, d)))
+    raw = str(spec or '').strip().strip('"\'')
+    cand = [Path(raw)] if raw else []
+    if raw and not Path(raw).is_absolute():
+        cand += [Path(__file__).resolve().parents[1] / raw,
+                 Path(__file__).resolve().parents[1] / 'assets' / 'emblems' / raw]
+    src = next((p for p in cand if p.is_file()), None)
+    if src is None:
+        raise FileNotFoundError(f'FrontLine emblem custom:{raw} not found')
+    pad = 4
+    S = d + pad * 2
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    cx = cy = S / 2.0
+    r = d / 2.0
+    dr.ellipse([cx - r, cy - r, cx + r, cy + r], fill=tuple(col) + (255,))
+    glyph_d = int(d * 0.72)
+    glyph = Image.open(src).convert('RGBA').resize((glyph_d, glyph_d), Image.LANCZOS)
+    im.alpha_composite(glyph, ((S - glyph_d) // 2, (S - glyph_d) // 2))
+    return im
+
+
+# Emblem grammar for a front line. `rising_sun` is the ref4 *Japan* mark; every
+# other story must name its own, otherwise Japanese iconography leaks into a
+# Korean / American / neutral front (S09 in REFERENCE_COVERAGE was PARTIAL).
+FRONT_EMBLEMS = ('rising_sun', 'hammer_sickle', 'star', 'disc', 'custom')
+_EMBLEM_ALIAS = {
+    'rising_sun': 'rising_sun', 'risingsun': 'rising_sun', 'sun': 'rising_sun',
+    'japan': 'rising_sun', 'jp': 'rising_sun',
+    'hammer_sickle': 'hammer_sickle', 'hammersickle': 'hammer_sickle',
+    'ussr': 'hammer_sickle', 'soviet': 'hammer_sickle', 'soviet_union': 'hammer_sickle',
+    'star': 'star', 'usa': 'star', 'us': 'star', 'rok': 'star', 'korea': 'star',
+    'south_korea': 'star', 'north_korea': 'star', 'dprk': 'star', 'neutral': 'star',
+    'disc': 'disc', 'solid': 'disc', 'dot': 'disc', 'none': 'disc', 'plain': 'disc',
+}
+
+
+def emblem_kind(emblem):
+    """Normalise an emblem name ('Japan', 'hammer-sickle', 'custom:x.png')."""
+    raw = str(emblem or 'rising_sun').strip()
+    low = raw.lower().replace('-', '_').replace(' ', '_')
+    if low.startswith('custom:'):
+        return 'custom', raw.split(':', 1)[1]
+    return _EMBLEM_ALIAS.get(low, None), None
+
+
+def emblem_pin(emblem, d=50, col=(200, 30, 30)):
+    """Render a front-line disc for the requested emblem (raises if unknown)."""
+    kind, arg = emblem_kind(emblem)
+    if kind == 'rising_sun':
+        return rising_sun_pin(d)
+    if kind == 'hammer_sickle':
+        return hs_disc_pin(d)
+    if kind == 'star':
+        return star_pin(d, col)
+    if kind == 'disc':
+        return solid_pin(d, col)
+    if kind == 'custom':
+        return custom_emblem_pin(arg, d, col)
+    raise ValueError(f"FrontLine emblem {emblem!r} is not one of {FRONT_EMBLEMS}")
+
+
 def pins_along_border(ring, n=8, side='in', offset_deg=0.28, lat_min=None):
     """Place n pins just inside or outside a political ring, along its northern stretch."""
     if not ring or len(ring) < 3:
@@ -927,7 +1084,10 @@ def draw(fr, view, e, t):
     rings = e.get('rings') or []
     if style == 'mute':
         mute_outside(fr, view, rings, desat=e.get('desat', 0.90),
-                     dim=e.get('dim', 0.48), alpha=al, outline=4)
+                     dim=e.get('dim', 0.48), alpha=al,
+                     outline=int(e.get('outline') or 4),
+                     gain=float(e.get('gain') or 1.0),
+                     floor=float(e.get('floor') or 0.0))
     elif style == 'outline':
         _glow_outline(fr, view, rings, alpha=al,
                       width=int(e.get('outline_width') or 4), thick=False,
@@ -946,7 +1106,7 @@ def draw(fr, view, e, t):
         if e.get('pin_ll') or e.get('dot_ll') or e.get('border_pins', True):
             from .core import paste as _paste
             md = int(e.get('marker_d') or 50)
-            sun = e.setdefault('_sun_pin', rising_sun_pin(md))
+            sun = e.setdefault('_sun_pin', emblem_pin(e.get('pin_emblem') or 'rising_sun', md))
             pins = e.get('pin_ll')
             if pins:
                 for lo, la in pins:
@@ -986,32 +1146,16 @@ def draw_front(fr, view, e, t):
         t0, t1 = steam
         if t >= t0:
             advance = ease(min(1.0, max(0.0, (t - t0) / max(1e-6, t1 - t0))))
-    # contact index
     total = 0.0
     lens = []
     for a, b in zip(pts, pts[1:]):
-        l = math.hypot(b[0] - a[0], b[1] - a[1]); lens.append(l); total += l
+        l = math.hypot(b[0] - a[0], b[1] - a[1])
+        lens.append(l)
+        total += l
     contact = advance * total
-    # attacker tint behind contact
-    if contact > 8:
-        ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-        d = ImageDraw.Draw(ov)
-        # thick stroke along traversed path
-        acc = 0.0
-        drawn = [pts[0]]
-        for (a, b), l in zip(zip(pts, pts[1:]), lens):
-            if acc + l >= contact:
-                u = (contact - acc) / max(l, 1e-6)
-                drawn.append((a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u))
-                break
-            drawn.append(b); acc += l
-        if len(drawn) >= 2:
-            d.line(drawn, fill=(200, 30, 30, int(160 * al)), width=70, joint='curve')
-        fr.alpha_composite(ov.filter(ImageFilter.GaussianBlur(8)))
-    # markers
-    from .core import soft_disc, paste as _paste
-    def _place(frac, fill, ring):
-        goal = frac * total
+
+    def _pt(frac):
+        goal = max(0.0, min(1.0, frac)) * total
         acc = 0.0
         for (a, b), l in zip(zip(pts, pts[1:]), lens):
             if acc + l >= goal and l > 0:
@@ -1019,24 +1163,106 @@ def draw_front(fr, view, e, t):
                 return (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
             acc += l
         return pts[-1]
+
+    def _dir(frac):
+        p1 = _pt(max(0.0, frac - 0.02))
+        p2 = _pt(min(1.0, frac + 0.02))
+        dx, dy = p2[0] - p1[0], p2[1] - p1[1]
+        L = math.hypot(dx, dy) or 1.0
+        return dx / L, dy / L
+
+    # 1. attacker wash behind the contact
+    att_col = tuple(e.get('att_col') or (200, 30, 30))
+    if contact > 8:
+        ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(ov)
+        drawn = [pts[0]]
+        acc = 0.0
+        for (a, b), l in zip(zip(pts, pts[1:]), lens):
+            if acc + l >= contact:
+                u = (contact - acc) / max(l, 1e-6)
+                drawn.append((a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u))
+                break
+            drawn.append(b)
+            acc += l
+        if len(drawn) >= 2:
+            d.line(drawn, fill=tuple(att_col) + (int(160 * al),), width=70, joint='curve')
+        fr.alpha_composite(ov.filter(ImageFilter.GaussianBlur(8)))
+
+    from .core import paste as _paste
     md = int(e.get('marker_d') or 50)
     md = max(40, min(70, md))
-    # defender row ahead of contact, attacker row on/behind
-    n_atk = max(4, len(e.get('attackers') or []) or 6)
-    n_def = max(4, len(e.get('defenders') or []) or 6)
-    spacing = float(e.get('spacing') or 80)
-    sun = e.setdefault('_sun_pin', rising_sun_pin(md))
-    disc = e.setdefault('_solid_pin', solid_pin(md, (200, 30, 30)))
-    for i in range(n_atk):
-        frac = max(0.0, min(0.98, (contact - (n_atk - i) * spacing) / max(total, 1)))
-        if frac <= 0:
-            continue
-        x, y = _place(frac, None, None)
-        _paste(fr, sun, x, y, al, 1.0)
-    for i in range(n_def):
-        frac = max(0.02, min(0.99, (contact + 30 + i * spacing) / max(total, 1)))
-        x, y = _place(frac, None, None)
-        _paste(fr, disc, x, y, al * (1.0 - 0.35 * advance), 1.0)
+    rows = int(e.get('rows') or FRONT_ROWS)
+    spacing = float(e.get('spacing') or 72)
+    def_col = tuple(e.get('def_col') or (200, 30, 30))
+    # The emblem option used to be accepted and then ignored: every front drew
+    # the ref4 rising sun, so a Korean or American line carried Japanese
+    # iconography. `emblem_pin` renders the requested mark (see FRONT_EMBLEMS).
+    try:
+        sun = e.setdefault('_att_pin', emblem_pin(e.get('emblem') or 'rising_sun', md, att_col))
+    except Exception as exc:                                     # noqa: BLE001
+        e['_emblem_error'] = str(exc)
+        sun = e.setdefault('_att_pin', solid_pin(md, att_col))
+    d_em = e.get('def_emblem')
+    if d_em is None:
+        # the defender must stay distinguishable from the attacker
+        kind, _ = emblem_kind(e.get('emblem') or 'rising_sun')
+        d_em = 'star' if kind == 'disc' else 'disc'
+    try:
+        disc = e.setdefault('_def_pin', emblem_pin(d_em, md, def_col))
+    except Exception:                                            # noqa: BLE001
+        disc = e.setdefault('_def_pin', solid_pin(md, def_col))
+    frac_contact = (contact / total) if total else 0.0
+    n_ahead = max(3, int((1.0 - frac_contact) * total / max(spacing, 1.0)))
+
+    # 2. two rows of emblem discs riding the whole edge — the front row sits on
+    #    the line, the second row is staggered half a step to the side. Behind
+    #    the contact the same line shows the attacker emblem (ref4 front).
+    n_all = max(3, int(total / max(spacing, 1.0)) + 1)
+    for row in range(rows):
+        for i in range(n_all):
+            frac = i / max(1, n_all - 1)
+            x, y = _pt(frac)
+            dx, dy = _dir(frac)
+            nx, ny = -dy, dx
+            side = 1.0 if row % 2 == 0 else -1.0
+            x += nx * (side * row * md * 0.62)
+            y += ny * (side * row * md * 0.62)
+            if steam is None:
+                # a static front still has two sides: the attacker emblem rides
+                # the first row, the defender disc the second (before, a front
+                # without a steamroll drew only red discs and never showed the
+                # emblem the story asked for)
+                pin = sun if row % 2 == 0 else disc
+            else:
+                pin = disc if frac >= frac_contact else sun
+            _paste(fr, pin, x, y, al * (0.80 if row else 1.0), 1.0)
+
+    # 3. glowing leading edge at the contact (8–14 px, ≥2 s of advance)
+    if steam and 0.0 < advance < 1.0:
+        cx, cy = _pt(frac_contact)
+        dx, dy = _dir(frac_contact)
+        nx, ny = -dy, dx
+        L = 190.0
+        p1 = (cx - nx * L, cy - ny * L)
+        p2 = (cx + nx * L, cy + ny * L)
+        pulse = 0.78 + 0.22 * math.sin((t - steam[0]) * 9.0)
+        gw = int((FRONT_EDGE_GLOW[0] + FRONT_EDGE_GLOW[1]) / 2)
+        glow = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        gd = ImageDraw.Draw(glow)
+        gd.line([p1, p2], fill=(255, 226, 150, int(150 * pulse * al)), width=gw + 14)
+        glow = glow.filter(ImageFilter.GaussianBlur(9))
+        fr.alpha_composite(glow)
+        edge = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        ed = ImageDraw.Draw(edge)
+        ed.line([p1, p2], fill=(255, 244, 210, int(240 * al)), width=gw)
+        ed.line([p1, p2], fill=(255, 255, 255, int(255 * al)), width=max(3, gw // 3))
+        fr.alpha_composite(edge)
+        e['_edge_px'] = gw
+        e['_edge_at'] = round(frac_contact, 3)
+    elif advance >= 1.0:
+        e['_edge_px'] = 0
+        e['_edge_at'] = 1.0
 
 
 def egypt_front_path():

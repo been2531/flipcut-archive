@@ -1,0 +1,106 @@
+{
+  "_doc": "Bust framing for medallion portraits. `head` is the head box (hair top .. chin) as fractions of the source image; the v10 medallion scales it so head height = head_frac x diameter with head_top x diameter of clearance above the hair. `bust` marks a portrait whose source is a usable head-and-shoulders bust (others are full-length/ceremonial and give a hat or a car as the silhouette). `fallback` is used for any portrait not listed (top-band square crop). `hair` is the hair-silhouette box (wider than the face) used only to protect the crown from grabCut; framing still uses `head`. `wall` turns on the studio-wall clip in tools/cutout_portrait.py for a portrait whose matte kept the backdrop inside the silhouette (measured: 히로히토 머리 좌우 옅은 사각 판); give it as a list of polygons (fractions of the source image) to add explicit no-go areas on top of the automatic test.",
+  "targets": {
+    "head_frac": 0.4,
+    "head_top": 0.145,
+    "head_cx": 0.5
+  },
+  "portraits": {
+    "hirohito_dress_uniform.jpg": {
+      "head": [
+        0.442,
+        0.075,
+        0.595,
+        0.224
+      ],
+      "hair": [
+        0.412,
+        0.064,
+        0.634,
+        0.205
+      ],
+      "bust": true,
+      "side": 1.6,
+      "below": 2.05,
+      "wall": true
+    },
+    "truman_loc_1945.jpg": {
+      "head": [
+        0.335,
+        0.03,
+        0.73,
+        0.42
+      ],
+      "hair": [
+        0.315,
+        0.02,
+        0.76,
+        0.33
+      ],
+      "bust": true,
+      "side": 1.55,
+      "below": 1.6
+    },
+    "hirohito_emperor_showa_1928.jpg": {
+      "head": [
+        0.474,
+        0.21,
+        0.671,
+        0.385
+      ],
+      "bust": false
+    },
+    "hirohito_loc_cph3b43933.jpg": {
+      "head": [
+        0.325,
+        0.266,
+        0.513,
+        0.42
+      ],
+      "bust": false
+    },
+    "macarthur_nara_6233761.jpg": {
+      "_doc": "NARA 6233761 'General of the Army Douglas MacArthur, Commander in Chief, Far East, ca. 1945'. The head box includes the service cap (the silhouette the eye reads). The print is a street scene, so the bust box is set by hand to cut the bright wall wedge on the right and the debris at the lower left, and the studio-wall clip runs with a looser flatness test (wall_sd) because the building behind him is textured.",
+      "head": [
+        0.245,
+        0.068,
+        0.715,
+        0.548
+      ],
+      "hair": [
+        0.195,
+        0.058,
+        0.755,
+        0.4
+      ],
+      "bust": true,
+      "side": 1.35,
+      "below": 1.5,
+      "wall_sd": 0.085,
+      "wall_grow_sd": 0.1,
+      "box": [
+        0.105,
+        0.018,
+        0.935,
+        0.875
+      ],
+      "wall": true,
+      "wall_depth": 200,
+      "trim": [
+        0.035,
+        0.0,
+        0.075,
+        0.0
+      ]
+    }
+  },
+  "fallback": {
+    "_doc": "No head box: take the top band of the portrait (where a bust sits) and centre it.",
+    "band": [
+      0.0,
+      0.42
+    ],
+    "head_frac": 0.5,
+    "head_top": 0.085
+  }
+}

@@ -8,7 +8,7 @@ No values are invented.
 from __future__ import annotations
 import math
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter, ImageChops
 from .core import (WHITE, W, H, env, paste, text_sprite, load_json, soft_disc, AMBER,
                    great_circle)
 from .searoute import is_ocean, screen_ocean_mask
@@ -96,6 +96,30 @@ def _colorize(acc):
     return np.clip(c, 0, 255).astype(np.uint8)
 
 
+def _rings_mask(view, rings, size=(W, H), blur=1.4):
+    """Land mask of the subject's own polygons, in screen space.
+
+    A density/blast layer is about *the country*, so the sea beside the coast
+    must stay clear — the same rule as the point splat's ocean clip, applied to
+    the region fills and blast blooms (the −1.0 defect was Alexandria's bloom
+    painting the Mediterranean: mean ocean alpha 21.2).
+    """
+    m = Image.new('L', size, 0)
+    d = ImageDraw.Draw(m)
+    for r in rings or []:
+        pts = []
+        for p in r:
+            try:
+                pts.append(tuple(view(float(p[0]), float(p[1]))))
+            except Exception:
+                continue
+        if len(pts) >= 3:
+            d.polygon(pts, fill=255)
+    if blur:
+        m = m.filter(ImageFilter.GaussianBlur(blur))
+    return m
+
+
 def draw(fr, view, e, t):
     al, sc = env(t, e['a'], e['b'], 0.50, 0.25)
     if al <= 0:
@@ -124,6 +148,11 @@ def draw(fr, view, e, t):
         return (abs(float(c.get('lon', 0)) - float(hero.get('lon') or 0)) < 1e-6
                 and abs(float(c.get('lat', 0)) - float(hero.get('lat') or 0)) < 1e-6) if hero else False
     ordered = [c for c in blasts if not _is_hero(c)] + [c for c in blasts if _is_hero(c)]
+    # Blasts/heat are clipped to the subject's land polygons when the element is
+    # a regional heat (rings known). They are drawn into their own layer so the
+    # bloom cannot leak onto the sea beside the coast.
+    clip = bool(e.get('clip_rings', True)) and bool(rings) and bool(e.get('region_fill') or e.get('mute'))
+    target = Image.new('RGBA', fr.size, (0, 0, 0, 0)) if clip else fr
     # Keep plates from overlapping at country scale: shrink r so 2.2*r <= 0.90*min neighbour distance.
     xy = []
     for city in ordered:
@@ -140,9 +169,13 @@ def draw(fr, view, e, t):
             if dists:
                 gap = min(dists)
                 r = max(52, min(r, int(gap * 0.78 / 2.2)))
-        extras.draw_explosion(fr, view, dict(
+        extras.draw_explosion(target, view, dict(
             kind=extras.KIND_EXPLOSION, lon=city['lon'], lat=city['lat'],
             a=e['a'] + 0.35, b=e['b'], r=r, txt='blast'), t)
+    if clip:
+        land = _rings_mask(view, rings, size=fr.size)
+        target.putalpha(ImageChops.multiply(target.getchannel('A'), land))
+        fr.alpha_composite(target)
 
     if not rings and not e.get('mute') and not e.get('region_fill'):
         _draw_points(fr, view, e, t, al)
@@ -164,7 +197,7 @@ def draw(fr, view, e, t):
             tag, fig = nm, False
         else:
             tag, fig = f"{nm}  {val/1_000_000:.1f}M", True
-        labels.propose(tag, x, y + 52, col=WHITE, size=40, stroke=6,
+        labels.propose(tag, x, y + 52, col=WHITE, size=40, stroke=2,
                        kind='city', priority=900 - i, ax=x, ay=y, figure=fig)
 
 

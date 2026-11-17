@@ -1,0 +1,2353 @@
+{
+ "id": "darien_gap_v2",
+ "title": "The Darien Gap · the road that stops (v2 AUDIO_FIRST, cross-check on a non-UK reference)",
+ "format": "60s",
+ "total_hint": 60.0,
+ "cam_range": "authored",
+ "time_aligned": true,
+ "cam_policy": {
+  "long_hold_s": 6.5,
+  "sub_gap_s": 3.4,
+  "sub_dist_h": 0.3,
+  "sub_max": 2,
+  "burst_max": 1.25,
+  "target_dv": 2.3,
+  "target_zj": 1.1
+ },
+ "subjects": [
+  "Darien Gap",
+  "Panama|Darién"
+ ],
+ "ref_stats": {
+  "video": "ulmKClgP85g",
+  "duration": 60.041,
+  "words": 184,
+  "wpm": 183.2,
+  "hard_cuts": 5,
+  "zoom_range_x": 210.0,
+  "moves_per_10s": 2.7,
+  "wpm_windows": [
+   [
+    0.0,
+    204.0
+   ],
+   [
+    5.0,
+    222.0
+   ],
+   [
+    10.0,
+    210.0
+   ],
+   [
+    15.0,
+    156.0
+   ],
+   [
+    20.0,
+    150.0
+   ],
+   [
+    25.0,
+    150.0
+   ],
+   [
+    30.0,
+    162.0
+   ],
+   [
+    35.0,
+    192.0
+   ],
+   [
+    40.0,
+    204.0
+   ],
+   [
+    45.0,
+    216.0
+   ],
+   [
+    50.0,
+    174.0
+   ],
+   [
+    55.0,
+    132.0
+   ]
+  ],
+  "cut_times": [
+   22.93,
+   24.73,
+   30.9,
+   37.9,
+   58.8
+  ],
+  "note": "10 Hz frame-difference capture (refcam2/ulmKClgP85g.txt) + Whisper word times; cut times are the 40+ MAD spikes that also change the plate"
+ },
+ "audio_first": {
+  "wpm_target": 183,
+  "clause_max_s": 3.4,
+  "pause_s": [
+   0.12,
+   0.22
+  ],
+  "first_word_s": 0.1,
+  "mix": {
+   "bed": null,
+   "sfx": "entrance_only",
+   "lufs": -14
+  }
+ },
+ "projection": {
+  "xs": 1.45
+ },
+ "grade": {
+  "land": [
+   78,
+   104,
+   54
+  ],
+  "sea": [
+   34,
+   94,
+   106
+  ],
+  "note": "the reference's tropical land is jungle green; the UK module's olive tint turned Amazonia khaki (measured on the 2.2 s still)"
+ },
+ "basemap": {
+  "src": "gibs",
+  "plates": [
+   "darien_close",
+   "darien_mid",
+   "darien_wide"
+  ]
+ },
+ "beats": [
+  {
+   "id": "b01_hook",
+   "role": "hook",
+   "t_hint": [
+    0.0,
+    4.58
+   ],
+   "say": "You can drive from Alaska to Panama, and from Colombia to Chile, but not across this.",
+   "clauses": [
+    {
+     "say": "You can drive from Alaska to Panama,",
+     "cap": "from Alaska to Panama"
+    },
+    {
+     "say": "and from Colombia to Chile,",
+     "cap": "from Colombia to Chile"
+    },
+    {
+     "say": "but not across this.",
+     "cap": "but not across this"
+    }
+   ],
+   "cam": {
+    "lon": -150.0,
+    "lat": 66.0,
+    "hd": 8.0,
+    "transition": "glide",
+    "moves": [
+     [
+      0.0,
+      -148.0,
+      62.0,
+      11.0
+     ],
+     [
+      1.05,
+      -144.0,
+      58.0,
+      40.0
+     ],
+     [
+      2.45,
+      -126.0,
+      40.0,
+      84.0
+     ],
+     [
+      4.0,
+      -100.0,
+      16.0,
+      118.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "North America",
+      "col": "#5EC8F6",
+      "a": 2.95,
+      "b": 5.9,
+      "alpha": 0.62,
+      "why": "REF t=03.40 s floods the northern landmass blue"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -148.4,
+       70.2
+      ],
+      [
+       -147.7,
+       64.8
+      ],
+      [
+       -141.2,
+       61.9
+      ],
+      [
+       -135.1,
+       60.7
+      ],
+      [
+       -127.0,
+       58.0
+      ],
+      [
+       -122.8,
+       55.0
+      ],
+      [
+       -118.8,
+       53.5
+      ],
+      [
+       -113.5,
+       53.5
+      ],
+      [
+       -114.1,
+       51.0
+      ],
+      [
+       -111.3,
+       47.5
+      ],
+      [
+       -107.0,
+       44.0
+      ],
+      [
+       -104.9,
+       39.7
+      ],
+      [
+       -105.0,
+       35.0
+      ],
+      [
+       -106.5,
+       31.8
+      ],
+      [
+       -105.2,
+       27.0
+      ],
+      [
+       -102.5,
+       23.0
+      ],
+      [
+       -99.1,
+       19.4
+      ],
+      [
+       -98.2,
+       17.0
+      ],
+      [
+       -96.7,
+       16.0
+      ],
+      [
+       -92.0,
+       15.5
+      ],
+      [
+       -90.5,
+       14.6
+      ],
+      [
+       -89.2,
+       13.7
+      ],
+      [
+       -88.0,
+       13.2
+      ],
+      [
+       -86.3,
+       12.1
+      ],
+      [
+       -85.0,
+       11.0
+      ],
+      [
+       -84.1,
+       9.9
+      ],
+      [
+       -82.5,
+       8.5
+      ],
+      [
+       -80.5,
+       8.3
+      ],
+      [
+       -79.4,
+       9.0
+      ],
+      [
+       -78.2,
+       8.6
+      ],
+      [
+       -77.65,
+       8.2
+      ],
+      [
+       -76.9,
+       8.1
+      ],
+      [
+       -76.2,
+       7.4
+      ],
+      [
+       -75.6,
+       6.5
+      ],
+      [
+       -74.1,
+       4.6
+      ],
+      [
+       -76.5,
+       2.0
+      ],
+      [
+       -78.5,
+       -0.2
+      ],
+      [
+       -79.5,
+       -4.0
+      ],
+      [
+       -78.0,
+       -8.0
+      ],
+      [
+       -77.0,
+       -12.0
+      ],
+      [
+       -75.0,
+       -14.5
+      ],
+      [
+       -71.5,
+       -16.4
+      ],
+      [
+       -70.4,
+       -23.0
+      ],
+      [
+       -70.7,
+       -33.4
+      ],
+      [
+       -72.5,
+       -39.0
+      ],
+      [
+       -73.1,
+       -41.5
+      ],
+      [
+       -72.1,
+       -45.6
+      ],
+      [
+       -70.0,
+       -50.5
+      ],
+      [
+       -68.3,
+       -54.8
+      ]
+     ],
+     "a": 0.0,
+     "b": 6.45,
+     "col": [
+      250,
+      214,
+      20
+     ],
+     "w": 0.008,
+     "dash": [
+      22,
+      15
+     ],
+     "reveal": 1.1,
+     "dots": [
+      [
+       -77.28,
+       8.15
+      ]
+     ],
+     "x_glow": 1.3,
+     "x_w": 1.15,
+     "gap": {
+      "lonlat": [
+       -77.28,
+       8.15
+      ],
+      "size": 0.165
+     }
+    }
+   ]
+  },
+  {
+   "id": "b02_name",
+   "role": "name",
+   "t_hint": [
+    5.48,
+    7.9
+   ],
+   "say": "This piece of land, between two countries, is the Darien Gap.",
+   "clauses": [
+    {
+     "say": "This piece of land,",
+     "cap": "this piece of land"
+    },
+    {
+     "say": "between two countries,",
+     "cap": "between two countries"
+    },
+    {
+     "say": "is the Darien Gap.",
+     "cap": "the Darien Gap"
+    }
+   ],
+   "cam": {
+    "lon": -100.0,
+    "lat": 16.0,
+    "hd": 118.0,
+    "transition": "glide",
+    "moves": [
+     [
+      0.08,
+      -79.6,
+      8.6,
+      118.0
+     ],
+     [
+      1.4,
+      -79.3,
+      8.45,
+      4.6
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Panama|Darién",
+      "col": "#1FBF2A",
+      "a": 1.26,
+      "alpha": 0.8,
+      "why": "the episode's subject region"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "wordmark",
+     "text": "Darién Gap",
+     "a": 2.28,
+     "b": 4.25,
+     "size_h": 0.46,
+     "bleed": true,
+     "face": "archivo_black",
+     "col": [
+      240,
+      255,
+      240
+     ],
+     "glow": [
+      40,
+      255,
+      90
+     ],
+     "glow_r": 0.11,
+     "glow_k": 1.25,
+     "glow_alpha": 1.0,
+     "pos": [
+      0.5,
+      0.47
+     ],
+     "fade_in": 0.34
+    }
+   ]
+  },
+  {
+   "id": "b03_danger",
+   "role": "danger",
+   "t_hint": [
+    8.56,
+    10.34
+   ],
+   "say": "One of the most dangerous places on Earth.",
+   "clauses": [
+    {
+     "say": "One of the most",
+     "cap": "one of the most"
+    },
+    {
+     "say": "dangerous places on Earth.",
+     "cap": "dangerous places"
+    }
+   ],
+   "cam": {
+    "lon": -78.6,
+    "lat": 8.55,
+    "hd": 4.4,
+    "transition": "glide",
+    "moves": [
+     [
+      1.45,
+      -77.95,
+      8.35,
+      6.4
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Panama|Darién",
+      "col": "#D2271B",
+      "a": 0.88,
+      "alpha": 0.86,
+      "why": "the danger the line names"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "danger",
+     "lonlat": [
+      -77.85,
+      8.35
+     ],
+     "r": 0.4,
+     "skull_h": 0.3,
+     "a": 0.88,
+     "b": 3.1,
+     "grow": 0.62,
+     "fade_in": 0.3,
+     "col": [
+      222,
+      24,
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b04_road",
+   "role": "road",
+   "t_hint": [
+    10.34,
+    15.48
+   ],
+   "say": "It is the only break in the Pan-American Highway, the longest road humanity has ever tried to build.",
+   "clauses": [
+    {
+     "say": "It is the only break",
+     "cap": "the only break"
+    },
+    {
+     "say": "in the Pan-American Highway,",
+     "cap": "Pan-American Highway"
+    },
+    {
+     "say": "the longest road humanity has ever tried to build.",
+     "cap": "the longest road"
+    }
+   ],
+   "cam": {
+    "lon": -78.6,
+    "lat": 8.55,
+    "hd": 6.4,
+    "transition": "glide",
+    "moves": [
+     [
+      0.4,
+      -78.0,
+      7.0,
+      88.0
+     ],
+     [
+      2.1,
+      -85.0,
+      4.0,
+      112.0
+     ],
+     [
+      3.2,
+      -92.0,
+      5.0,
+      118.0
+     ],
+     [
+      4.2,
+      -100.0,
+      10.0,
+      140.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -148.4,
+       70.2
+      ],
+      [
+       -147.7,
+       64.8
+      ],
+      [
+       -141.2,
+       61.9
+      ],
+      [
+       -135.1,
+       60.7
+      ],
+      [
+       -127.0,
+       58.0
+      ],
+      [
+       -122.8,
+       55.0
+      ],
+      [
+       -118.8,
+       53.5
+      ],
+      [
+       -113.5,
+       53.5
+      ],
+      [
+       -114.1,
+       51.0
+      ],
+      [
+       -111.3,
+       47.5
+      ],
+      [
+       -107.0,
+       44.0
+      ],
+      [
+       -104.9,
+       39.7
+      ],
+      [
+       -105.0,
+       35.0
+      ],
+      [
+       -106.5,
+       31.8
+      ],
+      [
+       -105.2,
+       27.0
+      ],
+      [
+       -102.5,
+       23.0
+      ],
+      [
+       -99.1,
+       19.4
+      ],
+      [
+       -98.2,
+       17.0
+      ],
+      [
+       -96.7,
+       16.0
+      ],
+      [
+       -92.0,
+       15.5
+      ],
+      [
+       -90.5,
+       14.6
+      ],
+      [
+       -89.2,
+       13.7
+      ],
+      [
+       -88.0,
+       13.2
+      ],
+      [
+       -86.3,
+       12.1
+      ],
+      [
+       -85.0,
+       11.0
+      ],
+      [
+       -84.1,
+       9.9
+      ],
+      [
+       -82.5,
+       8.5
+      ],
+      [
+       -80.5,
+       8.3
+      ],
+      [
+       -79.4,
+       9.0
+      ],
+      [
+       -78.2,
+       8.6
+      ],
+      [
+       -77.65,
+       8.2
+      ],
+      [
+       -76.9,
+       8.1
+      ],
+      [
+       -76.2,
+       7.4
+      ],
+      [
+       -75.6,
+       6.5
+      ],
+      [
+       -74.1,
+       4.6
+      ],
+      [
+       -76.5,
+       2.0
+      ],
+      [
+       -78.5,
+       -0.2
+      ],
+      [
+       -79.5,
+       -4.0
+      ],
+      [
+       -78.0,
+       -8.0
+      ],
+      [
+       -77.0,
+       -12.0
+      ],
+      [
+       -75.0,
+       -14.5
+      ],
+      [
+       -71.5,
+       -16.4
+      ],
+      [
+       -70.4,
+       -23.0
+      ],
+      [
+       -70.7,
+       -33.4
+      ],
+      [
+       -72.5,
+       -39.0
+      ],
+      [
+       -73.1,
+       -41.5
+      ],
+      [
+       -72.1,
+       -45.6
+      ],
+      [
+       -70.0,
+       -50.5
+      ],
+      [
+       -68.3,
+       -54.8
+      ]
+     ],
+     "a": 1.55,
+     "b": 5.2,
+     "col": [
+      250,
+      214,
+      20
+     ],
+     "w": 0.0088,
+     "glow": 1.6,
+     "reveal": 1.1,
+     "dots": [
+      [
+       -79.4,
+       9.0
+      ],
+      [
+       -76.1,
+       6.2
+      ]
+     ],
+     "x_glow": 0.9,
+     "gap": {
+      "lonlat": [
+       -77.28,
+       8.15
+      ],
+      "size": 0.045
+     }
+    },
+    {
+     "kind": "label",
+     "text": "Pan-American Highway",
+     "a": 1.95,
+     "b": 3.85,
+     "pos": [
+      0.5,
+      0.32
+     ],
+     "fs": 0.62,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true
+    },
+    {
+     "kind": "chip",
+     "text": "30,000 km",
+     "a": 3.7,
+     "b": 5.05,
+     "pos": [
+      0.5,
+      0.19
+     ],
+     "fs": 54,
+     "col": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b05_why",
+   "role": "why",
+   "t_hint": [
+    16.7,
+    18.94
+   ],
+   "say": "So why was this road never actually built here?",
+   "clauses": [
+    {
+     "say": "So why was this road",
+     "cap": "why was this road"
+    },
+    {
+     "say": "never actually built here?",
+     "cap": "never built"
+    }
+   ],
+   "cam": {
+    "lon": -78.2,
+    "lat": 8.4,
+    "hd": 40.0,
+    "transition": "cut",
+    "moves": [
+     [
+      0.06,
+      -77.9,
+      8.35,
+      9.0,
+      "cut"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "night",
+    "fills": [
+     {
+      "region": "Panama|Darién",
+      "col": "#D2271B",
+      "a": 0.35,
+      "alpha": 0.66,
+      "why": "the danger the beat asks about"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "warning",
+     "col": [
+      255,
+      96,
+      84
+     ],
+     "h": 0.075,
+     "geo": [
+      -77.55,
+      8.15
+     ],
+     "a": 0.55,
+     "b": 2.8
+    },
+    {
+     "kind": "display",
+     "text": "WHY?",
+     "a": 0.1,
+     "b": 1.5,
+     "pos": [
+      0.5,
+      0.2
+     ],
+     "fs": 132,
+     "col": [
+      255,
+      226,
+      150
+     ],
+     "shadow": true
+    }
+   ]
+  },
+  {
+   "id": "b06_160km",
+   "role": "160km",
+   "t_hint": [
+    19.14,
+    26.14
+   ],
+   "say": "A hundred and sixty kilometres of forest, rivers and swamps, wedged between Panama and Colombia.",
+   "clauses": [
+    {
+     "say": "A hundred and sixty kilometres",
+     "cap": "160 kilometres"
+    },
+    {
+     "say": "of forest, rivers and swamps,",
+     "cap": "forest, rivers, swamps"
+    },
+    {
+     "say": "wedged between Panama and Colombia.",
+     "cap": "Panama and Colombia"
+    }
+   ],
+   "cam": {
+    "lon": -77.6,
+    "lat": 8.2,
+    "hd": 6.0,
+    "transition": "glide",
+    "moves": [
+     [
+      0.3,
+      -77.7,
+      8.3,
+      6.2
+     ],
+     [
+      3.4,
+      -78.3,
+      8.7,
+      4.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Panama|Darién",
+      "col": "#1FBF2A",
+      "a": -1,
+      "alpha": 0.66
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "measure",
+     "pts": [
+      [
+       -77.9,
+       9.05
+      ],
+      [
+       -77.15,
+       7.35
+      ]
+     ],
+     "text": "160 km",
+     "a": 0.55,
+     "b": 3.5,
+     "fs": 52,
+     "w": 0.0034
+    },
+    {
+     "kind": "label",
+     "text": "Panama",
+     "region": "Panama",
+     "a": 0.85,
+     "b": 3.5,
+     "fs": 0.6,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true
+    },
+    {
+     "kind": "label",
+     "text": "Darién",
+     "region": "Panama|Darién",
+     "a": 2.3,
+     "b": 5.0,
+     "fs": 0.58,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true
+    },
+    {
+     "kind": "label",
+     "text": "Colombia",
+     "region": "Colombia",
+     "a": 0.95,
+     "b": 3.5,
+     "fs": 0.6,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true
+    }
+   ]
+  },
+  {
+   "id": "b07_rain",
+   "role": "rain",
+   "t_hint": [
+    27.0,
+    30.4
+   ],
+   "say": "It rains almost every day, and every track turns to mud.",
+   "clauses": [
+    {
+     "say": "It rains almost every day,",
+     "cap": "it rains every day"
+    },
+    {
+     "say": "and every track turns to mud.",
+     "cap": "every track turns to mud"
+    }
+   ],
+   "cam": {
+    "lon": -77.4,
+    "lat": 8.4,
+    "hd": 2.4,
+    "transition": "glide",
+    "moves": [
+     [
+      0.35,
+      -77.4,
+      8.4,
+      3.4
+     ],
+     [
+      2.4,
+      -77.9,
+      8.2,
+      3.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Panama|Darién",
+      "col": "#1FBF2A",
+      "a": -1,
+      "alpha": 0.55
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "droplet",
+     "col": [
+      190,
+      226,
+      255
+     ],
+     "h": 0.055,
+     "geo": [
+      -77.62,
+      8.3
+     ],
+     "a": 0.6,
+     "b": 3.0
+    },
+    {
+     "kind": "prop",
+     "icon": "palm_tree",
+     "col": [
+      120,
+      210,
+      120
+     ],
+     "h": 0.045,
+     "geo": [
+      -77.95,
+      8.05
+     ],
+     "a": 1.2,
+     "b": 3.0
+    }
+   ]
+  },
+  {
+   "id": "b08_cost",
+   "role": "cost",
+   "t_hint": [
+    30.48,
+    33.16
+   ],
+   "say": "The cost runs into the billions, and no one can maintain a road through there.",
+   "clauses": [
+    {
+     "say": "The cost runs into the billions,",
+     "cap": "billions of dollars"
+    },
+    {
+     "say": "and no one can maintain a road through there.",
+     "cap": "no road to keep"
+    }
+   ],
+   "cam": {
+    "lon": -80.0,
+    "lat": 8.0,
+    "hd": 30.0,
+    "transition": "cut",
+    "moves": [
+     [
+      0.06,
+      -84.0,
+      9.0,
+      52.0,
+      "cut"
+     ],
+     [
+      2.1,
+      -86.5,
+      8.8,
+      40.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "display",
+     "text": "BILLIONS",
+     "a": 0.3,
+     "b": 2.8,
+     "pos": [
+      0.5,
+      0.26
+     ],
+     "fs": 118,
+     "col": [
+      255,
+      226,
+      150
+     ],
+     "shadow": true
+    },
+    {
+     "kind": "prop",
+     "icon": "ban",
+     "col": [
+      255,
+      120,
+      110
+     ],
+     "h": 0.06,
+     "geo": [
+      -78.6,
+      8.6
+     ],
+     "a": 2.05,
+     "b": 4.2
+    }
+   ]
+  },
+  {
+   "id": "b09_1972",
+   "role": "1972",
+   "t_hint": [
+    34.52,
+    37.42
+   ],
+   "say": "In 1972 the highway stopped here, and fifty years later it still stops here.",
+   "clauses": [
+    {
+     "say": "In 1972 the highway stopped here,",
+     "cap": "1972: the highway ends"
+    },
+    {
+     "say": "and fifty years later it still stops here.",
+     "cap": "it still ends here"
+    }
+   ],
+   "cam": {
+    "lon": -77.8,
+    "lat": 8.3,
+    "hd": 20.0,
+    "transition": "cut",
+    "moves": [
+     [
+      0.06,
+      -77.8,
+      8.3,
+      14.0,
+      "cut"
+     ],
+     [
+      3.3,
+      -78.6,
+      8.35,
+      8.2
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Panama|Darién",
+      "col": "#1FBF2A",
+      "a": -1,
+      "alpha": 0.6
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Darién Gap",
+     "a": 2.1,
+     "b": 4.3,
+     "pos": [
+      0.5,
+      0.3
+     ],
+     "fs": 0.58,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true
+    },
+    {
+     "kind": "number",
+     "text": "1972",
+     "a": 0.2,
+     "b": 2.6,
+     "geo": [
+      -78.9,
+      9.2
+     ],
+     "fs": 0.3,
+     "col": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -148.4,
+       70.2
+      ],
+      [
+       -147.7,
+       64.8
+      ],
+      [
+       -141.2,
+       61.9
+      ],
+      [
+       -135.1,
+       60.7
+      ],
+      [
+       -127.0,
+       58.0
+      ],
+      [
+       -122.8,
+       55.0
+      ],
+      [
+       -118.8,
+       53.5
+      ],
+      [
+       -113.5,
+       53.5
+      ],
+      [
+       -114.1,
+       51.0
+      ],
+      [
+       -111.3,
+       47.5
+      ],
+      [
+       -107.0,
+       44.0
+      ],
+      [
+       -104.9,
+       39.7
+      ],
+      [
+       -105.0,
+       35.0
+      ],
+      [
+       -106.5,
+       31.8
+      ],
+      [
+       -105.2,
+       27.0
+      ],
+      [
+       -102.5,
+       23.0
+      ],
+      [
+       -99.1,
+       19.4
+      ],
+      [
+       -98.2,
+       17.0
+      ],
+      [
+       -96.7,
+       16.0
+      ],
+      [
+       -92.0,
+       15.5
+      ],
+      [
+       -90.5,
+       14.6
+      ],
+      [
+       -89.2,
+       13.7
+      ],
+      [
+       -88.0,
+       13.2
+      ],
+      [
+       -86.3,
+       12.1
+      ],
+      [
+       -85.0,
+       11.0
+      ],
+      [
+       -84.1,
+       9.9
+      ],
+      [
+       -82.5,
+       8.5
+      ],
+      [
+       -80.5,
+       8.3
+      ],
+      [
+       -79.4,
+       9.0
+      ],
+      [
+       -78.2,
+       8.6
+      ],
+      [
+       -77.65,
+       8.2
+      ],
+      [
+       -76.9,
+       8.1
+      ],
+      [
+       -76.2,
+       7.4
+      ],
+      [
+       -75.6,
+       6.5
+      ],
+      [
+       -74.1,
+       4.6
+      ],
+      [
+       -76.5,
+       2.0
+      ],
+      [
+       -78.5,
+       -0.2
+      ],
+      [
+       -79.5,
+       -4.0
+      ],
+      [
+       -78.0,
+       -8.0
+      ],
+      [
+       -77.0,
+       -12.0
+      ],
+      [
+       -75.0,
+       -14.5
+      ],
+      [
+       -71.5,
+       -16.4
+      ],
+      [
+       -70.4,
+       -23.0
+      ],
+      [
+       -70.7,
+       -33.4
+      ],
+      [
+       -72.5,
+       -39.0
+      ],
+      [
+       -73.1,
+       -41.5
+      ],
+      [
+       -72.1,
+       -45.6
+      ],
+      [
+       -70.0,
+       -50.5
+      ],
+      [
+       -68.3,
+       -54.8
+      ]
+     ],
+     "a": 0.15,
+     "b": 3.2,
+     "col": [
+      250,
+      214,
+      20
+     ],
+     "w": 0.0062,
+     "glow": 1.2,
+     "reveal": 0.9,
+     "dots": [
+      [
+       -79.4,
+       9.0
+      ],
+      [
+       -76.1,
+       6.2
+      ]
+     ],
+     "gap": {
+      "lonlat": [
+       -77.28,
+       8.15
+      ],
+      "size": 0.05
+     }
+    }
+   ]
+  },
+  {
+   "id": "b10_migrants",
+   "role": "migrants",
+   "t_hint": [
+    38.26,
+    40.4
+   ],
+   "say": "For migrants it is the only land route north.",
+   "clauses": [
+    {
+     "say": "For migrants it is",
+     "cap": "for migrants"
+    },
+    {
+     "say": "the only land route north.",
+     "cap": "the only land route north"
+    }
+   ],
+   "cam": {
+    "lon": -78.0,
+    "lat": 8.3,
+    "hd": 12.0,
+    "transition": "cut",
+    "moves": [
+     [
+      0.06,
+      -78.5,
+      8.5,
+      16.0,
+      "cut"
+     ],
+     [
+      2.0,
+      -78.3,
+      8.4,
+      40.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Panama|Darién",
+      "col": "#1FBF2A",
+      "a": -1,
+      "alpha": 0.6
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -148.4,
+       70.2
+      ],
+      [
+       -147.7,
+       64.8
+      ],
+      [
+       -141.2,
+       61.9
+      ],
+      [
+       -135.1,
+       60.7
+      ],
+      [
+       -127.0,
+       58.0
+      ],
+      [
+       -122.8,
+       55.0
+      ],
+      [
+       -118.8,
+       53.5
+      ],
+      [
+       -113.5,
+       53.5
+      ],
+      [
+       -114.1,
+       51.0
+      ],
+      [
+       -111.3,
+       47.5
+      ],
+      [
+       -107.0,
+       44.0
+      ],
+      [
+       -104.9,
+       39.7
+      ],
+      [
+       -105.0,
+       35.0
+      ],
+      [
+       -106.5,
+       31.8
+      ],
+      [
+       -105.2,
+       27.0
+      ],
+      [
+       -102.5,
+       23.0
+      ],
+      [
+       -99.1,
+       19.4
+      ],
+      [
+       -98.2,
+       17.0
+      ],
+      [
+       -96.7,
+       16.0
+      ],
+      [
+       -92.0,
+       15.5
+      ],
+      [
+       -90.5,
+       14.6
+      ],
+      [
+       -89.2,
+       13.7
+      ],
+      [
+       -88.0,
+       13.2
+      ],
+      [
+       -86.3,
+       12.1
+      ],
+      [
+       -85.0,
+       11.0
+      ],
+      [
+       -84.1,
+       9.9
+      ],
+      [
+       -82.5,
+       8.5
+      ],
+      [
+       -80.5,
+       8.3
+      ],
+      [
+       -79.4,
+       9.0
+      ],
+      [
+       -78.2,
+       8.6
+      ],
+      [
+       -77.65,
+       8.2
+      ],
+      [
+       -76.9,
+       8.1
+      ],
+      [
+       -76.2,
+       7.4
+      ],
+      [
+       -75.6,
+       6.5
+      ],
+      [
+       -74.1,
+       4.6
+      ],
+      [
+       -76.5,
+       2.0
+      ],
+      [
+       -78.5,
+       -0.2
+      ],
+      [
+       -79.5,
+       -4.0
+      ],
+      [
+       -78.0,
+       -8.0
+      ],
+      [
+       -77.0,
+       -12.0
+      ],
+      [
+       -75.0,
+       -14.5
+      ],
+      [
+       -71.5,
+       -16.4
+      ],
+      [
+       -70.4,
+       -23.0
+      ],
+      [
+       -70.7,
+       -33.4
+      ],
+      [
+       -72.5,
+       -39.0
+      ],
+      [
+       -73.1,
+       -41.5
+      ],
+      [
+       -72.1,
+       -45.6
+      ],
+      [
+       -70.0,
+       -50.5
+      ],
+      [
+       -68.3,
+       -54.8
+      ]
+     ],
+     "a": 0.1,
+     "b": 3.3,
+     "col": [
+      250,
+      214,
+      20
+     ],
+     "w": 0.005,
+     "reveal": 1.0,
+     "dots": [
+      [
+       -79.4,
+       9.0
+      ],
+      [
+       -76.1,
+       6.2
+      ]
+     ],
+     "gap": {
+      "lonlat": [
+       -77.28,
+       8.15
+      ],
+      "size": 0.045
+     }
+    },
+    {
+     "kind": "crowd",
+     "region": "Panama|Darién",
+     "n": 22,
+     "h": 0.016,
+     "a": 0.55,
+     "b": 3.2
+    }
+   ]
+  },
+  {
+   "id": "b11_crossing",
+   "role": "crossing",
+   "t_hint": [
+    41.0,
+    46.16
+   ],
+   "say": "They walk for days through mud and rivers, and not all of them arrive.",
+   "clauses": [
+    {
+     "say": "They walk for days through mud and rivers,",
+     "cap": "days of mud and rivers"
+    },
+    {
+     "say": "and not all of them arrive.",
+     "cap": "not all arrive"
+    }
+   ],
+   "cam": {
+    "lon": -77.7,
+    "lat": 8.3,
+    "hd": 5.0,
+    "transition": "glide",
+    "moves": [
+     [
+      0.25,
+      -77.8,
+      8.4,
+      5.4
+     ],
+     [
+      2.3,
+      -78.35,
+      8.15,
+      3.6
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Panama|Darién",
+      "col": "#1FBF2A",
+      "a": -1,
+      "alpha": 0.62
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "crowd",
+     "region": "Panama|Darién",
+     "n": 26,
+     "h": 0.02,
+     "a": 0.2,
+     "b": 3.3,
+     "red": 7
+    },
+    {
+     "kind": "label",
+     "text": "Colombia",
+     "region": "Colombia",
+     "a": 1.95,
+     "b": 3.9,
+     "fs": 0.56,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true
+    }
+   ]
+  },
+  {
+   "id": "b12_gangs",
+   "role": "gangs",
+   "t_hint": [
+    47.44,
+    50.38
+   ],
+   "say": "The danger here is not just the terrain and the rivers: armed gangs control much of the route, and kidnapping is part of the price.",
+   "clauses": [
+    {
+     "say": "The danger here is not just",
+     "cap": "not just the terrain"
+    },
+    {
+     "say": "the terrain and the rivers:",
+     "cap": "the terrain and the rivers"
+    },
+    {
+     "say": "armed gangs control much of the route,",
+     "cap": "armed gangs control the route"
+    },
+    {
+     "say": "and kidnapping is part of the price.",
+     "cap": "kidnapping is part of the price"
+    }
+   ],
+   "cam": {
+    "lon": -78.2,
+    "lat": 8.5,
+    "hd": 9.0,
+    "transition": "cut",
+    "moves": [
+     [
+      0.06,
+      -78.0,
+      8.4,
+      8.0,
+      "cut"
+     ],
+     [
+      1.3,
+      -77.9,
+      8.3,
+      6.4
+     ],
+     [
+      2.6,
+      -77.75,
+      8.2,
+      7.2
+     ]
+    ]
+   },
+   "plate": {
+    "state": "night",
+    "fills": [
+     {
+      "region": "Panama|Darién",
+      "col": "#D2271B",
+      "a": 0.3,
+      "alpha": 0.55,
+      "why": "armed groups hold the route"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "no_entry",
+     "col": [
+      255,
+      120,
+      110
+     ],
+     "h": 0.07,
+     "geo": [
+      -77.7,
+      8.3
+     ],
+     "a": 0.2,
+     "b": 2.6
+    },
+    {
+     "kind": "prop",
+     "icon": "warning",
+     "col": [
+      255,
+      150,
+      90
+     ],
+     "h": 0.05,
+     "geo": [
+      -77.5,
+      8.05
+     ],
+     "a": 2.35,
+     "b": 4.0
+    },
+    {
+     "kind": "crowd",
+     "region": "Panama|Darién",
+     "n": 9,
+     "h": 0.02,
+     "a": 0.55,
+     "b": 2.8,
+     "red": 9
+    },
+    {
+     "kind": "display",
+     "text": "ARMED GANGS",
+     "a": 4.3,
+     "b": 6.1,
+     "pos": [
+      0.5,
+      0.24
+     ],
+     "fs": 92,
+     "col": [
+      255,
+      150,
+      120
+     ],
+     "shadow": true
+    },
+    {
+     "kind": "chip",
+     "text": "kidnapping",
+     "a": 6.55,
+     "b": 7.3,
+     "pos": [
+      0.5,
+      0.34
+     ],
+     "fs": 50,
+     "col": [
+      255,
+      235,
+      228
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b13_close",
+   "role": "close",
+   "t_hint": [
+    55.6,
+    59.32
+   ],
+   "say": "No road. No bridge. Just jungle, a border, and people.",
+   "clauses": [
+    {
+     "say": "No road. No bridge.",
+     "cap": "no road, no bridge"
+    },
+    {
+     "say": "Just jungle, a border, and people.",
+     "cap": "just jungle, a border"
+    }
+   ],
+   "cam": {
+    "lon": -95.0,
+    "lat": 9.0,
+    "hd": 118.0,
+    "transition": "glide",
+    "moves": [
+     [
+      0.25,
+      -77.9,
+      8.3,
+      118.0
+     ],
+     [
+      1.55,
+      -78.4,
+      8.4,
+      112.0
+     ],
+     [
+      3.3,
+      -78.4,
+      8.4,
+      13.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -148.4,
+       70.2
+      ],
+      [
+       -147.7,
+       64.8
+      ],
+      [
+       -141.2,
+       61.9
+      ],
+      [
+       -135.1,
+       60.7
+      ],
+      [
+       -127.0,
+       58.0
+      ],
+      [
+       -122.8,
+       55.0
+      ],
+      [
+       -118.8,
+       53.5
+      ],
+      [
+       -113.5,
+       53.5
+      ],
+      [
+       -114.1,
+       51.0
+      ],
+      [
+       -111.3,
+       47.5
+      ],
+      [
+       -107.0,
+       44.0
+      ],
+      [
+       -104.9,
+       39.7
+      ],
+      [
+       -105.0,
+       35.0
+      ],
+      [
+       -106.5,
+       31.8
+      ],
+      [
+       -105.2,
+       27.0
+      ],
+      [
+       -102.5,
+       23.0
+      ],
+      [
+       -99.1,
+       19.4
+      ],
+      [
+       -98.2,
+       17.0
+      ],
+      [
+       -96.7,
+       16.0
+      ],
+      [
+       -92.0,
+       15.5
+      ],
+      [
+       -90.5,
+       14.6
+      ],
+      [
+       -89.2,
+       13.7
+      ],
+      [
+       -88.0,
+       13.2
+      ],
+      [
+       -86.3,
+       12.1
+      ],
+      [
+       -85.0,
+       11.0
+      ],
+      [
+       -84.1,
+       9.9
+      ],
+      [
+       -82.5,
+       8.5
+      ],
+      [
+       -80.5,
+       8.3
+      ],
+      [
+       -79.4,
+       9.0
+      ],
+      [
+       -78.2,
+       8.6
+      ],
+      [
+       -77.65,
+       8.2
+      ],
+      [
+       -76.9,
+       8.1
+      ],
+      [
+       -76.2,
+       7.4
+      ],
+      [
+       -75.6,
+       6.5
+      ],
+      [
+       -74.1,
+       4.6
+      ],
+      [
+       -76.5,
+       2.0
+      ],
+      [
+       -78.5,
+       -0.2
+      ],
+      [
+       -79.5,
+       -4.0
+      ],
+      [
+       -78.0,
+       -8.0
+      ],
+      [
+       -77.0,
+       -12.0
+      ],
+      [
+       -75.0,
+       -14.5
+      ],
+      [
+       -71.5,
+       -16.4
+      ],
+      [
+       -70.4,
+       -23.0
+      ],
+      [
+       -70.7,
+       -33.4
+      ],
+      [
+       -72.5,
+       -39.0
+      ],
+      [
+       -73.1,
+       -41.5
+      ],
+      [
+       -72.1,
+       -45.6
+      ],
+      [
+       -70.0,
+       -50.5
+      ],
+      [
+       -68.3,
+       -54.8
+      ]
+     ],
+     "a": 0.1,
+     "b": 3.6,
+     "col": [
+      250,
+      214,
+      20
+     ],
+     "w": 0.0046,
+     "reveal": 1.0,
+     "dots": [
+      [
+       -79.4,
+       9.0
+      ],
+      [
+       -76.1,
+       6.2
+      ]
+     ],
+     "gap": {
+      "lonlat": [
+       -77.28,
+       8.15
+      ],
+      "size": 0.045
+     }
+    }
+   ]
+  }
+ ]
+}

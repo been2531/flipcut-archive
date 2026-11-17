@@ -1,0 +1,140 @@
+{
+  "_doc": "Bust cut-outs (greyscale RGBA) + head box as fractions of the cut image.",
+  "portraits": {
+    "hirohito_dress_uniform.jpg": {
+      "head": [
+        0.3264,
+        -0.0077,
+        0.6656,
+        0.3229
+      ],
+      "cut_box": [
+        21,
+        73,
+        454,
+        676
+      ],
+      "size": [
+        433,
+        603
+      ],
+      "bust": [
+        262,
+        32,
+        732,
+        708
+      ],
+      "alpha_px": 157594,
+      "crown_filled_px": 157594,
+      "wall_removed_px": 28360,
+      "coverage": 0.496
+    },
+    "truman_loc_1945.jpg": {
+      "head": [
+        0.3346,
+        0.0102,
+        0.7375,
+        0.4082
+      ],
+      "cut_box": [
+        6,
+        22,
+        866,
+        1100
+      ],
+      "size": [
+        860,
+        1078
+      ],
+      "bust": [
+        0,
+        0,
+        2742,
+        3438
+      ],
+      "alpha_px": 641289,
+      "crown_filled_px": 641289,
+      "wall_removed_px": 0,
+      "coverage": 0.6648
+    },
+    "hirohito_emperor_showa_1928.jpg": {
+      "head": [
+        0.3267,
+        0.0323,
+        0.6816,
+        0.4018
+      ],
+      "cut_box": [
+        0,
+        54,
+        518,
+        628
+      ],
+      "size": [
+        518,
+        574
+      ],
+      "bust": [
+        273,
+        182,
+        795,
+        810
+      ],
+      "coverage": 0.5635
+    },
+    "hirohito_loc_cph3b43933.jpg": {
+      "head": [
+        0.3261,
+        0.0418,
+        0.6773,
+        0.4082
+      ],
+      "cut_box": [
+        0,
+        23,
+        281,
+        292
+      ],
+      "size": [
+        281,
+        269
+      ],
+      "bust": [
+        79,
+        136,
+        360,
+        428
+      ],
+      "coverage": 0.5777
+    },
+    "macarthur_nara_6233761.jpg": {
+      "head": [
+        0.1454,
+        -0.0,
+        0.7894,
+        0.5946
+      ],
+      "cut_box": [
+        34,
+        64,
+        759,
+        1100
+      ],
+      "size": [
+        725,
+        1036
+      ],
+      "bust": [
+        134,
+        30,
+        1197,
+        1446
+      ],
+      "alpha_px": 599337,
+      "crown_filled_px": 599337,
+      "wall_removed_px": 53426,
+      "coverage": 0.6844
+    }
+  },
+  "method": "bust crop \u2192 grabCut (border bg + head/torso fg, 2 passes) \u2192 largest component + hole fill \u2192 colour-line matte with foreground recovery (halo removal) \u2192 1.30 contrast, 1.04 brightness"
+}

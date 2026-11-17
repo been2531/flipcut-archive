@@ -111,20 +111,58 @@ def load_inputs(ep: Path):
     return text, doc
 
 
-def narrate(ep: Path, script_text: str):
-    from modules.narrate import synthesize_script, parse_narration_lines
+def _authored_timeline(doc):
+    """Beat windows authored in story.json, when they already tile 0→total.
+
+    Returns (starts, total) or (None, None). Only an explicit, gapless, ordered
+    set of windows that ends on the declared total counts as authored; anything
+    else keeps the narration-derived timeline.
+    """
+    beats = list(doc.get('beats') or [])
+    total = doc.get('total')
+    if not beats or total in (None, ''):
+        return None, None
+    try:
+        starts = [float(b['t0']) for b in beats]
+        ends = [float(b['t1']) for b in beats]
+        total = float(total)
+    except (KeyError, TypeError, ValueError):
+        return None, None
+    if abs(starts[0]) > 0.05 or abs(ends[-1] - total) > 0.05:
+        return None, None
+    for i in range(1, len(beats)):
+        if abs(starts[i] - ends[i - 1]) > 0.05:
+            return None, None
+    return starts, total
+
+
+def narrate(ep: Path, script_text: str, starts=None, total=None, audio_first=False):
+    from modules.narrate import synthesize_script, parse_narration_lines, ST_SPEED
     tts_dir = _out(ep) / 'tts'
     tts_dir.mkdir(parents=True, exist_ok=True)
     lines = parse_narration_lines(script_text)
+    want_starts = [float(s) for s in (starts or [])]
     timings_path = tts_dir / 'timings.json'
     if timings_path.is_file():
         old = json.loads(timings_path.read_text(encoding='utf-8'))
         prev = [s.get('text') for s in old.get('sentences') or []]
-        if prev == lines and (tts_dir / 'voice.wav').is_file():
+        prev_starts = [float(s) for s in (old.get('starts') or [])]
+        same_timeline = prev_starts == want_starts or (not want_starts and not prev_starts)
+        if audio_first:
+            # audio-first places the lines itself; only the text and the speed
+            # decide whether the cached takes can be reused
+            same_timeline = not want_starts and bool(old.get('timeline_mode') == 'audio-first')
+        same_total = abs(float(old.get('total') or 0) - float(total or old.get('total') or 0)) < 1e-6
+        same_speed = abs(float(old.get('speed') or ST_SPEED) - ST_SPEED) < 1e-9
+        if prev == lines and same_timeline and same_total and same_speed and (tts_dir / 'voice.wav').is_file():
             return old
         for i, line in enumerate(lines):
             if i >= len(prev) or prev[i] != line:
                 (tts_dir / f'sent_{i:02d}.wav').unlink(missing_ok=True)
+        if not same_speed:
+            # every take was rendered at the old tempo: none of them are reusable
+            for f in tts_dir.glob('sent_*.wav'):
+                f.unlink(missing_ok=True)
         for extra in tts_dir.glob('sent_*.wav'):
             try:
                 idx = int(extra.stem.split('_')[1])
@@ -132,7 +170,8 @@ def narrate(ep: Path, script_text: str):
                 continue
             if idx >= len(lines):
                 extra.unlink(missing_ok=True)
-    return synthesize_script(script_text, tts_dir)
+    return synthesize_script(script_text, tts_dir, starts=want_starts, total=total,
+                             audio_first=audio_first)
 
 
 def bind_timings(doc, timings):
@@ -148,11 +187,23 @@ def bind_timings(doc, timings):
         if expected and expected != s['text'].strip():
             raise SystemExit(f'narration mismatch for shot {b.get("id")}: {expected!r} vs {s["text"]!r}')
         b['narration'] = s['text']
-        b['t0'] = float(s['a'])
-    for i, b in enumerate(beats):
-        b['t1'] = float(beats[i + 1]['t0']) if i + 1 < len(beats) else float(timings['total'])
-    doc['beats'] = beats
-    doc['total'] = float(timings['total'])
+    if timings.get('authored_timeline'):
+        # The episode authored its own beat windows (they tile 0→total, and the
+        # stills/review pass was approved on that timeline). Keep them: only the
+        # narration start moved onto each beat. Overwriting them with the speech
+        # length would shrink an 82 s episode to the 38 s its lines take.
+        for i, b in enumerate(beats):
+            b['narration_t0'] = float(sents[i]['a'])
+            b['narration_t1'] = float(sents[i]['b'])
+        doc['beats'] = beats
+        doc['total'] = float(timings['total'])
+    else:
+        for b, s in zip(beats, sents):
+            b['t0'] = float(s['a'])
+        for i, b in enumerate(beats):
+            b['t1'] = float(beats[i + 1]['t0']) if i + 1 < len(beats) else float(timings['total'])
+        doc['beats'] = beats
+        doc['total'] = float(timings['total'])
     cut = dict(doc.get('cut') or {})
     word = cut.get('on_word') or 'cut'
     hit = find_word(timings.get('spans') or [], word)
@@ -289,7 +340,7 @@ def graphic_sfx_events(plan):
 
 
 def mix_audio(ep, plan, timings):
-    from modules.narrate import mix_voice, loudness_to, write_mix
+    from modules.narrate import (mix_voice, loudness_to, write_mix, audio_report)
     import numpy as np
     import soundfile as sf
     voice_path = Path(timings['voice'])
@@ -297,7 +348,7 @@ def mix_audio(ep, plan, timings):
     if voice.ndim > 1:
         voice = voice.mean(1)
     events = graphic_sfx_events(plan)
-    mixed = mix_voice(np.asarray(voice, dtype=np.float64), events)
+    mixed = mix_voice(np.asarray(voice, dtype=np.float64), events, allow_missing_bed=True)
     if isinstance(mixed, tuple):
         mix, mix_info = mixed
     else:
@@ -305,41 +356,222 @@ def mix_audio(ep, plan, timings):
     mix, lufs = loudness_to(mix, -14.0)
     out = _out(ep) / 'tts' / 'mixed.wav'
     write_mix(mix, out)
+    mix_info = dict(mix_info or {})
+    mix_info['audio'] = audio_report(mix, np.asarray(voice, dtype=np.float64),
+                                     words=timings.get('words'))
     return out, lufs, mix_info
 
 
-def encode_mp4(ep, plan, audio_path):
-    import time
-    from modules.core import W, H, collect_reacts, pose_at, crop_basemap, Cam, build_mercator
+def run_hook_sample(ep: Path, t0: float = 0.0, t1: float = 15.0, out: Path = None,
+                    mp3: bool = True, quiet: bool = False) -> dict:
+    """Mix [t0, t1] of an episode from the real TTS + bed + SFX, no video.
+
+    This is the review pass the owner asked for ("시안으로 먼저 보여주고 판단"):
+    the spoken lines of the window are synthesised at the current tempo, laid out
+    Audio-First (0.15–0.25 s gaps), mixed against the CC0 bed with the -22 dB
+    duck and the SFX the plan fires, and written as one file. Nothing is
+    rendered, so this is a ~1 minute pass instead of a full encode.
+    """
+    from modules import narrate as nmod
+    from modules.story import retime_to_voice
+    import numpy as np
+    import soundfile as sf
+
+    text_free = not (ep / 'script.md').is_file()
+    doc = json.loads((ep / 'story.json').read_text(encoding='utf-8'))
+    beats = list(doc.get('beats') or [])
+    total = float(doc.get('total') or 0.0)
+    t0, t1 = float(t0), float(t1)
+    sel = [b for b in beats if float(b['t0']) >= t0 - 1e-6 and float(b['t1']) <= t1 + 1e-6]
+    if not sel:
+        raise SystemExit(f'no beat lies inside {t0:.2f}–{t1:.2f}s')
+    if abs(float(sel[0]['t0']) - t0) > 1e-6 or abs(float(sel[-1]['t1']) - t1) > 1e-6:
+        raise SystemExit(f'beats do not tile {t0:.2f}–{t1:.2f}s '
+                         f'(first {sel[0]["t0"]}, last {sel[-1]["t1"]})')
+    lines = [str(b.get('narration') or '').strip() for b in sel]
+    if not all(lines):
+        raise SystemExit('a beat in the window has no narration line')
+    lines = [ln for ln in lines if ln]
+    tts_dir = _out(ep) / 'tts'
+    timings = nmod.synthesize_lines(lines, tts_dir, audio_first=True, total=t1 - t0)
+    # the window's own beat windows, for SFX placement
+    retime_to_voice(sel, timings, total=t1 - t0)
+    win_total = float(timings['total'])
+    # the plan (whole cut) is only needed for the graphic SFX on the timeline
+    doc2 = json.loads(json.dumps(doc, ensure_ascii=False))
+    for i, b in enumerate(sel):
+        for bb in doc2['beats']:
+            if bb.get('id') == b.get('id'):
+                bb['t0'], bb['t1'] = b['t0'], b['t1']
+    plan = compile_plan(doc2)
+    events = [e for e in graphic_sfx_events(plan) if t0 - 1e-6 <= e[0] < t1 + 1e-6]
+    voice, _sr = sf.read(str(timings['voice']))
+    if voice.ndim > 1:
+        voice = voice.mean(1)
+    mix, mix_info = nmod.mix_voice(np.asarray(voice, dtype=np.float64), events)
+    mix, lufs = nmod.loudness_to(mix, -14.0)
+    wav_path = tts_dir / 'hook_sample.wav'
+    nmod.write_mix(mix, wav_path)
+    rep = nmod.audio_report(mix, np.asarray(voice, dtype=np.float64), words=timings.get('words'))
+    rep.update({'window': [t0, t1], 'output_s': round(len(mix) / nmod.SR, 2),
+                'lufs': round(float(lufs.get('I')), 2), 'true_peak': lufs.get('TP'),
+                'voice': {'engine': timings.get('engine'), 'voice': timings.get('voice_name'),
+                          'speed': timings.get('speed'), 'lines': len(lines),
+                          'gaps': timings.get('gaps'), 'notes': timings.get('notes')},
+                'mix': mix_info, 'timings': str(tts_dir / 'timings.json')})
+    out = Path(out) if out else (tts_dir / 'hook_sample.mp3')
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if mp3 or out.suffix.lower() == '.mp3':
+        subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y',
+                        '-i', str(wav_path), '-c:a', 'libmp3lame', '-b:a', '192k',
+                        '-ar', '48000', '-ac', '2', str(out)], check=True)
+    else:
+        out = wav_path
+    rep['path'] = str(out)
+    rep['wav'] = str(wav_path)
+    (_out(ep) / 'hook_sample.json').write_text(
+        json.dumps(rep, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    if not quiet:
+        print(json.dumps(rep, indent=2, ensure_ascii=False)[:2500])
+    return rep
+
+
+def _frame_rgb(plan, merc, reacts, t):
+    from modules.core import pose_at, crop_basemap, Cam
     from modules.demo_render import _draw_stack
+    lon, lat, hd, rot = pose_at(t, plan['cam_keys'], plan['holds'], reacts)
+    cam = Cam(lon, lat, hd, rot)
+    fr = crop_basemap(merc, cam).convert('RGBA')
+    _draw_stack(fr, cam, plan['elements'], t)
+    return fr.convert('RGB').tobytes()
+
+
+_FRAME_WORK = {}
+
+
+def _worker_frame(i):
+    """Render frame `i` of the raw stream (a forked worker sees _FRAME_WORK)."""
+    w = _FRAME_WORK
+    return _frame_rgb(w['plan'], w['merc'], w['reacts'], i / float(w['fps']))
+
+
+def _canon(obj):
+    """Canonical form of the plan for a fingerprint (sets, floats, images).
+
+    `json.dumps(default=str)` is not stable across processes: a set's str()
+    follows hash order, and str(PIL Image) carries the object's address. Both
+    made the same plan look different on every run.
+    """
+    if isinstance(obj, dict):
+        # `_`-prefixed keys are render-time scratch (e.g. `_plate_delta` written
+        # while a still is drawn); they must not change the plan's fingerprint.
+        return {str(k): _canon(obj[k]) for k in sorted(obj, key=str)
+                if not str(k).startswith('_')}
+    if isinstance(obj, (set, frozenset)):
+        return [_canon(v) for v in sorted(obj, key=lambda v: str(v))]
+    if isinstance(obj, (list, tuple)):
+        return [_canon(v) for v in obj]
+    if isinstance(obj, float):
+        return round(obj, 6)
+    if isinstance(obj, (bytes, bytearray)):
+        import hashlib
+        return 'bytes:' + hashlib.sha1(bytes(obj)).hexdigest()[:16]
+    if hasattr(obj, 'mode') and hasattr(obj, 'size') and hasattr(obj, 'tobytes'):
+        import hashlib
+        return f'img:{obj.mode}:{obj.size}:' + hashlib.sha1(obj.tobytes()).hexdigest()[:16]
+    if hasattr(obj, 'tobytes') and hasattr(obj, 'shape'):
+        import hashlib
+        return f'arr:{obj.shape}:' + hashlib.sha1(obj.tobytes()).hexdigest()[:16]
+    if isinstance(obj, (int, str, bool)) or obj is None:
+        return obj
+    return f'{type(obj).__name__}'
+
+
+def _frame_stamp(plan, fps, n):
+    """What a partially written `_frames.raw` belongs to (resume guard)."""
+    import hashlib
+    from modules.core import W, H
+    blob = json.dumps(_canon({'id': plan.get('id'), 'total': plan.get('total'),
+                              'fps': fps, 'n': n, 'elements': plan.get('elements')}),
+                      sort_keys=True)
+    return {'id': plan.get('id'), 'n': n, 'fps': fps, 'size': [W, H],
+            'digest': hashlib.sha1(blob.encode('utf-8')).hexdigest()}
+
+
+def encode_mp4(ep, plan, audio_path):
+    import os, time
+    from modules.core import MERC_SIZE, W, H
     fps = 30
     total = float(plan['total'])
     n = int(round(total * fps))
-    raw = _out(ep) / '_frames.raw'
-    from modules.core import MERC_SIZE
+    fb = W * H * 3
+    out = _out(ep)
+    raw = out / '_frames.raw'
+    stamp_p = out / '_frames.json'
+    final = out / f"{plan.get('id') or ep.name}.mp4"
+    stamp = _frame_stamp(plan, fps, n)
+    # A run that is cut short (or a re-run of the same plan) keeps its work: the
+    # frame stream resumes at the last complete frame, and an already encoded
+    # mp4 of this exact plan is reused instead of re-rendering for hours.
+    old = {}
+    if stamp_p.is_file():
+        try:
+            old = json.loads(stamp_p.read_text(encoding='utf-8'))
+        except Exception:
+            old = {}
+    same = old.get('digest') == stamp['digest']
+    if same and old.get('encoded') and final.is_file() and final.stat().st_size > 0:
+        print(f'  encode reuse {final}', flush=True)
+        return final
+    done = 0
+    if raw.is_file():
+        size = raw.stat().st_size
+        if same:
+            done = min(n, size // fb)
+            if size % fb:
+                with open(raw, 'r+b') as fh:
+                    fh.truncate(done * fb)
+            if done:
+                print(f'  encode resume at {done}/{n} frames', flush=True)
+        else:
+            raw.unlink(missing_ok=True)
+    stamp_p.write_text(json.dumps({**stamp, 'encoded': False}, indent=2) + '\n',
+                       encoding='utf-8')
     merc, token = episode_mercator(plan)
     try:
         from modules.searoute import set_ocean_merc
         set_ocean_merc(merc)
     except Exception:
         pass
+    from modules.core import collect_reacts
     reacts = collect_reacts(plan['elements'])
-    keys, holds, el = plan['cam_keys'], plan['holds'], plan['elements']
+    workers = max(1, int(os.environ.get('GGT_WORKERS') or min(2, os.cpu_count() or 1)))
     t0 = time.time()
     try:
-        with open(raw, 'wb') as fh:
-            for i in range(n):
-                t = i / fps
-                lon, lat, hd, rot = pose_at(t, keys, holds, reacts)
-                cam = Cam(lon, lat, hd, rot)
-                fr = crop_basemap(merc, cam).convert('RGBA')
-                _draw_stack(fr, cam, el, t)
-                fh.write(fr.convert('RGB').tobytes())
-                if i % 30 == 0:
-                    print(f'  encode {i}/{n}  {time.time()-t0:.1f}s', flush=True)
+        if done < n:
+            _FRAME_WORK.update(plan=plan, merc=merc, reacts=reacts, fps=fps)
+            with open(raw, 'ab' if done else 'wb') as fh:
+                def _put(i, buf):
+                    fh.write(buf)
+                    fh.flush()
+                    if i % 30 == 0:
+                        print(f'  encode {i}/{n}  {time.time()-t0:.1f}s', flush=True)
+                if workers > 1:
+                    import multiprocessing as mp
+                    pool = mp.get_context('fork').Pool(workers)
+                    try:
+                        for k, buf in enumerate(pool.imap(_worker_frame, range(done, n),
+                                                          chunksize=1)):
+                            _put(done + k, buf)
+                    finally:
+                        pool.terminate()
+                        pool.join()
+                else:
+                    for i in range(done, n):
+                        _put(i, _worker_frame(i))
     finally:
         MERC_SIZE.reset(token)
-    silent = _out(ep) / '_silent.mp4'
+    silent = out / '_silent.mp4'
     subprocess.run([
         'ffmpeg', '-hide_banner', '-loglevel', 'error', '-y',
         '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(fps),
@@ -348,9 +580,10 @@ def encode_mp4(ep, plan, audio_path):
     ], check=True)
     raw.unlink(missing_ok=True)
     from modules.narrate import mux
-    final = _out(ep) / f"{plan.get('id') or ep.name}.mp4"
     mux(silent, audio_path, final)
     silent.unlink(missing_ok=True)
+    stamp_p.write_text(json.dumps({**stamp, 'encoded': True}, indent=2) + '\n',
+                       encoding='utf-8')
     return final
 
 
@@ -487,7 +720,8 @@ def log_ledger(ep, doc, plan, passed, qc=None):
 
 
 def run(ep: Path, review: bool = False, notify: bool = True,
-        upload: bool = False, max_qc_iter: int = 3, loadgate: bool = True) -> int:
+        upload: bool = False, max_qc_iter: int = 3, loadgate: bool = True,
+        audio_first: bool = False) -> int:
     steps = []
     text, doc = load_inputs(ep)
     title_ko = doc.get('title_ko') or '영상 1편'
@@ -501,11 +735,15 @@ def run(ep: Path, review: bool = False, notify: bool = True,
         notify_fail(f'{title_ko} 제작 실패', '지금은 시작할 수 없어서 나중에 다시 시도해요.', notify=notify)
         return 2
 
-    timings = narrate(ep, text)
+    authored_starts, authored_total = _authored_timeline(doc)
+    audio_first = bool(audio_first or (doc.get('audio_first') and not authored_starts))
+    timings = narrate(ep, text, starts=authored_starts, total=authored_total,
+                      audio_first=audio_first)
     steps.append({
         'step': 'narrate', 'module': 'modules.narrate', 'ok': True,
         'note': f"Supertonic {timings.get('voice_name')} {timings.get('speed')}x, "
-                f"{len(timings.get('sentences') or [])} lines, {timings['total']:.2f}s",
+                f"{len(timings.get('sentences') or [])} lines, {timings['total']:.2f}s, "
+                f"mode {timings.get('timeline_mode')}",
     })
     doc = bind_timings(doc, timings)
     doc['_timings'] = timings
@@ -524,7 +762,8 @@ def run(ep: Path, review: bool = False, notify: bool = True,
     caps = captions_of(plan, doc)
     from modules.caption_review import review_pilot, compose_sheet
     times = [round((float(a) + float(b)) / 2.0, 2) for a, b, *_ in caps]
-    report = review_pilot(ep, caps, times, fs=80, elements=plan.get('elements'))
+    report = review_pilot(ep, caps, times, fs=80, elements=plan.get('elements'),
+                          beats=doc.get('beats') or plan.get('beats'))
     steps.append({
         'step': 'caption_review', 'module': 'modules.caption_review',
         'ok': report['ok'], 'note': '; '.join(report.get('findings') or []) or 'ok',
@@ -646,23 +885,45 @@ def run(ep: Path, review: bool = False, notify: bool = True,
 
     from modules.core import MERC_SIZE, MERC_W
     from modules.qc import check_clip
+    # check_clip is a pure function of the compiled plan and it re-renders its
+    # own samples, which is the most expensive gate in the run (~2 min here).
+    # The verdict is kept against the plan's fingerprint, so an unchanged plan
+    # is not re-checked over and over, and any change to an element re-runs it.
+    qc_digest = _frame_stamp(plan, 30, int(round(float(plan['total']) * 30)))['digest']
+    qc_p = _out(ep) / '_qc.json'
+    qc = {}
+    if qc_p.is_file() and not os.environ.get('GGT_NO_QC_CACHE'):
+        try:
+            qc = json.loads(qc_p.read_text(encoding='utf-8'))
+        except Exception:
+            qc = {}
+        if qc.get('digest') != qc_digest:
+            qc = {}
+    ran_qc = bool(qc)
     _qc_size = int(plan.get('basemap_merc_size') or MERC_W)
-    _qc_tok = MERC_SIZE.set(_qc_size)
-    qc = check_clip(doc.get('id') or ep.name, plan['cam_keys'], plan['holds'],
-                    plan['elements'], plan['total'], beats=plan.get('beats'),
-                    plan=plan)
-    steps.append({'step': 'QC', 'module': 'modules.qc', 'ok': qc['n_block'] == 0,
-                  'note': f"n_block={qc['n_block']}"})
-    if qc['n_block']:
+    if not ran_qc:
+        _qc_tok = MERC_SIZE.set(_qc_size)
+        qc = check_clip(doc.get('id') or ep.name, plan['cam_keys'], plan['holds'],
+                        plan['elements'], plan['total'], beats=plan.get('beats'),
+                        plan=plan)
         MERC_SIZE.reset(_qc_tok)
+        qc_p.write_text(json.dumps({'digest': qc_digest, 'n_block': qc['n_block'],
+                                    'blocking': qc.get('blocking') or [],
+                                    'findings': qc.get('findings') or []},
+                                   indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    steps.append({'step': 'QC', 'module': 'modules.qc', 'ok': qc['n_block'] == 0,
+                  'note': f"n_block={qc['n_block']}"
+                          + ('' if ran_qc else ' (cached: plan unchanged)')})
+    if qc['n_block']:
         payload.update(ok=False, steps=steps, qc_blocking=qc['blocking'])
         write_result(ep, payload)
         notify_fail(f'{title_ko} 제작 실패', '품질 확인에서 막혀서 영상을 만들지 못했어요.', notify=notify)
         return 1
 
     from modules.qc import check_rendered_plates
+    _pq_tok = MERC_SIZE.set(_qc_size)
     plate_qc = check_rendered_plates(plan)
-    MERC_SIZE.reset(_qc_tok)
+    MERC_SIZE.reset(_pq_tok)
     steps.append({'step': 'plate_qc', 'module': 'modules.qc',
                   'ok': plate_qc['n_block'] == 0,
                   'note': f"n_block={plate_qc['n_block']}"})
@@ -704,7 +965,9 @@ def run(ep: Path, review: bool = False, notify: bool = True,
     else:
         lufs = float(lufs_info)
     steps.append({'step': 'mix', 'module': 'modules.narrate', 'ok': True,
-                  'note': f'LUFS {lufs:.2f}'})
+                  'note': f"LUFS {lufs:.2f} bgm={(mix_info or {}).get('bgm')} "
+                          f"bed_vs_voice_db={(mix_info or {}).get('bed_vs_voice_db')} "
+                          f"n_sfx={(mix_info or {}).get('n_sfx')}"})
     mp4 = encode_mp4(ep, plan, audio_path)
     info = probe_audio(mp4)
     vinfo = probe_video(mp4)
@@ -721,12 +984,33 @@ def run(ep: Path, review: bool = False, notify: bool = True,
         ct_path.write_text(json.dumps(cover_meta, indent=2, ensure_ascii=False) + '\n',
                            encoding='utf-8')
     from modules.beats_the_reference import write_beats_the_reference
-    fqc = run_frame_qc(plan, doc, mp4=mp4, out_dir=_out(ep),
-                       strip_path=_out(ep) / 'beats_the_reference.jpg', pixel=True,
-                       sources=sources)
+    # frame_qc decodes the finished mp4 and re-runs the pixel rules, which costs
+    # minutes on a long cut. Its verdict belongs to this exact video file: when
+    # the mp4 and the plan fingerprint are unchanged, the recorded verdict
+    # stands. `GGT_NO_FRAME_QC_CACHE=1` forces the decode again.
+    fqc_p = _out(ep) / '_frame_qc_cache.json'
+    fqc_key = {'mp4': mp4.name, 'size': mp4.stat().st_size,
+               'mtime': int(mp4.stat().st_mtime), 'plan': qc_digest}
+    fqc = None
+    if fqc_p.is_file() and not os.environ.get('GGT_NO_FRAME_QC_CACHE'):
+        try:
+            cached = json.loads(fqc_p.read_text(encoding='utf-8'))
+        except Exception:
+            cached = {}
+        if cached.get('key') == fqc_key:
+            fqc = cached.get('report')
+    ran_fqc = fqc is not None
+    if fqc is None:
+        fqc = run_frame_qc(plan, doc, mp4=mp4, out_dir=_out(ep),
+                           strip_path=_out(ep) / 'beats_the_reference.jpg', pixel=True,
+                           sources=sources)
+        fqc_p.write_text(json.dumps({'key': fqc_key, 'report': fqc}, indent=2,
+                                    ensure_ascii=False, default=str) + '\n',
+                         encoding='utf-8')
     steps.append({'step': 'frame_qc', 'module': 'modules.frame_qc',
                   'ok': fqc['n_block'] == 0,
-                  'note': f"n_block={fqc['n_block']} advisories={len(fqc.get('advisories') or [])}"})
+                  'note': f"n_block={fqc['n_block']} advisories={len(fqc.get('advisories') or [])}"
+                          + ('' if ran_fqc else ' (cached: same plan and mp4)')})
     queued, fp_human = queue_fixes(plan, doc, fqc, _out(ep))
     steps.append({'step': 'fingerprint', 'module': 'modules.fingerprint',
                   'ok': not fp_human,
@@ -788,6 +1072,151 @@ def run(ep: Path, review: bool = False, notify: bool = True,
     return 0
 
 
+def write_still_sheet(frames: dict, dest: Path, title: str = '', note: str = '',
+                      cols: int = 4, tw: int = 432) -> Path:
+    """Contact sheet of review stills: `frames` maps t → image.
+
+    `downloads/*_sheet.png` in the reports is this: every review frame with its
+    timestamp, on one image the owner can judge in one look instead of opening
+    eight files.
+    """
+    from PIL import Image, ImageDraw
+    from modules.core import text_sprite
+    items = sorted(frames.items(), key=lambda kv: float(kv[0]))
+    if not items:
+        raise SystemExit('no frames for the sheet')
+    th = int(round(tw * 16 / 9))
+    pad, top, gap = 18, 96, 14
+    rows = (len(items) + cols - 1) // cols
+    width = pad + cols * (tw + gap) + pad - gap
+    height = top + rows * (th + 46 + gap) + pad
+    sheet = Image.new('RGBA', (width, height), (10, 12, 16, 255))
+    d = ImageDraw.Draw(sheet)
+    if title:
+        t_s = text_sprite(title, 34, (255, 255, 255), stroke=5)
+        sheet.alpha_composite(t_s, (pad, 18)) if t_s.mode == 'RGBA' else sheet.paste(t_s, (pad, 18))
+    if note:
+        n_s = text_sprite(note, 22, (196, 202, 212), stroke=4)
+        sheet.alpha_composite(n_s, (pad, 62)) if n_s.mode == 'RGBA' else sheet.paste(n_s, (pad, 62))
+    for i, (t, fr) in enumerate(items):
+        r, c = divmod(i, cols)
+        x = pad + c * (tw + gap)
+        y = top + r * (th + 46 + gap)
+        thumb = fr.convert('RGB').resize((tw, th), Image.Resampling.LANCZOS)
+        sheet.paste(thumb, (x, y))
+        d.rectangle([x, y, x + tw - 1, y + th - 1], outline=(60, 66, 78, 255), width=2)
+        lab = text_sprite(f'{float(t):.2f}s', 26, (255, 214, 120), stroke=5)
+        sheet.alpha_composite(lab, (x + 4, y + th + 6)) if lab.mode == 'RGBA' else sheet.paste(lab, (x + 4, y + th + 6))
+    dest = Path(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    sheet.convert('RGB').save(dest, quality=94)
+    return dest
+
+
+def run_stills(ep: Path, times=None, out: Path = None, stills_dir: Path = None,
+               quiet: bool = False, sheet: Path = None) -> dict:
+    """Spec → stills, no TTS and no encode.
+
+    The stills pass of the same pipeline an episode uses: story.json →
+    compile_story (asset resolution + `layout.resolve_layout` chrome/label
+    solving + plan_glides camera) → `qc.check_clip` + `check_camera` → the
+    requested frames rendered from the factory modules. Beats carry their own
+    t0/t1, so this needs neither narration nor audio.
+
+    A spec that only exists as a dict (no script.md) can be written to a temp
+    folder; nothing here reads the file layout beyond story.json.
+    """
+    from modules.core import MERC_SIZE, collect_reacts  # noqa: F401
+    from modules.demo_render import render_still
+    from modules import qc as qcmod
+
+    story_p = ep / 'story.json'
+    doc = json.loads(story_p.read_text(encoding='utf-8'))
+    beats = list(doc.get('beats') or [])
+    total = float(doc.get('total') or (beats[-1].get('t1') if beats else 10.0))
+    for i, b in enumerate(beats):
+        b.setdefault('t0', 0.0)
+        if b.get('t1') is None:
+            b['t1'] = float(beats[i + 1]['t0']) if i + 1 < len(beats) else total
+    doc['total'] = total
+    plan = compile_plan(doc)
+    if not times:
+        times = [round((float(b['t0']) + float(b['t1'])) / 2.0, 2) for b in beats]
+    times = [round(float(t), 2) for t in times]
+
+    clip = qcmod.check_clip('episode_stills', plan['cam_keys'], plan['holds'],
+                            plan['elements'], total, beats=beats, plan=plan)
+    cuts = [float(b['t0']) for b in beats[1:]]
+    cam = qcmod.check_camera(plan['cam_keys'], plan['holds'], plan['elements'], total,
+                             cuts=cuts)
+    density = qcmod.visual_density_report(plan['elements'], beats, total,
+                                          target=float((doc.get('visual_density') or {})
+                                                       .get('target') or qcmod.VIS_DENSITY_S),
+                                          until=(doc.get('visual_density') or {}).get('until'))
+    from modules.asset_registry import check_asset_reuse
+    reuse = check_asset_reuse(plan['elements'], plan=plan, total=total)
+
+    merc, token = episode_mercator(plan)
+    frames = {}
+    try:
+        for t in times:
+            fr, _c = render_still(plan['cam_keys'], plan['holds'], plan['elements'],
+                                  t, merc=merc)
+            frames[t] = fr
+    finally:
+        MERC_SIZE.reset(token)
+
+    if stills_dir is not None:
+        stills_dir.mkdir(parents=True, exist_ok=True)
+        for t, fr in frames.items():
+            fr.save(stills_dir / f'still_{t:05.2f}.png')
+    if sheet is not None:
+        note = (f"{doc.get('title') or ep.name}  ·  beats {len(beats)}  ·  cues "
+                f"{', '.join(f'{t:.2f}' for t in times)}s  ·  "
+                f"QC blocking {len([f for f in clip['findings'] if not f.startswith(('INFO', 'WARN'))])}")
+        write_still_sheet(frames, sheet, title=str(doc.get('title') or ep.name), note=note)
+
+    blocking = [f for f in clip['findings']
+                if not f.startswith(('INFO', 'WARN'))]
+    reuse_block = [f for f in reuse if not f.startswith(('INFO', 'WARN'))]
+    payload = {
+        'ok': not blocking and not reuse_block,
+        'mode': 'stills',
+        'episode': str(ep),
+        'title': doc.get('title'),
+        'total': total,
+        'beats': [{'id': b.get('id'), 'role': b.get('role'), 't0': b.get('t0'),
+                   't1': b.get('t1'), 'focus': b.get('focus'),
+                   'line': b.get('line'), 'caption': b.get('caption')} for b in beats],
+        'report': plan.get('report'),
+        'plan_cam_keys': [[round(v, 4) for v in k] for k in plan['cam_keys']],
+        'holds': plan.get('holds'),
+        'chrome_moves': plan.get('chrome_moves') or [],
+        'stills': {f'{t:.2f}': str((stills_dir / f'still_{t:05.2f}.png')) if stills_dir else None
+                   for t in times},
+        'stills_sheet': str(sheet) if sheet else None,
+        'qc': {'n_block': len(blocking), 'blocking': blocking[:24],
+               'findings': clip['findings'][:32],
+               'dives': cam.get('dives'), 'jitter': cam.get('jitter'),
+               'max_pan': round(float(cam.get('max_pan') or 0), 3),
+               'max_zoom_pct': round(float(cam.get('max_zoom') or 0) * 100, 1),
+               'zoom_cap': cam.get('zoom_cap'), 'zoom_cap_hook': cam.get('zoom_cap_hook'),
+               'max_zoom_ratio_of_cap': cam.get('max_zoom_ratio'),
+               'cuts': cam.get('cuts'),
+               'visual_density': {k: v for k, v in density.items() if k != 'events'}},
+        'asset_reuse': {'n_block': len(reuse_block), 'findings': reuse[:12]},
+    }
+    if out is not None:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + '\n',
+                       encoding='utf-8')
+    if not quiet:
+        print(json.dumps({k: payload[k] for k in ('ok', 'title', 'total', 'qc',
+                                                  'asset_reuse')},
+                         indent=2, ensure_ascii=False)[:4000])
+    return payload
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description='Build a GlobeFlip factory episode (no AI).')
     ap.add_argument('episode_dir', help='Folder with script.md, story.json, sources.json')
@@ -804,6 +1233,23 @@ def main(argv=None) -> int:
                     help='Skip the rz_loadgate wait (interactive priority renders).')
     ap.add_argument('--max-qc-iter', type=int, default=3,
                     help='Max low-res self-correcting QC iterations before the full render.')
+    ap.add_argument('--stills-only', action='store_true',
+                    help='Compile the spec and render stills only: no TTS, no encode. '
+                         'Runs check_clip / check_camera / ASSET_REUSE on the plan.')
+    ap.add_argument('--stills-at', default=None,
+                    help='Comma-separated timestamps for --stills-only (default: beat mids).')
+    ap.add_argument('--stills-out', default=None,
+                    help='Folder for --stills-only PNGs (default <episode>/out/stills).')
+    ap.add_argument('--stills-sheet', default=None,
+                    help='With --stills-only: write one contact sheet (PNG) of the frames.')
+    ap.add_argument('--audio-first', action='store_true',
+                    help='Lay the narration out Audio-First (0.15–0.25 s gaps, cut '
+                         'length from the voice) instead of the authored beat windows.')
+    ap.add_argument('--hook-sample', type=float, default=None, metavar='SECONDS',
+                    help='Mix only the first N seconds from real TTS + bed + SFX '
+                         '(no video). Writes <episode>/out/hook_sample.mp3.')
+    ap.add_argument('--hook-sample-out', default=None,
+                    help='Path for the --hook-sample file (default out/hook_sample.mp3).')
     args = ap.parse_args(argv)
     ep = Path(args.episode_dir).resolve()
     title_ko = '영상'
@@ -811,9 +1257,21 @@ def main(argv=None) -> int:
     try:
         if (ep / 'story.json').is_file():
             title_ko = json.loads((ep / 'story.json').read_text(encoding='utf-8')).get('title_ko') or title_ko
+        if args.stills_only:
+            ts = ([float(x) for x in str(args.stills_at).split(',') if x.strip()]
+                  if args.stills_at else None)
+            sd = Path(args.stills_out) if args.stills_out else _out(ep) / 'stills'
+            sh = Path(args.stills_sheet) if args.stills_sheet else None
+            payload = run_stills(ep, times=ts, out=_out(ep) / 'stills_report.json',
+                                 stills_dir=sd, sheet=sh)
+            return 0 if payload['ok'] else 1
+        if args.hook_sample:
+            run_hook_sample(ep, 0.0, float(args.hook_sample),
+                            out=Path(args.hook_sample_out) if args.hook_sample_out else None)
+            return 0
         return run(ep, review=args.review, notify=notify,
                    upload=args.upload, max_qc_iter=args.max_qc_iter,
-                   loadgate=not args.no_loadgate)
+                   loadgate=not args.no_loadgate, audio_first=args.audio_first)
     except SystemExit as e:
         code = e.code if isinstance(e.code, int) else 1
         if not isinstance(e.code, int):

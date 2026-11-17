@@ -1,0 +1,371 @@
+{
+ "flow": {
+  "n_block": 0,
+  "blocking": [],
+  "findings": [
+   "WARN HOOK_3S no caption on screen at 0.0 s (the reference starts with type, never an intro or a blank frame)",
+   "INFO HOOK_3S 1 camera move(s) in 0–3 s: 0.00→2.49s pan 0.00H zoom 1.70×",
+   "WARN HOOK_3S only 1 camera move(s) in 0–3 s (the reference makes 2–4; a static open is the reason a hook reads flat)",
+   "WARN HOOK_3S no off-map visual in 0–3 s (hex inset, rank badge, count-up row, strike, flag card or wordmark: one is required)",
+   "INFO DURATION 10.0s 60s: band 40–62s (ideal 60), hard ends 30/70 → legacy",
+   "WARN DURATION 10.0s — legacy 60 s-era cut; the channel's current format is 75–95 s (median 82)",
+   "WARN PLATE_SWAPS 0 plate(s) — in a 10s cut (needs ≥1: a plate change is the chapter signal)",
+   "INFO LOOP_RETURN closing frame returns to the open (pan 0.00H, zoom 1.70×)"
+  ],
+  "cam": {
+   "max_pan": 0.0,
+   "max_zoom": 0.39993132383746577,
+   "jitter": {
+    "dwell_reversals": 0,
+    "dwell_rev_lon": 0,
+    "dwell_rev_lat": 0,
+    "dwell_rev_hd": 0,
+    "n_dwell": 224,
+    "max_accel": 0.0,
+    "max_jerk": 0.0,
+    "max_rot_rate": 0.0,
+    "n_vel_spikes": 0,
+    "n_rot_spikes": 0
+   },
+   "dives": []
+  }
+ },
+ "label": {
+  "n_block": 0,
+  "blocking": [],
+  "findings": [
+   "INFO MUTE_OUTSIDE t=5.17s S in 0.179 / out 0.123 (ratio 0.69), V in 0.676 / out 0.125",
+   "WARN HOOK_3S no caption on screen at 0.0 s (the reference starts with type, never an intro or a blank frame)",
+   "INFO HOOK_3S 1 camera move(s) in 0–3 s: 0.00→2.49s pan 0.00H zoom 1.70×",
+   "WARN HOOK_3S only 1 camera move(s) in 0–3 s (the reference makes 2–4; a static open is the reason a hook reads flat)",
+   "WARN HOOK_3S no off-map visual in 0–3 s (hex inset, rank badge, count-up row, strike, flag card or wordmark: one is required)",
+   "INFO DURATION 10.0s 60s: band 40–62s (ideal 60), hard ends 30/70 → legacy",
+   "WARN DURATION 10.0s — legacy 60 s-era cut; the channel's current format is 75–95 s (median 82)",
+   "WARN PLATE_SWAPS 0 plate(s) — in a 10s cut (needs ≥1: a plate change is the chapter signal)",
+   "INFO LOOP_RETURN closing frame returns to the open (pan 0.00H, zoom 1.70×)"
+  ],
+  "cam": {
+   "max_pan": 0.0,
+   "max_zoom": 0.39993132383746577,
+   "jitter": {
+    "dwell_reversals": 0,
+    "dwell_rev_lon": 0,
+    "dwell_rev_lat": 0,
+    "dwell_rev_hd": 0,
+    "n_dwell": 224,
+    "max_accel": 0.0,
+    "max_jerk": 0.0,
+    "max_rot_rate": 0.0,
+    "n_vel_spikes": 0,
+    "n_rot_spikes": 0
+   },
+   "dives": []
+  }
+ },
+ "network": {
+  "n_block": 0,
+  "blocking": [],
+  "findings": [
+   "WARN HOOK_3S no caption on screen at 0.0 s (the reference starts with type, never an intro or a blank frame)",
+   "INFO HOOK_3S 2 camera move(s) in 0–3 s: 0.00→2.49s pan 0.00H zoom 1.70×, 2.49→6.20s pan 0.25H zoom 2.19×",
+   "WARN HOOK_3S no off-map visual in 0–3 s (hex inset, rank badge, count-up row, strike, flag card or wordmark: one is required)",
+   "INFO DURATION 10.0s 60s: band 40–62s (ideal 60), hard ends 30/70 → legacy",
+   "WARN DURATION 10.0s — legacy 60 s-era cut; the channel's current format is 75–95 s (median 82)",
+   "WARN PLATE_SWAPS 0 plate(s) — in a 10s cut (needs ≥1: a plate change is the chapter signal)",
+   "WARN LOOP_RETURN the last 8s neither returns to the opening frame nor lands a punchline device (bible §4-4: the closing 10 s is a re-arrangement of what was seen, not new info)"
+  ],
+  "cam": {
+   "max_pan": 0.0438463185040145,
+   "max_zoom": 0.3290240874459016,
+   "jitter": {
+    "dwell_reversals": 0,
+    "dwell_rev_lon": 0,
+    "dwell_rev_lat": 0,
+    "dwell_rev_hd": 0,
+    "n_dwell": 112,
+    "max_accel": 0.3015,
+    "max_jerk": 4.151,
+    "max_rot_rate": 2.484,
+    "n_vel_spikes": 0,
+    "n_rot_spikes": 0
+   },
+   "dives": [
+    [
+     2.4873,
+     6.2,
+     0.7827593392496319
+    ]
+   ]
+  }
+ },
+ "boundary": {
+  "n_block": 0,
+  "blocking": [],
+  "findings": [
+   "INFO FRONT_STEAMROLL advance 0.00→1.00 of the polyline over 4.2s",
+   "INFO FRONT_EMBLEM front 'front' emblem=rising_sun (rising_sun); drawn pixels differ from a plain disc by 0.19%",
+   "INFO MUTE_OUTSIDE t=5.20s S in 0.177 / out 0.077 (ratio 0.43), V in 0.684 / out 0.194",
+   "WARN HOOK_3S no caption on screen at 0.0 s (the reference starts with type, never an intro or a blank frame)",
+   "INFO HOOK_3S 1 camera move(s) in 0–3 s: 0.00→2.49s pan 0.00H zoom 1.70×",
+   "WARN HOOK_3S only 1 camera move(s) in 0–3 s (the reference makes 2–4; a static open is the reason a hook reads flat)",
+   "WARN HOOK_3S no off-map visual in 0–3 s (hex inset, rank badge, count-up row, strike, flag card or wordmark: one is required)",
+   "INFO DURATION 10.0s 60s: band 40–62s (ideal 60), hard ends 30/70 → legacy",
+   "WARN DURATION 10.0s — legacy 60 s-era cut; the channel's current format is 75–95 s (median 82)",
+   "WARN PLATE_SWAPS 0 plate(s) — in a 10s cut (needs ≥1: a plate change is the chapter signal)",
+   "WARN LOOP_RETURN the last 8s neither returns to the opening frame nor lands a punchline device (bible §4-4: the closing 10 s is a re-arrangement of what was seen, not new info)"
+  ],
+  "cam": {
+   "max_pan": 0.06573065774185972,
+   "max_zoom": 0.39993132383746577,
+   "jitter": {
+    "dwell_reversals": 0,
+    "dwell_rev_lon": 0,
+    "dwell_rev_lat": 0,
+    "dwell_rev_hd": 0,
+    "n_dwell": 167,
+    "max_accel": 0.3719,
+    "max_jerk": 6.001,
+    "max_rot_rate": 2.301,
+    "n_vel_spikes": 0,
+    "n_rot_spikes": 0
+   },
+   "dives": []
+  }
+ },
+ "heatmap": {
+  "n_block": 0,
+  "blocking": [],
+  "findings": [
+   "WARN HOOK_3S no caption on screen at 0.0 s (the reference starts with type, never an intro or a blank frame)",
+   "INFO HOOK_3S 1 camera move(s) in 0–3 s: 0.00→2.49s pan 0.00H zoom 1.70×",
+   "WARN HOOK_3S only 1 camera move(s) in 0–3 s (the reference makes 2–4; a static open is the reason a hook reads flat)",
+   "WARN HOOK_3S no off-map visual in 0–3 s (hex inset, rank badge, count-up row, strike, flag card or wordmark: one is required)",
+   "INFO DURATION 10.0s 60s: band 40–62s (ideal 60), hard ends 30/70 → legacy",
+   "WARN DURATION 10.0s — legacy 60 s-era cut; the channel's current format is 75–95 s (median 82)",
+   "WARN PLATE_SWAPS 0 plate(s) — in a 10s cut (needs ≥1: a plate change is the chapter signal)",
+   "WARN LOOP_RETURN the last 8s neither returns to the opening frame nor lands a punchline device (bible §4-4: the closing 10 s is a re-arrangement of what was seen, not new info)"
+  ],
+  "cam": {
+   "max_pan": 6.195780440747514e-07,
+   "max_zoom": 0.39993132383746577,
+   "jitter": {
+    "dwell_reversals": 0,
+    "dwell_rev_lon": 0,
+    "dwell_rev_lat": 0,
+    "dwell_rev_hd": 0,
+    "n_dwell": 137,
+    "max_accel": 0.0,
+    "max_jerk": 0.0,
+    "max_rot_rate": 0.0,
+    "n_vel_spikes": 0,
+    "n_rot_spikes": 0
+   },
+   "dives": [
+    [
+     3.6587,
+     6.5,
+     0.6061358035703157
+    ]
+   ]
+  }
+ },
+ "story": {
+  "n_block": 0,
+  "blocking": [],
+  "findings": [],
+  "cam": {}
+ },
+ "timeline": {
+  "n_block": 0,
+  "blocking": [],
+  "findings": [
+   "INFO HOOK_3S first caption at 0.00s",
+   "INFO HOOK_3S 2 camera move(s) in 0–3 s: 0.00→0.55s pan 0.00H zoom 1.12×, 0.55→2.40s pan 0.31H zoom 1.56×",
+   "WARN HOOK_3S no off-map visual in 0–3 s (hex inset, rank badge, count-up row, strike, flag card or wordmark: one is required)",
+   "INFO DURATION 10.0s 60s: band 40–62s (ideal 60), hard ends 30/70 → legacy",
+   "WARN DURATION 10.0s — legacy 60 s-era cut; the channel's current format is 75–95 s (median 82)",
+   "WARN PLATE_SWAPS 0 plate(s) — in a 10s cut (needs ≥1: a plate change is the chapter signal)",
+   "WARN LOOP_RETURN the last 8s neither returns to the opening frame nor lands a punchline device (bible §4-4: the closing 10 s is a re-arrangement of what was seen, not new info)"
+  ],
+  "cam": {
+   "max_pan": 0.3233464221908734,
+   "max_zoom": 0.3934584114405837,
+   "jitter": {
+    "dwell_reversals": 0,
+    "dwell_rev_lon": 0,
+    "dwell_rev_lat": 0,
+    "dwell_rev_hd": 0,
+    "n_dwell": 89,
+    "max_accel": 1.2327,
+    "max_jerk": 36.982,
+    "max_rot_rate": 2.531,
+    "n_vel_spikes": 0,
+    "n_rot_spikes": 0
+   },
+   "dives": []
+  }
+ },
+ "camera": {
+  "n_block": 0,
+  "blocking": [],
+  "findings": [
+   "INFO MUTE_OUTSIDE t=3.42s S in 0.176 / out 0.077 (ratio 0.44), V in 0.689 / out 0.202",
+   "WARN HOOK_3S no caption on screen at 0.0 s (the reference starts with type, never an intro or a blank frame)",
+   "INFO HOOK_3S 2 camera move(s) in 0–3 s: 0.00→1.48s pan 0.00H zoom 1.37×, 1.48→6.80s pan 0.36H zoom 3.11×",
+   "WARN HOOK_3S no off-map visual in 0–3 s (hex inset, rank badge, count-up row, strike, flag card or wordmark: one is required)",
+   "INFO DURATION 10.0s 60s: band 40–62s (ideal 60), hard ends 30/70 → legacy",
+   "WARN DURATION 10.0s — legacy 60 s-era cut; the channel's current format is 75–95 s (median 82)",
+   "WARN PLATE_SWAPS 0 plate(s) — in a 10s cut (needs ≥1: a plate change is the chapter signal)",
+   "WARN LOOP_RETURN the last 8s neither returns to the opening frame nor lands a punchline device (bible §4-4: the closing 10 s is a re-arrangement of what was seen, not new info)"
+  ],
+  "cam": {
+   "max_pan": 0.0,
+   "max_zoom": 0.32889024893017815,
+   "jitter": {
+    "dwell_reversals": 0,
+    "dwell_rev_lon": 0,
+    "dwell_rev_lat": 0,
+    "dwell_rev_hd": 0,
+    "n_dwell": 94,
+    "max_accel": 0.0,
+    "max_jerk": 0.0,
+    "max_rot_rate": 0.0,
+    "n_vel_spikes": 0,
+    "n_rot_spikes": 0
+   },
+   "dives": [
+    [
+     1.4798,
+     6.8,
+     1.1349799328389842
+    ]
+   ]
+  }
+ },
+ "wordmark": {
+  "n_block": 0,
+  "blocking": [],
+  "findings": [
+   "INFO WORDMARK 'wordmark' widest line 72% W, scale ×1.04, box 779×356 px",
+   "INFO WORDMARK 'wordmark' ink 53% of its box, mean |Δ| 77.0 at t=1.00s",
+   "INFO BLOOM t=4.05s bright-band lift 9.7%, dark-half lift 0.9%",
+   "WARN HOOK_3S no caption on screen at 0.0 s (the reference starts with type, never an intro or a blank frame)",
+   "INFO HOOK_3S 2 camera move(s) in 0–3 s: 0.00→0.55s pan 0.00H zoom 1.12×, 0.55→6.40s pan 0.05H zoom 3.82×",
+   "INFO HOOK_3S off-map visual: factory_wordmark",
+   "INFO DURATION 10.0s 60s: band 40–62s (ideal 60), hard ends 30/70 → legacy",
+   "WARN DURATION 10.0s — legacy 60 s-era cut; the channel's current format is 75–95 s (median 82)",
+   "WARN PLATE_SWAPS 0 plate(s) — in a 10s cut (needs ≥1: a plate change is the chapter signal)",
+   "INFO LOOP_RETURN punchline device in the last 8s: factory_wordmark"
+  ],
+  "cam": {
+   "max_pan": 0.0,
+   "max_zoom": 0.3280064692336193,
+   "jitter": {
+    "dwell_reversals": 0,
+    "dwell_rev_lon": 0,
+    "dwell_rev_lat": 0,
+    "dwell_rev_hd": 0,
+    "n_dwell": 106,
+    "max_accel": 0.0,
+    "max_jerk": 0.0,
+    "max_rot_rate": 0.0,
+    "n_vel_spikes": 0,
+    "n_rot_spikes": 0
+   },
+   "dives": [
+    [
+     0.55,
+     6.4,
+     1.3397743454849977
+    ]
+   ]
+  }
+ },
+ "devices": {
+  "n_block": 0,
+  "blocking": [],
+  "findings": [
+   "INFO ARCHIVE_CARD 'archive:hirohito_emperor_showa_1928.jpg' enters over 186 px, tilt -7°",
+   "INFO PLATE_STYLE sepia t=7.50s hd 7.2° mean |Δ| 60.1, mean V 0.42",
+   "INFO PLATE_STYLE sepia tone: warmth R−B 71, range p95−p5 136, tooth 3.7",
+   "WARN HOOK_3S no caption on screen at 0.0 s (the reference starts with type, never an intro or a blank frame)",
+   "INFO HOOK_3S 1 camera move(s) in 0–3 s: 0.00→2.49s pan 0.00H zoom 1.70×",
+   "WARN HOOK_3S only 1 camera move(s) in 0–3 s (the reference makes 2–4; a static open is the reason a hook reads flat)",
+   "INFO HOOK_3S off-map visual: factory_flagcard, factory_iconbubble",
+   "INFO DURATION 10.0s 60s: band 40–62s (ideal 60), hard ends 30/70 → legacy",
+   "WARN DURATION 10.0s — legacy 60 s-era cut; the channel's current format is 75–95 s (median 82)",
+   "INFO PLATE_SWAPS 1 plate change(s) ['sepia']",
+   "INFO LOOP_RETURN closing frame returns to the open (pan 0.00H, zoom 1.70×)"
+  ],
+  "cam": {
+   "max_pan": 0.0,
+   "max_zoom": 0.39993132383746577,
+   "jitter": {
+    "dwell_reversals": 0,
+    "dwell_rev_lon": 0,
+    "dwell_rev_lat": 0,
+    "dwell_rev_hd": 0,
+    "n_dwell": 224,
+    "max_accel": 0.0,
+    "max_jerk": 0.0,
+    "max_rot_rate": 0.0,
+    "n_vel_spikes": 0,
+    "n_rot_spikes": 0
+   },
+   "dives": []
+  }
+ },
+ "tier1": {
+  "n_block": 0,
+  "blocking": [],
+  "findings": [
+   "WARN BASEMAP_RES beat 'build_gap' hd=7.50° upsamples the 4096px world plate 22× — needs a regional plate",
+   "WARN BASEMAP_RES beat 'turn_measure' hd=8.20° upsamples the 4096px world plate 21× — needs a regional plate",
+   "WARN BASEMAP_RES beat 'contrast_rank' hd=7.60° upsamples the 4096px world plate 22× — needs a regional plate",
+   "INFO BASEMAP_RES 5 beats, worst build_gap hd=7.50° → 22× on world (crisp ≤8×, readable ≤16×; plates world)",
+   "INFO HEX_INSET 'truman_loc_1945.jpg' still card (no slide)",
+   "INFO PLATE_STYLE sepia t=36.35s hd 8.2° mean |Δ| 47.0, mean V 0.37",
+   "INFO PLATE_STYLE sepia tone: warmth R−B 64, range p95−p5 98, tooth 2.5",
+   "INFO PLATE_STYLE dark t=55.35s hd 7.4° mean |Δ| 43.0, mean V 0.08",
+   "INFO PLATE_STYLE blueprint t=73.05s hd 13.7° mean |Δ| 24.2, mean V 0.19",
+   "INFO HATCH_FILL 'Panama' 45° / 20 px / 3 px, covers 4.6% of frame",
+   "INFO HATCH_FILL 'Colombia' 45° / 24 px / 3 px, covers 32.8% of frame",
+   "INFO COUNTUP_PICTO 'countup:27%' 0→27%, row 0→3/10 filled, 78% W",
+   "INFO STRIKE_LABEL 'strike:Panama Canal' stroke 12 px over Canal (40% of the label)",
+   "INFO MEASURE_ARROW 'measure:99km' 209 px on screen, 64°, 99.2 km",
+   "INFO MEASURE_ARROW 'measure:99km' 125 px on screen, 64°, 99.2 km",
+   "INFO RANK_BADGE '#1' fs 64, leader 56 px, 1 swap(s)",
+   "INFO EMPHASIS 'emphasis:NO ROAD' role no, fs 170, 44% W",
+   "INFO HEX_INSET 'truman_loc_1945.jpg' w=470 px, border 22 px",
+   "INFO LEADER_LABEL 'Darien' leader 120 px, fs 84",
+   "INFO LEADER_LABEL 'Darien' leader 120 px, fs 84",
+   "INFO HOOK_3S first caption at 0.00s",
+   "INFO HOOK_3S 3 camera move(s) in 0–3 s: 0.00→0.84s pan 0.07H zoom 1.11×, 0.84→1.66s pan 0.12H zoom 1.17×, 1.66→2.61s pan 0.05H zoom 1.06×",
+   "INFO HOOK_3S off-map visual: factory_archive",
+   "INFO DURATION 82.0s 80s: band 75–95s (ideal 82), hard ends 60/114 → in",
+   "INFO PLATE_SWAPS 3 plate change(s) ['sepia', 'dark', 'blueprint']",
+   "INFO LOOP_RETURN closing frame returns to the open (pan 0.00H, zoom 1.45×)",
+   "INFO TRANSITION beat 'build_gap' (glide, build): glide 2.58s, pan 0.05H, zoom 0.58×",
+   "INFO TRANSITION beat 'turn_measure' (snap, twist): snap 0.55s, pan 0.04H, zoom 1.09×",
+   "INFO TRANSITION beat 'contrast_rank' (cut, build): snap 0.55s, pan 0.03H, zoom 0.93×",
+   "INFO TRANSITION beat 'close_same_point' (glide, close): glide 2.76s, pan 0.05H, zoom 1.80×"
+  ],
+  "cam": {
+   "max_pan": 0.20296467885877242,
+   "max_zoom": 0.39994723774668284,
+   "jitter": {
+    "dwell_reversals": 0,
+    "dwell_rev_lon": 0,
+    "dwell_rev_lat": 0,
+    "dwell_rev_hd": 0,
+    "n_dwell": 2189,
+    "max_accel": 0.6955,
+    "max_jerk": 18.329,
+    "max_rot_rate": 12.133,
+    "n_vel_spikes": 0,
+    "n_rot_spikes": 0
+   },
+   "dives": []
+  }
+ }
+}

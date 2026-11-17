@@ -1,0 +1,125 @@
+{
+ "cases": [
+  {
+   "case": "WORDMARK_SERIF (sans hook)",
+   "expect": "WORDMARK_SERIF",
+   "fired": true,
+   "finding": "WORDMARK_SERIF wordmark 'wordmark' asks for font 'montserrat' which is not in assets/fonts (OFL set)"
+  },
+  {
+   "case": "WORDMARK_SIZE (54 px)",
+   "expect": "WORDMARK_SIZE",
+   "fired": true,
+   "finding": "WORDMARK_SIZE 'wordmark' widest line is 12% W (needs ≥42% — this is the hook, not a label)"
+  },
+  {
+   "case": "WORDMARK_WORDS (16 words)",
+   "expect": "WORDMARK_WORDS",
+   "fired": true,
+   "finding": "WORDMARK_WORDS 'wordmark' is 15 words (cap 12)"
+  },
+  {
+   "case": "WORDMARK_CAPTION (over the band)",
+   "expect": "WORDMARK_CAPTION",
+   "fired": true,
+   "finding": "WORDMARK_CAPTION 'wordmark' overlaps the caption band (1359–1370 px)"
+  },
+  {
+   "case": "TILT_LABEL (tilted pill)",
+   "expect": "TILT_LABEL",
+   "fired": true,
+   "finding": "TILT_LABEL 'Korea' is a tilted pill card — a tilted label is set as map type (style='text')"
+  },
+  {
+   "case": "TILT_LABEL (2° = not tilted)",
+   "expect": "TILT_LABEL",
+   "fired": true,
+   "finding": "TILT_LABEL 'Korea' is 2° (band 8–42°)"
+  },
+  {
+   "case": "TILT_LABEL (two at once)",
+   "expect": "TILT_LABEL",
+   "fired": true,
+   "finding": "TILT_LABEL 2 tilted labels in one clip (cap 1)"
+  },
+  {
+   "case": "ICON_BUBBLE (d 220)",
+   "expect": "ICON_BUBBLE",
+   "fired": true,
+   "finding": "ICON_BUBBLE 'icon:balance_scale' d=220 px outside 90–150"
+  },
+  {
+   "case": "ICON_BUBBLE (icon not in library)",
+   "expect": "ICON_BUBBLE",
+   "fired": true,
+   "finding": "ICON_BUBBLE 'icon:gavel_that_does_not_exist' icon 'gavel_that_does_not_exist' is not in assets/icons (fluent_color/system/props)"
+  },
+  {
+   "case": "ICON_BUBBLE (9 px bar)",
+   "expect": "ICON_BUBBLE",
+   "fired": true,
+   "finding": "ICON_BUBBLE 'icon:scroll' stand stroke 9 px (2–5 px; a leader is a hairline, not a bar)"
+  },
+  {
+   "case": "FLAG_CARD (no fill)",
+   "expect": "FLAG_CARD",
+   "fired": true,
+   "finding": "FLAG_CARD 'South Korea' has no visible fill of the same country (a card alone is the NO_FLAG_CARD defect)"
+  },
+  {
+   "case": "FLAG_CARD (w 320)",
+   "expect": "FLAG_CARD",
+   "fired": true,
+   "finding": "FLAG_CARD 'South Korea' w=320 px outside 108–195"
+  },
+  {
+   "case": "BLOOM (strength 0)",
+   "expect": "BLOOM has no visible effect",
+   "fired": true,
+   "finding": "BLOOM has no visible effect on the bright band (0.1% < 1.5%) at t=5.05s"
+  },
+  {
+   "case": "BLOOM (global lift)",
+   "expect": "BLOOM covers",
+   "fired": true,
+   "finding": "BLOOM covers 100% of the frame at threshold 0.05 — that is a global lift, not a highlight bloom (cap 70%)"
+  },
+  {
+   "case": "PLATE_STYLE (not a plate)",
+   "expect": "PLATE_STYLE",
+   "fired": true,
+   "finding": "PLATE_STYLE 'satellite' is not a registered plate ('sand', 'sepia', 'blueprint')"
+  },
+  {
+   "case": "PLATE_STYLE (hd 1.2° WARN)",
+   "expect": "WARN PLATE_STYLE",
+   "fired": true,
+   "finding": "WARN PLATE_STYLE sand at hd 1.2° — the 50m coast becomes an illustration below 6°"
+  },
+  {
+   "case": "ARCHIVE_CARD (no image)",
+   "expect": "ARCHIVE_CARD",
+   "fired": true,
+   "finding": "ARCHIVE_CARD 'not_a_library_photo.jpg' is not a library image (assets/portraits, assets/graphics)"
+  },
+  {
+   "case": "ARCHIVE_CARD (pops in)",
+   "expect": "slides only",
+   "fired": true,
+   "finding": "ARCHIVE_CARD 'archive:hirohito_emperor_showa_1928.jpg' slides only 0 px (needs ≥30 — a card that pops in is a sticker, not an archive photo)"
+  },
+  {
+   "case": "ARCHIVE_CARD (tilt 40°)",
+   "expect": "ARCHIVE_CARD",
+   "fired": true,
+   "finding": "ARCHIVE_CARD tilt -40° (cap 16°)"
+  },
+  {
+   "case": "FONT_LICENSE (unregistered face)",
+   "expect": "FONT_LICENSE",
+   "fired": true,
+   "finding": "FONT_LICENSE /tmp/SomeRandom-Unlicensed.ttf is not in ASSET_LICENSES.json / assets/fonts/index.json (record source + licence first)"
+  }
+ ],
+ "failures": []
+}

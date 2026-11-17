@@ -1,0 +1,690 @@
+{
+ "id": "incheon_1950",
+ "title": "Inchon · the tide that decided Korea",
+ "title_ko": "인천상륙작전 1950 (80초 포맷)",
+ "playlist": "geoglobetales",
+ "story_type": "military",
+ "format": "80s",
+ "total": 82.0,
+ "basemap_ref": "ref4",
+ "camera": "living",
+ "story": "A line splits the peninsula, a front runs south, and one landing behind it turns the war: 75,000 troops, 261 ships and a 32-foot tide at Inchon.",
+ "reference": {
+  "ref_shot": "ref4 f_0055/f_0121 grammar (hook dive, target rings, hero arrow, count grid, tide inset) | 2026-11-15 latest-Shorts devices: serif WordmarkHook at the hook (UK X4xOSvcREyI t≈0-8, now on the top layer so the hatch and coastline cannot cut it), hexagon archive portrait over the hook (27 Years 0.2 s — MacArthur, NARA 6233761 PD), hatched fill on the divided peninsula (Spain f3DnZlduEoE 0.84), KineticEmphasis in the role red (Spain 1.65), LeaderLabel at a place name (Diomede 28.1), plate swaps dark→sepia as the chapter signal (Spain 10.0), measure arrow across the flank (27 Years 55.1) cut at the caption band.",
+  "not_applicable": [
+   "network: the fronts here are a single advancing edge (FrontLine + CurvedArrow grammar), not a node/link strike network"
+  ]
+ },
+ "color_grade": "ref4_natural",
+ "beats": [
+  {
+   "id": "hook_split",
+   "role": "hook",
+   "shot_type": "hook",
+   "t0": 0.0,
+   "t1": 6.4,
+   "focus": {
+    "lon": 127.2,
+    "lat": 38.3,
+    "hd": 8.4
+   },
+   "line": "two Koreas, one line",
+   "caption": "two Koreas, one line",
+   "narration": "One line splits this peninsula in two.",
+   "transition": "glide",
+   "cam_shots": [
+    {
+     "t": 0.2,
+     "lon": 127.2,
+     "lat": 38.3,
+     "hd": 6.048
+    },
+    {
+     "t": 0.9,
+     "lon": 127.536,
+     "lat": 38.09,
+     "hd": 6.72
+    },
+    {
+     "t": 1.8,
+     "lon": 126.864,
+     "lat": 38.51,
+     "hd": 7.896
+    },
+    {
+     "t": 2.7,
+     "lon": 127.2,
+     "lat": 38.3,
+     "hd": 8.4
+    }
+   ],
+   "modules": [
+    {
+     "engine": "hatched_fill",
+     "country": "North Korea",
+     "col": [
+      193,
+      28,
+      18
+     ],
+     "spacing": 20,
+     "width": 3,
+     "angle": 45,
+     "alpha": 0.62,
+     "outline_w": 6
+    },
+    {
+     "engine": "hex_inset",
+     "src": "macarthur_nara_6233761_cut.png",
+     "w": 420,
+     "xy": [
+      762,
+      330
+     ],
+     "frame": 20,
+     "tilt": -3.0,
+     "a": 0.25,
+     "b": 5.6
+    },
+    {
+     "engine": "wordmark",
+     "text": "Korea\nDivided",
+     "fs": 135,
+     "lon": 127.62,
+     "lat": 38.12,
+     "hd_ref": 8.4,
+     "font": "playfair_black",
+     "glow": 14,
+     "dur": 3.6,
+     "layer": "top"
+    },
+    {
+     "engine": "emphasis",
+     "text": "SPLIT",
+     "fs": 220,
+     "role": "neutral",
+     "lon": null,
+     "lat": null,
+     "xy": [
+      540,
+      620
+     ],
+     "rotate": -7,
+     "dur": 1.3,
+     "stroke": 12,
+     "stroke_col": [
+      12,
+      14,
+      18
+     ]
+    },
+    {
+     "engine": "bloom",
+     "radius": 18,
+     "strength": 0.7,
+     "threshold": 0.55,
+     "dur": 3.6
+    }
+   ]
+  },
+  {
+   "id": "parallel",
+   "role": "build",
+   "shot_type": "measure",
+   "t0": 6.4,
+   "t1": 11.6,
+   "focus": {
+    "lon": 127.45,
+    "lat": 38.1,
+    "hd": 5.2
+   },
+   "line": "the 38th parallel",
+   "caption": "the 38th parallel",
+   "narration": "The 38th parallel is the line they agreed on.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "boundary",
+     "action": "tint",
+     "rings": "North Korea",
+     "faction": "red",
+     "alpha": 0.28,
+     "outline": 0,
+     "border_pins": false
+    },
+    {
+     "engine": "caliper",
+     "action": "show",
+     "a_ll": [
+      126.15,
+      38.0
+     ],
+     "b_ll": [
+      128.75,
+      38.0
+     ],
+     "text": "38 N",
+     "fs": 46
+    },
+    {
+     "engine": "maplabel",
+     "action": "show",
+     "text": "North Korea",
+     "lon": 126.95,
+     "lat": 40.1,
+     "fs": 44
+    }
+   ]
+  },
+  {
+   "id": "front_south",
+   "role": "build",
+   "shot_type": "front",
+   "t0": 11.6,
+   "t1": 17.6,
+   "focus": {
+    "lon": 128.05,
+    "lat": 36.7,
+    "hd": 4.2
+   },
+   "line": "the front runs south",
+   "caption": "the front runs south",
+   "narration": "By August the front has run south to one port.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "boundary",
+     "action": "front",
+     "path": [
+      [
+       127.0,
+       37.55
+      ],
+      [
+       127.4,
+       36.85
+      ],
+      [
+       127.85,
+       36.15
+      ],
+      [
+       128.45,
+       35.6
+      ],
+      [
+       129.0,
+       35.25
+      ]
+     ],
+     "emblem": "star",
+     "marker_d": 56,
+     "spacing": 92,
+     "rows": 1
+    }
+   ]
+  },
+  {
+   "id": "troops",
+   "role": "build",
+   "shot_type": "count",
+   "t0": 17.6,
+   "t1": 22.8,
+   "focus": {
+    "lon": 127.6,
+    "lat": 37.2,
+    "hd": 3.8
+   },
+   "line": "75,000 troops",
+   "caption": "men for one landing",
+   "narration": "Seventy-five thousand men are assembled for a landing.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "count",
+     "action": "show",
+     "n": 42,
+     "cell": 44,
+     "icon": "assets/icons/silhouette/soldier_white.png",
+     "aspect": 1.0
+    },
+    {
+     "engine": "countup",
+     "action": "show",
+     "value": 75000,
+     "suffix": "",
+     "label": "troops",
+     "fs": 168,
+     "lon": 127.4,
+     "lat": 37.05,
+     "col": [
+      202,
+      167,
+      54
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pusan",
+   "role": "build",
+   "shot_type": "rings",
+   "t0": 22.8,
+   "t1": 28.0,
+   "focus": {
+    "lon": 129.0,
+    "lat": 35.3,
+    "hd": 4.2
+   },
+   "line": "Pusan, the last port",
+   "caption": "Pusan, the last port",
+   "narration": "Pusan is the last port still held in the south.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "rings",
+     "action": "show",
+     "outer_px": 400,
+     "n": 3,
+     "lon": 129.05,
+     "lat": 35.2
+    }
+   ]
+  },
+  {
+   "id": "ships",
+   "role": "build",
+   "shot_type": "prop",
+   "t0": 28.0,
+   "t1": 34.0,
+   "focus": {
+    "lon": 126.55,
+    "lat": 37.25,
+    "hd": 2.3
+   },
+   "line": "261 ships",
+   "caption": "everything afloat",
+   "narration": "Two hundred and sixty-one ships sail north.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "count",
+     "action": "show",
+     "n": 24,
+     "cell": 44,
+     "icon": "assets/icons/silhouette/ship_white.png",
+     "aspect": 1.0,
+     "origin": [
+      90,
+      660
+     ]
+    },
+    {
+     "engine": "prop",
+     "action": "show",
+     "name": "battleship",
+     "lon": null,
+     "lat": null,
+     "w": 210,
+     "yaw": 45,
+     "x": 340,
+     "y": 1160
+    },
+    {
+     "engine": "countup",
+     "action": "show",
+     "value": 261,
+     "suffix": "",
+     "label": "ships",
+     "fs": 176,
+     "lon": null,
+     "lat": null,
+     "col": [
+      202,
+      167,
+      54
+     ],
+     "xy": [
+      300,
+      500
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wolmido",
+   "role": "build",
+   "shot_type": "cut",
+   "t0": 34.0,
+   "t1": 39.2,
+   "focus": {
+    "lon": 126.62,
+    "lat": 37.48,
+    "hd": 1.35
+   },
+   "line": "Wolmido mudflats",
+   "caption": "Wolmido mudflats",
+   "narration": "The landing beaches at Wolmido are mudflats at low water.",
+   "transition": "snap",
+   "modules": [
+    {
+     "engine": "rings",
+     "action": "show",
+     "outer_px": 380,
+     "n": 3,
+     "lon": 126.6,
+     "lat": 37.48
+    },
+    {
+     "engine": "leader_label",
+     "text": "Wolmido",
+     "lon": 126.6,
+     "lat": 37.48,
+     "fs": 92,
+     "dy": -170
+    }
+   ]
+  },
+  {
+   "id": "tide",
+   "role": "twist",
+   "shot_type": "inset",
+   "t0": 39.2,
+   "t1": 44.4,
+   "focus": {
+    "lon": 126.62,
+    "lat": 37.48,
+    "hd": 1.3
+   },
+   "line": "32 feet of tide",
+   "caption": "the tide decides",
+   "narration": "Inchon has thirty-two feet of tide.",
+   "transition": "snap",
+   "modules": [
+    {
+     "engine": "tide",
+     "action": "show",
+     "lon": 126.58,
+     "lat": 37.45,
+     "d": 470,
+     "level": 0.68,
+     "label": "32 ft",
+     "rise": 1.4
+    },
+    {
+     "engine": "road_sign",
+     "top": "HIGH WATER",
+     "bottom": "LOW WATER",
+     "w": 300
+    }
+   ]
+  },
+  {
+   "id": "landing",
+   "role": "twist",
+   "shot_type": "cut",
+   "t0": 44.4,
+   "t1": 49.6,
+   "focus": {
+    "lon": 126.66,
+    "lat": 37.47,
+    "hd": 1.3
+   },
+   "line": "September 15, 1950",
+   "caption": "the tide turns",
+   "narration": "On the fifteenth of September, the tide turns for them.",
+   "transition": "cut",
+   "modules": [
+    {
+     "engine": "explosion",
+     "action": "show",
+     "r": 150,
+     "lon": 126.66,
+     "lat": 37.46
+    },
+    {
+     "engine": "timeline",
+     "action": "set_year",
+     "date": "1950-09-15",
+     "lon": 126.66,
+     "lat": 37.46
+    }
+   ]
+  },
+  {
+   "id": "supply_cut",
+   "role": "twist",
+   "shot_type": "arrow",
+   "t0": 49.6,
+   "t1": 54.8,
+   "focus": {
+    "lon": 126.8,
+    "lat": 37.5,
+    "hd": 1.25
+   },
+   "line": "supply lines cut",
+   "caption": "supply lines cut",
+   "narration": "Behind the front, every supply line is cut.",
+   "transition": "snap",
+   "modules": [
+    {
+     "engine": "arrow",
+     "action": "show",
+     "a_ll": [
+      126.5,
+      37.4
+     ],
+     "b_ll": [
+      126.98,
+      37.57
+     ],
+     "bulge": -0.18,
+     "stroke": 28
+    },
+    {
+     "engine": "emphasis",
+     "text": "CUT",
+     "fs": 230,
+     "role": "no",
+     "lon": null,
+     "lat": null,
+     "xy": [
+      540,
+      520
+     ],
+     "rotate": -7,
+     "sub": "no supply"
+    }
+   ]
+  },
+  {
+   "id": "seoul",
+   "role": "build",
+   "shot_type": "rings",
+   "t0": 54.8,
+   "t1": 60.0,
+   "focus": {
+    "lon": 126.99,
+    "lat": 37.56,
+    "hd": 2.25
+   },
+   "line": "the capital is back",
+   "caption": "the capital is back",
+   "narration": "Thirteen days later Seoul is taken back.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "rings",
+     "action": "show",
+     "outer_px": 360,
+     "n": 3,
+     "lon": 126.98,
+     "lat": 37.57
+    },
+    {
+     "engine": "maplabel",
+     "action": "show",
+     "text": "Seoul",
+     "lon": 126.98,
+     "lat": 37.57,
+     "fs": 44,
+     "dxy": [
+      0,
+      -230
+     ]
+    },
+    {
+     "engine": "countup",
+     "action": "show",
+     "value": 13,
+     "suffix": "",
+     "label": "days",
+     "fs": 150,
+     "xy": [
+      350,
+      760
+     ],
+     "col": [
+      202,
+      167,
+      54
+     ],
+     "lon": null,
+     "lat": null
+    }
+   ]
+  },
+  {
+   "id": "coast",
+   "role": "twist",
+   "shot_type": "arrow",
+   "t0": 60.0,
+   "t1": 66.5,
+   "focus": {
+    "lon": 126.9,
+    "lat": 36.9,
+    "hd": 4.05
+   },
+   "line": "around the coast",
+   "caption": "around the coast",
+   "narration": "The fleet has come around the peninsula, not through it.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "arrow",
+     "action": "show",
+     "a_ll": [
+      125.55,
+      34.9
+     ],
+     "b_ll": [
+      126.42,
+      37.35
+     ],
+     "bulge": 0.12,
+     "stroke": 26
+    },
+    {
+     "engine": "leader_label",
+     "text": "Inchon",
+     "lon": 126.62,
+     "lat": 37.46,
+     "fs": 88,
+     "dy": -150
+    }
+   ]
+  },
+  {
+   "id": "measure",
+   "role": "close",
+   "shot_type": "measure",
+   "t0": 66.5,
+   "t1": 74.0,
+   "focus": {
+    "lon": 127.7,
+    "lat": 36.08,
+    "hd": 7.29
+   },
+   "line": "behind the front",
+   "caption": "behind the front",
+   "narration": "The landing comes from behind the front, from the sea.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "plate",
+     "style": "dark",
+     "t1": 74.2
+    },
+    {
+     "engine": "measure_arrow",
+     "p0": [
+      129.05,
+      35.2
+     ],
+     "p1": [
+      126.6,
+      37.48
+     ],
+     "text": "auto",
+     "w": 8,
+     "label_fs": 58
+    }
+   ]
+  },
+  {
+   "id": "loop_close",
+   "role": "close",
+   "shot_type": "hook",
+   "t0": 74.0,
+   "t1": 82.0,
+   "focus": {
+    "lon": 127.2,
+    "lat": 38.3,
+    "hd": 8.4
+   },
+   "line": "two Koreas, one line",
+   "caption": "two Koreas, one line",
+   "narration": "Two Koreas, one line, and one landing turns it.",
+   "transition": "glide",
+   "modules": [
+    {
+     "engine": "plate",
+     "style": "sepia",
+     "relief": 0.32,
+     "paper": 1.0,
+     "fibers": 0.55
+    },
+    {
+     "engine": "countryfill",
+     "action": "show",
+     "country": "North Korea",
+     "mode": "tint",
+     "alpha": 0.55,
+     "col": [
+      193,
+      28,
+      18
+     ]
+    },
+    {
+     "engine": "wordmark",
+     "text": "Korea\nDivided",
+     "fs": 135,
+     "lon": 127.62,
+     "lat": 38.12,
+     "hd_ref": 8.4,
+     "font": "playfair_black",
+     "reline": "North Korea",
+     "glow": 14,
+     "dur": 7.8,
+     "layer": "top"
+    },
+    {
+     "engine": "clouds",
+     "action": "show",
+     "preset": "light_edge"
+    }
+   ]
+  }
+ ]
+}

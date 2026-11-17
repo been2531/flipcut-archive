@@ -1,0 +1,303 @@
+{
+  "lines": [
+    [
+      "히어로 화살표 스트로크",
+      "28 px",
+      "26–30 ✓",
+      true
+    ],
+    [
+      "화살표 색",
+      "(251, 215, 2)",
+      "(251,215,2) ✓",
+      true
+    ],
+    [
+      "화살표 그림자",
+      "{'dx': 6, 'dy': 6, 'alpha': 190, 'blur': 1.2}",
+      "6px·α≥180",
+      true
+    ],
+    [
+      "화살촉 배율",
+      "2.2×",
+      "≥2.2×",
+      true
+    ],
+    [
+      "화살표 면적(단독 렌더 픽셀)",
+      "13,912 px²",
+      "≥10,000",
+      true
+    ],
+    [
+      "화살표 면적(가려진 프레임)",
+      "8,049 px²",
+      "참고(폭발·캡션 가림)",
+      true
+    ],
+    [
+      "화살표 추정 면적",
+      "16,259 px²",
+      "≥10,000",
+      true
+    ],
+    [
+      "전선 디스크",
+      "50 px × 2열",
+      "2열 40–70px",
+      true
+    ],
+    [
+      "스팀롤 길이",
+      "6.2 s",
+      "≥2 s",
+      true
+    ],
+    [
+      "리딩 엣지 글로우",
+      "11 px",
+      "8–14 px",
+      true
+    ],
+    [
+      "히어로 프롭",
+      "216 px (20.0 %W)",
+      "18–22 %W",
+      true
+    ],
+    [
+      "프롭 출처",
+      "models3d / pp_warship_y045.png",
+      "models3d·extrude·props",
+      true
+    ],
+    [
+      "프롭 각도",
+      "yaw 45.0°",
+      "y000/y045/y090",
+      true
+    ],
+    [
+      "폭발",
+      "312 px (28.9 %W) · plates 14",
+      "≥15 %W · blasts 시퀀스",
+      true
+    ],
+    [
+      "조수 게이지(인셋 디스크)",
+      "470 px · ring 10",
+      "420–520 · 8–12",
+      true
+    ],
+    [
+      "금지 스탬프 / 도로서명",
+      "d 200 · ring 18 / w 300",
+      "180–220·18 / 200–360",
+      true
+    ],
+    [
+      "QC blocking",
+      "0 건 (+ WARN 0)",
+      "0 건",
+      true
+    ],
+    [
+      "ASSET_REUSE blocking",
+      "0 건",
+      "0 건",
+      true
+    ]
+  ],
+  "tactical": {
+    "front": {
+      "marker_d": 50,
+      "rows": 2,
+      "spacing": 86,
+      "steamroll": [
+        1.2,
+        7.4
+      ],
+      "steam_s": 6.2,
+      "edge_px": 11,
+      "edge_at": 0.92
+    },
+    "arrows": [
+      {
+        "txt": "hero_arrow",
+        "stroke": 28,
+        "hero": true,
+        "col": [
+          251,
+          215,
+          2
+        ],
+        "shadow": {
+          "dx": 6,
+          "dy": 6,
+          "alpha": 190,
+          "blur": 1.2
+        },
+        "head_mult": 2.2,
+        "area_px": 16259
+      },
+      {
+        "txt": "support_arrow",
+        "stroke": 26,
+        "hero": false,
+        "col": [
+          255,
+          214,
+          120
+        ],
+        "shadow": {
+          "dx": 6,
+          "dy": 6,
+          "alpha": 190,
+          "blur": 1.2
+        },
+        "head_mult": 2.2,
+        "area_px": 2447
+      }
+    ],
+    "blasts": [
+      {
+        "r": 85,
+        "d_px": 204,
+        "d_pct": 18.9,
+        "plates": 14,
+        "impact": true
+      }
+    ]
+  },
+  "tactical_t42": {
+    "front": {
+      "marker_d": 50,
+      "rows": 2,
+      "spacing": 86,
+      "steamroll": [
+        1.2,
+        7.4
+      ],
+      "steam_s": 6.2,
+      "edge_px": 11,
+      "edge_at": 0.47
+    },
+    "arrows": [
+      {
+        "txt": "hero_arrow",
+        "stroke": 28,
+        "hero": true,
+        "col": [
+          251,
+          215,
+          2
+        ],
+        "shadow": {
+          "dx": 6,
+          "dy": 6,
+          "alpha": 190,
+          "blur": 1.2
+        },
+        "head_mult": 2.2,
+        "area_px": 16259
+      },
+      {
+        "txt": "support_arrow",
+        "stroke": 26,
+        "hero": false,
+        "col": [
+          255,
+          214,
+          120
+        ],
+        "shadow": {
+          "dx": 6,
+          "dy": 6,
+          "alpha": 190,
+          "blur": 1.2
+        },
+        "head_mult": 2.2,
+        "area_px": 2447
+      }
+    ],
+    "blasts": [
+      {
+        "r": 85,
+        "d_px": 204,
+        "d_pct": 18.9,
+        "plates": 14,
+        "impact": true
+      }
+    ]
+  },
+  "props": {
+    "props": [
+      {
+        "name": "carrier",
+        "w": 216,
+        "yaw": 45.0,
+        "hero": true,
+        "w_pct": 20.0,
+        "family": "models3d",
+        "file": "pp_warship_y045.png",
+        "box": [
+          216,
+          208
+        ]
+      },
+      {
+        "name": "tank",
+        "w": 205,
+        "yaw": 90.0,
+        "hero": true,
+        "w_pct": 18.98,
+        "family": "models3d",
+        "file": "pp_tank_y090.png",
+        "box": [
+          205,
+          190
+        ]
+      }
+    ],
+    "blasts": [
+      {
+        "r": 130,
+        "d_px": 312,
+        "d_pct": 28.9,
+        "plates": 14,
+        "impact": true
+      }
+    ],
+    "tide": {
+      "d": 470,
+      "ring": 10,
+      "level": 0.62,
+      "label": "32 ft"
+    },
+    "stamp": {
+      "d": 200,
+      "ring": 18
+    },
+    "roadsign": {
+      "w": 300
+    },
+    "chrome_moves": [
+      [
+        "factory_roadsign",
+        "road_sign",
+        [
+          842.4,
+          980.0
+        ],
+        [
+          842.4,
+          509.7
+        ]
+      ]
+    ]
+  },
+  "hero_area_measured": 8049,
+  "hero_area_glyph": 13912,
+  "findings": []
+}

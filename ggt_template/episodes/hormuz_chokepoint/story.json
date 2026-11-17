@@ -1,0 +1,152 @@
+{
+  "id": "hormuz_chokepoint",
+  "title": "Hormuz · the 39 km gate",
+  "title_ko": "호르무즈 해협 (파이프라인 스틸 검증)",
+  "playlist": "geoglobetales",
+  "story_type": "military",
+  "total": 36.0,
+  "basemap_ref": "ref4",
+  "story": "Every barrel leaving the Gulf for Suez, the Cape or East Asia passes one 39 km channel. Three EIA routes converge on it; a single hit closes it.",
+  "reference": {
+    "ref_shot": "ref4 f_0055/f_0121 grammar",
+    "not_applicable": [
+      "portraits: no licensed portrait for this subject in assets/portraits (Hirohito/Truman only), so no medallion",
+      "extrude: the hero prop resolves from models3d/props (cargo_ship), the same family resolve_prop prefers for 3D hero props"
+    ]
+  },
+  "beats": [
+    {
+      "id": "hook_gate",
+      "role": "hook",
+      "t0": 0.0,
+      "t1": 8.0,
+      "shot_type": "rings",
+      "focus": {
+        "lon": 56.35,
+        "lat": 26.55,
+        "hd": 20.0
+      },
+      "line": "one fifth of world oil",
+      "caption": "one fifth of world oil",
+      "narration": "One fifth of the world's oil leaves through this strait.",
+      "modules": [
+        {
+          "engine": "rings",
+          "action": "show",
+          "outer_px": 420,
+          "n": 3
+        },
+        {
+          "engine": "timeline",
+          "action": "set_year",
+          "date": "2024",
+          "outer_px": 420
+        }
+      ]
+    },
+    {
+      "id": "build_routes",
+      "role": "build",
+      "t0": 8.0,
+      "t1": 18.0,
+      "shot_type": "flow",
+      "focus": {
+        "lon": 53.5,
+        "lat": 25.6,
+        "hd": 38.0
+      },
+      "line": "three routes one gate",
+      "caption": "three routes one gate",
+      "narration": "Three tanker routes share the same gate.",
+      "modules": [
+        {
+          "engine": "flow",
+          "action": "show",
+          "year": 2024,
+          "highlight": "hormuz",
+          "routes": [
+            "gulf_to_suez",
+            "gulf_to_cape",
+            "gulf_to_east_asia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "twist_hit",
+      "role": "twist",
+      "t0": 18.0,
+      "t1": 27.0,
+      "shot_type": "cut",
+      "focus": {
+        "lon": 56.1,
+        "lat": 26.4,
+        "hd": 20.0
+      },
+      "line": "one tanker closes it",
+      "caption": "one tanker closes it",
+      "narration": "One tanker is enough to close it.",
+      "modules": [
+        {
+          "engine": "prop",
+          "action": "show",
+          "name": "cargo_ship",
+          "lon": 56.62,
+          "lat": 26.05,
+          "w": 216,
+          "yaw": 45
+        },
+        {
+          "engine": "explosion",
+          "action": "show",
+          "r": 120,
+          "lon": 56.3,
+          "lat": 26.52
+        },
+        {
+          "engine": "stamp",
+          "action": "show",
+          "d": 190,
+          "lon": 55.52,
+          "lat": 25.72
+        }
+      ]
+    },
+    {
+      "id": "close_gate",
+      "role": "close",
+      "t0": 27.0,
+      "t1": 36.0,
+      "shot_type": "rings",
+      "focus": {
+        "lon": 56.35,
+        "lat": 26.55,
+        "hd": 30.0,
+        "dive_through": true
+      },
+      "line": "the world pays",
+      "caption": "the world pays",
+      "narration": "And the price is paid everywhere else.",
+      "modules": [
+        {
+          "engine": "rings",
+          "action": "show",
+          "outer_px": 420,
+          "n": 3
+        },
+        {
+          "engine": "timeline",
+          "action": "set_year",
+          "date": "2024",
+          "outer_px": 420
+        }
+      ]
+    }
+  ],
+  "cut": {
+    "id": "hormuz",
+    "t": 20.8,
+    "on_word": "hit"
+  },
+  "color_grade": "ref4_natural"
+}
