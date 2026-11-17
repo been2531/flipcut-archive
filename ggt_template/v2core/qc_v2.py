@@ -649,11 +649,10 @@ def gate_mix(path):
 # Each one is now measured on the real compositor, not on the story file.
 
 def _alpha_of(it, t):
-    import comp
+    import border as _border
     ov, (a, b) = it["ov"], it["win"]
-    al = comp._fade_in(t, a, float(ov.get("fade_in", 0.15)))
-    if b is not None:
-        al *= comp._fade_out(t, b, 0.18)
+    al, _born, _held = _border.stage_alpha(
+        t, a, b, it.get("stage"), fade_in=float(ov.get("fade_in", 0.15)))
     return al
 
 
@@ -676,8 +675,8 @@ def subject_visible(story, tl, cam_obj, t):
         k = it["ov"]["kind"]
         if k not in autodirect.SUBJECT_KINDS or "box" not in it or _alpha_of(it, t) < 0.5:
             continue
-        if k in ("route", "measure"):
-            pts = [c(float(x), float(y)) for x, y in it["ov"]["pts"]]
+        if k in ("route", "measure", "border", "split"):
+            pts = [c(float(x), float(y)) for x, y in (it["ov"].get("pts") or it["ov"].get("line") or [])]
             if any(0 <= x <= 1080 and 0 <= y <= 1920 for x, y in pts) or len(pts) > 1:
                 xs, ys = [p[0] for p in pts], [p[1] for p in pts]
                 if _on_screen_box((min(xs), min(ys), max(xs), max(ys))):
@@ -884,6 +883,7 @@ def main():
         gate_number_context(story),
         premium_props.gate_prop_density(story, tl, cam), premium_props.gate_prop_quality(story),
         __import__("number_clear").gate_number_clear(story, tl, cam),
+        *__import__("border").gates(story, tl),
     ]
     ok = sum(1 for g in gates if g["ok"])
     diag = {}

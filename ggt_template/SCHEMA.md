@@ -197,3 +197,34 @@
 - beat `tts` — pronunciation respelling with the same words as `say` (`Seoul` -> `Soul`); captions/alignment keep `say`.
 - Alignment: Whisper digits the script spells out (`230` vs `two hundred and thirty`) are expanded before matching,
   and when the long-form pass matches < 90 % of words, takes are transcribed one by one and the better alignment wins.
+
+## Border devices (Märket / Cyprus, 2026-11-17)
+
+These live in `v2core/border.py`. They are generic: a story passes points and colours.
+
+| kind | required | optional | what it does |
+|---|---|---|---|
+| `border` | `pts` (≥2 lon/lat) | `reveal` (s), `w`, `col`, `dash` ([on, off] px, or fractions of W if < 4), `flow`, `stations` [[lon,lat]], `ends` | The line **draws on** with smootherstep. Stations light only once the pen reaches them. `flow` runs a bright packet along the drawn part (a pipeline, not a static mesh). |
+| `split` | `region`, `line` (≥2) | `a_col`, `b_col`, `alpha`, `ease`, `reveal`, `hatch` (`"a"` or `"b"`), `hatch_col`, `flip`, `line_col`, `line_w` | Cuts one region (NE name or inline rings) into two fills. Left of an eastward line is north (`a_col`). The dividing line draws on. |
+| `rider` | `pts`, `icon` | `travel` (s), `lag`, `reveal`, `h`, `water`, `pid` | A 3D prop rides the polyline (factory `flow._ship_on`). It never runs ahead of a drawing line. `water: true` walks the anchor off the land mask. |
+| `beacon` | `geo` or `pos` | `h`, `col`, `band`, `sweep`, `pid` | A drawn lighthouse (tower, lamp, sweeping beam). There is no lighthouse in `props3d`; this is geometry, like `pulse`, not a flat emoji. |
+
+Also on existing kinds:
+
+- `plate.fills[]` `ease` (default **0.48 s**, smootherstep in and out — a 0.18 s linear ramp read as a pop), `flag` (ISO code, clipped flag fill from `assets/flags3d`), `hatch` + `hatch_col`.
+- `number.tally` (seconds): the figure counts up. Every number also scale-settles from its birth.
+- `pid` on a prop, beacon, rider or number: windows of the same id that meet within 0.15 s are one life. The entrance plays once; a beat cut does not re-pop the object.
+- `route.rider`: `{icon, h, travel, water}` — the same rider, on a route.
+- `cam_range: "authored"` keeps hd down to **0.008°** (a few hundred metres). The old floor was 0.4°.
+- `prop.water: true`: the anchor is moved to the nearest water pixel so a hull does not clip the coast.
+
+Silent timings, when Supertonic is not on the machine:
+
+```bash
+python3 -m v2core.silent_tl episodes/v2/<slug>
+python3 ggt.py render <slug> --start 0 --end 90 --join
+```
+
+`silent_tl` writes `out/master_timeline.json` from the clauses at 176 wpm. It is not a voice.
+
+QC gates added in `border.gates` (wired from `qc_v2.main`): `BORDER_DRAW`, `SPLIT_SIDES`, `FILL_EASE`, `PROP_PERSIST`, `RIDER_TRACK`, `WATER_CLEAR`. A story with none of these devices still passes them.

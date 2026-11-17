@@ -255,15 +255,32 @@ def pass_props(story, tl, log):
             regs = [f["region"] for f in (b.get("plate") or {}).get("fills") or []
                     if isinstance(f.get("region"), str)]
         if not names:
-            names = [_theme(story)] if _theme(story) else []
+            # No noun in this cue. Borrowing the episode theme put a ship on
+            # every earlier caption of a border film. Leave the cue to its
+            # authored devices (a fill, a line) instead of dumping a prop.
+            continue
         for k, n in enumerate(names):
             if last and last[0]["icon"] == n and abs(last[1] - t0) < 0.35 and last[2] == bi:
                 last[0]["b"] = round(t1 - tb["t0"] + 0.25, 3)
                 last = (last[0], t1, bi)
                 log.append({"rule": "props:carry", "cue": c["cap"], "icon": n})
                 continue
+            a_rel = round(t0 - tb["t0"] - 0.10, 3)
+            b_rel = round(t1 - tb["t0"] + 0.25, 3)
+            if n in SEA_PROPS:
+                pts = _line_pts(b)
+                if not pts:
+                    log.append({"rule": "props:sea_needs_line", "cue": c["cap"], "icon": n})
+                    continue
+                ov = {"kind": "rider", "icon": n, "pts": pts, "h": BIG.get(n, 0.06),
+                      "travel": max(1.6, t1 - t0), "water": True,
+                      "a": a_rel, "b": b_rel, "prio": 8 - k, "auto": "props:rider"}
+                b.setdefault("overlays", []).append(ov)
+                log.append({"rule": "props:rider", "cue": c["cap"], "icon": n})
+                last = (ov, t1, bi)
+                continue
             ov = {"kind": "prop", "icon": n, "h": BIG.get(n, AUTO_H), "place": "auto",
-                  "a": round(t0 - tb["t0"] - 0.10, 3), "b": round(t1 - tb["t0"] + 0.25, 3),
+                  "a": a_rel, "b": b_rel,
                   "prio": 8 - k, "auto": "props:keyword"}
             if not regs:
                 # nowhere on the map to stand: no prop rather than a floating icon
@@ -294,10 +311,23 @@ def pass_props(story, tl, log):
         b = story["beats"][c["beat"]]
         say = " ".join(cl.get("say", "") for cl in tb["clauses"]
                        if min(cl["t1"], c["t1"]) - max(cl["t0"], c["t0"]) > 0.15)
-        n = (matches(c["cap"], 1, True) or matches(say, 1, True) or [_theme(story)])[0]
-        if not n:
+        named = matches(c["cap"], 1, True) or matches(say, 1, True)
+        if not named:
             continue
-        n = _ship_for(story, n)
+        n = _ship_for(story, named[0])
+        if n in SEA_PROPS:
+            pts = _line_pts(b)
+            if not pts:
+                log.append({"rule": "props:sea_needs_line", "cue": c["cap"], "icon": n})
+                continue
+            ov = {"kind": "rider", "icon": n, "pts": pts, "h": BIG.get(n, 0.06),
+                  "travel": max(1.6, c["t1"] - c["t0"]), "water": True,
+                  "a": round(c["t0"] - tb["t0"] - 0.10, 3),
+                  "b": round(c["t1"] - tb["t0"] + 0.25, 3),
+                  "prio": 7, "auto": "props:rider"}
+            b.setdefault("overlays", []).append(ov)
+            log.append({"rule": "props:rider", "cue": c["cap"], "icon": n})
+            continue
         regs = [f["region"] for f in (b.get("plate") or {}).get("fills") or []
                 if isinstance(f.get("region"), str)]
         if not regs:
@@ -335,6 +365,19 @@ def visible_count(story, tl, cam_obj, c):
 
 
 OIL_WORDS = re.compile(r'\b(oil|crude|barrels?|tankers?|petroleum|pipeline)\b', re.I)
+# Hulls. These used to be dropped on the interior of whatever country the
+# caption named — a container ship standing in a Swedish forest — because the
+# episode theme ("ship", mentioned once) was borrowed for every thin cue.
+SEA_PROPS = {"container_ship", "tanker", "warship", "cruise_ship", "dinghy",
+             "submarine", "carrier", "landing_craft"}
+
+
+def _line_pts(beat):
+    """A route or border already in this beat, which a ship can ride."""
+    for ov in beat.get("overlays") or []:
+        if ov.get("kind") in ("route", "border") and isinstance(ov.get("pts"), list) and len(ov["pts"]) >= 2:
+            return ov["pts"]
+    return None
 
 
 def _ship_for(story, n):

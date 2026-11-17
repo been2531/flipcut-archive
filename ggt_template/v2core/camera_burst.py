@@ -547,7 +547,10 @@ def comps_from_story(story, tl, hd_range=None, lead=LEAD):
         if not (c.get("moves")) and c.get("hd"):
             hds.append(float(c["hd"]))
     if hd_range == "authored":
-        C = lambda hd: max(0.4, float(hd))                          # noqa: E731
+        # same floor as gv2.Cam (border.HD_FLOOR): authored deep zooms such as
+        # a 300 m island must survive. Episodes whose keys stay above 0.4°
+        # are unchanged.
+        C = lambda hd: max(0.008, float(hd))                        # noqa: E731
     else:
         C = compressor(hds, *[float(v) for v in hd_range])
 

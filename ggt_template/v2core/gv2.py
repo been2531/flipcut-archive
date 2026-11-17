@@ -68,7 +68,10 @@ XS = 1.0
 
 def Cam(lon, lat, hd, rot=0.0):
     core.MERC_SIZE.set(MERC_PX)
-    c = core.Cam(lon, lat, max(0.4, float(hd)), rot=rot)
+    # 0.008°, not 0.4°: a border short dives onto an island a few hundred
+    # metres across (Märket). The UK episode never authors an hd under 6°,
+    # so the lower floor does not move any of its frames.
+    c = core.Cam(lon, lat, max(0.008, float(hd)), rot=rot)
     if XS != 1.0:
         c.kx = c.k * XS
     return c
@@ -647,6 +650,9 @@ def flag_image(name, w_px):
     if not p.is_file():
         # ISO-coded national flags live in assets/flags/<CC>.png (KR, KP, ...)
         p = ROOT.parent / "assets" / "flags" / f"{str(name).upper()}.png"
+    if not p.is_file():
+        # shaded flag renders (SE, FI, CY, TR, GR, ...) — not flat emoji
+        p = ROOT.parent / "assets" / "flags3d" / f"{str(name).upper()}.png"
     h = int(w_px * 0.6)
     if name == "uk":
         return _union_jack(w_px, h)

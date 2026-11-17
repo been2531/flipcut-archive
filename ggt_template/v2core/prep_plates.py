@@ -73,6 +73,19 @@ SPECS = [
          layer="s2cloudless-2020_3857", fill_from="darien_close"),
     dict(name="darien_s2_mid", z=9, bbox=(-85.0, 4.0, -73.0, 13.0), src="eox",
          layer="s2cloudless-2020_3857"),
+    # 2026-11-17 border remakes: Scandinavia + the island of Cyprus need their
+    # own plates. world_z4 is ~11 px/deg, which turns a Baltic or Levant hold
+    # into mush. These stay inside the same GIBS / EOX sources as the rest.
+    dict(name="europe_north_z6", z=6, bbox=(-8.0, 34.0, 42.0, 71.5)),
+    dict(name="baltic_z8", z=8, bbox=(12.0, 56.0, 30.0, 66.0)),
+    # Blue Marble on GIBS stops at z8 (a z10 request is HTTP 400). Sentinel-2
+    # carries the Åland close-up; empty sea tiles are filled from baltic_z8.
+    dict(name="aland_z10", z=10, bbox=(18.4, 59.6, 20.4, 60.9), src="eox",
+         layer="s2cloudless-2020_3857", fill_from="baltic_z8"),
+    dict(name="eastmed_z6", z=6, bbox=(20.0, 31.0, 42.0, 40.5)),
+    dict(name="cyprus_z8", z=8, bbox=(31.6, 34.2, 35.0, 36.0)),
+    dict(name="cyprus_z10", z=10, bbox=(32.4, 34.5, 34.4, 35.7), src="eox",
+         layer="s2cloudless-2020_3857", fill_from="cyprus_z8"),
 ]
 
 

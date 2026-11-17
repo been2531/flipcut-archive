@@ -38,8 +38,10 @@ ROOT = Path(__file__).resolve().parent
 # `flash` are type or exposure, not a subject on the map.
 SUBJECT_KINDS = {"route", "measure", "danger", "label", "capital", "number", "chip",
                  "prop", "crowd", "blast", "hex_badge", "flag_card", "inset",
-                 "archive", "wordmark", "eyes", "pulse", "gauge"}
-CARRY_KINDS = ("route", "measure", "danger", "prop", "crowd", "pulse")
+                 "archive", "wordmark", "eyes", "pulse", "gauge",
+                 "border", "split", "rider", "beacon"}
+CARRY_KINDS = ("route", "measure", "danger", "prop", "crowd", "pulse",
+               "border", "split", "rider", "beacon")
 LINE_WORDS = {"highway", "highways", "road", "roads", "route", "routes", "cable",
               "cables", "pipeline", "pipelines", "railway", "railways", "rail",
               "canal", "front", "frontline", "trail", "corridor", "lane", "lanes",

@@ -54,6 +54,10 @@ KIND_SFX = {
     "capital": ("label", -27.0),
     "pulse": ("boom", -16.0),
     "gauge": ("fill", -20.0),
+    "border": ("fill", -22.0),
+    "split": ("fill", -20.0),
+    "rider": ("popb", -24.0),
+    "beacon": ("popb", -21.0),
 }
 
 

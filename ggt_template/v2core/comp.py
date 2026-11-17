@@ -47,6 +47,9 @@ def set_grade(story):
     g = (story or {}).get("grade") or {}
     _TINT["sea"] = np.array(g.get("sea", SEA), np.float32)
     _TINT["land"] = np.array(g.get("land", LAND), np.float32)
+    # 0.70 is the UK/Darien olive. A border short wants the satellite to keep
+    # reading under the political fill, so a story can lower just the land mix.
+    _TINT["land_mix"] = float(g.get("land_mix", 0.70))
 
 
 def _lum(arr):
@@ -94,7 +97,8 @@ def grade(base, land, state="sat"):
     ratio = np.clip(ll / lmed, 0.55, 1.45)[:, None]
     land_rgb = _TINT["land"][None, :] * ratio
     photo = out[land]
-    out[land] = photo * 0.30 + land_rgb * 0.70
+    mix = float(_TINT.get("land_mix", 0.70))
+    out[land] = photo * (1.0 - mix) + land_rgb * mix
     layers.append("land")
 
     if state == "night":
@@ -203,21 +207,26 @@ def frame_plate(cam, state="sat", fills=(), t=0.0):
         alpha = float(f.get("alpha", 0.78))
         a0 = float(f.get("a", 0))
         b0 = float(f.get("b", 1e9))
-        if t - a0 < 0.18:
-            alpha *= max(0.0, (t - a0) / 0.18)
-        # ... and out again: a region that pops off on a single frame is the same
-        # jolt as one that pops on. (Darien 5.12 s: the blue North America fill
-        # was dropped by the beat change and the frame difference jumped 2.6 ->
-        # 10.8 -> 1.8.)
-        if b0 - t < 0.18:
-            alpha *= max(0.0, (b0 - t) / 0.18)
+        # smootherstep over `ease` seconds (default 0.48). The previous path was
+        # a linear ramp of 0.18 s — five frames — which reads as a pop on a
+        # country-sized fill. Darien's 5.12 s one-frame drop is still covered:
+        # the gain is 0 at both ends of the window.
+        import border as _border
+        alpha *= _border.fill_gain(t, a0, b0, float(f.get("ease", 0.48)))
         rings = region_rings(f["region"])
-        col = _hex(f["col"])
+        col = _hex(f.get("col") or "#888888")
         for ring in rings:
             pts = [cam(x, y) for x, y in ring]
             if max(p[0] for p in pts) < -50 or min(p[0] for p in pts) > W + 50:
                 continue
-            _fill_polygon(fr, pts, col, alpha)
+            if f.get("flag"):
+                _border.paint_flag_fill(fr, pts, f["flag"], alpha)
+            else:
+                _fill_polygon(fr, pts, col, alpha)
+            if f.get("hatch"):
+                _border.paint_hatch(fr, pts, f.get("hatch_col") or col, alpha,
+                                    angle=float(f.get("hatch_angle", 46)),
+                                    spacing=float(f.get("hatch_spacing", 18)))
         layers.append("fill:" + (f["region"] if isinstance(f["region"], str) else str(f.get("name") or "inline")))
     fr.alpha_composite(vignette())
     layers.append("vignette")
@@ -313,7 +322,8 @@ PRIO = {"hex_badge": 62, "flag_card": 60, "quote": 58, "inset": 57, "blast": 56,
         "number": 40, "label": 34, "capital": 26, "flash": 70,
         # map line-work sits under every piece of type: it is the subject, the
         # words are the reading of it
-        "route": 18, "measure": 36, "pulse": 48, "gauge": 52}
+        "route": 18, "measure": 36, "pulse": 48, "gauge": 52,
+        "border": 17, "split": 16, "rider": 49, "beacon": 51}
 TEXT_KINDS = {"wordmark", "label", "display", "number", "chip", "capital"}
 # quote is drawn as a card of its own (its sprites are built in draw_overlays),
 # so it is a text element for collision purposes but not for the sprite pass.
@@ -529,6 +539,8 @@ def active_cue(tl, t):
 
 def collect(story, tl, cam, t):
     """Active overlays for t, with their drawable sprite and claimed box."""
+    import border as _border
+    stages = _border.index_stages(story, tl)
     out = []
     for b, tb in zip(story["beats"], tl["beats"]):
         if t < tb["t0"] - 2.0 or t > tb["t1"] + 4.0:
@@ -537,8 +549,9 @@ def collect(story, tl, cam, t):
             w = _active(ov, tb, t)
             if w is None:
                 continue
+            key = f"{b['id']}#{i:02d}"
             out.append(dict(ov=ov, win=w, prio=PRIO.get(ov["kind"], 30),
-                            key=f"{b['id']}#{i:02d}"))
+                            key=key, stage=stages.get(key)))
     out.sort(key=lambda o: (-o["prio"], o["win"][0]))
     return out
 
@@ -859,7 +872,7 @@ def _free_pos(ov, spr, cam, claimed, t):
 _STICKY = {}
 
 DEVICE_KINDS = {"flag_card", "hex_badge", "chip", "quote", "prop", "blast", "eyes",
-                "inset", "archive"}
+                "inset", "archive", "beacon", "rider"}
 
 
 def _sticky_get(ov, spr, cam, claimed):
@@ -1093,7 +1106,7 @@ def _plan_box(ov, spr, x, y):
         ps = premium_props.sprite(str(ov.get("icon")), int(float(ov.get("h", 0.09)) * H),
                                   int(ov.get("yaw", 0) or 0))
         return (x - ps.width / 2, y - ps.height / 2, x + ps.width / 2, y + ps.height / 2)
-    if kind in ("prop", "blast", "eyes"):
+    if kind in ("prop", "blast", "eyes", "beacon"):
         h = float(ov.get("h", ov.get("size", 0.08))) * H
         return (x - h, y - h, x + h, y + h)
     if spr is None:
@@ -1191,7 +1204,7 @@ def build_plan(story, tl, cam):
     insts = []
     for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
         for i, ov in enumerate(b.get("overlays") or []):
-            if ov["kind"] in ("flash", "route", "measure"):
+            if ov["kind"] in ("flash", "route", "measure", "border", "split", "rider"):
                 continue
             a, b2 = _frames_of(ov, tb)
             if b2 is None:
@@ -1449,12 +1462,27 @@ def layout(items, cam, t):
     for it in items:
         ov = it["ov"]
         kind = ov["kind"]
-        if kind in ("route", "measure"):
+        if kind in ("route", "measure", "border", "split"):
             # Geo line-work is projected at draw time and claims no text pixels:
             # a full-frame box here would make the overlap audit report every
             # caption as colliding with the highway.
             it["anchor"] = (W / 2.0, H / 2.0)
             it["box"] = (-1e6, -1e6, -1e6, -1e6)
+            placed.append(it)
+            continue
+        if kind == "rider":
+            import border as _border
+            raw = [(float(p[0]), float(p[1])) for p in (ov.get("pts") or [])]
+            if len(raw) >= 2:
+                screen = [cam(px, py) for px, py in raw]
+                frac = _border.rider_frac(t, it["win"][0], ov.get("reveal") or 0,
+                                          ov.get("travel") or 3.0, lag=float(ov.get("lag") or 0))
+                x, y, _dx, _dy = _border.point_along(screen, max(0.02, frac))
+            else:
+                x, y = W / 2.0, H / 2.0
+            hh = float(ov.get("h", 0.07)) * H
+            it["anchor"] = (x, y)
+            it["box"] = (x - hh * 0.5, y - hh * 0.5, x + hh * 0.5, y + hh * 0.5)
             placed.append(it)
             continue
         if kind == "flash":
@@ -2100,6 +2128,22 @@ def draw_measure(fr, ov, cam, t, a, b, al):
     return 2
 
 
+_WATER_MASK = {}
+
+
+def _water_mask(cam, ov):
+    """Frame land mask, cached for this camera. None when the prop is not maritime."""
+    if not ov.get("water"):
+        return None
+    key = (round(float(cam.lon), 3), round(float(cam.lat), 3), round(float(cam.hd), 4))
+    hit = _WATER_MASK.get(key)
+    if hit is None:
+        _WATER_MASK.clear()
+        hit = plate_mod.land(cam)
+        _WATER_MASK[key] = hit
+    return hit
+
+
 def draw_overlays(items, fr, cam, t):
     """Draw the laid-out items; returns (n_layers, text boxes)."""
     drawn = 0
@@ -2124,15 +2168,38 @@ def draw_overlays(items, fr, cam, t):
         # danger bloom) cannot materialise in 0.15 s: the frame difference jumps
         # from 0.3 to 13 in one frame and the eye reads a flash-cut. Those two
         # carry a longer authored fade.
-        al = _fade_in(t, a, float(ov.get("fade_in", 0.15)))
-        if b is not None:
-            al *= _fade_out(t, b, 0.18)
+        # A pid shared with the previous beat keeps the chain's birth, so the
+        # fade does not dip and the entrance does not replay at the cut.
+        import border as _border
+        al, born, _held = _border.stage_alpha(
+            t, a, b, it.get("stage"), fade_in=float(ov.get("fade_in", 0.15)))
         if al <= 0.02:
             continue
         x, y = it["anchor"]
         spr = it.get("spr")
         if kind == "route":
             drawn += draw_route(fr, ov, cam, t, a, b, al) or 0
+            if ov.get("rider"):
+                spec = dict(ov["rider"])
+                spec.setdefault("pts", ov["pts"])
+                spec.setdefault("reveal", ov.get("reveal") or 0)
+                spec["_born"] = born
+                drawn += _border.draw_rider(fr, spec, cam, t, a, al, _water_mask(cam, spec)) or 0
+            continue
+        if kind == "border":
+            drawn += _border.draw_border(fr, ov, cam, t, a, al) or 0
+            continue
+        if kind == "split":
+            drawn += _border.draw_split(fr, ov, cam, t, a, al) or 0
+            continue
+        if kind == "rider":
+            spec = dict(ov)
+            spec["_born"] = born
+            drawn += _border.draw_rider(fr, spec, cam, t, a, al, _water_mask(cam, ov)) or 0
+            continue
+        if kind == "beacon":
+            scb = 1.0 if _held else (0.7 + 0.3 * _settle((t - born) / 0.4, 0.06))
+            drawn += _border.draw_beacon(fr, x, y, ov, t, born, al, sc=scb) or 0
             continue
         if kind == "danger":
             drawn += draw_danger(fr, ov, cam, t, a, b, al) or 0
@@ -2150,7 +2217,16 @@ def draw_overlays(items, fr, cam, t):
                            fill=(0, 0, 0, int(185 * al)))
                 d0.ellipse([dx_ - r0, dy_ - r0, dx_ + r0, dy_ + r0],
                            fill=(255, 255, 255, int(250 * al)))
-            sc = 1.0 if kind in ("wordmark", "chip", "number", "capital") else 0.86 + 0.14 * p
+            if kind == "number":
+                # numbers used to appear at full size on frame one. They now
+                # settle (and, when `tally` is set, count up) from the chain's
+                # birth, so a number that continues past a cut does not re-pop.
+                sc = 0.82 + 0.18 * _settle(min(1.0, (t - born) / 0.42), 0.05)
+                if ov.get("tally"):
+                    shown = _border.tally_text(ov.get("text"), t, born, float(ov["tally"]))
+                    spr = _text_for(dict(ov, text=shown), cam) or spr
+            else:
+                sc = 1.0 if kind in ("wordmark", "chip", "capital") else 0.86 + 0.14 * p
             if kind == "number" and ov.get("chip"):
                 d = ImageDraw.Draw(fr)
                 cw, chh = spr.width * 0.92, spr.height * 0.86
@@ -2245,8 +2321,12 @@ def draw_overlays(items, fr, cam, t):
                                                     tuple(ov.get("col", WHITE)), yaw))
             if spr is None:
                 continue
-            # pop with bounce on the `popb` SFX onset, then a slight idle bob
-            sc_, bob = premium_props.entrance(t, a, sum(map(ord, ic)) % 7)
+            # entrance is measured from the chain's birth (`born`), so a prop
+            # with the same pid in the next beat does not bounce again
+            sc_, bob = premium_props.entrance(t, born, sum(map(ord, ic)) % 7)
+            if ov.get("water"):
+                x, y, _moved = _border.clear_water(x, y, _water_mask(cam, ov),
+                                                   radius=float(ov.get("water_r", 140)))
             x, y = _clamp_pt(x, y, spr.width, spr.height)
             paste(fr, spr, x, y + bob, al=al, sc=sc_)
             drawn += 1
