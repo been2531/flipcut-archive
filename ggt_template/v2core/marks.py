@@ -27,7 +27,7 @@ from __future__ import annotations
 
 import math
 
-KINDS = {"pin", "timer", "ban", "ring", "flag_ring", "ballot", "card"}
+KINDS = {"pin", "timer", "ban", "ring", "flag_ring", "ballot", "card", "elev"}
 
 _SAIL = {}
 _FLAG = {}
@@ -199,6 +199,8 @@ def draw_mark(fr, ov, cam, t, a, b, al):
         return _ballot(fr, ov, cam, t, a, al)
     if kind == "card":
         return _card(fr, ov, t, a, al)
+    if kind == "elev":
+        return _elev(fr, ov, cam, al)
     return 0
 
 
@@ -397,8 +399,10 @@ def _ballot(fr, ov, cam, t, a, al):
     fr.alpha_composite(lay)
     if ov.get("text"):
         # the big percentage eases with the same clock
-        import stage
-        shown_txt = stage.counted_text(dict(ov, count=True, count_dur=dur), t, a) if ov.get("count") else str(ov["text"])
+        shown_txt = str(ov["text"])
+        if ov.get("count"):
+            import comp
+            shown_txt = comp._count_text(dict(ov, count=True, count_dur=dur), t, a)
         big = comp._sprite(shown_txt, int(fs * 2.1), (255, 255, 255), "archivo_black", 0, comp.TWO_TIER, -0.02)
         _paste(fr, big, x, top + len(rows) * gap * 0.55 + big.height, al)
     if ov.get("hand"):
@@ -414,129 +418,83 @@ _HAND = {}
 
 
 def hand_sprite(h):
-    """A shaded hand, palm and four fingers, lit from the upper left."""
-    from PIL import Image, ImageDraw
+    """Lit 3D hand bake (the tank sun rig), scaled to h."""
+    from PIL import Image
+    from pathlib import Path
     h = max(80, int(h))
     hit = _HAND.get(h)
     if hit is not None:
         return hit
-    w = int(h * 0.72)
-    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    skin = (224, 176, 140, 255)
-    shade = (186, 132, 100, 255)
-    # palm
-    d.rounded_rectangle([int(w * 0.18), int(h * 0.38), int(w * 0.82), int(h * 0.92)],
-                        radius=int(w * 0.18), fill=skin)
-    d.polygon([(int(w * 0.22), int(h * 0.55)), (int(w * 0.78), int(h * 0.50)),
-               (int(w * 0.70), int(h * 0.88))], fill=shade)
-    # fingers
-    for i, fx in enumerate((0.22, 0.38, 0.54, 0.68)):
-        fh = int(h * (0.42 - i * 0.03))
-        d.rounded_rectangle([int(w * fx), int(h * 0.08), int(w * fx + w * 0.12), int(h * 0.08) + fh],
-                            radius=int(w * 0.05), fill=skin)
-        d.rectangle([int(w * fx), int(h * 0.22), int(w * fx + w * 0.12), int(h * 0.22) + 6], fill=shade)
-    # thumb
-    d.polygon([(int(w * 0.08), int(h * 0.48)), (int(w * 0.28), int(h * 0.40)),
-               (int(w * 0.22), int(h * 0.62))], fill=(210, 160, 124, 255))
-    # a small white ballot pinched in the fingers
-    d.rounded_rectangle([int(w * 0.40), int(h * 0.02), int(w * 0.78), int(h * 0.22)],
-                        radius=4, fill=(248, 248, 252, 255))
-    d.line([(int(w * 0.48), int(h * 0.08)), (int(w * 0.70), int(h * 0.08))], fill=(180, 60, 50, 255), width=3)
+    src = Image.open(Path(__file__).resolve().parents[1] / "assets" / "props3d" / "hand.png").convert("RGBA")
+    w = max(1, int(h * src.width / src.height))
+    im = src.resize((w, h), Image.LANCZOS)
     _HAND[h] = im
     return im
 
 
+def sail_bake(h):
+    """Lit 3D sailing ship. Flat sail_sprite is not used on the map."""
+    from PIL import Image
+    from pathlib import Path
+    h = max(48, int(h))
+    src = Image.open(Path(__file__).resolve().parents[1] / "assets" / "props3d" / "sail_ship.png").convert("RGBA")
+    w = max(1, int(h * src.width / src.height))
+    return src.resize((w, h), Image.LANCZOS)
+
+
 def plane_top(h):
-    """Top-down airliner, lit: white fuselage, blue tail, four engines."""
+    """Lit top-down airliner bake, NONSTOP set in type on the fuselage."""
     global _PLANE
-    from PIL import Image, ImageDraw
+    from PIL import Image, ImageDraw, ImageFont
+    from pathlib import Path
     h = max(200, int(h))
-    if _PLANE is not None and _PLANE[0] == h:
+    key = ("top", h)
+    if _PLANE is not None and _PLANE[0] == key:
         return _PLANE[1]
-    w = int(h * 0.92)
-    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    src = Image.open(Path(__file__).resolve().parents[1] / "assets" / "props3d" / "airliner_top.png").convert("RGBA")
+    im = src.rotate(78, expand=True, resample=Image.BICUBIC)
+    font_path = Path(__file__).resolve().parents[1] / "assets" / "fonts" / "ArchivoBlack-Regular.ttf"
+    font = ImageFont.truetype(str(font_path), max(28, im.width // 14))
     d = ImageDraw.Draw(im)
-    cx = w // 2
-    # soft shadow under the wing
-    d.ellipse([int(w * 0.08), int(h * 0.46), int(w * 0.92), int(h * 0.66)], fill=(0, 0, 0, 40))
-    # swept wings, lighter on the left (the lit side)
-    d.polygon([(cx, int(h * 0.40)), (int(w * 0.02), int(h * 0.56)),
-               (int(w * 0.08), int(h * 0.64)), (cx, int(h * 0.50))], fill=(232, 236, 240, 255))
-    d.polygon([(cx, int(h * 0.40)), (int(w * 0.98), int(h * 0.56)),
-               (int(w * 0.92), int(h * 0.64)), (cx, int(h * 0.50))], fill=(206, 212, 220, 255))
-    # four engine nacelles
-    for side, ex in ((-1, 0.16), (-1, 0.30), (1, 0.16), (1, 0.30)):
-        x0 = cx + side * int(w * ex)
-        d.rounded_rectangle([x0 - 14, int(h * 0.50), x0 + 14, int(h * 0.64)], radius=10,
-                            fill=(214, 220, 226, 255))
-        d.ellipse([x0 - 12, int(h * 0.49), x0 + 12, int(h * 0.545)], fill=(90, 98, 108, 255))
-        d.rectangle([x0 - 8, int(h * 0.56), x0 - 2, int(h * 0.63)], fill=(255, 255, 255, 90))
-    # fuselage
-    d.rounded_rectangle([cx - int(w * 0.055), int(h * 0.14), cx + int(w * 0.055), int(h * 0.86)],
-                        radius=int(w * 0.055), fill=(242, 244, 246, 255))
-    d.polygon([(cx - int(w * 0.02), int(h * 0.20)), (cx + int(w * 0.01), int(h * 0.20)),
-               (cx + int(w * 0.01), int(h * 0.82))], fill=(255, 255, 255, 70))
-    # blue cheatline and tail, the way a top-down jet reads
-    d.rectangle([cx - int(w * 0.055), int(h * 0.70), cx + int(w * 0.055), int(h * 0.86)],
-                fill=(32, 112, 204, 255))
-    d.polygon([(cx - int(w * 0.16), int(h * 0.78)), (cx, int(h * 0.70)),
-               (cx, int(h * 0.84)), (cx - int(w * 0.12), int(h * 0.86))], fill=(214, 220, 228, 255))
-    d.polygon([(cx + int(w * 0.16), int(h * 0.78)), (cx, int(h * 0.70)),
-               (cx, int(h * 0.84)), (cx + int(w * 0.12), int(h * 0.86))], fill=(186, 194, 204, 255))
-    # nose
-    d.ellipse([cx - int(w * 0.05), int(h * 0.10), cx + int(w * 0.05), int(h * 0.22)],
-              fill=(220, 226, 232, 255))
-    _PLANE = (h, im)
+    word = "NONSTOP"
+    bb = d.textbbox((0, 0), word, font=font)
+    tw, th = bb[2] - bb[0], bb[3] - bb[1]
+    d.text(((im.width - tw) / 2, im.height * 0.46), word, font=font, fill=(196, 28, 32, 255))
+    s = h / im.height
+    im = im.resize((max(1, int(im.width * s)), h), Image.LANCZOS)
+    _PLANE = (key, im)
     return im
 
 
 def cabin_card():
-    """A lit cabin card: seats, windows, two figures. Our own drawing."""
+    """Lit cabin interior, same sun rig as the tank props."""
     global _CABIN
-    from PIL import Image, ImageDraw
+    from PIL import Image
+    from pathlib import Path
     if _CABIN is not None:
         return _CABIN
+    src = Image.open(Path(__file__).resolve().parents[1] / "assets" / "props3d" / "cabin.png").convert("RGBA")
+    _CABIN = src
+    return _CABIN
+
+
+def _elev(fr, ov, cam, al):
+    """A height tag with a stem. `text` is the reading, `geo` is the summit."""
+    from PIL import Image, ImageDraw
     import comp
-    W, H = comp.W, comp.H
-    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    # walls, lighter at the top
-    for y in range(H):
-        u = y / H
-        col = (int(236 - 30 * u), int(214 - 24 * u), int(196 - 16 * u), 255)
-        d.line([(0, y), (W, y)], fill=col)
-    # windows
-    for wx in (int(W * 0.08), int(W * 0.78)):
-        d.rounded_rectangle([wx, int(H * 0.18), wx + int(W * 0.14), int(H * 0.42)],
-                            radius=18, fill=(150, 196, 220, 255))
-        d.rounded_rectangle([wx + 8, int(H * 0.20), wx + int(W * 0.14) - 8, int(H * 0.30)],
-                            radius=10, fill=(210, 230, 240, 255))
-    # seats
-    for sx, shade in ((int(W * 0.18), (48, 62, 110)), (int(W * 0.52), (40, 52, 96))):
-        d.rounded_rectangle([sx, int(H * 0.48), sx + int(W * 0.30), int(H * 0.86)],
-                            radius=22, fill=shade + (255,))
-        d.polygon([(sx + 20, int(H * 0.55)), (sx + int(W * 0.26), int(H * 0.52)),
-                   (sx + int(W * 0.24), int(H * 0.78))], fill=(30, 40, 78, 255))
-    # two figures sitting in the seats. Heads are large enough to read.
-    def fig(cx, shirt, vest=None):
-        hy = int(H * 0.40)
-        d.rounded_rectangle([cx - 100, hy + 130, cx + 100, hy + 460], radius=28, fill=shirt + (255,))
-        if vest:
-            d.polygon([(cx - 48, hy + 150), (cx + 48, hy + 150),
-                       (cx + 36, hy + 400), (cx - 36, hy + 400)], fill=vest + (255,))
-        d.ellipse([cx - 78, hy, cx + 78, hy + 156], fill=(236, 198, 164, 255))
-        d.pieslice([cx - 78, hy - 6, cx + 78, hy + 120], 200, 340, fill=(70, 48, 36, 255))
-        d.ellipse([cx - 28, hy + 62, cx - 8, hy + 84], fill=(40, 36, 32, 255))
-        d.ellipse([cx + 10, hy + 62, cx + 30, hy + 84], fill=(40, 36, 32, 255))
-        d.arc([cx - 24, hy + 88, cx + 24, hy + 120], 20, 160, fill=(160, 90, 80, 255), width=4)
-    fig(int(W * 0.33), (36, 58, 110), (22, 36, 72))
-    fig(int(W * 0.66), (224, 146, 58))
-    d.rounded_rectangle([int(W * 0.60), int(H * 0.62), int(W * 0.73), int(H * 0.70)],
-                        radius=6, fill=(36, 36, 40, 255))
-    d.ellipse([int(W * 0.635), int(H * 0.635), int(W * 0.695), int(H * 0.685)], fill=(190, 198, 206, 255))
-    _CABIN = im
-    return im
+    x, y = _anchor(ov, cam)
+    fs = int(float(ov.get("size_h", 0.032)) * comp.H)
+    spr = comp._sprite(str(ov.get("text") or ""), fs, (255, 255, 255), "archivo_black",
+                       0, comp.TWO_TIER, -0.02)
+    lay = Image.new("RGBA", (comp.W, comp.H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    d.line([(x, y), (x, y - fs * 1.6)], fill=(255, 150, 40, int(230 * al)), width=4)
+    box = [x - spr.width / 2 - 10, y - fs * 1.6 - spr.height - 8,
+           x + spr.width / 2 + 10, y - fs * 1.6 + 4]
+    d.rounded_rectangle(box, radius=6, fill=(210, 90, 20, int(230 * al)))
+    fr.alpha_composite(lay)
+    _paste(fr, spr, x, (box[1] + box[3]) / 2, al)
+    return 1
 
 
 def _card(fr, ov, t, a, al):

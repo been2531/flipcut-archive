@@ -84,6 +84,21 @@ def events(story, tl, cam=None) -> list:
         for ov in b.get("overlays") or []:
             at = tb["t0"] + float(ov.get("a", 0))
             kind = ov.get("kind")
+            if ov.get("_continued"):
+                continue            # a persistent line / prop does not re-enter
+            if kind == "pipeline":
+                # tied to the build, not to a camera key: the draw-on starts, each
+                # pump station clicks as the head reaches it, the dimension lands
+                import stage
+                out.append((at, "fill", -21.0, "pipeline build"))
+                for k, ts in enumerate(stage.station_times(ov, at)):
+                    out.append((ts, "popb", -24.0, f"station {k + 1}"))
+                if ov.get("measure"):
+                    out.append((at + float(ov.get("build", 2.4)) + 0.05, "label", -24.0,
+                                "pipeline measure"))
+                continue
+            if kind == "number" and ov.get("count_from") is not None:
+                out.append((at + float(ov.get("count_dur", 0.8)), "popb", -20.0, "count lands"))
             if kind == "flash":
                 out.append((at, "whooshL", -16.0, "flash"))
                 continue

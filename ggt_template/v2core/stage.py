@@ -1,594 +1,1018 @@
-"""Staged map devices: draw-on routes, riders, eased fills and numbers.
+"""Stage director: props that move, persist and exit by the story; infrastructure
+that is *built*; lines that flow; a land/sea mask for maritime props.
 
-Factory behaviours that v2 used to flatten into one mesh or one pop:
+Ported from the factory, not reinvented:
+  * `point_along` (modules/core.py) — arc-length position + tangent,
+  * the ship traveller of modules/flow.py (yaw bin from the tangent, then a
+    residual rotation in 8 deg bins, cached),
+  * `_chevrons` (modules/flow.py) — marching flow marks on a finished line,
+  * HARVEST_SPEC #7 POST_LAND_CHAIN / GraphicChain settle (anim.py) for the
+    order line -> traveller -> label.
 
-* `modules/flow.py` `_ship_on` — a vessel rides the drawn head, then cruises
-  the finished path. `route.rider` is that, for any 3D prop (airliner, warship).
-* `modules/network.py` travellers — same motion, one icon per route.
-* `modules/flow.py` `_seq_lightup` and the caliper — stations and the two ends
-  light as the head reaches them, not all at once.
-* A pipeline is a cased stroke (`style: "pipe"`) with marching chevrons
-  (`flow: true`), not a single prop mesh.
+Everything here is engine-level. A story only says *what* (a tanker sails the
+Hormuz lane, a pipeline runs Abqaiq -> Yanbu with pump stations); this module
+decides *how* so a fresh story renders right before any gate looks at it.
 
-Story fields (all optional, on an existing overlay):
-
-    route.rider        icon name from assets/props3d (airliner, warship, ...)
-    route.rider_h      height, share of frame H (default 0.09)
-    route.ride         "head" stays on the draw tip; "cruise" (default) rides
-                       the tip while the line draws, then loops the path
-    route.ride_speed   loops per second after the line is drawn (default 0.07)
-    route.sea          keep the rider on water (maritime clip)
-    route.flow         marching chevrons on the drawn portion
-    route.style        "pipe" — dark casing, light core, stations read as joints
-    route.stations     [{lon, lat, label?}] light up when the head passes
-    route.endpoints    discs at the first vertex once drawing starts and at the
-                       last vertex when the line arrives
-    route.reveal       seconds to draw the line (eased). 0 = already drawn
-    route.persist      id shared with a later copy of the same device. The
-                       later copy keeps the first one's clock: no redraw, no
-                       second pop (see `pass_persist`)
-    prop.sea           nudge a geo prop off land before it is pasted
-    prop.persist       same clock as above
-    prop.enter         "hold" skips the entrance bounce (set by pass_persist)
-    number.count       ease the digits from 0 up to the authored value
-    number.count_dur   seconds (default 0.7)
-    fill.ease          seconds for the fill to reach its alpha (default 0.62,
-                       ease-out). A fill no longer steps on in one frame.
-
-`born` is an absolute time (seconds on the master timeline) written by
-`pass_persist`. Drawing and QC both read it, so a carried device and the gate
-agree.
+Story fields (SCHEMA.md "Stage"):
+  route.id / pipeline.id      identity; the same id in a later beat continues the
+                               same line (no redraw) instead of drawing a copy
+  route.flow                   marching flow comets on the line (default on for
+                               lanes a clause says something sails/flows along)
+  prop.id                      identity across beats (no re-pop after a cut)
+  prop.along / prop.path       ride a route id / an explicit lon-lat path
+  prop.span [f0, f1]           part of the path covered over the prop's life
+  prop.travel [t0, t1]         beat-relative travel window (default its life)
+  prop.exit                    "pop" (default) | "fade" | "sail" (keeps moving)
+  prop.why                     the beat reason (else its icon must be a noun of
+                               the clause it lives in)
+  pipeline                     pts, build, stations, ends, measure, flow
 """
 from __future__ import annotations
 
+import copy
 import math
 import re
+from functools import lru_cache
 
-W = H = None  # filled on first use from gv2, so this module imports cheaply
+from PIL import Image, ImageDraw, ImageFilter
 
+W, H = 1080, 1920
 
-def _wh():
-    global W, H
-    if W is None:
-        import gv2
-        W, H = gv2.W, gv2.H
-    return W, H
+PROP_MAX = 3                   # concurrent map props (shot_grammar chokepoint: 1-3)
+MOVER_PX_S = 70.0              # cruising speed of an auto-attached traveller, px/s
+SETTLE = 0.50                  # REF_GAPS settle_delay; GraphicChain gap
+EXIT_POP = 0.22
 
+MARITIME = {"tanker", "warship", "container_ship", "carrier", "submarine",
+            "landing_craft", "pp_battleship", "battleship", "ship", "cargo_ship",
+            "sail"}
+LAND_MOVERS = {"armored_pickup", "truck", "tank_mbt", "tank", "cargo_train", "car_truck"}
+MOVERS = MARITIME | LAND_MOVERS
 
-def ease_out(u):
-    u = min(1.0, max(0.0, u))
-    return 1.0 - (1.0 - u) ** 3
+# screen heading (deg, 0 = right, +90 = down) of each baked yaw; mirrored
+# sprites add 180 - h. Measured on the bakes (assets/props3d/*_y0NN.png).
+HEADINGS = {
+    "ship": {0: -8.0, 45: 122.0, 90: 192.0},
+    "land": {0: 40.0, 45: 6.0, 90: -24.0},
+}
 
-
-def fill_alpha(f, t, base):
-    """Alpha at time t for a region fill. Eases in and out.
-
-    `ease` is the in-duration (default 0.62 s). Very short fills scale the
-    ramp so they still reach the authored alpha before they leave.
-    """
-    a0 = float(f.get("a", 0))
-    b0 = float(f.get("b", 1e9))
-    dur = float(f.get("ease", 0.62))
-    window = max(0.05, b0 - a0)
-    dur = min(dur, window * 0.45)
-    alpha = float(base)
-    if t - a0 < dur:
-        alpha *= ease_out((t - a0) / max(1e-3, dur))
-    out = min(0.22, dur * 0.4)
-    if b0 - t < out:
-        alpha *= max(0.0, (b0 - t) / max(1e-3, out))
-    return alpha
-
-
-def envelope(ov, t, a, b, fade_in_fn, fade_out_fn):
-    """Opacity for one overlay.
-
-    A device that is carrying a previous beat (`enter: hold`, or `born` well
-    before this window) is already on screen. Fading it again is the re-pop
-    the reference does not do.
-    """
-    born = ov.get("born")
-    carried = ov.get("enter") == "hold" or (
-        born is not None and a - float(born) > 0.25 and t - float(born) > 0.4)
-    if carried:
-        al = 1.0
-    else:
-        origin = float(born) if born is not None else a
-        al = fade_in_fn(t, origin, float(ov.get("fade_in", 0.15)))
-    if b is not None:
-        al *= fade_out_fn(t, b, 0.18)
-    return al
+ATTACH_PX = 120.0              # a mover this close to a line on screen rides it
+BEACHABLE = {"landing_craft"}  # authored on a beach / mud flat on purpose
+BEACH_WORDS = re.compile(r"\b(strand\w*|mud|beach\w*|aground|land(?:ed|ing)|ashore|dock\w*|port)\b", re.I)
+# a traveller is auto-attached only when its reason (or beat) says it moves
+MOTION_WORDS = re.compile(r"\b(sail\w*|steam\w*|mov(?:e|es|ed|ing)|head\w*|driv\w*|"
+                          r"retreat\w*|advanc\w*|transit\w*|pass\w*|cross\w*|"
+                          r"rout\w*|flow\w*|through|toward\w*|fle(?:e|d)\w*|pull\w*)\b", re.I)
+FLOW_WORDS = re.compile(r"\b(sail\w*|flow\w*|ship\w*|carr(?:y|ies|ied)|pump\w*|"
+                        r"route|lanes?|through|transit\w*|exports?|tankers?|"
+                        r"barrels?|crude|oil)\b", re.I)
 
 
-def prop_scale(ov, t, a):
-    """(scale, bob px). Held props stay at 1; a new prop still bounces in."""
-    import premium_props
-    born = float(ov["born"]) if ov.get("born") is not None else a
-    phase = sum(map(ord, str(ov.get("icon") or ""))) % 7
-    if ov.get("enter") == "hold" or t - born > 0.45:
-        bob = math.sin(max(0.0, t - born) * 2.0 + phase) * 1.6
-        return 1.0, bob
-    return premium_props.entrance(t, born, phase)
-
-
-_NUM = re.compile(r"^(\D*?)(\d[\d,]*)(.*)$")
-
-
-def counted_text(ov, t, a):
-    """The string a `count` number shows at t. Full text once the ramp ends."""
-    text = str(ov.get("text") or "")
-    if not ov.get("count"):
-        return text
-    m = _NUM.match(text.strip())
-    if not m:
-        return text
-    dur = float(ov.get("count_dur", 0.7))
-    born = float(ov["born"]) if ov.get("born") is not None else a
-    u = ease_out((t - born) / max(0.05, dur))
-    n = int(m.group(2).replace(",", ""))
-    shown = int(round(n * u))
-    body = f"{shown:,}" if "," in m.group(2) else str(shown)
-    return f"{m.group(1)}{body}{m.group(3)}"
-
-
-def progress(ov, t, a):
-    """0..1 of the line that has been drawn, ease-out. `born` continues a
-    carried route instead of starting the draw again."""
-    reveal = float(ov.get("reveal") or 0.0)
-    if reveal <= 0:
-        return 1.0
-    origin = float(ov["born"]) if ov.get("born") is not None else a
-    return ease_out((t - origin) / reveal)
-
-
-def _path_len(pts):
-    lens = []
-    total = 0.0
-    for p, q in zip(pts, pts[1:]):
-        L = math.hypot(q[0] - p[0], q[1] - p[1])
-        lens.append(L)
-        total += L
-    return lens, total
+# ---------------------------------------------------------------- geometry
+def polyline_len(pts):
+    return sum(math.hypot(q[0] - p[0], q[1] - p[1]) for p, q in zip(pts, pts[1:]))
 
 
 def point_along(pts, frac):
-    """(x, y, dx, dy) at fraction 0..1 along a polyline."""
-    if len(pts) < 2:
-        x, y = pts[0] if pts else (0.0, 0.0)
-        return x, y, 1.0, 0.0
-    frac = min(1.0, max(0.0, frac))
-    lens, total = _path_len(pts)
-    if total < 1e-6:
-        return pts[0][0], pts[0][1], 1.0, 0.0
-    target = frac * total
+    """Port of modules.core.point_along: (x, y, dx, dy) at an arc fraction."""
+    if not pts:
+        return (W / 2, H / 2, 1, 0)
+    if len(pts) == 1:
+        return (pts[0][0], pts[0][1], 1, 0)
+    total = polyline_len(pts)
+    goal = max(0.0, min(1.0, frac)) * total
     acc = 0.0
-    for (p, q), L in zip(zip(pts, pts[1:]), lens):
-        if acc + L >= target and L > 0:
-            u = (target - acc) / L
-            return (p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u,
-                    q[0] - p[0], q[1] - p[1])
-        acc += L
-    return pts[-1][0], pts[-1][1], pts[-1][0] - pts[-2][0], pts[-1][1] - pts[-2][1]
+    for p, q in zip(pts, pts[1:]):
+        l = math.hypot(q[0] - p[0], q[1] - p[1])
+        if acc + l >= goal and l > 1e-9:
+            u = (goal - acc) / l
+            return (p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, q[0] - p[0], q[1] - p[1])
+        acc += l
+    p, q = pts[-2], pts[-1]
+    return (q[0], q[1], q[0] - p[0], q[1] - p[1])
 
 
-def ride_frac(ov, t, a):
-    """Where the rider sits, 0..1 along the full path."""
-    u = progress(ov, t, a)
-    if str(ov.get("ride") or "cruise") == "head" or u < 0.995:
-        return max(0.02, u)
-    origin = float(ov["born"]) if ov.get("born") is not None else a
-    speed = float(ov.get("ride_speed", 0.07))
-    # start the cruise at the tip, so the handoff does not jump to the start
-    return (1.0 + (t - origin) * speed) % 1.0
+def _geo_len_pts(pts):
+    """lon/lat -> locally isotropic km-ish plane (cos-lat), for arc params."""
+    lat0 = sum(p[1] for p in pts) / max(1, len(pts))
+    c = math.cos(math.radians(lat0))
+    return [(p[0] * c, p[1]) for p in pts], c
+
+
+def geo_along(pts, frac):
+    """(lon, lat) at an arc fraction of a lon/lat path."""
+    q, c = _geo_len_pts(pts)
+    x, y, _, _ = point_along(q, frac)
+    return x / c, y
+
+
+def resample_geo(pts, step_deg=0.08):
+    out = [tuple(pts[0])]
+    for p, q in zip(pts, pts[1:]):
+        n = max(1, int(math.hypot(q[0] - p[0], q[1] - p[1]) / step_deg))
+        for i in range(1, n + 1):
+            out.append((p[0] + (q[0] - p[0]) * i / n, p[1] + (q[1] - p[1]) * i / n))
+    return out
+
+
+def nearest_index(pts, ll):
+    best, bi = 1e18, 0
+    for i, p in enumerate(pts):
+        d = (p[0] - ll[0]) ** 2 + (p[1] - ll[1]) ** 2
+        if d < best:
+            best, bi = d, i
+    return bi, math.sqrt(best)
 
 
 # ---------------------------------------------------------------- land mask
-_MASK = None
+_LAND = None
 
 
-def _mask():
-    global _MASK
-    if _MASK is None:
-        import plate
-        p = plate.world()
-        _MASK = (plate._mask(p), p)
-    return _MASK
+def _land_index():
+    """Natural Earth 10m admin-0 polygons in an STRtree (public domain)."""
+    global _LAND
+    if _LAND is not None:
+        return _LAND
+    try:
+        import shapefile
+        from shapely.geometry import shape
+        from shapely.strtree import STRtree
+        import gv2
+        geoms = []
+        for shp in shapefile.Reader(gv2.NE_ADM0).iterShapes():
+            g = shape(shp.__geo_interface__)
+            geoms += list(getattr(g, "geoms", [g]))
+        _LAND = (STRtree(geoms), geoms)
+    except Exception:                                             # noqa: BLE001
+        _LAND = (None, [])
+    return _LAND
+
+
+LAND_RES = 0.02                # land raster cell, deg (~2 km)
+_TILES: dict = {}
+
+
+def _tile(tx, ty):
+    """5 x 5 deg land raster (bool, LAND_RES cells), built once per tile with
+    shapely's vectorised contains_xy: an array lookup per query afterwards."""
+    key = (tx, ty)
+    if key in _TILES:
+        return _TILES[key]
+    import numpy as np
+    n = int(round(5.0 / LAND_RES))
+    arr = np.zeros((n, n), dtype=bool)
+    tree, geoms = _land_index()
+    if tree is not None:
+        import shapely
+        from shapely.geometry import box
+        x0, y0 = tx * 5.0, ty * 5.0
+        bb = box(x0, y0, x0 + 5.0, y0 + 5.0)
+        hits = [geoms[int(i)] if not hasattr(i, "geom_type") else i for i in tree.query(bb)]
+        hits = [g for g in hits if g.intersects(bb)]
+        if hits:
+            g = shapely.union_all(hits).intersection(bb)
+            shapely.prepare(g)
+            xs = x0 + (np.arange(n) + 0.5) * LAND_RES
+            ys = y0 + (np.arange(n) + 0.5) * LAND_RES
+            X, Y = np.meshgrid(xs, ys)
+            arr = shapely.contains_xy(g, X.ravel(), Y.ravel()).reshape(n, n)
+    _TILES[key] = arr
+    return arr
 
 
 def is_land(lon, lat):
-    """True when this lon/lat falls on the world plate's land mask."""
-    import plate
-    im, p = _mask()
-    x = (float(lon) + 180.0) / 360.0 * p["wp"] - p["ox"]
-    y = plate._f(float(lat)) * p["wp"] - p["oy"]
-    if p.get("wrap"):
-        x = x % p["w"]
-    if not (0 <= x < im.width and 0 <= y < im.height):
-        return False
-    return im.getpixel((int(x), int(y))) > 110
-
-
-def _near_land(lon, lat, rad):
-    for k in range(8):
-        ang = k / 8.0 * math.tau
-        if is_land(lon + math.cos(ang) * rad, lat + math.sin(ang) * rad * 0.75):
-            return True
-    return False
-
-
-def sea_point(lon, lat, clearance=0.06):
-    """A nearby water point. Land and the coastal fringe are pushed seaward.
-
-    Ships authored on a cape, or a rider sample that clips a headland, land
-    here instead of inside the coastline. A point already offshore is unchanged.
-    """
     lon, lat = float(lon), float(lat)
-    if not is_land(lon, lat) and not _near_land(lon, lat, clearance):
+    tx, ty = math.floor(lon / 5.0), math.floor(lat / 5.0)
+    arr = _tile(tx, ty)
+    n = arr.shape[0]
+    i = min(n - 1, int((lat - ty * 5.0) / LAND_RES))
+    j = min(n - 1, int((lon - tx * 5.0) / LAND_RES))
+    return bool(arr[i, j])
+
+
+def land_share_geo(lon, lat, r_lon, r_lat, n=5):
+    """Share of an n x n grid over a lon/lat box that is land."""
+    hit = tot = 0
+    for i in range(n):
+        for j in range(n):
+            x = lon - r_lon + 2 * r_lon * i / (n - 1)
+            y = lat - r_lat + 2 * r_lat * j / (n - 1)
+            tot += 1
+            hit += is_land(x, y)
+    return hit / max(1, tot)
+
+
+def to_sea(lon, lat, r_lon=0.0, r_lat=0.0, max_deg=1.2):
+    """Nearest point whose footprint is (almost) all sea: a ship never sits on land."""
+    if land_share_geo(lon, lat, r_lon, r_lat) <= 0.08:
         return lon, lat
-    for rad in (0.08, 0.16, 0.30, 0.50, 0.85, 1.3, 2.0):
+    best = None
+    for ring in range(1, 25):
+        d = max_deg * ring / 24
         for k in range(16):
-            ang = k / 16.0 * math.tau
-            lo = lon + math.cos(ang) * rad
-            la = max(-80.0, min(80.0, lat + math.sin(ang) * rad * 0.7))
-            if not is_land(lo, la) and not _near_land(lo, la, clearance * 0.7):
-                return lo, la
+            a = 2 * math.pi * k / 16
+            x, y = lon + d * math.cos(a), lat + d * math.sin(a)
+            s = land_share_geo(x, y, r_lon, r_lat)
+            if s <= 0.08:
+                return round(x, 4), round(y, 4)
+            if best is None or s < best[0]:
+                best = (s, x, y)
+    return (round(best[1], 4), round(best[2], 4)) if best else (lon, lat)
+
+
+def sea_path(pts, step=0.06):
+    """A maritime path pushed off land point by point."""
+    out = []
+    for lo, la in resample_geo(pts, step):
+        out.append(to_sea(lo, la, 0.0, 0.0, 0.6))
+    return out
+
+
+def unproject(cam, x, y, iters=4):
+    """Screen px -> lon/lat for *this* camera callable, by Newton on cam itself.
+    labels_v2.unproject ignores the plate's horizontal stretch (0.48 deg off at
+    the Hormuz zoom), which put nudged props and sea checks in the wrong place."""
+    try:
+        import labels_v2
+        lon, lat = labels_v2.unproject(cam, x, y)
+    except Exception:                                             # noqa: BLE001
+        lon, lat = 0.0, 0.0
+    for _ in range(iters):
+        px, py = cam(lon, lat)
+        ex, ey = x - px, y - py
+        if abs(ex) < 0.05 and abs(ey) < 0.05:
+            break
+        d = 1e-3
+        ax, ay = cam(lon + d, lat)
+        bx, by = cam(lon, lat + d)
+        j11, j21 = (ax - px) / d, (ay - py) / d
+        j12, j22 = (bx - px) / d, (by - py) / d
+        det = j11 * j22 - j12 * j21
+        if abs(det) < 1e-9:
+            break
+        lon += (ex * j22 - ey * j12) / det
+        lat += (ey * j11 - ex * j21) / det
     return lon, lat
 
 
-def _geo_path(ov):
-    pts = [(float(p[0]), float(p[1])) for p in ov.get("pts") or []]
-    if ov.get("sea") and len(pts) >= 2:
-        # keep the authored shape; only vertices that sit on land move
-        pts = [sea_point(x, y, 0.04) if is_land(x, y) else (x, y) for x, y in pts]
-    return pts
-
-
-def screen_path(ov, cam):
-    return [cam(x, y) for x, y in _geo_path(ov)]
-
-
-def lit_stations(ov, t, a):
-    """How many stations the draw head has reached (sequential light-up)."""
-    stations = ov.get("stations") or []
-    if not stations:
-        return 0
-    u = progress(ov, t, a)
-    # station i lights when the head passes its own fraction along the route
-    n = len(stations)
-    lit = 0
-    for i in range(n):
-        at = (i + 0.5) / n if n > 1 else 0.5
-        # endpoints-style: first lights as soon as the line moves, last at the tip
-        at = i / max(1, n - 1) if n > 1 else 0.15
-        if u + 1e-6 >= at:
-            lit += 1
-    return lit
-
-
-def _chevron(d, pts, col, width, t, spacing=78):
-    if len(pts) < 2:
-        return
-    lens, total = _path_len(pts)
-    if total < 12:
-        return
-    pos = (t * 70) % spacing
-    while pos < total:
-        acc = 0.0
-        for (p, q), L in zip(zip(pts, pts[1:]), lens):
-            if acc + L >= pos and L > 0:
-                u = (pos - acc) / L
-                x = p[0] + (q[0] - p[0]) * u
-                y = p[1] + (q[1] - p[1]) * u
-                dx, dy = q[0] - p[0], q[1] - p[1]
-                Lh = math.hypot(dx, dy) or 1.0
-                nx, ny = dx / Lh, dy / Lh
-                px, py = -ny, nx
-                ah = max(8.0, width * 0.9)
-                d.line([(x - ah * nx + 5 * px, y - ah * ny + 5 * py), (x, y),
-                        (x - ah * nx - 5 * px, y - ah * ny - 5 * py)],
-                       fill=col, width=max(2, int(width * 0.45)), joint="curve")
-                break
-            acc += L
-        pos += spacing
-
-
-def decorate(fr, ov, rec, full, t, a, al, cam):
-    """Stations, endpoints and flow on a route that is already stroked.
-
-    `rec` is the revealed screen polyline, `full` the whole path. Stations
-    whose fraction is past the head stay dark.
-    """
-    from PIL import Image, ImageDraw, ImageFilter
-    W_, H_ = _wh()
-    if al <= 0.02 or len(full) < 2:
-        return 0
-    drawn = 0
-    lay = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
-    d = ImageDraw.Draw(lay)
-    col = ov.get("col") or [250, 214, 16]
-    if isinstance(col, str):
-        col = tuple(int(col.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
-    col = tuple(int(c) for c in col[:3])
-    u = progress(ov, t, a)
-    if ov.get("flow") and len(rec) > 2:
-        _chevron(d, rec, (255, 255, 255, int(210 * al)), 10, t)
-        drawn += 1
-    if ov.get("endpoints"):
-        r0 = 11
-        x, y = full[0]
-        if 0 <= x <= W_ and 0 <= y <= H_ and u > 0.02:
-            d.ellipse([x - r0, y - r0, x + r0, y + r0], fill=col + (int(240 * al),))
-            d.ellipse([x - r0 - 3, y - r0 - 3, x + r0 + 3, y + r0 + 3],
-                      outline=(255, 255, 255, int(230 * al)), width=3)
-            drawn += 1
-        if u > 0.92:
-            x, y = full[-1]
-            if 0 <= x <= W_ and 0 <= y <= H_:
-                d.ellipse([x - r0, y - r0, x + r0, y + r0], fill=(255, 255, 255, int(240 * al),))
-                d.ellipse([x - r0 - 4, y - r0 - 4, x + r0 + 4, y + r0 + 4],
-                          outline=col + (int(240 * al),), width=4)
-                drawn += 1
-    stations = ov.get("stations") or []
-    nlit = lit_stations(ov, t, a)
-    for i, st in enumerate(stations):
-        if i >= nlit:
-            break
-        x, y = cam(float(st["lon"]), float(st["lat"]))
-        if not (-20 <= x <= W_ + 20 and -20 <= y <= H_ + 20):
-            continue
-        r = 9 + (2 if i == nlit - 1 else 0)
-        d.ellipse([x - r - 5, y - r - 5, x + r + 5, y + r + 5],
-                  fill=col + (int(90 * al),))
-        d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, int(245 * al),))
-        drawn += 1
-    if drawn:
-        fr.alpha_composite(lay.filter(ImageFilter.GaussianBlur(0.6)))
-    return drawn
-
-
-def _yaw_bin(heading):
-    a = abs(heading) % 180
-    if a < 25 or a > 155:
-        return 0
-    if 25 <= a <= 70 or 110 <= a <= 155:
-        return 45
-    return 90
-
-
-_RIDER = {}
-
-
-def rider_sprite(icon, h_px, heading_deg):
-    """3D prop turned to face `heading_deg` (screen atan2, y down)."""
-    from PIL import Image
+# ---------------------------------------------------------------- sprites
+def _family(icon):
     import premium_props
-    yaw = _yaw_bin(heading_deg)
-    # nose of the baked airliner / ship points to +x. PIL's positive rotate
-    # turns that nose downward on this canvas, which is the +atan2 direction
-    # (screen y grows downward), so the angle is applied as-is.
-    hbin = int(round(heading_deg / 8.0)) * 8
-    key = (icon, int(h_px), yaw, hbin)
-    hit = _RIDER.get(key)
-    if hit is not None:
-        return hit
-    spr = premium_props.sprite(icon, int(h_px), yaw)
+    n = premium_props.canonical(icon) or str(icon)
+    return "land" if n in LAND_MOVERS or icon in LAND_MOVERS else "ship"
+
+
+def heading_sprite(icon, h_px, heading, course=None):
+    """Baked yaw nearest the screen heading (mirror allowed) + residual tilt in
+    8 deg bins (port of the modules/flow.py ship traveller).
+
+    `course` (the whole trip's screen heading) breaks ties: a ship heading
+    straight down sits halfway between the y45 bake and its mirror, and
+    flipped between them frame to frame (Hormuz 20.75 s, 118 deg). The bake
+    whose bow points the trip's way (left / right) wins inside 30 deg."""
+    fam = HEADINGS[_family(icon)]
+    best = None
+    cdx = math.cos(math.radians(course)) if course is not None else 0.0
+    for yaw, hd in fam.items():
+        for mirror in (False, True):
+            h0 = (180.0 - hd) if mirror else hd
+            diff = (heading - h0 + 540.0) % 360.0 - 180.0
+            pen = 0.0
+            if abs(cdx) > 0.05 and math.cos(math.radians(h0)) * cdx < 0:
+                pen = 30.0
+            if best is None or abs(diff) + pen < abs(best[0]) + best[3]:
+                best = (diff, yaw, mirror, pen)
+    diff, yaw, mirror, _ = best
+    tilt = max(-14.0, min(14.0, diff * 0.5))
+    return _sprite_cached(icon, int(h_px), yaw, mirror, int(round(tilt / 8.0) * 8))
+
+
+@lru_cache(maxsize=512)
+def _sprite_cached(icon, h_px, yaw, mirror, tilt):
+    import premium_props
+    spr = premium_props.sprite(icon, h_px, yaw)
     if spr is None:
         return None
-    spr = spr.rotate(hbin, expand=True, resample=Image.BICUBIC)
-    _RIDER[key] = spr
-    if len(_RIDER) > 64:
-        _RIDER.pop(next(iter(_RIDER)))
+    if mirror:
+        spr = spr.transpose(Image.FLIP_LEFT_RIGHT)
+    if tilt:
+        spr = spr.rotate(-tilt, expand=True, resample=Image.BICUBIC)
     return spr
 
 
-def _in_frame(x, y, pad=70.0):
-    W_, H_ = _wh()
-    return pad <= x <= W_ - pad and pad <= y <= H_ - pad - 80.0
+# ---------------------------------------------------------------- motion
+def is_mover(ov):
+    return ov.get("kind") == "prop" and bool(ov.get("path"))
 
 
-def visible_span(ov, cam, t, a, n=28):
-    """Fractions along the *drawn* path that currently project inside the frame.
-
-    A globe-scale route draws its head thousands of pixels off screen while the
-    camera is still on the first countries. The rider belongs on the part the
-    viewer can see, not at that off-screen head.
-    """
-    geo = _geo_path(ov)
-    if len(geo) < 2:
-        return []
-    u = max(0.04, progress(ov, t, a))
-    inside = []
-    for i in range(n + 1):
-        f = u * i / n
-        lon, lat, _, _ = point_along(geo, f)
-        if ov.get("sea") and is_land(lon, lat):
-            lon, lat = sea_point(lon, lat, 0.04)
-        x, y = cam(lon, lat)
-        if _in_frame(x, y):
-            inside.append(f)
-    return inside
-
-
-def rider_pose(ov, cam, t, a):
-    """(x, y, heading_deg, lon, lat) of the rider, or None when it is off.
-
-    The sample is taken in lon/lat along the authored path, then pushed to
-    water when `sea` is set, then projected. Heading follows the screen tangent
-    so the nose points the way the line is going.
-
-    If the authored fraction (the draw head, or the cruise loop) falls outside
-    the frame, the rider moves along the visible span instead. That is what
-    keeps a plane on the piece of route the shot is actually about.
-    """
-    geo = _geo_path(ov)
-    if len(geo) < 2 or not ov.get("rider"):
-        return None
-    frac = ride_frac(ov, t, a)
-    span = visible_span(ov, cam, t, a)
-    if span:
-        lon_h, lat_h, _, _ = point_along(geo, frac)
-        xh, yh = cam(lon_h, lat_h)
-        if not _in_frame(xh, yh):
-            origin = float(ov["born"]) if ov.get("born") is not None else a
-            speed = float(ov.get("ride_speed", 0.12))
-            k = ((t - origin) * max(0.15, speed * 4)) % 1.0
-            # ease so it doesn't snap from one end of the span to the other
-            k = 0.5 - 0.5 * math.cos(k * math.tau)
-            frac = span[0] + (span[-1] - span[0]) * k
-    elif not span:
-        return None
-    lon, lat, _, _ = point_along(geo, frac)
-    if ov.get("sea"):
-        lon, lat = sea_point(lon, lat, 0.05)
-    x, y = cam(lon, lat)
-    # A fixed geographic step on a globe-scale route points at a city that is
-    # off screen, so the nose aims at that city instead of along the local
-    # line. Grow the step until the screen tangent is a few dozen pixels.
-    heading = 0.0
-    step = 0.003
-    for _ in range(7):
-        lon2, lat2, _, _ = point_along(geo, min(0.995, frac + step))
-        if ov.get("sea"):
-            lon2, lat2 = sea_point(lon2, lat2, 0.04)
-        x2, y2 = cam(lon2, lat2)
-        dist = math.hypot(x2 - x, y2 - y)
-        if 12.0 <= dist <= 220.0:
-            heading = math.degrees(math.atan2(y2 - y, x2 - x))
-            break
-        step *= 2.2
+def travel_frac(ov, t, a, b):
+    """Path fraction at absolute t (a, b: the overlay's absolute window)."""
+    if ov.get("travel") and "_t0abs" in ov:
+        t0 = ov["_t0abs"] + float(ov["travel"][0])
+        t1 = ov["_t0abs"] + float(ov["travel"][1])
     else:
-        heading = math.degrees(math.atan2(y2 - y, x2 - x))
-    return x, y, heading, lon, lat
+        t0, t1 = a, (b if b is not None else a + 4.0)
+    u = max(0.0, min(1.0, (t - t0) / max(0.2, t1 - t0)))
+    # cruise: short ease-in, constant speed, short ease-out (no dead stop)
+    e = 0.12
+    if u < e:
+        v = (u * u) / (2 * e * (1 - e))
+    elif u > 1 - e:
+        w = 1 - u
+        v = 1 - (w * w) / (2 * e * (1 - e))
+    else:
+        v = (u - e / 2) / (1 - e)
+    f0, f1 = ov.get("span") or (0.0, 1.0)
+    return f0 + (f1 - f0) * max(0.0, min(1.0, v))
 
 
-def shove_sprite(cam, x, y, spr, tries=10):
-    """Move a sprite's centre until most of its footprint is water.
-
-    `sea_point` keeps the anchor off the coastline. A ship that is taller than
-    the strait still paints across the land. This walks the centre toward open
-    water using the same land mask the plate is graded with.
-    """
-    import plate
-    if spr is None:
-        return x, y
-    land = plate.land(cam)
-    H_, W_ = land.shape
-    bw, bh = spr.width * 0.72, spr.height * 0.72
-
-    def frac(cx, cy):
-        x0 = int(max(0, cx - bw / 2)); x1 = int(min(W_, cx + bw / 2))
-        y0 = int(max(0, cy - bh / 2)); y1 = int(min(H_, cy + bh / 2))
-        if x1 <= x0 or y1 <= y0:
-            return 1.0
-        return float(land[y0:y1, x0:x1].mean())
-
-    best = (frac(x, y), x, y)
-    if best[0] < 0.12:
-        return x, y
-    step = max(8.0, min(bw, bh) * 0.35)
-    cx, cy = x, y
-    for _ in range(tries):
-        moved = False
-        for dx, dy in ((step, 0), (-step, 0), (0, step), (0, -step),
-                       (step, step), (-step, step), (step, -step), (-step, -step)):
-            f = frac(cx + dx, cy + dy)
-            if f < best[0] - 0.01:
-                best = (f, cx + dx, cy + dy)
-                moved = True
-        cx, cy = best[1], best[2]
-        if best[0] < 0.12 or not moved:
-            break
-        step *= 0.72
-    return best[1], best[2]
+def pose(ov, cam, t, a, b):
+    """(x, y, heading_deg) of a travelling prop at t; None for a static prop."""
+    pts = ov.get("path")
+    if not pts or len(pts) < 2:
+        return None
+    f = travel_frac(ov, t, a, b)
+    lon, lat = geo_along(pts, f)
+    x, y = cam(lon, lat)
+    # heading over a chord, not a 1 % step: a sea-pushed path has small kinks
+    # that flipped the sprite between yaw bins frame to frame (Hormuz 20.5 s)
+    d = 0.05
+    fa, fb = max(0.0, f - d), min(1.0, f + d)
+    if fb - fa < 1e-3:
+        fa, fb = max(0.0, fb - 2 * d), fb
+    xa, ya = cam(*geo_along(pts, fa))
+    xb, yb = cam(*geo_along(pts, fb))
+    return x, y, math.degrees(math.atan2(yb - ya, xb - xa))
 
 
-def paint_riders(items, fr, cam, t):
-    """Draw every live route rider above the line and below type."""
+def course(ov, cam, a, b):
+    """Screen heading of the whole trip (travel start -> end) at this camera."""
+    pts = ov.get("path")
+    if not pts or len(pts) < 2:
+        return None
+    f0, f1 = ov.get("span") or (0.0, 1.0)
+    x0, y0 = cam(*geo_along(pts, f0))
+    x1, y1 = cam(*geo_along(pts, f1))
+    if abs(x1 - x0) + abs(y1 - y0) < 1:
+        return None
+    return math.degrees(math.atan2(y1 - y0, x1 - x0))
+
+
+def exit_scale(ov, t, b):
+    """Props pop out (LAYOUT.md: exit is a pop, not a slide), 0.22 s."""
+    if b is None or ov.get("exit", "pop") != "pop":
+        return 1.0
+    u = (b - t) / EXIT_POP
+    if u >= 1:
+        return 1.0
+    u = max(0.0, u)
+    return 0.55 + 0.45 * (1 - (1 - u) ** 2)
+
+
+# ---------------------------------------------------------------- drawing
+def _project_run(pts, cam, step=4.0):
     import comp
-    W_, H_ = _wh()
+    sp = [cam(float(x), float(y)) for x, y in pts]
+    return comp._resample(comp._chaikin(sp, 2), step)
+
+
+def _cum(run):
+    c = [0.0]
+    for p, q in zip(run, run[1:]):
+        c.append(c[-1] + math.hypot(q[0] - p[0], q[1] - p[1]))
+    return c
+
+
+def _at(run, cum, s):
+    import bisect
+    i = max(1, min(len(run) - 1, bisect.bisect_left(cum, s)))
+    p, q = run[i - 1], run[i]
+    l = max(1e-6, cum[i] - cum[i - 1])
+    u = (s - cum[i - 1]) / l
+    return p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, q[0] - p[0], q[1] - p[1]
+
+
+def draw_flow(fr, run, t, col, w, speed=230.0, spacing=120.0, length=34.0, al=1.0,
+              seed=0):
+    """Marching comets along a drawn line (port of flow._chevrons, as glowing
+    streaks: shot_grammar 16 `sea_lane_flow`)."""
+    if len(run) < 3:
+        return 0
+    cum = _cum(run)
+    total = cum[-1]
+    if total < 40:
+        return 0
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    phase = (t * speed + seed * 37.0) % spacing
+    s = phase
     n = 0
-    for it in items:
-        ov = it["ov"]
-        if ov.get("kind") != "route" or not ov.get("rider") or "box" not in it:
-            continue
-        a, b = it["win"]
-        al = envelope(ov, t, a, b, comp._fade_in, comp._fade_out)
-        if al <= 0.02:
-            continue
-        pose = rider_pose(ov, cam, t, a)
-        if pose is None:
-            continue
-        x, y, heading, _lon, _lat = pose
-        if not (-80 <= x <= W_ + 80 and -80 <= y <= H_ + 80):
-            continue
-        h_px = float(ov.get("rider_h", 0.09)) * H_
-        spr = rider_sprite(str(ov["rider"]), h_px, heading)
-        if spr is None:
-            continue
-        if ov.get("sea"):
-            x, y = shove_sprite(cam, x, y, spr)
-        # on the path, not clamped onto the frame edge (that clamp is what
-        # parked ships on the coastline)
-        comp.paste(fr, spr, x, y, al=al, sc=1.0)
+    while s < total:
+        s0 = max(0.0, s - length)
+        segs = []
+        k = 6
+        for i in range(k + 1):
+            x, y, _, _ = _at(run, cum, s0 + (s - s0) * i / k)
+            segs.append((x, y))
+        for i in range(k):
+            a_ = int(255 * al * (0.25 + 0.75 * (i + 1) / k))
+            d.line([segs[i], segs[i + 1]], fill=col + (a_,), width=max(3, int(w)))
+        hx, hy = segs[-1]
+        r = max(2.5, w * 0.75)
+        d.ellipse([hx - r, hy - r, hx + r, hy + r], fill=(255, 255, 255, int(250 * al)))
+        s += spacing
         n += 1
+    fr.alpha_composite(lay.filter(ImageFilter.GaussianBlur(2.2)))
+    fr.alpha_composite(lay)
+    return 1 if n else 0
+
+
+def _station(h):
+    """Pump-station marker: bevelled dark hexagon, steel rim, amber valve."""
+    s = int(h * 2.2)
+    im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    c = s / 2
+    r = h * 0.78
+    hexp = [(c + r * math.cos(math.radians(60 * k + 30)), c + 4 + r * math.sin(math.radians(60 * k + 30)))
+            for k in range(6)]
+    d.polygon(hexp, fill=(0, 0, 0, 120))
+    im = im.filter(ImageFilter.GaussianBlur(3))
+    d = ImageDraw.Draw(im)
+    hexp = [(c + r * math.cos(math.radians(60 * k + 30)), c + r * math.sin(math.radians(60 * k + 30)))
+            for k in range(6)]
+    d.polygon(hexp, fill=(28, 36, 46, 255), outline=(225, 232, 240, 255), width=max(3, int(h * 0.12)))
+    rr = r * 0.42
+    d.ellipse([c - rr, c - rr, c + rr, c + rr], fill=(255, 178, 40, 255), outline=(255, 236, 190, 255),
+              width=2)
+    d.rectangle([c - rr * 1.25, c - rr * 0.22, c + rr * 1.25, c + rr * 0.22], fill=(255, 236, 190, 255))
+    return im
+
+
+def pipeline_head(ov, t, a):
+    build = float(ov.get("build", 2.4))
+    u = max(0.0, min(1.0, (t - a) / max(0.1, build)))
+    return 1 - (1 - u) ** 2
+
+
+def station_times(ov, a):
+    """Absolute time the build head reaches each pump station (geo arc length;
+    the same ease as pipeline_head), for SFX and QC."""
+    pts = [tuple(map(float, p)) for p in ov["pts"]]
+    rs = resample_geo(pts, 0.05)
+    cum = [0.0]
+    for p, q in zip(rs, rs[1:]):
+        cum.append(cum[-1] + math.hypot(q[0] - p[0], q[1] - p[1]))
+    total = max(1e-6, cum[-1])
+    build = float(ov.get("build", 2.4))
+    out = []
+    for st in ov.get("stations") or []:
+        ll = st.get("geo") if isinstance(st, dict) else st
+        k, _ = nearest_index(rs, ll)
+        out.append(a + build * (1 - math.sqrt(max(0.0, 1 - cum[k] / total))))
+    return out
+
+
+def draw_pipeline(fr, ov, cam, t, a, b, al):
+    """An infrastructure line that is *built*: steel pipe with casing and
+    flanges draws on with a glowing head, pump stations pop as the head
+    passes, oil flows in the finished part, a dimension line carries the
+    distance once the build is done."""
+    import comp
+    from gv2 import paste
+    run = _project_run(ov["pts"], cam, 3.0)
+    if len(run) < 2:
+        return 0
+    cum = _cum(run)
+    total = cum[-1]
+    f = pipeline_head(ov, t, a)
+    if ov.get("_continued"):
+        f = 1.0
+    s_head = total * f
+    n_head = max(2, next((i for i, c in enumerate(cum) if c >= s_head), len(run)))
+    drawn = run[:n_head]
+    w = float(ov.get("w_px", 20.0))
+    steel = comp._hex(ov.get("col", [206, 212, 220]))
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    if len(drawn) > 1:
+        comp._thick_line(d, drawn, (0, 0, 0, int(170 * al)), w + 10)
+    fr.alpha_composite(lay.filter(ImageFilter.GaussianBlur(3.0)))
+    body = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(body)
+    if len(drawn) > 1:
+        comp._thick_line(d, drawn, tuple(int(c * 0.55) for c in steel) + (255,), w + 4)
+        comp._thick_line(d, drawn, steel + (255,), w)
+        hi = [(x, y - w * 0.22) for x, y in drawn]
+        comp._thick_line(d, hi, (255, 255, 255, 170), max(2, w * 0.22))
+        # flanges every ~70 px
+        s = 35.0
+        while s < cum[min(len(cum) - 1, n_head - 1)]:
+            x, y, dx, dy = _at(run, cum, s)
+            L = math.hypot(dx, dy) or 1.0
+            nx, ny = -dy / L, dx / L
+            hw = w * 0.72
+            d.line([(x - nx * hw, y - ny * hw), (x + nx * hw, y + ny * hw)],
+                   fill=(70, 78, 88, 255), width=max(3, int(w * 0.28)))
+            s += 70.0
+    if al < 0.999:
+        body.putalpha(body.getchannel("A").point(lambda v: int(v * al)))
+    fr.alpha_composite(body)
+    n = 1
+    # flow: oil in the finished part (starts behind the head)
+    if ov.get("flow", True) and len(drawn) > 3:
+        fc = comp._hex(ov.get("flow_col", [255, 170, 40]))
+        n += draw_flow(fr, drawn, t, fc, max(4.0, w * 0.36),
+                       speed=float(ov.get("flow_speed", 200.0)), spacing=95.0, length=30.0, al=al)
+    # build head
+    if f < 0.999 and len(drawn) > 1:
+        hx, hy = drawn[-1]
+        g = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        dg = ImageDraw.Draw(g)
+        r = w * 1.4
+        dg.ellipse([hx - r, hy - r, hx + r, hy + r], fill=(255, 220, 140, int(220 * al)))
+        fr.alpha_composite(g.filter(ImageFilter.GaussianBlur(8)))
+        dg2 = ImageDraw.Draw(fr)
+        r2 = w * 0.55
+        dg2.ellipse([hx - r2, hy - r2, hx + r2, hy + r2], fill=(255, 255, 255, int(255 * al)))
+    # pump stations pop as the head passes them
+    sh = int(max(26, w * 1.6))
+    st_spr = _station(sh)
+    for st in ov.get("stations") or []:
+        ll = st.get("geo") if isinstance(st, dict) else st
+        x, y = cam(float(ll[0]), float(ll[1]))
+        k, _ = nearest_index(run, (x, y))
+        if cum[k] > s_head + 1:
+            continue
+        t_hit = a + float(ov.get("build", 2.4)) * (1 - math.sqrt(max(0.0, 1 - cum[k] / max(1, total))))
+        p = comp._settle((t - t_hit) / 0.30, 0.12) if not ov.get("_continued") else 1.0
+        paste(fr, st_spr, x, y, al=al, sc=max(0.05, p))
+        n += 1
+    # dimension line with the distance, after the build
+    txt = ov.get("measure")
+    if txt and f >= 0.999 and len(run) > 4:
+        n += _dimension(fr, run, cum, str(txt), t, a + float(ov.get("build", 2.4)), al,
+                        side=float(ov.get("measure_side", -1.0)), w=w)
     return n
 
 
-def separate_from_text(x, y, spr, text_boxes, limit=72.0):
-    """Nudge a screen-anchored prop off a text box, a short distance only.
+def _dimension(fr, run, cum, txt, t, t0, al, side=-1.0, w=20.0):
+    import comp
+    from gv2 import paste
+    grow = max(0.0, min(1.0, (t - t0) / 0.35))
+    if grow <= 0 and not txt:
+        return 0
+    off = side * (w * 1.6 + 26)
+    x0, y0, dx0, dy0 = _at(run, cum, cum[-1] * 0.16)   # the ends belong to the names
+    x1, y1, dx1, dy1 = _at(run, cum, cum[-1] * 0.84)
+    ang = math.atan2(y1 - y0, x1 - x0)
+    nx, ny = -math.sin(ang), math.cos(ang)
+    p0 = (x0 + nx * off, y0 + ny * off)
+    p1 = (x1 + nx * off, y1 + ny * off)
+    mid = ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2)
+    q0 = (mid[0] + (p0[0] - mid[0]) * grow, mid[1] + (p0[1] - mid[1]) * grow)
+    q1 = (mid[0] + (p1[0] - mid[0]) * grow, mid[1] + (p1[1] - mid[1]) * grow)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    d.line([q0, q1], fill=(0, 0, 0, int(150 * al)), width=8)
+    fr.alpha_composite(lay.filter(ImageFilter.GaussianBlur(1.5)))
+    d2 = ImageDraw.Draw(fr)
+    d2.line([q0, q1], fill=(255, 255, 255, int(245 * al)), width=4)
+    for q in (q0, q1):
+        d2.line([(q[0] - nx * 14, q[1] - ny * 14), (q[0] + nx * 14, q[1] + ny * 14)],
+                fill=(255, 255, 255, int(245 * al)), width=4)
+    if grow > 0.5:
+        spr = comp._sprite(txt, 54, (255, 255, 255), "montserrat_black", 0, comp.TWO_TIER, 0.02)
+        deg = -math.degrees(ang)
+        if deg > 90 or deg < -90:
+            deg += 180
+        rot = spr.rotate(deg, expand=True, resample=Image.BICUBIC)
+        lx = mid[0] + nx * side * (spr.height * 0.62)
+        ly = mid[1] + ny * side * (spr.height * 0.62)
+        paste(fr, rot, lx, ly, al=al * min(1.0, (grow - 0.5) / 0.5))
+        LAST_BOXES.append(("measure_text", (lx - rot.width / 2, ly - rot.height / 2,
+                                            lx + rot.width / 2, ly + rot.height / 2)))
+    return 1
 
-    Geo props are not passed here: they have to stay on their coordinate.
-    """
-    if spr is None or not text_boxes:
-        return x, y
-    bw, bh = spr.width, spr.height
-    box = (x - bw / 2, y - bh / 2, x + bw / 2, y + bh / 2)
-    for tb in text_boxes:
-        ix = min(box[2], tb[2]) - max(box[0], tb[0])
-        iy = min(box[3], tb[3]) - max(box[1], tb[1])
-        if ix <= 2 or iy <= 2:
-            continue
-        # push along the smaller overlap
-        if ix < iy:
-            sgn = -1 if (box[0] + box[2]) / 2 < (tb[0] + tb[2]) / 2 else 1
-            x += sgn * min(limit, ix + 8)
-        else:
-            sgn = -1 if (box[1] + box[3]) / 2 < (tb[1] + tb[3]) / 2 else 1
-            y += sgn * min(limit, iy + 8)
-        box = (x - bw / 2, y - bh / 2, x + bw / 2, y + bh / 2)
-    return x, y
+
+LAST_BOXES: list = []          # per-frame extra text boxes drawn outside layout
 
 
-def pass_persist(story, tl, log):
-    """Same `persist` id keeps one clock across beats.
+def line_points(ov, cam, t, a):
+    """Screen points of the *drawn* part of a route / pipeline at t."""
+    run = _project_run(ov["pts"], cam, 6.0)
+    if ov["kind"] == "pipeline":
+        f = 1.0 if ov.get("_continued") else pipeline_head(ov, t, a)
+    else:
+        rv = float(ov.get("reveal", 0.0))
+        f = 1.0 if rv <= 0 or ov.get("_continued") else 1 - (1 - min(1.0, max(0.0, (t - a) / rv))) ** 2
+    n = max(2, int(len(run) * f))
+    return run[:n]
 
-    The second copy would otherwise fade and bounce again at its own `a`,
-    which is the re-pop after a cut. `born` is the first copy's absolute
-    start; `enter: hold` tells the envelope and the prop scale to stay put.
-    """
-    first = {}
-    for b, tb in zip(story.get("beats") or [], tl.get("beats") or []):
+
+def line_width(ov):
+    import comp
+    if ov["kind"] == "pipeline":
+        return float(ov.get("w_px", 20.0)) + 10
+    return comp.route_px(ov)[0] + 6
+
+
+# ---------------------------------------------------------------- compiler
+def _beat_text(b):
+    return " ".join([b.get("say", "")] + [c.get("cap", "") for c in b.get("clauses") or []])
+
+
+def _abs(ov, tb):
+    import comp
+    a, z = comp._frames_of(ov, tb)
+    return a, (z if z is not None else tb["t1"] + 0.4)
+
+
+def _rel(story, tl, bi, t_abs):
+    return round(t_abs - tl["beats"][bi]["t0"], 3)
+
+
+def pass_identity(story, tl, log):
+    """One object, one life. A route/pipeline/prop that a later beat re-lists
+    (same id, or the same polyline / same icon on the same spot) continues the
+    first instance — no redraw, no re-pop after a cut (EXIST-4, reviewer
+    t=57 s). The continued instance keeps its own beat as owner of the window
+    end so `collect` still finds it."""
+    beats, tbs = story["beats"], tl["beats"]
+    live = {}                                                  # key -> (bi, ov)
+
+    def key_of(ov):
+        k = ov.get("kind")
+        if ov.get("id"):
+            return (k, "id", ov["id"])
+        if k in ("route", "pipeline"):
+            return (k, "pts", tuple(tuple(round(float(v), 2) for v in p) for p in ov["pts"]))
+        if k == "prop" and not ov.get("path") and not ov.get("along") and ov.get("geo"):
+            return (k, "geo", ov.get("icon"), round(float(ov["geo"][0]), 1), round(float(ov["geo"][1]), 1))
+        if k == "label" and ov.get("region"):
+            return (k, "region", ov["region"])
+        if k == "capital":
+            return (k, "cap", ov.get("text"))
+        return None
+
+    for bi, b in enumerate(beats):
+        keep = []
         for ov in b.get("overlays") or []:
-            pid = ov.get("persist")
-            if not pid:
+            k = key_of(ov)
+            if k is None or ov.get("auto"):
+                keep.append(ov)
                 continue
-            a = tb["t0"] + float(ov.get("a", 0) or 0)
-            if pid not in first:
-                first[pid] = a
-                ov["born"] = round(a, 3)
-            else:
-                ov["born"] = round(first[pid], 3)
-                ov["enter"] = "hold"
-                log.append({"rule": "stage:persist", "id": pid, "beat": b.get("id"),
-                            "born": ov["born"]})
+            a1, z1 = _abs(ov, tbs[bi])
+            prev = live.get(k)
+            if prev is not None:
+                pbi, pov = prev
+                pa, pz = _abs(pov, tbs[pbi])
+                if a1 <= pz + 0.9:                               # still (nearly) on screen
+                    pov["b"] = round(max(pz, z1) - tbs[pbi]["t0"], 3)
+                    if ov.get("flow") and not pov.get("flow"):
+                        pov["flow"] = ov["flow"]
+                    log.append({"rule": "stage:persist", "kind": ov["kind"],
+                                "id": ov.get("id") or ov.get("icon") or ov.get("text"),
+                                "from_beat": beats[pbi]["id"], "into": b["id"]})
+                    continue
+                if ov.get("kind") in ("route", "pipeline"):
+                    # back after a gap: the line already exists, it is shown
+                    # whole, never drawn on a second time (REDRAW)
+                    ov["_continued"] = True
+                    ov["reveal"] = 0.0
+                    for f in ("ends", "stations", "measure"):
+                        if pov.get(f) and not ov.get(f):
+                            ov[f] = pov[f]
+                    log.append({"rule": "stage:continue", "kind": ov["kind"],
+                                "from_beat": beats[pbi]["id"], "into": b["id"]})
+            live[k] = (bi, ov)
+            keep.append(ov)
+        b["overlays"] = keep
 
 
-# ship-like icons that must not be drawn on land even without an explicit sea flag
-SEA_ICONS = {"warship", "container_ship", "cruise_ship", "tanker", "carrier",
-             "submarine", "landing_craft", "sail"}
+def _route_by_id(story):
+    out = {}
+    for b in story["beats"]:
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") in ("route", "pipeline") and ov.get("id"):
+                out.setdefault(ov["id"], ov)
+    return out
 
 
-def wants_sea(ov):
-    icon = str(ov.get("icon") or ov.get("rider") or "")
-    base = icon.split(":")[-1]
-    return bool(ov.get("sea")) or base in SEA_ICONS and ov.get("kind") == "prop"
+def pass_travel(story, tl, log):
+    """Movers get a path. `along` binds a route id; a ship/vehicle authored on
+    (or near) a visible line in its beat is attached to it automatically and
+    cruises forward from its spot — static props on a travel route are an
+    engine bug, not a story choice. Maritime paths are pushed off land."""
+    import premium_props
+    import gv2
+    routes = _route_by_id(story)
+    cam_obj = gv2.build_camera(story, tl)
+    for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
+        lines = []
+        for bj, (b2, tb2) in enumerate(zip(story["beats"], tl["beats"])):
+            for ov in b2.get("overlays") or []:
+                if ov.get("kind") in ("route", "pipeline"):
+                    lines.append((ov, _abs(ov, tb2)))
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") != "prop":
+                continue
+            ov["_t0abs"] = tb["t0"]
+            icon = premium_props.canonical(ov.get("icon")) or ov.get("icon")
+            if ov.get("along") and ov["along"] in routes:
+                pts = [tuple(p) for p in routes[ov["along"]]["pts"]]
+                if ov.get("reverse"):
+                    pts = pts[::-1]
+                ov["path"] = pts
+            motive = ov.get("why") or _beat_text(b)
+            if not ov.get("path") and icon in MOVERS and ov.get("geo") and not ov.get("static") \
+                    and MOTION_WORDS.search(motive or ""):
+                a, z = _abs(ov, tb)
+                cam = cam_obj.at(0.5 * (a + z))
+                best = None
+                for lov, (la, lz) in lines:
+                    if lov.get("kind") == "pipeline" and icon in MARITIME:
+                        continue
+                    if lz < a + 0.3 or la > z - 0.3:
+                        continue
+                    rs = resample_geo([tuple(p) for p in lov["pts"]], 0.05)
+                    i, dist = nearest_index(rs, ov["geo"])
+                    # "near the line" is a screen distance at the zoom it is seen at
+                    px = math.hypot(*[u - v for u, v in zip(cam(*rs[i]), cam(*ov["geo"]))])
+                    if px < ATTACH_PX and (best is None or dist < best[0]):
+                        best = (dist, rs, i)
+                if best is not None:
+                    _, rs, i = best
+                    if ov.get("reverse"):
+                        rs, i = rs[::-1], len(rs) - 1 - i
+                    need = MOVER_PX_S * max(1.0, z - a)
+                    j, acc = i, 0.0
+                    while j + 1 < len(rs) and acc < need:
+                        p, q = cam(*rs[j]), cam(*rs[j + 1])
+                        acc += math.hypot(q[0] - p[0], q[1] - p[1])
+                        j += 1
+                    while i > 0 and acc < need:                  # near the end: start earlier
+                        p, q = cam(*rs[i - 1]), cam(*rs[i])
+                        acc += math.hypot(q[0] - p[0], q[1] - p[1])
+                        i -= 1
+                    seg = rs[i:j + 1]
+                    if len(seg) >= 2:
+                        ov["path"] = seg
+                        log.append({"rule": "stage:attach", "icon": icon, "beat": b["id"],
+                                    "px": round(acc)})
+            beached = icon in BEACHABLE or ov.get("land_ok") or BEACH_WORDS.search(ov.get("why") or "")
+            if icon in MARITIME and (ov.get("path") or ov.get("geo")) and not (beached and not ov.get("path")):
+                # the hull footprint (not the anchor point) must sit on water at the
+                # zoom it is seen at (reviewer: tankers clipped into land 0:38/0:57)
+                a, z = _abs(ov, tb)
+                cam = cam_obj.at(0.5 * (a + z))
+                ll = ov["path"][0] if ov.get("path") else ov["geo"]
+                rl, rt = _hull_radius(icon, ov, cam, ll)
+                # never push further than ~one hull on screen: a far jump lands the
+                # ship under a caption / gauge (Inchon 28 s); the QC SEA_MASK gate
+                # catches what one hull cannot fix
+                cap = max(rl, rt) * 2.0
+                if ov.get("path"):
+                    wet = [to_sea(lo, la, rl, rt, cap) for lo, la in resample_geo(ov["path"], 0.06)]
+                    ov["path"] = _smooth_path(wet)
+                else:
+                    g2 = to_sea(float(ov["geo"][0]), float(ov["geo"][1]), rl, rt, cap)
+                    if tuple(g2) != tuple(ov["geo"]):
+                        log.append({"rule": "stage:sea", "icon": icon, "from": ov["geo"], "to": list(g2)})
+                        ov["geo"] = list(g2)
+
+
+def _smooth_path(pts, k=4, passes=4):
+    """Moving-average a sea-pushed path (keeps ends); a point the average
+    puts back on land keeps its pushed position."""
+    out = list(pts)
+    for _ in range(passes):
+        nxt = [out[0]]
+        for i in range(1, len(out) - 1):
+            lo_ = out[max(0, i - k):i + k + 1]
+            p = (sum(q[0] for q in lo_) / len(lo_), sum(q[1] for q in lo_) / len(lo_))
+            nxt.append(p if not is_land(*p) else out[i])
+        nxt.append(out[-1])
+        out = nxt
+    # drop hook vertices (> 70 deg turn), e.g. a port end pushed off the quay
+    changed = True
+    while changed and len(out) > 3:
+        changed = False
+        for i in range(1, len(out) - 1):
+            a1 = math.atan2(out[i][1] - out[i - 1][1], out[i][0] - out[i - 1][0])
+            a2 = math.atan2(out[i + 1][1] - out[i][1], out[i + 1][0] - out[i][0])
+            if abs((math.degrees(a2 - a1) + 540) % 360 - 180) > 70:
+                del out[i]
+                changed = True
+                break
+    return [(round(x, 4), round(y, 4)) for x, y in out]
+
+
+def _hull_radius(icon, ov, cam, ll):
+    """Half-size in degrees of the hull part of a ship sprite at this zoom."""
+    import premium_props
+    spr = premium_props.sprite(icon, int(float(ov.get("h", 0.09)) * H), int(ov.get("yaw", 0) or 0))
+    if spr is None:
+        return 0.05, 0.03
+    x0, y0 = cam(float(ll[0]), float(ll[1]))
+    x1, _ = cam(float(ll[0]) + 0.1, float(ll[1]))
+    _, y1 = cam(float(ll[0]), float(ll[1]) + 0.1)
+    pdx = max(1e-3, abs(x1 - x0) / 0.1)
+    pdy = max(1e-3, abs(y1 - y0) / 0.1)
+    return spr.width * 0.36 / pdx, spr.height * 0.22 / pdy
+
+
+def pass_flow(story, tl, log):
+    """A lane the clause says something moves along gets marching flow."""
+    for b in story["beats"]:
+        txt = _beat_text(b)
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") == "route" and "flow" not in ov and not ov.get("dash") \
+                    and FLOW_WORDS.search(txt):
+                ov["flow"] = True
+                log.append({"rule": "stage:flow", "beat": b["id"]})
+
+
+def pass_infra(story, tl, log):
+    """Pipeline endpoints become named capitals (timed to the head) and
+    3D endpoint props beside them (refinery / terminal)."""
+    for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
+        add = []
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") != "pipeline" or ov.get("_expanded"):
+                continue
+            ov["_expanded"] = True
+            a = float(ov.get("a", 0))
+            build = float(ov.get("build", 2.4))
+            ends = ov.get("ends") or []
+            for k, e in enumerate(ends):
+                t_in = a + (0.05 if k == 0 else build - 0.15)
+                add.append({"kind": "capital", "text": e["name"], "geo": e["geo"],
+                            "region": e.get("region"), "a": round(t_in, 3), "b": ov.get("b"),
+                            "auto": "stage:infra_end", "why": "pipeline endpoint"})
+                if e.get("icon"):
+                    add.append({"kind": "prop", "icon": e["icon"], "geo": e["geo"],
+                                "h": float(e.get("h", 0.075)), "a": round(t_in + 0.15, 3),
+                                "b": ov.get("b"), "static": True, "near": True, "land_only": True,
+                                "auto": "stage:infra_end", "why": "pipeline endpoint"})
+            log.append({"rule": "stage:infra", "beat": b["id"], "ends": len(ends),
+                        "stations": len(ov.get("stations") or [])})
+        b.setdefault("overlays", []).extend(add)
+
+
+def pass_props_cap(story, tl, log):
+    """At most PROP_MAX map props at once; the newest noun wins and the
+    oldest non-travelling prop hands off (exits as the new one lands)."""
+    items = []
+    for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") == "prop":
+                a, z = _abs(ov, tb)
+                items.append([a, z, ov, tb])
+    items.sort(key=lambda r: r[0])
+    for i, (a, z, ov, tb) in enumerate(items):
+        live = [r for r in items[:i] if r[1] > a + 0.05 and r[2].get("b") is not None]
+        while len(live) >= PROP_MAX:
+            live.sort(key=lambda r: (bool(r[2].get("path")), r[2].get("auto") is None, r[0]))
+            old = live.pop(0)
+            old[2]["b"] = round(max(old[0] + 0.6, a) - old[3]["t0"], 3)
+            old[1] = old[3]["t0"] + old[2]["b"]
+            log.append({"rule": "stage:cap", "icon": old[2].get("icon"), "for": ov.get("icon")})
+
+
+def pass_country_labels(story, tl, log):
+    """Every country a clause names gets an on-map label while it is said
+    (reviewer: Oman named, never labelled)."""
+    import autodirect
+    voc = autodirect.vocab(story)
+    try:
+        names = set(autodirect._ne_names())
+    except Exception:                                             # noqa: BLE001
+        names = set()
+    for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
+        have = {ov.get("region") for ov in b.get("overlays") or [] if ov.get("kind") == "label"}
+        have |= {ov.get("text") for ov in b.get("overlays") or [] if ov.get("kind") in ("label", "capital")}
+        for cl in tb.get("clauses") or []:
+            for reg in autodirect.named_regions(cl.get("say", ""), voc):
+                if reg in have or (names and reg not in names):
+                    continue
+                b.setdefault("overlays", []).append(
+                    {"kind": "label", "text": reg, "region": reg, "fs": 0.58,
+                     "a": round(cl["t0"] - tb["t0"], 3), "b": round(tb["t1"] - tb["t0"] + 0.2, 3),
+                     "auto": "stage:country_label", "col": [255, 255, 255], "shadow": True})
+                have.add(reg)
+                log.append({"rule": "stage:country_label", "region": reg, "beat": b["id"]})
+
+
+def compile_stage_pre(story, tl, log):
+    """Before cover / gap / props: identity, infrastructure, labels, flow."""
+    pass_identity(story, tl, log)
+    pass_infra(story, tl, log)
+    pass_country_labels(story, tl, log)
+    pass_flow(story, tl, log)
+
+
+def _travel_badness(ov, cam_obj, a, z, cap_y, others=()):
+    """Share of a traveller's life spent under the caption band, off frame, or
+    hull-to-hull with an earlier traveller (Hormuz 6 s: two tankers stacked)."""
+    hp = float(ov.get("h", 0.09)) * H
+    import premium_props
+    sea = (premium_props.canonical(ov.get("icon")) or ov.get("icon")) in MARITIME
+    bad = 0
+    n = 11
+    for i in range(n):
+        t = a + (z - a) * (0.02 + 0.96 * i / (n - 1))
+        ps = pose(ov, cam_obj.at(t), t, a, z)
+        if ps is None:
+            return 0.0
+        x, y = ps[0], ps[1]
+        try:
+            spr = heading_sprite(ov.get("icon"), int(hp), ps[2], course(ov, cam_obj.at(t), a, z))
+            hw, hh = spr.width * 0.40, spr.height * 0.40     # the gate's 12 % shrink
+        except Exception:                                         # noqa: BLE001
+            hw, hh = 0.75 * hp, 0.45 * hp
+        box = (x - hw, y - hh, x + hw, y + hh)
+        under_cap = box[3] > cap_y - 0.045 * H and box[1] < cap_y + 0.045 * H \
+            and box[2] > 0.1 * W and box[0] < 0.9 * W
+        off = x < 0.06 * W or x > 0.94 * W or y < 0.08 * H or y > cap_y + 0.06 * H
+        wet = False
+        if sea:
+            cm = cam_obj.at(t)
+            lo, la = unproject(cm, x, y + 0.12 * hp)
+            # hull: ~0.55 h wide, 0.2 h deep around the waterline, in degrees here
+            x1, _ = cm(lo + 0.1, la)
+            _, y1 = cm(lo, la + 0.1)
+            pdx = max(1e-3, abs(x1 - x) / 0.1)
+            pdy = max(1e-3, abs(y1 - (y + 0.12 * hp)) / 0.1)
+            wet = land_share_geo(lo, la, 0.5 * hp / pdx, 0.16 * hp / pdy) > 0.12
+        close = False
+        for o2, a2, z2 in others:
+            if a2 <= t <= z2:
+                p2 = pose(o2, cam_obj.at(t), t, a2, z2)
+                h2 = float(o2.get("h", 0.09)) * H
+                if p2 and math.hypot(p2[0] - x, p2[1] - y) < 0.75 * (hp + h2):
+                    close = True
+        bad += 1 if (under_cap or off or close or wet) else 0
+    return bad / n
+
+
+def pass_travel_frame(story, tl, log):
+    """A traveller's stretch of path is slid along its route until it stays in
+    frame and clear of the caption band (Hormuz 21-24 s / 37 s: tankers sailed
+    under the caption). The route, direction and duration are kept."""
+    import gv2
+    cam_obj = gv2.build_camera(story, tl)
+    cap_y = float(getattr(gv2, "CAPTION_Y", 0.70 * H))
+    done = []
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") != "prop" or not ov.get("path") or ov.get("span_fixed"):
+                continue
+            a, z = _abs(ov, tb)
+            others = [d for d in done if d[1] < z and d[2] > a]
+            done.append((ov, a, z))
+            f0, f1 = ov.get("span") or (0.0, 1.0)
+            if f1 - f0 > 0.6:
+                continue
+            base = _travel_badness(ov, cam_obj, a, z, cap_y, others)
+            if base <= 0:
+                continue
+            L = f1 - f0
+            cands = []
+            for k in range(1, 13):                       # slide along the route
+                for sg in (1, -1):
+                    d = sg * 0.025 * k
+                    cands.append((f0 + d, f1 + d, abs(d)))
+            for k in range(1, 7):                        # or trim the bad end (>= 40 % kept)
+                d = L * 0.1 * k
+                cands += [(f0 + d, f1, d + 0.5), (f0, f1 - d, d + 0.5)]
+            h0 = float(ov.get("h", 0.09))
+            best = (base, 0.0, (f0, f1), h0)
+            # a smaller hull before a far slide: narrow seas (Red Sea, Hormuz)
+            # cannot hold a 0.12 H tanker at a regional zoom
+            for hk, hcost in ((1.0, 0.0), (0.82, 0.2), (0.68, 0.4), (0.56, 0.6)):
+                ov["h"] = max(0.0625, h0 * hk)          # PROP_QUALITY floor
+                for g0, g1, cost in [(f0, f1, 0.0)] + cands:
+                    if g0 < 0 or g1 > 1 or g1 - g0 < 0.02:
+                        continue
+                    ov["span"] = [g0, g1]
+                    bv = _travel_badness(ov, cam_obj, a, z, cap_y, others)
+                    if (bv, cost + hcost) < (best[0], best[1]):
+                        best = (bv, cost + hcost, (g0, g1), ov["h"])
+                    if bv == 0 and cost <= 0.05:
+                        break
+                if best[0] == 0:
+                    break
+            ov["h"] = round(best[3], 4)
+            ov["span"] = [round(best[2][0], 3), round(best[2][1], 3)]
+            if best[2] != (f0, f1) or best[3] != h0:
+                log.append({"rule": "stage:travel_frame", "icon": ov.get("icon"), "beat": b["id"],
+                            "span": ov["span"], "h": ov["h"], "bad": [round(base, 2), round(best[0], 2)]})
+
+
+def compile_stage_post(story, tl, log):
+    """After the keyword props: travel paths, sea mask, framing, concurrency cap."""
+    pass_identity(story, tl, log)
+    pass_travel(story, tl, log)
+    pass_travel_frame(story, tl, log)
+    pass_props_cap(story, tl, log)

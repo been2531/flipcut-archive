@@ -75,13 +75,9 @@
    [
     35.0,
     150
-   ],
-   [
-    40.0,
-    150
    ]
   ],
-  "duration": 42.796,
+  "duration": 39.266,
   "words": 95
  },
  "cam_policy": {
@@ -155,13 +151,13 @@
      "kind": "label",
      "text": "Spain",
      "region": "Spain",
-     "a": 0.4,
-     "b": 3.69
+     "a": 0.0,
+     "b": 3.56
     }
    ],
    "t_hint": [
     0.08,
-    3.79
+    3.66
    ]
   },
   {
@@ -228,7 +224,7 @@
      ],
      "dur": 1.0,
      "a": 0.4,
-     "b": 2.512
+     "b": 2.382
     },
     {
      "kind": "prop",
@@ -239,13 +235,14 @@
      ],
      "h": 0.11,
      "sea": true,
-     "a": 0.6,
-     "b": 2.512
+     "why": "the dive names the British rock",
+     "a": 0.0,
+     "b": 2.382
     }
    ],
    "t_hint": [
-    4.05,
-    6.582
+    3.71,
+    6.112
    ]
   },
   {
@@ -338,8 +335,8 @@
      ],
      "text": "British Overseas Territories",
      "dur": 1.1,
-     "a": 0.25,
-     "b": 3.689
+     "a": 0.0,
+     "b": 3.559
     },
     {
      "kind": "label",
@@ -349,25 +346,25 @@
       36.2
      ],
      "a": 0.6,
-     "b": 3.689
+     "b": 3.559
     },
     {
      "kind": "prop",
      "icon": "flag:GB",
      "geo": [
-      -5.28,
-      36.18
+      -5.48,
+      36.08
      ],
      "h": 0.09,
      "sea": true,
-     "persist": "flag-gb",
-     "a": 0.8,
-     "b": 3.689
+     "why": "the circle marks British territory",
+     "a": 0.4,
+     "b": 3.559
     }
    ],
    "t_hint": [
-    6.842,
-    10.551
+    6.162,
+    9.741
    ]
   },
   {
@@ -387,21 +384,25 @@
    "cam": {
     "moves": [
      [
-      0.2,
+      0.15,
       -5.35,
-      36.145,
-      0.35
+      36.15,
+      0.55
      ],
      [
       2.0,
       -5.35,
-      36.14,
-      0.28
+      36.145,
+      0.48
      ]
     ]
    },
    "plate": {
     "state": "sat",
+    "oblique": {
+     "pitch": 52,
+     "plate": "gib_rock"
+    },
     "fills": [
      {
       "region": [
@@ -440,9 +441,8 @@
       "col": "#C44838",
       "a": 0.15,
       "b": 4.6,
-      "alpha": 0.92,
+      "alpha": 0.55,
       "photo": "gib_rock",
-      "ease": 0.5,
       "why": "the close-up is the rock itself, so the fill is satellite, not paint"
      }
     ]
@@ -452,16 +452,26 @@
      "kind": "label",
      "text": "Gibraltar",
      "geo": [
-      -5.3,
+      -5.4,
       36.18
      ],
+     "a": 0.0,
+     "b": 2.775
+    },
+    {
+     "kind": "elev",
+     "geo": [
+      -5.345,
+      36.125
+     ],
+     "text": "426 m",
      "a": 0.4,
-     "b": 2.905
+     "b": 2.775
     }
    ],
    "t_hint": [
-    10.811,
-    13.736
+    9.791,
+    12.586
    ]
   },
   {
@@ -557,8 +567,9 @@
       36.28
      ],
      "h": 0.1,
-     "a": 0.2,
-     "b": 4.082
+     "why": "the line names Spain",
+     "a": 0.0,
+     "b": 3.952
     },
     {
      "kind": "prop",
@@ -569,14 +580,14 @@
      ],
      "h": 0.1,
      "sea": true,
-     "persist": "flag-gb",
-     "a": 0.6,
-     "b": 4.082
+     "why": "the line names Britain",
+     "a": 0.5,
+     "b": 3.952
     }
    ],
    "t_hint": [
-    13.996,
-    18.098
+    12.636,
+    16.608
    ]
   },
   {
@@ -626,16 +637,36 @@
    },
    "overlays": [
     {
+     "kind": "label",
+     "text": "from the sea",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "a": 0.0,
+     "b": 4.736
+    },
+    {
      "kind": "prop",
      "icon": "sail",
-     "geo": [
-      -4.95,
-      35.92
-     ],
      "h": 0.13,
-     "sea": true,
-     "a": 0.3,
-     "b": 4.866
+     "why": "a ship sails in from the sea",
+     "path": [
+      [
+       -4.7,
+       35.88
+      ],
+      [
+       -5.15,
+       35.96
+      ]
+     ],
+     "span": [
+      0.0,
+      1.0
+     ],
+     "a": 0.1,
+     "b": 4.736
     },
     {
      "kind": "prop",
@@ -646,24 +677,26 @@
      ],
      "h": 0.07,
      "sea": true,
+     "why": "Britain holds the rock",
      "a": 0.2,
-     "b": 4.866
+     "b": 4.736
     },
     {
      "kind": "prop",
      "icon": "flag:ES",
      "geo": [
-      -5.36,
-      36.17
+      -5.55,
+      36.22
      ],
      "h": 0.06,
+     "why": "Spain faces the rock",
      "a": 0.4,
-     "b": 4.866
+     "b": 4.736
     }
    ],
    "t_hint": [
-    18.358,
-    23.244
+    16.658,
+    21.414
    ]
   },
   {
@@ -714,26 +747,38 @@
     {
      "kind": "prop",
      "icon": "sail",
-     "geo": [
-      -5.1,
-      35.95
+     "h": 0.07,
+     "why": "more ships follow",
+     "path": [
+      [
+       -5.45,
+       35.96
+      ],
+      [
+       -5.15,
+       35.98
+      ]
      ],
-     "h": 0.1,
-     "sea": true,
-     "a": 0.2,
-     "b": 3.297
+     "a": 0.0,
+     "b": 3.167
     },
     {
      "kind": "prop",
      "icon": "sail",
-     "geo": [
-      -4.85,
-      35.88
+     "h": 0.06,
+     "why": "a second ship in the fleet",
+     "path": [
+      [
+       -4.55,
+       36.06
+      ],
+      [
+       -4.85,
+       36.08
+      ]
      ],
-     "h": 0.08,
-     "sea": true,
-     "a": 0.6,
-     "b": 3.297
+     "a": 0.2,
+     "b": 3.167
     },
     {
      "kind": "number",
@@ -746,12 +791,12 @@
       0.22
      ],
      "a": 0.4,
-     "b": 3.297
+     "b": 3.167
     }
    ],
    "t_hint": [
-    23.504,
-    26.821
+    21.464,
+    24.651
    ]
   },
   {
@@ -867,13 +912,13 @@
      "text": "Great Siege of Gibraltar",
      "h": 0.055,
      "dur": 1.3,
-     "a": 0.2,
-     "b": 3.69
+     "a": 0.0,
+     "b": 3.56
     }
    ],
    "t_hint": [
-    27.081,
-    30.791
+    24.701,
+    28.281
    ]
   },
   {
@@ -973,13 +1018,13 @@
      "count": true,
      "dur": 1.0,
      "size_h": 0.04,
-     "a": 0.25,
-     "b": 3.689
+     "a": 0.0,
+     "b": 3.559
     }
    ],
    "t_hint": [
-    31.051,
-    34.76
+    28.331,
+    31.91
    ]
   },
   {
@@ -1068,23 +1113,23 @@
       0.5,
       0.28
      ],
-     "a": 0.3,
-     "b": 2.779
+     "a": 0.0,
+     "b": 2.649
     }
    ],
    "t_hint": [
-    35.02,
-    37.819
+    31.96,
+    34.629
    ]
   },
   {
    "id": "g08_pull",
    "role": "payoff",
-   "say": "Pull back. Spain on one side, Britain on the rock.",
+   "say": "Wider now. Spain on one side, Britain on the rock.",
    "clauses": [
     {
-     "say": "Pull back.",
-     "cap": "pull back"
+     "say": "Wider now.",
+     "cap": "wider now"
     },
     {
      "say": "Spain on one side, Britain on the rock.",
@@ -1140,8 +1185,9 @@
       36.4
      ],
      "h": 0.08,
-     "a": 0.3,
-     "b": 4.347
+     "why": "Spain fills the land",
+     "a": 0.0,
+     "b": 4.217
     },
     {
      "kind": "prop",
@@ -1152,8 +1198,9 @@
      ],
      "h": 0.08,
      "sea": true,
-     "a": 0.5,
-     "b": 4.347
+     "why": "Britain stays on the rock",
+     "a": 0.4,
+     "b": 4.217
     },
     {
      "kind": "chip",
@@ -1163,7 +1210,7 @@
       0.62
      ],
      "a": 0.6,
-     "b": 4.2
+     "b": 4.217
     },
     {
      "kind": "chip",
@@ -1173,78 +1220,78 @@
       0.62
      ],
      "a": 0.8,
-     "b": 4.2
+     "b": 4.217
     }
    ],
    "t_hint": [
-    38.079,
-    42.446
+    34.679,
+    38.916
    ]
   }
  ],
- "total_hint": 42.796,
+ "total_hint": 39.266,
  "framing": {
   "video": "ref_oGrW_SVy-UI.mp4",
   "min_iou": 0.22,
   "pairs": [
    {
     "ref": 1.5,
-    "t": 1.75,
+    "t": 1.69,
     "beat": "g01_hatch"
    },
    {
     "ref": 4.0,
-    "t": 5.57,
+    "t": 5.15,
     "beat": "g01b_dive"
    },
    {
     "ref": 7.0,
-    "t": 8.88,
+    "t": 8.13,
     "beat": "g02_ring"
    },
    {
     "ref": 12.0,
-    "t": 12.57,
+    "t": 11.47,
     "beat": "g02b_photo"
    },
    {
     "ref": 14.5,
-    "t": 16.25,
+    "t": 14.82,
     "beat": "g03_flags"
    },
    {
     "ref": 62.0,
-    "t": 21.29,
+    "t": 19.51,
     "beat": "g04_ship"
    },
    {
     "ref": 67.0,
-    "t": 25.66,
+    "t": 23.54,
     "beat": "g04b_fleet"
    },
    {
     "ref": 79.0,
-    "t": 29.31,
+    "t": 26.85,
     "beat": "g05_siege"
    },
    {
     "ref": 85.0,
-    "t": 36.56,
+    "t": 33.43,
     "beat": "g07_year"
    },
    {
     "ref": 90.0,
-    "t": 32.53,
+    "t": 29.76,
     "beat": "g06_ballot"
    },
    {
     "ref": 96.0,
-    "t": 33.83,
+    "t": 31.02,
     "beat": "g06_ballot"
    },
    {
     "ref": 99.0,
-    "t": 40.92,
+    "t": 37.43,
     "beat": "g08_pull"
    }
   ]

@@ -423,6 +423,8 @@ def gate_text_lock(story, tl, cam):
                 move = math.hypot(cx - p[0], cy - p[1])
                 if pl.get("mode") == "screen":
                     expl = 0.0
+                elif pl.get("mode") in ("path", "move") or "lon" not in pl:
+                    expl = move            # a traveller / mover: its motion is authored
                 elif pl:
                     e0 = cp(pl["lon"], pl["lat"])
                     e1 = c(pl["lon"], pl["lat"])
@@ -886,6 +888,13 @@ def main():
         __import__("number_clear").gate_number_clear(story, tl, cam),
         *__import__("stage_qc").gates(story, tl, cam),
     ]
+    # stage gates (v2core/qc_stage.py): occlusion, prop reason/cap, static on
+    # route, infrastructure build/redraw, empty frame, VO match, sea mask, heading
+    try:
+        import qc_stage
+        gates += qc_stage.all_gates(story, tl, render_v2.build_camera(story, tl))
+    except Exception as e:                                       # noqa: BLE001
+        gates.append({"gate": "STAGE_GATES", "ok": False, "error": str(e)[:200]})
     ok = sum(1 for g in gates if g["ok"])
     diag = {}
     try:

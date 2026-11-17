@@ -54,7 +54,7 @@ PRE_GATES = (
     "WPM_BAND", "CLAUSE_MAX", "EVENT_GAP", "HOLD_ALIVE", "CAM_BURST",
     "ZOOM_BAND", "CAM_FLOW", "FILL_CONTEXT", "CAPTION_BOX", "SILENCE_ZERO",
     "PAUSE_BAND", "PLATE_TURN", "SFX_LAYER", "MIX_HEADROOM", "NUMBER_CONTEXT",
-    "PROP_QUALITY",
+    "PROP_QUALITY", "PROP_REASON", "INFRA_BUILD", "VO_MATCH",
 )
 # A short PNG at 1080x1920 is typically 0.8–2.5 MB; keep a floor plus headroom.
 BYTES_PER_FRAME = 2_000_000
@@ -511,6 +511,11 @@ def _gate_map(story, tl, cam, cam_r):
     try:
         import premium_props
         gates["PROP_QUALITY"] = lambda: premium_props.gate_prop_quality(story)
+    except Exception:                                               # noqa: BLE001
+        pass
+    try:
+        import qc_stage
+        gates.update(qc_stage.pre_gates(story, tl))
     except Exception:                                               # noqa: BLE001
         pass
     # names kept for completeness; post-render uses qc_v2.main()

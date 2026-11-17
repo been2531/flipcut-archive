@@ -418,12 +418,8 @@ def gate_framing(story, tl=None, cam_obj=None):
 
 
 def gates(story, tl, cam_obj):
+    """Mark and globe checks. Staging itself is qc_stage.py."""
     return [
-        gate_count_ease(story, tl, cam_obj),
-        gate_sea_clear(story, tl, cam_obj),
-        gate_route_rider(story, tl, cam_obj),
-        gate_infra_draw(story, tl, cam_obj),
-        gate_stage_persist(story, tl, cam_obj),
         gate_hatch(story, tl, cam_obj),
         gate_ban(story, tl, cam_obj),
         gate_timer(story, tl, cam_obj),

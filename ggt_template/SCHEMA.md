@@ -198,47 +198,28 @@
 - Alignment: Whisper digits the script spells out (`230` vs `two hundred and thirty`) are expanded before matching,
   and when the long-form pass matches < 90 % of words, takes are transcribed one by one and the better alignment wins.
 
-## Staged devices (`v2core/stage.py`)
+## Stage (v2core/stage.py)
 
-A prop, a route and a fill each have an entrance, a hold and an exit. These fields are optional and generic — they are how a remake keeps a ship on the water and a line drawing on, and every episode may use them.
+The story says what. `stage.compile_stage_pre` / `compile_stage_post` decide how, before QC. Remakes use this module only.
 
-| Field | On | Meaning |
-|---|---|---|
-| `reveal` | route | Seconds to draw the line, ease-out. `0` means the line is already there. |
-| `rider`, `rider_h`, `ride`, `ride_speed` | route | A 3D prop travels the path. `ride: "head"` stays on the tip; `"cruise"` loops after the line finishes. |
-| `sea` | route or prop | Keep the sample on water (`stage.sea_point`). Ship icons on a prop do this even without the flag. |
-| `flow` | route | Chevrons march along the drawn portion. |
-| `style: "pipe"` | route | Casing plus a bright bore — a pipeline, not one mesh. |
-| `stations` | route | `[{lon, lat}]` light up as the head reaches them, in order. |
-| `endpoints` | route | Discs at the first vertex when drawing starts and the last when it arrives. |
-| `persist` | any overlay | Shared id. `stage.pass_persist` (from the story compiler) copies the first copy's absolute `born` onto later copies and sets `enter: "hold"`, so a cut does not fade or bounce the device again. |
-| `count`, `count_dur` | number | Digits ease from 0 to the authored value. |
-| `ease` | fill | Seconds to reach `alpha` (default 0.62, ease-out). |
-| `caliper` | measure | Tick marks at both ends of the span (the factory strait caliper). |
+- `route.id` continues the same line in a later beat. `route.flow` marches comets. `route.reveal` is the draw-on time. `route.style: "barber"` is a white ribbon under coloured dashes.
+- `pipeline`: `pts`, `build`, `stations`, `ends`, `measure`, `flow`. Infrastructure is built, never a sticker.
+- `prop.id` is identity across beats. `prop.along` or `prop.path` rides a line. `prop.span`, `prop.travel`, `prop.exit` (`pop` / `fade` / `sail`), `prop.why`.
+- At most 3 map props. Ships are walked onto water. Paint order is `comp.Z_ORDER`.
 
-Paint order is line, then props, then the rider, then type, so a route cannot cover the label that names it.
+### Marks (`v2core/marks.py`)
 
-## Marks (`v2core/marks.py`)
+Drawn devices, not a second stage.
 
-| kind / field | What it draws |
-|---|---|
-| `fills[].hatch` | Diagonal stripes clipped to the region. `rim` is a glowing coast. |
-| `timer` | A chip that counts from `frm` to `to`. `geo` grows a stem down to the map. |
-| `pin` | A map pin at `geo`, optional `text`. |
-| `measure` + `caliper` | A bracket. `text` sits over `sub` (miles over kilometres). |
-| `ban` | `icon` with a red circle-slash drawn across it. |
-| `ring` | Dashed circle at `geo`, radius `r` in degrees. `text` sits on the lower arc. |
-| `flag_ring` | `flags` spaced around `geo`. `center` is the flag in the middle. They light in order. |
-| `ballot` | `rows: [{text, check}]`. The tick draws on after the box. `text` can count (`99%`). `hand: true` drops a shaded hand onto the card. |
-| `card` | Full-frame insert. `look: "plane"` is a lit top-down airliner (`h` is its height as a share of the frame). `look: "cabin"` is a lit cabin card. |
-| `prop` `icon: "sail"` | A drawn sailing ship. It is not a Fluent emoji. |
-| `plate.proj: "globe"` | Orthographic Earth (`v2core/globe.py`). `disk` is the limb radius as a share of the half-diagonal (`1.3` fills the phone, `0.34` is a small Earth). |
-| `plate.blur` | Softens the plate behind an opening insert. |
-| `fills[].photo` | Plate name (`gib_rock`). The polygon is filled from that satellite image and lightly tinted. |
-| `story.framing` | `{video, min_iou, pairs:[{ref, t, beat}]}`. `FRAMING_MATCH` compares land bounding boxes. Episodes without the block are not scored. |
+- `fills[].hatch` and `rim`. `fills[].photo` samples a named satellite plate inside the polygon.
+- `timer`, `pin`, `ban`, `ring`, `flag_ring`, `ballot` (`hand` is the lit 3D hand bake), `card` (`look: plane` is the lit top-down airliner with NONSTOP on the fuselage; `look: cabin` is the lit cabin bake).
+- `prop` icon `sail` is `assets/props3d/sail_ship.png`, a lit 3D bake.
+- `plate.proj: "globe"` with `disk`, `span` (above 92 is equidistant) and `shift`. `plate.blur` softens an opening.
+- `story.framing` feeds `FRAMING_MATCH`.
 
-`route.style: "barber"` lays a white ribbon under the coloured dashes.
+### Gates
 
-QC: `HATCH_FILL`, `BAN_MARK`, `TIMER_CHIP`, `FLAG_RING`, `BALLOT`, `CALIPER`, `GLOBE`, `INSERTS`, `FRAMING_MATCH` in `stage_qc.py`.
+`qc_stage.py`: OCCLUSION, PROP_REASON, PROP_CAP, STATIC_ON_ROUTE, INFRA_BUILD, EMPTY_FRAME, VO_MATCH, SEA_MASK, TRAVEL_HEADING.
 
-QC (`v2core/stage_qc.py`, called from `qc_v2.main`): `COUNT_EASE`, `SEA_CLEAR`, `ROUTE_RIDER`, `INFRA_DRAW`, `STAGE_PERSIST`.
+`stage_qc.py` adds only the checks qc_stage does not cover: HATCH_FILL, BAN_MARK, TIMER_CHIP, FLAG_RING, BALLOT, CALIPER, GLOBE, INSERTS, FRAMING_MATCH.
+

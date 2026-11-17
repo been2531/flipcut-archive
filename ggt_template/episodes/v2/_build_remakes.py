@@ -34,8 +34,7 @@ def tl_for(beats):
                 words.append({"w": w, "a": round(a, 3), "b": round(z, 3)})
             clauses.append({"i": i, "say": c["say"], "cap": c["cap"],
                             "t0": round(t, 3), "t1": round(t + dur, 3), "words": words})
-            t = round(t + dur + 0.18, 3)
-        t = round(t + 0.08, 3)
+            t = round(t + dur + 0.05, 3)
         out.append({"id": b["id"], "role": b.get("role"), "say": b["say"],
                     "t0": round(bt0, 3), "t1": round(clauses[-1]["t1"], 3),
                     "clauses": clauses,
@@ -63,6 +62,9 @@ def write(slug, story, beats, framing=None):
         for ov in b.get("overlays") or []:
             if ov.get("b") is not None and float(ov["b"]) > dur - 0.04:
                 ov["b"] = round(max(float(ov.get("a", 0)) + 0.4, dur - 0.02), 3)
+        if b.get("overlays"):
+            first = min(b["overlays"], key=lambda o: float(o.get("a", 0)))
+            first["a"] = 0.0
         moves = (b.get("cam") or {}).get("moves") or []
         if moves and moves[-1][0] > dur - 0.05:
             scale = (dur - 0.08) / moves[-1][0]
@@ -139,6 +141,8 @@ def flight():
              plate={"state": "sat"},
              overlays=[
                  dict(arc),
+                 {"kind": "prop", "icon": "airliner", "id": "sq21", "path": ARC,
+                  "h": 0.05, "why": "the airliner flies the long route", "a": 0.2, "b": 4.8},
                  {"kind": "timer", "frm": 1, "to": 19, "unit": "H", "dur": 1.2,
                   "col": [90, 255, 120], "size_h": 0.06, "pos": [0.58, 0.30],
                   "geo": [14.0, 47.0], "a": 0.15, "b": 4.6},
@@ -158,14 +162,16 @@ def flight():
              say="Nine thousand five hundred miles. Fifteen thousand kilometres.",
              clauses=[{"say": "Nine thousand five hundred miles.", "cap": "nine thousand miles"},
                       {"say": "Fifteen thousand kilometres.", "cap": "fifteen thousand kilometres"}],
-             cam={"moves": [[0.0, 36.0, 24.0, 40.0], [2.4, 34.0, 22.0, 40.0]]},
-             plate={"state": "sat", "proj": "globe", "disk": 0.42},
+             cam={"moves": [[0.0, 26.0, 16.0, 40.0], [2.2, 28.0, 18.0, 40.0]]},
+             plate={"state": "sat", "proj": "globe", "disk": 0.60, "span": 128, "shift": -0.10},
              overlays=[
                  dict(arc, a=0.0, b=5.0, reveal=0, rider_h=0.045),
+                 {"kind": "prop", "icon": "airliner", "id": "sq21", "path": ARC,
+                  "h": 0.035, "why": "the same airliner is still on the route", "a": 0.0, "b": 4.8},
                  {"kind": "pin", "geo": [103.85, 1.35], "text": "Singapore", "a": 0.0, "b": 5.0, "persist": "pin-sin"},
                  {"kind": "pin", "geo": [-73.9, 40.7], "text": "New York", "a": 0.0, "b": 5.0, "persist": "pin-ny"},
                  {"kind": "number", "text": "9,537 mi", "count": True, "count_dur": 1.0,
-                  "col": [255, 214, 40], "size_h": 0.055, "pos": [0.36, 0.30], "a": 0.25, "b": 4.8},
+                  "col": [255, 214, 40], "size_h": 0.055, "pos": [0.36, 0.30], "a": 0.0, "b": 4.8},
                  {"kind": "number", "text": "15,349 km", "count": True, "count_dur": 1.1,
                   "size_h": 0.05, "pos": [0.36, 0.38], "a": 0.45, "b": 4.8},
              ]),
@@ -176,6 +182,7 @@ def flight():
              cam={"moves": [[0.0, -55.0, 18.0, 40.0], [2.0, -48.0, 16.0, 40.0]]},
              plate={"state": "sat", "proj": "globe", "disk": 0.12},
              overlays=[
+                 {"kind": "label", "text": "one flight", "pos": [0.5, 0.22], "a": 0.0, "b": 4.4},
                  dict(arc, a=0.0, b=4.4, reveal=0, rider_h=0.04),
              ]),
         dict(id="f03c_cabin", role="turn",
@@ -201,8 +208,8 @@ def flight():
                   "why": "the beat names Papa Westray and hatches it"},
              ]},
              overlays=[
-                 {"kind": "label", "text": "Westray", "geo": [-3.08, 59.30], "a": 0.5, "b": 4.8},
-                 {"kind": "label", "text": "Papa Westray", "geo": [-2.78, 59.40], "a": 1.0, "b": 4.8},
+                 {"kind": "label", "text": "Westray", "geo": [-3.12, 59.22], "a": 0.2, "b": 4.8},
+                 {"kind": "label", "text": "Papa Westray", "geo": [-2.72, 59.42], "a": 0.4, "b": 4.8},
                  {"kind": "timer", "frm": 0, "to": 53, "unit": " sec", "dur": 0.35,
                   "col": [255, 214, 40], "size_h": 0.035, "geo": [-2.90, 59.37], "a": 0.3, "b": 4.6},
              ]),
@@ -213,6 +220,7 @@ def flight():
              cam={"moves": [[0.2, -2.938, 59.338, 0.28], [2.0, -2.936, 59.340, 0.24]]},
              plate={"state": "sat"},
              overlays=[
+                 {"kind": "label", "text": "the channel", "pos": [0.50, 0.16], "a": 0.0, "b": 4.4},
                  {"kind": "measure", "pts": [[-2.965, 59.332], [-2.905, 59.350]],
                   "text": "1.16 mi", "sub": "1.87 km", "caliper": True,
                   "col": [255, 214, 40], "fs": 44, "a": 0.25, "b": 4.4},
@@ -301,7 +309,7 @@ def gibraltar():
                  {"kind": "ring", "geo": [-5.35, 36.14], "r": 0.18, "dash": [10, 8], "col": [255, 220, 40],
                   "dur": 1.0, "a": 0.4, "b": 4.2},
                  {"kind": "prop", "icon": "flag:GB", "geo": [-5.30, 36.16], "h": 0.11, "sea": True,
-                  "a": 0.6, "b": 4.2},
+                  "why": "the dive names the British rock", "a": 0.2, "b": 4.2},
              ]),
         dict(id="g02_ring", role="setup",
              say="A dashed circle marks the rock as British territory.",
@@ -316,20 +324,21 @@ def gibraltar():
                  {"kind": "ring", "geo": [-5.353, 36.140], "r": 0.055, "dash": [12, 8],
                   "text": "British Overseas Territories", "dur": 1.1, "a": 0.25, "b": 5.0},
                  {"kind": "label", "text": "Gibraltar", "geo": [-5.22, 36.20], "a": 0.6, "b": 5.0},
-                 {"kind": "prop", "icon": "flag:GB", "geo": [-5.28, 36.18], "h": 0.09, "sea": True,
-                  "persist": "flag-gb", "a": 0.8, "b": 5.0},
+                 {"kind": "prop", "icon": "flag:GB", "geo": [-5.48, 36.08], "h": 0.09, "sea": True,
+                  "why": "the circle marks British territory", "a": 0.4, "b": 5.0},
              ]),
         dict(id="g02b_photo", role="setup",
              say="Up close the rock is a photograph, not a flat red mask.",
              clauses=[{"say": "Up close the rock", "cap": "up close the rock"},
                       {"say": "is a photograph.", "cap": "is a photograph"}],
-             cam={"moves": [[0.2, -5.35, 36.145, 0.35], [2.0, -5.35, 36.140, 0.28]]},
-             plate={"state": "sat", "fills": [
+             cam={"moves": [[0.15, -5.35, 36.15, 0.55], [2.0, -5.35, 36.145, 0.48]]},
+             plate={"state": "sat", "oblique": {"pitch": 52, "plate": "gib_rock"}, "fills": [
                  {"region": [rock], "name": "Gibraltar", "col": "#C44838", "a": 0.15, "b": 4.6,
-                  "alpha": 0.92, "photo": "gib_rock", "ease": 0.5,
+                  "alpha": 0.55, "photo": "gib_rock",
                   "why": "the close-up is the rock itself, so the fill is satellite, not paint"}]},
              overlays=[
-                 {"kind": "label", "text": "Gibraltar", "geo": [-5.30, 36.18], "a": 0.4, "b": 4.4},
+                 {"kind": "label", "text": "Gibraltar", "geo": [-5.40, 36.18], "a": 0.3, "b": 4.4},
+                 {"kind": "elev", "geo": [-5.345, 36.125], "text": "426 m", "a": 0.4, "b": 4.4},
              ]),
         dict(id="g03_flags", role="setup",
              say="Spain's flag on the land. Britain's flag on the rock.",
@@ -342,9 +351,9 @@ def gibraltar():
                  {"region": [rock], "name": "Gibraltar", "col": "#D23B32", "a": -0.2, "b": 4.6,
                   "alpha": 0.7, "why": "the rock stays marked"}]},
              overlays=[
-                 {"kind": "prop", "icon": "flag:ES", "geo": [-5.55, 36.28], "h": 0.10, "a": 0.2, "b": 4.4},
+                 {"kind": "prop", "icon": "flag:ES", "geo": [-5.55, 36.28], "h": 0.10, "why": "the line names Spain", "a": 0.2, "b": 4.4},
                  {"kind": "prop", "icon": "flag:GB", "geo": [-5.32, 36.12], "h": 0.10, "sea": True,
-                  "persist": "flag-gb", "a": 0.6, "b": 4.4},
+                  "why": "the line names Britain", "a": 0.5, "b": 4.4},
              ]),
         dict(id="g04_ship", role="turn",
              say="A sailing ship comes in from the sea, clear of the land.",
@@ -355,11 +364,15 @@ def gibraltar():
                  {"region": "Spain", "col": "#E07A2F", "a": 0.1, "b": 5.5, "alpha": 0.5, "ease": 0.5,
                   "why": "the strait shot still shows Spain"}]},
              overlays=[
-                 {"kind": "prop", "icon": "sail", "geo": [-4.95, 35.92], "h": 0.13, "sea": True,
-                  "a": 0.3, "b": 5.2},
+                 {"kind": "label", "text": "from the sea", "pos": [0.5, 0.16], "a": 0.0, "b": 5.0},
+                 {"kind": "prop", "icon": "sail", "h": 0.13,
+                  "why": "a ship sails in from the sea",
+                  "path": [[-4.7, 35.88], [-5.15, 35.96]], "span": [0.0, 1.0],
+                  "a": 0.1, "b": 5.2},
                  {"kind": "prop", "icon": "flag:GB", "geo": [-5.34, 36.13], "h": 0.07, "sea": True,
-                  "a": 0.2, "b": 5.2},
-                 {"kind": "prop", "icon": "flag:ES", "geo": [-5.36, 36.17], "h": 0.06, "a": 0.4, "b": 5.2},
+                  "why": "Britain holds the rock", "a": 0.2, "b": 5.2},
+                 {"kind": "prop", "icon": "flag:ES", "geo": [-5.55, 36.22], "h": 0.06,
+                  "why": "Spain faces the rock", "a": 0.4, "b": 5.2},
              ]),
         dict(id="g04b_fleet", role="turn",
              say="More ships follow. The year is seventeen hundred.",
@@ -370,8 +383,10 @@ def gibraltar():
                  {"region": "Spain", "col": "#C4883A", "a": 0.1, "b": 5.0, "alpha": 0.35, "ease": 0.4,
                   "why": "the year card still sits on Spain"}]},
              overlays=[
-                 {"kind": "prop", "icon": "sail", "geo": [-5.10, 35.95], "h": 0.10, "sea": True, "a": 0.2, "b": 4.8},
-                 {"kind": "prop", "icon": "sail", "geo": [-4.85, 35.88], "h": 0.08, "sea": True, "a": 0.6, "b": 4.8},
+                 {"kind": "prop", "icon": "sail", "h": 0.07, "why": "more ships follow",
+                  "path": [[-5.45, 35.96], [-5.15, 35.98]], "a": 0.0, "b": 4.8},
+                 {"kind": "prop", "icon": "sail", "h": 0.06, "why": "a second ship in the fleet",
+                  "path": [[-4.55, 36.06], [-4.85, 36.08]], "a": 0.2, "b": 4.8},
                  {"kind": "number", "text": "1700", "count": True, "count_dur": 0.9,
                   "size_h": 0.09, "pos": [0.50, 0.22], "a": 0.4, "b": 4.6},
              ]),
@@ -417,8 +432,8 @@ def gibraltar():
                   "size_h": 0.1, "pos": [0.50, 0.28], "a": 0.3, "b": 4.2},
              ]),
         dict(id="g08_pull", role="payoff",
-             say="Pull back. Spain on one side, Britain on the rock.",
-             clauses=[{"say": "Pull back.", "cap": "pull back"},
+             say="Wider now. Spain on one side, Britain on the rock.",
+             clauses=[{"say": "Wider now.", "cap": "wider now"},
                       {"say": "Spain on one side, Britain on the rock.", "cap": "Spain and Britain"}],
              cam={"moves": [[0.2, -5.6, 36.3, 6.0, "hard"], [2.2, -5.5, 36.25, 4.5]]},
              plate={"state": "sat", "fills": [
@@ -426,9 +441,9 @@ def gibraltar():
                   "hatch": {"gap": 14, "ang": -32, "col": [255, 210, 160]},
                   "why": "the last frame is Spain again"}]},
              overlays=[
-                 {"kind": "prop", "icon": "flag:ES", "geo": [-5.7, 36.4], "h": 0.08, "a": 0.3, "b": 4.4},
+                 {"kind": "prop", "icon": "flag:ES", "geo": [-5.7, 36.4], "h": 0.08, "why": "Spain fills the land", "a": 0.2, "b": 4.4},
                  {"kind": "prop", "icon": "flag:GB", "geo": [-5.34, 36.14], "h": 0.08, "sea": True,
-                  "a": 0.5, "b": 4.4},
+                  "why": "Britain stays on the rock", "a": 0.4, "b": 4.4},
                  {"kind": "chip", "text": "British", "pos": [0.30, 0.62], "a": 0.6, "b": 4.2},
                  {"kind": "chip", "text": "Spanish", "pos": [0.70, 0.62], "a": 0.8, "b": 4.2},
              ]),
