@@ -267,13 +267,13 @@ def frame_plate(cam, state="sat", fills=(), t=0.0):
         fr = base.convert("RGBA")
         layers = ["photo"]
         import border as _border
+        import linework
         for f in fills:
             if t < float(f.get("a", 0)) or t > float(f.get("b", 1e9)):
                 continue
-            alpha = float(f.get("alpha", 0.78))
-            a0 = float(f.get("a", 0))
-            b0 = float(f.get("b", 1e9))
-            alpha *= _border.fill_gain(t, a0, b0, float(f.get("ease", 0.48)))
+            # one envelope for every fill path (this branch used to carry its own
+            # copy of border.fill_gain while `_paint_fills` carried another)
+            alpha = linework.fill_alpha(dict(f, ease=f.get("ease", 0.48)), t)
             col = _hex(f.get("col") or "#888888")
             for ring in region_rings(f["region"]):
                 pts = [cam(x, y) for x, y in ring]
@@ -458,6 +458,7 @@ def _paint_fills(fr, cam, fills, t, layers):
         a0 = float(f.get("a", 0))
         b0 = float(f.get("b", 1e9))
         import border as _border
+        import linework
         ease = float(f.get("ease", 0.48))
         # `wipe` (seconds, staging) is a directional eased reveal; the compiler
         # sets 0.55 when neither `wipe` nor `ease` is authored. With a wipe the
@@ -473,7 +474,9 @@ def _paint_fills(fr, cam, fills, t, layers):
                     continue
             alpha *= _border.fill_gain(t, a0 - 1e3, b0, ease)
         else:
-            alpha *= _border.fill_gain(t, a0, b0, ease)
+            # the same eased ramp the photo branch uses (linework.fill_alpha):
+            # a cubic ease-out in, a 0.18 s tail out
+            alpha = linework.fill_alpha(dict(f, ease=ease), t)
         rings = region_rings(f["region"])
         col = _hex(f.get("col") or "#888888")
         ang = float(f.get("wipe_angle", 210))
@@ -1808,6 +1811,26 @@ def build_plan(story, tl, cam):
                     scored.append(((0 if nv == 0 else 1, round(worst, 3), -round(quality(c), 3)), c))
                 scored.sort(key=lambda s: s[0])
                 pick = scored[0][1]
+            if pick is not None and g is not None and quality(pick) < 0.15:
+                # the candidate grid is a box around the region, so its best
+                # "land share" can still be a point out at sea (greenland's
+                # Denmark label sat on the North Sea at 57.7 N). A name that is
+                # not on its own country goes to the middle of that country.
+                p0 = g.representative_point()
+                pick = ("geo", p0.x, p0.y)
+            if pick is not None and g is not None:
+                # A site can sit in the sea beside its region (Denmark's label
+                # was planned at 4.95 E / 57.7 N, 250 km off the coast, and read
+                # as a name floating on the North Sea). Containment, not a share
+                # threshold: the name goes inside its own country.
+                try:
+                    from shapely.geometry import Point
+                    inside = bool(g.contains(Point(pick[1], pick[2])))
+                except Exception:                                 # noqa: BLE001
+                    inside = True
+                if not inside:
+                    p0 = g.representative_point()
+                    pick = ("geo", p0.x, p0.y)
             pl.update(mode="geo", lon=pick[1], lat=pick[2], spr=spr, scale=round(sc_fit, 3),
                       leader=False)
 
@@ -2058,12 +2081,22 @@ def _separate_type(planned, cam):
         mid = cam.at(0.5 * (win[0] + win[1]))
         samples = [win[0] + (win[1] - win[0]) * u for u in (0.04, 0.28, 0.52, 0.76, 0.96)]
 
+        reg = pl["ov"].get("region")
+        reg = reg.split("|")[-1] if isinstance(reg, str) else None
+
         def hits(lon, lat, spr):
             for tt in samples:
                 ct = cam.at(tt)
                 x, y = ct(lon, lat)
                 bx = _plan_box(pl["ov"], spr, x, y)
                 if bx[0] < 8 or bx[2] > W - 8 or bx[1] < 8 or bx[3] > H * 0.66:
+                    return True
+                if reg and spr is not None and labels_v2.share_box(
+                        reg, _center(spr, x, y), ct) < 0.22:
+                    # a region name that steps off its own country to dodge a
+                    # caption ends up over open water (greenland's Denmark read
+                    # as a label on the North Sea at 3.6 s): a spot with less
+                    # than a quarter of the word on the country is not a spot.
                     return True
                 blockers = [cap]
                 for g in graphics + [o for o in planned if o is not pl
@@ -2100,9 +2133,12 @@ def _separate_type(planned, cam):
                     ang = k / 12.0 * math.tau
                     spots.append((x0 + math.cos(ang) * bw * rad * 0.55,
                                   y0 + math.sin(ang) * bh * rad * 0.7))
-            for xy in ((0.5 * W, 0.20 * H), (0.18 * W, 0.22 * H), (0.82 * W, 0.22 * H),
-                       (0.22 * W, 0.58 * H), (0.78 * W, 0.58 * H), (0.5 * W, 0.60 * H)):
-                spots.append(xy)
+            if not reg:
+                # fixed screen corners are a last resort for a free-floating
+                # callout; a region name may not teleport into the sea
+                for xy in ((0.5 * W, 0.20 * H), (0.18 * W, 0.22 * H), (0.82 * W, 0.22 * H),
+                           (0.22 * W, 0.58 * H), (0.78 * W, 0.58 * H), (0.5 * W, 0.60 * H)):
+                    spots.append(xy)
             for x, y in spots:
                 try:
                     lon, lat = labels_v2.unproject(mid, x, y)
@@ -2717,6 +2753,7 @@ def draw_route(fr, ov, cam, t, a, b, al):
     col = _hex(ov.get("col", [250, 214, 16]))
     full = _resample(_chaikin(pts, 2), 3.0)
     dur = float(ov.get("reveal") or 0)
+    reveal = dur
     f = 1.0 if dur <= 0 or ov.get("_continued") else min(1.0, max(0.0, (t - a) / dur))
     # the pen eases out (same curve as the station head in _decorate_line)
     f = 1.0 - (1.0 - f) ** 2
@@ -2797,7 +2834,6 @@ def draw_route(fr, ov, cam, t, a, b, al):
         g = gap.get("lonlat") or gap
         x, y = cam(float(g[0]), float(g[1]))
         r = float(gap.get("size", 0.075)) * W * min(1.0, 0.35 + 0.65 * al)
-        reveal = float(ov.get("reveal") or 0)
         if reveal > 0:
             r *= min(1.0, max(0.0, (t - a) / max(0.12, reveal * 0.7)))
         if r > 2:
@@ -3429,7 +3465,7 @@ def draw_overlays(items, fr, cam, t):
         if kind in ("wordmark", "label", "display", "chip", "number", "capital"):
             if kind == "number" and ov.get("count"):
                 live = dict(ov)
-                live["text"] = _live_count(ov, t, a)
+                live["text"] = count_text(ov, t, a)
                 spr = _text_for(live, cam) or spr
             elif kind == "number" and ov.get("count_from") is not None:
                 ct_ = _count_text(ov, t, a)
@@ -4045,7 +4081,7 @@ CAP_SHADOW = [{"dx": 0, "dy": 1, "blur": 1.8, "col": (0, 0, 0), "alpha": 190},
               {"dx": 0, "dy": 6, "blur": 13, "col": (0, 0, 0), "alpha": 118}]
 
 
-def _live_count(ov, t, a):
+def count_text(ov, t, a):
     """Text of a counting number at t.
 
     Three authoring forms: `count: true` (climb to the figure in `text`),

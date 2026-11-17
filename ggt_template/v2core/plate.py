@@ -40,7 +40,7 @@ def plates():
     return _PLATES
 
 
-def _cover(p, cam):
+def _cover(p, cam, fw=1080, fh=1920):
     """Fraction of this frame's rectangle the plate actually carries.
 
     Only a plate baked from -180..180 (`wrap`) may carry a frame across the
@@ -48,7 +48,7 @@ def _cover(p, cam):
     the other side of the map, not missing data.
     """
     w, h = p["w"], p["h"]
-    x0, y0, x1, y1, _ = rect(cam, p)
+    x0, y0, x1, y1, _ = rect(cam, p, fw, fh)
     if x1 - x0 <= 0 or y1 - y0 <= 0:
         return 0.0
     if p.get("wrap"):
@@ -93,23 +93,28 @@ def _mask(p):
     return m
 
 
-def rect(cam, p):
-    """Camera rectangle in plate pixels: (x0, y0, x1, y1) + plate scale."""
+def rect(cam, p, fw=1080, fh=1920):
+    """Camera rectangle in plate pixels: (x0, y0, x1, y1) + plate scale.
+
+    `fw`/`fh` are the frame the camera is drawn on; the loupe asks for a disc of
+    its own size so the lens can be served by a finer plate than the whole
+    1080 x 1920 frame would fit on.
+    """
     s = p["wp"] / float(BASE_MERC)
     cx = (cam.lon + 180.0) / 360.0 * p["wp"] - p["ox"]
     cy = _f(cam.lat) * p["wp"] - p["oy"]
     kx = float(getattr(cam, "kx", None) or cam.k)
     ky = float(getattr(cam, "ky", None) or cam.k)
-    hw = 0.5 * 1080 * kx * s
-    hh = 0.5 * 1920 * ky * s
+    hw = 0.5 * float(fw) * kx * s
+    hh = 0.5 * float(fh) * ky * s
     return cx - hw, cy - hh, cx + hw, cy + hh, s
 
 
-def pick(cam):
+def pick(cam, fw=1080, fh=1920):
     """Finest plate whose rectangle fully covers the frame (pad included)."""
     ps = plates()
     for p in ps:
-        x0, y0, x1, y1, _ = rect(cam, p)
+        x0, y0, x1, y1, _ = rect(cam, p, fw, fh)
         if p.get("wrap"):
             # x wraps, so only y has to fit
             x_ok = (x1 - x0) <= p["w"]
@@ -120,7 +125,7 @@ def pick(cam):
     return ps[-1]           # widest plate; a hair of edge repeat at hd > 46
 
 
-def source(cam):
+def source(cam, fw=1080, fh=1920):
     """The plate `crop()`/`land()` will read for this camera.
 
     `pick()` first. If the finest plate cannot carry the whole frame (the frame
@@ -129,15 +134,15 @@ def source(cam):
     sharpness seam in the middle of a moving frame, which reads worse than one
     consistent (if coarser) plate. `pad_frac()` reports the residual.
     """
-    p = pick(cam)
-    if _cover(p, cam) >= 1.0 - 1e-9:
+    p = pick(cam, fw, fh)
+    if _cover(p, cam, fw, fh) >= 1.0 - 1e-9:
         return p
     w = world()
     # A frame wider than every regional plate must not be painted from the
     # plate that happens to be last in the list. Use whichever plate actually
     # covers more of the rectangle. The world plate wins a full-height view
     # (lat about ±80) that a city plate only clips.
-    if w is not None and _cover(w, cam) + 1e-9 >= _cover(p, cam):
+    if w is not None and _cover(w, cam, fw, fh) + 1e-9 >= _cover(p, cam, fw, fh):
         return w
     return p
 
@@ -194,7 +199,7 @@ def _carrier(im, x0, y0, x1, y1, fill, wrap_w=0):
     return piece, (x0 - bx0, y0 - by0, x1 - bx0, y1 - by0)
 
 
-def _shrink(piece, fbox):
+def _shrink(piece, fbox, fw=1080):
     """Box-filter a big carrier down first — speed only, not geometry.
 
     `reduce(k)` maps output pixel i onto input [i*k, (i+1)*k), i.e. it is a pure
@@ -202,22 +207,22 @@ def _shrink(piece, fbox):
     that lands on the output is unchanged (no re-quantisation: the fractional
     rect is scaled, not rounded).
     """
-    k = max(1, int(piece.width / 1080 / 1.6))
+    k = max(1, int(piece.width / float(fw) / 1.6))
     if k <= 1:
         return piece, fbox
     return piece.reduce(k), tuple(v / k for v in fbox)
 
 
-def crop(cam):
-    """RGB plate for the camera, 1080 x 1920, sampled at the true subpixel rect."""
-    p = source(cam)
+def crop(cam, fw=1080, fh=1920):
+    """RGB plate for the camera, `fw` x `fh`, sampled at the true subpixel rect."""
+    p = source(cam, fw, fh)
     im = _img(p)
-    x0, y0, x1, y1, s = rect(cam, p)
+    x0, y0, x1, y1, s = rect(cam, p, fw, fh)
     piece, fbox = _carrier(im, x0, y0, x1, y1, (8, 48, 66), p["w"] if p.get("wrap") else 0)
     src = piece.width
-    if src > 1080 * 3:
-        piece, fbox = _shrink(piece, fbox)
-    return piece.resize((1080, 1920), Image.LANCZOS if src > 1080 else Image.BICUBIC,
+    if src > fw * 3:
+        piece, fbox = _shrink(piece, fbox, fw)
+    return piece.resize((fw, fh), Image.LANCZOS if src > fw else Image.BICUBIC,
                         box=fbox)
 
 

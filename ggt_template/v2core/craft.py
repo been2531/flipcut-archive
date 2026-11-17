@@ -158,6 +158,21 @@ def _lens_hole(im):
     return best[1], best[2], best[3]
 
 
+def _lens_plate(lon, lat, hd, zoom, d_px):
+    """Native-resolution map for a lens disc, `d_px` across, `zoom`x the hd frame.
+
+    Returns (image, camera, d). The camera draws on the standard 1080 x 1920
+    frame with the lens scale (k / zoom); `plate.crop(cam, d, d)` then samples the
+    central `d x d` of it, so what lands in the glass is the plate's own pixels.
+    """
+    from modules.core import Cam
+    import plate as plate_mod
+
+    d = max(64, int(round(float(d_px))))
+    lens = Cam(float(lon), float(lat), max(0.06, float(hd) / max(1.0, float(zoom))))
+    return plate_mod.crop(lens, d, d).convert("RGBA"), lens, d
+
+
 def draw_loupe(fr, ov, al):
     """A magnifying glass. The disc is a tighter plate, not a blur of this frame."""
     if ov.get("asset"):
@@ -171,19 +186,17 @@ def draw_loupe(fr, ov, al):
     geo = ov.get("geo") or [0, 0]
     lon, lat = float(geo[0]), float(geo[1])
     zoom = max(1.4, float(ov.get("zoom", 2.8)))
-    hd = float(ov.get("hd", 8.0)) / zoom
+    hd = float(ov.get("hd", 8.0))
     r = float(ov.get("r", 0.34)) * W
     # where the glass sits. Default: centre of the frame.
     pos = ov.get("pos") or [0.5, 0.42]
     cx, cy = float(pos[0]) * W, float(pos[1]) * H
-    tight = Cam(lon, lat, max(0.35, hd))
-    src = plate_mod.crop(tight).convert("RGBA")
-    # the tight frame's centre is `geo`; scale it so the glass is `zoom` times closer
-    side = int(r * 2 / zoom * zoom)  # the crop window in the tight frame
-    side = int(min(src.width, src.height) * 0.55)
-    x0 = int(src.width / 2 - side / 2)
-    y0 = int(src.height / 2 - side / 2)
-    crop = src.crop((x0, y0, x0 + side, y0 + side)).resize((int(r * 2), int(r * 2)), Image.LANCZOS)
+    # The glass is its own frame: a `2r` px image served straight by the finest
+    # plate that covers *the disc*, not the whole 1080 x 1920 frame. Asking
+    # `pick()` for the frame made a 6 deg lens (dingo) fall through to the z6
+    # country plate and upscale it ~7x, which is the mush the GAPS called
+    # "softer than the reference".
+    crop, tight, _d = _lens_plate(lon, lat, hd, zoom, 2 * r)
     mask = Image.new("L", crop.size, 0)
     ImageDraw.Draw(mask).ellipse((1, 1, crop.width - 2, crop.height - 2), fill=255)
     glass = Image.new("RGBA", crop.size, (0, 0, 0, 0))
@@ -203,12 +216,14 @@ def draw_loupe(fr, ov, al):
         pix = []
         for lon, lat in line:
             x, y = tight(float(lon), float(lat))
-            # tight frame centre is the glass centre; map into the crop
-            px = (x - src.width / 2) / side * crop.width + crop.width / 2
-            py = (y - src.height / 2) / side * crop.height + crop.height / 2
+            # the lens camera draws on the 1080 x 1920 frame; the disc is its
+            # centre, at the same pixel scale, so the offset is all it needs
+            px = x - W / 2 + crop.width / 2
+            py = y - H / 2 + crop.height / 2
             pix.append((px, py))
         if len(pix) >= 2:
-            core = max(4, int(crop.width * 0.012))
+            # the subject inside the lens has to read as a line, not a hairline
+            core = max(11, int(crop.width * 0.016))
             bed = tuple(ov.get("line_bed") or (150, 96, 48))
             ink = tuple(ov.get("line_ink") or (232, 196, 140))
             ld.line(pix, fill=bed + (255,), width=core + 6)
@@ -295,13 +310,11 @@ def _draw_asset_loupe(fr, ov, al):
     oy = int(float(hand[1]) * H - ay)
     geo = ov.get("geo") or [148.6, -26.5]
     hd = float(ov.get("hd", 0.55))
-    tight = Cam(float(geo[0]), float(geo[1]), max(0.25, hd))
-    sat = plate_mod.crop(tight).convert("RGBA")
-    side = int(min(sat.size) * 0.62)
-    cx0, cy0 = sat.width // 2, sat.height // 2
-    sat = sat.crop((cx0 - side // 2, cy0 - side // 2, cx0 + side // 2, cy0 + side // 2))
     disc = int(hr * 2)
-    sat = sat.resize((disc, disc), Image.LANCZOS)
+    # same rule as the drawn glass: the hole is served by the finest plate that
+    # covers the hole itself, so a 0.55 deg lens is not a 3x upscale of a z8 frame
+    sat, _tight, _d = _lens_plate(float(geo[0]), float(geo[1]), hd,
+                                  float(ov.get("zoom", 2.0)), disc)
     lay = Image.new("RGBA", fr.size, (0, 0, 0, 0))
     mask = Image.new("L", (disc, disc), 0)
     ImageDraw.Draw(mask).ellipse((1, 1, disc - 2, disc - 2), fill=255)
@@ -311,9 +324,9 @@ def _draw_asset_loupe(fr, ov, al):
     # a thin track, not the hero stroke
     y_line = int(disc * 0.52)
     d.line([(int(disc * 0.08), y_line), (int(disc * 0.92), y_line)],
-           fill=(186, 148, 96, 255), width=3)
+           fill=(186, 148, 96, 255), width=max(5, int(disc * 0.012)))
     d.line([(int(disc * 0.08), y_line), (int(disc * 0.92), y_line)],
-           fill=(232, 214, 176, 255), width=1)
+           fill=(232, 214, 176, 255), width=max(2, int(disc * 0.004)))
     if ov.get("arrow", True):
         ax2, ay2 = disc * 0.50, disc * 0.34
         s = max(18, int(disc * 0.055))

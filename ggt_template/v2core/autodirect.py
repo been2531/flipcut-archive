@@ -460,6 +460,40 @@ def pass_number_context(story, tl, log):
                         "sub": ov.get("sub")})
 
 
+def pass_label_dup(story, tl, log):
+    """A label that repeats the caption under it says the same thing twice.
+
+    The greenland opener did exactly that at 5.0 s: the caption read "a small
+    patch" while a decorative label at pos [0.78, 0.58] printed the same words
+    over the Baltic — the caption is already on screen, and a label with only a
+    `pos` has no region to sit on. A label the author wants to keep can say
+    `keep: true`.
+    """
+    for b, tb in zip(story["beats"], tl["beats"]):
+        caps = set()
+        for cl in tb.get("clauses") or []:
+            for key in ("cap", "say"):
+                t = _norm(str(cl.get(key) or ""))
+                if t:
+                    caps.add(t)
+        ovs = b.get("overlays") or []
+        keep = []
+        for ov in ovs:
+            if ov.get("kind") not in ("label", "chip", "pathtext") or ov.get("keep"):
+                keep.append(ov)
+                continue
+            text = _norm(str(ov.get("text") or ""))
+            anchored = bool(ov.get("geo") or ov.get("region") or ov.get("leader") or ov.get("track"))
+            if text and (text in caps or (not anchored and len(text.split()) > 1
+                                          and any(text in c for c in caps))):
+                log.append({"rule": "label:dup-caption", "beat": b.get("id"),
+                            "text": ov.get("text"), "anchored": anchored})
+                continue
+            keep.append(ov)
+        if len(keep) != len(ovs):
+            b["overlays"] = keep
+
+
 def pass_crowd_handoff(story, tl, log):
     """Two crowds on one region never share the screen: the earlier one hands
     over when the next one enters (b10/b11 drew 22 + 26 figures on one spot)."""
@@ -497,6 +531,14 @@ def pass_stage(story, tl, log):
                 log.append({"rule": "stage:wipe", "beat": b.get("id"),
                             "region": f.get("region") if isinstance(f.get("region"), str)
                             else f.get("name")})
+            elif "wipe" not in f and f.get("ease") and not (f.get("transfer") or f.get("from")) \
+                    and float(f["ease"]) < 0.35:
+                # an authored ramp shorter than 0.35 s reads as a pop at 30 fps
+                # (the dingo state fills arrived over 0.12 s). Hold the ease but
+                # give it the floor the eye needs.
+                log.append({"rule": "stage:ease-min", "beat": b.get("id"),
+                            "from": float(f["ease"]), "to": 0.35})
+                f["ease"] = 0.35
         for ov in b.get("overlays") or []:
             if ov.get("kind") == "number" and "count" not in ov:
                 n = staging.parse_count(ov.get("text"))
@@ -606,6 +648,8 @@ def compile_story(story, tl):
         pass_crowd_handoff(s, tl, log)
     if cfg.get("cover", True):
         pass_cover(s, tl, log)
+    if cfg.get("labels", True):
+        pass_label_dup(s, tl, log)
     if cfg.get("gaps", True):
         pass_gap_carry(s, tl, log)
     if cfg.get("props", True):

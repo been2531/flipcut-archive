@@ -62,8 +62,16 @@ def synth(texts, outdir: Path, speed: float, voice: str, force: bool) -> dict:
     return json.loads((outdir / "takes.json").read_text())
 
 
+MIN_SPEED = 0.70          # slowest pace the voice engine allows (Supertonic: 0.7-2.0)
+
+
+def chat_s(x: float) -> str:
+    return f"{float(x):.2f}".rstrip("0").rstrip(".")
+
+
 def main(ep: Path, speed: float | None = None, voice: str = "M1", force: bool = False,
-         gap: float = 0.45, first: float = 0.10, tail: float = 0.40) -> dict:
+         gap: float = 0.45, first: float = 0.10, tail: float = 0.40,
+         min_speed: float | None = None) -> dict:
     import audio_first
     story_p = ep / "story_v2.json"
     story = json.loads(story_p.read_text())
@@ -73,6 +81,8 @@ def main(ep: Path, speed: float | None = None, voice: str = "M1", force: bool = 
     texts = [b.get("tts") or b["say"] for b in story["beats"]]
     if speed is None:
         speed = float(af.get("speed") or 1.13)
+    if min_speed is None:
+        min_speed = float(os.environ.get("GGT_NARRATE_MIN_SPEED") or MIN_SPEED)
     voice = af.get("voice") or voice
     first = float(af.get("first_word_s") or first)
     tgt = target_total(story)
@@ -80,22 +90,47 @@ def main(ep: Path, speed: float | None = None, voice: str = "M1", force: bool = 
 
     doc = synth(texts, takes_dir, speed, voice, force or _stale(takes_dir, texts, speed))
     n = len(texts)
+    warn = None
     if tgt:
         speech = sum(t["dur"] for t in doc["takes"])
         lo = first + speech + 0.15 * (n - 1) + tail      # tightest the gap band allows
         hi = first + speech + 0.80 * (n - 1) + tail      # loosest
         if lo > tgt * 1.02 or hi < tgt * 0.98:
             fit = tgt - first - tail - gap * (n - 1)
-            new = max(0.9, min(1.5, speed * speech / max(1.0, fit)))
+            # 0.9 was the old floor and it silently gave up below it; 0.70 is
+            # about as slow as the voice still reads, and the shortfall past
+            # that is reported instead of hidden
+            new = max(min_speed, min(1.5, speed * speech / max(1.0, fit)))
             print(json.dumps({"narrate": "refit speed", "speech_s": round(speech, 2),
                               "target": tgt, "speed": speed, "new_speed": round(new, 3)}))
             speed = round(new, 3)
             doc = synth(texts, takes_dir, speed, voice, True)
+            speech = sum(t["dur"] for t in doc["takes"])
+            # Still short at the floor? Say so instead of ending quietly 40 % early
+            # (the dingo cut shipped 35.6 s of a 62.12 s target): the refit used to
+            # clamp at 0.9 and return the short timeline without a word.
+            reach = first + speech + 0.80 * (n - 1) + tail
+            if abs(speed - min_speed) < 1e-6 and reach < tgt * 0.97:
+                warn = (f"narration cannot fill the target: {chat_s(reach)} s at the "
+                        f"slowest allowed speed {min_speed}x, target {chat_s(tgt)} s "
+                        f"({100.0 * (reach / tgt - 1.0):+.1f} %)")
+                print("narrate: WARNING " + warn, file=sys.stderr)
 
     tl = audio_first.main(str(story_p), str(takes_dir), str(ep / "out"),
                           gap=gap, first=first, tail=tail, target_total=tgt)
-    return {"target_total": tgt, "speed": speed, "total": tl["total"],
-            "alignment": tl["alignment"]}
+    rep = {"target_total": tgt, "speed": speed, "total": tl["total"],
+           "alignment": tl["alignment"]}
+    if tgt and tl["total"] < tgt * 0.97 and not warn:
+        warn = (f"timeline is {chat_s(tl['total'])} s of a {chat_s(tgt)} s target "
+                f"({100.0 * (tl['total'] / tgt - 1.0):+.1f} %)")
+    if warn:
+        rep["short_of_target_s"] = round(tgt - tl["total"], 2) if tgt else None
+        rep["warning"] = warn
+        try:
+            (ep / "out" / "narration_report.json").write_text(json.dumps(rep, indent=1))
+        except Exception:                                         # noqa: BLE001
+            pass
+    return rep
 
 
 def _stale(takes_dir: Path, texts, speed: float) -> bool:
