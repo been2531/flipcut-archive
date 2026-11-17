@@ -38,8 +38,8 @@ ROOT = Path(__file__).resolve().parent
 # `flash` are type or exposure, not a subject on the map.
 SUBJECT_KINDS = {"route", "measure", "danger", "label", "capital", "number", "chip",
                  "prop", "crowd", "blast", "hex_badge", "flag_card", "inset",
-                 "archive", "wordmark", "eyes", "pulse", "gauge"}
-CARRY_KINDS = ("route", "measure", "danger", "prop", "crowd", "pulse")
+                 "archive", "wordmark", "eyes", "pulse", "gauge", "pipeline"}
+CARRY_KINDS = ("route", "pipeline", "measure", "danger", "prop", "crowd", "pulse")
 LINE_WORDS = {"highway", "highways", "road", "roads", "route", "routes", "cable",
               "cables", "pipeline", "pipelines", "railway", "railways", "rail",
               "canal", "front", "frontline", "trail", "corridor", "lane", "lanes",
@@ -343,7 +343,10 @@ def pass_gap_carry(story, tl, log, skip_s=1.25):
                  and (w["kind"] == "fill" or w["kind"] in CARRY_KINDS)]
         end = r1 + 0.2
         if cands:
-            w = max(cands, key=lambda w: (w["kind"] == "fill", w["b"]))
+            # a device bridges the breath, not a bare tint: the gap after a jump
+            # cut read as an empty plate (Hormuz 0:04, 0:10, 0:15 ...)
+            w = max(cands, key=lambda w: (w["kind"] != "fill", w["kind"] in ("route", "pipeline"),
+                                          w["b"]))
             tb = tl["beats"][w["beat"]]
             old = w["obj"].get("b")
             w["obj"]["b"] = round(end - tb["t0"], 3)
@@ -437,6 +440,9 @@ def compile_story(story, tl):
     if len(s.get("beats") or []) != len(tl.get("beats") or []):
         return s
     log = []
+    import stage
+    if cfg.get("stage", True):
+        stage.compile_stage_pre(s, tl, log)
     if cfg.get("numbers", True):
         pass_number_context(s, tl, log)
     if cfg.get("crowds", True):
@@ -450,6 +456,8 @@ def compile_story(story, tl):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # ggt_template
         import premium_props
         premium_props.pass_props(s, tl, log)
+    if cfg.get("stage", True):
+        stage.compile_stage_post(s, tl, log)
     if cfg.get("number_clear", True):
         import number_clear
         number_clear.pass_number_clear(s, tl, log)

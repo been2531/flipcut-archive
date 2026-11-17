@@ -187,7 +187,7 @@ def entrance(t,a,phase=0):
 
 
 MEANINGFUL_KINDS = {"prop", "crowd", "blast", "flag_card", "hex_badge", "inset", "archive",
-                    "eyes", "pulse", "gauge"}
+                    "eyes", "pulse", "gauge", "pipeline"}
 DENSITY_MIN = 1          # meaningful props per caption window (story: "prop_density")
 DENSITY_COVER = 0.5      # share of the window a prop must be on screen to count
 AUTO_H = 0.085           # auto prop height, share of H (163 px at 1920)
