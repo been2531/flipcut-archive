@@ -3291,6 +3291,54 @@
    "commercial_ok": true,
    "credit_required": false,
    "note": "Low-poly easel and chair, original bake, no person."
+  },
+  "king_map": {
+   "category": "period",
+   "files": [
+    "assets/props3d/king_map.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Big-head map king, original low-poly, lit like the house figures."
+  },
+  "crown_blue": {
+   "category": "period",
+   "files": [
+    "assets/props3d/crown_blue.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Big-head crowned figure in blue, original low-poly."
+  },
+  "knight_map": {
+   "category": "period",
+   "files": [
+    "assets/props3d/knight_map.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Chunky map knight, original low-poly."
+  },
+  "joan_map": {
+   "category": "period",
+   "files": [
+    "assets/props3d/joan_map.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Big-head map figure in a plain dress, original, not a portrait."
   }
  }
 }

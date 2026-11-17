@@ -104,6 +104,7 @@ def build(spec):
                         "pause_s": [0.08, 0.14], "first_word_s": 0.06,
                         "mix": {"bed": None, "sfx": "entrance_only", "lufs": -14}},
         "grade": spec["grade"],
+        "projection": spec.get("projection") or {"xs": 1.0},
         "basemap": {"src": "gibs", "plates": spec["plates"]},
         "sources": spec["sources"],
         "marks": spec["marks"],

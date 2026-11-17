@@ -219,6 +219,8 @@ Generic, in `v2core/staging.py`. The story compiler (`autodirect.pass_stage`, on
 | `route.head` | bool | arrowhead on the tip (already). |
 | `route.fine` | bool | a march or supply trace. Skips the 22 px hero minimum and uses the authored width (floor 4 px). |
 | `inset.frame` | `"full"` | the picture replaces the map for its window (a cutaway), instead of sitting in the hex mount. |
+| `game_ui` | overlay | a strategy-game frame: `resources`, `log`, `notes`, `tabs`. The centre is the plate. |
+| `framing.json` | episode file | land bounding box of the reference at each matched map beat. `FRAMING_MATCH` (`qc_v2.gate_framing`) fails when our camera's land box overlaps that box under 0.45. |
 | lakes | `data/lakes_major.json` | major Natural Earth lakes count as water in `snap_to_sea`, even though admin-0 paints them as land. |
 | station names | auto | `pass_stage` turns `route.stations[].name` into `label` overlays so the text planner places them. |
 | `plate.fills[].wipe` | seconds | directional ease-out. Compiler writes 0.55 when the key is absent. |

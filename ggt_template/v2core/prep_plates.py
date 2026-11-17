@@ -78,6 +78,10 @@ SPECS = [
     # and any later story in the same theatre.
     dict(name="na_east_wide", z=6, bbox=(-102.0, 28.0, -60.0, 54.0)),
     dict(name="na_east", z=7, bbox=(-90.0, 38.0, -68.0, 49.0)),
+    # Continental views. world_z4 is 11 px/deg, so a frame wider than the
+    # regional plates used to fall back to mush. These two cover the opener.
+    dict(name="eu_wide", z=6, bbox=(-28.0, 30.0, 30.0, 66.0)),
+    dict(name="na_continent", z=6, bbox=(-135.0, 12.0, -55.0, 72.0)),
 ]
 
 

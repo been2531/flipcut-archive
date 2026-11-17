@@ -951,6 +951,41 @@ def gate_stage_layer(story=None):
             "limit": "paint_order puts route/measure under type; separate_box clears a prop"}
 
 
+def gate_framing(story, tl, cam_obj):
+    """Land-bbox overlap of the measured reference framing and our camera.
+
+    `framing.json` holds the lon/lat box of land in the reference at each
+    matched beat (cutaways omitted). Our camera at that time has to show
+    the same land: a tight crop of England against a frame that also holds
+    France fails here.
+    """
+    import json
+    import staging
+    bad_fix = list(staging.checks().get("framing") or [])
+    p = episode.ep_dir() / "framing.json"
+    if not p.is_file():
+        return {"gate": "FRAMING_MATCH", "ok": False, "bad": ["missing framing.json"] + bad_fix,
+                "limit": "land-bbox IoU >= 0.45 at every matched map beat"}
+    doc = json.loads(p.read_text())
+    xs = float(((story.get("projection") or {}).get("xs")) or 1.0)
+    ious, bad = [], list(bad_fix)
+    for row in doc.get("beats") or []:
+        t = float(row["t"])
+        c = cam_obj.at(min(t, tl["total"] - 0.05))
+        ours = staging.land_bbox(c.lon, c.lat, c.hd, xs)
+        ref = (row["west"], row["south"], row["east"], row["north"])
+        iou = staging.bbox_iou(ours, ref)
+        ious.append(round(iou, 3))
+        if iou < 0.45:
+            bad.append({"t": row["t"], "iou": round(iou, 3), "ours": ours, "ref": list(ref)})
+    mean = sum(ious) / len(ious) if ious else 0.0
+    if mean < 0.62:
+        bad.append({"mean": round(mean, 3)})
+    return {"gate": "FRAMING_MATCH", "ok": not bad, "beats": len(ious),
+            "mean_iou": round(mean, 3), "ious": ious, "bad": bad[:6],
+            "limit": "land-bbox IoU >= 0.45 each, mean >= 0.62"}
+
+
 def gate_number_context(story):
     """A number / magnitude device names what it counts (unit, sub line or counter)."""
     import autodirect
@@ -994,6 +1029,7 @@ def main():
         gate_path_ride(story, tl), gate_fill_ease(story), gate_count_ease(story),
         gate_sea_clear(story, tl), gate_prop_persist(story, tl),
         gate_front_flow(story), gate_stage_layer(story),
+        gate_framing(story, tl, cam),
         premium_props.gate_prop_density(story, tl, cam), premium_props.gate_prop_quality(story),
         __import__("number_clear").gate_number_clear(story, tl, cam),
     ]

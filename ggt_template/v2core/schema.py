@@ -19,7 +19,7 @@ from pathlib import Path
 TEXT_KINDS = {"wordmark", "label", "display", "chip", "number", "capital", "quote"}
 KINDS = TEXT_KINDS | {
     "flag_card", "hex_badge", "prop", "blast", "eyes", "crowd", "route", "measure",
-    "danger", "flash", "inset", "archive", "pulse", "gauge",
+    "danger", "flash", "inset", "archive", "pulse", "gauge", "game_ui",
 }
 PLATE_STATES = {"sat", "night", "pastel", "flash", "inverse", "satellite",
                 "blueprint", "sepia", "dark", "parchment"}

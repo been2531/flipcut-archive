@@ -356,6 +356,7 @@ def check_fills(story):
 PRIO = {"hex_badge": 62, "flag_card": 60, "quote": 58, "inset": 57, "blast": 56,
         "eyes": 55, "archive": 54,
         "prop": 50, "crowd": 30, "chip": 46, "display": 44, "wordmark": 42,
+        "game_ui": 16,
         "number": 40, "label": 34, "capital": 26, "flash": 70,
         # map line-work sits under every piece of type: it is the subject, the
         # words are the reading of it
@@ -2255,6 +2256,72 @@ def draw_measure(fr, ov, cam, t, a, b, al):
     return 2
 
 
+def draw_game_ui(fr, ov, al):
+    """A strategy-game frame around the map: top resource bar, side panels, tabs.
+
+    The centre stays empty so the plate (the territory) shows through. The
+    chrome is ours: charcoal panels, a brass hairline, square resource chips.
+    It is not a copy of any shipped game's layout, type, or icons.
+    """
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    ink = (22, 18, 14, int(230 * al))
+    line = (196, 162, 96, int(230 * al))
+    top, bot = int(H * 0.075), int(H * 0.915)
+    left, right = int(W * 0.30), int(W * 0.70)
+    d.rectangle([0, 0, W, top], fill=ink)
+    d.rectangle([0, bot, W, H], fill=ink)
+    d.rectangle([0, top, left, bot], fill=ink)
+    d.rectangle([right, top, W, bot], fill=ink)
+    d.line([(0, top), (W, top), (W, bot), (0, bot), (0, top)], fill=line, width=3)
+    d.line([(left, top), (left, bot)], fill=line, width=2)
+    d.line([(right, top), (right, bot)], fill=line, width=2)
+    # resource chips along the top bar
+    chips = ov.get("resources") or [["gold", "750"], ["grain", "3k"], ["wood", "800"], ["stone", "300"]]
+    gap = W / (len(chips) + 1)
+    for i, pair in enumerate(chips):
+        label, val = str(pair[0]), str(pair[1])
+        cx = int(gap * (i + 1))
+        d.rounded_rectangle([cx - 70, 18, cx + 70, top - 16], radius=10,
+                            fill=(48, 38, 24, int(240 * al)), outline=line, width=2)
+        spr = _sprite(f"{label}  {val}", 28, (236, 220, 180), "montserrat_bold", 0, None, 0.02)
+        lay.alpha_composite(spr, (cx - spr.width // 2, (top - spr.height) // 2))
+    y = top + 28
+    spr = _sprite(str(ov.get("title") or "DISPATCH"), 30, (196, 162, 96), "montserrat_black", 0, None, 0.04)
+    lay.alpha_composite(spr, (18, y))
+    y += spr.height + 16
+    for row in ov.get("log") or []:
+        who, msg = (row[0], row[1]) if isinstance(row, (list, tuple)) else ("", str(row))
+        col = (186, 64, 54) if "eng" in str(who).lower() else (90, 150, 220)
+        s1 = _sprite(str(who), 26, col, "montserrat_bold", 0, None, 0.01)
+        s2 = _sprite(str(msg), 24, (230, 226, 216), "montserrat_bold", 0, None, 0.01)
+        if y + s1.height + s2.height > bot - 12:
+            break
+        lay.alpha_composite(s1, (18, y))
+        y += s1.height + 2
+        lay.alpha_composite(s2, (18, y))
+        y += s2.height + 14
+    # right notices
+    y = top + 28
+    spr = _sprite("NOTICES", 30, (196, 162, 96), "montserrat_black", 0, None, 0.04)
+    lay.alpha_composite(spr, (right + 16, y))
+    y += spr.height + 16
+    for note in ov.get("notes") or []:
+        s = _sprite(str(note), 24, (230, 226, 216), "montserrat_bold", 0, None, 0.01)
+        if y + s.height > bot - 12:
+            break
+        lay.alpha_composite(s, (right + 16, y))
+        y += s.height + 12
+    # bottom tabs
+    tabs = ov.get("tabs") or ["Talk", "Army", "Coin", "Faith"]
+    tw = W / max(1, len(tabs))
+    for i, tab in enumerate(tabs):
+        s = _sprite(str(tab), 26, (236, 220, 180), "montserrat_bold", 0, None, 0.03)
+        lay.alpha_composite(s, (int(i * tw + (tw - s.width) / 2), bot + (H - bot - s.height) // 2))
+    fr.alpha_composite(lay)
+    return 1
+
+
 def draw_overlays(items, fr, cam, t):
     """Draw the laid-out items; returns (n_layers, text boxes)."""
     drawn = 0
@@ -2269,7 +2336,8 @@ def draw_overlays(items, fr, cam, t):
     # go down before the devices that used to bury them. staging.paint_order
     # is the same rule, and the STAGE_LAYER gate checks it.
     items = sorted(items, key=lambda o: 0 if o["ov"]["kind"] in ("route", "measure")
-                   else 1 if o["ov"]["kind"] in ("eyes", "crowd") else 2)
+                   else 1 if o["ov"]["kind"] in ("eyes", "crowd")
+                   else 3 if o["ov"]["kind"] == "game_ui" else 2)
     for it in items:
         if "box" not in it:
             continue
@@ -2491,6 +2559,9 @@ def draw_overlays(items, fr, cam, t):
             continue
         if kind == "gauge":
             drawn += draw_gauge(fr, ov, x, y, t, a, al)
+            continue
+        if kind == "game_ui":
+            drawn += draw_game_ui(fr, ov, al)
             continue
         if kind == "flash":
             peak = float(ov.get("peak", 0.9))

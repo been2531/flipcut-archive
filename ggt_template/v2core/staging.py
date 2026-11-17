@@ -376,17 +376,85 @@ def world_is_land(lon, lat):
 
 
 def paint_order(kinds):
-    """Draw list: routes and measures first, then crowds, then everything else.
+    """Draw list: routes first, then crowds, then tokens and type, then a game UI.
 
     collect() sorts high priority first, and that put a route (priority 18)
     on top of a label (34). Line-work is the subject under the words, so the
-    painter's order is fixed here rather than by that number.
+    painter's order is fixed here rather than by that number. A game_ui frame
+    is a window over the map, so it paints last and leaves the centre clear.
     """
     under = {"route", "measure"}
     early = {"eyes", "crowd"}
+    late = {"game_ui"}
     return ([k for k in kinds if k in under]
             + [k for k in kinds if k in early]
-            + [k for k in kinds if k not in under and k not in early])
+            + [k for k in kinds if k not in under and k not in early and k not in late]
+            + [k for k in kinds if k in late])
+
+
+def _cam_k(lat, hd):
+    """Mercator pixels per screen pixel. Matches modules.core.Cam at merc 8192."""
+    return float(hd) * (8192.0 / 360.0) / max(0.08, math.cos(math.radians(lat))) / 1920.0
+
+
+def _merc_lat(y, wp=8192.0):
+    return math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * y / wp))))
+
+
+def view_lonlat_grid(lon, lat, hd, xs=1.0, gw=36, gh=64):
+    """Lon/lat at the centre of each cell of a gw×gh view of this camera."""
+    k = _cam_k(lat, hd)
+    kx = k * float(xs)
+    Xc = (float(lon) + 180.0) / 360.0 * 8192.0
+    r = math.radians(max(-85.0, min(85.0, float(lat))))
+    Yc = (1 - math.log(math.tan(r) + 1 / math.cos(r)) / math.pi) / 2 * 8192.0
+    xs_ = [0.5 + 1080.0 * (i + 0.5) / gw for i in range(gw)]
+    ys_ = [0.5 + 1920.0 * (i + 0.5) / gh for i in range(gh)]
+    lons = [(Xc + (x - 540.0) * kx) / 8192.0 * 360.0 - 180.0 for x in xs_]
+    lats = [_merc_lat(Yc + (y - 960.0) * k) for y in ys_]
+    return lons, lats
+
+
+def land_bbox(lon, lat, hd, xs=1.0, is_land=None):
+    """(west, south, east, north) of the land actually inside this view.
+
+    The camera rectangle is not the subject: a frame of open ocean has no land
+    bbox. Returns None when fewer than a handful of samples hit land.
+    """
+    is_land = is_land or world_is_land
+    lons, lats = view_lonlat_grid(lon, lat, hd, xs)
+    hits = []
+    for la in lats:
+        for lo in lons:
+            try:
+                if is_land(lo, la):
+                    hits.append((lo, la))
+            except Exception:                                     # noqa: BLE001
+                continue
+    if len(hits) < 6:
+        return None
+    return (min(p[0] for p in hits), min(p[1] for p in hits),
+            max(p[0] for p in hits), max(p[1] for p in hits))
+
+
+def bbox_iou(a, b):
+    """IoU of two (west, south, east, north) boxes, longitude scaled by cos(lat)."""
+    if not a or not b:
+        return 0.0
+    mid = (a[1] + a[3] + b[1] + b[3]) / 4.0
+    c = math.cos(math.radians(mid))
+
+    def xy(box):
+        return box[0] * c, box[1], box[2] * c, box[3]
+
+    ax0, ay0, ax1, ay1 = xy(a)
+    bx0, by0, bx1, by1 = xy(b)
+    ix = max(0.0, min(ax1, bx1) - max(ax0, bx0))
+    iy = max(0.0, min(ay1, by1) - max(ay0, by0))
+    inter = ix * iy
+    aa = max(1e-9, (ax1 - ax0) * (ay1 - ay0))
+    bb = max(1e-9, (bx1 - bx0) * (by1 - by0))
+    return inter / (aa + bb - inter)
 
 
 def _overlap(a, boxes):
@@ -509,11 +577,13 @@ def checks():
         front_bad.append("front produced no ticks")
     out["front_flow"] = front_bad
 
-    order = paint_order(["label", "route", "prop", "wordmark", "measure"])
+    order = paint_order(["label", "route", "prop", "wordmark", "measure", "game_ui"])
     layer_bad = []
     if not (order.index("route") < order.index("label") < order.index("prop")
             or (order.index("route") < order.index("label") and order.index("route") < order.index("prop"))):
         layer_bad.append(f"line-work is not under type and props: {order}")
+    if order.index("game_ui") < order.index("prop"):
+        layer_bad.append("game ui paints under the map tokens")
     if order.index("measure") > order.index("wordmark"):
         layer_bad.append("measure draws over a wordmark")
     dx, dy = separate_box((0, 0, 40, 40), [(10, 10, 50, 50)])
@@ -523,4 +593,12 @@ def checks():
     if separate_box((0, 0, 10, 10), [(100, 100, 120, 120)]) != (0.0, 0.0):
         layer_bad.append("a clear prop was nudged")
     out["stage_layer"] = layer_bad
+    wide = (-8.0, 42.0, 10.0, 59.0)
+    tight = (-5.0, 50.0, 1.0, 56.0)
+    framing_bad = []
+    if bbox_iou(wide, wide) < 0.99:
+        framing_bad.append("identical land boxes do not overlap")
+    if bbox_iou(wide, tight) > 0.5:
+        framing_bad.append("an England-only box passed as both kingdoms")
+    out["framing"] = framing_bad
     return out

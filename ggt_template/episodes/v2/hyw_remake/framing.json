@@ -1,0 +1,100 @@
+{
+ "beats": [
+  {
+   "t": 1.2,
+   "west": -10.21,
+   "south": 34.941,
+   "east": 14.929,
+   "north": 60.606,
+   "note": "land extent measured from the reference frame"
+  },
+  {
+   "t": 6.2,
+   "west": -6.256,
+   "south": 41.797,
+   "east": 7.212,
+   "north": 55.59,
+   "note": "land extent measured from the reference frame"
+  },
+  {
+   "t": 11.0,
+   "west": -5.165,
+   "south": 49.016,
+   "east": 2.348,
+   "north": 56.142,
+   "note": "land extent measured from the reference frame"
+  },
+  {
+   "t": 15.5,
+   "west": -5.661,
+   "south": 44.337,
+   "east": 6.417,
+   "north": 56.318,
+   "note": "land extent measured from the reference frame"
+  },
+  {
+   "t": 19.2,
+   "west": -8.526,
+   "south": 38.205,
+   "east": 11.875,
+   "north": 58.919,
+   "note": "land extent measured from the reference frame"
+  },
+  {
+   "t": 36.5,
+   "west": -6.203,
+   "south": 37.807,
+   "east": 11.089,
+   "north": 56.034,
+   "note": "land extent measured from the reference frame"
+  },
+  {
+   "t": 41.2,
+   "west": 2.04,
+   "south": 44.426,
+   "east": 9.123,
+   "north": 51.809,
+   "note": "land extent measured from the reference frame"
+  },
+  {
+   "t": 53.0,
+   "west": -1.227,
+   "south": 44.096,
+   "east": 6.319,
+   "north": 51.972,
+   "note": "land extent measured from the reference frame"
+  },
+  {
+   "t": 57.2,
+   "west": -1.183,
+   "south": 44.784,
+   "east": 4.239,
+   "north": 50.494,
+   "note": "land extent measured from the reference frame"
+  },
+  {
+   "t": 62.0,
+   "west": -0.096,
+   "south": 45.151,
+   "east": 6.576,
+   "north": 52.043,
+   "note": "land extent measured from the reference frame"
+  },
+  {
+   "t": 86.5,
+   "west": -6.232,
+   "south": 40.629,
+   "east": 9.291,
+   "north": 56.52,
+   "note": "land extent measured from the reference frame"
+  },
+  {
+   "t": 93.0,
+   "west": -8.389,
+   "south": 37.474,
+   "east": 10.509,
+   "north": 57.186,
+   "note": "land extent measured from the reference frame"
+  }
+ ]
+}

@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parent
 # devices that show *what the line is about*. `display` (WHY?), `quote` and
 # `flash` are type or exposure, not a subject on the map.
 SUBJECT_KINDS = {"route", "measure", "danger", "label", "capital", "number", "chip",
-                 "prop", "crowd", "blast", "hex_badge", "flag_card", "inset",
+                 "prop", "crowd", "blast", "hex_badge", "flag_card", "inset", "game_ui",
                  "archive", "wordmark", "eyes", "pulse", "gauge"}
 CARRY_KINDS = ("route", "measure", "danger", "prop", "crowd", "pulse")
 LINE_WORDS = {"highway", "highways", "road", "roads", "route", "routes", "cable",
