@@ -41,10 +41,13 @@ def land_mask(im):
     red = (r > 145) & (r > g + 35) & (r > b + 35)
     yellow = (r > 175) & (g > 150) & (b < 120)
     ignore = red | yellow
-    sea = ((b > r + 10) & (b + 6 >= g) & (b > 36)) | (
+    # Ice is near-white. A blue channel a few points above red used to mark the
+    # whole Antarctic sheet as sea (the 6 s plate is 239,244,252).
+    chroma = np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b)
+    ice = (np.maximum(np.maximum(r, g), b) > 188) & (chroma < 38)
+    sea = (((b > r + 18) & (b > g + 6) & (b > 36)) | (
         (r < 45) & (b > 28) & (b >= g - 4) & (b > r)
-    )
-    ice = (r > 168) & (g > 168) & (b > 155) & (np.abs(r - b) < 40)
+    )) & ~ice
     green = (g > 42) & (g + 8 > b) & (r > 28) & (g + 15 > r)
     brown = (r > 85) & (r > b + 12) & (g > 48) & (r < 235) & (b < 200)
     land = (ice | green | brown) & ~sea & ~ignore

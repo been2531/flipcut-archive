@@ -214,7 +214,8 @@ Drawn devices, not a second stage.
 - `fills[].hatch` and `rim`. `fills[].photo` samples a named satellite plate inside the polygon.
 - `timer`, `pin`, `ban`, `ring`, `flag_ring`, `ballot` (`hand` is the lit 3D hand bake), `card` (`look: plane` is the lit top-down airliner with NONSTOP on the fuselage; `look: cabin` is the lit cabin bake).
 - `prop` icon `sail` is `assets/props3d/sail_ship.png`, a lit 3D bake.
-- `plate.proj: "globe"` with `disk`, `span` (above 92 is equidistant), `shift` and `roll`. `plate.xs` widens longitude and `plate.ys` (0.6–1.4) squeezes latitude. `plate.blur` softens an opening. `plate.clouds` and `plate.warm` lay clouds and a warm sun over a plate. `plate.tint` flattens land and sea for a silhouette.
+- `plate.proj: "globe"` with `disk`, `span` (above 92 is equidistant), `shift` and `roll`. `plate.xs` widens longitude and `plate.ys` (0.6–1.4) squeezes latitude. `plate.blur` softens an opening. `plate.clouds` and `plate.warm` lay clouds and a warm sun over a plate. `plate.tint` flattens land and sea for a silhouette. `plate.ice` keeps near-white ice white and paints the frame south of the world plate as the Antarctic cap.
+- `FRAME_MATCH` treats near-white ice as land. A blue channel a few points above red is still ice, not sea. Red pins, the dashed route, yellow type, the green 19H and isolated white marks are masked out of both frames before the score.
 - `story.framing` feeds `FRAMING_MATCH`. `FRAME_MATCH` rescales each pair to 64×114 and requires land/sea IoU ≥ `frame_iou` (0.7) on every pair marked `map`, and records the edge-map correlation. `ggt.py frame-solve` searches lon, lat and zoom so the Mercator basemap matches one reference frame.
 
 ### Gates

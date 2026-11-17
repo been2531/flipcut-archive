@@ -215,6 +215,10 @@ def frame_plate(cam, state="sat", fills=(), t=0.0):
         layers = [f"look:{state}"]
     else:
         fr, layers = grade(base, land, state)
+    if getattr(cam, "keep_ice", False):
+        fr = _keep_ice(fr, base)
+        fr = _south_cap(fr, cam)
+        layers.append("ice")
     if getattr(cam, "oblique", None):
         fr = _oblique_view(fr, cam.oblique)
         layers.append("oblique")
@@ -230,6 +234,45 @@ def frame_plate(cam, state="sat", fills=(), t=0.0):
     fr.alpha_composite(vignette())
     layers.append("vignette")
     return fr, layers
+
+
+def _keep_ice(fr, base):
+    """Bright, nearly grey land stays white. The olive grade was painting Greenland brown."""
+    src = np.asarray(base.convert("RGB"))
+    mx = src.max(axis=2)
+    mn = src.min(axis=2)
+    ice = (mx > 205) & ((mx.astype(np.int16) - mn.astype(np.int16)) < 34)
+    arr = np.array(fr.convert("RGBA"))
+    arr[ice, 0] = src[ice, 0]
+    arr[ice, 1] = src[ice, 1]
+    arr[ice, 2] = src[ice, 2]
+    return Image.fromarray(arr)
+
+
+def _south_cap(fr, cam):
+    """The world plate ends near lat -78. Paint the frame below that edge white."""
+    import plate as plate_mod
+    p = plate_mod.source(cam)
+    if not str(p.get("name", "")).startswith("world"):
+        return fr
+    _x0, y0, _x1, y1, _s = plate_mod.rect(cam, p)
+    if y1 <= p["h"] + 1:
+        return fr
+    span = y1 - y0
+    if span < 1:
+        return fr
+    yb = int(round((p["h"] - y0) / span * fr.height))
+    yb = max(0, min(fr.height, yb))
+    if yb >= fr.height:
+        return fr
+    arr = np.array(fr.convert("RGBA"), copy=True)
+    yb = int(yb)
+    arr[yb:, :, 0] = 236
+    arr[yb:, :, 1] = 242
+    arr[yb:, :, 2] = 248
+    arr[yb:, :, 3] = 255
+    out = Image.fromarray(np.ascontiguousarray(arr), "RGBA")
+    return out
 
 
 def _flat_tint(fr, tint):
@@ -2638,7 +2681,13 @@ def draw_overlays(items, fr, cam, t):
             h_px = ov.get("h", 0.09) * H
             ic = str(ov.get("icon") or "")
             yaw = int(ov.get("yaw", 0) or 0)
-            if ic == "swords":
+            if ic == "islander":
+                import marks
+                heading = it.get("heading")
+                if heading is None:
+                    heading = float(ov.get("rot") or 0)
+                spr = marks.islander(int(h_px), heading)
+            elif ic == "swords":
                 spr = glyph_swords(int(h_px))
             elif ic == "sail":
                 import marks

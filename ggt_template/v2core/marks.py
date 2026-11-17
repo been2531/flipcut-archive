@@ -457,7 +457,7 @@ def _illustrated(name):
 
 
 def plane_top(h, mark=None):
-    """Oblique 3/4 airliner. Uses assets/illustrated/airliner_oblique.png when it is there."""
+    """Oblique 3/4 jet for the long-haul opening. The Islander is `islander()`."""
     global _PLANE
     from PIL import Image, ImageDraw, ImageFont
     from pathlib import Path
@@ -465,9 +465,7 @@ def plane_top(h, mark=None):
     key = ("obl", h, mark or "")
     if _PLANE is not None and _PLANE[0] == key:
         return _PLANE[1]
-    drawn = _illustrated("airliner_oblique.png")
-    if drawn is None:
-        drawn = Image.open(Path(__file__).resolve().parents[1] / "assets" / "props3d" / "airliner_obl.png").convert("RGBA")
+    drawn = Image.open(Path(__file__).resolve().parents[1] / "assets" / "props3d" / "airliner_obl.png").convert("RGBA")
     im = drawn.copy()
     if mark:
         font_path = Path(__file__).resolve().parents[1] / "assets" / "fonts" / "ArchivoBlack-Regular.ttf"
@@ -483,26 +481,62 @@ def plane_top(h, mark=None):
     return im
 
 
-def cabin_card():
-    """Cabin front view. Illustrated parts in assets/illustrated/ replace the fallback bake."""
-    global _CABIN
+# Nose of airliner_oblique.png, degrees clockwise from +x in image space (y down).
+_ISLANDER_NOSE = 27.0
+
+
+def islander(h, heading=0.0):
+    """The illustrated Islander, nose turned onto the path heading.
+
+    `heading` is atan2(dy, dx) in screen space, 0 pointing right.
+    """
     from PIL import Image
+    drawn = _illustrated("airliner_oblique.png")
+    if drawn is None:
+        return plane_top(h)
+    h = max(48, int(h))
+    scale = h / drawn.height
+    im = drawn.resize((max(1, int(drawn.width * scale)), h), Image.LANCZOS)
+    turn = _ISLANDER_NOSE - float(heading)
+    if abs(turn) > 0.4:
+        im = im.rotate(turn, resample=Image.BICUBIC, expand=True)
+    return im
+
+
+def cabin_card():
+    """Two chibis in the cockpit seats. The seat fronts are painted back over their legs."""
+    global _CABIN
+    from PIL import Image, ImageFilter
     from pathlib import Path
+    import numpy as np
     if _CABIN is not None:
         return _CABIN
     plate = _illustrated("cabin_plate.png")
     if plate is None:
         plate = Image.open(Path(__file__).resolve().parents[1] / "assets" / "props3d" / "cabin.png").convert("RGBA")
     import comp
-    im = plate.resize((comp.W, comp.H), Image.LANCZOS)
-    for name, cx in (("cabin_pilot.png", 0.32), ("cabin_tourist.png", 0.70)):
+    # Drop the sky so the two seats sit in the lower half, as in the reference cabin.
+    w, h = plate.size
+    plate = plate.crop((0, int(h * 0.28), w, h)).resize((comp.W, comp.H), Image.LANCZOS)
+    im = plate.copy()
+    # Pilot on the left seat, tourist on the right. Feet land in the cushion.
+    for name, cx, foot in (("cabin_pilot.png", 0.30, 0.86), ("cabin_tourist.png", 0.72, 0.84)):
         fig = _illustrated(name)
         if fig is None:
             continue
-        fh = int(comp.H * 0.42)
+        fh = int(comp.H * 0.48)
         fw = max(1, int(fh * fig.width / fig.height))
         fig = fig.resize((fw, fh), Image.LANCZOS)
-        im.alpha_composite(fig, (int(comp.W * cx - fw / 2), int(comp.H * 0.46)))
+        im.alpha_composite(fig, (int(comp.W * cx - fw / 2), int(comp.H * foot - fh)))
+    # Seat cushions and armrests in front of the folded legs.
+    band_y = int(comp.H * 0.74)
+    src = np.asarray(plate.crop((0, band_y, comp.W, comp.H)).convert("RGB")).astype(np.int16)
+    r, g, b = src[:, :, 0], src[:, :, 1], src[:, :, 2]
+    seat = (r > 78) & (g > 64) & (b > 48) & ((r + g) > (b + 36)) & (r < 220) & (g < 210)
+    mask = Image.fromarray((seat.astype(np.uint8) * 255), "L").filter(ImageFilter.GaussianBlur(1.4))
+    layer = plate.crop((0, band_y, comp.W, comp.H)).convert("RGBA")
+    layer.putalpha(mask)
+    im.alpha_composite(layer, (0, band_y))
     _CABIN = im
     return _CABIN
 

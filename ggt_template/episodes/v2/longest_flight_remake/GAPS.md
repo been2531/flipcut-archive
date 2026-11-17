@@ -1,9 +1,11 @@
 # Longest flight vs shortest hop
 
-`FRAME_MATCH` compares both frames at 64×114 after masking the same overlay colours out of each: red pins and the dashed route, yellow mileage and the My label, the green 19H, and small white marks (the plane and type). A white ice sheet stays, because its neighbourhood is white. `qc_stage` passes, including OCCLUSION.
+`FRAME_MATCH` still misses 0.70 on the map pairs. `qc_stage` passes, including OCCLUSION.
 
-The 6, 8 and 11 s camera is anchored on the reference pins, not searched. New York (-74, 40.7) is placed at x 0.20 and Singapore (103.8, 1.4) at x 0.83. Vertical scale 0.75 keeps lat about ±75 inside the world plate, so Greenland is at the top and the Antarctic edge is at the bottom. Full-frame IoU after the overlay mask: 6 s 0.17 (edge 0.08), 8 s 0.21 (edge 0.01), 11 s 0.18 (edge -0.03). The reference coast is still not the same pixels as this Mercator plate.
+The 6 s mask debug is `mask6.jpg` (reference, reference land, our frame, our land). Near-white ice is land on both sides. A blue channel a few points above red used to mark the whole Antarctic sheet as sea, which is why the earlier IoU sat near 0.17. Red pins, the dashed route, yellow type, the green 19H, and isolated white marks are masked out of both frames.
 
-45 s and 56 s are the north end of the Westray channel, zoomed so the island occupies most of the frame. IoU 0.43 (edge 0.00) and 0.37 (edge 0.06). 70 s is two low arcs between a bottom-left pin, a left-middle pin and a right pin, with the islands along the bottom. IoU 0.06 (edge 0.04). The reference is a dark stylized map and its coast does not match the satellite plate.
+Mercator, Miller, and equirectangular were fit by least squares to the same five landmarks on the 11 s frame (New York, Singapore, Greenland's south tip, the Cape of Good Hope, Cape Horn). All three land within about 0.02 of the frame. The renderer stays on Mercator. The old zoom was a vertical squeeze that moved those landmarks off their pixels.
 
-Illustrated files are listed in `ASSET_REQUESTS.md`. None were in `/cursor/stores/bot/ggt_assets/flight/` when this sheet was built, so the cabin and the plane still use the fallback bakes.
+Each wide shot now has its own camera, because the three reference frames are not the same crop. Full-frame scores: 6 s IoU 0.59 (edge 0.16), 8 s 0.51 (edge 0.06), 11 s 0.68 (edge 0.33). 11 s is the pair the landmarks were measured on. 6 s and 8 s do not reach 0.70: shifting the mask in x and y does not either, so the remaining gap is the plate coast against the reference coast, not a missed pan.
+
+The cabin card uses `assets/illustrated/cabin_plate.png` with the pilot on the left seat and the tourist on the right. The seat-front pixels are painted back over their folded legs. The hop at 70 s uses `airliner_oblique.png`, turned so the nose follows the path. The 38 s, 45 s, and 56 s frames have no plane in the reference.

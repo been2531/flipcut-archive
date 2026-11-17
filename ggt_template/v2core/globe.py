@@ -93,6 +93,7 @@ def resolve(story, tl, base, t):
     span, shift, roll = 90.0, 0.0, 0.0
     oblique = None
     xs = ys = None
+    keep_ice = False
     beats = list(zip(story.get("beats") or [], tl.get("beats") or []))
     for i, (b, tb) in enumerate(beats):
         end = beats[i + 1][1]["t0"] if i + 1 < len(beats) else tb["t1"] + 2.0
@@ -110,6 +111,7 @@ def resolve(story, tl, base, t):
             ys = pl.get("ys")
             tint = pl.get("tint")
             warm = float(pl.get("warm", 0) or 0)
+            keep_ice = bool(pl.get("ice"))
             break
     if proj == "globe":
         g = Ortho(base.lon, base.lat, base.hd, disk, blur, span, shift)
@@ -129,6 +131,7 @@ def resolve(story, tl, base, t):
             base.kx = float(base.k) * float(xs)
         if ys:
             base.ky = float(base.k) * float(ys)
+        base.keep_ice = keep_ice
     except Exception:
         pass
     return base
