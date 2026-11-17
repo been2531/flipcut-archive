@@ -887,6 +887,13 @@ def main():
         premium_props.gate_prop_density(story, tl, cam), premium_props.gate_prop_quality(story),
         __import__("number_clear").gate_number_clear(story, tl, cam),
     ]
+    # stage gates (v2core/qc_stage.py): occlusion, prop reason/cap, static on
+    # route, infrastructure build/redraw, empty frame, VO match, sea mask, heading
+    try:
+        import qc_stage
+        gates += qc_stage.all_gates(story, tl, render_v2.build_camera(story, tl))
+    except Exception as e:                                       # noqa: BLE001
+        gates.append({"gate": "STAGE_GATES", "ok": False, "error": str(e)[:200]})
     ok = sum(1 for g in gates if g["ok"])
     diag = {}
     try:
