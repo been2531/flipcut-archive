@@ -452,7 +452,7 @@ def plane_top(h):
     if _PLANE is not None and _PLANE[0] == key:
         return _PLANE[1]
     src = Image.open(Path(__file__).resolve().parents[1] / "assets" / "props3d" / "airliner_top.png").convert("RGBA")
-    im = src.rotate(78, expand=True, resample=Image.BICUBIC)
+    im = src.rotate(109, expand=True, resample=Image.BICUBIC)
     font_path = Path(__file__).resolve().parents[1] / "assets" / "fonts" / "ArchivoBlack-Regular.ttf"
     font = ImageFont.truetype(str(font_path), max(28, im.width // 14))
     d = ImageDraw.Draw(im)
@@ -498,14 +498,15 @@ def _elev(fr, ov, cam, al):
 
 
 def _card(fr, ov, t, a, al):
+    from PIL import Image
     import comp
     u = _ease((t - a) / float(ov.get("dur", 0.45)))
     look = str(ov.get("look") or "plane")
     if look == "cabin":
-        spr = cabin_card()
-        _paste(fr, spr, comp.W / 2, comp.H / 2 + (1 - u) * 40, al * min(1.0, u * 1.4))
+        spr = cabin_card().resize((comp.W, comp.H), Image.LANCZOS)
+        _paste(fr, spr, comp.W / 2, comp.H / 2, al)
         return 1
-    h = int(float(ov.get("h", 0.72)) * comp.H)
+    h = int(float(ov.get("h", 0.92)) * comp.H)
     spr = plane_top(h)
     y = comp.H * 0.46 + (1 - u) * 30
     _paste(fr, spr, comp.W / 2, y, al)

@@ -547,7 +547,7 @@ def comps_from_story(story, tl, hd_range=None, lead=LEAD):
         if not (c.get("moves")) and c.get("hd"):
             hds.append(float(c["hd"]))
     if hd_range == "authored":
-        C = lambda hd: max(0.4, float(hd))                          # noqa: E731
+        C = lambda hd: max(0.12, float(hd))                          # noqa: E731
     else:
         C = compressor(hds, *[float(v) for v in hd_range])
 

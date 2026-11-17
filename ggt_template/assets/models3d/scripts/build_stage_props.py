@@ -152,7 +152,7 @@ def cabin():
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
-    sc.cycles.samples = 32
+    sc.cycles.samples = 8
     sc.cycles.use_denoising = bool(getattr(bpy.app.build_options, "openimagedenoise", False))
     sc.render.film_transparent = False
     sc.render.resolution_x = 720
@@ -184,34 +184,39 @@ def cabin():
     for x in (-1.15, 1.15):
         cube(f"win{x}", (x, 1.12, 1.35), (0.55, 0.04, 0.42), "glass", 0)
     # seats
-    for x in (-0.55, 0.55):
-        cube(f"seat{x}", (x, 0.15, 0.42), (0.7, 0.7, 0.7), "seat", 0.03)
-        cube(f"back{x}", (x, 0.42, 0.95), (0.7, 0.12, 0.55), "seat", 0.02)
-    # two figures, our own volumes
+    for x in (-0.28, 0.28):
+        cube(f"seat{x}", (x, 0.22, 0.38), (0.5, 0.55, 0.55), "seat", 0.03)
+        cube(f"back{x}", (x, 0.46, 0.78), (0.5, 0.1, 0.62), "seat", 0.02)
     def person(x, shirt, vest=None):
-        sph(f"head{x}", (x, 0.05, 1.35), (0.16, 0.15, 0.18), "skin")
-        cube(f"hair{x}", (x, 0.02, 1.48), (0.28, 0.22, 0.1), "skin2", 0.02)
-        cube(f"body{x}", (x, 0.02, 0.95), (0.36, 0.22, 0.48), shirt, 0.02)
+        sph(f"head{x}", (x, -0.05, 1.15), (0.2, 0.18, 0.22), "skin")
+        cube(f"hair{x}", (x, 0.0, 1.32), (0.32, 0.24, 0.1), "skin2", 0.02)
+        cube(f"body{x}", (x, -0.04, 0.78), (0.34, 0.24, 0.5), shirt, 0.02)
         if vest:
-            cube(f"vest{x}", (x, -0.02, 0.98), (0.22, 0.08, 0.36), vest, 0.01)
-        sph(f"eyeL{x}", (x - 0.06, -0.1, 1.36), (0.025, 0.02, 0.025), "black")
-        sph(f"eyeR{x}", (x + 0.06, -0.1, 1.36), (0.025, 0.02, 0.025), "black")
-    person(-0.55, "navy", "blue")
-    person(0.55, "orange", None)
-    cube("camera", (0.62, -0.05, 1.05), (0.12, 0.06, 0.08), "black", 0.005)
-    cyl("lens", (0.62, -0.1, 1.05), 0.03, 0.04, "glass", (math.radians(90), 0, 0), 16)
+            cube(f"vest{x}", (x, -0.14, 0.82), (0.22, 0.08, 0.38), vest, 0.01)
+        sph(f"eyeL{x}", (x - 0.07, -0.2, 1.16), (0.045, 0.03, 0.04), "black")
+        sph(f"eyeR{x}", (x + 0.07, -0.2, 1.16), (0.045, 0.03, 0.04), "black")
+    person(-0.32, "navy", "blue")
+    person(0.32, "orange", None)
+    cube("camera", (0.48, -0.08, 0.95), (0.14, 0.08, 0.1), "black", 0.005)
+    cyl("lens", (0.48, -0.16, 0.95), 0.035, 0.04, "glass", (math.radians(90), 0, 0), 16)
     suns(sc)
     cam = bpy.data.objects.new("Cam", bpy.data.cameras.new("Cam"))
     sc.collection.objects.link(cam)
     sc.camera = cam
-    cam.data.lens = 32
-    cam.location = (0.0, -1.55, 1.25)
-    cam.rotation_euler = (math.radians(82), 0, 0)
+    cam.data.lens = 36
+    cam.location = (0.0, -1.15, 1.15)
+    target = __import__("mathutils").Vector((0.0, -0.05, 1.12))
+    cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
+    sc.render.resolution_x = 1080
+    sc.render.resolution_y = 1920
     sc.render.filepath = os.path.join(OUT, "cabin.png")
     bpy.ops.render.render(write_still=True)
     print("CABIN", sc.render.filepath)
 
-hand()
-ship()
-cabin()
+only = args[1] if len(args) > 1 else "all"
+if only in ("all", "meshes"):
+    hand()
+    ship()
+if only in ("all", "cabin"):
+    cabin()
 print("DONE", OUT)
