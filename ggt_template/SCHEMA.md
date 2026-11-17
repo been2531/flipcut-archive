@@ -215,7 +215,7 @@ Drawn devices, not a second stage.
 - `timer`, `pin`, `ban`, `ring`, `flag_ring`, `ballot` (`hand` is the lit 3D hand bake), `card` (`look: plane` is the lit top-down airliner with NONSTOP on the fuselage; `look: cabin` is the lit cabin bake).
 - `prop` icon `sail` is `assets/props3d/sail_ship.png`, a lit 3D bake.
 - `plate.proj: "globe"` with `disk`, `span` (above 92 is equidistant), `shift` and `roll`. `plate.blur` softens an opening. `plate.clouds` and `plate.warm` lay clouds and a warm sun over a plate. `plate.tint` flattens land and sea for a silhouette.
-- `story.framing` feeds `FRAMING_MATCH`. `FRAME_MATCH` rescales each pair to 64×114 and requires land/sea IoU ≥ `frame_iou` (0.7) on every pair marked `map`, and records the edge-map correlation.
+- `story.framing` feeds `FRAMING_MATCH`. `FRAME_MATCH` rescales each pair to 64×114 and requires land/sea IoU ≥ `frame_iou` (0.7) on every pair marked `map`, and records the edge-map correlation. `ggt.py frame-solve` searches lon, lat and zoom so the Mercator basemap matches one reference frame.
 
 ### Gates
 

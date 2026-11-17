@@ -21,6 +21,7 @@ here, with no model in the loop and no tokens spent:
     python3 ggt.py union-sheet                   # downloads/unified_v1_v2_check_sheet.png
     python3 ggt.py v1-qa                         # archive run_demos() (v1 gates)
     python3 ggt.py produce darien_gap            # preflight → narrate → mix → qc → render → sheet
+    python3 ggt.py frame-solve <ep> --ref v.mp4 --at 6   # fit a Mercator camera to one ref frame
     scripts/produce.sh darien_gap                # same, for cron / Routinizer
 
 `<episode>` is a folder name under `episodes/v2/`; `--story PATH` points at any
@@ -182,6 +183,31 @@ def cmd_union_sheet(a):
     return 0
 
 
+def cmd_frame_solve(a):
+    import json as _json
+    ep = _set_ep(a.episode, a.story)
+    import frame_solve
+    story_path = ep / "story_v2.json"
+    story = _json.loads(story_path.read_text())
+    ref = frame_solve.grab(a.ref, a.at)
+    proj = a.proj or "mercator"
+    objective = a.objective or "auto"
+    bounds = None
+    if a.bounds:
+        # lon0,lon1,lat0,lat1,hd0,hd1,xs0,xs1
+        nums = [float(x) for x in a.bounds.split(",")]
+        bounds = [(nums[0], nums[1], 8), (nums[2], nums[3], 8),
+                  (nums[4], nums[5], 6), (nums[6], nums[7], 4)]
+    solved = frame_solve.solve(ref, proj=proj, objective=objective, bounds=bounds)
+    beat = a.beat or frame_solve.beat_for_ref(story, a.at)
+    print(_json.dumps({"beat": beat, **solved}, indent=1))
+    if beat and proj == "mercator":
+        frame_solve.write_camera(story, beat, solved)
+        story_path.write_text(_json.dumps(story, ensure_ascii=False, indent=1))
+        print(f"wrote {beat} -> {story_path}")
+    return 0
+
+
 def cmd_v1_qa(a):
     os.chdir(HERE)
     from modules.qc import run_demos
@@ -233,6 +259,16 @@ def main(argv=None):
     p = sub.add_parser("union-sheet", help="v1+v2 unified check sheet")
     p.add_argument("--out")
     p.set_defaults(func=cmd_union_sheet)
+    p = sub.add_parser("frame-solve", help="fit lon/lat/zoom so the basemap matches one reference frame")
+    p.add_argument("episode", nargs="?", help="folder name under episodes/v2/")
+    p.add_argument("--story", help="path to a story_v2.json outside episodes/v2")
+    p.add_argument("--ref", required=True, help="reference mp4")
+    p.add_argument("--at", required=True, type=float, help="timestamp in the reference, seconds")
+    p.add_argument("--proj", default="mercator", choices=("mercator", "globe"))
+    p.add_argument("--objective", default="auto", choices=("auto", "mask", "edge"))
+    p.add_argument("--beat", help="beat id to write; default is the framing pair at --at")
+    p.add_argument("--bounds", help="lon0,lon1,lat0,lat1,hd0,hd1,xs0,xs1")
+    p.set_defaults(func=cmd_frame_solve)
     p = sub.add_parser("v1-qa", help="archive run_demos()")
     p.add_argument("--only", help="comma-separated module names")
     p.set_defaults(func=cmd_v1_qa)

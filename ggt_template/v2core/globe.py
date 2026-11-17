@@ -249,50 +249,10 @@ def _down64(im):
 
 
 def classify64(im):
-    """Land and sea at 64x114, plus an edge map.
-
-    Overlays (red route, yellow type, the caption band) are neither, so a
-    label cannot pose as a continent. Ice and pale land count as land. Dark
-    blue water counts as sea. Anything else is ignored.
-    """
-    rgb = im if isinstance(im, np.ndarray) else _down64(im)
-    if rgb.shape[1] != FRAME_W or rgb.shape[0] != FRAME_H:
-        rgb = _down64(Image.fromarray(rgb))
-    r = rgb[:, :, 0].astype(np.int16)
-    g = rgb[:, :, 1].astype(np.int16)
-    b = rgb[:, :, 2].astype(np.int16)
-    red = (r > 145) & (r > g + 35) & (r > b + 35)
-    yellow = (r > 175) & (g > 145) & (b < 130) & (r + g > b + 180)
-    band = np.zeros(r.shape, bool)
-    band[int(FRAME_H * 0.78):int(FRAME_H * 0.90), :] = True
-    ignore = red | yellow | band
-    sea = (((b > r + 8) & (b + 4 >= g) & (b > 30))
-           | ((r < 28) & (g < 42) & (b > 24) & (b >= g)))
-    ice = (r > 168) & (g > 168) & (b > 160) & (np.abs(r - b) < 40)
-    # anything that is not water, not an overlay and not near-black is land,
-    # including dark olive, beige and ice
-    lit = (r.astype(np.int16) + g + b) > 68
-    land = (ice | (lit & ~sea)) & ~ignore
-    sea = sea & ~ignore & ~land
-    # dashed route paint and caption flecks are white and only a pixel wide;
-    # an ice cap is a solid white region, so it stays land
-    white = (r > 210) & (g > 210) & (b > 205)
-    near = (
-        np.pad(land, 1)[0:-2, 1:-1].astype(np.uint8)
-        + np.pad(land, 1)[2:, 1:-1]
-        + np.pad(land, 1)[1:-1, 0:-2]
-        + np.pad(land, 1)[1:-1, 2:]
-    )
-    speck = white & land & (near < 2)
-    land = land & ~speck
-    gy = rgb.astype(np.float32).mean(2)
-    gx = np.zeros_like(gy)
-    gyv = np.zeros_like(gy)
-    gx[:, 1:-1] = gy[:, 2:] - gy[:, :-2]
-    gyv[1:-1, :] = gy[2:, :] - gy[:-2, :]
-    edge = np.hypot(gx, gyv)
-    edge[band] = 0
-    return land, sea, edge
+    """Land, sea, and edges at 64×114. The mask is frame_solve.land_mask."""
+    import frame_solve
+    land = frame_solve.land_mask(im)
+    return land, ~land, frame_solve.edge_map(im)
 
 
 def mask_iou(a, b):

@@ -151,8 +151,8 @@ def flight():
              say="The longest one crosses Europe in a single dash.",
              clauses=[{"say": "The longest one crosses Europe", "cap": "it crosses Europe"},
                       {"say": "in a single dash.", "cap": "in a single dash"}],
-             cam={"moves": [[0.05, 15.0, -10.0, 40.0, "hard"]]},
-             plate={"state": "sat", "proj": "globe", "disk": 1.25, "span": 160, "shift": 0.10},
+             cam={"moves": [[0.05, 8.6067, 16.4001, 230.32, "hard"]]},
+             plate={"state": "sat", "xs": 1.726},
              overlays=[
                  dict(arc, reveal=0, a=0.0, b=4.8),
                  {"kind": "prop", "icon": "airliner", "id": "sq21", "path": ARC,
@@ -166,8 +166,8 @@ def flight():
              say="A pin drops on Singapore, then one on New York.",
              clauses=[{"say": "A pin drops on Singapore,", "cap": "a pin on Singapore"},
                       {"say": "then one on New York.", "cap": "one on New York"}],
-             cam={"moves": [[0.05, 55.0, -8.0, 40.0, "hard"]]},
-             plate={"state": "sat", "proj": "globe", "disk": 1.5, "span": 170, "shift": 0.08},
+             cam={"moves": [[0.05, 61.6054, 12.0685, 248.52, "hard"]]},
+             plate={"state": "sat", "xs": 1.695},
              overlays=[
                  dict(arc, a=0.0, b=5.2, reveal=0),
                  {"kind": "pin", "geo": [103.85, 1.35], "text": "Singapore", "a": 0.3, "b": 5.0},
@@ -177,8 +177,8 @@ def flight():
              say="Nine thousand five hundred miles. Fifteen thousand kilometres.",
              clauses=[{"say": "Nine thousand five hundred miles.", "cap": "nine thousand miles"},
                       {"say": "Fifteen thousand kilometres.", "cap": "fifteen thousand kilometres"}],
-             cam={"moves": [[0.05, 55.0, -8.0, 40.0, "hard"]]},
-             plate={"state": "sat", "proj": "globe", "disk": 1.5, "span": 170, "shift": 0.08},
+             cam={"moves": [[0.05, 61.6054, 12.0685, 248.52, "hard"]]},
+             plate={"state": "sat", "xs": 1.695},
              overlays=[
                  dict(arc, a=0.0, b=5.0, reveal=0, rider_h=0.045),
                  {"kind": "prop", "icon": "airliner", "id": "sq21", "path": ARC,
@@ -214,8 +214,8 @@ def flight():
              say="Off Scotland, two islands. Westray and Papa Westray.",
              clauses=[{"say": "Off Scotland, two islands.", "cap": "off Scotland, two islands"},
                       {"say": "Westray and Papa Westray.", "cap": "Westray and Papa Westray"}],
-             cam={"moves": [[0.05, -3.10, 59.00, 2.2, "hard"]]},
-             plate={"state": "sat", "tint": {"land": [214, 204, 172], "sea": [8, 28, 42]}},
+             cam={"moves": [[0.05, -3.02, 59.02, 2.5, "hard"]]},
+             plate={"state": "sat", "tint": {"land": [214, 204, 172], "sea": [8, 28, 42]}, "xs": 0.95},
              overlays=[
                  {"kind": "pin", "geo": [-2.95, 59.25], "a": 0.0, "b": 4.6},
              ]),
@@ -223,7 +223,7 @@ def flight():
              say="The gap itself is one point one six miles.",
              clauses=[{"say": "The gap itself is", "cap": "the gap itself"},
                       {"say": "one point one six miles.", "cap": "one point one six miles"}],
-             cam={"moves": [[0.05, -2.94, 59.32, 0.10, "hard"]]},
+             cam={"moves": [[0.05, -2.95, 59.34, 0.14, "hard"]]},
              plate={"state": "sat"},
              overlays=[
                  {"kind": "pin", "geo": [-2.96, 59.33], "a": 0.0, "b": 4.4},
@@ -236,8 +236,8 @@ def flight():
              say="A bridge here just does not make sense.",
              clauses=[{"say": "A bridge here just", "cap": "a bridge here"},
                       {"say": "does not make sense.", "cap": "does not make sense"}],
-             cam={"moves": [[0.05, -2.95, 59.33, 0.16, "hard"]]},
-             plate={"state": "sat"},
+             cam={"moves": [[0.05, -2.957, 59.35, 0.14, "hard"]]},
+             plate={"state": "sat", "xs": 0.95},
              overlays=[
                  {"kind": "ban", "icon": "bridge_truss", "geo": [-2.935, 59.341],
                   "r": 0.225, "dur": 0.4, "a": 0.0, "b": 4.2},
@@ -246,8 +246,8 @@ def flight():
              say="So a small plane rides the dash between the pins.",
              clauses=[{"say": "So a small plane rides the dash", "cap": "a plane rides the dash"},
                       {"say": "between the pins.", "cap": "between the pins"}],
-             cam={"moves": [[0.05, -2.55, 59.34, 0.48, "hard"]]},
-             plate={"state": "sat", "tint": {"land": [70, 90, 60], "sea": [6, 16, 32]}},
+             cam={"moves": [[0.05, -2.57, 59.43, 0.50, "hard"]]},
+             plate={"state": "sat", "tint": {"land": [70, 90, 60], "sea": [6, 16, 32]}, "xs": 0.9},
              overlays=[
                  {"kind": "route", "pts": HOP, "style": "barber", "col": [214, 48, 42],
                   "dash": [18, 12], "w": 0.003, "reveal": 0, "a": 0.0, "b": 4.6},
@@ -273,7 +273,8 @@ def flight():
         "audio_first": {"voice": None, "note": "silent timeline, authored by hand"},
         "ref_stats": {"video": "FmWxPKSGdms", "wpm": 155, "hard_cuts": 4, "zoom_range_x": 400,
                       "time_aligned": False, "note": "SHOTS.md from ffmpeg frames"},
-        "cam_policy": {"long_hold_s": 5.5, "sub_gap_s": 2.4, "burst_max": 1.15, "target_dv": 2.2},
+        "cam_policy": {"long_hold_s": 5.5, "sub_gap_s": 2.4, "burst_max": 1.15, "target_dv": 2.2,
+                       "drift": False},
     }
     write("longest_flight_remake", story, beats, (
         "ref_FmWxPKSGdms.mp4", [
