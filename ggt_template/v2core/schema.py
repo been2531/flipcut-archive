@@ -19,7 +19,7 @@ from pathlib import Path
 TEXT_KINDS = {"wordmark", "label", "display", "chip", "number", "capital", "quote"}
 KINDS = TEXT_KINDS | {
     "flag_card", "hex_badge", "prop", "blast", "eyes", "crowd", "route", "measure",
-    "danger", "flash", "inset", "archive", "pulse", "gauge",
+    "danger", "flash", "inset", "archive", "pulse", "gauge", "pipeline",
     "border", "split", "rider", "beacon", "magnifier", "thumb", "emblem",
 }
 PLATE_STATES = {"sat", "night", "pastel", "flash", "inverse", "satellite",
@@ -157,6 +157,18 @@ def validate(story: dict, total: float | None = None) -> dict:
                 err("E_OV_THUMB", op, "thumb needs geo [lon,lat] or pos")
             if k == "emblem" and not (ov.get("region") or ov.get("geo") or ov.get("pos")):
                 err("E_OV_EMBLEM", op, "emblem needs a region or a geo")
+            if k == "pipeline" and not (isinstance(ov.get("pts"), list) and len(ov["pts"]) >= 2):
+                err("E_OV_PIPELINE", op, "pipeline needs pts [[lon,lat], ...] (>=2)")
+            if k == "pipeline":
+                for ei, e in enumerate(ov.get("ends") or []):
+                    if not (isinstance(e, dict) and e.get("name") and isinstance(e.get("geo"), list)):
+                        err("E_OV_PIPELINE", f"{op}.ends[{ei}]", "end needs name and geo")
+            if k == "prop" and ov.get("path") is not None and not (
+                    isinstance(ov["path"], list) and len(ov["path"]) >= 2):
+                err("E_OV_PATH", op, "prop.path needs [[lon,lat], ...] (>=2)")
+            if k == "prop" and ov.get("span") is not None and not (
+                    isinstance(ov["span"], list) and len(ov["span"]) == 2):
+                err("E_OV_PATH", op, "prop.span is [f0, f1] (0..1)")
             if k == "measure" and not (isinstance(ov.get("pts"), list) and len(ov["pts"]) >= 2):
                 err("E_OV_MEASURE", op, "measure needs pts [[lon,lat],[lon,lat]]")
             if k in ("inset", "archive") and not ov.get("src"):

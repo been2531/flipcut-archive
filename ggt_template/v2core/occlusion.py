@@ -499,7 +499,7 @@ def apply(items, cam, story, tl, t, allow_reframe=True):
             it["label_at"] = _clear_label(it.get("screen_pts") or [],
                                            it["ov"].get("text"), moved_boxes)
     if _busy(story, tl, t):
-        for it in texts:
+        for it in items:
             if it["ov"].get("kind") == "number":
                 it["plate"] = True
     return cam, cap_y, False
@@ -565,21 +565,17 @@ def _swatch():
     return contrast_ratio(INK, bare_px), contrast_ratio(INK, plated_px)
 
 
-def gate_occlusion(story, tl, cam_obj):
-    """Raster overlap of text and graphics, sampled once a second."""
+def mask_audit(story, tl, cam_obj):
+    """Raster check used by the solver. The registered gate is qc_stage.OCCLUSION."""
     bad = []
-    checked = 0
     t = 0.5
     total = float(tl.get("total") or 0)
     while t < total - 0.05:
         _cam, _items, _y, hits = resolve(story, tl, cam_obj, t, solve=True)
-        checked += 1
         if hits:
             bad.append({"t": round(t, 1), **hits})
         t += 1.0
-    return {"gate": "OCCLUSION", "ok": not bad, "checked": checked, "bad": bad[:8],
-            "limit": "no text pixel shares its mask cell with a stroke, a prop, "
-                     "an arrow label, or (for the caption) a framable subject"}
+    return bad
 
 
 def gate_contrast(story, tl, cam_obj):

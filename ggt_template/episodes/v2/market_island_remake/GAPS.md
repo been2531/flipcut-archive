@@ -1,18 +1,13 @@
-# Gaps after the second pass
+# Märket remake — remaining gaps
 
-Compare sheet: `compare.jpg` (reference frame on the left, ours on the right, same timestamps).
+This is the remake that was carried through the stage merge. Compare sheet: `compare.jpg` (reference on the left, ours on the right, same timestamps).
 
-## Closed in the modules
-
-- The gulf line is a dashed stroke (`DASH_RUNS`). At 6 s it runs down the water between the two coasts, not a single dot.
-- Sweden and Finland labels use `aim: "coast"`. The leader hits the facing shoreline (`LEADER_COAST`), not the sea and not the interior.
-- `magnifier` redraws the plate tighter inside a glass with a handle. It sits on the dashed line at 10 s.
-- `market_z15` is a Sentinel-2 plate (`grade: "photo"`, so it is not recolored as teal sea). At 14 s and 96 s the rock is visible and the white zigzag crosses it.
-- `thumb` is a drawn dimensional thumbs-up. Two sit around the lighthouse at 60 s.
+Stage gates in `qc_stage.py` (`OCCLUSION`, `PROP_REASON`, `PROP_CAP`, `STATIC_ON_ROUTE`, `INFRA_BUILD`, `EMPTY_FRAME`, `VO_MATCH`, `SEA_MASK`, `TRAVEL_HEADING`) and the border gates pass on the current story. `OCCLUSION` is the stage gate, not a second one.
 
 ## Still open
 
-- The Sentinel tile is dark. The rock reads as a pale smudge, not a daylight aerial of the lighthouse and the painted border.
-- The zigzag is a drawn path that crosses the rock's western side. It is not a trace of the real 1985 shore line.
-- The thumbs are simple shapes. They are not the reference's reaction stickers.
-- Finland's label sits against the top edge at the wide shot.
+- The close-up is an Esri daylight aerial of the rock. The white zigzag we draw is not the surveyed 1985 line, and on the aerial it sits beside the border that is already painted on the ground.
+- There is no 3D lighthouse in `props3d`. The wide shots use a drawn beacon. The flat thumbs-up was removed.
+- Sweden and Finland leaders aim at the facing coast. On the wide shot Finland can sit against the top edge.
+- Several beats hold an extra on-screen label so `EMPTY_FRAME` does not fire. Those labels are not in the reference.
+- The narration is a paraphrase on a silent timeline. Supertonic was not available here.

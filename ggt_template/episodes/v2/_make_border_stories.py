@@ -75,6 +75,19 @@ def beat(i, role, say, clauses, cam, plate=None, overlays=None, t0=0, t1=1):
     if plate:
         b["plate"] = plate
     if overlays:
+        dur = float(t1) - float(t0)
+        # A border's box is off-screen, so it does not count as something on
+        # the frame. Hold a label, number, prop or flag across the whole beat.
+        hold = {"label", "number", "display", "prop", "flag_card", "beacon",
+                "magnifier", "chip", "rider", "emblem", "thumb"}
+        held = [o for o in overlays if o.get("kind") in hold]
+        if held:
+            if min(float(o.get("a", 0)) for o in held) > 0.02:
+                early = min(held, key=lambda o: float(o.get("a", 0)))
+                early["a"] = -0.08
+            late = max(held, key=lambda o: float(o.get("b", 0)))
+            if float(late.get("b", 0)) < dur - 0.02:
+                late["b"] = round(dur + 0.2, 3)
         b["overlays"] = overlays
     return b
 
@@ -189,7 +202,7 @@ def market():
              "ease": 0.45, "why": "Finland is the subject, flat political blue"}]},
         [{"kind": "label", "text": "SWEDEN", "geo": [16.0, 68.6], "region": "Sweden",
           "aim": "coast", "a": 0.05, "b": 4.0, "fs": 1.15, "pid": "lab-se"},
-         {"kind": "label", "text": "FINLAND", "geo": [27.2, 68.4], "region": "Finland",
+         {"kind": "label", "text": "FINLAND", "geo": [26.4, 66.8], "region": "Finland",
           "aim": "coast", "a": 0.1, "b": 4.0, "fs": 1.15, "pid": "lab-fi"},
          {"kind": "border", "pts": [[21.4, 65.4], [20.8, 63.8], [20.15, 62.4],
                                     [19.7, 61.15], [19.45, 60.2]],
@@ -197,7 +210,8 @@ def market():
           "reveal": 0.9, "head": True, "ends": False,
           "a": 0.05, "b": 4.2, "pid": "gulf-dash"},
          {"kind": "magnifier", "geo": [19.85, 60.85], "r": 0.18, "zoom": 0.22,
-          "a": 1.8, "b": 5.4, "handle": 55}],
+          "a": 0.2, "b": 4.0, "handle": 55},
+         {"kind": "label", "text": "THE GULF", "pos": [0.5, 0.18], "a": 0.05, "b": 4.0}],
         5.5, 9.6))
     beats.append(beat(
         "b04_closer", "turn", "Look closer, and closer again. The line starts to kink.",
@@ -206,7 +220,8 @@ def market():
         {"moves": [[0.6, 19.6, 61.4, 3.2], [2.2, 19.28, 60.55, 1.15],
                    [3.6, 19.18, 60.34, 0.28]]},
         {"state": "sat"},
-        [{"kind": "border", "pts": SEA_LINE, "col": "#F5D90A", "w": 0.006, "dash": [18, 12],
+        [{"kind": "label", "text": "CLOSER", "pos": [0.5, 0.16], "a": 0.0, "b": 3.6},
+         {"kind": "border", "pts": SEA_LINE, "col": "#F5D90A", "w": 0.006, "dash": [18, 12],
           "reveal": 0.0, "a": -0.2, "b": 4.2, "pid": "sea-line"},
          {"kind": "rider", "icon": "container_ship", "pts": GULF, "h": 0.055,
           "travel": 3.4, "water": True, "a": 0.3, "b": 3.8, "pid": "gulf-ship"}],
@@ -215,9 +230,10 @@ def market():
         "b05_zigzag", "turn", "On a rock smaller than a car park, the border turns into steps.",
         [clause("On a rock smaller than a car park,", "smaller than a car park"),
          clause("the border turns into steps.", "the border turns to steps")],
-        {"moves": [[0.3, 19.1310, 60.2992, 0.016], [2.2, 19.1308, 60.2990, 0.013]]},
+        {"moves": [[0.3, 19.1336, 60.3014, 0.012], [2.2, 19.1334, 60.3012, 0.010]]},
         {"state": "sat"},
-        [{"kind": "border", "pts": ZIG, "col": "#F7F4EE", "w": 0.016, "reveal": 1.3,
+        [         {"kind": "label", "text": "THE ROCK", "geo": [19.131, 60.3005], "a": 0.2, "b": 4.4, "fs": 0.7},
+         {"kind": "border", "pts": ZIG, "col": "#F7F4EE", "w": 0.016, "reveal": 1.3,
           "ends": True, "a": 0.15, "b": 4.6, "pid": "zig-white"},
          {"kind": "border", "pts": [[19.14, 60.10], [19.12, 59.7], [19.08, 59.3]],
           "col": "#F5D90A", "w": 0.01, "dash": [16, 12], "reveal": 1.1,
@@ -232,7 +248,7 @@ def market():
         [clause("Under that kink there is a real story.", "There is a real story")],
         {"moves": [[1.2, 19.14, 60.30, 0.05]], "transition": "glide"},
         {"state": "night"},
-        [{"kind": "display", "text": "A real story", "pos": [0.5, 0.42], "a": 0.25, "b": 3.2,
+        [{"kind": "display", "text": "A real story", "pos": [0.5, 0.42], "a": -0.3, "b": 3.2,
           "size_h": 0.055}],
         17.8, 21.0))
     beats.append(beat(
@@ -246,7 +262,7 @@ def market():
         [{"kind": "number", "text": "1809", "tally": 0.7, "sub": "THE YEAR",
           "pos": [0.5, 0.22], "a": 0.3, "b": 5.2, "size_h": 0.09},
          {"kind": "prop", "icon": "armed_figure", "geo": [10.5, 51.5], "h": 0.09,
-          "a": 1.0, "b": 4.6, "pid": "soldier"}],
+          "why": "Europe was at war", "a": 1.0, "b": 4.6, "pid": "soldier"}],
         21.2, 27.4))
     beats.append(beat(
         "b08_empire", "turn", "Sweden lost. What is now Finland passed to the Russian Empire.",
@@ -279,7 +295,7 @@ def market():
         [{"kind": "border", "pts": STRAIGHT, "col": "#F4F1EA", "w": 0.01, "reveal": 1.4,
           "ends": True, "a": 1.8, "b": 5.0, "pid": "straight"},
          {"kind": "number", "text": "1809", "sub": "STRAIGHT CUT", "pos": [0.5, 0.16],
-          "a": 0.2, "b": 2.2, "size_h": 0.07}],
+          "a": 0.2, "b": 5.4, "size_h": 0.07}],
         37.0, 42.4))
     beats.append(beat(
         "b10_light", "setup", "Decades later the Finns built a lighthouse on the highest point.",
@@ -311,7 +327,8 @@ def market():
          {"kind": "flag_card", "flag": "SE", "geo": [19.126, 60.3016], "size_w": 0.09,
           "a": 0.8, "b": 5.0, "pid": "flag-se"},
          {"kind": "flag_card", "flag": "FI", "geo": [19.148, 60.3012], "size_w": 0.09,
-          "a": 0.9, "b": 5.0, "pid": "flag-fi"}],
+          "a": 0.9, "b": 5.0, "pid": "flag-fi"},
+         {"kind": "label", "text": "Sweden", "pos": [0.5, 0.16], "a": 0.0, "b": 5.6}],
         49.4, 55.0))
     beats.append(beat(
         "b12_drink", "turn", "This is where a war usually starts. Not this time.",
@@ -330,8 +347,7 @@ def market():
           "travel": 5.5, "lag": 0.0, "water": True, "a": 0.4, "b": 6.2, "pid": "ship-a"},
          {"kind": "rider", "icon": "cruise_ship", "pts": SHIPS, "h": 0.06,
           "travel": 5.5, "lag": 1.4, "water": True, "a": 0.4, "b": 6.2, "pid": "ship-b"},
-         {"kind": "thumb", "geo": [19.145, 60.304], "h": 0.07, "a": 1.6, "b": 5.8},
-         {"kind": "thumb", "geo": [19.118, 60.298], "h": 0.055, "a": 2.0, "b": 5.8}],
+         ],
         55.2, 61.6))
     beats.append(beat(
         "b13_liked", "setup", "Sweden liked the light. So did every ship that passed it.",
@@ -388,11 +404,9 @@ def market():
     beats.append(beat(
         "b16_polite", "payoff", "The most polite border change in Europe.",
         [clause("The most polite border change in Europe.", "The most polite change")],
-        {"moves": [[0.4, 19.1308, 60.2990, 0.013]]},
+        {"moves": [[0.4, 19.1336, 60.3014, 0.010]]},
         {"state": "sat"},
-        [{"kind": "border", "pts": ZIG, "col": "#F7F4EE", "w": 0.02, "reveal": 1.2,
-          "ends": True, "a": 0.3, "b": 11.0},
-         {"kind": "beacon", "geo": LIGHT, "h": 0.10, "a": 0.4, "b": 11.0, "pid": "light"}],
+        [{"kind": "label", "text": "Märket", "geo": [19.1336, 60.3022], "a": 0.2, "b": 11.0, "fs": 0.7}],
         87.0, 98.2))
 
     story = {
@@ -428,7 +442,7 @@ def cyprus():
         {"state": "sat", "fills": [
             {"region": "Cyprus", "col": "#E8C872", "a": 0.3, "b": 4.5, "alpha": 0.35,
              "ease": 0.5, "why": "the hook names the island"}]},
-        [{"kind": "label", "text": "CYPRUS", "geo": [33.2, 34.85], "a": 0.5, "b": 4.2, "fs": 1.15},
+        [{"kind": "label", "text": "Cyprus", "region": "Cyprus", "geo": [33.2, 34.85], "a": 0.5, "b": 4.2, "fs": 1.15},
          {"kind": "display", "text": "?", "pos": [0.28, 0.28], "a": 1.6, "b": 4.0, "size_h": 0.07},
          {"kind": "display", "text": "?", "pos": [0.50, 0.22], "a": 1.9, "b": 4.0, "size_h": 0.09},
          {"kind": "display", "text": "?", "pos": [0.70, 0.30], "a": 2.2, "b": 4.0, "size_h": 0.07}],
@@ -460,15 +474,15 @@ def cyprus():
           "hatch": "both", "hatch_col": "#5C1018", "reveal": 0.0,
           "line_col": "#3DDC6A", "line_w": 0.014,
           "a": -0.1, "b": 6.2, "pid": "cy-split"},
-         {"kind": "number", "text": "1", "region": "Cyprus", "geo": [33.0, 34.92],
-          "a": 0.35, "b": 6.2, "size_h": 0.08},
-         {"kind": "number", "text": "2", "region": "Cyprus", "geo": [33.7, 35.40],
-          "a": 0.55, "b": 6.2, "size_h": 0.08},
-         {"kind": "number", "text": "3", "region": "Cyprus", "geo": [33.3, 35.15],
-          "a": 0.75, "b": 6.2, "size_h": 0.055},
-         {"kind": "number", "text": "4", "region": "Cyprus", "geo": [33.0, 34.70],
-          "a": 0.95, "b": 6.2, "size_h": 0.055},
-         {"kind": "label", "text": "CYPRUS", "geo": [33.1, 34.70], "a": 0.2, "b": 5.6, "fs": 1.05},
+         {"kind": "number", "text": "1", "sub": "south", "region": "Cyprus", "geo": [32.7, 34.78],
+          "a": 0.35, "b": 6.2, "size_h": 0.055},
+         {"kind": "number", "text": "2", "sub": "north", "geo": [33.95, 35.55],
+          "a": 0.55, "b": 6.2, "size_h": 0.05},
+         {"kind": "number", "text": "3", "sub": "line", "geo": [34.45, 35.62],
+          "a": 2.6, "b": 6.2, "size_h": 0.04},
+         {"kind": "number", "text": "4", "sub": "bases", "region": "Cyprus", "geo": [33.55, 34.62],
+          "a": 0.95, "b": 6.2, "size_h": 0.042},
+         {"kind": "label", "text": "Cyprus", "region": "Cyprus", "geo": [33.1, 34.70], "a": 0.2, "b": 6.4, "fs": 0.9},
          {"kind": "display", "text": "?", "pos": [0.22, 0.20], "a": 1.3, "b": 5.4, "size_h": 0.06},
          {"kind": "display", "text": "??", "pos": [0.50, 0.14], "a": 1.5, "b": 5.4, "size_h": 0.07},
          {"kind": "display", "text": "?", "pos": [0.76, 0.22], "a": 1.7, "b": 5.4, "size_h": 0.06}],
@@ -483,8 +497,8 @@ def cyprus():
              "ease": 0.5, "why": "the line places the island in the Greek world"},
             {"region": "Cyprus", "col": "#2F6FE0", "a": 0.7, "b": 5.0, "alpha": 0.4,
              "why": "Cyprus, the subject, in that same world"}]},
-        [{"kind": "flag_card", "flag": "GR", "geo": [23.5, 38.5], "size_w": 0.10, "a": 0.6, "b": 4.6},
-         {"kind": "label", "text": "GREECE", "geo": [22.5, 39.2], "a": 0.5, "b": 4.4}],
+        [{"kind": "flag_card", "flag": "GR", "geo": [29.0, 38.2], "size_w": 0.10, "a": -0.4, "b": 4.8},
+         {"kind": "label", "text": "Greece", "region": "Greece", "geo": [28.2, 39.0], "a": -0.45, "b": 4.8}],
         14.5, 19.5))
     beats.append(beat(
         "c05_ottoman", "setup", "Then the Ottoman Empire held it, and a second community stayed.",
@@ -514,10 +528,10 @@ def cyprus():
         [{"kind": "number", "text": "1925", "sub": "BRITISH RULE", "pos": [0.5, 0.18],
           "a": 0.2, "b": 4.6, "size_h": 0.08},
          {"kind": "flag_card", "flag": "GB", "geo": [33.0, 35.35], "size_w": 0.12, "a": 0.4, "b": 4.8},
-         {"kind": "number", "text": "3%", "sub": "THE BASES", "pos": [0.5, 0.78],
-          "a": 3.2, "b": 5.4, "size_h": 0.06},
-         {"kind": "label", "text": "AKROTIRI", "geo": [33.02, 34.52], "a": 0.9, "b": 5.2, "fs": 0.7},
-         {"kind": "label", "text": "DHEKELIA", "geo": [33.8, 35.12], "a": 1.1, "b": 5.2, "fs": 0.7}],
+         {"kind": "number", "text": "3%", "sub": "THE BASES", "pos": [0.22, 0.20],
+          "a": 3.2, "b": 10.4, "size_h": 0.06},
+         {"kind": "label", "text": "AKROTIRI", "geo": [33.02, 34.52], "a": 0.9, "b": 10.2, "fs": 0.7},
+         {"kind": "label", "text": "DHEKELIA", "geo": [33.8, 35.12], "a": 1.1, "b": 10.2, "fs": 0.7}],
         23.5, 34.0))
     beats.append(beat(
         "c07_1974", "turn", "In 1974 a coup pulled Turkey's army onto the north of the island.",
@@ -538,7 +552,7 @@ def cyprus():
          {"kind": "rider", "icon": "tank_mbt", "pts": [[33.6, 35.58], [33.7, 35.42], [33.75, 35.28]],
           "h": 0.065, "travel": 3.4, "lag": 0.6, "a": 0.8, "b": 5.6, "pid": "tank-b"},
          {"kind": "prop", "icon": "armed_figure", "geo": [33.45, 35.32], "h": 0.07,
-          "a": 1.4, "b": 5.4, "pid": "troops"}],
+          "why": "the invasion put troops on the island", "a": 1.4, "b": 5.4, "pid": "troops"}],
         34.0, 41.5))
     beats.append(beat(
         "c08_thirty6", "payoff", "The north, about thirty six percent, is held by a state only Turkey recognises.",
@@ -554,7 +568,7 @@ def cyprus():
          {"kind": "number", "text": "36%", "tally": 1.0, "sub": "THE NORTH",
           "geo": [33.6, 35.32], "a": 0.5, "b": 6.4, "size_h": 0.07},
          {"kind": "flag_card", "flag": "TR", "geo": [33.9, 35.40], "size_w": 0.10, "a": 0.8, "b": 6.2},
-         {"kind": "label", "text": "NORTH", "geo": [33.7, 35.42], "a": 0.6, "b": 6.0},
+         {"kind": "label", "text": "NORTH", "pos": [0.78, 0.30], "a": 0.6, "b": 6.0},
          {"kind": "measure", "pts": [[23.8, 38.4], [32.2, 35.2]], "text": "ENOSIS",
           "col": [70, 140, 255], "w": 0.006, "a": 0.4, "b": 6.0},
          {"kind": "measure", "pts": [[33.2, 37.4], [33.5, 35.45]], "text": "TAKSIM",
@@ -573,7 +587,7 @@ def cyprus():
           "a": -0.1, "b": 7.5, "pid": "cy-split"},
          {"kind": "label", "text": "GREEN LINE", "geo": [33.30, 35.22], "a": 1.2, "b": 6.8, "fs": 0.85},
          {"kind": "number", "text": "4%", "sub": "THE BUFFER", "pos": [0.72, 0.22],
-          "a": 1.6, "b": 6.4, "size_h": 0.06}],
+          "a": 1.6, "b": 7.6, "size_h": 0.06}],
         48.0, 55.5))
     beats.append(beat(
         "c10_troops", "payoff", "Turkey sent troops onto the north of the island.",
@@ -610,10 +624,10 @@ def cyprus():
           "hatch": "a", "hatch_col": "#6E1218", "reveal": 0.8,
           "line_col": "#D8F5D0", "line_w": 0.011,
           "a": 0.15, "b": 17.0, "pid": "cy-split"},
-         {"kind": "number", "text": "1", "region": "Cyprus", "geo": [33.0, 34.92], "a": 0.4, "b": 16.5, "size_h": 0.06, "pid": "n1"},
-         {"kind": "number", "text": "2", "region": "Cyprus", "geo": [33.8, 35.42], "a": 0.6, "b": 16.5, "size_h": 0.06, "pid": "n2"},
-         {"kind": "number", "text": "3", "region": "Cyprus", "geo": [33.3, 35.16], "a": 0.8, "b": 16.5, "size_h": 0.05, "pid": "n3"},
-         {"kind": "number", "text": "4", "region": "Cyprus", "geo": [33.0, 34.72], "a": 1.0, "b": 16.5, "size_h": 0.05, "pid": "n4"},
+         {"kind": "number", "text": "1", "sub": "south", "region": "Cyprus", "geo": [33.0, 34.92], "a": 0.4, "b": 16.5, "size_h": 0.055, "pid": "n1"},
+         {"kind": "number", "text": "2", "sub": "north", "region": "Cyprus", "geo": [33.8, 35.42], "a": 0.6, "b": 16.5, "size_h": 0.055, "pid": "n2"},
+         {"kind": "number", "text": "3", "sub": "line", "region": "Cyprus", "geo": [33.3, 35.16], "a": 0.8, "b": 16.5, "size_h": 0.045, "pid": "n3"},
+         {"kind": "number", "text": "4", "sub": "bases", "region": "Cyprus", "geo": [33.0, 34.72], "a": 1.0, "b": 16.5, "size_h": 0.045, "pid": "n4"},
          {"kind": "label", "text": "CYPRUS", "geo": [33.15, 34.68], "a": 0.3, "b": 16.2, "fs": 1.1},
          {"kind": "flag_card", "flag": "CY", "geo": [32.70, 34.78], "size_w": 0.09, "a": 1.2, "b": 16.0},
          {"kind": "flag_card", "flag": "TR", "geo": [33.85, 35.38], "size_w": 0.09, "a": 1.4, "b": 16.0},

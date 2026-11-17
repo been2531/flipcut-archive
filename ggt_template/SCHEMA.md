@@ -239,4 +239,76 @@ python3 ggt.py render <slug> --start 0 --end 90 --join
 
 `silent_tl` writes `out/master_timeline.json` from the clauses at 176 wpm. It is not a voice.
 
-QC gates added in `border.gates` (wired from `qc_v2.main`): `BORDER_DRAW`, `SPLIT_SIDES`, `FILL_EASE`, `PROP_PERSIST`, `RIDER_TRACK`, `WATER_CLEAR`. A story with none of these devices still passes them.
+`border.gates` does not register `OCCLUSION`. That name belongs to `qc_stage`.
+
+## Stage (v2core/stage.py, 2026-11-17 Hormuz)
+
+The story says *what*. The stage compiler decides *how*, so a fresh story is right before QC runs.
+
+### Lines
+- `route.id`: the route's identity. The same id in a later beat continues the first line. Inside 0.9 s it merges. After a gap the line is shown whole (`_continued`) and is never drawn on again.
+- `route.flow`: marching flow comets. It is turned on automatically when the beat's words say something sails, flows, pumps or exports along the line.
+
+### `pipeline` (new kind)
+Infrastructure is *built*. It is never a sticker prop.
+- `pts`: `[[lon,lat],...]`, ≥2 points. Error `E_OV_PIPELINE`.
+- `build`: draw-on time in seconds. Default 2.4.
+- `stations`: `[[lon,lat],...]`. Pump markers that pop as the build head passes.
+- `ends`: `[{name, geo, icon?, region?}]`. Each end becomes a capital timed to the head. When `icon` is set, it also gets a land-only 3D prop.
+- `measure`: dimension text, e.g. `"~1,200 km"`. Drawn after the build, between 16 % and 84 % of the line.
+- `measure_side`: which side of the line the measure sits on.
+- `w_px`: line width.
+- `flow`: oil-flow comets. Default on.
+
+### Props
+- `prop.id`: identity across beats, so there is no re-pop after a cut.
+- `prop.along`: a route id the prop rides. `prop.path` gives an explicit lon/lat path instead. Error `E_OV_PATH`.
+- `prop.span`: `[f0, f1]`, the part of the path covered over the prop's life.
+- `prop.travel`: `[t0, t1]`, beat-relative. Default: the prop's whole life.
+- `prop.reverse`: ride the path backwards.
+- `prop.span_fixed`: keep the authored span. Without it, the framing pass may slide or trim the span and shrink the hull, to stay out of the caption band, in frame, on water and apart from other travellers.
+- `prop.why`: the beat reason. Without it, the icon's noun must appear in the beat's words (gate `PROP_REASON`).
+- `prop.static`: never auto-attached to a line.
+- `prop.land_ok`: a ship that is meant to be on a beach or mud flat. `landing_craft` is always exempt from the sea push.
+- `prop.land_only`: nudges keep the prop on land.
+- `prop.exit`: `pop` (default, 0.22 s).
+- Auto-attach: a ship or vehicle within 120 px of a visible line rides it, but only when its `why` or its beat says it moves.
+- `PROP_MAX = 3` props are on screen at once. The oldest authored static prop ends when a newcomer arrives.
+- Compiler-added props with no clean spot are culled.
+
+### Numbers
+- `number.count_from`: counts up or down from this value.
+- `number.count_dur`: count length in seconds. Default 0.8.
+- A changed figure without a count fails `VO_MATCH`.
+
+### Layout
+- Z-order:
+  - danger 0
+  - route/pipeline 1
+  - measure 2
+  - pulse 3
+  - crowd/eyes 4
+  - prop 5
+  - blast 6
+  - gauge 7
+  - media/flags 8
+  - label/capital 9
+  - number/display 10
+  - chip/quote/wordmark 11
+  - flash 20
+- Obstacles: lines, the caption band, and screen-placed gauges, chips, numbers and insets all count as obstacles.
+- Capitals and nudged props ride their own dot at a screen offset.
+
+### Gates
+`v2core/qc_stage.py` runs these gates. They are listed in qc_v2.json.
+- `OCCLUSION`
+- `PROP_REASON`
+- `PROP_CAP`
+- `STATIC_ON_ROUTE`
+- `INFRA_BUILD` (includes the redraw check)
+- `EMPTY_FRAME`
+- `VO_MATCH`
+- `SEA_MASK`
+- `TRAVEL_HEADING`
+
+Only `PROP_REASON`, `INFRA_BUILD` and `VO_MATCH` also run in produce pre-QC.
