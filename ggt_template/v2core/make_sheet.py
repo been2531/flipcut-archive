@@ -6,6 +6,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 import episode
+import gv2  # noqa: E402  (font resolver)
 import render_v2
 
 ROOT = Path(__file__).resolve().parent
@@ -36,8 +37,8 @@ def ssim(a, b):
 def main():
     story, tl = render_v2.load()
     cam = render_v2.build_camera(story, tl)
-    font = ImageFont.truetype("/workspace/research/fonts/Montserrat-SemiBold.ttf", 17)
-    small = ImageFont.truetype("/workspace/research/fonts/Montserrat-Regular.ttf", 14)
+    font = ImageFont.truetype(gv2.face("montserrat_semibold"), 17)
+    small = ImageFont.truetype(gv2.face("montserrat_medium"), 14)
     rows = []
     for tr in _pairs():
         t = render_v2.map_ref_time(story, tl, tr)

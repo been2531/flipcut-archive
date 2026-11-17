@@ -45,6 +45,17 @@ INSTANCES = [
      'wide-coverage serif fallback (Cyrillic/Greek/Korean punctuation)'),
     ('Caveat-Bold.ttf', 'Caveat-VF.ttf', {'wght': 700},
      'Caveat', 'Bold', 'OFL-Caveat.txt', 'handwriting script (marker annotations)'),
+    # v2core display/caption faces (gv2._FACES); were absolute /workspace/research/fonts paths
+    ('Montserrat-Black.ttf', 'Montserrat-VF.ttf', {'wght': 900},
+     'Montserrat', 'Black', 'OFL-Montserrat.txt', 'v2 caption / display sans'),
+    ('Montserrat-Bold.ttf', 'Montserrat-VF.ttf', {'wght': 700},
+     'Montserrat', 'Bold', 'OFL-Montserrat.txt', 'v2 label sans'),
+    ('Montserrat-SemiBold.ttf', 'Montserrat-VF.ttf', {'wght': 600},
+     'Montserrat', 'SemiBold', 'OFL-Montserrat.txt', 'v2 two-tier text'),
+    ('Montserrat-Medium.ttf', 'Montserrat-VF.ttf', {'wght': 500},
+     'Montserrat', 'Medium', 'OFL-Montserrat.txt', 'v2 small text'),
+    ('ArchivoBlack-Regular.ttf', 'ArchivoBlack-Regular.ttf', None,
+     'Archivo Black', 'Regular', 'OFL-ArchivoBlack.txt', 'static source, copied as-is'),
 ]
 
 SOURCE_URLS = {
@@ -54,6 +65,8 @@ SOURCE_URLS = {
     'CormorantGaramond-VF.ttf': 'https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf',
     'NotoSerif-VF.ttf': 'https://raw.githubusercontent.com/google/fonts/main/ofl/notoserif/NotoSerif%5Bwdth,wght%5D.ttf',
     'Caveat-VF.ttf': 'https://raw.githubusercontent.com/google/fonts/main/ofl/caveat/Caveat%5Bwght%5D.ttf',
+    'Montserrat-VF.ttf': 'https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf',
+    'ArchivoBlack-Regular.ttf': 'https://raw.githubusercontent.com/google/fonts/main/ofl/archivoblack/ArchivoBlack-Regular.ttf',
 }
 
 
@@ -76,6 +89,11 @@ def build(force=False):
             continue
         if not src_p.is_file():
             raise SystemExit(f'missing source font {src_p}')
+        if axes is None:                    # already static: copy
+            import shutil
+            shutil.copyfile(src_p, out_p)
+            made.append(out)
+            continue
         f = TTFont(str(src_p))
         inst = instantiateVariableFont(f, axes, inplace=False, updateFontNames=False)
         inst.save(str(out_p))

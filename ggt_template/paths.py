@@ -117,6 +117,11 @@ FACE_FILES = {
     'cormorant_semibold': 'CormorantGaramond-SemiBold.ttf',
     'notoserif_bold': 'NotoSerif-Bold.ttf',
     'caveat_bold': 'Caveat-Bold.ttf',
+    'montserrat_black': 'Montserrat-Black.ttf',
+    'montserrat_bold': 'Montserrat-Bold.ttf',
+    'montserrat_semibold': 'Montserrat-SemiBold.ttf',
+    'montserrat_medium': 'Montserrat-Medium.ttf',
+    'archivo_black': 'ArchivoBlack-Regular.ttf',
 }
 SERIF_FACES = ('playfair_black', 'playfair_bold', 'playfair_italic_black',
                'cinzel_bold', 'cormorant_semibold', 'notoserif_bold')

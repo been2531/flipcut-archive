@@ -9,6 +9,7 @@ here, with no model in the loop and no tokens spent:
     python3 ggt.py qc darien_gap                 # 19 measured gates
     python3 ggt.py still darien_gap 2.0 out.png  # one frame
     python3 ggt.py stills darien_gap 0.2,2.0,9.9 --out /workspace/downloads/x.png
+    python3 ggt.py narrate darien_gap            # Supertonic M1 takes -> aligned master_timeline
     python3 ggt.py mix darien_gap                # voice + event SFX -> -14 LUFS
     python3 ggt.py frames darien_gap --start 0 --end 90   # PNG frames only
     python3 ggt.py render darien_gap --start 0 --end 90   # frames + mp4
@@ -90,6 +91,14 @@ def cmd_still(a):
     p = Path(a.out) if a.out else (episode.out_dir() / f"still_{a.t:05.2f}.png")
     fr.convert("RGB").save(p)
     print(json.dumps({"still": str(p), "t": a.t, "layers": layers}, ensure_ascii=False))
+    return 0
+
+
+def cmd_narrate(a):
+    ep = _set_ep(a.episode, a.story)
+    import narrate_v2
+    rep = narrate_v2.main(ep, speed=a.speed, force=a.force)
+    print(json.dumps(rep, ensure_ascii=False))
     return 0
 
 
@@ -185,6 +194,10 @@ def main(argv=None):
     p.add_argument("t", type=float)
     p.add_argument("out", nargs="?")
     p.set_defaults(func=cmd_still)
+    p = ep_parser("narrate", "TTS takes (Supertonic M1) + Whisper alignment -> out/master_timeline.json")
+    p.add_argument("--speed", type=float, help="override audio_first.speed (default 1.13, auto-refit to the target length)")
+    p.add_argument("--force", action="store_true", help="re-synthesise every take")
+    p.set_defaults(func=cmd_narrate)
     ep_parser("mix", "rebuild voice + SFX mix at -14 LUFS").set_defaults(func=cmd_mix)
     for name, helptext, fn in (("frames", "render PNG frames only", cmd_frames),
                                ("render", "render PNG frames (+ optional mp4 join)", cmd_render)):

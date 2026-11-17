@@ -127,6 +127,94 @@
    "sha256": "b326f1094bbe8c2d2fccd43434e22588eb50c1427fb7518da3f5ea93ef33c2d5",
    "bytes": 266468,
    "note": "handwriting script (marker annotations)"
+  },
+  {
+   "file": "Montserrat-Black.ttf",
+   "family": "Montserrat",
+   "style": "Black",
+   "axes": {
+    "wght": 900
+   },
+   "source_file": "Montserrat-VF.ttf",
+   "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf",
+   "license": "SIL Open Font License 1.1",
+   "license_file": "licenses/OFL-Montserrat.txt",
+   "license_url": "https://openfontlicense.org",
+   "attribution": "none required for rendered text in video",
+   "commercial_ok": true,
+   "sha256": "76e028530920e6b987c7cadb2646159dad8f3c53851d4b7eddece76cbbc3e963",
+   "bytes": 373888,
+   "note": "v2 caption / display sans"
+  },
+  {
+   "file": "Montserrat-Bold.ttf",
+   "family": "Montserrat",
+   "style": "Bold",
+   "axes": {
+    "wght": 700
+   },
+   "source_file": "Montserrat-VF.ttf",
+   "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf",
+   "license": "SIL Open Font License 1.1",
+   "license_file": "licenses/OFL-Montserrat.txt",
+   "license_url": "https://openfontlicense.org",
+   "attribution": "none required for rendered text in video",
+   "commercial_ok": true,
+   "sha256": "06570756a5622d183c33a7abbfe8f9e23c05eb4bf9f6c414e8f1e908e6501e57",
+   "bytes": 374640,
+   "note": "v2 label sans"
+  },
+  {
+   "file": "Montserrat-SemiBold.ttf",
+   "family": "Montserrat",
+   "style": "SemiBold",
+   "axes": {
+    "wght": 600
+   },
+   "source_file": "Montserrat-VF.ttf",
+   "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf",
+   "license": "SIL Open Font License 1.1",
+   "license_file": "licenses/OFL-Montserrat.txt",
+   "license_url": "https://openfontlicense.org",
+   "attribution": "none required for rendered text in video",
+   "commercial_ok": true,
+   "sha256": "7a3cd8fbc6122264af9ee90ad080368e71ab58d3b565290ea5915a85b58bd418",
+   "bytes": 374624,
+   "note": "v2 two-tier text"
+  },
+  {
+   "file": "Montserrat-Medium.ttf",
+   "family": "Montserrat",
+   "style": "Medium",
+   "axes": {
+    "wght": 500
+   },
+   "source_file": "Montserrat-VF.ttf",
+   "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf",
+   "license": "SIL Open Font License 1.1",
+   "license_file": "licenses/OFL-Montserrat.txt",
+   "license_url": "https://openfontlicense.org",
+   "attribution": "none required for rendered text in video",
+   "commercial_ok": true,
+   "sha256": "be5bcb209aaccd2bb7bf058ca68630283d7de47cefb3fc1486ad21493b565649",
+   "bytes": 374312,
+   "note": "v2 small text"
+  },
+  {
+   "file": "ArchivoBlack-Regular.ttf",
+   "family": "Archivo Black",
+   "style": "Regular",
+   "axes": null,
+   "source_file": "ArchivoBlack-Regular.ttf",
+   "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivoblack/ArchivoBlack-Regular.ttf",
+   "license": "SIL Open Font License 1.1",
+   "license_file": "licenses/OFL-ArchivoBlack.txt",
+   "license_url": "https://openfontlicense.org",
+   "attribution": "none required for rendered text in video",
+   "commercial_ok": true,
+   "sha256": "dd9a89a019b4849f66ab75455fe7bdf931311042cbb0f0f97acc061539703180",
+   "bytes": 90988,
+   "note": "static source, copied as-is"
   }
  ]
 }

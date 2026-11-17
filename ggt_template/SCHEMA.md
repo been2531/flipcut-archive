@@ -6,10 +6,24 @@
 ```
 봇: story_v2.json 작성
  → python3 ggt.py validate <ep>      # 형식 오류(코드) 반환, 통과해야 다음
+ → python3 ggt.py narrate <ep>       # Supertonic M1 비트별 합성 + Whisper 정렬 → out/master_timeline.json
  → python3 ggt.py mix <ep>           # 보이스 + 이벤트 SFX, -14 LUFS
  → python3 ggt.py qc <ep>            # 19개 실측 게이트
  → python3 ggt.py render <ep> --start 0 --end 450   # 프레임(+ --join 시 mp4)
+ → python3 ggt.py sheet <ep>         # REF|OURS 비교 시트 (GGT_OUT 폴더, 기본 /workspace/downloads)
 ```
+
+새 clone에서 처음 한 번: `python3 tools/fetch_ne.py` (Natural Earth 10m admin-0/1 → `data/ne*`, gitignore).
+폰트는 `assets/fonts/`에 커밋돼 있다(Montserrat·Archivo Black OFL 정적 인스턴스, `tools/prep_fonts.py`).
+
+`narrate` 세부:
+* 비트마다 `say` 한 테이크(`v2core/synth_worker.py`, Supertonic `supertonic-3`, 목소리 `audio_first.voice` 기본 M1,
+  속도 `audio_first.speed` 기본 1.13) → `<ep>/audio/m1/c_XXX.wav` + `takes.json`. 텍스트/속도가 바뀐 경우만 재합성.
+* 목표 길이 = `ref_stats.duration` → `total_hint` → `format`("60s"). 비트 간격 0.15–0.80 s로 못 맞추면 속도를 한 번 재조정(0.9–1.5).
+* `audio_first.py`가 voice.wav를 붙이고 faster-whisper 단어 정렬로 `out/master_timeline.json`을 쓴다.
+* 인터프리터: `GGT_SUPERTONIC_PY`(기본 `/workspace/venv-supertonic/bin/python`), 현재 파이썬에 faster_whisper가 없으면
+  `GGT_WHISPER_PY`(기본 `/workspace/venv-whisper`). 모델 `GGT_WHISPER_MODEL`(기본 base.en, 캐시에 small.en만 있으면 small.en).
+* `qc`의 LAYER_MIN은 렌더 산출물(`out/layer_counts_15s.json`)이 없으면 0.5 s 간격 샘플로 전체 타임라인을 잰다.
 
 ## 1. 최상위
 

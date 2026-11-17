@@ -102,13 +102,28 @@ def gate_event_gap(story, tl):
             "over_2_4s": bad[:10], "limit": 3.2}
 
 
-def gate_layers(path, skip_s=1.25):
-    counts = json.loads(Path(path).read_text())
+def _sampled_layer_counts(story, tl, cam_obj, step=0.5):
+    """Layer counts without a prior render: one composed frame every `step` s
+    across the whole timeline (a fresh clone has no out/layer_counts_15s.json)."""
+    import render_v2
+    n = int(tl["total"] / step) + 1
+    counts = [render_v2.frame(story, tl, cam_obj, min(i * step, tl["total"] - 1e-3))[1]
+              for i in range(n)]
+    (OUT / "layer_counts_sampled.json").write_text(json.dumps({"step_s": step, "counts": counts}))
+    return counts
+
+
+def gate_layers(path, skip_s=1.25, story=None, tl=None, cam_obj=None):
+    fps, source = 30, "render"
+    if Path(path).is_file():
+        counts = json.loads(Path(path).read_text())
+    else:
+        counts, fps, source = _sampled_layer_counts(story, tl, cam_obj), 2, "sampled_0.5s"
     # the 0-1.25 s wordmark dive is deliberately one object on one plate: the
     # reference frame at 0.15 s carries the wordmark and nothing else.
-    counts = counts[int(skip_s * 30):]
+    counts = counts[int(round(skip_s * fps)):]
     below = [i for i, c in enumerate(counts) if c < 5]
-    return {"gate": "LAYER_MIN", "ok": len(below) == 0, "frames": len(counts),
+    return {"gate": "LAYER_MIN", "ok": len(below) == 0, "frames": len(counts), "source": source,
             "min": min(counts), "max": max(counts),
             "share_below_5": round(len(below) / max(1, len(counts)), 3),
             "first_below": below[:8], "limit": 5}
@@ -605,7 +620,8 @@ def main():
     cam = gv2.build_camera(story, tl)
     gates = [
         gate_wpm(tl, story), gate_clause(tl), gate_event_gap(story, tl),
-        gate_layers(OUT / "layer_counts_15s.json"), gate_hold(cam, tl),
+        gate_layers(OUT / "layer_counts_15s.json", story=story, tl=tl,
+                    cam_obj=render_v2.build_camera(story, tl)), gate_hold(cam, tl),
         gate_cam_burst(cam, tl, story), gate_zoom(cam, tl),
         gate_cam_flow(cam, tl), gate_text_lock(story, tl, cam),
         gate_caption(tl), gate_silence(tl), gate_pause(tl), gate_plate(story, tl),

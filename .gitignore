@@ -20,6 +20,8 @@ __pycache__/
 .mypy_cache/
 
 # --- binary/tool caches ---
+ggt_template/data/ne/
+ggt_template/data/ne_adm1/
 ggt_template/v2core/bin/
 ggt_template/v2core/cache/
 

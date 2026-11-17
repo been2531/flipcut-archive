@@ -55,10 +55,11 @@ def merge():
         overlap[a:b] = d["overlap"]
     (OUT / "layer_counts_15s.json").write_text(json.dumps(counts))
     (OUT / "text_overlap_15s.json").write_text(json.dumps(overlap))
-    out = episode.out_root() / f"{render_v2.episode.ep_dir().name}_v2_15s_test.mp4"
+    dur = n / FPS                     # was a fixed 15 s (name and -t) whatever --end said
+    out = episode.out_root() / f"{render_v2.episode.ep_dir().name}_v2_{dur:g}s_test.mp4"
     subprocess.run([FFMPEG, "-y", "-v", "error", "-framerate", str(FPS),
                     "-i", str(SEG / "f_%05d.png"), "-i", str(OUT / "mix_83s.wav"),
-                    "-map", "0:v:0", "-map", "1:a:0", "-t", "15",
+                    "-map", "0:v:0", "-map", "1:a:0", "-t", f"{dur:.3f}",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
                     "-pix_fmt", "yuv420p", "-r", str(FPS),
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",

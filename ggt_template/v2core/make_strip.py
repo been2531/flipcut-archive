@@ -28,8 +28,8 @@ TH = 412
 def main():
     idx = [int(round(s * FPS)) for s in
            [i * STEP for i in range(int(15.0 / STEP) + 1)] if round(s * FPS) < 450]
-    font = ImageFont.truetype("/workspace/research/fonts/Montserrat-SemiBold.ttf", 20)
-    small = ImageFont.truetype("/workspace/research/fonts/Montserrat-Regular.ttf", 15)
+    font = ImageFont.truetype(gv2.face("montserrat_semibold"), 20)
+    small = ImageFont.truetype(gv2.face("montserrat_medium"), 15)
     rows = (len(idx) + COLS - 1) // COLS
     sheet = Image.new("RGB", (COLS * (TW + 8) + 8, rows * (TH + 30) + 30), (14, 16, 20))
     d = ImageDraw.Draw(sheet)

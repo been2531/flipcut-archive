@@ -43,7 +43,9 @@ GIBS = ("https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/{layer}/default/"
 # EPSG:3857 matrix, so it drops into the same georeference.
 EOX = "https://tiles.maps.eox.at/wmts/1.0.0/{layer}/default/g/{z}/{row}/{col}.jpg"
 LAYER = "BlueMarble_ShadedRelief_Bathymetry"
-NE_ADM0 = "/workspace/research/ne/admin0/ne_10m_admin_0_countries.shp"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import paths as _apaths  # noqa: E402
+NE_ADM0 = str(_apaths.ne_shp())
 
 SPECS = [
     dict(name="uk_close", z=8, bbox=(-15.0, 46.0, 5.0, 62.0)),

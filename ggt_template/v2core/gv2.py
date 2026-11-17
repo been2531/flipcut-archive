@@ -116,8 +116,9 @@ REGION_ADM1 = {
     "Wales": ["Wales"],
     "Northern Ireland": ["Northern Ireland"],
 }
-NE_ADM1 = "/workspace/research/ne/admin1/ne_10m_admin_1_states_provinces.shp"
-NE_ADM0 = "/workspace/research/ne/admin0/ne_10m_admin_0_countries.shp"
+# resolved through paths.py (GGT_NE_DIR / GGT_NE_ADM1, data/ne*, research/ne/*); tools/fetch_ne.py fills a fresh clone
+NE_ADM1 = str(apaths.ne_adm1_shp())
+NE_ADM0 = str(apaths.ne_shp())
 
 
 def _rings_from_shp(path, want, field, tol=0.01):
@@ -272,11 +273,11 @@ _FACES = {
     "playfair_italic_black": apaths.face_path("playfair_italic_black"),
     "cormorant_semibold": apaths.face_path("cormorant_semibold"),
     "cinzel_bold": apaths.face_path("cinzel_bold"),
-    "montserrat_black": "/workspace/research/fonts/Montserrat-Black.ttf",
-    "montserrat_bold": "/workspace/research/fonts/Montserrat-Bold.ttf",
-    "montserrat_semibold": "/workspace/research/fonts/Montserrat-SemiBold.ttf",
-    "montserrat_medium": "/workspace/research/fonts/Montserrat-Medium.ttf",
-    "archivo_black": "/workspace/research/fonts/ArchivoBlack-Regular.ttf",
+    "montserrat_black": apaths.face_path("montserrat_black") or "/workspace/research/fonts/Montserrat-Black.ttf",
+    "montserrat_bold": apaths.face_path("montserrat_bold") or "/workspace/research/fonts/Montserrat-Bold.ttf",
+    "montserrat_semibold": apaths.face_path("montserrat_semibold") or "/workspace/research/fonts/Montserrat-SemiBold.ttf",
+    "montserrat_medium": apaths.face_path("montserrat_medium") or "/workspace/research/fonts/Montserrat-Medium.ttf",
+    "archivo_black": apaths.face_path("archivo_black") or "/workspace/research/fonts/ArchivoBlack-Regular.ttf",
 }
 
 

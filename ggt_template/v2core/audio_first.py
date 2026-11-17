@@ -10,6 +10,7 @@ alignment, then pinned inside the exact sample window each take was pasted in.
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -72,14 +73,64 @@ def dp_align(known: list[str], heard: list[str]):
     return out
 
 
+WHISPER_PY_CANDIDATES = ("/workspace/venv-whisper/bin/python", "/workspace/venv-asr/bin/python")
+
+
+def whisper_model_name() -> str:
+    """GGT_WHISPER_MODEL, else base.en; falls back to a cached small.en so an
+    offline box doesn't stall on a download."""
+    env = os.environ.get("GGT_WHISPER_MODEL")
+    if env:
+        return env
+    hub = Path(os.environ.get("HF_HOME", Path.home() / ".cache" / "huggingface")) / "hub"
+    if (hub / "models--Systran--faster-whisper-base.en").is_dir():
+        return "base.en"
+    if (hub / "models--Systran--faster-whisper-small.en").is_dir():
+        return "small.en"
+    return "base.en"
+
+
+def _whisper_subprocess(x16: np.ndarray, model: str):
+    """Run faster-whisper in another venv when this python lacks it (the box
+    keeps it in venv-whisper, without soundfile). Audio goes over as .npy."""
+    import tempfile
+    py = os.environ.get("GGT_WHISPER_PY") or next(
+        (c for c in WHISPER_PY_CANDIDATES if Path(c).is_file()), None)
+    if not py:
+        raise SystemExit("audio_first: faster_whisper not importable; set GGT_WHISPER_PY")
+    code = (
+        "import sys,json,numpy as np\n"
+        "from faster_whisper import WhisperModel\n"
+        "x=np.load(sys.argv[1]);m=WhisperModel(sys.argv[2],device='cpu',compute_type='int8',cpu_threads=2)\n"
+        "segs,info=m.transcribe(x,language='en',word_timestamps=True,vad_filter=False,beam_size=1,condition_on_previous_text=False)\n"
+        "w=[[x.word,float(x.start),float(x.end)] for s in segs for x in (s.words or [])]\n"
+        "print(json.dumps({'words':w,'duration':float(info.duration)}))\n")
+    with tempfile.TemporaryDirectory() as td:
+        npy = Path(td) / "x16.npy"
+        np.save(npy, x16)
+        r = subprocess.run([py, "-c", code, str(npy), model], check=True,
+                           capture_output=True, text=True)
+    doc = json.loads(r.stdout.strip().splitlines()[-1])
+    words = []
+    for t, a, b in doc["words"]:
+        t = t.strip()
+        if t:
+            words.append({"w": t, "norm": norm(t), "a": a, "b": b})
+    return words, doc["duration"]
+
+
 def whisper_words(wav: Path):
-    from faster_whisper import WhisperModel
     x, sr = sf.read(str(wav))
     if x.ndim > 1:
         x = x.mean(1)
     n = int(round(len(x) * 16000 / sr))
     x16 = np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
-    m = WhisperModel("base.en", device="cpu", compute_type="int8", cpu_threads=2)
+    model = whisper_model_name()
+    try:
+        from faster_whisper import WhisperModel
+    except ImportError:
+        return _whisper_subprocess(x16, model)
+    m = WhisperModel(model, device="cpu", compute_type="int8", cpu_threads=2)
     segs, info = m.transcribe(x16, language="en", word_timestamps=True,
                               vad_filter=False, beam_size=1,
                               condition_on_previous_text=False)
@@ -202,7 +253,7 @@ def main(story_path: str, takes_dir: str, out_dir: str, gap: float = 0.45,
             out_clauses.append({"i": ci, "say": c["say"], "cap": c.get("cap") or c["say"],
                                 "t0": round(a, 3), "t1": round(z, 3),
                                 "words": [{"w": w["w"], "a": round(w["a"], 3), "b": round(w["b"], 3)} for w in seg]})
-        beats_out.append({"id": b["id"], "role": b["role"], "say": b["say"],
+        beats_out.append({"id": b["id"], "role": b.get("role"), "say": b["say"],
                           "t0": round(pl["a"], 3), "t1": round(pl["b"], 3),
                           "clauses": out_clauses,
                           "words": [{"w": w["w"], "a": round(w["a"], 3), "b": round(w["b"], 3)} for w in wtoks]})
