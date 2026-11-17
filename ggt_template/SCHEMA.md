@@ -23,7 +23,8 @@
 * `audio_first.py`가 voice.wav를 붙이고 faster-whisper 단어 정렬로 `out/master_timeline.json`을 쓴다.
 * 인터프리터: `GGT_SUPERTONIC_PY`(기본 `/workspace/venv-supertonic/bin/python`), 현재 파이썬에 faster_whisper가 없으면
   `GGT_WHISPER_PY`(기본 `/workspace/venv-whisper`). 모델 `GGT_WHISPER_MODEL`(기본 base.en, 캐시에 small.en만 있으면 small.en).
-* `qc`의 LAYER_MIN은 렌더 산출물(`out/layer_counts_15s.json`)이 없으면 0.5 s 간격 샘플로 전체 타임라인을 잰다.
+* `qc`의 LAYER_MIN은 타임라인보다 새 렌더 산출물(`out/layer_counts_15s.json`, 렌더한 구간만)이 있으면 그것을, 없으면 0.5 s 간격 샘플로 전체 타임라인을 잰다. 전체 검사는 qc를 render 전에 돌릴 것.
+* 합성은 테이크마다 시드 고정(`seed`, 기본 1234)이라 새 clone에서도 같은 음성·같은 QC 수치가 나온다.
 
 ## 1. 최상위
 
