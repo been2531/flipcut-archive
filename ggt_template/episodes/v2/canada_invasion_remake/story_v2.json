@@ -1,0 +1,2155 @@
+{
+ "id": "canada_invasion_remake",
+ "title": "How the invasion of Canada failed (remake of DOYcuJz1DJ4)",
+ "format": "80s",
+ "total_hint": 90.02,
+ "cam_range": "authored",
+ "time_aligned": true,
+ "autodirect": {
+  "props": false,
+  "cover": false
+ },
+ "prop_density": 1,
+ "cam_policy": {
+  "long_hold_s": 6.5,
+  "sub_gap_s": 3.2,
+  "sub_dist_h": 0.28,
+  "sub_max": 2,
+  "burst_max": 1.25,
+  "target_dv": 2.3,
+  "target_zj": 1.1
+ },
+ "subjects": [
+  "Canada",
+  "United States of America"
+ ],
+ "ref_stats": {
+  "duration": 90.02,
+  "zoom_range_x": 12.0,
+  "hard_cuts": 8,
+  "wpm_windows": [
+   [
+    0.0,
+    172
+   ],
+   [
+    5.0,
+    172
+   ],
+   [
+    10.0,
+    172
+   ],
+   [
+    15.0,
+    172
+   ],
+   [
+    20.0,
+    172
+   ],
+   [
+    25.0,
+    172
+   ],
+   [
+    30.0,
+    172
+   ],
+   [
+    35.0,
+    172
+   ],
+   [
+    40.0,
+    172
+   ],
+   [
+    45.0,
+    172
+   ],
+   [
+    50.0,
+    172
+   ],
+   [
+    55.0,
+    172
+   ],
+   [
+    60.0,
+    172
+   ],
+   [
+    65.0,
+    172
+   ],
+   [
+    70.0,
+    172
+   ],
+   [
+    75.0,
+    172
+   ],
+   [
+    80.0,
+    172
+   ],
+   [
+    85.0,
+    172
+   ]
+  ],
+  "time_aligned": true,
+  "note": "Paraphrase of GeoGlobeTales DOYcuJz1DJ4. Grammar stamps: archival flip t=12, flag cards t=17."
+ },
+ "audio_first": {
+  "wpm_target": 172,
+  "clause_max_s": 3.4,
+  "pause_s": [
+   0.08,
+   0.14
+  ],
+  "first_word_s": 0.06,
+  "mix": {
+   "bed": null,
+   "sfx": "entrance_only",
+   "lufs": -14
+  }
+ },
+ "grade": {
+  "land": [
+   112,
+   118,
+   84
+  ],
+  "sea": [
+   34,
+   88,
+   108
+  ]
+ },
+ "basemap": {
+  "src": "gibs",
+  "plates": [
+   "na_east",
+   "na_east_wide",
+   "world_z4"
+  ]
+ },
+ "sources": [
+  "NPS, A Mere Matter of Marching (1775 Montgomery/Arnold; 1812 Hull at Detroit, Queenston, Chesapeake)",
+  "US War Plan Red (interwar color plan, never executed)",
+  "Shot grammar stamps for DOYcuJz1DJ4: archival flash t=12, flag cards t=17"
+ ],
+ "marks": [
+  [
+   1.0,
+   "hook flags"
+  ],
+  [
+   8.0,
+   "1775 sepia"
+  ],
+  [
+   14.0,
+   "Maine supply"
+  ],
+  [
+   20.0,
+   "Quebec flags"
+  ],
+  [
+   27.0,
+   "retreat"
+  ],
+  [
+   34.0,
+   "1812"
+  ],
+  [
+   41.0,
+   "three columns"
+  ],
+  [
+   48.0,
+   "front"
+  ],
+  [
+   55.0,
+   "Detroit"
+  ],
+  [
+   62.0,
+   "fleet"
+  ],
+  [
+   69.0,
+   "Washington"
+  ],
+  [
+   76.0,
+   "raids"
+  ],
+  [
+   83.0,
+   "plan red"
+  ],
+  [
+   92.0,
+   "border close"
+  ]
+ ],
+ "beats": [
+  {
+   "id": "b01_hook",
+   "role": "hook",
+   "t_hint": [
+    0.06,
+    8.48
+   ],
+   "say": "The quiet border was not always quiet. The United States tried to take Canada more than once. Not a footnote. A habit, across two centuries.",
+   "clauses": [
+    {
+     "say": "The quiet border was not always quiet.",
+     "cap": "not always quiet"
+    },
+    {
+     "say": "The United States tried to take Canada more than once.",
+     "cap": "tried more than once"
+    },
+    {
+     "say": "Not a footnote. A habit, across two centuries.",
+     "cap": "a habit, two centuries"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -90.0,
+      48.0,
+      28.0
+     ],
+     [
+      2.4,
+      -86.0,
+      46.5,
+      24.0,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#E24B4B",
+      "a": 0.25,
+      "b": 5.4,
+      "alpha": 0.4,
+      "why": "one side of the border"
+     },
+     {
+      "region": "United States of America",
+      "col": "#3C78E8",
+      "a": 0.6,
+      "b": 5.4,
+      "alpha": 0.38,
+      "why": "the other side"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "flag_card",
+     "flag": "us",
+     "size_w": 0.16,
+     "geo": [
+      -90.0,
+      40.0
+     ],
+     "a": 0.2,
+     "b": 5.2
+    },
+    {
+     "kind": "flag_card",
+     "flag": "ca",
+     "size_w": 0.16,
+     "geo": [
+      -96.0,
+      52.0
+     ],
+     "a": 0.55,
+     "b": 5.2
+    },
+    {
+     "kind": "label",
+     "text": "Canada",
+     "geo": [
+      -76.0,
+      46.2
+     ],
+     "a": 0.4,
+     "b": 5.2
+    },
+    {
+     "kind": "label",
+     "text": "United States",
+     "geo": [
+      -78.5,
+      42.2
+     ],
+     "a": 0.7,
+     "b": 5.2,
+     "fs": 0.9
+    }
+   ]
+  },
+  {
+   "id": "b02_1775",
+   "role": "setup",
+   "t_hint": [
+    8.62,
+    16.74
+   ],
+   "say": "In 1775 the colonies looked north. They wanted Quebec as a fourteenth colony. Montreal first. Quebec City after that.",
+   "clauses": [
+    {
+     "say": "In 1775 the colonies looked north.",
+     "cap": "the colonies looked north"
+    },
+    {
+     "say": "They wanted Quebec as a fourteenth colony.",
+     "cap": "a fourteenth colony"
+    },
+    {
+     "say": "Montreal first. Quebec City after that.",
+     "cap": "Montreal, then Quebec"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -73.2,
+      45.6,
+      8.4,
+      "hard"
+     ],
+     [
+      2.3,
+      -72.6,
+      45.9,
+      7.6,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sepia",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#C4A574",
+      "a": 0.15,
+      "b": 5.2,
+      "alpha": 0.36,
+      "why": "the 1775 target"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "chip",
+     "text": "1775",
+     "pos": [
+      0.5,
+      0.2
+     ],
+     "a": 0.1,
+     "b": 5.0
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -73.45,
+       44.3
+      ],
+      [
+       -73.55,
+       45.05
+      ],
+      [
+       -73.57,
+       45.5
+      ]
+     ],
+     "a": 0.2,
+     "b": 5.0,
+     "col": [
+      32,
+      86,
+      210
+     ],
+     "w": 0.007,
+     "head": true,
+     "reveal": 1.6,
+     "flow": true
+    },
+    {
+     "kind": "prop",
+     "icon": "armed_figure",
+     "geo": [
+      -73.45,
+      44.3
+     ],
+     "h": 0.11,
+     "a": 0.25,
+     "b": 5.0,
+     "pid": "champlain",
+     "track": {
+      "pts": [
+       [
+        -73.45,
+        44.3
+       ],
+       [
+        -73.55,
+        45.05
+       ],
+       [
+        -73.57,
+        45.5
+       ]
+      ],
+      "dur": 3.2
+     }
+    },
+    {
+     "kind": "label",
+     "text": "Montreal",
+     "geo": [
+      -73.9,
+      45.55
+     ],
+     "a": 1.6,
+     "b": 5.0
+    }
+   ]
+  },
+  {
+   "id": "b03_maine",
+   "role": "turn",
+   "t_hint": [
+    16.88,
+    22.6
+   ],
+   "say": "A second army walked the Maine woods in winter. The supply line was a string of camps, then nothing.",
+   "clauses": [
+    {
+     "say": "A second army walked the Maine woods in winter.",
+     "cap": "through the Maine woods"
+    },
+    {
+     "say": "The supply line was a string of camps, then nothing.",
+     "cap": "camps, then nothing"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -71.4,
+      45.8,
+      6.8
+     ],
+     [
+      2.4,
+      -71.15,
+      46.4,
+      6.0,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "United States of America",
+      "col": "#3C78E8",
+      "a": 0.1,
+      "b": 5.4,
+      "alpha": 0.28,
+      "why": "the march started in Maine"
+     },
+     {
+      "region": "Canada",
+      "col": "#E24B4B",
+      "a": 0.4,
+      "b": 5.4,
+      "alpha": 0.3,
+      "why": "Quebec was the aim"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -69.8,
+       44.8
+      ],
+      [
+       -70.4,
+       45.6
+      ],
+      [
+       -70.9,
+       46.3
+      ],
+      [
+       -71.21,
+       46.81
+      ]
+     ],
+     "a": 0.15,
+     "b": 5.2,
+     "col": [
+      245,
+      206,
+      64
+     ],
+     "w": 0.007,
+     "head": true,
+     "reveal": 2.4,
+     "style": "flow",
+     "ends": true,
+     "stations": [
+      {
+       "geo": [
+        -69.8,
+        44.8
+       ],
+       "name": "Maine"
+      },
+      {
+       "geo": [
+        -70.6,
+        45.9
+       ],
+       "name": "Kennebec"
+      },
+      {
+       "geo": [
+        -71.21,
+        46.81
+       ],
+       "name": "Quebec"
+      }
+     ]
+    },
+    {
+     "kind": "prop",
+     "icon": "armed_figure",
+     "geo": [
+      -69.8,
+      44.8
+     ],
+     "h": 0.11,
+     "a": 0.3,
+     "b": 5.2,
+     "pid": "maine",
+     "track": {
+      "pts": [
+       [
+        -69.8,
+        44.8
+       ],
+       [
+        -70.4,
+        45.6
+       ],
+       [
+        -70.9,
+        46.2
+       ]
+      ],
+      "dur": 3.4
+     }
+    }
+   ]
+  },
+  {
+   "id": "b04_fail",
+   "role": "turn",
+   "t_hint": [
+    22.74,
+    28.26
+   ],
+   "say": "Cold and hunger arrived before the army did. They attacked Quebec and were thrown back.",
+   "clauses": [
+    {
+     "say": "Cold and hunger arrived before the army did.",
+     "cap": "cold and hunger"
+    },
+    {
+     "say": "They attacked Quebec and were thrown back.",
+     "cap": "Quebec threw them back"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -71.21,
+      46.81,
+      4.2,
+      "glide"
+     ],
+     [
+      2.3,
+      -71.3,
+      46.7,
+      4.6,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#E24B4B",
+      "a": 0.1,
+      "b": 5.2,
+      "alpha": 0.42,
+      "why": "the city that held"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "flag_card",
+     "flag": "ca",
+     "size_w": 0.18,
+     "geo": [
+      -71.0,
+      47.05
+     ],
+     "a": 0.2,
+     "b": 5.0
+    },
+    {
+     "kind": "flag_card",
+     "flag": "us",
+     "size_w": 0.16,
+     "geo": [
+      -71.55,
+      46.45
+     ],
+     "a": 0.45,
+     "b": 5.0
+    },
+    {
+     "kind": "prop",
+     "icon": "armed_figure",
+     "geo": [
+      -71.05,
+      46.55
+     ],
+     "h": 0.11,
+     "a": 0.3,
+     "b": 5.0,
+     "pid": "maine"
+    },
+    {
+     "kind": "pulse",
+     "geo": [
+      -71.21,
+      46.81
+     ],
+     "a": 1.8,
+     "b": 4.8,
+     "r": 0.08,
+     "col": [
+      206,
+      36,
+      44
+     ]
+    },
+    {
+     "kind": "label",
+     "text": "Quebec",
+     "geo": [
+      -71.21,
+      46.81
+     ],
+     "a": 0.3,
+     "b": 5.0
+    }
+   ]
+  },
+  {
+   "id": "b05_retreat",
+   "role": "turn",
+   "t_hint": [
+    28.4,
+    33.52
+   ],
+   "say": "The column turned around and walked south. Canada stayed British.",
+   "clauses": [
+    {
+     "say": "The column turned around and walked south.",
+     "cap": "they walked south"
+    },
+    {
+     "say": "Canada stayed British.",
+     "cap": "Canada stayed British"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -71.6,
+      46.2,
+      6.4
+     ],
+     [
+      2.2,
+      -72.8,
+      45.4,
+      7.4,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#E24B4B",
+      "a": -0.1,
+      "b": 4.8,
+      "alpha": 0.4,
+      "why": "carried"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -71.2,
+       46.75
+      ],
+      [
+       -72.0,
+       45.9
+      ],
+      [
+       -73.4,
+       45.0
+      ]
+     ],
+     "a": 0.15,
+     "b": 4.6,
+     "col": [
+      32,
+      86,
+      210
+     ],
+     "w": 0.007,
+     "head": true,
+     "reveal": 1.5
+    },
+    {
+     "kind": "prop",
+     "icon": "armed_figure",
+     "geo": [
+      -71.2,
+      46.75
+     ],
+     "h": 0.1,
+     "a": 0.2,
+     "b": 4.6,
+     "pid": "maine",
+     "track": {
+      "pts": [
+       [
+        -71.2,
+        46.75
+       ],
+       [
+        -72.0,
+        45.9
+       ],
+       [
+        -73.3,
+        45.05
+       ]
+      ],
+      "dur": 3.2
+     }
+    },
+    {
+     "kind": "label",
+     "text": "Montreal",
+     "geo": [
+      -73.57,
+      45.5
+     ],
+     "a": 1.5,
+     "b": 4.6
+    }
+   ]
+  },
+  {
+   "id": "b06_1812",
+   "role": "turn",
+   "t_hint": [
+    33.66,
+    39.28
+   ],
+   "say": "In 1812 Britain was busy fighting Napoleon. Washington looked north and called it an easy march.",
+   "clauses": [
+    {
+     "say": "In 1812 Britain was busy fighting Napoleon.",
+     "cap": "Britain was busy"
+    },
+    {
+     "say": "Washington looked north and called it an easy march.",
+     "cap": "called it an easy march"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -79.5,
+      43.4,
+      10.5,
+      "hard"
+     ],
+     [
+      2.4,
+      -80.2,
+      43.2,
+      9.6,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "United States of America",
+      "col": "#3C78E8",
+      "a": 0.15,
+      "b": 5.3,
+      "alpha": 0.36,
+      "why": "the 1812 attacker"
+     },
+     {
+      "region": "Canada",
+      "col": "#E24B4B",
+      "a": 0.45,
+      "b": 5.3,
+      "alpha": 0.36,
+      "why": "the country in the way"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "chip",
+     "text": "1812",
+     "pos": [
+      0.5,
+      0.2
+     ],
+     "a": 0.1,
+     "b": 5.1
+    },
+    {
+     "kind": "prop",
+     "icon": "armed_figure",
+     "geo": [
+      -83.0,
+      42.35
+     ],
+     "h": 0.1,
+     "a": 0.4,
+     "b": 5.1
+    },
+    {
+     "kind": "label",
+     "text": "Detroit",
+     "geo": [
+      -83.05,
+      42.33
+     ],
+     "a": 0.5,
+     "b": 5.1,
+     "fs": 0.85
+    }
+   ]
+  },
+  {
+   "id": "b07_three",
+   "role": "turn",
+   "t_hint": [
+    39.42,
+    44.84
+   ],
+   "say": "Three columns stepped off at once. Detroit, Niagara, and the St Lawrence.",
+   "clauses": [
+    {
+     "say": "Three columns stepped off at once.",
+     "cap": "three columns stepped off"
+    },
+    {
+     "say": "Detroit, Niagara, and the St Lawrence.",
+     "cap": "Detroit, Niagara, St Lawrence"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -79.0,
+      43.6,
+      8.8
+     ],
+     [
+      2.5,
+      -78.2,
+      43.8,
+      8.2,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#E24B4B",
+      "a": 0.1,
+      "b": 5.2,
+      "alpha": 0.34,
+      "why": "where the columns pointed"
+     },
+     {
+      "region": "United States of America",
+      "col": "#3C78E8",
+      "a": 0.1,
+      "b": 5.2,
+      "alpha": 0.3,
+      "why": "where they started"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -83.15,
+       42.15
+      ],
+      [
+       -83.05,
+       42.33
+      ],
+      [
+       -82.9,
+       42.45
+      ]
+     ],
+     "a": 0.15,
+     "b": 5.0,
+     "col": [
+      32,
+      86,
+      210
+     ],
+     "w": 0.007,
+     "head": true,
+     "reveal": 1.1
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -79.05,
+       43.05
+      ],
+      [
+       -79.07,
+       43.16
+      ],
+      [
+       -79.1,
+       43.28
+      ]
+     ],
+     "a": 0.45,
+     "b": 5.0,
+     "col": [
+      32,
+      86,
+      210
+     ],
+     "w": 0.007,
+     "head": true,
+     "reveal": 1.1
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -76.2,
+       44.1
+      ],
+      [
+       -75.6,
+       44.6
+      ],
+      [
+       -74.8,
+       45.1
+      ]
+     ],
+     "a": 0.75,
+     "b": 5.0,
+     "col": [
+      32,
+      86,
+      210
+     ],
+     "w": 0.007,
+     "head": true,
+     "reveal": 1.2
+    },
+    {
+     "kind": "prop",
+     "icon": "armed_figure",
+     "geo": [
+      -83.15,
+      42.15
+     ],
+     "h": 0.1,
+     "a": 0.2,
+     "b": 5.0,
+     "pid": "detroit",
+     "track": {
+      "pts": [
+       [
+        -83.15,
+        42.15
+       ],
+       [
+        -83.02,
+        42.32
+       ],
+       [
+        -82.92,
+        42.42
+       ]
+      ],
+      "dur": 2.8
+     }
+    },
+    {
+     "kind": "prop",
+     "icon": "armed_figure",
+     "geo": [
+      -79.05,
+      43.05
+     ],
+     "h": 0.1,
+     "a": 0.5,
+     "b": 5.0,
+     "pid": "niagara",
+     "track": {
+      "pts": [
+       [
+        -79.05,
+        43.05
+       ],
+       [
+        -79.08,
+        43.16
+       ],
+       [
+        -79.1,
+        43.26
+       ]
+      ],
+      "dur": 2.6
+     }
+    },
+    {
+     "kind": "prop",
+     "icon": "armed_figure",
+     "geo": [
+      -76.2,
+      44.1
+     ],
+     "h": 0.1,
+     "a": 0.8,
+     "b": 5.0,
+     "pid": "lawrence",
+     "track": {
+      "pts": [
+       [
+        -76.2,
+        44.1
+       ],
+       [
+        -75.6,
+        44.55
+       ],
+       [
+        -75.0,
+        44.95
+       ]
+      ],
+      "dur": 2.8
+     }
+    }
+   ]
+  },
+  {
+   "id": "b08_front",
+   "role": "turn",
+   "t_hint": [
+    44.98,
+    50.4
+   ],
+   "say": "A line drew itself along the lakes. Organized militia stood on the far bank.",
+   "clauses": [
+    {
+     "say": "A line drew itself along the lakes.",
+     "cap": "a line along the lakes"
+    },
+    {
+     "say": "Organized militia stood on the far bank.",
+     "cap": "militia on the far bank"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -80.0,
+      43.4,
+      9.4
+     ],
+     [
+      2.3,
+      -79.4,
+      43.5,
+      8.6,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#E24B4B",
+      "a": 0.1,
+      "b": 5.1,
+      "alpha": 0.4,
+      "why": "the bank that held"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -83.1,
+       42.35
+      ],
+      [
+       -81.2,
+       42.7
+      ],
+      [
+       -79.1,
+       43.25
+      ],
+      [
+       -76.4,
+       44.3
+      ],
+      [
+       -74.2,
+       45.0
+      ]
+     ],
+     "a": 0.15,
+     "b": 5.0,
+     "col": [
+      206,
+      36,
+      44
+     ],
+     "w": 0.007,
+     "head": false,
+     "reveal": 2.0,
+     "style": "front",
+     "dash": [
+      16,
+      10
+     ]
+    },
+    {
+     "kind": "prop",
+     "icon": "armed_figure",
+     "geo": [
+      -79.2,
+      43.35
+     ],
+     "h": 0.11,
+     "a": 0.8,
+     "b": 5.0,
+     "lock": true
+    },
+    {
+     "kind": "prop",
+     "icon": "armed_figure",
+     "geo": [
+      -81.4,
+      42.85
+     ],
+     "h": 0.1,
+     "a": 1.1,
+     "b": 5.0
+    },
+    {
+     "kind": "label",
+     "text": "Niagara",
+     "geo": [
+      -79.07,
+      43.09
+     ],
+     "a": 0.4,
+     "b": 5.0,
+     "fs": 0.85
+    }
+   ]
+  },
+  {
+   "id": "b09_detroit",
+   "role": "turn",
+   "t_hint": [
+    50.54,
+    56.06
+   ],
+   "say": "Detroit surrendered after a short siege. The Niagara crossing was thrown back down the bank.",
+   "clauses": [
+    {
+     "say": "Detroit surrendered after a short siege.",
+     "cap": "Detroit surrendered"
+    },
+    {
+     "say": "The Niagara crossing was thrown back down the bank.",
+     "cap": "Niagara was thrown back"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -83.0,
+      42.33,
+      3.8,
+      "hard"
+     ],
+     [
+      2.4,
+      -82.9,
+      42.36,
+      3.4,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "United States of America",
+      "col": "#3C78E8",
+      "a": 0.1,
+      "b": 5.2,
+      "alpha": 0.32,
+      "why": "the fort that gave up"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -82.9,
+       42.45
+      ],
+      [
+       -83.02,
+       42.33
+      ],
+      [
+       -83.1,
+       42.2
+      ]
+     ],
+     "a": 0.2,
+     "b": 5.0,
+     "col": [
+      206,
+      36,
+      44
+     ],
+     "w": 0.007,
+     "head": true,
+     "reveal": 1.3
+    },
+    {
+     "kind": "prop",
+     "icon": "armed_figure",
+     "geo": [
+      -82.9,
+      42.45
+     ],
+     "h": 0.12,
+     "a": 0.25,
+     "b": 5.0,
+     "pid": "detroit",
+     "track": {
+      "pts": [
+       [
+        -82.9,
+        42.45
+       ],
+       [
+        -83.02,
+        42.33
+       ]
+      ],
+      "dur": 2.2
+     }
+    },
+    {
+     "kind": "label",
+     "text": "Detroit",
+     "geo": [
+      -83.05,
+      42.33
+     ],
+     "a": 0.3,
+     "b": 5.0
+    },
+    {
+     "kind": "pulse",
+     "geo": [
+      -83.05,
+      42.33
+     ],
+     "a": 2.0,
+     "b": 4.8,
+     "r": 0.09,
+     "col": [
+      206,
+      36,
+      44
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b10_chesapeake",
+   "role": "turn",
+   "t_hint": [
+    56.2,
+    61.62
+   ],
+   "say": "After Napoleon fell, British ships came west. They sailed up toward the Chesapeake.",
+   "clauses": [
+    {
+     "say": "After Napoleon fell, British ships came west.",
+     "cap": "British ships came west"
+    },
+    {
+     "say": "They sailed up toward the Chesapeake.",
+     "cap": "up the Chesapeake"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -75.4,
+      37.0,
+      6.2,
+      "hard"
+     ],
+     [
+      2.4,
+      -75.5,
+      37.15,
+      5.4,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "United States of America",
+      "col": "#3C78E8",
+      "a": 0.1,
+      "b": 5.1,
+      "alpha": 0.3,
+      "why": "the coast they sailed toward"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -74.6,
+       36.4
+      ],
+      [
+       -75.1,
+       36.8
+      ],
+      [
+       -75.55,
+       37.15
+      ]
+     ],
+     "a": 0.15,
+     "b": 5.0,
+     "col": [
+      245,
+      206,
+      64
+     ],
+     "w": 0.007,
+     "head": true,
+     "reveal": 1.8,
+     "flow": true,
+     "ends": true
+    },
+    {
+     "kind": "prop",
+     "icon": "warship",
+     "geo": [
+      -74.6,
+      36.4
+     ],
+     "h": 0.12,
+     "a": 0.2,
+     "b": 5.0,
+     "pid": "british-fleet",
+     "sea": true,
+     "track": {
+      "pts": [
+       [
+        -74.6,
+        36.4
+       ],
+       [
+        -75.1,
+        36.8
+       ],
+       [
+        -75.55,
+        37.15
+       ]
+      ],
+      "dur": 3.2,
+      "sea": true
+     }
+    },
+    {
+     "kind": "label",
+     "text": "Chesapeake",
+     "geo": [
+      -76.1,
+      37.5
+     ],
+     "a": 1.2,
+     "b": 5.0,
+     "fs": 0.85
+    }
+   ]
+  },
+  {
+   "id": "b11_washington",
+   "role": "turn",
+   "t_hint": [
+    61.76,
+    67.18
+   ],
+   "say": "Washington burned, the president's house with it. The offensive had changed sides.",
+   "clauses": [
+    {
+     "say": "Washington burned, the president's house with it.",
+     "cap": "Washington burned"
+    },
+    {
+     "say": "The offensive had changed sides.",
+     "cap": "the offensive changed sides"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -77.04,
+      38.91,
+      4.4,
+      "glide"
+     ],
+     [
+      2.2,
+      -77.0,
+      38.88,
+      3.8,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "United States of America",
+      "col": "#8C3A3A",
+      "a": 0.1,
+      "b": 5.1,
+      "alpha": 0.34,
+      "why": "the capital that burned"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Washington",
+     "geo": [
+      -77.04,
+      38.91
+     ],
+     "a": 0.2,
+     "b": 5.0
+    },
+    {
+     "kind": "blast",
+     "look": "fire",
+     "size": 0.18,
+     "geo": [
+      -77.04,
+      38.91
+     ],
+     "a": 0.8,
+     "b": 3.6
+    },
+    {
+     "kind": "pulse",
+     "geo": [
+      -77.04,
+      38.91
+     ],
+     "a": 0.7,
+     "b": 4.6,
+     "r": 0.1,
+     "col": [
+      206,
+      36,
+      44
+     ]
+    },
+    {
+     "kind": "prop",
+     "icon": "armed_figure",
+     "geo": [
+      -76.7,
+      38.75
+     ],
+     "h": 0.11,
+     "a": 0.4,
+     "b": 4.8
+    }
+   ]
+  },
+  {
+   "id": "b12_raids",
+   "role": "turn",
+   "t_hint": [
+    67.32,
+    72.84
+   ],
+   "say": "Years later, small bands tried the rivers again. No plan, no support, and no second day.",
+   "clauses": [
+    {
+     "say": "Years later, small bands tried the rivers again.",
+     "cap": "small bands tried again"
+    },
+    {
+     "say": "No plan, no support, and no second day.",
+     "cap": "no plan, no support"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -79.2,
+      43.3,
+      6.8,
+      "hard"
+     ],
+     [
+      2.3,
+      -79.3,
+      43.25,
+      6.2,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#E24B4B",
+      "a": 0.1,
+      "b": 5.2,
+      "alpha": 0.36,
+      "why": "the border they crossed"
+     },
+     {
+      "region": "United States of America",
+      "col": "#3C78E8",
+      "a": 0.1,
+      "b": 5.2,
+      "alpha": 0.28,
+      "why": "the side they left"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -79.15,
+       43.0
+      ],
+      [
+       -79.08,
+       43.12
+      ]
+     ],
+     "a": 0.2,
+     "b": 3.2,
+     "col": [
+      32,
+      86,
+      210
+     ],
+     "w": 0.007,
+     "head": true,
+     "reveal": 0.8
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -80.6,
+       42.7
+      ],
+      [
+       -80.4,
+       42.85
+      ]
+     ],
+     "a": 0.6,
+     "b": 3.4,
+     "col": [
+      32,
+      86,
+      210
+     ],
+     "w": 0.007,
+     "head": true,
+     "reveal": 0.7
+    },
+    {
+     "kind": "prop",
+     "icon": "armed_figure",
+     "geo": [
+      -79.15,
+      43.0
+     ],
+     "h": 0.1,
+     "a": 0.25,
+     "b": 3.0,
+     "track": {
+      "pts": [
+       [
+        -79.15,
+        43.0
+       ],
+       [
+        -79.08,
+        43.12
+       ]
+      ],
+      "dur": 1.6
+     }
+    },
+    {
+     "kind": "prop",
+     "icon": "armed_figure",
+     "geo": [
+      -80.6,
+      42.7
+     ],
+     "h": 0.1,
+     "a": 0.55,
+     "b": 3.2,
+     "track": {
+      "pts": [
+       [
+        -80.6,
+        42.7
+       ],
+       [
+        -80.42,
+        42.82
+       ]
+      ],
+      "dur": 1.5
+     }
+    },
+    {
+     "kind": "label",
+     "text": "Niagara",
+     "geo": [
+      -79.07,
+      43.25
+     ],
+     "a": 0.4,
+     "b": 5.0,
+     "fs": 0.85
+    }
+   ]
+  },
+  {
+   "id": "b13_red",
+   "role": "turn",
+   "t_hint": [
+    72.98,
+    78.6
+   ],
+   "say": "War Plan Red drew the next invasion in ink. Stations, roads, and not one soldier on the move.",
+   "clauses": [
+    {
+     "say": "War Plan Red drew the next invasion in ink.",
+     "cap": "War Plan Red"
+    },
+    {
+     "say": "Stations, roads, and not one soldier on the move.",
+     "cap": "ink, and no soldiers"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -78.5,
+      44.5,
+      12.0
+     ],
+     [
+      2.5,
+      -77.5,
+      44.8,
+      11.0,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "blueprint",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#5B8DEF",
+      "a": 0.2,
+      "b": 5.4,
+      "alpha": 0.28,
+      "why": "the plan's target"
+     },
+     {
+      "region": "United States of America",
+      "col": "#5B8DEF",
+      "a": 0.2,
+      "b": 5.4,
+      "alpha": 0.22,
+      "why": "the plan's start line"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "chip",
+     "text": "RED",
+     "pos": [
+      0.5,
+      0.18
+     ],
+     "a": 0.1,
+     "b": 5.2
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -76.5,
+       42.4
+      ],
+      [
+       -75.8,
+       43.6
+      ],
+      [
+       -74.4,
+       45.0
+      ],
+      [
+       -73.6,
+       45.5
+      ],
+      [
+       -71.2,
+       46.8
+      ]
+     ],
+     "a": 0.2,
+     "b": 5.2,
+     "col": [
+      245,
+      206,
+      64
+     ],
+     "w": 0.007,
+     "head": false,
+     "reveal": 2.4,
+     "style": "flow",
+     "dash": [
+      14,
+      12
+     ],
+     "ends": true,
+     "stations": [
+      {
+       "geo": [
+        -76.5,
+        42.4
+       ],
+       "name": "Albany"
+      },
+      {
+       "geo": [
+        -73.6,
+        45.5
+       ],
+       "name": "Montreal"
+      },
+      {
+       "geo": [
+        -71.2,
+        46.8
+       ],
+       "name": "Quebec"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b14_allies",
+   "role": "payoff",
+   "t_hint": [
+    78.74,
+    83.86
+   ],
+   "say": "Then a different war started in Europe. The plan stayed in the drawer.",
+   "clauses": [
+    {
+     "say": "Then a different war started in Europe.",
+     "cap": "a different war"
+    },
+    {
+     "say": "The plan stayed in the drawer.",
+     "cap": "the plan stayed drawer"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -77.5,
+      44.8,
+      11.0
+     ],
+     [
+      2.2,
+      -78.2,
+      44.4,
+      12.0,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#E24B4B",
+      "a": 0.15,
+      "b": 4.8,
+      "alpha": 0.34,
+      "why": "still on the map"
+     },
+     {
+      "region": "United States of America",
+      "col": "#3C78E8",
+      "a": 0.15,
+      "b": 4.8,
+      "alpha": 0.32,
+      "why": "still on the map"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "flag_card",
+     "flag": "us",
+     "size_w": 0.16,
+     "geo": [
+      -80.5,
+      42.6
+     ],
+     "a": 0.3,
+     "b": 4.6
+    },
+    {
+     "kind": "flag_card",
+     "flag": "ca",
+     "size_w": 0.16,
+     "geo": [
+      -75.5,
+      46.0
+     ],
+     "a": 0.5,
+     "b": 4.6
+    },
+    {
+     "kind": "prop",
+     "icon": "armed_figure",
+     "geo": [
+      -79.0,
+      43.4
+     ],
+     "h": 0.09,
+     "a": 0.4,
+     "b": 4.6
+    }
+   ]
+  },
+  {
+   "id": "b15_close",
+   "role": "payoff",
+   "t_hint": [
+    84.0,
+    89.82
+   ],
+   "say": "The armies that might have met here met in Europe. The long border is the one they failed to erase.",
+   "clauses": [
+    {
+     "say": "The armies that might have met here met in Europe.",
+     "cap": "they met in Europe"
+    },
+    {
+     "say": "The long border is the one they failed to erase.",
+     "cap": "the border they failed to erase"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -78.0,
+      44.0,
+      13.5
+     ],
+     [
+      2.6,
+      -77.4,
+      44.4,
+      14.2,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Canada",
+      "col": "#E24B4B",
+      "a": 0.1,
+      "b": 5.6,
+      "alpha": 0.42,
+      "why": "the closer"
+     },
+     {
+      "region": "United States of America",
+      "col": "#3C78E8",
+      "a": 0.35,
+      "b": 5.6,
+      "alpha": 0.38,
+      "why": "the closer"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -83.0,
+       42.3
+      ],
+      [
+       -79.1,
+       43.2
+      ],
+      [
+       -76.2,
+       44.4
+      ],
+      [
+       -73.5,
+       45.2
+      ]
+     ],
+     "a": 0.3,
+     "b": 5.4,
+     "col": [
+      245,
+      206,
+      64
+     ],
+     "w": 0.007,
+     "head": false,
+     "reveal": 1.6,
+     "style": "front",
+     "dash": [
+      18,
+      14
+     ]
+    },
+    {
+     "kind": "flag_card",
+     "flag": "us",
+     "size_w": 0.18,
+     "pos": [
+      0.28,
+      0.3
+     ],
+     "a": 0.2,
+     "b": 5.4
+    },
+    {
+     "kind": "flag_card",
+     "flag": "ca",
+     "size_w": 0.18,
+     "pos": [
+      0.72,
+      0.3
+     ],
+     "a": 0.45,
+     "b": 5.4
+    },
+    {
+     "kind": "label",
+     "text": "Canada",
+     "geo": [
+      -75.2,
+      46.4
+     ],
+     "a": 0.5,
+     "b": 5.4
+    },
+    {
+     "kind": "prop",
+     "icon": "armed_figure",
+     "geo": [
+      -79.4,
+      43.5
+     ],
+     "h": 0.09,
+     "a": 0.6,
+     "b": 5.2
+    }
+   ]
+  }
+ ]
+}

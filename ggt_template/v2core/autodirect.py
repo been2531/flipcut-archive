@@ -428,6 +428,49 @@ def pass_crowd_handoff(story, tl, log):
             log.append({"rule": "crowd:handoff", "b_from": old, "b_to": o0["b"]})
 
 
+def pass_stage(story, tl, log):
+    """Generic staging the author does not have to repeat on every beat.
+
+    * a fill with no `wipe` eases in over 0.55 s (set `wipe: 0` to pop)
+    * a bare magnitude number counts up (`count`); a 4-digit year does not
+    * a route that is a front, a flow or a station list draws on (`reveal`)
+    * the second copy of a prop `pid` holds instead of popping again
+    """
+    import staging
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for f in (b.get("plate") or {}).get("fills") or []:
+            if "wipe" not in f:
+                f["wipe"] = 0.55
+                log.append({"rule": "stage:wipe", "beat": b.get("id"),
+                            "region": f.get("region") if isinstance(f.get("region"), str)
+                            else f.get("name")})
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") == "number" and "count" not in ov:
+                n = staging.parse_count(ov.get("text"))
+                if n is not None:
+                    ov["count"] = [0, n]
+                    ov.setdefault("dur", 0.75)
+                    log.append({"rule": "stage:count", "beat": b.get("id"), "text": ov.get("text")})
+            if ov.get("kind") == "route" and (
+                    ov.get("flow") or ov.get("front") or ov.get("stations")
+                    or ov.get("style") in ("front", "flow")) and not ov.get("reveal"):
+                ov["reveal"] = 1.15
+                log.append({"rule": "stage:reveal", "beat": b.get("id")})
+    seen = {}
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") != "prop" or not ov.get("pid"):
+                continue
+            a, z = __import__("comp")._frames_of(ov, tb)
+            z = z if z is not None else a + 8.0
+            prev = seen.get(ov["pid"])
+            if prev is not None and a <= prev + 0.5 and ov.get("enter") != "pop":
+                ov["enter"] = "hold"
+                ov["fade_in"] = 0
+                log.append({"rule": "stage:persist", "pid": ov["pid"], "beat": b.get("id")})
+            seen[ov["pid"]] = z
+
+
 def compile_story(story, tl):
     cfg = story.get("autodirect", True)
     if cfg is False:
@@ -453,5 +496,7 @@ def compile_story(story, tl):
     if cfg.get("number_clear", True):
         import number_clear
         number_clear.pass_number_clear(s, tl, log)
+    if cfg.get("stage", True):
+        pass_stage(s, tl, log)
     s["_autodirect"] = log
     return s

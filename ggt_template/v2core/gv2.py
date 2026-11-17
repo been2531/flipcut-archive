@@ -647,7 +647,16 @@ def flag_image(name, w_px):
     if not p.is_file():
         # ISO-coded national flags live in assets/flags/<CC>.png (KR, KP, ...)
         p = ROOT.parent / "assets" / "flags" / f"{str(name).upper()}.png"
+    if not p.is_file():
+        # 3D-baked national flags (the map never falls back to a flat emoji)
+        p = ROOT.parent / "assets" / "flags3d" / f"{str(name).upper()}.png"
     h = int(w_px * 0.6)
+    if name in ("england", "eng") and not p.is_file():
+        im = Image.new("RGB", (int(w_px), h), (255, 255, 255))
+        d = ImageDraw.Draw(im)
+        d.rectangle([0, h * 0.38, w_px, h * 0.62], fill=(200, 16, 46))
+        d.rectangle([w_px * 0.38, 0, w_px * 0.62, h], fill=(200, 16, 46))
+        return im
     if name == "uk":
         return _union_jack(w_px, h)
     if name == "ireland" and not p.is_file():

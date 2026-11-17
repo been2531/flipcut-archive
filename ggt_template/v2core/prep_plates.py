@@ -73,6 +73,11 @@ SPECS = [
          layer="s2cloudless-2020_3857", fill_from="darien_close"),
     dict(name="darien_s2_mid", z=9, bbox=(-85.0, 4.0, -73.0, 13.0), src="eox",
          layer="s2cloudless-2020_3857"),
+    # Eastern North America. world_z4 is 11 px/deg, so a Great Lakes frame at
+    # hd 8 was a 6x upsample. These two sit under the Canada-invasion remake
+    # and any later story in the same theatre.
+    dict(name="na_east_wide", z=6, bbox=(-102.0, 28.0, -60.0, 54.0)),
+    dict(name="na_east", z=7, bbox=(-90.0, 38.0, -68.0, 49.0)),
 ]
 
 

@@ -147,6 +147,15 @@ def validate(story: dict, total: float | None = None) -> dict:
                 err("E_OV_SRC", op, f"{k} needs `src` (a photo/still the bridge can resolve)")
             if k == "prop" and not ov.get("icon"):
                 err("E_OV_ICON", op, "prop needs `icon` (name, model:name or extrude:name)")
+            if k == "prop" and ov.get("track") is not None:
+                tr = ov["track"]
+                if not (isinstance(tr, dict) and isinstance(tr.get("pts"), list)
+                        and len(tr["pts"]) >= 2):
+                    err("E_OV_TRACK", op, "prop.track needs pts [[lon,lat], ...] (>=2)")
+                elif tr.get("dur") is not None and _num(tr.get("dur"), 0.05, 600) is None:
+                    err("E_OV_TRACK", op, "prop.track.dur must be 0.05..600 seconds")
+            if k == "prop" and ov.get("enter") not in (None, "pop", "hold", "ride"):
+                err("E_OV_ENTER", op, "prop.enter must be pop|hold|ride")
             if k == "gauge" and not (isinstance(ov.get("rise"), list) and len(ov["rise"]) == 2):
                 err("E_OV_GAUGE", op, "gauge needs rise [from, to] (and max, unit)")
             if k == "pulse" and not (ov.get("geo") or ov.get("pos")):

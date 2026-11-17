@@ -8,7 +8,7 @@
  → python3 ggt.py validate <ep>      # 형식 오류(코드) 반환, 통과해야 다음
  → python3 ggt.py narrate <ep>       # Supertonic M1 비트별 합성 + Whisper 정렬 → out/master_timeline.json
  → python3 ggt.py mix <ep>           # 보이스 + 이벤트 SFX, -14 LUFS
- → python3 ggt.py qc <ep>            # 24개 실측 게이트 (story 컴파일러 autodirect 적용 후)
+ → python3 ggt.py qc <ep>            # 실측 게이트 (story 컴파일러 autodirect 적용 후). Staging 7종은 qc_v2.gate_path_ride 외.
  → python3 ggt.py render <ep> --start 0 --end 450   # 프레임(+ --join 시 mp4)
  → python3 ggt.py sheet <ep>         # REF|OURS 비교 시트 (GGT_OUT 폴더, 기본 /workspace/downloads)
 ```
@@ -142,7 +142,7 @@
 `E_PLATE_STATE`(→경고로 완화) `E_GRADE` `E_PROJECTION` `E_CAM_RANGE` `E_TOTAL`
 경고: `W_PLATE_STATE` (알 수 없는 판 상태 — 기본 그레이드로 렌더됨)
 
-## 6. QC 게이트 24종 (모두 실측, `qc_v2.py`)
+## 6. QC 게이트 (모두 실측, `qc_v2.py`)
 
 | 게이트 | 무엇을 재나 | 한계 |
 |---|---|---|
@@ -197,3 +197,44 @@
 - beat `tts` — pronunciation respelling with the same words as `say` (`Seoul` -> `Soul`); captions/alignment keep `say`.
 - Alignment: Whisper digits the script spells out (`230` vs `two hundred and thirty`) are expanded before matching,
   and when the long-form pass matches < 90 % of words, takes are transcribed one by one and the better alignment wins.
+
+## Staging (path riders, fronts, eased fills) — 2026-11-17
+
+Generic, in `v2core/staging.py`. The story compiler (`autodirect.pass_stage`, on unless
+`"autodirect": {"stage": false}`) fills in the defaults. `wipe: 0` opts out of the fill ease.
+
+| field | where | meaning |
+|---|---|---|
+| `prop.track` | `{pts, dur, ease, loop, sea}` | the prop rides `pts` over `dur` seconds from its `a`. `ease` is `out` (default) or `linear`. `loop` patrols. Heading picks the baked yaw (0/45/90). |
+| `prop.enter` | `pop` \| `ride` \| `hold` | first entrance pops; a rider settles once; `hold` is already on screen (no second pop). |
+| `prop.pid` | str | the same id continued within 0.5 s is forced to `enter: hold`. |
+| `prop.sea` | bool | lon/lat is nudged onto water before draw (also `track.sea`). |
+| `prop.lock` | bool | do not nudge this prop off nearby type. |
+| `route.style` | `front` \| `flow` | `front` = perpendicular ticks; `flow` = chevrons that keep moving. |
+| `route.flow` / `route.front` | bool | same as style, so a route can be both a front and a flow. |
+| `route.reveal` | seconds | the stroke draws on. The compiler sets 1.15 s when style/flow/stations are set and reveal is missing. |
+| `route.stations` | `[{geo, name}]` | discs light in arc order as the pen passes. |
+| `route.ends` | bool | discs on the first and last drawn vertex. |
+| `route.head` | bool | arrowhead on the tip (already). |
+| `plate.fills[].wipe` | seconds | directional ease-out. Compiler writes 0.55 when the key is absent. |
+| `plate.fills[].wipe_angle` | degrees | wipe direction, default 210. |
+| `number.count` | `[from, to]` | the glyph eases. Compiler sets it for a bare magnitude. A 4-digit year is left alone. |
+| `number.dur` | seconds | count duration, default 0.75. |
+
+Painter's order (`staging.paint_order`): routes and measures, then crowds, then type and props. A line cannot cover a word. A prop whose box overlaps type is nudged (`separate_box`) unless `lock` is set.
+
+QC gates (fixture + this story), all in `qc_v2.py`:
+
+| gate | function | fails when |
+|---|---|---|
+| `PATH_RIDE` | `gate_path_ride` | `ride_pose` does not move, or a story track is static |
+| `FILL_EASE` | `gate_fill_ease` | the wipe curve pops, or a fill's `wipe` is missing or under 0.35 s (except 0) |
+| `COUNT_EASE` | `gate_count_ease` | `count_value` jumps, or a year is parsed as a counter |
+| `SEA_CLEAR` | `gate_sea_clear` | `snap_to_sea` leaves a point on land |
+| `PROP_PERSIST` | `gate_prop_persist` | `enter: hold` still scales, or a continued `pid` is not `hold` |
+| `FRONT_FLOW` | `gate_front_flow` | stations light out of order, or a styled route has no `reveal` |
+| `STAGE_LAYER` | `gate_stage_layer` | a route paints over type, or a prop box stays on a label |
+
+Schema: `E_OV_TRACK` (track pts), `E_OV_ENTER` (enter not pop/hold/ride).
+
+Map props stay 3D bakes (`assets/props3d`). `flag_card` resolves `assets/flags3d/<CC>.png` when `assets/flags/` has no file. `england` is drawn (St George's cross) when no bake exists.

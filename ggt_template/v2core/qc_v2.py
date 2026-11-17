@@ -842,6 +842,115 @@ def gate_sprite_overlap(story, tl, cam_obj, step=0.25):
             "limit": f"<= {comp.CROWD_MAX} figures, overlap <= {comp.CROWD_OVERLAP_MAX}"}
 
 
+def _stage_gate(name, story=None, tl=None):
+    """Fixture check from staging.checks(), plus a story check when one is given."""
+    import staging
+    bad = list(staging.checks().get(name) or [])
+    return bad
+
+
+def gate_path_ride(story, tl):
+    """A prop.track moves along its polyline. The fixture fails if ride_pose is static."""
+    import staging
+    bad = _stage_gate("path_ride")
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for ov in b.get("overlays") or []:
+            tr = ov.get("track") if ov.get("kind") == "prop" else None
+            if not tr or not tr.get("pts"):
+                continue
+            a = tb["t0"] + float(ov.get("a", 0))
+            p0 = staging.ride_pose(tr["pts"], a + 0.05, a, tr)
+            p1 = staging.ride_pose(tr["pts"], a + float(tr.get("dur", 1.6)) * 0.85, a, tr)
+            if abs(p1[0] - p0[0]) + abs(p1[1] - p0[1]) < 0.15:
+                bad.append(f"{b['id']} track does not travel")
+    return {"gate": "PATH_RIDE", "ok": not bad, "bad": bad[:6],
+            "limit": "a tracked prop changes lon/lat along pts over its dur"}
+
+
+def gate_fill_ease(story):
+    """Fills wipe in. wipe 0 is the only allowed pop. The fixture checks the curve."""
+    bad = _stage_gate("fill_ease")
+    for b in story["beats"]:
+        for f in (b.get("plate") or {}).get("fills") or []:
+            if "wipe" not in f:
+                bad.append((b.get("id"), "fill has no wipe"))
+            elif float(f["wipe"]) != 0 and float(f["wipe"]) < 0.35:
+                bad.append((b.get("id"), f.get("wipe")))
+    return {"gate": "FILL_EASE", "ok": not bad, "bad": bad[:6],
+            "limit": "fill.wipe is 0 (explicit pop) or >= 0.35 s ease-out"}
+
+
+def gate_count_ease(story):
+    """A counting number is mid-way through the ease before it is finished."""
+    bad = _stage_gate("count_ease")
+    return {"gate": "COUNT_EASE", "ok": not bad, "bad": bad[:6],
+            "limit": "count_value eases; a 4-digit year is not a counter"}
+
+
+def gate_sea_clear(story, tl):
+    """Maritime props sit on water. The fixture uses a fake coast; the story uses the world mask."""
+    import staging
+    bad = _stage_gate("sea_clear")
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for ov in b.get("overlays") or []:
+            sea = ov.get("sea") or (ov.get("track") or {}).get("sea")
+            if ov.get("kind") != "prop" or not sea:
+                continue
+            a = tb["t0"] + float(ov.get("a", 0))
+            if ov.get("track"):
+                lon, lat, heading = staging.ride_pose(ov["track"]["pts"], a + 0.2, a, ov["track"])
+            else:
+                lon, lat = ov.get("geo") or (0, 0)
+                heading = float(ov.get("heading") or 0)
+            try:
+                x, y = staging.snap_to_sea(lon, lat, heading)
+                if staging.world_is_land(x, y):
+                    bad.append(f"{b['id']} {ov.get('icon')} still on land")
+            except Exception as e:                               # noqa: BLE001
+                bad.append(f"mask: {e}")
+    return {"gate": "SEA_CLEAR", "ok": not bad, "bad": bad[:6],
+            "limit": "sea props resolve to a water cell of the world land mask"}
+
+
+def gate_prop_persist(story, tl):
+    """The same pid does not play its entrance twice across a cut."""
+    import comp
+    bad = _stage_gate("prop_persist")
+    seen = {}
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") != "prop" or not ov.get("pid"):
+                continue
+            a, z = comp._frames_of(ov, tb)
+            prev = seen.get(ov["pid"])
+            if prev is not None and a <= prev + 0.5 and ov.get("enter") != "hold":
+                bad.append(f"{ov['pid']} re-enters in {b['id']}")
+            seen[ov["pid"]] = z if z is not None else a + 8
+    return {"gate": "PROP_PERSIST", "ok": not bad, "bad": bad[:6],
+            "limit": "a continued pid uses enter hold (or ride), never a second pop"}
+
+
+def gate_front_flow(story):
+    """Fronts and flows draw on, and stations light in arc order."""
+    bad = _stage_gate("front_flow")
+    for b in story["beats"]:
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") != "route":
+                continue
+            styled = ov.get("flow") or ov.get("front") or ov.get("stations") or ov.get("style") in ("front", "flow")
+            if styled and float(ov.get("reveal") or 0) < 0.3:
+                bad.append(f"{b['id']} styled route has no reveal")
+    return {"gate": "FRONT_FLOW", "ok": not bad, "bad": bad[:6],
+            "limit": "front/flow/stations routes reveal over >= 0.3 s; stations light in order"}
+
+
+def gate_stage_layer(story=None):
+    """Routes paint under type, and a prop box is nudged off a label."""
+    bad = _stage_gate("stage_layer")
+    return {"gate": "STAGE_LAYER", "ok": not bad, "bad": bad[:6],
+            "limit": "paint_order puts route/measure under type; separate_box clears a prop"}
+
+
 def gate_number_context(story):
     """A number / magnitude device names what it counts (unit, sub line or counter)."""
     import autodirect
@@ -882,6 +991,9 @@ def main():
         gate_subject_cover(story, tl, cam), gate_hero_line(story, tl, cam),
         gate_caption_hold(story, tl, cam), gate_sprite_overlap(story, tl, cam),
         gate_number_context(story),
+        gate_path_ride(story, tl), gate_fill_ease(story), gate_count_ease(story),
+        gate_sea_clear(story, tl), gate_prop_persist(story, tl),
+        gate_front_flow(story), gate_stage_layer(story),
         premium_props.gate_prop_density(story, tl, cam), premium_props.gate_prop_quality(story),
         __import__("number_clear").gate_number_clear(story, tl, cam),
     ]

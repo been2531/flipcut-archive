@@ -25,6 +25,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 import assets_bridge
 import premium_props
+import staging
 import gv2
 import labels_v2
 import plate as plate_mod
@@ -78,15 +79,17 @@ def grade(base, land, state="sat"):
         fr = Image.new("RGBA", (W, H), (250, 249, 246, 255))
         return fr, ["flash"]
 
-    # pass 2 — sea
+    # pass 2 — sea. An inland close-up (Domrémy, a siege town) has no sea
+    # pixels; percentile on an empty sample used to throw and kill the frame.
     sea_l = lum[~land]
-    slo, shi = np.percentile(sea_l, 4), np.percentile(sea_l, 96)
-    s = _stretch(lum, slo, shi)
-    # floor raised / range narrowed from the first pass: the Atlantic trench
-    # was crushing to (32,77,85) against the reference's (36,98,111)
-    sea_rgb = _TINT["sea"][None, None, :] * (0.80 + 0.40 * s)[:, :, None]
-    out[~land] = sea_rgb[~land]
-    layers.append("sea")
+    if sea_l.size:
+        slo, shi = np.percentile(sea_l, 4), np.percentile(sea_l, 96)
+        s = _stretch(lum, slo, shi)
+        # floor raised / range narrowed from the first pass: the Atlantic trench
+        # was crushing to (32,77,85) against the reference's (36,98,111)
+        sea_rgb = _TINT["sea"][None, None, :] * (0.80 + 0.40 * s)[:, :, None]
+        out[~land] = sea_rgb[~land]
+        layers.append("sea")
 
     # pass 3 — land (olive modulated by the photo's own relief)
     ll = lum[land]
@@ -96,6 +99,15 @@ def grade(base, land, state="sat"):
     photo = out[land]
     out[land] = photo * 0.30 + land_rgb * 0.70
     layers.append("land")
+    # Admin-0 paints the Great Lakes and wide estuaries as land, so the olive
+    # pass used to bury the water a ship is sailing on. A pixel that is clearly
+    # blue in the photograph keeps that colour. Coasts that are not blue stay olive.
+    waterish = (land & (arr[:, :, 2] > arr[:, :, 0] + 18)
+                & (arr[:, :, 2] > arr[:, :, 1] + 8)
+                & (arr[:, :, 2] > 45) & (arr[:, :, 0] < 110))
+    if waterish.any():
+        out[waterish] = arr[waterish]
+        layers.append("inland-water")
 
     if state == "night":
         # The Darien reference turns the map dark for the "why is it called the
@@ -128,7 +140,28 @@ def vignette():
     return _VIG
 
 
-def _fill_polygon(fr, pts, col, alpha, stroke=(255, 255, 255), stroke_w=2):
+def _wipe_layer(lay, cover, angle):
+    """Soft leading edge. `cover` 0 hides the layer; 1 leaves it untouched."""
+    if cover >= 0.999:
+        return lay
+    arr = np.asarray(lay).astype(np.float32)
+    h, w = arr.shape[:2]
+    if h < 2 or w < 2:
+        return lay
+    yy, xx = np.mgrid[0:h, 0:w]
+    ang = math.radians(angle)
+    proj = xx * math.cos(ang) + yy * math.sin(ang)
+    lo, hi = float(proj.min()), float(proj.max())
+    span = max(1.0, hi - lo)
+    front = lo + span * max(0.0, min(1.0, cover))
+    band = max(18.0, 0.07 * span)
+    mask = np.clip((front - proj) / band, 0.0, 1.0)
+    arr[:, :, 3] *= mask
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGBA")
+
+
+def _fill_polygon(fr, pts, col, alpha, stroke=(255, 255, 255), stroke_w=2,
+                  cover=1.0, wipe_angle=210.0):
     if len(pts) < 3:
         return
     xs = [p[0] for p in pts]
@@ -148,6 +181,8 @@ def _fill_polygon(fr, pts, col, alpha, stroke=(255, 255, 255), stroke_w=2):
     lay2 = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d2 = ImageDraw.Draw(lay2)
     d2.polygon(loc, fill=tuple(col) + (int(255 * alpha),))
+    if cover < 0.999:
+        lay2 = _wipe_layer(lay2, cover, wipe_angle)
     fr.alpha_composite(lay2, (x0, y0))
     d3 = ImageDraw.Draw(fr)
     abs_pts = [(x + x0, y + y0) for x, y in loc]
@@ -161,7 +196,7 @@ def _fill_polygon(fr, pts, col, alpha, stroke=(255, 255, 255), stroke_w=2):
     span = max(max(xs) - min(xs), max(ys) - min(ys))
     k = min(1.0, max(0.0, span / 150.0))
     w_px = 1 if span < 70 else stroke_w
-    a_line = int(round(228 * (0.42 + 0.58 * k)))
+    a_line = int(round(228 * (0.42 + 0.58 * k) * (1.0 if cover >= 0.999 else cover)))
     hx0, hy0 = int(max(0, x0 - 8)), int(max(0, y0 - 8))
     halo = Image.new("RGBA", (min(W, x1 + 8) - hx0, min(H, y1 + 8) - hy0), (0, 0, 0, 0))
     ImageDraw.Draw(halo).line([(p[0] - hx0, p[1] - hy0) for p in abs_pts] +
@@ -203,8 +238,18 @@ def frame_plate(cam, state="sat", fills=(), t=0.0):
         alpha = float(f.get("alpha", 0.78))
         a0 = float(f.get("a", 0))
         b0 = float(f.get("b", 1e9))
-        if t - a0 < 0.18:
-            alpha *= max(0.0, (t - a0) / 0.18)
+        # `wipe` (seconds) is the eased reveal. Absent, the old 0.18 s alpha
+        # ramp stays, so a story that never opted in does not change. wipe 0 is
+        # an explicit pop. The compiler sets 0.55 on every fill that did not choose.
+        wipe = f.get("wipe")
+        cover = 1.0
+        if wipe is None:
+            if t - a0 < 0.18:
+                alpha *= max(0.0, (t - a0) / 0.18)
+        elif float(wipe) > 0:
+            cover = staging.fill_cover(t, a0, float(wipe))
+            if cover < 0.02:
+                continue
         # ... and out again: a region that pops off on a single frame is the same
         # jolt as one that pops on. (Darien 5.12 s: the blue North America fill
         # was dropped by the beat change and the frame difference jumped 2.6 ->
@@ -213,11 +258,12 @@ def frame_plate(cam, state="sat", fills=(), t=0.0):
             alpha *= max(0.0, (b0 - t) / 0.18)
         rings = region_rings(f["region"])
         col = _hex(f["col"])
+        ang = float(f.get("wipe_angle", 210))
         for ring in rings:
             pts = [cam(x, y) for x, y in ring]
             if max(p[0] for p in pts) < -50 or min(p[0] for p in pts) > W + 50:
                 continue
-            _fill_polygon(fr, pts, col, alpha)
+            _fill_polygon(fr, pts, col, alpha, cover=cover, wipe_angle=ang)
         layers.append("fill:" + (f["region"] if isinstance(f["region"], str) else str(f.get("name") or "inline")))
     fr.alpha_composite(vignette())
     layers.append("vignette")
@@ -1184,6 +1230,31 @@ def _nudge_cands(ov, spr, base, win, cam):
     return out
 
 
+def _nudge_prop(pl, ov, spr, win, planned, cam):
+    """Shift a map prop off any type it would cover. The shift is stored as
+    geo, so the prop rides the camera instead of being re-solved each frame."""
+    mid = cam.at(0.5 * (win[0] + win[1]))
+    blockers = []
+    for other in planned:
+        if other["ov"]["kind"] not in BOX_TEXT:
+            continue
+        if not _plan_window_overlap(win, other["win"]):
+            continue
+        blockers.append(_plan_box(other["ov"], other.get("spr"), *_plan_anchor(other, mid)))
+    if not blockers:
+        return
+    x, y = mid(pl["lon"], pl["lat"])
+    box = _plan_box(ov, spr, x, y)
+    dx, dy = staging.separate_box(box, blockers)
+    if abs(dx) + abs(dy) < 1.0:
+        return
+    try:
+        lon, lat = labels_v2.unproject(mid, x + dx, y + dy)
+    except Exception:                                             # noqa: BLE001
+        return
+    pl["lon"], pl["lat"] = float(lon), float(lat)
+
+
 def build_plan(story, tl, cam):
     """Decide every element's position once, for the whole episode."""
     global _PLAN, _PLAN_KEYS, _PLAN_FOR
@@ -1418,6 +1489,9 @@ def build_plan(story, tl, cam):
                 px, py = ov.get("pos", (0.5, 0.5))
                 pl.update(mode="screen", x=W * float(px), y=H * float(py))
 
+        if kind == "prop" and pl.get("mode") == "geo" and not ov.get("track") and not ov.get("lock"):
+            _nudge_prop(pl, ov, spr, win, planned, cam)
+
         _PLAN[it["key"]] = pl
         planned.append(pl)
 
@@ -1498,7 +1572,19 @@ def layout(items, cam, t):
         if pl["mode"] == "screen":
             x, y = pl["x"], pl["y"]
         else:
-            x, y = cam(pl["lon"], pl["lat"])
+            lon, lat = pl["lon"], pl["lat"]
+            # A rider's position is the path at this frame, not the geo it was
+            # planned at. A sea prop is pushed off land before the anchor is set,
+            # so the box QC sees is the box that is drawn.
+            if kind == "prop" and (ov.get("track") or {}).get("pts"):
+                lon, lat, heading = staging.ride_pose(
+                    ov["track"]["pts"], t, it["win"][0], ov["track"])
+                it["ride_yaw"] = staging.asset_yaw(heading)
+                if ov.get("sea") or ov["track"].get("sea"):
+                    lon, lat = staging.snap_to_sea(lon, lat, heading)
+            elif kind == "prop" and ov.get("sea"):
+                lon, lat = staging.snap_to_sea(lon, lat, float(ov.get("heading") or 0))
+            x, y = cam(lon, lat)
         anchor = (x, y)
         if kind == "capital":
             dot_geo = pl.get("dot") or ov.get("geo")
@@ -1952,6 +2038,7 @@ def draw_route(fr, ov, cam, t, a, b, al):
         ImageDraw.Draw(hd2).polygon([p0, p1, p2], fill=col + (int(255 * al),))
         fr.alpha_composite(hd2)
     n_drawn = 1 if runs else 0
+    n_drawn += _decorate_line(fr, ov, rec, cam, t, a, al, w, col)
     for xy in ov.get("dots") or []:
         _dot(fr, cam(float(xy[0]), float(xy[1])), max(5.0, w * 0.62 + 4.0), al)
     gap = ov.get("gap")
@@ -1990,6 +2077,62 @@ def draw_route(fr, ov, cam, t, a, b, al):
                         width=max(3, int(r * 0.17 * float(ov.get("x_w", 1.0)))))
             n_drawn += 1
     return n_drawn
+
+
+def _decorate_line(fr, ov, rec, cam, t, a, al, w, col):
+    """Flow chevrons, front ticks, stations and endpoint discs on a route.
+
+    A pipeline or a front is drawn on, not dropped as one mesh: the stroke
+    reveal (already applied to `rec`) is the pen, stations light when the pen
+    passes them, and chevrons keep moving after the line is complete.
+    """
+    style = str(ov.get("style") or "")
+    want_flow = bool(ov.get("flow") or style == "flow")
+    want_front = bool(ov.get("front") or style == "front")
+    stations = ov.get("stations") or []
+    if not (want_flow or want_front or stations or ov.get("ends")):
+        return 0
+    n = 0
+    d = ImageDraw.Draw(fr)
+    if want_flow and len(rec) > 1:
+        for poly in staging.chevron_polylines(
+                rec, t, spacing=max(70.0, w * 4.4), speed=78.0, size=max(9.0, w * 0.72)):
+            d.line(poly, fill=col + (int(235 * al),), width=max(3, int(w * 0.34)), joint="curve")
+            n += 1
+    if want_front and len(rec) > 1:
+        for seg in staging.front_ticks(rec, spacing=max(30.0, w * 2.1), length=max(11.0, w * 0.9)):
+            d.line(seg, fill=col + (int(245 * al),), width=max(3, int(w * 0.28)))
+            n += 1
+    reveal = float(ov.get("reveal") or 0.0)
+    head = 1.0
+    if reveal > 0:
+        f = min(1.0, max(0.0, (t - a) / reveal))
+        head = 1.0 - (1.0 - f) ** 2
+    if stations and ov.get("pts"):
+        for s, on in zip(stations, staging.stations_lit(ov["pts"], stations, head)):
+            geo = s.get("geo")
+            if not geo:
+                continue
+            x, y = cam(float(geo[0]), float(geo[1]))
+            if not (-40 <= x <= W + 40 and -40 <= y <= H + 40):
+                continue
+            r = max(8.0, w * 0.55) * (1.0 if on else 0.62)
+            ink = col if on else (170, 176, 184)
+            d.ellipse([x - r, y - r, x + r, y + r],
+                      fill=ink + (int((245 if on else 120) * al),),
+                      outline=(255, 255, 255, int(230 * al)), width=3)
+            if on and s.get("name"):
+                spr = _sprite(str(s["name"]), 34, (255, 255, 255), "montserrat_black",
+                              0, TWO_TIER, 0.02)
+                paste(fr, spr, x, y + r + spr.height * 0.62, al=al)
+            n += 1
+    if ov.get("ends") and len(rec) >= 2:
+        for x, y in (rec[0], rec[-1]):
+            r = max(8.0, w * 0.5)
+            d.ellipse([x - r, y - r, x + r, y + r], fill=col + (int(250 * al),),
+                      outline=(255, 255, 255, int(245 * al)), width=3)
+            n += 1
+    return n
 
 
 def draw_pulse(fr, ov, x, y, t, a, al):
@@ -2110,9 +2253,11 @@ def draw_overlays(items, fr, cam, t):
     # a word the viewer is meant to read.
     # crowds go down with them: a prop on the same country (b12 `no_entry`) was
     # painted first and then buried under the figures
-    first = ("eyes", "crowd")
-    items = ([o for o in items if o["ov"]["kind"] in first]
-             + [o for o in items if o["ov"]["kind"] not in first])
+    # Line-work paints first (under type and props). Eyes and crowds still
+    # go down before the devices that used to bury them. staging.paint_order
+    # is the same rule, and the STAGE_LAYER gate checks it.
+    items = sorted(items, key=lambda o: 0 if o["ov"]["kind"] in ("route", "measure")
+                   else 1 if o["ov"]["kind"] in ("eyes", "crowd") else 2)
     for it in items:
         if "box" not in it:
             continue
@@ -2141,6 +2286,10 @@ def draw_overlays(items, fr, cam, t):
             drawn += draw_measure(fr, ov, cam, t, a, b, al) or 0
             continue
         if kind in ("wordmark", "label", "display", "chip", "number", "capital"):
+            if kind == "number" and ov.get("count"):
+                live = dict(ov)
+                live["text"] = staging.count_text(ov, t, a)
+                spr = _text_for(live, cam) or spr
             p = _settle((t - a) / 0.34, 0.10)
             if kind == "capital" and it.get("dot"):
                 dx_, dy_ = it["dot"]
@@ -2222,7 +2371,7 @@ def draw_overlays(items, fr, cam, t):
         if kind == "prop":
             h_px = ov.get("h", 0.09) * H
             ic = str(ov.get("icon") or "")
-            yaw = int(ov.get("yaw", 0) or 0)
+            yaw = int(it.get("ride_yaw", ov.get("yaw", 0)) or 0)
             if ic == "swords":
                 spr = glyph_swords(int(h_px))
             elif premium_props.path(ic, yaw):
@@ -2245,9 +2394,23 @@ def draw_overlays(items, fr, cam, t):
                                                     tuple(ov.get("col", WHITE)), yaw))
             if spr is None:
                 continue
-            # pop with bounce on the `popb` SFX onset, then a slight idle bob
-            sc_, bob = premium_props.entrance(t, a, sum(map(ord, ic)) % 7)
-            x, y = _clamp_pt(x, y, spr.width, spr.height)
+            # A prop that is already on screen (`enter: hold`, the persisted
+            # copy of the same pid) must not bounce again. A rider settles once
+            # and then keeps its scale while it travels.
+            mode = ov.get("enter")
+            if ov.get("track") and mode not in ("pop", "hold"):
+                mode = mode or "ride"
+            if mode in ("hold", "ride"):
+                sc_, bob = staging.entrance_scale(t, a, mode)
+            else:
+                sc_, bob = premium_props.entrance(t, a, sum(map(ord, ic)) % 7)
+            # Dragging an off-screen ship to the frame edge plants it on land.
+            # Riders and sea props simply leave the shot.
+            if ov.get("track") or ov.get("sea"):
+                if not (-spr.width <= x <= W + spr.width and -spr.height <= y <= H + spr.height):
+                    continue
+            else:
+                x, y = _clamp_pt(x, y, spr.width, spr.height)
             paste(fr, spr, x, y + bob, al=al, sc=sc_)
             drawn += 1
             continue
