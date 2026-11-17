@@ -73,6 +73,13 @@ SPECS = [
          layer="s2cloudless-2020_3857", fill_from="darien_close"),
     dict(name="darien_s2_mid", z=9, bbox=(-85.0, 4.0, -73.0, 13.0), src="eox",
          layer="s2cloudless-2020_3857"),
+    # Chile's narrow waist and the Australian continent were being served by
+    # world_z4 (11 px/deg). These sit under the camera when it is inside them.
+    dict(name="chile_waist", z=8, bbox=(-75.2, -36.2, -68.8, -28.2), src="eox",
+         layer="s2cloudless-2020_3857", fill_from="world_z4"),
+    dict(name="australia_z6", z=6, bbox=(110.0, -44.0, 154.0, -10.0)),
+    dict(name="australia_fence", z=9, bbox=(145.2, -27.6, 152.2, -25.4), src="eox",
+         layer="s2cloudless-2020_3857", fill_from="australia_z6"),
 ]
 
 
@@ -197,7 +204,11 @@ def fill_blank(spec, plate, ox, oy, wp):
     import numpy as np
     idx = {p["name"]: p for p in json.loads((OUT / "index.json").read_text())["plates"]}
     src = idx[spec["fill_from"]]
-    ref = Image.open(src["file"]).convert("RGB")
+    ref_path = Path(src["file"])
+    if not ref_path.is_file():
+        # index entries sometimes keep the path of the machine that baked them
+        ref_path = OUT / f"{src['name']}.jpg"
+    ref = Image.open(ref_path).convert("RGB")
     arr = np.asarray(plate).copy()
     a = np.asarray(ref)
     blank = (np.abs(arr[:, :, 0].astype(int) - 19) < 7) & \

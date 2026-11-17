@@ -309,7 +309,9 @@ PRIO = {"hex_badge": 62, "flag_card": 60, "quote": 58, "inset": 57, "blast": 56,
         "number": 40, "label": 34, "capital": 26, "flash": 70,
         # map line-work sits under every piece of type: it is the subject, the
         # words are the reading of it
-        "route": 18, "measure": 36, "pulse": 48, "gauge": 52}
+        "route": 18, "measure": 36, "pulse": 48, "gauge": 52,
+        # lower priority draws later, so the glass and the second camera sit on top
+        "pathtext": 20, "split": 14, "loupe": 12}
 TEXT_KINDS = {"wordmark", "label", "display", "number", "chip", "capital"}
 # quote is drawn as a card of its own (its sprites are built in draw_overlays),
 # so it is a text element for collision purposes but not for the sprite pass.
@@ -2170,6 +2172,18 @@ def draw_overlays(items, fr, cam, t):
         spr = it.get("spr")
         if kind == "route":
             drawn += draw_route(fr, ov, cam, t, a, b, al) or 0
+            continue
+        if kind == "pathtext":
+            import craft
+            drawn += craft.draw_pathtext(fr, ov, cam, al) or 0
+            continue
+        if kind == "loupe":
+            import craft
+            drawn += craft.draw_loupe(fr, ov, al) or 0
+            continue
+        if kind == "split":
+            import craft
+            drawn += craft.draw_split(fr, ov, al) or 0
             continue
         if kind == "danger":
             drawn += draw_danger(fr, ov, cam, t, a, b, al) or 0

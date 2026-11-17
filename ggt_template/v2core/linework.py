@@ -25,7 +25,7 @@ import math
 # Hulls that must sit in water. Landing craft are allowed on a beach.
 SEA_ICONS = frozenset({
     "container_ship", "cruise_ship", "tanker", "warship", "carrier",
-    "submarine", "dinghy",
+    "submarine", "dinghy", "galleon",
 })
 
 # Filled by dress(); the gates read it after a real draw_route call.
@@ -539,7 +539,7 @@ def _flat_cam(lon, lat, _s=None):
     return (140.0 + float(lon) * 26.0, 780.0 - float(lat) * 4.0)
 
 
-def gate_path_rider():
+def gate_head_rider():
     """A rider is painted on the revealed head and has moved by the next sample."""
     import comp
     TRACE.clear()
@@ -554,7 +554,7 @@ def gate_path_rider():
     ok = bool(early and late and early[0]["drawn"] and late[0]["drawn"])
     moved = abs(late[0]["x"] - early[0]["x"]) > 40 if ok else 0
     ordered = late[0]["x"] > early[0]["x"] + 40 if ok else False
-    return {"gate": "PATH_RIDER", "ok": bool(ok and ordered),
+    return {"gate": "HEAD_RIDER", "ok": bool(ok and ordered),
             "early": early[:1], "late": late[:1], "moved_px": round(moved or 0, 1),
             "limit": "rider sits on the drawn head and advances along the path"}
 
@@ -602,7 +602,7 @@ def _ink_h(fr):
     return int(rows[-1] - rows[0])
 
 
-def gate_prop_persist():
+def gate_born_once():
     """A persisted prop does not replay its pop at the next window."""
     import comp
     PROP_BIRTH.clear()
@@ -629,12 +629,12 @@ def gate_prop_persist():
     comp.draw_overlays([exiting], fr_x, cam, 3.20)
     hx = _ink_h(fr_x)
     ok = hh > hf * 1.12 and hx < hh * 0.95 and hh > 40
-    return {"gate": "PROP_PERSIST", "ok": bool(ok),
+    return {"gate": "BORN_ONCE", "ok": bool(ok),
             "held_px": hh, "fresh_pop_px": hf, "exit_px": hx,
             "limit": "persist holds full size; a new prop pops; exit shrinks"}
 
 
-def gate_fill_ease():
+def gate_fill_ramp():
     """An eased fill is mid-ramp at 25 % of its ease, and frame_plate uses it."""
     import comp
     mid = fill_alpha({"alpha": 1.0, "a": 0.0, "b": 5.0, "ease": 1.0}, 0.25)
@@ -642,7 +642,7 @@ def gate_fill_ease():
     legacy = fill_alpha({"alpha": 1.0, "a": 0.0, "b": 5.0}, 0.25)
     wired = "fill_alpha" in comp.frame_plate.__code__.co_names
     ok = wired and 0.45 < mid < 0.72 and full > 0.95 and legacy > 0.95
-    return {"gate": "FILL_EASE", "ok": bool(ok), "mid": round(mid, 3),
+    return {"gate": "FILL_RAMP", "ok": bool(ok), "mid": round(mid, 3),
             "full": round(full, 3), "legacy_at_0.25": round(legacy, 3), "wired": wired,
             "limit": "ease ramps with a cubic; the 0.18 s fade stays the default"}
 
@@ -665,14 +665,14 @@ def gate_number_ease():
             "limit": "count eases from the start value to the end value"}
 
 
-def gate_sea_clear():
+def gate_hull_offshore():
     """A hull dropped inland is moved to water; a mid-ocean point stays put."""
     inland = nudge_sea(-70.65, -33.45)          # Santiago
     ocean = nudge_sea(-90.0, -33.0)             # Pacific
     ok = (not on_land(*inland)) and (not on_land(-90.0, -33.0)) \
         and abs(ocean[0] + 90.0) < 0.05 and abs(ocean[1] + 33.0) < 0.05 \
         and on_land(-70.65, -33.45)
-    return {"gate": "SEA_CLEAR", "ok": bool(ok),
+    return {"gate": "HULL_OFFSHORE", "ok": bool(ok),
             "santiago_to": [round(inland[0], 3), round(inland[1], 3)],
             "ocean_stays": [round(ocean[0], 3), round(ocean[1], 3)],
             "limit": "maritime props leave land; open water is not moved"}

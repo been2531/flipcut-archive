@@ -20,6 +20,7 @@ TEXT_KINDS = {"wordmark", "label", "display", "chip", "number", "capital", "quot
 KINDS = TEXT_KINDS | {
     "flag_card", "hex_badge", "prop", "blast", "eyes", "crowd", "route", "measure",
     "danger", "flash", "inset", "archive", "pulse", "gauge",
+    "pathtext", "loupe", "split",
 }
 PLATE_STATES = {"sat", "night", "pastel", "flash", "inverse", "satellite",
                 "blueprint", "sepia", "dark"}
@@ -184,6 +185,16 @@ def validate(story: dict, total: float | None = None) -> dict:
                         err("E_OV_ENDS", f"{op}.ends[{ei}]", "end geo must be [lon, lat]")
             if k == "prop" and ov.get("stage") not in (None, "enter", "hold", "exit"):
                 err("E_OV_STAGE", op, "prop.stage must be enter|hold|exit")
+            if k == "pathtext" and not (ov.get("text") and isinstance(ov.get("pts"), list) and len(ov["pts"]) >= 2):
+                err("E_OV_PATHTEXT", op, "pathtext needs text and pts [[lon,lat],...]")
+            if k == "loupe" and not (ov.get("geo") or ov.get("pos")):
+                err("E_OV_LOUPE", op, "loupe needs geo [lon,lat] (what the glass looks at)")
+            if k == "split":
+                right = ov.get("right")
+                if not (isinstance(right, dict) and _num(right.get("lon"), -180, 180) is not None
+                        and _num(right.get("lat"), -85, 85) is not None
+                        and _num(right.get("hd"), 0.2, 180) is not None):
+                    err("E_OV_SPLIT", op, "split needs right {lon, lat, hd}")
             if k == "number" and ov.get("count") is not None:
                 cc = ov["count"]
                 if not (isinstance(cc, (list, tuple)) and len(cc) == 2

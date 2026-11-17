@@ -242,14 +242,25 @@ Station and endpoint labels step off the stroke and off any type already on the 
 
 | gate | function | fails when |
 |---|---|---|
-| `PATH_RIDER` | `gate_path_rider` | `draw_route` does not paint a rider on the head, or the rider has not advanced |
+Gate names are kept off the sibling branches (`PATH_RIDE`, `PROP_PERSIST`, `FILL_EASE`, `SEA_CLEAR`).
+
+| `HEAD_RIDER` | `gate_head_rider` | `draw_route` does not paint a rider on the head, or the rider has not advanced |
 | `BUILT_LINE` | `gate_built_line` | stations do not light in order, an end cap shows early, or flow ticks are missing |
-| `PROP_PERSIST` | `gate_prop_persist` | a persisted prop replays its pop, or an `exit` does not shrink |
-| `FILL_EASE` | `gate_fill_ease` | the cubic ramp is gone, or `frame_plate` no longer calls `fill_alpha` |
+| `BORN_ONCE` | `gate_born_once` | a persisted prop replays its pop, or an `exit` does not shrink |
+| `FILL_RAMP` | `gate_fill_ramp` | the cubic ramp is gone, or `frame_plate` no longer calls `fill_alpha` |
 | `NUMBER_EASE` | `gate_number_ease` | the count jumps, or `draw_overlays` no longer calls `count_text` |
-| `SEA_CLEAR` | `gate_sea_clear` | an inland hull is left on land, or an ocean point is moved |
+| `HULL_OFFSHORE` | `gate_hull_offshore` | an inland hull is left on land, or an ocean point is moved |
 | `LINE_CLEAR` | `gate_line_clear` | a line label is left on top of a box that already owns that spot |
 | `TRANSPLANT` | `gate_transplant` | `transplant_rings` misses either control point |
+| `PATH_TYPE` | `craft.gate_path_type` | letters set along a bent path stay on one horizontal line |
+| `LOUPE_GLASS` | `craft.gate_loupe_glass` | the loupe does not record a zoom |
+| `TWIN_SCREEN` | `craft.gate_twin_screen` | a split does not cover one side with a second camera |
+| `INSERT_CARD` | `craft.gate_insert_card` | an archive card loses its light frame |
+
+`pathtext` sets `text` along `pts`, one glyph per step, rotated to the tangent.
+`loupe` looks at `geo` through a tighter plate (`zoom`, `r` as a fraction of width, `hd` the unmagnified field, `pos` where the glass sits).
+`split` covers `side` (`right` by default) from `seam` with camera `right: {lon, lat, hd}`. `measure` is two lon/lat points in that camera and `measure_text` its label.
+`archive` is the insert card: a tilted picture with a light frame (`src` under `assets/`).
 
 `linework.transplant_rings(rings, src_a, dst_a, src_b, dst_b)` returns a new ring
 list that can go straight into `fills[].region`. `src_a` lands on `dst_a` and

@@ -296,6 +296,46 @@
    "credit_required": false,
    "bake": "bake_pbr.py + bake_post.py (own materials, AgX, key upper-left, contact shadow)"
   },
+  "dingo": {
+   "category": "animal",
+   "files": ["assets/props3d/dingo.png"],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "tools/bake_story_props.py low-poly, key upper-left, contact shadow (same rig family as the tank bakes)"
+  },
+  "sheep": {
+   "category": "animal",
+   "files": ["assets/props3d/sheep.png"],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "tools/bake_story_props.py low-poly, key upper-left, contact shadow"
+  },
+  "kangaroo": {
+   "category": "animal",
+   "files": ["assets/props3d/kangaroo.png"],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "tools/bake_story_props.py low-poly, key upper-left, contact shadow"
+  },
+  "galleon": {
+   "category": "ship",
+   "files": ["assets/props3d/galleon.png"],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "tools/bake_story_props.py low-poly period ship, key upper-left, contact shadow"
+  },
   "tank_mbt": {
    "category": "military",
    "files": [

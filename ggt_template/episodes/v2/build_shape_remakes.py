@@ -28,21 +28,19 @@ EARLY = [[
     [-71.7, -32.6], [-70.5, -32.8], [-70.7, -34.5], [-71.2, -36.8],
     [-73.0, -37.0], [-72.4, -34.8], [-71.7, -32.6],
 ]]
-# Drawn west to east: the reference's head is still short of Queensland at 14 s
-# and only reaches the east coast as the count hits 5,614.
-FENCE = [
-    [132.40, -31.70], [134.20, -31.30], [136.20, -30.60], [138.60, -29.70],
-    [141.00, -29.00], [143.82, -27.99], [144.27, -26.61], [146.24, -26.40],
-    [148.79, -26.57], [150.18, -26.66], [151.22, -26.96],
-]
+# Surveyed trace: OSM ODbL barrier=fence ways (Dingo / Dog / Wild Dog Barrier
+# Fence), chained west to east and thinned to ~0.03°. Far more than 11 points.
+FENCE = json.loads(
+    (Path(__file__).resolve().parents[2] / "data" / "dingo_fence.json").read_text()
+)["points"]
 # Ends already name the two tips, so the stations are the stops between them.
 STATIONS = [
     {"geo": [146.24, -26.40], "label": "CHARLEVILLE"},
     {"geo": [141.00, -29.00], "label": "CAMERON CORNER"},
 ]
 ENDS = [
-    {"geo": [132.40, -31.70], "label": "THE BIGHT"},
-    {"geo": [151.22, -26.96], "label": "DARLING DOWNS"},
+    {"geo": FENCE[0], "label": "THE BIGHT"},
+    {"geo": FENCE[-1], "label": "DARLING DOWNS"},
 ]
 
 
@@ -92,17 +90,25 @@ def fence_route(a, b, reveal=6.4):
 
 
 def chile_on_europe():
-    """Chile's mainland outline, north on London and south on Baghdad."""
+    """The full mainland coast, north on London and south on Baghdad.
+
+    A stepped subsample lost the taper. This keeps the whole exterior, only
+    lightly simplified so the story stays a few thousand vertices.
+    """
     import sys
     sys.path.insert(0, "/agent/repos/flipcut-archive/ggt_template/v2core")
     import gv2
     import linework
+    from shapely.geometry import Polygon
     rings = gv2.region_rings("Chile")
     main = max(rings, key=len)
-    step = max(1, len(main) // 160)
-    simple = main[::step]
-    if simple[0] != simple[-1]:
-        simple = list(simple) + [simple[0]]
+    poly = Polygon(main)
+    if not poly.is_valid:
+        poly = poly.buffer(0)
+    if poly.geom_type != "Polygon":
+        poly = max(poly.geoms, key=lambda g: g.area)
+    coast = poly.simplify(0.012, preserve_topology=True).exterior.coords
+    simple = [(float(x), float(y)) for x, y in coast]
     return linework.transplant_rings(
         [simple], [-70.3, -18.4], [-0.12, 51.51], [-67.3, -55.8], [44.37, 33.31])
 
@@ -136,6 +142,9 @@ def chile_story():
         [
             # offshore, parallel to the country: a straight chord from Arica to
             # the Horn cuts across Argentina
+            {"kind": "pathtext", "text": "LOOOONG",
+             "pts": [[-74.0, -22.0], [-75.2, -32.0], [-75.8, -42.0], [-74.6, -50.0], [-72.8, -55.0]],
+             "fs": 78, "col": [255, 255, 255], "a": 0.15, "b": 3.4},
             {"kind": "measure", "pts": [[-78.0, -18.4], [-78.0, -55.0]],
              "text": "4,270 km", "col": [255, 244, 220], "a": 0.25, "b": 3.4},
             {"kind": "number", "text": "4,270 km", "count": [0, 4270], "unit": "km",
@@ -190,8 +199,10 @@ def chile_story():
             fill("Chile", "#C4553A", 0.4, 6.1, "the land the people already lived on", 0.4, 0.8),
         ]},
         [
+            {"kind": "archive", "src": "graphics/chile_parchment.png", "size": 0.62,
+             "tilt": -3.5, "pos": [0.5, 0.40], "a": 0.2, "b": 3.6},
             {"kind": "display", "text": "15th CENTURY", "size_h": 0.045,
-             "pos": [0.5, 0.18], "a": 0.3, "b": 3.4},
+             "pos": [0.5, 0.16], "a": 0.3, "b": 3.4},
             {"kind": "prop", "icon": "person_hiker_a", "h": 0.09, "persist": "locals_a",
              "stage": "enter", "geo": [-70.9, -34.2], "a": 0.8, "b": 6.1},
             {"kind": "prop", "icon": "person_woman", "h": 0.085, "persist": "locals_b",
@@ -209,10 +220,12 @@ def chile_story():
             fill("Chile", "#E23B3B", 4.8, 8.5, "the coast the ship is sailing toward", 0.45, 0.7),
         ]},
         [
+            {"kind": "archive", "src": "graphics/chile_beach.png", "size": 0.70,
+             "tilt": 2.0, "pos": [0.5, 0.40], "a": 0.15, "b": 3.8},
             {"kind": "route", "pts": SHIP, "col": [255, 214, 80], "w": 0.006,
              "reveal": 6.6, "flow": True,
              "ends": [{"geo": SHIP[0], "label": "IBERIA"}, {"geo": SHIP[-1], "label": "OFF CHILE"}],
-             "rider": {"icon": "warship", "h": 0.08, "sea": True, "cruise": 0.0},
+             "rider": {"icon": "galleon", "h": 0.09, "sea": True, "cruise": 0.0},
              "a": 0.2, "b": 8.4},
             {"kind": "prop", "icon": "person_hiker_a", "h": 0.09, "persist": "locals_a",
              "stage": "exit", "geo": [-70.9, -34.2], "a": -5.4, "b": 6.2},
@@ -385,8 +398,10 @@ def dingo_story():
             fill("Australia", "#E8873A", -0.5, 5.1, "Australia stays under the search", 0.28, 0.4),
         ]},
         [
-            {"kind": "route", "pts": FENCE[-3:], "col": [255, 255, 255], "w": 0.008,
+            {"kind": "route", "pts": FENCE[-40:], "col": [255, 255, 255], "w": 0.008,
              "reveal": 2.2, "a": 1.6, "b": 5.0},
+            {"kind": "loupe", "geo": [148.9, -26.55], "hd": 4.5, "zoom": 2.4, "r": 0.42,
+             "pos": [0.5, 0.40], "line": FENCE[-60:], "a": 0.3, "b": 3.4},
             {"kind": "label", "text": "FENCE", "geo": [148.6, -26.2], "a": 2.4, "b": 5.05},
         ],
     ))
@@ -418,19 +433,21 @@ def dingo_story():
          ("One wire, one ocean.", "One wire, one ocean")],
         # out to the London–New York line, then back: at 22 s the reference
         # is already on Australia again, with the fence still drawn
-        [[0.0, 50.0, 30.0, 80.0], [1.1, -37.0, 46.0, 38.0],
-         [2.4, 20.0, 20.0, 70.0], [3.8, 134.0, -25.0, 36.0]],
+        # the left pane stays on Australia while the split is up; the flight
+        # away only starts once the second camera has gone
+        [[0.0, 134.0, -22.0, 52.0], [2.8, 134.0, -24.0, 46.0],
+         [4.2, -30.0, 46.0, 60.0], [6.4, 134.0, -25.0, 36.0]],
         {"state": "sat", "fills": [
             fill("United Kingdom", "#F0C24A", 0.3, 3.2, "London, one end of the comparison", 0.45, 0.5),
             fill("United States of America", "#7EB6E8", 0.5, 3.2, "New York, the other end", 0.4, 0.5),
             fill("Australia", "#E8873A", 3.4, 7.7, "back on Australia with the fence still drawn", 0.35, 0.5),
         ]},
         [
+            {"kind": "split", "seam": 0.50, "side": "right",
+             "right": {"lon": -36.0, "lat": 48.0, "hd": 70.0},
+             "measure": [[-0.12, 51.51], [-74.01, 40.71]],
+             "measure_text": "5,585 km", "a": 0.15, "b": 3.2},
             fence_route(12.0 - 18.2, 7.7, reveal=4.0),
-            {"kind": "measure", "pts": [[-0.12, 51.51], [-74.01, 40.71]],
-             "text": "5,585 km", "col": [255, 220, 80], "a": 0.4, "b": 3.3},
-            {"kind": "capital", "text": "LONDON", "geo": [-0.12, 51.51], "a": 0.5, "b": 3.3},
-            {"kind": "capital", "text": "NEW YORK", "geo": [-74.01, 40.71], "a": 0.7, "b": 3.3},
             {"kind": "number", "text": "5,614 km", "sub": "3,488 mi", "size_h": 0.048,
              "pos": [0.5, 0.2], "a": 3.6, "b": 7.6},
         ],
@@ -447,8 +464,11 @@ def dingo_story():
             {"kind": "number", "text": "60 km/h", "count": [0, 60], "unit": "km/h",
              "dur": 2.4, "sub": "A DINGO", "size_h": 0.07,
              "pos": [0.5, 0.22], "a": 2.2, "b": 8.4},
-            {"kind": "label", "text": "DINGOES", "pos": [0.28, 0.4], "a": 0.4, "b": 9.8},
-            {"kind": "label", "text": "STOCK", "pos": [0.72, 0.4], "a": 0.8, "b": 9.8},
+            {"kind": "prop", "icon": "dingo", "h": 0.16, "pos": [0.30, 0.48], "a": 0.3, "b": 6.5},
+            {"kind": "prop", "icon": "sheep", "h": 0.13, "pos": [0.70, 0.50], "a": 0.8, "b": 6.8},
+            {"kind": "prop", "icon": "kangaroo", "h": 0.20, "pos": [0.50, 0.58], "a": 4.5, "b": 9.6},
+            {"kind": "label", "text": "DINGOES", "pos": [0.28, 0.32], "a": 0.4, "b": 9.8},
+            {"kind": "label", "text": "STOCK", "pos": [0.72, 0.32], "a": 0.8, "b": 9.8},
         ],
     ))
     beats.append(beat(
@@ -541,7 +561,7 @@ def pack(eid, title, total, ref, grade, subjects, beats):
                         "mix": {"bed": None, "sfx": "entrance_only", "lufs": -14}},
         "projection": {"xs": 1.2},
         "grade": grade,
-        "basemap": {"plates": ["world_z4"]},
+        "basemap": {"plates": ["world_z4", "chile_waist", "australia_z6", "australia_fence"]},
         "beats": story_beats,
     }
     tl = {"total": total, "beats": tl_beats, "words": [],
