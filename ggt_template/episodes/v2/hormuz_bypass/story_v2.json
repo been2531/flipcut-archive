@@ -190,6 +190,97 @@
    "overlays": [
     {
      "kind": "route",
+     "id": "hormuz_lane",
+     "pts": [
+      [
+       50.2,
+       26.7
+      ],
+      [
+       51.6,
+       26.55
+      ],
+      [
+       53.0,
+       26.35
+      ],
+      [
+       54.6,
+       26.3
+      ],
+      [
+       55.9,
+       26.45
+      ],
+      [
+       56.45,
+       26.45
+      ],
+      [
+       56.9,
+       25.9
+      ],
+      [
+       57.8,
+       25.0
+      ],
+      [
+       59.2,
+       24.0
+      ],
+      [
+       61.5,
+       22.8
+      ],
+      [
+       64.0,
+       21.5
+      ]
+     ],
+     "a": 0.0,
+     "b": 1.9,
+     "col": [
+      92,
+      214,
+      255
+     ],
+     "w": 0.0085,
+     "glow": 1.4,
+     "reveal": 0.8
+    },
+    {
+     "kind": "prop",
+     "icon": "tanker",
+     "h": 0.12,
+     "along": "hormuz_lane",
+     "span": [
+      0.38,
+      0.55
+     ],
+     "a": 0.0,
+     "b": 1.9,
+     "why": "Hormuz traffic the line is about"
+    },
+    {
+     "kind": "label",
+     "text": "Strait of Hormuz",
+     "a": 0.0,
+     "b": 1.7,
+     "fs": 0.5,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true,
+     "geo": [
+      56.6,
+      26.9
+     ]
+    },
+    {
+     "kind": "pipeline",
+     "id": "petroline",
      "pts": [
       [
        49.68,
@@ -228,109 +319,80 @@
        24.09
       ]
      ],
-     "a": 0.05,
+     "a": 0.6,
      "b": 4.1,
-     "col": [
-      250,
-      196,
-      40
-     ],
-     "w": 0.0085,
-     "glow": 1.4,
-     "reveal": 1.6,
-     "dots": [
+     "build": 2.2,
+     "stations": [
       [
-       49.68,
-       25.94
+       47.3,
+       25.6
       ],
       [
-       38.06,
-       24.09
+       45.0,
+       25.33
+      ],
+      [
+       42.6,
+       25.03
+      ],
+      [
+       40.6,
+       24.75
       ]
+     ],
+     "flow": true,
+     "ends": [
+      {
+       "name": "Abqaiq",
+       "geo": [
+        49.68,
+        25.94
+       ],
+       "region": "Saudi Arabia",
+       "icon": "refinery"
+      },
+      {
+       "name": "Yanbu",
+       "geo": [
+        38.06,
+        24.09
+       ],
+       "region": "Saudi Arabia",
+       "icon": "port_crane"
+      }
      ]
     },
     {
      "kind": "label",
      "text": "Saudi Arabia",
-     "region": "Saudi Arabia",
-     "a": 0.15,
-     "b": 2.6,
+     "a": 0.9,
+     "b": 4.1,
      "fs": 0.58,
      "col": [
       255,
       255,
       255
      ],
-     "shadow": true
+     "shadow": true,
+     "region": "Saudi Arabia"
     },
     {
-     "kind": "label",
-     "text": "Strait of Hormuz",
-     "geo": [
-      56.6,
-      26.9
-     ],
-     "a": 0.0,
-     "b": 1.6,
-     "fs": 0.5,
-     "col": [
-      255,
-      255,
-      255
-     ],
-     "shadow": true
-    },
-    {
-     "kind": "prop",
-     "icon": "pipeline",
-     "h": 0.157,
-     "geo": [
-      49.68,
-      25.94
-     ],
-     "a": 0.5,
-     "b": 3.0
-    },
-    {
-     "kind": "prop",
-     "icon": "tanker",
-     "h": 0.13,
-     "geo": [
-      56.5,
-      26.2
-     ],
-     "yaw": 45,
-     "a": 0.0,
-     "b": 1.8
-    },
-    {
-     "kind": "prop",
-     "icon": "tanker",
-     "h": 0.13,
-     "geo": [
-      37.6,
-      24.0
-     ],
-     "yaw": 90,
-     "a": 2.6,
-     "b": 4.1
-    },
-    {
-     "kind": "danger",
-     "skull": false,
+     "kind": "pulse",
      "geo": [
       40.5,
       24.75
      ],
-     "r": 0.1,
-     "grow": 0.35,
+     "r": 0.07,
+     "n": 3,
+     "period": 0.9,
      "col": [
-      235,
-      64,
-      52
+      255,
+      70,
+      60
      ],
-     "a": 3.0,
-     "b": 4.1
+     "a": 3.05,
+     "b": 4.1,
+     "why": "it just got hit"
     }
    ]
   },
@@ -397,6 +459,7 @@
    "overlays": [
     {
      "kind": "route",
+     "id": "hormuz_lane",
      "pts": [
       [
        50.2,
@@ -453,10 +516,7 @@
      "w": 0.0085,
      "glow": 1.4,
      "reveal": 1.0,
-     "dash": [
-      22,
-      14
-     ]
+     "flow": true
     },
     {
      "kind": "number",
@@ -468,59 +528,37 @@
       0.14
      ],
      "a": 0.3,
-     "b": 2.6
+     "b": 4.6
     },
     {
      "kind": "prop",
      "icon": "tanker",
-     "h": 0.139,
-     "geo": [
-      55.4,
-      26.25
-     ],
-     "yaw": 0,
-     "a": 0.3,
-     "b": 6.2
-    },
-    {
-     "kind": "prop",
-     "icon": "tanker",
-     "h": 0.13,
-     "geo": [
-      57.3,
-      25.4
-     ],
-     "yaw": 45,
-     "a": 0.9,
-     "b": 6.2
-    },
-    {
-     "kind": "prop",
-     "icon": "pipeline",
-     "h": 0.13,
-     "geo": [
-      50.3,
-      26.0
-     ],
-     "a": 1.2,
-     "b": 6.2
-    },
-    {
-     "kind": "prop",
-     "icon": "warship",
      "h": 0.12,
-     "geo": [
-      57.6,
-      25.9
+     "along": "hormuz_lane",
+     "span": [
+      0.3,
+      0.52
      ],
-     "yaw": 45,
-     "a": 4.4,
-     "b": 6.2
+     "a": 0.3,
+     "b": 6.2,
+     "why": "oil sailed through here"
+    },
+    {
+     "kind": "prop",
+     "icon": "tanker",
+     "h": 0.12,
+     "along": "hormuz_lane",
+     "span": [
+      0.52,
+      0.78
+     ],
+     "a": 1.0,
+     "b": 6.2,
+     "why": "oil sailed through here"
     },
     {
      "kind": "label",
      "text": "Iran",
-     "region": "Iran",
      "a": 2.5,
      "b": 6.2,
      "fs": 0.58,
@@ -529,12 +567,12 @@
       255,
       255
      ],
-     "shadow": true
+     "shadow": true,
+     "region": "Iran"
     },
     {
      "kind": "label",
      "text": "Oman",
-     "region": "Oman",
      "a": 2.7,
      "b": 6.2,
      "fs": 0.58,
@@ -543,7 +581,8 @@
       255,
       255
      ],
-     "shadow": true
+     "shadow": true,
+     "region": "Oman"
     }
    ]
   },
@@ -601,6 +640,7 @@
    "overlays": [
     {
      "kind": "route",
+     "id": "hormuz_cut",
      "pts": [
       [
        50.2,
@@ -656,7 +696,9 @@
      ],
      "w": 0.006,
      "glow": 0.8,
-     "reveal": 1.0,
+     "reveal": 0.0,
+     "fade_in": 0.02,
+     "flow": false,
      "gap": {
       "lonlat": [
        56.45,
@@ -668,40 +710,43 @@
     {
      "kind": "prop",
      "icon": "warship",
-     "h": 0.157,
+     "h": 0.13,
      "geo": [
-      56.0,
-      26.0
+      57.1,
+      25.3
      ],
      "yaw": 45,
-     "a": 0.2,
-     "b": 4.63
+     "a": 0.3,
+     "b": 4.63,
+     "static": true,
+     "why": "the war on Iran"
     },
     {
      "kind": "prop",
      "icon": "tanker",
      "h": 0.12,
      "geo": [
-      57.0,
-      25.7
+      54.9,
+      26.5
      ],
-     "yaw": 45,
      "a": 2.4,
-     "b": 4.63
+     "b": 4.63,
+     "static": true,
+     "why": "the flow collapsed: tankers wait"
     },
     {
      "kind": "label",
      "text": "Iran",
-     "region": "Iran",
      "a": 0.1,
-     "b": 2.2,
+     "b": 2.4,
      "fs": 0.58,
      "col": [
       255,
       255,
       255
      ],
-     "shadow": true
+     "shadow": true,
+     "region": "Iran"
     },
     {
      "kind": "number",
@@ -713,7 +758,9 @@
       0.14
      ],
      "a": 2.2,
-     "b": 4.63
+     "b": 4.63,
+     "count_from": 21.6,
+     "count_dur": 1.0
     }
    ]
   },
@@ -783,7 +830,8 @@
    },
    "overlays": [
     {
-     "kind": "route",
+     "kind": "pipeline",
+     "id": "petroline",
      "pts": [
       [
        49.68,
@@ -824,98 +872,66 @@
      ],
      "a": 0.1,
      "b": 6.0,
-     "col": [
-      250,
-      196,
-      40
-     ],
-     "w": 0.0085,
-     "glow": 1.4,
-     "reveal": 3.4,
-     "dots": [
+     "build": 2.8,
+     "stations": [
       [
-       49.68,
-       25.94
+       47.3,
+       25.6
       ],
       [
-       38.06,
-       24.09
+       45.0,
+       25.33
+      ],
+      [
+       42.6,
+       25.03
+      ],
+      [
+       40.6,
+       24.75
       ]
-     ]
+     ],
+     "flow": true,
+     "ends": [
+      {
+       "name": "Abqaiq",
+       "geo": [
+        49.68,
+        25.94
+       ],
+       "region": "Saudi Arabia",
+       "icon": "refinery"
+      },
+      {
+       "name": "Yanbu",
+       "geo": [
+        38.06,
+        24.09
+       ],
+       "region": "Saudi Arabia",
+       "icon": "port_crane"
+      }
+     ],
+     "measure": "~1,200 km"
     },
     {
      "kind": "label",
      "text": "Saudi Arabia",
-     "region": "Saudi Arabia",
-     "a": 0.15,
-     "b": 2.4,
+     "a": 0.6,
+     "b": 2.6,
      "fs": 0.58,
      "col": [
       255,
       255,
       255
      ],
-     "shadow": true
-    },
-    {
-     "kind": "measure",
-     "pts": [
-      [
-       39.6,
-       23.7
-      ],
-      [
-       48.2,
-       25.15
-      ]
-     ],
-     "text": "~1,200 km",
-     "a": 2.3,
-     "b": 3.4,
-     "w": 0.0034
-    },
-    {
-     "kind": "prop",
-     "icon": "pipeline",
-     "h": 0.157,
-     "geo": [
-      49.68,
-      26.2
-     ],
-     "a": 0.1,
-     "b": 4.6
-    },
-    {
-     "kind": "prop",
-     "icon": "tanker",
-     "h": 0.139,
-     "geo": [
-      37.7,
-      23.8
-     ],
-     "yaw": 90,
-     "a": 2.8,
-     "b": 6.0
-    },
-    {
-     "kind": "capital",
-     "text": "Yanbu",
-     "geo": [
-      38.06,
-      24.09
-     ],
-     "region": "Saudi Arabia",
-     "a": 5.0,
-     "b": 6.0
+     "shadow": true,
+     "region": "Saudi Arabia"
     },
     {
      "kind": "label",
      "text": "Red Sea",
-     "geo": [
-      37.2,
-      23.2
-     ],
-     "a": 5.0,
+     "a": 4.8,
      "b": 6.0,
      "fs": 0.5,
      "col": [
@@ -923,18 +939,24 @@
       255,
       255
      ],
-     "shadow": true
+     "shadow": true,
+     "geo": [
+      37.2,
+      23.0
+     ]
     },
     {
      "kind": "prop",
-     "icon": "pipeline",
-     "h": 0.12,
-     "geo": [
-      44.5,
-      24.6
+     "icon": "tanker",
+     "h": 0.09,
+     "along": "bab_lane",
+     "span": [
+      0.03,
+      0.12
      ],
-     "a": 1.4,
-     "b": 4.2
+     "a": 3.4,
+     "b": 6.0,
+     "why": "crude leaves Yanbu by sea"
     }
    ]
   },
@@ -990,7 +1012,8 @@
    },
    "overlays": [
     {
-     "kind": "route",
+     "kind": "pipeline",
+     "id": "petroline",
      "pts": [
       [
        49.68,
@@ -1031,23 +1054,45 @@
      ],
      "a": 0.0,
      "b": 4.43,
-     "col": [
-      250,
-      196,
-      40
-     ],
-     "w": 0.0085,
-     "glow": 1.4,
-     "reveal": 0.6,
-     "dots": [
+     "build": 0.6,
+     "stations": [
       [
-       49.68,
-       25.94
+       47.3,
+       25.6
       ],
       [
-       38.06,
-       24.09
+       45.0,
+       25.33
+      ],
+      [
+       42.6,
+       25.03
+      ],
+      [
+       40.6,
+       24.75
       ]
+     ],
+     "flow": true,
+     "ends": [
+      {
+       "name": "Abqaiq",
+       "geo": [
+        49.68,
+        25.94
+       ],
+       "region": "Saudi Arabia",
+       "icon": "refinery"
+      },
+      {
+       "name": "Yanbu",
+       "geo": [
+        38.06,
+        24.09
+       ],
+       "region": "Saudi Arabia",
+       "icon": "port_crane"
+      }
      ]
     },
     {
@@ -1064,26 +1109,16 @@
     },
     {
      "kind": "prop",
-     "icon": "pipeline",
-     "h": 0.139,
-     "geo": [
-      48.8,
-      25.7
-     ],
-     "a": 0.1,
-     "b": 4.43
-    },
-    {
-     "kind": "prop",
      "icon": "tanker",
-     "h": 0.139,
-     "geo": [
-      37.4,
-      23.6
+     "h": 0.09,
+     "along": "bab_lane",
+     "span": [
+      0.07,
+      0.16
      ],
-     "yaw": 90,
-     "a": 0.4,
-     "b": 4.43
+     "a": 0.3,
+     "b": 4.43,
+     "why": "barrels now take this route"
     }
    ]
   },
@@ -1139,7 +1174,8 @@
    },
    "overlays": [
     {
-     "kind": "route",
+     "kind": "pipeline",
+     "id": "petroline",
      "pts": [
       [
        49.68,
@@ -1180,14 +1216,46 @@
      ],
      "a": 0.0,
      "b": 6.89,
-     "col": [
-      250,
-      196,
-      40
+     "build": 0.5,
+     "stations": [
+      [
+       47.3,
+       25.6
+      ],
+      [
+       45.0,
+       25.33
+      ],
+      [
+       42.6,
+       25.03
+      ],
+      [
+       40.6,
+       24.75
+      ]
      ],
-     "w": 0.0085,
-     "glow": 1.4,
-     "reveal": 0.5
+     "flow": true,
+     "ends": [
+      {
+       "name": "Abqaiq",
+       "geo": [
+        49.68,
+        25.94
+       ],
+       "region": "Saudi Arabia",
+       "icon": "refinery"
+      },
+      {
+       "name": "Yanbu",
+       "geo": [
+        38.06,
+        24.09
+       ],
+       "region": "Saudi Arabia",
+       "icon": "port_crane"
+      }
+     ]
     },
     {
      "kind": "capital",
@@ -1198,24 +1266,37 @@
      ],
      "region": "Saudi Arabia",
      "a": 0.3,
-     "b": 4.5
+     "b": 4.6
     },
     {
-     "kind": "danger",
-     "skull": false,
+     "kind": "pulse",
      "geo": [
-      40.5,
-      24.8
+      40.6,
+      24.75
      ],
-     "r": 0.12,
-     "grow": 0.5,
+     "r": 0.1,
+     "n": 3,
+     "period": 0.9,
      "col": [
-      235,
-      64,
-      52
+      255,
+      70,
+      60
      ],
-     "a": 1.4,
-     "b": 4.6
+     "a": 2.1,
+     "b": 4.6,
+     "why": "the line was hit"
+    },
+    {
+     "kind": "blast",
+     "look": "fire",
+     "size": 0.07,
+     "geo": [
+      40.6,
+      24.75
+     ],
+     "a": 4.0,
+     "b": 5.4,
+     "why": "a limited fire"
     },
     {
      "kind": "chip",
@@ -1236,18 +1317,6 @@
      ],
      "a": 4.6,
      "b": 6.89
-    },
-    {
-     "kind": "prop",
-     "icon": "pipeline",
-     "h": 0.12,
-     "geo": [
-      40.15,
-      24.55
-     ],
-     "yaw": 45,
-     "a": 0.1,
-     "b": 6.8
     }
    ]
   },
@@ -1319,7 +1388,33 @@
    },
    "overlays": [
     {
+     "kind": "capital",
+     "text": "Yanbu",
+     "geo": [
+      38.06,
+      24.09
+     ],
+     "region": "Saudi Arabia",
+     "a": 0.1,
+     "b": 2.4
+    },
+    {
+     "kind": "prop",
+     "icon": "tanker",
+     "h": 0.09,
+     "along": "bab_lane",
+     "span": [
+      0.03,
+      0.06
+     ],
+     "a": 0.1,
+     "b": 2.4,
+     "why": "tankers at Yanbu",
+     "exit": "pop"
+    },
+    {
      "kind": "route",
+     "id": "suez_lane",
      "pts": [
       [
        38.0,
@@ -1355,7 +1450,7 @@
       ]
      ],
      "a": 2.3,
-     "b": 5.72,
+     "b": 4.8,
      "col": [
       92,
       214,
@@ -1363,10 +1458,56 @@
      ],
      "w": 0.0085,
      "glow": 1.4,
-     "reveal": 1.2
+     "reveal": 1.2,
+     "flow": true
+    },
+    {
+     "kind": "prop",
+     "icon": "tanker",
+     "h": 0.12,
+     "along": "suez_lane",
+     "span": [
+      0.15,
+      0.75
+     ],
+     "a": 2.5,
+     "b": 4.8,
+     "why": "north through Suez"
+    },
+    {
+     "kind": "label",
+     "text": "Egypt",
+     "a": 2.6,
+     "b": 4.8,
+     "fs": 0.58,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true,
+     "region": "Egypt"
+    },
+    {
+     "kind": "label",
+     "text": "Suez Canal",
+     "a": 2.8,
+     "b": 4.8,
+     "fs": 0.48,
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "shadow": true,
+     "geo": [
+      32.4,
+      30.6
+     ]
     },
     {
      "kind": "route",
+     "id": "bab_lane",
      "pts": [
       [
        38.0,
@@ -1422,90 +1563,25 @@
      ],
      "w": 0.0085,
      "glow": 1.4,
-     "reveal": 1.0
-    },
-    {
-     "kind": "prop",
-     "icon": "tanker",
-     "h": 0.139,
-     "geo": [
-      37.7,
-      24.2
-     ],
-     "yaw": 90,
-     "a": 0.1,
-     "b": 2.6
+     "reveal": 1.0,
+     "flow": true
     },
     {
      "kind": "prop",
      "icon": "tanker",
      "h": 0.12,
-     "geo": [
-      34.6,
-      27.6
+     "along": "bab_lane",
+     "span": [
+      0.35,
+      0.55
      ],
-     "yaw": 45,
-     "a": 2.6,
-     "b": 4.8
-    },
-    {
-     "kind": "prop",
-     "icon": "tanker",
-     "h": 0.12,
-     "geo": [
-      41.0,
-      16.6
-     ],
-     "yaw": 45,
      "a": 3.95,
-     "b": 5.72
-    },
-    {
-     "kind": "capital",
-     "text": "Yanbu",
-     "geo": [
-      38.06,
-      24.09
-     ],
-     "region": "Saudi Arabia",
-     "a": 0.1,
-     "b": 2.4
-    },
-    {
-     "kind": "label",
-     "text": "Egypt",
-     "region": "Egypt",
-     "a": 2.6,
-     "b": 4.8,
-     "fs": 0.58,
-     "col": [
-      255,
-      255,
-      255
-     ],
-     "shadow": true
-    },
-    {
-     "kind": "label",
-     "text": "Suez Canal",
-     "geo": [
-      32.4,
-      30.6
-     ],
-     "a": 2.8,
-     "b": 4.8,
-     "fs": 0.48,
-     "col": [
-      255,
-      255,
-      255
-     ],
-     "shadow": true
+     "b": 5.72,
+     "why": "south through Bab el-Mandeb"
     },
     {
      "kind": "label",
      "text": "Yemen",
-     "region": "Yemen",
      "a": 4.0,
      "b": 5.72,
      "fs": 0.58,
@@ -1514,15 +1590,12 @@
       255,
       255
      ],
-     "shadow": true
+     "shadow": true,
+     "region": "Yemen"
     },
     {
      "kind": "label",
      "text": "Bab el-Mandeb",
-     "geo": [
-      43.35,
-      12.62
-     ],
      "a": 4.2,
      "b": 5.72,
      "fs": 0.5,
@@ -1531,7 +1604,11 @@
       255,
       255
      ],
-     "shadow": true
+     "shadow": true,
+     "geo": [
+      43.35,
+      12.62
+     ]
     }
    ]
   },
@@ -1595,6 +1672,7 @@
    "overlays": [
     {
      "kind": "route",
+     "id": "bab_lane",
      "pts": [
       [
        38.0,
@@ -1650,38 +1728,39 @@
      ],
      "w": 0.0085,
      "glow": 1.4,
-     "reveal": 0.6
+     "reveal": 0.6,
+     "flow": true
     },
     {
      "kind": "label",
      "text": "Bab el-Mandeb",
-     "geo": [
-      43.35,
-      12.45
-     ],
      "a": 0.1,
-     "b": 2.0,
+     "b": 2.4,
      "fs": 0.5,
      "col": [
       255,
       255,
       255
      ],
-     "shadow": true
+     "shadow": true,
+     "geo": [
+      43.35,
+      12.45
+     ]
     },
     {
      "kind": "label",
      "text": "Yemen",
-     "region": "Yemen",
      "a": 0.2,
-     "b": 2.2,
+     "b": 2.4,
      "fs": 0.58,
      "col": [
       255,
       255,
       255
      ],
-     "shadow": true
+     "shadow": true,
+     "region": "Yemen"
     },
     {
      "kind": "number",
@@ -1705,43 +1784,47 @@
       0.14
      ],
      "a": 4.4,
-     "b": 7.4
-    },
-    {
-     "kind": "prop",
-     "icon": "tanker",
-     "h": 0.148,
-     "geo": [
-      43.15,
-      12.9
-     ],
-     "yaw": 90,
-     "a": 0.3,
-     "b": 7.4
-    },
-    {
-     "kind": "prop",
-     "icon": "warship",
-     "h": 0.13,
-     "geo": [
-      43.6,
-      12.35
-     ],
-     "yaw": 45,
-     "a": 2.0,
-     "b": 7.4
+     "b": 7.4,
+     "count_from": 8.1
     },
     {
      "kind": "prop",
      "icon": "tanker",
      "h": 0.12,
-     "geo": [
-      43.0,
-      13.2
+     "along": "bab_lane",
+     "span": [
+      0.52,
+      0.64
      ],
-     "yaw": 90,
-     "a": 5.8,
-     "b": 7.6
+     "a": 0.3,
+     "b": 4.4,
+     "why": "oil through Bab el-Mandeb"
+    },
+    {
+     "kind": "prop",
+     "icon": "tanker",
+     "h": 0.12,
+     "along": "bab_lane",
+     "span": [
+      0.56,
+      0.62
+     ],
+     "a": 2.0,
+     "b": 4.4,
+     "why": "8.1M a day: traffic jumped"
+    },
+    {
+     "kind": "prop",
+     "icon": "tanker",
+     "h": 0.12,
+     "along": "bab_lane",
+     "span": [
+      0.6,
+      0.68
+     ],
+     "a": 4.4,
+     "b": 7.5,
+     "why": "then slipped"
     }
    ]
   },
@@ -1795,7 +1878,6 @@
     {
      "kind": "label",
      "text": "Yemen",
-     "region": "Yemen",
      "a": 0.1,
      "b": 2.4,
      "fs": 0.58,
@@ -1804,7 +1886,8 @@
       255,
       255
      ],
-     "shadow": true
+     "shadow": true,
+     "region": "Yemen"
     },
     {
      "kind": "capital",
@@ -1830,6 +1913,7 @@
     },
     {
      "kind": "route",
+     "id": "retreat",
      "pts": [
       [
        43.42,
@@ -1841,7 +1925,7 @@
       ],
       [
        44.5,
-       12.75
+       12.85
       ],
       [
        45.0,
@@ -1860,7 +1944,8 @@
       18,
       12
      ],
-     "reveal": 1.6
+     "reveal": 1.6,
+     "flow": false
     },
     {
      "kind": "capital",
@@ -1870,7 +1955,7 @@
       12.79
      ],
      "region": "Yemen",
-     "a": 3.12,
+     "a": 2.9,
      "b": 4.12
     },
     {
@@ -1886,26 +1971,15 @@
     {
      "kind": "prop",
      "icon": "armored_pickup",
-     "h": 0.139,
-     "geo": [
-      43.5,
-      12.95
+     "h": 0.11,
+     "along": "retreat",
+     "travel": [
+      1.7,
+      3.7
      ],
-     "yaw": 90,
      "a": 0.3,
-     "b": 2.2
-    },
-    {
-     "kind": "prop",
-     "icon": "armored_pickup",
-     "h": 0.139,
-     "geo": [
-      44.6,
-      12.8
-     ],
-     "yaw": 90,
-     "a": 2.4,
-     "b": 4.12
+     "b": 4.12,
+     "why": "forces pulled back to Aden"
     }
    ]
   },
@@ -1988,10 +2062,6 @@
     {
      "kind": "label",
      "text": "Bab el-Mandeb",
-     "geo": [
-      43.35,
-      12.5
-     ],
      "a": 0.3,
      "b": 3.84,
      "fs": 0.5,
@@ -2000,48 +2070,20 @@
       255,
       255
      ],
-     "shadow": true
-    },
-    {
-     "kind": "label",
-     "text": "Saudi Arabia",
-     "region": "Saudi Arabia",
-     "a": 2.0,
-     "b": 3.84,
-     "fs": 0.58,
-     "col": [
-      255,
-      255,
-      255
-     ],
      "shadow": true,
-     "pos": [
-      0.5,
-      0.2
+     "geo": [
+      43.35,
+      12.5
      ]
     },
     {
-     "kind": "prop",
-     "icon": "tanker",
-     "h": 0.139,
-     "geo": [
-      43.1,
-      12.4
+     "kind": "chip",
+     "text": "Riyadh: no comment",
+     "pos": [
+      0.5,
+      0.17
      ],
-     "yaw": 90,
-     "a": 0.4,
-     "b": 3.84
-    },
-    {
-     "kind": "prop",
-     "icon": "warship",
-     "h": 0.13,
-     "geo": [
-      43.7,
-      12.2
-     ],
-     "yaw": 45,
-     "a": 1.0,
+     "a": 2.2,
      "b": 3.84
     }
    ]
@@ -2097,116 +2139,7 @@
    "overlays": [
     {
      "kind": "route",
-     "pts": [
-      [
-       49.68,
-       25.94
-      ],
-      [
-       48.3,
-       25.75
-      ],
-      [
-       46.9,
-       25.55
-      ],
-      [
-       45.2,
-       25.35
-      ],
-      [
-       43.6,
-       25.15
-      ],
-      [
-       42.0,
-       24.95
-      ],
-      [
-       40.6,
-       24.75
-      ],
-      [
-       39.4,
-       24.45
-      ],
-      [
-       38.06,
-       24.09
-      ]
-     ],
-     "a": 0.0,
-     "b": 2.55,
-     "col": [
-      250,
-      196,
-      40
-     ],
-     "w": 0.0085,
-     "glow": 1.4,
-     "reveal": 0.6
-    },
-    {
-     "kind": "route",
-     "pts": [
-      [
-       38.0,
-       24.05
-      ],
-      [
-       38.6,
-       22.2
-      ],
-      [
-       39.5,
-       19.8
-      ],
-      [
-       40.6,
-       17.4
-      ],
-      [
-       41.7,
-       15.3
-      ],
-      [
-       42.6,
-       13.9
-      ],
-      [
-       43.35,
-       12.62
-      ],
-      [
-       44.2,
-       12.15
-      ],
-      [
-       45.4,
-       11.9
-      ],
-      [
-       48.0,
-       12.4
-      ],
-      [
-       51.2,
-       12.7
-      ]
-     ],
-     "a": 0.0,
-     "b": 2.55,
-     "col": [
-      92,
-      214,
-      255
-     ],
-     "w": 0.0085,
-     "glow": 1.4,
-     "reveal": 0.6
-    },
-    {
-     "kind": "route",
+     "id": "hormuz_lane",
      "pts": [
       [
        50.2,
@@ -2262,12 +2195,137 @@
      ],
      "w": 0.0085,
      "glow": 1.4,
-     "reveal": 0.6
+     "reveal": 0.6,
+     "flow": true
+    },
+    {
+     "kind": "pipeline",
+     "id": "petroline",
+     "pts": [
+      [
+       49.68,
+       25.94
+      ],
+      [
+       48.3,
+       25.75
+      ],
+      [
+       46.9,
+       25.55
+      ],
+      [
+       45.2,
+       25.35
+      ],
+      [
+       43.6,
+       25.15
+      ],
+      [
+       42.0,
+       24.95
+      ],
+      [
+       40.6,
+       24.75
+      ],
+      [
+       39.4,
+       24.45
+      ],
+      [
+       38.06,
+       24.09
+      ]
+     ],
+     "a": 0.0,
+     "b": 2.55,
+     "build": 0.7,
+     "stations": [
+      [
+       47.3,
+       25.6
+      ],
+      [
+       45.0,
+       25.33
+      ],
+      [
+       42.6,
+       25.03
+      ],
+      [
+       40.6,
+       24.75
+      ]
+     ],
+     "flow": true
+    },
+    {
+     "kind": "route",
+     "id": "bab_lane",
+     "pts": [
+      [
+       38.0,
+       24.05
+      ],
+      [
+       38.6,
+       22.2
+      ],
+      [
+       39.5,
+       19.8
+      ],
+      [
+       40.6,
+       17.4
+      ],
+      [
+       41.7,
+       15.3
+      ],
+      [
+       42.6,
+       13.9
+      ],
+      [
+       43.35,
+       12.62
+      ],
+      [
+       44.2,
+       12.15
+      ],
+      [
+       45.4,
+       11.9
+      ],
+      [
+       48.0,
+       12.4
+      ],
+      [
+       51.2,
+       12.7
+      ]
+     ],
+     "a": 0.0,
+     "b": 2.55,
+     "col": [
+      92,
+      214,
+      255
+     ],
+     "w": 0.0085,
+     "glow": 1.4,
+     "reveal": 0.6,
+     "flow": true
     },
     {
      "kind": "label",
      "text": "Saudi Arabia",
-     "region": "Saudi Arabia",
      "a": 0.4,
      "b": 2.55,
      "fs": 0.58,
@@ -2276,78 +2334,60 @@
       255,
       255
      ],
-     "shadow": true
+     "shadow": true,
+     "region": "Saudi Arabia"
     },
     {
-     "kind": "danger",
-     "skull": false,
+     "kind": "pulse",
      "geo": [
       43.4,
       12.7
      ],
-     "r": 0.08,
-     "grow": 0.4,
+     "r": 0.06,
+     "n": 2,
+     "period": 1.0,
      "col": [
-      235,
-      64,
-      52
+      255,
+      70,
+      60
      ],
-     "a": 0.2,
-     "b": 2.55
+     "a": 0.3,
+     "b": 2.55,
+     "why": "the other strait"
     },
     {
-     "kind": "danger",
-     "skull": false,
+     "kind": "pulse",
      "geo": [
       56.4,
       26.5
      ],
-     "r": 0.08,
-     "grow": 0.4,
+     "r": 0.06,
+     "n": 2,
+     "period": 1.0,
      "col": [
-      235,
-      64,
-      52
+      255,
+      70,
+      60
      ],
-     "a": 1.5499999999999998,
-     "b": 2.55
+     "a": 1.4,
+     "b": 2.55,
+     "why": "one strait"
     },
     {
      "kind": "prop",
      "icon": "tanker",
-     "h": 0.139,
-     "geo": [
-      43.0,
-      13.3
+     "h": 0.12,
+     "along": "bab_lane",
+     "span": [
+      0.6,
+      0.7
      ],
-     "yaw": 90,
      "a": 0.0,
-     "b": 2.2
-    },
-    {
-     "kind": "prop",
-     "icon": "pipeline",
-     "h": 0.139,
-     "geo": [
-      47.5,
-      25.6
-     ],
-     "a": 1.0,
-     "b": 2.55
-    },
-    {
-     "kind": "prop",
-     "icon": "tanker",
-     "h": 0.139,
-     "geo": [
-      56.5,
-      26.2
-     ],
-     "yaw": 45,
-     "a": 1.5499999999999998,
-     "b": 2.55
+     "b": 2.55,
+     "why": "the way around"
     }
    ]
   }
- ]
+ ],
+ "prop_density": 0
 }
