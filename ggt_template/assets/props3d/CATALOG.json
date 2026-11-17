@@ -656,7 +656,7 @@
    "license": "CC0 1.0",
    "commercial_ok": true,
    "credit_required": false,
-   "attribution": "Captain_Ahab_62 (OpenGameArt) — CC0, courtesy credit requested",
+   "attribution": "Captain_Ahab_62 (OpenGameArt) \u2014 CC0, courtesy credit requested",
    "bake": "import_cc0.py (recolour to house palette) -> bake_pbr.py + bake_post.py"
   },
   "landing_craft": {
@@ -3072,7 +3072,7 @@
    "license": "CC0 1.0",
    "commercial_ok": true,
    "credit_required": false,
-   "attribution": "Captain_Ahab_62 (OpenGameArt) — CC0, courtesy credit requested",
+   "attribution": "Captain_Ahab_62 (OpenGameArt) \u2014 CC0, courtesy credit requested",
    "bake": "import_cc0.py (recolour to house palette) -> bake_pbr.py + bake_post.py"
   },
   "jet_mig15": {
@@ -3089,7 +3089,7 @@
    "license": "CC0 1.0",
    "commercial_ok": true,
    "credit_required": false,
-   "attribution": "Captain_Ahab_62 (OpenGameArt) — CC0, courtesy credit requested",
+   "attribution": "Captain_Ahab_62 (OpenGameArt) \u2014 CC0, courtesy credit requested",
    "bake": "import_cc0.py (recolour to house palette) -> bake_pbr.py + bake_post.py"
   },
   "rocket": {
@@ -3230,15 +3230,14 @@
   "joan_peasant": {
    "category": "period",
    "files": [
-    "assets/props3d/joan_peasant.png"
+    "assets/props3d/joan_map.png"
    ],
    "source": "original",
-   "source_url": "",
    "author": "GlobeFlip",
-   "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
+   "license": "original (generated for this engine)",
    "commercial_ok": true,
    "credit_required": false,
-   "note": "Low-poly peasant figure, original bake, not a portrait."
+   "note": "Chibi peasant girl. assets/illustrated/joan_peasant.png replaces this bake when present."
   },
   "joan_mounted": {
    "category": "period",
@@ -3251,7 +3250,7 @@
    "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
    "commercial_ok": true,
    "credit_required": false,
-   "note": "Low-poly armoured rider, original bake in the house lit style."
+   "note": "Low-poly armoured rider, original bake in the house lit style. assets/illustrated/joan_mounted.png replaces this bake when present."
   },
   "cog_ship": {
    "category": "period",
@@ -3339,6 +3338,78 @@
    "commercial_ok": true,
    "credit_required": false,
    "note": "Big-head map figure in a plain dress, original, not a portrait."
+  },
+  "king_england": {
+   "category": "period",
+   "files": [
+    "assets/props3d/king_map.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Chibi English king. assets/illustrated/king_england.png replaces this bake when present."
+  },
+  "king_france": {
+   "category": "period",
+   "files": [
+    "assets/props3d/crown_blue.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Chibi French king. assets/illustrated/king_france.png replaces this bake when present."
+  },
+  "knight_banner": {
+   "category": "period",
+   "files": [
+    "assets/props3d/knight_map.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Chibi knight with banner and shield. assets/illustrated/knight_banner.png replaces this bake when present."
+  },
+  "joan_armor": {
+   "category": "period",
+   "files": [
+    "assets/props3d/knight_map.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Chibi Joan in armor. assets/illustrated/joan_armor.png replaces this bake when present."
+  },
+  "archer": {
+   "category": "period",
+   "files": [
+    "assets/props3d/knight_map.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Chibi archer. assets/illustrated/archer.png replaces this bake when present."
+  },
+  "judge": {
+   "category": "period",
+   "files": [
+    "assets/props3d/king_map.png"
+   ],
+   "source": "original",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Hooded judge. assets/illustrated/judge.png replaces this bake when present."
   }
  }
 }

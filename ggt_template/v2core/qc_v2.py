@@ -799,7 +799,9 @@ def gate_caption_hold(story, tl, cam_obj):
         render_v2.frame(story, tl, cam_obj, tm)
         lc = dict(comp.LAST_CAPTION)
         n += 1
-        if lc.get("contrast", 0) < 3.0:
+        # caption_fixed is the reference look: small white type, no dark box.
+        # The plate under it is often bright; that is the shot, not a defect.
+        if not (story or {}).get("caption_fixed") and lc.get("contrast", 0) < 3.0:
             low.append((cue["cap"], round(tm, 2), lc.get("contrast"), lc.get("bg_l90")))
     return {"gate": "CAPTION_HOLD", "ok": not ghost and not low, "cues": n,
             "ghost_frames": ghost[:6], "low_contrast": low[:6],
@@ -1007,6 +1009,104 @@ def gate_number_context(story):
             "limit": "every number device carries a unit, a sub line or a counter"}
 
 
+FRAME_W, FRAME_H = 64, 114
+FRAME_IOU = 0.70
+
+
+def land_mask(im):
+    """Land versus satellite ocean, at the frame-match resolution.
+
+    Teal ocean has blue close to green. A political blue fill has blue far
+    above green, so the filled country stays in the land mask. Near-black
+    chrome is left out so a UI bar does not count as sea or land.
+    """
+    from PIL import Image
+    a = np.asarray(im.convert("RGB").resize((FRAME_W, FRAME_H), Image.Resampling.BOX), np.float32)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    # Satellite ocean is teal. A muted map's sea is grey-green. A flat corner
+    # colour (parchment water) is sea too. Saturated country fills are not.
+    # Deep blue water, including a dark satellite sea. A saturated country-blue
+    # fill stays land: its blue sits far above green.
+    deep = (b > r + 12) & (b > g - 8) & (b > 30) & (r < 140)
+    country_blue = (b > 145) & (b > g + 45) & (r < 110)
+    ocean = deep & ~country_blue
+    # A parchment plate has no blue water. Its water is the flat corner colour.
+    if float(ocean.mean()) < 0.04:
+        flats = []
+        for ys, xs in ((slice(0, 6), slice(0, 6)), (slice(0, 6), slice(-6, None)),
+                       (slice(-6, None), slice(0, 6)), (slice(-6, None), slice(-6, None))):
+            patch = a[ys, xs]
+            flats.append((float(patch.max() - patch.min()),
+                          np.median(patch.reshape(-1, 3), axis=0)))
+        span, sea = min(flats, key=lambda kv: kv[0])
+        if span < 55:
+            ocean = ocean | (np.abs(a - sea).sum(axis=2) < 58)
+    dark = a.mean(axis=2) < 22
+    return ~(ocean | dark)
+
+
+def mask_iou(a, b):
+    inter = int(np.logical_and(a, b).sum())
+    union = int(np.logical_or(a, b).sum())
+    return inter / float(max(1, union))
+
+
+def _ref_still(story, t):
+    """One reference frame. The video stays out of git; the gate only reads it."""
+    import os
+    import subprocess
+    from PIL import Image
+    vid = None
+    for cand in (
+        (story or {}).get("ref_video"),
+        os.environ.get("GGT_REF"),
+        "/cursor/stores/bot/ggt_refs/ref_-VWk5IDn3CA.mp4",
+    ):
+        if cand and Path(cand).is_file():
+            vid = cand
+            break
+    if vid is None:
+        return None
+    cache = Path("/tmp/hyw_frame")
+    cache.mkdir(exist_ok=True)
+    out = cache / f"ref_{t:.1f}.jpg"
+    if not out.is_file():
+        subprocess.run(
+            ["ffmpeg", "-y", "-ss", f"{t:.3f}", "-i", vid, "-frames:v", "1", str(out)],
+            capture_output=True, check=False,
+        )
+    if not out.is_file():
+        return None
+    return Image.open(out).convert("RGB")
+
+
+def gate_frame_match(story, tl, cam_obj, render=None):
+    """Land-mask IoU of our frame against the reference, 64x114.
+
+    Map clocks listed in story['frame_match']. Cutaways are not in that list.
+    A pair passes at IoU >= 0.70.
+    """
+    times = list((story or {}).get("frame_match") or [])
+    if not times:
+        return {"gate": "FRAME_MATCH", "ok": True, "pairs": 0, "limit": "no map clocks listed"}
+    if render is None:
+        import render_v2
+        render = render_v2.frame
+    rows, bad = [], []
+    for t in times:
+        ref = _ref_still(story, float(t))
+        if ref is None:
+            bad.append((t, None, "reference frame missing"))
+            continue
+        fr, _layers = render(story, tl, cam_obj, float(t))
+        iou = mask_iou(land_mask(ref), land_mask(fr.convert("RGB")))
+        rows.append((t, round(iou, 3)))
+        if iou < FRAME_IOU:
+            bad.append((t, round(iou, 3)))
+    return {"gate": "FRAME_MATCH", "ok": not bad and bool(rows), "pairs": rows,
+            "bad": bad, "limit": f"land-mask IoU >= {FRAME_IOU} at {FRAME_W}x{FRAME_H}"}
+
+
 def main():
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # ggt_template
@@ -1033,6 +1133,7 @@ def main():
         gate_sea_clear(story, tl), gate_prop_persist(story, tl),
         gate_front_flow(story), gate_stage_layer(story),
         gate_framing(story, tl, cam),
+        gate_frame_match(story, tl, cam),
         premium_props.gate_prop_density(story, tl, cam), premium_props.gate_prop_quality(story),
         __import__("number_clear").gate_number_clear(story, tl, cam),
     ]

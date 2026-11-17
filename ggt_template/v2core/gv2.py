@@ -221,6 +221,72 @@ def _adm1_rings(country, prov, tol=0.02):
     return out
 
 
+# Hundred Years' War, about 1429. English-held France was the north coast
+# (Normandy, Picardy, Calais), the Paris basin, Maine, and Guyenne on the
+# Atlantic. These are Natural Earth 10m admin-1 departments, unioned. The
+# complement is the rest of metropolitan France. No hand-drawn rings.
+ENGLISH_FRANCE_1429 = (
+    "Manche", "Calvados", "Orne", "Eure", "Seine-Maritime",
+    "Nord", "Pas-de-Calais", "Somme", "Oise", "Aisne",
+    "Paris", "Hauts-de-Seine", "Seine-Saint-Denis", "Val-de-Marne",
+    "Val-d'Oise", "Yvelines", "Essonne", "Seine-et-Marne", "Seien-et-Marne",
+    "Eure-et-Loir",
+    "Sarthe", "Mayenne", "Maine-et-Loire",
+    "Vienne", "Deux-Sèvres", "Charente", "Charente-Maritime", "Vendée",
+    "Gironde", "Dordogne", "Lot-et-Garonne", "Landes", "Pyrénées-Atlantiques",
+    "Gers", "Lot",
+)
+BURGUNDY_DEPTS = ("Côte-d'Or", "Saône-et-Loire", "Yonne", "Nièvre")
+PROVINCE_UNIONS = {
+    "English France 1429": ("France", ENGLISH_FRANCE_1429, False),
+    "French France 1429": ("France", ENGLISH_FRANCE_1429, True),
+    "Burgundy": ("France", BURGUNDY_DEPTS, False),
+}
+
+
+def _adm1_union(country, names, exclude=False, tol=0.018):
+    """Union of Natural Earth 10m admin-1 departments in one country.
+
+    `exclude` keeps every metropolitan department that is not in `names`.
+    Overseas departments are left out. The rings are the real coastlines.
+    """
+    import shapefile
+    from shapely.geometry import shape
+    from shapely.ops import unary_union
+    want = {n.strip().lower() for n in names}
+    r = shapefile.Reader(NE_ADM1)
+    fields = [f[0] for f in r.fields[1:]]
+    geoms = []
+    for rec, shp in zip(r.iterRecords(), r.iterShapes()):
+        d = {k.lower(): v for k, v in zip(fields, rec)}
+        if str(d.get("admin") or "").strip().lower() != country.strip().lower():
+            continue
+        if "overseas" in str(d.get("type_en") or "").lower():
+            continue
+        nm = str(d.get("name") or "").strip().lower()
+        hit = nm in want
+        if exclude and hit:
+            continue
+        if not exclude and not hit:
+            continue
+        geoms.append(shape(shp.__geo_interface__))
+    if not geoms:
+        return []
+    g = unary_union(geoms).buffer(0.004).buffer(-0.004)
+    g = g.simplify(tol, preserve_topology=True)
+    out = []
+    for gg in getattr(g, "geoms", [g]):
+        if gg.is_empty or gg.area < 0.02:
+            continue
+        try:
+            ring = [(float(x), float(y)) for x, y in gg.exterior.coords]
+        except Exception:                                         # noqa: BLE001
+            continue
+        if len(ring) >= 8:
+            out.append(ring)
+    return out
+
+
 def region_rings(name):
     # An inline ring set is allowed (a hand-authored corridor the atlas has no
     # polygon for); it is used as-is and never cached.
@@ -234,7 +300,10 @@ def region_rings(name):
         rings = [[(float(x), float(y)) for x, y in ring] for ring in doc[name]]
         _REG_CACHE[name] = rings
         return rings
-    if "|" in name:
+    if name in PROVINCE_UNIONS:
+        country, names, exclude = PROVINCE_UNIONS[name]
+        rings = _adm1_union(country, names, exclude)
+    elif "|" in name:
         country, prov = name.split("|", 1)
         rings = _adm1_rings(country, prov)
     elif name in REGION_ADM1:

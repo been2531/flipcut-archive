@@ -253,10 +253,26 @@ def plate_look(style: str, base: Image.Image, land: np.ndarray | None = None) ->
 IMAGE_ROOTS = ("graphics", "portraits", "portraits/cut", "QA", "emblems", "clouds")
 
 
+# Illustrated plates the owner supplies. Until the PNG is there, the period
+# bake of the same shot is the fallback.
+SCENE_FALLBACK = {
+    "illustrated/scene_charge.png": "period/diorama_charge.jpg",
+    "illustrated/scene_archers.png": "period/diorama_bows.jpg",
+    "illustrated/scene_village.png": "period/diorama_village.jpg",
+    "illustrated/scene_forest.png": "period/diorama_forest.jpg",
+    "illustrated/scene_stake.png": "period/diorama_stake.jpg",
+}
+
+
 def resolve_image(src: str) -> Path | None:
     """A real photo / archive still: workspace path, or relative to assets/."""
     if not src:
         return None
+    ill = ASSETS / "illustrated" / Path(src).name
+    if src.startswith("illustrated/") and ill.is_file():
+        return ill
+    if src in SCENE_FALLBACK:
+        src = SCENE_FALLBACK[src]
     p = Path(src)
     if p.is_absolute() and p.is_file():
         return p

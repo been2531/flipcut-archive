@@ -2596,31 +2596,61 @@ def _ui_fit(text, fs, max_w, col, font="montserrat_bold", tracking=0.01):
     return spr
 
 
+def _ui_icon(kind, s):
+    """A small resource or tab glyph. Original shapes, not a copied UI kit."""
+    im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    k = str(kind).lower()
+    if k in ("gold", "coin"):
+        d.ellipse([1, 1, s - 2, s - 2], fill=(230, 186, 60, 255))
+        d.ellipse([s // 3, s // 3, 2 * s // 3, 2 * s // 3], outline=(120, 80, 20, 255))
+    elif k in ("grain",):
+        d.polygon([(s // 2, 2), (s - 3, s - 2), (3, s - 2)], fill=(214, 176, 64, 255))
+    elif k in ("wood",):
+        d.rounded_rectangle([2, s // 3, s - 2, 2 * s // 3], radius=3, fill=(140, 86, 42, 255))
+    elif k in ("stone",):
+        d.polygon([(s // 2, 2), (s - 2, s // 2), (s // 2, s - 2), (2, s // 2)], fill=(170, 170, 176, 255))
+    elif k in ("talk",):
+        d.rounded_rectangle([2, 2, s - 2, s - 6], radius=3, fill=(220, 200, 150, 255))
+    elif k in ("army",):
+        d.line([(s // 2, 2), (s // 2, s - 2)], fill=(200, 200, 210, 255), width=2)
+        d.line([(s // 2, 4), (s - 3, s // 3)], fill=(190, 50, 50, 255), width=2)
+    elif k in ("faith",):
+        d.line([(s // 2, 2), (s // 2, s - 2)], fill=(230, 210, 150, 255), width=2)
+        d.line([(4, s // 3), (s - 4, s // 3)], fill=(230, 210, 150, 255), width=2)
+    else:  # map
+        d.ellipse([2, 2, s - 2, s - 2], outline=(180, 200, 160, 255))
+        d.ellipse([s // 3, s // 3, 2 * s // 3, 2 * s // 3], fill=(80, 140, 80, 255))
+    return im
+
+
 def _draw_strategy_frame(fr, ov, al):
-    """Full strategy-game frame: top resources, lower-left chat, lower-right
-    notices with a minimap, bottom tabs. The coloured map stays in the middle.
-    The type is ours. The arrangement follows the reference shot.
+    """Full strategy-game frame: icon resource bar, left chat, right notices,
+    a minimap in the bottom right, and a bottom tab bar with icons.
+    The coloured map stays in the middle.
     """
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
     ink = (28, 22, 16, int(210 * al))
     panel = (32, 26, 20, int(225 * al))
     line = (186, 148, 72, int(230 * al))
-    top, bot = int(H * 0.072), int(H * 0.905)
+    top, bot = int(H * 0.078), int(H * 0.905)
     d.rectangle([0, 0, W, top], fill=ink)
     d.rectangle([0, bot, W, H], fill=ink)
     d.line([(0, top), (W, top)], fill=line, width=3)
     d.line([(0, bot), (W, bot)], fill=line, width=3)
-    chips = ov.get("resources") or [["gold", "750"], ["grain", "3.1k"], ["wood", "751"], ["stone", "282"]]
-    gap = W / (len(chips) + 0.4)
+    chips = ov.get("resources") or [["gold", "750"], ["grain", "3181"], ["wood", "751"], ["stone", "282"]]
+    gap = W / max(1, len(chips))
     for i, pair in enumerate(chips):
-        label, val = str(pair[0]), str(pair[1])
-        cx = int(gap * (i + 0.55))
-        spr = _ui_fit(f"{val}", 26, int(gap * 0.7), (236, 214, 140), "montserrat_black", 0.02)
-        chip_w = max(spr.width + 36, int(gap * 0.72))
-        d.rounded_rectangle([cx - chip_w / 2, 14, cx + chip_w / 2, top - 14], radius=8,
+        kind, val = str(pair[0]), str(pair[1])
+        cx = int(gap * (i + 0.5))
+        ic = _ui_icon(kind, 28)
+        spr = _ui_fit(val, 24, int(gap * 0.55), (236, 214, 140), "montserrat_black", 0.02)
+        chip_w = ic.width + spr.width + 28
+        d.rounded_rectangle([cx - chip_w / 2, 12, cx + chip_w / 2, top - 12], radius=8,
                             fill=(54, 40, 22, int(230 * al)), outline=line, width=2)
-        lay.alpha_composite(spr, (cx - spr.width // 2, (top - spr.height) // 2))
+        lay.alpha_composite(ic, (int(cx - chip_w / 2 + 8), (top - ic.height) // 2))
+        lay.alpha_composite(spr, (int(cx - chip_w / 2 + 8 + ic.width + 6), (top - spr.height) // 2))
     # lower-left chat
     x0, y0, x1, y1 = int(W * 0.02), int(H * 0.55), int(W * 0.40), bot - 10
     d.rounded_rectangle([x0, y0, x1, y1], radius=12, fill=panel, outline=line, width=2)
@@ -2635,29 +2665,36 @@ def _draw_strategy_frame(fr, ov, al):
             break
         lay.alpha_composite(s1, (x0 + 14, y))
         y += s1.height + 6
-    # lower-right notices + minimap
-    rx0, ry0, rx1 = int(W * 0.60), int(H * 0.50), int(W * 0.98)
-    d.rounded_rectangle([rx0, ry0, rx1, y1], radius=12, fill=panel, outline=line, width=2)
+    # right notices, stopping above the minimap
+    rx0, ry0, rx1 = int(W * 0.62), int(H * 0.46), int(W * 0.98)
+    note_bot = bot - int(H * 0.20)
+    d.rounded_rectangle([rx0, ry0, rx1, note_bot], radius=12, fill=panel, outline=line, width=2)
     spr = _ui_fit("NOTICES", 22, rx1 - rx0 - 24, (212, 176, 96), "montserrat_black", 0.04)
     lay.alpha_composite(spr, (rx0 + 14, ry0 + 10))
     y = ry0 + 10 + spr.height + 8
     for note in ov.get("notes") or []:
         s = _ui_fit(str(note), 18, rx1 - rx0 - 28, (230, 224, 210))
-        if y + s.height > y1 - int(H * 0.16):
+        if y + s.height > note_bot - 8:
             break
         lay.alpha_composite(s, (rx0 + 14, y))
         y += s.height + 6
-    # minimap
-    mx0, my0, mx1, my1 = rx0 + 14, y1 - int(H * 0.13), rx1 - 14, y1 - 12
-    d.rounded_rectangle([mx0, my0, mx1, my1], radius=6, fill=(48, 72, 48, int(230 * al)), outline=line, width=2)
-    d.polygon([(mx0 + 20, my1 - 16), (mx0 + 48, my0 + 18), (mx0 + 70, my1 - 28)], fill=(180, 48, 48, 220))
-    d.polygon([(mx0 + 70, my0 + 30), (mx1 - 24, my0 + 20), (mx1 - 18, my1 - 20), (mx0 + 80, my1 - 14)],
-              fill=(48, 90, 190, 220))
+    # minimap, its own box in the bottom right
+    mx0, my1 = int(W * 0.70), bot - 10
+    my0, mx1 = my1 - int(H * 0.16), int(W * 0.98)
+    d.rounded_rectangle([mx0, my0, mx1, my1], radius=8, fill=(36, 52, 36, int(235 * al)), outline=line, width=2)
+    d.polygon([(mx0 + 18, my1 - 18), (mx0 + 46, my0 + 16), (mx0 + 64, my1 - 30)], fill=(180, 48, 48, 230))
+    d.polygon([(mx0 + 62, my0 + 28), (mx1 - 16, my0 + 18), (mx1 - 14, my1 - 16), (mx0 + 70, my1 - 14)],
+              fill=(48, 90, 190, 230))
+    d.polygon([(mx1 - 70, my0 + 20), (mx1 - 16, my0 + 36), (mx1 - 22, my1 - 36)], fill=(90, 120, 50, 220))
     tabs = ov.get("tabs") or ["Talk", "Army", "Coin", "Faith", "Map"]
     tw = W / max(1, len(tabs))
     for i, tab in enumerate(tabs):
-        s = _ui_fit(str(tab), 20, int(tw * 0.9), (236, 220, 180), tracking=0.02)
-        lay.alpha_composite(s, (int(i * tw + (tw - s.width) / 2), bot + (H - bot - s.height) // 2))
+        ic = _ui_icon(str(tab), 22)
+        s = _ui_fit(str(tab), 16, int(tw * 0.9), (236, 220, 180), tracking=0.02)
+        block = ic.width + 8 + s.width
+        x = int(i * tw + (tw - block) / 2)
+        lay.alpha_composite(ic, (x, bot + (H - bot - ic.height) // 2))
+        lay.alpha_composite(s, (x + ic.width + 8, bot + (H - bot - s.height) // 2))
     fr.alpha_composite(lay)
     return 1
 
@@ -3300,7 +3337,8 @@ def draw_caption(fr, tl, t, avoid=(), story=None, cam_obj=None):
     cap = (c.get("cap") or "").strip()
     if not cap:
         return 0, None
-    fs = gv2.CAPTION_FS
+    plain = bool((story or {}).get("caption_fixed"))
+    fs = int((story or {}).get("caption_fs") or (42 if plain else gv2.CAPTION_FS))
     spr = caption_spr(cap, fs)
     while spr.width > W * 0.90 and fs > 30:
         fs -= 3
@@ -3316,9 +3354,13 @@ def draw_caption(fr, tl, t, avoid=(), story=None, cam_obj=None):
         x, y = stage.caption_anchor(story, tl, cam_obj, t, spr.width * sc, spr.height * sc)
     box = (x - hw, y - hh, x + hw, y + hh)
     bg = caption_bg_lum(fr, box, spr)
-    scrim = bg > CAP_BG_MAX
+    # A shot-matched caption is the reference's small white line: no dark box.
+    # Other episodes keep the scrim when the plate is too bright to read.
+    scrim = (not plain) and bg > CAP_BG_MAX
     if scrim:
         _caption_scrim(fr, box)
+    elif plain:
+        _caption_halo(fr, spr, x, y, sc, al)
     bg2 = caption_bg_lum(fr, box, spr) if scrim else bg
     LAST_CAPTION.clear()
     LAST_CAPTION.update(cap=cap, t=t, alpha=al, bg_l90=round(bg, 3), scrim=scrim,
@@ -3358,6 +3400,17 @@ def caption_bg_lum(fr, box, spr=None):
         return 0.0
     arr = np.asarray(fr.crop((x0, y0, x1, y1)).convert("RGB"))
     return float(np.percentile(_rel_lum(arr), 90))
+
+
+def _caption_halo(fr, spr, x, y, sc, al):
+    """A one-pixel dark edge on the glyphs so white type reads, with no box."""
+    edge = spr.copy()
+    r, g, b, a = edge.split()
+    edge = Image.merge("RGBA", (Image.new("L", spr.size, 0),
+                                Image.new("L", spr.size, 0),
+                                Image.new("L", spr.size, 0), a))
+    for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+        paste(fr, edge, x + dx * sc, y + dy * sc, al=al * 0.85, sc=sc)
 
 
 def _caption_scrim(fr, box):
