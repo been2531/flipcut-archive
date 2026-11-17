@@ -104,10 +104,11 @@ def box_geo(spr, cam):
     multiplied the two, making every label box ~20x too big: nothing fitted
     inside its polygon and every region label got a leader line.)
     """
-    k = max(1e-6, cam.k)
+    kx = max(1e-6, float(getattr(cam, "kx", None) or cam.k))
+    ky = max(1e-6, float(getattr(cam, "ky", None) or cam.k))
     pad = int(getattr(spr, "_pad", 0) or 0)
-    hw = (spr.width * 0.5 - pad) * k / MERC_DEG
-    hh = (spr.height * 0.5 - pad) * k * max(0.08, math.cos(math.radians(cam.lat))) / MERC_DEG
+    hw = (spr.width * 0.5 - pad) * kx / MERC_DEG
+    hh = (spr.height * 0.5 - pad) * ky * max(0.08, math.cos(math.radians(cam.lat))) / MERC_DEG
     return hw, hh
 
 
@@ -127,8 +128,10 @@ MERC_W = 8192.0
 
 def unproject(cam, x, y):
     """Screen px -> (lon, lat) for the same mercator the camera projects with."""
-    xx = cam.Xc + (x - 540) * cam.k
-    yy = cam.Yc + (y - 960) * cam.k
+    kx = float(getattr(cam, "kx", None) or cam.k)
+    ky = float(getattr(cam, "ky", None) or cam.k)
+    xx = cam.Xc + (x - 540) * kx
+    yy = cam.Yc + (y - 960) * ky
     lon = xx / MERC_W * 360.0 - 180.0
     lat = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * yy / MERC_W))))
     return lon, lat

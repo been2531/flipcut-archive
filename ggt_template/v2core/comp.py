@@ -2904,7 +2904,13 @@ def draw_overlays(items, fr, cam, t):
             if spr is None:
                 continue
             if ov.get("frame") == "full":
-                paste(fr, spr, W / 2, H / 2, al=al, sc=1.0)
+                # A slow push and a few pixels of drift, the way the reference
+                # plates creep instead of sitting as a still card.
+                span = max(0.4, float(ov.get("b", a + 1)) - a)
+                u = min(1.0, max(0.0, (t - a) / span))
+                sc = 1.015 + 0.045 * u
+                dy = (u - 0.5) * 22.0
+                paste(fr, spr, W / 2, H / 2 + dy, al=al, sc=sc)
                 drawn += 1
                 continue
             p = _settle((t - a) / 0.44, 0.08)
@@ -2956,6 +2962,15 @@ def draw_overlays(items, fr, cam, t):
             if it.get("heading") is not None:
                 bob *= 0.5
             sc_ *= stage.exit_scale(ov, t, b)
+            # Soft contact shadow under a standing figure. The illustrated
+            # plates already carry their own ground; map tokens do not.
+            if ov.get("shadow", True) and not ov.get("track"):
+                sw = max(8, int(spr.width * sc_ * 0.72))
+                sh = max(4, int(spr.height * sc_ * 0.08))
+                blob = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+                ImageDraw.Draw(blob).ellipse([0, 0, sw - 1, sh - 1], fill=(0, 0, 0, 110))
+                blob = blob.filter(ImageFilter.GaussianBlur(max(2, sh // 3)))
+                paste(fr, blob, x, y + bob + spr.height * sc_ * 0.42, al=al * 0.85)
             if ov.get("track") or ov.get("sea") or it.get("heading") is not None:
                 if not (-spr.width <= x <= W + spr.width and -spr.height <= y <= H + spr.height):
                     continue

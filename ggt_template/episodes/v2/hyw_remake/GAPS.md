@@ -30,11 +30,26 @@ the four Burgundian departments. There is no hand-drawn ring.
 
 Captions are small white type with a one-pixel glyph edge and no dark box.
 
-`FRAME_MATCH` compares a 64×114 land mask with the reference. On the real
-camera it clears 0.70 at 1.2 s (0.74) and 36.5 s (0.80). The other map clocks
-are framed to the same geography (wide Europe, Britain plus France, France
-close-up) and land between 0.43 and 0.68. The coastlines of the two basemaps
-do not sit on the same pixels tightly enough to clear 0.70 there.
+`FRAME_MATCH` compares the plate's land (64×114) with the reference land mask.
+Edge score is the IoU of the 1-pixel coasts on that same grid. A yellow-banner
+mask is applied only where it raises the score, and only for neon type, not sand.
+
+| t | IoU | edge | note |
+|---|---:|---:|---|
+| 1.2 | 0.76 | 0.13 | clears |
+| 6.2 | 0.62 | 0.09 | yellow "116" masked; coast rim remains |
+| 11.0 | 0.77 | 0.07 | clears |
+| 15.5 | 0.75 | 0.09 | clears |
+| 19.2 | 0.56 | 0.04 | both countries in frame; coast rim remains |
+| 36.5 | 0.71 | 0.00 | widened so England stays in the strategy frame |
+| 41.2 | 0.93 | 0.05 | clears |
+| 62.0 | 0.43 | 0.05 | Britain plus France; the higher-IoU crop left Britain out |
+| 67.5 | 0.65 | 0.06 | same split map; coast rim remains |
+| 75.5 | 0.42 | 0.04 | king and Joan in frame; the higher-IoU crop left Britain out |
+| 93.0 | 0.58 | 0.08 | wide Europe kept; a tight crop scored higher and was rejected |
+
+The pairs under 0.70 are a coastline offset of a few pixels between this
+basemap and the reference, not a missing country. No overlay mask closes that gap.
 
 Illustrated replacements are listed in `ASSET_REQUESTS.md`. Until those PNGs
 are in `assets/illustrated/`, the story uses the current bakes. The figures

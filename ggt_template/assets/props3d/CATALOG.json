@@ -3230,19 +3230,19 @@
   "joan_peasant": {
    "category": "period",
    "files": [
-    "assets/props3d/joan_map.png"
+    "assets/illustrated/joan_peasant.png"
    ],
    "source": "original",
    "author": "GlobeFlip",
    "license": "original (generated for this engine)",
    "commercial_ok": true,
    "credit_required": false,
-   "note": "Chibi peasant girl. assets/illustrated/joan_peasant.png replaces this bake when present."
+   "note": "Illustrated character. The bake is not used while this PNG is present."
   },
   "joan_mounted": {
    "category": "period",
    "files": [
-    "assets/props3d/joan_mounted.png"
+    "assets/illustrated/joan_mounted.png"
    ],
    "source": "original",
    "source_url": "",
@@ -3250,7 +3250,7 @@
    "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
    "commercial_ok": true,
    "credit_required": false,
-   "note": "Low-poly armoured rider, original bake in the house lit style. assets/illustrated/joan_mounted.png replaces this bake when present."
+   "note": "Illustrated character. The bake is not used while this PNG is present."
   },
   "cog_ship": {
    "category": "period",
@@ -3342,74 +3342,74 @@
   "king_england": {
    "category": "period",
    "files": [
-    "assets/props3d/king_map.png"
+    "assets/illustrated/king_england.png"
    ],
    "source": "original",
    "author": "GlobeFlip",
    "license": "original (generated for this engine)",
    "commercial_ok": true,
    "credit_required": false,
-   "note": "Chibi English king. assets/illustrated/king_england.png replaces this bake when present."
+   "note": "Illustrated character. The bake is not used while this PNG is present."
   },
   "king_france": {
    "category": "period",
    "files": [
-    "assets/props3d/crown_blue.png"
+    "assets/illustrated/king_france.png"
    ],
    "source": "original",
    "author": "GlobeFlip",
    "license": "original (generated for this engine)",
    "commercial_ok": true,
    "credit_required": false,
-   "note": "Chibi French king. assets/illustrated/king_france.png replaces this bake when present."
+   "note": "Illustrated character. The bake is not used while this PNG is present."
   },
   "knight_banner": {
    "category": "period",
    "files": [
-    "assets/props3d/knight_map.png"
+    "assets/illustrated/knight_banner.png"
    ],
    "source": "original",
    "author": "GlobeFlip",
    "license": "original (generated for this engine)",
    "commercial_ok": true,
    "credit_required": false,
-   "note": "Chibi knight with banner and shield. assets/illustrated/knight_banner.png replaces this bake when present."
+   "note": "Illustrated character. The bake is not used while this PNG is present."
   },
   "joan_armor": {
    "category": "period",
    "files": [
-    "assets/props3d/knight_map.png"
+    "assets/illustrated/joan_armor.png"
    ],
    "source": "original",
    "author": "GlobeFlip",
    "license": "original (generated for this engine)",
    "commercial_ok": true,
    "credit_required": false,
-   "note": "Chibi Joan in armor. assets/illustrated/joan_armor.png replaces this bake when present."
+   "note": "Illustrated character. The bake is not used while this PNG is present."
   },
   "archer": {
    "category": "period",
    "files": [
-    "assets/props3d/knight_map.png"
+    "assets/illustrated/archer.png"
    ],
    "source": "original",
    "author": "GlobeFlip",
    "license": "original (generated for this engine)",
    "commercial_ok": true,
    "credit_required": false,
-   "note": "Chibi archer. assets/illustrated/archer.png replaces this bake when present."
+   "note": "Illustrated character. The bake is not used while this PNG is present."
   },
   "judge": {
    "category": "period",
    "files": [
-    "assets/props3d/king_map.png"
+    "assets/illustrated/judge.png"
    ],
    "source": "original",
    "author": "GlobeFlip",
    "license": "original (generated for this engine)",
    "commercial_ok": true,
    "credit_required": false,
-   "note": "Hooded judge. assets/illustrated/judge.png replaces this bake when present."
+   "note": "Illustrated character. The bake is not used while this PNG is present."
   }
  }
 }

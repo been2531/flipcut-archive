@@ -239,9 +239,9 @@
     "moves": [
      [
       0.0,
-      -0.1,
-      50.1,
-      32
+      -0.103,
+      50.221,
+      27.37
      ],
      [
       2.45,
@@ -251,7 +251,10 @@
       "glide"
      ]
     ],
-    "transition": "glide"
+    "transition": "glide",
+    "ys": 1.19,
+    "y_off": 0.0,
+    "frame_iou": 0.688
    },
    "plate": {
     "state": "sat",
@@ -310,9 +313,9 @@
     "moves": [
      [
       0.0,
-      -2.0,
-      48.0,
-      36.0
+      -1.939,
+      49.397,
+      55.61
      ],
      [
       2.85,
@@ -322,7 +325,11 @@
       "glide"
      ]
     ],
-    "transition": "glide"
+    "transition": "glide",
+    "ys": 0.739,
+    "y_off": 0.0,
+    "frame_iou": 0.611,
+    "xs": 1.17
    },
    "plate": {
     "state": "sat",
@@ -374,7 +381,7 @@
       0.1,
       50.65
      ],
-     "h": 0.085,
+     "h": 0.1,
      "a": -0.65,
      "b": 4.2,
      "pin": true,
@@ -388,7 +395,7 @@
       1.65,
       50.3
      ],
-     "h": 0.085,
+     "h": 0.1,
      "a": 0.4,
      "b": 4.2,
      "pin": true,
@@ -441,9 +448,9 @@
     "moves": [
      [
       0.0,
-      0.4,
-      51.2,
-      6.4,
+      0.381,
+      50.964,
+      8.91,
       "hard"
      ],
      [
@@ -454,7 +461,10 @@
       "glide"
      ]
     ],
-    "transition": "glide"
+    "transition": "glide",
+    "ys": 1.09,
+    "y_off": -0.0,
+    "frame_iou": 0.622
    },
    "plate": {
     "state": "sat",
@@ -482,10 +492,10 @@
      "kind": "prop",
      "icon": "knight_banner",
      "geo": [
-      -1.4,
-      52.45
+      -0.4,
+      51.2
      ],
-     "h": 0.52,
+     "h": 0.55,
      "a": -0.65,
      "b": 3.9,
      "pin": true,
@@ -516,9 +526,9 @@
     "moves": [
      [
       0.0,
-      -2.0,
-      53.0,
-      14.0
+      -0.364,
+      52.204,
+      12.67
      ],
      [
       3.35,
@@ -528,7 +538,10 @@
       "glide"
      ]
     ],
-    "transition": "glide"
+    "transition": "glide",
+    "ys": 1.075,
+    "y_off": 0.0,
+    "frame_iou": 0.591
    },
    "plate": {
     "state": "sepia",
@@ -548,10 +561,10 @@
      "kind": "prop",
      "icon": "king_england",
      "geo": [
-      -1.4,
-      52.0
+      -1.6,
+      52.6
      ],
-     "h": 0.22,
+     "h": 0.28,
      "a": -0.65,
      "b": 4.3,
      "pin": true,
@@ -582,9 +595,9 @@
     "moves": [
      [
       0.0,
-      1.0,
-      49.0,
-      18.0
+      1.036,
+      50.013,
+      17.69
      ],
      [
       2.45,
@@ -594,7 +607,11 @@
       "glide"
      ]
     ],
-    "transition": "glide"
+    "transition": "glide",
+    "ys": 0.987,
+    "y_off": 0.0,
+    "frame_iou": 0.491,
+    "xs": 1.158
    },
    "plate": {
     "state": "parchment",
@@ -622,10 +639,10 @@
      "kind": "prop",
      "icon": "king_england",
      "geo": [
-      -2.2,
-      53.1
+      -2.0,
+      53.0
      ],
-     "h": 0.17,
+     "h": 0.18,
      "a": -0.65,
      "b": 4.65,
      "pin": true,
@@ -636,10 +653,10 @@
      "kind": "prop",
      "icon": "king_france",
      "geo": [
-      2.4,
+      2.2,
       46.8
      ],
-     "h": 0.17,
+     "h": 0.18,
      "a": 0.2,
      "b": 4.1,
      "pin": true,
@@ -693,6 +710,36 @@
       "col": "#2F6FE0",
       "alpha": 0.62,
       "a": 3.75,
+      "b": 4.35,
+      "why": "carried through the breath",
+      "auto": "gap:fill",
+      "wipe": 0.55
+     },
+     {
+      "region": "France",
+      "col": "#2F6FE0",
+      "alpha": 0.62,
+      "a": 4.05,
+      "b": 4.35,
+      "why": "carried through the breath",
+      "auto": "gap:fill",
+      "wipe": 0.55
+     },
+     {
+      "region": "France",
+      "col": "#2F6FE0",
+      "alpha": 0.62,
+      "a": 4.05,
+      "b": 4.35,
+      "why": "carried through the breath",
+      "auto": "gap:fill",
+      "wipe": 0.55
+     },
+     {
+      "region": "France",
+      "col": "#2F6FE0",
+      "alpha": 0.62,
+      "a": 4.05,
       "b": 4.35,
       "why": "carried through the breath",
       "auto": "gap:fill",
@@ -779,6 +826,36 @@
       "why": "carried through the breath",
       "auto": "gap:fill",
       "wipe": 0.55
+     },
+     {
+      "region": "France",
+      "col": "#2F6FE0",
+      "alpha": 0.62,
+      "a": 5.55,
+      "b": 5.9,
+      "why": "carried through the breath",
+      "auto": "gap:fill",
+      "wipe": 0.55
+     },
+     {
+      "region": "France",
+      "col": "#2F6FE0",
+      "alpha": 0.62,
+      "a": 5.55,
+      "b": 5.9,
+      "why": "carried through the breath",
+      "auto": "gap:fill",
+      "wipe": 0.55
+     },
+     {
+      "region": "France",
+      "col": "#2F6FE0",
+      "alpha": 0.62,
+      "a": 5.55,
+      "b": 5.9,
+      "why": "carried through the breath",
+      "auto": "gap:fill",
+      "wipe": 0.55
      }
     ]
    },
@@ -818,9 +895,9 @@
     "moves": [
      [
       0.0,
-      2.5,
-      48.5,
-      16.0,
+      2.2,
+      49.0,
+      13.0,
       "hard"
      ],
      [
@@ -831,7 +908,10 @@
       "glide"
      ]
     ],
-    "transition": "glide"
+    "transition": "glide",
+    "ys": 0.85,
+    "y_off": 0.0,
+    "xs": 1.15
    },
    "plate": {
     "state": "dark",
@@ -1061,9 +1141,9 @@
     "moves": [
      [
       0.0,
-      4.2,
-      47.6,
-      8.0
+      5.323,
+      48.244,
+      10.58
      ],
      [
       2.85,
@@ -1080,7 +1160,10 @@
       "glide"
      ]
     ],
-    "transition": "glide"
+    "transition": "glide",
+    "ys": 1.065,
+    "y_off": 0.0,
+    "frame_iou": 0.899
    },
    "plate": {
     "state": "sat",
@@ -1099,17 +1182,17 @@
     {
      "kind": "prop",
      "icon": "joan_peasant",
-     "h": 0.34,
+     "h": 0.42,
      "a": 0.15,
      "b": 6.9,
      "pin": true,
      "why": "the peasant girl",
-     "pos": [
-      0.5,
-      0.42
-     ],
      "allow_screen": true,
-     "_t0abs": 39.65
+     "_t0abs": 39.65,
+     "geo": [
+      2.4,
+      47.2
+     ]
     },
     {
      "kind": "pulse",
@@ -1193,6 +1276,36 @@
       "col": "#2F6FE0",
       "alpha": 0.62,
       "a": 7.95,
+      "b": 8.6,
+      "why": "carried through the breath",
+      "auto": "gap:fill",
+      "wipe": 0.55
+     },
+     {
+      "region": "France",
+      "col": "#2F6FE0",
+      "alpha": 0.62,
+      "a": 8.3,
+      "b": 8.6,
+      "why": "carried through the breath",
+      "auto": "gap:fill",
+      "wipe": 0.55
+     },
+     {
+      "region": "France",
+      "col": "#2F6FE0",
+      "alpha": 0.62,
+      "a": 8.3,
+      "b": 8.6,
+      "why": "carried through the breath",
+      "auto": "gap:fill",
+      "wipe": 0.55
+     },
+     {
+      "region": "France",
+      "col": "#2F6FE0",
+      "alpha": 0.62,
+      "a": 8.3,
       "b": 8.6,
       "why": "carried through the breath",
       "auto": "gap:fill",
@@ -1293,9 +1406,9 @@
     "moves": [
      [
       0.0,
-      2.2,
-      48.6,
-      15.0
+      1.6,
+      48.8,
+      15.5
      ],
      [
       3.55,
@@ -1305,7 +1418,11 @@
       "glide"
      ]
     ],
-    "transition": "glide"
+    "transition": "glide",
+    "ys": 1.12,
+    "y_off": 0.0,
+    "frame_iou": 0.584,
+    "xs": 1.15
    },
    "plate": {
     "state": "sat",
@@ -1368,7 +1485,7 @@
       -1.2,
       52.2
      ],
-     "h": 0.11,
+     "h": 0.12,
      "a": 0.4,
      "b": 5.5,
      "pin": true,
@@ -1403,9 +1520,9 @@
     "moves": [
      [
       0.0,
-      2.743,
-      48.605,
-      14.97
+      2.28,
+      48.463,
+      12.26
      ],
      [
       3.3,
@@ -1429,7 +1546,11 @@
       "glide"
      ]
     ],
-    "transition": "glide"
+    "transition": "glide",
+    "ys": 1.234,
+    "y_off": 0.0,
+    "frame_iou": 0.652,
+    "xs": 1.15
    },
    "plate": {
     "state": "sat",
@@ -1490,8 +1611,8 @@
       90
      ],
      "pos": [
-      0.62,
-      0.26
+      0.78,
+      0.16
      ],
      "a": 0.2,
      "b": 7.2,
@@ -1505,8 +1626,8 @@
     {
      "kind": "pulse",
      "pos": [
-      0.62,
-      0.26
+      0.78,
+      0.16
      ],
      "r": 0.08,
      "n": 2,
@@ -1547,9 +1668,9 @@
     "moves": [
      [
       0.0,
-      1.0,
-      50.495,
-      12.93
+      1.4,
+      49.2,
+      16.0
      ],
      [
       3.5,
@@ -1566,7 +1687,11 @@
       "glide"
      ]
     ],
-    "transition": "glide"
+    "transition": "glide",
+    "ys": 1.1,
+    "y_off": 0.0,
+    "frame_iou": 0.577,
+    "xs": 1.15
    },
    "plate": {
     "state": "sat",
@@ -1705,6 +1830,36 @@
       "why": "carried through the breath",
       "auto": "gap:fill",
       "wipe": 0.55
+     },
+     {
+      "region": "France",
+      "col": "#2F6FE0",
+      "alpha": 0.62,
+      "a": 10.05,
+      "b": 10.55,
+      "why": "carried through the breath",
+      "auto": "gap:fill",
+      "wipe": 0.55
+     },
+     {
+      "region": "France",
+      "col": "#2F6FE0",
+      "alpha": 0.62,
+      "a": 10.05,
+      "b": 10.55,
+      "why": "carried through the breath",
+      "auto": "gap:fill",
+      "wipe": 0.55
+     },
+     {
+      "region": "France",
+      "col": "#2F6FE0",
+      "alpha": 0.62,
+      "a": 10.05,
+      "b": 10.55,
+      "why": "carried through the breath",
+      "auto": "gap:fill",
+      "wipe": 0.55
      }
     ]
    },
@@ -1756,7 +1911,11 @@
       "glide"
      ]
     ],
-    "transition": "glide"
+    "transition": "glide",
+    "ys": 1.15,
+    "y_off": 0.0,
+    "frame_iou": 0.606,
+    "xs": 1.15
    },
    "plate": {
     "state": "sat",
@@ -1775,6 +1934,36 @@
       "a": 0.05,
       "alpha": 0.72,
       "why": "France",
+      "wipe": 0.55
+     },
+     {
+      "region": "France",
+      "col": "#2F6FE0",
+      "alpha": 0.62,
+      "a": 6.75,
+      "b": 7.2,
+      "why": "carried through the breath",
+      "auto": "gap:fill",
+      "wipe": 0.55
+     },
+     {
+      "region": "France",
+      "col": "#2F6FE0",
+      "alpha": 0.62,
+      "a": 6.75,
+      "b": 7.2,
+      "why": "carried through the breath",
+      "auto": "gap:fill",
+      "wipe": 0.55
+     },
+     {
+      "region": "France",
+      "col": "#2F6FE0",
+      "alpha": 0.62,
+      "a": 6.75,
+      "b": 7.2,
+      "why": "carried through the breath",
+      "auto": "gap:fill",
       "wipe": 0.55
      },
      {
@@ -1902,20 +2091,6 @@
     97.25
    ],
    "region": "France"
-  },
-  {
-   "rule": "number_clear",
-   "beat": "h02",
-   "text": "116",
-   "from": [
-    0.46,
-    0.2
-   ],
-   "to": [
-    0.34,
-    0.19
-   ],
-   "residual": 0.0
   },
   {
    "rule": "stage:wipe",

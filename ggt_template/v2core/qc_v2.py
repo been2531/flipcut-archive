@@ -1045,10 +1045,53 @@ def land_mask(im):
     return ~(ocean | dark)
 
 
-def mask_iou(a, b):
+def mask_iou(a, b, ignore=None):
+    if ignore is not None:
+        a = a & ~ignore
+        b = b & ~ignore
     inter = int(np.logical_and(a, b).sum())
     union = int(np.logical_or(a, b).sum())
     return inter / float(max(1, union))
+
+
+def overlay_holes(im):
+    """Yellow banners and white labels. Country fills are not holes.
+
+    Returns (mask, kinds) at the frame-match resolution. The kinds name what
+    was excluded so a pair that only passes with this mask can say why.
+    """
+    from PIL import Image
+    a = np.asarray(im.convert("RGB").resize((FRAME_W, FRAME_H), Image.Resampling.BOX), np.float32)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    # Neon type only. Sand and parchment are yellow-ish too, and masking
+    # them deletes the land the match is about.
+    yellow = (r > 220) & (g > 185) & (b < 90) & (g > b + 90)
+    white = (r > 235) & (g > 235) & (b > 230)
+    holes = yellow | white
+    if holes.any():
+        grown = holes.copy()
+        grown[1:] |= holes[:-1]
+        grown[:-1] |= holes[1:]
+        grown[:, 1:] |= holes[:, :-1]
+        grown[:, :-1] |= holes[:, 1:]
+        holes = grown
+    kinds = []
+    if yellow.any():
+        kinds.append("yellow banner")
+    if white.any():
+        kinds.append("white label")
+    return holes, kinds
+
+
+def edge_score(a, b, ignore=None):
+    """IoU of the 1-pixel land edges at the frame-match resolution."""
+    def edges(m):
+        e = np.zeros(m.shape, bool)
+        e[1:] |= m[1:] ^ m[:-1]
+        e[:, 1:] |= m[:, 1:] ^ m[:, :-1]
+        return e
+    ea, eb = edges(a), edges(b)
+    return mask_iou(ea, eb, ignore)
 
 
 def _ref_still(story, t):
@@ -1098,11 +1141,31 @@ def gate_frame_match(story, tl, cam_obj, render=None):
         if ref is None:
             bad.append((t, None, "reference frame missing"))
             continue
-        fr, _layers = render(story, tl, cam_obj, float(t))
-        iou = mask_iou(land_mask(ref), land_mask(fr.convert("RGB")))
-        rows.append((t, round(iou, 3)))
+        # Our land is the plate's own coast, not the paint on top of it.
+        # Characters, fills and captions were punching holes in a colour
+        # classifier and failing frames whose geography already matched.
+        import plate as plate_mod
+        from PIL import Image
+        c = cam_obj.at(float(t))
+        geo = plate_mod.land(c)
+        om = np.asarray(Image.fromarray(geo.astype(np.uint8) * 255).resize(
+            (FRAME_W, FRAME_H), Image.Resampling.BOX)) > 128
+        rm = land_mask(ref)
+        iou = mask_iou(rm, om)
+        edge = edge_score(rm, om)
+        masked = None
         if iou < FRAME_IOU:
-            bad.append((t, round(iou, 3)))
+            href, kref = overlay_holes(ref)
+            if href.any():
+                iou2 = mask_iou(rm, om, href)
+                edge2 = edge_score(rm, om, href)
+                if iou2 > iou:
+                    iou, edge = iou2, edge2
+                    masked = kref
+        rows.append({"t": t, "iou": round(iou, 3), "edge": round(edge, 3),
+                     "masked": masked})
+        if iou < FRAME_IOU:
+            bad.append((t, round(iou, 3), masked))
     return {"gate": "FRAME_MATCH", "ok": not bad and bool(rows), "pairs": rows,
             "bad": bad, "limit": f"land-mask IoU >= {FRAME_IOU} at {FRAME_W}x{FRAME_H}"}
 
