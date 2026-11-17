@@ -722,7 +722,7 @@ def _text_for_main(ov, cam, scale=1.0):
             return _fit_sprite(str(ov["text"]), fs, TEXT_MAX_W * W,
                                lambda s: _label_sprite(str(ov["text"]), s, col, LABEL_FACE),
                                LABEL_FACE, 0.015)
-        return _label_sprite(ov["text"], fs, col, LABEL_FACE)
+        return _label_sprite(ov["text"], fs, col, ov.get("face") or LABEL_FACE)
     if kind == "display":
         fs = ov.get("size_h", 0.08) * H * scale
         col = tuple(ov.get("col", (248, 240, 222)))
@@ -2625,16 +2625,15 @@ def _ui_icon(kind, s):
 
 
 def _draw_strategy_frame(fr, ov, al):
-    """Full strategy-game frame: icon resource bar, left chat, right notices,
-    a minimap in the bottom right, and a bottom tab bar with icons.
-    The coloured map stays in the middle.
+    """Slim strategy chrome: a thin resource bar, a green track over the map,
+    two small bottom panels, and a thin tab bar. The map stays the middle.
     """
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    ink = (28, 22, 16, int(210 * al))
-    panel = (32, 26, 20, int(225 * al))
-    line = (186, 148, 72, int(230 * al))
-    top, bot = int(H * 0.078), int(H * 0.905)
+    ink = (22, 16, 12, int(230 * al))
+    panel = (18, 14, 12, int(210 * al))
+    line = (168, 138, 78, int(220 * al))
+    top, bot = int(H * 0.046), int(H * 0.955)
     d.rectangle([0, 0, W, top], fill=ink)
     d.rectangle([0, bot, W, H], fill=ink)
     d.line([(0, top), (W, top)], fill=line, width=3)
@@ -2651,8 +2650,14 @@ def _draw_strategy_frame(fr, ov, al):
                             fill=(54, 40, 22, int(230 * al)), outline=line, width=2)
         lay.alpha_composite(ic, (int(cx - chip_w / 2 + 8), (top - ic.height) // 2))
         lay.alpha_composite(spr, (int(cx - chip_w / 2 + 8 + ic.width + 6), (top - spr.height) // 2))
-    # lower-left chat
-    x0, y0, x1, y1 = int(W * 0.02), int(H * 0.55), int(W * 0.40), bot - 10
+    # green progress track above England
+    gx0, gy0 = int(W * 0.30), int(H * 0.24)
+    gx1, gy1 = int(W * 0.62), gy0 + 16
+    d.rounded_rectangle([gx0, gy0, gx1, gy1], radius=8, fill=(30, 28, 24, 220), outline=(90, 80, 50, 200))
+    d.rounded_rectangle([gx0 + 2, gy0 + 2, gx0 + int((gx1 - gx0) * 0.72), gy1 - 2], radius=6,
+                        fill=(70, 190, 70, 230))
+    # two small panels, each about 30% of the width, sitting on the bottom
+    x0, y0, x1, y1 = int(W * 0.02), int(H * 0.64), int(W * 0.32), bot - 8
     d.rounded_rectangle([x0, y0, x1, y1], radius=12, fill=panel, outline=line, width=2)
     spr = _ui_fit(str(ov.get("title") or "DISPATCH"), 22, x1 - x0 - 24, (212, 176, 96), "montserrat_black", 0.04)
     lay.alpha_composite(spr, (x0 + 14, y0 + 10))
@@ -2665,22 +2670,22 @@ def _draw_strategy_frame(fr, ov, al):
             break
         lay.alpha_composite(s1, (x0 + 14, y))
         y += s1.height + 6
-    # right notices, stopping above the minimap
-    rx0, ry0, rx1 = int(W * 0.62), int(H * 0.46), int(W * 0.98)
-    note_bot = bot - int(H * 0.20)
+    # right notices, a matching 30% panel with the minimap inside it
+    rx0, ry0, rx1 = int(W * 0.68), int(H * 0.62), int(W * 0.98)
+    note_bot = y1
     d.rounded_rectangle([rx0, ry0, rx1, note_bot], radius=12, fill=panel, outline=line, width=2)
     spr = _ui_fit("NOTICES", 22, rx1 - rx0 - 24, (212, 176, 96), "montserrat_black", 0.04)
     lay.alpha_composite(spr, (rx0 + 14, ry0 + 10))
     y = ry0 + 10 + spr.height + 8
     for note in ov.get("notes") or []:
         s = _ui_fit(str(note), 18, rx1 - rx0 - 28, (230, 224, 210))
-        if y + s.height > note_bot - 8:
+        if y + s.height > note_bot - int(H * 0.13):
             break
         lay.alpha_composite(s, (rx0 + 14, y))
         y += s.height + 6
-    # minimap, its own box in the bottom right
-    mx0, my1 = int(W * 0.70), bot - 10
-    my0, mx1 = my1 - int(H * 0.16), int(W * 0.98)
+    # minimap inside the bottom of the right panel
+    mx0, my1 = rx0 + 12, note_bot - 10
+    my0, mx1 = my1 - int(H * 0.11), rx1 - 12
     d.rounded_rectangle([mx0, my0, mx1, my1], radius=8, fill=(36, 52, 36, int(235 * al)), outline=line, width=2)
     d.polygon([(mx0 + 18, my1 - 18), (mx0 + 46, my0 + 16), (mx0 + 64, my1 - 30)], fill=(180, 48, 48, 230))
     d.polygon([(mx0 + 62, my0 + 28), (mx1 - 16, my0 + 18), (mx1 - 14, my1 - 16), (mx0 + 70, my1 - 14)],
@@ -2971,6 +2976,16 @@ def draw_overlays(items, fr, cam, t):
                 ImageDraw.Draw(blob).ellipse([0, 0, sw - 1, sh - 1], fill=(0, 0, 0, 110))
                 blob = blob.filter(ImageFilter.GaussianBlur(max(2, sh // 3)))
                 paste(fr, blob, x, y + bob + spr.height * sc_ * 0.42, al=al * 0.85)
+            if ov.get("glow"):
+                rad = max(40, int(spr.height * sc_ * 1.15))
+                glow = Image.new("RGBA", (rad * 2, rad * 2), (0, 0, 0, 0))
+                gd = ImageDraw.Draw(glow)
+                for i in range(10, 0, -1):
+                    m = int(rad * i / 10)
+                    gd.ellipse([rad - m, rad - m, rad + m, rad + m],
+                               fill=(255, 246, 220, int(46 * i / 10)))
+                glow = glow.filter(ImageFilter.GaussianBlur(max(8, rad // 8)))
+                paste(fr, glow, x, y + bob, al=al)
             if ov.get("track") or ov.get("sea") or it.get("heading") is not None:
                 if not (-spr.width <= x <= W + spr.width and -spr.height <= y <= H + spr.height):
                     continue
@@ -3498,6 +3513,20 @@ def _hex_frame_mask(w, h, inset=0.0):
     return m
 
 
+def _dim_forest(im):
+    """Pull the forest plate toward the reference: dimmer, less saturated, vignette."""
+    a = np.asarray(im).astype(np.float32)
+    a = a * 0.62 + 18
+    gray = a.mean(axis=2, keepdims=True)
+    a = gray * 0.45 + a * 0.55
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+    nx = (xx - a.shape[1] / 2) / (a.shape[1] / 2)
+    ny = (yy - a.shape[0] / 2) / (a.shape[0] / 2)
+    vig = np.clip(1.0 - 0.55 * (nx * nx + ny * ny), 0.35, 1.0)[..., None]
+    a = np.clip(a * vig, 0, 255).astype(np.uint8)
+    return Image.fromarray(a, "RGB")
+
+
 def _media_sprite(ov):
     """`inset` (hex real-photo plate) / `archive` (tilted white photo card).
 
@@ -3521,7 +3550,10 @@ def _media_sprite(ov):
     if ov.get("frame") == "full":
         # A cutaway that replaces the map for its window (a diorama, a title
         # card). The hex frame is the inset's usual mount; this one is the shot.
-        im = src.convert("RGB").resize((W, H), Image.LANCZOS).convert("RGBA")
+        im = src.convert("RGB").resize((W, H), Image.LANCZOS)
+        if "scene_forest" in str(ov.get("src") or ""):
+            im = _dim_forest(im)
+        im = im.convert("RGBA")
         _MEDIA_CACHE[key] = im
         return im
     if kind == "inset":

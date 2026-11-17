@@ -190,7 +190,7 @@
    "clauses": [
     {
      "say": "A knight carried the banner now.",
-     "cap": "the banner",
+     "cap": "",
      "t0": 9.27,
      "t1": 11.3,
      "words": [
@@ -228,7 +228,7 @@
     },
     {
      "say": "He held a shield on the line now.",
-     "cap": "the banner",
+     "cap": "",
      "t0": 11.38,
      "t1": 13.3,
      "words": [
@@ -1216,7 +1216,7 @@
    "clauses": [
     {
      "say": "Knights stood at the siege now.",
-     "cap": "at the siege of Orleans",
+     "cap": "lift the siege of Orl\u00e9ans",
      "t0": 59.77,
      "t1": 62.65,
      "words": [
@@ -1254,7 +1254,7 @@
     },
     {
      "say": "Orleans sat on the split map now.",
-     "cap": "at the siege of Orleans",
+     "cap": "lift the siege of Orl\u00e9ans",
      "t0": 62.73,
      "t1": 65.5,
      "words": [
@@ -1474,7 +1474,7 @@
    "clauses": [
     {
      "say": "The king kept red England now.",
-     "cap": "the king and Joan",
+     "cap": "",
      "t0": 73.17,
      "t1": 75.4,
      "words": [
@@ -1512,7 +1512,7 @@
     },
     {
      "say": "Joan rode the blue ground now.",
-     "cap": "the king and Joan",
+     "cap": "",
      "t0": 75.45,
      "t1": 77.7,
      "words": [
@@ -1550,7 +1550,7 @@
     },
     {
      "say": "Joan rode the blue ground now.",
-     "cap": "the king and Joan",
+     "cap": "",
      "t0": 77.75,
      "t1": 79.96,
      "words": [
@@ -1597,7 +1597,7 @@
    "clauses": [
     {
      "say": "Joan was bound at the stake now.",
-     "cap": "And the judge",
+     "cap": "liking this video",
      "t0": 80.17,
      "t1": 83.433,
      "words": [
@@ -1640,7 +1640,7 @@
     },
     {
      "say": "The judge stood in the square now.",
-     "cap": "And the judge",
+     "cap": "liking this video",
      "t0": 83.483,
      "t1": 86.767,
      "words": [
@@ -1683,7 +1683,7 @@
     },
     {
      "say": "The judge stood in the square now.",
-     "cap": "And the judge",
+     "cap": "liking this video",
      "t0": 86.817,
      "t1": 90.06,
      "words": [

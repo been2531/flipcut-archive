@@ -30,26 +30,30 @@ the four Burgundian departments. There is no hand-drawn ring.
 
 Captions are small white type with a one-pixel glyph edge and no dark box.
 
-`FRAME_MATCH` compares the plate's land (64×114) with the reference land mask.
-Edge score is the IoU of the 1-pixel coasts on that same grid. A yellow-banner
-mask is applied only where it raises the score, and only for neon type, not sand.
+Framing for 15.5, 62, 75.5 and 93 s was set from the reference picture
+(England's size, France in the lower half, Africa and Scandinavia on the wide
+shot), not from chasing land IoU.
 
-| t | IoU | edge | note |
+`FRAME_MATCH` is the plate coast against the reference land mask at 64×114.
+Edge score is the 1-pixel coast overlap. Green in `rim_overlays.jpg` is where
+the coasts agree, red is reference-only, blue is ours-only.
+
+| t | IoU | edge | |
 |---|---:|---:|---|
-| 1.2 | 0.76 | 0.13 | clears |
-| 6.2 | 0.62 | 0.09 | yellow "116" masked; coast rim remains |
-| 11.0 | 0.77 | 0.07 | clears |
-| 15.5 | 0.75 | 0.09 | clears |
-| 19.2 | 0.56 | 0.04 | both countries in frame; coast rim remains |
-| 36.5 | 0.71 | 0.00 | widened so England stays in the strategy frame |
-| 41.2 | 0.93 | 0.05 | clears |
-| 62.0 | 0.43 | 0.05 | Britain plus France; the higher-IoU crop left Britain out |
-| 67.5 | 0.65 | 0.06 | same split map; coast rim remains |
-| 75.5 | 0.42 | 0.04 | king and Joan in frame; the higher-IoU crop left Britain out |
-| 93.0 | 0.58 | 0.08 | wide Europe kept; a tight crop scored higher and was rejected |
+| 1.2 | 0.76 | 0.14 | rim-only |
+| 6.2 | 0.62 | 0.09 | rim-only; the yellow "116" is masked |
+| 11.0 | 0.58 | 0.04 | close crop of the Channel; rim plus the banner |
+| 15.5 | 0.46 | 0.05 | wider, as the reference; rim-only |
+| 19.2 | 0.56 | 0.04 | rim-only |
+| 36.5 | 0.50 | 0.02 | strategy zoom with England and France; rim-only |
+| 41.2 | 0.69 | 0.02 | plain satellite, zoomed out; rim-only |
+| 62.0 | 0.42 | 0.07 | tighter, England above France; rim-only |
+| 67.5 | 0.65 | 0.06 | rim-only |
+| 75.5 | 0.48 | 0.05 | tighter, as the reference; rim-only |
+| 93.0 | 0.57 | 0.09 | wide Europe with Africa and Scandinavia; rim-only |
 
-The pairs under 0.70 are a coastline offset of a few pixels between this
-basemap and the reference, not a missing country. No overlay mask closes that gap.
+The overlays show the same landmass with a fringe of coastline, not a missing
+country. Those pairs are left as rim-only.
 
 Illustrated replacements are listed in `ASSET_REQUESTS.md`. Until those PNGs
 are in `assets/illustrated/`, the story uses the current bakes. The figures
