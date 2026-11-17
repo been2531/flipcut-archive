@@ -1128,6 +1128,45 @@ def _sample_times(a, b, n=9):
 
 
 _LINES = []          # (overlay, (a, b)) of every route / pipeline, for occlusion
+_FIXED = []          # (box, (a, b)) of screen-placed furniture + the caption band
+
+
+def _build_fixed(story, tl, cam):
+    """Obstacles a geo prop must step around that are not in `planned` yet:
+    screen-placed gauges / chips / numbers / insets and the caption band
+    (Inchon 28-32 s: a nudged landing craft under the caption and the gauge)."""
+    _FIXED.clear()
+    import gv2
+    cap_h = 0.055 * H
+    _FIXED.append(((W * 0.06, gv2.CAPTION_Y - cap_h, W * 0.94, gv2.CAPTION_Y + cap_h),
+                   (0.0, float(tl.get("total", 1e9)))))
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for ov in b.get("overlays") or []:
+            k = ov.get("kind")
+            if not ov.get("pos") or ov.get("geo") or k not in (
+                    "gauge", "chip", "number", "display", "wordmark", "quote", "inset",
+                    "archive", "flag_card", "hex_badge"):
+                continue
+            a_, z_ = _frames_of(ov, tb)
+            z_ = z_ if z_ is not None else a_ + 8.0
+            x, y = W * float(ov["pos"][0]), H * float(ov["pos"][1])
+            try:
+                spr = _text_for(ov, cam.at(0.5 * (a_ + z_))) if k in TEXT_KINDS else None
+                bx = _plan_box(ov, spr, x, y)
+                if k == "number":
+                    # the sub line sits under the figure
+                    bx = (bx[0], bx[1], bx[2], bx[3] + 0.05 * H)
+            except Exception:                                     # noqa: BLE001
+                continue
+            _FIXED.append((bx, (a_, z_)))
+
+
+def _fixed_hit(bx, t):
+    m = 0.0
+    for fb, (fa, fz) in _FIXED:
+        if fa <= t <= fz:
+            m = max(m, _box_overlap(bx, fb))
+    return m
 
 
 def _line_hit(bx, ct, t):
@@ -1157,6 +1196,8 @@ def _conflict(ov, spr, anchor_fn, win, planned, cam):
         ct = cam.at(t)
         bx = _plan_box(ov, spr, *anchor_fn(ct))
         m = _line_hit(bx, ct, t) if lines else 0.0
+        if ov.get("kind") == "prop" and not ov.get("path"):
+            m = max(m, _fixed_hit(bx, t))
         for pl in planned:
             if not _plan_window_overlap(win, pl["win"]):
                 continue
@@ -1217,6 +1258,7 @@ def build_plan(story, tl, cam):
     _PLAN, _PLAN_KEYS = {}, overlay_key(story)
     insts = []
     _LINES.clear()
+    _build_fixed(story, tl, cam)
     for b, tb in zip(story["beats"], tl["beats"]):
         for ov in b.get("overlays") or []:
             if ov["kind"] in ("route", "pipeline"):
@@ -1243,7 +1285,10 @@ def build_plan(story, tl, cam):
                     area = 1e9
             insts.append({"ov": ov, "win": (a, b2), "prio": ov.get("prio", PRIO.get(ov["kind"], 30)),
                           "key": f"{b['id']}#{i:02d}", "beat": b["id"], "area": area})
-    insts.sort(key=lambda d: (-d["prio"], d["area"], d["win"][0]))
+    # travellers first: their screen track is fixed by the story, so labels and
+    # static props must step around them, not the reverse (Hormuz 50.5 s: the
+    # pickup drove over `Dhubab`)
+    insts.sort(key=lambda d: (0 if d["ov"].get("path") else 1, -d["prio"], d["area"], d["win"][0]))
 
     planned = []
     for it in insts:
@@ -1465,6 +1510,9 @@ def build_plan(story, tl, cam):
                             lo, la = _unproject(mid, (cx + sx * bw * 0.75, cy + sy * bh * 0.85))
                             if ov.get("icon") and premium_props.canonical(ov["icon"]) in stage.MARITIME \
                                     and stage.is_land(round(lo, 3), round(la, 3)):
+                                continue
+                            if (ov.get("land_only") or premium_props.canonical(ov.get("icon")) in stage.LAND_MOVERS) \
+                                    and not stage.is_land(round(lo, 3), round(la, 3)):
                                 continue
                             nv2, w2 = _conflict(ov, None, lambda ct, lo=lo, la=la: ct(lo, la),
                                                 win, planned, cam)
