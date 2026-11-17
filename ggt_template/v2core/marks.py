@@ -446,8 +446,18 @@ def sail_bake(h):
     return src.resize((w, h), Image.LANCZOS)
 
 
+def _illustrated(name):
+    """A supplied drawing in assets/illustrated/, or None."""
+    from PIL import Image
+    from pathlib import Path
+    path = Path(__file__).resolve().parents[1] / "assets" / "illustrated" / name
+    if path.is_file():
+        return Image.open(path).convert("RGBA")
+    return None
+
+
 def plane_top(h, mark=None):
-    """Oblique 3/4 airliner bake. `mark` is a small word angled on the fuselage."""
+    """Oblique 3/4 airliner. Uses assets/illustrated/airliner_oblique.png when it is there."""
     global _PLANE
     from PIL import Image, ImageDraw, ImageFont
     from pathlib import Path
@@ -455,8 +465,10 @@ def plane_top(h, mark=None):
     key = ("obl", h, mark or "")
     if _PLANE is not None and _PLANE[0] == key:
         return _PLANE[1]
-    src = Image.open(Path(__file__).resolve().parents[1] / "assets" / "props3d" / "airliner_obl.png").convert("RGBA")
-    im = src.copy()
+    drawn = _illustrated("airliner_oblique.png")
+    if drawn is None:
+        drawn = Image.open(Path(__file__).resolve().parents[1] / "assets" / "props3d" / "airliner_obl.png").convert("RGBA")
+    im = drawn.copy()
     if mark:
         font_path = Path(__file__).resolve().parents[1] / "assets" / "fonts" / "ArchivoBlack-Regular.ttf"
         font = ImageFont.truetype(str(font_path), max(18, im.width // 18))
@@ -472,14 +484,26 @@ def plane_top(h, mark=None):
 
 
 def cabin_card():
-    """Lit cabin interior, same sun rig as the tank props."""
+    """Cabin front view. Illustrated parts in assets/illustrated/ replace the fallback bake."""
     global _CABIN
     from PIL import Image
     from pathlib import Path
     if _CABIN is not None:
         return _CABIN
-    src = Image.open(Path(__file__).resolve().parents[1] / "assets" / "props3d" / "cabin.png").convert("RGBA")
-    _CABIN = src
+    plate = _illustrated("cabin_plate.png")
+    if plate is None:
+        plate = Image.open(Path(__file__).resolve().parents[1] / "assets" / "props3d" / "cabin.png").convert("RGBA")
+    import comp
+    im = plate.resize((comp.W, comp.H), Image.LANCZOS)
+    for name, cx in (("cabin_pilot.png", 0.32), ("cabin_tourist.png", 0.70)):
+        fig = _illustrated(name)
+        if fig is None:
+            continue
+        fh = int(comp.H * 0.42)
+        fw = max(1, int(fh * fig.width / fig.height))
+        fig = fig.resize((fw, fh), Image.LANCZOS)
+        im.alpha_composite(fig, (int(comp.W * cx - fw / 2), int(comp.H * 0.46)))
+    _CABIN = im
     return _CABIN
 
 

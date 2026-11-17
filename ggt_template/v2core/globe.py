@@ -92,6 +92,7 @@ def resolve(story, tl, base, t):
     disk, blur, proj = 1.15, 0.0, None
     span, shift, roll = 90.0, 0.0, 0.0
     oblique = None
+    xs = ys = None
     beats = list(zip(story.get("beats") or [], tl.get("beats") or []))
     for i, (b, tb) in enumerate(beats):
         end = beats[i + 1][1]["t0"] if i + 1 < len(beats) else tb["t1"] + 2.0
@@ -106,6 +107,7 @@ def resolve(story, tl, base, t):
             oblique = pl.get("oblique")
             clouds = float(pl.get("clouds", 0) or 0)
             xs = pl.get("xs")
+            ys = pl.get("ys")
             tint = pl.get("tint")
             warm = float(pl.get("warm", 0) or 0)
             break
@@ -125,6 +127,8 @@ def resolve(story, tl, base, t):
         base.warm = warm
         if xs:
             base.kx = float(base.k) * float(xs)
+        if ys:
+            base.ky = float(base.k) * float(ys)
     except Exception:
         pass
     return base

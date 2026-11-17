@@ -99,7 +99,7 @@ def write(slug, story, beats, framing=None):
 # Europe–Asia dash, the route the 5 s and 11 s frames actually show.
 ARC = [[-73.9, 40.7], [-40, 50], [-12, 53], [8, 49], [28, 42],
        [48, 33], [72, 24], [92, 14], [103.85, 1.35]]
-HOP = [[-2.98, 59.18], [-2.70, 59.42], [-2.38, 59.46], [-2.12, 59.28]]
+HOP = [[-3.05, 59.18], [-2.85, 59.55], [-2.48, 59.68], [-2.40, 59.32]]
 WESTR = [[-3.02, 59.27], [-2.93, 59.27], [-2.90, 59.33], [-2.95, 59.37], [-3.04, 59.35]]
 PAPA = [[-2.905, 59.345], [-2.875, 59.348], [-2.868, 59.372], [-2.90, 59.378]]
 
@@ -151,8 +151,8 @@ def flight():
              say="The longest one crosses Europe in a single dash.",
              clauses=[{"say": "The longest one crosses Europe", "cap": "it crosses Europe"},
                       {"say": "in a single dash.", "cap": "in a single dash"}],
-             cam={"moves": [[0.05, 8.6067, 16.4001, 230.32, "hard"]]},
-             plate={"state": "sat", "xs": 1.726},
+             cam={"moves": [[0.05, 30.0, 15.0, 250.0, "hard"]]},
+             plate={"state": "sat", "xs": 1.39, "ys": 0.96},
              overlays=[
                  dict(arc, reveal=0, a=0.0, b=4.8),
                  {"kind": "prop", "icon": "airliner", "id": "sq21", "path": ARC,
@@ -166,8 +166,8 @@ def flight():
              say="A pin drops on Singapore, then one on New York.",
              clauses=[{"say": "A pin drops on Singapore,", "cap": "a pin on Singapore"},
                       {"say": "then one on New York.", "cap": "one on New York"}],
-             cam={"moves": [[0.05, 61.6054, 12.0685, 248.52, "hard"]]},
-             plate={"state": "sat", "xs": 1.695},
+             cam={"moves": [[0.05, 56.93, 14.82, 296.6, "hard"]]},
+             plate={"state": "sat", "xs": 1.288, "ys": 0.86},
              overlays=[
                  dict(arc, a=0.0, b=5.2, reveal=0),
                  {"kind": "pin", "geo": [103.85, 1.35], "text": "Singapore", "a": 0.3, "b": 5.0},
@@ -177,8 +177,8 @@ def flight():
              say="Nine thousand five hundred miles. Fifteen thousand kilometres.",
              clauses=[{"say": "Nine thousand five hundred miles.", "cap": "nine thousand miles"},
                       {"say": "Fifteen thousand kilometres.", "cap": "fifteen thousand kilometres"}],
-             cam={"moves": [[0.05, 61.6054, 12.0685, 248.52, "hard"]]},
-             plate={"state": "sat", "xs": 1.695},
+             cam={"moves": [[0.05, 56.93, 14.82, 296.6, "hard"]]},
+             plate={"state": "sat", "xs": 1.288, "ys": 0.86},
              overlays=[
                  dict(arc, a=0.0, b=5.0, reveal=0, rider_h=0.045),
                  {"kind": "prop", "icon": "airliner", "id": "sq21", "path": ARC,
@@ -223,7 +223,7 @@ def flight():
              say="The gap itself is one point one six miles.",
              clauses=[{"say": "The gap itself is", "cap": "the gap itself"},
                       {"say": "one point one six miles.", "cap": "one point one six miles"}],
-             cam={"moves": [[0.05, -2.95, 59.34, 0.14, "hard"]]},
+             cam={"moves": [[0.05, -2.90, 59.30, 0.11, "hard"]]},
              plate={"state": "sat"},
              overlays=[
                  {"kind": "pin", "geo": [-2.96, 59.33], "a": 0.0, "b": 4.4},
@@ -236,8 +236,8 @@ def flight():
              say="A bridge here just does not make sense.",
              clauses=[{"say": "A bridge here just", "cap": "a bridge here"},
                       {"say": "does not make sense.", "cap": "does not make sense"}],
-             cam={"moves": [[0.05, -2.957, 59.35, 0.14, "hard"]]},
-             plate={"state": "sat", "xs": 0.95},
+             cam={"moves": [[0.05, -2.90, 59.31, 0.15, "hard"]]},
+             plate={"state": "sat"},
              overlays=[
                  {"kind": "ban", "icon": "bridge_truss", "geo": [-2.935, 59.341],
                   "r": 0.225, "dur": 0.4, "a": 0.0, "b": 4.2},
@@ -246,18 +246,17 @@ def flight():
              say="So a small plane rides the dash between the pins.",
              clauses=[{"say": "So a small plane rides the dash", "cap": "a plane rides the dash"},
                       {"say": "between the pins.", "cap": "between the pins"}],
-             cam={"moves": [[0.05, -2.57, 59.43, 0.50, "hard"]]},
-             plate={"state": "sat", "tint": {"land": [70, 90, 60], "sea": [6, 16, 32]}, "xs": 0.9},
+             cam={"moves": [[0.05, -2.72, 59.48, 0.72, "hard"]]},
+             plate={"state": "sat", "tint": {"land": [70, 90, 60], "sea": [6, 16, 32]}},
              overlays=[
                  {"kind": "route", "pts": HOP, "style": "barber", "col": [214, 48, 42],
                   "dash": [18, 12], "w": 0.003, "reveal": 0, "a": 0.0, "b": 4.6},
-                 {"kind": "prop", "icon": "airliner", "path": HOP, "span": [0.45, 0.62],
+                 {"kind": "prop", "icon": "airliner", "path": HOP, "span": [0.48, 0.62],
                   "h": 0.07, "why": "the small plane rides the short hop", "a": 0.0, "b": 4.6},
-                 {"kind": "pin", "geo": [-2.98, 59.18], "a": 0.0, "b": 4.6},
-                 {"kind": "pin", "geo": [-2.12, 59.28], "a": 0.0, "b": 4.6},
-                 {"kind": "pin", "geo": [-2.55, 59.16], "a": 0.0, "b": 4.6},
+                 {"kind": "pin", "geo": [-3.05, 59.18], "a": 0.0, "b": 4.6},
+                 {"kind": "pin", "geo": [-2.40, 59.32], "a": 0.0, "b": 4.6},
                  {"kind": "number", "text": "My", "col": [255, 214, 40], "size_h": 0.045,
-                  "pos": [0.58, 0.18], "a": 0.2, "b": 4.4},
+                  "pos": [0.72, 0.16], "a": 0.2, "b": 4.4},
              ]),
     ]
     story = {
@@ -281,9 +280,9 @@ def flight():
             (0.50, "f00_open", 0.40, False),
             (1.00, "f00_mid", 0.50, False),
             (3.50, "f00b_nonstop", 0.55, False),
-            (6.00, "f01_europe", 0.55, True),
-            (8.00, "f02_pins", 0.60, True),
-            (11.00, "f03_count", 0.65, True),
+            (6.00, "f01_europe", 0.28, True),
+            (8.00, "f02_pins", 0.32, True),
+            (11.00, "f03_count", 0.42, True),
             (16.50, "f03b_space", 0.55, False),
             (18.00, "f03c_cabin", 0.50, False),
             (38.50, "f04_names", 0.20, True),

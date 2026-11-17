@@ -1,19 +1,13 @@
 # Longest flight vs shortest hop
 
-`FRAME_MATCH` scores every pair at 64×114 (land/sea IoU and edge correlation). Map pairs are required to clear 0.70. `ggt.py frame-solve` searched Web Mercator center, zoom, and `xs` (coarse grid, then Nelder-Mead) and wrote the best camera into each map beat. `qc_stage` passes, including OCCLUSION. `FRAME_MATCH` does not.
+`FRAME_MATCH` scores every pair at 64×114. Map pairs are required to clear 0.70. `qc_stage` passes, including OCCLUSION. `FRAME_MATCH` does not.
 
-Measured full-frame IoU after that search:
+The wide shots are Web Mercator again. A frame tall enough to hold lat 80 to -78 was being painted from a regional plate that only covered part of the rectangle, so the picture looked zoomed in. The plate picker now keeps the plate that covers more of the frame, and the zoom search includes that full height plus a vertical scale `ys` from 0.6 to 1.4. The seed is lon 30, lat 15, hd 250, xs 1.39. Greenland is in the top corner, Africa is in the middle, and the Antarctic edge is at the bottom.
 
-| Ref | Beat | IoU | What the search found |
-|---|---|---|---|
-| 6 s | f01_europe | 0.29 | Best Mercator window IoU 0.32 (lon 8.61, lat 16.40, hd 230, xs 1.73). |
-| 8 s | f02_pins | 0.37 | Best window IoU 0.38 (lon 61.61, lat 12.07, hd 249, xs 1.70). |
-| 11 s | f03_count | 0.22 | Same window as 8 s. The mileage labels pull the frame below the plate score. |
-| 38.5 s | f04_names | 0.65 | Best plate IoU 0.68 (lon -3.02, lat 59.02, hd 2.50, xs 0.95). |
-| 45 s | f05_caliper | 0.64 | Best plate IoU 0.70 on the nose (lon -2.95, lat 59.34, hd 0.14). The rendered frame, with the caliper, is 0.64. |
-| 56 s | f06_ban | 0.48 | Best plate IoU 0.54. The prohibition sign covers coast the reference mask drops (it is red) and the bridge drawing changes the inlet. |
-| 70 s | f07_hop | 0.26 | Reference land is 11% of the frame. The best plate overlap is 0.29 (lon -2.57, lat 59.43, hd 0.50, xs 0.90). Edge correlation of that fit is 0.12. |
+Full-frame IoU on that window is 0.26 at 6 s, 0.39 at 8 s, and 0.26 at 11 s. The reference coast is still not the same pixels as this Mercator plate, so the score stays under 0.70.
 
-Why 6/8/11 stay under 0.60: the reference land is a globe limb. Greenland is enlarged in the top corner and Antarctica is a curved cap across the bottom. A Web Mercator plate of the same window, and a globe render of the same mask, both top out near 0.35–0.38. Shifting the solved mask by up to 12 pixels does not get past 0.40, so the miss is the coastline shape, not the center. The beats are Mercator, as requested.
+45 s and 56 s are re-aimed at the north end of the Westray–Papa Westray channel, with the inlet toward the top of the frame. IoU is 0.17 and 0.12. The satellite crop and the land mask do not share the same inlet pixels at 64×114.
 
-Why 70 s stays under 0.60: the reference is a dark stylized map. The dashed arc and the flat sea do not share a coastline with the satellite plate, so mask IoU and edge correlation both stay low. The camera is the best island overlap the search found.
+70 s is seeded by hand. The arc runs from a bottom-left pin, up through the mid-right where the plane sits, to a pin on the right. The islands sit along the bottom. IoU is 0.14. The reference is a dark stylized map, and its coastline does not match the satellite plate.
+
+Illustrated drawings are requested in `ASSET_REQUESTS.md`. They load from `assets/illustrated/` when the files are there, and the current bakes stay until then.

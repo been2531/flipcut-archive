@@ -89,18 +89,20 @@ def edge_corr(a, b):
     return float((x * y).sum() / d)
 
 
-def _cam(lon, lat, hd, xs):
+def _cam(lon, lat, hd, xs, ys=1.0):
     import gv2
     cam = gv2.Cam(float(lon), float(lat), max(0.04, float(hd)))
     if abs(float(xs) - 1.0) > 1e-3:
         cam.kx = cam.k * float(xs)
+    if abs(float(ys) - 1.0) > 1e-3:
+        cam.ky = cam.k * float(ys)
     return cam
 
 
-def basemap_land(lon, lat, hd, xs=1.0):
+def basemap_land(lon, lat, hd, xs=1.0, ys=1.0):
     """Land mask of the Mercator plate at this camera, 64×114."""
     import plate
-    cam = _cam(lon, lat, hd, xs)
+    cam = _cam(lon, lat, hd, xs, ys)
     p = plate.source(cam)
     m = np.asarray(plate._mask(p))
     x0, y0, x1, y1, _ = plate.rect(cam, p)
@@ -117,14 +119,20 @@ def basemap_land(lon, lat, hd, xs=1.0):
     return (m[yi, xi] > 110) & inside
 
 
-def _score(target, edges, lon, lat, hd, xs, objective):
-    hd = float(np.clip(hd, 0.04, 400))
+def _score(target, edges, lon, lat, hd, xs, objective, ys=1.0):
+    hd = float(np.clip(hd, 0.04, 600))
     xs = float(np.clip(xs, 0.5, 4.0))
+    ys = float(np.clip(ys, 0.6, 1.4))
     lon = float((lon + 180) % 360 - 180)
     lat = float(np.clip(lat, -80, 80))
-    land = basemap_land(lon, lat, hd, xs)
+    land = basemap_land(lon, lat, hd, xs, ys)
     iou = mask_iou(target, land)
     pen = abs(float(land.mean()) - float(target.mean()))
+    # a rect that hangs off the world plate paints a flat bar and hides Greenland
+    import plate as _plate
+    cover = _plate._cover(_plate.source(_cam(lon, lat, hd, xs, ys)), _cam(lon, lat, hd, xs, ys))
+    if cover < 0.995:
+        pen += (0.995 - cover) * 2.0
     if objective == "mask":
         return iou - 0.45 * pen, iou, 0.0
     # coastline of our plate against the reference edges
@@ -182,12 +190,22 @@ def _grid(bounds):
     return axes
 
 
+def full_height_hd(lat=15.0):
+    """Zoom at which lat 80 down to lat -78 fills the 1920 px frame."""
+    from modules.core import wy, ppd_lat
+    return abs(wy(80.0) - wy(-78.0)) / ppd_lat(lat)
+
+
 def solve(ref_im, proj="mercator", objective="auto", bounds=None, xs0=1.0):
     """Return the camera that best matches `ref_im`.
 
     `proj` is `mercator` or `globe`. Globe frames are not searched here as a
     flat map; the caller keeps the globe plate. `objective` is `mask`, `edge`,
     or `auto` (edge when the reference land mask is too thin to trust).
+
+    The default zoom range includes the full Mercator height (lat ±80 on this
+    plate) and an independent vertical scale `ys` in 0.6..1.4, seeded at
+    lon 30, lat 15.
     """
     if proj not in ("mercator", "globe"):
         raise ValueError(f"projection must be mercator or globe, not {proj}")
@@ -196,37 +214,53 @@ def solve(ref_im, proj="mercator", objective="auto", bounds=None, xs0=1.0):
     frac = float(target.mean())
     if objective == "auto":
         objective = "edge" if frac < 0.08 else "mask"
+    seed_hd = full_height_hd(15.0)
     if bounds is None:
-        bounds = [(-30, 80, 12), (-20, 40, 7), (80, 320, 7), (1.2, 3.2, 5)]
+        bounds = [(0, 55, 8), (2, 22, 5),
+                  (seed_hd * 0.88, seed_hd * 1.12, 4),
+                  (1.05, 1.7, 4), (0.72, 1.05, 4)]
+    elif len(bounds) == 4:
+        bounds = list(bounds) + [(1.0, 1.0, 1)]
     axes = _grid(bounds)
     best = None
+
+    def consider(lon, lat, hd, xs, ys):
+        nonlocal best
+        score, iou, corr = _score(target, edges, lon, lat, hd, xs, objective, ys)
+        if best is None or score > best[0]:
+            best = (score, iou, corr, float(lon), float(lat), float(hd), float(xs), float(ys))
+
+    # The full-height window is always scored, even if a coarse cell misses it.
+    consider(30.0, 15.0, seed_hd, 1.39, 1.0)
+    consider(30.0, 15.0, seed_hd, 1.39, 0.8)
+    consider(30.0, 15.0, seed_hd, 1.2, 0.75)
     for lon in axes[0]:
         for lat in axes[1]:
             for hd in axes[2]:
                 for xs in axes[3]:
-                    score, iou, corr = _score(target, edges, lon, lat, hd, xs, objective)
-                    if best is None or score > best[0]:
-                        best = (score, iou, corr, float(lon), float(lat), float(hd), float(xs))
-    # Nelder-Mead minimises, so the objective is negated. Log-hd keeps the
-    # zoom step proportional.
-    lon, lat, hd, xs = best[3:]
-    x0 = np.array([lon, lat, math.log(max(hd, 0.05)), xs])
+                    for ys in axes[4]:
+                        consider(lon, lat, hd, xs, ys)
+    lon, lat, hd, xs, ys = best[3:]
+    x0 = np.array([lon, lat, math.log(max(hd, 0.05)), xs, ys])
     step = np.array([
-        (bounds[0][1] - bounds[0][0]) / 18,
-        (bounds[1][1] - bounds[1][0]) / 14,
-        0.18,
-        (bounds[3][1] - bounds[3][0]) / 10,
+        max(1.0, (bounds[0][1] - bounds[0][0]) / 18),
+        max(0.4, (bounds[1][1] - bounds[1][0]) / 14),
+        0.12,
+        max(0.04, (bounds[3][1] - bounds[3][0]) / 10),
+        max(0.04, (bounds[4][1] - bounds[4][0]) / 8),
     ])
 
     def fn(p):
-        sc, _, _ = _score(target, edges, p[0], p[1], math.exp(p[2]), p[3], objective)
+        sc, _, _ = _score(target, edges, p[0], p[1], math.exp(p[2]), p[3], objective, p[4])
         return -sc
 
-    p, _ = _nelder_mead(fn, x0, step)
-    lon, lat, hd, xs = float(p[0]), float(p[1]), float(math.exp(p[2])), float(p[3])
-    score, iou, corr = _score(target, edges, lon, lat, hd, xs, objective)
-    hd = float(np.clip(hd, 0.04, 400))
+    p, _ = _nelder_mead(fn, x0, step, iters=42)
+    lon, lat = float(p[0]), float(p[1])
+    hd, xs, ys = float(math.exp(p[2])), float(p[3]), float(p[4])
+    score, iou, corr = _score(target, edges, lon, lat, hd, xs, objective, ys)
+    hd = float(np.clip(hd, 0.04, 600))
     xs = float(np.clip(xs, 0.5, 4.0))
+    ys = float(np.clip(ys, 0.6, 1.4))
     lon = float((lon + 180) % 360 - 180)
     lat = float(np.clip(lat, -80, 80))
     return {
@@ -236,10 +270,12 @@ def solve(ref_im, proj="mercator", objective="auto", bounds=None, xs0=1.0):
         "lat": round(lat, 4),
         "hd": round(hd, 4),
         "xs": round(xs, 3),
+        "ys": round(ys, 3),
         "iou": round(iou, 3),
         "edge": round(corr, 3),
         "score": round(score, 3),
         "ref_land": round(frac, 3),
+        "full_height_hd": round(seed_hd, 1),
     }
 
 
@@ -265,6 +301,10 @@ def write_camera(story, beat_id, solved):
         plate["xs"] = solved["xs"]
     else:
         plate.pop("xs", None)
+    if abs(solved.get("ys", 1.0) - 1.0) >= 0.03:
+        plate["ys"] = solved["ys"]
+    else:
+        plate.pop("ys", None)
     plate.setdefault("state", "sat")
     return beat
 
