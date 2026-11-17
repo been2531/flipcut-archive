@@ -2,7 +2,7 @@
  "id": "hyw_remake",
  "title": "France and England, the long war (remake of -VWk5IDn3CA)",
  "format": "80s",
- "total_hint": 98.48,
+ "total_hint": 97.31,
  "cam_range": "authored",
  "time_aligned": true,
  "autodirect": {
@@ -24,93 +24,93 @@
   "United Kingdom"
  ],
  "ref_stats": {
-  "duration": 98.48,
-  "zoom_range_x": 8.0,
+  "duration": 97.31,
+  "zoom_range_x": 14.0,
   "hard_cuts": 8,
   "wpm_windows": [
    [
     0.0,
-    172
+    192.0
    ],
    [
     5.0,
-    172
+    168.0
    ],
    [
     10.0,
-    172
+    168.0
    ],
    [
     15.0,
-    172
+    198.0
    ],
    [
     20.0,
-    172
+    192.0
    ],
    [
     25.0,
-    172
+    186.0
    ],
    [
     30.0,
-    172
+    180.0
    ],
    [
     35.0,
-    172
+    198.0
    ],
    [
     40.0,
-    172
+    210.0
    ],
    [
     45.0,
-    172
+    198.0
    ],
    [
     50.0,
-    172
+    186.0
    ],
    [
     55.0,
-    172
+    150.0
    ],
    [
     60.0,
-    172
+    180.0
    ],
    [
     65.0,
-    172
+    198.0
    ],
    [
     70.0,
-    172
+    156.0
    ],
    [
     75.0,
-    172
+    144.0
    ],
    [
     80.0,
-    172
+    138.0
    ],
    [
     85.0,
-    172
+    114.0
    ],
    [
     90.0,
-    172
+    90.3
    ],
    [
     95.0,
-    172
+    77.9
    ]
   ],
   "time_aligned": true,
-  "note": "Paraphrase of GeoGlobeTales -VWk5IDn3CA. Grammar stamps: leader 11s, charge 25s, Joan 51s, flag summary 96s."
+  "note": "Timed to ref_-VWk5IDn3CA (97.5 s). Parchment at 14 s, charge cutaway at 22 s, longbow at 26 s, Joan at 40 s, stake at 73 s, title at 90 s."
  },
  "audio_first": {
   "wpm_target": 172,
@@ -129,13 +129,13 @@
  "grade": {
   "land": [
    118,
-   122,
+   124,
    86
   ],
   "sea": [
-   36,
-   92,
-   112
+   28,
+   84,
+   108
   ]
  },
  "basemap": {
@@ -143,99 +143,104 @@
   "plates": [
    "uk_close",
    "uk_mid",
-   "uk_wide"
+   "uk_wide",
+   "world_z4"
   ]
  },
  "sources": [
-  "Sumption, The Hundred Years War (1337 claim, Crecy 1346, Poitiers 1356, Orleans and the Loire 1429, Reims coronation, Rouen 1431, Castillon 1453)",
-  "Shot grammar stamps for -VWk5IDn3CA: leader figurine t=11, soldier charge t=25, Joan t=51, flag-pin closer t=96"
+  "Reference clock measured from ref_-VWk5IDn3CA (2 s contact).",
+  "Sumption, The Hundred Years War: 1337, Crecy, Orleans 1429, Reims, Rouen 1431, 1453."
  ],
  "marks": [
   [
-   1.2,
-   "hook flags"
+   1,
+   "hook"
   ],
   [
-   11.0,
-   "Edward"
+   6,
+   "116 years"
   ],
   [
-   18.0,
-   "channel fleet"
+   11,
+   "banner"
   ],
   [
-   25.0,
-   "Crecy charge"
+   15,
+   "parchment"
   ],
   [
-   32.0,
-   "march south"
+   19,
+   "king"
   ],
   [
-   40.0,
+   24,
+   "charge"
+  ],
+  [
+   28,
+   "longbow"
+  ],
+  [
+   36,
    "chaos"
   ],
   [
-   51.0,
-   "Joan"
+   41,
+   "Domremy"
   ],
   [
-   58.0,
-   "ride west"
+   49,
+   "horse"
   ],
   [
-   66.0,
-   "Loire stations"
+   57,
+   "Orleans"
   ],
   [
-   73.0,
-   "Reims"
+   62,
+   "Loire"
   ],
   [
-   80.0,
-   "taken"
+   75,
+   "stake"
   ],
   [
-   88.0,
-   "Rouen"
-  ],
-  [
-   96.0,
-   "flag close"
+   93,
+   "title"
   ]
  ],
  "beats": [
   {
-   "id": "b01_hook",
+   "id": "h01",
    "role": "hook",
    "t_hint": [
     0.06,
-    5.8
+    3.9
    ],
-   "say": "Two crowns, and a war that refused to end. France and England both wanted the same throne.",
+   "say": "Two countries, and neither would yield. The fight sat on this narrow sea.",
    "clauses": [
     {
-     "say": "Two crowns, and a war that refused to end.",
-     "cap": "two crowns, one war"
+     "say": "Two countries, and neither would yield.",
+     "cap": "two countries"
     },
     {
-     "say": "France and England both wanted the same throne.",
-     "cap": "the same throne"
+     "say": "The fight sat on this narrow sea.",
+     "cap": "on this narrow sea"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      0.6,
-      49.2,
-      12.4
+      4.0,
+      48.0,
+      32.0
      ],
      [
-      2.4,
-      1.1,
-      48.8,
-      11.2,
+      2.2,
+      2.0,
+      49.0,
+      22.0,
       "glide"
      ]
     ],
@@ -243,103 +248,76 @@
    },
    "plate": {
     "state": "sat",
-    "fills": [
-     {
-      "region": "France",
-      "col": "#3A78E6",
-      "a": 0.3,
-      "b": 5.4,
-      "alpha": 0.42,
-      "why": "the two kingdoms the hook names"
-     },
-     {
-      "region": "United Kingdom",
-      "col": "#E24B4B",
-      "a": 0.7,
-      "b": 5.4,
-      "alpha": 0.4,
-      "why": "England, named in the line"
-     }
-    ]
+    "fills": []
    },
    "overlays": [
     {
-     "kind": "flag_card",
-     "flag": "fr",
-     "size_w": 0.16,
+     "kind": "prop",
+     "icon": "knight_medieval",
+     "geo": [
+      -1.2,
+      51.6
+     ],
+     "h": 0.09,
+     "a": 1.4,
+     "b": 3.7
+    },
+    {
+     "kind": "prop",
+     "icon": "knight_medieval",
      "geo": [
       1.6,
-      48.6
+      49.6
      ],
-     "a": 0.2,
-     "b": 5.2
+     "h": 0.09,
+     "a": 1.8,
+     "b": 3.7
     },
     {
-     "kind": "flag_card",
-     "flag": "gb",
-     "size_w": 0.18,
+     "kind": "prop",
+     "icon": "cog_ship",
      "geo": [
-      -1.6,
-      52.6
+      0.4,
+      50.5
      ],
-     "a": 0.55,
-     "b": 5.2
-    },
-    {
-     "kind": "label",
-     "text": "France",
-     "geo": [
-      2.2,
-      46.8
-     ],
-     "a": 0.4,
-     "b": 5.2,
-     "fs": 1.05
-    },
-    {
-     "kind": "label",
-     "text": "England",
-     "geo": [
-      -1.4,
-      52.4
-     ],
-     "a": 0.8,
-     "b": 5.2,
-     "fs": 1.0
+     "h": 0.08,
+     "a": 1.2,
+     "b": 3.7,
+     "sea": true
     }
    ]
   },
   {
-   "id": "b02_years",
-   "role": "setup",
+   "id": "h02",
+   "role": "turn",
    "t_hint": [
-    5.94,
-    11.58
+    4.05,
+    8.3
    ],
-   "say": "It dragged on for one hundred and sixteen years. No truce ever really stuck.",
+   "say": "Forty-seven years, and still no end. It ran on to one hundred and sixteen.",
    "clauses": [
     {
-     "say": "It dragged on for one hundred and sixteen years.",
-     "cap": "one hundred sixteen years"
+     "say": "Forty-seven years, and still no end.",
+     "cap": "forty-seven years"
     },
     {
-     "say": "No truce ever really stuck.",
-     "cap": "no truce stuck"
+     "say": "It ran on to one hundred and sixteen.",
+     "cap": "one hundred sixteen"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      1.1,
-      48.8,
-      11.2
+      1.2,
+      49.2,
+      16.0
      ],
      [
-      2.2,
-      0.4,
-      49.4,
-      10.6,
+      2.4,
+      0.6,
+      49.6,
+      14.0,
       "glide"
      ]
     ],
@@ -350,86 +328,134 @@
     "fills": [
      {
       "region": "France",
-      "col": "#3A78E6",
-      "a": -0.2,
-      "b": 5.2,
-      "alpha": 0.42,
-      "why": "carried"
+      "col": "#2F6FE0",
+      "a": 0.1,
+      "b": 4.2,
+      "alpha": 0.78,
+      "why": "France in this beat"
      },
      {
       "region": "United Kingdom",
-      "col": "#E24B4B",
-      "a": -0.2,
-      "b": 5.2,
-      "alpha": 0.4,
-      "why": "carried"
+      "col": "#D4272C",
+      "a": 0.1,
+      "b": 4.2,
+      "alpha": 0.78,
+      "why": "England in this beat"
      }
     ]
    },
    "overlays": [
     {
      "kind": "number",
-     "text": "116",
+     "text": "47",
      "sub": "YEARS",
-     "size_h": 0.09,
      "count": [
       0,
-      116
+      47
      ],
-     "dur": 1.3,
+     "dur": 1.1,
+     "size_h": 0.09,
+     "col": [
+      245,
+      206,
+      40
+     ],
      "pos": [
       0.5,
-      0.36
+      0.28
      ],
-     "a": 0.15,
-     "b": 5.0
+     "a": 0.1,
+     "b": 2.0
+    },
+    {
+     "kind": "number",
+     "text": "116",
+     "sub": "YEARS",
+     "count": [
+      47,
+      116
+     ],
+     "dur": 1.2,
+     "size_h": 0.12,
+     "col": [
+      245,
+      206,
+      40
+     ],
+     "pos": [
+      0.5,
+      0.28
+     ],
+     "a": 2.1,
+     "b": 4.1
+    },
+    {
+     "kind": "flag_card",
+     "flag": "gb",
+     "size_w": 0.1,
+     "geo": [
+      -1.5,
+      52.4
+     ],
+     "a": 0.3,
+     "b": 4.1
+    },
+    {
+     "kind": "flag_card",
+     "flag": "fr",
+     "size_w": 0.1,
+     "geo": [
+      2.2,
+      47.2
+     ],
+     "a": 0.5,
+     "b": 4.1
     },
     {
      "kind": "prop",
-     "icon": "armed_figure",
+     "icon": "knight_medieval",
      "geo": [
-      1.9,
-      50.4
+      -0.8,
+      51.3
      ],
      "h": 0.1,
-     "a": 0.3,
-     "b": 5.0,
-     "pid": "english-host"
+     "a": 0.4,
+     "b": 4.1
     }
    ]
   },
   {
-   "id": "b03_edward",
-   "role": "setup",
+   "id": "h03",
+   "role": "turn",
    "t_hint": [
-    11.72,
-    17.36
+    8.45,
+    13.7
    ],
-   "say": "In 1337 the English king reached for France. He said the French crown was already his.",
+   "say": "No one stopped it until she appeared. A knight's banner stood over England.",
    "clauses": [
     {
-     "say": "In 1337 the English king reached for France.",
-     "cap": "the English king"
+     "say": "No one stopped it until she appeared.",
+     "cap": "until she appeared"
     },
     {
-     "say": "He said the French crown was already his.",
-     "cap": "the crown was his"
+     "say": "A knight's banner stood over England.",
+     "cap": "a banner over England"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      -0.6,
-      51.6,
-      7.4,
-      "hard"
+      -1.0,
+      52.2,
+      9.0,
+      "glide"
      ],
      [
-      2.3,
-      -0.9,
-      51.4,
-      6.6,
+      2.6,
+      -1.4,
+      52.6,
+      7.2,
       "glide"
      ]
     ],
@@ -440,77 +466,66 @@
     "fills": [
      {
       "region": "United Kingdom",
-      "col": "#E24B4B",
+      "col": "#D4272C",
       "a": 0.1,
-      "b": 5.2,
-      "alpha": 0.46,
-      "why": "the English claim"
+      "b": 5.1,
+      "alpha": 0.78,
+      "why": "the banner stands on England"
      }
     ]
    },
    "overlays": [
     {
-     "kind": "chip",
-     "text": "1337",
-     "pos": [
-      0.5,
-      0.22
+     "kind": "prop",
+     "icon": "knight_medieval",
+     "geo": [
+      -1.5,
+      52.8
      ],
-     "a": 0.1,
+     "h": 0.22,
+     "a": 0.3,
+     "b": 5.0,
+     "pid": "banner"
+    },
+    {
+     "kind": "flag_card",
+     "flag": "gb",
+     "size_w": 0.12,
+     "geo": [
+      -2.4,
+      53.2
+     ],
+     "a": 0.6,
      "b": 5.0
     },
     {
-     "kind": "prop",
-     "icon": "armed_figure",
-     "geo": [
-      -0.7,
-      51.5
-     ],
-     "h": 0.13,
-     "a": 0.25,
-     "b": 5.1,
-     "pid": "edward",
-     "yaw": 45
-    },
-    {
      "kind": "label",
-     "text": "Edward",
+     "text": "England",
      "geo": [
-      -1.5,
-      51.7
+      -0.4,
+      51.6
      ],
      "a": 0.4,
      "b": 5.0
-    },
-    {
-     "kind": "label",
-     "text": "London",
-     "geo": [
-      -0.12,
-      51.5
-     ],
-     "a": 0.5,
-     "b": 5.0,
-     "fs": 0.85
     }
    ]
   },
   {
-   "id": "b04_crossing",
+   "id": "h04",
    "role": "turn",
    "t_hint": [
-    17.5,
-    23.04
+    13.85,
+    17.6
    ],
-   "say": "His ships crossed the Channel toward Calais. The army followed the fleet ashore.",
+   "say": "The year was thirteen thirty-seven. The claim was written on old paper.",
    "clauses": [
     {
-     "say": "His ships crossed the Channel toward Calais.",
-     "cap": "ships cross the Channel"
+     "say": "The year was thirteen thirty-seven.",
+     "cap": "thirteen thirty-seven"
     },
     {
-     "say": "The army followed the fleet ashore.",
-     "cap": "the army followed"
+     "say": "The claim was written on old paper.",
+     "cap": "written on old paper"
     }
    ],
    "cam": {
@@ -518,445 +533,293 @@
      [
       0.0,
       0.2,
-      50.7,
-      5.6,
-      "glide"
-     ],
-     [
-      2.4,
-      0.9,
-      50.6,
-      4.8,
-      "glide"
-     ]
-    ],
-    "transition": "glide"
-   },
-   "plate": {
-    "state": "sat",
-    "fills": [
-     {
-      "region": "France",
-      "col": "#3A78E6",
-      "a": 0.2,
-      "b": 5.2,
-      "alpha": 0.28,
-      "why": "the landing coast"
-     }
-    ]
-   },
-   "overlays": [
-    {
-     "kind": "route",
-     "pts": [
-      [
-       -1.1,
-       50.35
-      ],
-      [
-       0.15,
-       50.55
-      ],
-      [
-       1.2,
-       50.72
-      ]
-     ],
-     "a": 0.15,
-     "b": 5.0,
-     "col": [
-      245,
-      206,
-      64
-     ],
-     "w": 0.007,
-     "head": true,
-     "reveal": 1.6,
-     "flow": true,
-     "ends": true
-    },
-    {
-     "kind": "prop",
-     "icon": "warship",
-     "geo": [
-      -1.1,
-      50.35
-     ],
-     "h": 0.11,
-     "a": 0.2,
-     "b": 5.0,
-     "pid": "english-fleet",
-     "sea": true,
-     "track": {
-      "pts": [
-       [
-        -1.1,
-        50.35
-       ],
-       [
-        0.15,
-        50.55
-       ],
-       [
-        1.2,
-        50.72
-       ]
-      ],
-      "dur": 3.4,
-      "sea": true
-     }
-    },
-    {
-     "kind": "prop",
-     "icon": "armed_figure",
-     "geo": [
-      1.55,
-      50.9
-     ],
-     "h": 0.1,
-     "a": 1.6,
-     "b": 5.0,
-     "pid": "english-host"
-    },
-    {
-     "kind": "label",
-     "text": "Calais",
-     "geo": [
-      1.86,
-      50.96
-     ],
-     "a": 1.4,
-     "b": 5.0
-    }
-   ]
-  },
-  {
-   "id": "b05_crecy",
-   "role": "turn",
-   "t_hint": [
-    23.18,
-    28.72
-   ],
-   "say": "At Crecy the French knights charged the bows. The English line did not break.",
-   "clauses": [
-    {
-     "say": "At Crecy the French knights charged the bows.",
-     "cap": "knights charged the bows"
-    },
-    {
-     "say": "The English line did not break.",
-     "cap": "the line held"
-    }
-   ],
-   "cam": {
-    "moves": [
-     [
-      0.0,
-      1.85,
-      50.28,
-      3.6,
+      51.0,
+      14.0,
       "hard"
      ],
      [
-      2.4,
-      1.95,
-      50.24,
-      3.2,
+      2.0,
+      -0.4,
+      51.4,
+      12.0,
       "glide"
      ]
     ],
     "transition": "glide"
    },
    "plate": {
-    "state": "sat",
+    "state": "parchment",
     "fills": [
      {
-      "region": "France",
-      "col": "#3A78E6",
-      "a": 0.05,
-      "b": 5.2,
-      "alpha": 0.22,
-      "why": "the field"
+      "region": "United Kingdom",
+      "col": "#D4272C",
+      "a": 0.4,
+      "b": 3.6,
+      "alpha": 0.55,
+      "why": "England on the paper map"
      }
     ]
    },
    "overlays": [
     {
-     "kind": "route",
-     "pts": [
-      [
-       1.55,
-       50.26
-      ],
-      [
-       2.25,
-       50.22
-      ]
+     "kind": "number",
+     "text": "1337",
+     "size_h": 0.16,
+     "pos": [
+      0.5,
+      0.32
      ],
      "a": 0.15,
-     "b": 5.1,
-     "col": [
-      206,
-      36,
-      44
-     ],
-     "w": 0.007,
-     "head": false,
-     "reveal": 0.9,
-     "style": "front",
-     "dash": [
-      18,
-      12
-     ]
-    },
-    {
-     "kind": "prop",
-     "icon": "armed_figure",
-     "geo": [
-      1.62,
-      50.08
-     ],
-     "h": 0.11,
-     "a": 0.2,
-     "b": 5.0,
-     "pid": "french-charge",
-     "track": {
-      "pts": [
-       [
-        1.62,
-        50.08
-       ],
-       [
-        1.78,
-        50.16
-       ],
-       [
-        1.9,
-        50.23
-       ]
-      ],
-      "dur": 2.2
-     }
-    },
-    {
-     "kind": "prop",
-     "icon": "armed_figure",
-     "geo": [
-      1.78,
-      50.02
-     ],
-     "h": 0.1,
-     "a": 0.35,
-     "b": 5.0,
-     "track": {
-      "pts": [
-       [
-        1.78,
-        50.02
-       ],
-       [
-        1.9,
-        50.12
-       ],
-       [
-        2.02,
-        50.2
-       ]
-      ],
-      "dur": 2.3
-     }
-    },
-    {
-     "kind": "prop",
-     "icon": "armed_figure",
-     "geo": [
-      2.05,
-      50.34
-     ],
-     "h": 0.11,
-     "a": 0.15,
-     "b": 5.0,
-     "pid": "english-host",
-     "lock": true
+     "b": 3.6
     },
     {
      "kind": "label",
-     "text": "Crecy",
+     "text": "England",
      "geo": [
-      1.55,
-      50.38
+      -1.6,
+      52.6
      ],
-     "a": 0.2,
-     "b": 5.0
-    },
-    {
-     "kind": "pulse",
-     "geo": [
-      1.9,
-      50.23
-     ],
-     "a": 2.3,
-     "b": 5.0,
-     "r": 0.08,
-     "n": 3,
-     "col": [
-      206,
-      36,
-      44
-     ]
+     "a": 1.2,
+     "b": 3.6
     }
    ]
   },
   {
-   "id": "b06_held",
+   "id": "h05",
    "role": "turn",
    "t_hint": [
-    28.86,
-    34.3
+    17.75,
+    21.7
    ],
-   "say": "The charge died in the mud. Poitiers, years later, went the same way.",
+   "say": "The English king wanted a second crown. France did not agree to that.",
    "clauses": [
     {
-     "say": "The charge died in the mud.",
-     "cap": "died in the mud"
+     "say": "The English king wanted a second crown.",
+     "cap": "the English king"
     },
     {
-     "say": "Poitiers, years later, went the same way.",
-     "cap": "Poitiers went the same"
+     "say": "France did not agree to that.",
+     "cap": "France did not agree"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      1.95,
-      50.24,
-      3.2
+      -1.2,
+      52.0,
+      10.0
      ],
      [
       2.2,
-      1.2,
-      48.6,
-      6.4,
+      0.8,
+      49.5,
+      12.0,
       "glide"
      ]
     ],
     "transition": "glide"
    },
    "plate": {
-    "state": "sat",
+    "state": "parchment",
     "fills": [
      {
+      "region": "United Kingdom",
+      "col": "#D4272C",
+      "a": 0.1,
+      "b": 3.8,
+      "alpha": 0.6,
+      "why": "his kingdom"
+     },
+     {
       "region": "France",
-      "col": "#3A78E6",
-      "a": -0.2,
-      "b": 5.0,
-      "alpha": 0.3,
-      "why": "carried"
+      "col": "#2F6FE0",
+      "a": 1.6,
+      "b": 3.8,
+      "alpha": 0.55,
+      "why": "the crown he wanted"
      }
     ]
    },
    "overlays": [
     {
-     "kind": "route",
-     "pts": [
-      [
-       1.9,
-       50.3
-      ],
-      [
-       1.2,
-       48.8
-      ],
-      [
-       0.4,
-       46.6
-      ]
-     ],
-     "a": 0.3,
-     "b": 5.0,
-     "col": [
-      206,
-      36,
-      44
-     ],
-     "w": 0.007,
-     "head": true,
-     "reveal": 1.8,
-     "flow": true
-    },
-    {
      "kind": "prop",
-     "icon": "armed_figure",
+     "icon": "king_medieval",
      "geo": [
-      1.9,
-      50.3
+      -1.4,
+      52.4
      ],
-     "h": 0.1,
-     "a": 0.2,
-     "b": 4.8,
-     "pid": "english-host",
-     "track": {
-      "pts": [
-       [
-        1.9,
-        50.3
-       ],
-       [
-        1.2,
-        48.8
-       ],
-       [
-        0.45,
-        46.7
-       ]
-      ],
-      "dur": 3.6
-     }
+     "h": 0.2,
+     "a": 0.25,
+     "b": 3.8,
+     "pid": "king"
     },
     {
      "kind": "label",
-     "text": "Poitiers",
+     "text": "The king",
      "geo": [
-      0.34,
-      46.58
+      -2.2,
+      51.6
+     ],
+     "a": 0.4,
+     "b": 3.8
+    },
+    {
+     "kind": "flag_card",
+     "flag": "fr",
+     "size_w": 0.1,
+     "geo": [
+      2.0,
+      47.4
      ],
      "a": 2.0,
-     "b": 5.0
+     "b": 3.8
     }
    ]
   },
   {
-   "id": "b07_decades",
+   "id": "h06",
    "role": "turn",
    "t_hint": [
-    34.44,
-    40.08
+    21.85,
+    25.7
    ],
-   "say": "Decades passed and the war just changed hands. The border crawled south, then back north.",
+   "say": "Knights in bright armour charged the field. They thought the day was already won.",
    "clauses": [
     {
-     "say": "Decades passed and the war just changed hands.",
-     "cap": "decades changed hands"
+     "say": "Knights in bright armour charged the field.",
+     "cap": "knights charged the field"
     },
     {
-     "say": "The border crawled south, then back north.",
-     "cap": "south, then north"
+     "say": "They thought the day was already won.",
+     "cap": "the day was won"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      1.2,
-      48.4,
-      8.8
+      1.8,
+      50.2,
+      6.0,
+      "hard"
      ],
      [
-      2.3,
-      1.6,
-      48.9,
-      9.6,
+      2.0,
+      1.9,
+      50.15,
+      5.4,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "inset",
+     "src": "period/diorama_charge.jpg",
+     "frame": "full",
+     "size": 1.0,
+     "pos": [
+      0.5,
+      0.5
+     ],
+     "a": 0.05,
+     "b": 3.7
+    }
+   ]
+  },
+  {
+   "id": "h07",
+   "role": "turn",
+   "t_hint": [
+    25.85,
+    29.6
+   ],
+   "say": "Then the English longbow answered them. The charge broke before it arrived.",
+   "clauses": [
+    {
+     "say": "Then the English longbow answered them.",
+     "cap": "the English longbow"
+    },
+    {
+     "say": "The charge broke before it arrived.",
+     "cap": "the charge broke"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      1.9,
+      50.15,
+      5.4
+     ],
+     [
+      2.0,
+      1.85,
+      50.2,
+      5.6,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "inset",
+     "src": "period/diorama_bows.jpg",
+     "frame": "full",
+     "size": 1.0,
+     "pos": [
+      0.5,
+      0.5
+     ],
+     "a": 0.05,
+     "b": 3.6
+    }
+   ]
+  },
+  {
+   "id": "h08",
+   "role": "turn",
+   "t_hint": [
+    29.75,
+    33.5
+   ],
+   "say": "Decades passed and the war changed hands. Crosses marked the ground England held.",
+   "clauses": [
+    {
+     "say": "Decades passed and the war changed hands.",
+     "cap": "decades of war"
+    },
+    {
+     "say": "Crosses marked the ground England held.",
+     "cap": "crosses on the ground"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      0.4,
+      49.4,
+      14.0,
+      "hard"
+     ],
+     [
+      2.2,
+      1.0,
+      49.0,
+      13.0,
       "glide"
      ]
     ],
@@ -967,201 +830,194 @@
     "fills": [
      {
       "region": "France",
-      "col": "#3A78E6",
+      "col": "#2F6FE0",
       "a": 0.1,
-      "b": 5.2,
-      "alpha": 0.38,
-      "why": "the long war"
+      "b": 3.6,
+      "alpha": 0.78,
+      "why": "France in this beat"
      },
      {
       "region": "United Kingdom",
-      "col": "#E24B4B",
-      "a": 0.4,
-      "b": 5.2,
-      "alpha": 0.34,
-      "why": "the other crown"
+      "col": "#D4272C",
+      "a": 0.1,
+      "b": 3.6,
+      "alpha": 0.78,
+      "why": "England in this beat"
      }
     ]
    },
    "overlays": [
     {
-     "kind": "route",
-     "pts": [
-      [
-       2.1,
-       50.4
-      ],
-      [
-       1.4,
-       49.2
-      ],
-      [
-       2.4,
-       48.2
-      ],
-      [
-       1.6,
-       47.2
-      ]
+     "kind": "flag_card",
+     "flag": "england",
+     "size_w": 0.09,
+     "geo": [
+      -1.6,
+      52.6
      ],
-     "a": 0.2,
-     "b": 5.0,
-     "col": [
-      245,
-      206,
-      64
+     "a": 0.3,
+     "b": 3.6
+    },
+    {
+     "kind": "flag_card",
+     "flag": "england",
+     "size_w": 0.08,
+     "geo": [
+      -2.2,
+      51.2
      ],
-     "w": 0.007,
-     "head": true,
-     "reveal": 2.0,
-     "flow": true
+     "a": 0.6,
+     "b": 3.6
+    },
+    {
+     "kind": "flag_card",
+     "flag": "fr",
+     "size_w": 0.09,
+     "geo": [
+      2.3,
+      47.6
+     ],
+     "a": 0.8,
+     "b": 3.6
     },
     {
      "kind": "prop",
-     "icon": "armed_figure",
+     "icon": "knight_medieval",
      "geo": [
-      2.0,
-      49.4
+      0.2,
+      50.6
      ],
      "h": 0.1,
-     "a": 0.3,
-     "b": 5.0,
-     "pid": "english-host"
+     "a": 0.4,
+     "b": 3.6
     }
    ]
   },
   {
-   "id": "b08_chaos",
+   "id": "h09",
    "role": "turn",
    "t_hint": [
-    40.22,
-    45.56
+    33.65,
+    39.2
    ],
-   "say": "The French crown was weak. Half the nobles were fighting each other.",
+   "say": "France fell into a mess of its own. Half the nobles were fighting each other.",
    "clauses": [
     {
-     "say": "The French crown was weak.",
-     "cap": "a weak crown"
+     "say": "France fell into a mess of its own.",
+     "cap": "fell into a mess"
     },
     {
      "say": "Half the nobles were fighting each other.",
-     "cap": "nobles fighting each other"
+     "cap": "half the nobility"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      2.0,
-      48.6,
-      7.2
+      1.5,
+      48.5,
+      12.0,
+      "hard"
      ],
      [
-      2.2,
-      2.3,
-      48.7,
-      6.4,
+      2.8,
+      2.0,
+      48.2,
+      10.0,
       "glide"
      ]
     ],
     "transition": "glide"
    },
    "plate": {
-    "state": "sat",
+    "state": "dark",
     "fills": [
      {
       "region": "France",
-      "col": "#8C3A3A",
-      "a": 0.15,
-      "b": 5.0,
-      "alpha": 0.4,
-      "wipe_angle": 20,
+      "col": "#8C3030",
+      "a": 0.2,
+      "b": 5.4,
+      "alpha": 0.45,
       "why": "the kingdom turning on itself"
+     },
+     {
+      "region": "United Kingdom",
+      "col": "#D4272C",
+      "a": 0.2,
+      "b": 5.4,
+      "alpha": 0.4,
+      "why": "still in the fight"
      }
     ]
    },
    "overlays": [
     {
      "kind": "prop",
-     "icon": "armed_figure",
+     "icon": "knight_medieval",
      "geo": [
-      1.6,
-      48.4
+      1.4,
+      49.2
      ],
-     "h": 0.1,
-     "a": 0.3,
-     "b": 4.8
+     "h": 0.11,
+     "a": 0.4,
+     "b": 5.3
     },
     {
      "kind": "prop",
-     "icon": "armed_figure",
+     "icon": "knight_medieval",
      "geo": [
-      2.8,
-      49.0
+      2.6,
+      47.8
      ],
-     "h": 0.1,
-     "a": 0.7,
-     "b": 4.8
+     "h": 0.11,
+     "a": 0.8,
+     "b": 5.3
     },
     {
-     "kind": "label",
-     "text": "Paris",
-     "geo": [
-      2.35,
-      48.86
+     "kind": "quote",
+     "text": "The crown is weak.",
+     "pos": [
+      0.5,
+      0.22
      ],
      "a": 0.3,
-     "b": 4.8
-    },
-    {
-     "kind": "pulse",
-     "geo": [
-      2.35,
-      48.86
-     ],
-     "a": 1.2,
-     "b": 4.6,
-     "r": 0.07,
-     "col": [
-      206,
-      36,
-      44
-     ]
+     "b": 5.2
     }
    ]
   },
   {
-   "id": "b09_joan",
+   "id": "h10",
    "role": "turn",
    "t_hint": [
-    45.7,
-    51.54
+    39.35,
+    43.2
    ],
-   "say": "Then a farm girl from Domremy stepped in. No title. Just a claim that France could be saved.",
+   "say": "Then she appeared, a girl from Domremy. No title, and no army of her own.",
    "clauses": [
     {
-     "say": "Then a farm girl from Domremy stepped in.",
+     "say": "Then she appeared, a girl from Domremy.",
      "cap": "a girl from Domremy"
     },
     {
-     "say": "No title. Just a claim that France could be saved.",
-     "cap": "France could be saved"
+     "say": "No title, and no army of her own.",
+     "cap": "no title, no army"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      5.2,
+      5.4,
       48.5,
-      4.2,
+      8.0,
       "hard"
      ],
      [
-      2.4,
-      5.4,
-      48.42,
-      3.6,
+      2.2,
+      5.6,
+      48.4,
+      6.5,
       "glide"
      ]
     ],
@@ -1172,10 +1028,10 @@
     "fills": [
      {
       "region": "France",
-      "col": "#3A78E6",
-      "a": 0.1,
-      "b": 5.4,
-      "alpha": 0.34,
+      "col": "#2F6FE0",
+      "a": 0.15,
+      "b": 3.7,
+      "alpha": 0.4,
       "why": "her country"
      }
     ]
@@ -1183,70 +1039,202 @@
    "overlays": [
     {
      "kind": "prop",
-     "icon": "person_woman",
+     "icon": "joan_peasant",
      "geo": [
       5.67,
       48.44
      ],
-     "h": 0.13,
-     "a": 0.25,
-     "b": 5.2,
+     "h": 0.16,
+     "a": 0.3,
+     "b": 3.7,
      "pid": "joan"
-    },
-    {
-     "kind": "label",
-     "text": "Joan",
-     "geo": [
-      5.35,
-      48.62
-     ],
-     "a": 0.45,
-     "b": 5.2
     },
     {
      "kind": "label",
      "text": "Domremy",
      "geo": [
-      5.85,
-      48.28
+      5.2,
+      48.7
      ],
-     "a": 0.6,
-     "b": 5.2,
-     "fs": 0.85
+     "a": 0.5,
+     "b": 3.7
+    },
+    {
+     "kind": "label",
+     "text": "Joan",
+     "geo": [
+      6.05,
+      48.2
+     ],
+     "a": 0.8,
+     "b": 3.7
     }
    ]
   },
   {
-   "id": "b10_ride",
+   "id": "h11",
    "role": "turn",
    "t_hint": [
-    51.68,
-    57.42
+    43.35,
+    47.2
    ],
-   "say": "She rode west, toward the siege at Orleans. Soldiers who had quit came back to the column.",
+   "say": "Joan of Arc. That was the name. Just confidence, and a bold claim.",
    "clauses": [
     {
-     "say": "She rode west, toward the siege at Orleans.",
-     "cap": "rode toward Orleans"
+     "say": "Joan of Arc. That was the name.",
+     "cap": "Joan of Arc"
     },
     {
-     "say": "Soldiers who had quit came back to the column.",
-     "cap": "soldiers came back"
+     "say": "Just confidence, and a bold claim.",
+     "cap": "just a bold claim"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      4.6,
-      48.3,
-      5.2
+      5.5,
+      48.4,
+      5.0
      ],
      [
-      2.5,
-      2.6,
+      2.0,
+      5.55,
+      48.42,
+      4.6,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "inset",
+     "src": "period/diorama_village.jpg",
+     "frame": "full",
+     "size": 1.0,
+     "pos": [
+      0.5,
+      0.5
+     ],
+     "a": 0.08,
+     "b": 3.7
+    },
+    {
+     "kind": "chip",
+     "text": "JOAN",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "a": 0.3,
+     "b": 3.6
+    }
+   ]
+  },
+  {
+   "id": "h12",
+   "role": "turn",
+   "t_hint": [
+    47.35,
+    51.1
+   ],
+   "say": "They gave her armour and a horse. A banner went up over the column.",
+   "clauses": [
+    {
+     "say": "They gave her armour and a horse.",
+     "cap": "armour and a horse"
+    },
+    {
+     "say": "A banner went up over the column.",
+     "cap": "a banner went up"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      3.5,
+      48.2,
+      8.0,
+      "hard"
+     ],
+     [
+      2.0,
+      2.8,
+      48.1,
+      7.0,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": []
+   },
+   "overlays": [
+    {
+     "kind": "inset",
+     "src": "period/diorama_village.jpg",
+     "frame": "full",
+     "size": 1.0,
+     "pos": [
+      0.5,
+      0.5
+     ],
+     "a": 0.05,
+     "b": 1.5
+    },
+    {
+     "kind": "prop",
+     "icon": "joan_mounted",
+     "geo": [
+      3.2,
+      48.2
+     ],
+     "h": 0.2,
+     "a": 1.6,
+     "b": 3.6,
+     "pid": "joan"
+    }
+   ]
+  },
+  {
+   "id": "h13",
+   "role": "turn",
+   "t_hint": [
+    51.25,
+    55.1
+   ],
+   "say": "Soldiers who had quit came back. She rode for the siege at Orleans.",
+   "clauses": [
+    {
+     "say": "Soldiers who had quit came back.",
+     "cap": "soldiers came back"
+    },
+    {
+     "say": "She rode for the siege at Orleans.",
+     "cap": "the siege at Orleans"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      3.0,
+      48.2,
+      8.0
+     ],
+     [
+      2.2,
+      2.2,
       48.0,
-      5.6,
+      7.0,
       "glide"
      ]
     ],
@@ -1257,11 +1245,19 @@
     "fills": [
      {
       "region": "France",
-      "col": "#3A78E6",
-      "a": -0.1,
-      "b": 5.4,
-      "alpha": 0.32,
-      "why": "carried"
+      "col": "#2F6FE0",
+      "a": 0.1,
+      "b": 3.7,
+      "alpha": 0.42,
+      "why": "the ride west"
+     },
+     {
+      "region": "United Kingdom",
+      "col": "#D4272C",
+      "a": 0.1,
+      "b": 3.7,
+      "alpha": 0.35,
+      "why": "the siege"
      }
     ]
    },
@@ -1270,125 +1266,81 @@
      "kind": "route",
      "pts": [
       [
-       5.5,
-       48.42
+       5.4,
+       48.4
       ],
       [
-       4.2,
+       3.6,
        48.2
       ],
       [
-       2.8,
-       48.0
-      ],
-      [
        1.95,
-       47.92
+       47.9
       ]
      ],
-     "a": 0.1,
-     "b": 5.2,
+     "a": 0.15,
+     "b": 3.7,
      "col": [
       245,
       206,
-      64
+      40
      ],
-     "w": 0.007,
+     "w": 0.0035,
+     "fine": true,
      "head": true,
-     "reveal": 2.4,
-     "flow": true,
-     "ends": true
+     "reveal": 2.2,
+     "dash": [
+      5,
+      9
+     ]
     },
     {
      "kind": "prop",
-     "icon": "armed_figure",
+     "icon": "joan_mounted",
      "geo": [
-      5.5,
-      48.42
+      5.4,
+      48.4
      ],
-     "h": 0.12,
-     "a": 0.15,
-     "b": 5.2,
+     "h": 0.16,
+     "a": 0.2,
+     "b": 3.7,
      "pid": "joan",
-     "enter": "ride",
      "track": {
       "pts": [
        [
-        5.5,
-        48.42
+        5.4,
+        48.4
        ],
        [
-        4.2,
+        3.6,
         48.2
        ],
        [
-        2.8,
-        48.0
-       ],
-       [
-        1.95,
-        47.92
+        2.1,
+        47.95
        ]
       ],
-      "dur": 3.8
+      "dur": 3.0
      }
-    },
-    {
-     "kind": "prop",
-     "icon": "armed_figure",
-     "geo": [
-      5.35,
-      48.28
-     ],
-     "h": 0.09,
-     "a": 0.4,
-     "b": 5.2,
-     "track": {
-      "pts": [
-       [
-        5.35,
-        48.28
-       ],
-       [
-        4.0,
-        48.05
-       ],
-       [
-        2.6,
-        47.9
-       ]
-      ],
-      "dur": 3.6
-     }
-    },
-    {
-     "kind": "label",
-     "text": "Orleans",
-     "geo": [
-      1.9,
-      47.75
-     ],
-     "a": 1.8,
-     "b": 5.2
     }
    ]
   },
   {
-   "id": "b11_loire",
-   "role": "payoff",
+   "id": "h14",
+   "role": "turn",
    "t_hint": [
-    57.56,
-    63.3
+    55.25,
+    59.2
    ],
-   "say": "The Loire forts lit up, one after another. She was wounded and went back to the field.",
+   "say": "She was wounded and went back out. Orleans opened in fourteen twenty-nine.",
    "clauses": [
     {
-     "say": "The Loire forts lit up, one after another.",
-     "cap": "forts lit one by one"
+     "say": "She was wounded and went back out.",
+     "cap": "wounded, then returned"
     },
     {
-     "say": "She was wounded and went back to the field.",
-     "cap": "wounded, then returned"
+     "say": "Orleans opened in fourteen twenty-nine.",
+     "cap": "Orleans, 1429"
     }
    ],
    "cam": {
@@ -1397,14 +1349,14 @@
       0.0,
       1.9,
       47.9,
-      4.4,
+      6.5,
       "glide"
      ],
      [
-      2.4,
+      2.2,
       1.7,
-      47.7,
-      4.8,
+      47.85,
+      5.8,
       "glide"
      ]
     ],
@@ -1415,133 +1367,95 @@
     "fills": [
      {
       "region": "France",
-      "col": "#3A78E6",
-      "a": 0.05,
-      "b": 5.3,
-      "alpha": 0.3,
-      "why": "the Loire"
+      "col": "#2F6FE0",
+      "a": 0.1,
+      "b": 3.8,
+      "alpha": 0.35,
+      "why": "the city"
      }
     ]
    },
    "overlays": [
     {
-     "kind": "route",
-     "pts": [
-      [
-       1.91,
-       47.9
-      ],
-      [
-       1.65,
-       47.7
-      ],
-      [
-       1.35,
-       47.55
-      ],
-      [
-       1.0,
-       47.48
-      ]
+     "kind": "chip",
+     "text": "1429",
+     "pos": [
+      0.5,
+      0.18
      ],
-     "a": 0.15,
-     "b": 5.2,
-     "col": [
-      245,
-      206,
-      64
+     "a": 1.6,
+     "b": 3.8
+    },
+    {
+     "kind": "label",
+     "text": "Orleans",
+     "geo": [
+      2.3,
+      48.15
      ],
-     "w": 0.007,
-     "head": true,
-     "reveal": 2.2,
-     "style": "flow",
-     "ends": true,
-     "stations": [
-      {
-       "geo": [
-        1.91,
-        47.9
-       ],
-       "name": "Orleans"
-      },
-      {
-       "geo": [
-        1.65,
-        47.7
-       ],
-       "name": "Jargeau"
-      },
-      {
-       "geo": [
-        1.0,
-        47.48
-       ],
-       "name": "Patay"
-      }
-     ]
+     "a": 0.3,
+     "b": 3.8
     },
     {
      "kind": "prop",
-     "icon": "armed_figure",
+     "icon": "joan_mounted",
      "geo": [
-      2.25,
-      48.15
+      1.95,
+      47.9
      ],
-     "h": 0.12,
-     "a": 0.2,
-     "b": 5.1,
-     "pid": "joan",
-     "lock": true
+     "h": 0.18,
+     "a": 0.3,
+     "b": 3.8,
+     "pid": "joan"
     },
     {
      "kind": "pulse",
      "geo": [
-      1.7,
-      47.75
+      1.9,
+      47.9
      ],
-     "a": 2.0,
-     "b": 4.6,
-     "r": 0.06,
+     "a": 0.4,
+     "b": 2.2,
+     "r": 0.1,
      "col": [
-      245,
-      206,
-      64
+      255,
+      255,
+      255
      ]
     }
    ]
   },
   {
-   "id": "b12_reims",
-   "role": "payoff",
+   "id": "h15",
+   "role": "turn",
    "t_hint": [
-    63.44,
-    68.98
+    59.35,
+    64.6
    ],
-   "say": "At Reims she stood by Charles as he was crowned. Hope came back to the kingdom.",
+   "say": "The Loire towns lit up behind her. One fortress, then the next.",
    "clauses": [
     {
-     "say": "At Reims she stood by Charles as he was crowned.",
-     "cap": "crowned at Reims"
+     "say": "The Loire towns lit up behind her.",
+     "cap": "the Loire towns"
     },
     {
-     "say": "Hope came back to the kingdom.",
-     "cap": "hope came back"
+     "say": "One fortress, then the next.",
+     "cap": "one, then the next"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      4.03,
-      49.26,
-      4.6,
-      "glide"
+      2.4,
+      48.2,
+      7.5
      ],
      [
-      2.3,
-      4.1,
-      49.22,
-      4.0,
+      2.6,
+      3.2,
+      48.6,
+      7.0,
       "glide"
      ]
     ],
@@ -1556,87 +1470,136 @@
       "a": 0.1,
       "b": 5.1,
       "alpha": 0.4,
-      "why": "the coronation"
+      "why": "the campaign"
+     },
+     {
+      "region": "United Kingdom",
+      "col": "#D4272C",
+      "a": 0.1,
+      "b": 5.1,
+      "alpha": 0.32,
+      "why": "what she rode through"
      }
     ]
    },
    "overlays": [
     {
-     "kind": "chip",
-     "text": "1429",
-     "pos": [
-      0.5,
-      0.22
+     "kind": "route",
+     "pts": [
+      [
+       1.91,
+       47.9
+      ],
+      [
+       2.6,
+       48.3
+      ],
+      [
+       3.4,
+       48.8
+      ],
+      [
+       4.03,
+       49.26
+      ]
      ],
-     "a": 0.1,
-     "b": 5.0
+     "a": 0.15,
+     "b": 5.0,
+     "col": [
+      245,
+      206,
+      40
+     ],
+     "reveal": 2.4,
+     "flow": true,
+     "ends": true,
+     "head": true,
+     "stations": [
+      {
+       "geo": [
+        1.91,
+        47.9
+       ],
+       "name": "Orleans"
+      },
+      {
+       "geo": [
+        2.8,
+        48.5
+       ],
+       "name": "Loire"
+      },
+      {
+       "geo": [
+        4.03,
+        49.26
+       ],
+       "name": "Reims"
+      }
+     ]
     },
     {
      "kind": "prop",
-     "icon": "armed_figure",
+     "icon": "joan_mounted",
      "geo": [
-      4.03,
-      49.26
+      1.91,
+      47.9
      ],
-     "h": 0.13,
-     "a": 0.3,
+     "h": 0.16,
+     "a": 0.2,
      "b": 5.0,
-     "pid": "joan"
-    },
-    {
-     "kind": "flag_card",
-     "flag": "fr",
-     "size_w": 0.2,
-     "geo": [
-      3.6,
-      49.45
-     ],
-     "a": 0.6,
-     "b": 5.0
-    },
-    {
-     "kind": "label",
-     "text": "Reims",
-     "geo": [
-      4.35,
-      49.05
-     ],
-     "a": 0.4,
-     "b": 5.0
+     "pid": "joan",
+     "track": {
+      "pts": [
+       [
+        1.91,
+        47.9
+       ],
+       [
+        2.8,
+        48.5
+       ],
+       [
+        4.0,
+        49.2
+       ]
+      ],
+      "dur": 4.0
+     }
     }
    ]
   },
   {
-   "id": "b13_taken",
+   "id": "h16",
    "role": "turn",
    "t_hint": [
-    69.12,
-    74.66
+    64.75,
+    68.6
    ],
-   "say": "On the road to Compiegne the English took her. The column stopped. Hers did not get away.",
+   "say": "Charles was crowned, and hope came back. The English wanted her off the map.",
    "clauses": [
     {
-     "say": "On the road to Compiegne the English took her.",
-     "cap": "taken near Compiegne"
+     "say": "Charles was crowned, and hope came back.",
+     "cap": "hope came back"
     },
     {
-     "say": "The column stopped. Hers did not get away.",
-     "cap": "the column stopped"
+     "say": "The English wanted her off the map.",
+     "cap": "off the map"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      2.8,
-      49.3,
-      4.8
+      3.2,
+      49.0,
+      8.0
      ],
      [
       2.2,
-      2.4,
-      49.35,
-      4.2,
+      2.6,
+      49.2,
+      7.2,
       "glide"
      ]
     ],
@@ -1647,10 +1610,96 @@
     "fills": [
      {
       "region": "France",
-      "col": "#3A78E6",
-      "a": 0.05,
-      "b": 5.1,
-      "alpha": 0.28,
+      "col": "#2F6FE0",
+      "a": 0.1,
+      "b": 3.7,
+      "alpha": 0.45,
+      "why": "the coronation"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "king_medieval",
+     "geo": [
+      2.2,
+      49.4
+     ],
+     "h": 0.14,
+     "a": 0.3,
+     "b": 3.7
+    },
+    {
+     "kind": "prop",
+     "icon": "joan_mounted",
+     "geo": [
+      3.4,
+      49.1
+     ],
+     "h": 0.15,
+     "a": 0.4,
+     "b": 3.7,
+     "pid": "joan"
+    },
+    {
+     "kind": "label",
+     "text": "Reims",
+     "geo": [
+      4.1,
+      49.3
+     ],
+     "a": 0.5,
+     "b": 3.7
+    }
+   ]
+  },
+  {
+   "id": "h17",
+   "role": "turn",
+   "t_hint": [
+    68.75,
+    72.6
+   ],
+   "say": "They took her on the road to Rouen. A church court was already waiting.",
+   "clauses": [
+    {
+     "say": "They took her on the road to Rouen.",
+     "cap": "the road to Rouen"
+    },
+    {
+     "say": "A church court was already waiting.",
+     "cap": "a court was waiting"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      1.6,
+      49.4,
+      6.0,
+      "glide"
+     ],
+     [
+      2.2,
+      1.15,
+      49.44,
+      4.8,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "France",
+      "col": "#2F6FE0",
+      "a": 0.1,
+      "b": 3.7,
+      "alpha": 0.3,
       "why": "the road"
      }
     ]
@@ -1660,101 +1709,87 @@
      "kind": "route",
      "pts": [
       [
-       4.0,
-       49.25
+       2.8,
+       49.4
       ],
       [
-       3.2,
-       49.35
-      ],
-      [
-       2.55,
+       2.0,
        49.42
+      ],
+      [
+       1.1,
+       49.44
       ]
      ],
-     "a": 0.1,
-     "b": 4.8,
-     "col": [
-      206,
-      36,
-      44
-     ],
-     "w": 0.007,
+     "a": 0.15,
+     "b": 3.7,
+     "col": "#D4272C",
+     "w": 0.0035,
+     "fine": true,
      "head": true,
-     "reveal": 1.4
+     "reveal": 1.6,
+     "dash": [
+      5,
+      9
+     ]
     },
     {
      "kind": "prop",
-     "icon": "armed_figure",
+     "icon": "joan_mounted",
      "geo": [
-      4.0,
-      49.25
+      2.8,
+      49.4
      ],
-     "h": 0.12,
-     "a": 0.15,
-     "b": 4.6,
+     "h": 0.14,
+     "a": 0.2,
+     "b": 3.2,
      "pid": "joan",
      "track": {
       "pts": [
        [
-        4.0,
-        49.25
+        2.8,
+        49.4
        ],
        [
-        3.2,
-        49.35
-       ],
-       [
-        2.6,
+        1.8,
         49.42
+       ],
+       [
+        1.15,
+        49.44
        ]
       ],
-      "dur": 2.4
+      "dur": 2.6
      }
     },
     {
      "kind": "label",
-     "text": "Compiegne",
+     "text": "Rouen",
      "geo": [
-      2.4,
-      49.55
+      0.7,
+      49.6
      ],
-     "a": 0.8,
-     "b": 4.8
-    },
-    {
-     "kind": "pulse",
-     "geo": [
-      2.6,
-      49.42
-     ],
-     "a": 2.5,
-     "b": 4.8,
-     "r": 0.07,
-     "col": [
-      206,
-      36,
-      44
-     ]
+     "a": 1.4,
+     "b": 3.7
     }
    ]
   },
   {
-   "id": "b14_rouen",
+   "id": "h18",
    "role": "turn",
    "t_hint": [
-    74.8,
-    80.14
+    72.75,
+    78.4
    ],
-   "say": "At Rouen a church court condemned her. They burned her. She was nineteen.",
+   "say": "They accused her and they sentenced her. The square in Rouen held the stake.",
    "clauses": [
     {
-     "say": "At Rouen a church court condemned her.",
-     "cap": "a court at Rouen"
+     "say": "They accused her and they sentenced her.",
+     "cap": "they sentenced her"
     },
     {
-     "say": "They burned her. She was nineteen.",
-     "cap": "she was nineteen"
+     "say": "The square in Rouen held the stake.",
+     "cap": "the stake in Rouen"
     }
    ],
    "cam": {
@@ -1763,14 +1798,14 @@
       0.0,
       1.1,
       49.44,
-      3.8,
+      4.0,
       "hard"
      ],
      [
-      2.2,
-      1.15,
+      2.6,
+      1.12,
       49.42,
-      3.4,
+      3.6,
       "glide"
      ]
     ],
@@ -1778,85 +1813,38 @@
    },
    "plate": {
     "state": "sat",
-    "fills": [
-     {
-      "region": "France",
-      "col": "#8C3A3A",
-      "a": 0.1,
-      "b": 5.0,
-      "alpha": 0.34,
-      "why": "the execution city"
-     }
-    ]
+    "fills": []
    },
    "overlays": [
     {
-     "kind": "number",
-     "text": "19",
-     "sub": "YEARS OLD",
-     "count": [
-      0,
-      19
-     ],
-     "dur": 1.1,
-     "size_h": 0.08,
+     "kind": "inset",
+     "src": "period/diorama_stake.jpg",
+     "frame": "full",
+     "size": 1.0,
      "pos": [
-      0.72,
-      0.28
+      0.5,
+      0.5
      ],
-     "a": 1.6,
-     "b": 4.8
-    },
-    {
-     "kind": "label",
-     "text": "Rouen",
-     "geo": [
-      1.1,
-      49.44
-     ],
-     "a": 0.2,
-     "b": 4.8
-    },
-    {
-     "kind": "blast",
-     "look": "fire",
-     "size": 0.16,
-     "geo": [
-      1.09,
-      49.44
-     ],
-     "a": 1.5,
-     "b": 4.2
-    },
-    {
-     "kind": "prop",
-     "icon": "armed_figure",
-     "geo": [
-      1.25,
-      49.52
-     ],
-     "h": 0.11,
-     "a": 0.2,
-     "b": 1.4,
-     "pid": "joan"
+     "a": 0.1,
+     "b": 5.4
     }
    ]
   },
   {
-   "id": "b15_symbol",
-   "role": "payoff",
+   "id": "h19",
+   "role": "turn",
    "t_hint": [
-    80.28,
-    86.22
+    78.55,
+    84.2
    ],
-   "say": "The fire did not hand France back to England. She became the sign the armies marched under.",
+   "say": "The fire did not put France back. She became the sign they marched under.",
    "clauses": [
     {
-     "say": "The fire did not hand France back to England.",
-     "cap": "France was not handed back"
+     "say": "The fire did not put France back.",
+     "cap": "the fire did not"
     },
     {
-     "say": "She became the sign the armies marched under.",
+     "say": "She became the sign they marched under.",
      "cap": "the sign they marched under"
     }
    ],
@@ -1864,15 +1852,16 @@
     "moves": [
      [
       0.0,
-      1.5,
-      48.6,
-      8.2
+      1.2,
+      48.8,
+      14.0,
+      "hard"
      ],
      [
-      2.4,
-      1.8,
-      48.2,
-      9.0,
+      2.8,
+      1.4,
+      48.4,
+      15.0,
       "glide"
      ]
     ],
@@ -1886,175 +1875,63 @@
       "col": "#2F6FE0",
       "a": 0.2,
       "b": 5.5,
-      "alpha": 0.45,
-      "why": "the kingdom that held"
+      "alpha": 0.5,
+      "why": "what remained"
      }
     ]
    },
    "overlays": [
-    {
-     "kind": "prop",
-     "icon": "armed_figure",
-     "geo": [
-      2.2,
-      48.4
-     ],
-     "h": 0.11,
-     "a": 0.4,
-     "b": 5.3
-    },
     {
      "kind": "flag_card",
      "flag": "fr",
-     "size_w": 0.18,
+     "size_w": 0.1,
      "geo": [
-      2.6,
-      47.6
+      2.4,
+      47.4
      ],
-     "a": 0.5,
-     "b": 5.3
-    }
-   ]
-  },
-  {
-   "id": "b16_reclaim",
-   "role": "payoff",
-   "t_hint": [
-    86.36,
-    92.2
-   ],
-   "say": "French columns walked the garrisons back to the coast. The English road now ran toward the sea.",
-   "clauses": [
-    {
-     "say": "French columns walked the garrisons back to the coast.",
-     "cap": "pushed back to the coast"
+     "a": 0.4,
+     "b": 5.4
     },
     {
-     "say": "The English road now ran toward the sea.",
-     "cap": "back toward the sea"
-    }
-   ],
-   "cam": {
-    "moves": [
-     [
-      0.0,
-      1.4,
-      49.2,
-      7.4
+     "kind": "flag_card",
+     "flag": "england",
+     "size_w": 0.09,
+     "geo": [
+      -1.6,
+      52.5
      ],
-     [
-      2.5,
-      1.6,
-      50.0,
-      6.2,
-      "glide"
-     ]
-    ],
-    "transition": "glide"
-   },
-   "plate": {
-    "state": "sat",
-    "fills": [
-     {
-      "region": "France",
-      "col": "#2F6FE0",
-      "a": -0.1,
-      "b": 5.4,
-      "alpha": 0.4,
-      "why": "carried"
-     }
-    ]
-   },
-   "overlays": [
-    {
-     "kind": "route",
-     "pts": [
-      [
-       0.4,
-       46.6
-      ],
-      [
-       1.2,
-       48.2
-      ],
-      [
-       1.7,
-       49.6
-      ],
-      [
-       1.85,
-       50.7
-      ]
-     ],
-     "a": 0.15,
-     "b": 5.2,
-     "col": [
-      32,
-      86,
-      210
-     ],
-     "w": 0.007,
-     "head": true,
-     "reveal": 2.2,
-     "flow": true,
-     "style": "front"
+     "a": 0.6,
+     "b": 5.4
     },
     {
      "kind": "prop",
-     "icon": "armed_figure",
+     "icon": "joan_mounted",
      "geo": [
-      0.5,
-      46.8
+      2.0,
+      48.6
      ],
-     "h": 0.1,
-     "a": 0.2,
-     "b": 5.2,
-     "track": {
-      "pts": [
-       [
-        0.5,
-        46.8
-       ],
-       [
-        1.2,
-        48.2
-       ],
-       [
-        1.75,
-        50.2
-       ]
-      ],
-      "dur": 3.8
-     }
-    },
-    {
-     "kind": "label",
-     "text": "Calais",
-     "geo": [
-      1.86,
-      50.95
-     ],
-     "a": 2.2,
-     "b": 5.2
+     "h": 0.12,
+     "a": 0.8,
+     "b": 5.4
     }
    ]
   },
   {
-   "id": "b17_close",
-   "role": "payoff",
+   "id": "h20",
+   "role": "turn",
    "t_hint": [
-    92.34,
-    98.28
+    84.35,
+    90.2
    ],
-   "say": "By 1453 England held Calais, and nothing else. A century of war, and France was still France.",
+   "say": "French columns walked the garrisons home. England's flags came off the inland towns.",
    "clauses": [
     {
-     "say": "By 1453 England held Calais, and nothing else.",
-     "cap": "only Calais remained"
+     "say": "French columns walked the garrisons home.",
+     "cap": "walked the garrisons home"
     },
     {
-     "say": "A century of war, and France was still France.",
-     "cap": "France was still France"
+     "say": "England's flags came off the inland towns.",
+     "cap": "flags came off"
     }
    ],
    "cam": {
@@ -2062,15 +1939,14 @@
      [
       0.0,
       1.0,
-      49.0,
-      11.0,
-      "glide"
+      48.6,
+      14.0
      ],
      [
-      2.6,
-      1.3,
-      48.6,
-      12.2,
+      3.0,
+      1.6,
+      49.2,
+      13.0,
       "glide"
      ]
     ],
@@ -2083,73 +1959,196 @@
       "region": "France",
       "col": "#2F6FE0",
       "a": 0.1,
-      "b": 5.6,
-      "alpha": 0.48,
-      "why": "the country that kept its crown"
+      "b": 5.7,
+      "alpha": 0.78,
+      "why": "France in this beat"
      },
      {
       "region": "United Kingdom",
-      "col": "#E24B4B",
-      "a": 0.4,
-      "b": 5.6,
-      "alpha": 0.36,
-      "why": "what England kept"
+      "col": "#D4272C",
+      "a": 0.1,
+      "b": 5.7,
+      "alpha": 0.78,
+      "why": "England in this beat"
      }
     ]
    },
    "overlays": [
     {
-     "kind": "chip",
-     "text": "1453",
-     "pos": [
-      0.5,
-      0.2
+     "kind": "flag_card",
+     "flag": "fr",
+     "size_w": 0.08,
+     "geo": [
+      1.5,
+      47.8
      ],
-     "a": 0.15,
-     "b": 5.4
+     "a": 0.3,
+     "b": 5.6
     },
     {
      "kind": "flag_card",
      "flag": "fr",
-     "size_w": 0.2,
+     "size_w": 0.08,
      "geo": [
-      2.4,
-      47.2
+      3.2,
+      48.8
      ],
-     "a": 0.4,
-     "b": 5.4
+     "a": 0.7,
+     "b": 5.6
     },
     {
      "kind": "flag_card",
-     "flag": "gb",
-     "size_w": 0.18,
+     "flag": "fr",
+     "size_w": 0.08,
      "geo": [
-      -1.6,
-      52.6
+      0.2,
+      46.4
      ],
-     "a": 0.7,
-     "b": 5.4
+     "a": 1.1,
+     "b": 5.6
     },
     {
-     "kind": "label",
-     "text": "Calais",
+     "kind": "flag_card",
+     "flag": "england",
+     "size_w": 0.08,
      "geo": [
-      1.86,
-      50.95
+      -1.8,
+      52.4
+     ],
+     "a": 0.4,
+     "b": 5.6
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       0.3,
+       46.5
+      ],
+      [
+       1.4,
+       48.4
+      ],
+      [
+       1.85,
+       50.8
+      ]
+     ],
+     "a": 0.2,
+     "b": 5.6,
+     "col": "#2F6FE0",
+     "w": 0.0035,
+     "fine": true,
+     "head": true,
+     "reveal": 2.4,
+     "dash": [
+      5,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h21",
+   "role": "payoff",
+   "t_hint": [
+    90.35,
+    97.11
+   ],
+   "say": "The Hundred Years' War, thirteen thirty-seven. To fourteen fifty-three. France held.",
+   "clauses": [
+    {
+     "say": "The Hundred Years' War, thirteen thirty-seven.",
+     "cap": "the Hundred Years' War"
+    },
+    {
+     "say": "To fourteen fifty-three. France held.",
+     "cap": "to fourteen fifty-three"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      1.2,
+      48.2,
+      18.0,
+      "glide"
+     ],
+     [
+      3.4,
+      0.6,
+      48.8,
+      20.0,
+      "glide"
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "France",
+      "col": "#2F6FE0",
+      "a": 0.15,
+      "b": 6.7,
+      "alpha": 0.78,
+      "why": "France in this beat"
+     },
+     {
+      "region": "United Kingdom",
+      "col": "#D4272C",
+      "a": 0.15,
+      "b": 6.7,
+      "alpha": 0.78,
+      "why": "England in this beat"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "display",
+     "text": "Hundred Years' War",
+     "size_h": 0.055,
+     "pos": [
+      0.5,
+      0.22
+     ],
+     "a": 0.2,
+     "b": 6.6
+    },
+    {
+     "kind": "chip",
+     "text": "1337–1453",
+     "pos": [
+      0.5,
+      0.3
+     ],
+     "a": 0.6,
+     "b": 6.6
+    },
+    {
+     "kind": "flag_card",
+     "flag": "fr",
+     "size_w": 0.09,
+     "geo": [
+      2.2,
+      47.2
      ],
      "a": 0.8,
-     "b": 5.4
+     "b": 6.6
     },
     {
-     "kind": "prop",
-     "icon": "armed_figure",
+     "kind": "flag_card",
+     "flag": "england",
+     "size_w": 0.09,
      "geo": [
-      1.7,
-      50.6
+      -1.5,
+      52.6
      ],
-     "h": 0.09,
-     "a": 0.5,
-     "b": 5.3
+     "a": 1.0,
+     "b": 6.6
     }
    ]
   }

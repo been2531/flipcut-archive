@@ -77,7 +77,8 @@
           "fills": [{"region": "North America", "col": "#5EC8F6", "a": 2.95, "b": 5.9,
                      "alpha": 0.62, "why": "REF t=03.40 s floods the north"}]}
 ```
-* `state`: `sat` · `night` · `pastel` · `flash` · `inverse` · `blueprint` · `sepia` · `dark`
+* `state`: `sat` · `night` · `pastel` · `flash` · `inverse` · `blueprint` · `sepia` · `dark` · `parchment`
+  (`parchment` is an aged-paper grade: warm sheet over a little of the satellite relief, heavier fibre than sepia.)
   (마지막 4개는 v1 판 룩을 그대로 쓴다. 알 수 없는 값은 기본 그레이드로 렌더되고 경고만 낸다.)
 * `fills[]`: `region`은 Natural Earth 이름(국가) 또는 `"Country|Province"`(admin-1).
   `a`/`b`는 비트 시작 기준 초. **a<0이면 앞 비트에서 승계**하는 채색이다.
@@ -216,6 +217,10 @@ Generic, in `v2core/staging.py`. The story compiler (`autodirect.pass_stage`, on
 | `route.stations` | `[{geo, name}]` | discs light in arc order as the pen passes. |
 | `route.ends` | bool | discs on the first and last drawn vertex. |
 | `route.head` | bool | arrowhead on the tip (already). |
+| `route.fine` | bool | a march or supply trace. Skips the 22 px hero minimum and uses the authored width (floor 4 px). |
+| `inset.frame` | `"full"` | the picture replaces the map for its window (a cutaway), instead of sitting in the hex mount. |
+| lakes | `data/lakes_major.json` | major Natural Earth lakes count as water in `snap_to_sea`, even though admin-0 paints them as land. |
+| station names | auto | `pass_stage` turns `route.stations[].name` into `label` overlays so the text planner places them. |
 | `plate.fills[].wipe` | seconds | directional ease-out. Compiler writes 0.55 when the key is absent. |
 | `plate.fills[].wipe_angle` | degrees | wipe direction, default 210. |
 | `number.count` | `[from, to]` | the glyph eases. Compiler sets it for a bare magnitude. A 4-digit year is left alone. |

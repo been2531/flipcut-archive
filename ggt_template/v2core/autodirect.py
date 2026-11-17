@@ -456,6 +456,24 @@ def pass_stage(story, tl, log):
                     or ov.get("style") in ("front", "flow")) and not ov.get("reveal"):
                 ov["reveal"] = 1.15
                 log.append({"rule": "stage:reveal", "beat": b.get("id")})
+            if ov.get("kind") == "route" and ov.get("stations") and not ov.get("station_labels"):
+                # Station names are real labels, so the text planner keeps them
+                # off the stroke, the caption and each other. The disc stays
+                # on the route; the word is planned with everything else.
+                reveal = float(ov.get("reveal") or 1.15)
+                a0 = float(ov.get("a", 0))
+                for s in ov["stations"]:
+                    if not s.get("name") or not s.get("geo"):
+                        continue
+                    frac = staging.project_frac(ov.get("pts") or [s["geo"]], s["geo"])
+                    b.setdefault("overlays", []).append({
+                        "kind": "label", "text": str(s["name"]), "geo": list(s["geo"]),
+                        "a": round(a0 + reveal * frac * 0.85, 3),
+                        "b": ov.get("b"), "fs": 0.85, "auto": "stage:station",
+                    })
+                ov["station_labels"] = True
+                log.append({"rule": "stage:station", "beat": b.get("id"),
+                            "n": len(ov["stations"])})
     seen = {}
     for b, tb in zip(story["beats"], tl["beats"]):
         for ov in b.get("overlays") or []:

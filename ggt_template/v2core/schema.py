@@ -22,7 +22,7 @@ KINDS = TEXT_KINDS | {
     "danger", "flash", "inset", "archive", "pulse", "gauge",
 }
 PLATE_STATES = {"sat", "night", "pastel", "flash", "inverse", "satellite",
-                "blueprint", "sepia", "dark"}
+                "blueprint", "sepia", "dark", "parchment"}
 CUT_EASES = {"cut", "hard"}
 MAX_CAPTION_WORDS = 6
 MAX_CLAUSE_S = 3.5

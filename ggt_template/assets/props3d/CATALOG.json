@@ -3187,6 +3187,110 @@
    "commercial_ok": true,
    "credit_required": false,
    "bake": "build_aircraft.py -> bake_pbr.py + bake_post.py (house palette, AgX, key upper-left, contact shadow)"
+  },
+  "knight_medieval": {
+   "category": "period",
+   "files": [
+    "assets/props3d/knight_medieval.png"
+   ],
+   "source": "original",
+   "source_url": "",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Low-poly plate knight, original bake in the house lit style (2026-11-17)."
+  },
+  "king_medieval": {
+   "category": "period",
+   "files": [
+    "assets/props3d/king_medieval.png"
+   ],
+   "source": "original",
+   "source_url": "",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Low-poly crowned king, original bake in the house lit style."
+  },
+  "longbowman": {
+   "category": "period",
+   "files": [
+    "assets/props3d/longbowman.png"
+   ],
+   "source": "original",
+   "source_url": "",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Low-poly longbowman, original bake in the house lit style."
+  },
+  "joan_peasant": {
+   "category": "period",
+   "files": [
+    "assets/props3d/joan_peasant.png"
+   ],
+   "source": "original",
+   "source_url": "",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Low-poly peasant figure, original bake, not a portrait."
+  },
+  "joan_mounted": {
+   "category": "period",
+   "files": [
+    "assets/props3d/joan_mounted.png"
+   ],
+   "source": "original",
+   "source_url": "",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Low-poly armoured rider, original bake in the house lit style."
+  },
+  "cog_ship": {
+   "category": "period",
+   "files": [
+    "assets/props3d/cog_ship.png"
+   ],
+   "source": "original",
+   "source_url": "",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Low-poly medieval cog, original bake in the house lit style."
+  },
+  "whitehouse_simple": {
+   "category": "period",
+   "files": [
+    "assets/props3d/whitehouse_simple.png"
+   ],
+   "source": "original",
+   "source_url": "",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Low-poly portico house, original bake in the house lit style."
+  },
+  "easel_chair": {
+   "category": "period",
+   "files": [
+    "assets/props3d/easel_chair.png"
+   ],
+   "source": "original",
+   "source_url": "",
+   "author": "GlobeFlip",
+   "license": "original (generated for this engine, same lit low-poly rig as the CC0 bakes)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "note": "Low-poly easel and chair, original bake, no person."
   }
  }
 }

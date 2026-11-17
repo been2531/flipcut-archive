@@ -40,19 +40,31 @@ def build(spec):
     t = 0.06
     for b in spec["beats"]:
         clauses = []
-        cursor = t
         extra = float(spec.get("extra") or 0)
-        for say, cap, dur in b["clauses"]:
-            dur = min(3.35, dur + extra)
-            clauses.append(clause_pack(say, cap, cursor, dur))
-            cursor += dur + 0.08
+        if "t0" in b and "t1" in b:
+            t = float(b["t0"])
+            t1_target = float(b["t1"])
+            n = len(b["clauses"])
+            gap = 0.06
+            each = min(3.35, (t1_target - t - gap * (n - 1)) / max(1, n))
+            cursor = t
+            for item in b["clauses"]:
+                say, cap = item[0], item[1]
+                clauses.append(clause_pack(say, cap, cursor, each))
+                cursor += each + gap
+        else:
+            cursor = t
+            for say, cap, dur in b["clauses"]:
+                dur = min(3.35, dur + extra)
+                clauses.append(clause_pack(say, cap, cursor, dur))
+                cursor += dur + 0.08
         t1 = clauses[-1]["t1"]
         # moves are seconds from the beat start
         story_beats.append({
             "id": b["id"], "role": b.get("role", "turn"),
             "t_hint": [round(t, 3), round(t1, 3)],
             "say": " ".join(c[0] for c in b["clauses"]),
-            "clauses": [{"say": s, "cap": c} for s, c, _ in b["clauses"]],
+            "clauses": [{"say": item[0], "cap": item[1]} for item in b["clauses"]],
             "cam": {"moves": b["moves"], "transition": b.get("transition", "glide")},
             "plate": {"state": b.get("state", "sat"), "fills": b.get("fills") or []},
             "overlays": b.get("overlays") or [],
@@ -68,7 +80,14 @@ def build(spec):
     windows = []
     x = 0.0
     while x < total - 1:
-        windows.append([round(x, 1), 172])
+        b = min(total, x + 10.0)
+        words = 0
+        for tb in tl_beats:
+            for c in tb["clauses"]:
+                for w in c["words"]:
+                    if x <= w["a"] < b:
+                        words += 1
+        windows.append([round(x, 1), round(words / (b - x) * 60, 1)])
         x += 5.0
     story = {
         "id": spec["id"], "title": spec["title"], "format": "80s",
@@ -597,8 +616,13 @@ def canada():
 
 
 def main():
-    for spec in (hyw(), canada()):
-        build(spec)
+    import importlib.util
+    p = Path(__file__).with_name("_measured_remakes.py")
+    spec = importlib.util.spec_from_file_location("measured_remakes", p)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    for s in (mod.hyw_measured(), mod.canada_measured()):
+        build(s)
 
 
 if __name__ == "__main__":

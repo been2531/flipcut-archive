@@ -651,6 +651,11 @@ def flag_image(name, w_px):
         # 3D-baked national flags (the map never falls back to a flat emoji)
         p = ROOT.parent / "assets" / "flags3d" / f"{str(name).upper()}.png"
     h = int(w_px * 0.6)
+    if name == "red_ensign":
+        im = Image.new("RGB", (int(w_px), h), (186, 22, 40))
+        jack = _union_jack(max(8, int(w_px * 0.46)), max(6, int(h * 0.54)))
+        im.paste(jack, (0, 0))
+        return im
     if name in ("england", "eng") and not p.is_file():
         im = Image.new("RGB", (int(w_px), h), (255, 255, 255))
         d = ImageDraw.Draw(im)

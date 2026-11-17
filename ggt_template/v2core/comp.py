@@ -443,6 +443,8 @@ def _settle(u, over=0.10):
 
 
 def _fade_in(t, a, dur=0.16):
+    if dur <= 0:
+        return 1.0 if t >= a else 0.0
     u = min(1.0, max(0.0, (t - a) / dur))
     return 1.0 - (1.0 - u) ** 2
 
@@ -1972,8 +1974,16 @@ def _thick_line(d, run, fill, width):
 
 
 def route_px(ov):
-    """(stroke px, glow k) a route is actually drawn with."""
-    w = max(float(ov.get("w", 0.006)) * W, HERO_MIN_PX * W / 1080.0)
+    """(stroke px, glow k) a route is actually drawn with.
+
+    `fine: true` is a march of dots or a supply trace, not the hero stroke.
+    It keeps the authored width (floor 4 px) so an army path is not forced
+    up to the 22 px highway.
+    """
+    authored = float(ov.get("w", 0.006)) * W
+    if ov.get("fine"):
+        return max(4.0, authored), float(ov.get("glow", 0.35))
+    w = max(authored, HERO_MIN_PX * W / 1080.0)
     glow_k = max(float(ov.get("glow", 1.0)), HERO_MIN_GLOW)
     return w, glow_k
 
@@ -2121,7 +2131,9 @@ def _decorate_line(fr, ov, rec, cam, t, a, al, w, col):
             d.ellipse([x - r, y - r, x + r, y + r],
                       fill=ink + (int((245 if on else 120) * al),),
                       outline=(255, 255, 255, int(230 * al)), width=3)
-            if on and s.get("name"):
+            # Names go through the text planner (pass_stage adds a label).
+            # Drawing them here as well put "Orleans" on top of the disc.
+            if on and s.get("name") and not ov.get("station_labels"):
                 spr = _sprite(str(s["name"]), 34, (255, 255, 255), "montserrat_black",
                               0, TWO_TIER, 0.02)
                 paste(fr, spr, x, y + r + spr.height * 0.62, al=al)
@@ -2361,6 +2373,10 @@ def draw_overlays(items, fr, cam, t):
         if kind in ("inset", "archive"):
             spr = it.get("spr") or _media_sprite(ov)
             if spr is None:
+                continue
+            if ov.get("frame") == "full":
+                paste(fr, spr, W / 2, H / 2, al=al, sc=1.0)
+                drawn += 1
                 continue
             p = _settle((t - a) / 0.44, 0.08)
             sc = 0.88 + 0.12 * p
@@ -2930,6 +2946,12 @@ def _media_sprite(ov):
     src = assets_bridge.load_image(str(ov.get("src") or ""))
     if src is None:
         return None
+    if ov.get("frame") == "full":
+        # A cutaway that replaces the map for its window (a diorama, a title
+        # card). The hex frame is the inset's usual mount; this one is the shot.
+        im = src.convert("RGB").resize((W, H), Image.LANCZOS).convert("RGBA")
+        _MEDIA_CACHE[key] = im
+        return im
     if kind == "inset":
         w = max(80, int(float(ov.get("size", 0.34)) * W))
         ar = float(ov.get("aspect", 115)) / 100.0

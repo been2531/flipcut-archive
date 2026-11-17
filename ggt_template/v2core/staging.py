@@ -310,12 +310,53 @@ def snap_to_sea(lon, lat, heading=0.0, is_land=None, step=0.08, rings=10):
 _WORLD_LAND = None
 
 
+_LAKES = None
+
+
+def _lake_rings():
+    """Major-lake rings (Natural Earth 10m, simplified). Empty if the file is absent."""
+    global _LAKES
+    if _LAKES is None:
+        from pathlib import Path
+        p = Path(__file__).resolve().parents[1] / "data" / "lakes_major.json"
+        try:
+            import json
+            _LAKES = json.loads(p.read_text()).get("rings") or []
+        except Exception:                                         # noqa: BLE001
+            _LAKES = []
+    return _LAKES
+
+
+def _in_ring(lon, lat, ring):
+    inside = False
+    j = len(ring) - 1
+    x, y = float(lon), float(lat)
+    for i in range(len(ring)):
+        xi, yi = ring[i]
+        xj, yj = ring[j]
+        if ((yi > y) != (yj > y)) and (x < (xj - xi) * (y - yi) / ((yj - yi) or 1e-12) + xi):
+            inside = not inside
+        j = i
+    return inside
+
+
+def in_lake(lon, lat):
+    """True when the point sits in a major lake. Those polygons are water even
+    though admin-0 paints them as land."""
+    for ring in _lake_rings():
+        if _in_ring(lon, lat, ring):
+            return True
+    return False
+
+
 def world_is_land(lon, lat):
     """True when the world plate's land mask says this lon/lat is land.
 
-    The mask is the same Natural Earth raster the grade uses, so a ship that
-    passes this test also sits on water in the frame.
+    Major lakes are forced to water first: the admin-0 mask fills the Great
+    Lakes, and a ship snapped off that mask was walked out of Erie.
     """
+    if in_lake(lon, lat):
+        return False
     global _WORLD_LAND
     if _WORLD_LAND is None:
         import numpy as np
@@ -439,6 +480,12 @@ def checks():
         sea_bad.append("inland point was not moved to water")
     if snap_to_sea(2.0, 50.0, is_land=land) != (2.0, 50.0):
         sea_bad.append("a point already at sea was moved")
+    if not _lake_rings():
+        sea_bad.append("major lake rings did not load")
+    elif world_is_land(-81.2, 42.2):
+        sea_bad.append("Lake Erie still counts as land")
+    elif not world_is_land(2.35, 48.86):
+        sea_bad.append("Paris was treated as water")
     out["sea_clear"] = sea_bad
 
     hold_sc, _ = entrance_scale(0.05, 0.0, "hold")

@@ -1,33 +1,17 @@
 # Gaps — Canada invasion remake (`DOYcuJz1DJ4`)
 
-Paraphrased from the public transcript (1775, 1812 and the three columns,
-Washington, the later raids, War Plan Red, then allies). Shot-grammar stamps:
-archival flash t=12, flag cards t=17. Our sepia 1775 beat starts at 8.6 s and
-the Quebec flag cards at 22.7 s. The episode is 90 s against a reference of
-about 98 s, so 1812 lands near 34 s rather than the chapter mark near 43 s.
-The order of beats matches. Compare sheet:
-`ggt_template/episodes/v2/canada_invasion_remake/compare.jpg` (12 rows).
+Retimed against `ref_DOYcuJz1DJ4.mp4` (98.1 s). Compare sheet is 16 real pairs:
+`ggt_template/episodes/v2/canada_invasion_remake/compare.jpg`.
 
-## What the sheet can and cannot show
+`1812` is on screen at 43.2 s. Parchment `1775` is at 13.2 s. The three arrows are at 52.8 s. Washington is at 64.5 s. `1930` is at 84.5 s. The allies plate is at 96 s.
 
-`yt-dlp` was refused (YouTube bot check). Row 1's left cell is the public
-poster. The other left cells are transcript beats, not frames.
+## Still not the same picture
 
-## Still wrong against that poster and the transcript
-
-- The poster is a flat illustrated continent, Canada red and the United States
-  blue, with a cluster of small flag pins and a cartoon burst on the border.
-  Our hook is a graded plate. At hd 28 the frame falls through to `world_z4`
-  (about 11 px/deg), so the continent is soft. `na_east` / `na_east_wide` cover
-  the battle close-ups, not that opener.
-- There is no film-strip archival still in the asset tree, so 1775 is a sepia
-  plate rather than a cut to a photograph.
-- Admin-0 paints the Great Lakes as land. The grade now keeps pixels that are
-  actually blue, but `snap_to_sea` still reads the mask, so a `sea: true` ship
-  cannot sit on Erie. The British fleet rides the Atlantic approach to the
-  Chesapeake, which is real water on the mask, and does not enter the city.
-- Soldiers are the modern `armed_figure` bake. The poster uses flat flag pins
-  and a sticker explosion. We use flag cards, a drawn front, and a fire blast.
-- War Plan Red is a route that draws on, with stations, and no rider. It is not
-  a scanned planning map.
+- Country fills and the big names match the red-Canada / blue-USA read. The names are not as huge, and on the widest frame `CANADA` can sit near Hudson Bay rather than the middle of the land.
+- Army moves are fine dotted routes with flag pins. Their dots are rounder and the flags are smaller stickers. Ours are `flag_card`s.
+- The 1775 flag is a drawn red ensign, not their cartoon flag with eyes.
+- There is no cutaway of a living person. The "fourteenth colony" line is type on the map. The European turn uses an easel and a chair, not a likeness.
+- Great Lakes now count as water for `snap_to_sea` (`data/lakes_major.json`). The grade still paints some lake pixels from the satellite, so a lake can look darker than their flat blue fill.
+- The continental frames use `world_z4` once the camera outgrows `na_east_wide`, so the coastline is softer than the reference.
+- War Plan Red is a drawn route with stations the text planner labels. It is not a speckled texture fill of the two countries.
 - No spoken track. Times are an authored silent timeline.
