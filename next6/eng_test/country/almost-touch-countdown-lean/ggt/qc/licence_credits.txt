@@ -1,0 +1,1 @@
+Contains modified Copernicus Sentinel data 2016, processed by EOX IT Services GmbH / CC BY 4.0

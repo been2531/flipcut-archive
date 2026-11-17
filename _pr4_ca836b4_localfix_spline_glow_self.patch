@@ -1,0 +1,26 @@
+diff --git a/next6/eng_test/geo_template/fc_actors.py b/next6/eng_test/geo_template/fc_actors.py
+index 482a6ad..554dbfa 100644
+--- a/next6/eng_test/geo_template/fc_actors.py
++++ b/next6/eng_test/geo_template/fc_actors.py
+@@ -250,7 +250,7 @@ class GlowSplineFX(FCActor):
+         if s.label and isinstance(s.label, dict) and s.label.get("text"):
+             draw_label(cv, s.label, dt, bob, al, s.f_lab)
+             gap_rect = s._label_gap_rect(view, t)
+-        s._draw_spline_glow(s, cv, view, t, al, gap_rect=gap_rect)
++        s._draw_spline_glow(cv, view, t, al, gap_rect=gap_rect)
+ 
+ # ------------------------------------------------------------------ 5. launch sequence
+ class LaunchSequenceFX(FCActor):
+diff --git a/next6/eng_test/geo_template/fc_arctic.py b/next6/eng_test/geo_template/fc_arctic.py
+index 4395699..f2639ba 100644
+--- a/next6/eng_test/geo_template/fc_arctic.py
++++ b/next6/eng_test/geo_template/fc_arctic.py
+@@ -133,7 +133,7 @@ class ClipGlowSplineFX(GlowSplineFX):
+         gap_rect = s._label_gap_rect(view, t, lab=lab)
+         al = s.env(t)
+         dt = t - s.t0
+-        s._draw_spline_glow(s, cv, view, t, al, gap_rect=gap_rect)
++        s._draw_spline_glow(cv, view, t, al, gap_rect=gap_rect)
+         _fade_bottom(cv, 940.0, 1050.0)
+         cv.restore()
+         draw_label(cv, lab, dt, s.bobv(dt), al, s.f_lab)

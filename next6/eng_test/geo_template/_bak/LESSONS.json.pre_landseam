@@ -1,0 +1,469 @@
+{
+ "doc": "FlipCut lessons ledger. enforcement: preflight:<gate tag> (FAILs automatically) | actor:<module> (embodied in shared code/defaults) | review:<item> (human/agent review). flipcut.py build prints these; preflight reports enforced vs review-only; add with flipcut.py add-lesson.",
+ "lessons": [
+  {
+   "id": "L001",
+   "date": "2026-10-29",
+   "ref": "t661u-t665u",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "No 2D procedural shapes/lines/circles for art: 3D shaded assets, FBM shader textures, real-sea pixel displacement only.",
+   "enforcement": "preflight:no-2d-procedural-art"
+  },
+  {
+   "id": "L002",
+   "date": "2026-10-28",
+   "ref": "t645u-t648u",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "No emoji / glyphs the bundled fonts cannot render (tofu).",
+   "enforcement": "preflight:no-tofu-emoji"
+  },
+  {
+   "id": "L003",
+   "date": "2026-10-28",
+   "ref": "t645u-t648u",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "All visuals stay at y <= 1060 px (subtitle-safe zone).",
+   "enforcement": "preflight:subtitle-safe-zone"
+  },
+  {
+   "id": "L004",
+   "date": "2026-10-28",
+   "ref": "t645u-t648u",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "No pill/flag/photo box over core graphics or during fast camera moves.",
+   "enforcement": "preflight:box-occlusion"
+  },
+  {
+   "id": "L004b",
+   "date": "2026-10-28",
+   "ref": "t645u-t648u",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "Static boxes fade out before fast camera dives/pans.",
+   "enforcement": "preflight:camera-pan-zoom-box"
+  },
+  {
+   "id": "L005",
+   "date": "2026-10-28",
+   "ref": "t645u-t648u",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "Duration 41.0-43.5 s, default gap <= 0.08 s.",
+   "enforcement": "preflight:naro-pacing"
+  },
+  {
+   "id": "L006",
+   "date": "2026-10-28",
+   "ref": "t645u-t648u",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "On-map first: at most 1 archival photo per episode.",
+   "enforcement": "preflight:no-photo-spam"
+  },
+  {
+   "id": "L007",
+   "date": "2026-10-29 (backfill)",
+   "ref": "backfill (pre-ledger)",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "Curves/areas follow real coastlines: >= 20-pt Catmull-Rom or real shoreline contour, no stiff polygons.",
+   "enforcement": "preflight:polygon-box-ban"
+  },
+  {
+   "id": "L008",
+   "date": "2026-10-29",
+   "ref": "t678u brief",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "Fonts >= 36 px.",
+   "enforcement": "preflight:font-size-floor"
+  },
+  {
+   "id": "L009",
+   "date": "2026-10-29 (backfill)",
+   "ref": "backfill (pre-ledger)",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "Key visual actors animate continuously during holds.",
+   "enforcement": "preflight:living-motion"
+  },
+  {
+   "id": "L010",
+   "date": "2026-10-29",
+   "ref": "t680u brief",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "No overlay element may stay pixel-identical for > 2 s.",
+   "enforcement": "preflight:static-element"
+  },
+  {
+   "id": "L010b",
+   "date": "2026-10-29",
+   "ref": "t678u brief",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "Ending frame shows both story endpoints (e.g. Europe AND Kourou), never an empty-ocean ending.",
+   "enforcement": "preflight:ending-endpoints"
+  },
+  {
+   "id": "L011",
+   "date": "2026-10-29",
+   "ref": "t678u",
+   "quote": "애꿎은 땅만 많이 보이고",
+   "rule": "No 2 s window that is mostly land with almost no moving graphics; frame the sea and moving elements.",
+   "enforcement": "preflight:land-only"
+  },
+  {
+   "id": "L012",
+   "date": "2026-10-29",
+   "ref": "t679u",
+   "quote": "화물선 3D로 뽑으면 뭐해 저리 작아서 보이기나 잘보여?",
+   "rule": "Hero 3D subjects get a camera close-up (fc_hero.HeroTrackCam via camera.track) then a pull-back: ship >= 300 px long, rocket >= 250 px tall.",
+   "enforcement": "preflight:hero-size"
+  },
+  {
+   "id": "L013",
+   "date": "2026-10-29",
+   "ref": "t679u",
+   "quote": "점점 발전을 해야지. 고퀄리티 그래픽이 있어야 쇼츠 시간이 짧아보이지.",
+   "rule": "High graphic density per beat: every beat has a moving focal element (hero actor, FBM FX, flowing splines, count-ups); close-ups get SeaSurfaceFX.",
+   "enforcement": "actor:fc_actors.HeroShipFX/HeroLaunchFX/SpeedPinsFX/HurricaneBeltFX/SeaSurfaceFX"
+  },
+  {
+   "id": "L014",
+   "date": "2026-10-29",
+   "ref": "t678u",
+   "quote": "많이 아쉬운데? 볼거리가 없어",
+   "rule": "Icon/graphic share floor 0.42 counts moving geo graphics; static icons capped at 0.63 (moving graphics uncapped).",
+   "enforcement": "preflight:icon-share"
+  },
+  {
+   "id": "L015",
+   "date": "2026-10-29 (backfill)",
+   "ref": "backfill (pre-ledger)",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "Realistic 3D assets, not toy emoji or flat vector clip-art (flat-fill patch gate).",
+   "enforcement": "preflight:flat-vector"
+  },
+  {
+   "id": "L016",
+   "date": "2026-10-29 (backfill)",
+   "ref": "backfill (pre-ledger)",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "Thumbnail baked into frame 0 of the mp4.",
+   "enforcement": "review:thumb-frame0"
+  },
+  {
+   "id": "L017",
+   "date": "2026-10-29 (backfill)",
+   "ref": "backfill (pre-ledger)",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "Max 2 polish iterations on one look before changing approach.",
+   "enforcement": "review:polish-iterations"
+  },
+  {
+   "id": "L018",
+   "date": "2026-10-29",
+   "ref": "t681u",
+   "quote": "고퀄리티 그래픽이 3D가 잘 표현되기 시작하면 그건 또 재사용하던지",
+   "rule": "Reusable hero assets/FX live in assets/hero_lib + HERO_LIB.json; episodes reference them by id (\"hero\": \"<id>\"), prefer approved items.",
+   "enforcement": "actor:fc_spec.hero-lib"
+  },
+  {
+   "id": "L019",
+   "date": "2026-10-29",
+   "ref": "t680u",
+   "quote": "이런 개선 내용이 다음 작업을 개선시키고 선순환되어야지",
+   "rule": "Every user correction becomes a ledger entry with an enforcement (gate/actor/review) via flipcut.py add-lesson.",
+   "enforcement": "review:ledger-updated"
+  },
+  {
+   "id": "L020",
+   "date": "2026-10-29",
+   "ref": "phase-1 brief (TTS incident)",
+   "quote": "(backfilled standing rule from earlier briefs; exact wording not recorded)",
+   "rule": "Never re-voice a finished episode unless asked: the TTS stage is non-destructive (--force tts backs up).",
+   "enforcement": "actor:flipcut.st_tts"
+  },
+  {
+   "id": "L021",
+   "date": "2026-10-29",
+   "ref": "t682u",
+   "quote": "로켓이라면서 화물선이 지나고 있는데?",
+   "rule": "VO nouns must match on-screen visuals: when the narration names a concrete thing (rocket, stage, ship, storm, telescope, Europe, Kourou, equator) that thing must be visible in the same beat (word -0.3 s .. +0.4 s); declare coverage via actor 'shows'",
+   "enforcement": "preflight:vo-noun-match"
+  },
+  {
+   "id": "L022",
+   "date": "2026-10-29",
+   "ref": "t682u",
+   "quote": "물결도 그렇고 화물선도 아직 약해",
+   "rule": "Hero 3D assets must be photoreal, not low-poly toy: textured heroes (ships, wakes, sea plates) need real surface detail (weathering, AO, shadows, foam); flat-fill share must stay <= 0.10",
+   "enforcement": "preflight:hero-photoreal"
+  },
+  {
+   "id": "L023",
+   "date": "2026-10-29",
+   "ref": "t684u",
+   "quote": "확실히 좋아졌어 아쉬운점은 다음에",
+   "rule": "Deferred kourou-rocket weaknesses for next episodes: (1) a deck/hero rocket must read as a rocket without a text label — visible nose cone/fairing, interstage bands, engine bell/nozzle detail, not a plain white cylinder; (2) falling boosters/stages at map scale must be larger (>=180px on screen) and photoreal, not thin sticks; (3) at map-ocean <-> photo-ocean transitions, match hue/value so no green/teal blend band appears (colour-match or crossfade through a matched grade).",
+   "enforcement": "review:hero-readability-and-ocean-blend"
+  },
+  {
+   "id": "L024",
+   "date": "2026-10-29",
+   "ref": "t686u",
+   "quote": "매번 다 크게 할순 없고, 너무 빠른 속도로 할 필요도 없으며, 움직임은 부드러워야한다. 억지로 끼워맞춘 티가 없어야해.",
+   "rule": "Camera smoothness: zoom <= 2.6 ln/s, pan <= 1.5 W/s, zoom accel <= 7 ln/s^2, pan accel <= 4 W/s^2 (no snaps), every move >= 1.3 s, moves start >= 2.5 s apart, hero-track ramps (rin/rout) >= 1.2 s.",
+   "enforcement": "preflight:camera-smooth"
+  },
+  {
+   "id": "L025",
+   "date": "2026-10-29",
+   "ref": "t686u",
+   "quote": "매번 다 크게 할순 없고",
+   "rule": "Hero size relaxed: 1-2 KEY close-up beats per episode must read big (>= hero_min px for >= 1 s); other appearances may stay small in natural wide framing; > 3 close-up shots = forced. auto_hero is off by default.",
+   "enforcement": "preflight:hero-size"
+  },
+  {
+   "id": "L026",
+   "date": "2026-10-29",
+   "ref": "t686u",
+   "quote": "억지로 끼워맞춘 티가 없어야해",
+   "rule": "No forced fits: no overlay element (label/pill/number/icon) on screen < 1.0 s in one run; vo-noun-match is satisfied by anything visible >= 0.8 s anywhere in the sentence, so never pop something in just for the word.",
+   "enforcement": "preflight:short-pop"
+  },
+  {
+   "id": "L027",
+   "date": "2026-10-29",
+   "ref": "t686u",
+   "quote": "(paraphrased from the owner request) 너무 빠른 속도로 할 필요도 없으며",
+   "rule": "Route riders (ships/tankers on PayoffRoutes) sail at constant speed when looping, fade at route ends, and stay <= 320 px/s on screen; start route traffic only once the camera is wide enough.",
+   "enforcement": "preflight:rider-speed"
+  },
+  {
+   "id": "L028",
+   "date": "2026-10-29",
+   "ref": "t687u",
+   "quote": "(paraphrased from the owner request) 배가 크게 보일 때 항적이 배의 움직임과 어색해",
+   "rule": "Wake physically coupled to the hull (fc_actors.coupled_wake): near-field Kelvin plate rigidly locked to the hull with turbulence keyed to distance travelled; far-field foam stamps laid in WORLD space at fixed route positions, oriented to the path tangent at their own position, V opening ~tan 0.25 with distance, decaying over ~3.6 hull lengths; no texture sliding, no wake swinging on turns or zooms.",
+   "enforcement": "actor:fc_actors.HeroShipFX/coupled_wake"
+  },
+  {
+   "id": "L029",
+   "date": "2026-10-29",
+   "ref": "t687u",
+   "quote": "(paraphrased from the owner request) 렌더링이 느리다 (~130s vs ~55s)",
+   "rule": "Render perf defaults: photo sea composited at 0.72 res (SeaSurfaceFX), far-wake stamps at half res, mipmaps built once per photo, backdrop refraction skipped under the coupled wake, wake displacement only over the near field, render workers auto 3..5 (3 when another bot renders). Profile with per-actor timing before adding heavy FX.",
+   "enforcement": "actor:fc_render/fc_actors perf"
+  },
+  {
+   "id": "L030",
+   "date": "2026-10-29",
+   "ref": "t688u",
+   "quote": "(paraphrased from the owner request) 바다 색이 줌 레이어마다 teal<->navy로 바뀐다",
+   "rule": "One sea colour across zoom layers: spec grade.sea_match recolours each mosaic's water (fc_seamatch, additive on a soft water mask) to one target, and the photo sea is colour-matched to the same target.",
+   "enforcement": "actor:fc_seamatch"
+  },
+  {
+   "id": "L031",
+   "date": "2026-10-29",
+   "ref": "t689u",
+   "quote": "내용이 틀리면 안돼. 신뢰성을 잃게 되기 때문에",
+   "rule": "Mandatory fact-check: ggt/FACTCHECK.json lists every claim/number in VO, labels, big numbers, thumb and meta with source URLs and verdict (verified/approx/fixed pass; outdated/false/unverified fail), tied to lines.json by sha; numbers on screen/VO must all be covered. The factcheck stage and the --release preflight FAIL otherwise. Present-tense claims must be true TODAY (check current events).",
+   "enforcement": "preflight:factcheck"
+  },
+  {
+   "id": "L032",
+   "date": "2026-10-29",
+   "ref": "t690u",
+   "quote": "(paraphrased from the owner request) 반복되는 배 연출이 지루하지 않게 돌려써라",
+   "rule": "Rotate hero staging across episodes: each track shot declares preset (topdown_dive/frame_entry/lateral_glide/distant_push/oblique_34/pass_by), angle, asset, grading, livery; FAIL if preset+angle+asset matches any shot of the last 3 episodes in STAGING_LOG.json or another shot in the same episode; WARN on a repeated preset.",
+   "enforcement": "preflight:staging-repeat"
+  },
+  {
+   "id": "L033",
+   "date": "2026-10-29",
+   "ref": "t691u",
+   "quote": "(paraphrased from the owner request) 텍스트와 그래픽이 잘리면 안된다",
+   "rule": "Safe area: every text/label/badge/big number/flag/photo card fully inside >= 48 px from left/right/top, y <= 1060, clear of the Shorts button column (x > 960 for y 700-1500); FC pills checked from font metrics; a hero may leave the frame only while moving (frame_entry/pass_by), never during a still lock.",
+   "enforcement": "preflight:safe-area-clip"
+  },
+  {
+   "id": "L034",
+   "date": "2026-10-30",
+   "ref": "",
+   "quote": "t693u 썸네일 신경써야 할듯. 최근에 올린 썸네일은 비어보여",
+   "rule": "Thumbnails use thumb2 (v2 recipe): photoreal hero fills 40-50% with depth (vignette/falloff/soft bg), one big number + one visual-proof graphic (caliper/warn glow/map card), lower area filled (flags/inset), text >=48px from edges inside the Shorts safe box and never over the hero key part; composition preset rotates (diagonal/hero_bottom/split/closeup/map_reveal) via THUMB_LOG.json - [thumb-repeat] FAIL vs last 3, [thumb-empty] FAIL if low-detail area >35%.",
+   "enforcement": "preflight:thumb-empty"
+  },
+  {
+   "id": "L035",
+   "date": "2026-10-30",
+   "ref": "",
+   "quote": "t695u 그래픽은 고퀄이어야해",
+   "rule": "Every graphic element (heroes, FX, pills, thumbnails) must be photoreal/cinematic at the kourou ship+wake level: inspect 1:1 closeups of every hero/FX beat before release and reject anything flat, toy-like, low-res, or stuck-on (no shadow/wake/blend with the sea).",
+   "enforcement": "review:closeup-quality"
+  },
+  {
+   "id": "L036",
+   "date": "2026-10-30",
+   "ref": "",
+   "quote": "t696u existing graphics below the bar must also be upgraded, not kept",
+   "rule": "Every build audits ALL beats against the CURRENT bar (not just the new/changed ones): re-run the full gate set + closeup review on old beats and upgrade sub-bar elements (half-desert wides, small pills, soft far-field wake, unreadable deck hero, tiny falling parts, colour-blend seams).",
+   "enforcement": "review:audit-all-beats"
+  },
+  {
+   "id": "L037",
+   "date": "2026-10-30",
+   "ref": "",
+   "quote": "render worker auto-detect counted its own memory-monitor loop as a parallel render",
+   "rule": "fc_render._auto_workers walks /proc, ignores its own ancestors/children and counts only python flipcut/fc_render/render_video/stills/ep_ggt processes; 3 workers if another render is live, else min(5, cores-3, mem/1.3GB).",
+   "enforcement": "actor:fc_render"
+  },
+  {
+   "id": "L038",
+   "date": "2026-10-30",
+   "ref": "t695u/t696u",
+   "quote": "그래픽은 고퀄이어야해 — existing sub-bar graphics must also be upgraded",
+   "rule": "Sea ice = photo texture (seamless kRepeat + rotated second layer + freeze-field mask), never mirror-tiled or procedural; people/calendars = keyed photoreal 3D sprites (fc_arctic); date/border lines = ClipGlowSpline with sweep + screen_px; sea colour matched across all zoom layers (fc_seamatch, stills saturation 0.34-0.67).",
+   "enforcement": "review:closeups"
+  },
+  {
+   "id": "L039",
+   "date": "2026-10-30",
+   "ref": "t698u",
+   "quote": "땅에도 바다 때문에 영향이 있는 것 같은데?",
+   "rule": "Sea layers (photo sea, sea ice, sea-colour match) must never paint or tint land: the sea mask is composited full-res from the SAME visible base layers (zoom ramps, feathers) as the map, guarded by the Natural Earth land core, applied at full res after the half-res sea; no grid-sampled or 10 km world masks. Gate measures sea-actor coverage over reference land every 1 s (<=0.2 %, no blob >=120 px) and land tint from sea_match (<=1.5 levels).",
+   "enforcement": "preflight:land-sea-leak"
+  },
+  {
+   "id": "L040",
+   "date": "2026-10-30",
+   "ref": "t701u",
+   "quote": "처음에 나온 배가 움직임에 따른 물결이 자연스럽게 따라오지 못하고 있는 것 같고, 그래픽이 자막을 가려버리면 안되고, 크게 나온 배와 작게 나온 배가 같이 있는 장면은 더욱 더 아마추어같아 / 현실성있게 다가가야지",
+   "rule": "Hero ship wakes are driven by the hull: draw the hull at true scale (px = length_m x camera px/m, never an artificial hero size), move it at a constant real speed (no PCHIP speed-ups), use coupled_wake with the near-field plate locked to the hull and the far trail stamped in world space along the actual route, trail length = 2 + 0.25*speed(m/s) ship lengths; verify with consecutive-frame closeups at hold and during camera moves.",
+   "enforcement": "actor:fc_truefleet"
+  },
+  {
+   "id": "L041",
+   "date": "2026-10-30",
+   "ref": "t702u",
+   "quote": "처음에 나온 배가 움직임에 따른 물결이 자연스럽게 따라오지 못하고 있는 것 같고, 그래픽이 자막을 가려버리면 안되고, 크게 나온 배와 작게 나온 배가 같이 있는 장면은 더욱 더 아마추어같아 / 현실성있게 다가가야지",
+   "rule": "No graphic (pill, BigNum, label, flag, photo, arrow, glow route/fill, ship or wake) may overlap the burned-in caption box of the active cue (Roboto 50 px at 0.713H, measured per cue) or, for graphics, the YouTube Shorts caption zone (90,1220)-(990,1500) at any frame - time fills/routes to fade before camera moves that sweep them down.",
+   "enforcement": "preflight:caption-occlusion"
+  },
+  {
+   "id": "L042",
+   "date": "2026-10-30",
+   "ref": "t702u",
+   "quote": "처음에 나온 배가 움직임에 따른 물결이 자연스럽게 따라오지 못하고 있는 것 같고, 그래픽이 자막을 가려버리면 안되고, 크게 나온 배와 작게 나온 배가 같이 있는 장면은 더욱 더 아마추어같아 / 현실성있게 다가가야지",
+   "rule": "All ships in a frame share the camera's ground scale: every ship (hero, fleet, rider) is drawn at true px-per-metre for the current view; max/min px/m within a frame and vs. ground must stay within 15%. Queues/fleets are TrueFleetFX true-scale ships at the same zoom, never fixed-px riders.",
+   "enforcement": "preflight:mixed-scale-ships"
+  },
+  {
+   "id": "L043",
+   "date": "2026-10-30",
+   "ref": "t703u",
+   "quote": "현실성있게 다가가지만, 어느정도 유도리있게 가야지. 우리가 레퍼런스 삼았던 그 영상들을 분석하면서 어떻게 하겠다 정리했었던 것도 있고 / 어떤 방향으로 구도나 크기나 이런걸 잘잡아가자 / 사실상 레퍼런스에서 답이 다 있었어 / 사실적인 요소를 잘녹이는 포인트를 가져갈 필요도 있겠지 / 화면을 크게 잡을 때는 점처럼 보이면 안되니까 키워야겠고, 그때든 아이콘 느낌처럼 가던지 / 그리고 줌 될때는 자세하게 보여주던지",
+   "rule": "Readable-scale ships (supersedes the size part of L040/L042; fc_shipscale, per-episode episode.json ship_scale): close shots are TRUE scale with the detailed photoreal hull, hull-locked wake, foam and cast shadow; as the camera widens the hull eases (soft-max p=6, a continuous function of camera width - never a pop) to a readable ~0.15 W (162 px) like GGT's Red Sea top-down ships (50Hvy-PZMaM @13.5 s, ggt_channel_study bible #29) and per research1021/PRERENDER_CHECKLIST (s) 'the tanker was a speck: draw ships at a minimum screen size, not true scale'; wide_style enlarged (default) or icon (GGT cut-out rim, GGT_PLAYBOOK J2). One scale factor per frame for every ship (+-15%), key ships >= 120 px, ships that must fit a true-scale structure (lock chambers) cap at max_factor and leave via fade_km before the frame widens, queues fade out on pull-out, enlarged hulls only on water wide enough to hold them. Realism points: one world-fixed sun direction for every cast shadow matched to the satellite plate (real ship shadow in gatunlocks16 falls E-NE), wake far trail world-anchored + octave-decimated and shortened in wide shots (~1-2 hulls), wide stays wide (no zoom just to show a ship).",
+   "enforcement": "preflight:mixed-scale-ships"
+  },
+  {
+   "id": "L044",
+   "date": "2026-10-30",
+   "ref": "t703u",
+   "quote": "X 표시도 겹쳐서 2번 할 이유가 잘 안보인다",
+   "rule": "Never stack the same marker twice in one spot: identical markers (X stamp, reticle, pushpin, text stamp, map pin) whose centres are within the larger radius in the same frame fail [duplicate-marker]; BlockedTrajectoriesFX merges tracks that end at the same spot into ONE X timed on the last track. Several distinct, non-overlapping marks are fine (07:02 clarification).",
+   "enforcement": "preflight:duplicate-marker"
+  },
+  {
+   "id": "L045",
+   "date": "2026-10-30",
+   "ref": "t703u",
+   "quote": "(review of t703 before/after) 그래픽이 자막을 가려버리면 안되고 - extended: an enlarged ship's wake touched the ZERO PUMPS pill",
+   "rule": "Ship hulls AND wake trails never overlap a pill, CountryLabel or BigNum (> 150 px of overlap at any 0.2 s sample fails [ship-label-overlap]); retime ships to join after the pill or route them clear - enlarged readable-scale ships make this likelier, so it is checked every build.",
+   "enforcement": "preflight:ship-label-overlap"
+  },
+  {
+   "id": "L046",
+   "date": "2026-10-30",
+   "ref": "t716u",
+   "quote": "아직도 이상해. 처음 장면들이 인위적이랄까? / 그냥 전체적으로 연출이 아쉬워 / 흐름이 깔끔하고 보기 좋아야하는데 / 배만 비교할게 아니라 연출적인 면을 고려해봐",
+   "rule": "Stage every episode as a beat-by-beat copy of the closest GGT reference flow first (GGT 3G9Ce2UK1fg for canals/isthmus): open WIDE and already moving, eased continuous push onto the subject, one new element every 0.5-1.5 s on its spoken word, every number placed ON the map thing it measures (lake, trench, ship, canal), causes as 3D icons over the terrain, no lone hero ship on empty ocean, no oversized fan wake, one sea colour across zoom layers; build a ref-vs-ours beat sheet (camera, entry order, transitions, number anchoring, density) before showing the user",
+   "enforcement": "review:reference-flow-copy"
+  },
+  {
+   "id": "L047",
+   "date": "2026-10-30",
+   "ref": "t721u",
+   "quote": "그리고 글자 좀 가리지마 그래픽이든 뭐든",
+   "rule": "No text of any kind (captions, labels, numbers, pills, badges) may be covered by any graphic, ship, wake, glow or icon. preflight [text-occlusion] checks every sampled frame on the same composite the renderer uses (fc_keepout).",
+   "enforcement": "preflight:text-occlusion"
+  },
+  {
+   "id": "L048",
+   "date": "2026-10-30",
+   "ref": "t721u",
+   "quote": "모번이나 말했던 것 같은데? 처음 제작할 때 부터 잘해야한다니까?",
+   "rule": "Fix at authoring time, not after: text protection is a render-time default in shared code (fc_keepout.draw_map_actors, used by gt.Episode._img and ggt_kit._flat). Every active text element reserves a padded keep-out (10 px dilate + 5 px feather; alpha boosted so fading text still gets a clean hole) and all graphics are knocked out under it before text draws on top. The first build is clean; the gate is only a safety net.",
+   "enforcement": "actor:fc_keepout"
+  },
+  {
+   "id": "L049",
+   "date": "2026-10-30",
+   "ref": "t721u",
+   "quote": "렌더링하고나서 발견해서 다시 재랜더링하는 비효율적인 방식을 쓰지마. 처음부터 최적화시키라니까?",
+   "rule": "No render -> find -> re-render loops. All layout checks (text occlusion, zoom fit, ship scale, overlaps, timing vs words, safe area, plate edges) run analytically or on quarter/half-res proxies in preflight (flipcut --only spec,build,preflight; proxy stills via ep.frame(t)) BEFORE the one full --release render. Report the full-render count; the target is 1.",
+   "enforcement": "review:one-final-render"
+  },
+  {
+   "id": "L050",
+   "date": "2026-10-30",
+   "ref": "t721u",
+   "quote": "그래픽, 글자가 다 잘보이도록 카메라 줌인 줌아웃 레벨도 고려해야 하고",
+   "rule": "Camera zoom is derived from content. fc_zoomfit computes, per sample, the km band where every active text is fully inside the safe area at readable height, leader arrows land on screen, and graphics are on-frame and >= 40 px. Camera segments must sit inside that band (CLI: python fc_zoomfit.py ep_ggt.py [t...] prints it), and preflight [zoom-fit] fails any >= 0.4 s run outside it.",
+   "enforcement": "preflight:zoom-fit"
+  },
+  {
+   "id": "L051",
+   "date": "2026-10-30",
+   "ref": "t721u",
+   "quote": "내가 말하지 않은 것 조차 이런 일련의 과정들이 처음부터 잘 맞아가야지",
+   "rule": "Self-audit every build against the reference's implicit bar, not just the listed rules: density, word timing, transitions, colour consistency, readability, pacing, and SFX on every element entry. Shared default gt._auto_entry_sfx gives every text/number/icon/pill entry a pop and every glow/fill/route a soft whoosh unless one is within 0.25 s. The report lists the issues found and fixed unprompted.",
+   "enforcement": "review:self-audit"
+  },
+  {
+   "id": "L052",
+   "date": "2026-10-30",
+   "ref": "t721u",
+   "quote": "이런 것들이 모듈화되어서 하나 렌더링할 때마다 점차 개선되어야지",
+   "rule": "Every new rule lands in shared modules/defaults (geo_template: fc_keepout, fc_zoomfit, fc_capgate, preflight, gt, ggt_kit, flipcut, fc_shipscale), never as a per-episode patch, so the next episode inherits it automatically. Episode specs only hold content.",
+   "enforcement": "review:shared-defaults"
+  },
+  {
+   "id": "L053",
+   "date": "2026-10-30",
+   "ref": "t721u",
+   "quote": "(09:28 KST) fixed 41-43.5 s length and format restrictions lifted",
+   "rule": "Length is per-episode: episode.json \"length\": {min, max}. The default is any Shorts length (10-180 s); preflight [naro-pacing] and flipcut mix read it. An approved voice track keeps its own range (panama 41-43.5).",
+   "enforcement": "preflight:naro-pacing"
+  },
+  {
+   "id": "L054",
+   "date": "2026-10-30",
+   "ref": "t721u",
+   "quote": "(09:40 review of the $4M BID frame) same size, same direction",
+   "rule": "Every ship on screen in a frame shares one heading: fc_heading.audit checks all hero/fleet/queue/traffic hulls within 15 deg of the frame's circular mean, from route tangents and fleet state with no pixels. Only a spec-marked manoeuvre is exempt (actor kw maneuver=True or ship dict maneuver=True). Queue/anchorage formations rotate with the hero's heading (rotate the offsets too, so spacing holds).",
+   "enforcement": "preflight:heading-consistency"
+  },
+  {
+   "id": "L055",
+   "date": "2026-10-30",
+   "ref": "t721u",
+   "quote": "(09:39 review) 26 M UP / 26 M HIGH sat on the lake glow; 82 KM floated over empty sea",
+   "rule": "Text is authored clear of graphics, not just masked: fc_place.suggest/CLI picks each label/number offset where glows, outlines, fills, ships and wakes under the padded glyph zone are about 0, inside the safe area and close to the anchor. preflight [text-occlusion] also fails when raw (pre-knock-out) graphics cover more than 4% of a text zone. Anchor rule (fc_zoomfit): a label with a leader only shows while its target is in frame; a number with no arrow appears only once the thing it describes is visible.",
+   "enforcement": "preflight:text-occlusion"
+  },
+  {
+   "id": "L056",
+   "date": "2026-11-03",
+   "ref": "t703u-licence",
+   "quote": "Every image, map tile, and audio asset must have a documented licence; release builds must be commercial-OK.",
+   "rule": "Preflight [licence] (fc_licence): every asset used by the episode appears in a manifest with source URL, licence, commercial_ok, and credit line when required. FAIL on missing, NC/ND, commercial_ok=false, or unverified archival on --release. Append CC BY credits to meta description.",
+   "enforcement": "preflight:licence"
+  }
+ ]
+}

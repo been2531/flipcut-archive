@@ -1,3 +1,47 @@
 {
-  "builds": []
+ "builds": [
+  {
+   "slug": "almost-touch-countdown-lean",
+   "total_s": 745.0,
+   "release": false,
+   "at": "2026-11-03 20:16:57 KST",
+   "stages": [
+    {
+     "stage": "render",
+     "s": 735.19,
+     "status": "ok"
+    },
+    {
+     "stage": "mix",
+     "s": 5.44,
+     "status": "ok"
+    },
+    {
+     "stage": "qc",
+     "s": 4.25,
+     "status": "ok"
+    },
+    {
+     "stage": "meta",
+     "s": 0.0,
+     "status": "ok"
+    },
+    {
+     "stage": "package",
+     "s": 0.15,
+     "status": "ok"
+    },
+    {
+     "stage": "cleanup",
+     "s": 0.01,
+     "status": "ok"
+    },
+    {
+     "stage": "sync",
+     "s": 0.0,
+     "status": "skipped"
+    }
+   ]
+  }
+ ]
 }

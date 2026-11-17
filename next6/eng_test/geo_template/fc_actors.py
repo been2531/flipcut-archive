@@ -250,7 +250,7 @@ class GlowSplineFX(FCActor):
         if s.label and isinstance(s.label, dict) and s.label.get("text"):
             draw_label(cv, s.label, dt, bob, al, s.f_lab)
             gap_rect = s._label_gap_rect(view, t)
-        s._draw_spline_glow(s, cv, view, t, al, gap_rect=gap_rect)
+        s._draw_spline_glow(cv, view, t, al, gap_rect=gap_rect)
 
 # ------------------------------------------------------------------ 5. launch sequence
 class LaunchSequenceFX(FCActor):

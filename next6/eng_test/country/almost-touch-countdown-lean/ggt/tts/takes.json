@@ -1,0 +1,66 @@
+{
+ "L02": {
+  "hash": "d3596a07aa",
+  "wer": 0.0,
+  "heard": "Here are 5 neighbors that almost touch but never do.",
+  "take": 0,
+  "speed": 1.1
+ },
+ "L01": {
+  "hash": "469f9854e0",
+  "wer": 0.0,
+  "heard": "3.8 kilometers. That's all that separates Russia from America.",
+  "take": 0,
+  "speed": 1.1
+ },
+ "L03": {
+  "hash": "f6a2657c29",
+  "wer": 0.13793103448275862,
+  "heard": "5. Where the Red Sea Meets the Ocean, Yemen and Djibouti. Between them, the Gate of Tears,  26 kilometers of water, and one of the world's key shipping chokepoints.",
+  "take": 0,
+  "speed": 1.1
+ },
+ "L04": {
+  "hash": "69a090b91d",
+  "wer": 0.16,
+  "heard": "4. Off the coast of South America, Venezuela and Trinidad, across the serpent's mouth  they're only about 12 kilometers apart, a strait named by Christopher Columbus.",
+  "take": 0,
+  "speed": 1.1
+ },
+ "L05": {
+  "hash": "a4a499ab8c",
+  "wer": 0.13333333333333333,
+  "heard": "3. In Northern Europe, Denmark and Sweden. Here the strait narrows to about 4 kilometers,  and for 400 years, Denmark made passing ships pay a toll, right below Hamlet's castle.",
+  "take": 0,
+  "speed": 1.1
+ },
+ "L06": {
+  "hash": "e75c822d7a",
+  "wer": 0.2857142857142857,
+  "heard": "2.- In the Torres Strait, Australia and Papua New Guinea, Australia's Saibai island sits  just 4 kilometers from New Guinea, but 140 from the Australian mainland.",
+  "take": 1,
+  "speed": 1.1
+ },
+ "L07": {
+  "hash": "bb46441540",
+  "wer": 0.17647058823529413,
+  "heard": "And number one in the Bering Strait Russia and America big and little Diomede 3.8 kilometers apart",
+  "take": 1,
+  "respelling": "Dye-oh-meed",
+  "speed": 1.1
+ },
+ "L08": {
+  "hash": "2148cb0d10",
+  "wer": 0.125,
+  "heard": "The international date line runs between them, so the Russian island is almost ahead.",
+  "take": 1,
+  "speed": 1.1
+ },
+ "L09": {
+  "hash": "149580ab9a",
+  "wer": 0.0,
+  "heard": "2 islands, 2 countries, and just 3.8 kilometers.",
+  "take": 1,
+  "speed": 1.1
+ }
+}

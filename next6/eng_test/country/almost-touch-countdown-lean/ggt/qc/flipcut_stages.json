@@ -1,0 +1,209 @@
+{
+ "spec": {
+  "key": "ea895287049bef99476ee96fa47a6e653bc1e994",
+  "ok": true,
+  "seconds": 0.0,
+  "at": "2026-11-03 17:34:15 KST",
+  "note": "declarative episode.json (53 actors)"
+ },
+ "tts": {
+  "key": "d28e3295e92555284d69f28cf55ed070213d58bf",
+  "ok": true,
+  "seconds": 0.0,
+  "at": "2026-11-03 18:12:13 KST",
+  "note": "9 lines, re-voiced=[], text-drift kept=['L01', 'L02', 'L03', 'L04', 'L05', 'L06', 'L07', 'L08', 'L09']"
+ },
+ "maps": {
+  "key": "6e12c18949f6339e6ad5de339639e298ae7885ae",
+  "ok": true,
+  "seconds": 66.63,
+  "at": "2026-11-03 18:43:29 KST",
+  "note": "16 layers graded+cached"
+ },
+ "assets": {
+  "key": "d0fa043017d56cfcf8cdb1f800ad2ea3a7285032",
+  "ok": true,
+  "seconds": 0.0,
+  "at": "2026-11-03 20:00:07 KST",
+  "note": "0 assets, missing=[]"
+ },
+ "build": {
+  "key": "cbb94926375624edd34b26aac249dd88d88cdc0a",
+  "ok": true,
+  "seconds": 0.0,
+  "at": "2026-11-03 20:00:07 KST",
+  "note": "53 actors, TOT=69.88s, 2097 frames, layout.json"
+ },
+ "fastcheck": {
+  "key": "",
+  "ok": false,
+  "seconds": 2.63,
+  "at": "2026-11-03 20:01:37 KST",
+  "note": "FAIL"
+ },
+ "factcheck": {
+  "key": "",
+  "ok": true,
+  "seconds": 0.0,
+  "at": "2026-11-03 20:01:40 KST",
+  "note": "13 claims {'approx': 2, 'verified': 11}",
+  "fails": []
+ },
+ "thumb": {
+  "key": "0329cca6cc601ee3f0a5f86e6c35cff7f282556c",
+  "ok": true,
+  "seconds": 2.45,
+  "at": "2026-11-03 20:01:43 KST",
+  "note": "kept thumb_almost-touch-countdown-lean.jpg 220 KB"
+ },
+ "preflight": {
+  "key": "897805a08b371810ce4ea2529858df74ec59e4bd",
+  "ok": false,
+  "seconds": 164.0,
+  "at": "2026-11-03 20:04:27 KST",
+  "note": "FAIL",
+  "fails": [
+   "FAIL [camera-smooth] [camera-smooth] 2: ['zoom 2.93/s @ 45.6s (> 2.6)', 'zoom snap 7.34/s^2 @ 12.3s (> 7.0)'] (lesson t686u)",
+   "FAIL [camera] cross-region transition does not zoom out wide enough: ['L02->L03 (dist=10916km, w_max=2679km < 2700km)'] (lesson af)",
+   "FAIL [layout] ui 9:CountryLabel:DJIBOUTI  13.05-13.05",
+   "FAIL [layout] ui 16:CountryLabel:TRINIDAD  24.25-24.35",
+   "FAIL [layout] ui 24:CountryLabel:SWEDEN  32.95-33.05",
+   "FAIL [timing] 9:CountryLabel:DJIBOUTI lingers 0.81 s after its beat",
+   "FAIL [timing] 16:CountryLabel:TRINIDAD lingers 0.51 s after its beat",
+   "FAIL [text-occlusion] [text-occlusion] 22.20-23.20s graphics cover text: ['Cutout# under text 22%', 'Cutout# under text 23%', 'Cutout# under text 25%'] (max 13 half-res px, raw 25%)",
+   "FAIL [text-occlusion] [text-occlusion] 31.40-32.60s graphics cover text: ['Cutout# under text 14%', 'Cutout# under text 15%', 'Cutout# under text 16%', 'Cutout# under text 17%', 'Cutout# under text 20%', 'Cutout# under text 21%'] (max 13 half-res px, raw 34%)",
+   "FAIL [text-occlusion] [text-occlusion] 55.00-55.80s graphics cover text: ['Cutout# under text 8%'] (max 13 half-res px, raw 8%)",
+   "PREFLIGHT FAIL (10)"
+  ]
+ },
+ "render": {
+  "key": "",
+  "ok": true,
+  "seconds": 735.19,
+  "at": "2026-11-03 20:16:47 KST",
+  "note": "18/18 chunks rendered (0 cached), EPJ=3",
+  "stats": {
+   "chunks": 18,
+   "rendered": 18,
+   "skipped": 0,
+   "sig_s": 0.03,
+   "workers": 3,
+   "warm_s": 3.92,
+   "profile": {
+    "sample_frames": 12,
+    "sample_indices": [
+     0,
+     191,
+     381,
+     572,
+     762,
+     953,
+     1143,
+     1334,
+     1524,
+     1715,
+     1905,
+     2096
+    ],
+    "map_base_s": 0.317,
+    "actors_draw_s": 0.503,
+    "episode_base_s": 11.185,
+    "episode_post_grade_s": 0.097,
+    "full_frame_s": 11.263,
+    "by_actor_type": {
+     "GapFX": 0.283,
+     "DayLightSplitFX": 0.066,
+     "Cutout": 0.059,
+     "DateLineFX": 0.038,
+     "CountryLabel": 0.028,
+     "CalendarFlipFX": 0.019,
+     "BigNum": 0.006,
+     "PayoffRoutesFX": 0.002,
+     "FlagCardFX": 0.001
+    },
+    "encode_sample_s": 1.182
+   },
+   "render_s": 703.49,
+   "concat_s": 0.49,
+   "total_s": 705.17,
+   "cache_gb": 0.09,
+   "freed_gb": 0.0
+  }
+ },
+ "mix": {
+  "key": "292d58a189773d5867a227571cd7f2a069e5a71a",
+  "ok": true,
+  "seconds": 5.44,
+  "at": "2026-11-03 20:16:52 KST",
+  "note": "mixed; 69.90s, streams=['video', 'audio'], I=-17.0 LUFS"
+ },
+ "qc": {
+  "key": "",
+  "ok": true,
+  "seconds": 4.25,
+  "at": "2026-11-03 20:16:56 KST",
+  "note": "bab_closeup.jpg, ore_closeup.jpg, dateline_closeup.jpg, ending_closeup.jpg + 12-up sheet from preflight"
+ },
+ "package": {
+  "key": "",
+  "ok": true,
+  "seconds": 0.15,
+  "at": "2026-11-03 20:16:57 KST",
+  "note": "almost-touch-countdown-lean.mp4 almost-touch-countdown-lean_qc_12up.jpg"
+ },
+ "_last_build": {
+  "total_s": 745.0,
+  "stages": [
+   {
+    "stage": "render",
+    "s": 735.19,
+    "status": "ok"
+   },
+   {
+    "stage": "mix",
+    "s": 5.44,
+    "status": "ok"
+   },
+   {
+    "stage": "qc",
+    "s": 4.25,
+    "status": "ok"
+   },
+   {
+    "stage": "meta",
+    "s": 0.0,
+    "status": "ok"
+   },
+   {
+    "stage": "package",
+    "s": 0.15,
+    "status": "ok"
+   },
+   {
+    "stage": "cleanup",
+    "s": 0.01,
+    "status": "ok"
+   },
+   {
+    "stage": "sync",
+    "s": 0.0,
+    "status": "skipped"
+   }
+  ],
+  "at": "2026-11-03 20:16:57 KST"
+ },
+ "meta": {
+  "key": "414b01f469564179da931bbd4372eff60c636ddc",
+  "ok": true,
+  "seconds": 0.0,
+  "at": "2026-11-03 20:16:56 KST",
+  "note": "rebuilt; missing=[]; prepared only (no upload)"
+ },
+ "cleanup": {
+  "key": "",
+  "ok": true,
+  "seconds": 0.01,
+  "at": "2026-11-03 20:16:57 KST",
+  "note": "freed 117 MB; render cache 0.117 GB"
+ }
+}

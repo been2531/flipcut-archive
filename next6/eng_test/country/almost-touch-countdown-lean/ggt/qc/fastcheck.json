@@ -1,0 +1,40 @@
+{
+ "lean2d": true,
+ "seconds": 2.517,
+ "plan": {
+  "total": 69.881,
+  "first_word": 0.0,
+  "wpm": 163,
+  "lines": 9
+ },
+ "fails": [
+  "[layout] overlap at t=63.50s between DateLineFX and BigNum",
+  "[layout] overlap at t=63.75s between DateLineFX and BigNum",
+  "[layout] overlap at t=64.00s between DateLineFX and BigNum",
+  "[layout] overlap at t=64.25s between DateLineFX and BigNum",
+  "[layout] overlap at t=64.50s between DateLineFX and BigNum",
+  "[dateline] t=32.85s CountryLabel 'ORESUND STRAIT' overlaps GapFX glow path",
+  "[dateline] t=33.2s CountryLabel 'ORESUND STRAIT' overlaps GapFX glow path",
+  "[dateline] t=33.55s CountryLabel 'ORESUND STRAIT' overlaps GapFX glow path",
+  "[dateline] t=33.9s CountryLabel 'ORESUND STRAIT' overlaps GapFX glow path",
+  "[dateline] t=59.99s DateLineFX 'INTERNATIONAL DATE LINE' overlaps DateLineFX glow path",
+  "[dateline] t=60.34s DateLineFX 'INTERNATIONAL DATE LINE' overlaps DateLineFX glow path",
+  "[dateline] t=60.69s DateLineFX 'INTERNATIONAL DATE LINE' overlaps DateLineFX glow path",
+  "[dateline] t=61.04s DateLineFX 'INTERNATIONAL DATE LINE' overlaps DateLineFX glow path",
+  "[dateline] t=61.39s DateLineFX 'INTERNATIONAL DATE LINE' overlaps DateLineFX glow path",
+  "[dateline] t=61.74s DateLineFX 'INTERNATIONAL DATE LINE' overlaps DateLineFX glow path",
+  "[dateline] t=62.09s DateLineFX 'INTERNATIONAL DATE LINE' overlaps DateLineFX glow path",
+  "[dateline] t=62.44s DateLineFX 'INTERNATIONAL DATE LINE' overlaps DateLineFX glow path",
+  "[dateline] t=62.79s DateLineFX 'INTERNATIONAL DATE LINE' overlaps DateLineFX glow path",
+  "[dateline] t=63.14s DateLineFX 'INTERNATIONAL DATE LINE' overlaps DateLineFX glow path",
+  "[dateline] t=63.49s DateLineFX 'INTERNATIONAL DATE LINE' overlaps DateLineFX glow path",
+  "[dateline] t=63.84s DateLineFX 'INTERNATIONAL DATE LINE' overlaps DateLineFX glow path",
+  "[dateline] t=64.19s DateLineFX 'INTERNATIONAL DATE LINE' overlaps DateLineFX glow path",
+  "[dateline] t=64.54s DateLineFX 'INTERNATIONAL DATE LINE' overlaps DateLineFX glow path",
+  "[dateline] t=63.26s BigNum 'ALMOST 1 DAY' overlaps DateLineFX glow path",
+  "[dateline] t=63.61s BigNum 'ALMOST 1 DAY' overlaps DateLineFX glow path",
+  "[dateline] t=63.96s BigNum 'ALMOST 1 DAY' overlaps DateLineFX glow path",
+  "[dateline] t=64.31s BigNum 'ALMOST 1 DAY' overlaps DateLineFX glow path"
+ ],
+ "warns": []
+}
