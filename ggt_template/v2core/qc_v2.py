@@ -429,6 +429,8 @@ def gate_text_lock(story, tl, cam):
                 move = math.hypot(cx - p[0], cy - p[1])
                 if pl.get("mode") == "screen":
                     expl = 0.0
+                elif pl.get("mode") in ("path", "move") or "lon" not in pl:
+                    expl = move            # a traveller / mover: its motion is authored
                 elif pl:
                     e0 = cp(pl["lon"], pl["lat"])
                     e1 = c(pl["lon"], pl["lat"])
@@ -866,75 +868,6 @@ def gate_number_context(story):
             "limit": "every number device carries a unit, a sub line or a counter"}
 
 
-def _box_hit(a, b):
-    ix = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
-    iy = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
-    if ix <= 0 or iy <= 0:
-        return 0.0
-    small = min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1]))
-    return ix * iy / max(1.0, small)
-
-
-def gate_occlusion(story, tl, cam_obj, step=0.5):
-    """No text, number or arrow sits on another element or on the caption band.
-
-    Replayed through the real layout. A full-frame insert is the picture, so
-    it is not an element something can collide with. `bleed` type is authored
-    to leave the frame and is not scored.
-    """
-    import comp
-    import gv2
-    text_kinds = {"label", "number", "display", "wordmark", "capital"}
-    band = (0.0, gv2.CAPTION_Y - 12.0, float(comp.W), float(comp.H))
-    bad = []
-    n = int(tl["total"] / step) + 1
-    for i in range(n):
-        t = i * step
-        cam = cam_obj.at(t)
-        items = comp.collect(story, tl, cam, t)
-        comp.layout(items, cam, t)
-        texts, others, arrows = [], [], []
-        for it in items:
-            ov, box = it["ov"], it.get("box")
-            kind = ov.get("kind")
-            if kind == "route" and ov.get("head"):
-                pts = ov.get("pts") or []
-                if len(pts) >= 2:
-                    tip = cam(float(pts[-1][0]), float(pts[-1][1]))
-                    arrows.append(tip)
-                    if band[1] <= tip[1] <= band[3] and 0 <= tip[0] <= comp.W:
-                        bad.append((round(t, 2), "arrow", "head", "caption"))
-            if kind in text_kinds and box and box[0] > -1e5 and not ov.get("bleed"):
-                texts.append((kind, str(ov.get("text") or "")[:18], box))
-            elif box and box[0] > -1e5 and kind not in ("flash", "route", "measure"):
-                if kind == "card" and ov.get("face") == "insert":
-                    continue
-                others.append(box)
-        for j, (kind, lab, box) in enumerate(texts):
-            if _box_hit(box, band) > 0.02:
-                bad.append((round(t, 2), kind, lab, "caption"))
-            for ob in others:
-                if _box_hit(box, ob) > 0.08:
-                    bad.append((round(t, 2), kind, lab, "element"))
-                    break
-            for tip in arrows:
-                if box[0] <= tip[0] <= box[2] and box[1] <= tip[1] <= box[3]:
-                    bad.append((round(t, 2), kind, lab, "arrow"))
-            for kind2, lab2, box2 in texts[j + 1:]:
-                if _box_hit(box, box2) > 0.08:
-                    bad.append((round(t, 2), kind, lab, kind2))
-    # one report per offending pair, not every sample
-    seen, uniq = set(), []
-    for row in bad:
-        key = row[1:]
-        if key in seen:
-            continue
-        seen.add(key)
-        uniq.append(row)
-    return {"gate": "OCCLUSION", "ok": not uniq, "hits": len(bad), "worst": uniq[:8],
-            "limit": "text, numbers and arrow heads clear other elements and the caption band"}
-
-
 def _land_bbox(mask):
     ys, xs = np.nonzero(mask)
     if len(xs) < 80:
@@ -1039,10 +972,16 @@ def main():
         gate_number_context(story),
         premium_props.gate_prop_density(story, tl, cam), premium_props.gate_prop_quality(story),
         __import__("number_clear").gate_number_clear(story, tl, cam),
-        gate_occlusion(story, tl, cam),
         gate_framing(story, cam),
         *__import__("stagecraft").qc_gates(story),
     ]
+    # stage gates (v2core/qc_stage.py): occlusion, prop reason/cap, static on
+    # route, infrastructure build/redraw, empty frame, VO match, sea mask, heading
+    try:
+        import qc_stage
+        gates += qc_stage.all_gates(story, tl, render_v2.build_camera(story, tl))
+    except Exception as e:                                       # noqa: BLE001
+        gates.append({"gate": "STAGE_GATES", "ok": False, "error": str(e)[:200]})
     ok = sum(1 for g in gates if g["ok"])
     diag = {}
     try:
