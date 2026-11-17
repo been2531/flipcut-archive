@@ -423,6 +423,8 @@ def gate_text_lock(story, tl, cam):
                 move = math.hypot(cx - p[0], cy - p[1])
                 if pl.get("mode") == "screen":
                     expl = 0.0
+                elif pl.get("mode") in ("path", "move") or "lon" not in pl:
+                    expl = move            # a traveller / mover: its motion is authored
                 elif pl:
                     e0 = cp(pl["lon"], pl["lat"])
                     e1 = c(pl["lon"], pl["lat"])
