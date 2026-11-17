@@ -100,6 +100,10 @@ class Camera(camera_burst.Camera):
         # still applies, so the 83 s episode is unchanged.
         super().__init__(camera_burst.comps_from_story(story, tl, story.get("cam_range")),
                          Cam, total=tl["total"], policy=story.get("cam_policy"))
+        # A frame-matched episode turns the operator drift off. A few degrees
+        # of wander at a wide field moves a continent off the reference still.
+        if story.get("cam_drift") is False:
+            self.DRIFT = ()
 
 
 def build_camera(story, tl):

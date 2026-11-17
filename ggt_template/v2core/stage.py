@@ -883,7 +883,13 @@ def pass_props_cap(story, tl, log):
 
 def pass_country_labels(story, tl, log):
     """Every country a clause names gets an on-map label while it is said
-    (reviewer: Oman named, never labelled)."""
+    (reviewer: Oman named, never labelled).
+
+    A story sets ``country_labels`` false when the reference names the place
+    in the caption and does not print it on the map.
+    """
+    if story.get("country_labels") is False:
+        return
     import autodirect
     voc = autodirect.vocab(story)
     try:

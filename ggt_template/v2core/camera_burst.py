@@ -274,11 +274,12 @@ def size_segment(a, b, T, pol=None):
 
 class Composition:
     __slots__ = ("t", "lon", "lat", "hd", "mode", "ease", "dist", "burst",
-                 "creep", "ev", "pan_win", "zoom_win", "_d")
+                 "creep", "ev", "pan_win", "zoom_win", "_d", "rot")
 
-    def __init__(self, t, lon, lat, hd, mode="reframe", ease="burst"):
+    def __init__(self, t, lon, lat, hd, mode="reframe", ease="burst", rot=0.0):
         self.t = float(t)
         self.lon, self.lat, self.hd = float(lon), float(lat), float(hd)
+        self.rot = float(rot or 0.0)
         self.mode = mode
         self.ease = ease
         self.dist = 0.0
@@ -291,7 +292,7 @@ class Composition:
 
     def as_key(self):
         return {"t": self.t, "lon": self.lon, "lat": self.lat, "hd": self.hd,
-                "ease": self.ease, "mode": self.mode}
+                "rot": self.rot, "ease": self.ease, "mode": self.mode}
 
     def __repr__(self):                                              # pragma: no cover
         return (f"<{self.t:6.2f}s {self.mode:8s} lon {self.lon:7.2f} lat {self.lat:5.2f} "
@@ -418,27 +419,28 @@ class Camera:
         cs = self.comps
         if t <= cs[0].t or len(cs) < 2:
             c = cs[0]
-            return c.lon, c.lat, c.hd
+            return c.lon, c.lat, c.hd, c.rot
         i = 0
         for j, c in enumerate(cs):
             if c.t <= t:
                 i = j
         if i >= len(cs) - 1:
             c = cs[-1]
-            return c.lon, c.lat, c.hd
+            return c.lon, c.lat, c.hd, c.rot
         a, b = cs[i], cs[i + 1]
         if b.ease == "hard":
-            return a.lon, a.lat, a.hd
+            return a.lon, a.lat, a.hd, a.rot
         pp = self._progress(b, t, b.pan_win)
         pz = self._progress(b, t, b.zoom_win)
         dlon, dlat, dlog = b._d
         lon = a.lon + dlon * pp
         lat = a.lat + dlat * pp
         hd = a.hd * math.exp(dlog * pz)
-        return lon, lat, hd
+        rot = a.rot + (b.rot - a.rot) * pp
+        return lon, lat, hd, rot
 
     def at(self, t):
-        lon, lat, hd = self.core(t)
+        lon, lat, hd, rot = self.core(t)
         two = 2 * math.pi
         dlat = dlon = 0.0
         for amp, per, ph in self.DRIFT:
@@ -447,7 +449,7 @@ class Camera:
             dlon += amp * math.cos(w)
         lat += hd * dlat
         lon += hd * dlon / max(0.25, math.cos(math.radians(lat)))
-        return self.cam(lon, lat, hd)
+        return self.cam(lon, lat, hd, rot=rot)
 
     # -- description, for QC / diagnostics ------------------------------
     @property
@@ -551,36 +553,44 @@ def comps_from_story(story, tl, hd_range=None, lead=LEAD):
     else:
         C = compressor(hds, *[float(v) for v in hd_range])
 
-    raw = []                       # (t, lon, lat, hd, ease)
+    raw = []                       # (t, lon, lat, hd, ease, rot)
     for bi, (b, tb) in enumerate(pairs):
         c = b.get("cam") or {}
         moves = c.get("moves")
         if not moves:
             raw.append((tb["t0"] + lead, float(c["lon"]), float(c["lat"]),
-                        float(c["hd"]), c.get("transition", "glide")))
+                        float(c["hd"]), c.get("transition", "glide"), float(c.get("rot") or 0)))
             continue
         for mi, m in enumerate(moves):
-            ease = m[4] if len(m) > 4 else "glide"
+            ease = m[4] if len(m) > 4 and not isinstance(m[4], (int, float)) else "glide"
+            rot = 0.0
+            if len(m) > 5:
+                rot = float(m[5])
+            elif len(m) > 4 and isinstance(m[4], (int, float)):
+                rot = float(m[4])
             raw.append((tb["t0"] + float(m[0]), float(m[1]), float(m[2]),
-                        float(m[3]), ease))
+                        float(m[3]), ease, rot))
 
     comps = []
-    for t, lon, lat, hd, ease in raw:
+    for t, lon, lat, hd, ease, rot in raw:
         hd2 = C(hd)
         cut = ease in CUT_EASES
         if not comps:
             comps.append(Composition(max(0.0, t - (0.08 if t >= 0.08 else t)), lon, lat, hd2,
-                                     "open", "hard" if cut else "burst"))
+                                     "open", "hard" if cut else "burst", rot))
             continue
         prev = comps[-1]
-        cand = Composition(t, lon, lat, hd2)
+        cand = Composition(t, lon, lat, hd2, rot=rot)
         d = distance(prev, cand)
+        # a roll is a real move even when the centre barely shifts
+        if abs(rot - prev.rot) > 8:
+            d = max(d, 0.35)
         if not cut:
             too_close = (t - prev.t < BURST_MIN_GAP) or \
                         (t - prev.t < MIN_SPACING and d < BIG_MOVE)
             if too_close or d < ACCEPT_M:
-                prev.lon, prev.lat, prev.hd = lon, lat, hd2
+                prev.lon, prev.lat, prev.hd, prev.rot = lon, lat, hd2, rot
                 continue
         comps.append(Composition(t, lon, lat, hd2, "reframe",
-                                 "hard" if cut else "burst"))
+                                 "hard" if cut else "burst", rot))
     return comps

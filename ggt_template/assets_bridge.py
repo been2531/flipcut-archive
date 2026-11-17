@@ -74,6 +74,10 @@ PLATE_LOOKS = {
              "coast": (120, 132, 146), "relief": 0.85, "grain": 0.015,
              "vignette": 0.35, "source": "paint_dark"},
     "satellite": {"source": "composite already sat (paint_satellite = no-op)"},
+    "sand": {"land": (214, 196, 158), "sea": (168, 182, 176),
+             "coast": (132, 112, 82), "paper": (226, 208, 172),
+             "grain": 0.03, "vignette": 0.08, "relief": 0.22,
+             "source": "parchment coast"},
 }
 PLATE_STYLES = tuple(PLATE_LOOKS)
 

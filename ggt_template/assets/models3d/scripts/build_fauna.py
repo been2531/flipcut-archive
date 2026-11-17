@@ -83,30 +83,119 @@ def export(path):
     print("WROTE", path)
 
 
+def _dingo_body(tan, cream, dark, ear, run=False):
+    """Side-on dingo. `run` drops the chest and reaches the legs forward."""
+    z = 0.42 if run else 0.58
+    pitch = 0.22 if run else 0.0
+    sphere("body", (0.0, 0, z), (0.62, 0.20, 0.24), tan)
+    sphere("chest", (0.42, 0, z - 0.02), (0.26, 0.16, 0.18), cream)
+    sphere("hip", (-0.46, 0, z + 0.02), (0.24, 0.18, 0.20), tan)
+    sphere("neck", (0.58, 0, z + 0.22), (0.14, 0.11, 0.16), tan)
+    sphere("head", (0.78, 0, z + 0.38), (0.18, 0.14, 0.16), tan)
+    # long wedge snout — the read that separates a dingo from a pig or a sheep
+    sphere("snout", (1.08, 0, z + 0.28), (0.28, 0.09, 0.08), cream)
+    sphere("nose", (1.34, 0, z + 0.30), (0.055, 0.045, 0.04), dark)
+    sphere("eye", (0.88, 0.10, z + 0.46), (0.04, 0.03, 0.035), dark)
+    cone("ear", (0.70, 0.08, z + 0.66), 0.055, 0.32, ear, (0.15, 0.05, 0.05))
+    # bushy tail held out, a taper not a pom-pom
+    for i, (x, zz, s) in enumerate((
+        (-0.72, z + 0.10, 0.13), (-0.92, z + 0.20, 0.12),
+        (-1.08, z + 0.32, 0.10), (-1.20, z + 0.42, 0.08),
+    )):
+        sphere(f"tail{i}", (x, 0, zz), (s * 1.15, s * 0.85, s), tan, segs=14)
+    if run:
+        legs = ((0.55, 0.16, 0.22, 0.9), (0.22, 0.16, 0.16, 0.4),
+                (-0.15, 0.16, 0.20, -0.7), (-0.42, 0.16, 0.28, -1.1))
+    else:
+        legs = ((-0.38, 0.12, 0.28, 0.0), (-0.10, 0.12, 0.28, 0.0),
+                (0.22, 0.12, 0.28, 0.05), (0.46, 0.12, 0.28, 0.08))
+    for i, (x, y, h, tilt) in enumerate(legs):
+        cyl(f"leg{i}", (x, y, h * 0.55), 0.05, h, tan, (0, tilt, 0))
+        sphere(f"paw{i}", (x + tilt * 0.12, y, 0.04), (0.07, 0.04, 0.035), dark)
+    # the unused pitch keeps a standing and a reaching pose distinct in the file
+    del pitch
+
+
 def dingo():
+    """Standing dingo in profile: long snout, pointed ears, bushy tail."""
     reset()
-    tan = mat("tan", (0.62, 0.40, 0.18), rough=0.62)
-    cream = mat("cream", (0.78, 0.62, 0.38), rough=0.7)
-    dark = mat("dark", (0.10, 0.07, 0.05), rough=0.45)
-    ear = mat("ear", (0.45, 0.26, 0.12), rough=0.6)
-    sphere("body", (0, 0, 0.52), (0.95, 0.32, 0.36), tan)
-    sphere("chest", (0.42, 0, 0.42), (0.28, 0.22, 0.20), cream)
-    sphere("head", (0.95, 0, 0.78), (0.28, 0.22, 0.22), tan)
-    sphere("snout", (1.22, 0, 0.68), (0.26, 0.12, 0.12), cream)
-    sphere("nose", (1.44, 0, 0.70), (0.07, 0.055, 0.05), dark)
-    sphere("eyeL", (1.08, 0.12, 0.86), (0.045, 0.035, 0.04), dark)
-    sphere("eyeR", (1.08, -0.12, 0.86), (0.045, 0.035, 0.04), dark)
-    cone("earL", (0.82, 0.14, 1.08), 0.09, 0.28, ear, (0.3, 0.2, 0.2))
-    cone("earR", (0.82, -0.14, 1.08), 0.09, 0.28, ear, (0.3, -0.2, -0.2))
-    for i, x in enumerate((-0.45, -0.1, 0.35, 0.62)):
-        y = 0.16 if i % 2 == 0 else -0.16
-        cyl(f"leg{i}", (x, y, 0.22), 0.07, 0.44, tan)
-        sphere(f"paw{i}", (x, y, 0.04), (0.08, 0.06, 0.04), dark)
-    # a tail that lifts, three joints
-    sphere("tail0", (-0.85, 0, 0.62), (0.22, 0.09, 0.09), tan)
-    sphere("tail1", (-1.08, 0, 0.78), (0.16, 0.07, 0.07), tan)
-    sphere("tail2", (-1.22, 0, 0.96), (0.11, 0.06, 0.06), cream)
+    tan = mat("tan", (0.72, 0.40, 0.14), rough=0.5)
+    cream = mat("cream", (0.90, 0.74, 0.48), rough=0.55)
+    dark = mat("dark", (0.06, 0.04, 0.03), rough=0.4)
+    ear = mat("ear", (0.48, 0.22, 0.10), rough=0.5)
+    _dingo_body(tan, cream, dark, ear, run=False)
     export(os.path.join(OUT, "dingo.glb"))
+
+
+def dingo_run():
+    """The same dingo reaching forward, the pose beside the kangaroo."""
+    reset()
+    tan = mat("tan", (0.72, 0.40, 0.14), rough=0.5)
+    cream = mat("cream", (0.90, 0.74, 0.48), rough=0.55)
+    dark = mat("dark", (0.06, 0.04, 0.03), rough=0.4)
+    ear = mat("ear", (0.48, 0.22, 0.10), rough=0.5)
+    _dingo_body(tan, cream, dark, ear, run=True)
+    export(os.path.join(OUT, "dingo_run.glb"))
+
+
+def hand():
+    """A right hand gripping a handle, lit like the other bakes."""
+    reset()
+    skin = mat("skin", (0.86, 0.62, 0.48), rough=0.55)
+    nail = mat("nail", (0.92, 0.78, 0.72), rough=0.35)
+    sphere("palm", (0, 0, 0.22), (0.42, 0.34, 0.16), skin)
+    for i, y in enumerate((-0.16, -0.05, 0.07, 0.17)):
+        cyl(f"finger{i}", (0.28, y, 0.34), 0.055, 0.42, skin, (0, math.radians(100), 0))
+        sphere(f"knuckle{i}", (0.18, y, 0.42), (0.07, 0.055, 0.05), skin)
+        sphere(f"tip{i}", (0.46, y, 0.22), (0.06, 0.045, 0.04), nail)
+    cyl("thumb", (0.05, -0.28, 0.28), 0.065, 0.36, skin, (math.radians(80), 0.2, 0.4))
+    sphere("thumbtip", (0.22, -0.38, 0.18), (0.07, 0.05, 0.045), nail)
+    cyl("wrist", (-0.38, 0, 0.12), 0.16, 0.36, skin, (0, math.radians(90), 0))
+    export(os.path.join(OUT, "hand.glb"))
+
+
+def treadmill():
+    reset()
+    steel = mat("steel", (0.55, 0.58, 0.62), metal=0.7, rough=0.28)
+    belt = mat("belt", (0.08, 0.08, 0.09), rough=0.6)
+    rubber = mat("rubber", (0.04, 0.04, 0.04), rough=0.7)
+    cube("deck", (0, 0, 0.18), (1.7, 0.7, 0.08), steel)
+    cube("belttop", (0, 0, 0.24), (1.45, 0.52, 0.04), belt)
+    cube("railL", (0, 0.38, 0.28), (1.55, 0.05, 0.12), steel)
+    cube("railR", (0, -0.38, 0.28), (1.55, 0.05, 0.12), steel)
+    cyl("rollerF", (0.7, 0, 0.16), 0.08, 0.62, rubber, (math.radians(90), 0, 0))
+    cyl("rollerB", (-0.7, 0, 0.16), 0.08, 0.62, rubber, (math.radians(90), 0, 0))
+    export(os.path.join(OUT, "treadmill.glb"))
+
+
+def settler():
+    reset()
+    skin = mat("skin", (0.90, 0.72, 0.58), rough=0.55)
+    blue = mat("blue", (0.12, 0.22, 0.48), rough=0.5)
+    cream = mat("cream", (0.86, 0.78, 0.58), rough=0.55)
+    hat = mat("hat", (0.10, 0.08, 0.07), rough=0.45)
+    brown = mat("brown", (0.28, 0.16, 0.08), rough=0.55)
+    cyl("body", (0, 0, 0.55), 0.28, 0.7, blue)
+    cube("coat", (0.02, 0, 0.62), (0.42, 0.36, 0.55), cream)
+    sphere("head", (0, 0, 1.15), (0.22, 0.20, 0.22), skin)
+    # tricorn: a wide brim and a pinched crown
+    cyl("brim", (0, 0, 1.32), 0.38, 0.06, hat)
+    sphere("crown", (0, 0, 1.42), (0.18, 0.16, 0.12), hat)
+    cube("gun", (0.15, 0.05, 0.85), (0.7, 0.06, 0.06), brown)
+    export(os.path.join(OUT, "settler.glb"))
+
+
+def trap():
+    reset()
+    iron = mat("iron", (0.45, 0.48, 0.50), metal=0.75, rough=0.32)
+    dark = mat("dark", (0.12, 0.12, 0.13), metal=0.4, rough=0.45)
+    cyl("base", (0, 0, 0.04), 0.28, 0.06, dark)
+    # two jaws
+    cyl("jawL", (-0.05, 0.12, 0.16), 0.22, 0.04, iron, (math.radians(70), 0, 0))
+    cyl("jawR", (-0.05, -0.12, 0.16), 0.22, 0.04, iron, (math.radians(-70), 0, 0))
+    for i, a in enumerate(range(-2, 3)):
+        cube(f"tooth{i}", (0.12, 0.02 * a, 0.22), (0.04, 0.03, 0.08), dark)
+    export(os.path.join(OUT, "trap.glb"))
 
 
 def sheep():
@@ -133,6 +222,34 @@ def sheep():
 
 
 def kangaroo():
+    reset()
+    fur = mat("fur", (0.62, 0.38, 0.18), rough=0.55)
+    belly = mat("belly", (0.82, 0.68, 0.48), rough=0.6)
+    dark = mat("dark", (0.08, 0.05, 0.04), rough=0.4)
+    white = mat("white", (0.95, 0.95, 0.93), rough=0.3)
+    # upright, side view, big ears and eyes so it reads as a kangaroo
+    sphere("torso", (0.0, 0, 0.85), (0.28, 0.22, 0.48), fur)
+    sphere("belly", (0.12, 0, 0.72), (0.16, 0.16, 0.32), belly)
+    sphere("hip", (-0.08, 0, 0.48), (0.22, 0.18, 0.22), fur)
+    cyl("thigh", (0.05, 0, 0.32), 0.12, 0.36, fur)
+    cyl("shin", (0.22, 0, 0.16), 0.06, 0.28, fur, (0, 1.0, 0))
+    cube("foot", (0.42, 0, 0.05), (0.46, 0.12, 0.06), dark)
+    sphere("head", (0.16, 0, 1.42), (0.18, 0.16, 0.18), fur)
+    sphere("snout", (0.34, 0, 1.28), (0.12, 0.09, 0.08), belly)
+    # two cartoon eyes on the front of the face
+    sphere("eyeL", (0.30, 0.09, 1.52), (0.075, 0.065, 0.08), white)
+    sphere("eyeR", (0.30, -0.09, 1.52), (0.075, 0.065, 0.08), white)
+    sphere("pupilL", (0.37, 0.09, 1.52), (0.032, 0.028, 0.032), dark)
+    sphere("pupilR", (0.37, -0.09, 1.52), (0.032, 0.028, 0.032), dark)
+    cone("ear", (0.06, 0.07, 1.78), 0.07, 0.42, fur, (0.15, -0.15, 0))
+    cone("ear2", (0.06, -0.07, 1.76), 0.065, 0.40, fur, (0.15, 0.15, 0))
+    cyl("arm", (0.22, 0.08, 0.95), 0.04, 0.32, fur, (0.3, 0.5, 0))
+    for i, (x, z, s) in enumerate(((-0.28, 0.42, 0.12), (-0.48, 0.28, 0.09), (-0.64, 0.16, 0.06))):
+        sphere(f"tail{i}", (x, 0, z), (s * 1.3, s, s), fur, segs=12)
+    export(os.path.join(OUT, "kangaroo.glb"))
+
+
+def _kangaroo_unused():
     reset()
     fur = mat("fur", (0.55, 0.32, 0.16), rough=0.6)
     belly = mat("belly", (0.72, 0.55, 0.36), rough=0.7)
@@ -204,6 +321,11 @@ def galleon():
 
 if __name__ == "__main__":
     dingo()
+    dingo_run()
     sheep()
     kangaroo()
     galleon()
+    hand()
+    treadmill()
+    settler()
+    trap()

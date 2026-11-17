@@ -48,6 +48,9 @@ def set_grade(story):
     g = (story or {}).get("grade") or {}
     _TINT["sea"] = np.array(g.get("sea", SEA), np.float32)
     _TINT["land"] = np.array(g.get("land", LAND), np.float32)
+    _TINT["photo"] = bool(g.get("photo"))
+    if g.get("caption_fs"):
+        gv2.CAPTION_FS = int(g["caption_fs"])
 
 
 def _lum(arr):
@@ -91,15 +94,19 @@ def grade(base, land, state="sat"):
         out[~land] = sea_rgb[~land]
     layers.append("sea")
 
-    # pass 3 — land (olive modulated by the photo's own relief)
-    if land.any():
+    # pass 3 — land. A photo grade leaves the satellite's own colour.
+    if _TINT.get("photo"):
+        if sea_l.size:
+            out[~land] = out[~land] * 0.72 + sea_rgb[~land] * 0.28
+        layers.append("land:photo")
+    elif land.any():
         ll = lum[land]
         lmed = float(np.median(ll)) or 1.0
         ratio = np.clip(ll / lmed, 0.55, 1.45)[:, None]
         land_rgb = _TINT["land"][None, :] * ratio
         photo = out[land]
         out[land] = photo * 0.30 + land_rgb * 0.70
-    layers.append("land")
+        layers.append("land")
 
     if state == "night":
         # The Darien reference turns the map dark for the "why is it called the
@@ -133,7 +140,7 @@ def vignette():
 
 
 def _fill_polygon(fr, pts, col, alpha, stroke=(255, 255, 255), stroke_w=2):
-    if len(pts) < 3:
+    if alpha < 0.04 or len(pts) < 3:
         return
     xs = [p[0] for p in pts]
     ys = [p[1] for p in pts]
@@ -177,9 +184,30 @@ def _fill_polygon(fr, pts, col, alpha, stroke=(255, 255, 255), stroke_w=2):
     d3.line(abs_pts + [abs_pts[0]], fill=stroke + (a_line,), width=w_px, joint="curve")
 
 
+def _spin(im, rot):
+    """Rotate a frame by the camera roll. 0 leaves it north-up."""
+    if abs(rot) < 0.4:
+        return im
+    return im.rotate(-rot, resample=Image.BICUBIC, expand=False)
+
+
 def frame_plate(cam, state="sat", fills=(), t=0.0):
-    base = plate_mod.crop(cam)
+    rot = float(getattr(cam, "rot", 0) or 0)
+    if state == "grid":
+        # A flat blueprint sheet: no satellite under the grid.
+        fr = Image.new("RGBA", (W, H), (21, 82, 176, 255))
+        d = ImageDraw.Draw(fr)
+        step = 64
+        for x in range(0, W, step):
+            d.line([(x, 0), (x, H)], fill=(78, 140, 214, 255), width=2)
+        for y in range(0, H, step):
+            d.line([(0, y), (W, y)], fill=(78, 140, 214, 255), width=2)
+        return fr, ["grid"]
+    base = _spin(plate_mod.crop(cam), rot)
     land = plate_mod.land(cam)
+    if abs(rot) >= 0.4:
+        lm = Image.fromarray((land.astype(np.uint8) * 255), "L")
+        land = np.asarray(_spin(lm, rot)) > 110
     if state == "inverse":
         fr, layers = grade(base, land, "sat")
         # keep the satellite plate; only the UK polygon turns cream
@@ -226,8 +254,9 @@ def frame_plate(cam, state="sat", fills=(), t=0.0):
                 continue
             _fill_polygon(fr, pts, col, alpha)
         layers.append("fill:" + (f["region"] if isinstance(f["region"], str) else str(f.get("name") or "inline")))
-    fr.alpha_composite(vignette())
-    layers.append("vignette")
+    if not _TINT.get("photo"):
+        fr.alpha_composite(vignette())
+        layers.append("vignette")
     return fr, layers
 
 
@@ -2101,10 +2130,14 @@ def draw_route(fr, ov, cam, t, a, b, al):
             if dash else [rec])
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    # dark outline: the hero line has to hold on bright land as well as on sea
+    # dark outline, or a light casing when the story asks for one (a fence)
+    casing = ov.get("casing")
+    outline = tuple(int(c) for c in casing) if casing else (0, 0, 0)
+    out_a = int(235 * al) if casing else int(150 * al)
+    out_w = w + (8 if casing else 2 * HERO_OUTLINE_PX)
     for run in runs:
         if len(run) > 1:
-            _thick_line(d, run, (0, 0, 0, int(150 * al)), w + 2 * HERO_OUTLINE_PX)
+            _thick_line(d, run, outline + (out_a,), out_w)
     fr.alpha_composite(lay.filter(ImageFilter.GaussianBlur(1.4)))
     if glow_k > 0:
         glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -2310,7 +2343,7 @@ Z_ORDER = {"danger": 0, "route": 1, "pipeline": 1, "measure": 2, "pulse": 3,
            "inset": 8, "archive": 8, "flag_card": 8, "hex_badge": 8,
            "pathtext": 9, "capital": 9, "label": 9,
            "number": 10, "display": 10, "chip": 11, "quote": 11, "wordmark": 11,
-           "loupe": 12, "world_card": 13, "flash": 20}
+           "loupe": 12, "world_card": 13, "zoomblur": 19, "flash": 20}
 
 
 def _count_text(ov, t, a):
@@ -2389,6 +2422,10 @@ def draw_overlays(items, fr, cam, t):
             import craft
             drawn += craft.draw_loupe(fr, ov, al) or 0
             continue
+        if kind == "zoomblur":
+            import craft
+            drawn += craft.draw_zoomblur(fr, ov, al) or 0
+            continue
         if kind == "world_card":
             import craft
             drawn += craft.draw_worldcard(fr, ov, al) or 0
@@ -2447,6 +2484,12 @@ def draw_overlays(items, fr, cam, t):
                            _hex(ov["glow"]), max(4.0, spr.height * float(ov.get("glow_r", 0.07))),
                            float(ov.get("glow_k", 1.0)), sc)
             paste(fr, spr, x, y, al=al, sc=sc)
+            if kind == "number" and ov.get("bracket"):
+                dbr = ImageDraw.Draw(fr)
+                bw, bh = spr.width * 0.62 * sc, spr.height * 0.62 * sc
+                x0, y0, x1, y1 = x - bw, y - bh, x + bw, y + bh
+                dbr.line([(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)],
+                         fill=(255, 255, 255, int(210 * al)), width=2)
             drawn += 1
             if kind in ("label", "capital"):
                 text_boxes.append(it["box"])
@@ -2530,6 +2573,22 @@ def draw_overlays(items, fr, cam, t):
                                            stage.course(ov, cam, it["win"][0], it["win"][1])) or spr
             if spr is None:
                 continue
+            if ov.get("silhouette"):
+                ink = spr.getchannel("A")
+                blk = Image.new("RGBA", spr.size, (12, 12, 14, 255))
+                blk.putalpha(ink)
+                spr = blk
+            if ov.get("sticker"):
+                pad = 14
+                canvas = Image.new("RGBA", (spr.width + 2 * pad, spr.height + 2 * pad), (0, 0, 0, 0))
+                canvas.paste(spr, (pad, pad), spr)
+                ink = canvas.getchannel("A")
+                for _ in range(3):
+                    ink = ink.filter(ImageFilter.MaxFilter(5))
+                white = Image.new("RGBA", canvas.size, (255, 255, 255, 255))
+                white.putalpha(ink)
+                white.alpha_composite(canvas)
+                spr = white
             # pop with bounce, then stage.exit_scale. A geo prop that has
             # left the shot is not pinned to the frame edge.
             sc_, bob = premium_props.entrance(t, a, sum(map(ord, ic)) % 7)
@@ -2542,6 +2601,14 @@ def draw_overlays(items, fr, cam, t):
             if it.get("heading") is None:
                 x, y = _clamp_pt(x, y, sw, sh)
             paste(fr, spr, x, y + bob, al=al, sc=sc_)
+            if ov.get("arrow"):
+                darr = ImageDraw.Draw(fr)
+                ax, ay = x - sw * 0.72, y - sh * 0.15
+                s = max(16.0, sh * 0.22)
+                darr.polygon([(ax, ay + s * 0.15), (ax + s * 0.85, ay - s * 0.35),
+                              (ax + s * 0.55, ay - s * 0.15), (ax + s * 0.95, ay + s * 0.05),
+                              (ax + s * 0.45, ay + s * 0.22)],
+                             fill=(255, 255, 255, int(245 * al)))
             drawn += 1
             continue
         if kind == "quote":

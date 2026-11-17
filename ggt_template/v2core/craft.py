@@ -177,26 +177,82 @@ def draw_loupe(fr, ov, al):
             py = (y - src.height / 2) / side * crop.height + crop.height / 2
             pix.append((px, py))
         if len(pix) >= 2:
-            # the fence inside the glass has to read at a glance: a dark bed
-            # and a white core, both several times a hairline
-            core = max(11, int(crop.width * 0.046))
-            ld.line(pix, fill=(14, 12, 10, 255), width=core + 12)
-            ld.line(pix, fill=(255, 255, 255, 255), width=core)
+            core = max(4, int(crop.width * 0.012))
+            bed = tuple(ov.get("line_bed") or (150, 96, 48))
+            ink = tuple(ov.get("line_ink") or (232, 196, 140))
+            ld.line(pix, fill=bed + (255,), width=core + 6)
+            ld.line(pix, fill=ink + (255,), width=max(2, core))
             TRACE.append({"kind": "loupe_line", "px": core})
+        if ov.get("arrow"):
+            ax, ay = crop.width * 0.50, crop.height * 0.36
+            s = max(22, int(crop.width * 0.055))
+            ld.polygon([(ax, ay + s), (ax - s * 0.42, ay - s * 0.15),
+                        (ax - s * 0.16, ay - s * 0.15), (ax - s * 0.16, ay - s * 0.85),
+                        (ax + s * 0.16, ay - s * 0.85), (ax + s * 0.16, ay - s * 0.15),
+                        (ax + s * 0.42, ay - s * 0.15)], fill=(255, 255, 255, 255))
+    if ov.get("desert"):
+        import numpy as np
+        arr = np.asarray(glass).astype(np.float32)
+        # keep the satellite grain, push it toward red dirt, then dot scrub on it
+        rng = np.random.RandomState(7)
+        noise = rng.rand(arr.shape[0], arr.shape[1]).astype(np.float32)
+        arr[:, :, 0] = np.clip(arr[:, :, 0] * 0.65 + 70 + noise * 40, 0, 255)
+        arr[:, :, 1] = np.clip(arr[:, :, 1] * 0.55 + 28 + noise * 18, 0, 255)
+        arr[:, :, 2] = np.clip(arr[:, :, 2] * 0.40 + 12, 0, 255)
+        spec = noise > 0.82
+        arr[spec, 1] = np.clip(arr[spec, 1] + 48, 0, 255)
+        arr[spec, 0] = np.clip(arr[spec, 0] - 18, 0, 255)
+        glass = Image.fromarray(arr.astype(np.uint8), "RGBA")
     rim.alpha_composite(glass, (14, 14))
-    # handle
-    handle = Image.new("RGBA", rim.size, (0, 0, 0, 0))
+    # a black handle straight down, the way a glass is held
+    handle = Image.new("RGBA", (rim.width + int(r), rim.height + int(r * 1.15)), (0, 0, 0, 0))
     hd_ = ImageDraw.Draw(handle)
-    hx, hy = rim.width * 0.72, rim.height * 0.78
-    hd_.line([(hx, hy), (hx + r * 0.55, hy + r * 0.85)], fill=(28, 26, 24, 255), width=int(r * 0.16))
-    hd_.ellipse((hx + r * 0.42, hy + r * 0.72, hx + r * 0.78, hy + r * 1.05), fill=(214, 176, 140, 255))
+    hx, hy = rim.width * 0.62, rim.height * 0.92
+    thick = max(18, int(r * 0.11))
+    hd_.line([(hx, hy - r * 0.08), (hx + r * 0.06, hy + r * 0.95)],
+             fill=(18, 18, 20, 255), width=thick)
+    hd_.line([(hx - thick * 0.15, hy - r * 0.02), (hx + r * 0.02, hy + r * 0.95)],
+             fill=(70, 70, 74, 255), width=max(3, thick // 6))
     lay = Image.new("RGBA", fr.size, (0, 0, 0, 0))
-    lay.alpha_composite(handle, (int(cx - rim.width / 2), int(cy - rim.height / 2)))
-    lay.alpha_composite(rim, (int(cx - rim.width / 2), int(cy - rim.height / 2)))
+    ox, oy = int(cx - rim.width / 2), int(cy - rim.height / 2)
+    lay.alpha_composite(handle, (ox, oy))
+    lay.alpha_composite(rim, (ox, oy))
+    if ov.get("hand"):
+        try:
+            import premium_props
+            from gv2 import paste
+            hand = premium_props.sprite("hand", int(r * 1.15), 0)
+            if hand is not None:
+                paste(lay, hand, ox + hx + r * 0.02, oy + hy + r * 0.38, al=1)
+        except Exception:
+            pass
     if al < 0.999:
         lay.putalpha(lay.getchannel("A").point(lambda v: int(v * al)))
     fr.alpha_composite(lay)
     TRACE.append({"kind": "loupe", "zoom": zoom, "r": round(r, 1)})
+    return 1
+
+
+def draw_zoomblur(fr, ov, al):
+    """Radial zoom-blur of the frame already drawn. A transition, not a new plate."""
+    import numpy as np
+    from PIL import Image
+
+    arr = np.asarray(fr).astype(np.float32)
+    h, w = arr.shape[:2]
+    cy, cx = h * float((ov.get("pos") or [0.5, 0.42])[1]), w * 0.5
+    strength = float(ov.get("strength", 0.45)) * al
+    acc = np.zeros_like(arr)
+    yy, xx = np.mgrid[0:h, 0:w]
+    n = 10
+    for i in range(n):
+        u = (i / (n - 1)) * strength
+        ys = np.clip(((yy - cy) * (1 - u) + cy).astype(np.int32), 0, h - 1)
+        xs = np.clip(((xx - cx) * (1 - u) + cx).astype(np.int32), 0, w - 1)
+        acc += arr[ys, xs]
+    acc /= n
+    fr.paste(Image.fromarray(np.clip(acc, 0, 255).astype(np.uint8), "RGBA"))
+    TRACE.append({"kind": "zoomblur", "strength": strength})
     return 1
 
 

@@ -279,7 +279,8 @@ def gate_cam_burst(cam, tl, story=None):
           and (not gaps or max(gaps) <= lim["max_burst_gap_s"])
           and max(peaks) / med_peak <= lim["peak_to_median_burst_ratio"]
           and still <= lim["max_still_s"]
-          and all(abs(cam.at(t).rot) < 1e-6 for t in (0.0, t1 / 2, t1)))
+          and ((story or {}).get("cam_roll") or all(
+              abs(cam.at(t).rot) < 1e-6 for t in (0.0, t1 / 2, t1))))
     return {"gate": "CAM_BURST", "ok": bool(ok), "moves": len(mv),
             "moves_per_10s": round(rate, 2), "burst_len_s": [min(lens), max(lens)],
             "moving_share": round(share, 3), "zoom_range_x": round(max(hds) / min(hds), 2),
@@ -897,6 +898,86 @@ def _bbox_iou(a, b) -> float:
     return inter / (aa + bb - inter)
 
 
+def _edge_map(im, w=64, h=114):
+    """Downscaled luminance edges, for a composition check that is not just a bbox."""
+    from PIL import Image
+    small = im.convert("L").resize((w, h), Image.BILINEAR)
+    a = np.asarray(small).astype(np.float32)
+    gx = np.zeros_like(a)
+    gy = np.zeros_like(a)
+    gx[:, 1:] = np.abs(a[:, 1:] - a[:, :-1])
+    gy[1:, :] = np.abs(a[1:, :] - a[:-1, :])
+    e = gx + gy
+    e -= e.mean()
+    n = float(np.sqrt((e * e).sum())) or 1.0
+    return e / n
+
+
+def _land_mask(im, w=64, h=114):
+    """Land pixels of a frame downscaled to the comparison grid.
+
+    Ocean is the teal plate, ice and paper are not land, and the caption
+    band is ignored so a title cannot move the mask.
+    """
+    from PIL import Image
+    small = im.convert("RGB").resize((w, h), Image.BILINEAR)
+    a = np.asarray(small).astype(np.int16)
+    r, g, b = a[:, :, 0], a[:, :, 1], a[:, :, 2]
+    ocean = (b > r + 8) & (b > 45) & (g < b + 16)
+    white = (r > 210) & (g > 210) & (b > 210)
+    dark = (r < 30) & (g < 34) & (b < 44)
+    land = (~ocean) & (~white) & (~dark)
+    land[int(h * 0.80):, :] = False
+    return land
+
+
+def _mask_iou(a, b) -> float:
+    inter = int(np.logical_and(a, b).sum())
+    union = int(np.logical_or(a, b).sum())
+    return float(inter) / float(union) if union else 0.0
+
+
+def gate_frame_match(story=None, min_iou=0.70, min_edge=0.15):
+    """Per-pair match against the reference stills.
+
+    Each pair is downscaled to 64x114. A map pair must clear land-mask IoU
+    `min_iou` and an edge-map correlation. `map: false` pairs (a loupe, a
+    blueprint, a parchment, a blur) are scored on the edge map only, because
+    they are not a satellite landmass.
+    """
+    from PIL import Image
+    if story is None:
+        story = episode.load()[0]
+    pairs = story.get("framing") or []
+    if not pairs:
+        return {"gate": "FRAME_MATCH", "ok": True, "pairs": 0, "skipped": True,
+                "limit": "64x114 land-mask IoU >= 0.7 and edge correlation on story.framing"}
+    root = episode.ep_dir()
+    rows, bad = [], []
+    for p in pairs:
+        ref_p, our_p = root / p["ref"], root / p["ours"]
+        iou_need = float(p.get("min_iou", min_iou))
+        edge_need = float(p.get("min_edge", min_edge))
+        is_map = p.get("map", True)
+        if not ref_p.is_file() or not our_p.is_file():
+            bad.append({"ref": p.get("ref"), "missing": True})
+            continue
+        ref, ours = Image.open(ref_p).convert("RGB"), Image.open(our_p).convert("RGB")
+        iou = _mask_iou(_land_mask(ref), _land_mask(ours)) if is_map else 0.0
+        er, eo = _edge_map(ref), _edge_map(ours)
+        corr = float((er * eo).sum())
+        row = {"ref": p["ref"], "iou": round(iou, 3), "edge": round(corr, 3),
+               "map": bool(is_map)}
+        rows.append(row)
+        if is_map and iou + 1e-6 < iou_need:
+            bad.append(row)
+        elif corr + 1e-6 < edge_need:
+            bad.append(row)
+    return {"gate": "FRAME_MATCH", "ok": not bad and bool(rows), "pairs": rows,
+            "bad": bad[:8],
+            "limit": f"64x114 land-mask IoU >= {min_iou}, edge correlation >= {min_edge}"}
+
+
 def gate_land_frame(story=None):
     """Land-bbox overlap of the reference still and our frame at matched beats.
 
@@ -913,6 +994,8 @@ def gate_land_frame(story=None):
     root = episode.ep_dir()
     rows, bad = [], []
     for p in pairs:
+        if p.get("map") is False:
+            continue
         ref_p, our_p = root / p["ref"], root / p["ours"]
         need = float(p.get("min_iou", 0.35))
         if not ref_p.is_file() or not our_p.is_file():
@@ -971,6 +1054,7 @@ def main():
         __import__("craft").gate_insert_card(),
         __import__("craft").gate_world_card(),
         gate_land_frame(story),
+        gate_frame_match(story),
         premium_props.gate_prop_density(story, tl, cam), premium_props.gate_prop_quality(story),
         __import__("number_clear").gate_number_clear(story, tl, cam),
     ]

@@ -58,16 +58,20 @@ def words(say, t0, t1):
 def beat(bid, role, t0, t1, say_caps, moves, plate, overlays):
     clauses = []
     n = len(say_caps)
-    for i, (say, cap) in enumerate(say_caps):
-        a = t0 + (t1 - t0) * i / n
-        b = t0 + (t1 - t0) * (i + 1) / n
+    for i, item in enumerate(say_caps):
+        if len(item) == 4:
+            say, cap, a, b = item
+        else:
+            say, cap = item
+            a = t0 + (t1 - t0) * i / n
+            b = t0 + (t1 - t0) * (i + 1) / n
         assert len(cap.split()) <= 6, cap
-        assert b - a <= 3.5 + 1e-6, (bid, b - a)
+        assert b - a <= 3.5 + 1e-6, (bid, cap, b - a)
         clauses.append({"say": say, "cap": cap, "t0": round(a, 3), "t1": round(b, 3),
                         "words": words(say, a, b)})
     return {
         "id": bid, "role": role,
-        "say": " ".join(s for s, _ in say_caps),
+        "say": " ".join(item[0] for item in say_caps),
         "t_hint": [round(t0, 3), round(t1, 3)],
         "clauses_abs": clauses,
         "cam": {"moves": moves},
@@ -82,19 +86,15 @@ def fill(region, col, a, b, why, alpha=0.5, ease=0.7):
 
 
 def fence_route(a, b, reveal=6.4):
-    """The fence is a pipeline: one id, drawn once, continued after that.
+    """One blue fence, drawn east to west, with a white casing and no stations.
 
-    Stations are dots on the build. The names are capitals from `ends`,
-    which the stage compiler times to the head. A truck rides `along`
-    the same id instead of a second rider system.
+    The reference line is a stroke on the satellite, not a pipeline with
+    pump markers or endpoint names. It is authored once and held.
     """
     return {
-        "kind": "pipeline", "id": "dingo_fence", "pts": FENCE,
-        "col": [64, 168, 255], "w_px": 14, "build": reveal, "flow": True,
-        "flow_col": [255, 255, 255],
-        "stations": [s["geo"] for s in STATIONS],
-        "ends": [{"name": e["label"], "geo": e["geo"]} for e in ENDS],
-        "a": a, "b": b,
+        "kind": "route", "id": "dingo_fence", "pts": list(reversed(FENCE)),
+        "col": [70, 176, 255], "casing": [255, 255, 255], "w": 0.012,
+        "reveal": reveal, "a": a, "b": b,
     }
 
 
@@ -385,216 +385,221 @@ def chile_story():
 
 
 def dingo_story():
+    """The reference's captions, timing and framing. Chile stays paused."""
     beats = []
+    # 0-3.5 s: upside down, then the same wide view the right way up.
     beats.append(beat(
-        "b01_hook", "hook", 0.0, 4.2,
-        [("Look at Australia.", "Look at Australia"),
-         ("Most of it is outback.", "Most of it is outback")],
-        # North-up: Asia along the top, Australia in the lower middle, ocean around it.
-        [[0.0, 134.0, -20.0, 108.0], [1.2, 134.4, -21.5, 96.0], [2.6, 135.0, -24.0, 72.0]],
+        "b01_flip", "hook", 0.0, 3.55,
+        [("Look at Australia", "Look at Australia", 1.55, 2.65),
+         ("that's better", "that's better", 2.65, 3.55)],
+        [[0.0, 136.0, -24.0, 170.0, "glide", 180],
+         [2.15, 136.0, -24.0, 120.0, "glide", 0]],
         {"state": "sat", "fills": [
-            fill("Australia", "#E8873A", 0.4, 4.1, "the country the hook names", 0.34, 0.7),
+            fill("Australia", "#000000", 0.2, 3.4, "the country the opener names", 0.0, 0.2),
         ]},
+        [],
+    ))
+    beats.append(beat(
+        "b02_look", "setup", 3.55, 7.3,
+        [("a closer look", "a closer look", 3.55, 5.3),
+         ("not there", "not there", 5.3, 7.3)],
+        [[0.0, 136.0, -24.0, 120.0, "glide", 0],
+         [2.6, 136.0, -24.0, 120.0, "glide", 0]],
+        {"state": "sat", "fills": []},
+        [],
+    ))
+    beats.append(beat(
+        "b03_fence", "turn", 7.3, 11.2,
+        [("That's a fence", "That's a fence", 7.3, 9.2),
+         ("any fence", "any fence", 9.2, 11.2)],
+        [[0.0, 136.0, -24.0, 120.0], [2.6, 136.0, -24.0, 120.0]],
+        {"state": "sat", "fills": []},
         [
-            {"kind": "label", "text": "AUSTRALIA", "pos": [0.5, 0.62], "fs": 0.72,
-             "a": 1.5, "b": 3.9},
+            {"kind": "loupe", "geo": [145.6, -26.4], "hd": 2.2, "zoom": 4.2,
+             "r": 0.46, "pos": [0.50, 0.40], "desert": True, "arrow": True, "hand": True,
+             "line": [[143.4, -26.45], [147.6, -26.35]],
+             "line_bed": [150, 96, 48], "line_ink": [236, 206, 150],
+             "a": 0.15, "b": 3.8},
         ],
     ))
     beats.append(beat(
-        "b02_find", "setup", 4.2, 9.4,
-        [("Somewhere in that red dirt", "Somewhere in that red dirt"),
-         ("is a fence.", "is a fence"),
-         ("You can see it from above.", "You can see it from above")],
-        # The base map stays wide enough that the continent is still readable
-        # around the glass. The loupe, not the camera, does the magnification.
-        [[0.0, 142.0, -20.0, 52.0], [1.8, 148.0, -25.0, 32.0], [3.6, 149.0, -26.2, 24.0]],
-        {"state": "sat", "fills": [
-            fill("Australia", "#E8873A", -0.4, 5.1, "Australia stays under the search", 0.28, 0.4),
-        ]},
+        "b04_count", "turn", 11.2, 15.7,
+        [("in the world", "in the world", 11.2, 13.05),
+         ("five and a half", "five and a half", 13.05, 15.7)],
+        [[0.9, 138.0, -28.0, 150.0], [2.8, 138.0, -28.0, 150.0]],
+        {"state": "sat", "fills": []},
         [
-            {"kind": "route", "id": "fence_find", "pts": [[148.2, -26.55], [149.8, -26.55]],
-             "col": [255, 255, 255], "w": 0.01, "reveal": 1.4, "a": 1.4, "b": 5.05},
-            {"kind": "loupe", "geo": [149.0, -26.55], "hd": 3.2, "zoom": 2.6, "r": 0.48,
-             "pos": [0.50, 0.44],
-             "line": [[148.15, -26.55], [149.85, -26.55]],
-             "a": 0.35, "b": 5.05},
+            fence_route(0.35, 12.3, reveal=5.2),
+            {"kind": "number", "text": "2,927 km", "sub": "(1,819 mi)",
+             "size_h": 0.030, "col": [255, 214, 32], "pos": [0.40, 0.46],
+             "bracket": True, "a": 1.5, "b": 4.4},
         ],
     ))
     beats.append(beat(
-        "b03_draw", "turn", 9.4, 18.2,
-        [("It crosses three states.", "It crosses three states"),
-         ("Five thousand six hundred fourteen kilometres.", "Five thousand six hundred fourteen kilometres"),
-         ("The longest fence on earth.", "The longest fence on earth")],
-        # pull out to the whole country while the line draws, the way the
-        # reference holds Australia in frame with the live kilometre count
-        # wide enough that Asia sits above Australia, as in the 14 s frame
-        # Australia small enough that Asia, New Zealand and the southern ocean
-        # stay in frame while the line draws, matching the 14 s and 16 s plates.
-        [[0.0, 136.0, -22.0, 78.0], [2.6, 138.0, -24.0, 70.0],
-         [5.2, 140.0, -26.0, 62.0], [7.6, 142.0, -27.0, 48.0]],
+        "b05_states", "payoff", 15.7, 19.6,
+        [("three Australian states", "three Australian states", 15.7, 17.6),
+         ("the distance", "the distance", 17.6, 19.6)],
+        [[0.0, 138.0, -28.0, 150.0], [2.2, 138.0, -28.0, 150.0]],
         {"state": "sat", "fills": [
-            fill("Australia", "#E8873A", -0.4, 8.7, "the land the fence is drawn on", 0.32, 0.5),
+            fill("Australia|Queensland", "#F4F7FB", 0.05, 3.8, "Queensland under the fence", 0.55, 0.35),
+            fill("Australia|New South Wales", "#F4F7FB", 0.15, 3.8, "New South Wales under the fence", 0.55, 0.35),
+            fill("Australia|South Australia", "#F4F7FB", 0.25, 3.8, "South Australia under the fence", 0.50, 0.35),
         ]},
         [
-            # birth 12.0 s, done at 16.0 s: halfway at 14 s is ~2,800 km, matching the frame
-            fence_route(2.6, 7.4, reveal=4.0),
-            # linear, so 14.0 s (2.1 s into the count) reads about 2,900 km
-            # and 16.0 s has already landed on 5,614
-            {"kind": "number", "text": "5,614 km", "count": [0, 5614], "unit": "km",
-             "count_ease": "linear", "dur": 4.0, "sub": "(3,488 mi)", "size_h": 0.042,
-             "col": [255, 214, 48], "pos": [0.46, 0.24], "a": 2.5, "b": 8.3},
-            {"kind": "label", "text": "Queensland", "pos": [0.72, 0.36], "fs": 0.62,
-             "a": 6.0, "b": 8.4},
-            {"kind": "label", "text": "New South Wales", "pos": [0.80, 0.40], "fs": 0.58,
-             "a": 6.4, "b": 8.2},
-            {"kind": "label", "text": "South Australia", "pos": [0.18, 0.32], "fs": 0.58,
-             "a": 6.3, "b": 8.5},
+            {"kind": "number", "text": "5,614 km", "sub": "(3,488 mi)",
+             "size_h": 0.032, "col": [255, 214, 32], "pos": [0.38, 0.42],
+             "bracket": True, "a": 0.1, "b": 3.8},
+            {"kind": "label", "text": "Queensland", "geo": [153.4, -20.2], "fs": 0.42, "a": 0.2, "b": 3.8},
+            {"kind": "label", "text": "New South Wales", "geo": [153.8, -32.4], "fs": 0.40, "a": 0.35, "b": 3.8},
+            {"kind": "label", "text": "South Australia", "geo": [132.4, -29.6], "fs": 0.38, "a": 0.5, "b": 3.8},
         ],
     ))
     beats.append(beat(
-        "b04_scale", "turn", 18.2, 26.0,
-        [("Stretch that fence out.", "Stretch that fence out"),
-         ("It matches London to New York.", "It matches London to New York"),
-         ("One wire, one ocean.", "One wire, one ocean")],
-        # out to the London–New York line, then back: at 22 s the reference
-        # is already on Australia again, with the fence still drawn
-        # the left pane stays on Australia while the split is up; the flight
-        # away only starts once the second camera has gone
-        # The London comparison is the split, not a flight across the globe.
-        # A globe flight was a 289 px/frame spike against the other moves.
-        [[0.0, 136.0, -24.0, 58.0], [2.4, 140.0, -27.5, 36.0],
-         [4.8, 136.5, -25.0, 48.0], [6.8, 137.0, -26.0, 44.0]],
-        {"state": "sat", "fills": [
-            fill("United Kingdom", "#F0C24A", 0.3, 3.2, "London, one end of the comparison", 0.45, 0.5),
-            fill("United States of America", "#7EB6E8", 0.5, 3.2, "New York, the other end", 0.4, 0.5),
-            fill("Australia", "#E8873A", 3.4, 7.7, "back on Australia with the fence still drawn", 0.35, 0.5),
-        ]},
+        "b06_guy", "turn", 19.6, 23.7,
+        [("to New York", "to New York", 19.6, 21.3),
+         ("this guy", "this guy", 21.3, 23.7)],
+        [[2.3, 140.0, -26.0, 52.0], [3.4, 140.0, -26.0, 52.0]],
+        {"state": "sat", "fills": []},
         [
-            {"kind": "split", "seam": 0.50, "side": "right",
-             "right": {"lon": -36.0, "lat": 48.0, "hd": 70.0},
+            {"kind": "split", "seam": 0.52, "side": "right",
+             "right": {"lon": -40.0, "lat": 42.0, "hd": 55.0},
              "measure": [[-0.12, 51.51], [-74.01, 40.71]],
-             "measure_text": "5,585 km", "a": 0.15, "b": 3.2},
-            fence_route(0.0, 7.2, reveal=4.0),
-            {"kind": "number", "text": "5,614 km", "sub": "(3,488 mi)", "size_h": 0.04,
-             "col": [255, 214, 48], "pos": [0.5, 0.16], "a": 3.4, "b": 7.4},
-            {"kind": "prop", "icon": "dingo", "id": "dingo_on_fence",
-             "why": "the animal the fence is there to stop", "h": 0.13,
-             "path": [[141.2, -28.4], [142.4, -29.0]], "span": [0.35, 0.65],
-             "span_fixed": True, "a": 3.35, "b": 5.0},
+             "measure_text": "5,585 km", "a": 0.0, "b": 1.55},
+            {"kind": "prop", "icon": "dingo", "id": "dingo_sil", "why": "this guy",
+             "h": 0.13, "geo": [141.2, -28.6], "silhouette": True, "arrow": True,
+             "static": True, "a": 1.55, "b": 4.0},
         ],
     ))
     beats.append(beat(
-        "b05_speed", "turn", 26.0, 36.2,
-        [("The fence keeps dingoes out.", "The fence keeps dingoes out"),
-         ("A dingo can run sixty.", "A dingo can run sixty"),
-         ("Kilometres an hour.", "Kilometres an hour")],
-        [[0.0, 136.0, -26.0, 32.0, "hard"], [2.2, 137.0, -26.4, 29.0],
-         [4.6, 138.0, -27.0, 26.0], [7.2, 137.2, -26.2, 30.0]],
-        {"state": "blueprint", "fills": []},
+        "b07_blue", "turn", 23.7, 36.0,
+        [("It's a wild dog", "It's a wild dog", 23.7, 25.5),
+         ("of a medium-sized dog", "of a medium-sized dog", 25.5, 27.4),
+         ("speeds of up to", "speeds of up to", 27.4, 29.6),
+         ("per hour", "per hour", 29.6, 31.5),
+         ("were kangaroos", "were kangaroos", 31.5, 33.6),
+         ("and other smaller animals", "and other smaller animals", 33.6, 36.0)],
+        [[0.0, 136.0, -26.0, 40.0, "hard"], [6.0, 136.0, -26.0, 40.0],
+         [10.0, 136.0, -26.0, 40.0]],
+        {"state": "grid", "fills": []},
         [
-            {"kind": "number", "text": "60 km/h", "count": [0, 60], "unit": "km/h",
-             "dur": 2.4, "sub": "A DINGO", "size_h": 0.07,
-             "pos": [0.5, 0.22], "a": 2.2, "b": 8.4},
-            {"kind": "prop", "icon": "dingo", "id": "dingo", "why": "the fence keeps dingoes out",
-             "h": 0.22, "geo": [132.5, -24.8], "static": True, "a": 0.15, "b": 9.6},
-            {"kind": "prop", "icon": "sheep", "id": "sheep", "why": "the stock the fence protects",
-             "h": 0.12, "geo": [147.5, -23.8], "static": True, "land_only": True,
-             "a": 0.35, "b": 2.6},
-            {"kind": "prop", "icon": "kangaroo", "id": "kangaroo", "why": "animals of the outback",
-             "h": 0.26, "geo": [142.5, -29.2], "static": True, "land_only": True,
-             "a": 2.8, "b": 9.8},
-            {"kind": "label", "text": "DINGOES", "pos": [0.28, 0.18], "a": 0.4, "b": 9.8},
-            {"kind": "label", "text": "STOCK", "pos": [0.84, 0.62], "a": 0.6, "b": 3.0},
+            {"kind": "prop", "icon": "dingo", "id": "dingo_stand", "why": "It's a wild dog",
+             "h": 0.42, "pos": [0.50, 0.30], "allow_screen": True, "sticker": True,
+             "a": 0.05, "b": 7.7},
+            {"kind": "prop", "icon": "treadmill", "id": "tread", "why": "speeds of up to",
+             "h": 0.15, "pos": [0.50, 0.56], "allow_screen": True, "sticker": True,
+             "a": 0.2, "b": 7.8},
+            {"kind": "prop", "icon": "dingo_run", "id": "dingo_run", "why": "were kangaroos",
+             "h": 0.32, "pos": [0.24, 0.46], "allow_screen": True, "sticker": True,
+             "a": 7.9, "b": 12.2},
+            {"kind": "prop", "icon": "kangaroo", "id": "roo", "why": "were kangaroos",
+             "h": 0.50, "pos": [0.68, 0.44], "allow_screen": True, "sticker": True,
+             "a": 8.0, "b": 12.2},
         ],
     ))
     beats.append(beat(
-        "b06_built", "setup", 36.2, 46.4,
-        [("Crews built it by hand.", "Crews built it by hand"),
-         ("Stations still stand on it.", "Stations still stand on it"),
-         ("The wire did not arrive finished.", "The wire did not arrive finished")],
-        [[0.0, 141.0, -28.0, 18.0, "hard"], [1.8, 144.0, -27.0, 15.0],
-         [4.0, 147.2, -26.0, 12.0], [6.4, 145.2, -27.4, 16.0], [8.4, 143.0, -28.0, 18.0]],
-        {"state": "sepia", "fills": [
-            fill("Australia", "#C4A574", 0.2, 10.0, "the outback the crews worked", 0.28, 0.7),
-        ]},
+        "b08_coast", "setup", 36.0, 45.6,
+        [("Europeans arrived", "Europeans arrived", 36.0, 37.8),
+         ("something new", "something new", 37.8, 39.6),
+         ("And that", "And that", 39.6, 41.5),
+         ("to the dingo's menu", "to the dingo's menu", 41.5, 43.4),
+         ("weren't happy", "weren't happy", 43.4, 45.6)],
+        [[0.0, 153.2, -31.4, 8.2, "hard"], [4.0, 152.8, -32.2, 7.4],
+         [7.5, 152.6, -32.6, 7.0]],
+        {"state": "sand", "fills": []},
         [
-            fence_route(0.9, 9.2, reveal=4.0),
-            {"kind": "prop", "icon": "truck", "id": "fence_truck",
-             "why": "crews travel the fence as it is built", "h": 0.07,
-             "land_only": True, "span_fixed": True,
-             "path": [[142.0, -28.6], [144.2, -27.2], [146.6, -26.5], [148.8, -26.6]],
-             "a": 1.0, "b": 8.4},
-            {"kind": "prop", "icon": "person_worker", "id": "crew_a", "h": 0.09,
-             "why": "crews built it by hand", "static": True, "land_only": True,
-             "geo": [147.2, -25.2], "a": 0.6, "b": 9.4},
-            {"kind": "prop", "icon": "person_man", "id": "crew_b", "h": 0.085,
-             "why": "crews built it by hand", "static": True, "land_only": True,
-             "geo": [144.6, -24.4], "a": 1.1, "b": 9.4},
+            {"kind": "crowd", "icon": "sheep", "n": 10, "rows": 4, "fig_h": 0.065,
+             "pos": [0.34, 0.46], "a": 0.2, "b": 9.4},
+            {"kind": "prop", "icon": "settler", "id": "settler_a", "why": "Europeans arrived",
+             "h": 0.18, "pos": [0.52, 0.50], "allow_screen": True, "a": 0.3, "b": 9.4},
+            {"kind": "prop", "icon": "settler", "id": "settler_b", "why": "Europeans arrived",
+             "h": 0.16, "pos": [0.60, 0.38], "allow_screen": True, "a": 0.45, "b": 9.4},
+            {"kind": "prop", "icon": "galleon", "id": "ships", "why": "Europeans arrived",
+             "h": 0.22, "pos": [0.82, 0.64], "allow_screen": True, "a": 0.4, "b": 7.2},
         ],
     ))
     beats.append(beat(
-        "b07_heat", "payoff", 46.4, 54.2,
-        [("North of the wire,", "North of the wire"),
-         ("the dingoes stayed.", "the dingoes stayed"),
-         ("The fence was already there.", "The fence was already there")],
-        [[0.0, 134.0, -25.0, 34.0, "hard"], [1.6, 135.0, -25.2, 32.0],
-         [3.4, 136.0, -25.6, 28.0], [5.6, 135.4, -25.2, 30.0]],
-        {"state": "sat", "fills": [
-            fill("Australia", "#E8873A", 0.2, 7.7, "Australia under the heat", 0.3, 0.6),
-        ]},
+        "b09_traps", "turn", 45.6, 51.4,
+        [("with traps", "with traps", 45.6, 48.4),
+         ("but the losses on farms", "but the losses on farms", 48.4, 51.4)],
+        [[0.0, 152.8, -31.8, 7.6, "hard"], [3.0, 153.0, -32.2, 7.0]],
+        {"state": "sand", "fills": []},
         [
-            fence_route(0.0, 7.2, reveal=4.0),
-            {"kind": "danger", "geo": [133.5, -23.5], "r": 0.22, "skull": False,
-             "col": [210, 40, 30], "a": 0.5, "b": 7.5, "grow": 1.1},
-            {"kind": "prop", "icon": "person_worker", "id": "crew_a", "h": 0.08,
-             "why": "the fence was already there", "static": True, "land_only": True,
-             "geo": [146.4, -26.55], "a": -9.6, "b": 5.5},
+            {"kind": "prop", "icon": "settler", "id": "settler_c", "why": "with traps",
+             "h": 0.20, "pos": [0.46, 0.48], "allow_screen": True, "a": 0.05, "b": 5.6},
+            {"kind": "prop", "icon": "settler", "id": "settler_d", "why": "with traps",
+             "h": 0.17, "pos": [0.56, 0.36], "allow_screen": True, "a": 0.15, "b": 5.6},
+            {"kind": "prop", "icon": "trap", "id": "trap_a", "why": "with traps",
+             "h": 0.09, "pos": [0.28, 0.40], "allow_screen": True, "a": 0.2, "b": 5.6},
+            {"kind": "crowd", "icon": "trap", "n": 2, "rows": 1, "fig_h": 0.07,
+             "pos": [0.22, 0.46], "a": 0.25, "b": 5.6},
         ],
     ))
     beats.append(beat(
-        "b08_close", "payoff", 54.2, 62.12,
-        [("The line is still there.", "The line is still there"),
-         ("Five thousand six hundred kilometres.", "Five thousand six hundred kilometres"),
-         ("Of wire across the outback.", "Of wire across the outback")],
-        [[0.0, 140.0, -28.5, 18.0], [3.4, 142.0, -28.0, 22.0]],
-        {"state": "sat", "fills": [
-            fill("Australia", "#E8873A", -0.4, 7.8, "Australia at the close", 0.38, 0.5),
-        ]},
+        "b10_blur", "turn", 51.4, 55.8,
+        [("In some places", "In some places", 51.4, 53.5),
+         ("so they were improved", "so they were improved", 53.5, 55.8)],
+        [[0.0, 141.5, -25.2, 8.0, "hard"], [1.8, 141.8, -25.4, 4.5]],
+        {"state": "sat", "fills": []},
         [
-            fence_route(0.15, 7.4, reveal=4.0),
-            {"kind": "number", "text": "5,614 km", "sub": "STILL STANDING", "size_h": 0.055,
-             "pos": [0.5, 0.14], "a": 0.0, "b": 7.7},
-            {"kind": "label", "text": "STOCK", "geo": [145.5, -30.5], "a": 1.2, "b": 7.5},
-            {"kind": "label", "text": "DINGOES", "geo": [138.0, -24.5], "a": 1.6, "b": 7.5},
+            {"kind": "zoomblur", "strength": 0.88, "pos": [0.5, 0.46], "a": 0.0, "b": 4.3},
+        ],
+    ))
+    beats.append(beat(
+        "b11_sides", "payoff", 55.8, 62.12,
+        [("into one", "into one", 55.8, 57.5),
+         ("with sheep country", "with sheep country", 57.5, 59.3),
+         ("of Australia's", "of Australia's", 59.3, 61.0),
+         ("on the other", "on the other", 61.0, 62.12)],
+        [[0.0, 142.0, -28.0, 72.0, "hard"], [3.2, 142.0, -28.0, 72.0]],
+        {"state": "sat", "fills": []},
+        [
+            {"kind": "route", "id": "dingo_fence_late", "pts": list(reversed(FENCE)),
+             "col": [70, 176, 255], "casing": [255, 255, 255], "w": 0.012,
+             "a": 0.05, "b": 6.2},
+            {"kind": "crowd", "icon": "dingo", "n": 12, "rows": 4, "fig_h": 0.048,
+             "geo": [124.5, -24.5], "a": 0.15, "b": 6.2},
+            {"kind": "crowd", "icon": "dingo", "n": 8, "rows": 3, "fig_h": 0.046,
+             "geo": [132.0, -27.5], "a": 0.25, "b": 6.2},
+            {"kind": "crowd", "icon": "sheep", "n": 12, "rows": 4, "fig_h": 0.046,
+             "geo": [146.5, -28.5], "a": 0.2, "b": 6.2},
+            {"kind": "crowd", "icon": "sheep", "n": 8, "rows": 3, "fig_h": 0.044,
+             "geo": [149.5, -33.0], "a": 0.3, "b": 6.2},
         ],
     ))
     story, tl = pack(
         "dingo_fence_remake",
         "The world's longest fence",
         62.12,
-        {"video": "iZS0b9U9UPs", "duration": 62.12, "words": 160, "wpm": 155,
-         "hard_cuts": 5, "zoom_range_x": 14, "moves_per_10s": 2.4,
-         "wpm_windows": [[0, 138], [5, 126], [10, 102], [15, 108], [20, 102],
-                         [25, 78], [30, 78], [35, 90], [40, 96], [45, 96],
-                         [50, 102], [55, 110], [60, 113]],
-         "cut_times": [26.0, 36.2, 46.4]},
-        {"land": [168, 112, 74], "sea": [26, 88, 112]},
-        ["Australia", "United Kingdom", "United States of America"],
+        {"video": "iZS0b9U9UPs", "duration": 62.12, "words": 90, "wpm": 120,
+         "hard_cuts": 4, "zoom_range_x": 16, "moves_per_10s": 2.6,
+         "wpm_windows": [[0, 90], [5, 100], [10, 90], [15, 80], [20, 90],
+                         [25, 110], [30, 100], [35, 90], [40, 80], [45, 80],
+                         [50, 70], [55, 90], [60, 80]],
+         "cut_times": [23.7, 36.0, 45.6, 51.4]},
+        {"photo": True, "caption_fs": 46,
+         "sea": [36, 98, 111], "land": [120, 110, 70]},
+        ["Australia"],
         beats,
     )
-    # Land-bbox floors measured on the matched stills. A regression that
-    # reframes a beat falls through min_iou.
-    floors = {0: 0.28, 2: 0.65, 8: 0.75, 14: 0.60, 16: 0.72, 22: 0.75,
-              28: 0.28, 32: 0.40, 40: 0.85, 48: 0.72, 52: 0.85, 60: 0.50}
-    # The opening captions are the map and the line. A prop on every one of
-    # them would sit on the wide plate. Later beats bring the animals and crews.
+    story["cam_roll"] = True
     story["prop_density"] = 0
+    story["country_labels"] = False
+    story["projection"] = {"xs": 1.0}
+    # The wide map holds for several seconds in the reference. A long hold
+    # must not walk the camera toward the next key the whole time.
+    story["cam_policy"] = {"long_hold_s": 16.0, "sub_gap_s": 8.0}
+    story["cam_drift"] = False
+    pairs = [
+        (0, True), (3, True), (8, False), (14, True), (16, True), (22, True),
+        (28, False), (32, False), (41, False), (46, False), (52, False), (60, True),
+    ]
     story["framing"] = [
         {"ref": f"ref_stills/t{t:05.2f}.jpg", "ours": f"ours/t{t:05.2f}.jpg",
-         "min_iou": floors[t]}
-        for t in (0, 2, 8, 14, 16, 22, 28, 32, 40, 48, 52, 60)
+         "map": is_map, "min_iou": 0.70 if is_map else 0.0, "min_edge": 0.04}
+        for t, is_map in pairs
     ]
     return story, tl
+
 
 
 def pack(eid, title, total, ref, grade, subjects, beats):

@@ -20,10 +20,10 @@ TEXT_KINDS = {"wordmark", "label", "display", "chip", "number", "capital", "quot
 KINDS = TEXT_KINDS | {
     "flag_card", "hex_badge", "prop", "blast", "eyes", "crowd", "route", "measure",
     "danger", "flash", "inset", "archive", "pulse", "gauge", "pipeline",
-    "pathtext", "loupe", "split", "world_card",
+    "pathtext", "loupe", "split", "world_card", "zoomblur",
 }
 PLATE_STATES = {"sat", "night", "pastel", "flash", "inverse", "satellite",
-                "blueprint", "sepia", "dark"}
+                "blueprint", "sepia", "dark", "grid", "sand"}
 CUT_EASES = {"cut", "hard"}
 MAX_CAPTION_WORDS = 6
 MAX_CLAUSE_S = 3.5
