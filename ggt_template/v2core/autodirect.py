@@ -453,5 +453,8 @@ def compile_story(story, tl):
     if cfg.get("number_clear", True):
         import number_clear
         number_clear.pass_number_clear(s, tl, log)
+    if cfg.get("persist", True):
+        import stage
+        stage.pass_persist(s, tl, log)
     s["_autodirect"] = log
     return s

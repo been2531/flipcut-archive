@@ -1,0 +1,1121 @@
+{
+ "id": "gibraltar_british_remake",
+ "title": "Why the rock at Gibraltar is British",
+ "format": "60s",
+ "cam_range": "authored",
+ "time_aligned": false,
+ "prop_density": 0,
+ "autodirect": {
+  "props": false,
+  "cover": false,
+  "numbers": true,
+  "gaps": true,
+  "persist": true
+ },
+ "subjects": [
+  "Spain",
+  "Gibraltar",
+  "United Kingdom"
+ ],
+ "projection": {
+  "xs": 1.2
+ },
+ "grade": {
+  "land": [
+   120,
+   104,
+   78
+  ],
+  "sea": [
+   36,
+   96,
+   128
+  ]
+ },
+ "audio_first": {
+  "voice": null,
+  "note": "silent timeline, authored by hand"
+ },
+ "ref_stats": {
+  "video": "oGrW_SVy-UI",
+  "wpm": 150,
+  "hard_cuts": 4,
+  "zoom_range_x": 80,
+  "time_aligned": false,
+  "note": "shot list from the half-second contact sheets; portrait cutaways omitted",
+  "wpm_windows": [
+   [
+    0.0,
+    150
+   ],
+   [
+    5.0,
+    150
+   ],
+   [
+    10.0,
+    150
+   ],
+   [
+    15.0,
+    150
+   ],
+   [
+    20.0,
+    150
+   ],
+   [
+    25.0,
+    150
+   ],
+   [
+    30.0,
+    150
+   ],
+   [
+    35.0,
+    150
+   ]
+  ],
+  "duration": 35.509,
+  "words": 80
+ },
+ "cam_policy": {
+  "long_hold_s": 5.5,
+  "sub_gap_s": 2.4,
+  "burst_max": 1.15,
+  "target_dv": 2.2
+ },
+ "beats": [
+  {
+   "id": "g01_spain",
+   "role": "hook",
+   "say": "Spain fills the frame. One rock sits at its tip.",
+   "clauses": [
+    {
+     "say": "Spain fills the frame.",
+     "cap": "Spain fills the frame"
+    },
+    {
+     "say": "One rock sits at its tip.",
+     "cap": "a rock at its tip"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -3.8,
+      40.0,
+      12.0
+     ],
+     [
+      2.011,
+      -4.8,
+      37.6,
+      6.2
+     ],
+     [
+      4.022,
+      -5.3,
+      36.5,
+      3.4
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Spain",
+      "col": "#E07A2F",
+      "a": 0.15,
+      "b": 6.5,
+      "alpha": 0.5,
+      "ease": 0.85,
+      "why": "the opening line is about Spain"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Spain",
+     "region": "Spain",
+     "a": 0.35,
+     "b": 4.082
+    }
+   ],
+   "t_hint": [
+    0.08,
+    4.182
+   ]
+  },
+  {
+   "id": "g02_rock",
+   "role": "setup",
+   "say": "That rock is Gibraltar, and the flag on it is British.",
+   "clauses": [
+    {
+     "say": "That rock is Gibraltar,",
+     "cap": "that rock is Gibraltar"
+    },
+    {
+     "say": "and the flag on it is British.",
+     "cap": "the flag is British"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -5.45,
+      36.15,
+      1.5
+     ],
+     [
+      2.0,
+      -5.38,
+      36.14,
+      0.55
+     ],
+     [
+      3.8,
+      -5.35,
+      36.14,
+      0.32
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": [
+       [
+        [
+         -5.372,
+         36.178
+        ],
+        [
+         -5.358,
+         36.17
+        ],
+        [
+         -5.348,
+         36.152
+        ],
+        [
+         -5.344,
+         36.132
+        ],
+        [
+         -5.35,
+         36.124
+        ],
+        [
+         -5.362,
+         36.136
+        ],
+        [
+         -5.372,
+         36.162
+        ]
+       ]
+      ],
+      "name": "Gibraltar",
+      "col": "#D23B32",
+      "a": 0.35,
+      "b": 5.0,
+      "alpha": 0.72,
+      "ease": 0.6,
+      "why": "the line names the rock; the atlas ring is too coarse at this zoom"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -5.308,
+       36.14
+      ],
+      [
+       -5.3125,
+       36.1556
+      ],
+      [
+       -5.3249,
+       36.1681
+      ],
+      [
+       -5.343,
+       36.1751
+      ],
+      [
+       -5.363,
+       36.1751
+      ],
+      [
+       -5.3811,
+       36.1681
+      ],
+      [
+       -5.3935,
+       36.1556
+      ],
+      [
+       -5.398,
+       36.14
+      ],
+      [
+       -5.3935,
+       36.1244
+      ],
+      [
+       -5.3811,
+       36.1119
+      ],
+      [
+       -5.363,
+       36.1049
+      ],
+      [
+       -5.343,
+       36.1049
+      ],
+      [
+       -5.3249,
+       36.1119
+      ],
+      [
+       -5.3125,
+       36.1244
+      ],
+      [
+       -5.308,
+       36.14
+      ]
+     ],
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "dash": [
+      10,
+      8
+     ],
+     "w": 0.003,
+     "reveal": 1.4,
+     "a": 0.3,
+     "b": 4.474
+    },
+    {
+     "kind": "label",
+     "text": "Gibraltar",
+     "geo": [
+      -5.55,
+      36.22
+     ],
+     "a": 0.7,
+     "b": 4.474
+    },
+    {
+     "kind": "prop",
+     "icon": "flag:GB",
+     "geo": [
+      -5.48,
+      36.22
+     ],
+     "h": 0.11,
+     "sea": true,
+     "persist": "flag-gb",
+     "a": 1.1,
+     "b": 4.474
+    }
+   ],
+   "t_hint": [
+    4.442,
+    8.936
+   ]
+  },
+  {
+   "id": "g03_claim",
+   "role": "setup",
+   "say": "Spain has asked for it back ever since.",
+   "clauses": [
+    {
+     "say": "Spain has asked for it back",
+     "cap": "Spain has asked"
+    },
+    {
+     "say": "ever since.",
+     "cap": "ever since"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -5.5,
+      36.2,
+      1.6
+     ],
+     [
+      2.2,
+      -5.55,
+      36.25,
+      2.2
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": [
+       [
+        [
+         -5.372,
+         36.178
+        ],
+        [
+         -5.358,
+         36.17
+        ],
+        [
+         -5.348,
+         36.152
+        ],
+        [
+         -5.344,
+         36.132
+        ],
+        [
+         -5.35,
+         36.124
+        ],
+        [
+         -5.362,
+         36.136
+        ],
+        [
+         -5.372,
+         36.162
+        ]
+       ]
+      ],
+      "name": "Gibraltar",
+      "col": "#D23B32",
+      "a": -0.2,
+      "b": 4.5,
+      "alpha": 0.7,
+      "why": "the rock stays marked from the previous beat"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "flag:ES",
+     "geo": [
+      -5.7,
+      36.28
+     ],
+     "h": 0.12,
+     "sea": true,
+     "persist": "flag-es",
+     "a": 0.2,
+     "b": 3.563
+    },
+    {
+     "kind": "prop",
+     "icon": "flag:GB",
+     "geo": [
+      -5.22,
+      36.08
+     ],
+     "h": 0.12,
+     "sea": true,
+     "persist": "flag-gb",
+     "a": 0.0,
+     "b": 3.563
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -5.68,
+       36.26
+      ],
+      [
+       -5.52,
+       36.22
+      ],
+      [
+       -5.38,
+       36.16
+      ]
+     ],
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "head": true,
+     "reveal": 1.3,
+     "w": 0.0035,
+     "a": 0.35,
+     "b": 3.563
+    }
+   ],
+   "t_hint": [
+    9.196,
+    12.779
+   ]
+  },
+  {
+   "id": "g04_year",
+   "role": "turn",
+   "say": "British troops took the rock in seventeen oh four.",
+   "clauses": [
+    {
+     "say": "British troops took the rock",
+     "cap": "British troops took it"
+    },
+    {
+     "say": "in seventeen oh four.",
+     "cap": "in seventeen oh four"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -5.45,
+      36.18,
+      2.4
+     ],
+     [
+      2.3,
+      -5.4,
+      36.16,
+      1.8
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sepia",
+    "fills": [
+     {
+      "region": [
+       [
+        [
+         -5.372,
+         36.178
+        ],
+        [
+         -5.358,
+         36.17
+        ],
+        [
+         -5.348,
+         36.152
+        ],
+        [
+         -5.344,
+         36.132
+        ],
+        [
+         -5.35,
+         36.124
+        ],
+        [
+         -5.362,
+         36.136
+        ],
+        [
+         -5.372,
+         36.162
+        ]
+       ]
+      ],
+      "name": "Gibraltar",
+      "col": "#D23B32",
+      "a": -0.2,
+      "b": 4.5,
+      "alpha": 0.65,
+      "why": "the rock stays marked under the year"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "1704",
+     "sub": "THE ROCK FALLS",
+     "count": true,
+     "count_dur": 0.9,
+     "size_h": 0.1,
+     "pos": [
+      0.5,
+      0.18
+     ],
+     "a": 0.25,
+     "b": 3.69
+    },
+    {
+     "kind": "prop",
+     "icon": "flag:GB",
+     "geo": [
+      -5.3,
+      36.08
+     ],
+     "h": 0.1,
+     "sea": true,
+     "persist": "flag-gb",
+     "a": 0.0,
+     "b": 3.69
+    }
+   ],
+   "t_hint": [
+    13.039,
+    16.749
+   ]
+  },
+  {
+   "id": "g05_lane",
+   "role": "turn",
+   "say": "Ships still have to thread the strait. It is only fourteen kilometres wide.",
+   "clauses": [
+    {
+     "say": "Ships still have to thread the strait.",
+     "cap": "ships thread the strait"
+    },
+    {
+     "say": "It is only fourteen kilometres wide.",
+     "cap": "fourteen kilometres wide"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.15,
+      -5.6,
+      36.15,
+      3.6,
+      "hard"
+     ],
+     [
+      2.2,
+      -5.5,
+      36.08,
+      2.6
+     ],
+     [
+      4.4,
+      -5.45,
+      36.05,
+      2.2
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Spain",
+      "col": "#E07A2F",
+      "a": 0.2,
+      "b": 6.0,
+      "alpha": 0.4,
+      "ease": 0.6
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -6.4,
+       36.22
+      ],
+      [
+       -5.9,
+       35.95
+      ],
+      [
+       -5.45,
+       35.9
+      ],
+      [
+       -5.05,
+       36.02
+      ],
+      [
+       -4.55,
+       36.28
+      ]
+     ],
+     "col": [
+      64,
+      168,
+      214
+     ],
+     "style": "pipe",
+     "flow": true,
+     "reveal": 2.6,
+     "sea": true,
+     "rider": "warship",
+     "rider_h": 0.045,
+     "ride": "cruise",
+     "ride_speed": 0.08,
+     "endpoints": true,
+     "stations": [
+      {
+       "lon": -6.4,
+       "lat": 36.22
+      },
+      {
+       "lon": -5.45,
+       "lat": 35.9
+      },
+      {
+       "lon": -4.55,
+       "lat": 36.28
+      }
+     ],
+     "persist": "lane",
+     "a": 0.2,
+     "b": 5.258
+    },
+    {
+     "kind": "measure",
+     "pts": [
+      [
+       -5.6,
+       36.02
+      ],
+      [
+       -5.47,
+       35.9
+      ]
+     ],
+     "text": "14 km",
+     "caliper": true,
+     "w": 0.003,
+     "a": 1.6,
+     "b": 5.258
+    }
+   ],
+   "t_hint": [
+    17.009,
+    22.287
+   ]
+  },
+  {
+   "id": "g06_treaty",
+   "role": "turn",
+   "say": "A treaty in seventeen thirteen left the rock with Britain.",
+   "clauses": [
+    {
+     "say": "A treaty in seventeen thirteen",
+     "cap": "a treaty, seventeen thirteen"
+    },
+    {
+     "say": "left the rock with Britain.",
+     "cap": "left with Britain"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -5.5,
+      36.12,
+      2.8
+     ],
+     [
+      2.4,
+      -5.42,
+      36.12,
+      2.2
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sepia"
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -6.4,
+       36.22
+      ],
+      [
+       -5.9,
+       35.95
+      ],
+      [
+       -5.45,
+       35.9
+      ],
+      [
+       -5.05,
+       36.02
+      ],
+      [
+       -4.55,
+       36.28
+      ]
+     ],
+     "col": [
+      64,
+      168,
+      214
+     ],
+     "flow": true,
+     "sea": true,
+     "reveal": 0,
+     "rider": "warship",
+     "rider_h": 0.045,
+     "ride": "cruise",
+     "ride_speed": 0.08,
+     "persist": "lane",
+     "a": 0.0,
+     "b": 4.082
+    },
+    {
+     "kind": "number",
+     "text": "1713",
+     "sub": "THE TREATY",
+     "count": true,
+     "count_dur": 0.8,
+     "size_h": 0.09,
+     "pos": [
+      0.5,
+      0.17
+     ],
+     "a": 0.3,
+     "b": 4.082
+    },
+    {
+     "kind": "prop",
+     "icon": "flag:GB",
+     "geo": [
+      -5.22,
+      36.18
+     ],
+     "h": 0.1,
+     "sea": true,
+     "persist": "flag-gb",
+     "a": 0.4,
+     "b": 4.082
+    }
+   ],
+   "t_hint": [
+    22.547,
+    26.649
+   ]
+  },
+  {
+   "id": "g07_siege",
+   "role": "payoff",
+   "say": "Spain besieged it for years. The ships waited. The rock held.",
+   "clauses": [
+    {
+     "say": "Spain besieged it for years.",
+     "cap": "Spain besieged it"
+    },
+    {
+     "say": "The ships waited.",
+     "cap": "the ships waited"
+    },
+    {
+     "say": "The rock held.",
+     "cap": "the rock held"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -5.38,
+      36.12,
+      0.85,
+      "hard"
+     ],
+     [
+      2.0,
+      -5.35,
+      36.13,
+      0.42
+     ],
+     [
+      4.0,
+      -5.34,
+      36.14,
+      0.3
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Spain",
+      "col": "#E07A2F",
+      "a": 0.1,
+      "b": 6.0,
+      "alpha": 0.42,
+      "ease": 0.5
+     },
+     {
+      "region": [
+       [
+        [
+         -5.372,
+         36.178
+        ],
+        [
+         -5.358,
+         36.17
+        ],
+        [
+         -5.348,
+         36.152
+        ],
+        [
+         -5.344,
+         36.132
+        ],
+        [
+         -5.35,
+         36.124
+        ],
+        [
+         -5.362,
+         36.136
+        ],
+        [
+         -5.372,
+         36.162
+        ]
+       ]
+      ],
+      "name": "Gibraltar",
+      "col": "#D23B32",
+      "a": 0.3,
+      "b": 6.0,
+      "alpha": 0.7,
+      "ease": 0.5,
+      "why": "the siege beat is about the rock"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -5.5,
+       36.06
+      ],
+      [
+       -5.42,
+       36.09
+      ],
+      [
+       -5.32,
+       36.07
+      ],
+      [
+       -5.3,
+       36.0
+      ],
+      [
+       -5.42,
+       35.96
+      ]
+     ],
+     "col": [
+      220,
+      70,
+      60
+     ],
+     "dash": [
+      14,
+      10
+     ],
+     "reveal": 2.2,
+     "flow": true,
+     "sea": true,
+     "rider": "warship",
+     "rider_h": 0.04,
+     "ride": "cruise",
+     "ride_speed": 0.1,
+     "endpoints": true,
+     "stations": [
+      {
+       "lon": -5.5,
+       "lat": 36.06
+      },
+      {
+       "lon": -5.32,
+       "lat": 36.07
+      },
+      {
+       "lon": -5.42,
+       "lat": 35.96
+      }
+     ],
+     "a": 0.2,
+     "b": 4.653
+    },
+    {
+     "kind": "label",
+     "text": "The great siege",
+     "geo": [
+      -5.55,
+      36.22
+     ],
+     "a": 0.8,
+     "b": 4.653
+    }
+   ],
+   "t_hint": [
+    26.909,
+    31.582
+   ]
+  },
+  {
+   "id": "g08_still",
+   "role": "payoff",
+   "say": "Three centuries on, the rock is still British.",
+   "clauses": [
+    {
+     "say": "Three centuries on,",
+     "cap": "three centuries on"
+    },
+    {
+     "say": "the rock is still British.",
+     "cap": "still British"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -5.4,
+      36.12,
+      1.4
+     ],
+     [
+      2.2,
+      -5.36,
+      36.13,
+      0.7
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Spain",
+      "col": "#E07A2F",
+      "a": -0.2,
+      "b": 4.8,
+      "alpha": 0.4
+     },
+     {
+      "region": [
+       [
+        [
+         -5.372,
+         36.178
+        ],
+        [
+         -5.358,
+         36.17
+        ],
+        [
+         -5.348,
+         36.152
+        ],
+        [
+         -5.344,
+         36.132
+        ],
+        [
+         -5.35,
+         36.124
+        ],
+        [
+         -5.362,
+         36.136
+        ],
+        [
+         -5.372,
+         36.162
+        ]
+       ]
+      ],
+      "name": "Gibraltar",
+      "col": "#D23B32",
+      "a": -0.2,
+      "b": 4.8,
+      "alpha": 0.75,
+      "why": "the closing line is still about the rock"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "flag:GB",
+     "geo": [
+      -5.47,
+      36.2
+     ],
+     "h": 0.13,
+     "sea": true,
+     "persist": "flag-gb",
+     "a": 0.15,
+     "b": 3.297
+    },
+    {
+     "kind": "label",
+     "text": "Gibraltar",
+     "geo": [
+      -5.22,
+      36.08
+     ],
+     "a": 0.4,
+     "b": 3.297
+    },
+    {
+     "kind": "display",
+     "text": "Still British",
+     "size_h": 0.05,
+     "pos": [
+      0.5,
+      0.2
+     ],
+     "a": 0.6,
+     "b": 3.297
+    }
+   ],
+   "t_hint": [
+    31.842,
+    35.159
+   ]
+  }
+ ],
+ "total_hint": 35.509
+}

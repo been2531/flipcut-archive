@@ -197,3 +197,25 @@
 - beat `tts` — pronunciation respelling with the same words as `say` (`Seoul` -> `Soul`); captions/alignment keep `say`.
 - Alignment: Whisper digits the script spells out (`230` vs `two hundred and thirty`) are expanded before matching,
   and when the long-form pass matches < 90 % of words, takes are transcribed one by one and the better alignment wins.
+
+## Staged devices (`v2core/stage.py`)
+
+A prop, a route and a fill each have an entrance, a hold and an exit. These fields are optional and generic — they are how a remake keeps a ship on the water and a line drawing on, and every episode may use them.
+
+| Field | On | Meaning |
+|---|---|---|
+| `reveal` | route | Seconds to draw the line, ease-out. `0` means the line is already there. |
+| `rider`, `rider_h`, `ride`, `ride_speed` | route | A 3D prop travels the path. `ride: "head"` stays on the tip; `"cruise"` loops after the line finishes. |
+| `sea` | route or prop | Keep the sample on water (`stage.sea_point`). Ship icons on a prop do this even without the flag. |
+| `flow` | route | Chevrons march along the drawn portion. |
+| `style: "pipe"` | route | Casing plus a bright bore — a pipeline, not one mesh. |
+| `stations` | route | `[{lon, lat}]` light up as the head reaches them, in order. |
+| `endpoints` | route | Discs at the first vertex when drawing starts and the last when it arrives. |
+| `persist` | any overlay | Shared id. `stage.pass_persist` (from the story compiler) copies the first copy's absolute `born` onto later copies and sets `enter: "hold"`, so a cut does not fade or bounce the device again. |
+| `count`, `count_dur` | number | Digits ease from 0 to the authored value. |
+| `ease` | fill | Seconds to reach `alpha` (default 0.62, ease-out). |
+| `caliper` | measure | Tick marks at both ends of the span (the factory strait caliper). |
+
+Paint order is line, then props, then the rider, then type, so a route cannot cover the label that names it.
+
+QC (`v2core/stage_qc.py`, called from `qc_v2.main`): `COUNT_EASE`, `SEA_CLEAR`, `ROUTE_RIDER`, `INFRA_DRAW`, `STAGE_PERSIST`.

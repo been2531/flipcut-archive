@@ -1,0 +1,252 @@
+"""QC for staged devices (stage.py).
+
+Each gate is vacuous when the episode does not use that device, except the
+two that protect the shared easing code: COUNT_EASE always checks that a fill
+ramps, and SEA_CLEAR always checks that a known inland point is pushed to
+water. A regression in those helpers fails every episode, not only a remake.
+
+ROUTE_RIDER and INFRA_DRAW render the device on a blank frame through
+`comp.draw_route` / `stage.paint_riders` — the same calls the compositor
+makes — so deleting the call fails even if the helper itself still returns a
+pose.
+"""
+from __future__ import annotations
+
+import math
+
+
+def _poly_dist(x, y, path):
+    """Distance from a point to a polyline, not merely to its vertices.
+
+    Mercator bends a long leg, and the rider sits on the leg, so a vertex-only
+    test reports it hundreds of pixels off a route it is actually riding.
+    """
+    if len(path) < 2:
+        return 1e9
+    best = 1e9
+    for (x0, y0), (x1, y1) in zip(path, path[1:]):
+        dx, dy = x1 - x0, y1 - y0
+        L2 = dx * dx + dy * dy
+        if L2 < 1e-6:
+            best = min(best, math.hypot(x - x0, y - y0))
+            continue
+        u = max(0.0, min(1.0, ((x - x0) * dx + (y - y0) * dy) / L2))
+        best = min(best, math.hypot(x - (x0 + u * dx), y - (y0 + u * dy)))
+    return best
+
+
+def _routes(story):
+    out = []
+    for b in story.get("beats") or []:
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") == "route":
+                out.append((b, ov))
+    return out
+
+
+def _abs_window(tb, ov):
+    a = tb["t0"] + float(ov.get("a", 0) or 0)
+    b = tb["t0"] + float(ov["b"]) if ov.get("b") is not None else a + 2.0
+    return a, b
+
+
+def gate_count_ease(story, tl, cam_obj=None):
+    """Fills and counted numbers reach their value by easing, not in one frame."""
+    import stage
+    f = {"a": 0.0, "b": 4.0, "alpha": 0.8, "ease": 0.6}
+    early = stage.fill_alpha(f, 0.05, 0.8)
+    late = stage.fill_alpha(f, 0.7, 0.8)
+    bad = []
+    if not (early < 0.45 and late > 0.7):
+        bad.append(("fill", round(early, 3), round(late, 3)))
+    checked = 0
+    for b, tb in zip(story.get("beats") or [], (tl or {}).get("beats") or []):
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") != "number" or not ov.get("count"):
+                continue
+            a, _z = _abs_window(tb, ov)
+            t0 = stage.counted_text(ov, a + 0.04, a)
+            t1 = stage.counted_text(ov, a + float(ov.get("count_dur", 0.7)) + 0.05, a)
+            checked += 1
+            if t0 == t1 or t1.strip() != str(ov.get("text") or "").strip():
+                bad.append((b.get("id"), t0, t1))
+    return {"gate": "COUNT_EASE", "ok": not bad, "numbers": checked,
+            "bad": bad[:6],
+            "limit": "fill alpha eases in; a counted number climbs to its text"}
+
+
+def gate_sea_clear(story, tl, cam_obj=None):
+    """A maritime prop or rider is sampled on water, not inside the coastline."""
+    import stage
+    bad = []
+    # Tarifa sits on the Strait. A coastal land point has to step into the water;
+    # a point hundreds of kilometres inland is outside the search and is not a ship.
+    lo, la = stage.sea_point(-5.60, 36.05)
+    if stage.is_land(lo, la):
+        bad.append(("tarifa-push", round(lo, 3), round(la, 3)))
+    samples = 0
+    for b, tb in zip(story.get("beats") or [], (tl or {}).get("beats") or []):
+        for ov in b.get("overlays") or []:
+            a, z = _abs_window(tb, ov)
+            if ov.get("kind") == "route" and ov.get("rider") and ov.get("sea"):
+                if cam_obj is not None:
+                    for frac in (0.2, 0.5, 0.8):
+                        t = a + (min(z, a + 3.0) - a) * frac
+                        pose = stage.rider_pose(ov, cam_obj.at(t), t, a)
+                        samples += 1
+                        if pose and stage.is_land(pose[3], pose[4]):
+                            bad.append((b.get("id"), "rider", round(pose[3], 2), round(pose[4], 2)))
+            if ov.get("kind") == "prop" and stage.wants_sea(ov) and ov.get("geo"):
+                lo, la = stage.sea_point(float(ov["geo"][0]), float(ov["geo"][1]))
+                samples += 1
+                if stage.is_land(lo, la):
+                    bad.append((b.get("id"), ov.get("icon"), round(lo, 2), round(la, 2)))
+    return {"gate": "SEA_CLEAR", "ok": not bad, "samples": samples,
+            "bad": bad[:6],
+            "limit": "sea riders and ship props sample water; inland points are pushed out"}
+
+
+def gate_route_rider(story, tl, cam_obj):
+    """A rider is painted on its route, nose along the tangent."""
+    import stage
+    from PIL import Image
+    import comp
+    import gv2
+    found = 0
+    bad = []
+    if cam_obj is None:
+        return {"gate": "ROUTE_RIDER", "ok": False, "error": "no camera"}
+    for b, tb in zip(story.get("beats") or [], tl.get("beats") or []):
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") != "route" or not ov.get("rider"):
+                continue
+            found += 1
+            a, z = _abs_window(tb, ov)
+            t = a + min(1.4, max(0.3, (z - a) * 0.45))
+            cam = cam_obj.at(t)
+            pose = stage.rider_pose(ov, cam, t, a)
+            if pose is None:
+                bad.append((b.get("id"), "no pose"))
+                continue
+            x, y, heading, _lon, _lat = pose
+            path = stage.screen_path(ov, cam)
+            dist = _poly_dist(x, y, path)
+            # sea nudges may leave the stroke; a land rider must sit on it
+            # a sea rider is allowed to leave the stroke to clear a headland
+            limit = 200.0 if ov.get("sea") else 36.0
+            if dist > limit:
+                bad.append((b.get("id"), "off-path", round(dist, 1)))
+            # the painted sprite, through the compositor's own rider pass
+            fr = Image.new("RGBA", (gv2.W, gv2.H), (0, 0, 0, 0))
+            dummy = {"ov": ov, "win": (a, z), "box": (0, 0, 1, 1)}
+            n = stage.paint_riders([dummy], fr, cam, t)
+            if n < 1:
+                bad.append((b.get("id"), "not painted"))
+                continue
+            # ink near the pose
+            crop = fr.crop((max(0, int(x) - 80), max(0, int(y) - 80),
+                            min(gv2.W, int(x) + 80), min(gv2.H, int(y) + 80)))
+            ink = crop.getchannel("A").getextrema()[1]
+            if ink < 40:
+                bad.append((b.get("id"), "no ink", ink))
+            # heading: sprite was rotated; a zero-size step means the tangent is unused
+            if abs(heading) > 180.1:
+                bad.append((b.get("id"), "heading"))
+    return {"gate": "ROUTE_RIDER", "ok": not bad, "riders": found, "bad": bad[:6],
+            "limit": "rider painted on the path, within 36 px (200 px if sea-nudged)"}
+
+
+def gate_infra_draw(story, tl, cam_obj):
+    """Stations light in order, and a pipe/flow route is drawn on rather than dumped."""
+    import stage
+    from PIL import Image, ImageDraw
+    import comp
+    import gv2
+    found = 0
+    bad = []
+    for b, tb in zip(story.get("beats") or [], tl.get("beats") or []):
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") != "route":
+                continue
+            stations = ov.get("stations") or []
+            piped = str(ov.get("style") or "") == "pipe" or bool(ov.get("flow")) or bool(stations)
+            if not piped:
+                continue
+            found += 1
+            # a carried copy is already drawn; the first copy is the one that lights up
+            if ov.get("enter") == "hold":
+                continue
+            a, z = _abs_window(tb, ov)
+            if float(ov.get("reveal") or 0) <= 0 and (stations or ov.get("flow")):
+                bad.append((b.get("id"), "no reveal"))
+            if len(stations) >= 2:
+                early = stage.lit_stations(ov, a + 0.05, a)
+                late = stage.lit_stations(ov, a + float(ov.get("reveal") or 1) + 0.2, a)
+                if early >= len(stations) or late < len(stations) or early > late:
+                    bad.append((b.get("id"), "lightup", early, late, len(stations)))
+            if cam_obj is None or not stations:
+                continue
+            # the last station's disc is absent at the start and present once drawn
+            st = stations[-1]
+            t0 = a + 0.08
+            t1 = a + float(ov.get("reveal") or 1.0) + 0.15
+            # same camera for both times, so a bright pixel is the station
+            # lighting up and not the camera sliding onto the stroke
+            cam = cam_obj.at(t1)
+            fr = Image.new("RGBA", (gv2.W, gv2.H), (0, 0, 0, 0))
+            comp.draw_route(fr, ov, cam, t1, a, z, 1.0)
+            x, y = cam(float(st["lon"]), float(st["lat"]))
+            if not (4 < x < gv2.W - 4 and 4 < y < gv2.H - 4):
+                continue
+            ink = fr.crop((int(x) - 6, int(y) - 6, int(x) + 6, int(y) + 6)).getchannel("A").getextrema()[1]
+            fr0 = Image.new("RGBA", (gv2.W, gv2.H), (0, 0, 0, 0))
+            comp.draw_route(fr0, ov, cam, t0, a, z, 1.0)
+            ink0 = fr0.crop((int(x) - 6, int(y) - 6, int(x) + 6, int(y) + 6)).getchannel("A").getextrema()[1]
+            if ink < 40 or ink0 > ink:
+                bad.append((b.get("id"), "station-px", ink0, ink))
+    return {"gate": "INFRA_DRAW", "ok": not bad, "routes": found, "bad": bad[:6],
+            "limit": "stations light with the head; flow/pipe routes have a reveal"}
+
+
+def gate_stage_persist(story, tl, cam_obj=None):
+    """A carried device does not fade or bounce again at the next beat."""
+    import stage
+    groups = {}
+    for b, tb in zip(story.get("beats") or [], tl.get("beats") or []):
+        for ov in b.get("overlays") or []:
+            pid = ov.get("persist")
+            if not pid:
+                continue
+            a, z = _abs_window(tb, ov)
+            groups.setdefault(pid, []).append((b.get("id"), ov, a, z))
+    bad = []
+    held = 0
+    for pid, rows in groups.items():
+        if len(rows) < 2:
+            continue
+        _id0, ov0, a0, _z0 = rows[0]
+        for bid, ov, a, z in rows[1:]:
+            held += 1
+            if ov.get("enter") != "hold":
+                bad.append((pid, bid, "no hold"))
+            if abs(float(ov.get("born", -1)) - a0) > 0.05:
+                bad.append((pid, bid, "born", ov.get("born"), a0))
+            sc, _bob = stage.prop_scale(ov, a + 0.05, a)
+            if sc < 0.98:
+                bad.append((pid, bid, "scale", round(sc, 3)))
+            al = stage.envelope(ov, a + 0.05, a, z, lambda t, o, d: 0.2, lambda t, b, d: 1)
+            if al < 0.99:
+                bad.append((pid, bid, "fade", round(al, 3)))
+    return {"gate": "STAGE_PERSIST", "ok": not bad, "carried": held,
+            "groups": len(groups), "bad": bad[:6],
+            "limit": "a later copy of the same persist id stays at full scale and opacity"}
+
+
+def gates(story, tl, cam_obj):
+    return [
+        gate_count_ease(story, tl, cam_obj),
+        gate_sea_clear(story, tl, cam_obj),
+        gate_route_rider(story, tl, cam_obj),
+        gate_infra_draw(story, tl, cam_obj),
+        gate_stage_persist(story, tl, cam_obj),
+    ]

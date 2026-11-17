@@ -443,6 +443,79 @@
    "endpoint": "https://tiles.maps.eox.at/wmts/1.0.0/",
    "licence": "Sentinel-2 cloudless by EOX (CC BY 4.0)",
    "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "gib_strait",
+   "z": 8,
+   "bbox": [
+    -8.4,
+    34.6,
+    -3.6,
+    37.8
+   ],
+   "file": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/gib_strait.jpg",
+   "land_mask": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/gib_strait_land.png",
+   "wp": 65536,
+   "ox": 31239,
+   "oy": 25325,
+   "w": 874,
+   "h": 722,
+   "ppd_lat": 225.59281008606007,
+   "layer": "BlueMarble_ShadedRelief_Bathymetry",
+   "source": "gibs",
+   "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/",
+   "licence": "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "gib_rock",
+   "z": 12,
+   "bbox": [
+    -5.72,
+    35.94,
+    -5.02,
+    36.36
+   ],
+   "src": "eox",
+   "layer": "s2cloudless-2020_3857",
+   "fill_from": "gib_strait",
+   "file": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/gib_rock.jpg",
+   "land_mask": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/gib_rock_land.png",
+   "wp": 1048576,
+   "ox": 507627,
+   "oy": 410462,
+   "w": 2039,
+   "h": 1515,
+   "ppd_lat": 3607.1824495540714,
+   "source": "eox",
+   "endpoint": "https://tiles.maps.eox.at/wmts/1.0.0/",
+   "licence": "Sentinel-2 cloudless by EOX (CC BY 4.0)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "orkney_hop",
+   "z": 12,
+   "bbox": [
+    -3.18,
+    59.16,
+    -2.68,
+    59.52
+   ],
+   "src": "eox",
+   "layer": "s2cloudless-2020_3857",
+   "fill_from": "uk_close",
+   "file": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/orkney_hop.jpg",
+   "land_mask": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/orkney_hop_land.png",
+   "wp": 1048576,
+   "ox": 515026,
+   "oy": 307282,
+   "w": 1456,
+   "h": 2057,
+   "ppd_lat": 5711.842201038627,
+   "source": "eox",
+   "endpoint": "https://tiles.maps.eox.at/wmts/1.0.0/",
+   "licence": "Sentinel-2 cloudless by EOX (CC BY 4.0)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
   }
  ]
 }

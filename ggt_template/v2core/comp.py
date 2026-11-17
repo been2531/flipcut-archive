@@ -200,17 +200,10 @@ def frame_plate(cam, state="sat", fills=(), t=0.0):
     for f in fills:
         if t < float(f.get("a", 0)) or t > float(f.get("b", 1e9)):
             continue
-        alpha = float(f.get("alpha", 0.78))
-        a0 = float(f.get("a", 0))
-        b0 = float(f.get("b", 1e9))
-        if t - a0 < 0.18:
-            alpha *= max(0.0, (t - a0) / 0.18)
-        # ... and out again: a region that pops off on a single frame is the same
-        # jolt as one that pops on. (Darien 5.12 s: the blue North America fill
-        # was dropped by the beat change and the frame difference jumped 2.6 ->
-        # 10.8 -> 1.8.)
-        if b0 - t < 0.18:
-            alpha *= max(0.0, (b0 - t) / 0.18)
+        # Ease the flood in (and back out). A flat 0.18 s ramp still read as a
+        # pop on a country-sized fill; `stage.fill_alpha` uses an ease-out over
+        # `fill.ease` (default 0.62 s) and keeps the short fade on the way out.
+        alpha = stage_mod().fill_alpha(f, t, float(f.get("alpha", 0.78)))
         rings = region_rings(f["region"])
         col = _hex(f["col"])
         for ring in rings:
@@ -222,6 +215,12 @@ def frame_plate(cam, state="sat", fills=(), t=0.0):
     fr.alpha_composite(vignette())
     layers.append("vignette")
     return fr, layers
+
+
+def stage_mod():
+    """Lazy import: stage pulls plates and props, comp is imported first."""
+    import stage
+    return stage
 
 
 def _hex(s):
@@ -1900,13 +1899,14 @@ def draw_route(fr, ov, cam, t, a, b, al):
     w_auth = max(2.0, float(ov.get("w", 0.006)) * W)
     w, glow_k = route_px(ov)
     col = _hex(ov.get("col", [250, 214, 16]))
-    rec = _resample(_chaikin(pts, 2), 3.0)
-    reveal = float(ov.get("reveal", 0.0))
-    if reveal > 0:
-        f = min(1.0, max(0.0, (t - a) / reveal))
-        f = 1.0 - (1.0 - f) ** 2
-        n = max(2, int(len(rec) * f))
-        rec = rec[:n]
+    full = _resample(_chaikin(pts, 2), 3.0)
+    # carried routes (`born` from pass_persist) keep drawing from the first
+    # beat's clock, so a cut does not wipe the line and start it again
+    f = stage_mod().progress(ov, t, a)
+    rec = full
+    if float(ov.get("reveal") or 0) > 0 and f < 0.999:
+        n = max(2, int(len(full) * f))
+        rec = full[:n]
     dash = ov.get("dash")
     k_dash = max(1.0, w / w_auth)         # a dash pattern authored for a hairline
     runs = (_dash_runs(rec, float(dash[0]) * k_dash, float(dash[1]) * k_dash)
@@ -1934,6 +1934,15 @@ def draw_route(fr, ov, cam, t, a, b, al):
     if al < 0.999:
         core.putalpha(core.getchannel("A").point(lambda v: int(v * al)))
     fr.alpha_composite(core)
+    if str(ov.get("style") or "") == "pipe" and len(rec) > 1:
+        # a pipeline is a casing plus a bright bore, not one flat ribbon
+        bore = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        db = ImageDraw.Draw(bore)
+        light = tuple(min(255, c + 70) for c in col)
+        for run in runs:
+            if len(run) > 1:
+                _thick_line(db, run, light + (int(235 * al),), max(4.0, w * 0.38))
+        fr.alpha_composite(bore)
     if ov.get("head") and len(rec) > 3:
         # arrowhead on the drawn tip (a front advancing / a counter-stroke)
         tip = rec[-1]
@@ -1961,6 +1970,7 @@ def draw_route(fr, ov, cam, t, a, b, al):
         g = gap.get("lonlat") or gap
         x, y = cam(float(g[0]), float(g[1]))
         r = float(gap.get("size", 0.075)) * W * min(1.0, 0.35 + 0.65 * al)
+        reveal = float(ov.get("reveal") or 0)
         if reveal > 0:
             r *= min(1.0, max(0.0, (t - a) / max(0.12, reveal * 0.7)))
         if r > 2:
@@ -1971,6 +1981,7 @@ def draw_route(fr, ov, cam, t, a, b, al):
             # of px away and a mark pinned to the edge would announce a place
             # that is not in the shot.
             if not (-r <= x <= W + r and -r <= y <= H + r):
+                stage_mod().decorate(fr, ov, rec, full, t, a, al, cam)
                 return n_drawn
             x, y = _clamp_pt(x, y, r * 1.3, r * 1.3, margin=6.0)
             xk = float(ov.get("x_glow", 1.0))
@@ -1989,6 +2000,7 @@ def draw_route(fr, ov, cam, t, a, b, al):
                         fill=(255, 255, 255, int(252 * al)),
                         width=max(3, int(r * 0.17 * float(ov.get("x_w", 1.0)))))
             n_drawn += 1
+    n_drawn += stage_mod().decorate(fr, ov, rec, full, t, a, al, cam) or 0
     return n_drawn
 
 
@@ -2088,6 +2100,13 @@ def draw_measure(fr, ov, cam, t, a, b, al):
         nx, ny = -math.sin(ang) * head * 0.45, math.cos(ang) * head * 0.45
         d2.polygon([(tip[0], tip[1]), (bx + nx, by + ny), (bx - nx, by - ny)],
                    fill=col + (int(255 * al),))
+        if ov.get("caliper"):
+            # opposite-coast ticks: the factory caliper, on the existing measure
+            nx_, ny_ = -math.sin(ang), math.cos(ang)
+            tick = max(14.0, w * 4.2)
+            d2.line([(tip[0] - nx_ * tick, tip[1] - ny_ * tick),
+                     (tip[0] + nx_ * tick, tip[1] + ny_ * tick)],
+                    fill=col + (int(255 * al),), width=max(3, int(w)))
     txt = ov.get("text")
     if txt and grow > 0.55:
         spr = _sprite(str(txt), int(float(ov.get("fs", 54))), col, "montserrat_bold", 0, TWO_TIER, 0.02)
@@ -2110,10 +2129,23 @@ def draw_overlays(items, fr, cam, t):
     # a word the viewer is meant to read.
     # crowds go down with them: a prop on the same country (b12 `no_entry`) was
     # painted first and then buried under the figures
-    first = ("eyes", "crowd")
-    items = ([o for o in items if o["ov"]["kind"] in first]
-             + [o for o in items if o["ov"]["kind"] not in first])
+    # Paint order, bottom to top: the line, then objects that sit on it, then
+    # the rider, then type. A route used to sort last (prio 18) and stroke
+    # across the label it was naming. Crowds stay under props.
+    GEO = {"route", "danger", "measure"}
+    TYPE = TEXT_KINDS | {"quote"}
+    geo = [o for o in items if o["ov"]["kind"] in GEO]
+    typ = [o for o in items if o["ov"]["kind"] in TYPE]
+    mid = [o for o in items if o["ov"]["kind"] not in GEO and o["ov"]["kind"] not in TYPE]
+    mid = ([o for o in mid if o["ov"]["kind"] == "crowd"]
+           + [o for o in mid if o["ov"]["kind"] != "crowd"])
+    items = geo + mid + typ
+    planned_text = [o["box"] for o in typ if o.get("box")]
+    riders_done = False
     for it in items:
+        if not riders_done and it["ov"]["kind"] in TYPE:
+            drawn += stage_mod().paint_riders(geo + mid, fr, cam, t)
+            riders_done = True
         if "box" not in it:
             continue
         ov, (a, b) = it["ov"], it["win"]
@@ -2124,9 +2156,7 @@ def draw_overlays(items, fr, cam, t):
         # danger bloom) cannot materialise in 0.15 s: the frame difference jumps
         # from 0.3 to 13 in one frame and the eye reads a flash-cut. Those two
         # carry a longer authored fade.
-        al = _fade_in(t, a, float(ov.get("fade_in", 0.15)))
-        if b is not None:
-            al *= _fade_out(t, b, 0.18)
+        al = stage_mod().envelope(ov, t, a, b, _fade_in, _fade_out)
         if al <= 0.02:
             continue
         x, y = it["anchor"]
@@ -2141,7 +2171,15 @@ def draw_overlays(items, fr, cam, t):
             drawn += draw_measure(fr, ov, cam, t, a, b, al) or 0
             continue
         if kind in ("wordmark", "label", "display", "chip", "number", "capital"):
-            p = _settle((t - a) / 0.34, 0.10)
+            if ov.get("enter") == "hold":
+                p = 1.0
+            else:
+                origin = float(ov["born"]) if ov.get("born") is not None else a
+                p = _settle((t - origin) / 0.34, 0.10)
+            if kind == "number" and ov.get("count"):
+                shown = stage_mod().counted_text(ov, t, a)
+                if shown != str(ov.get("text") or ""):
+                    spr = _text_for(dict(ov, text=shown), cam, 1.0) or spr
             if kind == "capital" and it.get("dot"):
                 dx_, dy_ = it["dot"]
                 d0 = ImageDraw.Draw(fr)
@@ -2245,9 +2283,15 @@ def draw_overlays(items, fr, cam, t):
                                                     tuple(ov.get("col", WHITE)), yaw))
             if spr is None:
                 continue
-            # pop with bounce on the `popb` SFX onset, then a slight idle bob
-            sc_, bob = premium_props.entrance(t, a, sum(map(ord, ic)) % 7)
-            x, y = _clamp_pt(x, y, spr.width, spr.height)
+            # held props (same persist id as an earlier beat) do not bounce again
+            sc_, bob = stage_mod().prop_scale(ov, t, a)
+            if stage_mod().wants_sea(ov) and ov.get("geo"):
+                lo, la = stage_mod().sea_point(float(ov["geo"][0]), float(ov["geo"][1]))
+                x, y = cam(lo, la)
+                x, y = stage_mod().shove_sprite(cam, x, y, spr)
+            elif ov.get("pos"):
+                x, y = stage_mod().separate_from_text(x, y, spr, planned_text)
+            x, y = _clamp_pt(x, y, spr.width * sc_, spr.height * sc_)
             paste(fr, spr, x, y + bob, al=al, sc=sc_)
             drawn += 1
             continue
@@ -2320,6 +2364,8 @@ def draw_overlays(items, fr, cam, t):
             lay = Image.new("RGBA", (W, H), (255, 255, 255, int(255 * peak * env)))
             fr.alpha_composite(lay)
             drawn += 1
+    if not riders_done:
+        drawn += stage_mod().paint_riders(geo + mid, fr, cam, t)
     return drawn, text_boxes
 
 

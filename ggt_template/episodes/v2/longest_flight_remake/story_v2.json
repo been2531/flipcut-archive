@@ -1,0 +1,992 @@
+{
+ "id": "longest_flight_remake",
+ "title": "Longest flight and the shortest hop",
+ "format": "60s",
+ "cam_range": "authored",
+ "time_aligned": false,
+ "prop_density": 0,
+ "autodirect": {
+  "props": false,
+  "cover": false,
+  "numbers": true,
+  "gaps": true,
+  "persist": true
+ },
+ "subjects": [
+  "Singapore",
+  "United States of America",
+  "United Kingdom",
+  "Scotland"
+ ],
+ "projection": {
+  "xs": 1.15
+ },
+ "grade": {
+  "land": [
+   92,
+   108,
+   78
+  ],
+  "sea": [
+   28,
+   78,
+   112
+  ]
+ },
+ "audio_first": {
+  "voice": null,
+  "note": "silent timeline, authored by hand"
+ },
+ "ref_stats": {
+  "video": "FmWxPKSGdms",
+  "wpm": 155,
+  "hard_cuts": 4,
+  "zoom_range_x": 500,
+  "time_aligned": false,
+  "note": "shot list measured from the 1s contact sheet; cabin cutaway omitted",
+  "wpm_windows": [
+   [
+    0.0,
+    155
+   ],
+   [
+    5.0,
+    155
+   ],
+   [
+    10.0,
+    155
+   ],
+   [
+    15.0,
+    155
+   ],
+   [
+    20.0,
+    155
+   ],
+   [
+    25.0,
+    155
+   ],
+   [
+    30.0,
+    155
+   ]
+  ],
+  "duration": 30.184,
+  "words": 68
+ },
+ "cam_policy": {
+  "long_hold_s": 5.5,
+  "sub_gap_s": 2.4,
+  "burst_max": 1.15,
+  "target_dv": 2.2
+ },
+ "beats": [
+  {
+   "id": "f01_aloft",
+   "role": "hook",
+   "say": "One airliner stays up for most of a day.",
+   "clauses": [
+    {
+     "say": "One airliner stays up",
+     "cap": "one airliner stays up"
+    },
+    {
+     "say": "for most of a day.",
+     "cap": "for most of a day"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      106.2,
+      10.5,
+      18.0
+     ],
+     [
+      1.773,
+      105.4,
+      16.0,
+      12.5
+     ],
+     [
+      3.63,
+      103.5,
+      22.0,
+      22.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       103.99,
+       1.35
+      ],
+      [
+       107.5,
+       14.5
+      ],
+      [
+       105.0,
+       28.0
+      ],
+      [
+       97.0,
+       43.0
+      ],
+      [
+       88.0,
+       56.0
+      ],
+      [
+       68.0,
+       68.0
+      ],
+      [
+       36.0,
+       74.0
+      ],
+      [
+       -8.0,
+       71.0
+      ],
+      [
+       -46.0,
+       64.0
+      ],
+      [
+       -68.0,
+       52.0
+      ],
+      [
+       -73.78,
+       40.64
+      ]
+     ],
+     "col": [
+      214,
+      54,
+      48
+     ],
+     "dash": [
+      22,
+      16
+     ],
+     "w": 0.004,
+     "reveal": 7.2,
+     "rider": "airliner",
+     "rider_h": 0.105,
+     "ride": "cruise",
+     "ride_speed": 0.055,
+     "endpoints": true,
+     "stations": [
+      {
+       "lon": 103.99,
+       "lat": 1.35
+      },
+      {
+       "lon": -73.78,
+       "lat": 40.64
+      }
+     ],
+     "persist": "longhaul",
+     "a": 0.15,
+     "b": 3.69
+    },
+    {
+     "kind": "number",
+     "text": "19 h",
+     "sub": "IN THE AIR",
+     "count": true,
+     "count_dur": 0.9,
+     "size_h": 0.09,
+     "pos": [
+      0.5,
+      0.2
+     ],
+     "a": 0.25,
+     "b": 3.69
+    },
+    {
+     "kind": "label",
+     "text": "Singapore",
+     "geo": [
+      104.2,
+      1.6
+     ],
+     "a": 1.3,
+     "b": 3.69
+    }
+   ],
+   "t_hint": [
+    0.08,
+    3.79
+   ]
+  },
+  {
+   "id": "f02_arc",
+   "role": "setup",
+   "say": "The line runs north over Asia, then down into New York.",
+   "clauses": [
+    {
+     "say": "The line runs north over Asia,",
+     "cap": "north over Asia"
+    },
+    {
+     "say": "then down into New York.",
+     "cap": "down into New York"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      70.0,
+      48.0,
+      55.0
+     ],
+     [
+      2.207,
+      28.0,
+      52.0,
+      78.0
+     ],
+     [
+      4.414,
+      8.0,
+      46.0,
+      92.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       103.99,
+       1.35
+      ],
+      [
+       107.5,
+       14.5
+      ],
+      [
+       105.0,
+       28.0
+      ],
+      [
+       97.0,
+       43.0
+      ],
+      [
+       88.0,
+       56.0
+      ],
+      [
+       68.0,
+       68.0
+      ],
+      [
+       36.0,
+       74.0
+      ],
+      [
+       -8.0,
+       71.0
+      ],
+      [
+       -46.0,
+       64.0
+      ],
+      [
+       -68.0,
+       52.0
+      ],
+      [
+       -73.78,
+       40.64
+      ]
+     ],
+     "col": [
+      214,
+      54,
+      48
+     ],
+     "dash": [
+      22,
+      16
+     ],
+     "w": 0.004,
+     "reveal": 7.2,
+     "rider": "airliner",
+     "rider_h": 0.105,
+     "ride": "cruise",
+     "ride_speed": 0.055,
+     "endpoints": true,
+     "stations": [
+      {
+       "lon": 103.99,
+       "lat": 1.35
+      },
+      {
+       "lon": -73.78,
+       "lat": 40.64
+      }
+     ],
+     "persist": "longhaul",
+     "a": 0.0,
+     "b": 4.474
+    },
+    {
+     "kind": "number",
+     "text": "15,349 km",
+     "sub": "ONE FLIGHT",
+     "count": true,
+     "count_dur": 1.1,
+     "size_h": 0.07,
+     "pos": [
+      0.5,
+      0.18
+     ],
+     "a": 0.4,
+     "b": 4.474
+    }
+   ],
+   "t_hint": [
+    4.05,
+    8.544
+   ]
+  },
+  {
+   "id": "f03_hold",
+   "role": "setup",
+   "say": "Nothing else scheduled flies farther than this.",
+   "clauses": [
+    {
+     "say": "Nothing else scheduled",
+     "cap": "nothing else scheduled"
+    },
+    {
+     "say": "flies farther than this.",
+     "cap": "flies farther than this"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -2.0,
+      44.0,
+      96.0
+     ],
+     [
+      2.2,
+      -10.0,
+      42.0,
+      88.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       103.99,
+       1.35
+      ],
+      [
+       107.5,
+       14.5
+      ],
+      [
+       105.0,
+       28.0
+      ],
+      [
+       97.0,
+       43.0
+      ],
+      [
+       88.0,
+       56.0
+      ],
+      [
+       68.0,
+       68.0
+      ],
+      [
+       36.0,
+       74.0
+      ],
+      [
+       -8.0,
+       71.0
+      ],
+      [
+       -46.0,
+       64.0
+      ],
+      [
+       -68.0,
+       52.0
+      ],
+      [
+       -73.78,
+       40.64
+      ]
+     ],
+     "col": [
+      214,
+      54,
+      48
+     ],
+     "dash": [
+      22,
+      16
+     ],
+     "w": 0.004,
+     "reveal": 7.2,
+     "rider": "airliner",
+     "rider_h": 0.105,
+     "ride": "cruise",
+     "ride_speed": 0.055,
+     "endpoints": true,
+     "stations": [
+      {
+       "lon": 103.99,
+       "lat": 1.35
+      },
+      {
+       "lon": -73.78,
+       "lat": 40.64
+      }
+     ],
+     "persist": "longhaul",
+     "a": 0.0,
+     "b": 2.905
+    },
+    {
+     "kind": "display",
+     "text": "The longest",
+     "size_h": 0.055,
+     "pos": [
+      0.5,
+      0.3
+     ],
+     "a": 0.2,
+     "b": 2.905
+    }
+   ],
+   "t_hint": [
+    8.804,
+    11.729
+   ]
+  },
+  {
+   "id": "f04_hop",
+   "role": "turn",
+   "say": "Now the shortest hop on earth. Two islands, one strait.",
+   "clauses": [
+    {
+     "say": "Now the shortest hop on earth.",
+     "cap": "the shortest hop"
+    },
+    {
+     "say": "Two islands, one strait.",
+     "cap": "two islands, one strait"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -2.94,
+      59.33,
+      0.28,
+      "hard"
+     ],
+     [
+      1.8,
+      -2.945,
+      59.334,
+      0.2
+     ],
+     [
+      3.6,
+      -2.94,
+      59.336,
+      0.24
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -2.985,
+       59.315
+      ],
+      [
+       -2.9,
+       59.353
+      ]
+     ],
+     "col": [
+      255,
+      214,
+      40
+     ],
+     "w": 0.005,
+     "reveal": 1.8,
+     "rider": "airliner",
+     "rider_h": 0.055,
+     "ride": "head",
+     "endpoints": true,
+     "persist": "hop",
+     "stations": [
+      {
+       "lon": -2.985,
+       "lat": 59.315
+      },
+      {
+       "lon": -2.9,
+       "lat": 59.353
+      }
+     ],
+     "a": 0.25,
+     "b": 4.082
+    },
+    {
+     "kind": "label",
+     "text": "Westray",
+     "geo": [
+      -3.1,
+      59.29
+     ],
+     "a": 0.5,
+     "b": 4.082
+    },
+    {
+     "kind": "label",
+     "text": "Papa Westray",
+     "geo": [
+      -2.78,
+      59.39
+     ],
+     "a": 1.1,
+     "b": 4.082
+    },
+    {
+     "kind": "number",
+     "text": "2.7 km",
+     "sub": "THE GAP",
+     "count": true,
+     "count_dur": 0.8,
+     "size_h": 0.08,
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "pin": true,
+     "a": 0.4,
+     "b": 4.082
+    }
+   ],
+   "t_hint": [
+    11.989,
+    16.091
+   ]
+  },
+  {
+   "id": "f05_bridge",
+   "role": "turn",
+   "say": "There is still no bridge. The plane is the crossing.",
+   "clauses": [
+    {
+     "say": "There is still no bridge.",
+     "cap": "still no bridge"
+    },
+    {
+     "say": "The plane is the crossing.",
+     "cap": "the plane is the crossing"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -2.94,
+      59.335,
+      0.26
+     ],
+     [
+      2.0,
+      -2.942,
+      59.333,
+      0.22
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -2.985,
+       59.315
+      ],
+      [
+       -2.9,
+       59.353
+      ]
+     ],
+     "style": "pipe",
+     "flow": true,
+     "col": [
+      120,
+      170,
+      190
+     ],
+     "reveal": 1.7,
+     "endpoints": true,
+     "stations": [
+      {
+       "lon": -2.985,
+       "lat": 59.315
+      },
+      {
+       "lon": -2.9,
+       "lat": 59.353
+      }
+     ],
+     "gap": {
+      "lonlat": [
+       -2.942,
+       59.334
+      ],
+      "size": 0.055
+     },
+     "a": 0.15,
+     "b": 4.082
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -2.985,
+       59.315
+      ],
+      [
+       -2.9,
+       59.353
+      ]
+     ],
+     "col": [
+      255,
+      214,
+      40
+     ],
+     "reveal": 0,
+     "rider": "airliner",
+     "rider_h": 0.05,
+     "ride": "cruise",
+     "ride_speed": 0.18,
+     "persist": "hop",
+     "a": 0.0,
+     "b": 4.082
+    },
+    {
+     "kind": "display",
+     "text": "No bridge",
+     "size_h": 0.06,
+     "col": [
+      255,
+      80,
+      70
+     ],
+     "pos": [
+      0.5,
+      0.3
+     ],
+     "a": 0.35,
+     "b": 4.0
+    }
+   ],
+   "t_hint": [
+    16.351,
+    20.453
+   ]
+  },
+  {
+   "id": "f06_scotland",
+   "role": "payoff",
+   "say": "Pull back. Scotland is huge beside that little gap.",
+   "clauses": [
+    {
+     "say": "Pull back.",
+     "cap": "pull back"
+    },
+    {
+     "say": "Scotland is huge beside that little gap.",
+     "cap": "Scotland beside that gap"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.371,
+      -3.4,
+      58.6,
+      1.6
+     ],
+     [
+      2.04,
+      -4.2,
+      57.4,
+      6.5
+     ],
+     [
+      3.895,
+      -4.6,
+      56.8,
+      9.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Scotland",
+      "col": "#3FA36A",
+      "a": 0.6,
+      "b": 5.0,
+      "alpha": 0.42,
+      "ease": 0.7,
+      "why": "the pull-back names Scotland and paints it"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -2.985,
+       59.315
+      ],
+      [
+       -2.9,
+       59.353
+      ]
+     ],
+     "col": [
+      255,
+      214,
+      40
+     ],
+     "reveal": 0,
+     "persist": "hop",
+     "a": 0.0,
+     "b": 3.955
+    },
+    {
+     "kind": "label",
+     "text": "Scotland",
+     "region": "Scotland",
+     "a": 1.4,
+     "b": 3.955
+    },
+    {
+     "kind": "number",
+     "text": "90 s",
+     "sub": "AIRBORNE",
+     "count": true,
+     "count_dur": 0.7,
+     "size_h": 0.08,
+     "pos": [
+      0.72,
+      0.22
+     ],
+     "a": 0.5,
+     "b": 3.955
+    }
+   ],
+   "t_hint": [
+    20.713,
+    24.688
+   ]
+  },
+  {
+   "id": "f07_both",
+   "role": "payoff",
+   "say": "A day in the air, or a minute. Same kind of plane.",
+   "clauses": [
+    {
+     "say": "A day in the air, or a minute.",
+     "cap": "a day, or a minute"
+    },
+    {
+     "say": "Same kind of plane.",
+     "cap": "same kind of plane"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      20.0,
+      48.0,
+      100.0,
+      "hard"
+     ],
+     [
+      2.2,
+      5.0,
+      46.0,
+      88.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       103.99,
+       1.35
+      ],
+      [
+       107.5,
+       14.5
+      ],
+      [
+       105.0,
+       28.0
+      ],
+      [
+       97.0,
+       43.0
+      ],
+      [
+       88.0,
+       56.0
+      ],
+      [
+       68.0,
+       68.0
+      ],
+      [
+       36.0,
+       74.0
+      ],
+      [
+       -8.0,
+       71.0
+      ],
+      [
+       -46.0,
+       64.0
+      ],
+      [
+       -68.0,
+       52.0
+      ],
+      [
+       -73.78,
+       40.64
+      ]
+     ],
+     "col": [
+      214,
+      54,
+      48
+     ],
+     "dash": [
+      22,
+      16
+     ],
+     "w": 0.004,
+     "reveal": 7.2,
+     "rider": "airliner",
+     "rider_h": 0.105,
+     "ride": "cruise",
+     "ride_speed": 0.055,
+     "endpoints": true,
+     "stations": [
+      {
+       "lon": 103.99,
+       "lat": 1.35
+      },
+      {
+       "lon": -73.78,
+       "lat": 40.64
+      }
+     ],
+     "persist": "longhaul",
+     "a": 0.0,
+     "b": 4.4
+    },
+    {
+     "kind": "display",
+     "text": "Longest",
+     "size_h": 0.05,
+     "pos": [
+      0.28,
+      0.22
+     ],
+     "a": 0.2,
+     "b": 4.2
+    },
+    {
+     "kind": "display",
+     "text": "Shortest",
+     "size_h": 0.05,
+     "pos": [
+      0.72,
+      0.22
+     ],
+     "col": [
+      255,
+      214,
+      40
+     ],
+     "a": 0.7,
+     "b": 4.2
+    }
+   ],
+   "t_hint": [
+    24.948,
+    29.834
+   ]
+  }
+ ],
+ "total_hint": 30.184
+}
