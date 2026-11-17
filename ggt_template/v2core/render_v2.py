@@ -64,6 +64,8 @@ def frame(story, tl, cam_obj, t):
     # collected on its own absolute window, and `frame_plate` fades it out over
     # the last 0.18 s of that window.
     fills = fills_at(story, tl, t)
+    import globe
+    cam = globe.resolve(story, tl, cam, t)
     fr, layers = comp.frame_plate(cam, state, fills, t)
     # A whole-frame change of the plate (the pastel wash at 77.9 s, the red
     # take at 63.3 s) used to land on a single frame — the loudest snap in the

@@ -340,6 +340,83 @@ def gate_caliper_mark(story, tl=None, cam_obj=None):
             "limit": "a caliper draws the bracket and both readings"}
 
 
+def gate_globe(story, tl=None, cam_obj=None):
+    """New York and Singapore both land on one orthographic disk."""
+    import globe
+    import comp
+    cam = globe.Ortho(36.0, 24.0, disk=0.42)
+    a = cam(-73.9, 40.7)
+    b = cam(103.85, 1.35)
+    def on(p):
+        return 0 < p[0] < comp.W and 0 < p[1] < comp.H
+    ok = on(a) and on(b)
+    return {"gate": "GLOBE", "ok": bool(ok), "ny": [round(a[0], 1), round(a[1], 1)],
+            "sg": [round(b[0], 1), round(b[1], 1)],
+            "limit": "one globe frame holds both ends of the long route"}
+
+
+def gate_inserts(story, tl=None, cam_obj=None):
+    """The opening plane, the cabin card and the ballot hand are real drawings."""
+    import numpy as np
+    import marks
+    plane = np.asarray(marks.plane_top(400))
+    cabin = np.asarray(marks.cabin_card())
+    hand = np.asarray(marks.hand_sprite(200))
+    blue = int(((plane[:, :, 2] > 150) & (plane[:, :, 0] < 80) & (plane[:, :, 3] > 40)).sum())
+    cabin_ink = int((cabin[:, :, 3] > 40).sum())
+    hand_ink = int((hand[:, :, 3] > 40).sum())
+    ok = blue > 30 and cabin_ink > 5000 and hand_ink > 400
+    return {"gate": "INSERTS", "ok": bool(ok), "tail": blue, "cabin": cabin_ink, "hand": hand_ink,
+            "limit": "plane, cabin and hand inserts are drawn, not empty"}
+
+
+def gate_framing(story, tl=None, cam_obj=None):
+    """Land-bbox overlap of the reference and our frame at each matched beat.
+
+    Episodes without a `framing` block are left alone. When the reference file
+    is on this machine the mean overlap has to clear `min_iou`.
+    """
+    spec = story.get("framing") or {}
+    pairs = spec.get("pairs") or []
+    if not pairs:
+        return {"gate": "FRAMING_MATCH", "ok": True, "pairs": 0,
+                "limit": "no matched beats on this episode"}
+    if len(pairs) < 12:
+        return {"gate": "FRAMING_MATCH", "ok": False, "pairs": len(pairs),
+                "limit": "a remake names at least 12 matched beats"}
+    from pathlib import Path
+    import subprocess
+    import render_v2
+    import globe
+    video = Path("/cursor/stores/bot/ggt_refs") / spec.get("video", "")
+    if not video.exists():
+        return {"gate": "FRAMING_MATCH", "ok": True, "pairs": len(pairs), "skipped": True,
+                "limit": "reference video is not on this machine"}
+    cache = Path("/tmp/ggt_framing")
+    cache.mkdir(exist_ok=True)
+    ious = []
+    worst = None
+    for i, pair in enumerate(pairs):
+        ref_png = cache / f"{spec['video']}_{pair['ref']:.2f}.png"
+        if not ref_png.exists():
+            subprocess.run(["ffmpeg", "-y", "-ss", str(pair["ref"]), "-i", str(video),
+                            "-frames:v", "1", str(ref_png)],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+        from PIL import Image
+        ref = Image.open(ref_png).convert("RGB").resize((1080, 1920))
+        ours, _ = render_v2.frame(story, tl, cam_obj, float(pair["t"]))
+        iou = globe.bbox_iou(globe.land_bbox(ref), globe.land_bbox(ours))
+        ious.append(round(iou, 3))
+        if worst is None or iou < worst[0]:
+            worst = (iou, pair["beat"], pair["ref"])
+    mean = sum(ious) / len(ious)
+    floor = float(spec.get("min_iou", 0.22))
+    ok = mean >= floor and min(ious) >= floor * 0.55
+    return {"gate": "FRAMING_MATCH", "ok": bool(ok), "mean_iou": round(mean, 3),
+            "min_iou": round(min(ious), 3), "worst": worst[1] if worst else None,
+            "ious": ious, "limit": f"mean land-bbox overlap >= {floor}"}
+
+
 def gates(story, tl, cam_obj):
     return [
         gate_count_ease(story, tl, cam_obj),
@@ -353,4 +430,7 @@ def gates(story, tl, cam_obj):
         gate_flag_ring(story, tl, cam_obj),
         gate_ballot(story, tl, cam_obj),
         gate_caliper_mark(story, tl, cam_obj),
+        gate_globe(story, tl, cam_obj),
+        gate_inserts(story, tl, cam_obj),
+        gate_framing(story, tl, cam_obj),
     ]

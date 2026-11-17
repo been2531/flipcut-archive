@@ -183,6 +183,14 @@ def _fill_polygon(fr, pts, col, alpha, stroke=(255, 255, 255), stroke_w=2, hatch
 
 
 def frame_plate(cam, state="sat", fills=(), t=0.0):
+    if getattr(cam, "proj", None) == "globe":
+        import globe
+        fr = globe.render(cam)
+        layers = ["globe"]
+        _paint_fills(fr, cam, fills, t, layers)
+        fr.alpha_composite(vignette())
+        layers.append("vignette")
+        return fr, layers
     base = plate_mod.crop(cam)
     land = plate_mod.land(cam)
     if state == "inverse":
@@ -206,12 +214,18 @@ def frame_plate(cam, state="sat", fills=(), t=0.0):
         layers = [f"look:{state}"]
     else:
         fr, layers = grade(base, land, state)
+    _paint_fills(fr, cam, fills, t, layers)
+    if float(getattr(cam, "blur", 0) or 0) > 0.4:
+        fr = fr.filter(ImageFilter.GaussianBlur(float(cam.blur)))
+    fr.alpha_composite(vignette())
+    layers.append("vignette")
+    return fr, layers
+
+
+def _paint_fills(fr, cam, fills, t, layers):
     for f in fills:
         if t < float(f.get("a", 0)) or t > float(f.get("b", 1e9)):
             continue
-        # Ease the flood in (and back out). A flat 0.18 s ramp still read as a
-        # pop on a country-sized fill; `stage.fill_alpha` uses an ease-out over
-        # `fill.ease` (default 0.62 s) and keeps the short fade on the way out.
         alpha = stage_mod().fill_alpha(f, t, float(f.get("alpha", 0.78)))
         rings = region_rings(f["region"])
         col = _hex(f["col"])
@@ -222,11 +236,64 @@ def frame_plate(cam, state="sat", fills=(), t=0.0):
             rim = f.get("rim")
             if isinstance(rim, str):
                 rim = _hex(rim)
-            _fill_polygon(fr, pts, col, alpha, hatch=f.get("hatch"), rim=rim)
+            if f.get("photo"):
+                _photo_fill(fr, cam, pts, str(f["photo"]), alpha, col)
+            else:
+                _fill_polygon(fr, pts, col, alpha, hatch=f.get("hatch"), rim=rim)
         layers.append("fill:" + (f["region"] if isinstance(f["region"], str) else str(f.get("name") or "inline")))
-    fr.alpha_composite(vignette())
-    layers.append("vignette")
-    return fr, layers
+
+
+def _photo_fill(fr, cam, pts, plate_name, alpha, tint):
+    """Paste high-res satellite into the polygon instead of a flat flood.
+
+    `plate` is a basemap name (`gib_rock`). Each screen pixel inside the
+    polygon is unprojected and sampled from that plate, then tinted.
+    """
+    import plate as plate_mod
+    import numpy as np
+    p = next((q for q in plate_mod.plates() if q["name"] == plate_name), None)
+    if p is None or getattr(cam, "proj", None) == "globe":
+        _fill_polygon(fr, pts, tint, alpha * 0.5)
+        return
+    xs = [q[0] for q in pts]
+    ys = [q[1] for q in pts]
+    x0, y0 = int(max(0, min(xs))), int(max(0, min(ys)))
+    x1, y1 = int(min(W, max(xs))), int(min(H, max(ys)))
+    if x1 - x0 < 4 or y1 - y0 < 4:
+        return
+    mask = Image.new("L", (x1 - x0, y1 - y0), 0)
+    ImageDraw.Draw(mask).polygon([(q[0] - x0, q[1] - y0) for q in pts], fill=255)
+    m = np.asarray(mask) > 128
+    if not m.any():
+        return
+    yy, xx = np.mgrid[y0:y1, x0:x1]
+    kx = float(getattr(cam, "kx", None) or cam.k)
+    ky = float(getattr(cam, "ky", None) or cam.k)
+    mx = cam.Xc + (xx - W / 2.0) * kx
+    my = cam.Yc + (yy - H / 2.0) * ky
+    wp = float(__import__("modules.core", fromlist=["MERC_SIZE"]).MERC_SIZE.get())
+    lon = mx / wp * 360.0 - 180.0
+    # lat_of is scalar; vectorise the inverse mercator
+    lat = np.degrees(np.arctan(np.sinh(np.pi * (1 - 2 * my / wp))))
+    src = np.asarray(plate_mod._img(p))
+    px = (lon + 180.0) / 360.0 * p["wp"] - p["ox"]
+    rlat = np.radians(np.clip(lat, -85, 85))
+    fy = (1 - np.log(np.tan(rlat) + 1 / np.cos(rlat)) / np.pi) / 2
+    py = fy * p["wp"] - p["oy"]
+    x_i = np.clip(px.astype(np.int32), 0, src.shape[1] - 1)
+    y_i = np.clip(py.astype(np.int32), 0, src.shape[0] - 1)
+    samp = src[y_i, x_i].astype(np.float32)
+    tint_a = np.array(tint, np.float32)
+    samp = samp * 0.72 + tint_a * 0.28
+    base = np.asarray(fr.crop((x0, y0, x1, y1)).convert("RGBA")).astype(np.float32)
+    a = (m.astype(np.float32) * alpha)[..., None]
+    rgb = base[:, :, :3] * (1 - a) + samp * a
+    out = np.concatenate([rgb, np.full((*m.shape, 1), 255.0)], axis=2)
+    fr.paste(Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)), (x0, y0))
+
+
+def _paint_fills_unused():
+    return
 
 
 def stage_mod():
@@ -1460,8 +1527,8 @@ def layout(items, cam, t):
     for it in items:
         ov = it["ov"]
         kind = ov["kind"]
-        if kind in ("route", "measure") or kind in ("pin", "timer", "ban", "ring", "flag_ring", "ballot"):
-            if kind in ("pin", "timer", "ban", "ring", "flag_ring", "ballot"):
+        if kind in ("route", "measure") or kind in ("pin", "timer", "ban", "ring", "flag_ring", "ballot", "card"):
+            if kind in ("pin", "timer", "ban", "ring", "flag_ring", "ballot", "card"):
                 try:
                     anchor = _anchor(ov, cam)
                 except Exception:
@@ -1914,6 +1981,10 @@ def route_px(ov):
 def draw_route(fr, ov, cam, t, a, b, al):
     """Route polyline: halo, glowing stroke, dash pattern, gap mark, waypoints."""
     pts = [cam(float(x), float(y)) for x, y in ov["pts"]]
+    if getattr(cam, "proj", None) == "globe":
+        # a vertex on the far side is parked off-canvas; dropping it stops the
+        # stroke from shooting across space to that point
+        pts = [p for p in pts if p[0] > -2000 and p[1] > -2000]
     if len(pts) < 2:
         return 0
     w_auth = max(2.0, float(ov.get("w", 0.006)) * W)
@@ -2209,7 +2280,7 @@ def draw_overlays(items, fr, cam, t):
         if kind == "measure":
             drawn += draw_measure(fr, ov, cam, t, a, b, al) or 0
             continue
-        if kind in ("pin", "timer", "ban", "ring", "flag_ring", "ballot"):
+        if kind in ("pin", "timer", "ban", "ring", "flag_ring", "ballot", "card"):
             import marks
             drawn += marks.draw_mark(fr, ov, cam, t, a, b, al) or 0
             continue

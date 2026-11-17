@@ -52,7 +52,7 @@ def tl_for(beats):
             "beats": out}
 
 
-def write(slug, story, beats):
+def write(slug, story, beats, framing=None):
     ep = EP / slug
     (ep / "out").mkdir(parents=True, exist_ok=True)
     tl = tl_for(beats)
@@ -77,6 +77,14 @@ def write(slug, story, beats):
                                          for a in [i * step for i in range(int(tl["total"] / step) + 1)]]
     story["ref_stats"]["duration"] = tl["total"]
     story["ref_stats"]["words"] = tl["words"]
+    if framing:
+        by = {b["id"]: tb for b, tb in zip(beats, tl["beats"])}
+        pairs = []
+        for ref_t, bid, frac in framing[1]:
+            tb = by[bid]
+            pairs.append({"ref": ref_t, "t": round(tb["t0"] + (tb["t1"] - tb["t0"]) * frac, 2),
+                          "beat": bid})
+        story["framing"] = {"video": framing[0], "min_iou": 0.22, "pairs": pairs}
     (ep / "story_v2.json").write_text(json.dumps(story, ensure_ascii=False, indent=1))
     (ep / "out" / "master_timeline.json").write_text(json.dumps(tl, ensure_ascii=False, indent=1))
     print(f"{slug}: {tl['total']}s  {len(beats)} beats  {tl['words']} words  {tl['wpm']} wpm")
@@ -99,6 +107,30 @@ def flight():
         "persist": "longhaul", "a": 0.2, "b": 6.0,
     }
     beats = [
+        dict(id="f00_open", role="hook",
+             say="Just imagine sitting up there for most of a day.",
+             clauses=[{"say": "Just imagine sitting up there", "cap": "just imagine"},
+                      {"say": "for most of a day.", "cap": "for most of a day"}],
+             cam={"moves": [[0.0, 14.0, 42.0, 28.0], [2.0, 16.0, 40.0, 32.0]]},
+             plate={"state": "sat", "blur": 10},
+             overlays=[
+                 {"kind": "card", "look": "plane", "h": 0.78, "a": 0.05, "b": 4.4},
+                 {"kind": "timer", "frm": 1, "to": 19, "unit": "H", "dur": 1.4,
+                  "col": [90, 255, 120], "size_h": 0.055, "pos": [0.50, 0.22], "a": 0.6, "b": 4.4},
+             ]),
+        dict(id="f00b_nonstop", role="hook",
+             say="Nonstop. Nineteen hours, still in the seat.",
+             clauses=[{"say": "Nonstop.", "cap": "nonstop"},
+                      {"say": "Nineteen hours, still in the seat.", "cap": "nineteen hours"}],
+             cam={"moves": [[0.0, 16.0, 40.0, 30.0], [2.0, 18.0, 38.0, 34.0]]},
+             plate={"state": "sat", "blur": 6},
+             overlays=[
+                 {"kind": "card", "look": "plane", "h": 0.62, "a": 0.05, "b": 4.2},
+                 {"kind": "number", "text": "NONSTOP", "size_h": 0.07, "pos": [0.50, 0.48],
+                  "col": [220, 40, 40], "a": 0.4, "b": 4.0},
+                 {"kind": "timer", "frm": 19, "to": 19, "unit": "H", "dur": 0.2,
+                  "col": [90, 255, 120], "size_h": 0.05, "pos": [0.50, 0.20], "a": 0.1, "b": 4.0},
+             ]),
         dict(id="f01_europe", role="hook",
              say="The longest one crosses Europe in a single dash.",
              clauses=[{"say": "The longest one crosses Europe", "cap": "it crosses Europe"},
@@ -126,22 +158,40 @@ def flight():
              say="Nine thousand five hundred miles. Fifteen thousand kilometres.",
              clauses=[{"say": "Nine thousand five hundred miles.", "cap": "nine thousand miles"},
                       {"say": "Fifteen thousand kilometres.", "cap": "fifteen thousand kilometres"}],
-             cam={"moves": [[0.0, 15.0, 32.0, 140.0], [2.4, 10.0, 30.0, 160.0]]},
-             plate={"state": "sat"},
+             cam={"moves": [[0.0, 36.0, 24.0, 40.0], [2.4, 34.0, 22.0, 40.0]]},
+             plate={"state": "sat", "proj": "globe", "disk": 0.42},
              overlays=[
-                 dict(arc, a=0.0, b=5.0, reveal=0),
+                 dict(arc, a=0.0, b=5.0, reveal=0, rider_h=0.045),
                  {"kind": "pin", "geo": [103.85, 1.35], "text": "Singapore", "a": 0.0, "b": 5.0, "persist": "pin-sin"},
                  {"kind": "pin", "geo": [-73.9, 40.7], "text": "New York", "a": 0.0, "b": 5.0, "persist": "pin-ny"},
                  {"kind": "number", "text": "9,537 mi", "count": True, "count_dur": 1.0,
-                  "col": [255, 214, 40], "size_h": 0.055, "pos": [0.50, 0.34], "a": 0.25, "b": 4.8},
+                  "col": [255, 214, 40], "size_h": 0.055, "pos": [0.36, 0.30], "a": 0.25, "b": 4.8},
                  {"kind": "number", "text": "15,349 km", "count": True, "count_dur": 1.1,
-                  "size_h": 0.05, "pos": [0.50, 0.43], "a": 0.45, "b": 4.8},
+                  "size_h": 0.05, "pos": [0.36, 0.38], "a": 0.45, "b": 4.8},
+             ]),
+        dict(id="f03b_space", role="turn",
+             say="From out here it is one small commercial flight.",
+             clauses=[{"say": "From out here it is", "cap": "from out here"},
+                      {"say": "one small commercial flight.", "cap": "one commercial flight"}],
+             cam={"moves": [[0.0, -55.0, 18.0, 40.0], [2.0, -48.0, 16.0, 40.0]]},
+             plate={"state": "sat", "proj": "globe", "disk": 0.12},
+             overlays=[
+                 dict(arc, a=0.0, b=4.4, reveal=0, rider_h=0.04),
+             ]),
+        dict(id="f03c_cabin", role="turn",
+             say="Inside, someone asks how long the hop is.",
+             clauses=[{"say": "Inside, someone asks", "cap": "inside, someone asks"},
+                      {"say": "how long the hop is.", "cap": "how long the hop is"}],
+             cam={"moves": [[0.0, 0.0, 20.0, 30.0], [2.0, 0.0, 20.0, 30.0]]},
+             plate={"state": "sat"},
+             overlays=[
+                 {"kind": "card", "look": "cabin", "a": 0.05, "b": 4.4},
              ]),
         dict(id="f04_names", role="turn",
              say="Off Scotland, two islands. Westray and Papa Westray.",
              clauses=[{"say": "Off Scotland, two islands.", "cap": "off Scotland, two islands"},
                       {"say": "Westray and Papa Westray.", "cap": "Westray and Papa Westray"}],
-             cam={"moves": [[0.0, -2.95, 59.15, 1.6, "hard"], [2.2, -2.94, 59.32, 0.7]]},
+             cam={"moves": [[0.0, -3.15, 58.85, 4.8, "hard"], [2.4, -2.94, 59.32, 0.85]]},
              plate={"state": "sat", "fills": [
                  {"region": [WESTR], "name": "Westray", "col": "#E0A030", "a": 0.4, "b": 5.0,
                   "alpha": 0.55, "hatch": {"gap": 10, "ang": -28, "col": [255, 236, 180]},
@@ -153,7 +203,7 @@ def flight():
              overlays=[
                  {"kind": "label", "text": "Westray", "geo": [-3.08, 59.30], "a": 0.5, "b": 4.8},
                  {"kind": "label", "text": "Papa Westray", "geo": [-2.78, 59.40], "a": 1.0, "b": 4.8},
-                 {"kind": "timer", "frm": 0, "to": 53, "unit": " sec", "dur": 0.8,
+                 {"kind": "timer", "frm": 0, "to": 53, "unit": " sec", "dur": 0.35,
                   "col": [255, 214, 40], "size_h": 0.035, "geo": [-2.90, 59.37], "a": 0.3, "b": 4.6},
              ]),
         dict(id="f05_caliper", role="turn",
@@ -205,7 +255,21 @@ def flight():
                       "time_aligned": False, "note": "SHOTS.md from ffmpeg frames"},
         "cam_policy": {"long_hold_s": 5.5, "sub_gap_s": 2.4, "burst_max": 1.15, "target_dv": 2.2},
     }
-    write("longest_flight_remake", story, beats)
+    write("longest_flight_remake", story, beats, (
+        "ref_FmWxPKSGdms.mp4", [
+            (0.50, "f00_open", 0.30),
+            (1.00, "f00_open", 0.70),
+            (3.50, "f00b_nonstop", 0.55),
+            (5.00, "f01_europe", 0.55),
+            (8.00, "f02_pins", 0.60),
+            (11.00, "f03_count", 0.65),
+            (16.50, "f03b_space", 0.55),
+            (18.00, "f03c_cabin", 0.50),
+            (38.50, "f04_names", 0.12),
+            (45.00, "f05_caliper", 0.60),
+            (56.00, "f06_ban", 0.65),
+            (70.00, "f07_hop", 0.70),
+        ]))
 
 
 def gibraltar():
@@ -225,6 +289,20 @@ def gibraltar():
              overlays=[
                  {"kind": "label", "text": "Spain", "region": "Spain", "a": 0.4, "b": 5.0},
              ]),
+        dict(id="g01b_dive", role="setup",
+             say="The camera falls toward the coast.",
+             clauses=[{"say": "The camera falls", "cap": "the camera falls"},
+                      {"say": "toward the coast.", "cap": "toward the coast"}],
+             cam={"moves": [[0.0, -5.6, 36.6, 8.0, "hard"], [2.2, -5.42, 36.20, 1.6]]},
+             plate={"state": "sat", "fills": [
+                 {"region": "Spain", "col": "#E07A2F", "a": 0.0, "b": 4.4, "alpha": 0.4, "ease": 0.3,
+                  "why": "the dive is still over Spain"}]},
+             overlays=[
+                 {"kind": "ring", "geo": [-5.35, 36.14], "r": 0.18, "dash": [10, 8], "col": [255, 220, 40],
+                  "dur": 1.0, "a": 0.4, "b": 4.2},
+                 {"kind": "prop", "icon": "flag:GB", "geo": [-5.30, 36.16], "h": 0.11, "sea": True,
+                  "a": 0.6, "b": 4.2},
+             ]),
         dict(id="g02_ring", role="setup",
              say="A dashed circle marks the rock as British territory.",
              clauses=[{"say": "A dashed circle marks the rock", "cap": "a dashed circle"},
@@ -240,6 +318,18 @@ def gibraltar():
                  {"kind": "label", "text": "Gibraltar", "geo": [-5.22, 36.20], "a": 0.6, "b": 5.0},
                  {"kind": "prop", "icon": "flag:GB", "geo": [-5.28, 36.18], "h": 0.09, "sea": True,
                   "persist": "flag-gb", "a": 0.8, "b": 5.0},
+             ]),
+        dict(id="g02b_photo", role="setup",
+             say="Up close the rock is a photograph, not a flat red mask.",
+             clauses=[{"say": "Up close the rock", "cap": "up close the rock"},
+                      {"say": "is a photograph.", "cap": "is a photograph"}],
+             cam={"moves": [[0.2, -5.35, 36.145, 0.35], [2.0, -5.35, 36.140, 0.28]]},
+             plate={"state": "sat", "fills": [
+                 {"region": [rock], "name": "Gibraltar", "col": "#C44838", "a": 0.15, "b": 4.6,
+                  "alpha": 0.92, "photo": "gib_rock", "ease": 0.5,
+                  "why": "the close-up is the rock itself, so the fill is satellite, not paint"}]},
+             overlays=[
+                 {"kind": "label", "text": "Gibraltar", "geo": [-5.30, 36.18], "a": 0.4, "b": 4.4},
              ]),
         dict(id="g03_flags", role="setup",
              say="Spain's flag on the land. Britain's flag on the rock.",
@@ -271,6 +361,20 @@ def gibraltar():
                   "a": 0.2, "b": 5.2},
                  {"kind": "prop", "icon": "flag:ES", "geo": [-5.36, 36.17], "h": 0.06, "a": 0.4, "b": 5.2},
              ]),
+        dict(id="g04b_fleet", role="turn",
+             say="More ships follow. The year is seventeen hundred.",
+             clauses=[{"say": "More ships follow.", "cap": "more ships follow"},
+                      {"say": "The year is seventeen hundred.", "cap": "seventeen hundred"}],
+             cam={"moves": [[0.1, -5.55, 36.05, 3.2], [2.2, -5.48, 36.04, 2.6]]},
+             plate={"state": "sepia", "fills": [
+                 {"region": "Spain", "col": "#C4883A", "a": 0.1, "b": 5.0, "alpha": 0.35, "ease": 0.4,
+                  "why": "the year card still sits on Spain"}]},
+             overlays=[
+                 {"kind": "prop", "icon": "sail", "geo": [-5.10, 35.95], "h": 0.10, "sea": True, "a": 0.2, "b": 4.8},
+                 {"kind": "prop", "icon": "sail", "geo": [-4.85, 35.88], "h": 0.08, "sea": True, "a": 0.6, "b": 4.8},
+                 {"kind": "number", "text": "1700", "count": True, "count_dur": 0.9,
+                  "size_h": 0.09, "pos": [0.50, 0.22], "a": 0.4, "b": 4.6},
+             ]),
         dict(id="g05_siege", role="payoff",
              say="In the great siege, Spanish flags ring the rock.",
              clauses=[{"say": "In the great siege,", "cap": "in the great siege"},
@@ -296,9 +400,37 @@ def gibraltar():
                  {"region": [rock], "name": "Gibraltar", "col": "#C42822", "a": 0.1, "b": 4.8,
                   "alpha": 0.78, "why": "the vote is about the rock"}]},
              overlays=[
-                 {"kind": "ballot", "pos": [0.62, 0.32],
+                 {"kind": "ballot", "pos": [0.62, 0.32], "hand": True,
                   "rows": [{"text": "UK", "check": True}, {"text": "Spain", "check": False}],
                   "text": "99%", "count": True, "dur": 1.0, "size_h": 0.04, "a": 0.25, "b": 4.4},
+             ]),
+        dict(id="g07_year", role="payoff",
+             say="Seventeen thirteen. The rock stays British.",
+             clauses=[{"say": "Seventeen thirteen.", "cap": "seventeen thirteen"},
+                      {"say": "The rock stays British.", "cap": "the rock stays British"}],
+             cam={"moves": [[0.1, -5.5, 36.2, 2.4], [2.0, -5.42, 36.16, 1.6]]},
+             plate={"state": "sepia", "fills": [
+                 {"region": [rock], "name": "Gibraltar", "col": "#A06030", "a": 0.2, "b": 4.4,
+                  "alpha": 0.55, "why": "the year is about the rock"}]},
+             overlays=[
+                 {"kind": "number", "text": "1713", "count": True, "count_dur": 0.8,
+                  "size_h": 0.1, "pos": [0.50, 0.28], "a": 0.3, "b": 4.2},
+             ]),
+        dict(id="g08_pull", role="payoff",
+             say="Pull back. Spain on one side, Britain on the rock.",
+             clauses=[{"say": "Pull back.", "cap": "pull back"},
+                      {"say": "Spain on one side, Britain on the rock.", "cap": "Spain and Britain"}],
+             cam={"moves": [[0.2, -5.6, 36.3, 6.0, "hard"], [2.2, -5.5, 36.25, 4.5]]},
+             plate={"state": "sat", "fills": [
+                 {"region": "Spain", "col": "#E07A2F", "a": 0.15, "b": 4.6, "alpha": 0.5, "ease": 0.45,
+                  "hatch": {"gap": 14, "ang": -32, "col": [255, 210, 160]},
+                  "why": "the last frame is Spain again"}]},
+             overlays=[
+                 {"kind": "prop", "icon": "flag:ES", "geo": [-5.7, 36.4], "h": 0.08, "a": 0.3, "b": 4.4},
+                 {"kind": "prop", "icon": "flag:GB", "geo": [-5.34, 36.14], "h": 0.08, "sea": True,
+                  "a": 0.5, "b": 4.4},
+                 {"kind": "chip", "text": "British", "pos": [0.30, 0.62], "a": 0.6, "b": 4.2},
+                 {"kind": "chip", "text": "Spanish", "pos": [0.70, 0.62], "a": 0.8, "b": 4.2},
              ]),
     ]
     story = {
@@ -315,7 +447,21 @@ def gibraltar():
                       "time_aligned": False, "note": "SHOTS.md from ffmpeg frames"},
         "cam_policy": {"long_hold_s": 5.5, "sub_gap_s": 2.4, "burst_max": 1.15, "target_dv": 2.2},
     }
-    write("gibraltar_british_remake", story, beats)
+    write("gibraltar_british_remake", story, beats, (
+        "ref_oGrW_SVy-UI.mp4", [
+            (1.50, "g01_hatch", 0.45),
+            (4.00, "g01b_dive", 0.60),
+            (7.00, "g02_ring", 0.55),
+            (12.00, "g02b_photo", 0.60),
+            (14.50, "g03_flags", 0.55),
+            (62.00, "g04_ship", 0.60),
+            (67.00, "g04b_fleet", 0.65),
+            (79.00, "g05_siege", 0.60),
+            (85.00, "g07_year", 0.55),
+            (90.00, "g06_ballot", 0.40),
+            (96.00, "g06_ballot", 0.75),
+            (99.00, "g08_pull", 0.65),
+        ]))
 
 
 if __name__ == "__main__":

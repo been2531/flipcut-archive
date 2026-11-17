@@ -66,10 +66,22 @@
    [
     25.0,
     155
+   ],
+   [
+    30.0,
+    155
+   ],
+   [
+    35.0,
+    155
+   ],
+   [
+    40.0,
+    155
    ]
   ],
-  "duration": 27.566,
-  "words": 62
+  "duration": 43.318,
+  "words": 96
  },
  "cam_policy": {
   "long_hold_s": 5.5,
@@ -78,6 +90,156 @@
   "target_dv": 2.2
  },
  "beats": [
+  {
+   "id": "f00_open",
+   "role": "hook",
+   "say": "Just imagine sitting up there for most of a day.",
+   "clauses": [
+    {
+     "say": "Just imagine sitting up there",
+     "cap": "just imagine"
+    },
+    {
+     "say": "for most of a day.",
+     "cap": "for most of a day"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      14.0,
+      42.0,
+      28.0
+     ],
+     [
+      2.0,
+      16.0,
+      40.0,
+      32.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "blur": 10
+   },
+   "overlays": [
+    {
+     "kind": "card",
+     "look": "plane",
+     "h": 0.78,
+     "a": 0.05,
+     "b": 4.082
+    },
+    {
+     "kind": "timer",
+     "frm": 1,
+     "to": 19,
+     "unit": "H",
+     "dur": 1.4,
+     "col": [
+      90,
+      255,
+      120
+     ],
+     "size_h": 0.055,
+     "pos": [
+      0.5,
+      0.22
+     ],
+     "a": 0.6,
+     "b": 4.082
+    }
+   ],
+   "t_hint": [
+    0.08,
+    4.182
+   ]
+  },
+  {
+   "id": "f00b_nonstop",
+   "role": "hook",
+   "say": "Nonstop. Nineteen hours, still in the seat.",
+   "clauses": [
+    {
+     "say": "Nonstop.",
+     "cap": "nonstop"
+    },
+    {
+     "say": "Nineteen hours, still in the seat.",
+     "cap": "nineteen hours"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      16.0,
+      40.0,
+      30.0
+     ],
+     [
+      2.0,
+      18.0,
+      38.0,
+      34.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "blur": 6
+   },
+   "overlays": [
+    {
+     "kind": "card",
+     "look": "plane",
+     "h": 0.62,
+     "a": 0.05,
+     "b": 3.563
+    },
+    {
+     "kind": "number",
+     "text": "NONSTOP",
+     "size_h": 0.07,
+     "pos": [
+      0.5,
+      0.48
+     ],
+     "col": [
+      220,
+      40,
+      40
+     ],
+     "a": 0.4,
+     "b": 3.563
+    },
+    {
+     "kind": "timer",
+     "frm": 19,
+     "to": 19,
+     "unit": "H",
+     "dur": 0.2,
+     "col": [
+      90,
+      255,
+      120
+     ],
+     "size_h": 0.05,
+     "pos": [
+      0.5,
+      0.2
+     ],
+     "a": 0.1,
+     "b": 3.563
+    }
+   ],
+   "t_hint": [
+    4.442,
+    8.025
+   ]
+  },
   {
    "id": "f01_europe",
    "role": "hook",
@@ -197,8 +359,8 @@
     }
    ],
    "t_hint": [
-    0.08,
-    3.79
+    8.285,
+    11.995
    ]
   },
   {
@@ -317,8 +479,8 @@
     }
    ],
    "t_hint": [
-    4.05,
-    8.152
+    12.255,
+    16.357
    ]
   },
   {
@@ -339,20 +501,22 @@
     "moves": [
      [
       0.0,
-      15.0,
-      32.0,
-      140.0
+      36.0,
+      24.0,
+      40.0
      ],
      [
       2.4,
-      10.0,
-      30.0,
-      160.0
+      34.0,
+      22.0,
+      40.0
      ]
     ]
    },
    "plate": {
-    "state": "sat"
+    "state": "sat",
+    "proj": "globe",
+    "disk": 0.42
    },
    "overlays": [
     {
@@ -408,7 +572,7 @@
      "w": 0.0045,
      "reveal": 0,
      "rider": "airliner",
-     "rider_h": 0.09,
+     "rider_h": 0.045,
      "ride": "cruise",
      "ride_speed": 0.06,
      "persist": "longhaul",
@@ -449,8 +613,8 @@
      ],
      "size_h": 0.055,
      "pos": [
-      0.5,
-      0.34
+      0.36,
+      0.3
      ],
      "a": 0.25,
      "b": 3.297
@@ -462,16 +626,164 @@
      "count_dur": 1.1,
      "size_h": 0.05,
      "pos": [
-      0.5,
-      0.43
+      0.36,
+      0.38
      ],
      "a": 0.45,
      "b": 3.297
     }
    ],
    "t_hint": [
-    8.412,
-    11.729
+    16.617,
+    19.934
+   ]
+  },
+  {
+   "id": "f03b_space",
+   "role": "turn",
+   "say": "From out here it is one small commercial flight.",
+   "clauses": [
+    {
+     "say": "From out here it is",
+     "cap": "from out here"
+    },
+    {
+     "say": "one small commercial flight.",
+     "cap": "one commercial flight"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -55.0,
+      18.0,
+      40.0
+     ],
+     [
+      2.0,
+      -48.0,
+      16.0,
+      40.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "proj": "globe",
+    "disk": 0.12
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       -73.9,
+       40.7
+      ],
+      [
+       -40,
+       50
+      ],
+      [
+       -12,
+       53
+      ],
+      [
+       8,
+       49
+      ],
+      [
+       28,
+       42
+      ],
+      [
+       48,
+       33
+      ],
+      [
+       72,
+       24
+      ],
+      [
+       92,
+       14
+      ],
+      [
+       103.85,
+       1.35
+      ]
+     ],
+     "style": "barber",
+     "col": [
+      214,
+      48,
+      42
+     ],
+     "dash": [
+      26,
+      16
+     ],
+     "w": 0.0045,
+     "reveal": 0,
+     "rider": "airliner",
+     "rider_h": 0.04,
+     "ride": "cruise",
+     "ride_speed": 0.06,
+     "persist": "longhaul",
+     "a": 0.0,
+     "b": 3.69
+    }
+   ],
+   "t_hint": [
+    20.194,
+    23.904
+   ]
+  },
+  {
+   "id": "f03c_cabin",
+   "role": "turn",
+   "say": "Inside, someone asks how long the hop is.",
+   "clauses": [
+    {
+     "say": "Inside, someone asks",
+     "cap": "inside, someone asks"
+    },
+    {
+     "say": "how long the hop is.",
+     "cap": "how long the hop is"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      0.0,
+      20.0,
+      30.0
+     ],
+     [
+      2.0,
+      0.0,
+      20.0,
+      30.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "card",
+     "look": "cabin",
+     "a": 0.05,
+     "b": 3.297
+    }
+   ],
+   "t_hint": [
+    24.164,
+    27.481
    ]
   },
   {
@@ -492,16 +804,16 @@
     "moves": [
      [
       0.0,
-      -2.95,
-      59.15,
-      1.6,
+      -3.15,
+      58.85,
+      4.8,
       "hard"
      ],
      [
-      2.2,
+      2.4,
       -2.94,
       59.32,
-      0.7
+      0.85
      ]
     ]
    },
@@ -614,7 +926,7 @@
      "frm": 0,
      "to": 53,
      "unit": " sec",
-     "dur": 0.8,
+     "dur": 0.35,
      "col": [
       255,
       214,
@@ -630,8 +942,8 @@
     }
    ],
    "t_hint": [
-    11.989,
-    15.307
+    27.741,
+    31.059
    ]
   },
   {
@@ -694,8 +1006,8 @@
     }
    ],
    "t_hint": [
-    15.567,
-    19.277
+    31.319,
+    35.029
    ]
   },
   {
@@ -746,8 +1058,8 @@
     }
    ],
    "t_hint": [
-    19.537,
-    22.855
+    35.289,
+    38.607
    ]
   },
   {
@@ -833,10 +1145,76 @@
     }
    ],
    "t_hint": [
-    23.115,
-    27.216
+    38.867,
+    42.968
    ]
   }
  ],
- "total_hint": 27.566
+ "total_hint": 43.318,
+ "framing": {
+  "video": "ref_FmWxPKSGdms.mp4",
+  "min_iou": 0.22,
+  "pairs": [
+   {
+    "ref": 0.5,
+    "t": 1.31,
+    "beat": "f00_open"
+   },
+   {
+    "ref": 1.0,
+    "t": 2.95,
+    "beat": "f00_open"
+   },
+   {
+    "ref": 3.5,
+    "t": 6.41,
+    "beat": "f00b_nonstop"
+   },
+   {
+    "ref": 5.0,
+    "t": 10.33,
+    "beat": "f01_europe"
+   },
+   {
+    "ref": 8.0,
+    "t": 14.72,
+    "beat": "f02_pins"
+   },
+   {
+    "ref": 11.0,
+    "t": 18.77,
+    "beat": "f03_count"
+   },
+   {
+    "ref": 16.5,
+    "t": 22.23,
+    "beat": "f03b_space"
+   },
+   {
+    "ref": 18.0,
+    "t": 25.82,
+    "beat": "f03c_cabin"
+   },
+   {
+    "ref": 38.5,
+    "t": 28.14,
+    "beat": "f04_names"
+   },
+   {
+    "ref": 45.0,
+    "t": 33.55,
+    "beat": "f05_caliper"
+   },
+   {
+    "ref": 56.0,
+    "t": 37.45,
+    "beat": "f06_ban"
+   },
+   {
+    "ref": 70.0,
+    "t": 41.74,
+    "beat": "f07_hop"
+   }
+  ]
+ }
 }

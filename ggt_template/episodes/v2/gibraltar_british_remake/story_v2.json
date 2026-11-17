@@ -67,10 +67,22 @@
    [
     25.0,
     150
+   ],
+   [
+    30.0,
+    150
+   ],
+   [
+    35.0,
+    150
+   ],
+   [
+    40.0,
+    150
    ]
   ],
-  "duration": 25.556,
-  "words": 58
+  "duration": 42.796,
+  "words": 95
  },
  "cam_policy": {
   "long_hold_s": 5.5,
@@ -150,6 +162,90 @@
    "t_hint": [
     0.08,
     3.79
+   ]
+  },
+  {
+   "id": "g01b_dive",
+   "role": "setup",
+   "say": "The camera falls toward the coast.",
+   "clauses": [
+    {
+     "say": "The camera falls",
+     "cap": "the camera falls"
+    },
+    {
+     "say": "toward the coast.",
+     "cap": "toward the coast"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.0,
+      -5.6,
+      36.6,
+      8.0,
+      "hard"
+     ],
+     [
+      2.2,
+      -5.42,
+      36.2,
+      1.6
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Spain",
+      "col": "#E07A2F",
+      "a": 0.0,
+      "b": 4.4,
+      "alpha": 0.4,
+      "ease": 0.3,
+      "why": "the dive is still over Spain"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "ring",
+     "geo": [
+      -5.35,
+      36.14
+     ],
+     "r": 0.18,
+     "dash": [
+      10,
+      8
+     ],
+     "col": [
+      255,
+      220,
+      40
+     ],
+     "dur": 1.0,
+     "a": 0.4,
+     "b": 2.512
+    },
+    {
+     "kind": "prop",
+     "icon": "flag:GB",
+     "geo": [
+      -5.3,
+      36.16
+     ],
+     "h": 0.11,
+     "sea": true,
+     "a": 0.6,
+     "b": 2.512
+    }
+   ],
+   "t_hint": [
+    4.05,
+    6.582
    ]
   },
   {
@@ -270,8 +366,102 @@
     }
    ],
    "t_hint": [
-    4.05,
-    7.759
+    6.842,
+    10.551
+   ]
+  },
+  {
+   "id": "g02b_photo",
+   "role": "setup",
+   "say": "Up close the rock is a photograph, not a flat red mask.",
+   "clauses": [
+    {
+     "say": "Up close the rock",
+     "cap": "up close the rock"
+    },
+    {
+     "say": "is a photograph.",
+     "cap": "is a photograph"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -5.35,
+      36.145,
+      0.35
+     ],
+     [
+      2.0,
+      -5.35,
+      36.14,
+      0.28
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": [
+       [
+        [
+         -5.372,
+         36.178
+        ],
+        [
+         -5.358,
+         36.17
+        ],
+        [
+         -5.348,
+         36.15
+        ],
+        [
+         -5.342,
+         36.128
+        ],
+        [
+         -5.348,
+         36.118
+        ],
+        [
+         -5.362,
+         36.132
+        ],
+        [
+         -5.374,
+         36.16
+        ]
+       ]
+      ],
+      "name": "Gibraltar",
+      "col": "#C44838",
+      "a": 0.15,
+      "b": 4.6,
+      "alpha": 0.92,
+      "photo": "gib_rock",
+      "ease": 0.5,
+      "why": "the close-up is the rock itself, so the fill is satellite, not paint"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Gibraltar",
+     "geo": [
+      -5.3,
+      36.18
+     ],
+     "a": 0.4,
+     "b": 2.905
+    }
+   ],
+   "t_hint": [
+    10.811,
+    13.736
    ]
   },
   {
@@ -385,8 +575,8 @@
     }
    ],
    "t_hint": [
-    8.019,
-    12.121
+    13.996,
+    18.098
    ]
   },
   {
@@ -472,8 +662,96 @@
     }
    ],
    "t_hint": [
-    12.381,
-    17.267
+    18.358,
+    23.244
+   ]
+  },
+  {
+   "id": "g04b_fleet",
+   "role": "turn",
+   "say": "More ships follow. The year is seventeen hundred.",
+   "clauses": [
+    {
+     "say": "More ships follow.",
+     "cap": "more ships follow"
+    },
+    {
+     "say": "The year is seventeen hundred.",
+     "cap": "seventeen hundred"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.1,
+      -5.55,
+      36.05,
+      3.2
+     ],
+     [
+      2.2,
+      -5.48,
+      36.04,
+      2.6
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sepia",
+    "fills": [
+     {
+      "region": "Spain",
+      "col": "#C4883A",
+      "a": 0.1,
+      "b": 5.0,
+      "alpha": 0.35,
+      "ease": 0.4,
+      "why": "the year card still sits on Spain"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "sail",
+     "geo": [
+      -5.1,
+      35.95
+     ],
+     "h": 0.1,
+     "sea": true,
+     "a": 0.2,
+     "b": 3.297
+    },
+    {
+     "kind": "prop",
+     "icon": "sail",
+     "geo": [
+      -4.85,
+      35.88
+     ],
+     "h": 0.08,
+     "sea": true,
+     "a": 0.6,
+     "b": 3.297
+    },
+    {
+     "kind": "number",
+     "text": "1700",
+     "count": true,
+     "count_dur": 0.9,
+     "size_h": 0.09,
+     "pos": [
+      0.5,
+      0.22
+     ],
+     "a": 0.4,
+     "b": 3.297
+    }
+   ],
+   "t_hint": [
+    23.504,
+    26.821
    ]
   },
   {
@@ -594,8 +872,8 @@
     }
    ],
    "t_hint": [
-    17.527,
-    21.237
+    27.081,
+    30.791
    ]
   },
   {
@@ -680,6 +958,7 @@
       0.62,
       0.32
      ],
+     "hand": true,
      "rows": [
       {
        "text": "UK",
@@ -699,10 +978,275 @@
     }
    ],
    "t_hint": [
-    21.497,
-    25.206
+    31.051,
+    34.76
+   ]
+  },
+  {
+   "id": "g07_year",
+   "role": "payoff",
+   "say": "Seventeen thirteen. The rock stays British.",
+   "clauses": [
+    {
+     "say": "Seventeen thirteen.",
+     "cap": "seventeen thirteen"
+    },
+    {
+     "say": "The rock stays British.",
+     "cap": "the rock stays British"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.1,
+      -5.5,
+      36.2,
+      2.4
+     ],
+     [
+      2.0,
+      -5.42,
+      36.16,
+      1.6
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sepia",
+    "fills": [
+     {
+      "region": [
+       [
+        [
+         -5.372,
+         36.178
+        ],
+        [
+         -5.358,
+         36.17
+        ],
+        [
+         -5.348,
+         36.15
+        ],
+        [
+         -5.342,
+         36.128
+        ],
+        [
+         -5.348,
+         36.118
+        ],
+        [
+         -5.362,
+         36.132
+        ],
+        [
+         -5.374,
+         36.16
+        ]
+       ]
+      ],
+      "name": "Gibraltar",
+      "col": "#A06030",
+      "a": 0.2,
+      "b": 4.4,
+      "alpha": 0.55,
+      "why": "the year is about the rock"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "1713",
+     "count": true,
+     "count_dur": 0.8,
+     "size_h": 0.1,
+     "pos": [
+      0.5,
+      0.28
+     ],
+     "a": 0.3,
+     "b": 2.779
+    }
+   ],
+   "t_hint": [
+    35.02,
+    37.819
+   ]
+  },
+  {
+   "id": "g08_pull",
+   "role": "payoff",
+   "say": "Pull back. Spain on one side, Britain on the rock.",
+   "clauses": [
+    {
+     "say": "Pull back.",
+     "cap": "pull back"
+    },
+    {
+     "say": "Spain on one side, Britain on the rock.",
+     "cap": "Spain and Britain"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -5.6,
+      36.3,
+      6.0,
+      "hard"
+     ],
+     [
+      2.2,
+      -5.5,
+      36.25,
+      4.5
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Spain",
+      "col": "#E07A2F",
+      "a": 0.15,
+      "b": 4.6,
+      "alpha": 0.5,
+      "ease": 0.45,
+      "hatch": {
+       "gap": 14,
+       "ang": -32,
+       "col": [
+        255,
+        210,
+        160
+       ]
+      },
+      "why": "the last frame is Spain again"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "flag:ES",
+     "geo": [
+      -5.7,
+      36.4
+     ],
+     "h": 0.08,
+     "a": 0.3,
+     "b": 4.347
+    },
+    {
+     "kind": "prop",
+     "icon": "flag:GB",
+     "geo": [
+      -5.34,
+      36.14
+     ],
+     "h": 0.08,
+     "sea": true,
+     "a": 0.5,
+     "b": 4.347
+    },
+    {
+     "kind": "chip",
+     "text": "British",
+     "pos": [
+      0.3,
+      0.62
+     ],
+     "a": 0.6,
+     "b": 4.2
+    },
+    {
+     "kind": "chip",
+     "text": "Spanish",
+     "pos": [
+      0.7,
+      0.62
+     ],
+     "a": 0.8,
+     "b": 4.2
+    }
+   ],
+   "t_hint": [
+    38.079,
+    42.446
    ]
   }
  ],
- "total_hint": 25.556
+ "total_hint": 42.796,
+ "framing": {
+  "video": "ref_oGrW_SVy-UI.mp4",
+  "min_iou": 0.22,
+  "pairs": [
+   {
+    "ref": 1.5,
+    "t": 1.75,
+    "beat": "g01_hatch"
+   },
+   {
+    "ref": 4.0,
+    "t": 5.57,
+    "beat": "g01b_dive"
+   },
+   {
+    "ref": 7.0,
+    "t": 8.88,
+    "beat": "g02_ring"
+   },
+   {
+    "ref": 12.0,
+    "t": 12.57,
+    "beat": "g02b_photo"
+   },
+   {
+    "ref": 14.5,
+    "t": 16.25,
+    "beat": "g03_flags"
+   },
+   {
+    "ref": 62.0,
+    "t": 21.29,
+    "beat": "g04_ship"
+   },
+   {
+    "ref": 67.0,
+    "t": 25.66,
+    "beat": "g04b_fleet"
+   },
+   {
+    "ref": 79.0,
+    "t": 29.31,
+    "beat": "g05_siege"
+   },
+   {
+    "ref": 85.0,
+    "t": 36.56,
+    "beat": "g07_year"
+   },
+   {
+    "ref": 90.0,
+    "t": 32.53,
+    "beat": "g06_ballot"
+   },
+   {
+    "ref": 96.0,
+    "t": 33.83,
+    "beat": "g06_ballot"
+   },
+   {
+    "ref": 99.0,
+    "t": 40.92,
+    "beat": "g08_pull"
+   }
+  ]
+ }
 }

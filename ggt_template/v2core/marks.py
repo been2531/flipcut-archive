@@ -27,7 +27,7 @@ from __future__ import annotations
 
 import math
 
-KINDS = {"pin", "timer", "ban", "ring", "flag_ring", "ballot"}
+KINDS = {"pin", "timer", "ban", "ring", "flag_ring", "ballot", "card"}
 
 _SAIL = {}
 _FLAG = {}
@@ -197,6 +197,8 @@ def draw_mark(fr, ov, cam, t, a, b, al):
         return _flag_ring(fr, ov, cam, t, a, al)
     if kind == "ballot":
         return _ballot(fr, ov, cam, t, a, al)
+    if kind == "card":
+        return _card(fr, ov, t, a, al)
     return 0
 
 
@@ -399,4 +401,155 @@ def _ballot(fr, ov, cam, t, a, al):
         shown_txt = stage.counted_text(dict(ov, count=True, count_dur=dur), t, a) if ov.get("count") else str(ov["text"])
         big = comp._sprite(shown_txt, int(fs * 2.1), (255, 255, 255), "archivo_black", 0, comp.TWO_TIER, -0.02)
         _paste(fr, big, x, top + len(rows) * gap * 0.55 + big.height, al)
+    if ov.get("hand"):
+        # drops onto the boxes, to the left of the row labels
+        hy = (top - fs * 2.2) - (1 - min(1.0, u * 1.3)) * comp.H * 0.38
+        _paste(fr, hand_sprite(int(fs * 3.2)), x - fs * 2.4, hy, al)
     return 1
+
+
+_PLANE = None
+_CABIN = None
+_HAND = {}
+
+
+def hand_sprite(h):
+    """A shaded hand, palm and four fingers, lit from the upper left."""
+    from PIL import Image, ImageDraw
+    h = max(80, int(h))
+    hit = _HAND.get(h)
+    if hit is not None:
+        return hit
+    w = int(h * 0.72)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    skin = (224, 176, 140, 255)
+    shade = (186, 132, 100, 255)
+    # palm
+    d.rounded_rectangle([int(w * 0.18), int(h * 0.38), int(w * 0.82), int(h * 0.92)],
+                        radius=int(w * 0.18), fill=skin)
+    d.polygon([(int(w * 0.22), int(h * 0.55)), (int(w * 0.78), int(h * 0.50)),
+               (int(w * 0.70), int(h * 0.88))], fill=shade)
+    # fingers
+    for i, fx in enumerate((0.22, 0.38, 0.54, 0.68)):
+        fh = int(h * (0.42 - i * 0.03))
+        d.rounded_rectangle([int(w * fx), int(h * 0.08), int(w * fx + w * 0.12), int(h * 0.08) + fh],
+                            radius=int(w * 0.05), fill=skin)
+        d.rectangle([int(w * fx), int(h * 0.22), int(w * fx + w * 0.12), int(h * 0.22) + 6], fill=shade)
+    # thumb
+    d.polygon([(int(w * 0.08), int(h * 0.48)), (int(w * 0.28), int(h * 0.40)),
+               (int(w * 0.22), int(h * 0.62))], fill=(210, 160, 124, 255))
+    # a small white ballot pinched in the fingers
+    d.rounded_rectangle([int(w * 0.40), int(h * 0.02), int(w * 0.78), int(h * 0.22)],
+                        radius=4, fill=(248, 248, 252, 255))
+    d.line([(int(w * 0.48), int(h * 0.08)), (int(w * 0.70), int(h * 0.08))], fill=(180, 60, 50, 255), width=3)
+    _HAND[h] = im
+    return im
+
+
+def plane_top(h):
+    """Top-down airliner, lit: white fuselage, blue tail, four engines."""
+    global _PLANE
+    from PIL import Image, ImageDraw
+    h = max(200, int(h))
+    if _PLANE is not None and _PLANE[0] == h:
+        return _PLANE[1]
+    w = int(h * 0.92)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    cx = w // 2
+    # soft shadow under the wing
+    d.ellipse([int(w * 0.08), int(h * 0.46), int(w * 0.92), int(h * 0.66)], fill=(0, 0, 0, 40))
+    # swept wings, lighter on the left (the lit side)
+    d.polygon([(cx, int(h * 0.40)), (int(w * 0.02), int(h * 0.56)),
+               (int(w * 0.08), int(h * 0.64)), (cx, int(h * 0.50))], fill=(232, 236, 240, 255))
+    d.polygon([(cx, int(h * 0.40)), (int(w * 0.98), int(h * 0.56)),
+               (int(w * 0.92), int(h * 0.64)), (cx, int(h * 0.50))], fill=(206, 212, 220, 255))
+    # four engine nacelles
+    for side, ex in ((-1, 0.16), (-1, 0.30), (1, 0.16), (1, 0.30)):
+        x0 = cx + side * int(w * ex)
+        d.rounded_rectangle([x0 - 14, int(h * 0.50), x0 + 14, int(h * 0.64)], radius=10,
+                            fill=(214, 220, 226, 255))
+        d.ellipse([x0 - 12, int(h * 0.49), x0 + 12, int(h * 0.545)], fill=(90, 98, 108, 255))
+        d.rectangle([x0 - 8, int(h * 0.56), x0 - 2, int(h * 0.63)], fill=(255, 255, 255, 90))
+    # fuselage
+    d.rounded_rectangle([cx - int(w * 0.055), int(h * 0.14), cx + int(w * 0.055), int(h * 0.86)],
+                        radius=int(w * 0.055), fill=(242, 244, 246, 255))
+    d.polygon([(cx - int(w * 0.02), int(h * 0.20)), (cx + int(w * 0.01), int(h * 0.20)),
+               (cx + int(w * 0.01), int(h * 0.82))], fill=(255, 255, 255, 70))
+    # blue cheatline and tail, the way a top-down jet reads
+    d.rectangle([cx - int(w * 0.055), int(h * 0.70), cx + int(w * 0.055), int(h * 0.86)],
+                fill=(32, 112, 204, 255))
+    d.polygon([(cx - int(w * 0.16), int(h * 0.78)), (cx, int(h * 0.70)),
+               (cx, int(h * 0.84)), (cx - int(w * 0.12), int(h * 0.86))], fill=(214, 220, 228, 255))
+    d.polygon([(cx + int(w * 0.16), int(h * 0.78)), (cx, int(h * 0.70)),
+               (cx, int(h * 0.84)), (cx + int(w * 0.12), int(h * 0.86))], fill=(186, 194, 204, 255))
+    # nose
+    d.ellipse([cx - int(w * 0.05), int(h * 0.10), cx + int(w * 0.05), int(h * 0.22)],
+              fill=(220, 226, 232, 255))
+    _PLANE = (h, im)
+    return im
+
+
+def cabin_card():
+    """A lit cabin card: seats, windows, two figures. Our own drawing."""
+    global _CABIN
+    from PIL import Image, ImageDraw
+    if _CABIN is not None:
+        return _CABIN
+    import comp
+    W, H = comp.W, comp.H
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    # walls, lighter at the top
+    for y in range(H):
+        u = y / H
+        col = (int(236 - 30 * u), int(214 - 24 * u), int(196 - 16 * u), 255)
+        d.line([(0, y), (W, y)], fill=col)
+    # windows
+    for wx in (int(W * 0.08), int(W * 0.78)):
+        d.rounded_rectangle([wx, int(H * 0.18), wx + int(W * 0.14), int(H * 0.42)],
+                            radius=18, fill=(150, 196, 220, 255))
+        d.rounded_rectangle([wx + 8, int(H * 0.20), wx + int(W * 0.14) - 8, int(H * 0.30)],
+                            radius=10, fill=(210, 230, 240, 255))
+    # seats
+    for sx, shade in ((int(W * 0.18), (48, 62, 110)), (int(W * 0.52), (40, 52, 96))):
+        d.rounded_rectangle([sx, int(H * 0.48), sx + int(W * 0.30), int(H * 0.86)],
+                            radius=22, fill=shade + (255,))
+        d.polygon([(sx + 20, int(H * 0.55)), (sx + int(W * 0.26), int(H * 0.52)),
+                   (sx + int(W * 0.24), int(H * 0.78))], fill=(30, 40, 78, 255))
+    # two figures sitting in the seats. Heads are large enough to read.
+    def fig(cx, shirt, vest=None):
+        hy = int(H * 0.40)
+        d.rounded_rectangle([cx - 100, hy + 130, cx + 100, hy + 460], radius=28, fill=shirt + (255,))
+        if vest:
+            d.polygon([(cx - 48, hy + 150), (cx + 48, hy + 150),
+                       (cx + 36, hy + 400), (cx - 36, hy + 400)], fill=vest + (255,))
+        d.ellipse([cx - 78, hy, cx + 78, hy + 156], fill=(236, 198, 164, 255))
+        d.pieslice([cx - 78, hy - 6, cx + 78, hy + 120], 200, 340, fill=(70, 48, 36, 255))
+        d.ellipse([cx - 28, hy + 62, cx - 8, hy + 84], fill=(40, 36, 32, 255))
+        d.ellipse([cx + 10, hy + 62, cx + 30, hy + 84], fill=(40, 36, 32, 255))
+        d.arc([cx - 24, hy + 88, cx + 24, hy + 120], 20, 160, fill=(160, 90, 80, 255), width=4)
+    fig(int(W * 0.33), (36, 58, 110), (22, 36, 72))
+    fig(int(W * 0.66), (224, 146, 58))
+    d.rounded_rectangle([int(W * 0.60), int(H * 0.62), int(W * 0.73), int(H * 0.70)],
+                        radius=6, fill=(36, 36, 40, 255))
+    d.ellipse([int(W * 0.635), int(H * 0.635), int(W * 0.695), int(H * 0.685)], fill=(190, 198, 206, 255))
+    _CABIN = im
+    return im
+
+
+def _card(fr, ov, t, a, al):
+    import comp
+    u = _ease((t - a) / float(ov.get("dur", 0.45)))
+    look = str(ov.get("look") or "plane")
+    if look == "cabin":
+        spr = cabin_card()
+        _paste(fr, spr, comp.W / 2, comp.H / 2 + (1 - u) * 40, al * min(1.0, u * 1.4))
+        return 1
+    h = int(float(ov.get("h", 0.72)) * comp.H)
+    spr = plane_top(h)
+    y = comp.H * 0.46 + (1 - u) * 30
+    _paste(fr, spr, comp.W / 2, y, al)
+    return 1
+

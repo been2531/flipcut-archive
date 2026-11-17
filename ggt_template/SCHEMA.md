@@ -229,11 +229,16 @@ Paint order is line, then props, then the rider, then type, so a route cannot co
 | `ban` | `icon` with a red circle-slash drawn across it. |
 | `ring` | Dashed circle at `geo`, radius `r` in degrees. `text` sits on the lower arc. |
 | `flag_ring` | `flags` spaced around `geo`. `center` is the flag in the middle. They light in order. |
-| `ballot` | `rows: [{text, check}]`. The tick draws on after the box. `text` can count (`99%`). |
+| `ballot` | `rows: [{text, check}]`. The tick draws on after the box. `text` can count (`99%`). `hand: true` drops a shaded hand onto the card. |
+| `card` | Full-frame insert. `look: "plane"` is a lit top-down airliner (`h` is its height as a share of the frame). `look: "cabin"` is a lit cabin card. |
 | `prop` `icon: "sail"` | A drawn sailing ship. It is not a Fluent emoji. |
+| `plate.proj: "globe"` | Orthographic Earth (`v2core/globe.py`). `disk` is the limb radius as a share of the half-diagonal (`1.3` fills the phone, `0.34` is a small Earth). |
+| `plate.blur` | Softens the plate behind an opening insert. |
+| `fills[].photo` | Plate name (`gib_rock`). The polygon is filled from that satellite image and lightly tinted. |
+| `story.framing` | `{video, min_iou, pairs:[{ref, t, beat}]}`. `FRAMING_MATCH` compares land bounding boxes. Episodes without the block are not scored. |
 
 `route.style: "barber"` lays a white ribbon under the coloured dashes.
 
-QC: `HATCH_FILL`, `BAN_MARK`, `TIMER_CHIP`, `FLAG_RING`, `BALLOT`, `CALIPER` in `stage_qc.py`.
+QC: `HATCH_FILL`, `BAN_MARK`, `TIMER_CHIP`, `FLAG_RING`, `BALLOT`, `CALIPER`, `GLOBE`, `INSERTS`, `FRAMING_MATCH` in `stage_qc.py`.
 
 QC (`v2core/stage_qc.py`, called from `qc_v2.main`): `COUNT_EASE`, `SEA_CLEAR`, `ROUTE_RIDER`, `INFRA_DRAW`, `STAGE_PERSIST`.
