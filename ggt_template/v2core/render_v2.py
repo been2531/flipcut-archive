@@ -64,6 +64,17 @@ def frame(story, tl, cam_obj, t):
     # collected on its own absolute window, and `frame_plate` fades it out over
     # the last 0.18 s of that window.
     fills = fills_at(story, tl, t)
+    # Occlusion runs before the plate so a reframe (the subject was sitting in
+    # the caption band) is the camera the plate is cropped with.
+    import occlusion
+    items = comp.collect(story, tl, cam, t)
+    comp.layout(items, cam, t)
+    cam2, cap_y, again = occlusion.apply(items, cam, story, tl, t, allow_reframe=True)
+    if again:
+        cam = cam2
+        items = comp.collect(story, tl, cam, t)
+        comp.layout(items, cam, t)
+        cam, cap_y, _again = occlusion.apply(items, cam, story, tl, t, allow_reframe=False)
     fr, layers = comp.frame_plate(cam, state, fills, t)
     # A whole-frame change of the plate (the pastel wash at 77.9 s, the red
     # take at 63.3 s) used to land on a single frame — the loudest snap in the
@@ -75,11 +86,9 @@ def frame(story, tl, cam_obj, t):
         old, _ = comp.frame_plate(cam, prev_state, prev_fills, t)
         fr = Image.blend(old.convert("RGB"), fr.convert("RGB"), u).convert("RGBA")
         layers = layers + ["plate:blend"]
-    items = comp.collect(story, tl, cam, t)
-    comp.layout(items, cam, t)
     n, text_boxes = comp.draw_overlays(items, fr, cam, t)
     layers = layers + ["overlay"] * n
-    fr, caption_box = _caption(fr, tl, t)
+    fr, caption_box = _caption(fr, tl, t, y=cap_y)
     if caption_box:
         layers.append("caption")
     LAST_BOXES.clear()
@@ -116,9 +125,9 @@ LAST_NAMES: list = []
 LAST_BOXES: list = []
 
 
-def _caption(fr, tl, t):
+def _caption(fr, tl, t, y=None):
     """Caption + its box, so the frame's text boxes can be QC'd for overlap."""
-    n, box = comp.draw_caption(fr, tl, t)
+    n, box = comp.draw_caption(fr, tl, t, y=y)
     return fr, box
 
 

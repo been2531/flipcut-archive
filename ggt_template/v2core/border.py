@@ -235,9 +235,13 @@ def draw_border(fr, ov, cam, t, a, al):
     reading: the line is not a static mesh). `dash` is [on, off] in pixels.
     """
     raw = [(float(p[0]), float(p[1])) for p in (ov.get("pts") or [])]
-    if len(raw) < 2:
-        return 0
-    screen = [cam(x, y) for x, y in raw]
+    screen = [tuple(p) for p in ov["_screen"]] if ov.get("_screen") else None
+    if screen is None:
+        if len(raw) < 2:
+            return 0
+        screen = [cam(x, y) for x, y in raw]
+    elif len(raw) < 2:
+        raw = [(0.0, 0.0)] * len(screen)
     # drop a line whose every vertex is far off the frame
     if all(x < -400 or x > W + 400 or y < -400 or y > H + 400 for x, y in screen):
         return 0
@@ -872,7 +876,7 @@ def seat_number(region, prefer, spr, cam):
     return (0.0, 0.0)
 
 
-def draw_magnifier(fr, cam, ov, al):
+def draw_magnifier(fr, cam, ov, al, at=None):
     """A lens: the plate redrawn tighter, clipped to a glass with a handle.
 
     `geo` is what the lens looks at. `zoom` is the fraction of the current
@@ -881,7 +885,7 @@ def draw_magnifier(fr, cam, ov, al):
     import plate as plate_mod
     geo = ov.get("geo") or [cam.lon, cam.lat]
     lon, lat = float(geo[0]), float(geo[1])
-    x, y = cam(lon, lat)
+    x, y = at if at is not None else cam(lon, lat)
     r = float(ov.get("r", 0.18)) * min(W, H)
     zoom = float(ov.get("zoom", 0.28))
     tight = gv2.Cam(lon, lat, max(HD_FLOOR, float(cam.hd) * zoom))

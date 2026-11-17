@@ -610,6 +610,31 @@
    "endpoint": "https://tiles.maps.eox.at/wmts/1.0.0/",
    "licence": "Sentinel-2 cloudless by EOX (CC BY 4.0)",
    "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "market_day",
+   "z": 16,
+   "bbox": [
+    19.1,
+    60.284,
+    19.16,
+    60.318
+   ],
+   "src": "esri",
+   "grade": "photo",
+   "file": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/market_day.jpg",
+   "land_mask": "/agent/repos/flipcut-archive/ggt_template/assets/basemaps/market_day_land.png",
+   "wp": 16777216,
+   "ox": 9278733,
+   "oy": 4842314,
+   "w": 2796,
+   "h": 3198,
+   "ppd_lat": 94063.95893140783,
+   "layer": "BlueMarble_ShadedRelief_Bathymetry",
+   "source": "esri",
+   "licence": "Esri World Imagery (daylight aerial)",
+   "endpoint": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
   }
  ]
 }

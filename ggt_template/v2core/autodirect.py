@@ -405,7 +405,9 @@ def pass_number_context(story, tl, log):
             if subj and not ov.get("sub"):
                 ov["sub"] = subj.upper() if ov.get("kind") in ("display", "wordmark") else subj
             if not number_ok(ov):
-                ov["sub"] = cap or say
+                # A whole caption under a digit becomes a second caption and
+                # a box big enough to cover the region. Three words is a label.
+                ov["sub"] = " ".join((cap or say).split()[:3])
             ov["auto"] = "number_context"
             log.append({"rule": "number_context", "text_from": text, "text_to": ov["text"],
                         "sub": ov.get("sub")})

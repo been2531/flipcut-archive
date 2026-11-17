@@ -42,6 +42,10 @@ GIBS = ("https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/{layer}/default/"
 # and ridge texture the NASA Blue Marble mosaic smears at hd < 10 deg. Same
 # EPSG:3857 matrix, so it drops into the same georeference.
 EOX = "https://tiles.maps.eox.at/wmts/1.0.0/{layer}/default/g/{z}/{row}/{col}.jpg"
+# Esri World Imagery is a daylight aerial (the Sentinel-2 cloudless mosaic is
+# nearly black at 60 N). Same XYZ row/col order as the other sources.
+ESRI = ("https://server.arcgisonline.com/ArcGIS/rest/services/"
+        "World_Imagery/MapServer/tile/{z}/{row}/{col}")
 LAYER = "BlueMarble_ShadedRelief_Bathymetry"
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import paths as _apaths  # noqa: E402
@@ -90,6 +94,10 @@ SPECS = [
     # grade "photo" tells the compositor not to repaint it as teal sea.
     dict(name="market_z15", z=15, bbox=(19.108, 60.286, 19.162, 60.318), src="eox",
          layer="s2cloudless-2020_3857", grade="photo"),
+    # Daylight aerial of the same skerry. z16 Esri World Imagery resolves the
+    # lighthouse and the painted border; grade "photo" keeps the colours.
+    dict(name="market_day", z=16, bbox=(19.100, 60.284, 19.160, 60.318),
+         src="esri", grade="photo"),
 ]
 
 
@@ -105,6 +113,8 @@ def fetch(z, row, col, tries=4, layer=None, src="gibs"):
         return Image.open(p).convert("RGB")
     if src == "eox":
         url = EOX.format(layer=layer, z=z, row=row, col=col)
+    elif src == "esri":
+        url = ESRI.format(z=z, row=row, col=col)
     else:
         url = GIBS.format(layer=layer, time="default",
                       # the layer's matrix set is always Level8; asking for
@@ -113,7 +123,8 @@ def fetch(z, row, col, tries=4, layer=None, src="gibs"):
     last = None
     for i in range(tries):
         try:
-            with urllib.request.urlopen(url, timeout=30) as r:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=30) as r:
                 b = r.read()
             if len(b) < 300:
                 raise RuntimeError(f"short tile {len(b)}")
@@ -165,10 +176,14 @@ def bake(spec):
                ppd_lat=wp / 360.0 / max(0.08, math.cos(math.radians((lat0 + lat1) / 2))),
                layer=spec.get("layer") or LAYER,
                source=spec.get("src", "gibs"),
-               endpoint=("https://tiles.maps.eox.at/wmts/1.0.0/" if spec.get("src") == "eox"
-                         else "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/"),
-               licence=("Sentinel-2 cloudless by EOX (CC BY 4.0)" if spec.get("src") == "eox"
-                        else "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)"),
+               licence=({"eox": "Sentinel-2 cloudless by EOX (CC BY 4.0)",
+                         "esri": "Esri World Imagery (daylight aerial)"}.get(
+                            spec.get("src"),
+                            "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)")),
+               endpoint=({"eox": "https://tiles.maps.eox.at/wmts/1.0.0/",
+                          "esri": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/"}.get(
+                            spec.get("src"),
+                            "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/")),
                coast="Natural Earth 10m admin-0 (public domain)")
     print(f"  {spec['name']}: {plate.size} {n} tiles -> {doc['file']}")
     return doc

@@ -754,6 +754,11 @@ _SUB_CACHE = OrderedDict()
 
 def _with_sub(spr, ov):
     sub = str(ov.get("sub") or "").strip()
+    # A sentence parked under a digit is a second caption. It blows the box
+    # up until the digits pile on top of each other. A unit ("THE NORTH",
+    # "b/d") stays. A clause does not.
+    if ov.get("kind") == "number" and len(sub.split()) > 2:
+        return spr
     if spr is None or not sub:
         return spr
     key = (id(spr), spr.width, spr.height, sub)
@@ -2148,23 +2153,35 @@ def draw_gauge(fr, ov, x, y, t, a, al):
     return 1
 
 
-def draw_measure(fr, ov, cam, t, a, b, al):
-    """Two-point span: double-headed arrow with its length set along it."""
-    p0, p1 = [cam(float(x), float(y)) for x, y in ov["pts"][:2]]
+def draw_measure(fr, ov, cam, t, a, b, al, screen=None, label_at=None):
+    """Two-point span: double-headed arrow with its length set along it.
+
+    `screen` is a rerouted polyline in pixels (the occlusion solver bends it
+    around text). `label_at` is where that label was cleared to.
+    """
+    if screen and len(screen) >= 2:
+        pts = [tuple(p) for p in screen]
+    else:
+        pts = [cam(float(x), float(y)) for x, y in ov["pts"][:2]]
+    p0, p1 = pts[0], pts[-1]
     ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
     w = max(2.0, float(ov.get("w", 0.0035)) * W)
     col = _hex(ov.get("col", [255, 255, 255]))
     grow = min(1.0, max(0.0, (t - a) / 0.30))
     grow = 1.0 - (1.0 - grow) ** 3
-    q0, q1 = p0, (p0[0] + (p1[0] - p0[0]) * grow, p0[1] + (p1[1] - p0[1]) * grow)
+    import border as _border_m
+    shown = _border_m.partial(pts, grow) if len(pts) > 2 else [
+        p0, (p0[0] + (p1[0] - p0[0]) * grow, p0[1] + (p1[1] - p0[1]) * grow)]
+    if len(shown) < 2:
+        shown = [p0, p0]
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    d.line([q0, q1], fill=(0, 0, 0, int(130 * al)), width=int(w + 5))
+    d.line(shown, fill=(0, 0, 0, int(130 * al)), width=int(w + 5))
     fr.alpha_composite(lay.filter(ImageFilter.GaussianBlur(1.0)))
     d2 = ImageDraw.Draw(fr)
-    d2.line([q0, q1], fill=col + (int(255 * al),), width=int(w))
+    d2.line(shown, fill=col + (int(255 * al),), width=int(w))
     head = max(9.0, w * 3.4)
-    for (ax, ay), sgn, tip in ((p0, +1, q0), (p1, -1, q1)):
+    for (ax, ay), sgn, tip in ((p0, +1, shown[0]), (p1, -1, shown[-1])):
         if sgn > 0 and grow < 0.98:
             continue
         bx, by = tip[0] + sgn * math.cos(ang) * head, tip[1] + sgn * math.sin(ang) * head
@@ -2175,10 +2192,13 @@ def draw_measure(fr, ov, cam, t, a, b, al):
     if txt and grow > 0.55:
         spr = _sprite(str(txt), int(float(ov.get("fs", 54))), col, "montserrat_bold", 0, TWO_TIER, 0.02)
         rot = spr.rotate(-math.degrees(ang), expand=True, resample=Image.BICUBIC)
-        cx, cy = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
-        off = spr.height * 0.86
-        cx += -math.sin(ang) * off
-        cy += math.cos(ang) * off
+        if label_at:
+            cx, cy = label_at
+        else:
+            cx, cy = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
+            off = spr.height * 0.86
+            cx += -math.sin(ang) * off
+            cy += math.cos(ang) * off
         paste(fr, rot, cx, cy, al=min(1.0, (grow - 0.55) / 0.45))
     return 2
 
@@ -2242,7 +2262,10 @@ def draw_overlays(items, fr, cam, t):
                 drawn += _border.draw_rider(fr, spec, cam, t, a, al, _water_mask(cam, spec)) or 0
             continue
         if kind == "border":
-            drawn += _border.draw_border(fr, ov, cam, t, a, al) or 0
+            spec = dict(ov)
+            if it.get("screen_pts"):
+                spec["_screen"] = it["screen_pts"]
+            drawn += _border.draw_border(fr, spec, cam, t, a, al) or 0
             continue
         if kind == "split":
             drawn += _border.draw_split(fr, ov, cam, t, a, al) or 0
@@ -2257,7 +2280,7 @@ def draw_overlays(items, fr, cam, t):
             drawn += _border.draw_beacon(fr, x, y, ov, t, born, al, sc=scb) or 0
             continue
         if kind == "magnifier":
-            drawn += _border.draw_magnifier(fr, cam, ov, al) or 0
+            drawn += _border.draw_magnifier(fr, cam, ov, al, at=it.get("anchor")) or 0
             continue
         if kind == "thumb":
             scb = 1.0 if _held else (0.75 + 0.25 * _settle((t - born) / 0.35, 0.08))
@@ -2270,7 +2293,8 @@ def draw_overlays(items, fr, cam, t):
             drawn += draw_danger(fr, ov, cam, t, a, b, al) or 0
             continue
         if kind == "measure":
-            drawn += draw_measure(fr, ov, cam, t, a, b, al) or 0
+            drawn += draw_measure(fr, ov, cam, t, a, b, al,
+                                  screen=it.get("screen_pts"), label_at=it.get("label_at")) or 0
             continue
         if kind in ("wordmark", "label", "display", "chip", "number", "capital"):
             p = _settle((t - a) / 0.34, 0.10)
@@ -2287,6 +2311,18 @@ def draw_overlays(items, fr, cam, t):
                 # settle (and, when `tally` is set, count up) from the chain's
                 # birth, so a number that continues past a cut does not re-pop.
                 sc = 0.82 + 0.18 * _settle(min(1.0, (t - born) / 0.42), 0.05)
+                if it.get("plate") or ov.get("plate"):
+                    import occlusion as _occ
+                    # The plate sits behind the numeral only. A sub line is a
+                    # sentence the compiler attached; plating that too makes a
+                    # billboard over the region.
+                    numeral = _text_for_main(ov, cam) or spr
+                    ink = numeral.split()[-1].point(lambda p: 255 if p > 80 else 0)
+                    bb = ink.getbbox() or (0, 0, numeral.width, numeral.height)
+                    left = (spr.width - numeral.width) / 2.0
+                    ix = x + (left + (bb[0] + bb[2]) / 2 - spr.width / 2) * sc
+                    iy = y + ((bb[1] + bb[3]) / 2 - spr.height / 2) * sc
+                    _occ.paint_plate(fr, ix, iy, (bb[2] - bb[0]) * sc, (bb[3] - bb[1]) * sc, al)
                 if ov.get("tally"):
                     shown = _border.tally_text(ov.get("text"), t, born, float(ov["tally"]))
                     spr = _text_for(dict(ov, text=shown), cam) or spr
@@ -2753,7 +2789,7 @@ def caption_spr(cap, fs):
     return _sprite(cap, fs, WHITE, "montserrat_bold", 0, CAP_SHADOW, 0.014)
 
 
-def draw_caption(fr, tl, t, avoid=()):
+def draw_caption(fr, tl, t, avoid=(), y=None):
     """One caption line, entering in 0.20 s and leaving only when the speech does.
 
     The v2 caption popped in at 94 % and grew on a linear ramp — a scale-in with
@@ -2779,7 +2815,8 @@ def draw_caption(fr, tl, t, avoid=()):
     if al <= 0.02:
         return 0, None
     hw, hh = spr.width * sc / 2, spr.height * sc / 2
-    box = (W / 2 - hw, gv2.CAPTION_Y - hh, W / 2 + hw, gv2.CAPTION_Y + hh)
+    cy = gv2.CAPTION_Y if y is None else float(y)
+    box = (W / 2 - hw, cy - hh, W / 2 + hw, cy + hh)
     bg = caption_bg_lum(fr, box, spr)
     scrim = bg > CAP_BG_MAX
     if scrim:
@@ -2788,7 +2825,7 @@ def draw_caption(fr, tl, t, avoid=()):
     LAST_CAPTION.clear()
     LAST_CAPTION.update(cap=cap, t=t, alpha=al, bg_l90=round(bg, 3), scrim=scrim,
                         bg_l90_after=round(bg2, 3), contrast=round(1.05 / (bg2 + 0.05), 2))
-    paste(fr, spr, W / 2, gv2.CAPTION_Y, al=al, sc=sc)
+    paste(fr, spr, W / 2, cy, al=al, sc=sc)
     return 1, box
 
 
