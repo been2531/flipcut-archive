@@ -49,6 +49,9 @@ def set_grade(story):
     g = (story or {}).get("grade") or {}
     _TINT["sea"] = np.array(g.get("sea", SEA), np.float32)
     _TINT["land"] = np.array(g.get("land", LAND), np.float32)
+    # 0.70 is the UK/Darien olive. A border short wants the satellite to keep
+    # reading under the political fill, so a story can lower just the land mix.
+    _TINT["land_mix"] = float(g.get("land_mix", 0.70))
 
 
 def _lum(arr):
@@ -96,7 +99,8 @@ def grade(base, land, state="sat"):
     ratio = np.clip(ll / lmed, 0.55, 1.45)[:, None]
     land_rgb = _TINT["land"][None, :] * ratio
     photo = out[land]
-    out[land] = photo * 0.30 + land_rgb * 0.70
+    mix = float(_TINT.get("land_mix", 0.70))
+    out[land] = photo * (1.0 - mix) + land_rgb * mix
     layers.append("land")
 
     if state == "night":
@@ -177,6 +181,31 @@ def _fill_polygon(fr, pts, col, alpha, stroke=(255, 255, 255), stroke_w=2):
 
 def frame_plate(cam, state="sat", fills=(), t=0.0):
     base = plate_mod.crop(cam)
+    # A close satellite plate (market_z15) is the picture. Grading it as sea
+    # would paint the rock teal, which is how a 300 m skerry disappeared.
+    if plate_mod.source(cam).get("grade") == "photo" and state == "sat":
+        fr = base.convert("RGBA")
+        layers = ["photo"]
+        import border as _border
+        for f in fills:
+            if t < float(f.get("a", 0)) or t > float(f.get("b", 1e9)):
+                continue
+            alpha = float(f.get("alpha", 0.78))
+            a0 = float(f.get("a", 0))
+            b0 = float(f.get("b", 1e9))
+            alpha *= _border.fill_gain(t, a0, b0, float(f.get("ease", 0.48)))
+            col = _hex(f.get("col") or "#888888")
+            for ring in region_rings(f["region"]):
+                pts = [cam(x, y) for x, y in ring]
+                if max(p[0] for p in pts) < -50 or min(p[0] for p in pts) > W + 50:
+                    continue
+                if f.get("flag"):
+                    _border.paint_flag_fill(fr, pts, f["flag"], alpha)
+                else:
+                    _fill_polygon(fr, pts, col, alpha)
+            layers.append("fill")
+        fr.alpha_composite(vignette())
+        return fr, layers + ["vignette"]
     land = plate_mod.land(cam)
     if state == "photo":
         # The satellite plate, barely touched: contrast only, no land tint.
@@ -211,31 +240,33 @@ def frame_plate(cam, state="sat", fills=(), t=0.0):
         if t < float(f.get("a", 0)) or t > float(f.get("b", 1e9)):
             continue
         alpha = float(f.get("alpha", 0.78))
-        # A fill with `transfer` (or `from`) sweeps the new colour on.
-        # `ease` uses the stagecraft smootherstep. Otherwise the stage default:
-        # a 0.35 s ease in and a 0.18 s ease out.
+        # A fill with `transfer` (or `from`) sweeps the new colour on
+        # (stagecraft). Everything else uses one smootherstep envelope in and
+        # out: `ease` seconds, default 0.48 (border.fill_gain), so a fill
+        # neither pops on nor drops off in one frame.
         if f.get("transfer") or f.get("from"):
             stagecraft.paint_transfer(fr, cam, f, t, _fill_polygon, _hex, region_rings)
             layers.append("transfer:" + (f["region"] if isinstance(f["region"], str)
                                          else str(f.get("name") or "inline")))
             continue
-        if f.get("ease"):
-            alpha *= stagecraft.fill_fade(f, t)
-        else:
-            a0 = float(f.get("a", 0))
-            b0 = float(f.get("b", 1e9))
-            if t - a0 < 0.35:
-                u_ = max(0.0, (t - a0) / 0.35)
-                alpha *= u_ * u_ * (3 - 2 * u_)
-            if b0 - t < 0.18:
-                alpha *= max(0.0, (b0 - t) / 0.18)
+        a0 = float(f.get("a", 0))
+        b0 = float(f.get("b", 1e9))
+        import border as _border
+        alpha *= _border.fill_gain(t, a0, b0, float(f.get("ease", 0.48)))
         rings = region_rings(f["region"])
-        col = _hex(f["col"])
+        col = _hex(f.get("col") or "#888888")
         for ring in rings:
             pts = [cam(x, y) for x, y in ring]
             if max(p[0] for p in pts) < -50 or min(p[0] for p in pts) > W + 50:
                 continue
-            _fill_polygon(fr, pts, col, alpha)
+            if f.get("flag"):
+                _border.paint_flag_fill(fr, pts, f["flag"], alpha)
+            else:
+                _fill_polygon(fr, pts, col, alpha)
+            if f.get("hatch"):
+                _border.paint_hatch(fr, pts, f.get("hatch_col") or col, alpha,
+                                    angle=float(f.get("hatch_angle", 46)),
+                                    spacing=float(f.get("hatch_spacing", 18)))
         layers.append("fill:" + (f["region"] if isinstance(f["region"], str) else str(f.get("name") or "inline")))
     fr.alpha_composite(vignette())
     layers.append("vignette")
@@ -332,7 +363,9 @@ PRIO = {"medallion": 64, "hex_badge": 62, "flag_card": 60, "quote": 58, "inset":
         # map line-work sits under every piece of type: it is the subject, the
         # words are the reading of it
         "route": 18, "measure": 36, "pulse": 48, "gauge": 52, "compare": 22,
-        "card": 24}
+        "card": 24,
+        "border": 17, "split": 16, "rider": 49, "beacon": 51,
+        "magnifier": 64, "thumb": 53, "emblem": 47}
 TEXT_KINDS = {"wordmark", "label", "display", "number", "chip", "capital"}
 # quote is drawn as a card of its own (its sprites are built in draw_overlays),
 # so it is a text element for collision purposes but not for the sprite pass.
@@ -548,6 +581,8 @@ def active_cue(tl, t):
 
 def collect(story, tl, cam, t):
     """Active overlays for t, with their drawable sprite and claimed box."""
+    import border as _border
+    stages = _border.index_stages(story, tl)
     out = []
     for b, tb in zip(story["beats"], tl["beats"]):
         if t < tb["t0"] - 2.0:
@@ -558,8 +593,9 @@ def collect(story, tl, cam, t):
             w = _active(ov, tb, t)
             if w is None:
                 continue
+            key = f"{b['id']}#{i:02d}"
             out.append(dict(ov=ov, win=w, prio=PRIO.get(ov["kind"], 30),
-                            key=f"{b['id']}#{i:02d}",
+                            key=key, stage=stages.get(key),
                             hold=ov.get("enter") == "hold" or stagecraft.continuing(story, tl, ov)))
     out.sort(key=lambda o: (-o["prio"], o["win"][0]))
     # a pid that is already on screen from the previous beat must not be drawn
@@ -746,6 +782,11 @@ _SUB_CACHE = OrderedDict()
 
 def _with_sub(spr, ov):
     sub = str(ov.get("sub") or "").strip()
+    # A sentence parked under a digit is a second caption. It blows the box
+    # up until the digits pile on top of each other. A unit ("THE NORTH",
+    # "b/d") stays. A clause does not.
+    if ov.get("kind") == "number" and len(sub.split()) > 2:
+        return spr
     if spr is None or not sub:
         return spr
     key = (id(spr), spr.width, spr.height, sub)
@@ -890,7 +931,7 @@ def _free_pos(ov, spr, cam, claimed, t):
 _STICKY = {}
 
 DEVICE_KINDS = {"flag_card", "hex_badge", "chip", "quote", "prop", "blast", "eyes",
-                "inset", "archive"}
+                "inset", "archive", "beacon", "rider"}
 
 
 def _sticky_get(ov, spr, cam, claimed):
@@ -1124,9 +1165,20 @@ def _plan_box(ov, spr, x, y):
         ps = premium_props.sprite(str(ov.get("icon")), int(float(ov.get("h", 0.09)) * H),
                                   int(ov.get("yaw", 0) or 0))
         return (x - ps.width / 2, y - ps.height / 2, x + ps.width / 2, y + ps.height / 2)
-    if kind in ("prop", "blast", "eyes"):
+    if kind in ("prop", "blast", "eyes", "beacon", "thumb", "emblem"):
         h = float(ov.get("h", ov.get("size", 0.08))) * H
         return (x - h, y - h, x + h, y + h)
+    if kind == "magnifier":
+        r = float(ov.get("r", 0.18)) * min(W, H)
+        return (x - r, y - r, x + r * 1.8, y + r * 1.8)
+    if kind == "number" and spr is not None:
+        # The sprite's shadow padding is taller than the digit. The occlusion
+        # gate uses this box, so it has to be the ink, not the padding.
+        ink = spr.split()[-1].point(lambda p: 255 if p > 40 else 0)
+        bb = ink.getbbox()
+        if bb:
+            return (x - spr.width / 2 + bb[0], y - spr.height / 2 + bb[1],
+                    x - spr.width / 2 + bb[2], y - spr.height / 2 + bb[3])
     if spr is None:
         return (x - 10, y - 10, x + 10, y + 10)
     p = _ink_pad(spr)
@@ -1298,7 +1350,8 @@ def build_plan(story, tl, cam):
                 _LINES.append((ov, (a_, z_ if z_ is not None else a_ + 8.0)))
     for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
         for i, ov in enumerate(b.get("overlays") or []):
-            if ov["kind"] in ("flash", "route", "measure", "compare", "pipeline") or (
+            if ov["kind"] in ("flash", "route", "measure", "compare", "pipeline",
+                              "border", "split", "rider") or (
                     ov["kind"] == "card" and ov.get("face") == "insert"):
                 continue
             a, b2 = _frames_of(ov, tb)
@@ -1342,6 +1395,31 @@ def build_plan(story, tl, cam):
         pl = {"ov": ov, "win": win, "spr": spr, "leader": False, "scale": scale,
               "kind": kind}
 
+        if kind == "label" and ov.get("aim") == "coast" and ov.get("geo") and ov.get("region"):
+            # The label stays where it was authored (above the country). The
+            # leader hits the facing coast, not an interior point and not the sea.
+            import border as _border
+            lon, lat = float(ov["geo"][0]), float(ov["geo"][1])
+            pl.update(mode="geo", lon=lon, lat=lat, leader=True,
+                      aim=_border.coast_aim(ov["region"], lon, lat))
+            _PLAN[it["key"]] = pl
+            planned.append(pl)
+            continue
+        if kind == "number" and ov.get("region"):
+            import border as _border
+            lon, lat = _border.seat_number(ov["region"], ov.get("geo"), spr, mid)
+            pl.update(mode="geo", lon=float(lon), lat=float(lat))
+            _PLAN[it["key"]] = pl
+            planned.append(pl)
+            continue
+        if kind == "emblem" and ov.get("region") and not ov.get("geo"):
+            import border as _border
+            heart = _border.region_heart(ov["region"])
+            if heart:
+                pl.update(mode="geo", lon=heart[0], lat=heart[1])
+                _PLAN[it["key"]] = pl
+                planned.append(pl)
+                continue
         if kind in ("label", "number") and ov.get("region"):
             # A region label has three rules, in this order:
             #   1. its type is sized to the country, not to the frame — `Wales` at
@@ -1632,7 +1710,7 @@ def layout(items, cam, t):
     for it in items:
         ov = it["ov"]
         kind = ov["kind"]
-        if kind in ("route", "measure", "compare", "pipeline"):
+        if kind in ("route", "measure", "compare", "pipeline", "border", "split"):
             # Geo line-work is projected at draw time and claims no text pixels:
             # a full-frame box here would make the overlap audit report every
             # caption as colliding with the highway.
@@ -1642,6 +1720,21 @@ def layout(items, cam, t):
             continue
         if kind == "card" and ov.get("face") == "insert":
             it.update(box=(0.0, 0.0, float(W), float(H)), anchor=(W / 2.0, H / 2.0))
+            placed.append(it)
+            continue
+        if kind == "rider":
+            import border as _border
+            raw = [(float(p[0]), float(p[1])) for p in (ov.get("pts") or [])]
+            if len(raw) >= 2:
+                screen = [cam(px, py) for px, py in raw]
+                frac = _border.rider_frac(t, it["win"][0], ov.get("reveal") or 0,
+                                          ov.get("travel") or 3.0, lag=float(ov.get("lag") or 0))
+                x, y, _dx, _dy = _border.point_along(screen, max(0.02, frac))
+            else:
+                x, y = W / 2.0, H / 2.0
+            hh = float(ov.get("h", 0.07)) * H
+            it["anchor"] = (x, y)
+            it["box"] = (x - hh * 0.5, y - hh * 0.5, x + hh * 0.5, y + hh * 0.5)
             placed.append(it)
             continue
         if kind == "flash":
@@ -1740,7 +1833,8 @@ def layout(items, cam, t):
                 box = cb
                 x, y = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
                 anchor = (x, y)
-        it.update(box=box, anchor=anchor, spr=spr, need_leader=need_leader)
+        it.update(box=box, anchor=anchor, spr=spr, need_leader=need_leader,
+                  aim=pl.get("aim"))
         claimed.append(box)
         placed.append(it)
         boxes.append(box)
@@ -2280,23 +2374,35 @@ def draw_gauge(fr, ov, x, y, t, a, al):
     return 1
 
 
-def draw_measure(fr, ov, cam, t, a, b, al):
-    """Two-point span: double-headed arrow with its length set along it."""
-    p0, p1 = [cam(float(x), float(y)) for x, y in ov["pts"][:2]]
+def draw_measure(fr, ov, cam, t, a, b, al, screen=None, label_at=None):
+    """Two-point span: double-headed arrow with its length set along it.
+
+    `screen` is a rerouted polyline in pixels (the occlusion solver bends it
+    around text). `label_at` is where that label was cleared to.
+    """
+    if screen and len(screen) >= 2:
+        pts = [tuple(p) for p in screen]
+    else:
+        pts = [cam(float(x), float(y)) for x, y in ov["pts"][:2]]
+    p0, p1 = pts[0], pts[-1]
     ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
     w = max(2.0, float(ov.get("w", 0.0035)) * W)
     col = _hex(ov.get("col", [255, 255, 255]))
     grow = min(1.0, max(0.0, (t - a) / 0.30))
     grow = 1.0 - (1.0 - grow) ** 3
-    q0, q1 = p0, (p0[0] + (p1[0] - p0[0]) * grow, p0[1] + (p1[1] - p0[1]) * grow)
+    import border as _border_m
+    shown = _border_m.partial(pts, grow) if len(pts) > 2 else [
+        p0, (p0[0] + (p1[0] - p0[0]) * grow, p0[1] + (p1[1] - p0[1]) * grow)]
+    if len(shown) < 2:
+        shown = [p0, p0]
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    d.line([q0, q1], fill=(0, 0, 0, int(130 * al)), width=int(w + 5))
+    d.line(shown, fill=(0, 0, 0, int(130 * al)), width=int(w + 5))
     fr.alpha_composite(lay.filter(ImageFilter.GaussianBlur(1.0)))
     d2 = ImageDraw.Draw(fr)
-    d2.line([q0, q1], fill=col + (int(255 * al),), width=int(w))
+    d2.line(shown, fill=col + (int(255 * al),), width=int(w))
     head = max(9.0, w * 3.4)
-    for (ax, ay), sgn, tip in ((p0, +1, q0), (p1, -1, q1)):
+    for (ax, ay), sgn, tip in ((p0, +1, shown[0]), (p1, -1, shown[-1])):
         if sgn > 0 and grow < 0.98:
             continue
         bx, by = tip[0] + sgn * math.cos(ang) * head, tip[1] + sgn * math.sin(ang) * head
@@ -2307,18 +2413,38 @@ def draw_measure(fr, ov, cam, t, a, b, al):
     if txt and grow > 0.55:
         spr = _sprite(str(txt), int(float(ov.get("fs", 54))), col, "montserrat_bold", 0, TWO_TIER, 0.02)
         rot = spr.rotate(-math.degrees(ang), expand=True, resample=Image.BICUBIC)
-        cx, cy = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
-        off = spr.height * 0.86
-        cx += -math.sin(ang) * off
-        cy += math.cos(ang) * off
+        if label_at:
+            cx, cy = label_at
+        else:
+            cx, cy = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
+            off = spr.height * 0.86
+            cx += -math.sin(ang) * off
+            cy += math.cos(ang) * off
         paste(fr, rot, cx, cy, al=min(1.0, (grow - 0.55) / 0.45))
     return 2
 
 
-Z_ORDER = {"danger": 0, "route": 1, "pipeline": 1, "measure": 2, "pulse": 3,
-           "eyes": 4, "crowd": 4, "prop": 5, "blast": 6, "gauge": 7, "inset": 8,
-           "archive": 8, "flag_card": 8, "hex_badge": 8, "capital": 9, "label": 9,
-           "number": 10, "display": 10, "chip": 11, "quote": 11, "wordmark": 11,
+_WATER_MASK = {}
+
+
+def _water_mask(cam, ov):
+    """Frame land mask, cached for this camera. None when the prop is not maritime."""
+    if not ov.get("water"):
+        return None
+    key = (round(float(cam.lon), 3), round(float(cam.lat), 3), round(float(cam.hd), 4))
+    hit = _WATER_MASK.get(key)
+    if hit is None:
+        _WATER_MASK.clear()
+        hit = plate_mod.land(cam)
+        _WATER_MASK[key] = hit
+    return hit
+
+
+Z_ORDER = {"danger": 0, "route": 1, "pipeline": 1, "border": 2, "split": 2, "measure": 3,
+           "pulse": 4, "eyes": 5, "crowd": 5, "rider": 6, "prop": 6, "beacon": 6,
+           "thumb": 6, "emblem": 6, "blast": 7, "gauge": 8, "magnifier": 8, "inset": 9,
+           "archive": 9, "flag_card": 9, "hex_badge": 9, "capital": 10, "label": 10,
+           "number": 11, "display": 11, "chip": 12, "quote": 12, "wordmark": 12,
            "flash": 20}
 
 
@@ -2368,13 +2494,16 @@ def draw_overlays(items, fr, cam, t):
         # danger bloom) cannot materialise in 0.15 s: the frame difference jumps
         # from 0.3 to 13 in one frame and the eye reads a flash-cut. Those two
         # carry a longer authored fade.
-        if it.get("hold"):
-            # carried across a cut: already on screen, so no entrance fade
-            al = 1.0
-        else:
-            al = _fade_in(t, a, float(ov.get("fade_in", 0.15)))
-        if b is not None:
-            al *= _fade_out(t, b, 0.18)
+        # A pid shared with the previous beat keeps the chain's birth, so the
+        # fade does not dip and the entrance does not replay at the cut.
+        import border as _border
+        al, born, _held = _border.stage_alpha(
+            t, a, b, it.get("stage"), fade_in=float(ov.get("fade_in", 0.15)))
+        if it.get("hold") and not _held:
+            # carried across a cut (stagecraft pid chain / enter: hold):
+            # already on screen, so no entrance fade
+            al = _fade_out(t, b, 0.18) if b is not None else 1.0
+            _held = True
         if al <= 0.02:
             continue
         x, y = it["anchor"]
@@ -2387,6 +2516,12 @@ def draw_overlays(items, fr, cam, t):
                     drawn += stage.draw_flow(fr, run, t, (255, 255, 255),
                                              max(4.0, route_px(ov)[0] * 0.30), al=al * 0.9,
                                              seed=len(ov["pts"]))
+            if ov.get("rider"):
+                spec = dict(ov["rider"])
+                spec.setdefault("pts", ov["pts"])
+                spec.setdefault("reveal", ov.get("reveal") or 0)
+                spec["_born"] = born
+                drawn += _border.draw_rider(fr, spec, cam, t, a, al, _water_mask(cam, spec)) or 0
             continue
         if kind == "pipeline":
             drawn += stage.draw_pipeline(fr, ov, cam, t, a, b, al) or 0
@@ -2397,11 +2532,40 @@ def draw_overlays(items, fr, cam, t):
         if kind == "card":
             drawn += stagecraft.draw_card(fr, ov, cam, t, a, al) or 0
             continue
+        if kind == "border":
+            spec = dict(ov)
+            if it.get("screen_pts"):
+                spec["_screen"] = it["screen_pts"]
+            drawn += _border.draw_border(fr, spec, cam, t, a, al) or 0
+            continue
+        if kind == "split":
+            drawn += _border.draw_split(fr, ov, cam, t, a, al) or 0
+            continue
+        if kind == "rider":
+            spec = dict(ov)
+            spec["_born"] = born
+            drawn += _border.draw_rider(fr, spec, cam, t, a, al, _water_mask(cam, ov)) or 0
+            continue
+        if kind == "beacon":
+            scb = 1.0 if _held else (0.7 + 0.3 * _settle((t - born) / 0.4, 0.06))
+            drawn += _border.draw_beacon(fr, x, y, ov, t, born, al, sc=scb) or 0
+            continue
+        if kind == "magnifier":
+            drawn += _border.draw_magnifier(fr, cam, ov, al, at=it.get("anchor")) or 0
+            continue
+        if kind == "thumb":
+            scb = 1.0 if _held else (0.75 + 0.25 * _settle((t - born) / 0.35, 0.08))
+            drawn += _border.draw_thumb(fr, x, y, ov, al, sc=scb) or 0
+            continue
+        if kind == "emblem":
+            drawn += _border.draw_emblem(fr, x, y, ov, al) or 0
+            continue
         if kind == "danger":
             drawn += draw_danger(fr, ov, cam, t, a, b, al) or 0
             continue
         if kind == "measure":
-            drawn += draw_measure(fr, ov, cam, t, a, b, al) or 0
+            drawn += draw_measure(fr, ov, cam, t, a, b, al,
+                                  screen=it.get("screen_pts"), label_at=it.get("label_at")) or 0
             continue
         if kind in ("wordmark", "label", "display", "chip", "number", "capital"):
             if kind == "number" and ov.get("count"):
@@ -2421,9 +2585,23 @@ def draw_overlays(items, fr, cam, t):
                            fill=(0, 0, 0, int(185 * al)))
                 d0.ellipse([dx_ - r0, dy_ - r0, dx_ + r0, dy_ + r0],
                            fill=(255, 255, 255, int(250 * al)))
-            # numbers and chips ease in too (reviewer: they popped in one frame)
-            sc = 1.0 if kind in ("wordmark", "capital") else (
-                0.90 + 0.10 * p if kind in ("chip", "number") else 0.86 + 0.14 * p)
+            if kind == "number":
+                sc = 0.82 + 0.18 * _settle(min(1.0, (t - born) / 0.42), 0.05)
+                if it.get("plate") or ov.get("plate"):
+                    import occlusion as _occ
+                    numeral = _text_for_main(ov, cam) or spr
+                    ink = numeral.split()[-1].point(lambda p: 255 if p > 80 else 0)
+                    bb = ink.getbbox() or (0, 0, numeral.width, numeral.height)
+                    left = (spr.width - numeral.width) / 2.0
+                    ix = x + (left + (bb[0] + bb[2]) / 2 - spr.width / 2) * sc
+                    iy = y + ((bb[1] + bb[3]) / 2 - spr.height / 2) * sc
+                    _occ.paint_plate(fr, ix, iy, (bb[2] - bb[0]) * sc, (bb[3] - bb[1]) * sc, al)
+                if ov.get("tally"):
+                    shown = _border.tally_text(ov.get("text"), t, born, float(ov["tally"]))
+                    spr = _text_for(dict(ov, text=shown), cam) or spr
+            else:
+                sc = 1.0 if kind in ("wordmark", "capital") else (
+                    0.90 + 0.10 * p if kind == "chip" else 0.86 + 0.14 * p)
             if kind == "number" and ov.get("chip"):
                 d = ImageDraw.Draw(fr)
                 cw, chh = spr.width * 0.92, spr.height * 0.86
@@ -2445,16 +2623,19 @@ def draw_overlays(items, fr, cam, t):
             if kind in ("label", "capital"):
                 text_boxes.append(it["box"])
             target = None
-            if kind in ("label", "number"):
-                if ov.get("region"):
+            if it.get("aim"):
+                target = cam(float(it["aim"][0]), float(it["aim"][1]))
+            elif kind in ("label", "number"):
+                if ov.get("region") and ov.get("aim") != "coast":
                     g = labels_v2.main_mass(ov["region"])
                     if g is not None:
                         p0 = g.representative_point()
                         target = cam(p0.x, p0.y)
                 elif ov.get("leader"):
                     target = cam(float(ov["leader"][0]), float(ov["leader"][1]))
-            # a region name is never pointed at (REF t=09.00s: no dot, no arrow)
-            if ov.get("region"):
+            # a region name is never pointed at, unless it explicitly aims at
+            # its own coast (the Sweden / Finland leaders)
+            if ov.get("region") and ov.get("aim") != "coast":
                 target = None
             if target is not None and (it.get("need_leader") or ov.get("leader")):
                 # a callout that lands on a badge or another label points at the
@@ -2538,18 +2719,23 @@ def draw_overlays(items, fr, cam, t):
                                            stage.course(ov, cam, it["win"][0], it["win"][1])) or spr
             if spr is None:
                 continue
-            # A continued id is already in the shot. A traveller rocks less and
-            # leaves by stage.exit_scale. Everyone else pops in.
-            if it.get("hold") or ov.get("enter") == "hold":
+            # A continued id is already in the shot (stagecraft hold or a
+            # border pid chain). A traveller rocks less and leaves by
+            # stage.exit_scale. Everyone else pops in, measured from the
+            # chain's birth so a continued pid does not bounce.
+            if it.get("hold") or ov.get("enter") == "hold" or _held:
                 sc_, bob = 1.0, 0.0
             elif ov.get("enter") == "rise":
-                u = stagecraft.smoother((t - a) / 0.36)
+                u = stagecraft.smoother((t - born) / 0.36)
                 sc_, bob = 1.0, (1.0 - u) * 42.0
             else:
-                sc_, bob = premium_props.entrance(t, a, sum(map(ord, ic)) % 7)
+                sc_, bob = premium_props.entrance(t, born, sum(map(ord, ic)) % 7)
             if it.get("heading") is not None:
                 bob *= 0.5
             sc_ *= stage.exit_scale(ov, t, b)
+            if ov.get("water"):
+                x, y, _moved = _border.clear_water(x, y, _water_mask(cam, ov),
+                                                   radius=float(ov.get("water_r", 140)))
             if it.get("heading") is None and not ov.get("ride") and -spr.width * 0.5 <= x <= W + spr.width * 0.5 \
                     and -spr.height * 0.5 <= y <= H + spr.height * 0.5:
                 x, y = _clamp_pt(x, y, spr.width, spr.height)
@@ -2910,7 +3096,7 @@ def caption_spr(cap, fs):
     return _sprite(cap, fs, WHITE, "montserrat_bold", 0, CAP_SHADOW, 0.014)
 
 
-def draw_caption(fr, tl, t, avoid=()):
+def draw_caption(fr, tl, t, avoid=(), y=None):
     """One caption line, entering in 0.20 s and leaving only when the speech does.
 
     The v2 caption popped in at 94 % and grew on a linear ramp — a scale-in with
@@ -2936,7 +3122,8 @@ def draw_caption(fr, tl, t, avoid=()):
     if al <= 0.02:
         return 0, None
     hw, hh = spr.width * sc / 2, spr.height * sc / 2
-    box = (W / 2 - hw, gv2.CAPTION_Y - hh, W / 2 + hw, gv2.CAPTION_Y + hh)
+    cy = gv2.CAPTION_Y if y is None else float(y)
+    box = (W / 2 - hw, cy - hh, W / 2 + hw, cy + hh)
     bg = caption_bg_lum(fr, box, spr)
     scrim = bg > CAP_BG_MAX
     if scrim:
@@ -2945,7 +3132,7 @@ def draw_caption(fr, tl, t, avoid=()):
     LAST_CAPTION.clear()
     LAST_CAPTION.update(cap=cap, t=t, alpha=al, bg_l90=round(bg, 3), scrim=scrim,
                         bg_l90_after=round(bg2, 3), contrast=round(1.05 / (bg2 + 0.05), 2))
-    paste(fr, spr, W / 2, gv2.CAPTION_Y, al=al, sc=sc)
+    paste(fr, spr, W / 2, cy, al=al, sc=sc)
     return 1, box
 
 

@@ -1,0 +1,2146 @@
+{
+ "id": "market_island_remake",
+ "title": "The kink in the Sweden–Finland line",
+ "format": "80s",
+ "total_hint": 94.0,
+ "cam_range": "authored",
+ "projection": {
+  "xs": 1.25
+ },
+ "grade": {
+  "land": [
+   118,
+   122,
+   86
+  ],
+  "sea": [
+   28,
+   92,
+   112
+  ],
+  "land_mix": 0.18
+ },
+ "subjects": [
+  "Sweden",
+  "Finland",
+  "Russia"
+ ],
+ "time_aligned": false,
+ "ref_stats": {
+  "duration": 94.0,
+  "words": 160,
+  "wpm": 150,
+  "hard_cuts": 3,
+  "zoom_range_x": 900,
+  "moves_per_10s": 3.2,
+  "wpm_windows": [
+   [
+    0,
+    155
+   ],
+   [
+    10,
+    155
+   ],
+   [
+    20,
+    155
+   ],
+   [
+    30,
+    155
+   ],
+   [
+    40,
+    155
+   ],
+   [
+    50,
+    155
+   ],
+   [
+    60,
+    155
+   ],
+   [
+    70,
+    155
+   ],
+   [
+    80,
+    155
+   ],
+   [
+    90,
+    155
+   ]
+  ]
+ },
+ "cam_policy": {
+  "long_hold_s": 3.4,
+  "sub_gap_s": 2.6,
+  "sub_dist_h": 0.14,
+  "burst_max": 1.2,
+  "target_dv": 2.2
+ },
+ "basemap": {
+  "plates": [
+   "aland_z10",
+   "baltic_z8",
+   "europe_north_z6",
+   "world_z4"
+  ]
+ },
+ "beats": [
+  {
+   "id": "b01_sweden",
+   "role": "hook",
+   "say": "Here is Sweden.",
+   "clauses": [
+    {
+     "say": "Here is Sweden.",
+     "cap": "Here is Sweden"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.3,
+      17.5,
+      62.6,
+      14.0
+     ],
+     [
+      2.6,
+      16.8,
+      62.2,
+      11.5
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Sweden",
+      "col": "#006AA7",
+      "flag": "SE",
+      "a": 0.15,
+      "b": 4.0,
+      "alpha": 0.92,
+      "ease": 0.55,
+      "why": "the hook names Sweden and fills it with its flag"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "SWEDEN",
+     "geo": [
+      15.2,
+      67.2
+     ],
+     "leader": [
+      17.0,
+      63.5
+     ],
+     "a": -0.08,
+     "b": 2.6,
+     "fs": 1.05
+    }
+   ],
+   "t_hint": [
+    0.0,
+    2.4
+   ]
+  },
+  {
+   "id": "b02_finland",
+   "role": "hook",
+   "say": "And here is Finland, right beside it.",
+   "clauses": [
+    {
+     "say": "And here is Finland, right beside it.",
+     "cap": "And here is Finland"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.6,
+      19.2,
+      63.0,
+      9.8
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Sweden",
+      "col": "#006AA7",
+      "flag": "SE",
+      "a": -0.2,
+      "b": 2.6,
+      "alpha": 0.92,
+      "why": "carried from the hook"
+     },
+     {
+      "region": "Finland",
+      "col": "#003580",
+      "flag": "FI",
+      "a": 0.2,
+      "b": 2.8,
+      "alpha": 0.92,
+      "ease": 0.5,
+      "why": "the line names Finland"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "SWEDEN",
+     "geo": [
+      15.2,
+      67.2
+     ],
+     "leader": [
+      17.0,
+      63.5
+     ],
+     "a": -0.08,
+     "b": 3.3,
+     "fs": 1.0,
+     "pid": "lab-se"
+    },
+    {
+     "kind": "label",
+     "text": "FINLAND",
+     "geo": [
+      27.5,
+      67.0
+     ],
+     "leader": [
+      25.5,
+      64.0
+     ],
+     "a": 0.35,
+     "b": 3.0,
+     "fs": 1.0,
+     "pid": "lab-fi"
+    }
+   ],
+   "t_hint": [
+    2.4,
+    5.5
+   ]
+  },
+  {
+   "id": "b03_shared",
+   "role": "setup",
+   "say": "The two of them share one border, on the land and on the sea.",
+   "clauses": [
+    {
+     "say": "The two of them share one border,",
+     "cap": "They share one border"
+    },
+    {
+     "say": "on the land and on the sea.",
+     "cap": "on land and sea"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      20.2,
+      63.4,
+      12.0
+     ],
+     [
+      3.2,
+      20.6,
+      62.8,
+      9.5
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Sweden",
+      "col": "#3BB54A",
+      "a": -0.5,
+      "b": 4.2,
+      "alpha": 0.62,
+      "ease": 0.45,
+      "why": "Sweden is the subject, now in the flat political green"
+     },
+     {
+      "region": "Finland",
+      "col": "#2F6FE0",
+      "a": -0.45,
+      "b": 4.2,
+      "alpha": 0.62,
+      "ease": 0.45,
+      "why": "Finland is the subject, flat political blue"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "SWEDEN",
+     "geo": [
+      16.0,
+      68.6
+     ],
+     "region": "Sweden",
+     "aim": "coast",
+     "a": -0.08,
+     "b": 4.3,
+     "fs": 1.15,
+     "pid": "lab-se"
+    },
+    {
+     "kind": "label",
+     "text": "FINLAND",
+     "geo": [
+      26.4,
+      66.8
+     ],
+     "region": "Finland",
+     "aim": "coast",
+     "a": 0.1,
+     "b": 4.0,
+     "fs": 1.15,
+     "pid": "lab-fi"
+    },
+    {
+     "kind": "border",
+     "pts": [
+      [
+       21.4,
+       65.4
+      ],
+      [
+       20.8,
+       63.8
+      ],
+      [
+       20.15,
+       62.4
+      ],
+      [
+       19.7,
+       61.15
+      ],
+      [
+       19.45,
+       60.2
+      ]
+     ],
+     "col": "#F5D90A",
+     "w": 0.012,
+     "dash": [
+      22,
+      14
+     ],
+     "reveal": 0.9,
+     "head": true,
+     "ends": false,
+     "a": 0.05,
+     "b": 4.2,
+     "pid": "gulf-dash"
+    },
+    {
+     "kind": "magnifier",
+     "geo": [
+      19.85,
+      60.85
+     ],
+     "r": 0.18,
+     "zoom": 0.22,
+     "a": 0.2,
+     "b": 4.0,
+     "handle": 55
+    },
+    {
+     "kind": "label",
+     "text": "THE GULF",
+     "pos": [
+      0.5,
+      0.18
+     ],
+     "a": 0.05,
+     "b": 4.0
+    }
+   ],
+   "t_hint": [
+    5.5,
+    9.6
+   ]
+  },
+  {
+   "id": "b04_closer",
+   "role": "turn",
+   "say": "Look closer, and closer again. The line starts to kink.",
+   "clauses": [
+    {
+     "say": "Look closer, and closer again.",
+     "cap": "Look closer"
+    },
+    {
+     "say": "The line starts to kink.",
+     "cap": "The line starts to kink"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.6,
+      19.6,
+      61.4,
+      3.2
+     ],
+     [
+      2.2,
+      19.28,
+      60.55,
+      1.15
+     ],
+     [
+      3.6,
+      19.18,
+      60.34,
+      0.28
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "CLOSER",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "a": 0.0,
+     "b": 3.6
+    },
+    {
+     "kind": "border",
+     "pts": [
+      [
+       21.2,
+       65.2
+      ],
+      [
+       20.6,
+       63.6
+      ],
+      [
+       20.0,
+       62.2
+      ],
+      [
+       19.6,
+       61.0
+      ],
+      [
+       19.35,
+       60.45
+      ],
+      [
+       19.132,
+       60.3026
+      ],
+      [
+       19.132,
+       60.3006
+      ],
+      [
+       19.1287,
+       60.3006
+      ],
+      [
+       19.1287,
+       60.2992
+      ],
+      [
+       19.1343,
+       60.2992
+      ],
+      [
+       19.1343,
+       60.2978
+      ],
+      [
+       19.131,
+       60.2978
+      ],
+      [
+       19.131,
+       60.2966
+      ],
+      [
+       19.14,
+       60.1
+      ],
+      [
+       19.1,
+       59.55
+      ],
+      [
+       19.05,
+       59.05
+      ]
+     ],
+     "col": "#F5D90A",
+     "w": 0.006,
+     "dash": [
+      18,
+      12
+     ],
+     "reveal": 0.0,
+     "a": -0.2,
+     "b": 4.2,
+     "pid": "sea-line"
+    },
+    {
+     "kind": "rider",
+     "icon": "container_ship",
+     "pts": [
+      [
+       20.2,
+       62.8
+      ],
+      [
+       19.7,
+       61.6
+      ],
+      [
+       19.35,
+       60.7
+      ],
+      [
+       19.2,
+       60.15
+      ]
+     ],
+     "h": 0.055,
+     "travel": 3.4,
+     "water": true,
+     "a": 0.3,
+     "b": 3.8,
+     "pid": "gulf-ship"
+    }
+   ],
+   "t_hint": [
+    9.6,
+    13.2
+   ]
+  },
+  {
+   "id": "b05_zigzag",
+   "role": "turn",
+   "say": "On a rock smaller than a car park, the border turns into steps.",
+   "clauses": [
+    {
+     "say": "On a rock smaller than a car park,",
+     "cap": "smaller than a car park"
+    },
+    {
+     "say": "the border turns into steps.",
+     "cap": "the border turns to steps"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.3,
+      19.1336,
+      60.3014,
+      0.012
+     ],
+     [
+      2.2,
+      19.1334,
+      60.3012,
+      0.01
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "THE ROCK",
+     "geo": [
+      19.131,
+      60.3005
+     ],
+     "a": -0.08,
+     "b": 4.8,
+     "fs": 0.7
+    },
+    {
+     "kind": "border",
+     "pts": [
+      [
+       19.132,
+       60.3026
+      ],
+      [
+       19.132,
+       60.3006
+      ],
+      [
+       19.1287,
+       60.3006
+      ],
+      [
+       19.1287,
+       60.2992
+      ],
+      [
+       19.1343,
+       60.2992
+      ],
+      [
+       19.1343,
+       60.2978
+      ],
+      [
+       19.131,
+       60.2978
+      ],
+      [
+       19.131,
+       60.2966
+      ]
+     ],
+     "col": "#F7F4EE",
+     "w": 0.016,
+     "reveal": 1.3,
+     "ends": true,
+     "a": 0.15,
+     "b": 4.6,
+     "pid": "zig-white"
+    },
+    {
+     "kind": "border",
+     "pts": [
+      [
+       19.14,
+       60.1
+      ],
+      [
+       19.12,
+       59.7
+      ],
+      [
+       19.08,
+       59.3
+      ]
+     ],
+     "col": "#F5D90A",
+     "w": 0.01,
+     "dash": [
+      16,
+      12
+     ],
+     "reveal": 1.1,
+     "a": 0.4,
+     "b": 4.6,
+     "pid": "zig-tail"
+    },
+    {
+     "kind": "border",
+     "pts": [
+      [
+       19.132,
+       60.303
+      ],
+      [
+       19.132,
+       60.3016
+      ],
+      [
+       19.136,
+       60.3016
+      ],
+      [
+       19.136,
+       60.3006
+      ]
+     ],
+     "col": "#FF3B30",
+     "w": 0.02,
+     "reveal": 0.8,
+     "glow": 1,
+     "a": 0.5,
+     "b": 3.2
+    }
+   ],
+   "t_hint": [
+    13.2,
+    17.8
+   ]
+  },
+  {
+   "id": "b06_story",
+   "role": "turn",
+   "say": "Under that kink there is a real story.",
+   "clauses": [
+    {
+     "say": "Under that kink there is a real story.",
+     "cap": "There is a real story"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.2,
+      19.14,
+      60.3,
+      0.05
+     ]
+    ],
+    "transition": "glide"
+   },
+   "plate": {
+    "state": "night"
+   },
+   "overlays": [
+    {
+     "kind": "display",
+     "text": "A real story",
+     "pos": [
+      0.5,
+      0.42
+     ],
+     "a": -0.3,
+     "b": 3.2,
+     "size_h": 0.055
+    }
+   ],
+   "t_hint": [
+    17.8,
+    21.0
+   ]
+  },
+  {
+   "id": "b07_war",
+   "role": "setup",
+   "say": "Early in the nineteenth century, Europe was at war.",
+   "clauses": [
+    {
+     "say": "Early in the nineteenth century,",
+     "cap": "The nineteenth century"
+    },
+    {
+     "say": "Europe was at war.",
+     "cap": "Europe was at war"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.15,
+      12.0,
+      52.0,
+      28.0,
+      "hard"
+     ],
+     [
+      2.4,
+      18.0,
+      54.0,
+      22.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sepia",
+    "fills": [
+     {
+      "region": "Sweden",
+      "col": "#3BB54A",
+      "a": 0.4,
+      "b": 5.5,
+      "alpha": 0.45,
+      "why": "Sweden is still the subject of the war that follows"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "1809",
+     "tally": 0.7,
+     "sub": "THE YEAR",
+     "pos": [
+      0.5,
+      0.22
+     ],
+     "a": -0.08,
+     "b": 6.4,
+     "size_h": 0.09
+    },
+    {
+     "kind": "prop",
+     "icon": "armed_figure",
+     "geo": [
+      10.5,
+      51.5
+     ],
+     "h": 0.09,
+     "why": "Europe was at war",
+     "a": 1.0,
+     "b": 4.6,
+     "pid": "soldier"
+    }
+   ],
+   "t_hint": [
+    21.2,
+    27.4
+   ]
+  },
+  {
+   "id": "b08_empire",
+   "role": "turn",
+   "say": "Sweden lost. What is now Finland passed to the Russian Empire.",
+   "clauses": [
+    {
+     "say": "Sweden lost.",
+     "cap": "Sweden lost"
+    },
+    {
+     "say": "What is now Finland passed to the Russian Empire.",
+     "cap": "Finland passed to Russia"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.8,
+      24.0,
+      62.0,
+      16.0
+     ],
+     [
+      3.2,
+      27.0,
+      63.5,
+      12.5
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Sweden",
+      "col": "#3BB54A",
+      "a": 0.1,
+      "b": 8.0,
+      "alpha": 0.62,
+      "why": "Sweden, the side that lost"
+     },
+     {
+      "region": "Russia",
+      "col": "#C0392B",
+      "a": 0.8,
+      "b": 8.0,
+      "alpha": 0.55,
+      "ease": 0.6,
+      "why": "the line names the Russian Empire"
+     },
+     {
+      "region": "Finland",
+      "col": "#C0392B",
+      "a": 1.6,
+      "b": 8.0,
+      "alpha": 0.62,
+      "ease": 0.55,
+      "why": "Finland has just been named as passing to Russia"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "1809",
+     "sub": "THE YEAR",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "a": -0.08,
+     "b": 9.4,
+     "size_h": 0.08,
+     "pid": "year-1809"
+    },
+    {
+     "kind": "flag_card",
+     "flag": "SE",
+     "geo": [
+      15.5,
+      60.5
+     ],
+     "size_w": 0.1,
+     "a": 0.4,
+     "b": 7.2
+    },
+    {
+     "kind": "flag_card",
+     "flag": "RU",
+     "geo": [
+      32.0,
+      61.5
+     ],
+     "size_w": 0.1,
+     "a": 1.3,
+     "b": 7.2
+    },
+    {
+     "kind": "label",
+     "text": "SWEDEN",
+     "geo": [
+      14.8,
+      63.4
+     ],
+     "a": 0.3,
+     "b": 7.0
+    },
+    {
+     "kind": "label",
+     "text": "RUSSIA",
+     "geo": [
+      34.0,
+      64.5
+     ],
+     "a": 1.5,
+     "b": 7.0
+    }
+   ],
+   "t_hint": [
+    27.6,
+    36.8
+   ]
+  },
+  {
+   "id": "b09_straight",
+   "role": "turn",
+   "say": "The new border ran dead straight across one tiny island.",
+   "clauses": [
+    {
+     "say": "The new border ran dead straight",
+     "cap": "A new border"
+    },
+    {
+     "say": "across one tiny island.",
+     "cap": "across one tiny island"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.7,
+      20.5,
+      61.2,
+      4.5
+     ],
+     [
+      2.4,
+      19.22,
+      60.4,
+      0.42
+     ],
+     [
+      3.8,
+      19.145,
+      60.304,
+      0.06
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": [
+       [
+        [
+         19.1235,
+         60.3016
+        ],
+        [
+         19.1265,
+         60.3024
+        ],
+        [
+         19.131,
+         60.302
+        ],
+        [
+         19.1345,
+         60.301
+        ],
+        [
+         19.136,
+         60.2998
+        ],
+        [
+         19.1355,
+         60.2984
+        ],
+        [
+         19.1325,
+         60.2976
+        ],
+        [
+         19.1285,
+         60.2972
+        ],
+        [
+         19.125,
+         60.2978
+        ],
+        [
+         19.1228,
+         60.299
+        ],
+        [
+         19.1226,
+         60.3004
+        ],
+        [
+         19.1235,
+         60.3016
+        ]
+       ]
+      ],
+      "name": "Märket",
+      "col": "#8C7A5C",
+      "a": 1.6,
+      "b": 5.2,
+      "alpha": 0.5,
+      "why": "the island the new border crosses"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "border",
+     "pts": [
+      [
+       19.1322,
+       60.3034
+      ],
+      [
+       19.1322,
+       60.298
+      ]
+     ],
+     "col": "#F4F1EA",
+     "w": 0.01,
+     "reveal": 1.4,
+     "ends": true,
+     "a": 1.8,
+     "b": 5.0,
+     "pid": "straight"
+    },
+    {
+     "kind": "number",
+     "text": "1809",
+     "sub": "STRAIGHT CUT",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "a": -0.08,
+     "b": 5.4,
+     "size_h": 0.07
+    }
+   ],
+   "t_hint": [
+    37.0,
+    42.4
+   ]
+  },
+  {
+   "id": "b10_light",
+   "role": "setup",
+   "say": "Decades later the Finns built a lighthouse on the highest point.",
+   "clauses": [
+    {
+     "say": "Decades later the Finns built a lighthouse",
+     "cap": "They built a lighthouse"
+    },
+    {
+     "say": "on the highest point.",
+     "cap": "on the highest point"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.15,
+      20.0,
+      62.8,
+      8.0,
+      "hard"
+     ],
+     [
+      2.2,
+      19.8,
+      62.4,
+      7.2
+     ],
+     [
+      6.0,
+      19.9,
+      62.3,
+      7.0
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "Sweden",
+      "col": "#3BB54A",
+      "a": 0.1,
+      "b": 6.5,
+      "alpha": 0.58,
+      "why": "Sweden, still one side of the island"
+     },
+     {
+      "region": "Finland",
+      "col": "#2F6FE0",
+      "a": 0.15,
+      "b": 6.5,
+      "alpha": 0.58,
+      "why": "Finland, the side that built the light"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "number",
+     "text": "1885",
+     "tally": 0.8,
+     "sub": "THE LIGHT",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "a": -0.08,
+     "b": 6.8,
+     "size_h": 0.09
+    },
+    {
+     "kind": "beacon",
+     "geo": [
+      19.85,
+      61.85
+     ],
+     "h": 0.2,
+     "a": 0.7,
+     "b": 6.2,
+     "pid": "light"
+    },
+    {
+     "kind": "flag_card",
+     "flag": "SE",
+     "geo": [
+      16.2,
+      61.2
+     ],
+     "size_w": 0.11,
+     "a": 0.4,
+     "b": 6.0
+    },
+    {
+     "kind": "flag_card",
+     "flag": "FI",
+     "geo": [
+      23.4,
+      62.4
+     ],
+     "size_w": 0.11,
+     "a": 0.55,
+     "b": 6.0
+    }
+   ],
+   "t_hint": [
+    42.6,
+    49.2
+   ]
+  },
+  {
+   "id": "b11_swedish",
+   "role": "turn",
+   "say": "That point sat on the Swedish side of the line.",
+   "clauses": [
+    {
+     "say": "That point sat on the Swedish side of the line.",
+     "cap": "It was on the Swedish side"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.1,
+      19.15,
+      60.32,
+      0.18
+     ],
+     [
+      2.8,
+      19.142,
+      60.303,
+      0.048
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": [
+       [
+        [
+         19.1235,
+         60.3016
+        ],
+        [
+         19.1265,
+         60.3024
+        ],
+        [
+         19.131,
+         60.302
+        ],
+        [
+         19.1345,
+         60.301
+        ],
+        [
+         19.136,
+         60.2998
+        ],
+        [
+         19.1355,
+         60.2984
+        ],
+        [
+         19.1325,
+         60.2976
+        ],
+        [
+         19.1285,
+         60.2972
+        ],
+        [
+         19.125,
+         60.2978
+        ],
+        [
+         19.1228,
+         60.299
+        ],
+        [
+         19.1226,
+         60.3004
+        ],
+        [
+         19.1235,
+         60.3016
+        ]
+       ]
+      ],
+      "name": "Märket",
+      "col": "#8C7A5C",
+      "a": 0.2,
+      "b": 5.5,
+      "alpha": 0.45,
+      "why": "back on the skerry"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "border",
+     "pts": [
+      [
+       19.1322,
+       60.3034
+      ],
+      [
+       19.1322,
+       60.298
+      ]
+     ],
+     "col": "#F4F1EA",
+     "w": 0.012,
+     "reveal": 0.9,
+     "a": 0.3,
+     "b": 5.2,
+     "pid": "straight"
+    },
+    {
+     "kind": "beacon",
+     "geo": [
+      19.131,
+      60.2992
+     ],
+     "h": 0.22,
+     "a": 0.15,
+     "b": 5.2,
+     "pid": "light"
+    },
+    {
+     "kind": "flag_card",
+     "flag": "SE",
+     "geo": [
+      19.126,
+      60.3016
+     ],
+     "size_w": 0.09,
+     "a": 0.8,
+     "b": 5.0,
+     "pid": "flag-se"
+    },
+    {
+     "kind": "flag_card",
+     "flag": "FI",
+     "geo": [
+      19.148,
+      60.3012
+     ],
+     "size_w": 0.09,
+     "a": 0.9,
+     "b": 5.0,
+     "pid": "flag-fi"
+    },
+    {
+     "kind": "label",
+     "text": "Sweden",
+     "pos": [
+      0.5,
+      0.16
+     ],
+     "a": 0.0,
+     "b": 5.6
+    }
+   ],
+   "t_hint": [
+    49.4,
+    55.0
+   ]
+  },
+  {
+   "id": "b12_drink",
+   "role": "turn",
+   "say": "This is where a war usually starts. Not this time.",
+   "clauses": [
+    {
+     "say": "This is where a war usually starts.",
+     "cap": "Where a war starts"
+    },
+    {
+     "say": "Not this time.",
+     "cap": "Not this time"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.4,
+      19.14,
+      60.302,
+      0.046
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": [
+       [
+        [
+         19.1235,
+         60.3016
+        ],
+        [
+         19.1265,
+         60.3024
+        ],
+        [
+         19.131,
+         60.302
+        ],
+        [
+         19.1345,
+         60.301
+        ],
+        [
+         19.136,
+         60.2998
+        ],
+        [
+         19.1355,
+         60.2984
+        ],
+        [
+         19.1325,
+         60.2976
+        ],
+        [
+         19.1285,
+         60.2972
+        ],
+        [
+         19.125,
+         60.2978
+        ],
+        [
+         19.1228,
+         60.299
+        ],
+        [
+         19.1226,
+         60.3004
+        ],
+        [
+         19.1235,
+         60.3016
+        ]
+       ]
+      ],
+      "name": "Märket",
+      "col": "#8C7A5C",
+      "a": -0.2,
+      "b": 6.5,
+      "alpha": 0.45,
+      "why": "the same skerry, still in frame"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "beacon",
+     "geo": [
+      19.131,
+      60.2992
+     ],
+     "h": 0.22,
+     "a": -0.2,
+     "b": 6.6,
+     "pid": "light"
+    },
+    {
+     "kind": "flag_card",
+     "flag": "SE",
+     "geo": [
+      19.126,
+      60.3016
+     ],
+     "size_w": 0.09,
+     "a": -0.2,
+     "b": 6.0,
+     "pid": "flag-se"
+    },
+    {
+     "kind": "flag_card",
+     "flag": "FI",
+     "geo": [
+      19.148,
+      60.3012
+     ],
+     "size_w": 0.09,
+     "a": -0.2,
+     "b": 6.0,
+     "pid": "flag-fi"
+    },
+    {
+     "kind": "rider",
+     "icon": "container_ship",
+     "pts": [
+      [
+       19.118,
+       60.3036
+      ],
+      [
+       19.122,
+       60.3016
+      ],
+      [
+       19.12,
+       60.2994
+      ],
+      [
+       19.116,
+       60.2978
+      ]
+     ],
+     "h": 0.07,
+     "travel": 5.5,
+     "lag": 0.0,
+     "water": true,
+     "a": 0.4,
+     "b": 6.2,
+     "pid": "ship-a"
+    },
+    {
+     "kind": "rider",
+     "icon": "cruise_ship",
+     "pts": [
+      [
+       19.118,
+       60.3036
+      ],
+      [
+       19.122,
+       60.3016
+      ],
+      [
+       19.12,
+       60.2994
+      ],
+      [
+       19.116,
+       60.2978
+      ]
+     ],
+     "h": 0.06,
+     "travel": 5.5,
+     "lag": 1.4,
+     "water": true,
+     "a": 0.4,
+     "b": 6.2,
+     "pid": "ship-b"
+    }
+   ],
+   "t_hint": [
+    55.2,
+    61.6
+   ]
+  },
+  {
+   "id": "b13_liked",
+   "role": "setup",
+   "say": "Sweden liked the light. So did every ship that passed it.",
+   "clauses": [
+    {
+     "say": "Sweden liked the light.",
+     "cap": "Sweden liked the light"
+    },
+    {
+     "say": "So did every ship that passed it.",
+     "cap": "So did the ships"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.6,
+      19.138,
+      60.301,
+      0.042
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": [
+       [
+        [
+         19.1235,
+         60.3016
+        ],
+        [
+         19.1265,
+         60.3024
+        ],
+        [
+         19.131,
+         60.302
+        ],
+        [
+         19.1345,
+         60.301
+        ],
+        [
+         19.136,
+         60.2998
+        ],
+        [
+         19.1355,
+         60.2984
+        ],
+        [
+         19.1325,
+         60.2976
+        ],
+        [
+         19.1285,
+         60.2972
+        ],
+        [
+         19.125,
+         60.2978
+        ],
+        [
+         19.1228,
+         60.299
+        ],
+        [
+         19.1226,
+         60.3004
+        ],
+        [
+         19.1235,
+         60.3016
+        ]
+       ]
+      ],
+      "name": "Märket",
+      "col": "#8C7A5C",
+      "a": -0.2,
+      "b": 8.0,
+      "alpha": 0.45,
+      "why": "still the skerry"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "beacon",
+     "geo": [
+      19.131,
+      60.2992
+     ],
+     "h": 0.22,
+     "a": -0.2,
+     "b": 7.6,
+     "pid": "light"
+    },
+    {
+     "kind": "flag_card",
+     "flag": "SE",
+     "geo": [
+      19.126,
+      60.3016
+     ],
+     "size_w": 0.09,
+     "a": -0.2,
+     "b": 7.4,
+     "pid": "flag-se"
+    },
+    {
+     "kind": "flag_card",
+     "flag": "FI",
+     "geo": [
+      19.148,
+      60.3012
+     ],
+     "size_w": 0.09,
+     "a": -0.2,
+     "b": 7.4,
+     "pid": "flag-fi"
+    },
+    {
+     "kind": "rider",
+     "icon": "container_ship",
+     "pts": [
+      [
+       19.118,
+       60.3036
+      ],
+      [
+       19.122,
+       60.3016
+      ],
+      [
+       19.12,
+       60.2994
+      ],
+      [
+       19.116,
+       60.2978
+      ]
+     ],
+     "h": 0.07,
+     "travel": 6.0,
+     "water": true,
+     "a": -0.2,
+     "b": 7.4,
+     "pid": "ship-a"
+    },
+    {
+     "kind": "rider",
+     "icon": "cruise_ship",
+     "pts": [
+      [
+       19.118,
+       60.3036
+      ],
+      [
+       19.122,
+       60.3016
+      ],
+      [
+       19.12,
+       60.2994
+      ],
+      [
+       19.116,
+       60.2978
+      ]
+     ],
+     "h": 0.06,
+     "travel": 6.0,
+     "lag": 1.6,
+     "water": true,
+     "a": -0.2,
+     "b": 7.4,
+     "pid": "ship-b"
+    }
+   ],
+   "t_hint": [
+    61.8,
+    69.4
+   ]
+  },
+  {
+   "id": "b14_redraw",
+   "role": "payoff",
+   "say": "They left the lighthouse where it was, and redrew the border around it.",
+   "clauses": [
+    {
+     "say": "They left the lighthouse where it was,",
+     "cap": "They left the lighthouse"
+    },
+    {
+     "say": "and redrew the border around it.",
+     "cap": "and redrew the border"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.5,
+      19.139,
+      60.3015,
+      0.038
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": [
+       [
+        [
+         19.1235,
+         60.3016
+        ],
+        [
+         19.1265,
+         60.3024
+        ],
+        [
+         19.131,
+         60.302
+        ],
+        [
+         19.1345,
+         60.301
+        ],
+        [
+         19.136,
+         60.2998
+        ],
+        [
+         19.1355,
+         60.2984
+        ],
+        [
+         19.1325,
+         60.2976
+        ],
+        [
+         19.1285,
+         60.2972
+        ],
+        [
+         19.125,
+         60.2978
+        ],
+        [
+         19.1228,
+         60.299
+        ],
+        [
+         19.1226,
+         60.3004
+        ],
+        [
+         19.1235,
+         60.3016
+        ]
+       ]
+      ],
+      "name": "Märket",
+      "col": "#8C7A5C",
+      "a": -0.2,
+      "b": 8.5,
+      "alpha": 0.35,
+      "why": "the rock under the new line"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "beacon",
+     "geo": [
+      19.131,
+      60.2992
+     ],
+     "h": 0.2,
+     "a": -0.2,
+     "b": 8.8,
+     "pid": "light"
+    },
+    {
+     "kind": "flag_card",
+     "flag": "SE",
+     "geo": [
+      19.126,
+      60.3018
+     ],
+     "size_w": 0.08,
+     "a": -0.2,
+     "b": 8.0,
+     "pid": "flag-se"
+    },
+    {
+     "kind": "flag_card",
+     "flag": "FI",
+     "geo": [
+      19.15,
+      60.301
+     ],
+     "size_w": 0.08,
+     "a": -0.2,
+     "b": 8.0,
+     "pid": "flag-fi"
+    },
+    {
+     "kind": "border",
+     "pts": [
+      [
+       19.132,
+       60.3026
+      ],
+      [
+       19.132,
+       60.3006
+      ],
+      [
+       19.1287,
+       60.3006
+      ],
+      [
+       19.1287,
+       60.2992
+      ],
+      [
+       19.1343,
+       60.2992
+      ],
+      [
+       19.1343,
+       60.2978
+      ],
+      [
+       19.131,
+       60.2978
+      ],
+      [
+       19.131,
+       60.2966
+      ]
+     ],
+     "col": "#F7F4EE",
+     "w": 0.014,
+     "reveal": 2.4,
+     "ends": true,
+     "flow": true,
+     "a": 1.2,
+     "b": 8.2,
+     "pid": "zig-white"
+    }
+   ],
+   "t_hint": [
+    69.6,
+    78.2
+   ]
+  },
+  {
+   "id": "b15_equal",
+   "role": "payoff",
+   "say": "Each side kept the same amount of rock. Nobody fought.",
+   "clauses": [
+    {
+     "say": "Each side kept the same amount of rock.",
+     "cap": "The same amount of rock"
+    },
+    {
+     "say": "Nobody fought.",
+     "cap": "Nobody fought"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      1.2,
+      19.137,
+      60.301,
+      0.024
+     ],
+     [
+      3.4,
+      19.136,
+      60.3008,
+      0.02
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "split",
+     "region": [
+      [
+       [
+        19.1235,
+        60.3016
+       ],
+       [
+        19.1265,
+        60.3024
+       ],
+       [
+        19.131,
+        60.302
+       ],
+       [
+        19.1345,
+        60.301
+       ],
+       [
+        19.136,
+        60.2998
+       ],
+       [
+        19.1355,
+        60.2984
+       ],
+       [
+        19.1325,
+        60.2976
+       ],
+       [
+        19.1285,
+        60.2972
+       ],
+       [
+        19.125,
+        60.2978
+       ],
+       [
+        19.1228,
+        60.299
+       ],
+       [
+        19.1226,
+        60.3004
+       ],
+       [
+        19.1235,
+        60.3016
+       ]
+      ]
+     ],
+     "line": [
+      [
+       19.132,
+       60.3026
+      ],
+      [
+       19.132,
+       60.3006
+      ],
+      [
+       19.1287,
+       60.3006
+      ],
+      [
+       19.1287,
+       60.2992
+      ],
+      [
+       19.1343,
+       60.2992
+      ],
+      [
+       19.1343,
+       60.2978
+      ],
+      [
+       19.131,
+       60.2978
+      ],
+      [
+       19.131,
+       60.2966
+      ]
+     ],
+     "a_col": "#2F6FE0",
+     "b_col": "#3BB54A",
+     "alpha": 0.78,
+     "ease": 0.7,
+     "reveal": 1.5,
+     "line_col": "#F7F4EE",
+     "line_w": 0.016,
+     "a": 0.3,
+     "b": 8.5,
+     "pid": "split-island"
+    },
+    {
+     "kind": "beacon",
+     "geo": [
+      19.131,
+      60.2992
+     ],
+     "h": 0.18,
+     "a": -0.2,
+     "b": 8.6,
+     "pid": "light"
+    },
+    {
+     "kind": "flag_card",
+     "flag": "SE",
+     "geo": [
+      19.127,
+      60.3019
+     ],
+     "size_w": 0.08,
+     "a": -0.2,
+     "b": 8.0,
+     "pid": "flag-se"
+    },
+    {
+     "kind": "flag_card",
+     "flag": "FI",
+     "geo": [
+      19.149,
+      60.3006
+     ],
+     "size_w": 0.08,
+     "a": -0.2,
+     "b": 8.0,
+     "pid": "flag-fi"
+    },
+    {
+     "kind": "label",
+     "text": "SWEDEN",
+     "geo": [
+      19.129,
+      60.2994
+     ],
+     "a": 1.4,
+     "b": 7.6,
+     "fs": 0.7
+    },
+    {
+     "kind": "label",
+     "text": "FINLAND",
+     "geo": [
+      19.146,
+      60.3022
+     ],
+     "a": 1.6,
+     "b": 7.6,
+     "fs": 0.7
+    }
+   ],
+   "t_hint": [
+    78.4,
+    86.8
+   ]
+  },
+  {
+   "id": "b16_polite",
+   "role": "payoff",
+   "say": "The most polite border change in Europe.",
+   "clauses": [
+    {
+     "say": "The most polite border change in Europe.",
+     "cap": "The most polite change"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.4,
+      19.1336,
+      60.3014,
+      0.01
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Märket",
+     "geo": [
+      19.1336,
+      60.3022
+     ],
+     "a": -0.08,
+     "b": 11.4,
+     "fs": 0.7
+    }
+   ],
+   "t_hint": [
+    87.0,
+    98.2
+   ]
+  }
+ ]
+}

@@ -39,8 +39,10 @@ ROOT = Path(__file__).resolve().parent
 SUBJECT_KINDS = {"route", "measure", "danger", "label", "capital", "number", "chip",
                  "prop", "crowd", "blast", "hex_badge", "flag_card", "inset",
                  "archive", "wordmark", "eyes", "pulse", "gauge", "medallion",
-                 "compare", "card", "pipeline"}
-CARRY_KINDS = ("route", "pipeline", "measure", "danger", "prop", "crowd", "pulse")
+                 "compare", "card", "pipeline",
+                 "border", "split", "rider", "beacon", "magnifier", "thumb", "emblem"}
+CARRY_KINDS = ("route", "pipeline", "measure", "danger", "prop", "crowd", "pulse",
+               "border", "split", "rider", "beacon", "magnifier", "thumb", "emblem")
 LINE_WORDS = {"highway", "highways", "road", "roads", "route", "routes", "cable",
               "cables", "pipeline", "pipelines", "railway", "railways", "rail",
               "canal", "front", "frontline", "trail", "corridor", "lane", "lanes",
@@ -450,7 +452,9 @@ def pass_number_context(story, tl, log):
             if subj and not ov.get("sub"):
                 ov["sub"] = subj.upper() if ov.get("kind") in ("display", "wordmark") else subj
             if not number_ok(ov):
-                ov["sub"] = cap or say
+                # A whole caption under a digit becomes a second caption and
+                # a box big enough to cover the region. Three words is a label.
+                ov["sub"] = " ".join((cap or say).split()[:3])
             ov["auto"] = "number_context"
             log.append({"rule": "number_context", "text_from": text, "text_to": ov["text"],
                         "sub": ov.get("sub")})

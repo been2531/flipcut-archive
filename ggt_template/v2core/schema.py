@@ -21,6 +21,7 @@ KINDS = TEXT_KINDS | {
     "flag_card", "hex_badge", "prop", "blast", "eyes", "crowd", "route", "measure",
     "danger", "flash", "inset", "archive", "pulse", "gauge", "medallion", "compare",
     "card", "pipeline",
+    "border", "split", "rider", "beacon", "magnifier", "thumb", "emblem",
 }
 PLATE_STATES = {"sat", "night", "pastel", "flash", "inverse", "satellite",
                 "blueprint", "sepia", "dark", "photo"}
@@ -90,7 +91,7 @@ def validate(story: dict, total: float | None = None) -> dict:
             err("E_CAM", bp + ".cam", "beat needs a cam {lon,lat,hd} (or moves)")
         else:
             if not cam.get("moves"):
-                for k, lo, hi in (("lon", -180, 180), ("lat", -85, 85), ("hd", 0.2, 180)):
+                for k, lo, hi in (("lon", -180, 180), ("lat", -85, 85), ("hd", 0.008, 180)):
                     if _num(cam.get(k), lo, hi) is None:
                         err("E_CAM_KEY", f"{bp}.cam.{k}", f"{k} must be {lo}..{hi}")
             else:
@@ -101,7 +102,7 @@ def validate(story: dict, total: float | None = None) -> dict:
                         continue
                     if _num(m[0], 0, 600) is None:
                         err("E_MOVE_T", mp, "t must be seconds from the beat start")
-                    for j, (lo, hi) in ((1, (-180, 180)), (2, (-85, 85)), (3, (0.2, 180))):
+                    for j, (lo, hi) in ((1, (-180, 180)), (2, (-85, 85)), (3, (0.008, 180))):
                         if _num(m[j], lo, hi) is None:
                             err("E_MOVE_GEO", mp, f"component {j} must be {lo}..{hi}")
                     if len(m) > 4 and m[4] not in ("glide", "cut", "hard", "hold", "cruise"):
@@ -142,6 +143,21 @@ def validate(story: dict, total: float | None = None) -> dict:
                 err("E_OV_TEXT", op, f"{k} needs `text`")
             if k == "route" and not (isinstance(ov.get("pts"), list) and len(ov["pts"]) >= 2):
                 err("E_OV_ROUTE", op, "route needs pts [[lon,lat], ...] (>=2)")
+            if k == "border" and not (isinstance(ov.get("pts"), list) and len(ov["pts"]) >= 2):
+                err("E_OV_BORDER", op, "border needs pts [[lon,lat], ...] (>=2)")
+            if k == "split" and not (ov.get("region") and isinstance(ov.get("line") or ov.get("pts"), list)
+                                     and len(ov.get("line") or ov.get("pts") or []) >= 2):
+                err("E_OV_SPLIT", op, "split needs region and line [[lon,lat], ...] (>=2)")
+            if k == "rider" and not (isinstance(ov.get("pts"), list) and len(ov["pts"]) >= 2 and ov.get("icon")):
+                err("E_OV_RIDER", op, "rider needs pts [[lon,lat], ...] and icon")
+            if k == "beacon" and not (ov.get("geo") or ov.get("pos")):
+                err("E_OV_BEACON", op, "beacon needs geo [lon,lat] or pos")
+            if k == "magnifier" and not (ov.get("geo") or ov.get("pos")):
+                err("E_OV_LENS", op, "magnifier needs geo [lon,lat] or pos")
+            if k == "thumb" and not (ov.get("geo") or ov.get("pos")):
+                err("E_OV_THUMB", op, "thumb needs geo [lon,lat] or pos")
+            if k == "emblem" and not (ov.get("region") or ov.get("geo") or ov.get("pos")):
+                err("E_OV_EMBLEM", op, "emblem needs a region or a geo")
             if k == "pipeline" and not (isinstance(ov.get("pts"), list) and len(ov["pts"]) >= 2):
                 err("E_OV_PIPELINE", op, "pipeline needs pts [[lon,lat], ...] (>=2)")
             if k == "pipeline":
