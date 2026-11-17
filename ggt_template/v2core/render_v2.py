@@ -136,7 +136,9 @@ def map_ref_time(story, tl, tr):
     gap, so a still taken in the reference's silence lands in ours, not off the
     end.
     """
-    if story.get("time_aligned"):
+    if story.get("time_aligned") or not all(b.get("t_hint") for b in story["beats"]):
+        # no reference beat times (our own story, e.g. hormuz_bypass): the
+        # reference clock *is* ours — nothing to remap (was KeyError 't_hint')
         return max(0.0, min(float(tr), tl["total"] - 0.05))
     pairs = list(zip(story["beats"], tl["beats"]))
     for b, tb in pairs:

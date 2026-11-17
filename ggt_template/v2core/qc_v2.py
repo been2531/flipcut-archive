@@ -46,10 +46,25 @@ def gate_wpm(tl, story=None):
     vals = [r[1] for r in rows]
     ref_rows = ((story or {}).get("ref_stats") or {}).get("wpm_windows") or REF_WPM
     ref = dict(ref_rows)
+    rs = (story or {}).get("ref_stats") or {}
+    # A borrowed benchmark (ref_stats from another video, not time-aligned)
+    # says how fast and how varied the pacing should be, not *when* each
+    # window should be fast. Compare the two pace distributions quantile by
+    # quantile there; compare window by window only for a time-aligned ref
+    # (or the built-in UK reference this story remakes).
+    by_time = not rs.get("wpm_windows") or bool(rs.get("time_aligned")) \
+        or bool((story or {}).get("time_aligned"))
     within = []
-    for a, v in rows:
-        rv = min(ref.items(), key=lambda kv: abs(kv[0] - a))[1]
-        within.append(abs(v - rv) <= 30)
+    if by_time:
+        for a, v in rows:
+            rv = min(ref.items(), key=lambda kv: abs(kv[0] - a))[1]
+            within.append(abs(v - rv) <= 30)
+    else:
+        rv_sorted = sorted(r[1] for r in ref_rows)
+        for i, v in enumerate(sorted(vals)):
+            q = i / max(1, len(vals) - 1)
+            rv = rv_sorted[round(q * (len(rv_sorted) - 1))]
+            within.append(abs(v - rv) <= 30)
     ok = sum(within) / len(within) >= 0.8
     return {"gate": "WPM_BAND", "ok": bool(ok), "windows": rows,
             "min": min(vals), "max": max(vals),
@@ -57,6 +72,7 @@ def gate_wpm(tl, story=None):
             "ref_source": ("story ref_stats" if story and (story.get("ref_stats") or {}).get("wpm_windows")
                            else "UK reference (built in)"),
             "share_within_30_of_ref": round(sum(within) / len(within), 3),
+            "compare": "by_time" if by_time else "quantile (ref not time-aligned)",
             "note": "our 10 s windows vs the reference's own 10 s windows (same metric on "
                     "both, +-30 WPM); the reference itself runs 127-216"}
 
@@ -132,6 +148,10 @@ def gate_layers(path, skip_s=1.25, story=None, tl=None, cam_obj=None):
     # the 0-1.25 s wordmark dive is deliberately one object on one plate: the
     # reference frame at 0.15 s carries the wordmark and nothing else.
     counts = counts[int(round(skip_s * fps)):]
+    if not counts:
+        return {"gate": "LAYER_MIN", "ok": False, "frames": 0, "source": source,
+                "min": None, "max": None, "share_below_5": None,
+                "first_below": [], "limit": 5, "error": "no frames after skip"}
     below = [i for i, c in enumerate(counts) if c < 5]
     return {"gate": "LAYER_MIN", "ok": len(below) == 0, "frames": len(counts), "source": source,
             "min": min(counts), "max": max(counts),
@@ -863,6 +883,7 @@ def main():
         gate_caption_hold(story, tl, cam), gate_sprite_overlap(story, tl, cam),
         gate_number_context(story),
         premium_props.gate_prop_density(story, tl, cam), premium_props.gate_prop_quality(story),
+        __import__("number_clear").gate_number_clear(story, tl, cam),
     ]
     ok = sum(1 for g in gates if g["ok"])
     diag = {}

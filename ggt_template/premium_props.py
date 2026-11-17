@@ -87,6 +87,9 @@ def canonical(name):
     if n.startswith('flag:'): return n
     if n in CATALOG: return n
     n=ALIASES.get(n,n)
+    # our own 3D bake wins over a Fluent emoji of the same noun ('oil' ->
+    # oil_drum bake, not fl:oil_drum)
+    if n.startswith('fl:') and n[3:] in CATALOG: return n[3:]
     if n in CATALOG: return n
     f='fl:'+n
     return f if f in CATALOG else None
@@ -130,8 +133,28 @@ def is_emoji(name):
     return bool(n) and n.startswith('fl:')
 
 
+# Abstract nouns have no object to show on a map: a date, a weekday, a
+# ministry, an official, a statement. In the auto pass they are cut out of the
+# line before keyword matching, so 'Saudi Energy Ministry ... November 9'
+# can never pull a calendar or an 'energy' prop (hormuz 2026-11-17).
+ABSTRACT_RE = re.compile(
+    r"\b(?:(?:january|february|march|april|may|june|july|august|september|october|"
+    r"november|december)(?:\s+\d{1,2}(?:st|nd|rd|th)?)?|\d{1,2}\s+(?:january|february|"
+    r"march|april|may|june|july|august|september|october|november|december)|"
+    r"(?:mon|tues|wednes|thurs|fri|satur|sun)day|today|yesterday|tonight|weekend|"
+    r"(?:18|19|20)\d\d|q[1-4]|quarter|"
+    r"(?:\w+\s+)?ministr(?:y|ies)|minister|government|officials?|spokes(?:man|woman|person)|"
+    r"statement|announce\w*|said|says|claims?|claimed|report\w*|agency)\b", re.I)
+
+
+def strip_abstract(text):
+    return ABSTRACT_RE.sub(" ", str(text or ""))
+
+
 def matches(text,limit=2,scene_only=False):
     out=[]
+    if scene_only:
+        text=strip_abstract(text)
     for pat,n in KEYWORDS:
         if scene_only and is_emoji(n):
             continue
@@ -397,6 +420,7 @@ def gate_prop_density(story, tl, cam_obj=None):
 
 
 PROP_MIN_H = 0.0625       # drawn prop height, share of H (86 px at 1920)
+UI_CHIP_MAX_H = 0.05     # an emoji is allowed only as a small screen-fixed UI chip
 
 
 def gate_prop_quality(story):
@@ -411,10 +435,14 @@ def gate_prop_quality(story):
             h = float(ov.get("h", 0.09))
             q = seen.get(ic) or quality(ic)
             seen[ic] = q
-            allow = set(story.get("allow_emoji") or [])
-            if is_emoji(ic) and canonical(ic) not in allow and ic not in allow:
-                bad.append((b["id"], ic, "Fluent emoji icon (not a scene prop)"))
-            elif not (ov.get("geo") or ov.get("lonlat") or ov.get("anchor") or ov.get("region")
+            if is_emoji(ic):
+                # Fluent emoji are never scene props on the map. At most a small
+                # screen-fixed UI chip (ui_chip: true, no geo anchor, h <= 0.05).
+                on_map = ov.get("geo") or ov.get("lonlat") or ov.get("region") or ov.get("place") == "auto"
+                if not ov.get("ui_chip") or on_map or h > UI_CHIP_MAX_H:
+                    bad.append((b["id"], ic, "Fluent emoji on the map (use a 3D bake or skip)"))
+                continue
+            if not (ov.get("geo") or ov.get("lonlat") or ov.get("anchor") or ov.get("region")
                       or ov.get("allow_screen")):
                 bad.append((b["id"], ic, "no map anchor (floating screen icon)"))
             elif not q["ok"]:
@@ -422,7 +450,7 @@ def gate_prop_quality(story):
             elif h < PROP_MIN_H:
                 bad.append((b["id"], ic, f"h {h:.3f} < {PROP_MIN_H}"))
     return {"gate": "PROP_QUALITY", "ok": not bad, "props": len(seen), "bad": bad[:8],
-            "limit": f"curated 3D scene prop (no Fluent emoji, map-anchored, no plain disc, detail std >= 9, source >= 180 px), h >= {PROP_MIN_H}"}
+            "limit": f"own 3D bake as scene prop (Fluent emoji only as ui_chip h<={UI_CHIP_MAX_H}, never on the map; map-anchored, no plain disc, detail std >= 9, source >= 180 px), h >= {PROP_MIN_H}"}
 
 
 PEOPLE = ["person_hiker_a", "person_casual_a", "person_woman", "person_hiker_b",

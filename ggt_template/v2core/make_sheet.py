@@ -34,8 +34,52 @@ def ssim(a, b):
     return ((2 * mu1 * mu2 + c1) * (2 * cov + c2)) / ((mu1 ** 2 + mu2 ** 2 + c1) * (v1 + v2 + c2))
 
 
+def contact_times(tl, n=18):
+    """Own-story contact sheet times: every beat's middle, topped up evenly."""
+    ts = [round((b["t0"] + b["t1"]) / 2, 2) for b in tl["beats"]]
+    total = float(tl["total"])
+    k = 0
+    while len(ts) < n:
+        ts.append(round(total * (k + 0.5) / n, 2)); k += 1
+    return sorted(set(ts))[:max(n, len(tl["beats"]))]
+
+
+def contact(story, tl, cam):
+    """No reference stills (an original episode): OURS-only contact sheet."""
+    font = ImageFont.truetype(gv2.face("montserrat_semibold"), 17)
+    ts = contact_times(tl)
+    cols = 6
+    rws = (len(ts) + cols - 1) // cols
+    sheet = Image.new("RGB", (CW * cols + 6 * (cols + 1), (CH + 40) * rws + 6), (16, 18, 22))
+    d = ImageDraw.Draw(sheet)
+    rows = []
+    for i, t in enumerate(ts):
+        fr, layers = render_v2.frame(story, tl, cam, t)
+        cx, cy = 6 + (i % cols) * (CW + 6), 6 + (i // cols) * (CH + 40)
+        sheet.paste(fr.convert("RGB").resize((CW, CH)), (cx, cy + 30))
+        beat = next((b["id"] for b in tl["beats"] if b["t0"] - 0.3 <= t <= b["t1"] + 0.3), "")
+        d.text((cx + 2, cy + 6), f"t={t:05.2f}s {beat}", font=font, fill=(120, 220, 150))
+        rows.append({"t": t, "beat": beat, "layers": layers})
+        print(f"{t:6.2f}s layers {layers}", flush=True)
+    out = episode.out_root() / f"{episode.ep_dir().name}_v2_contact_sheet.jpg"
+    sheet.save(out, quality=88)
+    print("saved", out, sheet.size)
+    json.dump(rows, open(episode.out_dir() / "sheet_metrics.json", "w"), indent=1)
+    return out
+
+
+def _has_refs():
+    try:
+        return any(episode.stills_dir().glob("t*"))
+    except Exception:                                             # noqa: BLE001
+        return False
+
+
 def main():
     story, tl = render_v2.load()
+    if not _has_refs():
+        cam = render_v2.build_camera(story, tl)
+        return contact(story, tl, cam)
     cam = render_v2.build_camera(story, tl)
     font = ImageFont.truetype(gv2.face("montserrat_semibold"), 17)
     small = ImageFont.truetype(gv2.face("montserrat_medium"), 14)

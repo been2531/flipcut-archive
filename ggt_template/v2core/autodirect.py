@@ -450,5 +450,8 @@ def compile_story(story, tl):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # ggt_template
         import premium_props
         premium_props.pass_props(s, tl, log)
+    if cfg.get("number_clear", True):
+        import number_clear
+        number_clear.pass_number_clear(s, tl, log)
     s["_autodirect"] = log
     return s
