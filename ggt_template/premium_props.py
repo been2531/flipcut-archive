@@ -187,7 +187,7 @@ def entrance(t,a,phase=0):
 
 
 MEANINGFUL_KINDS = {"prop", "crowd", "blast", "flag_card", "hex_badge", "inset", "archive",
-                    "eyes", "pulse", "gauge"}
+                    "eyes", "pulse", "gauge", "pipeline"}
 DENSITY_MIN = 1          # meaningful props per caption window (story: "prop_density")
 DENSITY_COVER = 0.5      # share of the window a prop must be on screen to count
 AUTO_H = 0.085           # auto prop height, share of H (163 px at 1920)
@@ -443,7 +443,7 @@ def gate_prop_quality(story):
                     bad.append((b["id"], ic, "Fluent emoji on the map (use a 3D bake or skip)"))
                 continue
             if not (ov.get("geo") or ov.get("lonlat") or ov.get("anchor") or ov.get("region")
-                      or ov.get("track") or ov.get("allow_screen")):
+                      or ov.get("track") or ov.get("path") or ov.get("along") or ov.get("allow_screen")):
                 bad.append((b["id"], ic, "no map anchor (floating screen icon)"))
             elif not q["ok"]:
                 bad.append((b["id"], ic, q["reason"]))

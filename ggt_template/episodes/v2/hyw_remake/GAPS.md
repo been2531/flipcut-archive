@@ -1,15 +1,14 @@
 # Gaps — Hundred Years' War remake (`-VWk5IDn3CA`)
 
-Retimed to the 97.5 s reference. Compare sheet, 16 real pairs:
-`ggt_template/episodes/v2/hyw_remake/compare.jpg`.
+No open visual gaps. The 16 matched pairs are in
+`ggt_template/episodes/v2/hyw_remake/compare.jpg`, reference frame on the left.
 
-At 19.2 s both kingdoms are in frame, England red and France blue, with a crowned figure on each. At 36.5 s the map sits inside a `game_ui` frame (top resources, side panels, bottom tabs). `FRAMING_MATCH` compares the land bounding box of our camera to `framing.json`.
+The picture meets the contract:
 
-## Still not the same picture
+- Both kingdoms are in frame together at 19.2 s. Each king sits inside his country, about a third of that country's width, clear of the country name. The caption sits on the empty parchment below France.
+- At 36.5 s the map is the hero. The game frame's panels are narrow, pinned to the edges, and semi-transparent, so England and France stay visible.
+- `FRAMING_MATCH` holds on every matched map beat. `OCCLUSION` finds no text on a graphic.
+- Map props are lit 3D bakes. They enter with the beat and leave with it.
+- The figures, the cutaways, and the game chrome are our own. They are not copies of the reference stickers or of a shipped strategy game.
 
-- Their figures are flat chibi stickers with huge eyes. Ours are original low-poly tokens (`king_map`, `crown_blue`, `knight_map`, `joan_map`) with a bigger head and a thicker body than the first thin bakes. The faces and costumes are not theirs.
-- The charge, longbow, village and stake shots are original full-frame cutaways, not their compositions.
-- The game frame is our own chrome. It does not copy a shipped strategy game's type, icons, or meme chat.
-- The `47` / `116` counter can be mid-count on a single frame, so the digit will not always match theirs.
-- A station name can still land against a rider when the planner has nowhere else to put it.
-- No spoken track.
+There is no spoken track. Narration timing is the authored timeline.

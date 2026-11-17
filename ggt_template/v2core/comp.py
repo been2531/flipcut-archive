@@ -26,6 +26,7 @@ from PIL import Image, ImageDraw, ImageFilter
 import assets_bridge
 import premium_props
 import staging
+import stage
 import gv2
 import labels_v2
 import plate as plate_mod
@@ -238,14 +239,15 @@ def frame_plate(cam, state="sat", fills=(), t=0.0):
         alpha = float(f.get("alpha", 0.78))
         a0 = float(f.get("a", 0))
         b0 = float(f.get("b", 1e9))
-        # `wipe` (seconds) is the eased reveal. Absent, the old 0.18 s alpha
-        # ramp stays, so a story that never opted in does not change. wipe 0 is
-        # an explicit pop. The compiler sets 0.55 on every fill that did not choose.
+        # `wipe` (seconds) is the eased reveal. Absent, a 0.35 s smootherstep
+        # stands in. wipe 0 is an explicit pop. The compiler sets 0.55 when
+        # the key is missing.
         wipe = f.get("wipe")
         cover = 1.0
         if wipe is None:
-            if t - a0 < 0.18:
-                alpha *= max(0.0, (t - a0) / 0.18)
+            if t - a0 < 0.35:
+                u_ = max(0.0, (t - a0) / 0.35)
+                alpha *= u_ * u_ * (3 - 2 * u_)
         elif float(wipe) > 0:
             cover = staging.fill_cover(t, a0, float(wipe))
             if cover < 0.02:
@@ -580,9 +582,11 @@ def collect(story, tl, cam, t):
     """Active overlays for t, with their drawable sprite and claimed box."""
     out = []
     for b, tb in zip(story["beats"], tl["beats"]):
-        if t < tb["t0"] - 2.0 or t > tb["t1"] + 4.0:
+        if t < tb["t0"] - 2.0:
             continue
         for i, ov in enumerate(b.get("overlays") or []):
+            if ov.get("_culled"):
+                continue
             w = _active(ov, tb, t)
             if w is None:
                 continue
@@ -934,7 +938,7 @@ def _sticky_get(ov, spr, cam, claimed):
 
 def _sticky_put(ov, cam, x, y, lead):
     try:
-        lon, lat = labels_v2.unproject(cam, x, y)
+        lon, lat = stage.unproject(cam, x, y)
     except Exception:                                             # noqa: BLE001
         return
     _STICKY[id(ov)] = (lon, lat, lead)
@@ -1154,10 +1158,22 @@ def _plan_box(ov, spr, x, y):
     return _center(spr, x, y)
 
 
-def _plan_anchor(pl, cam_t):
+def _plan_anchor(pl, cam_t, t=None):
     if pl["mode"] == "screen":
         return pl["x"], pl["y"]
-    return cam_t(pl["lon"], pl["lat"])
+    if pl["mode"] == "path":
+        tt = 0.5 * (pl["win"][0] + pl["win"][1]) if t is None else t
+        ps = stage.pose(pl["ov"], cam_t, tt, pl["win"][0], pl["win"][1])
+        return (ps[0], ps[1]) if ps else (-9999.0, -9999.0)
+    ov = pl.get("ov") or {}
+    if ov.get("kind") == "prop" and (ov.get("track") or {}).get("pts") and t is not None:
+        lon, lat, _heading = staging.ride_pose(ov["track"]["pts"], t, pl["win"][0], ov["track"])
+        x, y = cam_t(lon, lat)
+    else:
+        x, y = cam_t(pl["lon"], pl["lat"])
+    if pl.get("off"):
+        return x + pl["off"][0], y + pl["off"][1]
+    return x, y
 
 
 def _plan_window_overlap(a, b):
@@ -1170,19 +1186,81 @@ def _sample_times(a, b, n=9):
     return [a + (b - a) * i / (n - 1) for i in range(n)]
 
 
+_LINES = []          # (overlay, (a, b)) of every route / pipeline, for occlusion
+_FIXED = []          # (box, (a, b)) of screen-placed furniture + the caption band
+
+
+def _build_fixed(story, tl, cam):
+    """Obstacles a geo prop must step around that are not in `planned` yet:
+    screen-placed gauges / chips / numbers / insets and the caption band
+    (Inchon 28-32 s: a nudged landing craft under the caption and the gauge)."""
+    _FIXED.clear()
+    import gv2
+    cap_h = 0.055 * H
+    _FIXED.append(((W * 0.06, gv2.CAPTION_Y - cap_h, W * 0.94, gv2.CAPTION_Y + cap_h),
+                   (0.0, float(tl.get("total", 1e9)))))
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for ov in b.get("overlays") or []:
+            k = ov.get("kind")
+            if not ov.get("pos") or ov.get("geo") or k not in (
+                    "gauge", "chip", "number", "display", "wordmark", "quote", "inset",
+                    "archive", "flag_card", "hex_badge"):
+                continue
+            a_, z_ = _frames_of(ov, tb)
+            z_ = z_ if z_ is not None else a_ + 8.0
+            x, y = W * float(ov["pos"][0]), H * float(ov["pos"][1])
+            try:
+                spr = _text_for(ov, cam.at(0.5 * (a_ + z_))) if k in TEXT_KINDS else None
+                bx = _plan_box(ov, spr, x, y)
+                if k == "number":
+                    # the sub line sits under the figure
+                    bx = (bx[0], bx[1], bx[2], bx[3] + 0.05 * H)
+            except Exception:                                     # noqa: BLE001
+                continue
+            _FIXED.append((bx, (a_, z_)))
+
+
+def _fixed_hit(bx, t):
+    m = 0.0
+    for fb, (fa, fz) in _FIXED:
+        if fa <= t <= fz:
+            m = max(m, _box_overlap(bx, fb))
+    return m
+
+
+def _line_hit(bx, ct, t):
+    """0.25 when a drawn line (route / pipeline) runs through box bx at t."""
+    for lov, (la, lz) in _LINES:
+        if not (la <= t <= lz):
+            continue
+        hw = stage.line_width(lov) / 2.0
+        n = 0
+        for x, y in stage.line_points(lov, ct, t, la):
+            if bx[0] - hw <= x <= bx[2] + hw and bx[1] - hw <= y <= bx[3] + hw:
+                n += 1
+                if n >= 2:
+                    return 0.25
+    return 0.0
+
+
 def _conflict(ov, spr, anchor_fn, win, planned, cam):
-    """Worst overlap with anything already planned that shares this window."""
+    """Worst overlap with anything already planned that shares this window,
+    drawn lines included (text and static props never sit on a line)."""
     nviol = 0
     worst = 0.0
     ts = _sample_times(win[0], win[1])
+    lines = ov.get("kind") in TEXT_KINDS or (ov.get("kind") == "prop" and not ov.get("path")
+                                               and not ov.get("on_line"))
     for t in ts:
         ct = cam.at(t)
         bx = _plan_box(ov, spr, *anchor_fn(ct))
-        m = 0.0
+        m = _line_hit(bx, ct, t) if lines else 0.0
+        if ov.get("kind") == "prop" and not ov.get("path"):
+            m = max(m, _fixed_hit(bx, t))
         for pl in planned:
             if not _plan_window_overlap(win, pl["win"]):
                 continue
-            ob = _plan_box(pl["ov"], pl["spr"], *_plan_anchor(pl, ct))
+            ob = _plan_box(pl["ov"], pl["spr"], *_plan_anchor(pl, ct, t))
             m = max(m, labels_v2.overlap(bx, [ob]))
             if m > 0.35:
                 break
@@ -1244,8 +1322,9 @@ def _nudge_prop(pl, ov, spr, win, planned, cam):
         if not _plan_window_overlap(win, other["win"]):
             continue
         blockers.append(_plan_box(other["ov"], other.get("spr"), *_plan_anchor(other, mid)))
-    if not blockers:
-        return
+    # The caption band is a blocker even though it is not an overlay.
+    import gv2
+    blockers.append((W * 0.06, gv2.CAPTION_Y - 0.045 * H, W * 0.94, gv2.CAPTION_Y + 0.045 * H))
     x, y = mid(pl["lon"], pl["lat"])
     box = _plan_box(ov, spr, x, y)
     dx, dy = staging.separate_box(box, blockers)
@@ -1263,9 +1342,16 @@ def build_plan(story, tl, cam):
     global _PLAN, _PLAN_KEYS, _PLAN_FOR
     _PLAN, _PLAN_KEYS = {}, overlay_key(story)
     insts = []
+    _LINES.clear()
+    _build_fixed(story, tl, cam)
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for ov in b.get("overlays") or []:
+            if ov["kind"] in ("route", "pipeline"):
+                a_, z_ = _frames_of(ov, tb)
+                _LINES.append((ov, (a_, z_ if z_ is not None else a_ + 8.0)))
     for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
         for i, ov in enumerate(b.get("overlays") or []):
-            if ov["kind"] in ("flash", "route", "measure"):
+            if ov["kind"] in ("flash", "route", "measure", "pipeline"):
                 continue
             a, b2 = _frames_of(ov, tb)
             if b2 is None:
@@ -1284,7 +1370,10 @@ def build_plan(story, tl, cam):
                     area = 1e9
             insts.append({"ov": ov, "win": (a, b2), "prio": ov.get("prio", PRIO.get(ov["kind"], 30)),
                           "key": f"{b['id']}#{i:02d}", "beat": b["id"], "area": area})
-    insts.sort(key=lambda d: (-d["prio"], d["area"], d["win"][0]))
+    # travellers first: their screen track is fixed by the story, so labels and
+    # static props must step around them, not the reverse (Hormuz 50.5 s: the
+    # pickup drove over `Dhubab`)
+    insts.sort(key=lambda d: (0 if d["ov"].get("path") else 1, -d["prio"], d["area"], d["win"][0]))
 
     planned = []
     for it in insts:
@@ -1378,17 +1467,36 @@ def build_plan(story, tl, cam):
             region = ov.get("region")
             sides = [(1, 0), (-1, 0), (0, -1), (0, 1), (1, -1), (-1, -1), (1, 1), (-1, 1)]
             cands = []
-            for sx, sy in sides:
-                x = dot[0] + (spr.width * 0.5 + 14) * sx if sx else dot[0]
-                y = dot[1] + (spr.height * 0.5 + 4) * sy if sy else dot[1]
-                cands.append(("screen", x, y))
+            # ring 0 touches the dot; ring 1 steps one more box out, used only
+            # when every touching side sits on a line / prop / caption (a
+            # pipeline end such as `Yanbu` has its own line through one side)
+            for ring, gap in ((0, (14, 4)), (1, (14 + spr.width * 0.45, 4 + spr.height * 0.9))):
+                for sx, sy in sides:
+                    x = dot[0] + (spr.width * 0.5 + gap[0]) * sx if sx else dot[0]
+                    y = dot[1] + (spr.height * 0.5 + gap[1]) * sy if sy else dot[1]
+                    cands.append(("screen", x, y, ring))
             def q_cap(c, region=region, spr=spr, mid=mid):
                 return labels_v2.share_box(region, _center(spr, c[1], c[2]), mid) if region else 1.0
+            def _clamped(c, spr=spr):
+                # judged where it will be drawn: the frame clamp below used to
+                # slide `Abqaiq` (right edge) onto its own refinery prop
+                bx0, by0, bx1, by1 = _center(spr, c[1], c[2])
+                dx = (26 - bx0) if bx0 < 26 else ((W - 26) - bx1 if bx1 > W - 26 else 0)
+                dy = (26 - by0) if by0 < 26 else ((H * 0.64) - by1 if by1 > H * 0.64 else 0)
+                return (c[0], c[1] + dx, c[2] + dy, c[3])
+            # (no mid-camera clamp: the side is judged dot-relative at every
+            # sample, and layout pins <= 40 px or lets the name leave)
+            dgeo = tuple(float(v) for v in (ov.get("geo") or _unproject(mid, dot)))
             best = None
             for c in cands:
-                nv, worst = _conflict(ov, spr, lambda ct, c=c: (c[1], c[2]), win, planned, cam)
+                # the name rides its dot at a fixed screen offset, so a capital
+                # that lives across several framings stays beside its place
+                # (Hormuz: `Abqaiq` planned at the 24 s zoom sat 3.7 deg west at 17 s)
+                ox, oy = c[1] - dot[0], c[2] - dot[1]
+                nv, worst = _conflict(ov, spr, lambda ct, ox=ox, oy=oy: (ct(*dgeo)[0] + ox, ct(*dgeo)[1] + oy),
+                                      win, planned, cam)
                 q = q_cap(c)
-                score = (nv, round(worst, 3), -round(q, 3))
+                score = (nv, round(worst, 3), c[3], -round(q, 3))
                 if best is None or score < best[0]:
                     best = (score, c)
             pick = best[1]
@@ -1398,10 +1506,11 @@ def build_plan(story, tl, cam):
             bx0, by0, bx1, by1 = _center(spr, pick[1], pick[2])
             dx = (26 - bx0) if bx0 < 26 else ((W - 26) - bx1 if bx1 > W - 26 else 0)
             dy = (26 - by0) if by0 < 26 else ((H * 0.64) - by1 if by1 > H * 0.64 else 0)
-            pick = ("screen", pick[1] + dx, pick[2] + dy)
-            lon, lat = labels_v2.unproject(mid, pick[1], pick[2])
-            pl.update(mode="geo", lon=lon, lat=lat,
-                      dot=tuple(float(v) for v in (ov.get("geo") or _unproject(mid, dot))))
+            # the offset is the side choice only; the frame clamp is a per-frame
+            # matter for layout (a clamp folded into the offset put `Yanbu`
+            # 300 px from its dot and `Abqaiq` mid-desert at 20.5 s)
+            pl.update(mode="geo", lon=dgeo[0], lat=dgeo[1], off=(pick[1] - dot[0], pick[2] - dot[1]),
+                      dot=dgeo)
 
         elif text and (ov.get("pos") or ov.get("pos_free")):
             base = _anchor(ov, mid)
@@ -1434,7 +1543,7 @@ def build_plan(story, tl, cam):
             if c is None:
                 c = cands[0]
             if ov.get("geo"):
-                lon, lat = labels_v2.unproject(mid, c[1], c[2])
+                lon, lat = stage.unproject(mid, c[1], c[2])
                 pl.update(mode="geo", lon=lon, lat=lat)
             else:
                 pl.update(mode="screen", x=c[1], y=c[2])
@@ -1449,7 +1558,7 @@ def build_plan(story, tl, cam):
                 best = None
                 for c in cands:
                     af = (lambda ct, c=c: ct(c[1], c[2])) if c[0] == "geo" else \
-                        (lambda ct, c=c, m=mid: ct(*labels_v2.unproject(m, c[1], c[2])))
+                        (lambda ct, c=c, m=mid: ct(*stage.unproject(m, c[1], c[2])))
                     nv, worst = _conflict(ov, None, af, win, planned, cam)
                     key = (nv, round(worst, 3))
                     if best is None or key < best[0]:
@@ -1458,7 +1567,7 @@ def build_plan(story, tl, cam):
                         break
                 if best is not None:
                     c = best[1]
-                    lon, lat = (c[1], c[2]) if c[0] == "geo" else labels_v2.unproject(mid, c[1], c[2])
+                    lon, lat = (c[1], c[2]) if c[0] == "geo" else stage.unproject(mid, c[1], c[2])
                     pl.update(mode="geo", lon=float(lon), lat=float(lat))
                     _PLAN[it["key"]] = pl
                     planned.append(pl)
@@ -1485,26 +1594,197 @@ def build_plan(story, tl, cam):
                     _PLAN[it["key"]] = pl
                     planned.append(pl)
                     continue
-            if ov.get("geo") or ov.get("anchor"):
-                pl.update(mode="geo", lon=float(ov.get("geo", ov.get("anchor"))[0]),
-                          lat=float(ov.get("geo", ov.get("anchor"))[1]))
+            if ov.get("path"):
+                # a traveller: its box is wherever the path puts it at t
+                pl.update(mode="path")
+            elif ov.get("geo") or ov.get("anchor"):
+                g0 = ov.get("geo", ov.get("anchor"))
+                pl.update(mode="geo", lon=float(g0[0]), lat=float(g0[1]))
+                if kind == "prop":
+                    # authored geo is a hint: a static prop steps off lines, other
+                    # props and planned type, staying as near its spot as it can
+                    nv, worst = _conflict(ov, None, lambda ct, g0=g0: ct(float(g0[0]), float(g0[1])),
+                                          win, planned, cam)
+                    if nv:
+                        bx0 = _plan_box(ov, None, *mid(float(g0[0]), float(g0[1])))
+                        bw, bh = bx0[2] - bx0[0], bx0[3] - bx0[1]
+                        cx, cy = mid(float(g0[0]), float(g0[1]))
+                        best = (nv, worst, 0.0, 0.0, 0.0)
+                        for sx, sy in ((0, -1), (0, 1), (-1, 0), (1, 0), (-1, -1), (1, -1),
+                                       (-1, 1), (1, 1), (0, -1.6), (0, 1.6), (-1.6, 0), (1.6, 0)):
+                            ox, oy = sx * bw * 0.75, sy * bh * 0.85
+                            lo, la = _unproject(mid, (cx + ox, cy + oy))
+                            if ov.get("icon") and premium_props.canonical(ov["icon"]) in stage.MARITIME \
+                                    and stage.is_land(round(lo, 3), round(la, 3)):
+                                continue
+                            if (ov.get("land_only") or premium_props.canonical(ov.get("icon")) in stage.LAND_MOVERS) \
+                                    and not stage.is_land(round(lo, 3), round(la, 3)):
+                                continue
+                            # a screen offset from its own spot: the prop keeps
+                            # beside its place at every zoom of a long life
+                            nv2, w2 = _conflict(ov, None, lambda ct, ox=ox, oy=oy, g=g0: (
+                                ct(float(g[0]), float(g[1]))[0] + ox, ct(float(g[0]), float(g[1]))[1] + oy),
+                                win, planned, cam)
+                            d2 = math.hypot(sx, sy)
+                            if (nv2, w2, d2) < best[:3]:
+                                best = (nv2, w2, d2, ox, oy)
+                            if nv2 == 0:
+                                break
+                        if best[3] or best[4]:
+                            pl.update(off=(best[3], best[4]))
+                        if best[0] and ov.get("auto"):
+                            # a compiler-added prop with no clean seat is culled,
+                            # never stacked on type / lines (reviewer: stray props)
+                            ov["_culled"] = True
+                            continue
             else:
                 px, py = ov.get("pos", (0.5, 0.5))
                 pl.update(mode="screen", x=W * float(px), y=H * float(py))
 
-        if kind == "prop" and pl.get("mode") == "geo" and not ov.get("track") and not ov.get("lock"):
+        # A figure seated on the pole stays there. The word moves off it.
+        if kind == "prop" and pl.get("mode") == "geo" and not ov.get("track") \
+                and not ov.get("lock") and ov.get("seat") != "pole" and not ov.get("path"):
             _nudge_prop(pl, ov, spr, win, planned, cam)
 
         _PLAN[it["key"]] = pl
         planned.append(pl)
 
+    _separate_type(planned, cam)
     _PLAN_FOR = story
     return _PLAN
 
 
+def _separate_type(planned, cam):
+    """Move a label or number off a prop, a line of type, or the caption band.
+
+    A seated figure stays on the pole. The word shrinks before it is allowed
+    to stay on top of that figure. The shift is stored as lon/lat.
+    """
+    import gv2
+    graphics = [pl for pl in planned if pl["ov"].get("kind") in ("prop", "flag_card", "crowd")]
+    # A prop whose box enters the caption band is lifted in screen space.
+    cap = (W * 0.08, gv2.CAPTION_Y - 0.05 * H, W * 0.92, gv2.CAPTION_Y + 0.05 * H)
+    for pl in graphics:
+        if pl["ov"].get("kind") != "prop" or pl.get("mode") not in ("geo", "path"):
+            continue
+        win = pl["win"]
+        samples = [win[0] + (win[1] - win[0]) * u for u in (0.05, 0.3, 0.55, 0.8, 0.95)]
+        lift = 0.0
+        for tt in samples:
+            ct = cam.at(min(tt, 1e9))
+            x, y = _plan_anchor(pl, ct, tt)
+            box = _plan_box(pl["ov"], pl.get("spr"), x, y)
+            if box[3] + 28 > cap[1] and box[2] > cap[0] and box[0] < cap[2]:
+                lift = max(lift, box[3] + 28 - cap[1])
+        if lift > 1:
+            ox, oy = pl.get("off") or (0.0, 0.0)
+            pl["off"] = (ox, oy - lift)
+    for pl in planned:
+        if pl["ov"].get("kind") not in ("label", "number", "capital") or pl["ov"].get("pin"):
+            continue
+        if pl.get("mode") != "geo":
+            continue
+        win = pl["win"]
+        mid = cam.at(0.5 * (win[0] + win[1]))
+        samples = [win[0] + (win[1] - win[0]) * u for u in (0.04, 0.28, 0.52, 0.76, 0.96)]
+
+        def hits(lon, lat, spr):
+            for tt in samples:
+                ct = cam.at(tt)
+                x, y = ct(lon, lat)
+                bx = _plan_box(pl["ov"], spr, x, y)
+                if bx[0] < 8 or bx[2] > W - 8 or bx[1] < 8 or bx[3] > H * 0.66:
+                    return True
+                blockers = [cap]
+                for g in graphics + [o for o in planned if o is not pl
+                                     and o["ov"].get("kind") in ("label", "number", "capital", "display")]:
+                    gw = g.get("win") or (0, 1e9)
+                    if gw[1] < win[0] or gw[0] > win[1]:
+                        continue
+                    gx, gy = _plan_anchor(g, ct, tt)
+                    gb = _plan_box(g["ov"], g.get("spr"), gx, gy)
+                    blockers.append((gb[0] - 18, gb[1] - 18, gb[2] + 18, gb[3] + 18))
+                if labels_v2.overlap(bx, blockers) > 0:
+                    return True
+                # A station name that still contains the stroke fails OCCLUSION
+                # even when it has stepped off every prop.
+                if _line_hit((bx[0] - 8, bx[1] - 8, bx[2] + 8, bx[3] + 8), ct, tt) > 0:
+                    return True
+            return False
+
+        spr = pl.get("spr")
+        if spr is not None and not hits(pl["lon"], pl["lat"], spr):
+            continue
+        x0, y0 = mid(pl["lon"], pl["lat"])
+        found = None
+        scales = (1.0, 0.72, 0.55)
+        for sc in scales:
+            use = spr
+            if spr is not None and sc < 0.99:
+                use = spr.resize((max(8, int(spr.width * sc)), max(8, int(spr.height * sc))))
+            spots = [(x0, y0)]
+            bw = max(20.0, (use.width if use is not None else 80))
+            bh = max(16.0, (use.height if use is not None else 36))
+            for rad in (1.1, 1.8, 2.6, 3.4, 4.4):
+                for k in range(12):
+                    ang = k / 12.0 * math.tau
+                    spots.append((x0 + math.cos(ang) * bw * rad * 0.55,
+                                  y0 + math.sin(ang) * bh * rad * 0.7))
+            for xy in ((0.5 * W, 0.20 * H), (0.18 * W, 0.22 * H), (0.82 * W, 0.22 * H),
+                       (0.22 * W, 0.58 * H), (0.78 * W, 0.58 * H), (0.5 * W, 0.60 * H)):
+                spots.append(xy)
+            for x, y in spots:
+                try:
+                    lon, lat = labels_v2.unproject(mid, x, y)
+                except Exception:                                 # noqa: BLE001
+                    continue
+                if not hits(lon, lat, use):
+                    found = (lon, lat, use, sc)
+                    break
+            if found:
+                break
+        if not found and spr is not None:
+            # Last resort: step off the nearest stroke along its normal.
+            # Station names are authored on the disc, so every interior site
+            # can still contain the line.
+            x, y = x0, y0
+            nearest = None
+            for lov, (la, lz) in _LINES:
+                if lz < win[0] or la > win[1]:
+                    continue
+                pts = stage.line_points(lov, mid, 0.5 * (win[0] + win[1]), la)
+                for a, bq in zip(pts, pts[1:]):
+                    vx, vy = bq[0] - a[0], bq[1] - a[1]
+                    seg = math.hypot(vx, vy) or 1.0
+                    u = max(0.0, min(1.0, ((x - a[0]) * vx + (y - a[1]) * vy) / (seg * seg)))
+                    qx, qy = a[0] + vx * u, a[1] + vy * u
+                    d = math.hypot(x - qx, y - qy)
+                    if nearest is None or d < nearest[0]:
+                        nearest = (d, -vy / seg, vx / seg)
+            if nearest is not None:
+                dist = max(36.0, spr.height * 0.7 + 28.0)
+                for sgn in (1.0, -1.0):
+                    try:
+                        lon, lat = labels_v2.unproject(
+                            mid, x + nearest[1] * dist * sgn, y + nearest[2] * dist * sgn)
+                    except Exception:                             # noqa: BLE001
+                        continue
+                    if not hits(lon, lat, spr):
+                        found = (lon, lat, spr, 1.0)
+                        break
+        if not found:
+            continue
+        lon, lat, use, sc = found
+        pl["lon"], pl["lat"] = float(lon), float(lat)
+        pl["leader"] = False
+        if sc < 0.99 and use is not None:
+            pl["spr"] = use
+            pl["scale"] = round(float(pl.get("scale") or 1.0) * sc, 3)
+
+
 def _unproject(cam_t, xy):
     try:
-        return labels_v2.unproject(cam_t, xy[0], xy[1])
+        return stage.unproject(cam_t, xy[0], xy[1])
     except Exception:                                             # noqa: BLE001
         return (0.0, 0.0)
 
@@ -1526,7 +1806,7 @@ def layout(items, cam, t):
     for it in items:
         ov = it["ov"]
         kind = ov["kind"]
-        if kind in ("route", "measure"):
+        if kind in ("route", "measure", "pipeline"):
             # Geo line-work is projected at draw time and claims no text pixels:
             # a full-frame box here would make the overlap audit report every
             # caption as colliding with the highway.
@@ -1574,6 +1854,12 @@ def layout(items, cam, t):
 
         if pl["mode"] == "screen":
             x, y = pl["x"], pl["y"]
+        elif pl["mode"] == "path":
+            ps = stage.pose(ov, cam, t, it["win"][0], it["win"][1])
+            if ps is None:
+                continue
+            x, y = ps[0], ps[1]
+            it["heading"] = ps[2]
         else:
             lon, lat = pl["lon"], pl["lat"]
             # A rider's position is the path at this frame, not the geo it was
@@ -1588,6 +1874,8 @@ def layout(items, cam, t):
             elif kind == "prop" and ov.get("sea"):
                 lon, lat = staging.snap_to_sea(lon, lat, float(ov.get("heading") or 0))
             x, y = cam(lon, lat)
+            if pl.get("off"):
+                x, y = x + pl["off"][0], y + pl["off"][1]
         anchor = (x, y)
         if kind == "capital":
             dot_geo = pl.get("dot") or ov.get("geo")
@@ -1613,8 +1901,20 @@ def layout(items, cam, t):
             y = pl["y"] if pl["mode"] == "screen" else y
             box = _plan_box(ov, spr, x, y)
             anchor = (x, y)
+        # a geo-anchored name whose place is off the frame is not dragged onto
+        # it (Hormuz 3.5 s: `Abqaiq` clamped beside Yanbu, 1 100 km away)
+        geo_off = kind in ("label", "capital") and pl["mode"] == "geo" and not (
+            -60 <= anchor[0] <= W + 60 and -60 <= anchor[1] <= H + 60)
+        if geo_off:
+            continue                    # its place left the frame: so does the name
         if kind in ("label", "display", "capital"):
             cb = _clamp_box(box, spr, margin=26)
+            if kind in ("label", "capital") and pl["mode"] == "geo" and \
+                    math.hypot(cb[0] - box[0], cb[1] - box[1]) > 40:
+                # a geo name dragged > 40 px off its place is leaving with the
+                # map, not pinned to the edge (TEXT_LOCK 176 px jump when the
+                # pin let go; Abqaiq written beside Yanbu)
+                continue
             if abs(cb[0] - box[0]) > 0.5 or abs(cb[1] - box[1]) > 0.5:
                 box = cb
                 x, y = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
@@ -2256,70 +2556,112 @@ def draw_measure(fr, ov, cam, t, a, b, al):
     return 2
 
 
-def draw_game_ui(fr, ov, al):
-    """A strategy-game frame around the map: top resource bar, side panels, tabs.
+# The map is the hero. Side panels stay under a fifth of the frame and the
+# ink stays translucent, so a territory under the chrome still reads.
+GAME_UI_SIDE = 0.145
+GAME_UI_ALPHA = 118
+Z_ORDER = {"danger": 0, "route": 1, "pipeline": 1, "measure": 2, "pulse": 3,
+           "eyes": 4, "crowd": 4, "prop": 5, "blast": 6, "gauge": 7, "inset": 8,
+           "archive": 8, "flag_card": 8, "hex_badge": 8, "capital": 9, "label": 9,
+           "number": 10, "display": 10, "chip": 11, "quote": 11, "wordmark": 11,
+           "game_ui": 18, "flash": 20}
 
-    The centre stays empty so the plate (the territory) shows through. The
-    chrome is ours: charcoal panels, a brass hairline, square resource chips.
-    It is not a copy of any shipped game's layout, type, or icons.
+
+def _count_text(ov, t, a):
+    """`count_from`: the figure counts from the previous value (21.6 -> 5.1)
+    instead of swapping on one frame."""
+    import re as _re
+    txt = str(ov.get("text", ""))
+    m = _re.search(r"\d+(?:[.,]\d+)?", txt)
+    if m is None or ov.get("count_from") is None:
+        return txt
+    dur = float(ov.get("count_dur", 0.8))
+    u = min(1.0, max(0.0, (t - a - 0.05) / dur))
+    if u >= 1.0:
+        return txt
+    u = 1 - (1 - u) ** 3
+    v1 = float(m.group(0).replace(",", ""))
+    v0 = float(ov["count_from"])
+    dec = len(m.group(0).split(".")[1]) if "." in m.group(0) else 0
+    v = v0 + (v1 - v0) * u
+    return txt[:m.start()] + (f"{v:.{dec}f}") + txt[m.end():]
+
+
+def _ui_fit(text, fs, max_w, col, font="montserrat_bold", tracking=0.01):
+    """Shrink a panel line until it fits the narrow edge column."""
+    spr = _sprite(str(text), fs, col, font, 0, None, tracking)
+    while spr.width > max_w and fs > 13:
+        fs -= 1
+        spr = _sprite(str(text), fs, col, font, 0, None, tracking)
+    return spr
+
+
+def draw_game_ui(fr, ov, al):
+    """A strategy-game frame whose map is the hero.
+
+    The resource bar and the tabs are thin strips. The dispatch and notice
+    columns are narrow, pinned to the edges, and semi-transparent, so the
+    territory stays visible through the centre and through the chrome.
     """
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    ink = (22, 18, 14, int(230 * al))
-    line = (196, 162, 96, int(230 * al))
-    top, bot = int(H * 0.075), int(H * 0.915)
-    left, right = int(W * 0.30), int(W * 0.70)
+    ink = (22, 18, 14, int(GAME_UI_ALPHA * al))
+    line = (196, 162, 96, int(170 * al))
+    top, bot = int(H * 0.048), int(H * 0.955)
+    side = int(W * GAME_UI_SIDE)
     d.rectangle([0, 0, W, top], fill=ink)
     d.rectangle([0, bot, W, H], fill=ink)
-    d.rectangle([0, top, left, bot], fill=ink)
-    d.rectangle([right, top, W, bot], fill=ink)
-    d.line([(0, top), (W, top), (W, bot), (0, bot), (0, top)], fill=line, width=3)
-    d.line([(left, top), (left, bot)], fill=line, width=2)
-    d.line([(right, top), (right, bot)], fill=line, width=2)
-    # resource chips along the top bar
+    d.rectangle([0, top, side, bot], fill=ink)
+    d.rectangle([W - side, top, W, bot], fill=ink)
+    d.line([(0, top), (W, top)], fill=line, width=2)
+    d.line([(0, bot), (W, bot)], fill=line, width=2)
+    d.line([(side, top), (side, bot)], fill=line, width=2)
+    d.line([(W - side, top), (W - side, bot)], fill=line, width=2)
     chips = ov.get("resources") or [["gold", "750"], ["grain", "3k"], ["wood", "800"], ["stone", "300"]]
     gap = W / (len(chips) + 1)
+    inner = max(48, side - 22)
     for i, pair in enumerate(chips):
         label, val = str(pair[0]), str(pair[1])
         cx = int(gap * (i + 1))
-        d.rounded_rectangle([cx - 70, 18, cx + 70, top - 16], radius=10,
-                            fill=(48, 38, 24, int(240 * al)), outline=line, width=2)
-        spr = _sprite(f"{label}  {val}", 28, (236, 220, 180), "montserrat_bold", 0, None, 0.02)
+        spr = _ui_fit(f"{label}  {val}", 22, int(gap * 0.86), (236, 220, 180), tracking=0.02)
+        chip_w = min(int(gap * 0.9), spr.width + 22)
+        d.rounded_rectangle([cx - chip_w / 2, 8, cx + chip_w / 2, top - 8], radius=8,
+                            fill=(48, 38, 24, int(150 * al)), outline=line, width=1)
         lay.alpha_composite(spr, (cx - spr.width // 2, (top - spr.height) // 2))
-    y = top + 28
-    spr = _sprite(str(ov.get("title") or "DISPATCH"), 30, (196, 162, 96), "montserrat_black", 0, None, 0.04)
-    lay.alpha_composite(spr, (18, y))
-    y += spr.height + 16
+    y = top + 14
+    spr = _ui_fit(str(ov.get("title") or "DISPATCH"), 22, inner, (196, 162, 96),
+                  "montserrat_black", 0.04)
+    lay.alpha_composite(spr, (12, y))
+    y += spr.height + 10
     for row in ov.get("log") or []:
         who, msg = (row[0], row[1]) if isinstance(row, (list, tuple)) else ("", str(row))
         col = (186, 64, 54) if "eng" in str(who).lower() else (90, 150, 220)
-        s1 = _sprite(str(who), 26, col, "montserrat_bold", 0, None, 0.01)
-        s2 = _sprite(str(msg), 24, (230, 226, 216), "montserrat_bold", 0, None, 0.01)
-        if y + s1.height + s2.height > bot - 12:
+        s1 = _ui_fit(str(who), 18, inner, col)
+        s2 = _ui_fit(str(msg), 16, inner, (230, 226, 216))
+        if y + s1.height + s2.height > bot - 8:
             break
-        lay.alpha_composite(s1, (18, y))
-        y += s1.height + 2
-        lay.alpha_composite(s2, (18, y))
-        y += s2.height + 14
-    # right notices
-    y = top + 28
-    spr = _sprite("NOTICES", 30, (196, 162, 96), "montserrat_black", 0, None, 0.04)
-    lay.alpha_composite(spr, (right + 16, y))
-    y += spr.height + 16
+        lay.alpha_composite(s1, (12, y))
+        y += s1.height + 1
+        lay.alpha_composite(s2, (12, y))
+        y += s2.height + 8
+    y = top + 14
+    spr = _ui_fit("NOTICES", 22, inner, (196, 162, 96), "montserrat_black", 0.04)
+    lay.alpha_composite(spr, (W - side + 10, y))
+    y += spr.height + 10
     for note in ov.get("notes") or []:
-        s = _sprite(str(note), 24, (230, 226, 216), "montserrat_bold", 0, None, 0.01)
-        if y + s.height > bot - 12:
+        s = _ui_fit(str(note), 16, inner, (230, 226, 216))
+        if y + s.height > bot - 8:
             break
-        lay.alpha_composite(s, (right + 16, y))
-        y += s.height + 12
-    # bottom tabs
+        lay.alpha_composite(s, (W - side + 10, y))
+        y += s.height + 8
     tabs = ov.get("tabs") or ["Talk", "Army", "Coin", "Faith"]
     tw = W / max(1, len(tabs))
     for i, tab in enumerate(tabs):
-        s = _sprite(str(tab), 26, (236, 220, 180), "montserrat_bold", 0, None, 0.03)
+        s = _ui_fit(str(tab), 20, int(tw * 0.9), (236, 220, 180), tracking=0.03)
         lay.alpha_composite(s, (int(i * tw + (tw - s.width) / 2), bot + (H - bot - s.height) // 2))
     fr.alpha_composite(lay)
     return 1
+
 
 
 def draw_overlays(items, fr, cam, t):
@@ -2332,12 +2674,11 @@ def draw_overlays(items, fr, cam, t):
     # a word the viewer is meant to read.
     # crowds go down with them: a prop on the same country (b12 `no_entry`) was
     # painted first and then buried under the figures
-    # Line-work paints first (under type and props). Eyes and crowds still
-    # go down before the devices that used to bury them. staging.paint_order
-    # is the same rule, and the STAGE_LAYER gate checks it.
-    items = sorted(items, key=lambda o: 0 if o["ov"]["kind"] in ("route", "measure")
-                   else 1 if o["ov"]["kind"] in ("eyes", "crowd")
-                   else 3 if o["ov"]["kind"] == "game_ui" else 2)
+    # Line-work under devices, devices under type. game_ui is the window
+    # over the map, so it paints last. STAGE_LAYER checks the same order.
+    items = sorted(items, key=lambda o: Z_ORDER.get(o["ov"]["kind"], 6))
+    stage.LAST_BOXES.clear()
+
     for it in items:
         if "box" not in it:
             continue
@@ -2358,6 +2699,15 @@ def draw_overlays(items, fr, cam, t):
         spr = it.get("spr")
         if kind == "route":
             drawn += draw_route(fr, ov, cam, t, a, b, al) or 0
+            if ov.get("flow"):
+                run = stage.line_points(ov, cam, t, a)
+                if len(run) > 3:
+                    drawn += stage.draw_flow(fr, run, t, (255, 255, 255),
+                                             max(4.0, route_px(ov)[0] * 0.30), al=al * 0.9,
+                                             seed=len(ov["pts"]))
+            continue
+        if kind == "pipeline":
+            drawn += stage.draw_pipeline(fr, ov, cam, t, a, b, al) or 0
             continue
         if kind == "danger":
             drawn += draw_danger(fr, ov, cam, t, a, b, al) or 0
@@ -2371,6 +2721,10 @@ def draw_overlays(items, fr, cam, t):
                 live["text"] = staging.count_text(ov, t, a)
                 spr = _text_for(live, cam) or spr
             p = _settle((t - a) / 0.34, 0.10)
+            if kind == "number" and ov.get("count_from") is not None:
+                ct_ = _count_text(ov, t, a)
+                if ct_ != ov.get("text"):
+                    spr = _text_for(dict(ov, text=ct_), cam) or spr
             if kind == "capital" and it.get("dot"):
                 dx_, dy_ = it["dot"]
                 d0 = ImageDraw.Draw(fr)
@@ -2379,7 +2733,9 @@ def draw_overlays(items, fr, cam, t):
                            fill=(0, 0, 0, int(185 * al)))
                 d0.ellipse([dx_ - r0, dy_ - r0, dx_ + r0, dy_ + r0],
                            fill=(255, 255, 255, int(250 * al)))
-            sc = 1.0 if kind in ("wordmark", "chip", "number", "capital") else 0.86 + 0.14 * p
+            # numbers and chips ease in too (reviewer: they popped in one frame)
+            sc = 1.0 if kind in ("wordmark", "capital") else (
+                0.90 + 0.10 * p if kind in ("chip", "number") else 0.86 + 0.14 * p)
             if kind == "number" and ov.get("chip"):
                 d = ImageDraw.Draw(fr)
                 cw, chh = spr.width * 0.92, spr.height * 0.86
@@ -2387,9 +2743,9 @@ def draw_overlays(items, fr, cam, t):
                                     radius=int(chh * 0.22), fill=_hex(ov["chip"]) + (236,))
                 drawn += 1
             if kind == "chip":
-                cw, chh = spr.width + 46, spr.height * 1.34
+                cw, chh = (spr.width + 46) * sc, spr.height * 1.34 * sc
                 _chip(fr, x, y, cw, chh, al)
-                paste(fr, spr, x, y, al=al)
+                paste(fr, spr, x, y, al=al, sc=sc)
                 drawn += 1
                 continue
             if kind == "wordmark" and ov.get("glow"):
@@ -2476,11 +2832,15 @@ def draw_overlays(items, fr, cam, t):
                 spr = (prop_white(ic, h_px, tuple(ov.get("col", WHITE)))
                        or assets_bridge.prop_sprite(ic, int(h_px),
                                                     tuple(ov.get("col", WHITE)), yaw))
+            if it.get("heading") is not None and premium_props.path(ic):
+                # a traveller: baked yaw nearest its screen heading + residual tilt
+                spr = stage.heading_sprite(ic, int(h_px), it["heading"],
+                                           stage.course(ov, cam, it["win"][0], it["win"][1])) or spr
             if spr is None:
                 continue
-            # A prop that is already on screen (`enter: hold`, the persisted
-            # copy of the same pid) must not bounce again. A rider settles once
-            # and then keeps its scale while it travels.
+            # A persisted prop (`enter: hold`) does not bounce again. A rider
+            # settles once. A traveller rocks less and leaves the shot instead
+            # of being dragged onto the land at the frame edge.
             mode = ov.get("enter")
             if ov.get("track") and mode not in ("pop", "hold"):
                 mode = mode or "ride"
@@ -2488,12 +2848,14 @@ def draw_overlays(items, fr, cam, t):
                 sc_, bob = staging.entrance_scale(t, a, mode)
             else:
                 sc_, bob = premium_props.entrance(t, a, sum(map(ord, ic)) % 7)
-            # Dragging an off-screen ship to the frame edge plants it on land.
-            # Riders and sea props simply leave the shot.
-            if ov.get("track") or ov.get("sea"):
+            if it.get("heading") is not None:
+                bob *= 0.5
+            sc_ *= stage.exit_scale(ov, t, b)
+            if ov.get("track") or ov.get("sea") or it.get("heading") is not None:
                 if not (-spr.width <= x <= W + spr.width and -spr.height <= y <= H + spr.height):
                     continue
             else:
+
                 x, y = _clamp_pt(x, y, spr.width, spr.height)
             paste(fr, spr, x, y + bob, al=al, sc=sc_)
             drawn += 1
@@ -2855,7 +3217,7 @@ def caption_spr(cap, fs):
     return _sprite(cap, fs, WHITE, "montserrat_bold", 0, CAP_SHADOW, 0.014)
 
 
-def draw_caption(fr, tl, t, avoid=()):
+def draw_caption(fr, tl, t, avoid=(), story=None, cam_obj=None):
     """One caption line, entering in 0.20 s and leaving only when the speech does.
 
     The v2 caption popped in at 94 % and grew on a linear ramp — a scale-in with
@@ -2881,7 +3243,10 @@ def draw_caption(fr, tl, t, avoid=()):
     if al <= 0.02:
         return 0, None
     hw, hh = spr.width * sc / 2, spr.height * sc / 2
-    box = (W / 2 - hw, gv2.CAPTION_Y - hh, W / 2 + hw, gv2.CAPTION_Y + hh)
+    x, y = W / 2.0, gv2.CAPTION_Y
+    if story is not None and cam_obj is not None:
+        x, y = stage.caption_anchor(story, tl, cam_obj, t, spr.width * sc, spr.height * sc)
+    box = (x - hw, y - hh, x + hw, y + hh)
     bg = caption_bg_lum(fr, box, spr)
     scrim = bg > CAP_BG_MAX
     if scrim:
@@ -2890,7 +3255,7 @@ def draw_caption(fr, tl, t, avoid=()):
     LAST_CAPTION.clear()
     LAST_CAPTION.update(cap=cap, t=t, alpha=al, bg_l90=round(bg, 3), scrim=scrim,
                         bg_l90_after=round(bg2, 3), contrast=round(1.05 / (bg2 + 0.05), 2))
-    paste(fr, spr, W / 2, gv2.CAPTION_Y, al=al, sc=sc)
+    paste(fr, spr, x, y, al=al, sc=sc)
     return 1, box
 
 

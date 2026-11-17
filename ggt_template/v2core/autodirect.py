@@ -38,8 +38,8 @@ ROOT = Path(__file__).resolve().parent
 # `flash` are type or exposure, not a subject on the map.
 SUBJECT_KINDS = {"route", "measure", "danger", "label", "capital", "number", "chip",
                  "prop", "crowd", "blast", "hex_badge", "flag_card", "inset", "game_ui",
-                 "archive", "wordmark", "eyes", "pulse", "gauge"}
-CARRY_KINDS = ("route", "measure", "danger", "prop", "crowd", "pulse")
+                 "archive", "wordmark", "eyes", "pulse", "gauge", "pipeline"}
+CARRY_KINDS = ("route", "pipeline", "measure", "danger", "prop", "crowd", "pulse")
 LINE_WORDS = {"highway", "highways", "road", "roads", "route", "routes", "cable",
               "cables", "pipeline", "pipelines", "railway", "railways", "rail",
               "canal", "front", "frontline", "trail", "corridor", "lane", "lanes",
@@ -327,7 +327,9 @@ def pass_gap_carry(story, tl, log, skip_s=1.25):
     t = skip_s
     runs, cur = [], None
     while t < total - 0.05:
-        bare = not any(_visible(w, t) for w in wins)
+        # a tint alone is an empty plate (Hormuz audit: fill-only frames 4.0,
+        # 10.5, 15.5 ... 57.0 s); a breath needs a device
+        bare = not any(_visible(w, t) for w in wins if w["kind"] != "fill")
         if bare and cur is None:
             cur = [t, t]
         elif bare:
@@ -342,8 +344,52 @@ def pass_gap_carry(story, tl, log, skip_s=1.25):
         cands = [w for w in wins if r0 - 0.6 <= w["b"] <= r0 + 0.1
                  and (w["kind"] == "fill" or w["kind"] in CARRY_KINDS)]
         end = r1 + 0.2
+        # the camera is usually already on the next subject in the breath, so a
+        # carried device of the old beat is off screen (Hormuz 47.9-48.8 s: a
+        # plate with only a tint). The next beat's first map name / line is
+        # pulled in to the gap instead when it is that close.
+        try:
+            import gv2
+            cam_g = gv2.build_camera(story, tl).at(0.5 * (r0 + r1))
+        except Exception:                                         # noqa: BLE001
+            cam_g = None
+
+        def on_screen(w):
+            o = w["obj"]
+            if cam_g is None:
+                return True
+            pts = o.get("pts") or o.get("path") or ([o["geo"]] if o.get("geo") else None)
+            if not pts and o.get("along"):
+                pts = next((ov.get("pts") for b_ in story["beats"] for ov in b_.get("overlays") or []
+                            if ov.get("id") == o["along"] and ov.get("pts")), None)
+                if pts:
+                    f0, f1 = o.get("span") or (0.0, 1.0)
+                    n_ = len(pts)
+                    pts = pts[int(f0 * (n_ - 1)):int(f1 * (n_ - 1)) + 1] or pts
+            if not pts:
+                # a region name is seated for its whole window's framing, which
+                # the breath does not share (Hormuz 47.5 s: `Yemen` at y = -95)
+                return o.get("kind") not in ("label",)
+            return any(-40 <= x <= 1120 and -40 <= y <= 1960
+                       for x, y in (cam_g(float(p[0]), float(p[1])) for p in pts))
+        nxt = [w for w in wins if r0 - 0.05 <= w["a"] <= r1 + 0.8 and w["kind"] in (
+            "label", "capital", "route", "pipeline", "pulse", "prop") and w["obj"].get("a") is not None
+            and on_screen(w)]
+        cands = [w for w in cands if w["kind"] == "fill" or on_screen(w)] or cands
+        if nxt and r1 - r0 >= 0.3:
+            w = min(nxt, key=lambda w: (w["kind"] not in ("route", "pipeline"),
+                                        w["kind"] not in ("label", "capital"), w["a"]))
+            tb = tl["beats"][w["beat"]]
+            old = w["obj"].get("a")
+            w["obj"]["a"] = round(max(r0 - 0.30 - tb["t0"], -1.5), 3)   # in, not still popping
+            log.append({"rule": "gap:pull_next", "at": [round(r0, 2), round(r1, 2)],
+                        "kind": w["kind"], "a_from": old, "a_to": w["obj"]["a"]})
+            continue
         if cands:
-            w = max(cands, key=lambda w: (w["kind"] == "fill", w["b"]))
+            # a device bridges the breath, not a bare tint: the gap after a jump
+            # cut read as an empty plate (Hormuz 0:04, 0:10, 0:15 ...)
+            w = max(cands, key=lambda w: (w["kind"] != "fill", w["kind"] in ("route", "pipeline"),
+                                          w["b"]))
             tb = tl["beats"][w["beat"]]
             old = w["obj"].get("b")
             w["obj"]["b"] = round(end - tb["t0"], 3)
@@ -498,6 +544,9 @@ def compile_story(story, tl):
     if len(s.get("beats") or []) != len(tl.get("beats") or []):
         return s
     log = []
+    import stage
+    if cfg.get("stage", True):
+        stage.compile_stage_pre(s, tl, log)
     if cfg.get("numbers", True):
         pass_number_context(s, tl, log)
     if cfg.get("crowds", True):
@@ -511,6 +560,8 @@ def compile_story(story, tl):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # ggt_template
         import premium_props
         premium_props.pass_props(s, tl, log)
+    if cfg.get("stage", True):
+        stage.compile_stage_post(s, tl, log)
     if cfg.get("number_clear", True):
         import number_clear
         number_clear.pass_number_clear(s, tl, log)
