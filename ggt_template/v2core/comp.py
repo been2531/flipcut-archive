@@ -3347,7 +3347,7 @@ def draw_overlays(items, fr, cam, t):
                     drawn += stage.draw_flow(fr, run, t, (255, 255, 255),
                                              max(4.0, route_px(ov)[0] * 0.30), al=al * 0.9,
                                              seed=len(ov["pts"]))
-            if ov.get("rider"):
+            if isinstance(ov.get("rider"), dict):
                 spec = dict(ov["rider"])
                 spec.setdefault("pts", ov["pts"])
                 spec.setdefault("reveal", ov.get("reveal") or 0)

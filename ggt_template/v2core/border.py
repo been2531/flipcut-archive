@@ -1074,7 +1074,8 @@ def gate_rider_track(story, tl):
     bad, n = [], 0
     for b, tb in zip(story.get("beats") or [], tl.get("beats") or []):
         for ov in b.get("overlays") or []:
-            if ov.get("kind") != "rider" and not (ov.get("kind") == "route" and ov.get("rider")):
+            if ov.get("kind") != "rider" and not (ov.get("kind") == "route"
+                                                  and isinstance(ov.get("rider"), dict)):
                 continue
             if ov.get("kind") == "route":
                 spec = ov.get("rider") or {}

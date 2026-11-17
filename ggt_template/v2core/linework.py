@@ -520,7 +520,7 @@ def dress(fr, ov, cam, full, shown, t, a, al, width, col, avoid=()):
             n += 1
     # rider
     rider = ov.get("rider")
-    if rider and len(shown) > 1:
+    if isinstance(rider, dict) and len(shown) > 1:
         icon = str(rider.get("icon") or "truck").split(":")[-1]
         cruise = float(rider.get("cruise", 0.12))
         rf = rider_frac(t, a, ov.get("reveal", 0), cruise)

@@ -189,8 +189,8 @@ def validate(story: dict, total: float | None = None) -> dict:
                     err("E_OV_TRACK", op, "prop.track needs pts [[lon,lat], ...] (>=2)")
                 elif tr.get("dur") is not None and _num(tr.get("dur"), 0.05, 600) is None:
                     err("E_OV_TRACK", op, "prop.track.dur must be 0.05..600 seconds")
-            if k == "prop" and ov.get("enter") not in (None, "pop", "hold", "ride"):
-                err("E_OV_ENTER", op, "prop.enter must be pop|hold|ride")
+            if k == "prop" and ov.get("enter") not in (None, "pop", "hold", "ride", "rise"):
+                err("E_OV_ENTER", op, "prop.enter must be pop|hold|ride|rise")
             if k == "gauge" and not (isinstance(ov.get("rise"), list) and len(ov["rise"]) == 2):
                 err("E_OV_GAUGE", op, "gauge needs rise [from, to] (and max, unit)")
             if k == "pulse" and not (ov.get("geo") or ov.get("pos")):
@@ -236,7 +236,11 @@ def validate(story: dict, total: float | None = None) -> dict:
                 err("E_OV_SIZE", op, "hex_badge needs size_w 0.05..0.6")
             if k == "route" and ov.get("rider") is not None:
                 rd = ov["rider"]
-                if not isinstance(rd, dict) or not str(rd.get("icon") or "").strip():
+                # a bare string (flight branch: `rider: "airliner"`) is a tag the
+                # compositor does not paint; only the dict form draws a rider
+                if isinstance(rd, str):
+                    pass
+                elif not isinstance(rd, dict) or not str(rd.get("icon") or "").strip():
                     err("E_OV_RIDER", op, "route.rider needs {icon} (a props3d name)")
             if k == "route" and ov.get("stations") is not None:
                 sts = ov["stations"]

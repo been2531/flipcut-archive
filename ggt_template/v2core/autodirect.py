@@ -556,7 +556,9 @@ def pass_linework(story, tl, log):
         for ov in b.get("overlays") or []:
             if ov.get("kind") != "route":
                 continue
-            if (ov.get("rider") or ov.get("stations") or ov.get("flow")) and not ov.get("reveal"):
+            # an authored `reveal: 0` (instant line, e.g. the flight arc) stays
+            if (isinstance(ov.get("rider"), dict) or ov.get("stations") or ov.get("flow")) \
+                    and ov.get("reveal") is None:
                 ov["reveal"] = 2.6
                 ov["auto"] = "linework"
                 log.append({"rule": "linework", "beat": b["id"], "reveal": 2.6})
