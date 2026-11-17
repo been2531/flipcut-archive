@@ -240,3 +240,22 @@ Public domain (no credit required). Crop of `data/basemap_cache/regions/fundy_bm
 which `tools/prep_region_plates.py` builds from NASA GIBS `BlueMarble_NextGeneration`
 (EPSG:3857, GoogleMapsCompatible_Level8, default time) with the coastline from Natural
 Earth 10m admin-0 (PD). Used as the `ArchivePhotoCard` plate in `episodes/fundy_tide`.
+
+
+## Incheon 1950 — MacArthur at Inchon (2026-11-17)
+
+| file | kind | source | licence | commercial |
+|---|---|---|---|---|
+| `assets/portraits/macarthur_inchon_mtmckinley_1950_nara531373.jpg` | archive photo | Wikimedia Commons `File:IncheonLandingMcArthur.jpg` (1920 px thumb), NARA NAID 531373, photographer Nutter (U.S. Army) | Public domain (U.S. federal government work) | yes |
+
+Brig. Gen. Courtney Whitney, Gen. Douglas MacArthur and Maj. Gen. Edward Almond observe the shelling of
+Inchon from USS Mount McKinley (AGC-7), 15 September 1950. Registered in `ASSET_LICENSES.json`
+(`photo_macarthur_inchon_nara531373`).
+
+## Incheon 1950 — Korea base-map plates (2026-11-17)
+
+`assets/basemaps/korea_wide`, `korea_mid` (NASA GIBS Blue Marble Shaded Relief + Bathymetry, public domain) and
+`korea_naktong_s2`, `korea_seoul_s2`, `korea_wolmido_s2` ("Sentinel-2 cloudless – https://s2maps.eu by EOX IT Services GmbH
+(Contains modified Copernicus Sentinel data 2020)", CC BY 4.0, credit required; sea filled from `korea_mid`).
+Baked with `tools/bake_plates.py episodes/v2/inchon_1950/plates.json`; the S2 plates' land colour is matched to
+`korea_mid` with `tools/match_plates.py` so zoom handoffs read as one map. Coastlines: Natural Earth (public domain).

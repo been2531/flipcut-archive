@@ -4162,6 +4162,18 @@
    "sha1": "56bb861d9b300ad7fe27a20486c4f420946925c2",
    "generated_by": "modules/bgm.py",
    "loop_s": 8.0
+  },
+  {
+   "id": "photo_macarthur_inchon_nara531373",
+   "path": "assets/portraits/macarthur_inchon_mtmckinley_1950_nara531373.jpg",
+   "kind": "archive_photo",
+   "source_url": "https://commons.wikimedia.org/wiki/File:IncheonLandingMcArthur.jpg",
+   "license": "Public domain (work of a U.S. Army soldier/employee in official duties; NARA NAID 531373)",
+   "attribution": "U.S. Army photo (Nutter), National Archives 531373",
+   "credit_required": false,
+   "commercial_ok": true,
+   "note": "Whitney, MacArthur, Almond observe the shelling of Inchon from USS Mount McKinley (AGC-7), 15 Sep 1950. Saved as a 1920 px Commons thumbnail, greyscale.",
+   "sha1": "3864c532196bd04dc7ee294a549354168177fb80"
   }
  ],
  "basemap_sources": {

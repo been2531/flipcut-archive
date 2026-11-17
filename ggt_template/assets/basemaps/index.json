@@ -203,6 +203,127 @@
    "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/",
    "licence": "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)",
    "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "korea_wide",
+   "z": 5,
+   "bbox": [
+    100.0,
+    15.0,
+    160.0,
+    55.0
+   ],
+   "file": "/workspace/wt-v2core/ggt_template/assets/basemaps/korea_wide.jpg",
+   "land_mask": "/workspace/wt-v2core/ggt_template/assets/basemaps/korea_wide_land.png",
+   "wp": 8192,
+   "ox": 6372,
+   "oy": 2591,
+   "w": 1365,
+   "h": 1160,
+   "ppd_lat": 27.7794039753718,
+   "layer": "BlueMarble_ShadedRelief_Bathymetry",
+   "source": "gibs",
+   "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/",
+   "licence": "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "korea_mid",
+   "z": 8,
+   "bbox": [
+    122.0,
+    32.0,
+    133.0,
+    44.0
+   ],
+   "file": "/workspace/wt-v2core/ggt_template/assets/basemaps/korea_mid.jpg",
+   "land_mask": "/workspace/wt-v2core/ggt_template/assets/basemaps/korea_mid_land.png",
+   "wp": 65536,
+   "ox": 54977,
+   "oy": 23830,
+   "w": 2003,
+   "h": 2784,
+   "ppd_lat": 231.01771595276816,
+   "layer": "BlueMarble_ShadedRelief_Bathymetry",
+   "source": "gibs",
+   "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/",
+   "licence": "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "korea_naktong_s2",
+   "z": 10,
+   "bbox": [
+    127.6,
+    34.8,
+    129.7,
+    36.6
+   ],
+   "src": "eox",
+   "layer": "s2cloudless-2020_3857",
+   "fill_from": "korea_mid",
+   "file": "/workspace/wt-v2core/ggt_template/assets/basemaps/korea_naktong_s2.jpg",
+   "land_mask": "/workspace/wt-v2core/ggt_template/assets/basemaps/korea_naktong_s2_land.png",
+   "wp": 262144,
+   "ox": 223987,
+   "oy": 102398,
+   "w": 1530,
+   "h": 1614,
+   "ppd_lat": 896.6784248965474,
+   "source": "eox",
+   "endpoint": "https://tiles.maps.eox.at/wmts/1.0.0/",
+   "licence": "Sentinel-2 cloudless by EOX (CC BY 4.0)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "korea_seoul_s2",
+   "z": 10,
+   "bbox": [
+    126.1,
+    37.0,
+    127.4,
+    37.85
+   ],
+   "src": "eox",
+   "layer": "s2cloudless-2020_3857",
+   "fill_from": "korea_mid",
+   "file": "/workspace/wt-v2core/ggt_template/assets/basemaps/korea_seoul_s2.jpg",
+   "land_mask": "/workspace/wt-v2core/ggt_template/assets/basemaps/korea_seoul_s2_land.png",
+   "wp": 262144,
+   "ox": 222895,
+   "oy": 101255,
+   "w": 947,
+   "h": 779,
+   "ppd_lat": 916.927798635556,
+   "source": "eox",
+   "endpoint": "https://tiles.maps.eox.at/wmts/1.0.0/",
+   "licence": "Sentinel-2 cloudless by EOX (CC BY 4.0)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "korea_wolmido_s2",
+   "z": 12,
+   "bbox": [
+    126.4,
+    37.2,
+    126.85,
+    37.72
+   ],
+   "src": "eox",
+   "layer": "s2cloudless-2020_3857",
+   "fill_from": "korea_mid",
+   "file": "/workspace/wt-v2core/ggt_template/assets/basemaps/korea_wolmido_s2.jpg",
+   "land_mask": "/workspace/wt-v2core/ggt_template/assets/basemaps/korea_wolmido_s2_land.png",
+   "wp": 1048576,
+   "ox": 892455,
+   "oy": 405499,
+   "w": 1310,
+   "h": 1908,
+   "ppd_lat": 3669.427205023782,
+   "source": "eox",
+   "endpoint": "https://tiles.maps.eox.at/wmts/1.0.0/",
+   "licence": "Sentinel-2 cloudless by EOX (CC BY 4.0)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
   }
  ]
 }
