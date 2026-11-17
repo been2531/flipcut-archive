@@ -32,7 +32,9 @@ sc = bpy.context.scene
 sc.render.engine = "CYCLES"
 sc.cycles.device = "CPU"
 sc.cycles.samples = a.samples
-sc.cycles.use_denoising = True
+# Debian's Blender package is built without OpenImageDenoise. The light rig
+# is unchanged; only the optional denoise pass is skipped on those builds.
+sc.cycles.use_denoising = bool(getattr(bpy.app.build_options, "openimagedenoise", False))
 sc.cycles.max_bounces = 6
 sc.render.film_transparent = True
 sc.render.resolution_x = sc.render.resolution_y = a.size

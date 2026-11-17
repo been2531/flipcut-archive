@@ -116,6 +116,20 @@
    },
    "overlays": [
     {
+     "kind": "world_card",
+     "tilt": -9,
+     "w": 0.86,
+     "hd": 155,
+     "lon": 134,
+     "lat": -10,
+     "pos": [
+      0.5,
+      0.43
+     ],
+     "a": 0.0,
+     "b": 1.65
+    },
+    {
      "kind": "label",
      "text": "AUSTRALIA",
      "region": "Australia",

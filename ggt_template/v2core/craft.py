@@ -50,6 +50,48 @@ def _length(pts):
     return sum(math.hypot(q[0] - p[0], q[1] - p[1]) for p, q in zip(pts, pts[1:]))
 
 
+def _smooth_pts(pts, win=7):
+    """A short moving average, so a kink does not whip the next glyph around."""
+    if len(pts) < win:
+        return list(pts)
+    half = win // 2
+    out = []
+    for i in range(len(pts)):
+        xs = ys = 0.0
+        n = 0
+        for j in range(max(0, i - half), min(len(pts), i + half + 1)):
+            xs += pts[j][0]
+            ys += pts[j][1]
+            n += 1
+        out.append((xs / n, ys / n))
+    return out
+
+
+def _upright(dx, dy, prev):
+    """A glyph rotation that stays readable.
+
+    The baseline is kept inside (-80, 80] degrees, and it may not jump more
+    than 40 degrees from the previous glyph. A path that doubles back used to
+    add 180 degrees the moment ``dx`` changed sign, which flipped the letters
+    upside down at the turn.
+    """
+    ang = math.degrees(math.atan2(dy, dx))
+    while ang > 80:
+        ang -= 180
+    while ang <= -80:
+        ang += 180
+    if prev is not None:
+        if ang - prev > 40:
+            ang = prev + 40
+        elif prev - ang > 40:
+            ang = prev - 40
+        while ang > 80:
+            ang -= 180
+        while ang <= -80:
+            ang += 180
+    return ang
+
+
 def draw_pathtext(fr, ov, cam, al):
     """Set ``text`` along ``pts``, each glyph rotated to the tangent."""
     from PIL import Image
@@ -57,7 +99,7 @@ def draw_pathtext(fr, ov, cam, al):
     from gv2 import paste, text_sprite
 
     raw = [cam(float(x), float(y)) for x, y in ov["pts"]]
-    pts = _resample(raw, 3.0)
+    pts = _smooth_pts(_resample(raw, 3.0))
     if len(pts) < 2:
         return 0
     text = str(ov.get("text") or "")
@@ -73,13 +115,12 @@ def draw_pathtext(fr, ov, cam, al):
     start = (total - span) / 2
     n = len(text)
     placed = []
+    prev = None
     for i, ch in enumerate(text):
         dist = start + span * (i + 0.5) / n
         x, y, dx, dy = _along(pts, dist)
-        ang = math.degrees(math.atan2(dy, dx))
-        # letters stay upright-ish: flip when the path runs leftward
-        if dx < 0:
-            ang += 180
+        ang = _upright(dx, dy, prev)
+        prev = ang
         spr = text_sprite(ch, fs, col, "archivo_black", stroke=max(2, fs // 18))
         rot = spr.rotate(-ang, expand=True, resample=Image.BICUBIC)
         paste(fr, rot, x, y, al=al)
@@ -136,7 +177,12 @@ def draw_loupe(fr, ov, al):
             py = (y - src.height / 2) / side * crop.height + crop.height / 2
             pix.append((px, py))
         if len(pix) >= 2:
-            ld.line(pix, fill=(255, 255, 255, 230), width=max(4, int(crop.width * 0.012)))
+            # the fence inside the glass has to read at a glance: a dark bed
+            # and a white core, both several times a hairline
+            core = max(11, int(crop.width * 0.046))
+            ld.line(pix, fill=(14, 12, 10, 255), width=core + 12)
+            ld.line(pix, fill=(255, 255, 255, 255), width=core)
+            TRACE.append({"kind": "loupe_line", "px": core})
     rim.alpha_composite(glass, (14, 14))
     # handle
     handle = Image.new("RGBA", rim.size, (0, 0, 0, 0))
@@ -200,6 +246,55 @@ def draw_split(fr, ov, al):
     return 1
 
 
+def draw_worldcard(fr, ov, al):
+    """A tilted card of the world map, the opener of a geography short.
+
+    The card is a real plate crop (the world plate, when the field is wide),
+    set on a paper mount, rotated by ``tilt`` degrees and lifted with a shadow.
+    It is a device, not a per-episode drawing: any story can open on it.
+    """
+    from PIL import Image, ImageDraw, ImageFilter
+
+    from modules.core import Cam
+    import plate as plate_mod
+    from gv2 import H, W
+
+    tilt = float(ov.get("tilt", -11))
+    lon = float(ov.get("lon", 12))
+    lat = float(ov.get("lat", 8))
+    hd = float(ov.get("hd", 150))
+    cam = Cam(lon, lat, hd)
+    src = plate_mod.crop(cam).convert("RGBA")
+    cw = int(float(ov.get("w", 0.84)) * W)
+    ch = int(cw * float(ov.get("aspect", 1.28)))
+    margin = max(10, int(cw * 0.04))
+    photo = src.resize((max(8, cw - 2 * margin), max(8, ch - 2 * margin)), Image.LANCZOS)
+    card = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    d = ImageDraw.Draw(card)
+    d.rounded_rectangle((0, 0, cw - 1, ch - 1), radius=22, fill=(244, 240, 230, 255))
+    card.paste(photo, (margin, margin))
+    d.rounded_rectangle((3, 3, cw - 4, ch - 4), radius=18, outline=(36, 32, 26, 255), width=4)
+    rot = card.rotate(tilt, resample=Image.BICUBIC, expand=True)
+    sh = Image.new("L", rot.size, 0)
+    sh.paste(rot.getchannel("A"))
+    shadow = Image.new("RGBA", rot.size, (0, 0, 0, 0))
+    shadow.putalpha(sh.filter(ImageFilter.GaussianBlur(16)).point(lambda v: int(v * 0.45)))
+    pos = ov.get("pos") or [0.50, 0.44]
+    cx, cy = float(pos[0]) * W, float(pos[1]) * H
+    ox = int(cx - rot.width / 2)
+    oy = int(cy - rot.height / 2)
+    veil = Image.new("RGBA", fr.size, (6, 10, 16, int(168 * al)))
+    fr.alpha_composite(veil)
+    lay = Image.new("RGBA", fr.size, (0, 0, 0, 0))
+    lay.alpha_composite(shadow, (ox + 18, oy + 26))
+    lay.alpha_composite(rot, (ox, oy))
+    if al < 0.999:
+        lay.putalpha(lay.getchannel("A").point(lambda v: int(v * al)))
+    fr.alpha_composite(lay)
+    TRACE.append({"kind": "world_card", "tilt": tilt, "hd": hd})
+    return 1
+
+
 def gate_path_type():
     """Letters of a path-set word do not sit on one horizontal line."""
     from PIL import Image
@@ -220,6 +315,34 @@ def gate_path_type():
             "limit": "path text follows the bend: y and angle both change"}
 
 
+def gate_path_turn():
+    """A path that doubles back must not flip glyphs upside down."""
+    from PIL import Image
+
+    from gv2 import H, W
+    TRACE.clear()
+    fr = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+
+    def cam(lon, lat):
+        # east, then a hairpin back west
+        return (180 + lon * 70, 700 + lat * 40)
+
+    draw_pathtext(fr, {"text": "FENCE", "pts": [[0, 0], [3.2, 0.1], [3.4, 0.6], [0.2, 0.8]],
+                       "fs": 42}, cam, 1)
+    letters = TRACE[-1]["letters"] if TRACE else []
+    angs = [p["ang"] for p in letters]
+    jumps = [abs(b - a) for a, b in zip(angs, angs[1:])]
+    upright = all(abs(a) <= 80 for a in angs)
+    smooth = all(j <= 40.5 for j in jumps)
+    # the unclamped tangent of the return leg is ~180 deg; the clamp has to
+    # have moved it. The first letter still faces the outbound leg.
+    moved = bool(angs) and abs(angs[-1]) <= 80 and abs(angs[0] - angs[-1]) <= 80
+    ok = len(letters) == 5 and upright and smooth and moved
+    return {"gate": "PATH_TURN", "ok": bool(ok), "angles": [round(a, 1) for a in angs],
+            "max_jump": round(max(jumps), 1) if jumps else None,
+            "limit": "glyphs stay upright across a turn-back; rotation steps stay within 40 deg"}
+
+
 def gate_loupe_glass():
     """The loupe records a zoom greater than 1 and draws a disc."""
     from PIL import Image
@@ -228,8 +351,12 @@ def gate_loupe_glass():
     TRACE.clear()
     fr = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     try:
-        draw_loupe(fr, {"geo": [0, 0], "zoom": 2.5, "r": 0.08, "hd": 20, "pos": [0.5, 0.4]}, 1)
+        draw_loupe(fr, {"geo": [148.9, -26.55], "zoom": 2.5, "r": 0.08, "hd": 8,
+                        "pos": [0.5, 0.4],
+                        "line": [[148.6, -26.7], [148.9, -26.55], [149.2, -26.4]]}, 1)
         drawn = any(e["kind"] == "loupe" and e["zoom"] >= 2 for e in TRACE)
+        line = next((e for e in TRACE if e["kind"] == "loupe_line"), None)
+        drawn = drawn and bool(line) and line["px"] >= 11
     except Exception as e:                                         # noqa: BLE001
         return {"gate": "LOUPE_GLASS", "ok": False, "error": str(e)[:160],
                 "limit": "a loupe magnifies a tighter plate"}
@@ -289,3 +416,38 @@ def gate_insert_card():
     ok = card.width > 90 and card.height > 70
     return {"gate": "INSERT_CARD", "ok": bool(ok), "card": [card.width, card.height],
             "limit": "an archive insert keeps a light frame around the picture"}
+
+
+def gate_world_card():
+    """The opener card is tilted: its left edge is not a vertical line."""
+    import numpy as np
+    from PIL import Image
+
+    from gv2 import H, W
+    TRACE.clear()
+    fr = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    try:
+        draw_worldcard(fr, {"tilt": -12, "w": 0.42, "hd": 140, "pos": [0.5, 0.45]}, 1)
+    except Exception as e:                                         # noqa: BLE001
+        return {"gate": "WORLD_CARD", "ok": False, "error": str(e)[:180],
+                "limit": "a tilted world card opens the shot"}
+    rgb = np.asarray(fr)[:, :, :3]
+    # the veil is a flat dark wash; the card is the bright shape
+    bright = rgb.max(axis=2) > 48
+    a = bright
+    rows = np.nonzero(a.max(axis=1))[0]
+    if len(rows) < 90 or not any(e.get("kind") == "world_card" and abs(e.get("tilt", 0)) >= 4
+                                 for e in TRACE):
+        return {"gate": "WORLD_CARD", "ok": False, "rows": int(len(rows)),
+                "limit": "a tilted world card opens the shot"}
+
+    def left(r):
+        xs = np.nonzero(a[int(r)])[0]
+        return int(xs[0]) if len(xs) else None
+
+    top = int(rows[0])
+    l0, l1 = left(top + 12), left(top + 70)
+    sloped = l0 is not None and l1 is not None and abs(l1 - l0) > 6
+    return {"gate": "WORLD_CARD", "ok": bool(sloped), "edge": [l0, l1],
+            "tilt": TRACE[-1].get("tilt"),
+            "limit": "a tilted world card opens the shot"}

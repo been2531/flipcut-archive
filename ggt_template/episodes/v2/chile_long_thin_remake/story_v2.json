@@ -142,6 +142,20 @@
    },
    "overlays": [
     {
+     "kind": "world_card",
+     "tilt": -11,
+     "w": 0.86,
+     "hd": 155,
+     "lon": -30,
+     "lat": 6,
+     "pos": [
+      0.5,
+      0.43
+     ],
+     "a": 0.0,
+     "b": 1.15
+    },
+    {
      "kind": "label",
      "text": "CHILE",
      "region": "Chile",

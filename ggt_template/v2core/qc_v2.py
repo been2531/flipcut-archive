@@ -860,6 +860,78 @@ def gate_number_context(story):
             "limit": "every number device carries a unit, a sub line or a counter"}
 
 
+def _land_bbox(im):
+    """Bounding box of the land in a frame, as a share of width and height.
+
+    Ocean is the blue plate, the caption band and the paper of a world card
+    are not land, and a dark veil around a card is not land either. The box
+    is the 2nd–98th percentile so a stray glyph does not stretch it.
+    """
+    a = np.asarray(im.convert("RGB"))
+    r = a[:, :, 0].astype(np.int16)
+    g = a[:, :, 1].astype(np.int16)
+    b = a[:, :, 2].astype(np.int16)
+    h, w = a.shape[:2]
+    ocean = (b > r + 14) & (b > 50) & (g < b + 10)
+    white = (r > 228) & (g > 228) & (b > 228)
+    paper = (r > 210) & (g > 198) & (b > 175) & ((r - b) < 50)
+    dark = (r < 28) & (g < 32) & (b < 42)
+    land = (~ocean) & (~white) & (~paper) & (~dark)
+    land[int(h * 0.80):, :] = False
+    ys, xs = np.nonzero(land)
+    if len(xs) < 180:
+        return None
+    x0, x1 = np.percentile(xs, [2, 98])
+    y0, y1 = np.percentile(ys, [2, 98])
+    return [float(x0) / w, float(y0) / h, float(x1) / w, float(y1) / h]
+
+
+def _bbox_iou(a, b) -> float:
+    ix = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
+    iy = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    inter = ix * iy
+    aa = max(1e-6, (a[2] - a[0]) * (a[3] - a[1]))
+    bb = max(1e-6, (b[2] - b[0]) * (b[3] - b[1]))
+    return inter / (aa + bb - inter)
+
+
+def gate_land_frame(story=None):
+    """Land-bbox overlap of the reference still and our frame at matched beats.
+
+    A story with no ``framing`` list skips the check (other episodes). Each
+    pair is ``{ref, ours, min_iou}`` with paths relative to the episode root.
+    """
+    from PIL import Image
+    if story is None:
+        story = episode.load()[0]
+    pairs = story.get("framing") or []
+    if not pairs:
+        return {"gate": "LAND_FRAME", "ok": True, "pairs": 0, "skipped": True,
+                "limit": "land-bbox IoU of ref vs ours at matched beats, when story.framing is set"}
+    root = episode.ep_dir()
+    rows, bad = [], []
+    for p in pairs:
+        ref_p, our_p = root / p["ref"], root / p["ours"]
+        need = float(p.get("min_iou", 0.35))
+        if not ref_p.is_file() or not our_p.is_file():
+            bad.append({"ref": p.get("ref"), "missing": True})
+            continue
+        ba = _land_bbox(Image.open(ref_p))
+        bb = _land_bbox(Image.open(our_p))
+        if ba is None or bb is None:
+            bad.append({"ref": p.get("ref"), "empty": True})
+            continue
+        score = _bbox_iou(ba, bb)
+        row = {"ref": p["ref"], "iou": round(score, 3), "min": need,
+               "ref_box": [round(x, 3) for x in ba], "our_box": [round(x, 3) for x in bb]}
+        rows.append(row)
+        if score + 1e-6 < need:
+            bad.append(row)
+    return {"gate": "LAND_FRAME", "ok": not bad and bool(rows), "pairs": rows,
+            "bad": bad[:6],
+            "limit": "land-bbox IoU of each matched beat stays >= min_iou"}
+
+
 def main():
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # ggt_template
@@ -893,9 +965,13 @@ def main():
         __import__("linework").gate_line_clear(),
         __import__("linework").gate_transplant(),
         __import__("craft").gate_path_type(),
+        __import__("craft").gate_path_turn(),
         __import__("craft").gate_loupe_glass(),
         __import__("craft").gate_twin_screen(),
         __import__("craft").gate_insert_card(),
+        __import__("craft").gate_world_card(),
+        __import__("occlusion").gate_occlusion(),
+        gate_land_frame(story),
         premium_props.gate_prop_density(story, tl, cam), premium_props.gate_prop_quality(story),
         __import__("number_clear").gate_number_clear(story, tl, cam),
     ]

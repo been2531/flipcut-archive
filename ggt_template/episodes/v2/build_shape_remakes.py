@@ -126,6 +126,8 @@ def chile_story():
             fill("South America", "#C4A574", 0.15, 4.6, "the continent under the hook", 0.18, 0.8),
         ]},
         [
+            {"kind": "world_card", "tilt": -11, "w": 0.86, "hd": 155,
+             "lon": -30, "lat": 6, "pos": [0.5, 0.43], "a": 0.0, "b": 1.15},
             {"kind": "label", "text": "CHILE", "region": "Chile", "a": 0.7, "b": 4.6, "fs": 1.35},
             {"kind": "route", "pts": CHILE_LINE, "col": [255, 60, 48], "w": 0.008,
              "reveal": 3.2, "a": 0.5, "b": 4.7},
@@ -384,7 +386,11 @@ def dingo_story():
         {"state": "sat", "fills": [
             fill("Australia", "#E8873A", 0.15, 4.1, "the country the hook names", 0.4, 0.85),
         ]},
-        [{"kind": "label", "text": "AUSTRALIA", "region": "Australia", "a": 0.45, "b": 4.0, "fs": 1.2}],
+        [
+            {"kind": "world_card", "tilt": -9, "w": 0.86, "hd": 155,
+             "lon": 134, "lat": -10, "pos": [0.5, 0.43], "a": 0.0, "b": 1.65},
+            {"kind": "label", "text": "AUSTRALIA", "region": "Australia", "a": 0.45, "b": 4.0, "fs": 1.2},
+        ],
     ))
     beats.append(beat(
         "b02_find", "setup", 4.2, 9.4,

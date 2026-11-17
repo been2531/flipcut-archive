@@ -253,12 +253,19 @@ Gate names are kept off the sibling branches (`PATH_RIDE`, `PROP_PERSIST`, `FILL
 | `LINE_CLEAR` | `gate_line_clear` | a line label is left on top of a box that already owns that spot |
 | `TRANSPLANT` | `gate_transplant` | `transplant_rings` misses either control point |
 | `PATH_TYPE` | `craft.gate_path_type` | letters set along a bent path stay on one horizontal line |
-| `LOUPE_GLASS` | `craft.gate_loupe_glass` | the loupe does not record a zoom |
+| `PATH_TURN` | `craft.gate_path_turn` | glyphs flip at a turn-back, or a step exceeds 40° |
+| `LOUPE_GLASS` | `craft.gate_loupe_glass` | the loupe does not record a zoom, or the line inside the glass is a hairline |
+| `WORLD_CARD` | `craft.gate_world_card` | the opener card is missing or its edge is not tilted |
+| `OCCLUSION` | `occlusion.gate_occlusion` | the unsolved fence frame is already clean, or the solved frame still overlaps |
+| `LAND_FRAME` | `qc_v2.gate_land_frame` | land-bbox IoU of a matched ref/ours pair is under `min_iou` |
 | `TWIN_SCREEN` | `craft.gate_twin_screen` | a split does not cover one side with a second camera |
 | `INSERT_CARD` | `craft.gate_insert_card` | an archive card loses its light frame |
 
-`pathtext` sets `text` along `pts`, one glyph per step, rotated to the tangent.
-`loupe` looks at `geo` through a tighter plate (`zoom`, `r` as a fraction of width, `hd` the unmagnified field, `pos` where the glass sits).
+`pathtext` sets `text` along `pts`, one glyph per step. The tangent is smoothed and clamped so a turn-back cannot flip a glyph (rotation stays inside ±80° and steps at most 40°).
+`loupe` looks at `geo` through a tighter plate (`zoom`, `r` as a fraction of width, `hd` the unmagnified field, `pos` where the glass sits). `line` is a polyline drawn inside the glass, dark bed plus a white core at least 11 px.
+`world_card` is the tilted opener: a plate crop (`lon`, `lat`, `hd`, default a wide world) on a paper card, rotated by `tilt` degrees, at `pos`. `w` is the card width as a fraction of the frame.
+`occlusion.Board` is armed for every frame. Station and end labels, and any label that lands on a stroke, a prop or the caption band, are offset and get a leader. `OCCLUSION` fails unless the unsolved fence frame overlaps and the solved one does not.
+`framing` on a story is a list of `{ref, ours, min_iou}`. Paths are relative to the episode. `LAND_FRAME` compares the land bounding boxes.
 `split` covers `side` (`right` by default) from `seam` with camera `right: {lon, lat, hd}`. `measure` is two lon/lat points in that camera and `measure_text` its label.
 `archive` is the insert card: a tilted picture with a light frame (`src` under `assets/`).
 

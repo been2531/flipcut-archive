@@ -304,7 +304,7 @@
    "license": "CC0 1.0",
    "commercial_ok": true,
    "credit_required": false,
-   "bake": "tools/bake_story_props.py low-poly, key upper-left, contact shadow (same rig family as the tank bakes)"
+   "bake": "build_fauna.py mesh, bake_pbr.py Cycles AgX, key upper-left, contact shadow"
   },
   "sheep": {
    "category": "animal",
@@ -314,7 +314,7 @@
    "license": "CC0 1.0",
    "commercial_ok": true,
    "credit_required": false,
-   "bake": "tools/bake_story_props.py low-poly, key upper-left, contact shadow"
+   "bake": "build_fauna.py mesh, bake_pbr.py Cycles AgX, key upper-left, contact shadow"
   },
   "kangaroo": {
    "category": "animal",
@@ -324,7 +324,7 @@
    "license": "CC0 1.0",
    "commercial_ok": true,
    "credit_required": false,
-   "bake": "tools/bake_story_props.py low-poly, key upper-left, contact shadow"
+   "bake": "build_fauna.py mesh, bake_pbr.py Cycles AgX, key upper-left, contact shadow"
   },
   "galleon": {
    "category": "ship",
@@ -334,7 +334,7 @@
    "license": "CC0 1.0",
    "commercial_ok": true,
    "credit_required": false,
-   "bake": "tools/bake_story_props.py low-poly period ship, key upper-left, contact shadow"
+   "bake": "build_fauna.py mesh, bake_pbr.py Cycles AgX, key upper-left, contact shadow"
   },
   "tank_mbt": {
    "category": "military",

@@ -311,7 +311,7 @@ PRIO = {"hex_badge": 62, "flag_card": 60, "quote": 58, "inset": 57, "blast": 56,
         # words are the reading of it
         "route": 18, "measure": 36, "pulse": 48, "gauge": 52,
         # lower priority draws later, so the glass and the second camera sit on top
-        "pathtext": 20, "split": 14, "loupe": 12}
+        "pathtext": 20, "split": 14, "loupe": 12, "world_card": 16}
 TEXT_KINDS = {"wordmark", "label", "display", "number", "chip", "capital"}
 # quote is drawn as a card of its own (its sprites are built in draw_overlays),
 # so it is a text element for collision purposes but not for the sprite pass.
@@ -2147,6 +2147,8 @@ def draw_overlays(items, fr, cam, t):
     AVOID_BOXES = [it["box"] for it in items
                    if it.get("box") and it["box"][0] > -1e5
                    and it["ov"]["kind"] not in ("route", "measure", "flash")]
+    import occlusion
+    occlusion.CURRENT = occlusion.arm(items, cam)
     first = ("eyes", "crowd")
     under = ("route", "measure")
     items = ([o for o in items if o["ov"]["kind"] in first]
@@ -2181,6 +2183,10 @@ def draw_overlays(items, fr, cam, t):
             import craft
             drawn += craft.draw_loupe(fr, ov, al) or 0
             continue
+        if kind == "world_card":
+            import craft
+            drawn += craft.draw_worldcard(fr, ov, al) or 0
+            continue
         if kind == "split":
             import craft
             drawn += craft.draw_split(fr, ov, al) or 0
@@ -2214,6 +2220,17 @@ def draw_overlays(items, fr, cam, t):
                     counted = _text_for(alt, cam, 1.0)
                     if counted is not None:
                         spr = counted
+            if kind in ("label", "number", "capital") and spr is not None \
+                    and occlusion.CURRENT is not None:
+                new_box = occlusion.CURRENT.resolve(it["box"], it["anchor"])
+                if new_box != it["box"]:
+                    it["box"] = new_box
+                    x = (new_box[0] + new_box[2]) / 2
+                    y = (new_box[1] + new_box[3]) / 2
+                    it["anchor"] = (x, y)
+                    it["need_leader"] = True
+                    if ov.get("geo") and not ov.get("region"):
+                        it["leader_xy"] = cam(float(ov["geo"][0]), float(ov["geo"][1]))
             if kind == "number" and ov.get("chip"):
                 d = ImageDraw.Draw(fr)
                 cw, chh = spr.width * 0.92, spr.height * 0.86
@@ -2246,6 +2263,8 @@ def draw_overlays(items, fr, cam, t):
             # a region name is never pointed at (REF t=09.00s: no dot, no arrow)
             if ov.get("region"):
                 target = None
+            if it.get("leader_xy") and not ov.get("region"):
+                target = it["leader_xy"]
             if target is not None and (it.get("need_leader") or ov.get("leader")):
                 # a callout that lands on a badge or another label points at the
                 # wrong thing; it is dropped rather than drawn into another object

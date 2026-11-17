@@ -20,7 +20,7 @@ TEXT_KINDS = {"wordmark", "label", "display", "chip", "number", "capital", "quot
 KINDS = TEXT_KINDS | {
     "flag_card", "hex_badge", "prop", "blast", "eyes", "crowd", "route", "measure",
     "danger", "flash", "inset", "archive", "pulse", "gauge",
-    "pathtext", "loupe", "split",
+    "pathtext", "loupe", "split", "world_card",
 }
 PLATE_STATES = {"sat", "night", "pastel", "flash", "inverse", "satellite",
                 "blueprint", "sepia", "dark"}
@@ -189,6 +189,10 @@ def validate(story: dict, total: float | None = None) -> dict:
                 err("E_OV_PATHTEXT", op, "pathtext needs text and pts [[lon,lat],...]")
             if k == "loupe" and not (ov.get("geo") or ov.get("pos")):
                 err("E_OV_LOUPE", op, "loupe needs geo [lon,lat] (what the glass looks at)")
+            if k == "world_card" and not (ov.get("pos") or ov.get("geo")):
+                err("E_OV_WORLDCARD", op, "world_card needs pos [x,y] or geo [lon,lat]")
+            if k == "world_card" and ov.get("tilt") is not None and _num(ov.get("tilt"), -40, 40) is None:
+                err("E_OV_WORLDCARD", op, "world_card.tilt must be degrees, -40..40")
             if k == "split":
                 right = ov.get("right")
                 if not (isinstance(right, dict) and _num(right.get("lon"), -180, 180) is not None

@@ -219,6 +219,40 @@ def place_off_line(x, y, nx, ny, tw, th, avoid, gap=22, frame=None, max_step=5):
     return _clamp_label(cx, cy, tw, th, fw, fh)
 
 
+def _seat_label(anchor, tw, th, normal, avoid, gap=22):
+    """Place a station or end label on the shared occlusion board.
+
+    Falls back to ``place_off_line`` when no frame board is armed (the unit
+    gates draw a route on their own). Returns ``(cx, cy, leader, thinned)``.
+    """
+    import occlusion
+    board = occlusion.CURRENT
+    if board is None:
+        cx, cy = place_off_line(anchor[0], anchor[1], normal[0], normal[1],
+                                tw, th, avoid, gap=gap)
+        box = (cx - tw / 2, cy - th / 2, cx + tw / 2, cy + th / 2)
+        hit = max((_overlap(box, b) for b in avoid), default=0.0)
+        return cx, cy, False, hit > 0.45
+    for b in avoid:
+        board.add("taken", b, graphic=False)
+    return board.place_near(anchor, tw, th, normal, gap=gap)
+
+
+def _leader(fr, anchor, centre, tw, th, al):
+    """A thin line from the named point to the edge of the offset label."""
+    from PIL import ImageDraw
+    ax, ay = anchor
+    cx, cy = centre
+    dx, dy = ax - cx, ay - cy
+    if abs(dx) < 1 and abs(dy) < 1:
+        return
+    sx = tw / 2 + 4
+    sy = th / 2 + 4
+    t = min(sx / abs(dx) if dx else 1e9, sy / abs(dy) if dy else 1e9)
+    x1, y1 = cx + dx * t, cy + dy * t
+    ImageDraw.Draw(fr).line([(ax, ay), (x1, y1)], fill=(255, 255, 255, int(210 * al)), width=3)
+
+
 def _clamp_label(cx, cy, tw, th, fw, fh):
     """Keep a station or measure label inside the frame, above the caption band."""
     cx = min(max(cx, 14 + tw / 2), fw - 14 - tw / 2)
@@ -455,10 +489,16 @@ def dress(fr, ov, cam, full, shown, t, a, al, width, col, avoid=()):
                 spr = None
             if spr is not None:
                 _dx, _dy = point_along(full, sf)[2:]
-                cx, cy = place_off_line(xy[0], xy[1], -_dy, _dx, spr.width, spr.height, avoid)
-                paste(fr, spr, cx, cy, al=al * pop)
-                avoid.append((cx - spr.width / 2, cy - spr.height / 2,
-                              cx + spr.width / 2, cy + spr.height / 2))
+                cx, cy, leader, thin = _seat_label(
+                    xy, spr.width, spr.height, (-_dy, _dx), avoid)
+                if thin:
+                    TRACE.append({"kind": "thinned", "label": label})
+                else:
+                    if leader:
+                        _leader(fr, xy, (cx, cy), spr.width, spr.height, al * pop)
+                    paste(fr, spr, cx, cy, al=al * pop)
+                    avoid.append((cx - spr.width / 2, cy - spr.height / 2,
+                                  cx + spr.width / 2, cy + spr.height / 2))
         n += 1
     # endpoint caps
     ends = ov.get("ends") or []
@@ -487,11 +527,16 @@ def dress(fr, ov, cam, full, shown, t, a, al, width, col, avoid=()):
                 except Exception:                                  # noqa: BLE001
                     spr = None
                 if spr is not None:
-                    cx, cy = place_off_line(x, y, 0.0, -1.0, spr.width, spr.height,
-                                            avoid, gap=28, max_step=2)
-                    avoid.append((cx - spr.width / 2, cy - spr.height / 2,
-                                  cx + spr.width / 2, cy + spr.height / 2))
-                    paste(fr, spr, cx, cy, al=al)
+                    cx, cy, leader, thin = _seat_label(
+                        (x, y), spr.width, spr.height, (0.0, -1.0), avoid, gap=28)
+                    if thin:
+                        TRACE.append({"kind": "thinned", "label": label})
+                    else:
+                        if leader:
+                            _leader(fr, (x, y), (cx, cy), spr.width, spr.height, al)
+                        avoid.append((cx - spr.width / 2, cy - spr.height / 2,
+                                      cx + spr.width / 2, cy + spr.height / 2))
+                        paste(fr, spr, cx, cy, al=al)
             n += 1
     # rider
     rider = ov.get("rider")
