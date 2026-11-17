@@ -225,6 +225,8 @@ def frame_plate(cam, state="sat", fills=(), t=0.0):
         fr = _flat_tint(fr, cam.tint)
     if float(getattr(cam, "clouds", 0) or 0) > 0:
         fr = _cloud_layer(fr, float(cam.clouds))
+    if float(getattr(cam, "warm", 0) or 0) > 0:
+        fr = _warm_light(fr, float(cam.warm))
     fr.alpha_composite(vignette())
     layers.append("vignette")
     return fr, layers
@@ -244,20 +246,34 @@ def _flat_tint(fr, tint):
     return Image.fromarray(out.astype(np.uint8)).convert("RGBA")
 
 
+def _warm_light(fr, amount):
+    """A warm sun on the right of a blurred plate. `amount` is 0..1."""
+    a = np.asarray(fr).astype(np.float32)
+    a[:, :, 0] = np.clip(a[:, :, 0] * (1.0 + 0.28 * amount) + 22 * amount, 0, 255)
+    a[:, :, 1] = np.clip(a[:, :, 1] * (1.0 + 0.06 * amount) + 6 * amount, 0, 255)
+    a[:, :, 2] = np.clip(a[:, :, 2] * (1.0 - 0.22 * amount), 0, 255)
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+    nx = (xx - a.shape[1] * 0.72) / (a.shape[1] * 0.45)
+    ny = (yy - a.shape[0] * 0.42) / (a.shape[0] * 0.45)
+    glow = np.clip(1.0 - np.sqrt(nx * nx + ny * ny), 0, 1) ** 1.6
+    a[:, :, :3] = np.clip(a[:, :, :3] + glow[:, :, None] * np.array([255, 210, 150]) * (0.45 * amount), 0, 255)
+    return Image.fromarray(a.astype(np.uint8))
+
+
 def _cloud_layer(fr, amount):
     """Soft white banks over a blurred plate. `amount` is 0..1."""
     lay = Image.new("RGBA", fr.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
     rng = np.random.RandomState(7)
-    n = 14
+    n = 18
     for i in range(n):
-        x = int(rng.randint(-80, fr.size[0]))
-        y = int(rng.randint(-40, fr.size[1]))
-        w = int(rng.randint(280, 620))
-        h = int(rng.randint(80, 220))
-        a = int(70 * amount + rng.randint(0, 40))
-        d.ellipse([x, y, x + w, y + h], fill=(255, 255, 255, a))
-    return Image.alpha_composite(fr, lay.filter(ImageFilter.GaussianBlur(18)))
+        x = int(rng.randint(-120, fr.size[0]))
+        y = int(rng.randint(-60, fr.size[1]))
+        w = int(rng.randint(360, 780))
+        h = int(rng.randint(120, 280))
+        a = int(90 * amount + rng.randint(0, 50))
+        d.ellipse([x, y, x + w, y + h], fill=(255, 255, 255, min(210, a)))
+    return Image.alpha_composite(fr, lay.filter(ImageFilter.GaussianBlur(32)))
 
 
 def _oblique_view(fr, spec):

@@ -1233,6 +1233,7 @@
  "framing": {
   "video": "ref_oGrW_SVy-UI.mp4",
   "min_iou": 0.22,
+  "frame_iou": 0.7,
   "pairs": [
    {
     "ref": 1.5,

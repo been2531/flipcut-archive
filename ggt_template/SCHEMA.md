@@ -214,12 +214,12 @@ Drawn devices, not a second stage.
 - `fills[].hatch` and `rim`. `fills[].photo` samples a named satellite plate inside the polygon.
 - `timer`, `pin`, `ban`, `ring`, `flag_ring`, `ballot` (`hand` is the lit 3D hand bake), `card` (`look: plane` is the lit top-down airliner with NONSTOP on the fuselage; `look: cabin` is the lit cabin bake).
 - `prop` icon `sail` is `assets/props3d/sail_ship.png`, a lit 3D bake.
-- `plate.proj: "globe"` with `disk`, `span` (above 92 is equidistant) and `shift`. `plate.blur` softens an opening.
-- `story.framing` feeds `FRAMING_MATCH`.
+- `plate.proj: "globe"` with `disk`, `span` (above 92 is equidistant), `shift` and `roll`. `plate.blur` softens an opening. `plate.clouds` and `plate.warm` lay clouds and a warm sun over a plate. `plate.tint` flattens land and sea for a silhouette.
+- `story.framing` feeds `FRAMING_MATCH`. `FRAME_MATCH` rescales each pair to 64×114 and requires land/sea IoU ≥ `frame_iou` (0.7) on every pair marked `map`, and records the edge-map correlation.
 
 ### Gates
 
 `qc_stage.py`: OCCLUSION, PROP_REASON, PROP_CAP, STATIC_ON_ROUTE, INFRA_BUILD, EMPTY_FRAME, VO_MATCH, SEA_MASK, TRAVEL_HEADING.
 
-`stage_qc.py` adds only the checks qc_stage does not cover: HATCH_FILL, BAN_MARK, TIMER_CHIP, FLAG_RING, BALLOT, CALIPER, GLOBE, INSERTS, FRAMING_MATCH.
+`stage_qc.py` adds only the checks qc_stage does not cover: HATCH_FILL, BAN_MARK, TIMER_CHIP, FLAG_RING, BALLOT, CALIPER, GLOBE, INSERTS, FRAMING_MATCH, FRAME_MATCH.
 

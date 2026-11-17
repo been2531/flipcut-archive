@@ -82,11 +82,14 @@ def write(slug, story, beats, framing=None):
     if framing:
         by = {b["id"]: tb for b, tb in zip(beats, tl["beats"])}
         pairs = []
-        for ref_t, bid, frac in framing[1]:
+        for ref_t, bid, frac, *rest in framing[1]:
             tb = by[bid]
-            pairs.append({"ref": ref_t, "t": round(tb["t0"] + (tb["t1"] - tb["t0"]) * frac, 2),
-                          "beat": bid})
-        story["framing"] = {"video": framing[0], "min_iou": 0.22, "pairs": pairs}
+            row = {"ref": ref_t, "t": round(tb["t0"] + (tb["t1"] - tb["t0"]) * frac, 2),
+                   "beat": bid}
+            if rest:
+                row["map"] = bool(rest[0])
+            pairs.append(row)
+        story["framing"] = {"video": framing[0], "min_iou": 0.22, "frame_iou": 0.7, "pairs": pairs}
     (ep / "story_v2.json").write_text(json.dumps(story, ensure_ascii=False, indent=1))
     (ep / "out" / "master_timeline.json").write_text(json.dumps(tl, ensure_ascii=False, indent=1))
     print(f"{slug}: {tl['total']}s  {len(beats)} beats  {tl['words']} words  {tl['wpm']} wpm")
@@ -96,7 +99,7 @@ def write(slug, story, beats, framing=None):
 # Europe–Asia dash, the route the 5 s and 11 s frames actually show.
 ARC = [[-73.9, 40.7], [-40, 50], [-12, 53], [8, 49], [28, 42],
        [48, 33], [72, 24], [92, 14], [103.85, 1.35]]
-HOP = [[-2.98, 59.30], [-2.72, 59.58], [-2.42, 59.62], [-2.18, 59.40]]
+HOP = [[-2.98, 59.18], [-2.70, 59.42], [-2.38, 59.46], [-2.12, 59.28]]
 WESTR = [[-3.02, 59.27], [-2.93, 59.27], [-2.90, 59.33], [-2.95, 59.37], [-3.04, 59.35]]
 PAPA = [[-2.905, 59.345], [-2.875, 59.348], [-2.868, 59.372], [-2.90, 59.378]]
 
@@ -110,40 +113,50 @@ def flight():
     }
     beats = [
         dict(id="f00_open", role="hook",
-             say="Just imagine sitting up there for most of a day.",
-             clauses=[{"say": "Just imagine sitting up there", "cap": "just imagine"},
-                      {"say": "for most of a day.", "cap": "for most of a day"}],
-             cam={"moves": [[0.0, 14.0, 42.0, 28.0], [2.0, 16.0, 40.0, 32.0]]},
-             plate={"state": "sat", "blur": 7, "clouds": 0.45},
+             say="Just imagine sitting up there.",
+             clauses=[{"say": "Just imagine sitting up there.", "cap": "just imagine"}],
+             cam={"moves": [[0.0, 14.0, 42.0, 28.0]]},
+             plate={"state": "sat", "blur": 4, "clouds": 0.25},
              overlays=[
-                 {"kind": "card", "look": "plane", "h": 0.88, "cy": 0.50, "a": 0.0, "b": 4.4},
+                 {"kind": "card", "look": "plane", "h": 1.55, "cy": 0.48, "rot": -6,
+                  "a": 0.0, "b": 3.2},
+             ]),
+        dict(id="f00_mid", role="hook",
+             say="For most of a day, still in the air.",
+             clauses=[{"say": "For most of a day,", "cap": "for most of a day"},
+                      {"say": "still in the air.", "cap": "still in the air"}],
+             cam={"moves": [[0.0, 16.0, 40.0, 30.0]]},
+             plate={"state": "sat", "blur": 8, "clouds": 0.92},
+             overlays=[
+                 {"kind": "card", "look": "plane", "h": 0.42, "cy": 0.56, "rot": -8,
+                  "a": 0.0, "b": 4.2},
                  {"kind": "timer", "frm": 19, "to": 19, "unit": "H", "dur": 0.2, "chip": False,
-                  "col": [80, 255, 140], "size_h": 0.045, "pos": [0.50, 0.30],
-                  "to_pos": [0.50, 0.46], "a": 2.4, "b": 4.4},
+                  "col": [80, 255, 140], "size_h": 0.055, "pos": [0.50, 0.30],
+                  "to_pos": [0.64, 0.62], "a": 0.0, "b": 4.0},
              ]),
         dict(id="f00b_nonstop", role="hook",
              say="Nonstop. Nineteen hours, still in the seat.",
              clauses=[{"say": "Nonstop.", "cap": "nonstop"},
                       {"say": "Nineteen hours, still in the seat.", "cap": "nineteen hours"}],
-             cam={"moves": [[0.0, 16.0, 40.0, 30.0], [2.0, 18.0, 38.0, 34.0]]},
-             plate={"state": "sat", "blur": 5, "clouds": 0.85},
+             cam={"moves": [[0.0, 16.0, 40.0, 30.0]]},
+             plate={"state": "sat", "blur": 14, "clouds": 0.7, "warm": 0.75},
              overlays=[
-                 {"kind": "card", "look": "plane", "h": 0.40, "cy": 0.54, "mark": "NONSTOP",
-                  "a": 0.0, "b": 4.2},
+                 {"kind": "card", "look": "plane", "h": 0.50, "cy": 0.52, "rot": -18,
+                  "mark": "NONSTOP", "a": 0.0, "b": 4.2},
                  {"kind": "timer", "frm": 19, "to": 19, "unit": "H", "dur": 0.2, "chip": False,
-                  "col": [80, 255, 140], "size_h": 0.05, "pos": [0.50, 0.28],
+                  "col": [80, 255, 140], "size_h": 0.05, "pos": [0.48, 0.26],
                   "to_pos": [0.50, 0.46], "a": 0.0, "b": 4.0},
              ]),
         dict(id="f01_europe", role="hook",
              say="The longest one crosses Europe in a single dash.",
              clauses=[{"say": "The longest one crosses Europe", "cap": "it crosses Europe"},
                       {"say": "in a single dash.", "cap": "in a single dash"}],
-             cam={"moves": [[0.05, 15.0, 28.0, 120.0, "hard"]]},
-             plate={"state": "sat", "xs": 2.6},
+             cam={"moves": [[0.05, 15.0, -10.0, 40.0, "hard"]]},
+             plate={"state": "sat", "proj": "globe", "disk": 1.25, "span": 160, "shift": 0.10},
              overlays=[
                  dict(arc, reveal=0, a=0.0, b=4.8),
                  {"kind": "prop", "icon": "airliner", "id": "sq21", "path": ARC,
-                  "span": [0.46, 0.54], "h": 0.08,
+                  "span": [0.42, 0.50], "h": 0.07,
                   "why": "the airliner flies the long route", "a": 0.0, "b": 4.8},
                  {"kind": "timer", "frm": 19, "to": 19, "unit": "H", "dur": 0.2, "chip": False,
                   "col": [80, 255, 140], "size_h": 0.04, "pos": [0.46, 0.22],
@@ -153,8 +166,8 @@ def flight():
              say="A pin drops on Singapore, then one on New York.",
              clauses=[{"say": "A pin drops on Singapore,", "cap": "a pin on Singapore"},
                       {"say": "then one on New York.", "cap": "one on New York"}],
-             cam={"moves": [[0.05, 15.0, 28.0, 120.0, "hard"]]},
-             plate={"state": "sat", "xs": 2.6},
+             cam={"moves": [[0.05, 55.0, -8.0, 40.0, "hard"]]},
+             plate={"state": "sat", "proj": "globe", "disk": 1.5, "span": 170, "shift": 0.08},
              overlays=[
                  dict(arc, a=0.0, b=5.2, reveal=0),
                  {"kind": "pin", "geo": [103.85, 1.35], "text": "Singapore", "a": 0.3, "b": 5.0},
@@ -164,11 +177,12 @@ def flight():
              say="Nine thousand five hundred miles. Fifteen thousand kilometres.",
              clauses=[{"say": "Nine thousand five hundred miles.", "cap": "nine thousand miles"},
                       {"say": "Fifteen thousand kilometres.", "cap": "fifteen thousand kilometres"}],
-             cam={"moves": [[0.05, 15.0, 28.0, 120.0, "hard"]]},
-             plate={"state": "sat", "xs": 2.6},
+             cam={"moves": [[0.05, 55.0, -8.0, 40.0, "hard"]]},
+             plate={"state": "sat", "proj": "globe", "disk": 1.5, "span": 170, "shift": 0.08},
              overlays=[
                  dict(arc, a=0.0, b=5.0, reveal=0, rider_h=0.045),
                  {"kind": "prop", "icon": "airliner", "id": "sq21", "path": ARC,
+                  "span": [0.40, 0.48],
                   "h": 0.035, "why": "the same airliner is still on the route", "a": 0.0, "b": 4.8},
                  {"kind": "pin", "geo": [103.85, 1.35], "text": "Singapore", "a": 0.0, "b": 5.0, "persist": "pin-sin"},
                  {"kind": "pin", "geo": [-73.9, 40.7], "text": "New York", "a": 0.0, "b": 5.0, "persist": "pin-ny"},
@@ -182,7 +196,7 @@ def flight():
              clauses=[{"say": "From out here it is", "cap": "from out here"},
                       {"say": "one small commercial flight.", "cap": "one commercial flight"}],
              cam={"moves": [[0.0, -55.0, 18.0, 40.0], [2.0, -48.0, 16.0, 40.0]]},
-             plate={"state": "sat", "proj": "globe", "disk": 0.075},
+             plate={"state": "sat", "proj": "globe", "disk": 0.14},
              overlays=[
                  {"kind": "prop", "icon": "airliner", "pos": [0.50, 0.46], "h": 0.035,
                   "why": "the airliner is the flight, seen on the small Earth", "a": 0.0, "b": 4.4},
@@ -200,18 +214,16 @@ def flight():
              say="Off Scotland, two islands. Westray and Papa Westray.",
              clauses=[{"say": "Off Scotland, two islands.", "cap": "off Scotland, two islands"},
                       {"say": "Westray and Papa Westray.", "cap": "Westray and Papa Westray"}],
-             cam={"moves": [[0.05, -2.90, 59.36, 0.48, "hard"]]},
+             cam={"moves": [[0.05, -3.10, 59.00, 2.2, "hard"]]},
              plate={"state": "sat", "tint": {"land": [214, 204, 172], "sea": [8, 28, 42]}},
              overlays=[
-                 {"kind": "pin", "geo": [-2.95, 59.25], "a": 0.0, "b": 2.6},
-                 {"kind": "label", "text": "Westray", "geo": [-3.00, 59.28], "a": 2.4, "b": 4.8},
-                 {"kind": "label", "text": "Papa Westray", "geo": [-2.88, 59.36], "a": 2.6, "b": 4.8},
+                 {"kind": "pin", "geo": [-2.95, 59.25], "a": 0.0, "b": 4.6},
              ]),
         dict(id="f05_caliper", role="turn",
              say="The gap itself is one point one six miles.",
              clauses=[{"say": "The gap itself is", "cap": "the gap itself"},
                       {"say": "one point one six miles.", "cap": "one point one six miles"}],
-             cam={"moves": [[0.05, -2.938, 59.341, 0.06, "hard"]]},
+             cam={"moves": [[0.05, -2.94, 59.32, 0.10, "hard"]]},
              plate={"state": "sat"},
              overlays=[
                  {"kind": "pin", "geo": [-2.96, 59.33], "a": 0.0, "b": 4.4},
@@ -224,28 +236,28 @@ def flight():
              say="A bridge here just does not make sense.",
              clauses=[{"say": "A bridge here just", "cap": "a bridge here"},
                       {"say": "does not make sense.", "cap": "does not make sense"}],
-             cam={"moves": [[0.05, -2.938, 59.340, 0.10, "hard"]]},
+             cam={"moves": [[0.05, -2.95, 59.33, 0.16, "hard"]]},
              plate={"state": "sat"},
              overlays=[
                  {"kind": "ban", "icon": "bridge_truss", "geo": [-2.935, 59.341],
-                  "r": 0.16, "dur": 0.4, "a": 0.0, "b": 4.2},
+                  "r": 0.225, "dur": 0.4, "a": 0.0, "b": 4.2},
              ]),
         dict(id="f07_hop", role="payoff",
              say="So a small plane rides the dash between the pins.",
              clauses=[{"say": "So a small plane rides the dash", "cap": "a plane rides the dash"},
                       {"say": "between the pins.", "cap": "between the pins"}],
-             cam={"moves": [[0.0, -2.58, 59.46, 1.5], [2.0, -2.55, 59.48, 1.35]]},
+             cam={"moves": [[0.05, -2.55, 59.34, 0.48, "hard"]]},
              plate={"state": "sat", "tint": {"land": [70, 90, 60], "sea": [6, 16, 32]}},
              overlays=[
                  {"kind": "route", "pts": HOP, "style": "barber", "col": [214, 48, 42],
                   "dash": [18, 12], "w": 0.003, "reveal": 0, "a": 0.0, "b": 4.6},
                  {"kind": "prop", "icon": "airliner", "path": HOP, "span": [0.45, 0.62],
                   "h": 0.07, "why": "the small plane rides the short hop", "a": 0.0, "b": 4.6},
-                 {"kind": "pin", "geo": [-2.98, 59.30], "a": 0.0, "b": 4.6},
-                 {"kind": "pin", "geo": [-2.18, 59.40], "a": 0.0, "b": 4.6},
-                 {"kind": "pin", "geo": [-2.55, 59.22], "a": 0.0, "b": 4.6},
-                 {"kind": "number", "text": "My", "col": [255, 214, 40], "size_h": 0.04,
-                  "pos": [0.58, 0.28], "a": 0.2, "b": 4.4},
+                 {"kind": "pin", "geo": [-2.98, 59.18], "a": 0.0, "b": 4.6},
+                 {"kind": "pin", "geo": [-2.12, 59.28], "a": 0.0, "b": 4.6},
+                 {"kind": "pin", "geo": [-2.55, 59.16], "a": 0.0, "b": 4.6},
+                 {"kind": "number", "text": "My", "col": [255, 214, 40], "size_h": 0.045,
+                  "pos": [0.58, 0.18], "a": 0.2, "b": 4.4},
              ]),
     ]
     story = {
@@ -255,7 +267,7 @@ def flight():
         "prop_density": 0,
         "autodirect": {"props": False, "cover": False, "numbers": True, "gaps": False, "persist": True},
         "subjects": ["United Kingdom", "Scotland"],
-        "projection": {"xs": 1.15},
+        "projection": {"xs": 1.0},
         "caption": {"y": 0.80, "fs": 46},
         "grade": {"land": [92, 108, 78], "sea": [18, 70, 100]},
         "audio_first": {"voice": None, "note": "silent timeline, authored by hand"},
@@ -265,18 +277,18 @@ def flight():
     }
     write("longest_flight_remake", story, beats, (
         "ref_FmWxPKSGdms.mp4", [
-            (0.50, "f00_open", 0.30),
-            (1.00, "f00_open", 0.70),
-            (3.50, "f00b_nonstop", 0.55),
-            (5.00, "f01_europe", 0.55),
-            (8.00, "f02_pins", 0.60),
-            (11.00, "f03_count", 0.65),
-            (16.50, "f03b_space", 0.55),
-            (18.00, "f03c_cabin", 0.50),
-            (38.50, "f04_names", 0.12),
-            (45.00, "f05_caliper", 0.60),
-            (56.00, "f06_ban", 0.65),
-            (70.00, "f07_hop", 0.70),
+            (0.50, "f00_open", 0.40, False),
+            (1.00, "f00_mid", 0.50, False),
+            (3.50, "f00b_nonstop", 0.55, False),
+            (6.00, "f01_europe", 0.55, True),
+            (8.00, "f02_pins", 0.60, True),
+            (11.00, "f03_count", 0.65, True),
+            (16.50, "f03b_space", 0.55, False),
+            (18.00, "f03c_cabin", 0.50, False),
+            (38.50, "f04_names", 0.20, True),
+            (45.00, "f05_caliper", 0.60, True),
+            (56.00, "f06_ban", 0.65, True),
+            (70.00, "f07_hop", 0.70, True),
         ]))
 
 

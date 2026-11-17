@@ -513,6 +513,9 @@ def _card(fr, ov, t, a, al):
         return 1
     h = int(float(ov.get("h", 0.92)) * comp.H)
     spr = plane_top(h, ov.get("mark"))
+    rot = float(ov.get("rot", 0) or 0)
+    if abs(rot) > 0.5:
+        spr = spr.rotate(rot, resample=Image.BICUBIC, expand=True)
     y = comp.H * float(ov.get("cy", 0.50))
     _paste(fr, spr, comp.W / 2, y, al)
     return 1

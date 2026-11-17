@@ -36,6 +36,7 @@ class Ortho:
         # near the limb and Australia can share a disk that fills the phone.
         self.span = float(span)
         self.shift = float(shift)
+        self.roll = 0.0
         self.k = 8.0
         self.kx = 8.0
         self.rot = 0.0
@@ -45,12 +46,23 @@ class Ortho:
         x, y, front = _fwd(float(lon), float(lat), self.lon, self.lat, self.span)
         if not front:
             return -8000.0, -8000.0
+        x, y = _roll(x, y, self.roll)
         r = _radius(self.disk, comp.W, comp.H)
         cy = comp.H / 2 + self.shift * comp.H
         return comp.W / 2 + x * r, cy - y * r
 
 
+def _roll(x, y, deg):
+    if not deg:
+        return x, y
+    a = math.radians(deg)
+    c, s = math.cos(a), math.sin(a)
+    return c * x - s * y, s * x + c * y
+
+
 def _radius(disk, W, H):
+    half = math.hypot(W / 2, H / 2)
+    return max(40.0, float(disk) * half)
     half = math.hypot(W / 2, H / 2)
     return max(40.0, float(disk) * half)
 
@@ -78,7 +90,7 @@ def _fwd(lon, lat, lon0, lat0, span=90.0):
 def resolve(story, tl, base, t):
     """The camera overlays should use at t: an Ortho during a globe beat."""
     disk, blur, proj = 1.15, 0.0, None
-    span, shift = 90.0, 0.0
+    span, shift, roll = 90.0, 0.0, 0.0
     oblique = None
     beats = list(zip(story.get("beats") or [], tl.get("beats") or []))
     for i, (b, tb) in enumerate(beats):
@@ -90,18 +102,27 @@ def resolve(story, tl, base, t):
             blur = float(pl.get("blur", 0) or 0)
             span = float(pl.get("span", 90.0))
             shift = float(pl.get("shift", 0.0))
+            roll = float(pl.get("roll", 0.0) or 0)
             oblique = pl.get("oblique")
             clouds = float(pl.get("clouds", 0) or 0)
             xs = pl.get("xs")
             tint = pl.get("tint")
+            warm = float(pl.get("warm", 0) or 0)
             break
     if proj == "globe":
-        return Ortho(base.lon, base.lat, base.hd, disk, blur, span, shift)
+        g = Ortho(base.lon, base.lat, base.hd, disk, blur, span, shift)
+        g.roll = roll
+        try:
+            g.warm = warm
+        except Exception:
+            pass
+        return g
     try:
         base.blur = blur
         base.oblique = oblique
         base.clouds = clouds
         base.tint = tint
+        base.warm = warm
         if xs:
             base.kx = float(base.k) * float(xs)
     except Exception:
@@ -119,6 +140,10 @@ def render(cam: Ortho):
     yy, xx = np.mgrid[0:H, 0:W]
     x = (xx - W / 2) / r
     y = -((yy - cy) / r)
+    if getattr(cam, "roll", 0):
+        a = math.radians(cam.roll)
+        c, s = math.cos(a), math.sin(a)
+        x, y = c * x + s * y, -s * x + c * y
     rho2 = x * x + y * y
     span = float(getattr(cam, "span", 90.0))
     if span <= 92.0:
@@ -145,7 +170,8 @@ def render(cam: Ortho):
     p = plate_mod.world()
     im = np.asarray(plate_mod._img(p))
     px = (lon + 180.0) / 360.0 * p["wp"] - p["ox"]
-    rlat = np.radians(np.clip(lat, -85, 85))
+    lat_s = np.clip(lat, -78, 78)
+    rlat = np.radians(lat_s)
     fy = (1 - np.log(np.tan(rlat) + 1 / np.cos(rlat)) / np.pi) / 2
     py = fy * p["wp"] - p["oy"]
     # bilinear sample
@@ -158,9 +184,13 @@ def render(cam: Ortho):
     c01 = im[y0 + 1, x0].astype(np.float32)
     c11 = im[y0 + 1, x0 + 1].astype(np.float32)
     samp = c00 * (1 - fx) * (1 - fy) + c10 * fx * (1 - fy) + c01 * (1 - fx) * fy + c11 * fx * fy
+    # Longitude collapses at the poles and the mercator edge paints a star.
+    # Cap those pixels with arctic water and antarctic ice.
+    samp[lat > 76] = (18, 52, 96)
+    samp[lat < -78] = (232, 236, 240)
     # limb darkening so the disk reads as a sphere
-    shade = np.clip(cos_c, 0, 1) ** 0.45
-    samp *= (0.45 + 0.55 * shade)[..., None]
+    shade = np.clip(cos_c, 0, 1) ** 0.55
+    samp *= (0.78 + 0.22 * shade)[..., None]
     space = np.zeros((H, W, 3), np.float32)
     space[:] = (6, 10, 22)
     # a few stars, stable
@@ -178,10 +208,12 @@ def render(cam: Ortho):
         col = np.array([10, 36, 28]) * (0.45 + yy_n)
         dim[:] = col[:, None, :]
         out = np.where(front[..., None], out * 0.5, dim)
-        sx, sy = int(W / 2 + r * 1.45), int(cy - r * 0.1)
+        sx, sy = int(W / 2 + r * 2.15), int(cy - r * 0.05)
         yy2 = (yy - sy) ** 2 + (xx - sx) ** 2
-        flare = np.clip(1.0 - np.sqrt(yy2) / (r * 4.0), 0, 1) ** 2
-        out = out + flare[..., None] * np.array([200, 220, 190]) * 0.4
+        flare = np.clip(1.0 - np.sqrt(yy2) / (r * 7.5), 0, 1) ** 1.4
+        core = np.clip(1.0 - np.sqrt(yy2) / (r * 0.85), 0, 1) ** 2
+        out = out + flare[..., None] * np.array([190, 220, 210]) * 0.85
+        out = out + core[..., None] * np.array([255, 255, 245]) * 0.95
     fr = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).convert("RGBA")
     if cam.blur:
         fr = fr.filter(ImageFilter.GaussianBlur(cam.blur))
@@ -206,6 +238,87 @@ def land_bbox(im):
     if xs.size < 80:
         return None
     return int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())
+
+
+FRAME_W, FRAME_H = 64, 114
+
+
+def _down64(im):
+    """Both frames of a pair, at the size FRAME_MATCH compares."""
+    return np.asarray(im.convert("RGB").resize((FRAME_W, FRAME_H), Image.BOX))
+
+
+def classify64(im):
+    """Land and sea at 64x114, plus an edge map.
+
+    Overlays (red route, yellow type, the caption band) are neither, so a
+    label cannot pose as a continent. Ice and pale land count as land. Dark
+    blue water counts as sea. Anything else is ignored.
+    """
+    rgb = im if isinstance(im, np.ndarray) else _down64(im)
+    if rgb.shape[1] != FRAME_W or rgb.shape[0] != FRAME_H:
+        rgb = _down64(Image.fromarray(rgb))
+    r = rgb[:, :, 0].astype(np.int16)
+    g = rgb[:, :, 1].astype(np.int16)
+    b = rgb[:, :, 2].astype(np.int16)
+    red = (r > 145) & (r > g + 35) & (r > b + 35)
+    yellow = (r > 175) & (g > 145) & (b < 130) & (r + g > b + 180)
+    band = np.zeros(r.shape, bool)
+    band[int(FRAME_H * 0.78):int(FRAME_H * 0.90), :] = True
+    ignore = red | yellow | band
+    sea = (((b > r + 8) & (b + 4 >= g) & (b > 30))
+           | ((r < 28) & (g < 42) & (b > 24) & (b >= g)))
+    ice = (r > 168) & (g > 168) & (b > 160) & (np.abs(r - b) < 40)
+    # anything that is not water, not an overlay and not near-black is land,
+    # including dark olive, beige and ice
+    lit = (r.astype(np.int16) + g + b) > 68
+    land = (ice | (lit & ~sea)) & ~ignore
+    sea = sea & ~ignore & ~land
+    # dashed route paint and caption flecks are white and only a pixel wide;
+    # an ice cap is a solid white region, so it stays land
+    white = (r > 210) & (g > 210) & (b > 205)
+    near = (
+        np.pad(land, 1)[0:-2, 1:-1].astype(np.uint8)
+        + np.pad(land, 1)[2:, 1:-1]
+        + np.pad(land, 1)[1:-1, 0:-2]
+        + np.pad(land, 1)[1:-1, 2:]
+    )
+    speck = white & land & (near < 2)
+    land = land & ~speck
+    gy = rgb.astype(np.float32).mean(2)
+    gx = np.zeros_like(gy)
+    gyv = np.zeros_like(gy)
+    gx[:, 1:-1] = gy[:, 2:] - gy[:, :-2]
+    gyv[1:-1, :] = gy[2:, :] - gy[:-2, :]
+    edge = np.hypot(gx, gyv)
+    edge[band] = 0
+    return land, sea, edge
+
+
+def mask_iou(a, b):
+    inter = int(np.logical_and(a, b).sum())
+    union = int(np.logical_or(a, b).sum())
+    if union < 8:
+        return 0.0
+    return inter / union
+
+
+def edge_corr(a, b):
+    x = a.astype(np.float64).ravel()
+    y = b.astype(np.float64).ravel()
+    x = x - x.mean()
+    y = y - y.mean()
+    d = math.sqrt(float((x * x).sum() * (y * y).sum()))
+    if d < 1e-6:
+        return 0.0
+    return float((x * y).sum() / d)
+
+
+def frame_scores(ref_im, our_im):
+    """Land/sea IoU and edge-map correlation of one pair, both at 64x114."""
+    rl, _, re = classify64(ref_im)
+    ol, _, oe = classify64(our_im)
+    return {"iou": round(mask_iou(rl, ol), 3), "edge": round(edge_corr(re, oe), 3)}
 
 
 def bbox_iou(a, b):

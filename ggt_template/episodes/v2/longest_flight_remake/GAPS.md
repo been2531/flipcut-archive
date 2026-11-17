@@ -1,7 +1,7 @@
 # Longest flight vs shortest hop
 
-Reference: `ref_FmWxPKSGdms.mp4`. Compare sheet: `compare.jpg` (12 pairs, reference on the left at the same timestamps).
+Reference: `ref_FmWxPKSGdms.mp4`. Compare sheet: `compare.jpg` (reference on the left). Each label is the `FRAME_MATCH` score: land/sea IoU and edge correlation after both frames are scaled to 64×114. A map pair has to clear 0.70.
 
-The opening is an oblique 3/4 airliner, wing across the frame, then smaller over clouds with a green stem up to 19H and a small NONSTOP on the fuselage. The route shots are one wide flat map: Greenland, Europe, Africa, the dash, the plane, then the Singapore and New York pins, then 9,537 mi and 15,349 km beside the line. The space beat is a small dim Earth and a soft sun. The cabin is a front view of the two passengers. Orkney is a pale silhouette on dark water. The channel is a close zoom with the caliper, then the prohibition mark at the same scale, then the curved hop with the plane mid-arc.
+The opening is the blue-and-white oblique airliner, wing running up to the right, then smaller over clouds with a green stem to 19H, then NONSTOP on the fuselage in the warm blur. The route shots are wide globes (Europe and Africa, then Asia with the Singapore pin, Antarctica along the bottom). The space beat is a dim Earth with the sun on its right. The cabin is a front-facing illustrated cut. Orkney is the beige cluster above the mainland. The channel caliper, the prohibition mark, and the curved hop follow.
 
-`qc_stage` passes, including OCCLUSION.
+Map-pair IoU is still under 0.70 (world about 0.30, Orkney 0.50, the channel 0.24–0.27, the hop 0.02). `qc_stage` passes, including OCCLUSION. `FRAME_MATCH` does not.

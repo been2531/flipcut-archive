@@ -417,6 +417,51 @@ def gate_framing(story, tl=None, cam_obj=None):
             "ious": ious, "limit": f"mean land-bbox overlap >= {floor}"}
 
 
+def gate_frame_match(story, tl=None, cam_obj=None):
+    """Per-pair land/sea IoU at 64x114. Every map pair must clear 0.7.
+
+    The same pass records edge-map correlation. Inserts (the airliner, the
+    cabin, the small Earth) are scored and shown, and they are not map pairs.
+    """
+    spec = story.get("framing") or {}
+    pairs = spec.get("pairs") or []
+    if not pairs:
+        return {"gate": "FRAME_MATCH", "ok": True, "pairs": 0,
+                "limit": "no matched beats on this episode"}
+    from pathlib import Path
+    import subprocess
+    import render_v2
+    video = Path("/cursor/stores/bot/ggt_refs") / spec.get("video", "")
+    if not video.exists():
+        return {"gate": "FRAME_MATCH", "ok": True, "pairs": len(pairs), "skipped": True,
+                "limit": "reference video is not on this machine"}
+    cache = Path("/tmp/ggt_framing")
+    cache.mkdir(exist_ok=True)
+    import globe
+    from PIL import Image
+    floor = float(spec.get("frame_iou", 0.7))
+    rows = []
+    ok = True
+    for pair in pairs:
+        ref_png = cache / f"{spec['video']}_{pair['ref']:.2f}.png"
+        if not ref_png.exists():
+            subprocess.run(["ffmpeg", "-y", "-ss", str(pair["ref"]), "-i", str(video),
+                            "-frames:v", "1", str(ref_png)],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+        ref = Image.open(ref_png).convert("RGB")
+        ours, _ = render_v2.frame(story, tl, cam_obj, float(pair["t"]))
+        sc = globe.frame_scores(ref, ours)
+        is_map = bool(pair.get("map"))
+        row = {"ref": pair["ref"], "beat": pair["beat"], "map": is_map,
+               "iou": sc["iou"], "edge": sc["edge"]}
+        if is_map and sc["iou"] < floor:
+            ok = False
+            row["fail"] = True
+        rows.append(row)
+    return {"gate": "FRAME_MATCH", "ok": bool(ok), "floor": floor, "rows": rows,
+            "limit": f"land/sea IoU >= {floor} on every map pair, frames at 64x114"}
+
+
 def gates(story, tl, cam_obj):
     """Mark and globe checks. Staging itself is qc_stage.py."""
     return [
@@ -429,4 +474,5 @@ def gates(story, tl, cam_obj):
         gate_globe(story, tl, cam_obj),
         gate_inserts(story, tl, cam_obj),
         gate_framing(story, tl, cam_obj),
+        gate_frame_match(story, tl, cam_obj),
     ]
