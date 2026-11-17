@@ -261,18 +261,27 @@ def _family(icon):
     return "land" if n in LAND_MOVERS or icon in LAND_MOVERS else "ship"
 
 
-def heading_sprite(icon, h_px, heading):
+def heading_sprite(icon, h_px, heading, course=None):
     """Baked yaw nearest the screen heading (mirror allowed) + residual tilt in
-    8 deg bins (port of the modules/flow.py ship traveller)."""
+    8 deg bins (port of the modules/flow.py ship traveller).
+
+    `course` (the whole trip's screen heading) breaks ties: a ship heading
+    straight down sits halfway between the y45 bake and its mirror, and
+    flipped between them frame to frame (Hormuz 20.75 s, 118 deg). The bake
+    whose bow points the trip's way (left / right) wins inside 30 deg."""
     fam = HEADINGS[_family(icon)]
     best = None
+    cdx = math.cos(math.radians(course)) if course is not None else 0.0
     for yaw, hd in fam.items():
         for mirror in (False, True):
             h0 = (180.0 - hd) if mirror else hd
             diff = (heading - h0 + 540.0) % 360.0 - 180.0
-            if best is None or abs(diff) < abs(best[0]):
-                best = (diff, yaw, mirror)
-    diff, yaw, mirror = best
+            pen = 0.0
+            if abs(cdx) > 0.05 and math.cos(math.radians(h0)) * cdx < 0:
+                pen = 30.0
+            if best is None or abs(diff) + pen < abs(best[0]) + best[3]:
+                best = (diff, yaw, mirror, pen)
+    diff, yaw, mirror, _ = best
     tilt = max(-14.0, min(14.0, diff * 0.5))
     return _sprite_cached(icon, int(h_px), yaw, mirror, int(round(tilt / 8.0) * 8))
 
@@ -333,6 +342,19 @@ def pose(ov, cam, t, a, b):
     xa, ya = cam(*geo_along(pts, fa))
     xb, yb = cam(*geo_along(pts, fb))
     return x, y, math.degrees(math.atan2(yb - ya, xb - xa))
+
+
+def course(ov, cam, a, b):
+    """Screen heading of the whole trip (travel start -> end) at this camera."""
+    pts = ov.get("path")
+    if not pts or len(pts) < 2:
+        return None
+    f0, f1 = ov.get("span") or (0.0, 1.0)
+    x0, y0 = cam(*geo_along(pts, f0))
+    x1, y1 = cam(*geo_along(pts, f1))
+    if abs(x1 - x0) + abs(y1 - y0) < 1:
+        return None
+    return math.degrees(math.atan2(y1 - y0, x1 - x0))
 
 
 def exit_scale(ov, t, b):
@@ -771,6 +793,17 @@ def _smooth_path(pts, k=4, passes=4):
             nxt.append(p if not is_land(*p) else out[i])
         nxt.append(out[-1])
         out = nxt
+    # drop hook vertices (> 70 deg turn), e.g. a port end pushed off the quay
+    changed = True
+    while changed and len(out) > 3:
+        changed = False
+        for i in range(1, len(out) - 1):
+            a1 = math.atan2(out[i][1] - out[i - 1][1], out[i][0] - out[i - 1][0])
+            a2 = math.atan2(out[i + 1][1] - out[i][1], out[i + 1][0] - out[i][0])
+            if abs((math.degrees(a2 - a1) + 540) % 360 - 180) > 70:
+                del out[i]
+                changed = True
+                break
     return [(round(x, 4), round(y, 4)) for x, y in out]
 
 
@@ -893,7 +926,7 @@ def _travel_badness(ov, cam_obj, a, z, cap_y, others=()):
             return 0.0
         x, y = ps[0], ps[1]
         try:
-            spr = heading_sprite(ov.get("icon"), int(hp), ps[2])
+            spr = heading_sprite(ov.get("icon"), int(hp), ps[2], course(ov, cam_obj.at(t), a, z))
             hw, hh = spr.width * 0.40, spr.height * 0.40     # the gate's 12 % shrink
         except Exception:                                         # noqa: BLE001
             hw, hh = 0.75 * hp, 0.45 * hp

@@ -1404,7 +1404,8 @@ def build_plan(story, tl, cam):
                 dx = (26 - bx0) if bx0 < 26 else ((W - 26) - bx1 if bx1 > W - 26 else 0)
                 dy = (26 - by0) if by0 < 26 else ((H * 0.64) - by1 if by1 > H * 0.64 else 0)
                 return (c[0], c[1] + dx, c[2] + dy, c[3])
-            cands = [_clamped(c) for c in cands]
+            # (no mid-camera clamp: the side is judged dot-relative at every
+            # sample, and layout pins <= 40 px or lets the name leave)
             dgeo = tuple(float(v) for v in (ov.get("geo") or _unproject(mid, dot)))
             best = None
             for c in cands:
@@ -1425,7 +1426,9 @@ def build_plan(story, tl, cam):
             bx0, by0, bx1, by1 = _center(spr, pick[1], pick[2])
             dx = (26 - bx0) if bx0 < 26 else ((W - 26) - bx1 if bx1 > W - 26 else 0)
             dy = (26 - by0) if by0 < 26 else ((H * 0.64) - by1 if by1 > H * 0.64 else 0)
-            pick = ("screen", pick[1] + dx, pick[2] + dy)
+            # the offset is the side choice only; the frame clamp is a per-frame
+            # matter for layout (a clamp folded into the offset put `Yanbu`
+            # 300 px from its dot and `Abqaiq` mid-desert at 20.5 s)
             pl.update(mode="geo", lon=dgeo[0], lat=dgeo[1], off=(pick[1] - dot[0], pick[2] - dot[1]),
                       dot=dgeo)
 
@@ -1528,9 +1531,7 @@ def build_plan(story, tl, cam):
                         cx, cy = mid(float(g0[0]), float(g0[1]))
                         best = (nv, worst, 0.0, 0.0, 0.0)
                         for sx, sy in ((0, -1), (0, 1), (-1, 0), (1, 0), (-1, -1), (1, -1),
-                                       (-1, 1), (1, 1), (0, -1.6), (0, 1.6), (-1.6, 0), (1.6, 0),
-                                       (-1.6, -1.6), (1.6, -1.6), (-1.6, 1.6), (1.6, 1.6),
-                                       (0, -2.3), (0, 2.3), (-2.3, 0), (2.3, 0)):
+                                       (-1, 1), (1, 1), (0, -1.6), (0, 1.6), (-1.6, 0), (1.6, 0)):
                             ox, oy = sx * bw * 0.75, sy * bh * 0.85
                             lo, la = _unproject(mid, (cx + ox, cy + oy))
                             if ov.get("icon") and premium_props.canonical(ov["icon"]) in stage.MARITIME \
@@ -1678,8 +1679,16 @@ def layout(items, cam, t):
         # it (Hormuz 3.5 s: `Abqaiq` clamped beside Yanbu, 1 100 km away)
         geo_off = kind in ("label", "capital") and pl["mode"] == "geo" and not (
             -60 <= anchor[0] <= W + 60 and -60 <= anchor[1] <= H + 60)
-        if kind in ("label", "display", "capital") and not geo_off:
+        if geo_off:
+            continue                    # its place left the frame: so does the name
+        if kind in ("label", "display", "capital"):
             cb = _clamp_box(box, spr, margin=26)
+            if kind in ("label", "capital") and pl["mode"] == "geo" and \
+                    math.hypot(cb[0] - box[0], cb[1] - box[1]) > 40:
+                # a geo name dragged > 40 px off its place is leaving with the
+                # map, not pinned to the edge (TEXT_LOCK 176 px jump when the
+                # pin let go; Abqaiq written beside Yanbu)
+                continue
             if abs(cb[0] - box[0]) > 0.5 or abs(cb[1] - box[1]) > 0.5:
                 box = cb
                 x, y = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
@@ -2443,7 +2452,8 @@ def draw_overlays(items, fr, cam, t):
                                                     tuple(ov.get("col", WHITE)), yaw))
             if it.get("heading") is not None and premium_props.path(ic):
                 # a traveller: baked yaw nearest its screen heading + residual tilt
-                spr = stage.heading_sprite(ic, int(h_px), it["heading"]) or spr
+                spr = stage.heading_sprite(ic, int(h_px), it["heading"],
+                                           stage.course(ov, cam, it["win"][0], it["win"][1])) or spr
             if spr is None:
                 continue
             # pop with bounce on the `popb` SFX onset, then a slight idle bob
