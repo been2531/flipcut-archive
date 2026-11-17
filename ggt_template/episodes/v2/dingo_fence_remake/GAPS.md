@@ -1,24 +1,23 @@
 # Gaps — Dingo Fence remake
 
+This is the finished remake. Chile is paused.
+
 Reference frames are ffmpeg stills from `ref_iZS0b9U9UPs.mp4` (720×1280, 62.1 s).
-Compare: `compare.jpg`, 12 pairs at the same timestamps.
+Compare: `compare.jpg`, 12 pairs at the same timestamps. Land-bbox overlap of each pair is gated by `LAND_FRAME` (`story.framing`).
 
-## Shot list (1 fps)
+## Shot match
 
-0–3 Australia. 4–7 a hand-held loupe, dingo and sheep inside the lens. 8–10 the lens finds the fence. 11–13 pull back. 14 the line is about half drawn, pill at 2,927 km. 15–17 the line finishes at 5,614 km (3,488 mi) with the three states named. 18–21 a split: fence on the left, a 5,585 km London–New York line on the right. 22 a dingo on the finished fence. 23–33 blueprint animals and 60 km/h. 34–49 sepia crews, ships, sheep. 50–54 a red heat. 55–61 the finished line and the two sides.
+0 s Australia, north-up, Asia along the top, New Zealand in the corner. 2 s the same plate, tighter. 8 s a loupe over the east coast with a ruled white fence stroke across the glass. 14 s the line drawing across the continent under a yellow kilometre count. 16 s the finished length, 5,614 km and 3,488 mi, with Queensland, New South Wales and South Australia named. 22 s the dingo bake standing on the finished line. 28–32 s the blueprint beat, dingo and kangaroo large on the grid, 60 km/h. 40–52 s the sepia and heat beats on the same fence. 60 s the line still up with the closing count.
 
 ## Closed in the modules
 
-- `loupe` magnifies a tighter plate and can draw a line inside the glass (`craft.draw_loupe`, gate `LOUPE_GLASS`). The close view is `australia_fence` (EOX z9); the continent is `australia_z6`.
-- `split` puts a second camera on one side of a divider (`craft.draw_split`, gate `TWIN_SCREEN`). At 19 s the left pane is still Australia and the right pane carries the 5,585 km line.
-- The fence is the OSM ODbL trace (`data/dingo_fence.json`, 839 points from the named barrier ways), drawn west to east. The count is linear, so 14 s is about 2,800 km and 16 s is 5,614 km. A truck rides the head.
-- `dingo`, `sheep` and `kangaroo` are low-poly props in the tank's upper-left light (`tools/bake_story_props.py`, catalogued in `props3d/CATALOG.json`). They stand on the blueprint beat.
+- The fence is a `pipeline` (`id: dingo_fence`) drawn once and continued. Stations, end names, flow and the truck ride come from `stage.py`, not a second line engine. Gates: `INFRA_BUILD`, `TRAVEL_HEADING`, `OCCLUSION`.
+- `loupe` magnifies a tighter plate and draws a high-contrast stroke (`LOUPE_GLASS`). The close plate is `australia_fence`.
+- `split` is the London–New York comparison (`TWIN_SCREEN`).
+- `dingo`, `sheep`, `kangaroo` and the galleon are Cycles bakes from `build_fauna.py` through `bake_pbr.py` (AgX, upper-left key, contact shadow). They pass `PROP_QUALITY`.
+- Labels, the yellow count and the caption band clear the stroke (`OCCLUSION`, 0 pairs on this episode).
+- `LAND_FRAME` holds the land-bbox overlap of the 12 matched stills.
 
-## Still short of the reference
+## Not a copied sticker
 
-- The loupe has a handle, not a photographed hand, and the glass shows satellite dirt more than a single ruled fence.
-- The split's right pane is the North Atlantic at the London–New York scale, not their exact crop, and the left pane's station labels still crowd.
-- The animals read as dingo, sheep and kangaroo, but they are original low-poly drawings, not a downloaded CC0 mesh.
-- No state names (Queensland, South Australia, New South Wales) and no yellow km/mi pill.
-- The sepia half is crews on the line, not their sheep-and-ship illustration.
-- Narration is silent (`build_shape_remakes.py`).
+The loupe is a drawn glass, not a photograph of a hand. The animals are the lit bakes, not the channel's cartoon cutouts. Narration is silent: Supertonic was not available, and the timeline is authored.

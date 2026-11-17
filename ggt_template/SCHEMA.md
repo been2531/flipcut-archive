@@ -200,77 +200,94 @@
 - Alignment: Whisper digits the script spells out (`230` vs `two hundred and thirty`) are expanded before matching,
   and when the long-form pass matches < 90 % of words, takes are transcribed one by one and the better alignment wins.
 
-## Staged linework (Chile / Dingo Fence, 2026-11-17)
+## Stage (v2core/stage.py, 2026-11-17 Hormuz)
 
-A fence, pipeline, railway or sea lane is drawn, not dropped as one mesh. These
-fields are optional. Routes that omit them render exactly as before. The
-behaviours are the v2 port of factory `modules/flow.py` (`_ship_on`, chevrons,
-sequential light-up) and `anim.py` `ICON_MOTION` (the prop acts out the path).
+The story says *what*. The stage compiler decides *how*, so a fresh story is right before QC runs.
 
-### route
+### Lines
+- `route.id`: the route's identity. The same id in a later beat continues the first line. Inside 0.9 s it merges. After a gap the line is shown whole (`_continued`) and is never drawn on again.
+- `route.flow`: marching flow comets. It is turned on automatically when the beat's words say something sails, flows, pumps or exports along the line.
 
-| field | format | meaning |
-|---|---|---|
-| `reveal` | seconds | draw-on. The head eases across the polyline. `0` draws it complete |
-| `flow` | bool | white chevrons march along the revealed stroke |
-| `stations` | `[{geo, label, fs}]` | a dot and a label that light only once the head reaches that point |
-| `ends` | `[{geo, label}]` or `true` | caps. The start cap shows as soon as the line begins; the end cap shows when the head arrives. `true` is compiled into the first and last vertex (`autodirect` rule `linework`) |
-| `rider` | `{icon, h, cruise, sea}` | a `props3d` vehicle on the drawn head, then looping the finished path (`cruise` is laps per second, default 0.12). `sea: false` keeps a land vehicle (a truck on a fence) from being walked onto water |
+### `pipeline` (new kind)
+Infrastructure is *built*. It is never a sticker prop.
+- `pts`: `[[lon,lat],...]`, ≥2 points. Error `E_OV_PIPELINE`.
+- `build`: draw-on time in seconds. Default 2.4.
+- `stations`: `[[lon,lat],...]`. Pump markers that pop as the build head passes.
+- `ends`: `[{name, geo, icon?, region?}]`. Each end becomes a capital timed to the head. When `icon` is set, it also gets a land-only 3D prop.
+- `measure`: dimension text, e.g. `"~1,200 km"`. Drawn after the build, between 16 % and 84 % of the line.
+- `measure_side`: which side of the line the measure sits on.
+- `w_px`: line width.
+- `flow`: oil-flow comets. Default on.
 
-Station and endpoint labels step off the stroke and off any type already on the frame (`LINE_CLEAR`).
+### Props
+- `prop.id`: identity across beats, so there is no re-pop after a cut.
+- `prop.along`: a route id the prop rides. `prop.path` gives an explicit lon/lat path instead. Error `E_OV_PATH`.
+- `prop.span`: `[f0, f1]`, the part of the path covered over the prop's life.
+- `prop.travel`: `[t0, t1]`, beat-relative. Default: the prop's whole life.
+- `prop.reverse`: ride the path backwards.
+- `prop.span_fixed`: keep the authored span. Without it, the framing pass may slide or trim the span and shrink the hull, to stay out of the caption band, in frame, on water and apart from other travellers.
+- `prop.why`: the beat reason. Without it, the icon's noun must appear in the beat's words (gate `PROP_REASON`).
+- `prop.static`: never auto-attached to a line.
+- `prop.land_ok`: a ship that is meant to be on a beach or mud flat. `landing_craft` is always exempt from the sea push.
+- `prop.land_only`: nudges keep the prop on land.
+- `prop.exit`: `pop` (default, 0.22 s).
+- Auto-attach: a ship or vehicle within 120 px of a visible line rides it, but only when its `why` or its beat says it moves.
+- `PROP_MAX = 3` props are on screen at once. The oldest authored static prop ends when a newcomer arrives.
+- Compiler-added props with no clean spot are culled.
+- `galleon` is maritime, so a period hull takes the same sea push and heading rig as a tanker.
 
-### prop
+### Numbers
+- `number.count_from`: counts up or down from this value.
+- `number.count_dur`: count length in seconds. Default 0.8.
+- `number.count`: `[from, to]` still counts through `linework.count_text` when `count_from` is absent.
+- A changed figure without a count fails `VO_MATCH`.
 
-| field | format | meaning |
-|---|---|---|
-| `persist` | str | shared id. The pop plays at the first window only; a later beat holds full size |
-| `stage` | `enter` / `hold` / `exit` | `hold` skips the pop. `exit` scales and fades over the last 0.4 s |
-| `sea` | bool | `true` forces a water seat. Hulls (`container_ship`, `cruise_ship`, `tanker`, `warship`, `carrier`, `submarine`, `dinghy`) are seated in water unless `sea` is `false` |
+### Layout
+- Z-order:
+  - danger 0
+  - route/pipeline 1
+  - measure 2
+  - split 3
+  - pulse 3
+  - crowd/eyes 4
+  - prop 5
+  - blast 6
+  - gauge 7
+  - media/flags 8
+  - pathtext/label/capital 9
+  - number/display 10
+  - chip/quote/wordmark 11
+  - loupe 12
+  - world_card 13
+  - flash 20
+- Obstacles: lines, the caption band, and screen-placed gauges, chips, numbers and insets all count as obstacles.
+- Capitals and nudged props ride their own dot at a screen offset.
 
-### fill and number
+### Gates
+`v2core/qc_stage.py` runs these gates. They are listed in qc_v2.json. There is one `OCCLUSION` gate, this one.
+- `OCCLUSION`
+- `PROP_REASON`
+- `PROP_CAP`
+- `STATIC_ON_ROUTE`
+- `INFRA_BUILD` (includes the redraw check)
+- `EMPTY_FRAME`
+- `VO_MATCH`
+- `SEA_MASK`
+- `TRAVEL_HEADING`
 
-| field | format | meaning |
-|---|---|---|
-| `fills[].ease` | seconds | cubic ramp of the fill alpha. Omit it and the old 0.18 s linear fade is used |
-| `number.count` | `[from, to]` | the glyph runs from `from` to `to` over `dur` seconds (default 1.2). `text` stays the final reading so layout and `NUMBER_CONTEXT` see the full string |
-| `number.count_ease` | `"linear"` | omit it for a cubic ease-out. `linear` stays in step with a line that is still drawing |
-| `number.unit` / `fmt` | str | appended unit, Python format for the live value |
+Only `PROP_REASON`, `INFRA_BUILD` and `VO_MATCH` also run in produce pre-QC.
 
-`"autodirect": {"ease": true}` writes `ease: 0.62` onto fills that omitted it, and a `dur` onto counted numbers. It is off unless a story asks, so older episodes keep the 0.18 s fade.
+### Craft devices (not a second stage)
 
-### QC gates (`v2core/linework.py`, called from `qc_v2.main`)
+These sit on top of stage. They do not ride paths, seat hulls, or solve occlusion.
 
-| gate | function | fails when |
-|---|---|---|
-Gate names are kept off the sibling branches (`PATH_RIDE`, `PROP_PERSIST`, `FILL_EASE`, `SEA_CLEAR`).
+`pathtext` sets `text` along `pts`. The tangent is smoothed and clamped (`PATH_TURN`: upright, steps ≤ 40°). `PATH_TYPE` checks that a bend is followed.
+`loupe` looks at `geo` through a tighter plate (`zoom`, `r`, `hd`, `pos`). `line` is drawn inside the glass with a dark bed and a white core (`LOUPE_GLASS`).
+`split` covers `side` from `seam` with camera `right` (`TWIN_SCREEN`).
+`world_card` is the tilted opener: a plate crop on a paper card, `tilt` degrees, at `pos` (`WORLD_CARD`).
+`archive` is the insert card (`INSERT_CARD`).
+`linework.transplant_rings` lays one coast onto another pair of control points (`TRANSPLANT`).
+`framing` is `{ref, ours, min_iou}` relative to the episode. `LAND_FRAME` compares land bounding boxes.
+`fills[].ease` selects the cubic ramp (`FILL_RAMP`).
 
-| `HEAD_RIDER` | `gate_head_rider` | `draw_route` does not paint a rider on the head, or the rider has not advanced |
-| `BUILT_LINE` | `gate_built_line` | stations do not light in order, an end cap shows early, or flow ticks are missing |
-| `BORN_ONCE` | `gate_born_once` | a persisted prop replays its pop, or an `exit` does not shrink |
-| `FILL_RAMP` | `gate_fill_ramp` | the cubic ramp is gone, or `frame_plate` no longer calls `fill_alpha` |
-| `NUMBER_EASE` | `gate_number_ease` | the count jumps, or `draw_overlays` no longer calls `count_text` |
-| `HULL_OFFSHORE` | `gate_hull_offshore` | an inland hull is left on land, or an ocean point is moved |
-| `LINE_CLEAR` | `gate_line_clear` | a line label is left on top of a box that already owns that spot |
-| `TRANSPLANT` | `gate_transplant` | `transplant_rings` misses either control point |
-| `PATH_TYPE` | `craft.gate_path_type` | letters set along a bent path stay on one horizontal line |
-| `PATH_TURN` | `craft.gate_path_turn` | glyphs flip at a turn-back, or a step exceeds 40° |
-| `LOUPE_GLASS` | `craft.gate_loupe_glass` | the loupe does not record a zoom, or the line inside the glass is a hairline |
-| `WORLD_CARD` | `craft.gate_world_card` | the opener card is missing or its edge is not tilted |
-| `OCCLUSION` | `occlusion.gate_occlusion` | the unsolved fence frame is already clean, or the solved frame still overlaps |
-| `LAND_FRAME` | `qc_v2.gate_land_frame` | land-bbox IoU of a matched ref/ours pair is under `min_iou` |
-| `TWIN_SCREEN` | `craft.gate_twin_screen` | a split does not cover one side with a second camera |
-| `INSERT_CARD` | `craft.gate_insert_card` | an archive card loses its light frame |
 
-`pathtext` sets `text` along `pts`, one glyph per step. The tangent is smoothed and clamped so a turn-back cannot flip a glyph (rotation stays inside ±80° and steps at most 40°).
-`loupe` looks at `geo` through a tighter plate (`zoom`, `r` as a fraction of width, `hd` the unmagnified field, `pos` where the glass sits). `line` is a polyline drawn inside the glass, dark bed plus a white core at least 11 px.
-`world_card` is the tilted opener: a plate crop (`lon`, `lat`, `hd`, default a wide world) on a paper card, rotated by `tilt` degrees, at `pos`. `w` is the card width as a fraction of the frame.
-`occlusion.Board` is armed for every frame. Station and end labels, and any label that lands on a stroke, a prop or the caption band, are offset and get a leader. `OCCLUSION` fails unless the unsolved fence frame overlaps and the solved one does not.
-`framing` on a story is a list of `{ref, ours, min_iou}`. Paths are relative to the episode. `LAND_FRAME` compares the land bounding boxes.
-`split` covers `side` (`right` by default) from `seam` with camera `right: {lon, lat, hd}`. `measure` is two lon/lat points in that camera and `measure_text` its label.
-`archive` is the insert card: a tilted picture with a light frame (`src` under `assets/`).
-
-`linework.transplant_rings(rings, src_a, dst_a, src_b, dst_b)` returns a new ring
-list that can go straight into `fills[].region`. `src_a` lands on `dst_a` and
-`src_b` on `dst_b`. Simplify the coast before calling it.
-
-Each gate renders through the production function (or checks that function's call), so deleting the hook fails the gate on every episode.

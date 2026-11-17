@@ -1,22 +1,11 @@
-"""Drawn infrastructure, path riders, eased fills and staged props.
+"""Thin extras stage.py does not own.
 
-Factory code already did this and v2 never ported it:
+Path riding, pipelines, flow, stations, prop identity, the sea mask and
+occlusion all live in ``stage.py`` / ``qc_stage.py``. This module keeps the
+shape transplant, the authored fill ramp, the counted number, and a label
+step-off used by the measure line.
 
-* ``modules/flow.py`` rides a ship on the drawn head (``_ship_on``), marches
-  chevrons down the stroke, and lights regions as the head arrives.
-* ``anim.py`` ``ICON_MOTION`` refuses an icon that only idles: the prop has to
-  act out the path.
-* ``director.GraphicChain`` spaces entrances so a device enters, holds, then
-  leaves instead of popping on every cut.
-
-A pipeline, fence, railway or sea lane is not one mesh. It is a polyline that
-draws on (``reveal``), carries flow, lights ``stations`` when the head reaches
-them, caps both ``ends``, and can carry a ``rider`` from ``assets/props3d``.
-Fills and numbers ease. A prop with the same ``persist`` id is born once.
-Maritime hulls are nudged off land.
-
-``dress`` is called from ``comp.draw_route``. The QC gates render through that
-function, so deleting the call fails the gate.
+``dress`` is not on the render path. ``comp._dress_route`` returns 0.
 """
 from __future__ import annotations
 
@@ -220,22 +209,13 @@ def place_off_line(x, y, nx, ny, tw, th, avoid, gap=22, frame=None, max_step=5):
 
 
 def _seat_label(anchor, tw, th, normal, avoid, gap=22):
-    """Place a station or end label on the shared occlusion board.
-
-    Falls back to ``place_off_line`` when no frame board is armed (the unit
-    gates draw a route on their own). Returns ``(cx, cy, leader, thinned)``.
-    """
-    import occlusion
-    board = occlusion.CURRENT
-    if board is None:
-        cx, cy = place_off_line(anchor[0], anchor[1], normal[0], normal[1],
-                                tw, th, avoid, gap=gap)
-        box = (cx - tw / 2, cy - th / 2, cx + tw / 2, cy + th / 2)
-        hit = max((_overlap(box, b) for b in avoid), default=0.0)
-        return cx, cy, False, hit > 0.45
-    for b in avoid:
-        board.add("taken", b, graphic=False)
-    return board.place_near(anchor, tw, th, normal, gap=gap)
+    """Step a label off boxes it would cover. Occlusion of a real frame is
+    ``qc_stage.gate_occlusion``, not a second board."""
+    cx, cy = place_off_line(anchor[0], anchor[1], normal[0], normal[1],
+                            tw, th, avoid, gap=gap)
+    box = (cx - tw / 2, cy - th / 2, cx + tw / 2, cy + th / 2)
+    hit = max((_overlap(box, b) for b in avoid), default=0.0)
+    return cx, cy, False, hit > 0.45
 
 
 def _leader(fr, anchor, centre, tw, th, al):

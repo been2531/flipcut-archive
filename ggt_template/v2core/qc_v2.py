@@ -423,6 +423,8 @@ def gate_text_lock(story, tl, cam):
                 move = math.hypot(cx - p[0], cy - p[1])
                 if pl.get("mode") == "screen":
                     expl = 0.0
+                elif pl.get("mode") in ("path", "move") or "lon" not in pl:
+                    expl = move            # a traveller / mover: its motion is authored
                 elif pl:
                     e0 = cp(pl["lon"], pl["lat"])
                     e1 = c(pl["lon"], pl["lat"])
@@ -676,7 +678,7 @@ def subject_visible(story, tl, cam_obj, t):
         k = it["ov"]["kind"]
         if k not in autodirect.SUBJECT_KINDS or "box" not in it or _alpha_of(it, t) < 0.5:
             continue
-        if k in ("route", "measure"):
+        if k in ("route", "pipeline", "measure"):
             pts = [c(float(x), float(y)) for x, y in it["ov"]["pts"]]
             if any(0 <= x <= 1080 and 0 <= y <= 1920 for x, y in pts) or len(pts) > 1:
                 xs, ys = [p[0] for p in pts], [p[1] for p in pts]
@@ -956,12 +958,10 @@ def main():
         gate_number_context(story),
         # names kept off the sibling branches' PATH_RIDE / PROP_PERSIST /
         # FILL_EASE / SEA_CLEAR so a merge can see which implementation is which
-        __import__("linework").gate_head_rider(),
-        __import__("linework").gate_built_line(),
-        __import__("linework").gate_born_once(),
+        # ride / build / persist / sea / occlusion live in qc_stage.
+        # these three are the craft and shape checks stage does not cover
         __import__("linework").gate_fill_ramp(),
         __import__("linework").gate_number_ease(),
-        __import__("linework").gate_hull_offshore(),
         __import__("linework").gate_line_clear(),
         __import__("linework").gate_transplant(),
         __import__("craft").gate_path_type(),
@@ -970,11 +970,17 @@ def main():
         __import__("craft").gate_twin_screen(),
         __import__("craft").gate_insert_card(),
         __import__("craft").gate_world_card(),
-        __import__("occlusion").gate_occlusion(),
         gate_land_frame(story),
         premium_props.gate_prop_density(story, tl, cam), premium_props.gate_prop_quality(story),
         __import__("number_clear").gate_number_clear(story, tl, cam),
     ]
+    # stage gates (v2core/qc_stage.py): occlusion, prop reason/cap, static on
+    # route, infrastructure build/redraw, empty frame, VO match, sea mask, heading
+    try:
+        import qc_stage
+        gates += qc_stage.all_gates(story, tl, render_v2.build_camera(story, tl))
+    except Exception as e:                                       # noqa: BLE001
+        gates.append({"gate": "STAGE_GATES", "ok": False, "error": str(e)[:200]})
     ok = sum(1 for g in gates if g["ok"])
     diag = {}
     try:

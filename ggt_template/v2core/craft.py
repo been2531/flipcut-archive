@@ -283,8 +283,18 @@ def draw_worldcard(fr, ov, al):
     cx, cy = float(pos[0]) * W, float(pos[1]) * H
     ox = int(cx - rot.width / 2)
     oy = int(cy - rot.height / 2)
-    veil = Image.new("RGBA", fr.size, (6, 10, 16, int(168 * al)))
-    fr.alpha_composite(veil)
+    if ov.get("grid"):
+        grid = Image.new("RGBA", fr.size, (18, 58, 118, int(255 * al)))
+        gd = ImageDraw.Draw(grid)
+        step = 54
+        for x in range(0, W, step):
+            gd.line([(x, 0), (x, H)], fill=(40, 86, 150, int(180 * al)), width=2)
+        for y in range(0, H, step):
+            gd.line([(0, y), (W, y)], fill=(40, 86, 150, int(180 * al)), width=2)
+        fr.alpha_composite(grid)
+    else:
+        veil = Image.new("RGBA", fr.size, (6, 10, 16, int(168 * al)))
+        fr.alpha_composite(veil)
     lay = Image.new("RGBA", fr.size, (0, 0, 0, 0))
     lay.alpha_composite(shadow, (ox + 18, oy + 26))
     lay.alpha_composite(rot, (ox, oy))

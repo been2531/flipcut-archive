@@ -143,14 +143,16 @@
    "overlays": [
     {
      "kind": "world_card",
-     "tilt": -11,
-     "w": 0.86,
-     "hd": 155,
-     "lon": -30,
-     "lat": 6,
+     "tilt": -13,
+     "w": 1.15,
+     "aspect": 0.52,
+     "grid": true,
+     "hd": 160,
+     "lon": 10,
+     "lat": 8,
      "pos": [
       0.5,
-      0.43
+      0.46
      ],
      "a": 0.0,
      "b": 1.15
@@ -158,13 +160,17 @@
     {
      "kind": "label",
      "text": "CHILE",
-     "region": "Chile",
-     "a": 0.7,
+     "pos": [
+      0.78,
+      0.16
+     ],
+     "a": 1.2,
      "b": 4.6,
-     "fs": 1.35
+     "fs": 1.15
     },
     {
      "kind": "route",
+     "id": "chile_spine",
      "pts": [
       [
        -70.2,
@@ -7871,7 +7877,7 @@
       51.51
      ],
      "a": 0.3,
-     "b": 5.6
+     "b": 5.85
     },
     {
      "kind": "capital",
@@ -7881,7 +7887,7 @@
       33.31
      ],
      "a": 0.6,
-     "b": 5.6
+     "b": 5.85
     },
     {
      "kind": "number",
@@ -7893,7 +7899,7 @@
       0.16
      ],
      "a": 0.45,
-     "b": 5.6
+     "b": 5.85
     }
    ]
   },
@@ -7953,6 +7959,16 @@
    },
    "overlays": [
     {
+     "kind": "label",
+     "text": "NARROW",
+     "pos": [
+      0.5,
+      0.14
+     ],
+     "a": 0.05,
+     "b": 1.6
+    },
+    {
      "kind": "measure",
      "pts": [
       [
@@ -7986,9 +8002,9 @@
      "size_h": 0.06,
      "pos": [
       0.5,
-      0.24
+      0.18
      ],
-     "a": 1.55,
+     "a": 0.15,
      "b": 3.85
     }
    ]
@@ -8073,28 +8089,30 @@
     {
      "kind": "prop",
      "icon": "person_hiker_a",
-     "h": 0.09,
-     "persist": "locals_a",
-     "stage": "enter",
-     "geo": [
-      -70.9,
-      -34.2
+     "id": "locals_a",
+     "h": 0.11,
+     "why": "nations lived here",
+     "static": true,
+     "pos": [
+      0.3,
+      0.4
      ],
      "a": 0.8,
-     "b": 6.1
+     "b": 5.8
     },
     {
      "kind": "prop",
      "icon": "person_woman",
-     "h": 0.085,
-     "persist": "locals_b",
-     "stage": "enter",
-     "geo": [
-      -71.5,
-      -36.2
+     "id": "locals_b",
+     "h": 0.1,
+     "why": "nations lived here",
+     "static": true,
+     "pos": [
+      0.66,
+      0.42
      ],
-     "a": 1.4,
-     "b": 6.1
+     "a": 1.2,
+     "b": 5.9
     }
    ]
   },
@@ -8178,30 +8196,31 @@
     },
     {
      "kind": "route",
+     "id": "crossing",
      "pts": [
       [
-       -30.0,
-       -6.0
+       -28.0,
+       -8.0
       ],
       [
-       -34.0,
+       -36.0,
        -18.0
       ],
       [
-       -42.0,
+       -48.0,
        -32.0
       ],
       [
-       -58.0,
-       -46.0
+       -62.0,
+       -42.0
       ],
       [
-       -76.2,
-       -40.0
+       -74.0,
+       -38.0
       ],
       [
-       -76.0,
-       -33.4
+       -78.5,
+       -36.0
       ]
      ],
      "col": [
@@ -8212,56 +8231,68 @@
      "w": 0.006,
      "reveal": 6.6,
      "flow": true,
-     "ends": [
-      {
-       "geo": [
-        -30.0,
-        -6.0
-       ],
-       "label": "IBERIA"
-      },
-      {
-       "geo": [
-        -76.0,
-        -33.4
-       ],
-       "label": "OFF CHILE"
-      }
-     ],
-     "rider": {
-      "icon": "galleon",
-      "h": 0.09,
-      "sea": true,
-      "cruise": 0.0
-     },
      "a": 0.2,
      "b": 8.4
     },
     {
      "kind": "prop",
-     "icon": "person_hiker_a",
-     "h": 0.09,
-     "persist": "locals_a",
-     "stage": "exit",
-     "geo": [
-      -70.9,
-      -34.2
+     "icon": "galleon",
+     "id": "galleon",
+     "path": [
+      [
+       -28.0,
+       -8.0
+      ],
+      [
+       -36.0,
+       -18.0
+      ],
+      [
+       -48.0,
+       -32.0
+      ],
+      [
+       -62.0,
+       -42.0
+      ],
+      [
+       -74.0,
+       -38.0
+      ],
+      [
+       -78.5,
+       -36.0
+      ]
      ],
-     "a": -5.4,
-     "b": 6.2
+     "why": "ships crossed the ocean",
+     "h": 0.055,
+     "span": [
+      0.12,
+      0.42
+     ],
+     "span_fixed": true,
+     "a": 0.8,
+     "b": 6.4
     },
     {
-     "kind": "prop",
-     "icon": "person_woman",
-     "h": 0.085,
-     "persist": "locals_b",
-     "stage": "exit",
-     "geo": [
-      -71.5,
-      -36.2
+     "kind": "label",
+     "text": "IBERIA",
+     "pos": [
+      0.22,
+      0.16
      ],
-     "a": -4.8,
-     "b": 6.6
+     "a": 0.6,
+     "b": 3.2
+    },
+    {
+     "kind": "label",
+     "text": "OFF CHILE",
+     "pos": [
+      0.72,
+      0.16
+     ],
+     "a": 5.2,
+     "b": 8.2
     }
    ]
   },
@@ -8375,16 +8406,52 @@
     {
      "kind": "label",
      "text": "SPAIN",
-     "region": "Argentina",
-     "a": 0.8,
-     "b": 5.8
+     "pos": [
+      0.28,
+      0.18
+     ],
+     "a": 0.05,
+     "b": 6.3
     },
     {
      "kind": "label",
      "text": "PORTUGAL",
-     "region": "Brazil",
-     "a": 1.8,
-     "b": 5.9
+     "pos": [
+      0.72,
+      0.18
+     ],
+     "a": 0.15,
+     "b": 6.3
+    },
+    {
+     "kind": "label",
+     "text": "Chile",
+     "pos": [
+      0.22,
+      0.4
+     ],
+     "a": 0.2,
+     "b": 5.6
+    },
+    {
+     "kind": "label",
+     "text": "Bolivia",
+     "pos": [
+      0.5,
+      0.36
+     ],
+     "a": 0.4,
+     "b": 5.6
+    },
+    {
+     "kind": "label",
+     "text": "Peru",
+     "pos": [
+      0.22,
+      0.28
+     ],
+     "a": 0.5,
+     "b": 5.6
     }
    ]
   },
@@ -8522,15 +8589,16 @@
     {
      "kind": "label",
      "text": "CLOSED",
-     "geo": [
-      -69.2,
-      -33.4
+     "pos": [
+      0.5,
+      0.16
      ],
-     "a": 2.0,
-     "b": 3.5
+     "a": 0.05,
+     "b": 3.2
     },
     {
      "kind": "route",
+     "id": "chile_south",
      "pts": [
       [
        -71.3,
@@ -8571,23 +8639,18 @@
      "flow": true,
      "head": true,
      "a": 3.2,
-     "b": 6.7,
-     "stations": [
-      {
-       "geo": [
-        -73.0,
-        -36.8
-       ],
-       "label": "CONCEPCION"
-      },
-      {
-       "geo": [
-        -72.9,
-        -41.5
-       ],
-       "label": "PUERTO MONTT"
-      }
-     ]
+     "b": 6.7
+    },
+    {
+     "kind": "label",
+     "text": "CONCEPCION",
+     "pos": [
+      0.8,
+      0.56
+     ],
+     "a": 3.8,
+     "b": 6.4,
+     "fs": 0.85
     }
    ]
   },
@@ -8652,6 +8715,7 @@
    "overlays": [
     {
      "kind": "route",
+     "id": "andes",
      "pts": [
       [
        -69.4,
@@ -8694,40 +8758,45 @@
      "w": 0.007,
      "reveal": 4.2,
      "flow": true,
-     "ends": [
-      {
-       "geo": [
-        -69.4,
-        -18.0
-       ],
-       "label": "NORTH"
-      },
-      {
-       "geo": [
-        -71.5,
-        -52.0
-       ],
-       "label": "SOUTH"
-      }
-     ],
-     "stations": [
-      {
-       "geo": [
-        -69.8,
-        -33.0
-       ],
-       "label": "THE ANDES"
-      }
-     ],
      "a": 0.3,
      "b": 8.3
     },
     {
      "kind": "label",
+     "text": "NORTH",
+     "pos": [
+      0.78,
+      0.16
+     ],
+     "a": 0.4,
+     "b": 3.2
+    },
+    {
+     "kind": "label",
+     "text": "THE ANDES",
+     "pos": [
+      0.78,
+      0.28
+     ],
+     "a": 1.6,
+     "b": 8.0
+    },
+    {
+     "kind": "label",
+     "text": "SOUTH",
+     "pos": [
+      0.78,
+      0.4
+     ],
+     "a": 4.0,
+     "b": 8.2
+    },
+    {
+     "kind": "label",
      "text": "PACIFIC",
-     "geo": [
-      -75.5,
-      -33.5
+     "pos": [
+      0.16,
+      0.22
      ],
      "a": 3.4,
      "b": 8.2
@@ -8795,6 +8864,7 @@
    "overlays": [
     {
      "kind": "route",
+     "id": "chile_spine",
      "pts": [
       [
        -70.2,
@@ -8843,57 +8913,48 @@
       48
      ],
      "w": 0.007,
-     "reveal": 5.5,
-     "flow": true,
-     "head": true,
-     "stations": [
-      {
-       "geo": [
-        -70.7,
-        -33.45
-       ],
-       "label": "SANTIAGO"
-      },
-      {
-       "geo": [
-        -73.0,
-        -36.8
-       ],
-       "label": "CONCEPCION"
-      },
-      {
-       "geo": [
-        -72.9,
-        -41.5
-       ],
-       "label": "PUERTO MONTT"
-      },
-      {
-       "geo": [
-        -70.9,
-        -53.2
-       ],
-       "label": "PUNTA ARENAS"
-      }
-     ],
-     "ends": [
-      {
-       "geo": [
-        -70.2,
-        -18.4
-       ],
-       "label": "ARICA"
-      },
-      {
-       "geo": [
-        -67.5,
-        -55.6
-       ],
-       "label": "CAPE HORN"
-      }
-     ],
      "a": 0.2,
      "b": 8.3
+    },
+    {
+     "kind": "label",
+     "text": "ARICA",
+     "pos": [
+      0.78,
+      0.14
+     ],
+     "a": 0.4,
+     "b": 3.4
+    },
+    {
+     "kind": "label",
+     "text": "SANTIAGO",
+     "pos": [
+      0.78,
+      0.26
+     ],
+     "a": 0.8,
+     "b": 4.6
+    },
+    {
+     "kind": "label",
+     "text": "PUNTA ARENAS",
+     "pos": [
+      0.78,
+      0.38
+     ],
+     "a": 3.2,
+     "b": 7.2
+    },
+    {
+     "kind": "label",
+     "text": "CAPE HORN",
+     "pos": [
+      0.78,
+      0.5
+     ],
+     "a": 5.0,
+     "b": 8.2
     }
    ]
   },
@@ -8976,6 +9037,7 @@
    "overlays": [
     {
      "kind": "route",
+     "id": "desert_coast",
      "pts": [
       [
        -70.4,
@@ -8995,24 +9057,28 @@
      "w": 0.007,
      "reveal": 2.4,
      "flow": true,
-     "ends": [
-      {
-       "geo": [
-        -70.4,
-        -18.3
-       ],
-       "label": "ARICA"
-      },
-      {
-       "geo": [
-        -70.5,
-        -24.5
-       ],
-       "label": "ANTOFAGASTA"
-      }
-     ],
      "a": 2.2,
      "b": 7.8
+    },
+    {
+     "kind": "label",
+     "text": "ARICA",
+     "pos": [
+      0.72,
+      0.18
+     ],
+     "a": 2.3,
+     "b": 7.4
+    },
+    {
+     "kind": "label",
+     "text": "ANTOFAGASTA",
+     "pos": [
+      0.72,
+      0.32
+     ],
+     "a": 4.0,
+     "b": 7.6
     },
     {
      "kind": "label",
@@ -9120,12 +9186,42 @@
     {
      "kind": "label",
      "text": "NO COAST",
-     "geo": [
-      -63.2,
-      -17.8
+     "pos": [
+      0.72,
+      0.36
      ],
      "a": 1.2,
      "b": 6.2
+    },
+    {
+     "kind": "label",
+     "text": "Bolivia",
+     "pos": [
+      0.62,
+      0.22
+     ],
+     "a": 0.2,
+     "b": 6.0
+    },
+    {
+     "kind": "label",
+     "text": "Chile",
+     "pos": [
+      0.22,
+      0.22
+     ],
+     "a": 0.3,
+     "b": 6.0
+    },
+    {
+     "kind": "label",
+     "text": "Peru",
+     "pos": [
+      0.22,
+      0.34
+     ],
+     "a": 0.4,
+     "b": 6.0
     },
     {
      "kind": "number",
@@ -9134,13 +9230,14 @@
      "size_h": 0.05,
      "pos": [
       0.5,
-      0.2
+      0.14
      ],
      "a": 6.4,
      "b": 9.4
     },
     {
      "kind": "route",
+     "id": "chile_spine",
      "pts": [
       [
        -70.2,
