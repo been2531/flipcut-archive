@@ -26,6 +26,9 @@ outdir.mkdir(parents=True, exist_ok=True)
 force = bool(job.get("force"))
 force_idx = set(job.get("force_idx") or [])
 speeds = {int(k): float(v) for k, v in (job.get("speeds") or {}).items()}
+# supertonic draws its starting latent from np.random; pin it per take so a
+# fresh clone re-synthesises the same voice (and the same QC numbers).
+seed = int(job.get("seed", 1234))
 SR = 48000
 
 import supertonic  # noqa: E402
@@ -43,6 +46,7 @@ for i, text in enumerate(texts):
         meta["dur"] = round(len(w) / sr, 3)
         takes.append(meta)
         continue
+    np.random.seed(seed + i)
     wav, dur = tts.synthesize(text, voice_style=style, total_steps=12,
                               speed=sp, lang="en", silence_duration=0.0)
     x = np.asarray(wav, dtype=np.float32)

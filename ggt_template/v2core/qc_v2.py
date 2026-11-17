@@ -115,7 +115,9 @@ def _sampled_layer_counts(story, tl, cam_obj, step=0.5):
 
 def gate_layers(path, skip_s=1.25, story=None, tl=None, cam_obj=None):
     fps, source = 30, "render"
-    if Path(path).is_file():
+    tlp = OUT / "master_timeline.json"
+    fresh = Path(path).is_file() and (not tlp.is_file() or Path(path).stat().st_mtime >= tlp.stat().st_mtime)
+    if fresh:                      # a render made after the current timeline
         counts = json.loads(Path(path).read_text())
     else:
         counts, fps, source = _sampled_layer_counts(story, tl, cam_obj), 2, "sampled_0.5s"
