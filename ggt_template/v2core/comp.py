@@ -536,6 +536,8 @@ def collect(story, tl, cam, t):
         if t < tb["t0"] - 2.0:
             continue
         for i, ov in enumerate(b.get("overlays") or []):
+            if ov.get("_culled"):
+                continue
             w = _active(ov, tb, t)
             if w is None:
                 continue
@@ -887,7 +889,7 @@ def _sticky_get(ov, spr, cam, claimed):
 
 def _sticky_put(ov, cam, x, y, lead):
     try:
-        lon, lat = labels_v2.unproject(cam, x, y)
+        lon, lat = stage.unproject(cam, x, y)
     except Exception:                                             # noqa: BLE001
         return
     _STICKY[id(ov)] = (lon, lat, lead)
@@ -1114,7 +1116,10 @@ def _plan_anchor(pl, cam_t, t=None):
         tt = 0.5 * (pl["win"][0] + pl["win"][1]) if t is None else t
         ps = stage.pose(pl["ov"], cam_t, tt, pl["win"][0], pl["win"][1])
         return (ps[0], ps[1]) if ps else (-9999.0, -9999.0)
-    return cam_t(pl["lon"], pl["lat"])
+    x, y = cam_t(pl["lon"], pl["lat"])
+    if pl.get("off"):
+        return x + pl["off"][0], y + pl["off"][1]
+    return x, y
 
 
 def _plan_window_overlap(a, b):
@@ -1382,17 +1387,35 @@ def build_plan(story, tl, cam):
             region = ov.get("region")
             sides = [(1, 0), (-1, 0), (0, -1), (0, 1), (1, -1), (-1, -1), (1, 1), (-1, 1)]
             cands = []
-            for sx, sy in sides:
-                x = dot[0] + (spr.width * 0.5 + 14) * sx if sx else dot[0]
-                y = dot[1] + (spr.height * 0.5 + 4) * sy if sy else dot[1]
-                cands.append(("screen", x, y))
+            # ring 0 touches the dot; ring 1 steps one more box out, used only
+            # when every touching side sits on a line / prop / caption (a
+            # pipeline end such as `Yanbu` has its own line through one side)
+            for ring, gap in ((0, (14, 4)), (1, (14 + spr.width * 0.45, 4 + spr.height * 0.9))):
+                for sx, sy in sides:
+                    x = dot[0] + (spr.width * 0.5 + gap[0]) * sx if sx else dot[0]
+                    y = dot[1] + (spr.height * 0.5 + gap[1]) * sy if sy else dot[1]
+                    cands.append(("screen", x, y, ring))
             def q_cap(c, region=region, spr=spr, mid=mid):
                 return labels_v2.share_box(region, _center(spr, c[1], c[2]), mid) if region else 1.0
+            def _clamped(c, spr=spr):
+                # judged where it will be drawn: the frame clamp below used to
+                # slide `Abqaiq` (right edge) onto its own refinery prop
+                bx0, by0, bx1, by1 = _center(spr, c[1], c[2])
+                dx = (26 - bx0) if bx0 < 26 else ((W - 26) - bx1 if bx1 > W - 26 else 0)
+                dy = (26 - by0) if by0 < 26 else ((H * 0.64) - by1 if by1 > H * 0.64 else 0)
+                return (c[0], c[1] + dx, c[2] + dy, c[3])
+            cands = [_clamped(c) for c in cands]
+            dgeo = tuple(float(v) for v in (ov.get("geo") or _unproject(mid, dot)))
             best = None
             for c in cands:
-                nv, worst = _conflict(ov, spr, lambda ct, c=c: (c[1], c[2]), win, planned, cam)
+                # the name rides its dot at a fixed screen offset, so a capital
+                # that lives across several framings stays beside its place
+                # (Hormuz: `Abqaiq` planned at the 24 s zoom sat 3.7 deg west at 17 s)
+                ox, oy = c[1] - dot[0], c[2] - dot[1]
+                nv, worst = _conflict(ov, spr, lambda ct, ox=ox, oy=oy: (ct(*dgeo)[0] + ox, ct(*dgeo)[1] + oy),
+                                      win, planned, cam)
                 q = q_cap(c)
-                score = (nv, round(worst, 3), -round(q, 3))
+                score = (nv, round(worst, 3), c[3], -round(q, 3))
                 if best is None or score < best[0]:
                     best = (score, c)
             pick = best[1]
@@ -1403,9 +1426,8 @@ def build_plan(story, tl, cam):
             dx = (26 - bx0) if bx0 < 26 else ((W - 26) - bx1 if bx1 > W - 26 else 0)
             dy = (26 - by0) if by0 < 26 else ((H * 0.64) - by1 if by1 > H * 0.64 else 0)
             pick = ("screen", pick[1] + dx, pick[2] + dy)
-            lon, lat = labels_v2.unproject(mid, pick[1], pick[2])
-            pl.update(mode="geo", lon=lon, lat=lat,
-                      dot=tuple(float(v) for v in (ov.get("geo") or _unproject(mid, dot))))
+            pl.update(mode="geo", lon=dgeo[0], lat=dgeo[1], off=(pick[1] - dot[0], pick[2] - dot[1]),
+                      dot=dgeo)
 
         elif text and (ov.get("pos") or ov.get("pos_free")):
             base = _anchor(ov, mid)
@@ -1438,7 +1460,7 @@ def build_plan(story, tl, cam):
             if c is None:
                 c = cands[0]
             if ov.get("geo"):
-                lon, lat = labels_v2.unproject(mid, c[1], c[2])
+                lon, lat = stage.unproject(mid, c[1], c[2])
                 pl.update(mode="geo", lon=lon, lat=lat)
             else:
                 pl.update(mode="screen", x=c[1], y=c[2])
@@ -1453,7 +1475,7 @@ def build_plan(story, tl, cam):
                 best = None
                 for c in cands:
                     af = (lambda ct, c=c: ct(c[1], c[2])) if c[0] == "geo" else \
-                        (lambda ct, c=c, m=mid: ct(*labels_v2.unproject(m, c[1], c[2])))
+                        (lambda ct, c=c, m=mid: ct(*stage.unproject(m, c[1], c[2])))
                     nv, worst = _conflict(ov, None, af, win, planned, cam)
                     key = (nv, round(worst, 3))
                     if best is None or key < best[0]:
@@ -1462,7 +1484,7 @@ def build_plan(story, tl, cam):
                         break
                 if best is not None:
                     c = best[1]
-                    lon, lat = (c[1], c[2]) if c[0] == "geo" else labels_v2.unproject(mid, c[1], c[2])
+                    lon, lat = (c[1], c[2]) if c[0] == "geo" else stage.unproject(mid, c[1], c[2])
                     pl.update(mode="geo", lon=float(lon), lat=float(lat))
                     _PLAN[it["key"]] = pl
                     planned.append(pl)
@@ -1504,24 +1526,36 @@ def build_plan(story, tl, cam):
                         bx0 = _plan_box(ov, None, *mid(float(g0[0]), float(g0[1])))
                         bw, bh = bx0[2] - bx0[0], bx0[3] - bx0[1]
                         cx, cy = mid(float(g0[0]), float(g0[1]))
-                        best = (nv, worst, 0.0, float(g0[0]), float(g0[1]))
+                        best = (nv, worst, 0.0, 0.0, 0.0)
                         for sx, sy in ((0, -1), (0, 1), (-1, 0), (1, 0), (-1, -1), (1, -1),
-                                       (-1, 1), (1, 1), (0, -1.6), (0, 1.6), (-1.6, 0), (1.6, 0)):
-                            lo, la = _unproject(mid, (cx + sx * bw * 0.75, cy + sy * bh * 0.85))
+                                       (-1, 1), (1, 1), (0, -1.6), (0, 1.6), (-1.6, 0), (1.6, 0),
+                                       (-1.6, -1.6), (1.6, -1.6), (-1.6, 1.6), (1.6, 1.6),
+                                       (0, -2.3), (0, 2.3), (-2.3, 0), (2.3, 0)):
+                            ox, oy = sx * bw * 0.75, sy * bh * 0.85
+                            lo, la = _unproject(mid, (cx + ox, cy + oy))
                             if ov.get("icon") and premium_props.canonical(ov["icon"]) in stage.MARITIME \
                                     and stage.is_land(round(lo, 3), round(la, 3)):
                                 continue
                             if (ov.get("land_only") or premium_props.canonical(ov.get("icon")) in stage.LAND_MOVERS) \
                                     and not stage.is_land(round(lo, 3), round(la, 3)):
                                 continue
-                            nv2, w2 = _conflict(ov, None, lambda ct, lo=lo, la=la: ct(lo, la),
-                                                win, planned, cam)
+                            # a screen offset from its own spot: the prop keeps
+                            # beside its place at every zoom of a long life
+                            nv2, w2 = _conflict(ov, None, lambda ct, ox=ox, oy=oy, g=g0: (
+                                ct(float(g[0]), float(g[1]))[0] + ox, ct(float(g[0]), float(g[1]))[1] + oy),
+                                win, planned, cam)
                             d2 = math.hypot(sx, sy)
                             if (nv2, w2, d2) < best[:3]:
-                                best = (nv2, w2, d2, lo, la)
+                                best = (nv2, w2, d2, ox, oy)
                             if nv2 == 0:
                                 break
-                        pl.update(lon=best[3], lat=best[4])
+                        if best[3] or best[4]:
+                            pl.update(off=(best[3], best[4]))
+                        if best[0] and ov.get("auto"):
+                            # a compiler-added prop with no clean seat is culled,
+                            # never stacked on type / lines (reviewer: stray props)
+                            ov["_culled"] = True
+                            continue
             else:
                 px, py = ov.get("pos", (0.5, 0.5))
                 pl.update(mode="screen", x=W * float(px), y=H * float(py))
@@ -1535,7 +1569,7 @@ def build_plan(story, tl, cam):
 
 def _unproject(cam_t, xy):
     try:
-        return labels_v2.unproject(cam_t, xy[0], xy[1])
+        return stage.unproject(cam_t, xy[0], xy[1])
     except Exception:                                             # noqa: BLE001
         return (0.0, 0.0)
 
@@ -1613,6 +1647,8 @@ def layout(items, cam, t):
             it["heading"] = ps[2]
         else:
             x, y = cam(pl["lon"], pl["lat"])
+            if pl.get("off"):
+                x, y = x + pl["off"][0], y + pl["off"][1]
         anchor = (x, y)
         if kind == "capital":
             dot_geo = pl.get("dot") or ov.get("geo")
