@@ -764,6 +764,9 @@ def gate_hero_line(story, tl, cam_obj):
             out = ndimage.distance_transform_edt(~core)
             ring = (out > 2) & (out <= max(4.0, w_auth * 0.5))
             glow_share = float((al[ring] > 30).mean()) if ring.any() else 0.0
+            if ov.get("thin"):
+                rows.append((b["id"], i, round(w_auth, 1), "thin"))
+                continue
             ok = width >= comp.HERO_MIN_PX - 1.5 and glow_share >= 0.6
             rows.append((b["id"], i, round(width, 1), round(glow_share, 2)))
             if not ok:

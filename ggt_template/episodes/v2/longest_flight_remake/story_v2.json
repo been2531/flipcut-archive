@@ -102,7 +102,7 @@
    "clauses": [
     {
      "say": "Just imagine sitting up there.",
-     "cap": "just imagine"
+     "cap": "Just imagine"
     }
    ],
    "cam": {
@@ -143,11 +143,11 @@
    "clauses": [
     {
      "say": "For most of a day,",
-     "cap": "for most of a day"
+     "cap": "19 hours"
     },
     {
      "say": "still in the air.",
-     "cap": "still in the air"
+     "cap": "19 hours"
     }
    ],
    "cam": {
@@ -216,7 +216,7 @@
     },
     {
      "say": "Nineteen hours, still in the seat.",
-     "cap": "nineteen hours"
+     "cap": "That's exactly"
     }
    ],
    "cam": {
@@ -283,28 +283,28 @@
    "clauses": [
     {
      "say": "The longest one crosses Europe",
-     "cap": "it crosses Europe"
+     "cap": "commercial flight"
     },
     {
      "say": "in a single dash.",
-     "cap": "in a single dash"
+     "cap": "commercial flight"
     }
    ],
    "cam": {
     "moves": [
      [
       0.05,
-      30.0,
-      15.0,
-      250.0,
+      10.54,
+      1.56,
+      289.7,
       "hard"
      ]
     ]
    },
    "plate": {
     "state": "sat",
-    "xs": 1.39,
-    "ys": 0.96
+    "xs": 1.734,
+    "ys": 0.75
    },
    "overlays": [
     {
@@ -354,10 +354,12 @@
       42
      ],
      "dash": [
-      26,
-      16
+      10,
+      8
      ],
-     "w": 0.0045,
+     "w": 0.0024,
+     "thin": true,
+     "glow": 0,
      "reveal": 0,
      "rider": "airliner",
      "rider_h": 0.09,
@@ -451,28 +453,28 @@
    "clauses": [
     {
      "say": "A pin drops on Singapore,",
-     "cap": "a pin on Singapore"
+     "cap": "from Singapore"
     },
     {
      "say": "then one on New York.",
-     "cap": "one on New York"
+     "cap": "from Singapore"
     }
    ],
    "cam": {
     "moves": [
      [
       0.05,
-      56.93,
-      14.82,
-      296.6,
+      10.54,
+      1.56,
+      289.7,
       "hard"
      ]
     ]
    },
    "plate": {
     "state": "sat",
-    "xs": 1.288,
-    "ys": 0.86
+    "xs": 1.734,
+    "ys": 0.75
    },
    "overlays": [
     {
@@ -522,10 +524,12 @@
       42
      ],
      "dash": [
-      26,
-      16
+      10,
+      8
      ],
-     "w": 0.0045,
+     "w": 0.0024,
+     "thin": true,
+     "glow": 0,
      "reveal": 0,
      "rider": "airliner",
      "rider_h": 0.09,
@@ -568,28 +572,28 @@
    "clauses": [
     {
      "say": "Nine thousand five hundred miles.",
-     "cap": "nine thousand miles"
+     "cap": "9,000 miles"
     },
     {
      "say": "Fifteen thousand kilometres.",
-     "cap": "fifteen thousand kilometres"
+     "cap": "9,000 miles"
     }
    ],
    "cam": {
     "moves": [
      [
       0.05,
-      56.93,
-      14.82,
-      296.6,
+      10.54,
+      1.56,
+      289.7,
       "hard"
      ]
     ]
    },
    "plate": {
     "state": "sat",
-    "xs": 1.288,
-    "ys": 0.86
+    "xs": 1.734,
+    "ys": 0.75
    },
    "overlays": [
     {
@@ -639,10 +643,12 @@
       42
      ],
      "dash": [
-      26,
-      16
+      10,
+      8
      ],
-     "w": 0.0045,
+     "w": 0.0024,
+     "thin": true,
+     "glow": 0,
      "reveal": 0,
      "rider": "airliner",
      "rider_h": 0.045,
@@ -728,17 +734,16 @@
     {
      "kind": "number",
      "text": "9,537 mi",
-     "count": true,
-     "count_dur": 1.0,
+     "face": "montserrat_bold",
      "col": [
       255,
       214,
       40
      ],
-     "size_h": 0.048,
+     "size_h": 0.026,
      "pos": [
-      0.26,
-      0.46
+      0.42,
+      0.38
      ],
      "a": 0.0,
      "b": 3.167
@@ -746,14 +751,20 @@
     {
      "kind": "number",
      "text": "15,349 km",
-     "count": true,
-     "count_dur": 1.1,
-     "size_h": 0.044,
-     "pos": [
-      0.26,
-      0.54
+     "face": "montserrat_bold",
+     "col": [
+      255,
+      255,
+      255
      ],
-     "a": 0.15,
+     "size_h": 0.024,
+     "pos": [
+      0.44,
+      0.44
+     ],
+     "count": true,
+     "count_dur": 0.35,
+     "a": 0.05,
      "b": 3.167
     }
    ],
@@ -769,11 +780,11 @@
    "clauses": [
     {
      "say": "From out here it is",
-     "cap": "from out here"
+     "cap": "more incredible"
     },
     {
      "say": "one small commercial flight.",
-     "cap": "one commercial flight"
+     "cap": "more incredible"
     }
    ],
    "cam": {
@@ -823,11 +834,11 @@
    "clauses": [
     {
      "say": "Inside, someone asks",
-     "cap": "inside, someone asks"
+     "cap": "Sir"
     },
     {
      "say": "how long the hop is.",
-     "cap": "how long the hop is"
+     "cap": "Sir"
     }
    ],
    "cam": {
@@ -869,11 +880,11 @@
    "clauses": [
     {
      "say": "Off Scotland, two islands.",
-     "cap": "off Scotland, two islands"
+     "cap": "Off the coast of Scotland"
     },
     {
      "say": "Westray and Papa Westray.",
-     "cap": "Westray and Papa Westray"
+     "cap": "Off the coast of Scotland"
     }
    ],
    "cam": {
@@ -926,20 +937,20 @@
    "clauses": [
     {
      "say": "The gap itself is",
-     "cap": "the gap itself"
+     "cap": "and the island itself"
     },
     {
      "say": "one point one six miles.",
-     "cap": "one point one six miles"
+     "cap": "and the island itself"
     }
    ],
    "cam": {
     "moves": [
      [
       0.05,
-      -2.9,
-      59.3,
-      0.11,
+      -2.95,
+      59.32,
+      0.055,
       "hard"
      ]
     ]
@@ -1003,20 +1014,20 @@
    "clauses": [
     {
      "say": "A bridge here just",
-     "cap": "a bridge here"
+     "cap": "just doesn't make sense"
     },
     {
      "say": "does not make sense.",
-     "cap": "does not make sense"
+     "cap": "just doesn't make sense"
     }
    ],
    "cam": {
     "moves": [
      [
       0.05,
-      -2.9,
-      59.31,
-      0.15,
+      -2.94,
+      59.33,
+      0.075,
       "hard"
      ]
     ]
@@ -1050,20 +1061,20 @@
    "clauses": [
     {
      "say": "So a small plane rides the dash",
-     "cap": "a plane rides the dash"
+     "cap": "but with wings"
     },
     {
      "say": "between the pins.",
-     "cap": "between the pins"
+     "cap": "but with wings"
     }
    ],
    "cam": {
     "moves": [
      [
       0.05,
-      -2.72,
-      59.48,
-      0.72,
+      -2.55,
+      59.36,
+      0.7,
       "hard"
      ]
     ]
@@ -1088,20 +1099,32 @@
      "kind": "route",
      "pts": [
       [
-       -3.05,
-       59.18
+       -2.86,
+       59.14
       ],
       [
-       -2.85,
-       59.55
+       -2.8,
+       59.26
       ],
       [
-       -2.48,
-       59.68
-      ],
-      [
-       -2.4,
+       -2.78,
        59.32
+      ],
+      [
+       -2.62,
+       59.4
+      ],
+      [
+       -2.5,
+       59.44
+      ],
+      [
+       -2.36,
+       59.38
+      ],
+      [
+       -2.24,
+       59.3
       ]
      ],
      "style": "barber",
@@ -1111,10 +1134,12 @@
       42
      ],
      "dash": [
-      18,
-      12
+      8,
+      6
      ],
-     "w": 0.003,
+     "w": 0.0022,
+     "thin": true,
+     "glow": 0,
      "reveal": 0,
      "a": 0.0,
      "b": 3.951
@@ -1124,27 +1149,39 @@
      "icon": "airliner",
      "path": [
       [
-       -3.05,
-       59.18
+       -2.86,
+       59.14
       ],
       [
-       -2.85,
-       59.55
+       -2.8,
+       59.26
       ],
       [
-       -2.48,
-       59.68
-      ],
-      [
-       -2.4,
+       -2.78,
        59.32
+      ],
+      [
+       -2.62,
+       59.4
+      ],
+      [
+       -2.5,
+       59.44
+      ],
+      [
+       -2.36,
+       59.38
+      ],
+      [
+       -2.24,
+       59.3
       ]
      ],
      "span": [
-      0.48,
-      0.62
+      0.55,
+      0.7
      ],
-     "h": 0.07,
+     "h": 0.06,
      "why": "the small plane rides the short hop",
      "a": 0.0,
      "b": 3.951
@@ -1152,8 +1189,8 @@
     {
      "kind": "pin",
      "geo": [
-      -3.05,
-      59.18
+      -2.86,
+      59.14
      ],
      "a": 0.0,
      "b": 3.951
@@ -1161,8 +1198,17 @@
     {
      "kind": "pin",
      "geo": [
-      -2.4,
+      -2.78,
       59.32
+     ],
+     "a": 0.0,
+     "b": 3.951
+    },
+    {
+     "kind": "pin",
+     "geo": [
+      -2.24,
+      59.3
      ],
      "a": 0.0,
      "b": 3.951
@@ -1170,15 +1216,16 @@
     {
      "kind": "number",
      "text": "My",
+     "face": "montserrat_bold",
      "col": [
       255,
       214,
       40
      ],
-     "size_h": 0.045,
+     "size_h": 0.028,
      "pos": [
-      0.72,
-      0.16
+      0.52,
+      0.3
      ],
      "a": 0.2,
      "b": 3.951

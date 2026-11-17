@@ -56,7 +56,22 @@ def land_mask(im):
         + np.pad(land, 1)[1:-1, 2:]
     )
     land = land & ~(white & (near < 2))
-    return land
+    # Pins, the red dash, yellow mileage, the green 19H, and a small white
+    # plane are not land. A white ice sheet stays, because its neighbourhood
+    # is white. The same mask is applied to the reference and to our frame.
+    red = (r > 150) & (r > g + 40) & (r > b + 40)
+    yellow = (r > 175) & (g > 145) & (b < 140)
+    neon = (g > 160) & (g > r + 40) & (g > b + 20)
+    local = (
+        np.pad(white, 2)[:-4, 2:-2].astype(np.uint8)
+        + np.pad(white, 2)[4:, 2:-2]
+        + np.pad(white, 2)[2:-2, :-4]
+        + np.pad(white, 2)[2:-2, 4:]
+    )
+    plane = white & (local < 2)
+    ov = red | yellow | neon | plane
+    ov = ov | np.pad(ov, 1)[:-2, 1:-1] | np.pad(ov, 1)[2:, 1:-1] | np.pad(ov, 1)[1:-1, :-2] | np.pad(ov, 1)[1:-1, 2:]
+    return land & ~ov
 
 
 def edge_map(im):
@@ -188,6 +203,42 @@ def _grid(bounds):
     for lo, hi, n in bounds:
         axes.append(np.linspace(lo, hi, n))
     return axes
+
+
+def anchor_pair(a, b):
+    """Camera that lands two landmarks on their reference pixels.
+
+    Each landmark is (lon, lat, x_px, y_px) on a 1080×1920 frame. The fit is
+    the Mercator scale and offset that puts both points on those pixels.
+    """
+    import gv2
+    from modules.core import wx, wy, ppd_lat, lat_of, MERC_SIZE
+    (lon1, lat1, x1, y1) = a
+    (lon2, lat2, x2, y2) = b
+    dwx = wx(lon2) - wx(lon1)
+    dwy = wy(lat2) - wy(lat1)
+    dx = float(x2) - float(x1)
+    dy = float(y2) - float(y1)
+    kx = dwx / dx
+    ky = dwy / dy
+    wx0 = wx(lon1) - (float(x1) - gv2.W / 2) * kx
+    wy0 = wy(lat1) - (float(y1) - gv2.H / 2) * ky
+    wp = float(MERC_SIZE.get())
+    lon0 = (wx0 / wp) * 360.0 - 180.0
+    lat0 = lat_of(wy0, wp)
+    k = abs(ky)
+    hd = k * gv2.H / ppd_lat(lat0)
+    xs = abs(kx) / k
+    return {
+        "lon": round(float(lon0), 4),
+        "lat": round(float(lat0), 4),
+        "hd": round(float(hd), 4),
+        "xs": round(float(xs), 3),
+        "ys": 1.0,
+    }
+    """Zoom at which lat 80 down to lat -78 fills the 1920 px frame."""
+    from modules.core import wy, ppd_lat
+    return abs(wy(80.0) - wy(-78.0)) / ppd_lat(lat)
 
 
 def full_height_hd(lat=15.0):

@@ -90,7 +90,7 @@ def validate(story: dict, total: float | None = None) -> dict:
             err("E_CAM", bp + ".cam", "beat needs a cam {lon,lat,hd} (or moves)")
         else:
             if not cam.get("moves"):
-                for k, lo, hi in (("lon", -180, 180), ("lat", -85, 85), ("hd", 0.04, 600)):
+                for k, lo, hi in (("lon", -180, 180), ("lat", -85, 85), ("hd", 0.04, 900)):
                     if _num(cam.get(k), lo, hi) is None:
                         err("E_CAM_KEY", f"{bp}.cam.{k}", f"{k} must be {lo}..{hi}")
             else:
@@ -101,7 +101,7 @@ def validate(story: dict, total: float | None = None) -> dict:
                         continue
                     if _num(m[0], 0, 600) is None:
                         err("E_MOVE_T", mp, "t must be seconds from the beat start")
-                    for j, (lo, hi) in ((1, (-180, 180)), (2, (-85, 85)), (3, (0.04, 600))):
+                    for j, (lo, hi) in ((1, (-180, 180)), (2, (-85, 85)), (3, (0.04, 900))):
                         if _num(m[j], lo, hi) is None:
                             err("E_MOVE_GEO", mp, f"component {j} must be {lo}..{hi}")
                     if len(m) > 4 and m[4] not in ("glide", "cut", "hard", "hold"):

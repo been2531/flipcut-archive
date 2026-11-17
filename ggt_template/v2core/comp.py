@@ -846,13 +846,15 @@ def _text_for_main(ov, cam, scale=1.0):
     if kind == "number":
         # A numeral here is a cartouche mark on the map, not a UI badge: serif,
         # tracked open, white with a hairline, no colour plate behind it.
-        fs = ov.get("size_h", 0.08) * H * scale * NUMBER_SCALE
+        face = ov.get("face") or NUMBER_FACE
+        scale_n = 1.0 if ov.get("face") else NUMBER_SCALE
+        fs = ov.get("size_h", 0.08) * H * scale * scale_n
         col = tuple(ov.get("col") or (255, 255, 255))
         grad = ((255, 255, 255), (222, 230, 240)) if col == (255, 255, 255) else None
         # the inverse plate is cream: a white numeral on it needs the hairline, and
         # a dark ink numeral needs the light halo instead
         stroke = max(1, int(round(fs * (0.016 if col == (255, 255, 255) else 0.012))))
-        return _sprite(ov["text"], fs, col, NUMBER_FACE, stroke, TWO_TIER,
+        return _sprite(ov["text"], fs, col, face, stroke, TWO_TIER,
                        tracking=0.02, grad=grad)
     if kind == "capital":
         fs = CAPITAL_FS * scale
@@ -2208,8 +2210,15 @@ def _thick_line(d, run, fill, width):
 
 
 def route_px(ov):
-    """(stroke px, glow k) a route is actually drawn with."""
-    w = max(float(ov.get("w", 0.006)) * W, HERO_MIN_PX * W / 1080.0)
+    """(stroke px, glow k) a route is actually drawn with.
+
+    `thin` is a dashed great-circle, a few pixels wide. The hero floor is for
+    a road that is the subject of the shot.
+    """
+    authored = max(2.0, float(ov.get("w", 0.006)) * W)
+    if ov.get("thin"):
+        return authored, float(ov.get("glow", 0) or 0)
+    w = max(authored, HERO_MIN_PX * W / 1080.0)
     glow_k = max(float(ov.get("glow", 1.0)), HERO_MIN_GLOW)
     return w, glow_k
 
