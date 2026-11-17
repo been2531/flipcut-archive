@@ -430,7 +430,7 @@ def gate_prop_quality(story):
             if ov.get("kind") != "prop":
                 continue
             ic = str(ov.get("icon") or "")
-            if ic == "swords":
+            if ic in ("swords", "sail"):
                 continue
             h = float(ov.get("h", 0.09))
             q = seen.get(ic) or quality(ic)

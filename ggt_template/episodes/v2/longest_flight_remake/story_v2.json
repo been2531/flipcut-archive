@@ -9,12 +9,10 @@
   "props": false,
   "cover": false,
   "numbers": true,
-  "gaps": true,
+  "gaps": false,
   "persist": true
  },
  "subjects": [
-  "Singapore",
-  "United States of America",
   "United Kingdom",
   "Scotland"
  ],
@@ -28,9 +26,9 @@
    78
   ],
   "sea": [
-   28,
-   78,
-   112
+   18,
+   70,
+   100
   ]
  },
  "audio_first": {
@@ -41,9 +39,9 @@
   "video": "FmWxPKSGdms",
   "wpm": 155,
   "hard_cuts": 4,
-  "zoom_range_x": 500,
+  "zoom_range_x": 400,
   "time_aligned": false,
-  "note": "shot list measured from the 1s contact sheet; cabin cutaway omitted",
+  "note": "SHOTS.md from ffmpeg frames",
   "wpm_windows": [
    [
     0.0,
@@ -68,14 +66,10 @@
    [
     25.0,
     155
-   ],
-   [
-    30.0,
-    155
    ]
   ],
-  "duration": 30.184,
-  "words": 68
+  "duration": 27.566,
+  "words": 62
  },
  "cam_policy": {
   "long_hold_s": 5.5,
@@ -85,38 +79,32 @@
  },
  "beats": [
   {
-   "id": "f01_aloft",
+   "id": "f01_europe",
    "role": "hook",
-   "say": "One airliner stays up for most of a day.",
+   "say": "The longest one crosses Europe in a single dash.",
    "clauses": [
     {
-     "say": "One airliner stays up",
-     "cap": "one airliner stays up"
+     "say": "The longest one crosses Europe",
+     "cap": "it crosses Europe"
     },
     {
-     "say": "for most of a day.",
-     "cap": "for most of a day"
+     "say": "in a single dash.",
+     "cap": "in a single dash"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      106.2,
-      10.5,
-      18.0
+      12.0,
+      40.0,
+      38.0
      ],
      [
-      1.773,
-      105.4,
+      2.2,
       16.0,
-      12.5
-     ],
-     [
-      3.63,
-      103.5,
-      22.0,
-      22.0
+      38.0,
+      34.0
      ]
     ]
    },
@@ -128,102 +116,83 @@
      "kind": "route",
      "pts": [
       [
-       103.99,
+       -73.9,
+       40.7
+      ],
+      [
+       -40,
+       50
+      ],
+      [
+       -12,
+       53
+      ],
+      [
+       8,
+       49
+      ],
+      [
+       28,
+       42
+      ],
+      [
+       48,
+       33
+      ],
+      [
+       72,
+       24
+      ],
+      [
+       92,
+       14
+      ],
+      [
+       103.85,
        1.35
-      ],
-      [
-       107.5,
-       14.5
-      ],
-      [
-       105.0,
-       28.0
-      ],
-      [
-       97.0,
-       43.0
-      ],
-      [
-       88.0,
-       56.0
-      ],
-      [
-       68.0,
-       68.0
-      ],
-      [
-       36.0,
-       74.0
-      ],
-      [
-       -8.0,
-       71.0
-      ],
-      [
-       -46.0,
-       64.0
-      ],
-      [
-       -68.0,
-       52.0
-      ],
-      [
-       -73.78,
-       40.64
       ]
      ],
+     "style": "barber",
      "col": [
       214,
-      54,
-      48
+      48,
+      42
      ],
      "dash": [
-      22,
+      26,
       16
      ],
-     "w": 0.004,
-     "reveal": 7.2,
+     "w": 0.0045,
+     "reveal": 4.2,
      "rider": "airliner",
-     "rider_h": 0.105,
+     "rider_h": 0.09,
      "ride": "cruise",
-     "ride_speed": 0.055,
-     "endpoints": true,
-     "stations": [
-      {
-       "lon": 103.99,
-       "lat": 1.35
-      },
-      {
-       "lon": -73.78,
-       "lat": 40.64
-      }
-     ],
+     "ride_speed": 0.06,
      "persist": "longhaul",
-     "a": 0.15,
+     "a": 0.2,
      "b": 3.69
     },
     {
-     "kind": "number",
-     "text": "19 h",
-     "sub": "IN THE AIR",
-     "count": true,
-     "count_dur": 0.9,
-     "size_h": 0.09,
+     "kind": "timer",
+     "frm": 1,
+     "to": 19,
+     "unit": "H",
+     "dur": 1.2,
+     "col": [
+      90,
+      255,
+      120
+     ],
+     "size_h": 0.06,
      "pos": [
-      0.5,
-      0.2
+      0.58,
+      0.3
      ],
-     "a": 0.25,
-     "b": 3.69
-    },
-    {
-     "kind": "label",
-     "text": "Singapore",
      "geo": [
-      104.2,
-      1.6
+      14.0,
+      47.0
      ],
-     "a": 1.3,
+     "a": 0.15,
      "b": 3.69
     }
    ],
@@ -233,38 +202,32 @@
    ]
   },
   {
-   "id": "f02_arc",
+   "id": "f02_pins",
    "role": "setup",
-   "say": "The line runs north over Asia, then down into New York.",
+   "say": "A pin drops on Singapore, then one on New York.",
    "clauses": [
     {
-     "say": "The line runs north over Asia,",
-     "cap": "north over Asia"
+     "say": "A pin drops on Singapore,",
+     "cap": "a pin on Singapore"
     },
     {
-     "say": "then down into New York.",
-     "cap": "down into New York"
+     "say": "then one on New York.",
+     "cap": "one on New York"
     }
    ],
    "cam": {
     "moves": [
      [
-      0.0,
+      0.2,
       70.0,
-      48.0,
-      55.0
+      16.0,
+      48.0
      ],
      [
-      2.207,
-      28.0,
-      52.0,
-      78.0
-     ],
-     [
-      4.414,
-      8.0,
-      46.0,
-      92.0
+      2.4,
+      102.0,
+      6.0,
+      32.0
      ]
     ]
    },
@@ -276,127 +239,115 @@
      "kind": "route",
      "pts": [
       [
-       103.99,
+       -73.9,
+       40.7
+      ],
+      [
+       -40,
+       50
+      ],
+      [
+       -12,
+       53
+      ],
+      [
+       8,
+       49
+      ],
+      [
+       28,
+       42
+      ],
+      [
+       48,
+       33
+      ],
+      [
+       72,
+       24
+      ],
+      [
+       92,
+       14
+      ],
+      [
+       103.85,
        1.35
-      ],
-      [
-       107.5,
-       14.5
-      ],
-      [
-       105.0,
-       28.0
-      ],
-      [
-       97.0,
-       43.0
-      ],
-      [
-       88.0,
-       56.0
-      ],
-      [
-       68.0,
-       68.0
-      ],
-      [
-       36.0,
-       74.0
-      ],
-      [
-       -8.0,
-       71.0
-      ],
-      [
-       -46.0,
-       64.0
-      ],
-      [
-       -68.0,
-       52.0
-      ],
-      [
-       -73.78,
-       40.64
       ]
      ],
+     "style": "barber",
      "col": [
       214,
-      54,
-      48
+      48,
+      42
      ],
      "dash": [
-      22,
+      26,
       16
      ],
-     "w": 0.004,
-     "reveal": 7.2,
+     "w": 0.0045,
+     "reveal": 0,
      "rider": "airliner",
-     "rider_h": 0.105,
+     "rider_h": 0.09,
      "ride": "cruise",
-     "ride_speed": 0.055,
-     "endpoints": true,
-     "stations": [
-      {
-       "lon": 103.99,
-       "lat": 1.35
-      },
-      {
-       "lon": -73.78,
-       "lat": 40.64
-      }
-     ],
+     "ride_speed": 0.06,
      "persist": "longhaul",
      "a": 0.0,
-     "b": 4.474
+     "b": 4.082
     },
     {
-     "kind": "number",
-     "text": "15,349 km",
-     "sub": "ONE FLIGHT",
-     "count": true,
-     "count_dur": 1.1,
-     "size_h": 0.07,
-     "pos": [
-      0.5,
-      0.18
+     "kind": "pin",
+     "geo": [
+      103.85,
+      1.35
      ],
-     "a": 0.4,
-     "b": 4.474
+     "text": "Singapore",
+     "a": 0.3,
+     "b": 4.082
+    },
+    {
+     "kind": "pin",
+     "geo": [
+      -73.9,
+      40.7
+     ],
+     "text": "New York",
+     "a": 1.4,
+     "b": 4.082
     }
    ],
    "t_hint": [
     4.05,
-    8.544
+    8.152
    ]
   },
   {
-   "id": "f03_hold",
+   "id": "f03_count",
    "role": "setup",
-   "say": "Nothing else scheduled flies farther than this.",
+   "say": "Nine thousand five hundred miles. Fifteen thousand kilometres.",
    "clauses": [
     {
-     "say": "Nothing else scheduled",
-     "cap": "nothing else scheduled"
+     "say": "Nine thousand five hundred miles.",
+     "cap": "nine thousand miles"
     },
     {
-     "say": "flies farther than this.",
-     "cap": "flies farther than this"
+     "say": "Fifteen thousand kilometres.",
+     "cap": "fifteen thousand kilometres"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      -2.0,
-      44.0,
-      96.0
+      15.0,
+      32.0,
+      140.0
      ],
      [
-      2.2,
-      -10.0,
-      42.0,
-      88.0
+      2.4,
+      10.0,
+      30.0,
+      160.0
      ]
     ]
    },
@@ -408,130 +359,307 @@
      "kind": "route",
      "pts": [
       [
-       103.99,
+       -73.9,
+       40.7
+      ],
+      [
+       -40,
+       50
+      ],
+      [
+       -12,
+       53
+      ],
+      [
+       8,
+       49
+      ],
+      [
+       28,
+       42
+      ],
+      [
+       48,
+       33
+      ],
+      [
+       72,
+       24
+      ],
+      [
+       92,
+       14
+      ],
+      [
+       103.85,
        1.35
-      ],
-      [
-       107.5,
-       14.5
-      ],
-      [
-       105.0,
-       28.0
-      ],
-      [
-       97.0,
-       43.0
-      ],
-      [
-       88.0,
-       56.0
-      ],
-      [
-       68.0,
-       68.0
-      ],
-      [
-       36.0,
-       74.0
-      ],
-      [
-       -8.0,
-       71.0
-      ],
-      [
-       -46.0,
-       64.0
-      ],
-      [
-       -68.0,
-       52.0
-      ],
-      [
-       -73.78,
-       40.64
       ]
      ],
+     "style": "barber",
      "col": [
       214,
-      54,
-      48
+      48,
+      42
      ],
      "dash": [
-      22,
+      26,
       16
      ],
-     "w": 0.004,
-     "reveal": 7.2,
+     "w": 0.0045,
+     "reveal": 0,
      "rider": "airliner",
-     "rider_h": 0.105,
+     "rider_h": 0.09,
      "ride": "cruise",
-     "ride_speed": 0.055,
-     "endpoints": true,
-     "stations": [
-      {
-       "lon": 103.99,
-       "lat": 1.35
-      },
-      {
-       "lon": -73.78,
-       "lat": 40.64
-      }
-     ],
+     "ride_speed": 0.06,
      "persist": "longhaul",
      "a": 0.0,
-     "b": 2.905
+     "b": 3.297
     },
     {
-     "kind": "display",
-     "text": "The longest",
+     "kind": "pin",
+     "geo": [
+      103.85,
+      1.35
+     ],
+     "text": "Singapore",
+     "a": 0.0,
+     "b": 3.297,
+     "persist": "pin-sin"
+    },
+    {
+     "kind": "pin",
+     "geo": [
+      -73.9,
+      40.7
+     ],
+     "text": "New York",
+     "a": 0.0,
+     "b": 3.297,
+     "persist": "pin-ny"
+    },
+    {
+     "kind": "number",
+     "text": "9,537 mi",
+     "count": true,
+     "count_dur": 1.0,
+     "col": [
+      255,
+      214,
+      40
+     ],
      "size_h": 0.055,
      "pos": [
       0.5,
-      0.3
+      0.34
      ],
-     "a": 0.2,
-     "b": 2.905
+     "a": 0.25,
+     "b": 3.297
+    },
+    {
+     "kind": "number",
+     "text": "15,349 km",
+     "count": true,
+     "count_dur": 1.1,
+     "size_h": 0.05,
+     "pos": [
+      0.5,
+      0.43
+     ],
+     "a": 0.45,
+     "b": 3.297
     }
    ],
    "t_hint": [
-    8.804,
+    8.412,
     11.729
    ]
   },
   {
-   "id": "f04_hop",
+   "id": "f04_names",
    "role": "turn",
-   "say": "Now the shortest hop on earth. Two islands, one strait.",
+   "say": "Off Scotland, two islands. Westray and Papa Westray.",
    "clauses": [
     {
-     "say": "Now the shortest hop on earth.",
-     "cap": "the shortest hop"
+     "say": "Off Scotland, two islands.",
+     "cap": "off Scotland, two islands"
     },
     {
-     "say": "Two islands, one strait.",
-     "cap": "two islands, one strait"
+     "say": "Westray and Papa Westray.",
+     "cap": "Westray and Papa Westray"
     }
    ],
    "cam": {
     "moves": [
      [
       0.0,
-      -2.94,
-      59.33,
-      0.28,
+      -2.95,
+      59.15,
+      1.6,
       "hard"
      ],
      [
-      1.8,
-      -2.945,
-      59.334,
-      0.2
+      2.2,
+      -2.94,
+      59.32,
+      0.7
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": [
+       [
+        [
+         -3.02,
+         59.27
+        ],
+        [
+         -2.93,
+         59.27
+        ],
+        [
+         -2.9,
+         59.33
+        ],
+        [
+         -2.95,
+         59.37
+        ],
+        [
+         -3.04,
+         59.35
+        ]
+       ]
+      ],
+      "name": "Westray",
+      "col": "#E0A030",
+      "a": 0.4,
+      "b": 5.0,
+      "alpha": 0.55,
+      "hatch": {
+       "gap": 10,
+       "ang": -28,
+       "col": [
+        255,
+        236,
+        180
+       ]
+      },
+      "why": "the beat names Westray and hatches it"
+     },
+     {
+      "region": [
+       [
+        [
+         -2.905,
+         59.345
+        ],
+        [
+         -2.875,
+         59.348
+        ],
+        [
+         -2.868,
+         59.372
+        ],
+        [
+         -2.9,
+         59.378
+        ]
+       ]
+      ],
+      "name": "Papa Westray",
+      "col": "#C44828",
+      "a": 0.9,
+      "b": 5.0,
+      "alpha": 0.6,
+      "hatch": {
+       "gap": 8,
+       "ang": 32,
+       "col": [
+        255,
+        210,
+        180
+       ]
+      },
+      "why": "the beat names Papa Westray and hatches it"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Westray",
+     "geo": [
+      -3.08,
+      59.3
+     ],
+     "a": 0.5,
+     "b": 3.298
+    },
+    {
+     "kind": "label",
+     "text": "Papa Westray",
+     "geo": [
+      -2.78,
+      59.4
+     ],
+     "a": 1.0,
+     "b": 3.298
+    },
+    {
+     "kind": "timer",
+     "frm": 0,
+     "to": 53,
+     "unit": " sec",
+     "dur": 0.8,
+     "col": [
+      255,
+      214,
+      40
+     ],
+     "size_h": 0.035,
+     "geo": [
+      -2.9,
+      59.37
+     ],
+     "a": 0.3,
+     "b": 3.298
+    }
+   ],
+   "t_hint": [
+    11.989,
+    15.307
+   ]
+  },
+  {
+   "id": "f05_caliper",
+   "role": "turn",
+   "say": "The gap itself is one point one six miles.",
+   "clauses": [
+    {
+     "say": "The gap itself is",
+     "cap": "the gap itself"
+    },
+    {
+     "say": "one point one six miles.",
+     "cap": "one point one six miles"
+    }
+   ],
+   "cam": {
+    "moves": [
+     [
+      0.2,
+      -2.938,
+      59.338,
+      0.28
      ],
      [
-      3.6,
-      -2.94,
-      59.336,
+      2.0,
+      -2.936,
+      59.34,
       0.24
      ]
     ]
@@ -541,95 +669,47 @@
    },
    "overlays": [
     {
-     "kind": "route",
+     "kind": "measure",
      "pts": [
       [
-       -2.985,
-       59.315
+       -2.965,
+       59.332
       ],
       [
-       -2.9,
-       59.353
+       -2.905,
+       59.35
       ]
      ],
+     "text": "1.16 mi",
+     "sub": "1.87 km",
+     "caliper": true,
      "col": [
       255,
       214,
       40
      ],
-     "w": 0.005,
-     "reveal": 1.8,
-     "rider": "airliner",
-     "rider_h": 0.055,
-     "ride": "head",
-     "endpoints": true,
-     "persist": "hop",
-     "stations": [
-      {
-       "lon": -2.985,
-       "lat": 59.315
-      },
-      {
-       "lon": -2.9,
-       "lat": 59.353
-      }
-     ],
+     "fs": 44,
      "a": 0.25,
-     "b": 4.082
-    },
-    {
-     "kind": "label",
-     "text": "Westray",
-     "geo": [
-      -3.1,
-      59.29
-     ],
-     "a": 0.5,
-     "b": 4.082
-    },
-    {
-     "kind": "label",
-     "text": "Papa Westray",
-     "geo": [
-      -2.78,
-      59.39
-     ],
-     "a": 1.1,
-     "b": 4.082
-    },
-    {
-     "kind": "number",
-     "text": "2.7 km",
-     "sub": "THE GAP",
-     "count": true,
-     "count_dur": 0.8,
-     "size_h": 0.08,
-     "pos": [
-      0.5,
-      0.16
-     ],
-     "pin": true,
-     "a": 0.4,
-     "b": 4.082
+     "b": 3.69
     }
    ],
    "t_hint": [
-    11.989,
-    16.091
+    15.567,
+    19.277
    ]
   },
   {
-   "id": "f05_bridge",
+   "id": "f06_ban",
    "role": "turn",
-   "say": "There is still no bridge. The plane is the crossing.",
+   "say": "A bridge here just does not make sense.",
    "clauses": [
     {
-     "say": "There is still no bridge.",
-     "cap": "still no bridge"
+     "say": "A bridge here just",
+     "cap": "a bridge here"
     },
     {
-     "say": "The plane is the crossing.",
-     "cap": "the plane is the crossing"
+     "say": "does not make sense.",
+     "cap": "does not make sense"
     }
    ],
    "cam": {
@@ -637,14 +717,14 @@
      [
       0.0,
       -2.94,
-      59.335,
-      0.26
+      59.336,
+      0.4
      ],
      [
-      2.0,
-      -2.942,
-      59.333,
-      0.22
+      1.8,
+      -2.936,
+      59.338,
+      0.34
      ]
     ]
    },
@@ -653,222 +733,50 @@
    },
    "overlays": [
     {
-     "kind": "route",
-     "pts": [
-      [
-       -2.985,
-       59.315
-      ],
-      [
-       -2.9,
-       59.353
-      ]
+     "kind": "ban",
+     "icon": "bridge_truss",
+     "geo": [
+      -2.935,
+      59.338
      ],
-     "style": "pipe",
-     "flow": true,
-     "col": [
-      120,
-      170,
-      190
-     ],
-     "reveal": 1.7,
-     "endpoints": true,
-     "stations": [
-      {
-       "lon": -2.985,
-       "lat": 59.315
-      },
-      {
-       "lon": -2.9,
-       "lat": 59.353
-      }
-     ],
-     "gap": {
-      "lonlat": [
-       -2.942,
-       59.334
-      ],
-      "size": 0.055
-     },
-     "a": 0.15,
-     "b": 4.082
-    },
-    {
-     "kind": "route",
-     "pts": [
-      [
-       -2.985,
-       59.315
-      ],
-      [
-       -2.9,
-       59.353
-      ]
-     ],
-     "col": [
-      255,
-      214,
-      40
-     ],
-     "reveal": 0,
-     "rider": "airliner",
-     "rider_h": 0.05,
-     "ride": "cruise",
-     "ride_speed": 0.18,
-     "persist": "hop",
-     "a": 0.0,
-     "b": 4.082
-    },
-    {
-     "kind": "display",
-     "text": "No bridge",
-     "size_h": 0.06,
-     "col": [
-      255,
-      80,
-      70
-     ],
-     "pos": [
-      0.5,
-      0.3
-     ],
-     "a": 0.35,
-     "b": 4.0
+     "r": 0.2,
+     "dur": 0.45,
+     "a": 0.3,
+     "b": 3.298
     }
    ],
    "t_hint": [
-    16.351,
-    20.453
+    19.537,
+    22.855
    ]
   },
   {
-   "id": "f06_scotland",
+   "id": "f07_hop",
    "role": "payoff",
-   "say": "Pull back. Scotland is huge beside that little gap.",
+   "say": "So a small plane rides the dash between the pins.",
    "clauses": [
     {
-     "say": "Pull back.",
-     "cap": "pull back"
+     "say": "So a small plane rides the dash",
+     "cap": "a plane rides the dash"
     },
     {
-     "say": "Scotland is huge beside that little gap.",
-     "cap": "Scotland beside that gap"
+     "say": "between the pins.",
+     "cap": "between the pins"
     }
    ],
    "cam": {
     "moves": [
      [
-      0.371,
-      -3.4,
-      58.6,
-      1.6
-     ],
-     [
-      2.04,
-      -4.2,
-      57.4,
-      6.5
-     ],
-     [
-      3.895,
-      -4.6,
-      56.8,
-      9.0
-     ]
-    ]
-   },
-   "plate": {
-    "state": "sat",
-    "fills": [
-     {
-      "region": "Scotland",
-      "col": "#3FA36A",
-      "a": 0.6,
-      "b": 5.0,
-      "alpha": 0.42,
-      "ease": 0.7,
-      "why": "the pull-back names Scotland and paints it"
-     }
-    ]
-   },
-   "overlays": [
-    {
-     "kind": "route",
-     "pts": [
-      [
-       -2.985,
-       59.315
-      ],
-      [
-       -2.9,
-       59.353
-      ]
-     ],
-     "col": [
-      255,
-      214,
-      40
-     ],
-     "reveal": 0,
-     "persist": "hop",
-     "a": 0.0,
-     "b": 3.955
-    },
-    {
-     "kind": "label",
-     "text": "Scotland",
-     "region": "Scotland",
-     "a": 1.4,
-     "b": 3.955
-    },
-    {
-     "kind": "number",
-     "text": "90 s",
-     "sub": "AIRBORNE",
-     "count": true,
-     "count_dur": 0.7,
-     "size_h": 0.08,
-     "pos": [
-      0.72,
-      0.22
-     ],
-     "a": 0.5,
-     "b": 3.955
-    }
-   ],
-   "t_hint": [
-    20.713,
-    24.688
-   ]
-  },
-  {
-   "id": "f07_both",
-   "role": "payoff",
-   "say": "A day in the air, or a minute. Same kind of plane.",
-   "clauses": [
-    {
-     "say": "A day in the air, or a minute.",
-     "cap": "a day, or a minute"
-    },
-    {
-     "say": "Same kind of plane.",
-     "cap": "same kind of plane"
-    }
-   ],
-   "cam": {
-    "moves": [
-     [
-      0.0,
-      20.0,
-      48.0,
-      100.0,
-      "hard"
+      0.2,
+      -3.05,
+      59.2,
+      1.3
      ],
      [
       2.2,
-      5.0,
-      46.0,
-      88.0
+      -2.95,
+      59.28,
+      0.9
      ]
     ]
    },
@@ -880,113 +788,55 @@
      "kind": "route",
      "pts": [
       [
-       103.99,
-       1.35
+       -2.97,
+       59.325
       ],
       [
-       107.5,
-       14.5
-      ],
-      [
-       105.0,
-       28.0
-      ],
-      [
-       97.0,
-       43.0
-      ],
-      [
-       88.0,
-       56.0
-      ],
-      [
-       68.0,
-       68.0
-      ],
-      [
-       36.0,
-       74.0
-      ],
-      [
-       -8.0,
-       71.0
-      ],
-      [
-       -46.0,
-       64.0
-      ],
-      [
-       -68.0,
-       52.0
-      ],
-      [
-       -73.78,
-       40.64
+       -2.9,
+       59.352
       ]
      ],
+     "style": "barber",
      "col": [
       214,
-      54,
-      48
+      48,
+      42
      ],
      "dash": [
-      22,
-      16
+      16,
+      10
      ],
-     "w": 0.004,
-     "reveal": 7.2,
+     "reveal": 1.6,
      "rider": "airliner",
-     "rider_h": 0.105,
-     "ride": "cruise",
-     "ride_speed": 0.055,
-     "endpoints": true,
-     "stations": [
-      {
-       "lon": 103.99,
-       "lat": 1.35
-      },
-      {
-       "lon": -73.78,
-       "lat": 40.64
-      }
-     ],
-     "persist": "longhaul",
-     "a": 0.0,
-     "b": 4.4
-    },
-    {
-     "kind": "display",
-     "text": "Longest",
-     "size_h": 0.05,
-     "pos": [
-      0.28,
-      0.22
-     ],
+     "rider_h": 0.05,
+     "ride": "head",
      "a": 0.2,
-     "b": 4.2
+     "b": 4.081
     },
     {
-     "kind": "display",
-     "text": "Shortest",
-     "size_h": 0.05,
-     "pos": [
-      0.72,
-      0.22
+     "kind": "pin",
+     "geo": [
+      -2.97,
+      59.325
      ],
-     "col": [
-      255,
-      214,
-      40
+     "a": 0.15,
+     "b": 4.081
+    },
+    {
+     "kind": "pin",
+     "geo": [
+      -2.9,
+      59.352
      ],
-     "a": 0.7,
-     "b": 4.2
+     "a": 1.3,
+     "b": 4.081
     }
    ],
    "t_hint": [
-    24.948,
-    29.834
+    23.115,
+    27.216
    ]
   }
  ],
- "total_hint": 30.184
+ "total_hint": 27.566
 }

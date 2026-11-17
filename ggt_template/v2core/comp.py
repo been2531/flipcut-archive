@@ -128,7 +128,7 @@ def vignette():
     return _VIG
 
 
-def _fill_polygon(fr, pts, col, alpha, stroke=(255, 255, 255), stroke_w=2):
+def _fill_polygon(fr, pts, col, alpha, stroke=(255, 255, 255), stroke_w=2, hatch=None, rim=None):
     if len(pts) < 3:
         return
     xs = [p[0] for p in pts]
@@ -149,6 +149,10 @@ def _fill_polygon(fr, pts, col, alpha, stroke=(255, 255, 255), stroke_w=2):
     d2 = ImageDraw.Draw(lay2)
     d2.polygon(loc, fill=tuple(col) + (int(255 * alpha),))
     fr.alpha_composite(lay2, (x0, y0))
+    if hatch:
+        import marks
+        stripes = marks.hatch_overlay((w, h), loc, hatch, alpha)
+        fr.alpha_composite(stripes, (x0, y0))
     d3 = ImageDraw.Draw(fr)
     abs_pts = [(x + x0, y + y0) for x, y in loc]
     # boundary: REF t=09.00s has a single thin white coast line and no black
@@ -170,6 +174,11 @@ def _fill_polygon(fr, pts, col, alpha, stroke=(255, 255, 255), stroke_w=2):
                               width=w_px + 1, joint="curve")
     fr.alpha_composite(halo.filter(ImageFilter.GaussianBlur(0.9)), (hx0, hy0))
     d3 = ImageDraw.Draw(fr)
+    if rim:
+        glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(glow).line(abs_pts + [abs_pts[0]], fill=tuple(rim) + (int(180 * min(1.0, alpha * 1.4)),),
+                                  width=max(6, w_px + 5), joint="curve")
+        fr.alpha_composite(glow.filter(ImageFilter.GaussianBlur(3.5)))
     d3.line(abs_pts + [abs_pts[0]], fill=stroke + (a_line,), width=w_px, joint="curve")
 
 
@@ -210,7 +219,10 @@ def frame_plate(cam, state="sat", fills=(), t=0.0):
             pts = [cam(x, y) for x, y in ring]
             if max(p[0] for p in pts) < -50 or min(p[0] for p in pts) > W + 50:
                 continue
-            _fill_polygon(fr, pts, col, alpha)
+            rim = f.get("rim")
+            if isinstance(rim, str):
+                rim = _hex(rim)
+            _fill_polygon(fr, pts, col, alpha, hatch=f.get("hatch"), rim=rim)
         layers.append("fill:" + (f["region"] if isinstance(f["region"], str) else str(f.get("name") or "inline")))
     fr.alpha_composite(vignette())
     layers.append("vignette")
@@ -1448,7 +1460,15 @@ def layout(items, cam, t):
     for it in items:
         ov = it["ov"]
         kind = ov["kind"]
-        if kind in ("route", "measure"):
+        if kind in ("route", "measure") or kind in ("pin", "timer", "ban", "ring", "flag_ring", "ballot"):
+            if kind in ("pin", "timer", "ban", "ring", "flag_ring", "ballot"):
+                try:
+                    anchor = _anchor(ov, cam)
+                except Exception:
+                    anchor = (W / 2.0, H / 2.0)
+                it.update(anchor=anchor, box=(anchor[0] - 4, anchor[1] - 4, anchor[0] + 4, anchor[1] + 4))
+                placed.append(it)
+                continue
             # Geo line-work is projected at draw time and claims no text pixels:
             # a full-frame box here would make the overlap audit report every
             # caption as colliding with the highway.
@@ -1911,6 +1931,11 @@ def draw_route(fr, ov, cam, t, a, b, al):
     k_dash = max(1.0, w / w_auth)         # a dash pattern authored for a hairline
     runs = (_dash_runs(rec, float(dash[0]) * k_dash, float(dash[1]) * k_dash)
             if dash else [rec])
+    if str(ov.get("style") or "") == "barber" and len(rec) > 1:
+        # white ribbon under the coloured dashes (the long-haul route)
+        rib = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        _thick_line(ImageDraw.Draw(rib), rec, (255, 255, 255, int(235 * al)), max(4.0, w * 0.85))
+        fr.alpha_composite(rib)
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
     # dark outline: the hero line has to hold on bright land as well as on sea
@@ -2094,21 +2119,35 @@ def draw_measure(fr, ov, cam, t, a, b, al):
     d2.line([q0, q1], fill=col + (int(255 * al),), width=int(w))
     head = max(9.0, w * 3.4)
     for (ax, ay), sgn, tip in ((p0, +1, q0), (p1, -1, q1)):
-        if sgn > 0 and grow < 0.98:
-            continue
-        bx, by = tip[0] + sgn * math.cos(ang) * head, tip[1] + sgn * math.sin(ang) * head
-        nx, ny = -math.sin(ang) * head * 0.45, math.cos(ang) * head * 0.45
-        d2.polygon([(tip[0], tip[1]), (bx + nx, by + ny), (bx - nx, by - ny)],
-                   fill=col + (int(255 * al),))
         if ov.get("caliper"):
-            # opposite-coast ticks: the factory caliper, on the existing measure
+            pass
+        elif sgn > 0 and grow < 0.98:
+            continue
+        else:
+            bx, by = tip[0] + sgn * math.cos(ang) * head, tip[1] + sgn * math.sin(ang) * head
+            nx, ny = -math.sin(ang) * head * 0.45, math.cos(ang) * head * 0.45
+            d2.polygon([(tip[0], tip[1]), (bx + nx, by + ny), (bx - nx, by - ny)],
+                       fill=col + (int(255 * al),))
+        if ov.get("caliper"):
+            # a channel bracket: the tick stands off the span, not a tiny cross
             nx_, ny_ = -math.sin(ang), math.cos(ang)
-            tick = max(14.0, w * 4.2)
+            tick = max(28.0, w * 7.0)
             d2.line([(tip[0] - nx_ * tick, tip[1] - ny_ * tick),
                      (tip[0] + nx_ * tick, tip[1] + ny_ * tick)],
-                    fill=col + (int(255 * al),), width=max(3, int(w)))
+                    fill=col + (int(255 * al),), width=max(4, int(w * 1.4)))
     txt = ov.get("text")
-    if txt and grow > 0.55:
+    if ov.get("caliper") and txt and grow > 0.55:
+        # miles over kilometres, stacked above the bracket, not rotated into it
+        fs = int(float(ov.get("fs", 48)))
+        spr1 = _sprite(str(txt), fs, _hex(ov.get("col", (255, 214, 40))), "montserrat_black", 0, TWO_TIER, 0.01)
+        sub = str(ov.get("sub") or "")
+        spr2 = _sprite(sub, int(fs * 0.82), (255, 255, 255), "montserrat_bold", 0, TWO_TIER, 0.01) if sub else None
+        cx, cy = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
+        lift = (spr1.height + (spr2.height if spr2 else 0)) * 0.7 + 18
+        paste(fr, spr1, cx, cy - lift, al=min(1.0, (grow - 0.55) / 0.45))
+        if spr2 is not None:
+            paste(fr, spr2, cx, cy - lift + spr1.height * 0.85, al=min(1.0, (grow - 0.55) / 0.45))
+    elif txt and grow > 0.55:
         spr = _sprite(str(txt), int(float(ov.get("fs", 54))), col, "montserrat_bold", 0, TWO_TIER, 0.02)
         rot = spr.rotate(-math.degrees(ang), expand=True, resample=Image.BICUBIC)
         cx, cy = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
@@ -2169,6 +2208,10 @@ def draw_overlays(items, fr, cam, t):
             continue
         if kind == "measure":
             drawn += draw_measure(fr, ov, cam, t, a, b, al) or 0
+            continue
+        if kind in ("pin", "timer", "ban", "ring", "flag_ring", "ballot"):
+            import marks
+            drawn += marks.draw_mark(fr, ov, cam, t, a, b, al) or 0
             continue
         if kind in ("wordmark", "label", "display", "chip", "number", "capital"):
             if ov.get("enter") == "hold":
@@ -2263,6 +2306,9 @@ def draw_overlays(items, fr, cam, t):
             yaw = int(ov.get("yaw", 0) or 0)
             if ic == "swords":
                 spr = glyph_swords(int(h_px))
+            elif ic == "sail":
+                import marks
+                spr = marks.sail_sprite(int(h_px))
             elif premium_props.path(ic, yaw):
                 # curated PBR bake / Fluent 3D: natural colour, contact shadow
                 spr = premium_props.sprite(ic, int(h_px), yaw)

@@ -242,6 +242,104 @@ def gate_stage_persist(story, tl, cam_obj=None):
             "limit": "a later copy of the same persist id stays at full scale and opacity"}
 
 
+def gate_hatch(story, tl=None, cam_obj=None):
+    """A hatched fill is stripes, not a second flat flood."""
+    import numpy as np
+    from PIL import Image
+    import comp
+    import marks
+    fr = Image.new("RGBA", (240, 180), (0, 0, 0, 0))
+    poly = [(20, 20), (220, 30), (200, 160), (30, 150)]
+    comp._fill_polygon(fr, poly, (220, 120, 40), 0.7, hatch={"gap": 12, "ang": -32, "w": 3})
+    a = np.asarray(fr)[40:140, 50:180, 3]
+    # stripes make the alpha vary; a flat fill would be nearly constant
+    ok = float(a.std()) > 12
+    return {"gate": "HATCH_FILL", "ok": bool(ok), "alpha_std": round(float(a.std()), 1),
+            "limit": "a hatched region fill varies across the polygon (stripes)"}
+
+
+def gate_ban(story, tl=None, cam_obj=None):
+    """A prohibition mark draws a red slash, not only the thing it forbids."""
+    import numpy as np
+    from PIL import Image
+    import marks
+    import comp
+    fr = Image.new("RGBA", (comp.W, comp.H), (0, 0, 0, 0))
+    ov = {"kind": "ban", "pos": [0.5, 0.4], "r": 0.08, "icon": None, "dur": 0.3}
+
+    class C:
+        def __call__(self, lon, lat):
+            return 200, 200
+    marks._ban(fr, ov, C(), 1.0, 0.0, 1.0)
+    a = np.asarray(fr)
+    red = (a[:, :, 0] > 160) & (a[:, :, 1] < 80) & (a[:, :, 3] > 80)
+    ok = int(red.sum()) > 80
+    return {"gate": "BAN_MARK", "ok": bool(ok), "red_px": int(red.sum()),
+            "limit": "a ban mark paints a red circle-slash over its icon"}
+
+
+def gate_timer(story, tl=None, cam_obj=None):
+    """A timer chip counts. It does not appear at its final value."""
+    import marks
+    ov = {"frm": 1, "to": 19, "unit": "H", "dur": 1.0}
+    early = marks.timer_text(ov, 0.05, 0.0)
+    late = marks.timer_text(ov, 1.2, 0.0)
+    ok = early != late and late.startswith("19")
+    return {"gate": "TIMER_CHIP", "ok": bool(ok), "early": early, "late": late,
+            "limit": "a timer climbs from frm to to"}
+
+
+def gate_flag_ring(story, tl=None, cam_obj=None):
+    """Flags in a ring sit on a circle, spaced around it."""
+    import math
+    import marks
+    ov = {"geo": [0.0, 36.0], "r": 0.2, "flags": ["ES"] * 5}
+
+    def cam(lon, lat):
+        return (lon * 800 + 400, (36 - lat) * 800 + 200)
+    pts = marks.flag_ring_xy(ov, cam)
+    cx = sum(p[0] for p in pts) / len(pts)
+    cy = sum(p[1] for p in pts) / len(pts)
+    rs = [math.hypot(p[0] - cx, p[1] - cy) for p in pts]
+    angs = [math.atan2(p[1] - cy, p[0] - cx) for p in pts]
+    span = max(angs) - min(angs)
+    ok = max(rs) - min(rs) < 0.2 * max(rs) and span > 2.0 and len(pts) == 5
+    return {"gate": "FLAG_RING", "ok": bool(ok), "n": len(pts),
+            "radius_spread": round(max(rs) - min(rs), 1),
+            "limit": "flag_ring places every flag on one circle, around the centre"}
+
+
+def gate_ballot(story, tl=None, cam_obj=None):
+    """The tick is not there when the boxes appear. It draws on later."""
+    import marks
+    ov = {"rows": [{"text": "UK", "check": True}], "dur": 1.0}
+    early = marks.ballot_checked(ov, 0.1, 0.0)
+    late = marks.ballot_checked(ov, 0.95, 0.0)
+    ok = (not early) and late
+    return {"gate": "BALLOT", "ok": bool(ok), "early": early, "late": late,
+            "limit": "a checked ballot row draws its tick after the box"}
+
+
+def gate_caliper_mark(story, tl=None, cam_obj=None):
+    """A caliper is a bracket with both readings, not a single rotated label."""
+    import numpy as np
+    from PIL import Image, ImageDraw
+    import comp
+    fr = Image.new("RGBA", (comp.W, comp.H), (0, 0, 0, 0))
+
+    class C:
+        def __call__(self, lon, lat):
+            return (400 + lon * 40, 700 - lat * 40)
+    ov = {"pts": [[0, 0], [4, 0.4]], "text": "1.16 mi", "sub": "1.87 km",
+          "caliper": True, "col": [255, 214, 40], "fs": 42}
+    comp.draw_measure(fr, ov, C(), 1.0, 0.0, 2.0, 1.0)
+    a = np.asarray(fr)
+    ink = int((a[:, :, 3] > 40).sum())
+    ok = ink > 400
+    return {"gate": "CALIPER", "ok": bool(ok), "ink": ink,
+            "limit": "a caliper draws the bracket and both readings"}
+
+
 def gates(story, tl, cam_obj):
     return [
         gate_count_ease(story, tl, cam_obj),
@@ -249,4 +347,10 @@ def gates(story, tl, cam_obj):
         gate_route_rider(story, tl, cam_obj),
         gate_infra_draw(story, tl, cam_obj),
         gate_stage_persist(story, tl, cam_obj),
+        gate_hatch(story, tl, cam_obj),
+        gate_ban(story, tl, cam_obj),
+        gate_timer(story, tl, cam_obj),
+        gate_flag_ring(story, tl, cam_obj),
+        gate_ballot(story, tl, cam_obj),
+        gate_caliper_mark(story, tl, cam_obj),
     ]

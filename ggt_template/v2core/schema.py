@@ -20,6 +20,7 @@ TEXT_KINDS = {"wordmark", "label", "display", "chip", "number", "capital", "quot
 KINDS = TEXT_KINDS | {
     "flag_card", "hex_badge", "prop", "blast", "eyes", "crowd", "route", "measure",
     "danger", "flash", "inset", "archive", "pulse", "gauge",
+    "pin", "timer", "ban", "ring", "flag_ring", "ballot",
 }
 PLATE_STATES = {"sat", "night", "pastel", "flash", "inverse", "satellite",
                 "blueprint", "sepia", "dark"}
@@ -153,6 +154,16 @@ def validate(story: dict, total: float | None = None) -> dict:
                 err("E_OV_PULSE", op, "pulse needs geo [lon,lat] or pos")
             if k == "flag_card" and not ov.get("flag"):
                 err("E_OV_FLAG", op, "flag_card needs `flag`")
+            if k == "pin" and not (ov.get("geo") or ov.get("pos")):
+                err("E_OV_PIN", op, "pin needs geo or pos")
+            if k == "timer" and ov.get("to") is None:
+                err("E_OV_TIMER", op, "timer needs `to` (the value it counts up to)")
+            if k == "ring" and not ov.get("geo"):
+                err("E_OV_RING", op, "ring needs geo [lon, lat] and r (degrees)")
+            if k == "flag_ring" and not (ov.get("geo") and ov.get("flags")):
+                err("E_OV_FLAG_RING", op, "flag_ring needs geo and flags")
+            if k == "ballot" and not ov.get("rows"):
+                err("E_OV_BALLOT", op, "ballot needs rows [{text, check}]")
             a, b = ov.get("a", 0), ov.get("b")
             if _num(a, -15, 600) is None:
                 err("E_OV_A", op, "a must be seconds from the beat start")

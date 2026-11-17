@@ -585,7 +585,7 @@ def pass_persist(story, tl, log):
 
 # ship-like icons that must not be drawn on land even without an explicit sea flag
 SEA_ICONS = {"warship", "container_ship", "cruise_ship", "tanker", "carrier",
-             "submarine", "landing_craft"}
+             "submarine", "landing_craft", "sail"}
 
 
 def wants_sea(ov):

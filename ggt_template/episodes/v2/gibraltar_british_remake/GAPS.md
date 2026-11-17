@@ -1,23 +1,23 @@
 # Gaps — why Gibraltar is British
 
-Reference: GeoGlobeTales `oGrW_SVy-UI` (about 101 s). Ours is a 36 s silent remake.
-Compare sheet: `compare.jpg`. The reference half is an `ffmpeg -ss` frame from `ref_oGrW_SVy-UI.mp4` (the file stays out of git). The timed list is `SHOTS.md`.
+Reference: `ref_oGrW_SVy-UI.mp4`, 100.82 s. Shot list: `SHOTS.md`.
+Compare sheet: `compare.jpg` (6 pairs). Each left frame is `ffmpeg -ss` from that file. The video is not in git. Ours is about 26 s, silent.
 
-## What now matches
+## What lines up
 
-- Spain eases in orange on the opening dive, with the name in the clear part of the country.
-- The rock gets a dashed ring, a red fill and a 3D British flag that enters beside it and is carried through later beats (`persist`) without bouncing again.
-- A Spanish flag and a white arrow enter on the next beat, in the sea, not on top of the type.
-- 1704 and 1713 count up. The plate steps to sepia for the treaty beat.
-- A cased lane with chevrons draws through the strait. A warship rides it and is pushed off the land (`sea` + `shove_sprite`). A caliper marks 14 km.
-- The siege beat draws a second arc in the bay and rides another ship along it. The rock fill is still up.
+- Spain is an orange hatch with the name in the clear middle of the country.
+- A white dashed circle sits on the rock, with “British Overseas Territories” on it and a British flag beside it.
+- Spain’s flag and Britain’s flag are on opposite sides of the strait.
+- A drawn sailing ship sits in the water, off the land.
+- Spanish flags ring a British flag, under “Great Siege of Gibraltar”.
+- A ballot reveals: UK checked, Spain empty, `99%` underneath.
 
-## Still wrong
+## Still off
 
-- No portrait cutaways, no palace interior, no cartoon eyes, no “last will”. Those are the reference’s middle act and we do not have licensed paintings for them.
-- The ship is the 3D warship bake, not a fleet of sailing ships with flags. There is no galleon in `assets/props3d`.
-- The rock fill is a hand outline. Natural Earth’s Gibraltar ring is five points and drew as a wedge; the hand outline still sits a little off the photographic peninsula, and the close plate’s land mask cuts the coast into straight edges.
-- No curved “British overseas territory” label, no 99% / 300-years figure, no row of siege flags.
-- The 14 km label collides with the lane. `measure` offsets the words, and on this framing that is not enough.
-- Close shots of the rock use `gib_rock` (Sentinel-2 z12) only when the frame fits inside it. The approach shot is `gib_strait` (Blue Marble z8) and is soft next to the reference.
-- Narration is timed by hand. No voice track, so the mix gates are not run.
+- The rock’s red fill is a hand outline. It still misses the photographic peninsula and the runway. The close plate’s coast is a hard mask edge.
+- The circle’s caption is a straight line on the lower arc, not letters bent around the circle. There is no white arrow from the label.
+- The ship is a drawn side view, one hull. The reference at 62 s is a larger galleon entering from the right, and at 67 s a fleet. There is no galleon bake; `sail` is drawn in `marks.py` so a Fluent sailboat is not used as a map prop.
+- The siege ring has no dashed red-white halo and no `(1779–1783)`.
+- The ballot has no hand and no paper. The boxes, the tick and `99%` are the reveal.
+- No parchment `1700`, no Charles II interior, no cartoon eyes, no empire map. Those need paintings we do not have.
+- No voice mix, so the audio QC gates are not run.

@@ -218,4 +218,22 @@ A prop, a route and a fill each have an entrance, a hold and an exit. These fiel
 
 Paint order is line, then props, then the rider, then type, so a route cannot cover the label that names it.
 
+## Marks (`v2core/marks.py`)
+
+| kind / field | What it draws |
+|---|---|
+| `fills[].hatch` | Diagonal stripes clipped to the region. `rim` is a glowing coast. |
+| `timer` | A chip that counts from `frm` to `to`. `geo` grows a stem down to the map. |
+| `pin` | A map pin at `geo`, optional `text`. |
+| `measure` + `caliper` | A bracket. `text` sits over `sub` (miles over kilometres). |
+| `ban` | `icon` with a red circle-slash drawn across it. |
+| `ring` | Dashed circle at `geo`, radius `r` in degrees. `text` sits on the lower arc. |
+| `flag_ring` | `flags` spaced around `geo`. `center` is the flag in the middle. They light in order. |
+| `ballot` | `rows: [{text, check}]`. The tick draws on after the box. `text` can count (`99%`). |
+| `prop` `icon: "sail"` | A drawn sailing ship. It is not a Fluent emoji. |
+
+`route.style: "barber"` lays a white ribbon under the coloured dashes.
+
+QC: `HATCH_FILL`, `BAN_MARK`, `TIMER_CHIP`, `FLAG_RING`, `BALLOT`, `CALIPER` in `stage_qc.py`.
+
 QC (`v2core/stage_qc.py`, called from `qc_v2.main`): `COUNT_EASE`, `SEA_CLEAR`, `ROUTE_RIDER`, `INFRA_DRAW`, `STAGE_PERSIST`.
