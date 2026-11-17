@@ -1,31 +1,37 @@
 # Gaps — Dingo Fence remake
 
-Chile stays paused. This episode is the one being matched to the reference.
+Chile stays paused. This episode uses the illustrated cutouts in `assets/illustrated/`, not the lit-mesh bakes.
 
-Captions are the reference's own lines, small and white, lower middle. The camera is the reference's framing: south-up at 0 s, the wide north-up view from 3 s, the glass at 8 s, the count and the three states, the silhouette, the blueprint, the parchment coast, the zoom-blur, and the dingoes-west / sheep-east close.
+Captions are the reference lines, including "added a lot more variety" at 41 s.
 
-`FRAME_MATCH` downscales each pair to 64×114. Map pairs are scored on land-mask IoU (threshold 0.70) and edge-map correlation. The loupe, blueprint, parchment and blur pairs are edge-only. The numbers are printed on `compare.jpg`.
+## FRAME_MATCH
 
-The satellite plate is a flat mercator. Land-mask IoU on the rendered pairs: 0 s 0.65, 3 s 0.67, 14 s 0.53, 16 s 0.29, 22 s 0.52, 60 s 0.57. The wide frames put the continents in the same place; the miss that keeps them under 0.70 is the coastline at 64×114, plus the reference's fence, count and silhouette, which the plate does not have. Edge correlation on the non-map pairs is 0.05–0.22. Those frames were judged by eye against the stills.
+Land-mask IoU at 64×114, and the coast-outline overlay in `frame_match/` (red = reference coast, cyan = ours, white = both).
 
-## What the pairs are
+| t | IoU | coast median | note |
+|---|---|---|---|
+| 0 | 0.65 | 1.0 px | rim-only |
+| 3 | 0.67 | 1.0 px | rim-only |
+| 14 | 0.53 | 1.0 px | rim-only. The reference count and fence punch holes the mask treats as not-land. |
+| 16 | 0.27 | 3.0 px | The white state wash is pale blue-grey, so the mask drops those states. The overlay's extra cyan is that missing wash, not a second continent. |
+| 22 | 0.54 | 3.0 px | Same class of hole: the blue fence and the silhouette. The continent outline otherwise sits on the reference. |
+| 60 | 0.57 | 1.4 px | rim-only |
 
-- 0 s south-up, Antarctica white at the top, Australia, Southeast Asia below. No caption.
-- 3 s the same view turned upright. Australia in the lower half, Asia above, no country label. Caption "that's better".
-- 8 s a magnifying glass with a black handle and a hand, red dirt and a fence stroke inside, a white arrow. Caption "That's a fence".
-- 14 s wide, live count "2,927 km (1,819 mi)", blue fence. Caption "five and a half".
-- 16 s "5,614 km (3,488 mi)", the three states washed white. Caption "three Australian states".
-- 22 s a black dingo silhouette on the wide map. Caption "this guy".
-- 28 s blueprint grid, standing dingo above a treadmill. Caption "speeds of up to".
-- 32 s the same grid, a reaching dingo and a kangaroo with both eyes. Caption "were kangaroos".
-- 41 s parchment east coast, sheep, two settlers, a ship. Caption "And that".
-- 46 s the same coast with the settlers and traps. Caption "with traps".
-- 52 s a radial zoom-blur into the desert. Caption "In some places".
-- 60 s wide Australia, dingoes on the dry side, sheep on the green side. Caption "of Australia's".
+A zoomed-in wrong frame scores about 0.20, so these are not that miss. None of the map pairs clear 0.70. The coasts that both masks still draw are a pixel or two apart.
+
+## What the pairs show
+
+- 8 s: `hand_magnifier.png`, hand at the lower right, real satellite in the lens (red dirt), a thin track, a white arrow.
+- 16 s: Queensland, New South Wales and the fence line washed white, with the 5,614 km count. South Australia's polygon is in the story; on this framing it sits under the count.
+- 22 s: `dingo_silhouette.png`, about a tenth of the frame width, on the satellite.
+- 28 s: `dingo_standing.png` large over `treadmill.png` on the blueprint grid.
+- 32 s: `dingo_reaching.png` and `kangaroo.png`, large, on the same grid.
+- 41 s and 46 s: parchment coast, a flock of `sheep.png`, `settler_a`, `settler_b`, `ship.png`, and `trap.png`, with soft shadows.
+- 52 s: a strong radial zoom-blur into the desert.
+- 60 s: small `dingo_standing` on the dry side, `sheep.png` on the green side.
 
 ## Still short of the reference picture
 
-- The dingo, kangaroo, hand, settlers and sheep are lit Cycles bakes (tan coat, long snout, pointed ears, bushy tail; the kangaroo faces the camera with two eyes). They are not the channel's photo cutouts.
-- The glass interior is the satellite pushed toward red dirt. It is not the reference's sharp scrub texture.
-- The fence stroke is the hero line (thick, with a glow) rather than the reference's hairline.
-- Narration is silent. Supertonic was not available.
+- The lens satellite is the z9 fence plate. It is red dirt, and it is softer than the reference's sharp tracks.
+- The map fence is still the thick hero stroke. The line inside the lens is thin.
+- Narration is silent.

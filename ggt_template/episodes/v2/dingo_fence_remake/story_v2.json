@@ -260,39 +260,16 @@
    "overlays": [
     {
      "kind": "loupe",
+     "asset": "hand_magnifier",
      "geo": [
       145.6,
-      -26.4
+      -27.2
      ],
-     "hd": 2.2,
-     "zoom": 4.2,
-     "r": 0.46,
-     "pos": [
-      0.5,
-      0.4
-     ],
-     "desert": true,
-     "arrow": true,
-     "hand": true,
-     "line": [
-      [
-       143.4,
-       -26.45
-      ],
-      [
-       147.6,
-       -26.35
-      ]
-     ],
-     "line_bed": [
-      150,
-      96,
-      48
-     ],
-     "line_ink": [
-      236,
-      206,
-      150
+     "hd": 0.32,
+     "scale": 1.08,
+     "hand_pos": [
+      0.76,
+      0.91
      ],
      "a": 0.15,
      "b": 3.8
@@ -3756,15 +3733,15 @@
     "moves": [
      [
       0.0,
-      138.0,
-      -28.0,
-      150.0
+      140.0,
+      -24.0,
+      78.0
      ],
      [
       2.2,
-      138.0,
-      -28.0,
-      150.0
+      141.0,
+      -25.0,
+      74.0
      ]
     ]
    },
@@ -3773,29 +3750,29 @@
     "fills": [
      {
       "region": "Australia|Queensland",
-      "col": "#F4F7FB",
-      "a": 0.05,
+      "col": "#FFFFFF",
+      "a": 0.0,
       "b": 3.8,
-      "alpha": 0.55,
-      "ease": 0.35,
+      "alpha": 0.78,
+      "ease": 0.12,
       "why": "Queensland under the fence"
      },
      {
       "region": "Australia|New South Wales",
-      "col": "#F4F7FB",
-      "a": 0.15,
+      "col": "#FFFFFF",
+      "a": 0.05,
       "b": 3.8,
-      "alpha": 0.55,
-      "ease": 0.35,
+      "alpha": 0.78,
+      "ease": 0.12,
       "why": "New South Wales under the fence"
      },
      {
       "region": "Australia|South Australia",
-      "col": "#F4F7FB",
-      "a": 0.25,
+      "col": "#FFFFFF",
+      "a": 0.08,
       "b": 3.8,
-      "alpha": 0.5,
-      "ease": 0.35,
+      "alpha": 0.74,
+      "ease": 0.12,
       "why": "South Australia under the fence"
      }
     ]
@@ -3918,16 +3895,15 @@
     },
     {
      "kind": "prop",
-     "icon": "dingo",
+     "icon": "dingo_silhouette",
      "id": "dingo_sil",
      "why": "this guy",
-     "h": 0.13,
+     "h": 0.11,
      "geo": [
-      141.2,
-      -28.6
+      141.0,
+      -27.4
      ],
-     "silhouette": true,
-     "arrow": true,
+     "no_shadow": true,
      "static": true,
      "a": 1.55,
      "b": 4.0
@@ -3998,13 +3974,13 @@
    "overlays": [
     {
      "kind": "prop",
-     "icon": "dingo",
+     "icon": "dingo_standing",
      "id": "dingo_stand",
      "why": "It's a wild dog",
-     "h": 0.42,
+     "h": 0.54,
      "pos": [
       0.5,
-      0.3
+      0.28
      ],
      "allow_screen": true,
      "sticker": true,
@@ -4016,10 +3992,10 @@
      "icon": "treadmill",
      "id": "tread",
      "why": "speeds of up to",
-     "h": 0.15,
+     "h": 0.1,
      "pos": [
       0.5,
-      0.56
+      0.54
      ],
      "allow_screen": true,
      "sticker": true,
@@ -4028,13 +4004,13 @@
     },
     {
      "kind": "prop",
-     "icon": "dingo_run",
+     "icon": "dingo_reaching",
      "id": "dingo_run",
      "why": "were kangaroos",
-     "h": 0.32,
+     "h": 0.22,
      "pos": [
-      0.24,
-      0.46
+      0.26,
+      0.52
      ],
      "allow_screen": true,
      "sticker": true,
@@ -4046,10 +4022,10 @@
      "icon": "kangaroo",
      "id": "roo",
      "why": "were kangaroos",
-     "h": 0.5,
+     "h": 0.46,
      "pos": [
-      0.68,
-      0.44
+      0.64,
+      0.46
      ],
      "allow_screen": true,
      "sticker": true,
@@ -4061,7 +4037,7 @@
   {
    "id": "b08_coast",
    "role": "setup",
-   "say": "Europeans arrived something new And that to the dingo's menu weren't happy",
+   "say": "Europeans arrived something new And that added a lot more variety weren't happy",
    "t_hint": [
     36.0,
     45.6
@@ -4080,8 +4056,8 @@
      "cap": "And that"
     },
     {
-     "say": "to the dingo's menu",
-     "cap": "to the dingo's menu"
+     "say": "added a lot more variety",
+     "cap": "added a lot more variety"
     },
     {
      "say": "weren't happy",
@@ -4119,24 +4095,26 @@
     {
      "kind": "crowd",
      "icon": "sheep",
-     "n": 10,
+     "n": 9,
      "rows": 4,
-     "fig_h": 0.065,
+     "fig_h": 0.07,
+     "vary": 0.35,
+     "spread": 1.15,
      "pos": [
-      0.34,
-      0.46
+      0.28,
+      0.44
      ],
      "a": 0.2,
      "b": 9.4
     },
     {
      "kind": "prop",
-     "icon": "settler",
+     "icon": "settler_a",
      "id": "settler_a",
      "why": "Europeans arrived",
-     "h": 0.18,
+     "h": 0.16,
      "pos": [
-      0.52,
+      0.36,
       0.5
      ],
      "allow_screen": true,
@@ -4145,13 +4123,13 @@
     },
     {
      "kind": "prop",
-     "icon": "settler",
+     "icon": "settler_b",
      "id": "settler_b",
      "why": "Europeans arrived",
-     "h": 0.16,
+     "h": 0.15,
      "pos": [
-      0.6,
-      0.38
+      0.44,
+      0.36
      ],
      "allow_screen": true,
      "a": 0.45,
@@ -4159,13 +4137,13 @@
     },
     {
      "kind": "prop",
-     "icon": "galleon",
+     "icon": "ship",
      "id": "ships",
      "why": "Europeans arrived",
-     "h": 0.22,
+     "h": 0.16,
      "pos": [
       0.82,
-      0.64
+      0.66
      ],
      "allow_screen": true,
      "a": 0.4,
@@ -4215,13 +4193,13 @@
    "overlays": [
     {
      "kind": "prop",
-     "icon": "settler",
+     "icon": "settler_a",
      "id": "settler_c",
      "why": "with traps",
-     "h": 0.2,
+     "h": 0.18,
      "pos": [
-      0.46,
-      0.48
+      0.36,
+      0.5
      ],
      "allow_screen": true,
      "a": 0.05,
@@ -4229,12 +4207,12 @@
     },
     {
      "kind": "prop",
-     "icon": "settler",
+     "icon": "settler_b",
      "id": "settler_d",
      "why": "with traps",
-     "h": 0.17,
+     "h": 0.16,
      "pos": [
-      0.56,
+      0.44,
       0.36
      ],
      "allow_screen": true,
@@ -4242,30 +4220,17 @@
      "b": 5.6
     },
     {
-     "kind": "prop",
-     "icon": "trap",
-     "id": "trap_a",
-     "why": "with traps",
-     "h": 0.09,
-     "pos": [
-      0.28,
-      0.4
-     ],
-     "allow_screen": true,
-     "a": 0.2,
-     "b": 5.6
-    },
-    {
      "kind": "crowd",
      "icon": "trap",
      "n": 2,
      "rows": 1,
-     "fig_h": 0.07,
+     "fig_h": 0.065,
+     "spread": 1.5,
      "pos": [
-      0.22,
-      0.46
+      0.24,
+      0.4
      ],
-     "a": 0.25,
+     "a": 0.2,
      "b": 5.6
     }
    ]
@@ -4292,16 +4257,16 @@
     "moves": [
      [
       0.0,
-      141.5,
-      -25.2,
-      8.0,
+      141.2,
+      -25.0,
+      5.5,
       "hard"
      ],
      [
-      1.8,
-      141.8,
-      -25.4,
-      4.5
+      1.6,
+      141.4,
+      -25.2,
+      3.2
      ]
     ]
    },
@@ -4312,10 +4277,10 @@
    "overlays": [
     {
      "kind": "zoomblur",
-     "strength": 0.88,
+     "strength": 0.94,
      "pos": [
       0.5,
-      0.46
+      0.48
      ],
      "a": 0.0,
      "b": 4.3
@@ -7747,26 +7712,28 @@
     },
     {
      "kind": "crowd",
-     "icon": "dingo",
+     "icon": "dingo_standing",
      "n": 12,
      "rows": 4,
-     "fig_h": 0.048,
+     "fig_h": 0.032,
+     "spread": 1.35,
      "geo": [
-      124.5,
-      -24.5
+      124.0,
+      -24.0
      ],
      "a": 0.15,
      "b": 6.2
     },
     {
      "kind": "crowd",
-     "icon": "dingo",
+     "icon": "dingo_standing",
      "n": 8,
      "rows": 3,
-     "fig_h": 0.046,
+     "fig_h": 0.03,
+     "spread": 1.3,
      "geo": [
-      132.0,
-      -27.5
+      131.5,
+      -28.0
      ],
      "a": 0.25,
      "b": 6.2
@@ -7776,10 +7743,11 @@
      "icon": "sheep",
      "n": 12,
      "rows": 4,
-     "fig_h": 0.046,
+     "fig_h": 0.03,
+     "spread": 1.25,
      "geo": [
-      146.5,
-      -28.5
+      146.2,
+      -28.2
      ],
      "a": 0.2,
      "b": 6.2
@@ -7789,10 +7757,11 @@
      "icon": "sheep",
      "n": 8,
      "rows": 3,
-     "fig_h": 0.044,
+     "fig_h": 0.028,
+     "spread": 1.25,
      "geo": [
-      149.5,
-      -33.0
+      149.8,
+      -32.8
      ],
      "a": 0.3,
      "b": 6.2

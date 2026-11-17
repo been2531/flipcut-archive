@@ -2549,6 +2549,10 @@ def draw_overlays(items, fr, cam, t):
             yaw = int(ov.get("yaw", 0) or 0)
             if ic == "swords":
                 spr = glyph_swords(int(h_px))
+            elif premium_props.illustrated_file(ic):
+                spr = premium_props.illustrated_sprite(
+                    ic, int(h_px), shadow=not ov.get("no_shadow", False),
+                    sticker=bool(ov.get("sticker")))
             elif premium_props.path(ic, yaw):
                 # curated PBR bake / Fluent 3D: natural colour, contact shadow
                 spr = premium_props.sprite(ic, int(h_px), yaw)
@@ -2779,12 +2783,15 @@ def crowd_figures(ov, x, y):
         k = min(per_row, n - len(out))
         if k <= 0:
             break
-        step = pw * sc * 1.18
+        spread = float(ov.get("spread") or 1.0)
+        vary = float(ov.get("vary") or 0.0)
+        step = pw * sc * 1.18 * spread
         for i in range(k):
+            jig = 1.0 + vary * rng.uniform(-1.0, 1.0)
             fx = x + (i - (k - 1) / 2) * step + (step * 0.5 if depth % 2 else 0.0) \
                 + rng.uniform(-pw * 0.08, pw * 0.08)
-            fy = y - depth * ph * 0.88 + rng.uniform(-ph * 0.03, ph * 0.03)
-            h_c = ph * sc if ic is not None else ph * sc / _FIG_H
+            fy = y - depth * ph * 0.88 * spread + rng.uniform(-ph * 0.03, ph * 0.03)
+            h_c = (ph * sc if ic is not None else ph * sc / _FIG_H) * jig
             bw, bh = pw * sc, ph * sc
             box = (fx - bw / 2, fy - bh / 2, fx + bw / 2, fy + bh / 2)
             out.append((fx, fy, h_c, depth, box))
@@ -2808,7 +2815,9 @@ def crowd_icon(ov, ph):
     hit = _CROWD_ICON.get(key)
     if hit is not None:
         return hit
-    if premium_props.path(ic, int(ov.get("yaw", 0) or 0)):
+    if premium_props.illustrated_file(ic):
+        im = premium_props.illustrated_sprite(ic, int(ph), shadow=True, sticker=False)
+    elif premium_props.path(ic, int(ov.get("yaw", 0) or 0)):
         # curated bake (people / fleet / tanks) at the crowd's figure height
         im = premium_props.sprite(ic, int(ph), int(ov.get("yaw", 0) or 0))
     elif ic.startswith("art:"):
@@ -2829,7 +2838,7 @@ def crowd_icon(ov, ph):
             if ic.startswith("model:") and int(ov.get("yaw", 0) or 0) in (45, 90):
                 k *= 0.62                      # long hulls: height ~ 0.62 of a person slot
             im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.LANCZOS)
-    if im is not None:
+    if im is not None and not premium_props.illustrated_file(ic):
         # dark contact rim so repeated sprites stay separate on any plate
         rim_a = im.getchannel("A").filter(ImageFilter.MaxFilter(5)).point(lambda v: int(v * 0.55))
         out = Image.new("RGBA", (im.width + 8, im.height + 8), (10, 10, 12, 0))

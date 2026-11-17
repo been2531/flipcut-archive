@@ -129,8 +129,39 @@ def draw_pathtext(fr, ov, cam, al):
     return 1
 
 
+def _lens_hole(im):
+    """(cx, cy, r) of the transparent disc inside an illustrated magnifier.
+
+    The background transparency touches the picture edge. The lens is the
+    transparent region that does not.
+    """
+    import numpy as np
+    from scipy import ndimage
+
+    a = np.asarray(im.getchannel("A"))
+    lab, n = ndimage.label(a < 16)
+    h, w = a.shape
+    touch = set(np.unique(lab[0, :])) | set(np.unique(lab[-1, :]))
+    touch |= set(np.unique(lab[:, 0])) | set(np.unique(lab[:, -1]))
+    best = None
+    for i in range(1, n + 1):
+        if i in touch:
+            continue
+        m = lab == i
+        area = int(m.sum())
+        if best is None or area > best[0]:
+            ys, xs = np.nonzero(m)
+            best = (area, float(xs.mean()), float(ys.mean()),
+                    float(np.sqrt(area / np.pi)))
+    if best is None:
+        return w * 0.5, h * 0.35, min(w, h) * 0.28
+    return best[1], best[2], best[3]
+
+
 def draw_loupe(fr, ov, al):
     """A magnifying glass. The disc is a tighter plate, not a blur of this frame."""
+    if ov.get("asset"):
+        return _draw_asset_loupe(fr, ov, al)
     from PIL import Image, ImageDraw, ImageFilter
 
     from modules.core import Cam
@@ -233,6 +264,76 @@ def draw_loupe(fr, ov, al):
     return 1
 
 
+def _draw_asset_loupe(fr, ov, al):
+    """Illustrated glass: the lens hole is real satellite, the rim and hand are the cutout."""
+    from PIL import Image, ImageDraw
+
+    from modules.core import Cam
+    import plate as plate_mod
+    import premium_props
+    from gv2 import H, W
+
+    src_im = Image.open(premium_props.illustrated_file(ov["asset"])).convert("RGBA")
+    hx, hy, hr = _lens_hole(src_im)
+    scale = float(ov.get("scale", 1.05))
+    glass = src_im.resize((max(1, int(src_im.width * scale)),
+                           max(1, int(src_im.height * scale))), Image.LANCZOS)
+    hx, hy, hr = hx * scale, hy * scale, hr * scale
+    # the hand sits in the lower part of the cutout; anchor that point
+    hand = ov.get("hand_pos") or [0.72, 0.90]
+    # opaque mass in the bottom quarter is the hand
+    import numpy as np
+    aa = np.asarray(src_im.getchannel("A"))
+    ys, xs = np.nonzero(aa > 140)
+    low = ys > aa.shape[0] * 0.72
+    ys, xs = ys[low], xs[low]
+    if len(xs):
+        ax, ay = float(xs.mean()) * scale, float(ys.mean()) * scale
+    else:
+        ax, ay = glass.width * 0.62, glass.height * 0.88
+    ox = int(float(hand[0]) * W - ax)
+    oy = int(float(hand[1]) * H - ay)
+    geo = ov.get("geo") or [148.6, -26.5]
+    hd = float(ov.get("hd", 0.55))
+    tight = Cam(float(geo[0]), float(geo[1]), max(0.25, hd))
+    sat = plate_mod.crop(tight).convert("RGBA")
+    side = int(min(sat.size) * 0.62)
+    cx0, cy0 = sat.width // 2, sat.height // 2
+    sat = sat.crop((cx0 - side // 2, cy0 - side // 2, cx0 + side // 2, cy0 + side // 2))
+    disc = int(hr * 2)
+    sat = sat.resize((disc, disc), Image.LANCZOS)
+    lay = Image.new("RGBA", fr.size, (0, 0, 0, 0))
+    mask = Image.new("L", (disc, disc), 0)
+    ImageDraw.Draw(mask).ellipse((1, 1, disc - 2, disc - 2), fill=255)
+    hole = Image.new("RGBA", (disc, disc), (0, 0, 0, 0))
+    hole.paste(sat, (0, 0), mask)
+    d = ImageDraw.Draw(hole)
+    # a thin track, not the hero stroke
+    y_line = int(disc * 0.52)
+    d.line([(int(disc * 0.08), y_line), (int(disc * 0.92), y_line)],
+           fill=(186, 148, 96, 255), width=3)
+    d.line([(int(disc * 0.08), y_line), (int(disc * 0.92), y_line)],
+           fill=(232, 214, 176, 255), width=1)
+    if ov.get("arrow", True):
+        ax2, ay2 = disc * 0.50, disc * 0.34
+        s = max(18, int(disc * 0.055))
+        d.polygon([(ax2, ay2 + s), (ax2 - s * 0.38, ay2 - s * 0.05),
+                   (ax2 - s * 0.14, ay2 - s * 0.05), (ax2 - s * 0.14, ay2 - s * 0.85),
+                   (ax2 + s * 0.14, ay2 - s * 0.85), (ax2 + s * 0.14, ay2 - s * 0.05),
+                   (ax2 + s * 0.38, ay2 - s * 0.05)], fill=(255, 255, 255, 255))
+    px, py = int(ox + hx - hr), int(oy + hy - hr)
+    lay.paste(hole, (px, py), hole)
+    # rim, handle and hand cover the hole's edge
+    tmp = Image.new("RGBA", fr.size, (0, 0, 0, 0))
+    tmp.paste(glass, (ox, oy), glass)
+    lay.alpha_composite(tmp)
+    if al < 0.999:
+        lay.putalpha(lay.getchannel("A").point(lambda v: int(v * al)))
+    fr.alpha_composite(lay)
+    TRACE.append({"kind": "loupe", "asset": ov.get("asset"), "hd": hd})
+    return 1
+
+
 def draw_zoomblur(fr, ov, al):
     """Radial zoom-blur of the frame already drawn. A transition, not a new plate."""
     import numpy as np
@@ -244,7 +345,7 @@ def draw_zoomblur(fr, ov, al):
     strength = float(ov.get("strength", 0.45)) * al
     acc = np.zeros_like(arr)
     yy, xx = np.mgrid[0:h, 0:w]
-    n = 10
+    n = 22
     for i in range(n):
         u = (i / (n - 1)) * strength
         ys = np.clip(((yy - cy) * (1 - u) + cy).astype(np.int32), 0, h - 1)
