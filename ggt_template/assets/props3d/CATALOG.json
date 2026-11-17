@@ -25,7 +25,8 @@
   },
   "original": {
    "road": "flat strip, the route line already does this",
-   "cable": "crude, the line device already does this"
+   "cable": "crude, the line device already does this",
+   "fighter_jet (build_map_primitives)": "primitive ellipsoid jet, replaced by the OpenGameArt CC0 F-15 bake"
   },
   "fluent": [
    "barber_pole",
@@ -56,7 +57,13 @@
    "fog": "flat emoji tile",
    "national_park": "flat emoji tile",
    "desert": "flat emoji tile",
-   "backpack": "cartoon pink; baked backpack kept"
+   "backpack": "cartoon pink; baked backpack kept",
+   "airplane": "emoji-style, weak next to baked models (replaced by airliner / helicopter / rocket bakes, 2026-11-17)",
+   "small_airplane": "emoji-style, weak next to baked models (replaced by airliner / helicopter / rocket bakes, 2026-11-17)",
+   "airplane_departure": "emoji-style, weak next to baked models (replaced by airliner / helicopter / rocket bakes, 2026-11-17)",
+   "airplane_arrival": "emoji-style, weak next to baked models (replaced by airliner / helicopter / rocket bakes, 2026-11-17)",
+   "helicopter": "emoji-style, weak next to baked models (replaced by airliner / helicopter / rocket bakes, 2026-11-17)",
+   "rocket": "emoji-style, weak next to baked models (replaced by airliner / helicopter / rocket bakes, 2026-11-17)"
   }
  },
  "props": {
@@ -642,13 +649,15 @@
     "assets/props3d/fighter_jet_y045.png",
     "assets/props3d/fighter_jet_y090.png"
    ],
-   "source": "GlobeFlip original (build_map_primitives.py)",
-   "source_url": null,
-   "author": "GlobeFlip",
+   "source_url": "https://opengameart.org/content/fighter-jets",
+   "model": "F-15 Eagle (pack object f15_eagle)",
+   "source": "OpenGameArt (Captain_Ahab_62 YSFlight jet packs)",
+   "author": "Captain_Ahab_62",
    "license": "CC0 1.0",
    "commercial_ok": true,
    "credit_required": false,
-   "bake": "bake_pbr.py + bake_post.py"
+   "attribution": "Captain_Ahab_62 (OpenGameArt) — CC0, courtesy credit requested",
+   "bake": "import_cc0.py (recolour to house palette) -> bake_pbr.py + bake_post.py"
   },
   "landing_craft": {
    "category": "ships",
@@ -1288,84 +1297,6 @@
    ],
    "source": "Microsoft Fluent Emoji (3D)",
    "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Train",
-   "author": "Microsoft",
-   "license": "MIT",
-   "commercial_ok": true,
-   "credit_required": false,
-   "bake": "as published (256 px 3D render)"
-  },
-  "fl:airplane": {
-   "category": "transport",
-   "files": [
-    "assets/icons/fluent3d/airplane.png"
-   ],
-   "source": "Microsoft Fluent Emoji (3D)",
-   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Airplane",
-   "author": "Microsoft",
-   "license": "MIT",
-   "commercial_ok": true,
-   "credit_required": false,
-   "bake": "as published (256 px 3D render)"
-  },
-  "fl:airplane_departure": {
-   "category": "transport",
-   "files": [
-    "assets/icons/fluent3d/airplane_departure.png"
-   ],
-   "source": "Microsoft Fluent Emoji (3D)",
-   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Airplane departure",
-   "author": "Microsoft",
-   "license": "MIT",
-   "commercial_ok": true,
-   "credit_required": false,
-   "bake": "as published (256 px 3D render)"
-  },
-  "fl:airplane_arrival": {
-   "category": "transport",
-   "files": [
-    "assets/icons/fluent3d/airplane_arrival.png"
-   ],
-   "source": "Microsoft Fluent Emoji (3D)",
-   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Airplane arrival",
-   "author": "Microsoft",
-   "license": "MIT",
-   "commercial_ok": true,
-   "credit_required": false,
-   "bake": "as published (256 px 3D render)"
-  },
-  "fl:small_airplane": {
-   "category": "transport",
-   "files": [
-    "assets/icons/fluent3d/small_airplane.png"
-   ],
-   "source": "Microsoft Fluent Emoji (3D)",
-   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Small airplane",
-   "author": "Microsoft",
-   "license": "MIT",
-   "commercial_ok": true,
-   "credit_required": false,
-   "bake": "as published (256 px 3D render)"
-  },
-  "fl:helicopter": {
-   "category": "transport",
-   "files": [
-    "assets/icons/fluent3d/helicopter.png"
-   ],
-   "source": "Microsoft Fluent Emoji (3D)",
-   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Helicopter",
-   "author": "Microsoft",
-   "license": "MIT",
-   "commercial_ok": true,
-   "credit_required": false,
-   "bake": "as published (256 px 3D render)"
-  },
-  "fl:rocket": {
-   "category": "transport",
-   "files": [
-    "assets/icons/fluent3d/rocket.png"
-   ],
-   "source": "Microsoft Fluent Emoji (3D)",
-   "source_url": "https://github.com/microsoft/fluentui-emoji/tree/main/assets/Rocket",
    "author": "Microsoft",
    "license": "MIT",
    "commercial_ok": true,
@@ -3126,6 +3057,136 @@
    "commercial_ok": true,
    "credit_required": false,
    "bake": "as published (256 px 3D render)"
+  },
+  "jet_f86": {
+   "category": "aircraft",
+   "files": [
+    "assets/props3d/jet_f86.png",
+    "assets/props3d/jet_f86_y045.png",
+    "assets/props3d/jet_f86_y090.png"
+   ],
+   "source_url": "https://opengameart.org/content/fighter-jets",
+   "model": "F-86 Sabre (Korean War era, US)",
+   "source": "OpenGameArt (Captain_Ahab_62 YSFlight jet packs)",
+   "author": "Captain_Ahab_62",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "attribution": "Captain_Ahab_62 (OpenGameArt) — CC0, courtesy credit requested",
+   "bake": "import_cc0.py (recolour to house palette) -> bake_pbr.py + bake_post.py"
+  },
+  "jet_mig15": {
+   "category": "aircraft",
+   "files": [
+    "assets/props3d/jet_mig15.png",
+    "assets/props3d/jet_mig15_y045.png",
+    "assets/props3d/jet_mig15_y090.png"
+   ],
+   "source_url": "https://opengameart.org/content/adversary-aircraft",
+   "model": "MiG-15 (Korean War era, Soviet/Chinese/NK)",
+   "source": "OpenGameArt (Captain_Ahab_62 YSFlight jet packs)",
+   "author": "Captain_Ahab_62",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "attribution": "Captain_Ahab_62 (OpenGameArt) — CC0, courtesy credit requested",
+   "bake": "import_cc0.py (recolour to house palette) -> bake_pbr.py + bake_post.py"
+  },
+  "rocket": {
+   "category": "aircraft",
+   "files": [
+    "assets/props3d/rocket.png",
+    "assets/props3d/rocket_y045.png",
+    "assets/props3d/rocket_y090.png"
+   ],
+   "source": "NASA 3D Resources",
+   "source_url": "https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Saturn%20V",
+   "author": "NASA",
+   "license": "NASA media usage guidelines (public domain, no endorsement implied)",
+   "commercial_ok": true,
+   "credit_required": false,
+   "model": "Saturn V",
+   "bake": "import_cc0.py -> bake_pbr.py + bake_post.py"
+  },
+  "airliner": {
+   "category": "aircraft",
+   "files": [
+    "assets/props3d/airliner.png",
+    "assets/props3d/airliner_y045.png",
+    "assets/props3d/airliner_y090.png"
+   ],
+   "model": "twin-engine airliner",
+   "source": "GlobeFlip original (build_aircraft.py)",
+   "source_url": null,
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_aircraft.py -> bake_pbr.py + bake_post.py (house palette, AgX, key upper-left, contact shadow)"
+  },
+  "bomber_b29": {
+   "category": "aircraft",
+   "files": [
+    "assets/props3d/bomber_b29.png",
+    "assets/props3d/bomber_b29_y045.png",
+    "assets/props3d/bomber_b29_y090.png"
+   ],
+   "model": "B-29 Superfortress style four-engine bomber (Korean War era)",
+   "source": "GlobeFlip original (build_aircraft.py)",
+   "source_url": null,
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_aircraft.py -> bake_pbr.py + bake_post.py (house palette, AgX, key upper-left, contact shadow)"
+  },
+  "helicopter": {
+   "category": "aircraft",
+   "files": [
+    "assets/props3d/helicopter.png",
+    "assets/props3d/helicopter_y045.png",
+    "assets/props3d/helicopter_y090.png"
+   ],
+   "model": "UH-1 style utility helicopter, olive drab",
+   "source": "GlobeFlip original (build_aircraft.py)",
+   "source_url": null,
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_aircraft.py -> bake_pbr.py + bake_post.py (house palette, AgX, key upper-left, contact shadow)"
+  },
+  "ballistic_missile": {
+   "category": "military",
+   "files": [
+    "assets/props3d/ballistic_missile.png",
+    "assets/props3d/ballistic_missile_y045.png",
+    "assets/props3d/ballistic_missile_y090.png"
+   ],
+   "model": "Scud/Redstone style ballistic missile on pad",
+   "source": "GlobeFlip original (build_aircraft.py)",
+   "source_url": null,
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_aircraft.py -> bake_pbr.py + bake_post.py (house palette, AgX, key upper-left, contact shadow)"
+  },
+  "cruise_missile": {
+   "category": "military",
+   "files": [
+    "assets/props3d/cruise_missile.png",
+    "assets/props3d/cruise_missile_y045.png",
+    "assets/props3d/cruise_missile_y090.png"
+   ],
+   "model": "Tomahawk style cruise missile",
+   "source": "GlobeFlip original (build_aircraft.py)",
+   "source_url": null,
+   "author": "GlobeFlip",
+   "license": "CC0 1.0",
+   "commercial_ok": true,
+   "credit_required": false,
+   "bake": "build_aircraft.py -> bake_pbr.py + bake_post.py (house palette, AgX, key upper-left, contact shadow)"
   }
  }
 }
