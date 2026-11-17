@@ -644,6 +644,9 @@ def prop_white(name, h_px, col=WHITE):
 
 def flag_image(name, w_px):
     p = ROOT / "assets" / f"flag_{name}.png"
+    if not p.is_file():
+        # ISO-coded national flags live in assets/flags/<CC>.png (KR, KP, ...)
+        p = ROOT.parent / "assets" / "flags" / f"{str(name).upper()}.png"
     h = int(w_px * 0.6)
     if name == "uk":
         return _union_jack(w_px, h)

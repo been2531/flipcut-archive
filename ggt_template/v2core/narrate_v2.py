@@ -68,7 +68,9 @@ def main(ep: Path, speed: float | None = None, voice: str = "M1", force: bool = 
     story_p = ep / "story_v2.json"
     story = json.loads(story_p.read_text())
     af = story.get("audio_first") or {}
-    texts = [b["say"] for b in story["beats"]]
+    # `tts` (optional, per beat) is a pronunciation respelling with the same
+    # words as `say` (`Seoul` -> `Soul`); captions and alignment keep `say`.
+    texts = [b.get("tts") or b["say"] for b in story["beats"]]
     if speed is None:
         speed = float(af.get("speed") or 1.13)
     voice = af.get("voice") or voice

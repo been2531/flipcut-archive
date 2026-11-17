@@ -143,6 +143,46 @@ def whisper_words(wav: Path):
     return words, float(info.duration)
 
 
+_ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+         "fourteen fifteen sixteen seventeen eighteen nineteen").split()
+_TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def _num_words(n: int) -> list[str]:
+    """230 -> ['two', 'hundred', 'and', 'thirty']; 23 -> ['twentythree'] (the
+    norm of a hyphenated `twenty-three`)."""
+    if n < 20:
+        return [_ONES[n]]
+    if n < 100:
+        return [_TENS[n // 10] + (_ONES[n % 10] if n % 10 else "")]
+    if n < 1000:
+        out = [_ONES[n // 100], "hundred"]
+        return out + (["and"] + _num_words(n % 100) if n % 100 else [])
+    if n < 10000:
+        out = _num_words(n // 1000) + ["thousand"]
+        return out + (_num_words(n % 1000) if n % 1000 else [])
+    return [str(n)]
+
+
+def expand_heard_numbers(heard, known_norms):
+    """Whisper writes `230`; a story says `two hundred and thirty`. A digit token
+    the script never wrote is spelled out (timing split evenly) so the aligner can
+    match it, instead of the whole clause falling back to interpolation (Inchon:
+    `September 15.` stretched to 5.8 s because `230` matched nothing)."""
+    out = []
+    for h in heard:
+        nm = h["norm"]
+        if nm.isdigit() and nm not in known_norms and len(nm) <= 4:
+            ws = _num_words(int(nm))
+            step = (h["b"] - h["a"]) / len(ws)
+            for i, w in enumerate(ws):
+                out.append({"w": w, "norm": w, "a": h["a"] + i * step,
+                            "b": h["a"] + (i + 1) * step})
+        else:
+            out.append(h)
+    return out
+
+
 def main(story_path: str, takes_dir: str, out_dir: str, gap: float = 0.45,
          first: float = 0.10, tail: float = 0.40, target_total: float | None = 83.3):
     story = json.loads(Path(story_path).read_text())
@@ -184,8 +224,24 @@ def main(story_path: str, takes_dir: str, out_dir: str, gap: float = 0.45,
         toks = tokens(b["say"].replace(" — ", ", "))
         for k, tok in enumerate(toks):
             known.append({"w": tok, "norm": norm(tok), "beat": bi, "k": k})
+    kn = {k["norm"] for k in known}
+    heard = expand_heard_numbers(heard, kn)
     align = dp_align([k["norm"] for k in known], [h["norm"] for h in heard])
     hit = sum(1 for a in align if a is not None)
+    if hit < 0.9 * len(known):
+        # long-form decoding sometimes drops whole stretches (the same Inchon
+        # master gave 17, 141, 172 and 144 words on four runs). Each take is a
+        # clean short utterance, so transcribe takes one by one, offset them by
+        # their placement, and keep whichever alignment matched more words.
+        heard2 = []
+        for pl in placed:
+            ws, _d = whisper_words(Path(pl["wav"]))
+            heard2 += [dict(w, a=w["a"] + pl["a"], b=w["b"] + pl["a"]) for w in ws]
+        heard2 = expand_heard_numbers(heard2, kn)
+        align2 = dp_align([k["norm"] for k in known], [h["norm"] for h in heard2])
+        hit2 = sum(1 for a in align2 if a is not None)
+        if hit2 > hit:
+            heard, align, hit = heard2, align2, hit2
     # fill unmatched words by interpolation inside their beat window
     for bi, b in enumerate(beats):
         idxs = [i for i, k in enumerate(known) if k["beat"] == bi]

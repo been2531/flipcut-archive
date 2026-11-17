@@ -19,7 +19,7 @@ from pathlib import Path
 TEXT_KINDS = {"wordmark", "label", "display", "chip", "number", "capital", "quote"}
 KINDS = TEXT_KINDS | {
     "flag_card", "hex_badge", "prop", "blast", "eyes", "crowd", "route", "measure",
-    "danger", "flash", "inset", "archive",
+    "danger", "flash", "inset", "archive", "pulse", "gauge",
 }
 PLATE_STATES = {"sat", "night", "pastel", "flash", "inverse", "satellite",
                 "blueprint", "sepia", "dark"}
@@ -147,6 +147,10 @@ def validate(story: dict, total: float | None = None) -> dict:
                 err("E_OV_SRC", op, f"{k} needs `src` (a photo/still the bridge can resolve)")
             if k == "prop" and not ov.get("icon"):
                 err("E_OV_ICON", op, "prop needs `icon` (name, model:name or extrude:name)")
+            if k == "gauge" and not (isinstance(ov.get("rise"), list) and len(ov["rise"]) == 2):
+                err("E_OV_GAUGE", op, "gauge needs rise [from, to] (and max, unit)")
+            if k == "pulse" and not (ov.get("geo") or ov.get("pos")):
+                err("E_OV_PULSE", op, "pulse needs geo [lon,lat] or pos")
             if k == "flag_card" and not ov.get("flag"):
                 err("E_OV_FLAG", op, "flag_card needs `flag`")
             a, b = ov.get("a", 0), ov.get("b")

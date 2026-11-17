@@ -52,6 +52,8 @@ KIND_SFX = {
     "route": ("fill", -24.0),
     "label": ("label", -26.0),
     "capital": ("label", -27.0),
+    "pulse": ("boom", -16.0),
+    "gauge": ("fill", -20.0),
 }
 
 

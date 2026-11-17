@@ -217,7 +217,7 @@ def frame_plate(cam, state="sat", fills=(), t=0.0):
             if max(p[0] for p in pts) < -50 or min(p[0] for p in pts) > W + 50:
                 continue
             _fill_polygon(fr, pts, col, alpha)
-        layers.append("fill:" + f["region"])
+        layers.append("fill:" + (f["region"] if isinstance(f["region"], str) else str(f.get("name") or "inline")))
     fr.alpha_composite(vignette())
     layers.append("vignette")
     return fr, layers
@@ -312,7 +312,7 @@ PRIO = {"hex_badge": 62, "flag_card": 60, "quote": 58, "inset": 57, "blast": 56,
         "number": 40, "label": 34, "capital": 26, "flash": 70,
         # map line-work sits under every piece of type: it is the subject, the
         # words are the reading of it
-        "route": 18, "measure": 36}
+        "route": 18, "measure": 36, "pulse": 48, "gauge": 52}
 TEXT_KINDS = {"wordmark", "label", "display", "number", "chip", "capital"}
 # quote is drawn as a card of its own (its sprites are built in draw_overlays),
 # so it is a text element for collision purposes but not for the sprite pass.
@@ -1080,6 +1080,12 @@ def _plan_box(ov, spr, x, y):
         return (x - w, y - w * 1.5, x + w, y + w * 1.5)
     if kind == "crowd":
         return crowd_box(ov, x, y)
+    if kind == "gauge":
+        gw, gh = gauge_size(ov)
+        return (x - gw / 2, y - gh / 2, x + gw / 2, y + gh / 2)
+    if kind == "pulse":
+        r = float(ov.get("r", 0.12)) * W
+        return (x - r, y - r, x + r, y + r)
     if kind in ("prop", "blast", "eyes"):
         h = float(ov.get("h", ov.get("size", 0.08))) * H
         return (x - h, y - h, x + h, y + h)
@@ -1899,6 +1905,23 @@ def draw_route(fr, ov, cam, t, a, b, al):
     if al < 0.999:
         core.putalpha(core.getchannel("A").point(lambda v: int(v * al)))
     fr.alpha_composite(core)
+    if ov.get("head") and len(rec) > 3:
+        # arrowhead on the drawn tip (a front advancing / a counter-stroke)
+        tip = rec[-1]
+        back = rec[max(0, len(rec) - 1 - max(3, int(w * 1.2 / 3.0)))]
+        ang = math.atan2(tip[1] - back[1], tip[0] - back[0])
+        hl, hw_ = w * 2.6, w * 1.55
+        bx, by = tip[0] - math.cos(ang) * hl * 0.35, tip[1] - math.sin(ang) * hl * 0.35
+        p0 = (bx + math.cos(ang) * hl, by + math.sin(ang) * hl)
+        p1 = (bx - math.sin(ang) * hw_, by + math.cos(ang) * hw_)
+        p2 = (bx + math.sin(ang) * hw_, by - math.cos(ang) * hw_)
+        hd = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        dh = ImageDraw.Draw(hd)
+        dh.polygon([p0, p1, p2], fill=(0, 0, 0, int(160 * al)))
+        fr.alpha_composite(hd.filter(ImageFilter.GaussianBlur(3)))
+        hd2 = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(hd2).polygon([p0, p1, p2], fill=col + (int(255 * al),))
+        fr.alpha_composite(hd2)
     n_drawn = 1 if runs else 0
     for xy in ov.get("dots") or []:
         _dot(fr, cam(float(xy[0]), float(xy[1])), max(5.0, w * 0.62 + 4.0), al)
@@ -1938,6 +1961,79 @@ def draw_route(fr, ov, cam, t, a, b, al):
                         width=max(3, int(r * 0.17 * float(ov.get("x_w", 1.0)))))
             n_drawn += 1
     return n_drawn
+
+
+def draw_pulse(fr, ov, x, y, t, a, al):
+    """Strike rings: `n` concentric rings expanding from a point and fading.
+
+    The battlefield answer to a cheap explosion sprite — the hit is marked by
+    where it lands, not by a fireball sitting on the map. `r` is the outer
+    radius (share of W), `period` the seconds per ring, `col` the ring colour.
+    """
+    n = int(ov.get("n", 3))
+    period = float(ov.get("period", 0.9))
+    rmax = float(ov.get("r", 0.12)) * W
+    col = _hex(ov.get("col", [255, 70, 60]))
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    u0 = max(0.0, t - a)
+    for i in range(n):
+        u = (u0 - i * period / n) / period
+        if u < 0:
+            continue
+        u = u % 1.0
+        r = rmax * (0.12 + 0.88 * (1 - (1 - u) ** 2))
+        fade = (1 - u) ** 1.3
+        wid = max(4, int(W * 0.012 * (1.2 - 0.6 * u)))
+        d.ellipse([x - r, y - r, x + r, y + r], outline=col + (int(235 * fade * al),), width=wid)
+    core = max(8.0, rmax * 0.10)
+    d.ellipse([x - core, y - core, x + core, y + core], fill=col + (int(240 * al),),
+              outline=(255, 255, 255, int(240 * al)), width=3)
+    glow = lay.filter(ImageFilter.GaussianBlur(9))
+    fr.alpha_composite(glow)
+    fr.alpha_composite(lay)
+    return 1
+
+
+def gauge_size(ov):
+    gh = float(ov.get("h", 0.34)) * H
+    return gh * 0.62, gh * 1.12
+
+
+def draw_gauge(fr, ov, x, y, t, a, al):
+    """A tide / level gauge: a glass column whose water rises from rise[0] to
+    rise[1] over `dur` s, a big live readout, and labelled threshold marks
+    (`marks: [[23, "LANDING CRAFT"], [29, "LST"]]`) that light when reached."""
+    v0, v1 = [float(v) for v in ov["rise"]]
+    vmax = float(ov.get("max", max(v0, v1) * 1.1))
+    dur = float(ov.get("dur", 1.6))
+    unit = str(ov.get("unit", ""))
+    u = min(1.0, max(0.0, (t - a - 0.2) / max(0.1, dur)))
+    u = 1 - (1 - u) ** 2
+    v = v0 + (v1 - v0) * u
+    gw, gh = gauge_size(ov)
+    cw, ch = gw * 0.30, gh * 0.78
+    cx0, cy0 = x - gw / 2 + gw * 0.08, y - gh / 2 + gh * 0.13
+    cx1, cy1 = cx0 + cw, cy0 + ch
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    d.rounded_rectangle([cx0 - 8, cy0 - 8, cx1 + 8, cy1 + 8], radius=int(cw * 0.35),
+                        fill=(8, 16, 24, int(170 * al)), outline=(255, 255, 255, int(235 * al)), width=5)
+    lvl = cy1 - ch * min(1.0, v / vmax)
+    water = _hex(ov.get("col", [70, 190, 255]))
+    d.rounded_rectangle([cx0, lvl, cx1, cy1], radius=int(cw * 0.25), fill=water + (int(235 * al),))
+    d.rectangle([cx0, lvl, cx1, lvl + 6], fill=(220, 245, 255, int(240 * al)))
+    for mv, mlab in ov.get("marks") or []:
+        my = cy1 - ch * min(1.0, float(mv) / vmax)
+        hit = v >= float(mv) - 1e-6
+        mc = (255, 214, 40) if hit else (200, 205, 210)
+        d.line([(cx0 - 14, my), (cx1 + 18, my)], fill=mc + (int(250 * al),), width=6)
+        spr = _sprite(f"{float(mv):g} {unit}  {mlab}".strip(), 46, mc, "montserrat_black", 0, TWO_TIER, 0.02)
+        lay.alpha_composite(spr, (int(cx1 + 26), int(my - spr.height / 2)))
+    fr.alpha_composite(lay)
+    big = _sprite(f"{v:.0f} {unit}".strip(), int(gh * 0.16), (255, 255, 255), "archivo_black", 2, TWO_TIER, -0.01)
+    paste(fr, big, x - gw / 2 + gw * 0.08 + cw / 2 + gw * 0.02, cy0 - gh * 0.06 - big.height * 0.25, al=al)
+    return 1
 
 
 def draw_measure(fr, ov, cam, t, a, b, al):
@@ -2106,6 +2202,11 @@ def draw_overlays(items, fr, cam, t):
                 # 3D-baked prop keeps its own colour + light (the archive's 92
                 # models3d props / 27 extruded icons were unreachable from v2)
                 spr = assets_bridge.prop_sprite(ic, int(h_px), None, yaw)
+            elif _art_name(ic):
+                # a plain sign name (`ban`, `no_entry`, `warning`) has a full-colour
+                # glyph in the archive; the flat white mask tinted to `col` lost the
+                # slash / bar / `!` and drew a plain disc (Darién 31 s, 48 s)
+                spr = _prop_art(_art_name(ic), int(h_px))
             else:
                 spr = (prop_white(ic, h_px, tuple(ov.get("col", WHITE)))
                        or assets_bridge.prop_sprite(ic, int(h_px),
@@ -2160,9 +2261,20 @@ def draw_overlays(items, fr, cam, t):
             drawn += 1
             continue
         if kind == "crowd":
+            ic0 = crowd_icon(ov, float(ov.get("fig_h", CROWD_H)) * H)
             for fx, fy, fh, tint, _box in crowd_figures(ov, x, y):
-                paste(fr, _figure(int(fh), tint), fx, fy, al=al)
+                if ic0 is not None:
+                    sc_ = fh / max(1.0, float(ov.get("fig_h", CROWD_H)) * H)
+                    paste(fr, ic0, fx, fy, al=al, sc=sc_)
+                else:
+                    paste(fr, _figure(int(fh), tint), fx, fy, al=al)
                 drawn += 1
+            continue
+        if kind == "pulse":
+            drawn += draw_pulse(fr, ov, x, y, t, a, al)
+            continue
+        if kind == "gauge":
+            drawn += draw_gauge(fr, ov, x, y, t, a, al)
             continue
         if kind == "flash":
             peak = float(ov.get("peak", 0.9))
@@ -2179,6 +2291,20 @@ _FLAG_CACHE = OrderedDict()
 
 
 _ART_CACHE = OrderedDict()
+
+
+ART_ALIAS = {"ban": "prohibited", "stop": "no_entry", "danger_sign": "warning",
+             "clock": "alarm_clock", "hourglass": "hourglass_not_done",
+             "helmet": "military_helmet", "wave": "water_wave", "tide": "water_wave"}
+
+
+def _art_name(ic):
+    """Full-colour archive glyph for a plain icon name, if there is one."""
+    if not ic or ":" in ic:
+        return None
+    name = ART_ALIAS.get(ic, ic)
+    p = assets_bridge.ASSETS / "icons" / "fluent_color" / f"{name}.png"
+    return name if p.is_file() else None
 
 
 def _prop_art(name, h_px):
@@ -2223,7 +2349,7 @@ _FIG_CACHE = OrderedDict()
 # than a sliver, a warm off-white tint (the `red` share in red), and each
 # figure keeps its own ground shadow. QC SPRITE_OVERLAP replays this layout.
 CROWD_MAX = 12
-CROWD_H = 0.036              # drawn person height, share of H (69 px at 1920)
+CROWD_H = 0.044              # drawn person height, share of H (84 px at 1920): reads in a wide shot
 CROWD_TINT = (236, 226, 204)
 CROWD_RED = (236, 92, 78)
 CROWD_OVERLAP_MAX = 0.12     # inter / smaller box, any two figures
@@ -2245,9 +2371,10 @@ def crowd_figures(ov, x, y):
     n_red = min(n, int(round(int(ov.get("red", 0) or 0) * n / max(1, n_auth))))
     ph = float(ov.get("fig_h", CROWD_H)) * H
     rng = random.Random(f"{ov.get('region') or ov.get('geo')}-{n_auth}")
-    rows = 1 if n <= 4 else (2 if n <= 8 else 3)
+    rows = int(ov.get("rows") or (1 if n <= 4 else (2 if n <= 8 else 3)))
     per_row = math.ceil(n / rows)
-    pw = ph * _FIG_W / _FIG_H
+    ic = crowd_icon(ov, ph)
+    pw = (ic.width / max(1, ic.height)) * ph if ic is not None else ph * _FIG_W / _FIG_H
     out = []
     for r in range(rows):
         depth = rows - 1 - r
@@ -2260,7 +2387,7 @@ def crowd_figures(ov, x, y):
             fx = x + (i - (k - 1) / 2) * step + (step * 0.5 if depth % 2 else 0.0) \
                 + rng.uniform(-pw * 0.08, pw * 0.08)
             fy = y - depth * ph * 0.88 + rng.uniform(-ph * 0.03, ph * 0.03)
-            h_c = ph * sc / _FIG_H
+            h_c = ph * sc if ic is not None else ph * sc / _FIG_H
             bw, bh = pw * sc, ph * sc
             box = (fx - bw / 2, fy - bh / 2, fx + bw / 2, fy + bh / 2)
             out.append((fx, fy, h_c, depth, box))
@@ -2269,6 +2396,52 @@ def crowd_figures(ov, x, y):
     col = tuple(ov["col"]) if ov.get("col") else CROWD_TINT
     return [(f[0], f[1], f[2], CROWD_RED if i in reds else col, f[4])
             for i, f in enumerate(out)]
+
+
+_CROWD_ICON = OrderedDict()
+
+
+def crowd_icon(ov, ph):
+    """Optional sprite a crowd repeats instead of the drawn figure: a fleet
+    (`icon: "model:pp_warship"`, `yaw`) or troops (`icon: "art:soldier_rifle_oc"`)."""
+    ic = ov.get("icon")
+    if not ic:
+        return None
+    key = (ic, int(ov.get("yaw", 0) or 0), int(ph), tuple(ov.get("col") or ()))
+    hit = _CROWD_ICON.get(key)
+    if hit is not None:
+        return hit
+    if ic.startswith("art:"):
+        p = assets_bridge.icon_path(ic[4:]) or (assets_bridge.ASSETS / "icons" / "props" / f"{ic[4:]}.png")
+        im = Image.open(p).convert("RGBA") if p and Path(p).is_file() else None
+        if im is not None:
+            im = im.crop(im.getbbox())
+            im = im.resize((max(1, int(im.width * ph / im.height)), int(ph)), Image.LANCZOS)
+    else:
+        name = ic.split(":", 1)[1] if ":" in ic else ic
+        im = assets_bridge.prop_sprite(name, int(ph), tuple(ov["col"]) if ov.get("col") else None,
+                                       int(ov.get("yaw", 0) or 0))
+        if im is not None and im.getbbox():
+            im = im.crop(im.getbbox())
+            # the bridge fits the model inside an h_px canvas; a fleet needs the
+            # hull itself at the crowd's figure height
+            k = ph / max(1, im.height)
+            if ic.startswith("model:") and int(ov.get("yaw", 0) or 0) in (45, 90):
+                k *= 0.62                      # long hulls: height ~ 0.62 of a person slot
+            im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.LANCZOS)
+    if im is not None:
+        # dark contact rim so repeated sprites stay separate on any plate
+        rim_a = im.getchannel("A").filter(ImageFilter.MaxFilter(5)).point(lambda v: int(v * 0.55))
+        out = Image.new("RGBA", (im.width + 8, im.height + 8), (10, 10, 12, 0))
+        r2 = Image.new("RGBA", im.size, (10, 10, 12, 255))
+        r2.putalpha(rim_a)
+        out.alpha_composite(r2, (4, 6))
+        out.alpha_composite(im, (4, 4))
+        im = out
+    _CROWD_ICON[key] = im
+    while len(_CROWD_ICON) > 16:
+        _CROWD_ICON.popitem(last=False)
+    return im
 
 
 def crowd_box(ov, x, y):
@@ -2330,6 +2503,14 @@ def _figure(h_px, tint=None):
         g = ImageChops.multiply(g, Image.new("L", im.size, key[1][1]))
         b = ImageChops.multiply(b, Image.new("L", im.size, key[1][2]))
         im = Image.merge("RGBA", (r, g, b, a))
+        if key[1][0] > 180 and key[1][1] < 140:
+            # a red figure on a red (danger) fill drowned in it (Darién): red
+            # figures get a light outer rim so they cut out of any red ground
+            lr_a = a.filter(ImageFilter.MaxFilter(5)).point(lambda v: min(255, int(v * 1.2)))
+            lr = Image.new("RGBA", im.size, (250, 246, 238, 0))
+            lr.putalpha(lr_a)
+            lr.alpha_composite(im)
+            im = lr
     _FIG_CACHE[key] = im
     while len(_FIG_CACHE) > 24:
         _FIG_CACHE.popitem(last=False)

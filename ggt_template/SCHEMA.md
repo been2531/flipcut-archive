@@ -183,3 +183,17 @@
 5. **워드마크·디스플레이는 0.88 W를 넘지 않는다**(자동 클램프). 의도적으로 화면을 넘기려 해도 잘리지 않는다.
 6. **모든 오버레이는 `b`를 준다.** 없으면 에피소드 끝까지 남는다.
 7. **인서트 사진은 `assets/` 안의 파일**이어야 한다(라이선스가 기록된 자산만).
+
+## Battlefield devices (Inchon 1950, 2026-11-17)
+
+- `pulse` — strike rings at `geo` (or `pos`): `n` rings, `period` s per ring, outer radius `r` (share of W), `col`.
+  Use it instead of an explosion sprite: the hit is marked where it lands.
+- `gauge` — tide / level gauge at `pos`: `rise: [from, to]` over `dur` s, `max`, `unit`, height `h` (share of H),
+  `marks: [[23, "LANDING CRAFT"], [29, "LST"]]` light up when the level passes them.
+- `route.head: true` — arrowhead on the drawn tip (fronts advancing, counter-strokes, seesaw arrows).
+- `crowd.icon` — a crowd repeats a prop (`warship` fleet, `landing_craft` wave, `armed_figure` troops) at `fig_h`,
+  optional `rows`, instead of the drawn figure. Red figures get a light rim so they cut out of a red fill.
+- `plate.fills[].region` may be an inline ring list (`[[[lon, lat], ...]]`) with a `name` for the layer log.
+- beat `tts` — pronunciation respelling with the same words as `say` (`Seoul` -> `Soul`); captions/alignment keep `say`.
+- Alignment: Whisper digits the script spells out (`230` vs `two hundred and thirty`) are expanded before matching,
+  and when the long-form pass matches < 90 % of words, takes are transcribed one by one and the better alignment wins.
