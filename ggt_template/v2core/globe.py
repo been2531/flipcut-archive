@@ -25,24 +25,29 @@ from PIL import Image, ImageFilter
 class Ortho:
     proj = "globe"
 
-    def __init__(self, lon, lat, hd=40.0, disk=1.15, blur=0.0):
+    def __init__(self, lon, lat, hd=40.0, disk=1.15, blur=0.0, span=90.0, shift=0.0):
         self.lon = float(lon)
         self.lat = float(lat)
         self.hd = float(hd)
         self.disk = float(disk)
         self.blur = float(blur or 0)
-        # mercator fields so a stray plate.crop does not divide by zero
+        # degrees from the look point to the limb. 90 is a hemisphere
+        # (orthographic). Wider than that is azimuthal equidistant, so a city
+        # near the limb and Australia can share a disk that fills the phone.
+        self.span = float(span)
+        self.shift = float(shift)
         self.k = 8.0
         self.kx = 8.0
         self.rot = 0.0
 
     def __call__(self, lon, lat):
         import comp
-        x, y, front = _fwd(float(lon), float(lat), self.lon, self.lat)
+        x, y, front = _fwd(float(lon), float(lat), self.lon, self.lat, self.span)
         if not front:
             return -8000.0, -8000.0
         r = _radius(self.disk, comp.W, comp.H)
-        return comp.W / 2 + x * r, comp.H / 2 - y * r
+        cy = comp.H / 2 + self.shift * comp.H
+        return comp.W / 2 + x * r, cy - y * r
 
 
 def _radius(disk, W, H):
@@ -50,23 +55,31 @@ def _radius(disk, W, H):
     return max(40.0, float(disk) * half)
 
 
-def _fwd(lon, lat, lon0, lat0):
-    """Unit-sphere orthographic (x east, y north). Front hemisphere only."""
+def _fwd(lon, lat, lon0, lat0, span=90.0):
+    """Azimuthal forward. `span` 90 is the front hemisphere; wider is equidistant."""
     la, lo = math.radians(lat), math.radians(lon)
     la0, lo0 = math.radians(lat0), math.radians(lon0)
     cos_c = (math.sin(la0) * math.sin(la)
              + math.cos(la0) * math.cos(la) * math.cos(lo - lo0))
-    if cos_c < 0.02:
+    cos_c = max(-1.0, min(1.0, cos_c))
+    c = math.acos(cos_c)
+    if math.degrees(c) > span - 0.4:
         return 0.0, 0.0, False
     x = math.cos(la) * math.sin(lo - lo0)
     y = (math.cos(la0) * math.sin(la)
          - math.sin(la0) * math.cos(la) * math.cos(lo - lo0))
-    return x, y, True
+    if span <= 92.0:
+        return x, y, True
+    s = math.sin(max(c, 1e-6))
+    k = (c / math.radians(span)) / s
+    return x * k, y * k, True
 
 
 def resolve(story, tl, base, t):
     """The camera overlays should use at t: an Ortho during a globe beat."""
     disk, blur, proj = 1.15, 0.0, None
+    span, shift = 90.0, 0.0
+    oblique = None
     beats = list(zip(story.get("beats") or [], tl.get("beats") or []))
     for i, (b, tb) in enumerate(beats):
         end = beats[i + 1][1]["t0"] if i + 1 < len(beats) else tb["t1"] + 2.0
@@ -75,11 +88,15 @@ def resolve(story, tl, base, t):
             proj = pl.get("proj")
             disk = float(pl.get("disk", 1.15))
             blur = float(pl.get("blur", 0) or 0)
+            span = float(pl.get("span", 90.0))
+            shift = float(pl.get("shift", 0.0))
+            oblique = pl.get("oblique")
             break
     if proj == "globe":
-        return Ortho(base.lon, base.lat, base.hd, disk, blur)
+        return Ortho(base.lon, base.lat, base.hd, disk, blur, span, shift)
     try:
         base.blur = blur
+        base.oblique = oblique
     except Exception:
         pass
     return base
@@ -91,17 +108,31 @@ def render(cam: Ortho):
     import plate as plate_mod
     W, H = comp.W, comp.H
     r = _radius(cam.disk, W, H)
+    cy = H / 2 + cam.shift * H
     yy, xx = np.mgrid[0:H, 0:W]
     x = (xx - W / 2) / r
-    y = -((yy - H / 2) / r)
+    y = -((yy - cy) / r)
     rho2 = x * x + y * y
-    front = rho2 <= 0.992
-    # inverse orthographic
-    cos_c = np.sqrt(np.clip(1.0 - rho2, 0, 1))
-    la0 = math.radians(cam.lat)
-    lo0 = math.radians(cam.lon)
-    lat = np.arcsin(np.clip(cos_c * math.sin(la0) + y * math.cos(la0), -1, 1))
-    lon = lo0 + np.arctan2(x, cos_c * math.cos(la0) - y * math.sin(la0))
+    span = float(getattr(cam, "span", 90.0))
+    if span <= 92.0:
+        front = rho2 <= 0.992
+        cos_c = np.sqrt(np.clip(1.0 - rho2, 0, 1))
+        la0 = math.radians(cam.lat)
+        lo0 = math.radians(cam.lon)
+        lat = np.arcsin(np.clip(cos_c * math.sin(la0) + y * math.cos(la0), -1, 1))
+        lon = lo0 + np.arctan2(x, cos_c * math.cos(la0) - y * math.sin(la0))
+    else:
+        rho = np.sqrt(np.maximum(rho2, 0))
+        front = rho <= 0.998
+        c = rho * math.radians(span)
+        saz = np.divide(x, np.maximum(rho, 1e-6))
+        caz = np.divide(y, np.maximum(rho, 1e-6))
+        la0 = math.radians(cam.lat)
+        lo0 = math.radians(cam.lon)
+        sin_c, cos_c = np.sin(c), np.cos(c)
+        lat = np.arcsin(np.clip(cos_c * math.sin(la0) + sin_c * math.cos(la0) * caz, -1, 1))
+        lon = lo0 + np.arctan2(sin_c * saz, cos_c * math.cos(la0) - sin_c * math.sin(la0) * caz)
+        cos_c = np.clip(np.cos(c), 0, 1)
     lon = (np.degrees(lon) + 180) % 360 - 180
     lat = np.degrees(lat)
     p = plate_mod.world()
