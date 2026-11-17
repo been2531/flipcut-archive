@@ -136,6 +136,12 @@ def prop_sprite(name: str, h_px: int, col=None, yaw: int = 0) -> Image.Image | N
     name = (name or "").strip()
     if not name:
         return None
+    # Curated PBR bakes and Fluent 3D keep their natural materials; never tint
+    # an opaque sign alpha into a coloured disc or a person into a white blob.
+    import premium_props
+    premium = premium_props.sprite(name, int(h_px), yaw)
+    if premium is not None:
+        return premium
     src = None
     if name.startswith("model:"):
         src = model_path(name[6:], yaw)

@@ -841,6 +841,9 @@ def gate_number_context(story):
 
 
 def main():
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # ggt_template
+    import premium_props
     import gv2
     import render_v2
     story, tl = render_v2.load()
@@ -859,6 +862,7 @@ def main():
         gate_subject_cover(story, tl, cam), gate_hero_line(story, tl, cam),
         gate_caption_hold(story, tl, cam), gate_sprite_overlap(story, tl, cam),
         gate_number_context(story),
+        premium_props.gate_prop_density(story, tl, cam), premium_props.gate_prop_quality(story),
     ]
     ok = sum(1 for g in gates if g["ok"])
     diag = {}

@@ -24,6 +24,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 import assets_bridge
+import premium_props
 import gv2
 import labels_v2
 import plate as plate_mod
@@ -1086,6 +1087,10 @@ def _plan_box(ov, spr, x, y):
     if kind == "pulse":
         r = float(ov.get("r", 0.12)) * W
         return (x - r, y - r, x + r, y + r)
+    if kind == "prop" and premium_props.path(ov.get("icon")):
+        ps = premium_props.sprite(str(ov.get("icon")), int(float(ov.get("h", 0.09)) * H),
+                                  int(ov.get("yaw", 0) or 0))
+        return (x - ps.width / 2, y - ps.height / 2, x + ps.width / 2, y + ps.height / 2)
     if kind in ("prop", "blast", "eyes"):
         h = float(ov.get("h", ov.get("size", 0.08))) * H
         return (x - h, y - h, x + h, y + h)
@@ -1201,7 +1206,7 @@ def build_plan(story, tl, cam):
                     area = float(g.area) if g is not None else 1e9
                 except Exception:                                 # noqa: BLE001
                     area = 1e9
-            insts.append({"ov": ov, "win": (a, b2), "prio": PRIO.get(ov["kind"], 30),
+            insts.append({"ov": ov, "win": (a, b2), "prio": ov.get("prio", PRIO.get(ov["kind"], 30)),
                           "key": f"{b['id']}#{i:02d}", "beat": b["id"], "area": area})
     insts.sort(key=lambda d: (-d["prio"], d["area"], d["win"][0]))
 
@@ -1360,6 +1365,28 @@ def build_plan(story, tl, cam):
 
         else:
             # devices: their authored geo (or position) is the design; they keep it
+            if kind == "prop" and ov.get("place") == "auto":
+                # compiler-placed prop (premium_props.pass_props): the clearest
+                # site of its region, else the nearest clear grid cell; it is
+                # planned after type, so it never lands on a label
+                cands = premium_props.place_candidates(ov, mid, W, H, gv2.CAPTION_Y, labels_v2)
+                best = None
+                for c in cands:
+                    af = (lambda ct, c=c: ct(c[1], c[2])) if c[0] == "geo" else \
+                        (lambda ct, c=c, m=mid: ct(*labels_v2.unproject(m, c[1], c[2])))
+                    nv, worst = _conflict(ov, None, af, win, planned, cam)
+                    key = (nv, round(worst, 3))
+                    if best is None or key < best[0]:
+                        best = (key, c)
+                    if nv == 0:
+                        break
+                if best is not None:
+                    c = best[1]
+                    lon, lat = (c[1], c[2]) if c[0] == "geo" else labels_v2.unproject(mid, c[1], c[2])
+                    pl.update(mode="geo", lon=float(lon), lat=float(lat))
+                    _PLAN[it["key"]] = pl
+                    planned.append(pl)
+                    continue
             if kind == "crowd" and ov.get("region") and not (ov.get("geo") or ov.get("anchor")):
                 # a crowd stands on its own region (it used to fall through to
                 # the screen centre), on the clearest site of it: props already
@@ -2196,6 +2223,9 @@ def draw_overlays(items, fr, cam, t):
             yaw = int(ov.get("yaw", 0) or 0)
             if ic == "swords":
                 spr = glyph_swords(int(h_px))
+            elif premium_props.path(ic, yaw):
+                # curated PBR bake / Fluent 3D: natural colour, contact shadow
+                spr = premium_props.sprite(ic, int(h_px), yaw)
             elif ic.startswith("art:"):
                 spr = _prop_art(ic[4:], int(h_px))
             elif ic.startswith(("model:", "extrude:")) or assets_bridge.model_path(ic, yaw):
@@ -2213,9 +2243,10 @@ def draw_overlays(items, fr, cam, t):
                                                     tuple(ov.get("col", WHITE)), yaw))
             if spr is None:
                 continue
-            p = _settle((t - a) / 0.36, 0.09)
+            # pop with bounce on the `popb` SFX onset, then a slight idle bob
+            sc_, bob = premium_props.entrance(t, a, sum(map(ord, ic)) % 7)
             x, y = _clamp_pt(x, y, spr.width, spr.height)
-            paste(fr, spr, x, y, al=al, sc=0.7 + 0.3 * p)
+            paste(fr, spr, x, y + bob, al=al, sc=sc_)
             drawn += 1
             continue
         if kind == "quote":
@@ -2262,12 +2293,16 @@ def draw_overlays(items, fr, cam, t):
             continue
         if kind == "crowd":
             ic0 = crowd_icon(ov, float(ov.get("fig_h", CROWD_H)) * H)
-            for fx, fy, fh, tint, _box in crowd_figures(ov, x, y):
+            for fi_, (fx, fy, fh, tint, _box) in enumerate(crowd_figures(ov, x, y)):
                 if ic0 is not None:
                     sc_ = fh / max(1.0, float(ov.get("fig_h", CROWD_H)) * H)
                     paste(fr, ic0, fx, fy, al=al, sc=sc_)
                 else:
-                    paste(fr, _figure(int(fh), tint), fx, fy, al=al)
+                    pp_ = premium_props.person(int(fh * _FIG_H), fi_, tint == CROWD_RED)
+                    if pp_ is not None:
+                        paste(fr, pp_, fx, fy, al=al)
+                    else:
+                        paste(fr, _figure(int(fh), tint), fx, fy, al=al)
                 drawn += 1
             continue
         if kind == "pulse":
@@ -2411,7 +2446,10 @@ def crowd_icon(ov, ph):
     hit = _CROWD_ICON.get(key)
     if hit is not None:
         return hit
-    if ic.startswith("art:"):
+    if premium_props.path(ic, int(ov.get("yaw", 0) or 0)):
+        # curated bake (people / fleet / tanks) at the crowd's figure height
+        im = premium_props.sprite(ic, int(ph), int(ov.get("yaw", 0) or 0))
+    elif ic.startswith("art:"):
         p = assets_bridge.icon_path(ic[4:]) or (assets_bridge.ASSETS / "icons" / "props" / f"{ic[4:]}.png")
         im = Image.open(p).convert("RGBA") if p and Path(p).is_file() else None
         if im is not None:

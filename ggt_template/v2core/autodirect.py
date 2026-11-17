@@ -445,5 +445,10 @@ def compile_story(story, tl):
         pass_cover(s, tl, log)
     if cfg.get("gaps", True):
         pass_gap_carry(s, tl, log)
+    if cfg.get("props", True):
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # ggt_template
+        import premium_props
+        premium_props.pass_props(s, tl, log)
     s["_autodirect"] = log
     return s
