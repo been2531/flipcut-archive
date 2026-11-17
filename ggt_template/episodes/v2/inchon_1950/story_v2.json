@@ -1,0 +1,2059 @@
+{
+ "id": "inchon_1950_v2",
+ "title": "Inchon 1950 · the tide that turned a war (v2)",
+ "format": "60s",
+ "total_hint": 55.0,
+ "cam_range": "authored",
+ "time_aligned": true,
+ "cam_policy": {
+  "long_hold_s": 6.5,
+  "sub_gap_s": 3.4,
+  "sub_dist_h": 0.3,
+  "sub_max": 2,
+  "burst_max": 1.25,
+  "target_dv": 2.3,
+  "target_zj": 1.1
+ },
+ "subjects": [
+  "South Korea",
+  "North Korea"
+ ],
+ "ref_stats": {
+  "zoom_range_x": 40.0,
+  "note": "BATTLEFIELD_CONCEPT S04/S17 (main ref OwwIxhPXheI): a street-satellite dive and a peninsula pull-out in one short; the darien reference measured 210x. Our authored range is hd 0.42 (Wolmido) to 12 (peninsula) = 29x"
+ },
+ "audio_first": {
+  "wpm_target": 175,
+  "clause_max_s": 3.4,
+  "pause_s": [
+   0.12,
+   0.22
+  ],
+  "first_word_s": 0.1,
+  "mix": {
+   "bed": null,
+   "sfx": "entrance_only",
+   "lufs": -14
+  }
+ },
+ "basemap": {
+  "src": "gibs",
+  "plates": [
+   "korea_wolmido_s2",
+   "korea_seoul_s2",
+   "korea_naktong_s2",
+   "korea_mid",
+   "korea_wide"
+  ]
+ },
+ "sources": [
+  "NHHC, Inchon Landing / Operation Chromite (230 ships, seven navies, ~70,000 men; 110 miles behind enemy lines; Seoul recaptured 28 Sep)",
+  "CMH, Schnabel, Policy and Direction: The First Year, ch. VIII (tide >30 ft; 23 ft landing craft, 29 ft LST; ~3 h window; 12-14 ft seawalls; Flying Fish Channel)",
+  "CMH, Appleman, South to the Naktong, North to the Yalu, ch. XXVI (Seoul returned to Syngman Rhee 29 Sep 1950)",
+  "R. D. Heinl, Naval War College Review (32-ft tidal range; 'every natural and geographic handicap')",
+  "NARA 531373 / Wikimedia Commons IncheonLandingMcArthur.jpg (public domain)"
+ ],
+ "beats": [
+  {
+   "id": "b01_hook",
+   "role": "hook",
+   "t_hint": [
+    0.0,
+    4.2
+   ],
+   "say": "Twice a day, the sea at Inchon drains away by more than thirty feet.",
+   "clauses": [
+    {
+     "say": "Twice a day, the sea at Inchon",
+     "cap": "twice a day"
+    },
+    {
+     "say": "drains away by more than thirty feet.",
+     "cap": "more than thirty feet"
+    }
+   ],
+   "cam": {
+    "lon": 126.6,
+    "lat": 37.46,
+    "hd": 0.42,
+    "transition": "cut",
+    "moves": [
+     [
+      0.0,
+      126.6,
+      37.47,
+      0.64
+     ],
+     [
+      2.6,
+      126.61,
+      37.465,
+      0.46,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "gauge",
+     "pos": [
+      0.24,
+      0.56
+     ],
+     "rise": [
+      32,
+      2
+     ],
+     "max": 34,
+     "unit": "ft",
+     "dur": 3.3,
+     "h": 0.32,
+     "a": 0.05,
+     "b": 4.6,
+     "marks": [
+      [
+       23,
+       "LANDING CRAFT"
+      ],
+      [
+       29,
+       "LST"
+      ]
+     ],
+     "why": "the tide is the hook"
+    },
+    {
+     "kind": "label",
+     "text": "Inchon",
+     "geo": [
+      126.63,
+      37.46
+     ],
+     "a": 0.3,
+     "b": 4.4,
+     "face": "montserrat_black",
+     "fs": 0.95
+    },
+    {
+     "kind": "prop",
+     "icon": "landing_craft",
+     "yaw": 45,
+     "h": 0.11,
+     "a": 1.2,
+     "b": 4.6,
+     "why": "a landing craft left on the mud",
+     "geo": [
+      126.625,
+      37.405
+     ]
+    },
+    {
+     "kind": "prop",
+     "icon": "tide_gauge",
+     "h": 0.12,
+     "geo": [
+      126.735,
+      37.49
+     ],
+     "a": 0.2,
+     "b": 4.6,
+     "why": "Inchon's tide station"
+    }
+   ]
+  },
+  {
+   "id": "b02_handicap",
+   "role": "setup",
+   "t_hint": [
+    4.4,
+    8.0
+   ],
+   "say": "Navy planners said Inchon had every natural handicap a landing could have.",
+   "clauses": [
+    {
+     "say": "Navy planners said Inchon had",
+     "cap": "Navy planners said"
+    },
+    {
+     "say": "every natural handicap a landing could have.",
+     "cap": "every natural handicap"
+    }
+   ],
+   "cam": {
+    "lon": 126.6,
+    "lat": 37.46,
+    "hd": 0.42,
+    "transition": "glide",
+    "moves": [
+     [
+      0.0,
+      126.61,
+      37.465,
+      0.46
+     ],
+     [
+      1.6,
+      126.585,
+      37.45,
+      0.54,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       126.44,
+       37.33
+      ],
+      [
+       126.53,
+       37.41
+      ],
+      [
+       126.578,
+       37.455
+      ]
+     ],
+     "col": [
+      255,
+      206,
+      60
+     ],
+     "w": 0.006,
+     "reveal": 1.0,
+     "head": true,
+     "a": 0.2,
+     "b": 3.6,
+     "why": "the one narrow channel in"
+    },
+    {
+     "kind": "chip",
+     "text": "mud flats · seawalls",
+     "a": 1.4,
+     "b": 3.6,
+     "pos": [
+      0.5,
+      0.8
+     ],
+     "fs": 52,
+     "col": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "kind": "prop",
+     "icon": "warship",
+     "yaw": 45,
+     "h": 0.12,
+     "geo": [
+      126.47,
+      37.36
+     ],
+     "a": 0.6,
+     "b": 3.6,
+     "why": "the fleet must come up this channel"
+    },
+    {
+     "kind": "prop",
+     "icon": "landing_craft",
+     "yaw": 45,
+     "h": 0.09,
+     "geo": [
+      126.585,
+      37.445
+     ],
+     "a": 0.3,
+     "b": 3.6,
+     "why": "a landing craft on the mud flats"
+    }
+   ]
+  },
+  {
+   "id": "b03_invasion",
+   "role": "inciting",
+   "t_hint": [
+    8.2,
+    12.2
+   ],
+   "say": "June 25, 1950. North Korea storms across the 38th parallel.",
+   "clauses": [
+    {
+     "say": "June 25, 1950.",
+     "cap": "June 25, 1950"
+    },
+    {
+     "say": "North Korea storms across the 38th parallel.",
+     "cap": "across the 38th parallel"
+    }
+   ],
+   "cam": {
+    "lon": 127.6,
+    "lat": 37.6,
+    "hd": 11.0,
+    "transition": "cut",
+    "moves": [
+     [
+      0.0,
+      127.6,
+      38.4,
+      12.0,
+      "cut"
+     ],
+     [
+      2.2,
+      127.4,
+      37.4,
+      9.5,
+      "glide"
+     ],
+     [
+      3.7,
+      127.5,
+      37.0,
+      8.0,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "North Korea",
+      "col": "#C8322B",
+      "a": 0.2,
+      "alpha": 0.72
+     },
+     {
+      "region": "South Korea",
+      "col": "#2F6FD0",
+      "a": 0.2,
+      "alpha": 0.62
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "chip",
+     "text": "JUNE 25, 1950",
+     "a": 0.0,
+     "b": 2.4,
+     "pos": [
+      0.5,
+      0.115
+     ],
+     "fs": 62,
+     "col": [
+      255,
+      236,
+      190
+     ],
+     "why": "date banner"
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       124.6,
+       38.0
+      ],
+      [
+       125.6,
+       38.0
+      ],
+      [
+       126.6,
+       38.0
+      ],
+      [
+       127.6,
+       38.0
+      ],
+      [
+       128.62,
+       38.0
+      ]
+     ],
+     "col": [
+      255,
+      255,
+      255
+     ],
+     "w": 0.004,
+     "dash": [
+      18,
+      12
+     ],
+     "reveal": 0.8,
+     "a": 0.4,
+     "b": 4.2,
+     "why": "the 38th parallel"
+    },
+    {
+     "kind": "label",
+     "text": "38th parallel",
+     "geo": [
+      125.3,
+      38.25
+     ],
+     "a": 1.0,
+     "b": 4.2,
+     "fs": 0.7
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       126.75,
+       38.4
+      ],
+      [
+       126.9,
+       37.95
+      ],
+      [
+       126.98,
+       37.62
+      ]
+     ],
+     "col": [
+      236,
+      64,
+      52
+     ],
+     "w": 0.012,
+     "head": true,
+     "reveal": 1.0,
+     "a": 1.4,
+     "b": 4.2,
+     "why": "the invasion front"
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       127.7,
+       38.4
+      ],
+      [
+       127.75,
+       37.9
+      ],
+      [
+       127.9,
+       37.4
+      ]
+     ],
+     "col": [
+      236,
+      64,
+      52
+     ],
+     "w": 0.012,
+     "head": true,
+     "reveal": 1.0,
+     "a": 1.6,
+     "b": 4.2
+    },
+    {
+     "kind": "prop",
+     "icon": "tank_mbt",
+     "yaw": 90,
+     "h": 0.085,
+     "geo": [
+      126.6,
+      38.45
+     ],
+     "a": 1.2,
+     "b": 4.2
+    },
+    {
+     "kind": "prop",
+     "icon": "tank_mbt",
+     "yaw": 90,
+     "h": 0.08,
+     "geo": [
+      127.95,
+      38.45
+     ],
+     "a": 1.5,
+     "b": 4.2
+    },
+    {
+     "kind": "flag_card",
+     "flag": "KP",
+     "geo": [
+      126.3,
+      39.9
+     ],
+     "size_w": 0.13,
+     "a": 0.4,
+     "b": 4.2
+    },
+    {
+     "kind": "flag_card",
+     "flag": "KR",
+     "geo": [
+      128.3,
+      36.3
+     ],
+     "size_w": 0.13,
+     "a": 0.6,
+     "b": 4.2
+    }
+   ]
+  },
+  {
+   "id": "b04_collapse",
+   "role": "escalation",
+   "t_hint": [
+    12.4,
+    16.4
+   ],
+   "say": "Seoul falls in days, and the South is shoved into one corner.",
+   "tts": "Soul falls in days, and the South is shoved into one corner.",
+   "clauses": [
+    {
+     "say": "Seoul falls in days,",
+     "cap": "Seoul falls in days"
+    },
+    {
+     "say": "and the South is shoved into one corner.",
+     "cap": "shoved into one corner"
+    }
+   ],
+   "cam": {
+    "lon": 127.6,
+    "lat": 36.6,
+    "hd": 9.0,
+    "transition": "glide",
+    "moves": [
+     [
+      0.0,
+      127.4,
+      37.3,
+      8.5
+     ],
+     [
+      1.8,
+      128.2,
+      36.1,
+      7.0,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "North Korea",
+      "col": "#C8322B",
+      "a": 0.0,
+      "alpha": 0.72
+     },
+     {
+      "region": "South Korea",
+      "col": "#C8322B",
+      "a": 1.2,
+      "alpha": 0.46,
+      "why": "the red tide south"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "capital",
+     "text": "Seoul",
+     "geo": [
+      126.98,
+      37.57
+     ],
+     "a": 0.0,
+     "b": 2.4
+    },
+    {
+     "kind": "prop",
+     "icon": "tank_mbt",
+     "yaw": 45,
+     "h": 0.085,
+     "geo": [
+      127.55,
+      38.15
+     ],
+     "a": 0.0,
+     "b": 2.6,
+     "why": "North Korean armour enters Seoul"
+    },
+    {
+     "kind": "pulse",
+     "geo": [
+      126.98,
+      37.57
+     ],
+     "r": 0.13,
+     "n": 3,
+     "period": 1.0,
+     "col": [
+      236,
+      64,
+      52
+     ],
+     "a": 0.1,
+     "b": 2.2,
+     "why": "Seoul falls"
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       126.98,
+       37.5
+      ],
+      [
+       127.3,
+       36.7
+      ],
+      [
+       127.9,
+       36.2
+      ],
+      [
+       128.4,
+       35.95
+      ]
+     ],
+     "col": [
+      236,
+      64,
+      52
+     ],
+     "w": 0.012,
+     "head": true,
+     "reveal": 1.6,
+     "a": 0.8,
+     "b": 4.2
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       127.0,
+       36.4
+      ],
+      [
+       127.2,
+       35.6
+      ],
+      [
+       127.9,
+       35.25
+      ],
+      [
+       128.3,
+       35.25
+      ]
+     ],
+     "col": [
+      236,
+      64,
+      52
+     ],
+     "w": 0.012,
+     "head": true,
+     "reveal": 1.6,
+     "a": 1.2,
+     "b": 4.2
+    },
+    {
+     "kind": "prop",
+     "icon": "tank_mbt",
+     "yaw": 45,
+     "h": 0.08,
+     "geo": [
+      127.5,
+      36.55
+     ],
+     "a": 1.0,
+     "b": 4.2
+    },
+    {
+     "kind": "prop",
+     "icon": "tank_mbt",
+     "yaw": 45,
+     "h": 0.075,
+     "geo": [
+      127.4,
+      35.6
+     ],
+     "a": 1.5,
+     "b": 4.2
+    }
+   ]
+  },
+  {
+   "id": "b05_perimeter",
+   "role": "stakes",
+   "t_hint": [
+    16.6,
+    20.6
+   ],
+   "say": "U.N. troops cling to a pocket around Pusan, about seventy-five miles tall.",
+   "clauses": [
+    {
+     "say": "U.N. troops cling to a pocket around Pusan,",
+     "cap": "a pocket around Pusan"
+    },
+    {
+     "say": "about seventy-five miles tall.",
+     "cap": "about 75 miles"
+    }
+   ],
+   "cam": {
+    "lon": 128.8,
+    "lat": 35.6,
+    "hd": 2.6,
+    "transition": "glide",
+    "moves": [
+     [
+      0.0,
+      128.7,
+      35.7,
+      3.2
+     ],
+     [
+      2.0,
+      128.85,
+      35.6,
+      2.5,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "South Korea",
+      "col": "#C8322B",
+      "a": 0.0,
+      "alpha": 0.46
+     },
+     {
+      "region": [
+       [
+        [
+         129.42,
+         36.06
+        ],
+        [
+         128.95,
+         36.14
+        ],
+        [
+         128.42,
+         35.99
+        ],
+        [
+         128.36,
+         35.72
+        ],
+        [
+         128.44,
+         35.47
+        ],
+        [
+         128.3,
+         35.3
+        ],
+        [
+         128.4,
+         35.12
+        ],
+        [
+         128.75,
+         35.05
+        ],
+        [
+         129.05,
+         35.07
+        ],
+        [
+         129.3,
+         35.33
+        ],
+        [
+         129.46,
+         35.7
+        ],
+        [
+         129.42,
+         36.06
+        ]
+       ]
+      ],
+      "name": "Pusan Perimeter",
+      "col": "#2F6FD0",
+      "a": 0.2,
+      "alpha": 0.7,
+      "why": "the Pusan perimeter"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "capital",
+     "text": "Pusan",
+     "geo": [
+      129.04,
+      35.12
+     ],
+     "a": 0.2,
+     "b": 4.2
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       128.42,
+       35.99
+      ],
+      [
+       128.36,
+       35.72
+      ],
+      [
+       128.44,
+       35.47
+      ],
+      [
+       128.3,
+       35.3
+      ],
+      [
+       128.4,
+       35.12
+      ]
+     ],
+     "col": [
+      70,
+      150,
+      255
+     ],
+     "w": 0.01,
+     "reveal": 1.2,
+     "a": 0.3,
+     "b": 4.2,
+     "why": "the Naktong front"
+    },
+    {
+     "kind": "crowd",
+     "geo": [
+      128.85,
+      35.55
+     ],
+     "n": 8,
+     "icon": "armed_figure",
+     "fig_h": 0.065,
+     "rows": 2,
+     "a": 0.5,
+     "b": 4.2,
+     "why": "troops, not dots"
+    },
+    {
+     "kind": "measure",
+     "pts": [
+      [
+       129.6,
+       36.06
+      ],
+      [
+       129.6,
+       35.05
+      ]
+     ],
+     "text": "75 miles",
+     "fs": 52,
+     "w": 0.0034,
+     "a": 1.9,
+     "b": 4.2
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       127.7,
+       36.1
+      ],
+      [
+       128.25,
+       35.95
+      ]
+     ],
+     "col": [
+      236,
+      64,
+      52
+     ],
+     "w": 0.011,
+     "head": true,
+     "reveal": 0.8,
+     "a": 0.6,
+     "b": 4.2
+    }
+   ]
+  },
+  {
+   "id": "b06_macarthur",
+   "role": "turn",
+   "t_hint": [
+    20.8,
+    25.2
+   ],
+   "say": "Douglas MacArthur wants to land a hundred and ten miles behind enemy lines, at Inchon.",
+   "clauses": [
+    {
+     "say": "Douglas MacArthur wants to land",
+     "cap": "Douglas MacArthur"
+    },
+    {
+     "say": "a hundred and ten miles behind enemy lines, at Inchon.",
+     "cap": "110 miles behind enemy lines"
+    }
+   ],
+   "cam": {
+    "lon": 127.6,
+    "lat": 36.5,
+    "hd": 6.5,
+    "transition": "glide",
+    "moves": [
+     [
+      0.0,
+      128.4,
+      35.8,
+      4.0
+     ],
+     [
+      1.6,
+      127.7,
+      36.5,
+      6.0,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "South Korea",
+      "col": "#C8322B",
+      "a": 0.0,
+      "alpha": 0.42
+     },
+     {
+      "region": [
+       [
+        [
+         129.42,
+         36.06
+        ],
+        [
+         128.95,
+         36.14
+        ],
+        [
+         128.42,
+         35.99
+        ],
+        [
+         128.36,
+         35.72
+        ],
+        [
+         128.44,
+         35.47
+        ],
+        [
+         128.3,
+         35.3
+        ],
+        [
+         128.4,
+         35.12
+        ],
+        [
+         128.75,
+         35.05
+        ],
+        [
+         129.05,
+         35.07
+        ],
+        [
+         129.3,
+         35.33
+        ],
+        [
+         129.46,
+         35.7
+        ],
+        [
+         129.42,
+         36.06
+        ]
+       ]
+      ],
+      "name": "Pusan Perimeter",
+      "col": "#2F6FD0",
+      "a": 0.0,
+      "alpha": 0.66,
+      "why": "carried: the pocket the landing must relieve"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "archive",
+     "src": "portraits/macarthur_inchon_mtmckinley_1950_nara531373.jpg",
+     "size": 0.5,
+     "aspect": 120,
+     "tilt": -3.5,
+     "pos": [
+      0.5,
+      0.3
+     ],
+     "a": 0.0,
+     "b": 2.0,
+     "why": "MacArthur at Inchon, NARA 531373"
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       128.6,
+       35.6
+      ],
+      [
+       127.9,
+       36.3
+      ],
+      [
+       127.1,
+       37.0
+      ],
+      [
+       126.63,
+       37.46
+      ]
+     ],
+     "col": [
+      255,
+      206,
+      60
+     ],
+     "w": 0.008,
+     "dash": [
+      20,
+      12
+     ],
+     "head": true,
+     "reveal": 1.2,
+     "a": 1.9,
+     "b": 4.6,
+     "why": "the leap behind the lines"
+    },
+    {
+     "kind": "number",
+     "text": "110",
+     "sub": "MILES BEHIND THE LINES",
+     "size_h": 0.06,
+     "pos": [
+      0.5,
+      0.84
+     ],
+     "chip": null,
+     "a": 2.2,
+     "b": 4.6
+    },
+    {
+     "kind": "prop",
+     "icon": "warship",
+     "yaw": 45,
+     "h": 0.11,
+     "geo": [
+      125.9,
+      37.0
+     ],
+     "a": 1.0,
+     "b": 4.6,
+     "why": "the landing force at sea"
+    },
+    {
+     "kind": "prop",
+     "icon": "landing_craft",
+     "yaw": 45,
+     "h": 0.09,
+     "geo": [
+      126.2,
+      37.6
+     ],
+     "a": 1.6,
+     "b": 4.6
+    },
+    {
+     "kind": "label",
+     "text": "Inchon",
+     "geo": [
+      126.63,
+      37.46
+     ],
+     "a": 2.9,
+     "b": 4.6,
+     "face": "montserrat_black",
+     "fs": 0.9
+    }
+   ]
+  },
+  {
+   "id": "b07_tide",
+   "role": "problem",
+   "t_hint": [
+    25.4,
+    29.6
+   ],
+   "say": "Landing craft need a twenty-three foot tide. Tank landing ships need twenty-nine.",
+   "clauses": [
+    {
+     "say": "Landing craft need a twenty-three foot tide.",
+     "cap": "landing craft: 23 feet"
+    },
+    {
+     "say": "Tank landing ships need twenty-nine.",
+     "cap": "tank landing ships: 29"
+    }
+   ],
+   "cam": {
+    "lon": 126.6,
+    "lat": 37.46,
+    "hd": 0.42,
+    "transition": "cut",
+    "moves": [
+     [
+      0.0,
+      126.58,
+      37.45,
+      0.56,
+      "cut"
+     ],
+     [
+      2.4,
+      126.59,
+      37.455,
+      0.46,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "gauge",
+     "pos": [
+      0.28,
+      0.54
+     ],
+     "rise": [
+      0,
+      30
+     ],
+     "max": 34,
+     "unit": "ft",
+     "dur": 3.4,
+     "h": 0.36,
+     "a": 0.0,
+     "b": 4.4,
+     "marks": [
+      [
+       23,
+       "LANDING CRAFT"
+      ],
+      [
+       29,
+       "LST"
+      ]
+     ],
+     "why": "the tide gauge the beat is about"
+    },
+    {
+     "kind": "prop",
+     "icon": "landing_craft",
+     "yaw": 45,
+     "h": 0.1,
+     "geo": [
+      126.64,
+      37.43
+     ],
+     "a": 0.3,
+     "b": 4.4,
+     "why": "landing craft"
+    },
+    {
+     "kind": "prop",
+     "icon": "landing_craft",
+     "yaw": 0,
+     "h": 0.13,
+     "geo": [
+      126.66,
+      37.385
+     ],
+     "a": 2.0,
+     "b": 4.4,
+     "why": "tank landing ship (LST)"
+    }
+   ]
+  },
+  {
+   "id": "b08_window",
+   "role": "problem",
+   "t_hint": [
+    29.8,
+    33.2
+   ],
+   "say": "That leaves about three hours, twice a day. Miss it, and the ships sit in mud.",
+   "clauses": [
+    {
+     "say": "That leaves about three hours, twice a day.",
+     "cap": "about three hours"
+    },
+    {
+     "say": "Miss it, and the ships sit in mud.",
+     "cap": "ships sit in mud"
+    }
+   ],
+   "cam": {
+    "lon": 126.6,
+    "lat": 37.46,
+    "hd": 0.42,
+    "transition": "glide",
+    "moves": [
+     [
+      0.0,
+      126.59,
+      37.455,
+      0.46
+     ],
+     [
+      2.2,
+      126.53,
+      37.41,
+      0.7,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "prop",
+     "icon": "tide_gauge",
+     "h": 0.12,
+     "geo": [
+      126.67,
+      37.51
+     ],
+     "a": 0.0,
+     "b": 3.9,
+     "why": "the tide sets the clock"
+    },
+    {
+     "kind": "chip",
+     "text": "3 hours · twice a day",
+     "a": 0.3,
+     "b": 2.4,
+     "pos": [
+      0.5,
+      0.2
+     ],
+     "fs": 56,
+     "col": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "kind": "gauge",
+     "pos": [
+      0.24,
+      0.6
+     ],
+     "rise": [
+      30,
+      8
+     ],
+     "max": 34,
+     "unit": "ft",
+     "dur": 2.6,
+     "h": 0.3,
+     "a": 1.5,
+     "b": 3.9,
+     "marks": [
+      [
+       23,
+       "LANDING CRAFT"
+      ],
+      [
+       29,
+       "LST"
+      ]
+     ]
+    },
+    {
+     "kind": "prop",
+     "icon": "landing_craft",
+     "yaw": 0,
+     "h": 0.11,
+     "geo": [
+      126.585,
+      37.415
+     ],
+     "a": 1.8,
+     "b": 3.9,
+     "why": "ships stranded on the mud"
+    }
+   ]
+  },
+  {
+   "id": "b09_fleet",
+   "role": "action",
+   "t_hint": [
+    33.4,
+    38.0
+   ],
+   "say": "September 15. Two hundred and thirty ships from seven navies thread one narrow channel.",
+   "clauses": [
+    {
+     "say": "September 15.",
+     "cap": "September 15"
+    },
+    {
+     "say": "Two hundred and thirty ships from seven navies",
+     "cap": "230 ships, seven navies"
+    },
+    {
+     "say": "thread one narrow channel.",
+     "cap": "one narrow channel"
+    }
+   ],
+   "cam": {
+    "lon": 126.35,
+    "lat": 37.25,
+    "hd": 1.0,
+    "transition": "cut",
+    "moves": [
+     [
+      0.0,
+      126.25,
+      37.15,
+      1.2
+     ],
+     [
+      2.6,
+      126.45,
+      37.35,
+      0.8,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "chip",
+     "text": "SEPT 15, 1950",
+     "a": 0.0,
+     "b": 1.3,
+     "pos": [
+      0.5,
+      0.115
+     ],
+     "fs": 62,
+     "col": [
+      255,
+      236,
+      190
+     ],
+     "why": "date banner"
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       126.12,
+       37.06
+      ],
+      [
+       126.3,
+       37.22
+      ],
+      [
+       126.44,
+       37.33
+      ],
+      [
+       126.53,
+       37.41
+      ],
+      [
+       126.578,
+       37.455
+      ]
+     ],
+     "col": [
+      255,
+      206,
+      60
+     ],
+     "w": 0.01,
+     "head": true,
+     "reveal": 2.4,
+     "a": 0.3,
+     "b": 4.8,
+     "why": "Flying Fish Channel"
+    },
+    {
+     "kind": "crowd",
+     "geo": [
+      126.37,
+      37.06
+     ],
+     "n": 10,
+     "icon": "warship",
+     "yaw": 0,
+     "fig_h": 0.045,
+     "rows": 2,
+     "a": 0.05,
+     "b": 5.0,
+     "why": "the fleet as ships, not dots"
+    },
+    {
+     "kind": "number",
+     "text": "230",
+     "sub": "SHIPS · 7 NAVIES",
+     "size_h": 0.07,
+     "pos": [
+      0.5,
+      0.21
+     ],
+     "chip": null,
+     "a": 1.35,
+     "b": 4.4
+    },
+    {
+     "kind": "prop",
+     "icon": "carrier",
+     "yaw": 45,
+     "h": 0.15,
+     "geo": [
+      126.26,
+      37.33
+     ],
+     "a": 0.3,
+     "b": 5.0,
+     "why": "carrier air cover"
+    }
+   ]
+  },
+  {
+   "id": "b10_wolmido",
+   "role": "action",
+   "t_hint": [
+    38.2,
+    42.0
+   ],
+   "say": "On the morning tide, Marines seize Wolmido, the island guarding the harbor.",
+   "clauses": [
+    {
+     "say": "On the morning tide,",
+     "cap": "the morning tide"
+    },
+    {
+     "say": "Marines seize Wolmido,",
+     "cap": "Marines seize Wolmido"
+    },
+    {
+     "say": "the island guarding the harbor.",
+     "cap": "the island guarding the harbor"
+    }
+   ],
+   "cam": {
+    "lon": 126.6,
+    "lat": 37.475,
+    "hd": 0.42,
+    "transition": "glide",
+    "moves": [
+     [
+      0.0,
+      126.59,
+      37.47,
+      0.62
+     ],
+     [
+      1.5,
+      126.595,
+      37.472,
+      0.44,
+      "glide"
+     ],
+     [
+      2.5,
+      126.61,
+      37.468,
+      0.64,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "label",
+     "text": "Wolmido",
+     "geo": [
+      126.598,
+      37.494
+     ],
+     "a": 0.6,
+     "b": 3.9,
+     "face": "montserrat_black",
+     "fs": 0.9
+    },
+    {
+     "kind": "pulse",
+     "geo": [
+      126.598,
+      37.476
+     ],
+     "r": 0.11,
+     "n": 3,
+     "period": 1.0,
+     "col": [
+      255,
+      120,
+      60
+     ],
+     "a": 0.1,
+     "b": 1.8,
+     "why": "naval gunfire on Wolmido"
+    },
+    {
+     "kind": "crowd",
+     "geo": [
+      126.545,
+      37.44
+     ],
+     "n": 5,
+     "icon": "landing_craft",
+     "yaw": 45,
+     "fig_h": 0.05,
+     "rows": 1,
+     "a": 0.4,
+     "b": 3.5,
+     "why": "landing craft"
+    },
+    {
+     "kind": "crowd",
+     "geo": [
+      126.598,
+      37.48
+     ],
+     "n": 4,
+     "icon": "armed_figure",
+     "fig_h": 0.07,
+     "rows": 1,
+     "a": 1.6,
+     "b": 3.5,
+     "why": "Marines ashore"
+    },
+    {
+     "kind": "prop",
+     "icon": "warship",
+     "yaw": 45,
+     "h": 0.14,
+     "geo": [
+      126.47,
+      37.395
+     ],
+     "a": 0.1,
+     "b": 3.5,
+     "why": "naval gunfire support"
+    }
+   ]
+  },
+  {
+   "id": "b11_seawall",
+   "role": "action",
+   "t_hint": [
+    42.2,
+    46.4
+   ],
+   "say": "On the evening tide, they climb ladders up the seawalls and into Inchon.",
+   "clauses": [
+    {
+     "say": "On the evening tide,",
+     "cap": "the evening tide"
+    },
+    {
+     "say": "they climb ladders up the seawalls",
+     "cap": "ladders up the seawalls"
+    },
+    {
+     "say": "and into Inchon.",
+     "cap": "into Inchon"
+    }
+   ],
+   "cam": {
+    "lon": 126.63,
+    "lat": 37.465,
+    "hd": 0.42,
+    "transition": "glide",
+    "moves": [
+     [
+      0.0,
+      126.615,
+      37.468,
+      0.46
+     ],
+     [
+      2.2,
+      126.632,
+      37.462,
+      0.6,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat"
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       126.585,
+       37.488
+      ],
+      [
+       126.605,
+       37.486
+      ],
+      [
+       126.622,
+       37.484
+      ]
+     ],
+     "col": [
+      70,
+      150,
+      255
+     ],
+     "w": 0.01,
+     "head": true,
+     "reveal": 1.0,
+     "a": 0.3,
+     "b": 4.4,
+     "why": "Red Beach assault"
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       126.6,
+       37.425
+      ],
+      [
+       126.635,
+       37.432
+      ],
+      [
+       126.662,
+       37.437
+      ]
+     ],
+     "col": [
+      70,
+      150,
+      255
+     ],
+     "w": 0.01,
+     "head": true,
+     "reveal": 1.0,
+     "a": 0.6,
+     "b": 4.4,
+     "why": "Blue Beach assault"
+    },
+    {
+     "kind": "crowd",
+     "geo": [
+      126.545,
+      37.44
+     ],
+     "n": 5,
+     "icon": "landing_craft",
+     "yaw": 45,
+     "fig_h": 0.05,
+     "rows": 1,
+     "a": 0.05,
+     "b": 3.0
+    },
+    {
+     "kind": "crowd",
+     "geo": [
+      126.648,
+      37.488
+     ],
+     "n": 5,
+     "icon": "armed_figure",
+     "fig_h": 0.07,
+     "rows": 1,
+     "a": 1.4,
+     "b": 4.4,
+     "why": "Marines over the wall"
+    },
+    {
+     "kind": "label",
+     "text": "Inchon",
+     "geo": [
+      126.65,
+      37.462
+     ],
+     "a": 2.6,
+     "b": 4.4,
+     "face": "montserrat_black",
+     "fs": 0.95
+    },
+    {
+     "kind": "pulse",
+     "geo": [
+      126.645,
+      37.47
+     ],
+     "r": 0.08,
+     "n": 2,
+     "period": 1.1,
+     "col": [
+      255,
+      206,
+      60
+     ],
+     "a": 2.4,
+     "b": 4.4
+    }
+   ]
+  },
+  {
+   "id": "b12_seoul",
+   "role": "payoff",
+   "t_hint": [
+    46.6,
+    56.0
+   ],
+   "say": "Cut off, the North's army breaks. On September 29, MacArthur hands Seoul back to the South. Three hours of tide turned the war.",
+   "tts": "Cut off, the North's army breaks. On September twenty-ninth, MacArthur hands Soul back to the South. Three hours of tide turned the war.",
+   "clauses": [
+    {
+     "say": "Cut off, the North's army breaks.",
+     "cap": "the North's army breaks"
+    },
+    {
+     "say": "On September 29,",
+     "cap": "September 29"
+    },
+    {
+     "say": "MacArthur hands Seoul back to the South.",
+     "cap": "Seoul back to the South"
+    },
+    {
+     "say": "Three hours of tide",
+     "cap": "three hours of tide"
+    },
+    {
+     "say": "turned the war.",
+     "cap": "turned the war"
+    }
+   ],
+   "cam": {
+    "lon": 127.6,
+    "lat": 36.8,
+    "hd": 7.5,
+    "transition": "glide",
+    "moves": [
+     [
+      0.0,
+      126.85,
+      37.4,
+      1.5
+     ],
+     [
+      2.2,
+      127.3,
+      37.1,
+      3.6,
+      "glide"
+     ],
+     [
+      4.2,
+      127.6,
+      36.8,
+      6.5,
+      "glide"
+     ],
+     [
+      6.0,
+      127.6,
+      37.5,
+      9.5,
+      "glide"
+     ]
+    ]
+   },
+   "plate": {
+    "state": "sat",
+    "fills": [
+     {
+      "region": "North Korea",
+      "col": "#C8322B",
+      "a": 0.0,
+      "alpha": 0.7
+     },
+     {
+      "region": "South Korea",
+      "col": "#2F6FD0",
+      "a": 2.4,
+      "alpha": 0.62,
+      "why": "the South restored"
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "route",
+     "pts": [
+      [
+       126.63,
+       37.46
+      ],
+      [
+       126.8,
+       37.52
+      ],
+      [
+       126.98,
+       37.57
+      ]
+     ],
+     "col": [
+      70,
+      150,
+      255
+     ],
+     "w": 0.012,
+     "head": true,
+     "reveal": 1.0,
+     "a": 0.0,
+     "b": 5.4,
+     "why": "Inchon to Seoul"
+    },
+    {
+     "kind": "prop",
+     "icon": "tank_b",
+     "yaw": 45,
+     "h": 0.085,
+     "geo": [
+      126.7,
+      37.4
+     ],
+     "a": 0.1,
+     "b": 2.6,
+     "why": "X Corps armour out of Inchon"
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       128.6,
+       35.87
+      ],
+      [
+       128.2,
+       36.4
+      ],
+      [
+       127.6,
+       36.9
+      ],
+      [
+       127.2,
+       37.25
+      ]
+     ],
+     "col": [
+      70,
+      150,
+      255
+     ],
+     "w": 0.012,
+     "head": true,
+     "reveal": 1.6,
+     "a": 0.6,
+     "b": 5.4,
+     "why": "breakout from Pusan"
+    },
+    {
+     "kind": "route",
+     "pts": [
+      [
+       128.05,
+       36.95
+      ],
+      [
+       127.95,
+       37.55
+      ],
+      [
+       127.85,
+       38.05
+      ]
+     ],
+     "col": [
+      236,
+      64,
+      52
+     ],
+     "w": 0.011,
+     "head": true,
+     "reveal": 1.0,
+     "a": 1.2,
+     "b": 5.4,
+     "why": "the North in retreat"
+    },
+    {
+     "kind": "chip",
+     "text": "SEPT 29, 1950",
+     "a": 2.1,
+     "b": 4.6,
+     "pos": [
+      0.5,
+      0.115
+     ],
+     "fs": 62,
+     "col": [
+      255,
+      236,
+      190
+     ],
+     "why": "date banner"
+    },
+    {
+     "kind": "capital",
+     "text": "Seoul",
+     "geo": [
+      126.98,
+      37.57
+     ],
+     "a": 2.2,
+     "b": 5.6
+    },
+    {
+     "kind": "pulse",
+     "geo": [
+      126.98,
+      37.57
+     ],
+     "r": 0.09,
+     "n": 2,
+     "period": 1.2,
+     "col": [
+      110,
+      180,
+      255
+     ],
+     "a": 2.4,
+     "b": 4.8
+    },
+    {
+     "kind": "flag_card",
+     "flag": "KR",
+     "geo": [
+      127.75,
+      35.95
+     ],
+     "size_w": 0.14,
+     "a": 2.8,
+     "b": 9.0
+    },
+    {
+     "kind": "prop",
+     "icon": "tank_b",
+     "yaw": 45,
+     "h": 0.08,
+     "geo": [
+      129.0,
+      36.5
+     ],
+     "a": 1.2,
+     "b": 9.4
+    },
+    {
+     "kind": "gauge",
+     "pos": [
+      0.26,
+      0.58
+     ],
+     "rise": [
+      2,
+      30
+     ],
+     "max": 34,
+     "unit": "ft",
+     "dur": 2.0,
+     "h": 0.28,
+     "a": 5.6,
+     "b": 9.4,
+     "marks": [
+      [
+       23,
+       "LANDING CRAFT"
+      ],
+      [
+       29,
+       "LST"
+      ]
+     ],
+     "why": "the tide closes the loop"
+    }
+   ]
+  }
+ ]
+}

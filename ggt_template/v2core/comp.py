@@ -1082,8 +1082,10 @@ def _plan_box(ov, spr, x, y):
     if kind == "crowd":
         return crowd_box(ov, x, y)
     if kind == "gauge":
+        # the column plus its threshold labels, which run right of the glass
         gw, gh = gauge_size(ov)
-        return (x - gw / 2, y - gh / 2, x + gw / 2, y + gh / 2)
+        tw = max([len(f"{m[0]} ft  {m[1]}") for m in ov.get("marks") or [[0, ""]]]) * 46 * 0.62
+        return (x - gw / 2, y - gh / 2 - gh * 0.12, x - gw / 2 + gw * 0.46 + tw, y + gh / 2)
     if kind == "pulse":
         r = float(ov.get("r", 0.12)) * W
         return (x - r, y - r, x + r, y + r)
