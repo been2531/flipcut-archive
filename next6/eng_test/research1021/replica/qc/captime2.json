@@ -1,0 +1,714 @@
+[
+{
+"t": 0.0,
+"text": "This",
+"orig": 0.033,
+"d": 0.033,
+"score": -0.057,
+"ok": false
+},
+{
+"t": 0.667,
+"text": "is France",
+"orig": 0.5,
+"d": -0.167,
+"score": 0.057,
+"ok": true
+},
+{
+"t": 1.533,
+"text": "It shares land borders",
+"orig": 1.433,
+"d": -0.1,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 2.7,
+"text": "with Spain",
+"orig": 2.833,
+"d": 0.133,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 3.467,
+"text": "Belgium",
+"orig": 3.7,
+"d": 0.233,
+"score": 0.008,
+"ok": false
+},
+{
+"t": 4.0,
+"text": "Germany",
+"orig": 3.767,
+"d": -0.233,
+"score": 0.014,
+"ok": false
+},
+{
+"t": 4.667,
+"text": "Switzerland",
+"orig": 4.467,
+"d": -0.2,
+"score": 0.004,
+"ok": false
+},
+{
+"t": 5.4,
+"text": "and Italy",
+"orig": 5.533,
+"d": 0.133,
+"score": 0.012,
+"ok": false
+},
+{
+"t": 6.0,
+"text": "And don't forget",
+"orig": 5.767,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 6.533,
+"text": "Andorra",
+"orig": 6.3,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 7.167,
+"text": "Luxembourg",
+"orig": 6.933,
+"d": -0.234,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 7.7,
+"text": "Monaco",
+"orig": 7.467,
+"d": -0.233,
+"score": 0.008,
+"ok": false
+},
+{
+"t": 8.567,
+"text": "Suriname",
+"orig": 8.433,
+"d": -0.134,
+"score": 0.002,
+"ok": false
+},
+{
+"t": 9.233,
+"text": "and Brazil",
+"orig": 9.233,
+"d": 0.0,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 11.233,
+"text": "Yeah",
+"orig": 11.2,
+"d": -0.033,
+"score": 0.001,
+"ok": false
+},
+{
+"t": 11.533,
+"text": "that Brazil",
+"orig": 11.6,
+"d": 0.067,
+"score": 0.308,
+"ok": true
+},
+{
+"t": 12.467,
+"text": "So",
+"orig": 12.233,
+"d": -0.234,
+"score": 0.001,
+"ok": false
+},
+{
+"t": 12.967,
+"text": "how did part of France",
+"orig": 12.833,
+"d": -0.134,
+"score": 0.005,
+"ok": false
+},
+{
+"t": 13.833,
+"text": "known as French Guiana",
+"orig": 13.8,
+"d": -0.033,
+"score": 0.016,
+"ok": true
+},
+{
+"t": 15.0,
+"text": "end up",
+"orig": 14.967,
+"d": -0.033,
+"score": 0.002,
+"ok": false
+},
+{
+"t": 15.3,
+"text": "on another continent",
+"orig": 15.233,
+"d": -0.067,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 16.633,
+"text": "Well",
+"orig": 16.867,
+"d": 0.234,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 16.95,
+"text": "the answer",
+"orig": 16.867,
+"d": -0.083,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 17.4,
+"text": "as usual",
+"orig": 17.467,
+"d": 0.067,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 18.367,
+"text": "colonialism",
+"orig": 18.4,
+"d": 0.033,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 19.533,
+"text": "1493",
+"orig": 19.3,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 20.6,
+"text": "Christopher Columbus",
+"orig": 20.367,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 21.433,
+"text": "has just returned",
+"orig": 21.2,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 22.233,
+"text": "from his voyage",
+"orig": 22.0,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 22.967,
+"text": "and tells Europe",
+"orig": 22.733,
+"d": -0.234,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 23.633,
+"text": "about a route",
+"orig": 23.4,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 24.167,
+"text": "to the New World",
+"orig": 23.933,
+"d": -0.234,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 25.3,
+"text": "And then it begins",
+"orig": 25.533,
+"d": 0.233,
+"score": 0.018,
+"ok": true
+},
+{
+"t": 26.733,
+"text": "Portugal and Spain",
+"orig": 26.5,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 27.567,
+"text": "were the first",
+"orig": 27.333,
+"d": -0.234,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 28.067,
+"text": "to actively colonize",
+"orig": 28.0,
+"d": -0.067,
+"score": 0.009,
+"ok": false
+},
+{
+"t": 29.033,
+"text": "South America",
+"orig": 29.133,
+"d": 0.1,
+"score": 0.001,
+"ok": false
+},
+{
+"t": 29.8,
+"text": "and under",
+"orig": 29.567,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 30.133,
+"text": "the Treaty of Tordesillas",
+"orig": 29.9,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 31.5,
+"text": "they basically split",
+"orig": 31.267,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 32.367,
+"text": "almost the entire continent",
+"orig": 32.133,
+"d": -0.234,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 33.733,
+"text": "between themselves",
+"orig": 33.5,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 34.7,
+"text": "*Hey",
+"orig": 34.6,
+"d": -0.1,
+"score": 0.005,
+"ok": false
+},
+{
+"t": 35.133,
+"text": "*I want in too",
+"orig": 34.9,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 36.267,
+"text": "*What about me",
+"orig": 36.167,
+"d": -0.1,
+"score": 0.032,
+"ok": true
+},
+{
+"t": 37.2,
+"text": "*Am I a joke to you",
+"orig": 37.267,
+"d": 0.067,
+"score": 0.042,
+"ok": true
+},
+{
+"t": 39.033,
+"text": "But if you show up",
+"orig": 39.267,
+"d": 0.234,
+"score": 0.065,
+"ok": true
+},
+{
+"t": 39.633,
+"text": "late to the party",
+"orig": 39.7,
+"d": 0.067,
+"score": 0.003,
+"ok": false
+},
+{
+"t": 40.5,
+"text": "you get the leftover",
+"orig": 40.267,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 41.233,
+"text": "pieces of cake",
+"orig": 41.3,
+"d": 0.067,
+"score": 0.206,
+"ok": true
+},
+{
+"t": 42.42,
+"text": "The northern coast",
+"orig": 42.2,
+"d": -0.22,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 43.067,
+"text": "of South America",
+"orig": 42.833,
+"d": -0.234,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 43.6,
+"text": "didn't look very attractive",
+"orig": 43.367,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 44.967,
+"text": "no rich empires",
+"orig": 44.733,
+"d": -0.234,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 45.9,
+"text": "no gold",
+"orig": 45.667,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 46.85,
+"text": "just jungle",
+"orig": 46.633,
+"d": -0.217,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 47.433,
+"text": "heat",
+"orig": 47.2,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 48.2,
+"text": "and malaria",
+"orig": 47.967,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 49.45,
+"text": "*Still better",
+"orig": 49.267,
+"d": -0.183,
+"score": 0.02,
+"ok": true
+},
+{
+"t": 50.133,
+"text": "*than nothing",
+"orig": 49.9,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 51.167,
+"text": "So",
+"orig": 51.133,
+"d": -0.034,
+"score": 0.013,
+"ok": false
+},
+{
+"t": 51.467,
+"text": "England",
+"orig": 51.233,
+"d": -0.234,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 51.9,
+"text": "the Netherlands",
+"orig": 51.667,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 52.45,
+"text": "and France",
+"orig": 52.233,
+"d": -0.217,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 53.1,
+"text": "battled over the region",
+"orig": 52.867,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 54.433,
+"text": "and it was eventually",
+"orig": 54.367,
+"d": -0.066,
+"score": 0.046,
+"ok": true
+},
+{
+"t": 55.15,
+"text": "divided",
+"orig": 55.367,
+"d": 0.217,
+"score": 0.046,
+"ok": true
+},
+{
+"t": 55.5,
+"text": "into three territories",
+"orig": 55.6,
+"d": 0.1,
+"score": 0.059,
+"ok": true
+},
+{
+"t": 57.567,
+"text": "In the 19th century",
+"orig": 57.333,
+"d": -0.234,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 58.167,
+"text": "after the wars",
+"orig": 57.933,
+"d": -0.234,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 58.733,
+"text": "of independence",
+"orig": 58.5,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 59.567,
+"text": "new countries",
+"orig": 59.333,
+"d": -0.234,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 60.167,
+"text": "began to form",
+"orig": 59.933,
+"d": -0.234,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 60.967,
+"text": "But French Guiana",
+"orig": 60.733,
+"d": -0.234,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 61.7,
+"text": "took a different path",
+"orig": 61.467,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 62.767,
+"text": "instead of becoming",
+"orig": 62.533,
+"d": -0.234,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 63.467,
+"text": "independent",
+"orig": 63.7,
+"d": 0.233,
+"score": 0.002,
+"ok": false
+},
+{
+"t": 64.267,
+"text": "France",
+"orig": 64.033,
+"d": -0.234,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 64.667,
+"text": "gradually made it",
+"orig": 64.433,
+"d": -0.234,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 65.367,
+"text": "part of the country",
+"orig": 65.133,
+"d": -0.234,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 66.167,
+"text": "and later",
+"orig": 65.933,
+"d": -0.234,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 66.667,
+"text": "it became",
+"orig": 66.433,
+"d": -0.234,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 67.067,
+"text": "an overseas region",
+"orig": 66.833,
+"d": -0.234,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 68.0,
+"text": "of France",
+"orig": 67.767,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 68.4,
+"text": "where residents",
+"orig": 68.167,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 69.1,
+"text": "hold French citizenship",
+"orig": 68.867,
+"d": -0.233,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 70.333,
+"text": "use the euro",
+"orig": 70.533,
+"d": 0.2,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 71.1,
+"text": "and live",
+"orig": 70.9,
+"d": -0.2,
+"score": 0.0,
+"ok": false
+},
+{
+"t": 71.733,
+"text": "under French law",
+"orig": 71.5,
+"d": -0.233,
+"score": -0.0,
+"ok": false
+}
+]

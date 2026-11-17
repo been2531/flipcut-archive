@@ -1,0 +1,33 @@
+{
+ "kind": "clip",
+ "slug": "x-ep15",
+ "title": "이 판정, 누가 매기는 걸까?",
+ "source": "../../refs/xshorts/ep15-work.mp4",
+ "segment": {
+  "start": 0,
+  "end": 25.65
+ },
+ "layout": "letterbox",
+ "look": "r3c1",
+ "titleBar": {
+  "title": "이 판정,\n누가 매기는 걸까?"
+ },
+ "audio": "source",
+ "subtitles": "ep15.subs.json",
+ "subtitleTimebase": "clip",
+ "credit": {
+  "text": "출처 Would Thiel Buy It? 봇 v8 (57299e7) · Not affiliated with Peter Thiel",
+  "position": "bottom-right"
+ },
+ "style": {
+  "window": "tall",
+  "edge": "straight"
+ },
+ "letterbox": {
+  "grayscale": false
+ },
+ "endCta": false,
+ "hookIntro": false,
+ "loudnorm": false,
+ "hookSfxVolume": 0
+}

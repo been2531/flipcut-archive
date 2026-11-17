@@ -1,0 +1,934 @@
+{
+ "plan": {
+  "total": 83.213,
+  "first_word": 0.0,
+  "wpm": 133,
+  "tail": 1.6,
+  "lines": 9,
+  "words": 181
+ },
+ "camera": {
+  "longest_still_s": 8.57,
+  "still_end_t": 81.8,
+  "moving_frac": 0.653,
+  "closest_km": 7.91,
+  "widest_km": 5858.0,
+  "max_zoom_v": 2.38,
+  "loop_view_diff": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "layer_gaps": 13405,
+  "gap_t": [
+   [
+    "bering7_hr",
+    6.47
+   ],
+   [
+    "bering7_hr",
+    10.2
+   ],
+   [
+    "bering7_hr",
+    10.23
+   ],
+   [
+    "bering7_hr",
+    10.27
+   ],
+   [
+    "bering7_hr",
+    10.3
+   ],
+   [
+    "bering7_hr",
+    10.33
+   ],
+   [
+    "bering7_hr",
+    10.37
+   ],
+   [
+    "bering7_hr",
+    10.4
+   ]
+  ],
+  "hold_zoom_fails": [],
+  "wide_viewport_fails": [],
+  "glide_fails": [],
+  "smooth": {
+   "max_zoom_v": 2.38,
+   "max_pan_v": 1.27,
+   "max_zoom_a": 3.45,
+   "max_pan_a": 0.85,
+   "fails": []
+  },
+  "cover_ok": [
+   "bab10_c",
+   "bab12_c",
+   "bab8_c",
+   "bering10_hr",
+   "bering7_hr",
+   "diom13_s2",
+   "ore10_c",
+   "ore13_c",
+   "ore8_c",
+   "saib10_c",
+   "saib13_c",
+   "saib8_c",
+   "trin10_c",
+   "trin12_s",
+   "trin8_c"
+  ],
+  "partial_plate_edges": 0,
+  "ballistic_fails": []
+ },
+ "living_motion_fails": [],
+ "pill_fit_fails": [],
+ "land_seam": {
+  "bering7_hr": {
+   "z": 7,
+   "bmng_ok": true,
+   "raw_band": 0.0,
+   "fix_active": true
+  },
+  "bering10_hr": {
+   "z": 10,
+   "bmng_ok": true,
+   "raw_band": 0.0,
+   "fix_active": true
+  },
+  "ore8_c": {
+   "z": 8,
+   "bmng_ok": true,
+   "raw_band": 0.0,
+   "fix_active": true
+  },
+  "bab8_c": {
+   "z": 8,
+   "bmng_ok": true,
+   "raw_band": 9.56,
+   "fix_active": true
+  },
+  "saib8_c": {
+   "z": 8,
+   "bmng_ok": true,
+   "raw_band": 0.0,
+   "fix_active": true
+  },
+  "trin8_c": {
+   "z": 8,
+   "bmng_ok": true,
+   "raw_band": 0.0,
+   "fix_active": true
+  },
+  "bab10_c": {
+   "z": 10,
+   "bmng_ok": true,
+   "raw_band": 6.91,
+   "fix_active": true
+  },
+  "ore10_c": {
+   "z": 10,
+   "bmng_ok": true,
+   "raw_band": 0.0,
+   "fix_active": true
+  },
+  "saib10_c": {
+   "z": 10,
+   "bmng_ok": true,
+   "raw_band": 0.0,
+   "fix_active": true
+  },
+  "trin10_c": {
+   "z": 10,
+   "bmng_ok": true,
+   "raw_band": 0.0,
+   "fix_active": true
+  },
+  "bab12_c": {
+   "z": 12,
+   "bmng_ok": true,
+   "raw_band": 2.89,
+   "fix_active": true
+  },
+  "diom13_s2": {
+   "z": 13,
+   "bmng_ok": true,
+   "raw_band": 0.0,
+   "fix_active": true
+  },
+  "trin12_s": {
+   "z": 12,
+   "bmng_ok": true,
+   "raw_band": 0.57,
+   "fix_active": true
+  },
+  "ore13_c": {
+   "z": 13,
+   "bmng_ok": true,
+   "raw_band": 1.9,
+   "fix_active": true
+  },
+  "saib13_c": {
+   "z": 13,
+   "bmng_ok": true,
+   "raw_band": 0.0,
+   "fix_active": true
+  }
+ },
+ "clouds": {
+  "world4": 20.09,
+  "bering7_hr": 27.04,
+  "bering10_hr": 0.0,
+  "ore8_c": 0.0,
+  "bab8_c": 0.01,
+  "saib8_c": 0.0,
+  "trin8_c": 0.0,
+  "bab10_c": 0.04,
+  "ore10_c": 0.0,
+  "saib10_c": 0.0,
+  "trin10_c": 0.0,
+  "bab12_c": 0.0,
+  "trin12_s": 0.0
+ },
+ "sharpness": {
+  "diom13_s2": {
+   "z": 13,
+   "lap_var_p85": 54.8,
+   "edge_grad_p85": 1.31
+  },
+  "ore13_c": {
+   "z": 13,
+   "lap_var_p85": 51.0,
+   "edge_grad_p85": 3.99
+  },
+  "saib13_c": {
+   "z": 13,
+   "lap_var_p85": 16.0,
+   "edge_grad_p85": 1.84
+  }
+ },
+ "weather_fx": [],
+ "track": "geo",
+ "key_px": {
+  "GapFX#hook_gap": 330.0,
+  "FlagCardFX#hook_flag_rus": 150.0,
+  "FlagCardFX#hook_flag_usa": 150.0,
+  "GapFX#gap_bab": 330.0,
+  "GapFX#gap_trin": 330.0,
+  "GapFX#gap_ore": 330.0,
+  "GapFX#gap_saib": 330.0,
+  "GapFX#gap_diom": 330.0,
+  "DateLineFX#date_line": 900.0,
+  "CalendarFlipFX#cal_us": 200.0,
+  "CalendarFlipFX#cal_ru": 200.0,
+  "GapFX#payoff": 330.0
+ },
+ "empty_beat": {
+  "longest_s": 5.15,
+  "end_t": 64.25
+ },
+ "opening": [],
+ "layout": {
+  "frames": 832,
+  "layout_flags": 3,
+  "icon_share": 0.476,
+  "icon_secs": "xxxxx..........xxxx.........xxxx.........xxxx..........xxxxx......xxxxxxxxxxxxxxxxxx",
+  "groups_per_10s": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "max_props": 0,
+  "d_on_median": 0.0,
+  "labels": [
+   [
+    "YEMEN",
+    12.28,
+    13.92
+   ],
+   [
+    "DJIBOUTI",
+    12.72,
+    13.92
+   ],
+   [
+    "VENEZUELA",
+    24.51,
+    26.51
+   ],
+   [
+    "TRINIDAD",
+    25.31,
+    26.51
+   ],
+   [
+    "SERPENT'S MOUTH",
+    26.85,
+    31.28
+   ],
+   [
+    "DENMARK",
+    37.83,
+    39.61
+   ],
+   [
+    "SWEDEN",
+    38.41,
+    39.61
+   ],
+   [
+    "\u00d8RESUND STRAIT",
+    39.61,
+    44.53
+   ],
+   [
+    "AUSTRALIA",
+    51.98,
+    53.9
+   ],
+   [
+    "PAPUA NEW GUINEA",
+    52.7,
+    53.9
+   ],
+   [
+    "TORRES STRAIT",
+    51.12,
+    53.32
+   ],
+   [
+    "RUSSIA",
+    66.36,
+    67.98
+   ],
+   [
+    "USA",
+    66.78,
+    67.98
+   ],
+   [
+    "BERING STRAIT",
+    65.4,
+    67.6
+   ],
+   [
+    "400 YEARS OF SHIP TOLLS",
+    42.43,
+    46.07
+   ],
+   [
+    "MAINLAND: 140 KM",
+    58.98,
+    57.86
+   ]
+  ]
+ },
+ "layout_icon_only_share": 0.0,
+ "hero_size": {},
+ "static_elements": {},
+ "safe_area": {},
+ "short_pops": {},
+ "rider_speed": [],
+ "staging": {
+  "shots": [],
+  "warnings": [],
+  "compared": [
+   "diomede-islands-fc",
+   "hormuz-chokepoint",
+   "panama-drought-fc"
+  ]
+ },
+ "vo_noun_match": [
+  [
+   30.81,
+   "strait",
+   "strait",
+   [
+    "CountryLabel#"
+   ]
+  ],
+  [
+   36.95,
+   "europe",
+   "europe",
+   [
+    "CountryLabel#"
+   ]
+  ],
+  [
+   39.61,
+   "strait",
+   "strait",
+   [
+    "CountryLabel#"
+   ]
+  ],
+  [
+   45.05,
+   "ships",
+   "ship",
+   [
+    "CountryLabel#"
+   ]
+  ],
+  [
+   51.32,
+   "strait",
+   "strait",
+   [
+    "CountryLabel#"
+   ]
+  ],
+  [
+   55.38,
+   "island",
+   "island",
+   [
+    "GapFX#gap_saib"
+   ]
+  ],
+  [
+   65.68,
+   "strait",
+   "strait",
+   [
+    "CountryLabel#"
+   ]
+  ],
+  [
+   75.5,
+   "island",
+   "island",
+   [
+    "GapFX#gap_diom",
+    "CalendarFlipFX#cal_ru"
+   ]
+  ],
+  [
+   77.89,
+   "islands",
+   "island",
+   []
+  ]
+ ],
+ "hero_photoreal": {
+  "calendar_blank_photoreal_3d.png": [
+   0.709,
+   false
+  ]
+ },
+ "ending_endpoints_out": [],
+ "icon_words": [],
+ "icon_families": [],
+ "thumb": {
+  "plan": {
+   "text": [
+    "3.8 KM"
+   ],
+   "hero": "the two real Diomede islands big with the glowing gap line and the RUS/USA flag cards",
+   "t": 1.2,
+   "view": [
+    -168.985,
+    65.775,
+    8.5
+   ],
+   "label": "Diomede Islands",
+   "why": "visual hook = the real gap on satellite + one number (ref 8B8n6ULL_aY thumbnail style: map + flags, minimal text)"
+  },
+  "file": "/workspace/next6/eng_test/country/almost-touch-countdown/thumb/thumb_almost-touch-countdown.jpg"
+ },
+ "spec": "/workspace/next6/eng_test/country/almost-touch-countdown/ggt/episode.json",
+ "font_floor": {
+  "min_px": 46,
+  "below_36px": []
+ },
+ "polygon_box_fails": [],
+ "diagram_reticle_ban_fails": [],
+ "no_2d_scanned_modules": [
+  "fc_actors",
+  "fc_arctic",
+  "fc_assets",
+  "fc_before_after",
+  "fc_bgm",
+  "fc_capgate",
+  "fc_cartoon_faces",
+  "fc_constants",
+  "fc_cross_section",
+  "fc_dot_density",
+  "fc_dot_density_io",
+  "fc_election",
+  "fc_election_data",
+  "fc_factcheck",
+  "fc_football_safe",
+  "fc_geo",
+  "fc_heading",
+  "fc_hero",
+  "fc_keepout",
+  "fc_landleak",
+  "fc_licence",
+  "fc_mapfetch",
+  "fc_panel_util",
+  "fc_place",
+  "fc_post",
+  "fc_render",
+  "fc_same_scale_compare",
+  "fc_seamatch",
+  "fc_searoute",
+  "fc_shipscale",
+  "fc_spec",
+  "fc_truefleet",
+  "fc_wordalign",
+  "fc_zoomfit",
+  "ggt_cinema_skills",
+  "ggt_fx",
+  "ggt_sprites",
+  "weather_fx"
+ ],
+ "no_2d_legacy_exempt": [
+  "cinema_fx",
+  "cloud_qc",
+  "ggt_kit",
+  "ggt_kit2",
+  "ggt_motion",
+  "gt",
+  "icons_hf",
+  "opening_sig",
+  "preflight",
+  "props",
+  "qc_kit",
+  "svg_art"
+ ],
+ "no_2d_procedural_art_fails": [],
+ "tofu_emoji_fails": [
+  "L9('\u00d8RESUND STRAIT' -> \u00d8)"
+ ],
+ "rect_photo_count": 0,
+ "rect_photos": [],
+ "length_range": [
+  10.0,
+  180.0
+ ],
+ "subtitle_zone_fails": [],
+ "box_occlusion_fails": [],
+ "camera_pan_zoom_box_fails": [],
+ "semantics": {
+  "declared": 29,
+  "kinds": {
+   "label": 16,
+   "badge": 0,
+   "graphic": 0,
+   "prop": 0,
+   "number": 13
+  }
+ },
+ "stills": {
+  "times": [
+   0.0,
+   2.02,
+   12.67,
+   25.02,
+   29.64,
+   40.27,
+   52.49,
+   59.7,
+   67.11,
+   83.17
+  ],
+  "map_sat": [
+   0.388,
+   0.392,
+   0.302,
+   0.608,
+   0.49,
+   0.529,
+   0.42,
+   0.51,
+   0.533,
+   0.412
+  ],
+  "sat_median": 0.455,
+  "loop_still_mad": 0.0,
+  "sheet": "/workspace/next6/eng_test/country/almost-touch-countdown/ggt/qc/preflight_stills.jpg",
+  "sheet_12up": "/workspace/next6/eng_test/country/almost-touch-countdown/ggt/qc/almost-touch-countdown_42s_sheet.jpg",
+  "times_12up": [
+   0.0,
+   1.0,
+   3.15,
+   6.6,
+   17.55,
+   29.59,
+   39.21,
+   53.64,
+   66.63,
+   73.94,
+   79.09,
+   82.41
+  ]
+ },
+ "land_sea_leak": {
+  "samples": 0,
+  "worst": [],
+  "tint": [
+   {
+    "layer": "world4",
+    "land_shift": 0.0
+   },
+   {
+    "layer": "bering7_hr",
+    "land_shift": 0.0
+   },
+   {
+    "layer": "bering10_hr",
+    "land_shift": 0.0
+   },
+   {
+    "layer": "ore8_c",
+    "land_shift": 0.0
+   },
+   {
+    "layer": "bab8_c",
+    "land_shift": 0.0
+   },
+   {
+    "layer": "saib8_c",
+    "land_shift": 0.0
+   },
+   {
+    "layer": "trin8_c",
+    "land_shift": 0.0
+   },
+   {
+    "layer": "bab10_c",
+    "land_shift": 0.0
+   },
+   {
+    "layer": "ore10_c",
+    "land_shift": 0.0
+   },
+   {
+    "layer": "saib10_c",
+    "land_shift": 0.0
+   },
+   {
+    "layer": "trin10_c",
+    "land_shift": 0.0
+   },
+   {
+    "layer": "bab12_c",
+    "land_shift": 0.0
+   },
+   {
+    "layer": "trin12_s",
+    "land_shift": 0.0
+   },
+   {
+    "layer": "ore13_c",
+    "land_shift": 0.0
+   },
+   {
+    "layer": "saib13_c",
+    "land_shift": 0.0
+   }
+  ]
+ },
+ "caption_occlusion": {
+  "samples_failing": 8,
+  "shorts_zone": [
+   90,
+   1220,
+   990,
+   1500
+  ],
+  "first": [
+   {
+    "t": 12.33,
+    "kind": "shorts_zone",
+    "frac": 0.0255,
+    "who": [
+     "Cutout#"
+    ]
+   },
+   {
+    "t": 12.4,
+    "kind": "shorts_zone",
+    "frac": 0.0409,
+    "who": [
+     "Cutout#"
+    ]
+   },
+   {
+    "t": 24.56,
+    "kind": "shorts_zone",
+    "frac": 0.225,
+    "who": [
+     "Cutout#"
+    ]
+   },
+   {
+    "t": 24.6,
+    "kind": "shorts_zone",
+    "frac": 0.275,
+    "who": [
+     "Cutout#"
+    ]
+   },
+   {
+    "t": 37.88,
+    "kind": "shorts_zone",
+    "frac": 0.0293,
+    "who": [
+     "Cutout#"
+    ]
+   },
+   {
+    "t": 38.0,
+    "kind": "shorts_zone",
+    "frac": 0.0023,
+    "who": [
+     "Cutout#"
+    ]
+   }
+  ]
+ },
+ "mixed_scale_ships": {
+  "samples_failing": 0,
+  "first": []
+ },
+ "duplicate_markers": {
+  "samples_failing": 0,
+  "first": []
+ },
+ "text_occlusion": {
+  "frames_failing": 121,
+  "first": [
+   {
+    "t": 12.4,
+    "px": 13,
+    "hits": [
+     [
+      "Cutout# under text 11%",
+      10
+     ]
+    ]
+   },
+   {
+    "t": 12.4667,
+    "px": 13,
+    "hits": [
+     [
+      "Cutout# under text 17%",
+      16
+     ]
+    ]
+   },
+   {
+    "t": 12.5333,
+    "px": 13,
+    "hits": [
+     [
+      "Cutout# under text 16%",
+      15
+     ]
+    ]
+   },
+   {
+    "t": 12.6,
+    "px": 13,
+    "hits": [
+     [
+      "Cutout# under text 15%",
+      14
+     ]
+    ]
+   },
+   {
+    "t": 12.6667,
+    "px": 13,
+    "hits": [
+     [
+      "Cutout# under text 15%",
+      14
+     ]
+    ]
+   },
+   {
+    "t": 12.7333,
+    "px": 13,
+    "hits": [
+     [
+      "Cutout# under text 15%",
+      14
+     ]
+    ]
+   }
+  ]
+ },
+ "zoom_fit": {
+  "samples_failing": 16,
+  "first": [
+   [
+    12.6,
+    "Cutout#",
+    "graphic partly off-frame (71% visible)"
+   ],
+   [
+    12.6,
+    "Cutout#",
+    "graphic partly off-frame (93% visible)"
+   ],
+   [
+    12.8,
+    "Cutout#",
+    "graphic partly off-frame (65% visible)"
+   ],
+   [
+    12.8,
+    "Cutout#",
+    "graphic partly off-frame (90% visible)"
+   ],
+   [
+    13.0,
+    "Cutout#",
+    "graphic partly off-frame (66% visible)"
+   ],
+   [
+    13.0,
+    "Cutout#",
+    "graphic partly off-frame (90% visible)"
+   ],
+   [
+    13.2,
+    "Cutout#",
+    "graphic partly off-frame (65% visible)"
+   ],
+   [
+    13.2,
+    "Cutout#",
+    "graphic partly off-frame (89% visible)"
+   ]
+  ]
+ },
+ "heading_consistency": {
+  "samples_failing": 0,
+  "first": []
+ },
+ "ship_label_overlap": {
+  "samples_failing": 0,
+  "first": []
+ },
+ "cartoon_faces": {
+  "enabled": false,
+  "actors": 0
+ },
+ "football_safe": {
+  "ok": true,
+  "messages": []
+ },
+ "licence": {
+  "ok": true,
+  "credits": [
+   "Contains modified Copernicus Sentinel data 2016, processed by EOX IT Services GmbH / CC BY 4.0"
+  ],
+  "fails": []
+ },
+ "lessons": {
+  "enforced": [
+   "L001:no-2d-procedural-art",
+   "L002:no-tofu-emoji",
+   "L003:subtitle-safe-zone",
+   "L004:box-occlusion",
+   "L004b:camera-pan-zoom-box",
+   "L005:naro-pacing",
+   "L006:no-photo-spam",
+   "L007:polygon-box-ban",
+   "L008:font-size-floor",
+   "L009:living-motion",
+   "L010:static-element",
+   "L010b:ending-endpoints",
+   "L011:land-only",
+   "L012:hero-size",
+   "L014:icon-share",
+   "L015:flat-vector",
+   "L021:vo-noun-match",
+   "L022:hero-photoreal",
+   "L024:camera-smooth",
+   "L025:hero-size",
+   "L026:short-pop",
+   "L027:rider-speed",
+   "L031:factcheck",
+   "L032:staging-repeat",
+   "L033:safe-area-clip",
+   "L034:thumb-empty",
+   "L039:land-sea-leak",
+   "L041:caption-occlusion",
+   "L042:mixed-scale-ships",
+   "L043:mixed-scale-ships",
+   "L044:duplicate-marker",
+   "L045:ship-label-overlap",
+   "L047:text-occlusion",
+   "L050:zoom-fit",
+   "L053:naro-pacing",
+   "L054:heading-consistency",
+   "L055:text-occlusion",
+   "L056:licence",
+   "L057:land-seam"
+  ],
+  "review_or_actor": [
+   "L013:actor:fc_actors.HeroShipFX/HeroLaunchFX/SpeedPinsFX/HurricaneBeltFX/SeaSurfaceFX",
+   "L016:review:thumb-frame0",
+   "L017:review:polish-iterations",
+   "L018:actor:fc_spec.hero-lib",
+   "L019:review:ledger-updated",
+   "L020:actor:flipcut.st_tts",
+   "L023:review:hero-readability-and-ocean-blend",
+   "L028:actor:fc_actors.HeroShipFX/coupled_wake",
+   "L029:actor:fc_render/fc_actors perf",
+   "L030:actor:fc_seamatch",
+   "L035:review:closeup-quality",
+   "L036:review:audit-all-beats",
+   "L037:actor:fc_render",
+   "L038:review:closeups",
+   "L040:actor:fc_truefleet",
+   "L046:review:reference-flow-copy",
+   "L048:actor:fc_keepout",
+   "L049:review:one-final-render",
+   "L051:review:self-audit",
+   "L052:review:shared-defaults"
+  ],
+  "missing_gate": []
+ },
+ "fails": [
+  "[plan] VO 133 wpm (GGT 176-211)",
+  "[plan] meta.json missing",
+  "[timing] empty beat 5.15 s ending 64.25 s: nothing new on screen (lesson l)",
+  "[timing] payoff #payoff starts -2.22 s from its word (need -0.2..+0.05; lesson m)",
+  "[layout] overlap 25:CountryLabel:\u00d8RESUND STRAIT 44:CountryLabel:400 YEARS OF SHIP TOLL 42.55-44.75",
+  "[layout] overlap 32:CountryLabel:PAPUA NEW GUINEA/leader 33:CountryLabel:TORRES STRAIT 52.85-53.55",
+  "[layout] overlap 32:CountryLabel:PAPUA NEW GUINEA 33:CountryLabel:TORRES STRAIT 53.15-53.55",
+  "[timing] 45:CountryLabel:MAINLAND: 140 KM on screen -0.44 s (flash)",
+  "[vo-noun] [vo-noun-match] VO names something not on screen: ['islands@77.89s'] - show it in that beat or declare \"shows\" on the actor that does (lesson L021)",
+  "[quality] [no-tofu-emoji] non-ASCII/emoji characters cause hollow tofu boxes (\u25a1) in Fredoka/Roboto: [\"L9('\u00d8RESUND STRAIT' -> \u00d8)\"] (lesson aq)",
+  "[caption-occlusion] [caption-occlusion] shorts_zone covered 12.3-12.4s (max 4.1% of the Shorts caption zone) by ['Cutout#']",
+  "[caption-occlusion] [caption-occlusion] shorts_zone covered 24.6-24.6s (max 27.5% of the Shorts caption zone) by ['Cutout#']",
+  "[caption-occlusion] [caption-occlusion] shorts_zone covered 37.9-38.0s (max 2.9% of the Shorts caption zone) by ['Cutout#']",
+  "[caption-occlusion] [caption-occlusion] shorts_zone covered 66.4-66.4s (max 0.4% of the Shorts caption zone) by ['Cutout#']",
+  "[text-occlusion] [text-occlusion] 12.40-13.67s graphics cover text: ['Cutout# under text 10%', 'Cutout# under text 11%', 'Cutout# under text 12%', 'Cutout# under text 13%', 'Cutout# under text 14%', 'Cutout# under text 15%', 'Cutout# under text 16%', 'Cutout# under text 17%', 'Cutout# under text 5%'] (max 13 half-res px)",
+  "[text-occlusion] [text-occlusion] 24.80-26.27s graphics cover text: ['Cutout# under text 11%', 'Cutout# under text 12%', 'Cutout# under text 13%', 'Cutout# under text 14%', 'Cutout# under text 3%', 'Cutout# under text 4%', 'Cutout# under text 5%', 'Cutout# under text 8%'] (max 13 half-res px)",
+  "[text-occlusion] [text-occlusion] 37.93-39.40s graphics cover text: ['Cutout# under text 10%', 'Cutout# under text 11%', 'Cutout# under text 12%', 'Cutout# under text 14%', 'Cutout# under text 15%', 'Cutout# under text 3%', 'Cutout# under text 4%', 'Cutout# under text 9%'] (max 13 half-res px)",
+  "[text-occlusion] [text-occlusion] 52.00-53.67s graphics cover text: ['Cutout# under text 22%', 'Cutout# under text 23%', 'Cutout# under text 24%', 'Cutout# under text 25%', 'Cutout# under text 26%', 'Cutout# under text 27%', 'Cutout# under text 28%', 'Cutout# under text 29%', 'Cutout# under text 30%', 'Cutout# under text 31%', 'Cutout# under text 32%', 'Cutout# under text 33%', 'Cutout# under text 34%', 'Cutout# under text 35%'] (max 13 half-res px)",
+  "[text-occlusion] [text-occlusion] 66.47-66.53s graphics cover text: ['Cutout# under text 5%', 'Cutout# under text 6%'] (max 13 half-res px)",
+  "[text-occlusion] [text-occlusion] 66.87-67.73s graphics cover text: ['Cutout# under text 2%', 'Cutout# under text 3%'] (max 13 half-res px)",
+  "[text-occlusion] [text-occlusion] 73.93-74.73s graphics cover text: ['DateLineFX#date_line under text 3%', 'DateLineFX#date_line under text 4%', 'DayLightSplitFX#daysplit'] (max 13 half-res px)",
+  "[zoom-fit] [zoom-fit] 12.6-13.2s Cutout#: graphic partly off-frame (71% visible) at camera 247.9 km wide; content-fit band at 13.0s = (np.float64(302.74), np.float64(1227.67)) km",
+  "[zoom-fit] [zoom-fit] 66.6-67.2s Cutout#: graphic partly off-frame (79% visible) at camera 772.4 km wide; content-fit band at 67.0s = (np.float64(943.41), np.float64(3825.74)) km"
+ ]
+}

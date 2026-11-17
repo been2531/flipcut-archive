@@ -1,0 +1,77 @@
+{
+ "takenAt": "2026-10-21T10:44:40.425Z",
+ "playlists": [
+  {
+   "id": "PLYIKw0LJM4bg",
+   "title": "역사·이슈",
+   "description": "역사 속 실험과 명장면, 요즘 이슈의 숨은 사실이에요.",
+   "defaultLanguage": "ko",
+   "privacyStatus": "private",
+   "itemCount": 14
+  },
+  {
+   "id": "PLf11QEdOmrdk",
+   "title": "과학·우주",
+   "description": "유명한 우주와 과학 장면 속 반전이에요.",
+   "defaultLanguage": "ko",
+   "privacyStatus": "private",
+   "itemCount": 10
+  },
+  {
+   "id": "PLYwSLOtlAXKA",
+   "title": "생활 안전·건강",
+   "description": "음식, 약, 생활용품, 감염병을 공식 기준으로 짚어 줘요.",
+   "defaultLanguage": "ko",
+   "privacyStatus": "private",
+   "itemCount": 20
+  },
+  {
+   "id": "PLP7n_6LVWhQU",
+   "title": "전화·문자 사기",
+   "description": "기관 사칭 전화와 수상한 문자를 가려내는 법이에요.",
+   "defaultLanguage": "ko",
+   "privacyStatus": "private",
+   "itemCount": 5
+  },
+  {
+   "id": "PLElVXuhgQf5I",
+   "title": "Specialist",
+   "description": "",
+   "defaultLanguage": null,
+   "privacyStatus": "private",
+   "itemCount": 2
+  },
+  {
+   "id": "PLV-v-spsGzE8",
+   "title": "shorts",
+   "description": "",
+   "defaultLanguage": null,
+   "privacyStatus": "private",
+   "itemCount": 27
+  },
+  {
+   "id": "PLC6qksuHJUtA",
+   "title": "song",
+   "description": "",
+   "defaultLanguage": null,
+   "privacyStatus": "private",
+   "itemCount": 1
+  },
+  {
+   "id": "PLIn4Izb1RCAh4RjQ1vxGLGlOlgevl2v6K",
+   "title": "AI",
+   "description": "",
+   "defaultLanguage": null,
+   "privacyStatus": "private",
+   "itemCount": 61
+  },
+  {
+   "id": "PLIn4Izb1RCAhsgAeBZJO7yLpGBRFoS-xI",
+   "title": "Stock",
+   "description": "",
+   "defaultLanguage": null,
+   "privacyStatus": "private",
+   "itemCount": 73
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "generator": "Higgsfield Seedream 4.5 (unlimited plan, commercial use OK)",
+ "raw_size": [
+  4096,
+  4096
+ ],
+ "post": "tools_icons_web.py: rembg isnet mask, quadratic bg-plane edge decontamination, contact shadow re-extracted as black alpha, trim, longest 760 + 24 px pad",
+ "icons": {
+  "apartment": {
+   "status": "ok",
+   "size": [
+    566,
+    808
+   ],
+   "shadow": true
+  },
+  "bunker": {
+   "status": "ok",
+   "size": [
+    808,
+    438
+   ],
+   "shadow": true
+  },
+  "map_pin": {
+   "status": "ok",
+   "size": [
+    480,
+    808
+   ],
+   "shadow": true
+  },
+  "person_walking": {
+   "status": "ok",
+   "size": [
+    580,
+    808
+   ],
+   "shadow": true
+  },
+  "shelter_sign": {
+   "status": "ok",
+   "size": [
+    398,
+    808
+   ],
+   "shadow": true
+  },
+  "siren": {
+   "status": "ok",
+   "size": [
+    597,
+    808
+   ],
+   "shadow": true
+  },
+  "subway_entrance": {
+   "status": "ok",
+   "size": [
+    808,
+    701
+   ],
+   "shadow": true
+  },
+  "timer": {
+   "status": "ok",
+   "size": [
+    667,
+    808
+   ],
+   "shadow": true
+  },
+  "apartment_warm": {
+   "status": "ok",
+   "size": [
+    566,
+    808
+   ],
+   "shadow": true,
+   "note": "apartment.png cream-tinted (x(1.0,0.90,0.76)*0.90) 2026-10-22: the white tower read washed-out on satellite (lesson c)"
+  }
+ }
+}

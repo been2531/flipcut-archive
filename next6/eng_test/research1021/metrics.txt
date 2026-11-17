@@ -1,0 +1,9 @@
+0BZ1C83I2R4 dur=24.277333 cuts=0 cps=0.0  I: -25.1 LUFS  Peak: -1.8 dBFS 
+A1 dur=28.933333 cuts=0 cps=0.0  I: -17.0 LUFS  Peak: -2.4 dBFS 
+B1 dur=34.560000 cuts=0 cps=0.0  I: -17.1 LUFS  Peak: -3.2 dBFS 
+W3NlT3SKkmQ dur=30.016000 cuts=0 cps=0.0  I: -11.5 LUFS  Peak: 0.3 dBFS 
+WUfJ7Ph7D44 dur=29.525333 cuts=0 cps=0.0  I: -10.7 LUFS  Peak: 0.4 dBFS 
+f3DnZlduEoE dur=96.571791 cuts=0 cps=0.0  I: -19.2 LUFS  Peak: -1.1 dBFS 
+kBR3Wi-fmns dur=60.074667 cuts=0 cps=0.0  I: -18.9 LUFS  Peak: -1.7 dBFS 
+p5DfhG_DKSk dur=60.000363 cuts=0 cps=0.0  I: -18.5 LUFS  Peak: -1.8 dBFS 
+yCNSI_EUDow dur=60.074667 cuts=0 cps=0.0  I: -18.6 LUFS  Peak: -1.8 dBFS 

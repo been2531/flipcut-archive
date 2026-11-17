@@ -1,0 +1,62 @@
+{
+ "science-montage.mp3": {
+  "dur": 195.6,
+  "start": 97.0,
+  "bpm": 117,
+  "cent": 1533,
+  "vband": 0.29,
+  "var_db": 7.4,
+  "mode": 0.11,
+  "ons": 7.8
+ },
+ "sightlines.mp3": {
+  "dur": 232.3,
+  "start": 97.0,
+  "bpm": 103,
+  "cent": 3356,
+  "vband": 0.08,
+  "var_db": 6.8,
+  "mode": 0.03,
+  "ons": 7.0
+ },
+ "exhale.mp3": {
+  "dur": 299.6,
+  "start": 43.0,
+  "bpm": 172,
+  "cent": 1882,
+  "vband": 0.29,
+  "var_db": 5.0,
+  "mode": 0.05,
+  "ons": 4.8
+ },
+ "seaside-piazza.mp3": {
+  "dur": 127.1,
+  "start": 76.0,
+  "bpm": 70,
+  "cent": 1217,
+  "vband": 0.56,
+  "var_db": 6.8,
+  "mode": 0.18,
+  "ons": 3.2
+ },
+ "walk-park.mp3": {
+  "dur": 162.9,
+  "start": 78.0,
+  "bpm": 144,
+  "cent": 1963,
+  "vband": 0.09,
+  "var_db": 9.5,
+  "mode": 0.1,
+  "ons": 4.5
+ },
+ "jigsaw-puzzle.mp3": {
+  "dur": 138.4,
+  "start": 48.0,
+  "bpm": 92,
+  "cent": 1824,
+  "vband": 0.67,
+  "var_db": 6.2,
+  "mode": -0.12,
+  "ons": 4.2
+ }
+}

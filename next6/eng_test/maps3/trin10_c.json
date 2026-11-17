@@ -1,0 +1,25 @@
+{
+ "x0": -1.107534128853433,
+ "x1": -1.055378782065321,
+ "ytop": 0.20555342557667577,
+ "ybot": 0.15339807878856426,
+ "w": 4352,
+ "h": 4352,
+ "z": 10,
+ "z_fetch": 11,
+ "src": "s2y16",
+ "sharp": {
+  "lap_var_p85": 790.0,
+  "edge_grad_p85": 8.05,
+  "lap_var_mean": 417.7,
+  "edge_grad_mean": 4.69
+ },
+ "src_detail": "built 2026-11-03 14:29 KST by regen_commercial_runner --extent; s2y16=EOX Sentinel-2 cloudless 2016 (CC BY 4.0)",
+ "commercial_ok": true,
+ "extent_req": [
+  -63.3,
+  8.9,
+  -60.6,
+  11.6
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "poses": {
+  "P01": {
+   "file": "poses/P01.png",
+   "label": "기본 서기",
+   "placeholder": true
+  },
+  "P02": {
+   "file": "poses/P02.png",
+   "label": "깜짝 놀람",
+   "placeholder": true
+  },
+  "P03": {
+   "file": "poses/P03.png",
+   "label": "오른쪽 위 가리키기",
+   "placeholder": true
+  },
+  "P04": {
+   "file": "poses/P04.png",
+   "label": "왼쪽 가리키기",
+   "placeholder": true
+  },
+  "P05": {
+   "file": "poses/P05.png",
+   "label": "아래 가리키기",
+   "placeholder": true
+  },
+  "P06": {
+   "file": "poses/P06.png",
+   "label": "X자",
+   "placeholder": true
+  },
+  "P07": {
+   "file": "poses/P07.png",
+   "label": "O자",
+   "placeholder": true
+  },
+  "P08": {
+   "file": "poses/P08.png",
+   "label": "엄지척",
+   "placeholder": true
+  },
+  "P09": {
+   "file": "poses/P09.png",
+   "label": "생각 중",
+   "placeholder": true
+  },
+  "P10": {
+   "file": "poses/P10.png",
+   "label": "경고판",
+   "placeholder": true
+  },
+  "P11": {
+   "file": "poses/P11.png",
+   "label": "소품판 내밀기",
+   "placeholder": true
+  },
+  "P12": {
+   "file": "poses/P12.png",
+   "label": "두 손바닥 위로",
+   "placeholder": true
+  },
+  "P13": {
+   "file": "poses/P13.png",
+   "label": "facepalm",
+   "placeholder": true
+  },
+  "P14": {
+   "file": "poses/P14.png",
+   "label": "달리기",
+   "placeholder": true
+  },
+  "P15": {
+   "file": "poses/P15.png",
+   "label": "잠자기",
+   "placeholder": true
+  },
+  "P16": {
+   "file": "poses/P16.png",
+   "label": "걱정",
+   "placeholder": true
+  },
+  "P17": {
+   "file": "poses/P17.png",
+   "label": "떨기",
+   "placeholder": true
+  },
+  "P18": {
+   "file": "poses/P18.png",
+   "label": "크게 웃기",
+   "placeholder": true
+  },
+  "P19": {
+   "file": "poses/P19.png",
+   "label": "손가락 1",
+   "placeholder": true
+  },
+  "P20": {
+   "file": "poses/P20.png",
+   "label": "손가락 2",
+   "placeholder": true
+  },
+  "P21": {
+   "file": "poses/P21.png",
+   "label": "손가락 3",
+   "placeholder": true
+  },
+  "P22": {
+   "file": "poses/P22.png",
+   "label": "쉿",
+   "placeholder": true
+  },
+  "P23": {
+   "file": "poses/P23.png",
+   "label": "돋보기",
+   "placeholder": true
+  },
+  "P24": {
+   "file": "poses/P24.png",
+   "label": "듣기",
+   "placeholder": true
+  },
+  "P25": {
+   "file": "poses/P25.png",
+   "label": "안도",
+   "placeholder": true
+  },
+  "P26": {
+   "file": "poses/P26.png",
+   "label": "화남",
+   "placeholder": true
+  },
+  "P27": {
+   "file": "poses/P27.png",
+   "label": "앉아서 설명",
+   "placeholder": true
+  },
+  "P28": {
+   "file": "poses/P28.png",
+   "label": "뒤돌아 놀람",
+   "placeholder": true
+  },
+  "P29": {
+   "file": "poses/P29.png",
+   "label": "손 흔들기",
+   "placeholder": true
+  },
+  "P30": {
+   "file": "poses/P30.png",
+   "label": "경례",
+   "placeholder": true
+  }
+ },
+ "bgs": {
+  "B01": {
+   "file": "bgs/B01.jpg",
+   "label": "부엌",
+   "placeholder": true
+  },
+  "B02": {
+   "file": "bgs/B02.jpg",
+   "label": "침실",
+   "placeholder": true
+  },
+  "B03": {
+   "file": "bgs/B03.jpg",
+   "label": "욕실",
+   "placeholder": true
+  },
+  "B04": {
+   "file": "bgs/B04.jpg",
+   "label": "거실",
+   "placeholder": true
+  },
+  "B05": {
+   "file": "bgs/B05.jpg",
+   "label": "겨울 거리",
+   "placeholder": true
+  },
+  "B06": {
+   "file": "bgs/B06.jpg",
+   "label": "자동차 안",
+   "placeholder": true
+  },
+  "B07": {
+   "file": "bgs/B07.jpg",
+   "label": "사무실",
+   "placeholder": true
+  },
+  "B08": {
+   "file": "bgs/B08.jpg",
+   "label": "편의점",
+   "placeholder": true
+  },
+  "B09": {
+   "file": "bgs/B09.jpg",
+   "label": "병원 로비",
+   "placeholder": true
+  },
+  "B10": {
+   "file": "bgs/B10.jpg",
+   "label": "밤의 방",
+   "placeholder": true
+  }
+ },
+ "note": "placeholder:true files are generated; real art replaces by same filename"
+}

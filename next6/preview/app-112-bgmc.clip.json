@@ -1,0 +1,46 @@
+{
+  "kind": "clip",
+  "slug": "app-112",
+  "title": "이 112 전화, 진짜 경찰인 걸까?",
+  "source": "app-112-bgmc-work.mp4",
+  "segment": {
+    "start": 0,
+    "end": 24.0
+  },
+  "layout": "letterbox",
+  "look": "r3c1",
+  "titleBar": {
+    "title": "이 112 전화,\n진짜 경찰인 걸까?"
+  },
+  "audio": "source",
+  "subtitles": "app-112-new.subs.json",
+  "subtitleTimebase": "clip",
+  "credit": {
+    "text": "금융위원회·금감원 · AI 재현(Grok Imagine·Seedream)",
+    "position": "bottom-right"
+  },
+  "style": {
+    "marginBottom": 540
+  },
+  "upload": {
+    "title": "이 112 전화, 진짜 경찰인 걸까?",
+    "description": "직접 건 112도 사기범이 받을 수 있어요.\n휴대폰에 악성앱이 깔리면 경찰(112)이나 금감원(1332)에 건 전화도 사기범에게 연결될 수 있어요. 의심되면 휴대폰을 끄거나 비행기모드로 바꾸고 통신사 매장에서 앱을 지우세요.\n\n출처 금융위원회·금융감독원\n\n#shorts #보이스피싱 #악성앱 #사기예방 #스미싱",
+    "tags": [
+      "shorts",
+      "보이스피싱",
+      "악성앱",
+      "사기예방",
+      "스미싱"
+    ],
+    "category": "Education",
+    "madeForKids": false,
+    "visibility": "private"
+  },
+  "audioNote": "Supertonic M1 narration over FlipCut self-made tense bed (make_mood.py --mood tense, loudnorm -16, volume 0.55), sidechain-ducked, voice +6 dB. Ken Burns on Seedream 4.5 stills + Grok Imagine clip for plates 1/6. See generate-source.sh.",
+  "letterbox": {
+    "grayscale": false
+  },
+  "endCta": {
+    "seconds": 2.0
+  }
+}

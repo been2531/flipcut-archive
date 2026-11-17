@@ -1,0 +1,204 @@
+{
+ "week": {
+  "startDate": "2026-10-29",
+  "endDate": "2026-11-04"
+ },
+ "prev": {
+  "startDate": "2026-10-22",
+  "endDate": "2026-10-28"
+ },
+ "collected_at": "2026-11-05T10:46:41+09:00",
+ "totals": {
+  "this": {
+   "views": 7523,
+   "likes": 115,
+   "comments": 2,
+   "averageViewDuration": 37,
+   "averageViewPercentage": 82.45,
+   "subscribersGained": 6
+  },
+  "prev": {
+   "views": 34537,
+   "likes": 711,
+   "comments": 11,
+   "averageViewDuration": 36,
+   "averageViewPercentage": 76.2,
+   "subscribersGained": 18
+  },
+  "change_pct": {
+   "views": -78.2,
+   "subscribersGained": -66.7,
+   "averageViewPercentage": 8.2,
+   "likes": -83.8
+  }
+ },
+ "channel": {
+  "viewCount": "44666",
+  "subscriberCount": "27",
+  "hiddenSubscriberCount": false,
+  "videoCount": "18"
+ },
+ "top_videos_this_week": [
+  {
+   "id": "6GY1aUQXFTU",
+   "title": "Why Ships Must Climb 26 Meters Over Land to Cross the Panama Canal 🚢",
+   "published": "2026-10-31",
+   "week_views": 2314,
+   "avg_view_pct": 84.43,
+   "avg_view_s": 36,
+   "subs": 0
+  },
+  {
+   "id": "CW5dvbNdiT4",
+   "title": "Why the US and Russia Are Only 3.8 km Apart at These Two Tiny Islands ",
+   "published": "2026-10-30",
+   "week_views": 1528,
+   "avg_view_pct": 63.18,
+   "avg_view_s": 27,
+   "subs": 2
+  },
+  {
+   "id": "SwACd6Irmzg",
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "published": "2026-11-01",
+   "week_views": 1025,
+   "avg_view_pct": 82.07,
+   "avg_view_s": 35,
+   "subs": 1
+  },
+  {
+   "id": "5MFuUmnYgIQ",
+   "title": "Why Korea Launches Every Rocket From One Tiny Island 🚀",
+   "published": "2026-10-26",
+   "week_views": 919,
+   "avg_view_pct": 59.48,
+   "avg_view_s": 24,
+   "subs": 0
+  },
+  {
+   "id": "binTJ1r3-xM",
+   "title": "Why Every Airline Refuses to Fly Over This Giant Empty Map ✈️",
+   "published": "2026-10-28",
+   "week_views": 537,
+   "avg_view_pct": 91.56,
+   "avg_view_s": 52,
+   "subs": 1
+  },
+  {
+   "id": "3vJ54xyxg70",
+   "title": "Why SpaceX Launches 7,000 Satellites 65x Closer to Earth 🚀",
+   "published": "2026-10-28",
+   "week_views": 329,
+   "avg_view_pct": 70.72,
+   "avg_view_s": 40,
+   "subs": 0
+  },
+  {
+   "id": "AVpbw980UGw",
+   "title": "Why 20% of the World's Oil Depended on This 39 km Gap 🛢️",
+   "published": "2026-11-02",
+   "week_views": 311,
+   "avg_view_pct": 147.11,
+   "avg_view_s": 64,
+   "subs": 0
+  },
+  {
+   "id": "enilgiQoNEI",
+   "title": "Why 99% of the Internet Squeezes Through One Narrow Sea ⚓",
+   "published": "2026-10-27",
+   "week_views": 156,
+   "avg_view_pct": 215.01000000000002,
+   "avg_view_s": 129,
+   "subs": 1
+  },
+  {
+   "id": "qk9pesLI69o",
+   "title": "Why Europe and Africa Still Have Zero Bridges Across This 14 km Gap 🌉",
+   "published": "2026-10-29",
+   "week_views": 135,
+   "avg_view_pct": 139.35,
+   "avg_view_s": 59,
+   "subs": 0
+  },
+  {
+   "id": "R61p3NDFjto",
+   "title": "How 10 Scientists in One Small Room Sparked the Global AI Boom 🤖",
+   "published": "2026-10-27",
+   "week_views": 88,
+   "avg_view_pct": 54.77000000000001,
+   "avg_view_s": 31,
+   "subs": 0
+  }
+ ],
+ "new_public_this_week": [
+  {
+   "id": "hoxrMGGBlhs",
+   "title": "222 Seats Won the House Twice — for Two Different Parties 🗳️",
+   "pub": "2026-11-03T10:53"
+  },
+  {
+   "id": "AVpbw980UGw",
+   "title": "Why 20% of the World's Oil Depended on This 39 km Gap 🛢️",
+   "pub": "2026-11-02T01:00"
+  },
+  {
+   "id": "SwACd6Irmzg",
+   "title": "Why Europe Launches Its Rockets From the Jungle of South America 🚀",
+   "pub": "2026-11-01T01:00"
+  },
+  {
+   "id": "6GY1aUQXFTU",
+   "title": "Why Ships Must Climb 26 Meters Over Land to Cross the Panama Canal 🚢",
+   "pub": "2026-10-31T01:00"
+  },
+  {
+   "id": "CW5dvbNdiT4",
+   "title": "Why the US and Russia Are Only 3.8 km Apart at These Two Tiny Islands ",
+   "pub": "2026-10-30T01:00"
+  },
+  {
+   "id": "qk9pesLI69o",
+   "title": "Why Europe and Africa Still Have Zero Bridges Across This 14 km Gap 🌉",
+   "pub": "2026-10-29T01:00"
+  }
+ ],
+ "scheduled": [
+  {
+   "id": "Ilj4GNY2oSw",
+   "title": "3 Neighbors That Almost Touch — But Never Do 🌍",
+   "publishAt": "2026-11-06T01:00:00Z"
+  },
+  {
+   "id": "E_DEiZHWxK8",
+   "title": "Greenland at REAL Size vs Africa — Africa Is 14x Bigger 🌍",
+   "publishAt": "2026-11-09T01:00:00Z"
+  }
+ ],
+ "top_countries_week": [
+  [
+   "US",
+   2724,
+   86.82
+  ],
+  [
+   "IN",
+   1060,
+   66.71
+  ],
+  [
+   "PH",
+   490,
+   71.33
+  ],
+  [
+   "KR",
+   447,
+   105.45
+  ],
+  [
+   "ID",
+   221,
+   59.43000000000001
+  ]
+ ]
+}

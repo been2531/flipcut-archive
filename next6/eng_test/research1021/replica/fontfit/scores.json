@@ -1,0 +1,371 @@
+[
+{
+"font": "PlayfairDisplaySC-Black.ttf",
+"fam": "Playfair Display SC",
+"PORTUG": 0.527,
+"PORTUG_sx": 0.58,
+"1493": 0.501,
+"1493_sx": 0.69,
+"score": 0.518
+},
+{
+"font": "AlegreyaSC-Black.ttf",
+"fam": "Alegreya SC",
+"PORTUG": 0.506,
+"PORTUG_sx": 0.63,
+"1493": 0.401,
+"1493_sx": 0.68,
+"score": 0.471
+},
+{
+"font": "AlegreyaSC-ExtraBold.ttf",
+"fam": "Alegreya SC",
+"PORTUG": 0.491,
+"PORTUG_sx": 0.63,
+"1493": 0.414,
+"1493_sx": 0.7,
+"score": 0.465
+},
+{
+"font": "PlayfairDisplaySC-Bold.ttf",
+"fam": "Playfair Display SC",
+"PORTUG": 0.41,
+"PORTUG_sx": 0.6,
+"1493": 0.545,
+"1493_sx": 0.72,
+"score": 0.455
+},
+{
+"font": "AlegreyaSC-Bold.ttf",
+"fam": "Alegreya SC",
+"PORTUG": 0.436,
+"PORTUG_sx": 0.64,
+"1493": 0.428,
+"1493_sx": 0.72,
+"score": 0.433
+},
+{
+"font": "AlegreyaSC-Medium.ttf",
+"fam": "Alegreya SC",
+"PORTUG": 0.337,
+"PORTUG_sx": 0.64,
+"1493": 0.43,
+"1493_sx": 0.74,
+"score": 0.368
+},
+{
+"font": "OldStandardTT-Bold.ttf",
+"fam": "Old Standard TT",
+"PORTUG": 0.307,
+"PORTUG_sx": 0.6,
+"1493": 0.389,
+"1493_sx": 0.66,
+"score": 0.334
+},
+{
+"font": "LibreCaslonText-Bold.ttf",
+"fam": "Libre Caslon Text",
+"PORTUG": 0.251,
+"PORTUG_sx": 0.58,
+"1493": 0.496,
+"1493_sx": 0.72,
+"score": 0.333
+},
+{
+"font": "PlayfairDisplay-VariableFont_wght.ttf",
+"fam": "Playfair Display",
+"PORTUG": 0.222,
+"PORTUG_sx": 0.66,
+"1493": 0.554,
+"1493_sx": 0.77,
+"score": 0.333
+},
+{
+"font": "PlayfairDisplaySC-Regular.ttf",
+"fam": "Playfair Display SC",
+"PORTUG": 0.207,
+"PORTUG_sx": 0.64,
+"1493": 0.544,
+"1493_sx": 0.78,
+"score": 0.319
+},
+{
+"font": "Cardo-Bold.ttf",
+"fam": "Cardo",
+"PORTUG": 0.236,
+"PORTUG_sx": 0.55,
+"1493": 0.473,
+"1493_sx": 0.7,
+"score": 0.315
+},
+{
+"font": "Vollkorn-VariableFont_wght.ttf",
+"fam": "Vollkorn",
+"PORTUG": 0.25,
+"PORTUG_sx": 0.63,
+"1493": 0.435,
+"1493_sx": 0.71,
+"score": 0.312
+},
+{
+"font": "AlegreyaSC-Regular.ttf",
+"fam": "Alegreya SC",
+"PORTUG": 0.248,
+"PORTUG_sx": 0.64,
+"1493": 0.411,
+"1493_sx": 0.76,
+"score": 0.302
+},
+{
+"font": "Rasa-VariableFont_wght.ttf",
+"fam": "Rasa",
+"PORTUG": 0.228,
+"PORTUG_sx": 0.61,
+"1493": 0.419,
+"1493_sx": 0.63,
+"score": 0.292
+},
+{
+"font": "CrimsonText-Bold.ttf",
+"fam": "Crimson Text",
+"PORTUG": 0.228,
+"PORTUG_sx": 0.6,
+"1493": 0.411,
+"1493_sx": 0.74,
+"score": 0.289
+},
+{
+"font": "Petrona-VariableFont_wght.ttf",
+"fam": "Petrona",
+"PORTUG": 0.207,
+"PORTUG_sx": 0.59,
+"1493": 0.446,
+"1493_sx": 0.68,
+"score": 0.287
+},
+{
+"font": "LibreCaslonText-Regular.ttf",
+"fam": "Libre Caslon Text",
+"PORTUG": 0.173,
+"PORTUG_sx": 0.61,
+"1493": 0.511,
+"1493_sx": 0.76,
+"score": 0.286
+},
+{
+"font": "CrimsonPro-VariableFont_wght.ttf",
+"fam": "Crimson Pro",
+"PORTUG": 0.185,
+"PORTUG_sx": 0.6,
+"1493": 0.465,
+"1493_sx": 0.69,
+"score": 0.278
+},
+{
+"font": "CrimsonText-SemiBold.ttf",
+"fam": "Crimson Text",
+"PORTUG": 0.183,
+"PORTUG_sx": 0.6,
+"1493": 0.441,
+"1493_sx": 0.72,
+"score": 0.269
+},
+{
+"font": "CormorantSC-Bold.ttf",
+"fam": "Cormorant SC",
+"PORTUG": 0.192,
+"PORTUG_sx": 0.58,
+"1493": 0.415,
+"1493_sx": 0.8,
+"score": 0.266
+},
+{
+"font": "BodoniModa-VariableFont_opsz,wght.ttf",
+"fam": "Bodoni Moda",
+"PORTUG": 0.213,
+"PORTUG_sx": 0.64,
+"1493": 0.369,
+"1493_sx": 0.75,
+"score": 0.265
+},
+{
+"font": "Forum-Regular.ttf",
+"fam": "Forum",
+"PORTUG": 0.18,
+"PORTUG_sx": 0.7,
+"1493": 0.436,
+"1493_sx": 0.78,
+"score": 0.265
+},
+{
+"font": "IMFellFrenchCanon-Regular.ttf",
+"fam": "IM Fell French Canon",
+"PORTUG": 0.239,
+"PORTUG_sx": 0.6,
+"1493": 0.293,
+"1493_sx": 0.85,
+"score": 0.257
+},
+{
+"font": "LibreBaskerville-VariableFont_wght.ttf",
+"fam": "Libre Baskerville",
+"PORTUG": 0.182,
+"PORTUG_sx": 0.56,
+"1493": 0.385,
+"1493_sx": 0.72,
+"score": 0.25
+},
+{
+"font": "CormorantSC-SemiBold.ttf",
+"fam": "Cormorant SC",
+"PORTUG": 0.16,
+"PORTUG_sx": 0.58,
+"1493": 0.409,
+"1493_sx": 0.79,
+"score": 0.243
+},
+{
+"font": "OldStandardTT-Regular.ttf",
+"fam": "Old Standard TT",
+"PORTUG": 0.194,
+"PORTUG_sx": 0.62,
+"1493": 0.32,
+"1493_sx": 0.65,
+"score": 0.236
+},
+{
+"font": "CrimsonText-Regular.ttf",
+"fam": "Crimson Text",
+"PORTUG": 0.127,
+"PORTUG_sx": 0.6,
+"1493": 0.427,
+"1493_sx": 0.75,
+"score": 0.227
+},
+{
+"font": "CormorantSC-Medium.ttf",
+"fam": "Cormorant SC",
+"PORTUG": 0.13,
+"PORTUG_sx": 0.59,
+"1493": 0.409,
+"1493_sx": 0.78,
+"score": 0.223
+},
+{
+"font": "EBGaramond-VariableFont_wght.ttf",
+"fam": "EB Garamond",
+"PORTUG": 0.146,
+"PORTUG_sx": 0.6,
+"1493": 0.364,
+"1493_sx": 0.75,
+"score": 0.219
+},
+{
+"font": "Prata-Regular.ttf",
+"fam": "Prata",
+"PORTUG": 0.204,
+"PORTUG_sx": 0.65,
+"1493": 0.237,
+"1493_sx": 0.79,
+"score": 0.215
+},
+{
+"font": "Cardo-Regular.ttf",
+"fam": "Cardo",
+"PORTUG": 0.126,
+"PORTUG_sx": 0.57,
+"1493": 0.386,
+"1493_sx": 0.72,
+"score": 0.213
+},
+{
+"font": "Newsreader-VariableFont_opsz,wght.ttf",
+"fam": "Newsreader",
+"PORTUG": 0.14,
+"PORTUG_sx": 0.61,
+"1493": 0.334,
+"1493_sx": 0.68,
+"score": 0.205
+},
+{
+"font": "DellaRespira-Regular.ttf",
+"fam": "Della Respira",
+"PORTUG": 0.141,
+"PORTUG_sx": 0.62,
+"1493": 0.323,
+"1493_sx": 0.94,
+"score": 0.202
+},
+{
+"font": "CormorantSC-Regular.ttf",
+"fam": "Cormorant SC",
+"PORTUG": 0.115,
+"PORTUG_sx": 0.59,
+"1493": 0.365,
+"1493_sx": 0.78,
+"score": 0.198
+},
+{
+"font": "IMFellEnglishSC-Regular.ttf",
+"fam": "IM Fell English SC",
+"PORTUG": 0.151,
+"PORTUG_sx": 0.58,
+"1493": 0.272,
+"1493_sx": 0.84,
+"score": 0.191
+},
+{
+"font": "Ovo-Regular.ttf",
+"fam": "Ovo",
+"PORTUG": 0.121,
+"PORTUG_sx": 0.6,
+"1493": 0.309,
+"1493_sx": 0.7,
+"score": 0.184
+},
+{
+"font": "SortsMillGoudy-Regular.ttf",
+"fam": "Sorts Mill Goudy",
+"PORTUG": 0.121,
+"PORTUG_sx": 0.58,
+"1493": 0.296,
+"1493_sx": 0.74,
+"score": 0.179
+},
+{
+"font": "Cinzel-VariableFont_wght.ttf",
+"fam": "Cinzel",
+"PORTUG": 0.094,
+"PORTUG_sx": 0.61,
+"1493": 0.345,
+"1493_sx": 0.79,
+"score": 0.178
+},
+{
+"font": "GildaDisplay-Regular.ttf",
+"fam": "Gilda Display",
+"PORTUG": 0.117,
+"PORTUG_sx": 0.61,
+"1493": 0.252,
+"1493_sx": 0.65,
+"score": 0.162
+},
+{
+"font": "CormorantGaramond-VariableFont_wght.ttf",
+"fam": "Cormorant Garamond",
+"PORTUG": 0.104,
+"PORTUG_sx": 0.59,
+"1493": 0.272,
+"1493_sx": 0.87,
+"score": 0.16
+},
+{
+"font": "Marcellus-Regular.ttf",
+"fam": "Marcellus",
+"PORTUG": 0.104,
+"PORTUG_sx": 0.66,
+"1493": 0.265,
+"1493_sx": 0.93,
+"score": 0.158
+}
+]

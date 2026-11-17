@@ -1,0 +1,23 @@
+# Shorts upload bundle — egg-shell
+date: 2026-10-15
+video: egg-shell.mp4
+durationSec: 27
+
+# npm run upload -- <this folder> [--dry-run]  (or paste into YouTube Studio)
+# publishAt: "YYYY-MM-DD HH:mm" KST, empty = no schedule. A scheduled video stays private until then.
+visibility: private
+category: Education
+madeForKids: false
+tags: shorts, 살모넬라, 식중독, 달걀, 생활안전
+publishAt: 
+
+# title
+이 달걀, 껍데기만 만졌는데 괜찮은 걸까?
+
+# description
+달걀 만진 손, 그대로 샐러드 만지면 안 돼요.
+추석 이후 살모넬라균 감염증 환자가 한 주 만에 93.7% 늘었어요. 달걀 껍데기를 만진 손이나 씻지 않은 도마로 균이 옮겨갈 수 있어요. 손을 씻고 도마는 따로 쓰세요.
+
+출처 질병관리청·식품의약품안전처
+
+#shorts #살모넬라 #식중독 #달걀 #생활안전

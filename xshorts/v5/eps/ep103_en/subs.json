@@ -1,0 +1,68 @@
+[
+ {
+  "start": 0.15,
+  "end": 2.148,
+  "text": "Where does this margin gap come from?",
+  "d": 1.6976875
+ },
+ {
+  "start": 2.148,
+  "end": 5.259,
+  "text": "Palantir: [[47%]] operating margin.",
+  "d": 2.8113125
+ },
+ {
+  "start": 5.259,
+  "end": 7.531,
+  "text": "Snowflake: [[−17%]].",
+  "d": 1.971875
+ },
+ {
+  "start": 7.531,
+  "end": 11.75,
+  "text": "Palantir: [[$912.0M]] operating income,",
+  "d": 3.9187708333333333
+ },
+ {
+  "start": 11.75,
+  "end": 14.903,
+  "text": "on $1.935B in revenue.",
+  "d": 2.8538125
+ },
+ {
+  "start": 14.903,
+  "end": 17.798,
+  "text": "Snowflake: [[67%]] gross margin.",
+  "d": 2.5943541666666667
+ },
+ {
+  "start": 17.798,
+  "end": 20.219,
+  "text": "And a 17% operating loss.",
+  "d": 2.120875
+ },
+ {
+  "start": 20.219,
+  "end": 22.106,
+  "text": "Split by share of revenue,",
+  "d": 1.5876875
+ },
+ {
+  "start": 22.106,
+  "end": 25.371,
+  "text": "the biggest gap is [[R&D: 26.7 points]].",
+  "d": 2.964916666666667
+ },
+ {
+  "start": 25.371,
+  "end": 28.726,
+  "text": "On G&A, Palantir spends [[2.3 points]] more.",
+  "d": 3.0550208333333333
+ },
+ {
+  "start": 28.726,
+  "end": 31.43,
+  "text": "Will this gap [[shrink]] as they scale?",
+  "d": 1.4073125
+ }
+]

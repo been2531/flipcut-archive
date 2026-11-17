@@ -1,0 +1,21 @@
+{
+  "categories": {
+    "people": 4,
+    "ships": 15,
+    "buildings": 28,
+    "land_vehicles": 12,
+    "nature": 8,
+    "other": 1,
+    "rockets_space": 6,
+    "satellites": 7,
+    "aircraft": 8,
+    "weapons": 3
+  },
+  "licenses": {
+    "CC0 1.0 Universal": 58,
+    "Public domain": 10,
+    "CC-BY 3.0": 21,
+    "CC0 1.0": 3
+  },
+  "count": 92
+}

@@ -1,0 +1,60 @@
+{
+  "kind": "clip",
+  "slug": "bear-ep-v3-tall",
+  "title": "[TEST] 반창곰 ep v3 (do not upload)",
+  "source": "../../refs/bear-ep-v3/bear-ep-v3-tall-work.mp4",
+  "segment": {
+    "start": 0,
+    "end": 21.0
+  },
+  "layout": "letterbox",
+  "look": "r3c1",
+  "titleBar": {
+    "title": "히터 꽂은 멀티탭, 괜찮곰?",
+    "start": 1.0,
+    "end": 19.0
+  },
+  "audio": "source",
+  "subtitles": "bear-ep-v3-tall.subs.json",
+  "subtitleTimebase": "clip",
+  "credit": {
+    "text": "국가기술표준원 · 소방청 · 한국소비자원 · AI 이미지",
+    "position": "bottom-right",
+    "start": 1.0,
+    "seconds": 19.0
+  },
+  "style": {
+    "window": "tall",
+    "edge": "straight"
+  },
+  "upload": {
+    "title": "[TEST] 반창곰 ep v3 (do not upload)",
+    "description": "(TODO before upload: 2줄 요약)\n\n출처 국가기술표준원 · 소방청 · 한국소비자원\n\n#shorts #생활꿀팁 #겨울",
+    "tags": [
+      "shorts",
+      "생활꿀팁",
+      "겨울",
+      "안전"
+    ],
+    "category": "Education",
+    "madeForKids": false,
+    "visibility": "private"
+  },
+  "audioNote": "HostShort 반창곰 ep v3 — not for upload (build: next6/host/test/bear_ep_v3/build_bear_ep_v3.sh)",
+  "letterbox": {
+    "grayscale": false
+  },
+  "endCta": false,
+  "hookIntro": false,
+  "loudnorm": false,
+  "hookSfxVolume": 0,
+  "endCtaSfxVolume": 0.15,
+  "loopEnd": false,
+  "sourceLine": {
+    "text": "출처 · 국가기술표준원 · 소방청 · 한국소비자원",
+    "start": 2.2,
+    "end": 19.0
+  },
+  "doNotUpload": true,
+  "doNotUploadReason": "test render v3 (STORYBOARD_v3); not an episode"
+}

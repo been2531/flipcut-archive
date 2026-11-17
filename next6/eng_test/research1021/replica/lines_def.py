@@ -1,0 +1,26 @@
+# (key, text, orig_start, orig_end, caption chunks)
+L=[
+("L01","This is France.",0.08,1.20,["This","is France."]),
+("L02","It shares land borders with Spain, Belgium, Germany, Switzerland, and Italy.",1.66,6.05,["It shares land borders","with Spain","Belgium","Germany","Switzerland","and Italy"]),
+("L03","And don't forget Andorra, Luxembourg, Monaco, Suriname, and Brazil.",6.18,10.0,["And don't forget","Andorra","Luxembourg","Monaco","Suriname","and Brazil"]),
+("L04","Yeah, that Brazil.",10.85,12.0,["Yeah","that Brazil"]),
+("L05","So, how did part of France known as French Guiana end up on another continent?",12.12,16.35,["So","how did part of France","known as French Guiana","end up","on another continent"]),
+("L06","Well, the answer, as usual, colonialism.",16.6,19.25,["Well","the answer","as usual","colonialism"]),
+("L07","1493, Christopher Columbus has just returned from his voyage and tells Europe about a route to the new world.",19.76,25.0,["1493","Christopher Columbus","has just returned","from his voyage","and tells Europe","about a route","to the new world"]),
+("L08","And then it begins.",25.4,26.35,["And then it begins"]),
+("L09","Portugal and Spain were the first to actively colonize South America.",26.8,29.62,["Portugal and Spain","were the first","to actively colonize","South America"]),
+("L10","And under the Treaty of Tordesillas, they basically split almost the entire continent between themselves.",29.7,34.45,["and under","the Treaty of Tordesillas","they basically split","almost the entire continent","between themselves"]),
+("L11","Hey, I want in, too.",34.9,36.15,["Hey","I want in too"]),
+("L12","What about me?",36.4,37.1,["What about me"]),
+("L13","Am I a joke to you?",37.48,38.62,["Am I a joke to you"]),
+("L14","But if you show up late to the party, you get the leftover pieces of cake.",38.94,42.3,["But if you show up","late to the party","you get the leftover","pieces of cake"]),
+("L15","The northern coast of South America didn't look very attractive.",42.42,44.9,["The northern coast","of South America","didn't look","very attractive"]),
+("L16","No rich empires, no gold, just jungle, heat, and malaria.",45.12,49.1,["No rich empires","no gold","just jungle","heat","and malaria"]),
+("L17","Still better than nothing.",49.48,50.85,["Still better","than nothing"]),
+("L18","So, England, the Netherlands, and France battled over the region, and it was eventually divided into three territories.",51.2,56.75,["So","England","the Netherlands","and France","battled over the region","and it was eventually","divided","into three territories"]),
+("L19","In the 19th century, after the wars of independence, new countries began to form.",57.2,60.95,["In the 19th century","after the wars","of independence","new countries","began to form"]),
+("L20","But French Guiana took a different path.",61.0,62.7,["But French Guiana","took a different path"]),
+("L21","Instead of becoming independent, France gradually made it part of the country.",62.86,66.1,["Instead of becoming","independent","France gradually","made it","part of the country"]),
+("L22","And later, it became an overseas region of France, where residents hold French citizenship, use the euro, and live under French law.",66.16,72.55,["And later","it became","an overseas region","of France","where residents hold","French citizenship","use the euro","and live","under French law"]),
+]
+ITALIC={"L11","L12","L13","L17"}

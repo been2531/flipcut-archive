@@ -1,0 +1,13 @@
+{
+ "x0": 2.356194490192345,
+ "x1": 2.6016314162540475,
+ "ytop": 0.8344855486097889,
+ "ybot": 0.5399612373357456,
+ "w": 1280,
+ "h": 1536,
+ "z": 7,
+ "z_fetch": 7,
+ "src": "s2y16",
+ "src_detail": "EOX s2cloudless 2016 layer s2cloudless_3857, CC BY 4.0, credit 'Sentinel-2 cloudless 2016 by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)'",
+ "commercial_ok": true
+}

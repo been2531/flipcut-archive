@@ -1,0 +1,20 @@
+{
+ "x0": -1.3744467859455345,
+ "x1": -1.1535535524900022,
+ "ytop": 0.9817477042468106,
+ "ybot": 0.7363107781851079,
+ "w": 2304,
+ "h": 2560,
+ "z": 7,
+ "z_fetch": 8,
+ "src": "usgs+s2y16",
+ "sharp": {
+  "lap_var_p85": 315.7,
+  "edge_grad_p85": 6.8,
+  "lap_var_mean": 207.8,
+  "edge_grad_mean": 4.67
+ },
+ "src_detail": "usgs=USGS NAIP/Imagery Only (public domain); s2y16=EOX s2cloudless 2016 layer s2cloudless_3857, CC BY 4.0, credit 'Sentinel-2 cloudless 2016 by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)'",
+ "commercial_ok": true,
+ "regen": "2026-11-03 14:16 KST"
+}

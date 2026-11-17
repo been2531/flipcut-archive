@@ -1,0 +1,63 @@
+{
+ "kind": "youtube#video",
+ "etag": "GGGjINsNemYoceHh8OdTVhp7FOE",
+ "id": "_s3LZyXtU7I",
+ "snippet": {
+  "publishedAt": "2026-10-16T03:28:54Z",
+  "channelId": "UCnHLNv3MZ3WuPRThbD5q8gA",
+  "title": "이 택배 스미싱 문자, 진짜 택배사인 걸까?",
+  "description": "주소 고치라는 택배 문자, 누르면 안 돼요.\n'배송 주소 불일치', '배송 불가' 문자 속 링크를 누르면 악성앱이 깔려 개인정보와 금융정보가 털릴 수 있어요. 배송 조회는 운송장 번호로 택배사 공식 앱에서 하세요.\n\n출처 금융위원회·정책브리핑\n\n#shorts #택배스미싱 #스미싱 #사기예방 #악성앱",
+  "thumbnails": {
+   "default": {
+    "url": "https://i9.ytimg.com/vi/_s3LZyXtU7I/default.jpg?sqp=CJjHxtYG&rs=AOn4CLBskj0LOp70SJAkMDH-bjgECcrOnw",
+    "width": 120,
+    "height": 90
+   },
+   "medium": {
+    "url": "https://i9.ytimg.com/vi/_s3LZyXtU7I/mqdefault.jpg?sqp=CJjHxtYG&rs=AOn4CLBEApGkGQkeT5oJsTpICJd1zYPX7A",
+    "width": 320,
+    "height": 180
+   },
+   "high": {
+    "url": "https://i9.ytimg.com/vi/_s3LZyXtU7I/hqdefault.jpg?sqp=CJjHxtYG&rs=AOn4CLD4Tf6bGLFTgTS0CN8cn9ZBIIF4iQ",
+    "width": 480,
+    "height": 360
+   },
+   "standard": {
+    "url": "https://i9.ytimg.com/vi/_s3LZyXtU7I/sddefault.jpg?sqp=CJjHxtYG&rs=AOn4CLDapZP8O7Z1DnYrMnxka-MLyv_3kg",
+    "width": 640,
+    "height": 480
+   },
+   "maxres": {
+    "url": "https://i9.ytimg.com/vi/_s3LZyXtU7I/maxresdefault.jpg?sqp=CJjHxtYG&rs=AOn4CLDlBVJtHKgDFlEmN3KBWZvn6NcnNA",
+    "width": 1280,
+    "height": 720
+   }
+  },
+  "channelTitle": "FlipCut",
+  "tags": [
+   "shorts",
+   "사기예방",
+   "스미싱",
+   "악성앱",
+   "택배스미싱"
+  ],
+  "categoryId": "27",
+  "liveBroadcastContent": "none",
+  "defaultLanguage": "ko",
+  "localized": {
+   "title": "이 택배 스미싱 문자, 진짜 택배사인 걸까?",
+   "description": "주소 고치라는 택배 문자, 누르면 안 돼요.\n'배송 주소 불일치', '배송 불가' 문자 속 링크를 누르면 악성앱이 깔려 개인정보와 금융정보가 털릴 수 있어요. 배송 조회는 운송장 번호로 택배사 공식 앱에서 하세요.\n\n출처 금융위원회·정책브리핑\n\n#shorts #택배스미싱 #스미싱 #사기예방 #악성앱"
+  }
+ },
+ "status": {
+  "uploadStatus": "processed",
+  "privacyStatus": "private",
+  "publishAt": "2026-10-18T09:00:00Z",
+  "license": "youtube",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "madeForKids": false,
+  "selfDeclaredMadeForKids": false
+ }
+}

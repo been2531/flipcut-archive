@@ -1,0 +1,112 @@
+{
+ "B01": {
+  "file": "bgs/B01.jpg",
+  "label": "부엌",
+  "tint": "#FFE2C4",
+  "tintAlpha": 0.18,
+  "brightness": 1.0,
+  "floorY": 0.88,
+  "hostX": 0.5,
+  "focusY": 0.62,
+  "rim": "#6FA8FF"
+ },
+ "B02": {
+  "file": "bgs/B02.jpg",
+  "label": "침실",
+  "tint": "#C9D6FF",
+  "tintAlpha": 0.18,
+  "brightness": 1.0,
+  "floorY": 0.88,
+  "hostX": 0.5,
+  "focusY": 0.62,
+  "rim": "#6FA8FF"
+ },
+ "B03": {
+  "file": "bgs/B03.jpg",
+  "label": "욕실",
+  "tint": "#E3F1FF",
+  "tintAlpha": 0.18,
+  "brightness": 1.0,
+  "floorY": 0.88,
+  "hostX": 0.5,
+  "focusY": 0.62,
+  "rim": "#6FA8FF"
+ },
+ "B04": {
+  "file": "bgs/B04.jpg",
+  "label": "거실",
+  "tint": "#FFD9B8",
+  "tintAlpha": 0.18,
+  "brightness": 1.0,
+  "floorY": 0.88,
+  "hostX": 0.5,
+  "focusY": 0.62,
+  "rim": "#6FA8FF"
+ },
+ "B05": {
+  "file": "bgs/B05.jpg",
+  "label": "겨울 거리",
+  "tint": "#B9CCFF",
+  "tintAlpha": 0.18,
+  "brightness": 1.0,
+  "floorY": 0.88,
+  "hostX": 0.5,
+  "focusY": 0.62,
+  "rim": "#6FA8FF"
+ },
+ "B06": {
+  "file": "bgs/B06.jpg",
+  "label": "자동차 안",
+  "tint": "#9DB8FF",
+  "tintAlpha": 0.18,
+  "brightness": 1.0,
+  "floorY": 0.88,
+  "hostX": 0.5,
+  "focusY": 0.62,
+  "rim": "#6FA8FF"
+ },
+ "B07": {
+  "file": "bgs/B07.jpg",
+  "label": "사무실",
+  "tint": "#D2DEFF",
+  "tintAlpha": 0.18,
+  "brightness": 1.0,
+  "floorY": 0.88,
+  "hostX": 0.5,
+  "focusY": 0.62,
+  "rim": "#6FA8FF"
+ },
+ "B08": {
+  "file": "bgs/B08.jpg",
+  "label": "편의점",
+  "tint": "#E8FBFF",
+  "tintAlpha": 0.18,
+  "brightness": 1.0,
+  "floorY": 0.88,
+  "hostX": 0.5,
+  "focusY": 0.62,
+  "rim": "#6FA8FF"
+ },
+ "B09": {
+  "file": "bgs/B09.jpg",
+  "label": "병원 로비",
+  "tint": "#F2F6FF",
+  "tintAlpha": 0.18,
+  "brightness": 1.0,
+  "floorY": 0.88,
+  "hostX": 0.5,
+  "focusY": 0.62,
+  "rim": "#6FA8FF"
+ },
+ "B10": {
+  "file": "bgs/B10.jpg",
+  "label": "밤의 방",
+  "tint": "#FFCFA8",
+  "tintAlpha": 0.18,
+  "brightness": 1.0,
+  "floorY": 0.88,
+  "hostX": 0.5,
+  "focusY": 0.62,
+  "rim": "#6FA8FF"
+ }
+}

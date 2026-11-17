@@ -1,0 +1,162 @@
+"""preflight.py <episode script.py> [--no-stills] [--fps 10]
+Pre-render gate for GGT-template episodes (research1021/PRERENDER_CHECKLIST.md). NO full render: imports the episode, then checks
+ plan     first word <= 0.2 s, length, wpm, visual tail, captions = GGT preset, SatDim <= 0.12 (0 at t=0), cut-outs thin-edge preset,
+          NeonTerr style, labels (country ALL CAPS w/ arrow at t=0 and TOT, cities Mixed Case), meta doNotUpload / AI-voice line
+ camera   analytic EaseCam path at 30 fps: longest still <= 1.6 s, moving share, closest >= 1 km, max zoom speed, loop view, layer cover
+ layout   qc_kit at --fps over the whole timeline: text overlaps, margins, Shorts UI column, caption band, prop/badge pos+size, <= 2 props,
+          icon-icon overlaps, word timing (|d_on| <= 0.3, linger, flash), icon share 0.42-0.63, groups/10 s <= 5
+ stills   ~8 key stills (t=0, TOT, label beats, drift holds) -> map saturation (target ~0.47, 0.34-0.67), loop still MAD,
+          contact sheet <ep>/qc/preflight_stills.jpg for a visual check
+Writes <ep>/qc/preflight.json; prints FAIL lines + 'PREFLIGHT PASS' / 'PREFLIGHT FAIL (n)'. Exit code 0 = pass."""
+import sys,os,json,math,importlib.util,numpy as np
+args=[a for a in sys.argv[1:] if not a.startswith("--")]; OPT=sys.argv[1:]
+SRC=os.path.abspath(args[0]); HERE=os.path.dirname(SRC); EPD=os.path.dirname(HERE) if os.path.basename(HERE)=="ggt" else HERE
+FPS=float(OPT[OPT.index("--fps")+1]) if "--fps" in OPT else 10.0
+sys.path.insert(0,HERE); sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+sys.argv=[SRC]
+spec=importlib.util.spec_from_file_location("ep_mod",SRC); E=importlib.util.module_from_spec(spec); spec.loader.exec_module(E)
+import gt, qc_kit as Q, ggt_motion as GM, ggt_kit as K
+from gt import M,W,H
+ep=E.ep; A=ep.actors; TL=E.TL; TOT=E.TOT; os.makedirs(f"{HERE}/qc",exist_ok=True)
+FL=[]; R={}
+def fail(sec,msg): FL.append(f"[{sec}] {msg}")
+cls=lambda a:type(a).__name__
+# ---------------------------------------------------------------- plan
+ks=TL.order; w0=TL.a(ks[0])+max(0.0,TL.words[ks[0]][0][0]); lastw=TL.b(ks[-1]); nw=sum(len(TL.txt(k).split()) for k in ks)
+wpm=nw/(lastw-w0)*60; tail=TOT-lastw
+R["plan"]=dict(total=TOT,first_word=round(w0,2),wpm=round(wpm),tail=round(tail,2),lines=len(ks),words=nw)
+if w0>0.2: fail("plan",f"first word at {w0:.2f} s (> 0.2)")
+target=float(OPT[OPT.index("--target")+1]) if "--target" in OPT else None
+if target and abs(TOT-target)>target*0.08: fail("plan",f"length {TOT:.1f} s vs target {target}")
+if not 150<=wpm<=215: fail("plan",f"VO {wpm:.0f} wpm (GGT 176-211)")
+if not 1.0<=tail<=3.5: fail("plan",f"visual tail {tail:.2f} s (want 1.5-3)")
+cp=getattr(K,"CAP",{})
+if not (abs(cp.get("size",0)-50)<=2 and abs(cp.get("yc",0)-0.713)<=0.01): fail("plan",f"captions not GGT preset: {cp}")
+for a in A:
+    n=cls(a)
+    if n=="SatDim":
+        vals=[v for _,v in a.amount] if isinstance(a.amount,list) else [a.amount]
+        if max(vals)>0.121: fail("plan",f"SatDim max {max(vals)} (> 0.12: no surround dimming)")
+        if K._keys(a.amount,0.0,a.tl,0.0)>0.003: fail("plan","SatDim > 0 at t=0 (wide country frame must not be dimmed)")
+    if n in("Cutout","FadeCut") and getattr(a,"thick",0)>0: fail("plan",f"cut-out with slab thick={a.thick} (GGT_CUTOUT: thick 0)")
+    if n=="NeonTerr" and getattr(a,"style","ggt")!="ggt": fail("plan","NeonTerr style neon (GGT: style='ggt')")
+labs=[a for a in A if cls(a)=="CountryLabel"]
+c0=[a for a in labs if a.t0<=0.0<=a.t1 and a.txt.isupper()]; c1=[a for a in labs if a.t0<=TOT-0.02<=a.t1 and a.txt.isupper()]
+if not c0: fail("plan","no ALL-CAPS country label on frame 0")
+if not c1: fail("plan","no ALL-CAPS country label at TOT (loop)")
+for a in labs:
+    if a.txt.isupper() and not a.leader and a in c0: fail("plan",f"country label {a.txt} without arrow")
+    if not a.txt.isupper() and a.txt.upper()==a.txt: pass
+    if not a.txt.isupper() and a.cap/H>0.035: fail("plan",f"city label {a.txt} cap {a.cap/H:.3f} H (2.8 %)")
+    if a.word is None and a not in c0+c1: fail("plan",f"label {a.txt} not word-timed")
+cuts=[a for a in A if cls(a) in("Cutout","FadeCut")]
+if not any(a.t0<=0<=a.t1 for a in cuts): fail("plan","no flag cut-out on frame 0")
+if not any(a.t0<=TOT-0.02<=a.t1 for a in cuts): fail("plan","no flag cut-out at TOT (loop)")
+try:
+    meta=json.load(open(f"{EPD}/meta.json"))
+    if meta.get("doNotUpload") is not True: fail("plan","meta doNotUpload is not true")
+    if "Narration: AI voice" not in meta.get("description",""): fail("plan","meta description lacks 'Narration: AI voice'")
+    if str(meta.get("categoryId"))!="27" or meta.get("madeForKids") is not False: fail("plan","meta category 27 / madeForKids false")
+except FileNotFoundError: fail("plan","meta.json missing")
+# ---------------------------------------------------------------- camera
+cam=E.cam; fps=30.0; ts=np.arange(0,TOT,1/fps); V=np.array([cam.view(t) for t in ts]); ls=np.log(V[:,2])
+zv=np.gradient(ls,1/fps); pv=np.hypot(np.gradient(V[:,0],1/fps),np.gradient(V[:,1],1/fps))*V[:,2]/W
+st=(np.abs(zv)<0.03)&(pv<0.015); run=best=0; bt=0
+for i,x in enumerate(st):
+    run=run+1 if x else 0
+    if run>best: best=run; bt=ts[i]
+lat=np.degrees(2*np.arctan(np.exp(V[:,1]))-np.pi/2); km=W*6371*np.cos(np.radians(lat))/V[:,2]
+lv=[float(abs(V[-1][0]-V[0][0])*V[0][2]),float(abs(V[-1][1]-V[0][1])*V[0][2]),float(abs(math.log(V[-1][2]/V[0][2])))]
+cover=0; cov_t=[]
+for name,s0,s1,_ in E.LAYERS:
+    if s0<=0: continue
+    j=json.load(open(f"/workspace/next6/eng_test/maps3/{name}.json"))
+    for t,v in zip(ts,V):
+        if v[2]<s0: continue
+        x0=v[0]-W/2/v[2]; x1=v[0]+W/2/v[2]; yt=v[1]+M.CY/v[2]; yb=v[1]-(H-M.CY)/v[2]
+        if x0<j["x0"] or x1>j["x1"] or yt>j["ytop"] or yb<j["ybot"]: cover+=1; cov_t.append((name,round(float(t),2)))
+R["camera"]=dict(longest_still_s=round(best/fps,2),still_end_t=round(float(bt),2),moving_frac=round(float((~st).mean()),3),closest_km=round(float(km.min()),2),
+                 widest_km=round(float(km.max()),1),max_zoom_v=round(float(np.abs(zv).max()),2),loop_view_diff=[round(x,3) for x in lv],layer_gaps=cover,gap_t=cov_t[:8])
+if best/fps>1.6: fail("camera",f"longest still {best/fps:.2f} s ending {bt:.2f} (> 1.6)")
+if km.min()<1.0: fail("camera",f"closest {km.min():.2f} km (< 1 km)")
+if np.abs(zv).max()>8.5: fail("camera",f"max zoom speed {np.abs(zv).max():.2f}/s (> 8.5)")
+if max(lv[0],lv[1])>2 or lv[2]>0.01: fail("camera",f"loop: end view != start view {lv}")
+if cover: fail("camera",f"{cover} frames outside a layer extent, e.g. {cov_t[:4]}")
+# ---------------------------------------------------------------- layout / placement / timing / share (ggtqc rules)
+tsl=np.round(np.arange(0.05,TOT-0.05,1/FPS),3); frames=Q.collect(ep,tsl); fl=Q.check(frames)
+for d in Q.summarize(fl):
+    if not d["allowed"]: fail("layout",f"{d['type']} {d['a']} {d.get('b') or ''} {d['t0']}-{d['t1']}")
+if Q.UNKNOWN: fail("layout",f"unclassified actor classes {sorted(Q.UNKNOWN)} (add to qc_kit)")
+ICONC=("Prop","Badge","NoSign","FlagBadge"); hold=lambda a,t:a.t0+0.3<=t<=a.t1
+per=[]; place={}; ov={}
+for fr in frames:
+    t=fr["t"]; els=[e for e in fr["els"] if e["idx"]>=0]; ic=[e for e in els if cls(A[e["idx"]]) in ICONC]; pr=[e for e in ic if cls(A[e["idx"]])=="Prop"]
+    per.append((t,len(ic),len(pr)))
+    if len(pr)>2: place.setdefault(("props>2",""),[]).append(t)
+    for e in ic+[e for e in els if cls(A[e["idx"]]) in("BigNum","Pill","CountryLabel")]:
+        a=A[e["idx"]]; x0,y0,x1,y1=e["bbox"]; cx,cy=(x0+x1)/2/W,(y0+y1)/2/H; c=cls(a)
+        if not hold(a,t): continue
+        if y1>0.655*H: place.setdefault(("caption_band",e["id"]),[]).append(t)
+        if c=="Prop" and getattr(a,"role","prop")!="badge":
+            if not(0.2<=cx<=0.8 and 0.15<=cy<=0.55): place.setdefault(("prop_pos",e["id"]),[]).append(t)
+            m=max(x1-x0,y1-y0)
+            if not(176<=m<=378): place.setdefault(("prop_size",e["id"]),[]).append(t)
+        if c=="Badge":
+            if not(0.10<=cy<=0.65): place.setdefault(("badge_pos",e["id"]),[]).append(t)
+            if not(93<=x1-x0<=165): place.setdefault(("badge_size",e["id"]),[]).append(t)
+    for i,p in enumerate(ic):
+        for q in ic[i+1:]:
+            if p["idx"]!=q["idx"] and "NoSign" not in p["id"]+q["id"] and int((Q._dil(p["mask"],2)&q["mask"]).sum())>0: ov.setdefault((p["id"],q["id"]),[]).append(t)
+for (k,i),v in place.items(): fail("place",f"{k} {i} {min(v)}-{max(v)}")
+for (p,q),v in ov.items(): fail("place",f"icon overlap {p} x {q} {min(v)}-{max(v)}")
+tim=[]
+for i,a in enumerate(A):
+    if getattr(a,"word",None) is None: continue
+    d=a.t0-a.word_t; lin=a.t1-a.beat_end; dur=a.t1+getattr(a,"dur_out",GM.EXIT.get(getattr(a,"exit","none"),0))-a.t0
+    tim.append(round(d,2))
+    if abs(d)>0.3: fail("timing",f"{Q.name(i,a)} enters {d:+.2f} s from its word")
+    if lin>0.3: fail("timing",f"{Q.name(i,a)} lingers {lin:.2f} s after its beat")
+    if dur<0.6: fail("timing",f"{Q.name(i,a)} on screen {dur:.2f} s (flash)")
+sec=np.zeros(int(math.ceil(TOT)),int)
+for t,n,_ in per: sec[int(t)]=max(sec[int(t)],n)
+share=float((sec>0).mean()); ents=sorted(a.t0 for a in A if getattr(a,"word",None) is not None and cls(a) in ICONC); g=[]
+for t in ents:
+    if not g or t-g[-1]>0.8: g.append(t)
+g10=[sum(1 for x in g if k<=x<k+10) for k in range(0,int(TOT),10)]
+R["layout"]=dict(frames=len(frames),layout_flags=len([d for d in Q.summarize(fl) if not d["allowed"]]),icon_share=round(share,3),groups_per_10s=g10,
+                 max_props=max(p[2] for p in per),d_on_median=round(float(np.median(tim)),3) if tim else None,labels=[(a.txt,round(a.t0,2),round(a.t1,2)) for a in labs])
+if not 0.42<=share<=0.63: fail("layout",f"icon share {share:.3f} (0.42-0.63)")
+if max(g10)>5: fail("layout",f"icon groups per 10 s {g10} (> 5)")
+icons=[(Q.name(i,a),a.word[0] if a.word else "",TL.words[a.word[0]][a.word[1]][2] if a.word else "") for i,a in enumerate(A) if cls(a) in ICONC]
+R["icon_words"]=icons
+# ---------------------------------------------------------------- stills
+if "--no-stills" not in OPT:
+    from PIL import Image
+    holds=[(s[0]+s[1])/2 for s in getattr(cam,"segs_in",[])] or []
+    try: holds=[(g_[0]+g_[1])/2 for g_ in E.SEGS if g_[3]=="drift"]
+    except Exception: pass
+    picks=[0.0,TOT-0.04]+[a.t0+getattr(a,"dur_in",0.3)+0.05 for a in labs if 0<a.t0<TOT-0.5]+holds
+    picks=sorted(set(round(x,2) for x in picks if 0<=x<TOT))
+    if len(picks)>10: picks=picks[:2]+list(np.array(picks[2:])[np.linspace(0,len(picks)-3,8).astype(int)])
+    od=f"{HERE}/qc/preflight"; os.makedirs(od,exist_ok=True)
+    ep.main([SRC,"still",",".join(f"{x:.2f}" for x in picks),f"{od}/s_%.png"])
+    sats=[]; ims=[]
+    for x in picks:
+        f=f"{od}/s_{x:.2f}.png"
+        if not os.path.exists(f): f=f"{od}/s_{x}.png"
+        im=Image.open(f).convert("RGB"); ims.append(im.resize((216,384)))
+        hsv=np.asarray(im.resize((270,480)).convert("HSV")).astype(float)/255; band=np.r_[0:300,370:480]
+        sats.append(round(float(np.median(hsv[band,:,1])),3))
+    a0=np.asarray(ims[0]).astype(float); a1=np.asarray(ims[1]).astype(float) if picks[1]>TOT-0.1 else a0
+    mad=float(np.abs(a0-a1).mean())
+    S=Image.new("RGB",(216*min(6,len(ims)),384*math.ceil(len(ims)/6)))
+    for i,im in enumerate(ims): S.paste(im,((i%6)*216,(i//6)*384))
+    S.save(f"{HERE}/qc/preflight_stills.jpg",quality=80)
+    R["stills"]=dict(times=picks,map_sat=sats,sat_median=round(float(np.median(sats)),3),loop_still_mad=round(mad,2),sheet=f"{HERE}/qc/preflight_stills.jpg")
+    if not 0.34<=np.median(sats)<=0.67: fail("stills",f"map saturation median {np.median(sats):.3f} (GGT 0.34-0.67, ~0.47)")
+    if mad>4.0: fail("stills",f"loop: first vs last still MAD {mad:.2f} (> 4)")
+R["fails"]=FL; json.dump(R,open(f"{HERE}/qc/preflight.json","w"),indent=1,default=str)
+print(json.dumps({k:R[k] for k in ("plan","camera")},default=str)); print(json.dumps({k:v for k,v in R["layout"].items() if k!="labels"}))
+if "stills" in R: print(json.dumps({k:R["stills"][k] for k in ("sat_median","loop_still_mad","sheet")}))
+for f in FL: print("FAIL",f)
+print("PREFLIGHT PASS" if not FL else f"PREFLIGHT FAIL ({len(FL)})"); sys.exit(0 if not FL else 1)

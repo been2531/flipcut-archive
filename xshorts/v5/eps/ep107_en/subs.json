@@ -1,0 +1,50 @@
+[
+ {
+  "start": 0.15,
+  "end": 2.225,
+  "text": "When did Ondas insiders actually buy?",
+  "d": 1.7745416666666667
+ },
+ {
+  "start": 2.225,
+  "end": 5.799,
+  "text": "Since 2025: [[43]] Form 4 filings.",
+  "d": 3.274
+ },
+ {
+  "start": 5.799,
+  "end": 9.432,
+  "text": "170 transaction lines. The top code is [[M]],",
+  "d": 3.333270833333333
+ },
+ {
+  "start": 9.432,
+  "end": 12.246,
+  "text": "exercises and conversions of stock awards.",
+  "d": 2.513895833333333
+ },
+ {
+  "start": 12.246,
+  "end": 14.576,
+  "text": "Open-market buys, code [[P]]: zero.",
+  "d": 2.030708333333333
+ },
+ {
+  "start": 14.576,
+  "end": 17.345,
+  "text": "The CEO's June 2 filing shows [[S]], a sale.",
+  "d": 2.4681875
+ },
+ {
+  "start": 17.345,
+  "end": 20.915,
+  "text": "But footnote 2 says: shares sold for [[tax withholding]].",
+  "d": 3.2706666666666666
+ },
+ {
+  "start": 20.915,
+  "end": 23.93,
+  "text": "Will the next Form 4 show a [[P]]?",
+  "d": 1.7150208333333334
+ }
+]

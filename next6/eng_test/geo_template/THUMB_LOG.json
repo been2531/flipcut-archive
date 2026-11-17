@@ -1,0 +1,34 @@
+{
+ "about": "t693u thumbnail composition presets per episode; [thumb-repeat] FAILs when a preset matches any of the last 3 episodes.",
+ "presets": [
+  "diagonal",
+  "hero_bottom",
+  "split",
+  "closeup",
+  "map_reveal"
+ ],
+ "episodes": [
+  {
+   "episode": "hormuz-chokepoint",
+   "preset": "map_reveal",
+   "file": "/workspace/next6/eng_test/country/hormuz-chokepoint/thumb/thumb_hormuz-chokepoint.jpg"
+  },
+  {
+   "episode": "kourou-rocket",
+   "preset": "diagonal",
+   "file": "/workspace/next6/eng_test/country/kourou-rocket/thumb/thumb_kourou-rocket.jpg"
+  },
+  {
+   "episode": "diomede-islands",
+   "preset": "split",
+   "file": "/workspace/next6/eng_test/thumb_v2/thumb_diomede-islands_v2.jpg",
+   "draft": true,
+   "note": "draft only - not applied to the episode folder"
+  },
+  {
+   "episode": "panama-drought-fc",
+   "preset": "closeup",
+   "file": "/workspace/next6/eng_test/country/panama-drought-fc/thumb/thumb_panama-drought-fc.jpg"
+  }
+ ]
+}

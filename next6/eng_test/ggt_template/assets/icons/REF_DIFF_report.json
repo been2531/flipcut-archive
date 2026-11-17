@@ -1,0 +1,175 @@
+{
+  "blocking": [],
+  "report": [
+    {
+      "name": "medallion",
+      "kind": "medallion",
+      "bad": [],
+      "nums": {
+        "cx": {
+          "ref": 0.5384,
+          "ours": 0.5468,
+          "diff": 0.0083,
+          "tol": 0.06
+        },
+        "cy": {
+          "ref": 0.3763,
+          "ours": 0.3812,
+          "diff": 0.0049,
+          "tol": 0.06
+        },
+        "size_w": {
+          "ref": 0.287,
+          "ours": 0.2963,
+          "diff": 0.0093,
+          "tol": 0.05
+        },
+        "size_h": {
+          "ref": 0.15,
+          "ours": 0.1536,
+          "diff": 0.0036,
+          "tol": 0.06
+        },
+        "face_top": {
+          "ref": 0.0139,
+          "ours": 0.0,
+          "diff": 0.0139,
+          "tol": 0.14
+        },
+        "face_bot": {
+          "ref": 0.9931,
+          "ours": 0.9966,
+          "diff": 0.0036,
+          "tol": 0.16
+        },
+        "face_cy": {
+          "ref": 0.6391,
+          "ours": 0.3981,
+          "diff": 0.2411,
+          "tol": 0.28
+        },
+        "pill_dy": {
+          "ref": 0.1566,
+          "ours": 0.0787,
+          "diff": 0.0779,
+          "tol": 0.1
+        },
+        "label_dy": {
+          "ref": 0.2935,
+          "ours": 0.0885,
+          "diff": 0.2051,
+          "tol": 0.22
+        },
+        "border_w": {
+          "ref": 0.01,
+          "ours": 0.01,
+          "diff": 0.0,
+          "tol": 0.025
+        },
+        "offset_from_country_x": {
+          "ref": 0.2038,
+          "ours": 0.017,
+          "diff": 0.1868,
+          "tol": 0.22
+        },
+        "offset_from_country_y": {
+          "ref": -0.0742,
+          "ours": -0.1113,
+          "diff": 0.0372,
+          "tol": 0.22
+        },
+        "screen_center_dist": {
+          "ref": 0.1295,
+          "ours": 0.1276,
+          "diff": 0.0019,
+          "tol": 0.04
+        }
+      },
+      "ref": {
+        "kind": "medallion",
+        "cx": 0.538425925925926,
+        "cy": 0.3763020833333333,
+        "size_w": 0.28703703703703703,
+        "size_h": 0.15,
+        "face_top": 0.013888888888888888,
+        "face_bot": 0.9930555555555556,
+        "face_cy": 0.639140222047382,
+        "pill_cx": 0.5177077692335463,
+        "pill_cy": 0.5328850996425863,
+        "pill_dy": 0.15658301630925303,
+        "label_cx": 0.49767227796495817,
+        "label_cy": 0.6698146335480766,
+        "label_dy": 0.2935125502147432,
+        "country_cx": 0.3346087627233035,
+        "country_cy": 0.45048500061980906,
+        "offset_from_country_x": 0.2038171632026225,
+        "offset_from_country_y": -0.07418291728647575,
+        "screen_center_dist": 0.1295288630805442,
+        "border_w": 0.01,
+        "frame_w": 1080,
+        "frame_h": 1920
+      },
+      "ours": {
+        "kind": "medallion",
+        "cx": 0.5467592592592593,
+        "cy": 0.38125,
+        "size_w": 0.2962962962962963,
+        "size_h": 0.15364583333333334,
+        "face_top": 0.0,
+        "face_bot": 0.9966101694915255,
+        "face_cy": 0.3980820798225303,
+        "pill_cx": 0.5406231628453851,
+        "pill_cy": 0.45994708994709,
+        "pill_dy": 0.07869708994708997,
+        "label_cx": 0.532093753297457,
+        "label_cy": 0.4697110933048433,
+        "label_dy": 0.0884610933048433,
+        "country_cx": 0.5297186745232926,
+        "country_cy": 0.49258688044489557,
+        "offset_from_country_x": 0.017040584735966702,
+        "offset_from_country_y": -0.11133688044489559,
+        "screen_center_dist": 0.12762441312881573,
+        "border_w": 0.01,
+        "frame_w": 1080,
+        "frame_h": 1920
+      }
+    }
+  ],
+  "self_test": {
+    "oversized_size_w_ref": 0.1324,
+    "oversized_size_w_ours": 0.3963,
+    "oversized_size_w_diff": 0.2639,
+    "oversized_FAILS": true,
+    "matched_size_ok": true,
+    "blocking": [
+      [
+        0.0,
+        "REF_DIFF",
+        "self_3x:size_w",
+        "ref=0.13240740740740742 ours=0.3962962962962963 diff=0.2638888888888889 tol=0.05"
+      ],
+      [
+        0.0,
+        "REF_DIFF",
+        "self_3x:size_h",
+        "ref=0.06875 ours=0.20729166666666668 diff=0.13854166666666667 tol=0.06"
+      ]
+    ]
+  },
+  "frame_fraction_medallion": {
+    "ref": {
+      "cx": 0.538425925925926,
+      "cy": 0.3763020833333333,
+      "size_w": 0.28703703703703703,
+      "size_h": 0.15,
+      "screen_center_dist": 0.1295288630805442
+    },
+    "ours": {
+      "cx": 0.5467592592592593,
+      "cy": 0.38125,
+      "size_w": 0.2962962962962963,
+      "size_h": 0.15364583333333334,
+      "screen_center_dist": 0.12762441312881573
+    }
+  }
+}

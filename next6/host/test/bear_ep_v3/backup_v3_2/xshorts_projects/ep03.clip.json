@@ -1,0 +1,33 @@
+{
+ "kind": "clip",
+ "slug": "x-ep03",
+ "title": "이 온다스, 왜 MONOPOLY가 아닐까?",
+ "source": "../../refs/xshorts/ep03-work.mp4",
+ "segment": {
+  "start": 0,
+  "end": 28.04
+ },
+ "layout": "letterbox",
+ "look": "r3c1",
+ "titleBar": {
+  "title": "이 온다스,\n왜 MONOPOLY가 아닐까?"
+ },
+ "audio": "source",
+ "subtitles": "ep03.subs.json",
+ "subtitleTimebase": "clip",
+ "credit": {
+  "text": "출처 Ondas 10-Q·8-K Q2 2026 · 대시보드 57299e7",
+  "position": "bottom-right"
+ },
+ "style": {
+  "window": "tall",
+  "edge": "straight"
+ },
+ "letterbox": {
+  "grayscale": false
+ },
+ "endCta": false,
+ "hookIntro": false,
+ "loudnorm": false,
+ "hookSfxVolume": 0
+}

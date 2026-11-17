@@ -1,0 +1,45 @@
+{
+ "kind": "youtube#video",
+ "etag": "YAOBTG9cUPbV31OOoCknD9Ss2h8",
+ "id": "nuUKaoZxPBM",
+ "snippet": {
+  "publishedAt": "2026-10-14T14:18:07Z",
+  "channelId": "UCnHLNv3MZ3WuPRThbD5q8gA",
+  "title": "이 전기장판, 접어 보관해도 괜찮은 걸까?",
+  "description": "접어 둔 전기장판, 그 접힌 자리가 문제예요.\n전기매트 화재는 2020년과 2022년에 각각 242건이었어요. 오래 접어 보관해 열선이 상하거나 라텍스 매트리스 위에서 쓴 게 주요 원인이에요. 보관은 말아서, 라텍스 위에선 쓰지 마세요.\n\n출처 국가기술표준원·한국소비자원\n\n#shorts #전기장판 #화재예방 #겨울철안전 #생활안전",
+  "channelTitle": "FlipCut",
+  "tags": [
+   "shorts",
+   "겨울철안전",
+   "생활안전",
+   "전기장판",
+   "화재예방"
+  ],
+  "categoryId": "27",
+  "liveBroadcastContent": "none",
+  "defaultLanguage": "ko",
+  "localized": {
+   "title": "이 전기장판, 접어 보관해도 괜찮은 걸까?",
+   "description": "접어 둔 전기장판, 그 접힌 자리가 문제예요.\n전기매트 화재는 2020년과 2022년에 각각 242건이었어요. 오래 접어 보관해 열선이 상하거나 라텍스 매트리스 위에서 쓴 게 주요 원인이에요. 보관은 말아서, 라텍스 위에선 쓰지 마세요.\n\n출처 국가기술표준원·한국소비자원\n\n#shorts #전기장판 #화재예방 #겨울철안전 #생활안전"
+  }
+ },
+ "contentDetails": {
+  "duration": "PT30S",
+  "dimension": "2d",
+  "definition": "hd",
+  "caption": "false",
+  "licensedContent": false,
+  "projection": "rectangular"
+ },
+ "status": {
+  "uploadStatus": "processed",
+  "privacyStatus": "private",
+  "publishAt": "2026-10-19T09:00:00Z",
+  "license": "youtube",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "madeForKids": false,
+  "selfDeclaredMadeForKids": false
+ },
+ "_note": "Reconstructed after delete; full live fetch was saved then accidentally truncated by a second open('w') before IndexError. Title/publishAt/duration verified from pre-delete API read 2026-10-16."
+}

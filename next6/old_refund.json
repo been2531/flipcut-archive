@@ -1,0 +1,79 @@
+{
+ "kind": "youtube#video",
+ "etag": "fXn7POh6sPuXsdQJQER_1a69bQ8",
+ "id": "cV_RtylT710",
+ "snippet": {
+  "publishedAt": "2026-10-14T14:18:01Z",
+  "channelId": "UCnHLNv3MZ3WuPRThbD5q8gA",
+  "title": "이 보상금 문자, 진짜 받을 돈인 걸까?",
+  "description": "보상금 준다는 문자, 그 링크가 함정이에요.\n최근 금융권 개인정보 유출을 노린 '피해보상금·특별대출' 문자에 금융당국이 소비자경보 '주의'를 냈어요. 금융회사와 당국은 문자로 링크·선입금·앱 설치를 요구하지 않아요.\n\n출처 금융위원회·한국인터넷진흥원\n\n#shorts #스미싱 #개인정보유출 #보상금사기 #사기예방",
+  "thumbnails": {
+   "default": {
+    "url": "https://i9.ytimg.com/vi/cV_RtylT710/default.jpg?sqp=CNDnw9YG&rs=AOn4CLDB9C4OMa-G861j6cAyxuWi-cvCZQ",
+    "width": 120,
+    "height": 90
+   },
+   "medium": {
+    "url": "https://i9.ytimg.com/vi/cV_RtylT710/mqdefault.jpg?sqp=CNDnw9YG&rs=AOn4CLCm-NGg4LkUH0HX8KIrHoZlxAXOMw",
+    "width": 320,
+    "height": 180
+   },
+   "high": {
+    "url": "https://i9.ytimg.com/vi/cV_RtylT710/hqdefault.jpg?sqp=CNDnw9YG&rs=AOn4CLCeIB_tmLx4iJjNRjeS2e7zErBnsg",
+    "width": 480,
+    "height": 360
+   },
+   "standard": {
+    "url": "https://i9.ytimg.com/vi/cV_RtylT710/sddefault.jpg?sqp=CNDnw9YG&rs=AOn4CLC03fH71w_HaXVFeg0xMK930Y9fNQ",
+    "width": 640,
+    "height": 480
+   },
+   "maxres": {
+    "url": "https://i9.ytimg.com/vi/cV_RtylT710/maxresdefault.jpg?sqp=CNDnw9YG&rs=AOn4CLAjRkORry-8XnV9YdL-yzVABTRZsw",
+    "width": 1280,
+    "height": 720
+   }
+  },
+  "channelTitle": "FlipCut",
+  "tags": [
+   "shorts",
+   "개인정보유출",
+   "보상금사기",
+   "사기예방",
+   "스미싱"
+  ],
+  "categoryId": "27",
+  "liveBroadcastContent": "none",
+  "defaultLanguage": "ko",
+  "localized": {
+   "title": "이 보상금 문자, 진짜 받을 돈인 걸까?",
+   "description": "보상금 준다는 문자, 그 링크가 함정이에요.\n최근 금융권 개인정보 유출을 노린 '피해보상금·특별대출' 문자에 금융당국이 소비자경보 '주의'를 냈어요. 금융회사와 당국은 문자로 링크·선입금·앱 설치를 요구하지 않아요.\n\n출처 금융위원회·한국인터넷진흥원\n\n#shorts #스미싱 #개인정보유출 #보상금사기 #사기예방"
+  }
+ },
+ "contentDetails": {
+  "duration": "PT30S",
+  "dimension": "2d",
+  "definition": "hd",
+  "caption": "false",
+  "licensedContent": false,
+  "contentRating": {},
+  "projection": "rectangular",
+  "hasCustomThumbnail": false
+ },
+ "status": {
+  "uploadStatus": "processed",
+  "privacyStatus": "private",
+  "publishAt": "2026-10-17T09:00:00Z",
+  "license": "youtube",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "madeForKids": false,
+  "selfDeclaredMadeForKids": false
+ },
+ "localizations": {
+  "ko": {
+   "title": "이 보상금 문자, 진짜 받을 돈인 걸까?",
+   "description": "보상금 준다는 문자, 그 링크가 함정이에요.\n최근 금융권 개인정보 유출을 노린 '피해보상금·특별대출' 문자에 금융당국이 소비자경보 '주의'를 냈어요. 금융회사와 당국은 문자로 링크·선입금·앱 설치를 요구하지 않아요.\n\n출처 금융위원회·한국인터넷진흥원\n\n#shorts #스미싱 #개인정보유출 #보상금사기 #사기예방"
+  }
+ }
+}

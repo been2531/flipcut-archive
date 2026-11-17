@@ -1,0 +1,26 @@
+{
+ "x0": -0.8379370053825315,
+ "x1": -0.8337185582158462,
+ "ytop": -0.2772670274103297,
+ "ybot": -0.28071848418307255,
+ "w": 4096,
+ "h": 3351,
+ "z": 14,
+ "z_fetch": 15,
+ "src": "usgs+s2y16",
+ "sharp": {
+  "lap_var_p85": 49.5,
+  "edge_grad_p85": 5.63,
+  "lap_var_mean": 31.2,
+  "edge_grad_mean": 3.67
+ },
+ "src_detail": "usgs skipped (outside US coverage); s2y16=EOX s2cloudless 2016 layer s2cloudless_3857, CC BY 4.0, credit 'Sentinel-2 cloudless 2016 by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)'",
+ "commercial_ok": true,
+ "regen": "2026-11-03 20:49 KST",
+ "deseam": {
+  "bmng": "built",
+  "raw_band": 0.88,
+  "fail_at": 6.0,
+  "fix": "mapr3.preclean land_src=bmng (+land_hz_m z>9)"
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "about": "t690u: hero ship/vehicle staging per episode (preset, angle, asset, grading, livery). preflight [staging-repeat] FAILs when a hero shot's preset+angle+asset combo matches any of the last 3 episodes; warns on a preset used twice in one episode. Updated by flipcut after a --release preflight PASS.",
+ "presets": [
+  "topdown_dive",
+  "frame_entry",
+  "lateral_glide",
+  "distant_push",
+  "oblique_34",
+  "pass_by"
+ ],
+ "episodes": [
+  {
+   "episode": "kourou-rocket",
+   "date": "2026-10-30",
+   "shots": [
+    {
+     "tag": "atl_ship",
+     "asset": "ship_rocket_photoreal_3d",
+     "preset": "topdown_dive",
+     "angle": "top-down",
+     "grading": "day",
+     "livery": "{}"
+    },
+    {
+     "tag": "ariane_launch",
+     "asset": "ariane_rocket_boosters",
+     "preset": "distant_push",
+     "angle": "top-down",
+     "grading": "day",
+     "livery": "{}"
+    }
+   ]
+  },
+  {
+   "episode": "diomede-islands-fc",
+   "date": "2026-10-30",
+   "shots": []
+  },
+  {
+   "episode": "hormuz-chokepoint",
+   "date": "2026-10-30",
+   "shots": [
+    {
+     "tag": "tanker1",
+     "asset": "tanker_vlcc_photoreal_3d",
+     "preset": "frame_entry",
+     "angle": "top-down",
+     "grading": "golden_hour",
+     "livery": "{\"warm\": 1.0}"
+    },
+    {
+     "tag": "tanker2",
+     "asset": "tanker_vlcc_photoreal_3d",
+     "preset": "lateral_glide",
+     "angle": "top-down",
+     "grading": "day",
+     "livery": "{\"hue\": 195, \"sat\": 0.85}"
+    }
+   ]
+  },
+  {
+   "episode": "panama-drought-fc",
+   "date": "2026-10-30",
+   "shots": [
+    {
+     "tag": "ship2",
+     "asset": "container_neopanamax_photoreal_3d",
+     "preset": "lateral_glide",
+     "angle": "top-down",
+     "grading": "hazy_dry_season",
+     "livery": "{\"warm\": 0.45, \"sat\": 0.92}"
+    }
+   ]
+  }
+ ]
+}

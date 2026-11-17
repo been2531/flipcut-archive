@@ -1,0 +1,15 @@
+{
+  "kind": "youtube#channel",
+  "etag": "9DZijktpXqZeRVDogNs3PbAnQbM",
+  "id": "UCnHLNv3MZ3WuPRThbD5q8gA",
+  "brandingSettings": {
+    "channel": {
+      "title": "FlipCut",
+      "description": "생활 속 '이거 진짜?'를 공식 출처로 30초 안에 확인해요.\n사기·건강·생활 안전 상식을 매일 저녁 6시에 올려요.",
+      "defaultLanguage": "en"
+    },
+    "image": {
+      "bannerExternalUrl": "https://yt3.googleusercontent.com/prRhTnU9i4UShWsPknjYWXI0MeWrVvaFpeDVexcoSGAghDMv-JurQsJAAqSY8K5ugfWK3a2v"
+    }
+  }
+}

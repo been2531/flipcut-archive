@@ -1,0 +1,79 @@
+{
+ "kind": "youtube#video",
+ "etag": "7ktB1nLzyk7DTecqKfHKDL9zNH8",
+ "id": "CDVDLIGW_Rk",
+ "snippet": {
+  "publishedAt": "2026-10-15T09:24:47Z",
+  "channelId": "UCnHLNv3MZ3WuPRThbD5q8gA",
+  "title": "이 달걀, 껍데기만 만졌는데 괜찮은 걸까?",
+  "description": "달걀 만진 손, 그대로 샐러드 만지면 안 돼요.\n추석 이후 살모넬라균 감염증 환자가 한 주 만에 93.7% 늘었어요. 달걀 껍데기를 만진 손이나 씻지 않은 도마로 균이 옮겨갈 수 있어요. 손을 씻고 도마는 따로 쓰세요.\n\n출처 질병관리청·식품의약품안전처\n\n#shorts #살모넬라 #식중독 #달걀 #생활안전",
+  "thumbnails": {
+   "default": {
+    "url": "https://i9.ytimg.com/vi/CDVDLIGW_Rk/default.jpg?sqp=COS2xtYG&rs=AOn4CLCSx2WcIWpdXqNfr8V9ClP73byvOQ",
+    "width": 120,
+    "height": 90
+   },
+   "medium": {
+    "url": "https://i9.ytimg.com/vi/CDVDLIGW_Rk/mqdefault.jpg?sqp=COS2xtYG&rs=AOn4CLDK4bcizZ3AiqM4OUF1Ru76WdAFYA",
+    "width": 320,
+    "height": 180
+   },
+   "high": {
+    "url": "https://i9.ytimg.com/vi/CDVDLIGW_Rk/hqdefault.jpg?sqp=COS2xtYG&rs=AOn4CLAPBDUrtlidaPxCjhsCQ2wMJfhrvA",
+    "width": 480,
+    "height": 360
+   },
+   "standard": {
+    "url": "https://i9.ytimg.com/vi/CDVDLIGW_Rk/sddefault.jpg?sqp=COS2xtYG&rs=AOn4CLAOHWpqb6IgL8bHx2KoJ2VYZB3Hvw",
+    "width": 640,
+    "height": 480
+   },
+   "maxres": {
+    "url": "https://i9.ytimg.com/vi/CDVDLIGW_Rk/maxresdefault.jpg?sqp=COS2xtYG&rs=AOn4CLA4hCmRhyJqX_6TEcnTcB7FmZGhkg",
+    "width": 1280,
+    "height": 720
+   }
+  },
+  "channelTitle": "FlipCut",
+  "tags": [
+   "shorts",
+   "달걀",
+   "살모넬라",
+   "생활안전",
+   "식중독"
+  ],
+  "categoryId": "27",
+  "liveBroadcastContent": "none",
+  "defaultLanguage": "ko",
+  "localized": {
+   "title": "이 달걀, 껍데기만 만졌는데 괜찮은 걸까?",
+   "description": "달걀 만진 손, 그대로 샐러드 만지면 안 돼요.\n추석 이후 살모넬라균 감염증 환자가 한 주 만에 93.7% 늘었어요. 달걀 껍데기를 만진 손이나 씻지 않은 도마로 균이 옮겨갈 수 있어요. 손을 씻고 도마는 따로 쓰세요.\n\n출처 질병관리청·식품의약품안전처\n\n#shorts #살모넬라 #식중독 #달걀 #생활안전"
+  }
+ },
+ "contentDetails": {
+  "duration": "PT25S",
+  "dimension": "2d",
+  "definition": "hd",
+  "caption": "false",
+  "licensedContent": false,
+  "contentRating": {},
+  "projection": "rectangular",
+  "hasCustomThumbnail": false
+ },
+ "status": {
+  "uploadStatus": "processed",
+  "privacyStatus": "private",
+  "publishAt": "2026-10-20T09:00:00Z",
+  "license": "youtube",
+  "embeddable": true,
+  "publicStatsViewable": true,
+  "madeForKids": false,
+  "selfDeclaredMadeForKids": false
+ },
+ "localizations": {
+  "ko": {
+   "title": "이 달걀, 껍데기만 만졌는데 괜찮은 걸까?",
+   "description": "달걀 만진 손, 그대로 샐러드 만지면 안 돼요.\n추석 이후 살모넬라균 감염증 환자가 한 주 만에 93.7% 늘었어요. 달걀 껍데기를 만진 손이나 씻지 않은 도마로 균이 옮겨갈 수 있어요. 손을 씻고 도마는 따로 쓰세요.\n\n출처 질병관리청·식품의약품안전처\n\n#shorts #살모넬라 #식중독 #달걀 #생활안전"
+  }
+ }
+}

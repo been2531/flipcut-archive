@@ -1,0 +1,33 @@
+{
+ "kind": "clip",
+ "slug": "x-ep10",
+ "title": "이 플랫폼, 바꾸기 어려운 걸까?",
+ "source": "../../refs/xshorts/ep10-work.mp4",
+ "segment": {
+  "start": 0,
+  "end": 25.65
+ },
+ "layout": "letterbox",
+ "look": "r3c1",
+ "titleBar": {
+  "title": "이 플랫폼,\n바꾸기 어려운 걸까?"
+ },
+ "audio": "source",
+ "subtitles": "ep10.subs.json",
+ "subtitleTimebase": "clip",
+ "credit": {
+  "text": "출처 『Zero to One』 5장 · NVIDIA 10-K (Business)",
+  "position": "bottom-right"
+ },
+ "style": {
+  "window": "tall",
+  "edge": "straight"
+ },
+ "letterbox": {
+  "grayscale": false
+ },
+ "endCta": false,
+ "hookIntro": false,
+ "loudnorm": false,
+ "hookSfxVolume": 0
+}

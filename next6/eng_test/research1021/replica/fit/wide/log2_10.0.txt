@@ -1,0 +1,2 @@
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+{'t': 10.0, 'cur': 0.3076, 'cost': 0.1368, 'lon': 3.72, 'lat': 49.06, 's': 1783.1, 'roll': 15.2, 'ncut': 6}

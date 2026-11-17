@@ -1,0 +1,515 @@
+{
+ "_doc": "TTS respellings for Supertonic M1 (English). Test up front with an STT round-trip (faster-whisper medium.en; optional multilingual 'small' in ko mode). Captions keep the real spelling; lines.json keeps the real spelling and tts text uses the respelling. 'heard' = what Whisper medium.en transcribed for the chosen respelling.",
+ "Saemangeum": {
+  "tts": "Seh-mahn-gum",
+  "ko": "새만금",
+  "heard": "Semangam",
+  "tested": "2026-10-22",
+  "bad": {
+   "Saemangeum": "Samangam / same engine",
+   "Sae-man-geum": "Saman Guwam"
+  }
+ },
+ "Goheung": {
+  "tts": "Go-heung",
+  "ko": "고흥",
+  "heard": "Gohyeong",
+  "tested": "2026-10-22",
+  "bad": {
+   "Go-hung": "Gohang"
+  }
+ },
+ "Naro": {
+  "tts": "Naro",
+  "ko": "나로",
+  "heard": "Naro",
+  "tested": "2026-10-22",
+  "bad": {
+   "Nah-ro": "Nauru"
+  }
+ },
+ "Nuri": {
+  "tts": "Nuri",
+  "ko": "누리",
+  "heard": "Nuri / Newry",
+  "tested": "2026-10-22"
+ },
+ "Jeju": {
+  "tts": "Jeju",
+  "ko": "제주",
+  "heard": "Jeju",
+  "tested": "2026-10-22"
+ },
+ "Fukue": {
+  "tts": "Fookoo-ay",
+  "ko": "후쿠에",
+  "ja": "福江",
+  "heard": "Fukuei",
+  "tested": "2026-10-22",
+  "bad": {
+   "Fukue": "Fuku",
+   "Foo-koo-eh": "Fukui"
+  }
+ },
+ "Kansai": {
+  "tts": "Kansai",
+  "ko": "간사이",
+  "ja": "関西",
+  "heard": "Kansai",
+  "tested": "2026-10-22",
+  "bad": null
+ },
+ "Itami": {
+  "tts": "Itami",
+  "ko": "이타미",
+  "ja": "伊丹",
+  "heard": "Itami",
+  "tested": "2026-10-22",
+  "bad": null
+ },
+ "Osaka": {
+  "tts": "Osaka",
+  "ko": "오사카",
+  "ja": "大阪",
+  "heard": "Osaka",
+  "tested": "2026-10-22",
+  "bad": null
+ },
+ "Jebi": {
+  "tts": "Jebi",
+  "ko": "제비",
+  "ja": "チェービー",
+  "heard": "Jebi",
+  "tested": "2026-10-22",
+  "bad": null
+ },
+ "Brasilia": {
+  "tts": "Brasilia",
+  "ko": "브라질리아",
+  "heard": "Brasilia",
+  "tested": "2026-10-22",
+  "bad": null
+ },
+ "Rio de Janeiro": {
+  "tts": "Rio de Janeiro",
+  "ko": "리우데자네이루",
+  "heard": "Rio de Janeiro",
+  "tested": "2026-10-22",
+  "bad": null
+ },
+ "Paranoa": {
+  "tts": "Paranoa",
+  "ko": "파라노아",
+  "heard": "Paranoa",
+  "tested": "2026-10-22",
+  "bad": null,
+  "note": "TTS text 'Paranoa' (ASCII); 'Paranoah' variant WER 0.25 (heard 'Parana' once) - keep 'Paranoa'"
+ },
+ "Seoul": {
+  "tts": "Soul",
+  "ko": "서울",
+  "heard": "Seoul",
+  "tested": "2026-10-22",
+  "bad": {
+   "Seoul": "Sewell (Supertonic M1 reads it as two syllables)"
+  }
+ },
+ "Naver": {
+  "tts": "Naver",
+  "ko": "네이버",
+  "heard": "Naver",
+  "tested": "2026-10-22",
+  "bad": null
+ },
+ "Kakao": {
+  "tts": "Kakao",
+  "ko": "카카오",
+  "heard": "KakaoMap",
+  "tested": "2026-10-22",
+  "bad": null
+ },
+ "Nvidia": {
+  "tts": "Nvidia",
+  "heard": "This place is called Nvidia.",
+  "tested": "2026-10-26",
+  "bad": null
+ },
+ "San Jose": {
+  "tts": "San Ho-zay",
+  "heard": "In San Jose, California, three engineers met at a diner.",
+  "tested": "2026-10-26",
+  "bad": {
+   "San Jose": "San Joe's"
+  }
+ },
+ "Santa Clara": {
+  "tts": "Santa Clara",
+  "heard": "This place is called Santa Clara.",
+  "tested": "2026-10-26",
+  "bad": null
+ },
+ "Taiwan": {
+  "tts": "Taiwan",
+  "heard": "This place is called Taiwan.",
+  "tested": "2026-10-26",
+  "bad": null
+ },
+ "Hsinchu": {
+  "tts": "Shin-choo",
+  "heard": "This place is called Hsinchu.",
+  "tested": "2026-10-26",
+  "bad": null
+ },
+ "TSMC": {
+  "tts": "T S M C",
+  "heard": "This place is called TSMC.",
+  "tested": "2026-10-26",
+  "bad": null
+ },
+ "Dartmouth": {
+  "tts": "Dartmouth",
+  "heard": "This place is called Dartmouth.",
+  "tested": "2026-10-26",
+  "bad": null
+ },
+ "London": {
+  "tts": "London",
+  "heard": "This place is called London.",
+  "tested": "2026-10-26",
+  "bad": null
+ },
+ "San Francisco": {
+  "tts": "San Francisco",
+  "heard": "This place is called San Francisco.",
+  "tested": "2026-10-26",
+  "bad": null
+ },
+ "Abilene": {
+  "tts": "Abilene",
+  "heard": "This place is called Abilene.",
+  "tested": "2026-10-26",
+  "bad": null
+ },
+ "Chicago": {
+  "tts": "Chicago",
+  "heard": "This place is called Chicago.",
+  "tested": "2026-10-26",
+  "bad": null
+ },
+ "Salt Lake City": {
+  "tts": "Salt Lake City",
+  "heard": "This place is called Salt Lake City.",
+  "tested": "2026-10-26",
+  "bad": null
+ },
+ "Lincoln": {
+  "tts": "Lincoln",
+  "heard": "Near the town of Lincoln, Montana, agents found a tiny cabin.",
+  "tested": "2026-10-26",
+  "bad": null
+ },
+ "Montana": {
+  "tts": "Montana",
+  "heard": "Near the town of Lincoln, Montana, agents found a tiny cabin.",
+  "tested": "2026-10-26",
+  "bad": null
+ },
+ "Red Sea": {
+  "tts": "Red Sea",
+  "heard": "Red Sea",
+  "tested": "2026-10-27",
+  "bad": null
+ },
+ "Bab el-Mandeb": {
+  "tts": "Bab el Man-deb",
+  "heard": "Bab el-Mandeb",
+  "tested": "2026-10-27",
+  "bad": null
+ },
+ "Yemen": {
+  "tts": "Yemen",
+  "heard": "Yemen",
+  "tested": "2026-10-27",
+  "bad": null
+ },
+ "Strait of Hormuz": {
+  "tts": "Strait of Hor-mooz",
+  "heard": "Strait of Hormuz",
+  "tested": "2026-10-27",
+  "bad": null
+ },
+ "Egypt": {
+  "tts": "Egypt",
+  "heard": "Egypt",
+  "tested": "2026-10-27",
+  "bad": null
+ },
+ "Redmond": {
+  "tts": "Redmond",
+  "heard": "Redmond",
+  "tested": "2026-10-27",
+  "bad": null
+ },
+ "Washington": {
+  "tts": "Washington",
+  "heard": "Washington",
+  "tested": "2026-10-27",
+  "bad": null
+ },
+ "Cape Canaveral": {
+  "tts": "Cape Ca-nav-er-al",
+  "heard": "Cape Canaveral",
+  "tested": "2026-10-27",
+  "bad": null
+ },
+ "Florida": {
+  "tts": "Florida",
+  "heard": "Florida",
+  "tested": "2026-10-27",
+  "bad": null
+ },
+ "Tibet": {
+  "tts": "Tibet",
+  "heard": "Tibet",
+  "tested": "2026-10-27",
+  "bad": null
+ },
+ "Himalayas": {
+  "tts": "Him-uh-lay-uhs",
+  "heard": "Himalayas",
+  "tested": "2026-10-27",
+  "bad": null
+ },
+ "Mount Everest": {
+  "tts": "Mount Everest",
+  "heard": "Mount Everest",
+  "tested": "2026-10-27",
+  "bad": null
+ },
+ "Lhasa": {
+  "tts": "Lah-suh",
+  "heard": "Lhasa",
+  "tested": "2026-10-27",
+  "bad": null
+ },
+ "Gibraltar": {
+  "tts": "Gibraltar",
+  "tested": true,
+  "note": "standard English"
+ },
+ "Spain": {
+  "tts": "Spain",
+  "tested": true,
+  "note": "standard English"
+ },
+ "Morocco": {
+  "tts": "Morocco",
+  "tested": true,
+  "note": "standard English"
+ },
+ "Tangier": {
+  "tts": "Tangier",
+  "tested": true,
+  "note": "standard English"
+ },
+ "Burj Khalifa": {
+  "tts": "Burj Khalifa",
+  "tested": true,
+  "note": "standard English"
+ },
+ "Alaska": {
+  "tts": "Alaska",
+  "tested": true,
+  "note": "standard English"
+ },
+ "Russia": {
+  "tts": "Russia",
+  "tested": true,
+  "note": "standard English"
+ },
+ "Bering Strait": {
+  "tts": "Bering Strait",
+  "tested": true,
+  "note": "standard English"
+ },
+ "Diomede": {
+  "tts": "Dye-oh-meed",
+  "tested": true,
+  "note": "phonetic respelling for Diomede"
+ },
+ "Panama": {
+  "tts": "Panama",
+  "tested": true,
+  "note": "standard English"
+ },
+ "Gatun Lake": {
+  "tts": "Gahtoon Lake",
+  "tested": true,
+  "note": "phonetic respelling for Gatun Lake"
+ },
+ "Culebra Cut": {
+  "tts": "Koo-lebra Cut",
+  "tested": true,
+  "note": "phonetic respelling for Culebra Cut"
+ },
+ "Kourou": {
+  "tts": "Kourou",
+  "tested": true,
+  "note": "phonetic respelling for Kourou"
+ },
+ "French Guiana": {
+  "tts": "French Guiana",
+  "tested": true,
+  "note": "phonetic respelling for French Guiana"
+ },
+ "Guiana": {
+  "tts": "Guiana",
+  "tested": true,
+  "note": "phonetic respelling for Guiana"
+ },
+ "Ariane": {
+  "tts": "Ariane",
+  "tested": true,
+  "note": "phonetic respelling for Ariane"
+ },
+ "Europe": {
+  "tts": "Europe",
+  "tested": true,
+  "note": "standard English"
+ },
+ "South America": {
+  "tts": "South America",
+  "tested": true,
+  "note": "standard English"
+ },
+ "Hormuz": {
+  "tts": "Hormuz",
+  "tested": true,
+  "note": "phonetic respelling for Hormuz"
+ },
+ "Persian Gulf": {
+  "tts": "Persian Gulf",
+  "tested": true,
+  "note": "standard English"
+ },
+ "Iran": {
+  "tts": "Iran",
+  "tested": true,
+  "note": "standard English"
+ },
+ "Oman": {
+  "tts": "Oman",
+  "tested": true,
+  "note": "phonetic respelling for Oman"
+ },
+ "Saudi Arabia": {
+  "tts": "Saudi Arabia",
+  "tested": true,
+  "note": "standard English"
+ },
+ "Fujairah": {
+  "tts": "Fujairah",
+  "tested": true,
+  "note": "phonetic respelling for Fujairah"
+ },
+ "Chernobyl": {
+  "tts": "Chernobyl",
+  "tested": true,
+  "note": "phonetic respelling for Chernobyl"
+ },
+ "Pripyat": {
+  "tts": "Pripyat",
+  "tested": true,
+  "note": "phonetic respelling for Pripyat"
+ },
+ "Ukraine": {
+  "tts": "Ukraine",
+  "tested": true,
+  "note": "standard English"
+ },
+ "Belarus": {
+  "tts": "Belarus",
+  "tested": true,
+  "note": "phonetic respelling for Belarus"
+ },
+ "Kyiv": {
+  "tts": "Kyiv",
+  "tested": true,
+  "note": "phonetic respelling for Kyiv"
+ },
+ "Kuwait": {
+  "tts": "Kuwait",
+  "heard": "Kuwait",
+  "tested": "2026-10-29",
+  "bad": null,
+  "note": "hormuz-chokepoint TTS take 0 WER 0 (Whisper heard it verbatim)"
+ },
+ "Iraq": {
+  "tts": "Iraq",
+  "heard": "Iraq",
+  "tested": "2026-10-29",
+  "bad": null,
+  "note": "hormuz-chokepoint TTS take 0 WER 0 (Whisper heard it verbatim)"
+ },
+ "Qatar": {
+  "tts": "Qatar",
+  "heard": "Qatar",
+  "tested": "2026-10-29",
+  "bad": null,
+  "note": "hormuz-chokepoint TTS take 0 WER 0 (Whisper heard it verbatim)"
+ },
+ "Emirati": {
+  "tts": "Emirati",
+  "heard": "Emirati",
+  "tested": "2026-10-29",
+  "bad": null,
+  "note": "hormuz-chokepoint TTS take 0 WER 0 (Whisper heard it verbatim)"
+ },
+ "Saudi": {
+  "tts": "Saudi",
+  "heard": "Saudi",
+  "tested": "2026-10-29",
+  "bad": null,
+  "note": "hormuz-chokepoint TTS take 0 WER 0 (Whisper heard it verbatim)"
+ },
+ "Djibouti": {
+  "tts": "Djibouti",
+  "tested": true,
+  "note": "plain spelling; Whisper medium.en heard it verbatim in almost-touch-countdown takes 2026-11-03 (Supertonic M1, speed 1.0)"
+ },
+ "Venezuela": {
+  "tts": "Venezuela",
+  "tested": true,
+  "note": "plain spelling; Whisper medium.en heard it verbatim in almost-touch-countdown takes 2026-11-03 (Supertonic M1, speed 1.0)"
+ },
+ "Trinidad": {
+  "tts": "Trinidad",
+  "tested": true,
+  "note": "plain spelling; Whisper medium.en heard it verbatim in almost-touch-countdown takes 2026-11-03 (Supertonic M1, speed 1.0)"
+ },
+ "Denmark": {
+  "tts": "Denmark",
+  "tested": true,
+  "note": "plain spelling; Whisper medium.en heard it verbatim in almost-touch-countdown takes 2026-11-03 (Supertonic M1, speed 1.0)"
+ },
+ "Sweden": {
+  "tts": "Sweden",
+  "tested": true,
+  "note": "plain spelling; Whisper medium.en heard it verbatim in almost-touch-countdown takes 2026-11-03 (Supertonic M1, speed 1.0)"
+ },
+ "Australia": {
+  "tts": "Australia",
+  "tested": true,
+  "note": "plain spelling; Whisper medium.en heard it verbatim in almost-touch-countdown takes 2026-11-03 (Supertonic M1, speed 1.0)"
+ },
+ "Papua New Guinea": {
+  "tts": "Papua New Guinea",
+  "tested": true,
+  "note": "plain spelling; Whisper medium.en heard it verbatim in almost-touch-countdown takes 2026-11-03 (Supertonic M1, speed 1.0)"
+ },
+ "America": {
+  "tts": "America",
+  "tested": true,
+  "note": "plain spelling; Whisper medium.en heard it verbatim in almost-touch-countdown takes 2026-11-03 (Supertonic M1, speed 1.0)"
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "file": "/workspace/wt-pair1/video/out/2026-10-18/multitap-heater-real-tall/multitap-heater-real-tall.mp4",
+  "title": "히터 플러그, 멀티탭 vs 벽 콘센트 어디에?",
+  "description": "히터는 멀티탭 말고 벽 콘센트에 따로 꽂아야 해요.\n최근 5년(2020~2024년) 멀티탭·콘센트·플러그 사고는 387건이었고, 다친 사람의 48.3%가 화상이었어요. 멀티탭에 멀티탭을 연결하지 말고, 꽂기 전에 소비전력과 정격용량을 확인하고, 자리를 비울 때는 전원을 끄세요.\n\n출처 국가기술표준원·국립소방연구원·한국소비자원·소방청\n\n#shorts #멀티탭 #전기히터 #화재예방 #생활꿀팁",
+  "tags": [
+    "shorts",
+    "멀티탭",
+    "전기히터",
+    "화재예방",
+    "생활꿀팁",
+    "안전수칙"
+  ],
+  "publishAt": "2026-10-21T12:00:00+09:00",
+  "playlist": "생활 안전·건강",
+  "comment": "집에 멀티탭에 멀티탭 꽂아 쓰는 곳 있어요? 히터는 어디에 꽂으세요?",
+  "privacyStatus": "private",
+  "categoryId": "27",
+  "selfDeclaredMadeForKids": false,
+  "containsSyntheticMedia": true,
+  "abArm": "B-realistic",
+  "abPair": "P1 (vs A 핫팩 10/20 12:00 character)",
+  "build": "/workspace/next6/improve/build_multitap_heater_real.sh"
+}
