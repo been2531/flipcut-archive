@@ -1,7 +1,7 @@
 # Gaps — longest flight vs shortest hop
 
 Reference: GeoGlobeTales `FmWxPKSGdms` (about 73 s). Ours is a 30 s silent remake.
-Compare sheet: `compare.jpg` (7 pairs; reference cells are the 160×284 contact-sheet frames, because the YouTube download was blocked).
+Compare sheet: `compare.jpg`. The reference half is an `ffmpeg -ss` frame from `ref_FmWxPKSGdms.mp4` (the file stays out of git). The timed list is `SHOTS.md`.
 
 ## What now matches
 
@@ -14,9 +14,9 @@ Compare sheet: `compare.jpg` (7 pairs; reference cells are the 160×284 contact-
 ## Still wrong
 
 - No cabin sequence. The reference spends roughly 17–40 s inside a cartoon cabin. We have no licensed interior or character rigs, and copying those drawings is not allowed. That whole act is missing.
-- The opening is a map with a side-view airliner, not the reference’s top-down plane, green `12H` and contrail over cloud.
-- No airline mark on the arc, and New York is not labelled on the wide shot (a geo label whose city is off-screen was being clamped onto Europe, so it was removed).
+- The opening is a side-view airliner on a sharp map. The reference (0.5–3.5 s) is a top-down plane over a blurred map, with a green stem that grows from `1H` to `19H`, then a red `NONSTOP` across the fuselage.
+- The reference route is a red/white dash across Europe and Asia, with red pins and the labels Singapore and New York, then yellow `9,537 mi` over `15,349 km` (frame at 11.00 s). Ours draws a northern arc and never lands both pins in one frame.
 - The UK airport web at the end (several dashed city-to-city routes, small badges) is one arc plus two words. The grammar exists (`stations`, `dash`, `rider`); this episode does not stage that many links.
-- “No bridge” is type plus a pipe and a gap, not a photograph of a bridge with a red slash.
+- The gap on the reference caliper (45.00 s) is `1.16 mi` / `1.87 km`. Ours says `2.7 km`. “No bridge” (56.00 s) is a bridge drawing under a red prohibition slash, not a pipe and the words “No bridge”.
 - Orkney at this zoom is the new `orkney_hop` plate (Sentinel-2, sea filled from `uk_close`). It reads as islands, not as the reference’s crisp satellite.
 - Narration is timed by hand. There is no Supertonic voice and no mixed SFX, so the full `qc_v2` audio gates are not run.

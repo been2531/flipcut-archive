@@ -1,7 +1,7 @@
 # Gaps — why Gibraltar is British
 
 Reference: GeoGlobeTales `oGrW_SVy-UI` (about 101 s). Ours is a 36 s silent remake.
-Compare sheet: `compare.jpg` (8 pairs, from the half-second contact sheets). The YouTube file itself could not be downloaded.
+Compare sheet: `compare.jpg`. The reference half is an `ffmpeg -ss` frame from `ref_oGrW_SVy-UI.mp4` (the file stays out of git). The timed list is `SHOTS.md`.
 
 ## What now matches
 
