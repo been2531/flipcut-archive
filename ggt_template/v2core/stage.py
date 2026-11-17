@@ -957,7 +957,7 @@ def pass_travel_frame(story, tl, log):
             # a smaller hull before a far slide: narrow seas (Red Sea, Hormuz)
             # cannot hold a 0.12 H tanker at a regional zoom
             for hk, hcost in ((1.0, 0.0), (0.82, 0.2), (0.68, 0.4), (0.56, 0.6)):
-                ov["h"] = max(0.055, h0 * hk)
+                ov["h"] = max(0.0625, h0 * hk)          # PROP_QUALITY floor
                 for g0, g1, cost in [(f0, f1, 0.0)] + cands:
                     if g0 < 0 or g1 > 1 or g1 - g0 < 0.02:
                         continue

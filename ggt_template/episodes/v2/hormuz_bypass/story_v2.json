@@ -583,6 +583,19 @@
      ],
      "shadow": true,
      "region": "Oman"
+    },
+    {
+     "kind": "prop",
+     "icon": "tanker",
+     "h": 0.1,
+     "along": "hormuz_lane",
+     "span": [
+      0.1,
+      0.3
+     ],
+     "a": 4.2,
+     "b": 6.2,
+     "why": "21 million barrels a day: the next tanker in line"
     }
    ]
   },
