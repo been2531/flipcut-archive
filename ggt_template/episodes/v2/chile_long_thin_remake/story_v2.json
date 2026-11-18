@@ -321,6 +321,8 @@
       ]
      ],
      "text": "4,270 km",
+     "basis": "official",
+     "basis_note": "Chile's official north-south length (the figure the voice says); the drawn straight line is 4,070 km",
      "col": [
       255,
       244,
@@ -7976,7 +7978,7 @@
        -31.6
       ],
       [
-       -70.55,
+       -70.7,
        -31.6
       ]
      ],

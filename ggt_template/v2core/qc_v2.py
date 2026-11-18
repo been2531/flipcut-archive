@@ -571,6 +571,187 @@ def gate_text_dwell(story, tl, cam):
 
 
 
+# ------------------------------------------------- one reading per screen
+_NUM_WORD = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
+             "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11,
+             "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15,
+             "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19,
+             "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60,
+             "seventy": 70, "eighty": 80, "ninety": 90}
+_SCALE_WORD = {"hundred": 100.0, "thousand": 1e3, "million": 1e6, "billion": 1e9}
+LEN_UNIT = r"(?:kilomet(?:re|er)s?|km|miles?|mi)"
+
+
+def _spoken_km(text):
+    """[value_km, ...] of every length spoken in a caption ('four thousand ...')."""
+    import re as _re
+    out = []
+    toks = _re.findall(r"[a-z]+|\d[\d,.]*", str(text).lower())
+    cur = 0.0
+    total = 0.0
+    run = False
+    for w in toks:
+        if w in _NUM_WORD:
+            cur += _NUM_WORD[w]
+            run = True
+            continue
+        if w == "and" and run:
+            continue
+        if w in _SCALE_WORD:
+            s = _SCALE_WORD[w]
+            if s == 100.0:
+                cur = (cur or 1.0) * 100.0
+            else:
+                total += (cur or 1.0) * s
+                cur = 0.0
+            run = True
+            continue
+        if _re.fullmatch(r"\d[\d,.]*", w):
+            cur += float(w.replace(",", ""))
+            run = True
+            continue
+        if _re.match(LEN_UNIT, w):
+            v = total + cur
+            if run and v:
+                out.append(v * (1.609344 if w.startswith(("mile", "mi")) else 1.0))
+            cur, total, run = 0.0, 0.0, False
+            continue
+        cur, total, run = 0.0, 0.0, False
+    return out
+
+
+def _frame_readings(story, tl, cam_obj, step=0.1):
+    """Per frame, every length reading the screen shows: (label, km)."""
+    import comp
+    import qc_stage
+    import re as _re
+    meas = []
+    for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
+        for i, ov in enumerate(b.get("overlays") or []):
+            if ov.get("kind") != "measure" or ov.get("_culled"):
+                continue
+            a, z = comp._frames_of(ov, tb)
+            if z is None:
+                z = a + 8.0
+            _txt, val, basis = comp.measure_reading(ov)
+            meas.append((a + 0.17, z, val, f"{b['id']}#{i:02d} measure", ov.get("text") or _txt))
+    caps = [(c["t0"], c["t1"], c["cap"]) for c in comp.caption_cues(tl) if (c.get("cap") or "").strip()]
+    frames = []
+    for t, c, vis, lv in qc_stage.replay(story, tl, cam_obj, step=step):
+        rows = []
+        for a, z, val, lab, txt in meas:
+            if a - 1e-6 <= t <= z + 1e-6:
+                rows.append((lab, val, txt))
+        for k, kind, ov, bx, anc in vis:
+            if kind not in ("number", "chip", "display", "quote"):
+                continue
+            txt = str(ov.get("text") or "")
+            if not comp.KM_RE.search(txt):
+                continue
+            if ov.get("count"):
+                aa = comp._frames_of(ov, story_time(tl, k))[0]
+                txt = comp.count_text(ov, t, aa)
+            m = comp.KM_RE.search(txt)
+            if not m:
+                continue
+            v = float(m.group(1).replace(",", ""))
+            if m.group(2).lower().startswith("mi"):
+                v *= comp.KM_PER_MI
+            rows.append((k, v, txt))
+            # a plate that also prints its figure in another unit is one reading
+            # in two spellings, so the two lines have to agree with each other
+            ms = comp.KM_RE.search(str(ov.get("sub") or ""))
+            if ms:
+                sv = float(ms.group(1).replace(",", ""))
+                if ms.group(2).lower().startswith("mi"):
+                    sv *= comp.KM_PER_MI
+                rows.append((k + " sub", sv, str(ov.get("sub"))))
+        for a0, z0, cap in caps:
+            if a0 - 1e-6 <= t <= z0 + 1e-6:
+                for v in _spoken_km(cap):
+                    rows.append(("caption", v, cap))
+        frames.append((t, rows))
+    return frames
+
+
+def story_time(tl, key):
+    bid = key.split("#")[0]
+    for tb in tl["beats"]:
+        if tb["id"] == bid:
+            return tb
+    return tl["beats"][0]
+
+
+def gate_figure_agree(story, tl, cam, step=0.1, tol=0.02, min_s=0.2):
+    """Two lengths on one screen have to be the same length.
+
+    Chile 7.0 s showed `3,881 km` in the counted plate, `4,270 km` on the
+    measure's own label and `Four thousand two hundred seventy kilometres` in
+    the caption of the very same frame. The reading was not wrong on any one of
+    them — the count was still climbing to the measure's own figure — but the
+    viewer reads one number for one line, so an episode may never put two
+    different lengths of the same thing on screen at once.
+
+    Every frame is replayed through the real layout (so a measure whose label has
+    not popped yet, or a number the layout dropped, does not count) and every
+    km reading is collected: measure labels, number/chip plates (at the value the
+    count shows on that frame), and spoken lengths in the caption. A frame with
+    two readings more than 2 % apart is a conflict; one that lasts min_s fails.
+    """
+    frames = _frame_readings(story, tl, cam, step=step)
+    worst = {}
+    for t, rows in frames:
+        for i in range(len(rows)):
+            for j in range(i + 1, len(rows)):
+                a, b = rows[i][1], rows[j][1]
+                hi, lo = max(a, b), min(a, b)
+                if lo <= 0 or (hi - lo) / lo <= tol:
+                    continue
+                pair = tuple(sorted((rows[i][0], rows[j][0])))
+                run = worst.setdefault(pair, {"s": 0.0, "at": t, "vals": (lo, hi)})
+                run["s"] += step
+                run["vals"] = (rows[i][1], rows[j][1])
+                run["texts"] = (rows[i][2], rows[j][2])
+    bad = [{"a": k[0], "b": k[1], "s": round(v["s"], 2),
+            "say": [round(x) for x in v.get("vals", (0, 0))],
+            "texts": v.get("texts"), "at": round(v["at"], 2)}
+           for k, v in worst.items() if v["s"] >= min_s]
+    bad.sort(key=lambda d: -d["s"])
+    return {"gate": "FIGURE_AGREE", "ok": not bad, "conflicts": bad[:6],
+            "limit": f"no two length readings >{int(tol * 100)}% apart on one frame "
+                     f"for >= {min_s}s"}
+
+
+def gate_measure_basis(story):
+    """A measure says which length it is printing.
+
+    `comp.measure_reading` fixes the rule — an authored `text` is the reading and
+    `basis` records where it comes from; with no `text` the label is the drawn
+    span. This gate holds authors to it: a label more than 4 % off the span it
+    draws must declare a basis (Chile's 4,270 km north-south figure is the
+    official length, 4,070 km of straight geodesic; its 90 km waist is 104 km of
+    drawn line). Declared readings are reported with their delta, undeclared ones
+    fail.
+    """
+    import comp
+    rows, bad = [], []
+    for b in story["beats"]:
+        for i, ov in enumerate(b.get("overlays") or []):
+            if ov.get("kind") != "measure" or ov.get("_culled"):
+                continue
+            txt, val, basis = comp.measure_reading(ov)
+            span = comp.measure_km(ov)
+            d = (val - span) / span if span > 1 else 0.0
+            row = {"at": f"{b['id']}#{i:02d}", "text": txt, "span_km": round(span),
+                   "reading_km": round(val), "delta": round(d, 3), "basis": basis}
+            rows.append(row)
+            if abs(d) > 0.04 and basis in ("authored",) :
+                bad.append(row)
+    return {"gate": "MEASURE_BASIS", "ok": not bad, "measures": rows[:8],
+            "undeclared": bad[:6],
+            "limit": "a reading >4 % off its own drawn span names its basis (official/survey/...)"}
+
+
 def gate_plate_pad(story, tl, cam, fps=6.0):
     """No frame may be painted with flat pad fill (a blank band on the map).
 
@@ -1475,6 +1656,7 @@ def main():
         gate_cam_flow(cam, tl), gate_text_lock(story, tl, cam),
         gate_caption(tl), gate_silence(tl), gate_pause(tl), gate_plate(story, tl),
         gate_text_dwell(story, tl, cam), gate_mix(OUT / "mix_report.json"),
+        gate_figure_agree(story, tl, cam), gate_measure_basis(story),
         gate_fill_context(story, tl),
         gate_plate_pad(story, tl, cam), gate_safe_margin(story, tl, cam),
         gate_sfx(OUT / "mix_report.json"),

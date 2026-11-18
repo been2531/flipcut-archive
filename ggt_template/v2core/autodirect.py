@@ -548,6 +548,115 @@ def pass_cover(story, tl, log):
             log.append({"rule": "cover:fill", "cue": c["cap"], "region": r})
 
 
+def pass_figure_agree(story, tl, log):
+    """One reading per screen: a counted plate never argues with a measure.
+
+    Chile 7.0 s read `3,881 km` in the counted plate while the measure's own
+    label read `4,270 km` and the caption said four thousand two hundred seventy
+    — one line, two numbers, on one frame. The measure's reading is the geometry
+    of the shot and cannot move, so the count is what gives way: a number that
+    restates a measure's figure while that measure is on screen is set instead of
+    counted (the climb to a figure the frame already states is the only thing it
+    adds). Numbers that are *not* restated by a measure keep their count.
+    """
+    import comp
+    meas = []
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for i, ov in enumerate(b.get("overlays") or []):
+            if ov.get("kind") != "measure" or ov.get("_culled"):
+                continue
+            a, z = comp._frames_of(ov, tb)
+            meas.append((a + 0.17, z if z is not None else a + 8.0,
+                         comp.measure_reading(ov)[1], f"{b['id']}#{i:02d}"))
+    if not meas:
+        meas = []          # no measure this episode: the plate rule still applies
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") not in ("number", "chip", "display") or not ov.get("count"):
+                continue
+            # a plate that prints the same length in two units (`5,614 km` over
+            # `3,488 mi`) cannot animate one of them: while it counts, the two
+            # lines claim two lengths (dingo 10.6 s: `1993 km` over `3,488 mi`)
+            ms = comp.KM_RE.search(str(ov.get("sub") or ""))
+            mm = comp.KM_RE.search(str(ov.get("text") or ""))
+            if ms and mm:
+                sv = float(ms.group(1).replace(",", ""))
+                if ms.group(2).lower().startswith("mi"):
+                    sv *= comp.KM_PER_MI
+                mv = float(mm.group(1).replace(",", ""))
+                if mm.group(2).lower().startswith("mi"):
+                    mv *= comp.KM_PER_MI
+                if abs(sv - mv) <= max(1.0, 0.01 * mv):
+                    ov.pop("count", None)
+                    ov["dur"] = 0.0
+                    ov["_figure_fixed"] = True
+                    log.append({"rule": "figure:freeze", "beat": b.get("id"),
+                                "text": ov.get("text"), "sub": ov.get("sub"),
+                                "why": "the plate prints one figure in two units"})
+                    continue
+            m = comp.KM_RE.search(str(ov.get("text") or ""))
+            if not m:
+                continue
+            v = float(m.group(1).replace(",", ""))
+            if m.group(2).lower().startswith("mi"):
+                v *= comp.KM_PER_MI
+            a, z = comp._frames_of(ov, tb)
+            z = z if z is not None else a + 8.0
+            for ma, mz, mv, lab in meas:
+                if mz < a - 1e-6 or ma > z + 1e-6:
+                    continue
+                if abs(v - mv) <= max(1.0, 0.01 * mv):
+                    ov.pop("count", None)
+                    # dur 0 so comp.count_text reads the authored text from the
+                    # first frame (it appends the unit again otherwise)
+                    ov["dur"] = 0.0
+                    ov["_figure_fixed"] = True
+                    log.append({"rule": "figure:freeze", "beat": b.get("id"),
+                                "text": ov.get("text"), "measure": lab,
+                                "why": "the count restates the measure's own reading"})
+                    break
+    # two different lengths are never on screen at the same time. A plate that
+    # restates the same figure may hand over (that is a continuation); a plate
+    # with a *different* number is a second claim about the same thing, so the
+    # earlier one ends when the later one starts, and is opened early enough to
+    # keep its own MIN_DWELL (dingo 10.5-12.0 s: `2,927 km` and `5,614 km` were
+    # both up, 1.4 s of two lengths for one fence).
+    plates = []
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") not in ("number", "chip", "display") or ov.get("_culled"):
+                continue
+            m = comp.KM_RE.search(str(ov.get("text") or ""))
+            if not m:
+                continue
+            v = float(m.group(1).replace(",", ""))
+            if m.group(2).lower().startswith("mi"):
+                v *= comp.KM_PER_MI
+            a, z = comp._frames_of(ov, tb)
+            plates.append([a, z if z is not None else a + 8.0, v, ov, tb, b])
+    plates.sort(key=lambda r: r[0])
+    for i in range(len(plates)):
+        for j in range(i + 1, len(plates)):
+            a1, z1, v1, ov1, tb1, b1 = plates[i]
+            a2, z2, v2, ov2, tb2, b2 = plates[j]
+            if a2 > z1 + 1e-6:
+                continue
+            if abs(v1 - v2) <= max(1.0, 0.01 * max(v1, v2)):
+                continue          # the same reading hands over: one length, two plates
+            old = ov1.get("b")
+            need = float(comp.MIN_DWELL.get(ov1["kind"], 1.3)) + comp.FADE_OUT
+            b_new = a2 - 0.06
+            b_rel = b_new - float(tb1["t0"])
+            a_rel = min(float(ov1.get("a") or 0.0), b_rel - need)
+            ov1["a"] = round(max(-0.35, a_rel), 3)
+            ov1["b"] = round(max(b_rel, ov1["a"] + need - 0.02), 3)
+            plates[i][0] = float(tb1["t0"]) + ov1["a"]
+            plates[i][1] = float(tb1["t0"]) + ov1["b"]
+            log.append({"rule": "figure:apart", "beat": b1.get("id"),
+                        "text": ov1.get("text"), "before": b2.get("id"),
+                        "b_from": old, "b_to": ov1["b"]})
+
+
 def pass_gap_carry(story, tl, log, skip_s=1.25):
     total = float(tl["total"])
     wins = windows(story, tl)
@@ -909,6 +1018,8 @@ def compile_story(story, tl):
         # last word on the frame: whatever the occlusion pass took out, no
         # stretch may be left plate-and-caption only
         import stage
+        stage.pass_cut_lead(s, tl, log)
+        pass_figure_agree(s, tl, log)
         stage.pass_no_empty(s, tl, log)
     s["_autodirect"] = log
     return s

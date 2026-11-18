@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import math
 import random
+import re
 from pathlib import Path
 
 import numpy as np
@@ -2741,16 +2742,28 @@ def layout(items, cam, t):
         # it (Hormuz 3.5 s: `Abqaiq` clamped beside Yanbu, 1 100 km away)
         geo_off = kind in ("label", "capital") and pl["mode"] == "geo" and not (
             -60 <= anchor[0] <= W + 60 and -60 <= anchor[1] <= H + 60)
-        if geo_off:
-            continue                    # its place left the frame: so does the name
         if kind in ("label", "display", "capital"):
             cb = _clamp_box(box, spr, margin=26)
-            if kind in ("label", "capital") and pl["mode"] == "geo" and \
-                    math.hypot(cb[0] - box[0], cb[1] - box[1]) > 40:
-                # a geo name dragged > 40 px off its place is leaving with the
-                # map, not pinned to the edge (TEXT_LOCK 176 px jump when the
-                # pin let go; Abqaiq written beside Yanbu)
-                continue
+            drag = math.hypot(cb[0] - box[0], cb[1] - box[1])
+            if geo_off or (kind in ("label", "capital") and pl["mode"] == "geo"
+                           and drag > 40):
+                # EDGE_HOLD. A geo name was dropped the frame its ground left the
+                # frame (or the moment the frame-edge clamp had to drag it more
+                # than 40 px), and TEXT_DWELL then read a window that was
+                # authored 1.3 s+ as a 0.77 s flash: greenland's `Greenland` read
+                # 0.767 s and 1.033 s while the camera glided off its seat
+                # (84 -> 83 regression). A name the viewer has been shown is
+                # owed MIN_DWELL of screen time: until it has had that, it holds
+                # on the frame's safe margin (26 px in, above the caption band)
+                # instead of leaving with the map. Past its dwell the old rule
+                # stands - the name leaves with its place, so a long glide does
+                # not pin a stale word to the edge.
+                need = float(MIN_DWELL.get(kind, 1.30)) + FADE_OUT
+                wa = float(it["win"][0] or 0.0)
+                if t <= wa + need + 1e-6:
+                    it["pinned"] = True
+                else:
+                    continue
             if abs(cb[0] - box[0]) > 0.5 or abs(cb[1] - box[1]) > 0.5:
                 box = cb
                 x, y = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
@@ -3403,6 +3416,58 @@ def draw_gauge(fr, ov, x, y, t, a, al):
     return 1
 
 
+EARTH_KM = 6371.0088
+KM_PER_MI = 1.609344
+# a length reading, in the units a measure may print (`4,270 km`, `30 mi`)
+KM_RE = re.compile(r"(\d[\d,.']*)\s*(km|kilometres?|kilometers?|mi|miles?)\b", re.I)
+
+
+def _km_between(a, b):
+    """Great-circle distance between two lon/lat pairs, in km."""
+    lon1, lat1 = math.radians(float(a[0])), math.radians(float(a[1]))
+    lon2, lat2 = math.radians(float(b[0])), math.radians(float(b[1]))
+    h = (math.sin((lat2 - lat1) / 2.0) ** 2
+         + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2.0) ** 2)
+    return 2.0 * EARTH_KM * math.asin(min(1.0, math.sqrt(max(0.0, h))))
+
+
+def measure_km(ov):
+    """The span a measure draws, in km: the great circle of every leg."""
+    pts = ov.get("pts") or []
+    return sum(_km_between(pts[i], pts[i + 1]) for i in range(len(pts) - 1))
+
+
+def measure_reading(ov):
+    """(text, value_km, basis) of the number a measure prints.
+
+    A measure's label has two possible sources and the module used to let them
+    sit on the same screen without saying which one it was: the span it draws
+    (a straight geodesic on a Mercator plate) and a figure authored for it (the
+    official length of a country, which is not a straight line). Chile showed
+    both at once — `4,270 km` on the line's own label, 4,070 km of drawn span,
+    and a counted plate climbing through 3,881 km beside it.
+
+    The rule is now explicit and lives here, in one place:
+
+      * an authored `text` *is* the reading; `basis` records where it comes from
+        (`official`, `survey`, ...), and QC reports the gap to the drawn span;
+      * with no `text` the label is the span itself, computed here, so a line
+        and its number can never disagree.
+    """
+    span = measure_km(ov)
+    txt = str(ov.get("text") or "").strip()
+    if txt:
+        m = KM_RE.search(txt)
+        if m:
+            v = float(m.group(1).replace(",", "").replace("'", ""))
+            if m.group(2).lower().startswith("mi"):
+                v *= KM_PER_MI
+            return txt, v, str(ov.get("basis") or "authored")
+        return txt, span, str(ov.get("basis") or "authored")
+    unit = str(ov.get("unit") or "km")
+    return f"{span:,.0f} {unit}", span, "measured"
+
+
 def _measure_label(ov, pts, al=1.0, screen=None, label_at=None):
     """The rotated length label of a measure: (sprite, centre x, centre y).
 
@@ -3415,7 +3480,7 @@ def _measure_label(ov, pts, al=1.0, screen=None, label_at=None):
     """
     p0, p1 = pts[0], pts[-1]
     ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
-    spr = _sprite(str(ov.get("text")), int(float(ov.get("fs", 54))),
+    spr = _sprite(measure_reading(ov)[0], int(float(ov.get("fs", 54))),
                   _hex(ov.get("col", (255, 255, 255))), "montserrat_bold", 0, TWO_TIER, 0.02)
     rot = spr.rotate(-math.degrees(ang), expand=True, resample=Image.BICUBIC)
     if label_at:
@@ -3477,7 +3542,7 @@ def draw_measure(fr, ov, cam, t, a, b, al, screen=None, label_at=None):
             d2.line([(tip[0] - nx_ * tick, tip[1] - ny_ * tick),
                      (tip[0] + nx_ * tick, tip[1] + ny_ * tick)],
                     fill=col + (int(255 * al),), width=max(4, int(w * 1.4)))
-    txt = ov.get("text")
+    txt = measure_reading(ov)[0]
     if ov.get("caliper") and txt and grow > 0.55:
         # miles over kilometres, stacked above the bracket, not rotated into it
         fs = int(float(ov.get("fs", 48)))
