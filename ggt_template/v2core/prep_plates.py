@@ -72,7 +72,11 @@ SPECS = [
     # the left edge that reads as "the map is empty". With the whole world in one
     # plate (bbox -180..180) the sampler can wrap x by wp and every frame has
     # ground truth, including +174..180.
-    dict(name="world_z4", z=4, bbox=(-180.0, -80.0, 180.0, 80.0), wrap=True),
+    # 2026-11-18: -80..80 left the top of a 72 N frame (greenland 13.7-15.0 s,
+    # hd 24 centred on -60/72: the frame reaches 84 N) with 2.3-4 % flat pad.
+    # The world plate now runs to the projection's own limit (+-85), so no
+    # frame that `pick()` can hand to it needs pad fill at all.
+    dict(name="world_z4", z=4, bbox=(-180.0, -85.0, 180.0, 85.0), wrap=True),
     dict(name="darien_s2_hi", z=10, bbox=(-80.4, 6.4, -75.6, 10.2), src="eox",
          layer="s2cloudless-2020_3857", fill_from="darien_close"),
     dict(name="darien_s2_mid", z=9, bbox=(-85.0, 4.0, -73.0, 13.0), src="eox",
@@ -133,6 +137,13 @@ SPECS = [
     dict(name="australia_z6", z=6, bbox=(110.0, -44.0, 154.0, -10.0)),
     dict(name="australia_fence", z=9, bbox=(145.2, -27.6, 152.2, -25.4), src="eox",
          layer="s2cloudless-2020_3857", fill_from="australia_z6"),
+    # 2026-11-18 (loupe): the dingo loupe is a 734 px disc over 0.043 deg of
+    # outback, so its native rate is ~17,000 px/deg and the z9 fence plate had to
+    # be upscaled ~2x before the glass even got its pixels. Sentinel-2 cloudless
+    # at z14 (~11,600 px/deg) over the loupe's own corner of the fence brings it
+    # to 1.45x — the first plate in the stack that can serve a lens disc.
+    dict(name="australia_fence_s2", z=14, bbox=(145.45, -27.35, 145.65, -27.05), src="eox",
+         layer="s2cloudless-2020_3857", fill_from="australia_fence"),
 ]
 
 

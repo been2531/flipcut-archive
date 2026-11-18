@@ -183,6 +183,59 @@ def expand_heard_numbers(heard, known_norms):
     return out
 
 
+def _split_long(clauses, cmax):
+    """Split a clause that runs past the story's own `clause_max_s`.
+
+    greenland's "Iceland took independence in 1944, out of the same crown." is
+    10 words and 3.52 s of speech — 0.02 s over the 3.5 s CLAUSE_MAX gate, with
+    the story asking for 3.4 s in `audio_first.clause_max_s` all along. The
+    split is at the comma nearest the middle (else the word nearest the middle),
+    and both halves keep the words they own, so captions, alignment and the WPM
+    count are unaffected.
+    """
+    out = []
+    for c in clauses:
+        dur = c["t1"] - c["t0"]
+        words = c.get("words") or []
+        if dur <= cmax + 1e-6 or len(words) < 4:
+            out.append(c)
+            continue
+        n = len(words)
+        mid = 0.5 * (c["t0"] + c["t1"])
+        cap_toks = str(c.get("cap") or c.get("say") or "").split()
+        weak = {"in", "on", "of", "at", "to", "and", "or", "with", "from", "for",
+                "the", "a", "an", "that", "but", "as", "by"}
+        best, bestcost = None, 1e9
+        for k in range(2, n - 1):
+            cost = abs(words[k]["a"] - mid)
+            if len(cap_toks) == n:
+                if str(cap_toks[k - 1]).endswith(","):
+                    cost -= 0.40                  # a comma is where the writer broke it
+                if str(cap_toks[k]).strip(",.").lower() in weak:
+                    cost += 0.35                  # never start a caption on `in 985`
+            if cost < bestcost:
+                best, bestcost = k, cost
+        if best is None:
+            out.append(c)
+            continue
+        ws, rest = words[:best], words[best:]
+        frac = best / float(n)
+
+        def half(text):
+            tk = str(text or "").split()
+            if len(tk) < 2:
+                return text, text
+            k2 = max(1, min(len(tk) - 1, int(round(len(tk) * frac))))
+            return " ".join(tk[:k2]), " ".join(tk[k2:])
+
+        s1, s2 = half(c.get("say"))
+        c1, c2 = half(c.get("cap") or c.get("say"))
+        out.append(dict(c, say=s1, cap=c1, t1=round(ws[-1]["b"], 3), words=ws))
+        out.append(dict(c, i=c.get("i", 0), say=s2, cap=c2,
+                        t0=round(rest[0]["a"], 3), words=rest))
+    return out
+
+
 def main(story_path: str, takes_dir: str, out_dir: str, gap: float = 0.45,
          first: float = 0.10, tail: float = 0.40, target_total: float | None = 83.3):
     story = json.loads(Path(story_path).read_text())
@@ -309,6 +362,9 @@ def main(story_path: str, takes_dir: str, out_dir: str, gap: float = 0.45,
             out_clauses.append({"i": ci, "say": c["say"], "cap": c.get("cap") or c["say"],
                                 "t0": round(a, 3), "t1": round(z, 3),
                                 "words": [{"w": w["w"], "a": round(w["a"], 3), "b": round(w["b"], 3)} for w in seg]})
+        cmax = float((story.get("audio_first") or {}).get("clause_max_s") or 3.45)
+        if cmax:
+            out_clauses = _split_long(out_clauses, cmax)
         beats_out.append({"id": b["id"], "role": b.get("role"), "say": b["say"],
                           "t0": round(pl["a"], 3), "t1": round(pl["b"], 3),
                           "clauses": out_clauses,

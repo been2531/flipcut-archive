@@ -181,30 +181,6 @@
    "coast": "Natural Earth 10m admin-0 (public domain)"
   },
   {
-   "name": "world_z4",
-   "z": 4,
-   "bbox": [
-    -180.0,
-    -80.0,
-    180.0,
-    80.0
-   ],
-   "wrap": true,
-   "file": "/workspace/work/ggt_v2/assets/basemaps/world_z4.jpg",
-   "land_mask": "/workspace/work/ggt_v2/assets/basemaps/world_z4_land.png",
-   "wp": 4096,
-   "ox": 0,
-   "oy": 460,
-   "w": 4096,
-   "h": 3176,
-   "ppd_lat": 11.377777777777778,
-   "layer": "BlueMarble_ShadedRelief_Bathymetry",
-   "source": "gibs",
-   "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/",
-   "licence": "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)",
-   "coast": "Natural Earth 10m admin-0 (public domain)"
-  },
-  {
    "name": "me_arabia_mid",
    "z": 7,
    "bbox": [
@@ -920,6 +896,55 @@
    "source": "eox",
    "endpoint": "https://tiles.maps.eox.at/wmts/1.0.0/",
    "licence": "Sentinel-2 cloudless by EOX (CC BY 4.0)",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "world_z4",
+   "z": 4,
+   "bbox": [
+    -180.0,
+    -85.0,
+    180.0,
+    85.0
+   ],
+   "wrap": true,
+   "file": "/workspace/work/inspect_flipcut_v2fixes/ggt_template/assets/basemaps/world_z4.jpg",
+   "land_mask": "/workspace/work/inspect_flipcut_v2fixes/ggt_template/assets/basemaps/world_z4_land.png",
+   "wp": 4096,
+   "ox": 0,
+   "oy": 7,
+   "w": 4096,
+   "h": 4082,
+   "ppd_lat": 11.377777777777778,
+   "layer": "BlueMarble_ShadedRelief_Bathymetry",
+   "source": "gibs",
+   "licence": "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)",
+   "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/",
+   "coast": "Natural Earth 10m admin-0 (public domain)"
+  },
+  {
+   "name": "australia_fence_s2",
+   "z": 14,
+   "bbox": [
+    145.45,
+    -27.35,
+    145.65,
+    -27.05
+   ],
+   "src": "eox",
+   "layer": "s2cloudless-2020_3857",
+   "fill_from": "australia_fence",
+   "file": "/workspace/work/inspect_flipcut_v2fixes/ggt_template/assets/basemaps/australia_fence_s2.jpg",
+   "land_mask": "/workspace/work/inspect_flipcut_v2fixes/ggt_template/assets/basemaps/australia_fence_s2_land.png",
+   "wp": 4194304,
+   "ox": 3791767,
+   "oy": 2424713,
+   "w": 2330,
+   "h": 3929,
+   "ppd_lat": 13099.42653892275,
+   "source": "eox",
+   "licence": "Sentinel-2 cloudless by EOX (CC BY 4.0)",
+   "endpoint": "https://tiles.maps.eox.at/wmts/1.0.0/",
    "coast": "Natural Earth 10m admin-0 (public domain)"
   }
  ]

@@ -117,7 +117,8 @@
    "world_z4",
    "chile_waist",
    "australia_z6",
-   "australia_fence"
+   "australia_fence",
+   "australia_fence_s2"
   ]
  },
  "beats": [
@@ -3913,7 +3914,7 @@
   {
    "id": "b07_blue",
    "role": "turn",
-   "say": "It's a wild dog of a medium-sized dog speeds of up to per hour were kangaroos and other smaller animals",
+   "say": "It's a wild dog of a medium-sized dog speeds of up to 60 kilometres per hour were kangaroos and other smaller animals",
    "t_hint": [
     23.7,
     36.0
@@ -3930,6 +3931,10 @@
     {
      "say": "speeds of up to",
      "cap": "speeds of up to"
+    },
+    {
+     "say": "60 kilometres",
+     "cap": "60 kilometres"
     },
     {
      "say": "per hour",
@@ -4320,7 +4325,7 @@
       142.0,
       -28.0,
       72.0,
-      "hard"
+      "glide"
      ],
      [
       3.2,

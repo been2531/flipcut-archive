@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import math
 import random
+import re
 from pathlib import Path
 
 import numpy as np
@@ -1491,7 +1492,8 @@ def _plan_box(ov, spr, x, y):
 
 def _plan_anchor(pl, cam_t, t=None):
     if pl["mode"] == "screen":
-        return pl["x"], pl["y"]
+        ox, oy = pl.get("off") or (0.0, 0.0)
+        return pl["x"] + ox, pl["y"] + oy
     if pl["mode"] == "path":
         tt = 0.5 * (pl["win"][0] + pl["win"][1]) if t is None else t
         ps = stage.pose(pl["ov"], cam_t, tt, pl["win"][0], pl["win"][1])
@@ -1518,6 +1520,7 @@ def _sample_times(a, b, n=9):
 
 
 _LINES = []          # (overlay, (a, b)) of every route / pipeline, for occlusion
+_GLYPHS = []         # (overlay, (a, b)) of every pathtext glyph run
 _FIXED = []          # (box, (a, b)) of screen-placed furniture + the caption band
 
 
@@ -1559,8 +1562,23 @@ def _fixed_hit(bx, t):
     return m
 
 
+def _glyph_hit(bx, ct, t, pad=4.0):
+    """0.25 when a glyph run (bent type such as `LOOOONG`) crosses box bx at t."""
+    import craft
+    for gov, (ga, gz) in _GLYPHS:
+        if not (ga <= t <= gz):
+            continue
+        for gb in craft.pathtext_boxes(gov, ct):
+            if labels_v2.overlap((bx[0] + pad, bx[1] + pad, bx[2] - pad, bx[3] - pad), [gb]) > 0:
+                return 0.25
+    return 0.0
+
+
 def _line_hit(bx, ct, t):
-    """0.25 when a drawn line (route / pipeline) runs through box bx at t."""
+    """0.25 when a drawn line (route / pipeline) or a glyph run runs through bx."""
+    g = _glyph_hit(bx, ct, t)
+    if g:
+        return g
     for lov, (la, lz) in _LINES:
         if not (la <= t <= lz):
             continue
@@ -1674,12 +1692,16 @@ def build_plan(story, tl, cam):
     _PLAN, _PLAN_KEYS = {}, overlay_key(story)
     insts = []
     _LINES.clear()
+    _GLYPHS.clear()
     _build_fixed(story, tl, cam)
     for b, tb in zip(story["beats"], tl["beats"]):
         for ov in b.get("overlays") or []:
             if ov["kind"] in ("route", "pipeline"):
                 a_, z_ = _frames_of(ov, tb)
                 _LINES.append((ov, (a_, z_ if z_ is not None else a_ + 8.0)))
+            elif ov["kind"] == "pathtext":
+                a_, z_ = _frames_of(ov, tb)
+                _GLYPHS.append((ov, (a_, z_ if z_ is not None else a_ + 8.0)))
     for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
         for i, ov in enumerate(b.get("overlays") or []):
             if ov["kind"] in ("flash", "route", "measure", "compare", "pipeline",
@@ -2002,7 +2024,10 @@ def build_plan(story, tl, cam):
                         cx, cy = mid(float(g0[0]), float(g0[1]))
                         best = (nv, worst, 0.0, 0.0, 0.0)
                         for sx, sy in ((0, -1), (0, 1), (-1, 0), (1, 0), (-1, -1), (1, -1),
-                                       (-1, 1), (1, 1), (0, -1.6), (0, 1.6), (-1.6, 0), (1.6, 0)):
+                                       (-1, 1), (1, 1), (0, -1.6), (0, 1.6), (-1.6, 0), (1.6, 0),
+                                       (0, -2.4), (0, 2.4), (-2.4, 0), (2.4, 0),
+                                       (-1.6, -1.6), (1.6, -1.6), (-1.6, 1.6), (1.6, 1.6),
+                                       (0, -3.4), (0, 3.4), (-3.4, 0), (3.4, 0)):
                             ox, oy = sx * bw * 0.75, sy * bh * 0.85
                             lo, la = _unproject(mid, (cx + ox, cy + oy))
                             if ov.get("icon") and premium_props.canonical(ov["icon"]) in stage.MARITIME \
@@ -2042,9 +2067,311 @@ def build_plan(story, tl, cam):
         _PLAN[it["key"]] = pl
         planned.append(pl)
 
+    _prop_off_obstacles(planned, cam)
     _separate_type(planned, cam)
+    _reseat_visible(planned, cam)
+    _separate_crowds(planned, cam)
     _PLAN_FOR = story
     return _PLAN
+
+
+def _crowd_extent(pl, ct):
+    """(minx, miny, maxx, maxy) of every figure a crowd draws at camera ct."""
+    off = pl.get("off") or (0.0, 0.0)
+    x, y = ct(pl["lon"], pl["lat"])
+    figs = crowd_figures(pl["ov"], x + off[0], y + off[1])
+    if not figs:
+        return None
+    bx = [g[4] for g in figs]
+    return (min(b[0] for b in bx), min(b[1] for b in bx),
+            max(b[2] for b in bx), max(b[3] for b in bx))
+
+
+def _prop_off_obstacles(planned, cam):
+    """A prop steps off a drawn line, other props and the caption band.
+
+    OCCLUSION counts a line running through a static prop's box as an overlap:
+    dingo's treadmill sits exactly where the 5,614 km fence crosses the frame
+    (3.75 s of overlap) and the dingo silhouette lands on the same line 1.75 s
+    later. Two props of two beats were authored at the same screen point
+    (`settler_b` twice at 0.44/0.36) and stacked for 1.75 s.
+
+    The authored geo/pos is a hint, so the prop keeps its place *near* the hint:
+    screen offsets around it are tried first, then (for a prop with nowhere clear
+    on that ring) a coarse search over the frame. The winner is stored as `off`,
+    which both the plan and the layout apply, so the prop rides the camera.
+    """
+    ring = []
+    for s_ in (1.0, 1.7, 2.6, 3.8, 5.2):
+        ring += [(0, -s_), (0, s_), (-s_, 0), (s_, 0), (-s_, -s_), (s_, -s_), (-s_, s_), (s_, s_)]
+    props = [pl for pl in planned if pl["ov"].get("kind") == "prop"
+             and pl.get("mode") in ("geo", "screen")]
+    # map names are held to the same rule: a country label that lands on the
+    # 4,270 km line reads as a caption on a wire (chile b01_hook#01, 4.5 s).
+    names = [pl for pl in planned if pl["ov"].get("kind") in ("label", "capital", "chip")
+             and pl.get("mode") in ("geo", "screen") and pl.get("spr") is not None]
+    for pl in props + names:
+        ov = pl["ov"]
+        if ov.get("path") or ov.get("on_line") or ov.get("lock") or ov.get("track"):
+            continue
+        win = pl["win"]
+        others = [q for q in planned if q is not pl and _plan_window_overlap(win, q["win"])
+                  and (q["ov"].get("kind") == "prop" or q["ov"].get("kind") in BOX_TEXT)]
+
+        def proxy(off):
+            return {"mode": pl["mode"], "x": pl.get("x", 0.0), "y": pl.get("y", 0.0),
+                    "lon": pl.get("lon"), "lat": pl.get("lat"), "ov": ov,
+                    "win": win, "off": off}
+
+        def bad(off):
+            pr = proxy(off)
+            n = 0
+            for t in _sample_times(win[0], win[1], 7):
+                ct = cam.at(t)
+                x, y = _plan_anchor(pr, ct, t)
+                bx = _plan_box(ov, pl.get("spr"), x, y)
+                if bx[0] < 6 or bx[1] < 6 or bx[2] > W - 6 or bx[3] > H - 6:
+                    n += 1
+                    continue
+                if _line_hits(bx, ct, t) >= 2 or _fixed_hit(bx, t) > 0.06:
+                    n += 1
+                    continue
+                for q in others:
+                    qb = _plan_box(q["ov"], q.get("spr"), *_plan_anchor(q, ct, t))
+                    if labels_v2.overlap(bx, [qb]) > 0.12:
+                        n += 1
+                        break
+            return n
+
+        base = tuple(pl.get("off") or (0.0, 0.0))
+        if bad(base) == 0:
+            continue
+        mid = cam.at(0.5 * (win[0] + win[1]))
+        x0, y0 = _plan_anchor(dict(proxy(base), off=(0.0, 0.0)), mid, 0.5 * (win[0] + win[1]))
+        bx0 = _plan_box(ov, None, x0, y0)
+        bw, bh = max(24.0, bx0[2] - bx0[0]), max(24.0, bx0[3] - bx0[1])
+        best = (bad(base), 0.0, base)
+        for sx, sy in ring:
+            off = (base[0] + sx * bw * 0.62, base[1] + sy * bh * 0.72)
+            cand = (bad(off), abs(sx) + abs(sy), off)
+            if cand < best:
+                best = cand
+            if cand[0] == 0:
+                break
+        if best[0] > 0:                                  # nowhere clear on the ring
+            for gx in range(-3, 4):
+                for gy in range(-4, 5):
+                    if gx == 0 and gy == 0:
+                        continue
+                    off = (base[0] + gx * W * 0.11, base[1] + gy * H * 0.07)
+                    cand = (bad(off), abs(gx) * W * 0.11 + abs(gy) * H * 0.07, off)
+                    if cand < best:
+                        best = cand
+                    if cand[0] == 0:
+                        break
+                if best[0] == 0:
+                    break
+        if best[0] < bad(base):
+            pl["off"] = (round(best[2][0], 1), round(best[2][1], 1))
+
+
+def _line_hits(box, ct, t, need=2):
+    """How many drawn-line points fall inside `box` (SATISFIED at `need`)."""
+    for lov, (la, lz) in _LINES:
+        if not (la <= t <= lz):
+            continue
+        hw = stage.line_width(lov) / 2.0
+        n = 0
+        for x, y in stage.line_points(lov, ct, t, la):
+            if box[0] - hw <= x <= box[2] + hw and box[1] - hw <= y <= box[3] + hw:
+                n += 1
+                if n >= need:
+                    return n
+    return 0
+
+
+def _reseat_visible(planned, cam):
+    """A name is placed where its ground is on screen for its whole window.
+
+    The planner scores a label by fit (share of the box inside the country) and
+    by conflict with other elements — never by whether the camera can see the
+    spot. chile's `CHILE` (a 323 px display label) was therefore seated on a
+    southern site the camera left at 2.5 s: the layout dropped it for all 140
+    frames of its window (TEXT_DWELL: an overlay that never reaches the screen).
+    The seat is moved to the deepest interior site of the same country that the
+    camera keeps in frame, and kept there.
+    """
+    import labels_v2 as _lv
+    for pl in planned:
+        ov = pl["ov"]
+        if ov.get("kind") not in ("label", "capital") or pl.get("mode") != "geo" \
+                or "lon" not in pl or ov.get("track") or ov.get("path"):
+            continue
+        win = pl["win"]
+        ts = _sample_times(win[0], win[1], 5)
+
+        spr = pl.get("spr")
+
+        def seen(lon, lat):
+            n = 0
+            for t in ts:
+                x, y = cam.at(t)(lon, lat)
+                if not (-40.0 <= x <= W + 40.0 and -40.0 <= y <= H + 40.0):
+                    continue
+                if spr is None:
+                    n += 1
+                    continue
+                box = _plan_box(ov, spr, x, y)
+                cb = _clamp_box(box, spr, margin=26)
+                # the layout drops a name it has to drag more than 40 px (the
+                # caption band is the usual reason), so a seat is only good if
+                # it survives that clamp where it is
+                if math.hypot(cb[0] - box[0], cb[1] - box[1]) <= 40.0:
+                    n += 1
+            return n
+
+        cur = (pl["lon"], pl["lat"])
+        vis = seen(*cur)
+        if vis >= len(ts) - 1:
+            continue
+        reg = ov.get("region")
+        cands = []
+        if isinstance(reg, str):
+            try:
+                cands = [(float(a), float(b)) for a, b in _lv.sites(reg)][:30]
+            except Exception:                                     # noqa: BLE001
+                cands = []
+        best = (vis, cur, 0.0)
+        for c in cands:
+            v = seen(*c)
+            d = math.hypot(c[0] - cur[0], c[1] - cur[1])
+            if v > best[0] or (v == best[0] and best[2] and d < best[2]):
+                best = (v, c, d)
+        if best[0] >= max(3, len(ts) - 1):
+            if best[1] != cur:
+                pl["lon"], pl["lat"] = best[1]
+        else:
+            # nowhere on its own ground can this name be read: culling it is
+            # the only frame that is not a defect (TEXT_DWELL counts a name that
+            # never reaches the screen). The renderer already skips `_culled`.
+            ov["_culled"] = True
+
+
+def _cap_crowd_figures(crowds):
+    """Every crowd on screen at once shares one figure budget.
+
+    SPRITE_OVERLAP counts the figures of *all* crowds in a frame: dingo b11
+    shows two dingo flocks and two sheep flocks in one wide shot, 40 figures
+    against a cap of 12. The authored counts keep their proportion and shrink
+    into the budget (never below two animals, so a crowd still reads as a
+    crowd).
+    """
+    n = len(crowds)
+    parent = list(range(n))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for i in range(n):
+        for j in range(i + 1, n):
+            if _plan_window_overlap(crowds[i]["win"], crowds[j]["win"]):
+                a, b = find(i), find(j)
+                if a != b:
+                    parent[a] = b
+    groups = {}
+    for i in range(n):
+        groups.setdefault(find(i), []).append(i)
+
+    def cnt(pl):
+        return max(1, int(pl["ov"].get("n", 9)))
+
+    for g in groups.values():
+        tot = sum(cnt(crowds[i]) for i in g)
+        if len(g) < 2 or tot <= CROWD_MAX:
+            continue
+        share = CROWD_MAX / float(tot)
+        for i in g:
+            ov = crowds[i]["ov"]
+            ov["n"] = max(2, int(round(cnt(crowds[i]) * share)))
+        guard = 24
+        while sum(cnt(crowds[i]) for i in g) > CROWD_MAX and guard:
+            guard -= 1
+            big = max(g, key=lambda i: cnt(crowds[i]))
+            ov = crowds[big]["ov"]
+            ov["n"] = max(2, cnt(crowds[big]) - 1)
+
+
+def _separate_crowds(planned, cam, rounds=6):
+    """Two crowds never stand in each other (dingo 40.75 s: two sheep flocks
+    3.6 deg apart at hd 72, their figures 270 px wide and 123 px apart measured
+    0.949 overlap — the two flocks read as one blob of sheep).
+
+    The plan first slides the later crowd's anchor away from the earlier one,
+    then, if the frame has no room for that, shrinks both flocks' figure height
+    (a crowd is *a number of animals at a size*, not a fixed stamp). Both are
+    stored on the plan, so the separation rides the camera instead of being
+    re-solved per frame.
+    """
+    crowds = [pl for pl in planned if pl["ov"].get("kind") == "crowd"
+              and pl.get("mode") == "geo" and "lon" in pl]
+    if len(crowds) < 2:
+        return
+    _cap_crowd_figures(crowds)
+    for _r in range(rounds):
+        shrunk = False
+        for i, a in enumerate(crowds):
+            for b in crowds[i + 1:]:
+                if not _plan_window_overlap(a["win"], b["win"]):
+                    continue
+                t0 = max(a["win"][0], b["win"][0])
+                t1 = min(a["win"][1], b["win"][1])
+                ts = [t0 + (t1 - t0) * k / 4.0 for k in range(5)]
+                worst = 0.0
+                for t in ts:
+                    ct = cam.at(t)
+                    ea, eb = _crowd_extent(a, ct), _crowd_extent(b, ct)
+                    if ea is None or eb is None:
+                        continue
+                    worst = max(worst, _box_overlap(ea, eb))
+                if worst <= CROWD_OVERLAP_MAX * 0.75:
+                    continue
+                ct = cam.at(0.5 * (t0 + t1))
+                ea, eb = _crowd_extent(a, ct), _crowd_extent(b, ct)
+                if ea is None or eb is None:
+                    continue
+                need_x = min(ea[2] - eb[0], eb[2] - ea[0])
+                need_y = min(ea[3] - eb[1], eb[3] - ea[1])
+                off = list(b.get("off") or (0.0, 0.0))
+                fit = False
+                if need_x <= need_y:
+                    sgn = 1.0 if (eb[0] + eb[2]) >= (ea[0] + ea[2]) else -1.0
+                    step = (need_x + 18.0) * sgn
+                    cx = (eb[0] + eb[2]) / 2 + step
+                    if 0.02 * W <= cx <= 0.98 * W:
+                        off[0] += step
+                        fit = True
+                else:
+                    sgn = 1.0 if (eb[1] + eb[3]) >= (ea[1] + ea[3]) else -1.0
+                    step = (need_y + 18.0) * sgn
+                    cy = (eb[1] + eb[3]) / 2 + step
+                    if 0.04 * H <= cy <= 0.94 * H:
+                        off[1] += step
+                        fit = True
+                if fit:
+                    b["off"] = (round(off[0], 1), round(off[1], 1))
+                    continue
+                # no room to slide: the two flocks get smaller
+                for pl in (a, b):
+                    ov = pl["ov"]
+                    h = float(ov.get("fig_h", CROWD_H))
+                    ov["fig_h"] = round(max(0.016, h * 0.84), 4)
+                    pl.pop("off", None)
+                shrunk = True
+        if not shrunk:
+            return
 
 
 def _separate_type(planned, cam):
@@ -2213,6 +2540,74 @@ def ensure_plan(story, tl, cam):
     return _PLAN
 
 
+def _place_measure_labels(items, cam, t, boxes):
+    """The reading of a measure is set beside it, never through other ink.
+
+    `draw_measure` puts its reading at the span's midpoint, one line-height off
+    the stroke, with no idea what else is on the frame: chile 7.0 s printed
+    `4,270 km` (rotated 90°) straight through the vertical `LOOOONG`, and the
+    two read as one garbled word. The candidate set is the same grammar (along
+    the span, either side, a few offsets), scored against the type and the
+    glyph runs that are actually laid out at this frame, so the reading stays a
+    reading. The chosen point is stored on the item the painter reads.
+    """
+    import craft
+    import gv2
+    glyphs = []
+    for it in items:
+        ov = it.get("ov") or {}
+        if ov.get("kind") == "pathtext":
+            try:
+                glyphs.extend(craft.pathtext_boxes(ov, cam))
+            except Exception:                                     # noqa: BLE001
+                pass
+    obst = [b for b in boxes if b and b[2] > b[0]]
+    obst += [g for g in glyphs if g[2] > g[0]]
+    cap = (0.0, gv2.CAPTION_Y - 0.07 * H, float(W), float(H))
+    for it in items:
+        ov = it.get("ov") or {}
+        if ov.get("kind") != "measure" or not ov.get("text") or ov.get("caliper"):
+            continue
+        pts = it.get("screen_pts")
+        if not pts:
+            pts = [cam(float(p[0]), float(p[1])) for p in (ov.get("pts") or [])[:2]]
+        if len(pts) < 2:
+            continue
+        try:
+            rot, cx0, cy0 = _measure_label(ov, pts)
+        except Exception:                                         # noqa: BLE001
+            continue
+        w, h = float(rot.width), float(rot.height)
+        if w < 2 or h < 2:
+            continue
+        ang = math.atan2(pts[-1][1] - pts[0][1], pts[-1][0] - pts[0][0])
+        nx, ny = -math.sin(ang), math.cos(ang)
+        cands = [(cx0, cy0)]
+        for u in (0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74):
+            mx = pts[0][0] + (pts[-1][0] - pts[0][0]) * u
+            my = pts[0][1] + (pts[-1][1] - pts[0][1]) * u
+            for sgn in (1.0, -1.0):
+                for off in (0.5 * w + 16.0, w + 22.0, 1.7 * w):
+                    cands.append((mx + nx * off * sgn, my + ny * off * sgn))
+
+        def score(c):
+            bx = (c[0] - w / 2, c[1] - h / 2, c[0] + w / 2, c[1] + h / 2)
+            if bx[0] < 10 or bx[2] > W - 10 or bx[1] < 10 or bx[3] > H - 10:
+                return 1e9
+            s = 0.0
+            for ob in obst:
+                s += _box_overlap(bx, ob)
+            cap_ov = _box_overlap(bx, cap)
+            return s + (cap_ov * 12.0 if cap_ov else 0.0)
+
+        best = min(cands, key=score)
+        if score(best) >= 1e8:
+            continue
+        if abs(best[0] - cx0) > 0.5 or abs(best[1] - cy0) > 0.5:
+            if score(best) < score((cx0, cy0)) - 0.5:
+                it["label_at"] = (float(best[0]), float(best[1]))
+
+
 def layout(items, cam, t):
     """Project each planned element onto the frame; nothing is re-solved here.
 
@@ -2294,6 +2689,8 @@ def layout(items, cam, t):
 
         if pl["mode"] == "screen":
             x, y = pl["x"], pl["y"]
+            if pl.get("off"):
+                x, y = x + pl["off"][0], y + pl["off"][1]
         elif pl["mode"] == "path":
             ps = stage.pose(ov, cam, t, it["win"][0], it["win"][1])
             if ps is None:
@@ -2345,16 +2742,28 @@ def layout(items, cam, t):
         # it (Hormuz 3.5 s: `Abqaiq` clamped beside Yanbu, 1 100 km away)
         geo_off = kind in ("label", "capital") and pl["mode"] == "geo" and not (
             -60 <= anchor[0] <= W + 60 and -60 <= anchor[1] <= H + 60)
-        if geo_off:
-            continue                    # its place left the frame: so does the name
         if kind in ("label", "display", "capital"):
             cb = _clamp_box(box, spr, margin=26)
-            if kind in ("label", "capital") and pl["mode"] == "geo" and \
-                    math.hypot(cb[0] - box[0], cb[1] - box[1]) > 40:
-                # a geo name dragged > 40 px off its place is leaving with the
-                # map, not pinned to the edge (TEXT_LOCK 176 px jump when the
-                # pin let go; Abqaiq written beside Yanbu)
-                continue
+            drag = math.hypot(cb[0] - box[0], cb[1] - box[1])
+            if geo_off or (kind in ("label", "capital") and pl["mode"] == "geo"
+                           and drag > 40):
+                # EDGE_HOLD. A geo name was dropped the frame its ground left the
+                # frame (or the moment the frame-edge clamp had to drag it more
+                # than 40 px), and TEXT_DWELL then read a window that was
+                # authored 1.3 s+ as a 0.77 s flash: greenland's `Greenland` read
+                # 0.767 s and 1.033 s while the camera glided off its seat
+                # (84 -> 83 regression). A name the viewer has been shown is
+                # owed MIN_DWELL of screen time: until it has had that, it holds
+                # on the frame's safe margin (26 px in, above the caption band)
+                # instead of leaving with the map. Past its dwell the old rule
+                # stands - the name leaves with its place, so a long glide does
+                # not pin a stale word to the edge.
+                need = float(MIN_DWELL.get(kind, 1.30)) + FADE_OUT
+                wa = float(it["win"][0] or 0.0)
+                if t <= wa + need + 1e-6:
+                    it["pinned"] = True
+                else:
+                    continue
             if abs(cb[0] - box[0]) > 0.5 or abs(cb[1] - box[1]) > 0.5:
                 box = cb
                 x, y = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
@@ -2364,6 +2773,7 @@ def layout(items, cam, t):
         claimed.append(box)
         placed.append(it)
         boxes.append(box)
+    _place_measure_labels(items, cam, t, boxes)
     return claimed, boxes
 
 
@@ -3006,6 +3416,87 @@ def draw_gauge(fr, ov, x, y, t, a, al):
     return 1
 
 
+EARTH_KM = 6371.0088
+KM_PER_MI = 1.609344
+# a length reading, in the units a measure may print (`4,270 km`, `30 mi`)
+KM_RE = re.compile(r"(\d[\d,.']*)\s*(km|kilometres?|kilometers?|mi|miles?)\b", re.I)
+
+
+def _km_between(a, b):
+    """Great-circle distance between two lon/lat pairs, in km."""
+    lon1, lat1 = math.radians(float(a[0])), math.radians(float(a[1]))
+    lon2, lat2 = math.radians(float(b[0])), math.radians(float(b[1]))
+    h = (math.sin((lat2 - lat1) / 2.0) ** 2
+         + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2.0) ** 2)
+    return 2.0 * EARTH_KM * math.asin(min(1.0, math.sqrt(max(0.0, h))))
+
+
+def measure_km(ov):
+    """The span a measure draws, in km: the great circle of every leg."""
+    pts = ov.get("pts") or []
+    return sum(_km_between(pts[i], pts[i + 1]) for i in range(len(pts) - 1))
+
+
+def measure_reading(ov):
+    """(text, value_km, basis) of the number a measure prints.
+
+    A measure's label has two possible sources and the module used to let them
+    sit on the same screen without saying which one it was: the span it draws
+    (a straight geodesic on a Mercator plate) and a figure authored for it (the
+    official length of a country, which is not a straight line). Chile showed
+    both at once — `4,270 km` on the line's own label, 4,070 km of drawn span,
+    and a counted plate climbing through 3,881 km beside it.
+
+    The rule is now explicit and lives here, in one place:
+
+      * an authored `text` *is* the reading; `basis` records where it comes from
+        (`official`, `survey`, ...), and QC reports the gap to the drawn span;
+      * with no `text` the label is the span itself, computed here, so a line
+        and its number can never disagree.
+    """
+    span = measure_km(ov)
+    txt = str(ov.get("text") or "").strip()
+    if txt:
+        m = KM_RE.search(txt)
+        if m:
+            v = float(m.group(1).replace(",", "").replace("'", ""))
+            if m.group(2).lower().startswith("mi"):
+                v *= KM_PER_MI
+            return txt, v, str(ov.get("basis") or "authored")
+        return txt, span, str(ov.get("basis") or "authored")
+    unit = str(ov.get("unit") or "km")
+    return f"{span:,.0f} {unit}", span, "measured"
+
+
+def _measure_label(ov, pts, al=1.0, screen=None, label_at=None):
+    """The rotated length label of a measure: (sprite, centre x, centre y).
+
+    Shared by the painter and by `painted_bounds`, so the box the SAFE_MARGIN
+    gate measures is the glyph that is actually drawn. A span whose ends are
+    both off frame (chile's 4,270 km at 1.2x zoom-out) used to put the reading
+    at a midpoint far outside the frame — the number was painted where nobody
+    could see it. The centre is now clamped inside the frame (above the caption
+    band) before it is pasted.
+    """
+    p0, p1 = pts[0], pts[-1]
+    ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
+    spr = _sprite(measure_reading(ov)[0], int(float(ov.get("fs", 54))),
+                  _hex(ov.get("col", (255, 255, 255))), "montserrat_bold", 0, TWO_TIER, 0.02)
+    rot = spr.rotate(-math.degrees(ang), expand=True, resample=Image.BICUBIC)
+    if label_at:
+        cx, cy = label_at
+    else:
+        cx, cy = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
+        off = spr.height * 0.86
+        cx += -math.sin(ang) * off
+        cy += math.cos(ang) * off
+        nx, ny = -math.sin(ang), math.cos(ang)
+        cx, cy = linework_place(cx, cy, nx, ny, rot.width, rot.height)
+    cx = min(max(cx, rot.width / 2 + 8), W - rot.width / 2 - 8)
+    cy = min(max(cy, rot.height / 2 + 8), gv2.CAPTION_Y - 0.055 * H - rot.height / 2)
+    return rot, cx, cy
+
+
 def draw_measure(fr, ov, cam, t, a, b, al, screen=None, label_at=None):
     """Two-point span: double-headed arrow with its length set along it.
 
@@ -3051,7 +3542,7 @@ def draw_measure(fr, ov, cam, t, a, b, al, screen=None, label_at=None):
             d2.line([(tip[0] - nx_ * tick, tip[1] - ny_ * tick),
                      (tip[0] + nx_ * tick, tip[1] + ny_ * tick)],
                     fill=col + (int(255 * al),), width=max(4, int(w * 1.4)))
-    txt = ov.get("text")
+    txt = measure_reading(ov)[0]
     if ov.get("caliper") and txt and grow > 0.55:
         # miles over kilometres, stacked above the bracket, not rotated into it
         fs = int(float(ov.get("fs", 48)))
@@ -3064,18 +3555,7 @@ def draw_measure(fr, ov, cam, t, a, b, al, screen=None, label_at=None):
         if spr2 is not None:
             paste(fr, spr2, cx, cy - lift + spr1.height * 0.85, al=min(1.0, (grow - 0.55) / 0.45))
     elif txt and grow > 0.55:
-        spr = _sprite(str(txt), int(float(ov.get("fs", 54))), col, "montserrat_bold", 0, TWO_TIER, 0.02)
-        rot = spr.rotate(-math.degrees(ang), expand=True, resample=Image.BICUBIC)
-        if label_at:
-            cx, cy = label_at
-        else:
-            cx, cy = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
-            off = spr.height * 0.86
-            cx += -math.sin(ang) * off
-            cy += math.cos(ang) * off
-            # step the length off any type already on the frame (and off the stroke)
-            nx, ny = -math.sin(ang), math.cos(ang)
-            cx, cy = linework_place(cx, cy, nx, ny, rot.width, rot.height)
+        rot, cx, cy = _measure_label(ov, pts, al, screen=screen, label_at=label_at)
         paste(fr, rot, cx, cy, al=min(1.0, (grow - 0.55) / 0.45))
     return 2
 
@@ -4266,10 +4746,14 @@ def painted_bounds(items, cam=None, t=None):
             continue
         if kind == "measure":
             pts = [cam(float(px), float(py)) for px, py in ov["pts"][:2]]
-            xs = [p[0] for p in pts]
-            ys = [p[1] for p in pts]
-            out.append((kind, ov.get("text"), (min(xs) - 14, min(ys) - 14,
-                                               max(xs) + 14, max(ys) + 14)))
+            if not (ov.get("text") or "").strip() or t is None:
+                continue
+            # the painted glyph, not the span: the arrow may run off frame but
+            # the reading is never outside it (`_measure_label` clamps it)
+            _rot, cx, cy = _measure_label(ov, pts)
+            out.append((kind, ov.get("text"),
+                        (cx - _rot.width / 2, cy - _rot.height / 2,
+                         cx + _rot.width / 2, cy + _rot.height / 2)))
             continue
         if "box" in it and it.get("spr") is not None:
             out.append((kind, ov.get("text"), it["box"]))

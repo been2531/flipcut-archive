@@ -49,6 +49,8 @@ def measure(story=None, tl=None, cam=None, fa=0, fb=None):
     for bi, b in enumerate(story["beats"]):
         tb = tl["beats"][bi]
         for oi, ov in enumerate(b.get("overlays") or []):
+            if ov.get("_culled"):
+                continue                    # the compiler took it off the map
             k = f"{b['id']}#{oi:02d}"
             a0, b0 = comp._frames_of(ov, tb)
             meta[k] = {"beat": b["id"], "kind": ov["kind"], "text": (ov.get("text") or ""),

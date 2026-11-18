@@ -321,6 +321,8 @@
       ]
      ],
      "text": "4,270 km",
+     "basis": "official",
+     "basis_note": "Chile's official north-south length (the figure the voice says); the drawn straight line is 4,070 km",
      "col": [
       255,
       244,
@@ -7976,7 +7978,7 @@
        -31.6
       ],
       [
-       -70.55,
+       -70.7,
        -31.6
       ]
      ],
@@ -8098,7 +8100,8 @@
       0.4
      ],
      "a": 0.8,
-     "b": 5.8
+     "b": 5.8,
+     "allow_screen": true
     },
     {
      "kind": "prop",
@@ -8112,7 +8115,8 @@
       0.42
      ],
      "a": 1.2,
-     "b": 5.9
+     "b": 5.9,
+     "allow_screen": true
     }
    ]
   },
@@ -8265,7 +8269,7 @@
       ]
      ],
      "why": "ships crossed the ocean",
-     "h": 0.055,
+     "h": 0.068,
      "span": [
       0.12,
       0.42

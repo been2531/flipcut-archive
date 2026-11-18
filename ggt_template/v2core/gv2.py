@@ -109,6 +109,15 @@ class Camera(camera_burst.Camera):
         # still applies, so the 83 s episode is unchanged.
         self._story = story
         self._tl = tl
+        import plate as _plate
+
+        def _covers(lon, lat, hd):
+            try:
+                c = Cam(float(lon), float(lat), float(hd))
+                return _plate.pad_frac(c) <= 1e-6
+            except Exception:                                     # noqa: BLE001
+                return True
+
         super().__init__(camera_burst.comps_from_story(story, tl, story.get("cam_range")),
                          Cam, total=tl["total"], policy=story.get("cam_policy"))
         # A frame-matched episode turns the operator drift off. A few degrees
