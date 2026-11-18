@@ -144,6 +144,28 @@ SPECS = [
     # to 1.45x — the first plate in the stack that can serve a lens disc.
     dict(name="australia_fence_s2", z=14, bbox=(145.45, -27.35, 145.65, -27.05), src="eox",
          layer="s2cloudless-2020_3857", fill_from="australia_fence"),
+    # 2026-11-18 (France-Brazil border): the metropolitan comparison needs France
+    # and its neighbours at a frame-filling rate. eu_wide is z6 (45 px/deg), which
+    # is a 4-7x upsample for a hd 5-8 frame over the Pyrenees or the Alps; this
+    # z8 plate (182 px/deg) covers France, Belgium, Switzerland, the Spanish and
+    # Italian edges of the same frame.
+    dict(name="eu_west_z8", z=8, bbox=(-9.0, 42.0, 9.0, 52.5)),
+    # The other end of the story: French Guiana and Amapá. z6/z7 over the Guiana
+    # Shield is a smear that hides both the river and the forest edge.
+    dict(name="guiana_mid_z7", z=7, bbox=(-59.0, -1.0, -47.0, 9.0)),
+    dict(name="france_guiana_z8", z=8, bbox=(-56.0, 1.5, -50.0, 7.0)),
+    # Blue Marble over the Guiana Shield is one flat green: the Oyapock — the line
+    # the episode is about — is invisible in it. Sentinel-2 z10 (728 px/deg) draws
+    # the river and the forest edge; the Atlantic is filled from the z8 plate.
+    dict(name="guiana_s2_z10", z=10, bbox=(-55.0, 2.0, -50.5, 6.5), src="eox",
+         layer="s2cloudless-2020_3857", fill_from="france_guiana_z8"),
+    # Kourou: the spaceport sits on a 1 degree spit, so it needs a close plate;
+    # Sentinel-2 carries the land, the Atlantic comes from the z8 plate.
+    dict(name="kourou_z12", z=12, bbox=(-53.05, 4.72, -52.15, 5.62), src="eox",
+         layer="s2cloudless-2020_3857", fill_from="france_guiana_z8"),
+    # The twin towns at the only bridge (Oiapoque / Saint-Georges).
+    dict(name="oyapock_z12", z=12, bbox=(-52.10, 3.55, -51.60, 4.30), src="eox",
+         layer="s2cloudless-2020_3857", fill_from="france_guiana_z8"),
 ]
 
 
