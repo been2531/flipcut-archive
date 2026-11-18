@@ -280,7 +280,8 @@ def size_segment(a, b, T, pol=None):
 
 class Composition:
     __slots__ = ("t", "lon", "lat", "hd", "mode", "ease", "dist", "burst",
-                 "creep", "ev", "pan_win", "zoom_win", "_d", "wide", "rot")
+                 "creep", "ev", "pan_win", "zoom_win", "_d", "wide", "rot",
+                 "folded")
 
     def __init__(self, t, lon, lat, hd, mode="reframe", ease="burst", rot=0.0):
         self.t = float(t)
@@ -296,6 +297,7 @@ class Composition:
         self.zoom_win = (0.0, 1.0)
         self._d = (0.0, 0.0, 0.0)
         self.wide = 0.0
+        self.folded = False
 
     def as_key(self):
         return {"t": self.t, "lon": self.lon, "lat": self.lat, "hd": self.hd,
@@ -371,6 +373,24 @@ class Camera:
 
     def _prepare(self):
         cs = self.comps
+        # A composition that lands within one move-gap of a cut is not a move:
+        # the cut has already put the new view on screen, so the 0.2 s "move"
+        # that follows it is a 6-frame blur nobody can read (dingo 15.97 s cut →
+        # 16.17 s re-frame inside a 0.20 s window: CAM_FLOW read the 15 px snap
+        # at the end of it, CAM_BURST read a 0.22 s burst below its 0.35 s floor).
+        # The authored framing of the later key is the one the cut should land
+        # on, so fold it into the cut instead of playing it.
+        keep = []
+        for c in cs:
+            if keep and keep[-1].ease == "hard" and c.ease not in CUT_EASES \
+                    and c.t - keep[-1].t < BURST_MIN_GAP:
+                prev = keep[-1]
+                prev.lon, prev.lat, prev.hd, prev.rot = c.lon, c.lat, c.hd, c.rot
+                prev.folded = True
+                continue
+            keep.append(c)
+        if len(keep) != len(cs):
+            self.comps = cs = keep
         for i in range(1, len(cs)):
             a, b = cs[i - 1], cs[i]
             T = max(1e-6, b.t - a.t)

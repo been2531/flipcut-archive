@@ -675,5 +675,10 @@ def compile_story(story, tl):
     if cfg.get("occlusion", True):
         import stagecraft
         stagecraft.pass_occlusion(s, tl, log)
+    if cfg.get("stage", True):
+        # last word on the frame: whatever the occlusion pass took out, no
+        # stretch may be left plate-and-caption only
+        import stage
+        stage.pass_no_empty(s, tl, log)
     s["_autodirect"] = log
     return s

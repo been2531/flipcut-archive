@@ -967,6 +967,8 @@ def pass_country_labels(story, tl, log):
     if story.get("caption_fixed") or story.get("country_labels") is False:
         return
     import autodirect
+    import gv2
+    cam_obj = gv2.build_camera(story, tl)
     voc = autodirect.vocab(story)
     try:
         names = set(autodirect._ne_names())
@@ -979,6 +981,22 @@ def pass_country_labels(story, tl, log):
             for reg in autodirect.named_regions(cl.get("say", ""), voc):
                 if reg in have or (names and reg not in names):
                     continue
+                # A name for a country the camera has left is not a label, it is
+                # an empty box: greenland b04-b21 printed `Denmark` for 103
+                # frames while the frame was on Greenland (TEXT_DWELL read five
+                # overlays that never reached the screen). The name is only
+                # written when its own ground is in the frame for the window.
+                geo = _dev_geo({"kind": "label", "region": reg})
+                if geo is not None:
+                    a_abs = float(cl["t0"])
+                    z_abs = float(tb["t1"]) + 0.2
+                    mid = 0.5 * (a_abs + z_abs)
+                    seen = sum(1 for t in (a_abs, mid, z_abs)
+                               if _screen_pt(cam_obj.at(min(t, float(tl["total"]) - 0.05)), geo))
+                    if seen < 2:
+                        log.append({"rule": "stage:country_label:offscreen", "beat": b["id"],
+                                    "region": reg})
+                        continue
                 b.setdefault("overlays", []).append(
                     {"kind": "label", "text": reg, "region": reg, "fs": 0.58,
                      "a": round(cl["t0"] - tb["t0"], 3), "b": round(tb["t1"] - tb["t0"] + 0.2, 3),
@@ -1012,11 +1030,13 @@ def pass_presence(story, tl, log):
     the old version printed the caption a second time at a fixed screen spot,
     which is the duplicate the greenland opener showed at 5.0 s.
     """
-    for b, tb in zip(story.get("beats") or [], tl.get("beats") or []):
+    beats = list(zip(story.get("beats") or [], tl.get("beats") or []))
+    subs = [s for s in (story.get("subjects") or []) if isinstance(s, str)]
+    for bi, (b, tb) in enumerate(beats):
         ovs = b.setdefault("overlays", [])
         if ovs:
             continue
-        reg = _subject_region(b)
+        reg = _subject_region(b) or _label_region_for(b, beats, bi) or (subs[0] if subs else None)
         if not reg:
             log.append({"rule": "stage:presence:skip", "beat": b.get("id"),
                         "why": "no region; the caption already carries the words"})
@@ -1033,6 +1053,397 @@ def compile_stage_pre(story, tl, log):
     pass_infra(story, tl, log)
     pass_country_labels(story, tl, log)
     pass_flow(story, tl, log)
+
+
+# A frame whose only overlays are these is "the plate and the caption": the
+# EMPTY_FRAME / LAYER_MIN gates count every other kind as a device for the eye.
+NO_DEVICE = {"route", "pipeline", "measure", "flash", "danger"}
+# Kinds that may be *held* longer to bridge a gap: a name or a caption-like label
+# can sit on the map while the line talks; a number or a count cannot (it has a
+# clock of its own), a prop is a stamped illustration and cannot stretch.
+HOLDABLE = {"label", "capital", "chip", "quote", "display", "wordmark"}
+SCREEN_POSED = {"card", "world_card", "border", "split", "key", "flag_row"}
+
+
+def _device_window(ov, tb):
+    a = tb["t0"] + float(ov.get("a") or 0.0)
+    b = tb["t0"] + float(ov["b"]) if ov.get("b") is not None else tb["t1"] + 0.2
+    return a, max(b, a + 0.30)
+
+
+def _dev_geo(ov):
+    """The lon/lat a device is drawn at, or None when it is screen-fixed."""
+    g = ov.get("geo") or ov.get("lonlat")
+    if g is not None and not isinstance(g, str):
+        try:
+            return float(g[0]), float(g[1])
+        except (TypeError, ValueError, IndexError):
+            return None
+    reg = ov.get("region")
+    if isinstance(reg, str) and ov.get("kind") in ("label", "capital"):
+        try:
+            import labels_v2
+            s = labels_v2.sites(reg)
+            if s:
+                return float(s[0][0]), float(s[0][1])
+        except Exception:                                         # noqa: BLE001
+            return None
+    return None
+
+
+def _dev_on_screen(ov, cam_t):
+    if ov.get("kind") in SCREEN_POSED:
+        return True
+    g = _dev_geo(ov)
+    if g is None:
+        return True
+    if ov.get("kind") in ("label", "capital", "chip"):
+        return _name_seat_ok(cam_t, g)          # the same seat the layout keeps
+    x, y = cam_t(g[0], g[1])
+    return -40.0 <= x <= W + 40.0 and -40.0 <= y <= H + 40.0
+
+
+def _label_region_for(b, beats, bi, subjects=None):
+    """The name an empty stretch of this beat can carry on the map."""
+    reg = _subject_region(b)
+    if reg:
+        return reg
+    try:
+        import autodirect
+        voc = autodirect.vocab(b.get("say") or "")
+        for reg2 in autodirect.named_regions(b.get("say") or "", voc):
+            return reg2
+    except Exception:                                             # noqa: BLE001
+        pass
+    for bj in range(bi - 1, max(-1, bi - 3), -1):
+        reg2 = _subject_region(beats[bj][0])
+        if reg2:
+            return reg2
+    subs = [s for s in ((b.get("subjects") or []) + list(subjects or [])) if isinstance(s, str)]
+    return subs[0] if subs else None
+
+
+def _name_seat_ok(cam_t, geo, h_frac=0.05):
+    """Is a name's anchor somewhere the layout can keep it?
+
+    The layout clamps a label out of the caption band and drops it if that drag
+    is more than 40 px, so an anchor below the band is not a seat at all (chile
+    `CHILE` was planned at y 1764 under the caption and dropped for 140 frames).
+    """
+    import gv2
+    x, y = cam_t(geo[0], geo[1])
+    if not (-40.0 <= x <= W + 40.0):
+        return False
+    return 0.05 * H <= y <= gv2.CAPTION_Y - 0.055 * H - h_frac * H
+
+
+def pass_label_visible(story, tl, log):
+    """A name whose ground is never in the frame is not a name on the map.
+
+    TEXT_DWELL replayed the layout and found authored names that were never
+    drawn for one frame of their window: chile printed `CHILE`, `SPAIN`, `Peru`
+    and `BAGHDAD` into empty space (140-209 frames dropped each) because their
+    anchor sat outside the camera for the whole window, and greenland's five
+    `Denmark` labels pointed at Denmark while the camera was on Greenland.
+
+    A name is moved to a visible part of its own country (the deepest interior
+    site that stays in frame for the window); a name whose country never enters
+    the frame is dropped, and the compiler says so.
+    """
+    beats = list(zip(story.get("beats") or [], tl.get("beats") or []))
+    if not beats:
+        return
+    import gv2
+    import labels_v2
+    cam_obj = gv2.build_camera(story, tl)
+    total = float(tl["total"])
+    for bi, (b, tb) in enumerate(beats):
+        keep = []
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") not in ("label", "capital", "chip") or ov.get("keep"):
+                keep.append(ov)
+                continue
+            reg = ov.get("region") if isinstance(ov.get("region"), str) else None
+            a, z = _device_window(ov, tb)
+            ts = [min(total - 0.05, a + (z - a) * k / 4.0) for k in range(5)]
+            cams = [cam_obj.at(t) for t in ts]
+            cur = ov.get("geo")
+            sites = []
+            if cur is not None:
+                try:
+                    sites.append((float(cur[0]), float(cur[1])))
+                except (TypeError, ValueError, IndexError):
+                    pass
+            if reg:
+                try:
+                    sites += [(float(x), float(y)) for x, y in labels_v2.sites(reg)][:28]
+                except Exception:                                 # noqa: BLE001
+                    pass
+            if not sites:
+                keep.append(ov)
+                continue
+            best = None
+            for s in sites:
+                vis = sum(1 for c in cams if _name_seat_ok(c, s))
+                cand = (-vis, 0 if (cur is not None and s == (float(cur[0]), float(cur[1]))) else 1,
+                        sites.index(s))
+                if best is None or cand < best[0]:
+                    best = (cand, s, vis)
+                if vis == len(ts) and best[0][1] == 0:
+                    break
+            vis = best[2]
+            if vis >= 3:
+                if cur is None or best[1] != (float(cur[0]), float(cur[1])):
+                    ov["geo"] = [round(best[1][0], 4), round(best[1][1], 4)]
+                    log.append({"rule": "stage:label_seat", "beat": b.get("id"),
+                                "text": ov.get("text"), "region": reg})
+                keep.append(ov)
+            else:
+                log.append({"rule": "stage:label:offscreen", "beat": b.get("id"),
+                            "text": ov.get("text"), "region": reg, "seen": vis})
+        if len(keep) != len(b.get("overlays") or []):
+            b["overlays"] = keep
+
+
+def pass_no_empty(story, tl, log, step=0.25):
+    """No frame is ever plate-and-caption only, and no stretch is bare.
+
+    The stage builds the picture; these two measure it:
+
+      EMPTY_FRAME  a frame with no device that is not a route/measure line —
+                   the dingo 3.06-5.48 s stretch (its label ended with the beat
+                   and the loupe had not opened yet) is a plate, a caption and
+                   nothing else for 2.4 s.
+      LAYER_MIN    a frame under five layers (dingo 20.25-23.25 s: the photo
+                   plate, two props, the caption).
+
+    Both are one rule: while the line talks, the map carries a name. The pass
+    first tries to keep a device that is already on screen (a label may hold),
+    then to open the next one early, and only then writes the beat's own region
+    name on the map. Devices are counted with the same window + on-screen test
+    the gates use, so a label that the camera has left does not count.
+    """
+    beats = list(zip(story.get("beats") or [], tl.get("beats") or []))
+    if not beats:
+        return
+    import gv2
+    cam_obj = gv2.build_camera(story, tl)
+    total = float(tl["total"])
+    ts = [i * step for i in range(int(total / step) + 1)]
+
+    def devices():
+        out = []
+        for bi, (b, tb) in enumerate(beats):
+            for ov in b.get("overlays") or []:
+                if ov.get("kind") in NO_DEVICE or ov.get("a") is None:
+                    continue
+                if ov.get("kind") == "card" and ov.get("face") == "insert":
+                    continue
+                out.append((bi, ov))
+        return out
+
+    for _round in range(10):
+        devs = devices()
+        caps = [(float(c["t0"]), float(c["t1"])) for tb in tl["beats"]
+                for c in tb.get("clauses") or [] if (c.get("cap") or "").strip()]
+        fills = []
+        for b2, tb2 in beats:
+            for f in (b2.get("plate") or {}).get("fills") or []:
+                fa = tb2["t0"] + float(f.get("a", 0) or 0)
+                fz = tb2["t0"] + float(f["b"]) if f.get("b") is not None else tb2["t1"] + 0.1
+                fills.append((fa, fz))
+        flags = []
+        for t in ts:
+            c = cam_obj.at(t)
+            live = []
+            for bi, ov in devs:
+                a, z = _device_window(ov, beats[bi][1])
+                if a - 1e-6 <= t <= z + 1e-6 and _dev_on_screen(ov, c):
+                    live.append(ov)
+            n_fill = sum(1 for a, z in fills if a - 1e-6 <= t <= z + 1e-6)
+            n_cap = 1 if any(a - 1e-6 <= t <= z + 1e-6 for a, z in caps) else 0
+            flags.append((live, 1 + n_fill + len(live) + n_cap))
+        runs = _bare_runs(ts, flags)
+        if not runs:
+            break
+        fixed = 0
+        for i0, i1 in runs:
+            g0, g1 = ts[i0], ts[i1]
+            if _cover_gap(story, tl, beats, cam_obj, devs, g0, g1, log):
+                fixed += 1
+        if not fixed:
+            break
+
+
+def _bare_runs(ts, flags, min_len=0.30):
+    """(i0, i1) index ranges of stretches a frame cannot carry as it is.
+
+    bare = no on-screen device at all (EMPTY_FRAME)
+    thin = fewer than five layers (LAYER_MIN): a photo plate is one layer, the
+           caption is one, every fill and every drawn device is one, so
+           `1 + fills + devices + caption` is the renderer's own count.
+    """
+    out = []
+    cur = None
+    for i, (live, layers) in enumerate(flags):
+        bad = (not live) or layers < 5
+        if bad:
+            if cur is None:
+                cur = [i, i]
+            else:
+                cur[1] = i
+        else:
+            if cur is not None:
+                out.append(tuple(cur))
+                cur = None
+    if cur is not None:
+        out.append(tuple(cur))
+    return [r for r in out if ts[r[1]] - ts[r[0]] >= min_len - 1e-9]
+
+
+def _add_tag(b, tb, reg, g0, g1, total, log, beats=None):
+    """A name that cannot sit on its ground rides the frame as a tag.
+
+    One tag is held for the stretch rather than dropped at every sub-gap: three
+    `Queensland` tags inside one beat read as a stutter.
+    """
+    if beats is not None:
+        for b2, tb2 in beats:
+            for ov in b2.get("overlays") or []:
+                if ov.get("auto") != "stage:no_empty:tag" or str(ov.get("text")) != reg:
+                    continue
+                a2 = tb2["t0"] + float(ov.get("a") or 0.0)
+                z2 = tb2["t0"] + float(ov.get("b") or 0.0)
+                if g0 - 4.0 <= z2 <= g0 + 0.4:
+                    ov["b"] = round(min(g1 - tb2["t0"] + 0.24, total - 0.02 - tb2["t0"]), 3)
+                    log.append({"rule": "stage:hold_device", "beat": b2.get("id"),
+                                "kind": "label", "text": reg, "tag": True})
+                    return True
+    b.setdefault("overlays", []).append(
+        {"kind": "label", "text": reg, "fs": 0.42, "pos": [0.30, 0.17],
+         "a": round(max(0.0, g0 - 0.32 - tb["t0"]), 3),
+         "b": round(min(g1 - tb["t0"] + 0.24, total - 0.02 - tb["t0"]), 3),
+         "auto": "stage:no_empty:tag", "col": [255, 255, 255], "shadow": True})
+    log.append({"rule": "stage:no_empty:tag", "beat": b.get("id"), "text": reg,
+                "a": round(max(0.0, g0 - tb["t0"]), 3)})
+    return True
+
+
+def _cover_gap(story, tl, beats, cam_obj, devs, g0, g1, log):
+    """Bridge one bare stretch: hold a device, open the next early, or name it.
+
+    Each route is bounded so the repair cannot become a worse defect than the
+    gap it fills: a name may hold 2.0 s past its own end (a label that rides a
+    moving camera for ten seconds is not a label any more), the next device may
+    open at most 2.5 s early, and a written name spans the stretch it fills.
+    """
+    total = float(tl["total"])
+    hold_to = min(g1 + 0.20, total - 0.05)
+    bi0 = max((j for j, (b2, tb2) in enumerate(beats) if tb2["t0"] - 1e-6 <= g0),
+              default=0)
+    tb0 = beats[bi0][1]
+    # 1) a name already on screen may simply hold, if the stretch is short
+    cand = None
+    for bi, ov in devs:
+        if ov.get("kind") not in HOLDABLE:
+            continue
+        a, z = _device_window(ov, beats[bi][1])
+        if z < g0 - 2.0 or z > g0 + 0.25:
+            continue
+        if hold_to - z > 2.0:
+            continue
+        geo = _dev_geo(ov)
+        if geo is not None and not _screen_pt(cam_obj.at(hold_to), geo):
+            continue
+        if cand is None or z > _device_window(cand[1], beats[cand[0]][1])[1]:
+            cand = (bi, ov)
+    if cand is not None:
+        bi, ov = cand
+        tb = beats[bi][1]
+        old = ov.get("b")
+        cur = float(old) if old is not None else tb["t1"] - tb["t0"]
+        b0 = float(ov.setdefault("_b0", cur))          # never more than 2 s in total
+        if hold_to - tb["t0"] > cur + 0.15 and hold_to - tb["t0"] <= b0 + 2.0:
+            ov["b"] = round(hold_to - tb["t0"], 3)
+            log.append({"rule": "stage:hold_device", "beat": beats[bi][0].get("id"),
+                        "kind": ov.get("kind"), "text": ov.get("text"),
+                        "b_from": old, "to_s": round(hold_to, 2)})
+            return True
+    # 2) the next device may open earlier than it does
+    nxt = None
+    for bi, ov in devs:
+        a, z = _device_window(ov, beats[bi][1])
+        if a <= g0 + 0.01 or a > min(g1 + 1.5, g0 + 2.5):
+            continue
+        if not _screen_pt(cam_obj.at(min(g1, total - 0.05)), _dev_geo(ov) or (0.0, 0.0)) \
+                and _dev_geo(ov) is not None:
+            continue
+        if nxt is None or a < _device_window(nxt[1], beats[nxt[0]][1])[0]:
+            nxt = (bi, ov)
+    if nxt is not None:
+        bi, ov = nxt
+        tb = beats[bi][1]
+        new_a = max(0.0, g0 - 0.34 - tb["t0"])
+        if new_a < float(ov.get("a") or 0.0):
+            old = ov.get("a")
+            ov["a"] = round(new_a, 3)
+            log.append({"rule": "stage:open_device", "beat": beats[bi][0].get("id"),
+                        "kind": ov.get("kind"), "text": ov.get("text"), "a_from": old})
+            return True
+    # 3) write the beat's own name on the map
+    b, tb = beats[bi0]
+    reg = _label_region_for(b, beats, bi0, story.get("subjects"))
+    if not reg:
+        log.append({"rule": "stage:no_empty:skip", "beat": b.get("id"),
+                    "why": "no region to name"})
+        return False
+    geo = _dev_geo({"kind": "label", "region": reg})
+    if geo is None:
+        return _add_tag(b, tb, reg, g0, g1, total, log, beats)
+    _pts = [g0 + (g1 - g0) * k / 4.0 for k in range(5)]
+    _ok = [_name_seat_ok(cam_obj.at(min(t, total - 0.05)), geo) for t in _pts]
+    if not (_ok[0] and _ok[1]):
+        # the ground is out of frame for this stretch (a glide across the
+        # world): the name rides the frame as a tag instead of a place
+        return _add_tag(b, tb, reg, g0, g1, total, log, beats)
+    _last = max(k for k, v in enumerate(_ok) if v)         # the name holds while it can
+    g1 = _pts[_last]
+    a_rel = round(max(0.0, g0 - 0.32 - tb["t0"]), 3)
+    b_rel = round(max(a_rel + 1.35, min(g1 - tb["t0"] + 0.22, total - 0.02 - tb["t0"])), 3)
+    b_rel = min(b_rel, round(a_rel + 3.6, 3))          # never a ten-second name
+    # the same name twice on one frame is a defect of its own (greenland's
+    # `a small patch` duplicate): if a label with this text is already near,
+    # hold that one instead of writing a second copy.
+    for bi2, ov2 in devs:
+        if ov2.get("kind") not in ("label", "capital"):
+            continue
+        if str(ov2.get("text")) != reg:
+            continue
+        a2, z2 = _device_window(ov2, beats[bi2][1])
+        if a2 <= g1 and z2 >= g0 and _dev_on_screen(ov2, cam_obj.at(g0)):
+            return True                     # already on screen: nothing to add
+        if z2 < g0 - 3.0 or a2 > g1 + 3.0:
+            continue
+        tb2 = beats[bi2][1]
+        b0_2 = float(ov2.setdefault("_b0", z2 - tb2["t0"]))
+        if z2 < hold_to and hold_to - z2 <= 2.0 and hold_to - tb2["t0"] > z2 - tb2["t0"] + 0.15 \
+                and hold_to - tb2["t0"] <= b0_2 + 2.0:
+            ov2["b"] = round(hold_to - tb2["t0"], 3)
+            log.append({"rule": "stage:hold_device", "beat": beats[bi2][0].get("id"),
+                        "kind": ov2.get("kind"), "text": reg, "dup": True})
+            return True
+    b.setdefault("overlays", []).append(
+        {"kind": "label", "text": reg, "region": reg, "fs": 0.58,
+         "a": a_rel, "b": b_rel,
+         "auto": "stage:no_empty", "col": [255, 255, 255], "shadow": True})
+    log.append({"rule": "stage:no_empty", "beat": b.get("id"), "text": reg,
+                "a": a_rel, "b": b_rel})
+    return True
+
+
+def _screen_pt(cam_t, geo):
+    x, y = cam_t(geo[0], geo[1])
+    return -40.0 <= x <= globals()["W"] + 40.0 and -40.0 <= y <= globals()["H"] + 40.0
 
 
 def _travel_badness(ov, cam_obj, a, z, cap_y, others=()):
@@ -1600,3 +2011,5 @@ def compile_stage_post(story, tl, log):
     pass_travel(story, tl, log)
     pass_travel_frame(story, tl, log)
     pass_props_cap(story, tl, log)
+    pass_label_visible(story, tl, log)
+    pass_no_empty(story, tl, log)
