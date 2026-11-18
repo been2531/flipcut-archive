@@ -243,6 +243,7 @@ def _add_fill(story, tl, region, a_abs, b_abs, why, rule):
     col, al = _fill_col(story, region)
     f = {"region": region, "col": col, "alpha": min(al, 0.62),
          "a": round(a_abs - tb["t0"], 3), "b": round(b_abs - tb["t0"], 3),
+         "wipe": 0.40, "ease": 0.40,      # a fill wipes in; a pop fails FILL_EASE
          "why": why, "auto": rule}
     story["beats"][bi].setdefault("plate", {}).setdefault("fills", []).append(f)
     return f
@@ -266,6 +267,229 @@ def _nearest_route(story, tl, t):
             if d < bd:
                 best, bd = ov, d
     return best
+
+
+def _events(story, tl):
+    """Every moment the frame's content changes (the EVENT_GAP list)."""
+    ev = []
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for ov in b.get("overlays") or []:
+            if ov.get("a") is not None and float(ov["a"]) >= -1:
+                ev.append(tb["t0"] + float(ov["a"]))
+        for f in (b.get("plate") or {}).get("fills") or []:
+            if float(f.get("a", 0)) >= -1:
+                ev.append(tb["t0"] + float(f.get("a", 0)))
+        for m in (b.get("cam") or {}).get("moves") or []:
+            if float(m[0]) > 0:
+                ev.append(tb["t0"] + float(m[0]))
+        if b.get("plate", {}).get("state") not in (None, "sat"):
+            ev.append(tb["t0"])
+    return sorted(set(round(e, 2) for e in ev if e >= 0))
+
+
+def pass_event_gap(story, tl, log, limit=2.40, rounds=8):
+    """No stretch longer than `limit` without something entering the frame.
+
+    EVENT_GAP was story-level: dingo ran 4.12 s (17.9 s) and chile 3.34 s
+    (8.9 s) with the caption talking over a still picture. A name stepping onto
+    the map is the device the reference uses for exactly these breaths, so a
+    long gap gets its beat's own region name as a short tag, placed where the
+    caption is not.
+    """
+    total = float(tl["total"])
+    for _ in range(rounds):
+        ev = _events(story, tl)
+        gaps = [(round(ev[i + 1] - ev[i], 2), ev[i]) for i in range(len(ev) - 1)]
+        big = [g for g in gaps if g[0] > limit]
+        if not big:
+            return
+        fixed = 0
+        for glen, t0 in sorted(big, reverse=True):
+            at = t0 + glen * 0.55
+            if at > total - 0.4:
+                continue
+            bi = _beat_of(tl, at)
+            b = story["beats"][bi]
+            reg = None
+            for ov in b.get("overlays") or []:
+                if ov.get("region"):
+                    reg = ov["region"].split("|")[-1] if isinstance(ov["region"], str) else None
+                    if reg:
+                        break
+            if not reg:
+                reg = _primary_subject(story)
+            if not reg:
+                continue
+            tb = tl["beats"][bi]
+            a = round(max(0.0, at - tb["t0"]), 3)
+            z = round(min(a + 1.7, total - 0.05 - tb["t0"]), 3)
+            if z - a < 0.8:
+                continue
+            # a second tag is fine when it lands in a different breath; only a
+            # tag that already covers this moment is the same device twice
+            if any(ov.get("auto", "").startswith("event:")
+                   and not (float(ov.get("b") or 0) < a or float(ov.get("a") or 0) > z)
+                   for ov in b.get("overlays") or []):
+                continue
+            b.setdefault("overlays", []).append(
+                {"kind": "label", "text": reg, "fs": 0.5, "pos": [0.22, 0.44],
+                 "a": a, "b": z, "auto": "event:tag", "col": [255, 255, 255],
+                 "shadow": True})
+            log.append({"rule": "event:tag", "beat": b.get("id"), "text": reg,
+                        "at": round(tb["t0"] + a, 2), "gap": glen})
+            fixed += 1
+        if not fixed:
+            return
+
+
+def pass_label_dedupe(story, tl, log):
+    """One name, one place: no frame shows the same word twice.
+
+    The repairs here all add names (a beat's own label, a gap tag, an event
+    tag), and two of them can land on the same moment — greenland printed
+    `Greenland` from two boxes at once for 0.75 s (OCCLUSION). The later,
+    auto-added copy gives way: it is trimmed to end where the keeper starts,
+    and dropped when that leaves it too short to read.
+    """
+    _cam = None
+    try:
+        import gv2
+        _cam = gv2.build_camera(story, tl)
+        _BOX_CTX.update(story=story, tl=tl, cam=_cam)
+    except Exception:                                             # noqa: BLE001
+        _cam = None
+    items = []
+    for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") != "label" or not str(ov.get("text") or "").strip():
+                continue
+            a = tb["t0"] + float(ov.get("a") or 0)
+            z = tb["t0"] + float(ov.get("b") or (tb["t1"] - tb["t0"]))
+            items.append([round(a, 2), round(z, 2), bi, b, tb, ov])
+    items.sort(key=lambda r: (r[0], 0 if not r[5].get("auto") else 1))
+    keep = []
+    for r in items:
+        a, z, bi, b, tb, ov = r
+        txt = str(ov.get("text")).strip()
+        clash = None
+        for k in keep:
+            if str(k[5].get("text")).strip() != txt:
+                continue
+            if min(z, k[1]) - max(a, k[0]) > 0.35:
+                clash = k
+                break
+        if clash is None:
+            keep.append(r)
+            continue
+        # the auto copy yields to the authored one, but only when that one is
+        # actually on the frame at that moment: yielding to a name the camera
+        # has left is what leaves a plate-and-caption frame
+        if not ov.get("auto"):
+            continue
+        # same word, but do they share pixels? Two `Greenland`s at opposite
+        # corners of the map are two places, not a duplicate; the first version
+        # deduped on the window alone and dropped 19 names, leaving a 2 s hole
+        mid = 0.5 * (max(a, clash[0]) + min(z, clash[1]))
+        if _boxes_overlap(clash[5], ov, mid) is False:
+            continue
+        new_z = min(z, clash[0] - 0.12)
+        if new_z - a >= 1.0:
+            ov["b"] = round(new_z - tb["t0"], 3)
+            log.append({"rule": "label:dedupe:trim", "beat": b.get("id"), "text": txt,
+                        "b_to": ov["b"]})
+        else:
+            ov["_culled"] = True
+            log.append({"rule": "label:dedupe:drop", "beat": b.get("id"), "text": txt})
+
+
+def _boxes_overlap(ov_a, ov_b, t):
+    """Do two overlays' boxes share more than 12 % of the smaller one at t?"""
+    try:
+        import comp
+        import gv2
+        story = _BOX_CTX.get("story")
+        tl = _BOX_CTX.get("tl")
+        cam = _BOX_CTX.get("cam")
+        if not story or not cam:
+            return True
+        comp.ensure_plan(story, tl, cam)
+        c = cam.at(t)
+        items = comp.collect(story, tl, c, t)
+        comp.layout(items, c, t)
+        boxes = {}
+        for it in items:
+            if it["ov"] is ov_a or it["ov"] is ov_b:
+                boxes[id(it["ov"])] = it.get("box")
+        ba, bb = boxes.get(id(ov_a)), boxes.get(id(ov_b))
+        if not ba or not bb or ba[2] <= ba[0] or bb[2] <= bb[0]:
+            return True
+        ix = max(0.0, min(ba[2], bb[2]) - max(ba[0], bb[0]))
+        iy = max(0.0, min(ba[3], bb[3]) - max(ba[1], bb[1]))
+        small = min((ba[2] - ba[0]) * (ba[3] - ba[1]), (bb[2] - bb[0]) * (bb[3] - bb[1]))
+        return (ix * iy) > 0.12 * max(1.0, small)
+    except Exception:                                             # noqa: BLE001
+        return True
+
+
+_BOX_CTX = {}
+
+
+def pass_tag_cleanup(story, tl, log):
+    """A context tag is dropped when a real country label says the same word.
+
+    `stage:country_label` is seated on its own country and `pass_label_visible`
+    guarantees it is drawn, so a tag that repeats it is a second name on the
+    frame (chile printed `Chile` twice at 10.4 s). Tags only; an authored label
+    is never touched, and a tag whose word has no country label stays.
+    """
+    names = set()
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for ov in b.get("overlays") or []:
+            if ov.get("auto") == "stage:country_label" and ov.get("text"):
+                names.add(str(ov["text"]).strip())
+    if not names:
+        return
+    import comp
+    import gv2
+    cam = None
+    try:
+        cam = gv2.build_camera(story, tl)
+    except Exception:                                             # noqa: BLE001
+        cam = None
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for ov in b.get("overlays") or []:
+            if ov.get("auto") not in ("stage:no_empty:tag", "event:tag"):
+                continue
+            if str(ov.get("text") or "").strip() not in names:
+                continue
+            if cam is None:
+                continue
+            # only when the country label is really on the frame for that moment
+            t0 = tb["t0"] + float(ov.get("a") or 0)
+            t1 = tb["t0"] + float(ov.get("b") or 2)
+            shown = False
+            for tt in (t0 + 0.2, 0.5 * (t0 + t1), t1 - 0.2):
+                try:
+                    c = cam.at(tt)
+                    items = comp.collect(story, tl, c, tt)
+                    comp.layout(items, c, tt)
+                except Exception:                                 # noqa: BLE001
+                    continue
+                for it in items:
+                    if it["ov"].get("auto") == "stage:country_label" and \
+                            str(it["ov"].get("text") or "").strip() == str(ov.get("text")).strip():
+                        bb = it.get("box")
+                        if bb and bb[2] > bb[0] and bb[2] > 8 and bb[0] < 1080 - 8:
+                            shown = True
+                if shown:
+                    break
+            if shown:
+                ov["_culled"] = True
+                log.append({"rule": "tag:drop", "beat": b.get("id"), "text": ov.get("text")})
+            try:
+                comp._PLAN_FOR = None
+            except Exception:                                     # noqa: BLE001
+                pass
 
 
 # ----------------------------------------------------------------- passes
@@ -652,6 +876,8 @@ def compile_story(story, tl):
         pass_label_dup(s, tl, log)
     if cfg.get("gaps", True):
         pass_gap_carry(s, tl, log)
+    if cfg.get("events", True):
+        pass_event_gap(s, tl, log)
     if cfg.get("props", True):
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # ggt_template
@@ -675,6 +901,10 @@ def compile_story(story, tl):
     if cfg.get("occlusion", True):
         import stagecraft
         stagecraft.pass_occlusion(s, tl, log)
+    if cfg.get("label_dedupe", False):
+        pass_label_dedupe(s, tl, log)
+    if cfg.get("stage", True):
+        pass_tag_cleanup(s, tl, log)
     if cfg.get("stage", True):
         # last word on the frame: whatever the occlusion pass took out, no
         # stretch may be left plate-and-caption only

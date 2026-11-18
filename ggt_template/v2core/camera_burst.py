@@ -107,9 +107,22 @@ POLICY = {
     "drift": True,                   # ambient wobble; a frame-matched story turns it off
     # comfort targets the move window is sized against (see `size_segment`):
     # per-frame change of the screen speed (px/f^2) and of the zoom rate (%/f).
-    "target_dv": 2.4,
+    "target_dv": 2.3,
     "target_zj": 1.10,
     "size": True,                    # travel-aware window sizing
+    # A move that carries more screen travel than one move window can play
+    # inside `target_dv` (a 2,000 px pan at hd 7 needs 2.0 s, the band allows
+    # 1.25) used to be crammed into the longest allowed window: greenland's
+    # 3.4 s opener measured 128 px/frame and a 17 px/f^2 speed step. Such a
+    # move is now played the way an operator plays it: pull back, cross while
+    # wide, settle in — a `cruise`. Its window may run past `burst_max` because
+    # it is one continuous eased glide, not a snap.
+    "cruise_px": 0.0,                # optional floor on the screen travel
+    "cruise_max": 2.30,              # longest cruise glide (s)
+    "cruise_pad": 1.18,              # how much wider than the span it pulls back
+    "accept_m": 0.13,                # two compositions closer than this are one
+    "zoom_budget": 12.0,             # the episode's own zoom range (ref_stats)
+    "cruise_hd_cap": 35.0,           # widest field a pull-back may open (plate coverage)
 }
 
 
@@ -281,7 +294,7 @@ def size_segment(a, b, T, pol=None):
 class Composition:
     __slots__ = ("t", "lon", "lat", "hd", "mode", "ease", "dist", "burst",
                  "creep", "ev", "pan_win", "zoom_win", "_d", "wide", "rot",
-                 "folded")
+                 "folded", "ramp")
 
     def __init__(self, t, lon, lat, hd, mode="reframe", ease="burst", rot=0.0):
         self.t = float(t)
@@ -297,6 +310,7 @@ class Composition:
         self.zoom_win = (0.0, 1.0)
         self._d = (0.0, 0.0, 0.0)
         self.wide = 0.0
+        self.ramp = 0.34
         self.folded = False
 
     def as_key(self):
@@ -348,8 +362,12 @@ class Camera:
     DRIFT = DRIFT
     BREATH = None                 # no regular breathing: the reference has none
 
-    def __init__(self, comps, cam_factory, total=None, policy=None):
+    def __init__(self, comps, cam_factory, total=None, policy=None, coverage=None):
         self.cam = cam_factory
+        # coverage(lon, lat, hd) -> True when the basemap can carry that frame.
+        # A cruise pulls back until the crossing is cheap; past what the plates
+        # cover it would paint a flat band (PLATE_PAD), so the pull-back asks.
+        self.coverage = coverage
         self.comps = sorted(comps, key=lambda c: c.t)
         self.pol = policy_of(policy)
         self.DRIFT = DRIFT if self.pol.get("drift", True) else ()
@@ -401,22 +419,29 @@ class Camera:
                 b.ev = [(b.t, 0.0)]
                 continue
             if b.ease == "cruise":
-                # One eased glide into the arrival. Capped so a jump does not
-                # turn the whole episode into one long move, and started soon
-                # enough that the hold before it stays inside the burst gap.
-                L = min(1.45, max(self.pol["burst_min"], T - 0.12))
-                dlon = (b.lon - a.lon) * math.cos(math.radians(0.5 * (a.lat + b.lat)))
-                span = math.hypot(b.lat - a.lat, dlon)
-                b.wide = max(a.hd, b.hd)
-                if span > 4.0:
-                    b.wide = min(80.0, max(b.wide, span * 1.15))
+                # An authored cruise is the same glide, sized by what it really
+                # carries: a fixed 1.45 s window made every authored cruise as
+                # long as the cap, whether it crossed a continent or a bay.
+                self._make_cruise(a, b, T, authored=True)
+                continue
+            kind = self._glide_kind(a, b, T)
+            if kind == "cut":
+                # A travel with no room to play leaves the reference's grammar
+                # only one way out: the cut it uses for a jump. Stretching the
+                # glide past `cruise_max`, or past the segment's own room, is
+                # what put 1,402 px of travel into a 0.91 s window (chile
+                # 68.7 s, peak 103 px/frame).
+                b.ease = "hard"
                 b.pan_win = (0.0, 1.0)
                 b.zoom_win = (0.0, 1.0)
-                b.ev = [(b.t - L, L)]
-                b.burst = L
-                b._d = (b.lon - a.lon, b.lat - a.lat,
-                        math.log(max(1e-6, b.hd) / max(1e-6, a.hd)))
+                b.ev = [(b.t, 0.0)]
+                b.burst = 0.0
+                b.mode = "cut"
+                b._d = (0.0, 0.0, 0.0)
                 b.creep = 0.0
+                continue
+            if kind == "cruise":
+                self._make_cruise(a, b, T)
                 continue
             k, L, b.pan_win, b.zoom_win = size_segment(a, b, T, self.pol)
             slot = T / k
@@ -436,6 +461,157 @@ class Camera:
         cs[0].burst = 0.0
         cs[0].ev = []
         cs[0].pan_win = cs[0].zoom_win = (0.0, 1.0)
+
+
+    # -- long moves -----------------------------------------------------
+    def _px_travel(self, a, b, hd=None):
+        """Screen pixels the pan carries at a field of view (no zoom term)."""
+        dlat = b.lat - a.lat
+        dlon = (b.lon - a.lon) * math.cos(math.radians(0.5 * (a.lat + b.lat)))
+        pan_deg = math.hypot(dlat, dlon)
+        h = hd if hd is not None else max(0.05, min(a.hd, b.hd))
+        return pan_deg / h * 1920.0
+
+    def _px_zoom(self, a, b):
+        """Screen pixels the zoom alone carries (the frame edge's travel)."""
+        return 0.5 * abs(math.log(max(1e-6, b.hd) / max(1e-6, a.hd))) * 1920.0
+
+    def _need_s(self, px):
+        """Window a smootherstep needs to hold |dv| at the comfort target."""
+        return math.sqrt(5.77 * max(1.0, px) / max(0.2, float(self.pol["target_dv"]))) / 30.0
+
+    def _wide_of(self, a, b):
+        """Widest field a cruise may cross at (zoom budget, plates, 3.5x)."""
+        hds = [c.hd for c in self.comps]
+        floor = min(hds) if hds else a.hd
+        wide_max = max(max(a.hd, b.hd), min(170.0, float(self.pol["zoom_budget"]) * floor))
+        return min(wide_max, 3.5 * max(a.hd, b.hd),
+                   max(hds) if hds else wide_max,
+                   float(self.pol.get("cruise_hd_cap") or 1e9))
+
+    def _glide_kind(self, a, b, T):
+        """burst / cruise / cut for this segment, from what it carries on screen.
+
+        The measure is the *whole* picture travel, pan and zoom together: the
+        displacement gate reads the sum of the two, so a 20->35 deg pull-back
+        added to a cross is not free just because the pan alone is small.
+        """
+        px_pan = self._px_travel(a, b)
+        if px_pan < float(self.pol.get("cruise_px") or 0.0):
+            return "burst"
+        if self._need_s(px_pan) <= float(self.pol["burst_max"]) + 1e-6:
+            return "burst"
+        # it needs more than one move window: glide it wide (a cruise). The
+        # crossing is measured at the widened field, because that is where it
+        # plays — a 6,157 px jump at the 7 deg framing is 890 px at 66 deg, and
+        # the pull-back is what buys the room (greenland 3.4 s opener).
+        dlon = (b.lon - a.lon) * math.cos(math.radians(0.5 * (a.lat + b.lat)))
+        span = math.hypot(b.lat - a.lat, dlon)
+        wide = self._wide_of(a, b)
+        ratio = max(1.0, wide / max(1e-6, min(a.hd, b.hd)))
+        # the crossing is what the middle of the glide plays; the pull-back and
+        # the settle are two eased ramps at its edges, and their budget is the
+        # whip line, not the displacement one
+        px_cross = span / max(0.05, wide) * 1920.0
+        need = max(self._need_s(px_cross), 1.875 * math.log(ratio) / (6.0 * 0.55))
+        cap = min(float(self.pol["cruise_max"]), max(0.20, T - 0.10))
+        return "cut" if need > cap + 1e-6 else "cruise"
+
+    def _make_cruise(self, a, b, T, authored=False):
+        """Pull back, cross while wide, settle in (one continuous glide)."""
+        pol = self.pol
+        dlat = b.lat - a.lat
+        dlon = (b.lon - a.lon) * math.cos(math.radians(0.5 * (a.lat + b.lat)))
+        span = math.hypot(dlat, dlon)
+        hds = [c.hd for c in self.comps]
+        floor = min(hds) if hds else a.hd
+        wide_max = max(max(a.hd, b.hd), min(170.0, float(pol["zoom_budget"]) * floor))
+        # the shortest glide that fits the speed budget, pulling back no more
+        # than the episode's zoom range allows. Sizing the window first and the
+        # pull-back after it made every cruise 2.3 s long (45 % of the episode
+        # moving); the window is what costs the rhythm, the pull-back is free.
+        # A pull-back is capped at 3.5x the shot it leaves: that is the widest
+        # zoom ZOOM_BAND's 600 %/s line allows inside a ~0.9 s glide, and a
+        # deeper one both whips the scale and pads the plate.
+        ceiling = min(wide_max, 3.5 * max(a.hd, b.hd),
+                      max(c.hd for c in self.comps) if hds else wide_max,
+                      float(pol.get("cruise_hd_cap") or 1e9))
+        # Two budgets decide the window, and both are measured at the *widest*
+        # pull-back the episode allows:
+        #   crossing : px at the ceiling, smootherstep's 5.77 speed step
+        #   pull-back: ZOOM_BAND's 600 %/s whip line (1.875x the mean rate)
+        # Solving them in a loop let the pair drift to "tiny window, huge
+        # pull-back", which is a 2.2 k%/s zoom lurch (greenland 47.9 s).
+        ratio_cap = max(1.0, ceiling / max(1e-6, min(a.hd, b.hd)))
+        px_cap = span / max(0.05, ceiling) * 1920.0
+        L_cross = math.sqrt(5.77 * max(1.0, px_cap) / max(0.2, float(pol["target_dv"]))) / 30.0
+        L_zoom = 1.875 * math.log(ratio_cap) / (0.55 * 6.0)
+        L_cap = max(float(pol["burst_min"]), min(float(pol["cruise_max"]), T - 0.10))
+        L = _clamp(max(float(pol["burst_min"]), L_cross, L_zoom), float(pol["burst_min"]), L_cap)
+        n = max(8.0, L * 30.0)
+        px_target = float(pol["target_dv"]) * n * n / 5.77
+        hd_pan = span / max(1.0, px_target) * 1920.0
+        b.ease = "cruise"                 # the renderer plays the wide glide
+        b.ev = [(b.t - L, L)]
+        b.burst = L
+        b.pan_win = b.zoom_win = (0.0, 1.0)
+        lo_wide = max(a.hd, b.hd)
+        b.wide = _clamp(hd_pan * float(pol["cruise_pad"]), lo_wide, max(ceiling, lo_wide))
+        if self.coverage is not None:
+            def covers(hd):
+                # The whole glide, at the field of view it actually plays: the
+                # path crosses the span and the ramp passes through every field
+                # between the shot it leaves and `hd`. Checking only the ends at
+                # `hd` still let a frame at 54 deg / 71.6 N pad its edge
+                # (greenland 76.7 s).
+                for k in range(9):
+                    u = k / 8.0
+                    lon = a.lon + (b.lon - a.lon) * u
+                    lat = a.lat + (b.lat - a.lat) * u
+                    if u < 0.34:
+                        f = smootherstep(u / 0.34)
+                        h = a.hd * (hd / max(1e-6, a.hd)) ** f
+                    elif u < 0.66:
+                        h = hd
+                    else:
+                        f = smootherstep((u - 0.66) / 0.34)
+                        h = hd * (b.hd / max(1e-6, hd)) ** f
+                    if not self.coverage(lon, lat, h):
+                        return False
+                return True
+
+            lo, hi = max(a.hd, b.hd), b.wide
+            if not covers(hi):
+                if covers(lo):
+                    for _ in range(7):             # widest field the plates carry
+                        mid = 0.5 * (lo + hi)
+                        if covers(mid):
+                            lo = mid
+                        else:
+                            hi = mid
+                    b.wide = lo
+                else:
+                    b.wide = max(a.hd, b.hd)
+        # the arrival framing can itself be the whole zoom (dingo 42.2 s: a
+        # 3.2 deg blur shot settles on a 72 deg map). The glide has to be long
+        # enough to carry that ratio, not only the pull-back above.
+        ratio = max(1.0, b.wide / max(1e-6, min(a.hd, b.hd)))
+        L_need = 1.875 * math.log(ratio) / (0.55 * 6.0)
+        if L_need > L:
+            L = min(L_cap, L_need)
+            px_target2 = float(pol["target_dv"]) * (max(8.0, L * 30.0)) ** 2 / 5.77
+            b.wide = _clamp(span / max(1.0, px_target2) * 1920.0 * float(pol["cruise_pad"]),
+                            lo_wide, max(ceiling, lo_wide))
+            b.ev = [(b.t - L, L)]
+            b.burst = L
+        ratio = max(1.0, b.wide / max(1e-6, min(a.hd, b.hd)))
+        # smootherstep's peak rate is 1.875x its mean: the ramp has to carry
+        # the whole pull-back inside 600 %/s (ZOOM_BAND's whip line)
+        b.ramp = _clamp(1.875 * math.log(max(1.0, b.wide / max(1e-6, min(a.hd, b.hd))))
+                        / (6.0 * max(0.2, L)), 0.34, 0.58)
+        b._d = (b.lon - a.lon, b.lat - a.lat,
+                math.log(max(1e-6, b.hd) / max(1e-6, a.hd)))
+        b.creep = 0.0
 
     # -- progress -------------------------------------------------------
     @staticmethod
@@ -482,13 +658,17 @@ class Camera:
             wide = b.wide or max(a.hd, b.hd)
             # Zoom out quickly, pan across the whole glide (fastest while wide),
             # then settle. Smootherstep ends at zero speed so the hold is smooth.
-            if u < 0.22:
-                z = smootherstep(u / 0.22)
+            # A 6-8x pull-back spread over 22 % of a 1.2 s glide is 3.5 %/frame
+            # of zoom — a snap the eye reads as a lurch. A third of the window
+            # each way keeps the pull-back inside the 1.5 %/frame band.
+            r = getattr(b, "ramp", 0.34)
+            if u < r:
+                z = smootherstep(u / r)
                 hd = a.hd * (wide / max(1e-6, a.hd)) ** z
-            elif u < 0.72:
+            elif u < 1.0 - r:
                 hd = wide
             else:
-                z = smootherstep((u - 0.72) / 0.28)
+                z = smootherstep((u - (1.0 - r)) / r)
                 hd = wide * (b.hd / max(1e-6, wide)) ** z
             pp = smootherstep(u)
             dlon, dlat, _dlog = b._d
@@ -591,7 +771,7 @@ def compressor(hds, lo, hi):
     return f
 
 
-def comps_from_story(story, tl, hd_range=None, lead=LEAD):
+def comps_from_story(story, tl, hd_range=None, lead=LEAD, accept_m=None):
     """Authored keys → compositions, with the reference's timing grammar.
 
     * a key's time is when the camera **arrives** there (that is what the PCHIP
@@ -604,6 +784,8 @@ def comps_from_story(story, tl, hd_range=None, lead=LEAD):
     """
     if hd_range is None:
         hd_range = story.get("cam_range", HD_RANGE)
+    if accept_m is None:
+        accept_m = float((story.get("cam_policy") or {}).get("accept_m") or ACCEPT_M)
     hds = []
     pairs = list(zip(story["beats"], tl["beats"]))
     for b, _tb in pairs:
@@ -656,7 +838,7 @@ def comps_from_story(story, tl, hd_range=None, lead=LEAD):
         if not cut:
             too_close = (t - prev.t < BURST_MIN_GAP) or \
                         (t - prev.t < MIN_SPACING and d < BIG_MOVE)
-            if too_close or d < ACCEPT_M:
+            if too_close or d < accept_m:
                 prev.lon, prev.lat, prev.hd, prev.rot = lon, lat, hd2, rot
                 if kind == "cruise":
                     prev.ease = "cruise"

@@ -92,6 +92,37 @@ def _upright(dx, dy, prev):
     return ang
 
 
+def pathtext_boxes(ov, cam, pad=6.0):
+    """Screen boxes of the glyphs `draw_pathtext` will set, one per letter.
+
+    The planner had no box for this device at all (pathtext is neither type nor
+    a placed prop), so chile's vertical `LOOOONG` was invisible to the collision
+    solver and the `4,270 km` measure label was drawn straight through it at
+    7.0 s. Same placement code as the painter, so the box is where the ink is.
+    """
+    raw = [cam(float(x), float(y)) for x, y in ov["pts"]]
+    pts = _smooth_pts(_resample(raw, 3.0))
+    text = str(ov.get("text") or "")
+    if len(pts) < 2 or not text:
+        return []
+    total = _length(pts)
+    if total < 8:
+        return []
+    fs = int(ov.get("fs", 64))
+    span = total * 0.86
+    start = (total - span) / 2
+    n = len(text)
+    out = []
+    prev = None
+    for i in range(n):
+        dist = start + span * (i + 0.5) / n
+        x, y, dx, dy = _along(pts, dist)
+        prev = _upright(dx, dy, prev)
+        r = fs * 0.62                       # a glyph plus its stroke, rotated
+        out.append((x - r - pad, y - r - pad, x + r + pad, y + r + pad))
+    return out
+
+
 def draw_pathtext(fr, ov, cam, al):
     """Set ``text`` along ``pts``, each glyph rotated to the tangent."""
     from PIL import Image

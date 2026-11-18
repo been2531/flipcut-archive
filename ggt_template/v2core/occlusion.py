@@ -339,25 +339,35 @@ def reroute(pts, boxes):
     return pts if len(pts) >= 2 else [tuple(p) for p in pts]
 
 
-def _clear_label(pts, text, boxes):
-    """Put the riding label beside a part of the line that misses `boxes`."""
+def _clear_label(pts, text, boxes, size=None):
+    """Put the riding label beside a part of the line that misses `boxes`.
+
+    `size` is the footprint the reading is *painted* at. A vertical span rotates
+    the reading 90°, so its box is ~50 x 200 px and not the 200 x 40 the old
+    estimate assumed — chile's `4,270 km` was "clear" of everything by that
+    estimate while it was printed straight through the `LOOOONG` glyphs.
+    """
     if len(pts) < 2 or not text:
         return None
     a, b = pts[0], pts[-1]
     ang = math.atan2(b[1] - a[1], b[0] - a[0])
-    w, h = max(48.0, len(str(text)) * 22.0), 40.0
+    if size:
+        w, h = float(size[0]), float(size[1])
+    else:
+        w, h = max(48.0, len(str(text)) * 22.0), 40.0
+    thin = min(w, h)
     best = None
-    for u in (0.35, 0.5, 0.62, 0.25, 0.75):
+    for u in (0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74):
         mx = a[0] + (b[0] - a[0]) * u
         my = a[1] + (b[1] - a[1]) * u
         for sgn in (1, -1):
-            for off in (h * 1.3, h * 2.1, h * 3.0):
+            for off in (thin * 0.5 + 16.0, thin + 22.0, thin * 1.7):
                 x = mx - math.sin(ang) * off * sgn
                 y = my + math.cos(ang) * off * sgn
                 box = (x - w / 2, y - h / 2, x + w / 2, y + h / 2)
                 if box[0] < 4 or box[2] > W - 4 or box[1] < 4 or box[3] > H - 4:
                     continue
-                if _hits_any(box, boxes):
+                if any(_area(box, ob) > 0 for ob in boxes):
                     continue
                 key = abs(u - 0.45)
                 if best is None or key < best[0]:
@@ -454,10 +464,39 @@ def apply(items, cam, story, tl, t, allow_reframe=True):
     obstacles = list(text_boxes)
     if cap_box:
         obstacles.append(cap_box)
+    # bent type (`LOOOONG`) is ink on the frame even though it is not a placed
+    # text box; the measure's reading has to step around it too
+    glyphs = []
+    for it in items:
+        if (it["ov"].get("kind") == "pathtext"):
+            try:
+                import craft
+                glyphs.extend(craft.pathtext_boxes(it["ov"], cam))
+            except Exception:                                     # noqa: BLE001
+                pass
     for it in lines:
-        it["screen_pts"] = reroute(line_pts(it, cam), obstacles)
+        raw = line_pts(it, cam)
+        sp = reroute(raw, obstacles)
+        # a reroute that clipped the stroke down to one vertex is not a line any
+        # more: the painter ignores it (draw_measure needs two points) and the
+        # reading was then placed against nothing (chile's vertical 4,270 km
+        # span crosses the caption band, so its reroute collapsed and the
+        # reading fell back to the midpoint, on top of the LOOOONG glyphs)
+        it["screen_pts"] = sp
+        # what the painter will actually stroke (`draw_measure` ignores a
+        # reroute shorter than two points); the reading is placed against that
+        drawn = sp if len(sp) >= 2 else [tuple(p) for p in raw]
+        it["_drawn"] = [tuple(p) for p in drawn]
         if it["ov"].get("kind") == "measure" and it["ov"].get("text"):
-            it["label_at"] = _clear_label(it["screen_pts"], it["ov"].get("text"), text_boxes)
+            size = None
+            try:
+                import comp as _comp
+                rot, _cx, _cy = _comp._measure_label(it["ov"], drawn)
+                size = (rot.width, rot.height)
+            except Exception:                                     # noqa: BLE001
+                size = None
+            it["label_at"] = _clear_label(drawn, it["ov"].get("text"),
+                                          list(text_boxes) + list(glyphs), size=size)
     # text that a reroute could not clear (a line with nowhere to go)
     fresh_lines = [it["screen_pts"] for it in lines]
     for it in texts:
@@ -466,7 +505,10 @@ def apply(items, cam, story, tl, t, allow_reframe=True):
             blockers.append(cap_box)
         crossed = False
         for pts in fresh_lines:
-            if any(_seg_hits(a, b, it["box"]) for a, b in zip(pts, pts[1:])):
+            # 8 px of air, the same margin the planner and the OCCLUSION gate
+            # give a stroke (hw + box): a name 2 px off the hero line reads as
+            # sitting on it, and the runtime nudge used to leave it there
+            if any(_seg_hits(a, b, it["box"], pad=8.0) for a, b in zip(pts, pts[1:])):
                 crossed = True
                 break
         for other in texts:
@@ -496,8 +538,20 @@ def apply(items, cam, story, tl, t, allow_reframe=True):
         moved_boxes.append(cap_box)
     for it in lines:
         if it["ov"].get("kind") == "measure" and it["ov"].get("text"):
-            it["label_at"] = _clear_label(it.get("screen_pts") or [],
-                                           it["ov"].get("text"), moved_boxes)
+            # the reading is re-cleared once the type has settled, against the
+            # same obstacles (moved type, bent glyphs) and at the footprint it
+            # is painted at; the old call re-placed it with the 200x40 estimate
+            # and no glyph boxes, which is how it went back onto `LOOOONG`
+            drawn2 = it.get("_drawn") or []
+            size2 = None
+            try:
+                import comp as _comp2
+                rot2, _x2, _y2 = _comp2._measure_label(it["ov"], drawn2)
+                size2 = (rot2.width, rot2.height)
+            except Exception:                                     # noqa: BLE001
+                size2 = None
+            it["label_at"] = _clear_label(drawn2, it["ov"].get("text"),
+                                          list(moved_boxes) + list(glyphs), size=size2)
     if _busy(story, tl, t):
         for it in items:
             if it["ov"].get("kind") == "number":

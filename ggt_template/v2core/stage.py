@@ -1063,6 +1063,42 @@ NO_DEVICE = {"route", "pipeline", "measure", "flash", "danger"}
 # clock of its own), a prop is a stamped illustration and cannot stretch.
 HOLDABLE = {"label", "capital", "chip", "quote", "display", "wordmark"}
 SCREEN_POSED = {"card", "world_card", "border", "split", "key", "flag_row"}
+# How long past its own end a name may hold to bridge a breath. 2.0 s left the
+# 11.6-12.7 s glide in chile and the 4.5-5.7 s one in dingo plate-only: the
+# caption kept talking with nothing on the map. The reference chapter titles
+# stay 3-4 s, so the cap is 3.4 s, and a hold is only taken when its ground is
+# still in frame at the far end (`_screen_pt`).
+HOLD_CAP_S = 3.4
+_CAM = None                     # the camera the current no-empty pass measures with
+_STORY = None
+_TL = None
+
+
+def _drawn_at(ov, t):
+    """Is this exact overlay painted at t? (the layout's answer, not a guess)"""
+    try:
+        import comp
+        if _CAM is None or _STORY is None:
+            return _dev_on_screen(ov, _CAM.at(t)) if _CAM is not None else True
+        c = _CAM.at(t)
+        items = comp.collect(_STORY, _TL, c, t)
+        comp.layout(items, c, t)
+        for it in items:
+            if it["ov"] is ov:
+                b = it.get("box")
+                return bool(b) and b[2] > b[0] and b[2] > 8 and b[0] < W - 8
+        return False
+    except Exception:                                             # noqa: BLE001
+        return True
+    finally:
+        try:
+            # the plan cache is keyed by the story object, and this pass runs on
+            # a story that is still being built: a plan made here would be handed
+            # to the renderer as if it were final
+            import comp as _c
+            _c._PLAN_FOR = None
+        except Exception:                                         # noqa: BLE001
+            pass
 
 
 def _device_window(ov, tb):
@@ -1098,7 +1134,25 @@ def _dev_on_screen(ov, cam_t):
     if g is None:
         return True
     if ov.get("kind") in ("label", "capital", "chip"):
-        return _name_seat_ok(cam_t, g)          # the same seat the layout keeps
+        # A name is visible exactly when the layout keeps it: its anchor is near
+        # the frame and the clamp that pulls it out of the caption band moves it
+        # less than 40 px (layout drops a name past that). `_name_seat_ok` (the
+        # planning test) read dingo's whole opener as empty while the gate saw
+        # `Australia` on screen; a plain in-frame test read greenland's gliding
+        # Norway as visible while the layout was dropping it for 1.0 s.
+        x, y = cam_t(g[0], g[1])
+        if not (-60.0 <= x <= W + 60.0 and -60.0 <= y <= H + 60.0):
+            return False
+        try:
+            import comp as _comp
+            spr = _comp._text_for(ov, cam_t)
+            if spr is None:
+                return True
+            box = _comp._plan_box(ov, spr, x, y)
+            cb = _comp._clamp_box(box, spr, margin=26)
+            return math.hypot(cb[0] - box[0], cb[1] - box[1]) <= 40.0
+        except Exception:                                         # noqa: BLE001
+            return True
     x, y = cam_t(g[0], g[1])
     return -40.0 <= x <= W + 40.0 and -40.0 <= y <= H + 40.0
 
@@ -1205,6 +1259,9 @@ def pass_label_visible(story, tl, log):
             b["overlays"] = keep
 
 
+_DBG = bool(__import__("os").environ.get("GGT_NOEMPTY_DEBUG"))
+
+
 def pass_no_empty(story, tl, log, step=0.25):
     """No frame is ever plate-and-caption only, and no stretch is bare.
 
@@ -1227,7 +1284,9 @@ def pass_no_empty(story, tl, log, step=0.25):
     if not beats:
         return
     import gv2
+    global _CAM, _STORY, _TL
     cam_obj = gv2.build_camera(story, tl)
+    _CAM, _STORY, _TL = cam_obj, story, tl
     total = float(tl["total"])
     ts = [i * step for i in range(int(total / step) + 1)]
 
@@ -1251,6 +1310,8 @@ def pass_no_empty(story, tl, log, step=0.25):
             for f in (b2.get("plate") or {}).get("fills") or []:
                 fa = tb2["t0"] + float(f.get("a", 0) or 0)
                 fz = tb2["t0"] + float(f["b"]) if f.get("b") is not None else tb2["t1"] + 0.1
+                if float(f.get("alpha") if f.get("alpha") is not None else 1.0) <= 0.01:
+                    continue          # a zero-alpha fill paints nothing
                 fills.append((fa, fz))
         flags = []
         for t in ts:
@@ -1267,12 +1328,137 @@ def pass_no_empty(story, tl, log, step=0.25):
         if not runs:
             break
         fixed = 0
-        for i0, i1 in runs:
-            g0, g1 = ts[i0], ts[i1]
-            if _cover_gap(story, tl, beats, cam_obj, devs, g0, g1, log):
-                fixed += 1
+        # An empty frame and a thin frame are two defects with two repairs, and
+        # mixing them in one run made the loop ask `_cover_gap` for a 8-second
+        # "empty" stretch that was only thin (chile 9.5-17.75 s): every round
+        # returned True without changing the picture, and the real 1.25 s hole
+        # at 11.5 s was never closed. Empty runs are closed first.
+        for kind in ("empty", "thin"):
+            for i0, i1, k in runs:
+                if k != kind:
+                    continue
+                g0, g1 = ts[i0], ts[i1]
+                if _cover_gap(story, tl, beats, cam_obj, devs, g0, g1, log,
+                              want_device=(kind == "empty")):
+                    fixed += 1
+        if _DBG:
+            print("[no_empty] round", _round, "runs",
+                  [(round(ts[i0], 2), round(ts[i1], 2), k) for i0, i1, k in runs][:8],
+                  "fixed", fixed)
         if not fixed:
             break
+    _close_leftovers(story, tl, beats, cam_obj, log)
+
+
+def _close_leftovers(story, tl, beats, cam_obj, log, rounds=4):
+    """Last word: close whatever EMPTY_FRAME still sees, measured the gate's way.
+
+    The cheap scan above decides where to look with its own visibility test, so
+    it can believe a frame is carried while the layout has dropped the name
+    (greenland 40.75 s: the gliding `Norway` name is planned but clamped out).
+    This replays the real layout and writes a frame tag over any hole that is
+    left, which is the same picture the gate reads.
+    """
+    import qc_stage
+    total = float(tl["total"])
+    for _ in range(rounds):
+        try:
+            # the gate caches a layout replay per story object; the tags this
+            # function writes change that layout, so the cache has to go or
+            # every round reads the picture from before the repair
+            qc_stage._REPLAY.clear()
+            g = qc_stage.gate_empty_frame(story, tl, cam_obj)
+        except Exception:                                         # noqa: BLE001
+            return
+        if g.get("ok"):
+            return
+        run = float(g.get("longest_s") or 0.3)
+        done = False
+        for t0 in g.get("empty_at") or []:
+            bi = max((j for j, (b2, tb2) in enumerate(beats) if tb2["t0"] - 1e-6 <= t0),
+                     default=0)
+            b, tb = beats[bi]
+            reg = _label_region_for(b, beats, bi, story.get("subjects")) or ""
+            if not reg:
+                continue
+            g0, g1 = max(0.0, t0 - 0.30), min(total - 0.05, t0 + run + 0.45)
+            a = round(max(0.0, g0 - tb["t0"]), 3)
+            z = round(min(g1 - tb["t0"], total - 0.02 - tb["t0"]), 3)
+            held = False
+            # extend the name that is already near instead of writing a second
+            # copy of it: greenland carried four `Greenland` labels around one
+            # moment (a country label, two tags and the next beat's own label),
+            # and two of them overlapped for 0.75 s
+            for b2, tb2 in beats:
+                if held:
+                    break
+                for ov in b2.get("overlays") or []:
+                    if ov.get("kind") != "label" or str(ov.get("text")) != reg:
+                        continue
+                    if ov.get("region") and ov.get("auto") is None:
+                        continue          # a real country label keeps its place
+                    oa = tb2["t0"] + float(ov.get("a") or 0)
+                    oz = tb2["t0"] + float(ov.get("b") or 6)
+                    if oz < g0 - 1.2 or oa > g1 + 1.2:
+                        continue
+                    ov["a"] = round(min(oa, g0 + 0.15) - tb2["t0"], 3)
+                    ov["b"] = round(max(oz, g1) - tb2["t0"], 3)
+                    held = True
+                    break
+            if not held:
+                if z - a < 0.35:
+                    continue
+                b.setdefault("overlays", []).append(
+                    {"kind": "label", "text": reg, "fs": 0.42, "pos": [0.24, 0.46],
+                     "a": a, "b": z, "auto": "stage:no_empty:tag",
+                     "col": [255, 255, 255], "shadow": True})
+            log.append({"rule": "stage:no_empty:close", "beat": b.get("id"), "text": reg,
+                        "at": [round(g0, 2), round(g1, 2)]})
+            done = True
+        if not done:
+            break
+    qc_stage._REPLAY.clear()
+
+
+def _add_layers(story, tl, beats, cam_obj, g0, g1, log):
+    """A thin frame (LAYER_MIN) needs one more thing drawn, not a longer hold.
+
+    Plate + fill + caption + one device is four layers; the reference never
+    shows fewer than five. The device that is already there cannot be stretched
+    into a second layer, so this writes the beat's own region fill (a country
+    flooding with colour is a layer and a visual event) and only falls back to
+    a map tag when that region is already filled across the stretch.
+    """
+    total = float(tl["total"])
+    bi0 = max((j for j, (b2, tb2) in enumerate(beats) if tb2["t0"] - 1e-6 <= g0),
+              default=0)
+    b, tb = beats[bi0]
+    reg = _label_region_for(b, beats, bi0, story.get("subjects"))
+    if reg:
+        have = []
+        for b2, tb2 in beats:
+            for f in (b2.get("plate") or {}).get("fills") or []:
+                if str(f.get("region")) != reg:
+                    continue
+                fa = tb2["t0"] + float(f.get("a", 0) or 0)
+                fz = tb2["t0"] + float(f["b"]) if f.get("b") is not None else tb2["t1"] + 0.1
+                have.append((fa, fz))
+        if not any(a - 1e-6 <= g0 and z + 1e-6 >= g1 for a, z in have):
+            for a, z in have:
+                if a - 1e-6 <= 0.5 * (g0 + g1) <= z + 1e-6:
+                    break
+            else:
+                import autodirect
+                autodirect._add_fill(story, tl, reg, g0 - 0.15, min(g1 + 0.25, total - 0.05),
+                                    "a layer under a thin frame", "stage:layer")
+                log.append({"rule": "stage:layer", "beat": b.get("id"), "region": reg,
+                            "at": [round(g0, 2), round(g1, 2)]})
+                return True
+    if not reg:
+        return False
+    if _add_tag(b, tb, reg, g0, g1, total, log, beats, force=True):
+        return True
+    return False
 
 
 def _bare_runs(ts, flags, min_len=0.30):
@@ -1286,50 +1472,95 @@ def _bare_runs(ts, flags, min_len=0.30):
     out = []
     cur = None
     for i, (live, layers) in enumerate(flags):
-        bad = (not live) or layers < 5
-        if bad:
-            if cur is None:
-                cur = [i, i]
-            else:
+        kind = None if (live and layers >= 5) else ("empty" if not live else "thin")
+        if kind is not None:
+            if cur is not None and cur[2] == kind:
                 cur[1] = i
+            else:
+                # a thin stretch and an empty one are two different runs: they
+                # had been merged, so dingo's 4.5-5.75 s hole was reported as
+                # "empty from 0.0 s" and every repair went to the wrong place
+                if cur is not None:
+                    out.append(tuple(cur))
+                cur = [i, i, kind]
         else:
             if cur is not None:
                 out.append(tuple(cur))
                 cur = None
     if cur is not None:
         out.append(tuple(cur))
-    return [r for r in out if ts[r[1]] - ts[r[0]] >= min_len - 1e-9]
+    # a thin stretch is one extra fill away even when it lasts a single sample:
+    # the LAYER_MIN gate samples at 0.5 s, so a 0.25 s dip is a reported frame
+    return [r for r in out
+            if r[2] == "thin" or ts[r[1]] - ts[r[0]] >= min_len - 1e-9]
 
 
-def _add_tag(b, tb, reg, g0, g1, total, log, beats=None):
+def _tag_start(g0, tb, z_end, min_s=1.30):
+    """Start of a no-empty tag: just before the gap, or early enough to read.
+
+    A name that lives 0.8 s is a flash, not a label (TEXT_DWELL's 1.3 s floor):
+    two `Greenland` tags trimmed to 0.77 s and 1.03 s by the handover started a
+    gate that the same pass had been passing by luck of its gap length.
+    """
+    a = max(0.0, g0 - 0.32 - tb["t0"])
+    z = max(z_end, 0.6)
+    if z - a < min_s:
+        a = max(0.0, min(a, z - min_s))
+    return a
+
+
+def _add_tag(b, tb, reg, g0, g1, total, log, beats=None, force=False):
     """A name that cannot sit on its ground rides the frame as a tag.
 
-    One tag is held for the stretch rather than dropped at every sub-gap: three
-    `Queensland` tags inside one beat read as a stutter.
+    One tag is held for the stretch rather than dropped at every sub-gap, and a
+    name that is *already printed* is extended, never doubled: dingo's 5.0 s
+    showed `Australia` three times (its country label plus two tags).
     """
     if beats is not None:
         for b2, tb2 in beats:
             for ov in b2.get("overlays") or []:
-                if ov.get("auto") != "stage:no_empty:tag" or str(ov.get("text")) != reg:
+                if ov.get("kind") != "label" or str(ov.get("text")) != reg:
                     continue
-                a2 = tb2["t0"] + float(ov.get("a") or 0.0)
-                z2 = tb2["t0"] + float(ov.get("b") or 0.0)
-                if g0 - 4.0 <= z2 <= g0 + 0.4:
-                    ov["b"] = round(min(g1 - tb2["t0"] + 0.24, total - 0.02 - tb2["t0"]), 3)
-                    log.append({"rule": "stage:hold_device", "beat": b2.get("id"),
-                                "kind": "label", "text": reg, "tag": True})
+                oa = tb2["t0"] + float(ov.get("a") or 0.0)
+                oz = tb2["t0"] + float(ov.get("b") or 0.0)
+                if oz < g0 - 0.3 or oa > g1 + 0.3:
+                    continue
+                # only a name that is actually drawn counts: an off-frame label
+                # of the same word cannot carry the gap (chile 9.2 s)
+                mid = 0.5 * (g0 + g1)
+                if _drawn_at(ov, mid):
+                    # the same word is already on this frame: keep *that* name
+                    # alive to the end of the breath (a tag written beside it
+                    # read as a second name, and one of them landed on the big
+                    # `CHILE` label at 2-6 s)
+                    end = min(g1 + 0.24, total - 0.02)
+                    if _drawn_at(ov, max(oz, end - 0.1)):
+                        ov["b"] = round(max(oz, end) - tb2["t0"], 3)
+                        log.append({"rule": "stage:hold_device", "beat": b2.get("id"),
+                                    "kind": "label", "text": reg, "tag": True,
+                                    "to_s": round(end, 2)})
                     return True
+
+    # hand over to a real name of the same word instead of printing both
+    z_end = min(g1 - tb["t0"] + 0.24, total - 0.02 - tb["t0"])
+    for b2, tb2 in beats or ():
+        for ov in b2.get("overlays") or []:
+            if ov.get("kind") != "label" or str(ov.get("text")) != reg or ov.get("auto"):
+                continue
+            oa = tb2["t0"] + float(ov.get("a") or 0)
+            if oa >= g0 - 0.2 and (oa > g1 + 0.4 or _drawn_at(ov, max(g0, oa) + 0.15)):
+                z_end = min(z_end, oa - tb["t0"] - 0.08)
     b.setdefault("overlays", []).append(
-        {"kind": "label", "text": reg, "fs": 0.42, "pos": [0.30, 0.17],
-         "a": round(max(0.0, g0 - 0.32 - tb["t0"]), 3),
-         "b": round(min(g1 - tb["t0"] + 0.24, total - 0.02 - tb["t0"]), 3),
+        {"kind": "label", "text": reg, "fs": 0.42, "pos": [0.24, 0.46],
+         "a": round(_tag_start(g0, tb, z_end), 3),
+         "b": round(max(z_end, 0.6), 3),
          "auto": "stage:no_empty:tag", "col": [255, 255, 255], "shadow": True})
     log.append({"rule": "stage:no_empty:tag", "beat": b.get("id"), "text": reg,
                 "a": round(max(0.0, g0 - tb["t0"]), 3)})
     return True
 
 
-def _cover_gap(story, tl, beats, cam_obj, devs, g0, g1, log):
+def _cover_gap(story, tl, beats, cam_obj, devs, g0, g1, log, want_device=True):
     """Bridge one bare stretch: hold a device, open the next early, or name it.
 
     Each route is bounded so the repair cannot become a worse defect than the
@@ -1337,6 +1568,8 @@ def _cover_gap(story, tl, beats, cam_obj, devs, g0, g1, log):
     moving camera for ten seconds is not a label any more), the next device may
     open at most 2.5 s early, and a written name spans the stretch it fills.
     """
+    if not want_device:
+        return _add_layers(story, tl, beats, cam_obj, g0, g1, log)
     total = float(tl["total"])
     hold_to = min(g1 + 0.20, total - 0.05)
     bi0 = max((j for j, (b2, tb2) in enumerate(beats) if tb2["t0"] - 1e-6 <= g0),
@@ -1350,7 +1583,7 @@ def _cover_gap(story, tl, beats, cam_obj, devs, g0, g1, log):
         a, z = _device_window(ov, beats[bi][1])
         if z < g0 - 2.0 or z > g0 + 0.25:
             continue
-        if hold_to - z > 2.0:
+        if hold_to - z > HOLD_CAP_S:
             continue
         geo = _dev_geo(ov)
         if geo is not None and not _screen_pt(cam_obj.at(hold_to), geo):
@@ -1363,7 +1596,7 @@ def _cover_gap(story, tl, beats, cam_obj, devs, g0, g1, log):
         old = ov.get("b")
         cur = float(old) if old is not None else tb["t1"] - tb["t0"]
         b0 = float(ov.setdefault("_b0", cur))          # never more than 2 s in total
-        if hold_to - tb["t0"] > cur + 0.15 and hold_to - tb["t0"] <= b0 + 2.0:
+        if hold_to - tb["t0"] > cur + 0.15 and hold_to - tb["t0"] <= b0 + HOLD_CAP_S:
             ov["b"] = round(hold_to - tb["t0"], 3)
             log.append({"rule": "stage:hold_device", "beat": beats[bi][0].get("id"),
                         "kind": ov.get("kind"), "text": ov.get("text"),
@@ -1426,8 +1659,8 @@ def _cover_gap(story, tl, beats, cam_obj, devs, g0, g1, log):
             continue
         tb2 = beats[bi2][1]
         b0_2 = float(ov2.setdefault("_b0", z2 - tb2["t0"]))
-        if z2 < hold_to and hold_to - z2 <= 2.0 and hold_to - tb2["t0"] > z2 - tb2["t0"] + 0.15 \
-                and hold_to - tb2["t0"] <= b0_2 + 2.0:
+        if z2 < hold_to and hold_to - z2 <= HOLD_CAP_S and hold_to - tb2["t0"] > z2 - tb2["t0"] + 0.15 \
+                and hold_to - tb2["t0"] <= b0_2 + HOLD_CAP_S:
             ov2["b"] = round(hold_to - tb2["t0"], 3)
             log.append({"rule": "stage:hold_device", "beat": beats[bi2][0].get("id"),
                         "kind": ov2.get("kind"), "text": reg, "dup": True})

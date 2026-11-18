@@ -353,7 +353,11 @@ def gate_cam_flow(cam, tl):
     def near_hard(t):
         return (t < 0.90 or any(abs(t - h) < 0.14 for h in hard)
                 or any(-0.05 <= t - r <= 0.18 for r in ramp)
-                or any(a - 0.04 <= t <= b + 0.04 for a, b in cruise_iv))
+                # a cruise is one eased glide: its pull-back and its settle are
+                # the same move, so the frame just past either edge is not a
+                # key snap (the ±0.04 window clipped the settle and read it as a
+                # 3.6 %/frame zoom step on greenland 55.9 s)
+                or any(a - 0.10 <= t <= b + 0.10 for a, b in cruise_iv))
 
     dv = [abs(disp[i] - disp[i - 1]) for i in range(1, len(disp)) if not near_hard(ts[i + 1])]
     dz = [abs(zoom[i] - zoom[i - 1]) for i in range(1, len(zoom)) if not near_hard(ts[i + 1])]

@@ -1519,6 +1519,7 @@ def _sample_times(a, b, n=9):
 
 
 _LINES = []          # (overlay, (a, b)) of every route / pipeline, for occlusion
+_GLYPHS = []         # (overlay, (a, b)) of every pathtext glyph run
 _FIXED = []          # (box, (a, b)) of screen-placed furniture + the caption band
 
 
@@ -1560,8 +1561,23 @@ def _fixed_hit(bx, t):
     return m
 
 
+def _glyph_hit(bx, ct, t, pad=4.0):
+    """0.25 when a glyph run (bent type such as `LOOOONG`) crosses box bx at t."""
+    import craft
+    for gov, (ga, gz) in _GLYPHS:
+        if not (ga <= t <= gz):
+            continue
+        for gb in craft.pathtext_boxes(gov, ct):
+            if labels_v2.overlap((bx[0] + pad, bx[1] + pad, bx[2] - pad, bx[3] - pad), [gb]) > 0:
+                return 0.25
+    return 0.0
+
+
 def _line_hit(bx, ct, t):
-    """0.25 when a drawn line (route / pipeline) runs through box bx at t."""
+    """0.25 when a drawn line (route / pipeline) or a glyph run runs through bx."""
+    g = _glyph_hit(bx, ct, t)
+    if g:
+        return g
     for lov, (la, lz) in _LINES:
         if not (la <= t <= lz):
             continue
@@ -1675,12 +1691,16 @@ def build_plan(story, tl, cam):
     _PLAN, _PLAN_KEYS = {}, overlay_key(story)
     insts = []
     _LINES.clear()
+    _GLYPHS.clear()
     _build_fixed(story, tl, cam)
     for b, tb in zip(story["beats"], tl["beats"]):
         for ov in b.get("overlays") or []:
             if ov["kind"] in ("route", "pipeline"):
                 a_, z_ = _frames_of(ov, tb)
                 _LINES.append((ov, (a_, z_ if z_ is not None else a_ + 8.0)))
+            elif ov["kind"] == "pathtext":
+                a_, z_ = _frames_of(ov, tb)
+                _GLYPHS.append((ov, (a_, z_ if z_ is not None else a_ + 8.0)))
     for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
         for i, ov in enumerate(b.get("overlays") or []):
             if ov["kind"] in ("flash", "route", "measure", "compare", "pipeline",
@@ -2519,6 +2539,74 @@ def ensure_plan(story, tl, cam):
     return _PLAN
 
 
+def _place_measure_labels(items, cam, t, boxes):
+    """The reading of a measure is set beside it, never through other ink.
+
+    `draw_measure` puts its reading at the span's midpoint, one line-height off
+    the stroke, with no idea what else is on the frame: chile 7.0 s printed
+    `4,270 km` (rotated 90°) straight through the vertical `LOOOONG`, and the
+    two read as one garbled word. The candidate set is the same grammar (along
+    the span, either side, a few offsets), scored against the type and the
+    glyph runs that are actually laid out at this frame, so the reading stays a
+    reading. The chosen point is stored on the item the painter reads.
+    """
+    import craft
+    import gv2
+    glyphs = []
+    for it in items:
+        ov = it.get("ov") or {}
+        if ov.get("kind") == "pathtext":
+            try:
+                glyphs.extend(craft.pathtext_boxes(ov, cam))
+            except Exception:                                     # noqa: BLE001
+                pass
+    obst = [b for b in boxes if b and b[2] > b[0]]
+    obst += [g for g in glyphs if g[2] > g[0]]
+    cap = (0.0, gv2.CAPTION_Y - 0.07 * H, float(W), float(H))
+    for it in items:
+        ov = it.get("ov") or {}
+        if ov.get("kind") != "measure" or not ov.get("text") or ov.get("caliper"):
+            continue
+        pts = it.get("screen_pts")
+        if not pts:
+            pts = [cam(float(p[0]), float(p[1])) for p in (ov.get("pts") or [])[:2]]
+        if len(pts) < 2:
+            continue
+        try:
+            rot, cx0, cy0 = _measure_label(ov, pts)
+        except Exception:                                         # noqa: BLE001
+            continue
+        w, h = float(rot.width), float(rot.height)
+        if w < 2 or h < 2:
+            continue
+        ang = math.atan2(pts[-1][1] - pts[0][1], pts[-1][0] - pts[0][0])
+        nx, ny = -math.sin(ang), math.cos(ang)
+        cands = [(cx0, cy0)]
+        for u in (0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74):
+            mx = pts[0][0] + (pts[-1][0] - pts[0][0]) * u
+            my = pts[0][1] + (pts[-1][1] - pts[0][1]) * u
+            for sgn in (1.0, -1.0):
+                for off in (0.5 * w + 16.0, w + 22.0, 1.7 * w):
+                    cands.append((mx + nx * off * sgn, my + ny * off * sgn))
+
+        def score(c):
+            bx = (c[0] - w / 2, c[1] - h / 2, c[0] + w / 2, c[1] + h / 2)
+            if bx[0] < 10 or bx[2] > W - 10 or bx[1] < 10 or bx[3] > H - 10:
+                return 1e9
+            s = 0.0
+            for ob in obst:
+                s += _box_overlap(bx, ob)
+            cap_ov = _box_overlap(bx, cap)
+            return s + (cap_ov * 12.0 if cap_ov else 0.0)
+
+        best = min(cands, key=score)
+        if score(best) >= 1e8:
+            continue
+        if abs(best[0] - cx0) > 0.5 or abs(best[1] - cy0) > 0.5:
+            if score(best) < score((cx0, cy0)) - 0.5:
+                it["label_at"] = (float(best[0]), float(best[1]))
+
+
 def layout(items, cam, t):
     """Project each planned element onto the frame; nothing is re-solved here.
 
@@ -2672,6 +2760,7 @@ def layout(items, cam, t):
         claimed.append(box)
         placed.append(it)
         boxes.append(box)
+    _place_measure_labels(items, cam, t, boxes)
     return claimed, boxes
 
 
