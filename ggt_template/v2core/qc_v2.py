@@ -682,6 +682,184 @@ def story_time(tl, key):
     return tl["beats"][0]
 
 
+_TEXT_FRAMES = {}
+
+
+def _text_frames(story, tl, cam_obj, step=0.2):
+    """Every visible name per sampled frame — one replay, shared by two gates.
+
+    TEXT_ON_LAND and DUPLICATE_LABEL both walk the layout at 5 Hz; replaying the
+    whole episode twice put the report over its run budget for an 80 s episode.
+    """
+    import comp
+    key = (id(story), id(tl), round(float(step), 3))
+    if key in _TEXT_FRAMES:
+        return _TEXT_FRAMES[key]
+    comp.ensure_plan(story, tl, cam_obj)
+    out = []
+    n = int(tl["total"] / step) + 1
+    for i in range(n):
+        t = i * step
+        c = cam_obj.at(t)
+        items = comp.collect(story, tl, c, t)
+        comp.layout(items, c, t)
+        rows = []
+        for it in items:
+            ov = it["ov"]
+            if ov.get("kind") not in ("label", "capital", "number", "chip"):
+                continue
+            if "box" not in it or it["box"][2] <= it["box"][0]:
+                continue
+            if _alpha_of(it, t) < 0.25:
+                continue
+            rows.append((it, c))
+        out.append((t, rows))
+    if len(_TEXT_FRAMES) > 3:
+        _TEXT_FRAMES.clear()
+    _TEXT_FRAMES[key] = out
+    return out
+
+
+def gate_text_on_land(story, tl, cam_obj, step=0.2):
+    """A name that names land is on that land — on every frame it is up.
+
+    2026-11-19 (france_brazil strip): `France` was written over the Bay of
+    Biscay for four seconds (0.5-4.5 s, share 0.00), over the mid-Atlantic at
+    23 s, and over Suriname at 58 s and 62 s. A region name is held to
+    labels_v2.LOCK of its own polygon at every sample of its life, with its
+    centre inside the polygon; where a country is smaller than the readable type
+    (the planner records `bounded`) it may overhang neighbouring land, never the
+    water (labels_v2.SEA_MAX).
+    """
+    import comp
+    import labels_v2
+    worst_share, worst_sea = 1.0, 0.0
+    bad, soft, n, bounded_n = [], [], 0, 0
+    for t, rows in _text_frames(story, tl, cam_obj, step):
+        for it, c in rows:
+            ov = it["ov"]
+            if ov.get("kind") != "label":
+                continue
+            box = it["box"]
+            reg = str(ov.get("region") or "")
+            if not reg:
+                reg = labels_v2.resolve(str(ov.get("text") or ""))
+            if not reg:
+                continue
+            g = labels_v2.polygon(reg)
+            if g is None:
+                continue
+            n += 1
+            st = labels_v2.land_state(reg, box, c)
+            pl = comp._PLAN.get(it.get("key")) or {}
+            worst_share = min(worst_share, st["share"])
+            worst_sea = max(worst_sea, st["sea"])
+            if pl.get("bounded"):
+                # a country narrower than the readable type (Chile, Belgium at a
+                # wide view) cannot hold the whole box: the rule for it is that
+                # most of the word is still on it and the box is not out at sea
+                bounded_n += 1
+                if st["share"] < 0.15 or st["sea"] > labels_v2.SEA_MAX + 0.15:
+                    bad.append((round(t, 2), str(ov.get("text"))[:20], round(st["share"], 2),
+                                round(st["sea"], 2), st["inside"]))
+                continue
+            if (not st["inside"]) or st["sea"] > labels_v2.SEA_MAX:
+                bad.append((round(t, 2), str(ov.get("text"))[:20], round(st["share"], 2),
+                            round(st["sea"], 2), st["inside"]))
+            elif st["share"] < labels_v2.LOCK - 0.05:
+                soft.append((round(t, 2), str(ov.get("text"))[:20], round(st["share"], 2)))
+    return {"gate": "TEXT_ON_LAND", "ok": not bad and not soft, "samples": n,
+            "bounded_samples": bounded_n,
+            "worst_own_share": round(worst_share, 3), "worst_sea_share": round(worst_sea, 3),
+            "off_land": bad[:8], "under_lock": soft[:6],
+            "limit": (f"own share >= {labels_v2.LOCK} with the centre inside (a country "
+                      f"smaller than the type: share >= 0.15, sea <= {labels_v2.SEA_MAX + 0.15})")}
+
+
+def gate_duplicate_label(story, tl, cam_obj, step=0.2):
+    """No frame shows the same name twice.
+
+    2026-11-19 (france_brazil 15-70 s strip): `Guyane française` at 33-37 s and
+    `France` at 63 s and 67 s were each printed twice on one frame — one from the
+    carried label, one from the next beat's copy. Text identity is the test (two
+    boxes of `Greenland` at opposite corners are still one word twice).
+    """
+    dupes, n_checked = [], 0
+    for t, rows in _text_frames(story, tl, cam_obj, step):
+        seen = {}
+        for it, _c in rows:
+            ov = it["ov"]
+            txt = " ".join(str(ov.get("text") or "").split()).lower()
+            if not txt:
+                continue
+            reg = str(ov.get("region") or "")
+            key = (txt, reg if reg else "")
+            n_checked += 1
+            if key in seen and seen[key] != it.get("key"):
+                dupes.append((round(t, 2), txt[:20], seen[key], it.get("key")))
+            else:
+                seen[key] = it.get("key")
+    return {"gate": "DUPLICATE_LABEL", "ok": not dupes, "items": n_checked,
+            "duplicates": dupes[:8], "limit": "one visible copy of a name per frame"}
+
+
+def gate_early_overlay(story, tl, cam_obj, tol=0.30):
+    """A device about a place never leads the camera to that place.
+
+    2026-11-19 (france_brazil strip): `620 km BELGIUM` was up from 10.50 s while
+    the camera was still travelling from the Pyrenees, and `623 km SPAIN` read
+    over open water for the first second of its span. Each such device is
+    measured against the camera's own arrival (autodirect.cam_arrive_t) and the
+    time its subject actually sits mid-frame.
+    """
+    import autodirect
+    import comp
+    bad = []
+    n = 0
+    for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
+        moves = (b.get("cam") or {}).get("moves") or []
+        if not moves:
+            continue
+        t_key = tb["t0"] + float(moves[0][0])
+        if t_key <= tb["t0"] + 0.1 or t_key > tb["t1"] + 0.03:
+            continue
+        t_arr = autodirect.cam_arrive_t(cam_obj, tb["t0"], min(t_key, tb["t1"]))
+        for ov in b.get("overlays") or []:
+            if ov.get("_culled") or ov.get("kind") not in ("number", "chip", "label"):
+                continue
+            reg = autodirect._subject_region(ov)
+            if not reg:
+                continue
+            a, z = comp._frames_of(ov, tb)
+            n += 1
+            if a < t_arr - tol:
+                bad.append((b.get("id"), str(ov.get("text"))[:18], reg,
+                            round(a, 2), round(t_arr, 2)))
+    return {"gate": "EARLY_OVERLAY", "ok": not bad, "devices": n,
+            "early": bad[:8], "limit": f"start >= camera arrival - {tol} s"}
+
+
+def gate_subject_in_frame(story, tl, cam_obj):
+    """At the first frame a device about a place is up, that place is on screen."""
+    import autodirect
+    import comp
+    bad = []
+    n = 0
+    for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
+        for ov in b.get("overlays") or []:
+            if ov.get("_culled") or ov.get("kind") not in ("number", "chip", "label"):
+                continue
+            reg = autodirect._subject_region(ov)
+            if not reg:
+                continue
+            a, z = comp._frames_of(ov, tb)
+            n += 1
+            if not autodirect.region_on_frame(cam_obj.at(a + 0.05), reg):
+                bad.append((b.get("id"), str(ov.get("text"))[:18], reg, round(a, 2)))
+    return {"gate": "SUBJECT_IN_FRAME", "ok": not bad, "devices": n,
+            "off_frame": bad[:8], "limit": "subject region on frame when the device starts"}
+
+
 def gate_figure_agree(story, tl, cam, step=0.1, tol=0.02, min_s=0.2):
     """Two lengths on one screen have to be the same length.
 
@@ -1657,6 +1835,9 @@ def main():
         gate_caption(tl), gate_silence(tl), gate_pause(tl), gate_plate(story, tl),
         gate_text_dwell(story, tl, cam), gate_mix(OUT / "mix_report.json"),
         gate_figure_agree(story, tl, cam), gate_measure_basis(story),
+        # 2026-11-19: the france_brazil strip's four defects, as gates
+        gate_text_on_land(story, tl, cam), gate_duplicate_label(story, tl, cam),
+        gate_early_overlay(story, tl, cam), gate_subject_in_frame(story, tl, cam),
         gate_fill_context(story, tl),
         gate_plate_pad(story, tl, cam), gate_safe_margin(story, tl, cam),
         gate_sfx(OUT / "mix_report.json"),

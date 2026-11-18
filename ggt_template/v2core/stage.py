@@ -1093,14 +1093,13 @@ def _drawn_at(ov, t):
     except Exception:                                             # noqa: BLE001
         return True
     finally:
-        try:
-            # the plan cache is keyed by the story object, and this pass runs on
-            # a story that is still being built: a plan made here would be handed
-            # to the renderer as if it were final
-            import comp as _c
-            _c._PLAN_FOR = None
-        except Exception:                                         # noqa: BLE001
-            pass
+        # (the plan cache used to be dropped here on every call. That was safe
+        # while a plan cost 0.2 s; once a plan measures every candidate seat over
+        # its whole window it costs seconds, and the no-empty pass asks this
+        # hundreds of times — greenland's compile went from 40 s to over 10 min.
+        # autodirect.compile_story drops the plan once, at the end, so the
+        # renderer still never sees a plan built from a half-compiled story.)
+        pass
 
 
 def _device_window(ov, tb):

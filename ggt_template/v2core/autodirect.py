@@ -343,63 +343,125 @@ def pass_event_gap(story, tl, log, limit=2.40, rounds=8):
 
 
 def pass_label_dedupe(story, tl, log):
-    """One name, one place: no frame shows the same word twice.
+    """One name, one frame: no frame shows the same word (or the same place twice).
 
-    The repairs here all add names (a beat's own label, a gap tag, an event
-    tag), and two of them can land on the same moment — greenland printed
-    `Greenland` from two boxes at once for 0.75 s (OCCLUSION). The later,
-    auto-added copy gives way: it is trimmed to end where the keeper starts,
-    and dropped when that leaves it too short to read.
+    2026-11-19 (france_brazil strip): the previous rule only called two names a
+    duplicate when their *boxes* also overlapped, so `Guyane française` (32.7-
+    34.2 s and 33.8-38.2 s) and `France` (61.7-63.2 s and 62.9-64.4 s) were
+    printed twice on the same frame from two different seats, and `620 km
+    BELGIUM` ran under a second `Belgium` label. A viewer reads that as a
+    mistake wherever the boxes are, so two names clash when
+
+      * they write the same word, or
+      * they name the same atlas region while one of them is a compiler addition
+        (a number's `sub` counts: `620 km / BELGIUM` already names Belgium).
+
+    The later copy gives way: it starts where the earlier one ends (+0.12 s) when
+    that still leaves it readable, else the earlier one is cut short before it,
+    else it is dropped. A copy of the same word that comes back after a breath in
+    the same beat is merged into the one already up instead of flickering.
     """
-    _cam = None
-    try:
-        import gv2
-        _cam = gv2.build_camera(story, tl)
-        _BOX_CTX.update(story=story, tl=tl, cam=_cam)
-    except Exception:                                             # noqa: BLE001
-        _cam = None
+    import labels_v2
     items = []
     for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
         for ov in b.get("overlays") or []:
-            if ov.get("kind") != "label" or not str(ov.get("text") or "").strip():
+            if ov.get("kind") not in ("label", "capital", "number", "chip"):
+                continue
+            txt = " ".join(str(ov.get("text") or "").split())
+            if not txt:
                 continue
             a = tb["t0"] + float(ov.get("a") or 0)
-            z = tb["t0"] + float(ov.get("b") or (tb["t1"] - tb["t0"]))
-            items.append([round(a, 2), round(z, 2), bi, b, tb, ov])
+            z = tb["t0"] + float(ov.get("b") if ov.get("b") is not None
+                                 else (tb["t1"] - tb["t0"]))
+            reg = str(ov.get("region") or "")
+            key_reg = reg.split("|")[-1] if reg else ""
+            # a *map name* is compared by the place it names; a counter's `sub`
+            # (`620 km / BELGIUM`) is a unit label, not a second name, so a
+            # country label may stand beside it
+            if not key_reg and ov.get("kind") in ("label", "capital"):
+                key_reg = labels_v2.resolve(txt) or ""
+            # normalize the place key the same way as the word key: the atlas
+            # string and the alias table can differ in Unicode composition
+            items.append([round(a, 3), round(z, 3), bi, b, tb, ov, _norm(txt),
+                          _norm(key_reg.split("|")[-1]) if key_reg else ""])
     items.sort(key=lambda r: (r[0], 0 if not r[5].get("auto") else 1))
     keep = []
     for r in items:
-        a, z, bi, b, tb, ov = r
-        txt = str(ov.get("text")).strip()
+        a, z, bi, b, tb, ov, key, key_reg = r
         clash = None
         for k in keep:
-            if str(k[5].get("text")).strip() != txt:
+            if k[5].get("_culled"):
                 continue
-            if min(z, k[1]) - max(a, k[0]) > 0.35:
+            same_word = k[6] == key
+            same_place = bool(key_reg and k[7] == key_reg
+                              and (ov.get("auto") or k[5].get("auto")))
+            if not (same_word or same_place):
+                continue
+            # the windows are compared with the fade included: a name is still
+            # on the frame 0.18 s after its end, and the gate samples frames
+            if min(z + FADE_E, k[1] + FADE_E) - max(a - FADE_E, k[0] - FADE_E) > 0.02:
                 clash = k
                 break
         if clash is None:
+            # a name that comes back after a breath in the same beat is the same
+            # name still up: merge instead of a flicker
+            for k in keep:
+                if k[5].get("_culled") or k[6] != key or k[2] != bi:
+                    continue
+                if 0.0 <= a - k[1] <= MERGE_GAP:
+                    k[5]["b"] = round(max(k[1], z) - k[4]["t0"], 3)
+                    k[1] = max(k[1], z)
+                    ov["_culled"] = True
+                    log.append({"rule": "label:dedupe:merge", "beat": b.get("id"),
+                                "text": key, "into": k[5].get("text")})
+                    clash = k
+                    break
+            if clash is not None:
+                continue
             keep.append(r)
             continue
-        # the auto copy yields to the authored one, but only when that one is
-        # actually on the frame at that moment: yielding to a name the camera
-        # has left is what leaves a plate-and-caption frame
-        if not ov.get("auto"):
+        if not ov.get("auto") and clash[5].get("auto"):
+            # the authored copy wins: the auto one before it is what gives way
+            old_b = clash[5].get("b")
+            new_z = max(clash[0], a - 0.12)
+            if new_z - clash[0] >= FADE_MIN:
+                clash[5]["b"] = round(new_z - clash[4]["t0"], 3)
+                clash[1] = new_z
+                log.append({"rule": "label:dedupe:trim", "beat": clash[3].get("id"),
+                            "text": key, "b_from": old_b, "b_to": clash[5]["b"]})
+            else:
+                # no room to keep the auto copy short: it goes, and the authored
+                # name takes its place in the running set
+                clash[5]["_culled"] = True
+                log.append({"rule": "label:dedupe:drop", "beat": clash[3].get("id"),
+                            "text": clash[6], "why": "the authored name says the same"})
+            keep.append(r)
             continue
-        # same word, but do they share pixels? Two `Greenland`s at opposite
-        # corners of the map are two places, not a duplicate; the first version
-        # deduped on the window alone and dropped 19 names, leaving a 2 s hole
-        mid = 0.5 * (max(a, clash[0]) + min(z, clash[1]))
-        if _boxes_overlap(clash[5], ov, mid) is False:
+        new_a = min(z, clash[1] + 0.12)
+        if z - new_a >= FADE_MIN:
+            old_a = ov.get("a")
+            ov["a"] = round(new_a - tb["t0"], 3)
+            log.append({"rule": "label:dedupe:delay", "beat": b.get("id"), "text": key,
+                        "a_from": old_a, "a_to": ov["a"]})
+            keep.append(r)
             continue
         new_z = min(z, clash[0] - 0.12)
-        if new_z - a >= 1.0:
+        if new_z - a >= FADE_MIN:
             ov["b"] = round(new_z - tb["t0"], 3)
-            log.append({"rule": "label:dedupe:trim", "beat": b.get("id"), "text": txt,
+            log.append({"rule": "label:dedupe:trim", "beat": b.get("id"), "text": key,
                         "b_to": ov["b"]})
-        else:
-            ov["_culled"] = True
-            log.append({"rule": "label:dedupe:drop", "beat": b.get("id"), "text": txt})
+            keep.append(r)
+            continue
+        ov["_culled"] = True
+        log.append({"rule": "label:dedupe:drop", "beat": b.get("id"), "text": key})
+
+
+MERGE_GAP = 1.20         # s: a name that returns inside this is the same name
+# Shortest span a de-duplicated name may keep: TEXT_DWELL wants 1.30 s of visible
+# time and the fade-out is another 0.18, so a trimmed copy shorter than this is
+# a name the viewer cannot read (greenland `Greenland` read 1.133 s).
+FADE_MIN = 1.48
+FADE_E = 0.20            # a name is still visible this long past its window
 
 
 def _boxes_overlap(ov_a, ov_b, t):
@@ -963,11 +1025,291 @@ def pass_ease(story, tl, log):
                 log.append({"rule": "number_ease", "beat": b["id"], "text": ov.get("text")})
 
 
+# --------------------------------------------------------------- camera arrival
+ARRIVE_FRAC = 0.85       # of the move to a beat's key: the camera has arrived
+MID_BAND = (0.18, 0.82, 0.10, 0.70)   # x0, x1, y0, y1 of "subject sits mid-frame"
+
+
+def _cam_key(c):
+    import math
+    return (float(c.lon), math.log(max(0.02, float(c.hd))), float(c.lat))
+
+
+def _dist3(a, b):
+    import math
+    return math.sqrt(sum((x - y) ** 2 for x, y in zip(a, b)))
+
+
+def cam_arrive_t(cam, t0, t1, frac=ARRIVE_FRAC):
+    """When the camera has covered `frac` of its move between t0 and t1.
+
+    A move's key time is its *arrival* (camera_burst.comps_from_story), and the
+    engine eases into it, so 85 % of the displacement is reached well before the
+    key. A device about the destination may not be on screen before that.
+    """
+    if t1 - t0 < 0.05:
+        return t0
+    k0, k1 = _cam_key(cam.at(t0)), _cam_key(cam.at(t1))
+    total = _dist3(k0, k1)
+    if total < 1e-6:
+        return t0
+    n = max(2, int((t1 - t0) / 0.05))
+    for i in range(n + 1):
+        t = t0 + (t1 - t0) * i / n
+        if 1.0 - _dist3(_cam_key(cam.at(t)), k1) / total >= frac:
+            return t
+    return t1
+
+
+def region_on_frame(cam, region, band=None):
+    """Is the region's main landmass inside the frame (or the middle band)?"""
+    return visible_region(cam, region, band) is not None
+
+
+# A country whose polygon the atlas splits across the world: `France` in
+# Natural Earth is metropolitan France *and* Guyane, and a name written while the
+# camera is on Guyane has to be held inside Guyane (the france_brazil 58 s and
+# 62 s `France` labels sat over Suriname).
+OVERSEAS = {"France": ["France|Guyane française"], "Brazil": ["Brazil|Amapá"]}
+
+
+def _bbox_on_frame(cam, g, band=None):
+    minx, miny, maxx, maxy = g.bounds
+    xs, ys = [], []
+    for lon, lat in ((minx, miny), (maxx, miny), (minx, maxy), (maxx, maxy)):
+        x, y = cam(lon, lat)
+        xs.append(x)
+        ys.append(y)
+    x0, x1 = min(xs), max(xs)
+    y0, y1 = min(ys), max(ys)
+    if band is None:
+        return not (x1 < 20 or x0 > 1060 or y1 < 20 or y0 > 1900)
+    bx0, bx1, by0, by1 = band
+    return not (x1 < bx0 * 1080 or x0 > bx1 * 1080 or y1 < by0 * 1920 or y0 > by1 * 1920)
+
+
+def visible_region(cam, region, band=None):
+    """The atlas region to hold a name to, as the camera sees it.
+
+    `region` is returned when its main landmass is on the frame; a country split
+    across the world (France / Guyane) falls back to whichever of its overseas
+    parts is the one on screen; None when none of them is on screen at all.
+    """
+    import labels_v2
+    key = region.split("|")[0] if "|" in region else region
+    g = labels_v2.main_mass(region)
+    if g is not None and _bbox_on_frame(cam, g, band):
+        return region
+    for alt in OVERSEAS.get(key, []):
+        gm = labels_v2.main_mass(alt)
+        if gm is not None and _bbox_on_frame(cam, gm, band):
+            return alt
+    # the main mass is off frame but another part of the same country is on it
+    gp = labels_v2.polygon(region)
+    if gp is not None:
+        for part in getattr(gp, "geoms", []):
+            if _bbox_on_frame(cam, part, band):
+                return region
+    return None
+
+
+def seat_fits(cam, region, text, fs=None):
+    """Can a region name of this length sit on its seat without being dragged?
+
+    The layout clamps a label that runs past the frame edge or into the caption
+    band, and a clamp *moves the word off its country* — which is how
+    `Switzerland` came up at 13.0 s, 200 px above its own seat. The sprite size
+    is estimated from the label size (the planner re-fits it later, but an
+    estimate is enough to know whether the box fits at all).
+    """
+    import labels_v2
+    try:
+        sites = labels_v2.sites(region)
+    except Exception:                                             # noqa: BLE001
+        sites = []
+    if not sites:
+        return False
+    size = float(fs or 66.0)
+    w = size * 0.56 * max(3, len(str(text)))
+    h = size * 1.20
+    lon, lat = sites[0]
+    x, y = cam(lon, lat)
+    bot = float(getattr(__import__("gv2"), "CAPTION_Y", 0.72 * 1920)) - 0.055 * 1920
+    return (26 <= x - w / 2 and x + w / 2 <= 1080 - 26
+            and 26 <= y - h / 2 and y + h / 2 <= bot)
+
+
+def seat_on_frame(cam, region, margin=0.10):
+    """Is the seat a region label will be given (its own polylabel) on screen?
+
+    A region's bounding box can touch the middle of the frame while its label
+    seat is still off it — france_brazil's `Switzerland` came up at 13.17 s with
+    the country in shot and the seat 1 s away, and the name hung at the margin.
+    """
+    import labels_v2
+    try:
+        sites = labels_v2.sites(region)
+    except Exception:                                             # noqa: BLE001
+        sites = []
+    if not sites:
+        return False
+    lon, lat = sites[0]
+    x, y = cam(lon, lat)
+    mx, my = margin * 1080, margin * 1920
+    return -mx <= x <= 1080 + mx and -my <= y <= 1920 + my
+
+
+def _subject_region(ov):
+    """The atlas region a device is about (full key: `France|Guyane française`).
+
+    The part after `|` is an ADM-1 ring *of another country* — stripping it left
+    `Guyane française`, which the atlas has no admin-0 feature for, so every
+    label in Guyane read as "subject off frame".
+    """
+    import labels_v2
+    reg = str(ov.get("region") or "")
+    if reg:
+        return reg
+    for key in ("text", "sub"):
+        r = labels_v2.resolve(str(ov.get(key) or ""))
+        if r:
+            return r
+    return None
+
+
+def pass_arrive(story, tl, log):
+    """A chip about a place waits for the camera to get there.
+
+    2026-11-19 (france_brazil strip): `620 km BELGIUM` was on screen from 10.5 s
+    while the camera was still over the Pyrenees, and `623 km SPAIN` floated over
+    open water for the first second of its span. The share of a cue window that
+    shows a subject was already measured (SUBJECT_COVER); what was missing is the
+    simple fact that a name about the destination cannot lead the arrival.
+    """
+    import comp
+    import gv2
+    try:
+        cam = gv2.build_camera(story, tl)
+    except Exception:                                             # noqa: BLE001
+        return
+    for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
+        moves = ((b.get("cam") or {}).get("moves") or [])
+        if not moves:
+            continue
+        t_key = tb["t0"] + float(moves[0][0])
+        if t_key <= tb["t0"] + 0.1 or t_key > tb["t1"] + 0.03:
+            continue
+        t_arr = cam_arrive_t(cam, tb["t0"], min(t_key, tb["t1"]))
+        for ov in b.get("overlays") or []:
+            if ov.get("_culled") or ov.get("keep"):
+                continue
+            if ov.get("kind") not in ("number", "chip", "label"):
+                continue
+            reg = _subject_region(ov)
+            if not reg:
+                continue
+            a = float(ov.get("a") or 0)
+            la = tb["t0"] + a
+            # the destination has to be on the frame, in the middle of it
+            t_sub = None
+            # the subject may be a later key of the same beat (b03 moves
+            # Belgium -> Switzerland), so the whole beat is searched
+            n = max(2, int((tb["t1"] - tb["t0"]) / 0.1))
+            for i in range(n + 1):
+                t = tb["t0"] + i * 0.1
+                in_frame = (seat_fits(cam.at(t), reg, ov.get("text"),
+                                      comp.LABEL_FS * float(ov.get("fs") or 1.0))
+                            if ov.get("kind") in ("label", "capital")
+                            else region_on_frame(cam.at(t), reg, MID_BAND))
+                if in_frame and t >= t_arr - 0.05:
+                    t_sub = t
+                    break
+            if t_sub is None:
+                t_sub = max(t_arr, la)
+            if t_sub <= la + 0.10:
+                continue
+            need = float(comp.MIN_DWELL.get(ov["kind"], 1.30)) + comp.FADE_OUT
+            old_a, old_b = ov.get("a"), ov.get("b")
+            ov["a"] = round(t_sub - tb["t0"] + 0.02, 3)
+            z = float(ov["b"]) if ov.get("b") is not None else (tb["t1"] - tb["t0"])
+            if (z - ov["a"]) < need:
+                ov["b"] = round(ov["a"] + need + 0.10, 3)
+            log.append({"rule": "arrive:delay", "beat": b.get("id"),
+                        "text": str(ov.get("text") or "")[:24], "region": reg,
+                        "a_from": old_a, "a_to": ov["a"], "b_from": old_b, "b_to": ov.get("b")})
+
+
+def pass_land_lock(story, tl, log):
+    """A country's name sits on that country — or it is not shown at all.
+
+    2026-11-19 (france_brazil 15-70 s strip): the compiler's own context tags are
+    screen-placed, so `France` was set over the mid-Atlantic at 23 s (the country
+    was not even on the frame) and over Suriname at 58 s and 62 s. A label that
+    names a region is now seated on it (geo, region-aware) when the region is on
+    screen, and dropped when it is not.
+    """
+    import comp
+    import gv2
+    import labels_v2
+    try:
+        cam = gv2.build_camera(story, tl)
+    except Exception:                                             # noqa: BLE001
+        return
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for ov in b.get("overlays") or []:
+            if ov.get("_culled") or ov.get("kind") != "label":
+                continue
+            txt = str(ov.get("text") or "").strip()
+            if not txt:
+                continue
+            raw = str(ov.get("region") or "")
+            reg = raw or labels_v2.resolve(txt)
+            if not reg:
+                continue
+            if "|" not in reg:
+                # `Guyane française` / `Amapá` are ADM-1 rings of another country
+                norm = labels_v2.resolve(reg)
+                if norm:
+                    reg = norm
+            a, z = comp._frames_of(ov, tb)
+            z = z if z is not None else a + 2.0
+            seen = None
+            n = 5
+            hits = 0
+            for i in range(n):
+                t = a + (z - a) * (i + 0.5) / n
+                vis = visible_region(cam.at(t), reg)
+                if vis is not None:
+                    hits += 1
+                    seen = seen or vis
+            if hits == 0:
+                ov["_culled"] = True
+                log.append({"rule": "label:offmap", "beat": b.get("id"), "text": txt,
+                            "region": reg})
+                continue
+            if hits < n:
+                # the place is only on screen part of the window: the name runs
+                # with the place, it does not wait for a camera that left
+                pass
+            if not raw or (raw != seen and seen):
+                # a `France` tag written while the camera is on Guyane is a name
+                # about Guyane: it is held inside Guyane's ring, not metropolitan
+                ov["region"] = seen or reg
+                ov.pop("pos", None)
+                ov["auto"] = (ov.get("auto") or "tag") + ("+land" if "+land" not in str(ov.get("auto")) else "")
+                log.append({"rule": "label:seat", "beat": b.get("id"), "text": txt,
+                            "region": ov["region"], "was": raw or None})
+
+
 def compile_story(story, tl):
     cfg = story.get("autodirect", True)
     if cfg is False:
         return story
     cfg = cfg if isinstance(cfg, dict) else {}
+    if story.get("_autodirect") is not None:
+        # a compiled story is final: compiling twice doubles every device the
+        # passes add (a doubled `stage:hold_device` list is how this was found)
+        return story
     s = copy.deepcopy(story)
     if len(s.get("beats") or []) != len(tl.get("beats") or []):
         return s
@@ -1010,8 +1352,7 @@ def compile_story(story, tl):
     if cfg.get("occlusion", True):
         import stagecraft
         stagecraft.pass_occlusion(s, tl, log)
-    if cfg.get("label_dedupe", False):
-        pass_label_dedupe(s, tl, log)
+
     if cfg.get("stage", True):
         pass_tag_cleanup(s, tl, log)
     if cfg.get("stage", True):
@@ -1021,5 +1362,26 @@ def compile_story(story, tl):
         stage.pass_cut_lead(s, tl, log)
         pass_figure_agree(s, tl, log)
         stage.pass_no_empty(s, tl, log)
+    # last, on the finished set of devices: a pass that adds names (no_empty,
+    # event tags, gap carry) can still land one over another, and a camera key
+    # is only final once the beats are timed
+    if cfg.get("arrive", True):
+        pass_arrive(s, tl, log)
+    if cfg.get("land", True):
+        pass_land_lock(s, tl, log)
+    if cfg.get("label_dedupe", True):
+        pass_label_dedupe(s, tl, log)
+    # A pass that runs mid-compile (stage.no_empty asks the planner where the
+    # frame is bare) leaves comp._PLAN built from a half-compiled story. The
+    # objects are mutated in place, so the identity check would happily reuse it:
+    # france_brazil's `Belgium` tag kept the screen seat it had before the land
+    # pass gave it a region. Drop it so the first real layout rebuilds.
+    try:
+        import comp
+        comp._PLAN_FOR = None
+        comp._PLAN.clear()
+        comp._MEASURE_LOCK.clear()
+    except Exception:                                             # noqa: BLE001
+        pass
     s["_autodirect"] = log
     return s

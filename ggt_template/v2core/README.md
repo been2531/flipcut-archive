@@ -697,3 +697,33 @@ jolt p50 **0.21**, p95 **1.30**, 최대 6.06(7.43 s 워드마크 등장). **바�
 3. v1 `basemap_style.paint_*` 직접 호출은 `core.MERC_SIZE` 충돌로 불가(팔레트만 이식, `INTEGRATION.md` §2).
 4. `danger`(9.9 s)의 해골은 여전히 벡터 작도다 — v1 자산에 등가 아이콘이 없어 교체하지 못했다.
 5. 라벨 대비는 눈으로는 낮아 보이는 컷(`Pan-American Highway`, 13.6/15.2 s)이 있으나 이번엔 측정·수정하지 않았다.
+
+## 14차(2026-11-19): 카메라·지오 락 — 지역명은 제 땅 위에, 계측 라벨은 한 자세로, 칩은 도착 후에 (france_brazil 재검증)
+
+`france_brazil_border` 0.5~70초 스트립 실측에서 나온 6가지가 **에피소드 땜질이 아니라 엔진 규칙**이 됐다.
+
+| 결함(실측) | 원인 | 내재화 |
+|---|---|---|
+| `France`가 비스케이 만·대서양·수리남 위 (0.5–4.5 / 23 / 58 / 62 s) | 라벨은 창 중간 1시점에서만 검사하고, 회피용 **픽셀 오프셋**이 지오 앵커를 바다로 밀었다 | `labels_v2.LOCK` — 창 전체를 9시점으로 보고 `share_box >= 0.70` + 중심 폴리곤 내부, `SEA_MAX 0.30`. 회피 오프셋은 지오로 환산 |
+| `Belgium`·`Switzerland` 깨알 (0.396배 = 0.55 × 0.55 × fs) | 축소 3중 곱 | `labels_v2.MIN_SCALE 0.78` 하나로 통일, 좁은 나라는 2줄/대표점 유지(`bounded`로 기록) |
+| `623 km`가 6.0–7.0 s 세로 → 7.5 s 가로로 꺾임 | 매 프레임 **클리핑된 화면 끝점**으로 각도 재계산 | `comp._MEASURE_LOCK` — 지오 경로 주축으로 각도·`u`·법선 방향을 `build_plan`에서 1회 고정, `_place_measure_labels`/occlusion은 손대지 않음 |
+| `620 km BELGIUM`이 10.5 s(도착 12.1 s)에 조기 출현, `623 km SPAIN`이 바다 위 | 카메라 도착 개념이 없었다 | `autodirect.pass_arrive` — `cam_arrive_t`(이동 85 %) + 라벨은 좌석이 클램프 없이 들어오는 첫 시각까지 지연, 창은 `MIN_DWELL`만큼 늘림 |
+| 같은 이름 두 번 (33–37 s `Guyane française`, 63/67 s `France`) | dedupe가 **박스 겹침**을 요구했고 기본 off | `pass_label_dedupe` 기본 on — 같은 단어/같은 지명이면 겹치면 무조건 정리(지연→앞 절단→드롭→병합), 페이드 0.2 s 포함 판정 |
+| 상단 카운터가 바다 위 흰 글씨 | 칩 배경 없음 | 상단 `number` 카운터에 다크 알약(`_chip`) 자동 적용, 그림자 캔버스 패딩 수정(하드 사각 테두리 제거) |
+
+### 새 QC 게이트 4종 (`qc_v2.py`)
+* **`TEXT_ON_LAND`** — 지명 라벨은 5 Hz 전 구간에서 제 폴리곤 안(중심 내부 + share ≥ 0.70). 국가가 글자보다窄으면(`bounded`) share ≥ 0.15·바다 ≤ 0.45.
+* **`DUPLICATE_LABEL`** — 같은 프레임에 같은 이름 2개면 실패(텍스트/지명 기준).
+* **`EARLY_OVERLAY`** — 지명 장치는 카메라 도착 − 0.3 s보다 먼저 뜨지 않는다.
+* **`SUBJECT_IN_FRAME`** — 지명 장치의 첫 프레임에 그 지명이 화면 안에 있어야 한다.
+
+### 공용 도구 `make_strip.py`
+0~15초 + **모든 컷 전환 구간**을 0.5초 간격으로 MP4에서 직접 디코드해 한 장에 깐다.
+`python3 v2core/make_strip.py ep.mp4 --end 15 --step 0.5 --cuts --out x.jpg`
+(9컷 정지 시트로는 0.5초짜리 이탈·꺾임·중복을 볼 수 없다 — 이번 6결함이 전부 그 사이에 있었다.)
+
+### 검증 (2026-11-19)
+* `france_brazil_border` **91/93** (실패 2 = 기존 `PAUSE_BAND`·`PROP_DENSITY`, 임계값 무변경) · 신규 4게이트 전부 PASS
+* 회귀: `chile_long_thin_remake` 45/50(기존 실패 5종 그대로) · `dingo_fence_remake` 46/50 · `greenland_remake` 45/50
+  — 남은 실패는 기존 게이트(WPM/CAM_BURST/PAUSE/FRAMING/OCCLUSION/PLATE_PAD)이고, 신규 게이트가 새로 잡은 것은
+  greenland의 `TEXT_ON_LAND`(UK 라벨이 열린 바다 위) 1건이다.

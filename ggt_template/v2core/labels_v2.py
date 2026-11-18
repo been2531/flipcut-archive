@@ -32,6 +32,36 @@ import gv2
 FIT = 0.80          # share of the text box that must be inside the polygon
 MERC_DEG = 8192 / 360.0
 
+# ---------------------------------------------------------------- land lock
+# 2026-11-19 (france_brazil_border strip): a region name was planned once, at the
+# middle of its window, and then moved by a *pixel* offset to dodge another
+# device. `France` ended up 237 px left and 134 px down of its seat — out over
+# the Atlantic — and every later camera move dragged that pixel offset further
+# from the coast. These three constants are the rule the engine now holds for
+# the whole life of a region name:
+#
+#   LOCK      at least this share of the text box is its own region, at *every*
+#             sample of its window (not just the middle one),
+#   MIN_SCALE no region name is set below this share of its authored size — a
+#             country too small for that size keeps the size and overhangs its
+#             own coast instead of shrinking to a smudge,
+#   SEA_MAX   and whatever the case, no more than this share of the box may sit
+#             on open water: a name is never let out to sea.
+LOCK = 0.70
+MIN_SCALE = 0.78
+SEA_MAX = 0.30
+
+# Names the atlas stores under another key (`France|Guyane française` is the
+# Guyane ring of France, which is what the label must be held inside).
+ALIAS = {
+    "guyane francaise": "France|Guyane française",
+    "guyane française": "France|Guyane française",
+    "french guiana": "France|Guyane française",
+    "amapa": "Brazil|Amapá",
+    "amapá": "Brazil|Amapá",
+    "french guiana (france)": "France|Guyane française",
+}
+
 
 @lru_cache(maxsize=64)
 def polygon(name):
@@ -193,3 +223,295 @@ def overlap(a, b_boxes):
         bb = max(1.0, (bx1 - bx0) * (by1 - by0))
         worst = max(worst, inter / min(aa, bb))
     return worst
+
+
+# ------------------------------------------------------------ land-lock API
+_ADMIN: dict | None = None
+
+
+def admin_names() -> dict:
+    """{lowercased Natural Earth admin-0 name: name} for text -> region lookup."""
+    global _ADMIN
+    if _ADMIN is not None:
+        return _ADMIN
+    out = {}
+    try:
+        import shapefile
+        r = shapefile.Reader(gv2.NE_ADM0)
+        fields = [f[0] for f in r.fields[1:]]
+        if "ADMIN" in fields:
+            for rec in r.iterRecords():
+                nm = str(dict(zip(fields, rec)).get("ADMIN") or "").strip()
+                if nm:
+                    out[nm.lower()] = nm
+    except Exception:                                             # noqa: BLE001
+        pass
+    _ADMIN = out
+    return out
+
+
+def resolve(text) -> str | None:
+    """The atlas region a written name means, or None.
+
+    A label may name a country without carrying `region` (the compiler's own
+    context tags do). Those are held to the same land rule, so the name has to
+    be resolved back to its polygon: exact country name first, then the alias
+    table (overseas departments), then a case-insensitive match.
+    """
+    s = str(text or "").strip()
+    if not s:
+        return None
+    if "|" in s:
+        return s
+    low = s.lower()
+    if low in ALIAS:
+        return ALIAS[low]
+    names = admin_names()
+    if low in names:
+        return names[low]
+    # `the United States` / `U.S.` style noise is not worth a fuzzy match: only
+    # an exact (case-folded) admin name is a country here.
+    return None
+
+
+@lru_cache(maxsize=1)
+def world_land():
+    """Every land polygon on the atlas, in a spatial index — the sea test.
+
+    A union of the whole 10m set costs several hundred MB (the box this runs on
+    has 2 GB); an index of the simplified polygons answers the same question
+    ("is this point on land?") in microseconds and stays small.
+    """
+    try:
+        import shapefile
+        from shapely.geometry import shape
+        from shapely.strtree import STRtree
+        r = shapefile.Reader(gv2.NE_ADM0)
+        geoms = []
+        for sh in r.iterShapes():
+            g = shape(sh.__geo_interface__)
+            if not g.is_valid:
+                g = g.buffer(0)
+            geoms.append(g.simplify(0.02, preserve_topology=True))
+        return STRtree(geoms)
+    except Exception:                                             # noqa: BLE001
+        return None
+
+
+def on_land(p, tree=None, cache=None):
+    """True when the lon/lat point falls on any land polygon."""
+    tree = world_land() if tree is None else tree
+    if tree is None:
+        return True
+    from shapely.geometry import Point
+    pt = Point(p)
+    for i in tree.query(pt):
+        g = tree.geometries[int(i)] if not hasattr(i, "contains") else i
+        try:
+            if g.contains(pt):
+                return True
+        except Exception:                                         # noqa: BLE001
+            continue
+    return False
+
+
+def lonlat_box(b, cam):
+    lon0, lat1 = unproject(cam, b[0], b[1])
+    lon1, lat0 = unproject(cam, b[2], b[3])
+    return lon0, lat0, lon1, lat1
+
+
+_CAM_LAND = {}
+_CAM_GRID = (24, 42)      # cells across the frame for the sea test
+
+
+def cam_grid(cam):
+    """Land/water grid for this camera (cached), so a box test is a mean().
+
+    Every plan-time question about a name is "how much of this box is water?",
+    asked for dozens of candidate seats at the same camera. The whole grid is one
+    vectorised STRtree query (Shapely 2), so a camera costs ~2 ms and every box
+    on that frame is answered with a slice.
+    """
+    key = (round(float(cam.lon), 3), round(float(cam.lat), 3), round(float(cam.hd), 4),
+           round(float(getattr(cam, "kx", cam.k) or cam.k), 6))
+    hit = _CAM_LAND.get(key)
+    if hit is not None:
+        return hit
+    cols, rows = _CAM_GRID
+    inx = __import__("numpy")
+    tree = world_land()
+    g = inx.ones((rows, cols), bool)
+    if tree is not None:
+        xs = (inx.arange(cols) + 0.5) * 1080.0 / cols
+        ys = (inx.arange(rows) + 0.5) * 1920.0 / rows
+        lon = inx.zeros((rows, cols))
+        lat = inx.zeros((rows, cols))
+        for j in range(rows):
+            for i in range(cols):
+                lo, la = unproject(cam, xs[i], ys[j])
+                lon[j, i], lat[j, i] = lo, la
+        import shapely as sh
+        pts = sh.points(lon.ravel(), lat.ravel())
+        try:
+            ii, _jj = tree.query(pts, predicate="intersects")
+            flat = inx.zeros(len(pts), bool)
+            flat[inx.unique(ii)] = True
+            g = flat.reshape(rows, cols)
+        except Exception:                                         # noqa: BLE001
+            pass
+    if len(_CAM_LAND) > 512:
+        _CAM_LAND.clear()
+    _CAM_LAND[key] = g
+    return g
+
+
+def sea_share(b, cam, n=None, m=None) -> float:
+    """Share of a screen box that sits on open water."""
+    g = cam_grid(cam)
+    rows, cols = g.shape
+    x0, y0, x1, y1 = b
+    i0 = max(0, int(math.floor(x0 / 1080.0 * cols)))
+    i1 = min(cols - 1, int(math.floor(x1 / 1080.0 * cols)))
+    j0 = max(0, int(math.floor(y0 / 1920.0 * rows)))
+    j1 = min(rows - 1, int(math.floor(y1 / 1920.0 * rows)))
+    if i1 < i0 or j1 < j0:
+        return 0.0
+    sub = g[j0:j1 + 1, i0:i1 + 1]
+    return float(1.0 - sub.mean())
+
+
+_LAND_CACHE = {}
+
+_PREP = {}
+
+
+def prep(name):
+    """Prepared geometry for a region (point tests in microseconds)."""
+    g = polygon(name)
+    if g is None:
+        return None
+    hit = _PREP.get(name)
+    if hit is None or hit[0] is not g:
+        from shapely.prepared import prep as _p
+        hit = (g, _p(g))
+        if len(_PREP) > 64:
+            _PREP.clear()
+        _PREP[name] = hit
+    return hit[1]
+
+
+def own_share(name, b, cam, n=5, m=3) -> float:
+    """Share of a screen box on its own region, sampled on a 5x3 grid.
+
+    The exact version (`share_box` -> polygon.intersection) costs 1-5 ms on a
+    country the size of Greenland, and the planner asks it for every candidate
+    seat of every name; fifteen prepared point tests answer the same question to
+    1/15 and made a plan seconds instead of minutes.
+    """
+    p = prep(name)
+    if p is None:
+        return 0.0
+    from shapely.geometry import Point
+    hit = 0
+    for i in range(n):
+        for j in range(m):
+            x = b[0] + (b[2] - b[0]) * (i + 0.5) / n
+            y = b[1] + (b[3] - b[1]) * (j + 0.5) / m
+            lon, lat = unproject(cam, x, y)
+            if p.contains(Point(lon, lat)):
+                hit += 1
+    return hit / float(n * m)
+
+
+def land_state(name, b, cam) -> dict:
+    """(own-share, centroid inside, sea share) of a box against a region."""
+    g = polygon(name)
+    share = own_share(name, b, cam)
+    inside = False
+    if g is not None:
+        from shapely.geometry import Point
+        cx, cy = (b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0
+        lon, lat = unproject(cam, cx, cy)
+        try:
+            inside = bool(g.contains(Point(lon, lat)))
+        except Exception:                                         # noqa: BLE001
+            inside = False
+    return {"share": share, "inside": inside, "sea": sea_share(b, cam)}
+
+
+def land_state_fast(name, b, cam) -> dict:
+    """land_state memoised on the rounded box + camera (the planner asks a lot)."""
+    key = (name, int(b[0]), int(b[1]), int(b[2]), int(b[3]),
+           round(float(cam.lon), 3), round(float(cam.lat), 3), round(float(cam.hd), 4))
+    hit = _LAND_CACHE.get(key)
+    if hit is not None:
+        return hit
+    val = land_state(name, b, cam)
+    if len(_LAND_CACHE) > 4096:
+        _LAND_CACHE.clear()
+    _LAND_CACHE[key] = val
+    return val
+
+
+def _clamp_box(b, spr, margin=26.0):
+    """The frame clamp the layout applies, so the box judged is the box drawn."""
+    x0, y0, x1, y1 = b
+    dx = (margin - x0) if x0 < margin else ((1080 - margin) - x1 if x1 > 1080 - margin else 0.0)
+    top = 26.0
+    bot = float(getattr(gv2, "CAPTION_Y", 0.72 * 1920)) - 0.055 * 1920
+    dy = (top - y0) if y0 < top else (bot - y1 if y1 > bot else 0.0)
+    return (x0 + dx, y0 + dy, x1 + dx, y1 + dy)
+
+
+def window_state(name, spr, cam_at, win, lon, lat, n=9) -> dict:
+    """Worst-case land state of a name at a seat over its whole window.
+
+    The box is clamped exactly as `comp.layout` will clamp it: a seat near the
+    frame edge is dragged in by up to a few dozen pixels, and a name measured
+    without that drag reads as on its country while it is drawn half over the
+    sea.
+    """
+    worst = {"share": 1.0, "inside": True, "sea": 0.0}
+    for t in _times(win, n):
+        ct = cam_at(t)
+        x, y = ct(lon, lat)
+        b = _clamp_box((x - spr.width / 2.0, y - spr.height / 2.0,
+                        x + spr.width / 2.0, y + spr.height / 2.0), spr)
+        st = land_state(name, b, ct)
+        worst["share"] = min(worst["share"], st["share"])
+        worst["inside"] = worst["inside"] and st["inside"]
+        worst["sea"] = max(worst["sea"], st["sea"])
+    return worst
+
+
+def _times(win, n):
+    a, z = float(win[0]), float(win[1])
+    if z <= a + 1e-6:
+        return [a]
+    return [a + (z - a) * i / (n - 1) for i in range(n)]
+
+
+def window_ok(st) -> bool:
+    return bool(st["inside"] and st["sea"] <= SEA_MAX and st["share"] >= LOCK)
+
+
+def window_live(st) -> bool:
+    """A name too big for its country may overhang land, never water."""
+    return bool(st["inside"] and st["sea"] <= SEA_MAX)
+
+
+def two_lines(text):
+    """Split a name into a two-line block (only where a break reads as words)."""
+    s = str(text or "").strip()
+    words = s.split()
+    if len(words) < 2:
+        return None
+    if len(words) == 2:
+        return words[0] + "\n" + words[1]
+    best = None
+    for i in range(1, len(words)):
+        w = max(len(" ".join(words[:i])), len(" ".join(words[i:])))
+        if best is None or w < best[0]:
+            best = (w, "\n".join((" ".join(words[:i]), " ".join(words[i:]))))
+    return best[1]
