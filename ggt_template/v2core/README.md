@@ -755,3 +755,39 @@ jolt p50 **0.21**, p95 **1.30**, 최대 6.06(7.43 s 워드마크 등장). **바�
 * 해상도 실효율(같은 스크립트·같은 지표): 50.0 s `0.30 → 1.19`, 48.0 s `0.44 → 1.75`, 31.5 s `0.10 → 0.82`, 0.0 s `0.25 → 1.56`.
 * 회귀(신규 게이트 켠 상태): `chile_long_thin_remake` 89/99, `dingo_fence_remake` 88→89/99, `greenland_remake` 92→93/99 — 크래시 없음.
   새 게이트가 기존 편에서 **새로 잡은 것**: chile `LABEL_COLLIDE`(PERU×ANTOFAGASTA 75 s 겹침)·`FIRST_FRAME`(0 s에 이름 없음)·`PLATE_RES`(darien_wide 0.1), dingo `FIRST_FRAME`(fill 없이 이름만)·`PLATE_RES`(world_z4 0.05), greenland `PLATE_RES`. 모두 **기존 편의 실제 결함**이고 다음 손질 대상이다.
+
+## 16차(2026-11-19): 알약 제거 · 카메라 연속성 · 세리프 지명 위계 · 밀도 제한
+
+사용자가 france_brazil 스트립에서 지목한 3가지("상단 검정 네모 박스", "가다 서다 끊기는 카메라",
+"지명 폰트")를 에피소드 땜질 없이 공용 모듈 기본값으로 옮겼다.
+
+| 바뀐 것 | 어디 | 어떻게 |
+|---|---|---|
+| **알약(pill) 소멸** | `comp._chip` 삭제, `_with_sub` | 상단 수치·칩을 검정 라운드 박스 + 그라데이션 몸통으로 그리던 `_chip` 을 없앴다. 수치·서브·구분선이 **한 스프라이트**(`_with_sub`): Playfair Bold 수치 → 1 px 골드 헤어라인(60–90 px) → `Montserrat-Medium` 키커(tracking 0.14). `chip` 은 Cinzel 캡 + 아래 헤어라인. 레이아웃은 글자 상자만 차지한다(박스 없음). |
+| **컬러 fill 위 수치 대비** | `comp` number `_halo` | `occlusion.paint_plate`(검정 판) 대신 넓은 소프트 섀도 한 겹. 판은 더 이상 그리지 않는다. |
+| **에디토리얼 헤더 좌석** | `comp.is_header`, `stagecraft.pass_occlusion`, `number_clear` | 수치+키커 조합은 **저작 좌석**을 지킨다. 다른 글자와 38 px 겹쳤다고 213 px 아래로 밀리던 것을 막고, 세로 후보(0.12→0.10→0.08…)만 허용한다. `_plan_box` 도 숫자 스프라이트의 **전체 잉크**를 재도록 고쳤다(마지막 밴드만 재서 상자가 1/3 프레임 왼쪽에 있었다). |
+| **카메라 연속성** | `camera_burst.py` | `hold_drift_h`(0.070 H/s) **바닥 속도**를 구간 전체에 깔고, 남는 이동만 한 번의 smootherstep 버스트로 재생한다(`base`/`softfloor`). `split_holds=False` 기본 → 긴 홀드의 1.5–2.3 s 펄스 분절 없음. 크루즈도 같은 바닥을 타고, 컷 직전 홀드는 느린 푸시인. 결과: 0–15 s 무정지(정지 구간 0), HOLD_ALIVE p50 0.028, CAM_FLOW disp 1.87 px / zoom 0.82 % / key snap 0.75 px, CAM_BURST pass. |
+| **세리프 지명 위계** | `comp._label_role`, `LABEL_ROLE` | 국가 = **Cinzel Bold** tracking 0.15, 지역·주·강·해협 = **Playfair Display Italic Black** tracking 0.03, 자유 지형(OCEAN·BRIDGE·KOUROU) = 이탤릭 0.06. 외곽선 없음(소프트 섀도만). 수치·측정 라벨 = Playfair Bold. 캐피털 = Montserrat Medium tracking 0.12. 스토리가 `face` 로 serif 를 지정하면 그대로 존중하고, 옛 기본값인 `montserrat_*` 는 위계가 이긴다. |
+| **지면 적응 잉크** | `comp._ink_for` / `_box_lum` | 이름 아래 지면의 중앙 휘도를 프레임에서 재서 크림(어두운 지형) / 딥 웜그레이+밝은 헤일로(밝은 fill)를 고른다. 히스테리시스(±0.06/0.10)로 가장자리에서 깜빡이지 않는다. |
+| **정보 밀도 제한** | `autodirect.pass_density` | 한 비트의 이름은 **최대 2개**. 점수: 주인공 지역 +6 > 자유 지형 +3 > 주변국 +1 > 캐피털 −2. 읽기 장치(수치/디스플레이/칩)의 `sub`·`sub2` 가 이미 부른 이름(`620 km / BELGIUM`)은 라벨에서 제거. |
+
+검증(2026-11-19, france_brazil_border): `text_overlap` 450프레임 최대 **0.0**, 레이어 평균 9.68(5–13),
+HOLD_ALIVE/CAM_BURST/CAM_FLOW **전부 PASS**, uk·greenland_remake·darien_gap 스틸 렌더 정상.
+산출물: `downloads/flipcut_v4_style_compare.png`, `flipcut_v4_smooth_15s.mp4`(+`_strip.jpg`), `flipcut_v4_before_after.png`.
+
+## 17차(2026-11-19): 중복 헤더 제거 · 국가명이 국경을 넘지 않게 · fill 육지·수면 클립 · 대비 잉크
+
+16:10·17:46 육안 검수에서 남은 3가지를 에피소드 땜질 없이 공용 규칙으로 옮겼다.
+
+| 지적(실측) | 원인 | 내재화 |
+|---|---|---|
+| 상단 `623 km / SPAIN`(7.0 s)·`620 km / BELGIUM`(12.0 s)가 지도 위 라벨·측정선과 **중복** | 헤더는 "읽기"로 저작됐고, 지도가 같은 이름·같은 수치를 이미 말하는지 아무도 보지 않았다 | **`autodirect.pass_header_dedupe`**: 상단 밴드(`pos[1] < 0.34`)의 수치·칩이 ① 키커가 그 비트에서 이미 지도에 **이름으로 있는 지역**(라벨·캐피털·fill)이면, 또는 ② 키커 없이 수치만이고 그 수치가 같은 비트의 `measure` 와 같으면 컬. 반대로 `1900 / THE ARBITRATION`, `7,080 km TO PARIS`, `730 km / THE LONGEST BORDER`(지도에 수치가 없거나 키커가 **사실**)는 남긴다. 게이트·스테이지 패스보다 **앞**에서 돌려, 비게 된 비트 도입부를 뒤 패스들이 메울 수 있게 했다. |
+| `1.2 s` `FRANCE` 의 `F` 가 비스케이 만으로 (Cinzel tracking 0.15) | 이름은 **프레임 폭**에 맞춰 조판됐지 **나라 폭**에 맞춰진 적이 없었다. 356 px 낱말 아래의 프랑스는 219–280 px | **`labels_v2.band_span`**: 글자 줄마다 폴리곤을 얇은 띠로 잘라 얻은 경도 구간의 **교집합**(= 모든 줄에서 국경 안인 구간)의 폭·중심. `comp` 국가 라벨은 이 폭에 맞춰 **tracking 먼저**(0.145→0.045, `LABEL_FIT_TRACK`), 그래도 넘치면 크기를 줄인다(저작 잉크의 0.62 하한). 두 번째 패스가 줄어든 글자의 줄 높이로 다시 재서 크기를 되찾는다(`GERMANY` 151→214 px). 잉크가 cream↔dark 로 바뀔 때도 `fit_w` 를 그대로 넘겨 **다시 커지지 않는다**. |
+| `44.6 s` `AMAPÁ` 하구 수면 위 반투명 색종이 직선 블록 | 폴리곤은 **정치 경계**로 그려지고, 강 하구는 국가 폴리곤 안쪽이다. NE 랜드마크도 같은 폴리곤에서 뽑아 둘 다 "육지"라고 말한다. **실측**: 현재 카메라에서는 fill 이 이미 해안을 따라간다(프레임 안 fill 픽셀 중 바다·강 위 = 44.6 s Amapá 919/438,916 = 0.21 %, Guyane 0.13 %, 49.4 s 0.09 %, 32.4 s 0.12 %). 12:30 v3 렌더(이전 카메라)에서 보인 직선 블록은 지금 프레임에 재현되지 않는다 | **`comp._land_clip` + `_fill_water_mask`**: 그래도 규칙으로 못 박는다 — fill 본체·hatch·외곽선·halo 를 플레이트의 랜드마스크로 자르고, **안쪽 강물은 등급이 칠한 파랑**으로 따로 걸러(`land & ~water`, 1 px 오프닝) 하천·하구 수면에는 색이 앉지 않게 했다. 외곽선은 마스크를 1 px 확장해 잘라 해안선이 반투명으로 깎이지 않는다(확장 없이는 해안선 21,000 px 이 반투명으로 바뀌었다). 마스크가 프레임을 안 덮는 경우(랜드 비율 0)는 건드리지 않는다. |
+| `Belgium` 라벨이 fill 경계에 걸쳐 명암이 애매 | `_box_lum` 중앙값 하나로 크림/다크를 골랐고, 스토리가 저작한 `col: [255,255,255]` 는 **적응 자체를 막았다** | **`comp._ink_for`**: 두 잉크를 **최악의 지면**으로 채점(크림=가장 밝은 patch, 다크=가장 어두운 patch)해 고르고, 지면 폭이 0.30 넘게 벌어지면(`_seat`) 그림자 한 겹을 더 얹는다. `_ink_free` — 순백 저작색은 "기본 잉크"로 보고 적응을 허용하며, 금색·네이비 같은 실제 색 지정은 그대로 존중. |
+| 한 비트에 이름이 3개 이상이면 **같은 프레임에 없는 이름까지** 잘렸다 | `pass_density` 가 비트 단위로 상위 2개만 남겼다 (`Switzerland` 가 혼자 있는 구간에서도 사라짐) | 시간축 기준으로 바꿨다: 이름이 **실제로 겹치는 순간**에만 약한 쪽을(그 이름의 수명 전체에 걸쳐) 덜어낸다. `reading_names_it` 판정도 컬된 읽기는 세지 않는다. |
+
+### 검증 (2026-11-19, 70초 풀렌더 · delivered file)
+* `france_brazil_border` **95/99** — 실패 4: 기존 `PAUSE_BAND`(음성 자체 0.946 s)·`PROP_DENSITY`(프롭 0개), `PLATE_RES`(37.5/55.5/56.0 s 0.43–0.51, 16차 카메라 곡선에서 넘어온 경계값), `EMPTY_FRAME`(10.75 s 1.25 s — 헤더를 지운 b03 도입부; 카메라가 11.8 s에야 벨기에에 도착해 이름을 앉힐 자리가 없다. 다음 손질: b03 카메라 도착을 10.6 s로).
+* `text_overlap` 2,100프레임 최대 **0.0**.
+* 회귀(같은 게이트): `uk` TEXT_ON_LAND **FAIL→PASS**, LABEL_COLLIDE 는 HEAD 와 같은 1건(`Scotland`×`Edinburgh`). `chile_long_thin_remake` LABEL_COLLIDE **FAIL→PASS**(PERU×ANTOFAGASTA 해소). `greenland_remake` FIRST_FRAME **PASS 유지**(크기 하한 추가 후), TEXT_DWELL 은 2개 라벨이 1.13 s(<1.30)로 새로 짧아졌다.

@@ -88,6 +88,12 @@ def pass_number_clear(story, tl, log):
                     continue
                 if ov.get("pin"):          # author says: this exact spot
                     continue
+                try:
+                    import comp as _c
+                    if _c.is_header(ov):     # the header's seat is the design
+                        continue
+                except Exception:                                 # noqa: BLE001
+                    pass
                 a = tb["t0"] + float(ov.get("a", 0))
                 z = tb["t0"] + float(ov.get("b", a - tb["t0"] + 2.0))
                 ts = [a + (z - a) * f for f in (0.04, 0.2, 0.4, 0.6, 0.8, 0.96)]

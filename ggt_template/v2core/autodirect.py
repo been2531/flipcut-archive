@@ -342,6 +342,178 @@ def pass_event_gap(story, tl, log, limit=2.40, rounds=8):
             return
 
 
+MAX_NAMES = 2            # names on one frame: 지형 + 핵심 지명 1-2개
+
+
+def pass_density(story, tl, log):
+    """One reading, at most two names.
+
+    2026-11-19 (user direction): the frame is a map with a highlight and one or
+    two names on it, not a labelled atlas. The Europe hook carried France,
+    Germany, Belgium *and* Spain at once, and the bridge shot wrote two town
+    names plus `THE BRIDGE` — every extra word is a thing the eye has to sort
+    before it reaches the border the shot is about.
+
+    For each beat's window the names are ranked:
+
+      * a name of a region the episode is about (comp.subjects_of) — the subject
+        itself, +6
+      * a free feature with no region (a river, a strait, a bridge, an ocean) —
+        the beat's own subject in most shots, +3
+      * any other country/region the shot merely passes over — +1
+      * a capital — -2 (a dot and a name for a town nobody is talking about is
+        the first thing to go)
+
+    The best two stay; the rest are culled for their whole window. A reading
+    (number / display / chip / wordmark) is not a name and is never counted.
+    """
+    try:
+        import comp
+    except Exception as e:                                        # noqa: BLE001
+        log.append({"rule": "density:skipped", "why": str(e)[:120]})
+        return
+    try:
+        subjects = {str(x).split("|")[-1].lower() for x in (comp.subjects_of(story) or [])}
+    except Exception:                                             # noqa: BLE001
+        subjects = set()
+    culled = 0
+    for bi, (b, tb) in enumerate(zip(story.get("beats") or [], tl.get("beats") or [])):
+        # a reading already names its subject: `620 km / BELGIUM` over a second
+        # `BELGIUM` label is the same word twice on one frame
+        named = set()
+        for ov in b.get("overlays") or []:
+            if ov.get("_culled"):
+                continue
+            if ov.get("kind") in ("number", "display", "chip", "wordmark"):
+                for key in ("sub", "sub2"):
+                    v = " ".join(str(ov.get(key) or "").split()).lower()
+                    if v:
+                        named.add(v)
+        names = []
+        for i, ov in enumerate(b.get("overlays") or []):
+            if ov.get("kind") not in ("label", "capital") or ov.get("_culled"):
+                continue
+            reg = str(ov.get("region") or "")
+            last = reg.split("|")[-1] if reg else ""
+            txt = " ".join(str(ov.get("text") or "").split())
+            if not txt:
+                continue
+            score = 0
+            if last and last.lower() in subjects:
+                score += 6
+            elif reg:
+                score += 1
+            else:
+                score += 3
+            if txt.lower() in subjects:
+                score += 2
+            if ov.get("kind") == "capital":
+                score -= 2
+            if txt.lower() in named:
+                ov["_culled"] = True
+                culled += 1
+                log.append({"rule": "density:reading_names_it", "beat": b.get("id"),
+                            "text": txt})
+                continue
+            a = tb["t0"] + float(ov.get("a") or 0)
+            z = tb["t0"] + float(ov.get("b") if ov.get("b") is not None
+                                 else (tb["t1"] - tb["t0"]))
+            names.append((score, -a, i, ov, txt, a, z))
+        if len(names) <= MAX_NAMES:
+            continue
+        names.sort(reverse=True)
+        # The cap is per *frame*, not per beat: three names that never share a
+        # frame are three readable shots, not a crowded one. (The old pass cut
+        # everything past the best two of the beat, so `Switzerland` — alone on
+        # screen in its own part of the beat — lost its name.) The weakest name
+        # present at a crowded moment goes for its whole life, never for part
+        # of it: a name that drops out and returns is a flicker, not a cut.
+        alive = list(names)
+        changed = True
+        while changed and len(alive) > MAX_NAMES:
+            changed = False
+            ts = sorted({round(n[5], 3) for n in alive} | {round(n[6], 3) for n in alive})
+            for t in ts:
+                act = [n for n in alive if n[5] - 1e-6 <= t <= n[6]]
+                if len(act) <= MAX_NAMES:
+                    continue
+                act.sort(key=lambda n: (n[0], n[1]))     # weakest first
+                for n in act:
+                    # a name carried from the previous frame (a hold) keeps its
+                    # seat: dropping it mid-life is a flicker, not a simplification
+                    if n[3].get("enter") == "hold" or n[3].get("persist"):
+                        continue
+                    n[3]["_culled"] = True
+                    alive.remove(n)
+                    culled += 1
+                    log.append({"rule": "density:name", "beat": b.get("id"), "text": n[4],
+                                "score": n[0], "at": round(t, 2),
+                                "kept": [m[4] for m in alive if m[5] <= t <= m[6]]})
+                    changed = True
+                    break
+    log.append({"rule": "density", "names_culled": culled, "max_names": MAX_NAMES})
+
+
+def pass_header_dedupe(story, tl, log):
+    """A header that only repeats the map is not a reading — it is a second label.
+
+    2026-11-19 (user, 16:10 and 17:46): the top of the frame carried `623 km /
+    SPAIN` while the Pyrenees line already measured `623 km` and the map already
+    wrote `Spain` on Spain, and `620 km / BELGIUM` sat above a `Belgium` that was
+    on the same frame. A reading earns its place at the top by saying something
+    the map does not — a year it cannot know (`1900 / THE ARBITRATION`), a
+    distance off the frame (`7,080 km TO PARIS`), a claim about a shape that
+    carries no number (`730 km / THE LONGEST BORDER`).
+
+    A top-band reading is a duplicate when its kicker names a place the beat
+    already names on the map (a `label` / `capital` of that region, or a fill of
+    it), or when it has no kicker and its figure is already measured on a line.
+    Both halves are checked: `730 km` twice with a kicker that says `THE LONGEST
+    BORDER` is a fact, not a duplicate.
+    """
+    culled = 0
+    for b, tb in zip(story.get("beats") or [], tl.get("beats") or []):
+        names, regions, figures = set(), set(), set()
+        for ov in b.get("overlays") or []:
+            if ov.get("_culled"):
+                continue
+            kind = ov.get("kind")
+            txt = _norm(" ".join(str(ov.get("text") or "").split()))
+            if kind in ("label", "capital") and txt:
+                names.add(txt)
+                reg = str(ov.get("region") or "")
+                if reg:
+                    regions.add(_norm(reg.split("|")[-1]))
+            elif kind == "measure" and txt:
+                figures.add(txt)
+        for f in (b.get("plate") or {}).get("fills") or []:
+            if f.get("region"):
+                regions.add(_norm(str(f["region"]).split("|")[-1]))
+        for ov in b.get("overlays") or []:
+            if ov.get("_culled") or ov.get("kind") not in ("number", "chip"):
+                continue
+            pos = ov.get("pos") or [0.5, 1.0]
+            try:
+                if float(pos[1]) >= 0.34:          # not the top band: not a header
+                    continue
+            except (TypeError, ValueError, IndexError):
+                continue
+            txt = _norm(" ".join(str(ov.get("text") or "").split()))
+            sub = _norm(" ".join(str(ov.get("sub") or "").split()))
+            known_name = bool(sub) and (sub in names or sub in regions)
+            bare_figure = bool(txt) and txt in figures and not sub
+            if not (known_name or bare_figure):
+                continue
+            ov["_culled"] = True
+            culled += 1
+            log.append({"rule": "header:duplicate", "beat": b.get("id"),
+                        "text": " / ".join(x for x in (str(ov.get("text") or ""),
+                                                      str(ov.get("sub") or "")) if x),
+                        "why": "the map already names it" if known_name else "the line already measures it"})
+    if culled:
+        log.append({"rule": "header", "culled": culled})
+
+
 def pass_label_dedupe(story, tl, log):
     """One name, one frame: no frame shows the same word (or the same place twice).
 
@@ -1712,6 +1884,11 @@ def compile_story(story, tl):
         stage.compile_stage_pre(s, tl, log)
     if cfg.get("numbers", True):
         pass_number_context(s, tl, log)
+    if cfg.get("headers", True):
+        # Before the gap / stage passes: a beat whose opening was carried by a
+        # duplicate header must look bare to them, so they can carry its opening
+        # with something the map does not already say.
+        pass_header_dedupe(s, tl, log)
     if cfg.get("crowds", True):
         pass_crowd_handoff(s, tl, log)
     if cfg.get("cover", True):
@@ -1776,6 +1953,8 @@ def compile_story(story, tl):
         pass_first_frame(s, tl, log)
     if cfg.get("label_dedupe", True):
         pass_label_dedupe(s, tl, log)
+    if cfg.get("density", True):
+        pass_density(s, tl, log)
     # A pass that runs mid-compile (stage.no_empty asks the planner where the
     # frame is bare) leaves comp._PLAN built from a half-compiled story. The
     # objects are mutated in place, so the identity check would happily reuse it:

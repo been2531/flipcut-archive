@@ -126,6 +126,44 @@ def sites(name, n=44):
     return out
 
 
+def band_span(name, lat, cam, hh_deg, rows=5):
+    """Widest span the region offers across every row a name will cover.
+
+    A country name is set to the width of the country, not to the width of the
+    frame: `FRANCE` was drawn 356 px wide over a France that was 380 px wide at
+    the 1.2 s framing, so the open Cinzel tracking pushed the leading `F` out
+    into the Bay of Biscay. This is the measurement that fixes it.
+
+    For each row of the text block the polygon's own rings give a longitude
+    interval; the *intersection* of those intervals is the stretch that is
+    inside the country on every row (Brittany bulges west at 48 N, the Alps
+    reach east at 45 N, and a word has to live in both). Returns
+    `(width_px, centre_lon)` — the width the word may take, and the middle of
+    that stretch, which is where it must be centred — or None when the region
+    is not in the atlas.
+    """
+    g = main_mass(name)
+    if g is None or g.is_empty:
+        return None
+    kx = max(1e-6, float(getattr(cam, "kx", None) or cam.k))
+    px_per_deg = MERC_DEG / kx
+    lo, hi = None, None
+    for i in range(max(1, int(rows))):
+        f = i / float(max(1, int(rows) - 1))
+        la = float(lat) - hh_deg + 2.0 * hh_deg * f
+        try:
+            cut = g.intersection(sbox(-180.0, la - 0.015, 180.0, la + 0.015))
+        except Exception:                                         # noqa: BLE001
+            continue
+        if cut.is_empty:
+            return None
+        lo = cut.bounds[0] if lo is None else max(lo, cut.bounds[0])
+        hi = cut.bounds[2] if hi is None else min(hi, cut.bounds[2])
+    if lo is None or hi is None or hi <= lo:
+        return None
+    return (hi - lo) * px_per_deg, 0.5 * (lo + hi)
+
+
 def box_geo(spr, cam):
     """Label box half-size in degrees for this camera.
 
