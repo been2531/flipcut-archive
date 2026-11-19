@@ -97,10 +97,8 @@ def main_mass(name):
     return max(g.geoms, key=lambda p: p.area)
 
 
-@lru_cache(maxsize=128)
-def sites(name, n=44):
-    """Candidate label anchors, best (deepest interior) first."""
-    g = main_mass(name)
+def _sites_of(g, n=44):
+    """Candidate anchors of one polygon, best (deepest interior) first."""
     if g is None or g.is_empty:
         return []
     try:
@@ -123,6 +121,61 @@ def sites(name, n=44):
     cand.sort(reverse=True)
     for _, x, y in cand[:n]:
         out.append((x, y))
+    return out
+
+
+@lru_cache(maxsize=128)
+def sites(name, n=44):
+    """Candidate label anchors, best (deepest interior) first."""
+    return _sites_of(main_mass(name), n)
+
+
+_VISIBLE = {}
+
+
+def frame_lonlat(cam):
+    """(lon0, lat0, lon1, lat1) of the frame this camera draws."""
+    lon0, lat1 = unproject(cam, 0, 0)
+    lon1, lat0 = unproject(cam, 1080, 1920)
+    return lon0, lat0, lon1, lat1
+
+
+def visible_sites(name, cam, n=20):
+    """Seats inside the part of a region the camera is *looking at*.
+
+    2026-11-19 (france_brazil 67-70 s): the closing cut is a close-up of the
+    Guiana shield and the only part of Brazil on the frame is Amapá. `Brazil`
+    was seated at the country's pole of inaccessibility — central Brazil, eleven
+    degrees west and two frames off the map — so the name vanished while the
+    line said "It is with Brazil". The seat has to come from the visible part of
+    the polygon, not from the middle of the whole country.
+    """
+    g = polygon(name)
+    if g is None or g.is_empty:
+        return []
+    key = (name, round(float(cam.lon), 3), round(float(cam.lat), 3),
+           round(float(cam.hd), 4))
+    hit = _VISIBLE.get(key)
+    if hit is not None:
+        return hit
+    lon0, lat0, lon1, lat1 = frame_lonlat(cam)
+    try:
+        clip = g.intersection(sbox(lon0 - 0.1, lat0 - 0.1, lon1 + 0.1, lat1 + 0.1))
+    except Exception:                                             # noqa: BLE001
+        clip = None
+    parts = []
+    if clip is not None and not clip.is_empty:
+        parts = [p for p in getattr(clip, "geoms", [clip]) if p.geom_type == "Polygon"
+                 and p.area > 1e-6]
+    parts.sort(key=lambda p: -p.area)
+    out = []
+    for p in parts[:2]:
+        out.extend(_sites_of(p, 8))
+    # a seat that is not even on the frame is not a seat
+    out = [(x, y) for x, y in out if lon0 <= x <= lon1 and lat0 <= y <= lat1]
+    if len(_VISIBLE) > 512:
+        _VISIBLE.clear()
+    _VISIBLE[key] = out
     return out
 
 

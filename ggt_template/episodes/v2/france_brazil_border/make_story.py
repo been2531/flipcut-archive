@@ -35,6 +35,8 @@ PLAN = 4.45
 
 BLUE = "#2E5AAC"
 CREAM = "#EDE3C8"
+GERMANY = "#C0705A"          # a copper of its own: cream France, ochre Spain,
+                             # gold Belgium, pale blue Switzerland
 SAND = "#D9A356"
 GOLD = "#E8C25A"
 GREEN = "#4E9B57"
@@ -60,13 +62,20 @@ def measure(pts, text, note, a=0.35, b=4.0, **kw):
     return d
 
 
-def beat(bid, role, say, caps, cam, overlays=None, plate=None, extra=None):
-    """`say` is authored with | between clauses; the voice gets one clean sentence."""
+def beat(bid, role, say, caps, cam, overlays=None, plate=None, extra=None,
+         arrive_lead=None):
+    """`say` is authored with | between clauses; the voice gets one clean sentence.
+
+    `arrive_lead` is when the beat's first camera key is reached, in seconds
+    after the beat's first cue (default 0.95, `autodirect.pass_say_sync`).
+    """
     parts = [p.strip() for p in say.split("|")]
     assert len(parts) == len(caps), (bid, len(parts), len(caps))
     b = {"id": bid, "role": role, "say": " ".join(parts),
          "clauses": [{"say": s, "cap": c} for s, c in zip(parts, caps)],
          "cam": {"moves": cam}}
+    if arrive_lead is not None:
+        b["cam"]["arrive_lead"] = arrive_lead
     if overlays:
         b["overlays"] = overlays
     if plate:
@@ -108,7 +117,12 @@ beats = [
          ],
          plate={"state": "sat", "fills": [
              {"region": "France", "col": CREAM, "a": 0.25, "b": 6.6, "alpha": 0.42,
-              "ease": 0.8, "why": "the country the hook names"}]}),
+              "ease": 0.8, "why": "the country the hook names"},
+             # The hook asks `Germany? Spain?`: a country the line names while the
+             # map writes its name is lit, like every other country on the plate
+             # (2026-11-19, user: 독일도 프랑스처럼 경계선·색상이 들어가야).
+             {"region": "Germany", "col": GERMANY, "a": 0.35, "b": 4.4, "alpha": 0.40,
+              "ease": 0.7, "why": "Germany, named in the hook's last line"}]}),
 
     beat("b02_spain", "setup",
          "Start in the south. |Spain, along the Pyrenees. |Six hundred and twenty-three kilometres.",
@@ -133,7 +147,10 @@ beats = [
          "Belgium is close behind, at six hundred and twenty, |and Switzerland and Germany come up short.",
          ["Belgium is close behind",
           "Switzerland and Germany come up short"],
+         # arrive_lead: the Belgian coast is reached 0.45 s into the cut, not
+         # 0.95 s — the beat used to open on 1.25 s of bare plate (EMPTY_FRAME)
          [[1.7, 4.6, 50.4, 6.6], [3.4, 8.4, 47.2, 6.2]],
+         arrive_lead=0.45,
          overlays=[
              number("620 km", "BELGIUM", a=0.5, b=2.2, pos=[0.5, 0.18]),
              label("Belgium", region="Belgium", a=0.2, b=2.4),
@@ -208,8 +225,9 @@ beats = [
          ["Seven hundred and thirty kilometres", "France's longest border"],
          [[2.3, -53.1, 3.4, 8.6]],
          overlays=[
-             {"kind": "route", "id": "border", "pts": B_FULL, "col": [255, 255, 255],
-              "w": 0.0065, "a": -1.0, "b": 4.8},
+             # 2026-11-19: no white route under the measure — both drew the same
+             # polyline, so the border read as a white ribbon with a glow. The
+             # measure *is* the line (one stroke, one colour: comp.MEASURE_*).
              measure(B_FULL[::-1], "730 km",
                      "the France–Brazil border is 730.4 km traced (303.2 km watershed + "
                      "427.2 km Oyapock); this polyline is the boundary simplified, 636 km "
@@ -225,8 +243,7 @@ beats = [
          overlays=[
              {"kind": "route", "id": "hill", "pts": B_HILL, "col": [150, 156, 162],
               "w": 0.0040, "thin": True, "a": -1.0, "b": 4.4},
-             {"kind": "route", "id": "river", "pts": B_RIVER, "col": RIVER_COL,
-              "w": 0.0085, "reveal": 0.0, "a": -1.0, "b": 4.4},
+             # the river leg is drawn by its measure (RIVER_COL core), not twice
              measure(B_RIVER[::-1], "427 km",
                      "427.2 km of the border runs down the Oyapock; the drawn river leg is "
                      "389 km because the polyline drops its meanders", w=0.0055,
@@ -241,14 +258,13 @@ beats = [
          overlays=[
              {"kind": "route", "id": "river", "pts": B_RIVER, "col": [120, 150, 160],
               "w": 0.0040, "thin": True, "a": -1.0, "b": 4.5},
-             {"kind": "route", "id": "hill", "pts": B_HILL, "col": HILL_COL,
-              "w": 0.0085, "reveal": 0.0, "a": -1.0, "b": 4.5},
+             # the watershed leg is drawn by its measure (HILL_COL core), not twice
              measure(B_HILL[::-1], "303 km",
                      "303.2 km of the border follows the watershed line along the Tumuc-Humac; "
                      "the drawn leg is 247 km of simplified course", w=0.0055,
                      col=HILL_COL),
              number("303 km", "THE WATERSHED", a=0.4, b=4.3),
-             label("TUMUC-HUMAC", pos=[0.5, 0.3], a=1.0, b=4.6, fs=0.7),
+             label("TUMUC-HUMAC", pos=[0.5, 0.52], a=1.0, b=4.6, fs=0.7),
          ]),
 
     beat("b11_1900", "turn",
@@ -327,13 +343,17 @@ beats = [
           "It is with Brazil", "Seven hundred and thirty kilometres"],
          [[1.3, -52.6, 3.6, 9.5], [3.7, -53.1, 3.4, 7.6]],
          overlays=[
-             {"kind": "route", "id": "border", "pts": B_FULL, "col": [255, 255, 255],
-              "w": 0.0065, "a": -1.0, "b": 5.0},
              measure(B_FULL[::-1], "730 km",
                      "730.4 km traced; the drawn polyline spans 636 km"),
              number("730 km", "BRAZIL", a=0.5, b=4.8),
              label("Brazil", pos=[0.72, 0.44], a=0.3, b=5.0, fs=0.85),
-         ]),
+         ],
+         plate={"fills": [
+             # the Brazilian side of the border, in the same blue Amapá wore at
+             # 44 s — the closing cut talks about Brazil, so Brazil is lit
+             {"region": "Brazil|Amapá", "col": "#2E5AAC", "a": 0.30, "b": 6.7,
+              "alpha": 0.30, "ease": 0.6,
+              "why": "the Brazilian territory the border runs into"}]}),
 ]
 
 story = {

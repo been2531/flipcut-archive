@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 import re
 import unicodedata
 from pathlib import Path
@@ -342,7 +343,9 @@ def pass_event_gap(story, tl, log, limit=2.40, rounds=8):
             return
 
 
-MAX_NAMES = 2            # names on one frame: 지형 + 핵심 지명 1-2개
+# names on one frame: 지형 + 핵심 지명 1-2개
+MAX_NAMES = 2
+DENSITY_CROWD_S = 0.50      # a crowd shorter than this is a handoff, not a crowd
 
 
 def pass_density(story, tl, log):
@@ -428,6 +431,20 @@ def pass_density(story, tl, log):
         # screen in its own part of the beat — lost its name.) The weakest name
         # present at a crowded moment goes for its whole life, never for part
         # of it: a name that drops out and returns is a flicker, not a cut.
+        def _crowd_s(alive, t):
+            """How long the crowd around t lasts (a 0.1 s scan each way)."""
+            if len([n for n in alive if n[5] - 1e-6 <= t <= n[6]]) <= MAX_NAMES:
+                return 0.0
+            lo = t
+            while lo > min(n[5] for n in alive) and \
+                    len([n for n in alive if n[5] - 1e-6 <= lo - 0.1 <= n[6]]) > MAX_NAMES:
+                lo -= 0.1
+            hi = t
+            while hi < max(n[6] for n in alive) and \
+                    len([n for n in alive if n[5] - 1e-6 <= hi + 0.1 <= n[6]]) > MAX_NAMES:
+                hi += 0.1
+            return hi - lo
+
         alive = list(names)
         changed = True
         while changed and len(alive) > MAX_NAMES:
@@ -436,6 +453,13 @@ def pass_density(story, tl, log):
             for t in ts:
                 act = [n for n in alive if n[5] - 1e-6 <= t <= n[6]]
                 if len(act) <= MAX_NAMES:
+                    continue
+                # 2026-11-19: a third name that is only handing over (a tenth of a
+                # second of overlap between `Belgium` and `Switzerland`/`Germany`)
+                # is not a crowded frame — dropping it culled the name for its
+                # whole window, so `Belgium is close behind` played unlabelled and
+                # `Germany` never appeared under `Germany? Spain?`.
+                if _crowd_s(alive, t) < DENSITY_CROWD_S:
                     continue
                 act.sort(key=lambda n: (n[0], n[1]))     # weakest first
                 for n in act:
@@ -502,7 +526,28 @@ def pass_header_dedupe(story, tl, log):
             sub = _norm(" ".join(str(ov.get("sub") or "").split()))
             known_name = bool(sub) and (sub in names or sub in regions)
             bare_figure = bool(txt) and txt in figures and not sub
-            if not (known_name or bare_figure):
+            measured = bool(txt) and txt in figures
+            if not (known_name or bare_figure or measured):
+                continue
+            if measured and not known_name and sub:
+                # 2026-11-19 (user, 19:20): a figure the line already measures
+                # does not get a second, bigger copy at the top — even when its
+                # kicker is a fact. `730 km / THE LONGEST BORDER` sat over a
+                # 730 km line and read as two different numbers fighting. The
+                # fact survives as a chip (`THE LONGEST BORDER`) and the figure
+                # stays on the line, where it measures something.
+                ov["kind"] = "chip"
+                ov["text"] = str(ov.get("sub") or "")
+                # a kicker's own size, not the figure's: `THE LONGEST BORDER`
+                # at 0.052 H is 1350 px wide
+                ov["size_h"] = 0.028
+                ov.pop("sub", None)
+                ov.pop("count", None)
+                ov.pop("fmt", None)
+                ov.pop("unit", None)
+                log.append({"rule": "header:fact", "beat": b.get("id"),
+                            "text": str(ov.get("text") or ""),
+                            "why": "the line already measures the figure; the kicker keeps the fact"})
                 continue
             ov["_culled"] = True
             culled += 1
@@ -1736,7 +1781,31 @@ def pass_say_sync(story, tl, log, lead=0.95):
         if cue is None:
             continue
         t_arr = tb["t0"] + float(moves[0][0])
-        target = cue["t0"] + lead
+        # A beat may ask to be there sooner: b03's `Belgium is close behind`
+        # arrives at 0.45 s so the cut does not open on 1.25 s of bare plate
+        # (EMPTY_FRAME, 10.75 s).
+        asked = (b.get("cam") or {}).get("arrive_lead")
+        beat_lead = float(asked or lead)
+        target = cue["t0"] + beat_lead
+        if asked is not None:
+            # an authored arrival is not a judgement call: the beat says when
+            # its first composition is on. (The framing floor widens b03's shot
+            # enough that `visible_region` already sees Belgium from the cut, so
+            # the `new place` test below stopped pulling the move in.)
+            new_t = max(tb["t0"] + 0.20, target)
+            prev = max([k for k in keys if k < t_arr - 1e-6], default=None)
+            if prev is not None and new_t - prev > 3.10:
+                new_t = prev + 3.10
+            if t_arr - new_t >= 0.20:
+                new = round(new_t - tb["t0"], 3)
+                shift = float(moves[0][0]) - new
+                log.append({"rule": "say:camera", "beat": b.get("id"), "cue": cue["cap"][:34],
+                            "arrive_from": round(t_arr, 2), "arrive_to": round(new_t, 2),
+                            "move0_from": moves[0][0], "move0_to": new, "why": "authored arrive_lead"})
+                moves[0] = [new] + list(moves[0][1:])
+                for m in moves[1:]:
+                    m[0] = round(max(0.15, float(m[0]) - shift), 3)
+            continue
         if t_arr <= target + 0.15 or t_arr <= tb["t0"] + 0.2:
             continue
         new_place, wide = False, False
@@ -1772,13 +1841,31 @@ def pass_say_sync(story, tl, log, lead=0.95):
                 m[0] = round(max(0.15, float(m[0]) - shift), 3)
 
 
+def _covers(have, reg):
+    """Is `reg` already lit by a fill — exactly, or as part of another ring?
+
+    `Brazil|Amapá` is Brazil, and a beat that already lights Amapá does not need
+    a second fill for the whole country (it would repaint the same coast twice).
+    """
+    if reg in have:
+        return True
+    return any(h.split("|")[0] == reg for h in have)
+
+
 def pass_named_lit(story, tl, log):
-    """Two countries in one sentence: both are lit, not just the first.
+    """A country the line names and the map writes is a country that is lit.
 
     2026-11-19 (france_brazil 13-15 s): `Switzerland and Germany come up short`
     filled Switzerland and left Germany — named in the same breath and labelled
-    on the frame — unlit. When a cue names two or more regions and each has a
-    label on screen, each gets the episode's own colour for that region.
+    on the frame — unlit. The rule then only fired for *two* names in one
+    sentence with one of them already lit, which still left `Germany? Spain?`
+    (1-4.5 s) and `It is with Brazil` (67-70 s) showing a bare name on bare land
+    while every other border country carried a fill and an outline (user, 19:35:
+    "독일도 국가명 띄워놨으면 프랑스처럼 경계면 선으로 되어있고 색상 들어가야 하는거 아니였을까?").
+
+    Now: every region a cue names, that the map already writes a name for on
+    that frame, gets the episode's own colour for that region for the length of
+    the cue — the same fill + outline every other country on the plate has.
     """
     import comp
     import gv2
@@ -1789,7 +1876,7 @@ def pass_named_lit(story, tl, log):
         cam = None
     for c in comp.caption_cues(tl):
         regs = named_regions(c["cap"], voc)
-        if len(regs) < 2:
+        if not regs:
             continue
         tb = tl["beats"][c["beat"]]
         have = set()
@@ -1800,37 +1887,293 @@ def pass_named_lit(story, tl, log):
                 # end usually stops a few tenths before the cue does
                 ov = max(0.0, min(c["t1"], f1) - max(c["t0"], f0))
                 if ov >= 0.6 * max(0.1, c["t1"] - c["t0"]):
-                    have.add(f.get("region"))
-        # only when the line is already lighting one of the two: a bare `A and B`
-        # does not turn every named country into a tinted country
-        if not (have & set(regs)):
-            continue
+                    have.add(_norm(str(f.get("region") or "")))
         for reg in regs:
-            if reg in have:
+            if _covers(have, _norm(reg)):
                 continue
             if cam is not None and not _region_holds(cam, reg, c["t0"], c["t1"], need=0.6):
                 continue
+            # only a region the map is already naming: a fill without a name is
+            # ground, and a cue that merely mentions a country does not tint it
             lab = None
-            for b2 in story["beats"]:
+            for b2, tb2 in zip(story["beats"], tl["beats"]):
                 for ov in b2.get("overlays") or []:
-                    if ov.get("kind") != "label" or ov.get("pos"):
+                    if ov.get("kind") not in ("label", "capital") or ov.get("_culled"):
                         continue
-                    if _norm(str(ov.get("region") or "")) == _norm(reg) or \
-                            _norm(str(ov.get("text") or "")) == _norm(reg):
-                        lab = ov
-                        break
+                    if _norm(str(ov.get("region") or "")) != _norm(reg) and \
+                            _norm(str(ov.get("text") or "")) != _norm(reg):
+                        continue
+                    a2, z2 = comp._frames_of(ov, tb2)
+                    if min(c["t1"], z2) - max(c["t0"], a2) < 0.6 * max(0.1, c["t1"] - c["t0"]):
+                        continue
+                    lab = ov
+                    break
                 if lab is not None:
                     break
             if lab is None:
+                # a country the episode is about, named in the cue and on the
+                # frame, is lit even when its own name lost the density cap:
+                # the caption asks `Spain?` and Spain has to answer
+                if _norm(reg) not in {_norm(str(x)) for x in (story.get("subjects") or [])}:
+                    continue
+                col, al = _fill_col(story, reg)
+                story["beats"][c["beat"]].setdefault("plate", {}).setdefault("fills", []).append(
+                    {"region": reg, "col": col, "alpha": min(al, FILL_ALPHA_MAX),
+                     "a": round(c["t0"] - tb["t0"] - 0.10, 3),
+                     "b": round(c["t1"] - tb["t0"] + 0.22, 3),
+                     "ease": 0.45, "why": "named in the line, on the frame",
+                     "auto": "say:lit"})
+                have.add(_norm(reg))
+                log.append({"rule": "say:lit", "region": reg, "cue": c["cap"][:34],
+                            "label": None})
                 continue
             col, al = _fill_col(story, reg)
+            # The fill runs with the *name* on the frame, not with the sentence
+            # alone: `GERMANY` stands in the hook from 0.64 s while the cue that
+            # names Germany only starts at 3.19 s, and a name on bare land for
+            # two and a half seconds is the gap this pass is about.
+            la, lz = comp._frames_of(lab, tb)
+            a0 = min(c["t0"], la) if la else c["t0"]
+            z0 = max(c["t1"], lz) if lz is not None else c["t1"]
+            a0 = max(a0, tb["t0"] - 0.30)
+            z0 = min(z0, tb["t1"] + 0.60)
             f = {"region": reg, "col": col, "alpha": min(al, FILL_ALPHA_MAX),
-                 "a": round(c["t0"] - tb["t0"] - 0.10, 3),
-                 "b": round(c["t1"] - tb["t0"] + 0.22, 3),
-                 "ease": 0.45, "why": "named in the line beside another country",
+                 "a": round(a0 - tb["t0"] - 0.10, 3),
+                 "b": round(z0 - tb["t0"] + 0.22, 3),
+                 "ease": 0.45, "why": "named in the line under its own label",
                  "auto": "say:lit"}
             story["beats"][c["beat"]].setdefault("plate", {}).setdefault("fills", []).append(f)
+            have.add(_norm(reg))
             log.append({"rule": "say:lit", "region": reg, "cue": c["cap"][:34]})
+
+
+# --------------------------------------------------------------- frame fit
+# 2026-11-19 (user, 19:48): "너무 줌이 되서 국가 경계선과 색상 들어가있는데 그게 짤려보이는
+# 경우도 있네" — at 6-10 s (Spain), 13.5-15 s (Germany / Switzerland) and 44.6 s
+# (Amapá) the beat's own country was filled and outlined, and the frame cut both
+# the outline and the colour in half at the edge. A close-up of a bridge or a
+# point is another thing; a beat that shows a country, a territory or a border
+# has to show it whole.
+#
+# So a beat's camera gets a floor: `hd` is never tighter than the field that
+# holds the subject polygon's bounding box inside the *available* frame — the
+# top 15 % kept for the header and the bottom 22 % for the caption are not part
+# of the composition. The floor is measured on the real projection, one key at a
+# time, and only raises `hd` (it never zooms a beat in), and the key's centre is
+# nudged only as far as the box needs to get inside.
+FRAME_TOP = 0.15             # share of H the header band owns
+FRAME_BOTTOM = 0.22          # share of H the caption band owns
+FIT_MARGIN = 1.06            # a little air around the subject's bbox
+FIT_MIN_DEG = 1.10           # a region smaller than this is a point, not a territory
+FIT_MAX_HD = 40.0            # beyond this the plate is a continent, not a subject
+FIT_POINT_HD = 2.2           # a beat tighter than this is a point, not a territory
+FIT_MAX_SHIFT = 0.34         # a key may be re-centred by at most this share of the frame
+FIT_SPAN = 0.20              # a fitted beat opens this much wider than the floor and
+                             # pushes in to it: the shot keeps a move (>=0.13 H of
+                             # zoom, `camera_burst.ACCEPT_M`) instead of freezing
+
+
+def _region_frame_bbox(region, cam):
+    """Bounding box of the piece of `region` the camera is looking at.
+
+    A country is not always one piece on the plate: `France` is the metropolis
+    *and* Guyane, so the bbox of the whole feature is 160 degrees wide and can
+    never be framed. The piece with the largest share inside the frame is the
+    one the beat is about.
+    """
+    import labels_v2
+    from shapely.geometry import box as sbox
+    g = labels_v2.polygon(region)
+    if g is None or g.is_empty:
+        return None
+    lon0, lat0, lon1, lat1 = labels_v2.frame_lonlat(cam)
+    rect = sbox(lon0, lat0, lon1, lat1)
+    parts = [p for p in getattr(g, "geoms", [g]) if p.geom_type == "Polygon" and p.area > 1e-9]
+    if not parts:
+        return None
+    if len(parts) > 1:
+        best = None
+        for p in parts:
+            try:
+                a = p.intersection(rect).area
+            except Exception:                                     # noqa: BLE001
+                a = 0.0
+            if best is None or a > best[0]:
+                best = (a, p)
+        if best is None or best[0] <= 0.0:
+            return None
+        g = best[1]
+    b = g.bounds
+    if (b[2] - b[0] < FIT_MIN_DEG * 0.2) and (b[3] - b[1] < FIT_MIN_DEG * 0.2):
+        return None
+    return b
+
+
+def _fit_hd(bb, cam_at):
+    """The `hd` at which `bb` fits the free part of the frame at this camera."""
+    import gv2
+    from gv2 import H, W
+    c = gv2.Cam(float(cam_at.lon), float(cam_at.lat), 1.0)
+    x0, y0 = c(bb[0], bb[3])
+    x1, y1 = c(bb[2], bb[1])
+    w, h = abs(x1 - x0), abs(y1 - y0)      # pixels at hd = 1°
+    avail_w = W * 0.88
+    avail_h = H * (1.0 - FRAME_TOP - FRAME_BOTTOM)
+    # a box of w px at hd 1 is w/hd px at hd, so the floor is simply w/avail
+    return max(w / avail_w, h / avail_h) * FIT_MARGIN
+
+
+def _centre_for(bb, lon, lat, hd):
+    """Shift a key just enough that `bb` lands inside the free frame.
+
+    The projection's exact scale is not worth deriving twice (the mercator
+    globals differ between the plate and the camera), so the shift is solved
+    from two extra projections: how many pixels one degree of longitude and of
+    latitude buys at this seat, then the offset that moves the box in. Two
+    passes, because `hd` and the latitude change the scale a little.
+    """
+    import gv2
+    from gv2 import H, W
+    left, right = W * 0.06, W * 0.94
+    top, bot = H * FRAME_TOP, H * (1.0 - FRAME_BOTTOM)
+    lon, lat = float(lon), float(lat)
+    for _ in range(2):
+        c = gv2.Cam(lon, lat, float(hd))
+        p0, p1 = c(bb[0], bb[3]), c(bb[2], bb[1])
+        x0, y0, x1, y1 = p0[0], p0[1], p1[0], p1[1]
+        dx = (left - x0) if x0 < left else ((right - x1) if x1 > right else 0.0)
+        dy = (top - y0) if y0 < top else ((bot - y1) if y1 > bot else 0.0)
+        if abs(dx) < 1.0 and abs(dy) < 1.0:
+            break
+        step = 0.5
+        cx = gv2.Cam(lon + step, lat, float(hd))
+        cy = gv2.Cam(lon, lat + step, float(hd))
+        rx = (cx(bb[0], bb[3])[0] - x0) / step          # px per degree lon
+        ry = (cy(bb[0], bb[3])[1] - y0) / step          # px per degree lat
+        dlon = dx / rx if abs(rx) > 1e-6 else 0.0
+        dlat = dy / ry if abs(ry) > 1e-6 else 0.0
+        lim_x = FIT_MAX_SHIFT * W
+        lim_y = FIT_MAX_SHIFT * H
+        lon += max(-lim_x, min(lim_x, dlon))
+        lat += max(-lim_y, min(lim_y, dlat))
+    return lon, lat
+
+
+def pass_frame_fit(story, tl, log):
+    """A country the beat shows is framed whole: `hd` has a floor.
+
+    Runs after every pass that can add a fill (`say:lit`, `cover:fill`,
+    `gap:fill`) and before the passes that seat names on the result, so a label
+    is planned on the camera that is actually drawn.
+    """
+    import comp
+    import gv2
+    import labels_v2
+    voc = vocab(story)
+    try:
+        cam = gv2.build_camera(story, tl)
+    except Exception:                                             # noqa: BLE001
+        return
+    cues = comp.caption_cues(tl)
+    for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
+        moves = (b.get("cam") or {}).get("moves") or []
+        if not moves:
+            continue
+        # a point close-up (a bridge, a launch site) is not a territory
+        if any(ov.get("kind") == "pin" and not ov.get("_culled")
+               for ov in b.get("overlays") or []):
+            continue
+        if min(float(m[3]) for m in moves) <= FIT_POINT_HD:
+            continue
+        fills = [str(f.get("region")) for f in (b.get("plate") or {}).get("fills") or []
+                 if f.get("region")]
+        pool = list(fills)
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") in ("label", "capital") and isinstance(ov.get("region"), str):
+                pool.append(str(ov["region"]))
+        if not pool:
+            continue
+        named = set()
+        for c in cues:
+            if c["beat"] == bi:
+                named |= {_norm(r) for r in named_regions(c["cap"], voc)}
+        for ov in b.get("overlays") or []:
+            if ov.get("_culled") or ov.get("kind") in ("label", "capital"):
+                # a label's own text is not evidence that the beat is *about*
+                # it — it is the thing being framed
+                continue
+            for key in ("text", "sub"):
+                r = labels_v2.resolve(str(ov.get(key) or ""))
+                if r:
+                    named.add(_norm(r))
+
+        # The beat is framed for the country its line *names*. A country that is
+        # merely lit as ground (`France` staying cream while the Pyrenees are
+        # measured, `Suriname` as the neighbour) is not forced into the frame;
+        # a beat whose line names no country at all is left as authored.
+        def _is_named(reg):
+            n = _norm(reg)
+            return n in named or n.split("|")[0] in named
+
+        subjects = [r for r in pool if _is_named(r)]
+        def _cue_at(t):
+            hit = None
+            for c in cues:
+                if c["beat"] != bi:
+                    continue
+                if c["t0"] - 1e-6 <= t <= c["t1"] + 1e-6:
+                    return c
+                if c["t0"] <= t:
+                    hit = c
+            return hit
+
+        did = []
+        pools = []
+        for m in moves:
+            t_key = tb["t0"] + float(m[0])
+            cue = _cue_at(t_key)
+            key_named = {_norm(r) for r in named_regions(cue["cap"], voc)} if cue else set()
+            subs = [r for r in pool
+                    if key_named and (lambda n: n in key_named or n.split("|")[0] in key_named)(_norm(r))] \
+                or subjects
+            boxes = []
+            c = cam.at(t_key)
+            for reg in subs:
+                bb = _region_frame_bbox(reg, c)
+                if bb is None:
+                    continue
+                if _fit_hd(bb, c) > FIT_MAX_HD:
+                    continue
+                boxes.append(bb)
+            if not boxes:
+                continue
+            ub = (min(b[0] for b in boxes), min(b[1] for b in boxes),
+                  max(b[2] for b in boxes), max(b[3] for b in boxes))
+            pools.append((m, ub, c))
+        if not pools:
+            continue
+        # each key is framed for the countries *that clause* names — `Belgium is
+        # close behind` opens on Belgium, `Switzerland and Germany come up short`
+        # pulls out to the pair. One field for the whole beat made the Belgian
+        # moment a map of Europe with a small gold Belgium on it.
+        auth = [float(m[3]) for m in moves]
+        lo_a, hi_a = min(auth), max(auth)
+        for m, ub, c in pools:
+            floor = max(float(m[3]), _fit_hd(ub, c))
+            if floor > FIT_MAX_HD:
+                continue
+            old = float(m[3])
+            rel = ((old - lo_a) / (hi_a - lo_a)) if hi_a - lo_a > 1e-6 else 0.0
+            new_hd = floor * (1.0 + FIT_SPAN * rel)
+            if new_hd <= old + 0.02:
+                continue
+            lon, lat = _centre_for(ub, float(m[1]), float(m[2]), new_hd)
+            did.append([round(old, 1), round(new_hd, 1)])
+            m[1], m[2], m[3] = round(lon, 4), round(lat, 4), round(new_hd, 2)
+        if did:
+            log.append({"rule": "frame:fit", "beat": b.get("id"),
+                        "subjects": sorted({str(s) for s in pool})[:4],
+                        "keys": did})
 
 
 def pass_first_frame(story, tl, log):
@@ -1853,6 +2196,7 @@ def pass_first_frame(story, tl, log):
         if float(f.get("a", 0)) > -0.001:
             f["a"] = round(-t0, 3)
             f["ease"] = 0.0
+            f["wipe"] = 0          # an explicit pop is FILL_EASE's own exception
             watched = True
     first = [ov for ov in (b.get("overlays") or [])
              if ov.get("kind") in ("label", "capital", "number", "chip", "display")
@@ -1904,6 +2248,12 @@ def compile_story(story, tl):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # ggt_template
         import premium_props
         premium_props.pass_props(s, tl, log)
+    if cfg.get("frame_fit", True):
+        # Before the stage passes: they seat (or drop) every name against the
+        # camera, so the camera has to be final first. `Spain` was dropped for a
+        # seat under the caption band at hd 7 s and stayed gone after the fit
+        # widened the shot to hd 20.
+        pass_frame_fit(s, tl, log)
     if cfg.get("stage", True):
         stage.compile_stage_post(s, tl, log)
     if cfg.get("number_clear", True):

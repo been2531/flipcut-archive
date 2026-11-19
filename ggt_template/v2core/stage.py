@@ -735,7 +735,14 @@ def pass_identity(story, tl, log):
             if prev is not None:
                 pbi, pov = prev
                 pa, pz = _abs(pov, tbs[pbi])
-                if a1 <= pz + 0.9:                               # still (nearly) on screen
+                # 2026-11-19: a *name* continues only while it is still on the
+                # screen (`0.9 s` of grace for a route whose ends abut across a
+                # cut). `Spain` used to be folded into the hook's own label 0.9 s
+                # after that one ended, and the hook's copy was then dropped for
+                # its seat (under the caption at hd 46) — so the country the
+                # whole episode names had no name on the map at all.
+                tol = 0.25 if ov.get("kind") == "label" else 0.9
+                if a1 <= pz + tol:                               # still (nearly) on screen
                     pov["b"] = round(max(pz, z1) - tbs[pbi]["t0"], 3)
                     if ov.get("flow") and not pov.get("flow"):
                         pov["flow"] = ov["flow"]
@@ -2425,105 +2432,17 @@ _CAP_XY = {}
 
 
 def caption_anchor(story, tl, cam_obj, t, sw, sh):
-    """Screen centre for the caption band.
+    """Screen centre for the caption band — one line, every frame.
 
-    The default band stays when it is clear of props and not sitting on the
-    filled subject. Otherwise the band moves to a clear strip, so a caption
-    does not cover the country it is talking about.
+    2026-11-19 (user): the band used to move to a clearer strip when the default
+    one sat on a fill or a prop, so `07.00 s`, `12.60 s` and `32.40 s` each read
+    their caption at a different height. `comp.draw_caption` now holds one line
+    for the whole episode and ignores this y; the function keeps its signature
+    for the QC stage that measures the band, and answers with that same line so
+    a measurement and the paint can never disagree.
     """
     import gv2
-    default_y = float(gv2.CAPTION_Y)
-    # A faithful remake keeps the reference's lower-middle caption instead of
-    # sliding it off the country.
-    if (story or {}).get("caption_fixed"):
-        return W / 2.0, default_y
-    try:
-        import comp
-        cue = comp.active_caption(tl, t)
-    except Exception:                                             # noqa: BLE001
-        return W / 2.0, default_y
-    if not cue or not (cue.get("cap") or "").strip():
-        return W / 2.0, default_y
-    key = (id(story), round(float(cue["t0"]), 2), cue.get("cap"), int(sw), int(sh))
-    hit = _CAP_XY.get(key)
-    if hit is not None:
-        return hit
-    t0, t1 = float(cue["t0"]), float(cue["t1"])
-    samples = [min(tl["total"] - 0.05, max(0.0, t0 + (t1 - t0) * u)) for u in (0.15, 0.5, 0.85)]
-    tm = samples[1]
-    cam = cam_obj.at(tm)
-    names = []
-    try:
-        import render_v2
-        for f in render_v2.fills_at(story, tl, tm):
-            if isinstance(f.get("region"), str):
-                names.append(f["region"])
-    except Exception:                                             # noqa: BLE001
-        names = []
-
-    def cover(y):
-        if not names:
-            return 0.0
-        x0, y0, x1, y1 = W / 2 - sw / 2, y - sh / 2, W / 2 + sw / 2, y + sh / 2
-        hit_n = tot = 0
-        for i in range(8):
-            for j in range(3):
-                x = x0 + (i + 0.5) / 8 * (x1 - x0)
-                yy = y0 + (j + 0.5) / 3 * (y1 - y0)
-                tot += 1
-                try:
-                    lon, lat = unproject(cam, x, yy)
-                except Exception:                                 # noqa: BLE001
-                    continue
-                if any(_region_holds(n, lon, lat) for n in names):
-                    hit_n += 1
-        return hit_n / max(1, tot)
-
-    def crowded(y):
-        import comp
-        comp.ensure_plan(story, tl, cam_obj)
-        box_h = (W / 2 - sw / 2, y - sh / 2, W / 2 + sw / 2, y + sh / 2)
-        for ts in samples:
-            ct = cam_obj.at(ts)
-            items = comp.collect(story, tl, ct, ts)
-            comp.layout(items, ct, ts)
-            for it in items:
-                if it["ov"].get("kind") not in ("prop", "label", "number", "flag_card"):
-                    continue
-                b = it.get("box")
-                if not b or b[2] <= b[0]:
-                    continue
-                # a few pixels of air, so a shared raster cell still counts
-                pad = (b[0] - 6, b[1] - 6, b[2] + 6, b[3] + 6)
-                if _ovl_box(box_h, pad) > 0:
-                    return True
-        return False
-
-    ys = [default_y, 0.86 * H, 0.91 * H, 0.18 * H, 0.12 * H, 0.58 * H]
-    best = None
-    for y in ys:
-        if y - sh / 2 < 8 or y + sh / 2 > H - 8:
-            continue
-        crowd = crowded(y)
-        cv = cover(y)
-        score = (crowd, round(cv, 3), abs(y - default_y))
-        if best is None or score < best[0]:
-            best = (score, y)
-        if not crowd and cv <= 0.2:
-            break
-    y = default_y
-    if best is not None:
-        (crowd, cv, _dist), yy = best
-        base_cv = cover(default_y)
-        # Leave the familiar band unless it sits on the subject and a clear
-        # strip is actually clearer. Never move onto a prop or a label.
-        if not crowd and base_cv > 0.45 and cv + 0.2 < base_cv:
-            y = yy
-        elif crowded(default_y) and not crowd:
-            y = yy
-    chosen = (W / 2.0, float(y))
-    _CAP_XY[key] = chosen
-    return chosen
+    return W / 2.0, float(gv2.CAPTION_Y)
 
 
 def _ovl_box(a, b):

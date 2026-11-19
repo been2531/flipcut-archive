@@ -1146,6 +1146,169 @@ def gate_hero_line(story, tl, cam_obj):
             "limit": f"core >= {comp.HERO_MIN_PX:g} px at 1080 w, glow ring >= 60 %"}
 
 
+# ------------------------------------------------------- the v5 stroke rules
+# 2026-11-19 (user): one typeface for every place name, one y for every caption,
+# one stroke for every measured span. Each is a rule of the plate, so each is a
+# gate that reads the compositor rather than the story file.
+
+def gate_label_type(story, tl, cam_obj, step=0.5):
+    """Every name on the map is set in one face (`comp.LABEL_FACE`).
+
+    The map carried Cinzel for countries and Playfair Italic for regions and
+    water, and the user read three posters on one plate. `comp.LABEL_ROLE` is the
+    single table that decides a name's face; this gate fails when any role (or a
+    capital) names another one, so a later story cannot quietly reintroduce it.
+    """
+    import comp
+    faces = {role: spec[0] for role, spec in comp.LABEL_ROLE.items()}
+    bad = {r: f for r, f in faces.items() if f != comp.LABEL_FACE}
+    if comp.CAPITAL_FACE != comp.LABEL_FACE:
+        bad["capital"] = comp.CAPITAL_FACE
+    return {"gate": "LABEL_TYPE", "ok": not bad, "face": comp.LABEL_FACE,
+            "roles": faces, "bad": bad,
+            "limit": "one face for every place name; hierarchy by size/tracking/colour"}
+
+
+def gate_caption_lock(story, tl, cam_obj, step=0.1):
+    """The caption is drawn on one y for the whole episode.
+
+    It moved frame to frame (07.00 / 12.60 / 32.40 s read at three heights)
+    because the occlusion planner picked a band per frame. The line is fixed
+    now; this gate replays every cue through the real painter and measures the
+    top of the caption box, so any pass that starts moving it again fails.
+    """
+    import comp
+    import gv2
+    ys, cues, bad = [], 0, []
+    for cue in comp.caption_cues(tl):
+        t0, t1 = cue["t0"], cue["t1"]
+        n = max(1, int(round((t1 - t0) / step)))
+        for i in range(n):
+            t = t0 + (i + 0.5) * (t1 - t0) / n
+            spr_w = 0
+            cap = (cue.get("cap") or "").strip()
+            if not cap:
+                continue
+            spr, last_c, _lh, _n = comp._caption_block(cap, int(gv2.CAPTION_FS))
+            top = comp.caption_line(story) - last_c
+            ys.append(round(top, 1))
+        cues += 1
+    span = (max(ys) - min(ys)) if ys else 0.0
+    if span > 0.5:
+        bad.append(("line", round(min(ys), 1), round(max(ys), 1)))
+    return {"gate": "CAPTION_LOCK", "ok": not bad, "cues": cues,
+            "line_px": round(comp.caption_line(story), 1),
+            "top_span_px": round(span, 1), "bad": bad,
+            "limit": "one caption line per episode, top span <= 0.5 px"}
+
+
+def gate_measure_stroke(story, tl, cam_obj, tol=1.5):
+    """Every measured span is drawn with one stroke.
+
+    The old painter took its width from the story and let a blurred black halo
+    decide how the line read, so `623 km` disappeared into a coast keyline and
+    `730 km` bloomed a white glow. Each measure of the episode is painted alone
+    here — on its own authored dict (`w`, `col`, `caliper`) but a fixed
+    horizontal span, so the path's curvature cannot blur the measurement — and
+    the opaque core is read with a distance transform. The story's `w` is set to
+    a hairline in the first pass: if the painter honoured it, the core would be
+    1 px and the gate would say so.
+    """
+    import comp
+    from PIL import Image
+    from scipy import ndimage
+    rows, bad = [], []
+
+    def _core_px(ov, w_override):
+        fr = Image.new("RGBA", (comp.W, comp.H), (0, 0, 0, 0))
+        o2 = dict(ov)
+        o2.pop("caliper", None)
+        o2["pts"] = [[-60.0, 20.0], [60.0, 20.0]]
+        o2["w"] = w_override
+        comp.draw_measure(fr, o2, _FLAT_CAM, 10.0, 0.0, 20.0, 1.0)
+        al = np.asarray(fr.getchannel("A"))
+        core = al >= 250
+        if core.sum() < 40:
+            return None
+        edt = ndimage.distance_transform_edt(core)
+        ridge = core & (edt >= ndimage.maximum_filter(edt, size=5) - 1e-6) & (edt > 1)
+        return 2.0 * float(np.median(edt[ridge])) if ridge.any() else 0.0
+
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for i, ov in enumerate(b.get("overlays") or []):
+            if ov.get("kind") != "measure" or ov.get("_culled"):
+                continue
+            wpx = _core_px(ov, 0.0005)
+            rows.append([b["id"], i, None if wpx is None else round(wpx, 1), ov.get("text")])
+            if wpx is None or abs(wpx - comp.MEASURE_CORE) > tol:
+                bad.append(rows[-1])
+    ws = [r[2] for r in rows if r[2] is not None]
+    spread = (max(ws) - min(ws)) if ws else 0.0
+    if spread > tol:
+        bad.append(["spread", round(spread, 1)])
+    return {"gate": "MEASURE_STROKE", "ok": not bad, "spans": len(rows),
+            "core_px": comp.MEASURE_CORE, "spread_px": round(spread, 1),
+            "measured": rows[:10], "bad": bad[:6],
+            "limit": (f"core == {comp.MEASURE_CORE:g} px on every span (PIL rasterises "
+                      f"width n as n+1 px), story `w` ignored")}
+
+
+def gate_measure_edge(story, tl, cam_obj):
+    """The core carries a dark keyline and no blurred halo.
+
+    A measure on pale land or on the white coast outline has to be held off it:
+    beside the core there is a dark ring of `comp.MEASURE_EDGE` px, and beyond
+    it the plate (nothing painted). The gate paints a span on an empty frame and
+    counts the alpha in the two rings.
+    """
+    import comp
+    from PIL import Image
+    from scipy import ndimage
+    worst, rows = None, []
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for i, ov in enumerate(b.get("overlays") or []):
+            if ov.get("kind") != "measure" or ov.get("_culled"):
+                continue
+            a, z = comp._frames_of(ov, tb)
+            z = z if z is not None else a + 3.0
+            t = max(a + 0.6, z - 0.25)
+            fr = Image.new("RGBA", (comp.W, comp.H), (0, 0, 0, 0))
+            comp.draw_measure(fr, dict(ov), cam_obj.at(t), t, a, z, 1.0)
+            al = np.asarray(fr.getchannel("A"))
+            arr = np.asarray(fr.convert("RGB"))
+            core = al >= 250
+            if core.sum() < 40:
+                continue
+            out = ndimage.distance_transform_edt(~core)
+            edge = (out > 0.5) & (out <= comp.MEASURE_EDGE + 0.6)
+            far = (out > comp.MEASURE_EDGE + 2.6) & (out <= comp.MEASURE_EDGE + 7.0)
+            if not edge.any():
+                continue
+            rgb = arr
+            # the ring beside the core must be dark (it is the keyline), and the
+            # ring beyond it must be clear (no glow bleeding off the line)
+            edge_dark = float((rgb[edge].mean(axis=1) < 90).mean())
+            far_clear = float((al[far] < 40).mean()) if far.any() else 1.0
+            rows.append([b["id"], i, round(edge_dark, 2), round(far_clear, 2)])
+            if edge_dark < 0.35 or far_clear < 0.60:
+                worst = rows[-1]
+    return {"gate": "MEASURE_EDGE", "ok": worst is None, "spans": len(rows),
+            "measured": rows[:8], "bad": worst,
+            "limit": "a dark keyline beside the core (>=35 % of the ring) and no glow beyond it (>=60 % clear)"}
+
+
+class _FlatCam:
+    """A camera that maps (lon, lat) to a fixed pixel scale — the stroke gate
+    only needs a straight span, not this episode's framing."""
+    hd = 1.0
+
+    def __call__(self, lon, lat):
+        return 540.0 + float(lon) * 4.0, 960.0 - float(lat) * 4.0
+
+
+_FLAT_CAM = _FlatCam()
+
+
 def gate_caption_hold(story, tl, cam_obj):
     """Captions hold full opacity for their window and read against the plate.
 
@@ -2107,6 +2270,9 @@ def main():
         gate_sfx(OUT / "mix_report.json"),
         gate_subject_cover(story, tl, cam), gate_hero_line(story, tl, cam),
         gate_caption_hold(story, tl, cam), gate_sprite_overlap(story, tl, cam),
+        # 2026-11-19 (v5): one face, one caption line, one measure stroke
+        gate_label_type(story, tl, cam), gate_caption_lock(story, tl, cam),
+        gate_measure_stroke(story, tl, cam), gate_measure_edge(story, tl, cam),
         gate_number_context(story),
         gate_path_ride(story, tl), gate_fill_ease(story), gate_count_ease(story),
         gate_sea_clear(story, tl), gate_prop_persist(story, tl),

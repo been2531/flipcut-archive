@@ -805,32 +805,32 @@ SLIVER = 0.30               # a region this narrow (vs its own name) is not name
 FADE_OUT = 0.18             # the fade is time the viewer cannot read the text
 
 # ---------------------------------------------------------------- type system
-# One role, one face. 2026-11-19: the map's type got an editorial hierarchy —
-# a serif for the names of places and for numbers, a tracked grotesque for the
-# small caps under them. The old setting put every name in Montserrat Bold with
-# a black outline, which is why a country name read as a UI label pasted on the
-# satellite instead of printed on it.
-#   country  Cinzel Bold, tracked +0.15 em — a country is a title on the map
-#   region   Playfair Display Italic Black — a state / département / river sits
-#            one level under the country, and the italic says so without a
-#            second colour
-#   feature  Playfair Display Italic Black, a little wider — water, ranges,
-#            roads, bridges (ATLANTIC OCEAN, OYAPOCK, THE BRIDGE)
-#   capital  Montserrat Medium, wide tracking — capitals read as a caption line
-#   caption  Montserrat Bold, +0.014 em
+# One face for every place name on the map (2026-11-19, user: "지명 폰트 1종
+# 통일"). The map used to set countries in Cinzel and regions / water / ranges in
+# Playfair Display Italic, so `FRANCE` beside `Guyane française` beside `THE
+# BRIDGE` read as three different posters on one plate. Every name written on
+# the land is now Cinzel Bold; the hierarchy is carried by **size, tracking and
+# colour only** — never by a second typeface:
+#   country  the largest and the most open, cream ink
+#   region   one size down, tracking halved (a département / island / border)
+#   feature  the smallest, coolest ink — water, ranges, bridges, a city name
+#   capital  a city marker: the smallest of all, the widest tracking
+#   caption  Montserrat Bold — read, not placed (a line of speech, not a name)
 #   number   Playfair Display Bold — a cartouche numeral, not a UI badge
 LABEL_FACE = "cinzel_bold"
 LABEL_FS = 66                 # x ov['fs'] (0.74-0.92) → 49-61 px, cap ~2.2-2.75 %H
-CAPITAL_FACE = "montserrat_medium"
-CAPITAL_FS = 46
+CAPITAL_FACE = "cinzel_bold"
+CAPITAL_FS = 42
 NUMBER_FACE = "playfair_bold"
 NUMBER_SCALE = 1.25          # the story's numerals were sized for Archivo Black 900
 
-# role → (face, tracking, size multiplier, ink colour)
+# role → (face, tracking, size multiplier, ink colour). One face (LABEL_FACE);
+# what separates the three levels is the size (0.92 / 0.76 / 0.60 of LABEL_FS),
+# the air between the letters and how warm the ink is.
 LABEL_ROLE = {
     "country": ("cinzel_bold", 0.145, 0.92, (250, 244, 230)),
-    "region": ("playfair_italic_black", 0.030, 0.99, (246, 238, 224)),
-    "feature": ("playfair_italic_black", 0.060, 0.94, (238, 241, 242)),
+    "region": ("cinzel_bold", 0.085, 0.76, (245, 237, 222)),
+    "feature": ("cinzel_bold", 0.050, 0.60, (226, 234, 238)),
 }
 # The open setting a country name falls back to when the country is narrower than
 # the tracked word at this framing: still tracked, still Cinzel, but a third of
@@ -1131,15 +1131,14 @@ def _label_role(ov):
     A story may name a country without a `region` (greenland_remake: `Greenland`)
     and a feature with one (`AMAPÁ` is Brazil|Amapá), so the role is read from
     the shape of the overlay: a sub-national region is always `Country|Region`,
-    an authored all-caps string is a feature or a water body, and an authored
-    `face` wins over both (the UK's closing `United Kingdom` asks for Playfair).
+    an authored all-caps string is a feature or a water body.
+
+    2026-11-19 (user: "지명 폰트 1종 통일"): an authored `face` no longer chooses
+    a second typeface. A name written on the map is Cinzel Bold at one of three
+    sizes; an episode that asked for Playfair here (the UK's closing `United
+    Kingdom`, Darien's road names) now gets the same face and keeps only its
+    role's size and ink, which is what makes the plate read as one map.
     """
-    face = ov.get("face")
-    if face and not str(face).startswith("montserrat"):
-        # an authored serif face is a deliberate choice (the UK's closing
-        # `United Kingdom`); an authored *grotesque* is what every label was
-        # before the hierarchy existed, so it no longer overrides the role
-        return ("custom", face)
     reg = str(ov.get("region") or "")
     if "|" in reg:
         return ("region", None)
@@ -1151,8 +1150,6 @@ def _label_role(ov):
         # TUMUC-HUMAC) — not a country, even when the compiler resolved its
         # region for the land test
         return ("feature", None)
-    if reg:
-        return ("country", None)
     return ("country", None)
 
 
@@ -1382,19 +1379,27 @@ def _text_for_main(ov, cam, scale=1.0, fit_w=None):
             return _build(fs)
         return _fit_sprite(ov["text"], fs, TEXT_MAX_W * W, _build, face, 0.02)
     if kind == "capital":
+        # A city marker is the smallest name on the plate and the most open: the
+        # same Cinzel as every other name, so a capital and a country are two
+        # sizes of one typeface (2026-11-19).
         fs = CAPITAL_FS * scale
         dark = ov.get("_ink") == "dark"
         return _sprite(ov["text"], fs,
                        tuple(ov.get("col") or (DARK_INK if dark else (250, 244, 230))),
                        ov.get("face", CAPITAL_FACE), 0,
-                       SH_LIGHT if dark else TWO_TIER, tracking=0.12)
+                       SH_LIGHT if dark else TWO_TIER, tracking=0.16)
     if kind == "chip":
         # A kicker line, not a button: Cinzel caps, tracked open, cream ink and
-        # the same two shadows as every other word on the map.
+        # the same two shadows as every other word on the map. It takes the same
+        # 0.88 W cap as every other text element: a figure converted into a
+        # kicker (`THE LONGEST BORDER`) inherits the figure's size and ran 300 px
+        # off both edges at 32.4 s.
         fs = ov.get("size_h", 0.030) * H * scale
-        return _sprite(ov["text"], fs, tuple(ov.get("col") or CREAM),
-                       ov.get("face", "cinzel_bold"), 0, TWO_TIER,
-                       tracking=0.095)
+        face_c = ov.get("face", "cinzel_bold")
+        return _fit_sprite(str(ov["text"]), fs, TEXT_MAX_W * W,
+                           lambda s, _c=tuple(ov.get("col") or CREAM), _f=face_c:
+                           _sprite(str(ov["text"]), s, _c, _f, 0, TWO_TIER, tracking=0.095),
+                           face_c, 0.095)
     return None
 
 
@@ -2490,7 +2495,17 @@ def build_plan(story, tl, cam):
             # name off its country (france_brazil: `France` sat on the Bay of
             # Biscay for 4 s while the camera glided).
             cands = [("geo", lon, lat) for lon, lat in labels_v2.sites(name)][:18]
-            if fit_lon is not None:
+            # …and the seats of the part of the region that is actually on this
+            # frame. A country whose middle is two frames away (`Brazil` at the
+            # 67 s close-up) used to be parked at its own centre, off the map;
+            # the visible part is where a name can be read (2026-11-19).
+            try:
+                vis = labels_v2.visible_sites(name, mid)
+            except Exception:                                     # noqa: BLE001
+                vis = []
+            if vis:
+                cands = [("geo", float(lo), float(la)) for lo, la in vis[:6]] + cands
+            if fit_lon is not None and -180.0 <= float(fit_lon) <= 180.0:
                 # the middle of the stretch that is inside the country on every row
                 # of the word: it competes on the same score as every other site and
                 # wins whenever it is as much on land
@@ -2534,8 +2549,21 @@ def build_plan(story, tl, cam):
                 # polygon's own deep interior point (polylabel), not a guess.
                 st = labels_v2.window_state(name, spr, cam.at, win, pick[1], pick[2])
                 if not labels_v2.window_live(st):
-                    p0 = g.representative_point()
-                    pick = ("geo", p0.x, p0.y)
+                    # …the visible part's own interior point: for a country the
+                    # camera only sees a corner of (`Brazil` at 67 s) the whole
+                    # country's centre is off the map entirely
+                    heart = None
+                    try:
+                        vis = labels_v2.visible_sites(name, mid)
+                        heart = vis[0] if vis else None
+                    except Exception:                             # noqa: BLE001
+                        heart = None
+                    geo = g.representative_point()
+                    p0 = geo
+                    if heart is not None:
+                        pick = ("geo", float(heart[0]), float(heart[1]))
+                    else:
+                        pick = ("geo", p0.x, p0.y)
                     st = labels_v2.window_state(name, spr, cam.at, win, pick[1], pick[2])
                 pl.update(mode="geo", lon=pick[1], lat=pick[2], spr=spr,
                           fit_w=(round(fit_w, 1) if fit_w and not pl.get("text2") else None),
@@ -4219,6 +4247,23 @@ def measure_reading(ov):
     return f"{span:,.0f} {unit}", span, "measured"
 
 
+# ------------------------------------------------------------- measure stroke
+# One span, one stroke (2026-11-19, user: "선도 통일하던지 색상만 다르게").
+# A measure is read at a glance or it is not read: a bright core wide enough to
+# see across a satellite plate, and a dark keyline either side of it that holds
+# the core off pale land, a white coast outline and the sea at once. No blurred
+# halo — the glow is what made `730 km` bloom and `623 km` vanish. A story may
+# change the core colour and nothing else; the width, the keyline and the head
+# are the module's.
+MEASURE_CORE = 7.0           # bright core, px at 1080 wide
+MEASURE_CORE_COL = (231, 189, 120)   # the measure's own ink (a warm gold)
+MEASURE_EDGE = 2.6           # dark keyline each side → 12.2 px total
+MEASURE_EDGE_COL = (12, 10, 9)
+MEASURE_EDGE_ALPHA = 224
+MEASURE_HEAD = 3.0           # arrowhead length, in core widths
+MEASURE_HEAD_W = 0.85        # arrowhead half-width, in core widths
+
+
 def _measure_label(ov, pts, al=1.0, screen=None, label_at=None):
     """The rotated length label of a measure: (sprite, centre x, centre y).
 
@@ -4253,6 +4298,16 @@ def draw_measure(fr, ov, cam, t, a, b, al, screen=None, label_at=None, lock=None
 
     `screen` is a rerouted polyline in pixels (the occlusion solver bends it
     around text). `label_at` is where that label was cleared to.
+
+    2026-11-19 (user, 18:40 and 19:05): one stroke for every measured span. The
+    old painter took its width from the story (`w: 0.0035` → 3.8 px), laid a
+    *blurred* black line under it and let the glow decide how the line read: the
+    `623 km` Pyrenees line disappeared into the coast keyline while `730 km`
+    bloomed a white halo over the Guiana shield. Every measure is now the same
+    shape — a 7 px bright core with a 2.6 px dark keyline on each side, no blur —
+    and the only thing a story may still choose is the core colour (`col`), which
+    is how `427 km` (the river) and `303 km` (the watershed) stay apart on one
+    plate without either one looking weaker than the other.
     """
     if screen and len(screen) >= 2:
         pts = [tuple(p) for p in screen]
@@ -4260,8 +4315,11 @@ def draw_measure(fr, ov, cam, t, a, b, al, screen=None, label_at=None, lock=None
         pts = [cam(float(x), float(y)) for x, y in ov["pts"][:2]]
     p0, p1 = pts[0], pts[-1]
     ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
-    w = max(2.0, float(ov.get("w", 0.0035)) * W)
-    col = _hex(ov.get("col", [255, 255, 255]))
+    core = MEASURE_CORE
+    # The core is the module's gold unless the story names a colour: a white
+    # span on a white coast outline is two white lines with a shadow between
+    # them, which is what read as a railway at 32.4 s.
+    col = _hex(ov.get("col", list(MEASURE_CORE_COL)))
     grow = min(1.0, max(0.0, (t - a) / 0.30))
     grow = 1.0 - (1.0 - grow) ** 3
     import border as _border_m
@@ -4271,28 +4329,37 @@ def draw_measure(fr, ov, cam, t, a, b, al, screen=None, label_at=None, lock=None
         shown = [p0, p0]
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    d.line(shown, fill=(0, 0, 0, int(130 * al)), width=int(w + 5))
-    fr.alpha_composite(lay.filter(ImageFilter.GaussianBlur(1.0)))
+    # edge pass: the whole span (line and heads) in one dark keyline colour
+    d.line(shown, fill=MEASURE_EDGE_COL + (int(MEASURE_EDGE_ALPHA * al),),
+           width=int(round(core + 2 * MEASURE_EDGE)), joint="curve")
+    fr.alpha_composite(lay)
     d2 = ImageDraw.Draw(fr)
-    d2.line(shown, fill=col + (int(255 * al),), width=int(w))
-    head = max(9.0, w * 3.4)
+    d2.line(shown, fill=col + (int(255 * al),), width=int(round(core)), joint="curve")
+    head = max(12.0, core * MEASURE_HEAD)
     for (ax, ay), sgn, tip in ((p0, +1, shown[0]), (p1, -1, shown[-1])):
         if ov.get("caliper"):
             pass
         elif sgn > 0 and grow < 0.98:
             continue
         else:
-            bx, by = tip[0] + sgn * math.cos(ang) * head, tip[1] + sgn * math.sin(ang) * head
-            nx, ny = -math.sin(ang) * head * 0.45, math.cos(ang) * head * 0.45
-            d2.polygon([(tip[0], tip[1]), (bx + nx, by + ny), (bx - nx, by - ny)],
-                       fill=col + (int(255 * al),))
+            # the head is the same two-pass shape as the line: a keyline
+            # triangle grown by the edge, then the core triangle inside it
+            def _tri(scale):
+                bx, by = tip[0] + sgn * math.cos(ang) * head * scale, \
+                    tip[1] + sgn * math.sin(ang) * head * scale
+                nx, ny = -math.sin(ang) * head * MEASURE_HEAD_W * scale, \
+                    math.cos(ang) * head * MEASURE_HEAD_W * scale
+                return [(tip[0], tip[1]), (bx + nx, by + ny), (bx - nx, by - ny)]
+            edge = (head + 2 * MEASURE_EDGE) / head
+            d2.polygon(_tri(edge), fill=MEASURE_EDGE_COL + (int(MEASURE_EDGE_ALPHA * al),))
+            d2.polygon(_tri(1.0), fill=col + (int(255 * al),))
         if ov.get("caliper"):
             # a channel bracket: the tick stands off the span, not a tiny cross
             nx_, ny_ = -math.sin(ang), math.cos(ang)
-            tick = max(28.0, w * 7.0)
+            tick = max(28.0, core * 7.0)
             d2.line([(tip[0] - nx_ * tick, tip[1] - ny_ * tick),
                      (tip[0] + nx_ * tick, tip[1] + ny_ * tick)],
-                    fill=col + (int(255 * al),), width=max(4, int(w * 1.4)))
+                    fill=col + (int(255 * al),), width=int(round(core * 1.4)))
     txt = measure_reading(ov)[0]
     if ov.get("caliper") and txt and grow > 0.55:
         # miles over kilometres, stacked above the bracket, not rotated into it
@@ -5389,6 +5456,53 @@ def caption_spr(cap, fs):
     return _sprite(cap, fs, WHITE, "montserrat_bold", 0, CAP_SHADOW, 0.014)
 
 
+# ------------------------------------------------------------------ caption line
+# 2026-11-19 (user): the caption's y moved frame by frame — the occlusion planner
+# picked the band with the least overlap inside each cue, and `stage.caption_anchor`
+# moved it again to dodge a fill, so the same line of speech read at 07.00 s, at
+# 12.60 s and at 32.40 s on three different heights. The band goes up and down
+# under the viewer's eye, which is exactly what a line of type must not do.
+#
+# The caption now has **one line for the whole episode**: `caption_line()`. A
+# one-line cue is centred on it; a stacked cue grows *upward* from it, so the
+# bottom line — the line the eye lands on — never moves. The occlusion solver
+# may still reframe the camera away from the band; it may no longer move the text.
+def caption_line(story=None):
+    """The one y every caption of this episode is set on."""
+    import gv2
+    cap = (story or {}).get("caption") or {}
+    if cap.get("y"):
+        return float(cap["y"]) * gv2.H
+    return float(gv2.CAPTION_Y)
+
+
+CAP_PITCH = 1.22             # line pitch of a stacked caption, in ink heights
+
+
+def _caption_block(cap, fs):
+    """(sprite, last_line_centre_from_top, line_height) for a caption string.
+
+    One line is the ordinary case and costs one sprite. A cue with a break is
+    stacked as its own lines rather than one sprite, so the block can hang from
+    the fixed line instead of being centred on it.
+    """
+    lines = [ln for ln in str(cap).split("\n")]
+    if len(lines) <= 1:
+        spr = caption_spr(str(cap), fs)
+        return spr, spr.height / 2.0, spr.height, 1
+    sprs = [caption_spr(ln, fs) for ln in lines]
+    lh = max(s.height for s in sprs)
+    pitch = lh * CAP_PITCH
+    w = max(s.width for s in sprs)
+    h = int(round(pitch * (len(sprs) - 1) + lh))
+    im = Image.new("RGBA", (max(1, w), max(1, h)), (0, 0, 0, 0))
+    im._pad = max(_ink_pad(s) for s in sprs)
+    for i, s in enumerate(sprs):
+        im.alpha_composite(s, (int((w - s.width) / 2), int(round(i * pitch))))
+    # centre of the *last* line, which is the one that sits on the fixed line
+    return im, (len(sprs) - 1) * pitch + lh / 2.0, lh, len(sprs)
+
+
 def draw_caption(fr, tl, t, avoid=(), y=None, story=None, cam_obj=None):
     """One caption line, entering in 0.20 s and leaving only when the speech does.
 
@@ -5397,6 +5511,10 @@ def draw_caption(fr, tl, t, avoid=(), y=None, story=None, cam_obj=None):
     overshoot settle the overlays use, at full opacity for its whole window
     (`caption_alpha`; no fade frames), with a scrim on a bright plate.
     Returns (n_drawn, box).
+
+    2026-11-19: the band is fixed for the episode (`caption_line`) — the per-frame
+    `y` an occlusion plan passes is ignored on purpose, and a stacked cue hangs
+    upward from the same line. One y, every frame, zero jump.
     """
     c = active_caption(tl, t)
     if not c:
@@ -5406,29 +5524,24 @@ def draw_caption(fr, tl, t, avoid=(), y=None, story=None, cam_obj=None):
         return 0, None
     plain = bool((story or {}).get("caption_fixed"))
     fs = int((story or {}).get("caption_fs") or (42 if plain else gv2.CAPTION_FS))
-    spr = caption_spr(cap, fs)
+    spr, last_centre, _lh, _n = _caption_block(cap, fs)
     while spr.width > W * 0.90 and fs > 30:
         fs -= 3
-        spr = caption_spr(cap, fs)
+        spr, last_centre, _lh, _n = _caption_block(cap, fs)
     u = (t - c["t0"]) / 0.20
     sc = 0.94 + 0.06 * _settle(u, 0.06)
     al = caption_alpha(tl, t)
     if al <= 0.02:
         return 0, None
     hw, hh = spr.width * sc / 2, spr.height * sc / 2
-    # A shot-matched remake (`caption_fixed`) keeps the reference's band.
-    # Otherwise the per-frame occlusion planner's `y` wins; without one, the
-    # stage picks a band clear of the filled subject (stage.caption_anchor).
+    # The fixed line. `y` (a per-frame occlusion choice) is deliberately not
+    # used: the caption is the one element of the frame the viewer's eye tracks
+    # across cues, and it holds one height from the hook to the last frame.
+    line = caption_line(story)
     x = W / 2.0
-    if (story or {}).get("caption_fixed"):
-        y = float(gv2.CAPTION_Y)
-    elif y is not None:
-        y = float(y)
-    elif story is not None and cam_obj is not None:
-        x, y = stage.caption_anchor(story, tl, cam_obj, t, spr.width * sc, spr.height * sc)
-    else:
-        y = float(gv2.CAPTION_Y)
-    box = (x - hw, y - hh, x + hw, y + hh)
+    top = line - last_centre * sc          # block grows upward from the line
+    y = top + hh
+    box = (x - hw, top, x + hw, top + spr.height * sc)
     bg = caption_bg_lum(fr, box, spr)
     # A shot-matched caption is the reference's small white line: no dark box.
     # Other episodes keep the scrim when the plate is too bright to read.

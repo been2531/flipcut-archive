@@ -791,3 +791,26 @@ HOLD_ALIVE/CAM_BURST/CAM_FLOW **전부 PASS**, uk·greenland_remake·darien_gap 
 * `france_brazil_border` **95/99** — 실패 4: 기존 `PAUSE_BAND`(음성 자체 0.946 s)·`PROP_DENSITY`(프롭 0개), `PLATE_RES`(37.5/55.5/56.0 s 0.43–0.51, 16차 카메라 곡선에서 넘어온 경계값), `EMPTY_FRAME`(10.75 s 1.25 s — 헤더를 지운 b03 도입부; 카메라가 11.8 s에야 벨기에에 도착해 이름을 앉힐 자리가 없다. 다음 손질: b03 카메라 도착을 10.6 s로).
 * `text_overlap` 2,100프레임 최대 **0.0**.
 * 회귀(같은 게이트): `uk` TEXT_ON_LAND **FAIL→PASS**, LABEL_COLLIDE 는 HEAD 와 같은 1건(`Scotland`×`Edinburgh`). `chile_long_thin_remake` LABEL_COLLIDE **FAIL→PASS**(PERU×ANTOFAGASTA 해소). `greenland_remake` FIRST_FRAME **PASS 유지**(크기 하한 추가 후), TEXT_DWELL 은 2개 라벨이 1.13 s(<1.30)로 새로 짧아졌다.
+
+## 18차(2026-11-19): 지명 폰트 1종 · 자막 한 줄 고정 · 측정선 단일 규격 · 나라 전체가 프레임에 (france_brazil 70초 재렌더)
+
+18:40·19:05·19:20·19:35·19:48 육안 검수 5건을 에피소드 땜질 없이 공용 규칙·게이트로 옮겼다.
+
+| 지적(실측) | 원인 | 내재화 |
+|---|---|---|
+| `FRANCE`·`BELGIUM` 은 Cinzel, `ATLANTIC OCEAN`·`French Guiana`·`THE BRIDGE` 는 Playfair 이탤릭 — 한 판에 세 개의 포스터 | 위계를 **폰트 교체**로 만들었다(`LABEL_ROLE` 이 역할마다 다른 face) | **`comp.LABEL_ROLE` = Cinzel Bold 1종**. 위계는 크기(0.92/0.76/0.60)·자간(0.145/0.085/0.050)·색(크림/아이보리/쿨그레이)만. 저작 `face` 도 더는 두 번째 폰트를 고르지 못한다(`_label_role`). 캐피털도 같은 face, 크기 42·자간 0.16. 게이트 `LABEL_TYPE`. |
+| 자막 y가 프레임마다 흔들림(07.00 / 12.60 / 32.40 s) | `occlusion._best_caption` 이 큐마다 겹침이 적은 밴드를 **매 프레임** 골랐고, `stage.caption_anchor` 가 fill 을 피해 또 옮겼다 | **`comp.caption_line()`**: 에피소드 전체가 한 줄(`gv2.CAPTION_Y`). `draw_caption` 은 넘어온 `y` 를 **일부러 무시**하고, 여러 줄 큐는 그 줄에서 **위로** 쌓는다(아래 줄이 기준선). `_best_caption`·`caption_anchor` 는 고정값만 돌려주고, 용해는 카메라 리프레임(`reframe`)이 맡는다. 게이트 `CAPTION_LOCK`(top span 0.0 px). |
+| `623 km` 선이 너무 얇아 안 보이고 `730 km` 는 흰 글로우가 번짐 | 굵기를 스토리 `w` 에서 받고(3.8~5.5 px), 블러 1.0 의 검정 헤일로가 선의 인상을 결정했다 | **`comp.MEASURE_CORE` 7 px + `MEASURE_EDGE` 2.6 px 다크 키라인, 블러 없음**. 화살촉도 같은 2패스. 굵기·테두리·헤드는 모듈 고정, 스토리는 **코어 색만** 고를 수 있다(`427 km` 강 = RIVER_COL, `303 km` 분수령 = HILL_COL). 같은 폴리라인을 두 번 그리던 흰 `route`(b08·b16 국경, b09 강, b10 분수령)는 삭제 — 측정선이 곧 그 선이다. 게이트 `MEASURE_STROKE`(코어 8 px, 5개 선 모두 동일)·`MEASURE_EDGE`(다크 링 있음, 바깥 번짐 없음). |
+| `10.5~11.0 s` 빈 프레임(`EMPTY_FRAME` 1.25 s) | 카메라가 11.8 s 에야 벨기에 도착 | **`autodirect.pass_say_sync` + `cam.arrive_lead`**: 비트가 도착 시각을 직접 말한다(b03 = 0.45 s → 10.6 s). 저작된 도착은 `new place` 판정과 무관하게 적용. |
+| `31~33 s` 상단 `730 km` 가 지도 위 730 km 선과 중복 | 헤더의 키커가 "사실"이면 수치까지 남겼다 | **`pass_header_dedupe`**: 수치가 같은 비트의 `measure` 에 이미 있으면 수치는 지우고 **키커만 칩으로 남긴다**(`730 km / THE LONGEST BORDER` → `THE LONGEST BORDER`, `427 km / THE RIVER` → `THE RIVER`). 칩은 `TEXT_MAX_W` 캡을 받아 프레임을 넘지 않는다. |
+| `67~70 s` `Brazil` 라벨이 브라질 중앙(−11°)에 앉아 화면 밖 | 라벨 좌석이 **폴리곤 전체**의 polylabel — 카메라가 보는 조각이 아니다 | **`labels_v2.visible_sites`**: 프레임 사각형과 폴리곤의 교집합 조각에서 좌석 후보를 뽑아 후보 맨 앞에 둔다. 폴백 좌석도 그 조각의 내부점. |
+| `GERMANY` 라벨은 뜨는데 독일 영토에 경계선·색이 없음(1~4.5·13.5~15 s), 마지막 컷 브라질도 | `pass_named_lit` 이 "한 문장에 두 나라 + 하나는 이미 칠해짐" 일 때만 켰다 | **`pass_named_lit` 확장**: 큐가 이름을 부르고 지도에 그 이름이 있는 지역은 **한 나라이든 둘이든** 그 큐 내내 고유 색 + 외곽선을 받는다. fill 은 **라벨의 수명**을 따라간다(`GERMANY` 0.64 s 부터). b01 독일 = 코퍼 `#C0705A`, b16 브라질 = Amapá 파랑. |
+| `6~10`(스페인)·`13.5~15`(독일/스위스)·`44.6`(아마파)에서 주인공 국가 fill·경계가 화면 밖으로 잘림 | 비트의 `hd` 가 "그 나라를 다 보여준다"는 조건을 본 적이 없다(7° 로 이베리아 반도) | **`autodirect.pass_frame_fit`**: 비트의 **그 절이 부르는 나라**(없으면 비트가 부르는 나라)의 폴리곤 조각 bbox 가 상단 15 %·하단 자막 22 % 를 뺀 가용 프레임에 들어가도록 `hd` 바닥을 잡고, 필요한 만큼만 중심을 민다. 한 비트 안에서도 **키마다** 그 시점의 절을 본다(벨기에 7.9° → 스위스·독일 16.4°). 지점 클로즈업(`pin`, hd ≤ 2.2°)과 프레임보다 훨씬 큰 나라(`FIT_MAX_HD` 40)는 제외. |
+| `12.6 s` 등에서 세 번째 이름이 0.1 s 만 겹쳐도 그 이름이 수명 전체에서 사라짐 | `pass_density` 가 비트 전체에서 약한 이름을 컬 | 0.5 s 미만의 겹침은 **핸드오프**로 보고 컬하지 않는다(`DENSITY_CROWD_S`). `Belgium` 이 자기 절을 지키고 `Germany` 가 `Germany? Spain?` 아래 살아남는다. |
+| `Spain` 이 에피소드 내내 지도에 이름이 없음 | `stage.pass_identity` 가 b02 의 라벨을 b01 사본에 병합(0.9 s 유예)했고, b01 사본은 자막 밴드에 앉아 컬됐다 | 이름의 유예는 **0.25 s**(이미 화면에서 내려간 이름은 이어받지 않는다), `pass_label_visible` 은 프레임 핏 **뒤**에 돈다. |
+
+### 검증 (2026-11-19, 70초 풀렌더 · delivered file)
+* `france_brazil_border` **99/103** — 실패 4: `CAM_BURST`(peak/median 3.75 vs 3.5 — 프레임 핏이 비트 안 줌을 20 % 푸시로 바꿔 큰 컷과 속도차가 커졌다; gap 3.13 s·max_still 2.53 s 는 통과), `PAUSE_BAND`(음성 0.946 s), `PLATE_RES`(37.5/55.5/56.0 s), `PROP_DENSITY`(프롭 0개) — 셋은 17차와 동일한 기존 실패.
+* 새 게이트 4종 전부 PASS: `LABEL_TYPE`, `CAPTION_LOCK`(top span 0.0 px), `MEASURE_STROKE`(5개 선 코어 8 px·spread 0.0), `MEASURE_EDGE`. `EMPTY_FRAME` FAIL→**PASS**(longest 0.25 s).
+* `text_overlap` 2,100프레임 최대 **0.0**.
+* 회귀: `uk` LABEL_COLLIDE **FAIL→PASS**, DUPLICATE_LABEL **PASS**, TEXT_ON_LAND **failure**(`United Kingdom` 0.312·`Ireland` 0.30 — 통일된 Cinzel 이 이탤릭보다 넓어 0.30 한계를 1~2 % 넘는다. 17차에서는 PASS), SAFE_MARGIN PASS.
