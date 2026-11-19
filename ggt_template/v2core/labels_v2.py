@@ -437,7 +437,72 @@ def land_state(name, b, cam) -> dict:
             inside = bool(g.contains(Point(lon, lat)))
         except Exception:                                         # noqa: BLE001
             inside = False
-    return {"share": share, "inside": inside, "sea": sea_share(b, cam)}
+    return {"share": share, "inside": inside, "sea": sea_share(b, cam),
+            "inset": inset_share(name, b, cam)}
+
+
+# ---------------------------------------------------------------- inset
+# A name whose box touches the border is a name that has left its country: the
+# 2026-11-19 strip read `French Guiana` across the Oyapock and `Germany` over
+# the Rhine. LOCK accepts 30 % of the box outside the polygon, which is enough
+# for the word to sit on the line, so the seat is also measured against the
+# polygon *eroded* by a sixth of the box — text inside that ring is text inside
+# the country. A country narrower than its own name has no such ring, and the
+# small-state rule (bounded / overhang allowed) stays as it was.
+INSET = 0.70
+_ERODE = {}
+_ERODE_BUCKETS = (0.004, 0.010, 0.025, 0.050, 0.100, 0.200, 0.400)
+
+
+def _eroded(name, margin):
+    key = (name, margin)
+    hit = _ERODE.get(key)
+    if hit is not None:
+        return hit
+    g = polygon(name)
+    if g is None:
+        return None
+    try:
+        e = g.buffer(-margin)
+    except Exception:                                             # noqa: BLE001
+        e = None
+    if e is not None and e.is_empty:
+        e = None
+    if len(_ERODE) > 128:
+        _ERODE.clear()
+    _ERODE[key] = e
+    return e
+
+
+def inset_share(name, b, cam, n=5, m=3):
+    """Share of a screen box that sits inside the region *and* off its border.
+
+    None when the region is smaller than the label (no ring exists): the caller
+    treats that as "not applicable", never as a pass by default.
+    """
+    lon0, lat1 = unproject(cam, b[0], b[1])
+    lon1, lat0 = unproject(cam, b[2], b[3])
+    hh = abs(lat1 - lat0) / 2.0
+    hw = abs(lon1 - lon0) / 2.0
+    margin = min(hw, hh) * 0.16
+    if margin <= 0:
+        return None
+    bucket = min(_ERODE_BUCKETS, key=lambda v: abs(v - margin))
+    e = _eroded(name, bucket)
+    if e is None:
+        return None
+    from shapely.geometry import Point
+    from shapely.prepared import prep as _p
+    pe = _p(e)
+    hit = 0
+    for i in range(n):
+        for j in range(m):
+            x = b[0] + (b[2] - b[0]) * (i + 0.5) / n
+            y = b[1] + (b[3] - b[1]) * (j + 0.5) / m
+            lon, lat = unproject(cam, x, y)
+            if pe.contains(Point(lon, lat)):
+                hit += 1
+    return hit / float(n * m)
 
 
 def land_state_fast(name, b, cam) -> dict:
@@ -472,7 +537,7 @@ def window_state(name, spr, cam_at, win, lon, lat, n=9) -> dict:
     without that drag reads as on its country while it is drawn half over the
     sea.
     """
-    worst = {"share": 1.0, "inside": True, "sea": 0.0}
+    worst = {"share": 1.0, "inside": True, "sea": 0.0, "inset": 1.0}
     for t in _times(win, n):
         ct = cam_at(t)
         x, y = ct(lon, lat)
@@ -482,6 +547,8 @@ def window_state(name, spr, cam_at, win, lon, lat, n=9) -> dict:
         worst["share"] = min(worst["share"], st["share"])
         worst["inside"] = worst["inside"] and st["inside"]
         worst["sea"] = max(worst["sea"], st["sea"])
+        if st.get("inset") is not None:
+            worst["inset"] = min(worst["inset"], st["inset"])
     return worst
 
 
@@ -493,7 +560,8 @@ def _times(win, n):
 
 
 def window_ok(st) -> bool:
-    return bool(st["inside"] and st["sea"] <= SEA_MAX and st["share"] >= LOCK)
+    return bool(st["inside"] and st["sea"] <= SEA_MAX and st["share"] >= LOCK
+                and st.get("inset", 1.0) >= INSET)
 
 
 def window_live(st) -> bool:

@@ -706,7 +706,7 @@ def _text_frames(story, tl, cam_obj, step=0.2):
         rows = []
         for it in items:
             ov = it["ov"]
-            if ov.get("kind") not in ("label", "capital", "number", "chip"):
+            if ov.get("kind") not in ("label", "capital", "number", "chip", "display"):
                 continue
             if "box" not in it or it["box"][2] <= it["box"][0]:
                 continue
@@ -1818,6 +1818,266 @@ def _framing_files(story=None):
             "limit": "land-bbox IoU of each matched beat stays >= min_iou"}
 
 
+def gate_label_collide(story, tl, cam_obj, step=0.2, gap=4.0):
+    """No frame has two words touching, and no dot under a word.
+
+    2026-11-19 (france_brazil 48-50 s strip): `SAINT-GEORGES`, `THE BRIDGE` and
+    `OIAPOQUE` were three lines 40 px apart with a capital dot drawn *inside* the
+    `R` of BRIDGE. Text-to-text overlap was already impossible (the planner
+    separates boxes), but a dot is drawn, not laid out, and a 4 px gap is not a
+    gap. Every visible name, chip and numeral is measured against every other
+    one and against every capital dot, at 5 Hz over the whole episode.
+    """
+    import math
+    bad = []
+    worst = None
+    n = 0
+    for t, rows in _text_frames(story, tl, cam_obj, step):
+        boxes = []
+        for it, _c in rows:
+            ov = it["ov"]
+            b = it["box"]
+            # the sprite box carries a shadow pad; the ink does not reach it
+            b = (b[0] + 6, b[1] + 6, b[2] - 6, b[3] - 6)
+            boxes.append((str(ov.get("text") or ov.get("kind"))[:16], b, "text", it))
+            dot = it.get("dot")
+            if dot and ov.get("kind") == "capital":
+                boxes.append((str(ov.get("text") or "")[:16] + " ·dot",
+                              (dot[0] - 11, dot[1] - 11, dot[0] + 11, dot[1] + 11), "dot", it))
+        for i in range(len(boxes)):
+            for j in range(i + 1, len(boxes)):
+                (ta, a, ka, ia), (tb, b, kb, ib) = boxes[i], boxes[j]
+                if ia is ib:
+                    continue
+                if ka == "dot" and kb == "dot":
+                    # two towns 5 km apart are two dots on one pixel: that is the
+                    # map, not a layout collision (Oiapoque / Saint-Georges at a
+                    # 10 deg frame)
+                    continue
+                n += 1
+                ix = min(a[2] + gap, b[2] + gap) - max(a[0] - gap, b[0] - gap)
+                iy = min(a[3] + gap, b[3] + gap) - max(a[1] - gap, b[1] - gap)
+                if ix <= 0 or iy <= 0:
+                    continue
+                overlap = min(a[2], b[2]) - max(a[0], b[0]) > 0 and \
+                    min(a[3], b[3]) - max(a[1], b[1]) > 0
+                d = math.hypot(max(0.0, max(a[0], b[0]) - min(a[2], b[2])),
+                               max(0.0, max(a[1], b[1]) - min(a[3], b[3])))
+                if overlap or d < gap:
+                    rec = (round(t, 2), ta, tb, "overlap" if overlap else round(d, 1))
+                    if worst is None:
+                        worst = rec
+                    elif not isinstance(rec[3], str) and (isinstance(worst[3], str) or rec[3] < worst[3]):
+                        worst = rec
+                    bad.append(rec)
+    return {"gate": "LABEL_COLLIDE", "ok": not bad, "pairs": n,
+            "closest": worst, "collisions": bad[:8],
+            "limit": f"no text-to-text overlap and no pair closer than {gap} px (dots included)"}
+
+
+def gate_chip_stack(story, tl, cam_obj, step=0.2, band=0.34):
+    """At most one pill at the top of the frame.
+
+    2026-11-19 (france_brazil 42-45 s / 60-62 s strip): `1900 THE ARBITRATION`
+    and `CLAIMED BY FRANCE` were two dark pills stacked over the map, and so
+    were `7,080 km TO PARIS` and `5° NORTH` — a fifth of the frame's top gone.
+    A chip and a numeral with a sub line are both drawn as pills; the compiler
+    turns them (autodirect.pass_chip_single).
+    """
+    bad = []
+    worst = 0
+    import gv2
+    for t, rows in _text_frames(story, tl, cam_obj, step):
+        pills = []
+        for it, _c in rows:
+            ov = it["ov"]
+            if ov.get("kind") == "chip" or (ov.get("kind") == "number" and ov.get("sub")):
+                b = it["box"]
+                if (b[1] + b[3]) / 2.0 < band * gv2.H:
+                    pills.append(str(ov.get("text") or "")[:16])
+        worst = max(worst, len(pills))
+        if len(pills) > 1:
+            bad.append((round(t, 2), pills))
+    return {"gate": "CHIP_STACK", "ok": not bad, "max_pills": worst,
+            "stacked": bad[:6], "limit": "<= 1 chip / numeral pill above 0.34 H"}
+
+
+def gate_fill_flicker(story, tl, cam_obj, gap_s=1.60):
+    """A region's highlight does not blink, and it has one colour per episode.
+
+    2026-11-19 (france_brazil 24-40 s / 46-52 s): Guyane read blue at 24-27 s,
+    amber at 31-33 s and blue again at 40 s; `France` was re-applied three times
+    inside 49.6-52.7 s, which is also why two tints stacked to 0.66 and the
+    Oyapock plate washed flat. The compiler's continuity pass merges those
+    windows; this gate holds it to the rule — one window per area, one colour per
+    area, and an off-then-on again within a breath while the land is still on
+    screen is a fail.
+    """
+    import autodirect
+    rows = []
+    for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
+        for f in (b.get("plate") or {}).get("fills") or []:
+            reg = f.get("region")
+            if not isinstance(reg, str) or not reg:
+                continue
+            f0, f1 = autodirect._fill_window(f, tb)
+            rows.append(dict(key=autodirect._fill_part(cam_obj, reg, tb), a=f0, b=f1,
+                             col=str(f.get("col") or ""), alpha=float(f.get("alpha") or 0),
+                             region=reg))
+    by_key = {}
+    for r in rows:
+        by_key.setdefault(r["key"], []).append(r)
+    flick, tint, stacked = [], [], []
+    for key, its in by_key.items():
+        its.sort(key=lambda x: x["a"])
+        cols = {i["col"] for i in its}
+        if len(cols) > 1:
+            tint.append((key, sorted(cols)))
+        for p, q in zip(its, its[1:]):
+            if 0 < q["a"] - p["b"] <= gap_s:
+                flick.append((key, round(p["b"], 2), round(q["a"], 2), round(q["a"] - p["b"], 2)))
+            if q["a"] < p["b"] - 0.02:
+                stacked.append((key, round(p["b"], 2), round(q["a"], 2)))
+    ok = not flick and not tint and not stacked
+    return {"gate": "FILL_FLICKER", "ok": ok, "areas": len(by_key), "fills": len(rows),
+            "blinks": flick[:6], "colour_changes": tint[:4], "stacked_pairs": stacked[:4],
+            "limit": (f"one window per area (no off-then-on inside {gap_s} s while the "
+                      "region is on screen), one colour per area, no two tints at once")}
+
+
+def gate_first_frame(story, tl, cam_obj, t=0.0):
+    """The episode's first frame is a composed picture, not an empty plate.
+
+    2026-11-19 (france_brazil 0.00 s): the hook frame held a bare map — the
+    France fill began at 0.25 s and the first name at 0.30 s while the voice had
+    already started. Frame 0 now carries the subject's fill at full alpha and a
+    name (autodirect.pass_first_frame, border._fin).
+    """
+    import comp
+    c = cam_obj.at(t)
+    items = comp.collect(story, tl, c, t)
+    comp.layout(items, c, t)
+    import render_v2
+    fills = render_v2.fills_at(story, tl, t)
+    names, layers = [], []
+    for it in items:
+        ov = it["ov"]
+        if "box" not in it:
+            continue
+        al = _alpha_of(it, t)
+        if ov.get("kind") in ("label", "capital", "number", "chip", "display") and al >= 0.5:
+            names.append(str(ov.get("text") or "")[:20])
+        layers.append(ov.get("kind"))
+    fill_regions = [f.get("region") for f in fills if float(f.get("alpha") or 0) > 0.05]
+    ok = bool(fill_regions) and bool(names)
+    return {"gate": "FIRST_FRAME", "ok": ok, "t": t, "fills": fill_regions[:4],
+            "names": names[:4], "items": len(layers),
+            "limit": "frame 0 carries the subject's fill and at least one name at alpha >= 0.5"}
+
+
+def gate_plate_res(story, tl, cam_obj, step=0.5):
+    """The plate a frame is served from can actually carry its pixels.
+
+    2026-11-19 (france_brazil 48-51 s): the bridge beat was 0.44 deg wide and
+    `plate.pick` handed it the z10 mosaic (728 px/deg) because the only z12 plate
+    was 0.5 deg wide — a 3.4x upsample of the frame the beat is about. Every
+    sample is scored by the effective rate of its plate against the frame's own
+    need, on bands: the closer the shot, the less upsampling is allowed.
+    """
+    import plate
+    band = ((1.5, 0.90), (3.0, 0.70), (8.0, 0.55), (20.0, 0.45), (1e9, 0.30))
+    bad, rows, worst = [], [], (9.9, None)
+    t = 0.0
+    while t <= tl["total"] + 1e-6:
+        c = cam_obj.at(t)
+        p = plate.source(c)
+        need = 1920.0 / max(0.008, float(c.hd))
+        eff = float(p["ppd_lat"]) / need
+        lim = next(v for h, v in band if c.hd <= h)
+        rows.append((round(t, 1), round(float(c.hd), 2), p["name"], round(eff, 2)))
+        if eff < worst[0]:
+            worst = (round(eff, 2), round(t, 1), p["name"], round(float(c.hd), 2), lim)
+        if eff + 1e-9 < lim:
+            bad.append((round(t, 1), round(float(c.hd), 2), p["name"], round(eff, 2), lim))
+        t += step
+    return {"gate": "PLATE_RES", "ok": not bad, "samples": len(rows), "worst": worst,
+            "under": bad[:8],
+            "limit": "effective plate rate >= 0.90 at hd<=1.5, 0.70 at <=3, 0.55 at <=8, "
+                     "0.45 at <=20, 0.30 beyond"}
+
+
+def gate_plate_artifact(story, tl, cam_obj, step=0.5, flat_limit=0.08, seam_limit=1, max_hd=6.0):
+    """A plate has no flat patch standing in for ground, and no hard seam line.
+
+    2026-11-19 (france_brazil 48-52 s strip): the frame read a flat olive plate
+    with a straight edge across it. Half of that was two fills stacking (fixed in
+    the compiler), and half is what a plate does when a source tile is missing:
+    the bake fills the gap from a coarser plate, and the result is a square of
+    blurred colour with a straight edge. This reads the bare plate (fills off) and
+    flags (a) blocks with no detail beside blocks that have some, and (b) a single
+    column/row whose tone step is far above the frame's own texture.
+    """
+    import numpy as np
+    from PIL import Image as _Image
+    import plate as plate_mod
+    bad_flat, bad_seam = [], []
+    t = 0.0
+    while t <= tl["total"] + 1e-6:
+        c = cam_obj.at(t)
+        if float(c.hd) > max_hd:
+            # a wide plate is meant to be smooth: the Sahara and the Greenland
+            # ice sheet are 10 % flat by nature, and a missing tile at 40 deg is
+            # a few pixels. The rule is about close frames, where a flat patch
+            # stands in for ground the camera is looking at.
+            t += step
+            continue
+        im = plate_mod.crop(c)
+        small = im.convert("RGB").resize((270, 480), _Image.BILINEAR)
+        arr = np.asarray(small).astype(np.float32)
+        f = np.asarray(small.convert("L")).astype(np.float32)
+        # local detail in 16x16 blocks
+        bh, bw = f.shape[0] // 16, f.shape[1] // 16
+        blocks = f[:bh * 16, :bw * 16].reshape(bh, 16, bw, 16).swapaxes(1, 2)
+        std = blocks.std(axis=(2, 3))
+        mean = blocks.mean(axis=(2, 3))
+        flat = std < 1.6
+        # a flat block only counts when a textured block is beside it
+        halo = np.zeros_like(flat)
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                if dy == 0 and dx == 0:
+                    continue
+                ys = slice(max(0, dy), bh + min(0, dy))
+                xs = slice(max(0, dx), bw + min(0, dx))
+                ys2 = slice(max(0, -dy), bh + min(0, -dy))
+                xs2 = slice(max(0, -dx), bw + min(0, -dx))
+                halo[ys, xs] |= (std[ys2, xs2] > 6.0)
+        flag = flat & halo
+        # open water is flat by nature and is blue in every plate: only a flat
+        # land-bright block can be a missing tile (reading the plate's land mask
+        # instead cost ~30 MB of mask per plate on a 2.5 GB box)
+        rgb = arr[:bh * 16, :bw * 16].reshape(bh, 16, bw, 16, 3).swapaxes(1, 2).mean(axis=(2, 3))
+        water = (rgb[:, :, 2] > rgb[:, :, 0] * 1.12) & (rgb[:, :, 2] > 40)
+        flag = flag & ~water
+        share = float(flag.mean())
+        if share > flat_limit:
+            bad_flat.append((round(t, 1), round(share, 3), plate_mod.which(c)))
+        # seam: a column or row of the sampled frame whose tone step is far
+        # above the frame's own median step (a straight edge across the plate)
+        col = np.abs(np.diff(f.mean(axis=0))).max()
+        row = np.abs(np.diff(f.mean(axis=1))).max()
+        med = float(np.median(np.abs(np.diff(f, axis=1))) + 1e-6)
+        ratio = max(col, row) / med
+        if ratio > 9.0 and max(col, row) > 26.0:
+            bad_seam.append((round(t, 1), round(float(ratio), 1), round(float(max(col, row)), 1)))
+        t += step
+    ok = not bad_flat and len(bad_seam) <= seam_limit
+    return {"gate": "PLATE_ARTIFACT", "ok": ok, "flat_frames": bad_flat[:6],
+            "seam_frames": len(bad_seam), "seams": bad_seam[:6],
+            "limit": (f"close frames (hd <= {max_hd:g}): flat land patch <= {flat_limit:.0%} "
+                      f"of the plate; <= {seam_limit} hard seam row/col")}
+
+
 def main():
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # ggt_template
@@ -1838,6 +2098,10 @@ def main():
         # 2026-11-19: the france_brazil strip's four defects, as gates
         gate_text_on_land(story, tl, cam), gate_duplicate_label(story, tl, cam),
         gate_early_overlay(story, tl, cam), gate_subject_in_frame(story, tl, cam),
+        # 2026-11-19 (the 8 defects of the second strip review), as gates
+        gate_fill_flicker(story, tl, cam), gate_label_collide(story, tl, cam),
+        gate_chip_stack(story, tl, cam), gate_first_frame(story, tl, cam),
+        gate_plate_res(story, tl, cam), gate_plate_artifact(story, tl, cam),
         gate_fill_context(story, tl),
         gate_plate_pad(story, tl, cam), gate_safe_margin(story, tl, cam),
         gate_sfx(OUT / "mix_report.json"),

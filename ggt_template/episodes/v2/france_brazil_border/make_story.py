@@ -83,6 +83,18 @@ M = GEO["mouth"]
 T = GEO["tripoint"]
 J = GEO["junction"]
 
+# The Atlantic crossing is drawn, not implied: a dashed long-haul line from
+# Paris to Cayenne with the airliner riding it (the longest-flight pattern).
+# 21-23 s used to be four seconds of empty ocean under a chip.
+TRANSIT = [[2.35, 48.86], [0.2, 47.6], [-7.0, 45.2], [-18.0, 40.0],
+           [-30.0, 32.0], [-41.0, 22.0], [-48.5, 11.0], [-52.31, 4.92]]
+
+# One border, two courses. The 427 km leg is water (the Oyapock) and the
+# 303 km leg is a watershed along the Tumuc-Humac: drawn as one white line they
+# were the same 730 km line twice. Each leg now has its own colour and weight.
+RIVER_COL = [96, 208, 255]
+HILL_COL = [246, 198, 104]
+
 beats = [
     beat("b01_hook", "hook",
          "France has eight land borders. |Which one is the longest? |Germany? Spain?",
@@ -148,7 +160,15 @@ beats = [
          ["Cross the Atlantic", "the whole ocean", "the north coast of South America"],
          [[1.9, -46.0, 15.0, 40.0, "cruise"]],
          overlays=[
-             label("ATLANTIC OCEAN", pos=[0.5, 0.3], a=0.4, b=4.4, fs=0.8),
+             {"kind": "route", "pts": TRANSIT, "style": "barber", "col": [214, 48, 42],
+              "dash": [10, 8], "w": 0.0026, "thin": True, "glow": 0, "reveal": 0.0,
+              "rider": "airliner", "rider_h": 0.075, "ride": "cruise", "ride_speed": 0.07,
+              "persist": "transit", "a": -0.15, "b": 4.3},
+             {"kind": "prop", "icon": "airliner", "id": "transit-air", "path": TRANSIT,
+              "span": [0.46, 0.94], "h": 0.066, "enter": "pop", "yaw_lock": 0, "rot": 135,
+              "why": "the crossing is a flight from Paris to Cayenne",
+              "a": -0.15, "b": 4.3},
+             label("ATLANTIC OCEAN", pos=[0.31, 0.30], a=0.4, b=4.4, fs=0.8),
          ]),
 
     beat("b06_guiana", "turn",
@@ -203,11 +223,14 @@ beats = [
          ["Four hundred and twenty-seven kilometres", "of this border is river"],
          [[2.1, -51.85, 3.9, 4.6]],
          overlays=[
-             {"kind": "route", "id": "border", "pts": B_FULL, "col": [255, 255, 255],
-              "w": 0.006, "a": -1.0, "b": 4.4},
+             {"kind": "route", "id": "hill", "pts": B_HILL, "col": [150, 156, 162],
+              "w": 0.0040, "thin": True, "a": -1.0, "b": 4.4},
+             {"kind": "route", "id": "river", "pts": B_RIVER, "col": RIVER_COL,
+              "w": 0.0085, "reveal": 0.0, "a": -1.0, "b": 4.4},
              measure(B_RIVER[::-1], "427 km",
                      "427.2 km of the border runs down the Oyapock; the drawn river leg is "
-                     "389 km because the polyline drops its meanders", w=0.0055),
+                     "389 km because the polyline drops its meanders", w=0.0055,
+                     col=RIVER_COL),
              number("427 km", "THE RIVER", a=0.4, b=4.2),
          ]),
 
@@ -216,11 +239,14 @@ beats = [
          ["The rest, three hundred and three", "runs along the watershed"],
          [[2.2, -53.9, 2.35, 6.8]],
          overlays=[
-             {"kind": "route", "id": "border", "pts": B_FULL, "col": [255, 255, 255],
-              "w": 0.006, "a": -1.0, "b": 4.5},
+             {"kind": "route", "id": "river", "pts": B_RIVER, "col": [120, 150, 160],
+              "w": 0.0040, "thin": True, "a": -1.0, "b": 4.5},
+             {"kind": "route", "id": "hill", "pts": B_HILL, "col": HILL_COL,
+              "w": 0.0085, "reveal": 0.0, "a": -1.0, "b": 4.5},
              measure(B_HILL[::-1], "303 km",
                      "303.2 km of the border follows the watershed line along the Tumuc-Humac; "
-                     "the drawn leg is 247 km of simplified course", w=0.0055),
+                     "the drawn leg is 247 km of simplified course", w=0.0055,
+                     col=HILL_COL),
              number("303 km", "THE WATERSHED", a=0.4, b=4.3),
              label("TUMUC-HUMAC", pos=[0.5, 0.3], a=1.0, b=4.6, fs=0.7),
          ]),
@@ -279,7 +305,7 @@ beats = [
          overlays=[
              {"kind": "chip", "text": "THE EURO", "pos": [0.5, 0.24], "a": 0.3, "b": 2.0},
              {"kind": "chip", "text": "EU CITIZENS", "pos": [0.5, 0.24], "a": 1.6, "b": 3.2},
-             label("KOUROU", pos=[0.62, 0.36], a=2.2, b=4.7, fs=0.72),
+             label("KOUROU", pos=[0.30, 0.40], a=2.2, b=4.7, fs=0.72),
              {"kind": "pin", "geo": [-52.7695, 5.1595], "a": 2.3, "b": 4.7},
          ]),
 
@@ -290,7 +316,7 @@ beats = [
          overlays=[
              {"kind": "chip", "text": "7,080 km TO PARIS", "pos": [0.5, 0.22],
               "a": 0.4, "b": 4.4},
-             label("KOUROU", pos=[0.6, 0.42], a=0.3, b=2.6, fs=0.66),
+             label("KOUROU", pos=[0.30, 0.44], a=0.3, b=2.6, fs=0.66),
              {"kind": "pin", "geo": [-52.7695, 5.1595], "a": 0.3, "b": 4.5},
              {"kind": "chip", "text": "5° NORTH", "pos": [0.5, 0.33], "a": 2.2, "b": 4.4},
          ]),

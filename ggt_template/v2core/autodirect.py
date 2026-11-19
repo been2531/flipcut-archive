@@ -1301,6 +1301,399 @@ def pass_land_lock(story, tl, log):
                             "region": ov["region"], "was": raw or None})
 
 
+# ------------------------------------------------------------ fill continuity
+FILL_GAP_MERGE = 1.25      # two windows this close are one life
+FILL_GAP_BRIDGE = 4.50     # a longer breath is bridged while the region is in shot
+FILL_ALPHA_MAX = 0.44      # above this the plate stops reading through the tint
+FILL_FALLBACK_COL = "#9DB4C0"
+
+
+FILL_ALIAS = {"guyane francaise": "France|Guyane française",
+              "french guiana": "France|Guyane française",
+              "amapa": "Brazil|Amapá"}
+
+
+def _fill_part(cam, region, tb):
+    """The part of a multi-part country the camera is actually looking at.
+
+    Natural Earth's `France` is the metropolis *and* Guyane in one feature, so a
+    fill written for `France` while the camera is on the Oyapock paints Guyane.
+    Grouping by the visible part keeps one colour per area the viewer is
+    looking at (Guyane blue in South America, France cream in Europe) without
+    letting the colour flip inside one continuous stretch.
+    """
+    alias = FILL_ALIAS.get(_norm(region))
+    if alias:
+        return alias
+    mid = cam.at(0.5 * (tb["t0"] + tb["t1"]))
+    vis = visible_region(mid, region)
+    return vis or region
+
+
+def _region_holds(cam, region, a, b, need=0.7):
+    """Is this region on screen through the whole breath a..b?"""
+    if b - a < 0.05:
+        return True
+    n = 5
+    hit = 0
+    for i in range(n):
+        t = a + (b - a) * (i + 0.5) / n
+        if visible_region(cam.at(t), region) is not None:
+            hit += 1
+    return hit >= need * n
+
+
+def pass_fill_continuity(story, tl, log):
+    """One lit area per region: no flicker, no second tint stacking on the first.
+
+    2026-11-19 (france_brazil strips): the compiler added a fill of its own for
+    every caption cue it thought was uncovered, and the stage pass added a
+    "layer under a thin frame" on top, so the same region was re-lit (and
+    re-coloured) several times inside one stretch. At 49.6-52.7 s three `France`
+    fills overlapped: two tints of 0.42 stack to 0.66 and the Oyapock shot went
+    from jungle to a flat sand plate with a tone step where the second one
+    began; Guyane read blue at 24-27 s and amber at 31-33 s for the same land.
+
+    The rule is the one a map needs: while the region is in the camera, its
+    highlight stays on (windows merge, a short breath is bridged when the land
+    is still on screen), a region has exactly one colour for the whole episode,
+    and no frame carries two tints of the same region.
+    """
+    import gv2
+    try:
+        cam = gv2.build_camera(story, tl)
+    except Exception:                                             # noqa: BLE001
+        return
+    items = []
+    for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
+        for f in (b.get("plate") or {}).get("fills") or []:
+            reg = f.get("region")
+            if not isinstance(reg, str) or not reg:
+                continue
+            f0, f1 = _fill_window(f, tb)
+            items.append(dict(f=f, bi=bi, a=f0, b=f1, region=reg,
+                              key=_fill_part(cam, reg, tb),
+                              col=f.get("col"), alpha=float(f.get("alpha", 0.78)),
+                              auto=f.get("auto"), why=f.get("why") or ""))
+    if not items:
+        return
+    # one colour per area: the first authored (non-auto) fill wins, and a
+    # compiler-added fill inherits it instead of inventing an amber of its own
+    base = {}
+    for it in sorted(items, key=lambda x: (x["a"], x["auto"] or "")):
+        if it["auto"]:
+            continue
+        if it["key"] not in base and it["col"]:
+            base[it["key"]] = (it["col"], min(FILL_ALPHA_MAX, it["alpha"]))
+    groups = {}
+    for it in items:
+        groups.setdefault(it["key"], []).append(it)
+    rebuilt = []
+    for key, its in groups.items():
+        its.sort(key=lambda x: x["a"])
+        col, alpha = base.get(key, (FILL_FALLBACK_COL, 0.40))
+        merged = []
+        for it in its:
+            if merged and it["a"] <= merged[-1]["b"] + FILL_GAP_MERGE:
+                merged[-1]["b"] = max(merged[-1]["b"], it["b"])
+                merged[-1]["src"].append(it)
+            else:
+                merged.append(dict(a=it["a"], b=it["b"], src=[it]))
+        out = []
+        for m in merged:
+            if out:
+                prev = out[-1]
+                gap = m["a"] - prev["b"]
+                if 0 < gap <= FILL_GAP_BRIDGE and _region_holds(cam, key, prev["b"], m["a"]):
+                    prev["b"] = m["b"]
+                    prev["src"].extend(m["src"])
+                    continue
+            out.append(m)
+        for m in out:
+            why = next((s["why"] for s in m["src"] if s["why"] and not s["auto"]),
+                       next((s["why"] for s in m["src"] if s["why"]), "kept lit while the region is on screen"))
+            rebuilt.append(dict(key=key, a=m["a"], b=m["b"], col=col,
+                                alpha=alpha, why=why, src=m["src"]))
+    # a highlight that opens the episode is on the first frame (0.00 s is a frame
+    # like any other: the hook country was still unlit until 0.31 s)
+    for r in rebuilt:
+        if r["a"] < 1.2:
+            r["a"] = 0.0
+    changed = 0
+    for b in story["beats"]:
+        if b.get("plate") and (b["plate"].get("fills") is not None):
+            b["plate"]["fills"] = []
+    for r in sorted(rebuilt, key=lambda x: x["a"]):
+        bi = _beat_of(tl, min(r["a"], tl["beats"][-1]["t1"] - 0.01))
+        tb = tl["beats"][bi]
+        if r["b"] <= r["a"] + 0.05:
+            continue
+        f = {"region": r["key"], "col": r["col"], "alpha": round(r["alpha"], 3),
+             "a": round(r["a"] - tb["t0"], 3), "b": round(r["b"] - tb["t0"], 3),
+             "ease": 0.45, "why": r["why"], "auto": "fill:continuity"}
+        if r["a"] <= tb["t0"] + 1e-6:
+            # the first frame is already lit: an explicit pop (FILL_EASE allows
+            # wipe 0), because an ease-in from 0 would spend that frame
+            f["ease"] = 0.0
+            f["wipe"] = 0
+        story["beats"][bi].setdefault("plate", {}).setdefault("fills", []).append(f)
+        changed += 1
+    log.append({"rule": "fill:continuity", "fills_in": len(items), "fills_out": changed,
+                "areas": sorted(groups)})
+
+
+# ------------------------------------------------------------- one top pill
+TOP_BAND = 0.34          # anything whose pill sits above this shares the top
+
+
+def _top_pill(ov):
+    """Is this overlay drawn as a pill in the top band?"""
+    k = ov.get("kind")
+    pos = ov.get("pos")
+    if not pos or ov.get("_culled"):
+        return False
+    try:
+        y = float(pos[1])
+    except Exception:                                             # noqa: BLE001
+        return False
+    if y >= TOP_BAND:
+        return False
+    if k == "chip":
+        return True
+    if k == "number" and (ov.get("sub") or ov.get("chip")):
+        return True
+    return False
+
+
+def pass_chip_single(story, tl, log):
+    """At most one pill at the top of the frame — a second one waits its turn.
+
+    2026-11-19 (france_brazil 41-45 s / 60-62 s): `1900 THE ARBITRATION` and
+    `CLAIMED BY FRANCE` were stacked, and `7,080 km TO PARIS` with `5° NORTH`,
+    two dark pills eating a fifth of the frame's top. Two readings about
+    different clauses now take turns inside their own windows; if neither can
+    hold a readable dwell alone they are merged into one pill (main + sub).
+    """
+    import comp
+    for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
+        pills = []
+        for ov in b.get("overlays") or []:
+            if not _top_pill(ov):
+                continue
+            a, z = comp._frames_of(ov, tb)
+            z = z if z is not None else a + comp.MIN_DWELL.get(ov["kind"], 1.3)
+            pills.append(dict(ov=ov, a=a, b=z))
+        if len(pills) < 2:
+            continue
+        pills.sort(key=lambda p: p["a"])
+        for i in range(len(pills) - 1):
+            p, q = pills[i], pills[i + 1]
+            if q["ov"].get("_culled") or p["ov"].get("_culled"):
+                continue
+            if q["a"] >= p["b"] - 0.05:
+                continue
+            need = 1.40
+            lo, hi = max(p["a"], q["a"]), min(p["b"], q["b"])
+            # 1. a boundary inside the overlap that leaves each pill a read
+            cut = None
+            for cand in (q["a"] + need, p["b"] - need):
+                if lo + need - 1e-6 <= cand <= hi - need + 1e-6:
+                    cut = round(cand, 3)
+                    break
+            if cut is not None:
+                old_a, old_b = p["ov"].get("a"), p["ov"].get("b")
+                p["ov"]["b"] = round(cut - tl["beats"][bi]["t0"], 3)
+                q_old = q["ov"].get("a")
+                q["ov"]["a"] = round(cut - tl["beats"][bi]["t0"], 3)
+                log.append({"rule": "chip:turn", "beat": b.get("id"), "at": cut,
+                            "a_from": old_a, "b_to": p["ov"]["b"],
+                            "q_a_from": q_old, "q_a_to": q["ov"]["a"]})
+                continue
+            # 2. the later pill simply waits until the first one has gone
+            if q["b"] - p["b"] >= need and p["b"] > q["a"]:
+                q_old = q["ov"].get("a")
+                q["ov"]["a"] = round(p["b"] - tl["beats"][bi]["t0"], 3)
+                log.append({"rule": "chip:wait", "beat": b.get("id"),
+                            "at": p["b"], "q_a_from": q_old, "q_a_to": q["ov"]["a"]})
+                continue
+            # 3. neither fits alone: one pill, the later reading as its sub line
+            kv, dv = p["ov"], q["ov"]
+            ktext = str(kv.get("text") or "")
+            dtext = str(dv.get("text") or "")
+            if not kv.get("sub2"):
+                kv["sub2"] = dtext
+                kv["b"] = max(float(kv.get("b") or 0), q["b"] - tl["beats"][bi]["t0"])
+            dv["_culled"] = True
+            log.append({"rule": "chip:merge", "beat": b.get("id"),
+                        "kept": ktext[:20], "into_sub": dtext[:20]})
+
+
+def pass_say_sync(story, tl, log, lead=0.95):
+    """The camera has arrived by the time the line names the place.
+
+    2026-11-19 (france_brazil 10.5-12 s and 16 s): `Belgium is close behind` ran
+    1.7 s over the Pyrenees before the camera reached Belgium, and `The winner
+    is not in Europe` was spoken while the frame was still filling with Europe
+    - the zoom-out only landed as the line ended. A beat's first key is its
+    arrival, so the arrival is pulled to `lead` after the beat's first cue; the
+    burst then starts earlier and travels its own 0.6-0.9 s instead of waiting.
+
+    Only when the beat changes what is on screen: the cue names a region that is
+    not in shot yet, or the move widens the frame by 1.8x or more (a pull-out has
+    to land on the wide frame while the line still plays). The pull never opens
+    a burst gap wider than CAM_BURST allows.
+    """
+    import comp
+    import gv2
+    cues = comp.caption_cues(tl)
+    keys = []
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for m in (b.get("cam") or {}).get("moves") or []:
+            keys.append(tb["t0"] + float(m[0]))
+    keys.sort()
+    try:
+        cam = gv2.build_camera(story, tl)
+    except Exception:                                             # noqa: BLE001
+        cam = None
+    voc = vocab(story)
+    for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
+        moves = (b.get("cam") or {}).get("moves") or []
+        if not moves:
+            continue
+        cue = next((c for c in cues if c["beat"] == bi), None)
+        if cue is None:
+            continue
+        t_arr = tb["t0"] + float(moves[0][0])
+        target = cue["t0"] + lead
+        if t_arr <= target + 0.15 or t_arr <= tb["t0"] + 0.2:
+            continue
+        new_place, wide = False, False
+        if cam is not None:
+            for reg in named_regions(cue["cap"], voc):
+                if visible_region(cam.at(cue["t0"]), reg) is None:
+                    new_place = True
+            try:
+                # a pull-OUT has to land on the wide frame while the line plays;
+                # a dive-in reads fine arriving late (the word is about the close-up)
+                wide = float(cam.at(t_arr).hd) >= 1.8 * float(cam.at(cue["t0"]).hd)
+            except Exception:                                     # noqa: BLE001
+                wide = False
+        if not (new_place or wide):
+            continue
+        new_t = max(tb["t0"] + 0.20, target)
+        prev = max([k for k in keys if k < t_arr - 1e-6], default=None)
+        if prev is not None and new_t - prev > 3.10:
+            new_t = prev + 3.10
+        if t_arr - new_t < 0.20:
+            continue
+        new = round(new_t - tb["t0"], 3)
+        shift = float(moves[0][0]) - new
+        log.append({"rule": "say:camera", "beat": b.get("id"), "cue": cue["cap"][:34],
+                    "arrive_from": round(t_arr, 2), "arrive_to": round(new_t, 2),
+                    "move0_from": moves[0][0], "move0_to": new, "why": "pull-out" if wide else "new place"})
+        moves[0] = [new] + list(moves[0][1:])
+        if wide and len(moves) > 1 and shift >= 0.35:
+            # a pull-out that lands earlier must not leave the shot still for
+            # four seconds afterwards: the rest of the beat's move travels with
+            # it (the line is playing, the camera keeps working)
+            for m in moves[1:]:
+                m[0] = round(max(0.15, float(m[0]) - shift), 3)
+
+
+def pass_named_lit(story, tl, log):
+    """Two countries in one sentence: both are lit, not just the first.
+
+    2026-11-19 (france_brazil 13-15 s): `Switzerland and Germany come up short`
+    filled Switzerland and left Germany — named in the same breath and labelled
+    on the frame — unlit. When a cue names two or more regions and each has a
+    label on screen, each gets the episode's own colour for that region.
+    """
+    import comp
+    import gv2
+    voc = vocab(story)
+    try:
+        cam = gv2.build_camera(story, tl)
+    except Exception:                                             # noqa: BLE001
+        cam = None
+    for c in comp.caption_cues(tl):
+        regs = named_regions(c["cap"], voc)
+        if len(regs) < 2:
+            continue
+        tb = tl["beats"][c["beat"]]
+        have = set()
+        for b2, tb2 in zip(story["beats"], tl["beats"]):
+            for f in (b2.get("plate") or {}).get("fills") or []:
+                f0, f1 = _fill_window(f, tb2)
+                # 60 % of the cue is enough: a fill authored to the beat's own
+                # end usually stops a few tenths before the cue does
+                ov = max(0.0, min(c["t1"], f1) - max(c["t0"], f0))
+                if ov >= 0.6 * max(0.1, c["t1"] - c["t0"]):
+                    have.add(f.get("region"))
+        # only when the line is already lighting one of the two: a bare `A and B`
+        # does not turn every named country into a tinted country
+        if not (have & set(regs)):
+            continue
+        for reg in regs:
+            if reg in have:
+                continue
+            if cam is not None and not _region_holds(cam, reg, c["t0"], c["t1"], need=0.6):
+                continue
+            lab = None
+            for b2 in story["beats"]:
+                for ov in b2.get("overlays") or []:
+                    if ov.get("kind") != "label" or ov.get("pos"):
+                        continue
+                    if _norm(str(ov.get("region") or "")) == _norm(reg) or \
+                            _norm(str(ov.get("text") or "")) == _norm(reg):
+                        lab = ov
+                        break
+                if lab is not None:
+                    break
+            if lab is None:
+                continue
+            col, al = _fill_col(story, reg)
+            f = {"region": reg, "col": col, "alpha": min(al, FILL_ALPHA_MAX),
+                 "a": round(c["t0"] - tb["t0"] - 0.10, 3),
+                 "b": round(c["t1"] - tb["t0"] + 0.22, 3),
+                 "ease": 0.45, "why": "named in the line beside another country",
+                 "auto": "say:lit"}
+            story["beats"][c["beat"]].setdefault("plate", {}).setdefault("fills", []).append(f)
+            log.append({"rule": "say:lit", "region": reg, "cue": c["cap"][:34]})
+
+
+def pass_first_frame(story, tl, log):
+    """The hook is on the first frame: lit country, name, caption at 0.00 s.
+
+    2026-11-19 (france_brazil 0.00 s): the episode opened on a bare plate for a
+    fifth of a second — the fill began at 0.25 s and the first name at 0.30 s,
+    while the voice had already started. The first beat's subject fill and its
+    first name now start at 0.
+    """
+    import comp
+    if not story["beats"]:
+        return
+    watched = False
+    b, tb = story["beats"][0], tl["beats"][0]
+    # the timeline starts at the first word (0.08 s), so a window authored at
+    # 0 in the beat is 0.08 on the clock: the hook is pulled to absolute 0
+    t0 = float(tb["t0"])
+    for f in (b.get("plate") or {}).get("fills") or []:
+        if float(f.get("a", 0)) > -0.001:
+            f["a"] = round(-t0, 3)
+            f["ease"] = 0.0
+            watched = True
+    first = [ov for ov in (b.get("overlays") or [])
+             if ov.get("kind") in ("label", "capital", "number", "chip", "display")
+             and not ov.get("_culled")]
+    if first:
+        first.sort(key=lambda o: float(o.get("a") or 0))
+        if float(first[0].get("a") or 0) > -0.001:
+            first[0]["a"] = round(-t0, 3)
+            watched = True
+    if watched:
+        log.append({"rule": "first:frame", "beat": b.get("id")})
+
+
 def compile_story(story, tl):
     cfg = story.get("autodirect", True)
     if cfg is False:
@@ -1365,10 +1758,22 @@ def compile_story(story, tl):
     # last, on the finished set of devices: a pass that adds names (no_empty,
     # event tags, gap carry) can still land one over another, and a camera key
     # is only final once the beats are timed
+    if cfg.get("say_sync", True):
+        pass_say_sync(s, tl, log)
+    if cfg.get("named_lit", True):
+        pass_named_lit(s, tl, log)
     if cfg.get("arrive", True):
         pass_arrive(s, tl, log)
     if cfg.get("land", True):
         pass_land_lock(s, tl, log)
+    if cfg.get("chip_single", True):
+        pass_chip_single(s, tl, log)
+    # last on the fills: everything above may add one (cover, gaps, stage layer,
+    # named_lit), and the continuity pass owns colour and stacking
+    if cfg.get("fill_continuity", True):
+        pass_fill_continuity(s, tl, log)
+    if cfg.get("first_frame", True):
+        pass_first_frame(s, tl, log)
     if cfg.get("label_dedupe", True):
         pass_label_dedupe(s, tl, log)
     # A pass that runs mid-compile (stage.no_empty asks the planner where the

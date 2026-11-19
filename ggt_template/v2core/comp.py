@@ -443,6 +443,33 @@ def _oblique_view(fr, spec):
 
 
 def _paint_fills(fr, cam, fills, t, layers):
+    # One tint per region, even if the story hands over two: two fills of the
+    # same region used to composite (0.42 + 0.42 = 0.66) and the plate under
+    # them vanished, with a visible tone step where the second one began
+    # (france_brazil 50.25-51.64 s, the Oyapock shot). The compiler merges the
+    # windows (autodirect.pass_fill_continuity); this keeps a hand-written
+    # story from stacking them too.
+    seen = {}
+    uniq = []
+    for f in fills:
+        if t < float(f.get("a", 0)) or t > float(f.get("b", 1e9)):
+            continue
+        reg = f.get("region")
+        if isinstance(reg, str):
+            if reg in seen:
+                # the later window wins its colour when it is the authored one
+                if f.get("col") and not seen[reg].get("col"):
+                    uniq[uniq.index(seen[reg])] = f
+                continue
+            seen[reg] = f
+        uniq.append(f)
+    fills = uniq
+    # A fill locates a region at map scale; on a street-scale frame the same
+    # alpha is a wash that erases the very river the shot is about (the
+    # Oiapoque bridge is 1.15 deg tall). The tint thins out as the camera
+    # closes in instead of switching off.
+    hd = float(getattr(cam, "hd", 8.0) or 8.0)
+    zoom_k = min(1.0, max(0.30, (hd / 3.0) ** 0.6))
     for f in fills:
         if t < float(f.get("a", 0)) or t > float(f.get("b", 1e9)):
             continue
@@ -478,6 +505,7 @@ def _paint_fills(fr, cam, fills, t, layers):
             # the same eased ramp the photo branch uses (linework.fill_alpha):
             # a cubic ease-out in, a 0.18 s tail out
             alpha = linework.fill_alpha(dict(f, ease=ease), t)
+        alpha *= zoom_k
         rings = region_rings(f["region"])
         col = _hex(f.get("col") or "#888888")
         ang = float(f.get("wipe_angle", 210))
@@ -1084,34 +1112,51 @@ _SUB_CACHE = OrderedDict()
 
 
 def _with_sub(spr, ov):
-    sub = str(ov.get("sub") or "").strip()
+    # Up to two sub lines: `sub` is the unit / subject, `sub2` lets the compiler
+    # fold a second top-frame pill into the same reading instead of stacking a
+    # second dark pill over the map (france_brazil 41-45 s / 60-62 s).
+    subs = [str(ov.get("sub") or "").strip(), str(ov.get("sub2") or "").strip()]
+    subs = [s for s in subs if s]
+    if not subs:
+        return spr
+    if spr is None:
+        return spr
     # A sentence parked under a digit is a second caption. It blows the box
     # up until the digits pile on top of each other. A unit ("THE NORTH",
     # "b/d") stays. A clause does not.
-    if ov.get("kind") == "number" and len(sub.split()) > 2:
-        return spr
-    if spr is None or not sub:
-        return spr
-    key = (id(spr), spr.width, spr.height, sub)
+    if ov.get("kind") == "number":
+        subs = [s for s in subs if len(s.split()) <= 2]
+        if not subs:
+            return spr
+    key = (id(spr), spr.width, spr.height, tuple(subs))
     hit = _SUB_CACHE.get(key)
     if hit is not None:
         return hit
     p1 = _ink_pad(spr)
     ink_h = max(1, spr.height - 2 * p1)
     fs = min(64.0, max(34.0, ink_h * 0.30))
-    s2 = _sprite(sub, fs, SUB_COL, SUB_FACE, 0, TWO_TIER, tracking=0.06)
-    p2 = _ink_pad(s2)
-    while s2.width - 2 * p2 > TEXT_MAX_W * W and fs > 24:
-        fs *= 0.9
+    lines = []
+    for sub in subs:
         s2 = _sprite(sub, fs, SUB_COL, SUB_FACE, 0, TWO_TIER, tracking=0.06)
         p2 = _ink_pad(s2)
+        while s2.width - 2 * p2 > TEXT_MAX_W * W and fs > 24:
+            fs *= 0.9
+            s2 = _sprite(sub, fs, SUB_COL, SUB_FACE, 0, TWO_TIER, tracking=0.06)
+            p2 = _ink_pad(s2)
+        lines.append((s2, p2))
     gap = max(6, int(fs * 0.25))
-    w = max(spr.width, s2.width)
-    h = spr.height - p1 + gap + s2.height - p2
-    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    im.alpha_composite(spr, ((w - spr.width) // 2, 0))
-    im.alpha_composite(s2, ((w - s2.width) // 2, spr.height - p1 + gap - p2))
-    im._pad = min(p1, p2)
+    w = max([spr.width] + [l[0].width for l in lines])
+    line_h = max(1, int(round(fs * 1.16)))
+    h = int(spr.height - p1 + len(lines) * (gap + line_h))
+    im = Image.new("RGBA", (int(w), int(h)), (0, 0, 0, 0))
+    im.alpha_composite(spr, ((int(w) - spr.width) // 2, 0))
+    y = spr.height - p1
+    pad = p1
+    for s2, p2 in lines:
+        im.alpha_composite(s2, ((int(w) - s2.width) // 2, int(y + gap - p2)))
+        y += gap + line_h
+        pad = min(pad, p2)
+    im._pad = pad
     _SUB_CACHE[key] = im
     while len(_SUB_CACHE) > 48:
         _SUB_CACHE.popitem(last=False)
@@ -1120,7 +1165,9 @@ def _with_sub(spr, ov):
 
 def _text_for(ov, cam, scale=1.0):
     spr = _text_for_main(ov, cam, scale)
-    if ov.get("kind") in ("display", "wordmark", "number") and ov.get("sub"):
+    # a chip takes a sub line too: the compiler folds a second top-frame pill
+    # into the first one's `sub2` instead of stacking a second dark pill
+    if ov.get("kind") in ("display", "wordmark", "number", "chip") and (ov.get("sub") or ov.get("sub2")):
         return _with_sub(spr, ov)
     return spr
 
@@ -1137,6 +1184,78 @@ def _stack_lines(ov, cam, scale, text):
 
 SCALES = (1.0, 0.88, 0.76, 0.65, 0.55)
 CAP_SIDES = ((1, 0), (-1, 0), (0.0, -1.2), (0.0, 1.2), (1, -0.6), (-1, 1.0))
+
+
+def _clear_dots(planned, cam):
+    """No name is ever written over a capital's dot, and no name over another.
+
+    The dot is fixed on its town while the words around it are placed, so a label
+    planned *before* the towns (france_brazil `THE BRIDGE`, 47.6-49.6 s) could
+    still take the pixel the dot lands on. This runs last: every name that lands
+    on a dot (or, after stepping off it, on another name) is re-seated by trying
+    the box-sized offsets around its anchor and taking the first that is clear of
+    every dot and every other word at every sample of its window.
+    """
+    dots = []
+    for pl in planned:
+        dg = pl.get("dot")
+        if dg and pl["ov"].get("kind") in ("capital", "pin"):
+            dots.append((dg, pl["win"]))
+    if not dots:
+        return
+    others = [pl for pl in planned
+              if pl["ov"].get("kind") in ("label", "capital", "number", "display", "chip")]
+    for pl in others:
+        ov = pl["ov"]
+        if ov.get("kind") == "capital":
+            continue
+        if ov.get("kind") == "label" and ov.get("region"):
+            # a country's own name is held to its country (TEXT_ON_LAND): moving
+            # it to dodge a dot is how `Belgium` ended up 13 % on Belgium
+            continue
+        win = pl["win"]
+        spr = pl.get("spr")
+
+        def hits(off):
+            n = 0
+            for t in _sample_times(win[0], win[1], 5):
+                ct = cam.at(t)
+                x, y = _plan_anchor(pl, ct, t)
+                bx = _plan_box(ov, spr, x + off[0], y + off[1])
+                if bx[0] < 6 or bx[2] > W - 6 or bx[1] < 6 or bx[3] > H - 6:
+                    n += 2
+                for dg, dw in dots:
+                    if not _plan_window_overlap(win, dw):
+                        continue
+                    dxx, dyy = ct(float(dg[0]), float(dg[1]))
+                    if bx[0] - 5 <= dxx <= bx[2] + 5 and bx[1] - 5 <= dyy <= bx[3] + 5:
+                        n += 3
+                for op in others:
+                    if op is pl or not _plan_window_overlap(win, op["win"]):
+                        continue
+                    ob = _plan_box(op["ov"], op.get("spr"), *_plan_anchor(op, ct, t))
+                    if labels_v2.overlap(bx, [ob]) > 0:
+                        n += 1
+            return n
+
+        base = pl.get("off") or (0.0, 0.0)
+        if hits(base) == 0:
+            continue
+        bx = _plan_box(ov, spr, *cam.at(0.5 * (win[0] + win[1]))(
+            *_plan_anchor(pl, cam.at(0.5 * (win[0] + win[1])), 0.5 * (win[0] + win[1]))))
+        bw = max(24.0, bx[2] - bx[0])
+        bh = max(18.0, bx[3] - bx[1])
+        best = (hits(base), base)
+        for dx, dy in ((0, -1.0), (0, 1.0), (-1.25, 0), (1.25, 0), (0, -1.9), (0, 1.9),
+                       (-1.25, -1.0), (1.25, 1.0), (-1.25, 1.0), (1.25, -1.0),
+                       (0, -2.8), (0, 2.8)):
+            off = (round(base[0] + dx * bw, 1), round(base[1] + dy * bh, 1))
+            h = hits(off)
+            if h < best[0]:
+                best = (h, off)
+            if h == 0:
+                break
+        pl["off"] = best[1]
 
 
 def _capital_anchor(ov, spr, cam, dot):
@@ -1769,6 +1888,11 @@ def _conflict(ov, spr, anchor_fn, win, planned, cam):
                 continue
             ob = _plan_box(pl["ov"], pl["spr"], *_plan_anchor(pl, ct, t))
             m = max(m, labels_v2.overlap(bx, [ob]))
+            dot_g = pl.get("dot")
+            if dot_g:
+                # the dot is drawn, so it is an obstacle like the word
+                dxx, dyy = ct(float(dot_g[0]), float(dot_g[1]))
+                m = max(m, labels_v2.overlap(bx, [(dxx - 13, dyy - 13, dxx + 13, dyy + 13)]))
             if m > 0.35:
                 break
         worst = max(worst, m)
@@ -2247,6 +2371,7 @@ def build_plan(story, tl, cam):
 
     _prop_off_obstacles(planned, cam)
     _separate_type(planned, cam)
+    _clear_dots(planned, cam)
     _reseat_visible(planned, cam)
     _separate_crowds(planned, cam)
     _measure_locks(story, tl, cam, planned)
@@ -2647,6 +2772,12 @@ def _separate_type(planned, cam):
                     # own land: chile's `Chile` was nudged onto Argentina
                     if not st["inside"] or st["sea"] > labels_v2.SEA_MAX:
                         return True
+                    ins = st.get("inset")
+                    if ins is not None and ins < labels_v2.INSET and not pl.get("bounded"):
+                        # a name that touches the border has left its country:
+                        # `French Guiana` across the Oyapock, `Germany` over
+                        # the Rhine
+                        return True
                 blockers = [cap]
                 for g in graphics + [o for o in planned if o is not pl
                                      and o["ov"].get("kind") in ("label", "number", "capital", "display")]:
@@ -2656,7 +2787,14 @@ def _separate_type(planned, cam):
                     gx, gy = _plan_anchor(g, ct, tt)
                     gb = _plan_box(g["ov"], g.get("spr"), gx, gy)
                     blockers.append((gb[0] - 18, gb[1] - 18, gb[2] + 18, gb[3] + 18))
+                    dot_g = g.get("dot")
+                    if dot_g:
+                        dx0, dy0 = ct(float(dot_g[0]), float(dot_g[1]))
+                        blockers.append((dx0 - 13, dy0 - 13, dx0 + 13, dy0 + 13))
+                # a top pill is a device the map must read around, not under
                 if labels_v2.overlap(bx, blockers) > 0:
+                    return True
+                if _fixed_hit(bx, tt) > 0:
                     return True
                 # A station name that still contains the stroke fails OCCLUSION
                 # even when it has stepped off every prop.
@@ -4380,10 +4518,22 @@ def draw_overlays(items, fr, cam, t):
                 spr = (prop_white(ic, h_px, tuple(ov.get("col", WHITE)))
                        or assets_bridge.prop_sprite(ic, int(h_px),
                                                     tuple(ov.get("col", WHITE)), yaw))
-            if it.get("heading") is not None and premium_props.path(ic):
+            if it.get("heading") is not None and premium_props.path(ic) \
+                    and ov.get("yaw_lock") is None:
                 # a traveller: baked yaw nearest its screen heading + residual tilt
                 spr = stage.heading_sprite(ic, int(h_px), it["heading"],
                                            stage.course(ov, cam, it["win"][0], it["win"][1])) or spr
+            elif ov.get("yaw_lock") is not None and premium_props.path(ic):
+                # `yaw_lock` pins the bake for a traveller whose three-angle set
+                # does not contain its course (an airliner on a south-west
+                # crossing: the ship-family yaw table reads the mirror backwards
+                # and the nose ends up pointing away from the destination)
+                spr = premium_props.sprite(ic, int(h_px), int(ov["yaw_lock"])) or spr
+            if ov.get("rot") is not None and spr is not None and premium_props.path(ic):
+                # a traveller whose course falls between the bakes: turn the
+                # sprite to the line (PIL turns counter-clockwise, so a plane
+                # drawn nose-east needs -135 for a south-west course)
+                spr = spr.rotate(-float(ov["rot"]), expand=True, resample=Image.BICUBIC)
             if spr is None:
                 continue
             if ov.get("silhouette"):

@@ -727,3 +727,31 @@ jolt p50 **0.21**, p95 **1.30**, 최대 6.06(7.43 s 워드마크 등장). **바�
 * 회귀: `chile_long_thin_remake` 45/50(기존 실패 5종 그대로) · `dingo_fence_remake` 46/50 · `greenland_remake` 45/50
   — 남은 실패는 기존 게이트(WPM/CAM_BURST/PAUSE/FRAMING/OCCLUSION/PLATE_PAD)이고, 신규 게이트가 새로 잡은 것은
   greenland의 `TEXT_ON_LAND`(UK 라벨이 열린 바다 위) 1건이다.
+
+## 15차(2026-11-19): 8대 결함 → 공용 모듈·게이트 내재화 + 고해상도 재베이크 (france_brazil 재검증)
+
+육안 스트립 전수 검수(0.5 s/1 s)에서 잡힌 8가지를 **에피소드 땜질 없이** 엔진 규칙으로 옮겼다.
+
+| 결함(실측) | 원인(규명) | 내재화 |
+|---|---|---|
+| 48–51 s 프레임이 단색 판으로 끊김 + 저해상도 블러 | ① 같은 지역 fill 3개가 49.6–52.7 s에 **겹쳐 합성**(0.42+0.42=0.66) → 플레이트가 죽고 두 번째 창 시작 지점에 톤 단차 ② 프레임(0.65×1.16°)이 `oyapock_z12`(0.5×0.75°)보다 커서 `plate.pick`이 z10(730 px/°)로 폴백 = **3.4배 업스케일** | `autodirect.pass_fill_continuity`(아래) + `comp._paint_fills` 동일 지역 1회만 + **줌 연동 fill 알파**(`alpha × clamp(hd/3)^0.6`, 하한 0.30) + z12/z10/z8/z7/z6 플레이트 8종 재베이크(`oyapock_z12w`·`kourou_z10`·`guiana_z9w`·`guiana_z8w`·`guiana_z7w`·`europe_z6w`·`eu_west_z8w`·`atlantic_south_z6`·`eu_atlantic_z5`, `kourou_z12` 확장) |
+| 국가 fill 깜빡임·색 변덕 (기아나 파랑 24–27 s → 베이지 31–33 s) | cover/gap/stage 3개 패스가 각자 fill을 덧붙였고 색은 패스마다 달랐다(자동 fill은 앰버) | **`pass_fill_continuity`**: 같은 지역의 창을 병합(≤1.25 s)하고, 화면에 남아 있으면 긴 숨(≤4.5 s)도 잇는다. **지역당 1색**(첫 저작색), 알파 상한 0.44, 같은 지역 2개 동시 금지 |
+| 48–50 s 라벨 겹침(`SAINT-GEORGES`·`THE BRIDGE`·`OIAPOQUE`, 점이 글자 안) | 캐피털 점은 **고정 지오**인데 글자는 그 뒤에 배치됐고, 점은 충돌 대상에 없었다 | `comp._clear_dots`(마지막 패스 — 점·다른 단어와 겹치면 박스 단위로 재좌석) + `_conflict`/`_separate_type`이 **점을 장애물로** 계산 |
+| 지명이 국경을 뚫음(`French Guiana` 24–27 s, `Germany` 14–15 s) · 대사에 나온 Germany 미점등 | LOCK 0.70은 박스의 30 %가 밖이어도 통과. 두 국가를 한 문장에 말하면 첫 국가만 칠했다 | `labels_v2.inset_share` — 폴리곤을 **박스 1/6만큼 침식**한 링 안에 들어야 함(`INSET 0.70`), 좁은 나라는 기존 `bounded` 예외. `pass_named_lit` — 한 큐에 2개 이상 지명 + 하나가 이미 점등이면 나머지도 같은 색으로 점등 |
+| 상단 알약 2단 누적(42–45 s `1900`+`CLAIMED BY FRANCE`, 60–62 s `7,080 km`+`5° NORTH`) | 장치별로 따로 배치 | **`pass_chip_single`**: 겹치면 ① 겹침 안에서 교대 ② 뒤 칩을 앞 칩 종료 후로 이동 ③ 둘 다 안 되면 한 알약의 `sub2`로 병합(`comp._with_sub` 2단 지원) |
+| 0.00 s 첫 프레임 공백 | 타임라인이 첫 단어 0.08 s에서 시작 + fill 0.25 s·라벨 0.30 s | `pass_first_frame`(첫 비트 fill·첫 이름을 **절대 0 s**로) + `border._fin`(a≤0이면 알파 1 — 페이드 인할 이전 프레임이 없다) |
+| 10.5–12 s·16 s 말↔화면 어긋남 / 20–23 s 빈 바다 / 34–40 s 같은 흰 선 1줄 | 카메라 도착이 대사보다 1.7 s 늦었고, 대서양 횡단은路线이 없었고, 427 km와 303 km가 같은 730 km 폴리라인을 그렸다 | **`pass_say_sync`**(새 지명이 걸린 비트 또는 1.8배 풀아웃이면 도착을 큐+0.95 s로, 버스트 간격 3.1 s 상한) · 대서양 횡단 `style: barber` 점선 + `airliner` 프롭(`prop.yaw_lock`/`prop.rot` 신설) · 강/분수령을 **색·굵기로 분리**(시안 `#60D0FF` / 골드 `#F6C668`) |
+
+### 새 QC 게이트 6종 (`qc_v2.py`)
+* **`FILL_FLICKER`** — 지역별 창 1개(1.6 s 안에 꺼졌다 켜지면 실패)·색 1개·동시 2개 금지.
+* **`LABEL_COLLIDE`** — 모든 글자/알약/숫자 + 캐피털 점 사이 4 px 미만 접근 또는 겹침 = 실패(스프라이트 그림자 패딩 6 px 제외, 점↔점은 지리이므로 제외).
+* **`CHIP_STACK`** — 화면 상단 0.34 H 위에 알약 2개 이상 = 실패.
+* **`FIRST_FRAME`** — 0 s 프레임에 주인공 fill + 알파 0.5 이상의 이름.
+* **`PLATE_RES`** — 프레임이 실제로 받는 플레이트의 유효 ppd/필요 ppd. hd ≤1.5° 0.90 · ≤3° 0.70 · ≤8° 0.55 · ≤20° 0.45 · 그 이상 0.30.
+* **`PLATE_ARTIFACT`** — fill 없는 **판 자체**를 디코드해, 질감 있는 블록 옆의 무질감 **육지** 블록(결손 타일)과 프레임 전체 톤 스텝(이음선)을 찾는다. 넓은 샷의 사하라·그린란드 빙상은 원래 평평하므로 hd ≤ 6°에만 적용.
+
+### 검증 (2026-11-19)
+* `france_brazil_border` **97/99** (실패 2 = 기존 `PAUSE_BAND` 0.946 s(음성 자체의 쉼)·`PROP_DENSITY`(프롭 1개뿐)). 신규 6게이트 전부 PASS.
+* 해상도 실효율(같은 스크립트·같은 지표): 50.0 s `0.30 → 1.19`, 48.0 s `0.44 → 1.75`, 31.5 s `0.10 → 0.82`, 0.0 s `0.25 → 1.56`.
+* 회귀(신규 게이트 켠 상태): `chile_long_thin_remake` 89/99, `dingo_fence_remake` 88→89/99, `greenland_remake` 92→93/99 — 크래시 없음.
+  새 게이트가 기존 편에서 **새로 잡은 것**: chile `LABEL_COLLIDE`(PERU×ANTOFAGASTA 75 s 겹침)·`FIRST_FRAME`(0 s에 이름 없음)·`PLATE_RES`(darien_wide 0.1), dingo `FIRST_FRAME`(fill 없이 이름만)·`PLATE_RES`(world_z4 0.05), greenland `PLATE_RES`. 모두 **기존 편의 실제 결함**이고 다음 손질 대상이다.
