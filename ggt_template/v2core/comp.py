@@ -177,8 +177,78 @@ def _wipe_layer(lay, cover, angle):
     return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGBA")
 
 
+def _fill_water_mask(fr, land):
+    """Water that the political outline and the plate's mask both call land.
+
+    An inland river is *inside* its country's polygon — the France–Brazil border
+    runs down the middle of the Oyapock — and the Natural Earth mask is
+    rasterised from those same polygons, so neither of them can tell the channel
+    from the forest on either bank. The plate can: water is graded blue, land
+    olive. A fill cut to `land & ~water` stops at the river bank instead of
+    running down the channel and ending on a straight border line out in the
+    water (france_brazil 44.6-50 s, the AMAPÁ estuary).
+
+    The blue test is deliberately narrow (blue over red by a clear margin, and
+    blue bright enough to be open water) and is opened by a 1 px disc so a
+    single dark pixel of forest shadow cannot punch a hole in a fill.
+    """
+    if land is None:
+        return None
+    a = np.asarray(fr.convert("RGB")).astype(np.int16)
+    w = ((a[..., 2] - a[..., 0] > 18) & (a[..., 2] > 62) & (a[..., 1] >= a[..., 0]))
+    if not w.any():
+        return land
+    im = Image.fromarray((w * 255).astype(np.uint8), "L")
+    im = im.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(3))
+    w = np.asarray(im) > 127
+    return land & ~w
+
+
+def _land_clip(lay, x0, y0, land, grow=0):
+    """Cut a fill layer back to the frame's land mask.
+
+    A region is drawn from its *political* outline, and that outline does not
+    stop at the water: Amapá's northern edge runs down the middle of the
+    Oyapock's mouth, so the tint used to lie over the open estuary as a sheet
+    of coloured paper with one straight edge (44.6-50 s). The plate's land mask
+    is rasterised from the same Natural Earth coast the grade and the coastline
+    use, so clipping a fill to it puts the tint on the shore and nowhere else.
+
+    Two guards keep the clip from eating a fill it does not understand: a box
+    that is (almost) all land is left alone, and a box with no land at all is
+    left alone too — that is a plate not covering this frame, not a sea.
+    """
+    if land is None:
+        return lay
+    h, w = lay.height, lay.width
+    sub = land[y0:y0 + h, x0:x0 + w]
+    if sub.shape != (h, w):
+        pad = np.zeros((h, w), bool)
+        sh, sw = min(h, sub.shape[0]), min(w, sub.shape[1])
+        if sh <= 0 or sw <= 0:
+            return lay
+        pad[:sh, :sw] = sub[:sh, :sw]
+        sub = pad
+    frac = float(sub.mean())
+    if frac > 0.985 or frac < 0.002:
+        return lay
+    m = Image.fromarray((sub.astype(np.float32) * 255).astype(np.uint8), "L")
+    if grow:
+        # The coast line is a 1-2 px stroke drawn *on* the mask's own edge, and a
+        # hard cut leaves it half alpha wherever it sits exactly on the coast.
+        # The line layer is cut against a mask grown by this many pixels, so the
+        # outline survives while a line running out over open water does not.
+        m = m.filter(ImageFilter.MaxFilter(2 * int(grow) + 1))
+    # A hair of feather: a binary mask steps along the diagonal of a coast.
+    m = m.filter(ImageFilter.GaussianBlur(0.8))
+    arr = np.array(lay)
+    a = arr[:, :, 3].astype(np.float32) * (np.asarray(m).astype(np.float32) / 255.0)
+    arr[:, :, 3] = np.clip(a, 0, 255).astype(np.uint8)
+    return Image.fromarray(arr, "RGBA")
+
+
 def _fill_polygon(fr, pts, col, alpha, stroke=(255, 255, 255), stroke_w=2,
-                  cover=1.0, wipe_angle=210.0, hatch=None, rim=None):
+                  cover=1.0, wipe_angle=210.0, hatch=None, rim=None, land=None):
     if alpha < 0.04 or len(pts) < 3:
         return
     xs = [p[0] for p in pts]
@@ -194,18 +264,17 @@ def _fill_polygon(fr, pts, col, alpha, stroke=(255, 255, 255), stroke_w=2,
     d = ImageDraw.Draw(lay)
     d.polygon([(x + 1, y + 3) for x, y in loc], fill=(0, 0, 0, 46))
     lay = lay.filter(ImageFilter.GaussianBlur(4))
-    fr.alpha_composite(lay, (x0, y0))
+    fr.alpha_composite(_land_clip(lay, x0, y0, land), (x0, y0))
     lay2 = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d2 = ImageDraw.Draw(lay2)
     d2.polygon(loc, fill=tuple(col) + (int(255 * alpha),))
     if cover < 0.999:
         lay2 = _wipe_layer(lay2, cover, wipe_angle)
-    fr.alpha_composite(lay2, (x0, y0))
+    fr.alpha_composite(_land_clip(lay2, x0, y0, land), (x0, y0))
     if hatch:
         import marks
         stripes = marks.hatch_overlay((w, h), loc, hatch, alpha)
-        fr.alpha_composite(stripes, (x0, y0))
-    d3 = ImageDraw.Draw(fr)
+        fr.alpha_composite(_land_clip(stripes, x0, y0, land), (x0, y0))
     abs_pts = [(x + x0, y + y0) for x, y in loc]
     # boundary: REF t=09.00s has a single thin white coast line and no black
     # halo — the 2px+3 halo read as a 7px outline at 1080 and made every fill
@@ -219,19 +288,26 @@ def _fill_polygon(fr, pts, col, alpha, stroke=(255, 255, 255), stroke_w=2,
     w_px = 1 if span < 70 else stroke_w
     a_line = int(round(228 * (0.42 + 0.58 * k) * (1.0 if cover >= 0.999 else cover)))
     hx0, hy0 = int(max(0, x0 - 8)), int(max(0, y0 - 8))
-    halo = Image.new("RGBA", (min(W, x1 + 8) - hx0, min(H, y1 + 8) - hy0), (0, 0, 0, 0))
-    ImageDraw.Draw(halo).line([(p[0] - hx0, p[1] - hy0) for p in abs_pts] +
-                              [(abs_pts[0][0] - hx0, abs_pts[0][1] - hy0)],
+    hx1, hy1 = int(min(W, x1 + 8)), int(min(H, y1 + 8))
+    halo = Image.new("RGBA", (hx1 - hx0, hy1 - hy0), (0, 0, 0, 0))
+    edge = [(p[0] - hx0, p[1] - hy0) for p in abs_pts]
+    edge.append(edge[0])
+    ImageDraw.Draw(halo).line(edge,
                               fill=(0, 0, 0, int(round(60 * (0.35 + 0.65 * k)))),
                               width=w_px + 1, joint="curve")
-    fr.alpha_composite(halo.filter(ImageFilter.GaussianBlur(0.9)), (hx0, hy0))
-    d3 = ImageDraw.Draw(fr)
+    fr.alpha_composite(_land_clip(halo.filter(ImageFilter.GaussianBlur(0.9)), hx0, hy0, land, 1),
+                       (hx0, hy0))
     if rim:
-        glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        ImageDraw.Draw(glow).line(abs_pts + [abs_pts[0]], fill=tuple(rim) + (int(180 * min(1.0, alpha * 1.4)),),
+        glow = Image.new("RGBA", (hx1 - hx0, hy1 - hy0), (0, 0, 0, 0))
+        ImageDraw.Draw(glow).line(edge, fill=tuple(rim) + (int(180 * min(1.0, alpha * 1.4)),),
                                   width=max(6, w_px + 5), joint="curve")
-        fr.alpha_composite(glow.filter(ImageFilter.GaussianBlur(3.5)))
-    d3.line(abs_pts + [abs_pts[0]], fill=stroke + (a_line,), width=w_px, joint="curve")
+        fr.alpha_composite(_land_clip(glow.filter(ImageFilter.GaussianBlur(3.5)), hx0, hy0, land, 1),
+                           (hx0, hy0))
+    # The coast line is drawn on its own layer so it can be cut with the fill:
+    # a white outline across the estuary is the same defect as the tint across it.
+    line = Image.new("RGBA", (hx1 - hx0, hy1 - hy0), (0, 0, 0, 0))
+    ImageDraw.Draw(line).line(edge, fill=stroke + (a_line,), width=w_px, joint="curve")
+    fr.alpha_composite(_land_clip(line, hx0, hy0, land, 1), (hx0, hy0))
 
 
 def _spin(im, rot):
@@ -327,7 +403,10 @@ def frame_plate(cam, state="sat", fills=(), t=0.0):
     if getattr(cam, "oblique", None):
         fr = _oblique_view(fr, cam.oblique)
         layers.append("oblique")
-    _paint_fills(fr, cam, fills, t, layers)
+    # The mask the plate was graded with is the mask the fills are cut to: the
+    # tint stops at the same coastline the grade does, and one frame asks for it
+    # once. `state == "photo"` returned above (no mask is computed there).
+    _paint_fills(fr, cam, fills, t, layers, land=land)
     if float(getattr(cam, "blur", 0) or 0) > 0.4:
         fr = fr.filter(ImageFilter.GaussianBlur(float(cam.blur)))
     if getattr(cam, "tint", None):
@@ -442,7 +521,48 @@ def _oblique_view(fr, spec):
     return out
 
 
-def _paint_fills(fr, cam, fills, t, layers):
+def _paint_fills(fr, cam, fills, t, layers, land=None):
+    # One tint per region, even if the story hands over two: two fills of the
+    # same region used to composite (0.42 + 0.42 = 0.66) and the plate under
+    # them vanished, with a visible tone step where the second one began
+    # (france_brazil 50.25-51.64 s, the Oyapock shot). The compiler merges the
+    # windows (autodirect.pass_fill_continuity); this keeps a hand-written
+    # story from stacking them too.
+    seen = {}
+    uniq = []
+    for f in fills:
+        if t < float(f.get("a", 0)) or t > float(f.get("b", 1e9)):
+            continue
+        reg = f.get("region")
+        if isinstance(reg, str):
+            if reg in seen:
+                # the later window wins its colour when it is the authored one
+                if f.get("col") and not seen[reg].get("col"):
+                    uniq[uniq.index(seen[reg])] = f
+                continue
+            seen[reg] = f
+        uniq.append(f)
+    fills = uniq
+    # A fill locates a region at map scale; on a street-scale frame the same
+    # alpha is a wash that erases the very river the shot is about (the
+    # Oiapoque bridge is 1.15 deg tall). The tint thins out as the camera
+    # closes in instead of switching off.
+    hd = float(getattr(cam, "hd", 8.0) or 8.0)
+    zoom_k = min(1.0, max(0.30, (hd / 3.0) ** 0.6))
+    # The mask covers the plate *before* the first fill is painted — a fill's own
+    # blue would read back as water and cut its neighbour — and only when a plain
+    # polygon fill is on screen. `frame_plate` already holds the land mask when
+    # it graded the plate; a globe frame has none and is left unclipped.
+    cut = None
+    if any(not f.get("photo") and not f.get("flag") and not (f.get("transfer") or f.get("from"))
+           for f in fills):
+        if land is None:
+            try:
+                land = plate_mod.land(cam)
+            except Exception:                                     # noqa: BLE001
+                land = False                       # "asked and failed": no clip
+        if land is not None and land is not False:
+            cut = _fill_water_mask(fr, land)
     for f in fills:
         if t < float(f.get("a", 0)) or t > float(f.get("b", 1e9)):
             continue
@@ -478,6 +598,7 @@ def _paint_fills(fr, cam, fills, t, layers):
             # the same eased ramp the photo branch uses (linework.fill_alpha):
             # a cubic ease-out in, a 0.18 s tail out
             alpha = linework.fill_alpha(dict(f, ease=ease), t)
+        alpha *= zoom_k
         rings = region_rings(f["region"])
         col = _hex(f.get("col") or "#888888")
         ang = float(f.get("wipe_angle", 210))
@@ -498,7 +619,8 @@ def _paint_fills(fr, cam, fills, t, layers):
                 _border.paint_flag_fill(fr, pts, f["flag"], alpha * cover)
             else:
                 _fill_polygon(fr, pts, col, alpha, cover=cover, wipe_angle=ang,
-                              hatch=hatch if isinstance(hatch, dict) else None, rim=rim)
+                              hatch=hatch if isinstance(hatch, dict) else None, rim=rim,
+                              land=cut)
             if hatch and not isinstance(hatch, dict):
                 _border.paint_hatch(fr, pts, f.get("hatch_col") or col, alpha * cover,
                                     angle=float(f.get("hatch_angle", 46)),
@@ -679,24 +801,44 @@ WORDMARK_MAX_W = 0.88       # a wordmark never occupies more than 88 % of W
 TEXT_MAX_W = 0.88           # no text sprite is drawn wider than 88 % of W
 MIN_CAP = 0.70              # a caption shorter than this was never read
 CAP_HOLD = 0.25             # how long a caption may outlive its own speech
+SLIVER = 0.30               # a region this narrow (vs its own name) is not named
 FADE_OUT = 0.18             # the fade is time the viewer cannot read the text
 
 # ---------------------------------------------------------------- type system
-# One role, one face — the reference sets a single grotesque for everything on
-# the map and reserves the serif for display type. Two weights only:
-#   display  Playfair Display Black  — wordmark, quote, the closing wordmark
-#   label    Montserrat Bold         — country / region names (900 read as a
-#            blob under a halo at 60 px; Bold keeps the counters open)
-#   capital  Montserrat Medium, wide tracking — capitals read as a caption line,
-#            not as another label at a different size
-#   caption  Montserrat Bold, +0.014 em
+# One face for every place name on the map (2026-11-19, user: "지명 폰트 1종
+# 통일"). The map used to set countries in Cinzel and regions / water / ranges in
+# Playfair Display Italic, so `FRANCE` beside `Guyane française` beside `THE
+# BRIDGE` read as three different posters on one plate. Every name written on
+# the land is now Cinzel Bold; the hierarchy is carried by **size, tracking and
+# colour only** — never by a second typeface:
+#   country  the largest and the most open, cream ink
+#   region   one size down, tracking halved (a département / island / border)
+#   feature  the smallest, coolest ink — water, ranges, bridges, a city name
+#   capital  a city marker: the smallest of all, the widest tracking
+#   caption  Montserrat Bold — read, not placed (a line of speech, not a name)
 #   number   Playfair Display Bold — a cartouche numeral, not a UI badge
-LABEL_FACE = "montserrat_bold"
+LABEL_FACE = "cinzel_bold"
 LABEL_FS = 66                 # x ov['fs'] (0.74-0.92) → 49-61 px, cap ~2.2-2.75 %H
-CAPITAL_FACE = "montserrat_medium"
-CAPITAL_FS = 46
-NUMBER_FACE = "playfair_black"
+CAPITAL_FACE = "cinzel_bold"
+CAPITAL_FS = 42
+NUMBER_FACE = "playfair_bold"
 NUMBER_SCALE = 1.25          # the story's numerals were sized for Archivo Black 900
+
+# role → (face, tracking, size multiplier, ink colour). One face (LABEL_FACE);
+# what separates the three levels is the size (0.92 / 0.76 / 0.60 of LABEL_FS),
+# the air between the letters and how warm the ink is.
+LABEL_ROLE = {
+    "country": ("cinzel_bold", 0.145, 0.92, (250, 244, 230)),
+    "region": ("cinzel_bold", 0.085, 0.76, (245, 237, 222)),
+    "feature": ("cinzel_bold", 0.050, 0.60, (226, 234, 238)),
+}
+# The open setting a country name falls back to when the country is narrower than
+# the tracked word at this framing: still tracked, still Cinzel, but a third of
+# the air — 0.145 em put `FRANCE` 76 px wider than France at 1.2 s.
+LABEL_FIT_TRACK = 0.045
+CREAM = (248, 241, 227)
+GOLD = (214, 180, 116)
+RULE_W = 0.078               # hairline width as a share of W (84 px at 1080)
 
 # Every text element carries the same two shadows and nothing else: a tight one
 # that holds the silhouette against bright land, and one soft, wide one that
@@ -705,6 +847,87 @@ NUMBER_SCALE = 1.25          # the story's numerals were sized for Archivo Black
 SH_TIGHT = {"dx": 0, "dy": 1, "blur": 1.6, "col": (0, 0, 0), "alpha": 172}
 SH_SOFT = {"dx": 0, "dy": 6, "blur": 13, "col": (0, 0, 0), "alpha": 112}
 TWO_TIER = [SH_TIGHT, SH_SOFT]
+# Ink for a bright ground (a cream country fill, a desert plate): a deep warm
+# grey that keeps its weight, held off the ground by a light halo instead of a
+# dark one. Cream type on a cream fill is not a style choice — it is unreadable.
+SH_LIGHT = [{"dx": 0, "dy": 1, "blur": 2.0, "col": (255, 252, 244), "alpha": 130},
+            {"dx": 0, "dy": 0, "blur": 10.0, "col": (255, 250, 238), "alpha": 62}]
+DARK_INK = (38, 34, 28)
+LUM_DARK = 0.46              # above this, a name is set in dark ink
+_INK_LOCK = {}
+
+
+def _box_lum(fr, box, q=(50.0,)):
+    """Luminance quantiles under a text box (0 black .. 1 white).
+
+    The median, not a high percentile: a name whose box catches a bright patch
+    of a dark fill was being read as "bright ground" and set in dark ink on the
+    dark fill (france_brazil 58 s: `France` came out grey on navy). A caller may
+    ask for the ends of the range as well: an ink is only as good as its *worst*
+    ground, and a name on a fill edge has a bright half and a dark one.
+    """
+    x0, y0, x1, y1 = [int(round(v)) for v in box]
+    x0, y0 = max(0, x0), max(0, y0)
+    x1, y1 = min(W, x1), min(H, y1)
+    if x1 - x0 < 2 or y1 - y0 < 2:
+        return tuple(0.0 for _ in q)
+    arr = np.asarray(fr.convert("RGB").crop((x0, y0, x1, y1)), np.float32) / 255.0
+    lum = arr[..., 0] * 0.2126 + arr[..., 1] * 0.7152 + arr[..., 2] * 0.0722
+    return tuple(float(np.percentile(lum, p)) for p in q)
+
+
+CREAM_L = 0.958              # luminance of the cream ink (250, 244, 230)
+DARK_L = 0.135               # luminance of the warm dark ink (38, 34, 28)
+STRADDLE = 0.30              # a box whose ground spans more than this is an edge
+
+
+def _ink_free(ov):
+    """Is this name's colour the default ink, rather than a design choice?
+
+    A story that authors `col: [255, 255, 255]` on a label means "the white
+    name", not "never adapt": `Belgium` was set in plain white over its own
+    mustard fill because of that, and read as a washed-out word on a bright
+    ground. Anything that is not near-white (gold, navy, a brand colour) is a
+    choice and is left alone.
+    """
+    col = ov.get("col")
+    if not col:
+        return True
+    try:
+        c = tuple(int(v) for v in col[:3])
+    except (TypeError, ValueError):
+        return False
+    return min(c) >= 235
+
+
+def _ink_for(it, fr):
+    """cream or dark ink, chosen by the contrast each one actually keeps.
+
+    The median luminance under the box was a coin flip on a fill's edge: half of
+    `Belgium` on its mustard and half on the satellite plate read "bright" by a
+    hair, and whichever ink won was wrong for one half of the name. Each ink is
+    now scored by its *worst* case over the ground the box covers — the brightest
+    patch for cream ink, the darkest for dark ink — so a name that straddles a
+    fill edge takes the ink that survives both sides, and the sprite is given a
+    seat shadow (`_seat`) so its letters do not depend on which side of the edge
+    each one lands.
+
+    The choice is locked per name (first frame it is drawn) with a margin, so a
+    camera drift across a fill's edge changes it once instead of flickering.
+    """
+    key = it.get("key") or id(it)
+    prev = _INK_LOCK.get(key)
+    lo, mid, hi = _box_lum(fr, it.get("box") or (0, 0, 0, 0), (5.0, 50.0, 95.0))
+    it["_seat"] = bool((hi - lo) > STRADDLE and mid > 0.18)
+    cream = (CREAM_L + 0.05) / (hi + 0.05)          # worst: on the brightest ground
+    dark = (lo + 0.05) / (DARK_L + 0.05)            # worst: on the darkest ground
+    pick = "dark" if dark >= cream else "cream"
+    if prev == "cream" and pick == "dark" and dark < cream * 1.12:
+        pick = "cream"
+    elif prev == "dark" and pick == "cream" and cream < dark * 1.12:
+        pick = "dark"
+    _INK_LOCK[key] = pick
+    return pick
 
 
 def _frames_of(overlay, tl_beat):
@@ -902,18 +1125,64 @@ def collect(story, tl, cam, t):
     return stagecraft.drop_superseded(out)
 
 
-def _label_sprite(text, fs, col, face_name):
+def _label_role(ov):
+    """Which level of the map's hierarchy a label belongs to.
+
+    A story may name a country without a `region` (greenland_remake: `Greenland`)
+    and a feature with one (`AMAPÁ` is Brazil|Amapá), so the role is read from
+    the shape of the overlay: a sub-national region is always `Country|Region`,
+    an authored all-caps string is a feature or a water body.
+
+    2026-11-19 (user: "지명 폰트 1종 통일"): an authored `face` no longer chooses
+    a second typeface. A name written on the map is Cinzel Bold at one of three
+    sizes; an episode that asked for Playfair here (the UK's closing `United
+    Kingdom`, Darien's road names) now gets the same face and keeps only its
+    role's size and ink, which is what makes the plate read as one map.
+    """
+    reg = str(ov.get("region") or "")
+    if "|" in reg:
+        return ("region", None)
+    txt = str(ov.get("text") or "")
+    letters = [c for c in txt if c.isalpha()]
+    if letters and all(c.isupper() for c in letters):
+        # an authored all-caps name is a place *inside* the map's subject — a
+        # city, a river, a strait, a mountain range (KOUROU, OYAPOCK,
+        # TUMUC-HUMAC) — not a country, even when the compiler resolved its
+        # region for the land test
+        return ("feature", None)
+    return ("country", None)
+
+
+def is_header(ov):
+    """The editorial header: a figure with its kicker, in the top band.
+
+    Its seat is authored, not solved. Every avoidance pass used to slide it —
+    three pixels of box overlap with a country name moved `623 km / SPAIN` 213 px
+    down into the middle of the frame, and another moved it a third of a frame
+    left. A header is the frame's first reading: it stays where the story put it,
+    and the name underneath is the one that yields.
+    """
+    if ov.get("kind") != "number" or not ov.get("sub"):
+        return False
+    pos = ov.get("pos") or [0.5, 1.0]
+    try:
+        return float(pos[1]) < 0.34
+    except (TypeError, ValueError, IndexError):
+        return False
+
+
+def _label_sprite(text, fs, col, face_name, tracking=0.015, stroke=None, shadow=None):
     """One- or two-line label sprite (the reference stacks `Northern/Ireland`).
 
-    Two shadows and a 2.2 % hairline outline do the work: the tight shadow seals
-    the silhouette on bright land, the soft one lifts the word off the plate, and
-    the outline stays thin enough that the counters of a serif-sized grotesque
-    never fill in. The old 3 % outline plus two extra blurs read as a sticker.
+    Two shadows and (optionally) a hairline outline do the work: the tight
+    shadow seals the silhouette on bright land, the soft one lifts the word off
+    the plate. 2026-11-19: the outline is off by default — a country name is
+    seated by shadow, not wrapped in a black keyline.
     """
-    shadow = TWO_TIER
-    w = 0.020 if str(face_name).startswith("cormorant") else 0.022
-    stroke = max(1, int(round(fs * w)))
-    tr = 0.015
+    shadow = shadow or TWO_TIER
+    if stroke is None:
+        stroke = max(1, int(round(fs * 0.020)))
+    tr = tracking
     if "\n" not in text:
         return _sprite(text, fs, col, face_name, stroke, shadow, tr)
     parts = text.split("\n")
@@ -980,7 +1249,7 @@ def _fit_sprite(text, fs, max_w, build, face_name=None, tracking=0.0,
     return spr
 
 
-def _text_for_main(ov, cam, scale=1.0):
+def _text_for_main(ov, cam, scale=1.0, fit_w=None):
     kind = ov["kind"]
     if kind == "wordmark":
         # The wordmark is set against the map's own zoom (the reference dives out
@@ -1015,20 +1284,60 @@ def _text_for_main(ov, cam, scale=1.0):
 
         return _fit_sprite(ov["text"], fs, max_w, _build, face_name, tr)
     if kind == "label":
-        # REF t=09.00s: `England` is 29 px tall at 1280 (2.27 %H). One role, one
-        # face: the story's per-overlay face is ignored for labels so the four
-        # nations cannot drift between weights.
-        fs = LABEL_FS * float(ov.get("fs", 1.0)) * scale
-        col = tuple(ov.get("col", (252, 250, 246)))
-        if "\n" in str(ov["text"]):
-            # A stacked label is sized by its longest line and nothing capped it:
-            # the UK's closing `United Kingdom / of Great Britain / and Northern
-            # Ireland` (fs 1.45) ran 32 px off both edges at 74.9 s. Same safe
-            # width as every other text element.
-            return _fit_sprite(str(ov["text"]), fs, TEXT_MAX_W * W,
-                               lambda s: _label_sprite(str(ov["text"]), s, col, LABEL_FACE),
-                               LABEL_FACE, 0.015)
-        return _label_sprite(ov["text"], fs, col, ov.get("face") or LABEL_FACE)
+        # A name on the map is set by its place in the hierarchy, not by the
+        # weight the compiler happened to pick: country (Cinzel, tracked),
+        # sub-national region and features/water (Playfair Italic). An authored
+        # `face` still wins — the UK's closing `United Kingdom` asks for
+        # Playfair, Darien's jungle roads for the italic.
+        role, face = _label_role(ov)
+        dark = ov.get("_ink") == "dark"
+        sh = SH_LIGHT if dark else TWO_TIER
+        if ov.get("_seat"):
+            # A name whose box straddles a fill edge (Belgium on its mustard, half
+            # of the word on the satellite) keeps *one* ink for both halves, so it
+            # is seated harder instead of being right for one side only.
+            sh = (list(SH_LIGHT) + [{"dx": 0, "dy": 0, "blur": 9.0,
+                                     "col": (255, 250, 238), "alpha": 118}]) if dark else \
+                 (list(TWO_TIER) + [{"dx": 0, "dy": 0, "blur": 9.0,
+                                     "col": (0, 0, 0), "alpha": 96}])
+        if face:
+            fs = LABEL_FS * float(ov.get("fs", 1.0)) * scale
+            col = tuple(ov.get("col", DARK_INK if dark else (250, 245, 235)))
+            tr = 0.015 if face.startswith("montserrat") else 0.03
+            stroke = None if face.startswith("montserrat") else 0
+            build = lambda s, _c=col, _f=face, _t=tr, _s=stroke, _sh=sh: _label_sprite(  # noqa: E731
+                str(ov["text"]), s, _c, _f, _t, _s, _sh)
+        else:
+            stroke = 0
+            face, tr, size_k, col = LABEL_ROLE[role]
+            fs = LABEL_FS * float(ov.get("fs", 1.0)) * size_k * scale
+            col = tuple(ov.get("col", DARK_INK if dark else col))
+            build = lambda s, _c=col, _f=face, _t=tr, _sh=sh: _label_sprite(  # noqa: E731
+                str(ov["text"]), s, _c, _f, _t, 0, _sh)
+        # A stacked label is sized by its longest line and nothing capped it: the
+        # UK's closing `United Kingdom / of Great Britain / and Northern
+        # Ireland` (fs 1.45) ran 32 px off both edges at 74.9 s. Same safe width
+        # as every other text element.
+        #
+        # 2026-11-19: a name that has a country to sit in (`fit_w`, from
+        # labels_v2.band_width) is set to that width — tracking *first*, because
+        # the open Cinzel setting is what made `FRANCE` wider than France, and the
+        # size only after that. The tracking is relaxed to the floor before a
+        # single pixel of size is given up, so the name stays as legible as the
+        # framing allows.
+        max_w = TEXT_MAX_W * W
+        if fit_w:
+            max_w = min(max_w, float(fit_w))
+            if role == "country" and not ov.get("col"):
+                probe = build(fs)
+                if probe is not None and probe.width > max_w:
+                    tight = min(tr, LABEL_FIT_TRACK)
+                    build = (lambda s, _c=col, _f=face, _t=tight, _s=stroke, _sh=sh:  # noqa: E731
+                             _label_sprite(str(ov["text"]), s, _c, _f, _t, _s, _sh)) if face else \
+                            (lambda s, _c=col, _f=face, _t=tight, _sh=sh:  # noqa: E731
+                             _label_sprite(str(ov["text"]), s, _c, _f, _t, 0, _sh))
+                    tr = tight
+        return _fit_sprite(str(ov["text"]), fs, max_w, build, face, tr)
     if kind == "display":
         fs = ov.get("size_h", 0.08) * H * scale
         col = tuple(ov.get("col", (248, 240, 222)))
@@ -1048,28 +1357,49 @@ def _text_for_main(ov, cam, scale=1.0):
         face = ov.get("face") or NUMBER_FACE
         scale_n = 1.0 if ov.get("face") else NUMBER_SCALE
         fs = ov.get("size_h", 0.08) * H * scale * scale_n
-        col = tuple(ov.get("col") or (255, 255, 255))
-        grad = ((255, 255, 255), (222, 230, 240)) if col == (255, 255, 255) else None
-        # the inverse plate is cream: a white numeral on it needs the hairline, and
-        # a dark ink numeral needs the light halo instead
+        col = tuple(ov.get("col") or CREAM)
+        grad = ((253, 248, 235), (228, 210, 178)) if col == CREAM else None
+        # A serif numeral sitting on the satellite is sealed by its shadows, not
+        # by a black keyline: one hairline pixel only where the ink is white
+        # (the inverse cream plate), so the counters never fill in.
         def _build(size, _col=col, _grad=grad, _face=face):
-            stroke = max(1, int(round(size * (0.016 if _col == (255, 255, 255) else 0.012))))
-            return _sprite(ov["text"], size, _col, _face, stroke, TWO_TIER,
+            stroke = max(1, int(round(size * 0.008))) if _col == (255, 255, 255) else 0
+            sh = TWO_TIER
+            if ov.get("_halo"):
+                # A numeral that lands on a colour fill needs contrast, but not a
+                # black plate behind it: a wide soft shadow seats the cream ink
+                # on the fill the way the plate did, without drawing a box.
+                sh = list(TWO_TIER) + [{"dx": 0, "dy": 0,
+                                        "blur": max(6.0, size * 0.085),
+                                        "col": (0, 0, 0), "alpha": 132}]
+            return _sprite(ov["text"], size, _col, _face, stroke, sh,
                            tracking=0.02, grad=_grad)
         # bleed: the reference lets a year run off the frame on purpose
         if ov.get("bleed"):
             return _build(fs)
         return _fit_sprite(ov["text"], fs, TEXT_MAX_W * W, _build, face, 0.02)
     if kind == "capital":
+        # A city marker is the smallest name on the plate and the most open: the
+        # same Cinzel as every other name, so a capital and a country are two
+        # sizes of one typeface (2026-11-19).
         fs = CAPITAL_FS * scale
-        return _sprite(ov["text"], fs, (252, 250, 246), CAPITAL_FACE,
-                       max(1, int(round(fs * 0.020))), TWO_TIER,
-                       tracking=0.055)
+        dark = ov.get("_ink") == "dark"
+        return _sprite(ov["text"], fs,
+                       tuple(ov.get("col") or (DARK_INK if dark else (250, 244, 230))),
+                       ov.get("face", CAPITAL_FACE), 0,
+                       SH_LIGHT if dark else TWO_TIER, tracking=0.16)
     if kind == "chip":
-        return _sprite(ov["text"], ov.get("size_h", 0.030) * H * scale, (250, 246, 238),
-                       ov.get("face", "montserrat_semibold"), 0,
-                       TWO_TIER,
-                       tracking=0.024)
+        # A kicker line, not a button: Cinzel caps, tracked open, cream ink and
+        # the same two shadows as every other word on the map. It takes the same
+        # 0.88 W cap as every other text element: a figure converted into a
+        # kicker (`THE LONGEST BORDER`) inherits the figure's size and ran 300 px
+        # off both edges at 32.4 s.
+        fs = ov.get("size_h", 0.030) * H * scale
+        face_c = ov.get("face", "cinzel_bold")
+        return _fit_sprite(str(ov["text"]), fs, TEXT_MAX_W * W,
+                           lambda s, _c=tuple(ov.get("col") or CREAM), _f=face_c:
+                           _sprite(str(ov["text"]), s, _c, _f, 0, TWO_TIER, tracking=0.095),
+                           face_c, 0.095)
     return None
 
 
@@ -1077,55 +1407,198 @@ def _text_for_main(ov, cam, scale=1.0):
 # counted, and in what? Display, wordmark and number devices draw their `sub`
 # line (unit / subject — the compiler derives it, see autodirect.NUMBER_CONTEXT)
 # under the main type, as one sprite so layout and QC see one box.
-SUB_FACE = "montserrat_bold"
-SUB_COL = (255, 228, 160)
+SUB_FACE = "montserrat_medium"
+SUB_COL = (246, 239, 224)
 _SUB_CACHE = OrderedDict()
 
 
+def _gold_rule(w_px, thickness=1.0):
+    """A hairline editorial rule: 1 px of gold with a whisper of shadow under it.
+
+    It is what replaced the black pill: the main figure, a short rule, then the
+    tracked kicker. At 1080 wide the rule runs 60-90 px, never the full width of
+    the type — it punctuates, it does not underline.
+    """
+    w = max(8, int(round(w_px)))
+    pad = 6
+    im = Image.new("RGBA", (w + 2 * pad, int(thickness) + 2 * pad + 2), (0, 0, 0, 0))
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    d.rectangle([pad, pad + 1, pad + w - 1, pad + 1 + thickness - 1],
+                fill=GOLD + (235,))
+    im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(0.6)))
+    d2 = ImageDraw.Draw(im)
+    d2.rectangle([pad, pad + 1, pad + w - 1, pad + thickness], fill=GOLD + (248,))
+    d2.line([(pad + 2, pad + thickness + 2), (pad + w - 3, pad + thickness + 2)],
+            fill=(0, 0, 0, 110), width=1)
+    im._pad = pad
+    return im
+
+
 def _with_sub(spr, ov):
-    sub = str(ov.get("sub") or "").strip()
+    # Up to two sub lines: `sub` is the unit / subject, `sub2` lets the compiler
+    # fold a second top-frame pill into the same reading instead of stacking a
+    # second dark pill over the map (france_brazil 41-45 s / 60-62 s).
+    subs = [str(ov.get("sub") or "").strip(), str(ov.get("sub2") or "").strip()]
+    subs = [s for s in subs if s]
+    if not subs:
+        return spr
+    if spr is None:
+        return spr
     # A sentence parked under a digit is a second caption. It blows the box
     # up until the digits pile on top of each other. A unit ("THE NORTH",
     # "b/d") stays. A clause does not.
-    if ov.get("kind") == "number" and len(sub.split()) > 2:
-        return spr
-    if spr is None or not sub:
-        return spr
-    key = (id(spr), spr.width, spr.height, sub)
+    if ov.get("kind") == "number":
+        # `sub` is a unit ("THE NORTH", "b/d"); a clause does not qualify. A
+        # compiled `sub2` is a tag the compiler folded into this reading
+        # ("CLAIMED BY FRANCE"), not a sentence, so it may run a little longer.
+        keep = []
+        for i, sub in enumerate(subs):
+            if len(sub.split()) <= (4 if i == 1 else 2):
+                keep.append(sub)
+        subs = keep
+        if not subs:
+            return spr
+    rule_on = bool(ov.get("rule", True)) and ov.get("kind") in ("number", "display", "chip")
+    key = (id(spr), spr.width, spr.height, tuple(subs), rule_on)
     hit = _SUB_CACHE.get(key)
     if hit is not None:
         return hit
     p1 = _ink_pad(spr)
     ink_h = max(1, spr.height - 2 * p1)
-    fs = min(64.0, max(34.0, ink_h * 0.30))
-    s2 = _sprite(sub, fs, SUB_COL, SUB_FACE, 0, TWO_TIER, tracking=0.06)
-    p2 = _ink_pad(s2)
-    while s2.width - 2 * p2 > TEXT_MAX_W * W and fs > 24:
-        fs *= 0.9
-        s2 = _sprite(sub, fs, SUB_COL, SUB_FACE, 0, TWO_TIER, tracking=0.06)
+    fs = min(56.0, max(34.0, ink_h * 0.32))
+    sub_sh = [{"dx": 0, "dy": 1, "blur": 1.5, "col": (0, 0, 0), "alpha": 200},
+              {"dx": 0, "dy": 5, "blur": 9.0, "col": (0, 0, 0), "alpha": 108}]
+    lines = []
+    for sub in subs:
+        s2 = _sprite(sub, fs, SUB_COL, SUB_FACE, 0, sub_sh, tracking=0.14)
         p2 = _ink_pad(s2)
-    gap = max(6, int(fs * 0.25))
-    w = max(spr.width, s2.width)
-    h = spr.height - p1 + gap + s2.height - p2
-    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    im.alpha_composite(spr, ((w - spr.width) // 2, 0))
-    im.alpha_composite(s2, ((w - s2.width) // 2, spr.height - p1 + gap - p2))
-    im._pad = min(p1, p2)
+        while s2.width - 2 * p2 > TEXT_MAX_W * W and fs > 24:
+            fs *= 0.9
+            s2 = _sprite(sub, fs, SUB_COL, SUB_FACE, 0, sub_sh, tracking=0.14)
+            p2 = _ink_pad(s2)
+        lines.append((s2, p2))
+    rule_w = min(90.0 * W / 1080.0, max(60.0 * W / 1080.0, 0.55 * spr.width))
+    rule = _gold_rule(rule_w) if rule_on else None
+    gap = max(6, int(fs * 0.30))
+    rule_h = (rule.height - 2 * rule._pad) if rule is not None else 0
+    line_h = max(1, int(round(fs * 1.16)))
+    extra = (gap + rule_h) if rule is not None else 0
+    h = int(spr.height - p1 + extra + len(lines) * (gap + line_h))
+    w = max([spr.width] + [l[0].width for l in lines] + ([rule.width] if rule is not None else []))
+    im = Image.new("RGBA", (int(w), int(h)), (0, 0, 0, 0))
+    im.alpha_composite(spr, ((int(w) - spr.width) // 2, 0))
+    y = spr.height - p1
+    pad = p1
+    if rule is not None:
+        # the rule sits in the gap between the figure and the kicker
+        im.alpha_composite(rule, (int((w - rule.width) / 2),
+                                 int(y + gap - rule._pad)))
+        y += gap + rule_h
+    for s2, p2 in lines:
+        im.alpha_composite(s2, ((int(w) - s2.width) // 2, int(y + gap - p2)))
+        y += gap + line_h
+        pad = min(pad, p2)
+    im._pad = pad
     _SUB_CACHE[key] = im
     while len(_SUB_CACHE) > 48:
         _SUB_CACHE.popitem(last=False)
     return im
 
 
-def _text_for(ov, cam, scale=1.0):
-    spr = _text_for_main(ov, cam, scale)
-    if ov.get("kind") in ("display", "wordmark", "number") and ov.get("sub"):
+def _text_for(ov, cam, scale=1.0, fit_w=None):
+    spr = _text_for_main(ov, cam, scale, fit_w)
+    # a chip takes a sub line too: the compiler folds a second top-frame pill
+    # into the first one's `sub2` instead of stacking a second dark pill
+    if ov.get("kind") in ("display", "wordmark", "number", "chip") and (ov.get("sub") or ov.get("sub2")):
         return _with_sub(spr, ov)
     return spr
 
 
+def _stack_lines(ov, cam, scale, text):
+    """The same label set as a two-line block (narrow countries, per labels_v2)."""
+    if not text:
+        return None
+    try:
+        return _text_for(dict(ov, text=text), cam, scale)
+    except Exception:                                             # noqa: BLE001
+        return None
+
+
 SCALES = (1.0, 0.88, 0.76, 0.65, 0.55)
 CAP_SIDES = ((1, 0), (-1, 0), (0.0, -1.2), (0.0, 1.2), (1, -0.6), (-1, 1.0))
+
+
+def _clear_dots(planned, cam):
+    """No name is ever written over a capital's dot, and no name over another.
+
+    The dot is fixed on its town while the words around it are placed, so a label
+    planned *before* the towns (france_brazil `THE BRIDGE`, 47.6-49.6 s) could
+    still take the pixel the dot lands on. This runs last: every name that lands
+    on a dot (or, after stepping off it, on another name) is re-seated by trying
+    the box-sized offsets around its anchor and taking the first that is clear of
+    every dot and every other word at every sample of its window.
+    """
+    dots = []
+    for pl in planned:
+        dg = pl.get("dot")
+        if dg and pl["ov"].get("kind") in ("capital", "pin"):
+            dots.append((dg, pl["win"]))
+    if not dots:
+        return
+    others = [pl for pl in planned
+              if pl["ov"].get("kind") in ("label", "capital", "number", "display", "chip")]
+    for pl in others:
+        ov = pl["ov"]
+        if ov.get("kind") == "capital" or is_header(ov):
+            continue
+        if ov.get("kind") == "label" and ov.get("region"):
+            # a country's own name is held to its country (TEXT_ON_LAND): moving
+            # it to dodge a dot is how `Belgium` ended up 13 % on Belgium
+            continue
+        win = pl["win"]
+        spr = pl.get("spr")
+
+        def hits(off):
+            n = 0
+            for t in _sample_times(win[0], win[1], 5):
+                ct = cam.at(t)
+                x, y = _plan_anchor(pl, ct, t)
+                bx = _plan_box(ov, spr, x + off[0], y + off[1])
+                if bx[0] < 6 or bx[2] > W - 6 or bx[1] < 6 or bx[3] > H - 6:
+                    n += 2
+                for dg, dw in dots:
+                    if not _plan_window_overlap(win, dw):
+                        continue
+                    dxx, dyy = ct(float(dg[0]), float(dg[1]))
+                    if bx[0] - 5 <= dxx <= bx[2] + 5 and bx[1] - 5 <= dyy <= bx[3] + 5:
+                        n += 3
+                for op in others:
+                    if op is pl or not _plan_window_overlap(win, op["win"]):
+                        continue
+                    ob = _plan_box(op["ov"], op.get("spr"), *_plan_anchor(op, ct, t))
+                    if labels_v2.overlap(bx, [ob]) > 0:
+                        n += 1
+            return n
+
+        base = pl.get("off") or (0.0, 0.0)
+        if hits(base) == 0:
+            continue
+        bx = _plan_box(ov, spr, *cam.at(0.5 * (win[0] + win[1]))(
+            *_plan_anchor(pl, cam.at(0.5 * (win[0] + win[1])), 0.5 * (win[0] + win[1]))))
+        bw = max(24.0, bx[2] - bx[0])
+        bh = max(18.0, bx[3] - bx[1])
+        best = (hits(base), base)
+        for dx, dy in ((0, -1.0), (0, 1.0), (-1.25, 0), (1.25, 0), (0, -1.9), (0, 1.9),
+                       (-1.25, -1.0), (1.25, 1.0), (-1.25, 1.0), (1.25, -1.0),
+                       (0, -2.8), (0, 2.8)):
+            off = (round(base[0] + dx * bw, 1), round(base[1] + dy * bh, 1))
+            h = hits(off)
+            if h < best[0]:
+                best = (h, off)
+            if h == 0:
+                break
+        pl["off"] = best[1]
 
 
 def _capital_anchor(ov, spr, cam, dot):
@@ -1475,8 +1948,11 @@ def _plan_box(ov, spr, x, y):
         return (x - r, y - r, x + r * 1.8, y + r * 1.8)
     if kind == "number" and spr is not None:
         # The sprite's shadow padding is taller than the digit. The occlusion
-        # gate uses this box, so it has to be the ink, not the padding.
-        ink = spr.split()[-1].point(lambda p: 255 if p > 40 else 0)
+        # gate uses this box, so it has to be the ink, not the padding. The ink
+        # is taken from the whole sprite, not its last band: a header with a
+        # rule and a kicker line puts the kicker in that band, and the box then
+        # sat a third of a frame left of the type it was measuring.
+        ink = spr.getchannel("A").point(lambda p: 255 if p > 40 else 0)
         bb = ink.getbbox()
         if bb:
             return (x - spr.width / 2 + bb[0], y - spr.height / 2 + bb[1],
@@ -1522,6 +1998,150 @@ def _sample_times(a, b, n=9):
 _LINES = []          # (overlay, (a, b)) of every route / pipeline, for occlusion
 _GLYPHS = []         # (overlay, (a, b)) of every pathtext glyph run
 _FIXED = []          # (box, (a, b)) of screen-placed furniture + the caption band
+_MEASURE_LOCK = {}   # key -> {"ang", "u", "side"}: one reading, one attitude
+
+
+def _merc_pt(lon, lat):
+    """(x, y) in the renderer's Mercator units, y growing downward."""
+    lon, lat = float(lon), float(lat)
+    l = max(-85.0, min(85.0, lat))
+    x = (lon + 180.0) / 360.0 * 8192.0
+    y = (1.0 - math.log(math.tan(math.radians(l)) + 1.0 / math.cos(math.radians(l))) / math.pi) \
+        / 2.0 * 8192.0
+    return x, y
+
+
+def _path_axis(pts):
+    """The whole path's main axis, in radians (screen convention).
+
+    2026-11-19: `_place_measure_labels` re-derived the label's angle from the
+    *clipped* screen end points every frame, so as the camera zoomed the two ends
+    fell out of frame one at a time and `623 km` rotated 90 deg between 6.0 and
+    7.5 s. The attitude of a reading is a property of the geography, not of the
+    crop: it is fixed once, from the full geo path.
+    """
+    m = [_merc_pt(p[0], p[1]) for p in (pts or [])]
+    if len(m) < 2:
+        return 0.0
+    n = len(m)
+    mx = sum(p[0] for p in m) / n
+    my = sum(p[1] for p in m) / n
+    sxx = sum((p[0] - mx) ** 2 for p in m)
+    syy = sum((p[1] - my) ** 2 for p in m)
+    sxy = sum((p[0] - mx) * (p[1] - my) for p in m)
+    ang = 0.5 * math.atan2(2.0 * sxy, sxx - syy)
+    vx, vy = m[-1][0] - m[0][0], m[-1][1] - m[0][1]
+    if math.cos(ang) * vx + math.sin(ang) * vy < 0:
+        ang += math.pi
+    # a reading is never set upside down
+    if ang > math.pi / 2:
+        ang -= math.pi
+    elif ang < -math.pi / 2:
+        ang += math.pi
+    return ang
+
+
+def _densify(pts, step=6.0):
+    out = [pts[0]]
+    for a, b in zip(pts, pts[1:]):
+        d = math.hypot(b[0] - a[0], b[1] - a[1])
+        k = max(1, int(d // step))
+        for i in range(1, k + 1):
+            u = i / k
+            out.append((a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u))
+    return out
+
+
+def _point_at_frac(pts, frac):
+    """Point at `frac` of the path's length (not of its vertex count)."""
+    if len(pts) < 2:
+        return pts[0]
+    seg = [math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:])]
+    total = sum(seg) or 1.0
+    want = max(0.0, min(1.0, frac)) * total
+    run = 0.0
+    for (a, b), d in zip(zip(pts, pts[1:]), seg):
+        if run + d >= want and d > 0:
+            u = (want - run) / d
+            return (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
+        run += d
+    return pts[-1]
+
+
+def _measure_rot(ov, ang, al=1.0):
+    """The reading sprite, rotated to the fixed attitude."""
+    spr = _sprite(measure_reading(ov)[0], int(float(ov.get("fs", 54))),
+                  _hex(ov.get("col", CREAM)), "playfair_bold", 0, TWO_TIER, 0.02)
+    return spr.rotate(-math.degrees(ang), expand=True, resample=Image.BICUBIC)
+
+
+def _lock_center(ov, cam, lock, rot):
+    """The reading's centre for this frame: fixed u, fixed side, fixed attitude."""
+    raw = [(float(p[0]), float(p[1])) for p in (ov.get("pts") or [])]
+    pts = [cam(x, y) for x, y in raw]
+    if len(pts) < 2:
+        return _measure_label(ov, pts)[1:]
+    ang = float(lock.get("ang") or 0.0)
+    mx, my = _point_at_frac(_densify(pts), float(lock.get("u", 0.5)))
+    nx, ny = -math.sin(ang), math.cos(ang)
+    off = min(rot.width, rot.height) * 0.5 + float(ov.get("gap", 12.0))
+    cx = mx + nx * off * float(lock.get("side", 1.0))
+    cy = my + ny * off * float(lock.get("side", 1.0))
+    cx = min(max(cx, rot.width / 2 + 8), W - rot.width / 2 - 8)
+    cy = min(max(cy, rot.height / 2 + 8), gv2.CAPTION_Y - 0.055 * H - rot.height / 2)
+    return rot, cx, cy
+
+
+def _measure_locks(story, tl, cam, planned):
+    """Pick each reading's u / side / attitude once, for its whole life.
+
+    Scored over the whole window at the real camera, against the type already
+    planned and the caption band, so the reading is not re-chosen per frame (the
+    per-frame choice is what made `623 km` jump from vertical to horizontal at
+    7.5 s and stutter before it).
+    """
+    _MEASURE_LOCK.clear()
+    others = [q for q in planned if q.get("spr") is not None
+              and q["ov"].get("kind") in BOX_TEXT and "lon" in q]
+    for b, tb in zip(story["beats"], tl["beats"]):
+        for i, ov in enumerate(b.get("overlays") or []):
+            if ov.get("kind") != "measure" or not ov.get("text") or ov.get("caliper"):
+                continue
+            if len(ov.get("pts") or []) < 2:
+                continue
+            ang = _path_axis(ov["pts"])
+            try:
+                rot = _measure_rot(ov, ang)
+            except Exception:                                     # noqa: BLE001
+                continue
+            a, z = _frames_of(ov, tb)
+            z = z if z is not None else a + 8.0
+            cap = (0.0, gv2.CAPTION_Y - 0.07 * H, float(W), float(H))
+            best = None
+            for u in (0.5, 0.42, 0.58, 0.34, 0.66):
+                for side in (1.0, -1.0):
+                    lock = {"ang": ang, "u": u, "side": side}
+                    pen = 0.0
+                    for t in _sample_times(a, z, 7):
+                        ct = cam.at(t)
+                        _r, cx, cy = _lock_center(ov, ct, lock, rot)
+                        raw = [ct(float(p[0]), float(p[1])) for p in ov["pts"]]
+                        want = _point_at_frac(_densify(raw), u)
+                        pen += 0.0006 * max(0.0, math.hypot(cx - want[0], cy - want[1]) - 120.0)
+                        bx = (cx - rot.width / 2, cy - rot.height / 2,
+                              cx + rot.width / 2, cy + rot.height / 2)
+                        pen += 3.0 * _box_overlap(bx, cap)
+                        for q in others:
+                            qw = q.get("win") or (0, 1e9)
+                            if qw[1] < a or qw[0] > z:
+                                continue
+                            pen += labels_v2.overlap(bx, [_plan_box(q["ov"], q.get("spr"),
+                                                                   *_plan_anchor(q, ct, t))])
+                    if best is None or pen < best[0]:
+                        best = (pen, lock)
+            if best is not None:
+                _MEASURE_LOCK[f"{b['id']}#{i:02d}"] = best[1]
+
 
 
 def _build_fixed(story, tl, cam):
@@ -1597,7 +2217,10 @@ def _conflict(ov, spr, anchor_fn, win, planned, cam):
     drawn lines included (text and static props never sit on a line)."""
     nviol = 0
     worst = 0.0
-    ts = _sample_times(win[0], win[1])
+    # five samples, not nine: the overlap of a static device with a camera move
+    # is monotone enough that the extra four never changed a decision, and the
+    # planner asks this once per candidate seat (a plan is seconds, not frames)
+    ts = _sample_times(win[0], win[1], 5)
     lines = ov.get("kind") in TEXT_KINDS or (ov.get("kind") == "prop" and not ov.get("path")
                                                and not ov.get("on_line"))
     for t in ts:
@@ -1611,6 +2234,11 @@ def _conflict(ov, spr, anchor_fn, win, planned, cam):
                 continue
             ob = _plan_box(pl["ov"], pl["spr"], *_plan_anchor(pl, ct, t))
             m = max(m, labels_v2.overlap(bx, [ob]))
+            dot_g = pl.get("dot")
+            if dot_g:
+                # the dot is drawn, so it is an obstacle like the word
+                dxx, dyy = ct(float(dot_g[0]), float(dot_g[1]))
+                m = max(m, labels_v2.overlap(bx, [(dxx - 13, dyy - 13, dxx + 13, dyy + 13)]))
             if m > 0.35:
                 break
         worst = max(worst, m)
@@ -1789,72 +2417,167 @@ def build_plan(story, tl, cam):
             k = max(1e-6, mid.k)
             width_deg = (g.bounds[2] - g.bounds[0]) if g is not None else 4.0
             max_px = 0.78 * width_deg * labels_v2.MERC_DEG / k
-            # keep the four nation labels within 85-100 % of each other: a type
-            # size that swings with the coastline reads as an accident, so the
-            # rule only ever shrinks, and only to 0.85 of the authored size.
-            sc_fit = min(1.0, max(0.55, max_px / max(1.0, float(spr.width))))
-            spr = _text_for(ov, mid, sc_fit) or spr
+            # 2026-11-19: the size rule had three multipliers in series — this
+            # fit floor (0.55), the story's own `fs`, and the avoidance pass'
+            # `scales` (0.55) — so `Belgium` was set at 0.38 of the authored
+            # size and read as a smudge. There is now one floor, and it is the
+            # readable one; a country narrower than that keeps the size and
+            # overhangs its own coast instead of shrinking (see labels_v2).
+            sc_fit = min(1.0, max(labels_v2.MIN_SCALE, max_px / max(1.0, float(spr.width))))
+            # 2026-11-19: a country name may not cross its own coast. The width the
+            # region really offers across the rows this word will cover, measured
+            # at the *widest* framing in the window (a name fitted to the middle
+            # camera still hung its `F` over the Bay of Biscay at 1.2 s), and the
+            # middle of that stretch, which is where the word has to sit. The type
+            # settler takes it from there: tracking first, size only after that.
+            fit_w, fit_lon = None, None
+            if g is not None and ov.get("kind") == "label":
+                p0 = g.representative_point()
+                # the rows the *letters* cover: the sprite box carries the shadow
+                # padding above and below the ink, and measuring those rows too
+                # makes the country narrower than it is under the word
+                hh_deg = max(0.05, (float(_ink_wh(spr)[1]) * 0.5) * k / labels_v2.MERC_DEG)
+                best_span = None
+                for tt in labels_v2._times(win, 5):
+                    got = labels_v2.band_span(name, p0.y, cam.at(tt), hh_deg)
+                    if got is None:
+                        continue
+                    if best_span is None or got[0] < best_span[0]:
+                        best_span = got
+                if best_span is not None:
+                    # A floor of 0.62 of the authored ink: a name shrunk below that
+                    # is not a country label any more (greenland's `United
+                    # Kingdom` at the 0 s frame vanished into a 30 px word). Below
+                    # the floor the name keeps its size and overhangs land it can
+                    # see, which the land lock then judges.
+                    fit_w = max(best_span[0] * 0.94, 0.62 * float(_ink_wh(spr)[0]))
+                    fit_lon = best_span[1]
+                    spr = _text_for(ov, mid, sc_fit, fit_w=fit_w) or spr
+                    # Second pass: the rows a *smaller* word covers are narrower
+                    # than the rows it was first fitted against, and on a country
+                    # that comes to a point (Germany at the Baltic, France at the
+                    # Mediterranean) that gap is a fifth of its width. One more
+                    # read at the word's own height gives the size back.
+                    hh2 = max(0.05, (float(_ink_wh(spr)[1]) * 0.5) * k / labels_v2.MERC_DEG)
+                    if hh2 < hh_deg * 0.85:
+                        best2 = None
+                        for tt in labels_v2._times(win, 5):
+                            got = labels_v2.band_span(name, p0.y, cam.at(tt), hh2)
+                            if got is not None and (best2 is None or got[0] < best2[0]):
+                                best2 = got
+                        if best2 is not None and best2[0] > best_span[0]:
+                            fit_w, fit_lon = best2[0] * 0.94, best2[1]
+                            spr = _text_for(ov, mid, sc_fit, fit_w=fit_w) or spr
+            if fit_w is None:
+                spr = _text_for(ov, mid, sc_fit) or spr
+            # A country that is a sliver at this framing (chile at the 120 deg
+            # opening: 28 px wide on a 323 px word) has no seat that is on it:
+            # the name would be pinned to the margin, out over the Pacific. Such
+            # a name is not shown here; the next shot, where the country is
+            # legible, shows it. `SLIVER` is the on-screen width under which a
+            # name cannot sit on its own country at all.
+            on_px = width_deg * labels_v2.MERC_DEG / k
+            if g is not None and on_px < SLIVER * float(spr.width):
+                ov["_culled"] = True
+                continue
 
-            def quality(c, name=name, spr=spr):
-                x, y = mid(c[1], c[2])
-                return labels_v2.share_box(name, _center(spr, x, y), mid)
+            def seat_state(c, spr=spr):
+                """Worst land state of this name at this seat over the window."""
+                return labels_v2.window_state(name, spr, cam.at, win, c[1], c[2])
 
-            # 2026-11-16: the reference never points a region name with a dot and
-            # an arrow (REF t=09.00s). It writes the name inside/over its own
-            # country, and a country too small for the word (`Northern Ireland`)
-            # gets a two-line block that overhangs its coast. So: take the
-            # candidate with the most land under it and never mark it with a
-            # leader, whatever share of the box ends up outside the polygon.
-            pick = None
-            cands = [("geo", lon, lat) for lon, lat in labels_v2.sites(name)][:30]
-            best_clear = None
+            def quality(c):
+                return seat_state(c)["share"]
+
+            # The reference never points a region name with a dot and an arrow
+            # (REF t=09.00s): the name is written inside/over its own country.
+            # It is now measured at every sample of the window, not only at the
+            # middle of it, so a camera move inside the window cannot carry the
+            # name off its country (france_brazil: `France` sat on the Bay of
+            # Biscay for 4 s while the camera glided).
+            cands = [("geo", lon, lat) for lon, lat in labels_v2.sites(name)][:18]
+            # …and the seats of the part of the region that is actually on this
+            # frame. A country whose middle is two frames away (`Brazil` at the
+            # 67 s close-up) used to be parked at its own centre, off the map;
+            # the visible part is where a name can be read (2026-11-19).
+            try:
+                vis = labels_v2.visible_sites(name, mid)
+            except Exception:                                     # noqa: BLE001
+                vis = []
+            if vis:
+                cands = [("geo", float(lo), float(la)) for lo, la in vis[:6]] + cands
+            if fit_lon is not None and -180.0 <= float(fit_lon) <= 180.0:
+                # the middle of the stretch that is inside the country on every row
+                # of the word: it competes on the same score as every other site and
+                # wins whenever it is as much on land
+                cands.insert(0, ("geo", float(fit_lon), float(p0.y)))
+            scored = []
             for c in cands:
-                q0 = quality(c)
-                if q0 < labels_v2.FIT:
-                    continue
+                st = seat_state(c)
                 nv, worst = _conflict(ov, spr, lambda ct, c=c: ct(c[1], c[2]), win, planned, cam)
-                if nv == 0 and worst <= 0.02:
-                    best_clear = c
-                    break
-            if best_clear is not None:
-                pick = best_clear
-            elif quality(cands[0]) < 0.45 and g is not None:
-                # 폴리곤이 글자보다 작은 나라(북아일랜드·웨일스): 원본처럼 그 나라
-                # 위에 그대로 얹는다. 다른 나라 위로 도망가지 않는다.
-                p0 = g.representative_point()
-                pick = ("geo", p0.x, p0.y)
-            else:
-                # 순서: 충돌 없음 → 육지 위에 가장 많이 앉는 자리. 예전엔 충돌
-                # 없는 자리 중 품질을 마지막에만 봤기 때문에 Northern Ireland
-                # 블록이 제 폴리곤을 버리고 아일랜드/웨일스 위에 내려앉았다.
-                scored = []
-                for c in cands:
-                    nv, worst = _conflict(ov, spr, lambda ct, c=c: ct(c[1], c[2]), win, planned, cam)
-                    scored.append(((0 if nv == 0 else 1, round(worst, 3), -round(quality(c), 3)), c))
-                scored.sort(key=lambda s: s[0])
-                pick = scored[0][1]
-            if pick is not None and g is not None and quality(pick) < 0.15:
-                # the candidate grid is a box around the region, so its best
-                # "land share" can still be a point out at sea (greenland's
-                # Denmark label sat on the North Sea at 57.7 N). A name that is
-                # not on its own country goes to the middle of that country.
-                p0 = g.representative_point()
-                pick = ("geo", p0.x, p0.y)
+                ok = labels_v2.window_ok(st)
+                live = labels_v2.window_live(st)
+                scored.append(((0 if (ok and nv == 0 and worst <= 0.02) else
+                                1 if ok else 2 if live else 3,
+                                round(-st["share"], 3), round(worst, 3), nv), c, st, ok, live))
+            scored.sort(key=lambda s: s[0])
+            pick = scored[0][1] if scored else None
+            bounded = bool(scored and not scored[0][3])
+            if bounded and labels_v2.two_lines(name) and g is not None:
+                # a narrow country: a two-line block is narrower than the one
+                # line, so it can hold more of its own land at the same size
+                two = _stack_lines(ov, mid, sc_fit, labels_v2.two_lines(name))
+                if two is not None:
+                    scored2 = []
+                    for c in cands:
+                        st = labels_v2.window_state(name, two, cam.at, win, c[1], c[2])
+                        nv, worst = _conflict(ov, two, lambda ct, c=c: ct(c[1], c[2]),
+                                              win, planned, cam)
+                        scored2.append(((0 if (labels_v2.window_ok(st) and nv == 0) else
+                                         1 if labels_v2.window_ok(st) else
+                                         2 if labels_v2.window_live(st) else 3,
+                                         round(-st["share"], 3)), c, st))
+                    scored2.sort(key=lambda s: s[0])
+                    if scored2 and scored2[0][0][0] < scored[0][0][0] or \
+                            (scored2 and scored2[0][0][0] == 0 and not scored[0][3]):
+                        spr = two
+                        pl["text2"] = labels_v2.two_lines(name)
+                        pick = scored2[0][1]
+                        bounded = not labels_v2.window_ok(scored2[0][2])
             if pick is not None and g is not None:
-                # A site can sit in the sea beside its region (Denmark's label
-                # was planned at 4.95 E / 57.7 N, 250 km off the coast, and read
-                # as a name floating on the North Sea). Containment, not a share
-                # threshold: the name goes inside its own country.
-                try:
-                    from shapely.geometry import Point
-                    inside = bool(g.contains(Point(pick[1], pick[2])))
-                except Exception:                                 # noqa: BLE001
-                    inside = True
-                if not inside:
-                    p0 = g.representative_point()
-                    pick = ("geo", p0.x, p0.y)
-            pl.update(mode="geo", lon=pick[1], lat=pick[2], spr=spr, scale=round(sc_fit, 3),
-                      leader=False)
+                # A name is never left floating on the water: if the window's
+                # best seat is still off its own land, the seat becomes the
+                # polygon's own deep interior point (polylabel), not a guess.
+                st = labels_v2.window_state(name, spr, cam.at, win, pick[1], pick[2])
+                if not labels_v2.window_live(st):
+                    # …the visible part's own interior point: for a country the
+                    # camera only sees a corner of (`Brazil` at 67 s) the whole
+                    # country's centre is off the map entirely
+                    heart = None
+                    try:
+                        vis = labels_v2.visible_sites(name, mid)
+                        heart = vis[0] if vis else None
+                    except Exception:                             # noqa: BLE001
+                        heart = None
+                    geo = g.representative_point()
+                    p0 = geo
+                    if heart is not None:
+                        pick = ("geo", float(heart[0]), float(heart[1]))
+                    else:
+                        pick = ("geo", p0.x, p0.y)
+                    st = labels_v2.window_state(name, spr, cam.at, win, pick[1], pick[2])
+                pl.update(mode="geo", lon=pick[1], lat=pick[2], spr=spr,
+                          fit_w=(round(fit_w, 1) if fit_w and not pl.get("text2") else None),
+                          scale=round(sc_fit, 3), leader=False,
+                          bounded=bool(bounded), land={"share": round(st["share"], 3),
+                                                       "inside": bool(st["inside"]),
+                                                       "sea": round(st["sea"], 3)})
+            else:
+                # nothing on its own land anywhere in the window: the name is
+                # not shown there (a name out at sea is worse than no name)
+                pl["_culled"] = True
+                pl.update(mode="geo", lon=(ov.get("geo") or [0, 0])[0],
+                          lat=(ov.get("geo") or [0, 0])[1], spr=spr,
+                          scale=round(sc_fit, 3), leader=False, skip=True)
 
         elif kind == "capital":
             # The name sits beside its own dot, at the box edge rather than a
@@ -2069,8 +2792,10 @@ def build_plan(story, tl, cam):
 
     _prop_off_obstacles(planned, cam)
     _separate_type(planned, cam)
+    _clear_dots(planned, cam)
     _reseat_visible(planned, cam)
     _separate_crowds(planned, cam)
+    _measure_locks(story, tl, cam, planned)
     _PLAN_FOR = story
     return _PLAN
 
@@ -2115,6 +2840,8 @@ def _prop_off_obstacles(planned, cam):
         if ov.get("path") or ov.get("on_line") or ov.get("lock") or ov.get("track"):
             continue
         win = pl["win"]
+        reg = ov.get("region")
+        reg = reg.split("|")[-1] if isinstance(reg, str) else None
         others = [q for q in planned if q is not pl and _plan_window_overlap(win, q["win"])
                   and (q["ov"].get("kind") == "prop" or q["ov"].get("kind") in BOX_TEXT)]
 
@@ -2126,7 +2853,7 @@ def _prop_off_obstacles(planned, cam):
         def bad(off):
             pr = proxy(off)
             n = 0
-            for t in _sample_times(win[0], win[1], 7):
+            for t in _sample_times(win[0], win[1], 4):
                 ct = cam.at(t)
                 x, y = _plan_anchor(pr, ct, t)
                 bx = _plan_box(ov, pl.get("spr"), x, y)
@@ -2136,6 +2863,14 @@ def _prop_off_obstacles(planned, cam):
                 if _line_hits(bx, ct, t) >= 2 or _fixed_hit(bx, t) > 0.06:
                     n += 1
                     continue
+                if reg is not None:
+                    # 2026-11-19: this pass is what pushed `France` 237 px left
+                    # and 134 px down, out over the Atlantic, to dodge a device.
+                    # A region name may step aside — it may not step into water.
+                    st = labels_v2.land_state_fast(reg, bx, ct)
+                    if not st["inside"] or st["sea"] > labels_v2.SEA_MAX:
+                        n += 1
+                        continue
                 for q in others:
                     qb = _plan_box(q["ov"], q.get("spr"), *_plan_anchor(q, ct, t))
                     if labels_v2.overlap(bx, [qb]) > 0.12:
@@ -2173,6 +2908,21 @@ def _prop_off_obstacles(planned, cam):
                     break
         if best[0] < bad(base):
             pl["off"] = (round(best[2][0], 1), round(best[2][1], 1))
+            if reg is not None and pl.get("mode") == "geo" and "lon" in pl:
+                # a *pixel* offset on a geo-anchored name stops being an offset
+                # the moment the camera zooms: the same 237 px is 2 deg at one
+                # framing and 30 deg at the next, so the name leaves the coast
+                # as the camera moves (france_brazil 7.5-10.5 s). The shift is
+                # resolved into the anchor itself, so it rides the terrain.
+                tmid = 0.5 * (win[0] + win[1])
+                ct = cam.at(tmid)
+                x, y = _plan_anchor(pl, ct, tmid)
+                try:
+                    lon, lat = labels_v2.unproject(ct, x, y)
+                except Exception:                                 # noqa: BLE001
+                    lon, lat = pl["lon"], pl["lat"]
+                pl["lon"], pl["lat"] = float(lon), float(lat)
+                pl.pop("off", None)
 
 
 def _line_hits(box, ct, t, need=2):
@@ -2410,6 +3160,17 @@ def _separate_type(planned, cam):
 
         reg = pl["ov"].get("region")
         reg = reg.split("|")[-1] if isinstance(reg, str) else None
+        # A land-held name is held to the land-lock share, not to the old 0.22:
+        # the runtime nudge used to accept a seat with a fifth of the word on
+        # its country and the rest on the sea.
+        # A country narrower than the readable type is already allowed to
+        # overhang its coast (labels_v2 window_live), so the runtime nudge may
+        # accept a seat with a sixth of the word on it — as long as it gets the
+        # word off a drawn line (chile: `CHILE` lay along the country's own
+        # route for four seconds).
+        need = labels_v2.LOCK if reg else 0.22
+        if reg and pl.get("bounded"):
+            need = 0.15
 
         def hits(lon, lat, spr):
             for tt in samples:
@@ -2419,12 +3180,25 @@ def _separate_type(planned, cam):
                 if bx[0] < 8 or bx[2] > W - 8 or bx[1] < 8 or bx[3] > H * 0.66:
                     return True
                 if reg and spr is not None and labels_v2.share_box(
-                        reg, _center(spr, x, y), ct) < 0.22:
+                        reg, _center(spr, x, y), ct) < need:
                     # a region name that steps off its own country to dodge a
                     # caption ends up over open water (greenland's Denmark read
                     # as a label on the North Sea at 3.6 s): a spot with less
-                    # than a quarter of the word on the country is not a spot.
+                    # than the lock share of the word on the country is not a spot.
                     return True
+                if reg and spr is not None:
+                    st = labels_v2.land_state_fast(reg, bx, ct)
+                    # the word may overhang its own coast (a country narrower
+                    # than readable type), but its centre always stays on its
+                    # own land: chile's `Chile` was nudged onto Argentina
+                    if not st["inside"] or st["sea"] > labels_v2.SEA_MAX:
+                        return True
+                    ins = st.get("inset")
+                    if ins is not None and ins < labels_v2.INSET and not pl.get("bounded"):
+                        # a name that touches the border has left its country:
+                        # `French Guiana` across the Oyapock, `Germany` over
+                        # the Rhine
+                        return True
                 blockers = [cap]
                 for g in graphics + [o for o in planned if o is not pl
                                      and o["ov"].get("kind") in ("label", "number", "capital", "display")]:
@@ -2434,7 +3208,14 @@ def _separate_type(planned, cam):
                     gx, gy = _plan_anchor(g, ct, tt)
                     gb = _plan_box(g["ov"], g.get("spr"), gx, gy)
                     blockers.append((gb[0] - 18, gb[1] - 18, gb[2] + 18, gb[3] + 18))
+                    dot_g = g.get("dot")
+                    if dot_g:
+                        dx0, dy0 = ct(float(dot_g[0]), float(dot_g[1]))
+                        blockers.append((dx0 - 13, dy0 - 13, dx0 + 13, dy0 + 13))
+                # a top pill is a device the map must read around, not under
                 if labels_v2.overlap(bx, blockers) > 0:
+                    return True
+                if _fixed_hit(bx, tt) > 0:
                     return True
                 # A station name that still contains the stroke fails OCCLUSION
                 # even when it has stepped off every prop.
@@ -2447,7 +3228,10 @@ def _separate_type(planned, cam):
             continue
         x0, y0 = mid(pl["lon"], pl["lat"])
         found = None
-        scales = (1.0, 0.72, 0.55)
+        # A region name is never shrunk to make room: the floor is readable type
+        # (labels_v2.MIN_SCALE was already applied when the sprite was built), so
+        # it moves instead.
+        scales = (1.0,) if reg else (1.0, 0.72, 0.55)
         for sc in scales:
             use = spr
             if spr is not None and sc < 0.99:
@@ -2568,6 +3352,10 @@ def _place_measure_labels(items, cam, t, boxes):
         ov = it.get("ov") or {}
         if ov.get("kind") != "measure" or not ov.get("text") or ov.get("caliper"):
             continue
+        if it.get("label_lock"):
+            # one attitude, one seat, fixed at build_plan: nothing is re-chosen
+            # per frame, so the reading cannot rotate or stutter
+            continue
         pts = it.get("screen_pts")
         if not pts:
             pts = [cam(float(p[0]), float(p[1])) for p in (ov.get("pts") or [])[:2]]
@@ -2625,6 +3413,8 @@ def layout(items, cam, t):
             # caption as colliding with the highway.
             it["anchor"] = (W / 2.0, H / 2.0)
             it["box"] = (-1e6, -1e6, -1e6, -1e6)
+            if kind == "measure":
+                it["label_lock"] = _MEASURE_LOCK.get(it.get("key"))
             placed.append(it)
             continue
         if kind == "card" and ov.get("face") == "insert":
@@ -2719,6 +3509,13 @@ def layout(items, cam, t):
             dot = cam(dot_geo[0], dot_geo[1]) if dot_geo else anchor
             it["dot"] = dot
         need_leader = bool(pl.get("leader"))
+        it["scale"] = float(pl.get("scale") or 1.0)
+        if pl.get("fit_w"):
+            # the width this name was set to inside its own country: a rebuild
+            # at another ink (cream <-> dark) has to keep the same fit
+            it["fit_w"] = pl["fit_w"]
+        if pl.get("text2"):
+            it["text2"] = pl["text2"]
         box = _plan_box(ov, spr, x, y)
         if kind == "wordmark":
             # The authored position is x = 0.46 W. With the sprite at its 0.90 W
@@ -2745,6 +3542,12 @@ def layout(items, cam, t):
         if kind in ("label", "display", "capital"):
             cb = _clamp_box(box, spr, margin=26)
             drag = math.hypot(cb[0] - box[0], cb[1] - box[1])
+            # a name whose ground is entirely off the frame is simply not drawn
+            # (a geo label pinned to the safe margin before the camera arrives
+            # read as `Belgium` on the sea at 12.0 s); the pin is for a name that
+            # is partly on the frame and owes the viewer its dwell
+            if geo_off and (box[2] < 0 or box[0] > W or box[3] < 0 or box[1] > H):
+                continue
             if geo_off or (kind in ("label", "capital") and pl["mode"] == "geo"
                            and drag > 40):
                 # EDGE_HOLD. A geo name was dropped the frame its ground left the
@@ -2761,6 +3564,18 @@ def layout(items, cam, t):
                 need = float(MIN_DWELL.get(kind, 1.30)) + FADE_OUT
                 wa = float(it["win"][0] or 0.0)
                 if t <= wa + need + 1e-6:
+                    # the pin holds the name at the margin. If the clamp has
+                    # taken it off its own country (chile's `CHILE` at 1.4 s, a
+                    # 120 deg view, pinned to the bottom margin over the Pacific)
+                    # it is not shown: a name is never let out to sea for its dwell.
+                    reg0 = ov.get("region")
+                    if reg0:
+                        cxb, cyb = (cb[0] + cb[2]) / 2.0, (cb[1] + cb[3]) / 2.0
+                        try:
+                            if labels_v2.share_box(reg0, (cxb - 3, cyb - 3, cxb + 3, cyb + 3), cam) < 0.5:
+                                continue
+                        except Exception:                         # noqa: BLE001
+                            pass
                     it["pinned"] = True
                 else:
                     continue
@@ -2867,42 +3682,6 @@ def _edge_point(box, target, pad=8.0):
     sy = (box[3] - box[1]) / 2 + pad
     t = min(sx / abs(dx) if dx else 1e9, sy / abs(dy) if dy else 1e9)
     return (cx + dx * t, cy + dy * t)
-
-
-def _chip(fr, x, y, cw, chh, al=1.0):
-    """Pill graphic: drop shadow, vertical gradient body, bevel rim.
-
-    The first pass was one flat rounded rectangle with a 70-alpha outline, which
-    read as a sticker over the satellite plate. Here the body is a gradient
-    (lighter at the top), the rim is a 1 px light line that fades along the
-    bottom edge, and a blurred shadow sits under it so the pill floats.
-    """
-    w = int(cw + 40)
-    h = int(chh + 40)
-    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    rad = int(chh * 0.34)
-    sh = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    ImageDraw.Draw(sh).rounded_rectangle([20, 20 + chh * 0.10, 20 + cw, 20 + chh + chh * 0.10],
-                                         radius=rad, fill=(0, 0, 0, 120))
-    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(chh * 0.14)))
-    body = np.zeros((h, w, 3), np.uint8)
-    yy = np.linspace(0, 1, h)[:, None, None]
-    top = np.array([34, 41, 52], float)
-    bot = np.array([10, 13, 18], float)
-    body[:] = np.clip(top[None, None, :] * (1 - yy) + bot[None, None, :] * yy, 0, 255).astype(np.uint8)
-    body_im = Image.fromarray(body).convert("RGBA")
-    mask = Image.new("L", (w, h), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([20, 20, 20 + cw, 20 + chh], radius=rad, fill=246)
-    body_im.putalpha(mask)
-    im.alpha_composite(body_im)
-    d = ImageDraw.Draw(im)
-    d.rounded_rectangle([20 + 0.5, 20 + 0.5, 20 + cw - 0.5, 20 + chh - 0.5], radius=rad,
-                        outline=(255, 255, 255, 52), width=1)
-    d.line([(20 + rad, 20 + 1.4), (20 + cw - rad, 20 + 1.4)], fill=(255, 255, 255, 70), width=1)
-    if al < 0.999:
-        im.putalpha(im.getchannel("A").point(lambda v: int(v * al)))
-    fr.alpha_composite(im, (int(x - w / 2), int(y - h / 2)))
-
 
 
 # ------------------------------------------------------------ map line-work
@@ -3468,6 +4247,23 @@ def measure_reading(ov):
     return f"{span:,.0f} {unit}", span, "measured"
 
 
+# ------------------------------------------------------------- measure stroke
+# One span, one stroke (2026-11-19, user: "선도 통일하던지 색상만 다르게").
+# A measure is read at a glance or it is not read: a bright core wide enough to
+# see across a satellite plate, and a dark keyline either side of it that holds
+# the core off pale land, a white coast outline and the sea at once. No blurred
+# halo — the glow is what made `730 km` bloom and `623 km` vanish. A story may
+# change the core colour and nothing else; the width, the keyline and the head
+# are the module's.
+MEASURE_CORE = 7.0           # bright core, px at 1080 wide
+MEASURE_CORE_COL = (231, 189, 120)   # the measure's own ink (a warm gold)
+MEASURE_EDGE = 2.6           # dark keyline each side → 12.2 px total
+MEASURE_EDGE_COL = (12, 10, 9)
+MEASURE_EDGE_ALPHA = 224
+MEASURE_HEAD = 3.0           # arrowhead length, in core widths
+MEASURE_HEAD_W = 0.85        # arrowhead half-width, in core widths
+
+
 def _measure_label(ov, pts, al=1.0, screen=None, label_at=None):
     """The rotated length label of a measure: (sprite, centre x, centre y).
 
@@ -3481,7 +4277,7 @@ def _measure_label(ov, pts, al=1.0, screen=None, label_at=None):
     p0, p1 = pts[0], pts[-1]
     ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
     spr = _sprite(measure_reading(ov)[0], int(float(ov.get("fs", 54))),
-                  _hex(ov.get("col", (255, 255, 255))), "montserrat_bold", 0, TWO_TIER, 0.02)
+                  _hex(ov.get("col", CREAM)), "playfair_bold", 0, TWO_TIER, 0.02)
     rot = spr.rotate(-math.degrees(ang), expand=True, resample=Image.BICUBIC)
     if label_at:
         cx, cy = label_at
@@ -3497,11 +4293,21 @@ def _measure_label(ov, pts, al=1.0, screen=None, label_at=None):
     return rot, cx, cy
 
 
-def draw_measure(fr, ov, cam, t, a, b, al, screen=None, label_at=None):
+def draw_measure(fr, ov, cam, t, a, b, al, screen=None, label_at=None, lock=None):
     """Two-point span: double-headed arrow with its length set along it.
 
     `screen` is a rerouted polyline in pixels (the occlusion solver bends it
     around text). `label_at` is where that label was cleared to.
+
+    2026-11-19 (user, 18:40 and 19:05): one stroke for every measured span. The
+    old painter took its width from the story (`w: 0.0035` → 3.8 px), laid a
+    *blurred* black line under it and let the glow decide how the line read: the
+    `623 km` Pyrenees line disappeared into the coast keyline while `730 km`
+    bloomed a white halo over the Guiana shield. Every measure is now the same
+    shape — a 7 px bright core with a 2.6 px dark keyline on each side, no blur —
+    and the only thing a story may still choose is the core colour (`col`), which
+    is how `427 km` (the river) and `303 km` (the watershed) stay apart on one
+    plate without either one looking weaker than the other.
     """
     if screen and len(screen) >= 2:
         pts = [tuple(p) for p in screen]
@@ -3509,8 +4315,11 @@ def draw_measure(fr, ov, cam, t, a, b, al, screen=None, label_at=None):
         pts = [cam(float(x), float(y)) for x, y in ov["pts"][:2]]
     p0, p1 = pts[0], pts[-1]
     ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
-    w = max(2.0, float(ov.get("w", 0.0035)) * W)
-    col = _hex(ov.get("col", [255, 255, 255]))
+    core = MEASURE_CORE
+    # The core is the module's gold unless the story names a colour: a white
+    # span on a white coast outline is two white lines with a shadow between
+    # them, which is what read as a railway at 32.4 s.
+    col = _hex(ov.get("col", list(MEASURE_CORE_COL)))
     grow = min(1.0, max(0.0, (t - a) / 0.30))
     grow = 1.0 - (1.0 - grow) ** 3
     import border as _border_m
@@ -3520,28 +4329,37 @@ def draw_measure(fr, ov, cam, t, a, b, al, screen=None, label_at=None):
         shown = [p0, p0]
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    d.line(shown, fill=(0, 0, 0, int(130 * al)), width=int(w + 5))
-    fr.alpha_composite(lay.filter(ImageFilter.GaussianBlur(1.0)))
+    # edge pass: the whole span (line and heads) in one dark keyline colour
+    d.line(shown, fill=MEASURE_EDGE_COL + (int(MEASURE_EDGE_ALPHA * al),),
+           width=int(round(core + 2 * MEASURE_EDGE)), joint="curve")
+    fr.alpha_composite(lay)
     d2 = ImageDraw.Draw(fr)
-    d2.line(shown, fill=col + (int(255 * al),), width=int(w))
-    head = max(9.0, w * 3.4)
+    d2.line(shown, fill=col + (int(255 * al),), width=int(round(core)), joint="curve")
+    head = max(12.0, core * MEASURE_HEAD)
     for (ax, ay), sgn, tip in ((p0, +1, shown[0]), (p1, -1, shown[-1])):
         if ov.get("caliper"):
             pass
         elif sgn > 0 and grow < 0.98:
             continue
         else:
-            bx, by = tip[0] + sgn * math.cos(ang) * head, tip[1] + sgn * math.sin(ang) * head
-            nx, ny = -math.sin(ang) * head * 0.45, math.cos(ang) * head * 0.45
-            d2.polygon([(tip[0], tip[1]), (bx + nx, by + ny), (bx - nx, by - ny)],
-                       fill=col + (int(255 * al),))
+            # the head is the same two-pass shape as the line: a keyline
+            # triangle grown by the edge, then the core triangle inside it
+            def _tri(scale):
+                bx, by = tip[0] + sgn * math.cos(ang) * head * scale, \
+                    tip[1] + sgn * math.sin(ang) * head * scale
+                nx, ny = -math.sin(ang) * head * MEASURE_HEAD_W * scale, \
+                    math.cos(ang) * head * MEASURE_HEAD_W * scale
+                return [(tip[0], tip[1]), (bx + nx, by + ny), (bx - nx, by - ny)]
+            edge = (head + 2 * MEASURE_EDGE) / head
+            d2.polygon(_tri(edge), fill=MEASURE_EDGE_COL + (int(MEASURE_EDGE_ALPHA * al),))
+            d2.polygon(_tri(1.0), fill=col + (int(255 * al),))
         if ov.get("caliper"):
             # a channel bracket: the tick stands off the span, not a tiny cross
             nx_, ny_ = -math.sin(ang), math.cos(ang)
-            tick = max(28.0, w * 7.0)
+            tick = max(28.0, core * 7.0)
             d2.line([(tip[0] - nx_ * tick, tip[1] - ny_ * tick),
                      (tip[0] + nx_ * tick, tip[1] + ny_ * tick)],
-                    fill=col + (int(255 * al),), width=max(4, int(w * 1.4)))
+                    fill=col + (int(255 * al),), width=int(round(core * 1.4)))
     txt = measure_reading(ov)[0]
     if ov.get("caliper") and txt and grow > 0.55:
         # miles over kilometres, stacked above the bracket, not rotated into it
@@ -3554,6 +4372,9 @@ def draw_measure(fr, ov, cam, t, a, b, al, screen=None, label_at=None):
         paste(fr, spr1, cx, cy - lift, al=min(1.0, (grow - 0.55) / 0.45))
         if spr2 is not None:
             paste(fr, spr2, cx, cy - lift + spr1.height * 0.85, al=min(1.0, (grow - 0.55) / 0.45))
+    elif txt and grow > 0.55 and lock:
+        rot, cx, cy = _lock_center(ov, cam, lock, _measure_rot(ov, float(lock.get("ang") or 0.0)))
+        paste(fr, rot, cx, cy, al=min(1.0, (grow - 0.55) / 0.45))
     elif txt and grow > 0.55:
         rot, cx, cy = _measure_label(ov, pts, al, screen=screen, label_at=label_at)
         paste(fr, rot, cx, cy, al=min(1.0, (grow - 0.55) / 0.45))
@@ -3936,7 +4757,8 @@ def draw_overlays(items, fr, cam, t):
             continue
         if kind == "measure":
             drawn += draw_measure(fr, ov, cam, t, a, b, al,
-                                  screen=it.get("screen_pts"), label_at=it.get("label_at")) or 0
+                                  screen=it.get("screen_pts"), label_at=it.get("label_at"),
+                                  lock=it.get("label_lock")) or 0
             continue
         if kind in ("pin", "timer", "ban", "ring", "flag_ring", "ballot", "card", "elev"):
             import marks
@@ -3963,14 +4785,10 @@ def draw_overlays(items, fr, cam, t):
             if kind == "number":
                 sc = 0.82 + 0.18 * _settle(min(1.0, (t - born) / 0.42), 0.05)
                 if it.get("plate") or ov.get("plate"):
-                    import occlusion as _occ
-                    numeral = _text_for_main(ov, cam) or spr
-                    ink = numeral.split()[-1].point(lambda p: 255 if p > 80 else 0)
-                    bb = ink.getbbox() or (0, 0, numeral.width, numeral.height)
-                    left = (spr.width - numeral.width) / 2.0
-                    ix = x + (left + (bb[0] + bb[2]) / 2 - spr.width / 2) * sc
-                    iy = y + ((bb[1] + bb[3]) / 2 - spr.height / 2) * sc
-                    _occ.paint_plate(fr, ix, iy, (bb[2] - bb[0]) * sc, (bb[3] - bb[1]) * sc, al)
+                    # (2026-11-19) no solid plate any more — a wider soft shadow
+                    halo = _text_for(dict(ov, _halo=True), cam)
+                    if halo is not None:
+                        spr = halo
                 if ov.get("tally"):
                     shown = _border.tally_text(ov.get("text"), t, born, float(ov["tally"]))
                     spr = _text_for(dict(ov, text=shown), cam) or spr
@@ -3983,12 +4801,41 @@ def draw_overlays(items, fr, cam, t):
                 d.rounded_rectangle([x - cw / 2, y - chh / 2, x + cw / 2, y + chh / 2],
                                     radius=int(chh * 0.22), fill=_hex(ov["chip"]) + (236,))
                 drawn += 1
+            elif kind == "number" and ov.get("sub") and y < 0.34 * H:
+                # 2026-11-19: the dark pill is gone. The figure, its hairline
+                # rule and the tracked kicker are one sprite (`_with_sub`), so
+                # the header sits on the map as type — nothing frames it.
+                pass
             if kind == "chip":
-                cw, chh = (spr.width + 46) * sc, spr.height * 1.34 * sc
-                _chip(fr, x, y, cw, chh, al)
                 paste(fr, spr, x, y, al=al, sc=sc)
+                rw = min(90.0, max(60.0, spr.width * sc * 0.55))
+                ry = y + spr.height * sc * 0.5 + 10 * sc
+                d_r = ImageDraw.Draw(fr)
+                d_r.line([(x - rw / 2, ry + 2), (x + rw / 2, ry + 2)],
+                         fill=(0, 0, 0, int(105 * al)), width=1)
+                d_r.line([(x - rw / 2, ry), (x + rw / 2, ry)],
+                         fill=GOLD + (int(238 * al),), width=1)
                 drawn += 1
                 continue
+            if kind in ("label", "capital") and _ink_free(ov):
+                # The name is set in the ink the ground under it needs: cream on
+                # the satellite, deep warm grey on a cream country fill. The
+                # choice is locked per name (first frame it is drawn), so it
+                # cannot flicker as the camera drifts across a fill's edge. A name
+                # that sits across an edge (`_seat`) is re-set either way, with
+                # the extra seat shadow that keeps one ink readable on both halves.
+                ink = _ink_for(it, fr)
+                if ink == "dark" or it.get("_seat"):
+                    o2 = dict(ov, _ink=ink)
+                    o2.pop("col", None)      # the default white gives way to the ink
+                    if it.get("_seat"):
+                        o2["_seat"] = True
+                    if it.get("text2"):
+                        o2["text"] = it["text2"]
+                    s2 = _text_for(o2, cam, float(it.get("scale") or 1.0),
+                                   fit_w=it.get("fit_w"))
+                    if s2 is not None:
+                        spr = s2
             if kind == "wordmark" and ov.get("glow"):
                 glow_paste(fr, spr, x, y, al * float(ov.get("glow_alpha", 1.0)),
                            _hex(ov["glow"]), max(4.0, spr.height * float(ov.get("glow_r", 0.07))),
@@ -4119,10 +4966,22 @@ def draw_overlays(items, fr, cam, t):
                 spr = (prop_white(ic, h_px, tuple(ov.get("col", WHITE)))
                        or assets_bridge.prop_sprite(ic, int(h_px),
                                                     tuple(ov.get("col", WHITE)), yaw))
-            if it.get("heading") is not None and premium_props.path(ic):
+            if it.get("heading") is not None and premium_props.path(ic) \
+                    and ov.get("yaw_lock") is None:
                 # a traveller: baked yaw nearest its screen heading + residual tilt
                 spr = stage.heading_sprite(ic, int(h_px), it["heading"],
                                            stage.course(ov, cam, it["win"][0], it["win"][1])) or spr
+            elif ov.get("yaw_lock") is not None and premium_props.path(ic):
+                # `yaw_lock` pins the bake for a traveller whose three-angle set
+                # does not contain its course (an airliner on a south-west
+                # crossing: the ship-family yaw table reads the mirror backwards
+                # and the nose ends up pointing away from the destination)
+                spr = premium_props.sprite(ic, int(h_px), int(ov["yaw_lock"])) or spr
+            if ov.get("rot") is not None and spr is not None and premium_props.path(ic):
+                # a traveller whose course falls between the bakes: turn the
+                # sprite to the line (PIL turns counter-clockwise, so a plane
+                # drawn nose-east needs -135 for a south-west course)
+                spr = spr.rotate(-float(ov["rot"]), expand=True, resample=Image.BICUBIC)
             if spr is None:
                 continue
             if ov.get("silhouette"):
@@ -4597,6 +5456,53 @@ def caption_spr(cap, fs):
     return _sprite(cap, fs, WHITE, "montserrat_bold", 0, CAP_SHADOW, 0.014)
 
 
+# ------------------------------------------------------------------ caption line
+# 2026-11-19 (user): the caption's y moved frame by frame — the occlusion planner
+# picked the band with the least overlap inside each cue, and `stage.caption_anchor`
+# moved it again to dodge a fill, so the same line of speech read at 07.00 s, at
+# 12.60 s and at 32.40 s on three different heights. The band goes up and down
+# under the viewer's eye, which is exactly what a line of type must not do.
+#
+# The caption now has **one line for the whole episode**: `caption_line()`. A
+# one-line cue is centred on it; a stacked cue grows *upward* from it, so the
+# bottom line — the line the eye lands on — never moves. The occlusion solver
+# may still reframe the camera away from the band; it may no longer move the text.
+def caption_line(story=None):
+    """The one y every caption of this episode is set on."""
+    import gv2
+    cap = (story or {}).get("caption") or {}
+    if cap.get("y"):
+        return float(cap["y"]) * gv2.H
+    return float(gv2.CAPTION_Y)
+
+
+CAP_PITCH = 1.22             # line pitch of a stacked caption, in ink heights
+
+
+def _caption_block(cap, fs):
+    """(sprite, last_line_centre_from_top, line_height) for a caption string.
+
+    One line is the ordinary case and costs one sprite. A cue with a break is
+    stacked as its own lines rather than one sprite, so the block can hang from
+    the fixed line instead of being centred on it.
+    """
+    lines = [ln for ln in str(cap).split("\n")]
+    if len(lines) <= 1:
+        spr = caption_spr(str(cap), fs)
+        return spr, spr.height / 2.0, spr.height, 1
+    sprs = [caption_spr(ln, fs) for ln in lines]
+    lh = max(s.height for s in sprs)
+    pitch = lh * CAP_PITCH
+    w = max(s.width for s in sprs)
+    h = int(round(pitch * (len(sprs) - 1) + lh))
+    im = Image.new("RGBA", (max(1, w), max(1, h)), (0, 0, 0, 0))
+    im._pad = max(_ink_pad(s) for s in sprs)
+    for i, s in enumerate(sprs):
+        im.alpha_composite(s, (int((w - s.width) / 2), int(round(i * pitch))))
+    # centre of the *last* line, which is the one that sits on the fixed line
+    return im, (len(sprs) - 1) * pitch + lh / 2.0, lh, len(sprs)
+
+
 def draw_caption(fr, tl, t, avoid=(), y=None, story=None, cam_obj=None):
     """One caption line, entering in 0.20 s and leaving only when the speech does.
 
@@ -4605,6 +5511,10 @@ def draw_caption(fr, tl, t, avoid=(), y=None, story=None, cam_obj=None):
     overshoot settle the overlays use, at full opacity for its whole window
     (`caption_alpha`; no fade frames), with a scrim on a bright plate.
     Returns (n_drawn, box).
+
+    2026-11-19: the band is fixed for the episode (`caption_line`) — the per-frame
+    `y` an occlusion plan passes is ignored on purpose, and a stacked cue hangs
+    upward from the same line. One y, every frame, zero jump.
     """
     c = active_caption(tl, t)
     if not c:
@@ -4614,29 +5524,24 @@ def draw_caption(fr, tl, t, avoid=(), y=None, story=None, cam_obj=None):
         return 0, None
     plain = bool((story or {}).get("caption_fixed"))
     fs = int((story or {}).get("caption_fs") or (42 if plain else gv2.CAPTION_FS))
-    spr = caption_spr(cap, fs)
+    spr, last_centre, _lh, _n = _caption_block(cap, fs)
     while spr.width > W * 0.90 and fs > 30:
         fs -= 3
-        spr = caption_spr(cap, fs)
+        spr, last_centre, _lh, _n = _caption_block(cap, fs)
     u = (t - c["t0"]) / 0.20
     sc = 0.94 + 0.06 * _settle(u, 0.06)
     al = caption_alpha(tl, t)
     if al <= 0.02:
         return 0, None
     hw, hh = spr.width * sc / 2, spr.height * sc / 2
-    # A shot-matched remake (`caption_fixed`) keeps the reference's band.
-    # Otherwise the per-frame occlusion planner's `y` wins; without one, the
-    # stage picks a band clear of the filled subject (stage.caption_anchor).
+    # The fixed line. `y` (a per-frame occlusion choice) is deliberately not
+    # used: the caption is the one element of the frame the viewer's eye tracks
+    # across cues, and it holds one height from the hook to the last frame.
+    line = caption_line(story)
     x = W / 2.0
-    if (story or {}).get("caption_fixed"):
-        y = float(gv2.CAPTION_Y)
-    elif y is not None:
-        y = float(y)
-    elif story is not None and cam_obj is not None:
-        x, y = stage.caption_anchor(story, tl, cam_obj, t, spr.width * sc, spr.height * sc)
-    else:
-        y = float(gv2.CAPTION_Y)
-    box = (x - hw, y - hh, x + hw, y + hh)
+    top = line - last_centre * sc          # block grows upward from the line
+    y = top + hh
+    box = (x - hw, top, x + hw, top + spr.height * sc)
     bg = caption_bg_lum(fr, box, spr)
     # A shot-matched caption is the reference's small white line: no dark box.
     # Other episodes keep the scrim when the plate is too bright to read.

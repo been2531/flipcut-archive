@@ -207,7 +207,15 @@ def _lens_plate(lon, lat, hd, zoom, d_px):
 def draw_loupe(fr, ov, al):
     """A magnifying glass. The disc is a tighter plate, not a blur of this frame."""
     if ov.get("asset"):
-        return _draw_asset_loupe(fr, ov, al)
+        import premium_props
+        if premium_props.illustrated_file(ov["asset"]) is not None:
+            return _draw_asset_loupe(fr, ov, al)
+        # A cutout that is not in the archive (a fresh clone, a sparse checkout)
+        # must not take the whole frame - and the whole QC report - down: the
+        # drawn glass is the fallback the module already has, and with no geo to
+        # aim it at nothing is drawn at all.
+        if not ov.get("geo"):
+            return 0
     from PIL import Image, ImageDraw, ImageFilter
 
     from modules.core import Cam

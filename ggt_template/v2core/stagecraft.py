@@ -1228,6 +1228,10 @@ def pass_occlusion(story, tl, log):
     band = (0, gv2.CAPTION_Y - 0.02 * gv2.H, gv2.W, gv2.H)
     cands = [(x, y) for y in (0.12, 0.16, 0.22, 0.30, 0.38, 0.46)
              for x in (0.50, 0.32, 0.68)]
+    # An editorial header (a figure with its rule and kicker, top of frame) is
+    # centred by design: it may step down out of the caption band or off a
+    # label, but moving it sideways reads as a misregistration, not a fix.
+    top_cands = [(0.50, y) for y in (0.12, 0.10, 0.08, 0.14, 0.16, 0.19, 0.22, 0.26, 0.30)]
     comp.ensure_plan(story, tl, cam_obj)
     for b, tb in zip(story.get("beats") or [], tl.get("beats") or []):
         t = (tb["t0"] + tb["t1"]) / 2
@@ -1254,7 +1258,9 @@ def pass_occlusion(story, tl, log):
                 continue
             w = it["box"][2] - it["box"][0]
             h = it["box"][3] - it["box"][1]
-            for x, y in cands:
+            header = (ov.get("kind") == "number" and ov.get("sub")
+                      and float((ov.get("pos") or [0.5, 1.0])[1]) < 0.34)
+            for x, y in (top_cands if header else cands):
                 cx, cy = x * gv2.W, y * gv2.H
                 nb = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
                 if not bad(nb):

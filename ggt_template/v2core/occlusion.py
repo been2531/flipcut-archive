@@ -224,35 +224,17 @@ def raster_hits(items, cam, cap_box, screen_rings, small):
 
 
 def _best_caption(tl, t, text_boxes, graphic_pts, screen_rings, small, prop_boxes=()):
-    """The caption band with the least overlap. Default band wins ties."""
-    best = None
-    for frac in CAP_YS:
-        y = frac * H
-        box = caption_box_at(tl, t, y)
-        if box is None:
-            return gv2.CAPTION_Y, None
-        if box[1] < 8 or box[3] > H - 8:
-            continue
-        score = 0
-        for tb in list(text_boxes) + list(prop_boxes):
-            score += _area(box, tb)
-        if small:
-            sub = _blank()
-            _stamp_box(sub, box)
-            field = _blank()
-            for ring in screen_rings:
-                _stamp_poly(field, ring)
-            score += _count(sub, field) * 40
-        for pts in graphic_pts:
-            if any(_seg_hits(a, b, box, pad=6) for a, b in zip(pts, pts[1:])):
-                score += 8000
-        # prefer the authored band when nothing is wrong
-        key = (score > 0, score, abs(y - gv2.CAPTION_Y))
-        if best is None or key < best[0]:
-            best = (key, y, box)
-    if best is None:
-        return gv2.CAPTION_Y, caption_box_at(tl, t, gv2.CAPTION_Y)
-    return best[1], best[2]
+    """The caption band — one line, every frame (2026-11-19).
+
+    This used to score six candidate bands per frame and take the one with the
+    least overlap, which is what made the caption jump up and down inside a
+    single cue (`07.00 s` / `12.60 s` / `32.40 s` all read at different
+    heights). The band is fixed: `comp.draw_caption` paints on `gv2.CAPTION_Y`
+    and nothing here may move it. The score survives only as the *reason* the
+    solver may reframe the camera instead (`reframe`), which is the move that
+    keeps the subject out of the caption rather than the caption off the subject.
+    """
+    return gv2.CAPTION_Y, caption_box_at(tl, t, gv2.CAPTION_Y)
 
 
 def reframe(cam, screen_rings):
@@ -488,6 +470,18 @@ def apply(items, cam, story, tl, t, allow_reframe=True):
         drawn = sp if len(sp) >= 2 else [tuple(p) for p in raw]
         it["_drawn"] = [tuple(p) for p in drawn]
         if it["ov"].get("kind") == "measure" and it["ov"].get("text"):
+            if it.get("label_lock"):
+                # one seat for the whole life (comp._MEASURE_LOCK): this pass
+                # must not move the reading to another slot for a single frame
+                try:
+                    import comp as _comp
+                    lock = it["label_lock"]
+                    _rot, _cx, _cy = _comp._lock_center(
+                        it["ov"], cam, lock, _comp._measure_rot(it["ov"], float(lock.get("ang") or 0.0)))
+                    it["label_at"] = (_cx, _cy)
+                except Exception:                                 # noqa: BLE001
+                    it["label_at"] = None
+                continue
             size = None
             try:
                 import comp as _comp

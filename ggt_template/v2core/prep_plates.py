@@ -161,11 +161,47 @@ SPECS = [
          layer="s2cloudless-2020_3857", fill_from="france_guiana_z8"),
     # Kourou: the spaceport sits on a 1 degree spit, so it needs a close plate;
     # Sentinel-2 carries the land, the Atlantic comes from the z8 plate.
-    dict(name="kourou_z12", z=12, bbox=(-53.05, 4.72, -52.15, 5.62), src="eox",
+    dict(name="kourou_z12", z=12, bbox=(-53.35, 4.45, -52.10, 5.85), src="eox",
          layer="s2cloudless-2020_3857", fill_from="france_guiana_z8"),
     # The twin towns at the only bridge (Oiapoque / Saint-Georges).
     dict(name="oyapock_z12", z=12, bbox=(-52.10, 3.55, -51.60, 4.30), src="eox",
          layer="s2cloudless-2020_3857", fill_from="france_guiana_z8"),
+    # 2026-11-19 (france_brazil 48-51 s strip): every one of those plates is
+    # larger than ONE shot, not than the beat. `oyapock_z12` is 0.5 x 0.75 deg, so
+    # the 1.15 deg frame of the bridge beat could not fit on it and `plate.pick`
+    # fell all the way to the z10 mosaic — a 3.4x upscale of the frame that the
+    # beat is about (the flat olive plate in the strip). Each plate below is cut
+    # to the shots it has to carry, at the native rate of that shot.
+    #
+    # the bridge beat: 0.65 x 1.16 deg frame, two towns 5 km apart
+    dict(name="oyapock_z12w", z=12, bbox=(-52.55, 3.15, -51.25, 4.65), src="eox",
+         layer="s2cloudless-2020_3857", fill_from="france_guiana_z8"),
+    # Kourou / the spaceport: 1.9 x 3.4 deg frame around a 1 deg spit (the
+    # 55.5-58.5 s frame reaches 54.2 W, so the plate does too)
+    dict(name="kourou_z10", z=10, bbox=(-54.5, 3.1, -51.70, 6.9), src="eox",
+         layer="s2cloudless-2020_3857", fill_from="france_guiana_z8"),
+    # the river / watershed beats: 4.9-5.4 x 8.6-9.5 deg of Guiana Shield. The
+    # bbox is the union of those frames with the plate's own PAD (4 px) to
+    # spare: at 6.0 x 10.0 the 33.0 s frame's east edge (50.51 W) landed 1.8 px
+    # outside and the shot fell back to the z7 plate a whole zoom coarser.
+    dict(name="guiana_z8w", z=8, bbox=(-56.5, -2.2, -49.4, 9.0), src="eox",
+         layer="s2cloudless-2020_3857", fill_from="guiana_mid_z7"),
+    # the 427/303 km close-ups and the Oyapock mouth: 2.6 x 4.6-5.8 deg frames
+    dict(name="guiana_z9w", z=9, bbox=(-55.6, 0.9, -50.3, 7.1), src="eox",
+         layer="s2cloudless-2020_3857", fill_from="guiana_mid_z7"),
+    # the 1900 beat and the 52-56 s wide shot: 8.5 x 15 deg
+    dict(name="guiana_z7w", z=7, bbox=(-59.5, -8.0, -46.0, 13.0)),
+    # the hd 40-46 deg hook: Europe from Ireland to the Oder, Norway to Morocco.
+    # eu_wide (z6, -28..30) cannot hold a 46 deg frame and the hook was served by
+    # world_z4 at 11 px/deg (a 4x upsample of the whole opening).
+    dict(name="europe_z6w", z=6, bbox=(-26.0, 18.0, 40.0, 73.0)),
+    # the Atlantic crossing (20.5-23 s, hd 40-64 deg) and the "not in Europe"
+    # pull-out (16-19.5 s, hd 64): world_z4 is 11 px/deg there, a 3x upsample
+    dict(name="atlantic_south_z6", z=6, bbox=(-62.0, -8.0, -26.0, 36.0)),
+    dict(name="eu_atlantic_z5", z=5, bbox=(-30.0, 2.0, 30.0, 70.0)),
+    # France + Spain + Belgium + Switzerland at 6-13 deg: eu_west_z8 stops at
+    # 42 N, so every Pyrenees frame fell back to the z6 continent plate
+    dict(name="eu_west_z8w", z=8, bbox=(-11.0, 36.0, 13.0, 54.5)),
 ]
 
 

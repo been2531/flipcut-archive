@@ -63,6 +63,11 @@ def _hex(s):
 
 
 def _fin(t, a, dur):
+    if a <= 1e-6:
+        # a device born on the first frame has no previous frame to fade from:
+        # the opening picture is composed, not dissolved in (france_brazil's
+        # hook label was authored at 0.00 s and still drew at alpha 0)
+        return 1.0
     u = min(1.0, max(0.0, (t - a) / max(1e-3, dur)))
     return 1.0 - (1.0 - u) ** 2
 

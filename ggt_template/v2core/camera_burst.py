@@ -85,6 +85,17 @@ DRIFT = ((0.024, 8.60, 0.0), (0.007, 4.30, 1.7))   # ambient operator drift, H/s
 # that still reads as breathing: ~0.008-0.03 H/s, i.e. 15-55 px/s at 1080x1920.
 DRIFT_MICRO = ((0.0200, 6.00, 0.0), (0.0080, 3.10, 1.3))
 
+# The camera never stops. A hold is the *slow* part of one continuous move, not
+# dead time between pulses: the travel is played at a floor of `hold_drift_h`
+# frame-heights per second for the whole segment, and the burst (if the segment
+# carries more travel than that floor can deliver) only carries the surplus.
+# 0.06-0.10 H/s is the reference's own hold drift (see the HOLD_ALIVE gate);
+# 0.07 is ~134 px/s at 1080x1920 — alive, but below the speed at which the eye
+# reads a "move". The old grammar stopped dead between pulses (0-15 s of the
+# france_brazil cut held still 1.3-3.0 s at a time), which the user heard as
+# 가다 서다.
+HOLD_DRIFT_H = 0.070
+
 # ---------------------------------------------------------------- policy
 # Every number above that a *different episode* may need to set differently lives
 # in one dict. `story["cam_policy"]` overrides any of these keys; an episode that
@@ -105,6 +116,12 @@ POLICY = {
     "pan_flat": (0.00, 1.00),        # no zoom change
     "creep_h": 0.0,                  # core creep (hold drift comes from DRIFT)
     "drift": True,                   # ambient wobble; a frame-matched story turns it off
+    # The hold is the slow part of one continuous move. `hold_drift_h` is the
+    # floor screen speed (H/s) the whole segment keeps; `split_holds` restores
+    # the old pulse rhythm (1.5-2.3 s bursts inside a long hold) for an episode
+    # whose reference really does stop and go.
+    "hold_drift_h": HOLD_DRIFT_H,
+    "split_holds": False,
     # comfort targets the move window is sized against (see `size_segment`):
     # per-frame change of the screen speed (px/f^2) and of the zoom rate (%/f).
     "target_dv": 2.3,
@@ -150,6 +167,22 @@ def smootherstep_win(u, a, b):
     return smootherstep((u - a) / (b - a))
 
 
+def softfloor(u, k=0.10):
+    """Shape of the hold floor: g(0)=0, g(1)=1, never at rest.
+
+    A straight line (g=u) would put a corner in the velocity at every
+    composition: the speed is right, but the direction changes between two
+    frames. A smootherstep fixes the corner by going to *zero* speed at both
+    ends — which is the stop-and-go we are removing. This is the middle shape:
+    g'(u) = 1 - 2πk cos(2πu), so the speed breathes between 0.37x and 1.63x of
+    its mean and never reaches zero (k < 1/2π keeps it monotone). At a
+    composition the camera is still creeping at ~2 px/frame, so a change of
+    target reads as a re-frame, not as a jump from a full stop.
+    """
+    u = _clamp(u, 0.0, 1.0)
+    return u - k * math.sin(2.0 * math.pi * u)
+
+
 # ---------------------------------------------------------------- planning
 def burst_plan(dist, T, mode, pol=None):
     """Timing of a segment's travel: [(start_s, length_s), ...].
@@ -172,6 +205,9 @@ def burst_plan(dist, T, mode, pol=None):
     one = burst_length(mode, dist, T, pol)
     bmax = float(pol["burst_max"])
     if T <= float(pol["long_hold_s"]) or dist <= 0.045:
+        one = min(one, max(0.20, T - 0.05))
+        return [(max(0.0, T - one), one)]
+    if not pol.get("split_holds", True):
         one = min(one, max(0.20, T - 0.05))
         return [(max(0.0, T - one), one)]
     k = max(int(math.ceil(T / float(pol["sub_gap_s"]) - 1e-9)),
@@ -270,9 +306,15 @@ def size_segment(a, b, T, pol=None):
         L = _clamp(base, bmin, min(bmax, 0.95 * T))
         return 1, L, *wins(L)
     kmax = int(pol["sub_max"])
-    # the reference punctuates a long hold: at least one move every sub_gap_s
     kmin = 1
-    if T > float(pol["long_hold_s"]) and full > 0.045:
+    if not pol.get("split_holds", True):
+        # one glide per segment. The floor speed (`hold_drift_h`) is what keeps
+        # the camera alive across a long hold now, so the travel no longer has
+        # to be chopped into pulses to prove it is moving — and a single eased
+        # glide is what reads as "물 흐르듯" instead of go-stop-go-stop.
+        kmax = 1
+    elif T > float(pol["long_hold_s"]) and full > 0.045:
+        # (legacy) the reference punctuates a long hold: one move every sub_gap_s
         kmin = min(kmax, max(1, int(math.ceil(T / float(pol["sub_gap_s"]) - 1e-9))))
     for k in range(max(1, kmin), kmax + 1):
         room = min(bmax, T / k - SIZE_GAP)
@@ -294,7 +336,7 @@ def size_segment(a, b, T, pol=None):
 class Composition:
     __slots__ = ("t", "lon", "lat", "hd", "mode", "ease", "dist", "burst",
                  "creep", "ev", "pan_win", "zoom_win", "_d", "wide", "rot",
-                 "folded", "ramp")
+                 "folded", "ramp", "base", "ta", "span")
 
     def __init__(self, t, lon, lat, hd, mode="reframe", ease="burst", rot=0.0):
         self.t = float(t)
@@ -312,6 +354,12 @@ class Composition:
         self.wide = 0.0
         self.ramp = 0.34
         self.folded = False
+        # Continuous-flow floor: `base` is the fraction of this segment's travel
+        # carried at a constant speed from `ta` to `ta + span` (the whole
+        # segment). The burst, if any, carries the remaining (1 - base).
+        self.base = 0.0
+        self.ta = 0.0
+        self.span = 0.0
 
     def as_key(self):
         return {"t": self.t, "lon": self.lon, "lat": self.lat, "hd": self.hd,
@@ -389,6 +437,20 @@ class Camera:
             return pol["pan_win_out"], pol["zoom_win_out"]
         return pol["pan_flat"], pol["pan_flat"]
 
+    def _floor(self, a, b, T):
+        """Fraction of this segment's travel played at the hold floor speed.
+
+        A move that carries `v0 * T` frame-heights of travel or less is *all*
+        drift: the floor already delivers everything, so no burst is needed and
+        the camera glides the whole segment. A bigger move plays the floor as
+        its slow part and the surplus in one eased burst.
+        """
+        b.ta, b.span = a.t, T
+        v0 = float(self.pol.get("hold_drift_h") or 0.0)
+        if v0 <= 0:
+            return 0.0
+        return _clamp(v0 * T / max(1e-6, b.dist), 0.0, 1.0)
+
     def _prepare(self):
         cs = self.comps
         # A composition that lands within one move-gap of a cut is not a move:
@@ -414,6 +476,8 @@ class Camera:
             T = max(1e-6, b.t - a.t)
             b.dist = distance(a, b)
             b.mode = "cut" if b.ease == "hard" else classify(a, b)
+            b.base = 0.0
+            b.ta, b.span = a.t, T
             if b.ease == "hard":
                 b.pan_win = b.zoom_win = (0.0, 1.0)
                 b.ev = [(b.t, 0.0)]
@@ -422,6 +486,7 @@ class Camera:
                 # An authored cruise is the same glide, sized by what it really
                 # carries: a fixed 1.45 s window made every authored cruise as
                 # long as the cap, whether it crossed a continent or a bay.
+                b.base = self._floor(a, b, T)
                 self._make_cruise(a, b, T, authored=True)
                 continue
             kind = self._glide_kind(a, b, T)
@@ -441,9 +506,11 @@ class Camera:
                 b.creep = 0.0
                 continue
             if kind == "cruise":
+                b.base = self._floor(a, b, T)
                 self._make_cruise(a, b, T)
                 continue
             k, L, b.pan_win, b.zoom_win = size_segment(a, b, T, self.pol)
+            b.base = self._floor(a, b, T)
             slot = T / k
             plan = []
             for j in range(k):
@@ -624,15 +691,19 @@ class Camera:
         """
         ev = b.ev
         k = len(ev)
+        base = b.base
+        u_all = (_clamp((t - b.ta) / max(1e-6, b.span), 0.0, 1.0)
+                 if base > 0.0 else 0.0)
         if not ev:
-            return 1.0
+            # a segment whose whole travel is the floor: one soft glide
+            return softfloor(u_all) if base > 0.0 else 1.0
         for i, (ts, L) in enumerate(ev):
             if t < ts:
-                return i / k
+                return (i / k) * (1.0 - base) + base * softfloor(u_all)
             u = (t - ts) / L
             if u <= 1.0:
                 s = smootherstep_win(u, win[0], win[1])
-                return (i + s) / k
+                return ((i + s) / k) * (1.0 - base) + base * softfloor(u_all)
         return 1.0
 
     # -- evaluation -----------------------------------------------------
@@ -651,6 +722,15 @@ class Camera:
             return c.lon, c.lat, c.hd, c.rot
         a, b = cs[i], cs[i + 1]
         if b.ease == "hard":
+            # A cut holds the frame it was on, but a hold is not a freeze: the
+            # floor plays as a slow push-in (half the hold speed, in scale).
+            # france_brazil has two cut segments (9.2-11.1 s, 21.0-23.6 s) and
+            # without this the picture sat dead still for ~2 s before each cut.
+            v0 = float(self.pol.get("hold_drift_h") or 0.0)
+            dt = max(0.0, t - a.t)
+            if v0 > 0.0 and dt > 0.0:
+                # |dlog hd| = v0 * dt plays the floor in scale (0.5 H per log unit)
+                return a.lon, a.lat, a.hd * math.exp(-0.5 * v0 * dt), a.rot
             return a.lon, a.lat, a.hd, a.rot
         if b.ease == "cruise" and b.ev:
             ts, L = b.ev[0]
@@ -662,15 +742,29 @@ class Camera:
             # of zoom — a snap the eye reads as a lurch. A third of the window
             # each way keeps the pull-back inside the 1.5 %/frame band.
             r = getattr(b, "ramp", 0.34)
-            if u < r:
-                z = smootherstep(u / r)
-                hd = a.hd * (wide / max(1e-6, a.hd)) ** z
+            base = b.base
+            u_all = (_clamp((t - b.ta) / max(1e-6, b.span), 0.0, 1.0)
+                     if base > 0.0 else 0.0)
+            dlog = math.log(max(1e-6, b.hd) / max(1e-6, a.hd))
+            # The window profile, expressed as a fraction of the segment's *net*
+            # log change so the floor can be added to it without double counting:
+            # w1 = how far the pull-back overshoots the net change.
+            w1 = (math.log(max(1e-6, wide) / max(1e-6, a.hd)) / dlog
+                  if abs(dlog) > 1e-9 else 0.0)
+            if r > 1e-6 and u < r:
+                zf = w1 * smootherstep(u / r)
             elif u < 1.0 - r:
-                hd = wide
+                zf = w1
             else:
-                z = smootherstep((u - (1.0 - r)) / r)
-                hd = wide * (b.hd / max(1e-6, wide)) ** z
-            pp = smootherstep(u)
+                zf = w1 + (1.0 - w1) * smootherstep((u - (1.0 - r)) / r)
+            # outside the window this is the floor alone (a slow drift in scale,
+            # no pull-back), inside it the glide carries the rest
+            zf = base * softfloor(u_all) + (1.0 - base) * zf
+            hd = a.hd * math.exp(dlog * zf)
+            # The pan carries the floor for the whole segment, so the glide
+            # starts from the drift speed it has been creeping at and settles
+            # back into it — no dead stretch before the pull-back.
+            pp = base * softfloor(u_all) + (1.0 - base) * smootherstep(u)
             dlon, dlat, _dlog = b._d
             return a.lon + dlon * pp, a.lat + dlat * pp, hd, a.rot + (b.rot - a.rot) * pp
         pp = self._progress(b, t, b.pan_win)
