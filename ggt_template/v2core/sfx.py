@@ -87,6 +87,21 @@ def events(story, tl, cam=None) -> list:
         for f in (b.get("plate") or {}).get("fills") or []:
             at = tb["t0"] + float(f.get("a", 0))
             out.append((at, "fill", -24.0, "region fill"))
+        # cutout & straighten: the ink leaves the paper, each ribbon lands on the
+        # board, and the difference reading is set down (all from the beat's own
+        # `cutout` spec, so a board of N ribbons needs no change here)
+        cu = b.get("cutout")
+        if cu:
+            lift = float((cu.get("dim") or [0.0])[0])
+            out.append((tb["t0"] + lift, "whooshL", -17.0, "cutout lift"))
+            pulls = []
+            for r in cu.get("ribbons") or []:
+                land = float((r.get("fly") or [0.0, 0.8])[1])
+                pulls.append(float((r.get("pull") or [0.0, 0.8])[1]))
+                out.append((tb["t0"] + land, "stamp", -19.0,
+                            f"ribbon {r.get('name', '')}".strip()))
+            if cu.get("diff") and pulls:
+                out.append((tb["t0"] + max(pulls) + 0.70, "popb", -20.0, "gap reading"))
         # overlay entrances
         for ov in b.get("overlays") or []:
             at = tb["t0"] + float(ov.get("a", 0))

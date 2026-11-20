@@ -1012,11 +1012,11 @@
   {
    "id": "c3_turn",
    "role": "turn",
-   "say": "But no French neighbour in Europe holds the record, because Europe is not all of France.",
+   "say": "Eight neighbours, from Monaco's four kilometres to Spain's six hundred and twenty-three. None of them is the record.",
    "clauses": [
     {
-     "say": "But no French neighbour in Europe holds the record, because Europe is not all of France.",
-     "cap": "Not in Europe"
+     "say": "Eight neighbours, from Monaco's four kilometres to Spain's six hundred and twenty-three. None of them is the record.",
+     "cap": "8 neighbours. Not one."
     }
    ],
    "cam": {
@@ -1028,7 +1028,7 @@
       34.0
      ],
      [
-      5.88,
+      5.98,
       -1.0,
       47.0,
       34.0
@@ -1040,7 +1040,7 @@
      "kind": "label",
      "text": "France",
      "a": 0.0,
-     "b": 5.86,
+     "b": 5.96,
      "region": "France",
      "fs": 1.25,
      "pos": [
@@ -1056,7 +1056,7 @@
       "region": "France",
       "col": "#F6E4BC",
       "a": 0.06,
-      "b": 5.86,
+      "b": 5.96,
       "alpha": 0.46,
       "ease": 0.6
      }
@@ -1082,7 +1082,7 @@
       175.0
      ],
      [
-      5.18,
+      5.08,
       -33.0,
       27.0,
       175.0
@@ -1098,7 +1098,7 @@
       0.145
      ],
      "a": 0.35,
-     "b": 5.16,
+     "b": 5.06,
      "fs": 0.8
     },
     {
@@ -1151,7 +1151,7 @@
      "rider_h": 0.075,
      "persist": "transit",
      "a": 0.1,
-     "b": 5.16,
+     "b": 5.06,
      "casing": [
       8,
       10,
@@ -1168,7 +1168,7 @@
       "region": "France",
       "col": "#EDE3C8",
       "a": 0.06,
-      "b": 5.16,
+      "b": 5.06,
       "alpha": 0.5,
       "ease": 0.6
      },
@@ -1176,7 +1176,7 @@
       "region": "France|Guyane française",
       "col": "#3A6BC4",
       "a": 0.06,
-      "b": 5.16,
+      "b": 5.06,
       "alpha": 0.58,
       "ease": 0.6
      }

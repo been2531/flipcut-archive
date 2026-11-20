@@ -17,8 +17,8 @@ FlipCut Lite의 네 규칙:
 |---|---|---|---|---|---|
 | 1 | c1_hook | 0.00–5.40 | 유럽, 프랑스 fill | France's longest border? | France |
 | 2 | c2_spain | 5.40–13.60 | 피레네, 623 km 측정선 | Spain — 623 km | France · Spain |
-| 3 | c3_turn | 13.60–19.50 | 유럽 넓게, 프랑스만 | Not in Europe | France |
-| 4 | c4_atlantic | 19.50–24.70 | 대서양 항로(크림 코어 + 다크 키라인, `fine:true, glow:0`) | Cross the Atlantic | ATLANTIC |
+| 3 | c3_turn | 13.60–19.60 | 유럽 넓게, 프랑스만 | 8 neighbours. Not one. | France |
+| 4 | c4_atlantic | 19.60–24.70 | 대서양 항로(크림 코어 + 다크 키라인, `fine:true, glow:0`) | Cross the Atlantic | ATLANTIC |
 | 5 | c5_guiana | 24.70–31.30 | 기아나 fill | French Guiana is France | French Guiana · Brazil |
 | 6 | c6_border | 31.30–38.50 | 730 km 국경선 측정 | 730 km — with Brazil | Brazil |
 | 7 | c7_river | 38.50–44.10 | 오야포크강 구간 427 km | 427 km is river | Oyapock |
@@ -26,7 +26,7 @@ FlipCut Lite의 네 규칙:
 | 9 | c9_cutout | 50.70–58.10 | **컷아웃 보드**: 730 vs 623, 107 km | 623 vs 730: 107 km | SPAIN · BRAZIL |
 | 10 | c10_payoff | 58.10–63.60 | 기아나 클로즈 | France's longest: Brazil | France · Brazil |
 
-음성: Supertonic M1, 1.18x, 10테이크 50.53 s, 165단어, 전체 155.7 wpm(발화 내부 약 196 wpm),
+음성: Supertonic M1, 1.18x, 10테이크 54.03 s, 167단어, 전체 157.5 wpm(발화 내부 약 186 wpm),
 Whisper 단어 시각 정렬(`make_story.py --align`).
 
 ## 스토리가 딛고 선 사실
@@ -47,19 +47,19 @@ Whisper 단어 시각 정렬(`make_story.py --align`).
 | 항목 | 값 |
 |---|---|
 | 파일 | `downloads/flipcut_lite_france_brazil_full.mp4` · 63.60 s · 1080×1920 · 30 fps · AAC 48 kHz 스테레오 · 60.6 MB |
-| 음량 | **−14.2 LUFS**, 피크 −1.5 dBFS (`MIX`, `SFX` 통과: BGM 없음, SFX 26개/4.09 per 10 s) |
+| 음량 | **−14.2 LUFS**, 피크 −1.5 dBFS (`MIX`, `SFX` 통과: BGM 없음, SFX 26개/4.09 per 10 s — 보드의 들기·착지·차이 읽기 소리 포함) |
 | 프레임별 텍스트 겹침 | **1,908 프레임 전수 최대 0.000** (렌더가 매 프레임 기록한 박스쌍) |
 | 캡션 y | `CAPTION_LOCK` top span **0.0 px** (10 cue), `CAPTION_HOLD` 고스트 프레임 0 |
 | 카메라 | `CAM_FLOW` 0.52 px, `ZOOM` 정상, `HOLD` 510창 드리프트 0.002–0.069 |
 | 지명 | `LABEL_TYPE` 전부 Cinzel-Bold, 컷당 최대 2개 |
 | 측정선 | `MEASURE_BASIS` 3개 모두 basis 선언, `FILL_CONTEXT` 0 위반 |
 | 특이점 | `CUTOUT_BOARD`: 788.4 / 672.8 px = 730 / 623 × 1.08, 좌단 x 동일, 금색 구간 122.0 px(계산 115.6) · `CUTOUT_LABEL` 겹침 0.000 |
-| 게이트 | 저장 21개 중 **17 통과** (실패 4개는 아래) |
+| 게이트 | 저장 21개 중 **17 통과** (실패 4개는 아래 — 포맷의 결과) |
 
 남은 실패 4개(측정값, 숨기지 않음):
 
-- `WPM_BAND` 0.615 — 10초 창 118.6–204 wpm. 레퍼런스(UK, 127–216)와 ±30 안에 드는 창이 61.5 %.
-  기아나 보드 컷이 7.4초에 5.25초만 말하므로 10초 창 하나가 느려진다. Lite는 홀드가 포맷의 일부다.
+- `WPM_BAND` 0.538 — 10초 창 132.6–192 wpm. 레퍼런스(UK, 127–216)와 ±30 안에 드는 창이 53.8 %.
+  레퍼런스는 176 wpm 평탄, 이 편은 컷마다 말하고 쉰다. Lite는 홀드가 포맷의 일부다.
 - `CLAUSE_PACE` 8.1 s — 캡션 절을 「그 컷의 문장」으로 두고 컷 끝까지 유지하기 때문(3.5초 한도는 절 단위 자막용).
 - `EVENT_GAP` 7.88 s — 그려지는 장치가 컷당 1–2개뿐인 포맷이라 3.2초 한도를 넘는다.
 - `CAM_BURST` 1.26 moves/10s (한도 2.0–5.5) — 컷 안 카메라 이동이 0인 것이 이 포맷의 정의다.
