@@ -1,0 +1,542 @@
+{
+  "schema": "flipcut-scenario/1.0",
+  "episode_id": "12_revelation_seven_churches",
+  "order": 12,
+  "playlist": "biblical",
+  "channel": "@globeflipx",
+  "title_en": "SEVEN CHURCHES — LETTERS TO ASIA",
+  "title_ko": "일곱 교회 — 아시아로 간 편지",
+  "logline_ko": "밧모섬에서 출발한 편지가 소아시아 일곱 도시에 도착한다. 칭찬과 책망이 갈리고, 연대는 아직 둘로 갈린다.",
+  "era_span": {
+    "start_year": 69,
+    "end_year": 95,
+    "label_en": "AD 69 – 95",
+    "label_ko": "AD 69~95",
+    "status": "debated",
+    "basis_ko": "도미티아누스 말년(AD 95)설과 네로 직후(AD 69)설이 갈린다. 어느 쪽도 확정이 아니다."
+  },
+  "audio_bed": "bib_temple_sub_60",
+  "sfx_palette": [
+    "bib_scroll",
+    "bib_water_drop",
+    "bib_stone_stamp"
+  ],
+  "preset": {
+    "file": "playlist_presets.json",
+    "key": "playlists.biblical",
+    "rail_preset": "revelation",
+    "stage": "MED",
+    "plate": "bible_med_z8",
+    "grading": "warm_sand_teal_satellite"
+  },
+  "fact_episodes": [
+    "revelation_churches"
+  ],
+  "territories": [],
+  "routes": [
+    "rev7"
+  ],
+  "cuts": [
+    {
+      "n": 1,
+      "title": "PATMOS",
+      "title_ko": "밧모섬",
+      "year_label": "AD 95",
+      "year_num": 95,
+      "year_status": "debated",
+      "narration_1line": "John is on Patmos, and from an island prison the letters begin.",
+      "narration_1line_ko": "요한이 밧모섬에 있습니다. 섬의 유배지에서 편지가 시작됩니다.",
+      "subtitle_1line": "PATMOS — THE ISLAND",
+      "subtitle_1line_ko": "밧모섬, 유배지",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "patmos",
+          "ephesus"
+        ],
+        "territory_keys": [],
+        "label_en": "PATMOS",
+        "label_ko": "밧모섬"
+      },
+      "pins": [
+        {
+          "place_key": "patmos",
+          "label_en": "PATMOS",
+          "role": "origin"
+        },
+        {
+          "place_key": "ephesus",
+          "label_en": "EPHESUS",
+          "role": "arrival"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_apostle_docu",
+          "place_key": "patmos",
+          "offset": [
+            0.45,
+            -0.3
+          ],
+          "h": 0.8
+        },
+        {
+          "asset_id": "marker_epistle_scroll_docu",
+          "place_key": "patmos",
+          "offset": [
+            -0.5,
+            0.35
+          ],
+          "h": 0.55
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_med_z8",
+        "stage": "MED",
+        "window": {
+          "lon0": 23.975,
+          "lon1": 29.907,
+          "top_lat": 41.69
+        },
+        "motion": "push_in",
+        "note_ko": "밧모섬과 에베소(해협 건너 90km). 섬은 점으로, 라벨은 바다 위에."
+      },
+      "fact_refs": [
+        "rv.patmos"
+      ],
+      "scripture_refs": [
+        "Rev 1:9"
+      ],
+      "year_note_ko": "연대는 95설·69설이 갈린다."
+    },
+    {
+      "n": 2,
+      "title": "EPHESUS",
+      "title_ko": "에베소",
+      "year_label": "AD 95",
+      "year_num": 95,
+      "year_status": "debated",
+      "narration_1line": "Ephesus is praised for endurance and charged with losing its first love.",
+      "narration_1line_ko": "에베소는 참음을 칭찬받고, 처음 사랑을 잃었다는 책망을 듣습니다.",
+      "subtitle_1line": "EPHESUS — THE FIRST LOVE LOST",
+      "subtitle_1line_ko": "에베소, 처음 사랑을 잃다",
+      "empire_or_route": {
+        "kind": "route",
+        "id": "rev7",
+        "places": [
+          "ephesus",
+          "smyrna"
+        ],
+        "territory_keys": [],
+        "label_en": "EPHESUS → SMYRNA",
+        "label_ko": "에베소 → 서머나"
+      },
+      "pins": [
+        {
+          "place_key": "ephesus",
+          "label_en": "EPHESUS",
+          "role": "church"
+        },
+        {
+          "place_key": "smyrna",
+          "label_en": "SMYRNA",
+          "role": "church"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "landmark_early_church_docu",
+          "place_key": "ephesus",
+          "offset": [
+            0.4,
+            -0.25
+          ],
+          "h": 0.75
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_med_z8",
+        "stage": "MED",
+        "window": {
+          "lon0": 24.273,
+          "lon1": 30.206,
+          "top_lat": 42.206
+        },
+        "motion": "hold",
+        "note_ko": "해안 두 도시. 초대교회 랜드마크는 도시 배너와 겹치지 않게."
+      },
+      "fact_refs": [
+        "rv.seven",
+        "rv.letters"
+      ],
+      "scripture_refs": [
+        "Rev 2:1-7"
+      ],
+      "year_note_ko": ""
+    },
+    {
+      "n": 3,
+      "title": "SMYRNA AND PERGAMUM",
+      "title_ko": "서머나와 버가모",
+      "year_label": "AD 95",
+      "year_num": 95,
+      "year_status": "debated",
+      "narration_1line": "Smyrna hears only stay faithful; Pergamum holds the throne of Satan.",
+      "narration_1line_ko": "서머나는 충성하라는 말만 듣고, 버가모는 사탄의 권좌가 있는 곳이라 불립니다.",
+      "subtitle_1line": "SMYRNA, AND PERGAMUM'S THRONE",
+      "subtitle_1line_ko": "서머나, 그리고 버가모의 권좌",
+      "empire_or_route": {
+        "kind": "route",
+        "id": "rev7",
+        "places": [
+          "smyrna",
+          "pergamum"
+        ],
+        "territory_keys": [],
+        "label_en": "SMYRNA → PERGAMUM",
+        "label_ko": "서머나 → 버가모"
+      },
+      "pins": [
+        {
+          "place_key": "smyrna",
+          "label_en": "SMYRNA",
+          "role": "church"
+        },
+        {
+          "place_key": "pergamum",
+          "label_en": "PERGAMUM",
+          "role": "church"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "landmark_early_church_docu",
+          "place_key": "smyrna",
+          "offset": [
+            0.4,
+            -0.25
+          ],
+          "h": 0.7
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_med_z8",
+        "stage": "MED",
+        "window": {
+          "lon0": 24.195,
+          "lon1": 30.127,
+          "top_lat": 42.768
+        },
+        "motion": "pan_north",
+        "note_ko": "서머나에서 북쪽 버가모로. 두 도시가 80km."
+      },
+      "fact_refs": [
+        "rv.letters"
+      ],
+      "scripture_refs": [
+        "Rev 2:8-17"
+      ],
+      "year_note_ko": ""
+    },
+    {
+      "n": 4,
+      "title": "THYATIRA AND SARDIS",
+      "title_ko": "두아디라와 사데",
+      "year_label": "AD 95",
+      "year_num": 95,
+      "year_status": "debated",
+      "narration_1line": "Thyatira is warned about a prophetess; Sardis has a name but is dead.",
+      "narration_1line_ko": "두아디라는 한 여선지자를 경고받고, 사데는 이름은 있으나 죽었다고 듣습니다.",
+      "subtitle_1line": "THYATIRA, AND A DEAD CHURCH",
+      "subtitle_1line_ko": "두아디라, 그리고 죽은 사데",
+      "empire_or_route": {
+        "kind": "route",
+        "id": "rev7",
+        "places": [
+          "thyatira",
+          "sardis"
+        ],
+        "territory_keys": [],
+        "label_en": "THYATIRA → SARDIS",
+        "label_ko": "두아디라 → 사데"
+      },
+      "pins": [
+        {
+          "place_key": "thyatira",
+          "label_en": "THYATIRA",
+          "role": "church"
+        },
+        {
+          "place_key": "sardis",
+          "label_en": "SARDIS",
+          "role": "church"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "marker_epistle_scroll_docu",
+          "place_key": "sardis",
+          "offset": [
+            0.4,
+            0.3
+          ],
+          "h": 0.55
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_med_z8",
+        "stage": "MED",
+        "window": {
+          "lon0": 24.972,
+          "lon1": 30.905,
+          "top_lat": 42.7
+        },
+        "motion": "pan_south",
+        "note_ko": "내륙 두 도시. '이세벨'은 호칭이며 실명 여부는 미확정 — 해석 확장 금지."
+      },
+      "fact_refs": [
+        "rv.letters"
+      ],
+      "scripture_refs": [
+        "Rev 2:18-29",
+        "Rev 3:1-6"
+      ],
+      "year_note_ko": ""
+    },
+    {
+      "n": 5,
+      "title": "AN OPEN DOOR",
+      "title_ko": "열린 문",
+      "year_label": "AD 95",
+      "year_num": 95,
+      "year_status": "debated",
+      "narration_1line": "Philadelphia gets an open door; Laodicea is warned for being lukewarm.",
+      "narration_1line_ko": "빌라델비아는 열린 문을 받고, 라오디게아는 미지근하다는 책망을 듣습니다.",
+      "subtitle_1line": "AN OPEN DOOR, AND A LUKEWARM CITY",
+      "subtitle_1line_ko": "열린 문, 그리고 미지근한 도시",
+      "empire_or_route": {
+        "kind": "route",
+        "id": "rev7",
+        "places": [
+          "philadelphia",
+          "laodicea",
+          "hierapolis",
+          "colossae"
+        ],
+        "territory_keys": [],
+        "label_en": "PHILADELPHIA → LAODICEA",
+        "label_ko": "빌라델비아 → 라오디게아"
+      },
+      "pins": [
+        {
+          "place_key": "philadelphia",
+          "label_en": "PHILADELPHIA",
+          "role": "church"
+        },
+        {
+          "place_key": "laodicea",
+          "label_en": "LAODICEA",
+          "role": "church"
+        },
+        {
+          "place_key": "hierapolis",
+          "label_en": "HIERAPOLIS",
+          "role": "marker"
+        },
+        {
+          "place_key": "colossae",
+          "label_en": "COLOSSAE",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "landmark_early_church_docu",
+          "place_key": "laodicea",
+          "offset": [
+            0.42,
+            -0.25
+          ],
+          "h": 0.7
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_med_z8",
+        "stage": "MED",
+        "window": {
+          "lon0": 25.922,
+          "lon1": 31.855,
+          "top_lat": 42.101
+        },
+        "motion": "pan_east",
+        "note_ko": "네 도시가 30km 안 — 라벨 dx 분산 필수(골로새·히에라폴리스는 작게)."
+      },
+      "fact_refs": [
+        "rv.letters"
+      ],
+      "scripture_refs": [
+        "Rev 3:7-22"
+      ],
+      "year_note_ko": ""
+    },
+    {
+      "n": 6,
+      "title": "THE DATE",
+      "title_ko": "언제 쓰였나",
+      "year_label": "AD 69 / 95",
+      "year_num": 95,
+      "year_status": "debated",
+      "narration_1line": "Nero or Domitian? The date of the letters still splits the scholars.",
+      "narration_1line_ko": "네로일까, 도미티아누스일까. 편지의 연대는 지금도 학자들을 둘로 가릅니다.",
+      "subtitle_1line": "AD 69 OR 95 — THE DATE",
+      "subtitle_1line_ko": "AD 69 아니면 95",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "patmos",
+          "ephesus"
+        ],
+        "territory_keys": [],
+        "label_en": "PATMOS",
+        "label_ko": "밧모섬"
+      },
+      "pins": [
+        {
+          "place_key": "patmos",
+          "label_en": "PATMOS",
+          "role": "origin"
+        },
+        {
+          "place_key": "ephesus",
+          "label_en": "EPHESUS",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "marker_epistle_scroll_docu",
+          "place_key": "patmos",
+          "offset": [
+            0.5,
+            0.35
+          ],
+          "h": 0.6
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_med_z8",
+        "stage": "MED",
+        "window": {
+          "lon0": 23.975,
+          "lon1": 29.907,
+          "top_lat": 41.69
+        },
+        "motion": "hold",
+        "note_ko": "연대 논쟁 컷. 밧모섬으로 돌아와 두 연도를 나란히."
+      },
+      "fact_refs": [
+        "rv.date"
+      ],
+      "scripture_refs": [],
+      "year_note_ko": "'AD 95년이 정설'이라고 단정하지 말 것. 주류는 95년설이나 반론이 살아 있다."
+    },
+    {
+      "n": 7,
+      "title": "SEVEN ON ONE ROAD",
+      "title_ko": "한 길 위의 일곱",
+      "year_label": "AD 95",
+      "year_num": 95,
+      "year_status": "debated",
+      "narration_1line": "Seven cities, one road, and letters that end at Laodicea.",
+      "narration_1line_ko": "일곱 도시, 하나의 길, 그리고 라오디게아에서 끝나는 편지들.",
+      "subtitle_1line": "SEVEN CITIES ON ONE ROAD",
+      "subtitle_1line_ko": "한 길 위의 일곱 도시",
+      "empire_or_route": {
+        "kind": "route",
+        "id": "rev7",
+        "places": [
+          "ephesus",
+          "smyrna",
+          "pergamum",
+          "thyatira",
+          "sardis",
+          "philadelphia",
+          "laodicea"
+        ],
+        "territory_keys": [],
+        "label_en": "THE SEVEN CHURCHES",
+        "label_ko": "일곱 교회"
+      },
+      "pins": [
+        {
+          "place_key": "ephesus",
+          "label_en": "EPHESUS",
+          "role": "church"
+        },
+        {
+          "place_key": "smyrna",
+          "label_en": "SMYRNA",
+          "role": "church"
+        },
+        {
+          "place_key": "pergamum",
+          "label_en": "PERGAMUM",
+          "role": "church"
+        },
+        {
+          "place_key": "thyatira",
+          "label_en": "THYATIRA",
+          "role": "church"
+        },
+        {
+          "place_key": "sardis",
+          "label_en": "SARDIS",
+          "role": "church"
+        },
+        {
+          "place_key": "philadelphia",
+          "label_en": "PHILADELPHIA",
+          "role": "church"
+        },
+        {
+          "place_key": "laodicea",
+          "label_en": "LAODICEA",
+          "role": "church"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "marker_epistle_scroll_docu",
+          "place_key": "laodicea",
+          "offset": [
+            0.45,
+            0.3
+          ],
+          "h": 0.5
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_med_z8",
+        "stage": "MED",
+        "window": {
+          "lon0": 25.156,
+          "lon1": 31.089,
+          "top_lat": 42.495
+        },
+        "motion": "push_out",
+        "note_ko": "에필로그 — rev7 경로(7역) 전체를 한 화면에. 7개 라벨 동시 표시는 dx/dy로 분산."
+      },
+      "fact_refs": [
+        "rv.seven"
+      ],
+      "scripture_refs": [
+        "Rev 1:11"
+      ],
+      "year_note_ko": "'일곱'은 상징 수일 수 있다 — 지역 교회 전체 목록으로 단정하지 말 것."
+    }
+  ],
+  "notes_ko": "revelation_churches 팩트 4건을 모두 사용. 7개 도시는 rev7 경로(에베소→…→라오디게아) 그대로. 카메라는 MED(bible_med_z8, 19.8–39.4E) — S2로 잡으면 일곱 도시가 플레이트 서쪽 끝(24.4E)에 붙어 7컷이 전부 같은 프레임이 된다. MED는 z8이라 해상도도 2배.",
+  "attribution": "Bible geocoding data: OpenBible.info (CC BY 4.0) · Borders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · AI voice"
+}

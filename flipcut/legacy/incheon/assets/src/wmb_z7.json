@@ -1,0 +1,14 @@
+{
+ "name": "wmb_z7",
+ "layer": "BlueMarble_ShadedRelief_Bathymetry",
+ "zoom": 7,
+ "time": "default",
+ "lon0": 118.0,
+ "lat0": 29.5,
+ "lon1": 136.0,
+ "lat1": 43.5,
+ "px_x0": 27124.62222222222,
+ "px_y0": 11978.094418548713,
+ "w": 1638,
+ "h": 1594
+}

@@ -1,0 +1,756 @@
+{
+ "schema": "flipcut-scenario/1.0",
+ "episode_id": "05_black_sea_grain_corridor",
+ "order": 5,
+ "playlist": "modern_geo",
+ "channel": "@globeflipx",
+ "title_en": "BLACK SEA — ONE EXIT, 200 MILLION TONNES",
+ "title_ko": "흑해 — 하나의 출구, 2억 톤",
+ "logline_ko": "오데사에서 나간 2억 톤이 케르치와 보스포루스 두 관문을 지난다. 바다 하나에 출구 하나.",
+ "hook_question_en": "One sea, one exit, 200 million tonnes. Who controls the door?",
+ "loop_bridge_en": "Two gates, one exit, 200 million tonnes. So who controls the door?",
+ "era_span": {
+  "start_year": 2022,
+  "end_year": 2026,
+  "label_en": "2022 – 2026",
+  "label_ko": "2022~2026",
+  "status": "attested",
+  "basis_ko": "USPA 2023-08~2026-06 누적 화물량과 터키 해협 폭(EIA)."
+ },
+ "duration_target_s": 37.0,
+ "audio_bed": "mod_omen_16",
+ "sfx_palette": [
+  "mod_sonar",
+  "mod_stamp_thud",
+  "mod_beep"
+ ],
+ "preset": {
+  "file": "playlist_presets.json",
+  "key": "playlists.modern_geo",
+  "rail_preset": "ukraine_war",
+  "map_plate": "dark_navy_briefing",
+  "grading": "satellite_finish + navy tint (land 24/30/40, sea 10/18/30)"
+ },
+ "rail": {
+  "start_year": 2022,
+  "end_year": 2026,
+  "tick_step_years": 1,
+  "label_format": "YYYY"
+ },
+ "fact_episodes": [
+  "ukraine_war"
+ ],
+ "metadata": {
+  "youtube_title": "BLACK SEA — ONE EXIT, 200 MILLION TONNES",
+  "hashtags": [
+   "#blacksea",
+   "#grain",
+   "#odesa",
+   "#bosphorus",
+   "#kerch",
+   "#shipping",
+   "#documentary",
+   "#map"
+  ],
+  "playlist": "modern_geo",
+  "pinned_sources_comment": "Sources (fact bank read 2026-11-23):\n• Ukrainian Sea Ports Authority (USPA / АМПУ) — Український морський коридор: 200 млн тонн вантажів — https://www.uspa.gov.ua/news/uspa-coridor\n• USPA / Interfax-Ukraine — Some 100 mln tonnes of grain transported via Ukrainian sea corridor since its launch in Aug 2023 — https://en.interfax.com.ua/news/general/1139057.html\nCourtesy: Natural Earth; U.S. Energy Information Administration · Satellite: NASA Blue Marble · AI voice"
+ },
+ "cuts": [
+  {
+   "n": 1,
+   "title": "ONE SEA, ONE EXIT",
+   "title_ko": "바다 하나, 출구 하나",
+   "year_label": "2022 – 2026",
+   "year_num": 2022,
+   "year_status": "attested",
+   "narration_1line": "The Black Sea has a single exit: the Turkish straits. Everything that leaves Odesa passes them.",
+   "narration_1line_ko": "흑해의 출구는 하나, 터키 해협입니다. 오데사를 떠난 모든 배가 그곳을 지납니다.",
+   "subtitle_1line": "ONE SEA, ONE EXIT",
+   "subtitle_1line_ko": "바다 하나, 출구 하나",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "place_chain",
+    "id": null,
+    "places": [
+     "odesa"
+    ],
+    "territory_keys": [],
+    "label_en": "ODESA -> THE STRAITS",
+    "label_ko": "오데사 → 터키 해협"
+   },
+   "pins": [
+    {
+     "ref": "hotspot:black_sea",
+     "coords": [
+      34.0,
+      43.4
+     ],
+     "label_en": "BLACK SEA",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:odesa",
+     "coords": [
+      30.73229,
+      46.4843
+     ],
+     "label_en": "ODESA",
+     "role": "marker",
+     "label_side": "left"
+    },
+    {
+     "ref": "chokepoint:turkish_straits",
+     "coords": [
+      29.05,
+      41.12
+     ],
+     "label_en": "TURKISH STRAITS",
+     "role": "arrival",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_container_ship_docu",
+     "anchor_ref": "place:odesa",
+     "coords": [
+      30.73229,
+      46.4843
+     ],
+     "offset": [
+      0.7,
+      0.3
+     ],
+     "h": 0.85,
+     "era": "modern",
+     "category": "naval_trade"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 25.025,
+     "lon1": 38.025,
+     "top_lat": 51.613,
+     "bottom_lat": 34.955,
+     "aspect": "9:16"
+    },
+    "motion": "pan_east",
+    "note_ko": "흑해 전체와 출구를 한 화면에."
+   },
+   "geo_refs": {
+    "places": [
+     "odesa"
+    ],
+    "chokepoints": [
+     "turkish_straits"
+    ],
+    "hotspots": [
+     "black_sea"
+    ],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2022,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "ua.grain"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.5
+  },
+  {
+   "n": 2,
+   "title": "KERCH — THE AZOV GATE",
+   "title_ko": "케르치 — 아조프해의 문",
+   "year_label": "2022",
+   "year_num": 2022,
+   "year_status": "attested",
+   "narration_1line": "At the eastern end, the Kerch Strait is the only way in and out of the Sea of Azov.",
+   "narration_1line_ko": "동쪽 끝에서 케르치 해협은 아조프해로 드나드는 유일한 길입니다.",
+   "subtitle_1line": "KERCH — THE AZOV GATE",
+   "subtitle_1line_ko": "케르치 — 아조프해의 문",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "chokepoint",
+    "id": "kerch_strait",
+    "places": [
+     "mariupol"
+    ],
+    "territory_keys": [],
+    "label_en": "SEA OF AZOV",
+    "label_ko": "아조프해"
+   },
+   "pins": [
+    {
+     "ref": "chokepoint:kerch_strait",
+     "coords": [
+      36.6,
+      45.3
+     ],
+     "label_en": "KERCH",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:mariupol",
+     "coords": [
+      37.54996,
+      47.09576
+     ],
+     "label_en": "MARIUPOL",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_container_ship_docu",
+     "anchor_ref": "chokepoint:kerch_strait",
+     "coords": [
+      36.6,
+      45.3
+     ],
+     "offset": [
+      0.65,
+      -0.2
+     ],
+     "h": 0.85,
+     "era": "modern",
+     "category": "naval_trade"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 30.575,
+     "lon1": 43.575,
+     "top_lat": 53.626,
+     "bottom_lat": 37.628,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "숫자 없는 지리 컷. 러시아의 2018·2022 봉쇄로 항만이 막혔다."
+   },
+   "geo_refs": {
+    "places": [
+     "mariupol"
+    ],
+    "chokepoints": [
+     "kerch_strait"
+    ],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2022,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 3,
+   "title": "AZOV PORTS OUT OF THE CORRIDOR",
+   "title_ko": "아조프 항만은 회랑에서 빠졌다",
+   "year_label": "2022",
+   "year_num": 2022,
+   "year_status": "attested",
+   "narration_1line": "With Mariupol taken and Kerch controlled, the Azov ports are gone from the corridor.",
+   "narration_1line_ko": "마리우폴이 함락되고 케르치가 통제되면서 아조프해 항만들은 회랑에서 사라졌습니다.",
+   "subtitle_1line": "AZOV PORTS OUT OF THE CORRIDOR",
+   "subtitle_1line_ko": "아조프 항만, 회랑에서 제외",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "chokepoint",
+    "id": "kerch_strait",
+    "places": [
+     "mariupol",
+     "novorossiysk"
+    ],
+    "territory_keys": [],
+    "label_en": "AZOV CLOSED",
+    "label_ko": "아조프 봉쇄"
+   },
+   "pins": [
+    {
+     "ref": "chokepoint:kerch_strait",
+     "coords": [
+      36.6,
+      45.3
+     ],
+     "label_en": "KERCH",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:mariupol",
+     "coords": [
+      37.54996,
+      47.09576
+     ],
+     "label_en": "MARIUPOL",
+     "role": "marker",
+     "label_side": "left"
+    },
+    {
+     "ref": "place:novorossiysk",
+     "coords": [
+      37.76907,
+      44.72396
+     ],
+     "label_en": "NOVOROSSIYSK",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_container_ship_docu",
+     "anchor_ref": "place:mariupol",
+     "coords": [
+      37.54996,
+      47.09576
+     ],
+     "offset": [
+      -0.6,
+      -0.2
+     ],
+     "h": 0.85,
+     "era": "modern",
+     "category": "naval_trade"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 30.685,
+     "lon1": 43.685,
+     "top_lat": 53.384,
+     "bottom_lat": 37.304,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "항만 상실은 곡물 회랑의 경로를 남쪽으로 고정시켰다."
+   },
+   "geo_refs": {
+    "places": [
+     "mariupol",
+     "novorossiysk"
+    ],
+    "chokepoints": [
+     "kerch_strait"
+    ],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2022,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "ua.grain"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 4,
+   "title": "0.9 KM OF DOOR",
+   "title_ko": "폭 0.9km의 문",
+   "year_label": "2022 – 2026",
+   "year_num": 2026,
+   "year_status": "attested",
+   "narration_1line": "The Turkish straits narrow to about 0.9 kilometres. Every tonne that leaves by sea goes through that gap.",
+   "narration_1line_ko": "터키 해협은 가장 좁은 곳이 약 0.9킬로미터입니다. 흑해를 떠나는 모든 톤이 그 틈을 지납니다.",
+   "subtitle_1line": "0.9 KM OF DOOR",
+   "subtitle_1line_ko": "폭 0.9km의 문",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "chokepoint",
+    "id": "turkish_straits",
+    "places": [],
+    "territory_keys": [],
+    "label_en": "BOSPHORUS",
+    "label_ko": "보스포루스"
+   },
+   "pins": [
+    {
+     "ref": "chokepoint:turkish_straits",
+     "coords": [
+      29.05,
+      41.12
+     ],
+     "label_en": "TURKISH STRAITS",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_container_ship_docu",
+     "anchor_ref": "chokepoint:turkish_straits",
+     "coords": [
+      29.05,
+      41.12
+     ],
+     "offset": [
+      0.6,
+      -0.15
+     ],
+     "h": 0.8,
+     "era": "modern",
+     "category": "naval_trade"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 27.35,
+     "lon1": 30.75,
+     "top_lat": 43.357,
+     "bottom_lat": 38.804,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "폭 0.9km는 EIA가 밝힌 값(geo_bank chokepoints width_km)."
+   },
+   "geo_refs": {
+    "places": [],
+    "chokepoints": [
+     "turkish_straits"
+    ],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2026,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [],
+   "data_refs": [
+    {
+     "ref": "chokepoint:turkish_straits",
+     "field": "width_km",
+     "value": 0.9
+    }
+   ],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 5,
+   "title": "200 MILLION TONNES",
+   "title_ko": "2억 톤",
+   "year_label": "2023-08 → 2026-06",
+   "year_num": 2026,
+   "year_status": "attested",
+   "narration_1line": "Since August 2023 the Ukrainian corridor has moved 200 million tonnes, 117.5 million of them agricultural.",
+   "narration_1line_ko": "2023년 8월 이후 우크라이나 회랑으로 2억 톤이 나갔고, 그중 1억 1,750만 톤이 농산물입니다.",
+   "subtitle_1line": "200 MILLION TONNES, 117.5M FARM",
+   "subtitle_1line_ko": "2억 톤, 농산물 1.175억 톤",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "chokepoint",
+    "id": null,
+    "places": [
+     "odesa"
+    ],
+    "territory_keys": [],
+    "label_en": "THE CORRIDOR",
+    "label_ko": "해상 회랑"
+   },
+   "pins": [
+    {
+     "ref": "place:odesa",
+     "coords": [
+      30.73229,
+      46.4843
+     ],
+     "label_en": "ODESA",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_container_ship_docu",
+     "anchor_ref": "place:odesa",
+     "coords": [
+      30.73229,
+      46.4843
+     ],
+     "offset": [
+      0.75,
+      0.25
+     ],
+     "h": 0.9,
+     "era": "modern",
+     "category": "naval_trade"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 29.032,
+     "lon1": 32.432,
+     "top_lat": 48.526,
+     "bottom_lat": 44.364,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "누적 화물량이며 곡물만은 아니다."
+   },
+   "geo_refs": {
+    "places": [
+     "odesa"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2026,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "ua.grain"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.5
+  },
+  {
+   "n": 6,
+   "title": "56 COUNTRIES ON THE OTHER END",
+   "title_ko": "건너편 56개국",
+   "year_label": "2026",
+   "year_num": 2026,
+   "year_status": "attested",
+   "narration_1line": "The cargo went to 56 countries.",
+   "narration_1line_ko": "그 화물은 56개국으로 갔습니다.",
+   "subtitle_1line": "56 COUNTRIES ON THE OTHER END",
+   "subtitle_1line_ko": "56개국으로",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "place_chain",
+    "id": "black_sea_med",
+    "places": [
+     "odesa"
+    ],
+    "territory_keys": [],
+    "label_en": "DESTINATIONS",
+    "label_ko": "도착지"
+   },
+   "pins": [
+    {
+     "ref": "place:odesa",
+     "coords": [
+      30.73229,
+      46.4843
+     ],
+     "label_en": "ODESA",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "chokepoint:turkish_straits",
+     "coords": [
+      29.05,
+      41.12
+     ],
+     "label_en": "THE STRAITS",
+     "role": "arrival",
+     "label_side": "left"
+    },
+    {
+     "ref": "port:black_sea_med/alexandria",
+     "coords": [
+      29.94805,
+      31.20197
+     ],
+     "label_en": "ALEXANDRIA",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_container_ship_docu",
+     "anchor_ref": "chokepoint:turkish_straits",
+     "coords": [
+      29.05,
+      41.12
+     ],
+     "offset": [
+      -0.6,
+      -0.15
+     ],
+     "h": 0.8,
+     "era": "modern",
+     "category": "naval_trade"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 22.779,
+     "lon1": 37.004,
+     "top_lat": 48.355,
+     "bottom_lat": 28.807,
+     "aspect": "9:16"
+    },
+    "motion": "pan_east",
+    "note_ko": "도착지는 회랑 통과 이후 추적이 아니다 — 56개국은 USPA 집계."
+   },
+   "geo_refs": {
+    "places": [
+     "odesa"
+    ],
+    "chokepoints": [
+     "turkish_straits"
+    ],
+    "hotspots": [],
+    "ports": [
+     "black_sea_med/alexandria"
+    ],
+    "shipping_routes": [
+     "black_sea_med"
+    ],
+    "cliopatria": {
+     "year": 2026,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "ua.grain"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 7,
+   "title": "WHO CONTROLS THE DOOR?",
+   "title_ko": "누가 문을 쥐고 있나",
+   "year_label": "2026",
+   "year_num": 2026,
+   "year_status": "attested",
+   "narration_1line": "Two gates, one exit, 200 million tonnes. So who controls the door?",
+   "narration_1line_ko": "두 개의 문, 하나의 출구, 2억 톤. 문을 쥔 쪽은 누구일까요.",
+   "subtitle_1line": "WHO CONTROLS THE DOOR?",
+   "subtitle_1line_ko": "누가 문을 쥐고 있나",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "chokepoint",
+    "id": "kerch_strait",
+    "places": [],
+    "territory_keys": [],
+    "label_en": "TWO GATES",
+    "label_ko": "두 개의 문"
+   },
+   "pins": [
+    {
+     "ref": "chokepoint:kerch_strait",
+     "coords": [
+      36.6,
+      45.3
+     ],
+     "label_en": "KERCH",
+     "role": "marker",
+     "label_side": "right"
+    },
+    {
+     "ref": "chokepoint:turkish_straits",
+     "coords": [
+      29.05,
+      41.12
+     ],
+     "label_en": "TURKISH STRAITS",
+     "role": "target",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_container_ship_docu",
+     "anchor_ref": "chokepoint:kerch_strait",
+     "coords": [
+      36.6,
+      45.3
+     ],
+     "offset": [
+      0.6,
+      -0.2
+     ],
+     "h": 0.8,
+     "era": "modern",
+     "category": "naval_trade"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 26.325,
+     "lon1": 39.325,
+     "top_lat": 51.082,
+     "bottom_lat": 34.255,
+     "aspect": "9:16"
+    },
+    "motion": "pull_out",
+    "note_ko": "루프 착지 컷. 흑해 전체를 다시 보여준다."
+   },
+   "geo_refs": {
+    "places": [],
+    "chokepoints": [
+     "kerch_strait",
+     "turkish_straits"
+    ],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2026,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "ua.grain"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 6.0
+  }
+ ],
+ "qc_notes_ko": "흑해 전용 팩트 에피소드가 뱅크에 없어 우크라이나 전선 에피소드의 ua.grain을 앵커로 쓰고, 해협 폭은 geo_bank chokepoints의 width_km를 data_refs로 직접 인용했다. 케르치·마리우폴 컷은 수치 없이 연대만.",
+ "unreferenced_cuts": [
+  2
+ ],
+ "unitless_cuts": [],
+ "attribution": "Courtesy: Natural Earth; U.S. Energy Information Administration · Satellite: NASA Blue Marble · AI voice"
+}

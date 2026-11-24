@@ -1,0 +1,652 @@
+{
+ "mode": "ggt_fix1",
+ "times": [
+  {
+   "t": 0.2,
+   "cut": 1,
+   "local": 0.2,
+   "file": "/workspace/work/_ggt1to1/ggt_fix1/t_00.20.png",
+   "bad": [],
+   "below": [],
+   "sub": [
+    104.7,
+    1448.0,
+    975.3,
+    1494.7
+   ],
+   "bottom_delta": 0,
+   "frame": {
+    "water_frac": 0.019,
+    "sea_luma": 0.093,
+    "land_luma": 0.501,
+    "sep": 0.408,
+    "sea_rgb": [
+     6,
+     30,
+     38
+    ],
+    "sea_hex": "#061E26",
+    "sea_dist": 48.1,
+    "clip_hi": 0.00386,
+    "clip_lo": 0.00084,
+    "sat": 0.3002
+   },
+   "secs": 14.4
+  },
+  {
+   "t": 0.6,
+   "cut": 1,
+   "local": 0.6,
+   "file": "/workspace/work/_ggt1to1/ggt_fix1/t_00.60.png",
+   "bad": [],
+   "below": [],
+   "sub": [
+    104.7,
+    1448.0,
+    975.3,
+    1494.7
+   ],
+   "bottom_delta": 0,
+   "frame": {
+    "water_frac": 0.048,
+    "sea_luma": 0.121,
+    "land_luma": 0.511,
+    "sep": 0.39,
+    "sea_rgb": [
+     8,
+     39,
+     49
+    ],
+    "sea_hex": "#082731",
+    "sea_dist": 34.5,
+    "clip_hi": 0.00957,
+    "clip_lo": 0.00058,
+    "sat": 0.2974
+   },
+   "secs": 2.6
+  },
+  {
+   "t": 1.0,
+   "cut": 1,
+   "local": 1.0,
+   "file": "/workspace/work/_ggt1to1/ggt_fix1/t_01.00.png",
+   "bad": [],
+   "below": [],
+   "sub": [
+    104.7,
+    1448.0,
+    975.3,
+    1494.7
+   ],
+   "bottom_delta": 0,
+   "frame": {
+    "water_frac": 0.124,
+    "sea_luma": 0.189,
+    "land_luma": 0.51,
+    "sep": 0.321,
+    "sea_rgb": [
+     11,
+     62,
+     78
+    ],
+    "sea_hex": "#0B3E4E",
+    "sea_dist": 11.7,
+    "clip_hi": 0.01193,
+    "clip_lo": 0.00019,
+    "sat": 0.2853
+   },
+   "secs": 2.5
+  },
+  {
+   "t": 1.3,
+   "cut": 1,
+   "local": 1.3,
+   "file": "/workspace/work/_ggt1to1/ggt_fix1/t_01.30.png",
+   "bad": [],
+   "below": [],
+   "sub": [
+    104.7,
+    1448.0,
+    975.3,
+    1494.7
+   ],
+   "bottom_delta": 0,
+   "frame": {
+    "water_frac": 0.14,
+    "sea_luma": 0.192,
+    "land_luma": 0.51,
+    "sep": 0.318,
+    "sea_rgb": [
+     10,
+     63,
+     80
+    ],
+    "sea_hex": "#0A3F50",
+    "sea_dist": 12.2,
+    "clip_hi": 0.01193,
+    "clip_lo": 0.00016,
+    "sat": 0.281
+   },
+   "secs": 2.6
+  },
+  {
+   "t": 1.6,
+   "cut": 1,
+   "local": 1.6,
+   "file": "/workspace/work/_ggt1to1/ggt_fix1/t_01.60.png",
+   "bad": [],
+   "below": [],
+   "sub": [
+    104.7,
+    1448.0,
+    975.3,
+    1494.7
+   ],
+   "bottom_delta": 0,
+   "frame": {
+    "water_frac": 0.142,
+    "sea_luma": 0.194,
+    "land_luma": 0.508,
+    "sep": 0.314,
+    "sea_rgb": [
+     11,
+     63,
+     80
+    ],
+    "sea_hex": "#0B3F50",
+    "sea_dist": 12.7,
+    "clip_hi": 0.01193,
+    "clip_lo": 0.00014,
+    "sat": 0.2786
+   },
+   "secs": 3.1
+  },
+  {
+   "t": 2.0,
+   "cut": 1,
+   "local": 2.0,
+   "file": "/workspace/work/_ggt1to1/ggt_fix1/t_02.00.png",
+   "bad": [],
+   "below": [],
+   "sub": [
+    104.7,
+    1448.0,
+    975.3,
+    1494.7
+   ],
+   "bottom_delta": 0,
+   "frame": {
+    "water_frac": 0.144,
+    "sea_luma": 0.19,
+    "land_luma": 0.507,
+    "sep": 0.317,
+    "sea_rgb": [
+     10,
+     62,
+     79
+    ],
+    "sea_hex": "#0A3E4F",
+    "sea_dist": 11.6,
+    "clip_hi": 0.01193,
+    "clip_lo": 0.00024,
+    "sat": 0.2769
+   },
+   "secs": 3.2
+  },
+  {
+   "t": 2.6,
+   "cut": 1,
+   "local": 2.6,
+   "file": "/workspace/work/_ggt1to1/ggt_fix1/t_02.60.png",
+   "bad": [],
+   "below": [],
+   "sub": [
+    104.7,
+    1448.0,
+    975.3,
+    1494.7
+   ],
+   "bottom_delta": 0,
+   "frame": {
+    "water_frac": 0.155,
+    "sea_luma": 0.183,
+    "land_luma": 0.508,
+    "sep": 0.326,
+    "sea_rgb": [
+     10,
+     60,
+     76
+    ],
+    "sea_hex": "#0A3C4C",
+    "sea_dist": 10.5,
+    "clip_hi": 0.01173,
+    "clip_lo": 0.00039,
+    "sat": 0.2733
+   },
+   "secs": 3.0
+  },
+  {
+   "t": 5.0,
+   "cut": 1,
+   "local": 5.0,
+   "file": "/workspace/work/_ggt1to1/ggt_fix1/t_05.00.png",
+   "bad": [],
+   "below": [],
+   "sub": [
+    104.7,
+    1448.0,
+    975.3,
+    1494.7
+   ],
+   "bottom_delta": 0,
+   "frame": {
+    "water_frac": 0.14,
+    "sea_luma": 0.188,
+    "land_luma": 0.498,
+    "sep": 0.31,
+    "sea_rgb": [
+     10,
+     61,
+     78
+    ],
+    "sea_hex": "#0A3D4E",
+    "sea_dist": 11.3,
+    "clip_hi": 0.00795,
+    "clip_lo": 0.00035,
+    "sat": 0.2764
+   },
+   "secs": 3.1
+  },
+  {
+   "t": 6.6,
+   "cut": 2,
+   "local": 0.1,
+   "file": "/workspace/work/_ggt1to1/ggt_fix1/t_06.60.png",
+   "bad": [],
+   "below": [],
+   "sub": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bottom_delta": 0,
+   "frame": {
+    "water_frac": 0.294,
+    "sea_luma": 0.198,
+    "land_luma": 0.576,
+    "sep": 0.378,
+    "sea_rgb": [
+     12,
+     64,
+     81
+    ],
+    "sea_hex": "#0C4051",
+    "sea_dist": 14.7,
+    "clip_hi": 0.00513,
+    "clip_lo": 0.0,
+    "sat": 0.2628
+   },
+   "secs": 11.8
+  },
+  {
+   "t": 7.2,
+   "cut": 2,
+   "local": 0.7,
+   "file": "/workspace/work/_ggt1to1/ggt_fix1/t_07.20.png",
+   "bad": [],
+   "below": [],
+   "sub": [
+    194.8,
+    1448.0,
+    885.2,
+    1494.7
+   ],
+   "bottom_delta": 0,
+   "frame": {
+    "water_frac": 0.296,
+    "sea_luma": 0.196,
+    "land_luma": 0.574,
+    "sep": 0.377,
+    "sea_rgb": [
+     12,
+     64,
+     80
+    ],
+    "sea_hex": "#0C4050",
+    "sea_dist": 14.1,
+    "clip_hi": 0.00903,
+    "clip_lo": 0.0,
+    "sat": 0.2606
+   },
+   "secs": 2.5
+  },
+  {
+   "t": 7.5,
+   "cut": 2,
+   "local": 1.0,
+   "file": "/workspace/work/_ggt1to1/ggt_fix1/t_07.50.png",
+   "bad": [],
+   "below": [],
+   "sub": [
+    194.8,
+    1448.0,
+    885.2,
+    1494.7
+   ],
+   "bottom_delta": 0,
+   "frame": {
+    "water_frac": 0.294,
+    "sea_luma": 0.195,
+    "land_luma": 0.574,
+    "sep": 0.379,
+    "sea_rgb": [
+     12,
+     63,
+     79
+    ],
+    "sea_hex": "#0C3F4F",
+    "sea_dist": 13.6,
+    "clip_hi": 0.00893,
+    "clip_lo": 0.0,
+    "sat": 0.2588
+   },
+   "secs": 2.9
+  },
+  {
+   "t": 8.0,
+   "cut": 2,
+   "local": 1.5,
+   "file": "/workspace/work/_ggt1to1/ggt_fix1/t_08.00.png",
+   "bad": [],
+   "below": [],
+   "sub": [
+    194.8,
+    1448.0,
+    885.2,
+    1494.7
+   ],
+   "bottom_delta": 0,
+   "frame": {
+    "water_frac": 0.294,
+    "sea_luma": 0.194,
+    "land_luma": 0.573,
+    "sep": 0.379,
+    "sea_rgb": [
+     12,
+     63,
+     79
+    ],
+    "sea_hex": "#0C3F4F",
+    "sea_dist": 13.3,
+    "clip_hi": 0.00886,
+    "clip_lo": 0.0,
+    "sat": 0.2585
+   },
+   "secs": 2.9
+  }
+ ],
+ "ggt_qc": {
+  "cuts": [
+   {
+    "n": 1,
+    "sub_size": 40.0,
+    "sub_top": 1452.0,
+    "sub_bottom": 1514.0,
+    "sub_w": 850.5,
+    "sub_words_max": 6,
+    "chunks": 4,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 0,
+    "units": 1,
+    "units_drawn": 0
+   },
+   {
+    "n": 2,
+    "sub_size": 40.0,
+    "sub_top": 1452.0,
+    "sub_bottom": 1514.0,
+    "sub_w": 670.3,
+    "sub_words_max": 5,
+    "chunks": 3,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 0,
+    "units": 1,
+    "units_drawn": 0
+   },
+   {
+    "n": 3,
+    "sub_size": 40.0,
+    "sub_top": 1452.0,
+    "sub_bottom": 1514.0,
+    "sub_w": 697.2,
+    "sub_words_max": 6,
+    "chunks": 3,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 0,
+    "units": 1,
+    "units_drawn": 0
+   },
+   {
+    "n": 4,
+    "sub_size": 40.0,
+    "sub_top": 1452.0,
+    "sub_bottom": 1514.0,
+    "sub_w": 493.9,
+    "sub_words_max": 4,
+    "chunks": 4,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 0,
+    "units": 1,
+    "units_drawn": 0
+   },
+   {
+    "n": 5,
+    "sub_size": 40.0,
+    "sub_top": 1452.0,
+    "sub_bottom": 1514.0,
+    "sub_w": 577.2,
+    "sub_words_max": 4,
+    "chunks": 4,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 0,
+    "units": 1,
+    "units_drawn": 0
+   },
+   {
+    "n": 6,
+    "sub_size": 40.0,
+    "sub_top": 1452.0,
+    "sub_bottom": 1514.0,
+    "sub_w": 860.0,
+    "sub_words_max": 7,
+    "chunks": 3,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 0,
+    "units": 1,
+    "units_drawn": 0
+   },
+   {
+    "n": 7,
+    "sub_size": 40.0,
+    "sub_top": 1452.0,
+    "sub_bottom": 1514.0,
+    "sub_w": 784.3,
+    "sub_words_max": 6,
+    "chunks": 3,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 0,
+    "units": 1,
+    "units_drawn": 0
+   },
+   {
+    "n": 8,
+    "sub_size": 40.0,
+    "sub_top": 1452.0,
+    "sub_bottom": 1514.0,
+    "sub_w": 468.9,
+    "sub_words_max": 5,
+    "chunks": 4,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 0,
+    "units": 1,
+    "units_drawn": 0
+   }
+  ],
+  "frames_checked": 1653,
+  "sub_overlap_frames": 0,
+  "sub_size_set": [
+   40.0
+  ],
+  "sub_top_set": [
+   1452.0
+  ],
+  "sub_w_max": 860.0,
+  "header_ink_px": 0,
+  "units_declared": 8,
+  "units_drawn": 0,
+  "counter_border": {},
+  "hook": {
+   "present": true,
+   "cut": 1,
+   "until": 3.05,
+   "on_early": true,
+   "off_late": true
+  },
+  "pass_size": true,
+  "pass_top": true,
+  "pass_overlap": true,
+  "pass_header": true
+ },
+ "plate_stats": {
+  "1": {
+   "raw": {
+    "water_frac": 0.197,
+    "sea_luma": 0.199,
+    "land_luma": 0.477,
+    "sep": 0.277,
+    "sea_rgb": [
+     21,
+     56,
+     107
+    ],
+    "sea_hex": "#15386B",
+    "sea_dist": 36.6,
+    "clip_hi": 0.0,
+    "clip_lo": 0.00031,
+    "sat": 0.2406
+   },
+   "graded": {
+    "water_frac": 0.193,
+    "sea_luma": 0.255,
+    "land_luma": 0.536,
+    "sep": 0.28,
+    "sea_rgb": [
+     12,
+     84,
+     107
+    ],
+    "sea_hex": "#0C546B",
+    "sea_dist": 42.2,
+    "clip_hi": 0.00022,
+    "clip_lo": 0.0004,
+    "sat": 0.3005
+   },
+   "territory": {
+    "present": true,
+    "count": 3,
+    "items": [
+     {
+      "role": "empire",
+      "polity": "Neo-Assyrian Empire",
+      "fill_frac": 0.1059,
+      "rings": 2,
+      "pts": 107,
+      "fill_hex": "#EC6828",
+      "line_hex": "#FFB06C"
+     },
+     {
+      "role": "israel",
+      "polity": "Kingdom of Israel",
+      "fill_frac": 0.0028,
+      "rings": 1,
+      "pts": 31,
+      "fill_hex": "#FFBC42",
+      "line_hex": "#FFE89A"
+     },
+     {
+      "role": "judah",
+      "polity": "Kingdom of Judah",
+      "fill_frac": 0.0009,
+      "rings": 1,
+      "pts": 21,
+      "fill_hex": "#12BCEA",
+      "line_hex": "#B0F8FF"
+     }
+    ],
+    "fill_frac": 0.1096,
+    "area_km2": 497482
+   }
+  },
+  "2": {
+   "raw": {
+    "water_frac": 0.314,
+    "sea_luma": 0.204,
+    "land_luma": 0.554,
+    "sep": 0.35,
+    "sea_rgb": [
+     22,
+     56,
+     107
+    ],
+    "sea_hex": "#16386B",
+    "sea_dist": 37.2,
+    "clip_hi": 0.0,
+    "clip_lo": 0.00036,
+    "sat": 0.2728
+   },
+   "graded": {
+    "water_frac": 0.309,
+    "sea_luma": 0.261,
+    "land_luma": 0.611,
+    "sep": 0.351,
+    "sea_rgb": [
+     14,
+     87,
+     106
+    ],
+    "sea_hex": "#0E576A",
+    "sea_dist": 43.9,
+    "clip_hi": 0.0,
+    "clip_lo": 1e-05,
+    "sat": 0.3242
+   },
+   "territory": {
+    "present": true,
+    "count": 2,
+    "items": [
+     {
+      "role": "empire",
+      "polity": "Neo-Assyrian Empire",
+      "fill_frac": 0.0589,
+      "rings": 2,
+      "pts": 107,
+      "fill_hex": "#EC6828",
+      "line_hex": "#FFB06C"
+     },
+     {
+      "role": "judah",
+      "polity": "Kingdom of Judah",
+      "fill_frac": 0.0128,
+      "rings": 1,
+      "pts": 21,
+      "fill_hex": "#12BCEA",
+      "line_hex": "#B0F8FF"
+     }
+    ],
+    "fill_frac": 0.0717,
+    "area_km2": 484067
+   }
+  }
+ }
+}

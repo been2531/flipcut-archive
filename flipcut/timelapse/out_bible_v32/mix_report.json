@@ -1,0 +1,265 @@
+{
+ "voice": "en-US-BrianNeural",
+ "rate": "+0%",
+ "total_s": 15.7094,
+ "lines": [
+  {
+   "tag": "01",
+   "t": 0.0,
+   "aud0": 0.1464,
+   "aud1": 3.873,
+   "text": "One city. Five empires. Fifteen hundred years."
+  },
+  {
+   "tag": "02",
+   "t": 3.7715,
+   "aud0": 3.923,
+   "aud1": 5.5144,
+   "text": "First came Pharaoh's army."
+  },
+  {
+   "tag": "03",
+   "t": 5.443,
+   "aud0": 5.5644,
+   "aud1": 7.1154,
+   "text": "The homeland split in two."
+  },
+  {
+   "tag": "04",
+   "t": 7.0197,
+   "aud0": 7.1654,
+   "aud1": 8.8511,
+   "text": "Assyria wiped out the north."
+  },
+  {
+   "tag": "05",
+   "t": 8.7621,
+   "aud0": 8.9011,
+   "aud1": 10.5478,
+   "text": "Babylon burned Jerusalem."
+  },
+  {
+   "tag": "06",
+   "t": 10.4709,
+   "aud0": 10.5978,
+   "aud1": 12.4905,
+   "text": "Cyrus sent the exiles home."
+  },
+  {
+   "tag": "07",
+   "t": 12.3946,
+   "aud0": 12.5405,
+   "aud1": 13.9444,
+   "text": "Then came Alexander."
+  },
+  {
+   "tag": "08",
+   "t": 13.8754,
+   "aud0": 13.9944,
+   "aud1": 15.1594,
+   "text": "And Rome took it all."
+  }
+ ],
+ "bed": {
+  "sources": [
+   "bib_temple_sub_60",
+   "bib_desert_wind_16"
+  ],
+  "mix": "0.72 sub + 0.42 air",
+  "lpf_hz": 7500.0,
+  "rel_db": -22.0,
+  "gap_lift_db": 8.0,
+  "hi_band_rel_db_before": -74.0,
+  "hi_band_rel_db_after": -80.5
+ },
+ "sfx": [
+  {
+   "id": "bib_shofar",
+   "at": 0.06,
+   "rel_peak_db": -17.0,
+   "why": "cover hook"
+  },
+  {
+   "id": "synth_boom",
+   "at": 3.772,
+   "rel_peak_db": -19.0,
+   "why": "cut 02 전환 붐"
+  },
+  {
+   "id": "bib_stone_stamp",
+   "at": 4.808,
+   "rel_peak_db": -21.0,
+   "why": "arrival 02"
+  },
+  {
+   "id": "bib_arrow",
+   "at": 4.039,
+   "rel_peak_db": -27.0,
+   "why": "arrow 02"
+  },
+  {
+   "id": "synth_boom",
+   "at": 5.443,
+   "rel_peak_db": -19.0,
+   "why": "cut 03 전환 붐"
+  },
+  {
+   "id": "bib_stone_stamp",
+   "at": 6.421,
+   "rel_peak_db": -21.0,
+   "why": "arrival 03"
+  },
+  {
+   "id": "bib_arrow",
+   "at": 5.695,
+   "rel_peak_db": -27.0,
+   "why": "arrow 03"
+  },
+  {
+   "id": "synth_boom",
+   "at": 7.02,
+   "rel_peak_db": -19.0,
+   "why": "cut 04 전환 붐"
+  },
+  {
+   "id": "bib_stone_stamp",
+   "at": 8.1,
+   "rel_peak_db": -21.0,
+   "why": "arrival 04"
+  },
+  {
+   "id": "bib_arrow",
+   "at": 7.298,
+   "rel_peak_db": -27.0,
+   "why": "arrow 04"
+  },
+  {
+   "id": "synth_boom",
+   "at": 8.762,
+   "rel_peak_db": -19.0,
+   "why": "cut 05 전환 붐"
+  },
+  {
+   "id": "bib_stone_stamp",
+   "at": 9.822,
+   "rel_peak_db": -21.0,
+   "why": "arrival 05"
+  },
+  {
+   "id": "bib_arrow",
+   "at": 9.036,
+   "rel_peak_db": -27.0,
+   "why": "arrow 05"
+  },
+  {
+   "id": "synth_boom",
+   "at": 10.471,
+   "rel_peak_db": -19.0,
+   "why": "cut 06 전환 붐"
+  },
+  {
+   "id": "bib_stone_stamp",
+   "at": 11.664,
+   "rel_peak_db": -21.0,
+   "why": "arrival 06"
+  },
+  {
+   "id": "bib_arrow",
+   "at": 10.779,
+   "rel_peak_db": -27.0,
+   "why": "arrow 06"
+  },
+  {
+   "id": "synth_boom",
+   "at": 12.395,
+   "rel_peak_db": -19.0,
+   "why": "cut 07 전환 붐"
+  },
+  {
+   "id": "bib_stone_stamp",
+   "at": 13.313,
+   "rel_peak_db": -21.0,
+   "why": "arrival 07"
+  },
+  {
+   "id": "bib_arrow",
+   "at": 12.632,
+   "rel_peak_db": -27.0,
+   "why": "arrow 07"
+  },
+  {
+   "id": "synth_boom",
+   "at": 13.875,
+   "rel_peak_db": -19.0,
+   "why": "cut 08 전환 붐"
+  },
+  {
+   "id": "bib_stone_stamp",
+   "at": 15.012,
+   "rel_peak_db": -21.0,
+   "why": "arrival 08"
+  },
+  {
+   "id": "bib_arrow",
+   "at": 14.169,
+   "rel_peak_db": -27.0,
+   "why": "arrow 08"
+  }
+ ],
+ "lufs": -14.5,
+ "true_peak": -1.0,
+ "lra": 1.3,
+ "gaps": [
+  {
+   "a": "01",
+   "b": "02",
+   "gap_s": 0.05,
+   "silent_s": 0.0,
+   "min_db": -35.6
+  },
+  {
+   "a": "02",
+   "b": "03",
+   "gap_s": 0.05,
+   "silent_s": 0.0,
+   "min_db": -27.9
+  },
+  {
+   "a": "03",
+   "b": "04",
+   "gap_s": 0.05,
+   "silent_s": 0.0,
+   "min_db": -29.0
+  },
+  {
+   "a": "04",
+   "b": "05",
+   "gap_s": 0.05,
+   "silent_s": 0.0,
+   "min_db": -32.3
+  },
+  {
+   "a": "05",
+   "b": "06",
+   "gap_s": 0.05,
+   "silent_s": 0.0,
+   "min_db": -29.4
+  },
+  {
+   "a": "06",
+   "b": "07",
+   "gap_s": 0.05,
+   "silent_s": 0.0,
+   "min_db": -29.8
+  },
+  {
+   "a": "07",
+   "b": "08",
+   "gap_s": 0.05,
+   "silent_s": 0.0,
+   "min_db": -30.8
+  }
+ ],
+ "max_silence_s": 0.0,
+ "note": "문장 간 무음 ≤0.05 s 목표 — 실제 믹스의 RMS 게이트(−45 dBFS) 실측"
+}

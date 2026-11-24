@@ -1,0 +1,19 @@
+{
+ "name": "bible_s2_z7",
+ "z": 7,
+ "bbox": [
+  24.35,
+  8.2,
+  49.65,
+  48.75
+ ],
+ "file": "/workspace/work/timelapse/data/bible_s2_z7.jpg",
+ "wp": 32768,
+ "ox": 18600,
+ "oy": 11288,
+ "w": 2303,
+ "h": 4347,
+ "layer": "BlueMarble_ShadedRelief_Bathymetry",
+ "source": "gibs",
+ "licence": "Public domain (NASA Blue Marble Shaded Relief + Bathymetry, via NASA GIBS)"
+}

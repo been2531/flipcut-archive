@@ -1,0 +1,2914 @@
+{
+ "name": "FlipCut Civilization-style tabletop asset bank",
+ "version": "1.0",
+ "canvas": [
+  512,
+  512
+ ],
+ "anchor": [
+  256,
+  488
+ ],
+ "lighting": "warm matte key light from upper-left, aged bronze/gold accents",
+ "generator": "`images` command, flat #FF00FF key → matte() in normalize.py",
+ "halo_budget": 9.0,
+ "count": 60,
+ "eras": [
+  "ancient",
+  "future",
+  "medieval",
+  "modern",
+  "universal"
+ ],
+ "categories": [
+  "city",
+  "civilian",
+  "figure",
+  "fx",
+  "marker",
+  "military",
+  "naval_trade"
+ ],
+ "assets": [
+  {
+   "id": "unit_army_egypt",
+   "ko": "이집트 전차부대",
+   "era": "ancient",
+   "category": "military",
+   "fit": 404,
+   "file": "assets_civ/assets/unit_army_egypt.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    98,
+    84,
+    413,
+    488
+   ],
+   "size": [
+    315,
+    404
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    435
+   ],
+   "prompt": "an Ancient Egyptian war chariot pulled by two horses with a bare-chested pharaoh spearman holding a long spear and a round shield, blue and gold livery",
+   "raw": "assets_civ/raw/unit_army_egypt.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 21.96,
+    "halo_ratio": 0.0,
+    "edge_bright": 69.8,
+    "soft_ratio": 0.01,
+    "cover": 0.1959,
+    "corner_alpha": 0.0,
+    "key": [
+     252,
+     3,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_army_assyria_babylon",
+   "ko": "아시리아·바빌론 중보병",
+   "era": "ancient",
+   "category": "military",
+   "fit": 400,
+   "file": "assets_civ/assets/unit_army_assyria_babylon.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    111,
+    88,
+    401,
+    488
+   ],
+   "size": [
+    290,
+    400
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    483
+   ],
+   "prompt": "two Mesopotamian heavy infantrymen in iron scale armour with pointed bronze helmets, tall curved wicker shields, a slung bow and a spear, long braided beards",
+   "raw": "assets_civ/raw/unit_army_assyria_babylon.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 16.0,
+    "halo_ratio": 0.0,
+    "edge_bright": 74.1,
+    "soft_ratio": 0.0079,
+    "cover": 0.278,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     3,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_army_persia",
+   "ko": "페르시아 불사조 부대",
+   "era": "ancient",
+   "category": "military",
+   "fit": 400,
+   "file": "assets_civ/assets/unit_army_persia.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    109,
+    88,
+    403,
+    488
+   ],
+   "size": [
+    294,
+    400
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    453
+   ],
+   "prompt": "two Achaemenid Persian Immortals in ceremonial robes with wicker shields, spears and short bows, patterned trousers and a tall mitre cap",
+   "raw": "assets_civ/raw/unit_army_persia.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 16.45,
+    "halo_ratio": 0.0,
+    "edge_bright": 61.0,
+    "soft_ratio": 0.0119,
+    "cover": 0.2272,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     3,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_army_rome",
+   "ko": "로마 군단병",
+   "era": "ancient",
+   "category": "military",
+   "fit": 400,
+   "file": "assets_civ/assets/unit_army_rome.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    80,
+    88,
+    432,
+    488
+   ],
+   "size": [
+    352,
+    400
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    458
+   ],
+   "prompt": "three Roman legionaries in lorica segmentata with crested helmets, large curved scutum shields bearing a golden eagle wing, drawn gladius and pilum",
+   "raw": "assets_civ/raw/unit_army_rome.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 19.32,
+    "halo_ratio": 0.0,
+    "edge_bright": 62.3,
+    "soft_ratio": 0.0118,
+    "cover": 0.2763,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     3,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_army_macedon",
+   "ko": "마케도니아 팔랑크스",
+   "era": "ancient",
+   "category": "military",
+   "fit": 400,
+   "file": "assets_civ/assets/unit_army_macedon.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    99,
+    88,
+    413,
+    488
+   ],
+   "size": [
+    314,
+    400
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    486
+   ],
+   "prompt": "two Macedonian phalangites with very long sarissa pikes, small round shields and bronze Phrygian helmets, a royal purple cloak on one of them",
+   "raw": "assets_civ/raw/unit_army_macedon.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 28.31,
+    "halo_ratio": 0.0,
+    "edge_bright": 29.2,
+    "soft_ratio": 0.008,
+    "cover": 0.1531,
+    "corner_alpha": 0.0,
+    "key": [
+     252,
+     4,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_people_exodus",
+   "ko": "출애굽 이주민 무리",
+   "era": "ancient",
+   "category": "civilian",
+   "fit": 400,
+   "file": "assets_civ/assets/unit_people_exodus.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    56,
+    94,
+    456,
+    488
+   ],
+   "size": [
+    400,
+    394
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    478
+   ],
+   "prompt": "a small group of ancient Hebrew travellers on the move: an old man with a staff, a woman carrying a bundle on her head, a child, a goat and a rolled tent, dusty linen robes, warm ochre",
+   "raw": "assets_civ/raw/unit_people_exodus.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 9.45,
+    "halo_ratio": 0.0,
+    "edge_bright": 81.8,
+    "soft_ratio": 0.0145,
+    "cover": 0.3478,
+    "corner_alpha": 0.0,
+    "key": [
+     249,
+     4,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_builders",
+   "ko": "성벽 건축자",
+   "era": "ancient",
+   "category": "civilian",
+   "fit": 396,
+   "file": "assets_civ/assets/unit_builders.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    58,
+    148,
+    454,
+    488
+   ],
+   "size": [
+    396,
+    340
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    470
+   ],
+   "prompt": "two ancient masons carrying a wooden yoke with a cut stone block, one with a chisel and mallet, a short ladder leaning at the side, leather aprons and dusty sandals",
+   "raw": "assets_civ/raw/unit_builders.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 21.58,
+    "halo_ratio": 0.0,
+    "edge_bright": 61.4,
+    "soft_ratio": 0.0111,
+    "cover": 0.2865,
+    "corner_alpha": 0.0,
+    "key": [
+     249,
+     2,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_workers_harvest",
+   "ko": "농부·수확꾼",
+   "era": "ancient",
+   "category": "civilian",
+   "fit": 390,
+   "file": "assets_civ/assets/unit_workers_harvest.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    76,
+    98,
+    436,
+    488
+   ],
+   "size": [
+    360,
+    390
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    479
+   ],
+   "prompt": "two ancient farmers with sickles and a woven basket of wheat sheaves, a water jar and a hoe, simple linen tunics and head cloths",
+   "raw": "assets_civ/raw/unit_workers_harvest.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 20.77,
+    "halo_ratio": 0.0,
+    "edge_bright": 70.4,
+    "soft_ratio": 0.011,
+    "cover": 0.3202,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     4,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_apostle_paul",
+   "ko": "사도 바울",
+   "era": "ancient",
+   "category": "figure",
+   "fit": 404,
+   "file": "assets_civ/assets/unit_apostle_paul.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    142,
+    84,
+    369,
+    488
+   ],
+   "size": [
+    227,
+    404
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    448
+   ],
+   "prompt": "a travelling apostle figure in a long ochre cloak with a walking staff and a rolled parchment scroll at his belt, sandals, sparse beard, a subtle warm gold rim light on his shoulders",
+   "raw": "assets_civ/raw/unit_apostle_paul.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 5.86,
+    "halo_ratio": 0.0,
+    "edge_bright": 85.5,
+    "soft_ratio": 0.0067,
+    "cover": 0.2107,
+    "corner_alpha": 0.0,
+    "key": [
+     252,
+     4,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_figure_prophet_king",
+   "ko": "왕·선지자",
+   "era": "ancient",
+   "category": "figure",
+   "fit": 404,
+   "file": "assets_civ/assets/unit_figure_prophet_king.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    144,
+    84,
+    369,
+    488
+   ],
+   "size": [
+    225,
+    404
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    487
+   ],
+   "prompt": "an ancient Near-Eastern king in a deep crimson robe with a gold crown, an anointed horn and a sceptre in one hand, a scroll in the other, long beard and a jewelled pectoral",
+   "raw": "assets_civ/raw/unit_figure_prophet_king.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 8.56,
+    "halo_ratio": 0.0,
+    "edge_bright": 90.5,
+    "soft_ratio": 0.0058,
+    "cover": 0.213,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     4,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_jesus_ministry",
+   "ko": "예수 공생애",
+   "era": "ancient",
+   "category": "figure",
+   "fit": 404,
+   "file": "assets_civ/assets/unit_jesus_ministry.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    144,
+    84,
+    369,
+    488
+   ],
+   "size": [
+    225,
+    404
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    485
+   ],
+   "prompt": "a gentle radiant traveller in a cream robe with a pale blue mantle, open welcoming hand, a soft warm halo glow behind the head, barefoot, calm expression, muted gold light",
+   "raw": "assets_civ/raw/unit_jesus_ministry.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 10.87,
+    "halo_ratio": 0.0,
+    "edge_bright": 96.1,
+    "soft_ratio": 0.0049,
+    "cover": 0.2224,
+    "corner_alpha": 0.0,
+    "key": [
+     252,
+     3,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_figure_moses",
+   "ko": "모세",
+   "era": "ancient",
+   "category": "figure",
+   "fit": 404,
+   "file": "assets_civ/assets/unit_figure_moses.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    132,
+    84,
+    381,
+    488
+   ],
+   "size": [
+    249,
+    404
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    483
+   ],
+   "prompt": "an ancient prophet with a long white beard holding two stone tablets and a wooden staff, flowing earth-toned robe with a belt, dust of the desert",
+   "raw": "assets_civ/raw/unit_figure_moses.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 9.91,
+    "halo_ratio": 0.0,
+    "edge_bright": 114.3,
+    "soft_ratio": 0.0073,
+    "cover": 0.2729,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     4,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_ship_galley",
+   "ko": "고대 갤리선",
+   "era": "ancient",
+   "category": "naval_trade",
+   "fit": 450,
+   "file": "assets_civ/assets/unit_ship_galley.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    31,
+    83,
+    481,
+    488
+   ],
+   "size": [
+    450,
+    405
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    473
+   ],
+   "prompt": "an ancient Mediterranean trireme war galley with a single square sail, two rows of oars, a bronze ram at the bow and a curved stern ornament, painted red and ochre hull",
+   "raw": "assets_civ/raw/unit_ship_galley.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 26.1,
+    "halo_ratio": 0.0,
+    "edge_bright": 60.0,
+    "soft_ratio": 0.0167,
+    "cover": 0.3454,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     3,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_ship_merchant",
+   "ko": "로마·페니키아 상선",
+   "era": "ancient",
+   "category": "naval_trade",
+   "fit": 450,
+   "file": "assets_civ/assets/unit_ship_merchant.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    31,
+    72,
+    481,
+    488
+   ],
+   "size": [
+    450,
+    416
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    483
+   ],
+   "prompt": "a broad Roman-Hellenistic merchant sailing ship with a square sail, a curved stern, deck cargo of clay amphorae and rope coils, warm terracotta and cream",
+   "raw": "assets_civ/raw/unit_ship_merchant.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 23.13,
+    "halo_ratio": 0.0,
+    "edge_bright": 68.4,
+    "soft_ratio": 0.0129,
+    "cover": 0.3827,
+    "corner_alpha": 0.0,
+    "key": [
+     249,
+     3,
+     248
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_caravan_camel",
+   "ko": "낙타 대상",
+   "era": "ancient",
+   "category": "naval_trade",
+   "fit": 450,
+   "file": "assets_civ/assets/unit_caravan_camel.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    31,
+    134,
+    481,
+    488
+   ],
+   "size": [
+    450,
+    354
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    452
+   ],
+   "prompt": "a caravan of two loaded dromedary camels in single file with spice bales, saddlebags and rolled carpets, led by a robed trader with a staff, desert ochre and faded indigo",
+   "raw": "assets_civ/raw/unit_caravan_camel.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 21.14,
+    "halo_ratio": 0.0,
+    "edge_bright": 69.7,
+    "soft_ratio": 0.014,
+    "cover": 0.259,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     3,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "marker_temple_jerusalem",
+   "ko": "예루살렘 성전",
+   "era": "ancient",
+   "category": "marker",
+   "fit": 330,
+   "file": "assets_civ/assets/marker_temple_jerusalem.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    92,
+    158,
+    421,
+    488
+   ],
+   "size": [
+    329,
+    330
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    466
+   ],
+   "prompt": "a miniature Second Temple sanctuary: a white limestone temple with a gold-crowned facade on a raised stone platform with a low surrounding wall",
+   "raw": "assets_civ/raw/marker_temple_jerusalem.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 20.97,
+    "halo_ratio": 0.0,
+    "edge_bright": 49.3,
+    "soft_ratio": 0.0053,
+    "cover": 0.2384,
+    "corner_alpha": 0.0,
+    "key": [
+     250,
+     4,
+     247
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "marker_temple_solomon",
+   "ko": "솔로몬 성전",
+   "era": "ancient",
+   "category": "marker",
+   "fit": 330,
+   "file": "assets_civ/assets/marker_temple_solomon.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    91,
+    182,
+    421,
+    488
+   ],
+   "size": [
+    330,
+    306
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    463
+   ],
+   "prompt": "a miniature First Temple complex: a cedar-roofed sanctuary with two tall bronze pillars at the entrance, a stone altar with a small fire, and colonnaded courts",
+   "raw": "assets_civ/raw/marker_temple_solomon.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 14.13,
+    "halo_ratio": 0.0,
+    "edge_bright": 129.9,
+    "soft_ratio": 0.0047,
+    "cover": 0.2394,
+    "corner_alpha": 0.0,
+    "key": [
+     245,
+     3,
+     239
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "marker_church_beacon",
+   "ko": "초대 교회·선교 거점",
+   "era": "ancient",
+   "category": "marker",
+   "fit": 320,
+   "file": "assets_civ/assets/marker_church_beacon.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    130,
+    168,
+    382,
+    488
+   ],
+   "size": [
+    252,
+    320
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    476
+   ],
+   "prompt": "a miniature early house-church of rough stone with a small bell gable and a warm glowing gold cross above the door",
+   "raw": "assets_civ/raw/marker_church_beacon.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 23.32,
+    "halo_ratio": 0.0,
+    "edge_bright": 39.7,
+    "soft_ratio": 0.0041,
+    "cover": 0.1895,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     2,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "marker_church_basilica",
+   "ko": "초대교회 바실리카",
+   "era": "ancient",
+   "category": "marker",
+   "fit": 330,
+   "file": "assets_civ/assets/marker_church_basilica.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    91,
+    164,
+    421,
+    488
+   ],
+   "size": [
+    330,
+    324
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    468
+   ],
+   "prompt": "a miniature early Christian basilica with a colonnaded porch, a timber roof and a rounded apse, pale stone with a warm gold cross",
+   "raw": "assets_civ/raw/marker_church_basilica.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 19.51,
+    "halo_ratio": 0.0,
+    "edge_bright": 58.3,
+    "soft_ratio": 0.0049,
+    "cover": 0.2628,
+    "corner_alpha": 0.0,
+    "key": [
+     248,
+     3,
+     245
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "marker_fortress_siege",
+   "ko": "성채·공성",
+   "era": "ancient",
+   "category": "marker",
+   "fit": 340,
+   "file": "assets_civ/assets/marker_fortress_siege.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    86,
+    194,
+    426,
+    488
+   ],
+   "size": [
+    340,
+    294
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    481
+   ],
+   "prompt": "a miniature ancient stone fortress: a square citadel with crenellated towers, a gatehouse and a strip of city wall on a rocky mound",
+   "raw": "assets_civ/raw/marker_fortress_siege.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 12.38,
+    "halo_ratio": 0.0,
+    "edge_bright": 194.8,
+    "soft_ratio": 0.0059,
+    "cover": 0.2539,
+    "corner_alpha": 0.0,
+    "key": [
+     248,
+     2,
+     248
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "marker_clash_battle",
+   "ko": "교전 표식",
+   "era": "universal",
+   "category": "marker",
+   "fit": 310,
+   "file": "assets_civ/assets/marker_clash_battle.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    101,
+    210,
+    411,
+    488
+   ],
+   "size": [
+    310,
+    278
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    484
+   ],
+   "prompt": "two crossed ancient bronze swords with leather-wrapped grips and a small round shield behind them, mounted as a battle emblem",
+   "raw": "assets_civ/raw/marker_clash_battle.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 9.29,
+    "halo_ratio": 0.0,
+    "edge_bright": 90.6,
+    "soft_ratio": 0.0054,
+    "cover": 0.2119,
+    "corner_alpha": 0.0,
+    "key": [
+     252,
+     4,
+     251
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "marker_crown_kingdom",
+   "ko": "왕조·왕관",
+   "era": "universal",
+   "category": "marker",
+   "fit": 300,
+   "file": "assets_civ/assets/marker_crown_kingdom.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    106,
+    240,
+    406,
+    488
+   ],
+   "size": [
+    300,
+    248
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    483
+   ],
+   "prompt": "an ancient royal crown of gold with inset garnets and a small bronze band, floating slightly tilted as a dynasty emblem",
+   "raw": "assets_civ/raw/marker_crown_kingdom.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 17.45,
+    "halo_ratio": 0.0,
+    "edge_bright": 57.2,
+    "soft_ratio": 0.0057,
+    "cover": 0.1573,
+    "corner_alpha": 0.0,
+    "key": [
+     252,
+     4,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "marker_scroll_treaty",
+   "ko": "조약·봉인 문서",
+   "era": "universal",
+   "category": "marker",
+   "fit": 300,
+   "file": "assets_civ/assets/marker_scroll_treaty.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    106,
+    297,
+    406,
+    488
+   ],
+   "size": [
+    300,
+    191
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    459
+   ],
+   "prompt": "a rolled parchment scroll with a red wax seal and a hanging silk ribbon, aged cream paper and dark wood ends",
+   "raw": "assets_civ/raw/marker_scroll_treaty.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 18.38,
+    "halo_ratio": 0.0,
+    "edge_bright": 67.5,
+    "soft_ratio": 0.0042,
+    "cover": 0.0991,
+    "corner_alpha": 0.0,
+    "key": [
+     250,
+     9,
+     247
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "marker_scroll_decree",
+   "ko": "칙령·키루스 실린더",
+   "era": "universal",
+   "category": "marker",
+   "fit": 300,
+   "file": "assets_civ/assets/marker_scroll_decree.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    146,
+    188,
+    367,
+    488
+   ],
+   "size": [
+    221,
+    300
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    476
+   ],
+   "prompt": "a small clay cylinder decree with cuneiform bands and a broken corner, resting on a dark stone base, terracotta clay",
+   "raw": "assets_civ/raw/marker_scroll_decree.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 17.77,
+    "halo_ratio": 0.0,
+    "edge_bright": 45.4,
+    "soft_ratio": 0.0035,
+    "cover": 0.1694,
+    "corner_alpha": 0.0,
+    "key": [
+     250,
+     3,
+     247
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "marker_harbor_port",
+   "ko": "항구·등대",
+   "era": "ancient",
+   "category": "marker",
+   "fit": 350,
+   "file": "assets_civ/assets/marker_harbor_port.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    121,
+    138,
+    391,
+    488
+   ],
+   "size": [
+    270,
+    350
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    484
+   ],
+   "prompt": "a miniature ancient Mediterranean harbour: a stone quay with mooring rings, a tall lighthouse tower with a fire brazier on top, and a small moored boat",
+   "raw": "assets_civ/raw/marker_harbor_port.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 15.21,
+    "halo_ratio": 0.0,
+    "edge_bright": 55.4,
+    "soft_ratio": 0.0046,
+    "cover": 0.1989,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     3,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "city_ancient_levant",
+   "ko": "레반트 성벽 도시",
+   "era": "ancient",
+   "category": "city",
+   "fit": 452,
+   "file": "assets_civ/assets/city_ancient_levant.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    30,
+    42,
+    482,
+    488
+   ],
+   "size": [
+    452,
+    446
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    484
+   ],
+   "prompt": "a miniature walled Levantine hill city: pale limestone walls with square towers, clustered flat-roofed stone houses and a small citadel, olive tree at the gate",
+   "raw": "assets_civ/raw/city_ancient_levant.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 10.81,
+    "halo_ratio": 0.0,
+    "edge_bright": 102.3,
+    "soft_ratio": 0.0073,
+    "cover": 0.5664,
+    "corner_alpha": 0.0,
+    "key": [
+     246,
+     3,
+     245
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "city_mesopotamia_ziggurat",
+   "ko": "메소포타미아 지구라트 도시",
+   "era": "ancient",
+   "category": "city",
+   "fit": 452,
+   "file": "assets_civ/assets/city_mesopotamia_ziggurat.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    30,
+    91,
+    482,
+    488
+   ],
+   "size": [
+    452,
+    397
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    464
+   ],
+   "prompt": "a miniature Mesopotamian mudbrick city with a great stepped ziggurat of blue-glazed brick and a vaulted Ishtar-style gate, flat roofs and palm trees",
+   "raw": "assets_civ/raw/city_mesopotamia_ziggurat.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 14.57,
+    "halo_ratio": 0.0,
+    "edge_bright": 95.2,
+    "soft_ratio": 0.0073,
+    "cover": 0.3975,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     2,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "city_egypt_pyramid",
+   "ko": "이집트 피라미드 도시",
+   "era": "ancient",
+   "category": "city",
+   "fit": 452,
+   "file": "assets_civ/assets/city_egypt_pyramid.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    30,
+    53,
+    482,
+    488
+   ],
+   "size": [
+    452,
+    435
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    478
+   ],
+   "prompt": "a miniature Nile city with two limestone pyramids, a tall obelisk and a low temple with pylon gate beside a strip of river reeds",
+   "raw": "assets_civ/raw/city_egypt_pyramid.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 13.36,
+    "halo_ratio": 0.0,
+    "edge_bright": 91.2,
+    "soft_ratio": 0.0077,
+    "cover": 0.503,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     3,
+     251
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "city_classical_rome",
+   "ko": "로마 고전 도시",
+   "era": "ancient",
+   "category": "city",
+   "fit": 452,
+   "file": "assets_civ/assets/city_classical_rome.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    30,
+    107,
+    482,
+    488
+   ],
+   "size": [
+    452,
+    381
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    478
+   ],
+   "prompt": "a miniature Greco-Roman city: a colonnaded forum temple with a red tiled roof, a curved amphitheatre and a short arcade of aqueduct arches",
+   "raw": "assets_civ/raw/city_classical_rome.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 16.63,
+    "halo_ratio": 0.0,
+    "edge_bright": 103.9,
+    "soft_ratio": 0.0073,
+    "cover": 0.458,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     2,
+     251
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_army_medieval",
+   "ko": "중세 기사·할버드병",
+   "era": "medieval",
+   "category": "military",
+   "fit": 404,
+   "file": "assets_civ/assets/unit_army_medieval.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    97,
+    84,
+    415,
+    488
+   ],
+   "size": [
+    318,
+    404
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    438
+   ],
+   "prompt": "a medieval European knight on foot in plate armour with a heater shield and a halberd, a surcoat with a red cross, warm steel and gold",
+   "raw": "assets_civ/raw/unit_army_medieval.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 28.26,
+    "halo_ratio": 0.0,
+    "edge_bright": 36.4,
+    "soft_ratio": 0.0095,
+    "cover": 0.223,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     3,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_settler_wagon",
+   "ko": "개척자 마차",
+   "era": "medieval",
+   "category": "civilian",
+   "fit": 412,
+   "file": "assets_civ/assets/unit_settler_wagon.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    55,
+    76,
+    457,
+    488
+   ],
+   "size": [
+    402,
+    412
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    451
+   ],
+   "prompt": "a pioneer covered wagon with a cream canvas bonnet drawn by two oxen, a crate and a barrel strapped to the side, weathered wood and brass",
+   "raw": "assets_civ/raw/unit_settler_wagon.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 19.49,
+    "halo_ratio": 0.0,
+    "edge_bright": 82.1,
+    "soft_ratio": 0.0089,
+    "cover": 0.3372,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     3,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_army_hussar",
+   "ko": "폴란드 후사르",
+   "era": "medieval",
+   "category": "military",
+   "fit": 404,
+   "file": "assets_civ/assets/unit_army_hussar.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    88,
+    84,
+    424,
+    488
+   ],
+   "size": [
+    336,
+    404
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    444
+   ],
+   "prompt": "a Polish winged hussar cavalryman on a barded horse with leopard pelt, a long lance with a pennant and feathered wings on his back, crimson and gold armour",
+   "raw": "assets_civ/raw/unit_army_hussar.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 20.69,
+    "halo_ratio": 0.0,
+    "edge_bright": 79.0,
+    "soft_ratio": 0.0137,
+    "cover": 0.1992,
+    "corner_alpha": 0.0,
+    "key": [
+     249,
+     3,
+     248
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_ship_caravel",
+   "ko": "캐러벨 탐험선",
+   "era": "medieval",
+   "category": "naval_trade",
+   "fit": 450,
+   "file": "assets_civ/assets/unit_ship_caravel.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    40,
+    38,
+    473,
+    488
+   ],
+   "size": [
+    433,
+    450
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    482
+   ],
+   "prompt": "a Renaissance caravel with three masts, a large square mainsail and lateen sails, a raised stern castle, coiled ropes and a small pennant, warm oak and cream sails",
+   "raw": "assets_civ/raw/unit_ship_caravel.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 26.72,
+    "halo_ratio": 0.0,
+    "edge_bright": 67.8,
+    "soft_ratio": 0.0203,
+    "cover": 0.3506,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     3,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "city_medieval_castle",
+   "ko": "중세 성",
+   "era": "medieval",
+   "category": "city",
+   "fit": 452,
+   "file": "assets_civ/assets/city_medieval_castle.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    67,
+    36,
+    445,
+    488
+   ],
+   "size": [
+    378,
+    452
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    480
+   ],
+   "prompt": "a miniature medieval European castle: a tall stone keep with crenellations, curtain walls with round towers, a gatehouse and two hanging banners",
+   "raw": "assets_civ/raw/city_medieval_castle.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 8.66,
+    "halo_ratio": 0.0,
+    "edge_bright": 128.2,
+    "soft_ratio": 0.0076,
+    "cover": 0.3746,
+    "corner_alpha": 0.0,
+    "key": [
+     250,
+     3,
+     248
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "marker_cathedral_gothic",
+   "ko": "고딕 성당",
+   "era": "medieval",
+   "category": "marker",
+   "fit": 340,
+   "file": "assets_civ/assets/marker_cathedral_gothic.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    126,
+    148,
+    385,
+    488
+   ],
+   "size": [
+    259,
+    340
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    479
+   ],
+   "prompt": "a miniature gothic cathedral with two tall spires, a rose window and flying buttresses, pale stone with warm gold window light",
+   "raw": "assets_civ/raw/marker_cathedral_gothic.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 13.07,
+    "halo_ratio": 0.0,
+    "edge_bright": 101.5,
+    "soft_ratio": 0.0071,
+    "cover": 0.1928,
+    "corner_alpha": 0.0,
+    "key": [
+     249,
+     3,
+     246
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_army_modern",
+   "ko": "현대 기갑부대",
+   "era": "modern",
+   "category": "military",
+   "fit": 420,
+   "file": "assets_civ/assets/unit_army_modern.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    46,
+    103,
+    466,
+    488
+   ],
+   "size": [
+    420,
+    385
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    455
+   ],
+   "prompt": "a modern main battle tank in desert camouflage with two infantry soldiers in helmets and body armour walking beside it, stowed packs and an antenna",
+   "raw": "assets_civ/raw/unit_army_modern.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 16.11,
+    "halo_ratio": 0.0,
+    "edge_bright": 93.6,
+    "soft_ratio": 0.0076,
+    "cover": 0.3127,
+    "corner_alpha": 0.0,
+    "key": [
+     249,
+     3,
+     248
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_army_ww2",
+   "ko": "20세기 보병",
+   "era": "modern",
+   "category": "military",
+   "fit": 396,
+   "file": "assets_civ/assets/unit_army_ww2.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    96,
+    92,
+    415,
+    488
+   ],
+   "size": [
+    319,
+    396
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    485
+   ],
+   "prompt": "two 1940s infantry soldiers in greatcoats and steel helmets with bolt-action rifles, a small rolled pack and a light machine-gun tripod, desaturated olive and khaki",
+   "raw": "assets_civ/raw/unit_army_ww2.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 13.34,
+    "halo_ratio": 0.0,
+    "edge_bright": 124.5,
+    "soft_ratio": 0.0065,
+    "cover": 0.3181,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     3,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_air_fighter",
+   "ko": "현대 전투기 편대",
+   "era": "modern",
+   "category": "military",
+   "fit": 460,
+   "file": "assets_civ/assets/unit_air_fighter.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    60,
+    28,
+    451,
+    488
+   ],
+   "size": [
+    391,
+    460
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    473
+   ],
+   "prompt": "a formation of two modern stealth fighter jets in grey low-visibility paint, swept delta wings and twin tail fins, flying as a pair",
+   "raw": "assets_civ/raw/unit_air_fighter.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 26.4,
+    "halo_ratio": 0.0,
+    "edge_bright": 69.1,
+    "soft_ratio": 0.0091,
+    "cover": 0.3783,
+    "corner_alpha": 0.0,
+    "key": [
+     252,
+     3,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_ship_carrier",
+   "ko": "항공모함",
+   "era": "modern",
+   "category": "naval_trade",
+   "fit": 470,
+   "file": "assets_civ/assets/unit_ship_carrier.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    45,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    443
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    474
+   ],
+   "prompt": "a modern aircraft carrier with a flat angled flight deck, an island superstructure and two parked jet fighters, haze-grey hull",
+   "raw": "assets_civ/raw/unit_ship_carrier.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 17.99,
+    "halo_ratio": 0.0,
+    "edge_bright": 129.6,
+    "soft_ratio": 0.0076,
+    "cover": 0.4648,
+    "corner_alpha": 0.0,
+    "key": [
+     250,
+     3,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_ship_container",
+   "ko": "컨테이너 화물선",
+   "era": "modern",
+   "category": "naval_trade",
+   "fit": 470,
+   "file": "assets_civ/assets/unit_ship_container.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    77,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    411
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    480
+   ],
+   "prompt": "a modern container cargo ship loaded with neat stacks of red, blue, green and orange shipping containers and a white bridge tower",
+   "raw": "assets_civ/raw/unit_ship_container.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 19.23,
+    "halo_ratio": 0.0,
+    "edge_bright": 107.6,
+    "soft_ratio": 0.0064,
+    "cover": 0.3574,
+    "corner_alpha": 0.0,
+    "key": [
+     252,
+     4,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_refugee_column",
+   "ko": "난민 행렬",
+   "era": "modern",
+   "category": "civilian",
+   "fit": 404,
+   "file": "assets_civ/assets/unit_refugee_column.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    54,
+    144,
+    458,
+    488
+   ],
+   "size": [
+    404,
+    344
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    449
+   ],
+   "prompt": "a column of 1940s refugees on the move: a woman with a suitcase, an old man with a bundle, a child, and a handcart piled with household goods, grey-brown wool coats and worn boots",
+   "raw": "assets_civ/raw/unit_refugee_column.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 8.09,
+    "halo_ratio": 0.0,
+    "edge_bright": 162.3,
+    "soft_ratio": 0.0083,
+    "cover": 0.3096,
+    "corner_alpha": 0.0,
+    "key": [
+     250,
+     3,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "marker_border_checkpoint",
+   "ko": "국경 검문소",
+   "era": "modern",
+   "category": "marker",
+   "fit": 340,
+   "file": "assets_civ/assets/marker_border_checkpoint.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    88,
+    148,
+    424,
+    488
+   ],
+   "size": [
+    336,
+    340
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    480
+   ],
+   "prompt": "a miniature modern border checkpoint: a striped barrier gate beside a small concrete guard booth with a watchtower and a coil of razor wire",
+   "raw": "assets_civ/raw/marker_border_checkpoint.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 23.4,
+    "halo_ratio": 0.0,
+    "edge_bright": 60.1,
+    "soft_ratio": 0.0103,
+    "cover": 0.242,
+    "corner_alpha": 0.0,
+    "key": [
+     252,
+     3,
+     251
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "city_modern_skyline",
+   "ko": "현대 스카이라인",
+   "era": "modern",
+   "category": "city",
+   "fit": 452,
+   "file": "assets_civ/assets/city_modern_skyline.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    80,
+    36,
+    432,
+    488
+   ],
+   "size": [
+    352,
+    452
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    485
+   ],
+   "prompt": "a miniature modern metropolis of glass skyscrapers with a tapered tower, rooftop gardens and a lit plaza, cool glass with warm window light",
+   "raw": "assets_civ/raw/city_modern_skyline.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 12.34,
+    "halo_ratio": 0.0,
+    "edge_bright": 82.0,
+    "soft_ratio": 0.0066,
+    "cover": 0.3658,
+    "corner_alpha": 0.0,
+    "key": [
+     248,
+     3,
+     239
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "marker_radar_defense",
+   "ko": "방공 레이더",
+   "era": "modern",
+   "category": "marker",
+   "fit": 330,
+   "file": "assets_civ/assets/marker_radar_defense.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    94,
+    158,
+    417,
+    488
+   ],
+   "size": [
+    323,
+    330
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    476
+   ],
+   "prompt": "a miniature air-defence site: a rotating radar dish on a truck bed beside a boxy missile launcher raised at an angle, military green and grey",
+   "raw": "assets_civ/raw/marker_radar_defense.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 18.14,
+    "halo_ratio": 0.0,
+    "edge_bright": 78.1,
+    "soft_ratio": 0.0068,
+    "cover": 0.2347,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     4,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_future_drone",
+   "ko": "자율 드론 편대",
+   "era": "future",
+   "category": "military",
+   "fit": 420,
+   "file": "assets_civ/assets/unit_future_drone.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    46,
+    95,
+    466,
+    488
+   ],
+   "size": [
+    420,
+    393
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    478
+   ],
+   "prompt": "a miniature swarm of autonomous tactical quadcopter drones, one larger command drone and three smaller ones in formation, gunmetal and glowing cyan accents",
+   "raw": "assets_civ/raw/unit_future_drone.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 25.39,
+    "halo_ratio": 0.0,
+    "edge_bright": 63.1,
+    "soft_ratio": 0.0158,
+    "cover": 0.2612,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     4,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_future_satellite",
+   "ko": "정찰 위성",
+   "era": "future",
+   "category": "military",
+   "fit": 440,
+   "file": "assets_civ/assets/unit_future_satellite.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    36,
+    161,
+    476,
+    488
+   ],
+   "size": [
+    440,
+    327
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    457
+   ],
+   "prompt": "a miniature orbital reconnaissance satellite with two gold solar-panel wings, a white cylindrical body and a dish antenna, slight orbital tilt",
+   "raw": "assets_civ/raw/unit_future_satellite.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 29.17,
+    "halo_ratio": 0.0,
+    "edge_bright": 40.8,
+    "soft_ratio": 0.008,
+    "cover": 0.2629,
+    "corner_alpha": 0.0,
+    "key": [
+     252,
+     4,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "marker_spaceport_rocket",
+   "ko": "우주발사대",
+   "era": "future",
+   "category": "marker",
+   "fit": 420,
+   "file": "assets_civ/assets/marker_spaceport_rocket.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    96,
+    68,
+    417,
+    488
+   ],
+   "size": [
+    321,
+    420
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    480
+   ],
+   "prompt": "a miniature rocket launch pad: a tall white launch vehicle on a flame trench with a steel service gantry and a small fuel tank, warm floodlights",
+   "raw": "assets_civ/raw/marker_spaceport_rocket.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 20.89,
+    "halo_ratio": 0.0,
+    "edge_bright": 48.5,
+    "soft_ratio": 0.0084,
+    "cover": 0.2758,
+    "corner_alpha": 0.0,
+    "key": [
+     252,
+     4,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "marker_datacenter_node",
+   "ko": "AI 데이터센터",
+   "era": "future",
+   "category": "marker",
+   "fit": 330,
+   "file": "assets_civ/assets/marker_datacenter_node.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    108,
+    158,
+    405,
+    488
+   ],
+   "size": [
+    297,
+    330
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    473
+   ],
+   "prompt": "a miniature data-centre node: a dark stack of server racks with glowing cyan and amber indicator lights and a coil of thick cable, in a low tech crate",
+   "raw": "assets_civ/raw/marker_datacenter_node.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 24.07,
+    "halo_ratio": 0.0,
+    "edge_bright": 38.6,
+    "soft_ratio": 0.0043,
+    "cover": 0.2748,
+    "corner_alpha": 0.0,
+    "key": [
+     252,
+     3,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_future_colonist",
+   "ko": "미래 개척자",
+   "era": "future",
+   "category": "civilian",
+   "fit": 400,
+   "file": "assets_civ/assets/unit_future_colonist.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    84,
+    88,
+    429,
+    488
+   ],
+   "size": [
+    345,
+    400
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    478
+   ],
+   "prompt": "two futuristic colonists in soft white pressure suits with clear helmets carrying a supply crate and a seed canister, warm gold visor glow",
+   "raw": "assets_civ/raw/unit_future_colonist.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 9.39,
+    "halo_ratio": 0.0,
+    "edge_bright": 101.0,
+    "soft_ratio": 0.0095,
+    "cover": 0.3252,
+    "corner_alpha": 0.0,
+    "key": [
+     252,
+     4,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_ship_future_freighter",
+   "ko": "미래 자율 화물선",
+   "era": "future",
+   "category": "naval_trade",
+   "fit": 460,
+   "file": "assets_civ/assets/unit_ship_future_freighter.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    26,
+    121,
+    486,
+    488
+   ],
+   "size": [
+    460,
+    367
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    485
+   ],
+   "prompt": "a sleek autonomous cargo freighter with a flat deck of sealed modular containers, a solar-sail wing on the stern and glowing cyan running lights",
+   "raw": "assets_civ/raw/unit_ship_future_freighter.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 13.52,
+    "halo_ratio": 0.0,
+    "edge_bright": 98.6,
+    "soft_ratio": 0.0064,
+    "cover": 0.2993,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     3,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "city_future_arcology",
+   "ko": "미래 아콜로지",
+   "era": "future",
+   "category": "city",
+   "fit": 452,
+   "file": "assets_civ/assets/city_future_arcology.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    39,
+    36,
+    473,
+    488
+   ],
+   "size": [
+    434,
+    452
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    483
+   ],
+   "prompt": "a miniature futuristic arcology city: a sleek spiral spire city inside a transparent eco-dome with terraced gardens and a ring transit line, white ceramic and warm gold with cyan light",
+   "raw": "assets_civ/raw/city_future_arcology.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 18.16,
+    "halo_ratio": 0.0,
+    "edge_bright": 117.4,
+    "soft_ratio": 0.0058,
+    "cover": 0.5766,
+    "corner_alpha": 0.0,
+    "key": [
+     250,
+     4,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_future_mech",
+   "ko": "미래 워커",
+   "era": "future",
+   "category": "military",
+   "fit": 430,
+   "file": "assets_civ/assets/unit_future_mech.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    124,
+    58,
+    389,
+    488
+   ],
+   "size": [
+    265,
+    430
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    472
+   ],
+   "prompt": "a miniature bipedal walker mech with heavy armoured legs, a compact cockpit and shoulder-mounted cannon, sand-grey armour with amber lights",
+   "raw": "assets_civ/raw/unit_future_mech.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 19.93,
+    "halo_ratio": 0.0,
+    "edge_bright": 80.2,
+    "soft_ratio": 0.0084,
+    "cover": 0.2616,
+    "corner_alpha": 0.0,
+    "key": [
+     252,
+     3,
+     251
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "fx_siege_fire_smoke",
+   "ko": "공성 화재·연기",
+   "era": "universal",
+   "category": "fx",
+   "fit": 360,
+   "file": "assets_civ/assets/fx_siege_fire_smoke.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    124,
+    128,
+    389,
+    488
+   ],
+   "size": [
+    265,
+    360
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    485
+   ],
+   "prompt": "a stylized tabletop fire effect: several chunky orange-and-gold flames with a curling grey-brown smoke plume rising, matte painted toy-like look",
+   "raw": "assets_civ/raw/fx_siege_fire_smoke.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 20.23,
+    "halo_ratio": 0.0,
+    "edge_bright": 57.5,
+    "soft_ratio": 0.0054,
+    "cover": 0.2257,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     4,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "fx_clash_explosion",
+   "ko": "교전 폭발",
+   "era": "universal",
+   "category": "fx",
+   "fit": 340,
+   "file": "assets_civ/assets/fx_clash_explosion.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    86,
+    183,
+    426,
+    488
+   ],
+   "size": [
+    340,
+    305
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    483
+   ],
+   "prompt": "a stylized circular battle impact burst: a chunky warm gold and amber starburst with a small dust ring, matte painted toy-like look",
+   "raw": "assets_civ/raw/fx_clash_explosion.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 7.38,
+    "halo_ratio": 0.0,
+    "edge_bright": 94.0,
+    "soft_ratio": 0.0065,
+    "cover": 0.2655,
+    "corner_alpha": 0.0,
+    "key": [
+     252,
+     4,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "fx_gold_route_node",
+   "ko": "무역 거점",
+   "era": "universal",
+   "category": "fx",
+   "fit": 320,
+   "file": "assets_civ/assets/fx_gold_route_node.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    96,
+    240,
+    416,
+    488
+   ],
+   "size": [
+    320,
+    248
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    484
+   ],
+   "prompt": "a small trade node: a neat stack of gold coins, a small open spice chest and two rolled silk bolts, warm gold and deep red",
+   "raw": "assets_civ/raw/fx_gold_route_node.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 18.13,
+    "halo_ratio": 0.0,
+    "edge_bright": 57.4,
+    "soft_ratio": 0.0042,
+    "cover": 0.2086,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     3,
+     251
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "fx_cyber_route_node",
+   "ko": "데이터 거점",
+   "era": "future",
+   "category": "fx",
+   "fit": 320,
+   "file": "assets_civ/assets/fx_cyber_route_node.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    96,
+    170,
+    416,
+    488
+   ],
+   "size": [
+    320,
+    318
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    478
+   ],
+   "prompt": "a small futuristic network node: a glass cube over a glowing cyan circuit plate with amber light dots, matte toy-like look",
+   "raw": "assets_civ/raw/fx_cyber_route_node.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 16.5,
+    "halo_ratio": 0.0,
+    "edge_bright": 151.8,
+    "soft_ratio": 0.0059,
+    "cover": 0.2289,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     4,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "prop_olive_palm_cluster",
+   "ko": "팔레스타인 수목",
+   "era": "universal",
+   "category": "fx",
+   "fit": 340,
+   "file": "assets_civ/assets/prop_olive_palm_cluster.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    86,
+    168,
+    426,
+    488
+   ],
+   "size": [
+    340,
+    320
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    486
+   ],
+   "prompt": "a miniature cluster of two date palms and one gnarled olive tree with a small rock, matte painted tabletop terrain piece",
+   "raw": "assets_civ/raw/prop_olive_palm_cluster.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 23.66,
+    "halo_ratio": 0.0,
+    "edge_bright": 74.8,
+    "soft_ratio": 0.0213,
+    "cover": 0.2303,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     3,
+     251
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "prop_mountain_pass",
+   "ko": "산길 관문",
+   "era": "universal",
+   "category": "fx",
+   "fit": 340,
+   "file": "assets_civ/assets/prop_mountain_pass.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    120,
+    148,
+    391,
+    488
+   ],
+   "size": [
+    271,
+    340
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    480
+   ],
+   "prompt": "a miniature rocky mountain pass: two weathered stone cliff faces with a narrow stair path and a small wooden watchtower on the ridge",
+   "raw": "assets_civ/raw/prop_mountain_pass.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 19.44,
+    "halo_ratio": 0.0,
+    "edge_bright": 60.3,
+    "soft_ratio": 0.0055,
+    "cover": 0.2158,
+    "corner_alpha": 0.0,
+    "key": [
+     252,
+     3,
+     251
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "prop_ruins_columns",
+   "ko": "폐허 기둥",
+   "era": "universal",
+   "category": "fx",
+   "fit": 320,
+   "file": "assets_civ/assets/prop_ruins_columns.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    131,
+    168,
+    381,
+    488
+   ],
+   "size": [
+    250,
+    320
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    482
+   ],
+   "prompt": "a miniature ruin of three broken classical columns with fallen capitals and rubble, dust-grey marble with warm sand",
+   "raw": "assets_civ/raw/prop_ruins_columns.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 9.24,
+    "halo_ratio": 0.0,
+    "edge_bright": 119.0,
+    "soft_ratio": 0.0049,
+    "cover": 0.1716,
+    "corner_alpha": 0.0,
+    "key": [
+     251,
+     3,
+     240
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "prop_obelisk_altar",
+   "ko": "오벨리스크·제단",
+   "era": "universal",
+   "category": "fx",
+   "fit": 330,
+   "file": "assets_civ/assets/prop_obelisk_altar.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    114,
+    158,
+    397,
+    488
+   ],
+   "size": [
+    283,
+    330
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    473
+   ],
+   "prompt": "a miniature ancient stone altar with a carved bull relief beside a slender sandstone obelisk with a gold cap",
+   "raw": "assets_civ/raw/prop_obelisk_altar.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted here)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": 21.99,
+    "halo_ratio": 0.0,
+    "edge_bright": 21.5,
+    "soft_ratio": 0.0053,
+    "cover": 0.1835,
+    "corner_alpha": 0.0,
+    "key": [
+     250,
+     3,
+     244
+    ],
+    "halo_ok": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,282 @@
+{
+  "schema": "flipcut-scenario-index/1.0",
+  "playlist": "biblical",
+  "channel": "@globeflipx",
+  "count": 12,
+  "banks": {
+    "units": "assets_docu/manifest.json (60)",
+    "places": "geo_bank/bible/places.json (175)",
+    "routes": "geo_bank/bible/routes.json (6)",
+    "territories": "data/bible/index.json (11)",
+    "facts": "fact_bank/biblical_facts.json (42 facts / 6 episodes)",
+    "audio": "audio_bank/manifest.json (4 beds · 6 sfx)",
+    "presets": "playlist_presets.json#playlists.biblical",
+    "scripture": "_scripture_cache.json (111 refs, KJV)"
+  },
+  "episodes": [
+    {
+      "episode_id": "01_patriarchs_canaan",
+      "order": 1,
+      "title_en": "PATRIARCHS — THE ROAD INTO CANAAN",
+      "title_ko": "족장들 — 가나안으로 들어간 길",
+      "era_span": "2091 – 1800 BC",
+      "cuts": 7,
+      "routes": [],
+      "territories": [],
+      "audio_bed": "bib_desert_wind_16",
+      "rail_preset": "patriarchs",
+      "plates": [
+        "bible_s1_z8",
+        "bible_s2_z7"
+      ],
+      "fact_refs": 2,
+      "fact_backed_cuts": 2,
+      "scripture_refs": 12,
+      "file": "01_patriarchs_canaan.json"
+    },
+    {
+      "episode_id": "02_exodus_wilderness",
+      "order": 2,
+      "title_en": "EXODUS — OUT OF EGYPT",
+      "title_ko": "출애굽 — 이집트에서 나오다",
+      "era_span": "1446 – 1208 BC",
+      "cuts": 7,
+      "routes": [
+        "exodus"
+      ],
+      "territories": [],
+      "audio_bed": "bib_march_dust_96",
+      "rail_preset": "exodus_conquest",
+      "plates": [
+        "bible_s2_z7"
+      ],
+      "fact_refs": 8,
+      "fact_backed_cuts": 6,
+      "scripture_refs": 12,
+      "file": "02_exodus_wilderness.json"
+    },
+    {
+      "episode_id": "03_conquest_jericho",
+      "order": 3,
+      "title_en": "CONQUEST — JERICHO AND THE LAND",
+      "title_ko": "정복 — 여리고와 그 땅",
+      "era_span": "1400 – 1200 BC",
+      "cuts": 7,
+      "routes": [],
+      "territories": [],
+      "audio_bed": "bib_march_dust_96",
+      "rail_preset": "exodus_conquest",
+      "plates": [
+        "bible_s1_z8"
+      ],
+      "fact_refs": 2,
+      "fact_backed_cuts": 1,
+      "scripture_refs": 11,
+      "file": "03_conquest_jericho.json"
+    },
+    {
+      "episode_id": "04_david_united_kingdom",
+      "order": 4,
+      "title_en": "THE UNITED KINGDOM — SAUL, DAVID, SOLOMON",
+      "title_ko": "통일왕국 — 사울·다윗·솔로몬",
+      "era_span": "1030 – 930 BC",
+      "cuts": 7,
+      "routes": [],
+      "territories": [
+        "israel_950"
+      ],
+      "audio_bed": "bib_lyre_dorian_72",
+      "rail_preset": "united_monarchy",
+      "plates": [
+        "bible_s1_z8"
+      ],
+      "fact_refs": 7,
+      "fact_backed_cuts": 7,
+      "scripture_refs": 10,
+      "file": "04_david_united_kingdom.json"
+    },
+    {
+      "episode_id": "05_divided_kingdom_fall",
+      "order": 5,
+      "title_en": "THE DIVIDED KINGDOM — FALL OF SAMARIA AND JUDAH",
+      "title_ko": "분단왕국 — 사마리아와 유다의 몰락",
+      "era_span": "930 – 586 BC",
+      "cuts": 8,
+      "routes": [],
+      "territories": [
+        "israel_900",
+        "judah_900",
+        "assyria_722",
+        "babylon_586"
+      ],
+      "audio_bed": "bib_march_dust_96",
+      "rail_preset": "divided_kingdom",
+      "plates": [
+        "bible_s1_z8",
+        "bible_s2_z7"
+      ],
+      "fact_refs": 6,
+      "fact_backed_cuts": 6,
+      "scripture_refs": 10,
+      "file": "05_divided_kingdom_fall.json"
+    },
+    {
+      "episode_id": "06_five_empires_v3_1",
+      "order": 6,
+      "title_en": "ONE CITY, FIVE EMPIRES",
+      "title_ko": "성경 속 5대 제국 — 한 도시, 다섯 제국",
+      "era_span": "722 BC – AD 70",
+      "cuts": 8,
+      "routes": [],
+      "territories": [
+        "egypt_1400",
+        "israel_900",
+        "judah_900",
+        "assyria_722",
+        "babylon_586",
+        "persia_539",
+        "macedon_332",
+        "rome_70"
+      ],
+      "audio_bed": "bib_temple_sub_60",
+      "rail_preset": "second_temple",
+      "plates": [
+        "bible_s2_z7"
+      ],
+      "fact_refs": 8,
+      "fact_backed_cuts": 7,
+      "scripture_refs": 6,
+      "file": "06_five_empires_v3_1.json"
+    },
+    {
+      "episode_id": "07_exile_return_ezra_nehemiah",
+      "order": 7,
+      "title_en": "THE RETURN — EZRA AND NEHEMIAH",
+      "title_ko": "귀환 — 에스라와 느헤미야",
+      "era_span": "539 – 445 BC",
+      "cuts": 6,
+      "routes": [],
+      "territories": [
+        "persia_539"
+      ],
+      "audio_bed": "bib_desert_wind_16",
+      "rail_preset": "exile_return",
+      "plates": [
+        "bible_s1_z8",
+        "bible_s2_z7"
+      ],
+      "fact_refs": 4,
+      "fact_backed_cuts": 4,
+      "scripture_refs": 9,
+      "file": "07_exile_return_ezra_nehemiah.json"
+    },
+    {
+      "episode_id": "08_jesus_galilee_ministry",
+      "order": 8,
+      "title_en": "GALILEE — THE MINISTRY OF JESUS",
+      "title_ko": "갈릴리 — 예수의 공생애",
+      "era_span": "AD 27 – 33",
+      "cuts": 7,
+      "routes": [],
+      "territories": [],
+      "audio_bed": "bib_lyre_dorian_72",
+      "rail_preset": "second_temple",
+      "plates": [
+        "bible_s1_z8"
+      ],
+      "fact_refs": 8,
+      "fact_backed_cuts": 5,
+      "scripture_refs": 14,
+      "file": "08_jesus_galilee_ministry.json"
+    },
+    {
+      "episode_id": "09_paul_1st_2nd_journeys",
+      "order": 9,
+      "title_en": "THE FIRST JOURNEYS — ANTIOCH TO CORINTH",
+      "title_ko": "1·2차 전도여행 — 안디옥에서 고린도까지",
+      "era_span": "AD 47 – 52",
+      "cuts": 7,
+      "routes": [
+        "paul_1",
+        "paul_2"
+      ],
+      "territories": [],
+      "audio_bed": "bib_lyre_dorian_72",
+      "rail_preset": "second_temple",
+      "plates": [
+        "bible_med_z8"
+      ],
+      "fact_refs": 4,
+      "fact_backed_cuts": 6,
+      "scripture_refs": 11,
+      "file": "09_paul_1st_2nd_journeys.json"
+    },
+    {
+      "episode_id": "10_paul_3rd_to_rome",
+      "order": 10,
+      "title_en": "THE LAST VOYAGE — EPHESUS TO ROME",
+      "title_ko": "마지막 항해 — 에베소에서 로마까지",
+      "era_span": "AD 52 – 61",
+      "cuts": 8,
+      "routes": [
+        "paul_3",
+        "paul_rome"
+      ],
+      "territories": [],
+      "audio_bed": "bib_desert_wind_16",
+      "rail_preset": "second_temple",
+      "plates": [
+        "bible_med_z8",
+        "bible_west_z8"
+      ],
+      "fact_refs": 3,
+      "fact_backed_cuts": 8,
+      "scripture_refs": 11,
+      "file": "10_paul_3rd_to_rome.json"
+    },
+    {
+      "episode_id": "11_ad70_fall_of_jerusalem",
+      "order": 11,
+      "title_en": "AD 70 — THE TEMPLE FALLS",
+      "title_ko": "AD 70 — 성전이 무너지다",
+      "era_span": "AD 66 – 70",
+      "cuts": 6,
+      "routes": [],
+      "territories": [
+        "rome_70"
+      ],
+      "audio_bed": "bib_temple_sub_60",
+      "rail_preset": "second_temple",
+      "plates": [
+        "bible_s1_z8",
+        "bible_s2_z7",
+        "bible_west_z8"
+      ],
+      "fact_refs": 3,
+      "fact_backed_cuts": 5,
+      "scripture_refs": 5,
+      "file": "11_ad70_fall_of_jerusalem.json"
+    },
+    {
+      "episode_id": "12_revelation_seven_churches",
+      "order": 12,
+      "title_en": "SEVEN CHURCHES — LETTERS TO ASIA",
+      "title_ko": "일곱 교회 — 아시아로 간 편지",
+      "era_span": "AD 69 – 95",
+      "cuts": 7,
+      "routes": [
+        "rev7"
+      ],
+      "territories": [],
+      "audio_bed": "bib_temple_sub_60",
+      "rail_preset": "revelation",
+      "plates": [
+        "bible_med_z8"
+      ],
+      "fact_refs": 4,
+      "fact_backed_cuts": 7,
+      "scripture_refs": 7,
+      "file": "12_revelation_seven_churches.json"
+    }
+  ]
+}

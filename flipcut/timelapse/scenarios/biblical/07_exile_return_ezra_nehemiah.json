@@ -1,0 +1,469 @@
+{
+  "schema": "flipcut-scenario/1.0",
+  "episode_id": "07_exile_return_ezra_nehemiah",
+  "order": 7,
+  "playlist": "biblical",
+  "channel": "@globeflipx",
+  "title_en": "THE RETURN — EZRA AND NEHEMIAH",
+  "title_ko": "귀환 — 에스라와 느헤미야",
+  "logline_ko": "키루스가 문을 열고, 유배민이 돌아와 성전을 다시 놓고, 느헤미야가 오십이 일 만에 성벽을 닫는다.",
+  "era_span": {
+    "start_year": -539,
+    "end_year": -445,
+    "label_en": "539 – 445 BC",
+    "label_ko": "BC 539~445",
+    "status": "consensus",
+    "basis_ko": "바빌론 함락 BC 539는 사료로 확인되고, 느헤미야의 성벽 완공(아닥사스다 20년)은 BC 445년으로 계산이 모인다. 에스라 연대(458/428)만 논쟁."
+  },
+  "audio_bed": "bib_desert_wind_16",
+  "sfx_palette": [
+    "bib_scroll",
+    "bib_stone_stamp",
+    "bib_crowd"
+  ],
+  "preset": {
+    "file": "playlist_presets.json",
+    "key": "playlists.biblical",
+    "rail_preset": "exile_return",
+    "stage": "S2",
+    "plate": "bible_s2_z7",
+    "grading": "warm_sand_teal_satellite"
+  },
+  "fact_episodes": [
+    "five_empires",
+    "united_monarchy"
+  ],
+  "territories": [
+    "persia_539"
+  ],
+  "routes": [],
+  "cuts": [
+    {
+      "n": 1,
+      "title": "BABYLON OPENS",
+      "title_ko": "바빌론의 문이 열리다",
+      "year_label": "539 BC",
+      "year_num": -539,
+      "year_status": "attested",
+      "narration_1line": "Cyrus enters Babylon without a fight, and a clay cylinder records the policy.",
+      "narration_1line_ko": "키루스가 싸우지 않고 바빌론에 들어오고, 진흙 원통이 그 정책을 적어 둡니다.",
+      "subtitle_1line": "539 BC — BABYLON OPENS",
+      "subtitle_1line_ko": "BC 539, 바빌론의 문이 열리다",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "babylon_1",
+          "susa"
+        ],
+        "territory_keys": [
+          "persia_539"
+        ],
+        "label_en": "PERSIA",
+        "label_ko": "페르시아"
+      },
+      "pins": [
+        {
+          "place_key": "babylon_1",
+          "label_en": "BABYLON",
+          "role": "battle"
+        },
+        {
+          "place_key": "susa",
+          "label_en": "SUSA",
+          "role": "capital"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_persia_docu",
+          "place_key": "babylon_1",
+          "offset": [
+            0.72,
+            -0.5
+          ],
+          "h": 0.95
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s2_z7",
+        "stage": "S2",
+        "window": {
+          "lon0": 37.735,
+          "lon1": 49.6,
+          "top_lat": 40.818
+        },
+        "motion": "pan_east",
+        "note_ko": "바빌론에서 수산으로. 키루스 원통은 바빌론 함락 뒤 제작 — '인권 헌장' 표현 금지."
+      },
+      "fact_refs": [
+        "fe.persia539",
+        "fe.persia_opis"
+      ],
+      "scripture_refs": [
+        "Dan 5:30-31"
+      ],
+      "year_note_ko": "BC 539 (attested). 성안은 무혈, 그러나 오피스 전투·시파르 함락이 앞섰다."
+    },
+    {
+      "n": 2,
+      "title": "THE DECREE",
+      "title_ko": "칙령",
+      "year_label": "538 BC",
+      "year_num": -538,
+      "year_status": "consensus",
+      "narration_1line": "A decree sends the exiles home, and the temple vessels come back with them.",
+      "narration_1line_ko": "칙령이 유배민을 고향으로 보내고, 성전 기물이 그들과 함께 돌아옵니다.",
+      "subtitle_1line": "THE DECREE OF CYRUS",
+      "subtitle_1line_ko": "키루스의 칙령",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "babylon_1",
+          "jerusalem"
+        ],
+        "territory_keys": [],
+        "label_en": "BABYLON → JERUSALEM",
+        "label_ko": "바빌론 → 예루살렘"
+      },
+      "pins": [
+        {
+          "place_key": "babylon_1",
+          "label_en": "BABYLON",
+          "role": "origin"
+        },
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "arrival"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_camel_caravan_docu",
+          "place_key": "babylon_1",
+          "offset": [
+            -0.9,
+            -0.5
+          ],
+          "h": 0.95
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s2_z7",
+        "stage": "S2",
+        "window": {
+          "lon0": 33.783,
+          "lon1": 45.873,
+          "top_lat": 40.785
+        },
+        "motion": "pan_west",
+        "note_ko": "바빌론 → 예루살렘 서진. 900km 도보 행렬."
+      },
+      "fact_refs": [
+        "fe.persia539"
+      ],
+      "scripture_refs": [
+        "Ezra 1:1-4"
+      ],
+      "year_note_ko": "칙령은 키루스 원년(539/538). 유대인 귀환 서술은 에스라·요세푸스 쪽."
+    },
+    {
+      "n": 3,
+      "title": "THE SECOND FOUNDATION",
+      "title_ko": "두 번째 기초",
+      "year_label": "536 BC",
+      "year_num": -536,
+      "year_status": "reconstructed",
+      "narration_1line": "The foundation goes down, and the old men weep because it is smaller.",
+      "narration_1line_ko": "성전 기초가 놓이고, 나이 든 이들은 그것이 작다며 웁니다.",
+      "subtitle_1line": "THE FOUNDATION, AND THE WEEPING",
+      "subtitle_1line_ko": "기초를 놓는 날, 우는 사람들",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "jerusalem"
+        ],
+        "territory_keys": [
+          "persia_539"
+        ],
+        "label_en": "YEHUD",
+        "label_ko": "유다"
+      },
+      "pins": [
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "capital"
+        },
+        {
+          "place_key": "bethel_1",
+          "label_en": "BETHEL",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "landmark_temple_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            0.36,
+            -0.2
+          ],
+          "h": 0.95
+        },
+        {
+          "asset_id": "unit_builders_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            -0.55,
+            -0.48
+          ],
+          "h": 0.9
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.271,
+          "lon1": 38.204,
+          "top_lat": 36.218
+        },
+        "motion": "push_in",
+        "note_ko": "제2성전은 제1성전보다 작다 — 랜드마크 스케일을 낮추고 'smaller'를 자막에 둔다."
+      },
+      "fact_refs": [
+        "fe.babylon586",
+        "um.temple"
+      ],
+      "scripture_refs": [
+        "Ezra 3:10-13",
+        "Hag 2:3"
+      ],
+      "year_note_ko": "귀환 2년째(BC 536) — 계산값."
+    },
+    {
+      "n": 4,
+      "title": "EZRA READS",
+      "title_ko": "에스라가 읽다",
+      "year_label": "458 BC",
+      "year_num": -458,
+      "year_status": "debated",
+      "narration_1line": "Ezra comes from Susa with a scroll of the law and reads it aloud.",
+      "narration_1line_ko": "에스라가 수산에서 율법 두루마리를 가지고 와, 백성 앞에서 소리 내어 읽습니다.",
+      "subtitle_1line": "EZRA READS THE LAW ALOUD",
+      "subtitle_1line_ko": "에스라가 율법을 읽다",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "susa",
+          "jerusalem"
+        ],
+        "territory_keys": [],
+        "label_en": "SUSA → JERUSALEM",
+        "label_ko": "수산 → 예루살렘"
+      },
+      "pins": [
+        {
+          "place_key": "susa",
+          "label_en": "SUSA",
+          "role": "origin"
+        },
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "arrival"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "marker_epistle_scroll_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            -0.45,
+            -0.3
+          ],
+          "h": 0.7
+        },
+        {
+          "asset_id": "unit_prophet_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            0.45,
+            -0.4
+          ],
+          "h": 0.85
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s2_z7",
+        "stage": "S2",
+        "window": {
+          "lon0": 32.464,
+          "lon1": 49.6,
+          "top_lat": 43.944
+        },
+        "motion": "pan_west",
+        "note_ko": "수산 → 예루살렘. 두루마리 마커는 예루살렘 옆."
+      },
+      "fact_refs": [],
+      "scripture_refs": [
+        "Ezra 7:6",
+        "Neh 8:1-3"
+      ],
+      "year_note_ko": "에스라 연대는 아닥사스다 7년(BC 458)설과 20년 뒤(428)설이 갈린다."
+    },
+    {
+      "n": 5,
+      "title": "FIFTY-TWO DAYS",
+      "title_ko": "오십이 일",
+      "year_label": "445 BC",
+      "year_num": -445,
+      "year_status": "consensus",
+      "narration_1line": "Fifty-two days after the order, the wall is closed around the city.",
+      "narration_1line_ko": "명령이 내린 지 오십이 일 만에 성벽이 도시를 둘러 닫힙니다.",
+      "subtitle_1line": "52 DAYS — THE WALL IS CLOSED",
+      "subtitle_1line_ko": "오십이 일 만에 성벽이 닫히다",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "jerusalem",
+          "susa"
+        ],
+        "territory_keys": [
+          "persia_539"
+        ],
+        "label_en": "YEHUD",
+        "label_ko": "유다"
+      },
+      "pins": [
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "capital"
+        },
+        {
+          "place_key": "samaria_1",
+          "label_en": "SAMARIA",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "landmark_walled_city_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            0.36,
+            -0.2
+          ],
+          "h": 0.95
+        },
+        {
+          "asset_id": "unit_builders_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            -0.5,
+            -0.45
+          ],
+          "h": 0.9
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.248,
+          "lon1": 38.181,
+          "top_lat": 36.386
+        },
+        "motion": "hold",
+        "note_ko": "예루살렘·사마리아 50km. 산발랏의 방해를 사마리아 핀으로 암시."
+      },
+      "fact_refs": [],
+      "scripture_refs": [
+        "Neh 2:5",
+        "Neh 6:15"
+      ],
+      "year_note_ko": "아닥사스다 20년 = BC 445 (계산이 모이는 값)."
+    },
+    {
+      "n": 6,
+      "title": "THE PROVINCE CALLED YEHUD",
+      "title_ko": "유다 속주",
+      "year_label": "430 BC",
+      "year_num": -430,
+      "year_status": "reconstructed",
+      "narration_1line": "Under Persia, Jerusalem is a small province, and the temple is standing.",
+      "narration_1line_ko": "페르시아 아래에서 예루살렘은 작은 속주에 지나지 않지만, 성전은 서 있습니다.",
+      "subtitle_1line": "A SMALL PROVINCE UNDER PERSIA",
+      "subtitle_1line_ko": "페르시아 아래의 작은 속주",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "jerusalem",
+          "samaria_1",
+          "ecbatana"
+        ],
+        "territory_keys": [
+          "persia_539"
+        ],
+        "label_en": "PERSIA",
+        "label_ko": "페르시아"
+      },
+      "pins": [
+        {
+          "place_key": "jerusalem",
+          "label_en": "YEHUD",
+          "role": "capital"
+        },
+        {
+          "place_key": "samaria_1",
+          "label_en": "SAMARIA",
+          "role": "marker"
+        },
+        {
+          "place_key": "ecbatana",
+          "label_en": "ECBATANA",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "landmark_early_church_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            0.55,
+            -0.35
+          ],
+          "h": 0.7
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s2_z7",
+        "stage": "S2",
+        "window": {
+          "lon0": 32.072,
+          "lon1": 49.6,
+          "top_lat": 45.309
+        },
+        "motion": "push_out",
+        "note_ko": "에필로그. 페르시아 영토 위의 작은 유다 — 스케일 대비가 목적."
+      },
+      "fact_refs": [
+        "fe.persia539"
+      ],
+      "scripture_refs": [
+        "Neh 1:3"
+      ],
+      "year_note_ko": "속주 '예후드'의 존속 기간 전체를 430년으로 대표."
+    }
+  ],
+  "notes_ko": "귀환기는 five_empires 쪽 팩트 3건(539·오피스·586)에 의존한다. 에스라·느헤미야 고유 팩트(칙령 연대, 52일, 속주 규모)는 fact_bank에 없다.",
+  "attribution": "Bible geocoding data: OpenBible.info (CC BY 4.0) · Borders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · AI voice"
+}

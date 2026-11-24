@@ -1,0 +1,332 @@
+{
+ "key": "g7",
+ "title": "Yugoslavia 1991–2006",
+ "camera": {
+  "lon0": 12.9,
+  "lon1": 23.5,
+  "lat_top": 48.4,
+  "map_h": 1090,
+  "lat_bot": 40.8,
+  "mid_lat": 44.59952986845782
+ },
+ "cuts": [
+  {
+   "n": 1,
+   "year": 1991,
+   "sub": null,
+   "kicker": "SIX REPUBLICS",
+   "cap": "The most complicated state in Europe",
+   "src": "BORDERS: CShapes 2.0 (1991) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "LJUBLJANA",
+     "lon": 14.51,
+     "lat": 46.06,
+     "x": 164.0,
+     "y": 351.2,
+     "style": "city",
+     "dx": 12,
+     "dy": -6,
+     "anchor": "la"
+    },
+    {
+     "name": "ZAGREB",
+     "lon": 15.98,
+     "lat": 45.81,
+     "x": 313.8,
+     "y": 387.8,
+     "style": "city",
+     "dx": 14,
+     "dy": 8,
+     "anchor": "la"
+    },
+    {
+     "name": "BELGRADE",
+     "lon": 20.46,
+     "lat": 44.82,
+     "x": 770.3,
+     "y": 531.2,
+     "style": "city",
+     "dx": 14,
+     "dy": 8,
+     "anchor": "la"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Yugoslavia",
+     "km2": 254671
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "year": 1991,
+   "sub": null,
+   "kicker": "SLOVENIA · MACEDONIA",
+   "cap": "Ten days of war, then gone",
+   "src": "BORDERS: CShapes 2.0 (1991) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "LJUBLJANA",
+     "lon": 14.51,
+     "lat": 46.06,
+     "x": 164.0,
+     "y": 351.2,
+     "style": "city",
+     "dx": 12,
+     "dy": -6,
+     "anchor": "la"
+    },
+    {
+     "name": "SKOPJE",
+     "lon": 21.43,
+     "lat": 42.0,
+     "x": 869.1,
+     "y": 926.9,
+     "style": "city",
+     "dx": 14,
+     "dy": 8,
+     "anchor": "la"
+    },
+    {
+     "name": "BELGRADE",
+     "lon": 20.46,
+     "lat": 44.82,
+     "x": 770.3,
+     "y": 531.2,
+     "style": "city",
+     "dx": 14,
+     "dy": -6,
+     "anchor": "la"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Yugoslavia",
+     "km2": 254671
+    },
+    {
+     "name": "Slovenia",
+     "km2": 20375
+    },
+    {
+     "name": "Macedonia (FYROM/North Macedonia)",
+     "km2": 25424
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "year": 1992,
+   "sub": null,
+   "kicker": "CROATIA",
+   "cap": "Four years of war",
+   "src": "BORDERS: CShapes 2.0 (1992) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "ZAGREB",
+     "lon": 15.98,
+     "lat": 45.81,
+     "x": 313.8,
+     "y": 387.8,
+     "style": "city",
+     "dx": 14,
+     "dy": 8,
+     "anchor": "la"
+    },
+    {
+     "name": "SARAJEVO",
+     "lon": 18.41,
+     "lat": 43.86,
+     "x": 561.4,
+     "y": 668.0,
+     "style": "city",
+     "dx": 14,
+     "dy": 8,
+     "anchor": "la"
+    },
+    {
+     "name": "BELGRADE",
+     "lon": 20.46,
+     "lat": 44.82,
+     "x": 770.3,
+     "y": 531.2,
+     "style": "city",
+     "dx": 14,
+     "dy": -6,
+     "anchor": "la"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Yugoslavia",
+     "km2": 254671
+    },
+    {
+     "name": "Slovenia",
+     "km2": 20375
+    },
+    {
+     "name": "Macedonia (FYROM/North Macedonia)",
+     "km2": 25424
+    },
+    {
+     "name": "Croatia",
+     "km2": 55710
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "year": 1992,
+   "sub": "APR",
+   "kicker": "BOSNIA",
+   "cap": "Only Serbia and Montenegro are left",
+   "src": "BORDERS: CShapes 2.0 (1992) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "SARAJEVO",
+     "lon": 18.41,
+     "lat": 43.86,
+     "x": 561.4,
+     "y": 668.0,
+     "style": "city",
+     "dx": 14,
+     "dy": 8,
+     "anchor": "la"
+    },
+    {
+     "name": "BELGRADE",
+     "lon": 20.46,
+     "lat": 44.82,
+     "x": 770.3,
+     "y": 531.2,
+     "style": "city",
+     "dx": 14,
+     "dy": 8,
+     "anchor": "la"
+    },
+    {
+     "name": "PRISTINA",
+     "lon": 21.17,
+     "lat": 42.66,
+     "x": 842.6,
+     "y": 835.9,
+     "style": "city",
+     "dx": 14,
+     "dy": -6,
+     "anchor": "la"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Yugoslavia",
+     "km2": 101731
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "year": 1995,
+   "sub": null,
+   "kicker": "DAYTON",
+   "cap": "The lines barely move",
+   "src": "BORDERS: CShapes 2.0 (1995) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "SARAJEVO",
+     "lon": 18.41,
+     "lat": 43.86,
+     "x": 561.4,
+     "y": 668.0,
+     "style": "city",
+     "dx": 14,
+     "dy": 8,
+     "anchor": "la"
+    },
+    {
+     "name": "BELGRADE",
+     "lon": 20.46,
+     "lat": 44.82,
+     "x": 770.3,
+     "y": 531.2,
+     "style": "city",
+     "dx": 14,
+     "dy": 8,
+     "anchor": "la"
+    },
+    {
+     "name": "PRISTINA",
+     "lon": 21.17,
+     "lat": 42.66,
+     "x": 842.6,
+     "y": 835.9,
+     "style": "city",
+     "dx": 14,
+     "dy": -6,
+     "anchor": "la"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Yugoslavia",
+     "km2": 101731
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "year": 2006,
+   "sub": null,
+   "kicker": "MONTENEGRO",
+   "cap": "Six countries where there was one",
+   "src": "BORDERS: CShapes 2.0 (2006) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "BELGRADE",
+     "lon": 20.46,
+     "lat": 44.82,
+     "x": 770.3,
+     "y": 531.2,
+     "style": "city",
+     "dx": 14,
+     "dy": 8,
+     "anchor": "la"
+    },
+    {
+     "name": "PODGORICA",
+     "lon": 19.26,
+     "lat": 42.44,
+     "x": 648.0,
+     "y": 866.3,
+     "style": "city",
+     "dx": -14,
+     "dy": 30,
+     "anchor": "ra"
+    },
+    {
+     "name": "PRISTINA",
+     "lon": 21.17,
+     "lat": 42.66,
+     "x": 842.6,
+     "y": 835.9,
+     "style": "city",
+     "dx": -14,
+     "dy": -6,
+     "anchor": "ra"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Serbia",
+     "km2": 87745
+    },
+    {
+     "name": "Montenegro",
+     "km2": 13986
+    }
+   ]
+  }
+ ]
+}

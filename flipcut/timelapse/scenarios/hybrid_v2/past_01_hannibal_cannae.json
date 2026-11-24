@@ -1,0 +1,656 @@
+{
+ "schema": "flipcut-hybrid/2.0",
+ "episode_id": "past_01_hannibal_cannae",
+ "order": 2,
+ "playlist": "historical_war",
+ "channel": "@globeflipx",
+ "title_en": "HANNIBAL — THE RING AT CANNAE",
+ "title_ko": "한니발 — 칸나이의 고리",
+ "logline_ko": "사군툼에서 시작해 알프스를 넘고, BC 216년 8월 2일 칸나이에서 적은 군대가 큰 군대를 가운데로 삼킨다. 이긴 쪽은 그 뒤 14년 만에 전쟁을 잃는다.",
+ "hook_question_en": "How does a smaller army surround a bigger one?",
+ "loop_bridge_en": "Cannae was won and the war was lost — but on that field the smaller army closed a ring around the bigger one. How does a smaller army surround a bigger one?",
+ "era_span": {
+  "start_year": -264,
+  "end_year": -146,
+  "label_en": "264 – 146 BC",
+  "label_ko": "BC 264~146",
+  "status": "consensus",
+  "basis_ko": "포에니 전쟁 세 차례의 시작·종료 연도 — 팩트 뱅크 pw.span."
+ },
+ "audio": {
+  "bed": "his_drum_78",
+  "sfx_palette": [
+   "sfx_gate_open",
+   "sfx_fire_crackle",
+   "sfx_storm_thunder",
+   "sfx_breath_hold",
+   "his_thud"
+  ],
+  "mix_note_ko": "78 BPM 저역 드럼 위에 성문·불·천둥을 컷인에만. 컷 끝 여운은 sfx_breath_hold -24 dB."
+ },
+ "preset": {
+  "file": "playlist_presets.json",
+  "key": "playlists.historical_war",
+  "map_plate": "cold_slate_tactical",
+  "grading": "paint_mute(land 46/48/50, sea 26/32/38, sat 0.16)"
+ },
+ "fact_episodes": [
+  "punic_wars"
+ ],
+ "story_arc_ko": "BC 219 사군툼 → BC 218 알프스 → BC 216 칸나이 하루 → BC 202 자마. 컷인은 성벽·야영지·전장 세 곳만.",
+ "qc_notes_ko": "칸나이 병력·사망자는 사료 간 차이가 커(폴리비오스 7만 / 리비우스 4.8만) 한 값을 확정하지 않고 status=debated로 두었다. 컷인은 219 사군툼·216 전날 밤·216 들판 세 곳이며, 들판 배경은 시대 표지가 없는 평원만 쓴다. 219 BC는 팩트 뱅크에 없는 연도라 number_basis_ko에 근거를 적었다.",
+ "attribution": "Borders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · Satellite: NASA Blue Marble · AI voice (when narrated)",
+ "duration_target_s": 57.5,
+ "metadata": {
+  "youtube_title": "HANNIBAL — THE RING AT CANNAE — How does a smaller army surround a bigger one?",
+  "hashtags": [
+   "#history",
+   "#hannibal",
+   "#cannae",
+   "#carthage",
+   "#ancientrome",
+   "#punicwars",
+   "#documentary",
+   "#map"
+  ],
+  "playlist": "historical_war",
+  "pinned_sources_comment": "Sources (fact bank read 2026-11-23):\n• Wikipedia — Punic Wars — https://en.wikipedia.org/wiki/Punic_Wars\n• World History Encyclopedia — Punic Wars — https://www.worldhistory.org/Punic_Wars/\n• Wikipedia — Battle of Cannae — https://en.wikipedia.org/wiki/Battle_of_Cannae\n• University of Richmond (Polybius, Histories III.107-118 trans.) — Polybius: The Battle of Cannae, 216 BCE — https://facultystaff.richmond.edu/~wstevens/romanhistory/history222texts/polybiuscannae.pdf\nBorders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · Satellite: NASA Blue Marble · AI voice (when narrated)"
+ },
+ "cuts": [
+  {
+   "n": 1,
+   "scene": "map",
+   "title": "THE SECOND WAR BEGINS",
+   "title_ko": "두 번째 전쟁이 시작된다",
+   "year_label": "219 BC",
+   "year_num": -219,
+   "year_status": "attested",
+   "narration_1line": "In 219 BC Hannibal attacks Saguntum, and the second war with Rome begins in Spain.",
+   "narration_1line_ko": "기원전 219년, 한니발이 사군툼을 칩니다. 로마와의 두 번째 전쟁이 시작됩니다.",
+   "subtitle_1line": "SAGUNTUM — THE SECOND WAR",
+   "subtitle_1line_ko": "사군툼 — 두 번째 전쟁",
+   "seconds": 6.9,
+   "narration_est_s": 6.0,
+   "tail_s": 0.6,
+   "transition_in": "cut",
+   "fact_refs": [
+    "pw.span"
+   ],
+   "number_basis_ko": "사군툼 공성 219 BC — 팩트 뱅크 pw.span은 2차 전쟁 218~201만 적는다. 219년은 공성 시작 연도(폴리비오스 III.6, 리비우스 XXI)로, 컷 연대에만 쓴다.",
+   "zoom": "wide",
+   "pins": [
+    {
+     "ref": "place:carthage",
+     "coords": [
+      10.33099,
+      36.85481
+     ],
+     "label_en": "CARTHAGE",
+     "role": "origin",
+     "label_side": "left"
+    },
+    {
+     "ref": "place:saguntum",
+     "coords": [
+      -0.27865,
+      39.67929
+     ],
+     "label_en": "SAGUNTUM",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_carthage_docu",
+     "anchor_ref": "place:carthage",
+     "coords": [
+      10.33099,
+      36.85481
+     ],
+     "offset": [
+      0.9,
+      -0.2
+     ],
+     "h": 0.8,
+     "era": "ancient",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": -1.764,
+     "lon1": 11.816,
+     "top_lat": 47.128,
+     "bottom_lat": 28.209,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "카르타고→사군툼. 지중해 서안을 한 화면에."
+   },
+   "geo_refs": {
+    "places": [
+     "carthage",
+     "saguntum"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": []
+   },
+   "year_rail": "land"
+  },
+  {
+   "n": 2,
+   "scene": "vignette",
+   "title": "THE CITY FALLS",
+   "title_ko": "도시가 넘어간다",
+   "year_label": "219 BC",
+   "year_num": -219,
+   "year_status": "attested",
+   "narration_1line": "Saguntum falls. Hannibal does not wait for Rome to move: he strikes first, overland.",
+   "narration_1line_ko": "사군툼이 함락됩니다. 한니발은 로마를 기다리지 않고 먼저 움직입니다. 육로로.",
+   "subtitle_1line": "THE CITY FALLS",
+   "subtitle_1line_ko": "도시가 함락되다",
+   "seconds": 6.5,
+   "narration_est_s": 5.6,
+   "tail_s": 0.55,
+   "transition_in": "cut",
+   "fact_refs": [
+    "pw.span"
+   ],
+   "backdrop": "bg_ancient_city_wall",
+   "stage": {
+    "y": 1290,
+    "scale": 1.0
+   },
+   "units": [
+    {
+     "asset_id": "unit_carthage_docu",
+     "x": 370,
+     "foot_y": 1266,
+     "h": 0.21,
+     "era": "ancient",
+     "category": "military",
+     "depth": "near"
+    }
+   ],
+   "fx": [
+    {
+     "fx": "fx_siege_pulse_breach",
+     "from": 0.05,
+     "to": 0.9,
+     "params": {
+      "x": 610,
+      "y": 880,
+      "radius": 195,
+      "breach_at": 0.55
+     }
+    }
+   ],
+   "camera": {
+    "motion": "push_in",
+    "note_ko": "고대 석벽 무대 + 카르타고 편성(보병·전투 코끼리). 로마 군단은 이 컷에 넣지 않는다(공성측이 다르다)."
+   }
+  },
+  {
+   "n": 3,
+   "scene": "map",
+   "title": "OVER THE ALPS",
+   "title_ko": "알프스를 넘다",
+   "year_label": "218 BC",
+   "year_num": -218,
+   "year_status": "attested",
+   "narration_1line": "Twenty-four days over the Alps. He comes down with twenty thousand foot and six thousand horse; the elephants are not counted.",
+   "narration_1line_ko": "알프스를 24일 만에 넘습니다. 내려왔을 때 남은 병력은 보병 2만, 기병 6천. 코끼리 수는 기록에 없습니다.",
+   "subtitle_1line": "THE ALPS IN 24 DAYS",
+   "subtitle_1line_ko": "알프스 24일",
+   "seconds": 9.3,
+   "narration_est_s": 8.4,
+   "tail_s": 0.6,
+   "transition_in": "cut",
+   "fact_refs": [
+    "pw.alps"
+   ],
+   "zoom": "wide",
+   "pins": [
+    {
+     "ref": "place:carthage",
+     "coords": [
+      10.33099,
+      36.85481
+     ],
+     "label_en": "CARTHAGE",
+     "role": "origin",
+     "label_side": "left"
+    },
+    {
+     "ref": "place:montgenevre",
+     "coords": [
+      6.72571,
+      44.93127
+     ],
+     "label_en": "ALPS",
+     "role": "arrival",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_carthage_docu",
+     "anchor_ref": "place:montgenevre",
+     "coords": [
+      6.72571,
+      44.93127
+     ],
+     "offset": [
+      -0.7,
+      -0.25
+     ],
+     "h": 0.55,
+     "era": "ancient",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 2.028,
+     "lon1": 15.028,
+     "top_lat": 49.155,
+     "bottom_lat": 31.734,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "카르타고에서 알프스 고개로. 코끼리 생존 수는 확정되지 않아 유닛 수로 말하지 않는다."
+   },
+   "geo_refs": {
+    "places": [
+     "carthage",
+     "montgenevre"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": []
+   },
+   "year_rail": "land"
+  },
+  {
+   "n": 4,
+   "scene": "map",
+   "title": "EIGHTY AGAINST FIFTY",
+   "title_ko": "8만 대 5만",
+   "year_label": "216 BC",
+   "year_num": -216,
+   "year_status": "debated",
+   "narration_1line": "At Cannae Rome brings eighty thousand foot and six thousand horse. Hannibal has about fifty thousand.",
+   "narration_1line_ko": "칸나이에서 로마는 보병 8만, 기병 6천을 끌고 나옵니다. 한니발은 5만쯤입니다.",
+   "subtitle_1line": "80,000 AGAINST 50,000",
+   "subtitle_1line_ko": "8만 대 5만",
+   "seconds": 7.3,
+   "narration_est_s": 6.4,
+   "tail_s": 0.6,
+   "transition_in": "cut",
+   "fact_refs": [
+    "pw.cannae_forces"
+   ],
+   "zoom": "close",
+   "pins": [
+    {
+     "ref": "place:cannae",
+     "coords": [
+      16.1325,
+      41.30639
+     ],
+     "label_en": "CANNAE",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_rome_legion_docu",
+     "anchor_ref": "place:cannae",
+     "coords": [
+      16.1325,
+      41.30639
+     ],
+     "offset": [
+      -0.75,
+      0.3
+     ],
+     "h": 0.7,
+     "era": "ancient",
+     "category": "military"
+    },
+    {
+     "asset_id": "unit_carthage_docu",
+     "anchor_ref": "place:cannae",
+     "coords": [
+      16.1325,
+      41.30639
+     ],
+     "offset": [
+      0.75,
+      -0.3
+     ],
+     "h": 0.7,
+     "era": "ancient",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 7,
+    "window": {
+     "lon0": 14.433,
+     "lon1": 17.832,
+     "top_lat": 43.537,
+     "bottom_lat": 38.997,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "양측을 한 프레임에. 로마군 규모는 5만~8만6천설이 있어 status=debated."
+   },
+   "geo_refs": {
+    "places": [
+     "cannae"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": []
+   },
+   "year_rail": "land"
+  },
+  {
+   "n": 5,
+   "scene": "vignette",
+   "title": "THE NIGHT BEFORE",
+   "title_ko": "그 전날 밤",
+   "year_label": "216 BC",
+   "year_num": -216,
+   "year_status": "attested",
+   "narration_1line": "On the night of the second of August, fifty thousand men camp opposite eighty thousand.",
+   "narration_1line_ko": "8월 2일 밤, 5만 명이 8만 명 맞은편에 진을 칩니다.",
+   "subtitle_1line": "THE NIGHT BEFORE",
+   "subtitle_1line_ko": "그 전날 밤",
+   "seconds": 6.9,
+   "narration_est_s": 6.0,
+   "tail_s": 0.6,
+   "transition_in": "cut",
+   "fact_refs": [
+    "pw.cannae_forces"
+   ],
+   "backdrop": "bg_night_encampment",
+   "stage": {
+    "y": 1420,
+    "scale": 1.0
+   },
+   "units": [
+    {
+     "asset_id": "unit_carthage_docu",
+     "x": 290,
+     "foot_y": 1404,
+     "h": 0.14,
+     "era": "ancient",
+     "category": "military",
+     "depth": "far"
+    },
+    {
+     "asset_id": "unit_rome_legion_docu",
+     "x": 810,
+     "foot_y": 1414,
+     "h": 0.13,
+     "era": "ancient",
+     "category": "military",
+     "depth": "far"
+    }
+   ],
+   "fx": [],
+   "camera": {
+    "motion": "hold",
+    "note_ko": "양쪽 진영을 좌우로 멀리. 밤 그레이딩만 내리고 횃불·인물을 키우지 않는다."
+   }
+  },
+  {
+   "n": 6,
+   "scene": "map",
+   "title": "THE WINGS CLOSE",
+   "title_ko": "양 날개가 닫힌다",
+   "year_label": "216 BC",
+   "year_num": -216,
+   "year_status": "debated",
+   "narration_1line": "Hannibal lets the Roman centre push forward into the trap, and his wings close behind it.",
+   "narration_1line_ko": "한니발은 로마 중앙이 밀고 들어오게 두고, 자기 양 날개를 그 뒤로 닫습니다.",
+   "subtitle_1line": "THE WINGS CLOSE",
+   "subtitle_1line_ko": "양 날개가 닫힌다",
+   "seconds": 7.3,
+   "narration_est_s": 6.4,
+   "tail_s": 0.55,
+   "transition_in": "cut",
+   "fact_refs": [
+    "pw.cannae_forces"
+   ],
+   "zoom": "close",
+   "pins": [
+    {
+     "ref": "place:cannae",
+     "coords": [
+      16.1325,
+      41.30639
+     ],
+     "label_en": "CANNAE",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_rome_legion_docu",
+     "anchor_ref": "place:cannae",
+     "coords": [
+      16.1325,
+      41.30639
+     ],
+     "offset": [
+      -0.45,
+      0.15
+     ],
+     "h": 0.65,
+     "era": "ancient",
+     "category": "military"
+    },
+    {
+     "asset_id": "unit_carthage_docu",
+     "anchor_ref": "place:cannae",
+     "coords": [
+      16.1325,
+      41.30639
+     ],
+     "offset": [
+      0.55,
+      -0.2
+     ],
+     "h": 0.65,
+     "era": "ancient",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 7,
+    "window": {
+     "lon0": 14.433,
+     "lon1": 17.832,
+     "top_lat": 43.537,
+     "bottom_lat": 38.997,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "포위 링을 t 0.55에서 멈춰 '닫히는 고리'로만 쓴다(함락 X·충격파는 breach_at 0.9 뒤라 나오지 않는다)."
+   },
+   "geo_refs": {
+    "places": [
+     "cannae"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": []
+   },
+   "year_rail": "land",
+   "fx": [
+    {
+     "fx": "fx_siege_pulse_breach",
+     "from": 0.08,
+     "to": 0.55,
+     "params": {
+      "x": 540,
+      "y": 960,
+      "radius": 150,
+      "breach_at": 0.9
+     }
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "scene": "vignette",
+   "title": "THE FIELD",
+   "title_ko": "그날의 들판",
+   "year_label": "216 BC",
+   "year_num": -216,
+   "year_status": "debated",
+   "narration_1line": "By evening the dead are counted: 48,200 by Livy, 70,000 by Polybius.",
+   "narration_1line_ko": "저녁이 되자 사망자가 세어집니다. 리비우스는 4만 8,200, 폴리비우스는 7만입니다.",
+   "subtitle_1line": "48,200 OR 70,000 — ONE AFTERNOON",
+   "subtitle_1line_ko": "4만 8,200 혹은 7만 — 하루",
+   "seconds": 5.8,
+   "narration_est_s": 4.8,
+   "tail_s": 0.65,
+   "transition_in": "cut",
+   "fact_refs": [
+    "pw.cannae_losses"
+   ],
+   "backdrop": "bg_medieval_battlefield",
+   "stage": {
+    "y": 1450,
+    "scale": 1.0
+   },
+   "units": [
+    {
+     "asset_id": "unit_carthage_docu",
+     "x": 250,
+     "foot_y": 1432,
+     "h": 0.1,
+     "era": "ancient",
+     "category": "military",
+     "depth": "far"
+    }
+   ],
+   "fx": [
+    {
+     "fx": "fx_day_night_dawn",
+     "from": 0.0,
+     "to": 0.58,
+     "params": {
+      "dawn_angle_deg": 270
+     }
+    }
+   ],
+   "camera": {
+    "motion": "hold",
+    "note_ko": "배경은 시대 표지가 없는 젖은 평원(고랑·말뚝·안개)만 쓰고, 유닛은 카르타고 편성으로 한정했다. 중세 복장·기사·야전포는 넣지 않는다."
+   }
+  },
+  {
+   "n": 8,
+   "scene": "map",
+   "title": "CANNAE WON, THE WAR LOST",
+   "title_ko": "칸나이는 이겼고 전쟁은 졌다",
+   "year_label": "202 BC",
+   "year_num": -202,
+   "year_status": "consensus",
+   "narration_1line": "Cannae was won. Fourteen years later, at Zama, the war was lost, and Carthage with it.",
+   "narration_1line_ko": "칸나이는 이겼습니다. 14년 뒤 자마에서 전쟁을 잃습니다.",
+   "subtitle_1line": "CANNAE WON, THE WAR LOST",
+   "subtitle_1line_ko": "칸나이 승리, 전쟁 패배",
+   "seconds": 7.5,
+   "narration_est_s": 6.4,
+   "tail_s": 0.7,
+   "transition_in": "cut",
+   "fact_refs": [
+    "pw.zama"
+   ],
+   "zoom": "wide",
+   "pins": [
+    {
+     "ref": "place:carthage",
+     "coords": [
+      10.33099,
+      36.85481
+     ],
+     "label_en": "CARTHAGE",
+     "role": "origin",
+     "label_side": "left"
+    },
+    {
+     "ref": "place:zama",
+     "coords": [
+      9.4,
+      36.1
+     ],
+     "label_en": "ZAMA",
+     "role": "arrival",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_rome_legion_docu",
+     "anchor_ref": "place:zama",
+     "coords": [
+      9.4,
+      36.1
+     ],
+     "offset": [
+      0.7,
+      -0.3
+     ],
+     "h": 0.55,
+     "era": "ancient",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 3.365,
+     "lon1": 16.365,
+     "top_lat": 45.2,
+     "bottom_lat": 26.654,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "루프 착지 컷. 자마 전투 위치는 확정되지 않아 좌표는 은행 값(place:zama)만 쓴다."
+   },
+   "geo_refs": {
+    "places": [
+     "carthage",
+     "zama"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": []
+   },
+   "year_rail": "land"
+  }
+ ]
+}

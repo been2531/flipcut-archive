@@ -1,0 +1,586 @@
+{
+ "episode": "bible_01_hezekiah_sennacherib",
+ "file": "/workspace/downloads/flipcut_hybrid_hezekiah_55s.mp4",
+ "probe": {
+  "duration": 55.1,
+  "size_mb": 30.14,
+  "codec": "h264",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "nframes": 1653,
+  "audio": {
+   "codec": "aac",
+   "sr": 48000,
+   "ch": 2,
+   "bitrate": "187015"
+  }
+ },
+ "strip": {
+  "frames": 111,
+  "sheet": "/workspace/downloads/flipcut_hybrid_hezekiah_55s_strip.png",
+  "size": [
+   1944,
+   5330
+  ]
+ },
+ "motion_sheet": {
+  "cells": 32,
+  "fx_in_film": [
+   "fx_siege_pulse_breach",
+   "fx_prayer_pillar_beam",
+   "fx_scroll_callout",
+   "fx_day_night_dawn"
+  ],
+  "sheet": "/workspace/downloads/flipcut_hybrid_hezekiah_55s_motion_sheet.png",
+  "size": [
+   1620,
+   3024
+  ]
+ },
+ "subtitle": {
+  "band": [
+   1450.0,
+   1550.0
+  ],
+  "size": 48.0,
+  "max_width": 734.6,
+  "align": [
+   {
+    "cut": 1,
+    "mode": "proportional"
+   },
+   {
+    "cut": 2,
+    "mode": "proportional"
+   },
+   {
+    "cut": 3,
+    "mode": "spoken"
+   },
+   {
+    "cut": 4,
+    "mode": "spoken"
+   },
+   {
+    "cut": 5,
+    "mode": "spoken"
+   },
+   {
+    "cut": 6,
+    "mode": "spoken"
+   },
+   {
+    "cut": 7,
+    "mode": "spoken"
+   },
+   {
+    "cut": 8,
+    "mode": "proportional"
+   }
+  ],
+  "sync": {
+   "mode": "block",
+   "cuts": 8,
+   "ok": 5,
+   "ratio": 0.625,
+   "per_cut": {
+    "1": {
+     "before": 0,
+     "onset": 15538,
+     "mid": 15468,
+     "late": 15321,
+     "ok": true
+    },
+    "2": {
+     "before": 0,
+     "onset": 10906,
+     "mid": 10673,
+     "late": 10554,
+     "ok": true
+    },
+    "3": {
+     "before": 0,
+     "onset": 0,
+     "mid": 17303,
+     "late": 17384,
+     "ok": false
+    },
+    "4": {
+     "before": 0,
+     "onset": 9064,
+     "mid": 9068,
+     "late": 8820,
+     "ok": true
+    },
+    "5": {
+     "before": 0,
+     "onset": 0,
+     "mid": 15008,
+     "late": 15028,
+     "ok": false
+    },
+    "6": {
+     "before": 0,
+     "onset": 7617,
+     "mid": 7632,
+     "late": 7629,
+     "ok": true
+    },
+    "7": {
+     "before": 0,
+     "onset": 0,
+     "mid": 18746,
+     "late": 15917,
+     "ok": false
+    },
+    "8": {
+     "before": 0,
+     "onset": 12758,
+     "mid": 12606,
+     "late": 12563,
+     "ok": true
+    }
+   },
+   "samples": [
+    {
+     "cut": 1,
+     "kind": "before",
+     "t": 0.233,
+     "ink_px": 0
+    },
+    {
+     "cut": 1,
+     "kind": "onset",
+     "t": 0.567,
+     "ink_px": 15538
+    },
+    {
+     "cut": 1,
+     "kind": "mid",
+     "t": 3.167,
+     "ink_px": 15468
+    },
+    {
+     "cut": 1,
+     "kind": "late",
+     "t": 5.8,
+     "ink_px": 15321
+    },
+    {
+     "cut": 2,
+     "kind": "before",
+     "t": 6.733,
+     "ink_px": 0
+    },
+    {
+     "cut": 2,
+     "kind": "onset",
+     "t": 7.067,
+     "ink_px": 10906
+    },
+    {
+     "cut": 2,
+     "kind": "mid",
+     "t": 9.9,
+     "ink_px": 10673
+    },
+    {
+     "cut": 2,
+     "kind": "late",
+     "t": 12.733,
+     "ink_px": 10554
+    },
+    {
+     "cut": 3,
+     "kind": "before",
+     "t": 13.767,
+     "ink_px": 0
+    },
+    {
+     "cut": 3,
+     "kind": "onset",
+     "t": 14.133,
+     "ink_px": 0
+    },
+    {
+     "cut": 3,
+     "kind": "mid",
+     "t": 16.833,
+     "ink_px": 17303
+    },
+    {
+     "cut": 3,
+     "kind": "late",
+     "t": 19.6,
+     "ink_px": 17384
+    },
+    {
+     "cut": 4,
+     "kind": "before",
+     "t": 20.567,
+     "ink_px": 0
+    },
+    {
+     "cut": 4,
+     "kind": "onset",
+     "t": 20.9,
+     "ink_px": 9064
+    },
+    {
+     "cut": 4,
+     "kind": "mid",
+     "t": 23.7,
+     "ink_px": 9068
+    },
+    {
+     "cut": 4,
+     "kind": "late",
+     "t": 26.5,
+     "ink_px": 8820
+    },
+    {
+     "cut": 5,
+     "kind": "before",
+     "t": 27.633,
+     "ink_px": 0
+    },
+    {
+     "cut": 5,
+     "kind": "onset",
+     "t": 27.967,
+     "ink_px": 0
+    },
+    {
+     "cut": 5,
+     "kind": "mid",
+     "t": 30.7,
+     "ink_px": 15008
+    },
+    {
+     "cut": 5,
+     "kind": "late",
+     "t": 33.467,
+     "ink_px": 15028
+    },
+    {
+     "cut": 6,
+     "kind": "before",
+     "t": 34.433,
+     "ink_px": 0
+    },
+    {
+     "cut": 6,
+     "kind": "onset",
+     "t": 34.767,
+     "ink_px": 7617
+    },
+    {
+     "cut": 6,
+     "kind": "mid",
+     "t": 37.567,
+     "ink_px": 7632
+    },
+    {
+     "cut": 6,
+     "kind": "late",
+     "t": 40.4,
+     "ink_px": 7629
+    },
+    {
+     "cut": 7,
+     "kind": "before",
+     "t": 41.433,
+     "ink_px": 0
+    },
+    {
+     "cut": 7,
+     "kind": "onset",
+     "t": 41.767,
+     "ink_px": 0
+    },
+    {
+     "cut": 7,
+     "kind": "mid",
+     "t": 44.567,
+     "ink_px": 18746
+    },
+    {
+     "cut": 7,
+     "kind": "late",
+     "t": 47.4,
+     "ink_px": 15917
+    },
+    {
+     "cut": 8,
+     "kind": "before",
+     "t": 48.567,
+     "ink_px": 0
+    },
+    {
+     "cut": 8,
+     "kind": "onset",
+     "t": 48.9,
+     "ink_px": 12758
+    },
+    {
+     "cut": 8,
+     "kind": "mid",
+     "t": 51.567,
+     "ink_px": 12606
+    },
+    {
+     "cut": 8,
+     "kind": "late",
+     "t": 54.3,
+     "ink_px": 12563
+    }
+   ]
+  },
+  "word_reveal": {
+   "words": 28,
+   "ok": 27,
+   "ratio": 0.964,
+   "per_word": [
+    {
+     "cut": 1,
+     "word": "SAMARIA",
+     "t": 0.44,
+     "gold": 2696
+    },
+    {
+     "cut": 1,
+     "word": "FALLS",
+     "t": 1.77,
+     "gold": 1536
+    },
+    {
+     "cut": 1,
+     "word": "722",
+     "t": 4.44,
+     "gold": 992
+    },
+    {
+     "cut": 1,
+     "word": "BC",
+     "t": 5.78,
+     "gold": 842
+    },
+    {
+     "cut": 2,
+     "word": "46",
+     "t": 6.94,
+     "gold": 692
+    },
+    {
+     "cut": 2,
+     "word": "CITIES",
+     "t": 8.46,
+     "gold": 1879
+    },
+    {
+     "cut": 2,
+     "word": "701",
+     "t": 11.48,
+     "gold": 1026
+    },
+    {
+     "cut": 2,
+     "word": "BC",
+     "t": 13.0,
+     "gold": 821
+    },
+    {
+     "cut": 3,
+     "word": "LACHISH:",
+     "t": 14.2,
+     "gold": 2557
+    },
+    {
+     "cut": 3,
+     "word": "THE",
+     "t": 14.55,
+     "gold": 1248
+    },
+    {
+     "cut": 3,
+     "word": "BREACH",
+     "t": 19.9,
+     "gold": 2546
+    },
+    {
+     "cut": 4,
+     "word": "ONE",
+     "t": 20.79,
+     "gold": 1402
+    },
+    {
+     "cut": 4,
+     "word": "CITY",
+     "t": 23.8,
+     "gold": 1217
+    },
+    {
+     "cut": 4,
+     "word": "LEFT",
+     "t": 23.88,
+     "gold": 1343
+    },
+    {
+     "cut": 5,
+     "word": "THE",
+     "t": 28.86,
+     "gold": 1253
+    },
+    {
+     "cut": 5,
+     "word": "LETTER,",
+     "t": 28.97,
+     "gold": 2160
+    },
+    {
+     "cut": 5,
+     "word": "OPENED",
+     "t": 33.8,
+     "gold": 2758
+    },
+    {
+     "cut": 6,
+     "word": "THAT",
+     "t": 34.62,
+     "gold": 1513
+    },
+    {
+     "cut": 6,
+     "word": "NIGHT",
+     "t": 34.84,
+     "gold": 1916
+    },
+    {
+     "cut": 7,
+     "word": "DAWN:",
+     "t": 41.82,
+     "gold": 2174
+    },
+    {
+     "cut": 7,
+     "word": "THE",
+     "t": 42.03,
+     "gold": 1240
+    },
+    {
+     "cut": 7,
+     "word": "CAMP",
+     "t": 42.63,
+     "gold": 1715
+    },
+    {
+     "cut": 7,
+     "word": "IS",
+     "t": 42.94,
+     "gold": 561
+    },
+    {
+     "cut": 7,
+     "word": "EMPTY",
+     "t": 43.09,
+     "gold": 2164
+    },
+    {
+     "cut": 8,
+     "word": "46",
+     "t": 48.78,
+     "gold": 687
+    },
+    {
+     "cut": 8,
+     "word": "CITIES,",
+     "t": 50.75,
+     "gold": 1851
+    },
+    {
+     "cut": 8,
+     "word": "NO",
+     "t": 52.73,
+     "gold": 976
+    },
+    {
+     "cut": 8,
+     "word": "FALL",
+     "t": 54.7,
+     "gold": 0
+    }
+   ]
+  }
+ },
+ "crossings": {
+  "frames": 1653,
+  "count": 0,
+  "examples": []
+ },
+ "bottom": {
+  "render_frame_delta_max": 0,
+  "below_rects": 0,
+  "decoded": {
+   "samples": [
+    {
+     "t": 1.0,
+     "cut": 1,
+     "mean_abs": 1.665,
+     "max_abs": 47.0
+    },
+    {
+     "t": 8.5,
+     "cut": 2,
+     "mean_abs": 1.357,
+     "max_abs": 42.0
+    },
+    {
+     "t": 23.3,
+     "cut": 4,
+     "mean_abs": 1.338,
+     "max_abs": 35.0
+    },
+    {
+     "t": 36.7,
+     "cut": 6,
+     "mean_abs": 1.179,
+     "max_abs": 11.0
+    },
+    {
+     "t": 52.1,
+     "cut": 8,
+     "mean_abs": 1.536,
+     "max_abs": 48.0
+    }
+   ],
+   "band": [
+    1580.0,
+    1920
+   ],
+   "max_mean": 1.665
+  }
+ },
+ "stillness": {
+  "frames": 1653,
+  "min_diff": 0.0,
+  "median_diff": 0.189,
+  "mean_diff": 0.927,
+  "static_frames": 160,
+  "cut_boundary_diffs": [
+   25.54,
+   72.16,
+   68.93,
+   82.46,
+   40.73,
+   96.81,
+   17.54
+  ]
+ },
+ "audio": {
+  "lufs": -14.5,
+  "true_peak": -2.8,
+  "lra": 3.3
+ },
+ "elapsed_s": 196.0
+}

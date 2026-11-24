@@ -1,0 +1,251 @@
+[
+ {
+  "idx": 1,
+  "text": "One city. Five empires. Fifteen hundred years.",
+  "mp3": "/workspace/work/timelapse/out_bible_video/line01.mp3",
+  "words": [
+   {
+    "text": "One",
+    "t": 0.0875,
+    "d": 0.2125
+   },
+   {
+    "text": "city",
+    "t": 0.3125,
+    "d": 0.45
+   },
+   {
+    "text": "Five",
+    "t": 1.1625,
+    "d": 0.2625
+   },
+   {
+    "text": "empires",
+    "t": 1.4375,
+    "d": 0.7125
+   },
+   {
+    "text": "Fifteen",
+    "t": 2.55,
+    "d": 0.3875
+   },
+   {
+    "text": "hundred",
+    "t": 2.95,
+    "d": 0.375
+   },
+   {
+    "text": "years",
+    "t": 3.3375,
+    "d": 0.5375
+   }
+  ],
+  "speech_end": 3.875
+ },
+ {
+  "idx": 2,
+  "text": "First came Pharaoh's army.",
+  "mp3": "/workspace/work/timelapse/out_bible_video/line02.mp3",
+  "words": [
+   {
+    "text": "First",
+    "t": 0.0875,
+    "d": 0.3375
+   },
+   {
+    "text": "came",
+    "t": 0.4375,
+    "d": 0.3125
+   },
+   {
+    "text": "Pharaoh's",
+    "t": 0.7625,
+    "d": 0.4625
+   },
+   {
+    "text": "army",
+    "t": 1.2375,
+    "d": 0.4875
+   }
+  ],
+  "speech_end": 1.725
+ },
+ {
+  "idx": 3,
+  "text": "The homeland split in two.",
+  "mp3": "/workspace/work/timelapse/out_bible_video/line03.mp3",
+  "words": [
+   {
+    "text": "The",
+    "t": 0.0625,
+    "d": 0.0625
+   },
+   {
+    "text": "homeland",
+    "t": 0.1375,
+    "d": 0.525
+   },
+   {
+    "text": "split",
+    "t": 0.675,
+    "d": 0.4
+   },
+   {
+    "text": "in",
+    "t": 1.0875,
+    "d": 0.1625
+   },
+   {
+    "text": "two",
+    "t": 1.2625,
+    "d": 0.3875
+   }
+  ],
+  "speech_end": 1.65
+ },
+ {
+  "idx": 4,
+  "text": "Assyria wiped out the north.",
+  "mp3": "/workspace/work/timelapse/out_bible_video/line04.mp3",
+  "words": [
+   {
+    "text": "Assyria",
+    "t": 0.05,
+    "d": 0.5375
+   },
+   {
+    "text": "wiped",
+    "t": 0.6,
+    "d": 0.3625
+   },
+   {
+    "text": "out",
+    "t": 0.975,
+    "d": 0.2375
+   },
+   {
+    "text": "the",
+    "t": 1.225,
+    "d": 0.075
+   },
+   {
+    "text": "north",
+    "t": 1.3125,
+    "d": 0.5375
+   }
+  ],
+  "speech_end": 1.85
+ },
+ {
+  "idx": 5,
+  "text": "Babylon burned Jerusalem.",
+  "mp3": "/workspace/work/timelapse/out_bible_video/line05.mp3",
+  "words": [
+   {
+    "text": "Babylon",
+    "t": 0.0875,
+    "d": 0.4875
+   },
+   {
+    "text": "burned",
+    "t": 0.5875,
+    "d": 0.3875
+   },
+   {
+    "text": "Jerusalem",
+    "t": 0.9875,
+    "d": 0.7875
+   }
+  ],
+  "speech_end": 1.775
+ },
+ {
+  "idx": 6,
+  "text": "Cyrus sent the exiles home.",
+  "mp3": "/workspace/work/timelapse/out_bible_video/line06.mp3",
+  "words": [
+   {
+    "text": "Cyrus",
+    "t": 0.0625,
+    "d": 0.5125
+   },
+   {
+    "text": "sent",
+    "t": 0.5875,
+    "d": 0.375
+   },
+   {
+    "text": "the",
+    "t": 0.975,
+    "d": 0.0625
+   },
+   {
+    "text": "exiles",
+    "t": 1.05,
+    "d": 0.525
+   },
+   {
+    "text": "home",
+    "t": 1.5875,
+    "d": 0.425
+   }
+  ],
+  "speech_end": 2.012
+ },
+ {
+  "idx": 7,
+  "text": "Then came Alexander.",
+  "mp3": "/workspace/work/timelapse/out_bible_video/line07_alexander.mp3",
+  "words": [
+   {
+    "text": "Then",
+    "t": 0.0875,
+    "d": 0.2625
+   },
+   {
+    "text": "came",
+    "t": 0.3625,
+    "d": 0.325
+   },
+   {
+    "text": "Alexander",
+    "t": 0.7,
+    "d": 0.8375
+   }
+  ],
+  "speech_end": 1.538
+ },
+ {
+  "idx": 8,
+  "text": "And Rome took it all.",
+  "mp3": "/workspace/work/timelapse/out_bible_video/line08_rome.mp3",
+  "words": [
+   {
+    "text": "And",
+    "t": 0.05,
+    "d": 0.1625
+   },
+   {
+    "text": "Rome",
+    "t": 0.225,
+    "d": 0.35
+   },
+   {
+    "text": "took",
+    "t": 0.5875,
+    "d": 0.2125
+   },
+   {
+    "text": "it",
+    "t": 0.8125,
+    "d": 0.075
+   },
+   {
+    "text": "all",
+    "t": 0.9,
+    "d": 0.3875
+   }
+  ],
+  "speech_end": 1.288
+ }
+]

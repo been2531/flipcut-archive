@@ -1,0 +1,97 @@
+{
+ "container": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30.0,
+  "frames": 882,
+  "dur": 29.4,
+  "acodec": "aac",
+  "sr": 48000,
+  "ch": 2
+ },
+ "plate_delta": 0,
+ "sea_counts": [
+  41259,
+  41259,
+  41259,
+  41259,
+  41259,
+  41259,
+  41259,
+  41259,
+  41259,
+  41259,
+  41259,
+  41259,
+  41259,
+  41259,
+  41258,
+  41258,
+  41258,
+  41259,
+  41259,
+  41259,
+  41259,
+  41259,
+  41259,
+  41259,
+  41259,
+  41259,
+  41259,
+  41259,
+  41258,
+  41258,
+  41258,
+  41259,
+  41258,
+  41259,
+  41259,
+  41259,
+  41259,
+  41259,
+  41259,
+  41259
+ ],
+ "shift": [
+  0,
+  0
+ ],
+ "shift_residual": 0.11646328121423721,
+ "overlaps": 0,
+ "caption_tops": [
+  3473.0
+ ],
+ "label_x": {
+  "label:PRUSSIA": 1,
+  "label:RUSSIA": 1,
+  "label:AUSTRIA": 1,
+  "label:WARSAW": 1,
+  "label:WILNO": 1,
+  "label:LW\u00d3W": 1,
+  "label:WROC\u0141AW": 1,
+  "label:GDA\u0143SK": 1
+ },
+ "label_y_spread": {
+  "label:PRUSSIA": 16,
+  "label:RUSSIA": 15,
+  "label:AUSTRIA": 16,
+  "label:WARSAW": 16,
+  "label:WILNO": 16,
+  "label:LW\u00d3W": 16,
+  "label:WROC\u0141AW": 16,
+  "label:GDA\u0143SK": 16
+ },
+ "lufs": -14.6,
+ "tp": -1.1,
+ "contrast_video": {
+  "dark": 0.12,
+  "light": 0.108,
+  "grad": 10.92
+ },
+ "contrast_still": {
+  "dark": 0.001,
+  "light": 0.239,
+  "grad": 5.37
+ },
+ "fail": []
+}

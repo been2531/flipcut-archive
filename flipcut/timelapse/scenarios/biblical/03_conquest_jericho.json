@@ -1,0 +1,549 @@
+{
+  "schema": "flipcut-scenario/1.0",
+  "episode_id": "03_conquest_jericho",
+  "order": 3,
+  "playlist": "biblical",
+  "channel": "@globeflipx",
+  "title_en": "CONQUEST — JERICHO AND THE LAND",
+  "title_ko": "정복 — 여리고와 그 땅",
+  "logline_ko": "요단을 건너 여리고, 아이, 기브온, 하솔까지. 본문이 남긴 순서는 분명하고, 그 땅의 연대는 아직 논쟁이다.",
+  "era_span": {
+    "start_year": -1400,
+    "end_year": -1200,
+    "label_en": "1400 – 1200 BC",
+    "label_ko": "BC 1400~1200",
+    "status": "reconstructed",
+    "basis_ko": "여호수아의 연대는 출애굽 연대에 종속된다. BC 1208 메르넵타 석비에 이미 '이스라엘'이 있으므로 정복은 그 이전이어야 한다. 폭은 200년이며 단일 연도는 확정되지 않았다."
+  },
+  "audio_bed": "bib_march_dust_96",
+  "sfx_palette": [
+    "bib_shofar",
+    "bib_crowd",
+    "bib_stone_stamp"
+  ],
+  "preset": {
+    "file": "playlist_presets.json",
+    "key": "playlists.biblical",
+    "rail_preset": "exodus_conquest",
+    "stage": "S1",
+    "plate": "bible_s1_z8",
+    "grading": "warm_sand_teal_satellite"
+  },
+  "fact_episodes": [
+    "exodus"
+  ],
+  "territories": [],
+  "routes": [],
+  "cuts": [
+    {
+      "n": 1,
+      "title": "CROSSING THE JORDAN",
+      "title_ko": "요단을 건너다",
+      "year_label": "1400 BC",
+      "year_num": -1400,
+      "year_status": "reconstructed",
+      "narration_1line": "The camp leaves Shittim, and the Jordan stops while the ark goes over.",
+      "narration_1line_ko": "진영이 싯딤을 떠나고, 언약궤가 건너는 동안 요단강이 멈춥니다.",
+      "subtitle_1line": "SHITTIM — THE RIVER STOPS",
+      "subtitle_1line_ko": "싯딤에서, 강이 멈추다",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "shittim",
+          "jordan",
+          "jericho_1"
+        ],
+        "territory_keys": [],
+        "label_en": "SHITTIM → JORDAN → JERICHO",
+        "label_ko": "싯딤 → 요단 → 여리고"
+      },
+      "pins": [
+        {
+          "place_key": "shittim",
+          "label_en": "SHITTIM",
+          "role": "origin"
+        },
+        {
+          "place_key": "jordan",
+          "label_en": "JORDAN",
+          "role": "marker"
+        },
+        {
+          "place_key": "jericho_1",
+          "label_en": "JERICHO",
+          "role": "arrival"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_ark_covenant_docu",
+          "place_key": "jordan",
+          "offset": [
+            -0.28,
+            0.32
+          ],
+          "h": 0.8
+        },
+        {
+          "asset_id": "unit_exodus_docu",
+          "place_key": "shittim",
+          "offset": [
+            0.55,
+            -0.45
+          ],
+          "h": 0.92
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.593,
+          "lon1": 38.526,
+          "top_lat": 36.457
+        },
+        "motion": "push_in",
+        "note_ko": "요단 횡단 지점은 지명 하나로 찍지 않는다 — 강 라벨점과 두 성읍 사이로."
+      },
+      "fact_refs": [],
+      "scripture_refs": [
+        "Josh 3:14-17",
+        "Josh 4:19"
+      ],
+      "year_note_ko": "정복 연대는 출애굽 연대에 종속된 계산값."
+    },
+    {
+      "n": 2,
+      "title": "JERICHO",
+      "title_ko": "여리고",
+      "year_label": "1400 BC",
+      "year_num": -1400,
+      "year_status": "reconstructed",
+      "narration_1line": "Seven days of marching, and the wall of Jericho comes down after the shout.",
+      "narration_1line_ko": "이레 동안 성을 돌고, 함성이 오른 뒤 여리고의 성벽이 무너집니다.",
+      "subtitle_1line": "SEVEN DAYS, THEN THE WALL FALLS",
+      "subtitle_1line_ko": "이레를 돌고, 성벽이 무너지다",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "jericho_1"
+        ],
+        "territory_keys": [],
+        "label_en": "JERICHO",
+        "label_ko": "여리고"
+      },
+      "pins": [
+        {
+          "place_key": "jericho_1",
+          "label_en": "JERICHO",
+          "role": "battle"
+        },
+        {
+          "place_key": "ai_1",
+          "label_en": "AI",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "landmark_walled_city_docu",
+          "place_key": "jericho_1",
+          "offset": [
+            0.38,
+            -0.22
+          ],
+          "h": 1.0
+        },
+        {
+          "asset_id": "unit_israelite_army_docu",
+          "place_key": "jericho_1",
+          "offset": [
+            -0.55,
+            -0.5
+          ],
+          "h": 0.95
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.387,
+          "lon1": 38.319,
+          "top_lat": 36.26
+        },
+        "motion": "hold",
+        "note_ko": "성곽 도시 랜드마크는 접지점 기준. 핀과 겹치지 않게 동쪽으로 오프셋."
+      },
+      "fact_refs": [],
+      "scripture_refs": [
+        "Josh 6:20",
+        "Heb 11:30"
+      ],
+      "year_note_ko": "여리고 파괴층 연대는 별도 발굴 논쟁 — 이 컷은 본문 서술만 다룬다."
+    },
+    {
+      "n": 3,
+      "title": "AI AND GIBEON",
+      "title_ko": "아이와 기브온",
+      "year_label": "1400 BC",
+      "year_num": -1400,
+      "year_status": "reconstructed",
+      "narration_1line": "Ai costs Israel a defeat, and Gibeon survives by asking for a treaty.",
+      "narration_1line_ko": "아이에서 한 번 패하고, 기브온은 조약을 청해 살아남습니다.",
+      "subtitle_1line": "AI FALLS LATE, GIBEON SURVIVES",
+      "subtitle_1line_ko": "아이는 늦게, 기브온은 살아남다",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "jericho_1",
+          "ai_1",
+          "gibeon"
+        ],
+        "territory_keys": [],
+        "label_en": "JERICHO → AI → GIBEON",
+        "label_ko": "여리고 → 아이 → 기브온"
+      },
+      "pins": [
+        {
+          "place_key": "ai_1",
+          "label_en": "AI",
+          "role": "battle"
+        },
+        {
+          "place_key": "gibeon",
+          "label_en": "GIBEON",
+          "role": "arrival"
+        },
+        {
+          "place_key": "bethel_1",
+          "label_en": "BETHEL",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_israelite_army_docu",
+          "place_key": "ai_1",
+          "offset": [
+            -0.5,
+            -0.42
+          ],
+          "h": 0.9
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.256,
+          "lon1": 38.189,
+          "top_lat": 36.251
+        },
+        "motion": "pan_south",
+        "note_ko": "세 지점이 20km 안에 몰려 있다 — 라벨 충돌 주의(dx 오프셋 필수)."
+      },
+      "fact_refs": [],
+      "scripture_refs": [
+        "Josh 7:5",
+        "Josh 8:28",
+        "Josh 9:15"
+      ],
+      "year_note_ko": ""
+    },
+    {
+      "n": 4,
+      "title": "THE SOUTHERN CAMPAIGN",
+      "title_ko": "남부 원정",
+      "year_label": "1400 BC",
+      "year_num": -1400,
+      "year_status": "reconstructed",
+      "narration_1line": "One campaign takes Gibeon, Lachish, Hebron and Debir, and the south opens.",
+      "narration_1line_ko": "한 번의 원정으로 기브온, 라기스, 헤브론, 드빌이 넘어가고 남쪽이 열립니다.",
+      "subtitle_1line": "GIBEON, LACHISH, HEBRON, DEBIR",
+      "subtitle_1line_ko": "기브온에서 라기스·헤브론·드빌까지",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "gibeon",
+          "lachish",
+          "hebron",
+          "debir_1"
+        ],
+        "territory_keys": [],
+        "label_en": "GIBEON → LACHISH → HEBRON → DEBIR",
+        "label_ko": "기브온 → 라기스 → 헤브론 → 드빌"
+      },
+      "pins": [
+        {
+          "place_key": "gibeon",
+          "label_en": "GIBEON",
+          "role": "origin"
+        },
+        {
+          "place_key": "lachish",
+          "label_en": "LACHISH",
+          "role": "battle"
+        },
+        {
+          "place_key": "hebron",
+          "label_en": "HEBRON",
+          "role": "battle"
+        },
+        {
+          "place_key": "debir_1",
+          "label_en": "DEBIR",
+          "role": "battle"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_israelite_army_docu",
+          "place_key": "lachish",
+          "offset": [
+            -0.55,
+            -0.4
+          ],
+          "h": 0.88
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.05,
+          "lon1": 37.983,
+          "top_lat": 36.019
+        },
+        "motion": "pan_south",
+        "note_ko": "남부 4개 성읍. 라기스·에그론·가드가 붙어 있어 라벨 dx를 좌우로 갈라야 한다."
+      },
+      "fact_refs": [],
+      "scripture_refs": [
+        "Josh 10:29-39"
+      ],
+      "year_note_ko": ""
+    },
+    {
+      "n": 5,
+      "title": "HAZOR AND THE NORTH",
+      "title_ko": "하솔과 북쪽",
+      "year_label": "1400 BC",
+      "year_num": -1400,
+      "year_status": "reconstructed",
+      "narration_1line": "Hazor burns, and the text calls it the head of those kingdoms.",
+      "narration_1line_ko": "북쪽에서는 하솔이 불탑니다. 본문은 그 성을 그 왕국들의 머리라고 부릅니다.",
+      "subtitle_1line": "HAZOR BURNS — THE NORTHERN CAMPAIGN",
+      "subtitle_1line_ko": "하솔이 불타고, 북쪽이 넘어가다",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "hazor_1",
+          "dan",
+          "kedesh_1"
+        ],
+        "territory_keys": [],
+        "label_en": "HAZOR",
+        "label_ko": "하솔"
+      },
+      "pins": [
+        {
+          "place_key": "hazor_1",
+          "label_en": "HAZOR",
+          "role": "battle"
+        },
+        {
+          "place_key": "dan",
+          "label_en": "DAN",
+          "role": "marker"
+        },
+        {
+          "place_key": "kedesh_1",
+          "label_en": "KEDESH",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_israelite_army_docu",
+          "place_key": "hazor_1",
+          "offset": [
+            0.6,
+            -0.45
+          ],
+          "h": 0.9
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.624,
+          "lon1": 38.557,
+          "top_lat": 37.21
+        },
+        "motion": "pan_north",
+        "note_ko": "북부 갈릴리. 다볼산·나사렛과 같은 프레임에 들어오므로 라벨 최소화."
+      },
+      "fact_refs": [],
+      "scripture_refs": [
+        "Josh 11:10-13"
+      ],
+      "year_note_ko": ""
+    },
+    {
+      "n": 6,
+      "title": "SHILOH",
+      "title_ko": "실로",
+      "year_label": "1395 BC",
+      "year_num": -1395,
+      "year_status": "reconstructed",
+      "narration_1line": "The tent of meeting stands at Shiloh, and the land is divided by lot.",
+      "narration_1line_ko": "실로에 회막을 세우고, 남은 땅을 제비뽑아 나눕니다.",
+      "subtitle_1line": "THE TENT AT SHILOH, THE LAND DIVIDED",
+      "subtitle_1line_ko": "실로의 성막, 나뉘는 땅",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "shiloh",
+          "shechem",
+          "bethel_1"
+        ],
+        "territory_keys": [],
+        "label_en": "SHILOH",
+        "label_ko": "실로"
+      },
+      "pins": [
+        {
+          "place_key": "shiloh",
+          "label_en": "SHILOH",
+          "role": "marker"
+        },
+        {
+          "place_key": "shechem",
+          "label_en": "SHECHEM",
+          "role": "marker"
+        },
+        {
+          "place_key": "bethel_1",
+          "label_en": "BETHEL",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "landmark_tabernacle_docu",
+          "place_key": "shiloh",
+          "offset": [
+            0.32,
+            -0.2
+          ],
+          "h": 1.0
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.299,
+          "lon1": 38.232,
+          "top_lat": 36.425
+        },
+        "motion": "hold",
+        "note_ko": "성막 랜드마크. 세 지점이 15km 안 — 라벨은 실로만 크게, 나머지는 작은 핀."
+      },
+      "fact_refs": [],
+      "scripture_refs": [
+        "Josh 18:1",
+        "Josh 18:10"
+      ],
+      "year_note_ko": "실로 회막 시기를 1395로 두는 것은 계산값."
+    },
+    {
+      "n": 7,
+      "title": "THE NAME ON THE STELE",
+      "title_ko": "석비 위의 이름",
+      "year_label": "1208 BC",
+      "year_num": -1208,
+      "year_status": "attested",
+      "narration_1line": "By 1208 an Egyptian stele already lists Israel among the defeated in Canaan.",
+      "narration_1line_ko": "1208년의 이집트 석비에는 이미 이스라엘이 가나안에서 패한 민족으로 적혀 있습니다.",
+      "subtitle_1line": "1208 BC — ISRAEL IS ALREADY THERE",
+      "subtitle_1line_ko": "BC 1208, 이스라엘은 이미 그 땅에",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "ashkelon",
+          "gezer",
+          "jerusalem"
+        ],
+        "territory_keys": [],
+        "label_en": "ASHKELON · GEZER · ISRAEL",
+        "label_ko": "아스글론 · 게셀 · 이스라엘"
+      },
+      "pins": [
+        {
+          "place_key": "ashkelon",
+          "label_en": "ASHKELON",
+          "role": "marker"
+        },
+        {
+          "place_key": "gezer",
+          "label_en": "GEZER",
+          "role": "marker"
+        },
+        {
+          "place_key": "jerusalem",
+          "label_en": "ISRAEL",
+          "role": "arrival"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "marker_epistle_scroll_docu",
+          "place_key": "gezer",
+          "offset": [
+            0.45,
+            0.35
+          ],
+          "h": 0.62
+        },
+        {
+          "asset_id": "unit_israelite_army_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            0.65,
+            -0.4
+          ],
+          "h": 0.8
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 31.924,
+          "lon1": 37.856,
+          "top_lat": 36.134
+        },
+        "motion": "push_out",
+        "note_ko": "에필로그. 석비가 도시 셋을 도시 한정사로, 이스라엘을 사람 한정사로 적었다는 점을 자막에 담는다."
+      },
+      "fact_refs": [
+        "ex.merneptah",
+        "ex.itinerary"
+      ],
+      "scripture_refs": [],
+      "year_note_ko": "메르넵타 5년 = BC 1208 (attested). 정복 완료의 증거가 아니라 '이미 그 땅에 있었다'의 증거."
+    }
+  ],
+  "notes_ko": "fact_bank에 정복기 전용 팩트가 없어(exodus의 메르넵타·경로 2건만 해당) 나머지 컷은 여호수아 본문만 인용했다. 여리고 파괴층 연대는 발굴 논쟁이라 화면에서 주장하지 않는다.",
+  "attribution": "Bible geocoding data: OpenBible.info (CC BY 4.0) · Borders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · AI voice"
+}

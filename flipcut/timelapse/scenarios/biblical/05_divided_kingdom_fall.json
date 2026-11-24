@@ -1,0 +1,624 @@
+{
+  "schema": "flipcut-scenario/1.0",
+  "episode_id": "05_divided_kingdom_fall",
+  "order": 5,
+  "playlist": "biblical",
+  "channel": "@globeflipx",
+  "title_en": "THE DIVIDED KINGDOM — FALL OF SAMARIA AND JUDAH",
+  "title_ko": "분단왕국 — 사마리아와 유다의 몰락",
+  "logline_ko": "세겜에서 갈라진 왕국이 앗수르에 북쪽을 잃고, 바빌론에 성전을 잃는다.",
+  "era_span": {
+    "start_year": -930,
+    "end_year": -586,
+    "label_en": "930 – 586 BC",
+    "label_ko": "BC 930~586",
+    "status": "consensus",
+    "basis_ko": "시작은 역산이 모이는 BC 931/930년. 722·701·597년은 성경 밖 사료로 이중 확인되고, 586년만 바빌론 기록이 남아 있지 않다."
+  },
+  "audio_bed": "bib_march_dust_96",
+  "sfx_palette": [
+    "bib_shofar",
+    "bib_crowd",
+    "bib_stone_stamp"
+  ],
+  "preset": {
+    "file": "playlist_presets.json",
+    "key": "playlists.biblical",
+    "rail_preset": "divided_kingdom",
+    "stage": "S1",
+    "plate": "bible_s1_z8",
+    "grading": "warm_sand_teal_satellite"
+  },
+  "fact_episodes": [
+    "united_monarchy",
+    "five_empires"
+  ],
+  "territories": [
+    "israel_900",
+    "judah_900",
+    "assyria_722",
+    "babylon_586"
+  ],
+  "routes": [],
+  "cuts": [
+    {
+      "n": 1,
+      "title": "THE SPLIT AT SHECHEM",
+      "title_ko": "세겜에서 갈라지다",
+      "year_label": "930 BC",
+      "year_num": -930,
+      "year_status": "consensus",
+      "narration_1line": "Rehoboam answers the north with a whip, and ten tribes walk away at Shechem.",
+      "narration_1line_ko": "르호보암이 북쪽에 채찍으로 답하고, 세겜에서 열 지파가 떠나갑니다.",
+      "subtitle_1line": "TEN TRIBES LEAVE SHECHEM",
+      "subtitle_1line_ko": "세겜에서 열 지파가 떠나다",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "shechem",
+          "jerusalem"
+        ],
+        "territory_keys": [
+          "israel_900",
+          "judah_900"
+        ],
+        "label_en": "ISRAEL / JUDAH",
+        "label_ko": "이스라엘 / 유다"
+      },
+      "pins": [
+        {
+          "place_key": "shechem",
+          "label_en": "SHECHEM",
+          "role": "battle"
+        },
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "capital"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_prophet_docu",
+          "place_key": "shechem",
+          "offset": [
+            0.55,
+            -0.4
+          ],
+          "h": 0.9
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.292,
+          "lon1": 38.224,
+          "top_lat": 36.356
+        },
+        "motion": "hold",
+        "note_ko": "두 영토를 동시에. 팔레트는 israel(청록)·judah(금갈색)로 갈라 읽히게."
+      },
+      "fact_refs": [
+        "um.division"
+      ],
+      "scripture_refs": [
+        "1 Kgs 12:16-19"
+      ],
+      "year_note_ko": "931 또는 930. 한 값으로 못박지 말 것."
+    },
+    {
+      "n": 2,
+      "title": "TWO ALTARS",
+      "title_ko": "두 제단",
+      "year_label": "930 BC",
+      "year_num": -930,
+      "year_status": "reconstructed",
+      "narration_1line": "Jeroboam sets a golden calf in Dan and another in Bethel, at the borders.",
+      "narration_1line_ko": "여로보암이 국경인 단에, 그리고 벧엘에 금송아지를 세웁니다.",
+      "subtitle_1line": "DAN AND BETHEL — TWO ALTARS",
+      "subtitle_1line_ko": "단과 벧엘, 두 제단",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "dan",
+          "bethel_1",
+          "jerusalem"
+        ],
+        "territory_keys": [
+          "israel_900"
+        ],
+        "label_en": "ISRAEL",
+        "label_ko": "이스라엘"
+      },
+      "pins": [
+        {
+          "place_key": "dan",
+          "label_en": "DAN",
+          "role": "marker"
+        },
+        {
+          "place_key": "bethel_1",
+          "label_en": "BETHEL",
+          "role": "marker"
+        },
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "capital"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_prophet_docu",
+          "place_key": "bethel_1",
+          "offset": [
+            0.5,
+            -0.38
+          ],
+          "h": 0.85
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.477,
+          "lon1": 38.409,
+          "top_lat": 36.85
+        },
+        "motion": "pan_north",
+        "note_ko": "북쪽 끝 단에서 남쪽 벧엘·예루살렘까지 — 왕국 길이를 한 화면에."
+      },
+      "fact_refs": [],
+      "scripture_refs": [
+        "1 Kgs 12:28-30"
+      ],
+      "year_note_ko": ""
+    },
+    {
+      "n": 3,
+      "title": "OMRI BUYS A HILL",
+      "title_ko": "오므리가 산 언덕",
+      "year_label": "880 BC",
+      "year_num": -880,
+      "year_status": "reconstructed",
+      "narration_1line": "Omri buys the hill of Samaria and makes it the northern capital.",
+      "narration_1line_ko": "오므리가 사마리아 언덕을 사서 북왕국의 수도로 삼습니다.",
+      "subtitle_1line": "SAMARIA, THE NEW CAPITAL",
+      "subtitle_1line_ko": "사마리아, 새 수도",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "samaria_1",
+          "jezreel_2",
+          "shechem"
+        ],
+        "territory_keys": [
+          "israel_900"
+        ],
+        "label_en": "ISRAEL",
+        "label_ko": "이스라엘"
+      },
+      "pins": [
+        {
+          "place_key": "samaria_1",
+          "label_en": "SAMARIA",
+          "role": "capital"
+        },
+        {
+          "place_key": "jezreel_2",
+          "label_en": "JEZREEL",
+          "role": "marker"
+        },
+        {
+          "place_key": "shechem",
+          "label_en": "SHECHEM",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "landmark_walled_city_docu",
+          "place_key": "samaria_1",
+          "offset": [
+            0.42,
+            -0.18
+          ],
+          "h": 0.95
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.295,
+          "lon1": 38.228,
+          "top_lat": 36.727
+        },
+        "motion": "push_in",
+        "note_ko": "사마리아·이스르엘·세겜이 40km 안. 라벨 dx 분산."
+      },
+      "fact_refs": [],
+      "scripture_refs": [
+        "1 Kgs 16:24"
+      ],
+      "year_note_ko": "오므리 통치(BC 885~874) 중 사마리아 건설 — 계산값."
+    },
+    {
+      "n": 4,
+      "title": "ARAM AT THE GATE",
+      "title_ko": "아람, 문 앞에",
+      "year_label": "841 BC",
+      "year_num": -841,
+      "year_status": "attested",
+      "narration_1line": "Aramean pressure ends two kings, and Hazael writes his victory on stone.",
+      "narration_1line_ko": "아람의 압박이 두 왕을 끝내고, 하사엘이 그 승리를 돌에 새깁니다.",
+      "subtitle_1line": "HAZAEL'S STELE AT TEL DAN",
+      "subtitle_1line_ko": "하사엘의 승전비",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "damascus",
+          "ramoth_gilead",
+          "jezreel_2"
+        ],
+        "territory_keys": [],
+        "label_en": "DAMASCUS → RAMOTH-GILEAD",
+        "label_ko": "다메섹 → 라못 길르앗"
+      },
+      "pins": [
+        {
+          "place_key": "damascus",
+          "label_en": "DAMASCUS",
+          "role": "origin"
+        },
+        {
+          "place_key": "ramoth_gilead",
+          "label_en": "RAMOTH-GILEAD",
+          "role": "battle"
+        },
+        {
+          "place_key": "jezreel_2",
+          "label_en": "JEZREEL",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_prophet_docu",
+          "place_key": "ramoth_gilead",
+          "offset": [
+            0.55,
+            -0.4
+          ],
+          "h": 0.85
+        },
+        {
+          "asset_id": "unit_israelite_army_docu",
+          "place_key": "ramoth_gilead",
+          "offset": [
+            -0.6,
+            -0.45
+          ],
+          "h": 0.85
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.851,
+          "lon1": 38.783,
+          "top_lat": 37.21
+        },
+        "motion": "pan_east",
+        "note_ko": "다메섹에서 길르앗·이스르엘로. 텔 단 석비는 이 전쟁의 아람 쪽 기록."
+      },
+      "fact_refs": [
+        "um.teldan"
+      ],
+      "scripture_refs": [
+        "2 Kgs 8:28-29",
+        "2 Kgs 9:24-27"
+      ],
+      "year_note_ko": "하사엘 즉위와 석비 제작을 BC 842~806 범위로. 화면은 세기 단위."
+    },
+    {
+      "n": 5,
+      "title": "722 — SAMARIA FALLS",
+      "title_ko": "722, 사마리아 함락",
+      "year_label": "722 BC",
+      "year_num": -722,
+      "year_status": "debated",
+      "narration_1line": "After three years of siege, Assyria takes Samaria and deports the north.",
+      "narration_1line_ko": "삼 년을 에워싼 끝에 앗수르가 사마리아를 차지하고, 북쪽을 끌고 갑니다.",
+      "subtitle_1line": "722 BC — SAMARIA FALLS",
+      "subtitle_1line_ko": "BC 722, 사마리아 함락",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "samaria_1",
+          "nineveh"
+        ],
+        "territory_keys": [
+          "assyria_722",
+          "israel_900"
+        ],
+        "label_en": "ASSYRIA",
+        "label_ko": "아시리아"
+      },
+      "pins": [
+        {
+          "place_key": "samaria_1",
+          "label_en": "SAMARIA",
+          "role": "battle"
+        },
+        {
+          "place_key": "nineveh",
+          "label_en": "NINEVEH",
+          "role": "capital"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_assyria_docu",
+          "place_key": "samaria_1",
+          "offset": [
+            0.6,
+            -0.42
+          ],
+          "h": 0.95
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s2_z7",
+        "stage": "S2",
+        "window": {
+          "lon0": 33.241,
+          "lon1": 45.107,
+          "top_lat": 42.585
+        },
+        "motion": "pan_east",
+        "note_ko": "S2 광역 — 니네베에서 사마리아로 내려오는 축. 영토는 assyria_722 ∪ israel_900(합병 반영)."
+      },
+      "fact_refs": [
+        "fe.assyria722"
+      ],
+      "scripture_refs": [
+        "2 Kgs 17:5-6"
+      ],
+      "year_note_ko": "722(살만에셀 5세) 대 720(사르곤 2세) 논쟁. 화면 각주 필요."
+    },
+    {
+      "n": 6,
+      "title": "701 — LACHISH",
+      "title_ko": "701, 라기스",
+      "year_label": "701 BC",
+      "year_num": -701,
+      "year_status": "attested",
+      "narration_1line": "Sennacherib takes forty-six towns; Lachish falls, but Jerusalem stays behind its wall.",
+      "narration_1line_ko": "산헤립이 마흔여섯 성을 치고 라기스가 함락되지만, 예루살렘은 성벽 안에 남습니다.",
+      "subtitle_1line": "701 BC — LACHISH FALLS, JERUSALEM HOLDS",
+      "subtitle_1line_ko": "BC 701, 라기스는 함락, 예루살렘은 남다",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "lachish",
+          "jerusalem"
+        ],
+        "territory_keys": [
+          "assyria_722",
+          "judah_900"
+        ],
+        "label_en": "JUDAH UNDER ASSYRIA",
+        "label_ko": "앗수르 앞의 유다"
+      },
+      "pins": [
+        {
+          "place_key": "lachish",
+          "label_en": "LACHISH",
+          "role": "battle"
+        },
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "capital"
+        },
+        {
+          "place_key": "ashdod",
+          "label_en": "ASHDOD",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_assyria_docu",
+          "place_key": "lachish",
+          "offset": [
+            0.55,
+            -0.4
+          ],
+          "h": 0.95
+        },
+        {
+          "asset_id": "unit_roman_siege_docu",
+          "place_key": "lachish",
+          "offset": [
+            -0.65,
+            -0.45
+          ],
+          "h": 0.8
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 31.98,
+          "lon1": 37.912,
+          "top_lat": 36.048
+        },
+        "motion": "hold",
+        "note_ko": "라기스·예루살렘 40km. 앗수르 비문은 '46개 성'과 '새장에 갇힌 히스기야'를 자랑하지만 예루살렘 함락은 말하지 않는다."
+      },
+      "fact_refs": [
+        "fe.sennacherib701"
+      ],
+      "scripture_refs": [
+        "2 Kgs 18:13-14",
+        "2 Kgs 19:35-36"
+      ],
+      "year_note_ko": "701 BC (attested)."
+    },
+    {
+      "n": 7,
+      "title": "597 — THE FIRST FALL",
+      "title_ko": "597, 첫 함락",
+      "year_label": "597 BC",
+      "year_num": -597,
+      "year_status": "attested",
+      "narration_1line": "On the second of Adar, a clay tablet records that Jerusalem was taken.",
+      "narration_1line_ko": "아달월 이일, 진흙판이 유다의 성이 함락됐다고 적습니다.",
+      "subtitle_1line": "597 BC — THE CITY IS TAKEN",
+      "subtitle_1line_ko": "BC 597, 성이 함락되다",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "babylon_1",
+          "jerusalem"
+        ],
+        "territory_keys": [
+          "babylon_586"
+        ],
+        "label_en": "BABYLON",
+        "label_ko": "바빌론"
+      },
+      "pins": [
+        {
+          "place_key": "babylon_1",
+          "label_en": "BABYLON",
+          "role": "origin"
+        },
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "battle"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_babylon_docu",
+          "place_key": "babylon_1",
+          "offset": [
+            0.7,
+            -0.5
+          ],
+          "h": 0.95
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s2_z7",
+        "stage": "S2",
+        "window": {
+          "lon0": 33.783,
+          "lon1": 45.873,
+          "top_lat": 40.785
+        },
+        "motion": "pan_west",
+        "note_ko": "바빌론에서 예루살렘으로. 바빌론 연대기 BM 21946."
+      },
+      "fact_refs": [
+        "fe.babylon597"
+      ],
+      "scripture_refs": [
+        "2 Kgs 24:10-12"
+      ],
+      "year_note_ko": "BC 597년 3월 15/16일 (아달월 2일)."
+    },
+    {
+      "n": 8,
+      "title": "586 — THE TEMPLE BURNS",
+      "title_ko": "586, 성전이 타다",
+      "year_label": "586 BC",
+      "year_num": -586,
+      "year_status": "debated",
+      "narration_1line": "In Nebuchadnezzar's nineteenth year the temple burns, and no Babylonian record says so.",
+      "narration_1line_ko": "느부갓네살 십구 년에 성전이 불탑니다. 그러나 그 해를 적은 바빌론 기록은 없습니다.",
+      "subtitle_1line": "586 BC — A YEAR NO SOURCE RECORDS",
+      "subtitle_1line_ko": "BC 586, 사료가 비어 있는 해",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "babylon_1",
+          "jerusalem"
+        ],
+        "territory_keys": [
+          "babylon_586"
+        ],
+        "label_en": "BABYLON",
+        "label_ko": "바빌론"
+      },
+      "pins": [
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "battle"
+        },
+        {
+          "place_key": "bethany_1",
+          "label_en": "BETHANY",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "landmark_temple_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            0.35,
+            -0.18
+          ],
+          "h": 0.95
+        },
+        {
+          "asset_id": "unit_babylon_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            -0.6,
+            -0.45
+          ],
+          "h": 0.9
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.279,
+          "lon1": 38.211,
+          "top_lat": 36.146
+        },
+        "motion": "push_in",
+        "note_ko": "클로즈업 착지. 597(광역·사료 확인)과 586(근경·사료 공백)을 화면 크기로도 구분한다."
+      },
+      "fact_refs": [
+        "fe.babylon586"
+      ],
+      "scripture_refs": [
+        "2 Kgs 25:8-9"
+      ],
+      "year_note_ko": "586년 또는 587년 논쟁. 성경 밖 사료 없음."
+    }
+  ],
+  "notes_ko": "분단왕국 8컷. 722·701·597은 성경 밖 사료로 이중 확인, 586만 공백 — 이 대비를 8번 컷의 자막이 직접 말한다.",
+  "attribution": "Bible geocoding data: OpenBible.info (CC BY 4.0) · Borders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · AI voice"
+}

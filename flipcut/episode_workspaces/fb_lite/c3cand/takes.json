@@ -1,0 +1,25 @@
+{
+ "speed": 1.18,
+ "voice": "M1",
+ "sample_rate": 48000,
+ "takes": [
+  {
+   "i": 0,
+   "text": "Eight neighbours: Belgium six hundred and twenty, Switzerland five hundred and seventy-three — none of them is the record.",
+   "wav": "/workspace/work/fb_lite/c3cand/c_000.wav",
+   "dur": 6.646
+  },
+  {
+   "i": 1,
+   "text": "France has eight land borders. Belgium six hundred and twenty, Switzerland five hundred and seventy-three: none is the record.",
+   "wav": "/workspace/work/fb_lite/c3cand/c_001.wav",
+   "dur": 7.376
+  },
+  {
+   "i": 2,
+   "text": "Eight neighbours, from Monaco's four kilometres to Spain's six hundred and twenty-three. None of them is the record.",
+   "wav": "/workspace/work/fb_lite/c3cand/c_002.wav",
+   "dur": 5.779
+  }
+ ]
+}

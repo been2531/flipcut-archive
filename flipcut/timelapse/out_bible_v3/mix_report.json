@@ -1,0 +1,110 @@
+{
+ "voice": "en-US-BrianNeural",
+ "rate": "+0%",
+ "total_s": 30.163,
+ "lines": [
+  {
+   "tag": "01",
+   "t": 0.45,
+   "text": "One city. Five empires. Fifteen hundred years."
+  },
+  {
+   "tag": "02",
+   "t": 5.775,
+   "text": "First came Pharaoh's army."
+  },
+  {
+   "tag": "03",
+   "t": 9.35,
+   "text": "The homeland split in two."
+  },
+  {
+   "tag": "04",
+   "t": 12.85,
+   "text": "Assyria wiped out the north."
+  },
+  {
+   "tag": "05",
+   "t": 16.55,
+   "text": "Babylon burned Jerusalem."
+  },
+  {
+   "tag": "06",
+   "t": 20.175,
+   "text": "Cyrus sent the exiles home."
+  },
+  {
+   "tag": "07",
+   "t": 24.037,
+   "text": "Then came Alexander."
+  },
+  {
+   "tag": "08",
+   "t": 27.425,
+   "text": "And Rome took it all."
+  }
+ ],
+ "bed": {
+  "sources": [
+   "bib_temple_sub_60",
+   "bib_desert_wind_16"
+  ],
+  "mix": "0.72 sub + 0.42 air",
+  "lpf_hz": 7500.0,
+  "rel_db": -22.0,
+  "gap_lift_db": 8.0,
+  "hi_band_rel_db_before": -76.3,
+  "hi_band_rel_db_after": -82.2
+ },
+ "sfx": [
+  {
+   "id": "bib_shofar",
+   "at": 0.06,
+   "rel_peak_db": -17.0,
+   "why": "cover hook"
+  },
+  {
+   "id": "bib_stone_stamp",
+   "at": 6.525,
+   "rel_peak_db": -21.0,
+   "why": "arrival 02"
+  },
+  {
+   "id": "bib_stone_stamp",
+   "at": 13.65,
+   "rel_peak_db": -21.0,
+   "why": "arrival 04"
+  },
+  {
+   "id": "bib_stone_stamp",
+   "at": 17.25,
+   "rel_peak_db": -21.0,
+   "why": "arrival 05"
+  },
+  {
+   "id": "bib_stone_stamp",
+   "at": 20.925,
+   "rel_peak_db": -21.0,
+   "why": "arrival 06"
+  },
+  {
+   "id": "bib_stone_stamp",
+   "at": 24.637,
+   "rel_peak_db": -21.0,
+   "why": "arrival 07"
+  },
+  {
+   "id": "bib_stone_stamp",
+   "at": 27.975,
+   "rel_peak_db": -21.0,
+   "why": "arrival 08"
+  }
+ ],
+ "lufs": -14.5,
+ "true_peak": -1.0,
+ "lra": 3.8,
+ "voice_rms_dbfs": -19.5,
+ "gap_rms_dbfs": -29.8,
+ "voice_minus_gap_db": 10.3,
+ "note": "bed = bib_temple_sub_60 + bib_desert_wind_16 (CC0, audio_bank), low-passed 7.5 kHz, −22 dB under voice, +8 dB in gaps"
+}

@@ -1,0 +1,1006 @@
+{
+ "licence": "CC BY 4.0",
+ "attribution": "Bible geocoding data: OpenBible.info (CC BY 4.0)",
+ "coordinate_order": "lon,lat",
+ "tribes": [
+  {
+   "tribe": "Judah",
+   "ko": "유다",
+   "region": "west",
+   "anchor": [
+    35.0931,
+    31.5547
+   ],
+   "towns": [
+    {
+     "key": "hebron",
+     "coords": [
+      35.1022,
+      31.5251
+     ],
+     "name": "Hebron"
+    },
+    {
+     "key": "bethlehem",
+     "coords": [
+      35.2076,
+      31.7043
+     ],
+     "name": "Bethlehem 1"
+    },
+    {
+     "key": "lachish",
+     "coords": [
+      34.8492,
+      31.5653
+     ],
+     "name": "Lachish"
+    },
+    {
+     "key": "adullam",
+     "coords": [
+      35.0017,
+      31.6517
+     ],
+     "name": "Adullam"
+    },
+    {
+     "key": "debir_1",
+     "coords": [
+      35.0149,
+      31.4321
+     ],
+     "name": "Debir 1"
+    },
+    {
+     "key": "engedi",
+     "coords": [
+      35.3833,
+      31.45
+     ],
+     "name": "Engedi"
+    }
+   ],
+   "hull": [
+    [
+     35.0149,
+     31.4321
+    ],
+    [
+     34.8492,
+     31.5653
+    ],
+    [
+     35.0017,
+     31.6517
+    ],
+    [
+     35.2076,
+     31.7043
+    ],
+    [
+     35.3833,
+     31.45
+    ],
+    [
+     35.0149,
+     31.4321
+    ]
+   ],
+   "hull_area_km2": 936,
+   "missing_towns": [],
+   "method": "schematic convex hull of principal towns (OpenBible coords) — NOT a boundary surveyed from Joshua 13-19",
+   "note": "Josh.15 — 헤브론·베들레헴·라기스 축"
+  },
+  {
+   "tribe": "Simeon",
+   "ko": "시므온",
+   "region": "west",
+   "anchor": [
+    34.8971,
+    31.2435
+   ],
+   "towns": [
+    {
+     "key": "beersheba_1",
+     "coords": [
+      34.8408,
+      31.2447
+     ],
+     "name": "Beersheba 1"
+    },
+    {
+     "key": "hormah",
+     "coords": [
+      34.9583,
+      31.2123
+     ],
+     "name": "Hormah"
+    },
+    {
+     "key": "ziklag",
+     "coords": [
+      34.6816,
+      31.3912
+     ],
+     "name": "Ziklag"
+    },
+    {
+     "key": "arad_1",
+     "coords": [
+      35.0258,
+      31.2172
+     ],
+     "name": "Arad 1"
+    },
+    {
+     "key": "aroer_3",
+     "coords": [
+      34.9791,
+      31.1521
+     ],
+     "name": "Aroer 3"
+    }
+   ],
+   "hull": [
+    [
+     34.9791,
+     31.1521
+    ],
+    [
+     34.8408,
+     31.2447
+    ],
+    [
+     34.6816,
+     31.3912
+    ],
+    [
+     35.0258,
+     31.2172
+    ],
+    [
+     34.9791,
+     31.1521
+    ]
+   ],
+   "hull_area_km2": 191,
+   "missing_towns": [],
+   "method": "schematic convex hull of principal towns (OpenBible coords) — NOT a boundary surveyed from Joshua 13-19",
+   "note": "Josh.19.1-9 — 유다 남부 안에 둘러싸인 영역"
+  },
+  {
+   "tribe": "Benjamin",
+   "ko": "베냐민",
+   "region": "west",
+   "anchor": [
+    35.2635,
+    31.8701
+   ],
+   "towns": [
+    {
+     "key": "jerusalem",
+     "coords": [
+      35.2342,
+      31.7767
+     ],
+     "name": "Jerusalem"
+    },
+    {
+     "key": "gibeon",
+     "coords": [
+      35.1833,
+      31.8474
+     ],
+     "name": "Gibeon"
+    },
+    {
+     "key": "bethel_1",
+     "coords": [
+      35.2414,
+      31.9228
+     ],
+     "name": "Bethel 1"
+    },
+    {
+     "key": "mizpah_3",
+     "coords": [
+      35.2164,
+      31.8851
+     ],
+     "name": "Mizpah 3"
+    },
+    {
+     "key": "jericho_1",
+     "coords": [
+      35.4446,
+      31.8717
+     ],
+     "name": "Jericho 1"
+    },
+    {
+     "key": "ai_1",
+     "coords": [
+      35.2611,
+      31.9169
+     ],
+     "name": "Ai 1"
+    }
+   ],
+   "hull": [
+    [
+     35.2342,
+     31.7767
+    ],
+    [
+     35.1833,
+     31.8474
+    ],
+    [
+     35.2414,
+     31.9228
+    ],
+    [
+     35.4446,
+     31.8717
+    ],
+    [
+     35.2342,
+     31.7767
+    ]
+   ],
+   "hull_area_km2": 200,
+   "missing_towns": [],
+   "method": "schematic convex hull of principal towns (OpenBible coords) — NOT a boundary surveyed from Joshua 13-19",
+   "note": "Josh.18.11-28 — 예루살렘~여리고 축"
+  },
+  {
+   "tribe": "Dan",
+   "ko": "단",
+   "region": "west",
+   "anchor": [
+    34.9181,
+    31.8636
+   ],
+   "towns": [
+    {
+     "key": "zorah",
+     "coords": [
+      34.9853,
+      31.774
+     ],
+     "name": "Zorah"
+    },
+    {
+     "key": "aijalon_1",
+     "coords": [
+      35.0236,
+      31.8411
+     ],
+     "name": "Aijalon 1"
+    },
+    {
+     "key": "timnah_1",
+     "coords": [
+      34.9103,
+      31.7848
+     ],
+     "name": "Timnah 1"
+    },
+    {
+     "key": "joppa",
+     "coords": [
+      34.753,
+      32.0545
+     ],
+     "name": "Joppa"
+    }
+   ],
+   "hull": [
+    [
+     34.9853,
+     31.774
+    ],
+    [
+     34.9103,
+     31.7848
+    ],
+    [
+     34.753,
+     32.0545
+    ],
+    [
+     35.0236,
+     31.8411
+    ],
+    [
+     34.9853,
+     31.774
+    ]
+   ],
+   "hull_area_km2": 236,
+   "missing_towns": [],
+   "method": "schematic convex hull of principal towns (OpenBible coords) — NOT a boundary surveyed from Joshua 13-19",
+   "note": "Josh.19.40-48 첫 분깃(해안). 이후 북방 라이스(단)로 이동 — tribes_notes 참조"
+  },
+  {
+   "tribe": "Ephraim",
+   "ko": "에브라임",
+   "region": "west",
+   "anchor": [
+    35.1636,
+    32.0428
+   ],
+   "towns": [
+    {
+     "key": "shechem",
+     "coords": [
+      35.2819,
+      32.2136
+     ],
+     "name": "Shechem"
+    },
+    {
+     "key": "shiloh",
+     "coords": [
+      35.2895,
+      32.0557
+     ],
+     "name": "Shiloh"
+    },
+    {
+     "key": "gezer",
+     "coords": [
+      34.9192,
+      31.8592
+     ],
+     "name": "Gezer"
+    }
+   ],
+   "hull": [
+    [
+     34.9192,
+     31.8592
+    ],
+    [
+     35.2819,
+     32.2136
+    ],
+    [
+     35.2895,
+     32.0557
+    ],
+    [
+     34.9192,
+     31.8592
+    ]
+   ],
+   "hull_area_km2": 315,
+   "missing_towns": [],
+   "method": "schematic convex hull of principal towns (OpenBible coords) — NOT a boundary surveyed from Joshua 13-19",
+   "note": "Josh.16 — 세겜·실로 중심 산지"
+  },
+  {
+   "tribe": "Manasseh (west)",
+   "ko": "므낫세(서)",
+   "region": "west",
+   "anchor": [
+    35.1775,
+    32.592
+   ],
+   "towns": [
+    {
+     "key": "megiddo",
+     "coords": [
+      35.1844,
+      32.5853
+     ],
+     "name": "Megiddo"
+    },
+    {
+     "key": "taanach",
+     "coords": [
+      35.2191,
+      32.5215
+     ],
+     "name": "Taanach"
+    },
+    {
+     "key": "dor",
+     "coords": [
+      34.9164,
+      32.6174
+     ],
+     "name": "Dor"
+    },
+    {
+     "key": "en_dor",
+     "coords": [
+      35.3902,
+      32.6436
+     ],
+     "name": "En-dor"
+    }
+   ],
+   "hull": [
+    [
+     35.2191,
+     32.5215
+    ],
+    [
+     34.9164,
+     32.6174
+    ],
+    [
+     35.3902,
+     32.6436
+    ],
+    [
+     35.2191,
+     32.5215
+    ]
+   ],
+   "hull_area_km2": 279,
+   "missing_towns": [],
+   "method": "schematic convex hull of principal towns (OpenBible coords) — NOT a boundary surveyed from Joshua 13-19",
+   "note": "Josh.17 — 이스르엘 평야 서쪽"
+  },
+  {
+   "tribe": "Issachar",
+   "ko": "잇사갈",
+   "region": "west",
+   "anchor": [
+    35.3517,
+    32.6166
+   ],
+   "towns": [
+    {
+     "key": "jezreel_2",
+     "coords": [
+      35.328,
+      32.5579
+     ],
+     "name": "Jezreel 2"
+    },
+    {
+     "key": "shunem",
+     "coords": [
+      35.3343,
+      32.6056
+     ],
+     "name": "Shunem"
+    },
+    {
+     "key": "mount_tabor",
+     "coords": [
+      35.3929,
+      32.6863
+     ],
+     "name": "Mount Tabor"
+    }
+   ],
+   "hull": [
+    [
+     35.328,
+     32.5579
+    ],
+    [
+     35.3343,
+     32.6056
+    ],
+    [
+     35.3929,
+     32.6863
+    ],
+    [
+     35.328,
+     32.5579
+    ]
+   ],
+   "hull_area_km2": 12,
+   "missing_towns": [],
+   "method": "schematic convex hull of principal towns (OpenBible coords) — NOT a boundary surveyed from Joshua 13-19",
+   "note": "Josh.19.17-23 — 이스르엘 평야 동쪽"
+  },
+  {
+   "tribe": "Zebulun",
+   "ko": "스불론",
+   "region": "west",
+   "anchor": [
+    35.1972,
+    32.7004
+   ],
+   "towns": [
+    {
+     "key": "nazareth",
+     "coords": [
+      35.2977,
+      32.7021
+     ],
+     "name": "Nazareth"
+    },
+    {
+     "key": "jokneam",
+     "coords": [
+      35.1083,
+      32.6641
+     ],
+     "name": "Jokneam"
+    },
+    {
+     "key": "bethlehem_zeb",
+     "coords": [
+      35.1856,
+      32.7348
+     ],
+     "name": "Bethlehem 2"
+    }
+   ],
+   "hull": [
+    [
+     35.1083,
+     32.6641
+    ],
+    [
+     35.1856,
+     32.7348
+    ],
+    [
+     35.2977,
+     32.7021
+    ],
+    [
+     35.1083,
+     32.6641
+    ]
+   ],
+   "hull_area_km2": 55,
+   "missing_towns": [],
+   "method": "schematic convex hull of principal towns (OpenBible coords) — NOT a boundary surveyed from Joshua 13-19",
+   "note": "Josh.19.10-16 — 나사렛 산지"
+  },
+  {
+   "tribe": "Asher",
+   "ko": "아셀",
+   "region": "west",
+   "anchor": [
+    35.0599,
+    32.865
+   ],
+   "towns": [
+    {
+     "key": "achshaph",
+     "coords": [
+      35.1513,
+      32.8728
+     ],
+     "name": "Achshaph"
+    },
+    {
+     "key": "achzib_2",
+     "coords": [
+      35.1026,
+      33.0483
+     ],
+     "name": "Achzib 2"
+    },
+    {
+     "key": "ptolemais",
+     "coords": [
+      35.0692,
+      32.9214
+     ],
+     "name": "Ptolemais"
+    },
+    {
+     "key": "dor",
+     "coords": [
+      34.9164,
+      32.6174
+     ],
+     "name": "Dor"
+    }
+   ],
+   "hull": [
+    [
+     34.9164,
+     32.6174
+    ],
+    [
+     35.1026,
+     33.0483
+    ],
+    [
+     35.1513,
+     32.8728
+    ],
+    [
+     34.9164,
+     32.6174
+    ]
+   ],
+   "hull_area_km2": 279,
+   "missing_towns": [],
+   "method": "schematic convex hull of principal towns (OpenBible coords) — NOT a boundary surveyed from Joshua 13-19",
+   "note": "Josh.19.24-31 — 북부 해안"
+  },
+  {
+   "tribe": "Naphtali",
+   "ko": "납달리",
+   "region": "west",
+   "anchor": [
+    35.5552,
+    32.9584
+   ],
+   "towns": [
+    {
+     "key": "hazor_1",
+     "coords": [
+      35.5692,
+      33.0183
+     ],
+     "name": "Hazor 1"
+    },
+    {
+     "key": "kedesh_1",
+     "coords": [
+      35.5295,
+      33.1116
+     ],
+     "name": "Kedesh 1"
+    },
+    {
+     "key": "chinnereth",
+     "coords": [
+      35.5383,
+      32.8694
+     ],
+     "name": "Chinnereth"
+    },
+    {
+     "key": "capernaum",
+     "coords": [
+      35.575,
+      32.8811
+     ],
+     "name": "Capernaum"
+    },
+    {
+     "key": "chorazin",
+     "coords": [
+      35.5639,
+      32.9114
+     ],
+     "name": "Chorazin"
+    }
+   ],
+   "hull": [
+    [
+     35.5383,
+     32.8694
+    ],
+    [
+     35.5295,
+     33.1116
+    ],
+    [
+     35.5692,
+     33.0183
+    ],
+    [
+     35.575,
+     32.8811
+    ],
+    [
+     35.5383,
+     32.8694
+    ]
+   ],
+   "hull_area_km2": 72,
+   "missing_towns": [],
+   "method": "schematic convex hull of principal towns (OpenBible coords) — NOT a boundary surveyed from Joshua 13-19",
+   "note": "Josh.19.32-39 — 갈릴리 호 북안"
+  },
+  {
+   "tribe": "Reuben",
+   "ko": "르우벤",
+   "region": "east",
+   "anchor": [
+    35.8001,
+    31.6225
+   ],
+   "towns": [
+    {
+     "key": "dibon_1",
+     "coords": [
+      35.7766,
+      31.5022
+     ],
+     "name": "Dibon 1"
+    },
+    {
+     "key": "aroer_1",
+     "coords": [
+      35.8194,
+      31.4708
+     ],
+     "name": "Aroer 1"
+    },
+    {
+     "key": "medeba",
+     "coords": [
+      35.7955,
+      31.7161
+     ],
+     "name": "Medeba"
+    },
+    {
+     "key": "heshbon",
+     "coords": [
+      35.8091,
+      31.8008
+     ],
+     "name": "Heshbon"
+    }
+   ],
+   "hull": [
+    [
+     35.8194,
+     31.4708
+    ],
+    [
+     35.7766,
+     31.5022
+    ],
+    [
+     35.7955,
+     31.7161
+    ],
+    [
+     35.8091,
+     31.8008
+    ],
+    [
+     35.8194,
+     31.4708
+    ]
+   ],
+   "hull_area_km2": 80,
+   "missing_towns": [],
+   "method": "schematic convex hull of principal towns (OpenBible coords) — NOT a boundary surveyed from Joshua 13-19",
+   "note": "Josh.13.15-23 — 아르논 이북 모압 고원"
+  },
+  {
+   "tribe": "Gad",
+   "ko": "갓",
+   "region": "east",
+   "anchor": [
+    35.6706,
+    32.2429
+   ],
+   "towns": [
+    {
+     "key": "succoth_1",
+     "coords": [
+      35.6212,
+      32.1966
+     ],
+     "name": "Succoth 1"
+    },
+    {
+     "key": "penuel",
+     "coords": [
+      35.6921,
+      32.187
+     ],
+     "name": "Penuel"
+    },
+    {
+     "key": "mahanaim",
+     "coords": [
+      35.6867,
+      32.1857
+     ],
+     "name": "Mahanaim"
+    },
+    {
+     "key": "jabesh_gilead",
+     "coords": [
+      35.6823,
+      32.4024
+     ],
+     "name": "Jabesh-gilead"
+    }
+   ],
+   "hull": [
+    [
+     35.6867,
+     32.1857
+    ],
+    [
+     35.6212,
+     32.1966
+    ],
+    [
+     35.6823,
+     32.4024
+    ],
+    [
+     35.6921,
+     32.187
+    ],
+    [
+     35.6867,
+     32.1857
+    ]
+   ],
+   "hull_area_km2": 80,
+   "missing_towns": [],
+   "method": "schematic convex hull of principal towns (OpenBible coords) — NOT a boundary surveyed from Joshua 13-19",
+   "note": "Josh.13.24-28 — 얍복강 연안"
+  },
+  {
+   "tribe": "Manasseh (east)",
+   "ko": "므낫세(동)",
+   "region": "east",
+   "anchor": [
+    36.0179,
+    32.6776
+   ],
+   "towns": [
+    {
+     "key": "ashtaroth",
+     "coords": [
+      36.0158,
+      32.8042
+     ],
+     "name": "Ashtaroth"
+    },
+    {
+     "key": "edrei_1",
+     "coords": [
+      36.1061,
+      32.6253
+     ],
+     "name": "Edrei 1"
+    },
+    {
+     "key": "golan",
+     "coords": [
+      35.9347,
+      32.7811
+     ],
+     "name": "Golan"
+    },
+    {
+     "key": "ramoth_gilead",
+     "coords": [
+      36.015,
+      32.4999
+     ],
+     "name": "Ramoth-gilead"
+    }
+   ],
+   "hull": [
+    [
+     36.015,
+     32.4999
+    ],
+    [
+     35.9347,
+     32.7811
+    ],
+    [
+     36.0158,
+     32.8042
+    ],
+    [
+     36.1061,
+     32.6253
+    ],
+    [
+     36.015,
+     32.4999
+    ]
+   ],
+   "hull_area_km2": 273,
+   "missing_towns": [],
+   "method": "schematic convex hull of principal towns (OpenBible coords) — NOT a boundary surveyed from Joshua 13-19",
+   "note": "Josh.13.29-31 — 바산·길르앗"
+  },
+  {
+   "tribe": "Levi (cities)",
+   "ko": "레위(성읍)",
+   "region": "cities",
+   "anchor": [
+    35.6275,
+    32.3196
+   ],
+   "towns": [
+    {
+     "key": "kedesh_1",
+     "coords": [
+      35.5295,
+      33.1116
+     ],
+     "name": "Kedesh 1"
+    },
+    {
+     "key": "shechem",
+     "coords": [
+      35.2819,
+      32.2136
+     ],
+     "name": "Shechem"
+    },
+    {
+     "key": "hebron",
+     "coords": [
+      35.1022,
+      31.5251
+     ],
+     "name": "Hebron"
+    },
+    {
+     "key": "bezer",
+     "coords": [
+      35.9017,
+      31.786
+     ],
+     "name": "Bezer"
+    },
+    {
+     "key": "ramoth_gilead",
+     "coords": [
+      36.015,
+      32.4999
+     ],
+     "name": "Ramoth-gilead"
+    },
+    {
+     "key": "golan",
+     "coords": [
+      35.9347,
+      32.7811
+     ],
+     "name": "Golan"
+    }
+   ],
+   "hull": [
+    [
+     35.1022,
+     31.5251
+    ],
+    [
+     35.2819,
+     32.2136
+    ],
+    [
+     35.5295,
+     33.1116
+    ],
+    [
+     35.9347,
+     32.7811
+    ],
+    [
+     36.015,
+     32.4999
+    ],
+    [
+     35.9017,
+     31.786
+    ],
+    [
+     35.1022,
+     31.5251
+    ]
+   ],
+   "hull_area_km2": 8741,
+   "missing_towns": [],
+   "method": "schematic convex hull of principal towns (OpenBible coords) — NOT a boundary surveyed from Joshua 13-19",
+   "note": "Num.35 / Josh.20 — 영토 없이 6 도피성 + 48 성읍"
+  }
+ ],
+ "hull_warning": "Hulls are schematic. Simeon sits inside Judah; Dan's hull is the coastal first allotment (Josh 19:40-48), not the later northern home at Tel Dan. Levi has cities, not a territory."
+}

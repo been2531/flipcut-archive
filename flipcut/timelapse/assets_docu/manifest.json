@@ -1,0 +1,4254 @@
+{
+ "name": "FlipCut documentary (실사 다큐) asset bank — pedestal-free sprites",
+ "version": "1.0",
+ "canvas": [
+  512,
+  512
+ ],
+ "anchor": [
+  256,
+  488
+ ],
+ "convention": "feet on the alpha bottom (foot), centred; longest side = fit; base=0 means no plinth/ring/pole is baked in",
+ "lighting": "soft even daylight from slightly above-left, matte surfaces, muted palette",
+ "generator": "`images` command, flat #FF00FF key → matte() in assets_civ/normalize.py",
+ "halo_budget": 0.0,
+ "count": 80,
+ "eras": [
+  "ancient",
+  "earlymodern",
+  "future",
+  "medieval",
+  "modern",
+  "worldwar"
+ ],
+ "categories": [
+  "air",
+  "civilian",
+  "figure",
+  "landmark",
+  "marker",
+  "military",
+  "naval",
+  "naval_trade",
+  "tech"
+ ],
+ "assets": [
+  {
+   "id": "char_envoy_general_docu",
+   "era": "ancient",
+   "category": "figure",
+   "ko": "사신·지휘관 2인",
+   "fit": 452,
+   "file": "assets_docu/char_envoy_general_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    74,
+    36,
+    437,
+    488
+   ],
+   "size": [
+    363,
+    452
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    485
+   ],
+   "figure_h": 452,
+   "base": 0,
+   "style": "docu",
+   "group": "story-cast",
+   "use": "전령·선전포고·협상 대치 2인 컷",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint, stone), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — two ancient Near Eastern men standing face to face about a metre apart in a tense negotiation: on the left an envoy in a plain traveller's cloak and wrapped headcloth holding out a small clay tablet sealed with a cord, on the right a commander in bronze scale armour, a crested bronze helmet and a short red cloak, arms folded, no weapon drawn, a scabbarded sword hanging at his belt, both men with trimmed dark beards, both pairs of feet flat on the ground; the men do not touch, no handshake, no fighting.",
+   "raw": "assets_docu/raw/char_envoy_general_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -12.51,
+    "halo_ratio": 0.0,
+    "edge_bright": 58.7,
+    "soft_ratio": 0.0133,
+    "cover": 0.28,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0007,
+    "key": [
+     250,
+     2,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "char_king_ancient_docu",
+   "era": "ancient",
+   "category": "figure",
+   "ko": "고대 왕 — 유다·근동",
+   "fit": 452,
+   "file": "assets_docu/char_king_ancient_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    170,
+    36,
+    342,
+    488
+   ],
+   "size": [
+    172,
+    452
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    478
+   ],
+   "figure_h": 452,
+   "base": 0,
+   "style": "docu",
+   "group": "story-cast",
+   "use": "대사·선언·재판 컷의 발화자",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint, stone), muted desaturated natural palette, no glossy highlights, the only gold is a plain unadorned hammered band, no decorative gold trim, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a single ancient Judahite king of the late eighth century BC standing full-length, facing slightly left of the viewer, a long ankle-length robe of deep indigo-dyed wool with a narrow woven hem band, a plain unadorned hammered gold band crown over a wrapped linen headcloth, a short curled black beard, a rolled parchment scroll held at his right side, the left hand open at his side as if speaking to a visitor, soft leather sandals, calm dignified posture, both feet flat on the ground; no throne, no sceptre, no crown jewels, no halo.",
+   "raw": "assets_docu/raw/char_king_ancient_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -15.14,
+    "halo_ratio": 0.0,
+    "edge_bright": 68.8,
+    "soft_ratio": 0.0059,
+    "cover": 0.1846,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0007,
+    "key": [
+     251,
+     3,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "char_prophet_priest_docu",
+   "era": "ancient",
+   "category": "figure",
+   "ko": "선지자·제사장",
+   "fit": 452,
+   "file": "assets_docu/char_prophet_priest_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    174,
+    36,
+    339,
+    488
+   ],
+   "size": [
+    165,
+    452
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    485
+   ],
+   "figure_h": 452,
+   "base": 0,
+   "style": "docu",
+   "group": "story-cast",
+   "use": "경고·예언·제단 장면의 발화자",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint, stone), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a single ancient Israelite prophet-priest standing full-length facing the viewer, a plain undyed coarse linen tunic with a simple linen shoulder wrap, a long weathered wooden staff in his right hand, a rolled parchment scroll tucked under his left arm, a long grey-streaked beard, a strip of cloth binding his hair, gaunt sun-weathered face, bare feet flat on the ground, quiet authority; no mitre, no jewelled breastplate, no halo, no halo ring.",
+   "raw": "assets_docu/raw/char_prophet_priest_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -21.71,
+    "halo_ratio": 0.0,
+    "edge_bright": 119.6,
+    "soft_ratio": 0.0102,
+    "cover": 0.1925,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0004,
+    "key": [
+     251,
+     2,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "char_scholar_scribe_docu",
+   "era": "ancient",
+   "category": "figure",
+   "ko": "서기관·역사가",
+   "fit": 452,
+   "file": "assets_docu/char_scholar_scribe_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    172,
+    36,
+    340,
+    488
+   ],
+   "size": [
+    168,
+    452
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    479
+   ],
+   "figure_h": 452,
+   "base": 0,
+   "style": "docu",
+   "group": "story-cast",
+   "use": "기록·연대기·해설 컷의 1인",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint, stone), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a single ancient scribe standing full-length facing the viewer, a plain white linen kilt and a shoulder wrap, an unrolled papyrus scroll held open in both hands at chest height, a cut reed pen tucked behind one ear, a flat leather scribe's case and a small clay inkwell hanging from a cord at his belt, close-cropped black beard, alert attentive face, leather sandals, feet flat on the ground; the scroll surface is blank, no writing, no letters.",
+   "raw": "assets_docu/raw/char_scholar_scribe_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -15.09,
+    "halo_ratio": 0.0,
+    "edge_bright": 148.4,
+    "soft_ratio": 0.0063,
+    "cover": 0.1642,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0005,
+    "key": [
+     252,
+     3,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "landmark_ancient_port_docu",
+   "era": "ancient",
+   "category": "landmark",
+   "ko": "지중해 고대 항구",
+   "fit": 460,
+   "file": "assets_docu/landmark_ancient_port_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    26,
+    113,
+    486,
+    488
+   ],
+   "size": [
+    460,
+    375
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    476
+   ],
+   "figure_h": 375,
+   "base": 0,
+   "style": "docu",
+   "group": "story-landmark",
+   "use": "바울 항해·해상 무역 편의 항구",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint, stone), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — an ancient Mediterranean harbour seen from a three-quarter elevated angle: a broad stone quay of fitted ashlar blocks with iron mooring rings and stone bollards along its edge, a tall square stepped stone lighthouse tower at the end of the breakwater, stacked clay amphorae and wooden crates under a timber awning, a wooden treadwheel crane, coiled rope and a stone water stair leading down to the quay edge, weathered limestone, no people, no flag, no water, no wake; the quay wall's foundation is the lowest line.",
+   "raw": "assets_docu/raw/landmark_ancient_port_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -20.81,
+    "halo_ratio": 0.0,
+    "edge_bright": 130.0,
+    "soft_ratio": 0.01,
+    "cover": 0.2655,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0004,
+    "key": [
+     251,
+     3,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "landmark_babylon_gate_docu",
+   "era": "ancient",
+   "category": "landmark",
+   "ko": "바빌론 이슈타르 성문",
+   "fit": 460,
+   "file": "assets_docu/landmark_babylon_gate_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    26,
+    39,
+    486,
+    488
+   ],
+   "size": [
+    460,
+    449
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    486
+   ],
+   "figure_h": 449,
+   "base": 0,
+   "style": "docu",
+   "group": "story-landmark",
+   "use": "메소포타미아·바빌론 편의 도시 정체성",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint, stone), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — the Ishtar Gate of Babylon seen from a three-quarter front angle: a massive gatehouse of deep lapis-blue glazed brick with a tall barrel-vaulted arch flanked by towers with crenellated tops, the facade covered in horizontal bands of glazed relief showing alternating aurochs and mušhuššu dragons in cream and ochre, warm sun on the brick, no people, no flag; the gate stands on its own, the stone foundation course of the gate is the lowest line, no paving, no road, no path, no ground plane.",
+   "raw": "assets_docu/raw/landmark_babylon_gate_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -12.27,
+    "halo_ratio": 0.0,
+    "edge_bright": 83.2,
+    "soft_ratio": 0.0121,
+    "cover": 0.6361,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0011,
+    "key": [
+     248,
+     1,
+     247
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "landmark_early_church_docu",
+   "era": "ancient",
+   "category": "landmark",
+   "ko": "초대교회·회당",
+   "fit": 460,
+   "file": "assets_docu/landmark_early_church_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    26,
+    176,
+    486,
+    488
+   ],
+   "size": [
+    460,
+    312
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    467
+   ],
+   "figure_h": 312,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a small early Christian meeting hall of the first to second century seen from a three-quarter elevated angle: a plain rectangular mud-brick and rubble-stone house church with a flat roof and a narrow arched doorway, a simple walled courtyard with a stone bench and a clay water jar, one small round window, sun-baked plaster and weathered timber lintels, no cross emblem, no flag, no people; the walls meet the ground.",
+   "raw": "assets_docu/raw/landmark_early_church_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -20.8,
+    "halo_ratio": 0.0,
+    "edge_bright": 139.9,
+    "soft_ratio": 0.0056,
+    "cover": 0.3635,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0003,
+    "key": [
+     249,
+     3,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "landmark_nineveh_citadel_docu",
+   "era": "ancient",
+   "category": "landmark",
+   "ko": "니네베 성채·성문",
+   "fit": 460,
+   "file": "assets_docu/landmark_nineveh_citadel_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    26,
+    243,
+    486,
+    488
+   ],
+   "size": [
+    460,
+    245
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    477
+   ],
+   "figure_h": 245,
+   "base": 0,
+   "style": "docu",
+   "group": "story-landmark",
+   "use": "아시리아·니네베 편의 도시 정체성",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint, stone), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — the citadel of Nineveh seen from a three-quarter elevated angle: a massive Assyrian fortress wall of rubble stone and mud brick with a battered lower revetment, square crenellated merlons along the top, a projecting gate tower with a deep dark arched gateway and two colossal stone slabs flanking it, flat-roofed mud-brick houses and a stepped temple platform showing above the wall, sun-bleached ochre and grey masonry, no people, no flag, no siege equipment; the revetment meets the ground directly.",
+   "raw": "assets_docu/raw/landmark_nineveh_citadel_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -17.15,
+    "halo_ratio": 0.0,
+    "edge_bright": 122.0,
+    "soft_ratio": 0.0054,
+    "cover": 0.2891,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0004,
+    "key": [
+     250,
+     2,
+     251
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "landmark_roman_forum_docu",
+   "era": "ancient",
+   "category": "landmark",
+   "ko": "로마 원형경기장·포룸",
+   "fit": 460,
+   "file": "assets_docu/landmark_roman_forum_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    26,
+    188,
+    486,
+    488
+   ],
+   "size": [
+    460,
+    300
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    478
+   ],
+   "figure_h": 300,
+   "base": 0,
+   "style": "docu",
+   "group": "story-landmark",
+   "use": "신약·로마 시대 편의 도시 정체성",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint, stone), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a Roman monumental centre seen from a three-quarter elevated angle: an elliptical stone amphitheatre with three tiers of arched arcades and an attic storey, its travertine facade weathered and partly stripped, joined by a paved forum square lined with a colonnaded portico of Corinthian columns and a low basilica wall, broken column drums and paving slabs in the foreground, warm pale stone, no people, no flag; the arcade's ground-floor piers and the paving meet the ground directly.",
+   "raw": "assets_docu/raw/landmark_roman_forum_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -19.85,
+    "halo_ratio": 0.0,
+    "edge_bright": 118.6,
+    "soft_ratio": 0.0058,
+    "cover": 0.3843,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0003,
+    "key": [
+     242,
+     2,
+     241
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "landmark_tabernacle_docu",
+   "era": "ancient",
+   "category": "landmark",
+   "ko": "광야 성막(회막)",
+   "fit": 460,
+   "file": "assets_docu/landmark_tabernacle_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    26,
+    216,
+    486,
+    488
+   ],
+   "size": [
+    460,
+    272
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    450
+   ],
+   "figure_h": 272,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — the wilderness Tabernacle of Moses seen from a three-quarter elevated angle: a long rectangular tent shrine of layered goat-hair curtains over a gilded wooden frame, a fine linen screen wall enclosing a rectangular courtyard, a bronze altar and a bronze basin standing in the court, an entrance curtain of blue, purple and scarlet yarn, wooden posts and guy ropes, no flag; the courtyard posts and curtain walls stand directly on the ground.",
+   "raw": "assets_docu/raw/landmark_tabernacle_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -13.23,
+    "halo_ratio": 0.0,
+    "edge_bright": 95.0,
+    "soft_ratio": 0.0067,
+    "cover": 0.2332,
+    "corner_alpha": 0.0,
+    "edge_key": 0.001,
+    "key": [
+     252,
+     3,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "landmark_temple_docu",
+   "era": "ancient",
+   "category": "landmark",
+   "ko": "예루살렘 성전",
+   "fit": 460,
+   "file": "assets_docu/landmark_temple_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    26,
+    213,
+    486,
+    488
+   ],
+   "size": [
+    460,
+    275
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    473
+   ],
+   "figure_h": 275,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — the Jerusalem Temple on Mount Moriah seen from a three-quarter elevated angle: a massive ashlar limestone platform with a retaining wall, a broad facade of pale dressed stone with a tall pillared entrance porch, cedar-roofed side chambers, a wide monumental stairway and a low parapet, warm weathered limestone, no gold glare, no flag, no people; the platform's own retaining wall meets the ground.",
+   "raw": "assets_docu/raw/landmark_temple_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -21.48,
+    "halo_ratio": 0.0,
+    "edge_bright": 114.1,
+    "soft_ratio": 0.0066,
+    "cover": 0.3188,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0004,
+    "key": [
+     251,
+     2,
+     248
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "landmark_walled_city_docu",
+   "era": "ancient",
+   "category": "landmark",
+   "ko": "고대 성곽 도시(여리고·사마리아)",
+   "fit": 470,
+   "file": "assets_docu/landmark_walled_city_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    226,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    262
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    479
+   ],
+   "figure_h": 262,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — an ancient walled hill city of the Levant seen from a three-quarter elevated angle: a thick rubble-and-ashlar city wall with a battered glacis slope, a projecting square gate tower with a dark arched gate, a few flat-roofed stone houses showing above the wall, a rock-cut cistern mouth outside the gate, sun-bleached limestone and mud brick, no flag, no people, no siege equipment; the wall's foundation meets the ground.",
+   "raw": "assets_docu/raw/landmark_walled_city_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -22.0,
+    "halo_ratio": 0.0,
+    "edge_bright": 131.3,
+    "soft_ratio": 0.0053,
+    "cover": 0.3143,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0002,
+    "key": [
+     250,
+     2,
+     247
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "landmark_wilderness_camp_docu",
+   "era": "ancient",
+   "category": "landmark",
+   "ko": "광야 천막 진영",
+   "fit": 460,
+   "file": "assets_docu/landmark_wilderness_camp_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    26,
+    225,
+    486,
+    488
+   ],
+   "size": [
+    460,
+    263
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    478
+   ],
+   "figure_h": 263,
+   "base": 0,
+   "style": "docu",
+   "group": "story-landmark",
+   "use": "출애굽·광야 여정 편의 진영",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint, stone), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a wilderness encampment seen from a three-quarter elevated angle: a loose ring of low dark goat-hair tents of different sizes with wooden poles, guy ropes and pegs, a central circle of hearth stones with blackened clay cooking pots and a quern, a low dry-stone windbreak, bundles of firewood and waterskins on the ground, dusty ochre earth tones and weathered canvas, no people, no flag, no animals; tent skirts, ropes and pegs rest directly on the ground.",
+   "raw": "assets_docu/raw/landmark_wilderness_camp_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -17.57,
+    "halo_ratio": 0.0,
+    "edge_bright": 102.9,
+    "soft_ratio": 0.0072,
+    "cover": 0.3102,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0005,
+    "key": [
+     247,
+     2,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "marker_epistle_scroll_docu",
+   "era": "ancient",
+   "category": "marker",
+   "ko": "고대 양피지 두루마리",
+   "fit": 452,
+   "file": "assets_docu/marker_epistle_scroll_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    30,
+    166,
+    482,
+    488
+   ],
+   "size": [
+    452,
+    322
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    468
+   ],
+   "figure_h": 322,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a thick rolled parchment scroll of the first century lying at a slight angle, one end unrolled into a gently curved sheet, tied with a thin leather cord, a cut reed pen and a small clay inkwell beside it, aged yellowed parchment with visible fibre and water stains, blank weathered surface with no writing, resting directly on the ground, no stand, no base, no book cover.",
+   "raw": "assets_docu/raw/marker_epistle_scroll_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -22.81,
+    "halo_ratio": 0.0,
+    "edge_bright": 111.1,
+    "soft_ratio": 0.0075,
+    "cover": 0.3051,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0007,
+    "key": [
+     250,
+     4,
+     248
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "ship_horizon_galley_docu",
+   "era": "ancient",
+   "category": "naval",
+   "ko": "고대 갤리선 — 수평 측면(해수면 시점)",
+   "fit": 470,
+   "use": "폭풍우 바다·항해 컷인. bg_stormy_sea 위 수면 y1180 접지",
+   "view": "side_elevation_sea_level",
+   "file": "assets_docu/ship_horizon_galley_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    271,
+    491,
+    482
+   ],
+   "size": [
+    470,
+    211
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    487
+   ],
+   "waterline": [
+    256,
+    487
+   ],
+   "waterline_y": 487,
+   "figure_h": 211,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic vessel proportions, matte materials (weathered planking, painted steel, canvas, rope), muted desaturated natural palette, no glossy highlights, no gold ornament, soft overcast daylight from slightly above, crisp fine detail, strict side elevation: the camera is exactly level with the sea surface, looking straight at the ship's broadside, the ship's waterline perfectly horizontal and the hull cut off flat along one clean straight waterline, nothing drawn below that line, no sea, no water, no waves, no wake, no spray, no foam, no reflection, no horizon line, no coastline, no other ship, no aircraft, no people, no crew, isolated single subject centred with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no numbers, no name on the hull, no hull number, no logos, no watermark, no border, no display base, no pedestal, no plinth, no stand, no pole, no flagpole, no flag, no scenery, no ground plane, no cast shadow — an ancient Mediterranean war galley in broadside, a long low narrow wooden hull with a heavy bronze ram projecting forward at the bow and a tall curled sternpost at the other end, two banks of long oars swinging out along the near side with their blades ending exactly at the waterline, one mast carrying a square sail hanging in loose weathered folds from its yardarm, a row of round bronze-rimmed shields hung along the gunwale rail, an open deck with thwarts, a coiled rope and a clay water jar, dark weathered oak planking with visible caulking seams and iron nail heads, no figurehead, no pennant.",
+   "raw": "assets_docu/raw/ship_horizon_galley_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -16.65,
+    "halo_ratio": 0.0,
+    "edge_bright": 82.1,
+    "soft_ratio": 0.0129,
+    "cover": 0.1563,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0009,
+    "key": [
+     251,
+     3,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_apostle_docu",
+   "era": "ancient",
+   "category": "figure",
+   "ko": "사도·순례자(2인)",
+   "fit": 452,
+   "file": "assets_docu/unit_apostle_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    88,
+    36,
+    424,
+    488
+   ],
+   "size": [
+    336,
+    452
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    477
+   ],
+   "figure_h": 452,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — two first-century apostles walking as pilgrims, plain undyed wool cloaks, a walking staff and a rolled parchment scroll, worn sandals, one grey-bearded and one younger, feet flat on the ground.",
+   "raw": "assets_docu/raw/unit_apostle_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -17.97,
+    "halo_ratio": 0.0,
+    "edge_bright": 125.6,
+    "soft_ratio": 0.0125,
+    "cover": 0.3759,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0003,
+    "key": [
+     246,
+     3,
+     243
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_ark_covenant_docu",
+   "era": "ancient",
+   "category": "figure",
+   "ko": "언약궤 행렬(레위 제사장 4인)",
+   "fit": 452,
+   "file": "assets_docu/unit_ark_covenant_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    30,
+    208,
+    482,
+    488
+   ],
+   "size": [
+    452,
+    280
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    482
+   ],
+   "figure_h": 280,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, the only gold is plain hammered sheet gold, no decorative gold trim, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — four Levite priests in plain white linen tunics seen from the side, carrying the Ark of the Covenant on two long acacia-wood poles across their shoulders, the ark a plain rectangular acacia chest with a flat gold lid and two hammered gold cherub figures facing each other with spread wings, one older priest walking ahead, dusty bare feet flat on the ground.",
+   "raw": "assets_docu/raw/unit_ark_covenant_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -19.89,
+    "halo_ratio": 0.0,
+    "edge_bright": 133.2,
+    "soft_ratio": 0.0147,
+    "cover": 0.2353,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0004,
+    "key": [
+     248,
+     3,
+     244
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_assyria_docu",
+   "era": "ancient",
+   "category": "military",
+   "ko": "아시리아 중보병(3인 대열)",
+   "fit": 452,
+   "file": "assets_docu/unit_assyria_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    60,
+    36,
+    451,
+    488
+   ],
+   "size": [
+    391,
+    452
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    436
+   ],
+   "figure_h": 452,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — three Assyrian heavy infantrymen of the 8th century BC marching in a loose file, iron scale armour, tall pointed bronze helmets, tall curved wicker shields, ash-wood spears, braided black beards, dusty sandals, both feet flat on the ground.",
+   "raw": "assets_docu/raw/unit_assyria_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -26.13,
+    "halo_ratio": 0.0,
+    "edge_bright": 77.1,
+    "soft_ratio": 0.0183,
+    "cover": 0.3072,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0003,
+    "key": [
+     239,
+     4,
+     237
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_babylon_docu",
+   "era": "ancient",
+   "category": "military",
+   "ko": "신바빌로니아 왕실 군단(3인 대열)",
+   "fit": 452,
+   "file": "assets_docu/unit_babylon_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    30,
+    104,
+    482,
+    488
+   ],
+   "size": [
+    452,
+    384
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    475
+   ],
+   "figure_h": 384,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — three Neo-Babylonian royal guardsmen of the 6th century BC marching in a loose file, deep lapis-lazuli blue dyed wool tunics under bronze scale armour, tall crested bronze helmets, round shields painted with a striding lion emblem, iron-tipped spears, full tightly curled black beards, worn leather shoes, both feet flat on the ground.",
+   "raw": "assets_docu/raw/unit_babylon_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -17.62,
+    "halo_ratio": 0.0,
+    "edge_bright": 50.4,
+    "soft_ratio": 0.0235,
+    "cover": 0.3462,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0006,
+    "key": [
+     246,
+     3,
+     243
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_builders_docu",
+   "era": "ancient",
+   "category": "civilian",
+   "ko": "성벽 건축자",
+   "fit": 452,
+   "file": "assets_docu/unit_builders_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    30,
+    119,
+    482,
+    488
+   ],
+   "size": [
+    452,
+    369
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    474
+   ],
+   "figure_h": 369,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — three ancient masons carrying a rough-cut limestone block on a wooden shoulder yoke, one holds a chisel and mallet, coiled rope at the belt, leather aprons, dust, sandals on the ground.",
+   "raw": "assets_docu/raw/unit_builders_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -24.24,
+    "halo_ratio": 0.0,
+    "edge_bright": 88.9,
+    "soft_ratio": 0.0189,
+    "cover": 0.348,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0003,
+    "key": [
+     250,
+     2,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_camel_caravan_docu",
+   "era": "ancient",
+   "category": "naval_trade",
+   "ko": "낙타 상단",
+   "fit": 470,
+   "file": "assets_docu/unit_camel_caravan_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    195,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    293
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    467
+   ],
+   "figure_h": 293,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a trade caravan of three loaded dromedary camels with packed bales and waterskins, two robed drivers walking with a rope halter, desert-weathered cloth, hooves on the ground.",
+   "raw": "assets_docu/raw/unit_camel_caravan_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -23.21,
+    "halo_ratio": 0.0,
+    "edge_bright": 90.3,
+    "soft_ratio": 0.0204,
+    "cover": 0.2496,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0003,
+    "key": [
+     249,
+     3,
+     248
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_carthage_docu",
+   "era": "ancient",
+   "category": "military",
+   "ko": "카르타고 보병·전투 코끼리 편성",
+   "fit": 452,
+   "file": "assets_docu/unit_carthage_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    67,
+    36,
+    445,
+    488
+   ],
+   "size": [
+    378,
+    452
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    474
+   ],
+   "figure_h": 452,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a Carthaginian field column of the Second Punic War: two Libyan spearmen in unbleached linen tunics with a narrow crimson hem and simple conical bronze helmets, small round shields with a plain bronze boss and iron-tipped spears, walking beside one African war elephant that carries a plain wooden howdah with two crew and a mahout on its neck, weathered leather harness and rope girths, dusty hide and ochre cloth, both men's feet and the elephant's feet flat on the ground.",
+   "raw": "assets_docu/raw/unit_carthage_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -19.9,
+    "halo_ratio": 0.0,
+    "edge_bright": 91.3,
+    "soft_ratio": 0.0176,
+    "cover": 0.2892,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0004,
+    "key": [
+     250,
+     2,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_disciples_docu",
+   "era": "ancient",
+   "category": "figure",
+   "ko": "갈릴리 제자 무리(4인)",
+   "fit": 452,
+   "file": "assets_docu/unit_disciples_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    30,
+    126,
+    482,
+    488
+   ],
+   "size": [
+    452,
+    362
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    473
+   ],
+   "figure_h": 362,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a small band of four first-century Galilean disciples walking together: two bearded fishermen in coarse undyed linen tunics with rope belts and a heavy work apron, a young man with a woven shoulder bag, an older man with a rolled prayer shawl over his shoulder, plain leather sandals, sun-weathered faces, a reed basket of flatbread and dried fish, feet flat on the ground; ordinary working men, not robed pilgrims with staffs, no halo, no halo ring.",
+   "raw": "assets_docu/raw/unit_disciples_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -7.04,
+    "halo_ratio": 0.0,
+    "edge_bright": 96.6,
+    "soft_ratio": 0.0157,
+    "cover": 0.4055,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0014,
+    "key": [
+     251,
+     4,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_egypt_chariot_docu",
+   "era": "ancient",
+   "category": "military",
+   "ko": "이집트 전차부대(2량)",
+   "fit": 470,
+   "file": "assets_docu/unit_egypt_chariot_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    197,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    291
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    477
+   ],
+   "figure_h": 291,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — two ancient Egyptian two-man war chariots side by side, a driver and an archer with a composite bow in each, two matched horses per chariot, blue and red painted livery, six-spoked wheels, leather harness, wheels and hooves resting on the ground.",
+   "raw": "assets_docu/raw/unit_egypt_chariot_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -13.03,
+    "halo_ratio": 0.0,
+    "edge_bright": 66.4,
+    "soft_ratio": 0.0284,
+    "cover": 0.2463,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0009,
+    "key": [
+     243,
+     3,
+     248
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_exodus_docu",
+   "era": "ancient",
+   "category": "civilian",
+   "ko": "출애굽 이주민 무리",
+   "fit": 452,
+   "file": "assets_docu/unit_exodus_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    50,
+    36,
+    462,
+    488
+   ],
+   "size": [
+    412,
+    452
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    471
+   ],
+   "figure_h": 452,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a small group of ancient Israelite migrants on the move: a bearded old man leaning on a staff, a woman carrying a bundle on her head, a boy leading a goat, rolled tent cloth and a clay water jar, dusty undyed linen, sandals on the ground.",
+   "raw": "assets_docu/raw/unit_exodus_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -19.92,
+    "halo_ratio": 0.0,
+    "edge_bright": 121.0,
+    "soft_ratio": 0.017,
+    "cover": 0.4248,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0004,
+    "key": [
+     252,
+     4,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_fishing_boat_docu",
+   "era": "ancient",
+   "category": "naval_trade",
+   "ko": "1세기 갈릴리 어선",
+   "fit": 470,
+   "file": "assets_docu/unit_fishing_boat_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    93,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    395
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    479
+   ],
+   "figure_h": 395,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a first-century Galilean fishing boat seen from a three-quarter elevated angle: a small round-bellied wooden boat with clinker-style planking, a low mast with a furled square sail, oars shipped along the gunwales, a heap of woven cast net and a folded drag net with cork floats bundled inside the hull, coiled rope and a wooden bucket on the deck, weathered cedar planks, no water, no wake; nothing draped over the outside of the hull, not a warship, no ram, no sail set.",
+   "raw": "assets_docu/raw/unit_fishing_boat_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -16.56,
+    "halo_ratio": 0.0,
+    "edge_bright": 91.2,
+    "soft_ratio": 0.015,
+    "cover": 0.32,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0004,
+    "key": [
+     251,
+     4,
+     251
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_galley_docu",
+   "era": "ancient",
+   "category": "naval_trade",
+   "ko": "고대 갤리선",
+   "fit": 470,
+   "file": "assets_docu/unit_galley_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    149,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    339
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    462
+   ],
+   "figure_h": 339,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — an ancient Greek trireme warship seen from a three-quarter elevated angle, long narrow wooden hull with a bronze ram, a single furled square sail on the mast, two banks of oars along the side, weathered planking and rope, no water, no wake.",
+   "raw": "assets_docu/raw/unit_galley_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -12.86,
+    "halo_ratio": 0.0,
+    "edge_bright": 93.1,
+    "soft_ratio": 0.0231,
+    "cover": 0.1816,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0015,
+    "key": [
+     250,
+     2,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_harvest_docu",
+   "era": "ancient",
+   "category": "civilian",
+   "ko": "농부·수확꾼",
+   "fit": 452,
+   "file": "assets_docu/unit_harvest_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    30,
+    127,
+    482,
+    488
+   ],
+   "size": [
+    452,
+    361
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    476
+   ],
+   "figure_h": 361,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — three ancient farmers harvesting ripe wheat with iron sickles, sheaves bound with straw, a woven basket and a clay water jar, linen tunics and head cloths, bare feet and sandals on the ground.",
+   "raw": "assets_docu/raw/unit_harvest_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -27.11,
+    "halo_ratio": 0.0,
+    "edge_bright": 126.1,
+    "soft_ratio": 0.0247,
+    "cover": 0.3378,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0005,
+    "key": [
+     252,
+     3,
+     251
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_israelite_army_docu",
+   "era": "ancient",
+   "category": "military",
+   "ko": "고대 이스라엘 전사 3인 대열",
+   "fit": 452,
+   "file": "assets_docu/unit_israelite_army_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    30,
+    37,
+    482,
+    488
+   ],
+   "size": [
+    452,
+    451
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    469
+   ],
+   "figure_h": 451,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — three ancient Israelite warriors of the Davidic kingdom standing in a file, plain conical bronze helmets, quilted linen and leather scale corselets, small round wooden shields with bronze studs, short iron-tipped spears and a sling, curled black beards, undyed tunics with a single faded red stripe, leather sandals flat on the ground; clearly distinct from Assyrian and Babylonian soldiers, no tall pointed helmet, no wicker shield, no braided beard.",
+   "raw": "assets_docu/raw/unit_israelite_army_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -12.7,
+    "halo_ratio": 0.0,
+    "edge_bright": 77.8,
+    "soft_ratio": 0.0213,
+    "cover": 0.4399,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0007,
+    "key": [
+     250,
+     2,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_macedon_docu",
+   "era": "ancient",
+   "category": "military",
+   "ko": "마케도니아 팔랑크스(3인 대열)",
+   "fit": 452,
+   "file": "assets_docu/unit_macedon_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    124,
+    36,
+    389,
+    488
+   ],
+   "size": [
+    265,
+    452
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    486
+   ],
+   "figure_h": 452,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — three Macedonian phalangites of the 4th century BC in a dense file, eighteen-foot sarissa pikes angled forward, small round bronze-faced shields, Phrygian helmets, short purple chlamys cloaks, greaves, sandals on the ground.",
+   "raw": "assets_docu/raw/unit_macedon_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -24.61,
+    "halo_ratio": 0.0,
+    "edge_bright": 78.1,
+    "soft_ratio": 0.0196,
+    "cover": 0.1327,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0046,
+    "key": [
+     249,
+     4,
+     246
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_merchant_ship_docu",
+   "era": "ancient",
+   "category": "naval_trade",
+   "ko": "로마·페니키아 상선",
+   "fit": 470,
+   "file": "assets_docu/unit_merchant_ship_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    74,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    414
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    485
+   ],
+   "figure_h": 414,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a Roman-era merchant sailing ship seen from a three-quarter elevated angle, broad round-hulled wooden freighter, one square sail partly set, steering oar, stacked amphorae and crates lashed on deck, patched sailcloth, no water, no wake.",
+   "raw": "assets_docu/raw/unit_merchant_ship_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -8.52,
+    "halo_ratio": 0.0,
+    "edge_bright": 72.6,
+    "soft_ratio": 0.019,
+    "cover": 0.3163,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0019,
+    "key": [
+     250,
+     2,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_patriarch_shepherd_docu",
+   "era": "ancient",
+   "category": "civilian",
+   "ko": "족장·양떼 목자 무리",
+   "fit": 452,
+   "file": "assets_docu/unit_patriarch_shepherd_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    30,
+    66,
+    482,
+    488
+   ],
+   "size": [
+    452,
+    422
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    481
+   ],
+   "figure_h": 422,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — three ancient Canaanite patriarchal nomads of the second millennium BC: a bearded elder in a wrapped head cloth and long striped wool robe leaning on a shepherd's staff, a younger man with a lamb across his shoulders, a woman leading a goat on a rope, a rolled goat-hair tent bundle and a leather waterskin at their feet, dusty sandals and bare feet flat on the ground.",
+   "raw": "assets_docu/raw/unit_patriarch_shepherd_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -17.29,
+    "halo_ratio": 0.0,
+    "edge_bright": 85.9,
+    "soft_ratio": 0.0188,
+    "cover": 0.45,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0004,
+    "key": [
+     251,
+     2,
+     242
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_persia_docu",
+   "era": "ancient",
+   "category": "military",
+   "ko": "페르시아 불사신(3인 대열)",
+   "fit": 452,
+   "file": "assets_docu/unit_persia_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    59,
+    36,
+    453,
+    488
+   ],
+   "size": [
+    394,
+    452
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    425
+   ],
+   "figure_h": 452,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — three Achaemenid Persian Immortals of the 5th century BC in a marching file, tall fluted felt caps, patterned Median robes over scale corselets, wicker shields, spears and short bows, trimmed beards, soft leather shoes on the ground.",
+   "raw": "assets_docu/raw/unit_persia_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -20.72,
+    "halo_ratio": 0.0,
+    "edge_bright": 70.6,
+    "soft_ratio": 0.0173,
+    "cover": 0.3258,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0004,
+    "key": [
+     236,
+     2,
+     229
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_prophet_docu",
+   "era": "ancient",
+   "category": "figure",
+   "ko": "왕·선지자",
+   "fit": 452,
+   "file": "assets_docu/unit_prophet_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    105,
+    36,
+    407,
+    488
+   ],
+   "size": [
+    302,
+    452
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    478
+   ],
+   "figure_h": 452,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — an ancient Israelite king in a long embroidered robe with a plain gold band crown standing beside a prophet in a rough camel-hair mantle holding a staff and scroll, both bare-headed or simply wrapped, feet flat on the ground.",
+   "raw": "assets_docu/raw/unit_prophet_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -14.54,
+    "halo_ratio": 0.0,
+    "edge_bright": 72.7,
+    "soft_ratio": 0.0113,
+    "cover": 0.3963,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0011,
+    "key": [
+     251,
+     3,
+     251
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_roman_siege_docu",
+   "era": "ancient",
+   "category": "military",
+   "ko": "로마 공성 병기(발리스타·공병)",
+   "fit": 470,
+   "file": "assets_docu/unit_roman_siege_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    123,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    365
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    476
+   ],
+   "figure_h": 365,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a Roman siege train of the 1st century AD seen from a three-quarter elevated angle: a wooden torsion ballista on its timber frame with iron fittings and twisted sinew springs, a larger onager with its throwing arm cocked and a stone ball in the sling, three legionaries in lorica segmentata working the winch and stacking cut stones, a wicker siege mantlet and a coil of rope beside them, weathered timber and iron, wheels and hobnailed boots on the ground.",
+   "raw": "assets_docu/raw/unit_roman_siege_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -9.67,
+    "halo_ratio": 0.0,
+    "edge_bright": 71.4,
+    "soft_ratio": 0.0213,
+    "cover": 0.3141,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0008,
+    "key": [
+     250,
+     2,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_rome_legion_docu",
+   "era": "ancient",
+   "category": "military",
+   "ko": "로마 군단병(3인 대열)",
+   "fit": 452,
+   "file": "assets_docu/unit_rome_legion_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    54,
+    36,
+    459,
+    488
+   ],
+   "size": [
+    405,
+    452
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    424
+   ],
+   "figure_h": 452,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — three Roman legionaries of the 1st century AD marching in file, lorica segmentata banded iron armour, imperial Gallic helmets with cheek guards, rectangular curved scutum shields, drawn pila, hobnailed caligae on packed earth.",
+   "raw": "assets_docu/raw/unit_rome_legion_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -15.74,
+    "halo_ratio": 0.0,
+    "edge_bright": 69.3,
+    "soft_ratio": 0.0175,
+    "cover": 0.3357,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0006,
+    "key": [
+     246,
+     2,
+     242
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "landmark_medieval_keep_docu",
+   "era": "medieval",
+   "category": "landmark",
+   "ko": "중세 석조 성채·망루",
+   "fit": 460,
+   "file": "assets_docu/landmark_medieval_keep_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    26,
+    114,
+    486,
+    488
+   ],
+   "size": [
+    460,
+    374
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    483
+   ],
+   "figure_h": 374,
+   "base": 0,
+   "style": "docu",
+   "group": "story-landmark",
+   "use": "중세 전쟁·십자군 편의 성채",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint, stone), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a medieval stone castle seen from a three-quarter elevated angle: a tall square keep of coursed grey limestone with a projecting corner turret, crenellated parapets, a curtain wall with round flanking towers, a gatehouse with a raised iron portcullis and a lowered drawbridge over a dry ditch, narrow arrow slits, weathered stone with lichen and patched mortar, no people, no flag, no banners; the wall footings and the ditch slope meet the ground directly.",
+   "raw": "assets_docu/raw/landmark_medieval_keep_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -12.56,
+    "halo_ratio": 0.0,
+    "edge_bright": 112.4,
+    "soft_ratio": 0.0078,
+    "cover": 0.3958,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0004,
+    "key": [
+     247,
+     2,
+     246
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_caravel_docu",
+   "era": "medieval",
+   "category": "naval_trade",
+   "ko": "캐러벨 범선",
+   "fit": 470,
+   "file": "assets_docu/unit_caravel_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    49,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    439
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    474
+   ],
+   "figure_h": 439,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a sixteenth-century caravel seen from a three-quarter elevated angle, two masts with partly set square sails and a lateen mizzen, weathered planked hull, coiled ropes, no water, no wake.",
+   "raw": "assets_docu/raw/unit_caravel_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -15.47,
+    "halo_ratio": 0.0,
+    "edge_bright": 102.7,
+    "soft_ratio": 0.0194,
+    "cover": 0.3302,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0012,
+    "key": [
+     250,
+     3,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_hussar_docu",
+   "era": "medieval",
+   "category": "military",
+   "ko": "폴란드 후사르(3기 열)",
+   "fit": 470,
+   "file": "assets_docu/unit_hussar_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    59,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    429
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    430
+   ],
+   "figure_h": 429,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — three Polish winged hussars of the 17th century riding in a column, feathered wings on the back, leopard and tiger skins over steel half-armour, long hollow lances, bridle with leopard pelt, hooves on the ground.",
+   "raw": "assets_docu/raw/unit_hussar_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -14.05,
+    "halo_ratio": 0.0,
+    "edge_bright": 75.8,
+    "soft_ratio": 0.0283,
+    "cover": 0.3429,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0007,
+    "key": [
+     250,
+     3,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_knights_docu",
+   "era": "medieval",
+   "category": "military",
+   "ko": "중세 기사·기병(3기 열)",
+   "fit": 470,
+   "file": "assets_docu/unit_knights_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    101,
+    18,
+    411,
+    488
+   ],
+   "size": [
+    310,
+    470
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    447
+   ],
+   "figure_h": 470,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — three medieval knights on horseback riding in a column, mail hauberk and early plate armour, flat-topped great helms, kite shields, upright lances, caparisoned horses, hooves on the ground.",
+   "raw": "assets_docu/raw/unit_knights_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -15.4,
+    "halo_ratio": 0.0,
+    "edge_bright": 68.6,
+    "soft_ratio": 0.0148,
+    "cover": 0.2837,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0006,
+    "key": [
+     250,
+     2,
+     251
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_field_cannon_docu",
+   "era": "earlymodern",
+   "category": "military",
+   "ko": "근세 야전 대포·포병(2인)",
+   "fit": 470,
+   "file": "assets_docu/unit_field_cannon_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    210,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    278
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    469
+   ],
+   "figure_h": 278,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a late-eighteenth-century field gun worked by two artillerymen: a bronze-barrelled muzzle-loading cannon on a heavy wooden two-wheeled carriage with iron fittings, an ammunition caisson box behind it, the crew in dark blue coats and black bicorne hats handling the gun, wheels resting on the ground.",
+   "raw": "assets_docu/raw/unit_field_cannon_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -6.85,
+    "halo_ratio": 0.0,
+    "edge_bright": 63.1,
+    "soft_ratio": 0.0151,
+    "cover": 0.2617,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0008,
+    "key": [
+     246,
+     2,
+     241
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_man_of_war_docu",
+   "era": "earlymodern",
+   "category": "naval",
+   "ko": "3단 돛대 전열함",
+   "fit": 470,
+   "file": "assets_docu/unit_man_of_war_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    103,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    385
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    484
+   ],
+   "figure_h": 385,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a late-eighteenth-century three-masted ship of the line seen from a three-quarter elevated angle, tarred black hull with ochre-yellow bands, two rows of gunports with black iron cannon muzzles showing, partly furled square sails on three masts, dense shrouds and rigging, weathered deck planking, no water, no wake.",
+   "raw": "assets_docu/raw/unit_man_of_war_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -7.73,
+    "halo_ratio": 0.0,
+    "edge_bright": 72.6,
+    "soft_ratio": 0.0407,
+    "cover": 0.1895,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0047,
+    "key": [
+     248,
+     2,
+     245
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_musketeer_line_docu",
+   "era": "earlymodern",
+   "category": "military",
+   "ko": "근세 전열보병(3인 대열)",
+   "fit": 452,
+   "file": "assets_docu/unit_musketeer_line_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    30,
+    155,
+    482,
+    488
+   ],
+   "size": [
+    452,
+    333
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    481
+   ],
+   "figure_h": 333,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — three Napoleonic line infantrymen of 1805 standing in a two-rank firing line, tall black felt shakos with plain brass plates, dark blue long-tailed coats with white crossbelts, grey trousers and black gaiters, flintlock muskets with fixed bayonets at the ready, black leather cartridge boxes, both feet flat on the ground.",
+   "raw": "assets_docu/raw/unit_musketeer_line_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -6.53,
+    "halo_ratio": 0.0,
+    "edge_bright": 60.1,
+    "soft_ratio": 0.0157,
+    "cover": 0.2253,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0011,
+    "key": [
+     243,
+     4,
+     232
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_battleship_ww2_docu",
+   "era": "worldwar",
+   "category": "naval",
+   "ko": "2차대전 전함·구축함",
+   "fit": 470,
+   "file": "assets_docu/unit_battleship_ww2_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    176,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    312
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    470
+   ],
+   "figure_h": 312,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a Second World War fast battleship seen from a three-quarter elevated angle, long grey steel hull with a raked clipper bow, two heavy triple-gun turrets forward and one aft, tall lattice mast with rangefinders, rows of secondary guns and anti-aircraft mounts, weathered non-slip deck, no water, no wake.",
+   "raw": "assets_docu/raw/unit_battleship_ww2_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -9.66,
+    "halo_ratio": 0.0,
+    "edge_bright": 77.1,
+    "soft_ratio": 0.0103,
+    "cover": 0.1537,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0013,
+    "key": [
+     249,
+     4,
+     246
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_landing_craft_docu",
+   "era": "worldwar",
+   "category": "naval",
+   "ko": "2차대전 상륙정(LCVP·히긴스 보트)",
+   "fit": 470,
+   "file": "assets_docu/unit_landing_craft_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    161,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    327
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    465
+   ],
+   "figure_h": 327,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a World War Two Higgins-boat style landing craft (LCVP) seen from a three-quarter elevated angle, blunt shallow-draught wooden bow with its steel ramp lowered onto the beach, open cargo well with two rows of seated infantry in steel helmets with rifles held upright, a small armoured coxswain's house aft and two machine-gun mounts, weathered blue-grey paint with rust streaks along the strakes, no water, no wake; the flat bottom of the hull is the lowest line.",
+   "raw": "assets_docu/raw/unit_landing_craft_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -9.71,
+    "halo_ratio": 0.0,
+    "edge_bright": 69.8,
+    "soft_ratio": 0.0073,
+    "cover": 0.2699,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0009,
+    "key": [
+     249,
+     2,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_submarine_docu",
+   "era": "worldwar",
+   "category": "naval",
+   "ko": "잠수함 수면 항주",
+   "fit": 470,
+   "file": "assets_docu/unit_submarine_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    225,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    263
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    482
+   ],
+   "figure_h": 263,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a diesel-electric attack submarine running on the surface seen from a three-quarter elevated angle, long black teardrop hull with a raised conning-tower fairwater, periscopes and a small deck gun, diving planes and propeller, waterline staining and rust streaks, no water, no wake.",
+   "raw": "assets_docu/raw/unit_submarine_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -6.86,
+    "halo_ratio": 0.0,
+    "edge_bright": 66.7,
+    "soft_ratio": 0.0072,
+    "cover": 0.1567,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0012,
+    "key": [
+     252,
+     3,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_ww1_infantry_docu",
+   "era": "worldwar",
+   "category": "military",
+   "ko": "1차대전 참호 보병(3인 대열)",
+   "fit": 452,
+   "file": "assets_docu/unit_ww1_infantry_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    30,
+    251,
+    482,
+    488
+   ],
+   "size": [
+    452,
+    237
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    485
+   ],
+   "figure_h": 237,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — three First World War infantrymen of 1917 advancing in a loose file, flat-brimmed Brodie steel helmets, khaki wool tunics with canvas webbing and small box respirators, puttees and mud-caked ankle boots, bolt-action magazine rifles with fixed bayonets, canvas haversacks, both feet flat on the ground.",
+   "raw": "assets_docu/raw/unit_ww1_infantry_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -23.71,
+    "halo_ratio": 0.0,
+    "edge_bright": 87.3,
+    "soft_ratio": 0.0136,
+    "cover": 0.1464,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0003,
+    "key": [
+     249,
+     3,
+     248
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_ww2_bomber_docu",
+   "era": "worldwar",
+   "category": "air",
+   "ko": "2차대전 프로펠러 폭격기 편대(3기)",
+   "fit": 470,
+   "file": "assets_docu/unit_ww2_bomber_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    217,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    271
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    470
+   ],
+   "figure_h": 271,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — three Second World War four-engined propeller bombers flying in a tight V formation, seen from a three-quarter high angle, matte olive-drab and dark grey camouflage with weathered panel lines, no national markings, glazed nose and cockpit, exhaust staining along the engine nacelles, blurred propeller discs. no support structure, no pylon, no strings, no visible exhaust plume, no contrail, flying unsupported,",
+   "raw": "assets_docu/raw/unit_ww2_bomber_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -8.36,
+    "halo_ratio": 0.0,
+    "edge_bright": 87.6,
+    "soft_ratio": 0.0133,
+    "cover": 0.1152,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0009,
+    "key": [
+     249,
+     4,
+     227
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_ww2_carrier_docu",
+   "era": "worldwar",
+   "category": "naval",
+   "ko": "2차대전 항공모함",
+   "fit": 470,
+   "file": "assets_docu/unit_ww2_carrier_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    228,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    260
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    468
+   ],
+   "figure_h": 260,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a World War Two fleet aircraft carrier of 1942 seen from a three-quarter elevated angle, straight flush wooden flight deck with a dark deck-edge stripe and parked propeller fighters and dive bombers ranged forward, compact island superstructure with a lattice mast on the starboard side, weathered grey hull with a dark two-tone camouflage measure and rust streaks, no water, no wake.",
+   "raw": "assets_docu/raw/unit_ww2_carrier_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -12.94,
+    "halo_ratio": 0.0,
+    "edge_bright": 84.7,
+    "soft_ratio": 0.0074,
+    "cover": 0.1587,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0009,
+    "key": [
+     251,
+     2,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_ww2_infantry_docu",
+   "era": "worldwar",
+   "category": "military",
+   "ko": "2차 세계대전 보병(3인 대열)",
+   "fit": 452,
+   "file": "assets_docu/unit_ww2_infantry_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    30,
+    183,
+    482,
+    488
+   ],
+   "size": [
+    452,
+    305
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    481
+   ],
+   "figure_h": 305,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — three World War Two infantrymen of 1943 marching in a loose file, worn field-grey greatcoats over padded jackets, scuffed steel helmets, canvas belts and bread bags, bolt-action rifles slung muzzle-down, cloth wraps over the boots, gaunt dirty faces, both feet flat on the ground.",
+   "raw": "assets_docu/raw/unit_ww2_infantry_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -9.47,
+    "halo_ratio": 0.0,
+    "edge_bright": 94.1,
+    "soft_ratio": 0.0127,
+    "cover": 0.2513,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0008,
+    "key": [
+     246,
+     3,
+     244
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_ww2_tank_docu",
+   "era": "worldwar",
+   "category": "military",
+   "ko": "2차대전 중형전차(3량 종대)",
+   "fit": 470,
+   "file": "assets_docu/unit_ww2_tank_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    118,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    370
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    474
+   ],
+   "figure_h": 370,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — three Second World War medium tanks in a column seen from a three-quarter elevated angle, matte olive-drab and faded grey paint, rounded cast turrets with short high-velocity guns, steel track links and small bogie wheels, stowage boxes and tow cables, dust-dulled armour with no gloss, tracks resting on the ground.",
+   "raw": "assets_docu/raw/unit_ww2_tank_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -10.93,
+    "halo_ratio": 0.0,
+    "edge_bright": 72.0,
+    "soft_ratio": 0.0073,
+    "cover": 0.3027,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0007,
+    "key": [
+     251,
+     3,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "char_engineer_analyst_docu",
+   "era": "modern",
+   "category": "figure",
+   "ko": "기술자·분석가 2인",
+   "fit": 452,
+   "file": "assets_docu/char_engineer_analyst_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    122,
+    36,
+    389,
+    488
+   ],
+   "size": [
+    267,
+    452
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    478
+   ],
+   "figure_h": 452,
+   "base": 0,
+   "style": "docu",
+   "group": "story-cast",
+   "use": "기술·공급망·시설 브리핑 2인 컷",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint, stone), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — two modern technical staff standing side by side facing the viewer: on the left an engineer in a white cleanroom coverall with the hood up and clear safety glasses holding a rugged tablet at chest height, on the right an analyst in a navy work shirt and a white hard hat holding a clipboard, plain lanyards with no logos, boots flat on the ground; no machinery, no cables, no scenery.",
+   "raw": "assets_docu/raw/char_engineer_analyst_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -4.01,
+    "halo_ratio": 0.0,
+    "edge_bright": 121.6,
+    "soft_ratio": 0.0123,
+    "cover": 0.2738,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0014,
+    "key": [
+     251,
+     2,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "char_leader_modern_docu",
+   "era": "modern",
+   "category": "figure",
+   "ko": "현대 외교관 2인 — 3/4 반후면",
+   "fit": 452,
+   "file": "assets_docu/char_leader_modern_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    126,
+    36,
+    385,
+    488
+   ],
+   "size": [
+    259,
+    452
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    485
+   ],
+   "figure_h": 452,
+   "base": 0,
+   "style": "docu",
+   "group": "story-cast",
+   "use": "정상회담·외교 협상 2인 컷 — 3/4 반후면, 정면 얼굴 0 (실존 인물 비유사)",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint, stone), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — two modern diplomats standing side by side about a metre apart, both turned away from the camera at a three-quarter rear angle: the camera sits behind their shoulders and slightly to the left, so we see the backs of both heads, both shoulders and the back of each suit, with at most a sliver of one cheek and ear in profile at the edge of each head; neither face is turned toward the viewer and neither head looks back over a shoulder; on the left a man of medium height in a dark navy suit with short grey hair, holding a slim leather document folder down at his side; on the right a woman in a charcoal suit with shoulder-length dark hair, both hands loosely clasped behind her back; plain shirts and ties with no lapel pins, no flags, no national insignia, no hats, no badges; dark leather shoes flat on the ground; generic anonymous officials, not a portrait of any real person, no resemblance to any known head of state, no front-facing face.",
+   "raw": "assets_docu/raw/char_leader_modern_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -2.64,
+    "halo_ratio": 0.0,
+    "edge_bright": 51.4,
+    "soft_ratio": 0.0121,
+    "cover": 0.2706,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0019,
+    "key": [
+     251,
+     3,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "landmark_industrial_hub_docu",
+   "era": "modern",
+   "category": "landmark",
+   "ko": "현대 항만 크레인·물류 허브",
+   "fit": 460,
+   "file": "assets_docu/landmark_industrial_hub_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    26,
+    210,
+    486,
+    488
+   ],
+   "size": [
+    460,
+    278
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    483
+   ],
+   "figure_h": 278,
+   "base": 0,
+   "style": "docu",
+   "group": "story-landmark",
+   "use": "해협·공급망·물류 편의 항만",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint, stone), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a modern container terminal seen from a three-quarter elevated angle: three tall ship-to-shore gantry cranes on rails with their booms raised, long rows of stacked shipping containers in faded blue, red, green and grey, a paved quay of concrete slabs with lane markings, a steel warehouse and a row of refrigerated container plugs, tyre marks and rust streaks, no ships, no water, no people, no logos, no text; the crane rails and quay surface are the lowest line.",
+   "raw": "assets_docu/raw/landmark_industrial_hub_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -12.86,
+    "halo_ratio": 0.0,
+    "edge_bright": 105.1,
+    "soft_ratio": 0.0104,
+    "cover": 0.2575,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0011,
+    "key": [
+     249,
+     2,
+     248
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "landmark_modern_capitol_docu",
+   "era": "modern",
+   "category": "landmark",
+   "ko": "현대 국회의사당·정부 청사",
+   "fit": 460,
+   "file": "assets_docu/landmark_modern_capitol_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    26,
+    270,
+    486,
+    488
+   ],
+   "size": [
+    460,
+    218
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    472
+   ],
+   "figure_h": 218,
+   "base": 0,
+   "style": "docu",
+   "group": "story-landmark",
+   "use": "현대 지정학·정상회담 편의 수도",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint, stone), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a modern national capitol complex seen from a three-quarter elevated angle: a broad assembly hall with a shallow dome and a colonnade of tall square piers in pale stone and bronze-tinted glass, a lower administration wing with a long horizontal window band, a wide graded stone plaza with shallow steps and two empty stone plinths, clean civic masonry with no ornament, cool overcast daylight, no people, no flag, no flagpole, no text; the building's plinth and the plaza steps meet the ground directly.",
+   "raw": "assets_docu/raw/landmark_modern_capitol_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -11.01,
+    "halo_ratio": 0.0,
+    "edge_bright": 149.0,
+    "soft_ratio": 0.0051,
+    "cover": 0.2419,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0006,
+    "key": [
+     252,
+     3,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "marker_bunker_base_docu",
+   "era": "modern",
+   "category": "marker",
+   "ko": "군사기지·지휘 벙커",
+   "fit": 460,
+   "file": "assets_docu/marker_bunker_base_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    26,
+    144,
+    486,
+    488
+   ],
+   "size": [
+    460,
+    344
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    473
+   ],
+   "figure_h": 344,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a modern military command bunker seen from a three-quarter elevated angle, a low reinforced-concrete structure with sloped walls and a heavy steel blast door, sandbag revetments and camouflage netting around it, a slim antenna mast with two small dishes, a concrete apron flush with the earth, weathered grey concrete, sitting flat on the ground.",
+   "raw": "assets_docu/raw/marker_bunker_base_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -14.36,
+    "halo_ratio": 0.0,
+    "edge_bright": 104.7,
+    "soft_ratio": 0.0068,
+    "cover": 0.2755,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0005,
+    "key": [
+     252,
+     3,
+     251
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "marker_radar_docu",
+   "era": "modern",
+   "category": "marker",
+   "ko": "방공 레이더 기지",
+   "fit": 460,
+   "file": "assets_docu/marker_radar_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    26,
+    178,
+    486,
+    488
+   ],
+   "size": [
+    460,
+    310
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    482
+   ],
+   "figure_h": 310,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a modern air-defence radar site: a heavy military truck carrying a large rotating planar array radar, its outrigger legs lowered, sandbags and cable drums beside it, matte military green, tyres on the ground.",
+   "raw": "assets_docu/raw/marker_radar_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -12.53,
+    "halo_ratio": 0.0,
+    "edge_bright": 49.5,
+    "soft_ratio": 0.0122,
+    "cover": 0.2265,
+    "corner_alpha": 0.0,
+    "edge_key": 0.001,
+    "key": [
+     251,
+     4,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "ship_horizon_tanker_docu",
+   "era": "modern",
+   "category": "naval_trade",
+   "ko": "현대 VLCC 원유 유조선 — 수평 측면",
+   "fit": 492,
+   "use": "해협·공급망 컷인. 수면선 접지, 선체는 폭이 길이의 6배",
+   "view": "side_elevation_sea_level",
+   "file": "assets_docu/ship_horizon_tanker_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    10,
+    413,
+    502,
+    488
+   ],
+   "size": [
+    492,
+    75
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    487
+   ],
+   "waterline": [
+    256,
+    487
+   ],
+   "waterline_y": 487,
+   "figure_h": 75,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic vessel proportions, matte materials (weathered planking, painted steel, canvas, rope), muted desaturated natural palette, no glossy highlights, no gold ornament, soft overcast daylight from slightly above, crisp fine detail, strict side elevation: the camera is exactly level with the sea surface, looking straight at the ship's broadside, the ship's waterline perfectly horizontal and the hull cut off flat along one clean straight waterline, nothing drawn below that line, no sea, no water, no waves, no wake, no spray, no foam, no reflection, no horizon line, no coastline, no other ship, no aircraft, no people, no crew, isolated single subject centred with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no numbers, no name on the hull, no hull number, no logos, no watermark, no border, no display base, no pedestal, no plinth, no stand, no pole, no flagpole, no flag, no scenery, no ground plane, no cast shadow — a very large crude carrier (VLCC) supertanker in broadside, an extremely long low hull about six times longer than everything that rises above the water, deep red antifouling paint under a dark boot-top stripe and pale grey topsides streaked with rust running down from the deck edge, a wide flat main deck lined with long pipelines, catwalks and a central manifold of valve wheels, a few short vent masts, one compact white accommodation block with a single tall funnel and a small helideck at the stern, a simple bulbous bow meeting the waterline; no containers, no cranes, no deck cargo.",
+   "raw": "assets_docu/raw/ship_horizon_tanker_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -4.51,
+    "halo_ratio": 0.0,
+    "edge_bright": 123.6,
+    "soft_ratio": 0.0065,
+    "cover": 0.0738,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0024,
+    "key": [
+     251,
+     4,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "ship_horizon_warship_docu",
+   "era": "modern",
+   "category": "naval",
+   "ko": "현대 이지스 구축함 — 수평 측면",
+   "fit": 492,
+   "use": "해전·호위·항모전단 컷인. 수면선 접지",
+   "view": "side_elevation_sea_level",
+   "file": "assets_docu/ship_horizon_warship_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    10,
+    361,
+    502,
+    488
+   ],
+   "size": [
+    492,
+    127
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    487
+   ],
+   "waterline": [
+    256,
+    487
+   ],
+   "waterline_y": 487,
+   "figure_h": 127,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic vessel proportions, matte materials (weathered planking, painted steel, canvas, rope), muted desaturated natural palette, no glossy highlights, no gold ornament, soft overcast daylight from slightly above, crisp fine detail, strict side elevation: the camera is exactly level with the sea surface, looking straight at the ship's broadside, the ship's waterline perfectly horizontal and the hull cut off flat along one clean straight waterline, nothing drawn below that line, no sea, no water, no waves, no wake, no spray, no foam, no reflection, no horizon line, no coastline, no other ship, no aircraft, no people, no crew, isolated single subject centred with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no numbers, no name on the hull, no hull number, no logos, no watermark, no border, no display base, no pedestal, no plinth, no stand, no pole, no flagpole, no flag, no scenery, no ground plane, no cast shadow — a modern guided-missile destroyer in broadside, a long low haze-grey steel hull with a raked bow and a straight sheer line, a single enclosed five-inch gun turret forward, a blocky forward superstructure carrying a faceted mast with flat octagonal radar panels and a small navigation bridge, a deck array of closed vertical-launch hatches forward of the bridge, a low funnel block amidships with a closed canister launcher, a compact helicopter hangar and an empty flight deck aft, weathered grey paint with rust streaks along the waterline.",
+   "raw": "assets_docu/raw/ship_horizon_warship_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -3.74,
+    "halo_ratio": 0.0,
+    "edge_bright": 127.6,
+    "soft_ratio": 0.0055,
+    "cover": 0.0833,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0019,
+    "key": [
+     248,
+     4,
+     229
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_amphibious_landing_docu",
+   "era": "modern",
+   "category": "naval",
+   "ko": "상륙정·상륙 보병",
+   "fit": 470,
+   "file": "assets_docu/unit_amphibious_landing_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    137,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    351
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    478
+   ],
+   "figure_h": 351,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — an amphibious landing: a grey naval landing craft with its bow ramp lowered to the shore, four soldiers in camouflage advancing down the ramp with rifles, a tracked amphibious assault vehicle waiting behind on the deck, matte naval grey and olive drab, weathering and salt streaks, ramp and boots on the ground, no water, no wake.",
+   "raw": "assets_docu/raw/unit_amphibious_landing_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -10.6,
+    "halo_ratio": 0.0,
+    "edge_bright": 79.7,
+    "soft_ratio": 0.0113,
+    "cover": 0.3593,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0013,
+    "key": [
+     251,
+     3,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_armor_docu",
+   "era": "modern",
+   "category": "military",
+   "ko": "현대 기갑부대(3량 종대)",
+   "fit": 470,
+   "file": "assets_docu/unit_armor_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    129,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    359
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    475
+   ],
+   "figure_h": 359,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — three modern main battle tanks in a column seen from a three-quarter elevated angle, dusty tan and green camouflage, worn tracks and stowage boxes, thermal sight hoods, tracks resting on the ground.",
+   "raw": "assets_docu/raw/unit_armor_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -16.45,
+    "halo_ratio": 0.0,
+    "edge_bright": 85.4,
+    "soft_ratio": 0.0073,
+    "cover": 0.2834,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0006,
+    "key": [
+     251,
+     3,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_artillery_mlrs_docu",
+   "era": "modern",
+   "category": "military",
+   "ko": "다연장로켓·자주포",
+   "fit": 470,
+   "file": "assets_docu/unit_artillery_mlrs_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    206,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    282
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    479
+   ],
+   "figure_h": 282,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a modern truck-mounted multiple-launch rocket system with an armoured cab and a pod of six rocket tubes elevated on its hydraulic launcher, standing beside a tracked self-propelled 155 mm howitzer with its long barrel raised, matte olive and tan camouflage, stabiliser legs lowered, tyres and tracks resting on the ground.",
+   "raw": "assets_docu/raw/unit_artillery_mlrs_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -10.04,
+    "halo_ratio": 0.0,
+    "edge_bright": 61.3,
+    "soft_ratio": 0.0119,
+    "cover": 0.2134,
+    "corner_alpha": 0.0,
+    "edge_key": 0.001,
+    "key": [
+     251,
+     2,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_carrier_docu",
+   "era": "modern",
+   "category": "naval_trade",
+   "ko": "항공모함",
+   "fit": 470,
+   "file": "assets_docu/unit_carrier_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    210,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    278
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    465
+   ],
+   "figure_h": 278,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a modern nuclear aircraft carrier seen from a three-quarter elevated angle, flat flight deck with parked fighters and helicopters, island superstructure with radar masts, weathered grey non-skid deck, no water, no wake.",
+   "raw": "assets_docu/raw/unit_carrier_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -9.7,
+    "halo_ratio": 0.0,
+    "edge_bright": 99.4,
+    "soft_ratio": 0.0099,
+    "cover": 0.1656,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0014,
+    "key": [
+     251,
+     3,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_container_ship_docu",
+   "era": "modern",
+   "category": "naval_trade",
+   "ko": "컨테이너 화물선",
+   "fit": 470,
+   "file": "assets_docu/unit_container_ship_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    157,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    331
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    468
+   ],
+   "figure_h": 331,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a large modern container ship seen from a three-quarter elevated angle, hull loaded with stacked colour-faded containers, white accommodation block aft, funnel and radar mast, rust streaks, no water, no wake.",
+   "raw": "assets_docu/raw/unit_container_ship_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -9.62,
+    "halo_ratio": 0.0,
+    "edge_bright": 91.5,
+    "soft_ratio": 0.009,
+    "cover": 0.2717,
+    "corner_alpha": 0.0,
+    "edge_key": 0.001,
+    "key": [
+     244,
+     2,
+     243
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_cyber_server_docu",
+   "era": "modern",
+   "category": "tech",
+   "ko": "데이터센터 서버랙·사이버 노드",
+   "fit": 470,
+   "use": "사이버전·인프라 스토리 — 데이터센터·해저케이블·AI 전력 컷",
+   "file": "assets_docu/unit_cyber_server_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    116,
+    18,
+    395,
+    488
+   ],
+   "size": [
+    279,
+    470
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    469
+   ],
+   "figure_h": 470,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (painted steel, concrete, glass, cable sheathing), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no numbers, no logos, no branding, no printed labels, no readable markings, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a modern data-centre server rack seen from a three-quarter elevated angle: one full-height black steel cabinet with the front frame open and no door, three shelves of flat rack server units showing rows of tiny amber and pale blue status lights, neat bundles of blue and grey network cables looping from the server ports up into a short overhead cable tray fixed on the cabinet's own top frame, a slim floor-standing cooling unit beside it with a plain louvered grille, matte dark grey and black metal, every surface unmarked, the cabinet's levelling feet and the cooler's castors resting on the floor.",
+   "raw": "assets_docu/raw/unit_cyber_server_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -11.4,
+    "halo_ratio": 0.0,
+    "edge_bright": 51.5,
+    "soft_ratio": 0.0144,
+    "cover": 0.3685,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0013,
+    "key": [
+     251,
+     2,
+     251
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_euv_lithography_docu",
+   "era": "modern",
+   "category": "tech",
+   "ko": "EUV 노광 장비·웨이퍼 모듈",
+   "fit": 470,
+   "use": "반도체 팹 스토리 — 92% SUB-10NM / 74% BELOW 7NM 같은 수치 컷의 주역",
+   "file": "assets_docu/unit_euv_lithography_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    157,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    331
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    471
+   ],
+   "figure_h": 331,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (painted steel, concrete, glass, cable sheathing), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no numbers, no logos, no branding, no printed labels, no readable markings, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a modern extreme-ultraviolet lithography scanner seen from a three-quarter elevated angle: one large sealed machine roughly the size of a city bus, a matte off-white panelled enclosure with recessed access doors and lift handles, a front wafer-handling bay with a robot arm inside a glass panel, a flat operator console with a completely blank dark screen beside it, thick grey cable conduits and a stainless steel wafer transport cart with two open flat wafer carriers holding mirror-polished silicon wafers, small anonymous cooling grilles, every panel unmarked, the machine's own castor feet and the cart's wheels resting on the ground.",
+   "raw": "assets_docu/raw/unit_euv_lithography_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -2.98,
+    "halo_ratio": 0.0,
+    "edge_bright": 128.7,
+    "soft_ratio": 0.0079,
+    "cover": 0.428,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0021,
+    "key": [
+     250,
+     2,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_fighter_docu",
+   "era": "modern",
+   "category": "military",
+   "ko": "현대 전투기 편대(3기)",
+   "fit": 470,
+   "file": "assets_docu/unit_fighter_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    228,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    260
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    482
+   ],
+   "figure_h": 260,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — three modern multirole fighter jets in a tight echelon formation banking slightly, seen from a three-quarter high angle, matte grey-green camouflage with weathered panel lines, external fuel tanks and wingtip missiles. no support structure, no pylon, no strings, flying unsupported,",
+   "raw": "assets_docu/raw/unit_fighter_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -8.72,
+    "halo_ratio": 0.0,
+    "edge_bright": 106.0,
+    "soft_ratio": 0.013,
+    "cover": 0.159,
+    "corner_alpha": 0.0,
+    "edge_key": 0.001,
+    "key": [
+     247,
+     4,
+     243
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_flying_missile_docu",
+   "era": "modern",
+   "category": "air",
+   "ko": "순항·탄도 미사일 비행 편대(3기)",
+   "fit": 470,
+   "file": "assets_docu/unit_flying_missile_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    215,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    273
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    482
+   ],
+   "figure_h": 273,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — three sleek unmanned winged aircraft resembling modern cruise missiles flying in a staggered formation, seen from a three-quarter elevated angle, slender matte grey-green cylindrical fuselages with small swept wings and tail fins, weathered panel lines, pale nose caps. no support structure, no pylon, no strings, no visible exhaust plume, no contrail, flying unsupported,",
+   "raw": "assets_docu/raw/unit_flying_missile_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -8.36,
+    "halo_ratio": 0.0,
+    "edge_bright": 114.4,
+    "soft_ratio": 0.0112,
+    "cover": 0.1424,
+    "corner_alpha": 0.0,
+    "edge_key": 0.001,
+    "key": [
+     248,
+     8,
+     246
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_fpv_drone_docu",
+   "era": "modern",
+   "category": "air",
+   "ko": "전술·자폭 드론 편대(3기)",
+   "fit": 470,
+   "file": "assets_docu/unit_fpv_drone_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    91,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    397
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    480
+   ],
+   "figure_h": 397,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — three small modern reconnaissance quadcopter drones flying in a staggered formation, seen from a three-quarter high angle, each a compact four-rotor craft with a moulded sensor pod slung underneath, matte dark grey and olive composite panels, thin whip antennas, blurred spinning propellers. no support structure, no pylon, no strings, no visible exhaust plume, no contrail, flying unsupported,",
+   "raw": "assets_docu/raw/unit_fpv_drone_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -3.18,
+    "halo_ratio": 0.0,
+    "edge_bright": 55.2,
+    "soft_ratio": 0.0143,
+    "cover": 0.0859,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0018,
+    "key": [
+     251,
+     4,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_helicopter_docu",
+   "era": "modern",
+   "category": "military",
+   "ko": "공격헬기 편대(3기)",
+   "fit": 470,
+   "file": "assets_docu/unit_helicopter_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    221,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    267
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    479
+   ],
+   "figure_h": 267,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — three modern attack helicopters in a low staggered formation, matte dark olive camouflage, stub wings with rocket pods, four-blade rotors, sensor turret under the nose. no support structure, no pylon, no strings, flying unsupported,",
+   "raw": "assets_docu/raw/unit_helicopter_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -4.98,
+    "halo_ratio": 0.0,
+    "edge_bright": 45.6,
+    "soft_ratio": 0.0191,
+    "cover": 0.1109,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0018,
+    "key": [
+     245,
+     5,
+     247
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_infantry_docu",
+   "era": "modern",
+   "category": "military",
+   "ko": "현대 보병 분대(3인 대열)",
+   "fit": 452,
+   "file": "assets_docu/unit_infantry_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    30,
+    40,
+    482,
+    488
+   ],
+   "size": [
+    452,
+    448
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    485
+   ],
+   "figure_h": 448,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — three modern infantrymen in a file, olive and tan combat uniforms, kevlar helmets with night-vision mounts, plate carriers, assault rifles at low ready, dusty boots flat on the ground.",
+   "raw": "assets_docu/raw/unit_infantry_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -15.97,
+    "halo_ratio": 0.0,
+    "edge_bright": 58.1,
+    "soft_ratio": 0.0216,
+    "cover": 0.3974,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0006,
+    "key": [
+     249,
+     4,
+     248
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_lng_carrier_docu",
+   "era": "modern",
+   "category": "naval_trade",
+   "ko": "모스형 LNG 운반선",
+   "fit": 470,
+   "file": "assets_docu/unit_lng_carrier_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    230,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    258
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    472
+   ],
+   "figure_h": 258,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a Moss-type LNG carrier seen from a three-quarter elevated angle, four huge spherical aluminium cargo tanks in insulated white domes standing in a row along the deck, long white hull with a narrow dark blue band and rust streaks, aft accommodation block with a squat steam-turbine funnel and a small helideck, deck piping and walkways between the tanks, no water, no wake.",
+   "raw": "assets_docu/raw/unit_lng_carrier_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -12.3,
+    "halo_ratio": 0.0,
+    "edge_bright": 132.0,
+    "soft_ratio": 0.0083,
+    "cover": 0.2012,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0009,
+    "key": [
+     251,
+     2,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_missile_tel_docu",
+   "era": "modern",
+   "category": "military",
+   "ko": "미사일 발사차량(TEL)",
+   "fit": 470,
+   "file": "assets_docu/unit_missile_tel_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    52,
+    18,
+    459,
+    488
+   ],
+   "size": [
+    407,
+    470
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    467
+   ],
+   "figure_h": 470,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a modern transporter-erector-launcher seen from a three-quarter elevated angle, eight-wheeled heavy chassis with a long cylindrical ballistic missile raised to vertical on its hydraulic erector arm, matte olive-green steel and canvas covers, stabiliser jacks lowered, tyres resting on the ground.",
+   "raw": "assets_docu/raw/unit_missile_tel_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -12.99,
+    "halo_ratio": 0.0,
+    "edge_bright": 73.6,
+    "soft_ratio": 0.0102,
+    "cover": 0.2141,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0008,
+    "key": [
+     250,
+     3,
+     245
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_oil_tanker_docu",
+   "era": "modern",
+   "category": "naval_trade",
+   "ko": "대형 원유 운반선(VLCC)",
+   "fit": 470,
+   "file": "assets_docu/unit_oil_tanker_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    202,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    286
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    485
+   ],
+   "figure_h": 286,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a very large crude carrier (VLCC) supertanker seen from a three-quarter elevated angle, long low hull with red antifouling paint below a dark boot-top stripe, wide flat main deck crossed by pipelines and catwalks, a central manifold of valve wheels, one large funnel above a compact aft accommodation block with a small helideck, pale weathered grey and white paint with rust streaks, no water, no wake.",
+   "raw": "assets_docu/raw/unit_oil_tanker_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -9.45,
+    "halo_ratio": 0.0,
+    "edge_bright": 99.3,
+    "soft_ratio": 0.0067,
+    "cover": 0.1944,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0009,
+    "key": [
+     252,
+     4,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_refugee_docu",
+   "era": "modern",
+   "category": "civilian",
+   "ko": "난민 행렬",
+   "fit": 452,
+   "file": "assets_docu/unit_refugee_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    30,
+    159,
+    482,
+    488
+   ],
+   "size": [
+    452,
+    329
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    479
+   ],
+   "figure_h": 329,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a column of displaced people walking: a father with a bundle on his shoulder, a mother holding a child's hand, an elderly man with a stick, a boy pulling a two-wheeled handcart, worn jackets and headscarves, dusty shoes on the ground.",
+   "raw": "assets_docu/raw/unit_refugee_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -10.91,
+    "halo_ratio": 0.0,
+    "edge_bright": 79.0,
+    "soft_ratio": 0.0146,
+    "cover": 0.2914,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0007,
+    "key": [
+     250,
+     3,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_sam_battery_docu",
+   "era": "modern",
+   "category": "military",
+   "ko": "지대공 미사일 방공포대",
+   "fit": 470,
+   "file": "assets_docu/unit_sam_battery_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    230,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    258
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    482
+   ],
+   "figure_h": 258,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a modern surface-to-air missile battery: a heavy eight-wheeled launcher truck with four large canisterised missiles raised at an angle in a box launcher, beside a towed radar trailer with a flat planar array antenna, matte olive-green paint, stabiliser feet and tyres resting on the ground.",
+   "raw": "assets_docu/raw/unit_sam_battery_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -17.18,
+    "halo_ratio": 0.0,
+    "edge_bright": 66.9,
+    "soft_ratio": 0.013,
+    "cover": 0.2235,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0007,
+    "key": [
+     251,
+     3,
+     249
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_semiconductor_fab_docu",
+   "era": "modern",
+   "category": "tech",
+   "ko": "현대 반도체 팹 클린룸 단지",
+   "fit": 470,
+   "use": "TSMC/ASML 공급망 지도 — 대만·한국·미국 팹 위치 컷",
+   "file": "assets_docu/unit_semiconductor_fab_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    212,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    276
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    474
+   ],
+   "figure_h": 276,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (painted steel, concrete, glass, cable sheathing), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no numbers, no logos, no branding, no printed labels, no readable markings, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a modern semiconductor fabrication plant complex seen from a three-quarter elevated angle: one long white four-storey cleanroom building with softly rounded corners and dark horizontal window bands, a flat roof crowded with air-handling units, exhaust stacks and thin vent pipes, a lower grey utility building joined to its flank, a plain asphalt service yard with a simple perimeter fence and a few empty parking bays at its foot, matte painted steel and concrete, silvery insulated pipe runs along the wall, no signage, no flags, the yard and fence resting flat on the ground.",
+   "raw": "assets_docu/raw/unit_semiconductor_fab_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -6.94,
+    "halo_ratio": 0.0,
+    "edge_bright": 151.0,
+    "soft_ratio": 0.0069,
+    "cover": 0.2958,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0012,
+    "key": [
+     250,
+     2,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "marker_spaceport_docu",
+   "era": "future",
+   "category": "marker",
+   "ko": "우주발사대",
+   "fit": 460,
+   "file": "assets_docu/marker_spaceport_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    26,
+    54,
+    486,
+    488
+   ],
+   "size": [
+    460,
+    434
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    472
+   ],
+   "figure_h": 434,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a space launch complex seen from a three-quarter elevated angle: a stainless steel launch vehicle standing on its launch mount beside a red lattice service tower, concrete apron with a water tower and cable trays, weathered metal, no sky, no scenery.",
+   "raw": "assets_docu/raw/marker_spaceport_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -10.29,
+    "halo_ratio": 0.0,
+    "edge_bright": 98.3,
+    "soft_ratio": 0.0253,
+    "cover": 0.2989,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0018,
+    "key": [
+     251,
+     2,
+     250
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_drone_docu",
+   "era": "future",
+   "category": "military",
+   "ko": "무인 정찰기 편대(3기)",
+   "fit": 470,
+   "file": "assets_docu/unit_drone_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    21,
+    273,
+    491,
+    488
+   ],
+   "size": [
+    470,
+    215
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    467
+   ],
+   "figure_h": 215,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — three unmanned reconnaissance aircraft (long-winged propeller drones with a satcom bulge and an underwing sensor ball) flying in a staggered formation, matte grey composite skin, weathered panel lines. no support structure, no pylon, no strings, flying unsupported,",
+   "raw": "assets_docu/raw/unit_drone_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -2.31,
+    "halo_ratio": 0.0,
+    "edge_bright": 116.5,
+    "soft_ratio": 0.0113,
+    "cover": 0.0848,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0021,
+    "key": [
+     244,
+     10,
+     229
+    ],
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "unit_satellite_docu",
+   "era": "future",
+   "category": "military",
+   "ko": "정찰 위성",
+   "fit": 460,
+   "file": "assets_docu/unit_satellite_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    26,
+    242,
+    486,
+    488
+   ],
+   "size": [
+    460,
+    246
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    471
+   ],
+   "figure_h": 246,
+   "base": 0,
+   "style": "docu",
+   "prompt": "photorealistic documentary still, realistic human and machine proportions, matte materials (iron, cloth, leather, wood, weathered paint), muted desaturated natural palette, no glossy highlights, no gold ornament, soft even daylight from slightly above, crisp fine detail, isolated single subject with a small margin inside the frame, flat solid magenta #FF00FF background, no text, no letters, no watermark, no border, no display base, no pedestal, no plinth, no circular ring, no stand, no pole, no flagpole, no scenery, no ground plane, no cast shadow — a modern reconnaissance satellite seen from a three-quarter angle, matt white thermal-blanket body, dark blue-black solar arrays on their booms, a steerable dish antenna and a small thruster cluster, in space. no support structure, no pylon, no strings, flying unsupported,",
+   "raw": "assets_docu/raw/unit_satellite_docu.png",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "edge_pink": -17.02,
+    "halo_ratio": 0.0,
+    "edge_bright": 112.6,
+    "soft_ratio": 0.0067,
+    "cover": 0.1292,
+    "corner_alpha": 0.0,
+    "edge_key": 0.0005,
+    "key": [
+     250,
+     3,
+     248
+    ],
+    "halo_ok": true
+   }
+  }
+ ],
+ "groups": [
+  "story-cast",
+  "story-landmark"
+ ]
+}

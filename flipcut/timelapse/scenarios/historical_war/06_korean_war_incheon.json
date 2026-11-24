@@ -1,0 +1,913 @@
+{
+ "schema": "flipcut-scenario/1.0",
+ "episode_id": "06_korean_war_incheon",
+ "order": 6,
+ "playlist": "historical_war",
+ "channel": "@globeflipx",
+ "title_en": "NAKDONG PERIMETER TO INCHEON — 13 DAYS",
+ "title_ko": "낙동강에서 인천까지 — 13일",
+ "logline_ko": "160km 방어진지가 버티는 동안 110km 뒤에서 상륙이 준비된다. 3년 전쟁의 두 전환점.",
+ "hook_question_en": "A 160-kilometre line held for a month. Then 75,000 men landed behind it. Which one stopped the North?",
+ "loop_bridge_en": "The line held, the landing broke it, and the armistice still stands on the same ground. So which one stopped the North?",
+ "era_span": {
+  "start_year": 1950,
+  "end_year": 1953,
+  "label_en": "1950 – 1953",
+  "label_ko": "1950~1953",
+  "status": "attested",
+  "basis_ko": "개전 1950.6.25~정전협정 1953.7.27."
+ },
+ "duration_target_s": 43.0,
+ "audio_bed": "his_ticks_8",
+ "sfx_palette": [
+  "his_cannon",
+  "his_radio_click",
+  "his_alarm"
+ ],
+ "preset": {
+  "file": "playlist_presets.json",
+  "key": "playlists.historical_war",
+  "rail_preset": "cold_war",
+  "map_plate": "cold_slate_tactical",
+  "grading": "paint_mute(land 46/48/50, sea 26/32/38, sat 0.16)"
+ },
+ "rail": {
+  "start_year": 1950,
+  "end_year": 1953,
+  "tick_step_years": 1,
+  "label_format": "YYYY"
+ },
+ "fact_episodes": [
+  "korean_war"
+ ],
+ "metadata": {
+  "youtube_title": "NAKDONG PERIMETER TO INCHEON — 13 DAYS",
+  "hashtags": [
+   "#koreanwar",
+   "#history",
+   "#incheon",
+   "#nakdong",
+   "#korea",
+   "#documentary",
+   "#map",
+   "#militaryhistory"
+  ],
+  "playlist": "historical_war",
+  "pinned_sources_comment": "Sources (fact bank read 2026-11-23):\n• U.S. Department of Defense — Korean War Memorial — Facts — https://www.defense.gov/Multimedia/Experience/Korean-War-Memorial/\n• U.S. Army Center of Military History — The Korean War: The Outbreak (CMH Pub 19-6, William J. Webb) — https://history.army.mil/Portals/143/Images/Publications/Publication%20By%20Title%20Images/K%20Pdf/CMH_Pub_19-6.pdf\n• Naval History and Heritage Command (U.S. Navy) — Inchon Landing (Operation Chromite) — https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/korean-war/korea-operations/inchon.html\n• U.S. Department of Defense — U.S. Commemorates Those Who Served in Korean War — https://www.defense.gov/News/Feature-Stories/Story/Article/2664200/us-commemorates-those-who-served-in-korean-war/\n• U.S. National Park Service — Korean War Veterans Memorial — Wall and Pool of Remembrance — https://www.nps.gov/kowa/learn/historyculture/wall-and-pool-of-remembrance.htm\nBorders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · Satellite: NASA Blue Marble · AI voice (when narrated)"
+ },
+ "cuts": [
+  {
+   "n": 1,
+   "title": "25 JUNE 1950 — THE LINE BREAKS",
+   "title_ko": "1950년 6월 25일 — 선이 깨지다",
+   "year_label": "25 JUN 1950",
+   "year_num": 1950,
+   "year_status": "attested",
+   "narration_1line": "25 June 1950. The war begins across the 38th parallel, and Seoul falls in three days.",
+   "narration_1line_ko": "1950년 6월 25일, 38선에서 전쟁이 시작되고 사흘 만에 서울이 함락됩니다.",
+   "subtitle_1line": "25 JUNE 1950 — THE LINE BREAKS",
+   "subtitle_1line_ko": "1950.6.25 — 38선",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "parallel_38",
+     "seoul"
+    ],
+    "territory_keys": [
+     "Democratic People's Republic of Korea",
+     "Republic of Korea"
+    ],
+    "label_en": "THE 38TH PARALLEL",
+    "label_ko": "38선"
+   },
+   "pins": [
+    {
+     "ref": "place:parallel_38",
+     "coords": [
+      127.5,
+      38.0
+     ],
+     "label_en": "38TH PARALLEL",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:seoul",
+     "coords": [
+      126.97829,
+      37.56668
+     ],
+     "label_en": "SEOUL",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_infantry_docu",
+     "anchor_ref": "place:parallel_38",
+     "coords": [
+      127.5,
+      38.0
+     ],
+     "offset": [
+      0.6,
+      -0.35
+     ],
+     "h": 0.95,
+     "era": "modern",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 125.539,
+     "lon1": 128.939,
+     "top_lat": 40.133,
+     "bottom_lat": 35.357,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "개전선과 수도. 서울 함락은 6월 28일."
+   },
+   "geo_refs": {
+    "places": [
+     "parallel_38",
+     "seoul"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1950,
+     "snapshot": null,
+     "polities": [
+      "Democratic People's Republic of Korea",
+      "Republic of Korea"
+     ]
+    }
+   },
+   "fact_refs": [
+    "kw.span"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.5
+  },
+  {
+   "n": 2,
+   "title": "160 KM BY 80 KM, AROUND BUSAN",
+   "title_ko": "부산을 감싼 160×80km",
+   "year_label": "4 AUG 1950",
+   "year_num": 1950,
+   "year_status": "attested",
+   "narration_1line": "4 August. The UN command holds a perimeter 160 kilometres north to south and 80 across, around Busan.",
+   "narration_1line_ko": "8월 4일. 유엔군은 부산을 중심으로 남북 160킬로미터, 동서 80킬로미터의 방어진지를 만듭니다.",
+   "subtitle_1line": "160 KM BY 80 KM, AROUND BUSAN",
+   "subtitle_1line_ko": "부산을 감싼 160×80km",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "busan",
+     "nakdong"
+    ],
+    "territory_keys": [
+     "Republic of Korea",
+     "United States of America",
+     "Democratic People's Republic of Korea"
+    ],
+    "label_en": "THE PUSAN PERIMETER",
+    "label_ko": "부산 교두보"
+   },
+   "pins": [
+    {
+     "ref": "place:busan",
+     "coords": [
+      129.07524,
+      35.17995
+     ],
+     "label_en": "BUSAN",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:nakdong",
+     "coords": [
+      128.45,
+      35.55
+     ],
+     "label_en": "THE NAKDONG",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_infantry_docu",
+     "anchor_ref": "place:nakdong",
+     "coords": [
+      128.45,
+      35.55
+     ],
+     "offset": [
+      -0.55,
+      -0.45
+     ],
+     "h": 1.0,
+     "era": "modern",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 127.063,
+     "lon1": 130.463,
+     "top_lat": 37.792,
+     "bottom_lat": 32.863,
+     "aspect": "9:16"
+    },
+    "motion": "pan_east",
+    "note_ko": "낙동강에서 부산까지. 방어진지는 강을 등진 형태."
+   },
+   "geo_refs": {
+    "places": [
+     "busan",
+     "nakdong"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1950,
+     "snapshot": null,
+     "polities": [
+      "Republic of Korea",
+      "United States of America",
+      "Democratic People's Republic of Korea"
+     ]
+    }
+   },
+   "fact_refs": [
+    "kw.pusan"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.5
+  },
+  {
+   "n": 3,
+   "title": "180,000 INSIDE THE PERIMETER",
+   "title_ko": "방어진지 안 18만",
+   "year_label": "1 SEP 1950",
+   "year_num": 1950,
+   "year_status": "attested",
+   "narration_1line": "By 1 September the UN force inside the perimeter is 180,000, 92,000 of them South Korean.",
+   "narration_1line_ko": "9월 1일, 방어진지 안의 유엔군은 18만 명이고 그중 9만 2천이 한국군입니다.",
+   "subtitle_1line": "180,000 INSIDE THE PERIMETER",
+   "subtitle_1line_ko": "방어진지 안 18만",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "busan"
+    ],
+    "territory_keys": [
+     "Republic of Korea",
+     "United States of America"
+    ],
+    "label_en": "UN COMMAND",
+    "label_ko": "유엔군"
+   },
+   "pins": [
+    {
+     "ref": "place:busan",
+     "coords": [
+      129.07524,
+      35.17995
+     ],
+     "label_en": "BUSAN",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_infantry_docu",
+     "anchor_ref": "place:busan",
+     "coords": [
+      129.07524,
+      35.17995
+     ],
+     "offset": [
+      0.6,
+      -0.35
+     ],
+     "h": 0.95,
+     "era": "modern",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 127.375,
+     "lon1": 130.775,
+     "top_lat": 37.612,
+     "bottom_lat": 32.673,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "병력 구성비를 자막으로. '최후의 방어선'은 수사."
+   },
+   "geo_refs": {
+    "places": [
+     "busan"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1950,
+     "snapshot": null,
+     "polities": [
+      "Republic of Korea",
+      "United States of America"
+     ]
+    }
+   },
+   "fact_refs": [
+    "kw.pusan"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 4,
+   "title": "INCHEON — 75,000, 261 SHIPS",
+   "title_ko": "인천 — 7.5만, 261척",
+   "year_label": "15 SEP 1950",
+   "year_num": 1950,
+   "year_status": "attested",
+   "narration_1line": "15 September: 75,000 men land at Incheon from 261 ships.",
+   "narration_1line_ko": "9월 15일, 7만 5천 명이 261척의 배에서 인천에 내립니다.",
+   "subtitle_1line": "INCHEON — 75,000, 261 SHIPS",
+   "subtitle_1line_ko": "인천 — 7.5만, 261척",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "incheon",
+     "seoul"
+    ],
+    "territory_keys": [
+     "Republic of Korea",
+     "United States of America"
+    ],
+    "label_en": "OPERATION CHROMITE",
+    "label_ko": "크로마이트 작전"
+   },
+   "pins": [
+    {
+     "ref": "place:incheon",
+     "coords": [
+      126.594,
+      37.456
+     ],
+     "label_en": "INCHEON",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:seoul",
+     "coords": [
+      126.97829,
+      37.56668
+     ],
+     "label_en": "SEOUL",
+     "role": "marker",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_infantry_docu",
+     "anchor_ref": "place:incheon",
+     "coords": [
+      126.594,
+      37.456
+     ],
+     "offset": [
+      0.7,
+      -0.25
+     ],
+     "h": 0.95,
+     "era": "modern",
+     "category": "military"
+    },
+    {
+     "asset_id": "unit_landing_craft_docu",
+     "anchor_ref": "place:incheon",
+     "coords": [
+      126.594,
+      37.456
+     ],
+     "offset": [
+      -0.62,
+      -0.18
+     ],
+     "h": 0.95,
+     "era": "worldwar",
+     "category": "naval"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 125.086,
+     "lon1": 128.486,
+     "top_lat": 39.87,
+     "bottom_lat": 35.076,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "함정 수는 261척(국방부)과 약 230척(NHHC)으로 갈린다."
+   },
+   "geo_refs": {
+    "places": [
+     "incheon",
+     "seoul"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1950,
+     "snapshot": null,
+     "polities": [
+      "Republic of Korea",
+      "United States of America"
+     ]
+    }
+   },
+   "fact_refs": [
+    "kw.inchon"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.5
+  },
+  {
+   "n": 5,
+   "title": "13 DAYS: INCHEON TO SEOUL",
+   "title_ko": "13일: 인천에서 서울",
+   "year_label": "15–28 SEP 1950",
+   "year_num": 1950,
+   "year_status": "attested",
+   "narration_1line": "Gimpo airfield on 19 September, Seoul on the 28th. Thirteen days after the landing.",
+   "narration_1line_ko": "9월 19일 김포비행장, 28일 서울. 상륙 13일 만입니다.",
+   "subtitle_1line": "13 DAYS: INCHEON TO SEOUL",
+   "subtitle_1line_ko": "13일: 인천에서 서울",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "incheon",
+     "seoul"
+    ],
+    "territory_keys": [
+     "Republic of Korea",
+     "United States of America"
+    ],
+    "label_en": "13 DAYS",
+    "label_ko": "13일"
+   },
+   "pins": [
+    {
+     "ref": "place:incheon",
+     "coords": [
+      126.594,
+      37.456
+     ],
+     "label_en": "INCHEON",
+     "role": "marker",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:seoul",
+     "coords": [
+      126.97829,
+      37.56668
+     ],
+     "label_en": "SEOUL",
+     "role": "target",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_infantry_docu",
+     "anchor_ref": "place:seoul",
+     "coords": [
+      126.97829,
+      37.56668
+     ],
+     "offset": [
+      0.6,
+      -0.35
+     ],
+     "h": 0.95,
+     "era": "modern",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 125.086,
+     "lon1": 128.486,
+     "top_lat": 39.87,
+     "bottom_lat": 35.076,
+     "aspect": "9:16"
+    },
+    "motion": "pan_east",
+    "note_ko": "상륙지에서 수도로 동진. 즉시 탈환은 아니었다."
+   },
+   "geo_refs": {
+    "places": [
+     "incheon",
+     "seoul"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1950,
+     "snapshot": null,
+     "polities": [
+      "Republic of Korea",
+      "United States of America"
+     ]
+    }
+   },
+   "fact_refs": [
+    "kw.inchon_effect"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 6,
+   "title": "158 SESSIONS, 2 YEARS 17 DAYS",
+   "title_ko": "158회, 2년 17일",
+   "year_label": "JUL 1951",
+   "year_num": 1951,
+   "year_status": "attested",
+   "narration_1line": "The fighting lasts three years. The armistice talks take 158 sessions over two years and seventeen days.",
+   "narration_1line_ko": "전투는 3년 이어집니다. 정전 협상은 2년 17일 동안 158회 열립니다.",
+   "subtitle_1line": "158 SESSIONS, 2 YEARS 17 DAYS",
+   "subtitle_1line_ko": "158회, 2년 17일",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "kaesong",
+     "panmunjom"
+    ],
+    "territory_keys": [
+     "Republic of Korea",
+     "Democratic People's Republic of Korea",
+     "United States of America",
+     "People's Republic of China"
+    ],
+    "label_en": "THE TALKS",
+    "label_ko": "정전 회담"
+   },
+   "pins": [
+    {
+     "ref": "place:kaesong",
+     "coords": [
+      126.54266,
+      37.96901
+     ],
+     "label_en": "KAESONG",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:panmunjom",
+     "coords": [
+      126.65265,
+      37.94403
+     ],
+     "label_en": "PANMUNJOM",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "marker_bunker_base_docu",
+     "anchor_ref": "place:kaesong",
+     "coords": [
+      126.54266,
+      37.96901
+     ],
+     "offset": [
+      0.55,
+      -0.3
+     ],
+     "h": 0.85,
+     "era": "modern",
+     "category": "marker"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 124.898,
+     "lon1": 128.298,
+     "top_lat": 40.301,
+     "bottom_lat": 35.535,
+     "aspect": "9:16"
+    },
+    "motion": "pan_east",
+    "note_ko": "개성에서 판문점으로 옮겨간 회담."
+   },
+   "geo_refs": {
+    "places": [
+     "kaesong",
+     "panmunjom"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1951,
+     "snapshot": null,
+     "polities": [
+      "Republic of Korea",
+      "Democratic People's Republic of Korea",
+      "United States of America",
+      "People's Republic of China"
+     ]
+    }
+   },
+   "fact_refs": [
+    "kw.span"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.5
+  },
+  {
+   "n": 7,
+   "title": "ARMISTICE, NOT PEACE",
+   "title_ko": "정전, 평화가 아니다",
+   "year_label": "27 JUL 1953",
+   "year_num": 1953,
+   "year_status": "attested",
+   "narration_1line": "27 July 1953: an armistice is signed, not a peace treaty. The line is still there.",
+   "narration_1line_ko": "1953년 7월 27일, 평화조약이 아니라 정전협정이 조인됩니다. 선은 아직 그 자리에 있습니다.",
+   "subtitle_1line": "ARMISTICE, NOT PEACE",
+   "subtitle_1line_ko": "정전, 평화가 아니다",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "panmunjom",
+     "parallel_38"
+    ],
+    "territory_keys": [
+     "Republic of Korea",
+     "Democratic People's Republic of Korea",
+     "United States of America"
+    ],
+    "label_en": "THE MILITARY DEMARCATION LINE",
+    "label_ko": "군사분계선"
+   },
+   "pins": [
+    {
+     "ref": "place:panmunjom",
+     "coords": [
+      126.65265,
+      37.94403
+     ],
+     "label_en": "PANMUNJOM",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:parallel_38",
+     "coords": [
+      127.5,
+      38.0
+     ],
+     "label_en": "THE LINE",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "marker_bunker_base_docu",
+     "anchor_ref": "place:panmunjom",
+     "coords": [
+      126.65265,
+      37.94403
+     ],
+     "offset": [
+      0.55,
+      -0.3
+     ],
+     "h": 0.85,
+     "era": "modern",
+     "category": "marker"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 125.376,
+     "lon1": 128.776,
+     "top_lat": 40.316,
+     "bottom_lat": 35.551,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "'종전'이 아니라 '정전'."
+   },
+   "geo_refs": {
+    "places": [
+     "panmunjom",
+     "parallel_38"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1953,
+     "snapshot": null,
+     "polities": [
+      "Republic of Korea",
+      "Democratic People's Republic of Korea",
+      "United States of America"
+     ]
+    }
+   },
+   "fact_refs": [
+    "kw.span"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 8,
+   "title": "36,574 NAMES, 54,246 DEATHS",
+   "title_ko": "3만6,574개 이름, 5만4,246명 사망",
+   "year_label": "1953",
+   "year_num": 1953,
+   "year_status": "attested",
+   "narration_1line": "36,574 American dead are named on the wall. The war's total American deaths are counted as 54,246.",
+   "narration_1line_ko": "기념벽에는 미군 전사자 3만 6,574명의 이름이 새겨져 있습니다. 전쟁 기간 미군 사망은 5만 4,246명으로 집계됩니다.",
+   "subtitle_1line": "36,574 NAMES, 54,246 DEATHS",
+   "subtitle_1line_ko": "3.6만 이름, 5.4만 사망",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "panmunjom",
+     "seoul",
+     "busan"
+    ],
+    "territory_keys": [
+     "Republic of Korea",
+     "Democratic People's Republic of Korea",
+     "United States of America"
+    ],
+    "label_en": "THE COST",
+    "label_ko": "비용"
+   },
+   "pins": [
+    {
+     "ref": "place:panmunjom",
+     "coords": [
+      126.65265,
+      37.94403
+     ],
+     "label_en": "PANMUNJOM",
+     "role": "marker",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:seoul",
+     "coords": [
+      126.97829,
+      37.56668
+     ],
+     "label_en": "SEOUL",
+     "role": "marker",
+     "label_side": "left"
+    },
+    {
+     "ref": "place:busan",
+     "coords": [
+      129.07524,
+      35.17995
+     ],
+     "label_en": "BUSAN",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_infantry_docu",
+     "anchor_ref": "place:panmunjom",
+     "coords": [
+      126.65265,
+      37.94403
+     ],
+     "offset": [
+      -0.55,
+      -0.35
+     ],
+     "h": 0.9,
+     "era": "modern",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 121.364,
+     "lon1": 134.364,
+     "top_lat": 45.284,
+     "bottom_lat": 26.761,
+     "aspect": "9:16"
+    },
+    "motion": "pull_out",
+    "note_ko": "루프 착지 컷. 두 수치는 서로 다른 집계(전사 vs 전쟁기간 전체 사망)."
+   },
+   "geo_refs": {
+    "places": [
+     "panmunjom",
+     "seoul",
+     "busan"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1953,
+     "snapshot": null,
+     "polities": [
+      "Republic of Korea",
+      "Democratic People's Republic of Korea",
+      "United States of America"
+     ]
+    }
+   },
+   "fact_refs": [
+    "kw.casualties"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 6.0
+  }
+ ],
+ "qc_notes_ko": "한국전쟁용 보병 스프라이트가 없어 현대 보병(unit_infantry_docu)을 썼다 — 1950년 장비와 정확히 맞지는 않는다. 인천 상륙 컷에는 2차대전형 히긴스 보트(unit_landing_craft_docu)를 얹었다 — LCVP는 1950년 인천에서도 실제로 쓰인 선형이라 시대 차이가 없다. 전차는 2차대전 중형전차로 대체. 함포 지원은 2차대전 전함 스프라이트. 인천~서울 13일은 9.15→9.28 실측.",
+ "unreferenced_cuts": [],
+ "unitless_cuts": [],
+ "attribution": "Borders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · Satellite: NASA Blue Marble · AI voice (when narrated)"
+}

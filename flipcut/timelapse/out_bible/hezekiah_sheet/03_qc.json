@@ -1,0 +1,135 @@
+{
+ "cut": "03",
+ "t": "18–27 s",
+ "verse": "2 KINGS 19:14",
+ "title": "THE LETTER",
+ "cam": {
+  "name": "H3",
+  "span": 3.2,
+  "lon0": 34.0,
+  "lon1": 37.2,
+  "top_lat": 34.31,
+  "bottom_lat": 29.48,
+  "plate": "bible_mid_z8"
+ },
+ "ev": "landmark_temple_docu · dusk 감광 · 성전 위 금빛 빛줄기 1줄 · unit_prophet_docu(왕) + marker_epistle_scroll_docu(편지) · 전투 표식 0",
+ "narration": [
+  "Hezekiah tore his robe, entered",
+  "the Temple, laid the letter down."
+ ],
+ "script": "Hezekiah didn't raise a sword. He tore his robe, entered the Temple, and laid the letter before God.",
+ "sub": {
+  "rect": [
+   109.6,
+   1457.5,
+   970.4,
+   1542.5
+  ],
+  "size": 48.0,
+  "lines": [
+   "Hezekiah tore his robe, entered",
+   "the Temple, laid the letter down."
+  ],
+  "widths": [
+   831.2,
+   860.8
+  ]
+ },
+ "overlaps": [],
+ "allowed": [
+  [
+   "TEMPLE",
+   "UNIT-HEZEKIAH"
+  ],
+  [
+   "TEMPLE",
+   "PROP-LETTER"
+  ],
+  [
+   "UNIT-HEZEKIAH",
+   "PROP-LETTER"
+  ]
+ ],
+ "off_frame": [],
+ "arrow_hits": [],
+ "band_hits": [],
+ "bottom_hits": [],
+ "in_band": true,
+ "head_bottom": 231.3,
+ "rects": [
+  [
+   "TEMPLE",
+   [
+    183.9,
+    742.0,
+    649.2,
+    1034.5
+   ]
+  ],
+  [
+   "UNIT-HEZEKIAH",
+   [
+    340.7,
+    946.2,
+    428.7,
+    1085.1
+   ]
+  ],
+  [
+   "PROP-LETTER",
+   [
+    288.5,
+    1026.0,
+    386.5,
+    1101.0
+   ]
+  ],
+  [
+   "JERUSALEM",
+   [
+    596.2,
+    1044.0,
+    804.9,
+    1083.0
+   ]
+  ],
+  [
+   "TAG-LETTER",
+   [
+    94.7,
+    1179.0,
+    256.3,
+    1207.0
+   ]
+  ],
+  [
+   "REGION-JUDAH",
+   [
+    214.6,
+    1324.2,
+    365.9,
+    1352.9
+   ]
+  ]
+ ],
+ "deco_rects": [
+  [
+   "DECO-BEAM",
+   [
+    208.5,
+    0.0,
+    624.5,
+    992.2
+   ]
+  ],
+  [
+   "DECO-HALO",
+   [
+    156.5,
+    660.0,
+    676.5,
+    1060.0
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,906 @@
+{
+ "schema": "pickle-geoplaces/1.0",
+ "playlist": "historical_war",
+ "purpose": "시나리오 큐가 pins/카메라에 쓰는 지명 좌표. 해협·항로 좌표는 여기 넣지 않는다(geo_bank/modern_geo/chokepoints.json·shipping_routes.json이 원본).",
+ "coordinate_order": "lon,lat",
+ "licence": "Mixed: rows marked OpenStreetMap are ODbL 1.0 data; rows marked fact_bank reuse that bank's coord_source. Coordinates are facts; attribution is kept per row.",
+ "attribution": "© OpenStreetMap contributors (ODbL 1.0) · fact_bank geo entries",
+ "count": 53,
+ "places": [
+  {
+   "key": "cannae",
+   "name_en": null,
+   "name_ko": "칸나이",
+   "coords": [
+    16.1325,
+    41.30639
+   ],
+   "coord_source": "fact_bank/historical_wars_facts.json geo — Wikipedia infobox (41°18′23″N 16°7′55″E)",
+   "osm": null,
+   "note_ko": "BC 216년 8월 2일 전투지"
+  },
+  {
+   "key": "zama",
+   "name_en": null,
+   "name_ko": "자마",
+   "coords": [
+    9.4,
+    36.1
+   ],
+   "coord_source": "fact_bank/historical_wars_facts.json geo — approx. ±20 km (위치 미확정)",
+   "osm": null,
+   "note_ko": "BC 202년 결정전 — 위치 미확정(±20km)"
+  },
+  {
+   "key": "austerlitz",
+   "name_en": null,
+   "name_ko": "아우스테를리츠",
+   "coords": [
+    16.762,
+    49.128
+   ],
+   "coord_source": "fact_bank/historical_wars_facts.json geo — Wikipedia infobox (49°8′N 16°46′E)",
+   "osm": null,
+   "note_ko": "1805년 12월 2일 — 현 체코 슬라브코프 서쪽"
+  },
+  {
+   "key": "waterloo",
+   "name_en": null,
+   "name_ko": "워털러",
+   "coords": [
+    4.4122,
+    50.6781
+   ],
+   "coord_source": "fact_bank/historical_wars_facts.json geo — Wikipedia infobox (50°40′41″N 4°24′44″E)",
+   "osm": null,
+   "note_ko": "1815년 6월 18일"
+  },
+  {
+   "key": "brussels",
+   "name_en": null,
+   "name_ko": "브뤽셀",
+   "coords": [
+    4.3517,
+    50.8503
+   ],
+   "coord_source": "fact_bank/historical_wars_facts.json geo — approx.",
+   "osm": null,
+   "note_ko": "워털루 북쪽 15km — 후송·보급 거점"
+  },
+  {
+   "key": "verdun",
+   "name_en": null,
+   "name_ko": "베르됭",
+   "coords": [
+    5.38,
+    49.16
+   ],
+   "coord_source": "fact_bank/historical_wars_facts.json geo — approx. (WGS84, 도시 중심)",
+   "osm": null,
+   "note_ko": "1916년 2월~12월"
+  },
+  {
+   "key": "thiepval_somme",
+   "name_en": null,
+   "name_ko": "솜 전장",
+   "coords": [
+    2.6975,
+    50.0156
+   ],
+   "coord_source": "fact_bank/historical_wars_facts.json geo — Wikipedia infobox (50°00′56″N 02°41′51″E)",
+   "osm": null,
+   "note_ko": "1916년 7월 1일 공격 개시점(티에프발)"
+  },
+  {
+   "key": "gallipoli",
+   "name_en": null,
+   "name_ko": "갈리폴리",
+   "coords": [
+    26.28,
+    40.24
+   ],
+   "coord_source": "fact_bank/historical_wars_facts.json geo — approx. (반도 중앙)",
+   "osm": null,
+   "note_ko": "1915년 4월 25일 상륙 — 반도 중앙"
+  },
+  {
+   "key": "istanbul",
+   "name_en": null,
+   "name_ko": "이스탄불",
+   "coords": [
+    28.9784,
+    41.0082
+   ],
+   "coord_source": "fact_bank/historical_wars_facts.json geo — approx.",
+   "osm": null,
+   "note_ko": "오스만 수도 — 해협 통제의 상징"
+  },
+  {
+   "key": "stalingrad",
+   "name_en": null,
+   "name_ko": "스탈린그라드",
+   "coords": [
+    44.517,
+    48.7
+   ],
+   "coord_source": "fact_bank/historical_wars_facts.json geo — Wikipedia infobox (48°42′N 44°31′E)",
+   "osm": null,
+   "note_ko": "1942년 8월~1943년 2월"
+  },
+  {
+   "key": "omaha_beach",
+   "name_en": null,
+   "name_ko": "오마하 해변",
+   "coords": [
+    -0.871,
+    49.369
+   ],
+   "coord_source": "fact_bank/historical_wars_facts.json geo — approx. ±1km",
+   "osm": null,
+   "note_ko": "1944년 6월 6일 — 5개 해변 중 최악의 사상자"
+  },
+  {
+   "key": "midway",
+   "name_en": null,
+   "name_ko": "미드웨이 환초",
+   "coords": [
+    -177.373,
+    28.207
+   ],
+   "coord_source": "fact_bank/historical_wars_facts.json geo — approx. (atoll center)",
+   "osm": null,
+   "note_ko": "1942년 6월 4~7일"
+  },
+  {
+   "key": "pearl_harbor",
+   "name_en": null,
+   "name_ko": "펄 하버",
+   "coords": [
+    -157.95,
+    21.364
+   ],
+   "coord_source": "fact_bank/historical_wars_facts.json geo — approx.",
+   "osm": null,
+   "note_ko": "1941년 12월 7일"
+  },
+  {
+   "key": "nakdong",
+   "name_en": null,
+   "name_ko": "낙동강 방어선",
+   "coords": [
+    128.45,
+    35.55
+   ],
+   "coord_source": "fact_bank/historical_wars_facts.json geo — approx. (방어진지 중앙)",
+   "osm": null,
+   "note_ko": "1950년 8월 4일 형성 — 방어진지 중앙"
+  },
+  {
+   "key": "incheon",
+   "name_en": null,
+   "name_ko": "인천",
+   "coords": [
+    126.594,
+    37.456
+   ],
+   "coord_source": "fact_bank/historical_wars_facts.json geo — approx.",
+   "osm": null,
+   "note_ko": "1950년 9월 15일 상륙"
+  },
+  {
+   "key": "parallel_38",
+   "name_en": null,
+   "name_ko": "38선",
+   "coords": [
+    127.5,
+    38.0
+   ],
+   "coord_source": "fact_bank/historical_wars_facts.json geo — approx.",
+   "osm": null,
+   "note_ko": "1950년 6월 25일 개전선"
+  },
+  {
+   "key": "rome",
+   "name_en": "Rome",
+   "name_ko": "로마",
+   "coords": [
+    12.48293,
+    41.89332
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=41485",
+   "osm": {
+    "type": "relation",
+    "id": 41485,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Rome, Lazio, Italy",
+    "display_name": "Roma, Roma Capitale, Lazio, Italia"
+   },
+   "note_ko": "포에니 전쟁의 승전국 수도"
+  },
+  {
+   "key": "carthage",
+   "name_en": "Carthage",
+   "name_ko": "카르타고",
+   "coords": [
+    10.33099,
+    36.85481
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=node, osm_id=1136727225",
+   "osm": {
+    "type": "node",
+    "id": 1136727225,
+    "class": null,
+    "type_name": "city",
+    "query": "Carthage, Tunisia",
+    "display_name": "قرطاج, تونس, ولاية تونس, 2016, تونس"
+   },
+   "note_ko": "BC 146년 파괴된 도시"
+  },
+  {
+   "key": "messina",
+   "name_en": "Messina",
+   "name_ko": "메시나",
+   "coords": [
+    15.55421,
+    38.19376
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=39514",
+   "osm": {
+    "type": "relation",
+    "id": 39514,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Messina, Sicily, Italy",
+    "display_name": "Messina, Sicilia, Italia"
+   },
+   "note_ko": "시칠리아 해협 — 1차 포에니 전쟁의 발화점"
+  },
+  {
+   "key": "syracuse",
+   "name_en": "Syracuse",
+   "name_ko": "시라쿠사",
+   "coords": [
+    15.21243,
+    37.03158
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=39169",
+   "osm": {
+    "type": "relation",
+    "id": 39169,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Siracusa, Sicily, Italy",
+    "display_name": "Siracusa, Sicilia, 96100, Italia"
+   },
+   "note_ko": "BC 212년 로마군이 함락"
+  },
+  {
+   "key": "saguntum",
+   "name_en": "Saguntum",
+   "name_ko": "사군툼",
+   "coords": [
+    -0.27865,
+    39.67929
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=348833",
+   "osm": {
+    "type": "relation",
+    "id": 348833,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Sagunto, Valencia, Spain",
+    "display_name": "Sagunt / Sagunto, el Camp de Morvedre, València / Valencia, Comunitat Valenciana, España"
+   },
+   "note_ko": "BC 219년 한니발의 공격 — 2차 전쟁 명분"
+  },
+  {
+   "key": "montgenevre",
+   "name_en": "Montgenèvre Pass",
+   "name_ko": "몽주네브르 고개",
+   "coords": [
+    6.72571,
+    44.93127
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=node, osm_id=442880977",
+   "osm": {
+    "type": "node",
+    "id": 442880977,
+    "class": null,
+    "type_name": "yes",
+    "query": "Col de Montgenèvre, France",
+    "display_name": "Col de Montgenèvre - Colle del Monginevro, Montgenèvre, Briançon, Hautes-Alpes, Provence-Alpes-Côte d'Azur, France métropolitaine, 05100, France"
+   },
+   "note_ko": "알프스 횡단 경로 후보 중 하나 — 경로 미확정, 대표점"
+  },
+  {
+   "key": "capua",
+   "name_en": "Capua",
+   "name_ko": "카푸아",
+   "coords": [
+    14.20972,
+    41.108
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=41094",
+   "osm": {
+    "type": "relation",
+    "id": 41094,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Capua, Campania, Italy",
+    "display_name": "Capua, Caserta, Campania, Italia"
+   },
+   "note_ko": "칸나이 이후 로마 동맹 이탈의 상징"
+  },
+  {
+   "key": "paris",
+   "name_en": "Paris",
+   "name_ko": "파리",
+   "coords": [
+    2.32004,
+    48.85889
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=7444",
+   "osm": {
+    "type": "relation",
+    "id": 7444,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Paris, France",
+    "display_name": "Paris, Île-de-France, France métropolitaine, France"
+   },
+   "note_ko": "나폴레옹 대관식(1804)과 백일천하의 종점"
+  },
+  {
+   "key": "boulogne",
+   "name_en": "Boulogne-sur-Mer",
+   "name_ko": "부울로뉴",
+   "coords": [
+    1.61188,
+    50.726
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=240377",
+   "osm": {
+    "type": "relation",
+    "id": 240377,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Boulogne-sur-Mer, France",
+    "display_name": "Boulogne-sur-Mer, Pas-de-Calais, Hauts-de-France, France métropolitaine, 62200, France"
+   },
+   "note_ko": "1805년 영국 침공군 집결지"
+  },
+  {
+   "key": "ulm",
+   "name_en": "Ulm",
+   "name_ko": "울름",
+   "coords": [
+    9.99125,
+    48.3985
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=62495",
+   "osm": {
+    "type": "relation",
+    "id": 62495,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Ulm, Baden-Württemberg, Germany",
+    "display_name": "Ulm, Baden-Württemberg, Deutschland"
+   },
+   "note_ko": "1805년 10월 마크 장군 항복"
+  },
+  {
+   "key": "jena",
+   "name_en": "Jena",
+   "name_ko": "예나",
+   "coords": [
+    11.58794,
+    50.92817
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=62693",
+   "osm": {
+    "type": "relation",
+    "id": 62693,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Jena, Thuringia, Germany",
+    "display_name": "Jena, Thüringen, Deutschland"
+   },
+   "note_ko": "1806년 10월 프로이센군 격파"
+  },
+  {
+   "key": "sovetsk",
+   "name_en": "Tilsit (Sovetsk)",
+   "name_ko": "틸지트(소베츠크)",
+   "coords": [
+    21.88827,
+    55.08097
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=3616563",
+   "osm": {
+    "type": "relation",
+    "id": 3616563,
+    "class": null,
+    "type_name": "town",
+    "query": "Sovetsk, Kaliningrad Oblast, Russia",
+    "display_name": "Советск, Советский городской округ, Калининградская область, Северо-Западный федеральный округ, Россия"
+   },
+   "note_ko": "1807년 틸지트 조약"
+  },
+  {
+   "key": "borodino",
+   "name_en": "Borodino",
+   "name_ko": "보로디노",
+   "coords": [
+    35.81989,
+    55.52803
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=way, osm_id=133485469",
+   "osm": {
+    "type": "way",
+    "id": 133485469,
+    "class": null,
+    "type_name": "village",
+    "query": "Borodino, Moscow Oblast, Russia",
+    "display_name": "Бородино, Можайский муниципальный округ, Московская область, Центральный федеральный округ, Россия"
+   },
+   "note_ko": "1812년 9월 7일 회전"
+  },
+  {
+   "key": "moscow",
+   "name_en": "Moscow",
+   "name_ko": "모스크바",
+   "coords": [
+    37.60639,
+    55.62558
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=102269",
+   "osm": {
+    "type": "relation",
+    "id": 102269,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Moscow, Russia",
+    "display_name": "Москва, Центральный федеральный округ, Россия"
+   },
+   "note_ko": "1812년 9월 14일 입성, 10월 퇴각"
+  },
+  {
+   "key": "leipzig",
+   "name_en": "Leipzig",
+   "name_ko": "라이프치히",
+   "coords": [
+    12.37473,
+    51.34063
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=62649",
+   "osm": {
+    "type": "relation",
+    "id": 62649,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Leipzig, Saxony, Germany",
+    "display_name": "Leipzig, Sachsen, Deutschland"
+   },
+   "note_ko": "1813년 10월 민족전쟁 — 나폴레옹 독일 지배 붕괴"
+  },
+  {
+   "key": "bratislava",
+   "name_en": "Bratislava (Pressburg)",
+   "name_ko": "브라티슬라바(프레스부르크)",
+   "coords": [
+    17.10829,
+    48.1435
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=1702499",
+   "osm": {
+    "type": "relation",
+    "id": 1702499,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Bratislava, Slovakia",
+    "display_name": "Bratislava, Bratislavský kraj, Slovensko"
+   },
+   "note_ko": "1805년 12월 26일 프레스부르크 조약"
+  },
+  {
+   "key": "ypres",
+   "name_en": "Ypres",
+   "name_ko": "이프르",
+   "coords": [
+    2.8846,
+    50.85219
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=1169202",
+   "osm": {
+    "type": "relation",
+    "id": 1169202,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Ieper, West Flanders, Belgium",
+    "display_name": "Ieper, West-Vlaanderen, Vlaanderen, België / Belgique / Belgien"
+   },
+   "note_ko": "서부전선 최장기 교착 — 1914·1915·1917"
+  },
+  {
+   "key": "canakkale",
+   "name_en": "Çanakkale",
+   "name_ko": "차나칼레",
+   "coords": [
+    26.92783,
+    40.05499
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=223471",
+   "osm": {
+    "type": "relation",
+    "id": 223471,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Çanakkale, Turkey",
+    "display_name": "Çanakkale, Marmara Bölgesi, Türkiye"
+   },
+   "note_ko": "다르다넬스 입구 — 갈리폴리 상륙의 배후"
+  },
+  {
+   "key": "compiegne",
+   "name_en": "Compiègne",
+   "name_ko": "콩피에뉴",
+   "coords": [
+    2.82632,
+    49.41795
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=195340",
+   "osm": {
+    "type": "relation",
+    "id": 195340,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Compiègne, France",
+    "display_name": "Compiègne, Oise, Hauts-de-France, France métropolitaine, 60200, France"
+   },
+   "note_ko": "1918년 11월 11일 정전 협정 서명지"
+  },
+  {
+   "key": "chateau_thierry",
+   "name_en": "Château-Thierry",
+   "name_ko": "샤토티에리",
+   "coords": [
+    3.40271,
+    49.04574
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=74171",
+   "osm": {
+    "type": "relation",
+    "id": 74171,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Château-Thierry, France",
+    "display_name": "Château-Thierry, Aisne, Hauts-de-France, France métropolitaine, 02400, France"
+   },
+   "note_ko": "1918년 2차 마른 — 미군 첫 대규모 전투"
+  },
+  {
+   "key": "warsaw",
+   "name_en": "Warsaw",
+   "name_ko": "바르샤바",
+   "coords": [
+    21.07115,
+    52.23337
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=336074",
+   "osm": {
+    "type": "relation",
+    "id": 336074,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Warsaw, Poland",
+    "display_name": "Warszawa, województwo mazowieckie, Polska"
+   },
+   "note_ko": "1939년 9월 항복, 1944년 봉기"
+  },
+  {
+   "key": "gdansk",
+   "name_en": "Danzig (Gdańsk)",
+   "name_ko": "단치히(그단스크)",
+   "coords": [
+    18.79833,
+    54.4288
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=2723259",
+   "osm": {
+    "type": "relation",
+    "id": 2723259,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Gdańsk, Poland",
+    "display_name": "Gdańsk, województwo pomorskie, Polska"
+   },
+   "note_ko": "1939년 9월 1일 베스테르플라테 — 개전 지점"
+  },
+  {
+   "key": "dunkirk",
+   "name_en": "Dunkirk",
+   "name_ko": "됭케르크",
+   "coords": [
+    2.37725,
+    51.03477
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=139610",
+   "osm": {
+    "type": "relation",
+    "id": 139610,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Dunkerque, France",
+    "display_name": "Dunkerque, Nord, Hauts-de-France, France métropolitaine, France"
+   },
+   "note_ko": "1940년 5~6월 철수 작전"
+  },
+  {
+   "key": "berlin",
+   "name_en": "Berlin",
+   "name_ko": "베를린",
+   "coords": [
+    13.39513,
+    52.51739
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=62422",
+   "osm": {
+    "type": "relation",
+    "id": 62422,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Berlin, Germany",
+    "display_name": "Berlin, Deutschland"
+   },
+   "note_ko": "1945년 5월 2일 함락"
+  },
+  {
+   "key": "caen",
+   "name_en": "Caen",
+   "name_ko": "캉",
+   "coords": [
+    -0.36356,
+    49.18134
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=149197",
+   "osm": {
+    "type": "relation",
+    "id": 149197,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Caen, France",
+    "display_name": "Caen, Calvados, Normandie, France métropolitaine, 14000, France"
+   },
+   "note_ko": "노르망디 상륙 후 6주 교착"
+  },
+  {
+   "key": "singapore",
+   "name_en": "sg",
+   "name_ko": "싱가포르",
+   "coords": [
+    103.8195,
+    1.35711
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=536780",
+   "osm": {
+    "type": "relation",
+    "id": 536780,
+    "class": null,
+    "type_name": "administrative",
+    "query": "sg",
+    "display_name": "Singapore"
+   },
+   "note_ko": "1942년 2월 15일 영국군 항복"
+  },
+  {
+   "key": "guadalcanal",
+   "name_en": "Guadalcanal",
+   "name_ko": "과달카날",
+   "coords": [
+    160.14851,
+    -9.59842
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=2259697",
+   "osm": {
+    "type": "relation",
+    "id": 2259697,
+    "class": null,
+    "type_name": "island",
+    "query": "Guadalcanal, Solomon Islands",
+    "display_name": "Guadalcanal Island, Guadalcanal, Solomon Islands"
+   },
+   "note_ko": "1942년 8월~1943년 2월 태평양 반격의 시작"
+  },
+  {
+   "key": "saipan",
+   "name_en": "Saipan",
+   "name_ko": "사이판",
+   "coords": [
+    145.74674,
+    15.19098
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=3218318",
+   "osm": {
+    "type": "relation",
+    "id": 3218318,
+    "class": null,
+    "type_name": "island",
+    "query": "Saipan, Northern Mariana Islands",
+    "display_name": "Saipan, Garapan, Saipan Municipality, Northern Mariana Islands, 96950, United States"
+   },
+   "note_ko": "1944년 6월 마리아나 — 일본 본토 폭격권"
+  },
+  {
+   "key": "leyte",
+   "name_en": "Leyte",
+   "name_ko": "레이테",
+   "coords": [
+    124.89232,
+    10.78412
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=3321957",
+   "osm": {
+    "type": "relation",
+    "id": 3321957,
+    "class": null,
+    "type_name": "island",
+    "query": "Leyte, Philippines",
+    "display_name": "Leyte, Eastern Visayas, Philippines"
+   },
+   "note_ko": "1944년 10월 레이테만 해전 — 세계 최대 해전"
+  },
+  {
+   "key": "okinawa",
+   "name_en": "Okinawa",
+   "name_ko": "오키나와",
+   "coords": [
+    127.67915,
+    26.21223
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=4556097",
+   "osm": {
+    "type": "relation",
+    "id": 4556097,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Naha, Okinawa, Japan",
+    "display_name": "那覇市, 沖縄県, 900-8585, 日本"
+   },
+   "note_ko": "1945년 4~6월 최후의 지상전"
+  },
+  {
+   "key": "tokyo",
+   "name_en": "Tokyo",
+   "name_ko": "도쿄",
+   "coords": [
+    139.76389,
+    35.67686
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=1543125",
+   "osm": {
+    "type": "relation",
+    "id": 1543125,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Tokyo, Japan",
+    "display_name": "東京都, 日本"
+   },
+   "note_ko": "1945년 9월 2일 미주리함 항복 문서 조인"
+  },
+  {
+   "key": "seoul",
+   "name_en": "Seoul",
+   "name_ko": "서울",
+   "coords": [
+    126.97829,
+    37.56668
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=2297418",
+   "osm": {
+    "type": "relation",
+    "id": 2297418,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Seoul, South Korea",
+    "display_name": "서울특별시, 대한민국"
+   },
+   "note_ko": "1950년 6월 28일 함락, 9월 28일 탈환"
+  },
+  {
+   "key": "busan",
+   "name_en": "Busan",
+   "name_ko": "부산",
+   "coords": [
+    129.07524,
+    35.17995
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=2396450",
+   "osm": {
+    "type": "relation",
+    "id": 2396450,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Busan, South Korea",
+    "display_name": "부산광역시, 대한민국"
+   },
+   "note_ko": "낙동강 방어선의 종점 — 유일한 항구 거점"
+  },
+  {
+   "key": "pyongyang",
+   "name_en": "Pyongyang",
+   "name_ko": "평양",
+   "coords": [
+    125.75262,
+    39.01966
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=356443",
+   "osm": {
+    "type": "relation",
+    "id": 356443,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Pyongyang, North Korea",
+    "display_name": "평양시, 조선민주주의인민공화국"
+   },
+   "note_ko": "1950년 10월 19일 유엔군 점령"
+  },
+  {
+   "key": "chosin",
+   "name_en": "Chosin Reservoir",
+   "name_ko": "장진호",
+   "coords": [
+    127.24068,
+    40.47715
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=relation, osm_id=8414550",
+   "osm": {
+    "type": "relation",
+    "id": 8414550,
+    "class": null,
+    "type_name": "administrative",
+    "query": "Changjin, South Hamgyong, North Korea",
+    "display_name": "장진군, 함경남도, 조선민주주의인민공화국"
+   },
+   "note_ko": "1950년 11~12월 장진호 전투"
+  },
+  {
+   "key": "kaesong",
+   "name_en": "Kaesong",
+   "name_ko": "개성",
+   "coords": [
+    126.54266,
+    37.96901
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=node, osm_id=2847434175",
+   "osm": {
+    "type": "node",
+    "id": 2847434175,
+    "class": null,
+    "type_name": "station",
+    "query": "Kaesong, North Korea",
+    "display_name": "개성, 승전거리, 역전동, 개성시, 조선민주주의인민공화국"
+   },
+   "note_ko": "1951년 7월 정전회담 개최지"
+  },
+  {
+   "key": "panmunjom",
+   "name_en": "Panmunjom",
+   "name_ko": "판문점",
+   "coords": [
+    126.65265,
+    37.94403
+   ],
+   "coord_source": "OpenStreetMap Nominatim lookup (ODbL 1.0) — osm_type=node, osm_id=8420747557",
+   "osm": {
+    "type": "node",
+    "id": 8420747557,
+    "class": null,
+    "type_name": "village",
+    "query": "Panmunjom, North Korea",
+    "display_name": "판문점리, 개성시, 조선민주주의인민공화국"
+   },
+   "note_ko": "1953년 7월 27일 정전협정 조인"
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "key": "g2",
+ "title": "Austria-Hungary 1914–1947",
+ "file": "fx_week_g2_austria_hungary",
+ "total": 51.33,
+ "acts": [
+  {
+   "i": 0,
+   "year": 1914,
+   "sub": null,
+   "kicker": "THE EMPIRE",
+   "cap": "675,000 km², second in Europe",
+   "src": "BORDERS: CShapes 2.0 (1914) · NATURAL EARTH 10M",
+   "t0": 0.0,
+   "t1": 6.54
+  },
+  {
+   "i": 1,
+   "year": 1918,
+   "sub": null,
+   "kicker": "THE WAR ENDS",
+   "cap": "The empire does not survive the peace",
+   "src": "BORDERS: CShapes 2.0 (1918) · NATURAL EARTH 10M",
+   "t0": 9.54,
+   "t1": 14.74
+  },
+  {
+   "i": 2,
+   "year": 1919,
+   "sub": null,
+   "kicker": "SAINT-GERMAIN",
+   "cap": "Austria becomes a small republic",
+   "src": "BORDERS: CShapes 2.0 (1919) · NATURAL EARTH 10M",
+   "t0": 17.74,
+   "t1": 23.23
+  },
+  {
+   "i": 3,
+   "year": 1920,
+   "sub": null,
+   "kicker": "TRIANON",
+   "cap": "−71.4% of the Kingdom of Hungary",
+   "src": "BORDERS: CShapes 2.0 (1921) · NATURAL EARTH 10M",
+   "t0": 26.23,
+   "t1": 31.7
+  },
+  {
+   "i": 4,
+   "year": 1939,
+   "sub": null,
+   "kicker": "VIENNA AWARD",
+   "cap": "Slovakia's south comes back",
+   "src": "BORDERS: CShapes 2.0 (1939) · NATURAL EARTH 10M",
+   "t0": 34.7,
+   "t1": 41.65
+  },
+  {
+   "i": 5,
+   "year": 1947,
+   "sub": null,
+   "kicker": "PARIS",
+   "cap": "Back to the Trianon line",
+   "src": "BORDERS: CShapes 2.0 (1947) · NATURAL EARTH 10M",
+   "t0": 44.65,
+   "t1": 51.33
+  }
+ ],
+ "trans": [
+  {
+   "t0": 6.54,
+   "t1": 9.54,
+   "a": 0,
+   "b": 1,
+   "kind": "west",
+   "a_year": 1914,
+   "b_year": 1918,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 14.74,
+   "t1": 17.74,
+   "a": 1,
+   "b": 2,
+   "kind": "east",
+   "a_year": 1918,
+   "b_year": 1919,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 23.23,
+   "t1": 26.23,
+   "a": 2,
+   "b": 3,
+   "kind": "north",
+   "a_year": 1919,
+   "b_year": 1920,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 31.7,
+   "t1": 34.7,
+   "a": 3,
+   "b": 4,
+   "kind": "north",
+   "a_year": 1920,
+   "b_year": 1939,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 41.65,
+   "t1": 44.65,
+   "a": 4,
+   "b": 5,
+   "kind": "north",
+   "a_year": 1939,
+   "b_year": 1947,
+   "p_max": 1.62,
+   "band": 0.55
+  }
+ ],
+ "lines": [
+  "One empire, eleven nations, one map: six hundred and seventy-five thousand square kilometres.",
+  "Four years later the war ends, and the empire does not survive the peace.",
+  "Austria is left a small alpine republic; Hungary keeps the plain and loses the rest.",
+  "Trianon takes another seventy percent: three million Hungarians wake up as minorities.",
+  "In 1938 and 1940 Hitler hands back part of Slovakia, then northern Transylvania.",
+  "Both are reversed in 1947. What is left is ninety-three thousand square kilometres."
+ ],
+ "durs": [
+  5.491,
+  3.648,
+  4.438,
+  4.425,
+  5.899,
+  5.633
+ ]
+}

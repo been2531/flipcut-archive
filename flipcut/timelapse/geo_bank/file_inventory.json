@@ -1,0 +1,1297 @@
+{
+ "generated": "2026-11-23",
+ "file_count": 258,
+ "total_bytes": 109923730,
+ "files": [
+  {
+   "path": "audio_bank/README.md",
+   "bytes": 3796,
+   "sha1_12": "bf846a846adc"
+  },
+  {
+   "path": "audio_bank/analyze.py",
+   "bytes": 3250,
+   "sha1_12": "c11a74fc4045"
+  },
+  {
+   "path": "audio_bank/beds/bib_desert_wind_16.wav",
+   "bytes": 4608102,
+   "sha1_12": "9afdc080d18f"
+  },
+  {
+   "path": "audio_bank/beds/bib_lyre_dorian_72.wav",
+   "bytes": 2880102,
+   "sha1_12": "9827688c70da"
+  },
+  {
+   "path": "audio_bank/beds/bib_march_dust_96.wav",
+   "bytes": 2880102,
+   "sha1_12": "26260ffa4336"
+  },
+  {
+   "path": "audio_bank/beds/bib_temple_sub_60.wav",
+   "bytes": 3456102,
+   "sha1_12": "9a39a9ea8deb"
+  },
+  {
+   "path": "audio_bank/beds/his_drum_113.wav",
+   "bytes": 2446824,
+   "sha1_12": "09e0ae55e5fc"
+  },
+  {
+   "path": "audio_bank/beds/his_drum_78.wav",
+   "bytes": 3544716,
+   "sha1_12": "281ce29e539c"
+  },
+  {
+   "path": "audio_bank/beds/his_steel_drone_16.wav",
+   "bytes": 4608102,
+   "sha1_12": "d95cdfadea4a"
+  },
+  {
+   "path": "audio_bank/beds/his_ticks_8.wav",
+   "bytes": 2304102,
+   "sha1_12": "f232c20c1bca"
+  },
+  {
+   "path": "audio_bank/beds/mod_data_ticks_8.wav",
+   "bytes": 2304102,
+   "sha1_12": "eb387036136c"
+  },
+  {
+   "path": "audio_bank/beds/mod_engine_12.wav",
+   "bytes": 3456102,
+   "sha1_12": "4702200d53db"
+  },
+  {
+   "path": "audio_bank/beds/mod_omen_16.wav",
+   "bytes": 4608102,
+   "sha1_12": "dd76d2850771"
+  },
+  {
+   "path": "audio_bank/beds/mod_pulse_130.wav",
+   "bytes": 2126868,
+   "sha1_12": "93781642c2e2"
+  },
+  {
+   "path": "audio_bank/build_audio_bank.py",
+   "bytes": 26199,
+   "sha1_12": "d16bb8df7f09"
+  },
+  {
+   "path": "audio_bank/manifest.json",
+   "bytes": 12239,
+   "sha1_12": "d2559f922220"
+  },
+  {
+   "path": "audio_bank/sfx/bib_arrow.wav",
+   "bytes": 144044,
+   "sha1_12": "c5d0ae3a47c0"
+  },
+  {
+   "path": "audio_bank/sfx/bib_crowd.wav",
+   "bytes": 864044,
+   "sha1_12": "37d115a18405"
+  },
+  {
+   "path": "audio_bank/sfx/bib_scroll.wav",
+   "bytes": 316844,
+   "sha1_12": "f9dc2403bc66"
+  },
+  {
+   "path": "audio_bank/sfx/bib_shofar.wav",
+   "bytes": 633644,
+   "sha1_12": "eeb5298343fa"
+  },
+  {
+   "path": "audio_bank/sfx/bib_stone_stamp.wav",
+   "bytes": 201644,
+   "sha1_12": "9218d9481e60"
+  },
+  {
+   "path": "audio_bank/sfx/bib_water_drop.wav",
+   "bytes": 144044,
+   "sha1_12": "b144dfc8b5fd"
+  },
+  {
+   "path": "audio_bank/sfx/his_alarm.wav",
+   "bytes": 345644,
+   "sha1_12": "096104affd2e"
+  },
+  {
+   "path": "audio_bank/sfx/his_cannon.wav",
+   "bytes": 576044,
+   "sha1_12": "2c2db4506f73"
+  },
+  {
+   "path": "audio_bank/sfx/his_fabric.wav",
+   "bytes": 172844,
+   "sha1_12": "e1d7887757c3"
+  },
+  {
+   "path": "audio_bank/sfx/his_metal_clash.wav",
+   "bytes": 259302,
+   "sha1_12": "6226f6c9782f"
+  },
+  {
+   "path": "audio_bank/sfx/his_radio_click.wav",
+   "bytes": 72044,
+   "sha1_12": "18e74682429c"
+  },
+  {
+   "path": "audio_bank/sfx/his_thud.wav",
+   "bytes": 288044,
+   "sha1_12": "b411b3ca35a8"
+  },
+  {
+   "path": "audio_bank/sfx/mod_beep.wav",
+   "bytes": 129644,
+   "sha1_12": "1d4f22b9af4f"
+  },
+  {
+   "path": "audio_bank/sfx/mod_data_blip.wav",
+   "bytes": 86444,
+   "sha1_12": "b9a38733b644"
+  },
+  {
+   "path": "audio_bank/sfx/mod_glitch.wav",
+   "bytes": 144102,
+   "sha1_12": "6a5df7453599"
+  },
+  {
+   "path": "audio_bank/sfx/mod_heli.wav",
+   "bytes": 460844,
+   "sha1_12": "110524384b43"
+  },
+  {
+   "path": "audio_bank/sfx/mod_sonar.wav",
+   "bytes": 748844,
+   "sha1_12": "1c5a34a056c5"
+  },
+  {
+   "path": "audio_bank/sfx/mod_stamp_thud.wav",
+   "bytes": 172844,
+   "sha1_12": "4fe69fdf4b3f"
+  },
+  {
+   "path": "geo_bank/README.md",
+   "bytes": 3696,
+   "sha1_12": "96201f740b7e"
+  },
+  {
+   "path": "geo_bank/bank.py",
+   "bytes": 7951,
+   "sha1_12": "1d8e0b66736b"
+  },
+  {
+   "path": "geo_bank/bank_report.json",
+   "bytes": 499,
+   "sha1_12": "1f28fd2b99ad"
+  },
+  {
+   "path": "geo_bank/bible/SOURCE.json",
+   "bytes": 1205,
+   "sha1_12": "b230211e10fd"
+  },
+  {
+   "path": "geo_bank/bible/all_places.json",
+   "bytes": 482921,
+   "sha1_12": "18bb673c8d80"
+  },
+  {
+   "path": "geo_bank/bible/places.json",
+   "bytes": 149049,
+   "sha1_12": "e1e7d420f14a"
+  },
+  {
+   "path": "geo_bank/bible/raw/ancient.jsonl",
+   "bytes": 11550193,
+   "sha1_12": "a6a20f82cc77"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a012705.geojson",
+   "bytes": 156030,
+   "sha1_12": "4bea5d01d2c8"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a033b84.geojson",
+   "bytes": 187,
+   "sha1_12": "255c4a6722f4"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a041bb3.geojson",
+   "bytes": 801,
+   "sha1_12": "1604a8dee4b4"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a05ebb7.geojson",
+   "bytes": 39824,
+   "sha1_12": "3f1282b14a3c"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a079b21.geojson",
+   "bytes": 3069,
+   "sha1_12": "ee2c7c21bcc6"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a08174b.geojson",
+   "bytes": 188,
+   "sha1_12": "c66d1620a262"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a0905b5.geojson",
+   "bytes": 355,
+   "sha1_12": "f074e62a8f74"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a0a2ca7.geojson",
+   "bytes": 188,
+   "sha1_12": "d5a7156dc367"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a0cd098.geojson",
+   "bytes": 353,
+   "sha1_12": "fdc617dc9054"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a0d784a.geojson",
+   "bytes": 1088,
+   "sha1_12": "ef9b9756646c"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a0ed7ff.geojson",
+   "bytes": 1654,
+   "sha1_12": "7415aa31040c"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a0ef1e1.geojson",
+   "bytes": 589,
+   "sha1_12": "d493365059fa"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a112427.geojson",
+   "bytes": 1488,
+   "sha1_12": "3915fab6bc2c"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a11bbbe.geojson",
+   "bytes": 1795,
+   "sha1_12": "cd028a709c39"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a121d5e.geojson",
+   "bytes": 198,
+   "sha1_12": "0f9ec610cbf8"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a15257a.geojson",
+   "bytes": 6941,
+   "sha1_12": "bf584dc7ae89"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a160272.geojson",
+   "bytes": 1501,
+   "sha1_12": "7f0a1b4f5b7b"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a173c40.geojson",
+   "bytes": 188,
+   "sha1_12": "55a8aaf422c7"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a18873f.geojson",
+   "bytes": 7502,
+   "sha1_12": "e83b8b80df3a"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a1b9ca6.geojson",
+   "bytes": 1308,
+   "sha1_12": "247bdc4fa846"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a1c600b.geojson",
+   "bytes": 477,
+   "sha1_12": "77467ff3a145"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a1c7cc1.geojson",
+   "bytes": 539,
+   "sha1_12": "f0ef2a8e28c7"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a1e3697.geojson",
+   "bytes": 539,
+   "sha1_12": "cb586d69c76f"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a1fe6e7.geojson",
+   "bytes": 1416,
+   "sha1_12": "610dbc21cb04"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a212ef7.geojson",
+   "bytes": 935,
+   "sha1_12": "054baa8f7557"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a217d18.geojson",
+   "bytes": 540,
+   "sha1_12": "0949e9534800"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a21f909.geojson",
+   "bytes": 359,
+   "sha1_12": "e6104cbd2997"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a22663b.geojson",
+   "bytes": 1430,
+   "sha1_12": "077873013cc1"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a231f80.geojson",
+   "bytes": 1088,
+   "sha1_12": "ed6a6d94d6de"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a2410c1.geojson",
+   "bytes": 13123,
+   "sha1_12": "07c61af05173"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a2735ff.geojson",
+   "bytes": 4042,
+   "sha1_12": "0b64bffd15c0"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a27b472.geojson",
+   "bytes": 355,
+   "sha1_12": "f402fd1cd44f"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a27d0e0.geojson",
+   "bytes": 2098,
+   "sha1_12": "cdf8ea2ad181"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a2bb265.geojson",
+   "bytes": 44989,
+   "sha1_12": "f805a31a22f4"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a2e65fb.geojson",
+   "bytes": 735,
+   "sha1_12": "ef368efa9f6f"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a2fe63c.geojson",
+   "bytes": 1084,
+   "sha1_12": "02605b08a38e"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a308715.geojson",
+   "bytes": 194,
+   "sha1_12": "a98a5d01f109"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a30c937.geojson",
+   "bytes": 189,
+   "sha1_12": "1e142bbfcedb"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a30e967.geojson",
+   "bytes": 196,
+   "sha1_12": "d92aa5206b0d"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a30f37b.geojson",
+   "bytes": 363,
+   "sha1_12": "4ad013993f89"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a314765.geojson",
+   "bytes": 189,
+   "sha1_12": "88ff004735cd"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a321cb8.geojson",
+   "bytes": 833,
+   "sha1_12": "97152243aeaf"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a32a4f8.geojson",
+   "bytes": 2389,
+   "sha1_12": "4248bc49c021"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a38ebfd.geojson",
+   "bytes": 203708,
+   "sha1_12": "76b43d316354"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a398e5d.geojson",
+   "bytes": 152484,
+   "sha1_12": "8ee36f7bec2a"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a3cc590.geojson",
+   "bytes": 823,
+   "sha1_12": "e82006f9235c"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a3d1321.geojson",
+   "bytes": 4105,
+   "sha1_12": "7bddb5e80f29"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a3e66cd.geojson",
+   "bytes": 3084,
+   "sha1_12": "d67a5d64f7a8"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a3fc47a.geojson",
+   "bytes": 188,
+   "sha1_12": "fe30b1ffc538"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a4218ee.geojson",
+   "bytes": 177617,
+   "sha1_12": "b478f644ea88"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a4488e9.geojson",
+   "bytes": 802,
+   "sha1_12": "7a3c87128e43"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a4492a0.geojson",
+   "bytes": 495,
+   "sha1_12": "e8b757d54710"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a49e1d0.geojson",
+   "bytes": 1044,
+   "sha1_12": "4dd853652e88"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a4c2c75.geojson",
+   "bytes": 250142,
+   "sha1_12": "eab11b8c11c7"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a4cc324.geojson",
+   "bytes": 11868,
+   "sha1_12": "b7c7977f0ab5"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a4e5a69.geojson",
+   "bytes": 935,
+   "sha1_12": "36b66ffff2c9"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a4f35bc.geojson",
+   "bytes": 192,
+   "sha1_12": "a8957fae6b72"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a513646.geojson",
+   "bytes": 530,
+   "sha1_12": "5da3c7630842"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a51df0e.geojson",
+   "bytes": 763,
+   "sha1_12": "4b75e5409469"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a55027d.geojson",
+   "bytes": 999,
+   "sha1_12": "6649a4838c00"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a57835d.geojson",
+   "bytes": 156864,
+   "sha1_12": "8c74f65d1fb2"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a581f0c.geojson",
+   "bytes": 3036,
+   "sha1_12": "21c5d7557d55"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a58735e.geojson",
+   "bytes": 6764,
+   "sha1_12": "d2dca3c3fb2e"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a593a48.geojson",
+   "bytes": 671,
+   "sha1_12": "8e36f6182919"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a5a6458.geojson",
+   "bytes": 43976,
+   "sha1_12": "588dbfa40ac8"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a5c92e1.geojson",
+   "bytes": 846,
+   "sha1_12": "2c98b83e09bb"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a5feb15.geojson",
+   "bytes": 1572,
+   "sha1_12": "275290740b98"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a6046fa.geojson",
+   "bytes": 3953,
+   "sha1_12": "b7667378f1c2"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a62dec4.geojson",
+   "bytes": 189786,
+   "sha1_12": "af0c58597eb4"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a62fe31.geojson",
+   "bytes": 188,
+   "sha1_12": "1667779461ac"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a63bb26.geojson",
+   "bytes": 582,
+   "sha1_12": "0df0fb11ac80"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a64f355.geojson",
+   "bytes": 478,
+   "sha1_12": "6f9e5f8990f1"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a666ea0.geojson",
+   "bytes": 189,
+   "sha1_12": "a3629c7e277d"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a69c1d4.geojson",
+   "bytes": 2739,
+   "sha1_12": "c1fd9b01e289"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a69e1b8.geojson",
+   "bytes": 1580,
+   "sha1_12": "c36fc0762638"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a6c704a.geojson",
+   "bytes": 192,
+   "sha1_12": "84cb80872e7a"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a6d306d.geojson",
+   "bytes": 191,
+   "sha1_12": "b56694b4e05c"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a6d9af3.geojson",
+   "bytes": 1174,
+   "sha1_12": "cf38ed060c56"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a6f05f6.geojson",
+   "bytes": 190,
+   "sha1_12": "8a858ea2488c"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a6f33c5.geojson",
+   "bytes": 691,
+   "sha1_12": "121cb95ea69b"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a6f437a.geojson",
+   "bytes": 1681,
+   "sha1_12": "c320da77dc39"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a6fea11.geojson",
+   "bytes": 936,
+   "sha1_12": "6c410d76efc4"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a70c56b.geojson",
+   "bytes": 950,
+   "sha1_12": "71eb047b916b"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a70fd5d.geojson",
+   "bytes": 1176,
+   "sha1_12": "e07c41bed7c2"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a736f6c.geojson",
+   "bytes": 358,
+   "sha1_12": "9a3ccb9fda30"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a75d2c1.geojson",
+   "bytes": 956,
+   "sha1_12": "38b47495ea3c"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a7de69e.geojson",
+   "bytes": 480,
+   "sha1_12": "96a519bcb828"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a7e13e1.geojson",
+   "bytes": 712,
+   "sha1_12": "17359cd6d629"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a8394b8.geojson",
+   "bytes": 3707,
+   "sha1_12": "be2fe52a11b0"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a83fb1e.geojson",
+   "bytes": 5268,
+   "sha1_12": "d48184cfaa53"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a85151a.geojson",
+   "bytes": 189,
+   "sha1_12": "cdbd7844a4db"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a8554e3.geojson",
+   "bytes": 1550,
+   "sha1_12": "91b282c23c83"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a871210.geojson",
+   "bytes": 649,
+   "sha1_12": "2e2ac0953fbd"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a8a9ff9.geojson",
+   "bytes": 354,
+   "sha1_12": "f86a4cf34bbf"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a8ce5c4.geojson",
+   "bytes": 894,
+   "sha1_12": "cbc811e3a6b1"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a8e53d5.geojson",
+   "bytes": 3268,
+   "sha1_12": "f4ebc5e6a946"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a8ec269.geojson",
+   "bytes": 8303,
+   "sha1_12": "ae033b52ffba"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a8f60f3.geojson",
+   "bytes": 52585,
+   "sha1_12": "41d4afd4dbcd"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a91b732.geojson",
+   "bytes": 1163,
+   "sha1_12": "41ecaf731414"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a91c509.geojson",
+   "bytes": 668,
+   "sha1_12": "8687d5705f02"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a94b661.geojson",
+   "bytes": 539,
+   "sha1_12": "8f0cf2093acb"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a9674fc.geojson",
+   "bytes": 189,
+   "sha1_12": "1d1bc4baab59"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a98e4d7.geojson",
+   "bytes": 188,
+   "sha1_12": "927c8573270d"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a9bb03e.geojson",
+   "bytes": 1783,
+   "sha1_12": "09f4d8c70060"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/a9ecc26.geojson",
+   "bytes": 1042,
+   "sha1_12": "727877e797bb"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/aa01373.geojson",
+   "bytes": 601,
+   "sha1_12": "9e6f2b147d59"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/aa0b1d6.geojson",
+   "bytes": 4160,
+   "sha1_12": "6b800fe37743"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/aa28709.geojson",
+   "bytes": 2935,
+   "sha1_12": "e429e5d1d740"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/aa401a9.geojson",
+   "bytes": 1082,
+   "sha1_12": "98c511e35089"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/aa4680a.geojson",
+   "bytes": 189,
+   "sha1_12": "d972863b07fd"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/aa4b3e2.geojson",
+   "bytes": 799,
+   "sha1_12": "f937198af00a"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/aa6b19b.geojson",
+   "bytes": 3602,
+   "sha1_12": "2e9bfc46f068"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/aa6d1bd.geojson",
+   "bytes": 3311,
+   "sha1_12": "62bced469478"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/aa8edd2.geojson",
+   "bytes": 187,
+   "sha1_12": "bdc707560316"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/aaa6f7a.geojson",
+   "bytes": 190,
+   "sha1_12": "44a27111e38b"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/aab4a5f.geojson",
+   "bytes": 691,
+   "sha1_12": "bbc5244321c2"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/aae626a.geojson",
+   "bytes": 1005,
+   "sha1_12": "bb4357da8efa"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ab5161f.geojson",
+   "bytes": 30744,
+   "sha1_12": "36b92567884f"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ab7bf48.geojson",
+   "bytes": 200,
+   "sha1_12": "404ff5310513"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ab9696f.geojson",
+   "bytes": 2325,
+   "sha1_12": "4c3334a51f03"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ababfd2.geojson",
+   "bytes": 16013,
+   "sha1_12": "b10a338f2922"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/abb5c1e.geojson",
+   "bytes": 188,
+   "sha1_12": "37765d19a83d"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/abc2af0.geojson",
+   "bytes": 5862,
+   "sha1_12": "bff5e4366cae"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/abc358b.geojson",
+   "bytes": 2139,
+   "sha1_12": "91064b21071e"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/abf2fc1.geojson",
+   "bytes": 1299,
+   "sha1_12": "0ecc1dfec69d"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/abfba2a.geojson",
+   "bytes": 1783,
+   "sha1_12": "64fb794306ff"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ac2cef0.geojson",
+   "bytes": 364,
+   "sha1_12": "225272623e71"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ac62cbc.geojson",
+   "bytes": 758,
+   "sha1_12": "2f766eb8788a"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ac71e65.geojson",
+   "bytes": 4529,
+   "sha1_12": "8883fc4d90d5"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ac744c1.geojson",
+   "bytes": 190,
+   "sha1_12": "4a2c3231275d"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ac86af5.geojson",
+   "bytes": 189,
+   "sha1_12": "727e6b039fc7"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ac87d4c.geojson",
+   "bytes": 191,
+   "sha1_12": "cbb9f90f160f"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ac9adc9.geojson",
+   "bytes": 191,
+   "sha1_12": "e2e75571bee8"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/aca444b.geojson",
+   "bytes": 713,
+   "sha1_12": "f052f5df89b9"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/aca7bd9.geojson",
+   "bytes": 28898,
+   "sha1_12": "d82c6f09b0c9"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/acd63ee.geojson",
+   "bytes": 194,
+   "sha1_12": "1d592ef60725"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/acdbce0.geojson",
+   "bytes": 5695,
+   "sha1_12": "2fb6aadd464a"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/acf6ec0.geojson",
+   "bytes": 148108,
+   "sha1_12": "c6c80ccb814d"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ad0d82f.geojson",
+   "bytes": 191,
+   "sha1_12": "08a8c7d80742"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ad2048e.geojson",
+   "bytes": 472,
+   "sha1_12": "fcabccfe6f8f"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ad2f6c2.geojson",
+   "bytes": 1538,
+   "sha1_12": "edadde8f7c33"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ad3970d.geojson",
+   "bytes": 147124,
+   "sha1_12": "ebfd00d2f380"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ad797fe.geojson",
+   "bytes": 534,
+   "sha1_12": "ba7badf5df4b"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ada25df.geojson",
+   "bytes": 1335,
+   "sha1_12": "8cde5292ccf2"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ada6b64.geojson",
+   "bytes": 1989,
+   "sha1_12": "91c3a04d0385"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ade301b.geojson",
+   "bytes": 845,
+   "sha1_12": "f0c3385fdc67"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/adf74d4.geojson",
+   "bytes": 190,
+   "sha1_12": "bda267241ac7"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ae023a9.geojson",
+   "bytes": 1042,
+   "sha1_12": "abe68430ec9c"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ae067b5.geojson",
+   "bytes": 1177,
+   "sha1_12": "ec264ac4902a"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ae0bf4a.geojson",
+   "bytes": 192,
+   "sha1_12": "38e5e62a0d1b"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ae41ab4.geojson",
+   "bytes": 192,
+   "sha1_12": "a8a4638a9114"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ae425aa.geojson",
+   "bytes": 190,
+   "sha1_12": "a0bc1e4a841e"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ae46f2e.geojson",
+   "bytes": 190,
+   "sha1_12": "b3a2cd066330"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ae5bfe9.geojson",
+   "bytes": 833,
+   "sha1_12": "870674d72cd3"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ae686c9.geojson",
+   "bytes": 112716,
+   "sha1_12": "a84a4e708426"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/ae7274b.geojson",
+   "bytes": 833,
+   "sha1_12": "e3122f41a461"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/aed6538.geojson",
+   "bytes": 1393,
+   "sha1_12": "30876f219716"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/aede336.geojson",
+   "bytes": 189,
+   "sha1_12": "bd2bc41626cc"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/aefaa2d.geojson",
+   "bytes": 775,
+   "sha1_12": "bad5f50ec1ca"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/af0719d.geojson",
+   "bytes": 669,
+   "sha1_12": "d3b3a43d440c"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/af2161c.geojson",
+   "bytes": 812,
+   "sha1_12": "de809e1d8e6d"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/af301ca.geojson",
+   "bytes": 3839,
+   "sha1_12": "a27b263368d1"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/af3d9fc.geojson",
+   "bytes": 953,
+   "sha1_12": "21b988563151"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/af4f21c.geojson",
+   "bytes": 189,
+   "sha1_12": "1643f9b53201"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/af5884f.geojson",
+   "bytes": 558,
+   "sha1_12": "9446dd463b63"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/af64fb3.geojson",
+   "bytes": 1015,
+   "sha1_12": "392a0010a74b"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/af6c730.geojson",
+   "bytes": 193,
+   "sha1_12": "38c99e3ae07b"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/af75e9e.geojson",
+   "bytes": 190,
+   "sha1_12": "632199d30692"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/af82614.geojson",
+   "bytes": 355,
+   "sha1_12": "c303d7a4603f"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/af92088.geojson",
+   "bytes": 1524,
+   "sha1_12": "aa8c036dd849"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/afa863b.geojson",
+   "bytes": 5069,
+   "sha1_12": "f39ffe9c75e0"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/afa9d8e.geojson",
+   "bytes": 650,
+   "sha1_12": "24d5d956a9cf"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/afc8e7a.geojson",
+   "bytes": 7486,
+   "sha1_12": "1eca6863de10"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/afed46a.geojson",
+   "bytes": 189,
+   "sha1_12": "f6a0e5c55369"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry/aff04b8.geojson",
+   "bytes": 998,
+   "sha1_12": "05b436ee407e"
+  },
+  {
+   "path": "geo_bank/bible/raw/geometry.jsonl",
+   "bytes": 155985,
+   "sha1_12": "526dca8c6e69"
+  },
+  {
+   "path": "geo_bank/bible/raw/license.txt",
+   "bytes": 18658,
+   "sha1_12": "b7ecaa270e91"
+  },
+  {
+   "path": "geo_bank/bible/raw/modern.jsonl",
+   "bytes": 3224520,
+   "sha1_12": "e501eb2fac15"
+  },
+  {
+   "path": "geo_bank/bible/raw/readme.md",
+   "bytes": 53774,
+   "sha1_12": "c5e82a3dfe7d"
+  },
+  {
+   "path": "geo_bank/bible/routes.json",
+   "bytes": 23870,
+   "sha1_12": "0e91f146282c"
+  },
+  {
+   "path": "geo_bank/bible/tribes.json",
+   "bytes": 15444,
+   "sha1_12": "d04b4ee58b49"
+  },
+  {
+   "path": "geo_bank/build_bible.py",
+   "bytes": 42146,
+   "sha1_12": "ee341c246232"
+  },
+  {
+   "path": "geo_bank/build_historical.py",
+   "bytes": 14547,
+   "sha1_12": "cc286d9878c5"
+  },
+  {
+   "path": "geo_bank/build_modern.py",
+   "bytes": 23951,
+   "sha1_12": "94a9c919f02e"
+  },
+  {
+   "path": "geo_bank/file_inventory.json",
+   "bytes": 9214,
+   "sha1_12": "34c073d9935c"
+  },
+  {
+   "path": "geo_bank/historical_war/SOURCE.json",
+   "bytes": 3006,
+   "sha1_12": "f20792de9341"
+  },
+  {
+   "path": "geo_bank/historical_war/cliopatria_index.json",
+   "bytes": 1828285,
+   "sha1_12": "30642a2866e2"
+  },
+  {
+   "path": "geo_bank/historical_war/cliopatria_snapshots/1886.geojson",
+   "bytes": 559106,
+   "sha1_12": "f4e94143ae72"
+  },
+  {
+   "path": "geo_bank/historical_war/cliopatria_snapshots/1900.geojson",
+   "bytes": 581430,
+   "sha1_12": "ef64de9ca8d9"
+  },
+  {
+   "path": "geo_bank/historical_war/cliopatria_snapshots/1914.geojson",
+   "bytes": 636215,
+   "sha1_12": "9193c0acc74e"
+  },
+  {
+   "path": "geo_bank/historical_war/cliopatria_snapshots/1918.geojson",
+   "bytes": 660870,
+   "sha1_12": "75afd9f7d300"
+  },
+  {
+   "path": "geo_bank/historical_war/cliopatria_snapshots/1920.geojson",
+   "bytes": 659496,
+   "sha1_12": "ea587dcda05c"
+  },
+  {
+   "path": "geo_bank/historical_war/cliopatria_snapshots/1939.geojson",
+   "bytes": 650000,
+   "sha1_12": "42f43074039e"
+  },
+  {
+   "path": "geo_bank/historical_war/cliopatria_snapshots/1945.geojson",
+   "bytes": 603159,
+   "sha1_12": "925aefbba736"
+  },
+  {
+   "path": "geo_bank/historical_war/cliopatria_snapshots/1960.geojson",
+   "bytes": 563425,
+   "sha1_12": "76d09745e97c"
+  },
+  {
+   "path": "geo_bank/historical_war/cliopatria_snapshots/1989.geojson",
+   "bytes": 575304,
+   "sha1_12": "5ce46f28110c"
+  },
+  {
+   "path": "geo_bank/historical_war/cliopatria_snapshots/1994.geojson",
+   "bytes": 665015,
+   "sha1_12": "0ad51436b049"
+  },
+  {
+   "path": "geo_bank/historical_war/cliopatria_snapshots/2019.geojson",
+   "bytes": 657974,
+   "sha1_12": "e3559081c813"
+  },
+  {
+   "path": "geo_bank/historical_war/cshapes_index.json",
+   "bytes": 151392,
+   "sha1_12": "d6342183826c"
+  },
+  {
+   "path": "geo_bank/historical_war/cshapes_snapshots/1886.geojson",
+   "bytes": 3150678,
+   "sha1_12": "e610f81eae24"
+  },
+  {
+   "path": "geo_bank/historical_war/cshapes_snapshots/1900.geojson",
+   "bytes": 3372607,
+   "sha1_12": "b21844f73d53"
+  },
+  {
+   "path": "geo_bank/historical_war/cshapes_snapshots/1914.geojson",
+   "bytes": 3411807,
+   "sha1_12": "87d81a5428e4"
+  },
+  {
+   "path": "geo_bank/historical_war/cshapes_snapshots/1918.geojson",
+   "bytes": 3432070,
+   "sha1_12": "b2534cca413d"
+  },
+  {
+   "path": "geo_bank/historical_war/cshapes_snapshots/1920.geojson",
+   "bytes": 3468625,
+   "sha1_12": "d5127b43c4a9"
+  },
+  {
+   "path": "geo_bank/historical_war/cshapes_snapshots/1939.geojson",
+   "bytes": 3514500,
+   "sha1_12": "39e44ea5d5d5"
+  },
+  {
+   "path": "geo_bank/historical_war/cshapes_snapshots/1945.geojson",
+   "bytes": 3492214,
+   "sha1_12": "b132b9bbd92e"
+  },
+  {
+   "path": "geo_bank/historical_war/cshapes_snapshots/1960.geojson",
+   "bytes": 3457939,
+   "sha1_12": "ad9486358ea7"
+  },
+  {
+   "path": "geo_bank/historical_war/cshapes_snapshots/1989.geojson",
+   "bytes": 3458878,
+   "sha1_12": "1f81ca5a9fc8"
+  },
+  {
+   "path": "geo_bank/historical_war/cshapes_snapshots/1994.geojson",
+   "bytes": 3625636,
+   "sha1_12": "5c084a3ffc9b"
+  },
+  {
+   "path": "geo_bank/historical_war/cshapes_snapshots/2019.geojson",
+   "bytes": 3635923,
+   "sha1_12": "63a062f23787"
+  },
+  {
+   "path": "geo_bank/historical_war/historical_basemaps_index.json",
+   "bytes": 40158,
+   "sha1_12": "4b29dca1d6ad"
+  },
+  {
+   "path": "geo_bank/modern_geo/SOURCE.json",
+   "bytes": 2062,
+   "sha1_12": "7167515be483"
+  },
+  {
+   "path": "geo_bank/modern_geo/chokepoints.json",
+   "bytes": 15366,
+   "sha1_12": "71453edf6edf"
+  },
+  {
+   "path": "geo_bank/modern_geo/hotspots.json",
+   "bytes": 4223,
+   "sha1_12": "bc2cb7577754"
+  },
+  {
+   "path": "geo_bank/modern_geo/shipping_routes.json",
+   "bytes": 12670,
+   "sha1_12": "fbb52c2a544b"
+  },
+  {
+   "path": "geo_bank/verify.py",
+   "bytes": 11796,
+   "sha1_12": "788b832c09f9"
+  },
+  {
+   "path": "playlist_presets.json",
+   "bytes": 28228,
+   "sha1_12": "5f025fb51024"
+  }
+ ]
+}

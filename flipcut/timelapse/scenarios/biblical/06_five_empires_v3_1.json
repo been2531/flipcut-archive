@@ -1,0 +1,1460 @@
+{
+  "schema": "flipcut-scenario/1.0",
+  "episode_id": "06_five_empires_v3_1",
+  "order": 6,
+  "playlist": "biblical",
+  "channel": "@globeflipx",
+  "title_en": "ONE CITY, FIVE EMPIRES",
+  "title_ko": "성경 속 5대 제국 — 한 도시, 다섯 제국",
+  "logline_ko": "예루살렘 하나를 두고 앗수르·바빌론·페르시아·마케도니아·로마가 차례로 주인이 된다. 핵심 연도 네 개는 성경 밖 사료로 이중 확인된다.",
+  "era_span": {
+    "start_year": -722,
+    "end_year": 70,
+    "label_en": "722 BC – AD 70",
+    "label_ko": "BC 722~AD 70",
+    "status": "debated",
+    "basis_ko": "5대 제국 교체기. 722·701·597·539년은 성경 밖 사료로 이중 확인되고, 586년만 사료 공백에 걸린다. 표지 연도(1500 BC – AD 100)는 레일 범위."
+  },
+  "audio_bed": "bib_temple_sub_60",
+  "sfx_palette": [
+    "bib_shofar",
+    "bib_stone_stamp",
+    "bib_crowd"
+  ],
+  "preset": {
+    "file": "playlist_presets.json",
+    "key": "playlists.biblical",
+    "rail_preset": "second_temple",
+    "stage": "S2",
+    "plate": "bible_s2_z7",
+    "grading": "warm_sand_teal_satellite"
+  },
+  "fact_episodes": [
+    "five_empires",
+    "united_monarchy"
+  ],
+  "territories": [
+    "egypt_1400",
+    "israel_900",
+    "judah_900",
+    "assyria_722",
+    "babylon_586",
+    "persia_539",
+    "macedon_332",
+    "rome_70"
+  ],
+  "routes": [],
+  "cuts": [
+    {
+      "n": 1,
+      "title": "ONE CITY, FIVE EMPIRES",
+      "title_ko": "한 도시, 다섯 제국",
+      "year_label": "1500 BC – AD 100",
+      "year_num": -1500,
+      "year_status": "reconstructed",
+      "narration_1line": "One city on a ridge, and five empires pass through it in fifteen centuries.",
+      "narration_1line_ko": "능선 위의 도시 하나를, 열다섯 세기 동안 다섯 제국이 지나갑니다.",
+      "subtitle_1line": "1,500 YEARS, FIVE EMPIRES",
+      "subtitle_1line_ko": "1,500년, 다섯 제국",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "jerusalem"
+        ],
+        "territory_keys": [
+          "assyria_722",
+          "babylon_586",
+          "persia_539",
+          "macedon_332",
+          "rome_70"
+        ],
+        "label_en": "THE LAND BETWEEN EMPIRES",
+        "label_ko": "THE LAND BETWEEN EMPIRES"
+      },
+      "pins": [
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "capital"
+        }
+      ],
+      "units": [],
+      "camera_mode": {
+        "plate": "bible_s2_z7",
+        "stage": "S2",
+        "window": {
+          "lon0": 25.0,
+          "lon1": 49.0,
+          "top_lat": 48.0
+        },
+        "motion": "hold",
+        "note_ko": "표지. 5제국 국경 고스트 워시 + 예루살렘 펄스 링."
+      },
+      "fact_refs": [
+        "fe.assyria722",
+        "fe.rome70"
+      ],
+      "scripture_refs": [],
+      "v31": {
+        "tag": "01",
+        "name": "JERUSALEM",
+        "year": "1500 BC – AD 100",
+        "year_num": -1500,
+        "color_key": "gold",
+        "hook": "ONE CITY, FIVE EMPIRES",
+        "overline": "THE LAND BETWEEN EMPIRES",
+        "terr": [
+          [
+            "ghost",
+            "gold",
+            46
+          ]
+        ],
+        "ghost": [
+          "assyria_722",
+          "babylon_586",
+          "persia_539",
+          "macedon_332",
+          "rome_70"
+        ],
+        "route": null,
+        "route_dashed": false,
+        "units": [],
+        "cities": [
+          [
+            35.2137,
+            31.7683,
+            "JERUSALEM",
+            {
+              "capital": true,
+              "below": true,
+              "size": 26
+            },
+            100
+          ]
+        ],
+        "region": null,
+        "region2": null,
+        "sea": [
+          "Mare Nostrum",
+          28.4,
+          34.0,
+          28,
+          0.4,
+          "MED"
+        ],
+        "clash": null,
+        "cover": {
+          "pulse": true,
+          "borders": true
+        },
+        "unit_note": "★ 펄스 링 + 5제국 경계 발광",
+        "sub": [
+          [
+            "ONE",
+            1
+          ],
+          [
+            "CITY.",
+            0
+          ],
+          [
+            "FIVE",
+            1
+          ],
+          [
+            "EMPIRES.",
+            0
+          ],
+          [
+            "1,500",
+            0
+          ],
+          [
+            "YEARS.",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "title": "EGYPT",
+      "title_ko": "이집트",
+      "year_label": "1400 BC",
+      "year_num": -1400,
+      "year_status": "consensus",
+      "narration_1line": "Egypt's New Kingdom reaches into Canaan, and the land sits inside an empire.",
+      "narration_1line_ko": "이집트 신왕국이 가나안까지 뻗고, 그 땅은 제국 안에 들어갑니다.",
+      "subtitle_1line": "CANAAN UNDER THE PHARAOHS",
+      "subtitle_1line_ko": "파라오 아래의 가나안",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "jerusalem",
+          "memphis",
+          "thebes"
+        ],
+        "territory_keys": [
+          "egypt_1400"
+        ],
+        "label_en": "THE NEW KINGDOM",
+        "label_ko": "THE NEW KINGDOM"
+      },
+      "pins": [
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "capital"
+        },
+        {
+          "place_key": "memphis",
+          "label_en": "MEMPHIS",
+          "role": "marker"
+        },
+        {
+          "place_key": "thebes",
+          "label_en": "THEBES",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_egypt_chariot_docu",
+          "lon": 34.2,
+          "lat": 28.6,
+          "h": 0.78,
+          "anchor": "v3.1"
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s2_z7",
+        "stage": "S2",
+        "window": {
+          "lon0": 25.0,
+          "lon1": 49.0,
+          "top_lat": 48.0
+        },
+        "motion": "hold",
+        "note_ko": "영토는 egypt_1400(Cliopatria 1400 BC 행). 카메라는 v3.1 고정 S2."
+      },
+      "fact_refs": [],
+      "scripture_refs": [
+        "Exod 12:40"
+      ],
+      "v31": {
+        "tag": "02",
+        "name": "EGYPT",
+        "year": "1400 BC",
+        "year_num": -1400,
+        "color_key": "egypt",
+        "hook": "CANAAN UNDER THE PHARAOHS",
+        "overline": "THE NEW KINGDOM",
+        "terr": [
+          [
+            "egypt_1400",
+            "egypt",
+            104
+          ]
+        ],
+        "ghost": null,
+        "route": [
+          [
+            32.65,
+            25.9
+          ],
+          [
+            32.05,
+            27.2
+          ],
+          [
+            31.3,
+            28.8
+          ],
+          [
+            31.0,
+            29.9
+          ],
+          [
+            31.3,
+            30.7
+          ],
+          [
+            32.6,
+            31.15
+          ],
+          [
+            34.0,
+            31.35
+          ]
+        ],
+        "route_dashed": false,
+        "units": [
+          [
+            "unit_egypt_chariot_docu",
+            34.2,
+            28.6,
+            0.78
+          ]
+        ],
+        "cities": [
+          [
+            35.2137,
+            31.7683,
+            "JERUSALEM",
+            {
+              "capital": true,
+              "size": 24,
+              "dx": -56
+            },
+            100
+          ],
+          [
+            31.25,
+            29.85,
+            "MEMPHIS",
+            {
+              "size": 23,
+              "below": true,
+              "dx": -112
+            },
+            100
+          ],
+          [
+            32.65,
+            25.7,
+            "THEBES",
+            {
+              "size": 23
+            },
+            100
+          ]
+        ],
+        "region": [
+          "EGYPT",
+          31.4,
+          23.9,
+          42
+        ],
+        "region2": null,
+        "sea": [
+          "Arabian Desert",
+          40.6,
+          27.4,
+          26,
+          0.36,
+          "ARABIA"
+        ],
+        "clash": null,
+        "cover": null,
+        "unit_note": "전차부대 2량",
+        "sub": [
+          [
+            "FIRST",
+            0
+          ],
+          [
+            "CAME",
+            0
+          ],
+          [
+            "PHARAOH'S",
+            1
+          ],
+          [
+            "ARMY.",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "title": "ISRAEL & JUDAH",
+      "title_ko": "이스라엘과 유다",
+      "year_label": "900 BC",
+      "year_num": -900,
+      "year_status": "consensus",
+      "narration_1line": "The homeland splits in two, and the northern kingdom looks north for allies.",
+      "narration_1line_ko": "땅이 둘로 갈라지고, 북왕국은 북쪽에서 동맹을 찾습니다.",
+      "subtitle_1line": "THE HOMELAND DIVIDES",
+      "subtitle_1line_ko": "땅이 둘로 갈라지다",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "samaria_1",
+          "jerusalem"
+        ],
+        "territory_keys": [
+          "israel_900",
+          "judah_900"
+        ],
+        "label_en": "THE DIVIDED KINGDOM",
+        "label_ko": "THE DIVIDED KINGDOM"
+      },
+      "pins": [
+        {
+          "place_key": "samaria_1",
+          "label_en": "SAMARIA",
+          "role": "marker"
+        },
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "capital"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_prophet_docu",
+          "lon": 38.3,
+          "lat": 34.9,
+          "h": 1.0,
+          "anchor": "v3.1"
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s2_z7",
+        "stage": "S2",
+        "window": {
+          "lon0": 25.0,
+          "lon1": 49.0,
+          "top_lat": 48.0
+        },
+        "motion": "hold",
+        "note_ko": "israel_900 + judah_900 두 워시. v3.1에서 CUT 03도 S2로 통일됨."
+      },
+      "fact_refs": [
+        "um.division"
+      ],
+      "scripture_refs": [
+        "1 Kgs 12:16"
+      ],
+      "v31": {
+        "tag": "03",
+        "name": "ISRAEL & JUDAH",
+        "year": "900 BC",
+        "year_num": -900,
+        "color_key": "israel",
+        "hook": "THE HOMELAND DIVIDES",
+        "overline": "THE DIVIDED KINGDOM",
+        "terr": [
+          [
+            "israel_900",
+            "israel",
+            112
+          ],
+          [
+            "judah_900",
+            "judah",
+            112
+          ]
+        ],
+        "ghost": null,
+        "route": null,
+        "route_dashed": false,
+        "units": [
+          [
+            "unit_prophet_docu",
+            38.3,
+            34.9,
+            1.0
+          ]
+        ],
+        "cities": [
+          [
+            35.19,
+            32.28,
+            "SAMARIA",
+            {
+              "size": 21,
+              "dx": 120
+            },
+            100
+          ],
+          [
+            35.2137,
+            31.7683,
+            "JERUSALEM",
+            {
+              "capital": true,
+              "below": true,
+              "size": 22,
+              "dx": -152
+            },
+            100
+          ]
+        ],
+        "region": [
+          "ISRAEL",
+          35.55,
+          33.55,
+          26
+        ],
+        "region2": [
+          "JUDAH",
+          34.05,
+          30.2,
+          22
+        ],
+        "sea": [
+          "Mare Nostrum",
+          30.6,
+          33.9,
+          24,
+          0.42,
+          "MED"
+        ],
+        "clash": null,
+        "cover": null,
+        "unit_note": "왕·선지자 2인",
+        "sub": [
+          [
+            "THE",
+            0
+          ],
+          [
+            "HOMELAND",
+            0
+          ],
+          [
+            "SPLIT",
+            1
+          ],
+          [
+            "IN",
+            0
+          ],
+          [
+            "TWO.",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "title": "ASSYRIA",
+      "title_ko": "아시리아",
+      "year_label": "722 BC",
+      "year_num": -722,
+      "year_status": "debated",
+      "narration_1line": "Assyria marches west and ends the northern kingdom in 722.",
+      "narration_1line_ko": "아시리아가 서쪽으로 진군해 722년에 북왕국을 끝냅니다.",
+      "subtitle_1line": "NORTHERN ISRAEL FALLS",
+      "subtitle_1line_ko": "북이스라엘이 사라지다",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "samaria_1",
+          "jerusalem",
+          "nineveh"
+        ],
+        "territory_keys": [
+          "assyria_722",
+          "israel_900"
+        ],
+        "label_en": "THE NEO-ASSYRIAN EMPIRE",
+        "label_ko": "THE NEO-ASSYRIAN EMPIRE"
+      },
+      "pins": [
+        {
+          "place_key": "samaria_1",
+          "label_en": "SAMARIA",
+          "role": "marker"
+        },
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "capital"
+        },
+        {
+          "place_key": "nineveh",
+          "label_en": "NINEVEH",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_assyria_docu",
+          "lon": 40.2,
+          "lat": 35.9,
+          "h": 1.0,
+          "anchor": "v3.1"
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s2_z7",
+        "stage": "S2",
+        "window": {
+          "lon0": 25.0,
+          "lon1": 49.0,
+          "top_lat": 48.0
+        },
+        "motion": "hold",
+        "note_ko": "assyria_722 ∪ israel_900 (722년 합병 반영)."
+      },
+      "fact_refs": [
+        "fe.assyria722"
+      ],
+      "scripture_refs": [
+        "2 Kgs 17:6"
+      ],
+      "v31": {
+        "tag": "04",
+        "name": "ASSYRIA",
+        "year": "722 BC",
+        "year_num": -722,
+        "color_key": "assyria",
+        "hook": "NORTHERN ISRAEL FALLS",
+        "overline": "THE NEO-ASSYRIAN EMPIRE",
+        "terr": [
+          [
+            "assyria_722|israel_900",
+            "assyria",
+            104
+          ]
+        ],
+        "ghost": null,
+        "route": [
+          [
+            42.95,
+            36.1
+          ],
+          [
+            42.62,
+            35.98
+          ],
+          [
+            42.2,
+            35.85
+          ],
+          [
+            41.6,
+            35.7
+          ],
+          [
+            39.4,
+            34.9
+          ],
+          [
+            37.3,
+            33.9
+          ],
+          [
+            36.2,
+            33.2
+          ],
+          [
+            35.42,
+            32.52
+          ]
+        ],
+        "route_dashed": false,
+        "units": [
+          [
+            "unit_assyria_docu",
+            40.2,
+            35.9,
+            1.0
+          ]
+        ],
+        "cities": [
+          [
+            35.19,
+            32.28,
+            "SAMARIA",
+            {
+              "size": 24,
+              "dx": 150
+            },
+            46
+          ],
+          [
+            35.2137,
+            31.7683,
+            "JERUSALEM",
+            {
+              "capital": true,
+              "below": true,
+              "dx": -56
+            },
+            100
+          ],
+          [
+            43.15,
+            36.36,
+            "NINEVEH",
+            {
+              "size": 22,
+              "dx": 60
+            },
+            100
+          ]
+        ],
+        "region": [
+          "ASSYRIA",
+          41.35,
+          32.15,
+          44
+        ],
+        "region2": null,
+        "sea": [
+          "Arabian Desert",
+          40.6,
+          27.4,
+          26,
+          0.36,
+          "ARABIA"
+        ],
+        "clash": null,
+        "cover": null,
+        "unit_note": "중보병 3인",
+        "sub": [
+          [
+            "ASSYRIA",
+            0
+          ],
+          [
+            "WIPED",
+            1
+          ],
+          [
+            "OUT",
+            1
+          ],
+          [
+            "THE",
+            0
+          ],
+          [
+            "NORTH.",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "title": "BABYLON",
+      "title_ko": "바빌론",
+      "year_label": "586 BC",
+      "year_num": -586,
+      "year_status": "debated",
+      "narration_1line": "Babylon burns the temple in 586, and the city empties for seventy years.",
+      "narration_1line_ko": "바빌론이 586년에 성전을 태우고, 도시는 칠십 년 동안 비어 있습니다.",
+      "subtitle_1line": "JERUSALEM DESTROYED",
+      "subtitle_1line_ko": "예루살렘이 무너지다",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "babylon_1",
+          "jerusalem"
+        ],
+        "territory_keys": [
+          "babylon_586"
+        ],
+        "label_en": "THE NEO-BABYLONIAN EMPIRE",
+        "label_ko": "THE NEO-BABYLONIAN EMPIRE"
+      },
+      "pins": [
+        {
+          "place_key": "babylon_1",
+          "label_en": "BABYLON",
+          "role": "marker"
+        },
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "capital"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_babylon_docu",
+          "lon": 40.2,
+          "lat": 33.28,
+          "h": 1.0,
+          "anchor": "v3.1"
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s2_z7",
+        "stage": "S2",
+        "window": {
+          "lon0": 25.0,
+          "lon1": 49.0,
+          "top_lat": 48.0
+        },
+        "motion": "hold",
+        "note_ko": "597(사료 확인)과 586(사료 공백)을 한 컷에서 구분해 말한다."
+      },
+      "fact_refs": [
+        "fe.babylon597",
+        "fe.babylon586"
+      ],
+      "scripture_refs": [
+        "2 Kgs 25:8-9"
+      ],
+      "v31": {
+        "tag": "05",
+        "name": "BABYLON",
+        "year": "586 BC",
+        "year_num": -586,
+        "color_key": "babylon",
+        "hook": "JERUSALEM DESTROYED",
+        "overline": "THE NEO-BABYLONIAN EMPIRE",
+        "terr": [
+          [
+            "babylon_586",
+            "babylon",
+            104
+          ]
+        ],
+        "ghost": null,
+        "route": [
+          [
+            44.1,
+            32.62
+          ],
+          [
+            42.2,
+            32.9
+          ],
+          [
+            39.6,
+            32.6
+          ],
+          [
+            37.2,
+            32.0
+          ],
+          [
+            36.0,
+            31.72
+          ],
+          [
+            35.45,
+            31.86
+          ]
+        ],
+        "route_dashed": false,
+        "units": [
+          [
+            "unit_babylon_docu",
+            40.2,
+            33.28,
+            1.0
+          ]
+        ],
+        "cities": [
+          [
+            44.42,
+            32.54,
+            "BABYLON",
+            {
+              "size": 23,
+              "dx": 104
+            },
+            100
+          ],
+          [
+            35.2137,
+            31.7683,
+            "JERUSALEM",
+            {
+              "capital": true,
+              "below": true
+            },
+            41
+          ]
+        ],
+        "region": [
+          "BABYLONIA",
+          41.5,
+          36.0,
+          46
+        ],
+        "region2": null,
+        "sea": [
+          "Arabian Desert",
+          40.6,
+          27.4,
+          26,
+          0.36,
+          "ARABIA"
+        ],
+        "clash": [
+          35.4,
+          32.5,
+          0.26
+        ],
+        "cover": null,
+        "unit_note": "신바빌로니아 왕실 군단 3인",
+        "sub": [
+          [
+            "BABYLON",
+            0
+          ],
+          [
+            "BURNED",
+            1
+          ],
+          [
+            "JERUSALEM.",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "title": "PERSIA",
+      "title_ko": "페르시아",
+      "year_label": "539 BC",
+      "year_num": -539,
+      "year_status": "attested",
+      "narration_1line": "Cyrus opens Babylon without a fight and sends the exiles home.",
+      "narration_1line_ko": "키루스가 싸우지 않고 바빌론을 열고, 유배민을 고향으로 보냅니다.",
+      "subtitle_1line": "CYRUS ALLOWS RETURN",
+      "subtitle_1line_ko": "키루스가 귀환을 허락하다",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "babylon_1",
+          "jerusalem"
+        ],
+        "territory_keys": [
+          "persia_539",
+          "babylon_586"
+        ],
+        "label_en": "THE ACHAEMENID EMPIRE",
+        "label_ko": "THE ACHAEMENID EMPIRE"
+      },
+      "pins": [
+        {
+          "place_key": "babylon_1",
+          "label_en": "BABYLON",
+          "role": "marker"
+        },
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "capital"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_persia_docu",
+          "lon": 40.15,
+          "lat": 33.45,
+          "h": 1.0,
+          "anchor": "v3.1"
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s2_z7",
+        "stage": "S2",
+        "window": {
+          "lon0": 25.0,
+          "lon1": 49.0,
+          "top_lat": 48.0
+        },
+        "motion": "hold",
+        "note_ko": "persia_539 ∪ babylon_586(레반트 상속분). 성안은 무혈이지만 오피스 전투가 앞섰다."
+      },
+      "fact_refs": [
+        "fe.persia539",
+        "fe.persia_opis"
+      ],
+      "scripture_refs": [
+        "Ezra 1:1-3"
+      ],
+      "v31": {
+        "tag": "06",
+        "name": "PERSIA",
+        "year": "539 BC",
+        "year_num": -539,
+        "color_key": "persia",
+        "hook": "CYRUS ALLOWS RETURN",
+        "overline": "THE ACHAEMENID EMPIRE",
+        "terr": [
+          [
+            "persia_539",
+            "persia",
+            88
+          ],
+          [
+            "babylon_586",
+            "persia",
+            88
+          ]
+        ],
+        "ghost": null,
+        "route": [
+          [
+            44.1,
+            32.62
+          ],
+          [
+            42.2,
+            32.95
+          ],
+          [
+            39.4,
+            32.7
+          ],
+          [
+            37.0,
+            32.1
+          ],
+          [
+            35.45,
+            31.86
+          ]
+        ],
+        "route_dashed": true,
+        "units": [
+          [
+            "unit_persia_docu",
+            40.15,
+            33.45,
+            1.0
+          ]
+        ],
+        "cities": [
+          [
+            44.42,
+            32.54,
+            "BABYLON",
+            {
+              "size": 23,
+              "dx": 104
+            },
+            100
+          ],
+          [
+            35.2137,
+            31.7683,
+            "JERUSALEM",
+            {
+              "capital": true,
+              "below": true
+            },
+            100
+          ]
+        ],
+        "region": [
+          "PERSIA",
+          43.3,
+          37.15,
+          52
+        ],
+        "region2": null,
+        "sea": [
+          "Arabian Desert",
+          40.6,
+          27.4,
+          26,
+          0.36,
+          "ARABIA"
+        ],
+        "clash": null,
+        "cover": null,
+        "unit_note": "불사신 3인",
+        "sub": [
+          [
+            "CYRUS",
+            1
+          ],
+          [
+            "SENT",
+            0
+          ],
+          [
+            "THE",
+            0
+          ],
+          [
+            "EXILES",
+            1
+          ],
+          [
+            "HOME.",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "n": 7,
+      "title": "MACEDON",
+      "title_ko": "마케도니아",
+      "year_label": "332 BC",
+      "year_num": -332,
+      "year_status": "attested",
+      "narration_1line": "Alexander takes Tyre after seven months, and the Levant changes language.",
+      "narration_1line_ko": "알렉산드로스가 일곱 달 공성 끝에 두로를 차지하고, 레반트의 언어가 바뀝니다.",
+      "subtitle_1line": "ALEXANDER TAKES THE LEVANT",
+      "subtitle_1line_ko": "알렉산드로스가 레반트를 차지하다",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "tyre",
+          "jerusalem"
+        ],
+        "territory_keys": [
+          "macedon_332"
+        ],
+        "label_en": "THE MACEDONIAN EMPIRE",
+        "label_ko": "THE MACEDONIAN EMPIRE"
+      },
+      "pins": [
+        {
+          "place_key": "tyre",
+          "label_en": "TYRE",
+          "role": "marker"
+        },
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "capital"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_macedon_docu",
+          "lon": 37.9,
+          "lat": 35.6,
+          "h": 1.0,
+          "anchor": "v3.1"
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s2_z7",
+        "stage": "S2",
+        "window": {
+          "lon0": 25.0,
+          "lon1": 49.0,
+          "top_lat": 48.0
+        },
+        "motion": "hold",
+        "note_ko": "macedon_332 = Cliopatria 'Macedonian Empire' -333..-332 행."
+      },
+      "fact_refs": [
+        "fe.macedon332"
+      ],
+      "scripture_refs": [],
+      "v31": {
+        "tag": "07",
+        "name": "MACEDON",
+        "year": "332 BC",
+        "year_num": -332,
+        "color_key": "greece",
+        "hook": "ALEXANDER TAKES THE LEVANT",
+        "overline": "THE MACEDONIAN EMPIRE",
+        "terr": [
+          [
+            "macedon_332",
+            "greece",
+            104
+          ]
+        ],
+        "ghost": null,
+        "route": [
+          [
+            36.9,
+            36.8
+          ],
+          [
+            36.2,
+            35.9
+          ],
+          [
+            35.8,
+            34.9
+          ],
+          [
+            35.65,
+            33.9
+          ],
+          [
+            35.55,
+            33.0
+          ],
+          [
+            35.1,
+            32.2
+          ],
+          [
+            34.6,
+            31.7
+          ]
+        ],
+        "route_dashed": false,
+        "units": [
+          [
+            "unit_macedon_docu",
+            37.9,
+            35.6,
+            1.0
+          ]
+        ],
+        "cities": [
+          [
+            35.2,
+            33.27,
+            "TYRE",
+            {
+              "size": 22,
+              "below": true,
+              "dx": 150
+            },
+            100
+          ],
+          [
+            35.2137,
+            31.7683,
+            "JERUSALEM",
+            {
+              "capital": true,
+              "below": true,
+              "size": 23
+            },
+            100
+          ]
+        ],
+        "region": [
+          "ALEXANDER'S EMPIRE",
+          33.0,
+          38.3,
+          34
+        ],
+        "region2": null,
+        "sea": [
+          "Mare Nostrum",
+          28.4,
+          34.0,
+          28,
+          0.4,
+          "MED"
+        ],
+        "clash": null,
+        "cover": null,
+        "unit_note": "팔랑크스 3인",
+        "sub": [
+          [
+            "THEN",
+            0
+          ],
+          [
+            "CAME",
+            0
+          ],
+          [
+            "ALEXANDER.",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "title": "ROME",
+      "title_ko": "로마",
+      "year_label": "AD 70",
+      "year_num": 70,
+      "year_status": "attested",
+      "narration_1line": "Rome burns the temple in AD 70, and the spoils go to the capital.",
+      "narration_1line_ko": "서기 70년 로마가 성전을 다시 태우고, 약탈품은 수도로 갑니다.",
+      "subtitle_1line": "THE TEMPLE FALLS",
+      "subtitle_1line_ko": "성전이 다시 타다",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "jerusalem",
+          "caesarea",
+          "antioch_1"
+        ],
+        "territory_keys": [
+          "rome_70"
+        ],
+        "label_en": "THE ROMAN EMPIRE",
+        "label_ko": "THE ROMAN EMPIRE"
+      },
+      "pins": [
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "marker"
+        },
+        {
+          "place_key": "caesarea",
+          "label_en": "CAESAREA",
+          "role": "marker"
+        },
+        {
+          "place_key": "antioch_1",
+          "label_en": "ANTIOCH",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_rome_legion_docu",
+          "lon": 34.2,
+          "lat": 32.9,
+          "h": 1.0,
+          "anchor": "v3.1"
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s2_z7",
+        "stage": "S2",
+        "window": {
+          "lon0": 25.0,
+          "lon1": 49.0,
+          "top_lat": 48.0
+        },
+        "motion": "hold",
+        "note_ko": "rome_70 = 'Roman Empire' 68..77 행. 티투스 개선문 약탈품."
+      },
+      "fact_refs": [
+        "fe.rome70"
+      ],
+      "scripture_refs": [
+        "Matt 24:2"
+      ],
+      "v31": {
+        "tag": "08",
+        "name": "ROME",
+        "year": "AD 70",
+        "year_num": 70,
+        "color_key": "rome",
+        "hook": "THE TEMPLE FALLS",
+        "overline": "THE ROMAN EMPIRE",
+        "terr": [
+          [
+            "rome_70",
+            "rome",
+            104
+          ]
+        ],
+        "ghost": null,
+        "route": [
+          [
+            33.1,
+            31.9
+          ],
+          [
+            34.2,
+            31.85
+          ],
+          [
+            35.05,
+            31.86
+          ]
+        ],
+        "route_dashed": false,
+        "units": [
+          [
+            "unit_rome_legion_docu",
+            34.2,
+            32.9,
+            1.0
+          ]
+        ],
+        "cities": [
+          [
+            35.2137,
+            31.7683,
+            "JERUSALEM",
+            {
+              "size": 24,
+              "below": true,
+              "icon": "cross"
+            },
+            41
+          ],
+          [
+            34.9,
+            32.5,
+            "CAESAREA",
+            {
+              "size": 21,
+              "dx": 120
+            },
+            100
+          ],
+          [
+            36.16,
+            36.2,
+            "ANTIOCH",
+            {
+              "size": 21,
+              "below": true,
+              "dx": 95
+            },
+            100
+          ]
+        ],
+        "region": [
+          "ROME",
+          33.3,
+          38.1,
+          38
+        ],
+        "region2": null,
+        "sea": [
+          "Mare Nostrum",
+          28.4,
+          34.0,
+          28,
+          0.4,
+          "MED"
+        ],
+        "clash": null,
+        "cover": null,
+        "unit_note": "군단병 3인",
+        "sub": [
+          [
+            "AND",
+            0
+          ],
+          [
+            "ROME",
+            1
+          ],
+          [
+            "TOOK",
+            0
+          ],
+          [
+            "IT",
+            0
+          ],
+          [
+            "ALL.",
+            0
+          ]
+        ]
+      }
+    }
+  ],
+  "v31_binding": {
+    "source": "work/timelapse/bible3_civ.py::CUTS",
+    "renderer": "python3 bible3_civ.py all  → out_bible/v3_1/0N_*.png",
+    "contract": "cuts[].v31 은 CUTS 원본을 그대로 옮긴 것. tag·name·year·terr·units·cities·sub가 원본과 다르면 validate_scenarios.py가 실패한다.",
+    "camera": "8컷 전부 S2 고정(25–49E, top 48N). 컷 간 줌 없음 — v3.1 확정 사항."
+  },
+  "notes_ko": "v3.1 규격 그대로. cuts[].v31 블록이 렌더러 CUTS와 1:1로 묶여 있고, 검증 스크립트가 ast로 bible3_civ.py의 CUTS를 읽어 대조한다.",
+  "attribution": "Bible geocoding data: OpenBible.info (CC BY 4.0) · Borders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · AI voice"
+}

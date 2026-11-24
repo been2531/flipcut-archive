@@ -1,0 +1,78 @@
+{
+ "camera": {
+  "lon0": 13.0,
+  "lon1": 29.0,
+  "lat_top": 59.0,
+  "lat_bottom": 41.01,
+  "w": 1080,
+  "h": 1920,
+  "map_h": 1640,
+  "band": 280
+ },
+ "labels": {
+  "PRUSSIA": {
+   "x": 850.5,
+   "y": 1429.6,
+   "style": "state",
+   "dx": 0,
+   "dy": 0,
+   "anchor": "la"
+  },
+  "RUSSIA": {
+   "x": 1694.2,
+   "y": 1429.6,
+   "style": "state",
+   "dx": 0,
+   "dy": 0,
+   "anchor": "la"
+  },
+  "AUSTRIA": {
+   "x": 1107.0,
+   "y": 2277.9,
+   "style": "state",
+   "dx": 0,
+   "dy": 0,
+   "anchor": "la"
+  },
+  "WARSAW": {
+   "x": 1081.4,
+   "y": 1623.3,
+   "style": "city",
+   "dx": -18,
+   "dy": -3,
+   "anchor": "ra"
+  },
+  "WILNO": {
+   "x": 1657.8,
+   "y": 1065.3,
+   "style": "city",
+   "dx": 20,
+   "dy": -4,
+   "anchor": "la"
+  },
+  "LWÓW": {
+   "x": 1489.1,
+   "y": 2136.5,
+   "style": "city",
+   "dx": 20,
+   "dy": -4,
+   "anchor": "la"
+  },
+  "WROCŁAW": {
+   "x": 544.1,
+   "y": 1867.1,
+   "style": "city",
+   "dx": 20,
+   "dy": -4,
+   "anchor": "la"
+  },
+  "GDAŃSK": {
+   "x": 762.7,
+   "y": 1144.4,
+   "style": "city",
+   "dx": 16,
+   "dy": 12,
+   "anchor": "la"
+  }
+ }
+}

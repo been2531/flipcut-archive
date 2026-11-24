@@ -1,0 +1,46 @@
+{
+ "generated": "scenarios/hybrid_v2/validate_hybrid.py",
+ "schema": "flipcut-hybrid/2.0",
+ "result": "PASS",
+ "stats": {
+  "episodes": 3,
+  "cuts": 24,
+  "map": 16,
+  "vignette": 8,
+  "pins": 26,
+  "units": 30,
+  "fx": 9,
+  "fact_refs": 26,
+  "data_refs": 2,
+  "sub_max": 32,
+  "maps": 16
+ },
+ "errors": [],
+ "warnings": [],
+ "episodes": [
+  {
+   "file": "scenarios/hybrid_v2/bible_01_hezekiah_sennacherib.json",
+   "playlist": "biblical",
+   "cuts": 8,
+   "seconds": 55.1,
+   "vignette_share_pct": 37.9,
+   "subtitle_max": 23
+  },
+  {
+   "file": "scenarios/hybrid_v2/past_01_hannibal_cannae.json",
+   "playlist": "historical_war",
+   "cuts": 8,
+   "seconds": 57.5,
+   "vignette_share_pct": 33.4,
+   "subtitle_max": 32
+  },
+  {
+   "file": "scenarios/hybrid_v2/modern_01_hormuz_tsmc_chokepoint.json",
+   "playlist": "modern_geo",
+   "cuts": 8,
+   "seconds": 55.5,
+   "vignette_share_pct": 21.3,
+   "subtitle_max": 30
+  }
+ ]
+}

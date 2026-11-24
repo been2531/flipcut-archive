@@ -1,0 +1,324 @@
+{
+ "key": "g6",
+ "title": "India 1886–1971",
+ "camera": {
+  "lon0": 59.5,
+  "lon1": 102.0,
+  "lat_top": 37.8,
+  "map_h": 869,
+  "lat_bot": 6.67,
+  "mid_lat": 22.236165748195315
+ },
+ "cuts": [
+  {
+   "n": 1,
+   "year": 1886,
+   "sub": null,
+   "kicker": "THE RAJ",
+   "cap": "Burma is still attached",
+   "src": "BORDERS: CShapes 2.0 (1886) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "DELHI",
+     "lon": 77.2,
+     "lat": 28.6,
+     "x": 449.8,
+     "y": 280.0,
+     "style": "city",
+     "dx": 14,
+     "dy": -6,
+     "anchor": "la"
+    },
+    {
+     "name": "KARACHI",
+     "lon": 67.0,
+     "lat": 24.9,
+     "x": 190.6,
+     "y": 385.3,
+     "style": "city",
+     "dx": 14,
+     "dy": -6,
+     "anchor": "la"
+    },
+    {
+     "name": "DHAKA",
+     "lon": 90.4,
+     "lat": 23.8,
+     "x": 785.2,
+     "y": 416.0,
+     "style": "city",
+     "dx": 14,
+     "dy": 8,
+     "anchor": "la"
+    }
+   ],
+   "areas": [
+    {
+     "name": "India",
+     "km2": 4663217
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "year": 1937,
+   "sub": null,
+   "kicker": "BURMA LEAVES",
+   "cap": "A separate colony",
+   "src": "BORDERS: CShapes 2.0 (1937) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "DELHI",
+     "lon": 77.2,
+     "lat": 28.6,
+     "x": 449.8,
+     "y": 280.0,
+     "style": "city",
+     "dx": 14,
+     "dy": -6,
+     "anchor": "la"
+    },
+    {
+     "name": "KARACHI",
+     "lon": 67.0,
+     "lat": 24.9,
+     "x": 190.6,
+     "y": 385.3,
+     "style": "city",
+     "dx": 14,
+     "dy": -6,
+     "anchor": "la"
+    },
+    {
+     "name": "DHAKA",
+     "lon": 90.4,
+     "lat": 23.8,
+     "x": 785.2,
+     "y": 416.0,
+     "style": "city",
+     "dx": 14,
+     "dy": 8,
+     "anchor": "la"
+    }
+   ],
+   "areas": [
+    {
+     "name": "India",
+     "km2": 4236393
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "year": 1947,
+   "sub": "AUG 14",
+   "kicker": "ONE COUNTRY",
+   "cap": "390 million people",
+   "src": "BORDERS: CShapes 2.0 (1947) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "DELHI",
+     "lon": 77.2,
+     "lat": 28.6,
+     "x": 449.8,
+     "y": 280.0,
+     "style": "city",
+     "dx": 14,
+     "dy": -6,
+     "anchor": "la"
+    },
+    {
+     "name": "KARACHI",
+     "lon": 67.0,
+     "lat": 24.9,
+     "x": 190.6,
+     "y": 385.3,
+     "style": "city",
+     "dx": 14,
+     "dy": -6,
+     "anchor": "la"
+    },
+    {
+     "name": "DHAKA",
+     "lon": 90.4,
+     "lat": 23.8,
+     "x": 785.2,
+     "y": 416.0,
+     "style": "city",
+     "dx": 14,
+     "dy": 8,
+     "anchor": "la"
+    }
+   ],
+   "areas": [
+    {
+     "name": "India",
+     "km2": 4236393
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "year": 1947,
+   "sub": "AUG 15",
+   "kicker": "THE LINE",
+   "cap": "Five weeks, 450,000 km²",
+   "src": "BORDERS: CShapes 2.0 (1947) · RADCLIFFE LINE",
+   "labels": [
+    {
+     "name": "DELHI",
+     "lon": 77.2,
+     "lat": 28.6,
+     "x": 449.8,
+     "y": 280.0,
+     "style": "city",
+     "dx": 14,
+     "dy": -6,
+     "anchor": "la"
+    },
+    {
+     "name": "KARACHI",
+     "lon": 67.0,
+     "lat": 24.9,
+     "x": 190.6,
+     "y": 385.3,
+     "style": "city",
+     "dx": 14,
+     "dy": -6,
+     "anchor": "la"
+    },
+    {
+     "name": "DHAKA",
+     "lon": 90.4,
+     "lat": 23.8,
+     "x": 785.2,
+     "y": 416.0,
+     "style": "city",
+     "dx": 14,
+     "dy": 8,
+     "anchor": "la"
+    }
+   ],
+   "areas": [
+    {
+     "name": "India",
+     "km2": 3053737
+    },
+    {
+     "name": "Pakistan",
+     "km2": 934010
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "year": 1949,
+   "sub": null,
+   "kicker": "KASHMIR",
+   "cap": "The line moves in the mountains",
+   "src": "BORDERS: CShapes 2.0 (1949) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "DELHI",
+     "lon": 77.2,
+     "lat": 28.6,
+     "x": 449.8,
+     "y": 280.0,
+     "style": "city",
+     "dx": 14,
+     "dy": -6,
+     "anchor": "la"
+    },
+    {
+     "name": "KARACHI",
+     "lon": 67.0,
+     "lat": 24.9,
+     "x": 190.6,
+     "y": 385.3,
+     "style": "city",
+     "dx": 14,
+     "dy": -6,
+     "anchor": "la"
+    },
+    {
+     "name": "DHAKA",
+     "lon": 90.4,
+     "lat": 23.8,
+     "x": 785.2,
+     "y": 416.0,
+     "style": "city",
+     "dx": 14,
+     "dy": 8,
+     "anchor": "la"
+    }
+   ],
+   "areas": [
+    {
+     "name": "India",
+     "km2": 3159618
+    },
+    {
+     "name": "Pakistan",
+     "km2": 1015695
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "year": 1971,
+   "sub": null,
+   "kicker": "EAST PAKISTAN",
+   "cap": "A third country",
+   "src": "BORDERS: CShapes 2.0 (1971) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "DELHI",
+     "lon": 77.2,
+     "lat": 28.6,
+     "x": 449.8,
+     "y": 280.0,
+     "style": "city",
+     "dx": 14,
+     "dy": -6,
+     "anchor": "la"
+    },
+    {
+     "name": "KARACHI",
+     "lon": 67.0,
+     "lat": 24.9,
+     "x": 190.6,
+     "y": 385.3,
+     "style": "city",
+     "dx": 14,
+     "dy": -6,
+     "anchor": "la"
+    },
+    {
+     "name": "DHAKA",
+     "lon": 90.4,
+     "lat": 22.4,
+     "x": 785.2,
+     "y": 454.6,
+     "style": "city",
+     "dx": 14,
+     "dy": 8,
+     "anchor": "la"
+    }
+   ],
+   "areas": [
+    {
+     "name": "India",
+     "km2": 3159618
+    },
+    {
+     "name": "Pakistan",
+     "km2": 877532
+    },
+    {
+     "name": "Bangladesh",
+     "km2": 138164
+    }
+   ]
+  }
+ ]
+}

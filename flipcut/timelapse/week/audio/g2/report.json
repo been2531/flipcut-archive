@@ -1,0 +1,54 @@
+{
+ "total_s": 51.33,
+ "silence_ratio": 0.0008,
+ "speech_ratio": 0.9992,
+ "longest_silence_s": 0.04,
+ "n_silent_runs": 1,
+ "peak_dbfs": -1.51,
+ "rms_dbfs": -18.17,
+ "voice_silence_ratio": 0.447,
+ "words": 80,
+ "words_per_s": 1.56,
+ "lufs": {
+  "I": -15.1,
+  "TP": -0.4,
+  "gain_db": "loudnorm",
+  "pre_ln_I": -16.9,
+  "pre_ln_TP": -0.4,
+  "final_I": -14.5,
+  "final_TP": -1.3
+ },
+ "mix": {
+  "bed_vs_voice_db": -22.63,
+  "bed_vs_voice_gap_db": -13.3,
+  "bed_lift_db": 8.0,
+  "bgm": "present",
+  "bgm_path": "/workspace/flipcut-archive/ggt_template/assets/audio/bgm_docu_suspense_loop_01.wav",
+  "n_sfx": 8,
+  "non_speech_share": 0.3723
+ },
+ "lines": [
+  "One empire, eleven nations, one map: six hundred and seventy-five thousand square kilometres.",
+  "Four years later the war ends, and the empire does not survive the peace.",
+  "Austria is left a small alpine republic; Hungary keeps the plain and loses the rest.",
+  "Trianon takes another seventy percent: three million Hungarians wake up as minorities.",
+  "In 1938 and 1940 Hitler hands back part of Slovakia, then northern Transylvania.",
+  "Both are reversed in 1947. What is left is ninety-three thousand square kilometres."
+ ],
+ "starts": [
+  0.55,
+  10.09,
+  18.29,
+  26.78,
+  35.25,
+  45.2
+ ],
+ "durs": [
+  5.491,
+  3.648,
+  4.438,
+  4.425,
+  5.899,
+  5.633
+ ]
+}

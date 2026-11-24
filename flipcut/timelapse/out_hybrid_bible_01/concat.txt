@@ -1,0 +1,2 @@
+file '/workspace/work/timelapse/out_hybrid_bible_01/seg_01_0000.mp4'
+file '/workspace/work/timelapse/out_hybrid_bible_01/seg_01_0100.mp4'

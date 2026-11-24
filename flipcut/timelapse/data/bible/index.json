@@ -1,0 +1,112 @@
+{
+ "egypt_1400": {
+  "query": "New Kingdom of Egypt",
+  "year": -1400,
+  "row_from": -1400,
+  "row_to": -1301,
+  "area_km2": 708814,
+  "wikidata": "Q180568",
+  "source": "Cliopatria v0.21",
+  "licence": "CC BY 4.0"
+ },
+ "israel_900": {
+  "query": "Kingdom of Israel",
+  "year": -900,
+  "row_from": -900,
+  "row_to": -801,
+  "area_km2": 13747,
+  "wikidata": "Q3185305",
+  "source": "Cliopatria v0.21",
+  "licence": "CC BY 4.0"
+ },
+ "judah_900": {
+  "query": "Kingdom of Judah",
+  "year": -900,
+  "row_from": -900,
+  "row_to": -801,
+  "area_km2": 3684,
+  "wikidata": "Q48685",
+  "source": "Cliopatria v0.21",
+  "licence": "CC BY 4.0"
+ },
+ "israel_950": {
+  "query": "Kingdom of Israel",
+  "year": -950,
+  "row_from": -1000,
+  "row_to": -901,
+  "area_km2": 20072,
+  "wikidata": "Q3185305",
+  "source": "Cliopatria v0.21",
+  "licence": "CC BY 4.0"
+ },
+ "assyria_722": {
+  "query": "Neo-Assyrian Empire",
+  "year": -722,
+  "row_from": -750,
+  "row_to": -701,
+  "area_km2": 479764,
+  "wikidata": "Q10914393",
+  "source": "Cliopatria v0.21",
+  "licence": "CC BY 4.0"
+ },
+ "babylon_586": {
+  "query": "Neo-Babylonian Empire",
+  "year": -586,
+  "row_from": -600,
+  "row_to": -551,
+  "area_km2": 703405,
+  "wikidata": "Q624887",
+  "source": "Cliopatria v0.21",
+  "licence": "CC BY 4.0"
+ },
+ "persia_539": {
+  "query": "Achaemenid Empire",
+  "year": -539,
+  "row_from": -540,
+  "row_to": -531,
+  "area_km2": 3706443,
+  "wikidata": "Q389688",
+  "source": "Cliopatria v0.21",
+  "licence": "CC BY 4.0"
+ },
+ "rome_100": {
+  "query": "Roman Empire",
+  "year": 100,
+  "row_from": 91,
+  "row_to": 105,
+  "area_km2": 4263184,
+  "wikidata": "Q12544",
+  "source": "Cliopatria v0.21",
+  "licence": "CC BY 4.0"
+ },
+ "egypt_600": {
+  "query": "Twenty-sixth Dynasty of Egypt",
+  "year": -600,
+  "row_from": -615,
+  "row_to": -551,
+  "area_km2": 452849,
+  "wikidata": "Q662410",
+  "source": "Cliopatria v0.21",
+  "licence": "CC BY 4.0"
+ },
+ "macedon_332": {
+  "query": "Macedonian Empire",
+  "year": -332,
+  "row_from": -333,
+  "row_to": -332,
+  "area_km2": 584874,
+  "wikidata": "Q83958",
+  "source": "Cliopatria v0.21",
+  "licence": "CC BY 4.0"
+ },
+ "rome_70": {
+  "query": "Roman Empire",
+  "year": 70,
+  "row_from": 68,
+  "row_to": 77,
+  "area_km2": 4211150,
+  "wikidata": "Q12544",
+  "source": "Cliopatria v0.21",
+  "licence": "CC BY 4.0"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "total_s": 82.74,
+ "silence_ratio": 0.162,
+ "speech_ratio": 0.838,
+ "longest_silence_s": 0.48,
+ "n_silent_runs": 72,
+ "peak_dbfs": -1.5,
+ "rms_dbfs": -17.58,
+ "voice_silence_ratio": 0.1781,
+ "words": 249,
+ "words_per_s": 3.59,
+ "lufs": {
+  "I": -14.2,
+  "TP": -0.4,
+  "gain_db": "loudnorm",
+  "pre_ln_I": -19.2,
+  "pre_ln_TP": -0.4
+ },
+ "sfx_events": 15,
+ "bed": null
+}

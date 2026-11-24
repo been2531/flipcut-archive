@@ -1,0 +1,308 @@
+{
+ "key": "g3",
+ "title": "Ottoman Empire 1700–1923",
+ "camera": {
+  "lon0": 7.8,
+  "lon1": 51.6,
+  "lat_top": 53.0,
+  "map_h": 1267,
+  "lat_bot": 11.27,
+  "mid_lat": 32.13601230437225
+ },
+ "cuts": [
+  {
+   "n": 1,
+   "year": 1700,
+   "sub": null,
+   "kicker": "AT ITS HEIGHT",
+   "cap": "Budapest to the Red Sea",
+   "src": "BORDERS: HISTORICAL-BASEMAPS (1700) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "ISTANBUL",
+     "lon": 28.98,
+     "lat": 41.01,
+     "x": 522.2,
+     "y": 436.2,
+     "style": "city",
+     "dx": 16,
+     "dy": -4,
+     "anchor": "la"
+    },
+    {
+     "name": "CAIRO",
+     "lon": 31.24,
+     "lat": 30.04,
+     "x": 578.0,
+     "y": 769.6,
+     "style": "city",
+     "dx": 16,
+     "dy": -4,
+     "anchor": "la"
+    },
+    {
+     "name": "BAGHDAD",
+     "lon": 44.36,
+     "lat": 33.31,
+     "x": 901.5,
+     "y": 674.8,
+     "style": "city",
+     "dx": -14,
+     "dy": -4,
+     "anchor": "ra"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Ottoman Empire",
+     "km2": 4909760
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "year": 1800,
+   "sub": null,
+   "kicker": "THE FIRST LOSSES",
+   "cap": "Crimea and the Black Sea coast",
+   "src": "BORDERS: HISTORICAL-BASEMAPS (1800) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "ISTANBUL",
+     "lon": 28.98,
+     "lat": 41.01,
+     "x": 522.2,
+     "y": 436.2,
+     "style": "city",
+     "dx": 16,
+     "dy": -4,
+     "anchor": "la"
+    },
+    {
+     "name": "CAIRO",
+     "lon": 31.24,
+     "lat": 30.04,
+     "x": 578.0,
+     "y": 769.6,
+     "style": "city",
+     "dx": 16,
+     "dy": -4,
+     "anchor": "la"
+    },
+    {
+     "name": "BAGHDAD",
+     "lon": 44.36,
+     "lat": 33.31,
+     "x": 901.5,
+     "y": 674.8,
+     "style": "city",
+     "dx": -14,
+     "dy": -4,
+     "anchor": "ra"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Ottoman Empire",
+     "km2": 3072958
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "year": 1886,
+   "sub": null,
+   "kicker": "THE BALKANS GO",
+   "cap": "Serbia, Romania, Bulgaria",
+   "src": "BORDERS: CShapes 2.0 (1886) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "ISTANBUL",
+     "lon": 28.98,
+     "lat": 41.01,
+     "x": 522.2,
+     "y": 436.2,
+     "style": "city",
+     "dx": 16,
+     "dy": -4,
+     "anchor": "la"
+    },
+    {
+     "name": "CAIRO",
+     "lon": 31.24,
+     "lat": 30.04,
+     "x": 578.0,
+     "y": 769.6,
+     "style": "city",
+     "dx": 16,
+     "dy": -4,
+     "anchor": "la"
+    },
+    {
+     "name": "BAGHDAD",
+     "lon": 44.36,
+     "lat": 33.31,
+     "x": 901.5,
+     "y": 674.8,
+     "style": "city",
+     "dx": -14,
+     "dy": -4,
+     "anchor": "ra"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Turkey (Ottoman Empire)",
+     "km2": 2824850
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "year": 1913,
+   "sub": null,
+   "kicker": "EDIRNE",
+   "cap": "The last European war",
+   "src": "BORDERS: CShapes 2.0 (1913) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "ISTANBUL",
+     "lon": 28.98,
+     "lat": 41.01,
+     "x": 522.2,
+     "y": 436.2,
+     "style": "city",
+     "dx": 16,
+     "dy": -4,
+     "anchor": "la"
+    },
+    {
+     "name": "CAIRO",
+     "lon": 31.24,
+     "lat": 30.04,
+     "x": 578.0,
+     "y": 769.6,
+     "style": "city",
+     "dx": 16,
+     "dy": -4,
+     "anchor": "la"
+    },
+    {
+     "name": "BAGHDAD",
+     "lon": 44.36,
+     "lat": 33.31,
+     "x": 901.5,
+     "y": 674.8,
+     "style": "city",
+     "dx": -14,
+     "dy": -4,
+     "anchor": "ra"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Turkey (Ottoman Empire)",
+     "km2": 1785219
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "year": 1920,
+   "sub": null,
+   "kicker": "SÈVRES",
+   "cap": "A rump in the middle of Anatolia",
+   "src": "BORDERS: CShapes 2.0 (1920) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "ISTANBUL",
+     "lon": 28.98,
+     "lat": 41.01,
+     "x": 522.2,
+     "y": 436.2,
+     "style": "city",
+     "dx": -14,
+     "dy": -6,
+     "anchor": "ra"
+    },
+    {
+     "name": "ANKARA",
+     "lon": 32.85,
+     "lat": 39.93,
+     "x": 617.7,
+     "y": 471.2,
+     "style": "city",
+     "dx": 18,
+     "dy": 26,
+     "anchor": "la"
+    },
+    {
+     "name": "BAGHDAD",
+     "lon": 44.36,
+     "lat": 33.31,
+     "x": 901.5,
+     "y": 674.8,
+     "style": "city",
+     "dx": -14,
+     "dy": -4,
+     "anchor": "ra"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Turkey (Ottoman Empire)",
+     "km2": 779311
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "year": 1923,
+   "sub": null,
+   "kicker": "LAUSANNE",
+   "cap": "One republic; 21 countries behind it",
+   "src": "BORDERS: CShapes 2.0 (1923) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "ISTANBUL",
+     "lon": 28.98,
+     "lat": 41.01,
+     "x": 522.2,
+     "y": 436.2,
+     "style": "city",
+     "dx": -14,
+     "dy": -6,
+     "anchor": "ra"
+    },
+    {
+     "name": "ANKARA",
+     "lon": 32.85,
+     "lat": 39.93,
+     "x": 617.7,
+     "y": 471.2,
+     "style": "city",
+     "dx": 18,
+     "dy": 26,
+     "anchor": "la"
+    },
+    {
+     "name": "BAGHDAD",
+     "lon": 44.36,
+     "lat": 33.31,
+     "x": 901.5,
+     "y": 674.8,
+     "style": "city",
+     "dx": -14,
+     "dy": -4,
+     "anchor": "ra"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Turkey (Ottoman Empire)",
+     "km2": 779311
+    }
+   ]
+  }
+ ]
+}

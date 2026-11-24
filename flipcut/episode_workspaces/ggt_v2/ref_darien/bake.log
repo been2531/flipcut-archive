@@ -1,0 +1,9 @@
+  darien_close 40 tiles 5s
+  darien_close 80 tiles 9s
+  darien_close: (2549, 2028) 99 tiles -> /workspace/work/ggt_v2/assets/basemaps/darien_close.jpg
+  darien_mid 40 tiles 6s
+  darien_mid 80 tiles 13s
+  darien_mid 120 tiles 18s
+  darien_mid 160 tiles 23s
+  darien_mid 200 tiles 28s
+  darien_mid 240 tiles 34s

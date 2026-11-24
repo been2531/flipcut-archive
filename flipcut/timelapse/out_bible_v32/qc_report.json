@@ -1,0 +1,824 @@
+{
+ "video": "/workspace/downloads/flipcut_bible_5empires_v3_2.mp4",
+ "size_mb": 22.2,
+ "duration": 15.7,
+ "frames": 471,
+ "fps": "30/1",
+ "resolution": "1080x1920",
+ "codec": "h264",
+ "audio": {
+  "codec": "aac",
+  "sr": "48000",
+  "ch": 2,
+  "kbps": 192
+ },
+ "loudness": {
+  "lufs": -14.5,
+  "true_peak": null,
+  "lra": 1.3
+ },
+ "cuts": [
+  {
+   "tag": "01",
+   "t0": 0.0,
+   "t1": 3.7715,
+   "dur": 3.7715,
+   "arr": null,
+   "span": 12.6,
+   "cam": [
+    35.21,
+    31.95
+   ]
+  },
+  {
+   "tag": "02",
+   "t0": 3.7715,
+   "t1": 5.443,
+   "dur": 1.6715,
+   "arr": 4.8078,
+   "span": 11.8,
+   "cam": [
+    33.0,
+    29.3
+   ]
+  },
+  {
+   "tag": "03",
+   "t0": 5.443,
+   "t1": 7.0197,
+   "dur": 1.5767,
+   "arr": 6.4206,
+   "span": 11.0,
+   "cam": [
+    35.3,
+    32.1
+   ]
+  },
+  {
+   "tag": "04",
+   "t0": 7.0197,
+   "t1": 8.7621,
+   "dur": 1.7424,
+   "arr": 8.1,
+   "span": 15.2,
+   "cam": [
+    40.0,
+    34.4
+   ]
+  },
+  {
+   "tag": "05",
+   "t0": 8.7621,
+   "t1": 10.4709,
+   "dur": 1.7088,
+   "arr": 9.8216,
+   "span": 16.6,
+   "cam": [
+    40.4,
+    33.4
+   ]
+  },
+  {
+   "tag": "06",
+   "t0": 10.4709,
+   "t1": 12.3946,
+   "dur": 1.9237,
+   "arr": 11.6636,
+   "span": 19.6,
+   "cam": [
+    38.5,
+    33.2
+   ]
+  },
+  {
+   "tag": "07",
+   "t0": 12.3946,
+   "t1": 13.8754,
+   "dur": 1.4808,
+   "arr": 13.3127,
+   "span": 21.4,
+   "cam": [
+    34.0,
+    35.6
+   ]
+  },
+  {
+   "tag": "08",
+   "t0": 13.8754,
+   "t1": 15.7094,
+   "dur": 1.834,
+   "arr": 15.0125,
+   "span": 24.0,
+   "cam": [
+    36.5,
+    34.4
+   ]
+  }
+ ],
+ "word_sync": {
+  "total": 36,
+  "passed": 36,
+  "failed": [],
+  "lines": [
+   {
+    "cut": "01",
+    "word": "ONE",
+    "emph": true,
+    "share": 1.0,
+    "pre_share": null,
+    "pop_ratio": 1.093,
+    "ok": true
+   },
+   {
+    "cut": "01",
+    "word": "CITY.",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "01",
+    "word": "FIVE",
+    "emph": true,
+    "share": 1.0,
+    "pre_share": null,
+    "pop_ratio": 1.113,
+    "ok": true
+   },
+   {
+    "cut": "01",
+    "word": "EMPIRES.",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "01",
+    "word": "1,500",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "01",
+    "word": "YEARS.",
+    "emph": true,
+    "share": 1.0,
+    "pre_share": null,
+    "pop_ratio": 1.073,
+    "ok": true
+   },
+   {
+    "cut": "02",
+    "word": "FIRST",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "02",
+    "word": "CAME",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "02",
+    "word": "PHARAOH'S",
+    "emph": true,
+    "share": 1.0,
+    "pre_share": null,
+    "pop_ratio": 1.053,
+    "ok": true
+   },
+   {
+    "cut": "02",
+    "word": "ARMY.",
+    "emph": false,
+    "share": 0.999,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "03",
+    "word": "THE",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "03",
+    "word": "HOMELAND",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "03",
+    "word": "SPLIT",
+    "emph": true,
+    "share": 1.0,
+    "pre_share": null,
+    "pop_ratio": 1.072,
+    "ok": true
+   },
+   {
+    "cut": "03",
+    "word": "IN",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "03",
+    "word": "TWO.",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "04",
+    "word": "ASSYRIA",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "04",
+    "word": "WIPED",
+    "emph": true,
+    "share": 1.0,
+    "pre_share": null,
+    "pop_ratio": 1.032,
+    "ok": true
+   },
+   {
+    "cut": "04",
+    "word": "OUT",
+    "emph": true,
+    "share": 1.0,
+    "pre_share": null,
+    "pop_ratio": 1.107,
+    "ok": true
+   },
+   {
+    "cut": "04",
+    "word": "THE",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "04",
+    "word": "NORTH.",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "05",
+    "word": "BABYLON",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "05",
+    "word": "BURNED",
+    "emph": true,
+    "share": 1.0,
+    "pre_share": null,
+    "pop_ratio": 1.086,
+    "ok": true
+   },
+   {
+    "cut": "05",
+    "word": "JERUSALEM.",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "06",
+    "word": "CYRUS",
+    "emph": true,
+    "share": 1.0,
+    "pre_share": null,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "06",
+    "word": "SENT",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "06",
+    "word": "THE",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "06",
+    "word": "EXILES",
+    "emph": true,
+    "share": 1.0,
+    "pre_share": null,
+    "pop_ratio": 1.05,
+    "ok": true
+   },
+   {
+    "cut": "06",
+    "word": "HOME.",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "07",
+    "word": "THEN",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "07",
+    "word": "CAME",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "07",
+    "word": "ALEXANDER.",
+    "emph": true,
+    "share": 1.0,
+    "pre_share": null,
+    "pop_ratio": 1.025,
+    "ok": true
+   },
+   {
+    "cut": "08",
+    "word": "AND",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "08",
+    "word": "ROME",
+    "emph": true,
+    "share": 1.0,
+    "pre_share": null,
+    "pop_ratio": 1.081,
+    "ok": true
+   },
+   {
+    "cut": "08",
+    "word": "TOOK",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "08",
+    "word": "IT",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   },
+   {
+    "cut": "08",
+    "word": "ALL.",
+    "emph": false,
+    "share": 1.0,
+    "pre_share": 0.0,
+    "pop_ratio": null,
+    "ok": true
+   }
+  ]
+ },
+ "rect_qc": {
+  "frames": 471,
+  "crossings": 0,
+  "examples": [],
+  "band_hits": 0,
+  "per_cut": {
+   "01": 114,
+   "02": 50,
+   "03": 47,
+   "04": 52,
+   "05": 52,
+   "06": 57,
+   "07": 45,
+   "08": 54
+  }
+ },
+ "bottom_band": {
+  "samples": [
+   {
+    "t": 0.4,
+    "mean": 1.97,
+    "p999": 19.0,
+    "max": 68
+   },
+   {
+    "t": 2.0,
+    "mean": 1.64,
+    "p999": 16.0,
+    "max": 57
+   },
+   {
+    "t": 4.0,
+    "mean": 1.88,
+    "p999": 27.0,
+    "max": 54
+   },
+   {
+    "t": 6.0,
+    "mean": 2.16,
+    "p999": 24.0,
+    "max": 68
+   },
+   {
+    "t": 8.0,
+    "mean": 1.94,
+    "p999": 19.0,
+    "max": 60
+   },
+   {
+    "t": 10.0,
+    "mean": 1.87,
+    "p999": 19.0,
+    "max": 67
+   },
+   {
+    "t": 12.0,
+    "mean": 1.89,
+    "p999": 19.0,
+    "max": 61
+   },
+   {
+    "t": 14.0,
+    "mean": 2.11,
+    "p999": 21.0,
+    "max": 69
+   },
+   {
+    "t": 15.4,
+    "mean": 2.26,
+    "p999": 17.0,
+    "max": 40
+   }
+  ],
+  "note": "decoded frame vs 같은 시각 '지도만' 렌더 — y≥1580"
+ },
+ "motion": {
+  "frames": 471,
+  "diff_min": 0.201,
+  "diff_median": 2.23,
+  "diff_mean": 4.52,
+  "static_frames": [],
+  "static_count": 0,
+  "cam_jumps": [
+   {
+    "cut": "02",
+    "span_pct": 0.1335,
+    "lon_deg": 0.0013,
+    "lat_deg": 0.0024,
+    "lon_px": 0.109
+   },
+   {
+    "cut": "03",
+    "span_pct": 0.0829,
+    "lon_deg": 0.0014,
+    "lat_deg": 0.0019,
+    "lon_px": 0.132
+   },
+   {
+    "cut": "04",
+    "span_pct": 0.1413,
+    "lon_deg": 0.0014,
+    "lat_deg": 0.0007,
+    "lon_px": 0.137
+   },
+   {
+    "cut": "05",
+    "span_pct": 0.0128,
+    "lon_deg": 0.0022,
+    "lat_deg": 0.0018,
+    "lon_px": 0.151
+   },
+   {
+    "cut": "06",
+    "span_pct": 0.1604,
+    "lon_deg": 0.0022,
+    "lat_deg": 0.0033,
+    "lon_px": 0.143
+   },
+   {
+    "cut": "07",
+    "span_pct": 0.1808,
+    "lon_deg": 0.0008,
+    "lat_deg": 0.0005,
+    "lon_px": 0.043
+   },
+   {
+    "cut": "08",
+    "span_pct": 0.0664,
+    "lon_deg": 0.0018,
+    "lat_deg": 0.0007,
+    "lon_px": 0.092
+   }
+  ],
+  "max_step_px": 20.809,
+  "max_step_at": 7.43,
+  "ui_cross": [
+   {
+    "cut": "02",
+    "t": 3.7715,
+    "peak": 12.17,
+    "frames_over_35pct": 9,
+    "window": [
+     0.36,
+     0.51,
+     0.5,
+     12.17,
+     4.58,
+     6.15,
+     6.65,
+     4.67,
+     4.4,
+     5.19,
+     5.44,
+     5.75
+    ]
+   },
+   {
+    "cut": "03",
+    "t": 5.443,
+    "peak": 9.9,
+    "frames_over_35pct": 9,
+    "window": [
+     0.64,
+     0.47,
+     0.35,
+     8.22,
+     6.65,
+     8.35,
+     9.9,
+     5.44,
+     4.3,
+     4.62,
+     4.95,
+     5.13
+    ]
+   },
+   {
+    "cut": "04",
+    "t": 7.0197,
+    "peak": 10.77,
+    "frames_over_35pct": 10,
+    "window": [
+     1.37,
+     1.37,
+     8.65,
+     10.77,
+     8.19,
+     10.33,
+     8.65,
+     6.53,
+     6.59,
+     6.55,
+     6.7,
+     7.0
+    ]
+   },
+   {
+    "cut": "05",
+    "t": 8.7621,
+    "peak": 9.65,
+    "frames_over_35pct": 4,
+    "window": [
+     0.2,
+     0.08,
+     1.41,
+     9.65,
+     4.44,
+     6.0,
+     5.94,
+     1.47,
+     1.72,
+     1.78,
+     1.93,
+     2.08
+    ]
+   },
+   {
+    "cut": "06",
+    "t": 10.4709,
+    "peak": 11.71,
+    "frames_over_35pct": 4,
+    "window": [
+     1.36,
+     1.32,
+     1.23,
+     11.71,
+     4.21,
+     6.12,
+     6.79,
+     3.67,
+     2.99,
+     2.88,
+     2.94,
+     2.99
+    ]
+   },
+   {
+    "cut": "07",
+    "t": 12.3946,
+    "peak": 9.95,
+    "frames_over_35pct": 9,
+    "window": [
+     0.91,
+     0.93,
+     2.95,
+     9.95,
+     6.16,
+     8.39,
+     7.54,
+     3.63,
+     3.73,
+     3.83,
+     4.04,
+     3.9
+    ]
+   },
+   {
+    "cut": "08",
+    "t": 13.8754,
+    "peak": 10.84,
+    "frames_over_35pct": 3,
+    "window": [
+     0.51,
+     0.44,
+     0.45,
+     10.84,
+     3.39,
+     3.94,
+     4.53,
+     2.6,
+     2.03,
+     2.16,
+     2.32,
+     2.45
+    ]
+   }
+  ]
+ },
+ "route_qc": {
+  "01": {
+   "samples": 0,
+   "hits": []
+  },
+  "02": {
+   "samples": 221,
+   "hits": []
+  },
+  "03": {
+   "samples": 0,
+   "hits": []
+  },
+  "04": {
+   "samples": 218,
+   "hits": []
+  },
+  "05": {
+   "samples": 221,
+   "hits": []
+  },
+  "06": {
+   "samples": 221,
+   "hits": []
+  },
+  "07": {
+   "samples": 217,
+   "hits": []
+  },
+  "08": {
+   "samples": 221,
+   "hits": []
+  }
+ },
+ "strip": {
+  "path": "/workspace/downloads/flipcut_bible_5empires_v3_2_strip.png",
+  "frames": 32
+ },
+ "motion_sheet": "/workspace/downloads/flipcut_bible_5empires_v3_2_motion_sheet.png",
+ "audio_tight": {
+  "gaps": [
+   {
+    "a": "01",
+    "b": "02",
+    "gap_s": 0.05,
+    "silent_s": 0.0,
+    "min_db": -35.6
+   },
+   {
+    "a": "02",
+    "b": "03",
+    "gap_s": 0.05,
+    "silent_s": 0.0,
+    "min_db": -27.9
+   },
+   {
+    "a": "03",
+    "b": "04",
+    "gap_s": 0.05,
+    "silent_s": 0.0,
+    "min_db": -29.0
+   },
+   {
+    "a": "04",
+    "b": "05",
+    "gap_s": 0.05,
+    "silent_s": 0.0,
+    "min_db": -32.3
+   },
+   {
+    "a": "05",
+    "b": "06",
+    "gap_s": 0.05,
+    "silent_s": 0.0,
+    "min_db": -29.4
+   },
+   {
+    "a": "06",
+    "b": "07",
+    "gap_s": 0.05,
+    "silent_s": 0.0,
+    "min_db": -29.8
+   },
+   {
+    "a": "07",
+    "b": "08",
+    "gap_s": 0.05,
+    "silent_s": 0.0,
+    "min_db": -30.8
+   }
+  ],
+  "max_silence_s": 0.0,
+  "lufs": -14.5,
+  "true_peak": -1.0,
+  "lra": 1.3,
+  "sfx": 22
+ }
+}

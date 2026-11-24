@@ -1,0 +1,794 @@
+{
+ "schema": "flipcut-scenario/1.0",
+ "episode_id": "01_red_sea_suez_crisis",
+ "order": 1,
+ "playlist": "modern_geo",
+ "channel": "@globeflipx",
+ "title_en": "SUEZ LOST HALF ITS SHIPS IN ONE YEAR",
+ "title_ko": "수에즈, 1년에 배의 절반을 잃다",
+ "logline_ko": "2023년 26,434척이 지나던 운하가 2024년 13,213척이 된다. 화물선은 아프리카를 돌고, 원유는 남쪽으로 간다.",
+ "hook_question_en": "26,434 ships in 2023. Half of them gone in 2024. Where did they go?",
+ "loop_bridge_en": "They went round the Cape — 7,600 kilometres and twelve days longer. So where did they go?",
+ "era_span": {
+  "start_year": 2023,
+  "end_year": 2026,
+  "label_en": "2023 – 2026",
+  "label_ko": "2023~2026",
+  "status": "attested",
+  "basis_ko": "SCA 연간 통계(2023·2024)·EIA 1H25·PortWatch 2024Q3 기준."
+ },
+ "duration_target_s": 42.0,
+ "audio_bed": "mod_omen_16",
+ "sfx_palette": [
+  "mod_sonar",
+  "mod_data_blip",
+  "mod_beep"
+ ],
+ "preset": {
+  "file": "playlist_presets.json",
+  "key": "playlists.modern_geo",
+  "rail_preset": "red_sea_crisis",
+  "map_plate": "dark_navy_briefing",
+  "grading": "satellite_finish + navy tint (land 24/30/40, sea 10/18/30)"
+ },
+ "rail": {
+  "start_year": 2023,
+  "end_year": 2026,
+  "tick_step_years": 1,
+  "label_format": "YYYY"
+ },
+ "fact_episodes": [
+  "suez_red_sea"
+ ],
+ "metadata": {
+  "youtube_title": "SUEZ LOST HALF ITS SHIPS IN ONE YEAR",
+  "hashtags": [
+   "#suez",
+   "#redsea",
+   "#shipping",
+   "#supplychain",
+   "#babalmandeb",
+   "#geopolitics",
+   "#documentary",
+   "#map"
+  ],
+  "playlist": "modern_geo",
+  "pinned_sources_comment": "Sources (fact bank read 2026-11-23):\n• Suez Canal Authority — Information Center — Annual Report 2023 (navigation statistics) — https://www.suezcanal.gov.eg/English/Downloads/DownloadsDocLibrary/Navigation%20Reports/Annual%20Reports%E2%80%8B%E2%80%8B%E2%80%8B/2023.pdf\n• U.S. Energy Information Administration (EIA) — World Oil Transit Chokepoints — https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints\n• Suez Canal Authority — Information Center — Annual Report 2024 (navigation statistics) — https://www.suezcanal.gov.eg/English/Downloads/DownloadsDocLibrary/Navigation%20Reports/Annual%20Reports%E2%80%8B%E2%80%8B%E2%80%8B/2024.pdf\n• UNCTAD Rapid Assessment — Navigating troubled waters: impact to global trade of disruption of shipping routes in the Red Sea, Black Sea and Panama Canal — https://unctad.org/system/files/official-document/osginf2024d2_en.pdf\n• UNCTAD — Review of Maritime Transport 2024, Chapter II — World shipping fleet and services — https://unctad.org/system/files/official-document/rmt2024ch2_en.pdf\n• UNCTAD — Red Sea crisis and implications for trade facilitation in Africa — https://unctad.org/news/red-sea-crisis-and-implications-trade-facilitation-africa\n• International Monetary Fund — PortWatch — Shipping volume through the Suez Canal down 70% y/y in 2024Q3 (PortWatch alert) — https://www.linkedin.com/posts/international-monetary-fund_shipping-volume-through-the-suez-canal-was-activity-7250119152936398848-vouj\n• World Bank (PortWatch 데이터 기반 분석) — Navigating troubled waters: The Red Sea shipping crisis and its global repercussions — https://blogs.worldbank.org/en/developmenttalk/navigating-troubled-waters--the-red-sea-shipping-crisis-and-its-\nCourtesy: Natural Earth; U.S. Energy Information Administration · Satellite: NASA Blue Marble · AI voice"
+ },
+ "cuts": [
+  {
+   "n": 1,
+   "title": "26,434 SHIPS — A RECORD",
+   "title_ko": "26,434척 — 역대 최다",
+   "year_label": "2023",
+   "year_num": 2023,
+   "year_status": "attested",
+   "narration_1line": "In 2023 the Suez Canal carried 26,434 ships, its busiest year on record.",
+   "narration_1line_ko": "2023년 수에즈 운하를 지난 배는 2만 6,434척. 역대 가장 많았습니다.",
+   "subtitle_1line": "26,434 SHIPS — A RECORD",
+   "subtitle_1line_ko": "26,434척, 역대 최다",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "chokepoint",
+    "id": "suez_canal",
+    "places": [],
+    "territory_keys": [],
+    "label_en": "SUEZ CANAL",
+    "label_ko": "수에즈 운하"
+   },
+   "pins": [
+    {
+     "ref": "chokepoint:suez_canal",
+     "coords": [
+      32.54994,
+      30.00498
+     ],
+     "label_en": "SUEZ CANAL",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_container_ship_docu",
+     "anchor_ref": "chokepoint:suez_canal",
+     "coords": [
+      32.54994,
+      30.00498
+     ],
+     "offset": [
+      0.7,
+      -0.28
+     ],
+     "h": 0.95,
+     "era": "modern",
+     "category": "naval_trade"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 30.85,
+     "lon1": 34.25,
+     "top_lat": 32.587,
+     "bottom_lat": 27.354,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "운하 중앙 고정. 통항 척수는 SCA 기준."
+   },
+   "geo_refs": {
+    "places": [],
+    "chokepoints": [
+     "suez_canal"
+    ],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2023,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "sr.suez_2023"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 2,
+   "title": "THE SOUTHERN GATE OF SUEZ",
+   "title_ko": "수에즈의 남쪽 관문",
+   "year_label": "NOV 2023",
+   "year_num": 2023,
+   "year_status": "attested",
+   "narration_1line": "Everything coming up the Red Sea to Suez passes Bab el-Mandeb first. From November 2023, ships are attacked there.",
+   "narration_1line_ko": "수에즈로 가는 모든 배는 먼저 바브엘만데브를 지납니다. 2023년 11월부터 그곳에서 배가 공격받습니다.",
+   "subtitle_1line": "THE SOUTHERN GATE OF SUEZ",
+   "subtitle_1line_ko": "수에즈의 남쪽 관문",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "chokepoint",
+    "id": "bab_el_mandeb",
+    "places": [],
+    "territory_keys": [],
+    "label_en": "BAB EL-MANDEB",
+    "label_ko": "바브엘만데브"
+   },
+   "pins": [
+    {
+     "ref": "chokepoint:bab_el_mandeb",
+     "coords": [
+      43.4674,
+      12.7063
+     ],
+     "label_en": "BAB EL-MANDEB",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "hotspot:red_sea_shipping",
+     "coords": [
+      39.0,
+      18.0
+     ],
+     "label_en": "RED SEA",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_container_ship_docu",
+     "anchor_ref": "chokepoint:bab_el_mandeb",
+     "coords": [
+      43.4674,
+      12.7063
+     ],
+     "offset": [
+      0.7,
+      -0.2
+     ],
+     "h": 0.9,
+     "era": "modern",
+     "category": "naval_trade"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 38.218,
+     "lon1": 44.249,
+     "top_lat": 20.469,
+     "bottom_lat": 10.143,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "홍해 남단. 감시 상자는 통제구역이 아니라 사건 범위."
+   },
+   "geo_refs": {
+    "places": [],
+    "chokepoints": [
+     "bab_el_mandeb"
+    ],
+    "hotspots": [
+     "red_sea_shipping"
+    ],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2023,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "sr.oil_flows"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 3,
+   "title": "HALF THE SHIPS, 70% OF THE BOXES",
+   "title_ko": "배는 절반, 컨테이너는 70%",
+   "year_label": "2024",
+   "year_num": 2024,
+   "year_status": "attested",
+   "narration_1line": "In 2024 it carried 13,213: exactly half. Containers by ship count fell 70 per cent.",
+   "narration_1line_ko": "2024년에는 1만 3,213척. 정확히 절반입니다. 컨테이너선은 척수 기준 70%가 줄었습니다.",
+   "subtitle_1line": "HALF THE SHIPS, 70% OF THE BOXES",
+   "subtitle_1line_ko": "배 절반, 컨테이너 70%",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "chokepoint",
+    "id": "suez_canal",
+    "places": [],
+    "territory_keys": [],
+    "label_en": "2024",
+    "label_ko": "2024년"
+   },
+   "pins": [
+    {
+     "ref": "chokepoint:suez_canal",
+     "coords": [
+      32.54994,
+      30.00498
+     ],
+     "label_en": "SUEZ CANAL",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_container_ship_docu",
+     "anchor_ref": "chokepoint:suez_canal",
+     "coords": [
+      32.54994,
+      30.00498
+     ],
+     "offset": [
+      -0.7,
+      -0.2
+     ],
+     "h": 0.9,
+     "era": "modern",
+     "category": "naval_trade"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 30.85,
+     "lon1": 34.25,
+     "top_lat": 32.587,
+     "bottom_lat": 27.354,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "척수 −50%, 톤수 −66.6%. 자막의 70%는 척수 기준."
+   },
+   "geo_refs": {
+    "places": [],
+    "chokepoints": [
+     "suez_canal"
+    ],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2024,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "sr.suez_2024"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.5
+  },
+  {
+   "n": 4,
+   "title": "8.8 → 4.9 MILLION BARRELS A DAY",
+   "title_ko": "880만에서 490만 배럴로",
+   "year_label": "2023 → 1H25",
+   "year_num": 2024,
+   "year_status": "attested",
+   "narration_1line": "Crude through Suez and the SUMED pipeline fell from 8.8 to 4.9 million barrels a day. Bab el-Mandeb fell from 9.3 to 4.2.",
+   "narration_1line_ko": "수에즈와 SUMED 파이프라인을 지난 원유는 하루 880만 배럴에서 490만 배럴로, 바브엘만데브는 930만에서 420만으로 줄었습니다.",
+   "subtitle_1line": "8.8 → 4.9 MILLION BARRELS A DAY",
+   "subtitle_1line_ko": "880만→490만 배럴",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "place_chain",
+    "id": null,
+    "places": [],
+    "territory_keys": [],
+    "label_en": "RED SEA CORRIDOR",
+    "label_ko": "홍해 회랑"
+   },
+   "pins": [
+    {
+     "ref": "chokepoint:suez_canal",
+     "coords": [
+      32.54994,
+      30.00498
+     ],
+     "label_en": "SUEZ",
+     "role": "marker",
+     "label_side": "right"
+    },
+    {
+     "ref": "chokepoint:bab_el_mandeb",
+     "coords": [
+      43.4674,
+      12.7063
+     ],
+     "label_en": "BAB EL-MANDEB",
+     "role": "target",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_oil_tanker_docu",
+     "anchor_ref": "chokepoint:suez_canal",
+     "coords": [
+      32.54994,
+      30.00498
+     ],
+     "offset": [
+      -0.7,
+      -0.2
+     ],
+     "h": 0.9,
+     "era": "modern",
+     "category": "naval_trade"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 31.021,
+     "lon1": 44.996,
+     "top_lat": 32.643,
+     "bottom_lat": 9.677,
+     "aspect": "9:16"
+    },
+    "motion": "pan_west",
+    "note_ko": "두 요충지를 한 화면에. 1H25는 2025년 상반기."
+   },
+   "geo_refs": {
+    "places": [],
+    "chokepoints": [
+     "suez_canal",
+     "bab_el_mandeb"
+    ],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2024,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "sr.oil_flows"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.5
+  },
+  {
+   "n": 5,
+   "title": "LNG THROUGH THE RED SEA: ZERO",
+   "title_ko": "홍해 LNG는 0",
+   "year_label": "2024",
+   "year_num": 2024,
+   "year_status": "attested",
+   "narration_1line": "LNG through the Red Sea went from 4.2 billion cubic feet a day in 2023 to zero in 2024.",
+   "narration_1line_ko": "홍해를 지나던 LNG는 2023년 하루 42억 큐빅피트에서 2024년 0이 됩니다.",
+   "subtitle_1line": "LNG THROUGH THE RED SEA: ZERO",
+   "subtitle_1line_ko": "홍해 LNG, 0이 되다",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "chokepoint",
+    "id": "bab_el_mandeb",
+    "places": [],
+    "territory_keys": [],
+    "label_en": "LNG FLOW",
+    "label_ko": "LNG 흐름"
+   },
+   "pins": [
+    {
+     "ref": "chokepoint:bab_el_mandeb",
+     "coords": [
+      43.4674,
+      12.7063
+     ],
+     "label_en": "BAB EL-MANDEB",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "port:gulf_to_suez/jeddah",
+     "coords": [
+      39.21725,
+      21.51883
+     ],
+     "label_en": "JEDDAH",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_lng_carrier_docu",
+     "anchor_ref": "chokepoint:bab_el_mandeb",
+     "coords": [
+      43.4674,
+      12.7063
+     ],
+     "offset": [
+      0.68,
+      -0.2
+     ],
+     "h": 0.9,
+     "era": "modern",
+     "category": "naval_trade"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 38.019,
+     "lon1": 44.666,
+     "top_lat": 22.716,
+     "bottom_lat": 11.442,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "0은 EIA 집계 기준. 소량 예외 화물 가능성은 note로만."
+   },
+   "geo_refs": {
+    "places": [],
+    "chokepoints": [
+     "bab_el_mandeb"
+    ],
+    "hotspots": [],
+    "ports": [
+     "gulf_to_suez/jeddah"
+    ],
+    "shipping_routes": [
+     "gulf_to_suez"
+    ],
+    "cliopatria": {
+     "year": 2024,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "sr.lng_zero"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 6,
+   "title": "CAPE OF GOOD HOPE: 9.3 MILLION",
+   "title_ko": "희망봉 930만 배럴",
+   "year_label": "2024",
+   "year_num": 2024,
+   "year_status": "attested",
+   "narration_1line": "The oil did not disappear. It went south: 6.2 to 9.3 million barrels a day round the Cape of Good Hope.",
+   "narration_1line_ko": "원유는 사라지지 않고 남쪽으로 돌았습니다. 희망봉 통과량이 하루 620만에서 930만 배럴로 늘었습니다.",
+   "subtitle_1line": "CAPE OF GOOD HOPE: 9.3 MILLION",
+   "subtitle_1line_ko": "희망봉 930만 배럴",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "chokepoint",
+    "id": "cape_of_good_hope",
+    "places": [],
+    "territory_keys": [],
+    "label_en": "THE DETOUR",
+    "label_ko": "우회 항로"
+   },
+   "pins": [
+    {
+     "ref": "chokepoint:cape_of_good_hope",
+     "coords": [
+      18.44129,
+      -34.30718
+     ],
+     "label_en": "CAPE OF GOOD HOPE",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "port:gulf_to_cape/cape_town",
+     "coords": [
+      18.43304,
+      -33.91806
+     ],
+     "label_en": "CAPE TOWN",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_oil_tanker_docu",
+     "anchor_ref": "chokepoint:cape_of_good_hope",
+     "coords": [
+      18.44129,
+      -34.30718
+     ],
+     "offset": [
+      -0.7,
+      -0.25
+     ],
+     "h": 0.9,
+     "era": "modern",
+     "category": "naval_trade"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 16.737,
+     "lon1": 20.137,
+     "top_lat": -31.574,
+     "bottom_lat": -36.578,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "아프리카 남단. 항로는 점선으로."
+   },
+   "geo_refs": {
+    "places": [],
+    "chokepoints": [
+     "cape_of_good_hope"
+    ],
+    "hotspots": [],
+    "ports": [
+     "gulf_to_cape/cape_town"
+    ],
+    "shipping_routes": [
+     "gulf_to_cape"
+    ],
+    "cliopatria": {
+     "year": 2024,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "sr.cape"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 7,
+   "title": "+7,600 KM — 12 MORE DAYS",
+   "title_ko": "+7,600km, 12일 더",
+   "year_label": "2024",
+   "year_num": 2024,
+   "year_status": "attested",
+   "narration_1line": "Ras Tanura to Rotterdam becomes 17,975 kilometres instead of 10,358: 7,600 kilometres and twelve more days at sea.",
+   "narration_1line_ko": "라스타누라에서 로테르담까지 1만 358킬로미터가 1만 7,975킬로미터가 됩니다. 7,600킬로미터, 12일이 더 붙습니다.",
+   "subtitle_1line": "+7,600 KM — 12 MORE DAYS",
+   "subtitle_1line_ko": "+7,600km, 12일",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "place_chain",
+    "id": null,
+    "places": [
+     "ras_tanura"
+    ],
+    "territory_keys": [],
+    "label_en": "GULF -> CAPE",
+    "label_ko": "걸프 → 희망봉"
+   },
+   "pins": [
+    {
+     "ref": "place:ras_tanura",
+     "coords": [
+      50.06735,
+      26.70742
+     ],
+     "label_en": "RAS TANURA",
+     "role": "origin",
+     "label_side": "right"
+    },
+    {
+     "ref": "chokepoint:cape_of_good_hope",
+     "coords": [
+      18.44129,
+      -34.30718
+     ],
+     "label_en": "THE CAPE",
+     "role": "arrival",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_oil_tanker_docu",
+     "anchor_ref": "place:ras_tanura",
+     "coords": [
+      50.06735,
+      26.70742
+     ],
+     "offset": [
+      0.62,
+      -0.22
+     ],
+     "h": 0.85,
+     "era": "modern",
+     "category": "naval_trade"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 11.109,
+     "lon1": 57.4,
+     "top_lat": 34.447,
+     "bottom_lat": -41.404,
+     "aspect": "9:16"
+    },
+    "motion": "pan_west",
+    "note_ko": "거리 증가율은 출발지·도착지에 따라 다르다(원유 42%)."
+   },
+   "geo_refs": {
+    "places": [
+     "ras_tanura"
+    ],
+    "chokepoints": [
+     "cape_of_good_hope"
+    ],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2024,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "sr.reroute_distance",
+    "sr.days_capacity"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.5
+  },
+  {
+   "n": 8,
+   "title": "30% OF LAST YEAR'S TRAFFIC",
+   "title_ko": "작년의 30%",
+   "year_label": "2024 Q3",
+   "year_num": 2024,
+   "year_status": "attested",
+   "narration_1line": "By the third quarter of 2024, satellite tracking puts Suez traffic at 30 per cent of the year before.",
+   "narration_1line_ko": "2024년 3분기, 위성 추적 기준 수에즈 통항량은 전년의 30% 수준입니다.",
+   "subtitle_1line": "30% OF LAST YEAR'S TRAFFIC",
+   "subtitle_1line_ko": "작년의 30%",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "chokepoint",
+    "id": "suez_canal",
+    "places": [],
+    "territory_keys": [],
+    "label_en": "PORTWATCH",
+    "label_ko": "PortWatch"
+   },
+   "pins": [
+    {
+     "ref": "chokepoint:suez_canal",
+     "coords": [
+      32.54994,
+      30.00498
+     ],
+     "label_en": "SUEZ CANAL",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_container_ship_docu",
+     "anchor_ref": "chokepoint:suez_canal",
+     "coords": [
+      32.54994,
+      30.00498
+     ],
+     "offset": [
+      0.7,
+      -0.2
+     ],
+     "h": 0.9,
+     "era": "modern",
+     "category": "naval_trade"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 30.85,
+     "lon1": 34.25,
+     "top_lat": 32.587,
+     "bottom_lat": 27.354,
+     "aspect": "9:16"
+    },
+    "motion": "pull_out",
+    "note_ko": "루프 착지 컷. AIS 기반 탐지라 SCA 통계와 다르다."
+   },
+   "geo_refs": {
+    "places": [],
+    "chokepoints": [
+     "suez_canal"
+    ],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2024,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "sr.portwatch"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.5
+  }
+ ],
+ "qc_notes_ko": "SCA 척수와 톤수 기준이 섞여 있으므로 자막에 기준을 붙였다. PortWatch는 AIS 기반 탐지라 SCA 통계와 값이 다르다. LNG 0은 EIA 집계 기준.",
+ "unreferenced_cuts": [],
+ "unitless_cuts": [],
+ "attribution": "Courtesy: Natural Earth; U.S. Energy Information Administration · Satellite: NASA Blue Marble · AI voice"
+}

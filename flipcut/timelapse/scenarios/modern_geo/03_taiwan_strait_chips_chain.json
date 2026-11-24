@@ -1,0 +1,814 @@
+{
+ "schema": "flipcut-scenario/1.0",
+ "episode_id": "03_taiwan_strait_chips_chain",
+ "order": 3,
+ "playlist": "modern_geo",
+ "channel": "@globeflipx",
+ "title_en": "TAIWAN — 126 KM OF WATER, 92% OF THE CHIPS",
+ "title_ko": "대만 — 126km의 물길, 92%의 칩",
+ "logline_ko": "해협 폭 180km·최협 126km, 그 건너에 최첨단 칩 생산의 92%가 있다. 지리와 산업을 분리해 놓는다.",
+ "hook_question_en": "A 126-kilometre strait carries 92% of the most advanced chips. What is actually at risk?",
+ "loop_bridge_en": "126 kilometres of water on one side, the factories on the other. So what is actually at risk?",
+ "era_span": {
+  "start_year": 1955,
+  "end_year": 2025,
+  "label_en": "1955 – 2025",
+  "label_ko": "1955~2025",
+  "status": "attested",
+  "basis_ko": "중간선 1955, 최첨단 생산능력 2019, TSMC 점유율 2025Q2."
+ },
+ "duration_target_s": 42.5,
+ "audio_bed": "mod_data_ticks_8",
+ "sfx_palette": [
+  "mod_data_blip",
+  "mod_glitch",
+  "mod_beep"
+ ],
+ "preset": {
+  "file": "playlist_presets.json",
+  "key": "playlists.modern_geo",
+  "rail_preset": "taiwan_tension",
+  "map_plate": "dark_navy_briefing",
+  "grading": "satellite_finish + navy tint (land 24/30/40, sea 10/18/30)"
+ },
+ "rail": {
+  "start_year": 1955,
+  "end_year": 2025,
+  "tick_step_years": 10,
+  "label_format": "YYYY"
+ },
+ "fact_episodes": [
+  "taiwan_strait"
+ ],
+ "metadata": {
+  "youtube_title": "TAIWAN — 126 KM OF WATER, 92% OF THE CHIPS",
+  "hashtags": [
+   "#taiwan",
+   "#semiconductors",
+   "#tsmc",
+   "#taiwanstrait",
+   "#supplychain",
+   "#geopolitics",
+   "#documentary",
+   "#map"
+  ],
+  "playlist": "modern_geo",
+  "pinned_sources_comment": "Sources (fact bank read 2026-11-23):\n• Taiwan Government Information Office (archived Yearbook) — Geography — Taiwan Strait — https://web.archive.org/web/20101229223825/www.gio.gov.tw/taiwan-website/5-gp/yearbook/2001/chpt01-1.htm\n• Wikipedia — Taiwan Strait — https://en.wikipedia.org/wiki/Taiwan_Strait\n• Semiconductor Industry Association (SIA) / Boston Consulting Group — Strengthening the Global Semiconductor Supply Chain in an Uncertain Era — https://www.semiconductors.org/strengthening-the-global-semiconductor-supply-chain-in-an-uncertain-era/\n• TrendForce — 2Q25 Foundry Revenue Surges 14.6% to Record High, TSMC's Market Share Hits 70% — https://www.trendforce.com/presscenter/news/20250901-12691.html\n• TSMC — 2025 Annual Report, Chapter 2 — Market/Business Summary — https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch2.pdf\n• Journal for Peace and Nuclear Disarmament (Taylor & Francis) — Towards Instability: The Shifting Nuclear-Conventional Dynamics In The Taiwan Strait — https://doi.org/10.1080/25751654.2022.2055912\nCourtesy: Natural Earth; U.S. Energy Information Administration · Satellite: NASA Blue Marble · AI voice"
+ },
+ "cuts": [
+  {
+   "n": 1,
+   "title": "180 KM WIDE, 126 AT THE NARROWEST",
+   "title_ko": "폭 180km, 최협 126km",
+   "year_label": "2025",
+   "year_num": 2025,
+   "year_status": "attested",
+   "narration_1line": "The Taiwan Strait averages 180 kilometres; at its narrowest it is 126 to 130.",
+   "narration_1line_ko": "대만 해협의 평균 폭은 180킬로미터, 가장 좁은 곳은 126에서 130킬로미터입니다.",
+   "subtitle_1line": "180 KM WIDE, 126 AT THE NARROWEST",
+   "subtitle_1line_ko": "폭 180km, 최협 126km",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "chokepoint",
+    "id": "taiwan_strait",
+    "places": [
+     "taipei"
+    ],
+    "territory_keys": [],
+    "label_en": "TAIWAN STRAIT",
+    "label_ko": "대만 해협"
+   },
+   "pins": [
+    {
+     "ref": "chokepoint:taiwan_strait",
+     "coords": [
+      119.5,
+      24.5
+     ],
+     "label_en": "TAIWAN STRAIT",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:taipei",
+     "coords": [
+      121.56368,
+      25.03752
+     ],
+     "label_en": "TAIPEI",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_container_ship_docu",
+     "anchor_ref": "chokepoint:taiwan_strait",
+     "coords": [
+      119.5,
+      24.5
+     ],
+     "offset": [
+      -0.6,
+      -0.2
+     ],
+     "h": 0.85,
+     "era": "modern",
+     "category": "naval_trade"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 118.832,
+     "lon1": 122.232,
+     "top_lat": 27.482,
+     "bottom_lat": 21.995,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "최협 수치는 측정 지점에 따라 126~130km."
+   },
+   "geo_refs": {
+    "places": [
+     "taipei"
+    ],
+    "chokepoints": [
+     "taiwan_strait"
+    ],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2025,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "tw.width"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.5
+  },
+  {
+   "n": 2,
+   "title": "A LINE DRAWN IN 1955, NOT A BORDER",
+   "title_ko": "1955년에 그은 선, 국경은 아니다",
+   "year_label": "1955",
+   "year_num": 1955,
+   "year_status": "attested",
+   "narration_1line": "The median line was drawn informally in 1955. Beijing does not recognise it.",
+   "narration_1line_ko": "중간선은 1955년에 비공식으로 그어졌습니다. 베이징은 이를 인정하지 않습니다.",
+   "subtitle_1line": "A LINE DRAWN IN 1955",
+   "subtitle_1line_ko": "1955년에 그은 선",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "chokepoint",
+    "id": "taiwan_strait",
+    "places": [],
+    "territory_keys": [],
+    "label_en": "MEDIAN LINE",
+    "label_ko": "중간선"
+   },
+   "pins": [
+    {
+     "ref": "chokepoint:taiwan_strait",
+     "coords": [
+      119.5,
+      24.5
+     ],
+     "label_en": "THE MEDIAN LINE",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_fighter_docu",
+     "anchor_ref": "chokepoint:taiwan_strait",
+     "coords": [
+      119.5,
+      24.5
+     ],
+     "offset": [
+      0.6,
+      0.25
+     ],
+     "h": 0.8,
+     "era": "modern",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 117.8,
+     "lon1": 121.2,
+     "top_lat": 27.219,
+     "bottom_lat": 21.721,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "법적 효력이 있는 국경이 아니다."
+   },
+   "geo_refs": {
+    "places": [],
+    "chokepoints": [
+     "taiwan_strait"
+    ],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1955,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "tw.median"
+   ],
+   "data_refs": [],
+   "year_rail": "off",
+   "seconds": 5.0
+  },
+  {
+   "n": 3,
+   "title": "92% OF SUB-10NM CAPACITY",
+   "title_ko": "10나노 이하의 92%",
+   "year_label": "2019",
+   "year_num": 2019,
+   "year_status": "attested",
+   "narration_1line": "In 2019, 92 per cent of the world's capacity below 10 nanometres was in Taiwan.",
+   "narration_1line_ko": "2019년, 10나노미터 이하 최첨단 생산능력의 92%가 대만에 있었습니다.",
+   "subtitle_1line": "92% OF SUB-10NM CAPACITY",
+   "subtitle_1line_ko": "10나노 이하의 92%",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "hsinchu",
+     "taipei"
+    ],
+    "territory_keys": [],
+    "label_en": "HSINCHU SCIENCE PARK",
+    "label_ko": "신주 과학단지"
+   },
+   "pins": [
+    {
+     "ref": "place:hsinchu",
+     "coords": [
+      120.96868,
+      24.80663
+     ],
+     "label_en": "HSINCHU",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:taipei",
+     "coords": [
+      121.56368,
+      25.03752
+     ],
+     "label_en": "TAIPEI",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_euv_lithography_docu",
+     "anchor_ref": "place:hsinchu",
+     "coords": [
+      120.96868,
+      24.80663
+     ],
+     "offset": [
+      0.55,
+      -0.35
+     ],
+     "h": 0.9,
+     "era": "modern",
+     "category": "tech"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 119.566,
+     "lon1": 122.966,
+     "top_lat": 27.632,
+     "bottom_lat": 22.152,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "2019년 데이터(SIA/BCG 2021). 현재형으로 쓰지 않는다."
+   },
+   "geo_refs": {
+    "places": [
+     "hsinchu",
+     "taipei"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2019,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "tw.advanced_capacity"
+   ],
+   "data_refs": [],
+   "year_rail": "off",
+   "seconds": 5.0
+  },
+  {
+   "n": 4,
+   "title": "TSMC: 70.2% OF FOUNDRY",
+   "title_ko": "TSMC, 파운드리 70.2%",
+   "year_label": "2Q 2025",
+   "year_num": 2025,
+   "year_status": "attested",
+   "narration_1line": "In the second quarter of 2025 TSMC's foundry share hits 70.2 per cent, a record.",
+   "narration_1line_ko": "2025년 2분기 TSMC의 파운드리 점유율이 70.2%로 사상 최고를 기록합니다.",
+   "subtitle_1line": "TSMC: 70.2% OF FOUNDRY",
+   "subtitle_1line_ko": "TSMC, 파운드리 70.2%",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "hsinchu"
+    ],
+    "territory_keys": [],
+    "label_en": "TSMC",
+    "label_ko": "TSMC"
+   },
+   "pins": [
+    {
+     "ref": "place:hsinchu",
+     "coords": [
+      120.96868,
+      24.80663
+     ],
+     "label_en": "HSINCHU",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_semiconductor_fab_docu",
+     "anchor_ref": "place:hsinchu",
+     "coords": [
+      120.96868,
+      24.80663
+     ],
+     "offset": [
+      -0.6,
+      -0.35
+     ],
+     "h": 0.92,
+     "era": "modern",
+     "category": "tech"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 119.269,
+     "lon1": 122.669,
+     "top_lat": 27.519,
+     "bottom_lat": 22.034,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "TrendForce 2Q25 집계."
+   },
+   "geo_refs": {
+    "places": [
+     "hsinchu"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2025,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "tw.tsmc_share"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 5,
+   "title": "74% OF REVENUE BELOW 7NM",
+   "title_ko": "매출의 74%가 7나노 이하",
+   "year_label": "2025",
+   "year_num": 2025,
+   "year_status": "attested",
+   "narration_1line": "74 per cent of TSMC's revenue comes from 7-nanometre and below.",
+   "narration_1line_ko": "TSMC 매출의 74%가 7나노미터 이하에서 나옵니다.",
+   "subtitle_1line": "74% OF REVENUE BELOW 7NM",
+   "subtitle_1line_ko": "매출 74%가 7나노 이하",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "hsinchu"
+    ],
+    "territory_keys": [],
+    "label_en": "ADVANCED NODES",
+    "label_ko": "첨단 공정"
+   },
+   "pins": [
+    {
+     "ref": "place:hsinchu",
+     "coords": [
+      120.96868,
+      24.80663
+     ],
+     "label_en": "HSINCHU",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_euv_lithography_docu",
+     "anchor_ref": "place:hsinchu",
+     "coords": [
+      120.96868,
+      24.80663
+     ],
+     "offset": [
+      0.62,
+      -0.32
+     ],
+     "h": 0.86,
+     "era": "modern",
+     "category": "tech"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 119.269,
+     "lon1": 122.669,
+     "top_lat": 27.519,
+     "bottom_lat": 22.034,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "2025년 연차보고서 기준."
+   },
+   "geo_refs": {
+    "places": [
+     "hsinchu"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2025,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "tw.tsmc_advanced"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 6,
+   "title": "THE CENTRE OF THE FIRST CHAIN",
+   "title_ko": "제1도련선의 중심",
+   "year_label": "2025",
+   "year_num": 2025,
+   "year_status": "consensus",
+   "narration_1line": "Taiwan sits at the centre of the first island chain — the line that runs from Japan through the Philippines.",
+   "narration_1line_ko": "대만은 제1도련선의 중심에 있습니다. 일본에서 필리핀으로 이어지는 선입니다.",
+   "subtitle_1line": "THE CENTRE OF THE FIRST CHAIN",
+   "subtitle_1line_ko": "제1도련선의 중심",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "chokepoint",
+    "id": "taiwan_strait",
+    "places": [],
+    "territory_keys": [],
+    "label_en": "FIRST ISLAND CHAIN",
+    "label_ko": "제1도련선"
+   },
+   "pins": [
+    {
+     "ref": "chokepoint:taiwan_strait",
+     "coords": [
+      119.5,
+      24.5
+     ],
+     "label_en": "TAIWAN",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "hotspot:south_china_sea",
+     "coords": [
+      114.0,
+      12.0
+     ],
+     "label_en": "SOUTH CHINA SEA",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_carrier_docu",
+     "anchor_ref": "chokepoint:taiwan_strait",
+     "coords": [
+      119.5,
+      24.5
+     ],
+     "offset": [
+      -0.8,
+      -0.2
+     ],
+     "h": 0.85,
+     "era": "modern",
+     "category": "naval_trade"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 110.25,
+     "lon1": 123.25,
+     "top_lat": 28.928,
+     "bottom_lat": 7.112,
+     "aspect": "9:16"
+    },
+    "motion": "pan_east",
+    "note_ko": "감시 상자는 범위 표시용. 도련선 자체는 선으로 그린다."
+   },
+   "geo_refs": {
+    "places": [],
+    "chokepoints": [
+     "taiwan_strait"
+    ],
+    "hotspots": [
+     "south_china_sea"
+    ],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2025,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "tw.first_island"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.5
+  },
+  {
+   "n": 7,
+   "title": "126 KM AND 92% — ONE MAP",
+   "title_ko": "126km와 92%, 한 지도",
+   "year_label": "2025",
+   "year_num": 2025,
+   "year_status": "attested",
+   "narration_1line": "One map holds both numbers: 126 kilometres of water, and 92 per cent of the capacity in 2019.",
+   "narration_1line_ko": "한 지도에 두 숫자가 놓입니다. 126킬로미터의 물길, 그리고 2019년 기준 92%의 생산능력.",
+   "subtitle_1line": "126 KM AND 92% — ONE MAP",
+   "subtitle_1line_ko": "126km와 92%, 한 지도",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "chokepoint",
+    "id": "taiwan_strait",
+    "places": [
+     "kaohsiung"
+    ],
+    "territory_keys": [],
+    "label_en": "STRAIT + FABS",
+    "label_ko": "해협 + 팹"
+   },
+   "pins": [
+    {
+     "ref": "chokepoint:taiwan_strait",
+     "coords": [
+      119.5,
+      24.5
+     ],
+     "label_en": "THE STRAIT",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:kaohsiung",
+     "coords": [
+      120.31204,
+      22.62033
+     ],
+     "label_en": "KAOHSIUNG",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_container_ship_docu",
+     "anchor_ref": "chokepoint:taiwan_strait",
+     "coords": [
+      119.5,
+      24.5
+     ],
+     "offset": [
+      0.7,
+      -0.2
+     ],
+     "h": 0.85,
+     "era": "modern",
+     "category": "naval_trade"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 113.406,
+     "lon1": 126.406,
+     "top_lat": 33.686,
+     "bottom_lat": 12.599,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "지리와 산업 수치를 같은 프레임에 두되 연도를 각각 표기."
+   },
+   "geo_refs": {
+    "places": [
+     "kaohsiung"
+    ],
+    "chokepoints": [
+     "taiwan_strait"
+    ],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2025,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "tw.width",
+    "tw.advanced_capacity"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.5
+  },
+  {
+   "n": 8,
+   "title": "WHAT IS ACTUALLY AT RISK?",
+   "title_ko": "무엇이 실제로 걸려 있나",
+   "year_label": "2025",
+   "year_num": 2025,
+   "year_status": "attested",
+   "narration_1line": "The strait is 126 kilometres wide and the factories are on the far side. What is actually at risk?",
+   "narration_1line_ko": "해협은 126킬로미터이고 공장은 건너편에 있습니다. 실제로 무엇이 걸려 있을까요.",
+   "subtitle_1line": "WHAT IS ACTUALLY AT RISK?",
+   "subtitle_1line_ko": "무엇이 걸려 있나",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "chokepoint",
+    "id": "taiwan_strait",
+    "places": [
+     "taipei",
+     "kaohsiung"
+    ],
+    "territory_keys": [],
+    "label_en": "TAIWAN",
+    "label_ko": "대만"
+   },
+   "pins": [
+    {
+     "ref": "chokepoint:taiwan_strait",
+     "coords": [
+      119.5,
+      24.5
+     ],
+     "label_en": "THE STRAIT",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:taipei",
+     "coords": [
+      121.56368,
+      25.03752
+     ],
+     "label_en": "TAIPEI",
+     "role": "marker",
+     "label_side": "left"
+    },
+    {
+     "ref": "place:kaohsiung",
+     "coords": [
+      120.31204,
+      22.62033
+     ],
+     "label_en": "KAOHSIUNG",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_fighter_docu",
+     "anchor_ref": "chokepoint:taiwan_strait",
+     "coords": [
+      119.5,
+      24.5
+     ],
+     "offset": [
+      -0.6,
+      0.25
+     ],
+     "h": 0.8,
+     "era": "modern",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 114.032,
+     "lon1": 127.032,
+     "top_lat": 33.932,
+     "bottom_lat": 12.888,
+     "aspect": "9:16"
+    },
+    "motion": "pull_out",
+    "note_ko": "루프 착지 컷. 봉쇄 시나리오의 결과 예측은 쓰지 않는다."
+   },
+   "geo_refs": {
+    "places": [
+     "taipei",
+     "kaohsiung"
+    ],
+    "chokepoints": [
+     "taiwan_strait"
+    ],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2025,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "tw.advanced_capacity",
+    "tw.width"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 6.0
+  }
+ ],
+ "qc_notes_ko": "칩 수치는 연도가 서로 다르다(2019년 생산능력, 2025년 점유율·매출). 화면에 연도를 붙였다. 대만의 법적 지위를 단정하는 표현은 쓰지 않았다.",
+ "unreferenced_cuts": [],
+ "unitless_cuts": [],
+ "attribution": "Courtesy: Natural Earth; U.S. Energy Information Administration · Satellite: NASA Blue Marble · AI voice"
+}

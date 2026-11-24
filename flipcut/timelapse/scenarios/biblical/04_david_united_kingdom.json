@@ -1,0 +1,565 @@
+{
+  "schema": "flipcut-scenario/1.0",
+  "episode_id": "04_david_united_kingdom",
+  "order": 4,
+  "playlist": "biblical",
+  "channel": "@globeflipx",
+  "title_en": "THE UNITED KINGDOM — SAUL, DAVID, SOLOMON",
+  "title_ko": "통일왕국 — 사울·다윗·솔로몬",
+  "logline_ko": "세 왕, 120년. 그리고 왕조의 이름이 새겨진 돌이 텔 단에서 나온다.",
+  "era_span": {
+    "start_year": -1030,
+    "end_year": -930,
+    "label_en": "1030 – 930 BC",
+    "label_ko": "BC 1030~930",
+    "status": "debated",
+    "basis_ko": "사울의 재위는 원문 숫자 손상으로 학자마다 10년씩 다르다. 끝 연도(분단 BC 931/930)는 역산이 모이는 값. 다윗·솔로몬 40년은 본문 값이다."
+  },
+  "audio_bed": "bib_lyre_dorian_72",
+  "sfx_palette": [
+    "bib_shofar",
+    "bib_stone_stamp",
+    "bib_crowd"
+  ],
+  "preset": {
+    "file": "playlist_presets.json",
+    "key": "playlists.biblical",
+    "rail_preset": "united_monarchy",
+    "stage": "S1",
+    "plate": "bible_s1_z8",
+    "grading": "warm_sand_teal_satellite"
+  },
+  "fact_episodes": [
+    "united_monarchy"
+  ],
+  "territories": [
+    "israel_950"
+  ],
+  "routes": [],
+  "cuts": [
+    {
+      "n": 1,
+      "title": "SAUL AT MIZPAH",
+      "title_ko": "미스바의 사울",
+      "year_label": "1030 BC",
+      "year_num": -1030,
+      "year_status": "debated",
+      "narration_1line": "Israel asks for a king, and Samuel brings Saul out at Mizpah by lot.",
+      "narration_1line_ko": "이스라엘이 왕을 요구하고, 사무엘이 미스바에서 사울을 제비로 세웁니다.",
+      "subtitle_1line": "SAUL, BROUGHT OUT AT MIZPAH",
+      "subtitle_1line_ko": "미스바에서 세워진 사울",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "mizpah_3",
+          "gibeon"
+        ],
+        "territory_keys": [],
+        "label_en": "MIZPAH",
+        "label_ko": "미스바"
+      },
+      "pins": [
+        {
+          "place_key": "mizpah_3",
+          "label_en": "MIZPAH",
+          "role": "marker"
+        },
+        {
+          "place_key": "gibeon",
+          "label_en": "GIBEON",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_prophet_docu",
+          "place_key": "mizpah_3",
+          "offset": [
+            0.45,
+            -0.4
+          ],
+          "h": 1.0
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.234,
+          "lon1": 38.166,
+          "top_lat": 36.234
+        },
+        "motion": "push_in",
+        "note_ko": "미스바(887)·기브온(1015) 모두 신뢰도 높음."
+      },
+      "fact_refs": [
+        "um.saul"
+      ],
+      "scripture_refs": [
+        "1 Sam 10:17-24"
+      ],
+      "year_note_ko": "연대표에 따라 BC 1021~1000까지 흔들린다."
+    },
+    {
+      "n": 2,
+      "title": "HEBRON",
+      "title_ko": "헤브론의 일곱 해",
+      "year_label": "1010 BC",
+      "year_num": -1010,
+      "year_status": "consensus",
+      "narration_1line": "David reigns seven and a half years in Hebron before the northern tribes come.",
+      "narration_1line_ko": "다윗은 헤브론에서 칠 년 육 개월을 다스린 뒤, 북쪽 지파들이 그에게 옵니다.",
+      "subtitle_1line": "SEVEN YEARS AND SIX MONTHS",
+      "subtitle_1line_ko": "헤브론에서 칠 년 육 개월",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "hebron",
+          "ziklag"
+        ],
+        "territory_keys": [],
+        "label_en": "HEBRON",
+        "label_ko": "헤브론"
+      },
+      "pins": [
+        {
+          "place_key": "hebron",
+          "label_en": "HEBRON",
+          "role": "capital"
+        },
+        {
+          "place_key": "ziklag",
+          "label_en": "ZIKLAG",
+          "role": "origin"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_prophet_docu",
+          "place_key": "hebron",
+          "offset": [
+            -0.55,
+            -0.45
+          ],
+          "h": 0.95
+        },
+        {
+          "asset_id": "unit_israelite_army_docu",
+          "place_key": "hebron",
+          "offset": [
+            0.6,
+            -0.5
+          ],
+          "h": 0.82
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 31.926,
+          "lon1": 37.858,
+          "top_lat": 35.846
+        },
+        "motion": "hold",
+        "note_ko": "헤브론과 시글락(남부). 유다 산지 축."
+      },
+      "fact_refs": [
+        "um.david"
+      ],
+      "scripture_refs": [
+        "2 Sam 2:11",
+        "2 Sam 5:1-3"
+      ],
+      "year_note_ko": "1010 + 40 = 970 (본문 40년)."
+    },
+    {
+      "n": 3,
+      "title": "THE CITY OF DAVID",
+      "title_ko": "다윗 성",
+      "year_label": "1002 BC",
+      "year_num": -1002,
+      "year_status": "reconstructed",
+      "narration_1line": "David takes the Jebusite stronghold, and a foreign fortress becomes the capital.",
+      "narration_1line_ko": "다윗이 여부스의 요새를 빼앗고, 이방 성이 왕국의 수도가 됩니다.",
+      "subtitle_1line": "THE JEBUSITE STRONGHOLD BECOMES THE CAPITAL",
+      "subtitle_1line_ko": "여부스의 요새가 수도가 되다",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "jerusalem",
+          "hebron"
+        ],
+        "territory_keys": [],
+        "label_en": "JERUSALEM",
+        "label_ko": "예루살렘"
+      },
+      "pins": [
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "capital"
+        },
+        {
+          "place_key": "bethlehem",
+          "label_en": "BETHLEHEM",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_israelite_army_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            -0.5,
+            -0.35
+          ],
+          "h": 0.95
+        },
+        {
+          "asset_id": "landmark_walled_city_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            0.45,
+            -0.15
+          ],
+          "h": 0.9
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.255,
+          "lon1": 38.187,
+          "top_lat": 36.114
+        },
+        "motion": "push_in",
+        "note_ko": "예루살렘·베들레헴 10km 간격 — 라벨 dx 필수."
+      },
+      "fact_refs": [
+        "um.david",
+        "um.scale"
+      ],
+      "scripture_refs": [
+        "2 Sam 5:6-9"
+      ],
+      "year_note_ko": "1010 + 7년 6개월 = 1002/1003 (계산값)."
+    },
+    {
+      "n": 4,
+      "title": "THE ARK GOES UP",
+      "title_ko": "언약궤가 올라가다",
+      "year_label": "1000 BC",
+      "year_num": -1000,
+      "year_status": "reconstructed",
+      "narration_1line": "The ark comes up to Jerusalem with shouting, and the kingdom gets one centre.",
+      "narration_1line_ko": "언약궤가 함성과 함께 예루살렘으로 올라오고, 왕국에 하나의 중심이 생깁니다.",
+      "subtitle_1line": "THE ARK ENTERS JERUSALEM",
+      "subtitle_1line_ko": "언약궤가 예루살렘으로",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "jerusalem"
+        ],
+        "territory_keys": [],
+        "label_en": "JERUSALEM",
+        "label_ko": "예루살렘"
+      },
+      "pins": [
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "capital"
+        },
+        {
+          "place_key": "bethany_1",
+          "label_en": "BETHANY",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_ark_covenant_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            -0.38,
+            -0.28
+          ],
+          "h": 0.95
+        },
+        {
+          "asset_id": "unit_prophet_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            0.5,
+            -0.42
+          ],
+          "h": 0.85
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.279,
+          "lon1": 38.211,
+          "top_lat": 36.146
+        },
+        "motion": "hold",
+        "note_ko": "한 지점 집중 컷. 배경 라벨 최소화."
+      },
+      "fact_refs": [
+        "um.david"
+      ],
+      "scripture_refs": [
+        "2 Sam 6:15-17"
+      ],
+      "year_note_ko": "언약궤 이송 시기는 계산값."
+    },
+    {
+      "n": 5,
+      "title": "SEVEN YEARS TO BUILD",
+      "title_ko": "칠 년 공사",
+      "year_label": "967 BC",
+      "year_num": -967,
+      "year_status": "reconstructed",
+      "narration_1line": "In Solomon's fourth year the temple begins, and the work takes seven years.",
+      "narration_1line_ko": "솔로몬 넷째 해에 성전 공사가 시작되고, 공사는 칠 년 동안 이어집니다.",
+      "subtitle_1line": "967 BC — SEVEN YEARS TO BUILD",
+      "subtitle_1line_ko": "BC 967, 칠 년 공사",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "jerusalem"
+        ],
+        "territory_keys": [],
+        "label_en": "JERUSALEM",
+        "label_ko": "예루살렘"
+      },
+      "pins": [
+        {
+          "place_key": "jerusalem",
+          "label_en": "JERUSALEM",
+          "role": "capital"
+        },
+        {
+          "place_key": "tyre",
+          "label_en": "TYRE",
+          "role": "origin"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "landmark_temple_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            0.35,
+            -0.18
+          ],
+          "h": 1.0
+        },
+        {
+          "asset_id": "unit_builders_docu",
+          "place_key": "jerusalem",
+          "offset": [
+            -0.55,
+            -0.5
+          ],
+          "h": 0.9
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.249,
+          "lon1": 38.181,
+          "top_lat": 36.861
+        },
+        "motion": "push_in",
+        "note_ko": "두로(목재)·예루살렘을 함께. 성전 랜드마크는 도시 배너와 겹치지 않게."
+      },
+      "fact_refs": [
+        "um.temple",
+        "um.solomon"
+      ],
+      "scripture_refs": [
+        "1 Kgs 6:1",
+        "1 Kgs 6:37-38"
+      ],
+      "year_note_ko": "성전 터는 고고학적으로 확정되지 않았다 — '계산된 연도'로만."
+    },
+    {
+      "n": 6,
+      "title": "THE REACH OF THE KINGDOM",
+      "title_ko": "왕국의 손",
+      "year_label": "950 BC",
+      "year_num": -950,
+      "year_status": "debated",
+      "narration_1line": "Copper at Ezion-geber and horses from the north: a kingdom touching the desert.",
+      "narration_1line_ko": "에시온 게벨의 구리, 북쪽에서 온 말. 사막까지 닿는 왕국입니다.",
+      "subtitle_1line": "EZION-GEBER AND THE NORTHERN ROAD",
+      "subtitle_1line_ko": "에시온 게벨, 그리고 북쪽 길",
+      "empire_or_route": {
+        "kind": "territory",
+        "id": null,
+        "places": [
+          "ezion_geber",
+          "tadmor",
+          "hamath_1"
+        ],
+        "territory_keys": [
+          "israel_950"
+        ],
+        "label_en": "THE UNITED KINGDOM",
+        "label_ko": "통일왕국"
+      },
+      "pins": [
+        {
+          "place_key": "ezion_geber",
+          "label_en": "EZION-GEBER",
+          "role": "marker",
+          "candidate": true
+        },
+        {
+          "place_key": "tadmor",
+          "label_en": "TADMOR",
+          "role": "marker"
+        },
+        {
+          "place_key": "hamath_1",
+          "label_en": "HAMATH",
+          "role": "marker"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "unit_camel_caravan_docu",
+          "place_key": "tadmor",
+          "offset": [
+            0.7,
+            -0.5
+          ],
+          "h": 0.9
+        },
+        {
+          "asset_id": "unit_merchant_ship_docu",
+          "place_key": "ezion_geber",
+          "offset": [
+            0.55,
+            0.4
+          ],
+          "h": 0.8
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 33.661,
+          "lon1": 39.593,
+          "top_lat": 36.726
+        },
+        "motion": "push_out",
+        "note_ko": "남단 에시온 게벨에서 북쪽 하맛까지. 영토 워시는 israel_950(Cliopatria 950 BC 행, 20,072 km²) — 성경의 제국 크기와 같지 않다."
+      },
+      "fact_refs": [
+        "um.scale",
+        "um.solomon"
+      ],
+      "scripture_refs": [
+        "1 Kgs 9:26-28",
+        "1 Kgs 10:28-29"
+      ],
+      "year_note_ko": "영토는 '세력권 추정'으로만. 확정 국경처럼 그리지 말 것."
+    },
+    {
+      "n": 7,
+      "title": "THE HOUSE OF DAVID ON STONE",
+      "title_ko": "돌에 새겨진 다윗의 집",
+      "year_label": "9TH C. BC",
+      "year_num": -841,
+      "year_status": "attested",
+      "narration_1line": "A stone from Tel Dan names the house of David in the ninth century.",
+      "narration_1line_ko": "텔 단에서 나온 돌조각이 기원전 9세기에 '다윗의 집'을 새겨 두었습니다.",
+      "subtitle_1line": "'HOUSE OF DAVID' — FIRST OUTSIDE THE BIBLE",
+      "subtitle_1line_ko": "성경 밖 첫 '다윗의 집'",
+      "empire_or_route": {
+        "kind": "place_chain",
+        "id": null,
+        "places": [
+          "dan",
+          "damascus",
+          "jerusalem"
+        ],
+        "territory_keys": [],
+        "label_en": "TEL DAN",
+        "label_ko": "텔 단"
+      },
+      "pins": [
+        {
+          "place_key": "dan",
+          "label_en": "TEL DAN",
+          "role": "marker"
+        },
+        {
+          "place_key": "damascus",
+          "label_en": "DAMASCUS",
+          "role": "battle"
+        },
+        {
+          "place_key": "jerusalem",
+          "label_en": "JUDAH",
+          "role": "capital"
+        }
+      ],
+      "units": [
+        {
+          "asset_id": "marker_epistle_scroll_docu",
+          "place_key": "dan",
+          "offset": [
+            0.55,
+            0.35
+          ],
+          "h": 0.62
+        },
+        {
+          "asset_id": "unit_israelite_army_docu",
+          "place_key": "dan",
+          "offset": [
+            -0.45,
+            -0.35
+          ],
+          "h": 0.8
+        }
+      ],
+      "camera_mode": {
+        "plate": "bible_s1_z8",
+        "stage": "S1",
+        "window": {
+          "lon0": 32.804,
+          "lon1": 38.737,
+          "top_lat": 36.976
+        },
+        "motion": "pan_north",
+        "note_ko": "단에서 다메섹, 예루살렘까지. 석비는 하사엘의 승전비(~841 BC)."
+      },
+      "fact_refs": [
+        "um.teldan",
+        "um.division"
+      ],
+      "scripture_refs": [
+        "2 Kgs 8:28-29"
+      ],
+      "year_note_ko": "석비 자체는 BC 9세기. 왕국의 크기를 말해주지 않는다."
+    }
+  ],
+  "notes_ko": "united_monarchy 팩트 7건을 모두 사용. 6번 컷의 영토 워시는 Cliopatria israel_950이고, 본문이 말하는 제국 크기와 다르다는 점을 note에 남겼다.",
+  "attribution": "Bible geocoding data: OpenBible.info (CC BY 4.0) · Borders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · AI voice"
+}

@@ -1,0 +1,40 @@
+{
+ "overlaps": [],
+ "cells": [
+  {
+   "tag": "01",
+   "stage": "S2",
+   "area": null
+  },
+  {
+   "tag": "02",
+   "stage": "S2",
+   "area": 708814
+  },
+  {
+   "tag": "03",
+   "stage": "S1",
+   "area": 17431
+  },
+  {
+   "tag": "04",
+   "stage": "S2",
+   "area": 479764
+  },
+  {
+   "tag": "05",
+   "stage": "S2",
+   "area": 703405
+  },
+  {
+   "tag": "06",
+   "stage": "S2",
+   "area": 3706443
+  },
+  {
+   "tag": "07",
+   "stage": "S2",
+   "area": 4263184
+  }
+ ]
+}

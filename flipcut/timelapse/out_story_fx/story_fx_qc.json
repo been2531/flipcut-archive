@@ -1,0 +1,482 @@
+{
+ "generated": "audio_bank/story_fx_report.py",
+ "fx": {
+  "sfx_fire_crackle": {
+   "file": "audio_bank/sfx/sfx_fire_crackle.wav",
+   "seconds": 2.8,
+   "sr": 48000,
+   "channels": 2,
+   "subtype": "PCM_24",
+   "true_peak_dbfs": -6.0,
+   "lufs": -16.94,
+   "mono_sum_peak_dbfs": -7.64,
+   "mono_loss_db": 1.64,
+   "rms_dbfs": -21.48,
+   "spectral_centroid_hz": 818.0,
+   "band_energy_pct": {
+    "sub_lt80": 42.9,
+    "low_80_300": 14.6,
+    "mid_300_1500": 42.2,
+    "high_1500_7500": 0.3,
+    "top_gt7500": 0.0,
+    "phone_300_4000": 42.5
+   }
+  },
+  "sfx_storm_thunder": {
+   "file": "audio_bank/sfx/sfx_storm_thunder.wav",
+   "seconds": 3.6,
+   "sr": 48000,
+   "channels": 2,
+   "subtype": "PCM_24",
+   "true_peak_dbfs": -6.0,
+   "lufs": -18.86,
+   "mono_sum_peak_dbfs": -7.15,
+   "mono_loss_db": 1.15,
+   "rms_dbfs": -19.26,
+   "spectral_centroid_hz": 286.0,
+   "band_energy_pct": {
+    "sub_lt80": 74.0,
+    "low_80_300": 20.3,
+    "mid_300_1500": 5.6,
+    "high_1500_7500": 0.0,
+    "top_gt7500": 0.0,
+    "phone_300_4000": 5.6
+   }
+  },
+  "sfx_sea_parting": {
+   "file": "audio_bank/sfx/sfx_sea_parting.wav",
+   "seconds": 3.4,
+   "sr": 48000,
+   "channels": 2,
+   "subtype": "PCM_24",
+   "true_peak_dbfs": -6.0,
+   "lufs": -15.96,
+   "mono_sum_peak_dbfs": -6.0,
+   "mono_loss_db": 0.0,
+   "rms_dbfs": -16.1,
+   "spectral_centroid_hz": 1011.4,
+   "band_energy_pct": {
+    "sub_lt80": 79.4,
+    "low_80_300": 5.0,
+    "mid_300_1500": 13.4,
+    "high_1500_7500": 2.2,
+    "top_gt7500": 0.0,
+    "phone_300_4000": 15.6
+   }
+  },
+  "sfx_temple_chime": {
+   "file": "audio_bank/sfx/sfx_temple_chime.wav",
+   "seconds": 3.0,
+   "sr": 48000,
+   "channels": 2,
+   "subtype": "PCM_24",
+   "true_peak_dbfs": -6.0,
+   "lufs": -13.64,
+   "mono_sum_peak_dbfs": -6.0,
+   "mono_loss_db": 0.0,
+   "rms_dbfs": -15.5,
+   "spectral_centroid_hz": 169.5,
+   "band_energy_pct": {
+    "sub_lt80": 1.4,
+    "low_80_300": 97.8,
+    "mid_300_1500": 0.8,
+    "high_1500_7500": 0.0,
+    "top_gt7500": 0.0,
+    "phone_300_4000": 0.8
+   }
+  },
+  "sfx_scroll_rustle": {
+   "file": "audio_bank/sfx/sfx_scroll_rustle.wav",
+   "seconds": 1.25,
+   "sr": 48000,
+   "channels": 2,
+   "subtype": "PCM_24",
+   "true_peak_dbfs": -6.0,
+   "lufs": -16.29,
+   "mono_sum_peak_dbfs": -7.99,
+   "mono_loss_db": 1.99,
+   "rms_dbfs": -24.73,
+   "spectral_centroid_hz": 2458.0,
+   "band_energy_pct": {
+    "sub_lt80": 0.0,
+    "low_80_300": 0.0,
+    "mid_300_1500": 32.0,
+    "high_1500_7500": 68.0,
+    "top_gt7500": 0.0,
+    "phone_300_4000": 97.3
+   }
+  },
+  "sfx_gate_open": {
+   "file": "audio_bank/sfx/sfx_gate_open.wav",
+   "seconds": 2.9,
+   "sr": 48000,
+   "channels": 2,
+   "subtype": "PCM_24",
+   "true_peak_dbfs": -6.0,
+   "lufs": -17.64,
+   "mono_sum_peak_dbfs": -6.35,
+   "mono_loss_db": 0.35,
+   "rms_dbfs": -21.2,
+   "spectral_centroid_hz": 1159.1,
+   "band_energy_pct": {
+    "sub_lt80": 69.7,
+    "low_80_300": 15.7,
+    "mid_300_1500": 14.2,
+    "high_1500_7500": 0.4,
+    "top_gt7500": 0.0,
+    "phone_300_4000": 14.5
+   }
+  },
+  "sfx_cyber_alert": {
+   "file": "audio_bank/sfx/sfx_cyber_alert.wav",
+   "seconds": 1.45,
+   "sr": 48000,
+   "channels": 2,
+   "subtype": "PCM_24",
+   "true_peak_dbfs": -6.0,
+   "lufs": -10.84,
+   "mono_sum_peak_dbfs": -6.0,
+   "mono_loss_db": 0.0,
+   "rms_dbfs": -13.93,
+   "spectral_centroid_hz": 1186.2,
+   "band_energy_pct": {
+    "sub_lt80": 1.9,
+    "low_80_300": 2.0,
+    "mid_300_1500": 92.4,
+    "high_1500_7500": 3.7,
+    "top_gt7500": 0.0,
+    "phone_300_4000": 96.0
+   }
+  },
+  "sfx_breath_hold": {
+   "file": "audio_bank/sfx/sfx_breath_hold.wav",
+   "seconds": 1.35,
+   "sr": 48000,
+   "channels": 2,
+   "subtype": "PCM_24",
+   "true_peak_dbfs": -6.0,
+   "lufs": -18.8,
+   "mono_sum_peak_dbfs": -6.0,
+   "mono_loss_db": 0.0,
+   "rms_dbfs": -17.97,
+   "spectral_centroid_hz": 1070.4,
+   "band_energy_pct": {
+    "sub_lt80": 35.6,
+    "low_80_300": 8.2,
+    "mid_300_1500": 48.7,
+    "high_1500_7500": 7.6,
+    "top_gt7500": 0.0,
+    "phone_300_4000": 56.2
+   },
+   "hold_level_db_at": {
+    "0.10s": -3.6,
+    "0.35s": -14.1,
+    "0.60s": -20.9,
+    "0.90s": -28.6
+   }
+  }
+ },
+ "pairs": [
+  {
+   "a": "sfx_sea_parting",
+   "b": "sfx_breath_hold",
+   "xcorr": 0.28
+  },
+  {
+   "a": "sfx_fire_crackle",
+   "b": "sfx_breath_hold",
+   "xcorr": 0.131
+  },
+  {
+   "a": "sfx_gate_open",
+   "b": "sfx_breath_hold",
+   "xcorr": 0.072
+  },
+  {
+   "a": "sfx_storm_thunder",
+   "b": "sfx_sea_parting",
+   "xcorr": 0.065
+  },
+  {
+   "a": "sfx_fire_crackle",
+   "b": "sfx_gate_open",
+   "xcorr": 0.061
+  },
+  {
+   "a": "sfx_storm_thunder",
+   "b": "sfx_breath_hold",
+   "xcorr": 0.055
+  },
+  {
+   "a": "sfx_fire_crackle",
+   "b": "sfx_storm_thunder",
+   "xcorr": 0.045
+  },
+  {
+   "a": "sfx_temple_chime",
+   "b": "sfx_gate_open",
+   "xcorr": 0.043
+  },
+  {
+   "a": "sfx_sea_parting",
+   "b": "sfx_gate_open",
+   "xcorr": 0.038
+  },
+  {
+   "a": "sfx_sea_parting",
+   "b": "sfx_cyber_alert",
+   "xcorr": 0.036
+  },
+  {
+   "a": "sfx_fire_crackle",
+   "b": "sfx_cyber_alert",
+   "xcorr": 0.028
+  },
+  {
+   "a": "sfx_fire_crackle",
+   "b": "sfx_temple_chime",
+   "xcorr": 0.027
+  },
+  {
+   "a": "sfx_gate_open",
+   "b": "sfx_cyber_alert",
+   "xcorr": 0.027
+  },
+  {
+   "a": "sfx_fire_crackle",
+   "b": "sfx_sea_parting",
+   "xcorr": 0.025
+  },
+  {
+   "a": "sfx_cyber_alert",
+   "b": "sfx_breath_hold",
+   "xcorr": 0.025
+  },
+  {
+   "a": "sfx_storm_thunder",
+   "b": "sfx_gate_open",
+   "xcorr": 0.024
+  },
+  {
+   "a": "sfx_sea_parting",
+   "b": "sfx_temple_chime",
+   "xcorr": 0.024
+  },
+  {
+   "a": "sfx_temple_chime",
+   "b": "sfx_breath_hold",
+   "xcorr": 0.024
+  },
+  {
+   "a": "sfx_fire_crackle",
+   "b": "sfx_scroll_rustle",
+   "xcorr": 0.022
+  },
+  {
+   "a": "sfx_sea_parting",
+   "b": "sfx_scroll_rustle",
+   "xcorr": 0.021
+  },
+  {
+   "a": "sfx_scroll_rustle",
+   "b": "sfx_gate_open",
+   "xcorr": 0.017
+  },
+  {
+   "a": "sfx_storm_thunder",
+   "b": "sfx_temple_chime",
+   "xcorr": 0.016
+  },
+  {
+   "a": "sfx_scroll_rustle",
+   "b": "sfx_breath_hold",
+   "xcorr": 0.014
+  },
+  {
+   "a": "sfx_storm_thunder",
+   "b": "sfx_cyber_alert",
+   "xcorr": 0.012
+  },
+  {
+   "a": "sfx_scroll_rustle",
+   "b": "sfx_cyber_alert",
+   "xcorr": 0.012
+  },
+  {
+   "a": "sfx_storm_thunder",
+   "b": "sfx_scroll_rustle",
+   "xcorr": 0.004
+  },
+  {
+   "a": "sfx_temple_chime",
+   "b": "sfx_scroll_rustle",
+   "xcorr": 0.002
+  },
+  {
+   "a": "sfx_temple_chime",
+   "b": "sfx_cyber_alert",
+   "xcorr": 0.002
+  }
+ ],
+ "max_xcorr": 0.28,
+ "verdict": "distinct",
+ "originals_untouched": {
+  "count": 30,
+  "mtimes": [
+   "2026-11-23 14:26"
+  ],
+  "files": [
+   {
+    "id": "bib_desert_wind_16",
+    "mtime": "2026-11-23 14:26",
+    "md5": "096568049c7c56a84b4b859ffc9ab877"
+   },
+   {
+    "id": "bib_lyre_dorian_72",
+    "mtime": "2026-11-23 14:26",
+    "md5": "8e0cbdc29389ac4e98604d60bf8719b1"
+   },
+   {
+    "id": "bib_march_dust_96",
+    "mtime": "2026-11-23 14:26",
+    "md5": "ec26e49bac30843d01067cd5efd6e52c"
+   },
+   {
+    "id": "bib_temple_sub_60",
+    "mtime": "2026-11-23 14:26",
+    "md5": "81865c8ad778521b81617998fe496397"
+   },
+   {
+    "id": "his_drum_113",
+    "mtime": "2026-11-23 14:26",
+    "md5": "de7a3f0a708cffe269a4997fe4c8242b"
+   },
+   {
+    "id": "his_drum_78",
+    "mtime": "2026-11-23 14:26",
+    "md5": "328da0fd78fe3660e6094d255262a5d1"
+   },
+   {
+    "id": "his_steel_drone_16",
+    "mtime": "2026-11-23 14:26",
+    "md5": "75949db059d91314ad03c769c9181652"
+   },
+   {
+    "id": "his_ticks_8",
+    "mtime": "2026-11-23 14:26",
+    "md5": "b5884025fe3616fe8c12b9fae2cd7f90"
+   },
+   {
+    "id": "mod_data_ticks_8",
+    "mtime": "2026-11-23 14:26",
+    "md5": "9eb01ad3d9c8eba5ef4c0de1bd52c3ad"
+   },
+   {
+    "id": "mod_engine_12",
+    "mtime": "2026-11-23 14:26",
+    "md5": "8efa1b388a6657e000a8fc3a1b65c545"
+   },
+   {
+    "id": "mod_omen_16",
+    "mtime": "2026-11-23 14:26",
+    "md5": "5b62933a782e871026c08b2d8c7e574b"
+   },
+   {
+    "id": "mod_pulse_130",
+    "mtime": "2026-11-23 14:26",
+    "md5": "6ce4ca7228489edc39e44012fcf3121a"
+   },
+   {
+    "id": "bib_arrow",
+    "mtime": "2026-11-23 14:26",
+    "md5": "d4e8121f43222ca3296579526381e61e"
+   },
+   {
+    "id": "bib_crowd",
+    "mtime": "2026-11-23 14:26",
+    "md5": "75b7918d438404158bb804b8ee746eda"
+   },
+   {
+    "id": "bib_scroll",
+    "mtime": "2026-11-23 14:26",
+    "md5": "489fc0e62f0499cab3ef19eaa2ee53d3"
+   },
+   {
+    "id": "bib_shofar",
+    "mtime": "2026-11-23 14:26",
+    "md5": "2da5f2721b238d1da6a4b2af57f9f27f"
+   },
+   {
+    "id": "bib_stone_stamp",
+    "mtime": "2026-11-23 14:26",
+    "md5": "108314f33a19b59300a2f23c360cdc8f"
+   },
+   {
+    "id": "bib_water_drop",
+    "mtime": "2026-11-23 14:26",
+    "md5": "d4673c23a279b0cbf1caeae8fe0b8563"
+   },
+   {
+    "id": "his_alarm",
+    "mtime": "2026-11-23 14:26",
+    "md5": "01a708213c78798b70a4ad00c4ed3154"
+   },
+   {
+    "id": "his_cannon",
+    "mtime": "2026-11-23 14:26",
+    "md5": "74b685e91a346ae7e5092d9099dbb860"
+   },
+   {
+    "id": "his_fabric",
+    "mtime": "2026-11-23 14:26",
+    "md5": "26d0282b72d42d2d1b7bcd0dd5e79063"
+   },
+   {
+    "id": "his_metal_clash",
+    "mtime": "2026-11-23 14:26",
+    "md5": "98ced826501e4a58926a68c9e6c2b72a"
+   },
+   {
+    "id": "his_radio_click",
+    "mtime": "2026-11-23 14:26",
+    "md5": "4e9a97d95cc4d48bffaa796bec1abddc"
+   },
+   {
+    "id": "his_thud",
+    "mtime": "2026-11-23 14:26",
+    "md5": "bf9f6b165348661170a9888093376beb"
+   },
+   {
+    "id": "mod_beep",
+    "mtime": "2026-11-23 14:26",
+    "md5": "5768f16c87a2a501eb76333fd35619ae"
+   },
+   {
+    "id": "mod_data_blip",
+    "mtime": "2026-11-23 14:26",
+    "md5": "608896e1748fc080bc8ea8a1bd4e1443"
+   },
+   {
+    "id": "mod_glitch",
+    "mtime": "2026-11-23 14:26",
+    "md5": "4c2a2c611489995e62fb8a22736fea3e"
+   },
+   {
+    "id": "mod_heli",
+    "mtime": "2026-11-23 14:26",
+    "md5": "11d49337f1f8348c8bf808110c5bb427"
+   },
+   {
+    "id": "mod_sonar",
+    "mtime": "2026-11-23 14:26",
+    "md5": "ec4e90dcff404669fa30e8371d846b3b"
+   },
+   {
+    "id": "mod_stamp_thud",
+    "mtime": "2026-11-23 14:26",
+    "md5": "6b9edab53f8436969149da71a2d45203"
+   }
+  ],
+  "note": "빌더는 자기 8종만 쓰기 때문에 기존 배드·효과음의 mtime이 2026-11-23 14:26에 머문다."
+ }
+}
