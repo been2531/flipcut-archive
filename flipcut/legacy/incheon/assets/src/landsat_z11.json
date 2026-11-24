@@ -1,0 +1,14 @@
+{
+ "name": "landsat_z11",
+ "layer": "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual",
+ "zoom": 11,
+ "time": "2000-12-01",
+ "lon0": 126.2,
+ "lat0": 37.05,
+ "lon1": 127.35,
+ "lat1": 37.9,
+ "px_x0": 445936.0711111111,
+ "px_y0": 202417.5966483156,
+ "w": 1675,
+ "h": 1559
+}
