@@ -1,0 +1,37 @@
+[
+ {
+  "label": "1 · blueprint plate — Natural Earth 10m coastline (was 50m raster, ~31x upsampled)",
+  "note": "the two Diomede islands the story is about were blobs/missing at hd 2.4; coast is now anti-aliased with a shelf glow",
+  "ref": "QA/refs/ref4_dive_t1.0.jpg",
+  "before": "/workspace/work/sheets/islands_before.png",
+  "after": "/workspace/work/sheets/islands_after.png"
+ },
+ {
+  "label": "2 · 3D prop grounding — projected contact shadow, light pool, rim light",
+  "note": "models3d props were pasted with NO shadow (baked plate shadow is cropped away); on a dark plate a light pool replaces the shadow",
+  "ref": "QA/refs/gtg_brazil_cape_t25.jpg",
+  "before": "/workspace/work/sheets/ship_before.png",
+  "after": "/workspace/work/sheets/ship_after.png"
+ },
+ {
+  "label": "3 · sepia plate — blotch texture damped at wide cameras, ink coast restored",
+  "note": "paper fbm at hd 7.6 read as camouflage; the paper halo was painted over its own ink line (now echo -> ink)",
+  "ref": "QA/refs/ref4_dive_t8.50.jpg",
+  "before": "/workspace/downloads/_dbg_dio/still_76.60.png",
+  "after": "episodes/diomede_gap/out/stills/still_76.60.png"
+ },
+ {
+  "label": "4 · WordmarkHook backing + serif map labels (no pill, no black stroke)",
+  "note": "cream serif had a hard 1 px drop; labels were grey UI chips in Archivo Black with a 6 px black stroke",
+  "ref": "QA/refs/gtg_brazil_cape_t30.jpg",
+  "before": "/workspace/downloads/_dbg_dio/still_03.20.png",
+  "after": "episodes/diomede_gap/out/stills/still_03.20.png"
+ },
+ {
+  "label": "5 · satellite plate finish — 10m ink coast, shelf, land despeckle, vignette",
+  "note": "at hd 2–4 the photo plate coast was a 20–40 px soft band and bathy speckles survived on land",
+  "ref": "QA/refs/gtg_brazil_cape_t35.jpg",
+  "before": "/workspace/downloads/_dbg_inc/still_20.20.png",
+  "after": "/workspace/downloads/_tmp_inc/still_20.20.png"
+ }
+]
