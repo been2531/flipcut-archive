@@ -1,0 +1,13 @@
+{
+ "errors": [],
+ "warnings": [],
+ "info": [
+  "bible: 1 places with confidence < 100 (renderer should use >=500)",
+  "modern: 8/15 chokepoints carry EIA flow series",
+  "modern: published widths only for ['hormuz', 'malacca', 'singapore_strait', 'turkish_straits']",
+  "preset biblical: rail -1500..100, grading keys 8, units 14",
+  "preset historical_war: rail 1795..2019, grading keys 11, units 15",
+  "preset modern_geo: rail 2000..current_year, grading keys 9, units 18"
+ ],
+ "status": "PASS"
+}

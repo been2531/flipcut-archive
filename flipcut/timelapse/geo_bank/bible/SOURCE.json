@@ -1,0 +1,37 @@
+{
+ "dataset": "OpenBible.info Bible Geocoding Data (ancient / modern / geometry jsonl)",
+ "project_page": "https://www.openbible.info/geo/",
+ "repository": "https://github.com/openbibleinfo/Bible-Geocoding-Data",
+ "retrieved": "2026-11-23",
+ "licence": "CC BY 4.0",
+ "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Bible geocoding data: OpenBible.info (CC BY 4.0)",
+ "commercial_ok": true,
+ "files": {
+  "ancient.jsonl": {
+   "sha1": "a6a20f82cc775517840a489ec36430c5b024bddf"
+  },
+  "modern.jsonl": {
+   "sha1": "e501eb2fac15eacf954381bca1a6b5863c357160"
+  },
+  "geometry.jsonl": {
+   "sha1": "526dca8c6e6906c12b3a730400c3fef435a6eb6a"
+  },
+  "license.txt": {
+   "sha1": "b7ecaa270e912a60e3dd919918004c6fcd4989c9"
+  },
+  "readme.md": {
+   "sha1": "c5e82a3dfe7dcb127ef9ce90454b0b3cd08fa03e"
+  }
+ },
+ "counts": {
+  "ancient": 1342,
+  "modern": 1596,
+  "geometry": 588,
+  "all_places_with_coords": 1335,
+  "curated": 176,
+  "routes": 6,
+  "tribes": 14
+ },
+ "notes": "Each ancient place keeps up to 5 alternative identifications with scores; renders should prefer confidence >= 500. Region places carry a rough_boundary ring from the dataset's geometry file (when present)."
+}
