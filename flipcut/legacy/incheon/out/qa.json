@@ -1,0 +1,2360 @@
+{
+ "summary": {
+  "frames": 232,
+  "failed": 10,
+  "min_score": 55.0,
+  "max_props": 2,
+  "min_text_contrast": 3.97,
+  "structural_failures": 0
+ },
+ "rows": [
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 0,
+   "t": 0.0,
+   "scene": "S1 dive",
+   "contrast": 99.0
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 3,
+   "t": 0.25,
+   "scene": "S1 dive",
+   "contrast": 9.09
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 3,
+   "t": 0.5,
+   "scene": "S1 dive",
+   "contrast": 9.09
+  },
+  {
+   "passed": false,
+   "quality_score": 70.0,
+   "violations": [
+    "Low contrast text patch at (86, 221, 230, 250): std=10.4 < 20.0",
+    "Low contrast text patch at (85, 272, 234, 324): std=17.3 < 20.0"
+   ],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 0.75,
+   "scene": "S1 dive",
+   "contrast": 9.09
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 1.0,
+   "scene": "S1 dive",
+   "contrast": 9.09
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 1.25,
+   "scene": "S1 dive",
+   "contrast": 10.54
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 1.5,
+   "scene": "S1 dive",
+   "contrast": 10.54
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 1.75,
+   "scene": "S1 dive",
+   "contrast": 10.22
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 2.0,
+   "scene": "S1 dive",
+   "contrast": 10.22
+  },
+  {
+   "passed": false,
+   "quality_score": 85.0,
+   "violations": [
+    "Low contrast text patch at (503, 1412, 617, 1457): std=19.6 < 20.0"
+   ],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 2.25,
+   "scene": "S1 dive",
+   "contrast": 10.22
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 2.5,
+   "scene": "S1 dive",
+   "contrast": 9.65
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 2.75,
+   "scene": "S1 dive",
+   "contrast": 9.65
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 3.0,
+   "scene": "S1 dive",
+   "contrast": 9.65
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 3.25,
+   "scene": "S1 dive",
+   "contrast": 10.22
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 3.5,
+   "scene": "S1 dive",
+   "contrast": 10.22
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 3.75,
+   "scene": "S1 dive",
+   "contrast": 10.22
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 4.0,
+   "scene": "S1 dive",
+   "contrast": 10.22
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 4.25,
+   "scene": "S1 dive",
+   "contrast": 9.65
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 4.5,
+   "scene": "S1 dive",
+   "contrast": 9.72
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 4.75,
+   "scene": "S1 dive",
+   "contrast": 9.72
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 5.0,
+   "scene": "S1 dive",
+   "contrast": 9.72
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 5.25,
+   "scene": "S1 dive",
+   "contrast": 9.72
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 5.5,
+   "scene": "S1 dive",
+   "contrast": 9.72
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 5.75,
+   "scene": "S1 dive",
+   "contrast": 9.72
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 6.0,
+   "scene": "S1 dive",
+   "contrast": 9.72
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 6.25,
+   "scene": "S1 dive",
+   "contrast": 9.72
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 6.5,
+   "scene": "S1 dive",
+   "contrast": 9.72
+  },
+  {
+   "passed": false,
+   "quality_score": 55.0,
+   "violations": [
+    "Low contrast text patch at (327, 564, 611, 594): std=12.1 < 20.0",
+    "Low contrast text patch at (505, 1257, 787, 1287): std=16.6 < 20.0",
+    "Low contrast text patch at (693, 907, 943, 935): std=12.4 < 20.0"
+   ],
+   "props_count": 0,
+   "text_count": 7,
+   "t": 6.75,
+   "scene": "S2 parallel",
+   "contrast": 99.0
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 7.0,
+   "scene": "S2 parallel",
+   "contrast": 10.09
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 7.25,
+   "scene": "S2 parallel",
+   "contrast": 10.09
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 7.5,
+   "scene": "S2 parallel",
+   "contrast": 9.05
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 7.75,
+   "scene": "S2 parallel",
+   "contrast": 9.05
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 8.0,
+   "scene": "S2 parallel",
+   "contrast": 7.18
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 8.25,
+   "scene": "S2 parallel",
+   "contrast": 7.18
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 8.5,
+   "scene": "S2 parallel",
+   "contrast": 7.18
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 8.75,
+   "scene": "S2 parallel",
+   "contrast": 7.18
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 9.0,
+   "scene": "S2 parallel",
+   "contrast": 7.18
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 9.25,
+   "scene": "S2 parallel",
+   "contrast": 7.18
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 9.5,
+   "scene": "S2 parallel",
+   "contrast": 7.18
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 9.75,
+   "scene": "S2 parallel",
+   "contrast": 7.18
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 10.0,
+   "scene": "S2 parallel",
+   "contrast": 7.18
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 10.25,
+   "scene": "S2 parallel",
+   "contrast": 7.18
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 10.5,
+   "scene": "S2 parallel",
+   "contrast": 7.18
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 10.75,
+   "scene": "S2 parallel",
+   "contrast": 7.18
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 11.0,
+   "scene": "S2 parallel",
+   "contrast": 7.18
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 11.25,
+   "scene": "S2 parallel",
+   "contrast": 7.18
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 11.5,
+   "scene": "S2 parallel",
+   "contrast": 7.18
+  },
+  {
+   "passed": false,
+   "quality_score": 85.0,
+   "violations": [
+    "Low contrast text patch at (86, 219, 351, 250): std=15.6 < 20.0"
+   ],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 11.75,
+   "scene": "S3 front",
+   "contrast": 9.69
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 12.0,
+   "scene": "S3 front",
+   "contrast": 9.69
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 12.25,
+   "scene": "S3 front",
+   "contrast": 7.69
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 12.5,
+   "scene": "S3 front",
+   "contrast": 7.99
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 12.75,
+   "scene": "S3 front",
+   "contrast": 7.99
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 13.0,
+   "scene": "S3 front",
+   "contrast": 7.99
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 13.25,
+   "scene": "S3 front",
+   "contrast": 7.73
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 13.5,
+   "scene": "S3 front",
+   "contrast": 99.0
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 13.75,
+   "scene": "S3 front",
+   "contrast": 7.96
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 14.0,
+   "scene": "S3 front",
+   "contrast": 7.96
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 14.25,
+   "scene": "S3 front",
+   "contrast": 7.7
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 14.5,
+   "scene": "S3 front",
+   "contrast": 7.7
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 14.75,
+   "scene": "S3 front",
+   "contrast": 7.7
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 15.0,
+   "scene": "S3 front",
+   "contrast": 7.46
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 15.25,
+   "scene": "S3 front",
+   "contrast": 7.46
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 15.5,
+   "scene": "S3 front",
+   "contrast": 7.7
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 15.75,
+   "scene": "S3 front",
+   "contrast": 7.7
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 4,
+   "t": 16.0,
+   "scene": "S4 macarthur",
+   "contrast": 9.53
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 4,
+   "t": 16.25,
+   "scene": "S4 macarthur",
+   "contrast": 7.16
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 6,
+   "t": 16.5,
+   "scene": "S4 macarthur",
+   "contrast": 9.93
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 6,
+   "t": 16.75,
+   "scene": "S4 macarthur",
+   "contrast": 7.23
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 6,
+   "t": 17.0,
+   "scene": "S4 macarthur",
+   "contrast": 6.62
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 6,
+   "t": 17.25,
+   "scene": "S4 macarthur",
+   "contrast": 6.42
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 6,
+   "t": 17.5,
+   "scene": "S4 macarthur",
+   "contrast": 6.42
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 6,
+   "t": 17.75,
+   "scene": "S4 macarthur",
+   "contrast": 6.42
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 5,
+   "t": 18.0,
+   "scene": "S4 macarthur",
+   "contrast": 6.42
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 5,
+   "t": 18.25,
+   "scene": "S4 macarthur",
+   "contrast": 6.42
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 5,
+   "t": 18.5,
+   "scene": "S4 macarthur",
+   "contrast": 6.24
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 5,
+   "t": 18.75,
+   "scene": "S4 macarthur",
+   "contrast": 6.24
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 5,
+   "t": 19.0,
+   "scene": "S4 macarthur",
+   "contrast": 6.24
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 5,
+   "t": 19.25,
+   "scene": "S4 macarthur",
+   "contrast": 6.06
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 5,
+   "t": 19.5,
+   "scene": "S4 macarthur",
+   "contrast": 6.06
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 5,
+   "t": 19.75,
+   "scene": "S4 macarthur",
+   "contrast": 6.06
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 5,
+   "t": 20.0,
+   "scene": "S4 macarthur",
+   "contrast": 6.06
+  },
+  {
+   "passed": false,
+   "quality_score": 85.0,
+   "violations": [
+    "Low contrast text patch at (405, 1284, 675, 1311): std=19.4 < 20.0"
+   ],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 20.25,
+   "scene": "S5 pusan",
+   "contrast": 99.0
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 20.5,
+   "scene": "S5 pusan",
+   "contrast": 10.98
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 20.75,
+   "scene": "S5 pusan",
+   "contrast": 10.98
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 21.0,
+   "scene": "S5 pusan",
+   "contrast": 10.98
+  },
+  {
+   "passed": false,
+   "quality_score": 55.0,
+   "violations": [
+    "Low contrast text patch at (396, 1414, 460, 1457): std=17.1 < 20.0",
+    "Low contrast text patch at (470, 1414, 633, 1457): std=17.6 < 20.0",
+    "Low contrast text patch at (642, 1421, 680, 1457): std=17.4 < 20.0"
+   ],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 21.25,
+   "scene": "S5 pusan",
+   "contrast": 11.16
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 21.5,
+   "scene": "S5 pusan",
+   "contrast": 10.58
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 21.75,
+   "scene": "S5 pusan",
+   "contrast": 10.58
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 5,
+   "t": 22.0,
+   "scene": "S5 pusan",
+   "contrast": 10.98
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 22.25,
+   "scene": "S5 pusan",
+   "contrast": 10.45
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 22.5,
+   "scene": "S5 pusan",
+   "contrast": 10.45
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 22.75,
+   "scene": "S5 pusan",
+   "contrast": 10.45
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 23.0,
+   "scene": "S5 pusan",
+   "contrast": 10.45
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 23.25,
+   "scene": "S5 pusan",
+   "contrast": 10.45
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 23.5,
+   "scene": "S5 pusan",
+   "contrast": 10.45
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 23.75,
+   "scene": "S5 pusan",
+   "contrast": 10.45
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 24.0,
+   "scene": "S5 pusan",
+   "contrast": 10.45
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 24.25,
+   "scene": "S5 pusan",
+   "contrast": 10.45
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 24.5,
+   "scene": "S5 pusan",
+   "contrast": 10.45
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 24.75,
+   "scene": "S5 pusan",
+   "contrast": 10.45
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 25.0,
+   "scene": "S5 pusan",
+   "contrast": 10.45
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 6,
+   "t": 25.25,
+   "scene": "S5 pusan",
+   "contrast": 10.45
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 3,
+   "t": 25.5,
+   "scene": "S6 ships",
+   "contrast": 99.0
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 3,
+   "t": 25.75,
+   "scene": "S6 ships",
+   "contrast": 8.93
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 6,
+   "t": 26.0,
+   "scene": "S6 ships",
+   "contrast": 8.93
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 6,
+   "t": 26.25,
+   "scene": "S6 ships",
+   "contrast": 8.93
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 6,
+   "t": 26.5,
+   "scene": "S6 ships",
+   "contrast": 8.93
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 6,
+   "t": 26.75,
+   "scene": "S6 ships",
+   "contrast": 8.93
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 6,
+   "t": 27.0,
+   "scene": "S6 ships",
+   "contrast": 7.32
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 6,
+   "t": 27.25,
+   "scene": "S6 ships",
+   "contrast": 7.32
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 6,
+   "t": 27.5,
+   "scene": "S6 ships",
+   "contrast": 7.32
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 6,
+   "t": 27.75,
+   "scene": "S6 ships",
+   "contrast": 7.32
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 6,
+   "t": 28.0,
+   "scene": "S6 ships",
+   "contrast": 7.55
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 6,
+   "t": 28.25,
+   "scene": "S6 ships",
+   "contrast": 7.55
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 5,
+   "t": 28.5,
+   "scene": "S6 ships",
+   "contrast": 7.68
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 5,
+   "t": 28.75,
+   "scene": "S6 ships",
+   "contrast": 7.68
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 5,
+   "t": 29.0,
+   "scene": "S6 ships",
+   "contrast": 7.68
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 5,
+   "t": 29.25,
+   "scene": "S6 ships",
+   "contrast": 7.68
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 5,
+   "t": 29.5,
+   "scene": "S6 ships",
+   "contrast": 7.68
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 5,
+   "t": 29.75,
+   "scene": "S6 ships",
+   "contrast": 7.68
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 5,
+   "t": 30.0,
+   "scene": "S6 ships",
+   "contrast": 7.68
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 5,
+   "t": 30.25,
+   "scene": "S6 ships",
+   "contrast": 7.99
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 5,
+   "t": 30.5,
+   "scene": "S6 ships",
+   "contrast": 7.91
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 5,
+   "t": 30.75,
+   "scene": "S6 ships",
+   "contrast": 7.99
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 5,
+   "t": 31.0,
+   "scene": "S7 wolmido",
+   "contrast": 99.0
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 5,
+   "t": 31.25,
+   "scene": "S7 wolmido",
+   "contrast": 7.68
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 5,
+   "t": 31.5,
+   "scene": "S7 wolmido",
+   "contrast": 7.68
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 6,
+   "t": 31.75,
+   "scene": "S7 wolmido",
+   "contrast": 7.68
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 6,
+   "t": 32.0,
+   "scene": "S7 wolmido",
+   "contrast": 7.68
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 6,
+   "t": 32.25,
+   "scene": "S7 wolmido",
+   "contrast": 6.88
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 6,
+   "t": 32.5,
+   "scene": "S7 wolmido",
+   "contrast": 8.34
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 6,
+   "t": 32.75,
+   "scene": "S7 wolmido",
+   "contrast": 7.55
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 6,
+   "t": 33.0,
+   "scene": "S7 wolmido",
+   "contrast": 7.32
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 5,
+   "t": 33.25,
+   "scene": "S7 wolmido",
+   "contrast": 5.88
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 5,
+   "t": 33.5,
+   "scene": "S7 wolmido",
+   "contrast": 5.74
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 5,
+   "t": 33.75,
+   "scene": "S7 wolmido",
+   "contrast": 5.48
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 5,
+   "t": 34.0,
+   "scene": "S7 wolmido",
+   "contrast": 5.74
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 5,
+   "t": 34.25,
+   "scene": "S7 wolmido",
+   "contrast": 5.61
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 5,
+   "t": 34.5,
+   "scene": "S7 wolmido",
+   "contrast": 5.48
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 5,
+   "t": 34.75,
+   "scene": "S7 wolmido",
+   "contrast": 5.48
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 2,
+   "t": 35.0,
+   "scene": "S8 tide",
+   "contrast": 99.0
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 3,
+   "t": 35.25,
+   "scene": "S8 tide",
+   "contrast": 9.65
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 7,
+   "t": 35.5,
+   "scene": "S8 tide",
+   "contrast": 10.05
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 7,
+   "t": 35.75,
+   "scene": "S8 tide",
+   "contrast": 5.29
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 7,
+   "t": 36.0,
+   "scene": "S8 tide",
+   "contrast": 7.4
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 7,
+   "t": 36.25,
+   "scene": "S8 tide",
+   "contrast": 7.4
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 7,
+   "t": 36.5,
+   "scene": "S8 tide",
+   "contrast": 7.15
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 7,
+   "t": 36.75,
+   "scene": "S8 tide",
+   "contrast": 7.15
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 7,
+   "t": 37.0,
+   "scene": "S8 tide",
+   "contrast": 7.15
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 7,
+   "t": 37.25,
+   "scene": "S8 tide",
+   "contrast": 6.92
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 7,
+   "t": 37.5,
+   "scene": "S8 tide",
+   "contrast": 6.92
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 7,
+   "t": 37.75,
+   "scene": "S8 tide",
+   "contrast": 6.7
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 7,
+   "t": 38.0,
+   "scene": "S8 tide",
+   "contrast": 6.7
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 7,
+   "t": 38.25,
+   "scene": "S8 tide",
+   "contrast": 6.7
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 7,
+   "t": 38.5,
+   "scene": "S8 tide",
+   "contrast": 6.7
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 7,
+   "t": 38.75,
+   "scene": "S8 tide",
+   "contrast": 6.7
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 7,
+   "t": 39.0,
+   "scene": "S8 tide",
+   "contrast": 6.7
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 7,
+   "t": 39.25,
+   "scene": "S8 tide",
+   "contrast": 6.7
+  },
+  {
+   "passed": false,
+   "quality_score": 85.0,
+   "violations": [
+    "Low contrast text patch at (267, 1412, 812, 1470): std=11.8 < 20.0"
+   ],
+   "props_count": 0,
+   "text_count": 1,
+   "t": 39.5,
+   "scene": "S9 landing",
+   "contrast": 99.0
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 1,
+   "t": 39.75,
+   "scene": "S9 landing",
+   "contrast": 8.93
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 1,
+   "t": 40.0,
+   "scene": "S9 landing",
+   "contrast": 8.93
+  },
+  {
+   "passed": false,
+   "quality_score": 70.0,
+   "violations": [
+    "Low contrast text patch at (688, 289, 1001, 343): std=14.2 < 20.0",
+    "Low contrast text patch at (756, 356, 1001, 390): std=12.6 < 20.0"
+   ],
+   "props_count": 1,
+   "text_count": 3,
+   "t": 40.25,
+   "scene": "S9 landing",
+   "contrast": 8.93
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 3,
+   "t": 40.5,
+   "scene": "S9 landing",
+   "contrast": 8.93
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 3,
+   "t": 40.75,
+   "scene": "S9 landing",
+   "contrast": 8.93
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 3,
+   "t": 41.0,
+   "scene": "S9 landing",
+   "contrast": 8.93
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 3,
+   "t": 41.25,
+   "scene": "S9 landing",
+   "contrast": 8.6
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 3,
+   "t": 41.5,
+   "scene": "S9 landing",
+   "contrast": 8.6
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 3,
+   "t": 41.75,
+   "scene": "S9 landing",
+   "contrast": 8.6
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 3,
+   "t": 42.0,
+   "scene": "S9 landing",
+   "contrast": 8.6
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 6,
+   "t": 42.25,
+   "scene": "S9 landing",
+   "contrast": 8.2
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 6,
+   "t": 42.5,
+   "scene": "S9 landing",
+   "contrast": 7.67
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 6,
+   "t": 42.75,
+   "scene": "S9 landing",
+   "contrast": 7.43
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 6,
+   "t": 43.0,
+   "scene": "S9 landing",
+   "contrast": 7.2
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 6,
+   "t": 43.25,
+   "scene": "S9 landing",
+   "contrast": 7.2
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 6,
+   "t": 43.5,
+   "scene": "S9 landing",
+   "contrast": 7.2
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 6,
+   "t": 43.75,
+   "scene": "S9 landing",
+   "contrast": 6.99
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 6,
+   "t": 44.0,
+   "scene": "S9 landing",
+   "contrast": 6.99
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 6,
+   "t": 44.25,
+   "scene": "S9 landing",
+   "contrast": 6.78
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 44.5,
+   "scene": "S10 reversal",
+   "contrast": 99.0
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 44.75,
+   "scene": "S10 reversal",
+   "contrast": 5.46
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 4,
+   "t": 45.0,
+   "scene": "S10 reversal",
+   "contrast": 5.46
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 4,
+   "t": 45.25,
+   "scene": "S10 reversal",
+   "contrast": 5.46
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 4,
+   "t": 45.5,
+   "scene": "S10 reversal",
+   "contrast": 5.46
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 4,
+   "t": 45.75,
+   "scene": "S10 reversal",
+   "contrast": 8.68
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 4,
+   "t": 46.0,
+   "scene": "S10 reversal",
+   "contrast": 9.69
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 4,
+   "t": 46.25,
+   "scene": "S10 reversal",
+   "contrast": 7.55
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 4,
+   "t": 46.5,
+   "scene": "S10 reversal",
+   "contrast": 7.32
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 4,
+   "t": 46.75,
+   "scene": "S10 reversal",
+   "contrast": 7.1
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 4,
+   "t": 47.0,
+   "scene": "S10 reversal",
+   "contrast": 7.1
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 4,
+   "t": 47.25,
+   "scene": "S10 reversal",
+   "contrast": 7.49
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 4,
+   "t": 47.5,
+   "scene": "S10 reversal",
+   "contrast": 7.1
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 4,
+   "t": 47.75,
+   "scene": "S10 reversal",
+   "contrast": 7.32
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 2,
+   "text_count": 4,
+   "t": 48.0,
+   "scene": "S10 reversal",
+   "contrast": 7.32
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 6,
+   "t": 48.25,
+   "scene": "S11 seoul",
+   "contrast": 99.0
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 6,
+   "t": 48.5,
+   "scene": "S11 seoul",
+   "contrast": 4.27
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 7,
+   "t": 48.75,
+   "scene": "S11 seoul",
+   "contrast": 4.61
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 7,
+   "t": 49.0,
+   "scene": "S11 seoul",
+   "contrast": 4.61
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 8,
+   "t": 49.25,
+   "scene": "S11 seoul",
+   "contrast": 4.7
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 7,
+   "t": 49.5,
+   "scene": "S11 seoul",
+   "contrast": 4.83
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 8,
+   "t": 49.75,
+   "scene": "S11 seoul",
+   "contrast": 4.34
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 8,
+   "t": 50.0,
+   "scene": "S11 seoul",
+   "contrast": 4.61
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 8,
+   "t": 50.25,
+   "scene": "S11 seoul",
+   "contrast": 4.36
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 8,
+   "t": 50.5,
+   "scene": "S11 seoul",
+   "contrast": 4.36
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 8,
+   "t": 50.75,
+   "scene": "S11 seoul",
+   "contrast": 4.32
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 8,
+   "t": 51.0,
+   "scene": "S11 seoul",
+   "contrast": 3.97
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 8,
+   "t": 51.25,
+   "scene": "S11 seoul",
+   "contrast": 4.21
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 8,
+   "t": 51.5,
+   "scene": "S11 seoul",
+   "contrast": 4.21
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 8,
+   "t": 51.75,
+   "scene": "S11 seoul",
+   "contrast": 4.28
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 8,
+   "t": 52.0,
+   "scene": "S11 seoul",
+   "contrast": 4.21
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 8,
+   "t": 52.25,
+   "scene": "S11 seoul",
+   "contrast": 4.21
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 1,
+   "text_count": 8,
+   "t": 52.5,
+   "scene": "S11 seoul",
+   "contrast": 4.21
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 0,
+   "t": 52.75,
+   "scene": "S12 outro",
+   "contrast": 99.0
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 0,
+   "t": 53.0,
+   "scene": "S12 outro",
+   "contrast": 99.0
+  },
+  {
+   "passed": false,
+   "quality_score": 55.0,
+   "violations": [
+    "Low contrast text patch at (348, 1390, 731, 1432): std=7.4 < 20.0",
+    "Low contrast text patch at (253, 1458, 826, 1548): std=6.8 < 20.0",
+    "Low contrast text patch at (249, 1613, 831, 1640): std=5.6 < 20.0"
+   ],
+   "props_count": 0,
+   "text_count": 3,
+   "t": 53.25,
+   "scene": "S12 outro",
+   "contrast": 99.0
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 3,
+   "t": 53.5,
+   "scene": "S12 outro",
+   "contrast": 99.0
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 3,
+   "t": 53.75,
+   "scene": "S12 outro",
+   "contrast": 99.0
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 3,
+   "t": 54.0,
+   "scene": "S12 outro",
+   "contrast": 11.43
+  },
+  {
+   "passed": false,
+   "quality_score": 85.0,
+   "violations": [
+    "Low contrast text patch at (396, 1698, 684, 1735): std=11.9 < 20.0"
+   ],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 54.25,
+   "scene": "S12 outro",
+   "contrast": 11.43
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 54.5,
+   "scene": "S12 outro",
+   "contrast": 10.88
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 54.75,
+   "scene": "S12 outro",
+   "contrast": 10.88
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 55.0,
+   "scene": "S12 outro",
+   "contrast": 10.88
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 55.25,
+   "scene": "S12 outro",
+   "contrast": 11.43
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 55.5,
+   "scene": "S12 outro",
+   "contrast": 11.43
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 55.75,
+   "scene": "S12 outro",
+   "contrast": 11.43
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 56.0,
+   "scene": "S12 outro",
+   "contrast": 11.43
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 56.25,
+   "scene": "S12 outro",
+   "contrast": 11.43
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 56.5,
+   "scene": "S12 outro",
+   "contrast": 11.43
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 56.75,
+   "scene": "S12 outro",
+   "contrast": 11.43
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 57.0,
+   "scene": "S12 outro",
+   "contrast": 11.43
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 57.25,
+   "scene": "S12 outro",
+   "contrast": 11.43
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 57.5,
+   "scene": "S12 outro",
+   "contrast": 11.43
+  },
+  {
+   "passed": true,
+   "quality_score": 100.0,
+   "violations": [],
+   "props_count": 0,
+   "text_count": 4,
+   "t": 57.75,
+   "scene": "S12 outro",
+   "contrast": 11.43
+  }
+ ]
+}
