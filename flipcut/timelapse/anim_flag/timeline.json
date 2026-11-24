@@ -1,0 +1,78 @@
+{
+ "duration": 28.0,
+ "fps": 30,
+ "acts": [
+  {
+   "year": 1795,
+   "t0": 0.0,
+   "t1": 6.0,
+   "kicker": "THIRD PARTITION",
+   "sub": "Poland is erased from the map"
+  },
+  {
+   "year": 1918,
+   "t0": 9.4,
+   "t1": 13.2,
+   "kicker": "INDEPENDENCE",
+   "sub": "123 years later, it returns"
+  },
+  {
+   "year": 1939,
+   "t0": 16.8,
+   "t1": 20.8,
+   "kicker": "INVADED AND DIVIDED",
+   "sub": "Germany and the USSR divide it"
+  },
+  {
+   "year": 1945,
+   "t0": 24.2,
+   "t1": 28.0,
+   "kicker": "NEW BORDERS",
+   "sub": "The border moves west"
+  }
+ ],
+ "trans": [
+  {
+   "t0": 6.0,
+   "t1": 9.4,
+   "a": 1795,
+   "b": 1918,
+   "kind": "radial",
+   "band": 0.6,
+   "pmax": 1.55
+  },
+  {
+   "t0": 13.2,
+   "t1": 16.8,
+   "a": 1918,
+   "b": 1939,
+   "kind": "twofront",
+   "band": 0.5,
+   "pmax": 1.5
+  },
+  {
+   "t0": 20.8,
+   "t1": 24.2,
+   "a": 1939,
+   "b": 1945,
+   "kind": "west",
+   "band": 0.6,
+   "pmax": 1.55
+  }
+ ],
+ "relief": {
+  "multiply": 0.2,
+  "dark_wash": 0.1,
+  "blur_px": 9.0
+ },
+ "camera": {
+  "lon0": 13.0,
+  "lon1": 29.0,
+  "lat_top": 60.5,
+  "lat_bottom": 43.22,
+  "px": [
+   1620,
+   2880
+  ]
+ }
+}
