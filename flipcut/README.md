@@ -84,8 +84,8 @@ python3 render_hybrid.py <json> --out x.mp4 --allow-vignette   # 컷인 잠금 �
 
 ## 이 스냅샷에서 뺀 것 (사용자 지시: 50MB 초과·미디어 렌더·캐시·tmp만 제외)
 
-- 미디어 렌더: `*.mp4 *.wav *.mp3` 977개 (컷별 TTS·인코드 산출물) — 소스에서 재생성 가능.
-- `out_*` / `week` / `verify_week` / `tmp` 안의 프레임 PNG 1,327장 (렌더 프레임 덤프).
+- 미디어 렌더: `*.mp4 *.wav *.mp3` 924개 (컷별 TTS·인코드 산출물) — 소스에서 재생성 가능.
+- `out_*` / `week` / `verify_week` / `tmp` 안의 프레임 PNG·JPG 979장 (렌더 프레임 덤프).
   같은 폴더의 `qc_report.json`·시트 메타·로그는 포함했다.
 - `__pycache__`, `*.pyc`, `*.bak*` 백업 4개.
 - 50MB 초과 2건: `timelapse/data/cliopatria/cliopatria_polities_only_v021.geojson` (172.9MB),
