@@ -38,6 +38,10 @@ flipcut/
     ggt_1to1/                    GGT 1:1 비교 작업 JSON·로그 (프레임 PNG 제외)
     fb_lite/                     프랑스-브라질 Lite 제작 작업분 (코드·스토리 JSON)
     ggt_v2/                      v2core 로컬 작업분 (코드·JSON)
+  legacy/                       2026-11-13~14 초기 작업 공간 (코드·에셋·정지 스틸)
+    geoglobe/ geoglobe2/ geoglobe3/   GGT 레퍼런스 추출과 첫 문법 시도
+    incheon/ incheon_80s/            인천 80초 편 반려 전 작업분
+    stills/ stills_check/ stills_polish/ mapunites/ sheets/   스틸·유닛 시트
 ```
 
 ## 실행
@@ -83,6 +87,8 @@ python3 render_hybrid.py <json> --out x.mp4 --allow-vignette   # 컷인 잠금 �
 그레인·블룸·비네트 범위 / −14.0 LUFS·−1.0 dBTP.
 
 ## 이 스냅샷에서 뺀 것 (사용자 지시: 50MB 초과·미디어 렌더·캐시·tmp만 제외)
+
+- `legacy/*/out/`·`frames/` 렌더·프레임 덤프 — 같은 작업 공간의 코드·`assets/`·정지 스틸은 포함.
 
 - 미디어 렌더: `*.mp4 *.wav *.mp3` 924개 (컷별 TTS·인코드 산출물) — 소스에서 재생성 가능.
 - `out_*` / `week` / `verify_week` / `tmp` 안의 프레임 PNG·JPG 979장 (렌더 프레임 덤프).
