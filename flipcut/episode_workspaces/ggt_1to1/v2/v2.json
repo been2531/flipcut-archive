@@ -1,0 +1,489 @@
+{
+ "mode": "v2",
+ "times": [
+  {
+   "t": 0.2,
+   "cut": 1,
+   "local": 0.2,
+   "file": "/workspace/work/_ggt1to1/v2/t_00.20.png",
+   "bad": [],
+   "below": [],
+   "sub": [
+    165.6,
+    1242.0,
+    914.4,
+    1308.0
+   ],
+   "bottom_delta": 0,
+   "frame": {
+    "water_frac": 0.175,
+    "sea_luma": 0.142,
+    "land_luma": 0.475,
+    "sep": 0.333,
+    "sea_rgb": [
+     11,
+     44,
+     60
+    ],
+    "sea_hex": "#0B2C3C",
+    "sea_dist": 23.8,
+    "clip_hi": 0.00424,
+    "clip_lo": 0.0,
+    "sat": 0.1348
+   },
+   "secs": 16.2
+  },
+  {
+   "t": 1.2,
+   "cut": 1,
+   "local": 1.2,
+   "file": "/workspace/work/_ggt1to1/v2/t_01.20.png",
+   "bad": [],
+   "below": [],
+   "sub": [
+    165.6,
+    1242.0,
+    914.4,
+    1308.0
+   ],
+   "bottom_delta": 0,
+   "frame": {
+    "water_frac": 0.183,
+    "sea_luma": 0.129,
+    "land_luma": 0.479,
+    "sep": 0.35,
+    "sea_rgb": [
+     10,
+     40,
+     55
+    ],
+    "sea_hex": "#0A2837",
+    "sea_dist": 29.6,
+    "clip_hi": 0.00447,
+    "clip_lo": 1e-05,
+    "sat": 0.1361
+   },
+   "secs": 2.5
+  },
+  {
+   "t": 2.6,
+   "cut": 1,
+   "local": 2.6,
+   "file": "/workspace/work/_ggt1to1/v2/t_02.60.png",
+   "bad": [],
+   "below": [],
+   "sub": [
+    165.6,
+    1242.0,
+    914.4,
+    1308.0
+   ],
+   "bottom_delta": 0,
+   "frame": {
+    "water_frac": 0.159,
+    "sea_luma": 0.138,
+    "land_luma": 0.481,
+    "sep": 0.343,
+    "sea_rgb": [
+     11,
+     43,
+     58
+    ],
+    "sea_hex": "#0B2B3A",
+    "sea_dist": 25.9,
+    "clip_hi": 0.00273,
+    "clip_lo": 1e-05,
+    "sat": 0.1417
+   },
+   "secs": 2.3
+  },
+  {
+   "t": 7.5,
+   "cut": 2,
+   "local": 1.0,
+   "file": "/workspace/work/_ggt1to1/v2/t_07.50.png",
+   "bad": [],
+   "below": [],
+   "sub": [
+    95.8,
+    1242.0,
+    984.2,
+    1308.0
+   ],
+   "bottom_delta": 0,
+   "frame": {
+    "water_frac": 0.289,
+    "sea_luma": 0.146,
+    "land_luma": 0.534,
+    "sep": 0.388,
+    "sea_rgb": [
+     12,
+     46,
+     62
+    ],
+    "sea_hex": "#0C2E3E",
+    "sea_dist": 22.3,
+    "clip_hi": 0.00114,
+    "clip_lo": 0.0,
+    "sat": 0.1321
+   },
+   "secs": 13.4
+  },
+  {
+   "t": 16.0,
+   "cut": 3,
+   "local": 2.6,
+   "file": "/workspace/work/_ggt1to1/v2/t_16.00.png",
+   "bad": [],
+   "below": [],
+   "sub": [
+    78.7,
+    1242.0,
+    1001.3,
+    1308.0
+   ],
+   "bottom_delta": 0,
+   "frame": {
+    "water_frac": 0.309,
+    "sea_luma": 0.146,
+    "land_luma": 0.542,
+    "sep": 0.396,
+    "sea_rgb": [
+     12,
+     46,
+     61
+    ],
+    "sea_hex": "#0C2E3D",
+    "sea_dist": 22.5,
+    "clip_hi": 0.00244,
+    "clip_lo": 1e-05,
+    "sat": 0.1359
+   },
+   "secs": 15.3
+  }
+ ],
+ "ggt_qc": {
+  "cuts": [
+   {
+    "n": 1,
+    "sub_size": 66.0,
+    "sub_top": 1246.0,
+    "sub_bottom": 1308.0,
+    "sub_w": 728.8,
+    "sub_words_max": 4,
+    "chunks": 6,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 59334,
+    "units": 1,
+    "units_drawn": 1
+   },
+   {
+    "n": 2,
+    "sub_size": 66.0,
+    "sub_top": 1246.0,
+    "sub_bottom": 1308.0,
+    "sub_w": 868.4,
+    "sub_words_max": 3,
+    "chunks": 6,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 52921,
+    "units": 1,
+    "units_drawn": 1
+   },
+   {
+    "n": 3,
+    "sub_size": 66.0,
+    "sub_top": 1246.0,
+    "sub_bottom": 1308.0,
+    "sub_w": 902.5,
+    "sub_words_max": 4,
+    "chunks": 5,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 62490,
+    "units": 1,
+    "units_drawn": 1
+   },
+   {
+    "n": 4,
+    "sub_size": 66.0,
+    "sub_top": 1246.0,
+    "sub_bottom": 1308.0,
+    "sub_w": 751.6,
+    "sub_words_max": 4,
+    "chunks": 5,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 73027,
+    "units": 1,
+    "units_drawn": 1
+   },
+   {
+    "n": 5,
+    "sub_size": 66.0,
+    "sub_top": 1246.0,
+    "sub_bottom": 1308.0,
+    "sub_w": 834.9,
+    "sub_words_max": 4,
+    "chunks": 5,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 70320,
+    "units": 1,
+    "units_drawn": 1
+   },
+   {
+    "n": 6,
+    "sub_size": 66.0,
+    "sub_top": 1246.0,
+    "sub_bottom": 1308.0,
+    "sub_w": 657.8,
+    "sub_words_max": 3,
+    "chunks": 7,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 73027,
+    "units": 1,
+    "units_drawn": 1
+   },
+   {
+    "n": 7,
+    "sub_size": 66.0,
+    "sub_top": 1246.0,
+    "sub_bottom": 1308.0,
+    "sub_w": 785.5,
+    "sub_words_max": 4,
+    "chunks": 6,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 48382,
+    "units": 1,
+    "units_drawn": 1
+   },
+   {
+    "n": 8,
+    "sub_size": 66.0,
+    "sub_top": 1246.0,
+    "sub_bottom": 1308.0,
+    "sub_w": 746.0,
+    "sub_words_max": 4,
+    "chunks": 5,
+    "sub_overlap_frames": 0,
+    "header_ink_px": 64111,
+    "units": 1,
+    "units_drawn": 1
+   }
+  ],
+  "frames_checked": 1653,
+  "sub_overlap_frames": 0,
+  "sub_size_set": [
+   66.0
+  ],
+  "sub_top_set": [
+   1246.0
+  ],
+  "sub_w_max": 902.5,
+  "header_ink_px": 503612,
+  "units_declared": 8,
+  "units_drawn": 8,
+  "pass_size": false,
+  "pass_top": false,
+  "pass_overlap": true,
+  "pass_header": false
+ },
+ "plate_stats": {
+  "1": {
+   "raw": {
+    "water_frac": 0.199,
+    "sea_luma": 0.27,
+    "land_luma": 0.529,
+    "sep": 0.259,
+    "sea_rgb": [
+     44,
+     75,
+     107
+    ],
+    "sea_hex": "#2C4B6B",
+    "sea_dist": 55.6,
+    "clip_hi": 0.0,
+    "clip_lo": 0.0,
+    "sat": 0.1484
+   },
+   "graded": {
+    "water_frac": 0.2,
+    "sea_luma": 0.198,
+    "land_luma": 0.526,
+    "sep": 0.328,
+    "sea_rgb": [
+     14,
+     63,
+     86
+    ],
+    "sea_hex": "#0E3F56",
+    "sea_dist": 17.6,
+    "clip_hi": 0.0,
+    "clip_lo": 0.0,
+    "sat": 0.158
+   },
+   "territory": {
+    "present": true,
+    "count": 3,
+    "items": [
+     {
+      "role": "empire",
+      "polity": "Neo-Assyrian Empire",
+      "fill_frac": 0.1059,
+      "rings": 2,
+      "pts": 107,
+      "fill_hex": "#E85434",
+      "line_hex": "#FF9260"
+     },
+     {
+      "role": "israel",
+      "polity": "Kingdom of Israel",
+      "fill_frac": 0.0028,
+      "rings": 1,
+      "pts": 31,
+      "fill_hex": "#FFC654",
+      "line_hex": "#FFE898"
+     },
+     {
+      "role": "judah",
+      "polity": "Kingdom of Judah",
+      "fill_frac": 0.0009,
+      "rings": 1,
+      "pts": 21,
+      "fill_hex": "#2ECEE8",
+      "line_hex": "#92F0FC"
+     }
+    ],
+    "fill_frac": 0.1096,
+    "area_km2": 497482
+   }
+  },
+  "2": {
+   "raw": {
+    "water_frac": 0.313,
+    "sea_luma": 0.276,
+    "land_luma": 0.582,
+    "sep": 0.306,
+    "sea_rgb": [
+     44,
+     78,
+     110
+    ],
+    "sea_hex": "#2C4E6E",
+    "sea_dist": 59.4,
+    "clip_hi": 0.0,
+    "clip_lo": 0.0,
+    "sat": 0.1719
+   },
+   "graded": {
+    "water_frac": 0.316,
+    "sea_luma": 0.2,
+    "land_luma": 0.582,
+    "sep": 0.382,
+    "sea_rgb": [
+     14,
+     64,
+     89
+    ],
+    "sea_hex": "#0E4059",
+    "sea_dist": 19.4,
+    "clip_hi": 0.0,
+    "clip_lo": 0.0,
+    "sat": 0.1775
+   },
+   "territory": {
+    "present": true,
+    "count": 2,
+    "items": [
+     {
+      "role": "empire",
+      "polity": "Neo-Assyrian Empire",
+      "fill_frac": 0.0589,
+      "rings": 2,
+      "pts": 107,
+      "fill_hex": "#E85434",
+      "line_hex": "#FF9260"
+     },
+     {
+      "role": "judah",
+      "polity": "Kingdom of Judah",
+      "fill_frac": 0.0128,
+      "rings": 1,
+      "pts": 21,
+      "fill_hex": "#2ECEE8",
+      "line_hex": "#92F0FC"
+     }
+    ],
+    "fill_frac": 0.0717,
+    "area_km2": 484067
+   }
+  },
+  "3": {
+   "raw": {
+    "water_frac": 0.336,
+    "sea_luma": 0.277,
+    "land_luma": 0.584,
+    "sep": 0.307,
+    "sea_rgb": [
+     44,
+     78,
+     111
+    ],
+    "sea_hex": "#2C4E6F",
+    "sea_dist": 60.0,
+    "clip_hi": 0.0,
+    "clip_lo": 0.0,
+    "sat": 0.175
+   },
+   "graded": {
+    "water_frac": 0.338,
+    "sea_luma": 0.2,
+    "land_luma": 0.585,
+    "sep": 0.385,
+    "sea_rgb": [
+     14,
+     64,
+     89
+    ],
+    "sea_hex": "#0E4059",
+    "sea_dist": 19.5,
+    "clip_hi": 0.0,
+    "clip_lo": 0.0,
+    "sat": 0.1798
+   },
+   "territory": {
+    "present": true,
+    "count": 3,
+    "items": [
+     {
+      "role": "empire",
+      "polity": "Neo-Assyrian Empire",
+      "fill_frac": 0.0494,
+      "rings": 2,
+      "pts": 107,
+      "fill_hex": "#E85434",
+      "line_hex": "#FF9260"
+     },
+     {
+      "role": "judah",
+      "polity": "Kingdom of Judah",
+      "fill_frac": 0.0128,
+      "rings": 1,
+      "pts": 21,
+      "fill_hex": "#2ECEE8",
+      "line_hex": "#92F0FC"
+     },
+     {
+      "role": "rival",
+      "polity": "Philistia",
+      "fill_frac": 0.0099,
+      "rings": 1,
+      "pts": 26,
+      "fill_hex": "#B2A898",
+      "line_hex": "#E2DAC8"
+     }
+    ],
+    "fill_frac": 0.0721,
+    "area_km2": 487358
+   }
+  }
+ }
+}

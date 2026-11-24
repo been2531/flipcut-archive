@@ -1,0 +1,2275 @@
+"""Plate + layer composition for the v2 UK test (PLATE / LAYER / TYPO modules).
+
+Second pass changes (2026-11-16):
+  PLATE   the 4096->8192 world upscale is gone; every frame is served by the
+          regional plate that covers it (plate.py), graded in three explicit
+          passes (photo / sea / land) against a NE admin-0 land mask.
+  LABEL   region labels are placed by labels_v2: pole of inaccessibility first,
+          clearance-ordered candidates next, never over a coast or another box.
+  LAYER   a frame-level layout pass claims boxes in priority order, so a badge,
+          flag card or quote that appears later displaces the text it would sit
+          on, and a label that cannot be moved is dropped instead of drawn on
+          top of a device ("04.50 s" wordmark under the hex badges, "10.34 s"
+          `four` over `and Northern Ireland`).
+  INVERSE the 14.90 s plate keeps the satellite background and paints only the
+          UK cream (it used to replace the whole frame with dark navy).
+"""
+from __future__ import annotations
+
+import math
+import random
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+import gv2
+import labels_v2
+import plate as plate_mod
+from gv2 import (H, W, WHITE, badge_sprite, caption_sprite, draw_leader, face,
+                 flag_card, glyph_crown, glyph_guard, glyph_passport,
+                 glyph_swords, paste, prop_white, region_rings, text_sprite,
+                 _font_px)
+
+
+# ------------------------------------------------------------------ grade
+SEA = np.array([41, 100, 112], np.float32)
+LAND = np.array([120, 116, 70], np.float32)
+# The two tints above were measured off the UK reference. A story may carry its
+# own (`story["grade"]`) — the Darien reference's land is jungle green, and the
+# olive tint printed the Amazon khaki. Nothing else in the grade changes.
+_TINT = {"sea": SEA, "land": LAND}
+
+
+def set_grade(story):
+    g = (story or {}).get("grade") or {}
+    _TINT["sea"] = np.array(g.get("sea", SEA), np.float32)
+    _TINT["land"] = np.array(g.get("land", LAND), np.float32)
+
+
+def _lum(arr):
+    return arr[:, :, 0] * 0.299 + arr[:, :, 1] * 0.587 + arr[:, :, 2] * 0.114
+
+
+def _stretch(v, lo=8, hi=92):
+    return np.clip((v - lo) / max(1e-3, hi - lo), 0.0, 1.0)
+
+
+def grade(base, land, state="sat"):
+    """Three passes: photo contrast, sea teal with bathymetry, land olive.
+
+    The reference's own measured means are the target: sea (42,95,105) with its
+    relief spanning ~60-96 luma, land (105,105,70)-ish olive holding the photo's
+    texture. Keeping the plate's luminance inside each pass is what keeps the
+    bathymetry ridges and the hill shading visible instead of flat tinting.
+    """
+    arr = np.asarray(base.convert("RGB")).astype(np.float32)
+    lum = _lum(arr)
+    # pass 1 — photographic base: contrast + saturation around the plate mean
+    m = float(np.median(lum)) or 1.0
+    out = m + (arr - m) * 1.06
+    g = out.mean(2, keepdims=True)
+    out = g + (out - g) * 1.10
+    layers = ["photo"]
+
+    if state == "flash":
+        fr = Image.new("RGBA", (W, H), (250, 249, 246, 255))
+        return fr, ["flash"]
+
+    # pass 2 — sea
+    sea_l = lum[~land]
+    slo, shi = np.percentile(sea_l, 4), np.percentile(sea_l, 96)
+    s = _stretch(lum, slo, shi)
+    # floor raised / range narrowed from the first pass: the Atlantic trench
+    # was crushing to (32,77,85) against the reference's (36,98,111)
+    sea_rgb = _TINT["sea"][None, None, :] * (0.80 + 0.40 * s)[:, :, None]
+    out[~land] = sea_rgb[~land]
+    layers.append("sea")
+
+    # pass 3 — land (olive modulated by the photo's own relief)
+    ll = lum[land]
+    lmed = float(np.median(ll)) or 1.0
+    ratio = np.clip(ll / lmed, 0.55, 1.45)[:, None]
+    land_rgb = _TINT["land"][None, :] * ratio
+    photo = out[land]
+    out[land] = photo * 0.30 + land_rgb * 0.70
+    layers.append("land")
+
+    if state == "night":
+        # The Darien reference turns the map dark for the "why is it called the
+        # most dangerous place" turn (18.3-22.8 s): the plate is still the
+        # satellite, just sunk to ~1/3 exposure with a cold cast, so the red
+        # region glow on top reads as the only light in frame.
+        out = out * 0.30 + np.array([12, 26, 34], np.float32) * 0.70
+        layers.append("night")
+
+    if state == "pastel":
+        out = out * 0.80 + np.array([236, 232, 226], np.float32) * 0.20
+        layers.append("pastel")
+    out = np.clip((out - 128) * 1.04 + 128 + np.array([4, 2, 0], np.float32), 0, 255)
+    return Image.fromarray(out.astype(np.uint8)).convert("RGBA"), layers
+
+
+_VIG = None
+
+
+def vignette():
+    global _VIG
+    if _VIG is None:
+        y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+        dx = (x - W / 2) / (W / 2)
+        dy = (y - H / 2) / (H / 2)
+        r = np.clip(np.sqrt(dx * dx + dy * dy) / 1.32, 0, 1)
+        a = (r ** 2.2) * 74
+        im = Image.fromarray(np.dstack([np.zeros_like(a), np.zeros_like(a), np.zeros_like(a), a]).astype(np.uint8))
+        _VIG = im
+    return _VIG
+
+
+def _fill_polygon(fr, pts, col, alpha, stroke=(255, 255, 255), stroke_w=2):
+    if len(pts) < 3:
+        return
+    xs = [p[0] for p in pts]
+    ys = [p[1] for p in pts]
+    pad = 26
+    x0, y0 = int(max(0, min(xs) - pad)), int(max(0, min(ys) - pad))
+    x1, y1 = int(min(W, max(xs) + pad)), int(min(H, max(ys) + pad))
+    if x1 - x0 < 3 or y1 - y0 < 3:
+        return
+    w, h = x1 - x0, y1 - y0
+    loc = [(p[0] - x0, p[1] - y0) for p in pts]
+    lay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    d.polygon([(x + 1, y + 3) for x, y in loc], fill=(0, 0, 0, 46))
+    lay = lay.filter(ImageFilter.GaussianBlur(4))
+    fr.alpha_composite(lay, (x0, y0))
+    lay2 = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d2 = ImageDraw.Draw(lay2)
+    d2.polygon(loc, fill=tuple(col) + (int(255 * alpha),))
+    fr.alpha_composite(lay2, (x0, y0))
+    d3 = ImageDraw.Draw(fr)
+    abs_pts = [(x + x0, y + y0) for x, y in loc]
+    # boundary: REF t=09.00s has a single thin white coast line and no black
+    # halo — the 2px+3 halo read as a 7px outline at 1080 and made every fill
+    # look pasted on. A crisp line is right for England and wrong for the outer
+    # Hebrides: on a 20 px island a 2 px line at alpha 228 is most of the island,
+    # and the west coast read as a string of white dots (13.51 s). Weight and
+    # alpha now follow the polygon's own size, so a small island keeps a hairline
+    # that fades into the coast it sits on.
+    span = max(max(xs) - min(xs), max(ys) - min(ys))
+    k = min(1.0, max(0.0, span / 150.0))
+    w_px = 1 if span < 70 else stroke_w
+    a_line = int(round(228 * (0.42 + 0.58 * k)))
+    hx0, hy0 = int(max(0, x0 - 8)), int(max(0, y0 - 8))
+    halo = Image.new("RGBA", (min(W, x1 + 8) - hx0, min(H, y1 + 8) - hy0), (0, 0, 0, 0))
+    ImageDraw.Draw(halo).line([(p[0] - hx0, p[1] - hy0) for p in abs_pts] +
+                              [(abs_pts[0][0] - hx0, abs_pts[0][1] - hy0)],
+                              fill=(0, 0, 0, int(round(60 * (0.35 + 0.65 * k)))),
+                              width=w_px + 1, joint="curve")
+    fr.alpha_composite(halo.filter(ImageFilter.GaussianBlur(0.9)), (hx0, hy0))
+    d3 = ImageDraw.Draw(fr)
+    d3.line(abs_pts + [abs_pts[0]], fill=stroke + (a_line,), width=w_px, joint="curve")
+
+
+def frame_plate(cam, state="sat", fills=(), t=0.0):
+    base = plate_mod.crop(cam)
+    land = plate_mod.land(cam)
+    if state == "inverse":
+        fr, layers = grade(base, land, "sat")
+        # keep the satellite plate; only the UK polygon turns cream
+        rings = region_rings("United Kingdom")
+        for ring in rings:
+            pts = [cam(x, y) for x, y in ring]
+            if max(p[0] for p in pts) < -60 or min(p[0] for p in pts) > W + 60:
+                continue
+            _fill_polygon(fr, pts, (236, 230, 216), 0.93, stroke=(255, 255, 255), stroke_w=3)
+        layers.append("inverse:uk")
+        fr.alpha_composite(vignette())
+        return fr, layers + ["vignette"]
+    fr, layers = grade(base, land, state)
+    for f in fills:
+        if t < float(f.get("a", 0)) or t > float(f.get("b", 1e9)):
+            continue
+        alpha = float(f.get("alpha", 0.78))
+        a0 = float(f.get("a", 0))
+        b0 = float(f.get("b", 1e9))
+        if t - a0 < 0.18:
+            alpha *= max(0.0, (t - a0) / 0.18)
+        # ... and out again: a region that pops off on a single frame is the same
+        # jolt as one that pops on. (Darien 5.12 s: the blue North America fill
+        # was dropped by the beat change and the frame difference jumped 2.6 ->
+        # 10.8 -> 1.8.)
+        if b0 - t < 0.18:
+            alpha *= max(0.0, (b0 - t) / 0.18)
+        rings = region_rings(f["region"])
+        col = _hex(f["col"])
+        for ring in rings:
+            pts = [cam(x, y) for x, y in ring]
+            if max(p[0] for p in pts) < -50 or min(p[0] for p in pts) > W + 50:
+                continue
+            _fill_polygon(fr, pts, col, alpha)
+        layers.append("fill:" + f["region"])
+    fr.alpha_composite(vignette())
+    layers.append("vignette")
+    return fr, layers
+
+
+def _hex(s):
+    if isinstance(s, (list, tuple)):
+        return tuple(int(v) for v in s[:3])
+    s = str(s).lstrip("#")
+    return tuple(int(s[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def subjects_of(story):
+    """The regions the episode is about — what it may paint anywhere.
+
+    Read from the story's own wordmark/display text (`United Kingdom`) and an
+    optional `subjects` list. A region that is only mentioned once (Ireland in
+    the partition beats) is **not** a subject: it has to be said or targeted in
+    the beat that paints it, then it may carry forward.
+    """
+    out = {str(s).strip() for s in (story.get("subjects") or []) if str(s).strip()}
+    for b in story.get("beats") or []:
+        for ov in b.get("overlays") or []:
+            if ov.get("kind") in ("wordmark", "display") and ov.get("text"):
+                out.add(str(ov["text"]).strip())
+    return out
+
+
+def check_fills(story):
+    """Which region fills are allowed, and which are just the neighbour.
+
+    A `plate.fills` entry is allowed when one of these holds:
+
+      0. the region is an episode subject (`subjects_of`): the story is about it,
+      1. the beat says it — the region's name is in the beat's own line, or an
+         overlay in that beat anchors to it (`region` on a label, capital or
+         numeral),
+      2. it continues a fill that was justified in an earlier beat (`a < 0` and
+         the region already justified): a plate keeps its colours between beats,
+      3. it carries an explicit `why` — on the fill, or one string for the whole
+         plate (`plate.why`) — where the author states the reason.
+
+    Anything else is a country being coloured because it sits next to the
+    subject. UK `b03_capitals` painted the whole Republic of Ireland cream while
+    the line was "each one has its own capital": the reference frame at 11.5 s
+    has Ireland in its own satellite colours, untouched.
+
+    Returns (allowed, violations); each row is (beat, region, why).
+    """
+    subjects = subjects_of(story)
+    justified = {s: "episode subject" for s in subjects}
+    allowed, bad = [], []
+    for b in story.get("beats") or []:
+        pl = b.get("plate") or {}
+        text = (b.get("say") or "").lower()
+        own = {str(ov.get("region")) for ov in (b.get("overlays") or []) if ov.get("region")}
+        for f in pl.get("fills") or []:
+            r = str(f.get("region") or "")
+            why = str(f.get("why") or pl.get("why") or "").strip()
+            if not r:
+                bad.append({"beat": b.get("id"), "region": None, "why": None,
+                            "problem": "a fill with no region"})
+                continue
+            # `Panama|Darién` is one place expressed as country + province; the
+            # line may say either half (`Darien`, `Panama`), so both are tested.
+            names = {r} | {x.strip() for x in r.split("|") if x.strip()}
+            said = any(x.lower() in text for x in names)
+            if r in subjects:
+                allowed.append((b.get("id"), r, "episode subject"))
+            elif why:
+                justified.setdefault(r, b.get("id"))
+                allowed.append((b.get("id"), r, "why: " + why))
+            elif said:
+                justified.setdefault(r, b.get("id"))
+                allowed.append((b.get("id"), r, "said in the line"))
+            elif r in own:
+                justified.setdefault(r, b.get("id"))
+                allowed.append((b.get("id"), r, "overlay target"))
+            elif float(f.get("a", 0.0)) < 0 and r in justified:
+                allowed.append((b.get("id"), r, "carried from " + str(justified[r])))
+            else:
+                bad.append({"beat": b.get("id"), "region": r, "a": f.get("a"),
+                            "why": None, "problem": "region is neither said, targeted "
+                            "nor carried from a beat that justified it"})
+    return allowed, bad
+
+
+# ------------------------------------------------------------------ layout
+PRIO = {"hex_badge": 62, "flag_card": 60, "quote": 58, "blast": 56, "eyes": 55,
+        "prop": 50, "crowd": 30, "chip": 46, "display": 44, "wordmark": 42,
+        "number": 40, "label": 34, "capital": 26, "flash": 70,
+        # map line-work sits under every piece of type: it is the subject, the
+        # words are the reading of it
+        "route": 18, "measure": 36}
+TEXT_KINDS = {"wordmark", "label", "display", "number", "chip", "capital"}
+# quote is drawn as a card of its own (its sprites are built in draw_overlays),
+# so it is a text element for collision purposes but not for the sprite pass.
+BOX_TEXT = TEXT_KINDS | {"quote"}
+
+# A viewer has to be able to read what appears. Seconds below are the on-screen
+# time each kind needs: the reference's shortest legible label run is 1.2 s, and
+# a caption under 0.7 s is gone before the eye lands on it. An overlay whose
+# authored window is shorter keeps drawing after its speech passes instead of
+# flashing.
+MIN_DWELL = {"label": 1.30, "capital": 1.35, "chip": 1.30, "number": 1.30,
+             "display": 1.30, "wordmark": 0.60, "quote": 1.50,
+             "route": 1.60, "measure": 1.50}
+WORDMARK_MAX_W = 0.88       # a wordmark never occupies more than 88 % of W
+TEXT_MAX_W = 0.88           # no text sprite is drawn wider than 88 % of W
+MIN_CAP = 0.70              # a caption shorter than this was never read
+CAP_HOLD = 0.25             # how long a caption may outlive its own speech
+FADE_OUT = 0.18             # the fade is time the viewer cannot read the text
+
+# ---------------------------------------------------------------- type system
+# One role, one face — the reference sets a single grotesque for everything on
+# the map and reserves the serif for display type. Two weights only:
+#   display  Playfair Display Black  — wordmark, quote, the closing wordmark
+#   label    Montserrat Bold         — country / region names (900 read as a
+#            blob under a halo at 60 px; Bold keeps the counters open)
+#   capital  Montserrat Medium, wide tracking — capitals read as a caption line,
+#            not as another label at a different size
+#   caption  Montserrat Bold, +0.014 em
+#   number   Playfair Display Bold — a cartouche numeral, not a UI badge
+LABEL_FACE = "montserrat_bold"
+LABEL_FS = 66                 # x ov['fs'] (0.74-0.92) → 49-61 px, cap ~2.2-2.75 %H
+CAPITAL_FACE = "montserrat_medium"
+CAPITAL_FS = 46
+NUMBER_FACE = "playfair_black"
+NUMBER_SCALE = 1.25          # the story's numerals were sized for Archivo Black 900
+
+# Every text element carries the same two shadows and nothing else: a tight one
+# that holds the silhouette against bright land, and one soft, wide one that
+# seats it on the satellite plate. The old stack was a 3 % outline plus three
+# blurs, which is what read as a thick cheap border.
+SH_TIGHT = {"dx": 0, "dy": 1, "blur": 1.6, "col": (0, 0, 0), "alpha": 172}
+SH_SOFT = {"dx": 0, "dy": 6, "blur": 13, "col": (0, 0, 0), "alpha": 112}
+TWO_TIER = [SH_TIGHT, SH_SOFT]
+
+
+def _frames_of(overlay, tl_beat):
+    a = tl_beat["t0"] + float(overlay.get("a", 0))
+    b = tl_beat["t0"] + float(overlay.get("b", 0)) if overlay.get("b") is not None else None
+    need = MIN_DWELL.get(overlay["kind"])
+    if need and b is not None and b - a < need + FADE_OUT:
+        b = a + need + FADE_OUT
+    return max(0.0, a), b
+
+
+def _active(overlay, tl_beat, t):
+    a, b = _frames_of(overlay, tl_beat)
+    if b is not None and b <= a:
+        b = None
+    if t < a - 1e-6:
+        return None
+    if b is not None and t > b:
+        return None
+    return a, b
+
+
+def _pop(t, a, dur=0.34):
+    u = min(1.0, max(0.0, (t - a) / dur))
+    return 1 - (1 - u) ** 3
+
+
+def _settle(u, over=0.10):
+    """Ease-out with a 1 % overshoot that settles — the reference's own pop.
+
+    A plain ease-out arrives from below and stops dead; the eye reads that as a
+    mechanical stop. 1-2 % past the target and back is what an animator's
+    overshoot does, and it is small enough that the type never reads as bouncing.
+    """
+    u = min(1.0, max(0.0, u))
+    return 1.0 + (1.0 + over) * (u - 1.0) ** 3 + over * (u - 1.0) ** 2
+
+
+def _fade_in(t, a, dur=0.16):
+    u = min(1.0, max(0.0, (t - a) / dur))
+    return 1.0 - (1.0 - u) ** 2
+
+
+def _fade_out(t, b, dur=0.18):
+    u = min(1.0, max(0.0, (b - t) / dur))
+    return u * u * (3 - 2 * u)
+
+
+from collections import OrderedDict
+
+_SPR = OrderedDict()
+_SPR_MAX = 240
+_SPR_BYTES = 0
+_SPR_BUDGET = 420 * 1024 * 1024      # sprites are cached by pixel, not by entry
+
+
+SHADOW_TIGHT = {"dx": 0, "dy": 2, "blur": 2, "col": (0, 0, 0), "alpha": 165}
+SHADOW_WIDE = {"dx": 2, "dy": 9, "blur": 15, "col": (0, 0, 0), "alpha": 120}
+
+
+def _shkey(shadow):
+    if not shadow:
+        return None
+    if isinstance(shadow, dict):
+        shadow = [shadow]
+    return tuple((s["dx"], s["dy"], s["blur"], tuple(s["col"]), s["alpha"]) for s in shadow)
+
+
+def _sprite(text, fs, col, face_name, stroke=0, shadow=None, tracking=0.0, grad=None):
+    key = (text, int(fs), tuple(col), face_name, stroke, _shkey(shadow), round(float(tracking), 4),
+           None if not grad else (tuple(grad[0]), tuple(grad[1])))
+    global _SPR_BYTES
+    hit = _SPR.get(key)
+    if hit is not None:
+        _SPR.move_to_end(key)
+        return hit
+    spr = text_sprite(text, fs, col, face_name, stroke=stroke, shadow=shadow,
+                      tracking=tracking, grad=grad)
+    _SPR[key] = spr
+    _SPR_BYTES += spr.width * spr.height * 4
+    while (_SPR_BYTES > _SPR_BUDGET or len(_SPR) > _SPR_MAX) and len(_SPR) > 1:
+        _, old = _SPR.popitem(last=False)
+        _SPR_BYTES -= old.width * old.height * 4
+    return spr
+
+
+def _ink_pad(spr):
+    return int(getattr(spr, "_pad", 0) or 0)
+
+
+def _ink_wh(spr):
+    p = _ink_pad(spr)
+    return max(1, spr.width - 2 * p), max(1, spr.height - 2 * p)
+
+
+def _center(spr, x, y):
+    return (x - spr.width / 2, y - spr.height / 2, x + spr.width / 2, y + spr.height / 2)
+
+
+def _anchor(ov, cam):
+    if ov.get("pos"):
+        return W * ov["pos"][0], H * ov["pos"][1]
+    return cam(*(ov.get("geo") or ov.get("anchor")))
+
+
+_CUES = {}
+
+
+def caption_cues(tl):
+    """One caption cue per clause, merged until each is readable.
+
+    The old lookup scanned clauses in order and took the first whose window
+    (+0.22 s tail) held t, so a short clause behind a long one never got its own
+    turn: `right?` (0.08 s of speech) got 4 frames. Here a cue runs from its
+    clause's start to the next clause's start (capped at +0.25 s past its own
+    end), and anything still under MIN_CAP is folded into its neighbour — text
+    joined when the result stays inside the 6-word caption line.
+    """
+    key = id(tl)
+    if key in _CUES:
+        return _CUES[key]
+    clips = [(bi, c) for bi, tb in enumerate(tl["beats"]) for c in tb["clauses"]]
+    cues = []
+    for i, (bi, c) in enumerate(clips):
+        cap = (c.get("cap") or "").strip()
+        if not cap:
+            continue
+        nxt = clips[i + 1][1]["t0"] if i + 1 < len(clips) else None
+        end = c["t1"] + CAP_HOLD
+        if nxt is not None:
+            end = min(end, max(c["t1"] + 0.06, nxt - 0.02))
+        cues.append({"cap": cap, "t0": round(c["t0"], 3), "t1": round(end, 3),
+                     "beat": bi, "clause": c.get("i", 0), "merged": 0})
+    i = 0
+    while i < len(cues):
+        c = cues[i]
+        if c["t1"] - c["t0"] >= MIN_CAP - 1e-6:
+            i += 1
+            continue
+        prev = cues[i - 1] if i > 0 else None
+        nxtc = cues[i + 1] if i + 1 < len(cues) else None
+        if prev is not None:
+            joined = (prev["cap"].rstrip(" ,.;:") + ", " + c["cap"].lstrip()).strip()
+            if len(joined.split()) <= 6:
+                prev["cap"] = joined
+                prev["t1"] = c["t1"]
+                prev["merged"] += 1
+                cues.pop(i)
+                continue
+        if nxtc is not None:
+            joined = (c["cap"].rstrip(" ,.;:") + ", " + nxtc["cap"].lstrip()).strip()
+            if len(joined.split()) <= 6:
+                nxtc["cap"] = joined
+                nxtc["t0"] = c["t0"]
+                nxtc["merged"] += 1
+                cues.pop(i)
+                continue
+        i += 1
+    _CUES[key] = cues
+    return cues
+
+
+def active_cue(tl, t):
+    for c in caption_cues(tl):
+        if c["t0"] - 1e-6 <= t <= c["t1"]:
+            return c
+    return None
+
+
+def collect(story, tl, cam, t):
+    """Active overlays for t, with their drawable sprite and claimed box."""
+    out = []
+    for b, tb in zip(story["beats"], tl["beats"]):
+        if t < tb["t0"] - 2.0 or t > tb["t1"] + 4.0:
+            continue
+        for i, ov in enumerate(b.get("overlays") or []):
+            w = _active(ov, tb, t)
+            if w is None:
+                continue
+            out.append(dict(ov=ov, win=w, prio=PRIO.get(ov["kind"], 30),
+                            key=f"{b['id']}#{i:02d}"))
+    out.sort(key=lambda o: (-o["prio"], o["win"][0]))
+    return out
+
+
+def _label_sprite(text, fs, col, face_name):
+    """One- or two-line label sprite (the reference stacks `Northern/Ireland`).
+
+    Two shadows and a 2.2 % hairline outline do the work: the tight shadow seals
+    the silhouette on bright land, the soft one lifts the word off the plate, and
+    the outline stays thin enough that the counters of a serif-sized grotesque
+    never fill in. The old 3 % outline plus two extra blurs read as a sticker.
+    """
+    shadow = TWO_TIER
+    w = 0.020 if str(face_name).startswith("cormorant") else 0.022
+    stroke = max(1, int(round(fs * w)))
+    tr = 0.015
+    if "\n" not in text:
+        return _sprite(text, fs, col, face_name, stroke, shadow, tr)
+    parts = text.split("\n")
+    sprs = [_sprite(p, fs, col, face_name, stroke, shadow, tr) for p in parts]
+    # 줄 간격: 각 줄 스프라이트의 위아래에는 그림자 여백(pad)이 같이 들어 있다.
+    # 그 여백을 그대로 이어 붙이면 `Northern` 과 `Ireland` 사이가 한 줄만큼
+    # 벌어져 두 낱말로 읽힌다. 폰트 메트릭의 잉크 높이를 빼서 pad 를 구하고,
+    # 그 두 배를 상쇄한 뒤 줄바꿈 간격만 남긴다.
+    try:
+        asc, desc = _font_px(face_name, fs).getmetrics()
+        pad = max(0, int((sprs[0].height - (asc + desc)) / 2))
+    except Exception:                                             # noqa: BLE001
+        pad = 0
+    gap = -2 * pad + int(round(fs * 0.16))
+    w = max(sp.width for sp in sprs)
+    h = sum(sp.height for sp in sprs) + gap * (len(sprs) - 1)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    im._pad = max(_ink_pad(sp) for sp in sprs)
+    y = 0
+    for sp in sprs:
+        im.alpha_composite(sp, (int((w - sp.width) / 2), y))
+        y += sp.height + gap
+    return im
+
+
+def _fit_fs(text, fs, face_name, tracking, max_w):
+    """Largest size at which `text` still fits `max_w` px (font metrics, no guess).
+
+    A stacked label fits by its longest line — and a newline must never reach
+    `getlength()` (raqm throws on it), so the string is measured line by line.
+    """
+    try:
+        f = _font_px(face_name, fs)
+    except Exception:                                             # noqa: BLE001
+        return fs
+    w = 0.0
+    for line in str(text).split("\n"):
+        w = max(w, sum(f.getlength(c) for c in line)
+                + tracking * fs * max(0, len(line) - 1))
+    if w <= max_w or w <= 1:
+        return fs
+    return max(6, fs * max_w / w)
+
+
+def _fit_sprite(text, fs, max_w, build, face_name=None, tracking=0.0,
+                floor=14.0, tries=6):
+    """Largest size at which the sprite that is actually drawn fits `max_w`.
+
+    `_fit_fs` only reads font metrics; the drawn sprite also carries the stroke
+    and the shadow padding, so the first guess can still be a few pixels wide.
+    The loop re-measures the real sprite and converges in one or two passes.
+    Nothing is ever returned wider than `max_w`.
+    """
+    if face_name:
+        fs = _fit_fs(text, fs, face_name, tracking, max_w)
+    spr = None
+    for _ in range(tries):
+        if fs < floor:
+            return None
+        spr = build(fs)
+        if spr.width <= max_w:
+            return spr
+        fs = max(floor * 0.5, fs * max(0.5, max_w / max(1, spr.width)) * 0.995)
+    return spr
+
+
+def _text_for(ov, cam, scale=1.0):
+    kind = ov["kind"]
+    if kind == "wordmark":
+        # The wordmark is set against the map's own zoom (the reference dives out
+        # of a super-tight crop of it), but it may never run off the frame: the
+        # 0.15-0.6 s hook used to clip `…d Kin…` on both sides at hd 4.7. The
+        # size is the camera's natural size, capped at WORDMARK_MAX_W of the
+        # frame width — measured on the sprite that is actually drawn (font
+        # metrics alone left the `U` touching the left edge at 0.25 s).
+        #
+        # `bleed` used to opt out of the cap entirely, and that is exactly what
+        # broke the Darién wordmark: at 7.4 s the camera sits at hd 4.6, so the
+        # authored 0.46 H became ~900 px and `Darién Gap` was drawn 5 405 px
+        # wide — five frame widths, with only `én` landing inside the frame
+        # (IMG_2282). A wordmark the viewer cannot read is a defect, not a
+        # style: `bleed` now only chooses the reference's frame-wide *look*
+        # (Archivo Black, hairline stroke, largest size that fits the safe
+        # width). The whole word fits inside 0.88 W on one line — 950 px at
+        # 1080 wide — so the mark still reads as frame-wide type.
+        hd_ref = 4.7
+        fs = float(ov.get("fs") or ov.get("size_h", 0.31) * H) * hd_ref / cam.hd * scale
+        tr = -0.012
+        col = tuple(ov.get("col", (248, 240, 222)))
+        grad = None if col != (248, 240, 222) else ((252, 247, 234), (223, 205, 173))
+        bleed = bool(ov.get("bleed"))
+        face_name = ov.get("face", "archivo_black" if bleed else "playfair_black")
+        max_w = WORDMARK_MAX_W * W
+
+        def _build(size, _face=face_name, _bleed=bleed):
+            return _sprite(ov["text"], size, col, _face,
+                           max(1, int(round(size * 0.012))) if _bleed else 0,
+                           TWO_TIER, tracking=tr, grad=grad)
+
+        return _fit_sprite(ov["text"], fs, max_w, _build, face_name, tr)
+    if kind == "label":
+        # REF t=09.00s: `England` is 29 px tall at 1280 (2.27 %H). One role, one
+        # face: the story's per-overlay face is ignored for labels so the four
+        # nations cannot drift between weights.
+        fs = LABEL_FS * float(ov.get("fs", 1.0)) * scale
+        col = tuple(ov.get("col", (252, 250, 246)))
+        if "\n" in str(ov["text"]):
+            # A stacked label is sized by its longest line and nothing capped it:
+            # the UK's closing `United Kingdom / of Great Britain / and Northern
+            # Ireland` (fs 1.45) ran 32 px off both edges at 74.9 s. Same safe
+            # width as every other text element.
+            return _fit_sprite(str(ov["text"]), fs, TEXT_MAX_W * W,
+                               lambda s: _label_sprite(str(ov["text"]), s, col, LABEL_FACE),
+                               LABEL_FACE, 0.015)
+        return _label_sprite(ov["text"], fs, col, LABEL_FACE)
+    if kind == "display":
+        fs = ov.get("size_h", 0.08) * H * scale
+        col = tuple(ov.get("col", (248, 240, 222)))
+        face_name = ov.get("face", "playfair_bold")
+        grad = ((253, 248, 235), (226, 208, 176))
+        build = lambda s: _sprite(ov["text"], s, col, face_name, 0, TWO_TIER,  # noqa: E731
+                                  tracking=-0.014, grad=grad)
+        # `ARMED GANGS` at 51.8 s was 1 114 px wide — 60 px off each edge, the
+        # same clipping the wordmark had. Display type takes the same cap.
+        return _fit_sprite(ov["text"], fs, TEXT_MAX_W * W, build, face_name, -0.014)
+    if kind == "number":
+        # A numeral here is a cartouche mark on the map, not a UI badge: serif,
+        # tracked open, white with a hairline, no colour plate behind it.
+        fs = ov.get("size_h", 0.08) * H * scale * NUMBER_SCALE
+        col = tuple(ov.get("col") or (255, 255, 255))
+        grad = ((255, 255, 255), (222, 230, 240)) if col == (255, 255, 255) else None
+        # the inverse plate is cream: a white numeral on it needs the hairline, and
+        # a dark ink numeral needs the light halo instead
+        stroke = max(1, int(round(fs * (0.016 if col == (255, 255, 255) else 0.012))))
+        return _sprite(ov["text"], fs, col, NUMBER_FACE, stroke, TWO_TIER,
+                       tracking=0.02, grad=grad)
+    if kind == "capital":
+        fs = CAPITAL_FS * scale
+        return _sprite(ov["text"], fs, (252, 250, 246), CAPITAL_FACE,
+                       max(1, int(round(fs * 0.020))), TWO_TIER,
+                       tracking=0.055)
+    if kind == "chip":
+        return _sprite(ov["text"], ov.get("size_h", 0.030) * H * scale, (250, 246, 238),
+                       ov.get("face", "montserrat_semibold"), 0,
+                       TWO_TIER,
+                       tracking=0.024)
+    return None
+
+
+SCALES = (1.0, 0.88, 0.76, 0.65, 0.55)
+CAP_SIDES = ((1, 0), (-1, 0), (0.0, -1.2), (0.0, 1.2), (1, -0.6), (-1, 1.0))
+
+
+def _capital_anchor(ov, spr, cam, dot):
+    """Put a capital's text on the side of the dot that stays on its own land.
+
+    Edinburgh sits on the east coast: the first pass wrote the name straight out
+    over the North Sea (13.41 s). The side is chosen by measuring the box
+    against the region polygon instead of trusting a hand-set dx.
+    """
+    dot = (dot[0], dot[1])
+    region = ov.get("region")
+    best = None
+    for k, (sx, sy) in enumerate(CAP_SIDES):
+        if sx > 0:
+            x = dot[0] + spr.width * 0.5 + 32 + float(ov.get("dx", 0.0))
+        elif sx < 0:
+            x = dot[0] - spr.width * 0.5 - 32 + float(ov.get("dx", 0.0))
+        else:
+            x = dot[0] + float(ov.get("dx", 0.0))
+        y = dot[1] + (spr.height * 1.05 if sy > 0 else -spr.height * 1.05 if sy < 0 else 0) \
+            + float(ov.get("dy", 0.0)) * (0 if region else 1)
+        b = _center(spr, x, y)
+        share = labels_v2.share_box(region, b, cam) if region else 1.0
+        if best is None or share > best[0]:
+            best = (share, x, y)
+        if share >= 0.72:
+            return x, y
+    return best[1], best[2]
+
+
+def _nudge(box, claimed, allow_lead=False):
+    """Nearest free spot for a box whose own anchor is taken.
+
+    The old pass dropped the text ("a device owns these pixels"), which is how
+    `Wales` (06.5 s), `Ireland` (53.6 s), `own laws` (39.9 s) and `titles`
+    (58.3 s) came out at 0.00 s — four overlays authored, paid for in the
+    timeline, and never seen. A label may step aside by up to ~1.6 box widths
+    before it is allowed to disappear; the caller draws a leader line back to
+    its point when it has moved.
+    """
+    w = box[2] - box[0]
+    h = box[3] - box[1]
+    steps = [(0, -1), (-1, 0), (1, 0), (0, 1), (-1, -1), (1, -1), (-1, 1), (1, 1),
+             (0, -1.7), (0, 1.7), (-1.5, 0), (1.5, 0), (-1.4, -1.4), (1.4, -1.4),
+             (-1.4, 1.4), (1.4, 1.4)]
+    best = None
+    for sx, sy in steps:
+        nx = box[0] + sx * w * 0.62
+        ny = box[1] + sy * h * 0.95
+        nb = (nx, ny, nx + w, ny + h)
+        if nb[0] < 10 or nb[2] > W - 10 or nb[1] < 10 or nb[3] > H - 10:
+            continue
+        ov = labels_v2.overlap(nb, claimed)
+        if ov <= 0.05:
+            return nb
+        if best is None or ov < best[0]:
+            best = (ov, nb)
+    return None
+
+
+FREE_LAND = ("England", "Scotland", "Wales", "Northern Ireland", "Ireland")
+_POS_CHOICE = {}
+
+
+def _land_share(box, cam):
+    tot = 0.0
+    for name in FREE_LAND:
+        try:
+            tot += labels_v2.share_box(name, box, cam) or 0.0
+        except Exception:                                         # noqa: BLE001
+            pass
+    return min(1.0, tot)
+
+
+def _free_pos(ov, spr, cam, claimed, t):
+    """Pick, once, the on-screen spot where a big display word covers least.
+
+    `four` used to sit at a fixed 0.5/0.3 and landed across Scotland's coast and
+    the Highlands (10.10 s). Candidates are scored by the share of the box that
+    falls on one of the five nations' land plus the share already claimed by a
+    higher-priority box, and the winner is kept for the element's whole life so
+    the word does not hop between frames as the camera moves.
+    """
+    k = id(ov)
+    if k in _POS_CHOICE:
+        return _POS_CHOICE[k]
+    cands = ov.get("pos_cands") or [(0.5, 0.22), (0.28, 0.30), (0.72, 0.30),
+                                    (0.5, 0.42), (0.26, 0.16), (0.74, 0.16),
+                                    (0.34, 0.46), (0.66, 0.46)]
+    best = None
+    for c in cands:
+        px, py = float(c[0]), float(c[1])
+        x, y = W * px, H * py
+        box = _center(spr, x, y)
+        if box[0] < 12 or box[2] > W - 12 or box[1] < 12 or box[3] > H - 12:
+            cost = 9.0
+        else:
+            cost = labels_v2.overlap(box, claimed) * 4.0 + _land_share(box, cam)
+        if best is None or cost < best[0]:
+            best = (cost, x, y)
+    _POS_CHOICE[k] = (best[1], best[2])
+    return _POS_CHOICE[k]
+
+
+_STICKY = {}
+
+DEVICE_KINDS = {"flag_card", "hex_badge", "chip", "quote", "prop", "blast", "eyes"}
+
+
+def _sticky_get(ov, spr, cam, claimed):
+    """Where this label stood last frame, re-projected on the map.
+
+    Re-searching the polygon every frame made a label that lost one candidate
+    flicker on and off (`Ireland`, 53.6-56.8 s: on in bursts, missing 75 of its
+    98 frames). A label is pinned in lon/lat by its first placement and only
+    re-searched when something higher-priority actually takes its pixels.
+    """
+    st = _STICKY.get(id(ov))
+    if not st:
+        return None
+    lon, lat, lead = st
+    x, y = cam(lon, lat)
+    box = _center(spr, x, y)
+    if box[0] < 10 or box[2] > W - 10 or box[1] < 10 or box[3] > H - 10:
+        return None
+    if labels_v2.overlap(box, claimed) > 0.10:
+        return None
+    return (x, y), lead
+
+
+def _sticky_put(ov, cam, x, y, lead):
+    try:
+        lon, lat = labels_v2.unproject(cam, x, y)
+    except Exception:                                             # noqa: BLE001
+        return
+    _STICKY[id(ov)] = (lon, lat, lead)
+
+
+def _nudge(box, claimed, margin=10.0):
+    """Nearest free spot for a box whose own anchor is taken.
+
+    The old pass dropped the text ("a device owns these pixels"), which is how
+    `Wales` (06.5 s), `Ireland` (53.6 s), `own laws` (39.9 s) and `titles`
+    (58.3 s) came out at 0.00 s — four overlays authored, paid for in the
+    timeline, and never seen. The search is a distance-ordered grid so a label
+    boxed in at the frame edge can still slide a few hundred pixels out.
+    """
+    w = box[2] - box[0]
+    h = box[3] - box[1]
+    x0 = min(max(box[0], margin), W - margin - w)
+    y0 = min(max(box[1], margin), H - margin - h)
+    cands = []
+    for sy in (-2.4, -1.8, -1.2, -0.6, 0.0, 0.6, 1.2, 1.8, 2.4):
+        for sx in (-2.8, -2.1, -1.4, -0.7, 0.0, 0.7, 1.4, 2.1, 2.8):
+            cands.append((abs(sx) * 1.0 + abs(sy) * 1.4, sx, sy))
+    cands.sort()
+    for _, sx, sy in cands:
+        nx = x0 + sx * w * 0.55
+        ny = y0 + sy * h * 0.85
+        nb = (nx, ny, nx + w, ny + h)
+        if nb[0] < margin or nb[2] > W - margin or nb[1] < margin or nb[3] > H - margin:
+            continue
+        if labels_v2.overlap(nb, claimed) <= 0.05:
+            return nb
+    return None
+
+
+def _shift_device(it, avoid, claimed):
+    """Move a device a little so the text it landed on can be read.
+
+    A flag card, badge or chip claims pixels first because it is the louder
+    object, but when it sits exactly where a label has to be — the Irish flag
+    over Ireland at 53.6 s, the `One passport` chip over the four capitals at
+    13.5 s — the answer is to separate them, not to delete the label.
+    """
+    box = it["box"]
+    w = box[2] - box[0]
+    h = box[3] - box[1]
+    others = [b for b in claimed if b is not box]
+    for sx, sy in ((0, 1), (0, -1), (1, 0), (-1, 0), (0, 2), (0, -2),
+                   (1, 1), (-1, -1), (1, -1), (-1, 1), (0, 3), (0, -3)):
+        nx = box[0] + sx * w * 0.62
+        ny = box[1] + sy * h * 0.55
+        nb = (nx, ny, nx + w, ny + h)
+        if nb[0] < 8 or nb[2] > W - 8 or nb[1] < 8 or nb[3] > H - 8:
+            continue
+        if labels_v2.overlap(nb, others) > 0.05:
+            continue
+        if labels_v2.overlap(nb, [avoid]) > 0.05:
+            continue
+        for i, b in enumerate(claimed):
+            if b is box:
+                claimed[i] = nb
+                break
+        it["box"] = nb
+        it["anchor"] = ((nb[0] + nb[2]) / 2, (nb[1] + nb[3]) / 2)
+        it["shifted"] = True
+        return True
+    return False
+
+
+def _make_room(region, spr, cam, claimed, placed):
+    """Shift the devices sitting on this region's own label spot, if it helps."""
+    g = labels_v2.main_mass(region)
+    if g is None:
+        return False
+    p0 = g.representative_point()
+    x, y = cam(p0.x, p0.y)
+    want = _center(spr, x, y)
+    hits = [it for it in placed
+            if it["ov"]["kind"] in DEVICE_KINDS
+            and labels_v2.overlap(it["box"], [want]) > 0.02]
+    hits.sort(key=lambda it: -labels_v2.overlap(it["box"], [want]))
+    moved = 0
+    for it in hits[:2]:
+        if _shift_device(it, want, claimed):
+            moved += 1
+    return moved > 0
+
+
+def _region_search(ov, spr, cam, claimed):
+    best = None
+    for sc in SCALES:
+        cand = spr if sc == 1.0 else _text_for(ov, cam, sc)
+        if cand is None:
+            continue
+        got = labels_v2.place(ov["region"], cand, cam, claimed)
+        if got is None:
+            continue
+        if best is None or got[3] > best[2][3]:
+            best = (cand, got, got)
+        if got[3] >= labels_v2.FIT:
+            best = (cand, got, got)
+            break
+    return best
+
+
+FREE_LAND = ("England", "Scotland", "Wales", "Northern Ireland", "Ireland")
+_POS_CHOICE = {}
+
+
+def _land_share(box, cam):
+    tot = 0.0
+    for name in FREE_LAND:
+        try:
+            tot += labels_v2.share_box(name, box, cam) or 0.0
+        except Exception:                                         # noqa: BLE001
+            pass
+    return min(1.0, tot)
+
+
+def _free_pos(ov, spr, cam, claimed, t):
+    """Pick, once, the on-screen spot where a big display word covers least.
+
+    `four` used to sit at a fixed 0.5/0.3 and landed across Scotland's coast and
+    the Highlands (10.10 s). Candidates are scored by the share of the box that
+    falls on one of the five nations' land plus the share already claimed by a
+    higher-priority box, and the winner is kept for the element's whole life so
+    the word does not hop between frames as the camera moves.
+    """
+    k = id(ov)
+    if k in _POS_CHOICE:
+        return _POS_CHOICE[k]
+    cands = ov.get("pos_cands") or [(0.5, 0.22), (0.28, 0.30), (0.72, 0.30),
+                                    (0.5, 0.42), (0.26, 0.16), (0.74, 0.16),
+                                    (0.34, 0.46), (0.66, 0.46)]
+    best = None
+    for c in cands:
+        px, py = float(c[0]), float(c[1])
+        x, y = W * px, H * py
+        box = _center(spr, x, y)
+        if box[0] < 12 or box[2] > W - 12 or box[1] < 12 or box[3] > H - 12:
+            cost = 9.0
+        else:
+            cost = labels_v2.overlap(box, claimed) * 4.0 + _land_share(box, cam)
+        if best is None or cost < best[0]:
+            best = (cost, x, y)
+    _POS_CHOICE[k] = (best[1], best[2])
+    return _POS_CHOICE[k]
+
+
+# ------------------------------------------------------------------ layout plan
+#
+# The v1-v3 layout pass solved placement *per frame*: at every one of 30 frames a
+# second it re-ran the collision search and took whatever candidate came out on
+# top. As soon as the camera moved or a chip appeared, the winning candidate
+# changed and the same word was suddenly somewhere else (measured on 0-15 s:
+# 7 elements teleporting, 53 times, worst 200 px in one frame — `one passport`
+# at 02.00 s, the four capitals at 13-14.6 s, `four` at 09.37 s).
+#
+# v4 decides once, before the first frame, and then never moves anything:
+#
+#   * every element is planned in priority order over its WHOLE lifetime,
+#   * a candidate is scored against every higher-priority element that will be on
+#     screen at any moment of that lifetime (so a label that will be overlapped
+#     later is placed clear of it from its first frame instead of being pushed
+#     aside later),
+#   * the result is stored as a geo anchor (lon/lat) for anything that belongs to
+#     the terrain, or as a screen point for a fixed-position device, and the
+#     renderer only projects it — the text rides the map, it never re-solves.
+#
+# Text that is anchored to the map is what makes the label move with the coast it
+# names; sub-pixel projection (gv2.paste) keeps that motion from stepping.
+
+_PLAN = {}
+_PLAN_KEYS = {}
+_PLAN_FOR = None
+
+
+def overlay_key(story):
+    m = {}
+    for b in story["beats"]:
+        for i, ov in enumerate(b.get("overlays") or []):
+            m[id(ov)] = f"{b['id']}#{i:02d}"
+    return m
+
+
+def _plan_box(ov, spr, x, y):
+    """Box a planned element claims at a position (matches draw_overlays)."""
+    kind = ov["kind"]
+    if kind == "hex_badge":
+        w = float(ov["size_w"]) * W / 2.0
+        return (x - w, y - w, x + w, y + w)
+    if kind == "flag_card":
+        w = float(ov.get("size_w", 0.2)) * W / 2.0
+        return (x - w, y - w * 1.5, x + w, y + w * 1.5)
+    if kind in ("prop", "blast", "eyes", "crowd"):
+        h = float(ov.get("h", ov.get("size", 0.08))) * H
+        return (x - h, y - h, x + h, y + h)
+    if spr is None:
+        return (x - 10, y - 10, x + 10, y + 10)
+    p = _ink_pad(spr)
+    if p:
+        return (x - spr.width / 2 + p, y - spr.height / 2 + p,
+                x + spr.width / 2 - p, y + spr.height / 2 - p)
+    return _center(spr, x, y)
+
+
+def _plan_anchor(pl, cam_t):
+    if pl["mode"] == "screen":
+        return pl["x"], pl["y"]
+    return cam_t(pl["lon"], pl["lat"])
+
+
+def _plan_window_overlap(a, b):
+    return not (a[1] < b[0] or b[1] < a[0])
+
+
+def _sample_times(a, b, n=9):
+    if b - a < 1e-6:
+        return [a]
+    return [a + (b - a) * i / (n - 1) for i in range(n)]
+
+
+def _conflict(ov, spr, anchor_fn, win, planned, cam):
+    """Worst overlap with anything already planned that shares this window."""
+    nviol = 0
+    worst = 0.0
+    ts = _sample_times(win[0], win[1])
+    for t in ts:
+        ct = cam.at(t)
+        bx = _plan_box(ov, spr, *anchor_fn(ct))
+        m = 0.0
+        for pl in planned:
+            if not _plan_window_overlap(win, pl["win"]):
+                continue
+            ob = _plan_box(pl["ov"], pl["spr"], *_plan_anchor(pl, ct))
+            m = max(m, labels_v2.overlap(bx, [ob]))
+            if m > 0.35:
+                break
+        worst = max(worst, m)
+        if m > 0.05:
+            nviol += 1
+    return nviol, worst
+
+
+def _best_candidate(ov, spr, cands, win, planned, cam, quality=None):
+    """First candidate with no conflict; else the least conflicted, then quality.
+
+    cands: list of ("geo", lon, lat) / ("screen", x, y).
+    quality: cand -> float, higher is better (land share, interior fit, ...).
+    """
+    best = None
+    for c in cands:
+        if c[0] == "geo":
+            fn = (lambda lon, lat: (lambda ct: ct(lon, lat)))(c[1], c[2])
+        else:
+            fn = (lambda x, y: (lambda ct: (x, y)))(c[1], c[2])
+        nv, worst = _conflict(ov, spr, fn, win, planned, cam)
+        q = 0.0 if quality is None else float(quality(c))
+        score = (nv, worst, -q)
+        if nv == 0 and worst <= 0.02:
+            return c, 0.0
+        if best is None or score < best[0]:
+            best = (score, c)
+    return (best[1] if best else None), (best[0][1] if best else 1.0)
+
+
+def _nudge_cands(ov, spr, base, win, cam):
+    """Positions to try when an element's own anchor is taken (box-sized steps)."""
+    bx = _plan_box(ov, spr, base[0], base[1])
+    w = max(24.0, bx[2] - bx[0])
+    h = max(24.0, bx[3] - bx[1])
+    out = []
+    steps = [(0, 0), (0, -1), (-1, 0), (1, 0), (0, 1), (-1, -1), (1, -1), (-1, 1), (1, 1),
+             (0, -1.7), (0, 1.7), (-1.5, 0), (1.5, 0), (-1.4, -1.4), (1.4, -1.4),
+             (-1.4, 1.4), (1.4, 1.4), (0, -2.4), (0, 2.4), (-2.2, 0), (2.2, 0)]
+    for sx, sy in steps:
+        x = base[0] + sx * w * 0.62
+        y = base[1] + sy * h * 0.95
+        b = _plan_box(ov, spr, x, y)
+        if b[0] < 12 or b[2] > W - 12 or b[1] < 12 or b[3] > H - 12:
+            continue
+        out.append(("screen", x, y))
+    return out
+
+
+def build_plan(story, tl, cam):
+    """Decide every element's position once, for the whole episode."""
+    global _PLAN, _PLAN_KEYS, _PLAN_FOR
+    _PLAN, _PLAN_KEYS = {}, overlay_key(story)
+    insts = []
+    for bi, (b, tb) in enumerate(zip(story["beats"], tl["beats"])):
+        for i, ov in enumerate(b.get("overlays") or []):
+            if ov["kind"] in ("flash", "route", "measure"):
+                continue
+            a, b2 = _frames_of(ov, tb)
+            if b2 is None:
+                b2 = a + 8.0
+            if b2 < a:
+                b2 = a + 0.8
+            # 작은 나라(웨일스·북아일랜드)의 지역명은 먼저 앉힌다. 큰 나라가
+            # 먼저 자리를 잡으면 작은 나라 라벨이 설 자리가 없어 옆 나라 글자와
+            # 겹친다(2026-11-16 실측: `Wales` 와 `England` 0.19 겹침).
+            area = 1e9
+            if ov.get("kind") == "label" and ov.get("region"):
+                try:
+                    g = labels_v2.main_mass(ov["region"])
+                    area = float(g.area) if g is not None else 1e9
+                except Exception:                                 # noqa: BLE001
+                    area = 1e9
+            insts.append({"ov": ov, "win": (a, b2), "prio": PRIO.get(ov["kind"], 30),
+                          "key": f"{b['id']}#{i:02d}", "beat": b["id"], "area": area})
+    insts.sort(key=lambda d: (-d["prio"], d["area"], d["win"][0]))
+
+    planned = []
+    for it in insts:
+        ov, win = it["ov"], it["win"]
+        kind = ov["kind"]
+        mid = cam.at(0.5 * (win[0] + win[1]))
+        text = kind in TEXT_KINDS
+        spr = None
+        scale = 1.0
+        if text:
+            spr = _text_for(ov, mid)
+            if spr is None:
+                continue
+        pl = {"ov": ov, "win": win, "spr": spr, "leader": False, "scale": scale,
+              "kind": kind}
+
+        if kind in ("label", "number") and ov.get("region"):
+            # A region label has three rules, in this order:
+            #   1. its type is sized to the country, not to the frame — `Wales` at
+            #      56 px is 2.5x wider than Wales on screen at 08 s, which is what
+            #      printed it across England,
+            #   2. it sits inside its own polygon and clear of everything it will
+            #      share the screen with during its whole life,
+            #   3. if the polygon is too narrow for any size that can be read, it
+            #      steps outside and points back with a leader line, the way the
+            #      reference labels Northern Ireland.
+            name = ov["region"]
+            g = labels_v2.main_mass(name)
+            k = max(1e-6, mid.k)
+            width_deg = (g.bounds[2] - g.bounds[0]) if g is not None else 4.0
+            max_px = 0.78 * width_deg * labels_v2.MERC_DEG / k
+            # keep the four nation labels within 85-100 % of each other: a type
+            # size that swings with the coastline reads as an accident, so the
+            # rule only ever shrinks, and only to 0.85 of the authored size.
+            sc_fit = min(1.0, max(0.55, max_px / max(1.0, float(spr.width))))
+            spr = _text_for(ov, mid, sc_fit) or spr
+
+            def quality(c, name=name, spr=spr):
+                x, y = mid(c[1], c[2])
+                return labels_v2.share_box(name, _center(spr, x, y), mid)
+
+            # 2026-11-16: the reference never points a region name with a dot and
+            # an arrow (REF t=09.00s). It writes the name inside/over its own
+            # country, and a country too small for the word (`Northern Ireland`)
+            # gets a two-line block that overhangs its coast. So: take the
+            # candidate with the most land under it and never mark it with a
+            # leader, whatever share of the box ends up outside the polygon.
+            pick = None
+            cands = [("geo", lon, lat) for lon, lat in labels_v2.sites(name)][:30]
+            best_clear = None
+            for c in cands:
+                q0 = quality(c)
+                if q0 < labels_v2.FIT:
+                    continue
+                nv, worst = _conflict(ov, spr, lambda ct, c=c: ct(c[1], c[2]), win, planned, cam)
+                if nv == 0 and worst <= 0.02:
+                    best_clear = c
+                    break
+            if best_clear is not None:
+                pick = best_clear
+            elif quality(cands[0]) < 0.45 and g is not None:
+                # 폴리곤이 글자보다 작은 나라(북아일랜드·웨일스): 원본처럼 그 나라
+                # 위에 그대로 얹는다. 다른 나라 위로 도망가지 않는다.
+                p0 = g.representative_point()
+                pick = ("geo", p0.x, p0.y)
+            else:
+                # 순서: 충돌 없음 → 육지 위에 가장 많이 앉는 자리. 예전엔 충돌
+                # 없는 자리 중 품질을 마지막에만 봤기 때문에 Northern Ireland
+                # 블록이 제 폴리곤을 버리고 아일랜드/웨일스 위에 내려앉았다.
+                scored = []
+                for c in cands:
+                    nv, worst = _conflict(ov, spr, lambda ct, c=c: ct(c[1], c[2]), win, planned, cam)
+                    scored.append(((0 if nv == 0 else 1, round(worst, 3), -round(quality(c), 3)), c))
+                scored.sort(key=lambda s: s[0])
+                pick = scored[0][1]
+            pl.update(mode="geo", lon=pick[1], lat=pick[2], spr=spr, scale=round(sc_fit, 3),
+                      leader=False)
+
+        elif kind == "capital":
+            # The name sits beside its own dot, at the box edge rather than a
+            # whole sprite-height away: the v3 offset put `Edinburgh` 1.6 deg
+            # north of Edinburgh, out over the Firth. The side is chosen by
+            # conflict first and by how much of it falls on its own nation
+            # second — Wales is narrow enough that the correct answer at
+            # 13 s is to write `Cardiff` over the channel, as the reference does.
+            dot = _anchor(ov, mid)
+            region = ov.get("region")
+            sides = [(1, 0), (-1, 0), (0, -1), (0, 1), (1, -1), (-1, -1), (1, 1), (-1, 1)]
+            cands = []
+            for sx, sy in sides:
+                x = dot[0] + (spr.width * 0.5 + 14) * sx if sx else dot[0]
+                y = dot[1] + (spr.height * 0.5 + 4) * sy if sy else dot[1]
+                cands.append(("screen", x, y))
+            def q_cap(c, region=region, spr=spr, mid=mid):
+                return labels_v2.share_box(region, _center(spr, c[1], c[2]), mid) if region else 1.0
+            best = None
+            for c in cands:
+                nv, worst = _conflict(ov, spr, lambda ct, c=c: (c[1], c[2]), win, planned, cam)
+                q = q_cap(c)
+                score = (nv, round(worst, 3), -round(q, 3))
+                if best is None or score < best[0]:
+                    best = (score, c)
+            pick = best[1]
+            # `London` at 58.9 s was written over the right edge and cut in half by
+            # the frame. A capital's name is clamped into the frame (and above the
+            # caption band) instead of being allowed to slide off it.
+            bx0, by0, bx1, by1 = _center(spr, pick[1], pick[2])
+            dx = (26 - bx0) if bx0 < 26 else ((W - 26) - bx1 if bx1 > W - 26 else 0)
+            dy = (26 - by0) if by0 < 26 else ((H * 0.64) - by1 if by1 > H * 0.64 else 0)
+            pick = ("screen", pick[1] + dx, pick[2] + dy)
+            lon, lat = labels_v2.unproject(mid, pick[1], pick[2])
+            pl.update(mode="geo", lon=lon, lat=lat,
+                      dot=tuple(float(v) for v in (ov.get("geo") or _unproject(mid, dot))))
+
+        elif text and (ov.get("pos") or ov.get("pos_free")):
+            base = _anchor(ov, mid)
+            cands = [("screen", base[0], base[1])]
+            if ov.get("pos_free"):
+                for c in (ov.get("pos_cands") or
+                          [(0.5, 0.22), (0.28, 0.30), (0.72, 0.30), (0.5, 0.42),
+                           (0.26, 0.16), (0.74, 0.16), (0.34, 0.46), (0.66, 0.46)]):
+                    cands.append(("screen", W * float(c[0]), H * float(c[1])))
+                def q_pos(c, spr=spr):
+                    return _land_share(_center(spr, c[1], c[2]), mid)
+                c, wv = _best_candidate(ov, spr, cands, win, planned, cam, q_pos)
+            else:
+                c, wv = _best_candidate(ov, spr, cands, win, planned, cam)
+            if c is None:
+                c = cands[0]
+            if wv > 0.05:
+                nudge = _best_candidate(ov, spr,
+                                        [("screen", a, b) for _, a, b in _nudge_cands(ov, spr, (c[1], c[2]), win, cam)],
+                                        win, planned, cam)
+                if nudge[0] is not None and nudge[1] < wv:
+                    c = nudge[0]
+            pl.update(mode="screen", x=c[1], y=c[2])
+
+        elif text:
+            base = _anchor(ov, mid)
+            cands = [("screen", base[0], base[1])] + \
+                [("screen", a, b) for _, a, b in _nudge_cands(ov, spr, base, win, cam)]
+            c, wv = _best_candidate(ov, spr, cands, win, planned, cam)
+            if c is None:
+                c = cands[0]
+            if ov.get("geo"):
+                lon, lat = labels_v2.unproject(mid, c[1], c[2])
+                pl.update(mode="geo", lon=lon, lat=lat)
+            else:
+                pl.update(mode="screen", x=c[1], y=c[2])
+
+        else:
+            # devices: their authored geo (or position) is the design; they keep it
+            if ov.get("geo") or ov.get("anchor"):
+                pl.update(mode="geo", lon=float(ov.get("geo", ov.get("anchor"))[0]),
+                          lat=float(ov.get("geo", ov.get("anchor"))[1]))
+            else:
+                px, py = ov.get("pos", (0.5, 0.5))
+                pl.update(mode="screen", x=W * float(px), y=H * float(py))
+
+        _PLAN[it["key"]] = pl
+        planned.append(pl)
+
+    _PLAN_FOR = story
+    return _PLAN
+
+
+def _unproject(cam_t, xy):
+    try:
+        return labels_v2.unproject(cam_t, xy[0], xy[1])
+    except Exception:                                             # noqa: BLE001
+        return (0.0, 0.0)
+
+
+def ensure_plan(story, tl, cam):
+    if _PLAN_FOR is not story or not _PLAN:
+        build_plan(story, tl, cam)
+    return _PLAN
+
+
+def layout(items, cam, t):
+    """Project each planned element onto the frame; nothing is re-solved here.
+
+    The only per-frame reshaping left is the frame-edge clamp, which is a
+    continuous function of the camera (a label near the edge slides along it
+    instead of being re-searched to another slot).
+    """
+    claimed, boxes, placed = [], [], []
+    for it in items:
+        ov = it["ov"]
+        kind = ov["kind"]
+        if kind in ("route", "measure"):
+            # Geo line-work is projected at draw time and claims no text pixels:
+            # a full-frame box here would make the overlap audit report every
+            # caption as colliding with the highway.
+            it["anchor"] = (W / 2.0, H / 2.0)
+            it["box"] = (-1e6, -1e6, -1e6, -1e6)
+            placed.append(it)
+            continue
+        if kind == "flash":
+            # A flash is a full-frame exposure with no text and no subject box.
+            # It used to be dropped here — `if kind == "flash" and "box" not in
+            # it: continue` — and since `draw_overlays` only draws items that
+            # layout placed, the 14.22-14.58 s transition flash was authored,
+            # measured and never drawn: the 14.73 s cream plate then cut over with
+            # no transition at all. It now owns the frame for its window.
+            it.update(box=(0.0, 0.0, float(W), float(H)), anchor=(W / 2.0, H / 2.0))
+            placed.append(it)
+            continue
+        pl = _PLAN.get(it.get("key"))
+        spr = None
+        if kind in TEXT_KINDS:
+            if pl is not None and pl.get("spr") is not None and kind != "wordmark":
+                spr = pl["spr"]
+            else:
+                spr = _text_for(ov, cam, (pl or {}).get("scale", 1.0))
+            if spr is None:
+                it["drop_reason"] = "nosprite"
+                continue
+        if pl is None:                      # unplanned element: authored anchor
+            anchor = _anchor(ov, cam)
+            if kind == "capital":
+                it["dot"] = anchor
+            box = _plan_box(ov, spr, anchor[0], anchor[1])
+            it.update(box=box, anchor=anchor, spr=spr, need_leader=bool(ov.get("leader")),
+                      dot=it.get("dot"))
+            claimed.append(box)
+            placed.append(it)
+            boxes.append(box)
+            continue
+
+        if pl["mode"] == "screen":
+            x, y = pl["x"], pl["y"]
+        else:
+            x, y = cam(pl["lon"], pl["lat"])
+        anchor = (x, y)
+        if kind == "capital":
+            dot_geo = pl.get("dot") or ov.get("geo")
+            dot = cam(dot_geo[0], dot_geo[1]) if dot_geo else anchor
+            it["dot"] = dot
+        need_leader = bool(pl.get("leader"))
+        box = _plan_box(ov, spr, x, y)
+        if kind == "wordmark":
+            # The authored position is x = 0.46 W. With the sprite at its 0.90 W
+            # cap that leaves 11 px between the `U` and the left edge (measured at
+            # 0.25 s), so the wordmark is always centred and then pushed in until
+            # both side margins are at least 5 % W. Both are continuous functions
+            # of the camera, so the mark still moves with the zoom instead of
+            # jumping. A `bleed` wordmark is the reference's frame-wide treatment
+            # (7.6 s): it stays centred and is allowed to run off both edges.
+            # A `bleed` wordmark used to sit at its authored x with no clamp,
+            # because it was authored wider than the frame. It is now capped at
+            # 0.88 W (see `_text_for`), which is only safe while it is centred:
+            # at 0.42 W a 950 px mark would still lose 21 px off the left edge,
+            # so both kinds take the same continuous clamp.
+            half = (spr.width) / 2.0
+            x = min(max(W / 2.0, 0.05 * W + half), W - 0.05 * W - half)
+            y = pl["y"] if pl["mode"] == "screen" else y
+            box = _plan_box(ov, spr, x, y)
+            anchor = (x, y)
+        if kind in ("label", "display", "capital"):
+            cb = _clamp_box(box, spr, margin=26)
+            if abs(cb[0] - box[0]) > 0.5 or abs(cb[1] - box[1]) > 0.5:
+                box = cb
+                x, y = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+                anchor = (x, y)
+        it.update(box=box, anchor=anchor, spr=spr, need_leader=need_leader)
+        claimed.append(box)
+        placed.append(it)
+        boxes.append(box)
+    return claimed, boxes
+
+
+def _quote_card(spr1, spr2):
+    """Quote card: soft shadow, gradient plate, gold rule, bevel rim.
+
+    The card existed in the timeline but `TEXT_KINDS` sent it into the sprite
+    pass, which has no quote branch — it returned None and the whole 2.45 s
+    beat drew nothing (found by the frame-by-frame dwell audit). Now that it is
+    drawn, it gets the same finish as the chips: a gradient body, a 1 px rim
+    with a lit top edge, a gold rule on the left and a real drop shadow.
+    """
+    w = max(spr1.width, spr2.width) + 80
+    h = spr1.height + spr2.height + 60
+    pad = 26
+    im = Image.new("RGBA", (int(w + pad), int(h + pad)), (0, 0, 0, 0))
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle([pad * 0.5, pad * 0.5 + 8, pad * 0.5 + w, pad * 0.5 + h + 8],
+                                         radius=26, fill=(0, 0, 0, 130))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)))
+    body = np.zeros((int(h) + 2, int(w) + 2, 3), np.uint8)
+    yy = np.linspace(0, 1, body.shape[0])[:, None, None]
+    top = np.array([32, 37, 46], float)
+    bot = np.array([12, 14, 19], float)
+    body[:] = np.clip(top[None, None, :] * (1 - yy) + bot[None, None, :] * yy, 0, 255).astype(np.uint8)
+    body_im = Image.fromarray(body).convert("RGBA")
+    mask = Image.new("L", body_im.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, int(w), int(h)], radius=26, fill=238)
+    body_im.putalpha(mask)
+    im.alpha_composite(body_im, (int(pad * 0.5), int(pad * 0.5)))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([pad * 0.5 + 0.5, pad * 0.5 + 0.5, pad * 0.5 + w, pad * 0.5 + h],
+                        radius=26, outline=(255, 255, 255, 62), width=1)
+    d.line([(pad * 0.5 + 26, pad * 0.5 + 1.5), (pad * 0.5 + w - 26, pad * 0.5 + 1.5)],
+           fill=(255, 255, 255, 84), width=1)
+    d.rounded_rectangle([pad * 0.5 + 12, pad * 0.5 + 16, pad * 0.5 + 16, pad * 0.5 + h - 16],
+                        radius=2, fill=(255, 206, 120, 230))
+    im.alpha_composite(spr1, (int(pad * 0.5 + (w - spr1.width) / 2), int(pad * 0.5 + 18)))
+    im.alpha_composite(spr2, (int(pad * 0.5 + (w - spr2.width) / 2),
+                              int(pad * 0.5 + 26 + spr1.height)))
+    return im
+
+
+def _clamp_pt(x, y, w, h, margin=14.0):
+    """Pull a painted centre in until its own glyph box is inside the frame.
+
+    Text boxes have been clamped since the UK loop labels, but everything that
+    is *not* an `it["box"]` text — the route's gap X, a blast frame, a 3D prop
+    pasted at a coastline — was drawn at exactly its projected point. When that
+    point sits in the last 80 px of the frame the glyph is cut by the edge
+    (Darien 2.2-3.7 s: the white X at Panama, half of it outside the right
+    border). Clamping the painted centre keeps the mark legible.
+    """
+    if w >= W - 2 * margin:
+        return W / 2, y
+    if h >= H - 2 * margin:
+        return x, H / 2
+    return (min(max(x, margin + w / 2), W - margin - w / 2),
+            min(max(y, margin + h / 2), H - margin - h / 2))
+
+
+def _clamp_box(box, spr, margin=26):
+    """Keep a screen-anchored label inside the frame.
+
+    The loop labels (70.9-77.1 s) are anchored at lon -13/-14, which is off the
+    left edge of a UK frame: the word was drawn half clipped and its callout
+    entered from outside. Pulling the box inside and letting the leader do the
+    pointing is the reference's own grammar.
+    """
+    w = box[2] - box[0]
+    h = box[3] - box[1]
+    # the caption band owns the bottom of the frame: a label clamped down there
+    # printed on top of the caption (`Northern Ireland`, 76.8 s)
+    ylim = min(H - margin, gv2.CAPTION_Y - 0.055 * H) - h
+    x0 = min(max(box[0], margin), W - margin - w)
+    y0 = min(max(box[1], margin), ylim)
+    return (x0, y0, x0 + w, y0 + h)
+
+
+def _edge_point(box, target, pad=8.0):
+    """Where a leader line leaves its text box: on the box edge facing the target.
+
+    It used to start inside the box (0.18 w, 0.30 h from the centre), so the
+    line was drawn straight through the label's own letters.
+    """
+    cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+    dx, dy = target[0] - cx, target[1] - cy
+    if abs(dx) < 1e-6 and abs(dy) < 1e-6:
+        return (cx, cy)
+    sx = (box[2] - box[0]) / 2 + pad
+    sy = (box[3] - box[1]) / 2 + pad
+    t = min(sx / abs(dx) if dx else 1e9, sy / abs(dy) if dy else 1e9)
+    return (cx + dx * t, cy + dy * t)
+
+
+def _chip(fr, x, y, cw, chh, al=1.0):
+    """Pill graphic: drop shadow, vertical gradient body, bevel rim.
+
+    The first pass was one flat rounded rectangle with a 70-alpha outline, which
+    read as a sticker over the satellite plate. Here the body is a gradient
+    (lighter at the top), the rim is a 1 px light line that fades along the
+    bottom edge, and a blurred shadow sits under it so the pill floats.
+    """
+    w = int(cw + 40)
+    h = int(chh + 40)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    rad = int(chh * 0.34)
+    sh = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle([20, 20 + chh * 0.10, 20 + cw, 20 + chh + chh * 0.10],
+                                         radius=rad, fill=(0, 0, 0, 120))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(chh * 0.14)))
+    body = np.zeros((h, w, 3), np.uint8)
+    yy = np.linspace(0, 1, h)[:, None, None]
+    top = np.array([34, 41, 52], float)
+    bot = np.array([10, 13, 18], float)
+    body[:] = np.clip(top[None, None, :] * (1 - yy) + bot[None, None, :] * yy, 0, 255).astype(np.uint8)
+    body_im = Image.fromarray(body).convert("RGBA")
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([20, 20, 20 + cw, 20 + chh], radius=rad, fill=246)
+    body_im.putalpha(mask)
+    im.alpha_composite(body_im)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([20 + 0.5, 20 + 0.5, 20 + cw - 0.5, 20 + chh - 0.5], radius=rad,
+                        outline=(255, 255, 255, 52), width=1)
+    d.line([(20 + rad, 20 + 1.4), (20 + cw - rad, 20 + 1.4)], fill=(255, 255, 255, 70), width=1)
+    if al < 0.999:
+        im.putalpha(im.getchannel("A").point(lambda v: int(v * al)))
+    fr.alpha_composite(im, (int(x - w / 2), int(y - h / 2)))
+
+
+
+# ------------------------------------------------------------ map line-work
+# Two devices the UK episode never needed and the Darien reference cannot work
+# without: the route line (the Pan-American Highway, drawn on in yellow, broken
+# by a red X where the Gap is) and a measured span (the reference's 160 km
+# double arrow). Both are geometry in lon/lat, projected per frame, so they stay
+# glued to the terrain through every zoom.
+
+def _chaikin(pts, it=2):
+    """Corner-cutting of the authored waypoints (a road, not a zigzag)."""
+    for _ in range(it):
+        out = [pts[0]]
+        for a, b in zip(pts, pts[1:]):
+            out.append((0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1]))
+            out.append((0.25 * a[0] + 0.75 * b[0], 0.25 * a[1] + 0.75 * b[1]))
+        out.append(pts[-1])
+        pts = out
+    return pts
+
+
+def _resample(pts, step=3.0):
+    """Dense sample of a polyline every `step` px (so dashes have length)."""
+    out = [pts[0]]
+    carry = 0.0
+    for a, b in zip(pts, pts[1:]):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        seg = math.hypot(dx, dy)
+        if seg < 1e-6:
+            continue
+        t = (step - carry) / seg if carry else 0.0
+        while t <= 1.0:
+            out.append((a[0] + dx * t, a[1] + dy * t))
+            t += step / seg
+        carry = (carry + seg) % step
+    if out[-1] != pts[-1]:
+        out.append(pts[-1])
+    return out
+
+
+def _dash_runs(pts, on, off):
+    """Split a dense polyline into the 'on' runs of a dash pattern."""
+    runs, cur = [], [pts[0]]
+    left, drawing = on, True
+    for a, b in zip(pts, pts[1:]):
+        seg = math.hypot(b[0] - a[0], b[1] - a[1])
+        if seg <= 1e-6:
+            continue
+        pos = 0.0
+        while pos < seg - 1e-9:
+            take = min(left, seg - pos)
+            p0 = (a[0] + (b[0] - a[0]) * pos / seg, a[1] + (b[1] - a[1]) * pos / seg)
+            pos += take
+            p1 = (a[0] + (b[0] - a[0]) * pos / seg, a[1] + (b[1] - a[1]) * pos / seg)
+            if drawing:
+                cur.append(p1)
+            left -= take
+            if left <= 1e-9:
+                if drawing and len(cur) > 1:
+                    runs.append(cur)
+                    cur = []
+                drawing = not drawing
+                left = on if drawing else off
+                if drawing:
+                    cur = [p1]
+    if drawing and len(cur) > 1:
+        runs.append(cur)
+    return runs
+
+
+def _dot(fr, xy, r, al, core=(255, 255, 255), halo=True):
+    """A reference-style waypoint: white core, black ring, soft glow."""
+    if halo:
+        lay = Image.new("RGBA", (int(4 * r + 40), int(4 * r + 40)), (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        c = (lay.width / 2, lay.height / 2)
+        d.ellipse([c[0] - r * 1.9, c[1] - r * 1.9, c[0] + r * 1.9, c[1] + r * 1.9],
+                  fill=core + (int(90 * al),))
+        lay = lay.filter(ImageFilter.GaussianBlur(r * 0.9))
+        fr.alpha_composite(lay, (int(xy[0] - c[0]), int(xy[1] - c[1])))
+    d = ImageDraw.Draw(fr)
+    d.ellipse([xy[0] - r - 2, xy[1] - r - 2, xy[0] + r + 2, xy[1] + r + 2],
+              fill=(0, 0, 0, int(190 * al)))
+    d.ellipse([xy[0] - r, xy[1] - r, xy[0] + r, xy[1] + r], fill=core + (int(250 * al),))
+
+
+def glow_paste(fr, spr, x, y, al, col, radius, strength=1.0, sc=1.0):
+    """A coloured bloom behind a sprite — the reference's neon type treatment.
+
+    The green `Darién G...` wordmark at 7.6 s and the skull at 9.9 s both sit on
+    a heavy coloured halo that is wider than the glyphs and clearly *behind* them.
+    The sprite's own alpha is the stencil, tinted to `col` and blurred by
+    `radius` px, composited twice (wide/weak, tight/strong) so the core stays
+    saturated and the edge fades instead of stopping.
+    """
+    if spr is None or al <= 0.01:
+        return
+    s = spr
+    if abs(sc - 1) > 0.01:
+        s = spr.resize((max(1, int(spr.width * sc)), max(1, int(spr.height * sc))),
+                       Image.BILINEAR)
+    pad = int(radius * 2.4) + 4
+    a = s.getchannel("A")
+    for r, k in ((radius, 0.55), (radius * 0.48, 0.85)):
+        lay = Image.new("RGBA", (s.width + 2 * pad, s.height + 2 * pad), (0, 0, 0, 0))
+        tint = Image.new("RGBA", s.size, tuple(col) + (0,))
+        tint.putalpha(a.point(lambda v: int(v * k * strength)))
+        lay.alpha_composite(tint, (pad, pad))
+        lay = lay.filter(ImageFilter.GaussianBlur(max(1.0, r)))
+        fr.alpha_composite(_scaled(lay, al), (int(x - lay.width / 2), int(y - lay.height / 2)))
+
+
+def _scaled(im, al):
+    if al >= 0.999:
+        return im
+    out = im.copy()
+    out.putalpha(out.getchannel("A").point(lambda v: int(v * al)))
+    return out
+
+
+def _skull(h_px, col=(255, 250, 250)):
+    """The reference's danger mark: a cartoon skull over crossed bones.
+
+    Drawn, not stitched: the archive has no skull asset, and at 9.9 s the mark is
+    ~0.30 H tall with a red bloom, so a scaled-down 32 px icon would fall apart.
+    """
+    key = ("skull", int(h_px // 2 * 2), tuple(col))
+    hit = _ART_CACHE.get(key)
+    if hit is not None:
+        _ART_CACHE.move_to_end(key)
+        return hit
+    S = max(32, int(h_px)) * 3
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    bone = tuple(min(255, int(c * 0.96)) for c in col) + (255,)
+    bw = S * 0.115
+    for sgn in (1, -1):
+        x0, y0 = S * (0.5 - sgn * 0.30), S * (0.5 + sgn * 0.30)
+        x1, y1 = S * (0.5 + sgn * 0.30), S * (0.5 - sgn * 0.30)
+        d.line([(x0, y0), (x1, y1)], fill=bone, width=int(bw))
+        for (bx, by), ph in (((x0, y0), 0.0), ((x1, y1), 0.0)):
+            for o in (-0.055, 0.055):
+                r = bw * 0.62
+                d.ellipse([bx + o * S - r, by - r * sgn * 0.2 - r, bx + o * S + r, by - r * sgn * 0.2 + r],
+                          fill=bone)
+    # cranium + jaw
+    cx, cy, rx, ry = S * 0.5, S * 0.455, S * 0.255, S * 0.235
+    d.ellipse([cx - rx, cy - ry, cx + rx, cy + ry * 0.92], fill=tuple(col) + (255,))
+    d.rounded_rectangle([cx - rx * 0.52, cy + ry * 0.55, cx + rx * 0.52, cy + ry * 1.02],
+                        radius=int(rx * 0.18), fill=tuple(col) + (255,))
+    # eye sockets, nose, teeth in the ink of the bloom behind
+    ink = (18, 8, 10, 255)
+    for sx in (-1, 1):
+        ex = cx + sx * rx * 0.42
+        d.ellipse([ex - rx * 0.28, cy - ry * 0.34, ex + rx * 0.28, cy + ry * 0.20], fill=ink)
+    d.polygon([(cx, cy + ry * 0.18), (cx - rx * 0.13, cy + ry * 0.48),
+               (cx + rx * 0.13, cy + ry * 0.48)], fill=ink)
+    for i in (-2, -1, 0, 1, 2):
+        d.line([(cx + i * rx * 0.19, cy + ry * 0.62), (cx + i * rx * 0.19, cy + ry * 0.98)],
+               fill=ink, width=max(2, int(rx * 0.055)))
+    im = im.resize((int(h_px * 0.92), int(h_px * 0.92)), Image.LANCZOS)
+    _ART_CACHE[key] = im
+    return im
+
+
+def draw_danger(fr, ov, cam, t, a, b, al):
+    """Red danger zone: a bloom over the region plus the skull mark.
+
+    REF t=09.90 s: the highlighted jungle is a hot red cloud that bleeds past the
+    coastline, with a white skull-and-crossbones sitting in the middle of it. The
+    region fill alone (plate fills) is flat and reads as a sticker.
+    """
+    g = ov.get("lonlat") or ov.get("geo") or [-77.6, 8.4]
+    x, y = cam(float(g[0]), float(g[1]))
+    grow = min(1.0, max(0.0, (t - a) / float(ov.get("grow", 0.45))))
+    grow = 1.0 - (1.0 - grow) ** 3
+    r = float(ov.get("r", 0.34)) * W * grow
+    col = _hex(ov.get("col", [214, 22, 20]))
+    if r > 3:
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        dl = ImageDraw.Draw(lay)
+        for k, kk in ((1.0, 0.55), (0.62, 0.85)):
+            dl.ellipse([x - r * k, y - r * k * 0.86, x + r * k, y + r * k * 0.86],
+                       fill=col + (int(150 * kk * al),))
+        fr.alpha_composite(lay.filter(ImageFilter.GaussianBlur(r * 0.32)))
+    n = 1
+    if ov.get("skull", True) and grow > 0.35:
+        h_px = float(ov.get("skull_h", 0.30)) * H
+        spr = _skull(h_px)
+        sc = 0.86 + 0.14 * grow
+        if -spr.width <= x <= W + spr.width and -spr.height <= y <= H + spr.height:
+            x, y = _clamp_pt(x, y, spr.width * sc, spr.height * sc, margin=12.0)
+        else:
+            return n
+        glow_paste(fr, spr, x, y, al, col, h_px * 0.10, 1.0, sc)
+        paste(fr, spr, x, y, al=al * min(1.0, (grow - 0.35) / 0.4), sc=sc)
+        n += 1
+    return n
+
+
+def draw_route(fr, ov, cam, t, a, b, al):
+    """Route polyline: halo, glowing stroke, dash pattern, gap mark, waypoints."""
+    pts = [cam(float(x), float(y)) for x, y in ov["pts"]]
+    if len(pts) < 2:
+        return 0
+    w = max(2.0, float(ov.get("w", 0.006)) * W)
+    glow_k = float(ov.get("glow", 1.0))
+    col = _hex(ov.get("col", [250, 214, 16]))
+    rec = _resample(_chaikin(pts, 2), 3.0)
+    reveal = float(ov.get("reveal", 0.0))
+    if reveal > 0:
+        f = min(1.0, max(0.0, (t - a) / reveal))
+        f = 1.0 - (1.0 - f) ** 2
+        n = max(2, int(len(rec) * f))
+        rec = rec[:n]
+    dash = ov.get("dash")
+    runs = _dash_runs(rec, float(dash[0]), float(dash[1])) if dash else [rec]
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    for run in runs:
+        if len(run) > 1:
+            d.line(run, fill=(0, 0, 0, int(120 * al)), width=int(w + 5), joint="curve")
+    fr.alpha_composite(lay.filter(ImageFilter.GaussianBlur(1.1)))
+    if glow_k > 0:
+        glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        dg = ImageDraw.Draw(glow)
+        for run in runs:
+            if len(run) > 1:
+                dg.line(run, fill=col + (int(min(255, 150 * glow_k) * al),),
+                        width=int(w * 2.1 * max(1.0, glow_k)), joint="curve")
+        fr.alpha_composite(glow.filter(ImageFilter.GaussianBlur(w * 0.9 * max(1.0, glow_k))))
+    d2 = ImageDraw.Draw(fr)
+    for run in runs:
+        if len(run) > 1:
+            d2.line(run, fill=col + (int(255 * al),), width=int(w), joint="curve")
+    n_drawn = 1 if runs else 0
+    for xy in ov.get("dots") or []:
+        _dot(fr, cam(float(xy[0]), float(xy[1])), max(5.0, w * 1.5), al)
+    gap = ov.get("gap")
+    if gap:
+        # The reference marks the break itself, not the line: a bright X with a
+        # red bloom, sized to the frame rather than to the map.
+        g = gap.get("lonlat") or gap
+        x, y = cam(float(g[0]), float(g[1]))
+        r = float(gap.get("size", 0.075)) * W * min(1.0, 0.35 + 0.65 * al)
+        if reveal > 0:
+            r *= min(1.0, max(0.0, (t - a) / max(0.12, reveal * 0.7)))
+        if r > 2:
+            # the mark itself must stay whole: at 2.2-3.7 s the X sits on Panama
+            # which is off the right edge of the pan, so half of it was cut by
+            # the border. Clamp the glyph, not its geography — but only while its
+            # anchor is still (nearly) in view: at 0.0-1.6 s Panama is thousands
+            # of px away and a mark pinned to the edge would announce a place
+            # that is not in the shot.
+            if not (-r <= x <= W + r and -r <= y <= H + r):
+                return n_drawn
+            x, y = _clamp_pt(x, y, r * 1.3, r * 1.3, margin=6.0)
+            xk = float(ov.get("x_glow", 1.0))
+            bloom = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            db = ImageDraw.Draw(bloom)
+            for k in (1.0, 0.62):
+                for sgn in (1, -1):
+                    db.line([(x - r * k * 0.8, y - sgn * r * k * 0.8),
+                             (x + r * k * 0.8, y + sgn * r * k * 0.8)],
+                            fill=(240, 40, 34, int(min(255, 200 * xk) * al)),
+                            width=int(r * 0.46 * (1.0 + 0.4 * (xk - 1.0))))
+            fr.alpha_composite(bloom.filter(ImageFilter.GaussianBlur(r * 0.22)))
+            d3 = ImageDraw.Draw(fr)
+            for sgn in (1, -1):
+                d3.line([(x - r * 0.55, y - sgn * r * 0.55), (x + r * 0.55, y + sgn * r * 0.55)],
+                        fill=(255, 255, 255, int(252 * al)),
+                        width=max(3, int(r * 0.17 * float(ov.get("x_w", 1.0)))))
+            n_drawn += 1
+    return n_drawn
+
+
+def draw_measure(fr, ov, cam, t, a, b, al):
+    """Two-point span: double-headed arrow with its length set along it."""
+    p0, p1 = [cam(float(x), float(y)) for x, y in ov["pts"][:2]]
+    ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
+    w = max(2.0, float(ov.get("w", 0.0035)) * W)
+    col = _hex(ov.get("col", [255, 255, 255]))
+    grow = min(1.0, max(0.0, (t - a) / 0.30))
+    grow = 1.0 - (1.0 - grow) ** 3
+    q0, q1 = p0, (p0[0] + (p1[0] - p0[0]) * grow, p0[1] + (p1[1] - p0[1]) * grow)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    d.line([q0, q1], fill=(0, 0, 0, int(130 * al)), width=int(w + 5))
+    fr.alpha_composite(lay.filter(ImageFilter.GaussianBlur(1.0)))
+    d2 = ImageDraw.Draw(fr)
+    d2.line([q0, q1], fill=col + (int(255 * al),), width=int(w))
+    head = max(9.0, w * 3.4)
+    for (ax, ay), sgn, tip in ((p0, +1, q0), (p1, -1, q1)):
+        if sgn > 0 and grow < 0.98:
+            continue
+        bx, by = tip[0] + sgn * math.cos(ang) * head, tip[1] + sgn * math.sin(ang) * head
+        nx, ny = -math.sin(ang) * head * 0.45, math.cos(ang) * head * 0.45
+        d2.polygon([(tip[0], tip[1]), (bx + nx, by + ny), (bx - nx, by - ny)],
+                   fill=col + (int(255 * al),))
+    txt = ov.get("text")
+    if txt and grow > 0.55:
+        spr = _sprite(str(txt), int(float(ov.get("fs", 54))), col, "montserrat_bold", 0, TWO_TIER, 0.02)
+        rot = spr.rotate(-math.degrees(ang), expand=True, resample=Image.BICUBIC)
+        cx, cy = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
+        off = spr.height * 0.86
+        cx += -math.sin(ang) * off
+        cy += math.cos(ang) * off
+        paste(fr, rot, cx, cy, al=min(1.0, (grow - 0.55) / 0.45))
+    return 2
+
+
+def draw_overlays(items, fr, cam, t):
+    """Draw the laid-out items; returns (n_layers, text boxes)."""
+    drawn = 0
+    text_boxes = []
+    # The Wales/Ireland eyes are a device, but they were painted after the quote
+    # (prio 55 against 58) and buried the line `Wait, was that an option?` at
+    # 46.5 s. Devices that are not type go down first, so no prop can ever cover
+    # a word the viewer is meant to read.
+    items = ([o for o in items if o["ov"]["kind"] == "eyes"]
+             + [o for o in items if o["ov"]["kind"] != "eyes"])
+    for it in items:
+        if "box" not in it:
+            continue
+        ov, (a, b) = it["ov"], it["win"]
+        kind = ov["kind"]
+        # one continuous envelope: fade up from the frame it is born on, hold,
+        # then ease out over the last 0.18 s instead of vanishing between frames
+        # A device that covers a third of the frame (the 7.6 s wordmark, the 9.9 s
+        # danger bloom) cannot materialise in 0.15 s: the frame difference jumps
+        # from 0.3 to 13 in one frame and the eye reads a flash-cut. Those two
+        # carry a longer authored fade.
+        al = _fade_in(t, a, float(ov.get("fade_in", 0.15)))
+        if b is not None:
+            al *= _fade_out(t, b, 0.18)
+        if al <= 0.02:
+            continue
+        x, y = it["anchor"]
+        spr = it.get("spr")
+        if kind == "route":
+            drawn += draw_route(fr, ov, cam, t, a, b, al) or 0
+            continue
+        if kind == "danger":
+            drawn += draw_danger(fr, ov, cam, t, a, b, al) or 0
+            continue
+        if kind == "measure":
+            drawn += draw_measure(fr, ov, cam, t, a, b, al) or 0
+            continue
+        if kind in ("wordmark", "label", "display", "chip", "number", "capital"):
+            p = _settle((t - a) / 0.34, 0.10)
+            if kind == "capital" and it.get("dot"):
+                dx_, dy_ = it["dot"]
+                d0 = ImageDraw.Draw(fr)
+                r0 = 10 * p
+                d0.ellipse([dx_ - r0 - 2.5, dy_ - r0 - 2.5, dx_ + r0 + 2.5, dy_ + r0 + 2.5],
+                           fill=(0, 0, 0, int(185 * al)))
+                d0.ellipse([dx_ - r0, dy_ - r0, dx_ + r0, dy_ + r0],
+                           fill=(255, 255, 255, int(250 * al)))
+            sc = 1.0 if kind in ("wordmark", "chip", "number", "capital") else 0.86 + 0.14 * p
+            if kind == "number" and ov.get("chip"):
+                d = ImageDraw.Draw(fr)
+                cw, chh = spr.width * 0.92, spr.height * 0.86
+                d.rounded_rectangle([x - cw / 2, y - chh / 2, x + cw / 2, y + chh / 2],
+                                    radius=int(chh * 0.22), fill=_hex(ov["chip"]) + (236,))
+                drawn += 1
+            if kind == "chip":
+                cw, chh = spr.width + 46, spr.height * 1.34
+                _chip(fr, x, y, cw, chh, al)
+                paste(fr, spr, x, y, al=al)
+                drawn += 1
+                continue
+            if kind == "wordmark" and ov.get("glow"):
+                glow_paste(fr, spr, x, y, al * float(ov.get("glow_alpha", 1.0)),
+                           _hex(ov["glow"]), max(4.0, spr.height * float(ov.get("glow_r", 0.07))),
+                           float(ov.get("glow_k", 1.0)), sc)
+            paste(fr, spr, x, y, al=al, sc=sc)
+            drawn += 1
+            if kind in ("label", "capital"):
+                text_boxes.append(it["box"])
+            target = None
+            if kind in ("label", "number"):
+                if ov.get("region"):
+                    g = labels_v2.main_mass(ov["region"])
+                    if g is not None:
+                        p0 = g.representative_point()
+                        target = cam(p0.x, p0.y)
+                elif ov.get("leader"):
+                    target = cam(float(ov["leader"][0]), float(ov["leader"][1]))
+            # a region name is never pointed at (REF t=09.00s: no dot, no arrow)
+            if ov.get("region"):
+                target = None
+            if target is not None and (it.get("need_leader") or ov.get("leader")):
+                # a callout that lands on a badge or another label points at the
+                # wrong thing; it is dropped rather than drawn into another object
+                blocked = any(o is not it and "box" in o
+                              and o["box"][0] - 6 <= target[0] <= o["box"][2] + 6
+                              and o["box"][1] - 6 <= target[1] <= o["box"][3] + 6
+                              for o in items)
+                if not blocked and math.hypot(target[0] - x, target[1] - y) > 55 \
+                        and 0 <= x <= W and 0 <= y <= H:
+                    draw_leader(fr, _edge_point(it["box"], target), target, al=al)
+                    drawn += 1
+            continue
+        if kind == "hex_badge":
+            p = _settle((t - a) / 0.44, 0.07)
+            spr = _badge(ov["size_w"] * (0.72 + 0.28 * p), _hex(ov["col"]), ov.get("icon"))
+            x, y = _clamp_pt(x, y, spr.width, spr.height)
+            paste(fr, spr, x, y, al=al)
+            drawn += 1
+            continue
+        if kind == "flag_card":
+            spr = _flag(ov["flag"], ov.get("size_w", 0.2), ov.get("crown"))
+            p = _settle((t - a) / 0.38, 0.09)
+            x, y = _clamp_pt(x, y, spr.width, spr.height, margin=10.0)
+            paste(fr, spr, x, y, al=al, sc=0.8 + 0.2 * p)
+            drawn += 1
+            continue
+        if kind == "prop":
+            h_px = ov.get("h", 0.09) * H
+            ic = str(ov.get("icon") or "")
+            if ic == "swords":
+                spr = glyph_swords(int(h_px))
+            elif ic.startswith("art:"):
+                spr = _prop_art(ic[4:], int(h_px))
+            else:
+                spr = prop_white(ic, h_px, tuple(ov.get("col", WHITE)))
+            if spr is None:
+                continue
+            p = _settle((t - a) / 0.36, 0.09)
+            x, y = _clamp_pt(x, y, spr.width, spr.height)
+            paste(fr, spr, x, y, al=al, sc=0.7 + 0.3 * p)
+            drawn += 1
+            continue
+        if kind == "quote":
+            # REF t=46.00s: the quote is type on the map, not a card. The dark
+            # plate the first pass drew was one more black box the reference does
+            # not have, so the words sit straight on the plate with the same
+            # three-tier shadow the labels use.
+            spr1 = _sprite(ov["text"], 52, (255, 255, 255), "playfair_italic_black",
+                           0, [{"dx": 0, "dy": 2, "blur": 2, "col": (0, 0, 0), "alpha": 175},
+                               {"dx": 1, "dy": 7, "blur": 13, "col": (0, 0, 0), "alpha": 130}], -0.01)
+            spr2 = _sprite(ov.get("sub", ""), 34, (255, 210, 120), "cormorant_semibold",
+                           0, [{"dx": 0, "dy": 2, "blur": 2, "col": (0, 0, 0), "alpha": 165},
+                               {"dx": 1, "dy": 6, "blur": 11, "col": (0, 0, 0), "alpha": 120}], 0.03)
+            gap = 18
+            tot = spr1.height + (gap + spr2.height if spr2.width else 0)
+            y0 = y - tot / 2
+            if spr1.width:
+                paste(fr, spr1, x, y0 + spr1.height / 2, al=al)
+            if spr2.width:
+                paste(fr, spr2, x, y0 + spr1.height + gap + spr2.height / 2, al=al)
+            drawn += 1
+            continue
+        if kind == "blast":
+            p = _pop(t, a, 0.5)
+            im = Image.open("/workspace/flipcut-archive/ggt_template/assets/blasts/explosion03.png").convert("RGBA")
+            s = int(ov.get("size", 0.16) * H * (0.6 + 0.6 * p))
+            im = im.resize((s, int(s * im.height / im.width)), Image.LANCZOS)
+            if im.getchannel("A").getextrema()[1] < 10:
+                im = Image.open("/workspace/flipcut-archive/ggt_template/assets/blasts/explosion06.png").convert("RGBA")
+                im = im.resize((s, int(s * im.height / im.width)), Image.LANCZOS)
+            x, y = _clamp_pt(x, y, im.width, im.height, margin=8.0)
+            paste(fr, im, x, y, al=al * 0.95)
+            drawn += 1
+            continue
+        if kind == "eyes":
+            r = ov.get("size", 0.05) * H
+            d = ImageDraw.Draw(fr)
+            for sx in (-1, 1):
+                cx = x + sx * r * 1.15
+                d.ellipse([cx - r, y - r, cx + r, y + r], fill=(255, 255, 255, 250),
+                          outline=(20, 20, 20, 255), width=3)
+                d.ellipse([cx - r * 0.42, y - r * 0.42, cx + r * 0.42, y + r * 0.42], fill=(15, 15, 15, 255))
+                d.line([(cx - r * 0.92, y - r * 1.18), (cx + r * 0.92, y - r * 0.98)],
+                       fill=(20, 20, 20, 255), width=max(3, int(r * 0.12)))
+            drawn += 1
+            continue
+        if kind == "crowd":
+            # REF t=79 s is a cluster of white three-dimensional people standing
+            # on the country, several rows deep and slightly overlapped. The old
+            # version pasted one flat keyhole icon n times in a straight line,
+            # which read as a decorative border, not a crowd.
+            n = int(ov.get("n", 9))
+            hh = 0.062 * H
+            rng = random.Random(f"{ov.get('geo')}-{n}")
+            # a loose clump, back rows first: scattered x, three depths, varied
+            # scale, so it reads as a crowd standing on the country
+            cols = max(3, int(round(n ** 0.5 * 1.7)))
+            rows = max(2, int(math.ceil(n / cols)))
+            for r in range(rows):
+                depth = rows - 1 - r
+                sc = 1.0 - 0.11 * depth
+                for i in range(cols):
+                    if r * cols + i >= n:
+                        break
+                    fx = (i - (cols - 1) / 2) * hh * 0.52 + rng.uniform(-hh * 0.22, hh * 0.22)
+                    fy = -depth * hh * 0.42 + rng.uniform(-hh * 0.10, hh * 0.10)
+                    v = rng.randint(0, 2)
+                    paste(fr, _figure(int(hh * sc * (0.90 + 0.10 * v)), ov.get("col")),
+                          x + fx, y + fy, al=al * (0.92 if depth else 1.0))
+                    drawn += 1
+            continue
+        if kind == "flash":
+            peak = float(ov.get("peak", 0.9))
+            u = (t - a) / max(1e-6, (b - a))
+            env = math.sin(math.pi * min(1.0, max(0.0, u))) ** 0.6
+            lay = Image.new("RGBA", (W, H), (255, 255, 255, int(255 * peak * env)))
+            fr.alpha_composite(lay)
+            drawn += 1
+    return drawn, text_boxes
+
+
+_BADGE_CACHE = OrderedDict()
+_FLAG_CACHE = OrderedDict()
+
+
+_ART_CACHE = OrderedDict()
+
+
+def _prop_art(name, h_px):
+    """A real building/object from the archive's 3D icon set (keeps its shading).
+
+    `prop_white` flattens an opaque icon into a single white alpha mask, which is
+    how the Custom House and the Palace of Westminster ended up as white blobs.
+    These carry their own light and shadow, so they are used as drawn, on top of
+    a soft contact shadow so they sit on the plate instead of floating.
+    """
+    key = (name, int(h_px))
+    hit = _ART_CACHE.get(key)
+    if hit is not None:
+        _ART_CACHE.move_to_end(key)
+        return hit
+    p = Path("/workspace/flipcut-archive/ggt_template/assets/icons/fluent_color") / f"{name}.png"
+    if not p.is_file():
+        return None
+    im = Image.open(p).convert("RGBA")
+    hh = max(8, int(h_px))
+    im = im.resize((max(1, int(im.width * hh / im.height)), hh), Image.LANCZOS)
+    pad = max(6, int(hh * 0.10))
+    out = Image.new("RGBA", (im.width + 2 * pad, im.height + 2 * pad), (0, 0, 0, 0))
+    sh = Image.new("RGBA", out.size, (0, 0, 0, 0))
+    a = im.getchannel("A").point(lambda v: int(v * 0.62))
+    sh.paste(Image.new("RGBA", im.size, (0, 0, 0, 255)), (pad + 2, pad + 6), a)
+    out.alpha_composite(sh.filter(ImageFilter.GaussianBlur(max(3, hh * 0.05))))
+    out.alpha_composite(im, (pad, pad))
+    _ART_CACHE[key] = out
+    while len(_ART_CACHE) > 20:
+        _ART_CACHE.popitem(last=False)
+    return out
+
+
+_FIG_CACHE = OrderedDict()
+
+
+def _figure(h_px, tint=None):
+    """One small white figure with its own shading, so a crowd reads as people."""
+    key = (int(h_px // 4 * 4), tuple(tint) if tint else None)
+    hit = _FIG_CACHE.get(key)
+    if hit is not None:
+        _FIG_CACHE.move_to_end(key)
+        return hit
+    S = key[0] * 2
+    im = Image.new("RGBA", (S, int(S * 0.86)), (0, 0, 0, 0))
+    w, h = im.size
+    d = ImageDraw.Draw(im)
+    # drop shadow on the ground
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).ellipse([w * 0.16, h * 0.86, w * 0.84, h * 0.99], fill=(0, 0, 0, 105))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(S * 0.012)))
+    # torso: shoulders wider than the waist, then two legs with a gap
+    body = [(w * 0.30, h * 0.72), (w * 0.27, h * 0.44), (w * 0.33, h * 0.33),
+            (w * 0.67, h * 0.33), (w * 0.73, h * 0.44), (w * 0.70, h * 0.72)]
+    d.polygon(body, fill=(246, 244, 240, 255), outline=(120, 120, 118, 60))
+    d.rounded_rectangle([w * 0.34, h * 0.35, w * 0.66, h * 0.58], radius=int(w * 0.15),
+                        fill=(252, 251, 248, 255))
+    for lx in (0.355, 0.645):
+        d.rounded_rectangle([w * lx - w * 0.085, h * 0.66, w * lx + w * 0.085, h * 0.95],
+                            radius=int(w * 0.06), fill=(243, 241, 236, 255),
+                            outline=(120, 120, 118, 55))
+    # head with a soft side shadow
+    hr = w * 0.175
+    hx, hy = w * 0.5, h * 0.20
+    d.ellipse([hx - hr * 1.08, hy - hr * 1.02, hx + hr * 1.08, hy + hr * 1.10],
+              fill=(120, 118, 114, 70))
+    d.ellipse([hx - hr, hy - hr, hx + hr, hy + hr], fill=(250, 249, 246, 255))
+    d.ellipse([hx - hr * 0.62, hy - hr * 0.72, hx + hr * 0.30, hy + hr * 0.10],
+              fill=(255, 255, 252, 160))
+    # arm sliver so two figures standing side by side do not merge into one mass
+    d.line([(w * 0.275, h * 0.46), (w * 0.245, h * 0.72)], fill=(230, 228, 222, 230), width=max(2, int(S * 0.024)))
+    d.line([(w * 0.725, h * 0.46), (w * 0.755, h * 0.72)], fill=(230, 228, 222, 230), width=max(2, int(S * 0.024)))
+    im = im.resize((key[0], int(im.height / 2)), Image.LANCZOS)
+    if key[1]:
+        from PIL import ImageChops
+        r, g, b, a = im.split()
+        r = ImageChops.multiply(r, Image.new("L", im.size, key[1][0]))
+        g = ImageChops.multiply(g, Image.new("L", im.size, key[1][1]))
+        b = ImageChops.multiply(b, Image.new("L", im.size, key[1][2]))
+        im = Image.merge("RGBA", (r, g, b, a))
+    _FIG_CACHE[key] = im
+    while len(_FIG_CACHE) > 24:
+        _FIG_CACHE.popitem(last=False)
+    return im
+
+
+def _badge(size_w, col, icon):
+    """Badges are drawn per frame; the 3x supersample has to be cached or it costs
+    a third of a second on every frame the hex is up."""
+    key = (round(float(size_w), 4), tuple(col), icon)
+    hit = _BADGE_CACHE.get(key)
+    if hit is not None:
+        _BADGE_CACHE.move_to_end(key)
+        return hit
+    spr = badge_sprite(size_w, col, _glyph(icon))
+    _BADGE_CACHE[key] = spr
+    while len(_BADGE_CACHE) > 40:
+        _BADGE_CACHE.popitem(last=False)
+    return spr
+
+
+def _flag(flag, size_w, crown):
+    key = (flag, round(float(size_w), 4), bool(crown))
+    hit = _FLAG_CACHE.get(key)
+    if hit is not None:
+        _FLAG_CACHE.move_to_end(key)
+        return hit
+    spr = flag_card(flag, size_w, crown)
+    _FLAG_CACHE[key] = spr
+    while len(_FLAG_CACHE) > 40:
+        _FLAG_CACHE.popitem(last=False)
+    return spr
+
+
+def _glyph(name):
+    return {"crown": glyph_crown, "passport": glyph_passport, "guard": glyph_guard}.get(name)
+
+
+# ------------------------------------------------------------------ typo
+def active_caption(tl, t):
+    """The cue on screen at t (caption_cues: clause order alone lost short ones)."""
+    return active_cue(tl, t)
+
+
+CAP_SHADOW = [{"dx": 0, "dy": 1, "blur": 1.8, "col": (0, 0, 0), "alpha": 190},
+              {"dx": 0, "dy": 6, "blur": 13, "col": (0, 0, 0), "alpha": 118}]
+
+
+def caption_spr(cap, fs):
+    """Caption sprite, cached by string: gv2.caption_sprite re-set the type each
+    frame, which is the single most expensive thing the compositor did."""
+    return _sprite(cap, fs, WHITE, "montserrat_bold", 0, CAP_SHADOW, 0.014)
+
+
+def draw_caption(fr, tl, t, avoid=()):
+    """One caption line, entering in 0.20 s and leaving only when the speech does.
+
+    The v2 caption popped in at 94 % and grew on a linear ramp — a scale-in with
+    no easing reads as a flicker on a 6-word line. It now enters on the same 1 %
+    overshoot settle the overlays use and fades up over 0.10 s, and it only fades
+    out at its end when no other caption is about to take its place (two captions
+    cross-fading on the same baseline would be unreadable for four frames).
+    Returns (n_drawn, box).
+    """
+    c = active_caption(tl, t)
+    if not c:
+        return 0, None
+    cap = (c.get("cap") or "").strip()
+    if not cap:
+        return 0, None
+    fs = gv2.CAPTION_FS
+    spr = caption_spr(cap, fs)
+    while spr.width > W * 0.90 and fs > 30:
+        fs -= 3
+        spr = caption_spr(cap, fs)
+    u = (t - c["t0"]) / 0.20
+    sc = 0.94 + 0.06 * _settle(u, 0.06)
+    al = _fade_in(t, c["t0"], 0.07)
+    cue = caption_cues(tl)
+    try:
+        i = cue.index(c)
+    except ValueError:
+        i = -1
+    nxt = cue[i + 1] if 0 <= i < len(cue) - 1 else None
+    if nxt is None or nxt["t0"] - c["t1"] > 0.15:
+        al *= _fade_out(t, c["t1"], 0.10)
+    if al <= 0.02:
+        return 0, None
+    paste(fr, spr, W / 2, gv2.CAPTION_Y, al=al, sc=sc)
+    hw, hh = spr.width * sc / 2, spr.height * sc / 2
+    return 1, (W / 2 - hw, gv2.CAPTION_Y - hh, W / 2 + hw, gv2.CAPTION_Y + hh)
+
+
+def painted_bounds(items, cam=None, t=None):
+    """(kind, label, box) for everything that gets painted, geo glyphs included.
+
+    `it["box"]` covers type and the boxed devices, but the route's gap X, the
+    danger skull and the measure arrows are drawn from projected points, so
+    they had no place in any bounds check — which is why the half-cut X at
+    2.2-3.7 s survived `overflow_audit` (it only looked at TEXTISH items).
+    This is the single measurement both the audit script and the QC gate read.
+    """
+    out = []
+    for it in items or ():
+        ov = it["ov"]
+        kind = ov["kind"]
+        if kind == "route":
+            gap = ov.get("gap")
+            if gap:
+                g = gap.get("lonlat") or gap
+                x, y = cam(float(g[0]), float(g[1]))
+                r = float(gap.get("size", 0.075)) * W
+                if not (-r <= x <= W + r and -r <= y <= H + r):
+                    continue
+                x, y = _clamp_pt(x, y, r * 1.3, r * 1.3, margin=6.0)
+                out.append((kind, "gap", (x - r * 0.55, y - r * 0.55,
+                                          x + r * 0.55, y + r * 0.55)))
+            continue
+        if kind == "danger":
+            if ov.get("skull", True):
+                h_px = float(ov.get("skull_h", 0.30)) * H
+                g = ov.get("lonlat") or ov.get("geo") or [-77.6, 8.4]
+                x, y = cam(float(g[0]), float(g[1]))
+                if not (-h_px <= x <= W + h_px and -h_px <= y <= H + h_px):
+                    continue
+                x, y = _clamp_pt(x, y, h_px * 1.24, h_px, margin=12.0)
+                out.append((kind, "skull", (x - h_px * 0.62, y - h_px / 2,
+                                            x + h_px * 0.62, y + h_px / 2)))
+            continue
+        if kind == "measure":
+            pts = [cam(float(px), float(py)) for px, py in ov["pts"][:2]]
+            xs = [p[0] for p in pts]
+            ys = [p[1] for p in pts]
+            out.append((kind, ov.get("text"), (min(xs) - 14, min(ys) - 14,
+                                               max(xs) + 14, max(ys) + 14)))
+            continue
+        if "box" in it and it.get("spr") is not None:
+            out.append((kind, ov.get("text"), it["box"]))
+    return out

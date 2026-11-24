@@ -1,0 +1,21 @@
+{
+ "texts": [
+  "You can drive all the way from Alaska to Panama, and from Colombia to Chile. But you cannot drive across this.",
+  "This is the Darien Gap: a hundred and sixty kilometres of dense tropical jungle, swamps, rivers and mountains, on the border of two countries.",
+  "It is the only break in the Pan-American Highway, the longest road humanity has ever tried to build.",
+  "So why was this road never built here?",
+  "A hundred and sixty kilometres of forest, rivers and swamps, wedged between Panama and Colombia.",
+  "It rains almost every day, and every track turns to mud.",
+  "The cost runs into the billions, and no one can maintain a road through there.",
+  "In 1972 the highway stopped here, and fifty years later it still stops here.",
+  "For migrants it is the only land route north.",
+  "They walk for days through mud and rivers, and not all of them arrive.",
+  "Armed gangs control much of the route, and kidnapping is part of the price.",
+  "That is why the Gap is still a gap.",
+  "No road. No bridge. Just jungle, a border, and the people who cross it."
+ ],
+ "speed": 1.2,
+ "outdir": "/workspace/work/ggt_v2/episodes/darien_gap/audio/beat4",
+ "voice": "M1",
+ "force": true
+}

@@ -1,0 +1,318 @@
+{
+ "passed": 18,
+ "total": 18,
+ "gates": [
+  {
+   "gate": "WPM_BAND",
+   "ok": true,
+   "windows": [
+    [
+     0.0,
+     198.0
+    ],
+    [
+     5.0,
+     192.0
+    ],
+    [
+     10.0,
+     174.0
+    ],
+    [
+     15.0,
+     168.0
+    ],
+    [
+     20.0,
+     156.0
+    ],
+    [
+     25.0,
+     168.0
+    ],
+    [
+     30.0,
+     174.0
+    ],
+    [
+     35.0,
+     180.0
+    ],
+    [
+     40.0,
+     204.0
+    ],
+    [
+     45.0,
+     186.0
+    ],
+    [
+     50.0,
+     158.9
+    ],
+    [
+     55.0,
+     147.7
+    ]
+   ],
+   "min": 147.7,
+   "max": 204.0,
+   "ref_min": 132.0,
+   "ref_max": 222.0,
+   "ref_source": "story ref_stats",
+   "share_within_30_of_ref": 0.917,
+   "note": "our 10 s windows vs the reference's own 10 s windows (same metric on both, +-30 WPM); the reference itself runs 127-216"
+  },
+  {
+   "gate": "CLAUSE_MAX",
+   "ok": true,
+   "max_s": 3.24,
+   "at": "b04_road",
+   "text": "the longest road humanity has ever tried to build.",
+   "limit": 3.5
+  },
+  {
+   "gate": "EVENT_GAP",
+   "ok": true,
+   "n_events": 69,
+   "max_gap_s": 2.27,
+   "at": 7.4,
+   "violations": 0,
+   "over_2_4s": [],
+   "limit": 3.2
+  },
+  {
+   "gate": "LAYER_MIN",
+   "ok": true,
+   "frames": 413,
+   "min": 5,
+   "max": 8,
+   "share_below_5": 0.0,
+   "first_below": [],
+   "limit": 5
+  },
+  {
+   "gate": "HOLD_ALIVE",
+   "ok": true,
+   "hold_windows": 299,
+   "drift_min": 0.0073,
+   "drift_p50": 0.022,
+   "drift_max": 24.6876,
+   "band": [
+    0.008,
+    0.1
+   ],
+   "frozen_samples": 0,
+   "note": "window = outside every burst window and its 0.30 s landing"
+  },
+  {
+   "gate": "CAM_BURST",
+   "ok": true,
+   "moves": 21,
+   "moves_per_10s": 3.56,
+   "burst_len_s": [
+    0.58,
+    1.25
+   ],
+   "moving_share": 0.356,
+   "zoom_range_x": 46.67,
+   "roll_deg": 0.0,
+   "mode_mix": {
+    "pan": 6,
+    "zoom_in": 10,
+    "zoom_out": 5
+   },
+   "bursts": 22,
+   "bursts_per_10s": 3.72,
+   "max_burst_gap_s": 2.61,
+   "max_burst_gap_at": 5.32,
+   "peak_to_median_burst_ratio": 2.17,
+   "peak_px_max": 26.6,
+   "peak_px_median": 12.3,
+   "max_still_s": 2.67,
+   "limits": {
+    "moves_per_10s": [
+     2.0,
+     5.5
+    ],
+    "burst_s": [
+     0.35,
+     1.25
+    ],
+    "moving_share": [
+     0.14,
+     0.36
+    ],
+    "zoom_range_x": 210.0,
+    "max_burst_gap_s": 3.5,
+    "peak_to_median_burst_ratio": 3.5,
+    "max_still_s": 6.0
+   }
+  },
+  {
+   "gate": "ZOOM_BAND",
+   "ok": true,
+   "peak_pct_s": 505.8,
+   "peak_at": 5.89,
+   "steady_p95": 237.5,
+   "limits": {
+    "steady": 90,
+    "whip": 600
+   },
+   "hard_cuts_excluded": 5,
+   "ease": "creep + exponential burst (camera_burst.py)"
+  },
+  {
+   "gate": "CAM_FLOW",
+   "ok": true,
+   "disp_jump_px": 2.33,
+   "zoom_jump_pct": 1.44,
+   "key_snap_px": 0.31,
+   "key_snap_at": 48.78,
+   "reversals_over_3pct": 0,
+   "limits": {
+    "disp_jump_px": 3.0,
+    "zoom_jump_pct": 1.5,
+    "key_snap_px": 3.0,
+    "reversals": 0
+   },
+   "burst_ramps_excluded": 22,
+   "ease": "creep + exponential burst per composition (camera_burst.py); bursts start from the creep speed, so every boundary is C1"
+  },
+  {
+   "gate": "TEXT_LOCK",
+   "ok": true,
+   "frames": 1772,
+   "elements": 29,
+   "max_unexplained_px": 0.0,
+   "limit_px": 6.0,
+   "jumping": {}
+  },
+  {
+   "gate": "CAPTION_BOX",
+   "ok": true,
+   "clauses": 32,
+   "y_pct": 71.4,
+   "cap_pct_h": 2.42,
+   "max_words": 6,
+   "over_6_words": []
+  },
+  {
+   "gate": "SILENCE_ZERO",
+   "ok": true,
+   "first_word_s": 0.1,
+   "first_caption_s": 0.1,
+   "limits": {
+    "word": 0.15,
+    "caption": 0.1,
+    "change": 0.5
+   }
+  },
+  {
+   "gate": "PAUSE_BAND",
+   "ok": true,
+   "n": 31,
+   "max_s": 0.81,
+   "share_under_0.25": 0.355,
+   "limit_share": 0.4
+  },
+  {
+   "gate": "PLATE_TURN",
+   "ok": true,
+   "turns": 4,
+   "turn_gaps_s": [
+    2.79,
+    27.32,
+    8.1
+   ],
+   "hard_cuts": 0,
+   "limit_hard": 5,
+   "limit_source": "story ref_stats"
+  },
+  {
+   "gate": "TEXT_DWELL",
+   "ok": true,
+   "frames_replayed": 1802,
+   "window_s": 60.07,
+   "overlay_min_s": 1.467,
+   "overlay_median_s": 2.367,
+   "caption_min_s": 0.8,
+   "caption_median_s": 1.533,
+   "overlays_under_min": 0,
+   "captions_under_min": 0,
+   "invisible": [],
+   "worst": [],
+   "limits": {
+    "caption_s": 0.7,
+    "overlay_s": {
+     "label": 1.3,
+     "capital": 1.35,
+     "chip": 1.3,
+     "number": 1.3,
+     "display": 1.3,
+     "wordmark": 0.6,
+     "quote": 1.5,
+     "route": 1.6,
+     "measure": 1.5
+    }
+   }
+  },
+  {
+   "gate": "MIX_HEADROOM",
+   "ok": true,
+   "peak_linear": 0.841,
+   "lufs": -14.2,
+   "bed": null,
+   "silence_ratio": 0.1998,
+   "longest_silence_s": 0.82
+  },
+  {
+   "gate": "FILL_CONTEXT",
+   "ok": true,
+   "fills": 10,
+   "subjects": [
+    "ARMED GANGS",
+    "BILLIONS",
+    "Darien Gap",
+    "Darién Gap",
+    "Panama|Darién",
+    "WHY?"
+   ],
+   "violations": [],
+   "limit": 0,
+   "note": "rule: subject / said / overlay target / carried (a<0) / why"
+  },
+  {
+   "gate": "PLATE_PAD",
+   "ok": true,
+   "frames": 355,
+   "worst_pad_frac": 0.0,
+   "frames_with_pad": 0,
+   "worst": [],
+   "sources": {
+    "darien_wide": 106,
+    "world_z4": 16,
+    "darien_mid": 59,
+    "darien_close": 147,
+    "darien_s2_hi": 27
+   },
+   "limit": "0 (every frame carried by a plate, antimeridian wraps)"
+  },
+  {
+   "gate": "SAFE_MARGIN",
+   "ok": true,
+   "frames": 237,
+   "painted": 203,
+   "off_frame": 0,
+   "worst": [],
+   "limit": "0 glyphs outside 0..W / 0..H"
+  }
+ ],
+ "diagnostics": {
+  "text_overlap": {
+   "frames": 450,
+   "max": 0.0,
+   "over_10pct": 0
+  }
+ }
+}

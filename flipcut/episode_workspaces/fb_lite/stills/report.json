@@ -1,0 +1,116 @@
+[
+ {
+  "cut": 1,
+  "cam": [
+   4.0,
+   46.9,
+   44.0
+  ],
+  "layers": 12,
+  "worst_text_overlap": 0.0,
+  "caption_box": [
+   70.0,
+   1301.9,
+   1010.0,
+   1439.9
+  ],
+  "caption_alpha": 1.0,
+  "caption_scrim": false,
+  "path": "/workspace/work/fb_lite/stills/cut1.png"
+ },
+ {
+  "cut": 2,
+  "cam": [
+   0.3,
+   43.3,
+   15.0
+  ],
+  "layers": 11,
+  "worst_text_overlap": 0.0,
+  "caption_box": [
+   84.5,
+   1297.9,
+   995.5,
+   1443.9
+  ],
+  "caption_alpha": 1.0,
+  "caption_scrim": false,
+  "path": "/workspace/work/fb_lite/stills/cut2.png"
+ },
+ {
+  "cut": 3,
+  "cam": [
+   -25.0,
+   16.0,
+   118.0
+  ],
+  "layers": 10,
+  "worst_text_overlap": 0.0,
+  "caption_box": [
+   108.0,
+   1297.9,
+   972.0,
+   1443.9
+  ],
+  "caption_alpha": 1.0,
+  "caption_scrim": false,
+  "path": "/workspace/work/fb_lite/stills/cut3.png"
+ },
+ {
+  "cut": 4,
+  "cam": [
+   -52.8,
+   3.4,
+   9.0
+  ],
+  "layers": 11,
+  "worst_text_overlap": 0.0,
+  "caption_box": [
+   58.0,
+   1307.4,
+   1022.0,
+   1434.4
+  ],
+  "caption_alpha": 1.0,
+  "caption_scrim": false,
+  "path": "/workspace/work/fb_lite/stills/cut4.png"
+ },
+ {
+  "cut": 5,
+  "cam": [
+   -52.8,
+   3.4,
+   9.0
+  ],
+  "layers": 13,
+  "worst_text_overlap": 0.0,
+  "caption_box": [
+   61.5,
+   1301.9,
+   1018.5,
+   1439.9
+  ],
+  "caption_alpha": 1.0,
+  "caption_scrim": false,
+  "path": "/workspace/work/fb_lite/stills/cut5.png"
+ },
+ {
+  "cut": 6,
+  "cam": [
+   -52.8,
+   3.2,
+   17.5
+  ],
+  "layers": 11,
+  "worst_text_overlap": 0.0,
+  "caption_box": [
+   55.5,
+   1307.4,
+   1024.5,
+   1434.4
+  ],
+  "caption_alpha": 1.0,
+  "caption_scrim": false,
+  "path": "/workspace/work/fb_lite/stills/cut6.png"
+ }
+]
