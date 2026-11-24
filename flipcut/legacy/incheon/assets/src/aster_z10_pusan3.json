@@ -1,0 +1,14 @@
+{
+ "name": "aster_z10_pusan3",
+ "layer": "ASTER_GDEM_Color_Shaded_Relief",
+ "zoom": 10,
+ "time": "default",
+ "lon0": 127.85,
+ "lat0": 33.95,
+ "lon1": 129.95,
+ "lat1": 36.25,
+ "px_x0": 224169.52888888892,
+ "px_y0": 102714.82917159192,
+ "w": 1529,
+ "h": 2047
+}
