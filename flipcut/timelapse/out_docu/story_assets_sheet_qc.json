@@ -1,0 +1,163 @@
+{
+ "sheet": [
+  2400,
+  5842
+ ],
+ "manifest": 74,
+ "story": 14,
+ "cards": 14,
+ "panels": 10,
+ "panel_sprites": 13,
+ "qc_items": 176,
+ "text_overlaps": 0,
+ "text_overlap_pairs": [],
+ "sprite_overlaps": 0,
+ "sprite_overlap_pairs": [],
+ "sprite_outside_panel": 0,
+ "sprite_outside_pairs": [],
+ "out_of_bounds": 0,
+ "oob_items": [],
+ "halo_all_zero": true,
+ "base_all_zero": true,
+ "corner_all_zero": true,
+ "ids": [
+  "char_king_ancient_docu",
+  "char_prophet_priest_docu",
+  "char_envoy_general_docu",
+  "char_scholar_scribe_docu",
+  "char_leader_modern_docu",
+  "char_engineer_analyst_docu",
+  "landmark_babylon_gate_docu",
+  "landmark_nineveh_citadel_docu",
+  "landmark_roman_forum_docu",
+  "landmark_ancient_port_docu",
+  "landmark_wilderness_camp_docu",
+  "landmark_medieval_keep_docu",
+  "landmark_modern_capitol_docu",
+  "landmark_industrial_hub_docu"
+ ],
+ "panels_detail": [
+  {
+   "key": "babylon",
+   "lon": 44.42,
+   "lat": 32.54,
+   "sprites": [
+    [
+     "landmark_babylon_gate_docu",
+     300
+    ]
+   ]
+  },
+  {
+   "key": "nineveh",
+   "lon": 43.15,
+   "lat": 36.36,
+   "sprites": [
+    [
+     "landmark_nineveh_citadel_docu",
+     280
+    ]
+   ]
+  },
+  {
+   "key": "rome",
+   "lon": 12.49,
+   "lat": 41.89,
+   "sprites": [
+    [
+     "landmark_roman_forum_docu",
+     290
+    ]
+   ]
+  },
+  {
+   "key": "port",
+   "lon": 34.89,
+   "lat": 32.5,
+   "sprites": [
+    [
+     "landmark_ancient_port_docu",
+     280
+    ]
+   ]
+  },
+  {
+   "key": "camp",
+   "lon": 33.97,
+   "lat": 28.54,
+   "sprites": [
+    [
+     "landmark_wilderness_camp_docu",
+     270
+    ]
+   ]
+  },
+  {
+   "key": "keep",
+   "lon": 36.29,
+   "lat": 34.76,
+   "sprites": [
+    [
+     "landmark_medieval_keep_docu",
+     290
+    ]
+   ]
+  },
+  {
+   "key": "capitol",
+   "lon": -77.01,
+   "lat": 38.89,
+   "sprites": [
+    [
+     "landmark_modern_capitol_docu",
+     250
+    ]
+   ]
+  },
+  {
+   "key": "hub",
+   "lon": 55.03,
+   "lat": 25.01,
+   "sprites": [
+    [
+     "landmark_industrial_hub_docu",
+     260
+    ]
+   ]
+  },
+  {
+   "key": "court",
+   "lon": 35.235,
+   "lat": 31.78,
+   "sprites": [
+    [
+     "char_king_ancient_docu",
+     122
+    ],
+    [
+     "char_scholar_scribe_docu",
+     116
+    ],
+    [
+     "char_prophet_priest_docu",
+     122
+    ]
+   ]
+  },
+  {
+   "key": "talk",
+   "lon": 6.14,
+   "lat": 46.2,
+   "sprites": [
+    [
+     "char_envoy_general_docu",
+     112
+    ],
+    [
+     "char_leader_modern_docu",
+     118
+    ]
+   ]
+  }
+ ]
+}

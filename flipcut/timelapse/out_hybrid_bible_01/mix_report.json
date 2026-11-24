@@ -1,0 +1,121 @@
+{
+ "voice": "en-US-BrianNeural",
+ "rate_pct": 0,
+ "sfx_on": false,
+ "lufs": -14.0,
+ "true_peak": -2.1,
+ "lra": 0.0,
+ "bed": "bib_temple_sub_60",
+ "sfx": [],
+ "tails": [
+  {
+   "cut": 1,
+   "tail_s": 0.0
+  },
+  {
+   "cut": 2,
+   "tail_s": 0.0
+  },
+  {
+   "cut": 3,
+   "tail_s": 0.0
+  },
+  {
+   "cut": 4,
+   "tail_s": 0.0
+  },
+  {
+   "cut": 5,
+   "tail_s": 0.0
+  },
+  {
+   "cut": 6,
+   "tail_s": 0.0
+  },
+  {
+   "cut": 7,
+   "tail_s": 0.0
+  },
+  {
+   "cut": 8,
+   "tail_s": 0.0
+  }
+ ],
+ "speech_windows": [
+  {
+   "cut": 1,
+   "audible0": 0.0,
+   "audible1": 5.404
+  },
+  {
+   "cut": 2,
+   "audible0": 6.7,
+   "audible1": 12.23
+  },
+  {
+   "cut": 3,
+   "audible0": 13.6,
+   "audible1": 18.037
+  },
+  {
+   "cut": 4,
+   "audible0": 20.5,
+   "audible1": 25.18
+  },
+  {
+   "cut": 5,
+   "audible0": 27.4,
+   "audible1": 31.838
+  },
+  {
+   "cut": 6,
+   "audible0": 34.4,
+   "audible1": 39.398
+  },
+  {
+   "cut": 7,
+   "audible0": 41.4,
+   "audible1": 46.155
+  },
+  {
+   "cut": 8,
+   "audible0": 48.3,
+   "audible1": 52.596
+  }
+ ],
+ "rate": [
+  {
+   "cut": 1,
+   "rate": "+0%"
+  },
+  {
+   "cut": 2,
+   "rate": "+0%"
+  },
+  {
+   "cut": 3,
+   "rate": "+0%"
+  },
+  {
+   "cut": 4,
+   "rate": "+0%"
+  },
+  {
+   "cut": 5,
+   "rate": "+0%"
+  },
+  {
+   "cut": 6,
+   "rate": "+0%"
+  },
+  {
+   "cut": 7,
+   "rate": "+0%"
+  },
+  {
+   "cut": 8,
+   "rate": "+0%"
+  }
+ ],
+ "note": "BGM 단독(신스 SFX 0건) · 베드 duck -22 dB(발화)/-14 dB(여백) · -14.0 LUFS"
+}

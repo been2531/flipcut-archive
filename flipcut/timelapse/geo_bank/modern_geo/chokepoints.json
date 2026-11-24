@@ -1,0 +1,571 @@
+{
+ "licence": "Public domain (Natural Earth 10m, U.S. EIA); measured widths derived here",
+ "attribution": "Courtesy: Natural Earth; U.S. Energy Information Administration",
+ "coordinate_order": "lon,lat",
+ "count": 15,
+ "chokepoints": [
+  {
+   "id": "hormuz",
+   "name": "Strait of Hormuz",
+   "ko": "호르무즈 해협",
+   "kind": "strait",
+   "coords": [
+    57.20357,
+    26.10014
+   ],
+   "bbox": [
+    55.4,
+    25.0,
+    57.6,
+    27.2
+   ],
+   "geometry_source": "Derived: midpoint of nearest vertices of Natural Earth 10m marine polygons 'Persian Gulf' and 'Gulf of Oman'. Natural Earth has no named Hormuz polygon.",
+   "width_km": 33.8,
+   "width_published_note": "EIA Today in Energy 2012-01-04: 21 miles at the narrowest point",
+   "width_measured_km": null,
+   "width_measured_note": "not measured — NE min-distance picks island gaps; see SOURCE.json",
+   "eia_flows": {
+    "series": "hormuz",
+    "name": "Strait of Hormuz",
+    "values": [
+     19.2,
+     19.7,
+     21.9,
+     21.8,
+     20.7,
+     20.9
+    ],
+    "years": [
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     "1H25"
+    ],
+    "unit": "million b/d crude + petroleum liquids",
+    "source": "U.S. Energy Information Administration, World Oil Transit Chokepoints, Table 1",
+    "source_url": "https://www.eia.gov/international/content/analysis/special_topics/world_oil_transit_chokepoints/"
+   },
+   "corridors": [
+    "gulf_to_suez",
+    "gulf_to_cape",
+    "gulf_to_east_asia"
+   ],
+   "risk_note": "이란-오만 사이 최협부 33.8 km, 통항로는 편도 3.2 km씩. 세계 해상 원유의 약 26%가 통과."
+  },
+  {
+   "id": "bab_el_mandeb",
+   "name": "Bab el-Mandeb",
+   "ko": "바브엘만데브 해협",
+   "kind": "strait",
+   "coords": [
+    43.4674,
+    12.7063
+   ],
+   "bbox": [
+    42.4,
+    11.4,
+    44.4,
+    13.4
+   ],
+   "geometry_source": "Natural Earth 10m geography marine polygon centroid",
+   "width_km": null,
+   "width_published_note": "미확인 — EIA 2024 보고서에 폭 수치 없음. 인용 전 출처 확인 필요",
+   "width_measured_km": null,
+   "width_measured_note": "not measured — NE min-distance picks island gaps; see SOURCE.json",
+   "eia_flows": {
+    "series": "bab_el_mandeb",
+    "name": "Bab el-Mandeb",
+    "values": [
+     5.7,
+     6.0,
+     8.0,
+     9.3,
+     4.1,
+     4.2
+    ],
+    "years": [
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     "1H25"
+    ],
+    "unit": "million b/d crude + petroleum liquids",
+    "source": "U.S. Energy Information Administration, World Oil Transit Chokepoints, Table 1",
+    "source_url": "https://www.eia.gov/international/content/analysis/special_topics/world_oil_transit_chokepoints/"
+   },
+   "corridors": [
+    "gulf_to_suez"
+   ],
+   "risk_note": "홍해 남단 관문. 2023-11 이후 후티 공격으로 통항량 급감, 케이프 우회 증가."
+  },
+  {
+   "id": "suez_canal",
+   "name": "Suez Canal",
+   "ko": "수에즈 운하",
+   "kind": "canal",
+   "coords": [
+    32.54994,
+    30.00498
+   ],
+   "bbox": [
+    32.1,
+    29.8,
+    32.7,
+    31.4
+   ],
+   "geometry_source": "Natural Earth populated place Suez, Egypt (southern canal portal). Northern portal is NE place Bur Said (Port Said).",
+   "width_km": null,
+   "width_published_note": "운하 — 해협 폭과 비교 불가(수에즈운하청 기준 폭 약 205 m, 미검증)",
+   "width_measured_km": null,
+   "width_measured_note": "not measured — NE min-distance picks island gaps; see SOURCE.json",
+   "eia_flows": {
+    "series": "suez_sumed",
+    "name": "Suez Canal and SUMED Pipeline",
+    "values": [
+     5.4,
+     5.2,
+     7.3,
+     8.8,
+     4.8,
+     4.9
+    ],
+    "years": [
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     "1H25"
+    ],
+    "unit": "million b/d crude + petroleum liquids",
+    "source": "U.S. Energy Information Administration, World Oil Transit Chokepoints, Table 1",
+    "source_url": "https://www.eia.gov/international/content/analysis/special_topics/world_oil_transit_chokepoints/"
+   },
+   "corridors": [
+    "gulf_to_suez",
+    "europe_to_east_asia"
+   ],
+   "risk_note": "지중해-홍해 연결. SUMED 파이프라인과 합산해 EIA가 집계. 2024년 통항량 반토막."
+  },
+  {
+   "id": "malacca",
+   "name": "Strait of Malacca",
+   "ko": "말라카 해협",
+   "kind": "strait",
+   "coords": [
+    99.4777,
+    4.5152
+   ],
+   "bbox": [
+    98.0,
+    0.5,
+    104.5,
+    6.0
+   ],
+   "geometry_source": "Natural Earth 10m geography marine polygon centroid",
+   "width_km": 2.7,
+   "width_published_note": "EIA Today in Energy 2017-08-11: 1.7 miles at the Phillips Channel",
+   "width_measured_km": null,
+   "width_measured_note": "not measured — NE min-distance picks island gaps; see SOURCE.json",
+   "eia_flows": {
+    "series": "malacca",
+    "name": "Strait of Malacca",
+    "values": [
+     22.8,
+     22.1,
+     23.0,
+     24.0,
+     22.5,
+     23.2
+    ],
+    "years": [
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     "1H25"
+    ],
+    "unit": "million b/d crude + petroleum liquids",
+    "source": "U.S. Energy Information Administration, World Oil Transit Chokepoints, Table 1",
+    "source_url": "https://www.eia.gov/international/content/analysis/special_topics/world_oil_transit_chokepoints/"
+   },
+   "corridors": [
+    "gulf_to_east_asia",
+    "europe_to_east_asia"
+   ],
+   "risk_note": "세계 최대 원유 통항 해협. 최협부는 싱가포르 해협 필립스 채널."
+  },
+  {
+   "id": "singapore_strait",
+   "name": "Strait of Singapore",
+   "ko": "싱가포르 해협",
+   "kind": "strait",
+   "coords": [
+    103.932,
+    1.336
+   ],
+   "bbox": [
+    103.2,
+    0.9,
+    104.6,
+    1.6
+   ],
+   "geometry_source": "Natural Earth 10m geography marine polygon centroid",
+   "width_km": 2.7,
+   "width_published_note": "EIA 2017: 말라카 최협부(필립스 채널)와 같은 구간",
+   "width_measured_km": null,
+   "width_measured_note": "not measured — NE min-distance picks island gaps; see SOURCE.json",
+   "eia_flows": null,
+   "corridors": [
+    "gulf_to_east_asia",
+    "europe_to_east_asia"
+   ],
+   "risk_note": "말라카 복합 구간의 최종 병목. 세계 최다 통항 항로 중 하나."
+  },
+  {
+   "id": "taiwan_strait",
+   "name": "Taiwan Strait",
+   "ko": "대만 해협",
+   "kind": "strait",
+   "coords": [
+    119.5,
+    24.5
+   ],
+   "bbox": [
+    117.5,
+    22.4,
+    121.5,
+    25.6
+   ],
+   "geometry_source": "hand-set mid-channel anchor (no Natural Earth marine polygon for this strait)",
+   "width_km": null,
+   "width_published_note": "미확인 — 통설 130 km(핑탄-신주)이나 1차 출처 미확보",
+   "width_measured_km": null,
+   "width_measured_note": "not measured — NE min-distance picks island gaps; see SOURCE.json",
+   "eia_flows": null,
+   "corridors": [],
+   "risk_note": "중국-대만 분쟁 축. 폭은 좁지만 수심·통항로가 넓어 말라카식 병목은 아님."
+  },
+  {
+   "id": "turkish_straits",
+   "name": "Turkish Straits (Bosporus / Dardanelles)",
+   "ko": "터키 해협",
+   "kind": "strait",
+   "coords": [
+    29.05,
+    41.12
+   ],
+   "bbox": [
+    25.9,
+    39.9,
+    29.4,
+    41.5
+   ],
+   "geometry_source": "hand-set mid-channel anchor (no Natural Earth marine polygon for this strait)",
+   "width_km": 0.9,
+   "width_published_note": "EIA World Oil Transit Chokepoints 2024: 0.5해리 미만",
+   "width_measured_km": null,
+   "width_measured_note": "not measured — NE min-distance picks island gaps; see SOURCE.json",
+   "eia_flows": {
+    "series": "turkish_straits",
+    "name": "Turkish Straits (Dardanelles)",
+    "values": [
+     3.2,
+     3.3,
+     3.2,
+     3.5,
+     3.6,
+     3.7
+    ],
+    "years": [
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     "1H25"
+    ],
+    "unit": "million b/d crude + petroleum liquids",
+    "source": "U.S. Energy Information Administration, World Oil Transit Chokepoints, Table 1",
+    "source_url": "https://www.eia.gov/international/content/analysis/special_topics/world_oil_transit_chokepoints/"
+   },
+   "corridors": [
+    "black_sea_med"
+   ],
+   "risk_note": "보스포루스·다르다넬스 두 관문. 흑해 곡물·원유 수출의 유일한 해상 출구."
+  },
+  {
+   "id": "danish_straits",
+   "name": "Danish Straits (Oresund / Great Belt)",
+   "ko": "덴마크 해협",
+   "kind": "strait",
+   "coords": [
+    12.7,
+    56.05
+   ],
+   "bbox": [
+    12.0,
+    55.2,
+    13.5,
+    56.6
+   ],
+   "geometry_source": "hand-set mid-channel anchor (no Natural Earth marine polygon for this strait)",
+   "width_km": null,
+   "width_published_note": "미확인 — EIA 2024 보고서에 폭 수치 없음",
+   "width_measured_km": null,
+   "width_measured_note": "not measured — NE min-distance picks island gaps; see SOURCE.json",
+   "eia_flows": {
+    "series": "danish_straits",
+    "name": "Danish Straits",
+    "values": [
+     3.1,
+     3.1,
+     4.2,
+     5.0,
+     4.9,
+     4.9
+    ],
+    "years": [
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     "1H25"
+    ],
+    "unit": "million b/d crude + petroleum liquids",
+    "source": "U.S. Energy Information Administration, World Oil Transit Chokepoints, Table 1",
+    "source_url": "https://www.eia.gov/international/content/analysis/special_topics/world_oil_transit_chokepoints/"
+   },
+   "corridors": [],
+   "risk_note": "발트해 원유·LNG 수출의 관문. 키엘 운하는 EIA 집계에서 제외."
+  },
+  {
+   "id": "gibraltar",
+   "name": "Strait of Gibraltar",
+   "ko": "지브롤터 해협",
+   "kind": "strait",
+   "coords": [
+    -5.6593,
+    35.9842
+   ],
+   "bbox": [
+    -6.6,
+    34.9,
+    -4.4,
+    36.6
+   ],
+   "geometry_source": "Natural Earth 10m geography marine polygon centroid",
+   "width_km": null,
+   "width_published_note": "미확인 — 통설 13 km, 1차 출처 미확보",
+   "width_measured_km": null,
+   "width_measured_note": "not measured — NE min-distance picks island gaps; see SOURCE.json",
+   "eia_flows": null,
+   "corridors": [
+    "atlantic_med"
+   ],
+   "risk_note": "대서양-지중해 관문. 모로코-스페인 사이 14 km."
+  },
+  {
+   "id": "kerch_strait",
+   "name": "Kerch Strait",
+   "ko": "케르치 해협",
+   "kind": "strait",
+   "coords": [
+    36.6,
+    45.3
+   ],
+   "bbox": [
+    35.7,
+    44.7,
+    37.3,
+    45.9
+   ],
+   "geometry_source": "hand-set mid-channel anchor (no Natural Earth marine polygon for this strait)",
+   "width_km": null,
+   "width_published_note": "미확인 — 통설 3.1 km, 1차 출처 미확보",
+   "width_measured_km": null,
+   "width_measured_note": "not measured — NE min-distance picks island gaps; see SOURCE.json",
+   "eia_flows": null,
+   "corridors": [],
+   "risk_note": "아조프해 출입구. 2018·2022 러시아 봉쇄로 우크라이나 항만 봉쇄."
+  },
+  {
+   "id": "panama_canal",
+   "name": "Panama Canal",
+   "ko": "파나마 운하",
+   "kind": "canal",
+   "coords": [
+    -79.70498,
+    9.16749
+   ],
+   "bbox": [
+    -80.2,
+    8.7,
+    -79.3,
+    9.6
+   ],
+   "geometry_source": "Midpoint of Natural Earth populated places Colon (PAN) and Panama City (PAN). Natural Earth has no named Panama Canal polygon.",
+   "width_km": null,
+   "width_published_note": "EIA 2024: 운하 길이 50마일, 최협부 쿨레브라 컷 약 9마일 — 폭 아님",
+   "width_measured_km": null,
+   "width_measured_note": "not measured — NE min-distance picks island gaps; see SOURCE.json",
+   "eia_flows": {
+    "series": "panama",
+    "name": "Panama Canal",
+    "values": [
+     1.7,
+     1.8,
+     2.2,
+     2.2,
+     2.0,
+     2.3
+    ],
+    "years": [
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     "1H25"
+    ],
+    "unit": "million b/d crude + petroleum liquids",
+    "source": "U.S. Energy Information Administration, World Oil Transit Chokepoints, Table 1",
+    "source_url": "https://www.eia.gov/international/content/analysis/special_topics/world_oil_transit_chokepoints/"
+   },
+   "corridors": [],
+   "risk_note": "가뭄 시 통항 제한(2023-24). 갑문 폭 33.5 m — 대형선 통과 불가."
+  },
+  {
+   "id": "cape_of_good_hope",
+   "name": "Cape of Good Hope",
+   "ko": "희망봉",
+   "kind": "cape",
+   "coords": [
+    18.44129,
+    -34.30718
+   ],
+   "bbox": [
+    17.0,
+    -35.5,
+    20.5,
+    -33.0
+   ],
+   "geometry_source": "Natural Earth 10m geography regions points",
+   "width_km": null,
+   "width_published_note": "해협 아님 — 수에즈 대체 항로",
+   "width_measured_km": null,
+   "width_measured_note": "not measured — NE min-distance picks island gaps; see SOURCE.json",
+   "eia_flows": {
+    "series": "cape_of_good_hope",
+    "name": "Cape of Good Hope",
+    "values": [
+     7.9,
+     7.2,
+     6.1,
+     6.2,
+     9.3,
+     9.1
+    ],
+    "years": [
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     "1H25"
+    ],
+    "unit": "million b/d crude + petroleum liquids",
+    "source": "U.S. Energy Information Administration, World Oil Transit Chokepoints, Table 1",
+    "source_url": "https://www.eia.gov/international/content/analysis/special_topics/world_oil_transit_chokepoints/"
+   },
+   "corridors": [
+    "gulf_to_cape"
+   ],
+   "risk_note": "수에즈·홍해 리스크의 대체 항로. 2024년 통항량 9.3 mb/d로 급증."
+  },
+  {
+   "id": "sunda_strait",
+   "name": "Sunda Strait",
+   "ko": "순다 해협",
+   "kind": "strait",
+   "coords": [
+    105.9,
+    -6.05
+   ],
+   "bbox": [
+    105.0,
+    -6.9,
+    106.8,
+    -5.2
+   ],
+   "geometry_source": "hand-set mid-channel anchor (no Natural Earth marine polygon for this strait)",
+   "width_km": null,
+   "width_published_note": "미확인 — 통설 24 km, 1차 출처 미확보",
+   "width_measured_km": null,
+   "width_measured_note": "not measured — NE min-distance picks island gaps; see SOURCE.json",
+   "eia_flows": null,
+   "corridors": [
+    "malacca_alt"
+   ],
+   "risk_note": "말라카 우회로. 수심 제한으로 대형 유조선 통과 제약."
+  },
+  {
+   "id": "lombok_strait",
+   "name": "Lombok Strait",
+   "ko": "롬복 해협",
+   "kind": "strait",
+   "coords": [
+    115.85,
+    -8.6
+   ],
+   "bbox": [
+    115.0,
+    -9.3,
+    116.6,
+    -7.9
+   ],
+   "geometry_source": "hand-set mid-channel anchor (no Natural Earth marine polygon for this strait)",
+   "width_km": null,
+   "width_published_note": "미확인 — 통설 18 km, 1차 출처 미확보",
+   "width_measured_km": null,
+   "width_measured_note": "not measured — NE min-distance picks island gaps; see SOURCE.json",
+   "eia_flows": null,
+   "corridors": [
+    "malacca_alt"
+   ],
+   "risk_note": "말라카 우회로. 수심이 깊어 최대형 선박이 이용."
+  },
+  {
+   "id": "dover_strait",
+   "name": "Strait of Dover",
+   "ko": "도버 해협",
+   "kind": "strait",
+   "coords": [
+    1.4,
+    51.02
+   ],
+   "bbox": [
+    0.8,
+    50.5,
+    2.2,
+    51.5
+   ],
+   "geometry_source": "hand-set mid-channel anchor (no Natural Earth marine polygon for this strait)",
+   "width_km": null,
+   "width_published_note": "미확인 — 통설 33 km, 1차 출처 미확보(이 스크립트의 NE 측정은 32.8 km로 나옴: 참고값)",
+   "width_measured_km": null,
+   "width_measured_note": "not measured — NE min-distance picks island gaps; see SOURCE.json",
+   "eia_flows": null,
+   "corridors": [
+    "atlantic_med"
+   ],
+   "risk_note": "북해-대서양 관문. 세계 최다 통항 해협 중 하나."
+  }
+ ]
+}

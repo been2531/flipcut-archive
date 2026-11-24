@@ -1,0 +1,1031 @@
+{
+ "sheet": "/workspace/downloads/flipcut_hezekiah_story_sheet.png",
+ "size": [
+  2160,
+  4702
+ ],
+ "text_overlaps": [],
+ "off_frame": [],
+ "margin_overflow": [],
+ "rects": 155,
+ "frame_qc": {
+  "overlaps": 0,
+  "off_frame": 0,
+  "arrow_hits": 0,
+  "band": 0,
+  "bottom": 0,
+  "sub_sizes": [
+   48.0,
+   48.0,
+   48.0,
+   48.0,
+   48.0,
+   48.0
+  ]
+ },
+ "cuts": {
+  "01": {
+   "cut": "01",
+   "t": "0–8 s",
+   "verse": "2 KINGS 18:13",
+   "title": "THE LAND SWALLOWED",
+   "cam": {
+    "name": "H1",
+    "span": 5.6,
+    "lon0": 33.05,
+    "lon1": 38.65,
+    "top_lat": 36.7,
+    "bottom_lat": 28.32,
+    "plate": "bible_mid_z8"
+   },
+   "ev": "assyria_722 ∪ israel_900 ∪ judah_900 회청색 워시 · 유다 성읍 함락 X 5개 + 금빛 예루살렘 링 · 해안로 진군 점선과 unit_assyria_docu 2열",
+   "narration": [
+    "In Hezekiah's fourteenth year,",
+    "Assyria took all Judah but one."
+   ],
+   "script": "In the fourteenth year of King Hezekiah, Assyria swallowed every city in Judah—until only Jerusalem was left.",
+   "sub": {
+    "rect": [
+     134.5,
+     1457.5,
+     945.5,
+     1542.5
+    ],
+    "size": 48.0,
+    "lines": [
+     "In Hezekiah's fourteenth year,",
+     "Assyria took all Judah but one."
+    ],
+    "widths": [
+     796.8,
+     811.0
+    ]
+   },
+   "overlaps": [],
+   "allowed": [
+    [
+     "UNIT-ASSYRIA-1",
+     "UNIT-ASSYRIA-2"
+    ]
+   ],
+   "off_frame": [],
+   "arrow_hits": [],
+   "band_hits": [],
+   "bottom_hits": [],
+   "in_band": true,
+   "head_bottom": 230.7,
+   "rects": [
+    [
+     "UNIT-ASSYRIA-1",
+     [
+      306.3,
+      736.4,
+      434.3,
+      892.1
+     ]
+    ],
+    [
+     "UNIT-ASSYRIA-2",
+     [
+      279.3,
+      819.0,
+      407.3,
+      974.7
+     ]
+    ],
+    [
+     "JERUSALEM",
+     [
+      466.9,
+      1087.0,
+      675.6,
+      1126.0
+     ]
+    ],
+    [
+     "SITE-LACHISH",
+     [
+      130.3,
+      1221.9,
+      263.7,
+      1252.2
+     ]
+    ],
+    [
+     "TAG-46",
+     [
+      492.1,
+      1171.2,
+      715.2,
+      1199.9
+     ]
+    ],
+    [
+     "REGION-JUDAH",
+     [
+      200.1,
+      1324.9,
+      351.5,
+      1353.5
+     ]
+    ],
+    [
+     "SEA",
+     [
+      30.0,
+      792.3,
+      220.7,
+      811.0
+     ]
+    ]
+   ],
+   "deco_rects": [
+    [
+     "DECO-X",
+     [
+      327.0,
+      1177.9,
+      367.0,
+      1217.9
+     ]
+    ],
+    [
+     "DECO-X",
+     [
+      340.5,
+      1111.3,
+      380.5,
+      1151.3
+     ]
+    ],
+    [
+     "DECO-X",
+     [
+      356.4,
+      1158.3,
+      396.4,
+      1198.3
+     ]
+    ],
+    [
+     "DECO-X",
+     [
+      375.8,
+      1187.0,
+      415.8,
+      1227.0
+     ]
+    ],
+    [
+     "DECO-X",
+     [
+      358.9,
+      1208.0,
+      398.9,
+      1248.0
+     ]
+    ],
+    [
+     "DECO-X",
+     [
+      325.4,
+      1250.3,
+      365.4,
+      1290.3
+     ]
+    ],
+    [
+     "DECO-RING",
+     [
+      399.2,
+      1128.0,
+      443.2,
+      1172.0
+     ]
+    ],
+    [
+     "DECO-RING",
+     [
+      385.2,
+      1114.0,
+      457.2,
+      1186.0
+     ]
+    ],
+    [
+     "DECO-RING",
+     [
+      369.2,
+      1098.0,
+      473.2,
+      1202.0
+     ]
+    ],
+    [
+     "DECO-RING",
+     [
+      349.2,
+      1078.0,
+      493.2,
+      1222.0
+     ]
+    ]
+   ]
+  },
+  "02": {
+   "cut": "02",
+   "t": "8–18 s",
+   "verse": "2 KINGS 18:35",
+   "title": "THE MOCKERY",
+   "cam": {
+    "name": "H2",
+    "span": 4.4,
+    "lon0": 32.68,
+    "lon1": 37.08,
+    "top_lat": 35.57,
+    "bottom_lat": 28.97,
+    "plate": "bible_mid_z8"
+   },
+   "ev": "landmark_walled_city_docu(예루살렘) · 붉은 포위 링 2겹 + 방사 틱 · 라브사게 unit_assyria_docu + 외침 호 3겹 · 종대 2열",
+   "narration": [
+    "At the wall, the Assyrian shouted:",
+    "“Has any god saved his land?”"
+   ],
+   "script": "At the wall, the Assyrian commander shouted: 'Has any god ever saved his land from my hand?'",
+   "sub": {
+    "rect": [
+     94.3,
+     1457.5,
+     985.7,
+     1542.5
+    ],
+    "size": 48.0,
+    "lines": [
+     "At the wall, the Assyrian shouted:",
+     "“Has any god saved his land?”"
+    ],
+    "widths": [
+     891.4,
+     799.2
+    ]
+   },
+   "overlaps": [],
+   "allowed": [
+    [
+     "UNIT-HOST-1",
+     "UNIT-HOST-2"
+    ],
+    [
+     "UNIT-HOST-2",
+     "UNIT-HOST-3"
+    ],
+    [
+     "UNIT-HOST-3",
+     "UNIT-RABSHAKEH"
+    ]
+   ],
+   "off_frame": [],
+   "arrow_hits": [],
+   "band_hits": [],
+   "bottom_hits": [],
+   "in_band": true,
+   "head_bottom": 233.3,
+   "rects": [
+    [
+     "CITY-JERUSALEM",
+     [
+      503.3,
+      982.0,
+      750.6,
+      1127.2
+     ]
+    ],
+    [
+     "UNIT-HOST-1",
+     [
+      514.6,
+      1153.3,
+      604.6,
+      1262.7
+     ]
+    ],
+    [
+     "UNIT-HOST-2",
+     [
+      571.1,
+      1153.3,
+      661.1,
+      1262.7
+     ]
+    ],
+    [
+     "UNIT-HOST-3",
+     [
+      627.5,
+      1150.4,
+      717.5,
+      1259.8
+     ]
+    ],
+    [
+     "UNIT-RABSHAKEH",
+     [
+      667.3,
+      1154.3,
+      776.0,
+      1286.8
+     ]
+    ],
+    [
+     "JERUSALEM",
+     [
+      806.6,
+      1144.0,
+      1015.3,
+      1183.0
+     ]
+    ],
+    [
+     "TAG-RABSHAKEH",
+     [
+      633.4,
+      1323.6,
+      790.2,
+      1351.6
+     ]
+    ],
+    [
+     "REGION-JUDAH",
+     [
+      351.4,
+      1330.5,
+      502.8,
+      1359.1
+     ]
+    ],
+    [
+     "SEA",
+     [
+      149.2,
+      884.1,
+      331.9,
+      902.7
+     ]
+    ]
+   ],
+   "deco_rects": [
+    [
+     "DECO-RING",
+     [
+      378.9,
+      1046.0,
+      874.9,
+      1194.0
+     ]
+    ]
+   ]
+  },
+  "03": {
+   "cut": "03",
+   "t": "18–27 s",
+   "verse": "2 KINGS 19:14",
+   "title": "THE LETTER",
+   "cam": {
+    "name": "H3",
+    "span": 3.2,
+    "lon0": 34.0,
+    "lon1": 37.2,
+    "top_lat": 34.31,
+    "bottom_lat": 29.48,
+    "plate": "bible_mid_z8"
+   },
+   "ev": "landmark_temple_docu · dusk 감광 · 성전 위 금빛 빛줄기 1줄 · unit_prophet_docu(왕) + marker_epistle_scroll_docu(편지) · 전투 표식 0",
+   "narration": [
+    "Hezekiah tore his robe, entered",
+    "the Temple, laid the letter down."
+   ],
+   "script": "Hezekiah didn't raise a sword. He tore his robe, entered the Temple, and laid the letter before God.",
+   "sub": {
+    "rect": [
+     109.6,
+     1457.5,
+     970.4,
+     1542.5
+    ],
+    "size": 48.0,
+    "lines": [
+     "Hezekiah tore his robe, entered",
+     "the Temple, laid the letter down."
+    ],
+    "widths": [
+     831.2,
+     860.8
+    ]
+   },
+   "overlaps": [],
+   "allowed": [
+    [
+     "TEMPLE",
+     "UNIT-HEZEKIAH"
+    ],
+    [
+     "TEMPLE",
+     "PROP-LETTER"
+    ],
+    [
+     "UNIT-HEZEKIAH",
+     "PROP-LETTER"
+    ]
+   ],
+   "off_frame": [],
+   "arrow_hits": [],
+   "band_hits": [],
+   "bottom_hits": [],
+   "in_band": true,
+   "head_bottom": 231.3,
+   "rects": [
+    [
+     "TEMPLE",
+     [
+      183.9,
+      742.0,
+      649.2,
+      1034.5
+     ]
+    ],
+    [
+     "UNIT-HEZEKIAH",
+     [
+      340.7,
+      946.2,
+      428.7,
+      1085.1
+     ]
+    ],
+    [
+     "PROP-LETTER",
+     [
+      288.5,
+      1026.0,
+      386.5,
+      1101.0
+     ]
+    ],
+    [
+     "JERUSALEM",
+     [
+      596.2,
+      1044.0,
+      804.9,
+      1083.0
+     ]
+    ],
+    [
+     "TAG-LETTER",
+     [
+      94.7,
+      1179.0,
+      256.3,
+      1207.0
+     ]
+    ],
+    [
+     "REGION-JUDAH",
+     [
+      214.6,
+      1324.2,
+      365.9,
+      1352.9
+     ]
+    ]
+   ],
+   "deco_rects": [
+    [
+     "DECO-BEAM",
+     [
+      208.5,
+      0.0,
+      624.5,
+      992.2
+     ]
+    ],
+    [
+     "DECO-HALO",
+     [
+      156.5,
+      660.0,
+      676.5,
+      1060.0
+     ]
+    ]
+   ]
+  },
+  "04": {
+   "cut": "04",
+   "t": "27–33 s",
+   "verse": "2 KINGS 19:35a",
+   "title": "THE NIGHT",
+   "cam": {
+    "name": "H4",
+    "span": 6.2,
+    "lon0": 32.95,
+    "lon1": 39.15,
+    "top_lat": 37.35,
+    "bottom_lat": 28.1,
+    "plate": "bible_mid_z8"
+   },
+   "ev": "지도 전체 야간 블루-다크 그레이딩 · 예루살렘 외곽 앗수르 진영 7좌 · 큰 포위 링 · 금빛 도시 등 하나",
+   "narration": [
+    "Night fell — 185,000 soldiers",
+    "slept outside the gates."
+   ],
+   "script": "Night fell over the hills. One hundred and eighty-five thousand soldiers slept outside the gates.",
+   "sub": {
+    "rect": [
+     169.7,
+     1457.5,
+     910.3,
+     1542.5
+    ],
+    "size": 48.0,
+    "lines": [
+     "Night fell — 185,000 soldiers",
+     "slept outside the gates."
+    ],
+    "widths": [
+     740.7,
+     621.3
+    ]
+   },
+   "overlaps": [],
+   "allowed": [
+    [
+     "UNIT-CAMP-1",
+     "UNIT-CAMP-2"
+    ],
+    [
+     "UNIT-CAMP-1",
+     "UNIT-CAMP-6"
+    ],
+    [
+     "UNIT-CAMP-1",
+     "UNIT-CAMP-7"
+    ],
+    [
+     "UNIT-CAMP-1",
+     "TEMPLE"
+    ],
+    [
+     "UNIT-CAMP-2",
+     "TEMPLE"
+    ],
+    [
+     "UNIT-CAMP-4",
+     "TEMPLE"
+    ],
+    [
+     "UNIT-CAMP-5",
+     "UNIT-CAMP-7"
+    ],
+    [
+     "UNIT-CAMP-7",
+     "TEMPLE"
+    ]
+   ],
+   "off_frame": [],
+   "arrow_hits": [],
+   "band_hits": [],
+   "bottom_hits": [],
+   "in_band": true,
+   "head_bottom": 232.7,
+   "rects": [
+    [
+     "UNIT-CAMP-1",
+     [
+      447.1,
+      1050.5,
+      528.4,
+      1149.5
+     ]
+    ],
+    [
+     "UNIT-CAMP-2",
+     [
+      459.3,
+      1132.4,
+      540.6,
+      1231.4
+     ]
+    ],
+    [
+     "UNIT-CAMP-3",
+     [
+      360.0,
+      1203.8,
+      441.3,
+      1302.8
+     ]
+    ],
+    [
+     "UNIT-CAMP-4",
+     [
+      267.7,
+      1175.3,
+      349.0,
+      1274.3
+     ]
+    ],
+    [
+     "UNIT-CAMP-5",
+     [
+      309.5,
+      994.9,
+      390.8,
+      1093.9
+     ]
+    ],
+    [
+     "UNIT-CAMP-6",
+     [
+      414.0,
+      966.1,
+      495.3,
+      1065.1
+     ]
+    ],
+    [
+     "UNIT-CAMP-7",
+     [
+      368.7,
+      1085.3,
+      450.0,
+      1184.3
+     ]
+    ],
+    [
+     "TEMPLE",
+     [
+      332.6,
+      1102.0,
+      463.2,
+      1185.0
+     ]
+    ],
+    [
+     "JERUSALEM",
+     [
+      120.0,
+      1117.7,
+      323.8,
+      1156.0
+     ]
+    ],
+    [
+     "TAG-185K",
+     [
+      106.9,
+      1326.6,
+      265.9,
+      1366.6
+     ]
+    ]
+   ],
+   "deco_rects": [
+    [
+     "DECO-RING",
+     [
+      167.9,
+      1108.0,
+      627.9,
+      1252.0
+     ]
+    ],
+    [
+     "DECO-RING",
+     [
+      379.9,
+      1162.0,
+      415.9,
+      1198.0
+     ]
+    ],
+    [
+     "DECO-RING",
+     [
+      363.9,
+      1146.0,
+      431.9,
+      1214.0
+     ]
+    ],
+    [
+     "DECO-RING",
+     [
+      341.9,
+      1124.0,
+      453.9,
+      1236.0
+     ]
+    ],
+    [
+     "DECO-RING",
+     [
+      313.9,
+      1096.0,
+      481.9,
+      1264.0
+     ]
+    ]
+   ]
+  },
+  "05": {
+   "cut": "05",
+   "t": "33–39 s",
+   "verse": "2 KINGS 19:35b",
+   "title": "THE DAWN",
+   "cam": {
+    "name": "H5",
+    "span": 5.9,
+    "lon0": 33.05,
+    "lon1": 38.95,
+    "top_lat": 37.09,
+    "bottom_lat": 28.28,
+    "plate": "bible_mid_z8"
+   },
+   "ev": "동쪽에서 번지는 새벽 금빛 그라데이션 · 진영 유닛 30% 잔상 + X · 포위 링 반투명 · 성전 금빛 생존",
+   "narration": [
+    "The angel of the Lord had passed —",
+    "and none of them woke up."
+   ],
+   "script": "When morning broke, the angel of the Lord had passed—and none of them woke up.",
+   "sub": {
+    "rect": [
+     73.5,
+     1457.5,
+     1006.5,
+     1542.5
+    ],
+    "size": 48.0,
+    "lines": [
+     "The angel of the Lord had passed —",
+     "and none of them woke up."
+    ],
+    "widths": [
+     933.0,
+     719.5
+    ]
+   },
+   "overlaps": [],
+   "allowed": [],
+   "off_frame": [],
+   "arrow_hits": [],
+   "band_hits": [],
+   "bottom_hits": [],
+   "in_band": true,
+   "head_bottom": 233.3,
+   "rects": [
+    [
+     "TEMPLE",
+     [
+      322.8,
+      1088.0,
+      476.8,
+      1185.0
+     ]
+    ],
+    [
+     "JERUSALEM",
+     [
+      111.9,
+      1117.7,
+      315.7,
+      1156.0
+     ]
+    ]
+   ],
+   "deco_rects": [
+    [
+     "DECO-RING",
+     [
+      171.8,
+      1110.0,
+      627.8,
+      1250.0
+     ]
+    ],
+    [
+     "DECO-X",
+     [
+      477.4,
+      1088.8,
+      507.4,
+      1118.8
+     ]
+    ],
+    [
+     "DECO-X",
+     [
+      490.2,
+      1174.9,
+      520.2,
+      1204.9
+     ]
+    ],
+    [
+     "DECO-X",
+     [
+      385.9,
+      1247.8,
+      415.9,
+      1277.8
+     ]
+    ],
+    [
+     "DECO-X",
+     [
+      290.7,
+      1217.8,
+      320.7,
+      1247.8
+     ]
+    ],
+    [
+     "DECO-X",
+     [
+      332.8,
+      1030.5,
+      362.8,
+      1060.5
+     ]
+    ],
+    [
+     "DECO-X",
+     [
+      442.6,
+      1000.2,
+      472.6,
+      1030.2
+     ]
+    ],
+    [
+     "DECO-X",
+     [
+      395.0,
+      1125.4,
+      425.0,
+      1155.4
+     ]
+    ],
+    [
+     "DECO-RING",
+     [
+      381.8,
+      1162.0,
+      417.8,
+      1198.0
+     ]
+    ],
+    [
+     "DECO-RING",
+     [
+      365.8,
+      1146.0,
+      433.8,
+      1214.0
+     ]
+    ],
+    [
+     "DECO-RING",
+     [
+      343.8,
+      1124.0,
+      455.8,
+      1236.0
+     ]
+    ],
+    [
+     "DECO-RING",
+     [
+      315.8,
+      1096.0,
+      483.8,
+      1264.0
+     ]
+    ]
+   ]
+  },
+  "06": {
+   "cut": "06",
+   "t": "39–45 s",
+   "verse": "2 KINGS 19:36",
+   "title": "THE RETREAT",
+   "cam": {
+    "name": "H6",
+    "span": 13.4,
+    "lon0": 31.9,
+    "lon1": 45.3,
+    "top_lat": 43.97,
+    "bottom_lat": 24.45,
+    "plate": "bible_mid_z8"
+   },
+   "ev": "줌아웃 13.4° · 니네베 등장 · 예루살렘→니네베 퇴각 점선 화살표 · 버려진 포위 링 잔해 · 성전 금빛 여운",
+   "narration": [
+    "Sennacherib broke camp and fled",
+    "to Nineveh — and never came back."
+   ],
+   "script": "Sennacherib broke camp, fled back to Nineveh, and never touched the city again.",
+   "sub": {
+    "rect": [
+     71.0,
+     1457.5,
+     1009.0,
+     1542.5
+    ],
+    "size": 48.0,
+    "lines": [
+     "Sennacherib broke camp and fled",
+     "to Nineveh — and never came back."
+    ],
+    "widths": [
+     887.2,
+     937.9
+    ]
+   },
+   "overlaps": [],
+   "allowed": [],
+   "off_frame": [],
+   "arrow_hits": [],
+   "band_hits": [],
+   "bottom_hits": [],
+   "in_band": true,
+   "head_bottom": 232.0,
+   "rects": [
+    [
+     "TAG-RETREAT",
+     [
+      444.8,
+      912.3,
+      638.4,
+      941.6
+     ]
+    ],
+    [
+     "TEMPLE",
+     [
+      213.4,
+      1184.0,
+      324.1,
+      1255.0
+     ]
+    ],
+    [
+     "JERUSALEM",
+     [
+      366.6,
+      1189.0,
+      562.8,
+      1226.0
+     ]
+    ],
+    [
+     "NINEVEH",
+     [
+      727.4,
+      746.9,
+      894.5,
+      779.9
+     ]
+    ],
+    [
+     "REGION-ASSYRIA",
+     [
+      550.2,
+      1083.3,
+      771.6,
+      1108.6
+     ]
+    ],
+    [
+     "REGION-JUDAH",
+     [
+      102.6,
+      1348.2,
+      244.0,
+      1374.9
+     ]
+    ]
+   ],
+   "deco_rects": [
+    [
+     "DECO-RING",
+     [
+      170.7,
+      1216.0,
+      366.7,
+      1284.0
+     ]
+    ]
+   ]
+  }
+ }
+}

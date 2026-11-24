@@ -1,0 +1,218 @@
+[
+ {
+  "year": "1025",
+  "name": "KINGDOM OF POLAND",
+  "src": "ohm:2836145",
+  "km2": 247,
+  "parts": [
+   [
+    "POLAND",
+    247
+   ]
+  ]
+ },
+ {
+  "year": "1138",
+  "name": "FRAGMENTATION",
+  "src": "hb:1200",
+  "km2": 313,
+  "parts": [
+   [
+    "POLAND",
+    313
+   ]
+  ]
+ },
+ {
+  "year": "1320",
+  "name": "REUNITED KINGDOM",
+  "src": "hb:1300",
+  "km2": 136,
+  "parts": [
+   [
+    "POLAND",
+    136
+   ]
+  ]
+ },
+ {
+  "year": "1385",
+  "name": "POLAND–LITHUANIA",
+  "src": "hb:1400",
+  "km2": 629,
+  "parts": [
+   [
+    "POLAND",
+    629
+   ]
+  ]
+ },
+ {
+  "year": "1569",
+  "name": "COMMONWEALTH",
+  "src": "ohm:2692495",
+  "km2": 1068,
+  "parts": [
+   [
+    "POLAND",
+    1068
+   ]
+  ]
+ },
+ {
+  "year": "1655",
+  "name": "THE DELUGE",
+  "src": "ohm:2692526",
+  "km2": 918,
+  "parts": [
+   [
+    "POLAND",
+    918
+   ]
+  ]
+ },
+ {
+  "year": "1772",
+  "name": "FIRST PARTITION",
+  "src": "hb:1783",
+  "km2": 516,
+  "parts": [
+   [
+    "POLAND",
+    516
+   ]
+  ]
+ },
+ {
+  "year": "1795",
+  "name": "THIRD PARTITION",
+  "src": "zones1795",
+  "km2": 707,
+  "parts": [
+   [
+    "PRUSSIA",
+    148
+   ],
+   [
+    "RUSSIA",
+    480
+   ],
+   [
+    "AUSTRIA",
+    79
+   ]
+  ]
+ },
+ {
+  "year": "1807",
+  "name": "DUCHY OF WARSAW",
+  "src": "ohm:2696464",
+  "km2": 106,
+  "parts": [
+   [
+    "POLAND",
+    106
+   ]
+  ]
+ },
+ {
+  "year": "1809",
+  "name": "DUCHY EXPANDED",
+  "src": "ohm:2692577",
+  "km2": 163,
+  "parts": [
+   [
+    "POLAND",
+    163
+   ]
+  ]
+ },
+ {
+  "year": "1815",
+  "name": "CONGRESS POLAND",
+  "src": "ohm:2692576",
+  "km2": 127,
+  "parts": [
+   [
+    "POLAND",
+    127
+   ]
+  ]
+ },
+ {
+  "year": "1918",
+  "name": "SECOND REPUBLIC",
+  "src": "ohm:2692205",
+  "km2": 390,
+  "parts": [
+   [
+    "POLAND",
+    390
+   ]
+  ]
+ },
+ {
+  "year": "1939",
+  "name": "WORLD WAR II",
+  "src": "split1939",
+  "km2": 388,
+  "parts": [
+   [
+    "GERMANY",
+    190
+   ],
+   [
+    "USSR",
+    198
+   ]
+  ]
+ },
+ {
+  "year": "1945",
+  "name": "NEW BORDERS",
+  "src": "ohm:2692206",
+  "km2": 315,
+  "parts": [
+   [
+    "POLAND",
+    315
+   ]
+  ]
+ },
+ {
+  "year": "1952",
+  "name": "PEOPLE'S REPUBLIC",
+  "src": "ohm:2878198",
+  "km2": 315,
+  "parts": [
+   [
+    "POLAND",
+    315
+   ]
+  ]
+ },
+ {
+  "year": "1989",
+  "name": "THIRD REPUBLIC",
+  "src": "ohm:2870169",
+  "km2": 322,
+  "parts": [
+   [
+    "POLAND",
+    322
+   ]
+  ]
+ },
+ {
+  "year": "2025",
+  "name": "POLAND",
+  "src": "ohm:2870169",
+  "km2": 322,
+  "parts": [
+   [
+    "POLAND",
+    322
+   ]
+  ]
+ }
+]

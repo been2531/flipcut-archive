@@ -1,0 +1,42 @@
+{
+ "voice": "en-US-BrianNeural",
+ "rate": "+0%",
+ "total_s": 28.6,
+ "line_starts": [
+  0.45,
+  5.4,
+  9.5,
+  13.2,
+  17.2,
+  21.1,
+  25.2
+ ],
+ "speech_s": 14.2,
+ "impacts": [
+  6.7,
+  14.5,
+  18.25,
+  22.22,
+  26.12
+ ],
+ "cut_edges": [
+  5.0,
+  9.1,
+  12.8,
+  16.8,
+  20.7,
+  24.8
+ ],
+ "gains": {
+  "voice_db": 0.0,
+  "bed_db": -29.0,
+  "whoosh_db": -30.0,
+  "impact_peak_db": -24.0,
+  "impact_vs": "voice true peak",
+  "voice_rms_dbfs": -19.7,
+  "voice_peak_dbfs": -3.2
+ },
+ "lufs": -14.5,
+ "true_peak": -1.1,
+ "note": "bed = 55/82.5 Hz drone + 62 Hz two-beat pulse + 110-600/900-2600 Hz air; impact = 58/104 Hz thud + 0.4-3.6 kHz dry grain, peak -24 dBFS vs voice"
+}

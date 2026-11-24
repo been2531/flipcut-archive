@@ -1,0 +1,410 @@
+{
+ "frames": {
+  "fx1_a": {
+   "band": 0,
+   "diff": [
+    0.0,
+    0.0,
+    1080.0,
+    1547.3
+   ],
+   "overlap": null,
+   "n_labels": 3,
+   "kind": "day_night_dawn",
+   "placement": null
+  },
+  "fx1_b": {
+   "band": 0,
+   "diff": [
+    0.0,
+    0.0,
+    1080.0,
+    1572.0
+   ],
+   "overlap": null,
+   "n_labels": 3,
+   "kind": "day_night_dawn",
+   "placement": null
+  },
+  "fx1_c": {
+   "band": 0,
+   "diff": [
+    0.0,
+    0.0,
+    1080.0,
+    1577.3
+   ],
+   "overlap": null,
+   "n_labels": 3,
+   "kind": "day_night_dawn",
+   "placement": null
+  },
+  "fx2_a": {
+   "band": 0,
+   "diff": [
+    258.7,
+    0.0,
+    649.3,
+    835.3
+   ],
+   "overlap": null,
+   "n_labels": 3,
+   "kind": "prayer_pillar_beam",
+   "placement": null
+  },
+  "fx2_b": {
+   "band": 0,
+   "diff": [
+    0.0,
+    0.0,
+    1080.0,
+    1558.7
+   ],
+   "overlap": null,
+   "n_labels": 3,
+   "kind": "prayer_pillar_beam",
+   "placement": null
+  },
+  "fx3_a": {
+   "band": 0,
+   "diff": [
+    273.3,
+    788.7,
+    850.7,
+    982.7
+   ],
+   "overlap": null,
+   "n_labels": 3,
+   "kind": "siege_pulse_breach",
+   "placement": null
+  },
+  "fx3_b": {
+   "band": 0,
+   "diff": [
+    126.7,
+    749.3,
+    967.3,
+    1015.3
+   ],
+   "overlap": null,
+   "n_labels": 3,
+   "kind": "siege_pulse_breach",
+   "placement": null
+  },
+  "fx4_a": {
+   "band": 0,
+   "diff": [
+    18.0,
+    0.0,
+    682.7,
+    1062.7
+   ],
+   "overlap": null,
+   "n_labels": 3,
+   "kind": "fire_smoke",
+   "placement": null
+  },
+  "fx4_b": {
+   "band": 0,
+   "diff": [
+    0.0,
+    0.0,
+    663.3,
+    1062.7
+   ],
+   "overlap": null,
+   "n_labels": 3,
+   "kind": "fire_smoke",
+   "placement": null
+  },
+  "fx5_a": {
+   "band": 0,
+   "diff": [
+    251.3,
+    828.0,
+    922.0,
+    1120.7
+   ],
+   "overlap": null,
+   "n_labels": 2,
+   "kind": "storm",
+   "placement": null
+  },
+  "fx5_b": {
+   "band": 0,
+   "diff": [
+    242.7,
+    828.0,
+    927.3,
+    1120.7
+   ],
+   "overlap": null,
+   "n_labels": 2,
+   "kind": "storm",
+   "placement": null
+  },
+  "fx5_c": {
+   "band": 0,
+   "diff": [
+    427.3,
+    704.7,
+    887.3,
+    1107.3
+   ],
+   "overlap": null,
+   "n_labels": 2,
+   "kind": "part",
+   "placement": null
+  },
+  "fx6_a": {
+   "band": 0,
+   "diff": [
+    489.3,
+    589.3,
+    1018.7,
+    845.3
+   ],
+   "overlap": [],
+   "n_labels": 3,
+   "kind": "scroll_callout",
+   "placement": "ur"
+  },
+  "fx6_b": {
+   "band": 0,
+   "diff": [
+    489.3,
+    582.7,
+    1034.0,
+    845.3
+   ],
+   "overlap": [],
+   "n_labels": 3,
+   "kind": "scroll_callout",
+   "placement": "ur"
+  },
+  "fx6_c": {
+   "band": 0,
+   "diff": [
+    489.3,
+    582.7,
+    1034.0,
+    845.3
+   ],
+   "overlap": [],
+   "n_labels": 3,
+   "kind": "scroll_callout",
+   "placement": "ur"
+  }
+ },
+ "sweep": {
+  "fx_day_night_dawn": [
+   {
+    "t": 0.0,
+    "band": 0,
+    "changed": 0.0
+   },
+   {
+    "t": 0.1,
+    "band": 0,
+    "changed": 81.81
+   },
+   {
+    "t": 0.25,
+    "band": 0,
+    "changed": 82.22
+   },
+   {
+    "t": 0.5,
+    "band": 0,
+    "changed": 82.26
+   },
+   {
+    "t": 0.75,
+    "band": 0,
+    "changed": 82.26
+   },
+   {
+    "t": 1.0,
+    "band": 0,
+    "changed": 82.08
+   }
+  ],
+  "fx_prayer_pillar_beam": [
+   {
+    "t": 0.0,
+    "band": 0,
+    "changed": 0.0
+   },
+   {
+    "t": 0.1,
+    "band": 0,
+    "changed": 16.14
+   },
+   {
+    "t": 0.25,
+    "band": 0,
+    "changed": 37.27
+   },
+   {
+    "t": 0.5,
+    "band": 0,
+    "changed": 81.98
+   },
+   {
+    "t": 0.75,
+    "band": 0,
+    "changed": 82.12
+   },
+   {
+    "t": 1.0,
+    "band": 0,
+    "changed": 82.12
+   }
+  ],
+  "fx_siege_pulse_breach": [
+   {
+    "t": 0.0,
+    "band": 0,
+    "changed": 0.0
+   },
+   {
+    "t": 0.1,
+    "band": 0,
+    "changed": 2.9
+   },
+   {
+    "t": 0.25,
+    "band": 0,
+    "changed": 3.81
+   },
+   {
+    "t": 0.5,
+    "band": 0,
+    "changed": 3.66
+   },
+   {
+    "t": 0.75,
+    "band": 0,
+    "changed": 7.38
+   },
+   {
+    "t": 1.0,
+    "band": 0,
+    "changed": 4.95
+   }
+  ],
+  "fx_fire_smoke": [
+   {
+    "t": 0.0,
+    "band": 0,
+    "changed": 0.0
+   },
+   {
+    "t": 0.1,
+    "band": 0,
+    "changed": 22.94
+   },
+   {
+    "t": 0.25,
+    "band": 0,
+    "changed": 24.6
+   },
+   {
+    "t": 0.5,
+    "band": 0,
+    "changed": 26.6
+   },
+   {
+    "t": 0.75,
+    "band": 0,
+    "changed": 29.24
+   },
+   {
+    "t": 1.0,
+    "band": 0,
+    "changed": 29.68
+   }
+  ],
+  "fx_storm_sea_part(storm)": [
+   {
+    "t": 0.0,
+    "band": 0,
+    "changed": 0.0
+   },
+   {
+    "t": 0.1,
+    "band": 0,
+    "changed": 32.41
+   },
+   {
+    "t": 0.25,
+    "band": 0,
+    "changed": 32.41
+   },
+   {
+    "t": 0.5,
+    "band": 0,
+    "changed": 32.41
+   },
+   {
+    "t": 0.75,
+    "band": 0,
+    "changed": 32.41
+   },
+   {
+    "t": 1.0,
+    "band": 0,
+    "changed": 32.41
+   }
+  ],
+  "fx_scroll_callout": [
+   {
+    "t": 0.0,
+    "band": 0,
+    "changed": 0.0
+   },
+   {
+    "t": 0.1,
+    "band": 0,
+    "changed": 5.49
+   },
+   {
+    "t": 0.25,
+    "band": 0,
+    "changed": 5.73
+   },
+   {
+    "t": 0.5,
+    "band": 0,
+    "changed": 5.8
+   },
+   {
+    "t": 0.75,
+    "band": 0,
+    "changed": 5.8
+   },
+   {
+    "t": 1.0,
+    "band": 0,
+    "changed": 5.8
+   }
+  ]
+ },
+ "notes": [],
+ "avoid_test": {
+  "placement": "ul",
+  "overlap_px": 0.0,
+  "rect": [
+   78.0,
+   663.4,
+   506.0,
+   874.0
+  ],
+  "blocked": [
+   550,
+   570,
+   980,
+   890
+  ]
+ }
+}
