@@ -1,0 +1,673 @@
+{
+ "de": {
+  "title": "Germany 1871-1990",
+  "cam": {
+   "lon0": 5.0,
+   "lon1": 19.0,
+   "lat_top": 54.9,
+   "lat_bottom": 40.75,
+   "w": 1080,
+   "h": 1640
+  },
+  "cuts": [
+   {
+    "year": "1871",
+    "src": "cs:1886-06-01",
+    "per_name": [
+     [
+      "Germany (Prussia)",
+      538093
+     ]
+    ],
+    "missing": [],
+    "total_km2": 538093,
+    "db_km2": [
+     540112
+    ],
+    "vertices": 2004
+   },
+   {
+    "year": "1919",
+    "src": "cs:1919-07-01",
+    "per_name": [
+     [
+      "Germany (Prussia)",
+      473011
+     ]
+    ],
+    "missing": [],
+    "total_km2": 473011,
+    "db_km2": [
+     474783
+    ],
+    "vertices": 1997
+   },
+   {
+    "year": "1938",
+    "src": "cs:1939-06-01",
+    "per_name": [
+     [
+      "Germany (Prussia)",
+      494809
+     ],
+     [
+      "Austria",
+      83712
+     ]
+    ],
+    "missing": [],
+    "total_km2": 578521,
+    "db_km2": [
+     496652,
+     83949
+    ],
+    "vertices": 2210
+   },
+   {
+    "year": "1945",
+    "src": "hb:1945",
+    "per_name": [
+     [
+      "Germany (Soviet)",
+      113356
+     ],
+     [
+      "Germany (UK)",
+      98934
+     ],
+     [
+      "Germany (USA)",
+      100445
+     ],
+     [
+      "Germany (France)",
+      34667
+     ]
+    ],
+    "missing": [],
+    "total_km2": 347402,
+    "db_km2": [],
+    "vertices": 377
+   },
+   {
+    "year": "1949",
+    "src": "cs:1955-06-01",
+    "per_name": [
+     [
+      "German Federal Republic",
+      246796
+     ],
+     [
+      "German Democratic Republic",
+      108829
+     ]
+    ],
+    "missing": [],
+    "total_km2": 355625,
+    "db_km2": [
+     247663,
+     109255
+    ],
+    "vertices": 1520
+   },
+   {
+    "year": "1990",
+    "src": "cs:1995-06-01",
+    "per_name": [
+     [
+      "German Federal Republic",
+      355625
+     ]
+    ],
+    "missing": [],
+    "total_km2": 355625,
+    "db_km2": [
+     356917
+    ],
+    "vertices": 1369
+   }
+  ]
+ },
+ "ah": {
+  "title": "Austria-Hungary 1914-1947",
+  "cam": {
+   "lon0": 9.0,
+   "lon1": 27.0,
+   "lat_top": 51.6,
+   "lat_bottom": 31.4,
+   "w": 1080,
+   "h": 1640
+  },
+  "cuts": [
+   {
+    "year": "1914",
+    "src": "cs:1914-06-01",
+    "per_name": [
+     [
+      "Austria-Hungary",
+      673853
+     ]
+    ],
+    "missing": [],
+    "total_km2": 673853,
+    "db_km2": [
+     675719
+    ],
+    "vertices": 1438
+   },
+   {
+    "year": "1918",
+    "src": "cs:1918-11-20",
+    "per_name": [
+     [
+      "Austria",
+      211325
+     ],
+     [
+      "Hungary",
+      322297
+     ]
+    ],
+    "missing": [],
+    "total_km2": 533622,
+    "db_km2": [
+     211936,
+     323100
+    ],
+    "vertices": 1887
+   },
+   {
+    "year": "1919",
+    "src": "cs:1919-10-01",
+    "per_name": [
+     [
+      "Austria",
+      83712
+     ],
+     [
+      "Hungary",
+      257046
+     ]
+    ],
+    "missing": [],
+    "total_km2": 340758,
+    "db_km2": [
+     83949,
+     257705
+    ],
+    "vertices": 869
+   },
+   {
+    "year": "1920",
+    "src": "cs:1921-06-01",
+    "per_name": [
+     [
+      "Hungary",
+      92738
+     ]
+    ],
+    "missing": [],
+    "total_km2": 92738,
+    "db_km2": [
+     92991
+    ],
+    "vertices": 298
+   },
+   {
+    "year": "1939",
+    "src": "cs:1939-06-01",
+    "per_name": [
+     [
+      "Hungary",
+      108485
+     ]
+    ],
+    "missing": [],
+    "total_km2": 108485,
+    "db_km2": [
+     108785
+    ],
+    "vertices": 272
+   },
+   {
+    "year": "1947",
+    "src": "cs:1950-01-01",
+    "per_name": [
+     [
+      "Hungary",
+      92738
+     ]
+    ],
+    "missing": [],
+    "total_km2": 92738,
+    "db_km2": [
+     92991
+    ],
+    "vertices": 298
+   }
+  ]
+ },
+ "ot": {
+  "title": "Ottoman 1700-2020",
+  "cam": {
+   "lon0": 14.0,
+   "lon1": 52.0,
+   "lat_top": 50.0,
+   "lat_bottom": 0.2,
+   "w": 1080,
+   "h": 1640
+  },
+  "cuts": [
+   {
+    "year": "1700",
+    "src": "hb:1700",
+    "per_name": [
+     [
+      "Ottoman Empire",
+      4730835
+     ]
+    ],
+    "missing": [],
+    "total_km2": 4730835,
+    "db_km2": [],
+    "vertices": 1516
+   },
+   {
+    "year": "1800",
+    "src": "hb:1800",
+    "per_name": [
+     [
+      "Ottoman Empire",
+      3089141
+     ]
+    ],
+    "missing": [],
+    "total_km2": 3089141,
+    "db_km2": [],
+    "vertices": 1196
+   },
+   {
+    "year": "1886",
+    "src": "cs:1900-01-01",
+    "per_name": [
+     [
+      "Turkey (Ottoman Empire)",
+      2824850
+     ]
+    ],
+    "missing": [],
+    "total_km2": 2824850,
+    "db_km2": [
+     2823075
+    ],
+    "vertices": 3900
+   },
+   {
+    "year": "1913",
+    "src": "cs:1913-06-01",
+    "per_name": [
+     [
+      "Turkey (Ottoman Empire)",
+      1785219
+     ]
+    ],
+    "missing": [],
+    "total_km2": 1785219,
+    "db_km2": [
+     1784486
+    ],
+    "vertices": 2585
+   },
+   {
+    "year": "1920",
+    "src": "cs:1920-06-01",
+    "per_name": [
+     [
+      "Turkey (Ottoman Empire)",
+      779311
+     ]
+    ],
+    "missing": [],
+    "total_km2": 779311,
+    "db_km2": [
+     779964
+    ],
+    "vertices": 1164
+   },
+   {
+    "year": "2020",
+    "src": "cs:2015-06-01",
+    "per_name": [
+     [
+      "Turkey (Ottoman Empire)",
+      779311
+     ]
+    ],
+    "missing": [],
+    "total_km2": 779311,
+    "db_km2": [
+     779964
+    ],
+    "vertices": 1164
+   }
+  ]
+ },
+ "bo": {
+  "title": "Bolivia-Paraguay 1886-2020",
+  "cam": {
+   "lon0": -74.0,
+   "lon1": -54.0,
+   "lat_top": 0.0,
+   "lat_bottom": -29.04,
+   "w": 1080,
+   "h": 1640
+  },
+  "cuts": [
+   {
+    "year": "1886",
+    "src": "cs:1900-01-01",
+    "per_name": [
+     [
+      "Bolivia",
+      1325221
+     ],
+     [
+      "Paraguay",
+      294200
+     ]
+    ],
+    "missing": [],
+    "total_km2": 1619421,
+    "db_km2": [
+     1320610,
+     293507
+    ],
+    "vertices": 813
+   },
+   {
+    "year": "1903",
+    "src": "cs:1904-06-01",
+    "per_name": [
+     [
+      "Bolivia",
+      1199134
+     ],
+     [
+      "Paraguay",
+      294200
+     ]
+    ],
+    "missing": [],
+    "total_km2": 1493334,
+    "db_km2": [
+     1195211,
+     293507
+    ],
+    "vertices": 888
+   },
+   {
+    "year": "1932",
+    "src": "cs:1932-06-01",
+    "per_name": [
+     [
+      "Bolivia",
+      1195811
+     ],
+     [
+      "Paraguay",
+      294200
+     ]
+    ],
+    "missing": [],
+    "total_km2": 1490011,
+    "db_km2": [
+     1191908,
+     293507
+    ],
+    "vertices": 941
+   },
+   {
+    "year": "1938",
+    "src": "cs:1940-06-01",
+    "per_name": [
+     [
+      "Bolivia",
+      1090248
+     ],
+     [
+      "Paraguay",
+      399762
+     ]
+    ],
+    "missing": [],
+    "total_km2": 1490010,
+    "db_km2": [
+     1086609,
+     398806
+    ],
+    "vertices": 1007
+   },
+   {
+    "year": "2020",
+    "src": "cs:2015-06-01",
+    "per_name": [
+     [
+      "Bolivia",
+      1090248
+     ],
+     [
+      "Paraguay",
+      399762
+     ]
+    ],
+    "missing": [],
+    "total_km2": 1490010,
+    "db_km2": [
+     1086609,
+     398806
+    ],
+    "vertices": 1007
+   }
+  ]
+ },
+ "cn": {
+  "title": "China 1800-1950",
+  "cam": {
+   "lon0": 73.0,
+   "lon1": 135.0,
+   "lat_top": 53.0,
+   "lat_bottom": 18.76,
+   "w": 1080,
+   "h": 760
+  },
+  "cuts": [
+   {
+    "year": "1800",
+    "src": "hb:1800",
+    "per_name": [
+     [
+      "Qing Empire",
+      12202395
+     ]
+    ],
+    "missing": [],
+    "total_km2": 12202395,
+    "db_km2": [],
+    "vertices": 728
+   },
+   {
+    "year": "1886",
+    "src": "cs:1886-06-01",
+    "per_name": [
+     [
+      "China",
+      11140467
+     ]
+    ],
+    "missing": [],
+    "total_km2": 11140467,
+    "db_km2": [
+     11146801
+    ],
+    "vertices": 4756
+   },
+   {
+    "year": "1913",
+    "src": "cs:1913-06-01",
+    "per_name": [
+     [
+      "China",
+      9217165
+     ]
+    ],
+    "missing": [],
+    "total_km2": 9217165,
+    "db_km2": [
+     9224556
+    ],
+    "vertices": 4576
+   },
+   {
+    "year": "1921",
+    "src": "cs:1921-06-01",
+    "per_name": [
+     [
+      "China",
+      7493915
+     ]
+    ],
+    "missing": [],
+    "total_km2": 7493915,
+    "db_km2": [
+     7496584
+    ],
+    "vertices": 4548
+   },
+   {
+    "year": "1945",
+    "src": "cs:1946-06-01",
+    "per_name": [
+     [
+      "China",
+      7529988
+     ]
+    ],
+    "missing": [],
+    "total_km2": 7529988,
+    "db_km2": [
+     7532574
+    ],
+    "vertices": 4740
+   },
+   {
+    "year": "1950",
+    "src": "cs:1951-06-01",
+    "per_name": [
+     [
+      "China",
+      9367449
+     ]
+    ],
+    "missing": [],
+    "total_km2": 9367449,
+    "db_km2": [
+     9369266
+    ],
+    "vertices": 4649
+   }
+  ]
+ },
+ "su": {
+  "title": "USSR 1922-1992",
+  "cam": {
+   "lon0": 19.0,
+   "lon1": 200.0,
+   "lat_top": 62.0,
+   "lat_bottom": -57.83,
+   "w": 1080,
+   "h": 900
+  },
+  "cuts": [
+   {
+    "year": "1922",
+    "src": "cs:1925-06-01",
+    "per_name": [
+     [
+      "Russia (Soviet Union)",
+      20128496
+     ]
+    ],
+    "missing": [],
+    "total_km2": 20128496,
+    "db_km2": [
+     21552660
+    ],
+    "vertices": 11505
+   },
+   {
+    "year": "1940",
+    "src": "cs:1940-08-01",
+    "per_name": [
+     [
+      "Russia (Soviet Union)",
+      20403004
+     ]
+    ],
+    "missing": [],
+    "total_km2": 20403004,
+    "db_km2": [
+     21828476
+    ],
+    "vertices": 12202
+   },
+   {
+    "year": "1945",
+    "src": "cs:1946-06-01",
+    "per_name": [
+     [
+      "Russia (Soviet Union)",
+      20639564
+     ]
+    ],
+    "missing": [],
+    "total_km2": 20639564,
+    "db_km2": [
+     22065956
+    ],
+    "vertices": 12294
+   },
+   {
+    "year": "1991",
+    "src": "cs:1991-06-01",
+    "per_name": [
+     [
+      "Russia (Soviet Union)",
+      20639564
+     ]
+    ],
+    "missing": [],
+    "total_km2": 20639564,
+    "db_km2": [
+     22065956
+    ],
+    "vertices": 12294
+   },
+   {
+    "year": "1992",
+    "src": "cs:1992-06-01",
+    "per_name": [
+     [
+      "Russia (Soviet Union)",
+      15469481
+     ]
+    ],
+    "missing": [],
+    "total_km2": 15469481,
+    "db_km2": [
+     16882562
+    ],
+    "vertices": 11334
+   }
+  ]
+ }
+}
