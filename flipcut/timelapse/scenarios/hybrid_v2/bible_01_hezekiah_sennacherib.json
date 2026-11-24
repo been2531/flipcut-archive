@@ -1,0 +1,1067 @@
+{
+ "schema": "flipcut-hybrid/2.0",
+ "episode_id": "bible_01_hezekiah_sennacherib",
+ "order": 1,
+ "playlist": "biblical",
+ "channel": "@globeflipx",
+ "title_en": "HEZEKIAH — THE LETTER AND THE NIGHT",
+ "title_ko": "히스기야 — 편지와 그 밤, 그리고 새벽",
+ "logline_ko": "BC 722 사마리아가 넘어간 뒤, BC 701 산헤립이 유다 46개 성을 쓸고 예루살렘 앞에 선다. 편지 한 장이 성전에 펼쳐지고, 그 밤 진영이 비고, 새벽에 왕은 니네베로 돌아간다.",
+ "hook_question_en": "Why does the Assyrian record never say the city fell?",
+ "loop_bridge_en": "Forty-six cities, a caged king, and not one line that says Jerusalem fell. So why does the Assyrian record never say the city fell?",
+ "era_span": {
+  "start_year": -722,
+  "end_year": -701,
+  "label_en": "722 – 701 BC",
+  "label_ko": "BC 722~701",
+  "status": "attested",
+  "basis_ko": "사마리아 함락(BC 722, 720설 있음)과 산헤립 원정(BC 701) — 팩트 뱅크 fe.assyria722·fe.sennacherib701."
+ },
+ "audio": {
+  "bed": "bib_temple_sub_60",
+  "sfx_palette": [
+   "sfx_temple_chime",
+   "sfx_scroll_rustle",
+   "sfx_gate_open",
+   "sfx_fire_crackle",
+   "sfx_breath_hold"
+  ],
+  "mix_note_ko": "배드는 bib_temple_sub_60 하나. 컷인에서 종·양피지·성문·불을 한 번씩만 얹고, 모든 컷 끝 0.5~0.7 s 여운에는 sfx_breath_hold를 -24 dB로 깐다."
+ },
+ "preset": {
+  "file": "playlist_presets.json",
+  "key": "playlists.biblical",
+  "map_plate": "bible_mid_z8",
+  "grading": "BE.grade + night/dawn grade (story_fx)"
+ },
+ "fact_episodes": [
+  "five_empires"
+ ],
+ "story_arc_ko": "지도(남은 도시) → 컷인(성벽·성전·밤) → 지도(새벽)의 3단. 컷인은 모두 '그 순간'만 보여주고 수치는 지도 컷에 둔다 — 지도가 사실, 컷인이 호흡.",
+ "qc_notes_ko": "BC 701 원정은 성경(2 Kgs 18–19)과 테일러 프리즘(BM 91032)이 서로 다른 것만 주장한다 — 프리즘은 '새장의 새'까지만 쓰고 함락은 쓰지 않는다. 두 기록의 차이를 '거짓말'로 해설하지 않았다. 185,000은 성경 본문 수치로만 두었다(primary_text). 지도 컷은 모두 은행 좌표·팩트 id만 참조한다.",
+ "attribution": "Bible geocoding data: OpenBible.info (CC BY 4.0) · Borders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · AI voice",
+ "duration_target_s": 55.1,
+ "metadata": {
+  "youtube_title": "HEZEKIAH — THE LETTER AND THE NIGHT — Why does the Assyrian record never say the city fell?",
+  "hashtags": [
+   "#bible",
+   "#hezekiah",
+   "#assyria",
+   "#sennacherib",
+   "#2kings",
+   "#ancienthistory",
+   "#documentary",
+   "#map"
+  ],
+  "playlist": "biblical",
+  "pinned_sources_comment": "Sources (fact bank read 2026-11-23):\n• bible-api.com — Bible text lookup API (KJV) — 구절별 조회 — https://bible-api.com/\n• Ludwig-Maximilians-Universität München (BZAW 511) — Contextualizing the Last Days of the Kingdom of Israel — What Can Assyrian Official Inscriptions Tell Us? — https://epub.ub.uni-muenchen.de/59091/1/Novotny_BZAW%20511%20%282018%29.pdf\n• The British Museum — The Taylor Prism (Sennacherib Prism, museum number 91032) — https://www.britishmuseum.org/collection/object/W_1855-1003-1\nBible geocoding data: OpenBible.info (CC BY 4.0) · Borders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · AI voice"
+ },
+ "cuts": [
+  {
+   "n": 1,
+   "scene": "map",
+   "title": "THE NORTH FALLS",
+   "title_ko": "북쪽이 먼저 넘어간다",
+   "year_label": "722 BC",
+   "year_num": -722,
+   "year_status": "debated",
+   "narration_1line": "In 722 BC Assyria takes Samaria. The northern kingdom leaves the map for good.",
+   "narration_1line_ko": "기원전 722년, 앗수르가 사마리아를 가져갑니다. 북왕국이 지도에서 사라집니다.",
+   "subtitle_1line": "SAMARIA FALLS — 722 BC",
+   "subtitle_1line_ko": "사마리아 함락 — BC 722",
+   "seconds": 6.5,
+   "narration_est_s": 5.6,
+   "tail_s": 0.6,
+   "transition_in": "cut",
+   "fact_refs": [
+    "fe.assyria722"
+   ],
+   "beats": [
+    {
+     "t": 2.55,
+     "kind": "arrow",
+     "dur": 1.9
+    },
+    {
+     "t": 4.45,
+     "kind": "fall",
+     "lon": 35.195,
+     "lat": 32.27611,
+     "x": false
+    },
+    {
+     "t": 5.9,
+     "kind": "pulse"
+    }
+   ],
+   "sub_emphasis": [
+    "SAMARIA",
+    "722"
+   ],
+   "pins_from": 2.45,
+   "zoom": "wide",
+   "pins": [
+    {
+     "ref": "place:nineveh",
+     "coords": [
+      43.1528,
+      36.3594
+     ],
+     "label_en": "NINEVEH",
+     "role": "origin",
+     "label_side": "left"
+    },
+    {
+     "ref": "place:samaria_1",
+     "coords": [
+      35.195,
+      32.27611
+     ],
+     "label_en": "SAMARIA",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_assyria_docu",
+     "anchor_ref": "place:nineveh",
+     "coords": [
+      43.1528,
+      36.3594
+     ],
+     "offset": [
+      0.85,
+      -0.35
+     ],
+     "h": 0.8,
+     "era": "ancient",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 32.674,
+     "lon1": 45.674,
+     "top_lat": 43.323,
+     "bottom_lat": 24.288,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "니네베→사마리아. 아시리아 3인 대열을 수도 쪽에 두고 남하 방향을 화면 대각선으로."
+   },
+   "geo_refs": {
+    "places": [
+     "nineveh",
+     "samaria_1"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": []
+   },
+   "year_rail": "land",
+   "header_line": "ASSYRIA · 722 BC",
+   "ggt_hook": {
+    "big": "722 BC",
+    "small": "ASSYRIA TAKES SAMARIA",
+    "until": 3.05
+   },
+   "territories": [
+    {
+     "polity": "Neo-Assyrian Empire"
+    },
+    {
+     "polity": "Kingdom of Israel"
+    },
+    {
+     "polity": "Kingdom of Judah"
+    }
+   ],
+   "route_label": {
+    "text": "{km} KM",
+    "at": 0.56,
+    "sub": "NINEVEH → SAMARIA"
+   },
+   "strikes": []
+  },
+  {
+   "n": 2,
+   "scene": "map",
+   "title": "FORTY-SIX CITIES",
+   "title_ko": "마흔여섯 개 성",
+   "year_label": "701 BC",
+   "year_num": -701,
+   "year_status": "attested",
+   "narration_1line": "In 701 his successor takes forty-six walled cities of Judah. Lachish is one of them.",
+   "narration_1line_ko": "기원전 701년, 그의 아들이 유다의 성 46개를 차지합니다. 라기스도 그중 하나입니다.",
+   "subtitle_1line": "46 CITIES — 701 BC",
+   "subtitle_1line_ko": "성 46개 — BC 701",
+   "seconds": 6.9,
+   "narration_est_s": 6.0,
+   "tail_s": 0.55,
+   "transition_in": "cut",
+   "fact_refs": [
+    "fe.sennacherib701"
+   ],
+   "beats": [
+    {
+     "t": 0.35,
+     "kind": "counter",
+     "from": 1,
+     "to": 46,
+     "label": "CITIES FALL",
+     "dur": 1.8
+    },
+    {
+     "t": 3.2,
+     "kind": "arrow",
+     "dur": 1.7
+    }
+   ],
+   "sub_emphasis": [
+    "46",
+    "CITIES"
+   ],
+   "zoom": "close",
+   "pins": [
+    {
+     "ref": "place:lachish",
+     "coords": [
+      34.84917,
+      31.56528
+     ],
+     "label_en": "LACHISH",
+     "role": "origin",
+     "label_side": "left"
+    },
+    {
+     "ref": "place:jerusalem",
+     "coords": [
+      35.23417,
+      31.77667
+     ],
+     "label_en": "JERUSALEM",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_assyria_docu",
+     "anchor_ref": "place:lachish",
+     "coords": [
+      34.84917,
+      31.56528
+     ],
+     "offset": [
+      -0.18,
+      0.12
+     ],
+     "h": 0.7,
+     "era": "ancient",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 7,
+    "window": {
+     "lon0": 33.342,
+     "lon1": 36.742,
+     "top_lat": 34.207,
+     "bottom_lat": 29.064,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "라기스와 예루살렘만. 46개 성은 지도에 다 찍지 않고 숫자로 말한다(성 목록은 사료에 없다)."
+   },
+   "geo_refs": {
+    "places": [
+     "lachish",
+     "jerusalem"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": []
+   },
+   "year_rail": "land",
+   "header_line": "JUDAH · 701 BC",
+   "territories": [
+    {
+     "polity": "Neo-Assyrian Empire"
+    },
+    {
+     "polity": "Kingdom of Judah"
+    }
+   ],
+   "route_label": {
+    "text": "{km} KM",
+    "at": 0.5,
+    "sub": "LACHISH → JERUSALEM"
+   }
+  },
+  {
+   "n": 3,
+   "scene": "vignette",
+   "title": "THE BREACH",
+   "title_ko": "성벽이 열린다",
+   "year_label": "701 BC",
+   "year_num": -701,
+   "year_status": "attested",
+   "narration_1line": "At Lachish the wall is breached, and the prisoners are counted by the Assyrian king.",
+   "narration_1line_ko": "라기스에서 성벽이 뚫립니다. 사로잡힌 사람들은 앗수르 왕의 기록에 숫자로 남습니다.",
+   "subtitle_1line": "LACHISH: THE BREACH",
+   "subtitle_1line_ko": "라기스 — 성벽이 뚫리다",
+   "seconds": 6.9,
+   "narration_est_s": 6.0,
+   "tail_s": 0.6,
+   "transition_in": "cut",
+   "fact_refs": [
+    "fe.sennacherib701"
+   ],
+   "sub_emphasis": [
+    "LACHISH",
+    "BREACH"
+   ],
+   "map_alt": {
+    "camera_mode": {
+     "base": "gibs_bluemarble",
+     "zoom_level": 7,
+     "window": {
+      "lon0": 33.149,
+      "lon1": 36.549,
+      "top_lat": 34.104,
+      "bottom_lat": 28.955,
+      "aspect": "9:16"
+     },
+     "motion": "push_in",
+     "note_ko": "라기스 지도 클로즈업(3.4°) — 포위 링(자동) + 함락 X·불꽃·연기로 성벽을 대신한다."
+    },
+    "pins": [
+     {
+      "ref": "place:lachish",
+      "coords": [
+       34.84917,
+       31.56528
+      ],
+      "label_en": "LACHISH",
+      "role": "target",
+      "label_side": "left"
+     }
+    ],
+    "units": [
+     {
+      "asset_id": "unit_assyria_docu",
+      "anchor_ref": "place:lachish",
+      "coords": [
+       34.84917,
+       31.56528
+      ],
+      "offset": [
+       0.12,
+       0.06
+      ],
+      "h": 0.95,
+      "era": "ancient",
+      "category": "military"
+     }
+    ],
+    "fx": [],
+    "beats": [
+     {
+      "t": 3.9,
+      "kind": "fall",
+      "lon": 34.84917,
+      "lat": 31.56528,
+      "x": false
+     },
+     {
+      "t": 5.4,
+      "kind": "counter",
+      "from": 0,
+      "to": 1,
+      "label": "CITY TAKEN",
+      "dur": 1.4
+     }
+    ]
+   },
+   "backdrop": "bg_ancient_city_wall",
+   "stage": {
+    "y": 1290,
+    "scale": 1.0
+   },
+   "units": [
+    {
+     "asset_id": "unit_assyria_docu",
+     "x": 320,
+     "foot_y": 1268,
+     "h": 0.2,
+     "era": "ancient",
+     "category": "military",
+     "depth": "near"
+    }
+   ],
+   "fx": [
+    {
+     "fx": "fx_siege_pulse_breach",
+     "from": 0.05,
+     "to": 0.92,
+     "params": {
+      "x": 560,
+      "y": 860,
+      "radius": 210,
+      "breach_at": 0.58
+     }
+    }
+   ],
+   "camera": {
+    "motion": "push_in",
+    "note_ko": "빈 성벽 무대 위에 아시리아 대열 하나 + 포위 링. 인물 다수를 만들지 않는다(‘전멸’ 연출 금지)."
+   },
+   "header_line": "LACHISH · 701 BC",
+   "beats": []
+  },
+  {
+   "n": 4,
+   "scene": "map",
+   "title": "ONE CITY LEFT",
+   "title_ko": "남은 도시 하나",
+   "year_label": "701 BC",
+   "year_num": -701,
+   "year_status": "attested",
+   "narration_1line": "Jerusalem is left alone. The prism says its king is caged like a bird inside.",
+   "narration_1line_ko": "예루살렘만 남습니다. 프리즘은 그 왕을 새장에 든 새 같다고 적습니다.",
+   "subtitle_1line": "ONE CITY LEFT",
+   "subtitle_1line_ko": "남은 도시 하나",
+   "seconds": 6.9,
+   "narration_est_s": 6.0,
+   "tail_s": 0.6,
+   "transition_in": "cut",
+   "fact_refs": [
+    "fe.sennacherib701"
+   ],
+   "beats": [
+    {
+     "t": 1.1,
+     "kind": "counter",
+     "from": 46,
+     "to": 1,
+     "label": "CITY LEFT",
+     "dur": 1.8
+    },
+    {
+     "t": 3.9,
+     "kind": "pulse"
+    },
+    {
+     "t": 5.6,
+     "kind": "pulse"
+    }
+   ],
+   "sub_emphasis": [
+    "ONE",
+    "CITY"
+   ],
+   "zoom": "close",
+   "pins": [
+    {
+     "ref": "place:jerusalem",
+     "coords": [
+      35.23417,
+      31.77667
+     ],
+     "label_en": "JERUSALEM",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_assyria_docu",
+     "anchor_ref": "place:jerusalem",
+     "coords": [
+      35.23417,
+      31.77667
+     ],
+     "offset": [
+      0.95,
+      -0.45
+     ],
+     "h": 0.75,
+     "era": "ancient",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 7,
+    "window": {
+     "lon0": 33.534,
+     "lon1": 36.934,
+     "top_lat": 34.31,
+     "bottom_lat": 29.172,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "도시 하나만 남긴 프레임. ‘함락’이 아니라 ‘포위’임을 말로만 밝히고, 성벽에 X를 찍지 않는다."
+   },
+   "geo_refs": {
+    "places": [
+     "jerusalem"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": []
+   },
+   "year_rail": "land",
+   "header_line": "JERUSALEM · 701 BC",
+   "territories": [
+    {
+     "polity": "Neo-Assyrian Empire"
+    },
+    {
+     "polity": "Kingdom of Judah"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "scene": "vignette",
+   "title": "THE LETTER",
+   "title_ko": "편지 한 장",
+   "year_label": "701 BC",
+   "year_num": -701,
+   "year_status": "attested",
+   "narration_1line": "Hezekiah carries the letter up into the temple and spreads it out before the LORD.",
+   "narration_1line_ko": "히스기야는 편지를 성전으로 가지고 올라가 주 앞에 펼칩니다.",
+   "subtitle_1line": "THE LETTER, OPENED",
+   "subtitle_1line_ko": "편지, 펼쳐지다",
+   "seconds": 7.0,
+   "narration_est_s": 6.0,
+   "tail_s": 0.65,
+   "transition_in": "cut",
+   "fact_refs": [
+    "fe.sennacherib701"
+   ],
+   "sub_emphasis": [
+    "LETTER",
+    "OPENED"
+   ],
+   "map_alt": {
+    "camera_mode": {
+     "base": "gibs_bluemarble",
+     "zoom_level": 7,
+     "window": {
+      "lon0": 33.534,
+      "lon1": 36.934,
+      "top_lat": 34.31,
+      "bottom_lat": 29.172,
+      "aspect": "9:16"
+     },
+     "motion": "hold",
+     "note_ko": "예루살렘 지도 클로즈업(3.4°) 위로 기도 빛줄기 + 인용 카드. 방 배경 없음."
+    },
+    "pins": [
+     {
+      "ref": "place:jerusalem",
+      "coords": [
+       35.23417,
+       31.77667
+      ],
+      "label_en": "JERUSALEM",
+      "role": "marker",
+      "label_side": "right"
+     }
+    ],
+    "units": [
+     {
+      "asset_id": "char_king_ancient_docu",
+      "anchor_ref": "place:jerusalem",
+      "coords": [
+       35.23417,
+       31.77667
+      ],
+      "offset": [
+       -0.16,
+       0.12
+      ],
+      "h": 0.55,
+      "era": "ancient",
+      "category": "figure"
+     }
+    ],
+    "fx": [
+     {
+      "fx": "fx_prayer_pillar_beam",
+      "from": 0.04,
+      "to": 0.38,
+      "params": {
+       "lon": 35.23417,
+       "lat": 31.77667,
+       "half_apex": 26.0,
+       "half_top": 96.0
+      }
+     },
+     {
+      "fx": "fx_scroll_callout",
+      "from": 0.4,
+      "to": 1.0,
+      "params": {
+       "x": 958,
+       "y": 1168,
+       "speaker": "2 KINGS 19:14",
+       "prefer": "ul",
+       "quote": "He spread it before the LORD.",
+       "preset": "parchment",
+       "quote_size": 31.0
+      }
+     }
+    ],
+    "beats": [
+     {
+      "t": 1.5,
+      "kind": "pulse"
+     },
+     {
+      "t": 4.8,
+      "kind": "pulse"
+     }
+    ]
+   },
+   "backdrop": "bg_temple_interior",
+   "stage": {
+    "y": 1240,
+    "scale": 1.0
+   },
+   "units": [
+    {
+     "asset_id": "char_king_ancient_docu",
+     "x": 500,
+     "foot_y": 1232,
+     "h": 0.26,
+     "era": "ancient",
+     "category": "figure",
+     "depth": "mid"
+    }
+   ],
+   "fx": [
+    {
+     "fx": "fx_prayer_pillar_beam",
+     "from": 0.04,
+     "to": 0.38,
+     "params": {
+      "x": 520,
+      "y": 900
+     }
+    },
+    {
+     "fx": "fx_scroll_callout",
+     "from": 0.38,
+     "to": 1.0,
+     "params": {
+      "x": 540,
+      "y": 700,
+      "speaker": "2 KINGS 19:14",
+      "quote": "He spread it before the LORD.",
+      "preset": "parchment"
+     }
+    }
+   ],
+   "camera": {
+    "motion": "hold",
+    "note_ko": "성전 주랑 위에 왕 1인 + 두루마리. 인용 카드는 본문 그대로(2 Kgs 19:14)만 싣고 해설을 넣지 않는다."
+   },
+   "header_line": "HEZEKIAH · 701 BC",
+   "beats": []
+  },
+  {
+   "n": 6,
+   "scene": "vignette",
+   "title": "THAT NIGHT",
+   "title_ko": "그 밤",
+   "year_label": "701 BC",
+   "year_num": -701,
+   "year_status": "primary_text",
+   "narration_1line": "That night the Assyrian camp is struck: a hundred and eighty-five thousand men lie dead.",
+   "narration_1line_ko": "그 밤, 앗수르 진영이 쳐맞습니다. 십팔만 오천 명입니다.",
+   "subtitle_1line": "THAT NIGHT",
+   "subtitle_1line_ko": "그 밤",
+   "seconds": 7.0,
+   "narration_est_s": 6.0,
+   "tail_s": 0.7,
+   "transition_in": "cut",
+   "fact_refs": [
+    "fe.sennacherib701"
+   ],
+   "number_basis_ko": "185,000은 2 Kgs 19:35 본문 수치. 성경 밖 사료로는 확인되지 않아 status=primary_text로 둔다.",
+   "sub_emphasis": [
+    "NIGHT"
+   ],
+   "map_alt": {
+    "camera_mode": {
+     "base": "gibs_bluemarble",
+     "zoom_level": 7,
+     "window": {
+      "lon0": 32.234,
+      "lon1": 38.234,
+      "top_lat": 36.197,
+      "bottom_lat": 27.135,
+      "aspect": "9:16"
+     },
+     "motion": "hold",
+     "note_ko": "예루살렘 지도 클로즈업(6°)이 완전한 밤으로 내려앉고, 진영 횃불이 하나씩 꺼진다."
+    },
+    "pins": [
+     {
+      "ref": "place:jerusalem",
+      "coords": [
+       35.23417,
+       31.77667
+      ],
+      "label_en": "JERUSALEM",
+      "role": "marker",
+      "label_side": "right"
+     }
+    ],
+    "units": [
+     {
+      "asset_id": "unit_assyria_docu",
+      "anchor_ref": "place:jerusalem",
+      "coords": [
+       35.23417,
+       31.77667
+      ],
+      "offset": [
+       0.22,
+       -0.34
+      ],
+      "h": 0.52,
+      "era": "ancient",
+      "category": "military"
+     }
+    ],
+    "fx": [
+     {
+      "fx": "fx_day_night_dawn",
+      "from": 0.0,
+      "to": 0.45,
+      "params": {
+       "hold_night": true
+      }
+     }
+    ],
+    "beats": [
+     {
+      "t": 1.0,
+      "kind": "counter",
+      "from": 0,
+      "to": 185000,
+      "label": "MEN — 2 KGS 19:35",
+      "dur": 1.8
+     },
+     {
+      "t": 2.3,
+      "kind": "out",
+      "lon": 35.47,
+      "lat": 31.98
+     },
+     {
+      "t": 3.9,
+      "kind": "out",
+      "lon": 35.03,
+      "lat": 31.76
+     },
+     {
+      "t": 5.5,
+      "kind": "out",
+      "lon": 35.35,
+      "lat": 31.585
+     }
+    ]
+   },
+   "backdrop": "bg_night_encampment",
+   "stage": {
+    "y": 1420,
+    "scale": 1.0
+   },
+   "units": [
+    {
+     "asset_id": "unit_assyria_docu",
+     "x": 650,
+     "foot_y": 1396,
+     "h": 0.13,
+     "era": "ancient",
+     "category": "military",
+     "depth": "far"
+    }
+   ],
+   "fx": [],
+   "camera": {
+    "motion": "hold",
+    "note_ko": "원거리 횃불만. 인물을 크게 세우지 않고 밤 그레이딩만 t 0.46까지 내린다(완전한 밤)."
+   },
+   "header_line": "JERUSALEM · 701 BC",
+   "beats": []
+  },
+  {
+   "n": 7,
+   "scene": "map",
+   "title": "DAWN",
+   "title_ko": "새벽",
+   "year_label": "701 BC",
+   "year_num": -701,
+   "year_status": "attested",
+   "narration_1line": "By dawn the camp is empty. Sennacherib goes home to Nineveh and does not return.",
+   "narration_1line_ko": "새벽이 되자 진영은 비어 있습니다. 산헤립은 니네베로 돌아가고 다시 오지 않습니다.",
+   "subtitle_1line": "DAWN: THE CAMP IS EMPTY",
+   "subtitle_1line_ko": "새벽 — 진영이 비다",
+   "seconds": 6.9,
+   "narration_est_s": 6.0,
+   "tail_s": 0.6,
+   "transition_in": "cut",
+   "fact_refs": [
+    "fe.sennacherib701"
+   ],
+   "beats": [
+    {
+     "t": 0.55,
+     "kind": "arrow",
+     "dur": 2.0
+    },
+    {
+     "t": 1.6,
+     "kind": "out",
+     "lon": 35.245,
+     "lat": 31.79
+    },
+    {
+     "t": 2.9,
+     "kind": "out",
+     "lon": 35.22,
+     "lat": 31.76
+    }
+   ],
+   "sub_emphasis": [
+    "DAWN",
+    "EMPTY"
+   ],
+   "zoom": "wide",
+   "pins": [
+    {
+     "ref": "place:jerusalem",
+     "coords": [
+      35.23417,
+      31.77667
+     ],
+     "label_en": "JERUSALEM",
+     "role": "origin",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:nineveh",
+     "coords": [
+      43.1528,
+      36.3594
+     ],
+     "label_en": "NINEVEH",
+     "role": "arrival",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_assyria_docu",
+     "anchor_ref": "place:nineveh",
+     "coords": [
+      43.1528,
+      36.3594
+     ],
+     "offset": [
+      0.7,
+      -0.4
+     ],
+     "h": 0.6,
+     "era": "ancient",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 32.693,
+     "lon1": 45.693,
+     "top_lat": 43.108,
+     "bottom_lat": 24.019,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "지도 위 새벽 전선을 동쪽에서 쓸어 오게 한다. 유닛은 니네베(돌아간 곳)에만 남긴다."
+   },
+   "geo_refs": {
+    "places": [
+     "jerusalem",
+     "nineveh"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": []
+   },
+   "year_rail": "land",
+   "fx": [
+    {
+     "fx": "fx_day_night_dawn",
+     "from": 0.0,
+     "to": 0.85,
+     "params": {
+      "dawn_angle_deg": 90,
+      "night0": 1.0
+     }
+    }
+   ],
+   "header_line": "DAWN · 701 BC",
+   "territories": [
+    {
+     "polity": "Neo-Assyrian Empire"
+    },
+    {
+     "polity": "Kingdom of Judah"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "scene": "map",
+   "title": "WHAT THE PRISM LEAVES OUT",
+   "title_ko": "프리즘이 빼놓은 것",
+   "year_label": "701 BC",
+   "year_num": -701,
+   "year_status": "attested",
+   "narration_1line": "Forty-six cities, a caged king — and not one line that says the city fell.",
+   "narration_1line_ko": "성 46개, 새장에 든 왕. 그러나 도시가 함락됐다는 문장은 한 줄도 없습니다.",
+   "subtitle_1line": "46 CITIES, NO FALL",
+   "subtitle_1line_ko": "성 46개, 함락은 없음",
+   "seconds": 7.0,
+   "narration_est_s": 6.0,
+   "tail_s": 0.7,
+   "transition_in": "cut",
+   "fact_refs": [
+    "fe.sennacherib701"
+   ],
+   "beats": [
+    {
+     "t": 0.35,
+     "kind": "arrow",
+     "dur": 2.0
+    },
+    {
+     "t": 3.1,
+     "kind": "counter",
+     "from": 0,
+     "to": 0,
+     "label": "FALLS IN THE PRISM",
+     "dur": 1.8
+    },
+    {
+     "t": 5.3,
+     "kind": "pulse"
+    }
+   ],
+   "sub_emphasis": [
+    "46",
+    "NO",
+    "FALL"
+   ],
+   "zoom": "wide",
+   "pins": [
+    {
+     "ref": "place:nineveh",
+     "coords": [
+      43.1528,
+      36.3594
+     ],
+     "label_en": "NINEVEH",
+     "role": "origin",
+     "label_side": "left"
+    },
+    {
+     "ref": "place:jerusalem",
+     "coords": [
+      35.23417,
+      31.77667
+     ],
+     "label_en": "JERUSALEM",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_assyria_docu",
+     "anchor_ref": "place:nineveh",
+     "coords": [
+      43.1528,
+      36.3594
+     ],
+     "offset": [
+      0.7,
+      -0.4
+     ],
+     "h": 0.55,
+     "era": "ancient",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 32.693,
+     "lon1": 45.693,
+     "top_lat": 43.108,
+     "bottom_lat": 24.019,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "루프 착지 컷. 훅의 질문을 마지막 문장으로 되돌린다."
+   },
+   "geo_refs": {
+    "places": [
+     "nineveh",
+     "jerusalem"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": []
+   },
+   "year_rail": "land",
+   "header_line": "NINEVEH · 701 BC",
+   "territories": [
+    {
+     "polity": "Neo-Assyrian Empire"
+    },
+    {
+     "polity": "Kingdom of Judah"
+    }
+   ],
+   "strikes": [
+    {
+     "t": 2.6,
+     "kind": "not",
+     "lon": 43.1528,
+     "lat": 36.3594,
+     "size": 108,
+     "label": "NOT IN THE RECORD",
+     "label_pos": "below"
+    }
+   ]
+  }
+ ]
+}

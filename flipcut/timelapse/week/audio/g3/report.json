@@ -1,0 +1,52 @@
+{
+ "total_s": 48.66,
+ "silence_ratio": 0.0008,
+ "speech_ratio": 0.9992,
+ "longest_silence_s": 0.04,
+ "n_silent_runs": 1,
+ "peak_dbfs": -2.11,
+ "rms_dbfs": -19.78,
+ "voice_silence_ratio": 0.476,
+ "words": 83,
+ "words_per_s": 1.71,
+ "lufs": {
+  "I": -18.0,
+  "TP": null,
+  "gain_db": 12.0,
+  "final_I": -14.5,
+  "final_TP": -1.9
+ },
+ "mix": {
+  "bed_vs_voice_db": -22.79,
+  "bed_vs_voice_gap_db": -13.24,
+  "bed_lift_db": 8.0,
+  "bgm": "present",
+  "bgm_path": "/workspace/flipcut-archive/ggt_template/assets/audio/bgm_docu_suspense_loop_01.wav",
+  "n_sfx": 9,
+  "non_speech_share": 0.404
+ },
+ "lines": [
+  "At its height this empire rings the Mediterranean: four point seven million square kilometres.",
+  "Then the map begins to peel: Crimea, then Greece, then Egypt.",
+  "The Balkans go at Berlin in 1878, and again in nineteen thirteen.",
+  "By 1914 the empire is a third of what it was, and joins the wrong side of a world war.",
+  "Sèvres leaves a rump in the middle of Anatolia, occupied from every side.",
+  "Lausanne gives Turkey the shape it has today. Everything else became other countries."
+ ],
+ "starts": [
+  0.55,
+  9.83,
+  18.03,
+  26.27,
+  35.77,
+  43.57
+ ],
+ "durs": [
+  5.234,
+  3.041,
+  4.187,
+  5.454,
+  3.806,
+  4.595
+ ]
+}

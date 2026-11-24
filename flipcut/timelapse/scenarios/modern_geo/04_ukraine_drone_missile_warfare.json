@@ -1,0 +1,751 @@
+{
+ "schema": "flipcut-scenario/1.0",
+ "episode_id": "04_ukraine_drone_missile_warfare",
+ "order": 4,
+ "playlist": "modern_geo",
+ "channel": "@globeflipx",
+ "title_en": "UKRAINE — 0.8% OF GROUND, 4× THE DRONES",
+ "title_ko": "우크라이나 — 땅 0.8%, 드론 4배",
+ "logline_ko": "1,200km 전선, 점유 19~20%, 2025년 획득 0.8%. 땅은 거의 안 움직였는데 하늘은 4배가 됐다.",
+ "hook_question_en": "1,200 kilometres of front and 5,312 drones in one month. Which number is really changing?",
+ "loop_bridge_en": "0.8 per cent of ground, four times the drones. So which number is really changing?",
+ "era_span": {
+  "start_year": 2022,
+  "end_year": 2026,
+  "label_en": "2022 – 2026",
+  "label_ko": "2022~2026",
+  "status": "attested",
+  "basis_ko": "ISW·우크라이나 공군 집계·Kyiv Dialogue Air War Monitor 2025 연차."
+ },
+ "duration_target_s": 42.5,
+ "audio_bed": "mod_pulse_130",
+ "sfx_palette": [
+  "mod_heli",
+  "mod_data_blip",
+  "mod_beep"
+ ],
+ "preset": {
+  "file": "playlist_presets.json",
+  "key": "playlists.modern_geo",
+  "rail_preset": "ukraine_war",
+  "map_plate": "dark_navy_briefing",
+  "grading": "satellite_finish + navy tint (land 24/30/40, sea 10/18/30)"
+ },
+ "rail": {
+  "start_year": 2022,
+  "end_year": 2026,
+  "tick_step_years": 1,
+  "label_format": "YYYY"
+ },
+ "fact_episodes": [
+  "ukraine_war"
+ ],
+ "metadata": {
+  "youtube_title": "UKRAINE — 0.8% OF GROUND, 4× THE DRONES",
+  "hashtags": [
+   "#ukraine",
+   "#drones",
+   "#airdefence",
+   "#frontline",
+   "#modernwar",
+   "#geopolitics",
+   "#documentary",
+   "#map"
+  ],
+  "playlist": "modern_geo",
+  "pinned_sources_comment": "Sources (fact bank read 2026-11-23):\n• Institute for the Study of War (ISW) — Russian Offensive Campaign Assessment, December 31, 2025 — https://understandingwar.org/research/russia-ukraine/russian-offensive-campaign-assessment-december-31-2025/\n• militaryspend.org (트래커 집계) — Ukraine War Map: How Much of Ukraine Russia Controls (~19%) — https://militaryspend.org/russia-ukraine-front-line\n• ABC News (우크라이나 공군 데이터 분석) — Ukraine's interception rates of Russia's drones and missiles are slipping, data show — https://abcnews.com/International/ukraines-interception-rates-russias-drones-missiles-slipping-data/story?id=127216305\n• Center for Strategic and International Studies (CSIS) — Russia's Intense Air Campaign in October — https://www.csis.org/analysis/russias-intense-air-campaign-october\n• Kyiv Dialogue — Ukraine Air War Monitor Vol. XII — Ukraine Air War Monitor Vol. XII (2025 annual review) — https://www.kyiv-dialogue.org/index.php/en/news/newsreader/ukraine-air-war-monitor-vol-xii.html\n• Euromaidan Press (ISW 인용) — ISW: Russia maintains claims on unoccupied Ukrainian territories despite peace talks — https://euromaidanpress.com/2025/03/17/isw-russia-maintains-claims-on-unoccupied-ukrainian-territories-despite-peace-talks/\n• Institute for the Study of War (ISW) — Ukraine Fact Sheet, February 21, 2025 — https://understandingwar.org/research/russia-ukraine/ukraine-fact-sheet-february-21-2025/\nCourtesy: Natural Earth; U.S. Energy Information Administration · Satellite: NASA Blue Marble · AI voice"
+ },
+ "cuts": [
+  {
+   "n": 1,
+   "title": "4,800 KM² IN 2025 — 0.8%",
+   "title_ko": "2025년 4,800km², 0.8%",
+   "year_label": "2025",
+   "year_num": 2025,
+   "year_status": "attested",
+   "narration_1line": "In 2025 Russia took 4,800 square kilometres — 0.8 per cent of the country.",
+   "narration_1line_ko": "2025년 한 해 러시아가 얻은 땅은 4,800제곱킬로미터, 국토의 0.8%입니다.",
+   "subtitle_1line": "4,800 KM² IN 2025 — 0.8%",
+   "subtitle_1line_ko": "2025년 4,800km², 0.8%",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "chokepoint",
+    "id": null,
+    "places": [],
+    "territory_keys": [],
+    "label_en": "AREA GAINED",
+    "label_ko": "획득 면적"
+   },
+   "pins": [
+    {
+     "ref": "hotspot:ukraine_front",
+     "coords": [
+      32.0,
+      48.0
+     ],
+     "label_en": "GAINS",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_artillery_mlrs_docu",
+     "anchor_ref": "hotspot:ukraine_front",
+     "coords": [
+      32.0,
+      48.0
+     ],
+     "offset": [
+      0.7,
+      -0.35
+     ],
+     "h": 0.9,
+     "era": "modern",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 30.3,
+     "lon1": 33.7,
+     "top_lat": 49.983,
+     "bottom_lat": 45.938,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "면적 변화는 진격 속도와 다른 말이다."
+   },
+   "geo_refs": {
+    "places": [],
+    "chokepoints": [],
+    "hotspots": [
+     "ukraine_front"
+    ],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2025,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "ua.gains_2025"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 2,
+   "title": "5,312 DRONES IN ONE MONTH",
+   "title_ko": "한 달에 드론 5,312대",
+   "year_label": "OCT 2025",
+   "year_num": 2025,
+   "year_status": "attested",
+   "narration_1line": "In October 2025 Russia launched 5,312 drones and 270 missiles at Ukraine.",
+   "narration_1line_ko": "2025년 10월 한 달에 러시아는 드론 5,312대와 미사일 270발을 발사했습니다.",
+   "subtitle_1line": "5,312 DRONES IN ONE MONTH",
+   "subtitle_1line_ko": "한 달에 드론 5,312대",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "chokepoint",
+    "id": null,
+    "places": [],
+    "territory_keys": [],
+    "label_en": "OCTOBER 2025",
+    "label_ko": "2025년 10월"
+   },
+   "pins": [
+    {
+     "ref": "hotspot:ukraine_front",
+     "coords": [
+      32.0,
+      48.0
+     ],
+     "label_en": "DRONES",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_fpv_drone_docu",
+     "anchor_ref": "hotspot:ukraine_front",
+     "coords": [
+      32.0,
+      48.0
+     ],
+     "offset": [
+      -0.6,
+      0.3
+     ],
+     "h": 0.85,
+     "era": "modern",
+     "category": "air"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 30.3,
+     "lon1": 33.7,
+     "top_lat": 49.983,
+     "bottom_lat": 45.938,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "우크라이나 공군 일일 보고 집계. 기만용 드론이 섞여 있다."
+   },
+   "geo_refs": {
+    "places": [],
+    "chokepoints": [],
+    "hotspots": [
+     "ukraine_front"
+    ],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2025,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "ua.drones_oct2025"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.5
+  },
+  {
+   "n": 3,
+   "title": "80% DOWN, 54% OF MISSILES",
+   "title_ko": "드론 80% 요격, 미사일 54%",
+   "year_label": "OCT 2025",
+   "year_num": 2025,
+   "year_status": "attested",
+   "narration_1line": "4,242 drones were shot down or jammed — 80 per cent. Missiles: 146 of 270, 54 per cent.",
+   "narration_1line_ko": "드론 4,242대가 요격·교란됐습니다. 80%입니다. 미사일은 270발 중 146발, 54%입니다.",
+   "subtitle_1line": "80% DOWN, 54% OF MISSILES",
+   "subtitle_1line_ko": "드론 80%, 미사일 54%",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "chokepoint",
+    "id": null,
+    "places": [],
+    "territory_keys": [],
+    "label_en": "INTERCEPT RATE",
+    "label_ko": "요격률"
+   },
+   "pins": [
+    {
+     "ref": "hotspot:ukraine_front",
+     "coords": [
+      32.0,
+      48.0
+     ],
+     "label_en": "INTERCEPTION",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_sam_battery_docu",
+     "anchor_ref": "hotspot:ukraine_front",
+     "coords": [
+      32.0,
+      48.0
+     ],
+     "offset": [
+      0.7,
+      -0.3
+     ],
+     "h": 0.9,
+     "era": "modern",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 30.3,
+     "lon1": 33.7,
+     "top_lat": 49.983,
+     "bottom_lat": 45.938,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "발사 수와 격추 수를 구분해 표기."
+   },
+   "geo_refs": {
+    "places": [],
+    "chokepoints": [],
+    "hotspots": [
+     "ukraine_front"
+    ],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2025,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "ua.drones_oct2025"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 4,
+   "title": "56,700 STRIKES, 4× LAST YEAR",
+   "title_ko": "공습 5.67만 회, 4배",
+   "year_label": "2025",
+   "year_num": 2025,
+   "year_status": "attested",
+   "narration_1line": "Civilian targets were hit 56,700 times in 2025, four times the year before. 96 per cent of the weapons were drones.",
+   "narration_1line_ko": "2025년 민간 지역 공습은 5만 6,700회, 1년 전의 네 배가 넘습니다. 무기의 96%가 드론입니다.",
+   "subtitle_1line": "56,700 STRIKES, 4× LAST YEAR",
+   "subtitle_1line_ko": "공습 5.67만, 4배",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "chokepoint",
+    "id": null,
+    "places": [],
+    "territory_keys": [],
+    "label_en": "AIR WAR",
+    "label_ko": "공중전"
+   },
+   "pins": [
+    {
+     "ref": "hotspot:ukraine_front",
+     "coords": [
+      32.0,
+      48.0
+     ],
+     "label_en": "STRIKES",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "hotspot:black_sea",
+     "coords": [
+      34.0,
+      43.4
+     ],
+     "label_en": "BLACK SEA",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_fpv_drone_docu",
+     "anchor_ref": "hotspot:ukraine_front",
+     "coords": [
+      32.0,
+      48.0
+     ],
+     "offset": [
+      0.55,
+      0.25
+     ],
+     "h": 0.8,
+     "era": "modern",
+     "category": "air"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 26.5,
+     "lon1": 39.5,
+     "top_lat": 53.234,
+     "bottom_lat": 37.104,
+     "aspect": "9:16"
+    },
+    "motion": "pan_east",
+    "note_ko": "모니터링 기관별 정의가 다르다."
+   },
+   "geo_refs": {
+    "places": [],
+    "chokepoints": [],
+    "hotspots": [
+     "ukraine_front",
+     "black_sea"
+    ],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2025,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "ua.air_2025"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.5
+  },
+  {
+   "n": 5,
+   "title": "810 DRONES IN ONE NIGHT",
+   "title_ko": "하룻밤에 드론 810대",
+   "year_label": "6–7 SEP 2025",
+   "year_num": 2025,
+   "year_status": "attested",
+   "narration_1line": "The largest single attack: 810 drones on 6–7 September 2025.",
+   "narration_1line_ko": "최대 단일 공습은 2025년 9월 6~7일, 드론 810대입니다.",
+   "subtitle_1line": "810 DRONES IN ONE NIGHT",
+   "subtitle_1line_ko": "하룻밤에 810대",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "chokepoint",
+    "id": null,
+    "places": [],
+    "territory_keys": [],
+    "label_en": "SEPTEMBER 2025",
+    "label_ko": "2025년 9월"
+   },
+   "pins": [
+    {
+     "ref": "hotspot:ukraine_front",
+     "coords": [
+      32.0,
+      48.0
+     ],
+     "label_en": "LARGEST ATTACK",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_fpv_drone_docu",
+     "anchor_ref": "hotspot:ukraine_front",
+     "coords": [
+      32.0,
+      48.0
+     ],
+     "offset": [
+      -0.55,
+      0.25
+     ],
+     "h": 0.8,
+     "era": "modern",
+     "category": "air"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 30.3,
+     "lon1": 33.7,
+     "top_lat": 49.983,
+     "bottom_lat": 45.938,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "구축(발사) 수 기준."
+   },
+   "geo_refs": {
+    "places": [],
+    "chokepoints": [],
+    "hotspots": [
+     "ukraine_front"
+    ],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2025,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "ua.largest_attack"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 6,
+   "title": "1,200 KM ACTIVE, 2,100 TOTAL",
+   "title_ko": "활성 전선 1,200km, 전체 2,100km",
+   "year_label": "2026",
+   "year_num": 2026,
+   "year_status": "debated",
+   "narration_1line": "The active front runs about 1,200 kilometres. Counting the borders, 2,100.",
+   "narration_1line_ko": "싸우고 있는 전선은 약 1,200킬로미터, 국경까지 포함하면 2,100킬로미터입니다.",
+   "subtitle_1line": "1,200 KM ACTIVE, 2,100 TOTAL",
+   "subtitle_1line_ko": "1,200km 활성, 2,100km 전체",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "chokepoint",
+    "id": null,
+    "places": [],
+    "territory_keys": [],
+    "label_en": "ACTIVE FRONT",
+    "label_ko": "활성 전선"
+   },
+   "pins": [
+    {
+     "ref": "hotspot:ukraine_front",
+     "coords": [
+      32.0,
+      48.0
+     ],
+     "label_en": "THE FRONT",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_artillery_mlrs_docu",
+     "anchor_ref": "hotspot:ukraine_front",
+     "coords": [
+      32.0,
+      48.0
+     ],
+     "offset": [
+      0.75,
+      -0.35
+     ],
+     "h": 0.9,
+     "era": "modern",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 25.5,
+     "lon1": 38.5,
+     "top_lat": 55.161,
+     "bottom_lat": 39.687,
+     "aspect": "9:16"
+    },
+    "motion": "pan_east",
+    "note_ko": "두 수치는 다른 것을 잰다. 감시 상자는 전선이 아니다."
+   },
+   "geo_refs": {
+    "places": [],
+    "chokepoints": [],
+    "hotspots": [
+     "ukraine_front"
+    ],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2026,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "ua.front_length"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.5
+  },
+  {
+   "n": 7,
+   "title": "19–20% OF THE COUNTRY",
+   "title_ko": "영토의 19~20%",
+   "year_label": "2026",
+   "year_num": 2026,
+   "year_status": "consensus",
+   "narration_1line": "Russia holds about 19 to 20 per cent of Ukraine.",
+   "narration_1line_ko": "러시아는 우크라이나 영토의 약 19~20%를 점유하고 있습니다.",
+   "subtitle_1line": "19–20% OF THE COUNTRY",
+   "subtitle_1line_ko": "영토의 19~20%",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "chokepoint",
+    "id": null,
+    "places": [],
+    "territory_keys": [],
+    "label_en": "OCCUPIED AREA",
+    "label_ko": "점유지"
+   },
+   "pins": [
+    {
+     "ref": "hotspot:ukraine_front",
+     "coords": [
+      32.0,
+      48.0
+     ],
+     "label_en": "OCCUPIED",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_armor_docu",
+     "anchor_ref": "hotspot:ukraine_front",
+     "coords": [
+      32.0,
+      48.0
+     ],
+     "offset": [
+      0.6,
+      -0.35
+     ],
+     "h": 0.9,
+     "era": "modern",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 25.5,
+     "lon1": 38.5,
+     "top_lat": 55.161,
+     "bottom_lat": 39.687,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "트래커 집계(약 19%). 점유 구역을 채우지 말고 외곽선만."
+   },
+   "geo_refs": {
+    "places": [],
+    "chokepoints": [],
+    "hotspots": [
+     "ukraine_front"
+    ],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2026,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "ua.occupied"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 8,
+   "title": "THE LAND DIDN'T MOVE",
+   "title_ko": "땅은 움직이지 않았다",
+   "year_label": "2026",
+   "year_num": 2026,
+   "year_status": "attested",
+   "narration_1line": "0.8 per cent of ground, four times the drones. So which number is really changing?",
+   "narration_1line_ko": "땅은 0.8%, 드론은 네 배. 정말로 움직이는 숫자는 어느 쪽일까요.",
+   "subtitle_1line": "THE LAND DIDN'T MOVE",
+   "subtitle_1line_ko": "땅은 움직이지 않았다",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "chokepoint",
+    "id": null,
+    "places": [],
+    "territory_keys": [],
+    "label_en": "LAND vs AIR",
+    "label_ko": "땅과 하늘"
+   },
+   "pins": [
+    {
+     "ref": "hotspot:ukraine_front",
+     "coords": [
+      32.0,
+      48.0
+     ],
+     "label_en": "THE FRONT",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "hotspot:black_sea",
+     "coords": [
+      34.0,
+      43.4
+     ],
+     "label_en": "BLACK SEA",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_armor_docu",
+     "anchor_ref": "hotspot:ukraine_front",
+     "coords": [
+      32.0,
+      48.0
+     ],
+     "offset": [
+      -0.6,
+      -0.35
+     ],
+     "h": 0.9,
+     "era": "modern",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 26.5,
+     "lon1": 39.5,
+     "top_lat": 53.234,
+     "bottom_lat": 37.104,
+     "aspect": "9:16"
+    },
+    "motion": "pull_out",
+    "note_ko": "루프 착지 컷."
+   },
+   "geo_refs": {
+    "places": [],
+    "chokepoints": [],
+    "hotspots": [
+     "ukraine_front",
+     "black_sea"
+    ],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 2026,
+     "snapshot": null,
+     "polities": []
+    }
+   },
+   "fact_refs": [
+    "ua.gains_2025",
+    "ua.air_2025"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 6.0
+  }
+ ],
+ "qc_notes_ko": "전선·점유율·공습 수치는 각각 다른 기관이 센다. 우크라이나 발표 수치는 발표 주체를 자막에 붙였다. 감시 상자는 전선이 아니라 관측 범위.",
+ "unreferenced_cuts": [],
+ "unitless_cuts": [],
+ "attribution": "Courtesy: Natural Earth; U.S. Energy Information Administration · Satellite: NASA Blue Marble · AI voice"
+}

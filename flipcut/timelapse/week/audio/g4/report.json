@@ -1,0 +1,52 @@
+{
+ "total_s": 48.36,
+ "silence_ratio": 0.0012,
+ "speech_ratio": 0.9988,
+ "longest_silence_s": 0.06,
+ "n_silent_runs": 1,
+ "peak_dbfs": -1.51,
+ "rms_dbfs": -19.64,
+ "voice_silence_ratio": 0.4748,
+ "words": 86,
+ "words_per_s": 1.78,
+ "lufs": {
+  "I": -16.1,
+  "TP": null,
+  "gain_db": 9.7,
+  "final_I": -14.4,
+  "final_TP": -1.4
+ },
+ "mix": {
+  "bed_vs_voice_db": -22.82,
+  "bed_vs_voice_gap_db": -13.22,
+  "bed_lift_db": 8.0,
+  "bgm": "present",
+  "bgm_path": "/workspace/flipcut-archive/ggt_template/assets/audio/bgm_docu_suspense_loop_01.wav",
+  "n_sfx": 10,
+  "non_speech_share": 0.3896
+ },
+ "lines": [
+  "Two landlocked countries, one patch of dry forest. Bolivia has already lost its coast.",
+  "In nineteen oh three it loses Acre: a hundred and ninety thousand square kilometres of rubber.",
+  "Then it looks south, to the Chaco: thorn scrub, and possibly oil underneath.",
+  "In nineteen thirty-two they go to war over it. Three years, a hundred thousand dead.",
+  "The treaty of 1938 confirms it: Paraguay takes three quarters of the disputed Chaco.",
+  "Bolivia keeps the riverbank at Puerto Busch: a port it still has not built."
+ ],
+ "starts": [
+  0.55,
+  9.38,
+  18.28,
+  26.48,
+  34.68,
+  43.71
+ ],
+ "durs": [
+  4.784,
+  4.851,
+  3.932,
+  4.066,
+  5.384,
+  3.822
+ ]
+}

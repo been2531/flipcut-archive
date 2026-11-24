@@ -1,0 +1,316 @@
+{
+ "key": "g2",
+ "title": "Austria-Hungary 1914–1947",
+ "camera": {
+  "lon0": 9.0,
+  "lon1": 27.0,
+  "lat_top": 56.2,
+  "map_h": 1640,
+  "lat_bot": 37.83,
+  "mid_lat": 47.01557626570123
+ },
+ "cuts": [
+  {
+   "n": 1,
+   "year": 1914,
+   "sub": null,
+   "kicker": "THE EMPIRE",
+   "cap": "675,000 km², second in Europe",
+   "src": "BORDERS: CShapes 2.0 (1914) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "VIENNA",
+     "lon": 16.37,
+     "lat": 48.21,
+     "x": 442.2,
+     "y": 785.0,
+     "style": "city",
+     "dx": -14,
+     "dy": -6,
+     "anchor": "ra"
+    },
+    {
+     "name": "BUDAPEST",
+     "lon": 19.04,
+     "lat": 47.5,
+     "x": 602.4,
+     "y": 848.5,
+     "style": "city",
+     "dx": 18,
+     "dy": 6,
+     "anchor": "la"
+    },
+    {
+     "name": "PRAGUE",
+     "lon": 14.42,
+     "lat": 50.09,
+     "x": 325.2,
+     "y": 612.5,
+     "style": "city",
+     "dx": 14,
+     "dy": 2,
+     "anchor": "la"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Austria-Hungary",
+     "km2": 673853
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "year": 1918,
+   "sub": null,
+   "kicker": "THE WAR ENDS",
+   "cap": "The empire does not survive the peace",
+   "src": "BORDERS: CShapes 2.0 (1918) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "VIENNA",
+     "lon": 16.37,
+     "lat": 48.21,
+     "x": 442.2,
+     "y": 785.0,
+     "style": "city",
+     "dx": -14,
+     "dy": -6,
+     "anchor": "ra"
+    },
+    {
+     "name": "BUDAPEST",
+     "lon": 19.04,
+     "lat": 47.5,
+     "x": 602.4,
+     "y": 848.5,
+     "style": "city",
+     "dx": 18,
+     "dy": 6,
+     "anchor": "la"
+    },
+    {
+     "name": "PRAGUE",
+     "lon": 14.42,
+     "lat": 50.09,
+     "x": 325.2,
+     "y": 612.5,
+     "style": "city",
+     "dx": 14,
+     "dy": 2,
+     "anchor": "la"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Austria",
+     "km2": 211325
+    },
+    {
+     "name": "Hungary",
+     "km2": 322297
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "year": 1919,
+   "sub": null,
+   "kicker": "SAINT-GERMAIN",
+   "cap": "Austria becomes a small republic",
+   "src": "BORDERS: CShapes 2.0 (1919) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "VIENNA",
+     "lon": 16.37,
+     "lat": 48.21,
+     "x": 442.2,
+     "y": 785.0,
+     "style": "city",
+     "dx": -14,
+     "dy": -6,
+     "anchor": "ra"
+    },
+    {
+     "name": "BUDAPEST",
+     "lon": 19.04,
+     "lat": 47.5,
+     "x": 602.4,
+     "y": 848.5,
+     "style": "city",
+     "dx": 18,
+     "dy": 6,
+     "anchor": "la"
+    },
+    {
+     "name": "PRAGUE",
+     "lon": 14.42,
+     "lat": 50.09,
+     "x": 325.2,
+     "y": 612.5,
+     "style": "city",
+     "dx": 14,
+     "dy": 2,
+     "anchor": "la"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Austria",
+     "km2": 83712
+    },
+    {
+     "name": "Hungary",
+     "km2": 257046
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "year": 1920,
+   "sub": null,
+   "kicker": "TRIANON",
+   "cap": "−71.4% of the Kingdom of Hungary",
+   "src": "BORDERS: CShapes 2.0 (1921) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "VIENNA",
+     "lon": 16.37,
+     "lat": 48.21,
+     "x": 442.2,
+     "y": 785.0,
+     "style": "city",
+     "dx": -14,
+     "dy": -6,
+     "anchor": "ra"
+    },
+    {
+     "name": "BUDAPEST",
+     "lon": 19.04,
+     "lat": 47.5,
+     "x": 602.4,
+     "y": 848.5,
+     "style": "city",
+     "dx": 18,
+     "dy": 6,
+     "anchor": "la"
+    },
+    {
+     "name": "PRAGUE",
+     "lon": 14.42,
+     "lat": 50.09,
+     "x": 325.2,
+     "y": 612.5,
+     "style": "city",
+     "dx": 14,
+     "dy": 2,
+     "anchor": "la"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Hungary",
+     "km2": 92738
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "year": 1939,
+   "sub": null,
+   "kicker": "VIENNA AWARD",
+   "cap": "Slovakia's south comes back",
+   "src": "BORDERS: CShapes 2.0 (1939) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "VIENNA",
+     "lon": 16.37,
+     "lat": 48.21,
+     "x": 442.2,
+     "y": 785.0,
+     "style": "city",
+     "dx": -14,
+     "dy": -6,
+     "anchor": "ra"
+    },
+    {
+     "name": "BUDAPEST",
+     "lon": 19.04,
+     "lat": 47.5,
+     "x": 602.4,
+     "y": 848.5,
+     "style": "city",
+     "dx": 18,
+     "dy": 6,
+     "anchor": "la"
+    },
+    {
+     "name": "PRAGUE",
+     "lon": 14.42,
+     "lat": 50.09,
+     "x": 325.2,
+     "y": 612.5,
+     "style": "city",
+     "dx": 14,
+     "dy": 2,
+     "anchor": "la"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Hungary",
+     "km2": 108485
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "year": 1947,
+   "sub": null,
+   "kicker": "PARIS",
+   "cap": "Back to the Trianon line",
+   "src": "BORDERS: CShapes 2.0 (1947) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "VIENNA",
+     "lon": 16.37,
+     "lat": 48.21,
+     "x": 442.2,
+     "y": 785.0,
+     "style": "city",
+     "dx": -14,
+     "dy": -6,
+     "anchor": "ra"
+    },
+    {
+     "name": "BUDAPEST",
+     "lon": 19.04,
+     "lat": 47.5,
+     "x": 602.4,
+     "y": 848.5,
+     "style": "city",
+     "dx": 18,
+     "dy": 6,
+     "anchor": "la"
+    },
+    {
+     "name": "PRAGUE",
+     "lon": 14.42,
+     "lat": 50.09,
+     "x": 325.2,
+     "y": 612.5,
+     "style": "city",
+     "dx": 14,
+     "dy": 2,
+     "anchor": "la"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Hungary",
+     "km2": 92738
+    }
+   ]
+  }
+ ]
+}

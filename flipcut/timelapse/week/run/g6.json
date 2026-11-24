@@ -1,0 +1,141 @@
+{
+ "key": "g6",
+ "title": "India 1886–1971",
+ "file": "fx_week_g6_india",
+ "total": 47.5,
+ "acts": [
+  {
+   "i": 0,
+   "year": 1886,
+   "sub": null,
+   "kicker": "THE RAJ",
+   "cap": "Burma is still attached",
+   "src": "BORDERS: CShapes 2.0 (1886) · NATURAL EARTH 10M",
+   "t0": 0.0,
+   "t1": 5.9
+  },
+  {
+   "i": 1,
+   "year": 1937,
+   "sub": null,
+   "kicker": "BURMA LEAVES",
+   "cap": "A separate colony",
+   "src": "BORDERS: CShapes 2.0 (1937) · NATURAL EARTH 10M",
+   "t0": 8.9,
+   "t1": 14.27
+  },
+  {
+   "i": 2,
+   "year": 1947,
+   "sub": "AUG 14",
+   "kicker": "ONE COUNTRY",
+   "cap": "390 million people",
+   "src": "BORDERS: CShapes 2.0 (1947) · NATURAL EARTH 10M",
+   "t0": 16.87,
+   "t1": 22.07
+  },
+  {
+   "i": 3,
+   "year": 1947,
+   "sub": "AUG 15",
+   "kicker": "THE LINE",
+   "cap": "Five weeks, 450,000 km²",
+   "src": "BORDERS: CShapes 2.0 (1947) · RADCLIFFE LINE",
+   "t0": 25.07,
+   "t1": 30.79
+  },
+  {
+   "i": 4,
+   "year": 1949,
+   "sub": null,
+   "kicker": "KASHMIR",
+   "cap": "The line moves in the mountains",
+   "src": "BORDERS: CShapes 2.0 (1949) · NATURAL EARTH 10M",
+   "t0": 33.79,
+   "t1": 38.99
+  },
+  {
+   "i": 5,
+   "year": 1971,
+   "sub": null,
+   "kicker": "EAST PAKISTAN",
+   "cap": "A third country",
+   "src": "BORDERS: CShapes 2.0 (1971) · NATURAL EARTH 10M",
+   "t0": 41.99,
+   "t1": 47.5
+  }
+ ],
+ "trans": [
+  {
+   "t0": 5.9,
+   "t1": 8.9,
+   "a": 0,
+   "b": 1,
+   "kind": "east",
+   "a_year": 1886,
+   "b_year": 1937,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 14.27,
+   "t1": 16.87,
+   "a": 1,
+   "b": 2,
+   "kind": "cut",
+   "a_year": 1937,
+   "b_year": 1947,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 22.07,
+   "t1": 25.07,
+   "a": 2,
+   "b": 3,
+   "kind": "twofront",
+   "a_year": 1947,
+   "b_year": 1947,
+   "p_max": 1.52,
+   "band": 0.5
+  },
+  {
+   "t0": 30.79,
+   "t1": 33.79,
+   "a": 3,
+   "b": 4,
+   "kind": "north",
+   "a_year": 1947,
+   "b_year": 1949,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 38.99,
+   "t1": 41.99,
+   "a": 4,
+   "b": 5,
+   "kind": "east",
+   "a_year": 1949,
+   "b_year": 1971,
+   "p_max": 1.62,
+   "band": 0.55
+  }
+ ],
+ "lines": [
+  "One country, three hundred and ninety million people, and a lawyer who has never been to India.",
+  "Burma leaves first, in nineteen thirty-seven: a separate colony on the same map.",
+  "Cyril Radcliffe is given five weeks to divide British India in two.",
+  "He draws a line through Punjab and Bengal, and fifteen million people walk to the other side.",
+  "The line moves in the mountains: Kashmir, still unfinished.",
+  "Twenty-four years later East Pakistan becomes Bangladesh: one line, three countries."
+ ],
+ "durs": [
+  4.852,
+  4.323,
+  3.316,
+  4.666,
+  3.118,
+  4.463
+ ]
+}

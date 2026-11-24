@@ -1,0 +1,863 @@
+{
+ "schema": "flipcut-scenario/1.0",
+ "episode_id": "02_napoleon_austerlitz_waterloo",
+ "order": 2,
+ "playlist": "historical_war",
+ "channel": "@globeflipx",
+ "title_en": "AUSTERLITZ TO WATERLOO — 10 YEARS",
+ "title_ko": "아우스테를리츠에서 워털루까지 — 10년",
+ "logline_ko": "같은 사령관이 10년 사이에 완승과 완패를 모두 만든다. 아우스테를리츠의 산수와 워털루의 산수를 나란히 놓는다.",
+ "hook_question_en": "One commander, two battles, ten years apart. What did he have at Austerlitz that he lost at Waterloo?",
+ "loop_bridge_en": "Fifteen thousand men short in 1805, forty-six thousand short in 1815. So what did he have at Austerlitz that he lost at Waterloo?",
+ "era_span": {
+  "start_year": 1805,
+  "end_year": 1815,
+  "label_en": "1805 – 1815",
+  "label_ko": "1805~1815",
+  "status": "attested",
+  "basis_ko": "아우스테를리츠(1805.12.2)와 워털루(1815.6.18) 사이 10년."
+ },
+ "duration_target_s": 43.0,
+ "audio_bed": "his_drum_113",
+ "sfx_palette": [
+  "his_cannon",
+  "his_fabric",
+  "his_thud"
+ ],
+ "preset": {
+  "file": "playlist_presets.json",
+  "key": "playlists.historical_war",
+  "rail_preset": null,
+  "map_plate": "cold_slate_tactical",
+  "grading": "paint_mute(land 46/48/50, sea 26/32/38, sat 0.16)"
+ },
+ "rail": {
+  "start_year": 1805,
+  "end_year": 1815,
+  "tick_step_years": 2,
+  "label_format": "YYYY"
+ },
+ "fact_episodes": [
+  "napoleonic"
+ ],
+ "metadata": {
+  "youtube_title": "AUSTERLITZ TO WATERLOO — 10 YEARS",
+  "hashtags": [
+   "#history",
+   "#napoleon",
+   "#austerlitz",
+   "#waterloo",
+   "#napoleonicwars",
+   "#documentary",
+   "#map",
+   "#militaryhistory"
+  ],
+  "playlist": "historical_war",
+  "pinned_sources_comment": "Sources (fact bank read 2026-11-23):\n• Wikipedia — Battle of Austerlitz — https://en.wikipedia.org/wiki/Battle_of_Austerlitz\n• HistoryOfWar.org — Battle of Austerlitz, 2 December 1805 — https://www.historyofwar.org/articles/battles_austerlitz.html\n• Wikipedia — Battle of Waterloo — https://en.wikipedia.org/wiki/Battle_of_Waterloo\n• National Army Museum (UK) — Battle of Waterloo — https://www.nam.ac.uk/explore/battle-waterloo\nBorders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · Satellite: NASA Blue Marble · AI voice (when narrated)"
+ },
+ "cuts": [
+  {
+   "n": 1,
+   "title": "THREE EMPERORS, ONE MORNING",
+   "title_ko": "세 황제, 한 아침",
+   "year_label": "2 DEC 1805",
+   "year_num": 1805,
+   "year_status": "attested",
+   "narration_1line": "On 2 December 1805, the first anniversary of his coronation, Napoleon fights the third coalition near Austerlitz.",
+   "narration_1line_ko": "1805년 12월 2일, 대관식 1주년 날에 나폴레옹이 아우스테를리츠에서 제3차 대불동맹과 싸웁니다.",
+   "subtitle_1line": "AUSTERLITZ — 2 DEC 1805",
+   "subtitle_1line_ko": "아우스테를리츠, 1805.12.2",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "austerlitz"
+    ],
+    "territory_keys": [
+     "First French Empire",
+     "Habsburg Monarchy",
+     "Russian Empire"
+    ],
+    "label_en": "MORAVIA",
+    "label_ko": "모라비아"
+   },
+   "pins": [
+    {
+     "ref": "place:austerlitz",
+     "coords": [
+      16.762,
+      49.128
+     ],
+     "label_en": "AUSTERLITZ",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_musketeer_line_docu",
+     "anchor_ref": "place:austerlitz",
+     "coords": [
+      16.762,
+      49.128
+     ],
+     "offset": [
+      -0.7,
+      -0.4
+     ],
+     "h": 1.0,
+     "era": "earlymodern",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 15.062,
+     "lon1": 18.462,
+     "top_lat": 51.066,
+     "bottom_lat": 47.111,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "모라비아 중부. 전장은 슬라브코프 서쪽 평야."
+   },
+   "geo_refs": {
+    "places": [
+     "austerlitz"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1805,
+     "snapshot": null,
+     "polities": [
+      "First French Empire",
+      "Habsburg Monarchy",
+      "Russian Empire"
+     ]
+    }
+   },
+   "fact_refs": [
+    "np.austerlitz_date"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 2,
+   "title": "70,000 AGAINST 80,000",
+   "title_ko": "7만 대 8만",
+   "year_label": "2 DEC 1805",
+   "year_num": 1805,
+   "year_status": "debated",
+   "narration_1line": "France fields 65,000 to 75,000 men. The coalition has 73,000 to 89,000. The smaller army wins.",
+   "narration_1line_ko": "프랑스군은 6만 5천에서 7만 5천, 연합군은 7만 3천에서 8만 9천. 더 적은 쪽이 이깁니다.",
+   "subtitle_1line": "70,000 AGAINST 80,000 — AND HE WINS",
+   "subtitle_1line_ko": "7만 대 8만, 이긴 쪽은 적은 쪽",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "austerlitz"
+    ],
+    "territory_keys": [
+     "First French Empire",
+     "Habsburg Monarchy",
+     "Russian Empire"
+    ],
+    "label_en": "THE ALLIED ARMIES",
+    "label_ko": "연합군"
+   },
+   "pins": [
+    {
+     "ref": "place:austerlitz",
+     "coords": [
+      16.762,
+      49.128
+     ],
+     "label_en": "AUSTERLITZ",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_musketeer_line_docu",
+     "anchor_ref": "place:austerlitz",
+     "coords": [
+      16.762,
+      49.128
+     ],
+     "offset": [
+      0.6,
+      -0.35
+     ],
+     "h": 0.95,
+     "era": "earlymodern",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 15.062,
+     "lon1": 18.462,
+     "top_lat": 51.066,
+     "bottom_lat": 47.111,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "같은 지점. 병력 막대 두 개를 좌우로."
+   },
+   "geo_refs": {
+    "places": [
+     "austerlitz"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1805,
+     "snapshot": null,
+     "polities": [
+      "First French Empire",
+      "Habsburg Monarchy",
+      "Russian Empire"
+     ]
+    }
+   },
+   "fact_refs": [
+    "np.austerlitz_forces"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.5
+  },
+  {
+   "n": 3,
+   "title": "9,000 LOST, 30,000 LOST",
+   "title_ko": "9천과 3만",
+   "year_label": "2 DEC 1805",
+   "year_num": 1805,
+   "year_status": "debated",
+   "narration_1line": "France loses about 9,000. The coalition loses 27,000 to 36,000 — a third of its army.",
+   "narration_1line_ko": "프랑스는 약 9천을 잃고, 연합군은 2만 7천에서 3만 6천을 잃습니다. 연합군의 3분의 1입니다.",
+   "subtitle_1line": "9,000 LOST, 30,000 LOST",
+   "subtitle_1line_ko": "9천과 3만",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "austerlitz"
+    ],
+    "territory_keys": [
+     "First French Empire",
+     "Habsburg Monarchy"
+    ],
+    "label_en": "THE COST",
+    "label_ko": "손실"
+   },
+   "pins": [
+    {
+     "ref": "place:austerlitz",
+     "coords": [
+      16.762,
+      49.128
+     ],
+     "label_en": "AUSTERLITZ",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_field_cannon_docu",
+     "anchor_ref": "place:austerlitz",
+     "coords": [
+      16.762,
+      49.128
+     ],
+     "offset": [
+      -0.6,
+      -0.3
+     ],
+     "h": 0.9,
+     "era": "earlymodern",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 15.062,
+     "lon1": 18.462,
+     "top_lat": 51.066,
+     "bottom_lat": 47.111,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "사상자와 전사를 구분해 자막에 적는다."
+   },
+   "geo_refs": {
+    "places": [
+     "austerlitz"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1805,
+     "snapshot": null,
+     "polities": [
+      "First French Empire",
+      "Habsburg Monarchy"
+     ]
+    }
+   },
+   "fact_refs": [
+    "np.austerlitz_losses"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 4,
+   "title": "PRESSBURG, THEN 1,000 YEARS END",
+   "title_ko": "프레스부르크, 그리고 천 년의 종말",
+   "year_label": "26 DEC 1805",
+   "year_num": 1805,
+   "year_status": "consensus",
+   "narration_1line": "Three weeks later the treaty of Pressburg. The Holy Roman Empire, a thousand years old, is dissolved the following year.",
+   "narration_1line_ko": "3주 뒤 프레스부르크 조약이 맺어지고, 천 년을 이어온 신성로마제국이 이듬해 해체됩니다.",
+   "subtitle_1line": "PRESSBURG, THEN 1,000 YEARS END",
+   "subtitle_1line_ko": "프레스부르크, 천 년의 종말",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "austerlitz",
+     "bratislava"
+    ],
+    "territory_keys": [
+     "First French Empire",
+     "Habsburg Monarchy"
+    ],
+    "label_en": "MORAVIA -> PRESSBURG",
+    "label_ko": "모라비아 → 프레스부르크"
+   },
+   "pins": [
+    {
+     "ref": "place:austerlitz",
+     "coords": [
+      16.762,
+      49.128
+     ],
+     "label_en": "AUSTERLITZ",
+     "role": "marker",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:bratislava",
+     "coords": [
+      17.10829,
+      48.1435
+     ],
+     "label_en": "PRESSBURG",
+     "role": "target",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_musketeer_line_docu",
+     "anchor_ref": "place:bratislava",
+     "coords": [
+      17.10829,
+      48.1435
+     ],
+     "offset": [
+      0.55,
+      -0.35
+     ],
+     "h": 0.9,
+     "era": "earlymodern",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 15.235,
+     "lon1": 18.635,
+     "top_lat": 50.596,
+     "bottom_lat": 46.601,
+     "aspect": "9:16"
+    },
+    "motion": "pan_east",
+    "note_ko": "조약지로 이동. 제국 해체는 전투 당일이 아니라 이듬해."
+   },
+   "geo_refs": {
+    "places": [
+     "austerlitz",
+     "bratislava"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1805,
+     "snapshot": null,
+     "polities": [
+      "First French Empire",
+      "Habsburg Monarchy"
+     ]
+    }
+   },
+   "fact_refs": [
+    "np.austerlitz_result"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 5,
+   "title": "TEN YEARS LATER",
+   "title_ko": "10년 뒤",
+   "year_label": "18 JUN 1815",
+   "year_num": 1815,
+   "year_status": "attested",
+   "narration_1line": "Ten years later, at Waterloo, France has 72,000. Wellington has 68,000, and Blücher's 50,000 arrive in the afternoon.",
+   "narration_1line_ko": "10년 뒤 워털루. 프랑스군은 7만 2천, 웰링턴은 6만 8천이고, 블뤼허의 5만은 오후에 도착합니다.",
+   "subtitle_1line": "WATERLOO — 72,000 vs 68,000 + 50,000",
+   "subtitle_1line_ko": "워털루 — 7.2만 대 6.8만+5만",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "waterloo",
+     "brussels"
+    ],
+    "territory_keys": [
+     "Bourbon Kingdom of France",
+     "Kingdom of Prussia",
+     "Kingdom of Great Britain"
+    ],
+    "label_en": "WATERLOO",
+    "label_ko": "워털루"
+   },
+   "pins": [
+    {
+     "ref": "place:waterloo",
+     "coords": [
+      4.4122,
+      50.6781
+     ],
+     "label_en": "WATERLOO",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:brussels",
+     "coords": [
+      4.3517,
+      50.8503
+     ],
+     "label_en": "BRUSSELS",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_field_cannon_docu",
+     "anchor_ref": "place:waterloo",
+     "coords": [
+      4.4122,
+      50.6781
+     ],
+     "offset": [
+      0.65,
+      -0.35
+     ],
+     "h": 0.95,
+     "era": "earlymodern",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 2.682,
+     "lon1": 6.082,
+     "top_lat": 52.637,
+     "bottom_lat": 48.813,
+     "aspect": "9:16"
+    },
+    "motion": "push_in",
+    "note_ko": "브뤼셀 남쪽 15km. 프로이센군은 전투 중 증원 — 처음부터 12만이 아니다."
+   },
+   "geo_refs": {
+    "places": [
+     "waterloo",
+     "brussels"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1815,
+     "snapshot": null,
+     "polities": [
+      "Bourbon Kingdom of France",
+      "Kingdom of Prussia",
+      "Kingdom of Great Britain"
+     ]
+    }
+   },
+   "fact_refs": [
+    "np.waterloo_forces"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 6.0
+  },
+  {
+   "n": 6,
+   "title": "NEARLY 50,000 IN ONE DAY",
+   "title_ko": "하루에 5만",
+   "year_label": "18 JUN 1815",
+   "year_num": 1815,
+   "year_status": "consensus",
+   "narration_1line": "By nightfall 26,000 to 27,000 French and 24,000 allied soldiers are dead or wounded.",
+   "narration_1line_ko": "해가 질 때까지 프랑스군 2만 6천~2만 7천, 연합군 2만 4천이 죽거나 다칩니다.",
+   "subtitle_1line": "NEARLY 50,000 IN ONE DAY",
+   "subtitle_1line_ko": "하루에 5만",
+   "zoom": "close",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "waterloo"
+    ],
+    "territory_keys": [
+     "Bourbon Kingdom of France",
+     "Kingdom of Prussia",
+     "Kingdom of Great Britain"
+    ],
+    "label_en": "THE COST",
+    "label_ko": "손실"
+   },
+   "pins": [
+    {
+     "ref": "place:waterloo",
+     "coords": [
+      4.4122,
+      50.6781
+     ],
+     "label_en": "WATERLOO",
+     "role": "target",
+     "label_side": "right"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_musketeer_line_docu",
+     "anchor_ref": "place:waterloo",
+     "coords": [
+      4.4122,
+      50.6781
+     ],
+     "offset": [
+      -0.55,
+      -0.35
+     ],
+     "h": 0.95,
+     "era": "earlymodern",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 8,
+    "window": {
+     "lon0": 2.712,
+     "lon1": 6.112,
+     "top_lat": 52.554,
+     "bottom_lat": 48.724,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "프랑스 손실은 기관별 2만6천~4만. 범위로 말한다."
+   },
+   "geo_refs": {
+    "places": [
+     "waterloo"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1815,
+     "snapshot": null,
+     "polities": [
+      "Bourbon Kingdom of France",
+      "Kingdom of Prussia",
+      "Kingdom of Great Britain"
+     ]
+    }
+   },
+   "fact_refs": [
+    "np.waterloo_losses"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.0
+  },
+  {
+   "n": 7,
+   "title": "23 YEARS OF WAR END HERE",
+   "title_ko": "23년 전쟁이 여기서 끝나다",
+   "year_label": "18 JUN 1815",
+   "year_num": 1815,
+   "year_status": "consensus",
+   "narration_1line": "18 June 1815 ends the Hundred Days and twenty-three years of war. He does not come back.",
+   "narration_1line_ko": "1815년 6월 18일, 백일천하와 23년 전쟁이 함께 끝납니다. 그는 다시 돌아오지 못합니다.",
+   "subtitle_1line": "23 YEARS OF WAR END HERE",
+   "subtitle_1line_ko": "23년 전쟁의 끝",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "waterloo",
+     "brussels",
+     "paris"
+    ],
+    "territory_keys": [
+     "Bourbon Kingdom of France",
+     "Kingdom of Prussia",
+     "Kingdom of Great Britain"
+    ],
+    "label_en": "BRUSSELS -> PARIS",
+    "label_ko": "브뤼셀 → 파리"
+   },
+   "pins": [
+    {
+     "ref": "place:waterloo",
+     "coords": [
+      4.4122,
+      50.6781
+     ],
+     "label_en": "WATERLOO",
+     "role": "target",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:brussels",
+     "coords": [
+      4.3517,
+      50.8503
+     ],
+     "label_en": "BRUSSELS",
+     "role": "marker",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:paris",
+     "coords": [
+      2.32004,
+      48.85889
+     ],
+     "label_en": "PARIS",
+     "role": "marker",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_musketeer_line_docu",
+     "anchor_ref": "place:waterloo",
+     "coords": [
+      4.4122,
+      50.6781
+     ],
+     "offset": [
+      0.5,
+      -0.3
+     ],
+     "h": 0.9,
+     "era": "earlymodern",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": -3.134,
+     "lon1": 9.866,
+     "top_lat": 56.75,
+     "bottom_lat": 41.837,
+     "aspect": "9:16"
+    },
+    "motion": "pan_west",
+    "note_ko": "전장에서 수도로. 카메라는 서진."
+   },
+   "geo_refs": {
+    "places": [
+     "waterloo",
+     "brussels",
+     "paris"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1815,
+     "snapshot": null,
+     "polities": [
+      "Bourbon Kingdom of France",
+      "Kingdom of Prussia",
+      "Kingdom of Great Britain"
+     ]
+    }
+   },
+   "fact_refs": [
+    "np.waterloo_result"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 5.5
+  },
+  {
+   "n": 8,
+   "title": "OUTNUMBERED BY 15,000, THEN 46,000",
+   "title_ko": "1만5천, 그다음 4만6천",
+   "year_label": "1805 / 1815",
+   "year_num": 1815,
+   "year_status": "reconstructed",
+   "narration_1line": "At Austerlitz the gap was about 15,000 men. At Waterloo it was about 46,000. Same commander, same corps system.",
+   "narration_1line_ko": "아우스테를리츠의 격차는 약 1만 5천, 워털루는 약 4만 6천이었습니다. 같은 사령관, 같은 군단 체제입니다.",
+   "subtitle_1line": "OUTNUMBERED BY 15,000, THEN 46,000",
+   "subtitle_1line_ko": "1만5천, 그다음 4만6천",
+   "zoom": "wide",
+   "empire_or_route": {
+    "kind": "territory",
+    "id": null,
+    "places": [
+     "austerlitz",
+     "waterloo"
+    ],
+    "territory_keys": [
+     "Bourbon Kingdom of France",
+     "Kingdom of Great Britain"
+    ],
+    "label_en": "1805 vs 1815",
+    "label_ko": "1805 대 1815"
+   },
+   "pins": [
+    {
+     "ref": "place:austerlitz",
+     "coords": [
+      16.762,
+      49.128
+     ],
+     "label_en": "AUSTERLITZ",
+     "role": "marker",
+     "label_side": "right"
+    },
+    {
+     "ref": "place:waterloo",
+     "coords": [
+      4.4122,
+      50.6781
+     ],
+     "label_en": "WATERLOO",
+     "role": "target",
+     "label_side": "left"
+    }
+   ],
+   "units": [
+    {
+     "asset_id": "unit_field_cannon_docu",
+     "anchor_ref": "place:austerlitz",
+     "coords": [
+      16.762,
+      49.128
+     ],
+     "offset": [
+      0.55,
+      -0.3
+     ],
+     "h": 0.85,
+     "era": "earlymodern",
+     "category": "military"
+    }
+   ],
+   "camera_mode": {
+    "base": "gibs_bluemarble",
+    "zoom_level": 6,
+    "window": {
+     "lon0": 2.683,
+     "lon1": 18.491,
+     "top_lat": 58.13,
+     "bottom_lat": 40.003,
+     "aspect": "9:16"
+    },
+    "motion": "hold",
+    "note_ko": "계산값: 연합 85,000−프랑스 70,000=15,000 / 연합 118,000−프랑스 72,000=46,000 (뱅크 범위의 중앙값). 단일 연도 컷이 아니므로 year_label은 범위."
+   },
+   "geo_refs": {
+    "places": [
+     "austerlitz",
+     "waterloo"
+    ],
+    "chokepoints": [],
+    "hotspots": [],
+    "ports": [],
+    "shipping_routes": [],
+    "cliopatria": {
+     "year": 1815,
+     "snapshot": null,
+     "polities": [
+      "Bourbon Kingdom of France",
+      "Kingdom of Great Britain"
+     ]
+    }
+   },
+   "fact_refs": [
+    "np.austerlitz_forces",
+    "np.waterloo_forces"
+   ],
+   "data_refs": [],
+   "year_rail": "land",
+   "seconds": 6.0
+  }
+ ],
+ "qc_notes_ko": "근세 유닛 3종(unit_musketeer_line_docu·unit_field_cannon_docu·unit_man_of_war_docu)만 있으므로 기병·근위대 컷은 만들지 않았다. 마지막 컷의 '15,000 / 46,000'은 팩트 뱅크 병력 범위의 중앙값 차이를 계산한 값이며 note에 계산 근거를 남겼다.",
+ "unreferenced_cuts": [],
+ "unitless_cuts": [],
+ "attribution": "Borders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · Satellite: NASA Blue Marble · AI voice (when narrated)"
+}

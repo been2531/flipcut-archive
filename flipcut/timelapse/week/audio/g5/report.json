@@ -1,0 +1,52 @@
+{
+ "total_s": 49.11,
+ "silence_ratio": 0.0008,
+ "speech_ratio": 0.9992,
+ "longest_silence_s": 0.04,
+ "n_silent_runs": 1,
+ "peak_dbfs": -1.51,
+ "rms_dbfs": -19.62,
+ "voice_silence_ratio": 0.4595,
+ "words": 89,
+ "words_per_s": 1.81,
+ "lufs": {
+  "I": -16.0,
+  "TP": null,
+  "gain_db": 9.5,
+  "final_I": -14.4,
+  "final_TP": -1.4
+ },
+ "mix": {
+  "bed_vs_voice_db": -22.64,
+  "bed_vs_voice_gap_db": -13.41,
+  "bed_lift_db": 8.0,
+  "bgm": "present",
+  "bgm_path": "/workspace/flipcut-archive/ggt_template/assets/audio/bgm_docu_suspense_loop_01.wav",
+  "n_sfx": 9,
+  "non_speech_share": 0.3788
+ },
+ "lines": [
+  "In eighteen hundred this is the largest empire on earth: twelve million square kilometres.",
+  "Half a century later Russia takes the north bank of the Amur, and the coast down to Korea.",
+  "In nineteen eleven the empire itself falls. Mongolia breaks away and stays away.",
+  "Tibet follows. By 1921 the map shows seven and a half million square kilometres.",
+  "After the war Manchuria comes back. Then, in nineteen fifty, Tibet is absorbed.",
+  "What moves here is not an army. It is a line nobody drew, and never quite accepted."
+ ],
+ "starts": [
+  0.55,
+  9.1,
+  17.67,
+  26.3,
+  35.64,
+  44.2
+ ],
+ "durs": [
+  4.502,
+  4.524,
+  4.585,
+  5.288,
+  4.514,
+  4.41
+ ]
+}

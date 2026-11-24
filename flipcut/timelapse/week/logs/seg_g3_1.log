@@ -1,0 +1,4 @@
+g3 frame 0 / 366
+g3 frame 150 / 366
+g3 frame 300 / 366
+g3 segment 12.2 24.4 -> /workspace/work/timelapse/week/out/g3_seg1.mp4

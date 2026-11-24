@@ -1,0 +1,308 @@
+{
+ "key": "g5",
+ "title": "China 1800–1950",
+ "camera": {
+  "lon0": 72.5,
+  "lon1": 141.5,
+  "lat_top": 57.3,
+  "map_h": 823,
+  "lat_bot": 17.41,
+  "mid_lat": 37.35431456922501
+ },
+ "cuts": [
+  {
+   "n": 1,
+   "year": 1800,
+   "sub": null,
+   "kicker": "THE QING PEAK",
+   "cap": "Tibet to the Amur",
+   "src": "BORDERS: HISTORICAL-BASEMAPS (1800) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "BEIJING",
+     "lon": 116.4,
+     "lat": 39.9,
+     "x": 687.1,
+     "y": 417.6,
+     "style": "city",
+     "dx": 14,
+     "dy": 8,
+     "anchor": "la"
+    },
+    {
+     "name": "URGA",
+     "lon": 106.9,
+     "lat": 47.9,
+     "x": 538.4,
+     "y": 243.5,
+     "style": "city",
+     "dx": 12,
+     "dy": -6,
+     "anchor": "la"
+    },
+    {
+     "name": "LHASA",
+     "lon": 91.14,
+     "lat": 29.65,
+     "x": 291.8,
+     "y": 613.5,
+     "style": "city",
+     "dx": 12,
+     "dy": 8,
+     "anchor": "la"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Qing Empire",
+     "km2": 12191939
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "year": 1886,
+   "sub": null,
+   "kicker": "THE AMUR",
+   "cap": "1858–60: 900,000 km², and the Sea of Japan",
+   "src": "BORDERS: CShapes 2.0 (1886) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "BEIJING",
+     "lon": 116.4,
+     "lat": 39.9,
+     "x": 687.1,
+     "y": 417.6,
+     "style": "city",
+     "dx": 14,
+     "dy": 8,
+     "anchor": "la"
+    },
+    {
+     "name": "HARBIN",
+     "lon": 126.53,
+     "lat": 45.8,
+     "x": 845.7,
+     "y": 291.5,
+     "style": "city",
+     "dx": 12,
+     "dy": -6,
+     "anchor": "la"
+    },
+    {
+     "name": "LHASA",
+     "lon": 91.14,
+     "lat": 29.65,
+     "x": 291.8,
+     "y": 613.5,
+     "style": "city",
+     "dx": 12,
+     "dy": 8,
+     "anchor": "la"
+    }
+   ],
+   "areas": [
+    {
+     "name": "China",
+     "km2": 11140467
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "year": 1913,
+   "sub": null,
+   "kicker": "THE EMPIRE FALLS",
+   "cap": "Mongolia walks away",
+   "src": "BORDERS: CShapes 2.0 (1913) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "BEIJING",
+     "lon": 116.4,
+     "lat": 39.9,
+     "x": 687.1,
+     "y": 417.6,
+     "style": "city",
+     "dx": 14,
+     "dy": 8,
+     "anchor": "la"
+    },
+    {
+     "name": "URGA",
+     "lon": 106.9,
+     "lat": 47.9,
+     "x": 538.4,
+     "y": 243.5,
+     "style": "city",
+     "dx": 12,
+     "dy": -6,
+     "anchor": "la"
+    },
+    {
+     "name": "LHASA",
+     "lon": 91.14,
+     "lat": 29.65,
+     "x": 291.8,
+     "y": 613.5,
+     "style": "city",
+     "dx": 12,
+     "dy": 8,
+     "anchor": "la"
+    }
+   ],
+   "areas": [
+    {
+     "name": "China",
+     "km2": 9217165
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "year": 1921,
+   "sub": null,
+   "kicker": "TIBET",
+   "cap": "The shape the world still calls China",
+   "src": "BORDERS: CShapes 2.0 (1921) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "BEIJING",
+     "lon": 116.4,
+     "lat": 39.9,
+     "x": 687.1,
+     "y": 417.6,
+     "style": "city",
+     "dx": 14,
+     "dy": 8,
+     "anchor": "la"
+    },
+    {
+     "name": "URGA",
+     "lon": 106.9,
+     "lat": 47.9,
+     "x": 538.4,
+     "y": 243.5,
+     "style": "city",
+     "dx": 12,
+     "dy": -6,
+     "anchor": "la"
+    },
+    {
+     "name": "LHASA",
+     "lon": 91.14,
+     "lat": 29.65,
+     "x": 291.8,
+     "y": 613.5,
+     "style": "city",
+     "dx": 12,
+     "dy": 8,
+     "anchor": "la"
+    }
+   ],
+   "areas": [
+    {
+     "name": "China",
+     "km2": 7493915
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "year": 1945,
+   "sub": null,
+   "kicker": "AFTER THE WAR",
+   "cap": "Manchuria comes back",
+   "src": "BORDERS: CShapes 2.0 (1945) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "BEIJING",
+     "lon": 116.4,
+     "lat": 39.9,
+     "x": 687.1,
+     "y": 417.6,
+     "style": "city",
+     "dx": 14,
+     "dy": 8,
+     "anchor": "la"
+    },
+    {
+     "name": "HARBIN",
+     "lon": 126.53,
+     "lat": 45.8,
+     "x": 845.7,
+     "y": 291.5,
+     "style": "city",
+     "dx": 12,
+     "dy": -6,
+     "anchor": "la"
+    },
+    {
+     "name": "LHASA",
+     "lon": 91.14,
+     "lat": 29.65,
+     "x": 291.8,
+     "y": 613.5,
+     "style": "city",
+     "dx": 12,
+     "dy": 8,
+     "anchor": "la"
+    }
+   ],
+   "areas": [
+    {
+     "name": "China",
+     "km2": 7529988
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "year": 1950,
+   "sub": null,
+   "kicker": "CHAMDO",
+   "cap": "Tibet is absorbed",
+   "src": "BORDERS: CShapes 2.0 (1950) · NATURAL EARTH 10M",
+   "labels": [
+    {
+     "name": "BEIJING",
+     "lon": 116.4,
+     "lat": 39.9,
+     "x": 687.1,
+     "y": 417.6,
+     "style": "city",
+     "dx": 14,
+     "dy": 8,
+     "anchor": "la"
+    },
+    {
+     "name": "LHASA",
+     "lon": 91.14,
+     "lat": 29.65,
+     "x": 291.8,
+     "y": 613.5,
+     "style": "city",
+     "dx": 12,
+     "dy": 8,
+     "anchor": "la"
+    },
+    {
+     "name": "URGA",
+     "lon": 106.9,
+     "lat": 47.9,
+     "x": 538.4,
+     "y": 243.5,
+     "style": "city",
+     "dx": 12,
+     "dy": -6,
+     "anchor": "la"
+    }
+   ],
+   "areas": [
+    {
+     "name": "China",
+     "km2": 9367449
+    }
+   ]
+  }
+ ]
+}

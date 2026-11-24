@@ -1,0 +1,673 @@
+{
+ "source": "bible-api.com (KJV, public domain) — same service as fact_bank BIB-S01",
+ "retrieved": "2026-11-23",
+ "count": 111,
+ "refs": {
+  "1 Kgs 10:28-29": {
+   "reference": "1 Kings 10:28-29",
+   "verse_count": 2,
+   "first_verse": "And Solomon had horses brought out of Egypt, and linen yarn: the king’s merchants received the linen yarn at a price.",
+   "text_head": "And Solomon had horses brought out of Egypt, and linen yarn: the king’s merchants received the linen yarn at a price. And a chariot came up and went out of Egypt for six hundred sh"
+  },
+  "1 Kgs 12:16": {
+   "reference": "1 Kings 12:16",
+   "verse_count": 1,
+   "first_verse": "So when all Israel saw that the king hearkened not unto them, the people answered the king, saying, What portion have we in David? neither have we inheritance in the son of Jesse: to your tents, O Israel: now see to thine own house, David.",
+   "text_head": "So when all Israel saw that the king hearkened not unto them, the people answered the king, saying, What portion have we in David? neither have we inheritance in the son of Jesse: "
+  },
+  "1 Kgs 12:16-19": {
+   "reference": "1 Kings 12:16-19",
+   "verse_count": 4,
+   "first_verse": "So when all Israel saw that the king hearkened not unto them, the people answered the king, saying, What portion have we in David? neither have we inheritance in the son of Jesse: to your tents, O Israel: now see to thine own house, David.",
+   "text_head": "So when all Israel saw that the king hearkened not unto them, the people answered the king, saying, What portion have we in David? neither have we inheritance in the son of Jesse: "
+  },
+  "1 Kgs 12:28-30": {
+   "reference": "1 Kings 12:28-30",
+   "verse_count": 3,
+   "first_verse": "Whereupon the king took counsel, and made two calves of gold, and said unto them, It is too much for you to go up to Jerusalem: behold thy gods, O Israel, which brought thee up out of the land of Egypt.",
+   "text_head": "Whereupon the king took counsel, and made two calves of gold, and said unto them, It is too much for you to go up to Jerusalem: behold thy gods, O Israel, which brought thee up out"
+  },
+  "1 Kgs 16:24": {
+   "reference": "1 Kings 16:24",
+   "verse_count": 1,
+   "first_verse": "And he bought the hill Samaria of Shemer for two talents of silver, and built on the hill, and called the name of the city which he built, after the name of Shemer, owner of the hill, Samaria.",
+   "text_head": "And he bought the hill Samaria of Shemer for two talents of silver, and built on the hill, and called the name of the city which he built, after the name of Shemer, owner of the hi"
+  },
+  "1 Kgs 6:1": {
+   "reference": "1 Kings 6:1",
+   "verse_count": 1,
+   "first_verse": "And it came to pass in the four hundred and eightieth year after the children of Israel were come out of the land of Egypt, in the fourth year of Solomon’s reign over Israel, in the month Zif, which is the second month, that he began to build the house of the LORD.",
+   "text_head": "And it came to pass in the four hundred and eightieth year after the children of Israel were come out of the land of Egypt, in the fourth year of Solomon’s reign over Israel, in th"
+  },
+  "1 Kgs 6:37-38": {
+   "reference": "1 Kings 6:37-38",
+   "verse_count": 2,
+   "first_verse": "In the fourth year was the foundation of the house of the LORD laid, in the month Zif: And in the eleventh year, in the month Bul, which is the eighth month, was the house finished throughout all the parts thereof, and according to all the fashion of it.",
+   "text_head": "In the fourth year was the foundation of the house of the LORD laid, in the month Zif: And in the eleventh year, in the month Bul, which is the eighth month, was the house finished"
+  },
+  "1 Kgs 9:26-28": {
+   "reference": "1 Kings 9:26-28",
+   "verse_count": 3,
+   "first_verse": "And king Solomon made a navy of ships in Ezion-geber, which is beside Eloth, on the shore of the Red sea, in the land of Edom.",
+   "text_head": "And king Solomon made a navy of ships in Ezion-geber, which is beside Eloth, on the shore of the Red sea, in the land of Edom. And Hiram sent in the navy his servants, shipmen that"
+  },
+  "1 Sam 10:17-24": {
+   "reference": "1 Samuel 10:17-24",
+   "verse_count": 8,
+   "first_verse": "And Samuel called the people together unto the LORD to Mizpeh; And said unto the children of Israel, Thus saith the LORD God of Israel, I brought up Israel out of Egypt, and delivered you out of the hand of the Egyptians, and out of the hand of all kingdoms, and of them that oppressed you: And ye have this day rejected your God, who himself saved you out of all your adversities and your tribulations; and ye have said unto him, Nay,  but set a king over us.",
+   "text_head": "And Samuel called the people together unto the LORD to Mizpeh; And said unto the children of Israel, Thus saith the LORD God of Israel, I brought up Israel out of Egypt, and delive"
+  },
+  "2 Chr 3:1": {
+   "reference": "2 Chronicles 3:1",
+   "verse_count": 1,
+   "first_verse": "Then Solomon began to build the house of the LORD at Jerusalem in mount Moriah, where the LORD appeared unto David his father, in the place that David had prepared in the threshingfloor of Ornan the Jebusite.",
+   "text_head": "Then Solomon began to build the house of the LORD at Jerusalem in mount Moriah, where the LORD appeared unto David his father, in the place that David had prepared in the threshing"
+  },
+  "2 Kgs 17:5-6": {
+   "reference": "2 Kings 17:5-6",
+   "verse_count": 2,
+   "first_verse": "Then the king of Assyria came up throughout all the land, and went up to Samaria, and besieged it three years.",
+   "text_head": "Then the king of Assyria came up throughout all the land, and went up to Samaria, and besieged it three years. In the ninth year of Hoshea the king of Assyria took Samaria, and car"
+  },
+  "2 Kgs 17:6": {
+   "reference": "2 Kings 17:6",
+   "verse_count": 1,
+   "first_verse": "In the ninth year of Hoshea the king of Assyria took Samaria, and carried Israel away into Assyria, and placed them in Halah and in Habor by  the river of Gozan, and in the cities of the Medes.",
+   "text_head": "In the ninth year of Hoshea the king of Assyria took Samaria, and carried Israel away into Assyria, and placed them in Halah and in Habor by  the river of Gozan, and in the cities "
+  },
+  "2 Kgs 18:13-14": {
+   "reference": "2 Kings 18:13-14",
+   "verse_count": 2,
+   "first_verse": "Now in the fourteenth year of king Hezekiah did Sennacherib king of Assyria come up against all the fenced cities of Judah, and took them.",
+   "text_head": "Now in the fourteenth year of king Hezekiah did Sennacherib king of Assyria come up against all the fenced cities of Judah, and took them. And Hezekiah king of Judah sent to the ki"
+  },
+  "2 Kgs 19:32-36": {
+   "reference": "2 Kings 19:32-36",
+   "verse_count": 5,
+   "first_verse": "Therefore thus saith the LORD concerning the king of Assyria, He shall not come into this city, nor shoot an arrow there, nor come before it with shield, nor cast a bank against it.",
+   "text_head": "Therefore thus saith the LORD concerning the king of Assyria, He shall not come into this city, nor shoot an arrow there, nor come before it with shield, nor cast a bank against it"
+  },
+  "2 Kgs 19:35-36": {
+   "reference": "2 Kings 19:35-36",
+   "verse_count": 2,
+   "first_verse": "And it came to pass that night, that the angel of the LORD went out, and smote in the camp of the Assyrians an hundred fourscore and five thousand: and when they arose early in the morning, behold, they were all dead corpses.",
+   "text_head": "And it came to pass that night, that the angel of the LORD went out, and smote in the camp of the Assyrians an hundred fourscore and five thousand: and when they arose early in the"
+  },
+  "2 Kgs 24:10-12": {
+   "reference": "2 Kings 24:10-12",
+   "verse_count": 3,
+   "first_verse": "At that time the servants of Nebuchadnezzar king of Babylon came up against Jerusalem, and the city was besieged.",
+   "text_head": "At that time the servants of Nebuchadnezzar king of Babylon came up against Jerusalem, and the city was besieged. And Nebuchadnezzar king of Babylon came against the city, and his "
+  },
+  "2 Kgs 25:8-9": {
+   "reference": "2 Kings 25:8-9",
+   "verse_count": 2,
+   "first_verse": "And in the fifth month, on the seventh day of the month, which is the nineteenth year of king Nebuchadnezzar king of Babylon, came Nebuzar-adan, captain of the guard, a servant of the king of Babylon, unto Jerusalem: And he burnt the house of the LORD, and the king’s house, and all the houses of Jerusalem, and every great man’s house burnt he with fire.",
+   "text_head": "And in the fifth month, on the seventh day of the month, which is the nineteenth year of king Nebuchadnezzar king of Babylon, came Nebuzar-adan, captain of the guard, a servant of "
+  },
+  "2 Kgs 8:28-29": {
+   "reference": "2 Kings 8:28-29",
+   "verse_count": 2,
+   "first_verse": "And he went with Joram the son of Ahab to the war against Hazael king of Syria in Ramoth-gilead; and the Syrians wounded Joram.",
+   "text_head": "And he went with Joram the son of Ahab to the war against Hazael king of Syria in Ramoth-gilead; and the Syrians wounded Joram. And king Joram went back to be healed in Jezreel of "
+  },
+  "2 Kgs 9:24-27": {
+   "reference": "2 Kings 9:24-27",
+   "verse_count": 4,
+   "first_verse": "And Jehu drew a bow with his full strength, and smote Jehoram between his arms, and the arrow went out at his heart, and he sunk down in his chariot.",
+   "text_head": "And Jehu drew a bow with his full strength, and smote Jehoram between his arms, and the arrow went out at his heart, and he sunk down in his chariot. Then said Jehu to Bidkar his c"
+  },
+  "2 Sam 2:11": {
+   "reference": "2 Samuel 2:11",
+   "verse_count": 1,
+   "first_verse": "And the time that David was king in Hebron over the house of Judah was seven years and six months.",
+   "text_head": "And the time that David was king in Hebron over the house of Judah was seven years and six months."
+  },
+  "2 Sam 5:1-3": {
+   "reference": "2 Samuel 5:1-3",
+   "verse_count": 3,
+   "first_verse": "Then came all the tribes of Israel to David unto Hebron, and spake, saying, Behold, we are thy bone and thy flesh.",
+   "text_head": "Then came all the tribes of Israel to David unto Hebron, and spake, saying, Behold, we are thy bone and thy flesh. Also in time past, when Saul was king over us, thou wast he that "
+  },
+  "2 Sam 5:6-9": {
+   "reference": "2 Samuel 5:6-9",
+   "verse_count": 4,
+   "first_verse": "And the king and his men went to Jerusalem unto the Jebusites, the inhabitants of the land: which spake unto David, saying, Except thou take away the blind and the lame, thou shalt not come in hither: thinking, David cannot come in hither.",
+   "text_head": "And the king and his men went to Jerusalem unto the Jebusites, the inhabitants of the land: which spake unto David, saying, Except thou take away the blind and the lame, thou shalt"
+  },
+  "2 Sam 6:15-17": {
+   "reference": "2 Samuel 6:15-17",
+   "verse_count": 3,
+   "first_verse": "So David and all the house of Israel brought up the ark of the LORD with shouting, and with the sound of the trumpet.",
+   "text_head": "So David and all the house of Israel brought up the ark of the LORD with shouting, and with the sound of the trumpet. And as the ark of the LORD came into the city of David, Michal"
+  },
+  "Acts 13:1-4": {
+   "reference": "Acts 13:1-4",
+   "verse_count": 4,
+   "first_verse": "Now there were in the church that was at Antioch certain prophets and teachers; as Barnabas, and Simeon that was called Niger, and Lucius of Cyrene, and Manaen, which had been brought up with Herod the tetrarch, and Saul.",
+   "text_head": "Now there were in the church that was at Antioch certain prophets and teachers; as Barnabas, and Simeon that was called Niger, and Lucius of Cyrene, and Manaen, which had been brou"
+  },
+  "Acts 13:14": {
+   "reference": "Acts 13:14",
+   "verse_count": 1,
+   "first_verse": "But when they departed from Perga, they came to Antioch in Pisidia, and went into the synagogue on the sabbath day, and sat down.",
+   "text_head": "But when they departed from Perga, they came to Antioch in Pisidia, and went into the synagogue on the sabbath day, and sat down."
+  },
+  "Acts 13:5-12": {
+   "reference": "Acts 13:5-12",
+   "verse_count": 8,
+   "first_verse": "And when they were at Salamis, they preached the word of God in the synagogues of the Jews: and they had also John to their minister.",
+   "text_head": "And when they were at Salamis, they preached the word of God in the synagogues of the Jews: and they had also John to their minister. And when they had gone through the isle unto P"
+  },
+  "Acts 14:26-28": {
+   "reference": "Acts 14:26-28",
+   "verse_count": 3,
+   "first_verse": "And thence sailed to Antioch, from whence they had been recommended to the grace of God for the work which they fulfilled.",
+   "text_head": "And thence sailed to Antioch, from whence they had been recommended to the grace of God for the work which they fulfilled. And when they were come, and had gathered the church toge"
+  },
+  "Acts 14:6-7": {
+   "reference": "Acts 14:6-7",
+   "verse_count": 2,
+   "first_verse": "They were ware of it, and fled unto Lystra and Derbe, cities of Lycaonia, and unto the region that lieth round about: And there they preached the gospel.",
+   "text_head": "They were ware of it, and fled unto Lystra and Derbe, cities of Lycaonia, and unto the region that lieth round about: And there they preached the gospel."
+  },
+  "Acts 15:6-29": {
+   "reference": "Acts 15:6-29",
+   "verse_count": 24,
+   "first_verse": "And the apostles and elders came together for to consider of this matter.",
+   "text_head": "And the apostles and elders came together for to consider of this matter. And when there had been much disputing, Peter rose up, and said unto them, Men and brethren, ye know how t"
+  },
+  "Acts 16:9-10": {
+   "reference": "Acts 16:9-10",
+   "verse_count": 2,
+   "first_verse": "And a vision appeared to Paul in the night; There stood a man of Macedonia, and prayed him, saying, Come over into Macedonia, and help us.",
+   "text_head": "And a vision appeared to Paul in the night; There stood a man of Macedonia, and prayed him, saying, Come over into Macedonia, and help us. And after he had seen the vision, immedia"
+  },
+  "Acts 18:11-12": {
+   "reference": "Acts 18:11-12",
+   "verse_count": 2,
+   "first_verse": "And he continued there a year and six months, teaching the word of God among them.",
+   "text_head": "And he continued there a year and six months, teaching the word of God among them. And when Gallio was the deputy of Achaia, the Jews made insurrection with one accord against Paul"
+  },
+  "Acts 18:12-17": {
+   "reference": "Acts 18:12-17",
+   "verse_count": 6,
+   "first_verse": "And when Gallio was the deputy of Achaia, the Jews made insurrection with one accord against Paul, and brought him to the judgment seat, Saying, This fellow persuadeth men to worship God contrary to the law.",
+   "text_head": "And when Gallio was the deputy of Achaia, the Jews made insurrection with one accord against Paul, and brought him to the judgment seat, Saying, This fellow persuadeth men to worsh"
+  },
+  "Acts 19:8-10": {
+   "reference": "Acts 19:8-10",
+   "verse_count": 3,
+   "first_verse": "And he went into the synagogue, and spake boldly for the space of three months, disputing and persuading the things concerning the kingdom of God.",
+   "text_head": "And he went into the synagogue, and spake boldly for the space of three months, disputing and persuading the things concerning the kingdom of God. But when divers were hardened, an"
+  },
+  "Acts 20:16-17": {
+   "reference": "Acts 20:16-17",
+   "verse_count": 2,
+   "first_verse": "For Paul had determined to sail by Ephesus, because he would not spend the time in Asia: for he hasted, if it were possible for him, to be at Jerusalem the day of Pentecost.",
+   "text_head": "For Paul had determined to sail by Ephesus, because he would not spend the time in Asia: for he hasted, if it were possible for him, to be at Jerusalem the day of Pentecost. And fr"
+  },
+  "Acts 20:36-38": {
+   "reference": "Acts 20:36-38",
+   "verse_count": 3,
+   "first_verse": "And when he had thus spoken, he kneeled down, and prayed with them all.",
+   "text_head": "And when he had thus spoken, he kneeled down, and prayed with them all. And they all wept sore, and fell on Paul’s neck, and kissed him, Sorrowing most of all for the words which h"
+  },
+  "Acts 21:17": {
+   "reference": "Acts 21:17",
+   "verse_count": 1,
+   "first_verse": "And when we were come to Jerusalem, the brethren received us gladly.",
+   "text_head": "And when we were come to Jerusalem, the brethren received us gladly."
+  },
+  "Acts 21:3-4": {
+   "reference": "Acts 21:3-4",
+   "verse_count": 2,
+   "first_verse": "Now when we had discovered Cyprus, we left it on the left hand, and sailed into Syria, and landed at Tyre: for there the ship was to unlade her burden.",
+   "text_head": "Now when we had discovered Cyprus, we left it on the left hand, and sailed into Syria, and landed at Tyre: for there the ship was to unlade her burden. And finding disciples, we ta"
+  },
+  "Acts 24:27": {
+   "reference": "Acts 24:27",
+   "verse_count": 1,
+   "first_verse": "But after two years Porcius Festus came into Felix’ room: and Felix, willing to shew the Jews a pleasure, left Paul bound.",
+   "text_head": "But after two years Porcius Festus came into Felix’ room: and Felix, willing to shew the Jews a pleasure, left Paul bound."
+  },
+  "Acts 27:1-8": {
+   "reference": "Acts 27:1-8",
+   "verse_count": 8,
+   "first_verse": "And when it was determined that we should sail into Italy, they delivered Paul and certain other prisoners unto one named Julius, a centurion of Augustus’ band.",
+   "text_head": "And when it was determined that we should sail into Italy, they delivered Paul and certain other prisoners unto one named Julius, a centurion of Augustus’ band. And entering into a"
+  },
+  "Acts 27:14-44": {
+   "reference": "Acts 27:14-44",
+   "verse_count": 31,
+   "first_verse": "But not long after there arose against it a tempestuous wind, called Euroclydon.",
+   "text_head": "But not long after there arose against it a tempestuous wind, called Euroclydon. And when the ship was caught, and could not bear up into the wind, we let her drive. And running un"
+  },
+  "Acts 28:1": {
+   "reference": "Acts 28:1",
+   "verse_count": 1,
+   "first_verse": "And when they were escaped, then they knew that the island was called Melita.",
+   "text_head": "And when they were escaped, then they knew that the island was called Melita."
+  },
+  "Acts 28:11-13": {
+   "reference": "Acts 28:11-13",
+   "verse_count": 3,
+   "first_verse": "And after three months we departed in a ship of Alexandria, which had wintered in the isle, whose sign was Castor and Pollux.",
+   "text_head": "And after three months we departed in a ship of Alexandria, which had wintered in the isle, whose sign was Castor and Pollux. And landing at Syracuse, we tarried there three days. "
+  },
+  "Acts 28:14-16": {
+   "reference": "Acts 28:14-16",
+   "verse_count": 3,
+   "first_verse": "Where we found brethren, and were desired to tarry with them seven days: and so we went toward Rome.",
+   "text_head": "Where we found brethren, and were desired to tarry with them seven days: and so we went toward Rome. And from thence, when the brethren heard of us, they came to meet us as far as "
+  },
+  "Acts 9:1-19": {
+   "reference": "Acts 9:1-19",
+   "verse_count": 19,
+   "first_verse": "And Saul, yet breathing out threatenings and slaughter against the disciples of the Lord, went unto the high priest, And desired of him letters to Damascus to the synagogues, that if he found any of this way, whether they were men or women, he might bring them bound unto Jerusalem.",
+   "text_head": "And Saul, yet breathing out threatenings and slaughter against the disciples of the Lord, went unto the high priest, And desired of him letters to Damascus to the synagogues, that "
+  },
+  "Dan 5:30-31": {
+   "reference": "Daniel 5:30-31",
+   "verse_count": 2,
+   "first_verse": "In that night was Belshazzar the king of the Chaldeans slain.",
+   "text_head": "In that night was Belshazzar the king of the Chaldeans slain. And Darius the Median took the kingdom, being about threescore and two years old."
+  },
+  "Exod 12:37": {
+   "reference": "Exodus 12:37",
+   "verse_count": 1,
+   "first_verse": "And the children of Israel journeyed from Rameses to Succoth, about six hundred thousand on foot that were men, beside children.",
+   "text_head": "And the children of Israel journeyed from Rameses to Succoth, about six hundred thousand on foot that were men, beside children."
+  },
+  "Exod 12:40": {
+   "reference": "Exodus 12:40",
+   "verse_count": 1,
+   "first_verse": "Now the sojourning of the children of Israel, who dwelt in Egypt, was four hundred and thirty years.",
+   "text_head": "Now the sojourning of the children of Israel, who dwelt in Egypt, was four hundred and thirty years."
+  },
+  "Exod 12:40-41": {
+   "reference": "Exodus 12:40-41",
+   "verse_count": 2,
+   "first_verse": "Now the sojourning of the children of Israel, who dwelt in Egypt, was four hundred and thirty years.",
+   "text_head": "Now the sojourning of the children of Israel, who dwelt in Egypt, was four hundred and thirty years. And it came to pass at the end of the four hundred and thirty years, even the s"
+  },
+  "Exod 13:20": {
+   "reference": "Exodus 13:20",
+   "verse_count": 1,
+   "first_verse": "And they took their journey from Succoth, and encamped in Etham, in the edge of the wilderness.",
+   "text_head": "And they took their journey from Succoth, and encamped in Etham, in the edge of the wilderness."
+  },
+  "Exod 14:2": {
+   "reference": "Exodus 14:2",
+   "verse_count": 1,
+   "first_verse": "Speak unto the children of Israel, that they turn and encamp before Pi-hahiroth, between Migdol and the sea, over against Baal-zephon: before it shall ye encamp by the sea.",
+   "text_head": "Speak unto the children of Israel, that they turn and encamp before Pi-hahiroth, between Migdol and the sea, over against Baal-zephon: before it shall ye encamp by the sea."
+  },
+  "Exod 14:21-22": {
+   "reference": "Exodus 14:21-22",
+   "verse_count": 2,
+   "first_verse": "And Moses stretched out his hand over the sea; and the LORD caused the sea to go back by a strong east wind all that night, and made the sea dry land, and the waters were divided.",
+   "text_head": "And Moses stretched out his hand over the sea; and the LORD caused the sea to go back by a strong east wind all that night, and made the sea dry land, and the waters were divided. "
+  },
+  "Exod 15:23-27": {
+   "reference": "Exodus 15:23-27",
+   "verse_count": 5,
+   "first_verse": "And when they came to Marah, they could not drink of the waters of Marah, for they were bitter: therefore the name of it was called Marah.",
+   "text_head": "And when they came to Marah, they could not drink of the waters of Marah, for they were bitter: therefore the name of it was called Marah. And the people murmured against Moses, sa"
+  },
+  "Exod 17:6": {
+   "reference": "Exodus 17:6",
+   "verse_count": 1,
+   "first_verse": "Behold, I will stand before thee there upon the rock in Horeb; and thou shalt smite the rock, and there shall come water out of it, that the people may drink.",
+   "text_head": "Behold, I will stand before thee there upon the rock in Horeb; and thou shalt smite the rock, and there shall come water out of it, that the people may drink. And Moses did so in t"
+  },
+  "Exod 19:1-2": {
+   "reference": "Exodus 19:1-2",
+   "verse_count": 2,
+   "first_verse": "In the third month, when the children of Israel were gone forth out of the land of Egypt, the same day came they into the wilderness of Sinai.",
+   "text_head": "In the third month, when the children of Israel were gone forth out of the land of Egypt, the same day came they into the wilderness of Sinai. For they were departed from Rephidim,"
+  },
+  "Exod 1:11": {
+   "reference": "Exodus 1:11",
+   "verse_count": 1,
+   "first_verse": "Therefore they did set over them taskmasters to afflict them with their burdens.",
+   "text_head": "Therefore they did set over them taskmasters to afflict them with their burdens. And they built for Pharaoh treasure cities, Pithom and Raamses."
+  },
+  "Ezra 1:1-3": {
+   "reference": "Ezra 1:1-3",
+   "verse_count": 3,
+   "first_verse": "Now in the first year of Cyrus king of Persia, that the word of the LORD by the mouth of Jeremiah might be fulfilled, the LORD stirred up the spirit of Cyrus king of Persia, that he made a proclamation throughout all his kingdom, and put it also in writing, saying, Thus saith Cyrus king of Persia, The LORD God of heaven hath given me all the kingdoms of the earth; and he hath charged me to build him an house at Jerusalem, which is in Judah.",
+   "text_head": "Now in the first year of Cyrus king of Persia, that the word of the LORD by the mouth of Jeremiah might be fulfilled, the LORD stirred up the spirit of Cyrus king of Persia, that h"
+  },
+  "Ezra 1:1-4": {
+   "reference": "Ezra 1:1-4",
+   "verse_count": 4,
+   "first_verse": "Now in the first year of Cyrus king of Persia, that the word of the LORD by the mouth of Jeremiah might be fulfilled, the LORD stirred up the spirit of Cyrus king of Persia, that he made a proclamation throughout all his kingdom, and put it also in writing, saying, Thus saith Cyrus king of Persia, The LORD God of heaven hath given me all the kingdoms of the earth; and he hath charged me to build him an house at Jerusalem, which is in Judah.",
+   "text_head": "Now in the first year of Cyrus king of Persia, that the word of the LORD by the mouth of Jeremiah might be fulfilled, the LORD stirred up the spirit of Cyrus king of Persia, that h"
+  },
+  "Ezra 3:10-13": {
+   "reference": "Ezra 3:10-13",
+   "verse_count": 4,
+   "first_verse": "And when the builders laid the foundation of the temple of the LORD, they set the priests in their apparel with trumpets, and the Levites the sons of Asaph with cymbals, to praise the LORD, after the ordinance of David king of Israel.",
+   "text_head": "And when the builders laid the foundation of the temple of the LORD, they set the priests in their apparel with trumpets, and the Levites the sons of Asaph with cymbals, to praise "
+  },
+  "Ezra 7:6": {
+   "reference": "Ezra 7:6",
+   "verse_count": 1,
+   "first_verse": "This Ezra went up from Babylon; and he was a ready scribe in the law of Moses, which the LORD God of Israel had given: and the king granted him all his request, according to the hand of the LORD his God upon him.",
+   "text_head": "This Ezra went up from Babylon; and he was a ready scribe in the law of Moses, which the LORD God of Israel had given: and the king granted him all his request, according to the ha"
+  },
+  "Gal 1:17": {
+   "reference": "Galatians 1:17",
+   "verse_count": 1,
+   "first_verse": "Neither went I up to Jerusalem to them which were apostles before me; but I went into Arabia, and returned again unto Damascus.",
+   "text_head": "Neither went I up to Jerusalem to them which were apostles before me; but I went into Arabia, and returned again unto Damascus."
+  },
+  "Gal 3:17": {
+   "reference": "Galatians 3:17",
+   "verse_count": 1,
+   "first_verse": "And this I say, that the covenant, that was confirmed before of God in Christ, the law, which was four hundred and thirty years after, cannot disannul, that it should make the promise of none effect.",
+   "text_head": "And this I say, that the covenant, that was confirmed before of God in Christ, the law, which was four hundred and thirty years after, cannot disannul, that it should make the prom"
+  },
+  "Gen 11:31": {
+   "reference": "Genesis 11:31",
+   "verse_count": 1,
+   "first_verse": "And Terah took Abram his son, and Lot the son of Haran his son’s son, and Sarai his daughter in law, his son Abram’s wife; and they went forth with them from Ur of the Chaldees, to go into the land of Canaan; and they came unto Haran, and dwelt there.",
+   "text_head": "And Terah took Abram his son, and Lot the son of Haran his son’s son, and Sarai his daughter in law, his son Abram’s wife; and they went forth with them from Ur of the Chaldees, to"
+  },
+  "Gen 12:1": {
+   "reference": "Genesis 12:1",
+   "verse_count": 1,
+   "first_verse": "Now the LORD had said unto Abram, Get thee out of thy country, and from thy kindred, and from thy father’s house, unto a land that I will shew thee:.",
+   "text_head": "Now the LORD had said unto Abram, Get thee out of thy country, and from thy kindred, and from thy father’s house, unto a land that I will shew thee:"
+  },
+  "Gen 12:5-7": {
+   "reference": "Genesis 12:5-7",
+   "verse_count": 3,
+   "first_verse": "And Abram took Sarai his wife, and Lot his brother’s son, and all their substance that they had gathered, and the souls that they had gotten in Haran; and they went forth to go into the land of Canaan; and into the land of Canaan they came.",
+   "text_head": "And Abram took Sarai his wife, and Lot his brother’s son, and all their substance that they had gathered, and the souls that they had gotten in Haran; and they went forth to go int"
+  },
+  "Gen 13:18": {
+   "reference": "Genesis 13:18",
+   "verse_count": 1,
+   "first_verse": "Then Abram removed his tent, and came and dwelt in the plain of Mamre, which is in Hebron, and built there an altar unto the LORD.",
+   "text_head": "Then Abram removed his tent, and came and dwelt in the plain of Mamre, which is in Hebron, and built there an altar unto the LORD."
+  },
+  "Gen 15:5-6": {
+   "reference": "Genesis 15:5-6",
+   "verse_count": 2,
+   "first_verse": "And he brought him forth abroad, and said, Look now toward heaven, and tell the stars, if thou be able to number them: and he said unto him, So shall thy seed be.",
+   "text_head": "And he brought him forth abroad, and said, Look now toward heaven, and tell the stars, if thou be able to number them: and he said unto him, So shall thy seed be. And he believed i"
+  },
+  "Gen 22:2-4": {
+   "reference": "Genesis 22:2-4",
+   "verse_count": 3,
+   "first_verse": "And he said, Take now thy son, thine only son Isaac, whom thou lovest, and get thee into the land of Moriah; and offer him there for a burnt offering upon one of the mountains which I will tell thee of.",
+   "text_head": "And he said, Take now thy son, thine only son Isaac, whom thou lovest, and get thee into the land of Moriah; and offer him there for a burnt offering upon one of the mountains whic"
+  },
+  "Gen 28:10-19": {
+   "reference": "Genesis 28:10-19",
+   "verse_count": 10,
+   "first_verse": "And Jacob went out from Beer-sheba, and went toward Haran.",
+   "text_head": "And Jacob went out from Beer-sheba, and went toward Haran. And he lighted upon a certain place, and tarried there all night, because the sun was set; and he took of the stones of t"
+  },
+  "Gen 46:1-6": {
+   "reference": "Genesis 46:1-6",
+   "verse_count": 6,
+   "first_verse": "And Israel took his journey with all that he had, and came to Beer-sheba, and offered sacrifices unto the God of his father Isaac.",
+   "text_head": "And Israel took his journey with all that he had, and came to Beer-sheba, and offered sacrifices unto the God of his father Isaac. And God spake unto Israel in the visions of the n"
+  },
+  "Hag 2:3": {
+   "reference": "Haggai 2:3",
+   "verse_count": 1,
+   "first_verse": "Who is left among you that saw this house in her first glory? and how do ye see it now? is it not in your eyes in comparison of it as nothing?.",
+   "text_head": "Who is left among you that saw this house in her first glory? and how do ye see it now? is it not in your eyes in comparison of it as nothing?"
+  },
+  "Heb 11:30": {
+   "reference": "Hebrews 11:30",
+   "verse_count": 1,
+   "first_verse": "By faith the walls of Jericho fell down, after they were compassed about seven days.",
+   "text_head": "By faith the walls of Jericho fell down, after they were compassed about seven days."
+  },
+  "John 11:55": {
+   "reference": "John 11:55",
+   "verse_count": 1,
+   "first_verse": "And the Jews’ passover was nigh at hand: and many went out of the country up to Jerusalem before the passover, to purify themselves.",
+   "text_head": "And the Jews’ passover was nigh at hand: and many went out of the country up to Jerusalem before the passover, to purify themselves."
+  },
+  "John 19:14": {
+   "reference": "John 19:14",
+   "verse_count": 1,
+   "first_verse": "And it was the preparation of the passover, and about the sixth hour: and he saith unto the Jews, Behold your King!.",
+   "text_head": "And it was the preparation of the passover, and about the sixth hour: and he saith unto the Jews, Behold your King!"
+  },
+  "John 2:13": {
+   "reference": "John 2:13",
+   "verse_count": 1,
+   "first_verse": "And the Jews’ passover was at hand, and Jesus went up to Jerusalem,.",
+   "text_head": "And the Jews’ passover was at hand, and Jesus went up to Jerusalem,"
+  },
+  "Josh 10:29-39": {
+   "reference": "Joshua 10:29-39",
+   "verse_count": 11,
+   "first_verse": "Then Joshua passed from Makkedah, and all Israel with him, unto Libnah, and fought against Libnah: And the LORD delivered it also, and the king thereof, into the hand of Israel; and he smote it with the edge of the sword, and all the souls that were therein; he let none remain in it; but did unto the king thereof as he did unto the king of Jericho.",
+   "text_head": "Then Joshua passed from Makkedah, and all Israel with him, unto Libnah, and fought against Libnah: And the LORD delivered it also, and the king thereof, into the hand of Israel; an"
+  },
+  "Josh 11:10-13": {
+   "reference": "Joshua 11:10-13",
+   "verse_count": 4,
+   "first_verse": "And Joshua at that time turned back, and took Hazor, and smote the king thereof with the sword: for Hazor beforetime was the head of all those kingdoms.",
+   "text_head": "And Joshua at that time turned back, and took Hazor, and smote the king thereof with the sword: for Hazor beforetime was the head of all those kingdoms. And they smote all the soul"
+  },
+  "Josh 18:1": {
+   "reference": "Joshua 18:1",
+   "verse_count": 1,
+   "first_verse": "And the whole congregation of the children of Israel assembled together at Shiloh, and set up the tabernacle of the congregation there.",
+   "text_head": "And the whole congregation of the children of Israel assembled together at Shiloh, and set up the tabernacle of the congregation there. And the land was subdued before them."
+  },
+  "Josh 18:10": {
+   "reference": "Joshua 18:10",
+   "verse_count": 1,
+   "first_verse": "And Joshua cast lots for them in Shiloh before the LORD: and there Joshua divided the land unto the children of Israel according to their divisions.",
+   "text_head": "And Joshua cast lots for them in Shiloh before the LORD: and there Joshua divided the land unto the children of Israel according to their divisions."
+  },
+  "Josh 3:14-17": {
+   "reference": "Joshua 3:14-17",
+   "verse_count": 4,
+   "first_verse": "And it came to pass, when the people removed from their tents, to pass over Jordan, and the priests bearing the ark of the covenant before the people; And as they that bare the ark were come unto Jordan, and the feet of the priests that bare the ark were dipped in the brim of the water, (for Jordan overfloweth all his banks all the time of harvest,) That the waters which came down from above stood and rose up upon an heap very far from the city Adam, that is beside Zaretan: and those that came down toward the sea of the plain, even the salt sea, failed, and were cut off: and the people passed over right against Jericho.",
+   "text_head": "And it came to pass, when the people removed from their tents, to pass over Jordan, and the priests bearing the ark of the covenant before the people; And as they that bare the ark"
+  },
+  "Josh 4:19": {
+   "reference": "Joshua 4:19",
+   "verse_count": 1,
+   "first_verse": "And the people came up out of Jordan on the tenth day of the first month, and encamped in Gilgal, in the east border of Jericho.",
+   "text_head": "And the people came up out of Jordan on the tenth day of the first month, and encamped in Gilgal, in the east border of Jericho."
+  },
+  "Josh 6:20": {
+   "reference": "Joshua 6:20",
+   "verse_count": 1,
+   "first_verse": "So the people shouted when the priests blew with the trumpets: and it came to pass, when the people heard the sound of the trumpet, and the people shouted with a great shout, that the wall fell down flat, so that the people went up into the city, every man straight before him, and they took the city.",
+   "text_head": "So the people shouted when the priests blew with the trumpets: and it came to pass, when the people heard the sound of the trumpet, and the people shouted with a great shout, that "
+  },
+  "Josh 7:5": {
+   "reference": "Joshua 7:5",
+   "verse_count": 1,
+   "first_verse": "And the men of Ai smote of them about thirty and six men: for they chased them from before the gate even unto Shebarim, and smote them in the going down: wherefore the hearts of the people melted, and became as water.",
+   "text_head": "And the men of Ai smote of them about thirty and six men: for they chased them from before the gate even unto Shebarim, and smote them in the going down: wherefore the hearts of th"
+  },
+  "Josh 8:28": {
+   "reference": "Joshua 8:28",
+   "verse_count": 1,
+   "first_verse": "And Joshua burnt Ai, and made it an heap for ever, even a desolation unto this day.",
+   "text_head": "And Joshua burnt Ai, and made it an heap for ever, even a desolation unto this day."
+  },
+  "Josh 9:15": {
+   "reference": "Joshua 9:15",
+   "verse_count": 1,
+   "first_verse": "And Joshua made peace with them, and made a league with them, to let them live: and the princes of the congregation sware unto them.",
+   "text_head": "And Joshua made peace with them, and made a league with them, to let them live: and the princes of the congregation sware unto them."
+  },
+  "Luke 19:1": {
+   "reference": "Luke 19:1",
+   "verse_count": 1,
+   "first_verse": "And Jesus entered and passed through Jericho.",
+   "text_head": "And Jesus entered and passed through Jericho."
+  },
+  "Luke 19:28-29": {
+   "reference": "Luke 19:28-29",
+   "verse_count": 2,
+   "first_verse": "And when he had thus spoken, he went before, ascending up to Jerusalem.",
+   "text_head": "And when he had thus spoken, he went before, ascending up to Jerusalem. And it came to pass, when he was come nigh to Bethphage and Bethany, at the mount called the mount of Olives"
+  },
+  "Luke 19:43-44": {
+   "reference": "Luke 19:43-44",
+   "verse_count": 2,
+   "first_verse": "For the days shall come upon thee, that thine enemies shall cast a trench about thee, and compass thee round, and keep thee in on every side, And shall lay thee even with the ground, and thy children within thee; and they shall not leave in thee one stone upon another; because thou knewest not the time of thy visitation.",
+   "text_head": "For the days shall come upon thee, that thine enemies shall cast a trench about thee, and compass thee round, and keep thee in on every side, And shall lay thee even with the groun"
+  },
+  "Luke 3:1": {
+   "reference": "Luke 3:1",
+   "verse_count": 1,
+   "first_verse": "Now in the fifteenth year of the reign of Tiberius Caesar, Pontius Pilate being governor of Judaea, and Herod being tetrarch of Galilee, and his brother Philip tetrarch of Ituraea and of the region of Trachonitis, and Lysanias the tetrarch of Abilene,.",
+   "text_head": "Now in the fifteenth year of the reign of Tiberius Caesar, Pontius Pilate being governor of Judaea, and Herod being tetrarch of Galilee, and his brother Philip tetrarch of Ituraea "
+  },
+  "Luke 3:23": {
+   "reference": "Luke 3:23",
+   "verse_count": 1,
+   "first_verse": "And Jesus himself began to be about thirty years of age, being (as was supposed) the son of Joseph, which was the son of Heli,.",
+   "text_head": "And Jesus himself began to be about thirty years of age, being (as was supposed) the son of Joseph, which was the son of Heli,"
+  },
+  "Mark 13:1-2": {
+   "reference": "Mark 13:1-2",
+   "verse_count": 2,
+   "first_verse": "And as he went out of the temple, one of his disciples saith unto him, Master, see what manner of stones and what buildings are here! And Jesus answering said unto him, Seest thou these great buildings? there shall not be left one stone upon another, that shall not be thrown down.",
+   "text_head": "And as he went out of the temple, one of his disciples saith unto him, Master, see what manner of stones and what buildings are here! And Jesus answering said unto him, Seest thou "
+  },
+  "Mark 15:42": {
+   "reference": "Mark 15:42",
+   "verse_count": 1,
+   "first_verse": "And now when the even was come, because it was the preparation, that is, the day before the sabbath,.",
+   "text_head": "And now when the even was come, because it was the preparation, that is, the day before the sabbath,"
+  },
+  "Mark 1:21": {
+   "reference": "Mark 1:21",
+   "verse_count": 1,
+   "first_verse": "And they went into Capernaum; and straightway on the sabbath day he entered into the synagogue, and taught.",
+   "text_head": "And they went into Capernaum; and straightway on the sabbath day he entered into the synagogue, and taught."
+  },
+  "Mark 4:39": {
+   "reference": "Mark 4:39",
+   "verse_count": 1,
+   "first_verse": "And he arose, and rebuked the wind, and said unto the sea, Peace, be still.",
+   "text_head": "And he arose, and rebuked the wind, and said unto the sea, Peace, be still. And the wind ceased, and there was a great calm."
+  },
+  "Mark 5:1-15": {
+   "reference": "Mark 5:1-15",
+   "verse_count": 15,
+   "first_verse": "And they came over unto the other side of the sea, into the country of the Gadarenes.",
+   "text_head": "And they came over unto the other side of the sea, into the country of the Gadarenes. And when he was come out of the ship, immediately there met him out of the tombs a man with an"
+  },
+  "Matt 16:13-16": {
+   "reference": "Matthew 16:13-16",
+   "verse_count": 4,
+   "first_verse": "When Jesus came into the coasts of Caesarea Philippi, he asked his disciples, saying, Whom do men say that I the Son of man am? And they said, Some say that thou art John the Baptist: some, Elias; and others, Jeremias, or one of the prophets.",
+   "text_head": "When Jesus came into the coasts of Caesarea Philippi, he asked his disciples, saying, Whom do men say that I the Son of man am? And they said, Some say that thou art John the Bapti"
+  },
+  "Matt 21:12": {
+   "reference": "Matthew 21:12",
+   "verse_count": 1,
+   "first_verse": "And Jesus went into the temple of God, and cast out all them that sold and bought in the temple, and overthrew the tables of the moneychangers, and the seats of them that sold doves,.",
+   "text_head": "And Jesus went into the temple of God, and cast out all them that sold and bought in the temple, and overthrew the tables of the moneychangers, and the seats of them that sold dove"
+  },
+  "Matt 24:2": {
+   "reference": "Matthew 24:2",
+   "verse_count": 1,
+   "first_verse": "And Jesus said unto them, See ye not all these things? verily I say unto you, There shall not be left here one stone upon another, that shall not be thrown down.",
+   "text_head": "And Jesus said unto them, See ye not all these things? verily I say unto you, There shall not be left here one stone upon another, that shall not be thrown down."
+  },
+  "Matt 4:13": {
+   "reference": "Matthew 4:13",
+   "verse_count": 1,
+   "first_verse": "And leaving Nazareth, he came and dwelt in Capernaum, which is upon the sea coast, in the borders of Zabulon and Nephthalim:.",
+   "text_head": "And leaving Nazareth, he came and dwelt in Capernaum, which is upon the sea coast, in the borders of Zabulon and Nephthalim:"
+  },
+  "Neh 1:3": {
+   "reference": "Nehemiah 1:3",
+   "verse_count": 1,
+   "first_verse": "And they said unto me, The remnant that are left of the captivity there in the province are in great affliction and reproach: the wall of Jerusalem also is broken down, and the gates thereof are burned with fire.",
+   "text_head": "And they said unto me, The remnant that are left of the captivity there in the province are in great affliction and reproach: the wall of Jerusalem also is broken down, and the gat"
+  },
+  "Neh 2:5": {
+   "reference": "Nehemiah 2:5",
+   "verse_count": 1,
+   "first_verse": "And I said unto the king, If it please the king, and if thy servant have found favour in thy sight, that thou wouldest send me unto Judah, unto the city of my fathers’ sepulchres, that I may build it.",
+   "text_head": "And I said unto the king, If it please the king, and if thy servant have found favour in thy sight, that thou wouldest send me unto Judah, unto the city of my fathers’ sepulchres, "
+  },
+  "Neh 6:15": {
+   "reference": "Nehemiah 6:15",
+   "verse_count": 1,
+   "first_verse": "So the wall was finished in the twenty and fifth day of the month Elul, in fifty and two days.",
+   "text_head": "So the wall was finished in the twenty and fifth day of the month Elul, in fifty and two days."
+  },
+  "Neh 8:1-3": {
+   "reference": "Nehemiah 8:1-3",
+   "verse_count": 3,
+   "first_verse": "And all the people gathered themselves together as one man into the street that was before the water gate; and they spake unto Ezra the scribe to bring the book of the law of Moses, which the LORD had commanded to Israel.",
+   "text_head": "And all the people gathered themselves together as one man into the street that was before the water gate; and they spake unto Ezra the scribe to bring the book of the law of Moses"
+  },
+  "Num 13:26": {
+   "reference": "Numbers 13:26",
+   "verse_count": 1,
+   "first_verse": "And they went and came to Moses, and to Aaron, and to all the congregation of the children of Israel, unto the wilderness of Paran, to Kadesh; and brought back word unto them, and unto all the congregation, and shewed them the fruit of the land.",
+   "text_head": "And they went and came to Moses, and to Aaron, and to all the congregation of the children of Israel, unto the wilderness of Paran, to Kadesh; and brought back word unto them, and "
+  },
+  "Num 14:33-34": {
+   "reference": "Numbers 14:33-34",
+   "verse_count": 2,
+   "first_verse": "And your children shall wander in the wilderness forty years, and bear your whoredoms, until your carcases be wasted in the wilderness.",
+   "text_head": "And your children shall wander in the wilderness forty years, and bear your whoredoms, until your carcases be wasted in the wilderness. After the number of the days in which ye sea"
+  },
+  "Rev 1:11": {
+   "reference": "Revelation 1:11",
+   "verse_count": 1,
+   "first_verse": "Saying, I am Alpha and Omega, the first and the last: and, What thou seest, write in a book, and send it  unto the seven churches which are in Asia; unto Ephesus, and unto Smyrna, and unto Pergamos, and unto Thyatira, and unto Sardis, and unto Philadelphia, and unto Laodicea.",
+   "text_head": "Saying, I am Alpha and Omega, the first and the last: and, What thou seest, write in a book, and send it  unto the seven churches which are in Asia; unto Ephesus, and unto Smyrna, "
+  },
+  "Rev 1:9": {
+   "reference": "Revelation 1:9",
+   "verse_count": 1,
+   "first_verse": "I John, who also am your brother, and companion in tribulation, and in the kingdom and patience of Jesus Christ, was in the isle that is called Patmos, for the word of God, and for the testimony of Jesus Christ.",
+   "text_head": "I John, who also am your brother, and companion in tribulation, and in the kingdom and patience of Jesus Christ, was in the isle that is called Patmos, for the word of God, and for"
+  },
+  "Rev 2:1-7": {
+   "reference": "Revelation 2:1-7",
+   "verse_count": 7,
+   "first_verse": "Unto the angel of the church of Ephesus write; These things saith he that holdeth the seven stars in his right hand, who walketh in the midst of the seven golden candlesticks; I know thy works, and thy labour, and thy patience, and how thou canst not bear them which are evil: and thou hast tried them which say they are apostles, and are not, and hast found them liars: And hast borne, and hast patience, and for my name’s sake hast laboured, and hast not fainted.",
+   "text_head": "Unto the angel of the church of Ephesus write; These things saith he that holdeth the seven stars in his right hand, who walketh in the midst of the seven golden candlesticks; I kn"
+  },
+  "Rev 2:18-29": {
+   "reference": "Revelation 2:18-29",
+   "verse_count": 12,
+   "first_verse": "And unto the angel of the church in Thyatira write; These things saith the Son of God, who hath his eyes like unto a flame of fire, and his feet are like fine brass; I know thy works, and charity, and service, and faith, and thy patience, and thy works; and the last to be more than the first.",
+   "text_head": "And unto the angel of the church in Thyatira write; These things saith the Son of God, who hath his eyes like unto a flame of fire, and his feet are like fine brass; I know thy wor"
+  },
+  "Rev 2:8-17": {
+   "reference": "Revelation 2:8-17",
+   "verse_count": 10,
+   "first_verse": "And unto the angel of the church in Smyrna write; These things saith the first and the last, which was dead, and is alive; I know thy works, and tribulation, and poverty, (but thou art rich) and I know the blasphemy of them which say they are Jews, and are not, but are the synagogue of Satan.",
+   "text_head": "And unto the angel of the church in Smyrna write; These things saith the first and the last, which was dead, and is alive; I know thy works, and tribulation, and poverty, (but thou"
+  },
+  "Rev 3:1-6": {
+   "reference": "Revelation 3:1-6",
+   "verse_count": 6,
+   "first_verse": "And unto the angel of the church in Sardis write; These things saith he that hath the seven Spirits of God, and the seven stars; I know thy works, that thou hast a name that thou livest, and art dead.",
+   "text_head": "And unto the angel of the church in Sardis write; These things saith he that hath the seven Spirits of God, and the seven stars; I know thy works, that thou hast a name that thou l"
+  },
+  "Rev 3:7-22": {
+   "reference": "Revelation 3:7-22",
+   "verse_count": 16,
+   "first_verse": "And to the angel of the church in Philadelphia write; These things saith he that is holy, he that is true, he that hath the key of David, he that openeth, and no man shutteth; and shutteth, and no man openeth; I know thy works: behold, I have set before thee an open door, and no man can shut it: for thou hast a little strength, and hast kept my word, and hast not denied my name.",
+   "text_head": "And to the angel of the church in Philadelphia write; These things saith he that is holy, he that is true, he that hath the key of David, he that openeth, and no man shutteth; and "
+  }
+ }
+}

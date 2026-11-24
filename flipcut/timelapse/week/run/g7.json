@@ -1,0 +1,141 @@
+{
+ "key": "g7",
+ "title": "Yugoslavia 1991–2006",
+ "file": "fx_week_g7_yugoslavia",
+ "total": 49.54,
+ "acts": [
+  {
+   "i": 0,
+   "year": 1991,
+   "sub": null,
+   "kicker": "SIX REPUBLICS",
+   "cap": "The most complicated state in Europe",
+   "src": "BORDERS: CShapes 2.0 (1991) · NATURAL EARTH 10M",
+   "t0": 0.0,
+   "t1": 5.79
+  },
+  {
+   "i": 1,
+   "year": 1991,
+   "sub": null,
+   "kicker": "SLOVENIA · MACEDONIA",
+   "cap": "Ten days of war, then gone",
+   "src": "BORDERS: CShapes 2.0 (1991) · NATURAL EARTH 10M",
+   "t0": 8.79,
+   "t1": 15.45
+  },
+  {
+   "i": 2,
+   "year": 1992,
+   "sub": null,
+   "kicker": "CROATIA",
+   "cap": "Four years of war",
+   "src": "BORDERS: CShapes 2.0 (1992) · NATURAL EARTH 10M",
+   "t0": 18.45,
+   "t1": 23.65
+  },
+  {
+   "i": 3,
+   "year": 1992,
+   "sub": "APR",
+   "kicker": "BOSNIA",
+   "cap": "Only Serbia and Montenegro are left",
+   "src": "BORDERS: CShapes 2.0 (1992) · NATURAL EARTH 10M",
+   "t0": 26.65,
+   "t1": 32.33
+  },
+  {
+   "i": 4,
+   "year": 1995,
+   "sub": null,
+   "kicker": "DAYTON",
+   "cap": "The lines barely move",
+   "src": "BORDERS: CShapes 2.0 (1995) · NATURAL EARTH 10M",
+   "t0": 34.93,
+   "t1": 40.13
+  },
+  {
+   "i": 5,
+   "year": 2006,
+   "sub": null,
+   "kicker": "MONTENEGRO",
+   "cap": "Six countries where there was one",
+   "src": "BORDERS: CShapes 2.0 (2006) · NATURAL EARTH 10M",
+   "t0": 43.13,
+   "t1": 49.54
+  }
+ ],
+ "trans": [
+  {
+   "t0": 5.79,
+   "t1": 8.79,
+   "a": 0,
+   "b": 1,
+   "kind": "west",
+   "a_year": 1991,
+   "b_year": 1991,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 15.45,
+   "t1": 18.45,
+   "a": 1,
+   "b": 2,
+   "kind": "south",
+   "a_year": 1991,
+   "b_year": 1992,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 23.65,
+   "t1": 26.65,
+   "a": 2,
+   "b": 3,
+   "kind": "north",
+   "a_year": 1992,
+   "b_year": 1992,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 32.33,
+   "t1": 34.93,
+   "a": 3,
+   "b": 4,
+   "kind": "cut",
+   "a_year": 1992,
+   "b_year": 1995,
+   "p_max": 1.62,
+   "band": 0.55
+  },
+  {
+   "t0": 40.13,
+   "t1": 43.13,
+   "a": 4,
+   "b": 5,
+   "kind": "south",
+   "a_year": 1995,
+   "b_year": 2006,
+   "p_max": 1.62,
+   "band": 0.55
+  }
+ ],
+ "lines": [
+  "Six republics, one country: Yugoslavia is the most complicated state in Europe.",
+  "In June 1991 Slovenia fights for ten days and leaves. Macedonia follows in September.",
+  "Croatia goes next, and the war that follows lasts four years.",
+  "In April 1992 Bosnia votes, and only Serbia and Montenegro are left.",
+  "Dayton stops the fighting in nineteen ninety-five. The lines barely move.",
+  "In two thousand six Montenegro leaves too. One country from 1918 becomes six."
+ ],
+ "durs": [
+  4.74,
+  5.605,
+  3.008,
+  4.633,
+  3.643,
+  5.361
+ ]
+}
