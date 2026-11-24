@@ -1,0 +1,249 @@
+{
+  "id": "chile_argentina",
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "duration": 20.3,
+  "seed": 7,
+  "texture": "assets/gibs_BlueMarble_ShadedRelief_Bathymetry.jpg",
+  "texture_width": 8192,
+  "detail_patch": {
+    "path": "assets/gibs_detail_chile.jpg",
+    "width": 2860,
+    "bbox": [
+      -82,
+      -52,
+      -56,
+      -16
+    ],
+    "blend": 1.2
+  },
+  "countries_file": "assets/ne_10m_countries.geojson",
+  "countries_borders_file": "assets/ne_10m_boundary_lines_land.geojson",
+  "mask_size": [
+    4096,
+    2048
+  ],
+  "exposure": 1.12,
+  "gamma": 0.95,
+  "saturation": 1.08,
+  "atmosphere": 1.0,
+  "vignette": 0.42,
+  "sun": [
+    -16,
+    -40
+  ],
+  "camera": {
+    "fov": 36,
+    "keys": [
+      {
+        "t": 0.0,
+        "lat": 14,
+        "lon": -8,
+        "dist": 5.9,
+        "fov": 36,
+        "ease": "smooth"
+      },
+      {
+        "t": 1.3,
+        "lat": 10,
+        "lon": -26,
+        "dist": 5.7,
+        "fov": 36,
+        "ease": "in_out_cubic"
+      },
+      {
+        "t": 4.4,
+        "lat": -10,
+        "lon": -55,
+        "dist": 4.3,
+        "fov": 36,
+        "ease": "in_cubic"
+      },
+      {
+        "t": 6.3,
+        "lat": -20,
+        "lon": -65,
+        "dist": 3.45,
+        "fov": 36,
+        "ease": "in_out_quint"
+      },
+      {
+        "t": 8.3,
+        "lat": -24.5,
+        "lon": -68.6,
+        "dist": 2.66,
+        "fov": 36,
+        "ease": "out_cubic"
+      },
+      {
+        "t": 10.0,
+        "lat": -25.6,
+        "lon": -69.0,
+        "dist": 2.62,
+        "fov": 36,
+        "ease": "linear"
+      },
+      {
+        "t": 13.7,
+        "lat": -26.6,
+        "lon": -69.4,
+        "dist": 2.58,
+        "fov": 36,
+        "ease": "in_out_cubic"
+      },
+      {
+        "t": 15.9,
+        "lat": -33.9,
+        "lon": -70.5,
+        "dist": 1.8,
+        "fov": 36,
+        "ease": "linear"
+      },
+      {
+        "t": 20.3,
+        "lat": -34.9,
+        "lon": -70.2,
+        "dist": 1.72,
+        "fov": 36,
+        "ease": "linear"
+      }
+    ]
+  },
+  "detail_below_dist": 2.3,
+  "fills": [
+    {
+      "a3": "CHL",
+      "color": [
+        0.12,
+        0.72,
+        0.95
+      ],
+      "strength": 0.26
+    },
+    {
+      "a3": "ARG",
+      "color": [
+        1.0,
+        0.72,
+        0.34
+      ],
+      "strength": 0.18
+    }
+  ],
+  "border": {
+    "a3": [
+      "CHL",
+      "ARG"
+    ],
+    "color": [
+      0.62,
+      0.95,
+      1.0
+    ],
+    "core_width": 3.6,
+    "glow": 1.18,
+    "chain_tol": 0.6,
+    "gap_deg": 0.8
+  },
+  "beats": {
+    "fade_in": 0.9,
+    "arrival": 8.3,
+    "fills": 8.9,
+    "draw": 8.55,
+    "draw_dur": 2.9,
+    "labels": 10.55,
+    "outro": 17.0,
+    "fade_out": 0.75
+  },
+  "labels_out": 13.3,
+  "title": {
+    "text": "CHILE × ARGENTINA",
+    "sub": "5,308 km",
+    "size": 70,
+    "sub_size": 46,
+    "t0": 1.0,
+    "t1": 5.4,
+    "y": 0.135
+  },
+  "labels": [
+    {
+      "text": "CHILE",
+      "lat": -38.0,
+      "lon": -71.8,
+      "size": 34
+    },
+    {
+      "text": "ARGENTINA",
+      "lat": -33.2,
+      "lon": -64.2,
+      "size": 34
+    }
+  ],
+  "cards": [
+    {
+      "title": "국경 길이",
+      "value": "5,308 km",
+      "lat": -30.5,
+      "lon": -69.9,
+      "accent": [
+        0.45,
+        0.92,
+        1.0
+      ],
+      "t": 10.9,
+      "out": 14.0,
+      "dx": -470,
+      "dy": -250
+    },
+    {
+      "title": "칠레 평균 폭",
+      "value": "177 km",
+      "box": [
+        0.06,
+        0.245
+      ],
+      "accent": [
+        1.0,
+        0.72,
+        0.32
+      ],
+      "t": 16.4,
+      "anchor": "lt"
+    }
+  ],
+  "subtitle_size": 50,
+  "subtitle_y": 0.855,
+  "narration": {
+    "voice": "ko-KR-InJoonNeural",
+    "rate": "+12%",
+    "speech_gain": 1.0,
+    "bed_gain": 0.45,
+    "text": "칠레와 아르헨티나는 오천삼백팔 킬로미터의 국경을 공유합니다. 세계에서 세 번째로 긴 국경이죠. 그런데 칠레는 길이 사천삼백 킬로미터에, 평균 폭은 백칠십칠 킬로미터뿐입니다. 국경이 안데스 산맥의 능선을 그대로 따라 그어졌기 때문입니다.",
+    "lines": [
+      {
+        "tts": "칠레와 아르헨티나는 오천삼백팔 킬로미터의 국경을 공유합니다.",
+        "subtitle": "칠레와 아르헨티나는\n5,308 km의 국경을 공유합니다"
+      },
+      {
+        "tts": "세계에서 세 번째로 긴 국경이죠.",
+        "subtitle": "세계에서 세 번째로 긴 국경"
+      },
+      {
+        "tts": "그런데 칠레는 길이 사천삼백 킬로미터에, 평균 폭은 백칠십칠 킬로미터뿐입니다.",
+        "subtitle": "칠레 길이 4,300 km,\n평균 폭은 177 km"
+      },
+      {
+        "tts": "국경이 안데스 산맥의 능선을 그대로 따라 그어졌기 때문입니다.",
+        "subtitle": "국경은 안데스 산맥 능선을\n그대로 따라 그어졌습니다"
+      }
+    ]
+  },
+  "fill_fade_dist": 2.45,
+  "blur_window": [
+    3.6,
+    8.6
+  ]
+}
