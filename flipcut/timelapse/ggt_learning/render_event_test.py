@@ -84,20 +84,48 @@ async def _synth_line(text: str, out_mp3: Path, voice: str, rate: str) -> list[d
     return words
 
 
-def synthesize_narration(lines: list[str], tmp_dir: Path, voice: str = "en-US-BrianNeural", rate: str = "+4%") -> list[dict]:
+def parse_tts_rate_pct(rate: str) -> float:
+    s = rate.strip().rstrip("%")
+    val = float(s)
+    if val < 0.0:
+        raise ValueError(f"Negative TTS rate ({rate}) is forbidden by GGT audio pace rules (min 0%).")
+    return val
+
+
+def synthesize_narration(lines: list[str], tmp_dir: Path, voice: str = "en-US-BrianNeural", rate: str = "+16%") -> list[dict]:
+    parse_tts_rate_pct(rate)
+
     async def run_all():
         res = []
         for idx, txt in enumerate(lines):
             mp3 = tmp_dir / f"line_{idx}.mp3"
+            wav_trim = tmp_dir / f"line_{idx}_trim.wav"
             words = await _synth_line(txt, mp3, voice, rate)
-            # Probe exact audio duration via ffprobe
-            dur = float(
+            raw_dur = float(
                 subprocess.check_output(
                     ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(mp3)],
                     text=True,
                 ).strip()
             )
-            res.append({"text": txt, "mp3": str(mp3), "dur": dur, "words": words})
+            if words:
+                t_trim0 = max(0.0, words[0]["t0"] - 0.025)
+                t_trim1 = min(raw_dur, words[-1]["t0"] + words[-1]["dur"] + 0.035)
+            else:
+                t_trim0, t_trim1 = 0.0, raw_dur
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-nostdin", "-v", "error",
+                    "-ss", f"{t_trim0:.4f}", "-to", f"{t_trim1:.4f}",
+                    "-i", str(mp3), "-ac", "1", "-ar", "48000", str(wav_trim),
+                ],
+                check=True,
+            )
+            dur = max(0.1, t_trim1 - t_trim0)
+            shifted = [
+                {"text": w["text"], "t0": max(0.0, w["t0"] - t_trim0), "dur": w["dur"]}
+                for w in words
+            ]
+            res.append({"text": txt, "mp3": str(wav_trim), "raw_mp3": str(mp3), "dur": dur, "words": shifted})
         return res
 
     return asyncio.run(run_all())
@@ -244,6 +272,9 @@ def draw_stroked_text(
         y = float(xy[1]) - (bb[1] + bb[3]) / 2.0
     elif anchor == "lt":
         x, y = float(xy[0]) - bb[0], float(xy[1]) - bb[1]
+    elif anchor == "ls":
+        # Shared typographic baseline (xy[1] is baseline y; textbbox (0,0) places baseline at y=0)
+        x, y = float(xy[0]) - bb[0], float(xy[1])
     else:
         x, y = float(xy[0]), float(xy[1])
 
@@ -307,12 +338,14 @@ def draw_ggt_captions(ov: Image.Image, words: list[dict], t_local: float, f_cap)
     spaces = 14
     widths = [dummy.textlength(w["text"], font=f_cap) for w in active_chunk]
     total_w = sum(widths) + spaces * (len(active_chunk) - 1)
+    # Fixed shared baseline keeps all words & lines rock-solid (0px Y jitter)
+    asc, _ = f_cap.getmetrics()
+    y_baseline = float(CAPTION_CENTER_Y) + asc * 0.42
     x = (W - total_w) * 0.5
-    y = CAPTION_CENTER_Y - 26
     for w, ww in zip(active_chunk, widths):
         is_active = w["t0"] <= t_local <= (w["t0"] + w["dur"] + 0.14)
         col = YELLOW if is_active else WHITE
-        draw_stroked_text(ov, (x, y), w["text"], f_cap, fill=col, stroke_px=3, shadow_r=5, shadow_off=(2, 3), anchor="lt")
+        draw_stroked_text(ov, (x, y_baseline), w["text"], f_cap, fill=col, stroke_px=3, shadow_r=5, shadow_off=(2, 3), anchor="ls")
         x += ww + spaces
 
 
@@ -346,9 +379,9 @@ def main():
     args.out_mp4.parent.mkdir(parents=True, exist_ok=True)
     args.work_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Preprocess DEM hillshade + Chaikin-smoothed borders covering Red Sea / Suez / East Med / Horn of Africa
+    # 1. Preprocess DEM hillshade + Chaikin-smoothed borders covering Red Sea / Suez / East Med / Southern Africa
     dem_dir = args.work_dir / "dem_plate"
-    plate_name = "redsea_africa_dem_z6"
+    plate_name = "redsea_africa_dem_z6_v3"
     plate_meta_path = dem_dir / f"{plate_name}.json"
     if not plate_meta_path.is_file():
         print("[1/5] Baking Terrarium DEM hillshade + Chaikin 2x AA borders (z=6)...", flush=True)
@@ -357,7 +390,7 @@ def main():
                 sys.executable,
                 str(HERE / "prep_terrain_borders.py"),
                 "--name", plate_name,
-                "--bbox", "12.0", "-14.0", "58.0", "39.0",
+                "--bbox", "2.0", "-23.0", "62.0", "58.0",
                 "--z", "6",
                 "--palette", "modern_geo",
                 "--simplify-px", "0.6",
@@ -382,18 +415,38 @@ def main():
         "By 2024, canal traffic plunged fifty percent to 13,213 ships.",
         "Cargo rerouted around Africa, adding 7,600 kilometers.",
     ]
-    line_infos = synthesize_narration(lines, args.work_dir, voice="en-US-BrianNeural", rate="+4%")
+    tts_voice = "en-US-BrianNeural"
+    tts_rate = "+16%"
+    tts_rate_pct = parse_tts_rate_pct(tts_rate)
+    line_infos = synthesize_narration(lines, args.work_dir, voice=tts_voice, rate=tts_rate)
 
-    # Build beat timestamps directly from each narration's actual spoken duration + readability hold
-    gap_after = [1.05, 1.00, 1.15, 1.10]  # includes readability hold when key stat badge lands
+    # Tight GGT-calibrated inter-beat pauses (~0.28s median, p90 <= 0.66s) while camera holds 0.78-0.88s across sentence tail + pause
+    gap_after = [0.28, 0.28, 0.30, 0.32]
     beat_starts = []
     beat_ends = []
-    t_cur = 0.25
+    t_cur = 0.08
     for idx, info in enumerate(line_infos):
         beat_starts.append(t_cur)
         t_cur += info["dur"] + gap_after[idx]
         beat_ends.append(t_cur)
     total_dur = beat_ends[-1]
+
+    # Save narration word metadata for audio pace QC
+    abs_words = []
+    for bs, info in zip(beat_starts, line_infos):
+        for w in info["words"]:
+            abs_words.append({"text": w["text"], "t0": round(bs + w["t0"], 4), "dur": round(w["dur"], 4)})
+    narr_meta = {
+        "voice": tts_voice,
+        "tts_rate": tts_rate,
+        "tts_rate_pct": tts_rate_pct,
+        "total_dur_s": round(total_dur, 4),
+        "lines": lines,
+        "beat_starts": [round(x, 4) for x in beat_starts],
+        "beat_ends": [round(x, 4) for x in beat_ends],
+        "words": abs_words,
+    }
+    args.out_mp4.with_suffix(".narration_meta.json").write_text(json.dumps(narr_meta, indent=2), encoding="utf-8")
 
     # 3. Build event-bound camera spec & validate against geoglobetales_presets.json bounds
     print(f"[3/5] Planning & validating event-bound camera ({total_dur:.2f}s)...", flush=True)
@@ -401,10 +454,10 @@ def main():
     detour_wps = [[32.55, 30.00], [31.5, 31.3], [33.0, 28.0]]  # cape arc drawn separately in Beat 4
     cape_arc_wps = [[43.33, 12.58], [48.0, 12.0], [51.5, 8.5], [49.0, 3.0], [43.5, -2.0]]
 
-    t_b1_hold = beat_ends[0] - 1.05
-    t_b2_hold = beat_ends[1] - 0.95
-    t_b3_hold = beat_ends[2] - 1.10
-    t_b4_hold = beat_ends[3] - 0.95
+    t_b1_hold = beat_ends[0] - 0.85
+    t_b2_hold = beat_ends[1] - 0.80
+    t_b3_hold = beat_ends[2] - 0.85
+    t_b4_hold = beat_ends[3] - 0.80
 
     scene_spec = {
         "episode_id": "01_red_sea_suez_crisis_test",
@@ -415,7 +468,7 @@ def main():
                 "t_start": 0.0,
                 "t_end": beat_ends[0],
                 "focus_bbox": [22.0, 18.0, 42.0, 35.0],
-                "start_pad_frac": 1.65,
+                "start_pad_frac": 1.25,
                 "labels": [
                     {"text": "EGYPT", "y_frac": 0.42},
                     {"text": "SUEZ CANAL", "y_frac": 0.30},
@@ -424,7 +477,7 @@ def main():
                 "events": [
                     {"type": "territory_focus", "t": 0.0, "t_arrive": t_b1_hold * 0.55, "bbox": [25.0, 22.0, 36.5, 32.0], "pad_frac": 0.35},
                     {"type": "chokepoint_focus", "t": t_b1_hold * 0.55, "t_arrive": t_b1_hold, "bbox": [30.8, 28.4, 34.4, 31.6], "pad_frac": 0.30, "min_span_deg": 6.8},
-                    {"type": "number_label", "t_appear": t_b1_hold, "hold_for_read_s": 0.90, "text": "26,434 SHIPS"},
+                    {"type": "number_label", "t_appear": t_b1_hold, "hold_for_read_s": 0.85, "text": "26,434 SHIPS"},
                 ],
             },
             {
@@ -440,7 +493,7 @@ def main():
                 ],
                 "events": [
                     {"type": "route_follow", "t0": beat_ends[0], "t1": t_b2_hold, "waypoints": red_sea_wps, "span_deg_start": 10.5, "span_deg_end": 12.2},
-                    {"type": "number_label", "t_appear": t_b2_hold, "hold_for_read_s": 0.85, "text": "12% TRADE"},
+                    {"type": "number_label", "t_appear": t_b2_hold, "hold_for_read_s": 0.80, "text": "12% TRADE"},
                 ],
             },
             {
@@ -453,7 +506,7 @@ def main():
                 ],
                 "events": [
                     {"type": "chokepoint_focus", "t": beat_ends[1], "t_arrive": t_b3_hold, "bbox": [30.2, 25.5, 36.8, 31.5], "pad_frac": 0.32, "min_span_deg": 8.6},
-                    {"type": "number_label", "t_appear": t_b3_hold, "hold_for_read_s": 0.95, "text": "13,213 SHIPS"},
+                    {"type": "number_label", "t_appear": t_b3_hold, "hold_for_read_s": 0.85, "text": "13,213 SHIPS"},
                 ],
             },
             {
@@ -467,7 +520,7 @@ def main():
                 ],
                 "events": [
                     {"type": "route_follow", "t0": beat_ends[2], "t1": t_b4_hold, "waypoints": [[34.0, 26.0], [41.5, 16.0], [45.0, 10.0], [42.0, 12.0]], "span_deg_start": 13.5, "span_deg_end": 28.0},
-                    {"type": "number_label", "t_appear": t_b4_hold, "hold_for_read_s": 0.85, "text": "+7,600 KM"},
+                    {"type": "number_label", "t_appear": t_b4_hold, "hold_for_read_s": 0.80, "text": "+7,600 km"},
                 ],
             },
         ],
@@ -488,13 +541,13 @@ def main():
     print("[4/5] Mixing voice + event SFX (no BGM bed)...", flush=True)
     sfx_events = [
         (0.05, "whoosh"),
-        (beat_ends[0] - 1.05, "thud"),
-        (beat_ends[0] + 0.10, "whoosh"),
-        (beat_ends[1] - 0.95, "thud"),
+        (t_b1_hold, "thud"),
+        (beat_ends[0] + 0.06, "whoosh"),
+        (t_b2_hold, "thud"),
         (beat_ends[1] + 0.05, "whoosh"),
-        (beat_ends[2] - 1.10, "thud"),
+        (t_b3_hold, "thud"),
         (beat_ends[2] + 0.05, "whoosh"),
-        (beat_ends[3] - 0.95, "tick_pop"),
+        (t_b4_hold, "tick_pop"),
     ]
     audio_wav = args.work_dir / "audio_mix.wav"
     build_audio_track(line_infos, beat_starts, sfx_events, total_dur, args.work_dir, audio_wav)
@@ -514,10 +567,10 @@ def main():
     yv, xv = np.mgrid[0:H, 0:W].astype(np.float32)
     dx = (xv - W * 0.5) / (W * 0.5)
     dy = (yv - H * 0.42) / (H * 0.58)
-    vig = np.clip(1.0 - 0.34 * np.clip(dx * dx + dy * dy - 0.35, 0.0, 2.0), 0.58, 1.0)[..., None]
+    vig = np.clip(1.0 - 0.28 * np.clip(dx * dx + dy * dy - 0.42, 0.0, 2.0), 0.68, 1.0)[..., None]
 
-    f_num = load_font(90, family="anton")          # cap 79px = 4.11%H (15TH CENTURY 4.17%H / audit 4.1%H)
-    f_unit = load_font(70, family="anton")         # cap 61px = 3.18%H (60 mi 3.12%H)
+    f_num = load_font(86, family="anton")          # cap 76px = 3.96%H (GGT measured 3.70-4.17%H)
+    f_unit = load_font(64, family="anton")         # cap 56px = 2.92%H (GGT measured 2.81-3.12%H)
     f_lbl = load_font(50, bold=True, family="inter")  # cap 37px = 1.93%H (Hull, England)
     f_cap = load_font(64, bold=True, family="inter")  # cap 47px = 2.45%H, font 3.36%H audit
 
@@ -543,11 +596,11 @@ def main():
         plate_egypt = cv2.addWeighted(plate_bgr, 0.72, ov_e, 0.28, 0.0)
 
     wp = plate_meta["wp"]
-    t_b1_badge = beat_ends[0] - 1.05
-    t_b2_draw0, t_b2_draw1 = beat_ends[0], beat_ends[1] - 0.95
-    t_b2_badge = beat_ends[1] - 0.95
-    t_b3_badge = beat_ends[2] - 1.10
-    t_b4_badge = beat_ends[3] - 0.95
+    t_b1_badge = t_b1_hold
+    t_b2_draw0, t_b2_draw1 = beat_ends[0], t_b2_hold
+    t_b2_badge = t_b2_hold
+    t_b3_badge = t_b3_hold
+    t_b4_badge = t_b4_hold
 
     for fi in range(n_frames):
         t = fi / FPS
@@ -563,8 +616,7 @@ def main():
         frame_bgr = cv2.warpAffine(
             src_plate, M, (W, H),
             flags=cv2.INTER_LINEAR,
-            borderMode=cv2.BORDER_CONSTANT,
-            borderValue=(14, 48, 66),
+            borderMode=cv2.BORDER_REPLICATE,
         )
         # Apply subtle dark vignette & rich contrast grade (modern_geo)
         frame_bgr = np.clip(frame_bgr.astype(np.float32) * vig, 0, 255).astype(np.uint8)
@@ -584,7 +636,7 @@ def main():
             rx, ry = cam_to_screen_xy(38.0, 21.0, cam_lon, cam_lat, span_lon_deg, plate_meta)
             draw_map_label(ov, rx + 70, ry, "RED SEA", f_lbl)
             bx, by = cam_to_screen_xy(43.33, 12.58, cam_lon, cam_lat, span_lon_deg, plate_meta)
-            draw_map_label(ov, bx - 90, by + 35, "BAB EL-MANDEB", f_lbl)
+            draw_map_label(ov, bx - 95, by + 64, "BAB EL-MANDEB", f_lbl)
         elif t < beat_ends[2]:
             sx, sy = cam_to_screen_xy(32.55, 30.00, cam_lon, cam_lat, span_lon_deg, plate_meta)
             draw_map_label(ov, sx, sy - 42, "SUEZ CANAL", f_lbl)
@@ -617,12 +669,12 @@ def main():
         if beat_ends[0] <= t < beat_ends[1] and t >= t_b2_badge:
             bx, by = cam_to_screen_xy(43.33, 12.58, cam_lon, cam_lat, span_lon_deg, plate_meta)
             d.ellipse((bx - 24, by - 24, bx + 24, by + 24), outline=(228, 68, 52, 245), width=5)
-            draw_map_number(ov, bx - 40, by - 100, "12%", "GLOBAL TRADE", fill_primary=YELLOW, f_num=f_num, f_unit=f_unit)
+            draw_map_number(ov, bx - 40, by - 120, "12%", "GLOBAL TRADE", fill_primary=YELLOW, f_num=f_num, f_unit=f_unit)
 
         # Beat 3: -50% -> 13,213 SHIPS hold badge
         if beat_ends[1] <= t < beat_ends[2] and t >= t_b3_badge:
             cx_sc, cy_sc = cam_to_screen_xy(34.5, 26.5, cam_lon, cam_lat, span_lon_deg, plate_meta)
-            draw_map_number(ov, cx_sc, cy_sc, "13,213", "SHIPS  -50%", fill_primary=YELLOW, f_num=f_num, f_unit=f_unit)
+            draw_map_number(ov, cx_sc, cy_sc, "-50%", "13,213 SHIPS", fill_primary=YELLOW, f_num=f_num, f_unit=f_unit)
 
         # Beat 4: Cape detour dashed route + +7,600 KM badge
         if t >= beat_ends[2]:
@@ -636,12 +688,12 @@ def main():
                 draw_ship_icon(d, c_pts[-1][0], c_pts[-1][1], ang, size=17.0)
             if t >= t_b4_badge:
                 bx, by = cam_to_screen_xy(42.0, 12.0, cam_lon, cam_lat, span_lon_deg, plate_meta)
-                draw_map_number(ov, bx, by, "+7,600 KM", "DETOUR", fill_primary=YELLOW, f_num=f_num, f_unit=f_unit)
+                draw_map_number(ov, bx, by, "+7,600 km", "4,722 mi", fill_primary=YELLOW, f_num=f_num, f_unit=f_unit)
 
         # Bottom captions (visible from t=0.0s, centered at 71.4% H)
         active_bi = 0
         for bi, bs in enumerate(beat_starts):
-            if t >= bs - 0.25:
+            if t >= bs - 0.04:
                 active_bi = bi
         t_loc = max(0.0, t - beat_starts[active_bi])
         draw_ggt_captions(ov, line_infos[active_bi]["words"], t_loc, f_cap)

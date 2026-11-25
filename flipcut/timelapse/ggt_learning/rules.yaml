@@ -60,6 +60,30 @@ global_qc_bounds:
   sfx_onset_target_per_s_bounds: [1.22, 1.48]
   terrain_basemap_preprocess: dem_hillshade_plus_chaikin_borders
 
+audio_pace_qc:                            # measured from GGT refs: overall ~179.5-183.1 WPM, speaking ~195.8-208.6 WPM
+  forbid_negative_tts_rate: true          # strictly forbid slowdowns like -13%
+  min_tts_rate_pct: 0.0
+  wpm_overall_bounds_pass: [170.0, 198.0]
+  wpm_overall_bounds_warn: [160.0, 212.0] # FAIL if <160 or >212
+  wpm_speaking_bounds_pass: [185.0, 222.0]
+  wpm_speaking_bounds_warn: [175.0, 235.0] # FAIL if <175 or >235
+  pause_median_s_pass: [0.15, 0.40]       # GGT measured ~0.24-0.32s
+  pause_median_s_warn: [0.10, 0.55]       # FAIL if <0.10 or >0.55
+  pause_p90_s_pass_max: 0.66              # GGT measured p90 cap 0.66s
+  pause_p90_s_warn_max: 0.85              # FAIL if >0.85s
+
+motion_strip_qc:                          # dense 0.4s frame-strip QC normalized to 1080x1920 px
+  sample_interval_s: 0.4
+  label_scale_pop_pct_warn: 12.0          # WARN if matched persistent label height jumps >=12%
+  label_scale_pop_pct_fail: 25.0          # FAIL if matched persistent label height jumps >=25%
+  subtitle_y_jitter_px_warn: 4.0          # WARN if caption top/center jitter range >4px (@1080p)
+  subtitle_y_jitter_px_fail: 8.0          # FAIL if caption top/center jitter range >8px (@1080p)
+  subtitle_crossfade_overlap_fail_frames: 1 # FAIL if >=1 frame has 2 caption lines visible simultaneously
+  shadow_offset_std_px_warn: 2.5          # WARN if shadow offset std across clusters >2.5px (@1080p)
+  shadow_offset_std_px_fail: 4.5          # FAIL if shadow offset std >4.5px (@1080p)
+  bottom_edge_dark_strip_warn_delta: 22.0 # WARN if bottom 6% luma drops >22 below 82-94% band
+  bottom_edge_dark_strip_fail_delta: 35.0 # FAIL if bottom 6% luma drops >35 (hard plate edge band)
+
 playlists:
   biblical:
     ggt_measured_n: 0
