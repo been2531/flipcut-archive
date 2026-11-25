@@ -1,0 +1,453 @@
+#!/usr/bin/env python3
+"""Event-Bound Camera Planner & QC Bounds Validator (no fixed timers/coords).
+
+Camera targets and timing are computed dynamically from each scene's asset events:
+  - territory_focus : compute target center + zoom span from polygon/bbox
+  - route_follow    : smoothly follow advancing arrow/route tip from t0..t1
+  - number_label    : hold camera ONLY when a key number/label appears so it can be read
+  - union_focus     : frame multiple emphasized geometries/waypoints simultaneously
+
+Presets from geoglobetales_presets.json supply ONLY:
+  (a) Easing curve shape (exp_out deceleration, k=0.75)
+  (b) QC bounds (each hold >= 0.5-1.0s, static ratio ~20% in [0.05, 0.39],
+      zoom speed p90 <= 74.56 %/s, max labels <= 4, top 14% clear).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+PRESETS_DEFAULT = Path(__file__).resolve().parent / "geoglobetales_presets.json"
+
+
+def lat_to_merc_y(lat: float) -> float:
+    r = math.radians(max(-85.0511, min(85.0511, lat)))
+    return (1.0 - math.log(math.tan(r) + 1.0 / math.cos(r)) / math.pi) / 2.0
+
+
+def merc_y_to_lat(my: float) -> float:
+    n = math.pi - 2.0 * math.pi * my
+    return math.degrees(math.atan(math.sinh(n)))
+
+
+def lon_to_merc_x(lon: float) -> float:
+    return (lon + 180.0) / 360.0
+
+
+def merc_x_to_lon(mx: float) -> float:
+    return mx * 360.0 - 180.0
+
+
+def exp_out(u: float, k: float = 0.75) -> float:
+    u = max(0.0, min(1.0, float(u)))
+    if k <= 1e-6:
+        return u
+    return (1.0 - math.exp(-k * u)) / (1.0 - math.exp(-k))
+
+
+def bbox_to_cam_state(
+    bbox: list[float],
+    aspect_wh: float = 1080.0 / 1920.0,
+    safe_y_band: tuple[float, float] = (0.14, 0.66),
+    pad_frac: float = 0.35,
+    min_span_mx: float = 0.015,
+) -> tuple[float, float, float]:
+    """Compute (frame_center_mx, frame_center_my, span_mx) placing bbox inside safe map band."""
+    lon0, lat0, lon1, lat1 = bbox
+    mx0, mx1 = lon_to_merc_x(min(lon0, lon1)), lon_to_merc_x(max(lon0, lon1))
+    my0, my1 = lat_to_merc_y(max(lat0, lat1)), lat_to_merc_y(min(lat0, lat1))  # my0=north (smaller), my1=south
+    bw = max(1e-5, mx1 - mx0)
+    bh = max(1e-5, my1 - my0)
+
+    safe_h_frac = max(0.25, safe_y_band[1] - safe_y_band[0])
+    safe_center_y = 0.5 * (safe_y_band[0] + safe_y_band[1])  # ~0.40 on 9:16 portrait
+
+    # Full frame height in Mercator units = span_mx / aspect_wh
+    # Require bw*(1+pad) <= span_mx  AND  bh*(1+pad) <= (span_mx / aspect_wh) * safe_h_frac
+    req_w = bw * (1.0 + pad_frac)
+    req_h_as_w = (bh * (1.0 + pad_frac)) * aspect_wh / safe_h_frac
+    span_mx = max(min_span_mx, req_w, req_h_as_w)
+    span_my = span_mx / aspect_wh
+
+    asset_cx = 0.5 * (mx0 + mx1)
+    asset_cy = 0.5 * (my0 + my1)
+    # Shift frame center south so asset_cy sits at safe_center_y (0.40 instead of 0.50)
+    frame_cy = asset_cy + (0.5 - safe_center_y) * span_my
+    return (asset_cx, frame_cy, span_mx)
+
+
+def lerp_cam(a: tuple[float, float, float], b: tuple[float, float, float], w: float) -> tuple[float, float, float]:
+    # Log-linear zoom interpolation keeps perceived zoom velocity smooth
+    s_a = math.log(max(1e-6, a[2]))
+    s_b = math.log(max(1e-6, b[2]))
+    span = math.exp(s_a + (s_b - s_a) * w)
+    cx = a[0] + (b[0] - a[0]) * w
+    cy = a[1] + (b[1] - a[1]) * w
+    return (cx, cy, span)
+
+
+def sample_polyline(waypoints: list[list[float]], u: float) -> tuple[float, float]:
+    """Return interpolated (lon, lat) at cumulative arc-length progress u in [0, 1]."""
+    u = max(0.0, min(1.0, float(u)))
+    pts = [np.array([lon_to_merc_x(p[0]), lat_to_merc_y(p[1])], dtype=np.float64) for p in waypoints]
+    if len(pts) == 1:
+        return (waypoints[0][0], waypoints[0][1])
+    segs = [float(np.linalg.norm(pts[i + 1] - pts[i])) for i in range(len(pts) - 1)]
+    tot = sum(segs) or 1e-9
+    target = u * tot
+    acc = 0.0
+    for i, sl in enumerate(segs):
+        if acc + sl >= target or i == len(segs) - 1:
+            lu = (target - acc) / max(sl, 1e-9)
+            p = pts[i] + (pts[i + 1] - pts[i]) * max(0.0, min(1.0, lu))
+            return (merc_x_to_lon(float(p[0])), merc_y_to_lat(float(p[1])))
+        acc += sl
+    return (waypoints[-1][0], waypoints[-1][1])
+
+
+@dataclass
+class Segment:
+    t0: float
+    t1: float
+    kind: str  # "transition", "route_follow", "hold_read"
+    state_a: tuple[float, float, float]
+    state_b: tuple[float, float, float]
+    waypoints: list[list[float]] | None = None
+    span_mx_start: float | None = None
+    span_mx_end: float | None = None
+    reason: str = ""
+
+
+class EventCameraPlan:
+    def __init__(self, segments: list[Segment], duration_s: float, easing_k: float = 0.75, safe_y_band=(0.14, 0.66), aspect_wh=1080.0 / 1920.0):
+        self.segments = segments
+        self.duration_s = duration_s
+        self.easing_k = easing_k
+        self.safe_y_band = safe_y_band
+        self.aspect_wh = aspect_wh
+
+    def evaluate(self, t: float) -> tuple[float, float, float, str]:
+        """Return (center_lon, center_lat, span_lon_deg, active_kind) at time t."""
+        t = max(0.0, min(self.duration_s, float(t)))
+        seg = self.segments[-1]
+        for s in self.segments:
+            if s.t0 <= t <= s.t1 + 1e-9:
+                seg = s
+                break
+        dt = max(1e-6, seg.t1 - seg.t0)
+        u = max(0.0, min(1.0, (t - seg.t0) / dt))
+
+        if seg.kind == "hold_read":
+            mx, my, span_mx = seg.state_a
+            return (merc_x_to_lon(mx), merc_y_to_lat(my), span_mx * 360.0, seg.kind)
+
+        if seg.kind == "route_follow" and seg.waypoints:
+            # Smoothly track advancing route tip using gentle front-loaded easing at ends
+            tip_u = 0.85 * u + 0.15 * exp_out(u, k=2.2)
+            lon_tip, lat_tip = sample_polyline(seg.waypoints, tip_u)
+            mx_tip, my_tip = lon_to_merc_x(lon_tip), lat_to_merc_y(lat_tip)
+            sa = math.log(max(1e-6, seg.span_mx_start or seg.state_a[2]))
+            sb = math.log(max(1e-6, seg.span_mx_end or seg.state_b[2]))
+            span_mx = math.exp(sa + (sb - sa) * exp_out(u, k=self.easing_k))
+            span_my = span_mx / self.aspect_wh
+            safe_center_y = 0.5 * (self.safe_y_band[0] + self.safe_y_band[1])
+            frame_cy = my_tip + (0.5 - safe_center_y) * span_my
+            return (merc_x_to_lon(mx_tip), merc_y_to_lat(frame_cy), span_mx * 360.0, seg.kind)
+
+        w = exp_out(u, k=self.easing_k)
+        mx, my, span_mx = lerp_cam(seg.state_a, seg.state_b, w)
+        return (merc_x_to_lon(mx), merc_y_to_lat(my), span_mx * 360.0, seg.kind)
+
+
+def build_event_camera_plan(scene_spec: dict[str, Any], presets: dict[str, Any]) -> EventCameraPlan:
+    cam_pol = presets.get("camera_policy", {})
+    easing_k = float((cam_pol.get("easing_curve_shape") or {}).get("k", 0.75))
+    bounds = cam_pol.get("qc_bounds", {})
+    hold_min = float(bounds.get("hold_min_s", 0.5))
+    hold_max = float(bounds.get("hold_max_s", 2.5))
+
+    beats = scene_spec["beats"]
+    total_dur = max(float(b["t_end"]) for b in beats)
+    segments: list[Segment] = []
+
+    # Initial state: slightly zoomed-out context around first beat's primary asset
+    first_beat = beats[0]
+    first_bbox = first_beat.get("focus_bbox") or first_beat.get("asset_bbox")
+    cur_state = bbox_to_cam_state(first_bbox, pad_frac=float(first_beat.get("start_pad_frac", 1.15)))
+
+    for b in beats:
+        t0 = float(b["t_start"])
+        t1 = float(b["t_end"])
+        events = b.get("events", [])
+        # Sort events chronologically
+        events = sorted(events, key=lambda e: float(e["t"] if "t" in e else (e["t0"] if "t0" in e else e.get("t_appear", t0))))
+
+        # Compute beat's primary asset target
+        cursor_t = t0
+        for ev in events:
+            et = ev.get("type")
+            if et in ("territory_focus", "union_focus", "chokepoint_focus"):
+                t_ev = max(cursor_t, float(ev.get("t", cursor_t)))
+                t_arr = min(t1, float(ev.get("t_arrive", t_ev + 0.9)))
+                target_state = bbox_to_cam_state(
+                    ev["bbox"],
+                    pad_frac=float(ev.get("pad_frac", 0.35)),
+                    min_span_mx=float(ev.get("min_span_deg", 5.0)) / 360.0,
+                )
+                if t_arr > cursor_t + 1e-3:
+                    segments.append(Segment(
+                        t0=cursor_t, t1=t_arr, kind="transition",
+                        state_a=cur_state, state_b=target_state,
+                        reason=f"{b['beat_id']}:{et}",
+                    ))
+                    cur_state = target_state
+                    cursor_t = t_arr
+
+            elif et == "route_follow":
+                wps = ev["waypoints"]
+                t_draw0 = max(cursor_t, float(ev.get("t0", cursor_t)))
+                t_draw1 = min(t1, float(ev.get("t1", t1 - 0.8)))
+                # First smoothly glide to route start if needed
+                start_bbox = [wps[0][0] - 1.5, wps[0][1] - 1.5, wps[0][0] + 1.5, wps[0][1] + 1.5]
+                start_state = bbox_to_cam_state(start_bbox, pad_frac=0.6, min_span_mx=float(ev.get("span_deg_start", 12.0)) / 360.0)
+                if t_draw0 > cursor_t + 0.05:
+                    segments.append(Segment(
+                        t0=cursor_t, t1=t_draw0, kind="transition",
+                        state_a=cur_state, state_b=start_state,
+                        reason=f"{b['beat_id']}:to_route_start",
+                    ))
+                    cur_state = start_state
+                span_start_mx = float(ev.get("span_deg_start", cur_state[2] * 360.0)) / 360.0
+                span_end_mx = float(ev.get("span_deg_end", span_start_mx * 360.0)) / 360.0
+                end_lon, end_lat = wps[-1][0], wps[-1][1]
+                end_my = lat_to_merc_y(end_lat) + (0.5 - 0.40) * (span_end_mx / (1080.0 / 1920.0))
+                end_state = (lon_to_merc_x(end_lon), end_my, span_end_mx)
+                segments.append(Segment(
+                    t0=t_draw0, t1=t_draw1, kind="route_follow",
+                    state_a=cur_state, state_b=end_state,
+                    waypoints=wps, span_mx_start=span_start_mx, span_mx_end=span_end_mx,
+                    reason=f"{b['beat_id']}:route_follow",
+                ))
+                cur_state = end_state
+                cursor_t = t_draw1
+
+            elif et == "number_label":
+                t_app = max(cursor_t, float(ev.get("t_appear", cursor_t)))
+                hold_s = max(hold_min, min(hold_max, float(ev.get("hold_for_read_s", 0.8))))
+                t_hold_end = min(t1, t_app + hold_s)
+                if ev.get("bbox"):
+                    target_state = bbox_to_cam_state(
+                        ev["bbox"],
+                        pad_frac=float(ev.get("pad_frac", 0.35)),
+                        min_span_mx=float(ev.get("min_span_deg", 6.0)) / 360.0,
+                    )
+                else:
+                    target_state = cur_state
+                if t_app > cursor_t + 0.05:
+                    segments.append(Segment(
+                        t0=cursor_t, t1=t_app, kind="transition",
+                        state_a=cur_state, state_b=target_state,
+                        reason=f"{b['beat_id']}:to_number_{ev.get('text','')}",
+                    ))
+                    cur_state = target_state
+                if t_hold_end > t_app + 0.05:
+                    segments.append(Segment(
+                        t0=t_app, t1=t_hold_end, kind="hold_read",
+                        state_a=cur_state, state_b=cur_state,
+                        reason=f"{b['beat_id']}:hold_read:{ev.get('text','')}",
+                    ))
+                    cursor_t = t_hold_end
+
+        # If trailing time remains after beat events, gently drift or hold
+        if cursor_t < t1 - 0.02:
+            drift_bbox = b.get("settle_bbox")
+            if drift_bbox:
+                s_state = bbox_to_cam_state(drift_bbox, pad_frac=float(b.get("settle_pad_frac", 0.45)))
+                segments.append(Segment(
+                    t0=cursor_t, t1=t1, kind="transition",
+                    state_a=cur_state, state_b=s_state,
+                    reason=f"{b['beat_id']}:settle",
+                ))
+                cur_state = s_state
+            else:
+                segments.append(Segment(
+                    t0=cursor_t, t1=t1, kind="hold_read",
+                    state_a=cur_state, state_b=cur_state,
+                    reason=f"{b['beat_id']}:tail_hold",
+                ))
+
+    return EventCameraPlan(segments=segments, duration_s=total_dur, easing_k=easing_k)
+
+
+GLIDE_ZOOM_PCT_S = 8.0   # same thresholds as extract_ggt_presets glide runs
+GLIDE_PAN_H_S = 0.05
+CUT_ZOOM_PCT_S = 400.0   # a single-sample jump this large is a cut, which ends a glide
+
+
+def glide_runs(zoom_rates: list[float], pan_rates: list[float], dt: float) -> list[float]:
+    """Durations of continuous camera moves (zoom >= 8 %/s or pan >= 0.05 H/s), split at cuts."""
+    runs, cur = [], 0.0
+    for z, pn in zip(zoom_rates, pan_rates):
+        if z >= CUT_ZOOM_PCT_S:
+            if cur > 0:
+                runs.append(round(cur, 2))
+            cur = 0.0
+            continue
+        if z >= GLIDE_ZOOM_PCT_S or pn >= GLIDE_PAN_H_S:
+            cur += dt
+        elif cur > 0:
+            runs.append(round(cur, 2))
+            cur = 0.0
+    if cur > 0:
+        runs.append(round(cur, 2))
+    return runs
+
+
+def check_glide_bound(glides: list[float], bounds: dict[str, Any]) -> tuple[str, str]:
+    """FAIL above max_single_glide_s (p90 of per-video longest glide), WARN above the median."""
+    longest = max(glides, default=0.0)
+    hard = bounds.get("max_single_glide_s")
+    soft = bounds.get("single_glide_s_warn")
+    if hard is not None and longest > float(hard) + 1e-6:
+        return "FAIL", f"longest_glide={longest:.2f}s > max_single_glide_s {hard}"
+    if soft is not None and longest > float(soft) + 1e-6:
+        return "WARN", f"longest_glide={longest:.2f}s > measured median longest {soft}s"
+    return "PASS", f"longest_glide={longest:.2f}s"
+
+
+def validate_plan(plan: EventCameraPlan, scene_spec: dict[str, Any], presets: dict[str, Any]) -> dict[str, Any]:
+    bounds = presets["camera_policy"]["qc_bounds"]
+    dt = 0.1
+    ts = np.arange(0.0, plan.duration_s + 1e-9, dt)
+    samples = [plan.evaluate(float(t)) for t in ts]
+
+    zoom_rates = []
+    pan_rates = []
+    is_static = []
+    for i in range(1, len(samples)):
+        lon0, lat0, sp0, _ = samples[i - 1]
+        lon1, lat1, sp1, _ = samples[i]
+        # Scale change per second
+        scale_ratio = sp0 / max(1e-6, sp1)
+        z_pct_s = abs(scale_ratio - 1.0) / dt * 100.0
+        # Pan normalized by frame height (span_h = sp / (1080/1920))
+        dx_deg = lon1 - lon0
+        dy_deg = (lat_to_merc_y(lat1) - lat_to_merc_y(lat0)) * 360.0
+        span_h_deg = max(1e-6, sp0 / (1080.0 / 1920.0))
+        pan_h_s = math.hypot(dx_deg, dy_deg) / span_h_deg / dt
+        zoom_rates.append(z_pct_s)
+        pan_rates.append(pan_h_s)
+        is_static.append(z_pct_s < 2.5 and pan_h_s < 0.025)
+
+    # Hold segment durations
+    holds = []
+    cur = 0.0
+    for st in is_static:
+        if st:
+            cur += dt
+        else:
+            if cur >= 0.15:
+                holds.append(round(cur, 2))
+            cur = 0.0
+    if cur >= 0.15:
+        holds.append(round(cur, 2))
+
+    static_ratio = float(np.mean(is_static)) if is_static else 0.0
+    zoom_p90 = float(np.percentile(zoom_rates, 90)) if zoom_rates else 0.0
+    pan_p90 = float(np.percentile(pan_rates, 90)) if pan_rates else 0.0
+
+    # Label & top-14% check
+    max_labels = max((len(b.get("labels", [])) for b in scene_spec["beats"]), default=0)
+    top_violations = [
+        f"{b['beat_id']}:{lb.get('text')}"
+        for b in scene_spec["beats"]
+        for lb in b.get("labels", [])
+        if float(lb.get("y_frac", 0.4)) < 0.14
+    ]
+
+    violations = []
+    sr_lo, sr_hi = bounds["static_ratio_bounds"]
+    if not (sr_lo <= static_ratio <= sr_hi):
+        violations.append(f"static_ratio={static_ratio:.3f} outside [{sr_lo}, {sr_hi}]")
+    h_min = float(bounds["hold_min_s"])
+    h_max = float(bounds["hold_max_s"])
+    short_holds = [h for h in holds if h < h_min - 1e-6]
+    long_holds = [h for h in holds if h > h_max + 1e-6]
+    if short_holds:
+        violations.append(f"holds below {h_min}s: {short_holds}")
+    if long_holds:
+        violations.append(f"holds above {h_max}s: {long_holds}")
+    if zoom_p90 > float(bounds["zoom_pct_s_p90_upper_bound"]):
+        violations.append(f"zoom_pct_s_p90={zoom_p90:.2f} > {bounds['zoom_pct_s_p90_upper_bound']}")
+    if pan_p90 > float(bounds["pan_h_s_p90_upper_bound"]):
+        violations.append(f"pan_h_s_p90={pan_p90:.3f} > {bounds['pan_h_s_p90_upper_bound']}")
+    if max_labels > int(bounds["max_labels_on_screen"]):
+        violations.append(f"max_labels={max_labels} > {bounds['max_labels_on_screen']}")
+    if top_violations:
+        violations.append(f"top_14pct_violations={top_violations}")
+    glides = glide_runs(zoom_rates, pan_rates, dt)
+    glide_status, glide_detail = check_glide_bound(glides, bounds)
+    warnings = []
+    if glide_status == "FAIL":
+        violations.append(glide_detail)
+    elif glide_status == "WARN":
+        warnings.append(glide_detail)
+
+    return {
+        "passed": len(violations) == 0,
+        "violations": violations,
+        "warnings": warnings,
+        "metrics": {
+            "duration_s": plan.duration_s,
+            "longest_glide_s": max(glides, default=0.0),
+            "glides_s": glides,
+            "static_ratio": round(static_ratio, 4),
+            "moving_frac": round(1.0 - static_ratio, 4),
+            "holds_s": holds,
+            "zoom_pct_s_median": round(float(np.median(zoom_rates)), 2) if zoom_rates else 0.0,
+            "zoom_pct_s_p90": round(zoom_p90, 2),
+            "pan_h_s_median": round(float(np.median(pan_rates)), 4) if pan_rates else 0.0,
+            "pan_h_s_p90": round(pan_p90, 4),
+            "max_labels_on_screen": max_labels,
+            "top_14pct_clear": len(top_violations) == 0,
+        },
+        "segments": [
+            {
+                "t0": round(s.t0, 2),
+                "t1": round(s.t1, 2),
+                "kind": s.kind,
+                "reason": s.reason,
+            }
+            for s in plan.segments
+        ],
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--scene-spec", type=Path, required=True)
+    ap.add_argument("--presets", type=Path, default=PRESETS_DEFAULT)
+    ap.add_argument("--out-json", type=Path, default=None)
+    args = ap.parse_args()
+
+    presets = json.loads(args.presets.read_text(encoding="utf-8"))
+    spec = json.loads(args.scene_spec.read_text(encoding="utf-8"))
+    plan = build_event_camera_plan(spec, presets)
+    report = validate_plan(plan, spec, presets)
+    txt = json.dumps(report, ensure_ascii=False, indent=2)
+    if args.out_json:
+        args.out_json.parent.mkdir(parents=True, exist_ok=True)
+        args.out_json.write_text(txt, encoding="utf-8")
+    print(txt)
+    if not report["passed"]:
+        raise SystemExit(2)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,304 @@
+schema: flipcut.scene_effect_rules/1.1
+source_presets: flipcut/timelapse/ggt_learning/geoglobetales_presets.json
+philosophy:
+  allow_1to1_camera_flight_copying: false
+  allow_fixed_camera_timers_or_coords: false
+  allow_procedural_cartoon_fx: false
+  camera_binding: event_and_asset_bound   # targets & timing follow asset bbox, advancing route tip, and number-read holds
+  realism_source: premade_assets_and_dem_hillshade
+  preset_role: easing_curve_and_qc_bounds_only
+  typography: map_embedded_stroke_shadow_no_boxes
+
+camera_curve_and_bounds:
+  easing_curve: exp_out                   # measured front/back speed ratio median 1.189 (n=18)
+  easing_k: 0.75
+  hold_trigger: key_number_or_label_only  # pause ONLY when a key number/label appears so it can be read
+  hold_min_s: 0.5                         # each readability hold >= 0.5-1.0s
+  hold_readability_target_s: [0.5, 1.0]
+  hold_max_s: 2.5
+  static_ratio_target: 0.20               # from 1 - moving_frac_median (0.799)
+  static_ratio_bounds: [0.05, 0.39]       # from 1 - moving_frac p90..p10
+  zoom_pct_s_p90_upper_bound: 74.56
+  pan_h_s_p90_upper_bound: 0.419
+  max_labels_on_screen: 4
+  top_14pct_clear: true
+
+forbidden:
+  filled_dark_boxes_behind_text: true     # GGT never puts labels in dark pills/rounded rects
+  filled_opaque_caption_plates: true
+  procedural_cartoon_fx: true
+  fixed_camera_timers_or_coords: true
+
+typography:                               # 1080x1920; measured from GGT refs, real values only
+  boxes_behind_text: forbidden
+  fill: white_or_accent_on_map
+  accent_hex: "#FFC93C"
+  stroke: thin_dark                          # median 2px, p25=1 p75=3 around "2,551 km"
+  stroke_px_1080_bounds: [2, 3]
+  shadow: soft_dark                          # no hard rectangle
+  map_number_cap_h_px_1080: 80               # "15TH CENTURY" 80px = 4.17%H (mB1U5W8nwTg t=18s)
+  map_number_cap_h_pct: 4.17
+  map_number_cap_h_pct_bounds: [3.12, 4.17]  # "60 mi" 3.12%H .. "15TH CENTURY" 4.17%H; "2,551 km" 3.70%H
+  secondary_unit_cap_h_pct_bounds: [2.81, 3.18]  # "96 km" 2.81%H, "60 mi" 3.12%H
+  place_name_cap_h_px_1080: 37               # "Hull, England" 35-37px = 1.82-1.93%H (mtXDt-TJht4 t=16s)
+  place_name_cap_h_pct_bounds: [1.82, 1.93]
+  caption_cap_h_pct: 2.42                    # ggt_precision 720p audit, scaled
+  caption_font_px_1080: 64                   # 3.36%H
+  caption_y_pct: 71.4
+
+global_qc_bounds:
+  resolution: [1080, 1920]
+  fps: 30
+  duration_s_bounds: [67, 101]            # post-2025-10 GGT p10-p90 (n=56)
+  target_wpm_bounds: [175, 210]
+  caption_band_y_pct: 71.4
+  caption_1080p_y_px_bounds: [1340, 1465]
+  caption_1080p_font_px_bounds: [40, 66]
+  min_label_dwell_s: 1.0
+  audio_bgm_bed: false                    # 18/18 MP4s floor -68..-86 dB, no continuous BGM bed
+  max_audio_pause_s: 0.66
+  sfx_onset_target_per_s_bounds: [1.22, 1.48]
+  terrain_basemap_preprocess: dem_hillshade_plus_chaikin_borders
+
+audio_pace_qc:                            # measured from GGT refs: overall ~179.5-183.1 WPM, speaking ~195.8-208.6 WPM
+  forbid_negative_tts_rate: true          # strictly forbid slowdowns like -13%
+  min_tts_rate_pct: 0.0
+  wpm_overall_bounds_pass: [170.0, 198.0]
+  wpm_overall_bounds_warn: [160.0, 212.0] # FAIL if <160 or >212
+  wpm_speaking_bounds_pass: [185.0, 222.0]
+  wpm_speaking_bounds_warn: [175.0, 235.0] # FAIL if <175 or >235
+  pause_median_s_pass: [0.15, 0.40]       # GGT measured ~0.24-0.32s
+  pause_median_s_warn: [0.10, 0.55]       # FAIL if <0.10 or >0.55
+  pause_p90_s_pass_max: 0.66              # GGT measured p90 cap 0.66s
+  pause_p90_s_warn_max: 0.85              # FAIL if >0.85s
+
+motion_strip_qc:                          # dense 0.4s frame-strip QC normalized to 1080x1920 px
+  sample_interval_s: 0.4
+  label_scale_pop_pct_warn: 12.0          # WARN if matched persistent label height jumps >=12%
+  label_scale_pop_pct_fail: 25.0          # FAIL if matched persistent label height jumps >=25%
+  subtitle_y_jitter_px_warn: 4.0          # WARN if caption BASELINE jitter range >4px (@1080p; baseline, not cap top, since t177u)
+  subtitle_y_jitter_px_fail: 8.0          # FAIL if caption baseline jitter range >8px (@1080p)
+  subtitle_max_width_px: 848.0            # FAIL if a caption line is wider: min(render_hybrid GGT_SUB_MAX_W 940, GGT measured per-video max line width p90 = 848; ggt_caption_width.json, 11 hi-res refs, per-video p90 median 526)
+  subtitle_crossfade_overlap_fail_frames: 1 # FAIL if >=1 frame has 2 caption lines visible simultaneously
+  shadow_offset_std_px_warn: 2.5          # WARN if shadow offset std across clusters >2.5px (@1080p)
+  shadow_offset_std_px_fail: 4.5          # FAIL if shadow offset std >4.5px (@1080p)
+  bottom_edge_dark_strip_warn_delta: 22.0 # WARN if bottom 6% luma drops >22 below 82-94% band
+  bottom_edge_dark_strip_fail_delta: 35.0 # FAIL if bottom 6% luma drops >35 (hard plate edge band)
+  border_stroke_px_bounds: [0.8, 4.5]     # effective country-border px on 1080 grid (multi_plate.py; ggt_precision ~2px@720p = ~3px@1080)
+  edge_smear_px_warn: 12.0                # WARN if BORDER_REPLICATE edge smear >=12px (@1080p)
+  edge_smear_px_fail: 20.0                # FAIL if BORDER_REPLICATE edge smear >=20px (@1080p)
+  border_flicker_rel_warn: 0.20           # WARN if symmetric aligned thin-border flicker median >=0.20
+  border_flicker_rel_fail: 0.26           # FAIL if symmetric aligned thin-border flicker median >=0.26
+
+playlists:
+  biblical:
+    ggt_measured_n: 0
+    palette_mode: parchment_relief
+    basemap_plate: dem_hillshade_parchment
+    border_style: chaikin_smooth_antique_ink
+    ocean_hex: "#4b7b8f"
+    land_hex: "#a89876"
+    accent_hex: "#9e3322"
+    duration_s_bounds: [55, 85]
+  historical_war:
+    ggt_measured_n: 6
+    palette_mode: parchment_or_dark_graded
+    basemap_plate: dem_hillshade_warm_earth
+    border_style: chaikin_smooth_double_casing
+    ocean_hex: "#2c5c7b"
+    land_hex: "#8d734b"
+    accent_hex: "#a03820"
+    duration_s_bounds: [85, 101]
+  modern_geo:
+    ggt_measured_n: 12
+    palette_mode: dark_teal_olive
+    basemap_plate: dem_hillshade_satellite_dark
+    border_style: chaikin_smooth_glow_border
+    ocean_hex: "#154054"
+    land_hex: "#5c5c38"
+    accent_hex: "#ffc93c"
+    duration_s_bounds: [60, 98]
+
+scene_rules:
+  - scene_type: territory_focus_hook
+    target_binding: emphasized_territory_bbox
+    easing: exp_out
+    hold_policy: hold_on_key_number_appear
+    caption_visible_at_t0: true
+    basemap_overlay: full_hillshade_relief
+    borders: highlighted_target_country
+    asset_family: ["silhouette", "extrude", "fluent_color"]
+    sfx_events: ["whoosh_soft", "tick_pop"]
+    ban_effects: ["procedural_fire", "neon_jitter", "empty_intro", "fixed_timer_pan"]
+
+  - scene_type: route_follow
+    target_binding: advancing_route_tip_coords
+    easing: exp_out
+    hold_policy: track_until_endpoint_then_hold_on_number
+    basemap_overlay: hillshade_high_contrast
+    borders: subtle_context_borders
+    max_labels_on_screen: 3
+    asset_family: ["curved_spline_arrow", "system", "models3d"]
+    sfx_events: ["route_draw", "marker_ping"]
+    ban_effects: ["1to1_cloned_flight", "straight_zigzag_polyline", "static_camera_during_draw"]
+
+  - scene_type: number_callout_hold
+    target_binding: key_number_and_asset_union_bbox
+    easing: exp_out
+    hold_policy: mandatory_read_hold_0.5_to_1.0s
+    basemap_overlay: hillshade_dark_vignette
+    borders: emphasized_target_border
+    max_labels_on_screen: 4
+    asset_family: ["blasts_premade", "silhouette", "flags"]
+    sfx_events: ["impact_thud", "tick_pop"]
+    ban_effects: ["top_14pct_overlap", "simultaneous_conflicting_numbers"]
+
+  - scene_type: comparison_or_detour_settle
+    target_binding: dual_asset_union_bbox
+    easing: exp_out
+    hold_policy: hold_on_final_stat_badge
+    basemap_overlay: full_hillshade_relief
+    borders: final_state_clean
+    max_labels_on_screen: 4
+    asset_family: ["cutout_overlay", "fluent_color", "flags"]
+    sfx_events: ["reveal_chime", "settle_thud"]
+    ban_effects: ["cluttered_multi_stat_cards", "abrupt_silence_over_0.66s"]
+
+# >>> GENERATED measured_ranges (build_rules_ranges.py) >>>
+# All values [p10, median, p90] from real measurements; 1080x1920 grid; zoom %/s, pan frame-H/s.
+scene_type_ranges:
+  source: ggt_scene_type_ranges.json (segment_scenes.py, GGT n=56)
+  hook_3step_pullout:
+    n_segments: 103
+    share_of_videos: 1.0
+    duration_s: [0.75, 2.0, 9.15]
+    zoom_pct_s_median: [3.43, 20.81, 79.02]
+    zoom_pct_s_p90: [33.9, 81.64, 163.51]
+    pan_h_s_median: [0.043, 0.134, 0.361]
+    pan_h_s_p90: [0.202, 0.401, 0.783]
+    net_scale: [0.41, 1.242, 2.489]
+    hold_s: [0.5, 0.75, 1.475]
+    text_lines_max: [0.0, 1.0, 5.8]
+    label_cap_pct_h_max: [1.78, 3.72, 5.72]
+  territory_shift:
+    n_segments: 55
+    share_of_videos: 0.554
+    duration_s: [1.85, 3.0, 6.7]
+    zoom_pct_s_median: [0.0, 5.05, 12.63]
+    zoom_pct_s_p90: [18.53, 60.8, 105.59]
+    pan_h_s_median: [0.0, 0.058, 0.133]
+    pan_h_s_p90: [0.14, 0.346, 0.552]
+    net_scale: [0.428, 0.989, 1.898]
+    hold_s: [0.5, 0.75, 2.0]
+    text_lines_max: [0.0, 0.0, 2.0]
+    label_cap_pct_h_max: [1.38, 2.63, 3.85]
+  route_or_corridor:
+    n_segments: 128
+    share_of_videos: 0.875
+    duration_s: [1.25, 3.875, 10.075]
+    zoom_pct_s_median: [0.01, 8.54, 40.42]
+    zoom_pct_s_p90: [3.64, 55.3, 114.41]
+    pan_h_s_median: [0.0, 0.079, 0.196]
+    pan_h_s_p90: [0.131, 0.333, 0.611]
+    net_scale: [0.313, 0.855, 1.65]
+    hold_s: [0.5, 0.75, 1.75]
+    text_lines_max: [0.0, 2.0, 8.3]
+    label_cap_pct_h_max: [1.44, 3.86, 5.92]
+  battle_or_chokepoint_flash:
+    n_segments: 124
+    share_of_videos: 0.857
+    duration_s: [1.75, 4.375, 11.925]
+    zoom_pct_s_median: [0.87, 10.65, 41.73]
+    zoom_pct_s_p90: [26.04, 75.44, 142.17]
+    pan_h_s_median: [0.027, 0.097, 0.276]
+    pan_h_s_p90: [0.221, 0.413, 0.765]
+    net_scale: [0.311, 1.0, 2.768]
+    hold_s: [0.5, 0.75, 2.05]
+    text_lines_max: [0.0, 2.0, 9.0]
+    label_cap_pct_h_max: [1.82, 3.78, 5.97]
+  comparison_or_reveal:
+    n_segments: 253
+    share_of_videos: 0.839
+    duration_s: [1.5, 3.5, 8.95]
+    zoom_pct_s_median: [0.0, 9.09, 30.82]
+    zoom_pct_s_p90: [4.41, 68.08, 120.02]
+    pan_h_s_median: [0.0, 0.074, 0.183]
+    pan_h_s_p90: [0.116, 0.353, 0.671]
+    net_scale: [0.399, 0.991, 2.074]
+    hold_s: [0.5, 0.75, 2.25]
+    text_lines_max: [1.0, 4.0, 9.0]
+    label_cap_pct_h_max: [2.66, 4.62, 6.02]
+  ending_payoff:
+    n_segments: 109
+    share_of_videos: 0.982
+    duration_s: [1.0, 3.75, 11.45]
+    zoom_pct_s_median: [0.43, 12.74, 36.24]
+    zoom_pct_s_p90: [27.04, 75.54, 143.36]
+    pan_h_s_median: [0.011, 0.093, 0.212]
+    pan_h_s_p90: [0.168, 0.404, 0.718]
+    net_scale: [0.296, 0.885, 2.18]
+    hold_s: [0.5, 0.75, 1.825]
+    text_lines_max: [0.0, 2.0, 10.0]
+    label_cap_pct_h_max: [1.51, 4.22, 6.09]
+  establishing_or_other:
+    n_segments: 261
+    share_of_videos: 0.857
+    duration_s: [0.75, 1.75, 5.0]
+    zoom_pct_s_median: [0.0, 22.97, 127.91]
+    zoom_pct_s_p90: [1.11, 87.73, 165.99]
+    pan_h_s_median: [0.0, 0.14, 0.618]
+    pan_h_s_p90: [0.064, 0.424, 0.831]
+    net_scale: [0.425, 1.0, 2.422]
+    hold_s: [0.5, 0.75, 1.5]
+    text_lines_max: [0.0, 0.0, 2.0]
+    label_cap_pct_h_max: [1.25, 2.28, 4.03]
+  transitions:
+    counts: {cut: 418, dissolve: 30, whip_pan: 13, zoom_through: 574}
+    per_10s_per_video: [1.195, 2.352, 3.456]
+    dissolve_dur_s: [0.5, 0.5, 1.0]
+  typography:
+    number_or_title_cap_pct_h: [3.509, 3.812, 4.241]
+    number_or_title_cy_pct: [37.601, 44.453, 49.578]
+    number_or_title_cx_pct: [42.791, 50.347, 57.931]
+    place_label_cap_pct_h: [1.25, 1.656, 1.985]
+    text_lines_per_frame_p90: [1.0, 3.0, 7.5]
+playlist_measured:
+  biblical:
+    ggt_measured_n: 0
+  historical_war:
+    ggt_measured_n: 12
+    duration_s: [73.12, 92.77, 101.92]
+    moving_frac: [0.627, 0.853, 0.918]
+    zoom_pct_s_median: [2.059, 6.67, 9.943]
+    pan_h_s_p90: [0.236, 0.284, 0.364]
+    hold_median_s: [0.5, 0.5, 0.95]
+    hold_max_s: [1.0, 1.75, 4.35]
+  modern_geo:
+    ggt_measured_n: 44
+    duration_s: [60.0, 76.63, 98.19]
+    moving_frac: [0.609, 0.812, 0.958]
+    zoom_pct_s_median: [2.262, 6.685, 14.324]
+    pan_h_s_p90: [0.152, 0.285, 0.381]
+    hold_median_s: [0.5, 0.5, 1.0]
+    hold_max_s: [0.5, 2.0, 4.85]
+  biblical_other_channels:
+    n: 10  # biblical map Shorts from other channels (GGT has 0 biblical episodes); see biblical_reference_ranges.json
+    duration_s: [59.12, 95.58, 176.15]
+    hook_burst_count: [0.9, 5.0, 14.1]
+    moving_frac: [0.257, 0.464, 0.557]
+    zoom_pct_s_median: [0.027, 0.24, 1.141]
+    pan_h_s_median: [0.0, 0.012, 0.025]
+    pan_h_s_p90: [0.068, 0.151, 0.265]
+    hold_median_s: [1.0, 1.5, 4.575]
+    hold_max_s: [5.4, 7.75, 13.44]
+    ocean_frac_median: [0.001, 0.07, 0.283]
+    map_label_proxy_p90: [12.7, 33.3, 56.6]
+    pause_median_ms: [309.5, 370.0, 422.0]
+    pause_max_ms: [530.0, 900.0, 1203.0]
+    onsets_per_s: [1.057, 1.147, 1.324]
+    speech_active_frac: [0.826, 0.856, 0.917]
+    transitions_per_10s: [0.165, 0.394, 2.181]
+    number_or_title_cap_pct_h: [3.518, 3.75, 4.4]
+    place_label_cap_pct_h: [1.081, 1.719, 1.944]
+    use: slower pacing reference for the biblical playlist only (longer holds, fewer transitions); GGT camera/typography bounds stay the house style
+# <<< GENERATED measured_ranges <<<
