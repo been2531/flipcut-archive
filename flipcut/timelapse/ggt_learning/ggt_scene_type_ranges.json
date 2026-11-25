@@ -1,0 +1,4870 @@
+{
+ "schema": "flipcut.scene_segmentation/1.0",
+ "group": "ggt",
+ "generator": "flipcut/timelapse/ggt_learning/segment_scenes.py",
+ "n_videos": 50,
+ "n_full_length": 22,
+ "aggregate": {
+  "n_videos": 50,
+  "scene_types": {
+   "hook_3step_pullout": {
+    "n_segments": 94,
+    "n_videos_with_type": 50,
+    "share_of_videos": 1.0,
+    "duration_s": {
+     "n": 94,
+     "median": 1.875,
+     "p10": 0.75,
+     "p90": 7.85,
+     "min": 0.75,
+     "max": 52.5
+    },
+    "zoom_abs_pct_s_median": {
+     "n": 94,
+     "median": 21.82,
+     "p10": 3.835,
+     "p90": 78.81,
+     "min": 0.0,
+     "max": 218.94
+    },
+    "zoom_abs_pct_s_p90": {
+     "n": 94,
+     "median": 83.865,
+     "p10": 37.517,
+     "p90": 174.015,
+     "min": 0.0,
+     "max": 308.88
+    },
+    "pan_h_s_median": {
+     "n": 94,
+     "median": 0.13,
+     "p10": 0.044,
+     "p90": 0.351,
+     "min": 0.0,
+     "max": 0.992
+    },
+    "pan_h_s_p90": {
+     "n": 94,
+     "median": 0.406,
+     "p10": 0.205,
+     "p90": 0.796,
+     "min": 0.0,
+     "max": 1.661
+    },
+    "net_scale": {
+     "n": 94,
+     "median": 1.258,
+     "p10": 0.448,
+     "p90": 2.384,
+     "min": 0.161,
+     "max": 12.467
+    },
+    "hold_s": {
+     "n": 33,
+     "median": 0.75,
+     "p10": 0.5,
+     "p90": 1.0,
+     "min": 0.5,
+     "max": 2.0
+    },
+    "text_lines_max": {
+     "n": 94,
+     "median": 0.0,
+     "p10": 0.0,
+     "p90": 3.0,
+     "min": 0.0,
+     "max": 6.0
+    },
+    "label_cap_pct_h_median": {
+     "n": 37,
+     "median": 2.11,
+     "p10": 1.15,
+     "p90": 3.256,
+     "min": 0.94,
+     "max": 4.47
+    },
+    "label_cap_pct_h_max": {
+     "n": 37,
+     "median": 2.97,
+     "p10": 1.548,
+     "p90": 5.244,
+     "min": 1.03,
+     "max": 6.28
+    }
+   },
+   "territory_shift": {
+    "n_segments": 73,
+    "n_videos_with_type": 36,
+    "share_of_videos": 0.72,
+    "duration_s": {
+     "n": 73,
+     "median": 3.5,
+     "p10": 1.75,
+     "p90": 7.7,
+     "min": 0.75,
+     "max": 22.5
+    },
+    "zoom_abs_pct_s_median": {
+     "n": 73,
+     "median": 4.63,
+     "p10": 0.044,
+     "p90": 13.068,
+     "min": 0.0,
+     "max": 14.66
+    },
+    "zoom_abs_pct_s_p90": {
+     "n": 73,
+     "median": 53.59,
+     "p10": 19.51,
+     "p90": 95.448,
+     "min": 1.13,
+     "max": 204.06
+    },
+    "pan_h_s_median": {
+     "n": 73,
+     "median": 0.064,
+     "p10": 0.001,
+     "p90": 0.15,
+     "min": 0.0,
+     "max": 0.31
+    },
+    "pan_h_s_p90": {
+     "n": 73,
+     "median": 0.352,
+     "p10": 0.134,
+     "p90": 0.627,
+     "min": 0.072,
+     "max": 1.05
+    },
+    "net_scale": {
+     "n": 73,
+     "median": 0.948,
+     "p10": 0.432,
+     "p90": 1.664,
+     "min": 0.095,
+     "max": 5.169
+    },
+    "hold_s": {
+     "n": 47,
+     "median": 1.0,
+     "p10": 0.5,
+     "p90": 2.0,
+     "min": 0.5,
+     "max": 3.75
+    },
+    "text_lines_max": {
+     "n": 73,
+     "median": 0.0,
+     "p10": 0.0,
+     "p90": 1.0,
+     "min": 0.0,
+     "max": 2.0
+    },
+    "label_cap_pct_h_median": {
+     "n": 35,
+     "median": 2.34,
+     "p10": 1.14,
+     "p90": 3.93,
+     "min": 0.91,
+     "max": 6.19
+    },
+    "label_cap_pct_h_max": {
+     "n": 35,
+     "median": 2.5,
+     "p10": 1.25,
+     "p90": 4.294,
+     "min": 0.91,
+     "max": 6.19
+    }
+   },
+   "route_or_corridor": {
+    "n_segments": 107,
+    "n_videos_with_type": 43,
+    "share_of_videos": 0.86,
+    "duration_s": {
+     "n": 107,
+     "median": 4.0,
+     "p10": 1.0,
+     "p90": 9.1,
+     "min": 0.75,
+     "max": 21.25
+    },
+    "zoom_abs_pct_s_median": {
+     "n": 107,
+     "median": 9.61,
+     "p10": 0.0,
+     "p90": 41.48,
+     "min": 0.0,
+     "max": 153.32
+    },
+    "zoom_abs_pct_s_p90": {
+     "n": 107,
+     "median": 53.92,
+     "p10": 1.676,
+     "p90": 117.938,
+     "min": 0.0,
+     "max": 264.51
+    },
+    "pan_h_s_median": {
+     "n": 107,
+     "median": 0.088,
+     "p10": 0.0,
+     "p90": 0.227,
+     "min": 0.0,
+     "max": 0.945
+    },
+    "pan_h_s_p90": {
+     "n": 107,
+     "median": 0.315,
+     "p10": 0.099,
+     "p90": 0.591,
+     "min": 0.0,
+     "max": 0.973
+    },
+    "net_scale": {
+     "n": 107,
+     "median": 0.86,
+     "p10": 0.298,
+     "p90": 1.609,
+     "min": 0.098,
+     "max": 3.292
+    },
+    "hold_s": {
+     "n": 77,
+     "median": 0.75,
+     "p10": 0.5,
+     "p90": 2.35,
+     "min": 0.5,
+     "max": 5.25
+    },
+    "text_lines_max": {
+     "n": 107,
+     "median": 1.0,
+     "p10": 0.0,
+     "p90": 4.0,
+     "min": 0.0,
+     "max": 12.0
+    },
+    "label_cap_pct_h_median": {
+     "n": 60,
+     "median": 2.125,
+     "p10": 1.217,
+     "p90": 4.543,
+     "min": 0.78,
+     "max": 5.91
+    },
+    "label_cap_pct_h_max": {
+     "n": 60,
+     "median": 2.985,
+     "p10": 1.407,
+     "p90": 5.928,
+     "min": 0.91,
+     "max": 6.44
+    }
+   },
+   "battle_or_chokepoint_flash": {
+    "n_segments": 91,
+    "n_videos_with_type": 43,
+    "share_of_videos": 0.86,
+    "duration_s": {
+     "n": 91,
+     "median": 3.75,
+     "p10": 1.75,
+     "p90": 10.0,
+     "min": 1.0,
+     "max": 18.5
+    },
+    "zoom_abs_pct_s_median": {
+     "n": 91,
+     "median": 11.04,
+     "p10": 0.91,
+     "p90": 48.04,
+     "min": 0.0,
+     "max": 255.17
+    },
+    "zoom_abs_pct_s_p90": {
+     "n": 91,
+     "median": 73.91,
+     "p10": 26.11,
+     "p90": 144.51,
+     "min": 0.41,
+     "max": 314.92
+    },
+    "pan_h_s_median": {
+     "n": 91,
+     "median": 0.098,
+     "p10": 0.027,
+     "p90": 0.29,
+     "min": 0.0,
+     "max": 1.264
+    },
+    "pan_h_s_p90": {
+     "n": 91,
+     "median": 0.391,
+     "p10": 0.213,
+     "p90": 0.807,
+     "min": 0.047,
+     "max": 1.507
+    },
+    "net_scale": {
+     "n": 91,
+     "median": 0.914,
+     "p10": 0.372,
+     "p90": 2.906,
+     "min": 0.134,
+     "max": 8.706
+    },
+    "hold_s": {
+     "n": 60,
+     "median": 0.75,
+     "p10": 0.5,
+     "p90": 1.8,
+     "min": 0.5,
+     "max": 6.75
+    },
+    "text_lines_max": {
+     "n": 91,
+     "median": 1.0,
+     "p10": 0.0,
+     "p90": 4.0,
+     "min": 0.0,
+     "max": 11.0
+    },
+    "label_cap_pct_h_median": {
+     "n": 53,
+     "median": 2.22,
+     "p10": 1.14,
+     "p90": 4.066,
+     "min": 0.91,
+     "max": 5.41
+    },
+    "label_cap_pct_h_max": {
+     "n": 53,
+     "median": 3.16,
+     "p10": 1.56,
+     "p90": 5.512,
+     "min": 0.91,
+     "max": 6.09
+    }
+   },
+   "comparison_or_reveal": {
+    "n_segments": 153,
+    "n_videos_with_type": 40,
+    "share_of_videos": 0.8,
+    "duration_s": {
+     "n": 153,
+     "median": 3.5,
+     "p10": 1.5,
+     "p90": 9.5,
+     "min": 0.75,
+     "max": 29.75
+    },
+    "zoom_abs_pct_s_median": {
+     "n": 153,
+     "median": 7.19,
+     "p10": 0.0,
+     "p90": 30.224,
+     "min": 0.0,
+     "max": 136.61
+    },
+    "zoom_abs_pct_s_p90": {
+     "n": 153,
+     "median": 67.0,
+     "p10": 2.754,
+     "p90": 114.174,
+     "min": 0.0,
+     "max": 238.78
+    },
+    "pan_h_s_median": {
+     "n": 153,
+     "median": 0.066,
+     "p10": 0.0,
+     "p90": 0.18,
+     "min": 0.0,
+     "max": 0.902
+    },
+    "pan_h_s_p90": {
+     "n": 153,
+     "median": 0.339,
+     "p10": 0.071,
+     "p90": 0.703,
+     "min": 0.0,
+     "max": 1.308
+    },
+    "net_scale": {
+     "n": 153,
+     "median": 0.992,
+     "p10": 0.441,
+     "p90": 1.996,
+     "min": 0.171,
+     "max": 8.848
+    },
+    "hold_s": {
+     "n": 108,
+     "median": 1.0,
+     "p10": 0.5,
+     "p90": 2.325,
+     "min": 0.5,
+     "max": 6.0
+    },
+    "text_lines_max": {
+     "n": 153,
+     "median": 3.0,
+     "p10": 1.0,
+     "p90": 6.0,
+     "min": 1.0,
+     "max": 24.0
+    },
+    "label_cap_pct_h_median": {
+     "n": 153,
+     "median": 2.78,
+     "p10": 1.41,
+     "p90": 4.982,
+     "min": 0.78,
+     "max": 6.22
+    },
+    "label_cap_pct_h_max": {
+     "n": 153,
+     "median": 4.44,
+     "p10": 2.34,
+     "p90": 5.834,
+     "min": 0.78,
+     "max": 6.84
+    }
+   },
+   "ending_payoff": {
+    "n_segments": 45,
+    "n_videos_with_type": 22,
+    "share_of_videos": 0.44,
+    "duration_s": {
+     "n": 45,
+     "median": 3.75,
+     "p10": 1.0,
+     "p90": 9.95,
+     "min": 0.75,
+     "max": 19.5
+    },
+    "zoom_abs_pct_s_median": {
+     "n": 45,
+     "median": 16.81,
+     "p10": 2.344,
+     "p90": 41.068,
+     "min": 0.0,
+     "max": 157.94
+    },
+    "zoom_abs_pct_s_p90": {
+     "n": 45,
+     "median": 75.3,
+     "p10": 28.49,
+     "p90": 146.488,
+     "min": 0.0,
+     "max": 180.85
+    },
+    "pan_h_s_median": {
+     "n": 45,
+     "median": 0.107,
+     "p10": 0.018,
+     "p90": 0.23,
+     "min": 0.0,
+     "max": 0.748
+    },
+    "pan_h_s_p90": {
+     "n": 45,
+     "median": 0.404,
+     "p10": 0.157,
+     "p90": 0.751,
+     "min": 0.0,
+     "max": 0.91
+    },
+    "net_scale": {
+     "n": 45,
+     "median": 0.816,
+     "p10": 0.255,
+     "p90": 1.997,
+     "min": 0.107,
+     "max": 4.851
+    },
+    "hold_s": {
+     "n": 22,
+     "median": 0.875,
+     "p10": 0.5,
+     "p90": 1.975,
+     "min": 0.5,
+     "max": 2.75
+    },
+    "text_lines_max": {
+     "n": 45,
+     "median": 1.0,
+     "p10": 0.0,
+     "p90": 6.0,
+     "min": 0.0,
+     "max": 11.0
+    },
+    "label_cap_pct_h_median": {
+     "n": 25,
+     "median": 1.72,
+     "p10": 1.142,
+     "p90": 2.988,
+     "min": 0.78,
+     "max": 6.22
+    },
+    "label_cap_pct_h_max": {
+     "n": 25,
+     "median": 3.31,
+     "p10": 1.458,
+     "p90": 5.524,
+     "min": 0.78,
+     "max": 6.22
+    }
+   },
+   "establishing_or_other": {
+    "n_segments": 246,
+    "n_videos_with_type": 48,
+    "share_of_videos": 0.96,
+    "duration_s": {
+     "n": 246,
+     "median": 2.0,
+     "p10": 0.75,
+     "p90": 5.125,
+     "min": 0.75,
+     "max": 10.25
+    },
+    "zoom_abs_pct_s_median": {
+     "n": 246,
+     "median": 19.92,
+     "p10": 0.0,
+     "p90": 126.09,
+     "min": 0.0,
+     "max": 309.54
+    },
+    "zoom_abs_pct_s_p90": {
+     "n": 246,
+     "median": 83.38,
+     "p10": 0.83,
+     "p90": 164.7,
+     "min": 0.0,
+     "max": 338.29
+    },
+    "pan_h_s_median": {
+     "n": 246,
+     "median": 0.126,
+     "p10": 0.0,
+     "p90": 0.577,
+     "min": 0.0,
+     "max": 1.442
+    },
+    "pan_h_s_p90": {
+     "n": 246,
+     "median": 0.406,
+     "p10": 0.028,
+     "p90": 0.848,
+     "min": 0.0,
+     "max": 1.51
+    },
+    "net_scale": {
+     "n": 246,
+     "median": 1.0,
+     "p10": 0.428,
+     "p90": 2.304,
+     "min": 0.076,
+     "max": 9.164
+    },
+    "hold_s": {
+     "n": 82,
+     "median": 0.75,
+     "p10": 0.5,
+     "p90": 1.5,
+     "min": 0.5,
+     "max": 4.5
+    },
+    "text_lines_max": {
+     "n": 246,
+     "median": 0.0,
+     "p10": 0.0,
+     "p90": 1.0,
+     "min": 0.0,
+     "max": 2.0
+    },
+    "label_cap_pct_h_median": {
+     "n": 62,
+     "median": 2.16,
+     "p10": 1.239,
+     "p90": 3.201,
+     "min": 0.94,
+     "max": 5.59
+    },
+    "label_cap_pct_h_max": {
+     "n": 62,
+     "median": 2.405,
+     "p10": 1.416,
+     "p90": 4.027,
+     "min": 0.94,
+     "max": 5.59
+    }
+   }
+  },
+  "transitions": {
+   "counts": {
+    "cut": 335,
+    "dissolve": 22,
+    "whip_pan": 7,
+    "zoom_through": 449
+   },
+   "per_10s_per_video": {
+    "n": 50,
+    "median": 2.488,
+    "p10": 1.331,
+    "p90": 3.422,
+    "min": 0.5,
+    "max": 5.321
+   },
+   "dissolve_dur_s": {
+    "n": 22,
+    "median": 0.5,
+    "p10": 0.5,
+    "p90": 0.975,
+    "min": 0.5,
+    "max": 1.0
+   }
+  },
+  "scene_order_top": [
+   [
+    "establishing_or_other->establishing_or_other",
+    98
+   ],
+   [
+    "comparison_or_reveal->comparison_or_reveal",
+    61
+   ],
+   [
+    "establishing_or_other->comparison_or_reveal",
+    45
+   ],
+   [
+    "hook_3step_pullout->hook_3step_pullout",
+    44
+   ],
+   [
+    "comparison_or_reveal->establishing_or_other",
+    42
+   ],
+   [
+    "establishing_or_other->route_or_corridor",
+    35
+   ],
+   [
+    "route_or_corridor->establishing_or_other",
+    31
+   ],
+   [
+    "battle_or_chokepoint_flash->establishing_or_other",
+    29
+   ],
+   [
+    "territory_shift->establishing_or_other",
+    29
+   ],
+   [
+    "establishing_or_other->territory_shift",
+    25
+   ],
+   [
+    "establishing_or_other->battle_or_chokepoint_flash",
+    25
+   ],
+   [
+    "comparison_or_reveal->route_or_corridor",
+    23
+   ]
+  ],
+  "typography_per_video_medians": {
+   "number_or_title_cap_pct_h": {
+    "n": 48,
+    "median": 3.774,
+    "p10": 3.392,
+    "p90": 4.422,
+    "min": 3.078,
+    "max": 5.438
+   },
+   "number_or_title_cy_pct": {
+    "n": 48,
+    "median": 44.141,
+    "p10": 31.547,
+    "p90": 51.402,
+    "min": 18.281,
+    "max": 62.187
+   },
+   "number_or_title_cx_pct": {
+    "n": 48,
+    "median": 50.209,
+    "p10": 35.743,
+    "p90": 62.056,
+    "min": 29.931,
+    "max": 72.083
+   },
+   "place_label_cap_pct_h": {
+    "n": 49,
+    "median": 1.656,
+    "p10": 1.244,
+    "p90": 2.012,
+    "min": 0.969,
+    "max": 2.344
+   },
+   "text_lines_per_frame_p90": {
+    "n": 50,
+    "median": 2.0,
+    "p10": 0.0,
+    "p90": 4.0,
+    "min": 0.0,
+    "max": 7.0
+   }
+  }
+ },
+ "per_video_scene_sequence": {
+  "-VWk5IDn3CA": [
+   [
+    0.0,
+    0.75,
+    "hook_3step_pullout"
+   ],
+   [
+    0.75,
+    4.75,
+    "hook_3step_pullout"
+   ],
+   [
+    4.75,
+    10.25,
+    "comparison_or_reveal"
+   ],
+   [
+    10.25,
+    13.0,
+    "comparison_or_reveal"
+   ],
+   [
+    13.0,
+    14.75,
+    "establishing_or_other"
+   ],
+   [
+    14.75,
+    15.5,
+    "establishing_or_other"
+   ],
+   [
+    15.5,
+    18.25,
+    "comparison_or_reveal"
+   ],
+   [
+    18.25,
+    20.5,
+    "comparison_or_reveal"
+   ],
+   [
+    20.5,
+    22.25,
+    "comparison_or_reveal"
+   ],
+   [
+    22.25,
+    27.0,
+    "comparison_or_reveal"
+   ],
+   [
+    27.0,
+    30.75,
+    "comparison_or_reveal"
+   ],
+   [
+    30.75,
+    37.0,
+    "territory_shift"
+   ],
+   [
+    37.0,
+    40.25,
+    "comparison_or_reveal"
+   ],
+   [
+    40.25,
+    49.25,
+    "route_or_corridor"
+   ],
+   [
+    49.25,
+    53.0,
+    "establishing_or_other"
+   ],
+   [
+    53.0,
+    55.25,
+    "route_or_corridor"
+   ],
+   [
+    55.25,
+    56.5,
+    "establishing_or_other"
+   ],
+   [
+    56.5,
+    57.25,
+    "comparison_or_reveal"
+   ],
+   [
+    57.25,
+    58.25,
+    "establishing_or_other"
+   ],
+   [
+    58.25,
+    63.5,
+    "comparison_or_reveal"
+   ],
+   [
+    63.5,
+    64.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    64.75,
+    79.25,
+    "comparison_or_reveal"
+   ],
+   [
+    79.25,
+    80.25,
+    "establishing_or_other"
+   ],
+   [
+    80.25,
+    82.25,
+    "comparison_or_reveal"
+   ],
+   [
+    82.25,
+    85.25,
+    "comparison_or_reveal"
+   ],
+   [
+    85.25,
+    87.75,
+    "comparison_or_reveal"
+   ],
+   [
+    87.75,
+    90.25,
+    "route_or_corridor"
+   ],
+   [
+    90.25,
+    97.5,
+    "ending_payoff"
+   ]
+  ],
+  "BmNSUb8HxCA": [
+   [
+    0.0,
+    2.0,
+    "hook_3step_pullout"
+   ],
+   [
+    2.0,
+    3.5,
+    "hook_3step_pullout"
+   ],
+   [
+    3.5,
+    5.5,
+    "comparison_or_reveal"
+   ],
+   [
+    5.5,
+    7.0,
+    "comparison_or_reveal"
+   ],
+   [
+    7.0,
+    10.0,
+    "comparison_or_reveal"
+   ],
+   [
+    10.0,
+    11.75,
+    "establishing_or_other"
+   ],
+   [
+    11.75,
+    12.5,
+    "establishing_or_other"
+   ],
+   [
+    12.5,
+    14.0,
+    "establishing_or_other"
+   ],
+   [
+    14.0,
+    15.5,
+    "establishing_or_other"
+   ],
+   [
+    15.5,
+    17.5,
+    "establishing_or_other"
+   ],
+   [
+    17.5,
+    19.5,
+    "territory_shift"
+   ],
+   [
+    19.5,
+    24.0,
+    "comparison_or_reveal"
+   ],
+   [
+    24.0,
+    28.0,
+    "comparison_or_reveal"
+   ],
+   [
+    28.0,
+    33.25,
+    "route_or_corridor"
+   ],
+   [
+    33.25,
+    40.5,
+    "comparison_or_reveal"
+   ],
+   [
+    40.5,
+    41.5,
+    "establishing_or_other"
+   ],
+   [
+    41.5,
+    43.75,
+    "route_or_corridor"
+   ],
+   [
+    43.75,
+    45.75,
+    "comparison_or_reveal"
+   ],
+   [
+    45.75,
+    48.75,
+    "establishing_or_other"
+   ],
+   [
+    48.75,
+    53.5,
+    "establishing_or_other"
+   ],
+   [
+    53.5,
+    57.25,
+    "route_or_corridor"
+   ],
+   [
+    57.25,
+    58.5,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    58.5,
+    61.75,
+    "establishing_or_other"
+   ],
+   [
+    61.75,
+    68.75,
+    "territory_shift"
+   ],
+   [
+    68.75,
+    71.5,
+    "territory_shift"
+   ],
+   [
+    71.5,
+    72.75,
+    "establishing_or_other"
+   ],
+   [
+    72.75,
+    77.0,
+    "establishing_or_other"
+   ],
+   [
+    77.0,
+    79.75,
+    "establishing_or_other"
+   ],
+   [
+    79.75,
+    80.75,
+    "establishing_or_other"
+   ],
+   [
+    80.75,
+    87.0,
+    "territory_shift"
+   ],
+   [
+    87.0,
+    90.75,
+    "territory_shift"
+   ],
+   [
+    90.75,
+    96.0,
+    "ending_payoff"
+   ],
+   [
+    96.0,
+    101.0,
+    "ending_payoff"
+   ]
+  ],
+  "DOYcuJz1DJ4": [
+   [
+    0.0,
+    1.75,
+    "hook_3step_pullout"
+   ],
+   [
+    1.75,
+    9.25,
+    "hook_3step_pullout"
+   ],
+   [
+    9.25,
+    11.75,
+    "comparison_or_reveal"
+   ],
+   [
+    11.75,
+    12.75,
+    "establishing_or_other"
+   ],
+   [
+    12.75,
+    13.5,
+    "establishing_or_other"
+   ],
+   [
+    13.5,
+    16.75,
+    "establishing_or_other"
+   ],
+   [
+    16.75,
+    19.0,
+    "comparison_or_reveal"
+   ],
+   [
+    19.0,
+    20.25,
+    "comparison_or_reveal"
+   ],
+   [
+    20.25,
+    23.0,
+    "establishing_or_other"
+   ],
+   [
+    23.0,
+    27.25,
+    "territory_shift"
+   ],
+   [
+    27.25,
+    28.0,
+    "route_or_corridor"
+   ],
+   [
+    28.0,
+    39.0,
+    "comparison_or_reveal"
+   ],
+   [
+    39.0,
+    44.25,
+    "comparison_or_reveal"
+   ],
+   [
+    44.25,
+    48.25,
+    "territory_shift"
+   ],
+   [
+    48.25,
+    50.25,
+    "establishing_or_other"
+   ],
+   [
+    50.25,
+    52.5,
+    "establishing_or_other"
+   ],
+   [
+    52.5,
+    55.5,
+    "comparison_or_reveal"
+   ],
+   [
+    55.5,
+    67.25,
+    "comparison_or_reveal"
+   ],
+   [
+    67.25,
+    70.0,
+    "comparison_or_reveal"
+   ],
+   [
+    70.0,
+    72.25,
+    "comparison_or_reveal"
+   ],
+   [
+    72.25,
+    74.0,
+    "establishing_or_other"
+   ],
+   [
+    74.0,
+    75.75,
+    "establishing_or_other"
+   ],
+   [
+    75.75,
+    78.5,
+    "establishing_or_other"
+   ],
+   [
+    78.5,
+    85.75,
+    "comparison_or_reveal"
+   ],
+   [
+    85.75,
+    86.5,
+    "territory_shift"
+   ],
+   [
+    86.5,
+    87.25,
+    "route_or_corridor"
+   ],
+   [
+    87.25,
+    89.0,
+    "comparison_or_reveal"
+   ],
+   [
+    89.0,
+    92.75,
+    "ending_payoff"
+   ],
+   [
+    92.75,
+    95.75,
+    "ending_payoff"
+   ],
+   [
+    95.75,
+    96.75,
+    "ending_payoff"
+   ],
+   [
+    96.75,
+    98.0,
+    "ending_payoff"
+   ]
+  ],
+  "iZS0b9U9UPs": [
+   [
+    0.0,
+    1.75,
+    "hook_3step_pullout"
+   ],
+   [
+    1.75,
+    3.5,
+    "hook_3step_pullout"
+   ],
+   [
+    3.5,
+    6.25,
+    "route_or_corridor"
+   ],
+   [
+    6.25,
+    9.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    9.75,
+    11.0,
+    "establishing_or_other"
+   ],
+   [
+    11.0,
+    11.75,
+    "route_or_corridor"
+   ],
+   [
+    11.75,
+    21.25,
+    "route_or_corridor"
+   ],
+   [
+    21.25,
+    22.75,
+    "route_or_corridor"
+   ],
+   [
+    22.75,
+    27.5,
+    "comparison_or_reveal"
+   ],
+   [
+    27.5,
+    31.25,
+    "comparison_or_reveal"
+   ],
+   [
+    31.25,
+    34.75,
+    "comparison_or_reveal"
+   ],
+   [
+    34.75,
+    37.25,
+    "establishing_or_other"
+   ],
+   [
+    37.25,
+    38.0,
+    "establishing_or_other"
+   ],
+   [
+    38.0,
+    43.5,
+    "route_or_corridor"
+   ],
+   [
+    43.5,
+    50.5,
+    "comparison_or_reveal"
+   ],
+   [
+    50.5,
+    51.75,
+    "comparison_or_reveal"
+   ],
+   [
+    51.75,
+    62.0,
+    "ending_payoff"
+   ]
+  ],
+  "o4-ZkUMD0eQ": [
+   [
+    0.0,
+    8.5,
+    "hook_3step_pullout"
+   ],
+   [
+    8.5,
+    9.25,
+    "establishing_or_other"
+   ],
+   [
+    9.25,
+    10.25,
+    "establishing_or_other"
+   ],
+   [
+    10.25,
+    16.0,
+    "comparison_or_reveal"
+   ],
+   [
+    16.0,
+    18.25,
+    "comparison_or_reveal"
+   ],
+   [
+    18.25,
+    19.25,
+    "establishing_or_other"
+   ],
+   [
+    19.25,
+    23.75,
+    "comparison_or_reveal"
+   ],
+   [
+    23.75,
+    27.75,
+    "comparison_or_reveal"
+   ],
+   [
+    27.75,
+    35.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    35.75,
+    38.75,
+    "territory_shift"
+   ],
+   [
+    38.75,
+    41.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    41.75,
+    46.5,
+    "establishing_or_other"
+   ],
+   [
+    46.5,
+    50.0,
+    "comparison_or_reveal"
+   ],
+   [
+    50.0,
+    51.5,
+    "establishing_or_other"
+   ],
+   [
+    51.5,
+    54.0,
+    "establishing_or_other"
+   ],
+   [
+    54.0,
+    56.25,
+    "comparison_or_reveal"
+   ],
+   [
+    56.25,
+    61.0,
+    "comparison_or_reveal"
+   ],
+   [
+    61.0,
+    62.75,
+    "comparison_or_reveal"
+   ],
+   [
+    62.75,
+    69.0,
+    "comparison_or_reveal"
+   ],
+   [
+    69.0,
+    70.75,
+    "comparison_or_reveal"
+   ],
+   [
+    70.75,
+    77.5,
+    "route_or_corridor"
+   ],
+   [
+    77.5,
+    78.25,
+    "establishing_or_other"
+   ],
+   [
+    78.25,
+    79.5,
+    "establishing_or_other"
+   ],
+   [
+    79.5,
+    95.25,
+    "ending_payoff"
+   ],
+   [
+    95.25,
+    98.25,
+    "ending_payoff"
+   ]
+  ],
+  "oGrW_SVy-UI": [
+   [
+    0.0,
+    0.75,
+    "hook_3step_pullout"
+   ],
+   [
+    0.75,
+    2.5,
+    "hook_3step_pullout"
+   ],
+   [
+    2.5,
+    4.25,
+    "hook_3step_pullout"
+   ],
+   [
+    4.25,
+    7.25,
+    "comparison_or_reveal"
+   ],
+   [
+    7.25,
+    12.25,
+    "route_or_corridor"
+   ],
+   [
+    12.25,
+    17.75,
+    "comparison_or_reveal"
+   ],
+   [
+    17.75,
+    25.75,
+    "territory_shift"
+   ],
+   [
+    25.75,
+    27.75,
+    "territory_shift"
+   ],
+   [
+    27.75,
+    29.75,
+    "establishing_or_other"
+   ],
+   [
+    29.75,
+    34.5,
+    "territory_shift"
+   ],
+   [
+    34.5,
+    37.0,
+    "territory_shift"
+   ],
+   [
+    37.0,
+    38.5,
+    "establishing_or_other"
+   ],
+   [
+    38.5,
+    40.5,
+    "route_or_corridor"
+   ],
+   [
+    40.5,
+    42.25,
+    "territory_shift"
+   ],
+   [
+    42.25,
+    46.25,
+    "comparison_or_reveal"
+   ],
+   [
+    46.25,
+    50.75,
+    "establishing_or_other"
+   ],
+   [
+    50.75,
+    52.75,
+    "comparison_or_reveal"
+   ],
+   [
+    52.75,
+    56.0,
+    "comparison_or_reveal"
+   ],
+   [
+    56.0,
+    57.0,
+    "comparison_or_reveal"
+   ],
+   [
+    57.0,
+    62.5,
+    "comparison_or_reveal"
+   ],
+   [
+    62.5,
+    63.75,
+    "establishing_or_other"
+   ],
+   [
+    63.75,
+    65.75,
+    "establishing_or_other"
+   ],
+   [
+    65.75,
+    67.75,
+    "establishing_or_other"
+   ],
+   [
+    67.75,
+    69.25,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    69.25,
+    74.0,
+    "route_or_corridor"
+   ],
+   [
+    74.0,
+    75.25,
+    "establishing_or_other"
+   ],
+   [
+    75.25,
+    82.5,
+    "establishing_or_other"
+   ],
+   [
+    82.5,
+    87.75,
+    "comparison_or_reveal"
+   ],
+   [
+    87.75,
+    92.25,
+    "comparison_or_reveal"
+   ],
+   [
+    92.25,
+    97.0,
+    "ending_payoff"
+   ],
+   [
+    97.0,
+    100.75,
+    "ending_payoff"
+   ]
+  ],
+  "oTTBp0g4eXw": [
+   [
+    0.0,
+    1.75,
+    "hook_3step_pullout"
+   ],
+   [
+    1.75,
+    3.5,
+    "hook_3step_pullout"
+   ],
+   [
+    3.5,
+    4.25,
+    "comparison_or_reveal"
+   ],
+   [
+    4.25,
+    6.25,
+    "route_or_corridor"
+   ],
+   [
+    6.25,
+    8.25,
+    "establishing_or_other"
+   ],
+   [
+    8.25,
+    12.5,
+    "territory_shift"
+   ],
+   [
+    12.5,
+    17.5,
+    "comparison_or_reveal"
+   ],
+   [
+    17.5,
+    23.5,
+    "comparison_or_reveal"
+   ],
+   [
+    23.5,
+    24.5,
+    "route_or_corridor"
+   ],
+   [
+    24.5,
+    25.25,
+    "establishing_or_other"
+   ],
+   [
+    25.25,
+    29.0,
+    "establishing_or_other"
+   ],
+   [
+    29.0,
+    31.25,
+    "territory_shift"
+   ],
+   [
+    31.25,
+    35.5,
+    "establishing_or_other"
+   ],
+   [
+    35.5,
+    37.75,
+    "route_or_corridor"
+   ],
+   [
+    37.75,
+    40.0,
+    "establishing_or_other"
+   ],
+   [
+    40.0,
+    44.25,
+    "territory_shift"
+   ],
+   [
+    44.25,
+    47.75,
+    "establishing_or_other"
+   ],
+   [
+    47.75,
+    52.25,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    52.25,
+    55.5,
+    "comparison_or_reveal"
+   ],
+   [
+    55.5,
+    59.75,
+    "territory_shift"
+   ],
+   [
+    59.75,
+    61.75,
+    "establishing_or_other"
+   ],
+   [
+    61.75,
+    66.75,
+    "comparison_or_reveal"
+   ],
+   [
+    66.75,
+    67.5,
+    "route_or_corridor"
+   ],
+   [
+    67.5,
+    71.0,
+    "comparison_or_reveal"
+   ],
+   [
+    71.0,
+    74.5,
+    "comparison_or_reveal"
+   ],
+   [
+    74.5,
+    75.75,
+    "ending_payoff"
+   ],
+   [
+    75.75,
+    77.25,
+    "ending_payoff"
+   ],
+   [
+    77.25,
+    80.75,
+    "ending_payoff"
+   ]
+  ],
+  "pf2wPSCLr3o": [
+   [
+    0.0,
+    3.25,
+    "hook_3step_pullout"
+   ],
+   [
+    3.25,
+    5.75,
+    "hook_3step_pullout"
+   ],
+   [
+    5.75,
+    8.5,
+    "establishing_or_other"
+   ],
+   [
+    8.5,
+    11.25,
+    "comparison_or_reveal"
+   ],
+   [
+    11.25,
+    13.25,
+    "route_or_corridor"
+   ],
+   [
+    13.25,
+    15.0,
+    "establishing_or_other"
+   ],
+   [
+    15.0,
+    18.0,
+    "establishing_or_other"
+   ],
+   [
+    18.0,
+    20.0,
+    "establishing_or_other"
+   ],
+   [
+    20.0,
+    24.25,
+    "comparison_or_reveal"
+   ],
+   [
+    24.25,
+    26.25,
+    "route_or_corridor"
+   ],
+   [
+    26.25,
+    30.25,
+    "comparison_or_reveal"
+   ],
+   [
+    30.25,
+    32.75,
+    "comparison_or_reveal"
+   ],
+   [
+    32.75,
+    39.75,
+    "comparison_or_reveal"
+   ],
+   [
+    39.75,
+    44.25,
+    "comparison_or_reveal"
+   ],
+   [
+    44.25,
+    53.75,
+    "comparison_or_reveal"
+   ],
+   [
+    53.75,
+    55.25,
+    "route_or_corridor"
+   ],
+   [
+    55.25,
+    60.25,
+    "route_or_corridor"
+   ],
+   [
+    60.25,
+    68.0,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    68.0,
+    71.75,
+    "comparison_or_reveal"
+   ],
+   [
+    71.75,
+    74.25,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    74.25,
+    78.5,
+    "territory_shift"
+   ],
+   [
+    78.5,
+    85.25,
+    "ending_payoff"
+   ]
+  ],
+  "6yqQ2N7Yy1Q": [
+   [
+    0.0,
+    52.5,
+    "hook_3step_pullout"
+   ],
+   [
+    52.5,
+    54.5,
+    "ending_payoff"
+   ],
+   [
+    54.5,
+    60.0,
+    "ending_payoff"
+   ]
+  ],
+  "DjhZuN0woDY": [
+   [
+    0.0,
+    0.75,
+    "hook_3step_pullout"
+   ],
+   [
+    0.75,
+    4.0,
+    "hook_3step_pullout"
+   ],
+   [
+    4.0,
+    9.5,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    9.5,
+    19.75,
+    "route_or_corridor"
+   ],
+   [
+    19.75,
+    22.75,
+    "territory_shift"
+   ],
+   [
+    22.75,
+    29.0,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    29.0,
+    32.25,
+    "establishing_or_other"
+   ],
+   [
+    32.25,
+    34.25,
+    "route_or_corridor"
+   ],
+   [
+    34.25,
+    43.5,
+    "route_or_corridor"
+   ],
+   [
+    43.5,
+    52.25,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    52.25,
+    60.0,
+    "ending_payoff"
+   ]
+  ],
+  "FmWxPKSGdms": [
+   [
+    0.0,
+    1.5,
+    "hook_3step_pullout"
+   ],
+   [
+    1.5,
+    2.5,
+    "hook_3step_pullout"
+   ],
+   [
+    2.5,
+    4.25,
+    "hook_3step_pullout"
+   ],
+   [
+    4.25,
+    11.5,
+    "route_or_corridor"
+   ],
+   [
+    11.5,
+    16.25,
+    "establishing_or_other"
+   ],
+   [
+    16.25,
+    17.75,
+    "establishing_or_other"
+   ],
+   [
+    17.75,
+    24.0,
+    "comparison_or_reveal"
+   ],
+   [
+    24.0,
+    25.75,
+    "comparison_or_reveal"
+   ],
+   [
+    25.75,
+    26.75,
+    "comparison_or_reveal"
+   ],
+   [
+    26.75,
+    28.25,
+    "comparison_or_reveal"
+   ],
+   [
+    28.25,
+    31.5,
+    "comparison_or_reveal"
+   ],
+   [
+    31.5,
+    32.5,
+    "comparison_or_reveal"
+   ],
+   [
+    32.5,
+    36.5,
+    "establishing_or_other"
+   ],
+   [
+    36.5,
+    38.5,
+    "comparison_or_reveal"
+   ],
+   [
+    38.5,
+    40.25,
+    "comparison_or_reveal"
+   ],
+   [
+    40.25,
+    41.0,
+    "establishing_or_other"
+   ],
+   [
+    41.0,
+    42.75,
+    "comparison_or_reveal"
+   ],
+   [
+    42.75,
+    50.75,
+    "comparison_or_reveal"
+   ],
+   [
+    50.75,
+    54.5,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    54.5,
+    57.0,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    57.0,
+    64.25,
+    "route_or_corridor"
+   ],
+   [
+    64.25,
+    68.25,
+    "ending_payoff"
+   ],
+   [
+    68.25,
+    73.25,
+    "ending_payoff"
+   ]
+  ],
+  "O96MiXxXz6k": [
+   [
+    0.0,
+    0.75,
+    "hook_3step_pullout"
+   ],
+   [
+    0.75,
+    2.0,
+    "hook_3step_pullout"
+   ],
+   [
+    2.0,
+    3.75,
+    "hook_3step_pullout"
+   ],
+   [
+    3.75,
+    7.75,
+    "establishing_or_other"
+   ],
+   [
+    7.75,
+    10.75,
+    "establishing_or_other"
+   ],
+   [
+    10.75,
+    15.0,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    15.0,
+    36.25,
+    "route_or_corridor"
+   ],
+   [
+    36.25,
+    42.0,
+    "route_or_corridor"
+   ],
+   [
+    42.0,
+    44.0,
+    "establishing_or_other"
+   ],
+   [
+    44.0,
+    51.75,
+    "territory_shift"
+   ],
+   [
+    51.75,
+    54.25,
+    "ending_payoff"
+   ],
+   [
+    54.25,
+    60.0,
+    "ending_payoff"
+   ]
+  ],
+  "b-2lOYwi9q8": [
+   [
+    0.0,
+    0.75,
+    "hook_3step_pullout"
+   ],
+   [
+    0.75,
+    14.25,
+    "hook_3step_pullout"
+   ],
+   [
+    14.25,
+    23.25,
+    "comparison_or_reveal"
+   ],
+   [
+    23.25,
+    53.0,
+    "comparison_or_reveal"
+   ],
+   [
+    53.0,
+    78.75,
+    "comparison_or_reveal"
+   ],
+   [
+    78.75,
+    88.0,
+    "ending_payoff"
+   ]
+  ],
+  "mB1U5W8nwTg": [
+   [
+    0.0,
+    0.75,
+    "hook_3step_pullout"
+   ],
+   [
+    0.75,
+    2.5,
+    "hook_3step_pullout"
+   ],
+   [
+    2.5,
+    3.75,
+    "hook_3step_pullout"
+   ],
+   [
+    3.75,
+    8.5,
+    "comparison_or_reveal"
+   ],
+   [
+    8.5,
+    12.0,
+    "route_or_corridor"
+   ],
+   [
+    12.0,
+    16.5,
+    "comparison_or_reveal"
+   ],
+   [
+    16.5,
+    18.5,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    18.5,
+    20.75,
+    "comparison_or_reveal"
+   ],
+   [
+    20.75,
+    24.25,
+    "establishing_or_other"
+   ],
+   [
+    24.25,
+    27.75,
+    "establishing_or_other"
+   ],
+   [
+    27.75,
+    30.0,
+    "territory_shift"
+   ],
+   [
+    30.0,
+    33.0,
+    "establishing_or_other"
+   ],
+   [
+    33.0,
+    37.75,
+    "territory_shift"
+   ],
+   [
+    37.75,
+    39.25,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    39.25,
+    47.5,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    47.5,
+    49.25,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    49.25,
+    53.0,
+    "route_or_corridor"
+   ],
+   [
+    53.0,
+    58.75,
+    "establishing_or_other"
+   ],
+   [
+    58.75,
+    78.25,
+    "ending_payoff"
+   ],
+   [
+    78.25,
+    80.5,
+    "ending_payoff"
+   ]
+  ],
+  "mtXDt-TJht4": [
+   [
+    0.0,
+    0.75,
+    "hook_3step_pullout"
+   ],
+   [
+    0.75,
+    5.75,
+    "hook_3step_pullout"
+   ],
+   [
+    5.75,
+    8.25,
+    "establishing_or_other"
+   ],
+   [
+    8.25,
+    10.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    10.75,
+    22.5,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    22.5,
+    23.25,
+    "establishing_or_other"
+   ],
+   [
+    23.25,
+    39.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    39.75,
+    40.75,
+    "route_or_corridor"
+   ],
+   [
+    40.75,
+    48.25,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    48.25,
+    49.25,
+    "establishing_or_other"
+   ],
+   [
+    49.25,
+    54.75,
+    "establishing_or_other"
+   ],
+   [
+    54.75,
+    56.5,
+    "comparison_or_reveal"
+   ],
+   [
+    56.5,
+    62.0,
+    "establishing_or_other"
+   ],
+   [
+    62.0,
+    62.75,
+    "establishing_or_other"
+   ],
+   [
+    62.75,
+    69.75,
+    "comparison_or_reveal"
+   ],
+   [
+    69.75,
+    79.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    79.75,
+    82.25,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    82.25,
+    93.25,
+    "route_or_corridor"
+   ],
+   [
+    93.25,
+    99.25,
+    "ending_payoff"
+   ],
+   [
+    99.25,
+    102.75,
+    "ending_payoff"
+   ]
+  ],
+  "odfKkOyob24": [
+   [
+    0.0,
+    1.0,
+    "hook_3step_pullout"
+   ],
+   [
+    1.0,
+    3.25,
+    "hook_3step_pullout"
+   ],
+   [
+    3.25,
+    6.0,
+    "hook_3step_pullout"
+   ],
+   [
+    6.0,
+    9.5,
+    "route_or_corridor"
+   ],
+   [
+    9.5,
+    24.75,
+    "territory_shift"
+   ],
+   [
+    24.75,
+    26.0,
+    "establishing_or_other"
+   ],
+   [
+    26.0,
+    27.0,
+    "establishing_or_other"
+   ],
+   [
+    27.0,
+    28.25,
+    "establishing_or_other"
+   ],
+   [
+    28.25,
+    37.0,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    37.0,
+    40.25,
+    "route_or_corridor"
+   ],
+   [
+    40.25,
+    41.0,
+    "establishing_or_other"
+   ],
+   [
+    41.0,
+    41.75,
+    "route_or_corridor"
+   ],
+   [
+    41.75,
+    55.0,
+    "ending_payoff"
+   ],
+   [
+    55.0,
+    56.0,
+    "ending_payoff"
+   ],
+   [
+    56.0,
+    56.75,
+    "ending_payoff"
+   ],
+   [
+    56.75,
+    60.0,
+    "ending_payoff"
+   ]
+  ],
+  "v-LJaB8y438": [
+   [
+    0.0,
+    0.75,
+    "hook_3step_pullout"
+   ],
+   [
+    0.75,
+    6.75,
+    "hook_3step_pullout"
+   ],
+   [
+    6.75,
+    12.25,
+    "territory_shift"
+   ],
+   [
+    12.25,
+    24.5,
+    "comparison_or_reveal"
+   ],
+   [
+    24.5,
+    28.75,
+    "establishing_or_other"
+   ],
+   [
+    28.75,
+    30.75,
+    "establishing_or_other"
+   ],
+   [
+    30.75,
+    39.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    39.75,
+    47.75,
+    "route_or_corridor"
+   ],
+   [
+    47.75,
+    50.75,
+    "establishing_or_other"
+   ],
+   [
+    50.75,
+    53.5,
+    "route_or_corridor"
+   ],
+   [
+    53.5,
+    68.5,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    68.5,
+    75.25,
+    "establishing_or_other"
+   ],
+   [
+    75.25,
+    78.5,
+    "establishing_or_other"
+   ],
+   [
+    78.5,
+    87.5,
+    "establishing_or_other"
+   ],
+   [
+    87.5,
+    93.25,
+    "ending_payoff"
+   ],
+   [
+    93.25,
+    94.25,
+    "ending_payoff"
+   ]
+  ],
+  "yMplWGXdA3Q": [
+   [
+    0.0,
+    1.0,
+    "hook_3step_pullout"
+   ],
+   [
+    1.0,
+    4.75,
+    "hook_3step_pullout"
+   ],
+   [
+    4.75,
+    6.75,
+    "establishing_or_other"
+   ],
+   [
+    6.75,
+    10.5,
+    "establishing_or_other"
+   ],
+   [
+    10.5,
+    11.5,
+    "establishing_or_other"
+   ],
+   [
+    11.5,
+    13.5,
+    "establishing_or_other"
+   ],
+   [
+    13.5,
+    18.5,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    18.5,
+    20.25,
+    "establishing_or_other"
+   ],
+   [
+    20.25,
+    23.5,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    23.5,
+    27.0,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    27.0,
+    41.25,
+    "comparison_or_reveal"
+   ],
+   [
+    41.25,
+    46.0,
+    "comparison_or_reveal"
+   ],
+   [
+    46.0,
+    46.75,
+    "establishing_or_other"
+   ],
+   [
+    46.75,
+    49.5,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    49.5,
+    50.5,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    50.5,
+    54.25,
+    "ending_payoff"
+   ],
+   [
+    54.25,
+    55.25,
+    "ending_payoff"
+   ],
+   [
+    55.25,
+    58.5,
+    "ending_payoff"
+   ],
+   [
+    58.5,
+    60.0,
+    "ending_payoff"
+   ]
+  ],
+  "1uNHTEsV5ww": [
+   [
+    0.0,
+    1.5,
+    "hook_3step_pullout"
+   ],
+   [
+    1.5,
+    6.5,
+    "hook_3step_pullout"
+   ],
+   [
+    6.5,
+    8.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    8.75,
+    9.5,
+    "establishing_or_other"
+   ],
+   [
+    9.5,
+    11.0,
+    "territory_shift"
+   ],
+   [
+    11.0,
+    11.75,
+    "establishing_or_other"
+   ],
+   [
+    11.75,
+    13.0,
+    "establishing_or_other"
+   ],
+   [
+    13.0,
+    16.25,
+    "territory_shift"
+   ],
+   [
+    16.25,
+    20.0,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    20.0,
+    24.75,
+    "route_or_corridor"
+   ],
+   [
+    24.75,
+    27.25,
+    "comparison_or_reveal"
+   ],
+   [
+    27.25,
+    29.5,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    29.5,
+    36.5,
+    "route_or_corridor"
+   ],
+   [
+    36.5,
+    39.5,
+    "comparison_or_reveal"
+   ],
+   [
+    39.5,
+    41.0,
+    "establishing_or_other"
+   ],
+   [
+    41.0,
+    43.0,
+    "comparison_or_reveal"
+   ],
+   [
+    43.0,
+    44.5,
+    "comparison_or_reveal"
+   ],
+   [
+    44.5,
+    46.5,
+    "comparison_or_reveal"
+   ],
+   [
+    46.5,
+    48.25,
+    "establishing_or_other"
+   ],
+   [
+    48.25,
+    54.25,
+    "comparison_or_reveal"
+   ]
+  ],
+  "2JFg1dLdufY": [
+   [
+    0.0,
+    0.75,
+    "hook_3step_pullout"
+   ],
+   [
+    0.75,
+    2.25,
+    "hook_3step_pullout"
+   ],
+   [
+    2.25,
+    5.5,
+    "hook_3step_pullout"
+   ],
+   [
+    5.5,
+    9.0,
+    "establishing_or_other"
+   ],
+   [
+    9.0,
+    12.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    12.75,
+    21.25,
+    "route_or_corridor"
+   ],
+   [
+    21.25,
+    27.25,
+    "establishing_or_other"
+   ],
+   [
+    27.25,
+    29.25,
+    "establishing_or_other"
+   ],
+   [
+    29.25,
+    31.0,
+    "territory_shift"
+   ],
+   [
+    31.0,
+    32.75,
+    "route_or_corridor"
+   ],
+   [
+    32.75,
+    35.5,
+    "territory_shift"
+   ],
+   [
+    35.5,
+    40.0,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    40.0,
+    52.0,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    52.0,
+    53.25,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    53.25,
+    54.5,
+    "establishing_or_other"
+   ]
+  ],
+  "4UXbd7uvICo": [
+   [
+    0.0,
+    3.75,
+    "hook_3step_pullout"
+   ],
+   [
+    3.75,
+    5.75,
+    "establishing_or_other"
+   ],
+   [
+    5.75,
+    8.25,
+    "establishing_or_other"
+   ],
+   [
+    8.25,
+    9.25,
+    "establishing_or_other"
+   ],
+   [
+    9.25,
+    15.25,
+    "route_or_corridor"
+   ],
+   [
+    15.25,
+    19.5,
+    "territory_shift"
+   ],
+   [
+    19.5,
+    20.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    20.75,
+    23.5,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    23.5,
+    28.25,
+    "territory_shift"
+   ],
+   [
+    28.25,
+    34.75,
+    "territory_shift"
+   ],
+   [
+    34.75,
+    37.5,
+    "establishing_or_other"
+   ],
+   [
+    37.5,
+    38.5,
+    "establishing_or_other"
+   ],
+   [
+    38.5,
+    42.0,
+    "comparison_or_reveal"
+   ],
+   [
+    42.0,
+    45.75,
+    "comparison_or_reveal"
+   ],
+   [
+    45.75,
+    47.0,
+    "establishing_or_other"
+   ],
+   [
+    47.0,
+    49.0,
+    "route_or_corridor"
+   ],
+   [
+    49.0,
+    50.25,
+    "establishing_or_other"
+   ],
+   [
+    50.25,
+    55.75,
+    "route_or_corridor"
+   ]
+  ],
+  "AnGkY-XiFJQ": [
+   [
+    0.0,
+    2.0,
+    "hook_3step_pullout"
+   ],
+   [
+    2.0,
+    4.0,
+    "hook_3step_pullout"
+   ],
+   [
+    4.0,
+    11.25,
+    "route_or_corridor"
+   ],
+   [
+    11.25,
+    20.25,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    20.25,
+    22.5,
+    "territory_shift"
+   ],
+   [
+    22.5,
+    25.0,
+    "establishing_or_other"
+   ],
+   [
+    25.0,
+    28.5,
+    "establishing_or_other"
+   ],
+   [
+    28.5,
+    29.5,
+    "establishing_or_other"
+   ],
+   [
+    29.5,
+    31.25,
+    "establishing_or_other"
+   ],
+   [
+    31.25,
+    33.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    33.75,
+    35.25,
+    "establishing_or_other"
+   ],
+   [
+    35.25,
+    37.75,
+    "territory_shift"
+   ],
+   [
+    37.75,
+    43.25,
+    "establishing_or_other"
+   ],
+   [
+    43.25,
+    47.0,
+    "comparison_or_reveal"
+   ],
+   [
+    47.0,
+    54.25,
+    "establishing_or_other"
+   ]
+  ],
+  "D0AWufa4iv4": [
+   [
+    0.0,
+    8.0,
+    "hook_3step_pullout"
+   ],
+   [
+    8.0,
+    11.0,
+    "establishing_or_other"
+   ],
+   [
+    11.0,
+    11.75,
+    "establishing_or_other"
+   ],
+   [
+    11.75,
+    13.25,
+    "establishing_or_other"
+   ],
+   [
+    13.25,
+    14.75,
+    "establishing_or_other"
+   ],
+   [
+    14.75,
+    16.25,
+    "establishing_or_other"
+   ],
+   [
+    16.25,
+    17.25,
+    "establishing_or_other"
+   ],
+   [
+    17.25,
+    18.75,
+    "comparison_or_reveal"
+   ],
+   [
+    18.75,
+    19.75,
+    "comparison_or_reveal"
+   ],
+   [
+    19.75,
+    20.75,
+    "establishing_or_other"
+   ],
+   [
+    20.75,
+    23.75,
+    "route_or_corridor"
+   ],
+   [
+    23.75,
+    27.5,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    27.5,
+    28.25,
+    "establishing_or_other"
+   ],
+   [
+    28.25,
+    29.0,
+    "establishing_or_other"
+   ],
+   [
+    29.0,
+    30.5,
+    "route_or_corridor"
+   ],
+   [
+    30.5,
+    33.0,
+    "territory_shift"
+   ],
+   [
+    33.0,
+    35.5,
+    "establishing_or_other"
+   ],
+   [
+    35.5,
+    38.25,
+    "route_or_corridor"
+   ],
+   [
+    38.25,
+    41.25,
+    "establishing_or_other"
+   ],
+   [
+    41.25,
+    43.25,
+    "establishing_or_other"
+   ],
+   [
+    43.25,
+    44.25,
+    "route_or_corridor"
+   ],
+   [
+    44.25,
+    46.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    46.75,
+    48.25,
+    "route_or_corridor"
+   ],
+   [
+    48.25,
+    49.75,
+    "establishing_or_other"
+   ],
+   [
+    49.75,
+    50.5,
+    "territory_shift"
+   ],
+   [
+    50.5,
+    53.5,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    53.5,
+    54.5,
+    "establishing_or_other"
+   ]
+  ],
+  "E5nHHuJ1LXc": [
+   [
+    0.0,
+    1.0,
+    "hook_3step_pullout"
+   ],
+   [
+    1.0,
+    5.25,
+    "comparison_or_reveal"
+   ],
+   [
+    5.25,
+    6.0,
+    "establishing_or_other"
+   ],
+   [
+    6.0,
+    8.0,
+    "establishing_or_other"
+   ],
+   [
+    8.0,
+    12.75,
+    "route_or_corridor"
+   ],
+   [
+    12.75,
+    21.75,
+    "route_or_corridor"
+   ],
+   [
+    21.75,
+    27.75,
+    "establishing_or_other"
+   ],
+   [
+    27.75,
+    37.5,
+    "territory_shift"
+   ],
+   [
+    37.5,
+    41.5,
+    "route_or_corridor"
+   ],
+   [
+    41.5,
+    44.5,
+    "route_or_corridor"
+   ],
+   [
+    44.5,
+    52.25,
+    "establishing_or_other"
+   ],
+   [
+    52.25,
+    55.0,
+    "territory_shift"
+   ],
+   [
+    55.0,
+    55.75,
+    "establishing_or_other"
+   ]
+  ],
+  "E6J3Etw2QFw": [
+   [
+    0.0,
+    6.5,
+    "hook_3step_pullout"
+   ],
+   [
+    6.5,
+    17.5,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    17.5,
+    20.0,
+    "establishing_or_other"
+   ],
+   [
+    20.0,
+    25.0,
+    "route_or_corridor"
+   ],
+   [
+    25.0,
+    28.0,
+    "territory_shift"
+   ],
+   [
+    28.0,
+    29.5,
+    "territory_shift"
+   ],
+   [
+    29.5,
+    31.25,
+    "comparison_or_reveal"
+   ],
+   [
+    31.25,
+    32.5,
+    "establishing_or_other"
+   ],
+   [
+    32.5,
+    35.0,
+    "route_or_corridor"
+   ],
+   [
+    35.0,
+    37.5,
+    "comparison_or_reveal"
+   ],
+   [
+    37.5,
+    42.75,
+    "comparison_or_reveal"
+   ],
+   [
+    42.75,
+    46.25,
+    "route_or_corridor"
+   ],
+   [
+    46.25,
+    55.0,
+    "route_or_corridor"
+   ]
+  ],
+  "HA1hs67ThXc": [
+   [
+    0.0,
+    2.75,
+    "hook_3step_pullout"
+   ],
+   [
+    2.75,
+    13.25,
+    "hook_3step_pullout"
+   ],
+   [
+    13.25,
+    14.25,
+    "establishing_or_other"
+   ],
+   [
+    14.25,
+    18.25,
+    "establishing_or_other"
+   ],
+   [
+    18.25,
+    23.0,
+    "establishing_or_other"
+   ],
+   [
+    23.0,
+    27.5,
+    "establishing_or_other"
+   ],
+   [
+    27.5,
+    31.5,
+    "establishing_or_other"
+   ],
+   [
+    31.5,
+    33.25,
+    "comparison_or_reveal"
+   ],
+   [
+    33.25,
+    41.75,
+    "establishing_or_other"
+   ],
+   [
+    41.75,
+    44.0,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    44.0,
+    46.0,
+    "route_or_corridor"
+   ],
+   [
+    46.0,
+    48.5,
+    "territory_shift"
+   ],
+   [
+    48.5,
+    55.0,
+    "establishing_or_other"
+   ],
+   [
+    55.0,
+    56.0,
+    "establishing_or_other"
+   ]
+  ],
+  "J_sNJjrN4J4": [
+   [
+    0.0,
+    7.25,
+    "hook_3step_pullout"
+   ],
+   [
+    7.25,
+    14.0,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    14.0,
+    20.25,
+    "establishing_or_other"
+   ],
+   [
+    20.25,
+    42.75,
+    "territory_shift"
+   ],
+   [
+    42.75,
+    45.25,
+    "establishing_or_other"
+   ],
+   [
+    45.25,
+    51.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    51.75,
+    53.75,
+    "territory_shift"
+   ],
+   [
+    53.75,
+    58.75,
+    "route_or_corridor"
+   ],
+   [
+    58.75,
+    61.0,
+    "battle_or_chokepoint_flash"
+   ]
+  ],
+  "KxT7OmBSSi8": [
+   [
+    0.0,
+    6.75,
+    "hook_3step_pullout"
+   ],
+   [
+    6.75,
+    14.25,
+    "territory_shift"
+   ],
+   [
+    14.25,
+    17.5,
+    "route_or_corridor"
+   ],
+   [
+    17.5,
+    18.25,
+    "establishing_or_other"
+   ],
+   [
+    18.25,
+    21.0,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    21.0,
+    24.0,
+    "establishing_or_other"
+   ],
+   [
+    24.0,
+    25.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    25.75,
+    27.75,
+    "establishing_or_other"
+   ],
+   [
+    27.75,
+    34.25,
+    "comparison_or_reveal"
+   ],
+   [
+    34.25,
+    35.5,
+    "route_or_corridor"
+   ],
+   [
+    35.5,
+    38.5,
+    "territory_shift"
+   ],
+   [
+    38.5,
+    39.25,
+    "establishing_or_other"
+   ],
+   [
+    39.25,
+    44.75,
+    "comparison_or_reveal"
+   ],
+   [
+    44.75,
+    50.25,
+    "route_or_corridor"
+   ],
+   [
+    50.25,
+    55.0,
+    "battle_or_chokepoint_flash"
+   ]
+  ],
+  "OOlrZEXV_rk": [
+   [
+    0.0,
+    2.25,
+    "hook_3step_pullout"
+   ],
+   [
+    2.25,
+    3.5,
+    "hook_3step_pullout"
+   ],
+   [
+    3.5,
+    11.0,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    11.0,
+    17.0,
+    "territory_shift"
+   ],
+   [
+    17.0,
+    18.75,
+    "territory_shift"
+   ],
+   [
+    18.75,
+    21.75,
+    "territory_shift"
+   ],
+   [
+    21.75,
+    22.5,
+    "establishing_or_other"
+   ],
+   [
+    22.5,
+    25.25,
+    "territory_shift"
+   ],
+   [
+    25.25,
+    28.0,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    28.0,
+    35.25,
+    "territory_shift"
+   ],
+   [
+    35.25,
+    42.5,
+    "comparison_or_reveal"
+   ],
+   [
+    42.5,
+    50.25,
+    "territory_shift"
+   ],
+   [
+    50.25,
+    54.5,
+    "route_or_corridor"
+   ]
+  ],
+  "PPe8yNfztYc": [
+   [
+    0.0,
+    0.75,
+    "hook_3step_pullout"
+   ],
+   [
+    0.75,
+    10.75,
+    "hook_3step_pullout"
+   ],
+   [
+    10.75,
+    13.0,
+    "establishing_or_other"
+   ],
+   [
+    13.0,
+    16.75,
+    "comparison_or_reveal"
+   ],
+   [
+    16.75,
+    19.25,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    19.25,
+    20.25,
+    "route_or_corridor"
+   ],
+   [
+    20.25,
+    23.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    23.75,
+    25.0,
+    "territory_shift"
+   ],
+   [
+    25.0,
+    27.75,
+    "establishing_or_other"
+   ],
+   [
+    27.75,
+    30.5,
+    "territory_shift"
+   ],
+   [
+    30.5,
+    36.25,
+    "establishing_or_other"
+   ],
+   [
+    36.25,
+    40.5,
+    "establishing_or_other"
+   ],
+   [
+    40.5,
+    52.5,
+    "route_or_corridor"
+   ],
+   [
+    52.5,
+    54.25,
+    "comparison_or_reveal"
+   ],
+   [
+    54.25,
+    55.0,
+    "route_or_corridor"
+   ]
+  ],
+  "RZMD4jQBvcQ": [
+   [
+    0.0,
+    0.75,
+    "hook_3step_pullout"
+   ],
+   [
+    0.75,
+    4.5,
+    "hook_3step_pullout"
+   ],
+   [
+    4.5,
+    8.75,
+    "route_or_corridor"
+   ],
+   [
+    8.75,
+    13.0,
+    "route_or_corridor"
+   ],
+   [
+    13.0,
+    13.75,
+    "establishing_or_other"
+   ],
+   [
+    13.75,
+    17.0,
+    "comparison_or_reveal"
+   ],
+   [
+    17.0,
+    25.25,
+    "route_or_corridor"
+   ],
+   [
+    25.25,
+    26.0,
+    "establishing_or_other"
+   ],
+   [
+    26.0,
+    34.5,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    34.5,
+    37.25,
+    "route_or_corridor"
+   ],
+   [
+    37.25,
+    43.0,
+    "route_or_corridor"
+   ],
+   [
+    43.0,
+    46.75,
+    "territory_shift"
+   ],
+   [
+    46.75,
+    49.5,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    49.5,
+    51.25,
+    "route_or_corridor"
+   ],
+   [
+    51.25,
+    55.0,
+    "establishing_or_other"
+   ],
+   [
+    55.0,
+    55.75,
+    "establishing_or_other"
+   ]
+  ],
+  "T2muEW1Jn3M": [
+   [
+    0.0,
+    0.75,
+    "hook_3step_pullout"
+   ],
+   [
+    0.75,
+    4.25,
+    "hook_3step_pullout"
+   ],
+   [
+    4.25,
+    13.5,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    13.5,
+    16.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    16.75,
+    22.75,
+    "establishing_or_other"
+   ],
+   [
+    22.75,
+    23.75,
+    "establishing_or_other"
+   ],
+   [
+    23.75,
+    34.0,
+    "establishing_or_other"
+   ],
+   [
+    34.0,
+    35.5,
+    "establishing_or_other"
+   ],
+   [
+    35.5,
+    37.75,
+    "comparison_or_reveal"
+   ],
+   [
+    37.75,
+    40.0,
+    "establishing_or_other"
+   ],
+   [
+    40.0,
+    42.75,
+    "comparison_or_reveal"
+   ],
+   [
+    42.75,
+    44.25,
+    "comparison_or_reveal"
+   ],
+   [
+    44.25,
+    47.5,
+    "territory_shift"
+   ],
+   [
+    47.5,
+    49.0,
+    "comparison_or_reveal"
+   ],
+   [
+    49.0,
+    54.75,
+    "establishing_or_other"
+   ]
+  ],
+  "TIP_4hrzLTk": [
+   [
+    0.0,
+    1.0,
+    "hook_3step_pullout"
+   ],
+   [
+    1.0,
+    5.5,
+    "hook_3step_pullout"
+   ],
+   [
+    5.5,
+    10.5,
+    "route_or_corridor"
+   ],
+   [
+    10.5,
+    14.0,
+    "route_or_corridor"
+   ],
+   [
+    14.0,
+    16.0,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    16.0,
+    19.5,
+    "territory_shift"
+   ],
+   [
+    19.5,
+    29.25,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    29.25,
+    31.5,
+    "establishing_or_other"
+   ],
+   [
+    31.5,
+    35.25,
+    "establishing_or_other"
+   ],
+   [
+    35.25,
+    51.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    51.75,
+    58.5,
+    "establishing_or_other"
+   ],
+   [
+    58.5,
+    61.25,
+    "establishing_or_other"
+   ]
+  ],
+  "TW4eVecRL7g": [
+   [
+    0.0,
+    0.75,
+    "hook_3step_pullout"
+   ],
+   [
+    0.75,
+    6.25,
+    "hook_3step_pullout"
+   ],
+   [
+    6.25,
+    12.0,
+    "territory_shift"
+   ],
+   [
+    12.0,
+    13.75,
+    "establishing_or_other"
+   ],
+   [
+    13.75,
+    18.75,
+    "comparison_or_reveal"
+   ],
+   [
+    18.75,
+    21.25,
+    "route_or_corridor"
+   ],
+   [
+    21.25,
+    25.5,
+    "establishing_or_other"
+   ],
+   [
+    25.5,
+    27.0,
+    "territory_shift"
+   ],
+   [
+    27.0,
+    29.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    29.75,
+    34.5,
+    "comparison_or_reveal"
+   ],
+   [
+    34.5,
+    60.75,
+    "comparison_or_reveal"
+   ]
+  ],
+  "XpYfmHoPEAs": [
+   [
+    0.0,
+    7.0,
+    "hook_3step_pullout"
+   ],
+   [
+    7.0,
+    10.75,
+    "territory_shift"
+   ],
+   [
+    10.75,
+    11.75,
+    "establishing_or_other"
+   ],
+   [
+    11.75,
+    15.75,
+    "route_or_corridor"
+   ],
+   [
+    15.75,
+    16.5,
+    "establishing_or_other"
+   ],
+   [
+    16.5,
+    21.75,
+    "route_or_corridor"
+   ],
+   [
+    21.75,
+    25.0,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    25.0,
+    31.0,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    31.0,
+    33.75,
+    "territory_shift"
+   ],
+   [
+    33.75,
+    39.25,
+    "comparison_or_reveal"
+   ],
+   [
+    39.25,
+    50.75,
+    "route_or_corridor"
+   ],
+   [
+    50.75,
+    54.75,
+    "establishing_or_other"
+   ]
+  ],
+  "ZwZo-3ZLbA4": [
+   [
+    0.0,
+    10.5,
+    "hook_3step_pullout"
+   ],
+   [
+    10.5,
+    13.25,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    13.25,
+    15.75,
+    "territory_shift"
+   ],
+   [
+    15.75,
+    17.75,
+    "establishing_or_other"
+   ],
+   [
+    17.75,
+    36.25,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    36.25,
+    38.0,
+    "establishing_or_other"
+   ],
+   [
+    38.0,
+    43.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    43.75,
+    48.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    48.75,
+    50.0,
+    "establishing_or_other"
+   ],
+   [
+    50.0,
+    51.0,
+    "comparison_or_reveal"
+   ],
+   [
+    51.0,
+    53.25,
+    "comparison_or_reveal"
+   ]
+  ],
+  "_QU75do-9OE": [
+   [
+    0.0,
+    1.5,
+    "hook_3step_pullout"
+   ],
+   [
+    1.5,
+    11.25,
+    "hook_3step_pullout"
+   ],
+   [
+    11.25,
+    12.25,
+    "route_or_corridor"
+   ],
+   [
+    12.25,
+    15.75,
+    "comparison_or_reveal"
+   ],
+   [
+    15.75,
+    34.75,
+    "comparison_or_reveal"
+   ],
+   [
+    34.75,
+    47.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    47.75,
+    51.25,
+    "establishing_or_other"
+   ],
+   [
+    51.25,
+    54.75,
+    "establishing_or_other"
+   ]
+  ],
+  "b4LUewGSPJQ": [
+   [
+    0.0,
+    0.75,
+    "hook_3step_pullout"
+   ],
+   [
+    0.75,
+    2.5,
+    "hook_3step_pullout"
+   ],
+   [
+    2.5,
+    4.0,
+    "hook_3step_pullout"
+   ],
+   [
+    4.0,
+    5.75,
+    "comparison_or_reveal"
+   ],
+   [
+    5.75,
+    7.25,
+    "establishing_or_other"
+   ],
+   [
+    7.25,
+    14.0,
+    "comparison_or_reveal"
+   ],
+   [
+    14.0,
+    17.25,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    17.25,
+    19.25,
+    "comparison_or_reveal"
+   ],
+   [
+    19.25,
+    21.25,
+    "establishing_or_other"
+   ],
+   [
+    21.25,
+    22.75,
+    "establishing_or_other"
+   ],
+   [
+    22.75,
+    28.25,
+    "establishing_or_other"
+   ],
+   [
+    28.25,
+    29.25,
+    "route_or_corridor"
+   ],
+   [
+    29.25,
+    33.0,
+    "establishing_or_other"
+   ],
+   [
+    33.0,
+    35.25,
+    "establishing_or_other"
+   ],
+   [
+    35.25,
+    37.5,
+    "establishing_or_other"
+   ],
+   [
+    37.5,
+    44.5,
+    "route_or_corridor"
+   ],
+   [
+    44.5,
+    48.0,
+    "route_or_corridor"
+   ],
+   [
+    48.0,
+    49.5,
+    "establishing_or_other"
+   ],
+   [
+    49.5,
+    53.75,
+    "establishing_or_other"
+   ],
+   [
+    53.75,
+    54.75,
+    "establishing_or_other"
+   ],
+   [
+    54.75,
+    57.5,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    57.5,
+    59.25,
+    "establishing_or_other"
+   ],
+   [
+    59.25,
+    60.5,
+    "establishing_or_other"
+   ]
+  ],
+  "cvZls9tcCTI": [
+   [
+    0.0,
+    1.0,
+    "hook_3step_pullout"
+   ],
+   [
+    1.0,
+    1.75,
+    "hook_3step_pullout"
+   ],
+   [
+    1.75,
+    6.75,
+    "hook_3step_pullout"
+   ],
+   [
+    6.75,
+    7.75,
+    "establishing_or_other"
+   ],
+   [
+    7.75,
+    9.5,
+    "establishing_or_other"
+   ],
+   [
+    9.5,
+    14.25,
+    "establishing_or_other"
+   ],
+   [
+    14.25,
+    29.75,
+    "comparison_or_reveal"
+   ],
+   [
+    29.75,
+    44.25,
+    "comparison_or_reveal"
+   ],
+   [
+    44.25,
+    49.25,
+    "comparison_or_reveal"
+   ],
+   [
+    49.25,
+    52.5,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    52.5,
+    55.5,
+    "establishing_or_other"
+   ]
+  ],
+  "fkAESEp1ZiA": [
+   [
+    0.0,
+    3.25,
+    "hook_3step_pullout"
+   ],
+   [
+    3.25,
+    5.25,
+    "hook_3step_pullout"
+   ],
+   [
+    5.25,
+    7.25,
+    "establishing_or_other"
+   ],
+   [
+    7.25,
+    10.25,
+    "route_or_corridor"
+   ],
+   [
+    10.25,
+    16.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    16.75,
+    32.5,
+    "comparison_or_reveal"
+   ],
+   [
+    32.5,
+    33.25,
+    "establishing_or_other"
+   ],
+   [
+    33.25,
+    38.0,
+    "route_or_corridor"
+   ],
+   [
+    38.0,
+    39.5,
+    "comparison_or_reveal"
+   ],
+   [
+    39.5,
+    45.25,
+    "comparison_or_reveal"
+   ],
+   [
+    45.25,
+    54.75,
+    "route_or_corridor"
+   ]
+  ],
+  "kBR3Wi-fmns": [
+   [
+    0.0,
+    5.25,
+    "hook_3step_pullout"
+   ],
+   [
+    5.25,
+    9.75,
+    "establishing_or_other"
+   ],
+   [
+    9.75,
+    10.5,
+    "establishing_or_other"
+   ],
+   [
+    10.5,
+    13.0,
+    "establishing_or_other"
+   ],
+   [
+    13.0,
+    14.0,
+    "establishing_or_other"
+   ],
+   [
+    14.0,
+    18.0,
+    "establishing_or_other"
+   ],
+   [
+    18.0,
+    19.0,
+    "establishing_or_other"
+   ],
+   [
+    19.0,
+    21.5,
+    "comparison_or_reveal"
+   ],
+   [
+    21.5,
+    22.5,
+    "establishing_or_other"
+   ],
+   [
+    22.5,
+    24.25,
+    "establishing_or_other"
+   ],
+   [
+    24.25,
+    25.25,
+    "establishing_or_other"
+   ],
+   [
+    25.25,
+    30.75,
+    "establishing_or_other"
+   ],
+   [
+    30.75,
+    36.5,
+    "route_or_corridor"
+   ],
+   [
+    36.5,
+    41.75,
+    "comparison_or_reveal"
+   ],
+   [
+    41.75,
+    42.75,
+    "establishing_or_other"
+   ],
+   [
+    42.75,
+    50.0,
+    "establishing_or_other"
+   ],
+   [
+    50.0,
+    53.75,
+    "establishing_or_other"
+   ],
+   [
+    53.75,
+    54.5,
+    "ending_payoff"
+   ],
+   [
+    54.5,
+    60.0,
+    "ending_payoff"
+   ]
+  ],
+  "mFkqE5kq3I8": [
+   [
+    0.0,
+    0.75,
+    "hook_3step_pullout"
+   ],
+   [
+    0.75,
+    9.5,
+    "hook_3step_pullout"
+   ],
+   [
+    9.5,
+    11.75,
+    "establishing_or_other"
+   ],
+   [
+    11.75,
+    38.25,
+    "comparison_or_reveal"
+   ],
+   [
+    38.25,
+    42.25,
+    "comparison_or_reveal"
+   ],
+   [
+    42.25,
+    47.75,
+    "establishing_or_other"
+   ],
+   [
+    47.75,
+    54.75,
+    "comparison_or_reveal"
+   ]
+  ],
+  "mlZ-kqdqCC4": [
+   [
+    0.0,
+    6.75,
+    "hook_3step_pullout"
+   ],
+   [
+    6.75,
+    13.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    13.75,
+    14.75,
+    "establishing_or_other"
+   ],
+   [
+    14.75,
+    15.5,
+    "establishing_or_other"
+   ],
+   [
+    15.5,
+    20.0,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    20.0,
+    22.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    22.75,
+    26.75,
+    "establishing_or_other"
+   ],
+   [
+    26.75,
+    28.0,
+    "establishing_or_other"
+   ],
+   [
+    28.0,
+    30.75,
+    "comparison_or_reveal"
+   ],
+   [
+    30.75,
+    32.25,
+    "establishing_or_other"
+   ],
+   [
+    32.25,
+    33.75,
+    "establishing_or_other"
+   ],
+   [
+    33.75,
+    37.75,
+    "route_or_corridor"
+   ],
+   [
+    37.75,
+    49.75,
+    "territory_shift"
+   ],
+   [
+    49.75,
+    53.0,
+    "establishing_or_other"
+   ],
+   [
+    53.0,
+    53.75,
+    "comparison_or_reveal"
+   ],
+   [
+    53.75,
+    55.25,
+    "establishing_or_other"
+   ]
+  ],
+  "t1DECN9zS_8": [
+   [
+    0.0,
+    4.25,
+    "hook_3step_pullout"
+   ],
+   [
+    4.25,
+    7.25,
+    "establishing_or_other"
+   ],
+   [
+    7.25,
+    18.75,
+    "route_or_corridor"
+   ],
+   [
+    18.75,
+    28.75,
+    "route_or_corridor"
+   ],
+   [
+    28.75,
+    29.75,
+    "establishing_or_other"
+   ],
+   [
+    29.75,
+    38.0,
+    "route_or_corridor"
+   ],
+   [
+    38.0,
+    39.0,
+    "route_or_corridor"
+   ],
+   [
+    39.0,
+    43.5,
+    "route_or_corridor"
+   ],
+   [
+    43.5,
+    46.25,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    46.25,
+    50.5,
+    "route_or_corridor"
+   ],
+   [
+    50.5,
+    60.0,
+    "ending_payoff"
+   ]
+  ],
+  "uQLT5aDBjIA": [
+   [
+    0.0,
+    0.75,
+    "hook_3step_pullout"
+   ],
+   [
+    0.75,
+    2.75,
+    "hook_3step_pullout"
+   ],
+   [
+    2.75,
+    3.75,
+    "hook_3step_pullout"
+   ],
+   [
+    3.75,
+    5.0,
+    "establishing_or_other"
+   ],
+   [
+    5.0,
+    7.25,
+    "territory_shift"
+   ],
+   [
+    7.25,
+    8.25,
+    "establishing_or_other"
+   ],
+   [
+    8.25,
+    9.5,
+    "establishing_or_other"
+   ],
+   [
+    9.5,
+    11.5,
+    "establishing_or_other"
+   ],
+   [
+    11.5,
+    13.75,
+    "establishing_or_other"
+   ],
+   [
+    13.75,
+    14.5,
+    "establishing_or_other"
+   ],
+   [
+    14.5,
+    23.0,
+    "route_or_corridor"
+   ],
+   [
+    23.0,
+    24.5,
+    "establishing_or_other"
+   ],
+   [
+    24.5,
+    31.25,
+    "territory_shift"
+   ],
+   [
+    31.25,
+    36.5,
+    "territory_shift"
+   ],
+   [
+    36.5,
+    54.75,
+    "battle_or_chokepoint_flash"
+   ]
+  ],
+  "ulmKClgP85g": [
+   [
+    0.0,
+    5.75,
+    "hook_3step_pullout"
+   ],
+   [
+    5.75,
+    9.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    9.75,
+    11.5,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    11.5,
+    12.25,
+    "establishing_or_other"
+   ],
+   [
+    12.25,
+    14.75,
+    "establishing_or_other"
+   ],
+   [
+    14.75,
+    19.0,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    19.0,
+    21.25,
+    "comparison_or_reveal"
+   ],
+   [
+    21.25,
+    23.0,
+    "establishing_or_other"
+   ],
+   [
+    23.0,
+    23.75,
+    "establishing_or_other"
+   ],
+   [
+    23.75,
+    24.75,
+    "establishing_or_other"
+   ],
+   [
+    24.75,
+    30.75,
+    "establishing_or_other"
+   ],
+   [
+    30.75,
+    38.5,
+    "route_or_corridor"
+   ],
+   [
+    38.5,
+    42.75,
+    "route_or_corridor"
+   ],
+   [
+    42.75,
+    51.5,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    51.5,
+    54.25,
+    "ending_payoff"
+   ],
+   [
+    54.25,
+    58.0,
+    "ending_payoff"
+   ],
+   [
+    58.0,
+    60.0,
+    "ending_payoff"
+   ]
+  ],
+  "v2SCcxmWckI": [
+   [
+    0.0,
+    9.5,
+    "hook_3step_pullout"
+   ],
+   [
+    9.5,
+    11.0,
+    "comparison_or_reveal"
+   ],
+   [
+    11.0,
+    12.0,
+    "comparison_or_reveal"
+   ],
+   [
+    12.0,
+    13.0,
+    "comparison_or_reveal"
+   ],
+   [
+    13.0,
+    15.5,
+    "establishing_or_other"
+   ],
+   [
+    15.5,
+    18.0,
+    "comparison_or_reveal"
+   ],
+   [
+    18.0,
+    25.75,
+    "route_or_corridor"
+   ],
+   [
+    25.75,
+    29.5,
+    "territory_shift"
+   ],
+   [
+    29.5,
+    30.25,
+    "establishing_or_other"
+   ],
+   [
+    30.25,
+    36.5,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    36.5,
+    46.0,
+    "comparison_or_reveal"
+   ],
+   [
+    46.0,
+    50.0,
+    "route_or_corridor"
+   ],
+   [
+    50.0,
+    54.5,
+    "establishing_or_other"
+   ]
+  ],
+  "xAiHu447QUg": [
+   [
+    0.0,
+    1.0,
+    "hook_3step_pullout"
+   ],
+   [
+    1.0,
+    6.5,
+    "hook_3step_pullout"
+   ],
+   [
+    6.5,
+    11.25,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    11.25,
+    13.0,
+    "establishing_or_other"
+   ],
+   [
+    13.0,
+    15.75,
+    "route_or_corridor"
+   ],
+   [
+    15.75,
+    19.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    19.75,
+    24.25,
+    "territory_shift"
+   ],
+   [
+    24.25,
+    34.5,
+    "comparison_or_reveal"
+   ],
+   [
+    34.5,
+    36.0,
+    "establishing_or_other"
+   ],
+   [
+    36.0,
+    37.25,
+    "establishing_or_other"
+   ],
+   [
+    37.25,
+    38.75,
+    "comparison_or_reveal"
+   ],
+   [
+    38.75,
+    41.0,
+    "establishing_or_other"
+   ],
+   [
+    41.0,
+    43.0,
+    "establishing_or_other"
+   ],
+   [
+    43.0,
+    47.0,
+    "route_or_corridor"
+   ],
+   [
+    47.0,
+    51.25,
+    "territory_shift"
+   ],
+   [
+    51.25,
+    55.25,
+    "territory_shift"
+   ]
+  ],
+  "yCNSI_EUDow": [
+   [
+    0.0,
+    1.25,
+    "hook_3step_pullout"
+   ],
+   [
+    1.25,
+    8.5,
+    "hook_3step_pullout"
+   ],
+   [
+    8.5,
+    14.25,
+    "establishing_or_other"
+   ],
+   [
+    14.25,
+    17.75,
+    "territory_shift"
+   ],
+   [
+    17.75,
+    18.5,
+    "establishing_or_other"
+   ],
+   [
+    18.5,
+    19.75,
+    "battle_or_chokepoint_flash"
+   ],
+   [
+    19.75,
+    40.75,
+    "route_or_corridor"
+   ],
+   [
+    40.75,
+    60.0,
+    "ending_payoff"
+   ]
+  ],
+  "yIZtQa92Bj4": [
+   [
+    0.0,
+    1.5,
+    "hook_3step_pullout"
+   ],
+   [
+    1.5,
+    4.0,
+    "hook_3step_pullout"
+   ],
+   [
+    4.0,
+    14.75,
+    "territory_shift"
+   ],
+   [
+    14.75,
+    17.75,
+    "territory_shift"
+   ],
+   [
+    17.75,
+    20.5,
+    "establishing_or_other"
+   ],
+   [
+    20.5,
+    32.75,
+    "comparison_or_reveal"
+   ],
+   [
+    32.75,
+    41.5,
+    "comparison_or_reveal"
+   ],
+   [
+    41.5,
+    48.25,
+    "comparison_or_reveal"
+   ],
+   [
+    48.25,
+    54.75,
+    "route_or_corridor"
+   ]
+  ]
+ }
+}

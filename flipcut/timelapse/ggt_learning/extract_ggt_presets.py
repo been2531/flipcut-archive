@@ -569,7 +569,8 @@ def aggregate_video_group(rows: list[dict]) -> dict:
 
     return {
         "n": len(rows),
-        "duration_s": gather(lambda r: r["video"]["dur_s"]),
+        "duration_s": gather(lambda r: None if r.get("truncated") else r["video"]["dur_s"]),
+        "n_truncated_downloads": sum(1 for r in rows if r.get("truncated")),
         "hook_0_3s": {
             "burst_count": gather(lambda r: r["video"]["hook_0_3s"]["burst_count"]),
             "caption_present_rate": round(sum(1 for r in rows if r["video"]["hook_0_3s"]["caption_present_opening"]) / len(rows), 3),
@@ -625,6 +626,7 @@ def main():
     ap.add_argument("--playlist-presets", type=Path, default=PLAYLIST_PRESETS_DEFAULT)
     ap.add_argument("--refs-metrics", type=Path, default=REFS_METRICS_DEFAULT)
     ap.add_argument("--mp4-dir", type=Path, default=REF_MP4_DIR_DEFAULT)
+    ap.add_argument("--extra-mp4-dir", type=Path, action="append", default=[], help="Additional dirs (e.g. batch downloads)")
     ap.add_argument("--tmp-dir", type=Path, default=REPO_ROOT.parent / "tmp_audio")
     ap.add_argument("--out", type=Path, default=OUT_DEFAULT)
     ap.add_argument("--max-videos", type=int, default=0, help="0 = process all matched local MP4s")
@@ -650,10 +652,15 @@ def main():
 
     # Find matched GGT MP4s
     mp4s = []
-    if args.mp4_dir.exists():
-        for m in sorted(args.mp4_dir.rglob("*.mp4")):
+    seen_ids = set()
+    for d in [args.mp4_dir] + list(args.extra_mp4_dir):
+        if not d.exists():
+            continue
+        for m in sorted(d.rglob("*.mp4")):
             vid = next((v for v in by_id if v in m.name), None)
-            if vid:
+            # one file per id (prefer first dir / non-_h264 duplicates are skipped)
+            if vid and vid not in seen_ids:
+                seen_ids.add(vid)
                 mp4s.append((vid, m))
     # Sort by views descending so --max-videos takes top-viewed
     mp4s.sort(key=lambda pair: -int(by_id[pair[0]].get("views") or 0))
@@ -675,6 +682,8 @@ def main():
                 "pub": meta.get("pub"),
                 "theme_proxy": theme,
                 "source_file": mp4_path.name,
+                # android_vr format-18 downloads 403 after ~55-61s; those files cover only the first part
+                "truncated": ".trunc" in mp4_path.name,
                 "video": vstat,
                 "audio": astat,
             })
