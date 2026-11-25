@@ -175,6 +175,19 @@ def test_dark_box_detected_at_qc_resolution(bg):
     assert n_boxes(small(F.draw_stroked(bg, 330, 700, "12%"))) == 0
 
 
+def test_stroked_typography_passes_at_sbs_cell_resolution(bg):
+    """SBS compare cells are 360x640; QC samples are 540x960.
+
+    A compact stroked stat like '30 km' used to be flagged as a filled dark box
+    after downscale (halo margins collapse to 2px). Pills must still fail.
+    """
+    stroked = F.draw_stroked(bg, 330, 700, "30 km")
+    pill = F.draw_pill(bg, 800, 900, alpha=150)
+    for size in ((540, 960), (360, 640)):
+        assert n_boxes(stroked.resize(size)) == 0, size
+        assert n_boxes(pill.resize(size)) >= 1, size
+
+
 def test_rules_generated_block_in_sync():
     r = subprocess.run([sys.executable, str(PKG / "build_rules_ranges.py"), "--check"], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout

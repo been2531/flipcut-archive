@@ -330,3 +330,16 @@ AI 실루엣의 계단 픽셀을 외곽선 단순화 + 4× 슈퍼샘플로 다�
   사도행전 항해용 **소형 범선**, 계시록 환상용 **상징 유닛**. 필요해지면 SPECS에 한 줄씩 추가하면 된다.
 - `marker_spaceport_docu`는 유닛이 아니라 시설이다. 콘크리트 apron은 발사대의 실제 지반이며
   미니어처 받침대가 아니다(지도에서는 시설 마커로 쓴다).
+
+
+## 국기 3종 (Wikimedia public domain, 2026-11-25)
+
+예멘·이란·이스라엘 국기를 공식 비율 그대로 512×512 RGBA 캔버스에 올렸다. 천의 하단이 foot `[256, 488]`, halo 0.
+
+| id | 출처 | 라이선스 |
+|---|---|---|
+| `flag_yemen_docu` | [File:Flag_of_Yemen.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Yemen.svg) | Public domain |
+| `flag_iran_docu` | [File:Flag_of_Iran.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Iran.svg) | Public domain |
+| `flag_israel_docu` | [File:Flag_of_Israel.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Israel.svg) | Public domain |
+
+생성: `python3 make_docu_flags.py` (원본 SVG는 `assets_docu/raw/`). 이 3개는 PR #16 브랜치에서 추가했고 PR #17을 수정하지 않는다.

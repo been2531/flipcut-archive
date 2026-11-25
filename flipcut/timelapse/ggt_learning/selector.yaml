@@ -1,0 +1,63 @@
+# Beat-type / script-tag → module selector.
+# Evidence: GGT 57 (scene_seg56 + pixel audit) and Coggnize 4.
+# Rule: more premium wins when it still fits the episode type; kept_ours always stay on.
+schema: flipcut.module_selector/1.0
+episode_default: modern_geo_route
+always:
+  - typography_stroke          # kept_ours
+  - typography_follow          # owner v6 lag fix
+  - typography_eased_hops      # owner jump fix
+  - vector_borders             # kept_ours
+  - zero_edge_smear            # kept_ours
+  - photoreal_asset_bank       # kept_ours
+  - color_grade
+  - audio_sfx_on_cuts
+rules:
+  - when: {tag: modern_geo}
+    modules: [region_outline_glow, region_soft_wash]
+    evidence: "GGT oGrW_SVy-UI t=8,11 — names on land, pale wash, white hairline glow. Prefer GGT over Coggnize flag-fill for this episode."
+  - when: {tag: historical_war}
+    modules: [region_campaign_fill, region_mute_outside]
+    evidence: "GGT b-2lOYwi9q8 t=16,27,50; mute more common in war/identity than modern_geo."
+  - when: {tag: historical_identity}
+    modules: [region_flag_fill]
+    evidence: "Flag-fill is historical_war_identity_only in best_reference_examples."
+  - when: {tag: moving_asset}
+    modules: [asset_motion_easing, ident_hold, asset_height_shadow]
+    evidence: "GGT RFJ motion + ident hold 0.8-1.2s; speed cap at GGT p90. Height is scale + contact shadow. ident_tag is not a generic type label."
+  - when: {tag: moving_asset, ship_hero_scale: true}
+    modules: [speed_proportional_wakes]
+    evidence: "Wake is off by default. Only a close-zoom / hero-scale ship (on-screen length >= motion.wake_hero_min_px) gets a wake. Red Sea route ships are below that token, so the wake stays off without deleting the module."
+  - when: {tag: ident_asset}
+    modules: [ident_hold, ident_zoom]
+    evidence: "GGT camera ident zoom (learned usage rules) identifies the object; typography tags only when a proper name exists."
+  - when: {tag: moving_asset, has_proper_name: true}
+    modules: [ident_tag]
+    evidence: "Type-name tags (MISSILE, DRONE, TANKER, CONTAINER SHIP) are not used. A tag appears only for a proper name on the episode-spec asset."
+  - when: {tag: ident_asset, has_proper_name: true}
+    modules: [ident_tag]
+    evidence: "Same proper-name gate on ident beats."
+  - when: {tag: explosion}
+    modules: [fx_explosion_no_shake]
+    evidence: "Coggnize LCH t=28.3-36: sequenced flash core, shock ring, smoke; typography locked; no camera shake; 1-3 at a time. Fits a strike beat."
+  - when: {tag: aircraft}
+    modules: [asset_tu95_motion, asset_height_shadow]
+    evidence: "Coggnize LCH Tu-95: curved path, bank, scale-as-perspective, contact shadow. Use when the beat has aircraft."
+  - when: {tag: missile}
+    modules: [asset_tu95_motion, asset_height_shadow]
+    evidence: "Same Tu-95 language on strike missiles (owner v8). Ships keep GGT ident motion — more premium for hulls."
+  - when: {tag: drone}
+    modules: [asset_tu95_motion, asset_height_shadow]
+    evidence: "Same Tu-95 language on drones."
+  - when: {tag: landmark, has_mesh: true}
+    modules: [landmark_3d]
+    evidence: "Coggnize DB7 3D village/statue. Only if a mesh exists for the place."
+  - when: {tag: person, licensed: true}
+    modules: [medallion]
+    evidence: "Coggnize Oww Hirohito octagon. Only if a licensed portrait exists for that person."
+# Red Sea modern_geo: no medallion (no licensed portrait), no 3D landmark mesh, no flag-fill.
+# Wakes stay off (ships below wake_hero_min_px). Tu-95 motion applies to missiles/drones, not hulls.
+# Landmark_3d and medallion slots stay ready until a mesh or licensed portrait exists.
+
+# Learned usage rules (learned_usage_rules.json) drive when-to-apply once present;
+# YAML is the fallback. ident_tag still requires has_proper_name.

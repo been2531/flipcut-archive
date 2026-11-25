@@ -4,7 +4,7 @@
   "sources": {
     "catalog_168": "flipcut/research/ggt_recent_analysis/meta_all168_full.json",
     "precision_raw_2": "flipcut/research/ggt_precision/raw/",
-    "local_ref_mp4s_measured": 56,
+    "local_ref_mp4s_measured": 57,
     "refs_metrics_json": "flipcut/timelapse/ggt_learning/inputs/refs_metrics_summary.json",
     "playlist_presets_json": "flipcut/timelapse/ggt_learning/inputs/playlist_presets.json"
   },
@@ -376,54 +376,54 @@
     }
   },
   "measured_mp4s_overall": {
-    "n": 56,
+    "n": 57,
     "duration_s": {
-      "n": 56,
-      "min": 60.0,
+      "n": 57,
+      "min": 59.9,
       "p10": 60.0,
-      "p25": 66.965,
-      "median": 80.63,
-      "p75": 94.6075,
-      "p90": 101.45,
+      "p25": 66.47,
+      "median": 80.53,
+      "p75": 94.3,
+      "p90": 101.34,
       "max": 114.27
     },
     "n_truncated_downloads": 0,
     "hook_0_3s": {
       "burst_count": {
-        "n": 56,
+        "n": 57,
         "min": 6.0,
-        "p10": 9.5,
+        "p10": 9.6,
         "p25": 12.0,
         "median": 14.0,
         "p75": 15.0,
         "p90": 15.0,
         "max": 15.0
       },
-      "caption_present_rate": 0.679,
+      "caption_present_rate": 0.684,
       "max_zoom_pct_s": {
-        "n": 56,
+        "n": 57,
         "min": 0.55,
-        "p10": 24.185,
-        "p25": 51.3875,
-        "median": 117.49,
-        "p75": 207.995,
-        "p90": 278.88,
+        "p10": 24.362,
+        "p25": 51.64,
+        "median": 116.91,
+        "p75": 207.76,
+        "p90": 271.196,
         "max": 373.24
       },
       "max_pan_h_s": {
-        "n": 56,
+        "n": 57,
         "min": 0.0791,
-        "p10": 0.1618,
+        "p10": 0.1627,
         "p25": 0.2691,
-        "median": 0.5672,
-        "p75": 0.95,
-        "p90": 1.1571,
+        "median": 0.5668,
+        "p75": 0.9495,
+        "p90": 1.1526,
         "max": 3.6805
       }
     },
     "tempo_and_camera": {
       "cut_interval_median_s": {
-        "n": 56,
+        "n": 57,
         "min": 0.5,
         "p10": 0.5,
         "p25": 0.5,
@@ -433,7 +433,7 @@
         "max": 2.25
       },
       "burst_interval_median_s": {
-        "n": 56,
+        "n": 57,
         "min": 0.5,
         "p10": 0.5,
         "p25": 0.5,
@@ -443,57 +443,57 @@
         "max": 0.5
       },
       "moving_frac": {
-        "n": 56,
+        "n": 57,
         "min": 0.441,
-        "p10": 0.6102,
-        "p25": 0.7088,
-        "median": 0.816,
-        "p75": 0.9144,
-        "p90": 0.9575,
+        "p10": 0.6107,
+        "p25": 0.7157,
+        "median": 0.8195,
+        "p75": 0.9133,
+        "p90": 0.9572,
         "max": 0.9867
       },
       "zoom_pct_s_median": {
-        "n": 56,
+        "n": 57,
         "min": 0.39,
-        "p10": 2.23,
-        "p25": 3.845,
-        "median": 6.685,
-        "p75": 9.9775,
-        "p90": 13.395,
+        "p10": 2.234,
+        "p25": 3.91,
+        "median": 6.73,
+        "p75": 9.97,
+        "p90": 13.212,
         "max": 20.85
       },
       "zoom_pct_s_p90": {
-        "n": 56,
+        "n": 57,
         "min": 18.84,
-        "p10": 26.605,
-        "p25": 39.05,
-        "median": 51.52,
-        "p75": 66.57,
-        "p90": 73.5,
+        "p10": 26.722,
+        "p25": 39.12,
+        "median": 52.31,
+        "p75": 66.44,
+        "p90": 73.488,
         "max": 95.47
       },
       "pan_h_s_median": {
-        "n": 56,
+        "n": 57,
         "min": 0.0174,
-        "p10": 0.035,
-        "p25": 0.0477,
-        "median": 0.0677,
-        "p75": 0.0801,
-        "p90": 0.1003,
+        "p10": 0.0351,
+        "p25": 0.0478,
+        "median": 0.0676,
+        "p75": 0.0799,
+        "p90": 0.1002,
         "max": 0.1243
       },
       "pan_h_s_p90": {
-        "n": 56,
+        "n": 57,
         "min": 0.0903,
-        "p10": 0.1635,
-        "p25": 0.2306,
-        "median": 0.2845,
+        "p10": 0.1641,
+        "p25": 0.2308,
+        "median": 0.2861,
         "p75": 0.3448,
-        "p90": 0.3777,
+        "p90": 0.376,
         "max": 0.4901
       },
       "hold_median_s": {
-        "n": 56,
+        "n": 57,
         "min": 0.5,
         "p10": 0.5,
         "p25": 0.5,
@@ -503,37 +503,37 @@
         "max": 2.0
       },
       "hold_max_s": {
-        "n": 56,
+        "n": 57,
         "min": 0.5,
         "p10": 0.5,
         "p25": 1.0,
         "median": 2.0,
         "p75": 3.0,
-        "p90": 4.75,
+        "p90": 4.7,
         "max": 5.5
       },
       "glide_median_s": {
-        "n": 56,
+        "n": 57,
         "min": 0.5,
         "p10": 0.5,
         "p25": 0.5,
-        "median": 0.875,
+        "median": 1.0,
         "p75": 1.0,
         "p90": 1.0,
         "max": 2.25
       },
       "glide_p90_s": {
-        "n": 56,
+        "n": 57,
         "min": 1.0,
         "p10": 1.5,
         "p25": 1.6,
-        "median": 2.05,
-        "p75": 2.6625,
-        "p90": 3.15,
+        "median": 2.0,
+        "p75": 2.65,
+        "p90": 3.12,
         "max": 5.05
       },
       "glide_max_s": {
-        "n": 56,
+        "n": 57,
         "min": 1.5,
         "p10": 2.5,
         "p25": 3.0,
@@ -543,66 +543,66 @@
         "max": 9.0
       },
       "easing_front_to_back_ratio": {
-        "n": 56,
+        "n": 57,
         "min": 0.619,
-        "p10": 0.803,
-        "p25": 1.0525,
-        "median": 1.2285,
-        "p75": 1.7725,
-        "p90": 2.025,
+        "p10": 0.804,
+        "p25": 1.062,
+        "median": 1.251,
+        "p75": 1.772,
+        "p90": 2.0234,
         "max": 2.406
       }
     },
     "palette": {
       "ocean_frac_median": {
-        "n": 56,
+        "n": 57,
         "min": 0.0,
-        "p10": 0.1314,
-        "p25": 0.4239,
-        "median": 0.527,
-        "p75": 0.6162,
-        "p90": 0.7051,
+        "p10": 0.1197,
+        "p25": 0.4169,
+        "median": 0.5163,
+        "p75": 0.615,
+        "p90": 0.7047,
         "max": 0.9186
       },
       "land_frac_median": {
-        "n": 56,
+        "n": 57,
         "min": 0.0271,
-        "p10": 0.0804,
-        "p25": 0.1419,
-        "median": 0.2832,
-        "p75": 0.3547,
-        "p90": 0.483,
-        "max": 0.6651
+        "p10": 0.0845,
+        "p25": 0.1441,
+        "median": 0.287,
+        "p75": 0.3633,
+        "p90": 0.4931,
+        "max": 0.93
       },
       "sat_hi_frac_median": {
-        "n": 56,
+        "n": 57,
         "min": 0.0025,
-        "p10": 0.0272,
-        "p25": 0.0608,
-        "median": 0.1377,
-        "p75": 0.2407,
-        "p90": 0.332,
+        "p10": 0.0286,
+        "p25": 0.0601,
+        "median": 0.1334,
+        "p75": 0.2393,
+        "p90": 0.3316,
         "max": 0.5041
       },
       "red_accent_frac_median": {
-        "n": 56,
+        "n": 57,
         "min": 0.0,
         "p10": 0.0,
         "p25": 0.0003,
-        "median": 0.002,
-        "p75": 0.0121,
-        "p90": 0.0548,
+        "median": 0.0021,
+        "p75": 0.0122,
+        "p90": 0.0533,
         "max": 0.2591
       },
       "yellow_accent_frac_median": {
-        "n": 56,
+        "n": 57,
         "min": 0.0,
         "p10": 0.0001,
-        "p25": 0.001,
+        "p25": 0.0011,
         "median": 0.0033,
         "p75": 0.0062,
-        "p90": 0.0096,
-        "max": 0.0321
+        "p90": 0.0117,
+        "max": 0.0581
       },
       "sample_ocean_hexes": [
         "#154054",
@@ -660,7 +660,8 @@
         "#134055",
         "#114357",
         "#0d4456",
-        "#042c44"
+        "#042c44",
+        "#234851"
       ],
       "sample_land_hexes": [
         "#5c5c38",
@@ -718,140 +719,141 @@
         "#585d31",
         "#777c2b",
         "#626936",
-        "#5c5c35"
+        "#5c5c35",
+        "#626a54"
       ]
     },
     "composition": {
       "top_header_ink_median": {
-        "n": 56,
+        "n": 57,
         "min": 0.0,
         "p10": 0.0,
         "p25": 0.0,
         "median": 0.0,
         "p75": 0.0006,
-        "p90": 0.0073,
+        "p90": 0.0072,
         "max": 0.0959
       },
       "caption_band_ink_median": {
-        "n": 56,
+        "n": 57,
         "min": 0.0033,
         "p10": 0.0058,
         "p25": 0.0073,
-        "median": 0.0094,
+        "median": 0.0093,
         "p75": 0.0109,
-        "p90": 0.0129,
+        "p90": 0.0128,
         "max": 0.0177
       },
       "bottom_margin_ink_median": {
-        "n": 56,
+        "n": 57,
         "min": 0.0,
         "p10": 0.0,
         "p25": 0.0,
         "median": 0.0,
         "p75": 0.0,
-        "p90": 0.0012,
+        "p90": 0.0011,
         "max": 0.2239
       },
       "map_label_proxy_median": {
-        "n": 56,
+        "n": 57,
         "min": 0.0,
-        "p10": 1.75,
+        "p10": 1.3,
         "p25": 2.0,
         "median": 3.0,
-        "p75": 4.625,
-        "p90": 5.25,
+        "p75": 4.5,
+        "p90": 5.2,
         "max": 13.0
       },
       "map_label_proxy_p90": {
-        "n": 56,
-        "min": 4.0,
-        "p10": 7.0,
-        "p25": 8.95,
+        "n": 57,
+        "min": 3.1,
+        "p10": 6.76,
+        "p25": 8.8,
         "median": 10.9,
         "p75": 14.0,
-        "p90": 19.7,
+        "p90": 19.64,
         "max": 34.5
       },
       "map_label_proxy_max": {
-        "n": 56,
-        "min": 8.0,
-        "p10": 11.5,
+        "n": 57,
+        "min": 6.0,
+        "p10": 11.0,
         "p25": 15.0,
         "median": 17.0,
-        "p75": 27.25,
-        "p90": 33.5,
+        "p75": 27.0,
+        "p90": 33.4,
         "max": 59.0
       }
     },
     "audio": {
       "rms_mean_db": {
-        "n": 56,
+        "n": 57,
         "min": -30.9,
-        "p10": -29.9,
-        "p25": -29.0775,
-        "median": -27.05,
-        "p75": -24.525,
-        "p90": -23.9,
+        "p10": -29.896,
+        "p25": -29.06,
+        "median": -27.04,
+        "p75": -24.54,
+        "p90": -23.91,
         "max": -22.76
       },
       "rms_p95_db": {
-        "n": 56,
+        "n": 57,
         "min": -18.99,
-        "p10": -16.75,
-        "p25": -15.615,
-        "median": -12.015,
-        "p75": -11.6275,
-        "p90": -11.455,
+        "p10": -16.684,
+        "p25": -15.56,
+        "median": -12.02,
+        "p75": -11.63,
+        "p90": -11.462,
         "max": -11.22
       },
       "speech_band_p5_db": {
-        "n": 56,
+        "n": 57,
         "min": -97.44,
-        "p10": -81.66,
-        "p25": -79.3725,
-        "median": -76.74,
-        "p75": -74.635,
-        "p90": -73.13,
+        "p10": -81.642,
+        "p25": -79.36,
+        "median": -76.61,
+        "p75": -74.35,
+        "p90": -72.168,
         "max": -68.09
       },
       "speech_active_frac": {
-        "n": 56,
+        "n": 57,
         "min": 0.7607,
-        "p10": 0.8054,
-        "p25": 0.8248,
-        "median": 0.8405,
+        "p10": 0.8056,
+        "p25": 0.8213,
+        "median": 0.8403,
         "p75": 0.8543,
-        "p90": 0.8655,
+        "p90": 0.8654,
         "max": 0.8988
       },
       "pause_median_ms": {
-        "n": 56,
+        "n": 57,
         "min": 215.0,
         "p10": 240.0,
-        "p25": 258.75,
+        "p25": 260.0,
         "median": 270.0,
         "p75": 290.0,
         "p90": 310.0,
         "max": 370.0
       },
       "pause_max_ms": {
-        "n": 56,
+        "n": 57,
         "min": 360.0,
-        "p10": 425.0,
+        "p10": 426.0,
         "p25": 460.0,
         "median": 520.0,
-        "p75": 595.0,
-        "p90": 655.0,
+        "p75": 590.0,
+        "p90": 654.0,
         "max": 1100.0
       },
       "onsets_per_s": {
-        "n": 56,
+        "n": 57,
         "min": 1.102,
-        "p10": 1.231,
-        "p25": 1.3073,
-        "median": 1.3855,
-        "p75": 1.4407,
-        "p90": 1.489,
+        "p10": 1.218,
+        "p25": 1.305,
+        "median": 1.382,
+        "p75": 1.44,
+        "p90": 1.4884,
         "max": 1.648
       }
     }
@@ -1234,64 +1236,64 @@
       "label": "Historical wars — territory timelapse",
       "ko": "이후 과거 전쟁 — 영토 타임랩스",
       "ggt_analog_sample": {
-        "n": 12,
+        "n": 13,
         "duration_s": {
-          "n": 12,
-          "min": 63.27,
-          "p10": 73.116,
-          "p25": 84.06,
-          "median": 92.765,
-          "p75": 100.825,
-          "p90": 101.917,
+          "n": 13,
+          "min": 59.9,
+          "p10": 65.07,
+          "p25": 80.73,
+          "median": 88.03,
+          "p75": 100.8,
+          "p90": 101.804,
           "max": 106.53
         },
         "n_truncated_downloads": 0,
         "hook_0_3s": {
           "burst_count": {
-            "n": 12,
+            "n": 13,
             "min": 8.0,
-            "p10": 9.1,
-            "p25": 10.75,
-            "median": 13.5,
+            "p10": 9.2,
+            "p25": 11.0,
+            "median": 14.0,
             "p75": 15.0,
             "p90": 15.0,
             "max": 15.0
           },
-          "caption_present_rate": 0.417,
+          "caption_present_rate": 0.462,
           "max_zoom_pct_s": {
-            "n": 12,
+            "n": 13,
             "min": 13.08,
-            "p10": 44.186,
-            "p25": 60.5375,
-            "median": 116.435,
-            "p75": 183.365,
-            "p90": 227.888,
+            "p10": 44.902,
+            "p25": 63.84,
+            "median": 108.22,
+            "p75": 174.92,
+            "p90": 225.756,
             "max": 239.23
           },
           "max_pan_h_s": {
-            "n": 12,
+            "n": 13,
             "min": 0.1082,
-            "p10": 0.2113,
-            "p25": 0.2643,
-            "median": 0.5285,
-            "p75": 0.8599,
-            "p90": 0.9522,
+            "p10": 0.2157,
+            "p25": 0.2689,
+            "median": 0.4896,
+            "p75": 0.83,
+            "p90": 0.9519,
             "max": 1.1347
           }
         },
         "tempo_and_camera": {
           "cut_interval_median_s": {
-            "n": 12,
+            "n": 13,
             "min": 0.5,
-            "p10": 0.55,
+            "p10": 0.6,
             "p25": 1.0,
             "median": 1.0,
             "p75": 1.5,
-            "p90": 1.608,
+            "p90": 1.596,
             "max": 2.25
           },
           "burst_interval_median_s": {
-            "n": 12,
+            "n": 13,
             "min": 0.5,
             "p10": 0.5,
             "p25": 0.5,
@@ -1301,166 +1303,166 @@
             "max": 0.5
           },
           "moving_frac": {
-            "n": 12,
+            "n": 13,
             "min": 0.5789,
-            "p10": 0.6274,
-            "p25": 0.6628,
-            "median": 0.8527,
-            "p75": 0.8895,
-            "p90": 0.9184,
+            "p10": 0.628,
+            "p25": 0.6728,
+            "median": 0.8557,
+            "p75": 0.8893,
+            "p90": 0.9179,
             "max": 0.9867
           },
           "zoom_pct_s_median": {
-            "n": 12,
+            "n": 13,
             "min": 1.04,
-            "p10": 2.059,
-            "p25": 3.7825,
-            "median": 6.67,
-            "p75": 9.31,
-            "p90": 9.943,
+            "p10": 2.168,
+            "p25": 4.03,
+            "median": 6.96,
+            "p75": 9.15,
+            "p90": 9.926,
             "max": 11.03
           },
           "zoom_pct_s_p90": {
-            "n": 12,
+            "n": 13,
             "min": 31.77,
-            "p10": 43.798,
-            "p25": 48.775,
-            "median": 60.645,
-            "p75": 65.895,
-            "p90": 73.191,
+            "p10": 44.126,
+            "p25": 49.45,
+            "median": 57.73,
+            "p75": 64.21,
+            "p90": 72.942,
             "max": 73.94
           },
           "pan_h_s_median": {
-            "n": 12,
+            "n": 13,
             "min": 0.0343,
-            "p10": 0.0349,
-            "p25": 0.045,
-            "median": 0.0703,
-            "p75": 0.0739,
-            "p90": 0.0802,
+            "p10": 0.035,
+            "p25": 0.0483,
+            "median": 0.0687,
+            "p75": 0.0729,
+            "p90": 0.0799,
             "max": 0.0927
           },
           "pan_h_s_p90": {
-            "n": 12,
+            "n": 13,
             "min": 0.2301,
-            "p10": 0.2358,
-            "p25": 0.2514,
-            "median": 0.2845,
-            "p75": 0.3416,
-            "p90": 0.3641,
+            "p10": 0.2367,
+            "p25": 0.2539,
+            "median": 0.2861,
+            "p75": 0.3394,
+            "p90": 0.3624,
             "max": 0.4043
           },
           "hold_median_s": {
-            "n": 12,
+            "n": 13,
             "min": 0.5,
             "p10": 0.5,
             "p25": 0.5,
             "median": 0.5,
             "p75": 0.5,
-            "p90": 0.95,
+            "p90": 0.9,
             "max": 1.0
           },
           "hold_max_s": {
-            "n": 12,
+            "n": 13,
             "min": 0.5,
             "p10": 1.0,
-            "p25": 1.375,
-            "median": 1.75,
+            "p25": 1.5,
+            "median": 2.0,
             "p75": 3.0,
-            "p90": 4.35,
+            "p90": 4.2,
             "max": 5.0
           },
           "glide_median_s": {
-            "n": 12,
+            "n": 13,
             "min": 0.5,
             "p10": 0.5,
             "p25": 0.5,
-            "median": 0.8,
+            "median": 1.0,
             "p75": 1.0,
             "p90": 1.0,
             "max": 1.5
           },
           "glide_p90_s": {
-            "n": 12,
+            "n": 13,
             "min": 1.4,
             "p10": 1.6,
-            "p25": 1.9,
+            "p25": 2.0,
             "median": 2.0,
-            "p75": 2.6,
-            "p90": 2.99,
+            "p75": 2.5,
+            "p90": 2.98,
             "max": 3.3
           },
           "glide_max_s": {
-            "n": 12,
+            "n": 13,
             "min": 2.0,
             "p10": 2.5,
-            "p25": 3.25,
+            "p25": 2.5,
             "median": 4.0,
-            "p75": 4.625,
-            "p90": 5.45,
+            "p75": 4.5,
+            "p90": 5.4,
             "max": 6.0
           },
           "easing_front_to_back_ratio": {
-            "n": 12,
+            "n": 13,
             "min": 1.011,
-            "p10": 1.0634,
-            "p25": 1.1405,
-            "median": 1.267,
-            "p75": 1.9165,
-            "p90": 2.0314,
+            "p10": 1.0648,
+            "p25": 1.162,
+            "median": 1.353,
+            "p75": 1.883,
+            "p90": 2.0298,
             "max": 2.219
           }
         },
         "palette": {
           "ocean_frac_median": {
-            "n": 12,
+            "n": 13,
             "min": 0.0001,
-            "p10": 0.1514,
-            "p25": 0.4239,
-            "median": 0.527,
-            "p75": 0.5884,
-            "p90": 0.7526,
+            "p10": 0.0272,
+            "p25": 0.4169,
+            "median": 0.5163,
+            "p75": 0.5846,
+            "p90": 0.7356,
             "max": 0.7724
           },
           "land_frac_median": {
-            "n": 12,
+            "n": 13,
             "min": 0.0517,
-            "p10": 0.0605,
-            "p25": 0.2332,
-            "median": 0.2997,
-            "p75": 0.3395,
-            "p90": 0.48,
-            "max": 0.5168
+            "p10": 0.0686,
+            "p25": 0.2663,
+            "median": 0.3064,
+            "p75": 0.3633,
+            "p90": 0.512,
+            "max": 0.93
           },
           "sat_hi_frac_median": {
-            "n": 12,
+            "n": 13,
             "min": 0.0025,
-            "p10": 0.054,
-            "p25": 0.1064,
-            "median": 0.1714,
-            "p75": 0.2902,
-            "p90": 0.403,
+            "p10": 0.0431,
+            "p25": 0.0999,
+            "median": 0.1613,
+            "p75": 0.2793,
+            "p90": 0.3941,
             "max": 0.5041
           },
           "red_accent_frac_median": {
-            "n": 12,
+            "n": 13,
             "min": 0.0,
             "p10": 0.002,
-            "p25": 0.0037,
-            "median": 0.0132,
-            "p75": 0.075,
-            "p90": 0.132,
+            "p25": 0.0042,
+            "median": 0.0152,
+            "p75": 0.0712,
+            "p90": 0.127,
             "max": 0.2591
           },
           "yellow_accent_frac_median": {
-            "n": 12,
+            "n": 13,
             "min": 0.0,
             "p10": 0.0,
-            "p25": 0.0004,
-            "median": 0.0022,
-            "p75": 0.0064,
-            "p90": 0.0077,
-            "max": 0.0149
+            "p25": 0.0006,
+            "median": 0.0033,
+            "p75": 0.0071,
+            "p90": 0.0135,
+            "max": 0.0581
           },
           "sample_ocean_hexes": [
             "#0c546e",
@@ -1474,7 +1476,8 @@
             "#153648",
             "#124363",
             "#25364a",
-            "#143f52"
+            "#143f52",
+            "#234851"
           ],
           "sample_land_hexes": [
             "#455619",
@@ -1488,12 +1491,13 @@
             "#8d734b",
             "#444b29",
             "#6b5d44",
-            "#615b37"
+            "#615b37",
+            "#626a54"
           ]
         },
         "composition": {
           "top_header_ink_median": {
-            "n": 12,
+            "n": 13,
             "min": 0.0,
             "p10": 0.0,
             "p25": 0.0,
@@ -1503,17 +1507,17 @@
             "max": 0.0006
           },
           "caption_band_ink_median": {
-            "n": 12,
+            "n": 13,
             "min": 0.0067,
-            "p10": 0.0072,
-            "p25": 0.0086,
-            "median": 0.009,
-            "p75": 0.01,
-            "p90": 0.011,
+            "p10": 0.0073,
+            "p25": 0.0084,
+            "median": 0.0088,
+            "p75": 0.0099,
+            "p90": 0.0109,
             "max": 0.014
           },
           "bottom_margin_ink_median": {
-            "n": 12,
+            "n": 13,
             "min": 0.0,
             "p10": 0.0,
             "p25": 0.0,
@@ -1523,112 +1527,112 @@
             "max": 0.0004
           },
           "map_label_proxy_median": {
-            "n": 12,
+            "n": 13,
             "min": 0.0,
-            "p10": 2.0,
+            "p10": 0.4,
             "p25": 2.0,
-            "median": 3.25,
+            "median": 3.0,
             "p75": 4.0,
-            "p90": 4.9,
+            "p90": 4.8,
             "max": 5.0
           },
           "map_label_proxy_p90": {
-            "n": 12,
-            "min": 6.0,
-            "p10": 7.02,
-            "p25": 7.575,
-            "median": 10.45,
+            "n": 13,
+            "min": 3.1,
+            "p10": 6.2,
+            "p25": 7.2,
+            "median": 9.9,
             "p75": 14.0,
-            "p90": 20.3,
+            "p90": 19.6,
             "max": 34.5
           },
           "map_label_proxy_max": {
-            "n": 12,
-            "min": 11.0,
-            "p10": 13.1,
-            "p25": 14.75,
+            "n": 13,
+            "min": 6.0,
+            "p10": 11.4,
+            "p25": 14.0,
             "median": 17.0,
-            "p75": 19.25,
-            "p90": 30.8,
+            "p75": 19.0,
+            "p90": 29.6,
             "max": 59.0
           }
         },
         "audio": {
           "rms_mean_db": {
-            "n": 12,
+            "n": 13,
             "min": -30.55,
-            "p10": -29.945,
-            "p25": -27.68,
-            "median": -25.31,
-            "p75": -24.41,
-            "p90": -23.867,
+            "p10": -29.9,
+            "p25": -27.06,
+            "median": -25.68,
+            "p75": -24.54,
+            "p90": -23.884,
             "max": -23.75
           },
           "rms_p95_db": {
-            "n": 12,
+            "n": 13,
             "min": -16.09,
-            "p10": -15.514,
-            "p25": -12.5875,
-            "median": -11.615,
-            "p75": -11.505,
-            "p90": -11.427,
+            "p10": -15.502,
+            "p25": -15.1,
+            "median": -11.63,
+            "p75": -11.51,
+            "p90": -11.434,
             "max": -11.22
           },
           "speech_band_p5_db": {
-            "n": 12,
+            "n": 13,
             "min": -82.54,
-            "p10": -81.628,
-            "p25": -80.0875,
-            "median": -77.045,
-            "p75": -75.5225,
-            "p90": -73.826,
-            "max": -73.42
+            "p10": -81.506,
+            "p25": -79.94,
+            "median": -76.87,
+            "p75": -74.96,
+            "p90": -73.476,
+            "max": -70.14
           },
           "speech_active_frac": {
-            "n": 12,
-            "min": 0.8211,
-            "p10": 0.829,
-            "p25": 0.8308,
-            "median": 0.8382,
-            "p75": 0.8502,
-            "p90": 0.8571,
+            "n": 13,
+            "min": 0.8198,
+            "p10": 0.8226,
+            "p25": 0.8307,
+            "median": 0.8373,
+            "p75": 0.85,
+            "p90": 0.8564,
             "max": 0.8619
           },
           "pause_median_ms": {
-            "n": 12,
+            "n": 13,
             "min": 220.0,
             "p10": 240.0,
-            "p25": 247.5,
+            "p25": 250.0,
             "median": 260.0,
-            "p75": 271.25,
-            "p90": 288.5,
+            "p75": 270.0,
+            "p90": 287.0,
             "max": 295.0
           },
           "pause_max_ms": {
-            "n": 12,
-            "min": 440.0,
-            "p10": 464.0,
-            "p25": 515.0,
-            "median": 540.0,
-            "p75": 580.0,
-            "p90": 628.0,
+            "n": 13,
+            "min": 430.0,
+            "p10": 444.0,
+            "p25": 500.0,
+            "median": 530.0,
+            "p75": 570.0,
+            "p90": 626.0,
             "max": 640.0
           },
           "onsets_per_s": {
-            "n": 12,
-            "min": 1.195,
-            "p10": 1.203,
-            "p25": 1.2862,
-            "median": 1.3595,
-            "p75": 1.412,
-            "p90": 1.4777,
+            "n": 13,
+            "min": 1.151,
+            "p10": 1.196,
+            "p25": 1.23,
+            "median": 1.357,
+            "p75": 1.406,
+            "p90": 1.4724,
             "max": 1.486
           }
         }
       },
       "recommended_ranges": {
         "duration_s_range": [
-          73,
+          65,
           102
         ],
         "post_2025_10_ggt_duration_p10_p90": [
@@ -2633,29 +2637,29 @@
     "camera_presets": {
       "allow_1to1_flight_copying": false,
       "moving_frac_range": [
-        0.6102,
-        0.9575
+        0.6107,
+        0.9572
       ],
       "zoom_pct_s_median_range": [
-        2.23,
-        13.395
+        2.234,
+        13.212
       ],
-      "zoom_pct_s_p90_cap": 73.5,
+      "zoom_pct_s_p90_cap": 73.488,
       "pan_h_s_median_range": [
-        0.035,
-        0.1003
+        0.0351,
+        0.1002
       ],
       "min_hold_s": 0.45,
       "max_hold_s": 2.5,
       "preferred_easing": "exp_out",
       "measured_easing_front_to_back_ratio": {
-        "n": 56,
+        "n": 57,
         "min": 0.619,
-        "p10": 0.803,
-        "p25": 1.0525,
-        "median": 1.2285,
-        "p75": 1.7725,
-        "p90": 2.025,
+        "p10": 0.804,
+        "p25": 1.062,
+        "median": 1.251,
+        "p75": 1.772,
+        "p90": 2.0234,
         "max": 2.406
       }
     },
@@ -2670,17 +2674,17 @@
         40,
         66
       ],
-      "top_header_ink_max": 0.0073,
+      "top_header_ink_max": 0.0072,
       "max_labels_on_screen": 4,
       "min_label_dwell_s": 1.0,
       "simultaneous_conflicting_numbers": 0
     },
     "palette": {
       "ocean_frac_range": [
-        0.1314,
-        0.7051
+        0.1197,
+        0.7047
       ],
-      "sat_hi_frac_max": 0.332,
+      "sat_hi_frac_max": 0.3316,
       "sample_ocean_hexes": [
         "#154054",
         "#113547",
@@ -2704,14 +2708,14 @@
     },
     "audio": {
       "bgm_bed_default": false,
-      "max_pause_s": 0.66,
+      "max_pause_s": 0.65,
       "median_pause_ms_range": [
         240.0,
         310.0
       ],
       "onsets_per_s_range": [
-        1.231,
-        1.489
+        1.218,
+        1.4884
       ]
     },
     "side_by_side_qc_required": true
@@ -2723,10 +2727,10 @@
     "easing_curve_shape": {
       "type": "exp_out",
       "k": 0.75,
-      "measured_front_to_back_ratio_median": 1.2285,
+      "measured_front_to_back_ratio_median": 1.251,
       "measured_front_to_back_ratio_p10_p90": [
-        0.803,
-        2.025
+        0.804,
+        2.0234
       ]
     },
     "qc_bounds": {
@@ -2737,19 +2741,19 @@
       ],
       "hold_max_s": 2.5,
       "hold_trigger": "key_number_or_label_only",
-      "static_ratio_target": 0.184,
+      "static_ratio_target": 0.18,
       "static_ratio_bounds": [
-        0.042,
-        0.39
+        0.043,
+        0.389
       ],
-      "zoom_pct_s_p90_upper_bound": 73.5,
+      "zoom_pct_s_p90_upper_bound": 73.488,
       "max_single_glide_s": 5.5,
       "single_glide_s_warn": 4.0,
-      "single_glide_s_p90_reference": 2.05,
-      "pan_h_s_p90_upper_bound": 0.3777,
+      "single_glide_s_p90_reference": 2.0,
+      "pan_h_s_p90_upper_bound": 0.376,
       "max_labels_on_screen": 4,
       "top_14pct_clear": true,
-      "top_header_ink_upper_bound": 0.0073
+      "top_header_ink_upper_bound": 0.0072
     }
   },
   "per_video_measurements": [
@@ -7176,6 +7180,349 @@
         "low_to_speech_ratio": 4.329,
         "high_to_speech_ratio": 0.134
       }
+    },
+    {
+      "id": "RFJhzBwVFSs",
+      "title": "How Did the U.S. Defeat Japan 🇺🇸🇯🇵 WWII Battle for Pacific 🌊💥",
+      "views": 1824859,
+      "pub": "2025-08-01T08:12:56-07:00",
+      "theme_proxy": "historical_war",
+      "source_file": "RFJhzBwVFSs.mp4",
+      "truncated": false,
+      "video": {
+        "orig_res": "1080x1920",
+        "fps": 30.0,
+        "dur_s": 59.9,
+        "hook_0_3s": {
+          "burst_count": 15,
+          "caption_present_opening": true,
+          "max_zoom_pct_s": 92.42,
+          "max_pan_h_s": 0.4396
+        },
+        "cuts_detected": 21,
+        "cut_interval_median_s": 1.5,
+        "burst_interval_median_s": 0.5,
+        "moving_frac": 0.8893,
+        "zoom_pct_s_median": 6.96,
+        "zoom_pct_s_p90": 54.25,
+        "pan_h_s_median": 0.0671,
+        "pan_h_s_p90": 0.3072,
+        "hold_count": 8,
+        "hold_median_s": 0.5,
+        "hold_max_s": 2.0,
+        "glide_count": 27,
+        "glide_median_s": 1.0,
+        "glide_max_s": 2.5,
+        "glide_p90_s": 2.0,
+        "easing_front_to_back_ratio": 1.696,
+        "palette": {
+          "ocean_hex": "#234851",
+          "ocean_rgb": [
+            35,
+            72,
+            81
+          ],
+          "ocean_frac_median": 0.0035,
+          "land_hex": "#626a54",
+          "land_rgb": [
+            98,
+            106,
+            84
+          ],
+          "land_frac_median": 0.93,
+          "sat_hi_frac_median": 0.0416,
+          "red_accent_frac_median": 0.0227,
+          "yellow_accent_frac_median": 0.0581
+        },
+        "composition": {
+          "top_header_ink_median": 0.0,
+          "caption_band_ink_median": 0.00835,
+          "bottom_margin_ink_median": 0.0,
+          "map_label_proxy_median": 0.0,
+          "map_label_proxy_p90": 3.1,
+          "map_label_proxy_max": 6
+        }
+      },
+      "audio": {
+        "dur_s": 59.93,
+        "rms_mean_db": -26.19,
+        "rms_p95_db": -15.27,
+        "rms_p5_db": -40.28,
+        "speech_band_p5_db": -70.14,
+        "speech_active_frac": 0.8198,
+        "pause_count_ge_180ms": 13,
+        "pause_total_s": 3.54,
+        "pause_median_ms": 260.0,
+        "pause_p90_ms": 356.0,
+        "pause_max_ms": 430.0,
+        "onsets_per_s": 1.151,
+        "low_to_speech_ratio": 2.567,
+        "high_to_speech_ratio": 0.091
+      }
     }
-  ]
+  ],
+  "best_reference_examples": {
+    "schema": "flipcut.best_reference_examples/1.1",
+    "method": "v6 is a faithful GGT copy plus kept_ours. Item picks below stay on GGT sources (modern_geo flags, Japan-war wakes/identification from GGT RFJhzBwVFSs as a GGT historical_war short — not as the owner's 'Japan episode'). The owner's Japan episode is Coggnize OwwIxhPXheI; together with sBbMTPhw91U, LCHCTQCA7YY, and DB7JrTfqbpE it is measured in coggnize_premium_candidates.json for a later premiumization pass. Do not apply those picks to v6.",
+    "corpus": {
+      "ggt_first_16_preset_order": [
+        "mtXDt-TJht4",
+        "mB1U5W8nwTg",
+        "v-LJaB8y438",
+        "o4-ZkUMD0eQ",
+        "O96MiXxXz6k",
+        "yMplWGXdA3Q",
+        "b-2lOYwi9q8",
+        "6yqQ2N7Yy1Q",
+        "BmNSUb8HxCA",
+        "-VWk5IDn3CA",
+        "odfKkOyob24",
+        "FmWxPKSGdms",
+        "DjhZuN0woDY",
+        "oGrW_SVy-UI",
+        "DOYcuJz1DJ4",
+        "oTTBp0g4eXw"
+      ],
+      "ggt_japan_war_short": {
+        "id": "RFJhzBwVFSs",
+        "title": "How Did the U.S. Defeat Japan 🇺🇸🇯🇵 WWII Battle for Pacific 🌊💥",
+        "channel": "GeoGlobeTales",
+        "channel_url": "https://www.youtube.com/@geoglobetales",
+        "url": "https://www.youtube.com/watch?v=RFJhzBwVFSs",
+        "shorts_url": "https://www.youtube.com/shorts/RFJhzBwVFSs",
+        "duration_s": 59.91,
+        "playlist": "historical_war",
+        "role": "GGT historical_war short. Keep it in the GGT 57-video dataset and as the GGT source for wake / identification / strike-group language. It is NOT the owner-referenced 'Japan episode'."
+      },
+      "owner_japan_episode_deferred": {
+        "id": "OwwIxhPXheI",
+        "channel": "Coggnize",
+        "url": "https://www.youtube.com/shorts/OwwIxhPXheI",
+        "role": "Owner-referenced Japan episode (Hirohito red-plate medallion). Measured for premiumization only; not applied to v6.",
+        "premium_candidates_file": "coggnize_premium_candidates.json"
+      }
+    },
+    "items": {
+      "flags": {
+        "applied_to": "red_sea_modern_geo",
+        "source_id": "oGrW_SVy-UI",
+        "source_title": "Why Is Gibraltar British",
+        "source_url": "https://www.youtube.com/watch?v=oGrW_SVy-UI",
+        "t_s": [
+          2.0,
+          8.0
+        ],
+        "reason": "modern_geo route/compare shorts almost never plant flags. Country names sit on or near the land (Gibraltar: Spain/Morocco typography on the fill). Matches this Red Sea episode type.",
+        "also_considered": [
+          {
+            "source_id": "RFJhzBwVFSs",
+            "t_s": [
+              8.5,
+              10.2
+            ],
+            "note": "Best historical_war flag language: hanging portrait banner with the country name on the pennant (not a 3D plate planted on the terrain). Also small stat-table flags at Okinawa t=48.5. Use this for war identity stories, not for modern_geo routes."
+          },
+          {
+            "source_id": "korea_split_in_first_16",
+            "note": "FlagFill on the country polygon plus a tight badge+name group, historical identity only."
+          }
+        ],
+        "policy": {
+          "modern_geo_route": "omit_flags_and_3d_tacks",
+          "historical_war_banner": "portrait_pennant_plus_name_on_banner",
+          "stat_table_flag_icon": "small_rect_next_to_numbers",
+          "planted_3d_or_plate_flags": false
+        }
+      },
+      "wakes": {
+        "applied_to": "red_sea_modern_geo",
+        "source_id": "RFJhzBwVFSs",
+        "source_title": "How Did the U.S. Defeat Japan",
+        "source_url": "https://www.youtube.com/watch?v=RFJhzBwVFSs",
+        "t_s": [
+          10.2,
+          26.4
+        ],
+        "reason": "Across the 16 and the Japan episode, top-down Kelvin V-wakes are not clearly used. Japan t=10.2 sends a 4-ship strike group with gold heading arrows and no long foam V; Midway t=26.4 capital ships (~10%W x 2.3%H) also lack a trailing V. So any photoreal wake we add must stay subtle, scale with speed, and fade when the ship stops — never a tiled stationary smear.",
+        "also_considered": [
+          {
+            "source_id": "mB1U5W8nwTg",
+            "note": "Chile short uses a cinematic illustrated tall ship (side view), not a 90-degree Kelvin wake."
+          }
+        ],
+        "policy": {
+          "kelvin_v_observed_on_ggt_map_ships": false,
+          "japan_strike_group_uses_heading_arrows_instead": true,
+          "length_scales_with_speed": true,
+          "fade_when_stopped": true,
+          "midway_capital_ship_size_pct": {
+            "w": 9.9,
+            "h": 2.3
+          }
+        }
+      },
+      "fast_object_identification": {
+        "applied_to": "red_sea_modern_geo",
+        "source_id": "RFJhzBwVFSs",
+        "source_title": "How Did the U.S. Defeat Japan",
+        "source_url": "https://www.youtube.com/watch?v=RFJhzBwVFSs",
+        "t_s": [
+          0.0,
+          13.5,
+          26.4,
+          48.5,
+          54.5
+        ],
+        "reason": "Best identification language in the corpus. Hook t=0 puts hero aircraft across most of the frame (camera already tight) — no name tag on the plane. Named events get one map label and a camera push-in: Pearl Harbor/Hawaii t=12-14, Midway t=25-30, Okinawa t=44-50, Hiroshima t=56. Fast planes get short lime speed streaks (t=13.5), not a PiP magnifier and not a sprite scale-pop. 16-ref modern_geo shorts agree: zoom the camera, short place/event label, no inset window.",
+        "also_considered": [
+          {
+            "source_id": "odfKkOyob24",
+            "note": "Occasional real-world photo inset (Hawaii) for context, not a magnifier over a moving map sprite."
+          },
+          {
+            "source_id": "FmWxPKSGdms",
+            "note": "Small route icons (planes) with short labels; camera still does the zoom."
+          }
+        ],
+        "policy": {
+          "camera_zoom_to_area": true,
+          "magnified_inset_pip_for_map_sprites": false,
+          "per_sprite_scale_pop": false,
+          "per_sprite_nametag_on_generic_units": false,
+          "event_or_unique_name_label": true,
+          "first_appearance_optional_short_tag_s": [
+            1.0,
+            1.5
+          ],
+          "repeat_same_type": "omit_tag",
+          "speed_streaks_on_very_fast_planes": true
+        }
+      },
+      "asset_motion": {
+        "applied_to": "red_sea_modern_geo",
+        "source_id": "RFJhzBwVFSs",
+        "source_title": "How Did the U.S. Defeat Japan",
+        "source_url": "https://www.youtube.com/watch?v=RFJhzBwVFSs",
+        "t_s": [
+          2.0,
+          10.2,
+          13.5,
+          26.4
+        ],
+        "reason": "The only GGT short in this set with dense moving units, so it is the motion reference. Units arrive already in formation when the camera lands, or travel as a group with heading-aligned gold arrows (t=10.2, 4 ships). Heading equals velocity. Arrows grow along the path rather than popping on at full length. Midway holds 8-12 ships + 4-6 planes + 1-3 explosions at once; explosions last about 1-2s then fade to wreck/smoke. Hook pull-out from hero planes to the regional map is about 1-2s. No sprite scale-pop.",
+        "also_considered": [
+          {
+            "source_id": "6yqQ2N7Yy1Q",
+            "note": "Swim-route icons travel along a path with a simple endpoint pin; useful for route pacing, weaker as a fleet/attack motion reference."
+          }
+        ],
+        "policy": {
+          "appear": "in_formation_when_camera_arrives_or_travel_on_path",
+          "heading_equals_velocity": true,
+          "sprite_scale_pop": false,
+          "arrow_draw_on_s": [
+            0.7,
+            1.1
+          ],
+          "arrow_easing": "smoothstep",
+          "explosion_life_s": [
+            1.0,
+            2.0
+          ],
+          "max_concurrent_explosions": 3,
+          "midway_concurrent_ships": [
+            8,
+            12
+          ],
+          "midway_concurrent_planes": [
+            4,
+            6
+          ],
+          "hook_pullout_s": [
+            1.0,
+            2.0
+          ],
+          "strike_group_n_ships": 4
+        }
+      }
+    },
+    "v6_policy": {
+      "phase": "ggt_copy_plus_kept_ours",
+      "apply_coggnize_premium": false,
+      "premium_candidates_file": "coggnize_premium_candidates.json",
+      "note": "Copy GGT for typography, camera language, flags, identification, and pacing. Keep our already-better implementations listed in kept_ours."
+    },
+    "kept_ours": {
+      "note": "GGT-different items we already measure or see as higher quality. Keep them in v6 and record them here instead of regressing to a GGT artifact.",
+      "items": {
+        "vector_borders_no_shimmer": {
+          "why": "Our LOD vector borders stay inside the measured stroke-px bounds and do not flicker or shimmer the way rasterized GGT borders can.",
+          "applied_to_v6": true
+        },
+        "zero_edge_smear": {
+          "why": "We fail edge-smear in QC and pad/crop so plate edges do not streak. GGT sometimes shows soft edge smear on zooms.",
+          "applied_to_v6": true
+        },
+        "stroke_typography_no_dark_box": {
+          "why": "Stroked Anton/Inter with no filled dark plate, matching GGT intent and beating earlier badge-box versions. QC now ignores downscaled stroke halos (v5 t=45.38 '30 km' false positive is fixed).",
+          "applied_to_v6": true
+        },
+        "photoreal_asset_bank": {
+          "why": "Documentary photoreal ships/pins/explosions already look cleaner than GGT's mixed illustrated set for this modern_geo episode.",
+          "applied_to_v6": true
+        },
+        "label_collision_avoidance": {
+          "why": "Deterministic label/flag placement with occlusion QC. GGT sometimes overlaps type and icons.",
+          "applied_to_v6": true
+        },
+        "speed_proportional_wakes": {
+          "why": "Even though GGT map ships rarely show a long Kelvin V, when we do draw a wake it scales with speed, fades after a stop, and is scored for tiling. Better than a static smear.",
+          "applied_to_v6": true
+        }
+      }
+    }
+  },
+  "item_picks": {
+    "flags": {
+      "source_id": "oGrW_SVy-UI",
+      "source_title": "Why Is Gibraltar British",
+      "t_s": [
+        2.0,
+        8.0
+      ],
+      "reason": "modern_geo route/compare shorts almost never plant flags. Country names sit on or near the land (Gibraltar: Spain/Morocco typography on the fill). Matches this Red Sea episode type."
+    },
+    "wakes": {
+      "source_id": "RFJhzBwVFSs",
+      "source_title": "How Did the U.S. Defeat Japan",
+      "t_s": [
+        10.2,
+        26.4
+      ],
+      "reason": "Across the 16 and the Japan episode, top-down Kelvin V-wakes are not clearly used. Japan t=10.2 sends a 4-ship strike group with gold heading arrows and no long foam V; Midway t=26.4 capital ships (~10%W x 2.3%H) also lack a trailing V. So any photoreal wake we add must stay subtle, scale with speed, and fade when the ship stops — never a tiled stationary smear."
+    },
+    "fast_object_identification": {
+      "source_id": "RFJhzBwVFSs",
+      "source_title": "How Did the U.S. Defeat Japan",
+      "t_s": [
+        0.0,
+        13.5,
+        26.4,
+        48.5,
+        54.5
+      ],
+      "reason": "Best identification language in the corpus. Hook t=0 puts hero aircraft across most of the frame (camera already tight) — no name tag on the plane. Named events get one map label and a camera push-in: Pearl Harbor/Hawaii t=12-14, Midway t=25-30, Okinawa t=44-50, Hiroshima t=56. Fast planes get short lime speed streaks (t=13.5), not a PiP magnifier and not a sprite scale-pop. 16-ref modern_geo shorts agree: zoom the camera, short place/event label, no inset window."
+    },
+    "asset_motion": {
+      "source_id": "RFJhzBwVFSs",
+      "source_title": "How Did the U.S. Defeat Japan",
+      "t_s": [
+        2.0,
+        10.2,
+        13.5,
+        26.4
+      ],
+      "reason": "The only GGT short in this set with dense moving units, so it is the motion reference. Units arrive already in formation when the camera lands, or travel as a group with heading-aligned gold arrows (t=10.2, 4 ships). Heading equals velocity. Arrows grow along the path rather than popping on at full length. Midway holds 8-12 ships + 4-6 planes + 1-3 explosions at once; explosions last about 1-2s then fade to wreck/smoke. Hook pull-out from hero planes to the regional map is about 1-2s. No sprite scale-pop."
+    }
+  }
 }

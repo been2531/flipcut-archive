@@ -1,0 +1,221 @@
+{
+  "schema": "flipcut.best_reference_examples/1.1",
+  "method": "v6 is a faithful GGT copy plus kept_ours. Item picks below stay on GGT sources (modern_geo flags, Japan-war wakes/identification from GGT RFJhzBwVFSs as a GGT historical_war short — not as the owner's 'Japan episode'). The owner's Japan episode is Coggnize OwwIxhPXheI; together with sBbMTPhw91U, LCHCTQCA7YY, and DB7JrTfqbpE it is measured in coggnize_premium_candidates.json for a later premiumization pass. Do not apply those picks to v6.",
+  "corpus": {
+    "ggt_first_16_preset_order": [
+      "mtXDt-TJht4",
+      "mB1U5W8nwTg",
+      "v-LJaB8y438",
+      "o4-ZkUMD0eQ",
+      "O96MiXxXz6k",
+      "yMplWGXdA3Q",
+      "b-2lOYwi9q8",
+      "6yqQ2N7Yy1Q",
+      "BmNSUb8HxCA",
+      "-VWk5IDn3CA",
+      "odfKkOyob24",
+      "FmWxPKSGdms",
+      "DjhZuN0woDY",
+      "oGrW_SVy-UI",
+      "DOYcuJz1DJ4",
+      "oTTBp0g4eXw"
+    ],
+    "ggt_japan_war_short": {
+      "id": "RFJhzBwVFSs",
+      "title": "How Did the U.S. Defeat Japan 🇺🇸🇯🇵 WWII Battle for Pacific 🌊💥",
+      "channel": "GeoGlobeTales",
+      "channel_url": "https://www.youtube.com/@geoglobetales",
+      "url": "https://www.youtube.com/watch?v=RFJhzBwVFSs",
+      "shorts_url": "https://www.youtube.com/shorts/RFJhzBwVFSs",
+      "duration_s": 59.91,
+      "playlist": "historical_war",
+      "role": "GGT historical_war short. Keep it in the GGT 57-video dataset and as the GGT source for wake / identification / strike-group language. It is NOT the owner-referenced 'Japan episode'."
+    },
+    "owner_japan_episode_deferred": {
+      "id": "OwwIxhPXheI",
+      "channel": "Coggnize",
+      "url": "https://www.youtube.com/shorts/OwwIxhPXheI",
+      "role": "Owner-referenced Japan episode (Hirohito red-plate medallion). Measured for premiumization only; not applied to v6.",
+      "premium_candidates_file": "coggnize_premium_candidates.json"
+    }
+  },
+  "items": {
+    "flags": {
+      "applied_to": "red_sea_modern_geo",
+      "source_id": "oGrW_SVy-UI",
+      "source_title": "Why Is Gibraltar British",
+      "source_url": "https://www.youtube.com/watch?v=oGrW_SVy-UI",
+      "t_s": [
+        2.0,
+        8.0
+      ],
+      "reason": "modern_geo route/compare shorts almost never plant flags. Country names sit on or near the land (Gibraltar: Spain/Morocco typography on the fill). Matches this Red Sea episode type.",
+      "also_considered": [
+        {
+          "source_id": "RFJhzBwVFSs",
+          "t_s": [
+            8.5,
+            10.2
+          ],
+          "note": "Best historical_war flag language: hanging portrait banner with the country name on the pennant (not a 3D plate planted on the terrain). Also small stat-table flags at Okinawa t=48.5. Use this for war identity stories, not for modern_geo routes."
+        },
+        {
+          "source_id": "korea_split_in_first_16",
+          "note": "FlagFill on the country polygon plus a tight badge+name group, historical identity only."
+        }
+      ],
+      "policy": {
+        "modern_geo_route": "omit_flags_and_3d_tacks",
+        "historical_war_banner": "portrait_pennant_plus_name_on_banner",
+        "stat_table_flag_icon": "small_rect_next_to_numbers",
+        "planted_3d_or_plate_flags": false
+      }
+    },
+    "wakes": {
+      "applied_to": "red_sea_modern_geo",
+      "source_id": "RFJhzBwVFSs",
+      "source_title": "How Did the U.S. Defeat Japan",
+      "source_url": "https://www.youtube.com/watch?v=RFJhzBwVFSs",
+      "t_s": [
+        10.2,
+        26.4
+      ],
+      "reason": "Across the 16 and the Japan episode, top-down Kelvin V-wakes are not clearly used. Japan t=10.2 sends a 4-ship strike group with gold heading arrows and no long foam V; Midway t=26.4 capital ships (~10%W x 2.3%H) also lack a trailing V. So any photoreal wake we add must stay subtle, scale with speed, and fade when the ship stops — never a tiled stationary smear.",
+      "also_considered": [
+        {
+          "source_id": "mB1U5W8nwTg",
+          "note": "Chile short uses a cinematic illustrated tall ship (side view), not a 90-degree Kelvin wake."
+        }
+      ],
+      "policy": {
+        "kelvin_v_observed_on_ggt_map_ships": false,
+        "japan_strike_group_uses_heading_arrows_instead": true,
+        "length_scales_with_speed": true,
+        "fade_when_stopped": true,
+        "midway_capital_ship_size_pct": {
+          "w": 9.9,
+          "h": 2.3
+        }
+      }
+    },
+    "fast_object_identification": {
+      "applied_to": "red_sea_modern_geo",
+      "source_id": "RFJhzBwVFSs",
+      "source_title": "How Did the U.S. Defeat Japan",
+      "source_url": "https://www.youtube.com/watch?v=RFJhzBwVFSs",
+      "t_s": [
+        0.0,
+        13.5,
+        26.4,
+        48.5,
+        54.5
+      ],
+      "reason": "Best identification language in the corpus. Hook t=0 puts hero aircraft across most of the frame (camera already tight) — no name tag on the plane. Named events get one map label and a camera push-in: Pearl Harbor/Hawaii t=12-14, Midway t=25-30, Okinawa t=44-50, Hiroshima t=56. Fast planes get short lime speed streaks (t=13.5), not a PiP magnifier and not a sprite scale-pop. 16-ref modern_geo shorts agree: zoom the camera, short place/event label, no inset window.",
+      "also_considered": [
+        {
+          "source_id": "odfKkOyob24",
+          "note": "Occasional real-world photo inset (Hawaii) for context, not a magnifier over a moving map sprite."
+        },
+        {
+          "source_id": "FmWxPKSGdms",
+          "note": "Small route icons (planes) with short labels; camera still does the zoom."
+        }
+      ],
+      "policy": {
+        "camera_zoom_to_area": true,
+        "magnified_inset_pip_for_map_sprites": false,
+        "per_sprite_scale_pop": false,
+        "per_sprite_nametag_on_generic_units": false,
+        "event_or_unique_name_label": true,
+        "first_appearance_optional_short_tag_s": [
+          1.0,
+          1.5
+        ],
+        "repeat_same_type": "omit_tag",
+        "speed_streaks_on_very_fast_planes": true
+      }
+    },
+    "asset_motion": {
+      "applied_to": "red_sea_modern_geo",
+      "source_id": "RFJhzBwVFSs",
+      "source_title": "How Did the U.S. Defeat Japan",
+      "source_url": "https://www.youtube.com/watch?v=RFJhzBwVFSs",
+      "t_s": [
+        2.0,
+        10.2,
+        13.5,
+        26.4
+      ],
+      "reason": "The only GGT short in this set with dense moving units, so it is the motion reference. Units arrive already in formation when the camera lands, or travel as a group with heading-aligned gold arrows (t=10.2, 4 ships). Heading equals velocity. Arrows grow along the path rather than popping on at full length. Midway holds 8-12 ships + 4-6 planes + 1-3 explosions at once; explosions last about 1-2s then fade to wreck/smoke. Hook pull-out from hero planes to the regional map is about 1-2s. No sprite scale-pop.",
+      "also_considered": [
+        {
+          "source_id": "6yqQ2N7Yy1Q",
+          "note": "Swim-route icons travel along a path with a simple endpoint pin; useful for route pacing, weaker as a fleet/attack motion reference."
+        }
+      ],
+      "policy": {
+        "appear": "in_formation_when_camera_arrives_or_travel_on_path",
+        "heading_equals_velocity": true,
+        "sprite_scale_pop": false,
+        "arrow_draw_on_s": [
+          0.7,
+          1.1
+        ],
+        "arrow_easing": "smoothstep",
+        "explosion_life_s": [
+          1.0,
+          2.0
+        ],
+        "max_concurrent_explosions": 3,
+        "midway_concurrent_ships": [
+          8,
+          12
+        ],
+        "midway_concurrent_planes": [
+          4,
+          6
+        ],
+        "hook_pullout_s": [
+          1.0,
+          2.0
+        ],
+        "strike_group_n_ships": 4
+      }
+    }
+  },
+  "v6_policy": {
+    "phase": "ggt_copy_plus_kept_ours",
+    "apply_coggnize_premium": false,
+    "premium_candidates_file": "coggnize_premium_candidates.json",
+    "note": "Copy GGT for typography, camera language, flags, identification, and pacing. Keep our already-better implementations listed in kept_ours."
+  },
+  "kept_ours": {
+    "note": "GGT-different items we already measure or see as higher quality. Keep them in v6 and record them here instead of regressing to a GGT artifact.",
+    "items": {
+      "vector_borders_no_shimmer": {
+        "why": "Our LOD vector borders stay inside the measured stroke-px bounds and do not flicker or shimmer the way rasterized GGT borders can.",
+        "applied_to_v6": true
+      },
+      "zero_edge_smear": {
+        "why": "We fail edge-smear in QC and pad/crop so plate edges do not streak. GGT sometimes shows soft edge smear on zooms.",
+        "applied_to_v6": true
+      },
+      "stroke_typography_no_dark_box": {
+        "why": "Stroked Anton/Inter with no filled dark plate, matching GGT intent and beating earlier badge-box versions. QC now ignores downscaled stroke halos (v5 t=45.38 '30 km' false positive is fixed).",
+        "applied_to_v6": true
+      },
+      "photoreal_asset_bank": {
+        "why": "Documentary photoreal ships/pins/explosions already look cleaner than GGT's mixed illustrated set for this modern_geo episode.",
+        "applied_to_v6": true
+      },
+      "label_collision_avoidance": {
+        "why": "Deterministic label/flag placement with occlusion QC. GGT sometimes overlaps type and icons.",
+        "applied_to_v6": true
+      },
+      "speed_proportional_wakes": {
+        "why": "Even though GGT map ships rarely show a long Kelvin V, when we do draw a wake it scales with speed, fades after a stop, and is scored for tiling. Better than a static smear.",
+        "applied_to_v6": true
+      }
+    }
+  }
+}
