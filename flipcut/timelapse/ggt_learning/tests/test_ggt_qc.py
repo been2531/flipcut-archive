@@ -178,3 +178,15 @@ def test_dark_box_detected_at_qc_resolution(bg):
 def test_rules_generated_block_in_sync():
     r = subprocess.run([sys.executable, str(PKG / "build_rules_ranges.py"), "--check"], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout
+
+
+def test_lod_crossfade_stays_in_border_bounds():
+    import multi_plate as MP
+    st = MP.PlateStack.__new__(MP.PlateStack)
+    st.plates = sorted(MP.default_plate_specs(), key=lambda p: p["z"])
+    lo, hi = MP.BORDER_PX_BOUNDS_1080
+    for center in ((43.4, 11.5), (32.55, 29.0), (40.0, 18.0)):
+        for span in np.geomspace(7.6, 80.0, 120):
+            parts = st.lod_weights(center[0], center[1], float(span))
+            px = sum(w * MP.PlateStack.border_px(p, float(span)) for p, w in parts)
+            assert lo <= px <= hi, (center, span, [(p["name"], w) for p, w in parts], px)

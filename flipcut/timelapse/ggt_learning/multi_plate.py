@@ -54,9 +54,9 @@ def default_plate_specs() -> list[dict]:
     """Specs used by the Red Sea full-length test (also used by tests without image files)."""
     return [
         {"name": "africa_redsea_dem_z6", "z": 6, "bbox": [-30.0, -42.0, 64.0, 60.0], "border_px_at_plate": 3.6},
-        {"name": "redsea_dem_z7", "z": 7, "bbox": [24.0, 4.0, 58.0, 34.0], "border_px_at_plate": 2.7},
-        {"name": "suez_dem_z8", "z": 8, "bbox": [29.0, 25.0, 37.0, 33.0], "border_px_at_plate": 2.7},
-        {"name": "babelmandeb_dem_z8", "z": 8, "bbox": [38.0, 7.0, 50.0, 19.0], "border_px_at_plate": 2.7},
+        {"name": "redsea_dem_z7", "z": 7, "bbox": [18.0, -12.0, 62.0, 47.0], "border_px_at_plate": 2.7},
+        {"name": "suez_dem_z8", "z": 8, "bbox": [26.0, 23.0, 39.0, 36.0], "border_px_at_plate": 2.7},
+        {"name": "babelmandeb_dem_z8", "z": 8, "bbox": [36.0, 0.0, 52.0, 22.0], "border_px_at_plate": 2.7},
     ]
 
 
@@ -122,18 +122,16 @@ class PlateStack:
                               borderMode=cv2.BORDER_REPLICATE)
 
     def lod_weights(self, lon: float, lat: float, span: float) -> list[tuple[dict, float]]:
+        """Chosen LOD, crossfading *into the next finer plate* over the last XFADE_FRAC of the
+        chosen plate's allowed upscale range, so the blend never exceeds the border bound."""
         lod = choose_lod(span, self.plates, (lon, lat))
         i = next(k for k, p in enumerate(self.plates) if p["name"] == lod["name"])
-        # crossfade from the next-lower covering plate while lod is still near its upper range
-        lower = [p for p in self.plates[:i] if _covers(p, lon, lat, span)]
-        if lower:
-            lo = lower[-1]
-            up_lo, cap_lo = view_upscale(span, lo["z"]), plate_cap(lo["border_px_at_plate"])
-            # up_lo just above cap_lo -> blend (lower fades out over cap..cap*(1+XFADE))
-            t = (up_lo - cap_lo) / (cap_lo * XFADE_FRAC)
-            if t < 1.0:
-                w_hi = 0.5 - 0.5 * math.cos(math.pi * max(0.0, t))
-                return [(lo, 1 - w_hi), (self.plates[i], w_hi)]
+        finer = [p for p in self.plates[i + 1:] if p["z"] > lod["z"] and _covers(p, lon, lat, span)]
+        if finer and lod["upscale"] <= lod["cap"]:
+            t = (lod["upscale"] - lod["cap"] * (1 - XFADE_FRAC)) / (lod["cap"] * XFADE_FRAC)
+            if t > 0.0:
+                w_hi = 0.5 - 0.5 * math.cos(math.pi * min(1.0, t))
+                return [(self.plates[i], 1 - w_hi), (finer[0], w_hi)]
         return [(self.plates[i], 1.0)]
 
     def render(self, lon: float, lat: float, span: float, tint: str | None = None, tint_w: float = 0.0):
