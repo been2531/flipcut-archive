@@ -279,10 +279,24 @@ class IdentCallouts:
         return 1.0 if self.tokens["motion"].get("no_sprite_scale_pop", True) else 1.0
 
     def request(self, kind: str, x: float, y: float, tag: str,
-                first_t: float, t: float, follow_id: str | None = None) -> dict | None:
+                first_t: float, t: float, follow_id: str | None = None,
+                proper_name: str | None = None) -> dict | None:
         typ = self.tokens["typography"]
         margin = float(typ.get("callout_on_screen_margin", 24.0))
         dy = float(typ.get("callout_dy", -60.0))
+        # Tags only for a proper name (episode-spec field). Generic type
+        # labels such as MISSILE / DRONE / TANKER never appear.
+        require = bool(typ.get("ident_tag_requires_proper_name", True))
+        generics = {g.strip().lower() for g in (typ.get("generic_type_names") or [])}
+        name = (proper_name or "").strip()
+        text = name or (tag or "").strip()
+        key_l = " ".join(text.lower().split())
+        if require and not name:
+            return None
+        if key_l in generics or (not name and key_l in generics):
+            return None
+        if not text:
+            return None
         # Do not arm the hold clock while the asset is still off the short.
         if not in_frame(x, y, margin=margin):
             return None
@@ -295,7 +309,7 @@ class IdentCallouts:
         if 0 <= age <= hold + fade:
             return {
                 "id": follow_id or f"callout:{kind}",
-                "text": tag, "ax": float(x), "ay": float(y),
+                "text": text, "ax": float(x), "ay": float(y),
                 "pref_dx": 0.0, "pref_dy": dy,
                 "kind": "callout", "follow": True,
             }
@@ -786,3 +800,383 @@ def draw_medallion(ov: Image.Image, portrait_path: str | Path | None,
     ov.alpha_composite(port, (int(x - side / 2), int(y - side / 2 - s * 0.04)))
     del name
     return True
+
+
+# ---------------------------------------------------------------------------
+# Ident zoom (camera). Tokens and fire/skip come from learned usage rules.
+# ---------------------------------------------------------------------------
+
+@dataclass
+class IdentZoomOp:
+    beat_id: str
+    asset_id: str
+    object_type: str
+    t0: float          # zoom-in start (line start + learned word offset)
+    t_hold0: float
+    t_hold1: float
+    t1: float          # ease-out end, always <= line end
+    line_t0: float
+    line_t1: float
+    lon: float
+    lat: float
+    design_px: float
+    target_px: float
+    factor: float      # target / design
+
+
+def _repair_short_holds(segs, min_hold: float = 0.6):
+    """Steal time from neighbors so hold_read segments stay >= 0.6s.
+
+    Camera QC samples at 0.1s and flags static runs below 0.5s. A 0.5s
+    segment can measure as 0.4s on that grid, so keep planned holds at
+    0.6s. Very short tail leftovers are merged away if they cannot grow.
+    """
+    segs = sorted(list(segs), key=lambda s: (s.t0, s.t1, s.reason))
+    i = 0
+    while i < len(segs):
+        s = segs[i]
+        dur = float(s.t1) - float(s.t0)
+        if s.kind != "hold_read" or dur >= min_hold - 1e-4 or dur <= 1e-4:
+            i += 1
+            continue
+        need = min_hold - dur
+        if i > 0 and segs[i - 1].t1 >= s.t0 - 1e-3:
+            prev = segs[i - 1]
+            steal = min(need, max(0.0, (prev.t1 - prev.t0) - 0.15))
+            if steal > 1e-4:
+                prev.t1 = prev.t1 - steal
+                s.t0 = s.t0 - steal
+                dur = s.t1 - s.t0
+                need = min_hold - dur
+        if need > 1e-4 and i + 1 < len(segs) and segs[i + 1].t0 <= s.t1 + 1e-3:
+            nxt = segs[i + 1]
+            steal = min(need, max(0.0, (nxt.t1 - nxt.t0) - 0.15))
+            if steal > 1e-4:
+                nxt.t0 = nxt.t0 + steal
+                s.t1 = s.t1 + steal
+                dur = s.t1 - s.t0
+        if dur < min_hold - 1e-4:
+            if i > 0:
+                segs[i - 1].t1 = s.t1
+                segs.pop(i)
+                continue
+            if i + 1 < len(segs):
+                segs[i + 1].t0 = s.t0
+                segs.pop(i)
+                continue
+        i += 1
+    return segs
+
+
+# Single-token type synonyms. Phrases ("galaxy leader") stay distinctive.
+_IDENT_GENERIC_KEYS = {
+    "ship", "ships", "vessel", "vessels", "tanker", "tankers", "carrier", "carriers",
+    "fleet", "convoy", "boat", "boats", "freighter",
+    "missile", "missiles", "rocket", "rockets",
+    "drone", "drones",
+    "aircraft", "plane", "planes", "bomber", "bombers", "jet", "jets",
+    "fighter", "fighters", "airplane", "airplanes",
+    "helicopter", "helicopters",
+    "tank", "tanks",
+    "submarine", "submarines",
+}
+
+
+def _ident_key_is_generic(k: str, typ: str | None = None) -> bool:
+    k = (k or "").strip().lower()
+    if not k or " " in k:
+        return False
+    typ = (typ or "").strip().lower()
+    if typ and k in {typ, typ + "s"}:
+        return True
+    return k in _IDENT_GENERIC_KEYS
+
+
+class IdentZoom:
+    """Script-timed ident zoom: push in, hold, ease out, using learned tokens."""
+
+    def __init__(self, tokens: dict, usage_rules: dict | None = None):
+        self.tokens = tokens
+        self.rules = usage_rules if usage_rules is not None else tokens.get("usage_rules") or {}
+        self.ops: list[IdentZoomOp] = []
+
+    def _tok(self, name: str, default: float) -> float:
+        cam = self.tokens.get("camera") or {}
+        iz = (self.rules.get("modules") or {}).get("ident_zoom") or {}
+        src = iz.get("tokens") or {}
+        if src.get(name) is not None:
+            return float(src[name])
+        return float(cam.get(name, default))
+
+    def opportunities(self, spec: dict, sel_table: dict | None = None) -> list[IdentZoomOp]:
+        import selector as SEL
+        table = sel_table if sel_table is not None else SEL.load()
+        assets = list(spec.get("assets") or [])
+        mentioned: set[str] = set()
+        ops: list[IdentZoomOp] = []
+        in_s = max(0.25, self._tok("ident_zoom_in_s", 1.0))
+        hold_s = max(0.35, self._tok("ident_zoom_hold_s", 0.8))
+        out_s = max(0.20, self._tok("ident_zoom_out_s", 0.6))
+        word_off = self._tok("ident_zoom_word_offset_s", 0.0)
+        # cap zoom-in by learned/plan zoom p90 if present
+        zoom_p90 = float((self.tokens.get("camera") or {}).get("zoom_pct_s_p90") or 73.5)
+        self.required = []
+
+        for beat in spec.get("beats") or []:
+            line = (beat.get("narration") or "")
+            line_t0 = float(beat.get("t_start") or 0)
+            line_t1 = float(beat.get("t_end") or line_t0 + 1)
+            beat_type = beat.get("beat_type") or ""
+            tags = list(beat.get("tags") or [])
+            # mentions in this line
+            first, repeat, hits = [], [], []
+            tl = " " + line.lower() + " "
+            focus_ids = list(beat.get("focus_assets") or [])
+            beat_id = beat.get("beat_id")
+
+            def _key_in_line(k: str) -> bool:
+                k = (k or "").strip().lower()
+                if not k:
+                    return False
+                if " " in k:
+                    return k in tl
+                return bool(__import__("re").search(rf"\b{__import__('re').escape(k)}s?\b", tl))
+
+            for a in assets:
+                matched = False
+                if a.get("id") in focus_ids or a.get("type") in focus_ids:
+                    matched = True
+                else:
+                    typ = a.get("type") or ""
+                    keys = list(a.get("script_keys") or [])
+                    if a.get("proper_name"):
+                        keys.append(a["proper_name"])
+                    distinctive = [k for k in keys if not _ident_key_is_generic(k, typ)]
+                    generic = [k for k in keys + [typ] if _ident_key_is_generic(k, typ)]
+                    if any(_key_in_line(k) for k in distinctive):
+                        matched = True
+                    elif any(_key_in_line(k) for k in generic):
+                        # generic "ships"/"missiles" attach only to the asset
+                        # staged on this beat, not a later cape or named tanker.
+                        if a.get("beat_id") == beat_id or (
+                            not a.get("beat_id") and not a.get("proper_name")
+                        ):
+                            matched = True
+                if not matched:
+                    continue
+                typ = a.get("type") or a.get("id") or "object"
+                hits.append(a)
+                if typ in mentioned:
+                    repeat.append(typ)
+                else:
+                    first.append(typ)
+                    mentioned.add(typ)
+            ctx = {
+                "beat_type": beat_type,
+                "first_mentions": first,
+                "repeat_mentions": repeat,
+                "line": line,
+                "focus_assets": list(beat.get("focus_assets") or []),
+            }
+            flags = {
+                "has_mesh": False,
+                "licensed": False,
+                "has_proper_name": any(bool((a.get("proper_name") or "").strip()) for a in hits),
+                "ship_hero_scale": False,
+            }
+            mods = SEL.select(table, tags, flags=flags, context=ctx, usage_rules=self.rules)
+            if not SEL.has(mods, "ident_zoom"):
+                continue
+            # Every script-intro or focus asset on the beat gets its own zoom.
+            # Previous one-pick-per-beat logic dropped e.g. drone when missile
+            # shared the line.
+            picks = []
+            seen_ids: set[str] = set()
+            focus_ids = list(beat.get("focus_assets") or [])
+            for a in hits:
+                typ = a.get("type") or a.get("id") or "object"
+                aid = str(a.get("id") or "")
+                if typ in first or aid in focus_ids or typ in focus_ids:
+                    if aid and aid not in seen_ids:
+                        reason = "focus" if (aid in focus_ids or typ in focus_ids) else "first_mention"
+                        picks.append((a, reason))
+                        seen_ids.add(aid)
+            if not picks:
+                # beat itself is the focus (e.g. strike without parsed keys)
+                picks = [({"id": beat.get("beat_id"), "type": "focus", "design_px": 96.0}, "focus")]
+
+            def _mention_pos(asset: dict) -> int:
+                tl = line.lower()
+                best = 10 ** 9
+                keys = [asset.get("type") or ""] + list(asset.get("script_keys") or [])
+                if asset.get("proper_name"):
+                    keys.append(asset["proper_name"])
+                for k in keys:
+                    k = (k or "").strip().lower()
+                    if not k:
+                        continue
+                    i = tl.find(k)
+                    if i >= 0:
+                        best = min(best, i)
+                return best
+
+            picks.sort(key=lambda pr: _mention_pos(pr[0]))
+
+            def _factor_and_target(design: float) -> tuple[float, float]:
+                # Learned target_px comes from blob detection (land, not icons)
+                # and is not a trusted on-screen size. Prefer camera magnitude.
+                iz_tok = ((self.rules.get("modules") or {}).get("ident_zoom") or {}).get("tokens") or {}
+                cam = self.tokens.get("camera") or {}
+                mag = iz_tok.get("ident_zoom_magnitude")
+                if mag is None:
+                    mag = cam.get("ident_zoom_factor")
+                if mag is not None and float(mag) >= 1.05:
+                    factor = max(1.15, float(mag))
+                    return factor, design * factor
+                target_px = max(40.0, self._tok("ident_zoom_target_px", 180.0))
+                factor = max(1.05, target_px / max(16.0, design))
+                return factor, target_px
+
+            t_cursor = line_t0 + max(0.0, word_off)
+            remaining = len(picks)
+            for pick, reason in picks:
+                self.required.append({
+                    "asset_id": str(pick.get("id") or ""),
+                    "beat_id": str(beat.get("beat_id") or ""),
+                    "reason": reason,
+                })
+                lonlat = pick.get("lonlat")
+                if not lonlat:
+                    bb = beat.get("focus_bbox") or beat.get("settle_bbox")
+                    if bb and len(bb) >= 4:
+                        lonlat = ((bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2)
+                if not lonlat:
+                    continue
+                design = float(pick.get("design_px") or 96.0)
+                factor, target_px = _factor_and_target(design)
+                # keep zoom-in rate under the camera p90 cap
+                need = (factor - 1.0) * 100.0 / max(8.0, zoom_p90)
+                use_in = max(in_s, need)
+                use_hold, use_out = hold_s, out_s
+                budget = max(0.4, line_t1 - t_cursor) / max(1, remaining)
+                if use_in + use_hold + use_out > budget:
+                    spare = max(0.3, budget - use_in - use_out)
+                    use_hold = min(use_hold, spare)
+                if use_in + use_hold + use_out > budget:
+                    scale = budget / max(0.3, use_in + use_hold + use_out)
+                    use_in, use_hold, use_out = use_in * scale, use_hold * scale, use_out * scale
+                t0 = float(t_cursor)
+                t_hold0 = t0 + use_in
+                t_hold1 = t_hold0 + use_hold
+                t1 = min(line_t1, t_hold1 + use_out)
+                ops.append(IdentZoomOp(
+                    beat_id=str(beat.get("beat_id") or ""),
+                    asset_id=str(pick.get("id") or ""),
+                    object_type=str(pick.get("type") or "focus"),
+                    t0=float(t0), t_hold0=float(t_hold0), t_hold1=float(t_hold1),
+                    t1=float(t1), line_t0=float(line_t0), line_t1=float(line_t1),
+                    lon=float(lonlat[0]), lat=float(lonlat[1]),
+                    design_px=design, target_px=float(target_px), factor=float(factor),
+                ))
+                t_cursor = t1
+                remaining -= 1
+        self.ops = ops
+        return ops
+
+    def overlay(self, plan, spec: dict, sel_table: dict | None = None):
+        """Splice ident-zoom segments into an EventCameraPlan. Returns the plan."""
+        import camera_planner as CP
+        if not self.ops:
+            self.opportunities(spec, sel_table)
+        if not self.ops or not getattr(plan, "segments", None):
+            return plan
+
+        def state_at(t: float):
+            lon, lat, span_deg, _ = plan.evaluate(t)
+            return (CP.lon_to_merc_x(lon), CP.lat_to_merc_y(lat), float(span_deg) / 360.0)
+
+        def target_state(op: IdentZoomOp, cur):
+            span = max(1e-4, cur[2] / max(1.05, op.factor))
+            span_my = span / (1080.0 / 1920.0)
+            mx = CP.lon_to_merc_x(op.lon)
+            my = CP.lat_to_merc_y(op.lat) + (0.5 - 0.40) * span_my
+            return (mx, my, span)
+
+        segs = list(plan.segments)
+        for op in self.ops:
+            cur = state_at(op.t0)
+            tgt = target_state(op, cur)
+            after = state_at(op.t1)
+            new: list = []
+            for s in segs:
+                if s.t1 <= op.t0 + 1e-4 or s.t0 >= op.t1 - 1e-4:
+                    new.append(s)
+                    continue
+                # piece before the zoom
+                if s.t0 < op.t0 - 1e-4:
+                    pre = CP.Segment(t0=s.t0, t1=op.t0, kind=s.kind, state_a=s.state_a,
+                                     state_b=state_at(op.t0), waypoints=s.waypoints,
+                                     span_mx_start=s.span_mx_start, span_mx_end=s.span_mx_end,
+                                     reason=s.reason)
+                    new.append(pre)
+                # piece after the zoom
+                if s.t1 > op.t1 + 1e-4:
+                    post = CP.Segment(t0=op.t1, t1=s.t1, kind=s.kind, state_a=after,
+                                      state_b=s.state_b, waypoints=s.waypoints,
+                                      span_mx_start=s.span_mx_start, span_mx_end=s.span_mx_end,
+                                      reason=s.reason)
+                    new.append(post)
+            new.append(CP.Segment(t0=op.t0, t1=op.t_hold0, kind="transition",
+                                  state_a=cur, state_b=tgt,
+                                  reason=f"{op.beat_id}:ident_zoom_in:{op.asset_id}"))
+            new.append(CP.Segment(t0=op.t_hold0, t1=op.t_hold1, kind="hold_read",
+                                  state_a=tgt, state_b=tgt,
+                                  reason=f"{op.beat_id}:ident_zoom_hold:{op.asset_id}"))
+            new.append(CP.Segment(t0=op.t_hold1, t1=op.t1, kind="transition",
+                                  state_a=tgt, state_b=after,
+                                  reason=f"{op.beat_id}:ident_zoom_out:{op.asset_id}"))
+            segs = sorted(new, key=lambda s: (s.t0, s.t1, s.reason))
+        plan.segments = _repair_short_holds(segs, min_hold=0.6)
+        return plan
+
+    def op_at(self, t: float) -> IdentZoomOp | None:
+        for op in self.ops:
+            if op.t0 - 1e-4 <= t <= op.t1 + 1e-4:
+                return op
+        return None
+
+    def size_px(self, t: float, design_px: float) -> float:
+        """On-screen size: grows to target_px during the ident zoom, else design."""
+        op = self.op_at(t)
+        if op is None:
+            return float(design_px)
+        # use this opportunity's design if the caller is that asset; otherwise
+        # still scale slightly because the camera itself is tighter.
+        tgt = op.target_px if abs(design_px - op.design_px) < 1.0 or design_px <= 0 else design_px * op.factor
+        if t <= op.t_hold0:
+            u = 0.0 if op.t_hold0 <= op.t0 else (t - op.t0) / (op.t_hold0 - op.t0)
+            u = 0.5 * (1.0 - __import__("math").cos(__import__("math").pi * max(0.0, min(1.0, u))))
+            return float(design_px + (tgt - design_px) * u)
+        if t <= op.t_hold1:
+            return float(tgt)
+        u = 0.0 if op.t1 <= op.t_hold1 else (t - op.t_hold1) / (op.t1 - op.t_hold1)
+        u = 0.5 * (1.0 - __import__("math").cos(__import__("math").pi * max(0.0, min(1.0, u))))
+        return float(tgt + (design_px - tgt) * u)
+
+    def sidecar(self) -> dict:
+        return {
+            "schema": "flipcut.ident_zoom_sidecar/1.0",
+            "n": len(self.ops),
+            "required": list(getattr(self, "required", [])),
+            "ops": [
+                {
+                    "beat_id": o.beat_id, "asset_id": o.asset_id, "object_type": o.object_type,
+                    "t0": round(o.t0, 3), "t_hold0": round(o.t_hold0, 3),
+                    "t_hold1": round(o.t_hold1, 3), "t1": round(o.t1, 3),
+                    "line_t0": round(o.line_t0, 3), "line_t1": round(o.line_t1, 3),
+                    "lon": o.lon, "lat": o.lat, "design_px": o.design_px,
+                    "target_px": o.target_px, "factor": round(o.factor, 3),
+                }
+                for o in self.ops
+            ],
+        }

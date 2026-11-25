@@ -23,14 +23,20 @@ rules:
     modules: [region_flag_fill]
     evidence: "Flag-fill is historical_war_identity_only in best_reference_examples."
   - when: {tag: moving_asset}
-    modules: [asset_motion_easing, ident_hold, ident_tag, asset_height_shadow]
-    evidence: "GGT RFJ motion + first-appearance tag 1.0-1.5s; ident hold 0.8-1.2s; speed cap at GGT p90. Height is scale + contact shadow (Coggnize depth cue)."
+    modules: [asset_motion_easing, ident_hold, asset_height_shadow]
+    evidence: "GGT RFJ motion + ident hold 0.8-1.2s; speed cap at GGT p90. Height is scale + contact shadow. ident_tag is not a generic type label."
   - when: {tag: moving_asset, ship_hero_scale: true}
     modules: [speed_proportional_wakes]
     evidence: "Wake is off by default. Only a close-zoom / hero-scale ship (on-screen length >= motion.wake_hero_min_px) gets a wake. Red Sea route ships are below that token, so the wake stays off without deleting the module."
   - when: {tag: ident_asset}
-    modules: [ident_hold, ident_tag, ident_zoom]
-    evidence: "GGT RFJ t=13.5,26.4 camera zoom; no sprite scale-pop; short name tag on first seen only."
+    modules: [ident_hold, ident_zoom]
+    evidence: "GGT camera ident zoom (learned usage rules) identifies the object; typography tags only when a proper name exists."
+  - when: {tag: moving_asset, has_proper_name: true}
+    modules: [ident_tag]
+    evidence: "Type-name tags (MISSILE, DRONE, TANKER, CONTAINER SHIP) are not used. A tag appears only for a proper name on the episode-spec asset."
+  - when: {tag: ident_asset, has_proper_name: true}
+    modules: [ident_tag]
+    evidence: "Same proper-name gate on ident beats."
   - when: {tag: explosion}
     modules: [fx_explosion_no_shake]
     evidence: "Coggnize LCH t=28.3-36: sequenced flash core, shock ring, smoke; typography locked; no camera shake; 1-3 at a time. Fits a strike beat."
@@ -52,3 +58,6 @@ rules:
 # Red Sea modern_geo: no medallion (no licensed portrait), no 3D landmark mesh, no flag-fill.
 # Wakes stay off (ships below wake_hero_min_px). Tu-95 motion applies to missiles/drones, not hulls.
 # Landmark_3d and medallion slots stay ready until a mesh or licensed portrait exists.
+
+# Learned usage rules (learned_usage_rules.json) drive when-to-apply once present;
+# YAML is the fallback. ident_tag still requires has_proper_name.

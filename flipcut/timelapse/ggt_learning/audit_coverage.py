@@ -140,6 +140,54 @@ def load_yaml(path: Path) -> dict:
     return yaml.safe_load(path.read_text()) or {}
 
 
+# Coverage catalog item → selector module (for the usage-rules column).
+ITEM_TO_MODULE = {
+    "camera.ident_zoom_on_event": "ident_zoom",
+    "region.outline_glow": "region_outline_glow",
+    "region.soft_fill_or_wash": "region_soft_wash",
+    "region.flag_fill": "region_flag_fill",
+    "region.mute_outside": "region_mute_outside",
+    "asset.enter_exit_easing": "asset_motion_easing",
+    "asset.speed_profile_and_ident_hold": "ident_hold",
+    "asset.ships_and_wakes": "speed_proportional_wakes",
+    "asset.medallion": "medallion",
+    "asset.landmark_3d": "landmark_3d",
+    "fx.explosion_and_smoke": "fx_explosion_no_shake",
+    "audio.sfx_timing": "audio_sfx_on_cuts",
+    "typography.follow_asset_no_lag": "typography_follow",
+    "typography.eased_reposition": "typography_eased_hops",
+    "typography.stroke_no_dark_box": "typography_stroke",
+}
+
+
+def usage_rules_status(item: str, usage: dict | None) -> str:
+    """learned / partial / none — whether WHEN-to-use rules exist for this item."""
+    if not usage or not usage.get("modules"):
+        return "none"
+    mod = ITEM_TO_MODULE.get(item)
+    if not mod:
+        # typography / camera numeric tokens are look-and-number, not usage
+        if item.startswith("camera.") or item.startswith("typography.") or item.startswith("transition."):
+            # ident_zoom handled above
+            return "n/a"
+        rec = (usage.get("modules") or {}).get(item.split(".")[-1])
+        if not rec:
+            return "none"
+        mod_rec = rec
+    else:
+        mod_rec = (usage.get("modules") or {}).get(mod)
+        if not mod_rec:
+            return "none"
+    if mod_rec.get("always") or (mod_rec.get("fire") or mod_rec.get("skip")):
+        # need some support
+        n = int(mod_rec.get("ggt_used") or 0) + int(mod_rec.get("ggt_unused") or 0)
+        if n >= 5 or mod_rec.get("always"):
+            return "learned"
+        return "partial"
+    return "none"
+
+
+
 # ---------------------------------------------------------------------------
 # Visual features
 # ---------------------------------------------------------------------------
@@ -704,6 +752,8 @@ def _med(vals):
 def build_coverage(catalog: dict, audits: list[dict], seg56: dict | None,
                    presets: dict) -> tuple[list[dict], dict]:
     """Return (table rows, reinforcement measurements)."""
+    usage_path = HERE / "learned_usage_rules.json"
+    usage_doc = json.loads(usage_path.read_text()) if usage_path.exists() else {}
     ggt = [a for a in audits if a.get("channel") == "ggt"]
     cog = [a for a in audits if a.get("channel") == "coggnize"]
     allv = [a for a in audits if not a.get("error")]
@@ -825,9 +875,11 @@ def build_coverage(catalog: dict, audits: list[dict], seg56: dict | None,
         "camera.static_ratio": ("learned", "qc_bounds.static_ratio.", "keep"),
         "camera.max_single_glide_s": ("learned", "qc_bounds.max_single_glide_s.", "keep"),
         "camera.ident_zoom_on_event": (
-            "partial",
-            "Policy exists (camera zoom rather than sprite pop) but no measured zoom-in curve or duration per first-seen asset.",
-            "Add ident_zoom {duration_s: 0.8-1.2, easing: exp_out} from GGT RFJ / scene_seg zoom_through holds.",
+            ("learned" if ((usage_doc.get("modules") or {}).get("ident_zoom") or {}).get("tokens") else "partial"),
+            "Learned ident-zoom usage rules (when + timing/hold/size tokens) from GGT + 4 Coggnize, aligned to captions."
+            if ((usage_doc.get("modules") or {}).get("ident_zoom") or {}).get("tokens")
+            else "Policy exists (camera zoom rather than sprite pop) but no measured zoom-in curve or duration per first-seen asset.",
+            "Usage rules drive the selector; tokens in learned_ident_zoom.json / learned_usage_rules.json.",
         ),
         "transition.cut": (
             "learned",
@@ -982,6 +1034,7 @@ def build_coverage(catalog: dict, audits: list[dict], seg56: dict | None,
             "source_claimed": meta.get("source"),
             "evidence": evidence,
             "action": action,
+            "usage_rules": usage_rules_status(key, usage_doc),
         })
     return rows, reinforcement
 
@@ -1028,10 +1081,10 @@ def write_report(out: Path, rows: list[dict], reinforcement: dict,
     md.append("")
     md.append("## Full table")
     md.append("")
-    md.append("| item | claimed | audit |")
-    md.append("|---|---|---|")
+    md.append("| item | claimed | audit | usage rules |")
+    md.append("|---|---|---|---|")
     for r in rows:
-        md.append(f"| `{r['item']}` | {r['claimed']} | **{r['status']}** |")
+        md.append(f"| `{r['item']}` | {r['claimed']} | **{r['status']}** | {r.get('usage_rules') or 'none'} |")
     md.append("")
     md.append("## Weak-axis highlights")
     md.append("")

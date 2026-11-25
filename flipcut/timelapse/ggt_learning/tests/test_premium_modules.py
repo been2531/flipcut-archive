@@ -17,18 +17,18 @@ def test_wake_off_below_hero_token():
 def test_selector_wake_only_when_hero_scale():
     table = SEL.load()
     tags = ["modern_geo", "moving_asset"]
-    off = SEL.select(table, tags, flags={"ship_hero_scale": False})
+    off = SEL.select(table, tags, flags={"ship_hero_scale": False}, usage_rules={})
     assert "speed_proportional_wakes" not in off
-    on = SEL.select(table, tags, flags={"ship_hero_scale": True})
+    on = SEL.select(table, tags, flags={"ship_hero_scale": True}, usage_rules={})
     assert "speed_proportional_wakes" in on
     assert "asset_height_shadow" in off
 
 
 def test_selector_tu95_on_missile_and_drone_not_ships_alone():
     table = SEL.load()
-    route = SEL.select(table, ["modern_geo", "moving_asset"])
+    route = SEL.select(table, ["modern_geo", "moving_asset"], usage_rules={})
     assert "asset_tu95_motion" not in route
-    strike = SEL.select(table, ["modern_geo", "explosion", "missile", "drone"])
+    strike = SEL.select(table, ["modern_geo", "explosion", "missile", "drone"], usage_rules={})
     assert "asset_tu95_motion" in strike
     assert "fx_explosion_no_shake" in strike
 
@@ -66,3 +66,165 @@ def test_landmark_and_medallion_noop_without_license_or_mesh():
     assert M.draw_landmark_3d(ov, None, "landmark_x", 500, 900, tok, has_mesh=False) is False
     assert M.draw_medallion(ov, None, 500, 900, tok, licensed=False) is False
     assert M.draw_medallion(ov, "/no/such/portrait.png", 500, 900, tok, licensed=True) is False
+
+
+def test_selector_ident_tag_only_with_proper_name():
+    table = SEL.load()
+    tags = ["modern_geo", "moving_asset", "ident_asset"]
+    # Without learned-file fire (empty rules) YAML fallback still honors the flag.
+    off = SEL.select(table, tags, flags={"has_proper_name": False}, usage_rules={})
+    assert "ident_tag" not in off
+    on = SEL.select(table, tags, flags={"has_proper_name": True}, usage_rules={})
+    assert "ident_tag" in on
+
+
+def test_predict_module_first_mention_and_skip_repeat():
+    rules = {
+        "modules": {
+            "ident_zoom": {
+                "always": False,
+                "fire": [{"when": "first_mention", "n": 10, "rate": 0.7}],
+                "skip": [{"when": "repeat_mention", "n": 10, "rate": 0.1}],
+            }
+        }
+    }
+    assert SEL.predict_module(rules, "ident_zoom", {"first_mentions": ["missile"]}) is True
+    assert SEL.predict_module(rules, "ident_zoom", {"repeat_mentions": ["missile"]}) is False
+    assert SEL.predict_module(rules, "ident_zoom", {}) is False
+
+
+def test_ident_zoom_opportunities_timed_to_line():
+    tok = SS.load()
+    zoom = M.IdentZoom(tok, usage_rules={
+        "always": [],
+        "modules": {
+            "ident_zoom": {
+                "always": False,
+                "apply": "episode_asset_intro_or_focus_with_learned_timing",
+                "fire": [],
+                "skip": [],
+                "tokens": {"ident_zoom_in_s": 0.6, "ident_zoom_hold_s": 0.8,
+                           "ident_zoom_out_s": 0.4, "ident_zoom_target_px": 180.0,
+                           "ident_zoom_word_offset_s": 0.0,
+                           "apply": "episode_asset_intro_or_focus_with_learned_timing"},
+            }
+        }
+    })
+    spec = {
+        "assets": [
+            {"id": "missile", "type": "missile", "script_keys": ["missile", "missiles"],
+             "design_px": 96, "lonlat": [43.0, 13.0], "beat_id": "b05_attacks"},
+            {"id": "drone", "type": "drone", "script_keys": ["drone", "drones"],
+             "design_px": 72, "lonlat": [43.1, 13.1], "beat_id": "b05_attacks"},
+            {"id": "galaxy", "type": "ship", "proper_name": "GALAXY LEADER",
+             "script_keys": ["galaxy leader"], "design_px": 124, "lonlat": [42.2, 15.0], "beat_id": "b05b_galaxy"},
+        ],
+        "beats": [
+            {"beat_id": "b05_attacks", "t_start": 20.0, "t_end": 26.0,
+             "beat_type": "battle_or_chokepoint_flash",
+             "narration": "the Houthis began firing missiles and drones at merchant ships",
+             "tags": ["modern_geo", "explosion", "missile", "drone"],
+             "focus_assets": ["missile", "drone"], "focus_bbox": [40, 11, 46, 17]},
+            {"beat_id": "b05b_galaxy", "t_start": 27.0, "t_end": 33.0,
+             "beat_type": "battle_or_chokepoint_flash",
+             "narration": "One car carrier, the Galaxy Leader, was even hijacked",
+             "tags": ["modern_geo", "ident_asset", "moving_asset"],
+             "focus_assets": ["galaxy"], "focus_bbox": [41, 14, 43, 16]},
+            {"beat_id": "b08_cape", "t_start": 40.0, "t_end": 46.0,
+             "beat_type": "route_or_corridor",
+             "narration": "they sailed all the way around Africa, past the Cape of Good Hope.",
+             "tags": ["modern_geo", "moving_asset"]},
+        ],
+    }
+    ops = zoom.opportunities(spec)
+    ids = {o.asset_id for o in ops}
+    assert "missile" in ids
+    assert "drone" in ids
+    assert "galaxy" in ids
+    for o in ops:
+        assert o.line_t0 - 1e-6 <= o.t0 <= o.line_t1
+        assert o.t_hold1 <= o.line_t1 + 0.05
+        assert o.t_hold1 - o.t_hold0 >= 0.35
+    # both focus objects on the same line, sequenced, no overlap
+    pair = [o for o in ops if o.beat_id == "b05_attacks"]
+    assert len(pair) == 2
+    pair.sort(key=lambda o: o.t0)
+    assert pair[0].asset_id == "missile"
+    assert pair[1].asset_id == "drone"
+    assert pair[0].t1 <= pair[1].t0 + 1e-6
+    # cape has no first-mention object, so no ident zoom
+    assert all(o.beat_id != "b08_cape" for o in ops)
+
+
+def test_ident_zoom_prefers_magnitude_over_blob_target_px():
+    """Blob-detector target_px is land, not icons; use learned camera magnitude."""
+    tok = {"camera": {"zoom_pct_s_p90": 73.5, "ident_zoom_factor": 1.534}}
+    zoom = M.IdentZoom(tok, usage_rules={
+        "always": [],
+        "modules": {
+            "ident_zoom": {
+                "always": False,
+                "apply": "episode_asset_intro_or_focus_with_learned_timing",
+                "tokens": {
+                    "ident_zoom_in_s": 0.6, "ident_zoom_hold_s": 0.6,
+                    "ident_zoom_out_s": 0.4, "ident_zoom_target_px": 261.0,
+                    "ident_zoom_magnitude": 1.534, "ident_zoom_word_offset_s": 0.0,
+                    "apply": "episode_asset_intro_or_focus_with_learned_timing",
+                },
+            }
+        }
+    })
+    spec = {
+        "assets": [{"id": "missile", "type": "missile", "script_keys": ["missile"],
+                    "design_px": 96, "lonlat": [43.0, 13.0]}],
+        "beats": [{"beat_id": "b05", "t_start": 0.0, "t_end": 6.0,
+                   "narration": "firing missiles", "tags": ["missile"],
+                   "focus_assets": ["missile"]}],
+    }
+    ops = zoom.opportunities(spec)
+    assert len(ops) == 1
+    assert abs(ops[0].factor - 1.534) < 1e-6
+    assert abs(ops[0].target_px - 96 * 1.534) < 1e-6
+
+
+def test_ident_zoom_generic_type_stays_on_staged_beat():
+    """A later cape ship must not ident-zoom on an earlier generic 'ships' line."""
+    tok = {"camera": {"zoom_pct_s_p90": 73.5, "ident_zoom_factor": 1.534}}
+    zoom = M.IdentZoom(tok, usage_rules={
+        "always": [],
+        "modules": {"ident_zoom": {
+            "always": False,
+            "apply": "episode_asset_intro_or_focus_with_learned_timing",
+            "tokens": {"ident_zoom_in_s": 0.6, "ident_zoom_hold_s": 0.6,
+                       "ident_zoom_out_s": 0.3, "ident_zoom_magnitude": 1.534,
+                       "ident_zoom_word_offset_s": 0.0,
+                       "apply": "episode_asset_intro_or_focus_with_learned_timing"},
+        }},
+    })
+    spec = {
+        "assets": [
+            {"id": "asia_container", "type": "ship", "script_keys": ["ship", "ships", "vessel"],
+             "design_px": 108, "lonlat": [41.5, 15.8], "beat_id": "b02_route"},
+            {"id": "cape_container", "type": "ship", "script_keys": ["ship", "ships", "vessel"],
+             "design_px": 98, "lonlat": [18.5, -34.3], "beat_id": "b08_cape"},
+            {"id": "galaxy_tanker", "type": "ship", "proper_name": "GALAXY LEADER",
+             "script_keys": ["galaxy leader", "car carrier"],
+             "design_px": 124, "lonlat": [42.2, 15.0], "beat_id": "b05b_galaxy"},
+        ],
+        "beats": [
+            {"beat_id": "b02_route", "t_start": 5.0, "t_end": 11.0,
+             "narration": "Ships coming from Asia pass Saudi Arabia, then squeeze through Bab el-Mandeb.",
+             "tags": ["modern_geo", "moving_asset"]},
+            {"beat_id": "b05b_galaxy", "t_start": 12.0, "t_end": 18.0,
+             "narration": "One car carrier, the Galaxy Leader, was even hijacked.",
+             "tags": ["modern_geo", "ident_asset"], "focus_assets": ["galaxy_tanker"]},
+            {"beat_id": "b08_cape", "t_start": 19.0, "t_end": 25.0,
+             "narration": "they sailed all the way around Africa, past the Cape of Good Hope.",
+             "tags": ["modern_geo", "moving_asset"]},
+        ],
+    }
+    ops = zoom.opportunities(spec)
+    ids = [o.asset_id for o in ops]
+    assert "asia_container" in ids
+    assert "galaxy_tanker" in ids
+    assert "cape_container" not in ids

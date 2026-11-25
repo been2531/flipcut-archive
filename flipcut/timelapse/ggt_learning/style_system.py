@@ -4,8 +4,8 @@
 Modules must read only these tokens (plus the current frame's camera / asset
 transform). Per-beat hex colours, speeds, or easing constants are not allowed
 in renderers. Values come from presets, rules.yaml, learned_coverage.json,
-kept_ours, and Coggnize premium candidates (applied only when the selector
-says they fit).
+learned_usage_rules.json, learned_ident_zoom.json, kept_ours, and Coggnize
+premium candidates (applied only when the selector says they fit).
 """
 from __future__ import annotations
 
@@ -48,6 +48,8 @@ def load(root: Path | None = None) -> dict:
     presets = _load_json(root / "geoglobetales_presets.json")
     rules = _load_yaml(root / "rules.yaml") or {}
     learned = _load_json(root / "learned_coverage.json")
+    usage = _load_json(root / "learned_usage_rules.json")
+    ident_zoom = _load_json(root / "learned_ident_zoom.json")
     refs = _load_json(root / "best_reference_examples.json")
     cog = _load_json(root / "coggnize_premium_candidates.json")
     cam = (presets.get("camera_policy") or {})
@@ -73,6 +75,12 @@ def load(root: Path | None = None) -> dict:
             "callout_on_screen_margin": 24.0,
             "follow_offset_p95_max_px": 2.0,
             "jerk_fail_px_s3": 18000.0,     # camera-compensated bbox jerk @1080
+            "ident_tag_requires_proper_name": True,
+            "generic_type_names": [
+                "missile", "missiles", "drone", "drones", "tanker", "tankers",
+                "container ship", "container", "aircraft", "ship", "ships",
+                "fighter", "bomber", "jet", "jets", "plane", "planes",
+            ],
         },
         "motion": {
             "easing": "exp_out",
@@ -157,9 +165,35 @@ def load(root: Path | None = None) -> dict:
         },
         "sources": {
             "learned_coverage": str(root / "learned_coverage.json"),
+            "learned_usage_rules": str(root / "learned_usage_rules.json"),
+            "learned_ident_zoom": str(root / "learned_ident_zoom.json"),
             "presets": str(root / "geoglobetales_presets.json"),
         },
     }
+    iz_tokens = (ident_zoom.get("tokens") or
+                 ((usage.get("modules") or {}).get("ident_zoom") or {}).get("tokens") or {})
+    cam = tokens["camera"]
+    # Overlay measured ident-zoom tokens; keep the existing keys if a value is missing.
+    if iz_tokens.get("ident_zoom_in_s") is not None:
+        cam["ident_zoom_s"] = float(iz_tokens["ident_zoom_in_s"])
+        cam["ident_zoom_in_s"] = float(iz_tokens["ident_zoom_in_s"])
+    if iz_tokens.get("ident_zoom_hold_s") is not None:
+        cam["ident_zoom_hold_s"] = float(iz_tokens["ident_zoom_hold_s"])
+    if iz_tokens.get("ident_zoom_out_s") is not None:
+        cam["ident_zoom_out_s"] = float(iz_tokens["ident_zoom_out_s"])
+    if iz_tokens.get("ident_zoom_target_px") is not None:
+        cam["ident_zoom_target_px"] = float(iz_tokens["ident_zoom_target_px"])
+    if iz_tokens.get("ident_zoom_magnitude") is not None:
+        cam["ident_zoom_factor"] = float(iz_tokens["ident_zoom_magnitude"])
+    if iz_tokens.get("ident_zoom_word_offset_s") is not None:
+        cam["ident_zoom_word_offset_s"] = float(iz_tokens["ident_zoom_word_offset_s"])
+    # defaults if the learned file is not on disk yet
+    cam.setdefault("ident_zoom_in_s", float(cam.get("ident_zoom_s") or 1.0))
+    cam.setdefault("ident_zoom_hold_s", 0.8)
+    cam.setdefault("ident_zoom_out_s", 0.6)
+    cam.setdefault("ident_zoom_target_px", 180.0)
+    cam.setdefault("ident_zoom_word_offset_s", 0.0)
+    tokens["usage_rules"] = usage
     return tokens
 
 

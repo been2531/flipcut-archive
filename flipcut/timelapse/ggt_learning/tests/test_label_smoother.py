@@ -162,13 +162,25 @@ def test_geo_path_traveler_ident_on_hull():
 def test_ident_callout_skips_offscreen_and_keys_per_asset():
     tok = SS.load()
     c = M.IdentCallouts(tok)
-    assert c.request("missile", 2000, 900, "MISSILE", 1.0, 1.1, follow_id="missile_0") is None
-    req = c.request("missile", 500, 900, "MISSILE", 1.0, 1.1, follow_id="missile_0")
-    assert req is not None and req["id"] == "missile_0"
+    assert c.request("ship", 2000, 900, "GALAXY LEADER", 1.0, 1.1,
+                     follow_id="galaxy_tanker", proper_name="GALAXY LEADER") is None
+    req = c.request("ship", 500, 900, "GALAXY LEADER", 1.0, 1.1,
+                    follow_id="galaxy_tanker", proper_name="GALAXY LEADER")
+    assert req is not None and req["id"] == "galaxy_tanker"
+    assert req["text"] == "GALAXY LEADER"
     assert req["pref_dy"] == tok["typography"]["callout_dy"]
-    # a second missile gets its own hold
-    req2 = c.request("missile", 600, 900, "MISSILE", 2.0, 2.1, follow_id="missile_1")
-    assert req2 is not None and req2["id"] == "missile_1"
+    req2 = c.request("ship", 600, 900, "GALAXY LEADER", 2.0, 2.1,
+                     follow_id="other_ship", proper_name="GALAXY LEADER")
+    assert req2 is not None and req2["id"] == "other_ship"
+
+
+def test_ident_callout_rejects_generic_type_names():
+    tok = SS.load()
+    c = M.IdentCallouts(tok)
+    for kind, tag in (("missile", "MISSILE"), ("drone", "DRONE"),
+                      ("tanker", "TANKER"), ("container", "CONTAINER SHIP")):
+        assert c.request(kind, 500, 900, tag, 1.0, 1.1, follow_id=kind) is None
+        assert c.request(kind, 500, 900, tag, 1.0, 1.1, follow_id=kind, proper_name=tag) is None
 
 
 def test_ident_hold_visible_extends_past_live_slot():
@@ -193,8 +205,11 @@ def test_callout_does_not_arm_off_frame():
     # off-frame polls must not lock the hold clock
     for i in range(40):
         t = 5.2 + i / 30
-        assert c.request("container", 1312, 900, "CONTAINER SHIP", t, t, follow_id="asia_container") is None
+        assert c.request("ship", 1312, 900, "EVER GIVEN", t, t,
+                         follow_id="asia_container", proper_name="EVER GIVEN") is None
     # hull arrives later
-    req = c.request("container", 914, 1424, "CONTAINER SHIP", 14.73, 14.73, follow_id="asia_container")
+    req = c.request("ship", 914, 1424, "EVER GIVEN", 14.73, 14.73,
+                    follow_id="asia_container", proper_name="EVER GIVEN")
     assert req is not None
+    assert req["text"] == "EVER GIVEN"
     assert c.done["asia_container"] == 14.73

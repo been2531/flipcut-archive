@@ -1,0 +1,1790 @@
+{
+  "always": [
+    "typography_stroke",
+    "typography_follow",
+    "typography_eased_hops",
+    "vector_borders",
+    "zero_edge_smear",
+    "photoreal_asset_bank",
+    "color_grade",
+    "audio_sfx_on_cuts"
+  ],
+  "caption_fingerprint": "ec45acfd889f8ddb",
+  "cog_ids": [
+    "OwwIxhPXheI",
+    "sBbMTPhw91U",
+    "LCHCTQCA7YY",
+    "DB7JrTfqbpE"
+  ],
+  "counts": {
+    "cog_effect_events": 105,
+    "cog_ident_zoom_events": 4,
+    "ggt_effect_events": 2282,
+    "ggt_ident_zoom_events": 143,
+    "ggt_ident_zoom_first_mention": 0,
+    "ggt_ident_zoom_repeat_mention": 1,
+    "ggt_ident_zoom_unused_lines": 821,
+    "ggt_ident_zoom_with_caption": 76
+  },
+  "holdout": {
+    "channel": "ggt",
+    "fn": 38,
+    "fp": 3,
+    "id": "HA1hs67ThXc",
+    "ident_zoom_timing": {
+      "frac_within_1s_of_line_start": 0.667,
+      "n": 6,
+      "offset_p50_s": 0.96
+    },
+    "n_aligned": 76,
+    "n_unused": 391,
+    "per_module": {
+      "asset_motion_easing": {
+        "fn": 1,
+        "fp": 0,
+        "precision": null,
+        "recall": 0.0,
+        "tn": 23,
+        "tp": 0
+      },
+      "fx_explosion_no_shake": {
+        "fn": 2,
+        "fp": 0,
+        "precision": null,
+        "recall": 0.0,
+        "tn": 22,
+        "tp": 0
+      },
+      "ident_hold": {
+        "fn": 5,
+        "fp": 0,
+        "precision": null,
+        "recall": 0.0,
+        "tn": 19,
+        "tp": 0
+      },
+      "ident_tag": {
+        "fn": 7,
+        "fp": 3,
+        "precision": 0.5,
+        "recall": 0.3,
+        "tn": 11,
+        "tp": 3
+      },
+      "ident_zoom": {
+        "fn": 5,
+        "fp": 0,
+        "precision": null,
+        "recall": 0.0,
+        "tn": 19,
+        "tp": 0
+      },
+      "region_campaign_fill": {
+        "fn": 4,
+        "fp": 0,
+        "precision": null,
+        "recall": 0.0,
+        "tn": 20,
+        "tp": 0
+      },
+      "region_flag_fill": {
+        "fn": 6,
+        "fp": 0,
+        "precision": null,
+        "recall": 0.0,
+        "tn": 18,
+        "tp": 0
+      },
+      "region_mute_outside": {
+        "fn": 4,
+        "fp": 0,
+        "precision": null,
+        "recall": 0.0,
+        "tn": 20,
+        "tp": 0
+      },
+      "region_outline_glow": {
+        "fn": 3,
+        "fp": 0,
+        "precision": null,
+        "recall": 0.0,
+        "tn": 21,
+        "tp": 0
+      },
+      "region_soft_wash": {
+        "fn": 1,
+        "fp": 0,
+        "precision": null,
+        "recall": 0.0,
+        "tn": 23,
+        "tp": 0
+      }
+    },
+    "precision": 0.5,
+    "recall": 0.073,
+    "tn": 196,
+    "tp": 3
+  },
+  "modules": {
+    "asset_motion_easing": {
+      "always": false,
+      "beat_type_rates": {
+        "battle_or_chokepoint_flash": {
+          "n": 138,
+          "n_unused": 126,
+          "n_used": 12,
+          "rate": 0.087
+        },
+        "comparison_or_reveal": {
+          "n": 236,
+          "n_unused": 224,
+          "n_used": 12,
+          "rate": 0.051
+        },
+        "ending_payoff": {
+          "n": 109,
+          "n_unused": 103,
+          "n_used": 6,
+          "rate": 0.055
+        },
+        "establishing_or_other": {
+          "n": 119,
+          "n_unused": 105,
+          "n_used": 14,
+          "rate": 0.118
+        },
+        "hook_3step_pullout": {
+          "n": 113,
+          "n_unused": 90,
+          "n_used": 23,
+          "rate": 0.204
+        },
+        "route_or_corridor": {
+          "n": 130,
+          "n_unused": 115,
+          "n_used": 15,
+          "rate": 0.115
+        },
+        "territory_shift": {
+          "n": 35,
+          "n_unused": 34,
+          "n_used": 1,
+          "rate": 0.029
+        },
+        "unknown": {
+          "n": 15,
+          "n_unused": 15,
+          "n_used": 0,
+          "rate": 0.0
+        }
+      },
+      "cog_used": 4,
+      "conditions": {
+        "any_object_mention": {
+          "n": 37,
+          "n_unused": 34,
+          "n_used": 3,
+          "rate": 0.081
+        },
+        "first_mention": {
+          "n": 23,
+          "n_unused": 21,
+          "n_used": 2,
+          "rate": 0.087
+        },
+        "no_object_mention": {
+          "n": 858,
+          "n_unused": 778,
+          "n_used": 80,
+          "rate": 0.093
+        },
+        "repeat_mention": {
+          "n": 14,
+          "n_unused": 13,
+          "n_used": 1,
+          "rate": 0.071
+        }
+      },
+      "fire": [],
+      "ggt_baseline_rate": 0.093,
+      "ggt_unused": 812,
+      "ggt_used": 128,
+      "ggt_used_with_caption": 83,
+      "skip": [],
+      "tokens": {}
+    },
+    "audio_sfx_on_cuts": {
+      "always": true,
+      "beat_type_rates": {
+        "battle_or_chokepoint_flash": {
+          "n": 144,
+          "n_unused": 131,
+          "n_used": 13,
+          "rate": 0.09
+        },
+        "comparison_or_reveal": {
+          "n": 244,
+          "n_unused": 226,
+          "n_used": 18,
+          "rate": 0.074
+        },
+        "ending_payoff": {
+          "n": 106,
+          "n_unused": 106,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "establishing_or_other": {
+          "n": 123,
+          "n_unused": 111,
+          "n_used": 12,
+          "rate": 0.098
+        },
+        "hook_3step_pullout": {
+          "n": 120,
+          "n_unused": 92,
+          "n_used": 28,
+          "rate": 0.233
+        },
+        "route_or_corridor": {
+          "n": 127,
+          "n_unused": 118,
+          "n_used": 9,
+          "rate": 0.071
+        },
+        "territory_shift": {
+          "n": 35,
+          "n_unused": 35,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "unknown": {
+          "n": 15,
+          "n_unused": 15,
+          "n_used": 0,
+          "rate": 0.0
+        }
+      },
+      "cog_used": 12,
+      "conditions": {
+        "any_object_mention": {
+          "n": 39,
+          "n_unused": 35,
+          "n_used": 4,
+          "rate": 0.103
+        },
+        "first_mention": {
+          "n": 23,
+          "n_unused": 23,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "no_object_mention": {
+          "n": 875,
+          "n_unused": 799,
+          "n_used": 76,
+          "rate": 0.087
+        },
+        "repeat_mention": {
+          "n": 16,
+          "n_unused": 12,
+          "n_used": 4,
+          "rate": 0.25
+        }
+      },
+      "fire": [],
+      "ggt_baseline_rate": 0.088,
+      "ggt_unused": 834,
+      "ggt_used": 150,
+      "ggt_used_with_caption": 80,
+      "skip": [],
+      "tokens": {}
+    },
+    "color_grade": {
+      "always": true,
+      "beat_type_rates": {
+        "battle_or_chokepoint_flash": {
+          "n": 141,
+          "n_unused": 141,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "comparison_or_reveal": {
+          "n": 237,
+          "n_unused": 237,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "ending_payoff": {
+          "n": 106,
+          "n_unused": 106,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "establishing_or_other": {
+          "n": 117,
+          "n_unused": 117,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "hook_3step_pullout": {
+          "n": 114,
+          "n_unused": 114,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "route_or_corridor": {
+          "n": 127,
+          "n_unused": 127,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "territory_shift": {
+          "n": 36,
+          "n_unused": 36,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "unknown": {
+          "n": 15,
+          "n_unused": 15,
+          "n_used": 0,
+          "rate": 0.0
+        }
+      },
+      "cog_used": 0,
+      "conditions": {
+        "any_object_mention": {
+          "n": 37,
+          "n_unused": 37,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "first_mention": {
+          "n": 23,
+          "n_unused": 23,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "no_object_mention": {
+          "n": 856,
+          "n_unused": 856,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "repeat_mention": {
+          "n": 14,
+          "n_unused": 14,
+          "n_used": 0,
+          "rate": 0.0
+        }
+      },
+      "fire": [],
+      "ggt_baseline_rate": 0.0,
+      "ggt_unused": 893,
+      "ggt_used": 0,
+      "ggt_used_with_caption": 0,
+      "skip": [],
+      "tokens": {}
+    },
+    "fx_explosion_no_shake": {
+      "always": false,
+      "beat_type_rates": {
+        "battle_or_chokepoint_flash": {
+          "n": 147,
+          "n_unused": 116,
+          "n_used": 31,
+          "rate": 0.211
+        },
+        "comparison_or_reveal": {
+          "n": 233,
+          "n_unused": 207,
+          "n_used": 26,
+          "rate": 0.112
+        },
+        "ending_payoff": {
+          "n": 109,
+          "n_unused": 100,
+          "n_used": 9,
+          "rate": 0.083
+        },
+        "establishing_or_other": {
+          "n": 123,
+          "n_unused": 101,
+          "n_used": 22,
+          "rate": 0.179
+        },
+        "hook_3step_pullout": {
+          "n": 111,
+          "n_unused": 83,
+          "n_used": 28,
+          "rate": 0.252
+        },
+        "route_or_corridor": {
+          "n": 123,
+          "n_unused": 114,
+          "n_used": 9,
+          "rate": 0.073
+        },
+        "territory_shift": {
+          "n": 37,
+          "n_unused": 34,
+          "n_used": 3,
+          "rate": 0.081
+        },
+        "unknown": {
+          "n": 15,
+          "n_unused": 14,
+          "n_used": 1,
+          "rate": 0.067
+        }
+      },
+      "cog_used": 10,
+      "conditions": {
+        "any_object_mention": {
+          "n": 38,
+          "n_unused": 31,
+          "n_used": 7,
+          "rate": 0.184
+        },
+        "first_mention": {
+          "n": 22,
+          "n_unused": 19,
+          "n_used": 3,
+          "rate": 0.136
+        },
+        "no_object_mention": {
+          "n": 860,
+          "n_unused": 738,
+          "n_used": 122,
+          "rate": 0.142
+        },
+        "repeat_mention": {
+          "n": 16,
+          "n_unused": 12,
+          "n_used": 4,
+          "rate": 0.25
+        }
+      },
+      "fire": [],
+      "ggt_baseline_rate": 0.144,
+      "ggt_unused": 769,
+      "ggt_used": 196,
+      "ggt_used_with_caption": 129,
+      "skip": [],
+      "tokens": {}
+    },
+    "ident_hold": {
+      "always": false,
+      "beat_type_rates": {
+        "battle_or_chokepoint_flash": {
+          "n": 142,
+          "n_unused": 132,
+          "n_used": 10,
+          "rate": 0.07
+        },
+        "comparison_or_reveal": {
+          "n": 236,
+          "n_unused": 209,
+          "n_used": 27,
+          "rate": 0.114
+        },
+        "ending_payoff": {
+          "n": 108,
+          "n_unused": 92,
+          "n_used": 16,
+          "rate": 0.148
+        },
+        "establishing_or_other": {
+          "n": 118,
+          "n_unused": 105,
+          "n_used": 13,
+          "rate": 0.11
+        },
+        "hook_3step_pullout": {
+          "n": 113,
+          "n_unused": 109,
+          "n_used": 4,
+          "rate": 0.035
+        },
+        "route_or_corridor": {
+          "n": 127,
+          "n_unused": 117,
+          "n_used": 10,
+          "rate": 0.079
+        },
+        "territory_shift": {
+          "n": 37,
+          "n_unused": 33,
+          "n_used": 4,
+          "rate": 0.108
+        },
+        "unknown": {
+          "n": 15,
+          "n_unused": 15,
+          "n_used": 0,
+          "rate": 0.0
+        }
+      },
+      "cog_used": 4,
+      "conditions": {
+        "any_object_mention": {
+          "n": 37,
+          "n_unused": 35,
+          "n_used": 2,
+          "rate": 0.054
+        },
+        "first_mention": {
+          "n": 23,
+          "n_unused": 22,
+          "n_used": 1,
+          "rate": 0.043
+        },
+        "no_object_mention": {
+          "n": 859,
+          "n_unused": 777,
+          "n_used": 82,
+          "rate": 0.095
+        },
+        "repeat_mention": {
+          "n": 14,
+          "n_unused": 13,
+          "n_used": 1,
+          "rate": 0.071
+        }
+      },
+      "fire": [],
+      "ggt_baseline_rate": 0.094,
+      "ggt_unused": 812,
+      "ggt_used": 187,
+      "ggt_used_with_caption": 84,
+      "skip": [],
+      "tokens": {}
+    },
+    "ident_tag": {
+      "always": false,
+      "beat_type_rates": {
+        "battle_or_chokepoint_flash": {
+          "n": 155,
+          "n_unused": 93,
+          "n_used": 62,
+          "rate": 0.4
+        },
+        "comparison_or_reveal": {
+          "n": 241,
+          "n_unused": 186,
+          "n_used": 55,
+          "rate": 0.228
+        },
+        "ending_payoff": {
+          "n": 118,
+          "n_unused": 80,
+          "n_used": 38,
+          "rate": 0.322
+        },
+        "establishing_or_other": {
+          "n": 136,
+          "n_unused": 66,
+          "n_used": 70,
+          "rate": 0.515
+        },
+        "hook_3step_pullout": {
+          "n": 115,
+          "n_unused": 81,
+          "n_used": 34,
+          "rate": 0.296
+        },
+        "route_or_corridor": {
+          "n": 148,
+          "n_unused": 92,
+          "n_used": 56,
+          "rate": 0.378
+        },
+        "territory_shift": {
+          "n": 39,
+          "n_unused": 28,
+          "n_used": 11,
+          "rate": 0.282
+        },
+        "unknown": {
+          "n": 15,
+          "n_unused": 13,
+          "n_used": 2,
+          "rate": 0.133
+        }
+      },
+      "cog_used": 20,
+      "conditions": {
+        "any_object_mention": {
+          "n": 42,
+          "n_unused": 21,
+          "n_used": 21,
+          "rate": 0.5
+        },
+        "first_mention": {
+          "n": 19,
+          "n_unused": 11,
+          "n_used": 8,
+          "rate": 0.421
+        },
+        "no_object_mention": {
+          "n": 925,
+          "n_unused": 618,
+          "n_used": 307,
+          "rate": 0.332
+        },
+        "repeat_mention": {
+          "n": 23,
+          "n_unused": 10,
+          "n_used": 13,
+          "rate": 0.565
+        }
+      },
+      "fire": [
+        {
+          "n": 23,
+          "n_unused": 10,
+          "n_used": 13,
+          "rate": 0.565,
+          "when": "repeat_mention"
+        },
+        {
+          "n": 42,
+          "n_unused": 21,
+          "n_used": 21,
+          "rate": 0.5,
+          "when": "any_object_mention"
+        },
+        {
+          "beat_type": "establishing_or_other",
+          "n": 136,
+          "n_unused": 66,
+          "n_used": 70,
+          "rate": 0.515,
+          "when": "beat_type"
+        }
+      ],
+      "ggt_baseline_rate": 0.339,
+      "ggt_unused": 639,
+      "ggt_used": 572,
+      "ggt_used_with_caption": 328,
+      "skip": [
+        {
+          "beat_type": "unknown",
+          "n": 15,
+          "n_unused": 13,
+          "n_used": 2,
+          "rate": 0.133,
+          "when": "beat_type"
+        }
+      ],
+      "tokens": {}
+    },
+    "ident_zoom": {
+      "always": false,
+      "beat_type_rates": {
+        "battle_or_chokepoint_flash": {
+          "n": 141,
+          "n_unused": 130,
+          "n_used": 11,
+          "rate": 0.078
+        },
+        "comparison_or_reveal": {
+          "n": 240,
+          "n_unused": 215,
+          "n_used": 25,
+          "rate": 0.104
+        },
+        "ending_payoff": {
+          "n": 106,
+          "n_unused": 95,
+          "n_used": 11,
+          "rate": 0.104
+        },
+        "establishing_or_other": {
+          "n": 118,
+          "n_unused": 107,
+          "n_used": 11,
+          "rate": 0.093
+        },
+        "hook_3step_pullout": {
+          "n": 114,
+          "n_unused": 108,
+          "n_used": 6,
+          "rate": 0.053
+        },
+        "route_or_corridor": {
+          "n": 127,
+          "n_unused": 119,
+          "n_used": 8,
+          "rate": 0.063
+        },
+        "territory_shift": {
+          "n": 36,
+          "n_unused": 33,
+          "n_used": 3,
+          "rate": 0.083
+        },
+        "unknown": {
+          "n": 15,
+          "n_unused": 14,
+          "n_used": 1,
+          "rate": 0.067
+        }
+      },
+      "cog_used": 4,
+      "conditions": {
+        "any_object_mention": {
+          "n": 37,
+          "n_unused": 36,
+          "n_used": 1,
+          "rate": 0.027
+        },
+        "first_mention": {
+          "n": 23,
+          "n_unused": 23,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "no_object_mention": {
+          "n": 860,
+          "n_unused": 785,
+          "n_used": 75,
+          "rate": 0.087
+        },
+        "repeat_mention": {
+          "n": 14,
+          "n_unused": 13,
+          "n_used": 1,
+          "rate": 0.071
+        }
+      },
+      "fire": [],
+      "ggt_baseline_rate": 0.085,
+      "ggt_unused": 821,
+      "ggt_used": 143,
+      "ggt_used_with_caption": 76,
+      "skip": [],
+      "tokens": {
+        "apply": "episode_asset_intro_or_focus_with_learned_timing",
+        "frac_within_1s_of_line_start": 0.697,
+        "ident_zoom_hold_s": 0.6,
+        "ident_zoom_hold_s_p10_p90": [
+          0.4,
+          1.6
+        ],
+        "ident_zoom_in_s": 0.8,
+        "ident_zoom_in_s_p10_p90": [
+          0.4,
+          1.8
+        ],
+        "ident_zoom_magnitude": 1.534,
+        "ident_zoom_out_s": 0.0,
+        "ident_zoom_size_before_px": 276.75,
+        "ident_zoom_target_px": 261.0,
+        "ident_zoom_word_offset_s": 0.44,
+        "ident_zoom_word_offset_s_p10_p90": [
+          -0.68,
+          2.38
+        ],
+        "line_start_offset_p50_s": 0.5
+      }
+    },
+    "photoreal_asset_bank": {
+      "always": true,
+      "beat_type_rates": {
+        "battle_or_chokepoint_flash": {
+          "n": 141,
+          "n_unused": 141,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "comparison_or_reveal": {
+          "n": 237,
+          "n_unused": 237,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "ending_payoff": {
+          "n": 106,
+          "n_unused": 106,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "establishing_or_other": {
+          "n": 117,
+          "n_unused": 117,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "hook_3step_pullout": {
+          "n": 114,
+          "n_unused": 114,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "route_or_corridor": {
+          "n": 127,
+          "n_unused": 127,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "territory_shift": {
+          "n": 36,
+          "n_unused": 36,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "unknown": {
+          "n": 15,
+          "n_unused": 15,
+          "n_used": 0,
+          "rate": 0.0
+        }
+      },
+      "cog_used": 0,
+      "conditions": {
+        "any_object_mention": {
+          "n": 37,
+          "n_unused": 37,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "first_mention": {
+          "n": 23,
+          "n_unused": 23,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "no_object_mention": {
+          "n": 856,
+          "n_unused": 856,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "repeat_mention": {
+          "n": 14,
+          "n_unused": 14,
+          "n_used": 0,
+          "rate": 0.0
+        }
+      },
+      "fire": [],
+      "ggt_baseline_rate": 0.0,
+      "ggt_unused": 893,
+      "ggt_used": 0,
+      "ggt_used_with_caption": 0,
+      "skip": [],
+      "tokens": {}
+    },
+    "region_campaign_fill": {
+      "always": false,
+      "beat_type_rates": {
+        "battle_or_chokepoint_flash": {
+          "n": 148,
+          "n_unused": 112,
+          "n_used": 36,
+          "rate": 0.243
+        },
+        "comparison_or_reveal": {
+          "n": 234,
+          "n_unused": 218,
+          "n_used": 16,
+          "rate": 0.068
+        },
+        "ending_payoff": {
+          "n": 105,
+          "n_unused": 95,
+          "n_used": 10,
+          "rate": 0.095
+        },
+        "establishing_or_other": {
+          "n": 117,
+          "n_unused": 112,
+          "n_used": 5,
+          "rate": 0.043
+        },
+        "hook_3step_pullout": {
+          "n": 112,
+          "n_unused": 102,
+          "n_used": 10,
+          "rate": 0.089
+        },
+        "route_or_corridor": {
+          "n": 127,
+          "n_unused": 121,
+          "n_used": 6,
+          "rate": 0.047
+        },
+        "territory_shift": {
+          "n": 38,
+          "n_unused": 33,
+          "n_used": 5,
+          "rate": 0.132
+        },
+        "unknown": {
+          "n": 15,
+          "n_unused": 14,
+          "n_used": 1,
+          "rate": 0.067
+        }
+      },
+      "cog_used": 12,
+      "conditions": {
+        "any_object_mention": {
+          "n": 38,
+          "n_unused": 33,
+          "n_used": 5,
+          "rate": 0.132
+        },
+        "first_mention": {
+          "n": 20,
+          "n_unused": 20,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "no_object_mention": {
+          "n": 858,
+          "n_unused": 774,
+          "n_used": 84,
+          "rate": 0.098
+        },
+        "repeat_mention": {
+          "n": 18,
+          "n_unused": 13,
+          "n_used": 5,
+          "rate": 0.278
+        }
+      },
+      "fire": [],
+      "ggt_baseline_rate": 0.099,
+      "ggt_unused": 807,
+      "ggt_used": 148,
+      "ggt_used_with_caption": 89,
+      "skip": [],
+      "tokens": {}
+    },
+    "region_flag_fill": {
+      "always": false,
+      "beat_type_rates": {
+        "battle_or_chokepoint_flash": {
+          "n": 149,
+          "n_unused": 114,
+          "n_used": 35,
+          "rate": 0.235
+        },
+        "comparison_or_reveal": {
+          "n": 235,
+          "n_unused": 221,
+          "n_used": 14,
+          "rate": 0.06
+        },
+        "ending_payoff": {
+          "n": 106,
+          "n_unused": 96,
+          "n_used": 10,
+          "rate": 0.094
+        },
+        "establishing_or_other": {
+          "n": 115,
+          "n_unused": 108,
+          "n_used": 7,
+          "rate": 0.061
+        },
+        "hook_3step_pullout": {
+          "n": 112,
+          "n_unused": 104,
+          "n_used": 8,
+          "rate": 0.071
+        },
+        "route_or_corridor": {
+          "n": 126,
+          "n_unused": 121,
+          "n_used": 5,
+          "rate": 0.04
+        },
+        "territory_shift": {
+          "n": 38,
+          "n_unused": 33,
+          "n_used": 5,
+          "rate": 0.132
+        },
+        "unknown": {
+          "n": 15,
+          "n_unused": 13,
+          "n_used": 2,
+          "rate": 0.133
+        }
+      },
+      "cog_used": 14,
+      "conditions": {
+        "any_object_mention": {
+          "n": 38,
+          "n_unused": 35,
+          "n_used": 3,
+          "rate": 0.079
+        },
+        "first_mention": {
+          "n": 23,
+          "n_unused": 22,
+          "n_used": 1,
+          "rate": 0.043
+        },
+        "no_object_mention": {
+          "n": 858,
+          "n_unused": 775,
+          "n_used": 83,
+          "rate": 0.097
+        },
+        "repeat_mention": {
+          "n": 15,
+          "n_unused": 13,
+          "n_used": 2,
+          "rate": 0.133
+        }
+      },
+      "fire": [],
+      "ggt_baseline_rate": 0.096,
+      "ggt_unused": 810,
+      "ggt_used": 147,
+      "ggt_used_with_caption": 86,
+      "skip": [],
+      "tokens": {}
+    },
+    "region_mute_outside": {
+      "always": false,
+      "beat_type_rates": {
+        "battle_or_chokepoint_flash": {
+          "n": 141,
+          "n_unused": 121,
+          "n_used": 20,
+          "rate": 0.142
+        },
+        "comparison_or_reveal": {
+          "n": 234,
+          "n_unused": 206,
+          "n_used": 28,
+          "rate": 0.12
+        },
+        "ending_payoff": {
+          "n": 109,
+          "n_unused": 92,
+          "n_used": 17,
+          "rate": 0.156
+        },
+        "establishing_or_other": {
+          "n": 121,
+          "n_unused": 85,
+          "n_used": 36,
+          "rate": 0.298
+        },
+        "hook_3step_pullout": {
+          "n": 114,
+          "n_unused": 76,
+          "n_used": 38,
+          "rate": 0.333
+        },
+        "route_or_corridor": {
+          "n": 132,
+          "n_unused": 110,
+          "n_used": 22,
+          "rate": 0.167
+        },
+        "territory_shift": {
+          "n": 34,
+          "n_unused": 32,
+          "n_used": 2,
+          "rate": 0.059
+        },
+        "unknown": {
+          "n": 15,
+          "n_unused": 14,
+          "n_used": 1,
+          "rate": 0.067
+        }
+      },
+      "cog_used": 10,
+      "conditions": {
+        "any_object_mention": {
+          "n": 38,
+          "n_unused": 28,
+          "n_used": 10,
+          "rate": 0.263
+        },
+        "first_mention": {
+          "n": 18,
+          "n_unused": 17,
+          "n_used": 1,
+          "rate": 0.056
+        },
+        "no_object_mention": {
+          "n": 862,
+          "n_unused": 708,
+          "n_used": 154,
+          "rate": 0.179
+        },
+        "repeat_mention": {
+          "n": 20,
+          "n_unused": 11,
+          "n_used": 9,
+          "rate": 0.45
+        }
+      },
+      "fire": [
+        {
+          "n": 20,
+          "n_unused": 11,
+          "n_used": 9,
+          "rate": 0.45,
+          "when": "repeat_mention"
+        }
+      ],
+      "ggt_baseline_rate": 0.182,
+      "ggt_unused": 736,
+      "ggt_used": 254,
+      "ggt_used_with_caption": 164,
+      "skip": [
+        {
+          "beat_type": "territory_shift",
+          "n": 34,
+          "n_unused": 32,
+          "n_used": 2,
+          "rate": 0.059,
+          "when": "beat_type"
+        }
+      ],
+      "tokens": {}
+    },
+    "region_outline_glow": {
+      "always": false,
+      "beat_type_rates": {
+        "battle_or_chokepoint_flash": {
+          "n": 137,
+          "n_unused": 113,
+          "n_used": 24,
+          "rate": 0.175
+        },
+        "comparison_or_reveal": {
+          "n": 234,
+          "n_unused": 209,
+          "n_used": 25,
+          "rate": 0.107
+        },
+        "ending_payoff": {
+          "n": 109,
+          "n_unused": 96,
+          "n_used": 13,
+          "rate": 0.119
+        },
+        "establishing_or_other": {
+          "n": 123,
+          "n_unused": 101,
+          "n_used": 22,
+          "rate": 0.179
+        },
+        "hook_3step_pullout": {
+          "n": 115,
+          "n_unused": 70,
+          "n_used": 45,
+          "rate": 0.391
+        },
+        "route_or_corridor": {
+          "n": 129,
+          "n_unused": 113,
+          "n_used": 16,
+          "rate": 0.124
+        },
+        "territory_shift": {
+          "n": 37,
+          "n_unused": 33,
+          "n_used": 4,
+          "rate": 0.108
+        },
+        "unknown": {
+          "n": 15,
+          "n_unused": 14,
+          "n_used": 1,
+          "rate": 0.067
+        }
+      },
+      "cog_used": 8,
+      "conditions": {
+        "any_object_mention": {
+          "n": 38,
+          "n_unused": 30,
+          "n_used": 8,
+          "rate": 0.211
+        },
+        "first_mention": {
+          "n": 17,
+          "n_unused": 17,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "no_object_mention": {
+          "n": 861,
+          "n_unused": 719,
+          "n_used": 142,
+          "rate": 0.165
+        },
+        "repeat_mention": {
+          "n": 21,
+          "n_unused": 13,
+          "n_used": 8,
+          "rate": 0.381
+        }
+      },
+      "fire": [],
+      "ggt_baseline_rate": 0.167,
+      "ggt_unused": 749,
+      "ggt_used": 243,
+      "ggt_used_with_caption": 150,
+      "skip": [],
+      "tokens": {}
+    },
+    "region_soft_wash": {
+      "always": false,
+      "beat_type_rates": {
+        "battle_or_chokepoint_flash": {
+          "n": 141,
+          "n_unused": 120,
+          "n_used": 21,
+          "rate": 0.149
+        },
+        "comparison_or_reveal": {
+          "n": 237,
+          "n_unused": 207,
+          "n_used": 30,
+          "rate": 0.127
+        },
+        "ending_payoff": {
+          "n": 107,
+          "n_unused": 92,
+          "n_used": 15,
+          "rate": 0.14
+        },
+        "establishing_or_other": {
+          "n": 122,
+          "n_unused": 92,
+          "n_used": 30,
+          "rate": 0.246
+        },
+        "hook_3step_pullout": {
+          "n": 111,
+          "n_unused": 84,
+          "n_used": 27,
+          "rate": 0.243
+        },
+        "route_or_corridor": {
+          "n": 127,
+          "n_unused": 105,
+          "n_used": 22,
+          "rate": 0.173
+        },
+        "territory_shift": {
+          "n": 39,
+          "n_unused": 29,
+          "n_used": 10,
+          "rate": 0.256
+        },
+        "unknown": {
+          "n": 15,
+          "n_unused": 15,
+          "n_used": 0,
+          "rate": 0.0
+        }
+      },
+      "cog_used": 11,
+      "conditions": {
+        "any_object_mention": {
+          "n": 38,
+          "n_unused": 27,
+          "n_used": 11,
+          "rate": 0.289
+        },
+        "first_mention": {
+          "n": 17,
+          "n_unused": 17,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "no_object_mention": {
+          "n": 861,
+          "n_unused": 717,
+          "n_used": 144,
+          "rate": 0.167
+        },
+        "repeat_mention": {
+          "n": 21,
+          "n_unused": 10,
+          "n_used": 11,
+          "rate": 0.524
+        }
+      },
+      "fire": [
+        {
+          "n": 21,
+          "n_unused": 10,
+          "n_used": 11,
+          "rate": 0.524,
+          "when": "repeat_mention"
+        }
+      ],
+      "ggt_baseline_rate": 0.172,
+      "ggt_unused": 744,
+      "ggt_used": 257,
+      "ggt_used_with_caption": 155,
+      "skip": [],
+      "tokens": {}
+    },
+    "typography_eased_hops": {
+      "always": true,
+      "beat_type_rates": {
+        "battle_or_chokepoint_flash": {
+          "n": 141,
+          "n_unused": 141,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "comparison_or_reveal": {
+          "n": 237,
+          "n_unused": 237,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "ending_payoff": {
+          "n": 106,
+          "n_unused": 106,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "establishing_or_other": {
+          "n": 117,
+          "n_unused": 117,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "hook_3step_pullout": {
+          "n": 114,
+          "n_unused": 114,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "route_or_corridor": {
+          "n": 127,
+          "n_unused": 127,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "territory_shift": {
+          "n": 36,
+          "n_unused": 36,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "unknown": {
+          "n": 15,
+          "n_unused": 15,
+          "n_used": 0,
+          "rate": 0.0
+        }
+      },
+      "cog_used": 0,
+      "conditions": {
+        "any_object_mention": {
+          "n": 37,
+          "n_unused": 37,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "first_mention": {
+          "n": 23,
+          "n_unused": 23,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "no_object_mention": {
+          "n": 856,
+          "n_unused": 856,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "repeat_mention": {
+          "n": 14,
+          "n_unused": 14,
+          "n_used": 0,
+          "rate": 0.0
+        }
+      },
+      "fire": [],
+      "ggt_baseline_rate": 0.0,
+      "ggt_unused": 893,
+      "ggt_used": 0,
+      "ggt_used_with_caption": 0,
+      "skip": [],
+      "tokens": {}
+    },
+    "typography_follow": {
+      "always": true,
+      "beat_type_rates": {
+        "battle_or_chokepoint_flash": {
+          "n": 141,
+          "n_unused": 141,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "comparison_or_reveal": {
+          "n": 237,
+          "n_unused": 237,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "ending_payoff": {
+          "n": 106,
+          "n_unused": 106,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "establishing_or_other": {
+          "n": 117,
+          "n_unused": 117,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "hook_3step_pullout": {
+          "n": 114,
+          "n_unused": 114,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "route_or_corridor": {
+          "n": 127,
+          "n_unused": 127,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "territory_shift": {
+          "n": 36,
+          "n_unused": 36,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "unknown": {
+          "n": 15,
+          "n_unused": 15,
+          "n_used": 0,
+          "rate": 0.0
+        }
+      },
+      "cog_used": 0,
+      "conditions": {
+        "any_object_mention": {
+          "n": 37,
+          "n_unused": 37,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "first_mention": {
+          "n": 23,
+          "n_unused": 23,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "no_object_mention": {
+          "n": 856,
+          "n_unused": 856,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "repeat_mention": {
+          "n": 14,
+          "n_unused": 14,
+          "n_used": 0,
+          "rate": 0.0
+        }
+      },
+      "fire": [],
+      "ggt_baseline_rate": 0.0,
+      "ggt_unused": 893,
+      "ggt_used": 0,
+      "ggt_used_with_caption": 0,
+      "skip": [],
+      "tokens": {}
+    },
+    "typography_stroke": {
+      "always": true,
+      "beat_type_rates": {
+        "battle_or_chokepoint_flash": {
+          "n": 141,
+          "n_unused": 141,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "comparison_or_reveal": {
+          "n": 237,
+          "n_unused": 237,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "ending_payoff": {
+          "n": 106,
+          "n_unused": 106,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "establishing_or_other": {
+          "n": 117,
+          "n_unused": 117,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "hook_3step_pullout": {
+          "n": 114,
+          "n_unused": 114,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "route_or_corridor": {
+          "n": 127,
+          "n_unused": 127,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "territory_shift": {
+          "n": 36,
+          "n_unused": 36,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "unknown": {
+          "n": 15,
+          "n_unused": 15,
+          "n_used": 0,
+          "rate": 0.0
+        }
+      },
+      "cog_used": 0,
+      "conditions": {
+        "any_object_mention": {
+          "n": 37,
+          "n_unused": 37,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "first_mention": {
+          "n": 23,
+          "n_unused": 23,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "no_object_mention": {
+          "n": 856,
+          "n_unused": 856,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "repeat_mention": {
+          "n": 14,
+          "n_unused": 14,
+          "n_used": 0,
+          "rate": 0.0
+        }
+      },
+      "fire": [],
+      "ggt_baseline_rate": 0.0,
+      "ggt_unused": 893,
+      "ggt_used": 0,
+      "ggt_used_with_caption": 0,
+      "skip": [],
+      "tokens": {}
+    },
+    "vector_borders": {
+      "always": true,
+      "beat_type_rates": {
+        "battle_or_chokepoint_flash": {
+          "n": 141,
+          "n_unused": 141,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "comparison_or_reveal": {
+          "n": 237,
+          "n_unused": 237,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "ending_payoff": {
+          "n": 106,
+          "n_unused": 106,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "establishing_or_other": {
+          "n": 117,
+          "n_unused": 117,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "hook_3step_pullout": {
+          "n": 114,
+          "n_unused": 114,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "route_or_corridor": {
+          "n": 127,
+          "n_unused": 127,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "territory_shift": {
+          "n": 36,
+          "n_unused": 36,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "unknown": {
+          "n": 15,
+          "n_unused": 15,
+          "n_used": 0,
+          "rate": 0.0
+        }
+      },
+      "cog_used": 0,
+      "conditions": {
+        "any_object_mention": {
+          "n": 37,
+          "n_unused": 37,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "first_mention": {
+          "n": 23,
+          "n_unused": 23,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "no_object_mention": {
+          "n": 856,
+          "n_unused": 856,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "repeat_mention": {
+          "n": 14,
+          "n_unused": 14,
+          "n_used": 0,
+          "rate": 0.0
+        }
+      },
+      "fire": [],
+      "ggt_baseline_rate": 0.0,
+      "ggt_unused": 893,
+      "ggt_used": 0,
+      "ggt_used_with_caption": 0,
+      "skip": [],
+      "tokens": {}
+    },
+    "zero_edge_smear": {
+      "always": true,
+      "beat_type_rates": {
+        "battle_or_chokepoint_flash": {
+          "n": 141,
+          "n_unused": 141,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "comparison_or_reveal": {
+          "n": 237,
+          "n_unused": 237,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "ending_payoff": {
+          "n": 106,
+          "n_unused": 106,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "establishing_or_other": {
+          "n": 117,
+          "n_unused": 117,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "hook_3step_pullout": {
+          "n": 114,
+          "n_unused": 114,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "route_or_corridor": {
+          "n": 127,
+          "n_unused": 127,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "territory_shift": {
+          "n": 36,
+          "n_unused": 36,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "unknown": {
+          "n": 15,
+          "n_unused": 15,
+          "n_used": 0,
+          "rate": 0.0
+        }
+      },
+      "cog_used": 0,
+      "conditions": {
+        "any_object_mention": {
+          "n": 37,
+          "n_unused": 37,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "first_mention": {
+          "n": 23,
+          "n_unused": 23,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "no_object_mention": {
+          "n": 856,
+          "n_unused": 856,
+          "n_used": 0,
+          "rate": 0.0
+        },
+        "repeat_mention": {
+          "n": 14,
+          "n_unused": 14,
+          "n_used": 0,
+          "rate": 0.0
+        }
+      },
+      "fire": [],
+      "ggt_baseline_rate": 0.0,
+      "ggt_unused": 893,
+      "ggt_used": 0,
+      "ggt_used_with_caption": 0,
+      "skip": [],
+      "tokens": {}
+    }
+  },
+  "n_cog": 4,
+  "n_ggt": 57,
+  "n_videos": 61,
+  "n_with_captions": 53,
+  "priority": "ggt_then_coggnize_4",
+  "schema": "flipcut.learned_usage_rules/1.0",
+  "verify": {
+    "cache_fp": "d53c74d5f5b5d18a5e51795ddf0d3345e250f7d5",
+    "caption_fingerprint": "ec45acfd889f8ddb",
+    "diff": [],
+    "fresh_equals_incremental": true,
+    "n_videos": 61,
+    "n_with_captions": 53
+  }
+}

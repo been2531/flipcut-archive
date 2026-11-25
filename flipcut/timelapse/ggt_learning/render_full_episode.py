@@ -214,7 +214,30 @@ def build_scene_spec(bs: list[float], be: list[float]) -> dict:
     B.append(beat(k, ["BAB EL-MANDEB"], [go(k, t0(k), mid(k, 0.28), [36.0, 9.0, 48.0, 22.0], 0.25, 16.0),
                                          hold(k, 0.28, "bab", 0.6),
                                          go(k, mid(k, 0.28) + 0.6, mid(k, 0.97), [-20.0, -38.0, 64.0, 44.0], 0.05, 84.0)]))
-    return {"episode_id": "full_redsea_bab_el_mandeb", "playlist": "modern_geo", "beats": B}
+    assets = [
+        {"id": "asia_container", "type": "ship", "script_keys": ["ship", "ships", "vessel", "vessels"],
+         "design_px": 108.0, "lonlat": list(ASIA_ROUTE[5]), "beat_id": "b02_route"},
+        {"id": "cape_container", "type": "ship", "script_keys": ["ship", "ships", "vessel"],
+         "design_px": 98.0, "lonlat": list(CAPE_ROUTE[6]), "beat_id": "b08_cape"},
+        {"id": "missile", "type": "missile", "script_keys": ["missile", "missiles"],
+         "design_px": 96.0, "lonlat": list(ATTACKS[0]), "beat_id": "b05_attacks"},
+        {"id": "drone", "type": "drone", "script_keys": ["drone", "drones"],
+         "design_px": 72.0, "lonlat": list(ATTACKS[0]), "beat_id": "b05_attacks"},
+        {"id": "galaxy_tanker", "type": "ship", "proper_name": "GALAXY LEADER",
+         "script_keys": ["galaxy leader", "car carrier"],
+         "design_px": 124.0, "lonlat": list(GALAXY), "beat_id": "b05b_galaxy"},
+    ]
+    for i, b in enumerate(B):
+        if i < len(LINES):
+            b["beat_type"] = LINES[i][0]
+            b["narration"] = LINES[i][1]
+        b["tags"] = list((BEAT_META.get(b["beat_id"]) or {}).get("tags") or ["modern_geo"])
+        if b["beat_id"] == "b05_attacks":
+            b["focus_assets"] = ["missile", "drone"]
+        if b["beat_id"] == "b05b_galaxy":
+            b["focus_assets"] = ["galaxy_tanker"]
+    return {"episode_id": "full_redsea_bab_el_mandeb", "playlist": "modern_geo",
+            "beats": B, "assets": assets}
 
 
 def caption_chunks(words: list[dict], f_cap, max_w: float, max_words: int = 4, space: float = 14.0) -> list[list[dict]]:
@@ -542,7 +565,7 @@ def ease(u):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--plates-dir", type=Path, default=GE.work_dir("flipcut_full_ep") / "dem_plate_v2")
-    ap.add_argument("--out-mp4", type=Path, default=GE.out_dir() / "full_redsea_bab_el_mandeb_v8.mp4")
+    ap.add_argument("--out-mp4", type=Path, default=GE.out_dir() / "full_redsea_bab_el_mandeb_v8b.mp4")
     ap.add_argument("--work-dir", type=Path, default=GE.work_dir("flipcut_full_ep"))
     ap.add_argument("--dry-run", action="store_true", help="narration + camera/border QC only, no frames")
     ap.add_argument("--voice", default="en-US-BrianNeural")
@@ -580,6 +603,10 @@ def main():
     # 2. camera plan + QC
     spec = build_scene_spec(bs, be)
     plan = CP.build_event_camera_plan(spec, presets)
+    tokens = SS.load()
+    ident_zoom = MOD.IdentZoom(tokens)
+    ident_zoom.opportunities(spec)
+    plan = ident_zoom.overlay(plan, spec)
     cam_qc = CP.validate_plan(plan, spec, presets)
     Path(f"{stem}.camera_qc.json").write_text(json.dumps(cam_qc, indent=1))
     m = cam_qc["metrics"]
@@ -767,8 +794,9 @@ def main():
                 "follow": follow, "extra": {"secondary": b, "fill_p": fill_p, "fill_s": fill_s},
             })
 
-        def queue_callout(kind, x, y, tag, first_t, follow_id=None):
-            req = callouts.request(kind, x, y, tag, first_t, tt, follow_id=follow_id)
+        def queue_callout(kind, x, y, tag, first_t, follow_id=None, proper_name=None):
+            req = callouts.request(kind, x, y, tag, first_t, tt, follow_id=follow_id,
+                                   proper_name=proper_name)
             if req:
                 queue_place(req["ax"], req["ay"], req["text"], dx=req["pref_dx"],
                             dy=req["pref_dy"], kind=req["kind"], follow=True, rid=req["id"])
@@ -806,10 +834,10 @@ def main():
                 ev = route_ev["b02_route"]
                 fr = traveler.step("asia_container", asia_dense, scr, tt, float(n - 1))
                 mul = callouts.scale_mul("container", ev["t0"])
-                queue_callout("container", fr.xy[0], fr.xy[1], "CONTAINER SHIP",
-                              fr.t_on or tt, follow_id="asia_container")
+                queue_callout("container", fr.xy[0], fr.xy[1], "",
+                              fr.t_on or tt, follow_id="asia_container", proper_name=None)
                 asset_boxes.extend(paste_ship_with_wake(
-                    ov, fr.xy[0], fr.xy[1], fr.angle, 108.0, sprites["container"], sprites["wake"],
+                    ov, fr.xy[0], fr.xy[1], fr.angle, ident_zoom.size_px(tt, 108.0), sprites["container"], sprites["wake"],
                     with_wake=MOD.wake_enabled(tokens, 108.0 * mul), sid="asia_container",
                     inst_speed_px_s=fr.cap,
                     tracker=wake_tracker, t_s=tt, samples=wake_samples, scale_mul=mul))
@@ -831,10 +859,10 @@ def main():
                 if bid == "b08_cape":
                     draw_arrowhead(d, pts, (255, 201, 60, 238), (10, 14, 18, 225), size=15.0)
                 fr = traveler.step("cape_container", cape_dense, scr, tt, float(n - 1))
-                queue_callout("cape_container", fr.xy[0], fr.xy[1], "CONTAINER SHIP",
-                              fr.t_on or tt, follow_id="cape_container")
+                queue_callout("cape_container", fr.xy[0], fr.xy[1], "",
+                              fr.t_on or tt, follow_id="cape_container", proper_name=None)
                 asset_boxes.extend(paste_ship_with_wake(
-                    ov, fr.xy[0], fr.xy[1], fr.angle, 98.0, sprites["container"], sprites["wake"],
+                    ov, fr.xy[0], fr.xy[1], fr.angle, ident_zoom.size_px(tt, 98.0), sprites["container"], sprites["wake"],
                     with_wake=MOD.wake_enabled(tokens, 98.0), sid="cape_container",
                     inst_speed_px_s=fr.cap,
                     tracker=wake_tracker, t_s=tt, samples=wake_samples, scale_mul=1.0))
@@ -918,13 +946,13 @@ def main():
                     fade = min(1.0, max(0.15, (tt - t0m) / 0.22))
                     try:
                         mim = bank.image("unit_flying_missile_docu")
-                        asset_boxes.append(tu95.composite(ov, mim, pose, 96.0, tokens, alpha=fade))
+                        asset_boxes.append(tu95.composite(ov, mim, pose, ident_zoom.size_px(tt, 96.0), tokens, alpha=fade))
                     except Exception:
                         bank.paste(ov, "unit_flying_missile_docu", mx, my, canvas_px=int(188 * pose.scale),
                                    alpha=fade, lift_px=pose.lift_px)
                         box_around(mx, my, 50, 40)
                     if MOD.in_frame(mx, my):
-                        queue_callout("missile", mx, my, "MISSILE", t0m + 0.15, follow_id=f"missile_{i}")
+                        queue_callout("missile", mx, my, "", t0m + 0.15, follow_id=f"missile_{i}", proper_name=None)
                     motion_traces.append({
                         "t": round(tt, 4), "id": f"missile_{i}", "x": mx, "y": my,
                         "speed_px_s": 0.0 if pose.speed_frac == 0 else round(220.0 * pose.speed_frac * 0.4, 2),
@@ -940,13 +968,13 @@ def main():
                         da = min(1.0, max(0.15, (tt - (t0m + 0.12)) / 0.22))
                         try:
                             dim = bank.image("unit_fpv_drone_docu")
-                            asset_boxes.append(tu95.composite(ov, dim, dpose, 72.0, tokens, alpha=da))
+                            asset_boxes.append(tu95.composite(ov, dim, dpose, ident_zoom.size_px(tt, 72.0), tokens, alpha=da))
                         except Exception:
                             bank.paste(ov, "unit_fpv_drone_docu", dx, dy, canvas_px=int(156 * dpose.scale),
                                        alpha=da, lift_px=dpose.lift_px)
                             box_around(dx, dy, 44, 40)
                         if MOD.in_frame(dx, dy):
-                            queue_callout("drone", dx, dy, "DRONE", t0m + 0.27, follow_id=f"drone_{i}")
+                            queue_callout("drone", dx, dy, "", t0m + 0.27, follow_id=f"drone_{i}", proper_name=None)
                         motion_traces.append({
                             "t": round(tt, 4), "id": f"drone_{i}", "x": dx, "y": dy,
                             "speed_px_s": 0.0 if dpose.speed_frac == 0 else round(80.0 * dpose.speed_frac, 2),
@@ -976,14 +1004,15 @@ def main():
             # Tanker is nearly stationary (turning in place): wake must fade, not stay long.
             mul = callouts.scale_mul("tanker", bs[bi])
             asset_boxes.extend(paste_ship_with_wake(
-                ov, x, y, math.radians(-60 + min(1.0, t_loc / 3.0) * 70), 124.0,
+                ov, x, y, math.radians(-60 + min(1.0, t_loc / 3.0) * 70), ident_zoom.size_px(tt, 124.0),
                 sprites["tanker"], sprites["wake"],
                 with_wake=MOD.wake_enabled(tokens, 124.0 * mul), wake_alpha=0.45,
                 sid="galaxy_tanker", inst_speed_px_s=0.0,
                 tracker=wake_tracker, t_s=tt, samples=wake_samples, scale_mul=mul))
             wake_any = wake_any or MOD.wake_enabled(tokens, 124.0 * mul)
             motion_traces.append(MOD.parked_motion_trace(tt, "galaxy_tanker", x, y))
-            queue_callout("tanker", x, y, "TANKER", bs[bi], follow_id="galaxy_tanker_tag")
+            queue_callout("tanker", x, y, "GALAXY LEADER", bs[bi], follow_id="galaxy_tanker_tag",
+                          proper_name="GALAXY LEADER")
             wx, wy = scr((41.9, 15.35))
             bank.paste(ov, "unit_carrier_docu", wx, wy, canvas_px=220)
             box_around(wx, wy, 76, 66)
@@ -1096,6 +1125,7 @@ def main():
     }, indent=1))
     Path(f"{stem}.label_traces.json").write_text(json.dumps({"traces": label_smoother.traces}, indent=1))
     Path(f"{stem}.motion_traces.json").write_text(json.dumps({"motion": motion_traces}, indent=1))
+    Path(f"{stem}.ident_zoom.json").write_text(json.dumps(ident_zoom.sidecar(), indent=1))
     print(f"Rendered {args.out_mp4} ({total:.2f}s) occlusion_worst={occ_worst:.3f} wake_samples={len(wake_samples)} labels={len(label_smoother.traces)}")
 
 
