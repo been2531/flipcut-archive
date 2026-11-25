@@ -13,9 +13,9 @@
  "lighting": "soft even daylight from slightly above-left, matte surfaces, muted palette",
  "generator": "`images` command, flat #FF00FF key → matte() in assets_civ/normalize.py",
  "halo_budget": 0.0,
- "count": 80,
  "eras": [
   "ancient",
+  "any",
   "earlymodern",
   "future",
   "medieval",
@@ -24,8 +24,11 @@
  ],
  "categories": [
   "air",
+  "arrow",
   "civilian",
+  "cutout",
   "figure",
+  "fx",
   "landmark",
   "marker",
   "military",
@@ -4245,10 +4248,1921 @@
     ],
     "halo_ok": true
    }
+  },
+  {
+   "id": "arrow_shaft_tile_red_docu",
+   "ko": "빨강 공격 화살표 — 몸통 타일",
+   "era": "any",
+   "category": "arrow",
+   "style": "docu",
+   "file": "assets_docu/arrow_shaft_tile_red_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "pivot": [
+    0,
+    256
+   ],
+   "pivot_mode": "left-center",
+   "align": "center",
+   "tile_axis": "x",
+   "tile_period_px": 512,
+   "shaft_width_px": 80,
+   "head_id": "arrow_head_red_docu",
+   "view": "top-down 90°",
+   "view_deg": 90,
+   "use": "공격·진군·영토 확장 벡터 — 몸통은 x축으로 반복해 길이를 늘린다",
+   "colour": "#8f3a2e",
+   "source": "AI-generated with the `images` command (flat #FF00FF key); tile cut, length-gradient removed and seam-offset in docu_arrow.py",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "tile_size": [
+     512,
+     512
+    ],
+    "shaft_rows": 80,
+    "seam_rgb_max": 0.0,
+    "seam_alpha_max": 0.0,
+    "seam_step": 1.73,
+    "edge_pink": 0.0,
+    "halo_ratio": 0.0,
+    "corner_alpha": 0.0,
+    "halo_ok": true,
+    "head_base_rows": 150,
+    "width_match": true,
+    "joint_gap_px": 0,
+    "joint_step": 7.82,
+    "head_halo": 0.0,
+    "head_pivot": [
+     32,
+     256
+    ],
+    "head_len": 132,
+    "seam_fix": {
+     "d_abs_max": 31.0,
+     "d_mean": 0.640625
+    },
+    "shaft_w_src": 159.0,
+    "head_len_px": 132,
+    "head_base_px": 132,
+    "tone_delta_before": [
+     9.76,
+     -5.59,
+     -2.44
+    ]
+   }
+  },
+  {
+   "id": "arrow_head_red_docu",
+   "ko": "빨강 공격 화살표 — 화살촉",
+   "era": "any",
+   "category": "arrow",
+   "style": "docu",
+   "file": "assets_docu/arrow_head_red_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "pivot": [
+    32,
+    256
+   ],
+   "pivot_mode": "base-center",
+   "align": "center",
+   "tile_axis": "none",
+   "shaft_width_px": 80,
+   "head_len_px": 132,
+   "tile_id": "arrow_shaft_tile_red_docu",
+   "view": "top-down 90°",
+   "view_deg": 90,
+   "use": "공격·진군·영토 확장 벡터 — 밑변 중앙(pivot)을 몸통 오른끝에 붙인다",
+   "colour": "#8f3a2e",
+   "source": "AI-generated with the `images` command (flat #FF00FF key); base width matched to the tile and tone-matched in docu_arrow.py",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "base_rows": 150,
+    "shaft_rows": 80,
+    "width_match": true,
+    "halo_ratio": 0.0
+   }
+  },
+  {
+   "id": "arrow_shaft_tile_blue_docu",
+   "ko": "파랑 공격 화살표 — 몸통 타일",
+   "era": "any",
+   "category": "arrow",
+   "style": "docu",
+   "file": "assets_docu/arrow_shaft_tile_blue_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "pivot": [
+    0,
+    256
+   ],
+   "pivot_mode": "left-center",
+   "align": "center",
+   "tile_axis": "x",
+   "tile_period_px": 512,
+   "shaft_width_px": 80,
+   "head_id": "arrow_head_blue_docu",
+   "view": "top-down 90°",
+   "view_deg": 90,
+   "use": "반격·동맹·철수/이동 벡터 — 몸통은 x축으로 반복해 길이를 늘린다",
+   "colour": "#3f5a78",
+   "source": "AI-generated with the `images` command (flat #FF00FF key); tile cut, length-gradient removed and seam-offset in docu_arrow.py",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "tile_size": [
+     512,
+     512
+    ],
+    "shaft_rows": 80,
+    "seam_rgb_max": 0.0,
+    "seam_alpha_max": 0.0,
+    "seam_step": 1.49,
+    "edge_pink": 0.0,
+    "halo_ratio": 0.0,
+    "corner_alpha": 0.0,
+    "halo_ok": true,
+    "head_base_rows": 136,
+    "width_match": true,
+    "joint_gap_px": 0,
+    "joint_step": 6.74,
+    "head_halo": 0.0,
+    "head_pivot": [
+     32,
+     256
+    ],
+    "head_len": 108,
+    "seam_fix": {
+     "d_abs_max": 40.0,
+     "d_mean": 1.12158203125
+    },
+    "shaft_w_src": 180.0,
+    "head_len_px": 108,
+    "head_base_px": 107,
+    "tone_delta_before": [
+     -0.22,
+     0.38,
+     3.2
+    ]
+   }
+  },
+  {
+   "id": "arrow_head_blue_docu",
+   "ko": "파랑 공격 화살표 — 화살촉",
+   "era": "any",
+   "category": "arrow",
+   "style": "docu",
+   "file": "assets_docu/arrow_head_blue_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "pivot": [
+    32,
+    256
+   ],
+   "pivot_mode": "base-center",
+   "align": "center",
+   "tile_axis": "none",
+   "shaft_width_px": 80,
+   "head_len_px": 108,
+   "tile_id": "arrow_shaft_tile_blue_docu",
+   "view": "top-down 90°",
+   "view_deg": 90,
+   "use": "반격·동맹·철수/이동 벡터 — 밑변 중앙(pivot)을 몸통 오른끝에 붙인다",
+   "colour": "#3f5a78",
+   "source": "AI-generated with the `images` command (flat #FF00FF key); base width matched to the tile and tone-matched in docu_arrow.py",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "base_rows": 136,
+    "shaft_rows": 80,
+    "width_match": true,
+    "halo_ratio": 0.0
+   }
+  },
+  {
+   "id": "marker_pin_red_docu",
+   "ko": "빨강 3D 지도 핀",
+   "era": "any",
+   "category": "marker",
+   "style": "docu",
+   "file": "assets_docu/marker_pin_red_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    120,
+    188,
+    393,
+    488
+   ],
+   "size": [
+    273,
+    300
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    488
+   ],
+   "figure_h": 300,
+   "base": 0,
+   "fit": 300,
+   "view": "top-down 60° (map-tack tilt, horizon-free)",
+   "view_deg": 60,
+   "colour": "무광 빨강",
+   "use": "주 표적·핵심 거점 표시",
+   "shadow": "procedural contact ellipse (docu_marker_cut.contact_shadow)",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "size": [
+     512,
+     512
+    ],
+    "cover": 0.172,
+    "edge_key": 0.0003,
+    "soft_ratio": 0.0318,
+    "edge_pink": -2.37,
+    "halo_ratio": 0.0,
+    "edge_bright": 24.7,
+    "corner_alpha": 0.0,
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "marker_pin_white_docu",
+   "ko": "흰색 3D 지도 핀",
+   "era": "any",
+   "category": "marker",
+   "style": "docu",
+   "file": "assets_docu/marker_pin_white_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    132,
+    188,
+    379,
+    488
+   ],
+   "size": [
+    247,
+    300
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    488
+   ],
+   "figure_h": 300,
+   "base": 0,
+   "fit": 300,
+   "view": "top-down 60° (map-tack tilt, horizon-free)",
+   "view_deg": 60,
+   "colour": "무광 흰색",
+   "use": "보조 거점·중립 표시",
+   "shadow": "procedural contact ellipse (docu_marker_cut.contact_shadow)",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "size": [
+     512,
+     512
+    ],
+    "cover": 0.1642,
+    "edge_key": 0.0001,
+    "soft_ratio": 0.03,
+    "edge_pink": -3.19,
+    "halo_ratio": 0.0,
+    "edge_bright": 26.3,
+    "corner_alpha": 0.0,
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "marker_dot_docu",
+   "ko": "작은 점 마커",
+   "era": "any",
+   "category": "marker",
+   "style": "docu",
+   "file": "assets_docu/marker_dot_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    204,
+    384,
+    308,
+    488
+   ],
+   "size": [
+    104,
+    104
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    488
+   ],
+   "figure_h": 104,
+   "base": 0,
+   "fit": 104,
+   "view": "top-down 90°",
+   "view_deg": 90,
+   "colour": "무광 암적색",
+   "use": "소규모 지점·다수 점 표시",
+   "shadow": "procedural contact ellipse (docu_marker_cut.contact_shadow)",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte)",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "size": [
+     512,
+     512
+    ],
+    "cover": 0.0321,
+    "edge_key": 0.0014,
+    "soft_ratio": 0.0108,
+    "edge_pink": -1.96,
+    "halo_ratio": 0.0,
+    "edge_bright": 23.6,
+    "corner_alpha": 0.0,
+    "halo_ok": true
+   }
+  },
+  {
+   "id": "cutout_burj_khalifa_docu",
+   "ko": "부르즈 할리파",
+   "era": "any",
+   "category": "cutout",
+   "style": "docu",
+   "file": "assets_docu/cutout_burj_khalifa_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    218,
+    18,
+    294,
+    488
+   ],
+   "size": [
+    76,
+    470
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    488
+   ],
+   "figure_h": 470,
+   "base": 0,
+   "fit": 470,
+   "view": "front silhouette (orthographic front elevation)",
+   "view_deg": null,
+   "real_height_m": 828.0,
+   "real_length_m": null,
+   "ratio_vs_field": 7.8857,
+   "ratio_vs_burj": 1.0,
+   "compare_axis": "height",
+   "compare_size_m": 828.0,
+   "scale_group": "size_compare",
+   "px_per_m": 0.5676,
+   "note": "2026년 기준 세계 최고층 828 m (첨탑 포함)",
+   "use": "크기 비교 컷 — px_per_m 으로 공통 배율에 놓는다",
+   "silhouette": "AI silhouette, contour-simplified + 4× supersample re-fill (docu_marker_cut)",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte); outline cleaned in docu_marker_cut.py",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "size": [
+     512,
+     512
+    ],
+    "cover": 0.048,
+    "edge_key": 0.0,
+    "soft_ratio": 0.0041,
+    "edge_pink": -4.37,
+    "halo_ratio": 0.0,
+    "edge_bright": 80.5,
+    "corner_alpha": 0.0,
+    "halo_ok": true,
+    "aspect_drawn": 0.1617,
+    "aspect_real": null
+   }
+  },
+  {
+   "id": "cutout_eiffel_tower_docu",
+   "ko": "에펠탑",
+   "era": "any",
+   "category": "cutout",
+   "style": "docu",
+   "file": "assets_docu/cutout_eiffel_tower_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    157,
+    18,
+    355,
+    488
+   ],
+   "size": [
+    198,
+    470
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    488
+   ],
+   "figure_h": 470,
+   "base": 0,
+   "fit": 470,
+   "view": "front silhouette (orthographic front elevation)",
+   "view_deg": null,
+   "real_height_m": 330.0,
+   "real_length_m": null,
+   "ratio_vs_field": 3.1429,
+   "ratio_vs_burj": 0.3986,
+   "compare_axis": "height",
+   "compare_size_m": 330.0,
+   "scale_group": "size_compare",
+   "px_per_m": 1.4242,
+   "note": "안테나 포함 330 m",
+   "use": "크기 비교 컷 — px_per_m 으로 공통 배율에 놓는다",
+   "silhouette": "AI silhouette, contour-simplified + 4× supersample re-fill (docu_marker_cut)",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte); outline cleaned in docu_marker_cut.py",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "size": [
+     512,
+     512
+    ],
+    "cover": 0.0762,
+    "edge_key": 0.0,
+    "soft_ratio": 0.0069,
+    "edge_pink": -4.33,
+    "halo_ratio": 0.0,
+    "edge_bright": 80.3,
+    "corner_alpha": 0.0,
+    "halo_ok": true,
+    "aspect_drawn": 0.4213,
+    "aspect_real": null
+   }
+  },
+  {
+   "id": "cutout_statue_liberty_docu",
+   "ko": "자유의 여신상",
+   "era": "any",
+   "category": "cutout",
+   "style": "docu",
+   "file": "assets_docu/cutout_statue_liberty_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    160,
+    18,
+    353,
+    488
+   ],
+   "size": [
+    193,
+    470
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    488
+   ],
+   "figure_h": 470,
+   "base": 0,
+   "fit": 470,
+   "view": "front silhouette (orthographic front elevation)",
+   "view_deg": null,
+   "real_height_m": 93.0,
+   "real_length_m": null,
+   "ratio_vs_field": 0.8857,
+   "ratio_vs_burj": 0.1123,
+   "compare_axis": "height",
+   "compare_size_m": 93.0,
+   "scale_group": "size_compare",
+   "px_per_m": 5.0538,
+   "note": "받침대 포함 공식 높이 93 m (조상 46 m + 받침대 47 m)",
+   "use": "크기 비교 컷 — px_per_m 으로 공통 배율에 놓는다",
+   "silhouette": "AI silhouette, contour-simplified + 4× supersample re-fill (docu_marker_cut)",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte); outline cleaned in docu_marker_cut.py",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "size": [
+     512,
+     512
+    ],
+    "cover": 0.1338,
+    "edge_key": 0.0,
+    "soft_ratio": 0.0075,
+    "edge_pink": -4.23,
+    "halo_ratio": 0.0,
+    "edge_bright": 78.2,
+    "corner_alpha": 0.0,
+    "halo_ok": true,
+    "aspect_drawn": 0.4106,
+    "aspect_real": null
+   }
+  },
+  {
+   "id": "cutout_football_pitch_docu",
+   "ko": "축구장(스타디움 입면)",
+   "era": "any",
+   "category": "cutout",
+   "style": "docu",
+   "file": "assets_docu/cutout_football_pitch_docu.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "bbox": [
+    30,
+    367,
+    482,
+    488
+   ],
+   "size": [
+    452,
+    121
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "foot": [
+    256,
+    488
+   ],
+   "figure_h": 121,
+   "base": 0,
+   "fit": 452,
+   "view": "front silhouette (orthographic front elevation)",
+   "view_deg": null,
+   "real_height_m": 28.0,
+   "real_length_m": 105.0,
+   "ratio_vs_field": 1.0,
+   "ratio_vs_burj": 0.1268,
+   "compare_axis": "length",
+   "compare_size_m": 105.0,
+   "scale_group": "size_compare",
+   "px_per_m": 4.3048,
+   "note": "FIFA 표준 경기장 길이 105 m × 폭 68 m, 관중석·조명탑 포함 입면 높이 약 28 m",
+   "use": "크기 비교 컷 — px_per_m 으로 공통 배율에 놓는다",
+   "silhouette": "AI silhouette, contour-simplified + 4× supersample re-fill (docu_marker_cut)",
+   "source": "AI-generated with the `images` command (flat #FF00FF key, matted by assets_civ/normalize.matte); outline cleaned in docu_marker_cut.py",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "size": [
+     512,
+     512
+    ],
+    "cover": 0.0855,
+    "edge_key": 0.0,
+    "soft_ratio": 0.0177,
+    "edge_pink": -4.25,
+    "halo_ratio": 0.0,
+    "edge_bright": 78.1,
+    "corner_alpha": 0.0,
+    "halo_ok": true,
+    "aspect_drawn": 3.7355,
+    "aspect_real": 3.75
+   }
+  },
+  {
+   "id": "fx_explosion_small_docu",
+   "ko": "소형 피격 폭발 (8프레임)",
+   "era": "any",
+   "category": "fx",
+   "style": "docu",
+   "file": "assets_docu/fx/explosion_small/frame_05.png",
+   "poster_index": 5,
+   "frames": [
+    "assets_docu/fx/explosion_small/frame_00.png",
+    "assets_docu/fx/explosion_small/frame_01.png",
+    "assets_docu/fx/explosion_small/frame_02.png",
+    "assets_docu/fx/explosion_small/frame_03.png",
+    "assets_docu/fx/explosion_small/frame_04.png",
+    "assets_docu/fx/explosion_small/frame_05.png",
+    "assets_docu/fx/explosion_small/frame_06.png",
+    "assets_docu/fx/explosion_small/frame_07.png"
+   ],
+   "frame_count": 8,
+   "fps": 12,
+   "duration_ms": 667,
+   "loop": false,
+   "seq": "ignite→expand→dissipate",
+   "canvas": [
+    512,
+    512
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "pivot": [
+    256,
+    256
+   ],
+   "align": "center",
+   "pivot_mode": "center",
+   "size": [
+    299,
+    277
+   ],
+   "bbox": [
+    107,
+    123,
+    406,
+    400
+   ],
+   "fit": 300,
+   "src_content_px": 636,
+   "view": "top-down 90°",
+   "view_deg": 90,
+   "use": "포격·저격 피격, 소규모 충돌 — 지도 위 작은 타격점",
+   "prompt": {
+    "fire": "viewed from directly overhead at exactly 90 degrees, top-down orthographic aerial view: a small ground burst from a single artillery shell impact, a compact orange-white fireball about three metres across with short tongues of flame at its edge, a thin ring of grey-brown dust and small debris kicked up radially around it on dry earth, dark scorched crater centre, no smoke plume rising",
+    "smoke": "viewed from directly overhead at exactly 90 degrees, top-down orthographic aerial view: the thin lingering smoke and dust of a small ground burst just after the flash, a compact ragged patch of pale grey-brown smoke and dust spreading slowly outward with soft wispy edges, the dark scorched centre almost cleared, no flame"
+   },
+   "raw": "assets_docu/fx/raw/fx_explosion_small_docu_<role>.png",
+   "source": "AI-generated key poses with the `images` command (flat #FF00FF key); frames synthesised in docu_fx.py (polar-warp growth + alpha curve), matted by assets_civ/normalize.matte + fx_clean",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "frames_ok": true,
+    "halo_max": 0.0,
+    "key_max": 0.0039,
+    "key_share_max": 0.0,
+    "corner_alpha": 0.0,
+    "cover_peak": 0.1443,
+    "luma_peak": 159.1,
+    "cover_last": 0.0021
+   },
+   "frames_qc": [
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      186,
+      184,
+      320,
+      320
+     ],
+     "cover": 0.0307,
+     "luma": 159.1,
+     "soft_ratio": 0.017,
+     "edge_pink": -8.65,
+     "edge_bright": 146.9,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      184,
+      181,
+      324,
+      335
+     ],
+     "cover": 0.0345,
+     "luma": 143.8,
+     "soft_ratio": 0.0496,
+     "edge_pink": -7.81,
+     "edge_bright": 133.4,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      149,
+      145,
+      363,
+      365
+     ],
+     "cover": 0.0736,
+     "luma": 140.8,
+     "soft_ratio": 0.0614,
+     "edge_pink": -7.2,
+     "edge_bright": 174.9,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      134,
+      128,
+      376,
+      375
+     ],
+     "cover": 0.1024,
+     "luma": 141.6,
+     "soft_ratio": 0.0481,
+     "edge_pink": -7.12,
+     "edge_bright": 176.2,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      119,
+      110,
+      384,
+      389
+     ],
+     "cover": 0.1251,
+     "luma": 140.6,
+     "soft_ratio": 0.0619,
+     "edge_pink": -6.48,
+     "edge_bright": 176.3,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      107,
+      123,
+      406,
+      400
+     ],
+     "cover": 0.1443,
+     "luma": 139.5,
+     "soft_ratio": 0.1672,
+     "edge_pink": -3.97,
+     "edge_bright": 182.3,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      105,
+      108,
+      406,
+      397
+     ],
+     "cover": 0.1078,
+     "luma": 135.1,
+     "soft_ratio": 0.1855,
+     "edge_pink": -8.12,
+     "edge_bright": 147.7,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      112,
+      115,
+      406,
+      400
+     ],
+     "cover": 0.0021,
+     "luma": 125.4,
+     "soft_ratio": 0.1925,
+     "edge_pink": -9.02,
+     "edge_bright": 137.3,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    }
+   ]
+  },
+  {
+   "id": "fx_explosion_medium_docu",
+   "ko": "중형 폭발 (8프레임)",
+   "era": "any",
+   "category": "fx",
+   "style": "docu",
+   "file": "assets_docu/fx/explosion_medium/frame_04.png",
+   "poster_index": 4,
+   "frames": [
+    "assets_docu/fx/explosion_medium/frame_00.png",
+    "assets_docu/fx/explosion_medium/frame_01.png",
+    "assets_docu/fx/explosion_medium/frame_02.png",
+    "assets_docu/fx/explosion_medium/frame_03.png",
+    "assets_docu/fx/explosion_medium/frame_04.png",
+    "assets_docu/fx/explosion_medium/frame_05.png",
+    "assets_docu/fx/explosion_medium/frame_06.png",
+    "assets_docu/fx/explosion_medium/frame_07.png"
+   ],
+   "frame_count": 8,
+   "fps": 12,
+   "duration_ms": 667,
+   "loop": false,
+   "seq": "ignite→expand→dissipate",
+   "canvas": [
+    512,
+    512
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "pivot": [
+    256,
+    256
+   ],
+   "align": "center",
+   "pivot_mode": "center",
+   "size": [
+    351,
+    327
+   ],
+   "bbox": [
+    89,
+    91,
+    440,
+    418
+   ],
+   "fit": 380,
+   "src_content_px": 1060,
+   "view": "top-down 90°",
+   "view_deg": 90,
+   "use": "공습·차량 폭발·건물 타격 — 지도 위 주 타격점",
+   "prompt": {
+    "fire": "viewed from directly overhead at exactly 90 degrees, top-down orthographic aerial view: a medium explosion at ground level from an airstrike, a broad orange and deep-amber fireball roughly ten metres across with several thick curling flame tongues, a ring of black charcoal smoke boiling outward around it, grey-brown dust and small debris flung radially outward on dry ground, a scorched dark crater beneath",
+    "smoke": "viewed from directly overhead at exactly 90 degrees, top-down orthographic aerial view: the heavy smoke mass left by a medium explosion a moment after the flash, a spreading ring of dense black and charcoal-grey smoke with grey dust and fine debris at its outer edge, glowing embers faint dull orange deep inside but no open flame"
+   },
+   "raw": "assets_docu/fx/raw/fx_explosion_medium_docu_<role>.png",
+   "source": "AI-generated key poses with the `images` command (flat #FF00FF key); frames synthesised in docu_fx.py (polar-warp growth + alpha curve), matted by assets_civ/normalize.matte + fx_clean",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "frames_ok": true,
+    "halo_max": 0.0,
+    "key_max": 0.0078,
+    "key_share_max": 0.0,
+    "corner_alpha": 0.0,
+    "cover_peak": 0.2182,
+    "luma_peak": 131.3,
+    "cover_last": 0.0062
+   },
+   "frames_qc": [
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      177,
+      173,
+      333,
+      340
+     ],
+     "cover": 0.0328,
+     "luma": 131.3,
+     "soft_ratio": 0.0194,
+     "edge_pink": -6.77,
+     "edge_bright": 109.4,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      171,
+      168,
+      338,
+      349
+     ],
+     "cover": 0.0378,
+     "luma": 112.9,
+     "soft_ratio": 0.0606,
+     "edge_pink": -6.25,
+     "edge_bright": 93.5,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      125,
+      129,
+      364,
+      374
+     ],
+     "cover": 0.089,
+     "luma": 80.5,
+     "soft_ratio": 0.0853,
+     "edge_pink": -3.6,
+     "edge_bright": 77.4,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      112,
+      107,
+      408,
+      398
+     ],
+     "cover": 0.1431,
+     "luma": 78.6,
+     "soft_ratio": 0.0765,
+     "edge_pink": -2.39,
+     "edge_bright": 100.2,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      89,
+      91,
+      440,
+      418
+     ],
+     "cover": 0.1846,
+     "luma": 69.7,
+     "soft_ratio": 0.06,
+     "edge_pink": -2.52,
+     "edge_bright": 101.8,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0078,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      69,
+      74,
+      443,
+      434
+     ],
+     "cover": 0.2182,
+     "luma": 59.9,
+     "soft_ratio": 0.2455,
+     "edge_pink": -1.55,
+     "edge_bright": 102.8,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0078,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      68,
+      75,
+      433,
+      434
+     ],
+     "cover": 0.2118,
+     "luma": 55.3,
+     "soft_ratio": 0.2818,
+     "edge_pink": -4.1,
+     "edge_bright": 71.1,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0078,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      68,
+      77,
+      433,
+      437
+     ],
+     "cover": 0.0062,
+     "luma": 49.7,
+     "soft_ratio": 0.2913,
+     "edge_pink": -4.68,
+     "edge_bright": 57.6,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0078,
+     "key_share": 0.0,
+     "halo_ok": true
+    }
+   ]
+  },
+  {
+   "id": "fx_explosion_large_docu",
+   "ko": "대형 화염·화재 지대 (10프레임)",
+   "era": "any",
+   "category": "fx",
+   "style": "docu",
+   "file": "assets_docu/fx/explosion_large/frame_06.png",
+   "poster_index": 6,
+   "frames": [
+    "assets_docu/fx/explosion_large/frame_00.png",
+    "assets_docu/fx/explosion_large/frame_01.png",
+    "assets_docu/fx/explosion_large/frame_02.png",
+    "assets_docu/fx/explosion_large/frame_03.png",
+    "assets_docu/fx/explosion_large/frame_04.png",
+    "assets_docu/fx/explosion_large/frame_05.png",
+    "assets_docu/fx/explosion_large/frame_06.png",
+    "assets_docu/fx/explosion_large/frame_07.png",
+    "assets_docu/fx/explosion_large/frame_08.png",
+    "assets_docu/fx/explosion_large/frame_09.png"
+   ],
+   "frame_count": 10,
+   "fps": 12,
+   "duration_ms": 833,
+   "loop": false,
+   "seq": "ignite→expand→dissipate",
+   "canvas": [
+    512,
+    512
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "pivot": [
+    256,
+    256
+   ],
+   "align": "center",
+   "pivot_mode": "center",
+   "size": [
+    425,
+    403
+   ],
+   "bbox": [
+    43,
+    54,
+    468,
+    457
+   ],
+   "fit": 452,
+   "src_content_px": 1090,
+   "view": "top-down 90°",
+   "view_deg": 90,
+   "use": "도시 화재·폭격 후 화염 지대 — 넓은 지역 피해 컷",
+   "prompt": {
+    "fire": "viewed from directly overhead at exactly 90 degrees, top-down orthographic aerial view: a large sustained firestorm burning over a bombed city block, a wide irregular field of deep orange and dull red flames with darker patches of smouldering rubble between them, thick black smoke churning across the flames, faint embers scattered at the outer edge, scorched dark ground visible in gaps",
+    "smoke": "viewed from directly overhead at exactly 90 degrees, top-down orthographic aerial view: a vast dense black smoke mass from burning oil lying over a city district, billowing charcoal and sooty-black rounded puffs spreading broadly outward with thin ragged wisps at the edges, a few dull ember glows deep within but no open flame"
+   },
+   "raw": "assets_docu/fx/raw/fx_explosion_large_docu_<role>.png",
+   "source": "AI-generated key poses with the `images` command (flat #FF00FF key); frames synthesised in docu_fx.py (polar-warp growth + alpha curve), matted by assets_civ/normalize.matte + fx_clean",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "frames_ok": true,
+    "halo_max": 0.0,
+    "key_max": 0.0039,
+    "key_share_max": 0.0,
+    "corner_alpha": 0.0,
+    "cover_peak": 0.4108,
+    "luma_peak": 104.8,
+    "cover_last": 0.3795
+   },
+   "frames_qc": [
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      177,
+      176,
+      333,
+      345
+     ],
+     "cover": 0.0625,
+     "luma": 104.8,
+     "soft_ratio": 0.0166,
+     "edge_pink": -1.87,
+     "edge_bright": 95.7,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      175,
+      171,
+      336,
+      350
+     ],
+     "cover": 0.0694,
+     "luma": 89.1,
+     "soft_ratio": 0.0184,
+     "edge_pink": -1.98,
+     "edge_bright": 91.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      121,
+      127,
+      387,
+      386
+     ],
+     "cover": 0.0901,
+     "luma": 72.5,
+     "soft_ratio": 0.0923,
+     "edge_pink": -1.72,
+     "edge_bright": 42.6,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      104,
+      109,
+      406,
+      399
+     ],
+     "cover": 0.1652,
+     "luma": 55.9,
+     "soft_ratio": 0.106,
+     "edge_pink": -0.86,
+     "edge_bright": 54.4,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      87,
+      89,
+      425,
+      410
+     ],
+     "cover": 0.2381,
+     "luma": 56.9,
+     "soft_ratio": 0.1095,
+     "edge_pink": -0.32,
+     "edge_bright": 65.8,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      66,
+      73,
+      440,
+      439
+     ],
+     "cover": 0.2994,
+     "luma": 57.9,
+     "soft_ratio": 0.0915,
+     "edge_pink": -0.38,
+     "edge_bright": 67.5,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      43,
+      54,
+      468,
+      457
+     ],
+     "cover": 0.3665,
+     "luma": 55.3,
+     "soft_ratio": 0.3442,
+     "edge_pink": -0.82,
+     "edge_bright": 70.9,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      34,
+      40,
+      473,
+      471
+     ],
+     "cover": 0.3992,
+     "luma": 50.2,
+     "soft_ratio": 0.456,
+     "edge_pink": -2.2,
+     "edge_bright": 68.3,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      29,
+      40,
+      482,
+      474
+     ],
+     "cover": 0.4108,
+     "luma": 43.9,
+     "soft_ratio": 0.5097,
+     "edge_pink": -2.3,
+     "edge_bright": 60.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      30,
+      40,
+      482,
+      472
+     ],
+     "cover": 0.3795,
+     "luma": 38.3,
+     "soft_ratio": 0.5034,
+     "edge_pink": -1.51,
+     "edge_bright": 49.1,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    }
+   ]
+  },
+  {
+   "id": "fx_smoke_oil_docu",
+   "ko": "검은 유류 연기 기둥 (8프레임)",
+   "era": "any",
+   "category": "fx",
+   "style": "docu",
+   "file": "assets_docu/fx/smoke_oil/frame_06.png",
+   "poster_index": 6,
+   "frames": [
+    "assets_docu/fx/smoke_oil/frame_00.png",
+    "assets_docu/fx/smoke_oil/frame_01.png",
+    "assets_docu/fx/smoke_oil/frame_02.png",
+    "assets_docu/fx/smoke_oil/frame_03.png",
+    "assets_docu/fx/smoke_oil/frame_04.png",
+    "assets_docu/fx/smoke_oil/frame_05.png",
+    "assets_docu/fx/smoke_oil/frame_06.png",
+    "assets_docu/fx/smoke_oil/frame_07.png"
+   ],
+   "frame_count": 8,
+   "fps": 12,
+   "duration_ms": 667,
+   "loop": false,
+   "seq": "ignite→expand→dissipate",
+   "canvas": [
+    512,
+    512
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "pivot": [
+    256,
+    256
+   ],
+   "align": "center",
+   "pivot_mode": "center",
+   "size": [
+    426,
+    431
+   ],
+   "bbox": [
+    44,
+    41,
+    470,
+    472
+   ],
+   "fit": 430,
+   "src_content_px": 1069,
+   "view": "top-down 90°",
+   "view_deg": 90,
+   "use": "유정·정유 시설·유류 화재의 검은 연기 — 지속 피해 표시",
+   "prompt": {
+    "smoke": "viewed from directly overhead at exactly 90 degrees, top-down orthographic aerial view: a large column of thick black crude-oil smoke billowing upward toward the camera, seen from straight above so the plume reads as a dense expanding mass of black and charcoal-grey rounded puffs spreading radially outward with thinner wispy edges, no fire, no flame, matte sooty surfaces"
+   },
+   "raw": "assets_docu/fx/raw/fx_smoke_oil_docu_<role>.png",
+   "source": "AI-generated key poses with the `images` command (flat #FF00FF key); frames synthesised in docu_fx.py (polar-warp growth + alpha curve), matted by assets_civ/normalize.matte + fx_clean",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "frames_ok": true,
+    "halo_max": 0.0,
+    "key_max": 0.0039,
+    "key_share_max": 0.0,
+    "corner_alpha": 0.0,
+    "cover_peak": 0.3022,
+    "luma_peak": 47.4,
+    "cover_last": 0.281
+   },
+   "frames_qc": [
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      135,
+      134,
+      378,
+      376
+     ],
+     "cover": 0.0799,
+     "luma": 45.1,
+     "soft_ratio": 0.1186,
+     "edge_pink": 0.02,
+     "edge_bright": 60.2,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      132,
+      130,
+      380,
+      383
+     ],
+     "cover": 0.1114,
+     "luma": 47.1,
+     "soft_ratio": 0.0528,
+     "edge_pink": 0.07,
+     "edge_bright": 59.9,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      120,
+      111,
+      396,
+      397
+     ],
+     "cover": 0.1396,
+     "luma": 47.3,
+     "soft_ratio": 0.0663,
+     "edge_pink": 0.07,
+     "edge_bright": 60.4,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      102,
+      92,
+      415,
+      419
+     ],
+     "cover": 0.1825,
+     "luma": 47.2,
+     "soft_ratio": 0.0851,
+     "edge_pink": 0.06,
+     "edge_bright": 61.2,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      75,
+      69,
+      452,
+      453
+     ],
+     "cover": 0.2396,
+     "luma": 47.4,
+     "soft_ratio": 0.1133,
+     "edge_pink": 0.06,
+     "edge_bright": 62.1,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      62,
+      48,
+      462,
+      463
+     ],
+     "cover": 0.2858,
+     "luma": 46.9,
+     "soft_ratio": 0.332,
+     "edge_pink": 0.06,
+     "edge_bright": 61.8,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      44,
+      41,
+      470,
+      472
+     ],
+     "cover": 0.3022,
+     "luma": 46.1,
+     "soft_ratio": 0.3796,
+     "edge_pink": 0.05,
+     "edge_bright": 62.2,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      43,
+      41,
+      470,
+      472
+     ],
+     "cover": 0.281,
+     "luma": 45.1,
+     "soft_ratio": 0.3924,
+     "edge_pink": 0.02,
+     "edge_bright": 60.6,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    }
+   ]
+  },
+  {
+   "id": "fx_smoke_dust_docu",
+   "ko": "회색 먼지 구름 (8프레임)",
+   "era": "any",
+   "category": "fx",
+   "style": "docu",
+   "file": "assets_docu/fx/smoke_dust/frame_06.png",
+   "poster_index": 6,
+   "frames": [
+    "assets_docu/fx/smoke_dust/frame_00.png",
+    "assets_docu/fx/smoke_dust/frame_01.png",
+    "assets_docu/fx/smoke_dust/frame_02.png",
+    "assets_docu/fx/smoke_dust/frame_03.png",
+    "assets_docu/fx/smoke_dust/frame_04.png",
+    "assets_docu/fx/smoke_dust/frame_05.png",
+    "assets_docu/fx/smoke_dust/frame_06.png",
+    "assets_docu/fx/smoke_dust/frame_07.png"
+   ],
+   "frame_count": 8,
+   "fps": 12,
+   "duration_ms": 667,
+   "loop": false,
+   "seq": "ignite→expand→dissipate",
+   "canvas": [
+    512,
+    512
+   ],
+   "anchor": [
+    256,
+    488
+   ],
+   "pivot": [
+    256,
+    256
+   ],
+   "align": "center",
+   "pivot_mode": "center",
+   "size": [
+    359,
+    411
+   ],
+   "bbox": [
+    77,
+    51,
+    436,
+    462
+   ],
+   "fit": 410,
+   "src_content_px": 896,
+   "view": "top-down 90°",
+   "view_deg": 90,
+   "use": "붕괴·행군·폭풍의 먼지 — 이동·붕괴 컷",
+   "prompt": {
+    "smoke": "viewed from directly overhead at exactly 90 degrees, top-down orthographic aerial view: a wide pale tawny dust cloud kicked up from a dry desert track, seen from straight above as a spreading irregular mass of beige and warm grey dust with soft translucent wispy edges and faint darker grit at its core, no smoke, no fire, matte powdery surfaces"
+   },
+   "raw": "assets_docu/fx/raw/fx_smoke_dust_docu_<role>.png",
+   "source": "AI-generated key poses with the `images` command (flat #FF00FF key); frames synthesised in docu_fx.py (polar-warp growth + alpha curve), matted by assets_civ/normalize.matte + fx_clean",
+   "license": "AI-generated for this workspace — no third-party asset licence",
+   "qc": {
+    "frames_ok": true,
+    "halo_max": 0.0,
+    "key_max": 0.0039,
+    "key_share_max": 0.0,
+    "corner_alpha": 0.0,
+    "cover_peak": 0.2839,
+    "luma_peak": 163.0,
+    "cover_last": 0.2687
+   },
+   "frames_qc": [
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      159,
+      143,
+      353,
+      366
+     ],
+     "cover": 0.0687,
+     "luma": 159.4,
+     "soft_ratio": 0.0931,
+     "edge_pink": -18.0,
+     "edge_bright": 187.3,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      157,
+      141,
+      355,
+      371
+     ],
+     "cover": 0.0918,
+     "luma": 162.8,
+     "soft_ratio": 0.0347,
+     "edge_pink": -14.36,
+     "edge_bright": 194.4,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      144,
+      122,
+      368,
+      384
+     ],
+     "cover": 0.1182,
+     "luma": 162.6,
+     "soft_ratio": 0.0441,
+     "edge_pink": -14.9,
+     "edge_bright": 196.0,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0039,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      126,
+      106,
+      387,
+      401
+     ],
+     "cover": 0.1575,
+     "luma": 163.0,
+     "soft_ratio": 0.0588,
+     "edge_pink": -15.09,
+     "edge_bright": 197.6,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      105,
+      79,
+      413,
+      425
+     ],
+     "cover": 0.2087,
+     "luma": 163.0,
+     "soft_ratio": 0.078,
+     "edge_pink": -15.45,
+     "edge_bright": 198.9,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      94,
+      62,
+      429,
+      446
+     ],
+     "cover": 0.2616,
+     "luma": 162.4,
+     "soft_ratio": 0.2929,
+     "edge_pink": -15.7,
+     "edge_bright": 198.6,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      77,
+      51,
+      436,
+      462
+     ],
+     "cover": 0.2839,
+     "luma": 161.8,
+     "soft_ratio": 0.3381,
+     "edge_pink": -16.42,
+     "edge_bright": 194.4,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    },
+    {
+     "size": [
+      512,
+      512
+     ],
+     "bbox": [
+      77,
+      51,
+      436,
+      454
+     ],
+     "cover": 0.2687,
+     "luma": 159.6,
+     "soft_ratio": 0.3498,
+     "edge_pink": -17.91,
+     "edge_bright": 188.9,
+     "halo_ratio": 0.0,
+     "corner_alpha": 0.0,
+     "key_max": 0.0,
+     "key_share": 0.0,
+     "halo_ok": true
+    }
+   ]
   }
  ],
- "groups": [
-  "story-cast",
-  "story-landmark"
- ]
+ "count": 96
 }

@@ -1,7 +1,11 @@
 # assets_docu — 다큐 실사 공용 에셋 뱅크
 
 2026-11-23. `안 1 지도 + 발판·기둥 없는 실사 비율 다큐 에셋` 확정 방향의 유닛 뱅크.
-MP4 렌더·GitHub 푸시 없음. 80종 · 512×512 RGBA · alpha halo 0.0000 (80/80).
+MP4 렌더·GitHub 푸시 없음. **96종 · 512×512 RGBA · alpha halo 0.0000 (신규 16종 포함 전 항목)**.
+
+- **2026-11-25 FX·마커·화살표·크기 컷아웃 5팩 16종** 추가 — 폭발·연기 시퀀스 42프레임,
+  지도 핀 3, 공격 화살표 2색(몸통 타일+화살촉), 크기 비교 컷아웃 4.
+  아래 [FX·마커·화살표·컷아웃 5팩](#fx마커화살표컷아웃-5팩-2026-11-25) 참고.
 
 - 27종(초기 뱅크) → `unit_babylon_docu`(5대 제국 v3.1) → 근세·세계대전·현대 보강분 →
   성경 전권 확장 11종(창세기~요한계시록) → **전쟁·지정학 공백 보강 6종** →
@@ -48,6 +52,12 @@ MP4 렌더·GitHub 푸시 없음. 80종 · 512×512 RGBA · alpha halo 0.0000 (8
 | `../docu_story_assets.py` | 스토리 인물 6 + 랜드마크 8 생성기 (STORY_SPECS·`--gen`·병합 manifest) |
 | `../docu_story_sheet.py` | 스토리 14종 시트 (14 카드 + 실좌표 접지 10패널 + 알파 QC) |
 | `../docu_horizon_pack.py` | 수평 시점 선박 3종 생성기·합성 예시·시트 (자립 모듈) |
+| `fx/<set>/frame_*.png` | 폭발·연기 시퀀스 42프레임 (5세트, 512 RGBA) |
+| `../docu_fx.py` | 폭발·연기 시퀀스 생성기 (키프레임 2장 → 극좌표 워프 프레임 + fx_clean) |
+| `../docu_arrow.py` | 공격 화살표 몸통 타일·화살촉 생성기 + 이음새 QC (`compose()` 제공) |
+| `../docu_marker_cut.py` | 3D 핀 2 + 점 마커 + 크기 컷아웃 4 (실루엣 정리·실척 메타) |
+| `../docu_pack5_sheet.py` | `downloads/assets_docu_fx_pack_sheet.png` · `assets_docu_arrow_tile_test.png` |
+| `../docu_bank.py` | manifest id 병합 공용 헬퍼 (다른 팩 id 보존) |
 
 ## 재생성
 
@@ -218,6 +228,76 @@ manifest는 읽고 병합해 쓴다 — SPECS에 없는 id(다른 파이프라�
 합성 예시는 `bg_stormy_sea`(stage y1180) 위 1:1 1080×1920 — 갤리선 수선 y1180, 유닛 박스
 y848~1180, 하단 `y≥1580` 비움, 유닛–자막 겹침 0 (`out_docu/horizon_pack_qc.json`).
 
+## FX·마커·화살표·컷아웃 5팩 (2026-11-25)
+
+지도 스토리 컷에 쓰는 **효과·표식·벡터·실척 비교**를 한 묶음으로 만들었다. 모두 512×512 RGBA,
+`anchor [256,488]` 유지, 마젠타 잔존 0. 생성 4모듈 + 시트 1모듈 + manifest 병합 헬퍼 1개.
+
+| 세트 | id | 구성 | view | pivot |
+|---|---|---|---|---|
+| 폭발 소형 | `fx_explosion_small_docu` | 8프레임 · 12fps · 667ms | 90° top-down | [256,256] 중앙 |
+| 폭발 중형 | `fx_explosion_medium_docu` | 8프레임 | 90° | [256,256] |
+| 대형 화염 | `fx_explosion_large_docu` | 10프레임 · 833ms | 90° | [256,256] |
+| 유류 연기 | `fx_smoke_oil_docu` | 8프레임 | 90° | [256,256] |
+| 먼지 구름 | `fx_smoke_dust_docu` | 8프레임 | 90° | [256,256] |
+| 빨강 핀 | `marker_pin_red_docu` | 273×300 · 접지 그림자 | 60° 부감(지평선 없음) | tip = foot |
+| 흰색 핀 | `marker_pin_white_docu` | 247×300 | 60° | tip = foot |
+| 점 마커 | `marker_dot_docu` | 104×104 | 90° | [256,488] |
+| 화살표 빨강 | `arrow_shaft_tile_red_docu` + `arrow_head_red_docu` | 타일 512 주기 · 몸통 80px | 90° | 타일 [0,256] / 촉 [32,256] |
+| 화살표 파랑 | `arrow_shaft_tile_blue_docu` + `arrow_head_blue_docu` | 동일 | 90° | 동일 |
+| 컷아웃 | `cutout_burj_khalifa_docu` · `cutout_eiffel_tower_docu` · `cutout_statue_liberty_docu` · `cutout_football_pitch_docu` | 정면 실루엣 | front elevation | [256,488] |
+
+### 폭발·연기 시퀀스는 어떻게 만들었나 (`docu_fx.py`)
+
+`images` 로 8프레임을 각각 뽑으면 같은 연기가 프레임마다 다른 모양이 되어 0.4초 스트립에서
+깜빡인다. 세트당 **키프레임 2장**(불꽃 / 연기 상태)만 실사로 뽑고, 그 한 장을 극좌표 난류장으로
+방사 팽창(k)·소용돌이·fBm 변위로 밀어 프레임을 만든다. 알파는 점화→팽창→소멸 곡선으로 깎고,
+마지막 구간은 캔버스 고정 저주파 장으로 패치 단위 소멸을 준다.
+
+- `fx_clean()` — 마젠타 판 위의 **반투명 연기** 전용 매팅. `matte()` 만 쓰면 관측색(= a·연기 +
+  (1−a)·키)이 살아남아 분홍 테가 남는다. ① 키 비율로 알파를 다시 조이고 ② 색상환 246~358°
+  구간의 채도만 14%로 깎고 ③ 잔여 스필을 R·B에서 직접 빼고 ④ 투명 영역 RGB까지 물체색으로
+  채운다(리사이즈 시 분홍 번짐 차단).
+- `polish()` — 프레임 완성 후 한 번 더 색 정리(LANCZOS 링잉이 되살리는 옅은 분홍 제거)와
+  가장자리 무채색 회색을 그 효과 자신의 평균 색조로 미세 기울임(탄색 지도 위에서 보라로 읽히는
+  동시대비 제거).
+- `manifest` 에는 대표 컷(`file` = poster, `poster_index`) + `frames[]` + `frame_count/fps/
+  duration_ms/loop/seq` 를 함께 적는다. 스프라이트 한 장이 필요한 컷은 `file` 만 쓰면 된다.
+
+### 화살표 이음매 0 (`docu_arrow.py`)
+
+몸통은 **512px 주기 가로 타일**, 화살촉은 별도 스프라이트(밑변 중앙 pivot)다. 길이는
+`docu_arrow.compose(key, repeats)` 로 늘린다(2·5·10배 접합 오차 0.000 실측).
+
+- 원본 화살 몸통 한 구간을 512폭으로 맞추고 **길이 방향 밝기 경사를 제거**한다.
+- 잘린 양끝 픽셀 차이 d 를 폭 전체에 선형 분배(`seam_offset`)해 `tile[W−1] = tile[0]` 로 만든다 —
+  접합 픽셀 오차가 정확히 0 이 된다(실측 rgb/alpha Δ 0.000).
+- 화살촉은 몸통보다 넓게 벌어진 원본 비율(1.70~1.88×)을 유지하고, 밑변이 몸통 단면을 덮어
+  접합부 틈 0px. 명암은 몸통 끝 평균색에 자동 보정한다.
+
+### 크기 컷아웃 실척 메타
+
+AI 실루엣의 계단 픽셀을 외곽선 단순화 + 4× 슈퍼샘플로 다시 채워 정리하고, 무채색 다큐 톤으로
+채웠다. 실척 비교용 필드:
+
+| id | real_height_m | real_length_m | compare_axis | compare_size_m | ratio_vs_field | px_per_m |
+|---|---|---|---|---|---|---|
+| `cutout_burj_khalifa_docu` | 828 | — | height | 828 | 7.886 | 0.568 |
+| `cutout_eiffel_tower_docu` | 330 | — | height | 330 | 3.143 | 1.424 |
+| `cutout_statue_liberty_docu` | 93 | — | height | 93 | 0.886 | 5.054 |
+| `cutout_football_pitch_docu` | 28 | 105 | length | 105 | 1.000 | 4.305 |
+
+`scale_group = "size_compare"`. 같은 배율에 놓으려면 `공통 ppm ÷ px_per_m` 을 곱한다
+(예: 1 m = 0.5px → 부르즈 ×0.88, 축구장 ×0.116). `ratio_vs_field` 는 FIFA 105 m 기준.
+축구장은 길이:높이를 105:28 로 고정해 그렸고, 나머지는 높이가 실척 기준이다(폭은 AI 실루엣 비율).
+
+### 시트
+
+| 경로 | 내용 |
+|---|---|
+| `downloads/assets_docu_fx_pack_sheet.png` | 5세트 프레임 스트립(지도색) + 체크보드 대표컷 + 핀·점·화살표 + 컷아웃 4 + 동일 배율 비교 + QC |
+| `downloads/assets_docu_arrow_tile_test.png` | 빨강·파랑 3×/6× 이어붙임 + 접합부·화살촉 1:1 확대 + 접합 오차 수치 |
+
 ## 스타일 블록
 
 모든 프롬프트가 공유하는 문장(`docu_assets.STYLE`):
@@ -235,6 +315,9 @@ y848~1180, 하단 `y≥1580` 비움, 유닛–자막 겹침 0 (`out_docu/horizon
 ## QC
 
 - `halo_ratio` 0.0000 (80/80), 모서리 알파 0, `base=0` 80/80
+- 2026-11-25 신규 16종: `halo_ratio` 0.0000 (시퀀스 42프레임 포함 58파일 전부),
+  `key_max` ≤ 0.008(마젠타 성분 2 level 이하), `corner_alpha` 0.000, 화살표 접합 Δ 0.000 (2·5·10배),
+  화살촉 접합 틈 0px — `out_docu/docu_fx_qc.json` · `docu_arrow_qc.json` · `docu_marker_cut_qc.json`
 - `defringe()`: 반투명 경계에서 마젠타가 20~30% 섞인 픽셀(머리카락·수염 끝)을 가장 가까운
   내부 색으로 교체하고 잔여 마젠타를 감쇠. 보라 망토 같은 실제 색은 내부라 건드리지 않는다.
 - 카탈로그 시트 텍스트 겹침 0, 프레임 이탈 0 (`out_docu/catalog_qc.json`)
