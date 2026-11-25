@@ -520,7 +520,7 @@ def ease(u):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--plates-dir", type=Path, default=GE.work_dir("flipcut_full_ep") / "dem_plate_v2")
-    ap.add_argument("--out-mp4", type=Path, default=GE.out_dir() / "full_redsea_bab_el_mandeb_v5.mp4")
+    ap.add_argument("--out-mp4", type=Path, default=GE.out_dir() / "full_redsea_bab_el_mandeb_v6.mp4")
     ap.add_argument("--work-dir", type=Path, default=GE.work_dir("flipcut_full_ep"))
     ap.add_argument("--dry-run", action="store_true", help="narration + camera/border QC only, no frames")
     ap.add_argument("--voice", default="en-US-BrianNeural")

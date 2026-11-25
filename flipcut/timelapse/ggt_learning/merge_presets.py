@@ -48,6 +48,8 @@ def merge(base: dict, other: dict | None, catalog: dict | None) -> dict:
             "method": catalog.get("method"),
             "corpus": catalog.get("corpus"),
             "items": catalog.get("items") or {},
+            "v6_policy": catalog.get("v6_policy"),
+            "kept_ours": catalog.get("kept_ours"),
         }
         out["item_picks"] = {
             k: {

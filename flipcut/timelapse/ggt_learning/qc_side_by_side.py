@@ -123,7 +123,11 @@ def detect_dark_text_boxes(bgr: np.ndarray, scale_to_1080: float | None = None) 
     clus = cv2.dilate(text, np.ones((max(3, int(14 * k)), max(5, int(30 * k))), np.uint8))
     n, lab, st, _ = cv2.connectedComponentsWithStats(clus)
     hits = []
-    min_m = max(2, int(round(5 * k)))
+    # Floor of 4px (not 2) so downscaled stroke typography cannot look like a
+    # 2px "filled box". At 360x640 / 540x960, a GGT stroke halo collapses to
+    # ~2px on all sides (v5 '30 km' at t=45.38 was a false positive). Real
+    # pills still have >=6px margins at 360 and >=9px at 540.
+    min_m = max(4, int(round(5 * k)))
     for i in range(1, n):
         x, y, w, h, area = st[i]
         if w < 30 * k or h < 12 * k:

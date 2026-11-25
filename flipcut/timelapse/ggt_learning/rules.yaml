@@ -374,3 +374,21 @@ playlist_measured:
     place_label_cap_pct_h: [1.081, 1.719, 1.944]
     use: slower pacing reference for the biblical playlist only (longer holds, fewer transitions); GGT camera/typography bounds stay the house style
 # <<< GENERATED measured_ranges <<<
+
+
+# ---------------------------------------------------------------------------
+# v6 policy (GGT copy + kept_ours). Coggnize premium is deferred.
+# Qualitative evidence lives in best_reference_examples.json and
+# coggnize_premium_candidates.json (apply_to_v6: false, priority 1).
+# ---------------------------------------------------------------------------
+v6_policy:
+  phase: ggt_copy_plus_kept_ours
+  apply_coggnize_premium: false
+  premium_candidates_file: coggnize_premium_candidates.json
+  kept_ours:
+    - vector_borders_no_shimmer
+    - zero_edge_smear
+    - stroke_typography_no_dark_box
+    - photoreal_asset_bank
+    - label_collision_avoidance
+    - speed_proportional_wakes

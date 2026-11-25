@@ -1,0 +1,355 @@
+{
+  "schema": "flipcut.coggnize_premium_candidates/1.0",
+  "phase": "premiumization",
+  "priority": 1,
+  "apply_to_v6": false,
+  "v6_policy": "GGT copy + kept_ours only. These Coggnize measurements are stored for the later premiumization pass after owner review. Do not render them into Red Sea v6.",
+  "channel": {
+    "name": "Coggnize",
+    "url": "https://www.youtube.com/@Coggnize",
+    "n_trained": 4,
+    "scope": "Owner-specified 4 shorts only. The earlier 10-20 short download was cancelled; extra local copies were deleted from /workspace/research/coggnize_refs (GGT ref copies in ggt_refs were left untouched).",
+    "videos": [
+      {
+        "id": "OwwIxhPXheI",
+        "title": "Japan Surrendered For Something Far More Terrifying Than Nukes! #shorts",
+        "url": "https://www.youtube.com/shorts/OwwIxhPXheI",
+        "duration_s": 73.0,
+        "native_px": [
+          1080,
+          1920
+        ],
+        "fps": 60,
+        "role": "core",
+        "note": "This is the owner-referenced 'Japan episode' (Hirohito red-plate medallion), not GGT RFJhzBwVFSs. RFJhzBwVFSs stays in the GGT corpus."
+      },
+      {
+        "id": "sBbMTPhw91U",
+        "title": "Why Does Pakistan Have Horrible Geography? #shorts #geography",
+        "url": "https://www.youtube.com/shorts/sBbMTPhw91U",
+        "duration_s": 35.55,
+        "native_px": [
+          1080,
+          1920
+        ],
+        "fps": 25,
+        "role": "core"
+      },
+      {
+        "id": "LCHCTQCA7YY",
+        "title": "Most POWERFUL Nuclear Bomb Ever Tested Tsar Bomba #shorts",
+        "url": "https://www.youtube.com/shorts/LCHCTQCA7YY",
+        "duration_s": 66.76,
+        "native_px": [
+          608,
+          1080
+        ],
+        "fps": 30,
+        "role": "core"
+      },
+      {
+        "id": "DB7JrTfqbpE",
+        "title": "Most RIDICULOUS Thing Ever Done By Countries #shorts",
+        "url": "https://www.youtube.com/shorts/DB7JrTfqbpE",
+        "duration_s": 51.03,
+        "native_px": [
+          608,
+          1080
+        ],
+        "fps": 30,
+        "role": "core"
+      }
+    ]
+  },
+  "not_found_in_this_4": {
+    "fighter_jets": "No fighter aircraft in the 4-clip set. Closest aircraft is the photoreal Tupolev Tu-95 bomber in LCHCTQCA7YY (single ship, not a formation).",
+    "pentagon": "No Pentagon (or other five-sided US landmark) appears in these 4 shorts. Closest building/landmark language is the 3D Kijŏng-dong propaganda village (DB7 t=34-42), the Bacolod giant-chicken statue (DB7 t=45-50.5), and the 3D iceberg/tanker (DB7 t=7-15)."
+  },
+  "next_stage_rank": [
+    {
+      "rank": 1,
+      "item": "aircraft_image_and_motion",
+      "best_source": "LCHCTQCA7YY",
+      "why": "Photoreal 3D bomber with bank, curved path, scale-as-perspective, contact shadow, on-asset name tag, then parachute-bomb close-up."
+    },
+    {
+      "rank": 2,
+      "item": "landmark_and_building_staging",
+      "best_source": "DB7JrTfqbpE",
+      "why": "3D village mesh, iceberg/tanker, and glowing statue dropped onto a top-down map with height shadows. Pentagon is not in this set."
+    },
+    {
+      "rank": 3,
+      "item": "medallion_portrait_cards",
+      "best_source": "OwwIxhPXheI",
+      "why": "Octagon red/blue portrait plates, name bars, road-sign combo, handshake between two leaders, hero close-up ~0.35 of frame width."
+    },
+    {
+      "rank": 4,
+      "item": "bomb_and_explosion_fx",
+      "best_source": "LCHCTQCA7YY",
+      "secondary": "OwwIxhPXheI",
+      "why": "Multi-beat Tsar Bomba sequence (flash, spray, smoke, blast-radius circle, 3D fireball, range rings). No camera shake. Nagasaki mushroom is the smaller on-map variant."
+    },
+    {
+      "rank": 5,
+      "item": "depth_and_height",
+      "best_sources": [
+        "LCHCTQCA7YY",
+        "DB7JrTfqbpE"
+      ],
+      "why": "Depth comes from 3D props, scale changes, and soft contact shadows. The basemap itself stays mostly top-down; little camera tilt or map parallax."
+    }
+  ],
+  "per_video_takeaways": {
+    "OwwIxhPXheI": "t=17.5-23 medallions+soldier grid+handshake+carrier; t=47.5-50 hero Hirohito octagon + road sign; t=10.5-12.5 Nagasaki mushroom; t=27-38 Soviet arrow invation; t=60.5-62.5 dual A-bomb flashes; t=63-67 yellow curved path. No jets, no Pentagon.",
+    "sBbMTPhw91U": "t=2-11 flag-fill + glowing borders; t=12.0 and 16.0 whip transitions; t=20-25 neighbor flag fills (AFG/IRN); t=30.5-35 60% type + dotted shipping lines + red blockade wash. Terrain relief is satellite-shaded, assets are flat fills. No jets, explosions, medallions, or Pentagon.",
+    "LCHCTQCA7YY": "t=8.5-19 Tu-95 hero flight (bank, curved 400 km path, scale change, contact shadow, 'Tupolev Tu 95 Bomber' tag); t=21-25 parachute bomb drop; t=28.3-36 detonation sequence (no camera shake); t=36.5-43 3D fireball + 1,000 km ring + shockwave-to-Norway; t=0-7 and 44-66 giant bomb prop. No fighters, no Pentagon, no medallions.",
+    "DB7JrTfqbpE": "t=7-15 3D tanker towing a foreshortened iceberg with cable and shadow; t=17-26 3D Alaska bridge; t=34-42 Kijŏng-dong 3D building cluster on the NK/SK border; t=45-50.5 Bacolod chicken statue landmark with glow. Best building/landmark staging in this set. No jets, explosions, medallions, or Pentagon."
+  },
+  "measurements": {
+    "aircraft_image_and_motion": {
+      "apply_to_v6": false,
+      "source_id": "LCHCTQCA7YY",
+      "source_url": "https://www.youtube.com/shorts/LCHCTQCA7YY",
+      "native_px": [
+        608,
+        1080
+      ],
+      "style": "Photoreal 3D Tu-95 (not a fighter): brushed metal, contra-rotating props, red stars, slightly dirty paneling. Camera is still mostly top-down; the plane itself is a 3D model viewed from a 3/4 overhead or banked side.",
+      "beats": [
+        {
+          "t_s": [
+            8.5,
+            11.5
+          ],
+          "what": "Hero entrance and hold over Scandinavia/USSR fill. Plane is huge: wingspan ~0.70-0.85 of frame width at t=10.0. On-asset white name tag 'Tupolev Tu 95 Bomber'. Soft contact shadow slightly south of the fuselage (height cue). Bank ~30-40 deg from map-up.",
+          "ref": "coggnize_premium_refs/LCHCTQCA7YY/LCHCTQCA7YY_t10.00.jpg"
+        },
+        {
+          "t_s": [
+            12.0,
+            19.0
+          ],
+          "what": "Cruise toward Severnaya Island. Scale shrinks to ~0.45-0.55 frame width by t=16.0 (perspective / camera zoom, not a pop). Yellow filled island + curved '400 KM' arrow traces the path. Bank and heading ease; no linear teleport. Single ship, no formation.",
+          "ref": "coggnize_premium_refs/LCHCTQCA7YY/LCHCTQCA7YY_t16.00.jpg"
+        },
+        {
+          "t_s": [
+            21.0,
+            25.0
+          ],
+          "what": "Hard zoom to fuselage + parachute-bomb drop. Chute is a 3D pleated canopy ~0.40-0.50 of frame height at t=23.5, bomb hanging under it, a cable back to the aircraft which exits the top of frame. Label 'deployed' / 'Severnaya Island'.",
+          "ref": "coggnize_premium_refs/LCHCTQCA7YY/LCHCTQCA7YY_t23.50.jpg"
+        }
+      ],
+      "motion_notes": {
+        "trajectory": "Smooth curved path, annotated with a yellow arc and distance callout rather than a straight vector.",
+        "bank_rotation": "Continuous bank into the turn; the model rolls so the top/side faces the camera, then levels over the island.",
+        "scale_as_perspective": "Width falls from ~0.8 W (hero) to ~0.5 W (cruise) over ~6s, then a camera-style punch-in for the drop. No first-seen sprite scale-pop.",
+        "shadow_offset": "Soft, slightly elongated contact shadow under the fuselage/wings, offset toward the bottom of the frame (suggests a light from above-front). Shadow stays locked to the plane.",
+        "formation": "None — one aircraft only.",
+        "easing": "Ease-in/out on path and scale; no snap cuts of the plane itself (hard cuts are used between story beats, e.g. into the parachute close-up)."
+      }
+    },
+    "bomb_and_explosion_fx": {
+      "apply_to_v6": false,
+      "primary_source_id": "LCHCTQCA7YY",
+      "secondary_source_id": "OwwIxhPXheI",
+      "camera_shake": {
+        "present": false,
+        "method": "Phase-correlation of non-flash pixels, 10 fps, LCH t=27.0-36.5, reported in 1080-wide equivalent pixels.",
+        "shift_mag_p50_px": 0.57,
+        "shift_mag_p90_px": 0.87,
+        "shift_mag_max_px": 1.33,
+        "during_flash_28_31_mean_px": 0.29,
+        "pre_flash_27_28_mean_px": 0.6,
+        "conclusion": "No intentional camera shake. The map, typography, and COGGNIZE watermark stay locked while the FX sprite plays on top. Shake during the flash is actually lower than the pre-flash tracking noise."
+      },
+      "lch_sequence": [
+        {
+          "t_s": [
+            21.0,
+            25.0
+          ],
+          "phase": "delivery",
+          "what": "Parachute bomb drop close-up (see aircraft beats).",
+          "ref": "coggnize_premium_refs/LCHCTQCA7YY/LCHCTQCA7YY_t23.50.jpg"
+        },
+        {
+          "t_s": [
+            28.3,
+            29.7
+          ],
+          "phase": "peak_flash",
+          "duration_s": 1.4,
+          "what": "White-yellow fireball core (~0.41 W x 0.23 H at t=28.5) plus a radial water/cloud spray disc (~0.70 W x 0.44 H). Core is overexposed; spray is fibrous and circular. Map land color is NOT relit — this is a composited sprite, not a global light wrap. Typography stays readable over the lower third.",
+          "ref": "coggnize_premium_refs/LCHCTQCA7YY/LCHCTQCA7YY_t28.50.jpg"
+        },
+        {
+          "t_s": [
+            30.0,
+            33.0
+          ],
+          "phase": "smoke_column",
+          "duration_s": 3.0,
+          "what": "Flash collapses into a dark grey mushroom / smoke mass. On-screen '35 kilometers' size callout. Residual bright_frac falls from 0.15 at peak to ~0.03 by t=32.",
+          "ref": "coggnize_premium_refs/LCHCTQCA7YY/LCHCTQCA7YY_t30.50.jpg"
+        },
+        {
+          "t_s": [
+            33.5,
+            36.0
+          ],
+          "phase": "blast_radius_overlay",
+          "duration_s": 2.5,
+          "what": "Teal/cyan filled circle (~0.45-0.55 W) over the scorched island, with leftover smoke puffs. Used to say buildings/trees were wiped. Schematic, not photoreal.",
+          "ref": "coggnize_premium_refs/LCHCTQCA7YY/LCHCTQCA7YY_t34.00.jpg"
+        },
+        {
+          "t_s": [
+            36.5,
+            39.5
+          ],
+          "phase": "hero_fireball_plus_range_ring",
+          "duration_s": 3.0,
+          "what": "3D painted mushroom (orange/black, with a drop shadow on the map) plus a dashed yellow '1,000 km' range circle centered on the blast. Fireball is a standing sprite, not a looping tile.",
+          "ref": "coggnize_premium_refs/LCHCTQCA7YY/LCHCTQCA7YY_t37.00.jpg"
+        },
+        {
+          "t_s": [
+            40.0,
+            43.5
+          ],
+          "phase": "shockwave_to_norway",
+          "what": "Shockwave language: window-pane graphic + a range story (windows in Norway). Not a full-screen shock ring expanding every frame; more of a diagram beat."
+        },
+        {
+          "t_s": [
+            0.0,
+            7.5,
+            44.0,
+            66.5
+          ],
+          "phase": "bomb_prop",
+          "what": "A large 3D Tsar Bomba hangs over the red USSR fill at open and close, sometimes with yellow glow or contamination rings over Europe (t=59-62). Size ~0.25-0.40 W depending on the hold."
+        }
+      ],
+      "oww_nagasaki": {
+        "t_s": [
+          10.5,
+          12.5
+        ],
+        "what": "Smaller on-map beige mushroom planted on a crimson land fill, with a dark contact shadow under the cloud and the label 'Nagasaki'. Diameter roughly 0.22-0.28 of frame width at 1080. No camera shake, no shock ring, no scene-wide flash. A second pair of flashes hits Japan at t=60.5-62.5 (two smaller bursts, 'atomic bombs were devastating').",
+        "ref": "coggnize_premium_refs/OwwIxhPXheI/OwwIxhPXheI_t11.00.jpg"
+      }
+    },
+    "medallion_portrait_cards": {
+      "apply_to_v6": false,
+      "source_id": "OwwIxhPXheI",
+      "source_url": "https://www.youtube.com/shorts/OwwIxhPXheI",
+      "shape": "Regular octagon (not a circle). Red plate for Hirohito, blue plate for Truman, later a gold-rimmed plate for Stalin. B&W (or muted) bust, gold or black name bar under the crop, hairline rim.",
+      "beats": [
+        {
+          "t_s": [
+            17.5,
+            23.5
+          ],
+          "what": "Paired mid-size plates (~0.18-0.22 of frame width each) over Japan + a 3D US carrier. Yellow soldier CountGrid on the left. Cartoon arms and a handshake stretch between Hirohito and Truman. Name bars: 'Hirohito' / 'Harry S. Truman'. Country type 'Japan' under the left plate.",
+          "ref": "coggnize_premium_refs/OwwIxhPXheI/OwwIxhPXheI_t21.00.jpg"
+        },
+        {
+          "t_s": [
+            32.5,
+            39.0
+          ],
+          "what": "Stalin (or Soviet) medallion, mid-lower third, during the Manchuria arrow invasion. Diameter ~0.22-0.27 W."
+        },
+        {
+          "t_s": [
+            40.0,
+            46.5
+          ],
+          "what": "A yellow circle + prohibition mark over a smaller plate (would occupy / execute the emperor). Icon language, not a new portrait style."
+        },
+        {
+          "t_s": [
+            47.0,
+            50.5
+          ],
+          "what": "Hero Hirohito: octagon red plate ~0.33-0.36 of frame width, shoulders filling the plate, green US-style stacked road sign 'GOOD CHOICE →' / '← BAD CHOICE' mounted on two posts above the medal. Big 'Japan' / 'Hirohito' type underneath. This is the owner-referenced red-plate bust.",
+          "ref": "coggnize_premium_refs/OwwIxhPXheI/OwwIxhPXheI_t47.50.jpg"
+        },
+        {
+          "t_s": [
+            50.5,
+            59.0
+          ],
+          "what": "Two plates travel with curved white arrows (America vs Soviet occupation / throne). Date stamp 'August 15, 1945' on the surrender hold."
+        },
+        {
+          "t_s": [
+            68.0,
+            70.5
+          ],
+          "what": "Smaller Stalin plate (~0.15 W) on the recap hold."
+        }
+      ]
+    },
+    "landmark_and_building_staging": {
+      "apply_to_v6": false,
+      "source_id": "DB7JrTfqbpE",
+      "source_url": "https://www.youtube.com/shorts/DB7JrTfqbpE",
+      "pentagon_present": false,
+      "beats": [
+        {
+          "t_s": [
+            7.0,
+            15.5
+          ],
+          "what": "3D photoreal tanker (top-down, foreshortened) tows a faceted white iceberg on a cable. Iceberg is a volumetric mesh with self-shadow, labeled 'Giant Iceberg' in cyan. The ship is ~0.45-0.55 of frame height. Strongest height/perspective beat in the set after the Tu-95.",
+          "ref": "coggnize_premium_refs/DB7JrTfqbpE/DB7JrTfqbpE_t09.00.jpg"
+        },
+        {
+          "t_s": [
+            17.0,
+            26.5
+          ],
+          "what": "3D Alaska / Gravina-style bridge model laid onto satellite terrain, with a cost callout. The bridge has thickness and a shadow; the camera eases across a forested coastline."
+        },
+        {
+          "t_s": [
+            34.0,
+            42.5
+          ],
+          "what": "Kijŏng-dong Propaganda Village: a compact grey 3D building cluster (blocks, a tower, streets) sitting on the NK/SK border. White glowing border line, crimson north / natural south. Village span ~0.35-0.45 of frame width. Soft drop shadow under the mesh gives height. This is the best 'Pentagon-like building on a map' stand-in in the 4-clip set.",
+          "ref": "coggnize_premium_refs/DB7JrTfqbpE/DB7JrTfqbpE_t35.00.jpg"
+        },
+        {
+          "t_s": [
+            45.0,
+            50.5
+          ],
+          "what": "Bacolod City landmark: a giant golden-brown chicken statue (3D, with a glow) planted on a green-filled island, labeled 'Bacolod City' / 'landmark'. Appears as a hero icon ~0.20-0.28 W, then holds.",
+          "ref": "coggnize_premium_refs/DB7JrTfqbpE/DB7JrTfqbpE_t48.50.jpg"
+        }
+      ]
+    },
+    "depth_and_height": {
+      "apply_to_v6": false,
+      "summary": "Coggnize depth in these 4 is almost entirely '3D prop on a mostly top-down map', not a tilted or parallaxed globe.",
+      "camera_tilt": "Not used as a signature. Occasional punch-in / ease (Pakistan t=26-31, Tsar Bomba bomb-drop, Nagasaki city dive t=8-10) but the map plane stays orthogonal. No horizon, no 45-degree tilt.",
+      "terrain_relief": "Satellite basemap already carries hillshade (visible in sBb Pakistan mountains and DB7 forests). Country fills (crimson, flag textures, green Saudi) are flat overlays on that shaded terrain; they do not add extrusion.",
+      "asset_height_and_shadow": "Planes, bombs, ships, iceberg, village, statue, and mushroom clouds all use a soft contact / drop shadow offset downward. Shadow offset is the main height cue.",
+      "parallax": "No multi-layer map parallax detected. When the camera moves, the overlay graphics stay stuck to the geography (or to a screen-space lower-third). Depth is faked by scaling the 3D prop, not by sliding background layers.",
+      "flag_fill_glow": "sBb t=2-11 and 20-25: flag textures clipped to country polygons with a bright yellow/white edge glow. Flat, but the glow separates the fill from the terrain.",
+      "refs": [
+        "coggnize_premium_refs/LCHCTQCA7YY/LCHCTQCA7YY_t16.00.jpg",
+        "coggnize_premium_refs/DB7JrTfqbpE/DB7JrTfqbpE_t09.00.jpg",
+        "coggnize_premium_refs/sBbMTPhw91U/sBbMTPhw91U_t08.00.jpg"
+      ]
+    }
+  },
+  "ref_frame_root": "/workspace/ggt_learning_test_output/coggnize_premium_refs",
+  "contact_sheets": "/workspace/ggt_learning_test_output/coggnize_core_sheets"
+}

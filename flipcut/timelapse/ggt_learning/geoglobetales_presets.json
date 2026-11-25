@@ -7262,8 +7262,8 @@
     }
   ],
   "best_reference_examples": {
-    "schema": "flipcut.best_reference_examples/1.0",
-    "method": "Item-by-item pick from the first 16 local GGT refs (preset order) plus the GGT Japan episode. Do not follow a single video for every item.",
+    "schema": "flipcut.best_reference_examples/1.1",
+    "method": "v6 is a faithful GGT copy plus kept_ours. Item picks below stay on GGT sources (modern_geo flags, Japan-war wakes/identification from GGT RFJhzBwVFSs as a GGT historical_war short — not as the owner's 'Japan episode'). The owner's Japan episode is Coggnize OwwIxhPXheI; together with sBbMTPhw91U, LCHCTQCA7YY, and DB7JrTfqbpE it is measured in coggnize_premium_candidates.json for a later premiumization pass. Do not apply those picks to v6.",
     "corpus": {
       "ggt_first_16_preset_order": [
         "mtXDt-TJht4",
@@ -7283,7 +7283,7 @@
         "DOYcuJz1DJ4",
         "oTTBp0g4eXw"
       ],
-      "japan_episode": {
+      "ggt_japan_war_short": {
         "id": "RFJhzBwVFSs",
         "title": "How Did the U.S. Defeat Japan 🇺🇸🇯🇵 WWII Battle for Pacific 🌊💥",
         "channel": "GeoGlobeTales",
@@ -7291,7 +7291,15 @@
         "url": "https://www.youtube.com/watch?v=RFJhzBwVFSs",
         "shorts_url": "https://www.youtube.com/shorts/RFJhzBwVFSs",
         "duration_s": 59.91,
-        "playlist": "historical_war"
+        "playlist": "historical_war",
+        "role": "GGT historical_war short. Keep it in the GGT 57-video dataset and as the GGT source for wake / identification / strike-group language. It is NOT the owner-referenced 'Japan episode'."
+      },
+      "owner_japan_episode_deferred": {
+        "id": "OwwIxhPXheI",
+        "channel": "Coggnize",
+        "url": "https://www.youtube.com/shorts/OwwIxhPXheI",
+        "role": "Owner-referenced Japan episode (Hirohito red-plate medallion). Measured for premiumization only; not applied to v6.",
+        "premium_candidates_file": "coggnize_premium_candidates.json"
       }
     },
     "items": {
@@ -7435,6 +7443,41 @@
             2.0
           ],
           "strike_group_n_ships": 4
+        }
+      }
+    },
+    "v6_policy": {
+      "phase": "ggt_copy_plus_kept_ours",
+      "apply_coggnize_premium": false,
+      "premium_candidates_file": "coggnize_premium_candidates.json",
+      "note": "Copy GGT for typography, camera language, flags, identification, and pacing. Keep our already-better implementations listed in kept_ours."
+    },
+    "kept_ours": {
+      "note": "GGT-different items we already measure or see as higher quality. Keep them in v6 and record them here instead of regressing to a GGT artifact.",
+      "items": {
+        "vector_borders_no_shimmer": {
+          "why": "Our LOD vector borders stay inside the measured stroke-px bounds and do not flicker or shimmer the way rasterized GGT borders can.",
+          "applied_to_v6": true
+        },
+        "zero_edge_smear": {
+          "why": "We fail edge-smear in QC and pad/crop so plate edges do not streak. GGT sometimes shows soft edge smear on zooms.",
+          "applied_to_v6": true
+        },
+        "stroke_typography_no_dark_box": {
+          "why": "Stroked Anton/Inter with no filled dark plate, matching GGT intent and beating earlier badge-box versions. QC now ignores downscaled stroke halos (v5 t=45.38 '30 km' false positive is fixed).",
+          "applied_to_v6": true
+        },
+        "photoreal_asset_bank": {
+          "why": "Documentary photoreal ships/pins/explosions already look cleaner than GGT's mixed illustrated set for this modern_geo episode.",
+          "applied_to_v6": true
+        },
+        "label_collision_avoidance": {
+          "why": "Deterministic label/flag placement with occlusion QC. GGT sometimes overlaps type and icons.",
+          "applied_to_v6": true
+        },
+        "speed_proportional_wakes": {
+          "why": "Even though GGT map ships rarely show a long Kelvin V, when we do draw a wake it scales with speed, fades after a stop, and is scored for tiling. Better than a static smear.",
+          "applied_to_v6": true
         }
       }
     }
