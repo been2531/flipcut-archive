@@ -327,14 +327,22 @@ def _soften_wake(wk: Image.Image, energy: float, base_alpha: float) -> Image.Ima
 
 
 def _tile_score(wk: Image.Image) -> float:
+    """Periodicity of residual foam after removing the longitudinal fade envelope.
+
+    A smooth Kelvin V with a tail fade must not be flagged just because the fade
+    itself correlates at lag W/4 (that is the defect the raw mid-row corr had).
+    """
     mid = np.asarray(wk)[wk.height // 2, :, 3].astype(np.float32)
     if mid.size < 32:
         return 0.0
-    m = mid - mid.mean()
-    if float(m.std()) < 1e-3:
+    k = max(9, (mid.size // 8) | 1)
+    env = np.convolve(mid, np.ones(k, dtype=np.float32) / k, mode="same")
+    r = mid - env
+    r = r - r.mean()
+    if float(r.std()) < 1e-3:
         return 0.0
     lag = max(8, mid.size // 4)
-    c = np.corrcoef(m[:-lag], m[lag:])[0, 1]
+    c = np.corrcoef(r[:-lag], r[lag:])[0, 1]
     return float(abs(c)) if np.isfinite(c) else 0.0
 
 
