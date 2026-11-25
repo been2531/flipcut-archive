@@ -18,6 +18,10 @@ import math
 import subprocess
 from pathlib import Path
 
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ggt_env as GE  # noqa: E402
+
 import cv2
 import numpy as np
 import yaml
@@ -30,8 +34,7 @@ SCALE_TO_1080 = 2.0
 
 def load_font(size: int) -> ImageFont.ImageFont:
     for fp in (
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        GE.font_path("sans_bold") or "", GE.font_path("sans") or "", GE.font_path("inter") or "",
     ):
         if Path(fp).is_file():
             try:
@@ -44,7 +47,7 @@ def load_font(size: int) -> ImageFont.ImageFont:
 def ffprobe_info(mp4: Path) -> tuple[float, float]:
     out = subprocess.check_output(
         [
-            "ffprobe", "-v", "error", "-select_streams", "v:0",
+            GE.ffprobe(), "-v", "error", "-select_streams", "v:0",
             "-show_entries", "stream=r_frame_rate,duration:format=duration",
             "-of", "json", str(mp4),
         ],
@@ -64,7 +67,7 @@ def sample_frames_interval(mp4: Path, interval_s: float = 0.4) -> list[tuple[flo
     step = max(1, int(round(interval_s * fps)))
     eff_dt = step / fps
     cmd = [
-        "ffmpeg", "-nostdin", "-v", "error",
+        GE.ffmpeg(), "-nostdin", "-v", "error",
         "-i", str(mp4),
         "-vf", f"select='not(mod(n\\,{step}))',scale={ANALYZE_W}:{ANALYZE_H}",
         "-vsync", "0",
@@ -192,23 +195,29 @@ def analyze_captions(bgr: np.ndarray) -> dict:
     if not sig_bands:
         return {"present": False, "ink_px": ink_px}
 
-    # Measure primary caption cap/ascender line (h >= 20px at 540p = >=40px @1080p) so lowercase x-height never fakes jitter
-    n, _, st, _ = cv2.connectedComponentsWithStats(clean)
-    cap_tops = []
-    for i in range(1, n):
-        _, gy, gw, gh, garea = st[i]
-        if gh >= 20 and garea >= 40:
-            cap_tops.append(y0 + int(gy))
-
-    top_px = (float(np.median(cap_tops)) if cap_tops else float(y0 + sig_bands[0][0])) * SCALE_TO_1080
+    # Baseline (t177u fix): cap-top medians jumped when a chunk was lowercase-only (x-height
+    # tops ~10px lower) -> false "YJ". Captions are drawn on a fixed baseline (anchor 'ms'), so
+    # measure the baseline: in the primary (densest) band, the last row whose ink is still
+    # >= 35% of the band's peak row. Descender tails (g, p, y, comma) are sparse and fall below it.
+    r0, r1, _ = max(sig_bands, key=lambda b: b[2])
+    band_rows = row_ink[r0 : r1 + 1].astype(np.float32)
+    peak = float(band_rows.max())
+    dense = np.where(band_rows >= 0.35 * peak)[0]
+    base_row = r0 + int(dense[-1]) if dense.size else r1
+    baseline_px = float(y0 + base_row + 1) * SCALE_TO_1080
+    top_px = float(y0 + r0) * SCALE_TO_1080
+    cols = np.where(np.sum(clean[r0 : r1 + 1] > 0, axis=0) > 0)[0]
+    width_px = float(cols[-1] - cols[0] + 1) * SCALE_TO_1080 if cols.size else 0.0
     bot_px = float(y0 + sig_bands[-1][1]) * SCALE_TO_1080
     span_px = float((sig_bands[-1][1] - sig_bands[0][0] + 1) * SCALE_TO_1080)
     return {
         "present": True,
         "ink_px": ink_px,
+        "baseline_1080_px": round(baseline_px, 1),
         "top_1080_px": round(top_px, 1),
         "bot_1080_px": round(bot_px, 1),
         "span_1080_px": round(span_px, 1),
+        "width_1080_px": round(width_px, 1),
         "band_count": len(sig_bands),
         "overlap_detected": len(sig_bands) >= 2,
     }
@@ -391,12 +400,12 @@ def evaluate_motion_strip(
         bottom_drops.append((t_s, drop))
 
     if len(caption_records) >= 2:
-        tops = [c["top_1080_px"] for c in caption_records]
+        tops = [c["baseline_1080_px"] for c in caption_records]
         y_range = round(float(max(tops) - min(tops)), 2)
         y_std = round(float(np.std(tops)), 2)
         med_top = float(np.median(tops))
         for c in caption_records:
-            if abs(c["top_1080_px"] - med_top) > float(rules.get("subtitle_y_jitter_px_warn", 4.0)):
+            if abs(c["baseline_1080_px"] - med_top) > float(rules.get("subtitle_y_jitter_px_warn", 4.0)):
                 flag(c["t_s"], "YJ")
     else:
         y_range, y_std = 0.0, 0.0
@@ -444,7 +453,20 @@ def evaluate_motion_strip(
     add_check(
         "subtitle_y_jitter_range_px", y_range,
         "FAIL" if y_range > yj_f else ("WARN" if y_range > yj_w else "PASS"),
-        f"top_1080p range={y_range}px, std={y_std}px across {len(caption_records)} frames",
+        f"baseline_1080p range={y_range}px, std={y_std}px across {len(caption_records)} frames",
+    )
+
+    # Subtitle max width (t177u): render_hybrid GGT_SUB_MAX_W = 940px on the 1080 grid, and the
+    # measured GGT caption-line width bound (rules.yaml motion_strip_qc.subtitle_max_width_px).
+    w_lim = float(rules.get("subtitle_max_width_px", 940.0))
+    max_w = round(max([c.get("width_1080_px", 0.0) for c in caption_records], default=0.0), 1)
+    for c in caption_records:
+        if c.get("width_1080_px", 0.0) > w_lim:
+            flag(c["t_s"], "WID")
+    add_check(
+        "subtitle_max_width_px", max_w,
+        "FAIL" if max_w > w_lim else "PASS",
+        f"widest caption line {max_w}px (limit {w_lim}px)",
     )
 
     xfd_f = int(rules.get("subtitle_crossfade_overlap_fail_frames", 1))
@@ -493,6 +515,7 @@ def evaluate_motion_strip(
             "label_scale_pop_events": scale_pops,
             "subtitle_y_jitter_range_px": y_range,
             "subtitle_y_jitter_std_px": y_std,
+            "subtitle_max_width_px": max_w,
             "subtitle_frames_measured": len(caption_records),
             "subtitle_crossfade_overlap_frames": n_xfd,
             "subtitle_crossfade_events": crossfade_overlaps,
@@ -509,8 +532,8 @@ def evaluate_motion_strip(
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--video", type=Path, required=True)
-    ap.add_argument("--out-png", type=Path, default=Path("/workspace/ggt_learning_test_output/motion_strip_0.4s.png"))
-    ap.add_argument("--out-json", type=Path, default=Path("/workspace/ggt_learning_test_output/qc_motion_strip_report.json"))
+    ap.add_argument("--out-png", type=Path, default=GE.out_dir() / "motion_strip_0.4s.png")
+    ap.add_argument("--out-json", type=Path, default=GE.out_dir() / "qc_motion_strip_report.json")
     ap.add_argument("--rules", type=Path, default=RULES_DEFAULT)
     ap.add_argument("--interval-s", type=float, default=0.4)
     ap.add_argument("--strict", action="store_true")

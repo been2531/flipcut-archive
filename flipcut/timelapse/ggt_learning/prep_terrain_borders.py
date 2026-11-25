@@ -229,7 +229,10 @@ def load_geoms_in_bbox(source_path: Path, bbox: tuple[float, float, float, float
     return out
 
 
-def draw_borders_supersampled(base_img: Image.Image, geoms_px: list[tuple[str, object]], pal: dict, supersample: int = 2) -> Image.Image:
+def draw_borders_supersampled(base_img: Image.Image, geoms_px: list[tuple[str, object]], pal: dict, supersample: int = 2,
+                              border_scale: float = 1.0) -> Image.Image:
+    """border_scale < 1 thins strokes for high-zoom (z7/z8/z9) plates so that, after the capped
+    view upscale, the on-screen border stays near the measured GGT width (multi_plate.py)."""
     W, H = base_img.size
     sw, sh = W * supersample, H * supersample
     ov = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
@@ -243,12 +246,12 @@ def draw_borders_supersampled(base_img: Image.Image, geoms_px: list[tuple[str, o
         for pg in polys:
             ring = scaled_ring(pg.exterior.coords)
             if len(ring) >= 3:
-                d.line(ring, fill=pal["border_outer"], width=max(2, int(round(3.6 * supersample))), joint="curve")
-                d.line(ring, fill=pal["border_inner"], width=max(1, int(round(1.5 * supersample))), joint="curve")
+                d.line(ring, fill=pal["border_outer"], width=max(2, int(round(3.6 * border_scale * supersample))), joint="curve")
+                d.line(ring, fill=pal["border_inner"], width=max(1, int(round(1.5 * border_scale * supersample))), joint="curve")
             for ir in pg.interiors:
                 iring = scaled_ring(ir.coords)
                 if len(iring) >= 3:
-                    d.line(iring, fill=pal["border_outer"], width=max(1, int(round(2.4 * supersample))), joint="curve")
+                    d.line(iring, fill=pal["border_outer"], width=max(1, int(round(2.4 * border_scale * supersample))), joint="curve")
 
     ov_aa = ov.resize((W, H), resample=Image.Resampling.LANCZOS)
     return Image.alpha_composite(base_img.convert("RGBA"), ov_aa).convert("RGB")
@@ -264,6 +267,7 @@ def main():
     ap.add_argument("--simplify-px", type=float, default=0.6)
     ap.add_argument("--chaikin-iters", type=int, default=1)
     ap.add_argument("--out-dir", type=Path, default=DATA_DIR / "preprocessed_dem")
+    ap.add_argument("--border-scale", type=float, default=1.0, help="outer border = 3.6px x scale at plate res")
     ap.add_argument("--save-comparison", action="store_true", help="Save raw-vs-smoothed side-by-side verification crop")
     args = ap.parse_args()
 
@@ -329,7 +333,7 @@ def main():
         })
 
     pal = PALETTES[args.palette]
-    baked = draw_borders_supersampled(hillshade_base, smooth_px, pal=pal, supersample=2)
+    baked = draw_borders_supersampled(hillshade_base, smooth_px, pal=pal, supersample=2, border_scale=args.border_scale)
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     plate_path = args.out_dir / f"{args.name}.jpg"
@@ -355,6 +359,8 @@ def main():
         "polygons_processed": len(smooth_px),
         "simplify_px": args.simplify_px,
         "chaikin_iters": args.chaikin_iters,
+        "border_scale": args.border_scale,
+        "outer_border_px_at_plate": round(3.6 * args.border_scale, 3),
         "dem_source": "AWS Mapzen Terrarium (SRTM + ETOPO1 + ArcticDEM)",
         "borders_source": str(args.polygons),
     }

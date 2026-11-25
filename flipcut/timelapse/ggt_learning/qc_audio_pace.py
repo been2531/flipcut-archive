@@ -18,6 +18,10 @@ import re
 import subprocess
 from pathlib import Path
 
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ggt_env as GE  # noqa: E402
+
 import numpy as np
 import yaml
 
@@ -78,7 +82,7 @@ def count_spoken_words(lines: list[str]) -> int:
 def extract_pcm_16k(video_path: Path) -> tuple[np.ndarray, int]:
     sr = 16000
     cmd = [
-        "ffmpeg", "-nostdin", "-v", "error",
+        GE.ffmpeg(), "-nostdin", "-v", "error",
         "-i", str(video_path),
         "-vn", "-ac", "1", "-ar", str(sr), "-f", "f32le", "-",
     ]
@@ -300,7 +304,7 @@ def main():
     ap.add_argument("--narration-meta", type=Path, default=None)
     ap.add_argument("--tts-rate", type=str, default=None)
     ap.add_argument("--rules", type=Path, default=RULES_DEFAULT)
-    ap.add_argument("--out-json", type=Path, default=Path("/workspace/ggt_learning_test_output/qc_audio_pace_report.json"))
+    ap.add_argument("--out-json", type=Path, default=GE.out_dir() / "qc_audio_pace_report.json")
     ap.add_argument("--strict", action="store_true")
     args = ap.parse_args()
 

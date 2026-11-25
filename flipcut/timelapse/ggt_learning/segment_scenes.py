@@ -23,6 +23,10 @@ import subprocess
 import time
 from pathlib import Path
 
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ggt_env as GE  # noqa: E402
+
 import cv2
 import numpy as np
 
@@ -42,7 +46,7 @@ def stats(vals):
 
 
 def probe(mp4: Path):
-    out = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets",
+    out = subprocess.check_output([GE.ffprobe(), "-v", "error", "-select_streams", "v:0", "-count_packets",
                                    "-show_entries", "stream=width,height,nb_read_packets,r_frame_rate",
                                    "-of", "json", str(mp4)], text=True, timeout=60)
     s = json.loads(out)["streams"][0]
@@ -53,7 +57,7 @@ def probe(mp4: Path):
 
 def decode(mp4: Path, w: int, h: int, fps: float, vf_pre: str = ""):
     vf = f"{vf_pre}fps={fps},scale={w}:{h}:flags=area"
-    cmd = ["ffmpeg", "-nostdin", "-v", "quiet", "-err_detect", "ignore_err", "-i", str(mp4),
+    cmd = [GE.ffmpeg(), "-nostdin", "-v", "quiet", "-err_detect", "ignore_err", "-i", str(mp4),
            "-vf", vf, "-f", "rawvideo", "-pix_fmt", "bgr24", "-"]
     raw = subprocess.run(cmd, capture_output=True, timeout=240).stdout
     fb = w * h * 3

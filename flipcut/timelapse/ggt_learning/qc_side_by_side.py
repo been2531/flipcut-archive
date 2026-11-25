@@ -20,6 +20,10 @@ import re
 import subprocess
 from pathlib import Path
 
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ggt_env as GE  # noqa: E402
+
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -27,14 +31,12 @@ from PIL import Image, ImageDraw, ImageFont
 REPO_ROOT = Path(__file__).resolve().parents[3]
 META_168_DEFAULT = REPO_ROOT / "flipcut" / "research" / "ggt_recent_analysis" / "meta_all168_full.json"
 PRESETS_DEFAULT = Path(__file__).resolve().parent / "geoglobetales_presets.json"
-REF_DIR_DEFAULT = Path("/workspace/research/ggt_refs")
+REF_DIR_DEFAULT = GE.ref_dir() or Path("/workspace/research/ggt_refs")
 
 
 def load_font(size: int) -> ImageFont.ImageFont:
     for fp in (
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-        "/workspace/.local/share/fonts/NotoSansKR.ttf",
+        GE.font_path("sans_bold") or "", GE.font_path("sans") or "", GE.font_path("inter") or "",
     ):
         if Path(fp).is_file():
             try:
@@ -46,7 +48,7 @@ def load_font(size: int) -> ImageFont.ImageFont:
 
 def ffprobe_dur(mp4: Path) -> float:
     out = subprocess.check_output(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(mp4)],
+        [GE.ffprobe(), "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(mp4)],
         text=True, timeout=15,
     ).strip()
     return float(out or 0.0)
@@ -54,7 +56,7 @@ def ffprobe_dur(mp4: Path) -> float:
 
 def extract_frame_ffmpeg(mp4: Path, t_s: float, out_w: int = 540, out_h: int = 960) -> Image.Image:
     cmd = [
-        "ffmpeg", "-nostdin", "-v", "error",
+        GE.ffmpeg(), "-nostdin", "-v", "error",
         "-ss", f"{max(0.0, t_s):.3f}", "-i", str(mp4),
         "-frames:v", "1",
         "-vf", f"scale={out_w}:{out_h}:force_original_aspect_ratio=decrease,pad={out_w}:{out_h}:(ow-iw)/2:(oh-ih)/2:color=101014",
@@ -76,74 +78,134 @@ def fit_frame(im: Image.Image, out_w: int = 540, out_h: int = 960) -> Image.Imag
 
 
 
-def detect_dark_text_boxes(bgr: np.ndarray) -> list[dict]:
-    """FAIL if a filled dark/opaque rectangle or pill sits behind typography.
-
-    GGT draws large white/accent type with a thin dark stroke and soft shadow
-    directly on the map — never a filled box. We look at each typography cluster's
-    tight bbox (padded 12px) and flag it when the non-glyph background is uniformly
-    dark, low-variance, and substantially darker than the surrounding map.
-    """
-    H, W = bgr.shape[:2]
+def _text_mask(bgr: np.ndarray) -> np.ndarray:
     hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
-    h_ch, s_ch, v_ch = hsv[:, :, 0], hsv[:, :, 1], hsv[:, :, 2]
-    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
-    # White, cream, yellow, or other high-value saturated type (incl. red-orange titles)
-    raw = (((v_ch >= 200) & (s_ch <= 80)) | ((v_ch >= 160) & (s_ch >= 80))).astype(np.uint8) * 255
-    raw = cv2.morphologyEx(raw, cv2.MORPH_CLOSE, np.ones((3, 7), np.uint8))
+    s_ch, v_ch = hsv[:, :, 1], hsv[:, :, 2]
+    h_ch = hsv[:, :, 0]
+    bright = ((v_ch >= 210) & (s_ch <= 60)) | ((v_ch >= 190) & (s_ch >= 110) & (h_ch >= 12) & (h_ch <= 38))
+    # typography always sits on a dark stroke / shadow / box within a few px; sunlit terrain does not
+    dark = (cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY) < 75).astype(np.uint8)
+    near_dark = cv2.dilate(dark, np.ones((9, 9), np.uint8)) > 0
+    raw = (bright & near_dark).astype(np.uint8) * 255
     n, lab, st, _ = cv2.connectedComponentsWithStats(raw)
     keep = np.zeros_like(raw)
     for i in range(1, n):
         x, y, w, hgt, area = st[i]
-        if area < 40 or hgt < 8:
+        if area < 25 or hgt < 6:
             continue
-        aspect = max(w, hgt) / max(1, min(w, hgt))
         extent = area / max(1, w * hgt)
-        if (aspect > 12 and extent < 0.15) or extent < 0.08:
+        if extent < 0.06:
             continue
         keep[lab == i] = 255
-    # Join letters/words in a title+subtitle stack, but not icons ~20px away
-    dil = cv2.dilate(keep, np.ones((10, 22), np.uint8))
-    n, lab, st, _ = cv2.connectedComponentsWithStats(dil)
+    return keep
+
+
+def detect_dark_text_boxes(bgr: np.ndarray, scale_to_1080: float | None = None) -> list[dict]:
+    """FAIL if a filled dark rectangle / pill sits behind typography (GGT never does this).
+
+    v2 (t177u review): the v1 test (12px-pad background stats) missed real badges because the
+    pad reached past the pill into the map and a bright outline joined the text. v2 grows a
+    *region*: pixels darker than (surrounding map median - 10, capped at 90) plus the text/outline
+    pixels, keeps the connected region that holds the text, and calls it a box when that region
+      - is bounded (does not touch the search window = text bbox + 2.2x margin),
+      - extends >= 5px (1080 grid) beyond the text ink on all four sides,
+      - is solid: >= 82% of its bounding rectangle is filled (rect/pill), and
+      - its non-text pixels are flat (std <= 26) and darker than the outside ring by >= 12.
+    Stroke+shadow typography fails the "all four sides" and "solid" tests, so it passes.
+    """
+    H, W = bgr.shape[:2]
+    k = scale_to_1080 if scale_to_1080 else W / 1080.0
+    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    hsv_all = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
+    sat = hsv_all[:, :, 1].astype(np.float32)
+    val = hsv_all[:, :, 2].astype(np.float32)
+    text = _text_mask(bgr)
+    clus = cv2.dilate(text, np.ones((max(3, int(14 * k)), max(5, int(30 * k))), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(clus)
     hits = []
+    min_m = max(2, int(round(5 * k)))
     for i in range(1, n):
-        x, y, w, hgt, area = st[i]
-        if w < 30 or hgt < 10 or area < 200:
+        x, y, w, h, area = st[i]
+        if w < 30 * k or h < 12 * k:
             continue
-        ys, xs = np.where(keep[y:y + hgt, x:x + w] > 0)
-        if ys.size < 60:
+        ys, xs = np.where(text[y:y + h, x:x + w] > 0)
+        if ys.size < 40 * k * k:
             continue
-        tx0, ty0 = x + int(xs.min()), y + int(ys.min())
-        tx1, ty1 = x + int(xs.max()) + 1, y + int(ys.max()) + 1
-        pad = 12
-        x0, y0 = max(0, tx0 - pad), max(0, ty0 - pad)
-        x1, y1 = min(W, tx1 + pad), min(H, ty1 + pad)
-        box_g = gray[y0:y1, x0:x1]
-        box_t = keep[y0:y1, x0:x1] > 0
-        bg = box_g[~box_t]
-        if bg.size < 80:
+        tx0, ty0, tx1, ty1 = x + xs.min(), y + ys.min(), x + xs.max() + 1, y + ys.max() + 1
+        mx, my = int(max(24 * k, (tx1 - tx0) * 0.6)), int(max(24 * k, (ty1 - ty0) * 1.2))
+        X0, Y0, X1, Y1 = max(0, tx0 - mx), max(0, ty0 - my), min(W, tx1 + mx), min(H, ty1 + my)
+        win = gray[Y0:Y1, X0:X1]
+        border = np.concatenate([win[:3].ravel(), win[-3:].ravel(), win[:, :3].ravel(), win[:, -3:].ravel()])
+        out_med = float(np.median(border))
+        thr = min(90.0, out_med - 10.0)
+        if thr <= 8:
             continue
-        bg_med = float(np.median(bg))
-        bg_std = float(np.std(bg))
-        dark_frac = float(np.mean(bg < 80))
-        p2 = 36
-        X0, Y0 = max(0, x0 - p2), max(0, y0 - p2)
-        X1, Y1 = min(W, x1 + p2), min(H, y1 + p2)
-        ring = gray[Y0:Y1, X0:X1].copy()
-        ring[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0] = np.nan
-        outside = ring[np.isfinite(ring)]
-        if outside.size < 80:
+        twin = text[Y0:Y1, X0:X1] > 0
+        cand = ((win < thr) | cv2.dilate(twin.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)).astype(np.uint8)
+        cand = cv2.morphologyEx(cand, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+        cn, clab, cst, _ = cv2.connectedComponentsWithStats(cand)
+        cy, cx = (ty0 + ty1) // 2 - Y0, (tx0 + tx1) // 2 - X0
+        # region holding most text pixels
+        ids, cnt = np.unique(clab[twin], return_counts=True)
+        ids, cnt = ids[ids > 0], cnt[ids > 0]
+        if ids.size == 0:
             continue
-        out_med = float(np.nanmedian(outside))
-        delta = out_med - bg_med
-        if bg_med <= 75 and bg_std <= 22 and dark_frac >= 0.55 and delta >= 18:
+        r = int(ids[np.argmax(cnt)])
+        bx, by, bw, bh, barea = cst[r]
+        # (B) outlined badge: a bright frame encloses the text, so the text-pixel bbox *is* the
+        # box edge. Look for solid dark fill inside it that survives a 13px erosion (strokes and
+        # drop shadows are <= ~10px wide on the 1080 grid; badge fill around glyphs is wider).
+        ix0, iy0, ix1, iy1 = tx0 - X0, ty0 - Y0, tx1 - X0, ty1 - Y0
+        inner = win[iy0:iy1, ix0:ix1]
+        dark_flat = ((inner < thr) & ~cv2.dilate(twin[iy0:iy1, ix0:ix1].astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)).astype(np.uint8)
+        ek = max(5, int(round(13 * k))) | 1
+        er = cv2.erode(dark_flat, np.ones((ek, ek), np.uint8))
+        er_frac = float(er.mean())
+        tin = twin[iy0:iy1, ix0:ix1]
+        bandw = max(2, int(round(5 * k)))
+        edge_cov = [
+            float(tin[:bandw].any(axis=0).mean()), float(tin[-bandw:].any(axis=0).mean()),
+            float(tin[:, :bandw].any(axis=1).mean()), float(tin[:, -bandw:].any(axis=1).mean()),
+        ]
+        framed = sum(c >= 0.75 for c in edge_cov) >= 3
+        big_enough = (tx1 - tx0) >= 60 * k and (ty1 - ty0) >= 30 * k
+        if framed and big_enough and er_frac >= 0.05 and dark_flat.sum() > 0:
+            fill = inner[dark_flat > 0]
+            if float(np.std(fill)) <= 26 and out_med - float(np.median(fill)) >= 12:
+                fsat = float(np.median(sat[Y0 + iy0:Y0 + iy1, X0 + ix0:X0 + ix1][dark_flat > 0]))
+                fval = float(np.median(val[Y0 + iy0:Y0 + iy1, X0 + ix0:X0 + ix1][dark_flat > 0]))
+                hits.append({"fill_sat": round(fsat, 1), "fill_v": round(fval, 1), "neutral_dark": bool(fval < 95),
+                    "bbox": [int(tx0), int(ty0), int(tx1 - tx0), int(ty1 - ty0)], "kind": "outlined_or_tight_box",
+                    "eroded_dark_frac": round(er_frac, 3), "frame_edge_cov": [round(c, 2) for c in edge_cov], "bg_median": round(float(np.median(fill)), 1),
+                    "bg_std": round(float(np.std(fill)), 2), "outside_median": round(out_med, 1),
+                })
+                continue
+        touches = bx <= 0 or by <= 0 or bx + bw >= (X1 - X0) or by + bh >= (Y1 - Y0)
+        if touches:
+            continue
+        m_l, m_t = (tx0 - X0) - bx, (ty0 - Y0) - by
+        m_r, m_b = (bx + bw) - (tx1 - X0), (by + bh) - (ty1 - Y0)
+        if min(m_l, m_t, m_r, m_b) < min_m:
+            continue
+        solid = barea / max(1, bw * bh)
+        reg = clab[by:by + bh, bx:bx + bw] == r
+        nontext = reg & ~twin[by:by + bh, bx:bx + bw] & (win[by:by + bh, bx:bx + bw] < thr)
+        if nontext.sum() < 60 * k * k:
+            continue
+        bg = win[by:by + bh, bx:bx + bw][nontext]
+        bg_med, bg_std = float(np.median(bg)), float(np.std(bg))
+        if solid >= 0.82 and bg_std <= 26 and (out_med - bg_med) >= 12:
+            fsat = float(np.median(sat[Y0:Y1, X0:X1][by:by + bh, bx:bx + bw][nontext]))
+            fval = float(np.median(val[Y0:Y1, X0:X1][by:by + bh, bx:bx + bw][nontext]))
             hits.append({
-                "bbox": [int(x0), int(y0), int(x1 - x0), int(y1 - y0)],
-                "bg_median": round(bg_med, 1),
-                "bg_std": round(bg_std, 2),
-                "dark_frac": round(dark_frac, 3),
-                "outside_median": round(out_med, 1),
-                "delta": round(delta, 1),
+                # "dark" = max-channel value < 95 (black / translucent-black plate). GGT's own tinted
+                # label tags (e.g. dark-red 'USSR', V~150) are reported as tinted, not failed.
+                "fill_sat": round(fsat, 1), "fill_v": round(fval, 1), "neutral_dark": bool(fval < 95),
+                "bbox": [int(X0 + bx), int(Y0 + by), int(bw), int(bh)], "kind": "filled_box",
+                "text_bbox": [int(tx0), int(ty0), int(tx1 - tx0), int(ty1 - ty0)],
+                "solidity": round(float(solid), 3), "margins_px": [int(m_l), int(m_t), int(m_r), int(m_b)],
+                "bg_median": round(bg_med, 1), "bg_std": round(bg_std, 2),
+                "outside_median": round(out_med, 1), "delta": round(out_med - bg_med, 1),
             })
     return hits
 
@@ -171,10 +233,13 @@ def measure_frame(im: Image.Image) -> dict:
     relief_lap_std = float(np.std(cv2.Laplacian(gray_map, cv2.CV_32F)))
     luma_med = float(np.median(v_ch[int(H * 0.12) : int(H * 0.66), :]))
 
-    boxes = detect_dark_text_boxes(bgr)
+    all_boxes = detect_dark_text_boxes(bgr)
+    boxes = [b for b in all_boxes if b.get("neutral_dark")]
     return {
         "filled_dark_text_boxes": len(boxes),
         "filled_dark_text_box_regions": boxes,
+        # tinted label plates (e.g. GGT's dark-red 'USSR' tag) are GGT-legit: reported, not failed
+        "tinted_label_boxes": len(all_boxes) - len(boxes),
         "ocean_frac": round(float(np.mean(ocean_m)), 4),
         "land_frac": round(float(np.mean(land_m)), 4),
         "ocean_rgb": [int(round(x)) for x in ocean_rgb] if ocean_rgb else None,

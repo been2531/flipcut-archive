@@ -285,6 +285,42 @@ def build_event_camera_plan(scene_spec: dict[str, Any], presets: dict[str, Any])
     return EventCameraPlan(segments=segments, duration_s=total_dur, easing_k=easing_k)
 
 
+GLIDE_ZOOM_PCT_S = 8.0   # same thresholds as extract_ggt_presets glide runs
+GLIDE_PAN_H_S = 0.05
+CUT_ZOOM_PCT_S = 400.0   # a single-sample jump this large is a cut, which ends a glide
+
+
+def glide_runs(zoom_rates: list[float], pan_rates: list[float], dt: float) -> list[float]:
+    """Durations of continuous camera moves (zoom >= 8 %/s or pan >= 0.05 H/s), split at cuts."""
+    runs, cur = [], 0.0
+    for z, pn in zip(zoom_rates, pan_rates):
+        if z >= CUT_ZOOM_PCT_S:
+            if cur > 0:
+                runs.append(round(cur, 2))
+            cur = 0.0
+            continue
+        if z >= GLIDE_ZOOM_PCT_S or pn >= GLIDE_PAN_H_S:
+            cur += dt
+        elif cur > 0:
+            runs.append(round(cur, 2))
+            cur = 0.0
+    if cur > 0:
+        runs.append(round(cur, 2))
+    return runs
+
+
+def check_glide_bound(glides: list[float], bounds: dict[str, Any]) -> tuple[str, str]:
+    """FAIL above max_single_glide_s (p90 of per-video longest glide), WARN above the median."""
+    longest = max(glides, default=0.0)
+    hard = bounds.get("max_single_glide_s")
+    soft = bounds.get("single_glide_s_warn")
+    if hard is not None and longest > float(hard) + 1e-6:
+        return "FAIL", f"longest_glide={longest:.2f}s > max_single_glide_s {hard}"
+    if soft is not None and longest > float(soft) + 1e-6:
+        return "WARN", f"longest_glide={longest:.2f}s > measured median longest {soft}s"
+    return "PASS", f"longest_glide={longest:.2f}s"
+
+
 def validate_plan(plan: EventCameraPlan, scene_spec: dict[str, Any], presets: dict[str, Any]) -> dict[str, Any]:
     bounds = presets["camera_policy"]["qc_bounds"]
     dt = 0.1
@@ -355,12 +391,22 @@ def validate_plan(plan: EventCameraPlan, scene_spec: dict[str, Any], presets: di
         violations.append(f"max_labels={max_labels} > {bounds['max_labels_on_screen']}")
     if top_violations:
         violations.append(f"top_14pct_violations={top_violations}")
+    glides = glide_runs(zoom_rates, pan_rates, dt)
+    glide_status, glide_detail = check_glide_bound(glides, bounds)
+    warnings = []
+    if glide_status == "FAIL":
+        violations.append(glide_detail)
+    elif glide_status == "WARN":
+        warnings.append(glide_detail)
 
     return {
         "passed": len(violations) == 0,
         "violations": violations,
+        "warnings": warnings,
         "metrics": {
             "duration_s": plan.duration_s,
+            "longest_glide_s": max(glides, default=0.0),
+            "glides_s": glides,
             "static_ratio": round(static_ratio, 4),
             "moving_frac": round(1.0 - static_ratio, 4),
             "holds_s": holds,

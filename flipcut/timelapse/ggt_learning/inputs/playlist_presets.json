@@ -1,0 +1,395 @@
+{
+ "schema": "flipcut.playlist_presets/1",
+ "updated": "2026-11-23",
+ "coordinate_order": "lon,lat",
+ "purpose": "3개 재생목록(biblical / historical_war / modern_geo)의 연대 레일·지도 베이스플레이트·그레이딩·국경/오버레이 스타일·유닛·오디오 매핑을 한 파일로 고정한다. 편별 JSON은 여기 값을 덮어쓰기만 한다.",
+ "common": {
+  "canvas": {"w": 1080, "h": 1920, "fps": 30, "aspect": "9:16"},
+  "safe_area": {"caption_zone_bottom_pct": 30, "title_zone_top_pct": 12, "side_margin_px": 54},
+  "duration": {"standard_s": 38, "range_s": [30, 75], "beats": [6, 7]},
+  "tts": {"voice": "en-US-BrianNeural", "rate": "+0%", "style": "documentary, measured", "word_boundary": true},
+  "captions": {"lines": 1, "font_px": 58, "kinetic": "word-by-word", "highlight": "per-word accent", "y_anchor_pct": 78},
+  "mix": {"target_lufs": -14.5, "bed_rel_db": -22.0, "bed_lift_db_in_gaps": 8.0, "sfx_peak_dbfs": -6.0,
+          "note": "modules.narrate.mix_voice의 BED_REL_DB=-22, TARGET_LUFS=-14.0 기준을 따르되 최종 마스터는 -14.5 LUFS로 맞춘다(기존 bible_audio/flag_audio 실측값)."},
+  "text_sources": {"caption_language": "en", "credit_line": "source attribution per playlist (아래 각 playlist.attribution)"},
+  "qc_gates": ["text_rect_overlap==0", "frame_escape==0", "arrow_label_contact==0",
+               "pin_label_collision==0", "territory_label_inside_polygon", "year_rail_monotonic",
+               "credit_present", "no_broadband_whoosh_above_-20dB_vs_voice"],
+  "data_root": "work/timelapse",
+  "bank_api": "geo_bank/bank.py"
+ },
+
+ "playlists": {
+
+  "biblical": {
+   "label": "Bible — five empires / places & journeys",
+   "ko": "성경·5대 제국 / 지명·경로",
+   "channel": "@globeflipx",
+   "series_examples": ["One city. Five empires. 1,500 years.", "Exodus route", "Paul's journeys", "Seven churches"],
+   "story_type": "old_empires",
+   "reference_impl": ["work/timelapse/bible_empires.py", "work/timelapse/civ_sheet.py", "work/timelapse/docu_sheet.py"],
+
+   "geo": {
+    "primary_borders": {"id": "cliopatria", "path": "data/cliopatria/cliopatria_polities_only_v021.geojson",
+                        "licence": "CC BY 4.0", "commercial_ok": true,
+                        "extracts": "data/bible/*.geojson (egypt_1400, israel_950, judah_900, assyria_722, babylon_586, persia_539, macedon_332, rome_100, rome_70)",
+                        "attribution": "Borders: Cliopatria v0.21 (Seshat) — CC BY 4.0"},
+    "places_and_routes": {"id": "openbible", "path": "geo_bank/bible/places.json + routes.json + tribes.json",
+                          "licence": "CC BY 4.0", "commercial_ok": true,
+                          "attribution": "Bible geocoding data: OpenBible.info (CC BY 4.0)",
+                          "counts": {"places": 176, "routes": 6, "tribes": 14}},
+    "coastline_modern": {"id": "natural_earth", "path": "data/ne_admin0/ne_* + flipcut-archive/ggt_template/data/ne_rings.json",
+                         "licence": "Public domain", "attribution": "Courtesy: Natural Earth"},
+    "base_rasters": {"S1": "data/bible_s1_z8.jpg (31.8–39.3E, top 36.6N)", "S2": "data/bible_s2_z7.jpg (25–49E, top 48N)",
+                     "MID": "data/bible_mid_z8.jpg (26.5–46.5E, z8)", "MED": "data/bible_med_z8.jpg"},
+    "coverage_limit": "Cliopatria는 연 단위 행이라 제국 교체기의 정확한 변경일이 없다. OpenBible 지명은 식별 후보가 여러 개인 경우가 있어 confidence<500은 렌더에서 제외한다."
+   },
+
+   "map_plate": {
+    "name": "warm_sand_teal_satellite (bible_empires.grade)",
+    "base": "NASA Blue Marble z8 crop (plate_crop) + land_mask",
+    "grading": {
+     "luminance_gamma": 0.80,
+     "unsharp_amount": 0.60, "unsharp_blur_px": 9,
+     "land_tint": {"r": [0.85, 0.140], "g": [0.80, 0.130], "b": [0.68, 0.100],
+                   "note": "warm sand — y = L*k + c, L은 0.8 감마 휘도"},
+     "sea_tint": {"r": [0.35, 0.090], "g": [0.55, 0.170], "b": [0.75, 0.250],
+                  "note": "deep teal — 육지와 채도 대비를 만들어 제국 채움색이 뜨게 한다"},
+     "vignette": {"amount": 0.12, "power": 2.2, "radius_x": 0.82, "clip": [0.78, 1.0]},
+     "grain_sigma": 0.004,
+     "daylight": "5500K 중립, 그림자 청색 없음"
+    },
+    "grading_alternatives": {
+     "docu_muted": {"impl": "docu_sheet.plate", "desaturation": 0.34, "relief_amount": 0.70, "relief_blur_px": 11,
+                    "relief_clip": [0.45, 1.95], "contrast": 1.16, "black_point": 0.455,
+                    "land_tint": [1.03, 1.00, 0.95], "sea_tint": [0.94, 0.99, 1.02],
+                    "water_slate_mix": 0.55, "water_floor": 0.040, "s_curve_mix": 0.34,
+                    "vignette": {"amount": 0.26, "radius": [1.55, 1.25], "start": 0.34, "power": 1.7, "clip": [0.55, 1.0]}},
+     "illustrated_sand": {"impl": "modules/basemap_style.paint_sand", "land_rgb": [211, 189, 143], "sea_rgb": [58, 108, 152],
+                          "relief": 0.30, "hillshade": 0.55, "dune_lip": 0.14, "tooth": 0.028, "vignette": 0.22, "grain": 0.075},
+     "parchment": {"impl": "modules/basemap_style.paint_parchment", "land_rgb": [157, 149, 115], "sea_rgb": [93, 125, 127]}
+    },
+    "overlays": {
+     "modern_borders": {"style": "dotted", "dash": [9, 7], "light_rgba": [238, 244, 250, 40], "dark_rgba": [0, 0, 0, 24],
+                        "dark_offset_px": 1.0, "width_px": 1.3, "alpha_pct": 15},
+     "coastline": {"style": "hairline", "rgba": [236, 232, 214, 92], "width_px": 0.9},
+     "territory": {"fill_alpha": 152, "relief_preserve": "multiply wash", "inner_edge_shade": true,
+                   "border": {"underline_2x": [8, 10, 14, 150], "hairline": [251, 244, 231, 235], "width_px": 1.8,
+                              "super_sample": 2, "smoothing": "Chaikin 2회"}},
+     "city_banner": {"style": "dark_slate pill", "bg_rgba": [18, 22, 28, 216], "faction_stripe_px": 6,
+                     "accent": "empire colour", "leader_line": true, "pointer": "triangle",
+                     "capital_mark": "star", "church_mark": "cross"},
+     "route_arrow": {"style": "tapered campaign vector", "tail_scale": 0.72, "head_scale": 2.05,
+                     "glow": {"colour": "#F0BF64", "alpha": 0.35, "blur_px": 8}, "chevrons": false,
+                     "dash_option": "점선 항로(해로)"},
+     "pin": {"style": "thin ring", "ring_rgba": [240, 191, 100, 235], "core_rgba": [251, 244, 231, 255],
+             "label_font": "Cinzel", "tracking": 0.19, "box": false},
+     "labels": {"state_name": {"font": "Cinzel Bold", "case": "upper", "tracking": 0.12, "colour": "#FBF4E7"},
+                "sea_name": {"font": "PlayfairDisplay Italic", "alpha": 0.62, "tracking": 0.22}},
+     "grain_overlay": {"opacity": 0.05, "scale": 1.0}
+    }
+   },
+
+   "rail": {
+    "start_year": -1500, "end_year": 100, "direction": "left_to_right", "scale": "linear",
+    "tick_step_years": 250, "ticks": [-1500, -1250, -1000, -750, -500, -250, 0, 100],
+    "label_format": "BC/AD (1500 BC … AD 100)", "suffix": {"bc": "BC", "ad": "AD"},
+    "style": {"height_px": 1, "rgba": [238, 232, 218, 150], "marker": "diamond", "marker_px": 7,
+              "active_year_font": "Montserrat 700", "active_year_px": 84},
+    "presets": [
+     {"id": "patriarchs", "range": [-2000, -1500], "stage": "S2"},
+     {"id": "exodus_conquest", "range": [-1450, -1200], "stage": "S1"},
+     {"id": "judges", "range": [-1200, -1050], "stage": "S1"},
+     {"id": "united_monarchy", "range": [-1050, -930], "stage": "S1"},
+     {"id": "divided_kingdom", "range": [-930, -586], "stage": "S1"},
+     {"id": "exile_return", "range": [-586, -400], "stage": "S2"},
+     {"id": "second_temple", "range": [-400, 70], "stage": "S2"},
+     {"id": "revelation", "range": [70, 100], "stage": "S1"}
+    ],
+    "stage_cameras": {"S1": {"lon0": 31.8, "lon1": 39.3, "top_lat": 36.6, "plate": "bible_s1_z8"},
+                      "S2": {"lon0": 25.0, "lon1": 49.0, "top_lat": 48.0, "plate": "bible_s2_z7"}}
+   },
+
+   "palette": {
+    "base": {"cream": "#FBF4E7", "ink": "#11141A", "ink_soft": "#2B3039", "shadow": "#030509", "gold": "#F0BF64"},
+    "empires": {"egypt": "#34847A", "israel": "#6C883A", "judah": "#BE8A38", "assyria": "#566270",
+                "babylon": "#384A88", "persia": "#683658", "rome": "#7A483E", "macedon": "#4E6A8A"},
+    "civ_accent_pairs": {"assyria": ["#56687C", "#98C2E8"], "babylon": ["#364A8C", "#7EAAF8"],
+                         "persia": ["#682E50", "#802E4E"], "rome": ["#70423A", "#AC5E4E"]},
+    "unit_accent": {"army": "#7A483E", "people": "#9A7A4A", "apostle": "#F0BF64", "merchant": "#8A6A3A"},
+    "treaty_or_modern_line": "#EEF4FA"
+   },
+
+   "units": {
+    "sprite_bank": "assets_docu/manifest.json (43종, era 태그)",
+    "era_map": {"ancient": ["unit_apostle_docu", "unit_prophet_docu", "unit_egypt_chariot_docu", "unit_assyria_docu",
+                            "unit_babylon_docu", "unit_persia_docu", "unit_macedon_docu", "unit_rome_legion_docu",
+                            "unit_exodus_docu", "unit_builders_docu", "unit_harvest_docu",
+                            "unit_camel_caravan_docu", "unit_galley_docu", "unit_merchant_ship_docu"]},
+    "silhouette_bank": {"module": "unit_sprites.py", "kinds": ["army", "people", "apostle_land", "apostle_sea",
+                                                              "merchant_land", "merchant_sea", "clash", "church", "kingdom"],
+                        "use_when": "다큐 톤(assets_docu)보다 실루엣이 또렷해야 하는 5제국 교체기"},
+    "anchor": [256, 488], "base": 0, "style": "pedestal-free documentary sprite",
+    "defaults": {"exodus": "unit_exodus_docu", "army": "unit_assyria_docu", "navy": "unit_galley_docu",
+                 "apostle": "unit_apostle_docu", "caravan": "unit_camel_caravan_docu", "church_pin": "church"}
+   },
+
+   "audio": {
+    "beds": {"default": "bib_temple_sub_60",
+             "patriarchs": "bib_desert_wind_16", "exodus": "bib_march_dust_96", "kingdom": "bib_lyre_dorian_72",
+             "exile": "bib_desert_wind_16", "gospels": "bib_lyre_dorian_72", "revelation": "bib_temple_sub_60"},
+    "sfx_map": {"arrival_year": ["bib_stone_stamp"], "scene_change": ["bib_scroll"],
+                "army_move": ["bib_stone_stamp", "bib_crowd"], "proclamation": ["bib_shofar"],
+                "crowd": ["bib_crowd"], "sea_crossing": ["bib_arrow"], "oasis": ["bib_water_drop"]},
+    "bed_rel_db": -22.0, "sfx_peak_dbfs": -6.0, "lufs_final": -14.5,
+    "narration": "en-US-BrianNeural, +0%, 4~7줄, 줄당 8~14단어"
+   },
+
+   "attribution": "Bible geocoding data: OpenBible.info (CC BY 4.0) · Borders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · AI voice"
+  },
+
+  "historical_war": {
+   "label": "Historical wars — territory timelapse",
+   "ko": "이후 과거 전쟁 — 영토 타임랩스",
+   "channel": "@globeflipx",
+   "series_examples": ["Poland 1795–1945", "Partitions", "Borders that vanished"],
+   "story_type": "military",
+   "reference_impl": ["work/timelapse/anim_flag.py", "work/timelapse/hist_poland.py", "work/timelapse/render_flag.py"],
+
+   "geo": {
+    "primary_borders": {"id": "cliopatria", "path": "geo_bank/historical_war/cliopatria_snapshots/<year>.geojson",
+                        "index": "geo_bank/historical_war/cliopatria_index.json",
+                        "licence": "CC BY 4.0", "commercial_ok": true,
+                        "attribution": "Borders: Cliopatria v0.21 (Seshat) — CC BY 4.0",
+                        "years_precut": [1886, 1900, 1914, 1918, 1920, 1939, 1945, 1960, 1989, 1994, 2019]},
+    "legacy_borders": {"id": "historical_basemaps", "path": "data/world_*.geojson", "licence": "GPL-3.0", "commercial_ok": true,
+                       "caution": "copyleft — 재배포 시 동일 라이선스 의무. Cliopatria로 대체 가능한 연도는 대체한다.",
+                       "years": "-1500..1994, 30개 키 연도"},
+    "reference_only": {"id": "cshapes", "path": "geo_bank/historical_war/cshapes_snapshots/<year>.geojson",
+                       "licence": "CC BY-NC-SA 4.0", "commercial_ok": false,
+                       "why": "1886~2019 de jure 국경의 정밀 비교용. 수익화 영상에는 넣지 않는다.",
+                       "policy": "렌더 금지 — QA/대조만"},
+    "openhistoricalmap": {"id": "ohm", "path": "data/ohm/rel_*.json", "licence": "CC0", "commercial_ok": true,
+                          "coverage": "폴란드 지역 수동 추출만. 전 지구 레이어 아님"},
+    "coastline_modern": {"id": "natural_earth", "licence": "Public domain"},
+    "coverage_limit": "Cliopatria는 연 단위 행이라 전쟁 중 점령지(예: 1939년 폴란드 분할)를 드라마틱하게 그리려면 편별 조약선·점령 오버레이를 따로 저작해야 한다. 전선(front line) 데이터는 보유하지 않았다."
+   },
+
+   "map_plate": {
+    "name": "cold_slate_tactical (modules/basemap_style.paint_mute + satellite_finish)",
+    "base": "NASA Blue Marble mercator crop, z7–z8 (국가 1~2개 프레이밍), 또는 국기채움 모드에서는 위성 릴리프를 영토 채움에 직접 굽는다",
+    "grading": {
+     "impl": "paint_mute(land_rgb=(46,48,50), sea_rgb=(26,32,38), sat=0.16, contrast=1.04, brightness=0.62, land_mix=0.42, sea_mix=0.48)",
+     "desaturation": 0.16,
+     "contrast": 1.04,
+     "brightness": 0.62,
+     "land_rgb": [46, 48, 50],
+     "sea_rgb": [26, 32, 38],
+     "land_mix": 0.42,
+     "sea_mix": 0.48,
+     "ocean_mask": "(b > r+10 && g > r+2) || (lum < 78 && b+8 >= r)",
+     "tone": "차가운 슬레이트 — 채움색(국기)만 채도가 살아 있게 남긴다",
+     "optional_warm_grain": {"amount": 0.02, "note": "지도 인쇄 느낌이 필요할 때만"}
+    },
+    "flag_fill_relief": {"impl": "anim_flag.flag_fill_relief", "multiply": 0.20, "dark_wash": 0.10, "blur_px": 6.0,
+                         "mapping": "shade=(blur-lo)/(hi-lo) 2~98 percentile, out = flag*(1-0.20*(1-shade))",
+                         "note": "영토 채움에 위성 릴리프를 20%만 굽는다(측정 레퍼런스 18~25% 범위)"},
+    "overlays": {
+     "borders": {"style": "solid national border", "rgba": [238, 244, 250, 40], "width_px": 1.3,
+                 "source": "Cliopatria snapshot year", "under_shadow": [0, 0, 0, 24]},
+     "treaty_line": {"style": "hand-drawn treaty line", "rgba": [226, 74, 60, 235], "width_px": 3,
+                     "dash": "none", "draw": "north→south 1.25 s", "use": "28 Sep 1939 등 조약선"},
+     "front_arrow": {"style": "wide tactical arrow", "fill_rgba": [226, 74, 60, 200], "outline": [12, 10, 10, 220],
+                     "tail_scale": 0.55, "head_scale": 2.6, "glow": {"alpha": 0.18, "blur_px": 6},
+                     "chevrons": true, "chevron_gap_px": 14},
+     "split_arrow": {"style": "two-front split", "fill_rgba": [226, 74, 60, 190], "second": [240, 191, 100, 190]},
+     "occupation_hatch": {"style": "diagonal hatch", "rgba": [226, 74, 60, 70], "spacing_px": 7, "angle_deg": 45},
+     "year_counter": {"style": "odometer roll", "font": "Montserrat 700", "px": 92, "colour": "#F2EFE6",
+                      "placement": "upper-left", "no_rolling_on_hold": true},
+     "state_label": {"font": "Montserrat 800", "case": "upper", "tracking": 0.10, "colour": "#F2EFE6",
+                     "placement": "pole of inaccessibility (territory visual centre)"},
+     "territory_gauge": {"style": "bottom bar", "track_px": 4, "fill": "#E24A3C", "label": "AREA GAIN/LOSS %"},
+     "grain_overlay": {"opacity": 0.03}
+    },
+    "color_warning": "적색(E24A3C)은 '상실/진군' 한 의미로만 쓴다. 같은 컷에 두 의미를 겹치지 않는다."
+   },
+
+   "rail": {
+    "start_year": 1795, "end_year": 2019, "direction": "left_to_right", "scale": "linear",
+    "tick_step_years": 50, "label_format": "YYYY", "label_font": "Montserrat 700",
+    "style": {"height_px": 2, "rgba": [242, 239, 230, 140], "marker": "tick", "active_year_px": 92},
+    "default_cut_years": [1795, 1918, 1939, 1945],
+    "presets": [
+     {"id": "partitions", "range": [1772, 1795], "source": "historical_basemaps world_1700/1800 + OHM"},
+     {"id": "congress_vienna", "range": [1815, 1885], "source": "historical_basemaps world_1815..1880"},
+     {"id": "imperial_peak", "range": [1886, 1914], "source": "cliopatria_snapshots"},
+     {"id": "ww1", "range": [1914, 1918], "source": "cliopatria_snapshots"},
+     {"id": "interwar", "range": [1918, 1939], "source": "cliopatria_snapshots"},
+     {"id": "ww2", "range": [1939, 1945], "source": "cliopatria_snapshots + 편별 조약선"},
+     {"id": "cold_war", "range": [1945, 1991], "source": "cliopatria_snapshots"},
+     {"id": "post_cold_war", "range": [1991, 2019], "source": "cliopatria_snapshots"}
+    ],
+    "coverage_note": "1886 이전은 Cliopatria 스냅샷이 없어 historical_basemaps/OHM을 쓴 뒤 1886부터 Cliopatria로 전환한다(전환 컷에서 선 스타일을 맞춘다)."
+   },
+
+   "palette": {
+    "base": {"cream": "#FCF7EE", "ink": "#0E0B09", "plate_land": "#2E3032", "plate_sea": "#1A2026"},
+    "accent": {"loss_advance": "#E24A3C", "ally_hold": "#F0BF64", "neutral_hold": "#9AA6B2", "year": "#F2EFE6"},
+    "flag_fill_base_rgb": {"prussia": [43, 48, 56], "russia": [40, 60, 96], "austria": [140, 60, 50],
+                           "germany": [58, 58, 60], "ussr": [96, 34, 34], "poland": [190, 60, 68]},
+    "note": "국기채움 모드는 국기 원색을 base_rgb로 두고 릴리프 20%를 굽는다. 도시·국가명은 크림 헤어라인 위에 얹는다."
+   },
+
+   "units": {
+    "sprite_bank": "assets_docu/manifest.json",
+    "era_map": {"medieval": ["unit_knights_docu", "unit_hussar_docu", "unit_caravel_docu"],
+                "earlymodern": ["unit_musketeer_line_docu", "unit_field_cannon_docu", "unit_man_of_war_docu"],
+                "worldwar": ["unit_ww1_infantry_docu", "unit_ww2_tank_docu", "unit_ww2_bomber_docu",
+                             "unit_battleship_ww2_docu", "unit_submarine_docu"],
+                "modern": ["unit_infantry_docu", "unit_armor_docu", "unit_artillery_mlrs_docu", "unit_fighter_docu"]},
+    "defaults": {"infantry": "unit_ww2_tank_docu", "armor": "unit_ww2_tank_docu", "navy": "unit_battleship_ww2_docu",
+                 "air": "unit_ww2_bomber_docu"},
+    "scale": "지도 1~2개국 프레이밍에서 유닛 높이 화면 6~9%"
+   },
+
+   "audio": {
+    "beds": {"default": "his_drum_78", "ww1": "his_drum_113", "ww2": "his_drum_113",
+             "cold_war": "his_ticks_8", "partitions": "his_steel_drone_16"},
+    "sfx_map": {"year_landing": ["his_thud"], "transition": ["his_fabric"], "battle": ["his_cannon"],
+                "clash": ["his_metal_clash"], "radio": ["his_radio_click"], "alert": ["his_alarm"]},
+    "bed_rel_db": -22.0, "sfx_peak_dbfs": -6.0, "lufs_final": -14.5,
+    "narration": "기본 없음(@histomex 규격: 내레이션 0, 초저역 드럼 + 비트 스냅). 내레이션이 필요한 변형만 Brian +0%.",
+    "beat_sync": {"crossfade_s": 0.15, "snap_tolerance_s": 0.15, "note": "실측 레퍼런스 평균 0.76~0.94초마다 0.15초 크로스디졸브"}
+   },
+
+   "attribution": "Borders: Cliopatria v0.21 (Seshat) CC BY 4.0 · Courtesy: Natural Earth · Satellite: NASA Blue Marble · AI voice (when narrated)"
+  },
+
+  "modern_geo": {
+   "label": "Modern geopolitics — chokepoints & conflict",
+   "ko": "현재 지정학 — 요충지·분쟁",
+   "channel": "@globeflipx",
+   "series_examples": ["Hormuz", "Red Sea reroute", "Taiwan Strait", "Black Sea"],
+   "story_type": "infrastructure",
+   "reference_impl": ["flipcut-archive/ggt_template/modules/basemap_style.py (satellite/satellite_finish)",
+                      "flipcut-archive/ggt_template/modules/network.py", "flipcut-archive/ggt_template/modules/flow.py"],
+
+   "geo": {
+    "chokepoints": {"id": "chokepoints", "path": "geo_bank/modern_geo/chokepoints.json",
+                    "licence": "Public domain (Natural Earth, U.S. EIA)", "commercial_ok": true,
+                    "count": 15, "attribution": "Courtesy: Natural Earth; U.S. Energy Information Administration"},
+    "routes": {"id": "shipping_routes", "path": "geo_bank/modern_geo/shipping_routes.json",
+               "licence": "Public domain", "commercial_ok": true, "count": 6},
+    "hotspots": {"id": "hotspots", "path": "geo_bank/modern_geo/hotspots.json",
+                 "licence": "Own work (boxes only)", "commercial_ok": true, "count": 12,
+                 "warning": "감시 범위 상자 — 통제 구역/전선 아님"},
+    "borders": {"id": "natural_earth", "path": "data/ne_admin0/ne_10m_admin_0_countries.shp",
+                "licence": "Public domain", "commercial_ok": true},
+    "flows": {"id": "eia", "path": "flipcut-archive/ggt_template/data/eia_chokepoints.json",
+              "licence": "Public domain (U.S. government work)", "commercial_ok": true,
+              "years": [2020, 2021, 2022, 2023, 2024, "1H25"]},
+    "coverage_limit": "실시간 AIS·전선·통제구역 없음. EIA는 월/연 집계. 해협 폭은 EIA가 밝힌 3곳(호르무즈·말라카·터키해협)만 값이 있고 나머지는 null이다."
+   },
+
+   "map_plate": {
+    "name": "dark_navy_briefing (satellite_finish + navy tint)",
+    "base": "NASA Blue Marble mercator crop z6–z9 (해협 단위는 z8~z9, 세계 지도는 z4~z5)",
+    "grading": {
+     "impl": "modules/basemap_style.satellite_finish + 아래 navy tint 단계",
+     "land_saturation": 0.86,
+     "land_brightness": 0.90,
+     "shelf": {"amount": 0.18, "sea_rgb": [26, 92, 112], "radius_px": "max(9, W*0.018)"},
+     "despeckle": {"rule": "land && b > r+14 && b > g+6", "mix_to_land_median": 0.75},
+     "navy_charcoal_tint": {"shadow_lift": [0.02, 0.03, 0.05], "land_mix": 0.24, "sea_mix": 0.34,
+                            "land_target_rgb": [24, 30, 40], "sea_target_rgb": [10, 18, 30],
+                            "note": "'다크 네이비/차콜 위성 브리핑' — 위성 질감은 남기고 밝기만 브리핑 톤으로 내린다"},
+     "contrast": 1.08,
+     "vignette": {"amount": 0.10, "power": 1.4},
+     "coast_ink": {"rgba": [240, 247, 243, 112], "width_px": 1.7, "echo_alpha": 0.15, "ink_mix": 0.66}
+    },
+    "overlays": {
+     "modern_borders": {"style": "solid hairline", "rgba": [214, 226, 238, 90], "width_px": 1.1,
+                        "source": "Natural Earth 10m admin-0", "no_dash": true},
+     "chokepoint_ring": {"style": "range ring", "rings": [1, 2], "radii_km": [250, 500],
+                         "rgba": [240, 191, 100, 150], "width_px": 1.2, "dash": [6, 6],
+                         "pulse": {"period_s": 2.4, "alpha_range": [0.25, 0.55]}},
+     "shipping_route": {"style": "tapered sea lane", "rgba": [86, 196, 214, 210], "width_px": 2.4,
+                        "glow": {"alpha": 0.22, "blur_px": 6}, "arrowheads": "at chokepoint crossings",
+                        "dash_when_alternative": [8, 6]},
+     "hotspot_box": {"style": "soft area wash", "fill_rgba": [226, 74, 60, 26], "edge_rgba": [226, 74, 60, 120],
+                     "edge_dash": [5, 5], "label": "corner tag, Cinzel 20px"},
+     "flow_gauge": {"style": "mb/d counter", "font": "Montserrat 700", "px": 64, "colour": "#F0BF64",
+                    "placement": "right of the chokepoint label"},
+     "city_banner": {"style": "outline pill (no dark box)", "border_rgba": [214, 226, 238, 180],
+                     "text": "#E8EEF4", "font": "Cinzel"},
+     "grain_overlay": {"opacity": 0.02}
+    }
+   },
+
+   "rail": {
+    "start_year": 2000, "end_year": "current_year", "direction": "left_to_right", "scale": "linear",
+    "tick_step_years": 5, "label_format": "YYYY", "default_window_years": 3,
+    "style": {"height_px": 2, "rgba": [232, 238, 244, 130], "marker": "tick", "active_year_px": 72},
+    "presets": [
+     {"id": "red_sea_crisis", "range": ["2023-11", "now"], "focus": "bab_el_mandeb + suez_canal", "flow_series": "bab_el_mandeb"},
+     {"id": "ukraine_war", "range": ["2022-02", "now"], "focus": "black_sea + ukraine_front", "flow_series": "turkish_straits"},
+     {"id": "taiwan_tension", "range": ["2020", "now"], "focus": "taiwan_strait", "flow_series": null},
+     {"id": "global_chokepoints", "mode": "static_map", "focus": "all chokepoints", "flow_series": "malacca"},
+     {"id": "energy_flows", "mode": "static_map", "focus": "gulf_to_suez / gulf_to_cape / gulf_to_east_asia", "flow_series": "hormuz"}
+    ],
+    "update_rule": "'now'는 렌더 시점. 연도 라벨은 자동 갱신하되 수치는 EIA 최신 발표 연도로 고정한다."
+   },
+
+   "palette": {
+    "base": {"navy": "#0A1220", "charcoal": "#181E28", "paper": "#E8EEF4", "muted": "#94A6B8"},
+    "accent": {"chokepoint": "#F0BF64", "route": "#56C4D6", "hotspot": "#E24A3C", "data": "#8AE2A0"},
+    "flow_gradient": ["#F0BF64", "#E2763C"],
+    "note": "어센트는 한 컷에 하나만. 해협=금, 항로=청록, 분쟁=적색."
+   },
+
+   "units": {
+    "sprite_bank": "assets_docu/manifest.json",
+    "era_map": {"modern": ["unit_infantry_docu", "unit_armor_docu", "unit_artillery_mlrs_docu", "unit_fighter_docu",
+                           "unit_helicopter_docu", "unit_carrier_docu", "unit_container_ship_docu",
+                           "unit_amphibious_landing_docu", "unit_missile_tel_docu", "unit_sam_battery_docu",
+                           "unit_fpv_drone_docu", "unit_flying_missile_docu", "unit_refugee_docu",
+                           "marker_radar_docu", "marker_bunker_base_docu"],
+                "future": ["unit_drone_docu", "unit_satellite_docu", "marker_spaceport_docu"]},
+    "defaults": {"ship": "unit_container_ship_docu", "warship": "unit_carrier_docu", "armor": "unit_armor_docu",
+                 "drone": "unit_fpv_drone_docu", "marker": "marker_radar_docu"},
+    "scale": "유닛 높이 화면 5~7% (지도 라벨보다 작게)"
+   },
+
+   "audio": {
+    "beds": {"default": "mod_omen_16", "route": "mod_engine_12", "data": "mod_data_ticks_8", "breaking": "mod_pulse_130"},
+    "sfx_map": {"chokepoint_reveal": ["mod_sonar"], "data_appear": ["mod_data_blip"],
+                "warning": ["mod_beep"], "stamp": ["mod_stamp_thud"], "military": ["mod_heli"],
+                "glitch_transition": ["mod_glitch"]},
+    "bed_rel_db": -22.0, "sfx_peak_dbfs": -6.0, "lufs_final": -14.5,
+    "narration": "en-US-BrianNeural, +0%, 5~7줄"
+   },
+
+   "attribution": "Courtesy: Natural Earth; U.S. Energy Information Administration · Satellite: NASA Blue Marble · AI voice"
+  }
+ },
+
+ "unit_era_bridge": {
+  "note": "assets_docu/manifest.json의 era 태그를 그대로 쓴다: ancient→biblical, medieval/earlymodern/worldwar→historical_war, modern/future→modern_geo.",
+  "eras": {"ancient": 14, "medieval": 3, "earlymodern": 3, "worldwar": 5, "modern": 15, "future": 3}
+ },
+
+ "licence_matrix": [
+  {"source": "OpenBible.info Bible Geocoding Data", "licence": "CC BY 4.0", "commercial_ok": true, "used_by": ["biblical"]},
+  {"source": "Cliopatria v0.21 (Seshat)", "licence": "CC BY 4.0", "commercial_ok": true, "used_by": ["biblical", "historical_war"]},
+  {"source": "Natural Earth 10m", "licence": "Public domain", "commercial_ok": true, "used_by": ["biblical", "historical_war", "modern_geo"]},
+  {"source": "NASA Blue Marble / GIBS", "licence": "Public domain", "commercial_ok": true, "used_by": ["biblical", "historical_war", "modern_geo"]},
+  {"source": "U.S. EIA chokepoints", "licence": "Public domain (U.S. gov work)", "commercial_ok": true, "used_by": ["modern_geo"]},
+  {"source": "OpenHistoricalMap", "licence": "CC0", "commercial_ok": true, "used_by": ["historical_war"]},
+  {"source": "historical-basemaps (aourednik)", "licence": "GPL-3.0", "commercial_ok": true,
+   "caution": "copyleft — 배포 파생물에 동일 라이선스", "used_by": ["historical_war"]},
+  {"source": "CShapes 2.0 (ETH)", "licence": "CC BY-NC-SA 4.0", "commercial_ok": false,
+   "caution": "비영리 전용 — 수익화 영상 금지, QA/대조만", "used_by": []},
+  {"source": "UBS Bible Routes (MARBLE)", "licence": "CC BY-SA 4.0", "commercial_ok": true,
+   "caution": "share-alike — 미사용. 경로는 OpenBible 지명을 이어 직접 저작", "used_by": []}
+ ]
+}

@@ -18,6 +18,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ggt_env as GE  # noqa: E402
+
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -42,9 +46,9 @@ CAPTION_CENTER_Y = int(round(H * 0.714))  # 1371px, matching GGT 71.4% H
 #   dark outline stroke median 2px (p25=1, p75=3) around "2,551 km"
 # Anton 90 → "5" cap 79px (4.11%H); Anton 70 → "5" cap 61px (3.18%H);
 # Inter 800 50 → "H" cap 37px (1.93%H); Inter 800 64 → "H" cap 47px (2.45%H).
-FONT_ANTON = "/usr/share/fonts/truetype/sand-box/google/Anton/Anton-Regular.ttf"
-FONT_INTER = "/usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf"
-FONT_DEJAVU_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+FONT_ANTON = GE.font_path("anton") or ""
+FONT_INTER = GE.font_path("inter") or ""
+FONT_DEJAVU_BOLD = GE.font_path("sans_bold") or ""
 YELLOW = (255, 201, 60, 255)       # #FFC93C GGT accent
 WHITE = (248, 250, 252, 255)
 STROKE_COL = (8, 12, 16, 255)
@@ -60,7 +64,7 @@ def load_font(size: int, bold: bool = True, family: str = "inter") -> ImageFont.
         except Exception:
             pass
         return font
-    fallback = FONT_DEJAVU_BOLD if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+    fallback = FONT_DEJAVU_BOLD if bold else (GE.font_path("sans") or "")
     if Path(fallback).is_file():
         return ImageFont.truetype(fallback, size)
     return ImageFont.load_default()
@@ -103,7 +107,7 @@ def synthesize_narration(lines: list[str], tmp_dir: Path, voice: str = "en-US-Br
             words = await _synth_line(txt, mp3, voice, rate)
             raw_dur = float(
                 subprocess.check_output(
-                    ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(mp3)],
+                    [GE.ffprobe(), "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(mp3)],
                     text=True,
                 ).strip()
             )
@@ -114,7 +118,7 @@ def synthesize_narration(lines: list[str], tmp_dir: Path, voice: str = "en-US-Br
                 t_trim0, t_trim1 = 0.0, raw_dur
             subprocess.run(
                 [
-                    "ffmpeg", "-y", "-nostdin", "-v", "error",
+                    GE.ffmpeg(), "-y", "-nostdin", "-v", "error",
                     "-ss", f"{t_trim0:.4f}", "-to", f"{t_trim1:.4f}",
                     "-i", str(mp3), "-ac", "1", "-ar", "48000", str(wav_trim),
                 ],
@@ -147,7 +151,7 @@ def build_audio_track(
     # Load each TTS line as 48kHz float32 PCM via ffmpeg
     for info, t0 in zip(line_infos, beat_starts):
         raw = subprocess.check_output(
-            ["ffmpeg", "-nostdin", "-v", "error", "-i", info["mp3"], "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
+            [GE.ffmpeg(), "-nostdin", "-v", "error", "-i", info["mp3"], "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
         )
         pcm = np.frombuffer(raw, dtype=np.float32)
         s0 = int(round(t0 * sr))
@@ -199,7 +203,7 @@ def build_audio_track(
     raw_wav = tmp_dir / "mix_f32.raw"
     mix.astype(np.float32).tofile(raw_wav)
     subprocess.run(
-        ["ffmpeg", "-y", "-nostdin", "-v", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", str(raw_wav),
+        [GE.ffmpeg(), "-y", "-nostdin", "-v", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", str(raw_wav),
          "-af", "loudnorm=I=-15.0:TP=-1.5:LRA=9", str(out_wav)],
         check=True,
     )
@@ -372,8 +376,8 @@ def smooth_catmull_rom(pts: list[tuple[float, float]], steps_per_seg: int = 16) 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out-mp4", type=Path, default=Path("/workspace/ggt_learning_test_output/suez_event_cam_test.mp4"))
-    ap.add_argument("--work-dir", type=Path, default=Path("/workspace/flipcut-work/tmp_render_test"))
+    ap.add_argument("--out-mp4", type=Path, default=GE.out_dir() / "suez_event_cam_test.mp4")
+    ap.add_argument("--work-dir", type=Path, default=GE.work_dir("flipcut_tmp_render_test"))
     args = ap.parse_args()
 
     args.out_mp4.parent.mkdir(parents=True, exist_ok=True)
@@ -578,7 +582,7 @@ def main():
     n_frames = int(round(total_dur * FPS))
     print(f"[5/5] Rendering {n_frames} frames ({W}x{H} @ {FPS}fps) -> {args.out_mp4} ...", flush=True)
     ff_cmd = [
-        "ffmpeg", "-y", "-nostdin", "-v", "error",
+        GE.ffmpeg(), "-y", "-nostdin", "-v", "error",
         "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
         "-i", str(audio_wav),
         "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",

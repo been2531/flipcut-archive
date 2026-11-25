@@ -20,7 +20,7 @@ def main():
     ap.add_argument("--mp4-dir", type=Path, required=True)
     ap.add_argument("--group", required=True)
     ap.add_argument("--sources", type=Path, default=None, help="optional JSON {id: {title, channel, views, url}}")
-    ap.add_argument("--tmp-dir", type=Path, default=Path("/workspace/flipcut-work/tmp_audio_ref"))
+    ap.add_argument("--tmp-dir", type=Path, default=E.GE.work_dir("flipcut_tmp_audio_ref"))
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
     args.tmp_dir.mkdir(parents=True, exist_ok=True)

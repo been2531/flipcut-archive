@@ -25,6 +25,10 @@ import time
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ggt_env as GE  # noqa: E402
+
 import cv2
 import numpy as np
 from scipy import signal as sg
@@ -34,9 +38,9 @@ KST = timezone(timedelta(hours=9))
 REPO_ROOT = Path(__file__).resolve().parents[3]
 META_168_DEFAULT = REPO_ROOT / "flipcut" / "research" / "ggt_recent_analysis" / "meta_all168_full.json"
 PRECISION_RAW_DEFAULT = REPO_ROOT / "flipcut" / "research" / "ggt_precision" / "raw"
-PLAYLIST_PRESETS_DEFAULT = REPO_ROOT / "flipcut" / "timelapse" / "playlist_presets.json"
-REFS_METRICS_DEFAULT = Path("/workspace/wt-merge/ggt_template/refs_metrics.json")
-REF_MP4_DIR_DEFAULT = Path("/workspace/research/ggt_refs")
+PLAYLIST_PRESETS_DEFAULT = Path(__file__).resolve().parent / "inputs" / "playlist_presets.json"  # snapshot (file removed from flipcut/timelapse)
+REFS_METRICS_DEFAULT = Path(__file__).resolve().parent / "inputs" / "refs_metrics_summary.json"
+REF_MP4_DIR_DEFAULT = GE.ref_dir() or Path("/workspace/research/ggt_refs")
 OUT_DEFAULT = Path(__file__).resolve().parent / "geoglobetales_presets.json"
 
 
@@ -146,7 +150,7 @@ def extract_audio_stats(mp4_path: Path, tmp_dir: Path) -> dict | None:
     pcm_path = tmp_dir / f"{mp4_path.stem}.pcm"
     try:
         cmd = [
-            "ffmpeg", "-y", "-nostdin", "-loglevel", "error",
+            GE.ffmpeg(), "-y", "-nostdin", "-loglevel", "error",
             "-i", str(mp4_path), "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", str(pcm_path)
         ]
         subprocess.run(cmd, check=True, timeout=45)
@@ -235,7 +239,7 @@ def rgb_to_hex(rgb: tuple[int, int, int]) -> str:
 def ffprobe_video(mp4_path: Path) -> tuple[int, int, float, float] | None:
     try:
         out = subprocess.check_output(
-            ["ffprobe", "-v", "error", "-select_streams", "v:0",
+            [GE.ffprobe(), "-v", "error", "-select_streams", "v:0",
              "-show_entries", "stream=width,height,r_frame_rate,duration",
              "-of", "json", str(mp4_path)],
             text=True, timeout=20,
@@ -254,7 +258,7 @@ def ffprobe_video(mp4_path: Path) -> tuple[int, int, float, float] | None:
 
 
 def decode_ffmpeg_frames(mp4_path: Path, w: int, h: int, fps_target: float, max_s: float | None = None) -> list[np.ndarray]:
-    cmd = ["ffmpeg", "-nostdin", "-v", "error", "-i", str(mp4_path)]
+    cmd = [GE.ffmpeg(), "-nostdin", "-v", "error", "-i", str(mp4_path)]
     if max_s is not None:
         cmd += ["-t", f"{max_s:.2f}"]
     cmd += ["-vf", f"fps={fps_target},scale={w}:{h}:flags=area", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"]
@@ -431,7 +435,13 @@ def extract_video_stats(mp4_path: Path) -> dict | None:
     # Holds: consecutive pairs where zoom_pct_s < 2.5 and pan_h_s < 0.025
     holds = []
     cur_h = 0.0
-    for r in valid_m:
+    # runs break at cuts / untracked frames (zoom None), so a hold never spans a cut
+    for r in motion_rows:
+        if r["zoom_pct_s"] is None:
+            if cur_h >= 0.4:
+                holds.append(cur_h)
+            cur_h = 0.0
+            continue
         if r["zoom_pct_s"] < 2.5 and r["pan_h_s"] < 0.025:
             cur_h += r["dt"]
         else:
@@ -445,8 +455,8 @@ def extract_video_stats(mp4_path: Path) -> dict | None:
     glides = []
     easing_ratios = []
     cur_g = []
-    for r in valid_m:
-        if r["zoom_pct_s"] >= 8.0 or r["pan_h_s"] >= 0.05:
+    for r in motion_rows + [{"zoom_pct_s": None}]:
+        if r["zoom_pct_s"] is not None and (r["zoom_pct_s"] >= 8.0 or r["pan_h_s"] >= 0.05):
             cur_g.append(r)
         else:
             if cur_g:
@@ -459,8 +469,6 @@ def extract_video_stats(mp4_path: Path) -> dict | None:
                     if sp2 > 0.5:
                         easing_ratios.append(float(sp1 / sp2))
                 cur_g = []
-    if cur_g:
-        glides.append(sum(x["dt"] for x in cur_g))
 
     moving_time = sum(r["dt"] for r in valid_m if (r["zoom_pct_s"] >= 2.5 or r["pan_h_s"] >= 0.025))
     tracked_time = sum(r["dt"] for r in valid_m) or 1.0
@@ -505,6 +513,8 @@ def extract_video_stats(mp4_path: Path) -> dict | None:
         "hold_max_s": round(float(max(holds)), 2) if holds else 0.0,
         "glide_count": len(glides),
         "glide_median_s": round(float(np.median(glides)), 2) if glides else 0.0,
+        "glide_max_s": round(float(max(glides)), 2) if glides else 0.0,
+        "glide_p90_s": round(float(np.percentile(glides, 90)), 2) if glides else 0.0,
         "easing_front_to_back_ratio": round(float(np.median(easing_ratios)), 3) if easing_ratios else None,
         "palette": {
             "ocean_hex": rgb_to_hex(ocean_med) if ocean_med else None,
@@ -588,6 +598,8 @@ def aggregate_video_group(rows: list[dict]) -> dict:
             "hold_median_s": gather(lambda r: r["video"]["hold_median_s"]),
             "hold_max_s": gather(lambda r: r["video"]["hold_max_s"]),
             "glide_median_s": gather(lambda r: r["video"]["glide_median_s"]),
+            "glide_p90_s": gather(lambda r: r["video"].get("glide_p90_s")),
+            "glide_max_s": gather(lambda r: r["video"].get("glide_max_s")),
             "easing_front_to_back_ratio": gather(lambda r: r["video"]["easing_front_to_back_ratio"]),
         },
         "palette": {
@@ -619,6 +631,13 @@ def aggregate_video_group(rows: list[dict]) -> dict:
     }
 
 
+def _rel(p: Path) -> str:
+    try:
+        return str(Path(p).resolve().relative_to(REPO_ROOT))
+    except ValueError:
+        return Path(p).name
+
+
 def build_camera_policy(agg_all: dict) -> dict:
     """Event-bound camera policy: presets give ONLY easing shape + QC bounds (from measured p10/p90)."""
     tc = agg_all["tempo_and_camera"]
@@ -637,6 +656,10 @@ def build_camera_policy(agg_all: dict) -> dict:
             "static_ratio_target": round(1.0 - mf["median"], 3),
             "static_ratio_bounds": [round(1.0 - mf["p90"], 3), round(1.0 - mf["p10"], 3)],
             "zoom_pct_s_p90_upper_bound": tc["zoom_pct_s_p90"]["p90"],
+            # longest single continuous camera move: per-video max glide, p90 across videos
+            "max_single_glide_s": (tc.get("glide_max_s") or {}).get("p90"),
+            "single_glide_s_warn": (tc.get("glide_max_s") or {}).get("median"),
+            "single_glide_s_p90_reference": (tc.get("glide_p90_s") or {}).get("median"),
             "pan_h_s_p90_upper_bound": round(tc["pan_h_s_p90"]["p90"], 4),
             "max_labels_on_screen": 4, "top_14pct_clear": True,
             "top_header_ink_upper_bound": round(float(agg_all["composition"]["top_header_ink_median"]["p90"]), 5),
@@ -655,6 +678,10 @@ def main():
     ap.add_argument("--tmp-dir", type=Path, default=REPO_ROOT.parent / "tmp_audio")
     ap.add_argument("--out", type=Path, default=OUT_DEFAULT)
     ap.add_argument("--max-videos", type=int, default=0, help="0 = process all matched local MP4s")
+    ap.add_argument("--from-measurements", type=Path, default=None,
+                    help="Skip MP4 measurement; re-aggregate from a per-video list or a presets JSON's per_video_measurements "
+                         "(deterministic: regenerates the committed geoglobetales_presets.json byte-for-byte)")
+    ap.add_argument("--with-timestamp", action="store_true", help="add generated_at/elapsed (breaks byte-exact reproducibility)")
     args = ap.parse_args()
 
     t_start = time.time()
@@ -675,10 +702,16 @@ def main():
             "thresholds": rm.get("thresholds"),
         }
 
+    if args.from_measurements:
+        src = json.loads(args.from_measurements.read_text(encoding="utf-8"))
+        per_video = src["per_video_measurements"] if isinstance(src, dict) else src
+        mp4s = []
+    else:
+        per_video = None
     # Find matched GGT MP4s
     mp4s = []
     seen_ids = set()
-    for d in [args.mp4_dir] + list(args.extra_mp4_dir):
+    for d in ([] if per_video is not None else [args.mp4_dir] + list(args.extra_mp4_dir)):
         if not d.exists():
             continue
         for m in sorted(d.rglob("*.mp4")):
@@ -692,7 +725,8 @@ def main():
     if args.max_videos > 0:
         mp4s = mp4s[: args.max_videos]
 
-    per_video = []
+    if per_video is None:
+        per_video = []
     for vid, mp4_path in mp4s:
         meta = by_id[vid]
         theme = classify_playlist_theme(meta.get("title", ""), meta.get("desc", ""))
@@ -814,15 +848,15 @@ def main():
 
     output = {
         "schema": "flipcut.geoglobetales_presets/1.0",
-        "generated_at_kst": datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S KST"),
+        **({"generated_at_kst": datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S KST")} if args.with_timestamp else {}),
         "generator": "flipcut/timelapse/ggt_learning/extract_ggt_presets.py",
-        "elapsed_s": round(time.time() - t_start, 2),
+        **({"elapsed_s": round(time.time() - t_start, 2)} if args.with_timestamp else {}),
         "sources": {
             "catalog_168": "flipcut/research/ggt_recent_analysis/meta_all168_full.json",
             "precision_raw_2": "flipcut/research/ggt_precision/raw/",
             "local_ref_mp4s_measured": len(per_video),
-            "refs_metrics_json": str(args.refs_metrics) if refs_metrics_summary else None,
-            "playlist_presets_json": "flipcut/timelapse/playlist_presets.json",
+            "refs_metrics_json": _rel(args.refs_metrics) if refs_metrics_summary else None,
+            "playlist_presets_json": _rel(args.playlist_presets),
         },
         "catalog_168_summary": catalog_summary,
         "precision_720p_2vid_summary": precision_summary,
@@ -835,7 +869,7 @@ def main():
     }
 
     args.out.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Wrote {args.out} ({len(per_video)} MP4s measured in {output['elapsed_s']}s)")
+    print(f"Wrote {args.out} ({len(per_video)} MP4s, {time.time() - t_start:.1f}s)")
 
 
 if __name__ == "__main__":
