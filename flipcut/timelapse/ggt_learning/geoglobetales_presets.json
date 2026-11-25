@@ -6485,5 +6485,38 @@
         "high_to_speech_ratio": 0.125
       }
     }
-  ]
+  ],
+  "camera_policy": {
+    "target_and_timing_binding": "event_bound_only",
+    "fixed_timers_or_fixed_coords_allowed": false,
+    "description": "Camera destinations and timing are NEVER fixed timers. They are computed dynamically from each scene's emphasized asset bbox/coordinates (territory polygon, advancing route/arrow tip, or key number label). Presets provide ONLY (a) easing curve shape and (b) QC bounds.",
+    "easing_curve_shape": {
+      "type": "exp_out",
+      "k": 0.75,
+      "measured_front_to_back_ratio_median": 1.1105,
+      "measured_front_to_back_ratio_p10_p90": [
+        0.7977,
+        1.6895
+      ]
+    },
+    "qc_bounds": {
+      "hold_min_s": 0.5,
+      "hold_readability_target_s": [
+        0.5,
+        1.0
+      ],
+      "hold_max_s": 2.5,
+      "hold_trigger": "key_number_or_label_only",
+      "static_ratio_target": 0.177,
+      "static_ratio_bounds": [
+        0.049,
+        0.399
+      ],
+      "zoom_pct_s_p90_upper_bound": 74.145,
+      "pan_h_s_p90_upper_bound": 0.3827,
+      "max_labels_on_screen": 4,
+      "top_14pct_clear": true,
+      "top_header_ink_upper_bound": 0.0071
+    }
+  }
 }

@@ -619,6 +619,31 @@ def aggregate_video_group(rows: list[dict]) -> dict:
     }
 
 
+def build_camera_policy(agg_all: dict) -> dict:
+    """Event-bound camera policy: presets give ONLY easing shape + QC bounds (from measured p10/p90)."""
+    tc = agg_all["tempo_and_camera"]
+    er = tc["easing_front_to_back_ratio"]
+    mf = tc["moving_frac"]
+    return {
+        "target_and_timing_binding": "event_bound_only",
+        "fixed_timers_or_fixed_coords_allowed": False,
+        "description": "Camera destinations and timing are NEVER fixed timers. They are computed dynamically from each scene's emphasized asset bbox/coordinates (territory polygon, advancing route/arrow tip, or key number label). Presets provide ONLY (a) easing curve shape and (b) QC bounds.",
+        "easing_curve_shape": {"type": "exp_out", "k": 0.75,
+                               "measured_front_to_back_ratio_median": er["median"],
+                               "measured_front_to_back_ratio_p10_p90": [er["p10"], er["p90"]]},
+        "qc_bounds": {
+            "hold_min_s": 0.5, "hold_readability_target_s": [0.5, 1.0], "hold_max_s": 2.5,
+            "hold_trigger": "key_number_or_label_only",
+            "static_ratio_target": round(1.0 - mf["median"], 3),
+            "static_ratio_bounds": [round(1.0 - mf["p90"], 3), round(1.0 - mf["p10"], 3)],
+            "zoom_pct_s_p90_upper_bound": tc["zoom_pct_s_p90"]["p90"],
+            "pan_h_s_p90_upper_bound": round(tc["pan_h_s_p90"]["p90"], 4),
+            "max_labels_on_screen": 4, "top_14pct_clear": True,
+            "top_header_ink_upper_bound": round(float(agg_all["composition"]["top_header_ink_median"]["p90"]), 5),
+        },
+    }
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--meta-168", type=Path, default=META_168_DEFAULT)
@@ -805,6 +830,7 @@ def main():
         "measured_mp4s_overall": agg_all,
         "playlists": playlists_out,
         "qc_thresholds": qc_thresholds,
+        "camera_policy": build_camera_policy(agg_all),
         "per_video_measurements": per_video,
     }
 
