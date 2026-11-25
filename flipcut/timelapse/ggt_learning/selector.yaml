@@ -1,0 +1,45 @@
+# Beat-type / script-tag → module selector.
+# Evidence: GGT 57 (scene_seg56 + pixel audit) and Coggnize 4.
+# Rule: more premium wins when it still fits the episode type; kept_ours always stay on.
+schema: flipcut.module_selector/1.0
+episode_default: modern_geo_route
+always:
+  - typography_stroke          # kept_ours
+  - typography_follow          # owner v6 lag fix
+  - typography_eased_hops      # owner jump fix
+  - vector_borders             # kept_ours
+  - zero_edge_smear            # kept_ours
+  - photoreal_asset_bank       # kept_ours
+  - speed_proportional_wakes   # kept_ours
+  - color_grade
+  - audio_sfx_on_cuts
+rules:
+  - when: {tag: modern_geo}
+    modules: [region_outline_glow, region_soft_wash]
+    evidence: "GGT oGrW_SVy-UI t=8,11 — names on land, pale wash, white hairline glow. Prefer GGT over Coggnize flag-fill for this episode."
+  - when: {tag: historical_war}
+    modules: [region_campaign_fill, region_mute_outside]
+    evidence: "GGT b-2lOYwi9q8 t=16,27,50; mute more common in war/identity than modern_geo."
+  - when: {tag: historical_identity}
+    modules: [region_flag_fill]
+    evidence: "Flag-fill is historical_war_identity_only in best_reference_examples."
+  - when: {tag: moving_asset}
+    modules: [asset_motion_easing, ident_hold, ident_tag]
+    evidence: "GGT RFJ motion + first-appearance tag 1.0-1.5s; ident hold 0.8-1.2s; speed cap at GGT p90."
+  - when: {tag: ident_asset}
+    modules: [ident_hold, ident_tag, ident_zoom]
+    evidence: "GGT RFJ t=13.5,26.4 camera zoom; no sprite scale-pop; short name tag on first seen only."
+  - when: {tag: explosion}
+    modules: [fx_explosion_no_shake]
+    evidence: "Coggnize LCH t=28.3-36: sequenced flash/smoke/ring, typography locked, no camera shake. Fits a strike beat."
+  - when: {tag: aircraft}
+    modules: [asset_tu95_motion]
+    evidence: "Coggnize LCH Tu-95: curved path, bank, scale-as-perspective, contact shadow. Use when the beat has aircraft."
+  - when: {tag: landmark, has_mesh: true}
+    modules: [landmark_3d]
+    evidence: "Coggnize DB7 3D village/statue. Only if a mesh exists for the place."
+  - when: {tag: person, licensed: true}
+    modules: [medallion]
+    evidence: "Coggnize Oww Hirohito octagon. Only if a licensed portrait exists for that person."
+# Red Sea modern_geo: no medallion (no licensed portrait), no 3D landmark mesh, no flag-fill.
+# Coggnize explosion-no-shake and mild Tu-95 easing (no bank on ships) are the premium modules that fit.

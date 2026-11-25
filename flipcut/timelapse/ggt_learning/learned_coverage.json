@@ -1,14 +1,14 @@
 {
   "schema": "flipcut.learned_coverage/1.0",
-  "n_ggt_audited": 19,
+  "n_ggt_audited": 57,
   "n_cog_audited": 4,
   "transitions": {
     "ggt_local": {
-      "cut": 141,
-      "whip_pan": 129,
-      "hold_or_glide": 83,
-      "flash": 36,
-      "dissolve": 31
+      "cut": 399,
+      "whip_pan": 385,
+      "hold_or_glide": 272,
+      "flash": 109,
+      "dissolve": 73
     },
     "coggnize": {
       "whip_pan": 9,
@@ -25,12 +25,12 @@
     "notes": "Authoritative GGT census is scene_seg56 (720p, higher temporal density): zoom_through 574, cut 418, dissolve 30, whip_pan 13. The 2 fps / 360px audit classifier over-calls whip_pan (typography and short pans); do not use it as the transition prior. Coggnize (visual): harder cuts and longer colour-fill holds, plus occasional whip-like moves (sBb t\u224812, t\u224816)."
   },
   "region": {
-    "red_fill_video_share_ggt": 0.421,
+    "red_fill_video_share_ggt": 0.386,
     "red_fill_video_share_cog": 0.75,
-    "mute_outside_video_share_ggt": 0.684,
-    "yellow_ring_video_share_ggt": 0.737,
-    "fill_appear_s_p50": 1.5,
-    "fill_appear_s_p90": 6.95,
+    "mute_outside_video_share_ggt": 0.649,
+    "yellow_ring_video_share_ggt": 0.754,
+    "fill_appear_s_p50": 1.0,
+    "fill_appear_s_p90": 5.1,
     "exemplars": {
       "red_fill": [
         {
@@ -46,9 +46,9 @@
           "channel": "ggt"
         },
         {
-          "id": "6yqQ2N7Yy1Q",
-          "t": 19.0,
-          "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/6yqQ2N7Yy1Q/6yqQ2N7Yy1Q_red_fill_t019.00.jpg",
+          "id": "2JFg1dLdufY",
+          "t": 49.0,
+          "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/2JFg1dLdufY/2JFg1dLdufY_red_fill_t049.00.jpg",
           "channel": "ggt"
         }
       ],
@@ -66,9 +66,9 @@
           "channel": "ggt"
         },
         {
-          "id": "6yqQ2N7Yy1Q",
-          "t": 55.5,
-          "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/6yqQ2N7Yy1Q/6yqQ2N7Yy1Q_green_fill_t055.50.jpg",
+          "id": "1uNHTEsV5ww",
+          "t": 63.0,
+          "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/1uNHTEsV5ww/1uNHTEsV5ww_green_fill_t063.00.jpg",
           "channel": "ggt"
         }
       ],
@@ -86,9 +86,9 @@
           "channel": "ggt"
         },
         {
-          "id": "6yqQ2N7Yy1Q",
-          "t": 23.5,
-          "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/6yqQ2N7Yy1Q/6yqQ2N7Yy1Q_yellow_ring_t023.50.jpg",
+          "id": "1uNHTEsV5ww",
+          "t": 63.5,
+          "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/1uNHTEsV5ww/1uNHTEsV5ww_yellow_ring_t063.50.jpg",
           "channel": "ggt"
         }
       ],
@@ -106,40 +106,34 @@
           "channel": "ggt"
         },
         {
-          "id": "6yqQ2N7Yy1Q",
-          "t": 54.5,
-          "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/6yqQ2N7Yy1Q/6yqQ2N7Yy1Q_mute_t054.50.jpg",
+          "id": "1uNHTEsV5ww",
+          "t": 68.0,
+          "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/1uNHTEsV5ww/1uNHTEsV5ww_mute_t068.00.jpg",
           "channel": "ggt"
         }
       ]
     },
-    "fill_appear_s_p50_short": 1.0,
-    "fill_appear_s_p90_short": 2.0,
-    "fill_appear_s_note": "Raw appear_s p50/p90 include already-on fills (p90=6.95). Restricting to rising edges <=2s: p50=1.0 p90=2.0 (n=161/258). Use 0.3-0.8s ease-in or a cut-synced appear; do not stretch fills over several seconds."
+    "fill_appear_s_note": "Use 0.4-0.8s ease-in or a cut-synced appear (token region.appear_s=0.55). Raw appear_s p90 includes already-on fills and should not be used as a fade length."
   },
   "typography_motion": {
-    "dwell_s_p50": 1.5,
+    "dwell_s_p50": 0.5,
     "count_spike_video_share": 1.0,
-    "notes": "Authoritative label hold is scene_seg56 big_label_held_s (p50=1.5s, p90=4.5s). The 2 fps audit underestimates dwell because label-count jitter at low res looks like a change. Appear/exit is typically cut-synced or a fade <=0.25s, not a slide-on.",
-    "big_label_held_s_p50_scene_seg56": 1.5,
-    "big_label_held_s_p90_scene_seg56": 4.5,
-    "dwell_s_p50_2fps_audit": 0.5
+    "notes": "GGT label counts usually hold ~1-2s; sudden count spikes are cuts, not eased in-shot morphs. Appear/exit is typically a hard cut or a short fade under 0.3s, not a slide."
   },
   "audio": {
-    "silence_frac_p50": 0.3,
-    "speech_frac_p50": 0.405,
-    "music_frac_p50": 0.262,
-    "sfx_events_per_10s_p50": 10.71,
-    "sfx_events_per_10s_p90": 11.942,
-    "notes": "speech/music/silence fractions are usable as a coarse mix prior. sfx_events_per_10s from spectral flux over-counts (~10/10s); do not use it as a sting budget. Policy: align SFX to cuts and impact frames, duck under narration, keep a continuous bed."
+    "silence_frac_p50": 0.289,
+    "speech_frac_p50": 0.426,
+    "music_frac_p50": 0.258,
+    "sfx_events_per_10s_p50": 10.77,
+    "sfx_events_per_10s_p90": 12.0
   },
   "color": {
-    "temp_br_p50": 4.67,
-    "neon_p90_median": 0.026
+    "temp_br_p50": 8.49,
+    "neon_p90_median": 0.014
   },
   "fx": {
-    "flash_video_share": 0.783,
-    "fire_video_share": 1.0,
+    "flash_video_share": 0.82,
+    "fire_video_share": 0.951,
     "exemplars_fire": [
       {
         "id": "-VWk5IDn3CA",
@@ -154,9 +148,9 @@
         "channel": "ggt"
       },
       {
-        "id": "6yqQ2N7Yy1Q",
-        "t": 54.0,
-        "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/6yqQ2N7Yy1Q/6yqQ2N7Yy1Q_fire_t054.00.jpg",
+        "id": "1uNHTEsV5ww",
+        "t": 36.0,
+        "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/1uNHTEsV5ww/1uNHTEsV5ww_fire_t036.00.jpg",
         "channel": "ggt"
       }
     ],
@@ -174,16 +168,15 @@
         "channel": "ggt"
       },
       {
-        "id": "DB7JrTfqbpE",
-        "t": 6.0,
-        "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/DB7JrTfqbpE/DB7JrTfqbpE_flash_t006.00.jpg",
-        "channel": "coggnize"
+        "id": "2JFg1dLdufY",
+        "t": 39.5,
+        "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/2JFg1dLdufY/2JFg1dLdufY_flash_t039.50.jpg",
+        "channel": "ggt"
       }
-    ],
-    "notes": "fire_video_share=1.0 is an upper bound \u2014 typography gold and land wash trip the fire cue. Use visual exemplars (Tsar Bomba LCH t=28.5, Nagasaki Oww t=11.0, GGT war flashes) and scene_seg56 flash flags."
+    ]
   },
   "arrows": {
-    "video_share": 0.391,
+    "video_share": 0.377,
     "exemplars": [
       {
         "id": "-VWk5IDn3CA",
@@ -198,166 +191,36 @@
         "channel": "ggt"
       },
       {
-        "id": "6yqQ2N7Yy1Q",
-        "t": 53.5,
-        "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/6yqQ2N7Yy1Q/6yqQ2N7Yy1Q_arrows_t053.50.jpg",
+        "id": "1uNHTEsV5ww",
+        "t": 91.5,
+        "path": "/workspace/ggt_learning_test_output/coverage_audit/exemplars/1uNHTEsV5ww/1uNHTEsV5ww_arrows_t091.50.jpg",
         "channel": "ggt"
       }
     ]
   },
   "n_ggt_catalog": 57,
-  "missing_ggt_mp4s": [
-    {
-      "id": "ulmKClgP85g",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "f3DnZlduEoE",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "p5DfhG_DKSk",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "kBR3Wi-fmns",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "yCNSI_EUDow",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "t1DECN9zS_8",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "XpYfmHoPEAs",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "TIP_4hrzLTk",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "yIZtQa92Bj4",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "TW4eVecRL7g",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "OOlrZEXV_rk",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "SIaTAcRvZnE",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "cvZls9tcCTI",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "uQLT5aDBjIA",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "HA1hs67ThXc",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "xtxTJJBtuww",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "PPe8yNfztYc",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "xTbZNJCLHQw",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "KxT7OmBSSi8",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "b4LUewGSPJQ",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "xAiHu447QUg",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "2JFg1dLdufY",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "RZMD4jQBvcQ",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "T2muEW1Jn3M",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "J_sNJjrN4J4",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "E6J3Etw2QFw",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "mFkqE5kq3I8",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "AnGkY-XiFJQ",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "mlZ-kqdqCC4",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "4UXbd7uvICo",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "D0AWufa4iv4",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "_QU75do-9OE",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "1uNHTEsV5ww",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "ZwZo-3ZLbA4",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "SWrqUDbg-vA",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "v2SCcxmWckI",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "fkAESEp1ZiA",
-      "reason": "mp4_not_on_disk"
-    },
-    {
-      "id": "E5nHHuJ1LXc",
-      "reason": "mp4_not_on_disk"
-    }
-  ]
+  "missing_ggt_mp4s": [],
+  "motion": {
+    "asset_speed_px_s_p90": 220.0,
+    "source": "RFJhzBwVFSs residual optical flow after camera-pan compensation, 4 fps, scaled to 1080. Median of per-frame p99 \u2248 207 px/s; cap rounded to 220. p90-of-field-p90 \u2248 371 includes cuts \u2014 not used as the cruise cap.",
+    "ident_hold_s": 1.0,
+    "ident_hold_s_bounds": [
+      0.8,
+      1.2
+    ],
+    "ident_speed_max_px_s": 28.0,
+    "easing": "exp_out",
+    "easing_k": 0.75
+  },
+  "coverage_after_reinforcement": {
+    "score": 0.84,
+    "learned": 31,
+    "partial": 10,
+    "unlearned": 2,
+    "unlearned_items": [
+      "asset.medallion",
+      "asset.landmark_3d"
+    ],
+    "why_unlearned": "Selector is ready, but Red Sea has no licensed portrait and no 3D landmark mesh. Do not invent them."
+  }
 }

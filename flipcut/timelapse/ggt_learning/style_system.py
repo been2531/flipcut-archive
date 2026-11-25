@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""Single style-token bag for every map, asset, FX, and typography module.
+
+Modules must read only these tokens (plus the current frame's camera / asset
+transform). Per-beat hex colours, speeds, or easing constants are not allowed
+in renderers. Values come from presets, rules.yaml, learned_coverage.json,
+kept_ours, and Coggnize premium candidates (applied only when the selector
+says they fit).
+"""
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+
+import yaml
+
+HERE = Path(__file__).resolve().parent
+
+
+def exp_out(u: float, k: float = 0.75) -> float:
+    u = max(0.0, min(1.0, float(u)))
+    return 1.0 - math.exp(-k * 4.0 * u) / (1.0 - math.exp(-k * 4.0) or 1e-9) if k else u
+
+
+def ease_in_out(u: float) -> float:
+    u = max(0.0, min(1.0, float(u)))
+    return 0.5 * (1.0 - math.cos(math.pi * u))
+
+
+def _load_json(path: Path) -> dict:
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
+def _load_yaml(path: Path) -> dict:
+    return yaml.safe_load(path.read_text()) if path.exists() else {}
+
+
+def load(root: Path | None = None) -> dict:
+    """Build the token dict. Safe to call once per render."""
+    root = Path(root) if root else HERE
+    presets = _load_json(root / "geoglobetales_presets.json")
+    rules = _load_yaml(root / "rules.yaml") or {}
+    learned = _load_json(root / "learned_coverage.json")
+    refs = _load_json(root / "best_reference_examples.json")
+    cog = _load_json(root / "coggnize_premium_candidates.json")
+    cam = (presets.get("camera_policy") or {})
+    qc = (presets.get("qc_thresholds") or {})
+    typ_rules = (rules.get("typography") or rules.get("qc_thresholds") or {})
+    # typography shadow used by render_event_test
+    tokens = {
+        "schema": "flipcut.style_system/1.0",
+        "episode_type": "modern_geo_route",
+        "kept_ours": (refs.get("kept_ours") or {}).get("items") or {},
+        "typography": {
+            "min_dwell_s": float((rules.get("qc_thresholds") or {}).get("min_label_dwell_s")
+                                 or typ_rules.get("min_label_dwell_s") or 1.0),
+            "max_labels": int((cam.get("qc_bounds") or {}).get("max_labels_on_screen") or 4),
+            "shadow_offset": (2, 3),
+            "stroke_px_label": 2,
+            "stroke_px_number": 3,
+            "appear_fade_s": 0.20,          # GGT: cut-sync or fade <=0.25s, no slide-on
+            "exit_fade_s": 0.20,
+            "collision_hop_s": 0.35,        # eased reposition; exp_out
+            "collision_hysteresis_px": 10.0,
+            "follow_offset_p95_max_px": 2.0,
+            "jerk_fail_px_s3": 18000.0,     # camera-compensated bbox jerk @1080
+        },
+        "motion": {
+            "easing": "exp_out",
+            "easing_k": float((cam.get("easing_curve_shape") or {}).get("k") or 0.75),
+            "ident_hold_s": 1.0,            # inside 0.8-1.2 GGT ident window
+            "ident_hold_s_bounds": [0.8, 1.2],
+            "ident_crawl_frac": 0.07,       # fraction of the path during the hold
+            "ident_speed_max_px_s": 28.0,   # almost-stopped during ident
+            # Placeholder until RFJ / corpus residual is folded in; load() overwrites
+            # from learned_coverage if present.
+            "asset_speed_px_s_p90": float(
+                ((learned.get("motion") or {}).get("asset_speed_px_s_p90")) or 220.0
+            ),
+            "enter_exit_easing": "exp_out",
+            "scale_as_perspective": True,   # Coggnize Tu-95 language, mild on ships
+            "contact_shadow": True,
+            "no_sprite_scale_pop": True,
+            "no_teleport": True,
+        },
+        "camera": {
+            "hold_min_s": float((cam.get("qc_bounds") or {}).get("hold_min_s") or 0.5),
+            "zoom_pct_s_p90": float((cam.get("qc_bounds") or {}).get("zoom_pct_s_p90_upper_bound") or 73.5),
+            "pan_h_s_p90": float((cam.get("qc_bounds") or {}).get("pan_h_s_p90_upper_bound") or 0.376),
+            "ident_zoom_s": 1.0,
+            "ident_zoom_factor": 1.18,
+            "no_shake_on_fx": True,         # Coggnize Tsar / GGT typography stay locked
+        },
+        "region": {
+            "default_border_px": 3.0,
+            "emphasis_stroke_mult": 2.4,
+            "glow_color": (248, 244, 230, 200),   # GGT white/cream, not Coggnize gold
+            "glow_width_px": 7.0,
+            "wash_color_bgr": (162, 134, 56),     # pale cream-orange (modern_geo)
+            "wash_alpha": 0.22,
+            "inner_wash_alpha": 0.32,
+            "appear_s": 0.55,                     # 0.4-0.8 measured window
+            "appear_s_bounds": [0.4, 0.8],
+            "mute_dv": -12,                       # historical_war only
+            "flag_fill": False,                   # modern_geo: omit
+        },
+        "color": {
+            "grade_temp_br": float((learned.get("color") or {}).get("temp_br_p50") or 4.7),
+            "grade_sat_scale": 1.0,
+            "grade_contrast": 1.0,
+            "shadow_dir": (2, 3),                 # above-front / south contact
+            "no_neon": True,
+            "neon_frac_fail": 0.012,
+            "tone_delta_v_fail": 42.0,
+            "tone_delta_s_fail": 55.0,
+        },
+        "fx": {
+            "explosion_shake": False,
+            "flash_s": 0.35,
+            "smoke_s": 1.8,
+            "lock_typography_during_flash": True,
+        },
+        "audio": {
+            "sfx_on_cuts_and_impacts": True,
+            "music_duck_db": -8.0,
+            "align_whoosh_to_beat_cut": True,
+        },
+        "premium": {
+            "apply_coggnize": False,              # default; selector may flip per module
+            "medallion_requires_licensed_person": True,
+            "landmark_3d_requires_mesh": True,
+        },
+        "sources": {
+            "learned_coverage": str(root / "learned_coverage.json"),
+            "presets": str(root / "geoglobetales_presets.json"),
+        },
+    }
+    return tokens
+
+
+def get(tokens: dict, dotted: str, default=None):
+    cur: object = tokens
+    for part in dotted.split("."):
+        if not isinstance(cur, dict) or part not in cur:
+            return default
+        cur = cur[part]
+    return cur

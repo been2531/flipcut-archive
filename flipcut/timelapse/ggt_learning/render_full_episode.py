@@ -37,6 +37,9 @@ import vector_borders as VB  # noqa: E402
 import render_event_test as R  # noqa: E402
 import docu_bank as DB  # noqa: E402
 import label_layout as LL  # noqa: E402
+import style_system as SS  # noqa: E402
+import selector as SEL  # noqa: E402
+import modules as MOD  # noqa: E402
 
 W, H, FPS = R.W, R.H, R.FPS
 YELLOW, WHITE, RED = R.YELLOW, R.WHITE, (228, 68, 52, 245)
@@ -85,6 +88,25 @@ LINES = [
 GAPS = [0.30, 0.28, 0.30, 0.28, 0.28, 0.30, 0.28, 0.30, 0.28, 0.30, 0.28, 0.30, 0.28, 0.32, 0.40]
 ORDER = ["b01_hook", "b02_route", "b03_record", "b03b_share", "b04_houthis", "b05_attacks", "b05b_galaxy", "b06_30km",
          "b07_pullout_lines", "b08_cape", "b09_detour", "b09b_rates", "b10_collapse", "b11_egypt", "b12_ending"]
+
+# Selector tags / countries — modules are chosen from selector.yaml, not from ad-hoc if/else colours.
+BEAT_META = {
+    "b01_hook":          {"tags": ["modern_geo", "hook"], "countries": []},
+    "b02_route":         {"tags": ["modern_geo", "modern_geo_route", "moving_asset", "ident_asset"], "countries": []},
+    "b03_record":        {"tags": ["modern_geo", "modern_geo_route"], "countries": []},
+    "b03b_share":        {"tags": ["modern_geo", "modern_geo_route"], "countries": []},
+    "b04_houthis":       {"tags": ["modern_geo", "territory_focus"], "countries": ["Yemen"]},
+    "b05_attacks":       {"tags": ["modern_geo", "explosion", "moving_asset", "ident_asset"], "countries": ["Yemen"]},
+    "b05b_galaxy":       {"tags": ["modern_geo", "ident_asset", "moving_asset"], "countries": ["Yemen"]},
+    "b06_30km":          {"tags": ["modern_geo", "territory_focus"], "countries": ["Yemen", "Djibouti"]},
+    "b07_pullout_lines": {"tags": ["modern_geo", "modern_geo_route"], "countries": []},
+    "b08_cape":          {"tags": ["modern_geo", "modern_geo_route", "moving_asset"], "countries": []},
+    "b09_detour":        {"tags": ["modern_geo"], "countries": []},
+    "b09b_rates":        {"tags": ["modern_geo"], "countries": []},
+    "b10_collapse":      {"tags": ["modern_geo"], "countries": []},
+    "b11_egypt":         {"tags": ["modern_geo", "territory_focus"], "countries": ["Egypt"]},
+    "b12_ending":        {"tags": ["modern_geo"], "countries": []},
+}
 GALAXY = (42.2, 15.0)
 
 
@@ -520,7 +542,7 @@ def ease(u):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--plates-dir", type=Path, default=GE.work_dir("flipcut_full_ep") / "dem_plate_v2")
-    ap.add_argument("--out-mp4", type=Path, default=GE.out_dir() / "full_redsea_bab_el_mandeb_v6.mp4")
+    ap.add_argument("--out-mp4", type=Path, default=GE.out_dir() / "full_redsea_bab_el_mandeb_v7.mp4")
     ap.add_argument("--work-dir", type=Path, default=GE.work_dir("flipcut_full_ep"))
     ap.add_argument("--dry-run", action="store_true", help="narration + camera/border QC only, no frames")
     ap.add_argument("--voice", default="en-US-BrianNeural")
@@ -621,11 +643,23 @@ def main():
         gj_path = args.plates_dir / gj_path.name
     gj = json.loads(gj_path.read_text())
     yemen = load_country(gj, "Yemen")
+    yemen_rings = [r for g in yemen for r in rings_of(g)]
     houthi = [g.intersection(HOUTHI_ZONE) for g in yemen]
     houthi_rings = [r for g in houthi for r in rings_of(g)]
     egypt = load_country(gj, "Egypt")
-    stack.add_tint("houthi", houthi_rings, (44, 52, 188), 0.36, feather_px=18)
-    stack.add_tint("egypt", [r for g in egypt for r in rings_of(g)], (56, 134, 162), 0.28, feather_px=14)
+    egypt_rings = [r for g in egypt for r in rings_of(g)]
+    tokens = SS.load()
+    sel_table = SEL.load()
+    wash_bgr = tuple(tokens["region"]["wash_color_bgr"])
+    stack.add_tint("yemen", yemen_rings, wash_bgr, float(tokens["region"]["wash_alpha"]), feather_px=16)
+    stack.add_tint("houthi", houthi_rings, (44, 52, 188), float(tokens["region"]["inner_wash_alpha"]), feather_px=18)
+    stack.add_tint("egypt", egypt_rings, (56, 134, 162), float(tokens["region"]["wash_alpha"]) + 0.06, feather_px=14)
+    country_rings = {"Yemen": yemen_rings, "Egypt": egypt_rings}
+    label_smoother = MOD.LabelSmoother(tokens)
+    motion_traces: list[dict] = []
+    last_asset_xy: dict[str, tuple[float, float]] = {}
+    yemen_t0 = None
+    egypt_t0 = None
 
     sprites = load_ship_sprites()
     ocean_tile = cv2.imread(str(ASSETS_DIR / "ocean_photo_seamless.jpg"))
@@ -667,12 +701,21 @@ def main():
         bi = beat_at(tt)
         bid = ORDER[bi]
         I = ORDER.index
+        meta = BEAT_META.get(bid, {"tags": ["modern_geo"], "countries": []})
+        mods = SEL.select(sel_table, meta["tags"], flags={"has_mesh": False, "licensed": False})
+        # region wash/glow start times (first frame the module is selected)
+        if SEL.has(mods, "region_soft_wash") and "Yemen" in meta["countries"]:
+            if yemen_t0 is None:
+                yemen_t0 = tt
+        if SEL.has(mods, "region_soft_wash") and "Egypt" in meta["countries"]:
+            if egypt_t0 is None:
+                egypt_t0 = tt
         tint, tw = None, 0.0
-        if I("b04_houthis") <= bi <= I("b06_30km"):
-            tint = "houthi"
-            tw = ease((tt - (bs[bi] + (be[bi] - bs[bi]) * 0.5)) / 0.6) if bid == "b04_houthis" else 1.0
-        elif bid == "b11_egypt":
-            tint, tw = "egypt", ease((tt - bs[bi]) / 0.6)
+        if SEL.has(mods, "region_soft_wash"):
+            if "Yemen" in meta["countries"] and yemen_t0 is not None:
+                tint, tw = "yemen", MOD.region_weight(tt, yemen_t0, tokens)
+            elif "Egypt" in meta["countries"] and egypt_t0 is not None:
+                tint, tw = "egypt", MOD.region_weight(tt, egypt_t0, tokens)
 
         frame, _ = stack.render(lon, lat, span, tint, tw)
         if ocean_tile is not None:
@@ -695,28 +738,31 @@ def main():
         def shown(k):
             return num_t.get(k) is not None and tt >= num_t[k]
 
-        pending: list[tuple] = []
+        pending_req: list[dict] = []
         asset_boxes: list[tuple[int, int, int, int]] = []
 
-        def queue_place(x, y, txt, dx=0, dy=0, kind="place", font=None):
+        def queue_place(x, y, txt, dx=0, dy=0, kind="place", font=None, follow=False, rid=None):
             font = font or f_lbl
-            tw, th = LL.text_size(txt, font)
-            pending.append((LL.LabelSpec(txt, x + dx, y + dy, tw, th, kind=kind), kind, txt, None, None, None))
+            pending_req.append({
+                "id": rid or f"{kind}:{txt}", "text": txt, "ax": float(x), "ay": float(y),
+                "pref_dx": float(dx), "pref_dy": float(dy), "kind": kind, "font": font,
+                "follow": follow, "extra": None,
+            })
 
         def queue_geo(p, txt, dx=0, dy=0):
             x, y = scr(p)
             if -120 < x < W + 120:
-                queue_place(x, y, txt, dx, dy)
+                queue_place(x, y, txt, dx, dy, rid=f"geo:{txt}", follow=False)
 
-        def queue_number(x, y, a, b=None, fill_p=None, fill_s=None):
-            w1, h1 = LL.text_size(a, f_num if fill_p is not WHITE else f_unit)
-            if b:
-                fu = f_unit
-                w2, h2 = LL.text_size(b, fu)
-                tw, th = max(w1, w2), h1 + 6 + h2
-            else:
-                tw, th = w1, h1
-            pending.append((LL.LabelSpec(a, x, y, int(tw), int(th), kind="number"), "number", a, b, fill_p, fill_s))
+        def queue_number(x, y, a, b=None, fill_p=None, fill_s=None, follow=False, rid=None, ax=None, ay=None):
+            pending_req.append({
+                "id": rid or f"number:{a}", "text": a,
+                "ax": float(ax if ax is not None else x), "ay": float(ay if ay is not None else y),
+                "pref_dx": float(x - (ax if ax is not None else x)),
+                "pref_dy": float(y - (ay if ay is not None else y)),
+                "kind": "number", "font": f_num if fill_p is not WHITE else f_unit,
+                "follow": follow, "extra": {"secondary": b, "fill_p": fill_p, "fill_s": fill_s},
+            })
 
         def first_seen_mul(kind: str, first_t: float) -> float:
             # Japan ep (RFJhzBwVFSs) never scale-pops sprites; the camera zoom does the work.
@@ -724,30 +770,38 @@ def main():
                 callout_done[kind] = first_t
             return 1.0
 
-        def first_seen_tag(kind: str, x: float, y: float, tag: str, first_t: float):
+        def first_seen_tag(kind: str, x: float, y: float, tag: str, first_t: float, follow_id=None):
             if kind in callout_done and abs(callout_done[kind] - first_t) > 0.05:
                 return
             callout_done.setdefault(kind, first_t)
             age = tt - first_t
-            if 0 <= age <= 1.35:
-                env = 1.0 if 0.18 <= age <= 1.00 else (age / 0.18 if age < 0.18 else max(0.0, (1.35 - age) / 0.35))
-                queue_place(x, y, tag, dy=-int(52 + 8 * env), kind="callout")
+            hold = float(tokens["motion"]["ident_hold_s"]) + 0.2  # 1.0s hold + short fade
+            fade = float(tokens["typography"]["exit_fade_s"])
+            if 0 <= age <= hold + fade:
+                queue_place(x, y, tag, dy=-60, kind="callout", follow=True,
+                            rid=follow_id or f"callout:{kind}")
 
         def box_around(x, y, hw, hh):
             asset_boxes.append((int(x - hw), int(y - hh), int(x + hw), int(y + hh)))
 
-        # Subtle Houthi perimeter line on top of feathered tint
-        if tint == "houthi" and tw > 0.1:
-            al_h = int(165 * tw)
-            for ring in houthi_rings:
-                pts_h = [scr(p) for p in ring]
-                if len(pts_h) >= 3:
-                    d.line(pts_h, fill=(215, 58, 44, al_h), width=3, joint="curve")
+        # Country outline glow (modern_geo: white/cream hairline, not gold neon)
+        if SEL.has(mods, "region_outline_glow") and tw > 0.05:
+            glow_rings = []
+            for cname in meta.get("countries") or []:
+                for ring in country_rings.get(cname) or []:
+                    pts_g = [scr(p) for p in ring]
+                    if len(pts_g) >= 3:
+                        glow_rings.append(pts_g)
+            MOD.draw_outline_glow(ov, glow_rings, tokens, tw)
 
         # --- routes ---
         if I("b02_route") <= bi <= I("b07_pullout_lines"):
             ev = route_ev["b02_route"]
-            u = 1.0 if bid != "b02_route" else max(0.03, min(1.0, (tt - ev["t0"]) / max(0.1, ev["t1"] - ev["t0"])))
+            if bid != "b02_route":
+                u = 1.0
+            else:
+                u = MOD.path_u(tt, ev["t0"], ev["t1"], tokens)
+                u = max(0.02, min(1.0, u))
             n = max(2, int(round(u * len(asia_dense))))
             pts = [scr(p) for p in asia_dense[:n]]
             red = bid == "b07_pullout_lines" and tt >= num_t[bid] - 0.4
@@ -759,19 +813,28 @@ def main():
                 ang = math.atan2(pts[-1][1] - pts[-2][1], pts[-1][0] - pts[-2][0])
                 draw_arrowhead(d, pts, col_core, (10, 14, 18, 225), size=14.0)
                 ev = route_ev["b02_route"]
-                dn_per_s = len(asia_dense) / max(0.1, ev["t1"] - ev["t0"])
-                ds = math.hypot(pts[-1][0] - pts[-2][0], pts[-1][1] - pts[-2][1])
-                spd = ds * dn_per_s
+                cap = float(tokens["motion"]["asset_speed_px_s_p90"])
+                ident_cap = float(tokens["motion"]["ident_speed_max_px_s"])
+                use_cap = ident_cap if (tt - ev["t0"]) < tokens["motion"]["ident_hold_s"] else cap
+                xy = MOD.cap_step(last_asset_xy.get("asia_container"), (pts[-1][0], pts[-1][1]), 1.0 / FPS, use_cap)
+                last_asset_xy["asia_container"] = xy
+                ds = math.hypot(xy[0] - pts[-2][0], xy[1] - pts[-2][1])
+                spd = ds * FPS
                 mul = first_seen_mul("container", ev["t0"])
-                first_seen_tag("container", pts[-1][0], pts[-1][1], "CONTAINER SHIP", ev["t0"])
+                first_seen_tag("container", xy[0], xy[1], "CONTAINER SHIP", ev["t0"], follow_id="asia_container")
                 asset_boxes.extend(paste_ship_with_wake(
-                    ov, pts[-1][0], pts[-1][1], ang, 108.0, sprites["container"], sprites["wake"],
+                    ov, xy[0], xy[1], ang, 108.0, sprites["container"], sprites["wake"],
                     with_wake=True, sid="asia_container", inst_speed_px_s=spd,
                     tracker=wake_tracker, t_s=tt, samples=wake_samples, scale_mul=mul))
+                motion_traces.append({"t": round(tt, 4), "id": "asia_container", "x": xy[0], "y": xy[1], "speed_px_s": spd})
 
         if bi >= I("b08_cape"):
             ev = route_ev["b08_cape"]
-            u = 1.0 if bid != "b08_cape" else max(0.03, min(1.0, (tt - bs[bi] - 0.12) / max(0.1, (be[bi] - bs[bi]) * 0.78)))
+            if bid != "b08_cape":
+                u = 1.0
+            else:
+                t0c, t1c = bs[bi] + 0.12, bs[bi] + (be[bi] - bs[bi]) * 0.78
+                u = max(0.02, min(1.0, MOD.path_u(tt, t0c, t1c, tokens)))
             n = max(2, int(round(u * len(cape_dense))))
             pts = [scr(p) for p in cape_dense[:n]]
             dashed(d, pts, on=24.0, off=15.0, fill=(10, 14, 18, 175), width=11)
@@ -779,14 +842,20 @@ def main():
             if len(pts) >= 2 and bid == "b08_cape":
                 ang = math.atan2(pts[-1][1] - pts[-2][1], pts[-1][0] - pts[-2][0])
                 draw_arrowhead(d, pts, (255, 201, 60, 238), (10, 14, 18, 225), size=15.0)
-                dn_per_s = len(cape_dense) / max(0.1, (be[bi] - bs[bi]) * 0.78)
-                ds = math.hypot(pts[-1][0] - pts[-2][0], pts[-1][1] - pts[-2][1])
-                spd = ds * dn_per_s
-                # same type as the Asia-route container: no tag, no scale pop
+                cap = float(tokens["motion"]["asset_speed_px_s_p90"])
+                ident_cap = float(tokens["motion"]["ident_speed_max_px_s"])
+                t0c = bs[bi] + 0.12
+                use_cap = ident_cap if (tt - t0c) < tokens["motion"]["ident_hold_s"] else cap
+                xy = MOD.cap_step(last_asset_xy.get("cape_container"), (pts[-1][0], pts[-1][1]), 1.0 / FPS, use_cap)
+                last_asset_xy["cape_container"] = xy
+                ds = math.hypot(xy[0] - pts[-2][0], xy[1] - pts[-2][1])
+                spd = ds * FPS
+                # same type as the Asia-route container: no second tag, no scale pop
                 asset_boxes.extend(paste_ship_with_wake(
-                    ov, pts[-1][0], pts[-1][1], ang, 98.0, sprites["container"], sprites["wake"],
+                    ov, xy[0], xy[1], ang, 98.0, sprites["container"], sprites["wake"],
                     with_wake=True, sid="cape_container", inst_speed_px_s=spd,
                     tracker=wake_tracker, t_s=tt, samples=wake_samples, scale_mul=1.0))
+                motion_traces.append({"t": round(tt, 4), "id": "cape_container", "x": xy[0], "y": xy[1], "speed_px_s": spd})
             if bi >= I("b09_detour"):
                 d.line([scr(p) for p in asia_dense], fill=(228, 68, 52, 130), width=5, joint="curve")
 
@@ -856,13 +925,15 @@ def main():
                 if i in strike_ids:
                     bank.paste(ov, "unit_flying_missile_docu", ax - 8, ay + 6, canvas_px=188, alpha=fade, lift_px=28)
                     box_around(ax - 8, ay + 6, 50, 40)
-                    first_seen_tag("missile", ax - 8, ay + 6, "MISSILE", bs[bi] + ta)
+                    first_seen_tag("missile", ax - 8, ay + 6, "MISSILE", bs[bi] + ta, follow_id="missile")
                     first_seen_mul("missile", bs[bi] + ta)
+                    motion_traces.append({"t": round(tt, 4), "id": "missile", "x": ax - 8, "y": ay + 6, "speed_px_s": 0.0})
                     if age >= 0.12:
                         bank.paste(ov, "unit_fpv_drone_docu", ax + 36, ay - 18, canvas_px=156,
                                    alpha=min(1.0, (age - 0.12) / 0.22), lift_px=48)
                         box_around(ax + 36, ay - 18, 44, 40)
-                        first_seen_tag("drone", ax + 36, ay - 18, "DRONE", bs[bi] + ta + 0.12)
+                        first_seen_tag("drone", ax + 36, ay - 18, "DRONE", bs[bi] + ta + 0.12, follow_id="drone")
+                        motion_traces.append({"t": round(tt, 4), "id": "drone", "x": ax + 36, "y": ay - 18, "speed_px_s": 0.0})
                     if age >= 0.35:
                         fx_id = "fx_explosion_medium_docu" if i in (0, 4) else "fx_explosion_small_docu"
                         bank.paste_fx(ov, fx_id, ax, ay, t_s=age - 0.35,
@@ -891,6 +962,8 @@ def main():
                 sprites["tanker"], sprites["wake"], with_wake=True, wake_alpha=0.45,
                 sid="galaxy_tanker", inst_speed_px_s=0.0,
                 tracker=wake_tracker, t_s=tt, samples=wake_samples, scale_mul=mul))
+            motion_traces.append({"t": round(tt, 4), "id": "galaxy_tanker", "x": x, "y": y, "speed_px_s": 0.0})
+            first_seen_tag("tanker", x, y, "TANKER", bs[bi], follow_id="galaxy_tanker_tag")
             wx, wy = scr((41.9, 15.35))
             bank.paste(ov, "unit_carrier_docu", wx, wy, canvas_px=220)
             box_around(wx, wy, 76, 66)
@@ -899,7 +972,8 @@ def main():
                               canvas_px=180, alpha=0.75, hold_last=True)
                 box_around(x, y, 70, 70)
             if shown(bid):
-                queue_number(x - 40, y - 140, "GALAXY LEADER", "HIJACKED", fill_p=WHITE, fill_s=(255, 201, 60, 255))
+                queue_number(x - 40, y - 140, "GALAXY LEADER", "HIJACKED", fill_p=WHITE, fill_s=(255, 201, 60, 255),
+                             follow=True, rid="galaxy_tanker", ax=x, ay=y)
         elif bid == "b06_30km":
             a, b2 = scr(STRAIT_LINE[0]), scr(STRAIT_LINE[1])
             u = ease((tt - bs[bi]) / 1.2)
@@ -941,33 +1015,42 @@ def main():
             if tt < bs[bi] + 2.2:
                 queue_place(x, y, "BAB EL-MANDEB", dy=64)
 
-        # Deterministic collision-avoiding placement, then draw
-        if pending:
-            specs = [row[0] for row in pending]
-            placed = LL.place_all(specs, asset_boxes)
-            for pl, rec in zip(placed, pending):
-                _spec, kind, primary, secondary, fill_p, fill_s = rec
-                if kind == "number":
-                    kw = dict(f_num=f_num, f_unit=f_unit)
-                    if fill_p is not None:
-                        kw["fill_primary"] = fill_p
-                    if fill_s is not None:
-                        kw["fill_secondary"] = fill_s
-                    if primary in ("HOUTHIS", "NOV 2023", "GALAXY LEADER"):
-                        kw["f_num"] = f_unit
-                    if primary == "GALAXY LEADER":
-                        kw["f_unit"] = R.load_font(50, family="anton")
-                    R.draw_map_number(ov, pl.x, pl.y, primary, secondary, **kw)
-                else:
-                    R.draw_map_label(ov, pl.x, pl.y, primary, f_lbl)
-            if fi % 12 == 0:
-                worst = max((pl.occluded_frac for pl in placed), default=0.0)
-                occ_frames.append({
-                    "t_s": round(tt, 3), "worst": round(worst, 4),
-                    "labels": [dict(text=pl.text, bbox=list(pl.bbox), occluded_frac=round(pl.occluded_frac, 4), kind=pl.kind) for pl in placed],
-                })
-        elif fi % 12 == 0:
-            occ_frames.append({"t_s": round(tt, 3), "worst": 0.0, "labels": []})
+        # Same-frame follow + eased collision hops (style_system typography tokens)
+        placed_recs = label_smoother.place(tt, pending_req, asset_boxes) if pending_req else []
+
+        def _blit(draw_fn, rec):
+            if rec["alpha"] >= 0.995:
+                draw_fn(ov)
+                return
+            tmp = Image.new("RGBA", ov.size, (0, 0, 0, 0))
+            draw_fn(tmp)
+            arr = np.asarray(tmp).copy()
+            arr[:, :, 3] = (arr[:, :, 3].astype(np.float32) * rec["alpha"]).astype(np.uint8)
+            ov.alpha_composite(Image.fromarray(arr, "RGBA"))
+
+        for rec in placed_recs:
+            kind, primary = rec["kind"], rec["text"]
+            if kind == "number":
+                extra = rec.get("extra") or {}
+                secondary, fill_p, fill_s = extra.get("secondary"), extra.get("fill_p"), extra.get("fill_s")
+                kw = dict(f_num=f_num, f_unit=f_unit)
+                if fill_p is not None:
+                    kw["fill_primary"] = fill_p
+                if fill_s is not None:
+                    kw["fill_secondary"] = fill_s
+                if primary in ("HOUTHIS", "NOV 2023", "GALAXY LEADER"):
+                    kw["f_num"] = f_unit
+                if primary == "GALAXY LEADER":
+                    kw["f_unit"] = R.load_font(50, family="anton")
+                _blit(lambda im, r=rec, p=primary, s=secondary, k=kw: R.draw_map_number(im, r["x"], r["y"], p, s, **k), rec)
+            else:
+                _blit(lambda im, r=rec, p=primary: R.draw_map_label(im, r["x"], r["y"], p, f_lbl), rec)
+        if fi % 12 == 0:
+            worst = 0.0
+            occ_frames.append({
+                "t_s": round(tt, 3), "worst": worst,
+                "labels": [dict(text=r["text"], bbox=list(r["bbox"]), kind=r["kind"]) for r in placed_recs],
+            })
 
         ova = np.asarray(ov).copy()
         ova[:, :, 3] = (ova[:, :, 3].astype(np.float32) * band_a).astype(np.uint8)
@@ -987,7 +1070,9 @@ def main():
         "frames": occ_frames,
     }, indent=1))
     Path(f"{stem}.wake.json").write_text(json.dumps({"samples": wake_samples}, indent=1))
-    print(f"Rendered {args.out_mp4} ({total:.2f}s) occlusion_worst={occ_worst:.3f} wake_samples={len(wake_samples)}")
+    Path(f"{stem}.label_traces.json").write_text(json.dumps({"traces": label_smoother.traces}, indent=1))
+    Path(f"{stem}.motion_traces.json").write_text(json.dumps({"motion": motion_traces}, indent=1))
+    print(f"Rendered {args.out_mp4} ({total:.2f}s) occlusion_worst={occ_worst:.3f} wake_samples={len(wake_samples)} labels={len(label_smoother.traces)}")
 
 
 _REF = {"wp": 256 * 2 ** 6, "ox": 0.0, "oy": 0.0}
