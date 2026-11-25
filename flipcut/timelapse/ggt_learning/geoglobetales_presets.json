@@ -242,7 +242,7 @@
         "views": {
           "n": 22,
           "min": 668719.0,
-          "p10": 1018914.2,
+          "p10": 1018910.75,
           "p25": 3683277.0,
           "median": 11994983.0,
           "p75": 21631636.0,
@@ -669,7 +669,7 @@
       },
       "map_label_proxy_p90": {
         "n": 18,
-        "min": 4.2,
+        "min": 0.75,
         "p10": 6.7,
         "p25": 7.475,
         "median": 9.05,
@@ -768,38 +768,6 @@
       "ggt_analog_sample": {
         "n": 0,
         "note": "GeoGlobeTales 168편 카탈로그에 성경 소재 0편 — 리듬/카메라/자막 규격은 GGT 전체 중앙값·범위에서 상속하고, 색감·연대 레일·지리 DB는 playlist_presets.json을 사용."
-      },
-      "recommended_ranges": {
-        "duration_s_range": [
-          55,
-          85
-        ],
-        "post_2025_10_ggt_duration_p10_p90": [
-          67.0,
-          101.0
-        ],
-        "target_wpm_range": [
-          175,
-          210
-        ],
-        "caption_band_y_pct_range": [
-          70.0,
-          76.0
-        ],
-        "caption_font_px_1080_range": [
-          40,
-          66
-        ],
-        "beat_duration_s_range": [
-          2.5,
-          4.5
-        ],
-        "max_still_hold_s": 2.0,
-        "min_hold_s": 0.45,
-        "max_concurrent_map_labels": 4,
-        "hook_0_3s_min_bursts": 2,
-        "bgm_bed_default": false,
-        "terrain_basemap_mode": "dem_hillshade_plus_chaikin_borders"
       },
       "visual_and_geo_from_playlist_presets": {
         "map_plate": {
@@ -1133,6 +1101,41 @@
           "lufs_final": -14.5,
           "narration": "en-US-BrianNeural, +0%, 4~7줄, 줄당 8~14단어"
         }
+      },
+      "qc_bounds": {
+        "duration_s_bounds": [
+          55,
+          85
+        ],
+        "target_wpm_bounds": [
+          175,
+          210
+        ],
+        "caption_band_y_pct_bounds": [
+          70.0,
+          76.0
+        ],
+        "caption_font_px_1080_bounds": [
+          40,
+          66
+        ],
+        "hold_min_s": 0.5,
+        "hold_readability_target_s": [
+          0.5,
+          1.0
+        ],
+        "hold_max_s": 2.5,
+        "static_ratio_target": 0.2,
+        "static_ratio_bounds": [
+          0.05,
+          0.39
+        ],
+        "zoom_pct_s_p90_upper_bound": 74.555,
+        "max_concurrent_map_labels": 4,
+        "top_14pct_clear": true,
+        "hook_0_3s_min_bursts": 2,
+        "bgm_bed_default": false,
+        "terrain_basemap_mode": "dem_hillshade_plus_chaikin_borders"
       }
     },
     "historical_war": {
@@ -1498,38 +1501,6 @@
           }
         }
       },
-      "recommended_ranges": {
-        "duration_s_range": [
-          87,
-          101
-        ],
-        "post_2025_10_ggt_duration_p10_p90": [
-          67.0,
-          101.0
-        ],
-        "target_wpm_range": [
-          175,
-          210
-        ],
-        "caption_band_y_pct_range": [
-          70.0,
-          76.0
-        ],
-        "caption_font_px_1080_range": [
-          40,
-          66
-        ],
-        "beat_duration_s_range": [
-          2.5,
-          4.5
-        ],
-        "max_still_hold_s": 2.0,
-        "min_hold_s": 0.45,
-        "max_concurrent_map_labels": 4,
-        "hook_0_3s_min_bursts": 2,
-        "bgm_bed_default": false,
-        "terrain_basemap_mode": "dem_hillshade_plus_chaikin_borders"
-      },
       "visual_and_geo_from_playlist_presets": {
         "map_plate": {
           "name": "cold_slate_tactical (modules/basemap_style.paint_mute + satellite_finish)",
@@ -1779,6 +1750,41 @@
             "note": "실측 레퍼런스 평균 0.76~0.94초마다 0.15초 크로스디졸브"
           }
         }
+      },
+      "qc_bounds": {
+        "duration_s_bounds": [
+          87,
+          101
+        ],
+        "target_wpm_bounds": [
+          175,
+          210
+        ],
+        "caption_band_y_pct_bounds": [
+          70.0,
+          76.0
+        ],
+        "caption_font_px_1080_bounds": [
+          40,
+          66
+        ],
+        "hold_min_s": 0.5,
+        "hold_readability_target_s": [
+          0.5,
+          1.0
+        ],
+        "hold_max_s": 2.5,
+        "static_ratio_target": 0.2,
+        "static_ratio_bounds": [
+          0.05,
+          0.39
+        ],
+        "zoom_pct_s_p90_upper_bound": 74.555,
+        "max_concurrent_map_labels": 4,
+        "top_14pct_clear": true,
+        "hook_0_3s_min_bursts": 2,
+        "bgm_bed_default": false,
+        "terrain_basemap_mode": "dem_hillshade_plus_chaikin_borders"
       }
     },
     "modern_geo": {
@@ -2064,7 +2070,7 @@
           },
           "map_label_proxy_p90": {
             "n": 12,
-            "min": 4.2,
+            "min": 0.75,
             "p10": 7.56,
             "p25": 9.0,
             "median": 10.0,
@@ -2155,38 +2161,6 @@
             "max": 1.648
           }
         }
-      },
-      "recommended_ranges": {
-        "duration_s_range": [
-          60,
-          98
-        ],
-        "post_2025_10_ggt_duration_p10_p90": [
-          67.0,
-          101.0
-        ],
-        "target_wpm_range": [
-          175,
-          210
-        ],
-        "caption_band_y_pct_range": [
-          70.0,
-          76.0
-        ],
-        "caption_font_px_1080_range": [
-          40,
-          66
-        ],
-        "beat_duration_s_range": [
-          2.5,
-          4.5
-        ],
-        "max_still_hold_s": 2.0,
-        "min_hold_s": 0.45,
-        "max_concurrent_map_labels": 4,
-        "hook_0_3s_min_bursts": 2,
-        "bgm_bed_default": false,
-        "terrain_basemap_mode": "dem_hillshade_plus_chaikin_borders"
       },
       "visual_and_geo_from_playlist_presets": {
         "map_plate": {
@@ -2402,6 +2376,41 @@
           "lufs_final": -14.5,
           "narration": "en-US-BrianNeural, +0%, 5~7줄"
         }
+      },
+      "qc_bounds": {
+        "duration_s_bounds": [
+          60,
+          98
+        ],
+        "target_wpm_bounds": [
+          175,
+          210
+        ],
+        "caption_band_y_pct_bounds": [
+          70.0,
+          76.0
+        ],
+        "caption_font_px_1080_bounds": [
+          40,
+          66
+        ],
+        "hold_min_s": 0.5,
+        "hold_readability_target_s": [
+          0.5,
+          1.0
+        ],
+        "hold_max_s": 2.5,
+        "static_ratio_target": 0.2,
+        "static_ratio_bounds": [
+          0.05,
+          0.39
+        ],
+        "zoom_pct_s_p90_upper_bound": 74.555,
+        "max_concurrent_map_labels": 4,
+        "top_14pct_clear": true,
+        "hook_0_3s_min_bursts": 2,
+        "bgm_bed_default": false,
+        "terrain_basemap_mode": "dem_hillshade_plus_chaikin_borders"
       }
     }
   },
@@ -2416,35 +2425,6 @@
       "caption_present_at_t0_4s": true,
       "min_motion_bursts": 2,
       "max_empty_intro_s": 0.0
-    },
-    "camera_presets": {
-      "allow_1to1_flight_copying": false,
-      "moving_frac_range": [
-        0.6094,
-        0.9536
-      ],
-      "zoom_pct_s_median_range": [
-        2.238,
-        11.465
-      ],
-      "zoom_pct_s_p90_cap": 74.555,
-      "pan_h_s_median_range": [
-        0.0455,
-        0.0983
-      ],
-      "min_hold_s": 0.45,
-      "max_hold_s": 2.5,
-      "preferred_easing": "exp_out",
-      "measured_easing_front_to_back_ratio": {
-        "n": 18,
-        "min": 0.845,
-        "p10": 0.9754,
-        "p25": 1.1038,
-        "median": 1.189,
-        "p75": 1.4775,
-        "p90": 1.7045,
-        "max": 1.786
-      }
     },
     "caption_and_labels": {
       "caption_y_pct_720p_measured": 71.4,
@@ -2501,7 +2481,35 @@
         1.4807
       ]
     },
-    "side_by_side_qc_required": true
+    "side_by_side_qc_required": true,
+    "camera_bounds": {
+      "hold_min_s": 0.5,
+      "hold_readability_target_s": [
+        0.5,
+        1.0
+      ],
+      "hold_max_s": 2.5,
+      "hold_trigger": "key_number_or_label_only",
+      "static_ratio_target": 0.201,
+      "static_ratio_bounds": [
+        0.046,
+        0.391
+      ],
+      "zoom_pct_s_p90_upper_bound": 74.555,
+      "pan_h_s_p90_upper_bound": 0.4192,
+      "max_labels_on_screen": 4,
+      "top_14pct_clear": true,
+      "top_header_ink_upper_bound": 0.0013
+    },
+    "camera_easing": {
+      "type": "exp_out",
+      "k": 0.75,
+      "measured_front_to_back_ratio_median": 1.189,
+      "measured_front_to_back_ratio_p10_p90": [
+        0.9754,
+        1.7045
+      ]
+    }
   },
   "per_video_measurements": [
     {
@@ -3103,7 +3111,7 @@
         "speech_band_p5_db": -77.75,
         "speech_active_frac": 0.826,
         "pause_count_ge_180ms": 15,
-        "pause_total_s": 4.22,
+        "pause_total_s": 0.752,
         "pause_median_ms": 250.0,
         "pause_p90_ms": 422.0,
         "pause_max_ms": 490.0,
@@ -3319,7 +3327,7 @@
           "caption_band_ink_median": 0.00794,
           "bottom_margin_ink_median": 0.0,
           "map_label_proxy_median": 1.5,
-          "map_label_proxy_p90": 4.2,
+          "map_label_proxy_p90": 0.75,
           "map_label_proxy_max": 14
         }
       },
@@ -3412,7 +3420,7 @@
         "pause_p90_ms": 420.0,
         "pause_max_ms": 540.0,
         "onsets_per_s": 1.392,
-        "low_to_speech_ratio": 4.206,
+        "low_to_speech_ratio": 0.7506,
         "high_to_speech_ratio": 0.119
       }
     },
@@ -3872,5 +3880,38 @@
         "high_to_speech_ratio": 0.123
       }
     }
-  ]
+  ],
+  "camera_policy": {
+    "target_and_timing_binding": "event_bound_only",
+    "fixed_timers_or_fixed_coords_allowed": false,
+    "description": "Camera destinations and timing are NEVER fixed timers. They are computed dynamically from each scene's emphasized asset bbox/coordinates (territory polygon, advancing route/arrow tip, or key number label). Presets provide ONLY (a) easing curve shape and (b) QC bounds.",
+    "easing_curve_shape": {
+      "type": "exp_out",
+      "k": 0.75,
+      "measured_front_to_back_ratio_median": 1.189,
+      "measured_front_to_back_ratio_p10_p90": [
+        0.9754,
+        1.7045
+      ]
+    },
+    "qc_bounds": {
+      "hold_min_s": 0.5,
+      "hold_readability_target_s": [
+        0.5,
+        1.0
+      ],
+      "hold_max_s": 2.5,
+      "hold_trigger": "key_number_or_label_only",
+      "static_ratio_target": 0.201,
+      "static_ratio_bounds": [
+        0.046,
+        0.391
+      ],
+      "zoom_pct_s_p90_upper_bound": 74.555,
+      "pan_h_s_p90_upper_bound": 0.4192,
+      "max_labels_on_screen": 4,
+      "top_14pct_clear": true,
+      "top_header_ink_upper_bound": 0.0013
+    }
+  }
 }

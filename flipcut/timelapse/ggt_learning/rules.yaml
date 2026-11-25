@@ -1,27 +1,39 @@
-schema: flipcut.scene_effect_rules/1.0
+schema: flipcut.scene_effect_rules/1.1
 source_presets: flipcut/timelapse/ggt_learning/geoglobetales_presets.json
 philosophy:
   allow_1to1_camera_flight_copying: false
+  allow_fixed_camera_timers_or_coords: false
   allow_procedural_cartoon_fx: false
+  camera_binding: event_and_asset_bound   # targets & timing follow asset bbox, advancing route tip, and number-read holds
   realism_source: premade_assets_and_dem_hillshade
-  preset_role: defaults_and_qc_limits_only
+  preset_role: easing_curve_and_qc_bounds_only
 
-global_defaults:
+camera_curve_and_bounds:
+  easing_curve: exp_out                   # measured front/back speed ratio median 1.189 (n=18)
+  easing_k: 0.75
+  hold_trigger: key_number_or_label_only  # pause ONLY when a key number/label appears so it can be read
+  hold_min_s: 0.5                         # each readability hold >= 0.5-1.0s
+  hold_readability_target_s: [0.5, 1.0]
+  hold_max_s: 2.5
+  static_ratio_target: 0.20               # from 1 - moving_frac_median (0.799)
+  static_ratio_bounds: [0.05, 0.39]       # from 1 - moving_frac p90..p10
+  zoom_pct_s_p90_upper_bound: 74.56
+  pan_h_s_p90_upper_bound: 0.419
+  max_labels_on_screen: 4
+  top_14pct_clear: true
+
+global_qc_bounds:
   resolution: [1080, 1920]
   fps: 30
-  duration_s_range: [67, 101]   # post-2025-10 GGT p10-p90 (n=56)
-  target_wpm_range: [175, 210]
+  duration_s_bounds: [67, 101]            # post-2025-10 GGT p10-p90 (n=56)
+  target_wpm_bounds: [175, 210]
   caption_band_y_pct: 71.4
-  caption_1080p_y_px_range: [1340, 1465]
-  caption_1080p_font_px_range: [40, 66]
-  max_concurrent_map_labels: 4
+  caption_1080p_y_px_bounds: [1340, 1465]
+  caption_1080p_font_px_bounds: [40, 66]
   min_label_dwell_s: 1.0
-  min_hold_s: 0.45
-  max_hold_s: 2.5
-  camera_easing: exp_out         # measured median front/back speed ratio 1.189 (n=18)
-  audio_bgm_bed: false           # 18/18 MP4s floor -68..-86 dB, no continuous BGM bed
+  audio_bgm_bed: false                    # 18/18 MP4s floor -68..-86 dB, no continuous BGM bed
   max_audio_pause_s: 0.66
-  sfx_onset_target_per_s_range: [1.22, 1.48]
+  sfx_onset_target_per_s_bounds: [1.22, 1.48]
   terrain_basemap_preprocess: dem_hillshade_plus_chaikin_borders
 
 playlists:
@@ -33,9 +45,7 @@ playlists:
     ocean_hex: "#4b7b8f"
     land_hex: "#a89876"
     accent_hex: "#9e3322"
-    duration_s_range: [55, 85]
-    moving_frac_range: [0.61, 0.93]
-    zoom_pct_s_range: [2.2, 10.5]
+    duration_s_bounds: [55, 85]
   historical_war:
     ggt_measured_n: 6
     palette_mode: parchment_or_dark_graded
@@ -44,9 +54,7 @@ playlists:
     ocean_hex: "#2c5c7b"
     land_hex: "#8d734b"
     accent_hex: "#a03820"
-    duration_s_range: [85, 101]
-    moving_frac_range: [0.71, 0.93]
-    zoom_pct_s_range: [4.5, 10.5]
+    duration_s_bounds: [85, 101]
   modern_geo:
     ggt_measured_n: 12
     palette_mode: dark_teal_olive
@@ -55,86 +63,49 @@ playlists:
     ocean_hex: "#154054"
     land_hex: "#5c5c38"
     accent_hex: "#ffc93c"
-    duration_s_range: [60, 98]
-    moving_frac_range: [0.60, 0.94]
-    zoom_pct_s_range: [2.2, 12.3]
+    duration_s_bounds: [60, 98]
 
 scene_rules:
-  - scene_type: hook_3step_pullout
-    applies_to_beat_index: [0]
-    duration_s_range: [2.4, 3.6]
-    camera_preset: pullout_step_focus
+  - scene_type: territory_focus_hook
+    target_binding: emphasized_territory_bbox
     easing: exp_out
-    zoom_pct_s_range: [25.0, 90.0]
-    hold_after_s: 0.45
+    hold_policy: hold_on_key_number_appear
     caption_visible_at_t0: true
     basemap_overlay: full_hillshade_relief
     borders: highlighted_target_country
     asset_family: ["silhouette", "extrude", "fluent_color"]
     sfx_events: ["whoosh_soft", "tick_pop"]
-    ban_effects: ["procedural_fire", "neon_jitter", "empty_intro"]
+    ban_effects: ["procedural_fire", "neon_jitter", "empty_intro", "fixed_timer_pan"]
 
-  - scene_type: territory_shift
-    duration_s_range: [2.8, 4.8]
-    camera_preset: zoom_hold
+  - scene_type: route_follow
+    target_binding: advancing_route_tip_coords
     easing: exp_out
-    zoom_pct_s_range: [4.0, 11.5]
-    hold_s_range: [0.6, 1.5]
-    basemap_overlay: hillshade_with_year_fill
-    borders: chaikin_smooth_animated_fill
-    max_labels_on_screen: 3
-    asset_family: ["cliopatria_or_ne_polygons", "flags", "extrude"]
-    sfx_events: ["border_sweep", "paper_snap"]
-    ban_effects: ["stair_step_borders", "overlapping_year_counters"]
-
-  - scene_type: route_or_corridor
-    duration_s_range: [2.5, 4.5]
-    camera_preset: pan_glide
-    easing: exp_out
-    pan_h_s_range: [0.05, 0.14]
-    hold_s_range: [0.5, 1.2]
+    hold_policy: track_until_endpoint_then_hold_on_number
     basemap_overlay: hillshade_high_contrast
     borders: subtle_context_borders
     max_labels_on_screen: 3
     asset_family: ["curved_spline_arrow", "system", "models3d"]
     sfx_events: ["route_draw", "marker_ping"]
-    ban_effects: ["1to1_cloned_flight", "straight_zigzag_polyline"]
+    ban_effects: ["1to1_cloned_flight", "straight_zigzag_polyline", "static_camera_during_draw"]
 
-  - scene_type: battle_or_chokepoint_flash
-    duration_s_range: [2.2, 3.8]
-    camera_preset: punch_in_hold
+  - scene_type: number_callout_hold
+    target_binding: key_number_and_asset_union_bbox
     easing: exp_out
-    zoom_pct_s_range: [8.0, 18.0]
-    hold_s_range: [0.6, 1.2]
+    hold_policy: mandatory_read_hold_0.5_to_1.0s
     basemap_overlay: hillshade_dark_vignette
-    borders: emphasized_frontline
-    max_labels_on_screen: 3
-    asset_family: ["blasts_premade", "silhouette", "portraits"]
-    sfx_events: ["impact_thud", "paper_hit"]
-    ban_effects: ["cartoon_flame_particles", "screen_shake_over_4px"]
-
-  - scene_type: comparison_or_reveal
-    duration_s_range: [2.8, 4.5]
-    camera_preset: slow_drift
-    easing: ease_in_out
-    zoom_pct_s_range: [1.5, 4.5]
-    hold_s_range: [0.75, 1.8]
-    basemap_overlay: hillshade_clean_context
-    borders: dual_highlight_contrast
+    borders: emphasized_target_border
     max_labels_on_screen: 4
-    asset_family: ["cutout_overlay", "fluent_color", "flags"]
-    sfx_events: ["reveal_chime", "tick_pop"]
-    ban_effects: ["cluttered_multi_stat_cards"]
+    asset_family: ["blasts_premade", "silhouette", "flags"]
+    sfx_events: ["impact_thud", "tick_pop"]
+    ban_effects: ["top_14pct_overlap", "simultaneous_conflicting_numbers"]
 
-  - scene_type: ending_payoff
-    duration_s_range: [3.0, 5.0]
-    camera_preset: settle_pullout
+  - scene_type: comparison_or_detour_settle
+    target_binding: dual_asset_union_bbox
     easing: exp_out
-    zoom_pct_s_range: [2.0, 8.0]
-    hold_s_range: [1.0, 2.0]
+    hold_policy: hold_on_final_stat_badge
     basemap_overlay: full_hillshade_relief
     borders: final_state_clean
-    max_labels_on_screen: 3
-    asset_family: ["flags", "silhouette"]
-    sfx_events: ["settle_thud"]
-    ban_effects: ["abrupt_silence_over_0.66s"]
+    max_labels_on_screen: 4
+    asset_family: ["cutout_overlay", "fluent_color", "flags"]
+    sfx_events: ["reveal_chime", "settle_thud"]
+    ban_effects: ["cluttered_multi_stat_cards", "abrupt_silence_over_0.66s"]
