@@ -1,0 +1,48 @@
+# Claimed-learned inventory from geoglobetales_presets.json, rules.yaml,
+# best_reference_examples.json and prior QC. The audit script diffs detections
+# against this list. Status is overwritten by the audit (learned/partial/unlearned).
+schema: flipcut.coverage_catalog/1.0
+items:
+  camera.hold_min_s: {claimed: learned, source: camera_policy.qc_bounds / rules.yaml}
+  camera.zoom_pct_s_p90: {claimed: learned, source: camera_policy.qc_bounds}
+  camera.pan_h_s_p90: {claimed: learned, source: camera_policy.qc_bounds}
+  camera.easing_exp_out: {claimed: learned, source: camera_policy.easing_curve_shape}
+  camera.static_ratio: {claimed: learned, source: camera_policy.qc_bounds}
+  camera.max_single_glide_s: {claimed: learned, source: camera_policy.qc_bounds}
+  camera.ident_zoom_on_event: {claimed: partial, source: "fast_object_identification.camera_zoom_to_area; not a measured zoom curve per asset"}
+  transition.cut: {claimed: partial, source: "ggt_scene_seg56 exists but not a render/QC policy"}
+  transition.zoom_through: {claimed: partial, source: ggt_scene_seg56}
+  transition.dissolve: {claimed: unlearned, source: ""}
+  transition.whip_pan: {claimed: unlearned, source: ""}
+  transition.flash: {claimed: partial, source: "scene_seg flash flag; no FX module"}
+  typography.stroke_no_dark_box: {claimed: learned, source: rules typography + qc_side_by_side}
+  typography.caption_band: {claimed: learned, source: qc_thresholds.caption_and_labels}
+  typography.max_width_px: {claimed: learned, source: motion_strip_qc.subtitle_max_width_px}
+  typography.shadow_offset: {claimed: learned, source: motion_strip_qc + SHADOW_OFF (2,3)}
+  typography.min_dwell_s: {claimed: learned, source: "qc_thresholds min_label_dwell_s=1.0; first_appearance_callout_s=[1.0,1.5]"}
+  typography.max_labels: {claimed: learned, source: max_labels_on_screen=4}
+  typography.appear_exit_animation: {claimed: unlearned, source: ""}
+  typography.follow_asset_no_lag: {claimed: unlearned, source: "owner v6 complaint; no QC yet"}
+  typography.eased_reposition: {claimed: unlearned, source: ""}
+  region.default_thin_border_px: {claimed: learned, source: "border_stroke_px_bounds [0.8,4.5], target ~3px @1080"}
+  region.target_border_emphasis: {claimed: partial, source: "rules territory_focus: highlighted_target_country; not measured px/color"}
+  region.outline_glow: {claimed: unlearned, source: ""}
+  region.soft_fill_or_wash: {claimed: partial, source: "v6 houthi/egypt tints hardcoded, not a measured GGT module"}
+  region.flag_fill: {claimed: learned, source: "historical_war_identity_only; modern_geo omit"}
+  region.mute_outside: {claimed: unlearned, source: ""}
+  region.appear_animation_s: {claimed: unlearned, source: ""}
+  asset.enter_exit_easing: {claimed: unlearned, source: ""}
+  asset.speed_profile_and_ident_hold: {claimed: partial, source: "callout 1-1.5s; no on-screen px/s cap in presets"}
+  asset.arrows: {claimed: partial, source: "used in renderer; no measured shaft/easing"}
+  asset.ships_and_wakes: {claimed: partial, source: "wakes rare in GGT; ours kept"}
+  asset.medallion: {claimed: unlearned, source: "Coggnize premium candidate, not a GGT module"}
+  asset.landmark_3d: {claimed: unlearned, source: "Coggnize premium candidate"}
+  fx.explosion_and_smoke: {claimed: partial, source: "docu_bank sprites; no measured duration/size/shake policy"}
+  fx.grade_to_basemap: {claimed: unlearned, source: ""}
+  color.ocean_land_palette: {claimed: learned, source: measured_mp4s_overall.palette}
+  color.grading_and_temp: {claimed: unlearned, source: ""}
+  color.shadow_direction: {claimed: partial, source: "type shadow (2,3); not asset/FX lights"}
+  color.no_neon: {claimed: partial, source: "ban_effects includes neon_jitter in one scene type only"}
+  audio.narration_wpm_pauses: {claimed: learned, source: qc_audio_pace}
+  audio.sfx_timing: {claimed: unlearned, source: "renderer has whoosh/thud; no measured GGT SFX envelope"}
+  audio.music_bed_and_duck: {claimed: unlearned, source: ""}
