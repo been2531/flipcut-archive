@@ -53,8 +53,8 @@ def plate_cap(border_px_at_plate: float) -> float:
 def default_plate_specs() -> list[dict]:
     """Specs used by the Red Sea full-length test (also used by tests without image files)."""
     return [
-        {"name": "africa_redsea_dem_z6", "z": 6, "bbox": [-30.0, -42.0, 64.0, 60.0], "border_px_at_plate": 3.6},
-        {"name": "redsea_dem_z7", "z": 7, "bbox": [18.0, -12.0, 62.0, 47.0], "border_px_at_plate": 2.7},
+        {"name": "africa_redsea_dem_z6", "z": 6, "bbox": [-30.0, -66.0, 66.0, 62.0], "border_px_at_plate": 3.6},
+        {"name": "redsea_dem_z7", "z": 7, "bbox": [8.0, -12.0, 62.0, 50.0], "border_px_at_plate": 2.7},
         {"name": "suez_dem_z8", "z": 8, "bbox": [26.0, 23.0, 39.0, 36.0], "border_px_at_plate": 2.7},
         {"name": "babelmandeb_dem_z8", "z": 8, "bbox": [36.0, 0.0, 52.0, 22.0], "border_px_at_plate": 2.7},
     ]

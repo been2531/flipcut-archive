@@ -229,6 +229,32 @@ def rings_of(geom) -> list[list[tuple[float, float]]]:
     return [list(p.exterior.coords) for p in polys if not p.is_empty]
 
 
+def dashed(d, pts, on=24.0, off=16.0, fill=(255, 201, 60, 235), width=7):
+    """Screen-space dashes: constant dash length at any zoom (no dash 'scale pop')."""
+    carry, drawing = 0.0, True
+    for (x0, y0), (x1, y1) in zip(pts[:-1], pts[1:]):
+        seg = math.hypot(x1 - x0, y1 - y0)
+        pos = 0.0
+        while pos < seg:
+            lim = (on if drawing else off) - carry
+            step = min(lim, seg - pos)
+            if drawing and step > 0:
+                a, b = pos / seg, (pos + step) / seg
+                d.line([(x0 + (x1 - x0) * a, y0 + (y1 - y0) * a), (x0 + (x1 - x0) * b, y0 + (y1 - y0) * b)], fill=fill, width=width)
+            pos += step
+            carry += step
+            if carry >= (on if drawing else off) - 1e-6:
+                carry, drawing = 0.0, not drawing
+
+
+def caption_band_alpha() -> np.ndarray:
+    """Per-row alpha factor for map overlays: 0.3 inside the caption band (feathered), else 1."""
+    y = np.arange(H, dtype=np.float32)
+    c0, c1, fe = R.CAPTION_CENTER_Y - 80, R.CAPTION_CENTER_Y + 70, 40.0
+    inside = np.clip(np.minimum(y - (c0 - fe), (c1 + fe) - y) / fe, 0.0, 1.0)
+    return (1.0 - 0.7 * inside)[:, None]
+
+
 def ease(u):
     u = max(0.0, min(1.0, u))
     return u * u * (3 - 2 * u)
@@ -241,7 +267,7 @@ def main():
     ap.add_argument("--work-dir", type=Path, default=GE.work_dir("flipcut_full_ep"))
     ap.add_argument("--dry-run", action="store_true", help="narration + camera/border QC only, no frames")
     ap.add_argument("--voice", default="en-US-BrianNeural")
-    ap.add_argument("--rate", default="+16%")
+    ap.add_argument("--rate", default="+5%", help="+5%%: GGT overall ~180-190 WPM (+16%% measured 210.6 WPM overall)")
     args = ap.parse_args()
     args.out_mp4.parent.mkdir(parents=True, exist_ok=True)
     args.work_dir.mkdir(parents=True, exist_ok=True)
@@ -348,6 +374,7 @@ def main():
     num_t = {b["beat_id"]: next((e["t_appear"] for e in b["events"] if e["type"] == "number_label"), None) for b in spec["beats"]}
     route_ev = {b["beat_id"]: next((e for e in b["events"] if e["type"] == "route_follow"), None) for b in spec["beats"]}
 
+    band_a = caption_band_alpha()
     n_frames = int(round(total * FPS))
     print(f"[5/5] rendering {n_frames} frames -> {args.out_mp4}", flush=True)
     ff = [GE.ffmpeg(), "-y", "-nostdin", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS),
@@ -414,8 +441,7 @@ def main():
             u = 1.0 if bid != "b08_cape" else max(0.03, min(1.0, (tt - ev["t0"]) / max(0.1, (ev["t1"] - ev["t0"]) * 1.25)))
             n = max(2, int(round(u * len(cape_dense))))
             pts = [scr(p) for p in cape_dense[:n]]
-            for q in range(0, len(pts) - 1, 2):
-                d.line([pts[q], pts[q + 1]], fill=(255, 201, 60, 235), width=7)
+            dashed(d, pts)
             if len(pts) >= 2 and bid == "b08_cape":
                 R.draw_ship_icon(d, pts[-1][0], pts[-1][1], math.atan2(pts[-1][1] - pts[-2][1], pts[-1][0] - pts[-2][0]), 17.0)
             if bi >= I("b09_detour"):
@@ -513,6 +539,9 @@ def main():
             if tt < bs[bi] + 2.2:
                 R.draw_map_label(ov, x, y + 64, "BAB EL-MANDEB", f_lbl)
 
+        ova = np.asarray(ov).copy()
+        ova[:, :, 3] = (ova[:, :, 3].astype(np.float32) * band_a).astype(np.uint8)
+        ov = Image.fromarray(ova, "RGBA")
         draw_captions(ov, chunks[bi], max(0.0, tt - bs[bi]), f_cap)
         out = Image.alpha_composite(pil, ov).convert("RGB")
         proc.stdin.write(cv2.cvtColor(np.asarray(out), cv2.COLOR_RGB2BGR).tobytes())

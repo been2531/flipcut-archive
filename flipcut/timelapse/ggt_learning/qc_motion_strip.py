@@ -206,8 +206,28 @@ def analyze_captions(bgr: np.ndarray) -> dict:
     base_row = r0 + int(dense[-1]) if dense.size else r1
     baseline_px = float(y0 + base_row + 1) * SCALE_TO_1080
     top_px = float(y0 + r0) * SCALE_TO_1080
-    cols = np.where(np.sum(clean[r0 : r1 + 1] > 0, axis=0) > 0)[0]
-    width_px = float(cols[-1] - cols[0] + 1) * SCALE_TO_1080 if cols.size else 0.0
+    # Caption line width: chain of ink runs around the frame centre (captions are centred) whose
+    # gaps are <= 56px @1080 (word spaces + dropped punctuation ~20-50px). Stray map ink in the band (route dashes,
+    # coast) further away is not part of the caption line.
+    col_ink = np.sum(clean[r0 : r1 + 1] > 0, axis=0) > 0
+    cols = np.where(col_ink)[0]
+    width_px = 0.0
+    if cols.size:
+        runs, a = [], int(cols[0])
+        for c0, c1 in zip(cols[:-1], cols[1:]):
+            if c1 - c0 > 1:
+                runs.append((a, int(c0)))
+                a = int(c1)
+        runs.append((a, int(cols[-1])))
+        cx = ANALYZE_W / 2.0
+        k = min(range(len(runs)), key=lambda i: 0 if runs[i][0] <= cx <= runs[i][1] else min(abs(runs[i][0] - cx), abs(runs[i][1] - cx)))
+        gap_max = 56.0 / SCALE_TO_1080
+        lo_i = hi_i = k
+        while lo_i > 0 and runs[lo_i][0] - runs[lo_i - 1][1] <= gap_max:
+            lo_i -= 1
+        while hi_i < len(runs) - 1 and runs[hi_i + 1][0] - runs[hi_i][1] <= gap_max:
+            hi_i += 1
+        width_px = float(runs[hi_i][1] - runs[lo_i][0] + 1) * SCALE_TO_1080
     bot_px = float(y0 + sig_bands[-1][1]) * SCALE_TO_1080
     span_px = float((sig_bands[-1][1] - sig_bands[0][0] + 1) * SCALE_TO_1080)
     return {
