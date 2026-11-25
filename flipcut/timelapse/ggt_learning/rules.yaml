@@ -85,6 +85,10 @@ motion_strip_qc:                          # dense 0.4s frame-strip QC normalized
   bottom_edge_dark_strip_warn_delta: 22.0 # WARN if bottom 6% luma drops >22 below 82-94% band
   bottom_edge_dark_strip_fail_delta: 35.0 # FAIL if bottom 6% luma drops >35 (hard plate edge band)
   border_stroke_px_bounds: [0.8, 4.5]     # effective country-border px on 1080 grid (multi_plate.py; ggt_precision ~2px@720p = ~3px@1080)
+  edge_smear_px_warn: 12.0                # WARN if BORDER_REPLICATE edge smear >=12px (@1080p)
+  edge_smear_px_fail: 20.0                # FAIL if BORDER_REPLICATE edge smear >=20px (@1080p)
+  border_flicker_rel_warn: 0.20           # WARN if symmetric aligned thin-border flicker median >=0.20
+  border_flicker_rel_fail: 0.26           # FAIL if symmetric aligned thin-border flicker median >=0.26
 
 playlists:
   biblical:

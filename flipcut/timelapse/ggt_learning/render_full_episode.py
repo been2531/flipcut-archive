@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Full-length (70-100s) GGT-style test episode: Red Sea / Bab el-Mandeb shipping crisis.
 
-modern_geo playlist, ONE event per episode, 12 narration beats. Uses:
+modern_geo playlist, ONE event per episode, 15 narration beats. Uses:
   * geoglobetales_presets.json camera_policy (event-bound planner, measured bounds incl. glide bound)
-  * multi_plate.PlateStack (z6 + z7/z8 LOD plates; border stroke capped, crossfaded LOD switch)
+  * multi_plate.PlateStack (global z4 fallback + borderless z6/z7/z8 LOD plates; zero edge smearing)
+  * vector_borders.VectorBorderLayer (2x supersampled shift=4 screen-space AA borders; zero shimmer)
+  * vendored photoreal top-down ship & wake sprites + ocean texture (assets/)
   * render_event_test helpers (edge-tts narration trimmed to word boundaries, SFX mix, stroked type)
   * captions wrapped to rules.yaml motion_strip_qc.subtitle_max_width_px (848px)
 
@@ -22,14 +24,16 @@ from pathlib import Path
 import cv2
 import numpy as np
 import yaml
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 from shapely.geometry import Polygon, shape
 
 HERE = Path(__file__).resolve().parent
+ASSETS_DIR = HERE / "assets"
 sys.path.insert(0, str(HERE))
 import ggt_env as GE  # noqa: E402
 import camera_planner as CP  # noqa: E402
 import multi_plate as MP  # noqa: E402
+import vector_borders as VB  # noqa: E402
 import render_event_test as R  # noqa: E402
 
 W, H, FPS = R.W, R.H, R.FPS
@@ -42,9 +46,14 @@ BAB = (43.40, 12.58)
 SUEZ = (32.55, 30.00)
 ASIA_ROUTE = [[72.0, 9.0], [60.0, 12.5], [51.0, 12.6], [45.0, 12.0], BAB, [41.5, 15.8], [39.0, 20.0], [36.5, 24.0],
               [33.8, 27.6], SUEZ, [31.6, 31.9], [26.0, 34.2], [16.0, 36.6], [6.0, 37.6]]
-CAPE_ROUTE = [[60.0, 12.5], [52.0, 6.0], [44.5, -5.0], [42.5, -17.5], [37.0, -30.5], [27.0, -36.2], [18.4, -35.6],
-              [12.0, -28.0], [5.0, -10.0], [-12.0, 6.0], [-19.0, 20.0], [-14.5, 33.0], [-10.5, 39.0], [-6.0, 36.2]]
-HOUTHI_ZONE = Polygon([(42.5, 17.6), (45.3, 17.5), (45.7, 15.6), (45.1, 14.6), (44.3, 13.7), (43.3, 13.0), (42.5, 14.0)])
+CAPE_ROUTE = [[60.0, 12.5], [55.5, 9.2], [50.0, 2.0], [44.2, -7.5], [42.0, -18.0], [36.5, -30.5], [27.0, -36.2],
+              [18.4, -35.6], [12.0, -28.0], [5.0, -10.0], [-12.0, 6.0], [-19.0, 20.0], [-14.5, 33.0], [-10.5, 39.0], [-6.0, 36.2]]
+# Detailed northwest Yemen highland + Red Sea coast control zone (feathered when baked onto plates)
+HOUTHI_ZONE = Polygon([
+    (42.3, 17.5), (43.8, 17.6), (44.8, 17.3), (45.2, 16.4), (45.3, 15.4),
+    (44.9, 14.5), (44.5, 13.8), (43.9, 13.2), (43.35, 12.75), (43.1, 13.3),
+    (42.85, 14.4), (42.65, 15.5), (42.5, 16.6),
+])
 STRAIT_LINE = [(43.33, 12.47), (43.47, 12.70)]   # Ras Siyyan (Djibouti) -> Ras Menheli (Yemen), ~29 km
 ATTACKS = [(42.0, 14.9), (42.9, 13.4), (43.6, 12.35), (44.6, 12.15), (41.4, 15.9)]
 
@@ -82,13 +91,7 @@ def shrink(b, f=0.86):
 
 
 def build_scene_spec(bs: list[float], be: list[float]) -> dict:
-    """Camera events bound to narration timing (TTS word boundaries), never fixed timers.
-
-    Pattern per beat: event-bound transition (arrive ~35-45% of the line) -> read hold on the
-    key number/label (1.0-1.2s) -> slow settle drift (~14% zoom, keeps it 'moving' but under the
-    glide threshold). Long hops go through a wide intermediate state (zoom-through) so the
-    normalised pan speed stays under the measured p90 bound.
-    """
+    """Camera events bound to narration timing (TTS word boundaries), never fixed timers."""
     I = {k: i for i, k in enumerate(ORDER)}
 
     def mid(k, f):
@@ -125,12 +128,12 @@ def build_scene_spec(bs: list[float], be: list[float]) -> dict:
         hold(k, 0.55, "12%", 1.1)], focus=bb(BAB, 3.2), start_pad_frac=0.3,
         settle=bb((38.0, 19.0), 16.5, 17.5), pad=0.15))
     k = "b02_route"
-    rb = route_box = [28.0, 10.0, 52.0, 34.0]
+    rb = [28.0, 10.0, 52.0, 34.0]
     B.append(beat(k, ["RED SEA", "SUEZ CANAL", "EUROPE"], [
-        {"type": "route_follow", "t0": t0(k) + 0.15, "t1": mid(k, 0.62), "waypoints": [list(p) for p in ASIA_ROUTE[3:11]],
+        {"type": "route_follow", "t0": t0(k) + 0.15, "t1": mid(k, 0.56), "waypoints": [list(p) for p in ASIA_ROUTE[3:11]],
          "span_deg_start": 24.0, "span_deg_end": 26.0},
-        hold(k, 0.64, "suez", 0.6),
-        go(k, mid(k, 0.64) + 0.6, mid(k, 0.98), [8.0, 26.0, 36.0, 42.0], 0.2, 30.0)]))
+        hold(k, 0.58, "suez", 0.6),
+        go(k, mid(k, 0.58) + 0.6, mid(k, 0.97), [8.0, 26.0, 36.0, 42.0], 0.2, 30.0)]))
     k = "b03_record"
     B.append(beat(k, ["SUEZ CANAL", "26,434"], [go(k, t0(k), mid(k, 0.42), bb(SUEZ, 3.0), 0.3, 9.0, "chokepoint_focus"),
                                                 hold(k, 0.45, "26,434", 1.1)], settle=shrink(bb(SUEZ, 3.0))))
@@ -139,7 +142,7 @@ def build_scene_spec(bs: list[float], be: list[float]) -> dict:
     k = "b04_houthis"
     yb = [41.0, 11.5, 49.0, 18.5]
     B.append(beat(k, ["YEMEN", "HOUTHIS", "BAB EL-MANDEB"], [go(k, t0(k), mid(k, 0.4), yb, 0.25, 12.0),
-                                                            hold(k, 0.62, "HOUTHIS", 1.0)], settle=shrink(yb)))
+                                                           hold(k, 0.62, "HOUTHIS", 1.0)], settle=shrink(yb)))
     k = "b05_attacks"
     ab = [40.0, 11.0, 46.0, 17.0]
     B.append(beat(k, ["NOV 2023"], [go(k, t0(k), mid(k, 0.3), ab, 0.3, 11.0, "chokepoint_focus"), hold(k, 0.33, "NOV 2023", 1.0)],
@@ -156,10 +159,14 @@ def build_scene_spec(bs: list[float], be: list[float]) -> dict:
     pb = [30.0, 10.0, 47.0, 32.0]
     B.append(beat(k, ["RED SEA"], [go(k, t0(k), mid(k, 0.42), pb, 0.2, 24.0), hold(k, 0.5, "route_red", 1.0)], settle=shrink(pb, 0.88), pad=0.2))
     k = "b08_cape"
+    # Break the 4.4s glide cleanly with a brief mid-voyage read hold on "AFRICA" -> "CAPE OF GOOD HOPE"
     B.append(beat(k, ["CAPE OF GOOD HOPE", "AFRICA"], [
-        {"type": "route_follow", "t0": t0(k) + 0.15, "t1": mid(k, 0.78), "waypoints": [list(p) for p in CAPE_ROUTE[:8]],
-         "span_deg_start": 46.0, "span_deg_end": 50.0},
-        hold(k, 0.8, "cape", 0.6)]))
+        {"type": "route_follow", "t0": t0(k) + 0.12, "t1": mid(k, 0.44), "waypoints": [list(p) for p in CAPE_ROUTE[:5]],
+         "span_deg_start": 44.0, "span_deg_end": 48.0},
+        hold(k, 0.40, "africa_mid", 0.65),
+        {"type": "route_follow", "t0": mid(k, 0.40) + 0.65, "t1": mid(k, 0.85), "waypoints": [list(p) for p in CAPE_ROUTE[4:9]],
+         "span_deg_start": 48.0, "span_deg_end": 50.0},
+        hold(k, 0.85, "cape", 0.55)]))
     k = "b09_detour"
     db = [-24.0, -38.0, 64.0, 44.0]
     B.append(beat(k, ["+6,000 km"], [go(k, t0(k), mid(k, 0.4), db, 0.05, 84.0), hold(k, 0.42, "+6,000 km", 1.2)],
@@ -220,8 +227,7 @@ def draw_captions(ov, chunks, t_local, f_cap, space=14.0):
 
 
 def load_country(gj: dict, name: str):
-    geoms = [shape(f["geometry"]) for f in gj["features"] if (f["properties"].get("name") or "") == name]
-    return geoms
+    return [shape(f["geometry"]) for f in gj["features"] if (f["properties"].get("name") or "") == name]
 
 
 def rings_of(geom) -> list[list[tuple[float, float]]]:
@@ -234,6 +240,8 @@ def dashed(d, pts, on=24.0, off=16.0, fill=(255, 201, 60, 235), width=7):
     carry, drawing = 0.0, True
     for (x0, y0), (x1, y1) in zip(pts[:-1], pts[1:]):
         seg = math.hypot(x1 - x0, y1 - y0)
+        if seg < 1e-4:
+            continue
         pos = 0.0
         while pos < seg:
             lim = (on if drawing else off) - carry
@@ -245,6 +253,137 @@ def dashed(d, pts, on=24.0, off=16.0, fill=(255, 201, 60, 235), width=7):
             carry += step
             if carry >= (on if drawing else off) - 1e-6:
                 carry, drawing = 0.0, not drawing
+
+
+def draw_arrowhead(d: ImageDraw.ImageDraw, pts: list[tuple[float, float]], fill: tuple, outline: tuple, size: float = 16.0):
+    if len(pts) < 2:
+        return
+    p0, p1 = pts[-2], pts[-1]
+    dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+    if dx * dx + dy * dy < 1e-4 and len(pts) >= 3:
+        p0 = pts[-3]
+        dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+    ang = math.atan2(dy, dx)
+    ca, sa = math.cos(ang), math.sin(ang)
+    tip = (p1[0] + ca * size * 0.55, p1[1] + sa * size * 0.55)
+    b1 = (p1[0] - ca * size * 0.7 - sa * size * 0.55, p1[1] - sa * size * 0.7 + ca * size * 0.55)
+    b2 = (p1[0] - ca * size * 0.7 + sa * size * 0.55, p1[1] - sa * size * 0.7 - ca * size * 0.55)
+    d.polygon([tip, b1, b2], fill=fill, outline=outline)
+
+
+def load_ship_sprites() -> dict[str, Image.Image]:
+    """Load vendored top-down photoreal ship & wake RGBA assets (+X bow convention)."""
+    def prep(fn: str) -> Image.Image:
+        im = Image.open(ASSETS_DIR / fn).convert("RGBA")
+        # Gently calm saturation toward documentary tone
+        arr = np.asarray(im, dtype=np.float32)
+        hsv = cv2.cvtColor(arr[:, :, :3].astype(np.uint8), cv2.COLOR_RGB2HSV).astype(np.float32)
+        hsv[:, :, 1] *= 0.88
+        arr[:, :, :3] = cv2.cvtColor(np.clip(hsv, 0, 255).astype(np.uint8), cv2.COLOR_HSV2RGB)
+        return Image.fromarray(arr.astype(np.uint8), "RGBA")
+
+    return {
+        "container": prep("container_neopanamax_photoreal_3d.png"),
+        "tanker": prep("tanker_vlcc_photoreal_3d.png"),
+        "wake": Image.open(ASSETS_DIR / "wake_photoreal_matte.png").convert("RGBA"),
+    }
+
+
+def paste_ship_with_wake(
+    ov: Image.Image,
+    x: float,
+    y: float,
+    angle_rad: float,
+    length_px: float,
+    ship_im: Image.Image,
+    wake_im: Image.Image | None = None,
+    with_wake: bool = True,
+    wake_alpha: float = 0.62,
+):
+    """Composite top-down photoreal ship + trailing Kelvin V-wake + soft world-fixed drop shadow."""
+    deg = -math.degrees(angle_rad)  # PIL rotate is CCW; screen Y is downward
+    ca, sa = math.cos(angle_rad), math.sin(angle_rad)
+
+    if with_wake and wake_im is not None:
+        w_len = max(24, int(round(length_px * 2.35)))
+        w_h = max(12, int(round(w_len * (wake_im.height / wake_im.width))))
+        wk = wake_im.resize((w_len, w_h), Image.Resampling.LANCZOS)
+        # Attenuate wake alpha so foam & turquoise wash sit naturally on ocean
+        wk_arr = np.asarray(wk, dtype=np.float32)
+        wk_arr[:, :, 3] *= wake_alpha
+        wk = Image.fromarray(np.clip(wk_arr, 0, 255).astype(np.uint8), "RGBA")
+        wk_rot = wk.rotate(deg, expand=True, resample=Image.Resampling.BICUBIC)
+        # Wake apex is at +X edge; place apex near ship's bow (trailing behind stern)
+        back_dist = length_px * 0.72
+        wx = x - ca * back_dist
+        wy = y - sa * back_dist
+        ov.alpha_composite(wk_rot, (int(round(wx - wk_rot.width * 0.5)), int(round(wy - wk_rot.height * 0.5))))
+
+    s_len = max(16, int(round(length_px)))
+    s_h = max(8, int(round(s_len * (ship_im.height / ship_im.width))))
+    sh = ship_im.resize((s_len, s_h), Image.Resampling.LANCZOS)
+    sh_rot = sh.rotate(deg, expand=True, resample=Image.Resampling.BICUBIC)
+
+    # Soft drop shadow under ship (screen-consistent direction, matching text shadows)
+    alpha_mask = sh_rot.getchannel("A")
+    shad = Image.new("RGBA", sh_rot.size, (8, 12, 16, 0))
+    shad.putalpha(alpha_mask.point(lambda a: int(a * 0.42)))
+    shad = shad.filter(ImageFilter.GaussianBlur(radius=4))
+    px = int(round(x - sh_rot.width * 0.5))
+    py = int(round(y - sh_rot.height * 0.5))
+    ov.alpha_composite(shad, (px + 4, py + 6))
+    ov.alpha_composite(sh_rot, (px, py))
+
+
+def draw_attack_burst(ov: Image.Image, d: ImageDraw.ImageDraw, ax: float, ay: float, age: float):
+    """Calm documentary smoke plume + warm ember core + crisp shockwave ring (no cartoon blobs)."""
+    # Expanding red-orange shockwave ring
+    if age < 0.85:
+        rr = 14 + 58 * min(1.0, age / 0.55)
+        al = int(220 * max(0.0, 1.0 - age / 0.85))
+        if al > 0:
+            d.ellipse((ax - rr, ay - rr, ax + rr, ay + rr), outline=(228, 76, 52, al), width=4)
+    # Soft dark smoke plume drifting slightly NE
+    smoke_al = int(155 * max(0.35, 1.0 - age / 5.0))
+    for k, (ox, oy, r) in enumerate([(-4, -5, 15), (5, -10, 13), (-2, -14, 11)]):
+        drift = min(14.0, age * 4.5)
+        sx, sy = ax + ox + drift * 0.35, ay + oy - drift * 0.5
+        d.ellipse((sx - r, sy - r, sx + r, sy + r), fill=(28, 28, 30, int(smoke_al * (0.85 - 0.15 * k))))
+    # Warm ember center
+    core_al = int(235 * max(0.55, 1.0 - age / 4.0))
+    d.ellipse((ax - 8, ay - 8, ax + 8, ay + 8), fill=(224, 72, 46, core_al), outline=(14, 16, 20, 230), width=2)
+    d.ellipse((ax - 3.5, ay - 3.5, ax + 3.5, ay + 3.5), fill=(252, 182, 86, core_al))
+
+
+def blend_ocean_texture(frame_bgr: np.ndarray, ocean_tile_bgr: np.ndarray, lon: float, lat: float, span: float) -> np.ndarray:
+    """Subtle world-anchored aerial ocean texture blended lightly onto sea pixels only."""
+    # Sea detection on pure borderless DEM frame (blue/teal dominant over red)
+    b = frame_bgr[:, :, 0].astype(np.int16)
+    g = frame_bgr[:, :, 1].astype(np.int16)
+    r = frame_bgr[:, :, 2].astype(np.int16)
+    sea = ((b - r) >= 12) & ((g - r) >= 3)
+    if not np.any(sea):
+        return frame_bgr
+    # World-Mercator-locked seamless ocean texture via subpixel remap (scales & pans cleanly, zero swim)
+    th, tw = ocean_tile_bgr.shape[:2]
+    alpha_zoom = 0.22 - 0.14 * max(0.0, min(1.0, (span - 10.0) / 55.0))
+    if alpha_zoom <= 0.02:
+        return frame_bgr
+    cx = (lon + 180.0) / 360.0
+    cy = MP.lat_to_merc_y(lat)
+    s_norm = W / max(1e-6, span / 360.0)
+    tile_merc = 14.0 / 360.0
+    xs_m = np.mod((cx + (np.arange(W, dtype=np.float32) - W * 0.5) / s_norm) / tile_merc * tw, tw).astype(np.float32)
+    ys_m = np.mod((cy + (np.arange(H, dtype=np.float32) - H * 0.5) / s_norm) / tile_merc * th, th).astype(np.float32)
+    map_x = np.broadcast_to(xs_m[None, :], (H, W))
+    map_y = np.broadcast_to(ys_m[:, None], (H, W))
+    tex = cv2.remap(ocean_tile_bgr, map_x, map_y, interpolation=cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP).astype(np.float32)
+    # High-pass detail around tile mean so base bathymetry hue/luma stays intact
+    delta = (tex - tex.mean(axis=(0, 1), keepdims=True)) * 0.75
+    out = frame_bgr.astype(np.float32)
+    sea_f = cv2.GaussianBlur(sea.astype(np.float32), (5, 5), 0)[..., None] * alpha_zoom
+    out = out + delta * sea_f
+    return np.clip(out, 0, 255).astype(np.uint8)
 
 
 def caption_band_alpha() -> np.ndarray:
@@ -262,8 +401,8 @@ def ease(u):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--plates-dir", type=Path, default=GE.work_dir("flipcut_full_ep") / "dem_plate")
-    ap.add_argument("--out-mp4", type=Path, default=GE.out_dir() / "full_redsea_bab_el_mandeb.mp4")
+    ap.add_argument("--plates-dir", type=Path, default=GE.work_dir("flipcut_full_ep") / "dem_plate_v2")
+    ap.add_argument("--out-mp4", type=Path, default=GE.out_dir() / "full_redsea_bab_el_mandeb_v2.mp4")
     ap.add_argument("--work-dir", type=Path, default=GE.work_dir("flipcut_full_ep"))
     ap.add_argument("--dry-run", action="store_true", help="narration + camera/border QC only, no frames")
     ap.add_argument("--voice", default="en-US-BrianNeural")
@@ -312,8 +451,8 @@ def main():
     st_rows = []
     for (stype, _), s0, s1 in zip(LINES, bs, be):
         p10, med, p90 = rng[stype]["duration_s"]
-        d = s1 - s0
-        st_rows.append({"type": stype, "dur_s": round(d, 2), "ggt_p10_med_p90": [p10, med, p90], "in_p10_p90": p10 <= d <= p90})
+        d_s = s1 - s0
+        st_rows.append({"type": stype, "dur_s": round(d_s, 2), "ggt_p10_med_p90": [p10, med, p90], "in_p10_p90": p10 <= d_s <= p90})
     Path(f"{stem}.scene_types.json").write_text(json.dumps(st_rows, indent=1))
 
     # 3. plates + border QC over the whole plan
@@ -332,8 +471,7 @@ def main():
     lo_b, hi_b = MP.BORDER_PX_BOUNDS_1080
     bqc["out_of_bounds_t_s"] = [round(fi * 3 / FPS, 2) for fi, v in enumerate(border) if not (lo_b <= v <= hi_b)][:40]
     bqc["lod_frames_sampled"] = lod_use
-    bqc["single_z6_equivalent_max_px"] = round(max(MP.effective_border_px(3.6, MP.view_upscale(plan.evaluate(fi / FPS)[2], 6))
-                                                   for fi in range(0, int(total * FPS), 3)), 2)
+    bqc["borders_mode"] = "screen_space_vector_aa_2x" if not stack.plates[0].get("borders_baked", True) else "baked_lod"
     Path(f"{stem}.border_qc.json").write_text(json.dumps(bqc, indent=1))
     print(f"[3/5] border stroke: {bqc}", flush=True)
     if args.dry_run:
@@ -346,13 +484,19 @@ def main():
     for b in spec["beats"]:
         for ev in b["events"]:
             if ev["type"] == "number_label":
-                sfx.append((ev["t_appear"], "thud" if ev["text"] not in ("route_red",) else "tick_pop"))
-    for i, a in enumerate(ATTACKS):
+                sfx.append((ev["t_appear"], "thud" if ev["text"] not in ("route_red", "africa_mid") else "tick_pop"))
+    for i, _ in enumerate(ATTACKS):
         sfx.append((bs[ORDER.index("b05_attacks")] + 1.0 + i * 0.45, "thud"))
     audio = args.work_dir / "audio_mix.wav"
     R.build_audio_track(infos, bs, sfx, total, args.work_dir, audio)
 
-    # 5. frames
+    # 5. frames + screen-space vector borders + vendored photoreal assets
+    gj_paths = [
+        args.plates_dir / "world_dem_z4_smoothed_borders.geojson",
+        args.plates_dir / "africa_redsea_dem_z6_smoothed_borders.geojson",
+    ]
+    border_layer = VB.VectorBorderLayer(gj_paths)
+
     z6 = next(p for p in stack.plates if p["z"] == 6)
     gj_path = Path(z6["smoothed_borders_geojson"])
     if not gj_path.exists():
@@ -360,14 +504,19 @@ def main():
     gj = json.loads(gj_path.read_text())
     yemen = load_country(gj, "Yemen")
     houthi = [g.intersection(HOUTHI_ZONE) for g in yemen]
+    houthi_rings = [r for g in houthi for r in rings_of(g)]
     egypt = load_country(gj, "Egypt")
-    stack.add_tint("houthi", [r for g in houthi for r in rings_of(g)], (40, 52, 196), 0.42)
-    stack.add_tint("egypt", [r for g in egypt for r in rings_of(g)], (52, 130, 158), 0.30)
+    stack.add_tint("houthi", houthi_rings, (44, 52, 188), 0.36, feather_px=18)
+    stack.add_tint("egypt", [r for g in egypt for r in rings_of(g)], (56, 134, 162), 0.28, feather_px=14)
+
+    sprites = load_ship_sprites()
+    ocean_tile = cv2.imread(str(ASSETS_DIR / "ocean_photo_seamless.jpg"))
 
     asia_dense = R.smooth_catmull_rom([tuple(p) for p in ASIA_ROUTE], 14)
     cape_dense = R.smooth_catmull_rom([tuple(p) for p in CAPE_ROUTE], 14)
     yv, xv = np.mgrid[0:H, 0:W].astype(np.float32)
-    vig = np.clip(1.0 - 0.28 * np.clip(((xv - W / 2) / (W / 2)) ** 2 + ((yv - H * 0.42) / (H * 0.58)) ** 2 - 0.42, 0, 2), 0.68, 1.0)[..., None]
+    # Gentler documentary vignette (min 0.78 instead of 0.68) matching GGT luma & ocean tone
+    vig = np.clip(1.0 - 0.19 * np.clip(((xv - W / 2) / (W / 2)) ** 2 + ((yv - H * 0.44) / (H * 0.58)) ** 2 - 0.45, 0, 2), 0.78, 1.0)[..., None]
     f_num, f_unit = R.load_font(86, family="anton"), R.load_font(64, family="anton")
     f_lbl, f_cap = R.load_font(50, True, "inter"), R.load_font(64, True, "inter")
     chunks = [caption_chunks(info["words"], f_cap, SUB_MAX_W) for info in infos]
@@ -401,8 +550,13 @@ def main():
             tw = ease((tt - (bs[bi] + (be[bi] - bs[bi]) * 0.5)) / 0.6) if bid == "b04_houthis" else 1.0
         elif bid == "b11_egypt":
             tint, tw = "egypt", ease((tt - bs[bi]) / 0.6)
+
         frame, _ = stack.render(lon, lat, span, tint, tw)
+        if ocean_tile is not None:
+            frame = blend_ocean_texture(frame, ocean_tile, lon, lat, span)
+        frame = border_layer.render(frame, lon, lat, span)
         frame = np.clip(frame.astype(np.float32) * vig, 0, 255).astype(np.uint8)
+
         pil = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)).convert("RGBA")
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(ov)
@@ -423,29 +577,44 @@ def main():
         def shown(k):
             return num_t.get(k) is not None and tt >= num_t[k]
 
+        # Subtle Houthi perimeter line on top of feathered tint
+        if tint == "houthi" and tw > 0.1:
+            al_h = int(165 * tw)
+            for ring in houthi_rings:
+                pts_h = [scr(p) for p in ring]
+                if len(pts_h) >= 3:
+                    d.line(pts_h, fill=(215, 58, 44, al_h), width=3, joint="curve")
+
         # --- routes ---
         if I("b02_route") <= bi <= I("b07_pullout_lines"):
             ev = route_ev["b02_route"]
             u = 1.0 if bid != "b02_route" else max(0.03, min(1.0, (tt - ev["t0"]) / max(0.1, ev["t1"] - ev["t0"])))
-            # draw the full Asia->Europe line progressively: route_follow covers the Red Sea leg; rest eases in
             n = max(2, int(round(u * len(asia_dense))))
             pts = [scr(p) for p in asia_dense[:n]]
             red = bid == "b07_pullout_lines" and tt >= num_t[bid] - 0.4
             fade = 1.0 - 0.55 * ease((tt - num_t[bid]) / 0.8) if bid == "b07_pullout_lines" else 1.0
-            d.line(pts, fill=(10, 14, 18, int(210 * fade)), width=11, joint="curve")
-            d.line(pts, fill=(RED[:3] + (int(240 * fade),)) if red else (255, 201, 60, 235), width=6, joint="curve")
+            col_core = (RED[:3] + (int(240 * fade),)) if red else (255, 201, 60, 238)
+            d.line(pts, fill=(10, 14, 18, int(215 * fade)), width=12, joint="curve")
+            d.line(pts, fill=col_core, width=6, joint="curve")
             if bid == "b02_route" and len(pts) >= 2:
-                R.draw_ship_icon(d, pts[-1][0], pts[-1][1], math.atan2(pts[-1][1] - pts[-2][1], pts[-1][0] - pts[-2][0]), 18.0)
+                ang = math.atan2(pts[-1][1] - pts[-2][1], pts[-1][0] - pts[-2][0])
+                draw_arrowhead(d, pts, col_core, (10, 14, 18, 225), size=14.0)
+                paste_ship_with_wake(ov, pts[-1][0], pts[-1][1], ang, 108.0, sprites["container"], sprites["wake"], with_wake=True)
+
         if bi >= I("b08_cape"):
             ev = route_ev["b08_cape"]
-            u = 1.0 if bid != "b08_cape" else max(0.03, min(1.0, (tt - ev["t0"]) / max(0.1, (ev["t1"] - ev["t0"]) * 1.25)))
+            u = 1.0 if bid != "b08_cape" else max(0.03, min(1.0, (tt - bs[bi] - 0.12) / max(0.1, (be[bi] - bs[bi]) * 0.78)))
             n = max(2, int(round(u * len(cape_dense))))
             pts = [scr(p) for p in cape_dense[:n]]
-            dashed(d, pts)
+            dashed(d, pts, on=24.0, off=15.0, fill=(10, 14, 18, 175), width=11)
+            dashed(d, pts, on=24.0, off=15.0, fill=(255, 201, 60, 238), width=6)
             if len(pts) >= 2 and bid == "b08_cape":
-                R.draw_ship_icon(d, pts[-1][0], pts[-1][1], math.atan2(pts[-1][1] - pts[-2][1], pts[-1][0] - pts[-2][0]), 17.0)
+                ang = math.atan2(pts[-1][1] - pts[-2][1], pts[-1][0] - pts[-2][0])
+                draw_arrowhead(d, pts, (255, 201, 60, 238), (10, 14, 18, 225), size=15.0)
+                paste_ship_with_wake(ov, pts[-1][0], pts[-1][1], ang, 98.0, sprites["container"], sprites["wake"], with_wake=True)
             if bi >= I("b09_detour"):
-                d.line([scr(p) for p in asia_dense], fill=(228, 68, 52, 120), width=5, joint="curve")
+                d.line([scr(p) for p in asia_dense], fill=(228, 68, 52, 130), width=5, joint="curve")
+
         # --- per-beat typography / effects (map-embedded, no boxes) ---
         if bid == "b01_hook":
             x, y = scr(BAB)
@@ -482,21 +651,17 @@ def main():
                 ta = 1.0 + i * 0.45
                 if t_loc >= ta:
                     ax, ay = scr(a)
-                    age = t_loc - ta
-                    rr = 14 + 60 * min(1.0, age / 0.5)
-                    al = int(245 * max(0.0, 1 - age / 0.7))
-                    if al > 0:
-                        d.ellipse((ax - rr, ay - rr, ax + rr, ay + rr), outline=(235, 64, 48, al), width=6)
-                    d.ellipse((ax - 9, ay - 9, ax + 9, ay + 9), fill=(235, 64, 48, 240), outline=(12, 16, 20, 255), width=2)
+                    draw_attack_burst(ov, d, ax, ay, t_loc - ta)
             if shown(bid):
                 x, y = scr((41.0, 16.4))
                 R.draw_map_number(ov, x, y, "NOV 2023", None, fill_primary=WHITE, f_num=f_unit, f_unit=f_unit)
         elif bid == "b05b_galaxy":
             x, y = scr(GALAXY)
             t_loc = tt - bs[bi]
-            rr = 16 + 10 * abs(math.sin(t_loc * 5))
-            d.ellipse((x - rr, y - rr, x + rr, y + rr), outline=(235, 64, 48, 230), width=5)
-            R.draw_ship_icon(d, x, y, math.radians(-60 + min(1.0, t_loc / 3.0) * 70), 20.0)
+            rr = 28 + 12 * abs(math.sin(t_loc * 5))
+            d.ellipse((x - rr, y - rr, x + rr, y + rr), outline=(235, 64, 48, 220), width=4)
+            paste_ship_with_wake(ov, x, y, math.radians(-60 + min(1.0, t_loc / 3.0) * 70), 124.0,
+                                 sprites["tanker"], sprites["wake"], with_wake=True, wake_alpha=0.45)
             if shown(bid):
                 R.draw_map_number(ov, x - 40, y - 140, "GALAXY LEADER", "HIJACKED", fill_primary=WHITE, fill_secondary=(255, 201, 60, 255),
                                   f_num=f_unit, f_unit=R.load_font(50, family="anton"))

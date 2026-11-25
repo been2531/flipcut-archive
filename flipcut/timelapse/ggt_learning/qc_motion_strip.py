@@ -121,6 +121,18 @@ def extract_map_label_lines(bgr: np.ndarray) -> list[dict]:
     y0, y1 = int(ANALYZE_H * 0.14), int(ANALYZE_H * 0.64)
     roi = bgr[y0:y1, :]
     clean = _stroked_glyph_mask(roi, min_h=8, max_h=46, max_w=46)
+    # Reject saturated yellow/amber route dashes before grouping (same guard as analyze_captions)
+    n_c, lab_c, st_c, _ = cv2.connectedComponentsWithStats(clean)
+    hsv_roi = cv2.cvtColor(roi, cv2.COLOR_BGR2HSV)
+    filt = np.zeros_like(clean)
+    for i in range(1, n_c):
+        cx, cy, cw, ch, carea = st_c[i]
+        extent = carea / max(1, cw * ch)
+        med_sat = float(np.median(hsv_roi[cy : cy + ch, cx : cx + cw, 1][lab_c[cy : cy + ch, cx : cx + cw] == i]))
+        if med_sat > 125 and ch <= 14:
+            continue
+        filt[lab_c == i] = 255
+    clean = filt
     line_mask = cv2.dilate(clean, np.ones((2, 13), np.uint8))
     n, lab, st, _ = cv2.connectedComponentsWithStats(line_mask)
     out = []
@@ -251,12 +263,24 @@ def analyze_captions(bgr: np.ndarray) -> dict:
 def measure_shadow_offsets(bgr: np.ndarray) -> list[dict]:
     """Measure soft shadow offset (dx, dy) per isolated tall glyph over uniform map bg."""
     gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
     clean = _stroked_glyph_mask(bgr, min_h=16, max_h=46, max_w=40)
     n, lab, st, _ = cv2.connectedComponentsWithStats(clean)
     samples = []
+    # Precompute centers so we only sample glyphs that have a nearby horizontal neighbor (real text, not lone route curves)
+    cands = []
     for i in range(1, n):
         x, y, w, h, area = st[i]
         if w < 10 or h < 16 or area < 65:
+            continue
+        if x < 8 or y < 8 or (x + w) > (ANALYZE_W - 8) or (y + h) > (ANALYZE_H - 8):
+            continue
+        med_sat = float(np.median(hsv[y : y + h, x : x + w, 1][lab[y : y + h, x : x + w] == i]))
+        if med_sat > 125 and h <= 16:
+            continue
+        cands.append((i, x, y, w, h, area, x + w * 0.5, y + h * 0.5))
+    for i, x, y, w, h, area, cx_i, cy_i in cands:
+        if not any(j != i and abs(cx_j - cx_i) < 40 and abs(cy_j - cy_i) < 14 for j, _, _, _, _, _, cx_j, cy_j in cands):
             continue
         pad = 6
         x0, y0 = max(0, x - pad), max(0, y - pad)
@@ -273,10 +297,10 @@ def measure_shadow_offsets(bgr: np.ndarray) -> list[dict]:
         bg_med = float(np.median(bg_outer))
         bg_std = float(np.std(bg_outer))
         # Only sample where background is uniform enough not to confuse coastline with shadow
-        if bg_med < 44.0 or bg_std > 22.0:
+        if bg_med < 44.0 or bg_std > 13.5:
             continue
         dark_halo = halo_zone & (sub_g < (bg_med - 16.0))
-        if np.sum(dark_halo) < 8:
+        if np.sum(dark_halo) < 28:
             continue
         gy, gx = np.where(sub_m > 0)
         sy, sx = np.where(dark_halo)
@@ -310,6 +334,113 @@ def measure_bottom_strip_anomaly(bgr: np.ndarray) -> float:
     if max_step > 26.0 and med_row_std < 14.0:
         return round(drop, 2)
     return round(min(drop, 12.0), 2)
+
+
+def measure_edge_smear(bgr: np.ndarray) -> dict:
+    """Detect BORDER_REPLICATE edge-smearing streaks along the 4 outer edges (in 1080p px)."""
+    if bgr.shape[1] != ANALYZE_W or bgr.shape[0] != ANALYZE_H:
+        bgr = cv2.resize(bgr, (ANALYZE_W, ANALYZE_H), interpolation=cv2.INTER_AREA)
+    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    edges = {}
+    max_run_1080 = 0.0
+    for name, strip, ax in (
+        ("left", gray[:, :60], 1),
+        ("right", gray[:, -60:][:, ::-1], 1),
+        ("top", gray[:60, :], 0),
+        ("bottom", gray[-60:, :][::-1, :], 0),
+    ):
+        diffs = np.mean(np.abs(np.diff(strip, axis=ax)), axis=1 - ax)
+        perp_std = np.std(strip, axis=1 - ax)
+        run = 0
+        for d_val, p_std in zip(diffs, perp_std):
+            if d_val < 0.16 and p_std > 3.0:
+                run += 1
+            else:
+                break
+        px_1080 = round(float(run * SCALE_TO_1080), 1)
+        edges[name] = px_1080
+        if px_1080 > max_run_1080:
+            max_run_1080 = px_1080
+    return {"max_smear_1080_px": max_run_1080, "edges_1080_px": edges}
+
+
+def symmetric_border_flicker_pair(a_bgr: np.ndarray, b_bgr: np.ndarray) -> float | None:
+    """Symmetric midpoint-aligned thin-border ridge flicker between two 1080x1920 frames."""
+    h, w = a_bgr.shape[:2]
+    ga = cv2.cvtColor(a_bgr, cv2.COLOR_BGR2GRAY)
+    gb = cv2.cvtColor(b_bgr, cv2.COLOR_BGR2GRAY)
+    hsv = cv2.cvtColor(b_bgr, cv2.COLOR_BGR2HSV)
+    m = ~((hsv[:, :, 2] > 170) | ((hsv[:, :, 1] > 145) & (hsv[:, :, 2] > 120)))
+    u = m.astype(np.uint8) * 255
+    u[: int(h * 0.08), :] = 0
+    u[int(h * 0.65) :, :] = 0
+    u[:, : int(w * 0.04)] = 0
+    u[:, -int(w * 0.04) :] = 0
+    valid = cv2.erode(u, np.ones((11, 11), np.uint8))
+    pts = cv2.goodFeaturesToTrack(ga, maxCorners=280, qualityLevel=0.015, minDistance=20, mask=valid)
+    if pts is None or len(pts) < 12:
+        return None
+    p2, st, _ = cv2.calcOpticalFlowPyrLK(ga, gb, pts, None, winSize=(21, 21), maxLevel=4)
+    ok = st.ravel() == 1
+    if int(ok.sum()) < 10:
+        return None
+    M_ab, inl = cv2.estimateAffinePartial2D(pts[ok], p2[ok], method=cv2.RANSAC, ransacReprojThreshold=1.5)
+    if M_ab is None or inl is None:
+        return None
+    sc = float(math.hypot(M_ab[0, 0], M_ab[1, 0]))
+    if float(inl.sum()) / max(1, len(pts)) < 0.40 or not (0.88 <= sc <= 1.13):
+        return None
+    ident = np.array([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]], dtype=np.float64)
+    M_a_mid = 0.5 * (ident + M_ab)
+    M_ba = np.linalg.inv(np.vstack([M_ab, [0.0, 0.0, 1.0]]))[:2, :]
+    M_b_mid = 0.5 * (ident + M_ba)
+    wa = cv2.warpAffine(ga, M_a_mid, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    wb = cv2.warpAffine(gb, M_b_mid, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    ra = np.maximum(0.0, wa.astype(np.float32) - cv2.medianBlur(wa, 11).astype(np.float32))
+    rb = np.maximum(0.0, wb.astype(np.float32) - cv2.medianBlur(wb, 11).astype(np.float32))
+    vm = cv2.warpAffine(valid, M_b_mid, (w, h), flags=cv2.INTER_NEAREST) > 0
+    bmask = vm & ((ra > 7.0) | (rb > 7.0))
+    if int(bmask.sum()) < 100:
+        return None
+    diff = np.abs(ra - rb)[bmask]
+    mean_r = float(np.mean(0.5 * (ra + rb)[bmask]))
+    return float(np.mean(diff) / max(1.0, mean_r))
+
+
+def measure_temporal_border_flicker(video_path: Path, dur_s: float) -> dict:
+    """Sample short 1080p clips across the video to detect border Moire/shimmer during motion."""
+    if dur_s < 1.2:
+        return {"median": 0.0, "p90": 0.0, "samples": 0}
+    fracs = (0.20, 0.50, 0.68, 0.91)
+    scores: list[float] = []
+    for f in fracs:
+        t0 = max(0.0, min(dur_s - 1.1, dur_s * f))
+        cmd = [
+            GE.ffmpeg(), "-nostdin", "-v", "error",
+            "-ss", f"{t0:.2f}", "-t", "1.0", "-i", str(video_path),
+            "-vf", r"select='not(mod(n\,2))'" , "-vsync", "0",
+            "-f", "rawvideo", "-pix_fmt", "rgb24", "-",
+        ]
+        raw = subprocess.check_output(cmd, timeout=30)
+        fbytes = 1080 * 1920 * 3
+        n_fr = len(raw) // fbytes
+        if n_fr < 2:
+            continue
+        frs = [
+            cv2.cvtColor(np.frombuffer(raw[i * fbytes : (i + 1) * fbytes], dtype=np.uint8).reshape((1920, 1080, 3)), cv2.COLOR_RGB2BGR)
+            for i in range(n_fr)
+        ]
+        for a, b in zip(frs[:-1], frs[1:]):
+            val = symmetric_border_flicker_pair(a, b)
+            if val is not None:
+                scores.append(val)
+    if not scores:
+        return {"median": 0.0, "p90": 0.0, "samples": 0}
+    return {
+        "median": round(float(np.median(scores)), 4),
+        "p90": round(float(np.percentile(scores, 90)), 4),
+        "samples": len(scores),
+    }
 
 
 def render_motion_strip_png(
@@ -370,6 +501,7 @@ def evaluate_motion_strip(
     crossfade_overlaps: list[dict] = []
     shadow_samples: list[dict] = []
     bottom_drops: list[tuple[float, float]] = []
+    edge_smears: list[tuple[float, float, dict]] = []
     flagged_t: dict[float, list[str]] = {}
 
     def flag(t_s: float, code: str):
@@ -399,8 +531,9 @@ def evaluate_motion_strip(
                     if not (0.8 <= ar_ratio <= 1.25):
                         continue
                     w_diff_frac = abs(cl["w"] - best["w"]) / max(1.0, min(cl["w"], best["w"]))
+                    a_diff_frac = abs(cl["area"] - best["area"]) / max(1.0, min(cl["area"], best["area"]))
                     h_pop_pct = abs(cl["h"] - best["h"]) / max(1.0, min(cl["h"], best["h"])) * 100.0
-                    if w_diff_frac < 0.30 and h_pop_pct >= warn_pop:
+                    if w_diff_frac < 0.30 and a_diff_frac >= 0.08 and h_pop_pct >= warn_pop:
                         scale_pops.append({
                             "t_s": t_s,
                             "h_prev_1080": round(best["h"] * SCALE_TO_1080, 1),
@@ -428,6 +561,10 @@ def evaluate_motion_strip(
         # 5. Bottom-edge dark strip anomaly
         drop = measure_bottom_strip_anomaly(bgr)
         bottom_drops.append((t_s, drop))
+
+        # 6. Outer edge smearing (BORDER_REPLICATE streaks)
+        es = measure_edge_smear(bgr)
+        edge_smears.append((t_s, es["max_smear_1080_px"], es["edges_1080_px"]))
 
     if len(caption_records) >= 2:
         tops = [c["baseline_1080_px"] for c in caption_records]
@@ -525,6 +662,29 @@ def evaluate_motion_strip(
         f"max flat-strip drop {max_bottom_drop} at t={max_drop_t:.1f}s (WARN >= {btm_w}, FAIL >= {btm_f})",
     )
 
+    max_smear_t, max_smear_px, max_smear_edges = max(edge_smears, key=lambda x: x[1])
+    sm_w = float(rules.get("edge_smear_px_warn", 12.0))
+    sm_f = float(rules.get("edge_smear_px_fail", 20.0))
+    if max_smear_px >= sm_w:
+        for t_s, px, _ in edge_smears:
+            if px >= sm_w:
+                flag(t_s, "SMR")
+    add_check(
+        "edge_smear_px", max_smear_px,
+        "FAIL" if max_smear_px >= sm_f else ("WARN" if max_smear_px >= sm_w else "PASS"),
+        f"max edge streak {max_smear_px}px at t={max_smear_t:.1f}s edges={max_smear_edges} (FAIL >= {sm_f}px)",
+    )
+
+    dur_s, _ = ffprobe_info(video_path)
+    bf = measure_temporal_border_flicker(video_path, dur_s)
+    bf_w = float(rules.get("border_flicker_rel_warn", 0.20))
+    bf_f = float(rules.get("border_flicker_rel_fail", 0.26))
+    add_check(
+        "border_flicker_rel", bf["median"],
+        "FAIL" if bf["median"] >= bf_f else ("WARN" if bf["median"] >= bf_w else "PASS"),
+        f"median={bf['median']}, p90={bf['p90']} across {bf['samples']} aligned pairs (FAIL >= {bf_f})",
+    )
+
     statuses = [c["status"] for c in checks]
     overall = "FAIL" if "FAIL" in statuses else ("WARN" if "WARN" in statuses else "PASS")
     header = (
@@ -554,6 +714,11 @@ def evaluate_motion_strip(
             "shadow_offset_std_px": [dx_std, dy_std],
             "bottom_edge_luma_drop_max": max_bottom_drop,
             "bottom_edge_luma_drop_t_s": max_drop_t,
+            "edge_smear_max_px": max_smear_px,
+            "edge_smear_t_s": max_smear_t,
+            "border_flicker_rel_median": bf["median"],
+            "border_flicker_rel_p90": bf["p90"],
+            "border_flicker_samples": bf["samples"],
         },
         "checks": checks,
     }

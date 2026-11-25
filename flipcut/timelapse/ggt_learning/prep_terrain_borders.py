@@ -35,8 +35,8 @@ TERRARIUM_URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}
 
 PALETTES = {
     "modern_geo": {
-        "sea_deep": np.array([11, 52, 70], dtype=np.float32),
-        "sea_shallow": np.array([34, 96, 120], dtype=np.float32),
+        "sea_deep": np.array([18, 66, 86], dtype=np.float32),
+        "sea_shallow": np.array([42, 108, 130], dtype=np.float32),
         "land_low": np.array([76, 92, 54], dtype=np.float32),
         "land_mid": np.array([104, 100, 62], dtype=np.float32),
         "land_high": np.array([138, 122, 86], dtype=np.float32),
@@ -269,14 +269,16 @@ def main():
     ap.add_argument("--out-dir", type=Path, default=DATA_DIR / "preprocessed_dem")
     ap.add_argument("--border-scale", type=float, default=1.0, help="outer border = 3.6px x scale at plate res")
     ap.add_argument("--save-comparison", action="store_true", help="Save raw-vs-smoothed side-by-side verification crop")
+    ap.add_argument("--no-borders", action="store_true", help="Bake DEM hillshade only; render crisp vector borders in screen space")
     args = ap.parse_args()
 
     lon0, lat0, lon1, lat1 = args.bbox
     wp = 256 * (2 ** args.z)
     x0, x1 = (lon0 + 180.0) / 360.0 * wp, (lon1 + 180.0) / 360.0 * wp
     y0, y1 = lat_to_merc_y(lat1) * wp, lat_to_merc_y(lat0) * wp
-    c0, c1 = int(x0 // 256), int((x1 - 1) // 256)
-    r0, r1 = int(y0 // 256), int((y1 - 1) // 256)
+    max_t = (2 ** args.z) - 1
+    c0, c1 = max(0, int(x0 // 256)), min(max_t, int((x1 - 1e-6) // 256))
+    r0, r1 = max(0, int(y0 // 256)), min(max_t, int((y1 - 1e-6) // 256))
 
     tiles_w, tiles_h = (c1 - c0 + 1) * 256, (r1 - r0 + 1) * 256
     elev_canvas = np.zeros((tiles_h, tiles_w), dtype=np.float32)
@@ -333,7 +335,10 @@ def main():
         })
 
     pal = PALETTES[args.palette]
-    baked = draw_borders_supersampled(hillshade_base, smooth_px, pal=pal, supersample=2, border_scale=args.border_scale)
+    if args.no_borders:
+        baked = hillshade_base
+    else:
+        baked = draw_borders_supersampled(hillshade_base, smooth_px, pal=pal, supersample=2, border_scale=args.border_scale)
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     plate_path = args.out_dir / f"{args.name}.jpg"
@@ -359,8 +364,9 @@ def main():
         "polygons_processed": len(smooth_px),
         "simplify_px": args.simplify_px,
         "chaikin_iters": args.chaikin_iters,
-        "border_scale": args.border_scale,
-        "outer_border_px_at_plate": round(3.6 * args.border_scale, 3),
+        "borders_baked": not args.no_borders,
+        "border_scale": 0.0 if args.no_borders else args.border_scale,
+        "outer_border_px_at_plate": 0.0 if args.no_borders else round(3.6 * args.border_scale, 3),
         "dem_source": "AWS Mapzen Terrarium (SRTM + ETOPO1 + ArcticDEM)",
         "borders_source": str(args.polygons),
     }

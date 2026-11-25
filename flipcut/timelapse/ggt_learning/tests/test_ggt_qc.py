@@ -190,3 +190,78 @@ def test_lod_crossfade_stays_in_border_bounds():
             parts = st.lod_weights(center[0], center[1], float(span))
             px = sum(w * MP.PlateStack.border_px(p, float(span)) for p, w in parts)
             assert lo <= px <= hi, (center, span, [(p["name"], w) for p, w in parts], px)
+
+
+# ---------- 4. t180u-t182u fixes: edge smear, border flicker, shadow consistency ----------
+def test_edge_smear_detected_on_border_replicate(bg):
+    arr = bgr(bg)
+    # Clean frame (textured map) should have zero edge smear
+    assert M.measure_edge_smear(arr)["max_smear_1080_px"] < 12.0
+    # Zoom out past plate edge using BORDER_REPLICATE -> creates smeared edge streaks
+    M_oob = np.array([[0.82, 0.0, -30.0], [0.0, 0.82, -40.0]], dtype=np.float32)
+    oob = cv2.warpAffine(arr, M_oob, (1080, 1920), borderMode=cv2.BORDER_REPLICATE)
+    res = M.measure_edge_smear(oob)
+    assert res["max_smear_1080_px"] >= 20.0, res
+
+
+def test_temporal_border_flicker_detects_shimmer():
+    h, w = 1920, 1080
+    rng = np.random.default_rng(7)
+    base = np.zeros((h, w, 3), dtype=np.uint8)
+    base[:, :] = (46, 92, 74)
+    # Deterministic terrain texture with sharp corners for optical flow lock
+    n1 = cv2.resize(rng.normal(0, 18, (h // 16, w // 16)).astype(np.float32), (w, h), interpolation=cv2.INTER_LINEAR)
+    n2 = cv2.resize(rng.normal(0, 10, (h // 4, w // 4)).astype(np.float32), (w, h), interpolation=cv2.INTER_LINEAR)
+    for c in range(3):
+        base[:, :, c] = np.clip(base[:, :, c].astype(np.float32) + n1 + n2, 15, 155).astype(np.uint8)
+
+    pts = np.array([[180, 260], [540, 320], [880, 250], [860, 960], [520, 1020], [210, 940], [180, 260]], dtype=np.float32)
+    M_zoom = cv2.getRotationMatrix2D((w * 0.5, h * 0.5), 0.0, 0.992)
+
+    # Smooth 2x AA subpixel border pair
+    def draw_smooth(canvas, mat=None):
+        p = pts if mat is None else cv2.transform(pts[None], mat)[0]
+        m = np.zeros((h * 2, w * 2), dtype=np.uint8)
+        cv2.polylines(m, [np.round(p * 32).astype(np.int32)], True, 255, thickness=3, lineType=cv2.LINE_AA, shift=4)
+        a = (cv2.resize(m, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0 * 0.72)[..., None]
+        bg_w = canvas if mat is None else cv2.warpAffine(canvas, mat, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        return np.clip(bg_w.astype(np.float32) * (1.0 - a) + np.array([225, 240, 248], dtype=np.float32) * a, 0, 255).astype(np.uint8)
+
+    s_a, s_b = draw_smooth(base), draw_smooth(base, M_zoom)
+    sc_smooth = M.symmetric_border_flicker_pair(s_a, s_b)
+    assert sc_smooth is not None and sc_smooth < 0.20, sc_smooth
+
+    # Aliased shimmering border pair (dotted/broken dropouts & pulsing brightness)
+    def draw_shimmer(canvas, phase, mat=None):
+        p = pts if mat is None else cv2.transform(pts[None], mat)[0]
+        bg_w = (canvas if mat is None else cv2.warpAffine(canvas, mat, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)).copy()
+        for (x0, y0), (x1, y1) in zip(p[:-1], p[1:]):
+            steps = int(np.hypot(x1 - x0, y1 - y0) // 4)
+            for k in range(phase, steps, 2):
+                u = k / max(1, steps)
+                px, py = int(x0 + (x1 - x0) * u), int(y0 + (y1 - y0) * u)
+                cv2.circle(bg_w, (px, py), 1, (148, 158, 162), -1, lineType=cv2.LINE_4)
+        return bg_w
+
+    sh_a, sh_b = draw_shimmer(base, 0), draw_shimmer(base, 1, M_zoom)
+    sc_shim = M.symmetric_border_flicker_pair(sh_a, sh_b)
+    assert sc_shim is not None and sc_shim >= 0.26, sc_shim
+
+
+def test_shadow_offset_inconsistency_detected():
+    from PIL import Image
+    import render_event_test as R
+    im = Image.new("RGBA", (1080, 1920), (126, 114, 74, 255))
+    f = R.load_font(84, family="anton")
+    # Two spaced numbers on flat terrain with opposite shadow offsets
+    R.draw_stroked_text(im, (300, 500), "2 6 4", f, fill=R.WHITE, stroke_px=3, shadow_r=6, shadow_off=(4, 6))
+    R.draw_stroked_text(im, (300, 760), "1 3 2", f, fill=R.WHITE, stroke_px=3, shadow_r=6, shadow_off=(-6, -7))
+    sh = M.measure_shadow_offsets(bgr(im.resize((540, 960))))
+    assert len(sh) >= 4, sh
+    assert max(float(np.std([s["dx"] for s in sh])), float(np.std([s["dy"] for s in sh]))) > 2.5, sh
+
+
+def test_global_plate_fallback_covers_wide_view():
+    import multi_plate as MP
+    specs = MP.default_plate_specs()
+    assert any(MP._covers(p, 22.0, 3.0, 105.0) for p in specs)
