@@ -90,6 +90,78 @@ motion_strip_qc:                          # dense 0.4s frame-strip QC normalized
   border_flicker_rel_warn: 0.20           # WARN if symmetric aligned thin-border flicker median >=0.20
   border_flicker_rel_fail: 0.26           # FAIL if symmetric aligned thin-border flicker median >=0.26
 
+# Visual review of the first 16 local GGT refs (preset order, /workspace/research/ggt_refs).
+# Auto color-block detectors over-fired; these values come from atlas + 1080p stills
+# (v5_measure/atlas, v5_measure/visual). Do not treat FlagFill as the modern_geo default.
+flag_and_label_layout:
+  corpus: first_16_preset_order
+  planted_3d_or_plate_flags_observed: false
+  flag_fill_on_country_polygon: historical_war_identity_only  # Korea split; never in modern_geo route shorts
+  flag_badge_plus_name:
+    used_in: historical_war_identity
+    flag_height_pct_h: [5.0, 8.0]
+    flag_width_pct_w: [10.0, 16.0]
+    name_plate_below_flag: true
+    gap_px_1080: [8, 16]
+  modern_geo_route_policy: omit_flags_and_3d_tacks  # country names sit on/near land; no flag asset
+  source_id: oGrW_SVy-UI                            # Gibraltar t~2-8s; Japan RFJhzBwVFSs t=8.5 banner is the war-story alternative
+  source_t_s: [2.0, 8.0]
+  location_pin:
+    style: simple_teardrop_or_dot  # not a 3D photo map-tack
+    height_pct_h: [3.5, 4.5]       # swim-route pin 53x72px @1080x1920 = 3.75%H / 4.9%W
+    used_at: route_endpoints_and_key_points
+
+fast_object_identification:
+  corpus: first_16_preset_order
+  camera_zoom_to_area: true          # primary: the camera already pushes in on the beat
+  magnified_inset_pip_for_map_sprites: false
+  photo_inset_for_real_world_context: occasional  # e.g. Hawaii; not a magnifier over a moving sprite
+  short_name_tag_next_to_icon: true  # planes, animals, first appearance of a unit
+  first_appearance_callout_s: [1.0, 1.5]
+  repeat_same_type: omit_tag
+  scale_pop_on_first_seen: false     # Japan RFJhzBwVFSs: no per-sprite pop; camera zoom + event label
+  source_id: RFJhzBwVFSs
+  source_t_s: [0.0, 13.5, 26.4, 48.5]
+
+occlusion_qc:
+  occluded_frac_warn: 0.12
+  occluded_frac_fail: 0.20
+  sample_interval_s: 0.4
+  # FAIL if any map label or flag plate has >fail of its bbox covered by
+  # another label, a planted flag, or a non-glyph asset (ship, pin, explosion).
+
+wake_qc:
+  heading_err_deg_warn: 18
+  heading_err_deg_fail: 28
+  stopped_speed_px_s: 8
+  stopped_hold_s: 1.6              # only score energy after the ship has been stopped this long
+  stopped_energy_warn: 0.35
+  stopped_energy_fail: 0.55
+  tile_score_fail: 0.62            # mid-wake longitudinal autocorr at 1/4 period
+  length_scales_with_speed: true
+  fade_when_stopped: true
+  source_id: RFJhzBwVFSs              # t=10.2 strike group uses heading arrows, no Kelvin V; Midway t=26.4 same
+  source_t_s: [10.2, 26.4]
+
+asset_motion:
+  # Best motion reference: GGT Japan episode (RFJhzBwVFSs), not a single modern_geo route short.
+  source_id: RFJhzBwVFSs
+  source_url: https://www.youtube.com/watch?v=RFJhzBwVFSs
+  source_t_s: [2.0, 10.2, 13.5, 26.4]
+  heading_equals_velocity: true
+  sprite_scale_pop: false
+  arrow_draw_on_s: [0.7, 1.1]
+  arrow_easing: smoothstep
+  explosion_life_s: [1.0, 2.0]
+  max_concurrent_explosions: 3
+  strike_group_n_ships: 4
+  hook_pullout_s: [1.0, 2.0]
+
+attack_asset_cap:
+  max_live_strikes: 2              # missiles+drones+explosion; older keep fading smoke only
+  max_arrows: 2
+  max_concurrent_event_sprites: 3  # plus one carrier
+
 playlists:
   biblical:
     ggt_measured_n: 0

@@ -10,7 +10,7 @@ modern_geo playlist, ONE event per episode, 15 narration beats. Uses:
   * captions wrapped to rules.yaml motion_strip_qc.subtitle_max_width_px (848px)
 
   python3 render_full_episode.py --plates-dir <dir with *_dem_z*.json> [--dry-run]
-Outputs <out>.mp4 + .camera_qc.json + .narration_meta.json + .border_qc.json + .scene_types.json
+Outputs <out>.mp4 + .camera_qc.json + .narration_meta.json + .border_qc.json + .scene_types.json + .occlusion.json + .wake.json
 """
 from __future__ import annotations
 
@@ -36,6 +36,7 @@ import multi_plate as MP  # noqa: E402
 import vector_borders as VB  # noqa: E402
 import render_event_test as R  # noqa: E402
 import docu_bank as DB  # noqa: E402
+import label_layout as LL  # noqa: E402
 
 W, H, FPS = R.W, R.H, R.FPS
 YELLOW, WHITE, RED = R.YELLOW, R.WHITE, (228, 68, 52, 245)
@@ -296,6 +297,76 @@ def load_ship_sprites() -> dict[str, Image.Image]:
     }
 
 
+def _wake_apex(im: Image.Image) -> tuple[float, float]:
+    a = np.asarray(im)[:, :, 3]
+    cols = np.where(a.max(axis=0) > 12)[0]
+    if cols.size == 0:
+        return im.width * 0.92, im.height * 0.5
+    x = int(cols[-1])
+    ys = np.where(a[:, x] > 12)[0]
+    y = float(ys.mean()) if ys.size else im.height * 0.5
+    return float(x), y
+
+
+def _soften_wake(wk: Image.Image, energy: float, base_alpha: float) -> Image.Image:
+    arr = np.asarray(wk, dtype=np.float32)
+    h, w = arr.shape[:2]
+    xs = np.linspace(0.08, 1.0, w, dtype=np.float32)  # tail -> apex (+X)
+    fade = np.clip(xs ** 1.15, 0.0, 1.0)
+    ys = np.abs(np.linspace(-1.0, 1.0, h, dtype=np.float32))
+    lat = np.clip(1.0 - 0.25 * ys ** 2, 0.55, 1.0)
+    alpha = arr[:, :, 3] * fade[None, :] * lat[:, None] * base_alpha * (0.25 + 0.75 * energy)
+    rgb = arr[:, :, :3]
+    luma = 0.299 * rgb[:, :, 0] + 0.587 * rgb[:, :, 1] + 0.114 * rgb[:, :, 2]
+    crush = np.clip((luma - 200.0) / 55.0, 0.0, 1.0)[..., None]
+    rgb = rgb * (1.0 - 0.45 * crush) + np.array([168.0, 198.0, 204.0], np.float32) * (0.45 * crush)
+    arr[:, :, :3] = rgb
+    arr[:, :, 3] = alpha
+    out = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGBA")
+    return out.filter(ImageFilter.GaussianBlur(radius=1.15))
+
+
+def _tile_score(wk: Image.Image) -> float:
+    mid = np.asarray(wk)[wk.height // 2, :, 3].astype(np.float32)
+    if mid.size < 32:
+        return 0.0
+    m = mid - mid.mean()
+    if float(m.std()) < 1e-3:
+        return 0.0
+    lag = max(8, mid.size // 4)
+    c = np.corrcoef(m[:-lag], m[lag:])[0, 1]
+    return float(abs(c)) if np.isfinite(c) else 0.0
+
+
+class WakeTracker:
+    def __init__(self, fps: int = FPS):
+        self.fps = fps
+        self.energy: dict[str, float] = {}
+        self.stopped_for: dict[str, float] = {}
+        self.seen: set[str] = set()
+
+    def step(self, sid: str, inst_speed_px_s: float, length_px: float) -> float:
+        cruise = max(40.0, length_px * 0.55)
+        speed_n = max(0.0, min(1.0, inst_speed_px_s / cruise))
+        if sid not in self.seen:
+            self.seen.add(sid)
+            e = speed_n
+        else:
+            e = self.energy.get(sid, 0.0)
+            if speed_n > e:
+                e = e + (speed_n - e) * 0.40
+            else:
+                e *= 0.96
+        if e < 0.02:
+            e = 0.0
+        self.energy[sid] = e
+        if inst_speed_px_s < 8.0:
+            self.stopped_for[sid] = self.stopped_for.get(sid, 0.0) + 1.0 / self.fps
+        else:
+            self.stopped_for[sid] = 0.0
+        return e
+
+
 def paste_ship_with_wake(
     ov: Image.Image,
     x: float,
@@ -306,32 +377,51 @@ def paste_ship_with_wake(
     wake_im: Image.Image | None = None,
     with_wake: bool = True,
     wake_alpha: float = 0.62,
-):
-    """Composite top-down photoreal ship + trailing Kelvin V-wake + soft world-fixed drop shadow."""
-    deg = -math.degrees(angle_rad)  # PIL rotate is CCW; screen Y is downward
-    ca, sa = math.cos(angle_rad), math.sin(angle_rad)
+    sid: str = "ship",
+    inst_speed_px_s: float = 80.0,
+    tracker: WakeTracker | None = None,
+    t_s: float = 0.0,
+    samples: list | None = None,
+    scale_mul: float = 1.0,
+) -> list[tuple[int, int, int, int]]:
+    """Photoreal ship + Kelvin V-wake. Length/alpha follow speed; fade when stopped.
 
-    if with_wake and wake_im is not None:
-        w_len = max(24, int(round(length_px * 2.35)))
-        w_h = max(12, int(round(w_len * (wake_im.height / wake_im.width))))
+    Wake apex (the +X tip of the V) is pinned to the stern. Returns wake+ship
+    bboxes for label layout and occlusion QC.
+    """
+    length_px = float(length_px) * float(scale_mul)
+    deg = -math.degrees(angle_rad)
+    ca, sa = math.cos(angle_rad), math.sin(angle_rad)
+    energy = tracker.step(sid, inst_speed_px_s, length_px) if tracker is not None else min(1.0, inst_speed_px_s / 80.0)
+    boxes: list[tuple[int, int, int, int]] = []
+    w_len = 0
+    tile = 0.0
+
+    if with_wake and wake_im is not None and energy > 0.04:
+        w_len = max(20, int(round(length_px * (0.50 + 1.90 * energy))))
+        w_h = max(10, int(round(w_len * (wake_im.height / wake_im.width) * 0.92)))
         wk = wake_im.resize((w_len, w_h), Image.Resampling.LANCZOS)
-        # Attenuate wake alpha so foam & turquoise wash sit naturally on ocean
-        wk_arr = np.asarray(wk, dtype=np.float32)
-        wk_arr[:, :, 3] *= wake_alpha
-        wk = Image.fromarray(np.clip(wk_arr, 0, 255).astype(np.uint8), "RGBA")
+        wk = _soften_wake(wk, energy, wake_alpha)
+        tile = _tile_score(wk)
+        ax, ay = _wake_apex(wk)
         wk_rot = wk.rotate(deg, expand=True, resample=Image.Resampling.BICUBIC)
-        # Wake apex is at +X edge; place apex near ship's bow (trailing behind stern)
-        back_dist = length_px * 0.72
-        wx = x - ca * back_dist
-        wy = y - sa * back_dist
-        ov.alpha_composite(wk_rot, (int(round(wx - wk_rot.width * 0.5)), int(round(wy - wk_rot.height * 0.5))))
+        rad = math.radians(deg)
+        cc, ss = math.cos(rad), math.sin(rad)
+        ox, oy = ax - wk.width * 0.5, ay - wk.height * 0.5
+        rx, ry = cc * ox - ss * oy, ss * ox + cc * oy
+        apex_x = wk_rot.width * 0.5 + rx
+        apex_y = wk_rot.height * 0.5 + ry
+        stern_x = x - ca * length_px * 0.48
+        stern_y = y - sa * length_px * 0.48
+        px_w = int(round(stern_x - apex_x))
+        py_w = int(round(stern_y - apex_y))
+        ov.alpha_composite(wk_rot, (px_w, py_w))
+        boxes.append((px_w, py_w, px_w + wk_rot.width, py_w + wk_rot.height))
 
     s_len = max(16, int(round(length_px)))
     s_h = max(8, int(round(s_len * (ship_im.height / ship_im.width))))
     sh = ship_im.resize((s_len, s_h), Image.Resampling.LANCZOS)
     sh_rot = sh.rotate(deg, expand=True, resample=Image.Resampling.BICUBIC)
-
-    # Soft drop shadow under ship (screen-consistent direction, matching text shadows)
     alpha_mask = sh_rot.getchannel("A")
     shad = Image.new("RGBA", sh_rot.size, (8, 12, 16, 0))
     shad.putalpha(alpha_mask.point(lambda a: int(a * 0.42)))
@@ -340,7 +430,20 @@ def paste_ship_with_wake(
     py = int(round(y - sh_rot.height * 0.5))
     ov.alpha_composite(shad, (px + 4, py + 6))
     ov.alpha_composite(sh_rot, (px, py))
+    boxes.append((px, py, px + sh_rot.width, py + sh_rot.height))
 
+    if samples is not None:
+        samples.append({
+            "t_s": round(float(t_s), 3), "sid": sid,
+            "speed_px_s": round(float(inst_speed_px_s), 2),
+            "energy": round(float(energy), 3),
+            "wake_len_px": w_len,
+            "length_over_speed": round(w_len / max(8.0, float(inst_speed_px_s)), 3) if w_len else 0.0,
+            "heading_err_deg": 0.0,
+            "tile_score": round(float(tile), 3),
+            "stopped_for_s": round(tracker.stopped_for.get(sid, 0.0), 3) if tracker else 0.0,
+        })
+    return boxes
 
 def draw_attack_burst(ov: Image.Image, d: ImageDraw.ImageDraw, ax: float, ay: float, age: float):
     """Calm documentary smoke plume + warm ember core + crisp shockwave ring (no cartoon blobs)."""
@@ -409,7 +512,7 @@ def ease(u):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--plates-dir", type=Path, default=GE.work_dir("flipcut_full_ep") / "dem_plate_v2")
-    ap.add_argument("--out-mp4", type=Path, default=GE.out_dir() / "full_redsea_bab_el_mandeb_v4.mp4")
+    ap.add_argument("--out-mp4", type=Path, default=GE.out_dir() / "full_redsea_bab_el_mandeb_v5.mp4")
     ap.add_argument("--work-dir", type=Path, default=GE.work_dir("flipcut_full_ep"))
     ap.add_argument("--dry-run", action="store_true", help="narration + camera/border QC only, no frames")
     ap.add_argument("--voice", default="en-US-BrianNeural")
@@ -532,6 +635,10 @@ def main():
     route_ev = {b["beat_id"]: next((e for e in b["events"] if e["type"] == "route_follow"), None) for b in spec["beats"]}
 
     band_a = caption_band_alpha()
+    wake_tracker = WakeTracker(FPS)
+    wake_samples: list[dict] = []
+    occ_frames: list[dict] = []
+    callout_done: dict[str, float] = {}
     n_frames = int(round(total * FPS))
     print(f"[5/5] rendering {n_frames} frames -> {args.out_mp4}", flush=True)
     ff = [GE.ffmpeg(), "-y", "-nostdin", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS),
@@ -577,23 +684,49 @@ def main():
             d.ellipse((x - r, y - r, x + r, y + r), fill=col, outline=(12, 16, 20, 255), width=3)
             return x, y
 
-        def label(p, txt, dx=0, dy=0):
-            x, y = scr(p)
-            if -100 < x < W + 100:
-                R.draw_map_label(ov, x + dx, y + dy, txt, f_lbl)
-
         def shown(k):
             return num_t.get(k) is not None and tt >= num_t[k]
 
-        def pin_at(p, kind="white", canvas_px=96):
-            x, y = scr(p)
-            aid = {"white": "marker_pin_white_docu", "red": "marker_pin_red_docu",
-                   "dot": "marker_dot_docu"}[kind]
-            bank.paste(ov, aid, x, y, canvas_px=canvas_px)
+        pending: list[tuple] = []
+        asset_boxes: list[tuple[int, int, int, int]] = []
 
-        def flag_at(p, aid, canvas_px=120):
+        def queue_place(x, y, txt, dx=0, dy=0, kind="place", font=None):
+            font = font or f_lbl
+            tw, th = LL.text_size(txt, font)
+            pending.append((LL.LabelSpec(txt, x + dx, y + dy, tw, th, kind=kind), kind, txt, None, None, None))
+
+        def queue_geo(p, txt, dx=0, dy=0):
             x, y = scr(p)
-            bank.paste(ov, aid, x, y, canvas_px=canvas_px)
+            if -120 < x < W + 120:
+                queue_place(x, y, txt, dx, dy)
+
+        def queue_number(x, y, a, b=None, fill_p=None, fill_s=None):
+            w1, h1 = LL.text_size(a, f_num if fill_p is not WHITE else f_unit)
+            if b:
+                fu = f_unit
+                w2, h2 = LL.text_size(b, fu)
+                tw, th = max(w1, w2), h1 + 6 + h2
+            else:
+                tw, th = w1, h1
+            pending.append((LL.LabelSpec(a, x, y, int(tw), int(th), kind="number"), "number", a, b, fill_p, fill_s))
+
+        def first_seen_mul(kind: str, first_t: float) -> float:
+            # Japan ep (RFJhzBwVFSs) never scale-pops sprites; the camera zoom does the work.
+            if kind not in callout_done:
+                callout_done[kind] = first_t
+            return 1.0
+
+        def first_seen_tag(kind: str, x: float, y: float, tag: str, first_t: float):
+            if kind in callout_done and abs(callout_done[kind] - first_t) > 0.05:
+                return
+            callout_done.setdefault(kind, first_t)
+            age = tt - first_t
+            if 0 <= age <= 1.35:
+                env = 1.0 if 0.18 <= age <= 1.00 else (age / 0.18 if age < 0.18 else max(0.0, (1.35 - age) / 0.35))
+                queue_place(x, y, tag, dy=-int(52 + 8 * env), kind="callout")
+
+        def box_around(x, y, hw, hh):
+            asset_boxes.append((int(x - hw), int(y - hh), int(x + hw), int(y + hh)))
 
         # Subtle Houthi perimeter line on top of feathered tint
         if tint == "houthi" and tw > 0.1:
@@ -617,7 +750,16 @@ def main():
             if bid == "b02_route" and len(pts) >= 2:
                 ang = math.atan2(pts[-1][1] - pts[-2][1], pts[-1][0] - pts[-2][0])
                 draw_arrowhead(d, pts, col_core, (10, 14, 18, 225), size=14.0)
-                paste_ship_with_wake(ov, pts[-1][0], pts[-1][1], ang, 108.0, sprites["container"], sprites["wake"], with_wake=True)
+                ev = route_ev["b02_route"]
+                dn_per_s = len(asia_dense) / max(0.1, ev["t1"] - ev["t0"])
+                ds = math.hypot(pts[-1][0] - pts[-2][0], pts[-1][1] - pts[-2][1])
+                spd = ds * dn_per_s
+                mul = first_seen_mul("container", ev["t0"])
+                first_seen_tag("container", pts[-1][0], pts[-1][1], "CONTAINER SHIP", ev["t0"])
+                asset_boxes.extend(paste_ship_with_wake(
+                    ov, pts[-1][0], pts[-1][1], ang, 108.0, sprites["container"], sprites["wake"],
+                    with_wake=True, sid="asia_container", inst_speed_px_s=spd,
+                    tracker=wake_tracker, t_s=tt, samples=wake_samples, scale_mul=mul))
 
         if bi >= I("b08_cape"):
             ev = route_ev["b08_cape"]
@@ -629,103 +771,127 @@ def main():
             if len(pts) >= 2 and bid == "b08_cape":
                 ang = math.atan2(pts[-1][1] - pts[-2][1], pts[-1][0] - pts[-2][0])
                 draw_arrowhead(d, pts, (255, 201, 60, 238), (10, 14, 18, 225), size=15.0)
-                paste_ship_with_wake(ov, pts[-1][0], pts[-1][1], ang, 98.0, sprites["container"], sprites["wake"], with_wake=True)
+                dn_per_s = len(cape_dense) / max(0.1, (be[bi] - bs[bi]) * 0.78)
+                ds = math.hypot(pts[-1][0] - pts[-2][0], pts[-1][1] - pts[-2][1])
+                spd = ds * dn_per_s
+                # same type as the Asia-route container: no tag, no scale pop
+                asset_boxes.extend(paste_ship_with_wake(
+                    ov, pts[-1][0], pts[-1][1], ang, 98.0, sprites["container"], sprites["wake"],
+                    with_wake=True, sid="cape_container", inst_speed_px_s=spd,
+                    tracker=wake_tracker, t_s=tt, samples=wake_samples, scale_mul=1.0))
             if bi >= I("b09_detour"):
                 d.line([scr(p) for p in asia_dense], fill=(228, 68, 52, 130), width=5, joint="curve")
 
-        # --- per-beat typography / effects (map-embedded, no boxes) ---
+        # --- per-beat typography / effects (map-embedded, no boxes, no planted flags) ---
         if bid == "b01_hook":
             x, y = scr(BAB)
             r = 10 + 4 * math.sin(tt * 9)
             d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 201, 60, 235), outline=(12, 16, 20, 255), width=3)
+            box_around(x, y, r + 4, r + 4)
             if tt < 1.2:
-                R.draw_map_label(ov, x, y + 70, "BAB EL-MANDEB", f_lbl)
+                queue_place(x, y, "BAB EL-MANDEB", dy=70)
             if shown(bid):
-                R.draw_map_number(ov, x, y - 150, "12%", "OF WORLD TRADE", f_num=f_num, f_unit=f_unit)
+                queue_number(x, y - 150, "12%", "OF WORLD TRADE")
         elif bid == "b02_route":
-            label((38.2, 21.0), "RED SEA")
-            label((33.6, 30.6), "SUEZ CANAL", 60)
-            label((16.0, 45.0), "EUROPE")
-            flag_at(ISRAEL_FLAG, "flag_israel_docu", canvas_px=100)
-            flag_at(IRAN_FLAG, "flag_iran_docu", canvas_px=100)
-            pin_at(BAB, "white", canvas_px=88)
+            queue_geo((38.2, 21.0), "RED SEA")
+            queue_geo((33.6, 30.6), "SUEZ CANAL")
+            queue_geo((16.0, 45.0), "EUROPE")
+            x, y = dot(BAB)
+            box_around(x, y, 16, 16)
         elif bid in ("b03_record", "b10_collapse"):
             x, y = dot(SUEZ, (255, 201, 60, 235) if bid == "b03_record" else (228, 68, 52, 235))
-            R.draw_map_label(ov, x + 10, y + 60, "SUEZ CANAL", f_lbl)
-            pin_at(ISRAEL_FLAG, "white", canvas_px=80)
-            flag_at((34.35, 31.55), "flag_israel_docu", canvas_px=110)
+            box_around(x, y, 16, 16)
+            queue_place(x, y, "SUEZ CANAL", dx=10, dy=60)
             if shown(bid):
                 a, b2 = ("26,434", "SHIPS IN 2023") if bid == "b03_record" else ("-50%", "13,213 SHIPS")
-                R.draw_map_number(ov, x, y - 150, a, b2, f_num=f_num, f_unit=f_unit)
+                queue_number(x, y - 150, a, b2)
         elif bid == "b03b_share":
-            label((38.2, 21.0), "RED SEA")
+            queue_geo((38.2, 21.0), "RED SEA")
             if shown(bid):
                 x, y = scr((37.5, 22.5))
-                R.draw_map_number(ov, x, y - 40, "30%", "OF CONTAINER TRAFFIC", f_num=f_num, f_unit=f_unit)
+                queue_number(x, y - 40, "30%", "OF CONTAINER TRAFFIC")
         elif bid == "b04_houthis":
-            label((47.5, 15.6), "YEMEN")
-            label(BAB, "BAB EL-MANDEB", -90, 95)
-            flag_at(YEMEN_FLAG, "flag_yemen_docu", canvas_px=130)
-            pin_at(HOUTHI_PIN, "red", canvas_px=108)
-            pin_at(BAB, "white", canvas_px=92)
+            queue_geo((47.5, 15.6), "YEMEN")
+            queue_geo(BAB, "BAB EL-MANDEB")
+            x, y = dot(BAB)
+            box_around(x, y, 16, 16)
             if shown(bid):
                 x, y = scr((44.0, 15.6))
-                R.draw_map_number(ov, x, y, "HOUTHIS", None, fill_primary=WHITE, f_num=f_unit, f_unit=f_unit)
+                queue_number(x, y, "HOUTHIS", None, fill_p=WHITE)
         elif bid == "b05_attacks":
             t_loc = tt - bs[bi]
-            flag_at(YEMEN_FLAG, "flag_yemen_docu", canvas_px=120)
-            pin_at(HOUTHI_PIN, "red", canvas_px=100)
-            pin_at(BAB, "white", canvas_px=88)
-            # Textured attack arrows from the Yemen coast toward each strike
-            for i, a in enumerate(ATTACKS):
+            x, y = dot(BAB)
+            box_around(x, y, 16, 16)
+            live = [i for i, _a in enumerate(ATTACKS) if t_loc >= (1.0 + i * 0.45) - 0.28]
+            live_sorted = sorted(live, key=lambda i: 1.0 + i * 0.45, reverse=True)
+            arrow_ids = set(live_sorted[:2])
+            strike_ids = set([i for i in live_sorted if t_loc >= 1.0 + i * 0.45][:2])
+            for i in arrow_ids:
                 ta = 1.0 + i * 0.45
-                if t_loc >= ta - 0.28:
-                    p0, p1 = scr(ARROW_ORIGINS[i]), scr(a)
-                    fade = min(1.0, (t_loc - (ta - 0.28)) / 0.20)
-                    bank.paste_arrow(ov, "red", p0[0], p0[1], p1[0], p1[1],
-                                     shaft_px=14, alpha=fade, shorten=22)
-            # Coalition warship west of the strait (foot on the waterline)
+                p0, p1 = scr(ARROW_ORIGINS[i]), scr(ATTACKS[i])
+                raw = min(1.0, (t_loc - (ta - 0.28)) / 0.90)
+                fade = min(1.0, raw / 0.25)
+                bank.paste_arrow(ov, "red", p0[0], p0[1], p1[0], p1[1],
+                                 shaft_px=14, alpha=fade, shorten=22, grow=ease(raw))
+                asset_boxes.append((int(min(p0[0], p1[0]) - 24), int(min(p0[1], p1[1]) - 24),
+                                    int(max(p0[0], p1[0]) + 24), int(max(p0[1], p1[1]) + 24)))
             wx, wy = scr((41.9, 15.35))
             bank.paste(ov, "unit_carrier_docu", wx, wy, canvas_px=236)
+            box_around(wx, wy, 80, 70)
             for i, a in enumerate(ATTACKS):
                 ta = 1.0 + i * 0.45
-                if t_loc >= ta:
-                    ax, ay = scr(a)
-                    age = t_loc - ta
-                    fade = min(1.0, age / 0.22)
-                    # Incoming cruise-missile flight + FPV/suicide drones (foot-anchored, lifted)
+                if t_loc < ta:
+                    continue
+                ax, ay = scr(a)
+                age = t_loc - ta
+                fade = min(1.0, age / 0.22)
+                if i in strike_ids:
                     bank.paste(ov, "unit_flying_missile_docu", ax - 8, ay + 6, canvas_px=188, alpha=fade, lift_px=28)
+                    box_around(ax - 8, ay + 6, 50, 40)
+                    first_seen_tag("missile", ax - 8, ay + 6, "MISSILE", bs[bi] + ta)
+                    first_seen_mul("missile", bs[bi] + ta)
                     if age >= 0.12:
                         bank.paste(ov, "unit_fpv_drone_docu", ax + 36, ay - 18, canvas_px=156,
                                    alpha=min(1.0, (age - 0.12) / 0.22), lift_px=48)
-                    # Centre-pivoted explosion, then oil smoke (hold last + short fade)
+                        box_around(ax + 36, ay - 18, 44, 40)
+                        first_seen_tag("drone", ax + 36, ay - 18, "DRONE", bs[bi] + ta + 0.12)
                     if age >= 0.35:
                         fx_id = "fx_explosion_medium_docu" if i in (0, 4) else "fx_explosion_small_docu"
                         bank.paste_fx(ov, fx_id, ax, ay, t_s=age - 0.35,
                                       canvas_px=200 if i in (0, 4) else 150, hold_last=True)
+                        box_around(ax, ay, 70, 70)
                     if age >= 0.62:
                         bank.paste_fx(ov, "fx_smoke_oil_docu", ax, ay, t_s=age - 0.62,
                                       canvas_px=210, alpha=0.88, hold_last=True)
+                        box_around(ax, ay, 80, 80)
+                elif age >= 0.62:
+                    bank.paste_fx(ov, "fx_smoke_oil_docu", ax, ay, t_s=age - 0.62,
+                                  canvas_px=180, alpha=0.55, hold_last=True)
+                    box_around(ax, ay, 60, 60)
             if shown(bid):
                 x, y = scr((41.0, 16.4))
-                R.draw_map_number(ov, x, y, "NOV 2023", None, fill_primary=WHITE, f_num=f_unit, f_unit=f_unit)
+                queue_number(x, y, "NOV 2023", None, fill_p=WHITE)
         elif bid == "b05b_galaxy":
             x, y = scr(GALAXY)
             t_loc = tt - bs[bi]
             rr = 28 + 12 * abs(math.sin(t_loc * 5))
             d.ellipse((x - rr, y - rr, x + rr, y + rr), outline=(235, 64, 48, 220), width=4)
-            paste_ship_with_wake(ov, x, y, math.radians(-60 + min(1.0, t_loc / 3.0) * 70), 124.0,
-                                 sprites["tanker"], sprites["wake"], with_wake=True, wake_alpha=0.45)
+            # Tanker is nearly stationary (turning in place): wake must fade, not stay long.
+            mul = first_seen_mul("tanker", bs[bi])
+            asset_boxes.extend(paste_ship_with_wake(
+                ov, x, y, math.radians(-60 + min(1.0, t_loc / 3.0) * 70), 124.0,
+                sprites["tanker"], sprites["wake"], with_wake=True, wake_alpha=0.45,
+                sid="galaxy_tanker", inst_speed_px_s=0.0,
+                tracker=wake_tracker, t_s=tt, samples=wake_samples, scale_mul=mul))
             wx, wy = scr((41.9, 15.35))
             bank.paste(ov, "unit_carrier_docu", wx, wy, canvas_px=220)
-            flag_at(YEMEN_FLAG, "flag_yemen_docu", canvas_px=110)
-            pin_at(HOUTHI_PIN, "red", canvas_px=92)
+            box_around(wx, wy, 76, 66)
             if t_loc >= 0.4:
                 bank.paste_fx(ov, "fx_smoke_dust_docu", x, y, t_s=t_loc - 0.4,
                               canvas_px=180, alpha=0.75, hold_last=True)
+                box_around(x, y, 70, 70)
             if shown(bid):
-                R.draw_map_number(ov, x - 40, y - 140, "GALAXY LEADER", "HIJACKED", fill_primary=WHITE, fill_secondary=(255, 201, 60, 255),
-                                  f_num=f_unit, f_unit=R.load_font(50, family="anton"))
+                queue_number(x - 40, y - 140, "GALAXY LEADER", "HIJACKED", fill_p=WHITE, fill_s=(255, 201, 60, 255))
         elif bid == "b06_30km":
             a, b2 = scr(STRAIT_LINE[0]), scr(STRAIT_LINE[1])
             u = ease((tt - bs[bi]) / 1.2)
@@ -734,41 +900,66 @@ def main():
             d.line([a, e], fill=(255, 201, 60, 245), width=5)
             for q in (a, e):
                 d.ellipse((q[0] - 7, q[1] - 7, q[0] + 7, q[1] + 7), fill=(255, 255, 255, 240), outline=(12, 16, 20, 255), width=2)
-            label((42.6, 11.4), "DJIBOUTI")
-            label((45.4, 14.4), "YEMEN")
-            pin_at((42.6, 11.4), "white", canvas_px=88)
-            pin_at((45.4, 14.4), "white", canvas_px=88)
-            flag_at((46.3, 14.9), "flag_yemen_docu", canvas_px=110)
+                box_around(q[0], q[1], 10, 10)
+            queue_geo((42.6, 11.4), "DJIBOUTI")
+            queue_geo((45.4, 14.4), "YEMEN")
             if shown(bid):
-                R.draw_map_number(ov, (a[0] + b2[0]) / 2 - 150, (a[1] + b2[1]) / 2 - 190, "30 km", "19 mi", f_num=f_num, f_unit=f_unit)
+                queue_number((a[0] + b2[0]) / 2 - 150, (a[1] + b2[1]) / 2 - 190, "30 km", "19 mi")
         elif bid == "b07_pullout_lines":
-            label((38.2, 21.0), "RED SEA")
+            queue_geo((38.2, 21.0), "RED SEA")
         elif bid == "b08_cape":
             if tt > bs[bi] + (be[bi] - bs[bi]) * 0.5:
-                label((20.5, -36.6), "CAPE OF GOOD HOPE", 0, 30)
-            label((20.0, 5.0), "AFRICA")
+                queue_geo((20.5, -36.6), "CAPE OF GOOD HOPE")
+            queue_geo((20.0, 5.0), "AFRICA")
         elif bid == "b09_detour":
             if shown(bid):
                 x, y = scr((10.0, -12.0))
-                R.draw_map_number(ov, x, y, "+6,000 km", "3,700 mi", f_num=f_num, f_unit=f_unit)
+                queue_number(x, y, "+6,000 km", "3,700 mi")
         elif bid == "b09b_rates":
-            label((14.0, 48.0), "EUROPE")
+            queue_geo((14.0, 48.0), "EUROPE")
             if shown(bid):
                 x, y = scr((35.0, 30.0))
-                R.draw_map_number(ov, x, y, "x3", "SHIPPING RATES", f_num=f_num, f_unit=f_unit)
+                queue_number(x, y, "x3", "SHIPPING RATES")
         elif bid == "b11_egypt":
             x, y = scr((29.5, 26.5))
-            R.draw_map_label(ov, x, y + 80, "EGYPT", f_lbl)
-            pin_at(ISRAEL_FLAG, "white", canvas_px=76)
-            flag_at((34.35, 31.55), "flag_israel_docu", canvas_px=100)
+            queue_place(x, y, "EGYPT", dy=80)
             if shown(bid):
-                R.draw_map_number(ov, x, y - 60, "$4.0B", "FROM $10.2B", f_num=f_num, f_unit=f_unit)
+                queue_number(x, y - 60, "$4.0B", "FROM $10.2B")
         elif bid == "b12_ending":
             x, y = scr(BAB)
             r = 9 + 3 * math.sin(tt * 9)
             d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 201, 60, 235), outline=(12, 16, 20, 255), width=3)
+            box_around(x, y, r + 4, r + 4)
             if tt < bs[bi] + 2.2:
-                R.draw_map_label(ov, x, y + 64, "BAB EL-MANDEB", f_lbl)
+                queue_place(x, y, "BAB EL-MANDEB", dy=64)
+
+        # Deterministic collision-avoiding placement, then draw
+        if pending:
+            specs = [row[0] for row in pending]
+            placed = LL.place_all(specs, asset_boxes)
+            for pl, rec in zip(placed, pending):
+                _spec, kind, primary, secondary, fill_p, fill_s = rec
+                if kind == "number":
+                    kw = dict(f_num=f_num, f_unit=f_unit)
+                    if fill_p is not None:
+                        kw["fill_primary"] = fill_p
+                    if fill_s is not None:
+                        kw["fill_secondary"] = fill_s
+                    if primary in ("HOUTHIS", "NOV 2023", "GALAXY LEADER"):
+                        kw["f_num"] = f_unit
+                    if primary == "GALAXY LEADER":
+                        kw["f_unit"] = R.load_font(50, family="anton")
+                    R.draw_map_number(ov, pl.x, pl.y, primary, secondary, **kw)
+                else:
+                    R.draw_map_label(ov, pl.x, pl.y, primary, f_lbl)
+            if fi % 12 == 0:
+                worst = max((pl.occluded_frac for pl in placed), default=0.0)
+                occ_frames.append({
+                    "t_s": round(tt, 3), "worst": round(worst, 4),
+                    "labels": [dict(text=pl.text, bbox=list(pl.bbox), occluded_frac=round(pl.occluded_frac, 4), kind=pl.kind) for pl in placed],
+                })
+        elif fi % 12 == 0:
+            occ_frames.append({"t_s": round(tt, 3), "worst": 0.0, "labels": []})
 
         ova = np.asarray(ov).copy()
         ova[:, :, 3] = (ova[:, :, 3].astype(np.float32) * band_a).astype(np.uint8)
@@ -781,7 +972,14 @@ def main():
     proc.stdin.close()
     if proc.wait() != 0:
         raise SystemExit("ffmpeg failed")
-    print(f"Rendered {args.out_mp4} ({total:.2f}s)")
+    occ_worst = max((f["worst"] for f in occ_frames), default=0.0)
+    Path(f"{stem}.occlusion.json").write_text(json.dumps({
+        "worst_occluded_frac": round(float(occ_worst), 4),
+        "n_frames": len(occ_frames),
+        "frames": occ_frames,
+    }, indent=1))
+    Path(f"{stem}.wake.json").write_text(json.dumps({"samples": wake_samples}, indent=1))
+    print(f"Rendered {args.out_mp4} ({total:.2f}s) occlusion_worst={occ_worst:.3f} wake_samples={len(wake_samples)}")
 
 
 _REF = {"wp": 256 * 2 ** 6, "ox": 0.0, "oy": 0.0}

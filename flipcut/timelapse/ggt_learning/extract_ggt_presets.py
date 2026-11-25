@@ -682,6 +682,10 @@ def main():
                     help="Skip MP4 measurement; re-aggregate from a per-video list or a presets JSON's per_video_measurements "
                          "(deterministic: regenerates the committed geoglobetales_presets.json byte-for-byte)")
     ap.add_argument("--with-timestamp", action="store_true", help="add generated_at/elapsed (breaks byte-exact reproducibility)")
+    ap.add_argument("--channel", default=None,
+                    help="Measure every MP4 in --mp4-dir as this channel (no GGT catalog id filter). "
+                         "Use when learning a non-GGT reference channel.")
+    ap.add_argument("--channel-url", default=None, help="Optional channel URL stored in sources.channel")
     args = ap.parse_args()
 
     t_start = time.time()
@@ -708,29 +712,57 @@ def main():
         mp4s = []
     else:
         per_video = None
-    # Find matched GGT MP4s
+    # Find matched GGT MP4s (or every MP4 when --channel is set)
     mp4s = []
     seen_ids = set()
+    channel_mode = bool(args.channel)
     for d in ([] if per_video is not None else [args.mp4_dir] + list(args.extra_mp4_dir)):
         if not d.exists():
             continue
         for m in sorted(d.rglob("*.mp4")):
+            if channel_mode:
+                vid = m.stem
+                # skip sidecar transcodes
+                if vid.endswith(".f616") or vid.endswith("_h264"):
+                    continue
+                if vid not in seen_ids:
+                    seen_ids.add(vid)
+                    mp4s.append((vid, m))
+                continue
             vid = next((v for v in by_id if v in m.name), None)
             # one file per id (prefer first dir / non-_h264 duplicates are skipped)
             if vid and vid not in seen_ids:
                 seen_ids.add(vid)
                 mp4s.append((vid, m))
-    # Sort by views descending so --max-videos takes top-viewed
-    mp4s.sort(key=lambda pair: -int(by_id[pair[0]].get("views") or 0))
+    if not channel_mode:
+        mp4s.sort(key=lambda pair: -int(by_id[pair[0]].get("views") or 0))
     if args.max_videos > 0:
         mp4s = mp4s[: args.max_videos]
+
+    def _info_json(mp4_path: Path) -> dict:
+        for cand in (mp4_path.with_suffix(".info.json"), mp4_path.parent / f"{mp4_path.stem}.info.json"):
+            if cand.is_file():
+                try:
+                    return json.loads(cand.read_text())
+                except Exception:
+                    return {}
+        return {}
 
     if per_video is None:
         per_video = []
     for vid, mp4_path in mp4s:
-        meta = by_id[vid]
-        theme = classify_playlist_theme(meta.get("title", ""), meta.get("desc", ""))
-        print(f"[extract] {vid} ({theme}, {int(meta['views']):,} views) {mp4_path.name}", flush=True)
+        if channel_mode and vid not in by_id:
+            info = _info_json(mp4_path)
+            title = info.get("title") or info.get("fulltitle") or vid
+            views = int(info.get("view_count") or 0)
+            pub = info.get("upload_date")
+            desc = info.get("description") or ""
+            theme = classify_playlist_theme(title, desc)
+            meta = {"title": title, "views": views, "pub": pub, "desc": desc}
+        else:
+            meta = by_id[vid]
+            theme = classify_playlist_theme(meta.get("title", ""), meta.get("desc", ""))
+        print(f"[extract] {vid} ({theme}, {int(meta.get('views') or 0):,} views) {mp4_path.name}", flush=True)
         vstat = extract_video_stats(mp4_path)
         astat = extract_audio_stats(mp4_path, args.tmp_dir)
         if vstat:
@@ -745,6 +777,7 @@ def main():
                 "truncated": ".trunc" in mp4_path.name,
                 "video": vstat,
                 "audio": astat,
+                **({"channel": args.channel} if channel_mode else {}),
             })
 
     # Clean tmp_dir if empty
@@ -857,6 +890,7 @@ def main():
             "local_ref_mp4s_measured": len(per_video),
             "refs_metrics_json": _rel(args.refs_metrics) if refs_metrics_summary else None,
             "playlist_presets_json": _rel(args.playlist_presets),
+            **({"channel": {"name": args.channel, "url": args.channel_url, "n": len(per_video)}} if args.channel else {}),
         },
         "catalog_168_summary": catalog_summary,
         "precision_720p_2vid_summary": precision_summary,

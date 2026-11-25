@@ -262,11 +262,14 @@ class DocuBank:
         shaft_px: float = 16.0,
         alpha: float = 1.0,
         shorten: float = 0.0,
+        grow: float = 1.0,
     ) -> tuple[int, int, int, int] | None:
         """Draw a textured attack arrow from (x0, y0) to (x1, y1).
 
         ``shaft_px`` is the on-screen thickness of the 80px source shaft.
         ``shorten`` pulls the tip back from the target (px) so it does not cover the hit.
+        ``grow`` in [0,1] draws the arrow along its path (Japan t=10 style) instead of
+        popping on at full length.
         """
         dx, dy = float(x1) - float(x0), float(y1) - float(y0)
         dist = math.hypot(dx, dy)
@@ -276,6 +279,15 @@ class DocuBank:
             dist = max(12.0, dist - shorten)
             x1 = x0 + dx * (dist / math.hypot(dx, dy))
             y1 = y0 + dy * (dist / math.hypot(dx, dy))
+            dx, dy = x1 - x0, y1 - y0
+        grow = max(0.0, min(1.0, float(grow)))
+        if grow < 0.999:
+            if grow < 0.04:
+                return None
+            dist = max(12.0, dist * grow)
+            hyp = math.hypot(dx, dy) or 1.0
+            x1 = x0 + dx * (dist / hyp)
+            y1 = y0 + dy * (dist / hyp)
             dx, dy = x1 - x0, y1 - y0
         scale = float(shaft_px) / float(SHAFT_W_SRC)
         head = self.image(f"arrow_head_{'blue' if color.lower().startswith('b') else 'red'}_docu")
