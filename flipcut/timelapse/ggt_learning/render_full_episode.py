@@ -236,6 +236,37 @@ def build_scene_spec(bs: list[float], be: list[float]) -> dict:
             b["focus_assets"] = ["missile", "drone"]
         if b["beat_id"] == "b05b_galaxy":
             b["focus_assets"] = ["galaxy_tanker"]
+    beats_by_id = {b["beat_id"]: b for b in B}
+    for a in assets:
+        beat = beats_by_id.get(a.get("beat_id") or "")
+        if not beat:
+            continue
+        if a["id"] == "asia_container":
+            # Short ident segment at Bab / mid-Red-Sea, not the whole Asia-to-Suez path
+            # (linear route interpolation sent the camera to Suez while the ship was still offshore).
+            # Hold the ident camera on Bab (where the traveler is primed). Do not
+            # lerp toward Suez; the hull only crawls a few dozen pixels during hold.
+            a["path"] = [list(BAB), list(BAB)]
+            a["lonlat"] = list(BAB)
+            a["path_t0"] = float(beat["t_start"]) + 0.3
+            a["path_t1"] = float(beat["t_end"])
+        elif a["id"] == "cape_container":
+            ev = next((e for e in beat.get("events") or [] if e.get("type") == "route_follow"), None)
+            a["path"] = list(ev["waypoints"]) if ev and ev.get("waypoints") else [list(p) for p in CAPE_ROUTE]
+            a["path_t0"] = float(ev["t0"]) if ev else float(beat["t_start"])
+            a["path_t1"] = float(ev["t1"]) if ev else float(beat["t_end"])
+        elif a["id"] == "missile":
+            a["path"] = [list(ARROW_ORIGINS[0]), list(ATTACKS[0])]
+            a["path_t0"] = float(beat["t_start"]) + 0.60
+            a["path_t1"] = float(beat["t_start"]) + 1.50
+        elif a["id"] == "drone":
+            a["path"] = [list(ARROW_ORIGINS[0]), list(ATTACKS[0])]
+            a["path_t0"] = float(beat["t_start"]) + 0.72
+            a["path_t1"] = float(beat["t_start"]) + 1.62
+        elif a["id"] == "galaxy_tanker":
+            a["path"] = [list(GALAXY), list(GALAXY)]
+            a["path_t0"] = float(beat["t_start"])
+            a["path_t1"] = float(beat["t_end"])
     return {"episode_id": "full_redsea_bab_el_mandeb", "playlist": "modern_geo",
             "beats": B, "assets": assets}
 
@@ -565,7 +596,7 @@ def ease(u):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--plates-dir", type=Path, default=GE.work_dir("flipcut_full_ep") / "dem_plate_v2")
-    ap.add_argument("--out-mp4", type=Path, default=GE.out_dir() / "full_redsea_bab_el_mandeb_v8b.mp4")
+    ap.add_argument("--out-mp4", type=Path, default=GE.out_dir() / "full_redsea_bab_el_mandeb_v8c.mp4")
     ap.add_argument("--work-dir", type=Path, default=GE.work_dir("flipcut_full_ep"))
     ap.add_argument("--dry-run", action="store_true", help="narration + camera/border QC only, no frames")
     ap.add_argument("--voice", default="en-US-BrianNeural")
@@ -697,6 +728,9 @@ def main():
     bank = DB.DocuBank()
 
     asia_dense = R.smooth_catmull_rom([tuple(p) for p in ASIA_ROUTE], 14)
+    bab_i = min(range(len(asia_dense)),
+                key=lambda i: (asia_dense[i][0] - BAB[0]) ** 2 + (asia_dense[i][1] - BAB[1]) ** 2)
+    traveler.s["asia_container"] = float(bab_i)
     cape_dense = R.smooth_catmull_rom([tuple(p) for p in CAPE_ROUTE], 14)
     yv, xv = np.mgrid[0:H, 0:W].astype(np.float32)
     # Gentler documentary vignette (min 0.78 instead of 0.68) matching GGT luma & ocean tone
@@ -832,7 +866,7 @@ def main():
                 if bid == "b02_route":
                     draw_arrowhead(d, pts, col_core, (10, 14, 18, 225), size=14.0)
                 ev = route_ev["b02_route"]
-                fr = traveler.step("asia_container", asia_dense, scr, tt, float(n - 1))
+                fr = traveler.step("asia_container", asia_dense, scr, tt, max(float(n - 1), float(bab_i)))
                 mul = callouts.scale_mul("container", ev["t0"])
                 queue_callout("container", fr.xy[0], fr.xy[1], "",
                               fr.t_on or tt, follow_id="asia_container", proper_name=None)
@@ -934,14 +968,23 @@ def main():
                 ta = 1.0 + i * 0.45
                 t0m = bs[bi] + ta - 0.40
                 t1m = bs[bi] + ta + float(tokens["motion"]["ident_hold_s"])
-                if tt < t0m:
+                iz_keep = (i == 0 and ident_zoom.covers("missile", tt))
+                iz_keep_drone = (i == 0 and ident_zoom.covers("drone", tt))
+                if tt < t0m and not iz_keep and not iz_keep_drone:
                     continue
                 p0, p1 = scr(ARROW_ORIGINS[i]), scr(a)
                 ax_t, ay_t = p1
                 age = t_loc - ta
-                if SEL.has(mods, "asset_tu95_motion") and (
-                        age < 0 or MOD.ident_hold_visible(age, tokens, in_live_slot=(i in strike_ids))):
-                    pose = tu95.pose(tt, t0m, t1m, p0, p1)
+                show_missile = SEL.has(mods, "asset_tu95_motion") and (
+                        age < 0 or iz_keep or MOD.ident_hold_visible(age, tokens, in_live_slot=(i in strike_ids)))
+                show_drone = SEL.has(mods, "asset_tu95_motion") and (
+                        age >= 0.12 or (tt >= t0m + 0.12) or iz_keep_drone)
+                if show_missile:
+                    pose_t1 = t1m
+                    mop = ident_zoom.op_at(tt) if iz_keep else None
+                    if mop and mop.asset_id == "missile":
+                        pose_t1 = max(t1m, mop.t1)
+                    pose = tu95.pose(tt, t0m, pose_t1, p0, p1)
                     mx, my = pose.xy
                     fade = min(1.0, max(0.15, (tt - t0m) / 0.22))
                     try:
@@ -960,35 +1003,39 @@ def main():
                             round(28.0 if pose.phase == "ident" else 80.0, 2),
                         "phase": pose.phase, "visible": MOD.in_frame(mx, my),
                     })
-                    if age >= 0.12 or (tt >= t0m + 0.12):
-                        d0 = (p0[0] + 18, p0[1] - 22)
-                        d1 = (p1[0] + 36, p1[1] - 18)
-                        dpose = tu95.pose(tt, t0m + 0.12, t1m, d0, d1)
-                        dx, dy = dpose.xy
-                        da = min(1.0, max(0.15, (tt - (t0m + 0.12)) / 0.22))
-                        try:
-                            dim = bank.image("unit_fpv_drone_docu")
-                            asset_boxes.append(tu95.composite(ov, dim, dpose, ident_zoom.size_px(tt, 72.0), tokens, alpha=da))
-                        except Exception:
-                            bank.paste(ov, "unit_fpv_drone_docu", dx, dy, canvas_px=int(156 * dpose.scale),
-                                       alpha=da, lift_px=dpose.lift_px)
-                            box_around(dx, dy, 44, 40)
-                        if MOD.in_frame(dx, dy):
-                            queue_callout("drone", dx, dy, "", t0m + 0.27, follow_id=f"drone_{i}", proper_name=None)
-                        motion_traces.append({
-                            "t": round(tt, 4), "id": f"drone_{i}", "x": dx, "y": dy,
-                            "speed_px_s": 0.0 if dpose.speed_frac == 0 else round(80.0 * dpose.speed_frac, 2),
-                            "intrinsic_px_s": 0.0 if dpose.phase == "ident" and dpose.u >= 1 else
-                                round(28.0 if dpose.phase == "ident" else 80.0, 2),
-                            "phase": dpose.phase, "visible": MOD.in_frame(dx, dy),
-                        })
-                if age >= 0.35 and SEL.has(mods, "fx_explosion_no_shake"):
+                if show_drone:
+                    d0 = (p0[0] + 18, p0[1] - 22)
+                    d1 = (p1[0] + 36, p1[1] - 18)
+                    dpose_t1 = t1m
+                    dop = ident_zoom.op_at(tt) if iz_keep_drone else None
+                    if dop and dop.asset_id == "drone":
+                        dpose_t1 = max(t1m, dop.t1)
+                    dpose = tu95.pose(tt, t0m + 0.12, dpose_t1, d0, d1)
+                    dx, dy = dpose.xy
+                    da = min(1.0, max(0.15, (tt - (t0m + 0.12)) / 0.22))
+                    try:
+                        dim = bank.image("unit_fpv_drone_docu")
+                        asset_boxes.append(tu95.composite(ov, dim, dpose, ident_zoom.size_px(tt, 72.0), tokens, alpha=da))
+                    except Exception:
+                        bank.paste(ov, "unit_fpv_drone_docu", dx, dy, canvas_px=int(156 * dpose.scale),
+                                   alpha=da, lift_px=dpose.lift_px)
+                        box_around(dx, dy, 44, 40)
+                    if MOD.in_frame(dx, dy):
+                        queue_callout("drone", dx, dy, "", t0m + 0.27, follow_id=f"drone_{i}", proper_name=None)
+                    motion_traces.append({
+                        "t": round(tt, 4), "id": f"drone_{i}", "x": dx, "y": dy,
+                        "speed_px_s": 0.0 if dpose.speed_frac == 0 else round(80.0 * dpose.speed_frac, 2),
+                        "intrinsic_px_s": 0.0 if dpose.phase == "ident" and dpose.u >= 1 else
+                            round(28.0 if dpose.phase == "ident" else 80.0, 2),
+                        "phase": dpose.phase, "visible": MOD.in_frame(dx, dy),
+                    })
+                if 0.35 <= age <= 3.0 and SEL.has(mods, "fx_explosion_no_shake"):
                     size = "medium" if i in (0, 4) else "small"
                     boxes = explosions.draw(ov, bank, ax_t, ay_t, age - 0.35,
                                            size=size, rank=exploding_rank.get(i, 99))
                     for b in boxes:
                         asset_boxes.append(b)
-                elif age >= 0.35 and not SEL.has(mods, "fx_explosion_no_shake"):
+                elif 0.35 <= age <= 3.0 and not SEL.has(mods, "fx_explosion_no_shake"):
                     fx_id = "fx_explosion_medium_docu" if i in (0, 4) else "fx_explosion_small_docu"
                     bank.paste_fx(ov, fx_id, ax_t, ay_t, t_s=age - 0.35,
                                   canvas_px=200 if i in (0, 4) else 150, hold_last=True)

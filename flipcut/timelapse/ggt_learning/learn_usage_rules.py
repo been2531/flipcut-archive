@@ -34,6 +34,7 @@ import numpy as np
 import ggt_env as GE
 import audit_coverage as A
 import selector as SEL
+import ident_zoom_model as IZM
 
 HERE = Path(__file__).resolve().parent
 SEG56 = Path("/workspace/research/ggt_scene_seg56.json")
@@ -46,7 +47,8 @@ ZOOM_DETECT_PCT_S = 8.0
 HOLD_ZOOM_PCT_S = 2.5
 HOLD_PAN_H_S = 0.025
 SAMPLE_FPS = 5.0
-SAMPLE_W, SAMPLE_H = 240, 426
+SAMPLE_W, SAMPLE_H = 360, 640
+CACHE_VERSION = 2
 
 
 def ident_like_zoom(e: dict) -> bool:
@@ -293,11 +295,11 @@ def object_size_px_1080(bgr: np.ndarray) -> float:
 
 
 def analyze_zoom(mp4: Path) -> dict:
-    """Deterministic zoom-in events via ORB affine scale."""
+    """Deterministic zoom-in events via ORB affine scale, plus per-frame samples."""
     cv2.setRNGSeed(12345)
     frames = extract_frames(mp4, SAMPLE_FPS, SAMPLE_W, SAMPLE_H)
     if len(frames) < 4:
-        return {"rows": [], "events": []}
+        return {"rows": [], "events": [], "samples": [], "duration_s": 0.0}
     orb = cv2.ORB_create(400)
     bf = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True)
     my0, my1 = int(SAMPLE_H * 0.12), int(SAMPLE_H * 0.66)
@@ -308,11 +310,15 @@ def analyze_zoom(mp4: Path) -> dict:
         gray = cv2.cvtColor(fr, cv2.COLOR_BGR2GRAY)[my0:my1, :]
         kp, des = orb.detectAndCompute(gray, None)
         rec = {"t": _round(t, 3), "zoom_in_pct_s": None, "zoom_signed": None,
-               "pan_h_s": None, "size_px": object_size_px_1080(fr), "is_cut": False}
+               "pan_h_s": None, "size_px": object_size_px_1080(fr),
+               "icon_px": IZM.icon_size_px_1080(fr),
+               "cx": None, "cy": None, "is_cut": False}
         if prev_des is not None and des is not None and len(kp) >= 12 and len(prev_kp) >= 12:
             dt = 1.0 / SAMPLE_FPS
             matches = bf.match(prev_des, des)
-            if len(matches) >= 10:
+            if len(matches) < 8:
+                rec["is_cut"] = True
+            elif len(matches) >= 10:
                 matches = sorted(matches, key=lambda m: m.distance)[:80]
                 src = np.float32([prev_kp[m.queryIdx].pt for m in matches]).reshape(-1, 1, 2)
                 dst = np.float32([kp[m.trainIdx].pt for m in matches]).reshape(-1, 1, 2)
@@ -326,10 +332,24 @@ def analyze_zoom(mp4: Path) -> dict:
                         rec["zoom_in_pct_s"] = _round((s - 1.0) / dt * 100.0, 2)
                         dx, dy = float(M[0, 2]), float(M[1, 2])
                         rec["pan_h_s"] = _round(float(np.hypot(dx, dy) / SAMPLE_H / dt), 4)
+                        if abs(s - 1.0) > 0.02:
+                            try:
+                                p = np.linalg.solve(np.eye(2) - M[:, :2], M[:, 2])
+                                rec["cx"] = _round(float(p[0]), 1)
+                                rec["cy"] = _round(float(p[1]) + my0, 1)
+                            except np.linalg.LinAlgError:
+                                pass
+                else:
+                    rec["is_cut"] = True
+        elif prev_des is not None:
+            rec["is_cut"] = True
         rows.append(rec)
         prev_kp, prev_des = kp, des
 
-    # Group consecutive zoom-in samples into events.
+    def _icon_at(idx, cx, cy):
+        i = max(0, min(len(frames) - 1, idx))
+        return IZM.icon_size_px_1080(frames[i], cx, cy)
+
     events = []
     i = 0
     while i < len(rows):
@@ -360,7 +380,6 @@ def analyze_zoom(mp4: Path) -> dict:
             if r["zoom_signed"]:
                 mag *= r["zoom_signed"]
         t0, t1 = valid[0]["t"], valid[-1]["t"]
-        # hold after the zoom-in
         hold_s = 0.0
         k = j + 1
         while k < len(rows):
@@ -374,11 +393,9 @@ def analyze_zoom(mp4: Path) -> dict:
                 k += 1
                 continue
             break
-        # ease: front vs back zoom rate
         mid = max(1, len(valid) // 3)
         front = np.mean([r["zoom_in_pct_s"] for r in valid[:mid]])
         back = np.mean([r["zoom_in_pct_s"] for r in valid[-mid:]])
-        # zoom-out after hold
         out_s = 0.0
         while k < len(rows):
             r = rows[k]
@@ -388,6 +405,12 @@ def analyze_zoom(mp4: Path) -> dict:
                 k += 1
                 continue
             break
+        cxs = [r["cx"] for r in valid if r.get("cx") is not None]
+        cys = [r["cy"] for r in valid if r.get("cy") is not None]
+        cx = float(np.median(cxs)) if cxs else None
+        cy = float(np.median(cys)) if cys else None
+        i_before = int(round(t0 * SAMPLE_FPS))
+        i_peak = int(round((t1 + min(0.35, 0.5 * hold_s)) * SAMPLE_FPS))
         events.append({
             "t0": t0,
             "t1": t1,
@@ -397,13 +420,22 @@ def analyze_zoom(mp4: Path) -> dict:
             "magnitude": _round(mag, 3),
             "size_before_px": valid[0]["size_px"],
             "size_after_px": valid[-1]["size_px"],
+            "icon_before_px": _icon_at(i_before, cx, cy) or valid[0].get("icon_px") or 0.0,
+            "icon_peak_px": _icon_at(i_peak, cx, cy) or 0.0,
             "ease_front_back_ratio": _round((front / back) if back else None, 3),
             "peak_in_pct_s": _round(max(r["zoom_in_pct_s"] for r in valid), 2),
+            "cx": _round(cx, 1) if cx is not None else None,
+            "cy": _round(cy, 1) if cy is not None else None,
         })
         i = j + 1
+    duration_s = (len(frames) - 1) / SAMPLE_FPS if frames is not None and len(frames) else 0.0
+    samples = [{"t": r["t"], "zoom_in_pct_s": r["zoom_in_pct_s"], "pan_h_s": r["pan_h_s"],
+                "size_px": r["size_px"], "icon_px": r["icon_px"], "is_cut": r["is_cut"]}
+               for r in rows]
     return {"rows": [{"t": r["t"], "zoom_in_pct_s": r["zoom_in_pct_s"],
                       "size_px": r["size_px"]} for r in rows],
-            "events": events}
+            "events": events, "samples": samples, "duration_s": _round(duration_s, 3)}
+
 
 
 # ---------------------------------------------------------------------------
@@ -515,6 +547,16 @@ def extract_video_events(vid: str, mp4: Path, seg56: dict) -> dict:
     zoom = analyze_zoom(mp4)
     audit = load_audit(vid)
     effects = audit_effect_events(vid, audit)
+    cuts = []
+    for tr in (audit.get("transition_list") or audit.get("transitions") or []):
+        if not isinstance(tr, dict):
+            continue
+        if (tr.get("type") or tr.get("kind") or "") == "cut":
+            cuts.append(_round(float(tr.get("t") or tr.get("t0") or tr.get("time") or 0), 3))
+    for s in zoom.get("samples") or []:
+        if s.get("is_cut"):
+            cuts.append(s["t"])
+    cuts = sorted(set(cuts))
     zoom_evs = []
     for e in zoom["events"]:
         zoom_evs.append({
@@ -525,8 +567,12 @@ def extract_video_events(vid: str, mp4: Path, seg56: dict) -> dict:
             "hold_s": e["hold_s"],
             "out_s": e["out_s"],
             "magnitude": e["magnitude"],
-            "size_before_px": e["size_before_px"],
-            "size_after_px": e["size_after_px"],
+            "size_before_px": e.get("icon_before_px") or e["size_before_px"],
+            "size_after_px": e.get("icon_peak_px") or e["size_after_px"],
+            "icon_before_px": e.get("icon_before_px"),
+            "icon_peak_px": e.get("icon_peak_px"),
+            "blob_before_px": e["size_before_px"],
+            "blob_after_px": e["size_after_px"],
             "ease_front_back_ratio": e["ease_front_back_ratio"],
             "peak_in_pct_s": e["peak_in_pct_s"],
             "source": "orb_affine",
@@ -542,6 +588,10 @@ def extract_video_events(vid: str, mp4: Path, seg56: dict) -> dict:
         "id": vid,
         "channel": channel_of(vid),
         "path": str(mp4),
+        "cache_version": CACHE_VERSION,
+        "duration_s": zoom.get("duration_s") or 0.0,
+        "samples": zoom.get("samples") or [],
+        "cuts": cuts,
         "zoom_events": zoom_evs,
         "effect_events": effects,
         "audit_static_frac": (audit.get("camera") or {}).get("static_frac"),
@@ -557,6 +607,20 @@ def _extract_job(args):
 # ---------------------------------------------------------------------------
 # Alignment + rule derivation
 # ---------------------------------------------------------------------------
+
+def stamp_features(row: dict, rec: dict) -> dict:
+    """Attach visual/structural features measured at row time."""
+    t = float(row.get("t0") or row.get("line_t0") or 0.0)
+    dur = float(rec.get("duration_s") or 0.0)
+    if not row.get("size_before_px"):
+        row["size_before_px"] = IZM.sample_size_at(rec, t)
+    row["quiet_s"] = IZM.quiet_since(rec, t)
+    row["beat_pos"] = IZM.beat_pos(t, dur)
+    row["named"] = IZM.has_named_referent(row.get("line") or "")
+    row["shot"] = IZM.shot_class(row.get("beat_type"))
+    row["duration_s"] = dur
+    return row
+
 
 def align_events(rec: dict, words: list[dict], lines: list[dict], seg56: dict) -> list[dict]:
     vid = rec["id"]
@@ -602,7 +666,7 @@ def align_events(rec: dict, words: list[dict], lines: list[dict], seg56: dict) -
                 # offset to line start
                 word_off = _round(t - line["t0"], 3)
         beat = scene_type_at(seg56, vid, t) or "unknown"
-        aligned.append({
+        aligned.append(stamp_features({
             **{k: e[k] for k in e},
             "line_t0": None if not line else line["t0"],
             "line_t1": None if not line else line["t1"],
@@ -612,7 +676,8 @@ def align_events(rec: dict, words: list[dict], lines: list[dict], seg56: dict) -
             "repeat_mentions": repeat,
             "word_offset_s": word_off,
             "has_caption": bool(line),
-        })
+            "used": True,
+        }, rec))
         # mark classes mentioned even if no event? handled in unused pass
     # After walking events in time, also walk lines to keep mention set honest
     return aligned
@@ -639,7 +704,7 @@ def unused_rows(rec: dict, lines: list[dict], aligned: list[dict], modules: list
             hit = any(not (ln["t1"] < a or ln["t0"] > b) for a, b in used.get(mod, []))
             if hit:
                 continue
-            rows.append({
+            rows.append(stamp_features({
                 "module": mod,
                 "t0": ln["t0"],
                 "line_t0": ln["t0"],
@@ -650,7 +715,7 @@ def unused_rows(rec: dict, lines: list[dict], aligned: list[dict], modules: list
                 "repeat_mentions": repeat,
                 "used": False,
                 "has_caption": True,
-            })
+            }, rec))
     return rows
 
 
@@ -735,8 +800,14 @@ def derive_rules(all_aligned: list[dict], all_unused: list[dict],
                 ],
                 "ident_zoom_out_s": _med([e.get("out_s") for e in used if e.get("out_s") is not None]),
                 "ident_zoom_magnitude": _med([e.get("magnitude") for e in used if e.get("magnitude")]),
-                "ident_zoom_target_px": _med([e.get("size_after_px") for e in used if e.get("size_after_px")]),
-                "ident_zoom_size_before_px": _med([e.get("size_before_px") for e in used if e.get("size_before_px")]),
+                "ident_zoom_target_px": _med(
+                    IZM.trusted_icon_sizes([e.get("icon_peak_px") or e.get("size_after_px") for e in used])
+                ),
+                "ident_zoom_size_before_px": _med(
+                    IZM.trusted_icon_sizes([e.get("icon_before_px") or e.get("size_before_px") for e in used])
+                ),
+                "ident_zoom_target_source": "peak_icon",
+                "ident_zoom_size_driven": True,
                 "ident_zoom_word_offset_s": _med([e.get("word_offset_s") for e in used if e.get("word_offset_s") is not None]),
                 "ident_zoom_word_offset_s_p10_p90": [
                     _pct([e["word_offset_s"] for e in used if e.get("word_offset_s") is not None], 10),
@@ -786,6 +857,22 @@ def derive_rules(all_aligned: list[dict], all_unused: list[dict],
         "ggt_effect_events": len([e for e in ggt_al if e["module"] != "ident_zoom"]),
         "cog_effect_events": len([e for e in cog_al if e["module"] != "ident_zoom"]),
     }
+    # Feature-based ident_zoom model (visual + structural), GGT only.
+    iz_used = [e for e in ggt_al if e["module"] == "ident_zoom"]
+    iz_unused = [e for e in ggt_un if e["module"] == "ident_zoom"]
+    # recs are not in scope here; features are already stamped on the rows.
+    iz_model = IZM.fit_ident_zoom_tree(iz_used, iz_unused, recs=None)
+    iz_model["rules_plain"] = IZM.summarize_tree(iz_model)
+    if "ident_zoom" in out_modules:
+        out_modules["ident_zoom"]["model"] = iz_model
+        # Episode still zooms on script intro/focus; the tree is the when-predictor.
+        out_modules["ident_zoom"]["apply"] = "episode_intro_or_focus_or_learned_model"
+        (out_modules["ident_zoom"].get("tokens") or {}).update({
+            "apply": "episode_intro_or_focus_or_learned_model",
+        })
+        if iz_model.get("train"):
+            out_modules["ident_zoom"]["model_train"] = iz_model["train"]
+
     return {
         "schema": "flipcut.learned_usage_rules/1.0",
         "priority": "ggt_then_coggnize_4",
@@ -794,16 +881,33 @@ def derive_rules(all_aligned: list[dict], all_unused: list[dict],
         "counts": counts,
         "modules": out_modules,
         "always": [m for m, r in always_rates.items() if r >= 0.90],
+        "ident_zoom_model": iz_model,
     }
 
 
 def predict_module(rules: dict, module: str, context: dict) -> bool:
-    """Apply learned fire/skip rules to one (module, line/beat) context."""
+    """Apply learned fire/skip rules or the ident-zoom feature model."""
     rec = (rules.get("modules") or {}).get(module)
     if not rec:
         return module in (rules.get("always") or [])
     if rec.get("always"):
         return True
+    apply = rec.get("apply") or (rec.get("tokens") or {}).get("apply")
+    if module == "ident_zoom":
+        model = rec.get("model") or rules.get("ident_zoom_model")
+        feat = IZM.features_from_row(context, None)
+        model_hit = IZM.predict_ident_zoom(model, feat) if model else False
+        if apply in ("episode_intro_or_focus_or_learned_model",
+                     "episode_asset_intro_or_focus_with_learned_timing"):
+            # Holdout GGT lines have no episode focus_assets; the model is the predictor.
+            # Episode render may also pass focus_assets / first_mentions.
+            if context.get("focus_assets") or context.get("focus"):
+                return True
+            if model:
+                return model_hit
+            return bool(context.get("first_mentions"))
+        if model:
+            return model_hit
     # skip first
     first = bool(context.get("first_mentions"))
     repeat = bool(context.get("repeat_mentions")) and not first
@@ -996,7 +1100,14 @@ def load_or_extract(found: dict, cache: Path, workers: int, fresh: bool) -> dict
     for vid, path in found.items():
         cp = cache / f"{vid}.events.json"
         if not fresh and cp.exists():
-            recs[vid] = json.loads(cp.read_text())
+            try:
+                rec = json.loads(cp.read_text())
+            except Exception:
+                rec = {}
+            if rec.get("cache_version") == CACHE_VERSION and rec.get("samples") is not None:
+                recs[vid] = rec
+            else:
+                todo.append((vid, str(path)))
         else:
             todo.append((vid, str(path)))
     if todo:
@@ -1071,7 +1182,20 @@ def build_rules(recs: dict[str, dict], holdout: str | None, audits: dict) -> dic
     rules["n_ggt"] = sum(1 for v in recs if channel_of(v) == "ggt")
     rules["n_cog"] = sum(1 for v in recs if channel_of(v) == "coggnize")
     rules["n_with_captions"] = n_caps
+    ggt_iz_used = [e for e in aligned_all if e.get("channel") == "ggt" and e["module"] == "ident_zoom"]
+    ggt_iz_unused = [e for e in unused_all if e.get("channel") == "ggt" and e["module"] == "ident_zoom"]
+    loocv = IZM.loocv_ident_zoom(ggt_iz_used, ggt_iz_unused, recs)
+    rules["ident_zoom_loocv"] = loocv
     if hold_doc:
+        # also stamp loocv onto the single-video holdout doc for the verify print
+        hold_doc["ident_zoom_loocv"] = {
+            "mean_precision": loocv.get("mean_precision"),
+            "mean_recall": loocv.get("mean_recall"),
+            "micro_precision": loocv.get("micro_precision"),
+            "micro_recall": loocv.get("micro_recall"),
+            "n_videos": loocv.get("n_videos"),
+            "hit_target": loocv.get("hit_target"),
+        }
         rules["holdout"] = hold_doc
     return rules
 
@@ -1146,6 +1270,7 @@ def main() -> int:
             "fresh_equals_incremental": ver["fresh_equals_incremental"],
             "diff": ver.get("diff") or [],
             "holdout": ver["holdout"],
+            "ident_zoom_loocv": rules.get("ident_zoom_loocv"),
             "n_with_captions": ver["n_with_captions"],
             "wrote": str(args.out),
         }, indent=2))

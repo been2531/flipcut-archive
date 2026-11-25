@@ -11,11 +11,13 @@ from PIL import Image, ImageDraw, ImageFont
 
 import ggt_env as GE
 
-OUT = GE.out_dir() / "v8b_compare"
+OUT = GE.out_dir() / "v8c_compare"
 V7 = GE.out_dir() / "full_redsea_bab_el_mandeb_v7.mp4"
 V8 = GE.out_dir() / "full_redsea_bab_el_mandeb_v8.mp4"
-V8B = GE.out_dir() / "full_redsea_bab_el_mandeb_v8b.mp4"
-SIDECAR = GE.out_dir() / "full_redsea_bab_el_mandeb_v8b.ident_zoom.json"
+V8C = GE.out_dir() / "full_redsea_bab_el_mandeb_v8c.mp4"
+V8B_FALLBACK = GE.out_dir() / "full_redsea_bab_el_mandeb_v8b.mp4"
+V8B = V8C  # resolved in main()
+SIDECAR = GE.out_dir() / "full_redsea_bab_el_mandeb_v8c.ident_zoom.json"
 COG = GE.out_dir() / "coggnize_premium_refs"
 
 PAIRS = [
@@ -86,15 +88,18 @@ def closest_ref_frame(folder: Path, t: float) -> Path | None:
 
 
 def main() -> int:
+    global V8B, SIDECAR
+    V8B = V8C if V8C.exists() else V8B_FALLBACK
+    SIDECAR = Path(str(V8B.with_suffix("")) + ".ident_zoom.json")
     OUT.mkdir(parents=True, exist_ok=True)
     if not V8B.exists():
-        print("missing v8b", V8B, file=sys.stderr)
+        print("missing render", V8B, file=sys.stderr)
         return 1
     # v8 vs v8b story beats
     if V8.exists():
         for t, tag, name in PAIRS:
             a = caption(grab(str(V8), t), f"v8  t={t:.1f}s  {tag}")
-            b = caption(grab(str(V8B), t), f"v8b t={t:.1f}s  {tag}")
+            b = caption(grab(str(V8B), t), f"{V8B.stem[-3:]} t={t:.1f}s  {tag}")
             side(a, b).save(OUT / name, quality=92)
             print("wrote", OUT / name)
     # ident zoom frame grabs from the sidecar
@@ -106,7 +111,7 @@ def main() -> int:
         mid = 0.5 * (float(op["t_hold0"]) + float(op["t_hold1"]))
         name = f"ident_zoom_{op.get('beat_id')}_{op.get('asset_id')}.jpg"
         im = caption(grab(str(V8B), mid, 540, 960),
-                     f"v8b ident zoom  {op.get('asset_id')}  t={mid:.1f}s  "
+                     f"{V8B.stem[-3:]} ident zoom  {op.get('asset_id')}  t={mid:.1f}s  "
                      f"line {op.get('line_t0'):.1f}-{op.get('line_t1'):.1f}s")
         im.save(OUT / name, quality=92)
         grabs.append(OUT / name)
@@ -138,7 +143,7 @@ def main() -> int:
         if pick is None and ops:
             pick = ops[0]
         t_our = (0.5 * (float(pick["t_hold0"]) + float(pick["t_hold1"]))) if pick else 30.0
-        label = f"v8b ident zoom {pick.get('asset_id') if pick else ''} t={t_our:.1f}s"
+        label = f"{V8B.stem[-3:]} ident zoom {pick.get('asset_id') if pick else ''} t={t_our:.1f}s"
         our = caption(grab(str(V8B), t_our), label)
         side(ref, our).save(OUT / name, quality=92)
         print("wrote", OUT / name)

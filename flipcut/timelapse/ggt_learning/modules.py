@@ -822,6 +822,9 @@ class IdentZoomOp:
     design_px: float
     target_px: float
     factor: float      # target / design
+    path: list | None = None
+    path_t0: float | None = None
+    path_t1: float | None = None
 
 
 def _repair_short_holds(segs, min_hold: float = 0.6):
@@ -985,8 +988,10 @@ class IdentZoom:
                 "ship_hero_scale": False,
             }
             mods = SEL.select(table, tags, flags=flags, context=ctx, usage_rules=self.rules)
-            if not SEL.has(mods, "ident_zoom"):
-                continue
+            # Script intro/focus assets always get a zoom; the learned model
+            # can also fire ident_zoom on other beats.
+            model_fired = SEL.has(mods, "ident_zoom")
+            # picks computed below; skip the beat only if neither applies.
             # Every script-intro or focus asset on the beat gets its own zoom.
             # Previous one-pick-per-beat logic dropped e.g. drone when missile
             # shared the line.
@@ -1002,6 +1007,8 @@ class IdentZoom:
                         picks.append((a, reason))
                         seen_ids.add(aid)
             if not picks:
+                if not model_fired:
+                    continue
                 # beat itself is the focus (e.g. strike without parsed keys)
                 picks = [({"id": beat.get("beat_id"), "type": "focus", "design_px": 96.0}, "focus")]
 
@@ -1023,10 +1030,19 @@ class IdentZoom:
             picks.sort(key=lambda pr: _mention_pos(pr[0]))
 
             def _factor_and_target(design: float) -> tuple[float, float]:
-                # Learned target_px comes from blob detection (land, not icons)
-                # and is not a trusted on-screen size. Prefer camera magnitude.
                 iz_tok = ((self.rules.get("modules") or {}).get("ident_zoom") or {}).get("tokens") or {}
                 cam = self.tokens.get("camera") or {}
+                size_driven = bool(iz_tok.get("ident_zoom_size_driven")
+                                   or cam.get("ident_zoom_size_driven"))
+                src = iz_tok.get("ident_zoom_target_source") or cam.get("ident_zoom_target_source")
+                target = iz_tok.get("ident_zoom_target_px")
+                if target is None:
+                    target = cam.get("ident_zoom_target_px")
+                # Peak-icon measurements (trusted 80-480px @1080) drive on-screen size.
+                if (size_driven or src == "peak_icon") and target and 80.0 <= float(target) <= 480.0:
+                    target_px = float(target)
+                    factor = max(1.2, min(5.0, target_px / max(16.0, design)))
+                    return factor, target_px
                 mag = iz_tok.get("ident_zoom_magnitude")
                 if mag is None:
                     mag = cam.get("ident_zoom_factor")
@@ -1058,17 +1074,31 @@ class IdentZoom:
                 need = (factor - 1.0) * 100.0 / max(8.0, zoom_p90)
                 use_in = max(in_s, need)
                 use_hold, use_out = hold_s, out_s
+                min_hold = 0.5
                 budget = max(0.4, line_t1 - t_cursor) / max(1, remaining)
                 if use_in + use_hold + use_out > budget:
-                    spare = max(0.3, budget - use_in - use_out)
-                    use_hold = min(use_hold, spare)
-                if use_in + use_hold + use_out > budget:
-                    scale = budget / max(0.3, use_in + use_hold + use_out)
-                    use_in, use_hold, use_out = use_in * scale, use_hold * scale, use_out * scale
+                    use_out = min(use_out, max(0.15, budget - use_in - min_hold))
+                if use_in + min_hold + use_out > budget:
+                    use_in = max(0.45, budget - min_hold - use_out)
+                    use_hold = min_hold
+                    use_out = max(0.15, min(use_out, budget - use_in - use_hold))
+                else:
+                    use_hold = max(min_hold, min(hold_s, budget - use_in - use_out))
                 t0 = float(t_cursor)
                 t_hold0 = t0 + use_in
                 t_hold1 = t_hold0 + use_hold
                 t1 = min(line_t1, t_hold1 + use_out)
+                # If the line budget shortened in_s, cap the factor so the
+                # zoom-in rate stays under p90; never drop below a readable floor.
+                max_f = 1.0 + max(0.15, use_in) * max(8.0, zoom_p90) / 100.0
+                if factor > max_f:
+                    factor = max(1.2, min(factor, max_f))
+                    target_px = design * factor
+                path = pick.get("path") or None
+                path_t0 = pick.get("path_t0")
+                path_t1 = pick.get("path_t1")
+                if path and path_t0 is None:
+                    path_t0, path_t1 = line_t0, line_t1
                 ops.append(IdentZoomOp(
                     beat_id=str(beat.get("beat_id") or ""),
                     asset_id=str(pick.get("id") or ""),
@@ -1077,6 +1107,9 @@ class IdentZoom:
                     t1=float(t1), line_t0=float(line_t0), line_t1=float(line_t1),
                     lon=float(lonlat[0]), lat=float(lonlat[1]),
                     design_px=design, target_px=float(target_px), factor=float(factor),
+                    path=list(path) if path else None,
+                    path_t0=None if path_t0 is None else float(path_t0),
+                    path_t1=None if path_t1 is None else float(path_t1),
                 ))
                 t_cursor = t1
                 remaining -= 1
@@ -1095,17 +1128,29 @@ class IdentZoom:
             lon, lat, span_deg, _ = plan.evaluate(t)
             return (CP.lon_to_merc_x(lon), CP.lat_to_merc_y(lat), float(span_deg) / 360.0)
 
-        def target_state(op: IdentZoomOp, cur):
+        def _pos_at(op: IdentZoomOp, t: float):
+            path = op.path or []
+            if len(path) >= 1 and op.path_t0 is not None and op.path_t1 is not None:
+                span_s = max(1e-3, float(op.path_t1) - float(op.path_t0))
+                u = max(0.0, min(1.0, (t - float(op.path_t0)) / span_s))
+                pts = [(float(p[0]), float(p[1])) for p in path]
+                lon, lat = interp_idx(pts, u * max(0.0, len(pts) - 1))
+                return lon, lat
+            return op.lon, op.lat
+
+        def target_state(op: IdentZoomOp, cur, t: float):
             span = max(1e-4, cur[2] / max(1.05, op.factor))
             span_my = span / (1080.0 / 1920.0)
-            mx = CP.lon_to_merc_x(op.lon)
-            my = CP.lat_to_merc_y(op.lat) + (0.5 - 0.40) * span_my
+            lon, lat = _pos_at(op, t)
+            mx = CP.lon_to_merc_x(lon)
+            my = CP.lat_to_merc_y(lat) + (0.5 - 0.40) * span_my
             return (mx, my, span)
 
         segs = list(plan.segments)
         for op in self.ops:
             cur = state_at(op.t0)
-            tgt = target_state(op, cur)
+            tgt0 = target_state(op, cur, op.t_hold0)
+            tgt1 = target_state(op, cur, op.t_hold1)
             after = state_at(op.t1)
             new: list = []
             for s in segs:
@@ -1127,13 +1172,16 @@ class IdentZoom:
                                       reason=s.reason)
                     new.append(post)
             new.append(CP.Segment(t0=op.t0, t1=op.t_hold0, kind="transition",
-                                  state_a=cur, state_b=tgt,
+                                  state_a=cur, state_b=tgt0,
                                   reason=f"{op.beat_id}:ident_zoom_in:{op.asset_id}"))
-            new.append(CP.Segment(t0=op.t_hold0, t1=op.t_hold1, kind="hold_read",
-                                  state_a=tgt, state_b=tgt,
+            # Track the object during the hold at constant tight span. A short
+            # follow still reads as a hold when pan stays under the QC cap.
+            hold_kind = "hold_read" if (abs(tgt1[0]-tgt0[0]) < 1e-6 and abs(tgt1[1]-tgt0[1]) < 1e-6) else "transition"
+            new.append(CP.Segment(t0=op.t_hold0, t1=op.t_hold1, kind=hold_kind,
+                                  state_a=tgt0, state_b=tgt1,
                                   reason=f"{op.beat_id}:ident_zoom_hold:{op.asset_id}"))
             new.append(CP.Segment(t0=op.t_hold1, t1=op.t1, kind="transition",
-                                  state_a=tgt, state_b=after,
+                                  state_a=tgt1, state_b=after,
                                   reason=f"{op.beat_id}:ident_zoom_out:{op.asset_id}"))
             segs = sorted(new, key=lambda s: (s.t0, s.t1, s.reason))
         plan.segments = _repair_short_holds(segs, min_hold=0.6)
@@ -1144,6 +1192,14 @@ class IdentZoom:
             if op.t0 - 1e-4 <= t <= op.t1 + 1e-4:
                 return op
         return None
+
+    def covers(self, asset_id: str, t: float) -> bool:
+        """True when this asset should stay visible for an ident-zoom hold."""
+        aid = str(asset_id or "")
+        for op in self.ops:
+            if op.asset_id == aid and op.t0 - 1e-3 <= t <= op.t1 + 1e-3:
+                return True
+        return False
 
     def size_px(self, t: float, design_px: float) -> float:
         """On-screen size: grows to target_px during the ident zoom, else design."""
@@ -1176,6 +1232,7 @@ class IdentZoom:
                     "line_t0": round(o.line_t0, 3), "line_t1": round(o.line_t1, 3),
                     "lon": o.lon, "lat": o.lat, "design_px": o.design_px,
                     "target_px": o.target_px, "factor": round(o.factor, 3),
+                    "tracks": bool(o.path),
                 }
                 for o in self.ops
             ],

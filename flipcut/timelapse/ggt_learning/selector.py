@@ -3,7 +3,7 @@
 Learned fire/skip rules say WHEN a module is used (transcript line, beat type,
 first-vs-repeat mention). Hard constraints (proper name, mesh, license, hero
 wake scale) still gate modules that need an asset or scale the episode cannot
-invent. YAML `always` / `rules` remain the fallback when no learned file exists.
+invent. YAML `always` / `rules` remain the fallback when no learned file exists, and still supply modules the learner never scored.
 """
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 
 import yaml
+import ident_zoom_model as IZM
 
 HERE = Path(__file__).resolve().parent
 USAGE_RULES = HERE / "learned_usage_rules.json"
@@ -36,9 +37,21 @@ def predict_module(rules: dict, module: str, context: dict | None) -> bool:
     if rec.get("always"):
         return True
     apply = rec.get("apply") or (rec.get("tokens") or {}).get("apply")
+    if module == "ident_zoom" and rec.get("model"):
+        if context.get("focus_assets") or context.get("focus"):
+            return True
+        feat = IZM.features_from_row(context, None)
+        return IZM.predict_ident_zoom(rec.get("model"), feat)
     if apply == "episode_asset_intro_or_focus_with_learned_timing":
         return bool(context.get("first_mentions") or context.get("focus_assets")
                     or context.get("focus"))
+    if apply == "episode_intro_or_focus_or_learned_model":
+        if context.get("focus_assets") or context.get("focus") or context.get("first_mentions"):
+            return True
+        model = rec.get("model")
+        if model:
+            return IZM.predict_ident_zoom(model, IZM.features_from_row(context, None))
+        return False
     first = bool(context.get("first_mentions"))
     repeat = bool(context.get("repeat_mentions")) and not first
     any_obj = first or bool(context.get("repeat_mentions"))
@@ -104,6 +117,7 @@ def select(table: dict, tags: list[str] | tuple[str, ...] | None,
                 context["beat_type"] = t
                 break
     rules = usage_rules if usage_rules is not None else load_usage_rules()
+    yaml_mods = _yaml_modules(table, tags, flags)
     if rules.get("modules"):
         seen: set[str] = set()
         out: list[str] = []
@@ -117,12 +131,24 @@ def select(table: dict, tags: list[str] | tuple[str, ...] | None,
             if predict_module(rules, m, context):
                 out.append(m)
                 seen.add(m)
+        # YAML still supplies modules the learner never scored (e.g. tu95 motion
+        # for missiles/drones, 3D landmarks, medallions). Learned skip/fire
+        # decisions are not overridden for modules that do have a record.
+        learned_known = set(rules.get("always") or []) | set(rules["modules"])
+        for m in yaml_mods:
+            if m not in learned_known and m not in seen:
+                out.append(m)
+                seen.add(m)
         return _apply_hard_constraints(out, flags)
 
     # YAML fallback (no learned file yet)
-    out = list(table.get("always") or [])
+    return _apply_hard_constraints(yaml_mods, flags)
+
+
+def _yaml_modules(table: dict, tags: list[str], flags: dict) -> list[str]:
+    out = list((table or {}).get("always") or [])
     seen = set(out)
-    for rule in table.get("rules") or []:
+    for rule in (table or {}).get("rules") or []:
         when = rule.get("when") or {}
         tag = when.get("tag")
         if tag and tag not in tags:
@@ -140,7 +166,7 @@ def select(table: dict, tags: list[str] | tuple[str, ...] | None,
             if m not in seen:
                 out.append(m)
                 seen.add(m)
-    return _apply_hard_constraints(out, flags)
+    return out
 
 
 def has(mods: list[str], name: str) -> bool:

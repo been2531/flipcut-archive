@@ -77,3 +77,42 @@ def test_qc_ident_zoom_fails_when_required_missing():
     })
     ev = Z.evaluate(side)
     assert ev["pass"] is True and ev["missing"] == []
+
+
+def test_has_named_referent_and_beat_pos():
+    import ident_zoom_model as IZM
+    assert IZM.has_named_referent("the Galaxy Leader was hijacked")
+    assert IZM.has_named_referent("This is the island of Ireland, home to Ireland")
+    assert not IZM.has_named_referent("always, is history. back in the time")
+    assert IZM.beat_pos(2.0, 80.0) == "intro"
+    assert IZM.beat_pos(40.0, 80.0) == "escalation"
+    assert IZM.beat_pos(70.0, 80.0) == "climax"
+    assert IZM.shot_class("route_or_corridor") == "route"
+    assert IZM.shot_class("battle_or_chokepoint_flash") == "chokepoint"
+
+
+def test_ident_zoom_tree_predicts_from_features():
+    import ident_zoom_model as IZM
+    used = [{"t0": 10, "line": "The Celts arrived in Ireland", "beat_type": "establishing_or_other",
+             "size_before_px": 90, "quiet_s": 2.0, "duration_s": 80, "used": True, "id": "a"}
+            for _ in range(20)]
+    unused = [{"t0": 12, "line": "always, is history back in the time", "beat_type": "hook_3step_pullout",
+               "size_before_px": 400, "quiet_s": 0.1, "duration_s": 80, "used": False, "id": "a"}
+              for _ in range(40)]
+    model = IZM.fit_ident_zoom_tree(used, unused)
+    assert model["tree"]
+    hit = IZM.predict_ident_zoom(model, IZM.features_from_row(used[0], None))
+    miss = IZM.predict_ident_zoom(model, IZM.features_from_row(unused[0], None))
+    assert hit is True
+    assert miss is False
+
+
+def test_select_keeps_unlearned_yaml_modules():
+    """Tu-95 motion is YAML-only (GGT never scored it); learned rules must not drop it."""
+    import selector as SEL
+    table = SEL.load()
+    mods = SEL.select(table, ["modern_geo", "explosion", "moving_asset", "ident_asset", "missile", "drone"],
+                      flags={"has_mesh": False, "licensed": False})
+    assert "asset_tu95_motion" in mods
+    hook = SEL.select(table, ["modern_geo"], flags={"has_mesh": False, "licensed": False})
+    assert "asset_tu95_motion" not in hook

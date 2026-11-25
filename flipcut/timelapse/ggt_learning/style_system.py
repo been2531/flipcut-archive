@@ -185,6 +185,10 @@ def load(root: Path | None = None) -> dict:
         cam["ident_zoom_target_px"] = float(iz_tokens["ident_zoom_target_px"])
     if iz_tokens.get("ident_zoom_magnitude") is not None:
         cam["ident_zoom_factor"] = float(iz_tokens["ident_zoom_magnitude"])
+    if iz_tokens.get("ident_zoom_size_driven") is not None:
+        cam["ident_zoom_size_driven"] = bool(iz_tokens["ident_zoom_size_driven"])
+    if iz_tokens.get("ident_zoom_target_source") is not None:
+        cam["ident_zoom_target_source"] = str(iz_tokens["ident_zoom_target_source"])
     if iz_tokens.get("ident_zoom_word_offset_s") is not None:
         cam["ident_zoom_word_offset_s"] = float(iz_tokens["ident_zoom_word_offset_s"])
     # defaults if the learned file is not on disk yet

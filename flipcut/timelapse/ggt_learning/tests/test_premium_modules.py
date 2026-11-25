@@ -228,3 +228,38 @@ def test_ident_zoom_generic_type_stays_on_staged_beat():
     assert "asia_container" in ids
     assert "galaxy_tanker" in ids
     assert "cape_container" not in ids
+
+
+def test_ident_zoom_size_driven_and_tracks_path():
+    tok = {"camera": {"zoom_pct_s_p90": 73.5, "ident_zoom_size_driven": True,
+                      "ident_zoom_target_source": "peak_icon", "ident_zoom_target_px": 200.0}}
+    zoom = M.IdentZoom(tok, usage_rules={
+        "always": [],
+        "modules": {"ident_zoom": {
+            "always": False,
+            "apply": "episode_intro_or_focus_or_learned_model",
+            "tokens": {"ident_zoom_in_s": 0.6, "ident_zoom_hold_s": 0.6,
+                       "ident_zoom_out_s": 0.3, "ident_zoom_target_px": 200.0,
+                       "ident_zoom_size_driven": True,
+                       "ident_zoom_target_source": "peak_icon",
+                       "ident_zoom_word_offset_s": 0.0,
+                       "apply": "episode_intro_or_focus_or_learned_model"},
+        }},
+    })
+    spec = {
+        "assets": [{"id": "missile", "type": "missile", "script_keys": ["missile"],
+                    "design_px": 80, "lonlat": [42.0, 14.9], "beat_id": "b05",
+                    "path": [[41.0, 15.5], [42.0, 14.9]], "path_t0": 0.5, "path_t1": 2.0}],
+        "beats": [{"beat_id": "b05", "t_start": 0.0, "t_end": 8.0,
+                   "narration": "firing missiles", "tags": ["missile"],
+                   "focus_assets": ["missile"]}],
+    }
+    ops = zoom.opportunities(spec)
+    assert len(ops) == 1
+    assert abs(ops[0].factor - (200.0 / 80.0)) < 1e-6
+    assert abs(ops[0].target_px - 200.0) < 1e-6
+    assert ops[0].path and len(ops[0].path) == 2
+    mid = 0.5 * (ops[0].t0 + ops[0].t1)
+    assert zoom.covers("missile", mid)
+    assert not zoom.covers("drone", mid)
+    assert not zoom.covers("missile", ops[0].t1 + 1.0)
