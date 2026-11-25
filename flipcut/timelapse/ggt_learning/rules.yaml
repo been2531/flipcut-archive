@@ -159,3 +159,142 @@ scene_rules:
     asset_family: ["cutout_overlay", "fluent_color", "flags"]
     sfx_events: ["reveal_chime", "settle_thud"]
     ban_effects: ["cluttered_multi_stat_cards", "abrupt_silence_over_0.66s"]
+
+# >>> GENERATED measured_ranges (build_rules_ranges.py) >>>
+# All values [p10, median, p90] from real measurements; 1080x1920 grid; zoom %/s, pan frame-H/s.
+scene_type_ranges:
+  source: ggt_scene_type_ranges.json (segment_scenes.py, GGT n=56)
+  hook_3step_pullout:
+    n_segments: 103
+    share_of_videos: 1.0
+    duration_s: [0.75, 2.0, 9.15]
+    zoom_pct_s_median: [3.43, 20.81, 79.02]
+    zoom_pct_s_p90: [33.9, 81.64, 163.51]
+    pan_h_s_median: [0.043, 0.134, 0.361]
+    pan_h_s_p90: [0.202, 0.401, 0.783]
+    net_scale: [0.41, 1.242, 2.489]
+    hold_s: [0.5, 0.75, 1.475]
+    text_lines_max: [0.0, 1.0, 5.8]
+    label_cap_pct_h_max: [1.78, 3.72, 5.72]
+  territory_shift:
+    n_segments: 55
+    share_of_videos: 0.554
+    duration_s: [1.85, 3.0, 6.7]
+    zoom_pct_s_median: [0.0, 5.05, 12.63]
+    zoom_pct_s_p90: [18.53, 60.8, 105.59]
+    pan_h_s_median: [0.0, 0.058, 0.133]
+    pan_h_s_p90: [0.14, 0.346, 0.552]
+    net_scale: [0.428, 0.989, 1.898]
+    hold_s: [0.5, 0.75, 2.0]
+    text_lines_max: [0.0, 0.0, 2.0]
+    label_cap_pct_h_max: [1.38, 2.63, 3.85]
+  route_or_corridor:
+    n_segments: 128
+    share_of_videos: 0.875
+    duration_s: [1.25, 3.875, 10.075]
+    zoom_pct_s_median: [0.01, 8.54, 40.42]
+    zoom_pct_s_p90: [3.64, 55.3, 114.41]
+    pan_h_s_median: [0.0, 0.079, 0.196]
+    pan_h_s_p90: [0.131, 0.333, 0.611]
+    net_scale: [0.313, 0.855, 1.65]
+    hold_s: [0.5, 0.75, 1.75]
+    text_lines_max: [0.0, 2.0, 8.3]
+    label_cap_pct_h_max: [1.44, 3.86, 5.92]
+  battle_or_chokepoint_flash:
+    n_segments: 124
+    share_of_videos: 0.857
+    duration_s: [1.75, 4.375, 11.925]
+    zoom_pct_s_median: [0.87, 10.65, 41.73]
+    zoom_pct_s_p90: [26.04, 75.44, 142.17]
+    pan_h_s_median: [0.027, 0.097, 0.276]
+    pan_h_s_p90: [0.221, 0.413, 0.765]
+    net_scale: [0.311, 1.0, 2.768]
+    hold_s: [0.5, 0.75, 2.05]
+    text_lines_max: [0.0, 2.0, 9.0]
+    label_cap_pct_h_max: [1.82, 3.78, 5.97]
+  comparison_or_reveal:
+    n_segments: 253
+    share_of_videos: 0.839
+    duration_s: [1.5, 3.5, 8.95]
+    zoom_pct_s_median: [0.0, 9.09, 30.82]
+    zoom_pct_s_p90: [4.41, 68.08, 120.02]
+    pan_h_s_median: [0.0, 0.074, 0.183]
+    pan_h_s_p90: [0.116, 0.353, 0.671]
+    net_scale: [0.399, 0.991, 2.074]
+    hold_s: [0.5, 0.75, 2.25]
+    text_lines_max: [1.0, 4.0, 9.0]
+    label_cap_pct_h_max: [2.66, 4.62, 6.02]
+  ending_payoff:
+    n_segments: 109
+    share_of_videos: 0.982
+    duration_s: [1.0, 3.75, 11.45]
+    zoom_pct_s_median: [0.43, 12.74, 36.24]
+    zoom_pct_s_p90: [27.04, 75.54, 143.36]
+    pan_h_s_median: [0.011, 0.093, 0.212]
+    pan_h_s_p90: [0.168, 0.404, 0.718]
+    net_scale: [0.296, 0.885, 2.18]
+    hold_s: [0.5, 0.75, 1.825]
+    text_lines_max: [0.0, 2.0, 10.0]
+    label_cap_pct_h_max: [1.51, 4.22, 6.09]
+  establishing_or_other:
+    n_segments: 261
+    share_of_videos: 0.857
+    duration_s: [0.75, 1.75, 5.0]
+    zoom_pct_s_median: [0.0, 22.97, 127.91]
+    zoom_pct_s_p90: [1.11, 87.73, 165.99]
+    pan_h_s_median: [0.0, 0.14, 0.618]
+    pan_h_s_p90: [0.064, 0.424, 0.831]
+    net_scale: [0.425, 1.0, 2.422]
+    hold_s: [0.5, 0.75, 1.5]
+    text_lines_max: [0.0, 0.0, 2.0]
+    label_cap_pct_h_max: [1.25, 2.28, 4.03]
+  transitions:
+    counts: {cut: 418, dissolve: 30, whip_pan: 13, zoom_through: 574}
+    per_10s_per_video: [1.195, 2.352, 3.456]
+    dissolve_dur_s: [0.5, 0.5, 1.0]
+  typography:
+    number_or_title_cap_pct_h: [3.509, 3.812, 4.241]
+    number_or_title_cy_pct: [37.601, 44.453, 49.578]
+    number_or_title_cx_pct: [42.791, 50.347, 57.931]
+    place_label_cap_pct_h: [1.25, 1.656, 1.985]
+    text_lines_per_frame_p90: [1.0, 3.0, 7.5]
+playlist_measured:
+  biblical:
+    ggt_measured_n: 0
+  historical_war:
+    ggt_measured_n: 12
+    duration_s: [73.12, 92.77, 101.92]
+    moving_frac: [0.627, 0.853, 0.918]
+    zoom_pct_s_median: [2.059, 6.67, 9.943]
+    pan_h_s_p90: [0.236, 0.284, 0.364]
+    hold_median_s: [0.5, 0.5, 0.95]
+    hold_max_s: [1.0, 1.75, 4.35]
+  modern_geo:
+    ggt_measured_n: 44
+    duration_s: [60.0, 76.63, 98.19]
+    moving_frac: [0.609, 0.812, 0.958]
+    zoom_pct_s_median: [2.262, 6.685, 14.324]
+    pan_h_s_p90: [0.152, 0.285, 0.381]
+    hold_median_s: [0.5, 0.5, 1.0]
+    hold_max_s: [0.5, 2.0, 4.85]
+  biblical_other_channels:
+    n: 10  # biblical map Shorts from other channels (GGT has 0 biblical episodes); see biblical_reference_ranges.json
+    duration_s: [59.12, 95.58, 176.15]
+    hook_burst_count: [0.9, 5.0, 14.1]
+    moving_frac: [0.257, 0.464, 0.557]
+    zoom_pct_s_median: [0.027, 0.24, 1.141]
+    pan_h_s_median: [0.0, 0.012, 0.025]
+    pan_h_s_p90: [0.068, 0.151, 0.265]
+    hold_median_s: [1.0, 1.5, 4.575]
+    hold_max_s: [5.4, 7.75, 13.44]
+    ocean_frac_median: [0.001, 0.07, 0.283]
+    map_label_proxy_p90: [12.7, 33.3, 56.6]
+    pause_median_ms: [309.5, 370.0, 422.0]
+    pause_max_ms: [530.0, 900.0, 1203.0]
+    onsets_per_s: [1.057, 1.147, 1.324]
+    speech_active_frac: [0.826, 0.856, 0.917]
+    transitions_per_10s: [0.165, 0.394, 2.181]
+    number_or_title_cap_pct_h: [3.518, 3.75, 4.4]
+    place_label_cap_pct_h: [1.081, 1.719, 1.944]
+    use: slower pacing reference for the biblical playlist only (longer holds, fewer transitions); GGT camera/typography bounds stay the house style
+# <<< GENERATED measured_ranges <<<

@@ -6,7 +6,7 @@ GGT_REF_DIR ?= $(or $(FLIPCUT_GGT_REF_DIR),/workspace/research/ggt_refs)
 GGT_EXTRA_DIRS ?= /workspace/research/ggt_batch2
 EXTRA_ARGS = $(foreach d,$(GGT_EXTRA_DIRS),--extra-mp4-dir $(d))
 
-.PHONY: presets-measure presets check-presets test deps
+.PHONY: presets-measure presets check-presets rules test deps
 
 deps:
 	$(PY) -m pip install -r requirements.txt
@@ -21,6 +21,10 @@ presets:
 
 check-presets:
 	$(PY) check_presets.py
+	$(PY) build_rules_ranges.py --check
+
+rules:
+	$(PY) build_rules_ranges.py
 
 test:
 	$(PY) -m pytest -q tests

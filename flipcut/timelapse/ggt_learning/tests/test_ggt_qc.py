@@ -173,3 +173,8 @@ def test_dark_box_detected_at_qc_resolution(bg):
     assert n_boxes(small(F.draw_old_badge(bg, 330, 700))) >= 1
     assert n_boxes(small(F.draw_pill(bg, 800, 900, alpha=150))) >= 1
     assert n_boxes(small(F.draw_stroked(bg, 330, 700, "12%"))) == 0
+
+
+def test_rules_generated_block_in_sync():
+    r = subprocess.run([sys.executable, str(PKG / "build_rules_ranges.py"), "--check"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout
