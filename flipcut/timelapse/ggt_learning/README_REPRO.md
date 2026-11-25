@@ -1,0 +1,25 @@
+# ggt_learning — reproducibility & portability
+
+## Setup
+```
+python3 -m pip install -r requirements.txt     # numpy, opencv-python-headless, Pillow, PyYAML, pyshp, shapely, edge-tts, pytest
+# ffmpeg/ffprobe on PATH, or FLIPCUT_FFMPEG / FLIPCUT_FFPROBE
+```
+Fonts are vendored in `fonts/` (Anton, Inter; SIL OFL 1.1, licences alongside). Override with `FLIPCUT_FONTS_DIR`.
+Other env vars (all optional): `FLIPCUT_GGT_REF_DIR` (reference MP4s, only to re-measure), `FLIPCUT_OUT_DIR`,
+`FLIPCUT_WORK_DIR`. See `ggt_env.py`.
+
+## Presets
+* `make presets-measure` — stage 1+2: measure local GGT MP4s (slow; MP4s are not committed) and aggregate.
+* `make presets` — stage 2 only: re-aggregate `geoglobetales_presets.json` from its committed `per_video_measurements`.
+* `make check-presets` (or `python3 check_presets.py && python3 build_rules_ranges.py --check`) — byte-exact
+  regeneration gate + rules.yaml generated block in sync.
+Aggregation inputs are all in-repo: `flipcut/research/ggt_recent_analysis/meta_all168_full.json`,
+`flipcut/research/ggt_precision/raw/`, `inputs/playlist_presets.json` (snapshot), `inputs/refs_metrics_summary.json`.
+
+Re-downloading reference shorts (YouTube bot-checks plain yt-dlp): yt-dlp with the `tv_embedded` client, a bgutil
+PO-token provider and `--remote-components ejs:github`, `-f "bv*[height<=640]+ba/b"`.
+
+## Tests
+`make test` / `python3 -m pytest -q tests` — dark-box detector, caption baseline/width, glide bound, border stroke /
+LOD crossfade, presets reproducibility, env/font portability, rules sync.

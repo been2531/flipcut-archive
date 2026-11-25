@@ -133,6 +133,11 @@ def extract_map_label_lines(bgr: np.ndarray) -> list[dict]:
         ys, xs = np.where(clean[y : y + h, x : x + w] > 0)
         if ys.size < 25:
             continue
+        # text lines are >= 2 glyph components laid out horizontally; a lone route dash / map
+        # stroke (whose bbox height changes with its angle) is not a label (t177u false pops)
+        n_glyph = cv2.connectedComponents((clean[y : y + h, x : x + w] > 0).astype(np.uint8))[0] - 1
+        if n_glyph < 2 or w < 1.2 * h:
+            continue
         tx0, ty0 = x + int(xs.min()), y0 + y + int(ys.min())
         tx1, ty1 = x + int(xs.max()) + 1, y0 + y + int(ys.max()) + 1
         tw, th = tx1 - tx0, ty1 - ty0
@@ -388,6 +393,11 @@ def evaluate_motion_strip(
                         best_d = d
                         best = pl
                 if best is not None:
+                    # a real scale pop keeps the aspect ratio; a different line that slid into the
+                    # 32px window (number vs unit, label appearing) does not
+                    ar_ratio = (cl["w"] / max(1.0, cl["h"])) / max(1e-6, best["w"] / max(1.0, best["h"]))
+                    if not (0.8 <= ar_ratio <= 1.25):
+                        continue
                     w_diff_frac = abs(cl["w"] - best["w"]) / max(1.0, min(cl["w"], best["w"]))
                     h_pop_pct = abs(cl["h"] - best["h"]) / max(1.0, min(cl["h"], best["h"])) * 100.0
                     if w_diff_frac < 0.30 and h_pop_pct >= warn_pop:

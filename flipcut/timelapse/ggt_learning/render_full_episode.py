@@ -472,7 +472,7 @@ def main():
                 R.draw_map_number(ov, x, y - 40, "30%", "OF CONTAINER TRAFFIC", f_num=f_num, f_unit=f_unit)
         elif bid == "b04_houthis":
             label((47.5, 15.6), "YEMEN")
-            label(BAB, "BAB EL-MANDEB", -30, 70)
+            label(BAB, "BAB EL-MANDEB", -90, 95)
             if shown(bid):
                 x, y = scr((44.0, 15.6))
                 R.draw_map_number(ov, x, y, "HOUTHIS", None, fill_primary=WHITE, f_num=f_unit, f_unit=f_unit)
@@ -509,9 +509,9 @@ def main():
             for q in (a, e):
                 d.ellipse((q[0] - 7, q[1] - 7, q[0] + 7, q[1] + 7), fill=(255, 255, 255, 240), outline=(12, 16, 20, 255), width=2)
             label((42.6, 11.4), "DJIBOUTI")
-            label((44.6, 13.6), "YEMEN")
+            label((45.4, 14.4), "YEMEN")
             if shown(bid):
-                R.draw_map_number(ov, (a[0] + b2[0]) / 2, (a[1] + b2[1]) / 2 - 170, "30 km", "19 mi", f_num=f_num, f_unit=f_unit)
+                R.draw_map_number(ov, (a[0] + b2[0]) / 2 - 150, (a[1] + b2[1]) / 2 - 190, "30 km", "19 mi", f_num=f_num, f_unit=f_unit)
         elif bid == "b07_pullout_lines":
             label((38.2, 21.0), "RED SEA")
         elif bid == "b08_cape":

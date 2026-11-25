@@ -52,6 +52,7 @@ FONT_DEJAVU_BOLD = GE.font_path("sans_bold") or ""
 YELLOW = (255, 201, 60, 255)       # #FFC93C GGT accent
 WHITE = (248, 250, 252, 255)
 STROKE_COL = (8, 12, 16, 255)
+SHADOW_OFF = (2, 3)
 
 
 def load_font(size: int, bold: bool = True, family: str = "inter") -> ImageFont.ImageFont:
@@ -312,10 +313,11 @@ def draw_map_number(ov: Image.Image, sx: float, sy: float, primary: str, seconda
     cx = max(pw * 0.5 + 24.0, min(W - pw * 0.5 - 24.0, float(sx)))
     cy = max(float(SAFE_TOP_Y + total_h * 0.5 + 8), min(float(CAPTION_CENTER_Y - 130 - total_h * 0.5), float(sy)))
     y_primary = cy - (total_h * 0.5) + ph * 0.5
-    draw_stroked_text(ov, (cx, y_primary), primary, f_num, fill=fill_primary, stroke_px=3, shadow_r=6, shadow_off=(2, 4), anchor="mm")
+    # one shadow offset (2, 3) for every typographic layer -> consistent light direction (motion-strip shadow std)
+    draw_stroked_text(ov, (cx, y_primary), primary, f_num, fill=fill_primary, stroke_px=3, shadow_r=6, shadow_off=SHADOW_OFF, anchor="mm")
     if secondary:
         y_sec = y_primary + ph * 0.5 + gap + sh * 0.5
-        draw_stroked_text(ov, (cx, y_sec), secondary, f_unit, fill=fill_secondary, stroke_px=2, shadow_r=5, shadow_off=(2, 3), anchor="mm")
+        draw_stroked_text(ov, (cx, y_sec), secondary, f_unit, fill=fill_secondary, stroke_px=2, shadow_r=5, shadow_off=SHADOW_OFF, anchor="mm")
 
 
 def draw_map_label(ov: Image.Image, sx: float, sy: float, text: str, f_lbl) -> None:
@@ -324,7 +326,7 @@ def draw_map_label(ov: Image.Image, sx: float, sy: float, text: str, f_lbl) -> N
         return
     sx = max(80.0, min(W - 80.0, float(sx)))
     sy = max(float(SAFE_TOP_Y + 24), min(float(CAPTION_CENTER_Y - 110), float(sy)))
-    draw_stroked_text(ov, (sx, sy), text, f_lbl, fill=WHITE, stroke_px=2, shadow_r=4, shadow_off=(1, 2), anchor="mm")
+    draw_stroked_text(ov, (sx, sy), text, f_lbl, fill=WHITE, stroke_px=2, shadow_r=4, shadow_off=SHADOW_OFF, anchor="mm")
 
 
 def draw_ggt_captions(ov: Image.Image, words: list[dict], t_local: float, f_cap) -> None:
