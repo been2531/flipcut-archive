@@ -91,6 +91,17 @@ def load(root: Path | None = None) -> dict:
             "contact_shadow": True,
             "no_sprite_scale_pop": True,
             "no_teleport": True,
+            # Wake is off by default. Only a close-zoom / hero-scale ship
+            # (on-screen length >= this token) turns the wake module on.
+            "wake_default": False,
+            "wake_hero_min_px": 200.0,
+            # Coggnize Tu-95 language (aircraft, missiles, drones)
+            "tu95_bank_max_deg": 18.0,
+            "tu95_curve_bulge": 0.18,
+            "tu95_hero_scale": 1.35,
+            "tu95_cruise_scale": 1.00,
+            "tu95_hero_s": 0.80,
+            "tu95_lift_px": 28.0,
         },
         "camera": {
             "hold_min_s": float((cam.get("qc_bounds") or {}).get("hold_min_s") or 0.5),
@@ -118,6 +129,9 @@ def load(root: Path | None = None) -> dict:
             "grade_sat_scale": 1.0,
             "grade_contrast": 1.0,
             "shadow_dir": (2, 3),                 # above-front / south contact
+            "shadow_alpha": 0.42,
+            "shadow_blur_px": 4.0,
+            "height_shadow_scale": 0.35,
             "no_neon": True,
             "neon_frac_fail": 0.012,
             "tone_delta_v_fail": 42.0,
@@ -125,8 +139,10 @@ def load(root: Path | None = None) -> dict:
         },
         "fx": {
             "explosion_shake": False,
-            "flash_s": 0.35,
+            "flash_s": 0.18,
+            "shock_ring_s": 0.45,
             "smoke_s": 1.8,
+            "max_concurrent_explosions": 3,
             "lock_typography_during_flash": True,
         },
         "audio": {
@@ -135,7 +151,7 @@ def load(root: Path | None = None) -> dict:
             "align_whoosh_to_beat_cut": True,
         },
         "premium": {
-            "apply_coggnize": False,              # default; selector may flip per module
+            "apply_coggnize": True,               # selector still gates each module
             "medallion_requires_licensed_person": True,
             "landmark_3d_requires_mesh": True,
         },

@@ -10,7 +10,6 @@ always:
   - vector_borders             # kept_ours
   - zero_edge_smear            # kept_ours
   - photoreal_asset_bank       # kept_ours
-  - speed_proportional_wakes   # kept_ours
   - color_grade
   - audio_sfx_on_cuts
 rules:
@@ -24,17 +23,26 @@ rules:
     modules: [region_flag_fill]
     evidence: "Flag-fill is historical_war_identity_only in best_reference_examples."
   - when: {tag: moving_asset}
-    modules: [asset_motion_easing, ident_hold, ident_tag]
-    evidence: "GGT RFJ motion + first-appearance tag 1.0-1.5s; ident hold 0.8-1.2s; speed cap at GGT p90."
+    modules: [asset_motion_easing, ident_hold, ident_tag, asset_height_shadow]
+    evidence: "GGT RFJ motion + first-appearance tag 1.0-1.5s; ident hold 0.8-1.2s; speed cap at GGT p90. Height is scale + contact shadow (Coggnize depth cue)."
+  - when: {tag: moving_asset, ship_hero_scale: true}
+    modules: [speed_proportional_wakes]
+    evidence: "Wake is off by default. Only a close-zoom / hero-scale ship (on-screen length >= motion.wake_hero_min_px) gets a wake. Red Sea route ships are below that token, so the wake stays off without deleting the module."
   - when: {tag: ident_asset}
     modules: [ident_hold, ident_tag, ident_zoom]
     evidence: "GGT RFJ t=13.5,26.4 camera zoom; no sprite scale-pop; short name tag on first seen only."
   - when: {tag: explosion}
     modules: [fx_explosion_no_shake]
-    evidence: "Coggnize LCH t=28.3-36: sequenced flash/smoke/ring, typography locked, no camera shake. Fits a strike beat."
+    evidence: "Coggnize LCH t=28.3-36: sequenced flash core, shock ring, smoke; typography locked; no camera shake; 1-3 at a time. Fits a strike beat."
   - when: {tag: aircraft}
-    modules: [asset_tu95_motion]
+    modules: [asset_tu95_motion, asset_height_shadow]
     evidence: "Coggnize LCH Tu-95: curved path, bank, scale-as-perspective, contact shadow. Use when the beat has aircraft."
+  - when: {tag: missile}
+    modules: [asset_tu95_motion, asset_height_shadow]
+    evidence: "Same Tu-95 language on strike missiles (owner v8). Ships keep GGT ident motion — more premium for hulls."
+  - when: {tag: drone}
+    modules: [asset_tu95_motion, asset_height_shadow]
+    evidence: "Same Tu-95 language on drones."
   - when: {tag: landmark, has_mesh: true}
     modules: [landmark_3d]
     evidence: "Coggnize DB7 3D village/statue. Only if a mesh exists for the place."
@@ -42,4 +50,5 @@ rules:
     modules: [medallion]
     evidence: "Coggnize Oww Hirohito octagon. Only if a licensed portrait exists for that person."
 # Red Sea modern_geo: no medallion (no licensed portrait), no 3D landmark mesh, no flag-fill.
-# Coggnize explosion-no-shake and mild Tu-95 easing (no bank on ships) are the premium modules that fit.
+# Wakes stay off (ships below wake_hero_min_px). Tu-95 motion applies to missiles/drones, not hulls.
+# Landmark_3d and medallion slots stay ready until a mesh or licensed portrait exists.

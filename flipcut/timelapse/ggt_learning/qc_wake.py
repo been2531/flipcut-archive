@@ -80,9 +80,21 @@ def main():
     if not args.sidecar.is_file():
         print("Wake QC: FAIL | missing sidecar", args.sidecar)
         return 2
-    report = evaluate(args.sidecar, rules)
+    data = json.loads(args.sidecar.read_text())
     out = args.out_json or GE.out_dir() / "qc_wake_report.json"
     out.parent.mkdir(parents=True, exist_ok=True)
+    if data.get("enabled") is False:
+        report = dict(
+            status="SKIP", reason=data.get("reason") or "wake module off",
+            n_samples=len(data.get("samples") or []),
+            heading_err_deg_max=0.0, stopped_energy_p90=0.0, tile_score_p90=0.0,
+            flags=[],
+        )
+        out.write_text(json.dumps(report, indent=2))
+        print(f"Wake QC: SKIP | reason={report['reason']}")
+        print("Report:", out)
+        return 0
+    report = evaluate(args.sidecar, rules)
     out.write_text(json.dumps(report, indent=2))
     print(f"Wake QC: {report['status']} | heading_err_max={report['heading_err_deg_max']} "
           f"stopped_energy_p90={report['stopped_energy_p90']} tile_p90={report['tile_score_p90']} "

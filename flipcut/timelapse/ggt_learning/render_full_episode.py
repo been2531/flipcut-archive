@@ -96,7 +96,7 @@ BEAT_META = {
     "b03_record":        {"tags": ["modern_geo", "modern_geo_route"], "countries": []},
     "b03b_share":        {"tags": ["modern_geo", "modern_geo_route"], "countries": []},
     "b04_houthis":       {"tags": ["modern_geo", "territory_focus"], "countries": ["Yemen"]},
-    "b05_attacks":       {"tags": ["modern_geo", "explosion", "moving_asset", "ident_asset"], "countries": ["Yemen"]},
+    "b05_attacks":       {"tags": ["modern_geo", "explosion", "moving_asset", "ident_asset", "missile", "drone"], "countries": ["Yemen"]},
     "b05b_galaxy":       {"tags": ["modern_geo", "ident_asset", "moving_asset"], "countries": ["Yemen"]},
     "b06_30km":          {"tags": ["modern_geo", "territory_focus"], "countries": ["Yemen", "Djibouti"]},
     "b07_pullout_lines": {"tags": ["modern_geo", "modern_geo_route"], "countries": []},
@@ -542,7 +542,7 @@ def ease(u):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--plates-dir", type=Path, default=GE.work_dir("flipcut_full_ep") / "dem_plate_v2")
-    ap.add_argument("--out-mp4", type=Path, default=GE.out_dir() / "full_redsea_bab_el_mandeb_v7.mp4")
+    ap.add_argument("--out-mp4", type=Path, default=GE.out_dir() / "full_redsea_bab_el_mandeb_v8.mp4")
     ap.add_argument("--work-dir", type=Path, default=GE.work_dir("flipcut_full_ep"))
     ap.add_argument("--dry-run", action="store_true", help="narration + camera/border QC only, no frames")
     ap.add_argument("--voice", default="en-US-BrianNeural")
@@ -658,6 +658,9 @@ def main():
     label_smoother = MOD.LabelSmoother(tokens)
     traveler = MOD.GeoPathTraveler(tokens, FPS)
     callouts = MOD.IdentCallouts(tokens)
+    tu95 = MOD.Tu95Motion(tokens)
+    explosions = MOD.ExplosionSequence(tokens)
+    wake_any = False
     motion_traces: list[dict] = []
     yemen_t0 = None
     egypt_t0 = None
@@ -807,8 +810,10 @@ def main():
                               fr.t_on or tt, follow_id="asia_container")
                 asset_boxes.extend(paste_ship_with_wake(
                     ov, fr.xy[0], fr.xy[1], fr.angle, 108.0, sprites["container"], sprites["wake"],
-                    with_wake=True, sid="asia_container", inst_speed_px_s=fr.cap,
+                    with_wake=MOD.wake_enabled(tokens, 108.0 * mul), sid="asia_container",
+                    inst_speed_px_s=fr.cap,
                     tracker=wake_tracker, t_s=tt, samples=wake_samples, scale_mul=mul))
+                wake_any = wake_any or MOD.wake_enabled(tokens, 108.0 * mul)
                 motion_traces.append(fr.motion_trace(tt, "asia_container"))
 
         if bi >= I("b08_cape"):
@@ -830,8 +835,10 @@ def main():
                               fr.t_on or tt, follow_id="cape_container")
                 asset_boxes.extend(paste_ship_with_wake(
                     ov, fr.xy[0], fr.xy[1], fr.angle, 98.0, sprites["container"], sprites["wake"],
-                    with_wake=True, sid="cape_container", inst_speed_px_s=fr.cap,
+                    with_wake=MOD.wake_enabled(tokens, 98.0), sid="cape_container",
+                    inst_speed_px_s=fr.cap,
                     tracker=wake_tracker, t_s=tt, samples=wake_samples, scale_mul=1.0))
+                wake_any = wake_any or MOD.wake_enabled(tokens, 98.0)
                 motion_traces.append(fr.motion_trace(tt, "cape_container"))
             if bi >= I("b09_detour"):
                 d.line([scr(p) for p in asia_dense], fill=(228, 68, 52, 130), width=5, joint="curve")
@@ -892,37 +899,72 @@ def main():
             wx, wy = scr((41.9, 15.35))
             bank.paste(ov, "unit_carrier_docu", wx, wy, canvas_px=236)
             box_around(wx, wy, 80, 70)
+            # Rank live explosions (most recent first) for the 1-3 concurrent cap.
+            exploding = [j for j, _a in enumerate(ATTACKS) if t_loc >= (1.0 + j * 0.45) + 0.35]
+            exploding_rank = {j: r for r, j in enumerate(sorted(exploding, reverse=True))}
             for i, a in enumerate(ATTACKS):
                 ta = 1.0 + i * 0.45
-                if t_loc < ta:
+                t0m = bs[bi] + ta - 0.40
+                t1m = bs[bi] + ta + float(tokens["motion"]["ident_hold_s"])
+                if tt < t0m:
                     continue
-                ax, ay = scr(a)
+                p0, p1 = scr(ARROW_ORIGINS[i]), scr(a)
+                ax_t, ay_t = p1
                 age = t_loc - ta
-                fade = min(1.0, age / 0.22)
-                if MOD.ident_hold_visible(age, tokens, in_live_slot=(i in strike_ids)):
-                    bank.paste(ov, "unit_flying_missile_docu", ax - 8, ay + 6, canvas_px=188, alpha=fade, lift_px=28)
-                    box_around(ax - 8, ay + 6, 50, 40)
-                    queue_callout("missile", ax - 8, ay + 6, "MISSILE", bs[bi] + ta, follow_id=f"missile_{i}")
-                    motion_traces.append(MOD.parked_motion_trace(tt, f"missile_{i}", ax - 8, ay + 6))
-                    if age >= 0.12:
-                        bank.paste(ov, "unit_fpv_drone_docu", ax + 36, ay - 18, canvas_px=156,
-                                   alpha=min(1.0, (age - 0.12) / 0.22), lift_px=48)
-                        box_around(ax + 36, ay - 18, 44, 40)
-                        queue_callout("drone", ax + 36, ay - 18, "DRONE", bs[bi] + ta + 0.12, follow_id=f"drone_{i}")
-                        motion_traces.append(MOD.parked_motion_trace(tt, f"drone_{i}", ax + 36, ay - 18))
-                    if age >= 0.35:
-                        fx_id = "fx_explosion_medium_docu" if i in (0, 4) else "fx_explosion_small_docu"
-                        bank.paste_fx(ov, fx_id, ax, ay, t_s=age - 0.35,
-                                      canvas_px=200 if i in (0, 4) else 150, hold_last=True)
-                        box_around(ax, ay, 70, 70)
-                    if age >= 0.62:
-                        bank.paste_fx(ov, "fx_smoke_oil_docu", ax, ay, t_s=age - 0.62,
-                                      canvas_px=210, alpha=0.88, hold_last=True)
-                        box_around(ax, ay, 80, 80)
-                elif age >= 0.62:
-                    bank.paste_fx(ov, "fx_smoke_oil_docu", ax, ay, t_s=age - 0.62,
-                                  canvas_px=180, alpha=0.55, hold_last=True)
-                    box_around(ax, ay, 60, 60)
+                if SEL.has(mods, "asset_tu95_motion") and (
+                        age < 0 or MOD.ident_hold_visible(age, tokens, in_live_slot=(i in strike_ids))):
+                    pose = tu95.pose(tt, t0m, t1m, p0, p1)
+                    mx, my = pose.xy
+                    fade = min(1.0, max(0.15, (tt - t0m) / 0.22))
+                    try:
+                        mim = bank.image("unit_flying_missile_docu")
+                        asset_boxes.append(tu95.composite(ov, mim, pose, 96.0, tokens, alpha=fade))
+                    except Exception:
+                        bank.paste(ov, "unit_flying_missile_docu", mx, my, canvas_px=int(188 * pose.scale),
+                                   alpha=fade, lift_px=pose.lift_px)
+                        box_around(mx, my, 50, 40)
+                    if MOD.in_frame(mx, my):
+                        queue_callout("missile", mx, my, "MISSILE", t0m + 0.15, follow_id=f"missile_{i}")
+                    motion_traces.append({
+                        "t": round(tt, 4), "id": f"missile_{i}", "x": mx, "y": my,
+                        "speed_px_s": 0.0 if pose.speed_frac == 0 else round(220.0 * pose.speed_frac * 0.4, 2),
+                        "intrinsic_px_s": 0.0 if pose.phase == "ident" and pose.u >= 1 else
+                            round(28.0 if pose.phase == "ident" else 80.0, 2),
+                        "phase": pose.phase, "visible": MOD.in_frame(mx, my),
+                    })
+                    if age >= 0.12 or (tt >= t0m + 0.12):
+                        d0 = (p0[0] + 18, p0[1] - 22)
+                        d1 = (p1[0] + 36, p1[1] - 18)
+                        dpose = tu95.pose(tt, t0m + 0.12, t1m, d0, d1)
+                        dx, dy = dpose.xy
+                        da = min(1.0, max(0.15, (tt - (t0m + 0.12)) / 0.22))
+                        try:
+                            dim = bank.image("unit_fpv_drone_docu")
+                            asset_boxes.append(tu95.composite(ov, dim, dpose, 72.0, tokens, alpha=da))
+                        except Exception:
+                            bank.paste(ov, "unit_fpv_drone_docu", dx, dy, canvas_px=int(156 * dpose.scale),
+                                       alpha=da, lift_px=dpose.lift_px)
+                            box_around(dx, dy, 44, 40)
+                        if MOD.in_frame(dx, dy):
+                            queue_callout("drone", dx, dy, "DRONE", t0m + 0.27, follow_id=f"drone_{i}")
+                        motion_traces.append({
+                            "t": round(tt, 4), "id": f"drone_{i}", "x": dx, "y": dy,
+                            "speed_px_s": 0.0 if dpose.speed_frac == 0 else round(80.0 * dpose.speed_frac, 2),
+                            "intrinsic_px_s": 0.0 if dpose.phase == "ident" and dpose.u >= 1 else
+                                round(28.0 if dpose.phase == "ident" else 80.0, 2),
+                            "phase": dpose.phase, "visible": MOD.in_frame(dx, dy),
+                        })
+                if age >= 0.35 and SEL.has(mods, "fx_explosion_no_shake"):
+                    size = "medium" if i in (0, 4) else "small"
+                    boxes = explosions.draw(ov, bank, ax_t, ay_t, age - 0.35,
+                                           size=size, rank=exploding_rank.get(i, 99))
+                    for b in boxes:
+                        asset_boxes.append(b)
+                elif age >= 0.35 and not SEL.has(mods, "fx_explosion_no_shake"):
+                    fx_id = "fx_explosion_medium_docu" if i in (0, 4) else "fx_explosion_small_docu"
+                    bank.paste_fx(ov, fx_id, ax_t, ay_t, t_s=age - 0.35,
+                                  canvas_px=200 if i in (0, 4) else 150, hold_last=True)
+                    box_around(ax_t, ay_t, 70, 70)
             if shown(bid):
                 x, y = scr((41.0, 16.4))
                 queue_number(x, y, "NOV 2023", None, fill_p=WHITE)
@@ -935,9 +977,11 @@ def main():
             mul = callouts.scale_mul("tanker", bs[bi])
             asset_boxes.extend(paste_ship_with_wake(
                 ov, x, y, math.radians(-60 + min(1.0, t_loc / 3.0) * 70), 124.0,
-                sprites["tanker"], sprites["wake"], with_wake=True, wake_alpha=0.45,
+                sprites["tanker"], sprites["wake"],
+                with_wake=MOD.wake_enabled(tokens, 124.0 * mul), wake_alpha=0.45,
                 sid="galaxy_tanker", inst_speed_px_s=0.0,
                 tracker=wake_tracker, t_s=tt, samples=wake_samples, scale_mul=mul))
+            wake_any = wake_any or MOD.wake_enabled(tokens, 124.0 * mul)
             motion_traces.append(MOD.parked_motion_trace(tt, "galaxy_tanker", x, y))
             queue_callout("tanker", x, y, "TANKER", bs[bi], follow_id="galaxy_tanker_tag")
             wx, wy = scr((41.9, 15.35))
@@ -1045,7 +1089,11 @@ def main():
         "n_frames": len(occ_frames),
         "frames": occ_frames,
     }, indent=1))
-    Path(f"{stem}.wake.json").write_text(json.dumps({"samples": wake_samples}, indent=1))
+    Path(f"{stem}.wake.json").write_text(json.dumps({
+        "enabled": bool(wake_any),
+        "reason": None if wake_any else "below motion.wake_hero_min_px",
+        "samples": wake_samples,
+    }, indent=1))
     Path(f"{stem}.label_traces.json").write_text(json.dumps({"traces": label_smoother.traces}, indent=1))
     Path(f"{stem}.motion_traces.json").write_text(json.dumps({"motion": motion_traces}, indent=1))
     print(f"Rendered {args.out_mp4} ({total:.2f}s) occlusion_worst={occ_worst:.3f} wake_samples={len(wake_samples)} labels={len(label_smoother.traces)}")
