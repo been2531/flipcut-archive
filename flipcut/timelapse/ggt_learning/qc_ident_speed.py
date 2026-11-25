@@ -14,14 +14,20 @@ import numpy as np
 
 
 def _split_teleports(rows: list[dict], jump_px: float = 150.0) -> list[list[dict]]:
+    """Split only when the asset disappears (a time gap).
+
+    Screen xy can jump by more than jump_px in a single frame during an
+    ident zoom (the camera moves, the hull does not teleport). Those
+    jumps must not start a new first-seen window or the ident-slow
+    check would miss the real 0.8s hold.
+    """
     rows = sorted(rows, key=lambda r: r["t"])
     out, cur = [], []
     prev = None
     for r in rows:
         if prev is not None:
             dt = r["t"] - prev["t"]
-            d = math_hypot(r["x"] - prev["x"], r["y"] - prev["y"])
-            if dt > 0.25 or d > jump_px:
+            if dt > 0.25:
                 if cur:
                     out.append(cur)
                 cur = []
