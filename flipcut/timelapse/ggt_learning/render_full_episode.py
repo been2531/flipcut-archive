@@ -35,6 +35,7 @@ import camera_planner as CP  # noqa: E402
 import multi_plate as MP  # noqa: E402
 import vector_borders as VB  # noqa: E402
 import render_event_test as R  # noqa: E402
+import docu_bank as DB  # noqa: E402
 
 W, H, FPS = R.W, R.H, R.FPS
 YELLOW, WHITE, RED = R.YELLOW, R.WHITE, (228, 68, 52, 245)
@@ -402,7 +403,7 @@ def ease(u):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--plates-dir", type=Path, default=GE.work_dir("flipcut_full_ep") / "dem_plate_v2")
-    ap.add_argument("--out-mp4", type=Path, default=GE.out_dir() / "full_redsea_bab_el_mandeb_v2.mp4")
+    ap.add_argument("--out-mp4", type=Path, default=GE.out_dir() / "full_redsea_bab_el_mandeb_v3.mp4")
     ap.add_argument("--work-dir", type=Path, default=GE.work_dir("flipcut_full_ep"))
     ap.add_argument("--dry-run", action="store_true", help="narration + camera/border QC only, no frames")
     ap.add_argument("--voice", default="en-US-BrianNeural")
@@ -511,6 +512,7 @@ def main():
 
     sprites = load_ship_sprites()
     ocean_tile = cv2.imread(str(ASSETS_DIR / "ocean_photo_seamless.jpg"))
+    bank = DB.DocuBank()
 
     asia_dense = R.smooth_catmull_rom([tuple(p) for p in ASIA_ROUTE], 14)
     cape_dense = R.smooth_catmull_rom([tuple(p) for p in CAPE_ROUTE], 14)
@@ -647,11 +649,20 @@ def main():
                 R.draw_map_number(ov, x, y, "HOUTHIS", None, fill_primary=WHITE, f_num=f_unit, f_unit=f_unit)
         elif bid == "b05_attacks":
             t_loc = tt - bs[bi]
+            # Coalition warship west of the strait (foot on the waterline)
+            wx, wy = scr((41.9, 15.35))
+            bank.paste(ov, "unit_carrier_docu", wx, wy, canvas_px=236)
             for i, a in enumerate(ATTACKS):
                 ta = 1.0 + i * 0.45
                 if t_loc >= ta:
                     ax, ay = scr(a)
-                    draw_attack_burst(ov, d, ax, ay, t_loc - ta)
+                    age = t_loc - ta
+                    fade = min(1.0, age / 0.22)
+                    # Incoming cruise-missile flight + FPV/suicide drones (foot-anchored, lifted)
+                    bank.paste(ov, "unit_flying_missile_docu", ax - 8, ay + 6, canvas_px=188, alpha=fade, lift_px=28)
+                    if age >= 0.12:
+                        bank.paste(ov, "unit_fpv_drone_docu", ax + 36, ay - 18, canvas_px=156,
+                                   alpha=min(1.0, (age - 0.12) / 0.22), lift_px=48)
             if shown(bid):
                 x, y = scr((41.0, 16.4))
                 R.draw_map_number(ov, x, y, "NOV 2023", None, fill_primary=WHITE, f_num=f_unit, f_unit=f_unit)
@@ -662,6 +673,8 @@ def main():
             d.ellipse((x - rr, y - rr, x + rr, y + rr), outline=(235, 64, 48, 220), width=4)
             paste_ship_with_wake(ov, x, y, math.radians(-60 + min(1.0, t_loc / 3.0) * 70), 124.0,
                                  sprites["tanker"], sprites["wake"], with_wake=True, wake_alpha=0.45)
+            wx, wy = scr((41.9, 15.35))
+            bank.paste(ov, "unit_carrier_docu", wx, wy, canvas_px=220)
             if shown(bid):
                 R.draw_map_number(ov, x - 40, y - 140, "GALAXY LEADER", "HIJACKED", fill_primary=WHITE, fill_secondary=(255, 201, 60, 255),
                                   f_num=f_unit, f_unit=R.load_font(50, family="anton"))
