@@ -60,14 +60,19 @@ def advance_along(path: list[tuple[float, float]], start: tuple[float, float] | 
         d = math.hypot(start[0] - px, start[1] - py)
         if d < best_d:
             best_i, best_d, best_p = i, d, (px, py)
-    # first snap onto the path if we're slightly off, then walk remaining budget
+    # Never teleport onto the path — consume budget while closing the gap.
     budget = max_dist
-    x, y = best_p
-    if best_d > 1e-3:
-        # already close; start walking from best_p
-        pass
+    if start is not None and best_d > 1e-3:
+        if best_d <= budget:
+            x, y = best_p
+            budget -= best_d
+        else:
+            s = budget / best_d
+            return (start[0] + (best_p[0] - start[0]) * s,
+                    start[1] + (best_p[1] - start[1]) * s)
+    else:
+        x, y = best_p
     i = best_i
-    # if we snapped, consume no budget (we're correcting onto the path)
     while budget > 0 and i < len(path) - 1:
         nx, ny = path[i + 1]
         seg = math.hypot(nx - x, ny - y)
@@ -118,6 +123,54 @@ def cap_step(prev_xy: tuple[float, float] | None, xy: tuple[float, float],
         return xy
     s = maxd / dist
     return (prev_xy[0] + dx * s, prev_xy[1] + dy * s)
+
+
+def interp_idx(pts: list[tuple[float, float]], s: float) -> tuple[float, float]:
+    """Point at a fractional index along a polyline."""
+    if not pts:
+        return (0.0, 0.0)
+    if len(pts) == 1 or s <= 0:
+        return (float(pts[0][0]), float(pts[0][1]))
+    if s >= len(pts) - 1:
+        return (float(pts[-1][0]), float(pts[-1][1]))
+    i = int(math.floor(s))
+    u = s - i
+    ax, ay = pts[i]
+    bx, by = pts[i + 1]
+    return (ax + (bx - ax) * u, ay + (by - ay) * u)
+
+
+def step_path_idx(geo_pts: list[tuple[float, float]], s: float, scr_fn,
+                  cap_px: float, s_max: float, probe: float = 0.08
+                  ) -> tuple[float, tuple[float, float]]:
+    """Advance a *geographic* path index so current-frame screen arc <= cap_px.
+
+    The ship's identity is the path parameter, not last frame's screen xy, so a
+    camera pan/zoom cannot snap the hull onto the route tip.
+    """
+    if not geo_pts:
+        return 0.0, (0.0, 0.0)
+    s_max = max(0.0, min(float(s_max), float(len(geo_pts) - 1)))
+    s = max(0.0, min(float(s), s_max))
+    xy = scr_fn(interp_idx(geo_pts, s))
+    budget = max(0.0, float(cap_px))
+    while budget > 1e-4 and s < s_max - 1e-9:
+        ds = min(probe, s_max - s)
+        xy2 = scr_fn(interp_idx(geo_pts, s + ds))
+        dist = math.hypot(xy2[0] - xy[0], xy2[1] - xy[1])
+        if dist <= 1e-6:
+            s += ds
+            xy = xy2
+            continue
+        if dist <= budget:
+            s += ds
+            budget -= dist
+            xy = xy2
+        else:
+            s += ds * (budget / dist)
+            xy = scr_fn(interp_idx(geo_pts, s))
+            budget = 0.0
+    return s, (float(xy[0]), float(xy[1]))
 
 
 # ---------------------------------------------------------------------------
@@ -185,7 +238,7 @@ class LabelSmoother:
             # hop in progress?
             off = tr.offset
             if tr.hop_t0 is not None:
-                u = SS.exp_out((tt - tr.hop_t0) / max(1e-3, self.hop_s), self.k)
+                u = SS.min_jerk((tt - tr.hop_t0) / max(1e-3, self.hop_s))
                 off = (tr.from_off[0] + (tr.to_off[0] - tr.from_off[0]) * u,
                        tr.from_off[1] + (tr.to_off[1] - tr.from_off[1]) * u)
                 if u >= 1.0:
@@ -225,7 +278,7 @@ class LabelSmoother:
             # current (possibly mid-hop) offset
             off = tr.offset
             if tr.hop_t0 is not None:
-                u = SS.exp_out((tt - tr.hop_t0) / max(1e-3, self.hop_s), self.k)
+                u = SS.min_jerk((tt - tr.hop_t0) / max(1e-3, self.hop_s))
                 off = (tr.from_off[0] + (tr.to_off[0] - tr.from_off[0]) * u,
                        tr.from_off[1] + (tr.to_off[1] - tr.from_off[1]) * u)
                 if u >= 1.0:

@@ -28,6 +28,12 @@ def ease_in_out(u: float) -> float:
     return 0.5 * (1.0 - math.cos(math.pi * u))
 
 
+def min_jerk(u: float) -> float:
+    """Flash-Hogan minimum-jerk; zero velocity and acceleration at both ends."""
+    u = max(0.0, min(1.0, float(u)))
+    return u * u * u * (u * (u * 6.0 - 15.0) + 10.0)
+
+
 def _load_json(path: Path) -> dict:
     return json.loads(path.read_text()) if path.exists() else {}
 

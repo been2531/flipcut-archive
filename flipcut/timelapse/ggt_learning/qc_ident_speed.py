@@ -67,22 +67,20 @@ def evaluate(motion: list[dict], ident_s: float = 0.8, ident_cap: float = 28.0,
             if dt <= 0:
                 continue
             spd = math_hypot(b["x"] - a["x"], b["y"] - a["y"]) / dt
-            screen.append((b["t"], spd))
-            # world/asset speed if provided (parked tanker has 0; camera may still pan)
-            intrins = b.get("intrinsic_px_s")
-            if intrins is None:
-                intrins = b.get("speed_px_s")
-            ident_spd = float(intrins) if intrins is not None and b.get("intrinsic_px_s") is not None else spd
-            # during ident: prefer intrinsic when the asset is world-stationary
+            # Residual / world speed when provided (GGT cap is after pan compensation).
+            if b.get("intrinsic_px_s") is not None:
+                use = float(b["intrinsic_px_s"])
+            elif b.get("speed_px_s") is not None and b.get("phase") in ("ident", "cruise", "approach"):
+                use = float(b["speed_px_s"])
+            else:
+                use = spd
+            screen.append((b["t"], use))
             if b.get("phase") == "ident" or b["t"] <= t0 + ident_s + 1e-6:
-                use = float(intrins) if intrins is not None else spd
                 if use <= ident_cap * 1.15:
                     ident_ok_s += dt
-            intrinsic.append(float(intrins) if intrins is not None else spd)
         ident_dur = min(ident_s, ident_ok_s)
         after = [s for t, s in screen if t > t0 + ident_s]
         p95 = float(np.percentile(after, 95)) if after else 0.0
-        # cruise cap is on screen speed; ident can use intrinsic for parked assets
         ok = ident_dur + 1e-6 >= ident_s and p95 <= cruise_eps
         rec = {"ident_slow_s": round(ident_dur, 3), "cruise_p95_px_s": round(p95, 2),
                "n": len(best), "pass": ok}

@@ -27,7 +27,7 @@ def grab(mp4: str, t: float, tw=540, th=960) -> Image.Image:
     raw = subprocess.check_output([
         "ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", mp4, "-frames:v", "1",
         "-vf", f"scale={tw}:{th}:force_original_aspect_ratio=decrease,pad={tw}:{th}:(ow-iw)/2:(oh-ih)/2:color=101014",
-        "-f", "rawvideo", "pix_fmt", "rgb24", "-",
+        "-f", "rawvideo", "-pix_fmt", "rgb24", "-",
     ])
     return Image.fromarray(np.frombuffer(raw, np.uint8).reshape((th, tw, 3)), "RGB")
 

@@ -72,3 +72,55 @@ def test_ident_starts_when_visible():
     assert cap == tok["motion"]["ident_speed_max_px_s"]
     cap, phase = im.cap_for("ship", 1.1 + tok["motion"]["ident_hold_s"] + 0.05, visible=True)
     assert phase == "cruise"
+
+
+
+def test_step_path_idx_no_camera_teleport():
+    """Path identity is the geo index: a screen-space camera shift must not
+    snap the ship to the route tip."""
+    geo = [(0.0, 0.0), (1.0, 0.0), (2.0, 0.0), (3.0, 0.0), (4.0, 0.0)]
+
+    def scr_a(p):
+        return (p[0] * 100.0, 900.0)
+
+    def scr_b(p):
+        # 400px camera pan, same geo
+        return (p[0] * 100.0 + 400.0, 900.0)
+
+    s, xy = M.step_path_idx(geo, 0.0, scr_a, cap_px=50.0, s_max=4.0)
+    assert abs(s - 0.5) < 1e-6  # 50px / 100px per unit
+    assert abs(xy[0] - 50.0) < 1e-6
+    s2, xy2 = M.step_path_idx(geo, s, scr_b, cap_px=0.0, s_max=4.0)
+    assert abs(s2 - s) < 1e-9
+    assert abs(xy2[0] - (xy[0] + 400.0)) < 1e-6
+
+
+def test_advance_along_does_not_teleport():
+    path = [(0.0, 0.0), (100.0, 0.0), (200.0, 0.0)]
+    # start 80px off the path; budget 10px — must close only 10px, not snap
+    xy = M.advance_along(path, (0.0, 80.0), 10.0)
+    assert abs(xy[0]) < 1e-6
+    assert abs(xy[1] - 70.0) < 1e-6
+
+
+def test_min_jerk_hop_first_step_is_small():
+    tok = SS.load()
+    sm = M.LabelSmoother(tok)
+    font = _F()
+    # first frame plants preferred offset; second proposes a 70px hop
+    sm.place(0.0, [{
+        "id": "geo:RED SEA", "text": "RED SEA", "ax": 500, "ay": 900,
+        "kind": "place", "pref_dx": 0, "pref_dy": 0, "follow": False, "font": font,
+    }], asset_boxes=[])
+    # overlap the label with a big box so place_all asks for a hop
+    box = (400, 800, 700, 1000)
+    recs = []
+    for i in range(12):
+        recs.append(sm.place(i / 30.0, [{
+            "id": "geo:RED SEA", "text": "RED SEA", "ax": 500, "ay": 900,
+            "kind": "place", "pref_dx": 0, "pref_dy": 0, "follow": False, "font": font,
+        }], asset_boxes=[box])[0])
+    # once a hop starts, the first frame of motion stays well under a snap
+    offs = [(r["ox"], r["oy"]) for r in recs]
+    steps = [((offs[i][0]-offs[i-1][0])**2+(offs[i][1]-offs[i-1][1])**2)**0.5 for i in range(1, len(offs))]
+    assert max(steps) < 32.0
