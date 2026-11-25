@@ -33,10 +33,13 @@ def _split_teleports(rows: list[dict], jump_px: float = 150.0) -> list[list[dict
 
 
 def _visible(r: dict) -> bool:
-    if "visible" in r:
-        return bool(r["visible"])
+    """On the 1080x1920 short, including the caption band.
+
+    The typography-safe band is the wrong test here: a ship at y=1424 is
+    on-screen to the viewer even if we would not plant a geo label there.
+    """
     x, y = r.get("x", 0), r.get("y", 0)
-    return -48 < x < 1080 + 48 and 64 < y < 1920 * 0.74 + 48
+    return -48 < float(x) < 1080 + 48 and -48 < float(y) < 1920 + 48
 
 
 def evaluate(motion: list[dict], ident_s: float = 0.8, ident_cap: float = 28.0,

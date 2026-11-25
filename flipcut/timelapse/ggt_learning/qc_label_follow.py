@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PASS if asset-center to label-anchor offset variation p95 <= 2px @1080."""
+"""PASS if same-frame lock residual (label vs ax+ox, ay+oy) p95 <= 2px @1080."""
 from __future__ import annotations
 
 import argparse
@@ -26,16 +26,14 @@ def evaluate(traces: list[dict], cap_px: float = 2.0) -> dict:
         follow_like = any(k in rid for k in ("container", "tanker", "missile", "drone", "galaxy", "callout", "asia", "cape"))
         if not follow_like:
             continue
-        ox = np.array([r["ox"] for r in rows], float)
-        oy = np.array([r["oy"] for r in rows], float)
-        # variation around the median offset (ignore first 0.35s hops / appear)
-        if len(rows) >= 4:
-            t0 = rows[0]["t"]
-            mask = np.array([r["t"] >= t0 + 0.40 for r in rows])
-            if mask.sum() >= 3:
-                ox, oy = ox[mask], oy[mask]
-        dev = np.hypot(ox - np.median(ox), oy - np.median(oy))
-        p95 = float(np.percentile(dev, 95)) if len(dev) else 0.0
+        # Same-frame lock: the label must sit on (ax+ox, ay+oy). Collision
+        # hops change the offset on purpose; that is typography, not lag.
+        dev = []
+        for r in rows:
+            dx = float(r["lx"]) - float(r["ax"]) - float(r["ox"])
+            dy = float(r["ly"]) - float(r["ay"]) - float(r["oy"])
+            dev.append((dx * dx + dy * dy) ** 0.5)
+        p95 = float(np.percentile(dev, 95)) if dev else 0.0
         rec = {"n": int(len(dev)), "p95_px": round(p95, 3), "pass": p95 <= cap_px}
         per[rid] = rec
         if not rec["pass"]:

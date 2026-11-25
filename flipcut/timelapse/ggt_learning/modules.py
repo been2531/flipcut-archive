@@ -35,8 +35,14 @@ def path_u(t: float, t0: float, t1: float, tokens: dict) -> float:
 
 def on_screen(x: float, y: float, margin: float = 48.0,
               w: int = W, h: int = H) -> bool:
-    """Visible map area (exclude tight caption/top bands)."""
+    """Typography-safe map area (exclude tight caption/top bands)."""
     return (-margin) < x < (w + margin) and 64 < y < (h * 0.74 + margin)
+
+
+def in_frame(x: float, y: float, margin: float = 8.0,
+             w: int = W, h: int = H) -> bool:
+    """Asset is visible on the 1080x1920 short, including the caption band."""
+    return (-margin) < x < (w + margin) and (-margin) < y < (h + margin)
 
 
 def advance_along(path: list[tuple[float, float]], start: tuple[float, float] | None,
@@ -195,7 +201,7 @@ def parked_motion_trace(t: float, sid: str, x: float, y: float,
         "t": round(float(t), 4), "id": sid, "x": x, "y": y,
         "speed_px_s": round(float(intrinsic), 2),
         "intrinsic_px_s": round(float(intrinsic), 2),
-        "phase": phase, "visible": on_screen(x, y),
+        "phase": phase, "visible": in_frame(x, y),
     }
 
 
@@ -238,12 +244,12 @@ class GeoPathTraveler:
              t: float, s_max: float, vis_margin: float = 8.0) -> TravelFrame:
         s = self.s.get(sid, 0.0)
         xy0 = scr_fn(interp_idx(geo_pts, s))
-        vis0 = on_screen(xy0[0], xy0[1], margin=vis_margin)
+        vis0 = in_frame(xy0[0], xy0[1], margin=vis_margin)
         cap, phase = self.ident.cap_for(sid, t, vis0)
         s, xy = step_path_idx(geo_pts, s, scr_fn, cap / self.fps, float(s_max))
         self.s[sid] = s
         self.xy[sid] = xy
-        vis = on_screen(xy[0], xy[1], margin=vis_margin)
+        vis = in_frame(xy[0], xy[1], margin=vis_margin)
         if vis and phase == "approach":
             # Hull crossed the frame this step: start ident on this frame.
             cap, phase = self.ident.cap_for(sid, t, True)
@@ -274,15 +280,18 @@ class IdentCallouts:
     def request(self, kind: str, x: float, y: float, tag: str,
                 first_t: float, t: float, follow_id: str | None = None) -> dict | None:
         typ = self.tokens["typography"]
+        margin = float(typ.get("callout_on_screen_margin", 24.0))
+        dy = float(typ.get("callout_dy", -60.0))
+        # Do not arm the hold clock while the asset is still off the short.
+        if not in_frame(x, y, margin=margin):
+            return None
         key = follow_id or kind
         self.done.setdefault(key, first_t)
         first_t = self.done[key]
         age = t - first_t
         hold = float(self.tokens["motion"]["ident_hold_s"]) + 0.2
         fade = float(typ["exit_fade_s"])
-        margin = float(typ.get("callout_on_screen_margin", 24.0))
-        dy = float(typ.get("callout_dy", -60.0))
-        if 0 <= age <= hold + fade and on_screen(x, y, margin=margin):
+        if 0 <= age <= hold + fade:
             return {
                 "id": follow_id or f"callout:{kind}",
                 "text": tag, "ax": float(x), "ay": float(y),

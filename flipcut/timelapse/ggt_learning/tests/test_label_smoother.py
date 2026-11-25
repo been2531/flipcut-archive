@@ -178,3 +178,23 @@ def test_ident_hold_visible_extends_past_live_slot():
     assert M.ident_hold_visible(hold + 0.12, tok, in_live_slot=False) is True
     assert M.ident_hold_visible(hold + 0.13, tok, in_live_slot=False) is False
     assert M.ident_hold_visible(hold + 0.13, tok, in_live_slot=True) is True
+
+
+
+def test_in_frame_includes_caption_band():
+    assert M.in_frame(540, 1500) is True
+    assert M.on_screen(540, 1500) is False
+    assert M.in_frame(2000, 900) is False
+
+
+def test_callout_does_not_arm_off_frame():
+    tok = SS.load()
+    c = M.IdentCallouts(tok)
+    # off-frame polls must not lock the hold clock
+    for i in range(40):
+        t = 5.2 + i / 30
+        assert c.request("container", 1312, 900, "CONTAINER SHIP", t, t, follow_id="asia_container") is None
+    # hull arrives later
+    req = c.request("container", 914, 1424, "CONTAINER SHIP", 14.73, 14.73, follow_id="asia_container")
+    assert req is not None
+    assert c.done["asia_container"] == 14.73
