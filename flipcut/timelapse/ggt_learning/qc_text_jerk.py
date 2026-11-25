@@ -11,49 +11,72 @@ from pathlib import Path
 import numpy as np
 
 
+def _on_screen_anchor(r: dict) -> bool:
+    ax, ay = r.get("ax"), r.get("ay")
+    if ax is None:
+        return True
+    return -48 < ax < 1080 + 48 and 64 < ay < 1920 * 0.74 + 48
+
+
 def evaluate(traces: list[dict], camera: list[dict] | None = None,
              jerk_fail: float = 18000.0) -> dict:
-    """Jerk is d(accel)/dt of the bbox center after subtracting camera pan.
-
-    camera: optional [{t, lon, lat, span}] — if missing, use raw screen motion
-    (labels are already in screen space; we high-pass by subtracting a 5-frame
-    median of the whole field's median label motion as a camera proxy).
+    """Jerk of the *offset* (lx-ax, ly-ay). That residual is already
+    camera- and asset-compensated when labels use the same-frame transform.
+    Tracks are split on time gaps so a later beat does not look like a hop.
+    Off-screen anchors are ignored (place_all clamp is not a typography jump).
     """
     by = defaultdict(list)
     for r in traces:
-        cx = 0.5 * (r["bbox"][0] + r["bbox"][2]) if "bbox" in r and len(r["bbox"]) == 4 else r.get("lx")
-        cy = 0.5 * (r["bbox"][1] + r["bbox"][3]) if "bbox" in r and len(r["bbox"]) == 4 else r.get("ly")
-        by[r.get("id") or r.get("text")].append((r["t"], float(cx), float(cy)))
-    # camera proxy: median displacement of all labels each step
-    all_t = sorted({t for rows in by.values() for t, _, _ in rows})
+        if not _on_screen_anchor(r):
+            continue
+        ox = r.get("ox")
+        oy = r.get("oy")
+        if ox is None:
+            ox = r.get("lx", 0) - r.get("ax", 0)
+            oy = r.get("ly", 0) - r.get("ay", 0)
+        by[r.get("id") or r.get("text")].append((r["t"], float(ox), float(oy)))
     spikes = []
     per = {}
     for rid, rows in by.items():
         rows = sorted(rows)
-        if len(rows) < 5:
+        # split on gaps > 0.3s
+        segs, cur = [], []
+        prev_t = None
+        for row in rows:
+            if prev_t is not None and row[0] - prev_t > 0.30:
+                if cur:
+                    segs.append(cur)
+                cur = []
+            cur.append(row)
+            prev_t = row[0]
+        if cur:
+            segs.append(cur)
+        all_j = []
+        spiked = []
+        for seg in segs:
+            if len(seg) < 6:
+                continue
+            ts = np.array([r[0] for r in seg])
+            x = np.array([r[1] for r in seg], float)
+            y = np.array([r[2] for r in seg], float)
+            dt = np.clip(np.diff(ts), 1 / 60, 1.0)
+            vx, vy = np.diff(x) / dt, np.diff(y) / dt
+            if len(vx) < 3:
+                continue
+            ax = np.diff(vx) / dt[1:]
+            ay = np.diff(vy) / dt[1:]
+            j = np.hypot(np.diff(ax) / dt[2:], np.diff(ay) / dt[2:])
+            all_j.extend(j.tolist())
+            spiked.extend(float(ts[i + 3]) for i, v in enumerate(j) if v >= jerk_fail)
+        if not all_j:
             continue
-        ts = np.array([r[0] for r in rows])
-        x = np.array([r[1] for r in rows], float)
-        y = np.array([r[2] for r in rows], float)
-        dt = np.diff(ts)
-        dt = np.clip(dt, 1 / 60, 1.0)
-        vx, vy = np.diff(x) / dt, np.diff(y) / dt
-        # compensate a global component (median velocity of all tracks at nearest t)
-        ax = np.diff(vx) / dt[1:]
-        ay = np.diff(vy) / dt[1:]
-        if len(ax) < 2:
-            continue
-        jx = np.diff(ax) / dt[2:]
-        jy = np.diff(ay) / dt[2:]
-        jerk = np.hypot(jx, jy)
-        p95 = float(np.percentile(jerk, 95))
-        mx = float(jerk.max()) if len(jerk) else 0.0
-        # spike: isolated max much larger than p95
-        spiked = [float(ts[i + 3]) for i, j in enumerate(jerk) if j >= jerk_fail]
+        arr = np.array(all_j)
+        mx = float(arr.max())
+        p95 = float(np.percentile(arr, 95))
         per[rid] = {"p95": round(p95, 1), "max": round(mx, 1), "spikes": spiked[:8],
                     "pass": mx < jerk_fail}
-        for t in spiked:
-            spikes.append({"id": rid, "t": t, "jerk": mx})
+        for t_s in spiked:
+            spikes.append({"id": rid, "t": t_s})
     ok = all(v["pass"] for v in per.values()) if per else True
     return {"gate": "text_jerk", "pass": ok, "jerk_fail_px_s3": jerk_fail,
             "tracks": per, "spikes": spikes}

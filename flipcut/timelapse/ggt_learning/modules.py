@@ -33,6 +33,80 @@ def path_u(t: float, t0: float, t1: float, tokens: dict) -> float:
     return min(1.0, crawl + (1.0 - crawl) * min(1.0, rest))
 
 
+def on_screen(x: float, y: float, margin: float = 48.0,
+              w: int = W, h: int = H) -> bool:
+    """Visible map area (exclude tight caption/top bands)."""
+    return (-margin) < x < (w + margin) and 64 < y < (h * 0.74 + margin)
+
+
+def advance_along(path: list[tuple[float, float]], start: tuple[float, float] | None,
+                  max_dist: float) -> tuple[float, float]:
+    """Walk a polyline toward its end by at most max_dist pixels."""
+    if not path:
+        return start or (0.0, 0.0)
+    if start is None:
+        return path[0]
+    # find nearest segment, then advance
+    best_i, best_d, best_p = 0, 1e18, path[0]
+    for i in range(len(path) - 1):
+        ax, ay = path[i]
+        bx, by = path[i + 1]
+        vx, vy = bx - ax, by - ay
+        L2 = vx * vx + vy * vy
+        if L2 < 1e-6:
+            continue
+        u = max(0.0, min(1.0, ((start[0] - ax) * vx + (start[1] - ay) * vy) / L2))
+        px, py = ax + u * vx, ay + u * vy
+        d = math.hypot(start[0] - px, start[1] - py)
+        if d < best_d:
+            best_i, best_d, best_p = i, d, (px, py)
+    # first snap onto the path if we're slightly off, then walk remaining budget
+    budget = max_dist
+    x, y = best_p
+    if best_d > 1e-3:
+        # already close; start walking from best_p
+        pass
+    i = best_i
+    # if we snapped, consume no budget (we're correcting onto the path)
+    while budget > 0 and i < len(path) - 1:
+        nx, ny = path[i + 1]
+        seg = math.hypot(nx - x, ny - y)
+        if seg <= budget:
+            x, y = nx, ny
+            budget -= seg
+            i += 1
+        else:
+            s = budget / seg
+            x, y = x + (nx - x) * s, y + (ny - y) * s
+            budget = 0
+    return (x, y)
+
+
+class IdentMotion:
+    """Off-screen: approach at cruise cap. First on-screen: ident hold, then cruise."""
+
+    def __init__(self, tokens: dict):
+        mot = tokens["motion"]
+        self.hold = float(mot["ident_hold_s"])
+        self.ident_cap = float(mot["ident_speed_max_px_s"])
+        self.cruise_cap = float(mot["asset_speed_px_s_p90"])
+        self.state: dict[str, dict] = {}
+
+    def cap_for(self, sid: str, t: float, visible: bool) -> tuple[float, str]:
+        st = self.state.setdefault(sid, {"phase": "approach", "t_on": None})
+        if st["phase"] == "approach" and visible:
+            st["phase"] = "ident"
+            st["t_on"] = t
+        if st["phase"] == "ident":
+            if t - float(st["t_on"] or t) >= self.hold:
+                st["phase"] = "cruise"
+            else:
+                return self.ident_cap, "ident"
+        if st["phase"] == "cruise":
+            return self.cruise_cap, "cruise"
+        return self.cruise_cap, "approach"
+
+
 def cap_step(prev_xy: tuple[float, float] | None, xy: tuple[float, float],
              dt: float, cap_px_s: float) -> tuple[float, float]:
     if prev_xy is None or dt <= 0:
@@ -134,21 +208,20 @@ class LabelSmoother:
             proposed_off = (pl.x - ax, pl.y - ay)
             cur = tr.offset
             jump = math.hypot(proposed_off[0] - cur[0], proposed_off[1] - cur[1])
-            # hysteresis: keep the locked offset unless the proposed slot is
-            # clearly better *and* the current box is actually colliding.
-            if follow and jump > self.hyst_px:
-                cur_box = LL._box_at(spec, int(round(ax + cur[0])), int(round(ay + cur[1])))
-                occ = LL.occluded_frac(cur_box, reserved)
-                if occ > 0.08 or not LL._in_safe(cur_box, spec.kind):
-                    if tr.hop_t0 is None:
-                        tr.from_off = cur
-                        tr.to_off = proposed_off
-                        tr.hop_t0 = tt
-            elif not follow and jump > self.hyst_px:
-                if tr.hop_t0 is None:
-                    tr.from_off = cur
-                    tr.to_off = proposed_off
-                    tr.hop_t0 = tt
+            # Only hop for a real on-screen collision. Never chase place_all's
+            # safe-band clamp when the anchor itself is off-screen (that was
+            # the v6/v7 "text jump" — 200-600px offsets in one hop).
+            cur_box = LL._box_at(spec, int(round(ax + cur[0])), int(round(ay + cur[1])))
+            occ = LL.occluded_frac(cur_box, reserved)
+            anchor_vis = on_screen(ax, ay)
+            if jump > self.hyst_px and occ > 0.08 and anchor_vis and tr.hop_t0 is None:
+                # cap a single hop so we cannot slide halfway across the frame
+                hop = min(jump, 80.0)
+                s = hop / jump
+                tr.from_off = cur
+                tr.to_off = (cur[0] + (proposed_off[0] - cur[0]) * s,
+                             cur[1] + (proposed_off[1] - cur[1]) * s)
+                tr.hop_t0 = tt
             # current (possibly mid-hop) offset
             off = tr.offset
             if tr.hop_t0 is not None:

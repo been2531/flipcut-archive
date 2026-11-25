@@ -656,6 +656,7 @@ def main():
     stack.add_tint("egypt", egypt_rings, (56, 134, 162), float(tokens["region"]["wash_alpha"]) + 0.06, feather_px=14)
     country_rings = {"Yemen": yemen_rings, "Egypt": egypt_rings}
     label_smoother = MOD.LabelSmoother(tokens)
+    ident_motion = MOD.IdentMotion(tokens)
     motion_traces: list[dict] = []
     last_asset_xy: dict[str, tuple[float, float]] = {}
     yemen_t0 = None
@@ -751,7 +752,7 @@ def main():
 
         def queue_geo(p, txt, dx=0, dy=0):
             x, y = scr(p)
-            if -120 < x < W + 120:
+            if MOD.on_screen(x, y, margin=80):
                 queue_place(x, y, txt, dx, dy, rid=f"geo:{txt}", follow=False)
 
         def queue_number(x, y, a, b=None, fill_p=None, fill_s=None, follow=False, rid=None, ax=None, ay=None):
@@ -777,7 +778,7 @@ def main():
             age = tt - first_t
             hold = float(tokens["motion"]["ident_hold_s"]) + 0.2  # 1.0s hold + short fade
             fade = float(tokens["typography"]["exit_fade_s"])
-            if 0 <= age <= hold + fade:
+            if 0 <= age <= hold + fade and MOD.on_screen(x, y, margin=24):
                 queue_place(x, y, tag, dy=-60, kind="callout", follow=True,
                             rid=follow_id or f"callout:{kind}")
 
@@ -800,8 +801,7 @@ def main():
             if bid != "b02_route":
                 u = 1.0
             else:
-                u = MOD.path_u(tt, ev["t0"], ev["t1"], tokens)
-                u = max(0.02, min(1.0, u))
+                u = max(0.02, min(1.0, (tt - ev["t0"]) / max(0.1, ev["t1"] - ev["t0"])))
             n = max(2, int(round(u * len(asia_dense))))
             pts = [scr(p) for p in asia_dense[:n]]
             red = bid == "b07_pullout_lines" and tt >= num_t[bid] - 0.4
@@ -813,20 +813,23 @@ def main():
                 ang = math.atan2(pts[-1][1] - pts[-2][1], pts[-1][0] - pts[-2][0])
                 draw_arrowhead(d, pts, col_core, (10, 14, 18, 225), size=14.0)
                 ev = route_ev["b02_route"]
-                cap = float(tokens["motion"]["asset_speed_px_s_p90"])
-                ident_cap = float(tokens["motion"]["ident_speed_max_px_s"])
-                use_cap = ident_cap if (tt - ev["t0"]) < tokens["motion"]["ident_hold_s"] else cap
-                xy = MOD.cap_step(last_asset_xy.get("asia_container"), (pts[-1][0], pts[-1][1]), 1.0 / FPS, use_cap)
+                path_xy = pts
+                vis = MOD.on_screen(path_xy[-1][0], path_xy[-1][1], margin=8) or MOD.on_screen(
+                    *(last_asset_xy.get("asia_container") or path_xy[-1]), margin=8)
+                cap, phase = ident_motion.cap_for("asia_container", tt, vis)
+                prev = last_asset_xy.get("asia_container")
+                xy = MOD.advance_along(path_xy, prev, cap / FPS)
                 last_asset_xy["asia_container"] = xy
-                ds = math.hypot(xy[0] - pts[-2][0], xy[1] - pts[-2][1])
-                spd = ds * FPS
+                spd = cap if prev is None else math.hypot(xy[0] - prev[0], xy[1] - prev[1]) * FPS
                 mul = first_seen_mul("container", ev["t0"])
-                first_seen_tag("container", xy[0], xy[1], "CONTAINER SHIP", ev["t0"], follow_id="asia_container")
+                t_ident = ident_motion.state["asia_container"].get("t_on") or ev["t0"]
+                first_seen_tag("container", xy[0], xy[1], "CONTAINER SHIP", t_ident, follow_id="asia_container")
                 asset_boxes.extend(paste_ship_with_wake(
                     ov, xy[0], xy[1], ang, 108.0, sprites["container"], sprites["wake"],
                     with_wake=True, sid="asia_container", inst_speed_px_s=spd,
                     tracker=wake_tracker, t_s=tt, samples=wake_samples, scale_mul=mul))
-                motion_traces.append({"t": round(tt, 4), "id": "asia_container", "x": xy[0], "y": xy[1], "speed_px_s": spd})
+                motion_traces.append({"t": round(tt, 4), "id": "asia_container", "x": xy[0], "y": xy[1],
+                                      "speed_px_s": round(spd, 2), "phase": phase, "visible": bool(vis)})
 
         if bi >= I("b08_cape"):
             ev = route_ev["b08_cape"]
@@ -834,7 +837,7 @@ def main():
                 u = 1.0
             else:
                 t0c, t1c = bs[bi] + 0.12, bs[bi] + (be[bi] - bs[bi]) * 0.78
-                u = max(0.02, min(1.0, MOD.path_u(tt, t0c, t1c, tokens)))
+                u = max(0.02, min(1.0, (tt - t0c) / max(0.1, t1c - t0c)))
             n = max(2, int(round(u * len(cape_dense))))
             pts = [scr(p) for p in cape_dense[:n]]
             dashed(d, pts, on=24.0, off=15.0, fill=(10, 14, 18, 175), width=11)
@@ -842,20 +845,20 @@ def main():
             if len(pts) >= 2 and bid == "b08_cape":
                 ang = math.atan2(pts[-1][1] - pts[-2][1], pts[-1][0] - pts[-2][0])
                 draw_arrowhead(d, pts, (255, 201, 60, 238), (10, 14, 18, 225), size=15.0)
-                cap = float(tokens["motion"]["asset_speed_px_s_p90"])
-                ident_cap = float(tokens["motion"]["ident_speed_max_px_s"])
-                t0c = bs[bi] + 0.12
-                use_cap = ident_cap if (tt - t0c) < tokens["motion"]["ident_hold_s"] else cap
-                xy = MOD.cap_step(last_asset_xy.get("cape_container"), (pts[-1][0], pts[-1][1]), 1.0 / FPS, use_cap)
+                path_xy = pts
+                vis = MOD.on_screen(path_xy[-1][0], path_xy[-1][1], margin=8) or MOD.on_screen(
+                    *(last_asset_xy.get("cape_container") or path_xy[-1]), margin=8)
+                cap, phase = ident_motion.cap_for("cape_container", tt, vis)
+                prev = last_asset_xy.get("cape_container")
+                xy = MOD.advance_along(path_xy, prev, cap / FPS)
                 last_asset_xy["cape_container"] = xy
-                ds = math.hypot(xy[0] - pts[-2][0], xy[1] - pts[-2][1])
-                spd = ds * FPS
-                # same type as the Asia-route container: no second tag, no scale pop
+                spd = cap if prev is None else math.hypot(xy[0] - prev[0], xy[1] - prev[1]) * FPS
                 asset_boxes.extend(paste_ship_with_wake(
                     ov, xy[0], xy[1], ang, 98.0, sprites["container"], sprites["wake"],
                     with_wake=True, sid="cape_container", inst_speed_px_s=spd,
                     tracker=wake_tracker, t_s=tt, samples=wake_samples, scale_mul=1.0))
-                motion_traces.append({"t": round(tt, 4), "id": "cape_container", "x": xy[0], "y": xy[1], "speed_px_s": spd})
+                motion_traces.append({"t": round(tt, 4), "id": "cape_container", "x": xy[0], "y": xy[1],
+                                      "speed_px_s": round(spd, 2), "phase": phase, "visible": bool(vis)})
             if bi >= I("b09_detour"):
                 d.line([scr(p) for p in asia_dense], fill=(228, 68, 52, 130), width=5, joint="curve")
 
@@ -925,15 +928,17 @@ def main():
                 if i in strike_ids:
                     bank.paste(ov, "unit_flying_missile_docu", ax - 8, ay + 6, canvas_px=188, alpha=fade, lift_px=28)
                     box_around(ax - 8, ay + 6, 50, 40)
-                    first_seen_tag("missile", ax - 8, ay + 6, "MISSILE", bs[bi] + ta, follow_id="missile")
+                    first_seen_tag("missile", ax - 8, ay + 6, "MISSILE", bs[bi] + ta, follow_id=f"missile_{i}")
                     first_seen_mul("missile", bs[bi] + ta)
-                    motion_traces.append({"t": round(tt, 4), "id": "missile", "x": ax - 8, "y": ay + 6, "speed_px_s": 0.0})
+                    motion_traces.append({"t": round(tt, 4), "id": f"missile_{i}", "x": ax - 8, "y": ay + 6,
+                                          "speed_px_s": 0.0, "phase": "ident", "visible": MOD.on_screen(ax, ay)})
                     if age >= 0.12:
                         bank.paste(ov, "unit_fpv_drone_docu", ax + 36, ay - 18, canvas_px=156,
                                    alpha=min(1.0, (age - 0.12) / 0.22), lift_px=48)
                         box_around(ax + 36, ay - 18, 44, 40)
-                        first_seen_tag("drone", ax + 36, ay - 18, "DRONE", bs[bi] + ta + 0.12, follow_id="drone")
-                        motion_traces.append({"t": round(tt, 4), "id": "drone", "x": ax + 36, "y": ay - 18, "speed_px_s": 0.0})
+                        first_seen_tag("drone", ax + 36, ay - 18, "DRONE", bs[bi] + ta + 0.12, follow_id=f"drone_{i}")
+                        motion_traces.append({"t": round(tt, 4), "id": f"drone_{i}", "x": ax + 36, "y": ay - 18,
+                                              "speed_px_s": 0.0, "phase": "ident", "visible": MOD.on_screen(ax + 36, ay - 18)})
                     if age >= 0.35:
                         fx_id = "fx_explosion_medium_docu" if i in (0, 4) else "fx_explosion_small_docu"
                         bank.paste_fx(ov, fx_id, ax, ay, t_s=age - 0.35,
@@ -962,7 +967,9 @@ def main():
                 sprites["tanker"], sprites["wake"], with_wake=True, wake_alpha=0.45,
                 sid="galaxy_tanker", inst_speed_px_s=0.0,
                 tracker=wake_tracker, t_s=tt, samples=wake_samples, scale_mul=mul))
-            motion_traces.append({"t": round(tt, 4), "id": "galaxy_tanker", "x": x, "y": y, "speed_px_s": 0.0})
+            motion_traces.append({"t": round(tt, 4), "id": "galaxy_tanker", "x": x, "y": y,
+                                  "speed_px_s": 0.0, "phase": "ident", "visible": MOD.on_screen(x, y),
+                                  "intrinsic_px_s": 0.0})
             first_seen_tag("tanker", x, y, "TANKER", bs[bi], follow_id="galaxy_tanker_tag")
             wx, wy = scr((41.9, 15.35))
             bank.paste(ov, "unit_carrier_docu", wx, wy, canvas_px=220)
