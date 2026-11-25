@@ -7,6 +7,7 @@ philosophy:
   camera_binding: event_and_asset_bound   # targets & timing follow asset bbox, advancing route tip, and number-read holds
   realism_source: premade_assets_and_dem_hillshade
   preset_role: easing_curve_and_qc_bounds_only
+  typography: map_embedded_stroke_shadow_no_boxes
 
 camera_curve_and_bounds:
   easing_curve: exp_out                   # measured front/back speed ratio median 1.189 (n=18)
@@ -21,6 +22,29 @@ camera_curve_and_bounds:
   pan_h_s_p90_upper_bound: 0.419
   max_labels_on_screen: 4
   top_14pct_clear: true
+
+forbidden:
+  filled_dark_boxes_behind_text: true     # GGT never puts labels in dark pills/rounded rects
+  filled_opaque_caption_plates: true
+  procedural_cartoon_fx: true
+  fixed_camera_timers_or_coords: true
+
+typography:                               # 1080x1920; measured from GGT refs, real values only
+  boxes_behind_text: forbidden
+  fill: white_or_accent_on_map
+  accent_hex: "#FFC93C"
+  stroke: thin_dark                          # median 2px, p25=1 p75=3 around "2,551 km"
+  stroke_px_1080_bounds: [2, 3]
+  shadow: soft_dark                          # no hard rectangle
+  map_number_cap_h_px_1080: 80               # "15TH CENTURY" 80px = 4.17%H (mB1U5W8nwTg t=18s)
+  map_number_cap_h_pct: 4.17
+  map_number_cap_h_pct_bounds: [3.12, 4.17]  # "60 mi" 3.12%H .. "15TH CENTURY" 4.17%H; "2,551 km" 3.70%H
+  secondary_unit_cap_h_pct_bounds: [2.81, 3.18]  # "96 km" 2.81%H, "60 mi" 3.12%H
+  place_name_cap_h_px_1080: 37               # "Hull, England" 35-37px = 1.82-1.93%H (mtXDt-TJht4 t=16s)
+  place_name_cap_h_pct_bounds: [1.82, 1.93]
+  caption_cap_h_pct: 2.42                    # ggt_precision 720p audit, scaled
+  caption_font_px_1080: 64                   # 3.36%H
+  caption_y_pct: 71.4
 
 global_qc_bounds:
   resolution: [1080, 1920]

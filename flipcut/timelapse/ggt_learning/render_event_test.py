@@ -34,25 +34,35 @@ SAFE_TOP_Y = int(H * 0.145)  # strictly keep top 14% clear
 CAPTION_CENTER_Y = int(round(H * 0.714))  # 1371px, matching GGT 71.4% H
 
 
-def load_font(size: int, bold: bool = True) -> ImageFont.ImageFont:
-    cands = (
-        [
-            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-            "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-            "/workspace/.local/share/fonts/NotoSansKR.ttf",
-        ]
-        if bold
-        else [
-            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-            "/workspace/.local/share/fonts/NotoSansKR.ttf",
-        ]
-    )
-    for fp in cands:
-        if Path(fp).is_file():
-            try:
-                return ImageFont.truetype(fp, size)
-            except Exception:
-                pass
+# Measured typography (1080x1920 GGT refs, real values only):
+#   map numbers cap 71-80px = 3.70-4.17%H  ("2,551 km" mB1U5W8nwTg t=12.5s; "15TH CENTURY" t=18s)
+#   secondary unit cap 54-60px = 2.81-3.12%H  ("96 km", "60 mi")
+#   place names cap 35-37px = 1.82-1.93%H  ("Hull, England" mtXDt-TJht4 t=16s)
+#   caption cap 2.42%H ≈ 46px, font 3.36%H ≈ 64px, y=71.4%H  (ggt_precision 720p audit, scaled)
+#   dark outline stroke median 2px (p25=1, p75=3) around "2,551 km"
+# Anton 90 → "5" cap 79px (4.11%H); Anton 70 → "5" cap 61px (3.18%H);
+# Inter 800 50 → "H" cap 37px (1.93%H); Inter 800 64 → "H" cap 47px (2.45%H).
+FONT_ANTON = "/usr/share/fonts/truetype/sand-box/google/Anton/Anton-Regular.ttf"
+FONT_INTER = "/usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf"
+FONT_DEJAVU_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+YELLOW = (255, 201, 60, 255)       # #FFC93C GGT accent
+WHITE = (248, 250, 252, 255)
+STROKE_COL = (8, 12, 16, 255)
+
+
+def load_font(size: int, bold: bool = True, family: str = "inter") -> ImageFont.ImageFont:
+    if family == "anton" and Path(FONT_ANTON).is_file():
+        return ImageFont.truetype(FONT_ANTON, size)
+    if family == "inter" and Path(FONT_INTER).is_file():
+        font = ImageFont.truetype(FONT_INTER, size)
+        try:
+            font.set_variation_by_axes([14.0, 800.0 if bold else 500.0])
+        except Exception:
+            pass
+        return font
+    fallback = FONT_DEJAVU_BOLD if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+    if Path(fallback).is_file():
+        return ImageFont.truetype(fallback, size)
     return ImageFont.load_default()
 
 
@@ -206,35 +216,86 @@ def draw_ship_icon(draw: ImageDraw.ImageDraw, cx: float, cy: float, angle_rad: f
     draw.polygon(cab, fill=(245, 248, 250, 255), outline=(18, 22, 28, 255))
 
 
-def draw_badge(draw: ImageDraw.ImageDraw, sx: float, sy: float, title: str, sub: str, accent=(255, 201, 60), f_big=None, f_sub=None):
-    # Clamp badge safely inside y=[SAFE_TOP_Y + 20 .. CAPTION_CENTER_Y - 120] and x=[150 .. W-150]
-    tw = max(draw.textlength(title, font=f_big), draw.textlength(sub, font=f_sub)) + 36
-    bh = 82 if sub else 48
-    bx = max(24.0, min(W - tw - 24.0, sx - tw * 0.5))
-    by = max(float(SAFE_TOP_Y + 14), min(float(CAPTION_CENTER_Y - 135 - bh), sy - bh * 0.5))
-    draw.rounded_rectangle((bx + 3, by + 5, bx + tw + 3, by + bh + 5), radius=12, fill=(6, 10, 14, 165))
-    draw.rounded_rectangle((bx, by, bx + tw, by + bh), radius=12, fill=(14, 24, 34, 228), outline=accent + (245,), width=3)
-    draw.text((bx + 18, by + 11), title, font=f_big, fill=accent + (255,))
-    if sub:
-        draw.text((bx + 18, by + 48), sub, font=f_sub, fill=(235, 240, 244, 245))
+def _text_size(font: ImageFont.ImageFont, text: str) -> tuple[int, int, tuple[int, int, int, int]]:
+    dummy = Image.new("L", (8, 8))
+    d = ImageDraw.Draw(dummy)
+    bb = d.textbbox((0, 0), text, font=font)
+    return bb[2] - bb[0], bb[3] - bb[1], bb
 
 
-def draw_map_label(draw: ImageDraw.ImageDraw, sx: float, sy: float, text: str, f_lbl):
+def draw_stroked_text(
+    ov: Image.Image,
+    xy: tuple[float, float],
+    text: str,
+    font: ImageFont.ImageFont,
+    fill=WHITE,
+    stroke_px: int = 3,
+    shadow_r: int = 5,
+    shadow_off: tuple[int, int] = (2, 3),
+    anchor: str = "mm",
+) -> None:
+    """Map-embedded type: fill + thin dark stroke + soft shadow. NEVER a filled box."""
+    if not text:
+        return
+    w, h, bb = _text_size(font, text)
+    # Support a simple middle-center anchor, else treat xy as top-left of ink
+    if anchor == "mm":
+        x = float(xy[0]) - (bb[0] + bb[2]) / 2.0
+        y = float(xy[1]) - (bb[1] + bb[3]) / 2.0
+    elif anchor == "lt":
+        x, y = float(xy[0]) - bb[0], float(xy[1]) - bb[1]
+    else:
+        x, y = float(xy[0]), float(xy[1])
+
+    pad = shadow_r + abs(shadow_off[0]) + abs(shadow_off[1]) + stroke_px + 4
+    layer_w, layer_h = int(w + pad * 2 + 8), int(h + pad * 2 + 8)
+    layer = Image.new("RGBA", (layer_w, layer_h), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(layer)
+    lx, ly = pad - bb[0], pad - bb[1]
+    # Soft shadow (no hard rectangle)
+    ld.text((lx + shadow_off[0], ly + shadow_off[1]), text, font=font, fill=(0, 0, 0, 150),
+            stroke_width=stroke_px, stroke_fill=(0, 0, 0, 150))
+    layer = layer.filter(__import__("PIL.ImageFilter", fromlist=["GaussianBlur"]).GaussianBlur(radius=shadow_r))
+    ld = ImageDraw.Draw(layer)
+    ld.text((lx, ly), text, font=font, fill=fill, stroke_width=stroke_px, stroke_fill=STROKE_COL)
+    dest = (int(round(x - pad + bb[0])), int(round(y - pad + bb[1])))
+    ov.alpha_composite(layer, dest)
+
+
+def draw_map_number(ov: Image.Image, sx: float, sy: float, primary: str, secondary: str | None = None,
+                    fill_primary=YELLOW, fill_secondary=WHITE, f_num=None, f_unit=None) -> None:
+    """Large map-embedded number typography (GGT: no box, yellow/white + dark stroke + soft shadow)."""
+    f_num = f_num or load_font(90, family="anton")
+    f_unit = f_unit or load_font(70, family="anton")
+    pw, ph, _ = _text_size(f_num, primary)
+    sw, sh = (0, 0)
+    if secondary:
+        sw, sh, _ = _text_size(f_unit, secondary)
+    gap = 6 if secondary else 0
+    total_h = ph + gap + sh
+    # Keep inside the safe map band, never into the top 14% or caption band
+    cx = max(pw * 0.5 + 24.0, min(W - pw * 0.5 - 24.0, float(sx)))
+    cy = max(float(SAFE_TOP_Y + total_h * 0.5 + 8), min(float(CAPTION_CENTER_Y - 130 - total_h * 0.5), float(sy)))
+    y_primary = cy - (total_h * 0.5) + ph * 0.5
+    draw_stroked_text(ov, (cx, y_primary), primary, f_num, fill=fill_primary, stroke_px=3, shadow_r=6, shadow_off=(2, 4), anchor="mm")
+    if secondary:
+        y_sec = y_primary + ph * 0.5 + gap + sh * 0.5
+        draw_stroked_text(ov, (cx, y_sec), secondary, f_unit, fill=fill_secondary, stroke_px=2, shadow_r=5, shadow_off=(2, 3), anchor="mm")
+
+
+def draw_map_label(ov: Image.Image, sx: float, sy: float, text: str, f_lbl) -> None:
+    """Place name: plain stroked white type, no box. Cap ~1.9%H (37px @1080)."""
     if sy < SAFE_TOP_Y or sy > CAPTION_CENTER_Y - 95:
         return
-    tw = draw.textlength(text, font=f_lbl)
-    x = max(20.0, min(W - tw - 20.0, sx - tw * 0.5))
-    y = sy - 12
-    for dx, dy in ((-2, 0), (2, 0), (0, -2), (0, 2), (-2, -2), (2, 2)):
-        draw.text((x + dx, y + dy), text, font=f_lbl, fill=(8, 12, 16, 235))
-    draw.text((x, y), text, font=f_lbl, fill=(242, 244, 240, 235))
+    sx = max(80.0, min(W - 80.0, float(sx)))
+    sy = max(float(SAFE_TOP_Y + 24), min(float(CAPTION_CENTER_Y - 110), float(sy)))
+    draw_stroked_text(ov, (sx, sy), text, f_lbl, fill=WHITE, stroke_px=2, shadow_r=4, shadow_off=(1, 2), anchor="mm")
 
 
-def draw_ggt_captions(draw: ImageDraw.ImageDraw, words: list[dict], t_local: float, f_cap):
-    """Chunk words into 3-5 word lines centered at CAPTION_CENTER_Y (71.4% H) with active gold highlight."""
+def draw_ggt_captions(ov: Image.Image, words: list[dict], t_local: float, f_cap) -> None:
+    """Caption band at 71.4% H: white/gold type, thin dark stroke + soft shadow, no box."""
     if not words:
         return
-    # Group words into chunks of up to 4 words
     chunks = [words[i : i + 4] for i in range(0, len(words), 4)]
     active_chunk = chunks[-1]
     for ch in chunks:
@@ -242,18 +303,16 @@ def draw_ggt_captions(draw: ImageDraw.ImageDraw, words: list[dict], t_local: flo
         if t_local <= c_end:
             active_chunk = ch
             break
-
+    dummy = ImageDraw.Draw(Image.new("L", (8, 8)))
     spaces = 14
-    widths = [draw.textlength(w["text"], font=f_cap) for w in active_chunk]
+    widths = [dummy.textlength(w["text"], font=f_cap) for w in active_chunk]
     total_w = sum(widths) + spaces * (len(active_chunk) - 1)
     x = (W - total_w) * 0.5
     y = CAPTION_CENTER_Y - 26
     for w, ww in zip(active_chunk, widths):
         is_active = w["t0"] <= t_local <= (w["t0"] + w["dur"] + 0.14)
-        col = (255, 201, 60, 255) if is_active else (248, 250, 252, 255)
-        for ox, oy in ((-3, 0), (3, 0), (0, -3), (0, 3), (-2, -2), (2, 2), (-2, 2), (2, -2)):
-            draw.text((x + ox, y + oy), w["text"], font=f_cap, fill=(8, 10, 14, 245))
-        draw.text((x, y), w["text"], font=f_cap, fill=col)
+        col = YELLOW if is_active else WHITE
+        draw_stroked_text(ov, (x, y), w["text"], f_cap, fill=col, stroke_px=3, shadow_r=5, shadow_off=(2, 3), anchor="lt")
         x += ww + spaces
 
 
@@ -457,10 +516,10 @@ def main():
     dy = (yv - H * 0.42) / (H * 0.58)
     vig = np.clip(1.0 - 0.34 * np.clip(dx * dx + dy * dy - 0.35, 0.0, 2.0), 0.58, 1.0)[..., None]
 
-    f_badge_big = load_font(32, bold=True)
-    f_badge_sub = load_font(20, bold=False)
-    f_lbl = load_font(22, bold=True)
-    f_cap = load_font(46, bold=True)  # 46px in [40..66px] GGT bounds
+    f_num = load_font(90, family="anton")          # cap 79px = 4.11%H (15TH CENTURY 4.17%H / audit 4.1%H)
+    f_unit = load_font(70, family="anton")         # cap 61px = 3.18%H (60 mi 3.12%H)
+    f_lbl = load_font(50, bold=True, family="inter")  # cap 37px = 1.93%H (Hull, England)
+    f_cap = load_font(64, bold=True, family="inter")  # cap 47px = 2.45%H, font 3.36%H audit
 
     # 5. Render frames straight into ffmpeg stdin pipe (zero temp PNG clutter!)
     n_frames = int(round(total_dur * FPS))
@@ -517,27 +576,28 @@ def main():
         # Subtle geographic labels (strictly <=3, outside top 14%)
         if t < beat_ends[0]:
             ex, ey = cam_to_screen_xy(29.8, 26.8, cam_lon, cam_lat, span_lon_deg, plate_meta)
-            draw_map_label(d, ex, ey, "EGYPT", f_lbl)
+            draw_map_label(ov, ex, ey, "EGYPT", f_lbl)
             sx, sy = cam_to_screen_xy(32.55, 30.00, cam_lon, cam_lat, span_lon_deg, plate_meta)
-            draw_map_label(d, sx + 75, sy - 22, "SUEZ CANAL", f_lbl)
+            if t < t_b1_badge:
+                draw_map_label(ov, sx + 75, sy - 22, "SUEZ CANAL", f_lbl)
         elif t < beat_ends[1]:
             rx, ry = cam_to_screen_xy(38.0, 21.0, cam_lon, cam_lat, span_lon_deg, plate_meta)
-            draw_map_label(d, rx + 70, ry, "RED SEA", f_lbl)
+            draw_map_label(ov, rx + 70, ry, "RED SEA", f_lbl)
             bx, by = cam_to_screen_xy(43.33, 12.58, cam_lon, cam_lat, span_lon_deg, plate_meta)
-            draw_map_label(d, bx - 90, by + 35, "BAB EL-MANDEB", f_lbl)
+            draw_map_label(ov, bx - 90, by + 35, "BAB EL-MANDEB", f_lbl)
         elif t < beat_ends[2]:
             sx, sy = cam_to_screen_xy(32.55, 30.00, cam_lon, cam_lat, span_lon_deg, plate_meta)
-            draw_map_label(d, sx, sy - 42, "SUEZ CANAL", f_lbl)
+            draw_map_label(ov, sx, sy - 42, "SUEZ CANAL", f_lbl)
         else:
             rx, ry = cam_to_screen_xy(38.0, 21.0, cam_lon, cam_lat, span_lon_deg, plate_meta)
-            draw_map_label(d, rx, ry, "RED SEA", f_lbl)
+            draw_map_label(ov, rx, ry, "RED SEA", f_lbl)
 
         # Beat 1: Suez chokepoint pulse + 26,434 badge
         if t < beat_ends[0] + 0.2:
             sx, sy = cam_to_screen_xy(32.55, 30.00, cam_lon, cam_lat, span_lon_deg, plate_meta)
             d.ellipse((sx - 12, sy - 12, sx + 12, sy + 12), fill=(255, 201, 60, 235), outline=(12, 16, 20, 255), width=3)
             if t >= t_b1_badge:
-                draw_badge(d, sx + 18, sy - 70, "26,434 SHIPS", "2023 RECORD YEAR", accent=(255, 201, 60), f_big=f_badge_big, f_sub=f_badge_sub)
+                draw_map_number(ov, sx, sy - 130, "26,434", "SHIPS", fill_primary=YELLOW, f_num=f_num, f_unit=f_unit)
 
         # Beat 2: Advancing Red Sea route + cargo ship tip + Bab el-Mandeb red chokepoint ring
         if beat_ends[0] <= t <= beat_ends[2] + 0.3:
@@ -557,12 +617,12 @@ def main():
         if beat_ends[0] <= t < beat_ends[1] and t >= t_b2_badge:
             bx, by = cam_to_screen_xy(43.33, 12.58, cam_lon, cam_lat, span_lon_deg, plate_meta)
             d.ellipse((bx - 24, by - 24, bx + 24, by + 24), outline=(228, 68, 52, 245), width=5)
-            draw_badge(d, bx - 40, by - 95, "12% GLOBAL TRADE", "BAB EL-MANDEB CHOKEPOINT", accent=(238, 86, 66), f_big=f_badge_big, f_sub=f_badge_sub)
+            draw_map_number(ov, bx - 40, by - 100, "12%", "GLOBAL TRADE", fill_primary=YELLOW, f_num=f_num, f_unit=f_unit)
 
         # Beat 3: -50% -> 13,213 SHIPS hold badge
         if beat_ends[1] <= t < beat_ends[2] and t >= t_b3_badge:
             cx_sc, cy_sc = cam_to_screen_xy(34.5, 26.5, cam_lon, cam_lat, span_lon_deg, plate_meta)
-            draw_badge(d, cx_sc, cy_sc, "-50% -> 13,213 SHIPS", "2024 CANAL TRAFFIC", accent=(238, 86, 66), f_big=f_badge_big, f_sub=f_badge_sub)
+            draw_map_number(ov, cx_sc, cy_sc, "13,213", "SHIPS  -50%", fill_primary=YELLOW, f_num=f_num, f_unit=f_unit)
 
         # Beat 4: Cape detour dashed route + +7,600 KM badge
         if t >= beat_ends[2]:
@@ -576,7 +636,7 @@ def main():
                 draw_ship_icon(d, c_pts[-1][0], c_pts[-1][1], ang, size=17.0)
             if t >= t_b4_badge:
                 bx, by = cam_to_screen_xy(42.0, 12.0, cam_lon, cam_lat, span_lon_deg, plate_meta)
-                draw_badge(d, bx, by, "+7,600 KM DETOUR", "ROUND CAPE OF GOOD HOPE", accent=(255, 201, 60), f_big=f_badge_big, f_sub=f_badge_sub)
+                draw_map_number(ov, bx, by, "+7,600 KM", "DETOUR", fill_primary=YELLOW, f_num=f_num, f_unit=f_unit)
 
         # Bottom captions (visible from t=0.0s, centered at 71.4% H)
         active_bi = 0
@@ -584,7 +644,7 @@ def main():
             if t >= bs - 0.25:
                 active_bi = bi
         t_loc = max(0.0, t - beat_starts[active_bi])
-        draw_ggt_captions(d, line_infos[active_bi]["words"], t_loc, f_cap)
+        draw_ggt_captions(ov, line_infos[active_bi]["words"], t_loc, f_cap)
 
         out_rgb = Image.alpha_composite(pil_im, ov).convert("RGB")
         out_bgr = cv2.cvtColor(np.asarray(out_rgb, dtype=np.uint8), cv2.COLOR_RGB2BGR)

@@ -75,6 +75,79 @@ def fit_frame(im: Image.Image, out_w: int = 540, out_h: int = 960) -> Image.Imag
     return im.resize((out_w, out_h), Image.Resampling.LANCZOS)
 
 
+
+def detect_dark_text_boxes(bgr: np.ndarray) -> list[dict]:
+    """FAIL if a filled dark/opaque rectangle or pill sits behind typography.
+
+    GGT draws large white/accent type with a thin dark stroke and soft shadow
+    directly on the map — never a filled box. We look at each typography cluster's
+    tight bbox (padded 12px) and flag it when the non-glyph background is uniformly
+    dark, low-variance, and substantially darker than the surrounding map.
+    """
+    H, W = bgr.shape[:2]
+    hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
+    h_ch, s_ch, v_ch = hsv[:, :, 0], hsv[:, :, 1], hsv[:, :, 2]
+    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    # White, cream, yellow, or other high-value saturated type (incl. red-orange titles)
+    raw = (((v_ch >= 200) & (s_ch <= 80)) | ((v_ch >= 160) & (s_ch >= 80))).astype(np.uint8) * 255
+    raw = cv2.morphologyEx(raw, cv2.MORPH_CLOSE, np.ones((3, 7), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(raw)
+    keep = np.zeros_like(raw)
+    for i in range(1, n):
+        x, y, w, hgt, area = st[i]
+        if area < 40 or hgt < 8:
+            continue
+        aspect = max(w, hgt) / max(1, min(w, hgt))
+        extent = area / max(1, w * hgt)
+        if (aspect > 12 and extent < 0.15) or extent < 0.08:
+            continue
+        keep[lab == i] = 255
+    # Join letters/words in a title+subtitle stack, but not icons ~20px away
+    dil = cv2.dilate(keep, np.ones((10, 22), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(dil)
+    hits = []
+    for i in range(1, n):
+        x, y, w, hgt, area = st[i]
+        if w < 30 or hgt < 10 or area < 200:
+            continue
+        ys, xs = np.where(keep[y:y + hgt, x:x + w] > 0)
+        if ys.size < 60:
+            continue
+        tx0, ty0 = x + int(xs.min()), y + int(ys.min())
+        tx1, ty1 = x + int(xs.max()) + 1, y + int(ys.max()) + 1
+        pad = 12
+        x0, y0 = max(0, tx0 - pad), max(0, ty0 - pad)
+        x1, y1 = min(W, tx1 + pad), min(H, ty1 + pad)
+        box_g = gray[y0:y1, x0:x1]
+        box_t = keep[y0:y1, x0:x1] > 0
+        bg = box_g[~box_t]
+        if bg.size < 80:
+            continue
+        bg_med = float(np.median(bg))
+        bg_std = float(np.std(bg))
+        dark_frac = float(np.mean(bg < 80))
+        p2 = 36
+        X0, Y0 = max(0, x0 - p2), max(0, y0 - p2)
+        X1, Y1 = min(W, x1 + p2), min(H, y1 + p2)
+        ring = gray[Y0:Y1, X0:X1].copy()
+        ring[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0] = np.nan
+        outside = ring[np.isfinite(ring)]
+        if outside.size < 80:
+            continue
+        out_med = float(np.nanmedian(outside))
+        delta = out_med - bg_med
+        if bg_med <= 75 and bg_std <= 22 and dark_frac >= 0.55 and delta >= 18:
+            hits.append({
+                "bbox": [int(x0), int(y0), int(x1 - x0), int(y1 - y0)],
+                "bg_median": round(bg_med, 1),
+                "bg_std": round(bg_std, 2),
+                "dark_frac": round(dark_frac, 3),
+                "outside_median": round(out_med, 1),
+                "delta": round(delta, 1),
+            })
+    return hits
+
+
 def measure_frame(im: Image.Image) -> dict:
     rgb = np.asarray(im, dtype=np.uint8)
     bgr = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
@@ -98,7 +171,10 @@ def measure_frame(im: Image.Image) -> dict:
     relief_lap_std = float(np.std(cv2.Laplacian(gray_map, cv2.CV_32F)))
     luma_med = float(np.median(v_ch[int(H * 0.12) : int(H * 0.66), :]))
 
+    boxes = detect_dark_text_boxes(bgr)
     return {
+        "filled_dark_text_boxes": len(boxes),
+        "filled_dark_text_box_regions": boxes,
         "ocean_frac": round(float(np.mean(ocean_m)), 4),
         "land_frac": round(float(np.mean(land_m)), 4),
         "ocean_rgb": [int(round(x)) for x in ocean_rgb] if ocean_rgb else None,
@@ -133,9 +209,20 @@ def compare_pair(ref_m: dict, ren_m: dict, qc_thr: dict) -> dict:
     if ren_m["relief_lap_std"] < 8.0 and ref_m["relief_lap_std"] >= 12.0:
         flags.append(f"flat_2d_map(lap={ren_m['relief_lap_std']:.1f}<ref {ref_m['relief_lap_std']:.1f})")
 
+    fail_flags = []
+    n_boxes = int(ren_m.get("filled_dark_text_boxes") or 0)
+    if n_boxes > 0:
+        fail_flags.append(f"filled_dark_box_behind_text={n_boxes}")
+
+    status = "PASS"
+    if fail_flags:
+        status = "FAIL"
+    elif flags:
+        status = "WARN" if len(flags) == 1 else "FAIL"
+
     return {
-        "status": "PASS" if not flags else ("WARN" if len(flags) == 1 else "FAIL"),
-        "flags": flags,
+        "status": status,
+        "flags": fail_flags + flags,
         "ocean_rgb_dist": ocean_dist,
         "sat_hi_delta": round(ren_m["sat_hi_frac"] - ref_m["sat_hi_frac"], 4),
         "relief_lap_ratio": round(ren_m["relief_lap_std"] / max(1.0, ref_m["relief_lap_std"]), 3),
@@ -299,6 +386,7 @@ def main():
             f"Relief ratio: {diff['relief_lap_ratio']}",
             f"Cap ink ref/our: {rm['caption_band_ink']:.4f}/{nm['caption_band_ink']:.4f}",
             f"Top ink ref/our: {rm['top_header_ink']:.4f}/{nm['top_header_ink']:.4f}",
+            f"Dark text boxes ref/our: {rm.get('filled_dark_text_boxes', 0)}/{nm.get('filled_dark_text_boxes', 0)}",
             "",
             "Flags:",
         ] + ([f"- {fl}" for fl in diff["flags"]] or ["- none"])
